@@ -267,7 +267,8 @@ export function cymbal(s: S, t: number, vel: number, dur = 1.6): void {
   s.tone({ t, f: 845, w: 'square', dur: dur * 0.5, peak: vel * 0.04, to: hp });
 }
 
-/** sub thump with pitch drop */
+/** sub thump with pitch drop, plus a quiet triangle overtone so phone speakers (no sub) still feel it */
 export function thump(s: S, t: number, f: number, f2: number, dur: number, peak: number): void {
   s.tone({ t, f, f2, gl: dur * 0.5, dur, peak });
+  s.tone({ t, f: f * 2, f2: f2 * 2, gl: dur * 0.4, dur: dur * 0.6, peak: peak * 0.28, w: 'triangle' });
 }

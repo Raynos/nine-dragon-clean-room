@@ -170,6 +170,7 @@ export function drone(ic: IC, t: number, midi: number, dur: number, vel: number)
 export function bass(ic: IC, t: number, midi: number, dur: number, vel: number, growl = false): void {
   const s = voice(ic, t, 'bass', 1, 0);
   s.tone({ f: mtof(midi), dur: Math.max(0.12, dur), a: 0.006, peak: vel });
+  s.tone({ f: mtof(midi + 12), dur: Math.max(0.1, dur * 0.8), a: 0.006, peak: vel * 0.22, w: 'triangle' }); // audible on phone speakers
   if (growl) {
     const lp = s.filter('lowpass', 300, 4);
     lp.frequency.setValueAtTime(900, t);
