@@ -228,7 +228,7 @@ class Train {
       } else { const c = this.cars[1].cur; pl.carry.x += c.tx * this.v * dt; pl.carry.z += c.tz * this.v * dt; }
       if (this.v > 3) {
         this.rideD += this.v * dt;
-        if (this.rideD > 150) { this.rideD = -1e9; g.rpg.dispatch({ type: 'traversed', kind: 'monorail', amount: 1 }); }
+        if (this.rideD > 150) { this.rideD -= 150; g.rpg.dispatch({ type: 'traversed', kind: 'monorail', amount: 1 }); }
         // roof wind
         if (feet > ROOF - 0.3 && Math.random() < dt * 30) { const c = this.cars[1].cur; g.fx.sparkle({ x: pl.pos.x + c.tx * 6 + (Math.random() - 0.5) * 4, y: pl.pos.y + 0.5 + Math.random() * 2, z: pl.pos.z + c.tz * 6 + (Math.random() - 0.5) * 4 }, 0xbfe8ff, 1, 0.4); }
       }

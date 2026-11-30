@@ -4,6 +4,7 @@ import { shared } from './render/shared';
 import { loadSignFonts, buildSignAtlas } from './world/signs';
 import { City } from './world/city';
 import { Game } from './core/game';
+import { audio } from './core/audio';
 
 const canvas = document.getElementById('gl') as HTMLCanvasElement;
 const game = new Game(canvas);
@@ -41,13 +42,31 @@ async function boot() {
 
   let last = performance.now();
   let acc = 0, accN = 0;
+  // A phone drops a backgrounded tab without warning: bank the journey and hush the Stack the
+  // moment the page is hidden, and pick the clock up cleanly when it comes back.
+  let lost = false;
+  const bank = () => { game.rpg.save(); audio.suspend(); };
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) return bank();
+    if (lost) return location.reload();
+    audio.resume();
+    last = performance.now();
+  });
+  window.addEventListener('pagehide', bank);
+  // the GPU took the canvas back (iOS under memory pressure): the save is whole, so draw it again
+  canvas.addEventListener('webglcontextlost', (e) => {
+    e.preventDefault();
+    lost = true;
+    game.rpg.save();
+    if (!document.hidden) setTimeout(() => location.reload(), 400);
+  });
   function frame(now: number) {
     const raw = now - last;
     last = now;
     const dt = Math.min(0.05, raw / 1000);
     acc += raw; accN++;
     if (accN >= 30) { dbg.ms = acc / accN; dbg.fps = 1000 / dbg.ms; acc = 0; accN = 0; }
-    pipe.adapt(raw);
+    if (raw < 250) pipe.adapt(raw); // a stall (tab switch, level build) is not a slow frame
     if (dbg.free) {
       // world keeps running; only the camera is overridden
       const f = dbg.free;

@@ -70,6 +70,17 @@ export class Enemies {
     for (const e of this.near) if (e !== src && e.alive && !e.aggro && e.pos.distanceTo(src.pos) < 11) e.aggro = true;
   }
 
+  /** is there an open quest step that needs this kind of enemy dead? */
+  private wanted(typeId: string): boolean {
+    const rpg = this.game.rpg;
+    for (const q of rpg.content.quests) {
+      const st = rpg.state.quests[q.id];
+      if (!st || st.state !== 'active') continue;
+      const step = q.steps[st.step];
+      if (step?.objectives.some((o, i) => (o.type === 'kill' || o.type === 'boss') && o.typeId === typeId && (st.counts?.[i] ?? 0) < (o.type === 'kill' ? o.count : 1))) return true;
+    }
+    return false;
+  }
   update(dt: number) {
     const g = this.game, pl = g.player.pos;
     // ---- population
@@ -78,8 +89,9 @@ export class Enemies {
       this.tick = 0.6;
       const fy = floorY(this.level);
       for (const z of this.zones) {
-        if (z.spent) continue;
         z.alive = z.alive.filter((e) => e.alive && !e.removed);
+        // a named target shows up once a visit, unless someone has a contract out on it
+        if (z.spent) { if (z.alive.length === 0 && this.wanted(z.def.types[0].typeId)) z.spent = false; else continue; }
         const streets = z.def.place === 'streets';
         const pd = streets ? null : PLACE_BY_ID[z.def.place];
         if (!streets && !pd) continue;

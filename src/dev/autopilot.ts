@@ -690,6 +690,9 @@ class Autopilot {
       .sort((a, b) => Number(a.level !== g.level) - Number(b.level !== g.level) || Number(a.place === 'streets') - Number(b.place === 'streets'));
     const z = zones[0];
     if (z) return z.place === 'streets' ? { level: z.level, refill: false, from: `zone ${z.id}` } : { place: z.place, level: z.level, refill: true, from: `zone ${z.id}` };
+    // a named target: it stands in its own once-a-visit zone, and comes back while a contract is open
+    const named = c.spawns.find((s) => s.once && s.place !== 'streets' && (o.cityLevel === undefined || s.level === o.cityLevel) && s.types.some((t) => this.typeMatches(o, t.typeId)));
+    if (named) return { place: named.place, level: named.level, refill: true, from: `named zone ${named.id}` };
     const h = q.steps[step].world?.happening ? c.happenings.find((x) => x.id === q.steps[step].world!.happening) : undefined;
     if (h) return { level: o.cityLevel ?? h.levels[0], refill: false, from: `happening ${h.id}` };
     return { level: o.cityLevel ?? g.level, refill: false, from: 'nowhere known' };
