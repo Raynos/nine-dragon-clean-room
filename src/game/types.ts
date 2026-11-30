@@ -366,3 +366,38 @@ export type RpgEvent =
   | { type: 'collectible'; item: string; set: string; have: number; of: number }
   | { type: 'world'; directive: WorldDirective; quest: string }
   | { type: 'saved' };
+
+// ---------------------------------------------------------------- additions (engine side)
+
+/** Bounties may be taken again after they are turned in. Merges into QuestDef above. */
+export interface QuestDef {
+  repeatable?: boolean;
+}
+
+export interface CollectibleSetDef {
+  id: string;
+  name: string;
+  zh: string;
+  items: string[];
+  reward: Reward;
+}
+
+/** Everything the engine reads from src/game/data, injected so tests can use fixtures. */
+export interface Content {
+  weapons: Record<WeaponId, WeaponDef>;
+  enemies: EnemyTypeDef[];
+  spawns: SpawnZoneDef[];
+  items: ItemDef[];
+  sets: CollectibleSetDef[];
+  loot: LootTableDef[];
+  quests: QuestDef[];
+  mainOrder: string[];
+  npcs: NpcDef[];
+  shops: ShopDef[];
+  interactables: InteractableDef[];
+  happenings: HappeningDef[];
+  /** place id -> city level (only the fields the engine needs) */
+  places: { id: string; level: number }[];
+  /** material item ids needed for tier 1->2, 2->3, 3->4, 4->5 upgrades; empty = cash only */
+  upgradeMaterials: string[];
+}
