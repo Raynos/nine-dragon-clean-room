@@ -227,7 +227,9 @@ export class Player {
     } else if (this.st !== 'zip' || this.zip) {
       const windK = this.grounded ? 0.25 : 1;
       const dx = (this.vel.x + this.wind.x * windK) * dt + this.carry.x, dz = (this.vel.z + this.wind.z * windK) * dt + this.carry.z;
-      const dy = this.vel.y * dt + this.carry.y;
+      // on the ground the controller's snap holds us down; pressing harder than this only eats
+      // forward speed on stairs (the narrow wells' flights are 37 degrees)
+      const dy = (this.grounded && this.vel.y <= 0 ? Math.max(this.vel.y, -0.5) : this.vel.y) * dt + this.carry.y;
       const cx = this.carry.x, cz = this.carry.z;
       this.carry.set(0, 0, 0);
       const gr = g.phys.move(this.cap, dx, dy, dz, _o);
@@ -240,7 +242,7 @@ export class Player {
       this.grounded = gr && this.vel.y <= 0.5;
       // blocked horizontally: bleed the velocity that did not happen
       if (dt > 0) {
-        const want = Math.hypot(dx, dz), got = Math.hypot(_o.x, _o.z);
+        const want = Math.hypot(dx, dz), got = Math.hypot(_o.x, _o.z, Math.max(0, _o.y)); // a climb is not a wall
         if (want > 1e-5 && got < want * 0.5 && this.st !== 'dodge') { const k = clamp(got / want + 0.3, 0, 1); this.vel.x *= k; this.vel.z *= k; if (this.zip) this.zip.stuck += dt; }
       }
       if (this.grounded) {
