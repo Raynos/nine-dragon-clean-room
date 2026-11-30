@@ -65,14 +65,14 @@ export class Bank {
         if (at < len) d[at] += (Math.random() < 0.5 ? -1 : 1) * (0.5 - k * 0.04);
       }
     }
-    // normalise so the send level is predictable
-    let peak = 0;
+    // energy-normalise (not peak): unit send ~= -3 dB of wet power, independent of length/rate
+    let energy = 0;
     for (let ch = 0; ch < 2; ch++) {
       const d = ir.getChannelData(ch);
-      for (let i = 0; i < len; i++) peak = Math.max(peak, Math.abs(d[i]));
+      for (let i = 0; i < len; i++) energy += d[i] * d[i];
     }
-    if (peak > 0) {
-      const g = 0.6 / peak;
+    if (energy > 0) {
+      const g = Math.sqrt(0.5 / (energy / 2));
       for (let ch = 0; ch < 2; ch++) {
         const d = ir.getChannelData(ch);
         for (let i = 0; i < len; i++) d[i] *= g;

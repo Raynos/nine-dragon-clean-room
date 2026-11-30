@@ -12,11 +12,26 @@ export const mtof = (m: number): number => 440 * Math.pow(2, (m - 69) / 12);
 /** finite-or-default */
 export const fin = (v: unknown, d: number): number => (typeof v === 'number' && Number.isFinite(v) ? v : d);
 
+let errorHook: ((e: unknown) => void) | null = null;
+/** observe errors the engine swallows (debugging / tests) */
+export function setErrorHook(fn: ((e: unknown) => void) | null): void {
+  errorHook = fn;
+}
+export function report(e: unknown): void {
+  if (errorHook) {
+    try {
+      errorHook(e);
+    } catch {
+      /* ignore */
+    }
+  }
+}
+
 export function quiet(fn: () => void): void {
   try {
     fn();
-  } catch {
-    /* audio must never throw into the game */
+  } catch (e) {
+    report(e); // audio must never throw into the game
   }
 }
 

@@ -16,9 +16,9 @@ import { Music } from './audio/music';
 import { RECIPES } from './audio/sfx';
 import { S } from './audio/synth';
 import { type AudioStats, LOOP_IDS, type LoopId, MUSIC_MOODS, type MusicMood, type PlayOpts, SFX_IDS, type SfxId, type Vec3 } from './audio/types';
-import { VoicePool, clamp, fin, quiet, rand } from './audio/voice';
+import { VoicePool, clamp, fin, quiet, rand, report, setErrorHook } from './audio/voice';
 
-export { SFX_IDS, LOOP_IDS, MUSIC_MOODS };
+export { SFX_IDS, LOOP_IDS, MUSIC_MOODS, setErrorHook };
 export type { SfxId, LoopId, MusicMood, PlayOpts, AudioStats, Vec3 };
 
 const SFX_CAP = 24;
@@ -132,8 +132,8 @@ export class AudioEngine {
         let p: Promise<void> | undefined;
         try {
           p = ctx.resume();
-        } catch {
-          /* old webkit: resume may throw synchronously */
+        } catch (e) {
+          report(e);
         }
         if (p && typeof p.then === 'function') {
           p.then(
@@ -152,7 +152,8 @@ export class AudioEngine {
         }
       });
       return this.unlocking;
-    } catch {
+    } catch (e) {
+      report(e);
       this.failed = true;
       return Promise.resolve();
     }
@@ -297,8 +298,8 @@ export class AudioEngine {
       head.connect(rec.ui ? this.uiVol : this.sfxWorld);
       rec.fn(new S(ctx, this.bank!, v, t, pitch));
       if (rec.duck) this.duck(rec.duck * clamp(gain, 0, 1), t);
-    } catch {
-      /* never throw into the game */
+    } catch (e) {
+      report(e);
     }
   }
 
@@ -327,8 +328,8 @@ export class AudioEngine {
       }
       st.gain = clamp(fin(gain, 0), 0, 2);
       if (pitch !== undefined) st.pitch = clamp(fin(pitch, 1), 0.25, 4);
-    } catch {
-      /* ignore */
+    } catch (e) {
+      report(e);
     }
   }
 
@@ -382,36 +383,40 @@ export class AudioEngine {
       fz /= l;
       this.lfwd = { x: fx, y: 0, z: fz };
       this.lright = { x: -fz, y: 0, z: fx };
-    } catch {
-      /* ignore */
+    } catch (e) {
+      report(e);
     }
   }
 
   /** per-city-level ambience bed 1..9; anything else turns the bed off. Also resets the reverb send to the level's default (call setReverb after it to override). */
   setAmbience(cityLevel: number): void {
     try {
-      const lv = Number.isFinite(cityLevel) ? Math.round(cityLevel) : 0;
-      this.ambLevel = lv >= 1 && lv <= 9 ? lv : 0;
+      let lv = Number.isFinite(cityLevel) ? Math.round(cityLevel) : 0;
+      if (lv < 1 || lv > 9) lv = 0;
+      if (lv === this.ambLevel) return; // cheap when called every frame
+      this.ambLevel = lv;
       const rv = levelReverb(this.ambLevel);
       if (rv !== undefined) this.setReverb(rv);
       const ctx = this.ready();
       if (ctx && this.amb) this.amb.set(this.ambLevel, ctx.currentTime);
-    } catch {
-      /* ignore */
+    } catch (e) {
+      report(e);
     }
   }
 
   /** reverb send for sfx + ambience, 0..1 (wells and the sump are echoey) */
   setReverb(amount: number): void {
     try {
-      this.reverb = clamp(fin(amount, this.reverb), 0, 1);
+      const r = clamp(fin(amount, this.reverb), 0, 1);
+      if (Math.abs(r - this.reverb) < 1e-3) return;
+      this.reverb = r;
       const ctx = this.ready();
       if (!ctx) return;
       const now = ctx.currentTime;
       this.sfxSend.gain.setTargetAtTime(this.reverb, now, 0.4);
       this.ambSend.gain.setTargetAtTime(this.reverb * 0.7, now, 0.4);
-    } catch {
-      /* ignore */
+    } catch (e) {
+      report(e);
     }
   }
 
@@ -421,8 +426,8 @@ export class AudioEngine {
       this.mood = mood;
       const ctx = this.ready();
       if (ctx && this.music) this.music.setMood(mood, ctx.currentTime);
-    } catch {
-      /* ignore */
+    } catch (e) {
+      report(e);
     }
   }
 
@@ -442,8 +447,8 @@ export class AudioEngine {
         if (v[k] !== undefined) this.vol[k] = clamp(fin(v[k], this.vol[k]), 0, 2);
       }
       this.applyVolumes(0.05);
-    } catch {
-      /* ignore */
+    } catch (e) {
+      report(e);
     }
   }
 
@@ -452,9 +457,13 @@ export class AudioEngine {
     this.applyVolumes(0.03);
   }
 
+  private appliedVol = '';
   private applyVolumes(tc: number): void {
     const ctx = this.ready();
     if (!ctx) return;
+    const key = `${this.muted}|${this.vol.master}|${this.vol.music}|${this.vol.sfx}|${this.vol.ambience}`;
+    if (key === this.appliedVol) return; // cheap when called every frame
+    this.appliedVol = key;
     const now = ctx.currentTime;
     quiet(() => {
       this.master.gain.setTargetAtTime(this.muted ? 0 : this.vol.master, now, tc);
@@ -473,8 +482,8 @@ export class AudioEngine {
       this.userSuspended = true;
       const p = ctx.suspend();
       if (p && typeof p.catch === 'function') p.catch(() => {});
-    } catch {
-      /* ignore */
+    } catch (e) {
+      report(e);
     }
   }
 
@@ -486,8 +495,8 @@ export class AudioEngine {
       this.userSuspended = false;
       const p = ctx.resume();
       if (p && typeof p.catch === 'function') p.catch(() => {});
-    } catch {
-      /* ignore */
+    } catch (e) {
+      report(e);
     }
   }
 
@@ -505,8 +514,8 @@ export class AudioEngine {
       this.music?.tick(now, now + ahead, d);
       this.amb?.tick(now, now + ahead);
       this.updateLoops(ctx, now);
-    } catch {
-      /* ignore */
+    } catch (e) {
+      report(e);
     }
   }
 

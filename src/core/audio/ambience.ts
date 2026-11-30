@@ -213,6 +213,8 @@ interface EvDef {
 }
 interface BedDef {
   reverb: number;
+  /** bed level, normalised so every level sits around -26 dB RMS at ambience=1 */
+  gain: number;
   build(r: Rig): void;
   events: EvDef[];
 }
@@ -228,7 +230,7 @@ function crowd(r: Rig, level: number): void {
 }
 
 const BEDS: Record<number, BedDef> = {
-  1: { reverb: 0.85, build: (r) => {
+  1: { reverb: 0.85, gain: 0.35, build: (r) => {
     const w = r.noise('b', 'lowpass', 320, 0.7, 0.35);
     r.lfo(w.g.gain, 0.08, 0.12);
     const l = r.noise('p', 'bandpass', 600, 1, 0.08);
@@ -238,7 +240,7 @@ const BEDS: Record<number, BedDef> = {
     { rate: 0.03, shot: shots.pipeGroan, gain: 0.7, lp: 900 },
     { rate: 0.05, shot: shots.clank, gain: 0.35, lp: 1800 },
   ] },
-  2: { reverb: 0.5, build: (r) => {
+  2: { reverb: 0.5, gain: 0.3, build: (r) => {
     r.noise('b', 'lowpass', 130, 0.7, 0.55);
     r.osc('sine', 50, 0.06);
     r.osc('sine', 100, 0.03);
@@ -249,7 +251,7 @@ const BEDS: Record<number, BedDef> = {
     { rate: 0.12, shot: shots.steam, gain: 0.6 },
     { rate: 0.15, shot: shots.hammer, gain: 0.5, lp: 2500 },
   ] },
-  3: { reverb: 0.7, build: (r) => {
+  3: { reverb: 0.7, gain: 0.85, build: (r) => {
     const w = r.noise('p', 'bandpass', 500, 0.8, 0.2);
     r.lfo(w.f.frequency, 0.07, 250);
     r.lfo(w.g.gain, 0.11, 0.1);
@@ -260,13 +262,13 @@ const BEDS: Record<number, BedDef> = {
     { rate: 0.03, shot: shots.moan, gain: 0.6 },
     { rate: 0.05, shot: shots.windChime, gain: 0.5 },
   ] },
-  4: { reverb: 0.3, build: (r) => crowd(r, 1), events: [
+  4: { reverb: 0.3, gain: 1.4, build: (r) => crowd(r, 1), events: [
     { rate: 0.12, shot: shots.sizzle, gain: 0.6 },
     { rate: 0.3, shot: shots.clink, gain: 0.5 },
     { rate: 0.07, shot: shots.vendorCall, gain: 0.45, lp: 3000 },
     { rate: 0.15, shot: shots.mahjong, gain: 0.35 },
   ] },
-  5: { reverb: 0.35, build: (r) => {
+  5: { reverb: 0.35, gain: 1.6, build: (r) => {
     crowd(r, 0.4);
     const l = r.noise('p', 'highpass', 2500, 0.5, 0.02);
     r.lfo(l.g.gain, 0.13, 0.015);
@@ -275,13 +277,13 @@ const BEDS: Record<number, BedDef> = {
     { rate: 0.02, shot: 'erhu', gain: 1, lp: 2200 },
     { rate: 0.05, shot: shots.clink, gain: 0.3 },
   ] },
-  6: { reverb: 0.25, build: (r) => crowd(r, 0.75), events: [
+  6: { reverb: 0.25, gain: 1.6, build: (r) => crowd(r, 0.75), events: [
     { rate: 0.3, shot: shots.songbird, gain: 0.55 },
     { rate: 0.25, shot: shots.clink, gain: 0.5 },
     { rate: 0.1, shot: shots.mahjong, gain: 0.35 },
     { rate: 0.04, shot: shots.pour, gain: 0.5 },
   ] },
-  7: { reverb: 0.4, build: (r) => {
+  7: { reverb: 0.4, gain: 0.38, build: (r) => {
     r.osc('sine', 50, 0.07);
     r.osc('sine', 150, 0.02);
     r.noise('b', 'lowpass', 180, 0.7, 0.25);
@@ -291,7 +293,7 @@ const BEDS: Record<number, BedDef> = {
     { rate: 0.08, shot: shots.railClatter, gain: 0.5, lp: 2500 },
     { rate: 0.05, shot: shots.steam, gain: 0.35 },
   ] },
-  8: { reverb: 0.6, build: (r) => {
+  8: { reverb: 0.6, gain: 0.9, build: (r) => {
     const f = r.noise('w', 'bandpass', 3500, 0.5, 0.05);
     r.lfo(f.g.gain, 0.21, 0.012);
     r.noise('p', 'lowpass', 900, 0.7, 0.06);
@@ -300,7 +302,7 @@ const BEDS: Record<number, BedDef> = {
     { rate: 0.45, shot: shots.glassChime, gain: 0.6 },
     { rate: 0.03, shot: shots.bird, gain: 0.3 },
   ] },
-  9: { reverb: 0.3, build: (r) => {
+  9: { reverb: 0.3, gain: 0.85, build: (r) => {
     const w = r.noise('p', 'bandpass', 400, 0.7, 0.25);
     r.lfo(w.f.frequency, 0.09, 220);
     r.lfo(w.g.gain, 0.13, 0.12);
@@ -352,7 +354,7 @@ export class Ambience {
     if (!def) return;
     const rig = new Rig(this.ctx, this.bank, this.bus, 0);
     def.build(rig);
-    rig.out.gain.setTargetAtTime(1, now, 0.7);
+    rig.out.gain.setTargetAtTime(def.gain, now, 0.7);
     this.cur = { rig, evs: def.events.map((e) => ({ ...e, next: now + expo(e.rate) * 0.5 + 0.5 })) };
   }
 
@@ -433,9 +435,9 @@ export const LOOP_BUS: Record<LoopId, 'sfx' | 'amb'> = {
 export function buildLoop(id: LoopId, r: Rig): void {
   switch (id) {
     case 'wind': {
-      const a = r.noise('p', 'bandpass', 700, 0.6, 0.6, true);
-      r.lfo(a.g.gain, 0.3, 0.15);
-      r.noise('b', 'lowpass', 250, 0.7, 0.6, true);
+      const a = r.noise('p', 'bandpass', 700, 0.6, 0.48, true);
+      r.lfo(a.g.gain, 0.3, 0.12);
+      r.noise('b', 'lowpass', 250, 0.7, 0.48, true);
       break;
     }
     case 'glide': {
@@ -452,9 +454,9 @@ export function buildLoop(id: LoopId, r: Rig): void {
     }
     case 'monorail': {
       const lp = r.filter('lowpass', 420, 1.5, r.out, true);
-      r.osc('sawtooth', 55, 0.25, lp, true);
-      r.osc('sawtooth', 82.5, 0.12, lp, true);
-      r.noise('b', 'lowpass', 300, 0.7, 0.5, true);
+      r.osc('sawtooth', 55, 0.15, lp, true);
+      r.osc('sawtooth', 82.5, 0.07, lp, true);
+      r.noise('b', 'lowpass', 300, 0.7, 0.3, true);
       const c = r.noise('w', 'bandpass', 1500, 2, 0.03);
       r.lfo(c.g.gain, 2.2, 0.03, 'square', true); // joint clack
       break;
@@ -487,7 +489,7 @@ export function buildLoop(id: LoopId, r: Rig): void {
       break;
     }
     case 'crowd':
-      crowd(r, 1.6);
+      crowd(r, 3);
       break;
     case 'water': {
       r.noise('b', 'lowpass', 400, 0.7, 0.4, true);

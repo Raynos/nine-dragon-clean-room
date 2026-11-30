@@ -67,32 +67,32 @@ function growl(s: S, t: number, f: number, f2: number, dur: number, peak: number
 
 export const RECIPES: Record<SfxId, Recipe> = {
   // ---- movement
-  step_stone: { g: 0.45, sp: 1.5, fn: (s) => {
+  step_stone: { g: 0.22, sp: 1.5, fn: (s) => {
     s.noise({ dur: 0.06, peak: 0.35, type: 'bandpass', f: rand(1700, 2600), q: 1.2 });
     thump(s, 0, 95, 55, 0.06, 0.25);
   } },
-  step_wet: { g: 0.45, sp: 1.5, fn: (s) => {
+  step_wet: { g: 0.22, sp: 1.5, fn: (s) => {
     s.noise({ dur: 0.05, peak: 0.25, type: 'bandpass', f: rand(1500, 2200), q: 1 });
     s.noise({ t: 0.008, dur: 0.14, a: 0.01, peak: 0.22, type: 'highpass', f: rand(3000, 4200), q: 0.6 });
     s.noise({ t: 0.01, dur: 0.09, peak: 0.18, type: 'bandpass', f: 700, f2: 1300, q: 3 });
     thump(s, 0, 90, 50, 0.05, 0.18);
   } },
-  step_wood: { g: 0.45, sp: 1.5, fn: (s) => {
+  step_wood: { g: 0.24, sp: 1.5, fn: (s) => {
     s.tone({ f: rand(170, 200), f2: 130, dur: 0.09, peak: 0.35, w: 'triangle' });
     s.noise({ dur: 0.04, peak: 0.25, type: 'bandpass', f: 1200, q: 3 });
     if (chance(0.25)) s.noise({ t: 0.03, dur: 0.12, peak: 0.06, type: 'bandpass', f: 600, f2: 900, q: 10 }); // creak
   } },
-  step_metal: { g: 0.4, sp: 1.5, fn: (s) => {
+  step_metal: { g: 0.17, sp: 1.5, fn: (s) => {
     s.ring({ f: rand(380, 460), r: [1, 2.71, 4.3], dur: 0.22, peak: 0.12 });
     s.noise({ dur: 0.03, peak: 0.25, type: 'highpass', f: 3000 });
     thump(s, 0, 110, 60, 0.06, 0.2);
   } },
-  jump: { g: 0.5, sp: 1, fn: (s) => {
+  jump: { g: 0.32, sp: 1, fn: (s) => {
     whoosh(s, 0, 400, 1500, 900, 0.2, 0.18, 1.5);
     thump(s, 0, 85, 50, 0.08, 0.3);
     s.noise({ dur: 0.04, peak: 0.12, type: 'bandpass', f: 2000, q: 1 });
   } },
-  land: { g: 0.6, sp: 1, fn: (s) => {
+  land: { g: 0.33, sp: 1, fn: (s) => {
     thump(s, 0, 115, 45, 0.15, 0.6);
     s.noise({ dur: 0.11, peak: 0.3, type: 'lowpass', f: 1100, q: 0.6 });
     s.noise({ t: 0.01, dur: 0.05, peak: 0.12, type: 'highpass', f: 3500 });
@@ -103,7 +103,7 @@ export const RECIPES: Record<SfxId, Recipe> = {
     transient(s, 0, 0.3, 1800);
     debris(s, 0.04, 4, 0.12);
   } },
-  dodge: { g: 0.55, sp: 1.2, fn: (s) => {
+  dodge: { g: 0.85, sp: 1.2, fn: (s) => {
     whoosh(s, 0, 300, 1900, 600, 0.26, 0.4, 1.8);
     s.noise({ t: 0.02, dur: 0.16, peak: 0.1, type: 'lowpass', f: 500, q: 0.7 });
   } },
@@ -114,19 +114,19 @@ export const RECIPES: Record<SfxId, Recipe> = {
   } },
 
   // ---- traversal
-  grapple_fire: { g: 0.6, sp: 0.8, fn: (s) => {
+  grapple_fire: { g: 0.4, sp: 0.8, fn: (s) => {
     click(s, 0, 3500, 0.5, 0.02);
     s.tone({ f: 2200, dur: 0.015, peak: 0.12, w: 'square' });
     s.noise({ t: 0.01, dur: 0.32, a: 0.02, peak: 0.25, type: 'bandpass', f: 2000, f2: 5200, q: 4 });
     s.tone({ t: 0.01, f: 620, f2: 1500, dur: 0.28, peak: 0.04, w: 'sawtooth' });
     thump(s, 0, 140, 70, 0.07, 0.3);
   } },
-  grapple_hit: { g: 0.6, sp: 1, fn: (s) => {
+  grapple_hit: { g: 0.35, sp: 1, fn: (s) => {
     transient(s, 0, 0.4, 2200);
     s.ring({ f: rand(850, 950), r: [1, 2.3, 3.9], dur: 0.4, peak: 0.18 });
     thump(s, 0, 150, 70, 0.1, 0.4);
   } },
-  grapple_zip: { g: 0.55, sp: 0.5, fn: (s) => {
+  grapple_zip: { g: 0.9, sp: 0.5, fn: (s) => {
     s.tone({ f: 300, f2: 950, dur: 0.5, a: 0.04, peak: 0.07, w: 'sawtooth' });
     s.noise({ dur: 0.5, a: 0.06, peak: 0.35, color: 'p', type: 'bandpass', f: 900, f2: 4200, q: 2.2 });
   } },
@@ -145,7 +145,7 @@ export const RECIPES: Record<SfxId, Recipe> = {
     s.noise({ dur: 0.2, a: 0.01, peak: 0.35, color: 'p', type: 'lowpass', f: 2200, f2: 400, q: 1 });
     click(s, 0.15, 2400, 0.25, 0.02);
   } },
-  glide_loop_start: { g: 0.5, sp: 0.6, fn: (s) => {
+  glide_loop_start: { g: 0.8, sp: 0.6, fn: (s) => {
     whoosh(s, 0, 350, 1300, 800, 0.7, 0.3, 1.2);
     s.noise({ t: 0.05, dur: 0.5, a: 0.1, peak: 0.08, type: 'bandpass', f: 600, q: 2 });
   } },
@@ -155,11 +155,11 @@ export const RECIPES: Record<SfxId, Recipe> = {
   } },
 
   // ---- melee
-  jian_swing: { g: 0.55, sp: 2, fn: (s) => {
+  jian_swing: { g: 0.9, sp: 2, fn: (s) => {
     whoosh(s, 0, 600, rand(3200, 4000), 1200, 0.22, 0.5, 2.5);
     s.tone({ f: 1800, f2: 2700, dur: 0.2, a: 0.05, peak: 0.035 }); // neon edge singing
   } },
-  jian_hit: { g: 0.7, sp: 1.5, duck: 0.15, fn: (s) => {
+  jian_hit: { g: 0.45, sp: 1.5, duck: 0.15, fn: (s) => {
     transient(s, 0, 0.6, 2000);
     s.ring({ f: rand(1180, 1320), r: [1, 2.76, 4.07], dur: 0.42, peak: 0.16 });
     s.noise({ dur: 0.09, peak: 0.35, type: 'bandpass', f: 650, q: 1 }); // flesh
@@ -173,11 +173,11 @@ export const RECIPES: Record<SfxId, Recipe> = {
     s.tone({ t: 0.06, f: 2400, f2: 500, dur: 0.22, peak: 0.05, w: 'square' }); // neon discharge
     crackle(s, 0.06, 0.3, 0.25);
   } },
-  guandao_swing: { g: 0.6, sp: 1.5, fn: (s) => {
+  guandao_swing: { g: 0.7, sp: 1.5, fn: (s) => {
     whoosh(s, 0, 250, 1500, 450, 0.42, 0.55, 1.5);
     s.noise({ dur: 0.4, a: 0.15, peak: 0.2, color: 'b', type: 'lowpass', f: 320, q: 0.7 });
   } },
-  guandao_hit: { g: 0.85, sp: 1.2, duck: 0.3, fn: (s) => {
+  guandao_hit: { g: 0.6, sp: 1.2, duck: 0.3, fn: (s) => {
     transient(s, 0, 0.6, 1600);
     s.ring({ f: rand(660, 740), r: [1, 2.4, 3.6], dur: 0.55, peak: 0.16 });
     thump(s, 0, 115, 38, 0.32, 0.95);
@@ -189,17 +189,17 @@ export const RECIPES: Record<SfxId, Recipe> = {
     thump(s, 0.12, 120, 55, 0.18, 0.5);
     whoosh(s, 0.1, 300, 1200, 500, 0.25, 0.25, 1.5);
   } },
-  ropedart_swing: { g: 0.55, sp: 1.5, fn: (s) => {
+  ropedart_swing: { g: 0.85, sp: 1.5, fn: (s) => {
     const n = s.noise({ dur: 0.35, a: 0.05, peak: 0.35, color: 'p', type: 'bandpass', f: 900, f2: 1700, q: 2 });
     s.lfo(n.frequency, 16, 500, 0, 0.35, 'triangle'); // whirr
     s.tone({ f: 1400, f2: 1950, dur: 0.3, a: 0.05, peak: 0.03 });
   } },
-  ropedart_hit: { g: 0.65, sp: 1.5, fn: (s) => {
+  ropedart_hit: { g: 0.4, sp: 1.5, fn: (s) => {
     transient(s, 0, 0.45, 3000);
     s.ring({ f: rand(2100, 2300), r: [1, 2.9], dur: 0.25, peak: 0.12 });
     thump(s, 0, 140, 70, 0.09, 0.4);
   } },
-  parry: { g: 0.8, sp: 0.8, duck: 0.3, fn: (s) => {
+  parry: { g: 0.65, sp: 0.8, duck: 0.3, fn: (s) => {
     transient(s, 0, 0.7, 2500);
     s.ring({ f: rand(1550, 1650), r: [1, 2.53, 3.9, 5.2], dur: 1.1, peak: 0.25, tilt: 0.4 });
     crackle(s, 0, 0.18, 0.4, 5000);
@@ -211,7 +211,7 @@ export const RECIPES: Record<SfxId, Recipe> = {
     thump(s, 0, 145, 65, 0.12, 0.55);
     s.noise({ dur: 0.08, peak: 0.3, type: 'lowpass', f: 2200, q: 0.7 });
   } },
-  hit_armor: { g: 0.7, sp: 1.2, fn: (s) => {
+  hit_armor: { g: 0.5, sp: 1.2, fn: (s) => {
     thump(s, 0, 125, 55, 0.14, 0.6);
     s.noise({ dur: 0.07, peak: 0.35, type: 'bandpass', f: 1500, q: 1 });
     s.ring({ f: rand(620, 700), r: [1, 2.4], dur: 0.28, peak: 0.12 });
@@ -229,13 +229,13 @@ export const RECIPES: Record<SfxId, Recipe> = {
   } },
 
   // ---- ranged
-  crossbow_shot: { g: 0.7, sp: 1, fn: (s) => {
+  crossbow_shot: { g: 0.55, sp: 1, fn: (s) => {
     s.tone({ f: 240, f2: 85, dur: 0.14, peak: 0.45, w: 'triangle' }); // string twang
     click(s, 0, 3800, 0.45, 0.025);
     s.noise({ t: 0.01, dur: 0.28, a: 0.01, peak: 0.2, type: 'bandpass', f: 2600, f2: 1100, q: 3 }); // bolt
     s.tone({ f: 330, f2: 250, dur: 0.05, peak: 0.2, w: 'triangle' }); // wood knock
   } },
-  crossbow_charge: { g: 0.5, sp: 0.4, fn: (s) => {
+  crossbow_charge: { g: 0.8, sp: 0.4, fn: (s) => {
     s.tone({ f: 280, f2: 950, dur: 0.55, a: 0.1, peak: 0.07, w: 'sawtooth' });
     s.tone({ f: 560, f2: 1900, dur: 0.55, a: 0.1, peak: 0.04, w: 'square', det: 7 });
     crackle(s, 0.2, 0.35, 0.15, 4000);
@@ -251,13 +251,13 @@ export const RECIPES: Record<SfxId, Recipe> = {
     s.tone({ t: 0.24, f: 300, f2: 180, dur: 0.07, peak: 0.35, w: 'triangle' });
     click(s, 0.24, 2000, 0.4, 0.03);
   } },
-  firework_launch: { g: 0.7, sp: 1, fn: (s) => {
+  firework_launch: { g: 0.55, sp: 1, fn: (s) => {
     s.noise({ dur: 0.45, a: 0.05, peak: 0.2, type: 'highpass', f: 2500, f2: 5000, q: 0.7 }); // fuse hiss
     thump(s, 0, 95, 45, 0.18, 0.7);
     whoosh(s, 0.02, 600, 2600, 1800, 0.4, 0.4, 1.4);
     crackle(s, 0, 0.3, 0.2);
   } },
-  firework_whistle: { g: 0.45, sp: 1.5, ref: 10, fn: (s) => {
+  firework_whistle: { g: 0.6, sp: 1.5, ref: 10, fn: (s) => {
     const o = s.tone({ f: 900, f2: 2700, dur: 1.0, a: 0.05, peak: 0.12 });
     s.lfo(o.frequency, 9, 40, 0, 1.0);
     s.noise({ dur: 1.0, a: 0.05, peak: 0.08, type: 'bandpass', f: 1000, f2: 2900, q: 6 });
@@ -269,13 +269,13 @@ export const RECIPES: Record<SfxId, Recipe> = {
     crackle(s, 0.12, 1.6, 0.5, 2500); // glitter tail
     s.hold(1.9);
   } },
-  thunder_shot: { g: 0.85, sp: 1, duck: 0.35, fn: (s) => {
+  thunder_shot: { g: 0.6, sp: 1, duck: 0.35, fn: (s) => {
     s.noise({ dur: 0.05, peak: 0.9, type: 'highpass', f: 1500 });
     zap(s, 0, 900, 70, 0.35, 0.15);
     thump(s, 0, 110, 35, 0.4, 0.9);
     crackle(s, 0.02, 0.4, 0.35, 2000);
   } },
-  thunder_crack: { g: 0.9, sp: 1, ref: 10, duck: 0.45, fn: (s) => {
+  thunder_crack: { g: 0.7, sp: 1, ref: 10, duck: 0.45, fn: (s) => {
     crackle(s, 0, 0.35, 0.9, 1500);
     s.noise({ dur: 0.06, peak: 0.9, type: 'highpass', f: 2000 });
     thump(s, 0.02, 65, 26, 1.1, 0.9);
@@ -286,7 +286,7 @@ export const RECIPES: Record<SfxId, Recipe> = {
     s.tone({ f: 1800, dur: 0.012, peak: 0.1, w: 'square' });
     click(s, 0.05, 2600, 0.2, 0.015);
   } },
-  weapon_swap: { g: 0.55, sp: 1, fn: (s) => {
+  weapon_swap: { g: 1.0, sp: 1, fn: (s) => {
     s.noise({ dur: 0.26, a: 0.03, peak: 0.25, type: 'bandpass', f: 2800, f2: 6200, q: 4 }); // shing
     s.ring({ t: 0.18, f: 2200, r: [1, 2.7], dur: 0.3, peak: 0.07 });
     s.noise({ dur: 0.1, peak: 0.1, type: 'lowpass', f: 700 });
@@ -303,21 +303,21 @@ export const RECIPES: Record<SfxId, Recipe> = {
     s.fm({ t: 0.09, f: 1320, ratio: 2, idx: 1.2, dur: 0.18, peak: 0.12, w: 'square' });
     thump(s, 0, 120, 60, 0.15, 0.3);
   } },
-  enemy_swing: { g: 0.5, sp: 2, fn: (s) => {
+  enemy_swing: { g: 0.75, sp: 2, fn: (s) => {
     whoosh(s, 0, 400, 2200, 800, 0.26, 0.45, 1.8);
   } },
-  enemy_shot: { g: 0.7, sp: 1.5, ref: 10, fn: (s) => {
+  enemy_shot: { g: 0.4, sp: 1.5, ref: 10, fn: (s) => {
     s.noise({ dur: 0.06, peak: 0.8, type: 'highpass', f: 1200 });
     s.tone({ f: 320, f2: 80, dur: 0.1, peak: 0.25, w: 'square' });
     thump(s, 0, 100, 45, 0.12, 0.5);
     s.noise({ t: 0.03, dur: 0.3, a: 0.01, peak: 0.12, color: 'p', type: 'lowpass', f: 1500, f2: 400 });
   } },
-  enemy_die: { g: 0.7, sp: 1.5, fn: (s) => {
+  enemy_die: { g: 0.5, sp: 1.5, fn: (s) => {
     thump(s, 0.08, 90, 38, 0.22, 0.7);
     s.noise({ t: 0.08, dur: 0.28, peak: 0.3, color: 'b', type: 'lowpass', f: 700 });
     s.fm({ f: 620, f2: 75, ratio: 1.5, idx: 4, dur: 0.55, peak: 0.06, w: 'sawtooth' }); // cyber death warble
   } },
-  jiangshi_hop: { g: 0.6, sp: 1.2, fn: (s) => {
+  jiangshi_hop: { g: 0.4, sp: 1.2, fn: (s) => {
     s.tone({ f: 320, f2: 640, dur: 0.09, peak: 0.05, w: 'sawtooth' }); // servo
     thump(s, 0.1, 105, 48, 0.14, 0.6);
     s.ring({ t: 0.1, f: 3100, r: [1, 1.34], dur: 0.15, peak: 0.04 }); // talisman bells
@@ -335,7 +335,7 @@ export const RECIPES: Record<SfxId, Recipe> = {
     s.tone({ f: 163.5, dur: 0.8, a: 0.15, peak: 0.14, w: 'sawtooth', to: lp });
     s.tone({ f: 2800, dur: 0.8, a: 0.2, peak: 0.01 });
   } },
-  drone_zap: { g: 0.6, sp: 1.2, fn: (s) => {
+  drone_zap: { g: 0.9, sp: 1.2, fn: (s) => {
     s.fm({ f: 1800, f2: 200, ratio: 7.1, idx: 6, dur: 0.18, peak: 0.12, w: 'square' });
     crackle(s, 0, 0.15, 0.4, 3500);
   } },
@@ -355,7 +355,7 @@ export const RECIPES: Record<SfxId, Recipe> = {
     growl(s, 0, 88, 58, 1.6, 0.5, 720);
     s.noise({ dur: 1.6, a: 0.25, peak: 0.2, color: 'b', type: 'lowpass', f: 220 });
   } },
-  boss_slam: { g: 1, sp: 0.8, ref: 18, duck: 0.6, fn: (s) => {
+  boss_slam: { g: 0.8, sp: 0.8, ref: 18, duck: 0.6, fn: (s) => {
     thump(s, 0, 62, 24, 0.9, 1);
     s.noise({ dur: 0.75, peak: 0.6, color: 'b', type: 'lowpass', f: 1300, f2: 150, q: 0.8 });
     transient(s, 0, 0.6, 1200);
@@ -392,12 +392,12 @@ export const RECIPES: Record<SfxId, Recipe> = {
     s.pluck({ t: 0.32, m: pent(7), peak: 0.35 });
     shimmer(s, 0.32, 0.06);
   } },
-  xp_tick: { g: 0.35, sp: 0, ui: true, fn: (s) => {
+  xp_tick: { g: 0.25, sp: 0, ui: true, fn: (s) => {
     const m = pent(10 + ((Math.random() * 6) | 0));
     s.tone({ f: 440 * Math.pow(2, (m - 69) / 12), dur: 0.12, peak: 0.25 });
     s.tone({ f: 440 * Math.pow(2, (m - 57) / 12), dur: 0.05, peak: 0.05 });
   } },
-  low_hp_beat: { g: 0.8, sp: 0, ui: true, fn: (s) => {
+  low_hp_beat: { g: 0.28, sp: 0, ui: true, fn: (s) => {
     thump(s, 0, 70, 38, 0.16, 0.9);
     thump(s, 0.19, 64, 36, 0.14, 0.6);
   } },
@@ -520,7 +520,7 @@ export const RECIPES: Record<SfxId, Recipe> = {
     gong(s, 0.6, 82.4, 0.45, 3.5);
     growl(s, 0.4, 60, 48, 1.4, 0.15, 400);
   } },
-  ui_tap: { g: 0.35, sp: 0.4, ui: true, fn: (s) => {
+  ui_tap: { g: 0.25, sp: 0.4, ui: true, fn: (s) => {
     s.tone({ f: 1250, f2: 1000, dur: 0.035, peak: 0.25 });
     s.noise({ dur: 0.012, peak: 0.08, type: 'highpass', f: 4000 });
   } },
@@ -539,7 +539,7 @@ export const RECIPES: Record<SfxId, Recipe> = {
     s.pluck({ t: 0.07, m: pent(10), peak: 0.4, dur: 1.0 });
     chime(s, 0.07, 1760, 0.15, 0.6);
   } },
-  ui_deny: { g: 0.45, sp: 0, ui: true, fn: (s) => {
+  ui_deny: { g: 0.3, sp: 0, ui: true, fn: (s) => {
     const lp = s.filter('lowpass', 700, 1);
     s.tone({ f: 190, dur: 0.07, peak: 0.4, w: 'square', to: lp });
     s.tone({ t: 0.1, f: 150, dur: 0.1, peak: 0.4, w: 'square', to: lp });
@@ -569,7 +569,7 @@ export const RECIPES: Record<SfxId, Recipe> = {
     gong(s, t, 110, 0.5, 4);
     shimmer(s, t, 0.05);
   } },
-  dialogue_blip: { g: 0.25, sp: 0, ui: true, fn: (s) => {
+  dialogue_blip: { g: 0.3, sp: 0, ui: true, fn: (s) => {
     s.pluck({ m: pick([69, 72, 74, 76, 79]), peak: 0.3, dur: 0.12, lp: 2500 });
   } },
   banner: { g: 0.75, sp: 0, ui: true, duck: 0.6, fn: (s) => {
