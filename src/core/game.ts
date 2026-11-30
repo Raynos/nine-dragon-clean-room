@@ -17,6 +17,7 @@ import { Hud } from '../ui/hud';
 import { Menus, type MenuSettings } from '../ui/menus';
 import { Dialogue } from '../ui/dialogue';
 import { World } from './world';
+import { Rides } from './rides';
 import { createRpg } from '../game/content';
 import type { Rpg } from '../game/rpg';
 import type { EnemySpec, WeaponId, RpgEvent } from '../game/types';
@@ -65,6 +66,7 @@ export class Game {
   menus!: Menus;
   dialogue!: Dialogue;
   world!: World;
+  rides!: Rides;
   settings: MenuSettings = { sens: 1, invertY: false, music: 0.55, sfx: 0.9, quality: 'auto', gyro: false };
   /** set by the happenings system */
   startHappening?: (id: string) => void;
@@ -124,6 +126,7 @@ export class Game {
     await this.enterLevel(lv, true);
     if (cp && cp.level >= 1 && (cp.x !== 0 || cp.z !== 0)) this.player.teleport(cp.x, cp.y + 0.2, cp.z);
     this.world = new World(this);
+    this.rides = new Rides(this);
     this.ready = true;
   }
 
@@ -346,6 +349,7 @@ export class Game {
     for (const e of this.enemies.near) if (e.alive) this.targets.push(e);
     for (const t of this.extraTargets) if (t.alive) this.targets.push(t);
 
+    this.rides.update(dt);
     pl.update(dt);
     this.enemies.update(dt);
     this.shots.update(dt);

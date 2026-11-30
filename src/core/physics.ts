@@ -51,6 +51,24 @@ export class Physics {
     return body;
   }
 
+  /** a moving piece of ground (train car, lift): kinematic, in the platform group */
+  platform(boxes: BoxCol[]): RAPIER.RigidBody {
+    const body = this.world.createRigidBody(RAPIER.RigidBodyDesc.fixed().setTranslation(0, -900, 0));
+    const g = groups(G_PLATFORM, 0xffff);
+    for (const b of boxes) {
+      const d = RAPIER.ColliderDesc.cuboid(Math.max(0.02, b.hx), Math.max(0.02, b.hy), Math.max(0.02, b.hz)).setTranslation(b.x, b.y, b.z).setCollisionGroups(g);
+      if (b.rotY) d.setRotation({ x: 0, y: Math.sin(b.rotY / 2), z: 0, w: Math.cos(b.rotY / 2) });
+      this.world.createCollider(d, body);
+    }
+    return body;
+  }
+  /** platforms are placed, not driven: a body with velocity makes the character controller add its own
+   *  (late, intermittent) carry on top of ours */
+  movePlatform(body: RAPIER.RigidBody, x: number, y: number, z: number, yaw: number, _snap = false) {
+    body.setTranslation({ x, y, z }, false);
+    body.setRotation({ x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) }, false);
+  }
+
   addLevel(b: LevelBuild) {
     if (this.levelBodies.has(b.level)) return;
     this.levelBodies.set(b.level, this.addStatic(b.colliders, b.tris));

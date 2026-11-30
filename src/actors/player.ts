@@ -114,6 +114,9 @@ export class Player {
   speedLines = 0;
   /** footing: the platform (monorail, lift, cable car) carrying the player this frame */
   carry = new THREE.Vector3();
+  carryDebt = new THREE.Vector3();
+  /** riding something that owns our position (cable car, lift): set each frame by the ride */
+  mount: { pos: THREE.Vector3; pose: 'stand' | 'sit' | 'float' } | null = null;
   onHurt?: (amount: number) => void;
 
   constructor(public game: Game) {
@@ -214,13 +217,24 @@ export class Player {
     }
 
     // integrate through the character controller
-    if (this.st !== 'zip' || this.zip) {
+    if (this.mount) {
+      this.pos.copy(this.mount.pos);
+      this.vel.set(0, 0, 0);
+      this.carry.set(0, 0, 0);
+      g.phys.teleport(this.cap, this.pos.x, this.pos.y + CAP_C, this.pos.z);
+      this.grounded = this.wasGrounded = true;
+      this.coyote = 0.12; this.airT = 0; this.fallStart = this.pos.y;
+    } else if (this.st !== 'zip' || this.zip) {
       const windK = this.grounded ? 0.25 : 1;
       const dx = (this.vel.x + this.wind.x * windK) * dt + this.carry.x, dz = (this.vel.z + this.wind.z * windK) * dt + this.carry.z;
       const dy = this.vel.y * dt + this.carry.y;
+      const cx = this.carry.x, cz = this.carry.z;
       this.carry.set(0, 0, 0);
       const gr = g.phys.move(this.cap, dx, dy, dz, _o);
       this.pos.x += _o.x; this.pos.y += _o.y; this.pos.z += _o.z;
+      // what the ride meant to carry us and the controller refused: owed next frame
+      const cl2 = cx * cx + cz * cz;
+      if (cl2 > 1e-8) { const k = clamp(((dx - _o.x) * cx + (dz - _o.z) * cz) / cl2, 0, 1); this.carryDebt.set(cx * k, 0, cz * k); } else this.carryDebt.set(0, 0, 0);
       if (this.vel.y > 0 && _o.y < dy * 0.5 - 1e-4) this.vel.y = 0; // head bump
       this.wasGrounded = this.grounded;
       this.grounded = gr && this.vel.y <= 0.5;
@@ -260,6 +274,7 @@ export class Player {
     else if (this.st === 'zip') mode = 'zip';
     else if (this.st === 'dead') mode = 'dead';
     else if (!this.grounded && this.vel.y < -26 && this.st === 'move') mode = 'dive';
+    if (this.mount) mode = this.mount.pose === 'sit' ? 'sit' : this.mount.pose === 'float' ? 'air' : 'ground';
     const rg = this.rig.group;
     rg.position.copy(this.pos);
     rg.rotation.y = this.facing;

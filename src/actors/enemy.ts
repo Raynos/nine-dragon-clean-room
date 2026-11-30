@@ -152,6 +152,11 @@ const ENEMY_FILTER = groups(G_ENEMY, G_WORLD | G_PLATFORM);
 export class Enemy implements Target {
   pos = new THREE.Vector3();
   vel = new THREE.Vector3();
+  /** moving footing (train roof): metres to carry this frame, set by the ride */
+  carry = new THREE.Vector3();
+  carryDebt = new THREE.Vector3();
+  /** set by a ride: this enemy lives on it */
+  riding = false;
   facing = 0;
   alive = true;
   untargetable = false;
@@ -238,6 +243,12 @@ export class Enemy implements Target {
     this.dissolve = 1;
   }
   private capC: number;
+  /** put this enemy somewhere else, feet at y */
+  putAt(x: number, y: number, z: number) {
+    this.pos.set(x, y, z); this.vel.set(0, 0, 0);
+    this.game.phys.teleport(this.cap, x, y + this.capC, z);
+    this.thrownFrom = y;
+  }
   private setMat(g: THREE.Group) {
     g.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) m.frustumCulled = false; });
   }
@@ -494,7 +505,10 @@ export class Enemy implements Target {
         if (od < md && od > 1e-3) { const push = (md - od) * 5; this.vel.x += (ox / od) * push; this.vel.z += (oz / od) * push; }
       }
     }
-    const gr = g.phys.move(this.cap, this.vel.x * dt, this.vel.y * dt, this.vel.z * dt, _o, ENEMY_FILTER);
+    const mx = this.vel.x * dt + this.carry.x, mz = this.vel.z * dt + this.carry.z;
+    const gr = g.phys.move(this.cap, mx, this.vel.y * dt, mz, _o, ENEMY_FILTER);
+    if (this.riding) { const cl2 = this.carry.x * this.carry.x + this.carry.z * this.carry.z; const k = cl2 > 1e-8 ? Math.min(1, Math.max(0, ((mx - _o.x) * this.carry.x + (mz - _o.z) * this.carry.z) / cl2)) : 0; this.carryDebt.set(this.carry.x * k, 0, this.carry.z * k); }
+    this.carry.set(0, 0, 0);
     this.pos.x += _o.x; this.pos.y += _o.y; this.pos.z += _o.z;
     this.grounded = gr && this.vel.y <= 0.5;
     // over the rail: a long fall kills

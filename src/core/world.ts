@@ -7,7 +7,7 @@ import { Animator, type AnimParams } from '../actors/anim';
 import * as C from '../actors/clips';
 import { GeoBuilder } from '../world/geo';
 import { PLACE_BY_ID } from '../game/data/places';
-import { floorY, LEVELS, WELLS, wellTouches } from './constants';
+import { floorY, LEVELS, WELLS, wellTouches, WATER_Y } from './constants';
 import { G_ENEMY, G_WORLD } from './physics';
 import type { InteractableDef, NpcDef, RpgEvent, WorldDirective } from '../game/types';
 import { hasStair, stairAngle } from '../world/shaft';
@@ -174,7 +174,7 @@ export class World {
   private spawned = new Set<string>();
   private pending: { key: string; s: NonNullable<WorldDirective['spawn']>[number] }[] = [];
   private tick = 0;
-  private near: { kind: 'npc'; npc: Npc } | { kind: 'thing'; thing: Thing } | null = null;
+  private near: { kind: 'npc'; npc: Npc } | { kind: 'thing'; thing: Thing } | { kind: 'use'; use: World['uses'][number] } | null = null;
   // tracker
   private trk: HTMLElement;
   private trkKey = '';
@@ -184,6 +184,10 @@ export class World {
   /** set by other systems to add markers: boss, dungeon door... */
   extraMarks: { p: V3; label: string; cls?: string }[] = [];
   onInteract: ((id: string, def: InteractableDef, ok: boolean) => void)[] = [];
+  /** other systems may claim a quest pack (the gang on the train roof) */
+  spawnHooks: ((quest: string, s: NonNullable<WorldDirective['spawn']>[number]) => boolean)[] = [];
+  /** extra things to use in the world: rides, dungeon doors */
+  uses: { test: () => boolean; prompt: () => string; use: () => void }[] = [];
 
   constructor(private game: Game) {
     const el = document.createElement('div');
@@ -346,6 +350,8 @@ export class World {
     if (d.happening) this.game.startHappening?.(d.happening);
   }
   private spawnPack(key: string, s: NonNullable<WorldDirective['spawn']>[number]) {
+    const quest = key.split(':')[0];
+    if (this.spawnHooks.some((h) => h(quest, s))) { this.spawned.add(key); return; }
     const at = this.resolve(s.place);
     if (!at) return;
     this.spawned.add(key);
@@ -417,10 +423,11 @@ export class World {
       const d = t.pos.distanceTo(pl.pos);
       if (d < best + 0.4 && !(t.state === 'locked' && t.def.kind !== 'door' && t.def.kind !== 'dock' && t.def.kind !== 'seal')) { best = d - 0.4; this.near = { kind: 'thing', thing: t }; }
     }
+    if (!this.near) for (const u of this.uses) if (u.test()) { this.near = { kind: 'use', use: u }; break; }
     // ---- prompt + use
     const can = !dlg && !menu && !pl.dead && pl.st !== 'busy';
     const near = can ? this.near : null;
-    hud.prompt = !near ? '' : near.kind === 'npc' ? `Talk · ${near.npc.def.name}` : near.thing.def.prompt || KIND_VERB[near.thing.def.kind];
+    hud.prompt = !near ? '' : near.kind === 'npc' ? `Talk · ${near.npc.def.name}` : near.kind === 'use' ? near.use.prompt() : near.thing.def.prompt || KIND_VERB[near.thing.def.kind];
     for (const n of this.npcs) n.talking = !!dlg && this.talkingTo === n;
     // conversation framing: step in past the Courier's shoulder and hold on the speaker
     if (dlg && this.talkingTo) {
@@ -438,6 +445,7 @@ export class World {
     } else if (this.cineOn) { this.cineOn = false; g.cam.cine = null; this.talkingTo = null; }
     if (near && g.input.consume('interact')) {
       if (near.kind === 'npc') { this.talkingTo = near.npc; pl.facing = Math.atan2(near.npc.pos.x - pl.pos.x, near.npc.pos.z - pl.pos.z); g.dialogue?.talk(near.npc.def.id); }
+      else if (near.kind === 'use') near.use.use();
       else this.use(near.thing);
     }
 
@@ -448,7 +456,17 @@ export class World {
       this.places();
       this.questMarks();
       this.tracker();
-      if (pl.grounded && !pl.dead) this.lastSafe.copy(pl.pos);
+      if (pl.grounded && !pl.dead && !pl.mount) this.lastSafe.copy(pl.pos);
+    }
+    // the black water of the Sump takes a bite and spits you back on the quay
+    if (this.level === 1 && pl.pos.y < WATER_Y - 0.9 && !pl.dead && !g.warping) {
+      const p = pl.pos;
+      g.fx.slam({ x: p.x, y: WATER_Y, z: p.z }, 4, 0x9ad0e0);
+      g.fx.sparkle({ x: p.x, y: WATER_Y + 0.3, z: p.z }, 0xbfe8ff, 50, 4);
+      g.sfx('land_heavy', p);
+      pl.teleport(this.lastSafe.x, this.lastSafe.y + 0.4, this.lastSafe.z);
+      pl.hurt(g.rpg.stats().maxHp * 0.08, null, 0);
+      hud.toast('黑水 · The black water bites', 0x9ad0e0);
     }
     this.drawMarks();
   }

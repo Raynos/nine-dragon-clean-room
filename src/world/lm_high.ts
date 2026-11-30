@@ -257,7 +257,14 @@ const L7: LandmarkDef = {
       for (const s of [-1, 1]) for (let k = 0; k < 3; k++) K.bladeSign(c, nx + s * 7.6, y + 22 + k * 9, nz + 7.6, 0, 1, 7, NEON.cyan);
       c.g.box('neon', nx, c.y1 - 9, nz + 7.7, 0.3, 14, 0.3, NEON.white, { params: [3, 0, 0, 0.3] });
       K.boardSign(c, nx, y + RAIL.y + 7.2, nz + 7.8, 0, 1, 10, NEON.cyan, c.atlas.horizontal[7], 3.2);
-      sealAltar(c, nx, nz, y + RAIL.y);
+      // the seal is set into the track bed itself: trains pass over it
+      {
+        const sid = c.g.nextId(), sy = y + RAIL.y;
+        c.g.cyl('solid', nx, sy, nz, 1.3, 1.3, 0.05, 12, c.theme.gold, { id: sid, params: [0.3, 0, 0, 0] });
+        c.g.cyl('neon', nx, sy + 0.05, nz, 0.95, 0.95, 0.02, 12, NEON.jade, { params: [2, 0, 0, 0.3] });
+        c.spot('seal', nx, sy + 1.3, nz, 0, { level: c.level });
+        c.glow(nx, nz, NEON.jade, 2.2, 14);
+      }
       for (const lx of [84, 100]) K.lampPost(c, lx, -74, 5);
       c.glow(nx, -76, NEON.cyan, 4, 20);
     }
@@ -590,7 +597,7 @@ const L9: LandmarkDef = {
       c.g.cyl('neon', 0, y + 1, 0, 2.3, 0.95, cy - y + 14, 4, NEON.violet, { params: [1.6, 0, 0, 0.2], caps: false, rot: 0.4 });
       c.col(0, y + 20, 0, 3.4, 40, 3.4);
       for (let k = 1; k <= 5; k++) { const hy = y + 7 + k * 5; c.g.cyl('solid', 0, hy, 0, 2.6 - k * 0.2, 2.6 - k * 0.2, 0.3, 8, gold, { params: [0.3, 0, 0, 0] }); for (let j = 0; j < 3; j++) { const a = k * 1.3 + j * 2.1; c.anchor(Math.cos(a) * 2.8, hy + 0.4, Math.sin(a) * 2.8); } }
-      c.spot('lift', 5.5, y, 5.5, 0, { to: cy });
+      c.spot('lift', 10.9, y, -6.3, 0, { to: cy });
       // the Dragon Crown: a ring in the sky
       const oct = (rr: number) => { const p: number[][] = []; for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2; p.push([Math.cos(a) * rr, Math.sin(a) * rr]); } return p; };
       c.g.cyl('ground', 0, cy - 0.8, 0, CR, CR - 1.4, 0.8, 16, mul(st, 0.95), { params: [1, 0, 0, 0] });
