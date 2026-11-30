@@ -361,6 +361,14 @@ const BOSS = {
     return g.dungeons.fight.e;
   },
   drowned(M, A, o) { return BOSS.start(M, A, 'fort', o); },
+  /** turn the hero and the camera to face the boss (or the dragon's head) from behind */
+  face(M, A, o = {}) {
+    const g = A.g, p = g.player.pos;
+    const t = g.dungeons.fight ? g.dungeons.fight.e.pos : g.dragon.head;
+    const yaw = MS.ang(p.x, p.z, t.x, t.z);
+    g.player.facing = yaw;
+    M.cam({ yaw: yaw + Math.PI + (o.turn ?? 0.2), pitch: o.pitch ?? 0.08, zoom: o.zoom ?? 1.3 });
+  },
   /** the Dragon of Nine Coils on the Dragon Crown, in the typhoon */
   async dragon(M, A, o = {}) {
     const g = A.g;
@@ -451,34 +459,34 @@ const CB = (name, title, lv, kinds, o, act, cap) => ({
   async setup(M, A) { const foes = await CS.fight(M, A, lv, kinds, o); if (act) await act(M, A, foes); },
   what: cap[0], where: cap[1], why: cap[2],
 });
-const lineup = (o = {}) => ({ engaged: false, r: o.r ?? 6.5, spread: o.spread ?? 0.42, turn: o.turn ?? 0, pitch: o.pitch ?? -0.02, zoom: o.zoom ?? 1.05, wait: 1.2, ...o });
+const lineup = (o = {}) => ({ engaged: false, r: o.r ?? 6.5, spread: o.spread ?? 0.42, turn: o.turn ?? 0.55, pitch: o.pitch ?? -0.02, zoom: o.zoom ?? 1.15, wait: 1.2, ...o });
 
 MEDIA_SHOTS.push(
   // ---- weapons and moves
   CB('jian-combo', 'The neon jian: a combo', 5, ['rat_tough', 'rat_shiv'], { r: 3.5 }, (M, A) => HS.swing(M, A, 3, 13),
-    ['', 'Taiping Ward, level 5 (0, 112), against Rat Gang thugs.', '"A neon jian whose strokes hang glowing in the mist" (ZONE-DESCRIPTION.md, Weapons); the jian combo is in src/actors/player.ts.']),
+    ['The third stroke of a jian combo: a cyan blade trail hanging in the rain and gold damage numbers; the thugs are already down, and the left-hand feed counts the XP, cash and loot.', 'Taiping Ward, level 5 (0, 112), against Rat Gang thugs.', '"A neon jian whose strokes hang glowing in the mist" (ZONE-DESCRIPTION.md, Weapons); the jian combo is in src/actors/player.ts.']),
   CB('jian-flying-thrust', 'The jian\'s skill: the flying thrust', 4, ['visor_blade', 'visor_blade'], { r: 8, story: 'mq05_red_pole' }, async (M, A) => { await A.tap('heavy', M, 3); await M.frames(10); },
-    ['', 'The Lantern Market, level 4, against two Neon Visor Blades.', 'The skill button (技) is each melee weapon\'s heavy move; the jian lunges through the target (SKILL in src/actors/player.ts).']),
+    ['The jian\'s skill: the Courier lunging through a Neon Visor Blade, a ring of light where it hits and the 技 button dark while it cools.', 'The Lantern Market, level 4, against two Neon Visor Blades.', 'The skill button (技) is each melee weapon\'s heavy move; the jian lunges through the target (SKILL in src/actors/player.ts).']),
   CB('guandao-hook', 'The guandao hooks a foe', 6, ['visor_blade'], { melee: 'guandao', r: 4 }, async (M, A) => { await A.tap('heavy', M, 3); await M.frames(22); },
-    ['', 'The Teahouse Terraces, level 6 (0, -76).', '"A hooked guandao that catches a foe and throws them over the rail" (ZONE-DESCRIPTION.md); Game.throwDir picks the nearest drop (src/core/game.ts).']),
+    ['The guandao\'s hook: the Visor Blade lifted off its feet and thrown past the Courier toward the drop.', 'The Teahouse Terraces, level 6 (0, -76).', '"A hooked guandao that catches a foe and throws them over the rail" (ZONE-DESCRIPTION.md); Game.throwDir picks the nearest drop (src/core/game.ts).']),
   CB('guandao-sweep', 'The guandao\'s sweep', 2, ['rust_welder', 'scrap_mech', 'rust_welder'], { melee: 'guandao', r: 3.6 }, (M, A) => HS.swing(M, A, 2, 18),
-    ['', 'The Rust Foundry, level 2 (40, -40), against welders and a mech.', 'The guandao hits a wide arc (weapons.ts: "hits a 160° arc").']),
+    ['A guandao sweep hitting three at once: white hit flashes on two welders and the mech, their bars and damage numbers over them.', 'The Rust Foundry, level 2 (40, -40), against welders and a mech.', 'The guandao hits a wide arc (weapons.ts: "hits a 160° arc").']),
   CB('rope-dart', 'The rope dart', 3, ['wired_jiangshi', 'paper_bride', 'wired_jiangshi'], { melee: 'ropedart', r: 5 }, (M, A) => HS.swing(M, A, 3, 12),
-    ['', 'Paper Offering Street, level 3 (0, 124), against jiangshi.', 'The third melee weapon: long reach sweeps (ropedart in src/game/data/weapons.ts).']),
-  CB('crossbow-volley', 'The repeating crossbow', 7, ['iron_rail_cutter', 'iron_rail_shooter'], { ranged: 'crossbow', draw: 'ranged', r: 12, spread: 0.18, turn: 0, pitch: 0.0 }, async (M, A) => { A.hold('fire', true); await M.secs(0.7); A.hold('fire', false); },
-    ['', 'Rail City, level 7 (-60, 40), in first person.', 'Ranged weapons go first person (README.md, Camera); bolts in src/combat/gun.ts.']),
+    ['The rope dart\'s wide sweep through three jiangshi at once, green-white hit flashes and damage numbers over Coffin Row\'s lamps.', 'Paper Offering Street, level 3 (0, 124), against jiangshi.', 'The third melee weapon: long reach sweeps (ropedart in src/game/data/weapons.ts).']),
+  CB('crossbow-volley', 'The repeating crossbow', 8, ['porcelain_guard', 'glaze_lancer'], { ranged: 'crossbow', draw: 'ranged', r: 12, spread: 0.18, turn: 0, pitch: 0.0 }, async (M, A) => { A.hold('fire', true); await M.secs(0.7); A.hold('fire', false); },
+    ['First person with the repeating crossbow mid-volley: the bow\'s glowing stock low right, two porcelain guards ahead in the Jade Garden, 5/10 bolts left.', 'The Jade Garden, level 8 (0, 142), in first person against porcelain guards.', 'Ranged weapons go first person (README.md, Camera); bolts in src/combat/gun.ts.']),
   CB('crossbow-charged', 'A charged bolt jumps between foes', 1, ['drowned_one', 'drowned_one', 'net_drowned'], { ranged: 'crossbow', draw: 'ranged', r: 10, spread: 0.2, turn: 0, pitch: -0.02, weather: 'downpour' }, async (M, A) => { A.hold('aim', true); await M.secs(0.8); await A.tap('fire', M, 2); await M.frames(5); },
-    ['', 'The Sump Dock, level 1 (0, 84), aimed down sights, in a downpour.', '"A repeating crossbow whose charged bolts jump between foes on wet stone" (ZONE-DESCRIPTION.md).']),
+    ['A charged bolt: green lightning jumping between three drowned on the wet dock, each with its name, bar and a big damage number.', 'The Sump Dock, level 1 (0, 84), aimed down sights, in a downpour.', '"A repeating crossbow whose charged bolts jump between foes on wet stone" (ZONE-DESCRIPTION.md).']),
   CB('firework-launcher', 'The firework launcher', 4, ['market_tough', 'market_tough', 'market_tough', 'visor_gunner'], { ranged: 'firework', draw: 'ranged', r: 14, spread: 0.16, turn: 0, pitch: 0.0 }, async (M, A) => { await A.tap('fire', M, 2); await M.secs(0.9); },
-    ['', 'The Lantern Market, level 4 (0, -62).', '"A firework launcher whose rockets weave down a crowded alley, then burst in gold and cinnabar" (ZONE-DESCRIPTION.md).']),
+    ['The firework launcher on the shoulder after a rocket: damage numbers over a row of Market Toughs and a Visor Gunner under the 夜市 arch, 3/4 rockets left.', 'The Lantern Market, level 4 (0, -62).', '"A firework launcher whose rockets weave down a crowded alley, then burst in gold and cinnabar" (ZONE-DESCRIPTION.md).']),
   CB('thunder-talismans', 'Thunder talismans', 9, ['storm_monk', 'crown_hornet'], { ranged: 'thunder', draw: 'ranged', r: 9, spread: 0.2, turn: 0, pitch: 0.0 }, async (M, A) => { A.hold('fire', true); await M.secs(0.5); A.hold('fire', false); await M.frames(6); },
-    ['', 'The Antenna Forest, level 9 (-90, 104).', 'The third ranged weapon: talismans thrown in a fan (thunder in src/game/data/weapons.ts; src/combat/gun.ts).']),
+    ['First person with a thunder talisman in hand: a storm monk at the far end of the Antenna Forest struck for 475, a bolt of lightning beside it, 5/6 talismans left.', 'The Antenna Forest, level 9 (-90, 104).', 'The third ranged weapon: talismans thrown in a fan (thunder in src/game/data/weapons.ts; src/combat/gun.ts).']),
   CB('plunge', 'A plunging strike', 5, ['rat_tough', 'rat_shiv', 'rat_tough'], { r: 3, turn: 0.9, pitch: 0.05 }, async (M, A) => {
     const p = A.g.player; p.vel.y = 13; p.grounded = false; await M.frames(22); await A.tap('attack', M, 3); await M.frames(30);
-  }, ['', 'Taiping Ward, level 5, landing among three Rat Gang thugs.', 'Attack in the air from height slams down and sweeps the ring around the landing (Player.startPlunge, src/actors/player.ts).']),
-  CB('perfect-dodge', 'A perfect dodge', 6, ['visor_blade'], { r: 2.2, turn: 0.9 }, async (M, A, foes) => {
+  }, ['The plunging strike landing: a gold shock ring and white-hot hits on the Rat Gang thugs around the Courier, the loot feed ticking up.', 'Taiping Ward, level 5, landing among three Rat Gang thugs.', 'Attack in the air from height slams down and sweeps the ring around the landing (Player.startPlunge, src/actors/player.ts).']),
+  CB('perfect-dodge', 'A perfect dodge', 6, ['visor_blade'], { r: 2.2, turn: 0.3, zoom: 1.4 }, async (M, A, foes) => {
     const e = foes[0]; await M.until(() => e.st === 'attack', 240); await M.frames(10); await A.tap('dodge', M, 2); await M.frames(8);
-  }, ['', 'The Teahouse Terraces, level 6, under a Neon Visor Blade\'s swing.', 'A dodge at the last instant slows the world and refills stamina (Player.hurt, src/actors/player.ts).']),
+  }, ['Weak: the Courier mid-dodge past a Neon Visor Blade by the Opera Stage; the dodge\'s slow-motion does not read in a still, and the Blade is the small figure behind.', 'The Teahouse Terraces, level 6, under a Neon Visor Blade\'s swing.', 'A dodge at the last instant slows the world and refills stamina (Player.hurt, src/actors/player.ts).']),
 );
 
 // ============================================================ features
@@ -654,44 +662,44 @@ MEDIA_SHOTS.push(
 MEDIA_SHOTS.push(
   // ---- the foes, band by band (spawned unengaged so they stand for the picture)
   CB('band-1-3', 'Enemies, levels 1-3: the Rat Gang and rogue sweepers', 5, ['rat_tough', 'sweeper_bot', 'rat_shiv', 'sweeper_sparker'], lineup(), null,
-    ['', 'Taiping Ward, level 5 (0, 112).', 'The first band, on the start level (LEVELS in src/core/constants.ts; src/game/data/enemies.ts).']),
+    ['Two Rat Gang thugs and two rogue sweepers lined up on the square, a sweeper\'s spark charging on the left.', 'Taiping Ward, level 5 (0, 112).', 'The first band, on the start level (LEVELS in src/core/constants.ts; src/game/data/enemies.ts).']),
   CB('band-4-6', 'Enemies, levels 4-6: the Neon Visors', 4, ['visor_blade', 'market_tough', 'visor_gunner', 'pit_brawler', 'painted_face'], lineup({ spread: 0.36 }), null,
-    ['', 'The Lantern Market, level 4 (0, -62).', 'The Lantern Market and Teahouse Terraces band (src/game/data/enemies.ts).']),
+    ['A Neon Visor Blade, Market Tough, Visor Gunner, Pit Brawler and Painted-Face Assassin under the market\'s lanterns.', 'The Lantern Market, level 4 (0, -62).', 'The Lantern Market and Teahouse Terraces band (src/game/data/enemies.ts).']),
   CB('band-7-9', 'Enemies, levels 7-9: jiangshi and the Iron Rail gang', 3, ['wired_jiangshi', 'iron_rail_cutter', 'paper_bride', 'iron_rail_breaker', 'signal_drone'], lineup({ spread: 0.36 }), null,
-    ['', 'Paper Offering Street, level 3 (0, 124).', '"Things that hop" (LEVELS); the Ghost Alleys and Rail City band (src/game/data/enemies.ts).']),
+    ['Wired jiangshi, a paper bride, Iron Rail Cutter and Breaker and a signal drone in the green of the Ghost Alleys.', 'Paper Offering Street, level 3 (0, 124).', '"Things that hop" (LEVELS); the Ghost Alleys and Rail City band (src/game/data/enemies.ts).']),
   CB('band-10-12', 'Enemies, levels 10-12: the Foundry and the porcelain guard', 8, ['rust_welder', 'porcelain_guard', 'scrap_mech', 'glaze_lancer', 'crane_drone'], lineup({ spread: 0.36, r: 7.5 }), null,
-    ['', 'The Jade Garden, level 8 (0, 142).', 'The Rust Foundry and Cloud Pavilions band (src/game/data/enemies.ts).']),
+    ['Rust welders, porcelain guards, a scavenger mech and a crane drone in the pale Jade Garden.', 'The Jade Garden, level 8 (0, 142).', 'The Rust Foundry and Cloud Pavilions band (src/game/data/enemies.ts).']),
   CB('band-13-15', 'Enemies, levels 13-15: the drowned and the Golden Carp\'s staff', 1, ['drowned_one', 'carp_waiter', 'ghost_soldier', 'carp_bouncer', 'sump_jiangshi'], lineup({ spread: 0.36, r: 7.5 }), null,
-    ['', 'The Sump Dock, level 1 (0, 84).', 'The Sump band: drowned, fort ghosts and Golden Carp staff (src/game/data/enemies.ts).']),
+    ['A Drowned One, a Golden Carp waiter and bouncer, a ghost of the garrison and a bloated jiangshi by the Sump\'s dock.', 'The Sump Dock, level 1 (0, 84).', 'The Sump band: drowned, fort ghosts and Golden Carp staff (src/game/data/enemies.ts).']),
   CB('band-16-20', 'Enemies, levels 16-20: the Crown', 9, ['storm_monk', 'crown_hornet', 'pagoda_warden', 'wire_acolyte', 'coil_warden'], lineup({ spread: 0.36, r: 7.5 }), null,
-    ['', 'The Antenna Forest, level 9 (-90, 104).', 'The Crown band and the endgame (src/game/data/enemies.ts).']),
+    ['Storm monks, a crown hornet, a pagoda warden and a coil warden among the masts of the Antenna Forest.', 'The Antenna Forest, level 9 (-90, 104).', 'The Crown band and the endgame (src/game/data/enemies.ts).']),
   // ---- rares and elites
-  CB('rare', 'A rare: the Rat Gang Big Brother', 5, ['rat_tough'], lineup({ rare: true, r: 4, zoom: 1.2 }), null,
-    ['', 'Taiping Ward, level 5.', 'Each common type has a rare variant with its own name, tint and better loot (rare in src/game/data/enemies.ts; forceRare in balance.ts).']),
-  CB('rare-sweeper', 'A rare: the Gilded Sweeper', 5, ['sweeper_bot'], lineup({ rare: true, r: 4, zoom: 1.2 }), null,
-    ['', 'Taiping Ward, level 5.', 'A rare sweeper in gold (src/game/data/enemies.ts).']),
-  CB('elite-red-pole', 'Elite: Red Pole Kwan', 4, ['red_pole_kwan'], lineup({ r: 5, zoom: 1.2, story: 'mq05_red_pole' }), null,
-    ['', 'The Lantern Market, level 4.', 'The Red Pole is the mq05_red_pole fight; elites carry their own health and damage multipliers (src/game/data/enemies.ts).']),
-  CB('elite-ossuary', 'Elite: the Elder of the Ossuary', 3, ['ossuary_elder'], lineup({ r: 6, zoom: 1.2, pitch: 0.06 }), null,
-    ['', 'Paper Offering Street, level 3.', 'The elite of mq11_ossuary (src/game/data/enemies.ts).']),
-  CB('elite-slag-king', 'Elite: the Slag King', 2, ['slag_king'], lineup({ r: 6, zoom: 1.2, pitch: 0.06, at: [40, -40, Math.PI] }), null,
-    ['', 'The Rust Foundry, level 2 (40, -40).', 'The foundry\'s elite welder (src/game/data/enemies.ts).']),
-  CB('elite-hollow-emperor', 'Elite: the Hollow Emperor', 9, ['hollow_emperor'], lineup({ r: 6, zoom: 1.2, pitch: 0.08, level: 20, story: 'mq22_nine_coils' }), null,
-    ['', 'The Antenna Forest, level 9.', 'An endgame elite on the Crown (src/game/data/enemies.ts).']),
+  CB('rare', 'A rare: the Rat Gang Big Brother', 5, ['rat_tough'], lineup({ rare: true, r: 4.5, zoom: 1.2, turn: 0.28 }), null,
+    ['Rat Gang Big Brother, a rare in a gold-tinted jacket, his own name over his bar.', 'Taiping Ward, level 5.', 'Each common type has a rare variant with its own name, tint and better loot (rare in src/game/data/enemies.ts; forceRare in balance.ts).']),
+  CB('rare-sweeper', 'A rare: the Gilded Sweeper', 5, ['sweeper_bot'], lineup({ rare: true, r: 4.5, zoom: 1.2, turn: 0.28 }), null,
+    ['The Gilded Sweeper, a rare sweeper bot in gold, on the wet stone of the square.', 'Taiping Ward, level 5.', 'A rare sweeper in gold (src/game/data/enemies.ts).']),
+  CB('elite-red-pole', 'Elite: Red Pole Kwan', 4, ['red_pole_kwan'], lineup({ r: 5, zoom: 1.2, turn: 0.28, story: 'mq05_red_pole' }), null,
+    ['Red Pole Kwan, the Neon Visors\' enforcer, red-lit in the market with his name over his bar.', 'The Lantern Market, level 4.', 'The Red Pole is the mq05_red_pole fight; elites carry their own health and damage multipliers (src/game/data/enemies.ts).']),
+  CB('elite-ossuary', 'Elite: the Elder of the Ossuary', 3, ['ossuary_elder'], lineup({ r: 6, zoom: 1.2, turn: 0.28, pitch: 0.06 }), null,
+    ['The Elder of the Ossuary in its robe on the green street, its long bar labelled.', 'Paper Offering Street, level 3.', 'The elite of mq11_ossuary (src/game/data/enemies.ts).']),
+  CB('elite-slag-king', 'Elite: the Slag King', 2, ['slag_king'], lineup({ r: 6, zoom: 1.2, turn: 0.28, pitch: 0.06, at: [40, -40, Math.PI] }), null,
+    ['Weak: the Slag King, White Hot, in the foundry\'s orange light; his name and bar show, but he stands half behind the Courier.', 'The Rust Foundry, level 2 (40, -40).', 'The foundry\'s elite welder (src/game/data/enemies.ts).']),
+  CB('elite-hollow-emperor', 'Elite: the Hollow Emperor', 9, ['hollow_emperor'], lineup({ r: 6, zoom: 1.2, turn: 0.28, pitch: 0.08, level: 20, story: 'mq22_nine_coils' }), null,
+    ['The Hollow Emperor, a robed elite, among the masts of the Crown, its level-20 bar labelled.', 'The Antenna Forest, level 9.', 'An endgame elite on the Crown (src/game/data/enemies.ts).']),
   // ---- bosses
   { id: 'combat/boss-drowned-general', title: 'Boss: the Drowned General', keep: true,
-    async setup(M, A) { await BOSS.drowned(M, A); await M.secs(3); await HS.swing(M, A, 2, 12); },
-    what: '', where: 'The Drowned General\'s hall in the drowned fort, level 1 (-98, -148).', why: 'The first mini dungeon\'s boss (DEFS in src/core/dungeons.ts).' },
+    async setup(M, A) { await BOSS.drowned(M, A); await M.secs(3); BOSS.face(M, A); await HS.swing(M, A, 2, 12); },
+    what: 'Weak: the boss card 沉寨將軍 THE DROWNED GENERAL, "WHO WALKS MY WALL", and his bar over the Courier\'s swing; the General is a dark figure at the back of his hall.', where: 'The Drowned General\'s hall in the drowned fort, level 1 (-98, -148).', why: 'The first mini dungeon\'s boss (DEFS in src/core/dungeons.ts).' },
   { id: 'combat/boss-madam-xu', title: 'Boss: Madam Xu of the Golden Carp', keep: true,
-    async setup(M, A) { await BOSS.start(M, A, 'restaurant'); await M.secs(3); await HS.swing(M, A, 2, 12); },
-    what: '', where: 'The Golden Carp\'s gaming floor, level 1 (130, 172).', why: 'The second mini dungeon\'s boss (DEFS in src/core/dungeons.ts).' },
+    async setup(M, A) { await BOSS.start(M, A, 'restaurant'); await M.secs(3); BOSS.face(M, A); await HS.swing(M, A, 2, 12); },
+    what: 'Weak: Madam Xu\'s card 金鯉徐夫人 over her bar on the gold-lit gaming floor; the room is tight, so the camera sits close behind the Courier and she is hard to make out.', where: 'The Golden Carp\'s gaming floor, level 1 (130, 172).', why: 'The second mini dungeon\'s boss (DEFS in src/core/dungeons.ts).' },
   { id: 'combat/boss-abbot', title: 'Boss: the Abbot of Wires', keep: true,
-    async setup(M, A) { await BOSS.start(M, A, 'pagoda'); await M.secs(3); await HS.swing(M, A, 2, 12); },
-    what: '', where: 'The lowest tier of the server pagoda, under the Crown.', why: 'The third mini dungeon\'s boss (DEFS in src/core/dungeons.ts; PAGODA in src/world/rail.ts).' },
+    async setup(M, A) { await BOSS.start(M, A, 'pagoda'); await M.secs(3); BOSS.face(M, A); await HS.swing(M, A, 2, 12); },
+    what: 'The Abbot of Wires in violet among the pagoda\'s server racks, his card 線院方丈 "I AM THE PRAYER THAT RUNS FOREVER" over his bar.', where: 'The lowest tier of the server pagoda, under the Crown.', why: 'The third mini dungeon\'s boss (DEFS in src/core/dungeons.ts; PAGODA in src/world/rail.ts).' },
   { id: 'combat/dragon', title: 'The Dragon of Nine Coils', keep: true,
-    async setup(M, A) { await BOSS.dragon(M, A); await M.secs(4); },
-    what: '', where: 'The Dragon Crown, level 9, 34 m over the Crown (0, 472, 0), in the typhoon.', why: 'The final boss (mq22_nine_coils; src/core/dragon.ts).' },
+    async setup(M, A) { await BOSS.dragon(M, A); await M.secs(7); BOSS.face(M, A, { pitch: 0.3, zoom: 1.6 }); await M.frames(2); },
+    what: 'The Dragon of Nine Coils, a long coiled body of red and cyan light, wrapping past the Courier on the Dragon Crown, the card 九龍 DRAGON OF NINE COILS, "Cut it apart".', where: 'The Dragon Crown, level 9, 34 m over the Crown (0, 472, 0), in the typhoon.', why: 'The final boss (mq22_nine_coils; src/core/dragon.ts).' },
   { id: 'combat/dragon-landscape', title: 'The Dragon of Nine Coils, landscape', keep: true, views: ['l'],
-    async setup(M, A) { await BOSS.dragon(M, A, { zoom: 1.8, pitch: 0.3 }); await M.secs(6); },
-    what: '', where: 'The Dragon Crown, level 9.', why: 'The final boss in the landscape layout (src/core/dragon.ts).' },
+    async setup(M, A) { await BOSS.dragon(M, A); await M.secs(9); BOSS.face(M, A, { pitch: 0.3, zoom: 1.8, turn: 0.35 }); await M.frames(2); },
+    what: 'The dragon\'s head and coils over the Crown\'s ring in landscape, a lightning strike flashing white beside the Courier, its bar across the top; the red at the screen\'s edges is the hurt vignette.', where: 'The Dragon Crown, level 9.', why: 'The final boss in the landscape layout (src/core/dragon.ts).' },
 );
