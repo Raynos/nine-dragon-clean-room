@@ -50,6 +50,7 @@ class Npc {
   private stool?: THREE.Group;
   constructor(private game: Game, public def: NpcDef, at: V3, faceTo: V3) {
     this.rig = new Rig({ ...LOOKS[def.look] });
+    this.rig.material.uniforms.uNear.value = 1.3;
     this.anim = new Animator(this.rig);
     this.pos.set(at.x, at.y, at.z);
     this.home = this.facing = Math.atan2(faceTo.x - at.x, faceTo.z - at.z);

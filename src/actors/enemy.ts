@@ -225,6 +225,7 @@ export class Enemy implements Target {
     if (cfg.bot) {
       this.group = cfg.bot === 'sweeper' ? buildSweeper(color, this.parts) : buildDrone(color, this.parts);
       this.mat = inkMaterial({ kind: 'char', doubleSide: true });
+      this.mat.uniforms.uNear.value = 1.5;
       this.group.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { m.material = this.mat; m.frustumCulled = false; } });
       if (spec.elite) this.group.scale.setScalar(1.45);
     } else {
@@ -235,6 +236,7 @@ export class Enemy implements Target {
       this.anim.onEvent = (n) => this.onAnim(n);
       this.group = this.rig.group;
       this.mat = this.rig.material;
+      this.mat.uniforms.uNear.value = 1.5;
       if (cfg.weapon) { const w = cfg.weapon(color); this.rig.handR.add(w.group); this.setMat(w.group); }
       if (cfg.offhand) { const w = cfg.offhand(color); this.rig.handL.add(w.group); this.setMat(w.group); }
     }

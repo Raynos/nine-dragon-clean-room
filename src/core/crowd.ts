@@ -40,6 +40,7 @@ class Walker {
     this.target.copy(this.pos);
     this.p = { speed: 0, fwd: 0, side: 0, vy: 0, mode: 'ground', stance: 'unarmed', turn: 0, pitch: 0, vx: 0, vz: 0, facing: this.facing } as AnimParams;
     this.rig.material.uniforms.uDissolve.value = 1;
+    this.rig.material.uniforms.uNear.value = 1.5;
   }
 }
 

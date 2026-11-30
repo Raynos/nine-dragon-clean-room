@@ -87,6 +87,7 @@ in vec4 vParams;
 #ifdef CHAR
   uniform vec3 uFlash; // hit flash
   uniform float uDissolve;
+  uniform float uNear;
 #endif
 
 void main() {
@@ -268,6 +269,12 @@ void main() {
     albedo = mix(albedo, vec3(1.0), clamp(uFlash.x, 0.0, 1.0));
     emissive += uFlash * 0.55;
     emissive += vColor * vParams.x; // glowing trims (visors, seals)
+    // somebody standing between the lens and the Courier thins to a screen-door, then to nothing
+    if (uNear > 0.0) {
+      float cd = distance(vWorld, uCamPos);
+      float th = fract(dot(floor(gl_FragCoord.xy), vec2(0.7548776662, 0.5698402910)));
+      if (cd < uNear * (0.72 + 0.28 * th)) discard;
+    }
     if (uDissolve > 0.0) {
       float dn = vnoise(vWorld.xy * 9.0 + vWorld.z * 7.0);
       if (dn < uDissolve) discard;
@@ -304,6 +311,7 @@ export function inkMaterial(opts: InkOpts): THREE.ShaderMaterial {
   if (opts.kind === 'char') {
     uniforms.uFlash = { value: new THREE.Vector3() };
     uniforms.uDissolve = { value: 0 };
+    uniforms.uNear = { value: 0 };
   }
   if (opts.sway) {
     defines.SWAY = '';
