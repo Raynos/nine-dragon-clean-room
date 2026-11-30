@@ -31,7 +31,9 @@
 //  18 |    6060 |  15.5 |    215 |    571 |      89 |   799 | 143 (t4.6)
 //  19 |    7210 |  16.0 |    248 |    662 |     100 |   902 | 165 (t4.8)
 //  20 |     max |     - |    285 |    767 |     113 |  1020 | 192 (t5.0)
-// Elites x4 hp, x1.4 dmg, x3.5 xp. Bosses x25 hp, x1.6 dmg, x15 xp. Rares use their own muls, x2 xp.
+// Elite / boss types carry their size in hpMul/dmgMul/xpMul (elites ~4x hp, bosses ~25x hp / 1.6x dmg);
+// rollEnemy(opts.elite) promotes a normal type by ELITE (x4 hp, x1.4 dmg, x3.5 xp).
+// Rare variants replace hpMul/dmgMul with their own and give x2 xp.
 
 import type { EnemySpec, EnemyTypeDef, GameState, ItemDef, LootDrop, LootTableDef, PlayerStats, QuestDef, WeaponDef } from './types';
 
@@ -44,6 +46,7 @@ export const MAX_TIER = 5;
 export const KILL_XP_SHARE = 0.55;
 
 export const ELITE = { hp: 4, dmg: 1.4, xp: 3.5, cash: 3, loot: 2 };
+/** hp/dmg/xp are the guide for boss type data; the engine applies only cash/loot */
 export const BOSS = { hp: 25, dmg: 1.6, xp: 15, cash: 8, loot: 3 };
 export const RARE_XP = 2;
 const CRIT_BASE = 0.05;
@@ -155,12 +158,11 @@ export function rollEnemy(type: EnemyTypeDef, level: number | undefined, rng: ()
   const rare = !!type.rare && (opts.forceRare || rng() < type.rare.chance * (opts.rareChanceMul ?? 1));
   const boss = !!type.boss;
   const elite = !boss && (!!type.elite || !!opts.elite);
-  let hp = enemyBaseHp(lv) * type.hpMul;
-  let dmg = enemyBaseDamage(lv) * type.dmgMul;
-  let xp = enemyXp(lv) * type.xpMul;
-  if (elite) { hp *= ELITE.hp; dmg *= ELITE.dmg; xp *= ELITE.xp; }
-  if (boss) { hp *= BOSS.hp; dmg *= BOSS.dmg; xp *= BOSS.xp; }
-  if (rare && type.rare) { hp *= type.rare.hpMul; dmg *= type.rare.dmgMul; xp *= RARE_XP; }
+  // elite / boss types carry their own multipliers; rare multipliers replace the type's
+  let hp = enemyBaseHp(lv) * (rare && type.rare ? type.rare.hpMul : type.hpMul);
+  let dmg = enemyBaseDamage(lv) * (rare && type.rare ? type.rare.dmgMul : type.dmgMul);
+  let xp = enemyXp(lv) * type.xpMul * (rare ? RARE_XP : 1);
+  if (elite && !type.elite) { hp *= ELITE.hp; dmg *= ELITE.dmg; xp *= ELITE.xp; }
   return {
     typeId: type.id,
     archetype: type.archetype,

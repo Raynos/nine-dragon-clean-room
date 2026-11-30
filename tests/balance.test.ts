@@ -85,10 +85,11 @@ describe('damage', () => {
     }
   });
 
-  it('elites have 4x hp, bosses 25x, rares use their multiplier', () => {
+  it('promoted elites have 4x hp; elite/boss types and rares use their own multipliers', () => {
     const base = B.rollEnemy(mob(), 10, half).maxHp;
     expect(B.rollEnemy(mob(), 10, half, { elite: true }).maxHp / base).toBeCloseTo(4, 1);
-    expect(B.rollEnemy(mob({ boss: true }), 10, half).maxHp / base).toBeCloseTo(25, 1);
+    expect(B.rollEnemy(mob({ elite: true, hpMul: 4 }), 10, half, { elite: true }).maxHp / base).toBeCloseTo(4, 1);
+    expect(B.rollEnemy(mob({ boss: true, hpMul: 25 }), 10, half).maxHp / base).toBeCloseTo(25, 1);
     const rare = B.rollEnemy(mob({ rare: { name: 'R', zh: '', hpMul: 2, dmgMul: 1.5, tint: '#f00', chance: 0 } }), 10, half, { forceRare: true });
     expect(rare.rare).toBe(true);
     expect(rare.name).toBe('R');

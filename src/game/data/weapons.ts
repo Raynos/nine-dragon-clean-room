@@ -103,3 +103,6 @@ export const WEAPON_PATTERNS: Record<WeaponId, WeaponPattern> = {
 
 /** Main-quest order the weapons arrive in. */
 export const WEAPON_ORDER: WeaponId[] = ['jian', 'crossbow', 'guandao', 'firework', 'ropedart', 'thunder'];
+
+/** Smith materials for tier 1->2, 2->3, 3->4, 4->5 (item ids in data/items.ts). */
+export const UPGRADE_MATERIALS = ['mat_scrap', 'mat_neon_tube', 'mat_jade_chip', 'mat_dragon_scale'];

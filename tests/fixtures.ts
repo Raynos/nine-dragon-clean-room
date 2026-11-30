@@ -13,8 +13,8 @@ export function fixtureContent(): Content {
     enemies: [
       { id: 'rat', archetype: 'thug', name: 'Rat Gang Thug', zh: '鼠', minLevel: 1, maxLevel: 3, hpMul: 1, dmgMul: 1, poise: 0.1, xpMul: 1, lootTable: 'rat', rare: { name: 'King Rat', zh: '鼠王', hpMul: 2, dmgMul: 1.3, tint: '#ff3355', chance: 0.05 } },
       { id: 'sweeper', archetype: 'sweeper', name: 'Sweeper', zh: '掃', minLevel: 2, maxLevel: 3, hpMul: 0.8, dmgMul: 1, poise: 0.3, xpMul: 1, lootTable: 'rat' },
-      { id: 'brute', archetype: 'triad_brute', name: 'Red Pole', zh: '紅棍', minLevel: 5, maxLevel: 6, hpMul: 1, dmgMul: 1, poise: 0.5, xpMul: 1, lootTable: 'rat', elite: true },
-      { id: 'general', archetype: 'boss_general', name: 'Drowned General', zh: '將', minLevel: 15, maxLevel: 15, hpMul: 1, dmgMul: 1, poise: 1, xpMul: 1, lootTable: 'rat', boss: true },
+      { id: 'brute', archetype: 'triad_brute', name: 'Red Pole', zh: '紅棍', minLevel: 5, maxLevel: 6, hpMul: 4, dmgMul: 1.4, poise: 0.5, xpMul: 4, lootTable: 'rat', elite: true },
+      { id: 'general', archetype: 'boss_general', name: 'Drowned General', zh: '將', minLevel: 15, maxLevel: 15, hpMul: 25, dmgMul: 1.6, poise: 1, xpMul: 15, lootTable: 'rat', boss: true },
     ],
     spawns: [
       { id: 'rats', level: 5, place: 'rat_alley', radius: 10, types: [{ typeId: 'rat', weight: 1 }], count: 5, respawnSec: 30 },
