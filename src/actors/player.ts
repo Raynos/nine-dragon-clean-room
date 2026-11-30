@@ -682,6 +682,7 @@ export class Player {
   // ---- umbrella
   private startGlide() {
     this.st = 'glide'; this.stT = 0;
+    this.game.input.consume('jump', 1); // the press that opened it must not fold it
     this.endAttack();
     this.vel.y = Math.max(this.vel.y, -6);
     this.game.sfx('umbrella', this.pos, 0.8);
@@ -706,7 +707,8 @@ export class Player {
     if (this.glideDist > 10) { g.rpg.dispatch({ type: 'traversed', kind: 'glide', amount: this.glideDist }); this.glideDist = 0; }
     if (Math.random() < dt * 14) g.fx.one(1, this.pos.x + (Math.random() - 0.5) * 2.2, this.pos.y + 2.5, this.pos.z + (Math.random() - 0.5) * 2.2, 0, -1, 0, 0.5, 0.03, 0.0, 0xcfe0ff, 1.2);
     if (this.grounded) { this.st = 'move'; return; }
-    if (!inp.isHeld('jump') || this.glideBlocked || this.stamina <= 0) { this.st = 'move'; this.airT = 0; g.sfx('umbrellaClose', this.pos, 0.5); return; }
+    // the umbrella stays open on its own (a thumb has a camera to mind): another tap of jump folds it
+    if ((this.stT > 0.25 && inp.consume('jump')) || this.glideBlocked || this.stamina <= 0) { this.st = 'move'; this.airT = 0; g.sfx('umbrellaClose', this.pos, 0.5); return; }
     if (inp.consume('dodge') && this.heightAbove() > 9) return this.startDive();
     if (inp.consume('grapple') && this.grappleTarget && this.grappleCd <= 0) return this.startZip(this.grappleTarget);
     if (inp.consume('attack') && this.drawn === 'melee' && this.heightAbove() > 2.6) return this.startPlunge();

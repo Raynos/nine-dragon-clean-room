@@ -336,7 +336,7 @@ export class World {
         break;
       }
       case 'quest_available': this.trkKey = ''; break;
-      case 'ability': hud.toast(e.ability === 'grapple' ? 'Wrist grapple unlocked' : e.ability === 'glide' ? 'Umbrella glide unlocked: hold jump in the air' : 'The Dragon Line answers you', 0x2dffa8); this.refreshThings(); break;
+      case 'ability': hud.toast(e.ability === 'grapple' ? 'Wrist grapple unlocked' : e.ability === 'glide' ? 'Umbrella glide unlocked: hold jump in the air, tap to fold' : 'The Dragon Line answers you', 0x2dffa8); this.refreshThings(); break;
       case 'weapon': { const w = this.game.rpg.content.weapons[e.weapon]; hud.banner(w.zh, w.name, e.tier > 1 ? `Tier ${e.tier}` : 'New weapon'); break; }
       case 'collectible': hud.toast(`${e.have} / ${e.of} collected`, 0xffd060); break;
       case 'loot': if (e.pos) this.game.fx.sparkle(e.pos as THREE.Vector3, 0xffd27a, 10, 1.2); break;
