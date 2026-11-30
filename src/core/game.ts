@@ -323,7 +323,7 @@ export class Game {
     const sp = Math.hypot(pl.vel.x, pl.vel.z);
     cam.speedFov = damp(cam.speedFov, pl.speedLines * 16 + (pl.sprinting ? 4 : 0), 5, real);
     cam.setFirstPerson(pl.drawn === 'ranged' && !pl.dead && !pl.busy);
-    pl.bodyVisible = cam.fp < 0.72;
+    pl.bodyVisible = cam.fp < 0.72 && (cam.dist > 0.85 || cam.fp > 0.05);
     cam.update(real, pl.pos, pl.eyeH, aspect, { yaw: Math.atan2(-pl.vel.x, -pl.vel.z), speed: inp.device === 'desktop' ? 0 : sp });
     this.gun.update(dt, real);
     shared.uCamPos.value.copy(cam.cam.position);
