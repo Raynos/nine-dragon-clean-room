@@ -240,7 +240,8 @@ class Autopilot {
       else if (this.convoN) { this.convo.clear(); this.convoN = 0; }
       const f = this.fallWatch;
       if (f) {
-        if (pl.pos.y < f.minY && !pl.mount) { this.anomaly(`fell after warp (${f.why}): y ${pl.pos.y.toFixed(1)} < ${f.minY.toFixed(1)} at ${fmt(pl.pos)}, L${g.level}`); this.fallWatch = null; }
+        if (floorY(g.level) < f.minY) this.fallWatch = null; // a ride took the Courier to a lower level: not a fall
+        else if (pl.pos.y < f.minY && !pl.mount) { this.anomaly(`fell after warp (${f.why}): y ${pl.pos.y.toFixed(1)} < ${f.minY.toFixed(1)} at ${fmt(pl.pos)}, L${g.level}`); this.fallWatch = null; }
         else if (g.time > f.until) this.fallWatch = null;
       }
       this.watchdog();
