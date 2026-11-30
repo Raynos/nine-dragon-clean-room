@@ -532,27 +532,28 @@ MEDIA_SHOTS.push(
     await M.secs(1);
     await A.tap('grapple', M, 2);
     await M.frames(12);
-  }, ['', 'Nine Dragon Square, level 5, zipping up toward the canopy.', '"The wrist grapple: hook any sign, mast or balcony and swing up the side of the city" (ZONE-DESCRIPTION.md, Getting around); Player.startZip in src/actors/player.ts.']),
+  }, ['The Courier mid-zip, pulled up off the square toward a grapple point by the Wishing Banyan, the canopy ring overhead.', 'Nine Dragon Square, level 5, zipping up toward the canopy.', '"The wrist grapple: hook any sign, mast or balcony and swing up the side of the city" (ZONE-DESCRIPTION.md, Getting around); Player.startZip in src/actors/player.ts.']),
   FE('umbrella-glide', 'The umbrella glide', async (M, A) => {
-    const p = await FS.air(M, A, 6, -60, -60, Math.PI * 0.75, 14, 'mq09_dive');
+    const p = await FS.air(M, A, 6, -30, -30, Math.PI * 0.25, 5, 'mq09_dive');
     p.startGlide();
-    M.cam({ yaw: Math.PI * 0.75 + Math.PI, pitch: -0.12, zoom: 1.3 });
-    await M.secs(1.2);
-  }, ['', 'Over the Teahouse Terraces, level 6, gliding toward the Throat.', '"The umbrella glide: open it to drift down" (ZONE-DESCRIPTION.md); Tea Master Lu teaches it in mq08_umbrella (Player.tickGlide).']),
+    M.cam({ yaw: Math.PI * 0.25 + Math.PI + 0.5, pitch: -0.05, zoom: 1.3 });
+    await M.secs(0.6);
+  }, ['The red umbrella open over the Courier, drifting off the terrace\'s railing above the Throat, the line "九龍喉 · NINE LEVELS OF NEON MIST BELOW" fading in over the frame.', 'Off the Leap on the Teahouse Terraces, level 6 (-30, -30), gliding out over the Throat.', '"The umbrella glide: open it to drift down" (ZONE-DESCRIPTION.md); Tea Master Lu teaches it in mq08_umbrella (Player.tickGlide).']),
   FE('freefall', 'The freefall dive down the Throat', async (M, A) => {
     const p = await FS.air(M, A, 8, 8, 8, 0, 6, 'mq09_dive');
     p.teleport(8, A.floorY(8) - 10, 8, 0);
     p.startDive();
     M.cam({ yaw: Math.PI, pitch: -0.9, zoom: 1.4 });
     await M.secs(0.9);
-  }, ['', 'Inside the Dragon\'s Throat, falling past level 7.', '"The freefall: dive a well through level after level" (ZONE-DESCRIPTION.md); the dive and its speed lines are Player.tickDive.']),
+  }, ['Diving head first down the Throat, the ring of Rail City\'s rim around the Courier and its banner, 軌城 RAIL CITY, "Level 7 of 9", as the level streams in.', 'Inside the Dragon\'s Throat, falling past level 7.', '"The freefall: dive a well through level after level" (ZONE-DESCRIPTION.md); the dive and its speed lines are Player.tickDive.']),
   FE('monorail-station', 'The monorail at Southern Cross', async (M, A) => {
     A.clear(); A.story('mq12_monorail');
-    await A.go(7, 20, 101, -Math.PI / 2, { dy: 14 });
-    FS.train(A, -40);
-    M.cam({ yaw: Math.PI / 2 + 0.35, pitch: 0.0, zoom: 1.5 });
-    await M.secs(3);
-  }, ['', 'Southern Cross Station, level 7, on the platform as the train pulls in.', '"A monorail runs through a tower: ride it, or fight on its roof" (ZONE-DESCRIPTION.md); the loop and stations are RAIL and RAIL_STATIONS in src/world/rail.ts.']),
+    await A.goTo('station_south', 6, 5, -Math.PI / 2);
+    FS.train(A, -45);
+    const f = A.floorY(7) + 14;
+    M.cam({ pos: [16, f + 4, 104], at: [-12, f + 1.5, 92], fov: 70 });
+    await M.secs(2.6);
+  }, ['The monorail pulled in at Southern Cross: its cars along the lit deck, the station\'s name board and Conductor Pang waiting on the platform.', 'Southern Cross Station, level 7, on the platform as the train pulls in.', '"A monorail runs through a tower: ride it, or fight on its roof" (ZONE-DESCRIPTION.md); the loop and stations are RAIL and RAIL_STATIONS in src/world/rail.ts.']),
   FE('monorail-roof', 'Riding the monorail\'s roof', async (M, A) => {
     A.clear(); A.story('mq12_monorail');
     await A.go(7, 0, 92, Math.PI / 2, { dy: 14 });
@@ -563,83 +564,85 @@ MEDIA_SHOTS.push(
     A.g.player.teleport(v.x, v.y + 0.1, v.z, Math.PI / 2);
     M.cam({ yaw: -Math.PI / 2 + 0.5, pitch: -0.12, zoom: 1.4 });
     await M.secs(2);
-  }, ['', 'On the middle car\'s roof, level 7, crossing the south avenue at speed.', '"Ride it, or fight on its roof" (ZONE-DESCRIPTION.md); the roof is a moving physics platform (Train in src/core/rides.ts).']),
+  }, ['Standing on the middle car\'s roof as the train runs into Southern Cross, its neon trim under the Courier\'s feet and the station\'s banner 南十字站 overhead.', 'On the middle car\'s roof, level 7, crossing the south avenue at speed.', '"Ride it, or fight on its roof" (ZONE-DESCRIPTION.md); the roof is a moving physics platform (Train in src/core/rides.ts).']),
   FE('cable-car', 'The cable car down the Throat', async (M, A) => {
     A.clear(); A.story('mq06_terraces');
     await A.go(6, 2, 40.6, Math.PI);
     A.g.rides.cable.board(0);
     M.cam({ yaw: 0.9, pitch: -0.1, zoom: 1.6 });
     await M.secs(5);
-  }, ['', 'The cable car from the Teahouse Terraces rim (6) down through the Throat to the Lantern Market (4).', 'One of the city\'s rides (CABLE in src/world/rail.ts; CableCar in src/core/rides.ts).']),
+  }, ['The cable car\'s gondola hanging in the Throat with the Courier aboard, Taiping Ward\'s banner 太平坊 up as it passes level 5, the lit wells\' walls all round.', 'The cable car from the Teahouse Terraces rim (6) down through the Throat to the Lantern Market (4).', 'One of the city\'s rides (CABLE in src/world/rail.ts; CableCar in src/core/rides.ts).']),
   FE('crown-lift', 'The vein lift up to the Dragon Crown', async (M, A) => {
     A.clear(); A.story('mq22_nine_coils');
     await A.go(9, 10.9, -4, Math.PI);
     A.g.rides.lift.board();
     M.cam({ yaw: 0.6, pitch: 0.15, zoom: 1.5 });
     await M.secs(3.5);
-  }, ['', 'The lift from the pagoda hub (level 9) up the vein to the Dragon Crown.', 'The last climb before the final boss (Lift in src/core/rides.ts; PAGODA.crownY in src/world/rail.ts).']),
+  }, ['The lift\'s violet disc carrying the Courier up the vein from the pagoda hub, sparks falling off it, the crown\'s towers around.', 'The lift from the pagoda hub (level 9) up the vein to the Dragon Crown.', 'The last climb before the final boss (Lift in src/core/rides.ts; PAGODA.crownY in src/world/rail.ts).']),
   FE('dragon-line-dock', 'A Dragon Line dock', async (M, A) => {
     A.clear(); A.story('mq14_foundry');
     const d = A.at('dock_2');
-    await A.go(2, d.x + 6, d.z + 6, MS.ang(d.x + 6, d.z + 6, d.x, d.z));
-    M.cam({ yaw: MS.ang(d.x + 6, d.z + 6, d.x, d.z) + Math.PI + 0.3, pitch: 0.05, zoom: 1.3 });
+    await A.go(2, d.x + 2.5, d.z + 2.5, MS.ang(d.x + 2.5, d.z + 2.5, d.x, d.z));
+    M.cam({ pos: [d.x + 9, d.y + 5, d.z + 9], at: [d.x, d.y + 2, d.z], fov: 62 });
     await M.secs(1.2);
-  }, ['', 'The Dragon Line dock on the Rust Foundry, level 2.', '"The Dragon Line: fast travel between the levels you have found" (ZONE-DESCRIPTION.md, Getting around); docks are dock_1..dock_9 (src/game/data/interactables.ts).']),
+  }, ['The Rust Foundry\'s Dragon Line dock: a gold frame on the rim with a column of green light rising from it and green lamps around, the "Call the Dragon Line" button up.', 'The Dragon Line dock on the Rust Foundry, level 2.', '"The Dragon Line: fast travel between the levels you have found" (ZONE-DESCRIPTION.md, Getting around); docks are dock_1..dock_9 (src/game/data/interactables.ts).']),
   FE('dragon-line-ride', 'Riding the Dragon Line', async (M, A) => {
     A.clear(); A.story('mq14_foundry');
     await A.go(5, 35, -35, MS.ang(35, -35, 38, -38));
     M.cam({ yaw: MS.ang(35, -35, 38, -38) + Math.PI + 0.3, pitch: 0.0, zoom: 1.3 });
     await M.secs(0.5);
     A.g.travel(2);
-    await M.frames(14);
-  }, ['', 'At the level 5 dock (38, -38), the instant the Dragon Line is called to the Rust Foundry.', 'The line\'s green burst and the fade cover the level change (Game.travel, src/core/game.ts).']),
+    await M.frames(4);
+  }, ['The moment the Dragon Line is called: a green ring bursts out round the Courier and sparks rise before the fade.', 'At the level 5 dock (38, -38), the instant the Dragon Line is called to the Rust Foundry.', 'The line\'s green burst and the fade cover the level change (Game.travel, src/core/game.ts).']),
   // ---- the stack itself
   FE('sky-screen', 'The sky screen overhead', async (M, A) => {
     A.clear(); A.story('mq05_red_pole');
     await A.go(4, 0, -60, Math.PI);
-    M.cam({ yaw: 0, pitch: 0.75, zoom: 1.2 });
+    const f = A.floorY(4);
+    M.cam({ pos: [0, f + 2, -52], at: [0, f + 40, -90], fov: 70 });
     await M.secs(1.2);
-  }, ['', 'The Lantern Market, level 4, looking straight up.', '"Every level feels like the ground: a real street, a sky screen overhead" (ZONE-DESCRIPTION.md, Shape); THEMES in src/world/theme.ts give each level its sky.']),
+  }, ['Weak: looking straight up under the market\'s gate: its 夜市 neon, lanterns and wires; the sky screen itself is mostly behind the arch.', 'The Lantern Market, level 4, looking straight up.', '"Every level feels like the ground: a real street, a sky screen overhead" (ZONE-DESCRIPTION.md, Shape); THEMES in src/world/theme.ts give each level its sky.']),
   FE('levels-below', 'The levels below, down the Throat', async (M, A) => {
     A.clear(); A.story('mq07_opera');
-    await A.go(6, 0, 44, Math.PI);
-    M.cam({ yaw: 0, pitch: -0.7, zoom: 1.6 });
+    await A.go(6, -33, 33, Math.PI * 0.75);
+    const f = A.floorY(6);
+    M.cam({ pos: [-30, f + 6, 30], at: [0, f - 100, 0], fov: 72 });
     await M.secs(1.5);
-  }, ['', 'The Throat\'s south rim on the Teahouse Terraces, level 6, looking down.', 'Only the level you stand on is built in full; the others show as lit shaft impostors (City in src/world/city.ts, shaft.ts).']),
+  }, ['Straight down over the rim\'s railing: the Heart Pavilion\'s roof on level 5 far below, the Throat\'s walls lit with the windows of the levels between.', 'The Throat\'s south rim on the Teahouse Terraces, level 6, looking down.', 'Only the level you stand on is built in full; the others show as lit shaft impostors (City in src/world/city.ts, shaft.ts).']),
   // ---- the world's life
   FE('crowd', 'The market crowd', async (M, A) => {
     A.clear(); A.story('mq05_red_pole'); A.natural(true);
     await A.go(4, 0, -50, Math.PI);
     M.cam({ yaw: 0.1, pitch: -0.05, zoom: 1.6 });
     await M.secs(6);
-  }, ['', 'The Lantern Market street, level 4.', '"Alive and dense" (README.md, The bar); walkers fill the streets of the active level (Crowd in src/core/crowd.ts).']),
-  FE('lantern-festival', 'Happening: the Lantern Festival', (M, A) => FS.happening(M, A, 'lantern_festival', 5, 0, 120, Math.PI, { pitch: 0.2 }),
-    ['', 'Nine Dragon Square, level 5, during the Lantern Festival.', '"Lanterns go up the length of the street and riddles hang under every one" (src/game/data/happenings.ts).']),
+  }, ['Walkers on the market street by the 夜市 gate, the Courier among them under the lantern lines.', 'The Lantern Market street, level 4.', '"Alive and dense" (README.md, The bar); walkers fill the streets of the active level (Crowd in src/core/crowd.ts).']),
+  FE('lantern-festival', 'Happening: the Lantern Festival', (M, A) => FS.happening(M, A, 'lantern_festival', 5, 0, 120, Math.PI, { pitch: 0.2, secs: 1.3 }),
+    ['The festival\'s banner, 元宵燈會 LANTERN FESTIVAL, "Lanterns go up the length of the street and riddles hang under every one", over the square, its tracker card under the quest.', 'Nine Dragon Square, level 5, during the Lantern Festival.', '"Lanterns go up the length of the street and riddles hang under every one" (src/game/data/happenings.ts).']),
   FE('ghost-procession', 'Happening: the Ghost Procession', (M, A) => FS.happening(M, A, 'ghost_procession', 3, 0, 124, Math.PI, { secs: 6 }),
-    ['', 'Paper Offering Street, level 3.', '"A wedding of the dead hops down Paper Offering Street" (src/game/data/happenings.ts).']),
+    ['A paper bride hopping in beside the Courier on Paper Offering Street, the Ghost Procession\'s tracker ("Break up the ghost wedding") under the quest.', 'Paper Offering Street, level 3.', '"A wedding of the dead hops down Paper Offering Street" (src/game/data/happenings.ts).']),
   FE('market-rush', 'Happening: the Midnight Rush', (M, A) => FS.happening(M, A, 'market_rush', 4, 0, -50, Math.PI, { secs: 5 }),
-    ['', 'The Lantern Market, level 4.', '"A crate of contraband neon lands in the market. Every stall-holder, thief and tough on the level goes for it" (src/game/data/happenings.ts).']),
+    ['The Midnight Rush\'s tracker ("Beat back the looters") under the quest card, the Courier at the market gate with a tough on the right.', 'The Lantern Market, level 4.', '"A crate of contraband neon lands in the market. Every stall-holder, thief and tough on the level goes for it" (src/game/data/happenings.ts).']),
   FE('triad-raid', 'Happening: a Neon Visor raid', (M, A) => FS.happening(M, A, 'triad_raid', 6, 0, -76, Math.PI, { secs: 5 }),
-    ['', 'The Teahouse Terraces, level 6.', '"Visor crews sweep the street to collect protection money" (src/game/data/happenings.ts).']),
+    ['A Visor crew round the Courier on the terrace by the Opera Stage, the raid\'s tracker ("Send the Visor crew packing") at the right.', 'The Teahouse Terraces, level 6.', '"Visor crews sweep the street to collect protection money" (src/game/data/happenings.ts).']),
   FE('steam-burst', 'Happening: the Steam Burst', (M, A) => FS.happening(M, A, 'steam_burst', 2, 40, -40, Math.PI, { secs: 4 }),
-    ['', 'The Rust Foundry, level 2.', '"The pumps choke and the pipes blow. White steam fills the streets" (src/game/data/happenings.ts).']),
+    ['Steam and a welder\'s flare glowing white beside the Courier in the foundry, the Steam Burst\'s tracker ("Cut down the welders in the steam") at the right.', 'The Rust Foundry, level 2.', '"The pumps choke and the pipes blow. White steam fills the streets" (src/game/data/happenings.ts).']),
   FE('typhoon-signal', 'Happening: Typhoon Signal No. 10', (M, A) => FS.happening(M, A, 'typhoon', 9, -90, 104, Math.PI, { secs: 4, pitch: 0.12 }),
-    ['', 'The Antenna Forest, level 9.', '"Rain goes sideways, the antennas scream, and no umbrella will hold" (src/game/data/happenings.ts); the storm is Weather\'s typhoon (src/core/weather.ts).']),
+    ['Typhoon Signal No. 10\'s tracker ("Silence the monks calling the storm") over the Antenna Forest, the rain driving across the masts.', 'The Antenna Forest, level 9.', '"Rain goes sideways, the antennas scream, and no umbrella will hold" (src/game/data/happenings.ts); the storm is Weather\'s typhoon (src/core/weather.ts).']),
   // ---- story and RPG
   FE('dragon-seal', 'A Dragon Seal', async (M, A) => {
     A.clear(); A.story('mq05_red_pole');
-    const s = A.g.world.things.find((t) => t.def.id === 'seal_4');
-    await A.go(4, s.pos.x, s.pos.z + 5, Math.PI);
+    const s = A.at('market_cross'); s.z -= 6;
+    await A.go(4, s.x, s.z + 5, Math.PI);
     M.cam({ yaw: 0.25, pitch: 0.02, zoom: 1.2 });
     await M.secs(1.2);
-  }, ['', 'The Dragon Seal at the Market Cross, level 4.', 'One seal per level; relighting them is the main story\'s spine (seal_1..seal_9 in src/game/data/interactables.ts).']),
+  }, ['The Dragon Seal\'s marker at the Market Cross ahead of the Courier, the level\'s banner 燈籠夜市 LANTERN MARKET, "Discovered", overhead.', 'The Dragon Seal at the Market Cross, level 4.', 'One seal per level; relighting them is the main story\'s spine (seal_1..seal_9 in src/game/data/interactables.ts).']),
   FE('dungeon-door', 'A mini dungeon\'s door', async (M, A) => {
     A.clear(); A.story('mq19_fort');
-    const d = A.g.world.things.find((t) => t.def.id === 'door_fort');
-    await A.go(1, d.pos.x + 4, d.pos.z + 6, MS.ang(d.pos.x + 4, d.pos.z + 6, d.pos.x, d.pos.z));
-    M.cam({ yaw: MS.ang(d.pos.x + 4, d.pos.z + 6, d.pos.x, d.pos.z) + Math.PI, pitch: 0.05, zoom: 1.3 });
+    const d = A.at('fort_breach'), x = d.x + 4, z = d.z + 6;
+    await A.go(1, x, z, MS.ang(x, z, d.x, d.z));
+    M.cam({ yaw: MS.ang(x, z, d.x, d.z) + Math.PI, pitch: 0.05, zoom: 1.3 });
     await M.secs(1.2);
-  }, ['', 'The breach in the drowned fort\'s wall, level 1.', '"Three mini dungeons" (ZONE-DESCRIPTION.md, Quests); the fort is the first (DEFS in src/core/dungeons.ts).']),
+  }, ['The breach in the drowned fort\'s wall, its banner 寨缺 FORT BREACH, "Discovered", over the Sump\'s dark street.', 'The breach in the drowned fort\'s wall, level 1.', '"Three mini dungeons" (ZONE-DESCRIPTION.md, Quests); the fort is the first (DEFS in src/core/dungeons.ts).']),
   FE('loot', 'Loot from a kill', async (M, A) => {
     A.clear(); A.story('mq05_red_pole'); A.god(true);
     await A.go(4, 0, -62, Math.PI);
@@ -649,14 +652,16 @@ MEDIA_SHOTS.push(
     await M.secs(0.3);
     e.hp = 1;
     await HS.swing(M, A, 1, 30);
-  }, ['', 'The Lantern Market, level 4, as a Market Tough falls.', 'Kills drop cash and items by loot table (RPG.applyDrops, src/game/rpg.ts; tables in src/game/data/loot.ts).']),
+  }, ['The hit that drops a Market Tough: damage numbers, the body falling, and its XP and cash in the left-hand feed.', 'The Lantern Market, level 4, as a Market Tough falls.', 'Kills drop cash and items by loot table (RPG.applyDrops, src/game/rpg.ts; tables in src/game/data/loot.ts).']),
   FE('heal', 'Drinking a remedy', async (M, A) => {
     await square(M, A, 'mq05_red_pole');
     A.g.rpg.state.hp = Math.round(A.g.rpg.stats().maxHp * 0.4);
+    A.g.rpg.giveItem('egg_tart', 3);
     await M.secs(0.3);
+    A.hideClutter();
     await A.tap('heal', M, 2);
-    await M.frames(20);
-  }, ['', 'Nine Dragon Square, level 5, at 40% health.', 'The heal button drinks the best remedy in the bag (Game.usePotion, src/core/game.ts; items in src/game/data/items.ts).']),
+    await M.frames(10);
+  }, ['An Egg Tart eaten at 40% health: the "+ Egg Tart" toast in green and green sparks round the Courier\'s feet.', 'Nine Dragon Square, level 5, at 40% health.', 'The heal button drinks the best remedy in the bag (Game.usePotion, src/core/game.ts; items in src/game/data/items.ts).']),
 );
 
 MEDIA_SHOTS.push(
