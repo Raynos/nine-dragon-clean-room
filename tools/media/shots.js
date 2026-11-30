@@ -284,25 +284,25 @@ const PLD = ['p', 'l', 'd'];
 /** stand at the square at stage `q` (default the second main quest) with the camera behind */
 const square = async (M, A, q = 'mq02_rats', o = {}) => {
   A.clear(); A.story(q);
-  await A.go(5, o.x ?? 6, o.z ?? 118, o.yaw ?? Math.PI);
-  M.cam({ yaw: (o.yaw ?? Math.PI) + Math.PI, pitch: -0.08, zoom: 1.2 });
+  await A.go(5, o.x ?? 0, o.z ?? 118, o.yaw ?? Math.PI);
+  M.cam({ yaw: (o.yaw ?? Math.PI) + Math.PI, pitch: -0.06, zoom: 1.4 });
   await M.secs(1);
 };
 
 MEDIA_SHOTS.push(
   HU('title', 'The title card', PLD, async (M, A) => { await M.secs(3); },
-    ['', 'A new game, before the first tap (index.html #boot, src/ui/title.ts).', 'The title card is in index.html so it is the very first frame; once the city is built the camera circles the Courier behind it (src/ui/title.ts).'], { titleCard: true }),
+    ['The title card: 九龍疊城 in tall gold, NINE DRAGON STACK under it and a TAP TO BEGIN plate, over the live square with the Courier standing in the rain.', 'A new game, before the first tap (index.html #boot, src/ui/title.ts).', 'The title card is in index.html so it is the very first frame; once the city is built the camera circles the Courier behind it (src/ui/title.ts).'], { titleCard: true }),
   HU('explore', 'Exploring: the HUD at rest', PLD, async (M, A) => { await square(M, A); A.natural(true); await M.secs(1.5); },
-    ['', 'Nine Dragon Square, level 5, at the second main quest.', 'Portrait and landscape are tuned for iOS Safari with the landscape layout after Genshin Impact; desktop is an MMO bar (README.md, Platforms; src/ui/hud.ts, hud.css).']),
+    ['The HUD at rest: level badge, health and stamina top left (bottom centre in landscape and desktop), the minimap and the tracked quest card at the right, the thumb stick and the 攻 attack, 技 skill, 閃 dodge, 躍 jump and 鉤 grapple buttons; desktop swaps the buttons for a skill bar.', 'Nine Dragon Square, level 5, at the second main quest.', 'Portrait and landscape are tuned for iOS Safari with the landscape layout after Genshin Impact; desktop is an MMO bar (README.md, Platforms; src/ui/hud.ts, hud.css).']),
   HU('combat', 'In a fight', PLD, async (M, A) => {
     A.clear(); A.story('mq02_rats'); A.god(true);
-    await A.go(5, 112, -46, Math.PI);
-    M.cam({ yaw: 0.35, pitch: -0.12, zoom: 1.1 });
+    await A.go(5, 0, 112, Math.PI);
+    M.cam({ yaw: 0.45, pitch: -0.12, zoom: 1.25 });
     HS.foes(A, ['rat_tough', 'rat_shiv', 'rat_tough'], 4.5);
     await M.secs(0.6);
     await HS.swing(M, A, 3, 12);
     await M.secs(0.15);
-  }, ['', 'Rat Alley, level 5 (112, -46), three Rat Gang foes.', 'Enemy bars float over the foes in the fight (Hud.update, src/ui/hud.ts); damage numbers rise off each hit.'], { keep: true }),
+  }, ['Mid-combo against three Rat Gang thugs: a jian arc, gold damage numbers, an enemy\'s name and bar over it, and the XP and cash feed at the left as one falls.', 'Taiping Ward, level 5 (0, 112), three Rat Gang foes.', 'Enemy bars float over the foes in the fight (Hud.update, src/ui/hud.ts); damage numbers rise off each hit.'], { keep: true }),
   HU('crossbow-aim', 'First person with the crossbow', PLD, async (M, A) => {
     A.clear(); A.story('mq07_opera'); A.god(true);
     await A.go(6, 0, -70, Math.PI);
@@ -311,32 +311,32 @@ MEDIA_SHOTS.push(
     M.cam({ yaw: 0, pitch: 0.02 });
     A.hold('aim', true);
     await M.secs(1.2);
-  }, ['', 'Teahouse Terraces, level 6 (0, -70), two Neon Visors ahead.', '"With a ranged weapon in hand the game goes first person, like PUBG Mobile" (README.md, Camera); src/actors/camera.ts and src/combat/gun.ts.'], { keep: true }),
+  }, ['First person with the repeating crossbow raised and aimed, two Neon Visors by the Opera Stage in the sight, the bolt count (10/10) and the fire button 射 in red.', 'Teahouse Terraces, level 6 (0, -70), two Neon Visors ahead.', '"With a ranged weapon in hand the game goes first person, like PUBG Mobile" (README.md, Camera); src/actors/camera.ts and src/combat/gun.ts.'], { keep: true }),
   HU('boss', 'A dungeon boss and its bar', PLD, async (M, A) => {
     await BOSS.drowned(M, A);
     await M.secs(3.2);
     await HS.swing(M, A, 2, 12);
-  }, ['', 'The Drowned General\'s hall in the drowned fort, level 1 (-98, -148).', 'Each mini dungeon ends in a boss with phases and its own bar (src/core/dungeons.ts).'], { keep: true }),
+  }, ['The boss\'s name card, 沉寨將軍 THE DROWNED GENERAL, "WHO WALKS MY WALL", over his bar at the top, the Courier swinging in the hall below; the boss is small in the back of the frame.', 'The Drowned General\'s hall in the drowned fort, level 1 (-98, -148).', 'Each mini dungeon ends in a boss with phases and its own bar (src/core/dungeons.ts).'], { keep: true }),
   HU('dialogue', 'A conversation', PLD, async (M, A) => {
     A.clear(); A.story('mq01_courier');
     await HS.talk(M, A, 5, 'granny_mei', { x: -40, z: 96, secs: 3.5 });
-  }, ['', 'Granny Mei at the Jade Rabbit Teahouse, level 5 (-49, 89).', 'Conversations frame the speaker and type their lines out (src/ui/dialogue.ts; npcs.ts).']),
+  }, ['Granny Mei framed close at her teahouse, her name plate (梅婆婆, Keeper of the Jade Rabbit) and her line typed out, with a quest choice: "Hand over the jade seal."', 'Granny Mei at the Jade Rabbit Teahouse, level 5 (-49, 89).', 'Conversations frame the speaker and type their lines out (src/ui/dialogue.ts; npcs.ts).']),
   HU('bag', 'The bag', PLD, async (M, A) => { await square(M, A, 'mq13_dragon_line'); A.openPanel('bag'); await M.secs(0.6); },
-    ['', 'Menu, Bag tab, at the Dragon Line quest (level 9).', 'Weapons, charms and items in one screen (Menus.bagHtml, src/ui/menus.ts).']),
+    ['The Bag: level, health, damage, defence and crit, items and charm slots, and the weapons list with Equip buttons.', 'Menu, Bag tab, at the Dragon Line quest (level 9).', 'Weapons, charms and items in one screen (Menus.bagHtml, src/ui/menus.ts).']),
   HU('quests', 'The quest log', PLD, async (M, A) => { await square(M, A, 'mq13_dragon_line'); A.openPanel('quests'); await M.secs(0.6); },
-    ['', 'Menu, Quests tab.', 'Main and side quests with their steps (Menus.questsHtml, src/ui/menus.ts).']),
+    ['The quest log: the tracked main quest with its steps and reward, and side quests below with who gives them.', 'Menu, Quests tab.', 'Main and side quests with their steps (Menus.questsHtml, src/ui/menus.ts).']),
   HU('map', 'The map', PLD, async (M, A) => { await square(M, A, 'mq13_dragon_line'); A.openPanel('map'); await M.secs(0.6); },
-    ['', 'Menu, Map tab, on level 5.', 'One map per level of the Stack (Menus.mapHtml, src/ui/menus.ts).']),
+    ['The map as the list of levels, each with its name, band, line and its Dragon Line dock state, the current level marked HERE.', 'Menu, Map tab, on level 5.', 'One map per level of the Stack (Menus.mapHtml, src/ui/menus.ts).']),
   HU('dragon-line', 'Choosing a Dragon Line dock', PLD, async (M, A) => { await square(M, A, 'mq14_foundry'); A.openPanel('travel'); await M.secs(0.6); },
-    ['', 'The map in travel mode, opened at a Dragon Line dock.', 'Fast travel up the city on the Dragon Line (ZONE-DESCRIPTION.md, Features; Game.travel in src/core/game.ts).']),
+    ['The same list in travel mode: every found dock has a TRAVEL button.', 'The map in travel mode, opened at a Dragon Line dock.', 'Fast travel up the city on the Dragon Line (ZONE-DESCRIPTION.md, Features; Game.travel in src/core/game.ts).']),
   HU('shop', 'A shop', PLD, async (M, A) => { await square(M, A); A.openPanel('shop', 'shop_jade_rabbit'); await M.secs(0.6); },
-    ['', 'Granny Mei\'s shop, the Jade Rabbit Teahouse, level 5.', 'Shops buy and sell (src/game/data/shops.ts; Menus.shopHtml).']),
+    ['The Jade Rabbit Teahouse\'s shop: Buy and Sell tabs, each item with its price and a red BUY.', 'Granny Mei\'s shop, the Jade Rabbit Teahouse, level 5.', 'Shops buy and sell (src/game/data/shops.ts; Menus.shopHtml).']),
   HU('smith', 'The smith\'s upgrades', PLD, async (M, A) => { await square(M, A, 'mq15_furnace'); A.g.rpg.state.cash = 4000; A.openPanel('smith'); await M.secs(0.6); },
-    ['', 'Old Tie\'s Forge, level 2.', 'Weapon upgrades by tier (upgradeCost in src/game/rpg.ts; Menus.smithHtml).']),
+    ['The smith: each weapon\'s tier, damage now and after, the copper and scrap iron cost, and the Temper button.', 'Old Tie\'s Forge, level 2.', 'Weapon upgrades by tier (upgradeCost in src/game/rpg.ts; Menus.smithHtml).']),
   HU('bounty-wall', 'The Bounty Wall', PLD, async (M, A) => { await square(M, A, 'mq05_red_pole'); A.openPanel('board'); await M.secs(0.6); },
-    ['', 'The Bounty Wall on Nine Dragon Square, level 5 (38, 96).', '"A bounty wall on the square" (ZONE-DESCRIPTION.md, Quests); Menus.boardHtml.']),
+    ['The Bounty Wall: paper notices, each with its target, recommended level, reward and a TAKE THE NOTICE button.', 'The Bounty Wall on Nine Dragon Square, level 5 (38, 96).', '"A bounty wall on the square" (ZONE-DESCRIPTION.md, Quests); Menus.boardHtml.']),
   HU('settings', 'Paused: settings', PLD, async (M, A) => { await square(M, A); A.openPanel('pause'); await M.secs(0.6); },
-    ['', 'The pause menu.', 'Sensitivity, invert, volumes, quality and gyro (MenuSettings, src/ui/menus.ts).']),
+    ['The pause menu: Resume, look sensitivity, invert Y and gyro aim, music and effects volumes, and the graphics tier (Auto, High, Low).', 'The pause menu.', 'Sensitivity, invert, volumes, quality and gyro (MenuSettings, src/ui/menus.ts).']),
 );
 
 /** the bosses, started through the game's own fight code (Dungeons.startFight, Dragon.begin) */
@@ -376,54 +376,55 @@ const BOSS = {
 MEDIA_SHOTS.push(
   HU('interact-prompt', 'Something to use: the interact prompt', ['p', 'd'], async (M, A) => {
     A.clear(); A.story('mq14_foundry');
-    await A.go(5, 35, -35, MS.ang(35, -35, 38, -38));
-    M.cam({ yaw: MS.ang(35, -35, 38, -38) + Math.PI + 0.3, pitch: -0.12, zoom: 1.1 });
+    const k = A.at('dock_5'), x = k.x + 1.6, z = k.z + 1.6;
+    await A.go(5, x, z, MS.ang(x, z, k.x, k.z));
+    M.cam({ yaw: MS.ang(x, z, k.x, k.z) + Math.PI - 0.5, pitch: -0.22, zoom: 1.2 });
     await M.secs(1.2);
-  }, ['', 'At the Dragon Line dock on level 5 (38, -38).', 'On touch the interact button grows a label; on desktop a key prompt shows instead (Hud.update, src/ui/hud.ts).']),
+  }, ['At the dock: the touch HUD grows a hand button labelled "Call the Dragon Line" next to the hero; desktop shows a key prompt with the same words.', 'At the Dragon Line dock on level 5 (38, -38).', 'On touch the interact button grows a label; on desktop a key prompt shows instead (Hud.update, src/ui/hud.ts).']),
   HU('grapple-reticle', 'A grapple point in reach', ['p', 'l'], async (M, A) => {
     A.clear(); A.story('mq02_rats');
     await A.go(5, -20, 130, Math.PI);
     M.cam({ yaw: 0, pitch: 0.28, zoom: 1.1 });
     await M.secs(1.2);
-  }, ['', 'Nine Dragon Square, level 5, looking up at the canopy and the buildings around it.', '"The wrist grapple: hook any sign, mast or balcony" (ZONE-DESCRIPTION.md); the reticle marks the anchor the next press goes to (Player.findGrapple, Hud.update).']),
+  }, ['Looking up from the square: a green grapple marker sits on a hookable point, the 鉤 button lit.', 'Nine Dragon Square, level 5, looking up at the canopy and the buildings around it.', '"The wrist grapple: hook any sign, mast or balcony" (ZONE-DESCRIPTION.md); the reticle marks the anchor the next press goes to (Player.findGrapple, Hud.update).']),
   HU('area-banner', 'Arriving on a level: the area banner', ['p', 'l'], async (M, A) => {
     A.clear(); A.story('mq05_red_pole');
     await A.go(4, 0, -60, Math.PI);
     M.cam({ yaw: 0, pitch: 0.06, zoom: 1.2 });
     A.g.hud.banner('夜市', 'Lantern Market', 'Level 4 of 9');
     await M.secs(0.9);
-  }, ['', 'The Lantern Market, level 4, as a player arrives.', 'Every level is announced by its Chinese name, its English name and its place in the Stack (Game.enterLevel, src/core/game.ts).'], { keep: true }),
+  }, ['The area banner: 夜市, LANTERN MARKET and "Level 4 of 9" across the top of the screen over the market\'s lanterns.', 'The Lantern Market, level 4, as a player arrives.', 'Every level is announced by its Chinese name, its English name and its place in the Stack (Game.enterLevel, src/core/game.ts).'], { keep: true }),
   HU('level-up', 'Level up', ['p'], async (M, A) => {
     A.clear(); A.story('mq02_rats');
-    await A.go(5, 6, 118, Math.PI);
-    M.cam({ yaw: 0, pitch: -0.06, zoom: 1.1 });
+    await A.go(5, 0, 118, Math.PI);
+    M.cam({ yaw: 0, pitch: -0.06, zoom: 1.4 });
     await M.secs(0.5);
     const r = A.g.rpg; r.gainXp(r.xpToNext() - r.state.xp + 5);
     await M.secs(0.8);
-  }, ['', 'Nine Dragon Square, level 5, at the moment of a level up.', 'Levels 1 to 20, levelled by fighting (ZONE-DESCRIPTION.md); the banner, the gold burst and the chime are Game.onRpgEvent (src/core/game.ts).'], { keep: true }),
+  }, ['The level-up banner: 升, LEVEL 3, "The Stack feels smaller", over the square, with +206 XP in the feed.', 'Nine Dragon Square, level 5, at the moment of a level up.', 'Levels 1 to 20, levelled by fighting (ZONE-DESCRIPTION.md); the banner, the gold burst and the chime are Game.onRpgEvent (src/core/game.ts).'], { keep: true }),
   HU('blackout', 'A happening: the blackout', ['p', 'l'], async (M, A) => {
     A.clear(); A.story('mq11_ossuary'); A.god(true);
     await A.go(3, 0, 120, Math.PI);
     A.g.startHappening('blackout');
     M.cam({ yaw: 0, pitch: 0.04, zoom: 1.3 });
     await M.secs(4);
-  }, ['', 'Paper Offering Street, level 3, a few seconds into the Blackout.', '"Happenings, for example a blackout that kills the neon" (ZONE-DESCRIPTION.md, Quests); the tracker card shows its goal and clock (src/core/weather.ts, Happenings).'], { keep: true }),
+  }, ['The Blackout\'s tracker card under the quest card ("Put down the jiangshi before the lights return"), with the street\'s neon dark and jiangshi coming in.', 'Paper Offering Street, level 3, a few seconds into the Blackout.', '"Happenings, for example a blackout that kills the neon" (ZONE-DESCRIPTION.md, Quests); the tracker card shows its goal and clock (src/core/weather.ts, Happenings).'], { keep: true }),
   HU('low-health', 'Low health', ['p'], async (M, A) => {
     await square(M, A, 'mq02_rats');
     A.g.rpg.state.hp = Math.round(A.g.rpg.stats().maxHp * 0.18);
     await M.secs(1);
-  }, ['', 'Nine Dragon Square, level 5, with health under 30%.', 'Under 30% the player frame turns and the screen edge pulses red (Hud.update, src/ui/hud.ts).']),
+  }, ['The health bar nearly empty (20 of 113) and drained red, on the square.', 'Nine Dragon Square, level 5, with health under 30%.', 'Under 30% the player frame takes its low state and a faint red vignette pulses at the screen edges (Hud.update, src/ui/hud.ts).']),
   HU('defeated', 'Defeated', ['p', 'l'], async (M, A) => {
     await square(M, A, 'mq02_rats');
     A.g.player.die();
     await M.secs(1.6);
-  }, ['', 'Nine Dragon Square, level 5, after the hero falls.', 'The death card; the hero wakes at the last checkpoint after about three seconds (Game.onPlayerDied, src/core/game.ts).'], { keep: true }),
+  }, ['The death card: a red 敗 and THE STACK TAKES YOU over the darkened screen, the hero\'s hat lying on the stone.', 'Nine Dragon Square, level 5, after the hero falls.', 'The death card; the hero wakes at the last checkpoint after about three seconds (Game.onPlayerDied, src/core/game.ts).'], { keep: true }),
   HU('ending', 'The ending card', ['p', 'l'], async (M, A) => {
     A.clear(); A.story('mq22_nine_coils'); A.level(20);
     await A.go(9, 0, 10, Math.PI, { dy: 34, from: 2.5 });
     A.g.title.showEnding();
     await M.secs(3);
-  }, ['', 'On the Dragon Crown, level 9, after the last main quest.', 'The story ends over the Crown with a stats card and fireworks; "Walk the Stack" plays on (Title.showEnding, src/ui/title.ts).'], { keep: true }),
+  }, ['The ending card: 九龍歸一, THE NINE DRAGONS SLEEP, a line of story, the run\'s stats (level, time, put down, seals) and WALK THE STACK.', 'On the Dragon Crown, level 9, after the last main quest.', 'The story ends over the Crown with a stats card and fireworks; "Walk the Stack" plays on (Title.showEnding, src/ui/title.ts).'], { keep: true }),
 );
 
 // ============================================================ combat
@@ -478,4 +479,219 @@ MEDIA_SHOTS.push(
   CB('perfect-dodge', 'A perfect dodge', 6, ['visor_blade'], { r: 2.2, turn: 0.9 }, async (M, A, foes) => {
     const e = foes[0]; await M.until(() => e.st === 'attack', 240); await M.frames(10); await A.tap('dodge', M, 2); await M.frames(8);
   }, ['', 'The Teahouse Terraces, level 6, under a Neon Visor Blade\'s swing.', 'A dodge at the last instant slows the world and refills stamina (Player.hurt, src/actors/player.ts).']),
+);
+
+// ============================================================ features
+/** a features still: cap is [what, where, why] */
+const FE = (name, title, setup, cap, o = {}) => ({
+  id: 'features/' + name, title, keep: o.keep ?? true, views: o.views, hud: o.hud, weather: o.weather,
+  async setup(M, A) { await setup(M, A); },
+  what: cap[0], where: cap[1], why: cap[2],
+});
+const FS = {
+  /** the hero airborne `up` metres over (x, z) on `level`, facing yaw */
+  async air(M, A, level, x, z, yaw, up, q) {
+    A.clear(); A.story(q ?? STAGE[level]); A.god(true);
+    await A.go(level, x, z, yaw);
+    const p = A.g.player;
+    p.teleport(x, p.pos.y + up, z, yaw); p.grounded = false; p.vel.set(0, 0, 0);
+    await M.frames(2);
+    return p;
+  },
+  /** the monorail's middle car `ahead` metres before Southern Cross station; returns the train */
+  train(A, ahead) {
+    const t = A.g.rides.train;
+    t.s = ahead; t.v = 13; t.dwell = 0;
+    return t;
+  },
+  /** a happening on `level`, `secs` into it, the hero at (x, z) facing yaw */
+  async happening(M, A, id, level, x, z, yaw, o = {}) {
+    A.clear(); A.story(o.story ?? STAGE[level]); A.god(true);
+    await A.go(level, x, z, yaw);
+    if (o.weather) await A.weather(o.weather);
+    A.g.startHappening(id);
+    M.cam({ yaw: yaw + Math.PI + (o.turn ?? 0), pitch: o.pitch ?? 0.02, zoom: o.zoom ?? 1.3 });
+    await M.secs(o.secs ?? 4);
+  },
+};
+
+MEDIA_SHOTS.push(
+  // ---- getting around
+  FE('grapple', 'The wrist grapple', async (M, A) => {
+    A.clear(); A.story('mq02_rats');
+    await A.go(5, -20, 130, Math.PI);
+    M.cam({ yaw: 0, pitch: 0.28, zoom: 1.1 });
+    await M.secs(1);
+    await A.tap('grapple', M, 2);
+    await M.frames(12);
+  }, ['', 'Nine Dragon Square, level 5, zipping up toward the canopy.', '"The wrist grapple: hook any sign, mast or balcony and swing up the side of the city" (ZONE-DESCRIPTION.md, Getting around); Player.startZip in src/actors/player.ts.']),
+  FE('umbrella-glide', 'The umbrella glide', async (M, A) => {
+    const p = await FS.air(M, A, 6, -60, -60, Math.PI * 0.75, 14, 'mq09_dive');
+    p.startGlide();
+    M.cam({ yaw: Math.PI * 0.75 + Math.PI, pitch: -0.12, zoom: 1.3 });
+    await M.secs(1.2);
+  }, ['', 'Over the Teahouse Terraces, level 6, gliding toward the Throat.', '"The umbrella glide: open it to drift down" (ZONE-DESCRIPTION.md); Tea Master Lu teaches it in mq08_umbrella (Player.tickGlide).']),
+  FE('freefall', 'The freefall dive down the Throat', async (M, A) => {
+    const p = await FS.air(M, A, 8, 8, 8, 0, 6, 'mq09_dive');
+    p.teleport(8, A.floorY(8) - 10, 8, 0);
+    p.startDive();
+    M.cam({ yaw: Math.PI, pitch: -0.9, zoom: 1.4 });
+    await M.secs(0.9);
+  }, ['', 'Inside the Dragon\'s Throat, falling past level 7.', '"The freefall: dive a well through level after level" (ZONE-DESCRIPTION.md); the dive and its speed lines are Player.tickDive.']),
+  FE('monorail-station', 'The monorail at Southern Cross', async (M, A) => {
+    A.clear(); A.story('mq12_monorail');
+    await A.go(7, 20, 101, -Math.PI / 2, { dy: 14 });
+    FS.train(A, -40);
+    M.cam({ yaw: Math.PI / 2 + 0.35, pitch: 0.0, zoom: 1.5 });
+    await M.secs(3);
+  }, ['', 'Southern Cross Station, level 7, on the platform as the train pulls in.', '"A monorail runs through a tower: ride it, or fight on its roof" (ZONE-DESCRIPTION.md); the loop and stations are RAIL and RAIL_STATIONS in src/world/rail.ts.']),
+  FE('monorail-roof', 'Riding the monorail\'s roof', async (M, A) => {
+    A.clear(); A.story('mq12_monorail');
+    await A.go(7, 0, 92, Math.PI / 2, { dy: 14 });
+    const t = FS.train(A, 60);
+    await M.frames(4);
+    const v = new A.g.player.pos.constructor();
+    t.roofPoint(1, 0, 0, v);
+    A.g.player.teleport(v.x, v.y + 0.1, v.z, Math.PI / 2);
+    M.cam({ yaw: -Math.PI / 2 + 0.5, pitch: -0.12, zoom: 1.4 });
+    await M.secs(2);
+  }, ['', 'On the middle car\'s roof, level 7, crossing the south avenue at speed.', '"Ride it, or fight on its roof" (ZONE-DESCRIPTION.md); the roof is a moving physics platform (Train in src/core/rides.ts).']),
+  FE('cable-car', 'The cable car down the Throat', async (M, A) => {
+    A.clear(); A.story('mq06_terraces');
+    await A.go(6, 2, 40.6, Math.PI);
+    A.g.rides.cable.board(0);
+    M.cam({ yaw: 0.9, pitch: -0.1, zoom: 1.6 });
+    await M.secs(5);
+  }, ['', 'The cable car from the Teahouse Terraces rim (6) down through the Throat to the Lantern Market (4).', 'One of the city\'s rides (CABLE in src/world/rail.ts; CableCar in src/core/rides.ts).']),
+  FE('crown-lift', 'The vein lift up to the Dragon Crown', async (M, A) => {
+    A.clear(); A.story('mq22_nine_coils');
+    await A.go(9, 10.9, -4, Math.PI);
+    A.g.rides.lift.board();
+    M.cam({ yaw: 0.6, pitch: 0.15, zoom: 1.5 });
+    await M.secs(3.5);
+  }, ['', 'The lift from the pagoda hub (level 9) up the vein to the Dragon Crown.', 'The last climb before the final boss (Lift in src/core/rides.ts; PAGODA.crownY in src/world/rail.ts).']),
+  FE('dragon-line-dock', 'A Dragon Line dock', async (M, A) => {
+    A.clear(); A.story('mq14_foundry');
+    const d = A.at('dock_2');
+    await A.go(2, d.x + 6, d.z + 6, MS.ang(d.x + 6, d.z + 6, d.x, d.z));
+    M.cam({ yaw: MS.ang(d.x + 6, d.z + 6, d.x, d.z) + Math.PI + 0.3, pitch: 0.05, zoom: 1.3 });
+    await M.secs(1.2);
+  }, ['', 'The Dragon Line dock on the Rust Foundry, level 2.', '"The Dragon Line: fast travel between the levels you have found" (ZONE-DESCRIPTION.md, Getting around); docks are dock_1..dock_9 (src/game/data/interactables.ts).']),
+  FE('dragon-line-ride', 'Riding the Dragon Line', async (M, A) => {
+    A.clear(); A.story('mq14_foundry');
+    await A.go(5, 35, -35, MS.ang(35, -35, 38, -38));
+    M.cam({ yaw: MS.ang(35, -35, 38, -38) + Math.PI + 0.3, pitch: 0.0, zoom: 1.3 });
+    await M.secs(0.5);
+    A.g.travel(2);
+    await M.frames(14);
+  }, ['', 'At the level 5 dock (38, -38), the instant the Dragon Line is called to the Rust Foundry.', 'The line\'s green burst and the fade cover the level change (Game.travel, src/core/game.ts).']),
+  // ---- the stack itself
+  FE('sky-screen', 'The sky screen overhead', async (M, A) => {
+    A.clear(); A.story('mq05_red_pole');
+    await A.go(4, 0, -60, Math.PI);
+    M.cam({ yaw: 0, pitch: 0.75, zoom: 1.2 });
+    await M.secs(1.2);
+  }, ['', 'The Lantern Market, level 4, looking straight up.', '"Every level feels like the ground: a real street, a sky screen overhead" (ZONE-DESCRIPTION.md, Shape); THEMES in src/world/theme.ts give each level its sky.']),
+  FE('levels-below', 'The levels below, down the Throat', async (M, A) => {
+    A.clear(); A.story('mq07_opera');
+    await A.go(6, 0, 44, Math.PI);
+    M.cam({ yaw: 0, pitch: -0.7, zoom: 1.6 });
+    await M.secs(1.5);
+  }, ['', 'The Throat\'s south rim on the Teahouse Terraces, level 6, looking down.', 'Only the level you stand on is built in full; the others show as lit shaft impostors (City in src/world/city.ts, shaft.ts).']),
+  // ---- the world's life
+  FE('crowd', 'The market crowd', async (M, A) => {
+    A.clear(); A.story('mq05_red_pole'); A.natural(true);
+    await A.go(4, 0, -50, Math.PI);
+    M.cam({ yaw: 0.1, pitch: -0.05, zoom: 1.6 });
+    await M.secs(6);
+  }, ['', 'The Lantern Market street, level 4.', '"Alive and dense" (README.md, The bar); walkers fill the streets of the active level (Crowd in src/core/crowd.ts).']),
+  FE('lantern-festival', 'Happening: the Lantern Festival', (M, A) => FS.happening(M, A, 'lantern_festival', 5, 0, 120, Math.PI, { pitch: 0.2 }),
+    ['', 'Nine Dragon Square, level 5, during the Lantern Festival.', '"Lanterns go up the length of the street and riddles hang under every one" (src/game/data/happenings.ts).']),
+  FE('ghost-procession', 'Happening: the Ghost Procession', (M, A) => FS.happening(M, A, 'ghost_procession', 3, 0, 124, Math.PI, { secs: 6 }),
+    ['', 'Paper Offering Street, level 3.', '"A wedding of the dead hops down Paper Offering Street" (src/game/data/happenings.ts).']),
+  FE('market-rush', 'Happening: the Midnight Rush', (M, A) => FS.happening(M, A, 'market_rush', 4, 0, -50, Math.PI, { secs: 5 }),
+    ['', 'The Lantern Market, level 4.', '"A crate of contraband neon lands in the market. Every stall-holder, thief and tough on the level goes for it" (src/game/data/happenings.ts).']),
+  FE('triad-raid', 'Happening: a Neon Visor raid', (M, A) => FS.happening(M, A, 'triad_raid', 6, 0, -76, Math.PI, { secs: 5 }),
+    ['', 'The Teahouse Terraces, level 6.', '"Visor crews sweep the street to collect protection money" (src/game/data/happenings.ts).']),
+  FE('steam-burst', 'Happening: the Steam Burst', (M, A) => FS.happening(M, A, 'steam_burst', 2, 40, -40, Math.PI, { secs: 4 }),
+    ['', 'The Rust Foundry, level 2.', '"The pumps choke and the pipes blow. White steam fills the streets" (src/game/data/happenings.ts).']),
+  FE('typhoon-signal', 'Happening: Typhoon Signal No. 10', (M, A) => FS.happening(M, A, 'typhoon', 9, -90, 104, Math.PI, { secs: 4, pitch: 0.12 }),
+    ['', 'The Antenna Forest, level 9.', '"Rain goes sideways, the antennas scream, and no umbrella will hold" (src/game/data/happenings.ts); the storm is Weather\'s typhoon (src/core/weather.ts).']),
+  // ---- story and RPG
+  FE('dragon-seal', 'A Dragon Seal', async (M, A) => {
+    A.clear(); A.story('mq05_red_pole');
+    const s = A.g.world.things.find((t) => t.def.id === 'seal_4');
+    await A.go(4, s.pos.x, s.pos.z + 5, Math.PI);
+    M.cam({ yaw: 0.25, pitch: 0.02, zoom: 1.2 });
+    await M.secs(1.2);
+  }, ['', 'The Dragon Seal at the Market Cross, level 4.', 'One seal per level; relighting them is the main story\'s spine (seal_1..seal_9 in src/game/data/interactables.ts).']),
+  FE('dungeon-door', 'A mini dungeon\'s door', async (M, A) => {
+    A.clear(); A.story('mq19_fort');
+    const d = A.g.world.things.find((t) => t.def.id === 'door_fort');
+    await A.go(1, d.pos.x + 4, d.pos.z + 6, MS.ang(d.pos.x + 4, d.pos.z + 6, d.pos.x, d.pos.z));
+    M.cam({ yaw: MS.ang(d.pos.x + 4, d.pos.z + 6, d.pos.x, d.pos.z) + Math.PI, pitch: 0.05, zoom: 1.3 });
+    await M.secs(1.2);
+  }, ['', 'The breach in the drowned fort\'s wall, level 1.', '"Three mini dungeons" (ZONE-DESCRIPTION.md, Quests); the fort is the first (DEFS in src/core/dungeons.ts).']),
+  FE('loot', 'Loot from a kill', async (M, A) => {
+    A.clear(); A.story('mq05_red_pole'); A.god(true);
+    await A.go(4, 0, -62, Math.PI);
+    A.arm('guandao', null, 'melee');
+    const [e] = HS.foes(A, ['market_tough'], 2.6, { engaged: true });
+    M.cam({ yaw: 0.5, pitch: -0.25, zoom: 1.1 });
+    await M.secs(0.3);
+    e.hp = 1;
+    await HS.swing(M, A, 1, 30);
+  }, ['', 'The Lantern Market, level 4, as a Market Tough falls.', 'Kills drop cash and items by loot table (RPG.applyDrops, src/game/rpg.ts; tables in src/game/data/loot.ts).']),
+  FE('heal', 'Drinking a remedy', async (M, A) => {
+    await square(M, A, 'mq05_red_pole');
+    A.g.rpg.state.hp = Math.round(A.g.rpg.stats().maxHp * 0.4);
+    await M.secs(0.3);
+    await A.tap('heal', M, 2);
+    await M.frames(20);
+  }, ['', 'Nine Dragon Square, level 5, at 40% health.', 'The heal button drinks the best remedy in the bag (Game.usePotion, src/core/game.ts; items in src/game/data/items.ts).']),
+);
+
+MEDIA_SHOTS.push(
+  // ---- the foes, band by band (spawned unengaged so they stand for the picture)
+  CB('band-1-3', 'Enemies, levels 1-3: the Rat Gang and rogue sweepers', 5, ['rat_tough', 'sweeper_bot', 'rat_shiv', 'sweeper_sparker'], lineup(), null,
+    ['', 'Taiping Ward, level 5 (0, 112).', 'The first band, on the start level (LEVELS in src/core/constants.ts; src/game/data/enemies.ts).']),
+  CB('band-4-6', 'Enemies, levels 4-6: the Neon Visors', 4, ['visor_blade', 'market_tough', 'visor_gunner', 'pit_brawler', 'painted_face'], lineup({ spread: 0.36 }), null,
+    ['', 'The Lantern Market, level 4 (0, -62).', 'The Lantern Market and Teahouse Terraces band (src/game/data/enemies.ts).']),
+  CB('band-7-9', 'Enemies, levels 7-9: jiangshi and the Iron Rail gang', 3, ['wired_jiangshi', 'iron_rail_cutter', 'paper_bride', 'iron_rail_breaker', 'signal_drone'], lineup({ spread: 0.36 }), null,
+    ['', 'Paper Offering Street, level 3 (0, 124).', '"Things that hop" (LEVELS); the Ghost Alleys and Rail City band (src/game/data/enemies.ts).']),
+  CB('band-10-12', 'Enemies, levels 10-12: the Foundry and the porcelain guard', 8, ['rust_welder', 'porcelain_guard', 'scrap_mech', 'glaze_lancer', 'crane_drone'], lineup({ spread: 0.36, r: 7.5 }), null,
+    ['', 'The Jade Garden, level 8 (0, 142).', 'The Rust Foundry and Cloud Pavilions band (src/game/data/enemies.ts).']),
+  CB('band-13-15', 'Enemies, levels 13-15: the drowned and the Golden Carp\'s staff', 1, ['drowned_one', 'carp_waiter', 'ghost_soldier', 'carp_bouncer', 'sump_jiangshi'], lineup({ spread: 0.36, r: 7.5 }), null,
+    ['', 'The Sump Dock, level 1 (0, 84).', 'The Sump band: drowned, fort ghosts and Golden Carp staff (src/game/data/enemies.ts).']),
+  CB('band-16-20', 'Enemies, levels 16-20: the Crown', 9, ['storm_monk', 'crown_hornet', 'pagoda_warden', 'wire_acolyte', 'coil_warden'], lineup({ spread: 0.36, r: 7.5 }), null,
+    ['', 'The Antenna Forest, level 9 (-90, 104).', 'The Crown band and the endgame (src/game/data/enemies.ts).']),
+  // ---- rares and elites
+  CB('rare', 'A rare: the Rat Gang Big Brother', 5, ['rat_tough'], lineup({ rare: true, r: 4, zoom: 1.2 }), null,
+    ['', 'Taiping Ward, level 5.', 'Each common type has a rare variant with its own name, tint and better loot (rare in src/game/data/enemies.ts; forceRare in balance.ts).']),
+  CB('rare-sweeper', 'A rare: the Gilded Sweeper', 5, ['sweeper_bot'], lineup({ rare: true, r: 4, zoom: 1.2 }), null,
+    ['', 'Taiping Ward, level 5.', 'A rare sweeper in gold (src/game/data/enemies.ts).']),
+  CB('elite-red-pole', 'Elite: Red Pole Kwan', 4, ['red_pole_kwan'], lineup({ r: 5, zoom: 1.2, story: 'mq05_red_pole' }), null,
+    ['', 'The Lantern Market, level 4.', 'The Red Pole is the mq05_red_pole fight; elites carry their own health and damage multipliers (src/game/data/enemies.ts).']),
+  CB('elite-ossuary', 'Elite: the Elder of the Ossuary', 3, ['ossuary_elder'], lineup({ r: 6, zoom: 1.2, pitch: 0.06 }), null,
+    ['', 'Paper Offering Street, level 3.', 'The elite of mq11_ossuary (src/game/data/enemies.ts).']),
+  CB('elite-slag-king', 'Elite: the Slag King', 2, ['slag_king'], lineup({ r: 6, zoom: 1.2, pitch: 0.06, at: [40, -40, Math.PI] }), null,
+    ['', 'The Rust Foundry, level 2 (40, -40).', 'The foundry\'s elite welder (src/game/data/enemies.ts).']),
+  CB('elite-hollow-emperor', 'Elite: the Hollow Emperor', 9, ['hollow_emperor'], lineup({ r: 6, zoom: 1.2, pitch: 0.08, level: 20, story: 'mq22_nine_coils' }), null,
+    ['', 'The Antenna Forest, level 9.', 'An endgame elite on the Crown (src/game/data/enemies.ts).']),
+  // ---- bosses
+  { id: 'combat/boss-drowned-general', title: 'Boss: the Drowned General', keep: true,
+    async setup(M, A) { await BOSS.drowned(M, A); await M.secs(3); await HS.swing(M, A, 2, 12); },
+    what: '', where: 'The Drowned General\'s hall in the drowned fort, level 1 (-98, -148).', why: 'The first mini dungeon\'s boss (DEFS in src/core/dungeons.ts).' },
+  { id: 'combat/boss-madam-xu', title: 'Boss: Madam Xu of the Golden Carp', keep: true,
+    async setup(M, A) { await BOSS.start(M, A, 'restaurant'); await M.secs(3); await HS.swing(M, A, 2, 12); },
+    what: '', where: 'The Golden Carp\'s gaming floor, level 1 (130, 172).', why: 'The second mini dungeon\'s boss (DEFS in src/core/dungeons.ts).' },
+  { id: 'combat/boss-abbot', title: 'Boss: the Abbot of Wires', keep: true,
+    async setup(M, A) { await BOSS.start(M, A, 'pagoda'); await M.secs(3); await HS.swing(M, A, 2, 12); },
+    what: '', where: 'The lowest tier of the server pagoda, under the Crown.', why: 'The third mini dungeon\'s boss (DEFS in src/core/dungeons.ts; PAGODA in src/world/rail.ts).' },
+  { id: 'combat/dragon', title: 'The Dragon of Nine Coils', keep: true,
+    async setup(M, A) { await BOSS.dragon(M, A); await M.secs(4); },
+    what: '', where: 'The Dragon Crown, level 9, 34 m over the Crown (0, 472, 0), in the typhoon.', why: 'The final boss (mq22_nine_coils; src/core/dragon.ts).' },
+  { id: 'combat/dragon-landscape', title: 'The Dragon of Nine Coils, landscape', keep: true, views: ['l'],
+    async setup(M, A) { await BOSS.dragon(M, A, { zoom: 1.8, pitch: 0.3 }); await M.secs(6); },
+    what: '', where: 'The Dragon Crown, level 9.', why: 'The final boss in the landscape layout (src/core/dragon.ts).' },
 );
