@@ -416,3 +416,5 @@
 .landscape .dlg-text { min-height: 3em; font-size: 15.5px; }
 .landscape .dlg-panel { bottom: calc(var(--sab) + 8px); }
 .desktop .dlg-panel { bottom: 40px; }
+/* fading out: never catch taps meant for the HUD underneath */
+.mn:not(.on), .dlg:not(.on) { pointer-events: none; }
