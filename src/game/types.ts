@@ -125,6 +125,27 @@ export interface ItemDef {
 }
 
 export interface LootDrop { itemId?: string; cash?: number; count: number; }
+/** Rolled once per kill: cash range (scaled by enemy level by the engine) + independent item rolls. */
+export interface LootTableDef {
+  id: string;
+  cash: [number, number];
+  rolls: { item: string; chance: number; min?: number; max?: number }[];
+}
+/** HUD view of a quest. */
+export interface QuestView {
+  id: string;
+  kind: 'main' | 'side' | 'bounty';
+  name: string;
+  level: number;
+  state: 'available' | 'active' | 'done';
+  stepIndex: number;
+  stepCount: number;
+  stepTitle: string;
+  hint?: string;
+  objectives: { text: string; count: number; of: number; done: boolean }[];
+  /** place ids the compass / minimap should point at for the unfinished objectives */
+  targets: string[];
+}
 
 // ---------------------------------------------------------------- player state
 
