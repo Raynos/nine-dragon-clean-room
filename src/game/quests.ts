@@ -297,11 +297,20 @@ export class QuestEngine {
   targets(step: QuestStepDef, counts: number[]): string[] {
     const c = this.host.content;
     const out = new Set<string>();
-    const spawnPlace = (typeId?: string, archetype?: string) => {
-      const d = step.world?.spawn?.find((sp) => (!typeId || sp.typeId === typeId) && (!archetype || c.enemies.find((t) => t.id === sp.typeId)?.archetype === archetype));
+    const archOf = (typeId: string) => c.enemies.find((t) => t.id === typeId)?.archetype;
+    const spawnPlace = (typeId?: string, archetype?: string, cityLevel?: number) => {
+      const d = step.world?.spawn?.find((sp) => (!typeId || sp.typeId === typeId) && (!archetype || archOf(sp.typeId) === archetype));
       if (d) return d.place;
-      if (!typeId) return undefined;
-      return c.spawns.find((z) => z.place !== 'streets' && z.types.some((t) => t.typeId === typeId))?.place;
+      if (!typeId && !archetype) return undefined;
+      return c.spawns.find((z) => z.place !== 'streets' && (cityLevel === undefined || z.level === cityLevel) &&
+        z.types.some((t) => (!typeId || t.typeId === typeId) && (!archetype || archOf(t.typeId) === archetype)))?.place;
+    };
+    /** a one-time chest still holding the item, else a spawn zone whose enemies drop it */
+    const sourceOf = (item: string) => {
+      const chest = c.interactables.find((x) => (x.collectible === item || x.loot?.some((l) => l.itemId === item)) && !this.s.flags[`used:${x.id}`]);
+      if (chest) return chest.place;
+      const drops = new Set(c.loot.filter((t) => t.rolls.some((r) => r.item === item)).map((t) => t.id));
+      return c.spawns.find((z) => z.place !== 'streets' && z.types.some((t) => drops.has(c.enemies.find((e) => e.id === t.typeId)?.lootTable ?? '')))?.place;
     };
     step.objectives.forEach((o, i) => {
       if ((counts[i] ?? 0) >= objectiveOf(o)) return;
@@ -310,10 +319,10 @@ export class QuestEngine {
         case 'reach': t = o.place; break;
         case 'talk': t = c.npcs.find((n) => n.id === o.npc)?.place; break;
         case 'interact': t = c.interactables.find((x) => x.id === o.target)?.place; break;
-        case 'kill': t = o.place ?? spawnPlace(o.typeId, o.archetype); break;
+        case 'kill': t = o.place ?? spawnPlace(o.typeId, o.archetype, o.cityLevel); break;
         case 'boss': t = spawnPlace(o.typeId); break;
         case 'dungeon': t = DUNGEON_ENTRANCE[o.dungeon]; break;
-        case 'collect': t = c.interactables.find((x) => x.collectible === o.item || x.loot?.some((l) => l.itemId === o.item))?.place; break;
+        case 'collect': t = sourceOf(o.item); break;
         default: break;
       }
       if (t) out.add(t);

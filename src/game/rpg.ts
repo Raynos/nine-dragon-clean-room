@@ -322,17 +322,34 @@ export class Rpg {
     return !!s.flags[cond];
   }
 
+  /**
+   * The node a conversation starts on: the node of the first quest in `rootByQuest` that is active or
+   * available, else the first node. When that root belongs to one quest while the npc still has another
+   * quest on offer (a side quest while the main quest has the root), a choice leading to the other
+   * quest's node is appended, so the offer is never hidden behind the main quest.
+   */
   dialogueRoot(npcId: string): DialogueNode | null {
     const npc = this.content.npcs.find((n) => n.id === npcId);
     if (!npc) return null;
-    for (const [qid, nodeId] of Object.entries(npc.rootByQuest ?? {})) {
+    const live = Object.entries(npc.rootByQuest ?? {}).filter(([qid, nodeId]) => {
       const st = this.state.quests[qid]?.state;
-      if (st === 'active' || st === 'available') {
-        const node = npc.dialogue.find((d) => d.id === nodeId);
-        if (node) return this.filterChoices(node);
-      }
+      return (st === 'active' || st === 'available') && npc.dialogue.some((d) => d.id === nodeId);
+    });
+    if (!live.length) return npc.dialogue[0] ? this.filterChoices(npc.dialogue[0]) : null;
+    const [, rootId] = live[0];
+    const root = this.filterChoices(npc.dialogue.find((d) => d.id === rootId)!);
+    const extra: NonNullable<DialogueNode['choices']> = [];
+    for (const [qid, nodeId] of live.slice(1)) {
+      const q = this.quests.def(qid);
+      if (nodeId === rootId || this.state.quests[qid]?.state !== 'available' || !q || extra.some((c) => c.next === nodeId)) continue;
+      extra.push({ text: `About "${q.name}"...`, next: nodeId });
     }
-    return npc.dialogue[0] ? this.filterChoices(npc.dialogue[0]) : null;
+    if (!extra.length) return root;
+    // after the quest's own choices, before a closing "Goodbye."
+    const choices = [...(root.choices ?? [])];
+    const bye = choices.length && choices[choices.length - 1].text === 'Goodbye.' ? 1 : 0;
+    choices.splice(choices.length - bye, 0, ...extra);
+    return { ...root, choices };
   }
 
   /** A dialogue node by id, with choices whose `if` fails removed. */
