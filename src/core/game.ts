@@ -23,6 +23,7 @@ import { Dragon } from './dragon';
 import { Weather, Happenings } from './weather';
 import { Minimap } from '../ui/minimap';
 import { Title } from '../ui/title';
+import { Crowd } from './crowd';
 import { createRpg } from '../game/content';
 import type { Rpg } from '../game/rpg';
 import type { EnemySpec, WeaponId, RpgEvent } from '../game/types';
@@ -78,6 +79,7 @@ export class Game {
   happenings!: Happenings;
   minimap!: Minimap;
   title!: Title;
+  crowd!: Crowd;
   /** told about every kill (happenings, dungeons) */
   onKill: ((e: Enemy) => void)[] = [];
   settings: MenuSettings = { sens: 1, invertY: false, music: 0.55, sfx: 0.9, quality: 'auto', gyro: false };
@@ -145,6 +147,7 @@ export class Game {
     new Weather(this);
     this.happenings = new Happenings(this);
     this.minimap = new Minimap(this);
+    this.crowd = new Crowd(this);
     this.title = new Title(this);
     this.ready = true;
   }
@@ -378,6 +381,7 @@ export class Game {
     this.dragon.update(dt);
     this.weather!.update(dt, real);
     this.happenings.update(dt, real);
+    this.crowd.update(dt);
     for (const s of this.systems) s.update(dt, real);
     this.phys.step();
 

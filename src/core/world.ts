@@ -18,7 +18,7 @@ type V3 = { x: number; y: number; z: number };
 const hx = (h: number): [number, number, number] => { const c = new THREE.Color(h); return [c.r, c.g, c.b]; };
 const _s = { x: 0, y: 0 };
 
-const LOOKS: Record<NpcDef['look'], RigSpec> = {
+export const LOOKS: Record<NpcDef['look'], RigSpec> = {
   granny: { scale: 0.88, top: hx(0x6a3a5a), bottom: hx(0x2a2630), trim: hx(0xd0a850), robe: 'long', sleeves: 'wide', hat: 'bun', hair: hx(0xb8b8c0), skin: hx(0xd8b090) },
   elder: { scale: 0.95, top: hx(0x5a6470), bottom: hx(0x2c3038), trim: hx(0x9aa4b0), robe: 'long', sleeves: 'wide', hat: 'qing', hatColor: hx(0x1c2028), hair: hx(0xc8c8cc), beard: hx(0xd0d0d4), skin: hx(0xd0a888) },
   merchant: { top: hx(0x7a5a30), bottom: hx(0x30282a), trim: hx(0xc9a24e), robe: 'tunic', sleeves: 'wide', hat: 'cap', hatColor: hx(0x3a2a22), belly: 0.35, skin: hx(0xd8b090) },
