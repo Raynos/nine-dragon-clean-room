@@ -82,7 +82,7 @@ export class Dialogue {
           <div class="dlg-rw"></div>
           ${CHEV}
         </div>
-        <div class="dlg-ch"></div>
+        <div class="dlg-ch scroll"></div>
       </div>`;
     game.hud.layer.appendChild(el);
     this.el = el;

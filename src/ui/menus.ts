@@ -6,6 +6,7 @@ import type { Game } from '../core/game';
 import { LEVELS } from '../core/constants';
 import { levelScale, MAX_TIER, tierMul } from '../game/balance';
 import { PLACE_BY_ID } from '../game/data/places';
+import { MAX_CHARMS } from '../game/state';
 import { WEAPON_ORDER } from '../game/data/weapons';
 import type { ItemDef, QuestDef, QuestView, WeaponId } from '../game/types';
 import { ICON } from './hud';
@@ -84,7 +85,6 @@ const FILTERS: { id: string; zh: string; en: string; kinds: ItemDef['kind'][] }[
 ];
 const KIND_ORDER: ItemDef['kind'][] = ['consumable', 'charm', 'material', 'weapon_part', 'quest', 'collectible'];
 const SELL_ORDER: ItemDef['kind'][] = ['material', 'weapon_part', 'consumable', 'charm'];
-const MAX_CHARMS = 3;
 const DEFAULT_SETTINGS: MenuSettings = { sens: 1, invertY: false, music: 0.8, sfx: 1, quality: 'auto', gyro: false };
 
 export class Menus {
