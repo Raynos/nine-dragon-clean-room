@@ -12,6 +12,7 @@ import { Player, WEAPON_COLOR, type Move } from '../actors/player';
 import { Enemies } from '../actors/enemies';
 import type { Enemy } from '../actors/enemy';
 import { Shots } from '../combat/shots';
+import { Gun } from '../combat/gun';
 import { Hud } from '../ui/hud';
 import { createRpg } from '../game/content';
 import type { Rpg } from '../game/rpg';
@@ -56,6 +57,7 @@ export class Game {
   player!: Player;
   enemies!: Enemies;
   shots!: Shots;
+  gun!: Gun;
   hud!: Hud;
   rpg: Rpg;
   time = 0;
@@ -101,6 +103,7 @@ export class Game {
     this.player = new Player(this);
     this.enemies = new Enemies(this);
     this.shots = new Shots(this);
+    this.gun = new Gun(this);
     this.rpg.on((e) => this.onRpgEvent(e));
     city.onLevelBuilt = (b) => this.phys.addLevel(b);
     const cp = this.rpg.state.checkpoint;
@@ -322,6 +325,7 @@ export class Game {
     cam.setFirstPerson(pl.drawn === 'ranged' && !pl.dead && !pl.busy);
     pl.bodyVisible = cam.fp < 0.72;
     cam.update(real, pl.pos, pl.eyeH, aspect, { yaw: Math.atan2(-pl.vel.x, -pl.vel.z), speed: inp.device === 'desktop' ? 0 : sp });
+    this.gun.update(dt, real);
     shared.uCamPos.value.copy(cam.cam.position);
     this.pipe.comp.uniforms.uSpeed.value = pl.speedLines;
 

@@ -69,7 +69,7 @@
 .portrait .b-swap { right: calc(var(--sar) + 14px); bottom: calc(var(--sab) + 222px); width: 50px; height: 50px; }
 .portrait .b-heal { right: calc(var(--sar) + 76px); bottom: calc(var(--sab) + 240px); width: 46px; height: 46px; }
 .portrait .b-aim { right: calc(var(--sar) + 116px); bottom: calc(var(--sab) + 102px); }
-.portrait .b-reload { right: calc(var(--sar) + 116px); bottom: calc(var(--sab) + 30px); }
+.portrait .b-reload { right: calc(var(--sar) + 138px); bottom: calc(var(--sab) + 240px); width: 46px; height: 46px; }
 .portrait .b-fire2 { left: calc(var(--sal) + 18px); bottom: calc(var(--sab) + 232px); width: 62px; height: 62px; }
 .portrait .b-interact { right: calc(var(--sar) + 150px); bottom: calc(var(--sab) + 262px); }
 /* landscape cluster (Genshin's proportions) */
@@ -81,7 +81,7 @@
 .landscape .b-swap { right: calc(var(--sar) + 14px); bottom: calc(var(--sab) + 214px); width: 50px; height: 50px; }
 .landscape .b-heal { right: calc(var(--sar) + 80px); bottom: calc(var(--sab) + 214px); width: 46px; height: 46px; }
 .landscape .b-aim { right: calc(var(--sar) + 140px); bottom: calc(var(--sab) + 96px); }
-.landscape .b-reload { right: calc(var(--sar) + 150px); bottom: calc(var(--sab) + 20px); }
+.landscape .b-reload { right: calc(var(--sar) + 146px); bottom: calc(var(--sab) + 214px); width: 46px; height: 46px; }
 .landscape .b-fire2 { left: calc(var(--sal) + 30px); top: 34%; width: 62px; height: 62px; }
 .landscape .b-interact { right: calc(var(--sar) + 230px); bottom: calc(var(--sab) + 140px); }
 

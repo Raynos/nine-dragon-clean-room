@@ -5,7 +5,7 @@ import { G_PLAYER, G_WORLD, G_PLATFORM, type Capsule } from '../core/physics';
 import { Rig } from './rig';
 import { Animator, type BaseMode, type Clip, type Stance } from './anim';
 import * as C from './clips';
-import { makeJian, makeGuandao, makeRopeDart, makeUmbrella, type WeaponMesh } from './weapons';
+import { makeJian, makeGuandao, makeRopeDart, makeUmbrella, makeCrossbow, makeFirework, makeTalismans, type WeaponMesh } from './weapons';
 import type { Trail, Beam } from '../fx/fx';
 import { clamp, damp, angDiff } from '../core/rng';
 import { SPAWN, floorY } from '../core/constants';
@@ -130,6 +130,9 @@ export class Player {
     this.weapons.set('jian', makeJian(WEAPON_COLOR.jian));
     this.weapons.set('guandao', makeGuandao(WEAPON_COLOR.guandao));
     this.weapons.set('ropedart', makeRopeDart(WEAPON_COLOR.ropedart));
+    this.weapons.set('crossbow', makeCrossbow(WEAPON_COLOR.crossbow));
+    this.weapons.set('firework', makeFirework(WEAPON_COLOR.firework));
+    this.weapons.set('thunder', makeTalismans(WEAPON_COLOR.thunder));
     for (const w of this.weapons.values()) { this.rig.handR.add(w.group); w.group.visible = false; }
     this.umbrella = makeUmbrella();
     this.umbrella.visible = false;
@@ -266,7 +269,8 @@ export class Player {
     });
     // weapon visibility
     const m = this.melee;
-    for (const [id, w] of this.weapons) w.group.visible = id === m && this.drawn === 'melee' && this.st !== 'glide';
+    const inHand = this.drawn === 'ranged' ? g.rpg.state.ranged : m;
+    for (const [id, w] of this.weapons) w.group.visible = id === inHand && this.st !== 'glide';
     this.umbrella.visible = this.st === 'glide';
     this.rig.mesh.visible = this.bodyVisible;
     for (const w of this.weapons.values()) if (!this.bodyVisible) w.group.visible = false;

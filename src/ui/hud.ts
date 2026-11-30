@@ -13,7 +13,7 @@ export const ICON: Record<string, string> = {
   grapple: '<path d="M12 3 V13 M12 13 C12 18 8 19 6 16 M12 13 C12 18 16 19 18 16 M9 5 H15 M4 14 L6 16 L8 14 M16 14 L18 16 L20 14"/>',
   swap: '<path d="M4 8 H18 L15 5 M20 16 H6 L9 19"/>',
   heal: '<path d="M10 3 H14 V6 C17 7.5 19 10.5 19 14 C19 18 16 21 12 21 C8 21 5 18 5 14 C5 10.5 7 7.5 10 6 Z M9 14 H15 M12 11 V17"/>',
-  fire: '<circle cx="12" cy="12" r="7"/><path d="M12 2 V7 M12 17 V22 M2 12 H7 M17 12 H22"/><circle cx="12" cy="12" r="1.2"/>',
+  fire: '<path d="M4 20 L19 5 M12 5 H19 V12 M4 20 L9 19 M4 20 L5 15 M7 13 L11 17"/>',
   aim: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/><path d="M12 1 V4 M12 20 V23 M1 12 H4 M20 12 H23"/>',
   reload: '<path d="M19 12 A7 7 0 1 1 15.5 6 M15 2 L16 6.5 L11.5 7.5"/>',
   interact: '<path d="M8 11 V6 A1.5 1.5 0 0 1 11 6 V10 M11 9 V5 A1.5 1.5 0 0 1 14 5 V10 M14 9.5 V6.5 A1.5 1.5 0 0 1 17 6.5 V14 C17 18 15 21 11.5 21 C8.5 21 7 19 5.5 16 L4 13 C3.5 11.5 5.5 10.5 6.5 12 L8 14"/>',
@@ -331,7 +331,7 @@ export class Hud {
       const b = (id: string) => this.btns.get(id)!.el;
       b('attack').classList.toggle('fire', ranged);
       b('attack').innerHTML = `${svg(ranged ? 'fire' : 'attack')}<span class="k">${ranged ? '射' : '攻'}</span><span class="cd"></span>`;
-      b('skill').classList.toggle('hide', ranged); b('dodge').classList.toggle('hide', ranged);
+      b('skill').classList.toggle('hide', ranged);
       b('aim').classList.toggle('hide', !ranged); b('reload').classList.toggle('hide', !ranged); b('fire2').classList.toggle('hide', !ranged);
     });
     this.set('hasR', st.ranged ? 1 : 0, () => { this.btns.get('swap')!.el.classList.toggle('hide', !st.ranged); this.slots.get('swap')!.classList.toggle('off', !st.ranged); });
