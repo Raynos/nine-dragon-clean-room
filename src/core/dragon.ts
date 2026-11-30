@@ -191,6 +191,8 @@ export class Dragon {
     g.sfx('dragon_roar', this.head);
     g.hud.banner('九龍歸一', 'Nine Dragons Return to One', 'The storm lets go');
     audio.setMood('victory');
+    // what it called up goes with it
+    for (const o of g.enemies.all) if (o.alive && o.place === 'dragon_crown') o.takeHit({ amount: o.spec.maxHp * 9, crit: false, dir: new THREE.Vector3(0, 1, 0), knock: 0, stagger: 1, by: 'other' });
     for (let i = 0; i < SEGS; i++) this.at(0.4 + i * 0.07, () => {
       const s = this.segs[i];
       if (!s.visible) return;
@@ -202,6 +204,7 @@ export class Dragon {
       this.active = false;
       for (const t of this.targets) { const k = g.extraTargets.indexOf(t); if (k >= 0) g.extraTargets.splice(k, 1); }
       g.dungeons.ext = null;
+      g.cam.focus = null;
       g.musicLock = false;
       const p = g.player.pos;
       g.rpg.state.flags['cleared:dragon'] = true;
@@ -337,6 +340,7 @@ export class Dragon {
       g.rpg.setCheckpoint(9, 10.9, PAGODA.hubY + 0.3, -9);
     }
     if (pl.dead && this.engaged) { this.engaged = false; this.hp = Math.min(this.maxHp, this.hp + this.maxHp * 0.15); g.musicLock = false; }
-    g.dungeons.ext = this.mode === 'dying' ? { name: this.spec.name, zh: this.spec.zh ?? '九龍', frac: 0, phase: 3 } : this.engaged ? { name: this.spec.name, zh: this.spec.zh ?? '九龍', frac, phase: this.phase } : null;
+    g.cam.focus = this.engaged && this.mode !== 'dying' ? this.head : null;
+    if (this.active) g.dungeons.ext = this.mode === 'dying' ? { name: this.spec.name, zh: this.spec.zh ?? '九龍', frac: 0, phase: 3 } : this.engaged ? { name: this.spec.name, zh: this.spec.zh ?? '九龍', frac, phase: this.phase } : null;
   }
 }

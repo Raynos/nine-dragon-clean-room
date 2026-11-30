@@ -58,7 +58,9 @@
 /* ---- boss bar */
 .bossbar { position: absolute; left: 50%; top: calc(var(--sat) + 70px); width: min(84vw, 420px); transform: translateX(-50%); opacity: 0; transition: opacity 0.4s; text-align: center; text-shadow: 0 1px 4px #000; }
 .bossbar.on { opacity: 1; }
-.bossbar .bn { display: flex; justify-content: center; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.bossbar .bn { display: flex; justify-content: center; align-items: baseline; gap: 8px; margin-bottom: 4px; white-space: nowrap; }
+.portrait .bossbar .bn b { font-size: 11.5px; letter-spacing: 0.16em; }
+.portrait .bossbar .bn .zh { font-size: 13px; }
 .bossbar .bn b { font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: #ffe6a8; }
 .bossbar .bn .zh { font-size: 15px; color: var(--cin); text-shadow: 0 0 10px rgba(216, 67, 46, 0.8), 0 1px 3px #000; }
 .bossbar .bb { position: relative; height: 9px; background: rgba(6, 8, 14, 0.78); border: 1px solid rgba(201, 162, 78, 0.9); transform: skewX(-18deg); box-shadow: 0 0 12px rgba(0, 0, 0, 0.6); overflow: hidden; }

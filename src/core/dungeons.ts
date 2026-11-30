@@ -355,6 +355,7 @@ export class Dungeons {
         audio.setMood('victory');
         setTimeout(() => { if (this.fight === f) this.endFight(true); }, 6000);
       }
+      g.cam.focus = f.dead ? null : e.pos;
       if (this.fight && !f.dead) this.showBar(e.spec.name, e.spec.zh ?? '', e.hp / e.spec.maxHp, f.phase, real);
       else if (f.dead) this.showBar(e.spec.name, e.spec.zh ?? '', 0, f.phase, real);
     } else if (this.ext) this.showBar(this.ext.name, this.ext.zh, this.ext.frac, this.ext.phase, real);
@@ -406,6 +407,7 @@ export class Dungeons {
     const g = this.game;
     if (this.fight && !won) this.fight.e.brain = undefined;
     this.fight = null;
+    g.cam.focus = null;
     this.hz.clear();
     g.musicLock = false;
     if (g.cam.cine === this.cine) g.cam.cine = null;

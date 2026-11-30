@@ -40,9 +40,23 @@ export class Minimap {
     const c = this.plan.getContext('2d')!, L = b.level;
     this.planLevel = L;
     c.setTransform(1, 0, 0, 1, 0, 0);
-    c.fillStyle = '#31466a';
+    c.fillStyle = L === 1 ? '#0a1322' : '#16233c';
     c.fillRect(0, 0, SIZE, SIZE);
     c.setTransform(PPM, 0, 0, PPM, SIZE / 2, SIZE / 2);
+    const y0 = floorY(L);
+    // what you can stand on: slabs, decks, boardwalks and stairs near street height
+    c.fillStyle = '#31466a';
+    const v = b.tris.verts, ix = b.tris.idx;
+    for (let i = 0; i < ix.length; i += 3) {
+      const a = ix[i] * 3, d = ix[i + 1] * 3, e = ix[i + 2] * 3;
+      const ya = (v[a + 1] + v[d + 1] + v[e + 1]) / 3;
+      if (ya < y0 - 3 || ya > y0 + 16) continue;
+      c.beginPath(); c.moveTo(v[a], v[a + 2]); c.lineTo(v[d], v[d + 2]); c.lineTo(v[e], v[e + 2]); c.closePath(); c.fill();
+    }
+    for (const k of b.colliders) {
+      if (k.hy >= 2.2 || k.hx * k.hz < 1.5 || k.y + k.hy < y0 - 3 || k.y + k.hy > y0 + 16) continue;
+      c.save(); c.translate(k.x, k.z); if (k.rotY) c.rotate(-k.rotY); c.fillRect(-k.hx, -k.hz, k.hx * 2, k.hz * 2); c.restore();
+    }
     // paving tone under plazas
     c.fillStyle = 'rgba(160, 190, 230, 0.16)';
     for (const p of b.places.values()) if (p.r >= 9) { c.beginPath(); c.arc(p.x, p.z, p.r, 0, 6.283); c.fill(); }

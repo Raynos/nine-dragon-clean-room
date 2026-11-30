@@ -37,6 +37,8 @@ export class CameraRig {
   sens = 1;
   /** time since the player last moved the camera by hand */
   idleLook = 0;
+  /** something worth watching (a boss): the camera turns to it when the thumb is off the look pad */
+  focus: THREE.Vector3 | null = null;
   portrait = true;
   /** zoom multiplier for third person (wells, vistas pull the camera out) */
   zoom = 1;
@@ -83,7 +85,16 @@ export class CameraRig {
     this.ads = damp(this.ads, this.adsTarget, 14, dt);
     const f = smooth(0, 1, this.fp);
     // gentle auto-follow in third person
-    if (follow && this.fp < 0.01 && this.idleLook > 1.6 && follow.speed > 3) {
+    if (this.focus && this.fp < 0.01 && this.idleLook > 1.1) {
+      const dx = this.focus.x - feet.x, dy = this.focus.y - (feet.y + eyeH), dz = this.focus.z - feet.z, hd = Math.hypot(dx, dz);
+      if (hd > 2.5) {
+        let d = Math.atan2(-dx, -dz) - this.yaw;
+        d = Math.atan2(Math.sin(d), Math.cos(d));
+        const ease = Math.min(1, (this.idleLook - 1.1) * 1.5);
+        this.yaw += d * Math.min(1, dt * 1.9 * ease);
+        this.pitch = damp(this.pitch, clamp(Math.atan2(dy, hd) * 0.75 - 0.06, -0.3, 0.5), 1.6 * ease, dt);
+      }
+    } else if (follow && this.fp < 0.01 && this.idleLook > 1.6 && follow.speed > 3) {
       let d = follow.yaw - this.yaw;
       d = Math.atan2(Math.sin(d), Math.cos(d));
       if (Math.abs(d) < 2.4) this.yaw += d * Math.min(1, dt * 0.9);
