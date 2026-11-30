@@ -72,7 +72,7 @@ export const SPAWN_ZONES: SpawnZoneDef[] = [
   { id: 'l9_crown_landing', level: 9, place: 'crown_landing', radius: 10, count: 3, respawnSec: 60, types: [{ typeId: 'crown_hornet', weight: 1 }] },
   { id: 'l9_thunder_prior', level: 9, place: 'storm_temple', radius: 6, count: 1, respawnSec: 600, once: true, types: [{ typeId: 'thunder_prior', weight: 1 }] },
   // endgame (20)
-  { id: 'l9_typhoon_wall', level: 9, place: 'typhoon_vista', radius: 10, count: 7, respawnSec: 45, types: [{ typeId: 'typhoon_monk', weight: 2 }, { typeId: 'tempest_drone', weight: 2 }, { typeId: 'coil_warden', weight: 1 }] },
+  { id: 'l9_typhoon_wall', level: 9, place: 'typhoon_vista', radius: 10, count: 7, respawnSec: 45, types: [{ typeId: 'typhoon_monk', weight: 2 }, { typeId: 'tempest_drone', weight: 2 }, { typeId: 'coil_warden', weight: 2 }] },
   { id: 'l9_antenna_deep', level: 9, place: 'antenna_forest', radius: 12, count: 6, respawnSec: 50, types: [{ typeId: 'ascended_jiangshi', weight: 1 }, { typeId: 'coil_warden', weight: 2 }, { typeId: 'tempest_drone', weight: 1 }] },
   { id: 'l9_iron_kite', level: 9, place: 'typhoon_vista', radius: 8, count: 1, respawnSec: 900, once: true, types: [{ typeId: 'iron_kite', weight: 1 }] },
   { id: 'l9_hollow_emperor', level: 9, place: 'antenna_forest', radius: 8, count: 1, respawnSec: 900, once: true, types: [{ typeId: 'hollow_emperor', weight: 1 }] },

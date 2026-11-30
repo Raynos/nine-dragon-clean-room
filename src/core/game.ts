@@ -319,31 +319,41 @@ export class Game {
   /** move the Courier anywhere in the city: the destination level is built and solid before they arrive */
   async warp(level: number, x: number, y: number, z: number, facing?: number) {
     this.warping = true;
-    await this.enterLevel(level, true);
-    this.player.teleport(x, y, z, facing);
-    this.player.vel.set(0, 0, 0);
-    this.warping = false;
+    try {
+      await this.enterLevel(level, true);
+      this.player.teleport(x, y, z, facing);
+      this.player.vel.set(0, 0, 0);
+    } finally { this.warping = false; }
   }
   warping = false;
 
   fellOut() {
     // off the cube: back to the last checkpoint, bruised
-    this.respawn(false);
+    if (this.warping || this.respawning) return;
+    void this.respawn(false);
   }
+  private respawning = false;
   private async respawn(died: boolean) {
+    if (this.respawning) return;
+    this.respawning = true;
     const hud = this.hud;
-    hud.fade(true);
-    await new Promise((r) => setTimeout(r, 520));
-    if (died) this.rpg.respawn();
-    const cp = this.rpg.state.checkpoint;
-    this.shots.clear();
-    if (cp.level !== this.level) await this.enterLevel(cp.level, true);
-    this.enemies.clear();
-    this.player.teleport(cp.x, cp.y + 0.3, cp.z);
-    this.player.revive();
-    hud.showDead(false);
-    hud.fade(false);
-    audio.setMood('peace');
+    try {
+      hud.fade(true);
+      await new Promise((r) => setTimeout(r, 520));
+      if (died) this.rpg.respawn();
+      const cp = this.rpg.state.checkpoint;
+      this.shots.clear();
+      // the Courier hangs where they are while the checkpoint's level is drawn (see Player.update)
+      if (cp.level !== this.level) { this.warping = true; try { await this.enterLevel(cp.level, true); } finally { this.warping = false; } }
+      this.enemies.clear();
+      this.player.teleport(cp.x, cp.y + 0.3, cp.z);
+      this.player.revive();
+    } finally {
+      this.respawning = false;
+      hud.showDead(false);
+      hud.fade(false);
+      audio.setMood('peace');
+    }
   }
 
   // ---------------------------------------------------------------- frame

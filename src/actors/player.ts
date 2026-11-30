@@ -224,6 +224,10 @@ export class Player {
       g.phys.teleport(this.cap, this.pos.x, this.pos.y + CAP_C, this.pos.z);
       this.grounded = this.wasGrounded = true;
       this.coyote = 0.12; this.airT = 0; this.fallStart = this.pos.y;
+    } else if (g.warping) {
+      // between levels: the street under us may already be gone, so hang in place until the warp lands
+      this.vel.set(0, 0, 0);
+      this.carry.set(0, 0, 0);
     } else if (this.st !== 'zip' || this.zip) {
       const windK = this.grounded ? 0.25 : 1;
       const dx = (this.vel.x + this.wind.x * windK) * dt + this.carry.x, dz = (this.vel.z + this.wind.z * windK) * dt + this.carry.z;
