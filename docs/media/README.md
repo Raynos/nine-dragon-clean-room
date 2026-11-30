@@ -45,7 +45,9 @@ caption says so and starts "Weak:".
 | [clips/](clips/README.md)       | Gameplay videos, 10 s or less         |
 | [trailer/](trailer/README.md)   | Two trailers, landscape and portrait  |
 
-In all: 46 stills (zone 46), about 4 MB.
+In all: 170 stills (zone 46, golden 18, hud 56 of which 20 portrait,
+19 landscape, 15 desktop and 2 single-view, combat 28, features 22),
+18 clips and 4 trailers, about 78 MB.
 
 ## What is not here yet
 
@@ -55,6 +57,17 @@ In all: 46 stills (zone 46), about 4 MB.
   instead: drizzle by default, a downpour in the Lantern Market, the
   rain held off at the Cloud-Mist Teahouse, and the typhoon on the
   Crown as the storm.
+- Sound in the clips: clips are silent by design; only the trailers
+  carry the game's audio.
+- A guandao fight clip: the Rust Foundry welders' torch flames flared
+  white over most of the frame, so it was dropped; the guandao is in
+  combat/ as stills.
+- A landscape take of the dragon clip: dropped to keep the folder
+  under its size budget; the portrait take is in clips/ and the
+  landscape dragon is in the trailers.
+- The Dragon Line arrival is half hidden by a stall's awning
+  (clips/dragon-line, marked Weak); a cleaner arrival needs a lens
+  placed after the level loads, at the dock the game picks.
 
 ## Below the floor
 
