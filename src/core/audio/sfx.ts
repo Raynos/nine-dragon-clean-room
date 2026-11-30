@@ -1,0 +1,583 @@
+// SFX recipes. Each is a few layered primitives (transient / body / tail) with
+// per-play randomisation. Times are seconds relative to the voice start; the
+// builder applies the per-play pitch multiplier to every frequency.
+
+import type { SfxId } from './types';
+import { S, bell, chime, cymbal, gong, taiko, thump, woodblock } from './synth';
+import { chance, pick, rand } from './voice';
+
+export interface Recipe {
+  fn: (s: S) => void;
+  /** base gain */
+  g?: number;
+  /** random pitch spread, semitones */
+  sp?: number;
+  /** dry ui bus (no reverb, no panning) */
+  ui?: boolean;
+  /** distance at which falloff starts (m) */
+  ref?: number;
+  /** music/ambience duck depth 0..1 */
+  duck?: number;
+}
+
+/** the game's pitch set: A yu / C gong (A C D E G) */
+const PENTA = [57, 60, 62, 64, 67];
+const pent = (i: number): number => PENTA[((i % 5) + 5) % 5] + 12 * Math.floor(i / 5);
+
+// ---------------------------------------------------------------- layers
+
+function whoosh(s: S, t: number, f0: number, f1: number, f2: number, dur: number, peak: number, q = 2): void {
+  s.noise({ t, dur, a: dur * 0.35, peak, color: 'p', type: 'bandpass', f: f0, f2: f1, f3: f2, sw: 0.45, q });
+}
+function click(s: S, t: number, f: number, peak: number, dur = 0.02): void {
+  s.noise({ t, dur, peak, type: 'bandpass', f, q: 1.5 });
+}
+function transient(s: S, t: number, peak: number, f = 2500): void {
+  s.noise({ t, dur: 0.045, peak, type: 'highpass', f, q: 0.7 });
+}
+function debris(s: S, t: number, n: number, peak: number): void {
+  for (let i = 0; i < n; i++) {
+    s.noise({ t: t + rand(0.03, 0.3), dur: rand(0.02, 0.05), peak: peak * rand(0.4, 1), type: 'bandpass', f: rand(2500, 6000), q: 3 });
+  }
+}
+function crackle(s: S, t: number, dur: number, peak: number, f = 3500): void {
+  s.noise({ t, dur, a: 0.01, peak, color: 'c', type: 'highpass', f, q: 0.5, rate: rand(0.8, 1.2) });
+}
+function zap(s: S, t: number, f: number, f2: number, dur: number, peak: number): void {
+  s.fm({ t, f, f2, ratio: 3.17, idx: 9, idx2: 2, dur, peak, w: 'sawtooth' });
+}
+/** guzheng-like run over the pentatonic */
+function run(s: S, t: number, from: number, n: number, dir: 1 | -1, gap: number, peak: number): void {
+  for (let i = 0; i < n; i++) s.pluck({ t: t + i * gap * rand(0.9, 1.1), m: pent(from + i * dir), peak: peak * (0.75 + 0.25 * (i / n)), dur: 1.4 });
+}
+function shimmer(s: S, t: number, peak: number, base = 2093): void {
+  for (let i = 0; i < 3; i++) s.tone({ t: t + i * 0.04, f: base * [1, 1.5, 2.25][i] * rand(0.99, 1.01), dur: 0.9 - i * 0.2, peak: peak / (1 + i * 0.4) });
+  s.noise({ t, dur: 0.7, a: 0.05, peak: peak * 0.4, type: 'highpass', f: 7000, q: 0.5 });
+}
+function growl(s: S, t: number, f: number, f2: number, dur: number, peak: number, formant: number): void {
+  const bp = s.filter('bandpass', formant, 1.8);
+  const lp = s.filter('lowpass', formant * 2.2, 0.7);
+  s.tone({ t, f, f2, dur, a: 0.08, peak, w: 'sawtooth', to: bp });
+  s.tone({ t, f: f * 1.505, f2: f2 * 1.49, dur, a: 0.1, peak: peak * 0.6, w: 'sawtooth', det: 8, to: lp });
+  const n = s.noise({ t, dur, a: 0.1, peak: peak * 0.5, color: 'b', type: 'bandpass', f: formant * 0.6, q: 1.2 });
+  s.lfo(n.frequency, rand(22, 31), formant * 0.3, t, dur); // throat rattle
+}
+
+// ---------------------------------------------------------------- recipes
+
+export const RECIPES: Record<SfxId, Recipe> = {
+  // ---- movement
+  step_stone: { g: 0.45, sp: 1.5, fn: (s) => {
+    s.noise({ dur: 0.06, peak: 0.35, type: 'bandpass', f: rand(1700, 2600), q: 1.2 });
+    thump(s, 0, 95, 55, 0.06, 0.25);
+  } },
+  step_wet: { g: 0.45, sp: 1.5, fn: (s) => {
+    s.noise({ dur: 0.05, peak: 0.25, type: 'bandpass', f: rand(1500, 2200), q: 1 });
+    s.noise({ t: 0.008, dur: 0.14, a: 0.01, peak: 0.22, type: 'highpass', f: rand(3000, 4200), q: 0.6 });
+    s.noise({ t: 0.01, dur: 0.09, peak: 0.18, type: 'bandpass', f: 700, f2: 1300, q: 3 });
+    thump(s, 0, 90, 50, 0.05, 0.18);
+  } },
+  step_wood: { g: 0.45, sp: 1.5, fn: (s) => {
+    s.tone({ f: rand(170, 200), f2: 130, dur: 0.09, peak: 0.35, w: 'triangle' });
+    s.noise({ dur: 0.04, peak: 0.25, type: 'bandpass', f: 1200, q: 3 });
+    if (chance(0.25)) s.noise({ t: 0.03, dur: 0.12, peak: 0.06, type: 'bandpass', f: 600, f2: 900, q: 10 }); // creak
+  } },
+  step_metal: { g: 0.4, sp: 1.5, fn: (s) => {
+    s.ring({ f: rand(380, 460), r: [1, 2.71, 4.3], dur: 0.22, peak: 0.12 });
+    s.noise({ dur: 0.03, peak: 0.25, type: 'highpass', f: 3000 });
+    thump(s, 0, 110, 60, 0.06, 0.2);
+  } },
+  jump: { g: 0.5, sp: 1, fn: (s) => {
+    whoosh(s, 0, 400, 1500, 900, 0.2, 0.18, 1.5);
+    thump(s, 0, 85, 50, 0.08, 0.3);
+    s.noise({ dur: 0.04, peak: 0.12, type: 'bandpass', f: 2000, q: 1 });
+  } },
+  land: { g: 0.6, sp: 1, fn: (s) => {
+    thump(s, 0, 115, 45, 0.15, 0.6);
+    s.noise({ dur: 0.11, peak: 0.3, type: 'lowpass', f: 1100, q: 0.6 });
+    s.noise({ t: 0.01, dur: 0.05, peak: 0.12, type: 'highpass', f: 3500 });
+  } },
+  land_heavy: { g: 0.85, sp: 0.8, duck: 0.35, fn: (s) => {
+    thump(s, 0, 75, 28, 0.45, 1);
+    s.noise({ dur: 0.4, peak: 0.55, color: 'b', type: 'lowpass', f: 1600, f2: 250, q: 0.7 });
+    transient(s, 0, 0.3, 1800);
+    debris(s, 0.04, 4, 0.12);
+  } },
+  dodge: { g: 0.55, sp: 1.2, fn: (s) => {
+    whoosh(s, 0, 300, 1900, 600, 0.26, 0.4, 1.8);
+    s.noise({ t: 0.02, dur: 0.16, peak: 0.1, type: 'lowpass', f: 500, q: 0.7 });
+  } },
+  slide: { g: 0.5, sp: 1, fn: (s) => {
+    s.noise({ dur: 0.5, a: 0.03, peak: 0.35, type: 'lowpass', f: 1400, f2: 450, q: 1 });
+    const n = s.noise({ dur: 0.45, a: 0.03, peak: 0.12, type: 'bandpass', f: 2600, q: 2 });
+    s.lfo(n.frequency, 17, 700, 0, 0.45, 'square'); // gravel chatter
+  } },
+
+  // ---- traversal
+  grapple_fire: { g: 0.6, sp: 0.8, fn: (s) => {
+    click(s, 0, 3500, 0.5, 0.02);
+    s.tone({ f: 2200, dur: 0.015, peak: 0.12, w: 'square' });
+    s.noise({ t: 0.01, dur: 0.32, a: 0.02, peak: 0.25, type: 'bandpass', f: 2000, f2: 5200, q: 4 });
+    s.tone({ t: 0.01, f: 620, f2: 1500, dur: 0.28, peak: 0.04, w: 'sawtooth' });
+    thump(s, 0, 140, 70, 0.07, 0.3);
+  } },
+  grapple_hit: { g: 0.6, sp: 1, fn: (s) => {
+    transient(s, 0, 0.4, 2200);
+    s.ring({ f: rand(850, 950), r: [1, 2.3, 3.9], dur: 0.4, peak: 0.18 });
+    thump(s, 0, 150, 70, 0.1, 0.4);
+  } },
+  grapple_zip: { g: 0.55, sp: 0.5, fn: (s) => {
+    s.tone({ f: 300, f2: 950, dur: 0.5, a: 0.04, peak: 0.07, w: 'sawtooth' });
+    s.noise({ dur: 0.5, a: 0.06, peak: 0.35, color: 'p', type: 'bandpass', f: 900, f2: 4200, q: 2.2 });
+  } },
+  grapple_release: { g: 0.5, sp: 1, fn: (s) => {
+    click(s, 0, 4200, 0.35, 0.015);
+    s.tone({ f: 1300, f2: 450, dur: 0.18, peak: 0.05, w: 'sawtooth' });
+    s.noise({ dur: 0.18, peak: 0.12, type: 'bandpass', f: 3000, f2: 1200, q: 3 });
+  } },
+  umbrella_open: { g: 0.6, sp: 0.8, fn: (s) => {
+    s.noise({ dur: 0.3, a: 0.02, peak: 0.5, color: 'p', type: 'lowpass', f: 400, f2: 2800, f3: 700, sw: 0.25, q: 1.2 });
+    thump(s, 0.03, 210, 120, 0.12, 0.35);
+    click(s, 0.0, 2600, 0.2, 0.015);
+    click(s, 0.05, 3000, 0.15, 0.015);
+  } },
+  umbrella_close: { g: 0.55, sp: 0.8, fn: (s) => {
+    s.noise({ dur: 0.2, a: 0.01, peak: 0.35, color: 'p', type: 'lowpass', f: 2200, f2: 400, q: 1 });
+    click(s, 0.15, 2400, 0.25, 0.02);
+  } },
+  glide_loop_start: { g: 0.5, sp: 0.6, fn: (s) => {
+    whoosh(s, 0, 350, 1300, 800, 0.7, 0.3, 1.2);
+    s.noise({ t: 0.05, dur: 0.5, a: 0.1, peak: 0.08, type: 'bandpass', f: 600, q: 2 });
+  } },
+  wind_rush: { g: 0.6, sp: 0.6, ref: 12, fn: (s) => {
+    whoosh(s, 0, 200, 2200, 700, 1.1, 0.6, 1);
+    s.noise({ dur: 1.0, a: 0.3, peak: 0.25, color: 'b', type: 'lowpass', f: 300, q: 0.7 });
+  } },
+
+  // ---- melee
+  jian_swing: { g: 0.55, sp: 2, fn: (s) => {
+    whoosh(s, 0, 600, rand(3200, 4000), 1200, 0.22, 0.5, 2.5);
+    s.tone({ f: 1800, f2: 2700, dur: 0.2, a: 0.05, peak: 0.035 }); // neon edge singing
+  } },
+  jian_hit: { g: 0.7, sp: 1.5, duck: 0.15, fn: (s) => {
+    transient(s, 0, 0.6, 2000);
+    s.ring({ f: rand(1180, 1320), r: [1, 2.76, 4.07], dur: 0.42, peak: 0.16 });
+    s.noise({ dur: 0.09, peak: 0.35, type: 'bandpass', f: 650, q: 1 }); // flesh
+    thump(s, 0, 150, 58, 0.13, 0.6);
+  } },
+  jian_heavy: { g: 0.85, sp: 1, duck: 0.35, fn: (s) => {
+    whoosh(s, 0, 400, 3500, 900, 0.18, 0.4, 2);
+    transient(s, 0.06, 0.7, 1500);
+    s.ring({ t: 0.06, f: rand(880, 960), r: [1, 2.76, 4.07, 5.4], dur: 0.9, peak: 0.2 });
+    thump(s, 0.06, 95, 32, 0.38, 0.95);
+    s.tone({ t: 0.06, f: 2400, f2: 500, dur: 0.22, peak: 0.05, w: 'square' }); // neon discharge
+    crackle(s, 0.06, 0.3, 0.25);
+  } },
+  guandao_swing: { g: 0.6, sp: 1.5, fn: (s) => {
+    whoosh(s, 0, 250, 1500, 450, 0.42, 0.55, 1.5);
+    s.noise({ dur: 0.4, a: 0.15, peak: 0.2, color: 'b', type: 'lowpass', f: 320, q: 0.7 });
+  } },
+  guandao_hit: { g: 0.85, sp: 1.2, duck: 0.3, fn: (s) => {
+    transient(s, 0, 0.6, 1600);
+    s.ring({ f: rand(660, 740), r: [1, 2.4, 3.6], dur: 0.55, peak: 0.16 });
+    thump(s, 0, 115, 38, 0.32, 0.95);
+    s.noise({ dur: 0.16, peak: 0.4, color: 'p', type: 'bandpass', f: 420, q: 0.9 }); // crunch
+  } },
+  guandao_hook: { g: 0.65, sp: 1, fn: (s) => {
+    s.noise({ dur: 0.32, a: 0.01, peak: 0.3, type: 'bandpass', f: 3200, f2: 1700, q: 8 });
+    s.ring({ f: 1500, r: [1, 1.52], dur: 0.25, peak: 0.1 });
+    thump(s, 0.12, 120, 55, 0.18, 0.5);
+    whoosh(s, 0.1, 300, 1200, 500, 0.25, 0.25, 1.5);
+  } },
+  ropedart_swing: { g: 0.55, sp: 1.5, fn: (s) => {
+    const n = s.noise({ dur: 0.35, a: 0.05, peak: 0.35, color: 'p', type: 'bandpass', f: 900, f2: 1700, q: 2 });
+    s.lfo(n.frequency, 16, 500, 0, 0.35, 'triangle'); // whirr
+    s.tone({ f: 1400, f2: 1950, dur: 0.3, a: 0.05, peak: 0.03 });
+  } },
+  ropedart_hit: { g: 0.65, sp: 1.5, fn: (s) => {
+    transient(s, 0, 0.45, 3000);
+    s.ring({ f: rand(2100, 2300), r: [1, 2.9], dur: 0.25, peak: 0.12 });
+    thump(s, 0, 140, 70, 0.09, 0.4);
+  } },
+  parry: { g: 0.8, sp: 0.8, duck: 0.3, fn: (s) => {
+    transient(s, 0, 0.7, 2500);
+    s.ring({ f: rand(1550, 1650), r: [1, 2.53, 3.9, 5.2], dur: 1.1, peak: 0.25, tilt: 0.4 });
+    crackle(s, 0, 0.18, 0.4, 5000);
+    thump(s, 0, 160, 80, 0.1, 0.45);
+    whoosh(s, 0.04, 2500, 900, 400, 0.5, 0.08, 1); // slowed-time tail
+  } },
+  block: { g: 0.65, sp: 1, fn: (s) => {
+    s.ring({ f: rand(480, 540), r: [1, 2.1], dur: 0.28, peak: 0.14 });
+    thump(s, 0, 145, 65, 0.12, 0.55);
+    s.noise({ dur: 0.08, peak: 0.3, type: 'lowpass', f: 2200, q: 0.7 });
+  } },
+  hit_armor: { g: 0.7, sp: 1.2, fn: (s) => {
+    thump(s, 0, 125, 55, 0.14, 0.6);
+    s.noise({ dur: 0.07, peak: 0.35, type: 'bandpass', f: 1500, q: 1 });
+    s.ring({ f: rand(620, 700), r: [1, 2.4], dur: 0.28, peak: 0.12 });
+  } },
+  hit_metal: { g: 0.7, sp: 1.2, fn: (s) => {
+    transient(s, 0, 0.5, 3000);
+    s.ring({ f: rand(1050, 1150), r: [1, 2.76, 5.4], dur: 0.65, peak: 0.17 });
+    if (chance(0.3)) s.tone({ t: 0.02, f: 3800, f2: 1900, dur: 0.25, peak: 0.03 }); // ricochet
+  } },
+  crit: { g: 0.75, sp: 0.6, duck: 0.25, fn: (s) => {
+    shimmer(s, 0, 0.12, rand(2000, 2200));
+    s.tone({ f: 2000, f2: 4200, dur: 0.25, peak: 0.05, w: 'triangle' });
+    thump(s, 0, 70, 30, 0.3, 0.7);
+    transient(s, 0, 0.4, 5000);
+  } },
+
+  // ---- ranged
+  crossbow_shot: { g: 0.7, sp: 1, fn: (s) => {
+    s.tone({ f: 240, f2: 85, dur: 0.14, peak: 0.45, w: 'triangle' }); // string twang
+    click(s, 0, 3800, 0.45, 0.025);
+    s.noise({ t: 0.01, dur: 0.28, a: 0.01, peak: 0.2, type: 'bandpass', f: 2600, f2: 1100, q: 3 }); // bolt
+    s.tone({ f: 330, f2: 250, dur: 0.05, peak: 0.2, w: 'triangle' }); // wood knock
+  } },
+  crossbow_charge: { g: 0.5, sp: 0.4, fn: (s) => {
+    s.tone({ f: 280, f2: 950, dur: 0.55, a: 0.1, peak: 0.07, w: 'sawtooth' });
+    s.tone({ f: 560, f2: 1900, dur: 0.55, a: 0.1, peak: 0.04, w: 'square', det: 7 });
+    crackle(s, 0.2, 0.35, 0.15, 4000);
+  } },
+  crossbow_chain: { g: 0.65, sp: 1.5, fn: (s) => {
+    zap(s, 0, rand(160, 220), 90, 0.26, 0.12);
+    crackle(s, 0, 0.25, 0.4, 3000);
+    s.noise({ dur: 0.02, peak: 0.4, type: 'highpass', f: 5000 });
+  } },
+  crossbow_reload: { g: 0.55, sp: 0.6, fn: (s) => {
+    for (let i = 0; i < 3; i++) click(s, i * 0.065, rand(2600, 3400), 0.35, 0.02);
+    s.noise({ t: 0.05, dur: 0.15, peak: 0.08, type: 'bandpass', f: 1800, f2: 3000, q: 3 });
+    s.tone({ t: 0.24, f: 300, f2: 180, dur: 0.07, peak: 0.35, w: 'triangle' });
+    click(s, 0.24, 2000, 0.4, 0.03);
+  } },
+  firework_launch: { g: 0.7, sp: 1, fn: (s) => {
+    s.noise({ dur: 0.45, a: 0.05, peak: 0.2, type: 'highpass', f: 2500, f2: 5000, q: 0.7 }); // fuse hiss
+    thump(s, 0, 95, 45, 0.18, 0.7);
+    whoosh(s, 0.02, 600, 2600, 1800, 0.4, 0.4, 1.4);
+    crackle(s, 0, 0.3, 0.2);
+  } },
+  firework_whistle: { g: 0.45, sp: 1.5, ref: 10, fn: (s) => {
+    const o = s.tone({ f: 900, f2: 2700, dur: 1.0, a: 0.05, peak: 0.12 });
+    s.lfo(o.frequency, 9, 40, 0, 1.0);
+    s.noise({ dur: 1.0, a: 0.05, peak: 0.08, type: 'bandpass', f: 1000, f2: 2900, q: 6 });
+  } },
+  firework_burst: { g: 0.9, sp: 1.2, ref: 14, duck: 0.4, fn: (s) => {
+    s.noise({ dur: 0.07, peak: 1, type: 'highpass', f: 900, q: 0.5 }); // crack
+    thump(s, 0, 72, 28, 0.9, 0.9); // boom
+    s.noise({ dur: 0.8, a: 0.01, peak: 0.45, color: 'b', type: 'lowpass', f: 260, q: 0.6 });
+    crackle(s, 0.12, 1.6, 0.5, 2500); // glitter tail
+    s.hold(1.9);
+  } },
+  thunder_shot: { g: 0.85, sp: 1, duck: 0.35, fn: (s) => {
+    s.noise({ dur: 0.05, peak: 0.9, type: 'highpass', f: 1500 });
+    zap(s, 0, 900, 70, 0.35, 0.15);
+    thump(s, 0, 110, 35, 0.4, 0.9);
+    crackle(s, 0.02, 0.4, 0.35, 2000);
+  } },
+  thunder_crack: { g: 0.9, sp: 1, ref: 10, duck: 0.45, fn: (s) => {
+    crackle(s, 0, 0.35, 0.9, 1500);
+    s.noise({ dur: 0.06, peak: 0.9, type: 'highpass', f: 2000 });
+    thump(s, 0.02, 65, 26, 1.1, 0.9);
+    s.noise({ t: 0.05, dur: 1.4, a: 0.1, peak: 0.4, color: 'b', type: 'lowpass', f: 400, f2: 120, q: 0.6 });
+  } },
+  dry_fire: { g: 0.5, sp: 1, ui: false, fn: (s) => {
+    click(s, 0, 4200, 0.4, 0.015);
+    s.tone({ f: 1800, dur: 0.012, peak: 0.1, w: 'square' });
+    click(s, 0.05, 2600, 0.2, 0.015);
+  } },
+  weapon_swap: { g: 0.55, sp: 1, fn: (s) => {
+    s.noise({ dur: 0.26, a: 0.03, peak: 0.25, type: 'bandpass', f: 2800, f2: 6200, q: 4 }); // shing
+    s.ring({ t: 0.18, f: 2200, r: [1, 2.7], dur: 0.3, peak: 0.07 });
+    s.noise({ dur: 0.1, peak: 0.1, type: 'lowpass', f: 700 });
+  } },
+  holster: { g: 0.5, sp: 1, fn: (s) => {
+    s.noise({ dur: 0.12, a: 0.01, peak: 0.3, type: 'lowpass', f: 800, q: 0.8 });
+    click(s, 0.09, 2200, 0.3, 0.025);
+    thump(s, 0.09, 140, 80, 0.06, 0.25);
+  } },
+
+  // ---- enemies
+  enemy_alert: { g: 0.6, sp: 0.5, ref: 8, fn: (s) => {
+    s.fm({ f: 880, ratio: 2, idx: 1.5, dur: 0.09, peak: 0.12, w: 'square' });
+    s.fm({ t: 0.09, f: 1320, ratio: 2, idx: 1.2, dur: 0.18, peak: 0.12, w: 'square' });
+    thump(s, 0, 120, 60, 0.15, 0.3);
+  } },
+  enemy_swing: { g: 0.5, sp: 2, fn: (s) => {
+    whoosh(s, 0, 400, 2200, 800, 0.26, 0.45, 1.8);
+  } },
+  enemy_shot: { g: 0.7, sp: 1.5, ref: 10, fn: (s) => {
+    s.noise({ dur: 0.06, peak: 0.8, type: 'highpass', f: 1200 });
+    s.tone({ f: 320, f2: 80, dur: 0.1, peak: 0.25, w: 'square' });
+    thump(s, 0, 100, 45, 0.12, 0.5);
+    s.noise({ t: 0.03, dur: 0.3, a: 0.01, peak: 0.12, color: 'p', type: 'lowpass', f: 1500, f2: 400 });
+  } },
+  enemy_die: { g: 0.7, sp: 1.5, fn: (s) => {
+    thump(s, 0.08, 90, 38, 0.22, 0.7);
+    s.noise({ t: 0.08, dur: 0.28, peak: 0.3, color: 'b', type: 'lowpass', f: 700 });
+    s.fm({ f: 620, f2: 75, ratio: 1.5, idx: 4, dur: 0.55, peak: 0.06, w: 'sawtooth' }); // cyber death warble
+  } },
+  jiangshi_hop: { g: 0.6, sp: 1.2, fn: (s) => {
+    s.tone({ f: 320, f2: 640, dur: 0.09, peak: 0.05, w: 'sawtooth' }); // servo
+    thump(s, 0.1, 105, 48, 0.14, 0.6);
+    s.ring({ t: 0.1, f: 3100, r: [1, 1.34], dur: 0.15, peak: 0.04 }); // talisman bells
+    s.noise({ t: 0.1, dur: 0.06, peak: 0.2, type: 'lowpass', f: 1200 });
+  } },
+  jiangshi_groan: { g: 0.55, sp: 2, fn: (s) => {
+    const bp = s.filter('bandpass', 560, 3.5);
+    const o = s.tone({ f: 98, f2: 74, dur: 1.0, a: 0.15, peak: 0.6, w: 'sawtooth', to: bp });
+    s.lfo(o.frequency, 5.5, 4, 0, 1.0);
+    s.fm({ f: 196, f2: 150, ratio: 0.5, idx: 1.5, dur: 1.0, a: 0.2, peak: 0.04, w: 'square' }); // vocoder grit
+  } },
+  drone_hum: { g: 0.5, sp: 0.8, fn: (s) => {
+    const lp = s.filter('lowpass', 1300, 1.5);
+    s.tone({ f: 160, dur: 0.8, a: 0.15, peak: 0.18, w: 'sawtooth', to: lp });
+    s.tone({ f: 163.5, dur: 0.8, a: 0.15, peak: 0.14, w: 'sawtooth', to: lp });
+    s.tone({ f: 2800, dur: 0.8, a: 0.2, peak: 0.01 });
+  } },
+  drone_zap: { g: 0.6, sp: 1.2, fn: (s) => {
+    s.fm({ f: 1800, f2: 200, ratio: 7.1, idx: 6, dur: 0.18, peak: 0.12, w: 'square' });
+    crackle(s, 0, 0.15, 0.4, 3500);
+  } },
+  flame_burst: { g: 0.7, sp: 1, fn: (s) => {
+    s.noise({ dur: 0.65, a: 0.05, peak: 0.6, color: 'p', type: 'lowpass', f: 300, f2: 2600, f3: 700, sw: 0.3, q: 1 });
+    crackle(s, 0.05, 0.6, 0.35, 1800);
+    thump(s, 0, 80, 45, 0.25, 0.4);
+  } },
+  lightning_strike: { g: 0.95, sp: 0.8, ref: 14, duck: 0.5, fn: (s) => {
+    crackle(s, 0, 0.45, 1, 2000);
+    s.noise({ dur: 0.05, peak: 1, type: 'highpass', f: 1800 });
+    thump(s, 0.01, 60, 26, 1.3, 1);
+    zap(s, 0, 2400, 120, 0.3, 0.12);
+    s.noise({ t: 0.08, dur: 1.6, a: 0.15, peak: 0.35, color: 'b', type: 'lowpass', f: 300, q: 0.6 });
+  } },
+  boss_roar: { g: 0.9, sp: 1, ref: 20, duck: 0.5, fn: (s) => {
+    growl(s, 0, 88, 58, 1.6, 0.5, 720);
+    s.noise({ dur: 1.6, a: 0.25, peak: 0.2, color: 'b', type: 'lowpass', f: 220 });
+  } },
+  boss_slam: { g: 1, sp: 0.8, ref: 18, duck: 0.6, fn: (s) => {
+    thump(s, 0, 62, 24, 0.9, 1);
+    s.noise({ dur: 0.75, peak: 0.6, color: 'b', type: 'lowpass', f: 1300, f2: 150, q: 0.8 });
+    transient(s, 0, 0.6, 1200);
+    debris(s, 0.05, 5, 0.15);
+  } },
+  dragon_roar: { g: 1, sp: 0.6, ref: 40, duck: 0.6, fn: (s) => {
+    growl(s, 0, 72, 52, 2.6, 0.5, 520);
+    s.fm({ t: 0.35, f: 900, f2: 1350, ratio: 1.01, idx: 2, dur: 1.2, a: 0.25, peak: 0.06, w: 'sawtooth' }); // screech
+    s.noise({ dur: 2.6, a: 0.3, peak: 0.25, color: 'b', type: 'lowpass', f: 180 });
+    s.noise({ t: 0.2, dur: 2.0, a: 0.5, peak: 0.15, color: 'p', type: 'bandpass', f: 400, f2: 1300, f3: 500, q: 1.5 });
+  } },
+
+  // ---- player state
+  hurt: { g: 0.7, sp: 1, fn: (s) => {
+    thump(s, 0, 165, 68, 0.14, 0.6);
+    s.noise({ dur: 0.09, peak: 0.35, type: 'bandpass', f: 850, q: 1 });
+    const bp = s.filter('bandpass', 720, 3);
+    s.tone({ t: 0.01, f: 185, f2: 120, dur: 0.17, peak: 0.3, w: 'sawtooth', to: bp });
+  } },
+  death: { g: 0.85, sp: 0, duck: 0.6, fn: (s) => {
+    s.tone({ f: 220, f2: 55, dur: 1.6, a: 0.02, peak: 0.25, w: 'triangle' });
+    gong(s, 0.15, 73.4, 0.6, 4.5);
+    thump(s, 0, 80, 30, 0.6, 0.8);
+    s.noise({ dur: 1.2, a: 0.6, peak: 0.12, color: 'p', type: 'lowpass', f: 3000, f2: 300 });
+  } },
+  heal: { g: 0.55, sp: 0.3, fn: (s) => {
+    for (let i = 0; i < 4; i++) chime(s, i * 0.07, 880 * Math.pow(2, [0, 3, 7, 10][i] / 12) * 1.5, 0.35, 0.9);
+    s.noise({ dur: 0.7, a: 0.15, peak: 0.08, type: 'highpass', f: 6000, q: 0.5 });
+  } },
+  level_up: { g: 0.75, sp: 0, ui: true, duck: 0.6, fn: (s) => {
+    run(s, 0, 5, 7, 1, 0.045, 0.45); // guzheng glissando up
+    gong(s, 0.32, 110, 0.55, 4);
+    s.pluck({ t: 0.32, m: pent(12), peak: 0.5, bend: 2 });
+    s.pluck({ t: 0.32, m: pent(7), peak: 0.35 });
+    shimmer(s, 0.32, 0.06);
+  } },
+  xp_tick: { g: 0.35, sp: 0, ui: true, fn: (s) => {
+    const m = pent(10 + ((Math.random() * 6) | 0));
+    s.tone({ f: 440 * Math.pow(2, (m - 69) / 12), dur: 0.12, peak: 0.25 });
+    s.tone({ f: 440 * Math.pow(2, (m - 57) / 12), dur: 0.05, peak: 0.05 });
+  } },
+  low_hp_beat: { g: 0.8, sp: 0, ui: true, fn: (s) => {
+    thump(s, 0, 70, 38, 0.16, 0.9);
+    thump(s, 0.19, 64, 36, 0.14, 0.6);
+  } },
+
+  // ---- world + ui
+  pickup: { g: 0.5, sp: 0.3, fn: (s) => {
+    s.pluck({ m: pent(10), peak: 0.4, dur: 0.6 });
+    s.pluck({ t: 0.06, m: pent(12), peak: 0.4, dur: 0.8 });
+    s.noise({ t: 0.05, dur: 0.35, a: 0.05, peak: 0.05, type: 'highpass', f: 7000 });
+  } },
+  cash: { g: 0.5, sp: 0.5, fn: (s) => {
+    for (let i = 0; i < 3; i++) s.ring({ t: i * rand(0.03, 0.06), f: rand(3200, 3800), r: [1, 2.4], dur: 0.18, peak: 0.1 });
+    s.noise({ dur: 0.12, peak: 0.08, type: 'highpass', f: 5000 });
+  } },
+  chest_open: { g: 0.6, sp: 0.5, fn: (s) => {
+    const n = s.noise({ dur: 0.45, a: 0.08, peak: 0.25, type: 'bandpass', f: 800, f2: 1100, q: 12 }); // hinge creak
+    s.lfo(n.frequency, 23, 120, 0, 0.45, 'sawtooth');
+    click(s, 0, 1800, 0.35, 0.03); // latch
+    thump(s, 0.45, 130, 70, 0.1, 0.35);
+    run(s, 0.5, 7, 4, 1, 0.07, 0.3);
+    shimmer(s, 0.55, 0.04);
+  } },
+  seal_relight: { g: 0.7, sp: 0.2, duck: 0.4, fn: (s) => {
+    s.noise({ dur: 0.7, a: 0.1, peak: 0.45, color: 'p', type: 'lowpass', f: 200, f2: 3200, q: 1.2 });
+    thump(s, 0.05, 90, 40, 0.5, 0.6);
+    bell(s, 0.25, 440 * Math.pow(2, (pent(7) - 69) / 12), 0.5, 3);
+    s.fm({ t: 0.25, f: 1760, ratio: 1.5, idx: 0.6, dur: 1.2, a: 0.2, peak: 0.04 });
+  } },
+  lever: { g: 0.6, sp: 0.8, fn: (s) => {
+    for (let i = 0; i < 4; i++) click(s, i * 0.045, rand(1500, 2200), 0.3, 0.02);
+    thump(s, 0.2, 120, 55, 0.15, 0.6);
+    s.ring({ t: 0.2, f: 420, r: [1, 2.6], dur: 0.3, peak: 0.12 });
+  } },
+  door: { g: 0.6, sp: 0.8, fn: (s) => {
+    s.noise({ dur: 0.95, a: 0.15, peak: 0.3, color: 'b', type: 'lowpass', f: 450, q: 1 });
+    s.noise({ dur: 0.9, a: 0.1, peak: 0.07, type: 'bandpass', f: 1800, q: 5 });
+    thump(s, 0.92, 110, 50, 0.2, 0.6);
+    s.ring({ t: 0.92, f: 300, r: [1, 2.3], dur: 0.45, peak: 0.12 });
+  } },
+  bell: { g: 0.7, sp: 0.3, ref: 25, fn: (s) => bell(s, 0, rand(415, 440), 0.6, 4) },
+  gong: { g: 0.8, sp: 0.2, ref: 25, fn: (s) => gong(s, 0, rand(96, 104), 0.7, 5) },
+  lantern_pop: { g: 0.5, sp: 1, fn: (s) => {
+    s.tone({ f: 620, f2: 240, dur: 0.07, peak: 0.3 });
+    s.noise({ dur: 0.05, peak: 0.2, type: 'lowpass', f: 2000 });
+    s.tone({ t: 0.03, f: 1320, dur: 0.6, a: 0.08, peak: 0.02 });
+  } },
+  neon_buzz: { g: 0.4, sp: 0.4, fn: (s) => {
+    const bp = s.filter('bandpass', 2000, 0.8);
+    const g = s.gain(0, bp);
+    const o = s.ctx.createOscillator();
+    o.type = 'sawtooth';
+    o.frequency.value = 120 * s.p;
+    o.connect(g);
+    const t = s.t;
+    let at = t;
+    for (let i = 0; i < 7; i++) {
+      g.gain.setValueAtTime(chance(0.7) ? rand(0.08, 0.15) : 0, at);
+      at += rand(0.03, 0.09);
+    }
+    g.gain.setValueAtTime(0, at);
+    s.v.run(o, t, at + 0.02);
+  } },
+  blackout_down: { g: 0.85, sp: 0, ref: 40, duck: 0.5, fn: (s) => {
+    thump(s, 0, 120, 45, 0.2, 0.7);
+    click(s, 0, 1600, 0.6, 0.04); // relay
+    const lp = s.filter('lowpass', 1500, 2);
+    lp.frequency.setValueAtTime(1500, s.t);
+    lp.frequency.exponentialRampToValueAtTime(80, s.t + 1.8);
+    s.tone({ f: 240, f2: 28, dur: 1.9, a: 0.01, peak: 0.25, w: 'sawtooth', to: lp });
+    s.tone({ f: 120, f2: 20, dur: 1.9, peak: 0.25, w: 'sawtooth', to: lp });
+  } },
+  blackout_up: { g: 0.8, sp: 0, ref: 40, fn: (s) => {
+    click(s, 0, 1600, 0.5, 0.04);
+    thump(s, 0, 110, 50, 0.15, 0.5);
+    s.tone({ f: 40, f2: 240, gl: 1.0, dur: 1.4, a: 0.3, peak: 0.12, w: 'sawtooth' });
+    s.tone({ f: 80, f2: 120, gl: 1.0, dur: 1.4, a: 0.3, peak: 0.1, w: 'sawtooth' });
+    for (let i = 0; i < 4; i++) s.noise({ t: 0.5 + i * rand(0.07, 0.16), dur: 0.05, peak: 0.12, type: 'bandpass', f: 2400, q: 2 });
+  } },
+  thunder_far: { g: 0.6, sp: 2, ref: 200, fn: (s) => {
+    const n = s.noise({ dur: 3.6, a: 0.4, peak: 0.45, color: 'b', type: 'lowpass', f: 260, q: 0.7, lin: true });
+    s.lfo(n.frequency, rand(0.8, 1.6), 90, 0, 3.6);
+    thump(s, 0.1, 50, 30, 1.8, 0.35);
+  } },
+  thunder_near: { g: 0.95, sp: 1.5, ref: 200, duck: 0.5, fn: (s) => {
+    crackle(s, 0, 0.5, 0.9, 1200);
+    s.noise({ dur: 0.08, peak: 0.8, type: 'highpass', f: 1500 });
+    thump(s, 0.02, 58, 24, 1.6, 0.9);
+    const n = s.noise({ t: 0.05, dur: 4.2, a: 0.08, peak: 0.6, color: 'b', type: 'lowpass', f: 520, f2: 140, q: 0.7 });
+    s.lfo(n.frequency, 1.3, 120, 0.05, 4.2);
+  } },
+  monorail_pass: { g: 0.9, sp: 0.5, ref: 30, fn: (s) => {
+    const D = 3.6;
+    const lp = s.filter('lowpass', 900, 0.8);
+    s.tone({ f: 118, f2: 82, gl: D, dur: D, a: 1.4, peak: 0.3, w: 'sawtooth', to: lp, lin: true });
+    s.tone({ f: 236, f2: 164, gl: D, dur: D, a: 1.4, peak: 0.12, w: 'sawtooth', to: lp, lin: true });
+    s.noise({ dur: D, a: 1.5, peak: 0.45, color: 'p', type: 'bandpass', f: 700, f2: 450, q: 0.8, lin: true });
+    for (let i = 0; i < 6; i++) click(s, 0.9 + i * 0.32 + (i % 2) * 0.09, 1400, 0.25, 0.03); // rail joints
+  } },
+  monorail_chime: { g: 0.6, sp: 0, ref: 30, fn: (s) => {
+    const seq = [76, 72, 67, 72];
+    for (let i = 0; i < 4; i++) chime(s, i * 0.32, 440 * Math.pow(2, (seq[i] - 69) / 12), 0.55, 1.4);
+  } },
+  cablecar: { g: 0.6, sp: 0.5, ref: 20, fn: (s) => {
+    const lp = s.filter('lowpass', 500, 1);
+    s.tone({ f: 70, dur: 1.6, a: 0.3, peak: 0.3, w: 'sawtooth', to: lp });
+    const n = s.noise({ dur: 1.5, a: 0.2, peak: 0.12, type: 'bandpass', f: 1100, q: 10 });
+    s.lfo(n.frequency, 0.9, 260, 0, 1.5);
+    click(s, 0, 1200, 0.35, 0.04);
+  } },
+  lift: { g: 0.6, sp: 0.3, fn: (s) => {
+    thump(s, 0, 100, 45, 0.25, 0.6);
+    s.ring({ f: 260, r: [1, 2.4], dur: 0.4, peak: 0.1 });
+    s.tone({ t: 0.1, f: 90, f2: 160, dur: 1.2, a: 0.3, peak: 0.12, w: 'sawtooth' });
+    s.noise({ t: 0.1, dur: 1.2, a: 0.3, peak: 0.1, color: 'b', type: 'lowpass', f: 400 });
+    chime(s, 1.1, 1046.5, 0.4, 1.2);
+  } },
+  dragon_line: { g: 0.75, sp: 0, duck: 0.5, fn: (s) => {
+    whoosh(s, 0, 200, 2600, 900, 1.4, 0.45, 1.2);
+    run(s, 0.1, 3, 8, 1, 0.06, 0.35);
+    gong(s, 0.6, 82.4, 0.45, 3.5);
+    growl(s, 0.4, 60, 48, 1.4, 0.15, 400);
+  } },
+  ui_tap: { g: 0.35, sp: 0.4, ui: true, fn: (s) => {
+    s.tone({ f: 1250, f2: 1000, dur: 0.035, peak: 0.25 });
+    s.noise({ dur: 0.012, peak: 0.08, type: 'highpass', f: 4000 });
+  } },
+  ui_open: { g: 0.45, sp: 0, ui: true, fn: (s) => {
+    woodblock(s, 0, 0.4, 900);
+    s.pluck({ t: 0.04, m: pent(10), peak: 0.3, dur: 0.6 });
+    s.noise({ dur: 0.2, a: 0.08, peak: 0.08, color: 'p', type: 'bandpass', f: 800, f2: 2400, q: 1 });
+  } },
+  ui_close: { g: 0.45, sp: 0, ui: true, fn: (s) => {
+    s.pluck({ m: pent(11), peak: 0.25, dur: 0.4 });
+    s.pluck({ t: 0.05, m: pent(9), peak: 0.25, dur: 0.6 });
+    s.noise({ dur: 0.18, a: 0.02, peak: 0.06, color: 'p', type: 'bandpass', f: 2400, f2: 700, q: 1 });
+  } },
+  ui_confirm: { g: 0.5, sp: 0, ui: true, fn: (s) => {
+    s.pluck({ m: pent(8), peak: 0.35, dur: 0.6 });
+    s.pluck({ t: 0.07, m: pent(10), peak: 0.4, dur: 1.0 });
+    chime(s, 0.07, 1760, 0.15, 0.6);
+  } },
+  ui_deny: { g: 0.45, sp: 0, ui: true, fn: (s) => {
+    const lp = s.filter('lowpass', 700, 1);
+    s.tone({ f: 190, dur: 0.07, peak: 0.4, w: 'square', to: lp });
+    s.tone({ t: 0.1, f: 150, dur: 0.1, peak: 0.4, w: 'square', to: lp });
+  } },
+  quest_accept: { g: 0.6, sp: 0, ui: true, duck: 0.4, fn: (s) => {
+    // head of the main motif: A E D
+    s.pluck({ m: 69, peak: 0.45 });
+    s.pluck({ t: 0.16, m: 76, peak: 0.5, bend: 0 });
+    s.pluck({ t: 0.32, m: 74, peak: 0.45 });
+    gong(s, 0, 110, 0.25, 2.5);
+  } },
+  quest_step: { g: 0.5, sp: 0, ui: true, fn: (s) => {
+    s.pluck({ m: pent(10), peak: 0.35, dur: 0.8 });
+    s.pluck({ t: 0.09, m: pent(13), peak: 0.4, dur: 1.2 });
+    chime(s, 0.09, 2093, 0.12, 0.8);
+  } },
+  quest_done: { g: 0.7, sp: 0, ui: true, duck: 0.65, fn: (s) => {
+    // the full main motif, quick: A E D C D G A
+    const m = [69, 76, 74, 72, 74, 67, 69];
+    const d = [0.14, 0.2, 0.08, 0.08, 0.08, 0.14, 0];
+    let t = 0;
+    for (let i = 0; i < m.length; i++) {
+      s.pluck({ t, m: m[i], peak: 0.45, bend: i === 1 ? 2 : 0 });
+      if (i === 6) s.pluck({ t, m: m[i] - 12, peak: 0.35 });
+      t += d[i];
+    }
+    gong(s, t, 110, 0.5, 4);
+    shimmer(s, t, 0.05);
+  } },
+  dialogue_blip: { g: 0.25, sp: 0, ui: true, fn: (s) => {
+    s.pluck({ m: pick([69, 72, 74, 76, 79]), peak: 0.3, dur: 0.12, lp: 2500 });
+  } },
+  banner: { g: 0.75, sp: 0, ui: true, duck: 0.6, fn: (s) => {
+    whoosh(s, 0, 180, 1800, 500, 0.9, 0.4, 1);
+    taiko(s, 0.05, 0.8, 1.3);
+    gong(s, 0.05, 87.3, 0.45, 4);
+    s.pluck({ t: 0.25, m: 57, peak: 0.4 });
+    s.pluck({ t: 0.25, m: 64, peak: 0.35 });
+    cymbal(s, 0.05, 0.25, 1.2);
+  } },
+};
