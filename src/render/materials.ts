@@ -190,8 +190,13 @@ void main() {
     albedo *= 1.0 + 0.1 * smoothstep(0.06, 0.02, jd) * (1.0 - joint) * step(gfw, 0.2);
     float pn = fbm2(gp * 0.09 + 3.0) + (sv - 0.5) * 0.06;
     float pud = smoothstep(0.52, 0.57, pn) * uWorldFx.y;
-    float wet = clamp(uWorldFx.y * 0.3 + pud, 0.0, 1.0) * step(0.5, n.y);
+    // vParams.y = 1: still liquid (black water, coolant); vParams.z: it glows
+    float water = step(0.5, vParams.y);
+    pud = max(pud, water);
+    float wet = max(clamp(uWorldFx.y * 0.3 + pud, 0.0, 1.0), water) * step(0.5, n.y);
     albedo *= mix(1.0, 0.36, wet);
+    float flow = fbm2(gp * 0.22 + vec2(uTime * 0.05, uTime * 0.02));
+    albedo = mix(albedo, vColor * (0.55 + 0.9 * flow), water);
     // rain ripples in the puddles
     vec2 rc = gp * 3.1;
     vec2 ri = floor(rc);
@@ -209,6 +214,9 @@ void main() {
     float fres = pow(1.0 - max(dot(-V, vec3(0.0, 1.0, 0.0)), 0.0), 2.5);
     spec = refl * (0.2 + 1.9 * fres) * wet + vec3(0.5, 0.65, 0.9) * ripple * 0.22;
     spec += uSkyColor * fres * wet * 0.16;
+    float glint = smoothstep(0.6, 0.78, fbm2(gp * vec2(0.8, 2.1) + vec2(uTime * 0.22, uTime * 0.07)));
+    spec += (uSkyColor * 0.35 + refl * 1.5) * glint * water * (0.25 + fres);
+    emissive += vColor * vParams.z * (0.7 + 0.6 * flow);
     flags = 0.5 * wet;
   #endif
 

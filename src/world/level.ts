@@ -8,6 +8,8 @@ import { fbm } from '../core/rng';
 import { mul, rgb } from './geo';
 import * as K from './kit';
 import { LANDMARKS } from './landmarks';
+import { stairGaps } from './shaft';
+import { PLACES } from '../game/data/places';
 import { skyScreenMaterial } from '../render/sky';
 
 const AVE = 7; // avenue half width
@@ -114,7 +116,7 @@ export async function buildLevel(level: number, atlas: SignAtlas, pause: Yield):
   const pillars: [number, number][] = [];
   for (const [px, pz] of PILLARS) {
     const lot = { x0: px - PILLAR_S / 2 - 1, z0: pz - PILLAR_S / 2 - 1, x1: px + PILLAR_S / 2 + 1, z1: pz + PILLAR_S / 2 + 1 };
-    if (!lotFree(c, lot)) continue;
+    if (lm?.pillar?.(px, pz) === false || !lotFree(c, lot)) continue;
     c.markRect(lot.x0, lot.z0, lot.x1, lot.z1, 1);
     pillars.push([px, pz]);
   }
@@ -151,12 +153,12 @@ export async function buildLevel(level: number, atlas: SignAtlas, pause: Yield):
     else K.tenement(c, l, Math.max(9, h));
     if (++n % 60 === 0) await pause();
   }
-  for (const [px, pz] of pillars) K.megapillar(c, px, pz, PILLAR_S);
+  for (const [px, pz] of pillars) K.megapillar(c, px, pz, PILLAR_S, lm?.pillar?.(px, pz) || undefined);
   await pause();
 
   // ---- 5. ground slab + walk mesh
   const gcol = theme.ground;
-  const tris = slabTriangles(fw);
+  const tris = lm?.ground?.(c) ?? slabTriangles(fw);
   const gid = c.g.nextId();
   for (let i = 0; i < tris.length; i += 3) {
     const a = tris[i], b = tris[i + 1], cc = tris[i + 2];
@@ -170,7 +172,7 @@ export async function buildLevel(level: number, atlas: SignAtlas, pause: Yield):
   for (const w of fw) {
     const nseg = Math.max(28, Math.round(w.r * 1.5));
     const pts = circlePts(w.x, w.z, w.r + 0.25, nseg);
-    const gaps = lm?.rimGaps?.(w) ?? [];
+    const gaps = [...(lm?.rimGaps?.(w) ?? []), ...stairGaps(w, level)];
     // split the ring where bridges leave
     let runPts: number[][] = [];
     const flush = () => {
@@ -195,6 +197,7 @@ export async function buildLevel(level: number, atlas: SignAtlas, pause: Yield):
 
   // ---- 6. landmarks (hand placed)
   lm?.build?.(c);
+  for (const pl of PLACES) if (pl.level === level && !c.places.has(pl.id)) c.place(pl.id, pl.x, pl.z, pl.r, y0 + (pl.dy ?? 0));
   await pause();
 
   // ---- 7. street dressing

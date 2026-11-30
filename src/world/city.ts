@@ -90,6 +90,23 @@ export class City {
     this.gridTex.needsUpdate = true;
   }
 
+  builtLevels(): number[] {
+    return [...this.levels.keys()];
+  }
+  /** free a built level (it can be rebuilt on demand; the shaft impostor stands in meanwhile) */
+  drop(level: number) {
+    const b = this.levels.get(level);
+    if (!b || level === this.active) return;
+    this.levels.delete(level);
+    this.scene.remove(b.group);
+    b.group.traverse((o) => {
+      const m = o as THREE.Mesh;
+      m.geometry?.dispose();
+      (m.material as THREE.Material | undefined)?.dispose?.();
+    });
+    this.shafts.lod[level]!.visible = true;
+  }
+
   setActive(level: number, instant = false) {
     this.active = level;
     for (const [lv, b] of this.levels) b.group.visible = lv === level;

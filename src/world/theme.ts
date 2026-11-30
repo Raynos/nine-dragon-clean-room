@@ -88,7 +88,7 @@ export const THEMES: Record<number, Theme> = {
     walls: [rgb(0x3c4654), rgb(0x2f3946), rgb(0x4a5360), rgb(0x39424a), rgb(0x55584f)],
     ground: rgb(0x3d4650), stone: rgb(0x566070), litFrac: 0.16, mix: [0.55, 0.35, 0.1], hRange: [8, 30],
     neon: [[NEON.jade, 3], [NEON.amber, 3], [NEON.red, 2], [NEON.cyan, 1]],
-    fog: 0x1c2a33, fogDensity: 0.011, sky: 0x35505a, groundLight: 0x0e1820, key: 0x3f6a70,
+    fog: 0x1e2e38, fogDensity: 0.009, sky: 0x4e6e7c, groundLight: 0x18262e, key: 0x55868c,
     skyTop: 0x05090c, skyHorizon: 0x10202a, skyGlow: 0x1f5a4c, skyStyle: 4, signDensity: 0.55,
   }),
   2: T({ // Rust Foundry: furnace orange under soot

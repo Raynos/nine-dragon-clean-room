@@ -1,3 +1,4 @@
+import { floorY } from './core/constants';
 import * as THREE from 'three';
 import { shared } from './render/shared';
 import { loadSignFonts, buildSignAtlas } from './world/signs';
@@ -29,6 +30,10 @@ async function boot() {
     free: null as null | { x: number; y: number; z: number; yaw: number; pitch: number; fov: number },
     view(x: number, y: number, z: number, yaw = 0, pitch = 0, fov = 60) { dbg.free = { x, y, z, yaw, pitch, fov }; },
     unview() { dbg.free = null; },
+    /** free camera at (x, y, z) looking at (tx, ty, tz) */
+    look(x: number, y: number, z: number, tx: number, ty: number, tz: number, fov = 70) { const dx = tx - x, dy = ty - y, dz = tz - z; dbg.free = { x, y, z, yaw: Math.atan2(-dx, -dz), pitch: Math.atan2(dy, Math.hypot(dx, dz)), fov }; },
+    /** put the Courier on a level once it is built and solid */
+    async go(level: number, x: number, z: number, dy = 0.4) { await game.warp(level, x, floorY(level) + dy, z); return game.level; },
   };
   (window as any).__dbg = dbg;
 

@@ -613,12 +613,28 @@ export function shophouse(c: LevelCtx, lot: Lot, floorsIn?: number, o: { name?: 
 }
 
 /** megapillar: one of the towers that carries the city above. Floor to sky screen. */
-export function megapillar(c: LevelCtx, x: number, z: number, s: number) {
+export function megapillar(c: LevelCtx, x: number, z: number, s: number, tun?: { y: number; h: number; alongX: boolean }) {
   const r = c.rng, y0 = c.y0, h = c.y1 - c.y0;
   const base = mul(c.rng.pick(c.theme.walls), 0.72);
   const seed = r.range(1, 900);
   const id = c.g.nextId();
-  c.g.box('facade', x, y0 + h / 2, z, s, h, s, base, { v0: y0, u0: seed, params: [seed, c.theme.litFrac * 1.3, 0, 0], grad: 0.4, id, skip: 48 });
+  const fprm = [seed, c.theme.litFrac * 1.3, 0, 0] as const;
+  if (!tun) c.g.box('facade', x, y0 + h / 2, z, s, h, s, base, { v0: y0, u0: seed, params: fprm, grad: 0.4, id, skip: 48 });
+  else {
+    // a tunnel straight through: the monorail runs here
+    const t0 = tun.y, t1 = tun.y + tun.h, gw = 6.4, side = (s - gw) / 2;
+    c.g.box('facade', x, y0 + t0 / 2, z, s, t0, s, base, { v0: y0, u0: seed, params: fprm, grad: 0.4, id, skip: 32 });
+    c.g.box('facade', x, y0 + (t1 + h) / 2, z, s, h - t1, s, base, { v0: y0, u0: seed, params: fprm, id, skip: 16 });
+    for (const sd of [-1, 1]) {
+      const o = sd * (gw / 2 + side / 2);
+      c.g.box('solid', x + (tun.alongX ? 0 : o), y0 + (t0 + t1) / 2, z + (tun.alongX ? o : 0), tun.alongX ? s : side, tun.h, tun.alongX ? side : s, mul(base, 0.8), { id });
+      // portal frame in signal cyan
+      for (const e of [-1, 1]) {
+        const px = x + (tun.alongX ? e * (s / 2 + 0.1) : sd * gw / 2), pz = z + (tun.alongX ? sd * gw / 2 : e * (s / 2 + 0.1));
+        c.g.box('neon', px, y0 + (t0 + t1) / 2, pz, 0.14, tun.h, 0.14, c.theme.neon[0][0], { params: [2.6, 0, 0, 0] });
+      }
+    }
+  }
   // corner buttresses
   for (const [ax, az] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
     c.g.box('solid', x + (ax * s) / 2, y0 + h / 2, z + (az * s) / 2, 2.2, h, 2.2, mul(base, 0.72), { grad: 0.4 });
@@ -648,7 +664,16 @@ export function megapillar(c: LevelCtx, x: number, z: number, s: number) {
     if (r.chance(0.8)) bladeSign(c, x + (sd.nx * s) / 2 - sd.nz * r.range(-s / 3, s / 3), y0 + r.range(8, 20), z + (sd.nz * s) / 2 + sd.nx * r.range(-s / 3, s / 3), sd.nx, sd.nz, r.range(8, 13));
     if (r.chance(0.6)) squareSign(c, x + (sd.nx * s) / 2, y0 + r.range(26, 40), z + (sd.nz * s) / 2, sd.nx, sd.nz, r.range(5, 8));
   }
-  c.col(x, y0 + h / 2, z, s + 1.2, h, s + 1.2);
+  if (!tun) c.col(x, y0 + h / 2, z, s + 1.2, h, s + 1.2);
+  else {
+    const t0 = tun.y, t1 = tun.y + tun.h, gw = 6.4, side = (s - gw) / 2 + 0.6;
+    c.col(x, y0 + t0 / 2, z, s + 1.2, t0, s + 1.2);
+    c.col(x, y0 + (t1 + h) / 2, z, s + 1.2, h - t1, s + 1.2);
+    for (const sd of [-1, 1]) {
+      const o = sd * (gw / 2 + side / 2);
+      c.col(x + (tun.alongX ? 0 : o), y0 + (t0 + t1) / 2, z + (tun.alongX ? o : 0), tun.alongX ? s + 1.2 : side, tun.h, tun.alongX ? side : s + 1.2);
+    }
+  }
 }
 
 /** paifang: the ceremonial gate. Runs along local X, you walk through along Z. */

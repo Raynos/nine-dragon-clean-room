@@ -106,6 +106,7 @@ export class Game {
     this.gun = new Gun(this);
     this.rpg.on((e) => this.onRpgEvent(e));
     city.onLevelBuilt = (b) => this.phys.addLevel(b);
+    this.phys.addStatic(city.shafts.colliders, city.shafts.tris);
     const cp = this.rpg.state.checkpoint;
     const lv = cp && cp.level >= 1 ? cp.level : START_LEVEL;
     await this.enterLevel(lv, true);
@@ -122,7 +123,7 @@ export class Game {
     if (this.level !== level) return;
     this.city.setActive(level, instant);
     this.build = b;
-    this.anchors = b.anchors;
+    this.anchors = b.anchors.concat(this.city.shafts.anchors);
     this.enemies.setLevel(level);
     audio.setAmbience(level);
     this.rpg.dispatch({ type: 'level_entered', cityLevel: level });
@@ -130,6 +131,14 @@ export class Game {
     if (info && !instant) this.hud.banner(info.zh, info.name, `Level ${level} of 9`);
     // keep neighbours' colliders light: drop levels two or more away
     for (const l of this.phys.loadedLevels()) if (Math.abs(l - level) > 1) this.phys.removeLevel(l);
+    // memory: forget levels far away; then quietly build the neighbours so a fall or a stair never outruns the city
+    for (const l of this.city.builtLevels()) if (Math.abs(l - level) > 2) this.city.drop(l);
+    const slow = () => new Promise<void>((r) => setTimeout(r, 30));
+    for (const n of [level - 1, level + 1]) {
+      if (n < 1 || n > 9 || this.level !== level) continue;
+      await slow();
+      await this.city.ensure(n, slow).catch(() => {});
+    }
   }
 
   unlockAudio() {
@@ -268,6 +277,16 @@ export class Game {
     audio.setMood('silence');
     this.respawnT = 3.2;
   }
+  /** move the Courier anywhere in the city: the destination level is built and solid before they arrive */
+  async warp(level: number, x: number, y: number, z: number, facing?: number) {
+    this.warping = true;
+    await this.enterLevel(level, true);
+    this.player.teleport(x, y, z, facing);
+    this.player.vel.set(0, 0, 0);
+    this.warping = false;
+  }
+  warping = false;
+
   fellOut() {
     // off the cube: back to the last checkpoint, bruised
     this.respawn(false);
@@ -306,7 +325,9 @@ export class Game {
 
     // level streaming by altitude
     const lv = levelAt(pl.pos.y + 1.2);
-    if (lv !== this.level && lv >= 1 && lv <= 9 && this.ready) void this.enterLevel(lv);
+    if (lv !== this.level && lv >= 1 && lv <= 9 && this.ready && !this.warping) void this.enterLevel(lv);
+    // the mist holds you for a breath if the street below is not solid yet
+    if (!this.phys.hasLevel(lv) && pl.vel.y < -3 && pl.pos.y < floorY(lv) + 16) pl.vel.y = -3;
 
     this.targets.length = 0;
     for (const e of this.enemies.near) if (e.alive) this.targets.push(e);

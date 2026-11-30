@@ -1,7 +1,10 @@
 // Hand-placed landmarks per level: the places with names, the set pieces, the things quests point at.
 import type { LevelCtx } from './ctx';
 import type { WellDef } from '../core/constants';
-import { WELLS, WORLD_HALF } from '../core/constants';
+import { WELLS, WORLD_HALF, THROAT_BRIDGES } from '../core/constants';
+import { walkFan } from './lmkit';
+import { LOW } from './lm_low';
+import { HIGH } from './lm_high';
 import { mul, rgb, type RGB } from './geo';
 import * as K from './kit';
 import { NEON } from './theme';
@@ -13,15 +16,22 @@ export interface LandmarkDef {
   /** openings in a well's railing: angle + half-width (radians) */
   rimGaps?(w: WellDef): { a: number; w: number }[];
   build?(c: LevelCtx): void;
+  /** replace the plain slab: flat [x, z] triangles (wound like slabTriangles) */
+  ground?(c: LevelCtx): number[][];
+  /** per megapillar: false = none here, or a tunnel through it */
+  pillar?(x: number, z: number): false | { y: number; h: number; alongX: boolean } | undefined;
 }
 
 const THROAT = WELLS[0];
 
-/** push a flat walkable polygon (fan) into the collider soup */
-function walkFan(c: LevelCtx, pts: number[][], y: number) {
-  const b = c.tris.verts.length / 3;
-  for (const p of pts) c.tris.verts.push(p[0], y, p[1]);
-  for (let i = 1; i < pts.length - 1; i++) c.tris.idx.push(b, b + i + 1, b + i);
+/** this level's bridges over the Dragon's Throat */
+export function throatBridges(c: LevelCtx, style: 'red' | 'stone' | 'iron' = 'stone') {
+  for (const [ax, az, bx, bz, bw] of THROAT_BRIDGES[c.level] ?? []) {
+    const k = (THROAT.r + 0.4) / THROAT.r;
+    const far = (x: number, z: number) => (Math.hypot(x, z) > THROAT.r - 2 ? [x * k, z * k] : [x, z]);
+    const [x0, z0] = far(ax, az), [x1, z1] = far(bx, bz);
+    bridge(c, x0, z0, x1, z1, bw, style);
+  }
 }
 
 /** a bridge deck between two points at floor height, with lacquer rails, lantern posts and an arch below */
@@ -72,7 +82,7 @@ export function bridge(c: LevelCtx, ax: number, az: number, bx: number, bz: numb
 }
 
 /** city gate at the end of an avenue; dir = outward unit vector */
-function cityGate(c: LevelCtx, dirX: number, dirZ: number, placeId: string) {
+export function cityGate(c: LevelCtx, dirX: number, dirZ: number, placeId: string) {
   const y = c.y0, H = WORLD_HALF;
   const id = c.g.nextId();
   const gx = dirX * (H - 7), gz = dirZ * (H - 7);
@@ -311,4 +321,4 @@ const L5: LandmarkDef = {
   },
 };
 
-export const LANDMARKS: Record<number, LandmarkDef> = { 5: L5 };
+export const LANDMARKS: Record<number, LandmarkDef> = { ...LOW, 5: L5, ...HIGH };
