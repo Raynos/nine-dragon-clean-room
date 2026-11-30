@@ -1,6 +1,7 @@
 // Quests of Nine Dragon Stack: the main line (信使 · The Courier), side quests from the people of each level,
 // and bounties from the wall on Nine Dragon Square.
-// XP guide: a same-level kill is worth about 20 + 12 * level. Main quests pay 5-8 kills, side quests 3-4.
+// XP: leave reward.xp out. balance.questXp pays a share of the bar at the quest's `level` (main 40%,
+// side 20%, bounty 12%), so rewards keep pace with the curve. `level` is the bottom of the enemy band.
 
 import type { QuestDef } from '../types';
 
@@ -35,7 +36,7 @@ const MAIN: QuestDef[] = [
         ] },
       },
     ],
-    reward: { xp: 200, cash: 30, ability: 'grapple', items: [{ id: 'tea_chrysanthemum', count: 3 }] },
+    reward: { cash: 30, ability: 'grapple', items: [{ id: 'tea_chrysanthemum', count: 3 }] },
   },
   {
     id: 'mq02_rats', kind: 'main', name: 'Rats in the Vein', zh: '鼠囓龍脈', level: 2, requires: ['mq01_courier'],
@@ -78,7 +79,7 @@ const MAIN: QuestDef[] = [
         ] },
       },
     ],
-    reward: { xp: 290, cash: 50, items: [{ id: 'dumpling_har_gow', count: 3 }] },
+    reward: { cash: 50, items: [{ id: 'dumpling_har_gow', count: 3 }] },
   },
   {
     id: 'mq03_heart', kind: 'main', name: 'Heart of the Dragon', zh: '龍心', level: 3, requires: ['mq02_rats'],
@@ -111,7 +112,7 @@ const MAIN: QuestDef[] = [
         ] },
       },
     ],
-    reward: { xp: 360, cash: 80, items: [{ id: 'tea_puer', count: 1 }] },
+    reward: { cash: 80, items: [{ id: 'tea_puer', count: 1 }] },
   },
 
   // ------------------------------------------------ L4 Lantern Market
@@ -162,7 +163,7 @@ const MAIN: QuestDef[] = [
         ] },
       },
     ],
-    reward: { xp: 440, cash: 100, weapon: 'crossbow' },
+    reward: { cash: 100, weapon: 'crossbow' },
   },
   {
     id: 'mq05_red_pole', kind: 'main', name: 'Red Pole', zh: '紅棍', level: 5, requires: ['mq04_market'],
@@ -195,7 +196,7 @@ const MAIN: QuestDef[] = [
         ] },
       },
     ],
-    reward: { xp: 520, cash: 110, items: [{ id: 'tonic_ginseng', count: 2 }] },
+    reward: { cash: 110, items: [{ id: 'tonic_ginseng', count: 2 }] },
   },
 
   // ------------------------------------------------ L6 Teahouse Terraces
@@ -228,7 +229,7 @@ const MAIN: QuestDef[] = [
         objectives: [{ type: 'reach', place: 'opera', text: 'Take your seat at the Opera Stage' }],
       },
     ],
-    reward: { xp: 520, cash: 110, items: [{ id: 'q_seal_rubbing', count: 1 }] },
+    reward: { cash: 110, items: [{ id: 'q_seal_rubbing', count: 1 }] },
   },
   {
     id: 'mq07_opera', kind: 'main', name: 'Opera of Swords', zh: '刀戲', level: 6, requires: ['mq06_terraces'],
@@ -265,7 +266,7 @@ const MAIN: QuestDef[] = [
         ] },
       },
     ],
-    reward: { xp: 600, cash: 130, items: [{ id: 'dit_da_jow', count: 2 }] },
+    reward: { cash: 130, items: [{ id: 'dit_da_jow', count: 2 }] },
   },
   {
     id: 'mq08_umbrella', kind: 'main', name: 'Oil-Paper Umbrella', zh: '油紙傘', level: 6, requires: ['mq07_opera'],
@@ -301,7 +302,7 @@ const MAIN: QuestDef[] = [
         ] },
       },
     ],
-    reward: { xp: 600, cash: 130, ability: 'glide', items: [{ id: 'tea_cloud_mist', count: 3 }] },
+    reward: { cash: 130, ability: 'glide', items: [{ id: 'tea_cloud_mist', count: 3 }] },
   },
   {
     id: 'mq09_dive', kind: 'main', name: 'The Throat', zh: '墜龍喉', level: 7, requires: ['mq08_umbrella'],
@@ -334,7 +335,7 @@ const MAIN: QuestDef[] = [
         ] },
       },
     ],
-    reward: { xp: 680, cash: 140 },
+    reward: { cash: 140 },
   },
 
   // ------------------------------------------------ L3 Ghost Alleys
@@ -366,7 +367,7 @@ const MAIN: QuestDef[] = [
         ] },
       },
     ],
-    reward: { xp: 680, cash: 150, items: [{ id: 'talisman_vermilion', count: 2 }] },
+    reward: { cash: 150, items: [{ id: 'talisman_vermilion', count: 2 }] },
   },
   {
     id: 'mq11_ossuary', kind: 'main', name: 'The Ossuary', zh: '骨殖房', level: 8, requires: ['mq10_blackout'],
@@ -397,7 +398,7 @@ const MAIN: QuestDef[] = [
         ] },
       },
     ],
-    reward: { xp: 750, cash: 160, items: [{ id: 'tonic_ginseng', count: 2 }] },
+    reward: { cash: 160, items: [{ id: 'tonic_ginseng', count: 2 }] },
   },
 
   // ------------------------------------------------ L7 Rail City
@@ -438,7 +439,7 @@ const MAIN: QuestDef[] = [
         ] },
       },
     ],
-    reward: { xp: 750, cash: 170, weapon: 'guandao' },
+    reward: { cash: 170, weapon: 'guandao' },
   },
   {
     id: 'mq13_dragon_line', kind: 'main', name: 'The Dragon Line', zh: '龍脈線', level: 9, requires: ['mq12_monorail'],
@@ -474,7 +475,7 @@ const MAIN: QuestDef[] = [
         ] },
       },
     ],
-    reward: { xp: 830, cash: 180, ability: 'dragonLine', items: [{ id: 'pill_dragon_vein', count: 1 }] },
+    reward: { cash: 180, ability: 'dragonLine', items: [{ id: 'pill_dragon_vein', count: 1 }] },
   },
 
   // ------------------------------------------------ L2 Rust Foundry
@@ -514,7 +515,7 @@ const MAIN: QuestDef[] = [
         ] },
       },
     ],
-    reward: { xp: 910, cash: 200, weapon: 'firework' },
+    reward: { cash: 200, weapon: 'firework' },
   },
   {
     id: 'mq15_furnace', kind: 'main', name: 'The Great Furnace', zh: '大爐', level: 11, requires: ['mq14_foundry'],
@@ -549,7 +550,7 @@ const MAIN: QuestDef[] = [
         ] },
       },
     ],
-    reward: { xp: 990, cash: 220, items: [{ id: 'mat_jade_chip', count: 2 }] },
+    reward: { cash: 220, items: [{ id: 'mat_jade_chip', count: 2 }] },
   },
 
   // ------------------------------------------------ L8 Cloud Pavilions
@@ -577,7 +578,7 @@ const MAIN: QuestDef[] = [
         ] },
       },
     ],
-    reward: { xp: 990, cash: 220, items: [{ id: 'tea_iron_goddess', count: 2 }] },
+    reward: { cash: 220, items: [{ id: 'tea_iron_goddess', count: 2 }] },
   },
   {
     id: 'mq17_porcelain', kind: 'main', name: 'Porcelain Captain', zh: '白瓷校尉', level: 12, requires: ['mq16_archive'],
@@ -618,7 +619,7 @@ const MAIN: QuestDef[] = [
         ] },
       },
     ],
-    reward: { xp: 1070, cash: 240, weapon: 'ropedart' },
+    reward: { cash: 240, weapon: 'ropedart' },
   },
 
   // ------------------------------------------------ L1 The Sump
@@ -650,7 +651,7 @@ const MAIN: QuestDef[] = [
         ],
       },
     ],
-    reward: { xp: 1140, cash: 260, items: [{ id: 'congee_century', count: 4 }] },
+    reward: { cash: 260, items: [{ id: 'congee_century', count: 4 }] },
   },
   {
     id: 'mq19_fort', kind: 'main', name: 'The Drowned Fort', zh: '沉寨', level: 14, requires: ['mq18_sump'],
@@ -684,7 +685,7 @@ const MAIN: QuestDef[] = [
         ] },
       },
     ],
-    reward: { xp: 1220, cash: 280, weapon: 'thunder' },
+    reward: { cash: 280, weapon: 'thunder' },
   },
   {
     id: 'mq20_golden_carp', kind: 'main', name: 'The Golden Carp', zh: '金鯉舫', level: 15, requires: ['mq19_fort'],
@@ -719,7 +720,7 @@ const MAIN: QuestDef[] = [
         ] },
       },
     ],
-    reward: { xp: 1300, cash: 320, items: [{ id: 'q_pagoda_key', count: 1 }, { id: 'q_golden_invitation', count: 1 }] },
+    reward: { cash: 320, items: [{ id: 'q_pagoda_key', count: 1 }, { id: 'q_golden_invitation', count: 1 }] },
   },
 
   // ------------------------------------------------ L9 The Crown
@@ -767,7 +768,7 @@ const MAIN: QuestDef[] = [
         ] },
       },
     ],
-    reward: { xp: 1530, cash: 400, items: [{ id: 'pill_dragon_vein', count: 3 }] },
+    reward: { cash: 400, items: [{ id: 'pill_dragon_vein', count: 3 }] },
   },
   {
     id: 'mq22_nine_coils', kind: 'main', name: 'Nine Dragons Return to One', zh: '九龍歸一', level: 20, requires: ['mq21_pagoda'],
@@ -789,7 +790,7 @@ const MAIN: QuestDef[] = [
         ] },
       },
     ],
-    reward: { xp: 3000, cash: 1000, items: [{ id: 'charm_coil_scale', count: 1 }] },
+    reward: { cash: 1000, items: [{ id: 'charm_coil_scale', count: 1 }] },
   },
 ];
 
@@ -829,7 +830,7 @@ const SIDE: QuestDef[] = [
         ] },
       },
     ],
-    reward: { xp: 150, cash: 25, items: [{ id: 'egg_tart', count: 3 }] },
+    reward: { cash: 25, items: [{ id: 'egg_tart', count: 3 }] },
   },
   {
     id: 'sq_tin_hau_purse', kind: 'side', name: 'Incense Money', zh: '香油錢', level: 2, giver: 'keeper_tam',
@@ -851,7 +852,7 @@ const SIDE: QuestDef[] = [
         ] },
       },
     ],
-    reward: { xp: 150, cash: 20, items: [{ id: 'charm_tin_hau_coin', count: 1 }] },
+    reward: { cash: 20, items: [{ id: 'charm_tin_hau_coin', count: 1 }] },
   },
   {
     id: 'sq_bok_bok', kind: 'side', name: 'Bok-Bok', zh: '撲撲', level: 3, giver: 'uncle_bo',
@@ -875,7 +876,7 @@ const SIDE: QuestDef[] = [
         ] },
       },
     ],
-    reward: { xp: 190, cash: 40, items: [{ id: 'charm_monkey_knot', count: 1 }] },
+    reward: { cash: 40, items: [{ id: 'charm_monkey_knot', count: 1 }] },
   },
 
   // ------------------------------------------------ L4 Lantern Market
@@ -896,7 +897,7 @@ const SIDE: QuestDef[] = [
         ] },
       },
     ],
-    reward: { xp: 280, cash: 60, items: [{ id: 'charm_iron_cricket', count: 1 }] },
+    reward: { cash: 60, items: [{ id: 'charm_iron_cricket', count: 1 }] },
   },
   {
     id: 'sq_broth', kind: 'side', name: 'Thirty Years of Broth', zh: '三十年湯', level: 5, giver: 'auntie_seven',
@@ -916,7 +917,7 @@ const SIDE: QuestDef[] = [
         ] },
       },
     ],
-    reward: { xp: 280, cash: 40, items: [{ id: 'noodles_wonton', count: 5 }] },
+    reward: { cash: 40, items: [{ id: 'noodles_wonton', count: 5 }] },
   },
   {
     id: 'sq_lanterns', kind: 'side', name: 'Neon for the Lanterns', zh: '燈芯', level: 4, giver: 'lantern_yee',
@@ -935,7 +936,7 @@ const SIDE: QuestDef[] = [
         ] },
       },
     ],
-    reward: { xp: 240, cash: 70, items: [{ id: 'tea_cloud_mist', count: 1 }] },
+    reward: { cash: 70, items: [{ id: 'tea_cloud_mist', count: 1 }] },
   },
 
   // ------------------------------------------------ L6 Teahouse Terraces
@@ -957,7 +958,7 @@ const SIDE: QuestDef[] = [
         ] },
       },
     ],
-    reward: { xp: 320, cash: 60, items: [{ id: 'charm_paper_crane', count: 1 }] },
+    reward: { cash: 60, items: [{ id: 'charm_paper_crane', count: 1 }] },
   },
   {
     id: 'sq_plumes', kind: 'side', name: 'The Pheasant Plumes', zh: '翎子', level: 6, giver: 'madam_plum',
@@ -976,7 +977,7 @@ const SIDE: QuestDef[] = [
         ] },
       },
     ],
-    reward: { xp: 320, cash: 80, items: [{ id: 'tea_iron_goddess', count: 2 }] },
+    reward: { cash: 80, items: [{ id: 'tea_iron_goddess', count: 2 }] },
   },
   {
     id: 'sq_ink_debts', kind: 'side', name: 'Ink Debts', zh: '墨債', level: 7, giver: 'master_yuen', requires: ['mq10_blackout'],
@@ -996,7 +997,7 @@ const SIDE: QuestDef[] = [
         ] },
       },
     ],
-    reward: { xp: 350, cash: 60, items: [{ id: 'talisman_vermilion', count: 2 }] },
+    reward: { cash: 60, items: [{ id: 'talisman_vermilion', count: 2 }] },
   },
 
   // ------------------------------------------------ L3 Ghost Alleys
@@ -1022,7 +1023,7 @@ const SIDE: QuestDef[] = [
         ] },
       },
     ],
-    reward: { xp: 400, cash: 90, items: [{ id: 'tea_puer', count: 3 }] },
+    reward: { cash: 90, items: [{ id: 'tea_puer', count: 3 }] },
   },
   {
     id: 'sq_paper_car', kind: 'side', name: 'A Car for the Dead', zh: '紙車', level: 7, giver: 'paper_choi',
@@ -1044,7 +1045,7 @@ const SIDE: QuestDef[] = [
         ] },
       },
     ],
-    reward: { xp: 360, cash: 110, items: [{ id: 'talisman_vermilion', count: 2 }] },
+    reward: { cash: 110, items: [{ id: 'talisman_vermilion', count: 2 }] },
   },
   {
     id: 'sq_wire_spines', kind: 'side', name: 'Spare Parts', zh: '備件', level: 8, giver: 'dr_lin',
@@ -1063,7 +1064,7 @@ const SIDE: QuestDef[] = [
         ] },
       },
     ],
-    reward: { xp: 400, cash: 80, items: [{ id: 'charm_black_lotus', count: 1 }] },
+    reward: { cash: 80, items: [{ id: 'charm_black_lotus', count: 1 }] },
   },
 
   // ------------------------------------------------ L7 Rail City
@@ -1087,7 +1088,7 @@ const SIDE: QuestDef[] = [
         ] },
       },
     ],
-    reward: { xp: 400, cash: 100, items: [{ id: 'dit_da_jow', count: 3 }] },
+    reward: { cash: 100, items: [{ id: 'dit_da_jow', count: 3 }] },
   },
   {
     id: 'sq_signal_jam', kind: 'side', name: 'Red Over Red', zh: '雙紅燈', level: 9, giver: 'signalman_yau',
@@ -1107,7 +1108,7 @@ const SIDE: QuestDef[] = [
         ] },
       },
     ],
-    reward: { xp: 450, cash: 110, items: [{ id: 'tonic_ginseng', count: 2 }] },
+    reward: { cash: 110, items: [{ id: 'tonic_ginseng', count: 2 }] },
   },
   {
     id: 'sq_rail_rat', kind: 'side', name: 'Rail Rat', zh: '軌鼠', level: 7, giver: 'spanner',
@@ -1129,7 +1130,7 @@ const SIDE: QuestDef[] = [
         ] },
       },
     ],
-    reward: { xp: 300, cash: 30, items: [{ id: 'charm_rail_rat', count: 1 }] },
+    reward: { cash: 30, items: [{ id: 'charm_rail_rat', count: 1 }] },
   },
 
   // ------------------------------------------------ L2 Rust Foundry
@@ -1154,7 +1155,7 @@ const SIDE: QuestDef[] = [
         ] },
       },
     ],
-    reward: { xp: 530, cash: 130, items: [{ id: 'mat_jade_chip', count: 2 }] },
+    reward: { cash: 130, items: [{ id: 'mat_jade_chip', count: 2 }] },
   },
   {
     id: 'sq_magpie', kind: 'side', name: 'Shiny Things', zh: '亮晶晶', level: 10, giver: 'magpie',
@@ -1176,7 +1177,7 @@ const SIDE: QuestDef[] = [
         ] },
       },
     ],
-    reward: { xp: 490, cash: 160, items: [{ id: 'mat_neon_tube', count: 4 }] },
+    reward: { cash: 160, items: [{ id: 'mat_neon_tube', count: 4 }] },
   },
   {
     id: 'sq_furnace_god', kind: 'side', name: 'Ash for the Furnace God', zh: '爐神香灰', level: 11, giver: 'stoker_lo',
@@ -1198,7 +1199,7 @@ const SIDE: QuestDef[] = [
         ] },
       },
     ],
-    reward: { xp: 530, cash: 120, items: [{ id: 'tonic_ginseng', count: 3 }] },
+    reward: { cash: 120, items: [{ id: 'tonic_ginseng', count: 3 }] },
   },
 
   // ------------------------------------------------ L8 Cloud Pavilions
@@ -1220,7 +1221,7 @@ const SIDE: QuestDef[] = [
         ] },
       },
     ],
-    reward: { xp: 530, cash: 140, items: [{ id: 'tea_iron_goddess', count: 2 }] },
+    reward: { cash: 140, items: [{ id: 'tea_iron_goddess', count: 2 }] },
   },
   {
     id: 'sq_koi', kind: 'side', name: 'Glass Koi', zh: '琉璃錦鯉', level: 10, giver: 'gardener_mok',
@@ -1239,7 +1240,7 @@ const SIDE: QuestDef[] = [
         ] },
       },
     ],
-    reward: { xp: 490, cash: 130, items: [{ id: 'tea_puer', count: 2 }] },
+    reward: { cash: 130, items: [{ id: 'tea_puer', count: 2 }] },
   },
   {
     id: 'sq_hairpin', kind: 'side', name: 'Thursday Cards', zh: '週四牌局', level: 12, giver: 'lady_bai',
@@ -1262,7 +1263,7 @@ const SIDE: QuestDef[] = [
         ] },
       },
     ],
-    reward: { xp: 575, cash: 200, items: [{ id: 'charm_porcelain_heart', count: 1 }] },
+    reward: { cash: 200, items: [{ id: 'charm_porcelain_heart', count: 1 }] },
   },
 
   // ------------------------------------------------ L1 The Sump
@@ -1283,7 +1284,7 @@ const SIDE: QuestDef[] = [
         ] },
       },
     ],
-    reward: { xp: 620, cash: 170, items: [{ id: 'congee_century', count: 4 }] },
+    reward: { cash: 170, items: [{ id: 'congee_century', count: 4 }] },
   },
   {
     id: 'sq_rain_widow', kind: 'side', name: 'The Rain Widow', zh: '雨寡婦', level: 15, giver: 'grandmother_sha', minLevel: 14,
@@ -1306,7 +1307,7 @@ const SIDE: QuestDef[] = [
         ] },
       },
     ],
-    reward: { xp: 700, cash: 220, items: [{ id: 'charm_typhoon_bell', count: 1 }] },
+    reward: { cash: 220, items: [{ id: 'charm_typhoon_bell', count: 1 }] },
   },
   {
     id: 'sq_pearls', kind: 'side', name: 'Black Pearls', zh: '黑珍珠', level: 14, giver: 'fisher_lau',
@@ -1324,7 +1325,7 @@ const SIDE: QuestDef[] = [
         ] },
       },
     ],
-    reward: { xp: 660, cash: 260, items: [{ id: 'mat_jade_chip', count: 3 }] },
+    reward: { cash: 260, items: [{ id: 'mat_jade_chip', count: 3 }] },
   },
 
   // ------------------------------------------------ L9 The Crown
@@ -1350,7 +1351,7 @@ const SIDE: QuestDef[] = [
         ] },
       },
     ],
-    reward: { xp: 790, cash: 300, items: [{ id: 'pill_dragon_vein', count: 2 }] },
+    reward: { cash: 300, items: [{ id: 'pill_dragon_vein', count: 2 }] },
   },
   {
     id: 'sq_lineman', kind: 'side', name: 'Last Mile', zh: '最後一里', level: 17, giver: 'lineman_chow',
@@ -1370,7 +1371,7 @@ const SIDE: QuestDef[] = [
         ] },
       },
     ],
-    reward: { xp: 790, cash: 300, items: [{ id: 'tonic_ginseng', count: 3 }] },
+    reward: { cash: 300, items: [{ id: 'tonic_ginseng', count: 3 }] },
   },
   {
     id: 'sq_last_kite', kind: 'side', name: 'The Last Kite', zh: '末鳶', level: 18, giver: 'kite_siu',
@@ -1397,7 +1398,7 @@ const SIDE: QuestDef[] = [
         ] },
       },
     ],
-    reward: { xp: 825, cash: 320, items: [{ id: 'mat_dragon_scale', count: 1 }] },
+    reward: { cash: 320, items: [{ id: 'mat_dragon_scale', count: 1 }] },
   },
 ];
 
@@ -1408,104 +1409,104 @@ const BOUNTIES: QuestDef[] = [
     id: 'b_rat_tails', kind: 'bounty', name: 'Bounty: Rat Tails', zh: '懸賞：鼠尾', level: 2,
     summary: 'Ward council pays per Rat Gang tough. Proof required. Do not bring actual tails.',
     steps: [{ title: 'Rat Tails', objectives: [{ type: 'kill', typeId: 'rat_tough', count: 8, text: 'Defeat 8 Rat Gang toughs' }] }],
-    reward: { xp: 180, cash: 40 },
+    reward: { cash: 40 },
   },
   {
     id: 'b_foreman_nine', kind: 'bounty', name: 'Bounty: Foreman Unit 9', zh: '懸賞：九號工頭機', level: 3,
     summary: 'The sweeper foreman has declared the yard a sovereign state. Sanitation Bureau disagrees.',
     steps: [{ title: 'Decommission', objectives: [{ type: 'kill', typeId: 'sweeper_foreman', count: 1, text: 'Decommission Foreman Unit 9' }] }],
-    reward: { xp: 250, cash: 80, items: [{ id: 'mat_scrap', count: 5 }] },
+    reward: { cash: 80, items: [{ id: 'mat_scrap', count: 5 }] },
   },
   {
     id: 'b_visor_cull', kind: 'bounty', name: 'Bounty: Visor Blades', zh: '懸賞：霓虹刀手', level: 5, minLevel: 4,
     summary: 'Market Traders\' Association pays for every Neon Visor blade who stops collecting protection.',
     steps: [{ title: 'Visor Blades', objectives: [{ type: 'kill', archetype: 'triad_blade', cityLevel: 4, count: 10, text: 'Defeat 10 triad blades in the Lantern Market' }] }],
-    reward: { xp: 400, cash: 120, items: [{ id: 'mat_neon_tube', count: 2 }] },
+    reward: { cash: 120, items: [{ id: 'mat_neon_tube', count: 2 }] },
   },
   {
     id: 'b_iron_cricket', kind: 'bounty', name: 'Bounty: Iron Cricket Ma', zh: '懸賞：鐵蟋蟀馬', level: 6, minLevel: 5,
     summary: 'Undefeated since Tuesday. Bookie Sung would like a Wednesday.',
     steps: [{ title: 'Iron Cricket', objectives: [{ type: 'kill', typeId: 'pit_champion', count: 1, text: 'Defeat Iron Cricket Ma in the Pit' }] }],
-    reward: { xp: 420, cash: 150, items: [{ id: 'charm_iron_cricket', count: 1 }] },
+    reward: { cash: 150, items: [{ id: 'charm_iron_cricket', count: 1 }] },
   },
   {
     id: 'b_neon_hawk', kind: 'bounty', name: 'Bounty: Neon Hawk Lok', zh: '懸賞：霓虹鷹樂', level: 6, minLevel: 5,
     summary: 'Sniper on the Visor Roost. Has shot four songbirds and a magistrate\'s hat.',
     steps: [{ title: 'Neon Hawk', objectives: [{ type: 'kill', typeId: 'roost_hawk', count: 1, text: 'Ground Neon Hawk Lok' }] }],
-    reward: { xp: 420, cash: 150, items: [{ id: 'tonic_ginseng', count: 2 }] },
+    reward: { cash: 150, items: [{ id: 'tonic_ginseng', count: 2 }] },
   },
   {
     id: 'b_jiangshi_cull', kind: 'bounty', name: 'Bounty: Hoppers', zh: '懸賞：跳屍', level: 8, minLevel: 7,
     summary: 'Coffin Row Residents\' Committee pays by the head. Heads, as usual, optional.',
     steps: [{ title: 'Hoppers', objectives: [{ type: 'kill', archetype: 'jiangshi', cityLevel: 3, count: 12, text: 'Put down 12 jiangshi in the Ghost Alleys' }] }],
-    reward: { xp: 560, cash: 180, items: [{ id: 'talisman_vermilion', count: 2 }] },
+    reward: { cash: 180, items: [{ id: 'talisman_vermilion', count: 2 }] },
   },
   {
     id: 'b_coffin_matron', kind: 'bounty', name: 'Bounty: The Matron', zh: '懸賞：棺材巷婆', level: 8, minLevel: 7,
     summary: 'She collects rent on Coffin Row. From the tenants who are still breathing.',
     steps: [{ title: 'The Matron', objectives: [{ type: 'kill', typeId: 'coffin_matron', count: 1, text: 'Lay the Matron of Coffin Row to rest' }] }],
-    reward: { xp: 600, cash: 220, items: [{ id: 'mat_neon_tube', count: 4 }] },
+    reward: { cash: 220, items: [{ id: 'mat_neon_tube', count: 4 }] },
   },
   {
     id: 'b_chop_shop', kind: 'bounty', name: 'Bounty: Chop-Shop Chan', zh: '懸賞：拆車陳', level: 9, minLevel: 8,
     summary: 'Rail Authority wants back the three monorail cars Chan has turned into furniture.',
     steps: [{ title: 'Chop-Shop', objectives: [{ type: 'kill', typeId: 'chop_shop_chan', count: 1, text: 'Take down Chop-Shop Chan at the depot' }] }],
-    reward: { xp: 650, cash: 250, items: [{ id: 'dit_da_jow', count: 3 }] },
+    reward: { cash: 250, items: [{ id: 'dit_da_jow', count: 3 }] },
   },
   {
     id: 'b_porcelain_cull', kind: 'bounty', name: 'Bounty: Broken Porcelain', zh: '懸賞：碎瓷', level: 11, minLevel: 10,
     summary: 'The Pavilions Residents\' Council will pay for the guard it paid for, once the guard is in pieces.',
     steps: [{ title: 'Porcelain', objectives: [{ type: 'kill', typeId: 'porcelain_guard', count: 10, text: 'Shatter 10 porcelain guards' }] }],
-    reward: { xp: 760, cash: 300, items: [{ id: 'mat_jade_chip', count: 2 }] },
+    reward: { cash: 300, items: [{ id: 'mat_jade_chip', count: 2 }] },
   },
   {
     id: 'b_slag_king', kind: 'bounty', name: 'Bounty: The Slag King', zh: '懸賞：渣王', level: 12, minLevel: 11,
     summary: 'A welder-mech that crowned itself in the Slag Pit. Foundry Guild wants it scrapped and the crown melted.',
     steps: [{ title: 'Slag King', objectives: [{ type: 'kill', typeId: 'slag_king', count: 1, text: 'Dethrone the Slag King' }] }],
-    reward: { xp: 820, cash: 360, items: [{ id: 'mat_jade_chip', count: 4 }] },
+    reward: { cash: 360, items: [{ id: 'mat_jade_chip', count: 4 }] },
   },
   {
     id: 'b_drowned_cull', kind: 'bounty', name: 'Bounty: Black Water', zh: '懸賞：黑水', level: 14, minLevel: 13,
     summary: 'The stilt village pays in pearls for every drowned that stops climbing its ladders.',
     steps: [{ title: 'Black Water', objectives: [{ type: 'kill', archetype: 'drowned', cityLevel: 1, count: 12, text: 'Send 12 drowned back under' }] }],
-    reward: { xp: 950, cash: 380, items: [{ id: 'junk_sump_pearl', count: 4 }] },
+    reward: { cash: 380, items: [{ id: 'junk_sump_pearl', count: 4 }] },
   },
   {
     id: 'b_carp_staff', kind: 'bounty', name: 'Bounty: Carp Bouncers', zh: '懸賞：金鯉保鏢', level: 15, minLevel: 14,
     summary: 'Anonymous donor. The note smells of fish heads. Pays for every Golden Carp bouncer on the gangway.',
     steps: [{ title: 'Bouncers', objectives: [{ type: 'kill', typeId: 'carp_bouncer', count: 8, text: 'Throw 8 Golden Carp bouncers in the water' }] }],
-    reward: { xp: 1000, cash: 420, items: [{ id: 'wine_snake', count: 2 }] },
+    reward: { cash: 420, items: [{ id: 'wine_snake', count: 2 }] },
   },
   {
     id: 'b_hornets', kind: 'bounty', name: 'Bounty: Crown Hornets', zh: '懸賞：冠蜂', level: 17, minLevel: 16,
     summary: 'Crown Relay Authority. Pays per hornet. Does not pay for masts you break swatting them.',
     steps: [{ title: 'Hornets', objectives: [{ type: 'kill', typeId: 'crown_hornet', count: 10, text: 'Swat 10 crown hornets' }] }],
-    reward: { xp: 1100, cash: 450, items: [{ id: 'mat_dragon_scale', count: 1 }] },
+    reward: { cash: 450, items: [{ id: 'mat_dragon_scale', count: 1 }] },
   },
   {
     id: 'b_thunder_prior', kind: 'bounty', name: 'Bounty: Thunder Prior Hong', zh: '懸賞：雷院主洪', level: 18, minLevel: 17,
     summary: 'The prior of the Storm Temple took the Abbot\'s side. The hermit would rather not do this himself.',
     steps: [{ title: 'The Prior', objectives: [{ type: 'kill', typeId: 'thunder_prior', count: 1, text: 'Defeat Thunder Prior Hong' }] }],
-    reward: { xp: 1250, cash: 520, items: [{ id: 'mat_dragon_scale', count: 2 }] },
+    reward: { cash: 520, items: [{ id: 'mat_dragon_scale', count: 2 }] },
   },
   // ---- endgame (level 20)
   {
     id: 'b_iron_kite', kind: 'bounty', name: 'Bounty: The Iron Kite', zh: '懸賞：鐵鳶', level: 20, minLevel: 20, requires: ['mq22_nine_coils'],
     summary: 'A war-kite of the old crown defence, strung to the storm. It has started taking people off the Typhoon Wall.',
     steps: [{ title: 'Iron Kite', objectives: [{ type: 'kill', typeId: 'iron_kite', count: 1, text: 'Cut down the Iron Kite at the Typhoon Wall' }] }],
-    reward: { xp: 2400, cash: 1200, items: [{ id: 'mat_dragon_scale', count: 4 }] },
+    reward: { cash: 1200, items: [{ id: 'mat_dragon_scale', count: 4 }] },
   },
   {
     id: 'b_hollow_emperor', kind: 'bounty', name: 'Bounty: The Hollow Emperor', zh: '懸賞：空帝', level: 20, minLevel: 20, requires: ['mq22_nine_coils'],
     summary: 'A jiangshi in imperial robes, wired into every mast of the Antenna Forest. It speaks on all channels at once.',
     steps: [{ title: 'Hollow Emperor', objectives: [{ type: 'kill', typeId: 'hollow_emperor', count: 1, text: 'Depose the Hollow Emperor' }] }],
-    reward: { xp: 2400, cash: 1200, items: [{ id: 'mat_dragon_scale', count: 4 }] },
+    reward: { cash: 1200, items: [{ id: 'mat_dragon_scale', count: 4 }] },
   },
   {
     id: 'b_coil_wardens', kind: 'bounty', name: 'Bounty: Coil Wardens', zh: '懸賞：盤龍衛', level: 20, minLevel: 20, requires: ['mq22_nine_coils'],
     summary: 'The Abbot\'s last guard still walks the crown, keeping a fused god nobody needs any more.',
     steps: [{ title: 'Wardens', objectives: [{ type: 'kill', typeId: 'coil_warden', cityLevel: 9, count: 15, text: 'Break 15 Coil Wardens on the Crown' }] }],
-    reward: { xp: 2200, cash: 1000, items: [{ id: 'pill_dragon_vein', count: 3 }] },
+    reward: { cash: 1000, items: [{ id: 'pill_dragon_vein', count: 3 }] },
   },
 ];
 

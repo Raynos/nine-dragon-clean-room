@@ -65,6 +65,9 @@ class Bot {
   private dungeonRuns = 0;
   bossLevel = 0;
   readonly noTargets: string[] = [];
+  /** xp earned by source: kill, main, side, bounty, happening */
+  readonly xpBy: Record<string, number> = {};
+  private xpFrom = 'other';
 
   constructor(seed: number) {
     this.rpg = new Rpg(c, null, seeded(seed), { storage: null });
@@ -80,6 +83,8 @@ class Bot {
 
   private onEvent(e: RpgEvent): void {
     if (e.type === 'world') this.directive(e.quest, e.directive);
+    if (e.type === 'quest_done') this.xpFrom = QUEST.get(e.quest)!.kind;
+    if (e.type === 'xp') this.xpBy[this.xpFrom] = (this.xpBy[this.xpFrom] ?? 0) + e.amount;
   }
 
   private directive(quest: string, w: WorldDirective): void {
@@ -132,6 +137,7 @@ class Bot {
   kill(typeId: string, city: number, place?: string, level?: number, elite?: boolean): void {
     expect(this.city, `fighting ${typeId} on level ${city}`).toBe(city);
     const spec = this.rpg.rollEnemy(typeId, level, { elite });
+    this.xpFrom = 'kill';
     this.rpg.dispatch({ type: 'enemy_killed', spec, cityLevel: city, place, pos: ORIGIN, by: this.s.melee });
     this.kills[this.mode]++;
   }
@@ -240,6 +246,7 @@ class Bot {
           if (h.goal?.type === 'kill' && killMatches(h.goal, sp.typeId)) goal++;
         }
       }
+      this.xpFrom = 'happening';
       if (!h.goal || (h.goal.type === 'kill' && goal >= h.goal.count)) this.rpg.dispatch({ type: 'happening_cleared', id });
     }
   }
@@ -467,6 +474,8 @@ function table(run: Run): string {
   const k = bot.kills;
   out.push(`final boss at level ${bot.bossLevel}; end level ${bot.s.level}; ${run.sideDone.length} side/bounties`);
   out.push(`kills ${bot.totalKills()}: quest ${k.quest}, street ${k.trash}, dungeon ${k.dungeon}, grind ${k.grind}`);
+  const xpTotal = Object.values(bot.xpBy).reduce((a, b) => a + b, 0);
+  out.push(`xp ${xpTotal}: ${Object.entries(bot.xpBy).map(([k2, v]) => `${k2} ${Math.round((100 * v) / xpTotal)}%`).join(', ')}`);
   return out.join('\n');
 }
 

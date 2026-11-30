@@ -94,9 +94,14 @@ export function totalXpTo(level: number): number {
   return t;
 }
 
-/** Default quest XP when a QuestDef leaves reward.xp out, as a share of that level's bar. */
+/**
+ * Quest XP (used whenever a QuestDef leaves reward.xp out, which the shipped quests all do): a share of
+ * the bar at the quest's level, so it keeps pace with the 15%-per-level curve. Kills carry the rest; the
+ * playthrough bot (tests/playthrough.test.ts) measures ~60% kills / ~40% quests and happenings for the
+ * main line plus a third of the side content, which reaches the final boss at 19-20.
+ */
 export function questXp(level: number, kind: QuestDef['kind']): number {
-  const share = kind === 'main' ? 0.5 : kind === 'side' ? 0.25 : 0.15;
+  const share = kind === 'main' ? 0.4 : kind === 'side' ? 0.2 : 0.12;
   return round10(xpToNext(Math.min(level, MAX_LEVEL - 1)) * share);
 }
 
