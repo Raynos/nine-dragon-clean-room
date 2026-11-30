@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { LevelCtx, type LevelBuild, type Lot } from './ctx';
 import { THEMES } from './theme';
 import type { SignAtlas } from './signs';
-import { WELLS, WORLD_HALF, wellPierces, SLAB_T, type WellDef } from '../core/constants';
+import { WELLS, WORLD_HALF, wellPierces, wellTouches, SLAB_T, type WellDef } from '../core/constants';
 import { fbm } from '../core/rng';
 import { mul, rgb } from './geo';
 import * as K from './kit';
@@ -101,8 +101,7 @@ export async function buildLevel(level: number, atlas: SignAtlas, pause: Yield):
 
   // ---- 1. reservations
   for (const w of WELLS) {
-    const touches = level >= w.from && level <= w.to;
-    if (!touches) continue;
+    if (!wellTouches(w, level)) continue;
     const ring = w.id === 'throat' ? RING : 7;
     c.markCircle(w.x, w.z, w.r + ring, 2);
     if (wellPierces(w, level)) c.markCircle(w.x, w.z, w.r, 3);

@@ -91,7 +91,8 @@ in vec4 vParams;
 
 void main() {
   vec3 n = normalize(vNormal);
-  if (!gl_FrontFacing) n = -n;
+  bool backFace = !gl_FrontFacing;
+  if (backFace) n = -n;
   vec3 albedo = vColor;
   vec3 emissive = vec3(0.0);
   vec3 spec = vec3(0.0);
@@ -111,6 +112,7 @@ void main() {
       float rfw = fwidth(rx);
       albedo *= mix(0.86, 0.6 + 0.4 * smoothstep(0.06, 0.2 + rfw, rib), 1.0 - smoothstep(0.3, 0.9, rfw));
       albedo *= 0.9 + 0.1 * step(0.2, fract(vUv.y / 0.55));
+      if (backFace) albedo = vColor * 0.3; // dark timber underside of the eaves
     }
     emissive += vColor * vParams.x * mix(0.15, 1.0, uWorldFx.x); // lit paper (lanterns, screens)
   #endif
@@ -124,52 +126,78 @@ void main() {
     float lod = 1.0 - smoothstep(0.2, 0.6, fw);
     float h1 = hash21(ci + seed);
     float h2 = hash21(ci * 1.7 + seed + 9.1);
-    vec2 lo = vec2(0.2, 0.3), hi = vec2(0.8, 0.84);
-    vec2 e = smoothstep(lo - fw, lo + fw, cf) * smoothstep(hi + fw, hi - fw, cf);
+    float h3 = hash21(ci * 3.1 + seed + 4.7);
+    float colH = hash21(vec2(ci.x, seed));            // per window column
     float isWall = step(vParams.z, 0.5) * step(abs(n.y), 0.5);
-    float win = e.x * e.y * step(0.14, h2) * isWall;
+    // every building has its own window proportions; some columns are enclosed balconies painted another wash
+    float bstyle = hash11(seed * 1.37);
+    vec2 lo = vec2(mix(0.14, 0.26, bstyle), 0.3), hi = vec2(mix(0.86, 0.74, bstyle), mix(0.8, 0.88, hash11(seed * 2.1)));
+    float encl = step(0.78, colH) * isWall;
+    albedo = mix(albedo, albedo * (0.7 + 0.6 * hash11(colH * 9.0 + seed)), encl * lod);
+    lo.x = mix(lo.x, 0.08, encl); hi.x = mix(hi.x, 0.92, encl);
+    vec2 e = smoothstep(lo - fw, lo + fw, cf) * smoothstep(hi + fw, hi - fw, cf);
+    float win = e.x * e.y * step(0.1, h2) * isWall;
     float lit = step(1.0 - vParams.y, h1);
-    vec3 wc = h2 > 0.78 ? vec3(0.42, 0.78, 1.0) : (h2 > 0.62 ? vec3(1.0, 0.36, 0.5) : vec3(1.0, 0.66, 0.3));
+    vec3 wc = h2 > 0.82 ? vec3(0.4, 0.75, 1.0) : (h2 > 0.72 ? vec3(1.0, 0.3, 0.5) : (h2 > 0.66 ? vec3(0.3, 1.0, 0.7) : vec3(1.0, 0.62, 0.26)));
     // a few televisions flicker
-    float tv = step(0.93, h1) * (0.6 + 0.4 * sin(uTime * (7.0 + h2 * 9.0) + h2 * 40.0));
-    float blind = mix(1.0, smoothstep(0.86, 0.45 + 0.3 * h2, cf.y), step(0.4, h2));
-    float mull = 1.0 - smoothstep(0.0, fw + 0.004, abs(cf.x - 0.5) - 0.012);
-    vec3 glass = vec3(0.035, 0.05, 0.075);
+    float tv = step(0.9, h1) * step(0.5, h3) * (0.6 + 0.4 * sin(uTime * (7.0 + h2 * 9.0) + h2 * 40.0));
+    float blind = mix(1.0, smoothstep(0.86, 0.4 + 0.35 * h3, cf.y), step(0.35, h3));
+    float mull = 1.0 - smoothstep(0.0, fw + 0.004, abs(cf.x - mix(0.5, 0.36, step(0.5, bstyle))) - 0.012);
+    mull = max(mull, (1.0 - smoothstep(0.0, fw + 0.004, abs(cf.y - 0.66) - 0.01)) * step(0.5, h3));
+    // cage bars: the Kowloon balcony cage, drawn in ink
+    float cage = step(0.62, hash21(ci + seed * 3.0)) * isWall;
+    vec2 cg = fract(cf * vec2(9.0, 7.0));
+    float bars = (1.0 - smoothstep(0.08, 0.16 + fw * 9.0, min(cg.x, cg.y))) * cage * (1.0 - smoothstep(0.03, 0.12, fw));
+    vec3 glass = vec3(0.03, 0.045, 0.07);
     albedo = mix(albedo, glass, win * lod);
-    float glow = (0.35 + 1.5 * h2 * h2) * blind * (1.0 - 0.7 * mull) * (1.0 + tv);
+    // most lit rooms are dim; a few blaze
+    float glow = (0.12 + 0.5 * h3 + 1.6 * step(0.86, h3)) * blind * (1.0 - 0.75 * mull) * (1.0 - 0.6 * bars) * (1.0 + tv);
     emissive += wc * win * lit * glow * lod * (0.25 + 0.75 * uWorldFx.x);
-    emissive += wc * lit * 0.16 * (1.0 - lod) * step(0.14, h2) * isWall * uWorldFx.x;
-    // ruled floor line + sill shadow
-    float ledge = 1.0 - smoothstep(0.045, 0.05 + fw, cf.y);
-    albedo *= 1.0 - 0.38 * ledge * lod * isWall;
-    float sill = smoothstep(0.3, 0.24, cf.y) * smoothstep(0.16, 0.22, cf.y) * e.x;
-    albedo *= 1.0 - 0.3 * sill * lod * isWall;
+    emissive += wc * lit * 0.11 * (1.0 - lod) * step(0.1, h2) * isWall * uWorldFx.x;
+    albedo *= 1.0 - 0.55 * bars * win * (1.0 - lit) - 0.3 * bars * (1.0 - win) * e.y * step(lo.x - 0.06, cf.x) * step(cf.x, hi.x + 0.06);
+    // air conditioner under some windows
+    vec2 ac = (cf - vec2(0.62, 0.1)) / vec2(0.26, 0.15);
+    float acBox = step(0.0, ac.x) * step(ac.x, 1.0) * step(0.0, ac.y) * step(ac.y, 1.0) * step(0.7, hash21(ci + seed * 5.0)) * isWall * lod;
+    albedo = mix(albedo, vec3(0.5, 0.53, 0.56) * (0.6 + 0.4 * ac.y), acBox);
+    albedo *= 1.0 - 0.5 * acBox * step(0.82, max(abs(ac.x - 0.5), abs(ac.y - 0.5)) * 2.0);
+    // ruled floor line + sill shadow + drip stains under sills
+    float ledge = 1.0 - smoothstep(0.035, 0.04 + fw, cf.y);
+    albedo *= 1.0 - 0.42 * ledge * lod * isWall;
+    float sill = smoothstep(0.3, 0.25, cf.y) * smoothstep(0.2, 0.24, cf.y) * e.x;
+    albedo *= 1.0 - 0.38 * sill * lod * isWall;
+    float drip = smoothstep(0.3, 0.0, cf.y) * e.x * (0.5 + 0.5 * vnoise(vec2(vUv.x * 9.0, seed))) * step(0.4, h2);
+    albedo *= 1.0 - 0.22 * drip * lod * isWall;
     // grime runs down the wall
-    albedo *= 0.8 + 0.3 * vnoise(vec2(vUv.x * 1.1 + seed, vUv.y * 0.07));
+    albedo *= 0.78 + 0.34 * vnoise(vec2(vUv.x * 1.1 + seed, vUv.y * 0.07));
   #endif
 
   #ifdef GROUND
     vec2 gp = vWorld.xz;
     float gstyle = vParams.x;
-    vec2 sg = gp / mix(vec2(1.8, 0.9), vec2(0.9, 0.9), step(0.5, gstyle));
-    sg.x += floor(sg.y) * 0.5 * (1.0 - step(0.5, gstyle));
+    // style 0: long street flags in running bond; style 1: big plaza flagstones, every row its own width
+    vec2 sg = gp / mix(vec2(1.9, 0.95), vec2(2.6, 1.3), step(0.5, gstyle));
+    float rowH = hash11(floor(sg.y) + 3.0);
+    sg.x = sg.x * mix(1.0, 0.75 + 0.5 * rowH, step(0.5, gstyle)) + floor(sg.y) * (0.37 + rowH);
     vec2 sf = fract(sg), si = floor(sg);
     float gfw = fwidth(sg.x) + fwidth(sg.y);
-    float jd = min(min(sf.x, 1.0 - sf.x), min(sf.y, 1.0 - sf.y));
-    float joint = (1.0 - smoothstep(0.015, 0.035 + gfw, jd)) * (1.0 - smoothstep(0.25, 0.9, gfw));
+    float jd = min(min(sf.x, 1.0 - sf.x) * 2.0, min(sf.y, 1.0 - sf.y));
+    float joint = (1.0 - smoothstep(0.006, 0.02 + gfw, jd)) * (1.0 - smoothstep(0.2, 0.7, gfw));
     float sv = hash21(si);
-    albedo *= 0.8 + 0.3 * sv;
-    albedo *= 0.82 + 0.36 * fbm2(gp * 0.22);
-    albedo *= 1.0 - 0.5 * joint;
-    float pud = smoothstep(0.5, 0.64, fbm2(gp * 0.11 + 3.0)) * uWorldFx.y;
-    float wet = clamp(uWorldFx.y * 0.55 + pud, 0.0, 1.0) * step(0.5, n.y);
-    albedo *= mix(1.0, 0.5, wet);
+    albedo *= 0.78 + 0.36 * sv;
+    albedo *= 0.8 + 0.4 * fbm2(gp * 0.22);
+    albedo *= 1.0 - 0.45 * joint;
+    // worn, chipped stone edges catch a little light
+    albedo *= 1.0 + 0.1 * smoothstep(0.06, 0.02, jd) * (1.0 - joint) * step(gfw, 0.2);
+    float pn = fbm2(gp * 0.09 + 3.0) + (sv - 0.5) * 0.06;
+    float pud = smoothstep(0.52, 0.57, pn) * uWorldFx.y;
+    float wet = clamp(uWorldFx.y * 0.3 + pud, 0.0, 1.0) * step(0.5, n.y);
+    albedo *= mix(1.0, 0.36, wet);
     // rain ripples in the puddles
-    vec2 rc = gp * 1.4;
+    vec2 rc = gp * 3.1;
     vec2 ri = floor(rc);
     float rph = fract(uTime * 0.9 + hash21(ri) * 7.0);
     float rr = length(fract(rc) - 0.5 - (hash22(ri) - 0.5) * 0.5);
-    float ripple = smoothstep(0.03, 0.0, abs(rr - rph * 0.45)) * (1.0 - rph) * uWorldFx.z * pud;
+    float ripple = smoothstep(0.035, 0.0, abs(rr - rph * 0.4)) * (1.0 - rph) * (1.0 - rph) * uWorldFx.z * pud * (1.0 - smoothstep(0.1, 0.6, gfw));
     vec3 R = reflect(V, vec3(0.0, 1.0, 0.0));
     vec2 rdir = R.xz / max(R.y, 0.12);
     vec3 refl = vec3(0.0);
@@ -179,8 +207,8 @@ void main() {
     }
     refl *= 0.25;
     float fres = pow(1.0 - max(dot(-V, vec3(0.0, 1.0, 0.0)), 0.0), 2.5);
-    spec = refl * (0.2 + 1.9 * fres) * wet + vec3(0.5, 0.65, 0.9) * ripple * 0.5;
-    spec += uSkyColor * fres * wet * 0.5;
+    spec = refl * (0.2 + 1.9 * fres) * wet + vec3(0.5, 0.65, 0.9) * ripple * 0.22;
+    spec += uSkyColor * fres * wet * 0.16;
     flags = 0.5 * wet;
   #endif
 

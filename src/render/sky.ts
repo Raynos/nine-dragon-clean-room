@@ -28,10 +28,10 @@ void main() {
   float el = clamp(V.y, 0.0, 1.0);
   vec2 dirUV = V.xz / max(V.y, 0.08);
   // gradient: zenith overhead, horizon far away
-  float hz = pow(1.0 - el, 2.2);
+  float hz = pow(1.0 - smoothstep(0.0, 0.55, el), 2.0);
   vec3 col = mix(uTop, uHorizon, hz);
   // a band of warm light low on the horizon (blue hour afterglow)
-  col += uGlow * pow(1.0 - el, 7.0) * 0.55;
+  col += uGlow * pow(1.0 - smoothstep(0.0, 0.22, el), 3.0) * 0.4;
 
   float st = uStyle;
   float t = uTime;
@@ -68,14 +68,14 @@ void main() {
   }
 
   // the screen itself: panel seams every 12.5 m and some tired panels
-  vec2 pg = vWorld.xz / 12.5;
+  vec2 pg = vWorld.xz / 25.0;
   vec2 pi = floor(pg), pf = fract(pg);
   float pfw = max(fwidth(pg.x), fwidth(pg.y));
-  float seam = 1.0 - smoothstep(0.0, 0.012 + pfw, min(min(pf.x, 1.0 - pf.x), min(pf.y, 1.0 - pf.y)));
-  seam *= 1.0 - smoothstep(0.05, 0.5, pfw);
+  float seam = 1.0 - smoothstep(0.0, 0.004 + pfw, min(min(pf.x, 1.0 - pf.x), min(pf.y, 1.0 - pf.y)));
+  seam *= (1.0 - smoothstep(0.01, 0.06, pfw)) * 0.4;
   float ph = hash21(pi);
   float dead = 0.0;
-  float deadP = 0.015;
+  float deadP = 0.0;
   if (st > 1.5 && st < 2.5) deadP = 0.55;       // ghost alleys: mostly dead
   if (st > 2.5 && st < 4.5) deadP = 0.9;        // foundry / sump: the screens are long gone
   dead = step(1.0 - deadP, ph);
@@ -85,8 +85,6 @@ void main() {
     vec3 deadCol = uTop * 0.25 + uGlow * 0.05 * step(0.6, hash21(pi * 7.7)) * (0.5 + 0.5 * sin(t * 3.0 + ph * 50.0));
     col = mix(col, deadCol, dead);
     col = mix(col, col * 1.8 + 0.1, flick * (1.0 - dead));
-    // scanline shimmer when you look closely
-    col *= 0.97 + 0.03 * sin(vWorld.x * 9.0);
   }
   // furnace glow veins (style 3) and dripping light (style 4)
   if (st > 2.5 && st < 3.5) {

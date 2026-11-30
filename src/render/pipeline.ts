@@ -145,9 +145,9 @@ void main() {
     float jit = hash21(gl_FragCoord.xy + fract(uTime) * 61.0);
     vec3 hitCol = vec3(0.0);
     float hitW = 0.0;
-    float stepLen = 0.9 + d0 * 0.045;
-    vec3 rp = wp + R * stepLen * (0.4 + jit);
-    for (int i = 0; i < 12; i++) {
+    float stepLen = 0.7 + d0 * 0.04;
+    vec3 rp = wp + R * stepLen * (0.8 + 0.4 * jit);
+    for (int i = 0; i < 14; i++) {
       vec4 cp = uViewProj * vec4(rp, 1.0);
       vec2 suv = cp.xy / cp.w * 0.5 + 0.5;
       if (cp.w <= 0.0 || suv.x < 0.0 || suv.x > 1.0 || suv.y < 0.0 || suv.y > 1.0) break;
@@ -159,13 +159,13 @@ void main() {
         hitCol = sc; hitW = edgeFade;
         break;
       }
-      stepLen *= 1.32;
+      stepLen *= 1.26;
       rp += R * stepLen;
     }
     float fres = pow(1.0 - max(dot(-V, vec3(0.0, 1.0, 0.0)), 0.0), 2.0);
     float wet = g0.a * 2.0;
     float lum = max(hitCol.r, max(hitCol.g, hitCol.b));
-    col += hitCol * hitW * wet * (0.1 + 0.9 * fres) * (0.35 + 0.65 * smoothstep(0.3, 1.5, lum)) * (1.0 - mist);
+    col += hitCol * hitW * wet * (0.1 + 0.9 * fres) * (0.06 + 0.94 * smoothstep(0.55, 2.2, lum)) * (1.0 - mist);
   }
 
   // ---- ink lines from depth / normal / id discontinuities
@@ -278,9 +278,10 @@ export class Pipeline {
   }
 
   resize(cssW: number, cssH: number, dpr: number) {
+    const prevMax = this.maxScale;
     this.maxScale = Math.min(dpr, 2);
     this.minScale = Math.min(1, this.maxScale);
-    if (this.scale > this.maxScale) this.scale = this.maxScale;
+    if (this.scale > this.maxScale || prevMax !== this.maxScale) this.scale = this.maxScale;
     this.cssW = cssW;
     this.cssH = cssH;
     this.applySize();

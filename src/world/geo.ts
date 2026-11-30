@@ -264,7 +264,7 @@ export class GeoBuilder {
       const lx = u * w / 2, lz = v * d / 2;
       return [cx + lx * cs + lz * sn, yy, cz - lx * sn + lz * cs];
     };
-    const b = this.bucket('solid', cx, cz);
+    const b = this.bucket('solid_ds', cx, cz);
     const base = b.count;
     const grid: number[][] = [];
     for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) grid.push(H((i / N) * 2 - 1, (j / N) * 2 - 1));
@@ -308,8 +308,6 @@ export class GeoBuilder {
       e4.push(at(0, i));
     }
     edgeRun(e1); edgeRun(e2); edgeRun(e3); edgeRun(e4);
-    // underside so you can stand beneath it
-    this.quad('solid', at(0, 0).map((v, k) => (k === 1 ? y - th : v)), at(N, 0).map((v, k) => (k === 1 ? y - th : v)), at(N, N).map((v, k) => (k === 1 ? y - th : v)), at(0, N).map((v, k) => (k === 1 ? y - th : v)), ec, id);
     // ridge beam
     const rl = (long ? w : d) * ridge + 0.6;
     const rw = 0.45;

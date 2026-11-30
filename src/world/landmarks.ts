@@ -160,7 +160,8 @@ const L5: LandmarkDef = {
     c.g.box('ground', 0, y + 0.06, 92, 78, 0.12, 70, mul(st, 1.05), { id: idS, params: [1, 0, 0, 0] });
     c.g.cyl('ground', 0, y + 0.12, 92, 13, 13, 0.06, 40, mul(st, 1.25), { id: idS, params: [1, 0, 0, 0] });
     c.g.cyl('solid', 0, y + 0.13, 92, 13.4, 13.4, 0.06, 40, c.theme.gold, { caps: false, params: [0.15, 0, 0, 0] });
-    c.g.cyl('ground', 0, y + 0.18, 92, 4.2, 4.2, 0.05, 24, mul(c.theme.cinnabar, 0.9), { id: idS, params: [1, 0, 0, 0] });
+    c.g.cyl('ground', 0, y + 0.18, 92, 4.2, 4.2, 0.05, 24, mul(st, 0.7), { id: idS, params: [1, 0, 0, 0] });
+    c.g.cyl('solid', 0, y + 0.19, 92, 4.4, 4.4, 0.05, 24, c.theme.gold, { caps: false, params: [0.15, 0, 0, 0] });
     c.place('square', 0, 92, 30);
     c.place('spawn', 0, 106, 3);
 
@@ -289,10 +290,9 @@ const L5: LandmarkDef = {
       c.spot('seal', 0, y + 2.0, 0, 0, { level: 5 });
       c.glow(0, 0, NEON.jade, 3.0, 22);
       c.glow(0, 0, c.theme.lantern, 2.5, 26);
-      // suspension cables to the slab above
+      // slender hangers to the slab above
       for (const [ax, az] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) {
-        c.g.beam('solid', [ax * 6.5, y + 8, az * 6.5], [ax * 27.6, c.y1 + 4, az * 27.6], 0.16, 0.16, c.theme.dark, id);
-        c.g.beam('solid', [ax * 7.2, y - 1, az * 7.2], [ax * 27.6, c.y1 + 4, az * 27.6], 0.1, 0.1, c.theme.dark, id);
+        c.g.beam('solid', [ax * 7.4, y - 1, az * 7.4], [ax * 27.6, c.y1 + 4, az * 27.6], 0.05, 0.05, c.theme.dark, id);
       }
       c.place('heart_pavilion', 0, 0, 9);
     }

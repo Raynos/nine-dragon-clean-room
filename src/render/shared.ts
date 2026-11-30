@@ -85,7 +85,10 @@ float mistAmount(vec3 wp) {
   float f = 1.0 - exp(-dist * uFogParams.x);
   float lv = clamp(floor((wp.y - 2.0) / 54.0), 0.0, 8.0);
   float h = wp.y - (6.0 + lv * 54.0);
-  float low = exp(-max(h, 0.0) / uFogParams.y) * (1.0 - exp(-dist * 0.02)) * 0.55;
+  // silk mist: drifting, patchy, lying low on the street
+  float drift = vnoise(wp.xz * 0.03 + vec2(uTime * 0.025, uTime * 0.011) + wp.y * 0.04);
+  f *= 0.8 + 0.4 * drift;
+  float low = exp(-max(h, 0.0) / uFogParams.y) * (1.0 - exp(-dist * 0.022)) * (0.25 + 0.7 * drift);
   float vert = 1.0 - exp(-abs(d.y) * uFogParams.z * smoothstep(20.0, 60.0, abs(d.y)));
   float edge = smoothstep(uFogParams.w, 250.0, max(abs(wp.x), abs(wp.z))) * (1.0 - exp(-dist * 0.03));
   return clamp(max(max(f, low), max(vert, edge * 0.92)), 0.0, 1.0);

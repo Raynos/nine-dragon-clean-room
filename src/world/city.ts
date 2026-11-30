@@ -7,6 +7,7 @@ import { THEMES } from './theme';
 import { shared, LIGHT_GRID_RES, LIGHT_GRID_TILES } from '../render/shared';
 import { LEVEL_COUNT } from '../core/constants';
 import { damp } from '../core/rng';
+import { buildShafts, type ShaftBuild } from './shaft';
 
 export class City {
   levels = new Map<number, LevelBuild>();
@@ -28,7 +29,17 @@ export class City {
     this.gridTex.minFilter = this.gridTex.magFilter = THREE.LinearFilter;
     this.gridTex.needsUpdate = true;
     shared.uLightGrid.value = this.gridTex;
+    this.shafts = buildShafts(atlas);
+    scene.add(this.shafts.skeleton);
+    this.shafts.skeleton.updateMatrixWorld(true);
+    for (let L = 1; L <= LEVEL_COUNT; L++) {
+      const g = this.shafts.lod[L]!;
+      scene.add(g);
+      g.updateMatrixWorld(true);
+      this.bakeLight(L, this.shafts.light[L]!);
+    }
   }
+  shafts: ShaftBuild;
 
   ensure(level: number, pause: Yield = async () => {}): Promise<LevelBuild> {
     if (level < 1 || level > LEVEL_COUNT) return Promise.reject(new Error('bad level'));
@@ -41,6 +52,7 @@ export class City {
         this.building.delete(level);
         this.bakeLight(level, b.light);
         b.group.visible = level === this.active;
+        if (level === this.active) this.shafts.lod[level]!.visible = false;
         this.scene.add(b.group);
         b.group.updateMatrixWorld(true);
         this.onLevelBuilt?.(b);
@@ -81,6 +93,7 @@ export class City {
   setActive(level: number, instant = false) {
     this.active = level;
     for (const [lv, b] of this.levels) b.group.visible = lv === level;
+    for (let L = 1; L <= LEVEL_COUNT; L++) this.shafts.lod[L]!.visible = !(L === level && this.levels.has(L));
     const th = THEMES[level];
     this.tFog.set(th.fog);
     this.tSky.set(th.sky);

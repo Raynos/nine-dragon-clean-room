@@ -32,9 +32,9 @@ export interface WellDef {
   x: number;
   z: number;
   r: number;
-  /** lowest level whose floor is pierced (the shaft bottom is this level's floor, or the water for 1) */
+  /** lowest level whose air the shaft passes through; the shaft bottom is that level's floor (the water for 1) */
   from: number;
-  /** highest level whose floor is pierced */
+  /** highest level whose air the shaft passes through; closed above unless 9 (open sky) */
   to: number;
 }
 
@@ -49,8 +49,24 @@ export const WELLS: WellDef[] = [
 
 /** True when the slab forming the FLOOR of `level` has a hole for this well. */
 export function wellPierces(w: WellDef, level: number): boolean {
-  return level >= Math.max(2, w.from) && level <= w.to;
+  return level > w.from && level <= w.to;
 }
+/** True when the well's shaft passes through this level's air. */
+export function wellTouches(w: WellDef, level: number): boolean {
+  return level >= w.from && level <= w.to;
+}
+
+/** Bridges over the Dragon's Throat per level: [ax, az, bx, bz, width]. Level 5 has the Heart Pavilion in the middle. */
+export const THROAT_BRIDGES: Record<number, [number, number, number, number, number][]> = {
+  2: [[-40, 0, 40, 0, 7]],
+  3: [[-18, -35.7, -18, 35.7, 4], [18, -35.7, 18, 35.7, 4]],
+  4: [[-28.3, -28.3, 28.3, 28.3, 9]],
+  5: [[0, 40, 0, 9.4, 5.6], [0, -40, 0, -9.4, 5.6], [40, 0, 9.4, 0, 5.6], [-40, 0, -9.4, 0, 5.6]],
+  6: [[20, -34.6, 20, 34.6, 5], [-34.6, -20, 34.6, -20, 5]],
+  7: [[-28.3, 28.3, 28.3, -28.3, 6]],
+  8: [[0, -40, 0, 40, 4]],
+  9: [[0, -40, 0, -14, 5], [34.6, 20, 12.1, 7, 5], [-34.6, 20, -12.1, 7, 5]],
+};
 
 export interface LevelInfo {
   level: number;

@@ -186,8 +186,12 @@ export function balustrade(c: LevelCtx, pts: number[][], y: number, closed = fal
     // rails
     c.g.beam('solid', [a[0], y + 1.05, a[1]], [b[0], y + 1.05, b[1]], 0.14, 0.12, mul(col, 1.1), id);
     if (style === 'stone') {
-      c.g.beam('solid', [a[0], y + 0.5, a[1]], [b[0], y + 0.5, b[1]], 0.1, 0.72, mul(col, 0.86), id);
-      c.g.beam('solid', [a[0], y + 0.08, a[1]], [b[0], y + 0.08, b[1]], 0.2, 0.16, mul(col, 0.8), id);
+      c.g.beam('solid', [a[0], y + 0.2, a[1]], [b[0], y + 0.2, b[1]], 0.16, 0.14, mul(col, 0.82), id);
+      const nb = Math.max(1, Math.round(len / 0.5));
+      for (let k = 1; k < nb; k++) {
+        const t = k / nb;
+        c.g.box('solid', a[0] + (b[0] - a[0]) * t, y + 0.62, a[1] + (b[1] - a[1]) * t, 0.09, 0.76, 0.09, mul(col, 0.9), { id, rotY: rot });
+      }
     } else {
       c.g.beam('solid', [a[0], y + 0.25, a[1]], [b[0], y + 0.25, b[1]], 0.05, 0.05, col, id);
       c.g.beam('solid', [a[0], y + 0.65, a[1]], [b[0], y + 0.65, b[1]], 0.05, 0.05, col, id);
