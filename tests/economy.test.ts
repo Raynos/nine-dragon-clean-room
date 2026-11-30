@@ -117,8 +117,17 @@ describe('economy', () => {
     expect(rpg.state.collectibles).toEqual(['coin1', 'coin2']);
     expect(rpg.state.cash).toBe(cash + 150);
 
-    rpg.interact('dock4');
+    // docks wait for the Dragon Line; granting it attunes the home dock (5), using a dock attunes its level
+    expect(rpg.state.docks).toEqual([]);
+    expect(rpg.canInteract('dock4')).toEqual({ ok: false, reason: 'locked' });
+    expect(rpg.interact('dock4')).toEqual({ ok: false, reason: 'locked' });
+    rpg.state.flags['enabled:dock4'] = true; // a directive does not open it either
+    expect(rpg.interact('dock4')).toEqual({ ok: false, reason: 'locked' });
+    (rpg as unknown as { grant(r: { ability: 'dragonLine' }): void }).grant({ ability: 'dragonLine' });
+    expect(rpg.state.docks).toEqual([5]);
+    expect(rpg.interact('dock4')).toEqual({ ok: true });
     expect(rpg.state.docks).toEqual([4, 5]);
+    expect(rpg.interact('dock4')).toEqual({ ok: true }); // reusable: opens travel again
 
     rpg.dispatch({ type: 'happening_cleared', id: 'blackout' });
     expect(rpg.state.cash).toBe(cash + 190);

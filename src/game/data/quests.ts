@@ -10,24 +10,22 @@ const MAIN: QuestDef[] = [
   // ------------------------------------------------ L5 Taiping Ward
   {
     id: 'mq01_courier', kind: 'main', name: 'The Courier', zh: '信使', level: 1,
-    summary: 'You came through the South Gate with a jade seal addressed to Granny Mei of the Jade Rabbit Teahouse. Deliver it.',
+    summary: 'You came up from the South Gate with a jade seal addressed to Granny Mei of the Jade Rabbit Teahouse. Deliver it.',
     steps: [
       {
-        title: 'The South Gate',
+        title: 'Papers, Please',
         world: { banner: '九龍疊城 · Nine Dragon Stack' },
         objectives: [
-          { type: 'reach', place: 'gate_south', text: 'Cross the bridge to the South Gate' },
-          { type: 'talk', npc: 'sergeant_lam', text: 'Show your papers to Sergeant Lam' },
+          { type: 'talk', npc: 'sergeant_lam', text: 'Show your papers to Sergeant Lam at the south arch' },
         ],
         onComplete: { speaker: 'sergeant_lam', lines: [
-          'Courier, eh? Parcel for the Jade Rabbit. Granny Mei has been asking at this gate for three days.',
-          'Square is straight on. Do not feed the sweepers. Do not lend anyone an umbrella. Especially me.',
+          'Courier, eh? Parcel for the Jade Rabbit. Granny Mei has been out to this arch asking for three days.',
+          'Teahouse is across the square, west side. Do not feed the sweepers. Do not lend anyone an umbrella. Especially me.',
         ] },
       },
       {
-        title: 'Nine Dragon Square',
+        title: 'The Jade Rabbit',
         objectives: [
-          { type: 'reach', place: 'square', text: 'Walk up to Nine Dragon Square' },
           { type: 'talk', npc: 'granny_mei', text: 'Deliver the jade seal to Granny Mei' },
         ],
         onComplete: { speaker: 'granny_mei', lines: [
@@ -207,7 +205,10 @@ const MAIN: QuestDef[] = [
     steps: [
       {
         title: 'Cable Car',
-        objectives: [{ type: 'traverse', kind: 'cablecar', count: 1, text: 'Ride the cable car up to the Terraces' }],
+        objectives: [
+          { type: 'reach', place: 'cablecar_4', text: 'Find the cable car landing by the noodle stall' },
+          { type: 'traverse', kind: 'cablecar', count: 1, text: 'Ride the cable car up to the Terraces' },
+        ],
         onComplete: { speaker: 'operator_fung', lines: [
           'Mind the gap. It is three hundred metres.',
           'Calligrapher? Up the north lane. Follow the smell of ink and disappointment.',
@@ -307,8 +308,13 @@ const MAIN: QuestDef[] = [
     summary: 'Dive the Dragon\'s Throat from the Terraces, past the Market and Taiping Ward, and glide out on the Ghost Alleys.',
     steps: [
       {
+        title: 'The Leap',
+        hint: 'Couriers have always jumped from the plank over the Throat.',
+        objectives: [{ type: 'reach', place: 'throat_leap', text: 'Walk out on the Leap' }],
+      },
+      {
         title: 'Into the Throat',
-        hint: 'Step off the rim. Do not open the umbrella yet.',
+        hint: 'Step off the plank. Do not open the umbrella yet.',
         world: { banner: '墜龍喉 · Nine levels of neon mist below.' },
         objectives: [{ type: 'traverse', kind: 'freefall', count: 1, text: 'Dive into the Dragon\'s Throat' }],
       },
@@ -460,7 +466,7 @@ const MAIN: QuestDef[] = [
       },
       {
         title: 'Needle Tower',
-        world: { enable: ['seal_7', 'dock_4'] },
+        world: { enable: ['seal_7'] },
         objectives: [{ type: 'interact', target: 'seal_7', text: 'Relight the seal on the Needle Tower track' }],
         onComplete: { speaker: 'jiulong', lines: [
           'Five. I can stretch again.',
@@ -658,11 +664,10 @@ const MAIN: QuestDef[] = [
       {
         title: 'Hall by Hall',
         world: { banner: '沉寨 · The Drowned Fort' },
-        objectives: [{ type: 'dungeon', dungeon: 'fort', text: 'Fight through the fort to its gate' }],
-      },
-      {
-        title: 'The Drowned General',
-        objectives: [{ type: 'boss', typeId: 'drowned_general', text: 'Face the Drowned General' }],
+        objectives: [
+          { type: 'dungeon', dungeon: 'fort', text: 'Fight through the fort to its great hall' },
+          { type: 'boss', typeId: 'drowned_general', text: 'Face the Drowned General' },
+        ],
         onComplete: { speaker: 'narrator', lines: [
           'The General kneels in the black water. "Eight hundred years I have kept this gate. You fight like someone worth handing it to."',
           'He opens his gauntlet. The sump seal is there, cold and whole. He never lost it. He was waiting for someone to take it from him.',
@@ -704,11 +709,10 @@ const MAIN: QuestDef[] = [
       {
         title: 'Deck by Deck',
         world: { banner: '金鯉舫 · The Golden Carp' },
-        objectives: [{ type: 'dungeon', dungeon: 'restaurant', text: 'Fight from the banquet halls down to the hull' }],
-      },
-      {
-        title: 'Madam Xu',
-        objectives: [{ type: 'boss', typeId: 'madam_xu', text: 'Settle the bill with Madam Xu' }],
+        objectives: [
+          { type: 'dungeon', dungeon: 'restaurant', text: 'Fight through the banquet halls up to the terrace' },
+          { type: 'boss', typeId: 'madam_xu', text: 'Settle the bill with Madam Xu' },
+        ],
         onComplete: { speaker: 'narrator', lines: [
           'Madam Xu folds her fans one last time. "I sold him the seals. He promised me a city that answers to one voice."',
           '"Whose voice did you think it would be, Courier? Not mine. Never mine." She presses a warm key into your hand. "Go and tell him the bill is unpaid."',
@@ -744,11 +748,10 @@ const MAIN: QuestDef[] = [
       },
       {
         title: 'Floor by Floor',
-        objectives: [{ type: 'dungeon', dungeon: 'pagoda', text: 'Descend the pagoda from roof to root' }],
-      },
-      {
-        title: 'The Abbot of Wires',
-        objectives: [{ type: 'boss', typeId: 'abbot_of_wires', text: 'Cut the Abbot of Wires loose' }],
+        objectives: [
+          { type: 'dungeon', dungeon: 'pagoda', text: 'Descend the pagoda from roof to root' },
+          { type: 'boss', typeId: 'abbot_of_wires', text: 'Cut the Abbot of Wires loose' },
+        ],
         onComplete: { speaker: 'narrator', lines: [
           'The Abbot\'s arms go still, one cable at a time.',
           '"Too late," he says, almost kindly. "Nine voices are already one. Light the last seal and you will hear it."',

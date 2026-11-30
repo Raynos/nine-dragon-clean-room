@@ -14,6 +14,9 @@ type BuffStat = NonNullable<ItemDef['buff']>['stat'];
 type CharmStat = NonNullable<ItemDef['charm']>['stat'];
 export interface Buff { stat: BuffStat; mul: number; left: number; }
 
+/** The Dragon Line dock attuned for free when the ability is granted (Taiping Ward, where the Courier lives). */
+export const HOME_DOCK = 5;
+
 export interface RpgOptions {
   /** where save() writes; defaults to localStorage when present, null disables saving */
   storage?: SaveStorage | null;
@@ -33,6 +36,8 @@ export class Rpg {
   private readonly items = new Map<string, ItemDef>();
   private readonly interactables = new Map<string, InteractableDef>();
   private readonly placeLevel = new Map<string, number>();
+  /** quest-kind items some collect objective asks for (these drop from kills only while wanted) */
+  private readonly questCollected = new Set<string>();
 
   constructor(content: Content, saved?: GameState | null, rng: () => number = Math.random, opts: RpgOptions = {}) {
     this.content = content;
@@ -42,6 +47,9 @@ export class Rpg {
     for (const i of content.items) this.items.set(i.id, i);
     for (const i of content.interactables) this.interactables.set(i.id, i);
     for (const p of content.places) this.placeLevel.set(p.id, p.level);
+    for (const q of content.quests) for (const st of q.steps) for (const o of st.objectives) {
+      if (o.type === 'collect' && this.items.get(o.item)?.kind === 'quest') this.questCollected.add(o.item);
+    }
     this.state = saved ?? S.newGame();
     this.quests = new QuestEngine({ content, state: () => this.state, emit: (e) => this.emit(e), grant: (r) => this.grant(r) });
     this.state.hp = Math.min(this.state.hp, this.stats().maxHp);
@@ -101,8 +109,22 @@ export class Rpg {
     this.state.kills++;
     this.gainXp(Math.round(spec.xp * B.xpLevelMul(spec.level, this.state.level)));
     const table = this.content.loot.find((t) => t.id === spec.lootTable);
-    if (table) this.applyDrops(B.rollLoot(table, spec.level, this.rng, { elite: spec.elite, boss: spec.boss, rare: spec.rare }), pos);
+    if (table) this.applyDrops(this.questDropsOnly(B.rollLoot(table, spec.level, this.rng, { elite: spec.elite, boss: spec.boss, rare: spec.rare })), pos);
     this.autosave.request();
+  }
+
+  /**
+   * Quest items that a collect objective asks for drop from kills only while an active quest still
+   * needs them, and no more than it needs (no bag full of purses before anyone asked for one).
+   */
+  private questDropsOnly(drops: LootDrop[]): LootDrop[] {
+    const out: LootDrop[] = [];
+    for (const d of drops) {
+      if (!d.itemId || !this.questCollected.has(d.itemId)) { out.push(d); continue; }
+      const n = Math.min(d.count, this.quests.stillNeeded(d.itemId));
+      if (n > 0) out.push({ ...d, count: n });
+    }
+    return out;
   }
 
   private gainXp(amount: number): void {
@@ -170,6 +192,7 @@ export class Rpg {
     if (r.ability && !s.abilities[r.ability]) {
       s.abilities[r.ability] = true;
       this.emit({ type: 'ability', ability: r.ability });
+      if (r.ability === 'dragonLine') this.unlockDock(HOME_DOCK);
     }
     this.autosave.request(true);
   }
@@ -426,18 +449,35 @@ export class Rpg {
     return !!this.state.flags[`enabled:${targetId}`];
   }
 
+  private isOnce(it: InteractableDef): boolean {
+    return it.once ?? (it.kind === 'chest' || it.kind === 'cache' || !!it.collectible);
+  }
+
   /**
-   * Use a world object: checks locks / one-shot use, pays loot and collectibles, unlocks docks,
-   * heals at shrines, then counts as an 'interacted' event. Call this instead of dispatching 'interacted'.
+   * Whether interact(id) would succeed right now, without doing it (for prompts):
+   * 'unknown', 'used' (one-shot, already used), or 'locked' (waiting for a quest directive;
+   * docks wait for the dragonLine ability instead).
    */
-  interact(targetId: string): { ok: boolean; reason?: string } {
+  canInteract(targetId: string): { ok: boolean; reason?: 'unknown' | 'used' | 'locked' } {
     const it = this.interactables.get(targetId);
     if (!it) return { ok: false, reason: 'unknown' };
-    const usedFlag = `used:${targetId}`;
-    const once = it.once ?? (it.kind === 'chest' || it.kind === 'cache' || !!it.collectible);
-    if (once && this.state.flags[usedFlag]) return { ok: false, reason: 'used' };
+    if (this.isOnce(it) && this.state.flags[`used:${targetId}`]) return { ok: false, reason: 'used' };
     if (it.locked && !this.isEnabled(targetId)) return { ok: false, reason: 'locked' };
-    if (once) S.setFlag(this.state, usedFlag);
+    if (it.kind === 'dock' && !this.state.abilities.dragonLine) return { ok: false, reason: 'locked' };
+    return { ok: true };
+  }
+
+  /**
+   * Use a world object: checks locks / one-shot use, pays loot and collectibles, attunes docks,
+   * heals at shrines, then counts as an 'interacted' event. Call this instead of dispatching 'interacted'.
+   * Docks: refused ('locked') until the dragonLine ability is owned; using one attunes its level
+   * (unlockDock) and the runtime then opens the travel map.
+   */
+  interact(targetId: string): { ok: boolean; reason?: string } {
+    const check = this.canInteract(targetId);
+    if (!check.ok) return check;
+    const it = this.interactables.get(targetId)!;
+    if (this.isOnce(it)) S.setFlag(this.state, `used:${targetId}`);
     if (it.loot) this.applyDrops(it.loot);
     if (it.collectible) this.giveItem(it.collectible, 1);
     if (it.kind === 'dock') {

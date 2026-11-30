@@ -129,7 +129,8 @@ describe('content data', () => {
   it('npcs stand at real places, with valid dialogue', () => {
     for (const n of NPCS) {
       expect(placeOk(n.place), `${n.id}: ${n.place}`).toBe(true);
-      expect(Math.hypot(n.dx ?? 0, n.dz ?? 0), `${n.id} offset`).toBeLessThanOrEqual(16);
+      // near their place: within 16 m, or inside the place's own radius for big ones (the square)
+      expect(Math.hypot(n.dx ?? 0, n.dz ?? 0), `${n.id} offset`).toBeLessThanOrEqual(Math.max(16, PLACE_BY_ID[n.place].r + 2));
       expect(n.dialogue.length).toBeGreaterThan(0);
       if (n.shop) expect(shopIds.has(n.shop), `${n.id} shop`).toBe(true);
       const nodes = new Set(n.dialogue.map((d) => d.id));

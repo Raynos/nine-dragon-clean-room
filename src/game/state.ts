@@ -23,7 +23,8 @@ export function newGame(): GameState {
     quests: {},
     trackedQuest: null,
     flags: {},
-    docks: [START_LEVEL],
+    // docks are attuned by use once the dragonLine ability is owned; the home dock comes with the ability
+    docks: [],
     collectibles: [],
     bountiesDone: [],
     abilities: { grapple: false, glide: false, dragonLine: false },

@@ -160,6 +160,17 @@ export class QuestEngine {
     this.syncInventory();
   }
 
+  /** How many more of `itemId` the active steps' collect objectives still need (0 = nobody wants it). */
+  stillNeeded(itemId: string): number {
+    let need = 0;
+    for (const [id, p] of Object.entries(this.s.quests)) {
+      const q = this.byId.get(id);
+      if (!q || p.state !== 'active') continue;
+      for (const o of q.steps[p.step].objectives) if (o.type === 'collect' && o.item === itemId) need += o.count;
+    }
+    return Math.max(0, need - itemCount(this.s, itemId));
+  }
+
   /** Re-reads the inventory for every active collect objective. Call after any inventory change. */
   syncInventory(): void {
     for (const id of Object.keys(this.s.quests)) {

@@ -102,6 +102,16 @@ export const PLACES: PlaceDef[] = [
   P('pagoda_roof', 9, 0, 7, 12, 'Pagoda Cradle', '塔架', 'Bridges meet over the Throat on the roof of the server pagoda. Dungeon entrance.'),
   P('typhoon_vista', 9, -200, -200, 10, 'Typhoon Wall', '颱風壁', 'The edge of the crown, looking into the storm.'),
   P('dragon_crown', 9, 0, 0, 16, 'Dragon Crown', '龍冠臺', 'The ring platform high on the central spire. Final boss arena.', 34),
+
+  // ---- Dragon Line docks on the Throat rim, one per level (dock_4 is listed with the Lantern Market)
+  P('dock_1', 1, 43, -43, 5, 'Dragon Line Dock', '龍脈碼頭', 'Fast-travel dock on the Throat rim.'),
+  P('dock_2', 2, 38, -38, 5, 'Dragon Line Dock', '龍脈碼頭', 'Fast-travel dock on the Throat rim.'),
+  P('dock_3', 3, 38, -38, 5, 'Dragon Line Dock', '龍脈碼頭', 'Fast-travel dock on the Throat rim.'),
+  P('dock_5', 5, 38, -38, 5, 'Dragon Line Dock', '龍脈碼頭', 'Fast-travel dock on the Throat rim.'),
+  P('dock_6', 6, 38, -38, 5, 'Dragon Line Dock', '龍脈碼頭', 'Fast-travel dock on the Throat rim.'),
+  P('dock_7', 7, 44.4, -31.6, 5, 'Dragon Line Dock', '龍脈碼頭', 'Fast-travel dock on the Throat rim.'),
+  P('dock_8', 8, 38, -38, 5, 'Dragon Line Dock', '龍脈碼頭', 'Fast-travel dock on the Throat rim.'),
+  P('dock_9', 9, 38, -38, 5, 'Dragon Line Dock', '龍脈碼頭', 'Fast-travel dock on the Throat rim.'),
 ];
 
 export const PLACE_BY_ID: Record<string, PlaceDef> = Object.fromEntries(PLACES.map((p) => [p.id, p]));

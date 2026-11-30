@@ -1,5 +1,5 @@
 // World objects the player can use. Locked ones wait for a quest step's WorldDirective.enable.
-// Special ids the runtime handles: seal_1..seal_9, door_fort / door_restaurant / door_pagoda, dock_4, bounty_board,
+// Special ids the runtime handles: seal_1..seal_9, door_fort / door_restaurant / door_pagoda, dock_1..dock_9, bounty_board,
 // lever_signal, lever_damper, tap_rat_1..3, valve_1..3.
 
 import type { InteractableDef } from '../types';
@@ -20,7 +20,16 @@ export const INTERACTABLES: InteractableDef[] = [
   { id: 'door_fort', kind: 'door', place: 'fort_breach', prompt: 'Squeeze through the breach', locked: true },
   { id: 'door_restaurant', kind: 'door', place: 'gangway', dz: 4, prompt: 'Show your invitation and board the Golden Carp', locked: true },
   { id: 'door_pagoda', kind: 'door', place: 'pagoda_roof', prompt: 'Turn the root key in the pagoda roof hatch', locked: true },
-  { id: 'dock_4', kind: 'dock', place: 'dock_4', prompt: 'Call the Dragon Line', locked: true },
+  // Docks are not `locked`: the engine refuses them until the dragonLine ability is owned (see Rpg.canInteract).
+  { id: 'dock_1', kind: 'dock', place: 'dock_1', prompt: 'Call the Dragon Line' },
+  { id: 'dock_2', kind: 'dock', place: 'dock_2', prompt: 'Call the Dragon Line' },
+  { id: 'dock_3', kind: 'dock', place: 'dock_3', prompt: 'Call the Dragon Line' },
+  { id: 'dock_4', kind: 'dock', place: 'dock_4', prompt: 'Call the Dragon Line' },
+  { id: 'dock_5', kind: 'dock', place: 'dock_5', prompt: 'Call the Dragon Line' },
+  { id: 'dock_6', kind: 'dock', place: 'dock_6', prompt: 'Call the Dragon Line' },
+  { id: 'dock_7', kind: 'dock', place: 'dock_7', prompt: 'Call the Dragon Line' },
+  { id: 'dock_8', kind: 'dock', place: 'dock_8', prompt: 'Call the Dragon Line' },
+  { id: 'dock_9', kind: 'dock', place: 'dock_9', prompt: 'Call the Dragon Line' },
   { id: 'bounty_board', kind: 'board', place: 'bounty_wall', prompt: 'Read the bounty notices' },
 
   // ------------------------------------------------ levers, valves, terminals, bells
@@ -33,7 +42,7 @@ export const INTERACTABLES: InteractableDef[] = [
   { id: 'valve_2', kind: 'lever', place: 'pump_hall', dx: 6, dz: -6, dy: 5, prompt: 'Turn the pressure valve', locked: true, once: true },
   { id: 'valve_3', kind: 'lever', place: 'pump_hall', dx: 4, dz: 8, prompt: 'Turn the pressure valve', locked: true, once: true },
   { id: 'switch_bokbok', kind: 'terminal', place: 'sweeper_yard', dx: 5, dz: 4, prompt: "Hold Bok-Bok's reset button", locked: true, once: true },
-  { id: 'terminal_signal', kind: 'terminal', place: 'signal_tower', dx: 3, prompt: 'Clear the jammed signal board', locked: true, once: true },
+  { id: 'terminal_signal', kind: 'terminal', place: 'signal_tower', dx: 3, dz: 7.5, prompt: 'Clear the jammed signal board', locked: true, once: true },
   { id: 'terminal_armillary', kind: 'terminal', place: 'observatory', prompt: 'Re-align the armillary sphere', locked: true, once: true },
   { id: 'terminal_mast', kind: 'terminal', place: 'crown_landing', dx: -6, dy: 8, prompt: 'Reset the relay mast', locked: true, once: true },
   { id: 'bell_tin_hau', kind: 'bell', place: 'shrine', dx: 3, prompt: 'Ring the temple bell' },
@@ -55,7 +64,7 @@ export const INTERACTABLES: InteractableDef[] = [
   // ------------------------------------------------ quest caches (unlocked by their quests)
   { id: 'safe_mahjong', kind: 'chest', place: 'mahjong', dx: 3, dz: -4, prompt: "Crack Fat Cheung's back-room safe", locked: true, once: true, loot: [{ itemId: 'q_mahjong_ledger', count: 1 }, { cash: 60, count: 1 }] },
   { id: 'cache_broth', kind: 'chest', place: 'red_pole_den', dx: -6, dz: 4, prompt: 'Search the den strongbox', locked: true, once: true, loot: [{ itemId: 'q_broth_recipe', count: 1 }] },
-  { id: 'cage_songbird', kind: 'cache', place: 'visor_roost', dx: 6, dy: 4, prompt: 'Unhook the birdcage', locked: true, once: true, loot: [{ itemId: 'q_songbird', count: 1 }] },
+  { id: 'cage_songbird', kind: 'cache', place: 'visor_roost', dx: 6, dy: 0.5, prompt: 'Unhook the birdcage', locked: true, once: true, loot: [{ itemId: 'q_songbird', count: 1 }] },
   { id: 'cache_indenture', kind: 'chest', place: 'visor_roost', dx: -5, dz: 5, prompt: "Open the Visors' paper chest", locked: true, once: true, loot: [{ itemId: 'q_indenture', count: 1 }, { cash: 80, count: 1 }] },
   { id: 'coffin_kam', kind: 'chest', place: 'coffin_row', dx: 4, dz: -6, dy: 3, prompt: "Settle Old Kam back in his coffin", locked: true, once: true },
   { id: 'cache_hairpin', kind: 'chest', place: 'barracks', dx: 6, dz: -4, prompt: "Search the captain's footlocker", locked: true, once: true, loot: [{ itemId: 'q_jade_hairpin', count: 1 }] },
@@ -67,15 +76,15 @@ export const INTERACTABLES: InteractableDef[] = [
   { id: 'chest_teahouse_attic', kind: 'chest', place: 'teahouse', dx: -3, dy: 10, prompt: 'Open the trunk on the teahouse roof', once: true, loot: [{ itemId: 'charm_jade_rabbit', count: 1 }, { itemId: 'tea_puer', count: 2 }] },
   { id: 'cache_lantern_roof', kind: 'cache', place: 'market_cross', dx: 12, dy: 12, prompt: 'Search the lantern roof', once: true, loot: [{ cash: 90, count: 1 }, { itemId: 'mat_neon_tube', count: 3 }] },
   { id: 'chest_mahjong_kitty', kind: 'chest', place: 'mahjong', dx: -4, dz: 6, prompt: 'Empty the house kitty', once: true, loot: [{ cash: 150, count: 1 }] },
-  { id: 'cache_stage_rafters', kind: 'cache', place: 'opera', dx: 8, dy: 10, prompt: 'Search the stage rafters', once: true, loot: [{ itemId: 'charm_paper_crane', count: 1 }, { cash: 80, count: 1 }] },
+  { id: 'cache_stage_rafters', kind: 'cache', place: 'opera', dz: -14, dy: 10.6, prompt: 'Search the stage rafters', once: true, loot: [{ itemId: 'charm_paper_crane', count: 1 }, { cash: 80, count: 1 }] },
   { id: 'chest_roost_strongbox', kind: 'chest', place: 'visor_roost', dx: 2, dz: -8, prompt: 'Open the roost strongbox', once: true, loot: [{ cash: 120, count: 1 }, { itemId: 'mat_neon_tube', count: 4 }] },
   { id: 'cache_paper_mansion', kind: 'cache', place: 'paper_street', dx: -8, dz: 4, prompt: 'Look inside the paper mansion', once: true, loot: [{ cash: 140, count: 1 }, { itemId: 'talisman_vermilion', count: 2 }] },
   { id: 'chest_ossuary_urn', kind: 'chest', place: 'ossuary', dx: 6, dz: 6, prompt: 'Open the bone urn', once: true, loot: [{ itemId: 'mat_neon_tube', count: 5 }, { itemId: 'tonic_ginseng', count: 2 }] },
-  { id: 'cache_needle_ledge', kind: 'cache', place: 'needle_tower', dx: 6, dy: 30, prompt: 'Search the high ledge', once: true, loot: [{ cash: 200, count: 1 }, { itemId: 'charm_monkey_knot', count: 1 }] },
+  { id: 'cache_needle_ledge', kind: 'cache', place: 'needle_tower', dx: 8.6, dy: 19.2, prompt: 'Search the high ledge', once: true, loot: [{ cash: 200, count: 1 }, { itemId: 'charm_monkey_knot', count: 1 }] },
   { id: 'chest_depot_lockbox', kind: 'chest', place: 'depot', dx: -8, dz: -4, prompt: "Open Chan's lockbox", once: true, loot: [{ cash: 180, count: 1 }, { itemId: 'dit_da_jow', count: 3 }] },
   { id: 'chest_slag_strongbox', kind: 'chest', place: 'slag_pit', dx: 8, dz: 8, prompt: 'Open the cooled strongbox', once: true, loot: [{ itemId: 'mat_jade_chip', count: 3 }, { cash: 220, count: 1 }] },
   { id: 'cache_canal_pipe', kind: 'cache', place: 'coolant_canal', dx: -6, dy: 6, prompt: 'Reach into the overflow pipe', once: true, loot: [{ itemId: 'tonic_ginseng', count: 3 }, { cash: 160, count: 1 }] },
-  { id: 'cache_moon_bridge', kind: 'cache', place: 'jade_garden', dz: 8, dy: -2, prompt: 'Search under the moon bridge', once: true, loot: [{ itemId: 'tea_iron_goddess', count: 3 }, { cash: 240, count: 1 }] },
+  { id: 'cache_moon_bridge', kind: 'cache', place: 'jade_garden', dz: -4, dy: 3.2, prompt: 'Search under the moon bridge', once: true, loot: [{ itemId: 'tea_iron_goddess', count: 3 }, { cash: 240, count: 1 }] },
   { id: 'chest_barracks_armoury', kind: 'chest', place: 'barracks', dx: -8, dz: 6, prompt: 'Break open the armoury chest', once: true, loot: [{ itemId: 'charm_porcelain_heart', count: 1 }, { itemId: 'mat_jade_chip', count: 2 }] },
   { id: 'chest_shanty_stilts', kind: 'chest', place: 'shanty', dx: 10, dz: -6, dy: -2, prompt: 'Haul up the sunken chest', once: true, loot: [{ cash: 300, count: 1 }, { itemId: 'junk_sump_pearl', count: 4 }] },
   { id: 'cache_shrine_offerings', kind: 'cache', place: 'drowned_shrine', dx: -5, dz: 5, prompt: 'Take the untouched offerings', once: true, loot: [{ itemId: 'congee_century', count: 3 }, { itemId: 'mat_jade_chip', count: 3 }] },
@@ -98,7 +107,7 @@ export const INTERACTABLES: InteractableDef[] = [
   // L6 Opera masks
   { id: 'cl_mask_red', kind: 'cache', place: 'opera', dx: -10, dz: -6, prompt: 'Take the mask from the costume rack', collectible: 'col_mask_red', once: true },
   { id: 'cl_mask_black', kind: 'cache', place: 'calligrapher', dx: 4, dy: 2, prompt: 'Take the mask from the studio wall', collectible: 'col_mask_black', once: true },
-  { id: 'cl_mask_white', kind: 'cache', place: 'visor_roost', dx: -10, dy: 6, prompt: 'Take the mask from the roost', collectible: 'col_mask_white', once: true },
+  { id: 'cl_mask_white', kind: 'cache', place: 'visor_roost', dx: -10, dy: 0, prompt: 'Take the mask from the roost', collectible: 'col_mask_white', once: true },
   { id: 'cl_mask_gold', kind: 'cache', place: 'cablecar_6', dx: 4, dy: 8, prompt: 'Take the mask from the pylon', collectible: 'col_mask_gold', once: true },
   { id: 'cl_mask_blue', kind: 'cache', place: 'bird_garden', dx: 6, dz: 6, prompt: 'Take the mask from the birdcage', collectible: 'col_mask_blue', once: true },
   // L3 Talismans
@@ -108,11 +117,11 @@ export const INTERACTABLES: InteractableDef[] = [
   { id: 'cl_fu_hungry', kind: 'scroll', place: 'ink_pool', dx: 6, dz: -4, prompt: 'Take the talisman from the drowned shrine', collectible: 'col_fu_hungry', once: true },
   { id: 'cl_fu_road', kind: 'scroll', place: 'black_clinic', dz: 4, dy: 2, prompt: 'Take the talisman pinned over the operating chair', collectible: 'col_fu_road', once: true },
   // L7 Monorail tokens
-  { id: 'cl_tok_red', kind: 'cache', place: 'station_south', dx: 6, dy: 14, prompt: 'Pick up the token on the platform', collectible: 'col_tok_red', once: true },
+  { id: 'cl_tok_red', kind: 'cache', place: 'station_south', dx: 6, dy: 0, prompt: 'Pick up the token on the platform', collectible: 'col_tok_red', once: true },
   { id: 'cl_tok_jade', kind: 'cache', place: 'depot', dx: 10, dz: 8, prompt: 'Pry the token out of the old Jade Line car', collectible: 'col_tok_jade', once: true },
-  { id: 'cl_tok_needle', kind: 'cache', place: 'needle_tower', dx: -6, dy: 16, prompt: 'Pick up the token from the gantry', collectible: 'col_tok_needle', once: true },
-  { id: 'cl_tok_night', kind: 'cache', place: 'station_north', dx: -6, dy: 14, prompt: 'Pick up the token from the night bench', collectible: 'col_tok_night', once: true },
-  { id: 'cl_tok_founder', kind: 'cache', place: 'signal_tower', dy: 18, prompt: 'Take the token from the top of the tower', collectible: 'col_tok_founder', once: true },
+  { id: 'cl_tok_needle', kind: 'cache', place: 'needle_tower', dx: -6, dy: 0.2, prompt: 'Pick up the token from the gantry', collectible: 'col_tok_needle', once: true },
+  { id: 'cl_tok_night', kind: 'cache', place: 'station_north', dx: -6, dy: 0, prompt: 'Pick up the token from the night bench', collectible: 'col_tok_night', once: true },
+  { id: 'cl_tok_founder', kind: 'cache', place: 'signal_tower', dz: -4, dy: 18.2, prompt: 'Take the token from the top of the tower', collectible: 'col_tok_founder', once: true },
   // L2 Shift tallies
   { id: 'cl_tally_dawn', kind: 'cache', place: 'pump_hall', dx: -10, dz: -6, prompt: 'Take the tally from the shift board', collectible: 'col_tally_dawn', once: true },
   { id: 'cl_tally_ash', kind: 'cache', place: 'great_furnace', dx: 4, dy: 8, prompt: 'Take the tally from the catwalk', collectible: 'col_tally_ash', once: true },

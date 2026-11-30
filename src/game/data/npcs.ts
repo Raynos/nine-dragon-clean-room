@@ -28,17 +28,17 @@ export const NPCS: NpcDef[] = [
     ],
   },
   {
-    id: 'sergeant_lam', name: 'Sergeant Lam', zh: '林沙展', title: 'South Gate Watch', place: 'gate_south', dx: -5, dz: -4, look: 'guard', pose: 'stand',
+    id: 'sergeant_lam', name: 'Sergeant Lam', zh: '林沙展', title: 'Ward Watch', place: 'square', dx: 6, dz: 30, look: 'guard', pose: 'stand',
     rootByQuest: { mq01_courier: 'mq01' },
     dialogue: [
-      { id: 'root', lines: ['South Gate. Road goes out, nobody comes in. Except couriers.', 'You have not seen a black umbrella? Bamboo handle? That is my ninth this year.'], choices: [
+      { id: 'root', lines: ['South arch. Everything that comes up the road from the South Gate walks under it, and I look at all of it. Mostly couriers.', 'You have not seen a black umbrella? Bamboo handle? That is my ninth this year.'], choices: [
         { text: 'Ninth?', next: 'umbrellas' },
         { text: 'What is out there?', next: 'road' },
         BYE,
       ] },
       { id: 'umbrellas', lines: ['Eight lost, one stolen, and one I lent to Granny Mei in 1998 that she says she returned.', 'That is ten. I said nine. I am being generous to her.'] },
-      { id: 'road', lines: ['More world. Other zones, they say. I have never been. Somebody has to stand here.'] },
-      { id: 'mq01', lines: ['Papers. ...Courier, delivery to the Jade Rabbit. Granny Mei has been down here every morning asking.', 'Do not lend anyone your umbrella.'], choices: [{ text: 'I do not have an umbrella.' }] },
+      { id: 'road', lines: ['Down the avenue, the South Gate. Past that, more world. Other zones, they say. I have never been. Somebody has to stand here.'] },
+      { id: 'mq01', lines: ['Papers. ...Courier, delivery to the Jade Rabbit. Granny Mei has been out to this arch every morning asking.', 'Do not lend anyone your umbrella.'], choices: [{ text: 'I do not have an umbrella.' }] },
     ],
   },
   {
@@ -172,7 +172,7 @@ export const NPCS: NpcDef[] = [
     id: 'dock_ling', name: 'Dockmistress Ling', zh: '凌碼頭', title: 'Dragon Line Dock', place: 'dock_4', dx: -3, dz: 2, look: 'ferryman', pose: 'stand',
     dialogue: [
       { id: 'root', lines: ['Dragon Line dock. The lantern-dragon swims the Throat, up and down, nine docks.', 'Or it did. Lately it only comes when it is called by the right voice.'], choices: [
-        { text: 'Call the dragon. (Travel)', action: { type: 'travel' } },
+        { text: 'Call the dragon. (Travel)', action: { type: 'travel' }, if: 'ability:dragonLine' },
         { text: 'What is the Dragon Line?', next: 'line' },
         BYE,
       ] },
@@ -343,7 +343,7 @@ export const NPCS: NpcDef[] = [
     ],
   },
   {
-    id: 'signalman_yau', name: 'Signalman Yau', zh: '邱信號', title: 'Signal Tower', place: 'signal_tower', dx: -4, dz: 3, look: 'worker', pose: 'stand',
+    id: 'signalman_yau', name: 'Signalman Yau', zh: '邱信號', title: 'Signal Tower', place: 'signal_tower', dx: -4, dz: 12, look: 'worker', pose: 'stand',
     rootByQuest: { mq13_dragon_line: 'mq13', sq_signal_jam: 'q' },
     dialogue: [
       { id: 'root', lines: ['Red, green, amber. Three colours and the whole city depends on me getting the order right.', 'I have not slept since the drones moved in.'], choices: [BYE] },
@@ -461,7 +461,7 @@ export const NPCS: NpcDef[] = [
     ],
   },
   {
-    id: 'gardener_mok', name: 'Gardener Mok', zh: '莫園丁', title: 'Jade Garden', place: 'jade_garden', dx: 6, dz: -6, look: 'worker', pose: 'sweep',
+    id: 'gardener_mok', name: 'Gardener Mok', zh: '莫園丁', title: 'Jade Garden', place: 'jade_garden', dx: 12, dz: -2, look: 'worker', pose: 'sweep',
     rootByQuest: { sq_koi: 'q' },
     dialogue: [
       { id: 'root', lines: ['Three hundred koi in the pond. Each one has a name. Each one has opinions.'], choices: [BYE] },
