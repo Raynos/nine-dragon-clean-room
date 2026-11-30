@@ -36,6 +36,8 @@ async function boot() {
     async go(level: number, x: number, z: number, dy = 0.4) { await game.warp(level, x, floorY(level) + dy, z); return game.level; },
   };
   (window as any).__dbg = dbg;
+  // ?bot: the main-quest autopilot (src/dev/autopilot.ts), loaded only on request
+  if (new URLSearchParams(location.search).has('bot')) void import('./dev/autopilot').then((m) => m.installAutopilot(game));
 
   let last = performance.now();
   let acc = 0, accN = 0;
