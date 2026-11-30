@@ -111,11 +111,6 @@ const MEDIA_CLIPS = [
     M.camFree();
   }, combo(4),
   ['Four rounds of jian combos and dodges through Rat Gang thugs and a sweeper: blade arcs, damage numbers, the loot feed counting kills.', 'Taiping Ward, level 5 (0, 112), against Rat Gang thugs and a sweeper.', '"Every swing ... is juicy, with real weight" (README.md, The bar); the jian\'s combo is in src/actors/player.ts.']),
-  CL('guandao-fight', 'The guandao against the foundry\'s welders', 8, async (M, A) => {
-    await CS.fight(M, A, 2, ['rust_welder', 'scrap_mech', 'rust_welder'], { melee: 'guandao', r: 4.5, wait: 0.3 });
-    M.camFree();
-  }, async (M, A) => { await combo(2)(M, A); await A.tap('heavy', M, 3); await M.secs(1.5); },
-  ['Weak: guandao sweeps and the hook against welders and a mech; the welders\' torch flames flare white over much of the frame, and the fight drifts by the Dragon Line dock.', 'The Rust Foundry, level 2 (40, -40).', 'The guandao hits a wide arc and its skill hooks (src/game/data/weapons.ts; src/actors/player.ts).']),
   CL('crossbow', 'First person with the crossbow', 7, async (M, A) => {
     await CS.fight(M, A, 8, ['porcelain_guard', 'glaze_lancer', 'porcelain_guard'], { ranged: 'crossbow', draw: 'ranged', r: 12, spread: 0.2, turn: 0, pitch: 0, wait: 0.3 });
     M.cam({ yaw: Math.PI + Math.PI, pitch: 0 });
@@ -138,7 +133,7 @@ const MEDIA_CLIPS = [
     await BOSS.dragon(M, A);
   }, async (M, A) => {
     for (let i = 0; i < 300; i++) { BOSS.face(M, A, { pitch: 0.3, zoom: 1.7 }); await M.frames(2); }
-  }, ['The Dragon of Nine Coils rising out of the Throat onto the Crown in the typhoon, its card 九龍 DRAGON OF NINE COILS, "Cut it apart", as it coils past the Courier.', 'The Dragon Crown, level 9, in the typhoon.', 'The final boss rises out of the Throat and circles the ring once before it fights (mq22_nine_coils; the \'rise\' mode in src/core/dragon.ts).'], { views: ['p', 'l'] }),
+  }, ['The Dragon of Nine Coils rising out of the Throat onto the Crown in the typhoon, its card 九龍 DRAGON OF NINE COILS, "Cut it apart", as it coils past the Courier.', 'The Dragon Crown, level 9, in the typhoon.', 'The final boss rises out of the Throat and circles the ring once before it fights (mq22_nine_coils; the \'rise\' mode in src/core/dragon.ts).']),
   // ---------------------------------------------------------------- the world's life
   CL('blackout', 'The blackout kills the neon', 7, async (M, A) => {
     A.clear(); A.story('mq11_ossuary'); A.god(true);

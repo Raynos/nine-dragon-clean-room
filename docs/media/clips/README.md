@@ -17,7 +17,6 @@ Re-shoot: `node tools/media/shoot.mjs clips/` (see `../README.md`). Captions liv
 - [Up the vein to the Dragon Crown](#up-the-vein-to-the-dragon-crown)
 - [Taking the Dragon Line](#taking-the-dragon-line)
 - [A street fight with the jian](#a-street-fight-with-the-jian)
-- [The guandao against the foundry's welders](#the-guandao-against-the-foundrys-welders)
 - [First person with the crossbow](#first-person-with-the-crossbow)
 - [The firework launcher in the market](#the-firework-launcher-in-the-market)
 - [The Drowned General](#the-drowned-general)
@@ -136,16 +135,6 @@ Video: [jian-fight.mp4](jian-fight.mp4), 8 s, portrait 402x874, 1656 KB.
 - **Where:** Taiping Ward, level 5 (0, 112), against Rat Gang thugs and a sweeper.
 - **Why:** "Every swing ... is juicy, with real weight" (README.md, The bar); the jian's combo is in src/actors/player.ts.
 
-## The guandao against the foundry's welders
-
-[![The guandao against the foundry's welders](guandao-fight.jpg)](guandao-fight.mp4)
-
-Video: [guandao-fight.mp4](guandao-fight.mp4), 8 s, portrait 402x874, 1520 KB.
-
-- **What:** Weak: guandao sweeps and the hook against welders and a mech; the welders' torch flames flare white over much of the frame, and the fight drifts by the Dragon Line dock.
-- **Where:** The Rust Foundry, level 2 (40, -40).
-- **Why:** The guandao hits a wide arc and its skill hooks (src/game/data/weapons.ts; src/actors/player.ts).
-
 ## First person with the crossbow
 
 [![First person with the crossbow](crossbow.jpg)](crossbow.mp4)
@@ -178,9 +167,9 @@ Video: [boss-drowned-general.mp4](boss-drowned-general.mp4), 9 s, portrait 402x8
 
 ## The Dragon of Nine Coils rises
 
-[![The Dragon of Nine Coils rises](dragon-p.jpg)](dragon-p.mp4)
+[![The Dragon of Nine Coils rises](dragon.jpg)](dragon.mp4)
 
-Video: [dragon-p.mp4](dragon-p.mp4), 10 s, portrait 402x874, 1918 KB.
+Video: [dragon.mp4](dragon.mp4), 10 s, portrait 402x874, 1918 KB.
 
 - **What:** The Dragon of Nine Coils rising out of the Throat onto the Crown in the typhoon, its card 九龍 DRAGON OF NINE COILS, "Cut it apart", as it coils past the Courier.
 - **Where:** The Dragon Crown, level 9, in the typhoon.
