@@ -96,7 +96,7 @@ export function totalXpTo(level: number): number {
 
 /** Default quest XP when a QuestDef leaves reward.xp out, as a share of that level's bar. */
 export function questXp(level: number, kind: QuestDef['kind']): number {
-  const share = kind === 'main' ? 0.4 : kind === 'side' ? 0.25 : 0.15;
+  const share = kind === 'main' ? 0.5 : kind === 'side' ? 0.25 : 0.15;
   return round10(xpToNext(Math.min(level, MAX_LEVEL - 1)) * share);
 }
 

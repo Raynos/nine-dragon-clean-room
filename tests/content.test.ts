@@ -166,7 +166,7 @@ describe.skipIf(!contentAvailable)('real content', () => {
     const bandOf = (level: number) => c.enemies.filter((e) => !e.elite && !e.boss && e.minLevel <= level && e.maxLevel >= level);
     const pickType = (o: { typeId?: string; archetype?: string }, level: number): EnemyTypeDef => {
       if (o.typeId) return c.enemies.find((e) => e.id === o.typeId)!;
-      const all = c.enemies.filter((e) => e.archetype === o.archetype);
+      const all = o.archetype ? c.enemies.filter((e) => e.archetype === o.archetype) : bandOf(level);
       return all.find((e) => !e.elite && !e.boss && e.minLevel <= level && e.maxLevel >= level) ?? all.sort((a, b) => Math.abs(a.minLevel - level) - Math.abs(b.minLevel - level))[0];
     };
     const kill = (type: EnemyTypeDef, level: number, cityLevel: number, place?: string, elite?: boolean) => {
@@ -175,8 +175,8 @@ describe.skipIf(!contentAvailable)('real content', () => {
       rpg.dispatch(e);
     };
     /** fights along the way: same-band trash the player cuts through between objectives */
-    const INCIDENTAL_PER_STEP = 4;
-    const DUNGEON_TRASH = 12;
+    const INCIDENTAL_PER_STEP = 2;
+    const DUNGEON_TRASH = 10;
     let incidental = 0;
     let questKills = 0;
     const stepCity = (q: QuestDef, step: number): number => {
@@ -189,6 +189,7 @@ describe.skipIf(!contentAvailable)('real content', () => {
       return 5;
     };
     const trace: string[] = [];
+    const pacing: [string, number][] = [];
 
     for (const id of c.mainOrder) {
       const q = byId.get(id)!;
@@ -238,7 +239,11 @@ describe.skipIf(!contentAvailable)('real content', () => {
       }
       expect(s.quests[id].state, `${id} done`).toBe('done');
       trace.push(`${id}(q${q.level})->L${s.level}`);
+      // loose pacing guard: never far behind (walls) or far ahead (everything grey) of the story
+      if (q.level < MAX_LEVEL) pacing.push([id, s.level - q.level]);
     }
+    const offPace = pacing.filter(([, d]) => d < -3 || d > 5);
+    expect(offPace, trace.join(' ')).toEqual([]);
     console.log(`main quest sim: level ${s.level}, kills ${s.kills} (quest ${questKills}, incidental ${incidental}), weapons ${ownedWeapons(s).join(',')}\n  ${trace.join(' ')}`);
     expect(s.level).toBeGreaterThanOrEqual(19);
     expect(s.abilities).toEqual({ grapple: true, glide: true, dragonLine: true });
