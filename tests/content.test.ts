@@ -4,6 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import { MAX_LEVEL } from '../src/game/balance';
 import { PLACES } from '../src/game/data/places';
+import { DUNGEON_ENTRANCE } from '../src/game/quests';
 import { Rpg } from '../src/game/rpg';
 import { ownedWeapons } from '../src/game/state';
 import type { Content, EnemyTypeDef, GameEvent, ObjectiveDef, QuestDef, Reward, WorldDirective } from '../src/game/types';
@@ -60,6 +61,7 @@ describe.skipIf(!contentAvailable)('real content', () => {
       need(enemies.has(s.typeId), `${where}: spawn type ${s.typeId}`);
       need(placeIds.has(s.place), `${where}: spawn place ${s.place}`);
     }
+    for (const s of w.spawn ?? []) need(s.level === undefined || (s.level >= 1 && s.level <= MAX_LEVEL), `${where}: spawn level ${s.level}`);
     for (const e of w.enable ?? []) need(inter.has(e), `${where}: enable ${e}`);
     if (w.happening) need(haps.has(w.happening), `${where}: happening ${w.happening}`);
   };
@@ -138,6 +140,35 @@ describe.skipIf(!contentAvailable)('real content', () => {
     for (const id of c.mainOrder) need(c.quests.find((q) => q.id === id)?.kind === 'main', `MAIN_QUEST_ORDER: ${id} is not a main quest`);
     for (const q of c.quests) if (q.kind === 'main') need(c.mainOrder.includes(q.id), `main quest ${q.id} missing from MAIN_QUEST_ORDER`);
     for (const m of c.upgradeMaterials) need(items.has(m), `upgrade material ${m}`);
+    expect(problems.splice(0)).toEqual([]);
+  });
+
+  it('references from dialogue conditions, dungeons and docks exist', () => {
+    // dialogue `if`: quest:/available:/done:<quest>, has:<item>, ability:<name>, level>=N, or a flag some choice sets
+    const flagsSet = new Set(c.npcs.flatMap((n) => n.dialogue.flatMap((d) => (d.choices ?? []).flatMap((ch) => (ch.action?.type === 'flag' ? [ch.action.flag] : [])))));
+    const abilities = ['grapple', 'glide', 'dragonLine'];
+    const checkCond = (cond: string, where: string) => {
+      const x = cond.replace(/^!/, '');
+      if (/^level>=\d+$/.test(x)) return;
+      const [k, v] = x.split(':', 2);
+      if (v === undefined) return need(flagsSet.has(k), `${where}: condition flag ${k} is never set`);
+      if (k === 'quest' || k === 'available' || k === 'done') return need(quests.has(v), `${where}: condition quest ${v}`);
+      if (k === 'has') return need(items.has(v), `${where}: condition item ${v}`);
+      if (k === 'ability') return need(abilities.includes(v), `${where}: condition ability ${v}`);
+      need(false, `${where}: unknown condition ${cond}`);
+    };
+    for (const n of c.npcs) for (const d of n.dialogue) for (const ch of d.choices ?? []) if (ch.if) checkCond(ch.if, `npc ${n.id}.${d.id}`);
+    for (const [d, place] of Object.entries(DUNGEON_ENTRANCE)) need(placeIds.has(place), `dungeon ${d}: entrance ${place}`);
+    for (const q of c.quests) for (const s of q.steps) for (const o of s.objectives) {
+      if (o.type === 'boss') need(!!c.enemies.find((e) => e.id === o.typeId)?.boss, `quest ${q.id}: ${o.typeId} is not a boss type`);
+      if (o.type === 'kill' && o.place && o.cityLevel !== undefined) need(placeLevel.get(o.place) === o.cityLevel, `quest ${q.id}: kill place ${o.place} not on level ${o.cityLevel}`);
+    }
+    // one Dragon Line dock per level: a place on that level and an interactable of kind 'dock' on it
+    for (let l = 1; l <= 9; l++) {
+      need(placeLevel.get(`dock_${l}`) === l, `place dock_${l} on level ${l}`);
+      need(c.interactables.find((i) => i.id === `dock_${l}`)?.kind === 'dock', `interactable dock_${l}`);
+    }
+    for (const i of c.interactables) if (i.kind === 'dock') need(!i.locked, `dock ${i.id} is gated by the dragonLine ability, not by locked`);
     expect(problems.splice(0)).toEqual([]);
   });
 
