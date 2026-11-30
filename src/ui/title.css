@@ -1,0 +1,38 @@
+/* Title buttons and the ending card. The title card's own layout is inline in index.html so it
+   paints before any script; this file only adds what appears once the game is ready. */
+.titling #ui { visibility: hidden; }
+
+.tb { -webkit-appearance: none; appearance: none; background: none; border: 0; margin: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.tb.go { position: relative; min-width: min(64vw, 280px); padding: 13px 26px 12px; display: flex; flex-direction: column; align-items: center; gap: 3px;
+  background: linear-gradient(180deg, rgba(20, 28, 48, 0.82), rgba(7, 10, 20, 0.9)); border: 1px solid #d6ae5c; box-shadow: 0 0 0 3px rgba(7, 10, 20, 0.7), 0 0 0 4px rgba(214, 174, 92, 0.45), 0 8px 26px rgba(0, 0, 0, 0.6);
+  transform: skewX(-8deg); animation: tb-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both, tb-glow 2.4s 0.8s ease-in-out infinite alternate; }
+.tb.go > * { transform: skewX(8deg); }
+.tb.go b { font-size: 16px; font-weight: 700; letter-spacing: 0.34em; text-indent: 0.34em; text-transform: uppercase; color: #ffe6a8; }
+.tb.go span { font-size: 11px; letter-spacing: 0.14em; opacity: 0.8; }
+.tb.go span i { font-style: normal; font-family: 'Noto Serif TC', 'Songti TC', serif; font-weight: 900; color: #d6ae5c; letter-spacing: 0.3em; margin-left: 4px; }
+.tb.go:active { filter: brightness(1.35); }
+.tb.new { padding: 10px 16px; font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; opacity: 0.72; text-shadow: 0 1px 4px #000; animation: tb-in 0.8s 0.15s both; }
+.tb.new.sure { color: #ff9a80; opacity: 1; letter-spacing: 0.16em; }
+@keyframes tb-in { from { opacity: 0; transform: skewX(-8deg) translateY(12px); } }
+@keyframes tb-glow { to { box-shadow: 0 0 0 3px rgba(7, 10, 20, 0.7), 0 0 0 4px rgba(255, 225, 154, 0.85), 0 0 26px rgba(255, 200, 110, 0.45), 0 8px 26px rgba(0, 0, 0, 0.6); } }
+
+/* ---------------------------------------------------------------- ending */
+.end { position: absolute; inset: 0; z-index: 50; display: grid; place-items: end center; color: #f4ead2; opacity: 0; transition: opacity 1.6s ease;
+  font-family: 'Avenir Next Condensed', 'Avenir Next', 'Helvetica Neue', system-ui, sans-serif;
+  background: linear-gradient(180deg, rgba(5, 7, 14, 0.7) 0%, rgba(5, 7, 14, 0) 32%, rgba(5, 7, 14, 0) 46%, rgba(5, 7, 14, 0.88) 78%); }
+.end.on { opacity: 1; }
+.end.gone { opacity: 0; transition-duration: 0.9s; pointer-events: none; }
+.end .ec { width: min(86vw, 460px); padding: 0 0 calc(env(safe-area-inset-bottom, 0px) + 7vh); text-align: center; display: flex; flex-direction: column; align-items: center; }
+.end .ez { position: absolute; left: 0; right: 0; top: calc(env(safe-area-inset-top, 0px) + 7vh); font-family: 'Noto Serif TC', 'Songti TC', serif; font-weight: 900; font-size: min(17vw, 11vh); letter-spacing: 0.08em; text-indent: 0.08em;
+  color: #fff3d0; text-shadow: 0 0 34px rgba(255, 196, 96, 0.75), 0 3px 0 rgba(0, 0, 0, 0.5); }
+.end .et { font-size: 17px; font-weight: 700; letter-spacing: 0.42em; text-indent: 0.42em; text-transform: uppercase; color: #ffe6a8; text-shadow: 0 1px 4px #000; }
+.end p { margin: 12px 0 18px; font-size: 13.5px; line-height: 1.55; letter-spacing: 0.03em; opacity: 0.88; text-shadow: 0 1px 4px #000; }
+.end .es { display: flex; justify-content: center; gap: 22px; margin-bottom: 24px; padding: 12px 0; border-top: 1px solid rgba(214, 174, 92, 0.5); border-bottom: 1px solid rgba(214, 174, 92, 0.5); width: 100%; }
+.end .es div { display: flex; flex-direction: column; gap: 2px; min-width: 52px; }
+.end .es b { font-size: 21px; font-weight: 700; color: #fff3d0; font-variant-numeric: tabular-nums; }
+.end .es span { font-size: 9.5px; letter-spacing: 0.26em; text-indent: 0.26em; text-transform: uppercase; opacity: 0.7; }
+@media (orientation: landscape) {
+  .end { place-items: center end; background: linear-gradient(90deg, rgba(5, 7, 14, 0) 40%, rgba(5, 7, 14, 0.9) 82%); }
+  .end .ec { padding: 0 calc(env(safe-area-inset-right, 0px) + 6vw) 0 0; width: min(40vw, 440px); }
+  .end .ez { right: auto; left: calc(env(safe-area-inset-left, 0px) + 6vw); top: 12vh; font-size: min(18vh, 9vw); writing-mode: vertical-rl; letter-spacing: 0.04em; }
+}

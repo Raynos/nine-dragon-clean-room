@@ -22,6 +22,7 @@ import { Dungeons } from './dungeons';
 import { Dragon } from './dragon';
 import { Weather, Happenings } from './weather';
 import { Minimap } from '../ui/minimap';
+import { Title } from '../ui/title';
 import { createRpg } from '../game/content';
 import type { Rpg } from '../game/rpg';
 import type { EnemySpec, WeaponId, RpgEvent } from '../game/types';
@@ -76,6 +77,7 @@ export class Game {
   weather?: Weather;
   happenings!: Happenings;
   minimap!: Minimap;
+  title!: Title;
   /** told about every kill (happenings, dungeons) */
   onKill: ((e: Enemy) => void)[] = [];
   settings: MenuSettings = { sens: 1, invertY: false, music: 0.55, sfx: 0.9, quality: 'auto', gyro: false };
@@ -143,6 +145,7 @@ export class Game {
     new Weather(this);
     this.happenings = new Happenings(this);
     this.minimap = new Minimap(this);
+    this.title = new Title(this);
     this.ready = true;
   }
 
@@ -401,7 +404,7 @@ export class Game {
     this.fx.update(dt, cam.cam.position);
     this.city.update(real);
     this.hud.update(real);
-    this.menus.update(real); this.minimap.update(real);
+    this.menus.update(real); this.minimap.update(real); this.title.update(real);
     this.dialogue.update(real);
     this.rpg.dispatch({ type: 'tick', dt });
     this.pipe.render();
