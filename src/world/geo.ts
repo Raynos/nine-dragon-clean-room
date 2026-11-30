@@ -29,15 +29,12 @@ class Bucket {
   nrm = new Int8Array(this.cap * 4);
   col = new Uint8Array(this.cap * 4);
   uv = new Float32Array(this.cap * 2);
-  prm = new Float32Array(this.cap * 4);
+  /** half floats: a third of the vertex was four mostly-zero params */
+  prm = new Uint16Array(this.cap * 4);
   idx = new Uint32Array(this.cap * 2);
   private grow() {
     this.cap *= 2;
-    const g = <T extends Float32Array | Int8Array | Uint8Array>(a: T, n: number): T => {
-      const b = new (a.constructor as any)(n) as T;
-      b.set(a);
-      return b;
-    };
+    const g = resize;
     this.pos = g(this.pos, this.cap * 3);
     this.nrm = g(this.nrm, this.cap * 4);
     this.col = g(this.col, this.cap * 4);
@@ -51,19 +48,33 @@ class Bucket {
     this.nrm[i * 4] = nx * 127; this.nrm[i * 4 + 1] = ny * 127; this.nrm[i * 4 + 2] = nz * 127;
     this.col[i * 4] = r > 1 ? 255 : r * 255; this.col[i * 4 + 1] = g > 1 ? 255 : g * 255; this.col[i * 4 + 2] = b > 1 ? 255 : b * 255; this.col[i * 4 + 3] = id * 255;
     this.uv[i * 2] = u; this.uv[i * 2 + 1] = vv;
-    this.prm[i * 4] = prm[0]; this.prm[i * 4 + 1] = prm[1]; this.prm[i * 4 + 2] = prm[2]; this.prm[i * 4 + 3] = prm[3];
+    const p0 = prm[0], p1 = prm[1], p2 = prm[2], p3 = prm[3];
+    if (p0 !== 0) this.prm[i * 4] = half(p0);
+    if (p1 !== 0) this.prm[i * 4 + 1] = half(p1);
+    if (p2 !== 0) this.prm[i * 4 + 2] = half(p2);
+    if (p3 !== 0) this.prm[i * 4 + 3] = half(p3);
     return i;
   }
   tri3(a: number, b: number, c: number) {
     if (this.icount + 3 > this.idx.length) {
-      const n = new Uint32Array(this.idx.length * 2);
-      n.set(this.idx);
-      this.idx = n;
+      this.idx = resize(this.idx, this.idx.length * 2);
     }
     this.idx[this.icount++] = a; this.idx[this.icount++] = b; this.idx[this.icount++] = c;
   }
 }
 
+const half = THREE.DataUtils.toHalfFloat;
+type TA = Float32Array | Int8Array | Uint8Array | Uint16Array | Uint32Array;
+/** grow or trim a typed array to n elements; moves the memory instead of copying it where the browser can */
+function resize<T extends TA>(a: T, n: number): T {
+  const C = a.constructor as any, buf = a.buffer as any;
+  if (typeof buf.transfer === 'function') return new C(buf.transfer(n * a.BYTES_PER_ELEMENT)) as T;
+  const b = new C(n) as T;
+  b.set(n < a.length ? a.subarray(0, n) : a);
+  return b;
+}
+/** once a mesh is on the GPU its CPU copy is dead weight: a level is ~150 MB of it, and phones do not have that to spare */
+function freeArray(this: THREE.BufferAttribute) { (this as any).array = null; }
 const ZERO4 = [0, 0, 0, 0] as const;
 const ROOF_PRM = [0, 0, 1, 0] as const;
 
@@ -321,14 +332,20 @@ export class GeoBuilder {
       const kind = key.split('|')[0];
       const geo = new THREE.BufferGeometry();
       const n = b.count;
-      geo.setAttribute('position', new THREE.BufferAttribute(b.pos.slice(0, n * 3), 3));
-      geo.setAttribute('normal', new THREE.BufferAttribute(b.nrm.slice(0, n * 4), 4, true));
-      geo.setAttribute('aColorId', new THREE.BufferAttribute(b.col.slice(0, n * 4), 4, true));
-      geo.setAttribute('uv', new THREE.BufferAttribute(b.uv.slice(0, n * 2), 2));
-      geo.setAttribute('aParams', new THREE.BufferAttribute(b.prm.slice(0, n * 4), 4));
-      geo.setIndex(new THREE.BufferAttribute(n > 65535 ? b.idx.slice(0, b.icount) : new Uint16Array(b.idx.subarray(0, b.icount)), 1));
+      const prm = new THREE.BufferAttribute(resize(b.prm, n * 4), 4);
+      (prm as any).isFloat16BufferAttribute = true;
+      geo.setAttribute('position', new THREE.BufferAttribute(resize(b.pos, n * 3), 3));
+      geo.setAttribute('normal', new THREE.BufferAttribute(resize(b.nrm, n * 4), 4, true));
+      geo.setAttribute('aColorId', new THREE.BufferAttribute(resize(b.col, n * 4), 4, true));
+      geo.setAttribute('uv', new THREE.BufferAttribute(resize(b.uv, n * 2), 2));
+      geo.setAttribute('aParams', prm);
+      geo.setIndex(new THREE.BufferAttribute(n > 65535 ? resize(b.idx, b.icount) : new Uint16Array(b.idx.subarray(0, b.icount)), 1));
+      // let the working arrays go as we walk, not all at the end
+      this.buckets.delete(key);
       geo.computeBoundingSphere();
       geo.computeBoundingBox();
+      for (const a of Object.values(geo.attributes)) (a as THREE.BufferAttribute).onUpload(freeArray);
+      geo.index!.onUpload(freeArray);
       const baseKind = kind.replace(/[0-9_].*$/, '') as InkKind;
       const sway = kind.includes('_sway') ? 0.12 : 0;
       const mat = inkMaterial({ kind: baseKind, atlas: baseKind === 'sign' ? this.signAtlas : undefined, sway, doubleSide: kind.includes('_ds') });

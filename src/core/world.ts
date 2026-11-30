@@ -2,6 +2,7 @@
 // what quests ask the world to do, and the tracker that points the way.
 import * as THREE from 'three';
 import type { Game } from './game';
+import type { Enemy } from '../actors/enemy';
 import { Rig, type RigSpec } from '../actors/rig';
 import { Animator, type AnimParams } from '../actors/anim';
 import * as C from '../actors/clips';
@@ -188,7 +189,10 @@ export class World {
   extraMarks: { p: V3; label: string; cls?: string }[] = [];
   onInteract: ((id: string, def: InteractableDef, ok: boolean) => void)[] = [];
   /** other systems may claim a quest pack (the gang on the train roof) */
-  spawnHooks: ((quest: string, s: NonNullable<WorldDirective['spawn']>[number]) => boolean)[] = [];
+  /** a hook that takes a quest pack returns true, or the enemies it made so they are brought back if the level is wiped */
+  spawnHooks: ((quest: string, s: NonNullable<WorldDirective['spawn']>[number]) => boolean | Enemy[])[] = [];
+  /** quest packs in the world: who was spawned for which step */
+  private packs = new Map<string, { s: NonNullable<WorldDirective['spawn']>[number]; mobs: Enemy[] }>();
   /** extra things to use in the world: rides, dungeon doors */
   uses: { test: () => boolean; prompt: () => string; use: () => void }[] = [];
 
@@ -354,12 +358,40 @@ export class World {
   }
   private spawnPack(key: string, s: NonNullable<WorldDirective['spawn']>[number]) {
     const quest = key.split(':')[0];
-    if (this.spawnHooks.some((h) => h(quest, s))) { this.spawned.add(key); return; }
+    for (const h of this.spawnHooks) {
+      const r = h(quest, s);
+      if (!r) continue;
+      this.spawned.add(key);
+      if (Array.isArray(r)) this.packs.set(key, { s, mobs: r });
+      return;
+    }
     const at = this.resolve(s.place);
     if (!at) return;
     this.spawned.add(key);
     const pack = this.game.enemies.spawnPack(s.typeId, s.count, at.x, at.y, at.z, { level: s.level, elite: s.elite, place: s.place, radius: Math.min(10, (PLACE_BY_ID[s.place]?.r ?? 8) * 0.7) });
     for (const e of pack) e.relentless = true;
+    this.packs.set(key, { s, mobs: pack });
+  }
+  /**
+   * Changing level, dying and the Dragon Line all wipe the enemies. A quest pack that was wiped
+   * rather than killed has to come back, or the step can never be finished.
+   */
+  private restorePacks() {
+    const g = this.game, all = g.enemies.all;
+    if (!g.build || g.warping || g.player.dead) return;
+    for (const [key, p] of this.packs) {
+      const [quest, step] = key.split(':');
+      const q = g.rpg.state.quests[quest];
+      if (!q || q.state !== 'active' || String(q.step ?? 0) !== step) { this.packs.delete(key); continue; }
+      const lost = p.mobs.filter((e) => e.alive && !all.includes(e)).length;
+      if (!lost || this.placeLevel(p.s.place) !== g.level || g.build.level !== g.level) continue;
+      const kept = p.mobs.filter((e) => all.includes(e));
+      this.packs.delete(key);
+      this.spawned.delete(key);
+      this.spawnPack(key, { ...p.s, count: lost });
+      const now = this.packs.get(key);
+      if (now) now.mobs.push(...kept);
+    }
   }
 
   // ---------------------------------------------------------------- interaction
@@ -457,6 +489,7 @@ export class World {
     if (this.tick <= 0) {
       this.tick = 0.25;
       this.places();
+      this.restorePacks();
       this.questMarks();
       this.tracker();
       if (pl.grounded && !pl.dead && !pl.mount) this.lastSafe.copy(pl.pos);

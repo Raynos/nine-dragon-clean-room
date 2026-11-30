@@ -167,7 +167,7 @@ export class Game {
     // keep neighbours' colliders light: drop levels two or more away
     for (const l of this.phys.loadedLevels()) if (Math.abs(l - level) > 1) this.phys.removeLevel(l);
     // memory: forget levels far away; then quietly build the neighbours so a fall or a stair never outruns the city
-    for (const l of this.city.builtLevels()) if (Math.abs(l - level) > 2) this.city.drop(l);
+    for (const l of this.city.builtLevels()) if (Math.abs(l - level) > 1) this.city.drop(l);
     const slow = () => new Promise<void>((r) => setTimeout(r, 30));
     for (const n of [level - 1, level + 1]) {
       if (n < 1 || n > 9 || this.level !== level) continue;

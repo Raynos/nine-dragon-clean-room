@@ -320,6 +320,8 @@ export class Dungeons {
       const def = DEFS.find((d) => d.door === id);
       if (!def || !ok) return;
       const g = this.game, p = g.player.pos;
+      // the door stays usable, so the rpg layer does not mark it: this is what arms the rooms
+      g.rpg.state.flags[`used:${def.door}`] = true;
       g.rpg.setCheckpoint(g.level, p.x, p.y, p.z);
       g.hud.banner(def.zh, def.name, 'Dungeon');
       g.sfx('gong');

@@ -272,14 +272,16 @@ class Train {
   }
   /** quest packs that belong on the roof */
   spawnRiders(s: NonNullable<WorldDirective['spawn']>[number]) {
-    const g = this.game, p = new THREE.Vector3();
+    const g = this.game, p = new THREE.Vector3(), made: Enemy[] = [];
     for (let i = 0; i < s.count; i++) {
       const car = s.elite ? CARS - 1 : i % 2;
       this.roofPoint(car, s.elite ? -1.5 : -3.5 + i * 1.6, (i % 2) * 1.2 - 0.6, p);
       const e = g.enemies.spawn(g.rpg.rollEnemy(s.typeId, s.level, { elite: s.elite }), p.x, p.y, p.z, 'quest', s.place);
       e.relentless = true; e.riding = true; e.leash = 9999;
       this.riders.push(e);
+      made.push(e);
     }
+    return made;
   }
 }
 
@@ -503,8 +505,7 @@ export class Rides {
     const w = game.world;
     w.spawnHooks.push((quest, s) => {
       if (quest !== 'mq12_monorail' || s.place !== 'needle_tower') return false;
-      this.train.spawnRiders(s);
-      return true;
+      return this.train.spawnRiders(s);
     });
     w.uses.push({
       test: () => (this.cable.riding ? -1 : this.cable.endNear()) >= 0,
