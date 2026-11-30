@@ -594,8 +594,10 @@ const L9: LandmarkDef = {
       // the spire: the city's last conduit, a vein of light climbing into the storm
       c.g.cyl('solid', 0, y, 0, 2.2, 1.5, 12, 8, mul(st, 0.6));
       c.g.cyl('solid', 0, y + 12, 0, 1.5, 0.9, cy - y - 12, 8, mul(iron, 0.8));
-      c.g.cyl('neon', 0, y + 1, 0, 2.3, 0.95, cy - y + 14, 4, NEON.violet, { params: [1.6, 0, 0, 0.2], caps: false, rot: 0.4 });
-      c.col(0, y + 20, 0, 3.4, 40, 3.4);
+      c.g.cyl('neon', 0, y + 1, 0, 2.3, 0.95, cy - y - 1.9, 4, NEON.violet, { params: [1.6, 0, 0, 0.2], caps: false, rot: 0.4 });
+      c.col(0, y + (cy - y - 0.8) / 2, 0, 3.4, cy - y - 0.8, 3.4);
+      c.g.cyl('neon', 0, cy + 0.02, 0, 2.4, 2.4, 0.03, 16, NEON.violet, { params: [1.3, 0, 0, 0.3] });
+      c.g.cyl('solid', 0, cy + 0.02, 0, 2.9, 2.9, 0.05, 16, gold, { caps: false, params: [0.3, 0, 0, 0] });
       for (let k = 1; k <= 5; k++) { const hy = y + 7 + k * 5; c.g.cyl('solid', 0, hy, 0, 2.6 - k * 0.2, 2.6 - k * 0.2, 0.3, 8, gold, { params: [0.3, 0, 0, 0] }); for (let j = 0; j < 3; j++) { const a = k * 1.3 + j * 2.1; c.anchor(Math.cos(a) * 2.8, hy + 0.4, Math.sin(a) * 2.8); } }
       c.spot('lift', 10.9, y, -6.3, 0, { to: cy });
       // the Dragon Crown: a ring in the sky

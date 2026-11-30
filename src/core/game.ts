@@ -18,6 +18,8 @@ import { Menus, type MenuSettings } from '../ui/menus';
 import { Dialogue } from '../ui/dialogue';
 import { World } from './world';
 import { Rides } from './rides';
+import { Dungeons } from './dungeons';
+import { Dragon } from './dragon';
 import { createRpg } from '../game/content';
 import type { Rpg } from '../game/rpg';
 import type { EnemySpec, WeaponId, RpgEvent } from '../game/types';
@@ -67,6 +69,10 @@ export class Game {
   dialogue!: Dialogue;
   world!: World;
   rides!: Rides;
+  dungeons!: Dungeons;
+  dragon!: Dragon;
+  /** set by the weather system */
+  weather?: { calm(): void; force(kind: string): void };
   settings: MenuSettings = { sens: 1, invertY: false, music: 0.55, sfx: 0.9, quality: 'auto', gyro: false };
   /** set by the happenings system */
   startHappening?: (id: string) => void;
@@ -127,6 +133,8 @@ export class Game {
     if (cp && cp.level >= 1 && (cp.x !== 0 || cp.z !== 0)) this.player.teleport(cp.x, cp.y + 0.2, cp.z);
     this.world = new World(this);
     this.rides = new Rides(this);
+    this.dungeons = new Dungeons(this);
+    this.dragon = new Dragon(this);
     this.ready = true;
   }
 
@@ -354,6 +362,8 @@ export class Game {
     this.enemies.update(dt);
     this.shots.update(dt);
     this.world.update(dt, real);
+    this.dungeons.update(dt, real);
+    this.dragon.update(dt);
     for (const s of this.systems) s.update(dt, real);
     this.phys.step();
 

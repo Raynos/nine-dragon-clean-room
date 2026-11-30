@@ -144,7 +144,7 @@ const CFG: Record<EnemyArchetype, Cfg> = {
   boss_dragon: { rig: (t) => ({ top: t ?? hx(0x1a2a5a), robe: 'armor', armor: hx(0xd0a030), hat: 'crown', hatColor: hx(0xd0a030), scale: 2.2, glow: 2, eyes: hx(0xffd27a) }), stance: 'unarmed', speed: 5, keep: 3, aggro: 80, color: 0xffd27a, radius: 1.0, height: 4, attacks: [{ clip: C.E_SLAM, range: 6, reach: 7, arc: 0, mul: 1.2, cd: 2.4, knock: 10, heavy: true, kind: 'shock' }] },
 };
 
-type St = 'idle' | 'chase' | 'attack' | 'stagger' | 'down' | 'air' | 'grab' | 'dead' | 'spawn';
+type St = 'idle' | 'chase' | 'attack' | 'stagger' | 'down' | 'air' | 'grab' | 'dead' | 'spawn' | 'script';
 const _v = new THREE.Vector3();
 const _o = { x: 0, y: 0, z: 0 };
 const ENEMY_FILTER = groups(G_ENEMY, G_WORLD | G_PLATFORM);
@@ -155,6 +155,10 @@ export class Enemy implements Target {
   /** moving footing (train roof): metres to carry this frame, set by the ride */
   carry = new THREE.Vector3();
   carryDebt = new THREE.Vector3();
+  /** boss scripts: return true to hold the body still for a scripted move this frame */
+  brain?: (dt: number) => boolean;
+  /** scripted moves cannot be hurt through (phase changes) */
+  shielded = false;
   /** set by a ride: this enemy lives on it */
   riding = false;
   facing = 0;
@@ -184,7 +188,7 @@ export class Enemy implements Target {
   private thrown = false;
   private thrownFrom = 0;
   private flash = 0;
-  private dissolve = 0;
+  dissolve = 0;
   private wanderT = Math.random() * 3;
   private wander = new THREE.Vector3();
   private hopT = 0;
@@ -253,6 +257,10 @@ export class Enemy implements Target {
     g.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) m.frustumCulled = false; });
   }
 
+  /** scripted animation */
+  act(c: Clip, o?: { speed?: number; fadeIn?: number; fadeOut?: number }) {
+    this.anim?.play(c, { restart: true, ...o });
+  }
   private play(c: Clip, o?: { speed?: number; fadeIn?: number; fadeOut?: number }) {
     this.anim?.play(c, { restart: true, ...o });
   }
@@ -267,6 +275,7 @@ export class Enemy implements Target {
   // ---------------------------------------------------------------- Target
   takeHit(h: Hit) {
     if (!this.alive) return;
+    if (this.shielded) { this.game.fx.clang(this.pos.clone().setY(this.pos.y + this.height * 0.6), h.dir.clone().negate(), 0xffffff); this.game.sfx('block', this.pos, 0.6); return; }
     const g = this.game;
     // guards turn frontal light hits
     if (this.cfg.block && !h.heavy && this.st !== 'stagger' && this.st !== 'down' && this.st !== 'attack' && Math.random() < this.cfg.block) {
@@ -363,6 +372,11 @@ export class Enemy implements Target {
     const nx = dx / (dist || 1), nz = dz / (dist || 1);
     let wantX = 0, wantZ = 0, speed = 0;
     const tempo = cfg.tempo ?? 1;
+    if (this.brain && this.alive && this.st !== 'spawn') {
+      const hold = this.brain(dt);
+      if (hold && this.st !== 'script') this.setSt('script');
+      else if (!hold && this.st === 'script') { this.aggro = true; this.setSt('chase'); }
+    }
 
     switch (this.st) {
       case 'spawn': {

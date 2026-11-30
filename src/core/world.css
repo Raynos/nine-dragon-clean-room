@@ -54,3 +54,20 @@
 .wm.close span, .wm.close em { opacity: 0; }
 .wm.close i { opacity: 0.45; }
 @keyframes wm-pulse { 50% { box-shadow: 0 0 20px rgba(255, 200, 80, 1), inset 0 0 8px rgba(255, 230, 160, 1); } }
+
+/* ---- boss bar */
+.bossbar { position: absolute; left: 50%; top: calc(var(--sat) + 70px); width: min(84vw, 420px); transform: translateX(-50%); opacity: 0; transition: opacity 0.4s; text-align: center; text-shadow: 0 1px 4px #000; }
+.bossbar.on { opacity: 1; }
+.bossbar .bn { display: flex; justify-content: center; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.bossbar .bn b { font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: #ffe6a8; }
+.bossbar .bn .zh { font-size: 15px; color: var(--cin); text-shadow: 0 0 10px rgba(216, 67, 46, 0.8), 0 1px 3px #000; }
+.bossbar .bb { position: relative; height: 9px; background: rgba(6, 8, 14, 0.78); border: 1px solid rgba(201, 162, 78, 0.9); transform: skewX(-18deg); box-shadow: 0 0 12px rgba(0, 0, 0, 0.6); overflow: hidden; }
+.bossbar .bb i { position: absolute; inset: 0; transform-origin: left center; }
+.bossbar .bb .lag { background: #f4ead2; opacity: 0.75; }
+.bossbar .bb .fill { background: linear-gradient(90deg, #7a1410, #e2432c 60%, #ff8a50); }
+.bossbar.p2 .bb .fill { background: linear-gradient(90deg, #5a1a7a, #b44cff 60%, #ffb0ff); }
+.bossbar .bb u { position: absolute; left: 55%; top: 0; bottom: 0; width: 1.5px; background: rgba(255, 230, 168, 0.85); }
+.bossbar.on ~ .trk, .layer:has(.bossbar.on) .trk { opacity: 0.35; }
+.landscape .bossbar { top: calc(var(--sat) + 14px); width: min(46vw, 460px); }
+.desktop .bossbar { top: 28px; width: 560px; }
+.desktop .bossbar .bb { height: 12px; }
