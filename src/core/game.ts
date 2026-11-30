@@ -20,6 +20,7 @@ import { World } from './world';
 import { Rides } from './rides';
 import { Dungeons } from './dungeons';
 import { Dragon } from './dragon';
+import { Weather, Happenings } from './weather';
 import { createRpg } from '../game/content';
 import type { Rpg } from '../game/rpg';
 import type { EnemySpec, WeaponId, RpgEvent } from '../game/types';
@@ -71,8 +72,10 @@ export class Game {
   rides!: Rides;
   dungeons!: Dungeons;
   dragon!: Dragon;
-  /** set by the weather system */
-  weather?: { calm(): void; force(kind: string): void };
+  weather?: Weather;
+  happenings!: Happenings;
+  /** told about every kill (happenings, dungeons) */
+  onKill: ((e: Enemy) => void)[] = [];
   settings: MenuSettings = { sens: 1, invertY: false, music: 0.55, sfx: 0.9, quality: 'auto', gyro: false };
   /** set by the happenings system */
   startHappening?: (id: string) => void;
@@ -135,6 +138,8 @@ export class Game {
     this.rides = new Rides(this);
     this.dungeons = new Dungeons(this);
     this.dragon = new Dragon(this);
+    new Weather(this);
+    this.happenings = new Happenings(this);
     this.ready = true;
   }
 
@@ -273,6 +278,7 @@ export class Game {
     this.sfx('enemy_die', e.pos, 0.9);
     if (e.spec.elite || e.spec.boss) { this.slowmo(0.25, 0.7); this.cam.shake(0.6); }
     const b = by === 'grapple' || by === 'fall' || by === 'other' ? by : (by as WeaponId);
+    for (const f of this.onKill) f(e);
     this.rpg.dispatch({ type: 'enemy_killed', spec: e.spec, cityLevel: this.level, place: e.place, pos: { x: e.pos.x, y: e.pos.y, z: e.pos.z }, by: b });
   }
   private onRpgEvent(e: RpgEvent) {
@@ -364,6 +370,8 @@ export class Game {
     this.world.update(dt, real);
     this.dungeons.update(dt, real);
     this.dragon.update(dt);
+    this.weather!.update(dt, real);
+    this.happenings.update(dt, real);
     for (const s of this.systems) s.update(dt, real);
     this.phys.step();
 

@@ -126,12 +126,14 @@ export class City {
     }
   }
 
+  /** happenings thicken the air (steam, ghost fog) */
+  fogMul = 1;
   update(dt: number) {
     const k = 1 - Math.exp(-2.2 * dt);
     shared.uFogColor.value.lerp(this.tFog, k);
     shared.uSkyColor.value.lerp(this.tSky, k);
     shared.uGroundColor.value.lerp(this.tGround, k);
     shared.uKeyColor.value.lerp(this.tKey, k);
-    shared.uFogParams.value.x = damp(shared.uFogParams.value.x, this.tDensity, 2.2, dt);
+    shared.uFogParams.value.x = damp(shared.uFogParams.value.x, this.tDensity * this.fogMul, 2.2, dt);
   }
 }

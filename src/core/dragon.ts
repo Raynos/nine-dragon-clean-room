@@ -211,17 +211,14 @@ export class Dragon {
   }
 
   /** the storm it brings: sideways rain, no umbrella, a push toward the rim */
-  private typhoon(dt: number, on: boolean) {
-    const g = this.game, pl = g.player;
-    this.storm += ((on ? 1 : 0) - this.storm) * Math.min(1, dt * 0.8);
-    pl.glideBlocked = this.storm > 0.3;
-    const k = this.storm * (this.phase === 3 ? 3.2 : 2.2);
-    pl.wind.set(Math.cos(this.clock * 0.23) * k, 0, Math.sin(this.clock * 0.23) * k);
-    audio.loop('storm', this.storm * 0.9);
+  private typhoon(_dt: number, on: boolean) {
+    // the weather system owns wind, rain and the umbrella; the dragon only asks for the storm
+    if (on) this.game.weather?.force('typhoon');
+    void this.storm;
   }
 
   update(dt: number) {
-    if (!this.active) { if (this.storm > 0.01) this.typhoon(dt, false); return; }
+    if (!this.active) return;
     const g = this.game, pl = g.player, head = this.head;
     this.clock += dt; this.t += dt; this.hitCd -= dt;
     for (let i = this.seq.length - 1; i >= 0; i--) if (this.seq[i].t <= this.clock) { const f = this.seq[i].f; this.seq.splice(i, 1); f(); }

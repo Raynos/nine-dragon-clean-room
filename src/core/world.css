@@ -71,3 +71,8 @@
 .landscape .bossbar { top: calc(var(--sat) + 14px); width: min(46vw, 460px); }
 .desktop .bossbar { top: 28px; width: 560px; }
 .desktop .bossbar .bb { height: 12px; }
+
+/* ---- happening block inside the tracker */
+.trk .hp { margin-top: 8px; padding-top: 7px; border-top: 1px solid rgba(201, 162, 78, 0.45); }
+.trk .hp .tq s { text-decoration: none; font-size: 11px; color: #ffb070; font-variant-numeric: tabular-nums; margin-left: 2px; order: -2; }
+.landscape .trk .hp .tq s { order: 3; }

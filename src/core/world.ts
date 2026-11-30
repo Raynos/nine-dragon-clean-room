@@ -178,6 +178,9 @@ export class World {
   // tracker
   private trk: HTMLElement;
   private trkKey = '';
+  private extra = '';
+  /** a block shown under the quest in the tracker (happenings) */
+  setExtra(html: string) { if (html !== this.extra) { this.extra = html; this.trkKey = '#'; } }
   private marks: HTMLElement[] = [];
   private markPos: { p: THREE.Vector3; label: string; cls: string }[] = [];
   private lastSafe = new THREE.Vector3();
@@ -555,12 +558,12 @@ export class World {
     const key = q ? `${q.id}|${q.stepIndex}|${q.objectives.map((o) => o.count).join(',')}` : '';
     if (key === this.trkKey) return;
     this.trkKey = key;
-    if (!q) { this.trk.innerHTML = ''; this.trk.classList.remove('on'); return; }
+    if (!q) { this.trk.innerHTML = this.extra; this.trk.classList.toggle('on', !!this.extra); return; }
     const kind = q.kind === 'main' ? '主' : q.kind === 'bounty' ? '賞' : '支';
     this.trk.classList.add('on');
     this.trk.innerHTML = `<div class="tq ${q.kind}"><i>${kind}</i><b>${q.name}</b></div><div class="ts">${q.stepTitle}</div>` +
       q.objectives.map((o) => `<div class="to${o.done ? ' done' : ''}"><u></u><span>${o.text}${o.of > 1 ? ` <em>${o.count}/${o.of}</em>` : ''}</span></div>`).join('') +
-      (q.hint ? `<div class="th">${q.hint}</div>` : '');
+      (q.hint ? `<div class="th">${q.hint}</div>` : '') + this.extra;
   }
 
   private drawMarks() {
