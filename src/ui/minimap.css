@@ -1,0 +1,32 @@
+/* Minimap: a round ink plan in a gold-and-lacquer ring. Portrait: top right, with the menu button
+   hung off its lower-left as a badge. Landscape: top left (Genshin). Desktop: top right, large. */
+.mm { position: absolute; z-index: 4; top: calc(var(--sat) + 10px); right: calc(var(--sar) + 12px); width: 84px; height: 84px; border-radius: 50%; cursor: pointer;
+  background: #0a0e1c; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  box-shadow: 0 0 0 1.5px var(--gold), 0 0 0 4px rgba(8, 12, 22, 0.9), 0 0 0 5px var(--gold2), 0 5px 16px rgba(0, 0, 0, 0.65); }
+.mm canvas { display: block; width: 100%; height: 100%; border-radius: 50%; }
+.mm::after { content: ''; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.75), inset 0 0 0 1px rgba(255, 240, 200, 0.12); }
+.mm .n { position: absolute; left: 50%; top: 50%; width: 15px; height: 15px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-family: var(--zh); font-weight: 900; font-size: 9px; line-height: 1;
+  color: #fff3d8; background: var(--cin); border: 1px solid #ffd9a0; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.7); pointer-events: none; will-change: transform; }
+.mm .zn { position: absolute; left: 50%; top: calc(100% + 9px); transform: translateX(-50%); white-space: nowrap; font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #ffe6a8; opacity: 0.9;
+  text-shadow: 0 1px 3px #000, 0 0 8px rgba(0, 0, 0, 0.9); pointer-events: none; }
+.mm:active { filter: brightness(1.25); }
+
+/* portrait: the menu button rides the ring */
+.portrait .mn-fab { top: calc(var(--sat) + 62px); right: calc(var(--sar) + 80px); width: 38px; height: 38px; }
+.portrait .mn-fab svg { width: 17px; height: 17px; }
+.portrait .mm .zn { left: auto; right: -2px; transform: none; }
+.portrait .trk { top: calc(var(--sat) + 124px); }
+.portrait .bossbar { top: calc(var(--sat) + 124px); }
+.portrait .layer:has(.bossbar.on) .trk { opacity: 0; pointer-events: none; }
+
+/* landscape: map top-left, quest under it; menu stays top-right */
+.landscape .mm { right: auto; left: calc(var(--sal) + 16px); top: calc(var(--sat) + 12px); width: 92px; height: 92px; }
+.landscape .trk { top: calc(var(--sat) + 128px); }
+
+/* desktop */
+.desktop .mm { top: 20px; right: 22px; width: 196px; height: 196px; box-shadow: 0 0 0 2px var(--gold), 0 0 0 6px rgba(8, 12, 22, 0.9), 0 0 0 7px var(--gold2), 0 8px 24px rgba(0, 0, 0, 0.7); }
+.desktop .mm .n { width: 20px; height: 20px; font-size: 12px; }
+.desktop .mm .zn { font-size: 11.5px; top: calc(100% + 12px); }
+
+/* out of the way while aiming down a ranged weapon on a phone, and during conversations */
+.touch.ranged .mm { opacity: 0.55; }

@@ -182,7 +182,7 @@ export class World {
   /** a block shown under the quest in the tracker (happenings) */
   setExtra(html: string) { if (html !== this.extra) { this.extra = html; this.trkKey = '#'; } }
   private marks: HTMLElement[] = [];
-  private markPos: { p: THREE.Vector3; label: string; cls: string }[] = [];
+  markPos: { p: THREE.Vector3; label: string; cls: string }[] = [];
   private lastSafe = new THREE.Vector3();
   /** set by other systems to add markers: boss, dungeon door... */
   extraMarks: { p: V3; label: string; cls?: string }[] = [];
