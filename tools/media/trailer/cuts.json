@@ -1,26 +1,97 @@
 {
-  "about": "The trailer edits as data, read by trailer/cut.mjs and trailer/audio.ts. bpm is the soundtrack's tempo; every length is in beats. A shot takes `beats` beats of frames from recorded shot `shot` starting at frame `in`, in the landscape or portrait take; `pin` overrides `in` for the portrait take. `card: true` is the title card. `music` lists score states by the beat they start on; `cues` are the game's own sound effects by beat.",
+  "about": "The trailer edits as data, read by trailer/cut.mjs and trailer/audio.ts. bpm is the cut grid's tempo (126, the game's combat score); every length is in beats (0.476 s, about 14.3 frames). A shot takes `beats` beats of frames from recorded shot `shot` starting at frame `in`. `card: true` is the title card. `music` lists score moods by the beat they start on; `cues` are the game's own sound effects by beat (`amb:<level>` is that level's ambience bed, `loop:<id>:<gain>` one of the engine's loops).",
   "fps": 30,
-  "bpm": 150,
-  "name": "game",
+  "bpm": 126,
+  "name": "nine-dragon-stack",
   "edits": {
     "30": {
-      "beats": 75,
+      "beats": 63,
       "shots": [
-        { "shot": "establish", "in": 0, "beats": 65 },
-        { "card": true, "beats": 10 }
+        { "shot": "stack", "in": 10, "beats": 5 },
+        { "shot": "square", "in": 0, "beats": 4.5 },
+        { "shot": "market", "in": 10, "beats": 4.5 },
+        { "shot": "glide", "in": 5, "beats": 4.5 },
+        { "shot": "freefall", "in": 10, "beats": 5 },
+        { "shot": "monorail", "in": 30, "beats": 4.5 },
+        { "shot": "jian", "in": 0, "beats": 4.5 },
+        { "shot": "fireworks", "in": 40, "beats": 4 },
+        { "shot": "chain-bolt", "in": 20, "beats": 4 },
+        { "shot": "abbot", "in": 0, "beats": 5 },
+        { "shot": "typhoon", "in": 10, "beats": 4 },
+        { "shot": "dragon", "in": 75, "beats": 6 },
+        { "card": true, "beats": 7.7 }
       ],
-      "music": [{ "at": 0, "state": "title" }],
-      "cues": []
+      "music": [
+        { "at": 0, "state": "explore" },
+        { "at": 28, "state": "combat" },
+        { "at": 49.5, "state": "final_boss" },
+        { "at": 55.5, "state": "title" }
+      ],
+      "cues": [
+        { "at": 0, "sfx": "amb:9" },
+        { "at": 0, "sfx": "loop:wind:0.4" },
+        { "at": 0.2, "sfx": "gong", "gain": 0.7 },
+        { "at": 5, "sfx": "amb:5" },
+        { "at": 5, "sfx": "loop:wind:0" },
+        { "at": 9.5, "sfx": "loop:rain:0.7" },
+        { "at": 9.5, "sfx": "amb:4" },
+        { "at": 14, "sfx": "loop:rain:0.2" },
+        { "at": 14, "sfx": "umbrella_open", "gain": 0.8 },
+        { "at": 18.5, "sfx": "wind_rush", "gain": 0.9 },
+        { "at": 23.5, "sfx": "monorail_chime", "gain": 0.8 },
+        { "at": 24, "sfx": "monorail_pass", "gain": 0.7 },
+        { "at": 28, "sfx": "jian_swing", "gain": 0.8 },
+        { "at": 29, "sfx": "jian_hit", "gain": 0.8 },
+        { "at": 30, "sfx": "jian_heavy", "gain": 0.9 },
+        { "at": 32.5, "sfx": "firework_launch", "gain": 0.8 },
+        { "at": 34, "sfx": "firework_burst", "gain": 0.9 },
+        { "at": 36.5, "sfx": "loop:rain:0.6" },
+        { "at": 37.5, "sfx": "crossbow_charge", "gain": 0.7 },
+        { "at": 38.5, "sfx": "crossbow_chain", "gain": 0.9 },
+        { "at": 40.5, "sfx": "loop:rain:0" },
+        { "at": 40.5, "sfx": "boss_roar", "gain": 0.9 },
+        { "at": 42, "sfx": "jian_hit", "gain": 0.7 },
+        { "at": 45.5, "sfx": "loop:storm:0.8" },
+        { "at": 46, "sfx": "thunder_near", "gain": 0.8 },
+        { "at": 49.5, "sfx": "dragon_roar", "gain": 1 },
+        { "at": 52, "sfx": "lightning_strike", "gain": 0.8 },
+        { "at": 55.5, "sfx": "loop:storm:0" },
+        { "at": 55.5, "sfx": "gong", "gain": 0.9 },
+        { "at": 56, "sfx": "banner", "gain": 0.6 }
+      ]
     },
     "15": {
-      "beats": 37.5,
+      "beats": 31.5,
       "shots": [
-        { "shot": "establish", "in": 0, "beats": 27.5 },
-        { "card": true, "beats": 10 }
+        { "shot": "stack", "in": 20, "beats": 4 },
+        { "shot": "market", "in": 10, "beats": 3.5 },
+        { "shot": "freefall", "in": 10, "beats": 4 },
+        { "shot": "jian", "in": 0, "beats": 3.5 },
+        { "shot": "abbot", "in": 0, "beats": 4 },
+        { "shot": "dragon", "in": 90, "beats": 5 },
+        { "card": true, "beats": 7.57 }
       ],
-      "music": [{ "at": 0, "state": "title" }],
-      "cues": []
+      "music": [
+        { "at": 0, "state": "combat" },
+        { "at": 19, "state": "final_boss" },
+        { "at": 24, "state": "title" }
+      ],
+      "cues": [
+        { "at": 0, "sfx": "amb:9" },
+        { "at": 0.2, "sfx": "gong", "gain": 0.7 },
+        { "at": 4, "sfx": "loop:rain:0.7" },
+        { "at": 4, "sfx": "amb:4" },
+        { "at": 7.5, "sfx": "loop:rain:0" },
+        { "at": 7.5, "sfx": "wind_rush", "gain": 0.9 },
+        { "at": 11.5, "sfx": "jian_swing", "gain": 0.8 },
+        { "at": 12.5, "sfx": "jian_heavy", "gain": 0.9 },
+        { "at": 15, "sfx": "boss_roar", "gain": 0.9 },
+        { "at": 19, "sfx": "dragon_roar", "gain": 1 },
+        { "at": 19, "sfx": "loop:storm:0.8" },
+        { "at": 21.5, "sfx": "lightning_strike", "gain": 0.8 },
+        { "at": 24, "sfx": "loop:storm:0" },
+        { "at": 24, "sfx": "gong", "gain": 0.9 }
+      ]
     }
   }
 }
