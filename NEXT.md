@@ -46,8 +46,8 @@ phone, and write down every place the route to the next objective is unclear.
   sampled had 11-22. Add one or two anchors on the alley's fire escapes.
 - The near-camera fade leaves a few speckles at the bottom of the frame where
   an enemy's legs sit in the fade band.
-- The first hit of a stair climb is 54 m per level and takes about 22 seconds.
-  Decide whether that is the right pace or whether stairs need a sprint boost.
+- A stair climb is 54 m per level and takes about 22 seconds. Decide whether
+  that is the right pace or whether stairs need a sprint boost.
 
 ## 4. If the phone is slow
 
