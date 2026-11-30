@@ -231,12 +231,12 @@ const L5: LandmarkDef = {
       c.anchor(mx, y + 11.4, mz);
     }
     const top = (i: number) => [masts[i][0], y + 10.6, masts[i][1]];
-    K.lanternString(c, top(0), top(1), 22, undefined, 0.34);
-    K.lanternString(c, top(3), top(2), 22, undefined, 0.34);
-    K.lanternString(c, top(0), top(2), 26, undefined, 0.3);
-    K.lanternString(c, top(1), top(3), 26, undefined, 0.3);
-    K.lanternString(c, top(0), top(3), 18, undefined, 0.3);
-    K.lanternString(c, top(1), top(2), 18, undefined, 0.3);
+    K.lanternString(c, top(0), top(1), 22, undefined, 0.34, 0.06);
+    K.lanternString(c, top(3), top(2), 22, undefined, 0.34, 0.06);
+    K.lanternString(c, top(0), top(2), 26, undefined, 0.3, 0.045);
+    K.lanternString(c, top(1), top(3), 26, undefined, 0.3, 0.045);
+    K.lanternString(c, top(0), top(3), 18, undefined, 0.3, 0.06);
+    K.lanternString(c, top(1), top(2), 18, undefined, 0.3, 0.06);
 
     // --- stalls, benches, planters around the edge
     for (const [sx, sz, rot] of [[-34, 118, Math.PI / 2], [-34, 110, Math.PI / 2], [34, 118, -Math.PI / 2], [30, 70, -Math.PI / 2], [-12, 58, 0], [14, 58, 0]] as const) K.stall(c, sx, sz, rot, 3.4);

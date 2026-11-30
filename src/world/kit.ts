@@ -82,8 +82,8 @@ export function lantern(c: LevelCtx, x: number, y: number, z: number, s = 0.3, c
 }
 
 /** string of lanterns sagging between two points */
-export function lanternString(c: LevelCtx, a: number[], b: number[], n: number, col?: RGB, size = 0.26) {
-  const sag = Math.hypot(b[0] - a[0], b[2] - a[2]) * 0.09;
+export function lanternString(c: LevelCtx, a: number[], b: number[], n: number, col?: RGB, size = 0.26, sagK = 0.09) {
+  const sag = Math.hypot(b[0] - a[0], b[2] - a[2]) * sagK;
   let prev = a;
   const id = c.g.nextId();
   for (let i = 1; i <= n + 1; i++) {

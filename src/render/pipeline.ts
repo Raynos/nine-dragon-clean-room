@@ -142,7 +142,7 @@ void main() {
     vec3 wp = wp4.xyz / wp4.w;
     vec3 V = normalize(wp - uCamPos);
     vec3 R = reflect(V, vec3(0.0, 1.0, 0.0));
-    float jit = hash21(gl_FragCoord.xy + fract(uTime) * 61.0);
+    float jit = hash21(gl_FragCoord.xy);
     vec3 hitCol = vec3(0.0);
     float hitW = 0.0;
     float stepLen = 0.7 + d0 * 0.04;
@@ -154,7 +154,19 @@ void main() {
       float sd = lin(texture(tDepth, suv).x);
       float rd = cp.w;
       if (sd < rd && rd - sd < stepLen * 3.0 + 2.0) {
-        vec3 sc = texture(tColor, suv).rgb;
+        // refine: bisect between the last free sample and this one so reflections are crisp, not stepped
+        vec3 lo = rp - R * stepLen, hi = rp;
+        for (int k = 0; k < 5; k++) {
+          vec3 mid = (lo + hi) * 0.5;
+          vec4 mp = uViewProj * vec4(mid, 1.0);
+          vec2 muv = mp.xy / mp.w * 0.5 + 0.5;
+          if (lin(texture(tDepth, muv).x) < mp.w) hi = mid; else lo = mid;
+        }
+        vec4 hp = uViewProj * vec4(hi, 1.0);
+        suv = hp.xy / hp.w * 0.5 + 0.5;
+        // wet stone smears the image along the reflection: two taps up and down the streak
+        vec2 smear = vec2(0.0, uTexel.y * (2.0 + 6.0 * jit));
+        vec3 sc = texture(tColor, suv).rgb * 0.5 + texture(tColor, suv + smear).rgb * 0.25 + texture(tColor, suv - smear).rgb * 0.25;
         float edgeFade = smoothstep(0.0, 0.12, suv.y) * smoothstep(1.0, 0.88, suv.y) * smoothstep(0.0, 0.08, suv.x) * smoothstep(1.0, 0.92, suv.x);
         hitCol = sc; hitW = edgeFade;
         break;

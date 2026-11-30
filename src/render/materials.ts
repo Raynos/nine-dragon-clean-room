@@ -258,7 +258,7 @@ void main() {
     float rim = pow(1.0 - max(dot(-V, n), 0.0), 3.0);
     light += (neon * 1.5 + uSkyColor * 0.6) * rim;
     albedo = mix(albedo, vec3(1.0), clamp(uFlash.x, 0.0, 1.0));
-    emissive += uFlash * 1.5;
+    emissive += uFlash * 0.55;
     emissive += vColor * vParams.x; // glowing trims (visors, seals)
     if (uDissolve > 0.0) {
       float dn = vnoise(vWorld.xy * 9.0 + vWorld.z * 7.0);
@@ -314,7 +314,7 @@ export function inkMaterial(opts: InkOpts): THREE.ShaderMaterial {
 }
 
 /** Simple additive / alpha material for FX. Writes nothing to the G-buffer. */
-export function fxMaterial(frag: string, uniforms: Record<string, THREE.IUniform> = {}, additive = true, vert?: string): THREE.ShaderMaterial {
+export function fxMaterial(frag: string, uniforms: Record<string, THREE.IUniform> = {}, _additive = true, vert?: string): THREE.ShaderMaterial {
   return new THREE.ShaderMaterial({
     glslVersion: THREE.GLSL3,
     uniforms: { ...shared, ...uniforms },
@@ -336,7 +336,12 @@ export function fxMaterial(frag: string, uniforms: Record<string, THREE.IUniform
     fragmentShader: `${GLSL_COMMON}\n${GLSL_FRAG_OUT}\nin vec2 vUv; in vec3 vWorld;\n${frag}`,
     transparent: true,
     depthWrite: false,
-    blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending,
+    // premultiplied: rgb is added, alpha says how much of the scene behind is covered (0 = pure glow).
+    // Keeps the mist alpha and the G-buffer intact under both draw buffers.
+    blending: THREE.CustomBlending,
+    blendEquation: THREE.AddEquation,
+    blendSrc: THREE.OneFactor,
+    blendDst: THREE.OneMinusSrcAlphaFactor,
     side: THREE.DoubleSide,
   });
 }
