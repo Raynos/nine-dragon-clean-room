@@ -14,6 +14,9 @@ import type { Enemy } from '../actors/enemy';
 import { Shots } from '../combat/shots';
 import { Gun } from '../combat/gun';
 import { Hud } from '../ui/hud';
+import { Menus, type MenuSettings } from '../ui/menus';
+import { Dialogue } from '../ui/dialogue';
+import { World } from './world';
 import { createRpg } from '../game/content';
 import type { Rpg } from '../game/rpg';
 import type { EnemySpec, WeaponId, RpgEvent } from '../game/types';
@@ -59,6 +62,12 @@ export class Game {
   shots!: Shots;
   gun!: Gun;
   hud!: Hud;
+  menus!: Menus;
+  dialogue!: Dialogue;
+  world!: World;
+  settings: MenuSettings = { sens: 1, invertY: false, music: 0.55, sfx: 0.9, quality: 'auto', gyro: false };
+  /** set by the happenings system */
+  startHappening?: (id: string) => void;
   rpg: Rpg;
   time = 0;
   /** active city level and its build */
@@ -104,6 +113,9 @@ export class Game {
     this.enemies = new Enemies(this);
     this.shots = new Shots(this);
     this.gun = new Gun(this);
+    this.menus = new Menus(this);
+    this.dialogue = new Dialogue(this, this.menus);
+    this.loadSettings();
     this.rpg.on((e) => this.onRpgEvent(e));
     city.onLevelBuilt = (b) => this.phys.addLevel(b);
     this.phys.addStatic(city.shafts.colliders, city.shafts.tris);
@@ -111,6 +123,7 @@ export class Game {
     const lv = cp && cp.level >= 1 ? cp.level : START_LEVEL;
     await this.enterLevel(lv, true);
     if (cp && cp.level >= 1 && (cp.x !== 0 || cp.z !== 0)) this.player.teleport(cp.x, cp.y + 0.2, cp.z);
+    this.world = new World(this);
     this.ready = true;
   }
 
@@ -336,6 +349,7 @@ export class Game {
     pl.update(dt);
     this.enemies.update(dt);
     this.shots.update(dt);
+    this.world.update(dt, real);
     for (const s of this.systems) s.update(dt, real);
     this.phys.step();
 
@@ -344,7 +358,7 @@ export class Game {
     const sp = Math.hypot(pl.vel.x, pl.vel.z);
     cam.speedFov = damp(cam.speedFov, pl.speedLines * 16 + (pl.sprinting ? 4 : 0), 5, real);
     cam.setFirstPerson(pl.drawn === 'ranged' && !pl.dead && !pl.busy);
-    pl.bodyVisible = cam.fp < 0.72 && (cam.dist > 0.85 || cam.fp > 0.05);
+    pl.bodyVisible = cam.fp < 0.72 && (cam.dist > 0.85 || cam.fp > 0.05) && !this.world.cineOn;
     cam.update(real, pl.pos, pl.eyeH, aspect, { yaw: Math.atan2(-pl.vel.x, -pl.vel.z), speed: inp.device === 'desktop' ? 0 : sp });
     this.gun.update(dt, real);
     shared.uCamPos.value.copy(cam.cam.position);
@@ -362,8 +376,47 @@ export class Game {
     this.fx.update(dt, cam.cam.position);
     this.city.update(real);
     this.hud.update(real);
+    this.menus.update(real);
+    this.dialogue.update(real);
     this.rpg.dispatch({ type: 'tick', dt });
     this.pipe.render();
+  }
+  // ---------------------------------------------------------------- settings + fast travel
+  private loadSettings() {
+    try { Object.assign(this.settings, JSON.parse(localStorage.getItem('nds.settings') ?? '{}')); } catch { /* private mode */ }
+    this.applySettings(false);
+  }
+  applySettings(save = true) {
+    const s = this.settings, inp = this.input;
+    inp.mouseSens = 0.0023 * s.sens;
+    inp.touchSens = 0.0052 * s.sens;
+    inp.invertY = s.invertY;
+    audio.setVolumes({ music: s.music, sfx: s.sfx });
+    this.pipe.setQuality(s.quality);
+    if (save) try { localStorage.setItem('nds.settings', JSON.stringify(s)); } catch { /* private mode */ }
+  }
+  /** ride the Dragon Line to another level's dock */
+  async travel(level: number) {
+    if (this.warping || level === this.level) return;
+    const hud = this.hud;
+    this.menus.close();
+    this.player.setBusy(true);
+    this.sfx('dragon_line');
+    this.fx.slam(this.player.pos, 6, 0x2dffa8);
+    this.fx.sparkle(this.player.pos, 0x2dffa8, 80, 5);
+    hud.fade(true);
+    await new Promise((r) => setTimeout(r, 520));
+    const def = { x: 38, z: -38 };
+    await this.warp(level, def.x + 2.5, floorY(level) + 0.4, def.z + 2.5);
+    const p = this.build?.places.get(`dock_${level}`);
+    if (p) this.player.teleport(p.x + 2.5, p.y + 0.4, p.z + 2.5);
+    this.enemies.clear();
+    this.player.setBusy(false);
+    this.rpg.dispatch({ type: 'traversed', kind: 'dragonline', amount: 1 });
+    hud.fade(false);
+    const info = LEVELS[level - 1];
+    hud.banner(info.zh, info.name, 'Dragon Line');
+    this.fx.slam(this.player.pos, 6, 0x2dffa8);
   }
   /** set by boss fights / set pieces that pick their own music */
   musicLock = false;

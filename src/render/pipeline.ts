@@ -289,9 +289,16 @@ export class Pipeline {
     this.scene.matrixWorldAutoUpdate = true;
   }
 
+  private cap = 2;
+  private dpr = 2;
+  setQuality(q: 'auto' | 'high' | 'low') {
+    this.cap = q === 'low' ? 1.3 : q === 'high' ? 2.5 : 2;
+    if (this.cssW) this.resize(this.cssW, this.cssH, this.dpr);
+  }
   resize(cssW: number, cssH: number, dpr: number) {
     const prevMax = this.maxScale;
-    this.maxScale = Math.min(dpr, 2);
+    this.dpr = dpr;
+    this.maxScale = Math.min(dpr, this.cap);
     this.minScale = Math.min(1, this.maxScale);
     if (this.scale > this.maxScale || prevMax !== this.maxScale) this.scale = this.maxScale;
     this.cssW = cssW;

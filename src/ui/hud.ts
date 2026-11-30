@@ -260,7 +260,11 @@ export class Hud {
     b.classList.remove('go');
     void b.offsetWidth;
     b.classList.add('go');
+    this.layer.classList.add('bn');
+    clearTimeout(this.bnT);
+    this.bnT = window.setTimeout(() => this.layer.classList.remove('bn'), 3700);
   }
+  private bnT = 0;
   damageFlash(k: number) {
     this.vigV = Math.max(this.vigV, k);
   }
