@@ -15,9 +15,10 @@
 //     looks along (-sin yaw, -cos yaw), so the camera behind a body facing f has
 //     yaw f + PI. MS.ang(x, z, tx, tz) in shots.js gives the facing.
 //   - M.cam(hold) takes one of two shapes:
-//       { yaw, pitch, zoom }               the game's own third-person rig, held
+//       { yaw, pitch, zoom, fov }          the game's own third-person rig, held
 //                                          at that camera yaw and pitch (radians);
-//                                          zoom scales the boom (1 is the game's)
+//                                          zoom scales the boom (1 is the game's);
+//                                          fov (degrees) replaces the rig's own
 //       { pos: [x,y,z], at: [x,y,z], fov } a fixed lens through the game's own
 //                                          screenshot camera (__dbg.look); pos and
 //                                          at may be functions of the frame
@@ -62,6 +63,7 @@ window.MEDIA_ADAPTER = {
   _shake: false,
   _natural: false,
   _stick: null,
+  _fov: null,
 
   async freshStart(item, view, M) {
     const g = this.g;
@@ -69,6 +71,7 @@ window.MEDIA_ADAPTER = {
     this._natural = !!item.natural;
     this._god = false;
     this._stick = null;
+    this._fov = null;
     this.patch();
     g.pipe.adapt = () => {};
     this.natural(this._natural);
@@ -101,7 +104,13 @@ window.MEDIA_ADAPTER = {
     en._mediaZones = en.zones;
     // no shake unless an item keeps it
     const cu = g.cam.update.bind(g.cam);
-    g.cam.update = (...a) => { if (!A._shake) g.cam.trauma = 0; return cu(...a); };
+    // a rig hold may set its own field of view (the rig picks 52 wide, 74 in portrait)
+    g.cam.update = (...a) => {
+      if (!A._shake) g.cam.trauma = 0;
+      const r = cu(...a);
+      if (A._fov && !(A.dbg && A.dbg.free)) { const k = g.cam.cam; if (k.fov !== A._fov) { k.fov = A._fov; k.updateProjectionMatrix(); } }
+      return r;
+    };
     // the desktop view: the HUD reads the pointer and the last device used
     const hud = g.hud, al = hud.applyLayout.bind(hud);
     hud.applyLayout = () => {
@@ -187,6 +196,7 @@ window.MEDIA_ADAPTER = {
       d.look(pos[0], pos[1], pos[2], at[0], at[1], at[2], hold.fov ?? (this._view === 'p' ? 72 : 55));
     } else {
       d.free = null;
+      this._fov = hold.fov ?? null;
       const c = g.cam;
       if (hold.yaw !== undefined) c.yaw = hold.yaw;
       if (hold.pitch !== undefined) c.pitch = hold.pitch;
@@ -197,6 +207,7 @@ window.MEDIA_ADAPTER = {
   },
   cameraFree() {
     const g = this.g;
+    this._fov = null;
     if (this.dbg) this.dbg.free = null;
     if (g) g.cam.zoom = 1;
   },

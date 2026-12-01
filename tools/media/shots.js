@@ -6,7 +6,12 @@
 const STAGE = { 1: 'mq19_fort', 2: 'mq15_furnace', 3: 'mq11_ossuary', 4: 'mq05_red_pole', 5: 'mq02_rats', 6: 'mq07_opera', 7: 'mq12_monorail', 8: 'mq17_porcelain', 9: 'mq21_pagoda' };
 const LEVEL_NAME = { 1: 'The Sump', 2: 'Rust Foundry', 3: 'Ghost Alleys', 4: 'Lantern Market', 5: 'Taiping Ward', 6: 'Teahouse Terraces', 7: 'Rail City', 8: 'Cloud Pavilions', 9: 'The Crown' };
 
-/** staging helpers shared by shots.js and clips.js */
+/**
+ * staging helpers shared by shots.js and clips.js. Every still is shot in
+ * portrait, landscape and desktop; any helper option may be overridden for
+ * one view under p, l or d (resolved by M.lens), e.g.
+ * { pitch: 0.1, l: { pitch: -0.1 }, d: { pitch: -0.1 } }.
+ */
 const MS = {
   /** facing from (x, z) toward (tx, tz) */
   ang(x, z, tx, tz) { return Math.atan2(tx - x, tz - z); },
@@ -16,18 +21,20 @@ const MS = {
    * zoom, turn (camera yaw offset), secs, keepFoes, natural.
    */
   async stand(M, A, level, x, z, tx, tz, o = {}) {
+    o = M.lens(o);
     if (!o.keepFoes) A.clear();
     A.story(o.story ?? STAGE[level]);
     if (o.natural) A.natural(true);
     const yaw = MS.ang(x, z, tx, tz);
     await A.go(level, x, z, yaw, { dy: o.dy ?? 0, from: o.from });
     if (o.weather) await A.weather(o.weather);
-    M.cam({ yaw: yaw + Math.PI + (o.turn ?? 0), pitch: o.pitch ?? -0.06, zoom: o.zoom ?? 1.3 });
+    M.cam({ yaw: yaw + Math.PI + (o.turn ?? 0), pitch: o.pitch ?? -0.06, zoom: o.zoom ?? 1.3, fov: o.fov });
     await M.secs(o.secs ?? 1.5);
     A.hideClutter();
   },
   /** the hero at named place `id` offset (dx, dz), facing the place (or o.face), camera behind */
   async spot(M, A, id, dx, dz, o = {}) {
+    o = M.lens(o);
     const p = PLACE[id];
     const tx = o.at ? o.at[0] : p.x, tz = o.at ? o.at[1] : p.z;
     await MS.stand(M, A, p.level, p.x + dx, p.z + dz, tx, tz, { dy: p.dy, ...o });
@@ -37,6 +44,7 @@ const MS = {
    * above that level's floor), the hero standing at o.hero [x, z] facing o.face.
    */
   async lens(M, A, level, pos, at, o = {}) {
+    o = M.lens(o); pos = o.pos ?? pos; at = o.at ?? at;
     if (!o.keepFoes) A.clear();
     A.story(o.story ?? STAGE[level]);
     const h = o.hero ?? [at[0], at[2]];
@@ -73,10 +81,10 @@ const PLACE = {
 };
 
 const MEDIA_SECTIONS = {
-  zone: ['The zone, level by level', 'Every level of the Stack, from the black water of the Sump (level 1) to the Crown (level 9), as a phone player sees it in portrait, HUD on. The light is blue hour always (ZONE-DESCRIPTION.md, Look), so the levels change by their own palettes, the rain (drizzle by default; dry, downpour and the typhoon where a title says so) and the blackout happening instead of a clock. Coordinates are game metres: x west to east, z north to south, y up from the black water; level L\'s floor is at 6 + (L - 1) x 54 (src/core/constants.ts). The HUD\'s level and quest are the ones a player holds when they first reach that level.'],
-  golden: ['Golden frames', 'Fixed lenses, HUD off, every look change is measured against. The game has no painted targets and no day cycle, so this is the "now" column only: one lens per level and per set piece, all at blue hour in the default drizzle unless the title says otherwise.'],
+  zone: ['The zone, level by level', 'Every level of the Stack, from the black water of the Sump (level 1) to the Crown (level 9), in portrait, landscape and desktop with each layout\'s HUD on. The light is blue hour always (ZONE-DESCRIPTION.md, Look), so the levels change by their own palettes, the rain (drizzle by default; dry, downpour and the typhoon where a title says so) and the blackout happening instead of a clock. Coordinates are game metres: x west to east, z north to south, y up from the black water; level L\'s floor is at 6 + (L - 1) x 54 (src/core/constants.ts). The HUD\'s level and quest are the ones a player holds when they first reach that level.'],
+  golden: ['Golden frames', 'Fixed lenses, HUD off, that every look change is measured against, each in portrait, landscape and desktop. The game has no painted targets and no day cycle, so this is the "now" column only: one lens per level and per set piece, all at blue hour in the default drizzle unless the title says otherwise.'],
   hud: ['The HUD', 'The HUD in its contexts and every panel, in portrait and landscape (touch) and desktop (mouse and keyboard). Layouts are src/ui/hud.ts, hud.css, menus.ts and dialogue.ts.'],
-  combat: ['Combat', 'Melee, ranged, the grapple, enemies of every band, rares, elites and bosses, staged with the hero kept alive (health never below 85%), natural spawns off and the camera held. Portrait unless the title says otherwise.'],
+  combat: ['Combat', 'Melee, ranged, the grapple, enemies of every band, rares, elites and bosses, staged with the hero kept alive (health never below 85%), natural spawns off and the camera held. Each in portrait, landscape and desktop.'],
   features: ['Features', 'One showcase per system: getting around, the rides, the story, the world\'s life and the RPG.'],
   clips: ['Clips', 'Short gameplay videos, each 10 s or less, H.264 at 30 fps with no sound, frame-stepped on a fixed clock: the game is frozen, stepped two 60 Hz frames, and captured, for every video frame.'],
 };
@@ -201,7 +209,7 @@ const MEDIA_SHOTS = [
 
 /** a golden frame: a fixed lens on a level, HUD off; cap is [what, where, why] */
 const G = (name, title, level, pos, at, o, cap) => ({
-  id: 'golden/' + name, title, views: ['l'], hud: false, weather: o.weather,
+  id: 'golden/' + name, title, hud: false, weather: o.weather,
   async setup(M, A) { await MS.lens(M, A, level, pos, at, o); },
   what: cap[0], where: cap[1], why: cap[2],
 });
@@ -239,7 +247,7 @@ MEDIA_SHOTS.push(
     ['The Dragon Crown: a railed ring platform with violet light pillars and a glowing centre, hung over the crown\'s towers in the rain.', 'Level 9, lens at (26, 482, 26) over the ring platform at (0, 472, 0).', 'The final boss arena (dragon_crown in src/game/data/places.ts; src/core/dragon.ts).']),
   G('the-leap', 'The Throat\'s rim on the Teahouse Terraces', 6, [-20, 8, -52], [-28, 1, -28], { hero: [-36, -40] },
     ['The Throat\'s railed rim curving away on the Teahouse Terraces, a lit teahouse on the right and the terrace levels stacked beyond.', 'Level 6, lens at (-20, 284, -52) looking north-west along the Throat\'s railed rim toward the Leap (-31, -31).', 'The dive in mq09_dive starts here (src/game/data/quests.ts).']),
-  G('coffin-row', 'Coffin Row from above', 3, [-80, 12, -40], [-110, 6, -40], { hero: [-90, -40] },
+  G('coffin-row', 'Coffin Row from above', 3, [-80, 12, -40], [-110, 6, -40], { hero: [-90, -40], p: { at: [-110, 9, -26] } },
     ['Coffin Row from above: walls of coffin homes stacked like drawers, each a lit window, round a green-lit yard.', 'Level 3, lens at (-80, 126, -40) looking west down on Coffin Row (-110, -40).', 'Coffin homes stacked like drawers (src/game/data/places.ts).']),
   G('teahouse-terraces', 'The Cloud-Mist Teahouse terrace', 6, [90, 5, -16], [112, 7, -42], { hero: [98, -24] },
     ['A street of the Teahouse Terraces: a long lit tea hall, parasol tables, big red lanterns and a vertical red sign.', 'Level 6, lens at (90, 277, -16) looking north-east to the Cloud-Mist Teahouse (110, -40).', 'Teahouse Terraces: "opera, songbirds and tea above the noise" (LEVELS).']),
@@ -274,13 +282,12 @@ const HS = {
   async swing(M, A, n, gap = 14) { for (let i = 0; i < n; i++) { await A.tap('attack', M, 3); await M.frames(gap); } },
 };
 
-/** a HUD still in several views: cap is [what, where, why] */
-const HU = (name, title, views, setup, cap, o = {}) => ({
-  id: 'hud/' + name, title, views, keep: o.keep, titleCard: o.titleCard, weather: o.weather,
+/** a HUD still: cap is [what, where, why] */
+const HU = (name, title, setup, cap, o = {}) => ({
+  id: 'hud/' + name, title, keep: o.keep, lens: o.lens, titleCard: o.titleCard, weather: o.weather,
   async setup(M, A) { await setup(M, A); },
   what: cap[0], where: cap[1], why: cap[2],
 });
-const PLD = ['p', 'l', 'd'];
 /** stand at the square at stage `q` (default the second main quest) with the camera behind */
 const square = async (M, A, q = 'mq02_rats', o = {}) => {
   A.clear(); A.story(q);
@@ -290,11 +297,11 @@ const square = async (M, A, q = 'mq02_rats', o = {}) => {
 };
 
 MEDIA_SHOTS.push(
-  HU('title', 'The title card', PLD, async (M, A) => { await M.secs(3); },
+  HU('title', 'The title card', async (M, A) => { await M.secs(3); },
     ['The title card: 九龍疊城 in tall gold, NINE DRAGON STACK under it and a TAP TO BEGIN plate, over the live square with the Courier standing in the rain.', 'A new game, before the first tap (index.html #boot, src/ui/title.ts).', 'The title card is in index.html so it is the very first frame; once the city is built the camera circles the Courier behind it (src/ui/title.ts).'], { titleCard: true }),
-  HU('explore', 'Exploring: the HUD at rest', PLD, async (M, A) => { await square(M, A); A.natural(true); await M.secs(1.5); },
+  HU('explore', 'Exploring: the HUD at rest', async (M, A) => { await square(M, A); A.natural(true); await M.secs(1.5); },
     ['The HUD at rest: level badge, health and stamina top left (bottom centre in landscape and desktop), the minimap and the tracked quest card at the right, the thumb stick and the 攻 attack, 技 skill, 閃 dodge, 躍 jump and 鉤 grapple buttons; desktop swaps the buttons for a skill bar.', 'Nine Dragon Square, level 5, at the second main quest.', 'Portrait and landscape are tuned for iOS Safari with the landscape layout after Genshin Impact; desktop is an MMO bar (README.md, Platforms; src/ui/hud.ts, hud.css).']),
-  HU('combat', 'In a fight', PLD, async (M, A) => {
+  HU('combat', 'In a fight', async (M, A) => {
     A.clear(); A.story('mq02_rats'); A.god(true);
     await A.go(5, 0, 112, Math.PI);
     M.cam({ yaw: 0.45, pitch: -0.12, zoom: 1.25 });
@@ -303,7 +310,7 @@ MEDIA_SHOTS.push(
     await HS.swing(M, A, 3, 12);
     await M.secs(0.15);
   }, ['Mid-combo against three Rat Gang thugs: a jian arc, gold damage numbers, an enemy\'s name and bar over it, and the XP and cash feed at the left as one falls.', 'Taiping Ward, level 5 (0, 112), three Rat Gang foes.', 'Enemy bars float over the foes in the fight (Hud.update, src/ui/hud.ts); damage numbers rise off each hit.'], { keep: true }),
-  HU('crossbow-aim', 'First person with the crossbow', PLD, async (M, A) => {
+  HU('crossbow-aim', 'First person with the crossbow', async (M, A) => {
     A.clear(); A.story('mq07_opera'); A.god(true);
     await A.go(6, 0, -70, Math.PI);
     A.arm('jian', 'crossbow', 'ranged');
@@ -312,30 +319,30 @@ MEDIA_SHOTS.push(
     A.hold('aim', true);
     await M.secs(1.2);
   }, ['First person with the repeating crossbow raised and aimed, two Neon Visors by the Opera Stage in the sight, the bolt count (10/10) and the fire button 射 in red.', 'Teahouse Terraces, level 6 (0, -70), two Neon Visors ahead.', '"With a ranged weapon in hand the game goes first person, like PUBG Mobile" (README.md, Camera); src/actors/camera.ts and src/combat/gun.ts.'], { keep: true }),
-  HU('boss', 'A dungeon boss and its bar', PLD, async (M, A) => {
+  HU('boss', 'A dungeon boss and its bar', async (M, A) => {
     await BOSS.drowned(M, A);
     await M.secs(3.2);
     await HS.swing(M, A, 2, 12);
   }, ['The boss\'s name card, 沉寨將軍 THE DROWNED GENERAL, "WHO WALKS MY WALL", over his bar at the top, the Courier swinging in the hall below; the boss is small in the back of the frame.', 'The Drowned General\'s hall in the drowned fort, level 1 (-98, -148).', 'Each mini dungeon ends in a boss with phases and its own bar (src/core/dungeons.ts).'], { keep: true }),
-  HU('dialogue', 'A conversation', PLD, async (M, A) => {
+  HU('dialogue', 'A conversation', async (M, A) => {
     A.clear(); A.story('mq01_courier');
     await HS.talk(M, A, 5, 'granny_mei', { x: -40, z: 96, secs: 3.5 });
   }, ['Granny Mei framed close at her teahouse, her name plate (梅婆婆, Keeper of the Jade Rabbit) and her line typed out, with a quest choice: "Hand over the jade seal."', 'Granny Mei at the Jade Rabbit Teahouse, level 5 (-49, 89).', 'Conversations frame the speaker and type their lines out (src/ui/dialogue.ts; npcs.ts).']),
-  HU('bag', 'The bag', PLD, async (M, A) => { await square(M, A, 'mq13_dragon_line'); A.openPanel('bag'); await M.secs(0.6); },
+  HU('bag', 'The bag', async (M, A) => { await square(M, A, 'mq13_dragon_line'); A.openPanel('bag'); await M.secs(0.6); },
     ['The Bag: level, health, damage, defence and crit, items and charm slots, and the weapons list with Equip buttons.', 'Menu, Bag tab, at the Dragon Line quest (level 9).', 'Weapons, charms and items in one screen (Menus.bagHtml, src/ui/menus.ts).']),
-  HU('quests', 'The quest log', PLD, async (M, A) => { await square(M, A, 'mq13_dragon_line'); A.openPanel('quests'); await M.secs(0.6); },
+  HU('quests', 'The quest log', async (M, A) => { await square(M, A, 'mq13_dragon_line'); A.openPanel('quests'); await M.secs(0.6); },
     ['The quest log: the tracked main quest with its steps and reward, and side quests below with who gives them.', 'Menu, Quests tab.', 'Main and side quests with their steps (Menus.questsHtml, src/ui/menus.ts).']),
-  HU('map', 'The map', PLD, async (M, A) => { await square(M, A, 'mq13_dragon_line'); A.openPanel('map'); await M.secs(0.6); },
+  HU('map', 'The map', async (M, A) => { await square(M, A, 'mq13_dragon_line'); A.openPanel('map'); await M.secs(0.6); },
     ['The map as the list of levels, each with its name, band, line and its Dragon Line dock state, the current level marked HERE.', 'Menu, Map tab, on level 5.', 'One map per level of the Stack (Menus.mapHtml, src/ui/menus.ts).']),
-  HU('dragon-line', 'Choosing a Dragon Line dock', PLD, async (M, A) => { await square(M, A, 'mq14_foundry'); A.openPanel('travel'); await M.secs(0.6); },
+  HU('dragon-line', 'Choosing a Dragon Line dock', async (M, A) => { await square(M, A, 'mq14_foundry'); A.openPanel('travel'); await M.secs(0.6); },
     ['The same list in travel mode: every found dock has a TRAVEL button.', 'The map in travel mode, opened at a Dragon Line dock.', 'Fast travel up the city on the Dragon Line (ZONE-DESCRIPTION.md, Features; Game.travel in src/core/game.ts).']),
-  HU('shop', 'A shop', PLD, async (M, A) => { await square(M, A); A.openPanel('shop', 'shop_jade_rabbit'); await M.secs(0.6); },
+  HU('shop', 'A shop', async (M, A) => { await square(M, A); A.openPanel('shop', 'shop_jade_rabbit'); await M.secs(0.6); },
     ['The Jade Rabbit Teahouse\'s shop: Buy and Sell tabs, each item with its price and a red BUY.', 'Granny Mei\'s shop, the Jade Rabbit Teahouse, level 5.', 'Shops buy and sell (src/game/data/shops.ts; Menus.shopHtml).']),
-  HU('smith', 'The smith\'s upgrades', PLD, async (M, A) => { await square(M, A, 'mq15_furnace'); A.g.rpg.state.cash = 4000; A.openPanel('smith'); await M.secs(0.6); },
+  HU('smith', 'The smith\'s upgrades', async (M, A) => { await square(M, A, 'mq15_furnace'); A.g.rpg.state.cash = 4000; A.openPanel('smith'); await M.secs(0.6); },
     ['The smith: each weapon\'s tier, damage now and after, the copper and scrap iron cost, and the Temper button.', 'Old Tie\'s Forge, level 2.', 'Weapon upgrades by tier (upgradeCost in src/game/rpg.ts; Menus.smithHtml).']),
-  HU('bounty-wall', 'The Bounty Wall', PLD, async (M, A) => { await square(M, A, 'mq05_red_pole'); A.openPanel('board'); await M.secs(0.6); },
+  HU('bounty-wall', 'The Bounty Wall', async (M, A) => { await square(M, A, 'mq05_red_pole'); A.openPanel('board'); await M.secs(0.6); },
     ['The Bounty Wall: paper notices, each with its target, recommended level, reward and a TAKE THE NOTICE button.', 'The Bounty Wall on Nine Dragon Square, level 5 (38, 96).', '"A bounty wall on the square" (ZONE-DESCRIPTION.md, Quests); Menus.boardHtml.']),
-  HU('settings', 'Paused: settings', PLD, async (M, A) => { await square(M, A); A.openPanel('pause'); await M.secs(0.6); },
+  HU('settings', 'Paused: settings', async (M, A) => { await square(M, A); A.openPanel('pause'); await M.secs(0.6); },
     ['The pause menu: Resume, look sensitivity, invert Y and gyro aim, music and effects volumes, and the graphics tier (Auto, High, Low).', 'The pause menu.', 'Sensitivity, invert, volumes, quality and gyro (MenuSettings, src/ui/menus.ts).']),
 );
 
@@ -351,58 +358,61 @@ const BOSS = {
   },
   /** the hero in boss `id`'s hall, the fight begun (its entrance runs about 2.6 s) */
   async start(M, A, id, o = {}) {
+    o = M.lens(o);
     const d = BOSS.DEF[id], g = A.g;
     A.clear(); A.story(o.story ?? { fort: 'mq19_fort', restaurant: 'mq20_golden_carp', pagoda: 'mq21_pagoda' }[id]); A.god(true);
     const [x, z] = o.from ?? d.from;
     await A.go(d.level, x, z, MS.ang(x, z, d.boss.ax, d.boss.az), { dy: d.boss.y - A.floorY(d.level), from: 2.5 });
     g.rpg.state.flags['used:' + d.door] = true;
     g.dungeons.startFight(d);
-    M.cam({ yaw: MS.ang(x, z, d.boss.ax, d.boss.az) + Math.PI + (o.turn ?? 0.25), pitch: o.pitch ?? 0.05, zoom: o.zoom ?? 1.3 });
+    M.cam({ yaw: MS.ang(x, z, d.boss.ax, d.boss.az) + Math.PI + (o.turn ?? 0.25), pitch: o.pitch ?? 0.05, zoom: o.zoom ?? 1.3, fov: o.fov });
     return g.dungeons.fight.e;
   },
   drowned(M, A, o) { return BOSS.start(M, A, 'fort', o); },
   /** turn the hero and the camera to face the boss (or the dragon's head) from behind */
   face(M, A, o = {}) {
+    o = M.lens(o);
     const g = A.g, p = g.player.pos;
     const t = g.dungeons.fight ? g.dungeons.fight.e.pos : g.dragon.head;
     const yaw = MS.ang(p.x, p.z, t.x, t.z);
     g.player.facing = yaw;
-    M.cam({ yaw: yaw + Math.PI + (o.turn ?? 0.2), pitch: o.pitch ?? 0.08, zoom: o.zoom ?? 1.3 });
+    M.cam({ yaw: yaw + Math.PI + (o.turn ?? 0.2), pitch: o.pitch ?? 0.08, zoom: o.zoom ?? 1.3, fov: o.fov });
   },
   /** the Dragon of Nine Coils on the Dragon Crown, in the typhoon */
   async dragon(M, A, o = {}) {
+    o = M.lens(o);
     const g = A.g;
     A.clear(); A.story('mq22_nine_coils'); A.level(20); A.god(true);
     await A.go(9, o.x ?? 0, o.z ?? 10, Math.PI, { dy: 34, from: 2.5 });
     await A.weather('typhoon');
     g.dragon.begin(20);
     g.musicLock = true;
-    M.cam({ yaw: o.yaw ?? 0.2, pitch: o.pitch ?? 0.25, zoom: o.zoom ?? 1.5 });
+    M.cam({ yaw: o.yaw ?? 0.2, pitch: o.pitch ?? 0.25, zoom: o.zoom ?? 1.5, fov: o.fov });
   },
 };
 
 MEDIA_SHOTS.push(
-  HU('interact-prompt', 'Something to use: the interact prompt', ['p', 'd'], async (M, A) => {
+  HU('interact-prompt', 'Something to use: the interact prompt', async (M, A) => {
     A.clear(); A.story('mq14_foundry');
     const k = A.at('dock_5'), x = k.x + 1.6, z = k.z + 1.6;
     await A.go(5, x, z, MS.ang(x, z, k.x, k.z));
     M.cam({ yaw: MS.ang(x, z, k.x, k.z) + Math.PI - 0.5, pitch: -0.22, zoom: 1.2 });
     await M.secs(1.2);
   }, ['At the dock: the touch HUD grows a hand button labelled "Call the Dragon Line" next to the hero; desktop shows a key prompt with the same words.', 'At the Dragon Line dock on level 5 (38, -38).', 'On touch the interact button grows a label; on desktop a key prompt shows instead (Hud.update, src/ui/hud.ts).']),
-  HU('grapple-reticle', 'A grapple point in reach', ['p', 'l'], async (M, A) => {
+  HU('grapple-reticle', 'A grapple point in reach', async (M, A) => {
     A.clear(); A.story('mq02_rats');
     await A.go(5, -20, 130, Math.PI);
     M.cam({ yaw: 0, pitch: 0.28, zoom: 1.1 });
     await M.secs(1.2);
   }, ['Looking up from the square: a green grapple marker sits on a hookable point, the 鉤 button lit.', 'Nine Dragon Square, level 5, looking up at the canopy and the buildings around it.', '"The wrist grapple: hook any sign, mast or balcony" (ZONE-DESCRIPTION.md); the reticle marks the anchor the next press goes to (Player.findGrapple, Hud.update).']),
-  HU('area-banner', 'Arriving on a level: the area banner', ['p', 'l'], async (M, A) => {
+  HU('area-banner', 'Arriving on a level: the area banner', async (M, A) => {
     A.clear(); A.story('mq05_red_pole');
     await A.go(4, 0, -60, Math.PI);
     M.cam({ yaw: 0, pitch: 0.06, zoom: 1.2 });
     A.g.hud.banner('夜市', 'Lantern Market', 'Level 4 of 9');
     await M.secs(0.9);
   }, ['The area banner: 夜市, LANTERN MARKET and "Level 4 of 9" across the top of the screen over the market\'s lanterns.', 'The Lantern Market, level 4, as a player arrives.', 'Every level is announced by its Chinese name, its English name and its place in the Stack (Game.enterLevel, src/core/game.ts).'], { keep: true }),
-  HU('level-up', 'Level up', ['p'], async (M, A) => {
+  HU('level-up', 'Level up', async (M, A) => {
     A.clear(); A.story('mq02_rats');
     await A.go(5, 0, 118, Math.PI);
     M.cam({ yaw: 0, pitch: -0.06, zoom: 1.4 });
@@ -410,24 +420,24 @@ MEDIA_SHOTS.push(
     const r = A.g.rpg; r.gainXp(r.xpToNext() - r.state.xp + 5);
     await M.secs(0.8);
   }, ['The level-up banner: 升, LEVEL 3, "The Stack feels smaller", over the square, with +206 XP in the feed.', 'Nine Dragon Square, level 5, at the moment of a level up.', 'Levels 1 to 20, levelled by fighting (ZONE-DESCRIPTION.md); the banner, the gold burst and the chime are Game.onRpgEvent (src/core/game.ts).'], { keep: true }),
-  HU('blackout', 'A happening: the blackout', ['p', 'l'], async (M, A) => {
+  HU('blackout', 'A happening: the blackout', async (M, A) => {
     A.clear(); A.story('mq11_ossuary'); A.god(true);
     await A.go(3, 0, 120, Math.PI);
     A.g.startHappening('blackout');
     M.cam({ yaw: 0, pitch: 0.04, zoom: 1.3 });
     await M.secs(4);
   }, ['The Blackout\'s tracker card under the quest card ("Put down the jiangshi before the lights return"), with the street\'s neon dark and jiangshi coming in.', 'Paper Offering Street, level 3, a few seconds into the Blackout.', '"Happenings, for example a blackout that kills the neon" (ZONE-DESCRIPTION.md, Quests); the tracker card shows its goal and clock (src/core/weather.ts, Happenings).'], { keep: true }),
-  HU('low-health', 'Low health', ['p'], async (M, A) => {
+  HU('low-health', 'Low health', async (M, A) => {
     await square(M, A, 'mq02_rats');
     A.g.rpg.state.hp = Math.round(A.g.rpg.stats().maxHp * 0.18);
     await M.secs(1);
   }, ['The health bar nearly empty (20 of 113) and drained red, on the square.', 'Nine Dragon Square, level 5, with health under 30%.', 'Under 30% the player frame takes its low state and a faint red vignette pulses at the screen edges (Hud.update, src/ui/hud.ts).']),
-  HU('defeated', 'Defeated', ['p', 'l'], async (M, A) => {
+  HU('defeated', 'Defeated', async (M, A) => {
     await square(M, A, 'mq02_rats');
     A.g.player.die();
     await M.secs(1.6);
   }, ['The death card: a red 敗 and THE STACK TAKES YOU over the darkened screen, the hero\'s hat lying on the stone.', 'Nine Dragon Square, level 5, after the hero falls.', 'The death card; the hero wakes at the last checkpoint after about three seconds (Game.onPlayerDied, src/core/game.ts).'], { keep: true }),
-  HU('ending', 'The ending card', ['p', 'l'], async (M, A) => {
+  HU('ending', 'The ending card', async (M, A) => {
     A.clear(); A.story('mq22_nine_coils'); A.level(20);
     await A.go(9, 0, 10, Math.PI, { dy: 34, from: 2.5 });
     A.g.title.showEnding();
@@ -441,6 +451,7 @@ const ARENA = { 1: [0, 84, Math.PI], 2: [40, -40, Math.PI], 3: [0, 124, Math.PI]
 const CS = {
   /** the hero at level `lv`'s arena with weapons in hand and `kinds` ahead; returns the foes */
   async fight(M, A, lv, kinds, o = {}) {
+    o = M.lens(o);
     A.clear(); A.story(o.story ?? STAGE[lv]); A.god(true);
     if (o.level) A.level(o.level);
     const [x, z, yaw] = o.at ?? ARENA[lv];
@@ -448,14 +459,14 @@ const CS = {
     if (o.weather) await A.weather(o.weather);
     A.arm(o.melee ?? 'jian', o.ranged ?? null, o.draw ?? 'melee');
     const foes = HS.foes(A, kinds, o.r ?? 5, { engaged: o.engaged ?? true, elite: o.elite, rare: o.rare, spread: o.spread });
-    M.cam({ yaw: yaw + Math.PI + (o.turn ?? 0.4), pitch: o.pitch ?? -0.1, zoom: o.zoom ?? 1.25 });
+    M.cam({ yaw: yaw + Math.PI + (o.turn ?? 0.4), pitch: o.pitch ?? -0.1, zoom: o.zoom ?? 1.25, fov: o.fov });
     await M.secs(o.wait ?? 0.5);
     return foes;
   },
 };
 /** a combat still: setup stages it, act (optional) runs the moves; cap is [what, where, why] */
 const CB = (name, title, lv, kinds, o, act, cap) => ({
-  id: 'combat/' + name, title, keep: true, views: o.views,
+  id: 'combat/' + name, title, keep: true,
   async setup(M, A) { const foes = await CS.fight(M, A, lv, kinds, o); if (act) await act(M, A, foes); },
   what: cap[0], where: cap[1], why: cap[2],
 });
@@ -492,7 +503,7 @@ MEDIA_SHOTS.push(
 // ============================================================ features
 /** a features still: cap is [what, where, why] */
 const FE = (name, title, setup, cap, o = {}) => ({
-  id: 'features/' + name, title, keep: o.keep ?? true, views: o.views, hud: o.hud, weather: o.weather,
+  id: 'features/' + name, title, keep: o.keep ?? true, lens: o.lens, hud: o.hud, weather: o.weather,
   async setup(M, A) { await setup(M, A); },
   what: cap[0], where: cap[1], why: cap[2],
 });
@@ -514,11 +525,12 @@ const FS = {
   },
   /** a happening on `level`, `secs` into it, the hero at (x, z) facing yaw */
   async happening(M, A, id, level, x, z, yaw, o = {}) {
+    o = M.lens(o);
     A.clear(); A.story(o.story ?? STAGE[level]); A.god(true);
     await A.go(level, x, z, yaw);
     if (o.weather) await A.weather(o.weather);
     A.g.startHappening(id);
-    M.cam({ yaw: yaw + Math.PI + (o.turn ?? 0), pitch: o.pitch ?? 0.02, zoom: o.zoom ?? 1.3 });
+    M.cam({ yaw: yaw + Math.PI + (o.turn ?? 0), pitch: o.pitch ?? 0.02, zoom: o.zoom ?? 1.3, fov: o.fov });
     await M.secs(o.secs ?? 4);
   },
 };
@@ -704,7 +716,7 @@ MEDIA_SHOTS.push(
   { id: 'combat/dragon', title: 'The Dragon of Nine Coils', keep: true,
     async setup(M, A) { await BOSS.dragon(M, A); await M.secs(7); BOSS.face(M, A, { pitch: 0.3, zoom: 1.6 }); await M.frames(2); },
     what: 'The Dragon of Nine Coils, a long coiled body of red and cyan light, wrapping past the Courier on the Dragon Crown, the card 九龍 DRAGON OF NINE COILS, "Cut it apart".', where: 'The Dragon Crown, level 9, 34 m over the Crown (0, 472, 0), in the typhoon.', why: 'The final boss (mq22_nine_coils; src/core/dragon.ts).' },
-  { id: 'combat/dragon-landscape', title: 'The Dragon of Nine Coils, landscape', keep: true, views: ['l'],
+  { id: 'combat/dragon-strike', title: 'The Dragon of Nine Coils, a lightning strike', keep: true,
     async setup(M, A) { await BOSS.dragon(M, A); await M.secs(9); BOSS.face(M, A, { pitch: 0.3, zoom: 1.8, turn: 0.35 }); await M.frames(2); },
-    what: 'The dragon\'s head and coils over the Crown\'s ring in landscape, a lightning strike flashing white beside the Courier, its bar across the top; the red at the screen\'s edges is the hurt vignette.', where: 'The Dragon Crown, level 9.', why: 'The final boss in the landscape layout (src/core/dragon.ts).' },
+    what: 'The dragon\'s head and coils over the Crown\'s ring two seconds later, a lightning strike flashing white beside the Courier, its bar across the top; the red at the screen\'s edges is the hurt vignette.', where: 'The Dragon Crown, level 9.', why: 'The typhoon\'s lightning is part of the fight (src/core/dragon.ts).' },
 );
