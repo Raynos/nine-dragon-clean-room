@@ -31,7 +31,9 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 
 ## The wrist grapple
 
-![The wrist grapple](grapple.jpg)
+<a href="grapple-p.jpg"><img src="grapple-p.jpg" height="180" alt="The wrist grapple, portrait 402x874"></a> <a href="grapple-l.jpg"><img src="grapple-l.jpg" height="180" alt="The wrist grapple, landscape 874x402"></a> <a href="grapple-d.jpg"><img src="grapple-d.jpg" height="180" alt="The wrist grapple, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
 
 - **What:** The Courier mid-zip, pulled up off the square toward a grapple point by the Wishing Banyan, the canopy ring overhead.
 - **Where:** Nine Dragon Square, level 5, zipping up toward the canopy.
@@ -39,7 +41,9 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 
 ## The umbrella glide
 
-![The umbrella glide](umbrella-glide.jpg)
+<a href="umbrella-glide-p.jpg"><img src="umbrella-glide-p.jpg" height="180" alt="The umbrella glide, portrait 402x874"></a> <a href="umbrella-glide-l.jpg"><img src="umbrella-glide-l.jpg" height="180" alt="The umbrella glide, landscape 874x402"></a> <a href="umbrella-glide-d.jpg"><img src="umbrella-glide-d.jpg" height="180" alt="The umbrella glide, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
 
 - **What:** The red umbrella open over the Courier, drifting off the terrace's railing above the Throat, the line "九龍喉 · NINE LEVELS OF NEON MIST BELOW" fading in over the frame.
 - **Where:** Off the Leap on the Teahouse Terraces, level 6 (-30, -30), gliding out over the Throat.
@@ -47,7 +51,9 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 
 ## The freefall dive down the Throat
 
-![The freefall dive down the Throat](freefall.jpg)
+<a href="freefall-p.jpg"><img src="freefall-p.jpg" height="180" alt="The freefall dive down the Throat, portrait 402x874"></a> <a href="freefall-l.jpg"><img src="freefall-l.jpg" height="180" alt="The freefall dive down the Throat, landscape 874x402"></a> <a href="freefall-d.jpg"><img src="freefall-d.jpg" height="180" alt="The freefall dive down the Throat, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
 
 - **What:** Diving head first down the Throat, the ring of Rail City's rim around the Courier and its banner, 軌城 RAIL CITY, "Level 7 of 9", as the level streams in.
 - **Where:** Inside the Dragon's Throat, falling past level 7.
@@ -55,7 +61,9 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 
 ## The monorail at Southern Cross
 
-![The monorail at Southern Cross](monorail-station.jpg)
+<a href="monorail-station-p.jpg"><img src="monorail-station-p.jpg" height="180" alt="The monorail at Southern Cross, portrait 402x874"></a> <a href="monorail-station-l.jpg"><img src="monorail-station-l.jpg" height="180" alt="The monorail at Southern Cross, landscape 874x402"></a> <a href="monorail-station-d.jpg"><img src="monorail-station-d.jpg" height="180" alt="The monorail at Southern Cross, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
 
 - **What:** The monorail pulled in at Southern Cross: its cars along the lit deck, the station's name board and Conductor Pang waiting on the platform.
 - **Where:** Southern Cross Station, level 7, on the platform as the train pulls in.
@@ -63,7 +71,9 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 
 ## Riding the monorail's roof
 
-![Riding the monorail's roof](monorail-roof.jpg)
+<a href="monorail-roof-p.jpg"><img src="monorail-roof-p.jpg" height="180" alt="Riding the monorail's roof, portrait 402x874"></a> <a href="monorail-roof-l.jpg"><img src="monorail-roof-l.jpg" height="180" alt="Riding the monorail's roof, landscape 874x402"></a> <a href="monorail-roof-d.jpg"><img src="monorail-roof-d.jpg" height="180" alt="Riding the monorail's roof, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
 
 - **What:** Standing on the middle car's roof as the train runs into Southern Cross, its neon trim under the Courier's feet and the station's banner 南十字站 overhead.
 - **Where:** On the middle car's roof, level 7, crossing the south avenue at speed.
@@ -71,7 +81,9 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 
 ## The cable car down the Throat
 
-![The cable car down the Throat](cable-car.jpg)
+<a href="cable-car-p.jpg"><img src="cable-car-p.jpg" height="180" alt="The cable car down the Throat, portrait 402x874"></a> <a href="cable-car-l.jpg"><img src="cable-car-l.jpg" height="180" alt="The cable car down the Throat, landscape 874x402"></a> <a href="cable-car-d.jpg"><img src="cable-car-d.jpg" height="180" alt="The cable car down the Throat, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
 
 - **What:** The cable car's gondola hanging in the Throat with the Courier aboard, Taiping Ward's banner 太平坊 up as it passes level 5, the lit wells' walls all round.
 - **Where:** The cable car from the Teahouse Terraces rim (6) down through the Throat to the Lantern Market (4).
@@ -79,7 +91,9 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 
 ## The vein lift up to the Dragon Crown
 
-![The vein lift up to the Dragon Crown](crown-lift.jpg)
+<a href="crown-lift-p.jpg"><img src="crown-lift-p.jpg" height="180" alt="The vein lift up to the Dragon Crown, portrait 402x874"></a> <a href="crown-lift-l.jpg"><img src="crown-lift-l.jpg" height="180" alt="The vein lift up to the Dragon Crown, landscape 874x402"></a> <a href="crown-lift-d.jpg"><img src="crown-lift-d.jpg" height="180" alt="The vein lift up to the Dragon Crown, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
 
 - **What:** The lift's violet disc carrying the Courier up the vein from the pagoda hub, sparks falling off it, the crown's towers around.
 - **Where:** The lift from the pagoda hub (level 9) up the vein to the Dragon Crown.
@@ -87,7 +101,9 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 
 ## A Dragon Line dock
 
-![A Dragon Line dock](dragon-line-dock.jpg)
+<a href="dragon-line-dock-p.jpg"><img src="dragon-line-dock-p.jpg" height="180" alt="A Dragon Line dock, portrait 402x874"></a> <a href="dragon-line-dock-l.jpg"><img src="dragon-line-dock-l.jpg" height="180" alt="A Dragon Line dock, landscape 874x402"></a> <a href="dragon-line-dock-d.jpg"><img src="dragon-line-dock-d.jpg" height="180" alt="A Dragon Line dock, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
 
 - **What:** The Rust Foundry's Dragon Line dock: a gold frame on the rim with a column of green light rising from it and green lamps around, the "Call the Dragon Line" button up.
 - **Where:** The Dragon Line dock on the Rust Foundry, level 2.
@@ -95,7 +111,9 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 
 ## Riding the Dragon Line
 
-![Riding the Dragon Line](dragon-line-ride.jpg)
+<a href="dragon-line-ride-p.jpg"><img src="dragon-line-ride-p.jpg" height="180" alt="Riding the Dragon Line, portrait 402x874"></a> <a href="dragon-line-ride-l.jpg"><img src="dragon-line-ride-l.jpg" height="180" alt="Riding the Dragon Line, landscape 874x402"></a> <a href="dragon-line-ride-d.jpg"><img src="dragon-line-ride-d.jpg" height="180" alt="Riding the Dragon Line, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
 
 - **What:** The moment the Dragon Line is called: a green ring bursts out round the Courier and sparks rise before the fade.
 - **Where:** At the level 5 dock (38, -38), the instant the Dragon Line is called to the Rust Foundry.
@@ -103,7 +121,9 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 
 ## The sky screen overhead
 
-![The sky screen overhead](sky-screen.jpg)
+<a href="sky-screen-p.jpg"><img src="sky-screen-p.jpg" height="180" alt="The sky screen overhead, portrait 402x874"></a> <a href="sky-screen-l.jpg"><img src="sky-screen-l.jpg" height="180" alt="The sky screen overhead, landscape 874x402"></a> <a href="sky-screen-d.jpg"><img src="sky-screen-d.jpg" height="180" alt="The sky screen overhead, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
 
 - **What:** Weak: looking straight up under the market's gate: its 夜市 neon, lanterns and wires; the sky screen itself is mostly behind the arch.
 - **Where:** The Lantern Market, level 4, looking straight up.
@@ -111,15 +131,19 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 
 ## The levels below, down the Throat
 
-![The levels below, down the Throat](levels-below.jpg)
+<a href="levels-below-p.jpg"><img src="levels-below-p.jpg" height="180" alt="The levels below, down the Throat, portrait 402x874"></a> <a href="levels-below-l.jpg"><img src="levels-below-l.jpg" height="180" alt="The levels below, down the Throat, landscape 874x402"></a> <a href="levels-below-d.jpg"><img src="levels-below-d.jpg" height="180" alt="The levels below, down the Throat, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
 
 - **What:** Straight down over the rim's railing: the Heart Pavilion's roof on level 5 far below, the Throat's walls lit with the windows of the levels between.
-- **Where:** The Throat's south rim on the Teahouse Terraces, level 6, looking down.
+- **Where:** The Throat's south rim on the Teahouse Terraces, level 6, looking down; the wide takes look from just inside the railing, over the well itself.
 - **Why:** Only the level you stand on is built in full; the others show as lit shaft impostors (City in src/world/city.ts, shaft.ts).
 
 ## The market crowd
 
-![The market crowd](crowd.jpg)
+<a href="crowd-p.jpg"><img src="crowd-p.jpg" height="180" alt="The market crowd, portrait 402x874"></a> <a href="crowd-l.jpg"><img src="crowd-l.jpg" height="180" alt="The market crowd, landscape 874x402"></a> <a href="crowd-d.jpg"><img src="crowd-d.jpg" height="180" alt="The market crowd, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
 
 - **What:** Walkers on the market street by the 夜市 gate, the Courier among them under the lantern lines.
 - **Where:** The Lantern Market street, level 4.
@@ -127,7 +151,9 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 
 ## Happening: the Lantern Festival
 
-![Happening: the Lantern Festival](lantern-festival.jpg)
+<a href="lantern-festival-p.jpg"><img src="lantern-festival-p.jpg" height="180" alt="Happening: the Lantern Festival, portrait 402x874"></a> <a href="lantern-festival-l.jpg"><img src="lantern-festival-l.jpg" height="180" alt="Happening: the Lantern Festival, landscape 874x402"></a> <a href="lantern-festival-d.jpg"><img src="lantern-festival-d.jpg" height="180" alt="Happening: the Lantern Festival, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
 
 - **What:** The festival's banner, 元宵燈會 LANTERN FESTIVAL, "Lanterns go up the length of the street and riddles hang under every one", over the square, its tracker card under the quest.
 - **Where:** Nine Dragon Square, level 5, during the Lantern Festival.
@@ -135,7 +161,9 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 
 ## Happening: the Ghost Procession
 
-![Happening: the Ghost Procession](ghost-procession.jpg)
+<a href="ghost-procession-p.jpg"><img src="ghost-procession-p.jpg" height="180" alt="Happening: the Ghost Procession, portrait 402x874"></a> <a href="ghost-procession-l.jpg"><img src="ghost-procession-l.jpg" height="180" alt="Happening: the Ghost Procession, landscape 874x402"></a> <a href="ghost-procession-d.jpg"><img src="ghost-procession-d.jpg" height="180" alt="Happening: the Ghost Procession, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
 
 - **What:** A paper bride hopping in beside the Courier on Paper Offering Street, the Ghost Procession's tracker ("Break up the ghost wedding") under the quest.
 - **Where:** Paper Offering Street, level 3.
@@ -143,7 +171,9 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 
 ## Happening: the Midnight Rush
 
-![Happening: the Midnight Rush](market-rush.jpg)
+<a href="market-rush-p.jpg"><img src="market-rush-p.jpg" height="180" alt="Happening: the Midnight Rush, portrait 402x874"></a> <a href="market-rush-l.jpg"><img src="market-rush-l.jpg" height="180" alt="Happening: the Midnight Rush, landscape 874x402"></a> <a href="market-rush-d.jpg"><img src="market-rush-d.jpg" height="180" alt="Happening: the Midnight Rush, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
 
 - **What:** The Midnight Rush's tracker ("Beat back the looters") under the quest card, the Courier at the market gate with a tough on the right.
 - **Where:** The Lantern Market, level 4.
@@ -151,7 +181,9 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 
 ## Happening: a Neon Visor raid
 
-![Happening: a Neon Visor raid](triad-raid.jpg)
+<a href="triad-raid-p.jpg"><img src="triad-raid-p.jpg" height="180" alt="Happening: a Neon Visor raid, portrait 402x874"></a> <a href="triad-raid-l.jpg"><img src="triad-raid-l.jpg" height="180" alt="Happening: a Neon Visor raid, landscape 874x402"></a> <a href="triad-raid-d.jpg"><img src="triad-raid-d.jpg" height="180" alt="Happening: a Neon Visor raid, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
 
 - **What:** A Visor crew round the Courier on the terrace by the Opera Stage, the raid's tracker ("Send the Visor crew packing") at the right.
 - **Where:** The Teahouse Terraces, level 6.
@@ -159,7 +191,9 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 
 ## Happening: the Steam Burst
 
-![Happening: the Steam Burst](steam-burst.jpg)
+<a href="steam-burst-p.jpg"><img src="steam-burst-p.jpg" height="180" alt="Happening: the Steam Burst, portrait 402x874"></a> <a href="steam-burst-l.jpg"><img src="steam-burst-l.jpg" height="180" alt="Happening: the Steam Burst, landscape 874x402"></a> <a href="steam-burst-d.jpg"><img src="steam-burst-d.jpg" height="180" alt="Happening: the Steam Burst, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
 
 - **What:** Steam and a welder's flare glowing white beside the Courier in the foundry, the Steam Burst's tracker ("Cut down the welders in the steam") at the right.
 - **Where:** The Rust Foundry, level 2.
@@ -167,7 +201,9 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 
 ## Happening: Typhoon Signal No. 10
 
-![Happening: Typhoon Signal No. 10](typhoon-signal.jpg)
+<a href="typhoon-signal-p.jpg"><img src="typhoon-signal-p.jpg" height="180" alt="Happening: Typhoon Signal No. 10, portrait 402x874"></a> <a href="typhoon-signal-l.jpg"><img src="typhoon-signal-l.jpg" height="180" alt="Happening: Typhoon Signal No. 10, landscape 874x402"></a> <a href="typhoon-signal-d.jpg"><img src="typhoon-signal-d.jpg" height="180" alt="Happening: Typhoon Signal No. 10, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
 
 - **What:** Typhoon Signal No. 10's tracker ("Silence the monks calling the storm") over the Antenna Forest, the rain driving across the masts.
 - **Where:** The Antenna Forest, level 9.
@@ -175,7 +211,9 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 
 ## A Dragon Seal
 
-![A Dragon Seal](dragon-seal.jpg)
+<a href="dragon-seal-p.jpg"><img src="dragon-seal-p.jpg" height="180" alt="A Dragon Seal, portrait 402x874"></a> <a href="dragon-seal-l.jpg"><img src="dragon-seal-l.jpg" height="180" alt="A Dragon Seal, landscape 874x402"></a> <a href="dragon-seal-d.jpg"><img src="dragon-seal-d.jpg" height="180" alt="A Dragon Seal, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
 
 - **What:** The Dragon Seal's marker at the Market Cross ahead of the Courier, the level's banner 燈籠夜市 LANTERN MARKET, "Discovered", overhead.
 - **Where:** The Dragon Seal at the Market Cross, level 4.
@@ -183,7 +221,9 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 
 ## A mini dungeon's door
 
-![A mini dungeon's door](dungeon-door.jpg)
+<a href="dungeon-door-p.jpg"><img src="dungeon-door-p.jpg" height="180" alt="A mini dungeon's door, portrait 402x874"></a> <a href="dungeon-door-l.jpg"><img src="dungeon-door-l.jpg" height="180" alt="A mini dungeon's door, landscape 874x402"></a> <a href="dungeon-door-d.jpg"><img src="dungeon-door-d.jpg" height="180" alt="A mini dungeon's door, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
 
 - **What:** The breach in the drowned fort's wall, its banner 寨缺 FORT BREACH, "Discovered", over the Sump's dark street.
 - **Where:** The breach in the drowned fort's wall, level 1.
@@ -191,7 +231,9 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 
 ## Loot from a kill
 
-![Loot from a kill](loot.jpg)
+<a href="loot-p.jpg"><img src="loot-p.jpg" height="180" alt="Loot from a kill, portrait 402x874"></a> <a href="loot-l.jpg"><img src="loot-l.jpg" height="180" alt="Loot from a kill, landscape 874x402"></a> <a href="loot-d.jpg"><img src="loot-d.jpg" height="180" alt="Loot from a kill, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
 
 - **What:** The hit that drops a Market Tough: damage numbers, the body falling, and its XP and cash in the left-hand feed.
 - **Where:** The Lantern Market, level 4, as a Market Tough falls.
@@ -199,7 +241,9 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 
 ## Drinking a remedy
 
-![Drinking a remedy](heal.jpg)
+<a href="heal-p.jpg"><img src="heal-p.jpg" height="180" alt="Drinking a remedy, portrait 402x874"></a> <a href="heal-l.jpg"><img src="heal-l.jpg" height="180" alt="Drinking a remedy, landscape 874x402"></a> <a href="heal-d.jpg"><img src="heal-d.jpg" height="180" alt="Drinking a remedy, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
 
 - **What:** An Egg Tart eaten at 40% health: the "+ Egg Tart" toast in green and green sparks round the Courier's feet.
 - **Where:** Nine Dragon Square, level 5, at 40% health.

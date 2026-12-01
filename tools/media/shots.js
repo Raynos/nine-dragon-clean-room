@@ -622,7 +622,7 @@ MEDIA_SHOTS.push(
     const f = A.floorY(6);
     M.cam({ pos: [-30, f + 6, 30], at: [0, f - 100, 0], fov: 72 });
     await M.secs(1.5);
-  }, ['Straight down over the rim\'s railing: the Heart Pavilion\'s roof on level 5 far below, the Throat\'s walls lit with the windows of the levels between.', 'The Throat\'s south rim on the Teahouse Terraces, level 6, looking down.', 'Only the level you stand on is built in full; the others show as lit shaft impostors (City in src/world/city.ts, shaft.ts).']),
+  }, ['Straight down over the rim\'s railing: the Heart Pavilion\'s roof on level 5 far below, the Throat\'s walls lit with the windows of the levels between.', 'The Throat\'s south rim on the Teahouse Terraces, level 6, looking down; the wide takes look from just inside the railing, over the well itself.', 'Only the level you stand on is built in full; the others show as lit shaft impostors (City in src/world/city.ts, shaft.ts).'], { lens: { l: { pos: [-25, 283, 25] }, d: { pos: [-25, 283, 25] } } }),
   // ---- the world's life
   FE('crowd', 'The market crowd', async (M, A) => {
     A.clear(); A.story('mq05_red_pole'); A.natural(true);
