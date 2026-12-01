@@ -17,11 +17,13 @@ const MS = {
   ang(x, z, tx, tz) { return Math.atan2(tx - x, tz - z); },
   /**
    * The hero on `level` at (x, z), facing (tx, tz), the game's camera behind.
-   * o: story (main quest id), dy (height of the deck above the floor), pitch,
+   * o: stand ([x, z] in place of x, z, say for one view), story (main quest id),
+   * dy (height of the deck above the floor), pitch,
    * zoom, turn (camera yaw offset), secs, keepFoes, natural.
    */
   async stand(M, A, level, x, z, tx, tz, o = {}) {
     o = M.lens(o);
+    if (o.stand) [x, z] = o.stand;
     if (!o.keepFoes) A.clear();
     A.story(o.story ?? STAGE[level]);
     if (o.natural) A.natural(true);
@@ -131,7 +133,7 @@ const MEDIA_SHOTS = [
     ['The Songbird Garden: round-crowned trees and low stone tables on a wet terrace, cages lit among the branches.', 'The Songbird Garden, level 6 (-140, 60).', '"Opera, songbirds and tea above the noise" (LEVELS, src/core/constants.ts).']),
   Z('cloud-mist-teahouse', 'The Cloud-Mist Teahouse, dry', (M, A) => MS.spot(M, A, 'cloud_mist', -12, 10, { weather: 'dry' }),
     ['The Cloud-Mist Teahouse terrace with the rain held off: big parasols over the tables and a long lit tea hall behind.', 'Cloud-Mist Teahouse, level 6 (110, -40), with the rain held off.', 'Tea Master Lu teaches the umbrella glide here (mq08_umbrella); dry is the lightest Weather kind (src/core/weather.ts).'], { weather: 'dry' }),
-  Z('the-leap', 'The Leap, a plank over the Throat', (M, A) => MS.stand(M, A, 6, -42, -42, 0, 0, { pitch: -0.25, zoom: 1.3 }),
+  Z('the-leap', 'The Leap, a plank over the Throat', (M, A) => MS.stand(M, A, 6, -42, -42, 0, 0, { pitch: -0.25, zoom: 1.3, l: { stand: [-37, -37] }, d: { stand: [-37, -37] } }),
     ['The Leap: a red and white plank sticking out over the Throat\'s rim, the terrace\'s red railings and the far side of the well across the gap.', 'The Leap, level 6, from (-42, -42) looking toward the Throat\'s centre.', '"The freefall: dive a well through level after level" (ZONE-DESCRIPTION.md); the dive starts here in mq09_dive.']),
   Z('calligrapher', 'The Calligrapher\'s Studio', (M, A) => MS.spot(M, A, 'calligrapher', 8, 16),
     ['The Calligrapher\'s Studio, a low red-pillared house with paper screens, and a grapple marker on its roof.', 'The Calligrapher\'s Studio, level 6 (-60, -150).', 'The seal-carver who reads the dragon seals (src/game/data/places.ts).']),
@@ -151,7 +153,7 @@ const MEDIA_SHOTS = [
   // ============================================================ level 7, Rail City
   Z('southern-cross-station', 'Southern Cross Station', (M, A) => MS.spot(M, A, 'station_south', 0, 8, { at: [0, 60], pitch: 0.02 }),
     ['Southern Cross Station\'s deck: blue-lit platforms under the rail beam, cyan neon signs and the rail city\'s towers in the rain.', 'Southern Cross Station, level 7 (0, 97.5), on its deck 14 m above the street.', '"The monorail runs through a tower: ride it, or fight on its roof" (ZONE-DESCRIPTION.md).']),
-  Z('needle-tower', 'The Needle Tower', (M, A) => MS.spot(M, A, 'needle_tower', 0, 14, { pitch: 0.3, zoom: 1.4 }),
+  Z('needle-tower', 'The Needle Tower', (M, A) => MS.spot(M, A, 'needle_tower', 0, 14, { pitch: 0.3, zoom: 1.4, l: { fov: 74, pitch: 0.42 }, d: { fov: 74, pitch: 0.42 } }),
     ['The Needle Tower\'s blue wall of lit windows rising straight up from the deck, the monorail beam crossing it in red light.', 'On the deck below the Needle Tower, level 7, 14 m south of (92, -92).', '"Climbing like Chongqing, where a monorail runs through a tower" (ZONE-DESCRIPTION.md).']),
   Z('rail-depot', 'The Rail Depot', (M, A) => MS.spot(M, A, 'depot', 12, -14),
     ['The Rail Depot yard: a long cyan-edged platform, a signal lamp and the depot shed in blue light.', 'The Rail Depot, level 7 (-160, 152).', 'Iron Rail gang turf, level 8-9 (src/game/data/places.ts).']),
@@ -163,8 +165,8 @@ const MEDIA_SHOTS = [
     ['The Great Furnace: rust-red stacks and walls in orange heat light, lightning-yellow cracks of fire across the sky screen.', 'The Great Furnace, level 2 (-106, -60).', '"Pumps, furnaces and the heat of nine cities" (LEVELS); the furnace is the centre of mq15_furnace.']),
   Z('pump-hall', 'The Pump Hall', (M, A) => MS.spot(M, A, 'pump_hall', -12, 16, { pitch: 0.14 }),
     ['The Pump Hall: huge rust tanks under the fire-cracked sky, Chief Engineer Ma\'s quest mark at its door.', 'The Pump Hall, level 2 (120, 76).', 'The pumps that hold the black water down (src/game/data/places.ts).']),
-  Z('scrapyard', 'The Scrapyard', (M, A) => MS.spot(M, A, 'scrapyard', 10, -20),
-    ['The Scrapyard: dark heaps and lamp posts in the orange haze, Magpie the scavenger waiting by her stall.', 'The Scrapyard, level 2 (-60, 150).', 'Scavenger mechs, level 10-11 (src/game/data/spawns.ts).']),
+  Z('scrapyard', 'The Scrapyard', (M, A) => MS.spot(M, A, 'scrapyard', 10, -20, { l: { pitch: -0.2, turn: -0.9 }, d: { pitch: -0.2, turn: -0.9 } }),
+    ['The Scrapyard: dark heaps and lamp posts in the orange haze, Magpie the scavenger waiting by her stall.', 'The Scrapyard, level 2 (-60, 150). The wide takes swing the camera left, off a heap behind the Courier, so Magpie is at the frame\'s edge there.', 'Scavenger mechs, level 10-11 (src/game/data/spawns.ts).']),
   Z('old-ties-forge', 'Old Tie\'s Forge', (M, A) => MS.spot(M, A, 'smith', -4, 14),
     ['Old Tie\'s Forge: a long red lattice workshop under a green neon sign, a brazier glowing on the right.', 'Old Tie\'s Forge, level 2 (40, -60).', 'The weaponsmith: weapon upgrades (menus smith screen, src/ui/menus.ts).']),
   Z('coolant-canal', 'The Coolant Canal', (M, A) => MS.spot(M, A, 'coolant_canal', -16, 6, { pitch: -0.1 }),
@@ -177,15 +179,15 @@ const MEDIA_SHOTS = [
     ['Under the Glass Teahouse\'s amber eave, round tables on the pale terrace and Lady Bai\'s quest mark.', 'The Glass Teahouse, level 8 (-100, 48).', 'The rich level\'s teahouse and shop (shop_glass, src/game/data/shops.ts).']),
   Z('star-observatory', 'The Star Observatory', (M, A) => MS.spot(M, A, 'observatory', -6, 18, { pitch: 0.12 }),
     ['The Star Observatory\'s brass armillary sphere on its plinth, the astronomer by it, under a violet sky screen.', 'The Star Observatory, level 8 (114, -112).', 'A brass armillary sphere under the aurora sky screen (src/game/data/places.ts).']),
-  Z('under-the-pagoda', 'Under the Pagoda', (M, A) => MS.spot(M, A, 'pagoda_root', 0, 18, { at: [0, 0], pitch: 0.42, zoom: 1.1 }),
-    ['The server pagoda filling the frame: tiers of cyan and magenta server lights hung over the Throat, its spiral ramp lit.', 'The Throat rim on level 8 (0, 46), looking up at the server pagoda.', '"A pagoda of humming servers hung under the crown" (ZONE-DESCRIPTION.md); PAGODA in src/world/rail.ts.']),
+  Z('under-the-pagoda', 'Under the Pagoda', (M, A) => MS.spot(M, A, 'pagoda_root', 0, 18, { at: [0, 0], pitch: 0.42, zoom: 1.1, l: { turn: -0.35, zoom: 1.4 }, d: { turn: -0.35, zoom: 1.4 } }),
+    ['The server pagoda filling the frame: tiers of cyan and magenta server lights hung over the Throat, its spiral ramp lit.', 'The Throat rim on level 8 (0, 46), looking up at the server pagoda; the wide takes turn so the pagoda stands beside the Courier.', '"A pagoda of humming servers hung under the crown" (ZONE-DESCRIPTION.md); PAGODA in src/world/rail.ts.']),
   Z('porcelain-barracks', 'The Porcelain Barracks', (M, A) => MS.spot(M, A, 'barracks', 16, 4),
     ['The Porcelain Barracks: a white wall and parade of porcelain urns, a lit tower behind.', 'The Porcelain Barracks, level 8 (-170, -40).', 'The porcelain android guards, level 10-12 (src/game/data/places.ts).']),
 
   // ============================================================ level 1, the Sump
   Z('sump-dock', 'The Sump Dock', (M, A) => MS.spot(M, A, 'sump_dock', 0, 14, { pitch: 0.06 }),
     ['The Sump Dock: dark planks over the black water, warm lamps along the shore and the Throat\'s underside overhead.', 'The Sump Dock, level 1 (0, 70), at the foot of the Throat.', '"From black water to an antenna crown" (ZONE-DESCRIPTION.md); the Sump is the bottom level.']),
-  Z('fort-gate', 'The gate of the drowned fort', (M, A) => MS.spot(M, A, 'fort_gate', 18, 10, { pitch: 0.12 }),
+  Z('fort-gate', 'The gate of the drowned fort', (M, A) => MS.spot(M, A, 'fort_gate', 18, 10, { pitch: 0.12, l: { turn: -0.6 }, d: { turn: -0.6 } }),
     ['A stall front of gold-lit panels beside the Fort Gate road, green neon above it, the Sump\'s dark ceiling over all.', 'The Fort Gate, level 1 (-58, -133).', '"The old stone fort the whole city was built on, still standing in the black water of the sump" (ZONE-DESCRIPTION.md).']),
   Z('golden-carp', 'The Golden Carp, moored in the black water', (M, A) => MS.spot(M, A, 'gangway', -14, 0, { pitch: -0.1, zoom: 1.4 }),
     ['Weak: a dark Sump lane of red-walled houses and lanterns leading to the gangway; the restaurant itself is out of frame (its golden lens has it).', 'Beside the Golden Carp Gangway, level 1, 14 m west of (112, 112).', '"A gilded floating restaurant as big as a palace, moored in the black water" (ZONE-DESCRIPTION.md).']),
