@@ -702,7 +702,7 @@ MEDIA_SHOTS.push(
   CB('elite-ossuary', 'Elite: the Elder of the Ossuary', 3, ['ossuary_elder'], lineup({ r: 6, zoom: 1.2, turn: 0.28, pitch: 0.06 }), null,
     ['The Elder of the Ossuary in its robe on the green street, its long bar labelled.', 'Paper Offering Street, level 3.', 'The elite of mq11_ossuary (src/game/data/enemies.ts).']),
   CB('elite-slag-king', 'Elite: the Slag King', 2, ['slag_king'], lineup({ r: 6, zoom: 1.2, turn: 0.28, pitch: 0.06, at: [40, -40, Math.PI] }), null,
-    ['Weak: the Slag King, White Hot, in the foundry\'s orange light; his name and bar show, but he stands half behind the Courier.', 'The Rust Foundry, level 2 (40, -40).', 'The foundry\'s elite welder (src/game/data/enemies.ts).']),
+    ['Weak: in portrait the Slag King, White Hot, stands half behind the Courier in the foundry\'s orange light; in landscape and desktop he stands clear beside him, his name and bar over him.', 'The Rust Foundry, level 2 (40, -40).', 'The foundry\'s elite welder (src/game/data/enemies.ts).']),
   CB('elite-hollow-emperor', 'Elite: the Hollow Emperor', 9, ['hollow_emperor'], lineup({ r: 6, zoom: 1.2, turn: 0.28, pitch: 0.08, level: 20, story: 'mq22_nine_coils' }), null,
     ['The Hollow Emperor, a robed elite, among the masts of the Crown, its level-20 bar labelled.', 'The Antenna Forest, level 9.', 'An endgame elite on the Crown (src/game/data/enemies.ts).']),
   // ---- bosses
@@ -718,7 +718,7 @@ MEDIA_SHOTS.push(
   { id: 'combat/dragon', title: 'The Dragon of Nine Coils', keep: true,
     async setup(M, A) { await BOSS.dragon(M, A); await M.secs(7); BOSS.face(M, A, { pitch: 0.3, zoom: 1.6 }); await M.frames(2); },
     what: 'The Dragon of Nine Coils, a long coiled body of red and cyan light, wrapping past the Courier on the Dragon Crown, the card 九龍 DRAGON OF NINE COILS, "Cut it apart".', where: 'The Dragon Crown, level 9, 34 m over the Crown (0, 472, 0), in the typhoon.', why: 'The final boss (mq22_nine_coils; src/core/dragon.ts).' },
-  { id: 'combat/dragon-strike', title: 'The Dragon of Nine Coils, a lightning strike', keep: true,
+  { id: 'combat/dragon-close', title: 'The Dragon of Nine Coils, close', keep: true,
     async setup(M, A) { await BOSS.dragon(M, A); await M.secs(9); BOSS.face(M, A, { pitch: 0.3, zoom: 1.8, turn: 0.35 }); await M.frames(2); },
-    what: 'The dragon\'s head and coils over the Crown\'s ring two seconds later, a lightning strike flashing white beside the Courier, its bar across the top; the red at the screen\'s edges is the hurt vignette.', where: 'The Dragon Crown, level 9.', why: 'The typhoon\'s lightning is part of the fight (src/core/dragon.ts).' },
+    what: 'Two seconds on, the dragon\'s head swung in close over the Courier: gold horns, red fins and its cyan spine lit, a white glare at its brow, the name card fading under its bar.', where: 'The Dragon Crown, level 9.', why: 'It "circles in the storm, rakes the ring with its length, breathes lightning, and brings its head down on you" (src/core/dragon.ts).' },
 );
