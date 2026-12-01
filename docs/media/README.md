@@ -45,9 +45,9 @@ caption says so and starts "Weak:".
 | [clips/](clips/README.md)       | Gameplay videos, 10 s or less         |
 | [trailer/](trailer/README.md)   | Two trailers, landscape and portrait  |
 
-In all: 170 stills (zone 46, golden 18, hud 56 of which 20 portrait,
-19 landscape, 15 desktop and 2 single-view, combat 28, features 22),
-18 clips and 4 trailers, about 78 MB.
+In all: 136 stills (zone 46, golden 18, hud 22, combat 28, features
+22), each shot in portrait, landscape and desktop, so 408 takes; 18
+clips and 4 trailers; about 107 MB.
 
 ## What is not here yet
 
@@ -69,6 +69,10 @@ In all: 170 stills (zone 46, golden 18, hud 56 of which 20 portrait,
   (clips/dragon-line, marked Weak); a cleaner arrival needs a lens
   placed after the level loads, at the dock the game picks.
 
+## Single-view shots
+
+None. Every still has a portrait, a landscape and a desktop take.
+
 ## Below the floor
 
 None. Every section is at or above its floor.
@@ -89,12 +93,18 @@ offline context behind a hand-wound clock, also page-side
 
 ## How it was shot
 
-Everything here was shot from the production build of commit
-`401dbe5`, served locally, on 2026-11-30.
+The stills were shot from the production build of commit `344f9b5`,
+served locally, on 2026-12-01; the clips and trailers from commit
+`401dbe5` on 2026-11-30. The game's code is the same at both: the
+commits between them add only this library.
 
-- **Stills** are JPEG quality 80 at phone size: 402x874 portrait,
-  874x402 landscape (both rendered at device ratio 2 and scaled down),
-  1440x900 desktop.
+- **Stills** are shot three times, once per layout, each with that
+  layout's own HUD: 402x874 portrait and 874x402 landscape (both
+  rendered at device ratio 2 and scaled down), and 1440x900 desktop,
+  JPEG quality 80. Golden frames keep the HUD off in all three; their
+  lenses are framed for landscape and open to a 72 degree field of
+  view in portrait. Each section README shows a shot's three takes in
+  one row; click a take for its full size.
 - **Clips** are frame-stepped: the page runs on a fixed 60 Hz clock
   (`tools/media/init.js`, with `performance.now` and `Date.now` on
   that clock too), the shooter freezes the game every two simulation
@@ -133,6 +143,7 @@ node tools/media/serve.mjs --dir "$TMPDIR/media-build/dist" \
 #    slows after about 40 page loads, so shoot a section at a time.
 node tools/media/shoot.mjs list            # every id
 node tools/media/shoot.mjs --url http://127.0.0.1:27330 zone/ hud/bag
+node tools/media/shoot.mjs --url http://127.0.0.1:27330 --view d golden/
 
 # 3. captions: edit shots.js / clips.js after looking, then
 node tools/media/readme.mjs
@@ -156,4 +167,4 @@ what its caption says.
 
 Sizes: this folder is in git, so keep stills at phone resolution (JPEG
 q80), clips under about 3 MB each, trailers under 15 MB, and the whole
-folder under 80 MB.
+folder under 120 MB.
