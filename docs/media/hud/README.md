@@ -31,9 +31,7 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 
 ## The title card
 
-![The title card, portrait 402x874](title-p.jpg) ![The title card, landscape 874x402](title-l.jpg)
-
-![The title card, desktop 1440x900](title-d.jpg)
+<a href="title-p.jpg"><img src="title-p.jpg" height="180" alt="The title card, portrait 402x874"></a> <a href="title-l.jpg"><img src="title-l.jpg" height="180" alt="The title card, landscape 874x402"></a> <a href="title-d.jpg"><img src="title-d.jpg" height="180" alt="The title card, desktop 1440x900"></a>
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
@@ -43,9 +41,7 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 
 ## Exploring: the HUD at rest
 
-![Exploring: the HUD at rest, portrait 402x874](explore-p.jpg) ![Exploring: the HUD at rest, landscape 874x402](explore-l.jpg)
-
-![Exploring: the HUD at rest, desktop 1440x900](explore-d.jpg)
+<a href="explore-p.jpg"><img src="explore-p.jpg" height="180" alt="Exploring: the HUD at rest, portrait 402x874"></a> <a href="explore-l.jpg"><img src="explore-l.jpg" height="180" alt="Exploring: the HUD at rest, landscape 874x402"></a> <a href="explore-d.jpg"><img src="explore-d.jpg" height="180" alt="Exploring: the HUD at rest, desktop 1440x900"></a>
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
@@ -55,9 +51,7 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 
 ## In a fight
 
-![In a fight, portrait 402x874](combat-p.jpg) ![In a fight, landscape 874x402](combat-l.jpg)
-
-![In a fight, desktop 1440x900](combat-d.jpg)
+<a href="combat-p.jpg"><img src="combat-p.jpg" height="180" alt="In a fight, portrait 402x874"></a> <a href="combat-l.jpg"><img src="combat-l.jpg" height="180" alt="In a fight, landscape 874x402"></a> <a href="combat-d.jpg"><img src="combat-d.jpg" height="180" alt="In a fight, desktop 1440x900"></a>
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
@@ -67,9 +61,7 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 
 ## First person with the crossbow
 
-![First person with the crossbow, portrait 402x874](crossbow-aim-p.jpg) ![First person with the crossbow, landscape 874x402](crossbow-aim-l.jpg)
-
-![First person with the crossbow, desktop 1440x900](crossbow-aim-d.jpg)
+<a href="crossbow-aim-p.jpg"><img src="crossbow-aim-p.jpg" height="180" alt="First person with the crossbow, portrait 402x874"></a> <a href="crossbow-aim-l.jpg"><img src="crossbow-aim-l.jpg" height="180" alt="First person with the crossbow, landscape 874x402"></a> <a href="crossbow-aim-d.jpg"><img src="crossbow-aim-d.jpg" height="180" alt="First person with the crossbow, desktop 1440x900"></a>
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
@@ -79,9 +71,7 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 
 ## A dungeon boss and its bar
 
-![A dungeon boss and its bar, portrait 402x874](boss-p.jpg) ![A dungeon boss and its bar, landscape 874x402](boss-l.jpg)
-
-![A dungeon boss and its bar, desktop 1440x900](boss-d.jpg)
+<a href="boss-p.jpg"><img src="boss-p.jpg" height="180" alt="A dungeon boss and its bar, portrait 402x874"></a> <a href="boss-l.jpg"><img src="boss-l.jpg" height="180" alt="A dungeon boss and its bar, landscape 874x402"></a> <a href="boss-d.jpg"><img src="boss-d.jpg" height="180" alt="A dungeon boss and its bar, desktop 1440x900"></a>
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
@@ -91,9 +81,7 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 
 ## A conversation
 
-![A conversation, portrait 402x874](dialogue-p.jpg) ![A conversation, landscape 874x402](dialogue-l.jpg)
-
-![A conversation, desktop 1440x900](dialogue-d.jpg)
+<a href="dialogue-p.jpg"><img src="dialogue-p.jpg" height="180" alt="A conversation, portrait 402x874"></a> <a href="dialogue-l.jpg"><img src="dialogue-l.jpg" height="180" alt="A conversation, landscape 874x402"></a> <a href="dialogue-d.jpg"><img src="dialogue-d.jpg" height="180" alt="A conversation, desktop 1440x900"></a>
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
@@ -103,9 +91,7 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 
 ## The bag
 
-![The bag, portrait 402x874](bag-p.jpg) ![The bag, landscape 874x402](bag-l.jpg)
-
-![The bag, desktop 1440x900](bag-d.jpg)
+<a href="bag-p.jpg"><img src="bag-p.jpg" height="180" alt="The bag, portrait 402x874"></a> <a href="bag-l.jpg"><img src="bag-l.jpg" height="180" alt="The bag, landscape 874x402"></a> <a href="bag-d.jpg"><img src="bag-d.jpg" height="180" alt="The bag, desktop 1440x900"></a>
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
@@ -115,9 +101,7 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 
 ## The quest log
 
-![The quest log, portrait 402x874](quests-p.jpg) ![The quest log, landscape 874x402](quests-l.jpg)
-
-![The quest log, desktop 1440x900](quests-d.jpg)
+<a href="quests-p.jpg"><img src="quests-p.jpg" height="180" alt="The quest log, portrait 402x874"></a> <a href="quests-l.jpg"><img src="quests-l.jpg" height="180" alt="The quest log, landscape 874x402"></a> <a href="quests-d.jpg"><img src="quests-d.jpg" height="180" alt="The quest log, desktop 1440x900"></a>
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
@@ -127,9 +111,7 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 
 ## The map
 
-![The map, portrait 402x874](map-p.jpg) ![The map, landscape 874x402](map-l.jpg)
-
-![The map, desktop 1440x900](map-d.jpg)
+<a href="map-p.jpg"><img src="map-p.jpg" height="180" alt="The map, portrait 402x874"></a> <a href="map-l.jpg"><img src="map-l.jpg" height="180" alt="The map, landscape 874x402"></a> <a href="map-d.jpg"><img src="map-d.jpg" height="180" alt="The map, desktop 1440x900"></a>
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
@@ -139,9 +121,7 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 
 ## Choosing a Dragon Line dock
 
-![Choosing a Dragon Line dock, portrait 402x874](dragon-line-p.jpg) ![Choosing a Dragon Line dock, landscape 874x402](dragon-line-l.jpg)
-
-![Choosing a Dragon Line dock, desktop 1440x900](dragon-line-d.jpg)
+<a href="dragon-line-p.jpg"><img src="dragon-line-p.jpg" height="180" alt="Choosing a Dragon Line dock, portrait 402x874"></a> <a href="dragon-line-l.jpg"><img src="dragon-line-l.jpg" height="180" alt="Choosing a Dragon Line dock, landscape 874x402"></a> <a href="dragon-line-d.jpg"><img src="dragon-line-d.jpg" height="180" alt="Choosing a Dragon Line dock, desktop 1440x900"></a>
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
@@ -151,9 +131,7 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 
 ## A shop
 
-![A shop, portrait 402x874](shop-p.jpg) ![A shop, landscape 874x402](shop-l.jpg)
-
-![A shop, desktop 1440x900](shop-d.jpg)
+<a href="shop-p.jpg"><img src="shop-p.jpg" height="180" alt="A shop, portrait 402x874"></a> <a href="shop-l.jpg"><img src="shop-l.jpg" height="180" alt="A shop, landscape 874x402"></a> <a href="shop-d.jpg"><img src="shop-d.jpg" height="180" alt="A shop, desktop 1440x900"></a>
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
@@ -163,9 +141,7 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 
 ## The smith's upgrades
 
-![The smith's upgrades, portrait 402x874](smith-p.jpg) ![The smith's upgrades, landscape 874x402](smith-l.jpg)
-
-![The smith's upgrades, desktop 1440x900](smith-d.jpg)
+<a href="smith-p.jpg"><img src="smith-p.jpg" height="180" alt="The smith's upgrades, portrait 402x874"></a> <a href="smith-l.jpg"><img src="smith-l.jpg" height="180" alt="The smith's upgrades, landscape 874x402"></a> <a href="smith-d.jpg"><img src="smith-d.jpg" height="180" alt="The smith's upgrades, desktop 1440x900"></a>
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
@@ -175,9 +151,7 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 
 ## The Bounty Wall
 
-![The Bounty Wall, portrait 402x874](bounty-wall-p.jpg) ![The Bounty Wall, landscape 874x402](bounty-wall-l.jpg)
-
-![The Bounty Wall, desktop 1440x900](bounty-wall-d.jpg)
+<a href="bounty-wall-p.jpg"><img src="bounty-wall-p.jpg" height="180" alt="The Bounty Wall, portrait 402x874"></a> <a href="bounty-wall-l.jpg"><img src="bounty-wall-l.jpg" height="180" alt="The Bounty Wall, landscape 874x402"></a> <a href="bounty-wall-d.jpg"><img src="bounty-wall-d.jpg" height="180" alt="The Bounty Wall, desktop 1440x900"></a>
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
@@ -187,9 +161,7 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 
 ## Paused: settings
 
-![Paused: settings, portrait 402x874](settings-p.jpg) ![Paused: settings, landscape 874x402](settings-l.jpg)
-
-![Paused: settings, desktop 1440x900](settings-d.jpg)
+<a href="settings-p.jpg"><img src="settings-p.jpg" height="180" alt="Paused: settings, portrait 402x874"></a> <a href="settings-l.jpg"><img src="settings-l.jpg" height="180" alt="Paused: settings, landscape 874x402"></a> <a href="settings-d.jpg"><img src="settings-d.jpg" height="180" alt="Paused: settings, desktop 1440x900"></a>
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
@@ -199,11 +171,9 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 
 ## Something to use: the interact prompt
 
-![Something to use: the interact prompt, portrait 402x874](interact-prompt-p.jpg)
+<a href="interact-prompt-p.jpg"><img src="interact-prompt-p.jpg" height="180" alt="Something to use: the interact prompt, portrait 402x874"></a> <a href="interact-prompt-l.jpg"><img src="interact-prompt-l.jpg" height="180" alt="Something to use: the interact prompt, landscape 874x402"></a> <a href="interact-prompt-d.jpg"><img src="interact-prompt-d.jpg" height="180" alt="Something to use: the interact prompt, desktop 1440x900"></a>
 
-![Something to use: the interact prompt, desktop 1440x900](interact-prompt-d.jpg)
-
-(portrait 402x874; desktop 1440x900)
+(portrait 402x874; landscape 874x402; desktop 1440x900)
 
 - **What:** At the dock: the touch HUD grows a hand button labelled "Call the Dragon Line" next to the hero; desktop shows a key prompt with the same words.
 - **Where:** At the Dragon Line dock on level 5 (38, -38).
@@ -211,9 +181,9 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 
 ## A grapple point in reach
 
-![A grapple point in reach, portrait 402x874](grapple-reticle-p.jpg) ![A grapple point in reach, landscape 874x402](grapple-reticle-l.jpg)
+<a href="grapple-reticle-p.jpg"><img src="grapple-reticle-p.jpg" height="180" alt="A grapple point in reach, portrait 402x874"></a> <a href="grapple-reticle-l.jpg"><img src="grapple-reticle-l.jpg" height="180" alt="A grapple point in reach, landscape 874x402"></a> <a href="grapple-reticle-d.jpg"><img src="grapple-reticle-d.jpg" height="180" alt="A grapple point in reach, desktop 1440x900"></a>
 
-(portrait 402x874; landscape 874x402)
+(portrait 402x874; landscape 874x402; desktop 1440x900)
 
 - **What:** Looking up from the square: a green grapple marker sits on a hookable point, the 鉤 button lit.
 - **Where:** Nine Dragon Square, level 5, looking up at the canopy and the buildings around it.
@@ -221,9 +191,9 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 
 ## Arriving on a level: the area banner
 
-![Arriving on a level: the area banner, portrait 402x874](area-banner-p.jpg) ![Arriving on a level: the area banner, landscape 874x402](area-banner-l.jpg)
+<a href="area-banner-p.jpg"><img src="area-banner-p.jpg" height="180" alt="Arriving on a level: the area banner, portrait 402x874"></a> <a href="area-banner-l.jpg"><img src="area-banner-l.jpg" height="180" alt="Arriving on a level: the area banner, landscape 874x402"></a> <a href="area-banner-d.jpg"><img src="area-banner-d.jpg" height="180" alt="Arriving on a level: the area banner, desktop 1440x900"></a>
 
-(portrait 402x874; landscape 874x402)
+(portrait 402x874; landscape 874x402; desktop 1440x900)
 
 - **What:** The area banner: 夜市, LANTERN MARKET and "Level 4 of 9" across the top of the screen over the market's lanterns.
 - **Where:** The Lantern Market, level 4, as a player arrives.
@@ -231,7 +201,9 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 
 ## Level up
 
-![Level up](level-up.jpg)
+<a href="level-up-p.jpg"><img src="level-up-p.jpg" height="180" alt="Level up, portrait 402x874"></a> <a href="level-up-l.jpg"><img src="level-up-l.jpg" height="180" alt="Level up, landscape 874x402"></a> <a href="level-up-d.jpg"><img src="level-up-d.jpg" height="180" alt="Level up, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
 
 - **What:** The level-up banner: 升, LEVEL 3, "The Stack feels smaller", over the square, with +206 XP in the feed.
 - **Where:** Nine Dragon Square, level 5, at the moment of a level up.
@@ -239,9 +211,9 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 
 ## A happening: the blackout
 
-![A happening: the blackout, portrait 402x874](blackout-p.jpg) ![A happening: the blackout, landscape 874x402](blackout-l.jpg)
+<a href="blackout-p.jpg"><img src="blackout-p.jpg" height="180" alt="A happening: the blackout, portrait 402x874"></a> <a href="blackout-l.jpg"><img src="blackout-l.jpg" height="180" alt="A happening: the blackout, landscape 874x402"></a> <a href="blackout-d.jpg"><img src="blackout-d.jpg" height="180" alt="A happening: the blackout, desktop 1440x900"></a>
 
-(portrait 402x874; landscape 874x402)
+(portrait 402x874; landscape 874x402; desktop 1440x900)
 
 - **What:** The Blackout's tracker card under the quest card ("Put down the jiangshi before the lights return"), with the street's neon dark and jiangshi coming in.
 - **Where:** Paper Offering Street, level 3, a few seconds into the Blackout.
@@ -249,7 +221,9 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 
 ## Low health
 
-![Low health](low-health.jpg)
+<a href="low-health-p.jpg"><img src="low-health-p.jpg" height="180" alt="Low health, portrait 402x874"></a> <a href="low-health-l.jpg"><img src="low-health-l.jpg" height="180" alt="Low health, landscape 874x402"></a> <a href="low-health-d.jpg"><img src="low-health-d.jpg" height="180" alt="Low health, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
 
 - **What:** The health bar nearly empty (20 of 113) and drained red, on the square.
 - **Where:** Nine Dragon Square, level 5, with health under 30%.
@@ -257,9 +231,9 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 
 ## Defeated
 
-![Defeated, portrait 402x874](defeated-p.jpg) ![Defeated, landscape 874x402](defeated-l.jpg)
+<a href="defeated-p.jpg"><img src="defeated-p.jpg" height="180" alt="Defeated, portrait 402x874"></a> <a href="defeated-l.jpg"><img src="defeated-l.jpg" height="180" alt="Defeated, landscape 874x402"></a> <a href="defeated-d.jpg"><img src="defeated-d.jpg" height="180" alt="Defeated, desktop 1440x900"></a>
 
-(portrait 402x874; landscape 874x402)
+(portrait 402x874; landscape 874x402; desktop 1440x900)
 
 - **What:** The death card: a red 敗 and THE STACK TAKES YOU over the darkened screen, the hero's hat lying on the stone.
 - **Where:** Nine Dragon Square, level 5, after the hero falls.
@@ -267,9 +241,9 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 
 ## The ending card
 
-![The ending card, portrait 402x874](ending-p.jpg) ![The ending card, landscape 874x402](ending-l.jpg)
+<a href="ending-p.jpg"><img src="ending-p.jpg" height="180" alt="The ending card, portrait 402x874"></a> <a href="ending-l.jpg"><img src="ending-l.jpg" height="180" alt="The ending card, landscape 874x402"></a> <a href="ending-d.jpg"><img src="ending-d.jpg" height="180" alt="The ending card, desktop 1440x900"></a>
 
-(portrait 402x874; landscape 874x402)
+(portrait 402x874; landscape 874x402; desktop 1440x900)
 
 - **What:** The ending card: 九龍歸一, THE NINE DRAGONS SLEEP, a line of story, the run's stats (level, time, put down, seals) and WALK THE STACK.
 - **Where:** On the Dragon Crown, level 9, after the last main quest.
