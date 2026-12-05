@@ -1,48 +1,53 @@
 # Round 1: Nine Dragon
 
 Scored 6.1/10 as an MMO zone (evidence in `docs/REVIEW-R1.md`). Aim for
-7 in every category; polish (5.5) and UI (5.7) are weakest. Keep the
-Throat dive, the ink-and-neon look and the 22-quest story.
+7 in every category; polish (5.5) and UI and HUD (5.7) are weakest. Keep
+the Throat dive under the umbrella, the ink-and-neon look of all nine
+levels, and the dragon on the Crown.
 
 ## Fix first (confirm each is still broken)
 
-1. The waypoint follows walkable ground; rail drops beside routes.
-2. A Crown death resets the dragon to phase one; respawn on the floor.
-3. Every Rat Alley tap is reachable, with fire-escape anchors in view.
-4. Fort Breach door and Dragon Line dock: own spots, 4 m apart.
-5. Mr. Ho's counter opens onto the street.
-6. Falls the Courier didn't cause pay no kills or experience.
-7. Desktop right-click aim is a toggle.
-8. Shops show in every quest state; talk never starts mid-walk.
-9. Repeated notices merge with a count; one Blackout counter.
+1. Route the waypoint via stairs and lifts, never off wells or into
+   water.
+2. A Crown death resets dragon health and phase together; revive on
+   solid ground.
+3. Rat Alley's wall tap out of the facade, two anchors in view.
+4. Fort Breach door apart from the dock; no call prompt before the line
+   wakes.
+5. Mr. Ho reachable from both approaches.
+6. Enemies falling out of the world pay nothing.
+7. No hit without a visible attacker or warning.
+8. Camera pulls in, never inside walls.
+9. No snags on marked routes.
+10. Dialogue never stops you unasked.
+11. Desktop right-click aim toggles.
 
 ## Five borrows, in order
 
-1. **Fair fights.** At most two enemies attack at once, ranged and
-   elites too. Hits over a tenth of health wind up 0.6 s or more;
-   off-screen attacks light a red edge arc 0.5 s ahead; Rat King
-   Lo's dodged club sticks 1.2 s.
-2. **A camera that never sits in a wall.** A spring arm pulls in
-   before any wall and eases out over 0.3 s; poles fade to an
-   outline. Fights keep Courier and target in frame 95 % of the time.
-3. **Runners on the ward radio.** Twelve named runners walk the
-   levels and turn up at happenings, one in view every two minutes. A
-   badged radio icon opens channels with quick replies, answered
-   within 10 s. Six square NPCs keep routines and three talk gestures.
-4. **A HUD that goes quiet.** At rest: minimap, one tracker line,
-   waypoint, thumbs; health fades 4 s after a fight. One 2.5 s toast,
-   one event chip, at most seven buttons that never move.
-5. **A plan for every level.** Each map level opens to a top-down
-   ink plan: stairs and lifts pinned with destinations, "?" places,
-   fog, a dotted walkable route and finds left per level.
+1. **One budget for every attacker.** At most two enemies attacking at
+   once (one in the 1–3 band), ranged and elites included; a pull wakes
+   at most four. Heavy hits get a 0.6 s wind-up, ground marks, an edge
+   arc if off screen.
+2. **A plan of every level.** Nine top-down ink plans: legend, zoom,
+   re-centre, unwalked wash, connectors, a dotted route. The minimap
+   hatches drops. Rails wherever a marked route meets a drop.
+3. **Other couriers and a radio.** At least eight named couriers with
+   levels, one on your level; a badged radio, six quick replies answered
+   within 10 s; five named people walk routines.
+4. **A HUD that rests.** At rest: minimap, one chip, waypoint, thumbs.
+   Health only in fights, one 2.5 s toast, seven fight buttons at most.
+   Each first hook, glide and dive gets one hint, once.
+5. **Secrets that point at themselves.** At least 18 rumours naming
+   landmarks; a cue seen from 20 m; a journal page; finds pay something
+   unbuyable, reachable within 60 s; a notice every 20–40 s.
 
 ## Not this round
 
-Economy sink, loading screen, shadows, model detail.
+A money sink, loading screens, new models, mounts.
 
 ## Done means
 
-Each item checked in a real browser, phone portrait and desktop, from
-a fresh save, with a shot in `docs/media/`; then a fresh run to the
-ending card. Write `docs/ROUND-1.md`: each item done, partial or
-skipped, with its commit and shot.
+Each item checked in a real browser, phone portrait and desktop, from a
+fresh save, with a shot in `docs/media/`; then a fresh run to the ending
+card. Write `docs/ROUND-1.md`: each item done, partial or skipped, with
+its commit and shot.
