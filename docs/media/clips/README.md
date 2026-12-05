@@ -119,7 +119,7 @@ Video: [crown-lift.mp4](crown-lift.mp4), 8 s, portrait 402x874, 1365 KB.
 
 [![Taking the Dragon Line](dragon-line.jpg)](dragon-line.mp4)
 
-Video: [dragon-line.mp4](dragon-line.mp4), 6 s, portrait 402x874, 347 KB.
+Video: [dragon-line.mp4](dragon-line.mp4), 6 s, portrait 402x874, 333 KB.
 
 - **What:** Weak: the Dragon Line called at the level 5 dock: the green burst, the fade, and the arrival at the Rust Foundry under its banner 鏽爐; at the arrival a stall's awning stands between the camera and the Courier.
 - **Where:** From the level 5 dock (38, -38) to the Rust Foundry's (level 2).
