@@ -505,7 +505,7 @@ MEDIA_SHOTS.push(
 // ============================================================ features
 /** a features still: cap is [what, where, why] */
 const FE = (name, title, setup, cap, o = {}) => ({
-  id: 'features/' + name, title, keep: o.keep ?? true, lens: o.lens, hud: o.hud, weather: o.weather,
+  id: 'features/' + name, title, keep: o.keep ?? true, lens: o.lens, hud: o.hud, weather: o.weather, fastPump: o.fastPump,
   async setup(M, A) { await setup(M, A); },
   what: cap[0], where: cap[1], why: cap[2],
 });
@@ -633,7 +633,7 @@ MEDIA_SHOTS.push(
   FE('lantern-festival', 'Happening: the Lantern Festival', (M, A) => FS.happening(M, A, 'lantern_festival', 5, 0, 120, Math.PI, { pitch: 0.2, secs: 1.3 }),
     ['The festival\'s banner, 元宵燈會 LANTERN FESTIVAL, "Lanterns go up the length of the street and riddles hang under every one", over the square, its tracker card under the quest.', 'Nine Dragon Square, level 5, during the Lantern Festival.', '"Lanterns go up the length of the street and riddles hang under every one" (src/game/data/happenings.ts).']),
   FE('ghost-procession', 'Happening: the Ghost Procession', (M, A) => FS.happening(M, A, 'ghost_procession', 3, 0, 124, Math.PI, { secs: 6 }),
-    ['A paper bride hopping in beside the Courier on Paper Offering Street, the Ghost Procession\'s tracker ("Break up the ghost wedding") under the quest.', 'Paper Offering Street, level 3.', '"A wedding of the dead hops down Paper Offering Street" (src/game/data/happenings.ts).']),
+    ['A paper bride hopping in beside the Courier on Paper Offering Street, the Ghost Procession\'s tracker ("Break up the ghost wedding") under the quest.', 'Paper Offering Street, level 3.', '"A wedding of the dead hops down Paper Offering Street" (src/game/data/happenings.ts).'], { fastPump: false }),
   FE('market-rush', 'Happening: the Midnight Rush', (M, A) => FS.happening(M, A, 'market_rush', 4, 0, -50, Math.PI, { secs: 5 }),
     ['The Midnight Rush\'s tracker ("Beat back the looters") under the quest card, the Courier at the market gate with a tough on the right.', 'The Lantern Market, level 4.', '"A crate of contraband neon lands in the market. Every stall-holder, thief and tough on the level goes for it" (src/game/data/happenings.ts).']),
   FE('triad-raid', 'Happening: a Neon Visor raid', (M, A) => FS.happening(M, A, 'triad_raid', 6, 0, -76, Math.PI, { secs: 5 }),

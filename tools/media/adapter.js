@@ -42,6 +42,16 @@ window.MEDIA_ADAPTER = {
   // guards read performance.now(), so that follows the fixed clock too
   init: { touch: true, virtualNow: true },
 
+  // staging frames pumped back to back (the kit README, "Faster takes"):
+  // checked 2026-12-05 on 34 stills from every section, three views, against
+  // two plain runs and the library; staging 7.3 s to 1.4 s a take. The worst
+  // fast takes are the same picture by eye, or closer to the library than the
+  // plain ones: features/dragon-line-ride comes out mid-fade at the display's
+  // pace under a 30 fps cap and bright like the library under fast staging.
+  // features/ghost-procession sets fastPump: false; its ghosts arrive
+  // differently run to run at either pace, so its staging wants a fix.
+  fastPump: true,
+
   inject: [],
 
   // ====================================================== page side (verbs)
