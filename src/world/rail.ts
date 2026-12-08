@@ -52,4 +52,6 @@ export const PAGODA = {
   doors: [Math.PI / 2, Math.PI / 2 + 2.1, Math.PI / 2 + 4.2, Math.PI / 2 + 6.3, Math.PI / 2 + 8.4],
   crownY: floorY(9) + 34,
   crownR: 19,
+  /** where the final fight respawns the Courier: on the hub, inside its rim (it was 14.1 m out, past the 14 m hub: no ground) */
+  respawn: { x: 9.3, z: -7.6 },
 };

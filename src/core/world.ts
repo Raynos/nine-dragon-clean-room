@@ -185,7 +185,6 @@ export class World {
   setExtra(html: string) { if (html !== this.extra) { this.extra = html; this.trkKey = '#'; } }
   private marks: HTMLElement[] = [];
   markPos: { p: THREE.Vector3; label: string; cls: string }[] = [];
-  private lastSafe = new THREE.Vector3();
   /** set by other systems to add markers: boss, dungeon door... */
   extraMarks: { p: V3; label: string; cls?: string }[] = [];
   onInteract: ((id: string, def: InteractableDef, ok: boolean) => void)[] = [];
@@ -403,7 +402,8 @@ export class World {
       const first = !rpg.state.docks.includes(this.level);
       rpg.interact(d.id);
       if (first) { g.hud.toast(`${LEVELS[this.level - 1].name} dock attuned`, 0x2dffa8); g.fx.slam(t.pos, 4, 0x2dffa8); g.sfx('seal_relight'); }
-      rpg.setCheckpoint(this.level, t.pos.x + 2, t.pos.y, t.pos.z + 2);
+      const dk = g.resolveSpot({ level: this.level, x: t.pos.x, y: t.pos.y, z: t.pos.z, id: 'dock_' + this.level });
+      if (dk) rpg.setCheckpoint(dk.level, dk.x, dk.y, dk.z, dk.id);
       g.menus?.open('travel');
       this.refreshThings();
       return;
@@ -493,7 +493,6 @@ export class World {
       this.restorePacks();
       this.questMarks();
       this.tracker();
-      if (pl.grounded && !pl.dead && !pl.mount) this.lastSafe.copy(pl.pos);
     }
     // the black water of the Sump takes a bite and spits you back on the quay
     if (this.level === 1 && pl.pos.y < WATER_Y - 0.9 && !pl.dead && !g.warping) {
@@ -501,7 +500,8 @@ export class World {
       g.fx.slam({ x: p.x, y: WATER_Y, z: p.z }, 4, 0x9ad0e0);
       g.fx.sparkle({ x: p.x, y: WATER_Y + 0.3, z: p.z }, 0xbfe8ff, 50, 4);
       g.sfx('land_heavy', p);
-      pl.teleport(this.lastSafe.x, this.lastSafe.y + 0.4, this.lastSafe.z);
+      const safe = g.unstuck?.safeSpot() ?? g.checkpointSpot();
+      g.unstuck?.sendTo(safe);
       pl.hurt(g.rpg.stats().maxHp * 0.08, null, 0);
       hud.toast('黑水 · The black water bites', 0x9ad0e0);
     }
@@ -510,8 +510,6 @@ export class World {
   private talkingTo: Npc | null = null;
   private cine = { pos: new THREE.Vector3(), look: new THREE.Vector3(), fov: 36, k: 5 };
   cineOn = false;
-  /** last place the Courier stood on solid ground (for the black water) */
-  get safe(): THREE.Vector3 { return this.lastSafe; }
 
   private places() {
     const g = this.game, pl = g.player.pos;
@@ -527,7 +525,10 @@ export class World {
           g.hud.banner(def.zh, def.name, 'Discovered');
           g.sfx('banner', undefined, 0.6);
         }
-        if (id === 'square' || id.startsWith('dock_')) g.rpg.setCheckpoint(this.level, p.x, p.y, p.z + (id === 'square' ? 12 : 0));
+        if (id === 'square' || id.startsWith('dock_')) {
+          const d = g.resolveSpot({ level: this.level, x: p.x, y: p.y, z: p.z, id });
+          if (d) g.rpg.setCheckpoint(d.level, d.x, d.y, d.z, id);
+        }
       } else if (!inR && this.inside.has(id) && Math.hypot(p.x - pl.x, p.z - pl.z) > p.r + 4) this.inside.delete(id);
     }
   }

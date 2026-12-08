@@ -169,6 +169,13 @@ export interface QuestProgress {
   state: 'available' | 'active' | 'done';
 }
 
+/**
+ * Where the Courier respawns and where a loaded game starts. `id` names a designed spot (a place such as
+ * 'square' or 'dock_4'), resolved again in the world of the day; without one the coordinates are a spot
+ * the runtime checked was open ground when it was set.
+ */
+export interface Checkpoint { level: number; x: number; y: number; z: number; id?: string }
+
 export interface GameState {
   version: number;
   level: number;
@@ -191,8 +198,8 @@ export interface GameState {
   bountiesDone: string[];
   /** abilities unlocked by the main quest */
   abilities: { grapple: boolean; glide: boolean; dragonLine: boolean };
-  /** last safe position, for respawn + save */
-  checkpoint: { level: number; x: number; y: number; z: number };
+  /** last safe position, for respawn + save (docs/SAVES.md) */
+  checkpoint: Checkpoint;
   playSeconds: number;
   kills: number;
 }

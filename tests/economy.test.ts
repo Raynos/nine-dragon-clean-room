@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { AutoSaver, deserialize, loadGame, migrate, SAVE_KEY, saveGame, serialize } from '../src/game/save';
+import { AutoSaver, deserialize, loadGame, migrate, SAVE_KEY, SAVE_VERSION, saveGame, serialize } from '../src/game/save';
 import { addXp, newGame } from '../src/game/state';
 import { xpToNext } from '../src/game/balance';
 import { Rpg } from '../src/game/rpg';
@@ -155,8 +155,9 @@ describe('state + save', () => {
     rpg.save();
     expect(store.data.has(SAVE_KEY)).toBe(true);
     expect(loadGame(store)?.cash).toBe(777);
-    const partial = migrate(1, { level: 7, cash: 3 });
+    const partial = migrate(SAVE_VERSION, { level: 7, cash: 3 });
     expect(partial).toMatchObject({ level: 7, cash: 3, weapons: { jian: 1 }, abilities: { grapple: false } });
+    expect(migrate(1, { level: 7 })).toBeNull(); // the pre-fix schema is dropped, not migrated (docs/SAVES.md)
     expect(migrate(99, {})).toBeNull();
     expect(deserialize('not json')).toBeNull();
     expect(deserialize(serialize(newGame()))).toEqual(newGame());

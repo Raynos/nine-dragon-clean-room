@@ -703,7 +703,7 @@ export class Menus {
     }
     h += `<div class="sh"><span class="zh">行程</span><b>Journey</b></div>
       <div class="gstats"><div><b>${fmtTime(st.playSeconds)}</b><span>Played</span></div><div><b>${fmtNum(st.kills)}</b><span>Defeated</span></div><div><b>${st.collectibles.length}</b><span>Curios</span></div></div>
-      <div class="btnrow"><button class="b" data-a="save">Save now · 存</button><button class="b danger" data-a="reset">Reset save · 重來</button></div>`;
+      <div class="btnrow"><button class="b" data-a="unstuck" title="Caught in a wall or a corner? Back to open ground. Twice: back to your checkpoint.">Unstuck · 脫困</button><button class="b" data-a="save">Save now · 存</button><button class="b danger" data-a="reset">Reset save · 重來</button></div>`;
     return h;
   }
 
@@ -826,6 +826,14 @@ export class Menus {
       }
       case 'quality': this.settings().quality = v as MenuSettings['quality']; g.sfx('ui_tap'); this.apply(); this.render(false); break;
       case 'save': rpg.save(); g.sfx('ui_confirm'); this.note('Saved · 已存'); break;
+      case 'unstuck': {
+        const r = g.unstuck.press();
+        if (r === 'riding') { g.sfx('ui_deny'); this.note('Not while riding', '#ff9a80'); break; }
+        g.sfx('ui_confirm');
+        this.close();
+        g.hud.toast(r === 'respawn' ? '脫困 · Back to your checkpoint' : '脫困 · Back on solid ground', 0xaad4ff);
+        break;
+      }
       case 'reset':
         this.confirm('重', 'Start over?', '重來', 'Your Courier, quests, cash and gear are wiped. The Stack forgets you.', 'Reset save', true, () => {
           rpg.reset();

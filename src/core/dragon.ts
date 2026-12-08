@@ -337,7 +337,7 @@ export class Dragon {
       g.musicLock = true; audio.setMood('final_boss');
       g.hud.banner('九龍', this.spec.name, 'Cut it apart');
       g.sfx('dragon_roar', head);
-      g.rpg.setCheckpoint(9, 10.9, PAGODA.hubY + 0.3, -9);
+      g.rpg.setCheckpoint(9, PAGODA.respawn.x, PAGODA.hubY + 0.02, PAGODA.respawn.z);
     }
     if (pl.dead && this.engaged) { this.engaged = false; this.hp = Math.min(this.maxHp, this.hp + this.maxHp * 0.15); g.musicLock = false; }
     g.cam.focus = this.engaged && this.mode !== 'dying' ? this.head : null;

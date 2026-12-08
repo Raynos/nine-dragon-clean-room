@@ -28,8 +28,14 @@ import { createRpg } from '../game/content';
 import type { Rpg } from '../game/rpg';
 import type { EnemySpec, WeaponId, RpgEvent } from '../game/types';
 import { audio, type SfxId, SFX_IDS } from './audio';
-import { START_LEVEL, WELLS, floorY, levelAt, wellTouches, WORLD_HALF, LEVELS } from './constants';
+import { START_LEVEL, SPAWN, WELLS, floorY, levelAt, wellTouches, WORLD_HALF, LEVELS } from './constants';
 import { damp } from './rng';
+import { Unstuck, type LevelSpot } from './unstuck';
+import { chooseLoadSpot, designedSpot, findOpenGround, settle, spotFault } from './safe-ground';
+import type { Checkpoint } from '../game/types';
+import { PLACES } from '../game/data/places';
+
+const PLACE_LEVEL = new Map(PLACES.map((p) => [p.id, p.level]));
 
 export interface Hit {
   amount: number; crit: boolean; dir: THREE.Vector3; knock: number; lift?: number; heavy?: boolean; stagger: number;
@@ -80,6 +86,9 @@ export class Game {
   minimap!: Minimap;
   title!: Title;
   crowd!: Crowd;
+  unstuck!: Unstuck;
+  /** how the loaded game was placed (docs/SAVES.md), for the debug handle */
+  loadedAt: { via: string; reason: string } | null = null;
   /** told about every kill (happenings, dungeons) */
   onKill: ((e: Enemy) => void)[] = [];
   settings: MenuSettings = { sens: 1, invertY: false, music: 0.55, sfx: 0.9, quality: 'auto', gyro: false };
@@ -135,11 +144,8 @@ export class Game {
     this.loadSettings();
     this.rpg.on((e) => this.onRpgEvent(e));
     city.onLevelBuilt = (b) => this.phys.addLevel(b);
-    this.phys.addStatic(city.shafts.colliders, city.shafts.tris);
-    const cp = this.rpg.state.checkpoint;
-    const lv = cp && cp.level >= 1 ? cp.level : START_LEVEL;
-    await this.enterLevel(lv, true);
-    if (cp && cp.level >= 1 && (cp.x !== 0 || cp.z !== 0)) this.player.teleport(cp.x, cp.y + 0.2, cp.z);
+    this.phys.addBase(city.shafts.colliders, city.shafts.tris);
+    await this.placeFromSave();
     this.world = new World(this);
     this.rides = new Rides(this);
     this.dungeons = new Dungeons(this);
@@ -149,7 +155,63 @@ export class Game {
     this.minimap = new Minimap(this);
     this.crowd = new Crowd(this);
     this.title = new Title(this);
+    this.unstuck = new Unstuck(this);
     this.ready = true;
+  }
+
+  /**
+   * Puts the Courier where the save says, if that is still true (docs/SAVES.md): the checkpoint's level is
+   * built and stamped (its stamp depends on the level alone, never on progress or the hero); the save's
+   * stamp must match or the position is dropped for the level's designed respawn; a designed spot is
+   * resolved again; the result must be open ground or it moves to the nearest open ground.
+   */
+  private async placeFromSave() {
+    const rpg = this.rpg, saved = rpg.state.checkpoint;
+    await this.enterLevel(saved.level, true);
+    this.phys.refreshQueries();
+    const got = chooseLoadSpot(this.phys, saved, rpg.posWorld, this.phys.stamp(saved.level), (c) => this.resolveSpot(c), (lv) => this.respawnPoint(lv));
+    this.loadedAt = { via: got.via, reason: got.reason };
+    if (got.via !== 'saved' && got.via !== 'resolved') console.info(`[save] placed by ${got.via}: ${got.reason}`);
+    const cp = got.cp;
+    if (cp.level !== this.level) { await this.enterLevel(cp.level, true); this.phys.refreshQueries(); }
+    this.installGuard();
+    rpg.setCheckpoint(cp.level, cp.x, cp.y, cp.z, cp.id);
+    this.player.teleport(cp.x, cp.y + 0.05, cp.z);
+  }
+
+  /** lets the rpg layer check its checkpoint against the built world (it never saves a blocked spot) */
+  private installGuard() {
+    const ph = this.phys;
+    this.rpg.guard = {
+      stamp: (lv) => ph.stamp(lv),
+      open: (cp) => (ph.hasLevel(cp.level) ? !spotFault(ph, cp.x, cp.y, cp.z) : null),
+      respawn: (lv) => this.respawnPoint(lv),
+    };
+  }
+
+  /** a designed spot (by place id) in the world as built today, settled on its ground */
+  resolveSpot(cp: Checkpoint): Checkpoint | null {
+    if (!cp.id) return null;
+    const lv = PLACE_LEVEL.get(cp.id) ?? cp.level;
+    const s = designedSpot(this.city.levels.get(lv)?.places, cp.id);
+    if (!s) return null;
+    const g = this.phys.hasLevel(lv) ? settle(this.phys, s.x, s.y, s.z) : null;
+    return { level: lv, x: s.x, y: g ? g.y + 0.02 : s.y, z: s.z, id: cp.id };
+  }
+
+  /** the designed respawn of a city level: the Square on Taiping Ward, the Dragon Line dock elsewhere */
+  respawnPoint(level: number): Checkpoint {
+    const id = level === START_LEVEL ? 'square' : 'dock_' + level;
+    return this.resolveSpot({ level, x: 0, y: 0, z: 0, id }) ?? { level: START_LEVEL, x: SPAWN.x, y: SPAWN.y, z: SPAWN.z, id: 'square' };
+  }
+
+  /** the checkpoint as a spot to stand on now: resolved, and moved to open ground if something closed over it */
+  checkpointSpot(): LevelSpot {
+    const cp = this.rpg.state.checkpoint;
+    const c = (cp.id && this.resolveSpot(cp)) || cp;
+    if (!this.phys.hasLevel(c.level) || !spotFault(this.phys, c.x, c.y, c.z)) return c;
+    const near = findOpenGround(this.phys, c.x, c.y, c.z);
+    return near ? { level: c.level, ...near } : c;
   }
 
   /** make `level` the active one: built, lit, collidable, populated */
@@ -333,6 +395,7 @@ export class Game {
     void this.respawn(false);
   }
   private respawning = false;
+  get respawningNow() { return this.respawning; }
   private async respawn(died: boolean) {
     if (this.respawning) return;
     this.respawning = true;
@@ -346,7 +409,9 @@ export class Game {
       // the Courier hangs where they are while the checkpoint's level is drawn (see Player.update)
       if (cp.level !== this.level) { this.warping = true; try { await this.enterLevel(cp.level, true); } finally { this.warping = false; } }
       this.enemies.clear();
-      this.player.teleport(cp.x, cp.y + 0.3, cp.z);
+      this.phys.refreshQueries();
+      const at = this.checkpointSpot();
+      this.player.teleport(at.x, at.y + 0.05, at.z);
       this.player.revive();
     } finally {
       this.respawning = false;

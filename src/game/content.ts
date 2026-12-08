@@ -13,7 +13,7 @@ import { SHOPS } from './data/shops';
 import { SPAWN_ZONES } from './data/spawns';
 import { UPGRADE_MATERIALS, WEAPONS } from './data/weapons';
 import { Rpg, type RpgOptions } from './rpg';
-import { loadGame } from './save';
+import { readSave } from './save';
 import type { Content, GameState } from './types';
 
 export function loadContent(): Content {
@@ -35,7 +35,13 @@ export function loadContent(): Content {
   };
 }
 
-/** The runtime's entry point: real content + the saved game from localStorage (or a new game). */
-export function createRpg(saved: GameState | null = loadGame(), rng?: () => number, opts?: RpgOptions): Rpg {
-  return new Rpg(loadContent(), saved, rng, opts);
+/**
+ * The runtime's entry point: real content + the saved game from localStorage (or a new game). Reading
+ * the save removes the legacy keys first and checks every field against this content (save.ts).
+ */
+export function createRpg(saved?: GameState | null, rng?: () => number, opts: RpgOptions = {}): Rpg {
+  const content = loadContent();
+  if (saved !== undefined) return new Rpg(content, saved, rng, opts);
+  const got = readSave(opts.storage === undefined ? undefined : opts.storage, content);
+  return new Rpg(content, got?.state ?? null, rng, { ...opts, savedWorld: got?.world ?? null });
 }

@@ -4,7 +4,8 @@ import { SPAWN, START_LEVEL } from '../core/constants';
 import { MAX_LEVEL, MAX_TIER, playerStats, xpToNext } from './balance';
 import type { GameState, WeaponId } from './types';
 
-export const STATE_VERSION = 1;
+/** The progress schema. Bump it with any change to GameState's shape, and migrate or drop (src/game/save.ts). */
+export const STATE_VERSION = 2;
 export const MAX_CHARMS = 3;
 export const START_CASH = 50;
 
@@ -28,7 +29,7 @@ export function newGame(): GameState {
     collectibles: [],
     bountiesDone: [],
     abilities: { grapple: false, glide: false, dragonLine: false },
-    checkpoint: { level: START_LEVEL, x: SPAWN.x, y: SPAWN.y, z: SPAWN.z },
+    checkpoint: { level: START_LEVEL, x: SPAWN.x, y: SPAWN.y, z: SPAWN.z, id: 'square' },
     playSeconds: 0,
     kills: 0,
   };

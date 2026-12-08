@@ -1,6 +1,7 @@
 // Rapier world: static level colliders, kinematic character capsules, ray / shape queries.
 import RAPIER from '@dimforge/rapier3d-compat';
 import type { LevelBuild, BoxCol, TriCol } from '../world/ctx';
+import { worldStamp, type StampCollider } from './world-stamp';
 
 export const G_WORLD = 0x0001;
 export const G_PLAYER = 0x0002;
@@ -16,6 +17,10 @@ export class Physics {
   world!: RAPIER.World;
   cc!: RAPIER.KinematicCharacterController;
   private levelBodies = new Map<number, RAPIER.RigidBody>();
+  /** the shafts and wells every level shares (addBase) */
+  private baseBody: RAPIER.RigidBody | null = null;
+  /** each city level's world stamp, taken when its colliders were first built (docs/SAVES.md) */
+  private stamps = new Map<number, string>();
   private ray = new RAPIER.Ray({ x: 0, y: 0, z: 0 }, { x: 0, y: -1, z: 0 });
   R = RAPIER;
 
@@ -69,9 +74,45 @@ export class Physics {
     body.setRotation({ x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) }, false);
   }
 
+  /** the geometry shared by every level (the shafts): part of every level's stamp */
+  addBase(boxes: BoxCol[], tris?: TriCol): RAPIER.RigidBody {
+    this.baseBody = this.addStatic(boxes, tris);
+    return this.baseBody;
+  }
+
   addLevel(b: LevelBuild) {
     if (this.levelBodies.has(b.level)) return;
-    this.levelBodies.set(b.level, this.addStatic(b.colliders, b.tris));
+    const body = this.addStatic(b.colliders, b.tris);
+    this.levelBodies.set(b.level, body);
+    // The level is generated from its number alone (never from the hero or the save), so its stamp is
+    // the same on every boot of this build and differs the moment a remaster moves anything solid.
+    if (!this.stamps.has(b.level)) this.stamps.set(b.level, this.computeStamp(b.level)!);
+  }
+  /** The world stamp of a city level (its colliders plus the shared shafts), or null before it was built. */
+  stamp(level: number): string | null {
+    return this.stamps.get(level) ?? null;
+  }
+  /**
+   * Hashes the level's own fixed body and the shared shafts, nothing else: the Courier, mobs, rides
+   * (fixed bodies moved by hand) and quest gates live on bodies of their own and never enter it.
+   */
+  computeStamp(level: number): string | null {
+    const body = this.levelBodies.get(level);
+    if (!body) return null;
+    const bodies = [this.baseBody, body];
+    const colliders = {
+      forEach(f: (c: StampCollider) => void) {
+        for (const b of bodies) if (b) for (let i = 0; i < b.numColliders(); i++) f(b.collider(i));
+      },
+    };
+    return worldStamp({ colliders });
+  }
+  /** Make queries see colliders added since the last step (a zero-length step: nothing moves). */
+  refreshQueries() {
+    const dt = this.world.timestep;
+    this.world.timestep = 0;
+    this.world.step();
+    this.world.timestep = dt;
   }
   removeLevel(level: number) {
     const body = this.levelBodies.get(level);

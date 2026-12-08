@@ -1,0 +1,243 @@
+// Open ground: where the Courier may stand, be saved, be loaded and be put back (docs/SAVES.md).
+// Pure queries against the Rapier world plus a small stuck detector; no three.js, no DOM, so the
+// tests run all of it headless against the real built levels.
+import RAPIER from '@dimforge/rapier3d-compat';
+import { G_PLATFORM, G_WORLD, groups, type Physics } from './physics';
+import { LEVEL_COUNT, WATER_Y, WORLD_HALF, floorY } from './constants';
+
+/** The Courier's capsule (actors/player.ts): radius, half height of the straight part; pos is the feet. */
+export const BODY_R = 0.32;
+export const BODY_HH = 0.55;
+const BODY_C = BODY_R + BODY_HH;
+/** walkable ground must be at most this far under the feet */
+export const MAX_DROP = 2.5;
+/** steepest walkable ground (the controller climbs 52 degrees) */
+const MIN_NY = Math.cos((54 * Math.PI) / 180);
+/** the unstuck search: rings out to this radius */
+export const SEARCH_R = 10;
+/** the void under the cube: below this nothing is ground */
+export const KILL_Y = floorY(1) - 12;
+const TOP_Y = floorY(LEVEL_COUNT) + 90;
+
+export interface Spot { x: number; y: number; z: number }
+export type SpotFault = 'nan' | 'bounds' | 'water' | 'buried' | 'no-ground' | 'steep';
+
+const ID = { x: 0, y: 0, z: 0, w: 1 };
+const fin = (v: number) => typeof v === 'number' && Number.isFinite(v);
+
+/** inside the cube's walls and between the void and the sky */
+export function inBounds(x: number, y: number, z: number): boolean {
+  return Math.abs(x) <= WORLD_HALF - 0.4 && Math.abs(z) <= WORLD_HALF - 0.4 && y >= KILL_Y && y <= TOP_Y;
+}
+
+/** Anything solid that never moves: the level geometry, the shafts, closed gates. Not platforms, not actors. */
+function solids(_phys: Physics) {
+  return groups(0xffff, G_WORLD);
+}
+
+let shrunk: RAPIER.Capsule | null = null;
+let probe: RAPIER.Ball | null = null;
+
+/** Does the Courier's body, standing at feet (x, y, z), overlap a static solid? (a hair lifted, a hair thin, so a floor or a wall touched is not "inside") */
+export function bodyBlocked(phys: Physics, x: number, y: number, z: number): boolean {
+  shrunk ??= new RAPIER.Capsule(BODY_HH, BODY_R - 0.04);
+  return !!phys.world.intersectionWithShape({ x, y: y + BODY_C + 0.06, z }, ID, shrunk, undefined, solids(phys));
+}
+
+/** Buried for real: a small ball at the feet AND one at the chest both inside solids. */
+export function bodyBuried(phys: Physics, x: number, y: number, z: number): boolean {
+  probe ??= new RAPIER.Ball(0.18);
+  const g = solids(phys);
+  return !!phys.world.intersectionWithShape({ x, y: y + 0.45, z }, ID, probe, undefined, g)
+    && !!phys.world.intersectionWithShape({ x, y: y + 1.3, z }, ID, probe, undefined, g);
+}
+
+/** The static ground under (x, z) from height y (feet), within MAX_DROP: its height and slope, or null. */
+export function groundUnder(phys: Physics, x: number, y: number, z: number, drop = MAX_DROP): { y: number; ny: number } | null {
+  const h = phys.cast(x, y + 0.4, z, 0, -1, 0, 0.4 + drop, G_WORLD);
+  if (!h) return null;
+  return { y: y + 0.4 - h.t, ny: h.ny };
+}
+
+/** Is a moving platform (train, lift, car) right under the feet? A spot on one is never "safe": it moves away. */
+export function onPlatform(phys: Physics, x: number, y: number, z: number): boolean {
+  return !!phys.cast(x, y + 0.4, z, 0, -1, 0, 1.2, G_PLATFORM);
+}
+
+/**
+ * Why the Courier may not stand at feet (x, y, z), or null when it is open ground: finite, inside the
+ * cube, out of the black water, the body clear of every solid, and walkable ground under the feet
+ * within a short drop. The query pipeline must be current (Physics.refreshQueries after adding colliders).
+ */
+export function spotFault(phys: Physics, x: number, y: number, z: number): SpotFault | null {
+  if (!fin(x) || !fin(y) || !fin(z)) return 'nan';
+  if (!inBounds(x, y, z)) return 'bounds';
+  if (y < WATER_Y + 0.3) return 'water';
+  if (bodyBlocked(phys, x, y, z)) return 'buried';
+  const g = groundUnder(phys, x, y, z);
+  if (!g) return 'no-ground';
+  if (g.ny < MIN_NY) return 'steep';
+  return null;
+}
+export function isOpenGround(phys: Physics, x: number, y: number, z: number): boolean {
+  return spotFault(phys, x, y, z) === null;
+}
+
+/** Drop (x, y, z) onto the ground under it (searching from a little above), or null. */
+export function settle(phys: Physics, x: number, y: number, z: number, above = 2.5): Spot | null {
+  const h = phys.cast(x, y + above, z, 0, -1, 0, above + MAX_DROP, G_WORLD);
+  if (!h || h.t === 0) return null; // the ray started inside a solid
+  return { x, y: y + above - h.t, z };
+}
+
+/**
+ * The nearest open ground to (x, y, z): rings out to `maxR` metres, each candidate settled from a few
+ * heights (on top of what grew there, at the same height, a step below). Null when nothing is open.
+ */
+export function findOpenGround(phys: Physics, x: number, y: number, z: number, maxR = SEARCH_R, minR = 0): Spot | null {
+  if (!fin(x) || !fin(y) || !fin(z)) return null;
+  let best: Spot | null = null, bestD = Infinity;
+  for (let r = minR; r <= maxR + 1e-6; r += r < 2 ? 0.5 : 1) {
+    const n = r === 0 ? 1 : Math.max(8, Math.round((2 * Math.PI * r) / 0.75));
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2;
+      const cx = x + Math.cos(a) * r, cz = z + Math.sin(a) * r;
+      for (const above of [0.6, 2.5, 4.5]) {
+        const s = settle(phys, cx, y, cz, above);
+        if (!s || spotFault(phys, s.x, s.y + 0.02, s.z)) continue;
+        const d = Math.hypot(s.x - x, (s.y - y) * 1.5, s.z - z);
+        if (d < bestD) { bestD = d; best = { x: s.x, y: s.y + 0.02, z: s.z }; }
+      }
+    }
+    // a find in this ring beats anything further out
+    if (best && bestD <= r + 1.5) return best;
+  }
+  return best;
+}
+
+// ---------------------------------------------------------------- the stuck detector
+
+export type StuckKind = 'nan' | 'bounds' | 'fallen' | 'buried' | 'wedged' | 'crease';
+
+/** One frame of the Courier, as the detector sees it. */
+export interface StuckSample {
+  x: number; y: number; z: number;
+  vx: number; vy: number; vz: number;
+  grounded: boolean;
+  /** the stick / keys are pushing */
+  pushing: boolean;
+  /** riding, warping, zipping, gliding, dead, in a cutscene: the game owns the position */
+  exempt: boolean;
+  /** feet and chest both inside a solid (sampled by the runtime; null when not sampled this frame) */
+  buried: boolean | null;
+}
+
+/** How long a state must last before the Courier is moved (seconds). */
+export const STUCK_SEC = 0.5;
+const BOUNDS_SEC = 0.6;
+/** moved less than this in STUCK_SEC while airborne: held by geometry, not falling */
+const STILL_M = 0.06;
+
+/**
+ * Watches the Courier frame by frame and names a stuck state once it has lasted long enough:
+ * a NaN or infinite position or velocity (at once), outside the cube or under the void (0.6 s),
+ * buried in a solid at feet and chest (0.5 s), or airborne yet not moving (0.5 s; "wedged" when
+ * the stick pushes, "crease" when it does not: a V-notch holding the capsule up against gravity).
+ * Standing still on the ground, or pushing into a wall while grounded, is never stuck.
+ */
+export class StuckWatch {
+  private buriedT = 0;
+  private stillT = 0;
+  private outT = 0;
+  private ax = 0; private ay = 0; private az = 0;
+  private anchored = false;
+
+  reset(): void {
+    this.buriedT = this.stillT = this.outT = 0;
+    this.anchored = false;
+  }
+
+  update(dt: number, s: StuckSample): StuckKind | null {
+    if (![s.x, s.y, s.z, s.vx, s.vy, s.vz].every(fin)) { this.reset(); return 'nan'; }
+    if (s.exempt) { this.reset(); return null; }
+    if (s.y < KILL_Y) { this.reset(); return 'fallen'; }
+    // past the cube's walls (a little slack: the Courier may stand right at the edge), or above the sky
+    if (Math.abs(s.x) > WORLD_HALF + 1.5 || Math.abs(s.z) > WORLD_HALF + 1.5 || s.y > TOP_Y) {
+      this.outT += dt;
+      if (this.outT >= BOUNDS_SEC) { this.reset(); return 'bounds'; }
+    } else this.outT = 0;
+
+    if (s.buried !== null) this.buriedT = s.buried ? this.buriedT + dt : 0;
+    else if (this.buriedT > 0) this.buriedT += dt;
+    if (this.buriedT >= STUCK_SEC) { this.reset(); return 'buried'; }
+
+    if (s.grounded) { this.stillT = 0; this.anchored = false; return null; }
+    if (!this.anchored) { this.ax = s.x; this.ay = s.y; this.az = s.z; this.anchored = true; this.stillT = 0; return null; }
+    this.stillT += dt;
+    if (Math.hypot(s.x - this.ax, s.y - this.ay, s.z - this.az) > STILL_M) { this.ax = s.x; this.ay = s.y; this.az = s.z; this.stillT = 0; return null; }
+    if (this.stillT >= STUCK_SEC) { const k = s.pushing ? 'wedged' : 'crease'; this.reset(); return k; }
+    return null;
+  }
+}
+
+/** Where a rescue sends the Courier. */
+export type RescueVia = 'near' | 'safe' | 'respawn';
+export interface RescuePlan { via: RescueVia; spot: Spot | null }
+
+/**
+ * The cure for each stuck state: buried / wedged / crease go to the nearest open ground (then the last
+ * safe spot, then the respawn); out of bounds and fallen go to the last safe spot (then the respawn);
+ * NaN always to the respawn. `spot` is null for the respawn (the runtime resolves its checkpoint).
+ */
+export function planRescue(phys: Physics, kind: StuckKind, at: Spot, lastSafe: Spot | null): RescuePlan {
+  if (kind === 'buried' || kind === 'wedged' || kind === 'crease') {
+    const near = findOpenGround(phys, at.x, at.y, at.z, SEARCH_R, kind === 'buried' ? 0 : 0.5);
+    if (near) return { via: 'near', spot: near };
+  }
+  if (kind !== 'nan' && lastSafe && isOpenGround(phys, lastSafe.x, lastSafe.y, lastSafe.z)) return { via: 'safe', spot: lastSafe };
+  return { via: 'respawn', spot: null };
+}
+
+// ---------------------------------------------------------------- designed spots and the load spot
+
+/** Where a designed spot stands relative to its place (the Square's start line, a dock's landing). */
+export function designedSpot(places: ReadonlyMap<string, { x: number; y: number; z: number }> | undefined, id: string): Spot | null {
+  const p = places?.get(id);
+  if (!p) return null;
+  const [ox, oz] = id === 'square' ? [0, 12] : id.startsWith('dock_') ? [2.5, 2.5] : [0, 0];
+  return { x: p.x + ox, y: p.y, z: p.z + oz };
+}
+
+export interface CheckpointLike { level: number; x: number; y: number; z: number; id?: string }
+export type LoadVia = 'saved' | 'resolved' | 'near' | 'respawn';
+export interface LoadSpot<C extends CheckpointLike> { cp: C; via: LoadVia; reason: string }
+
+/**
+ * Where a loaded game puts the Courier (docs/SAVES.md). A position is trusted only when the save's
+ * world stamp matches the level just built; otherwise (or with no stamp) the progress stays but the
+ * Courier starts at the level's designed respawn. A designed spot (by id) is resolved again in this
+ * world. Whatever comes out is then checked: not open ground, the nearest open ground within 10 m,
+ * else the respawn. The level's colliders must be built and the queries refreshed.
+ */
+export function chooseLoadSpot<C extends CheckpointLike>(
+  phys: Physics, saved: C, savedWorld: string | null, stamp: string | null,
+  resolve: (cp: C) => C | null, respawn: (level: number) => C,
+): LoadSpot<C> {
+  let cp: C, via: LoadVia, reason: string;
+  if (savedWorld === null || savedWorld !== stamp) {
+    cp = respawn(saved.level); via = 'respawn'; reason = savedWorld === null ? 'no world stamp' : 'world changed';
+  } else if (saved.id) {
+    const r = resolve(saved);
+    cp = r ?? respawn(saved.level); via = r ? 'resolved' : 'respawn'; reason = r ? `designed spot ${saved.id}` : `unknown spot ${saved.id}`;
+  } else {
+    cp = saved; via = 'saved'; reason = 'same world';
+  }
+  const fault = spotFault(phys, cp.x, cp.y, cp.z);
+  if (!fault) return { cp, via, reason };
+  const near = findOpenGround(phys, cp.x, cp.y, cp.z);
+  if (near) return { cp: { ...cp, ...near, id: undefined } as C, via: 'near', reason: `${reason}; spot ${fault}` };
+  const rs = respawn(saved.level);
+  if (!spotFault(phys, rs.x, rs.y, rs.z)) return { cp: rs, via: 'respawn', reason: `${reason}; spot ${fault}, nothing open near` };
+  const rn = findOpenGround(phys, rs.x, rs.y, rs.z);
+  return { cp: rn ? ({ ...rs, ...rn } as C) : rs, via: 'respawn', reason: `${reason}; spot ${fault}, respawn nudged` };
+}

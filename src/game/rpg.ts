@@ -6,7 +6,7 @@ import { CITY_LEVEL_FLAG, QuestEngine } from './quests';
 import { AutoSaver, clearSave, defaultStorage, saveGame, type SaveStorage } from './save';
 import * as S from './state';
 import type {
-  Content, DialogueAction, DialogueNode, EnemySpec, GameEvent, GameState, InteractableDef, ItemDef, LootDrop,
+  Checkpoint, Content, DialogueAction, DialogueNode, EnemySpec, GameEvent, GameState, InteractableDef, ItemDef, LootDrop,
   PlayerStats, QuestDef, QuestView, Reward, RpgEvent, Vec3, WeaponId, WorldDirective,
 } from './types';
 
@@ -22,6 +22,21 @@ export interface RpgOptions {
   storage?: SaveStorage | null;
   /** seconds between throttled autosaves */
   autosaveSec?: number;
+  /** the world stamp the saved checkpoint belongs to (save.ts readSave) */
+  savedWorld?: string | null;
+}
+
+/**
+ * The runtime's view of the built world, so the rpg layer can keep its checkpoint honest without
+ * importing Rapier (src/core/game.ts installs it; headless tests run without one).
+ */
+export interface WorldGuard {
+  /** the world stamp of a city level, or null while it is not built */
+  stamp(level: number): string | null;
+  /** is this spot open ground? null when its level is not built (cannot tell) */
+  open(cp: Checkpoint): boolean | null;
+  /** the designed respawn for a city level, resolved in the current world */
+  respawn(level: number): Checkpoint;
 }
 
 export class Rpg {
@@ -39,8 +54,16 @@ export class Rpg {
   /** quest-kind items some collect objective asks for (these drop from kills only while wanted) */
   private readonly questCollected = new Set<string>();
 
+  /** set by the runtime once the world is built (null in headless tests) */
+  guard: WorldGuard | null = null;
+  /** the world stamp state.checkpoint was checked in (written as the save's `world`) */
+  posWorld: string | null;
+  /** the last checkpoint that passed the guard, for a save that finds the current one blocked */
+  private lastGood: Checkpoint | null = null;
+
   constructor(content: Content, saved?: GameState | null, rng: () => number = Math.random, opts: RpgOptions = {}) {
     this.content = content;
+    this.posWorld = saved ? opts.savedWorld ?? null : null;
     this.rng = rng;
     this.storage = opts.storage === undefined ? defaultStorage() : opts.storage;
     this.autosave = new AutoSaver(() => this.save(), opts.autosaveSec ?? 20);
@@ -263,8 +286,18 @@ export class Rpg {
     this.state.hp = this.stats().maxHp;
   }
 
-  setCheckpoint(level: number, x: number, y: number, z: number): void {
-    this.state.checkpoint = { level, x, y, z };
+  /**
+   * Sets the respawn / load spot. With a guard installed, a spot that is not open ground is refused
+   * (returns false; the previous checkpoint stays) and an accepted one carries its level's world stamp.
+   * `id` names a designed spot (a place) so a later build can resolve it again.
+   */
+  setCheckpoint(level: number, x: number, y: number, z: number, id?: string): boolean {
+    const cp: Checkpoint = id ? { level, x, y, z, id } : { level, x, y, z };
+    if (this.guard && this.guard.open(cp) === false) return false;
+    this.state.checkpoint = cp;
+    this.posWorld = this.guard?.stamp(level) ?? null;
+    if (this.guard) this.lastGood = { ...cp };
+    return true;
   }
 
   // ---------------------------------------------------------------- quests
@@ -517,14 +550,23 @@ export class Rpg {
     this.buffList = this.buffList.filter((b) => b.left > 0);
   }
 
+  /** Writes the save. Never a checkpoint the guard says is blocked: the last good one, else the level's respawn. */
   save(): void {
-    if (saveGame(this.state, this.storage)) this.emit({ type: 'saved' });
+    const g = this.guard;
+    if (g && g.open(this.state.checkpoint) === false) {
+      const cp = this.lastGood && g.open(this.lastGood) !== false ? this.lastGood : g.respawn(this.state.checkpoint.level);
+      this.state.checkpoint = { ...cp };
+      this.posWorld = g.stamp(cp.level);
+    }
+    if (saveGame(this.state, this.storage, this.posWorld)) this.emit({ type: 'saved' });
   }
 
   /** New game: wipes the save and starts over (the first main quest auto-starts). */
   reset(): void {
     clearSave(this.storage);
     this.state = S.newGame();
+    this.posWorld = null;
+    this.lastGood = null;
     this.buffList = [];
     this.quests.refresh();
   }
