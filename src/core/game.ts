@@ -31,6 +31,7 @@ import { audio, type SfxId, SFX_IDS } from './audio';
 import { START_LEVEL, SPAWN, WELLS, floorY, levelAt, wellTouches, WORLD_HALF, LEVELS } from './constants';
 import { damp } from './rng';
 import { Unstuck, type LevelSpot } from './unstuck';
+import { GateSolids, addBootSolids } from './gates';
 import { chooseLoadSpot, designedSpot, findOpenGround, settle, spotFault } from './safe-ground';
 import type { Checkpoint } from '../game/types';
 import { PLACES } from '../game/data/places';
@@ -87,6 +88,8 @@ export class Game {
   title!: Title;
   crowd!: Crowd;
   unstuck!: Unstuck;
+  /** the closed quest gates' solids (World draws them) */
+  gates!: GateSolids;
   /** how the loaded game was placed (docs/SAVES.md), for the debug handle */
   loadedAt: { via: string; reason: string } | null = null;
   /** told about every kill (happenings, dungeons) */
@@ -144,7 +147,8 @@ export class Game {
     this.loadSettings();
     this.rpg.on((e) => this.onRpgEvent(e));
     city.onLevelBuilt = (b) => this.phys.addLevel(b);
-    this.phys.addBase(city.shafts.colliders, city.shafts.tris);
+    // every solid that can hold the Courier (the shafts, the closed quest gates) before the save places them
+    this.gates = addBootSolids(this.phys, city.shafts, this.rpg.state.flags);
     await this.placeFromSave();
     this.world = new World(this);
     this.rides = new Rides(this);
@@ -379,13 +383,39 @@ export class Game {
     this.respawnT = 3.2;
   }
   /** move the Courier anywhere in the city: the destination level is built and solid before they arrive */
-  async warp(level: number, x: number, y: number, z: number, facing?: number) {
+  async warp(level: number, x: number, y: number, z: number, facing?: number, to?: () => { x: number; y: number; z: number }) {
     this.warping = true;
     try {
       await this.enterLevel(level, true);
-      this.player.teleport(x, y, z, facing);
+      this.phys.refreshQueries();
+      // `to` picks the spot once the level is solid (a designed spot settles on today's ground)
+      const at = this.openSpot(to ? to() : { x, y, z });
+      this.player.teleport(at.x, at.y, at.z, facing);
       this.player.vel.set(0, 0, 0);
     } finally { this.warping = false; }
+  }
+
+  /**
+   * Every teleport goes through open ground (docs/SAVES.md): `at` (feet) as given when the Courier may stand
+   * there, else the nearest open ground within 10 m, else the checkpoint. The level must be solid.
+   */
+  openSpot(at: { x: number; y: number; z: number }): { x: number; y: number; z: number } {
+    if (!spotFault(this.phys, at.x, at.y, at.z)) return at;
+    const near = findOpenGround(this.phys, at.x, at.y, at.z);
+    if (near) return { x: near.x, y: near.y + 0.05, z: near.z };
+    const cp = this.checkpointSpot();
+    return { x: cp.x, y: cp.y + 0.05, z: cp.z };
+  }
+  /** a teleport on the current level, through open ground (ride exits, scripted ends) */
+  placeOpen(x: number, y: number, z: number, facing?: number) {
+    this.phys.refreshQueries();
+    const at = this.openSpot({ x, y, z });
+    this.player.teleport(at.x, at.y, at.z, facing);
+  }
+  /** where the Dragon Line sets the Courier down on `level`: the dock's designed landing settled on today's ground, at teleport height */
+  travelSpot(level: number): { x: number; y: number; z: number } {
+    const r = this.resolveSpot({ level, x: 0, y: 0, z: 0, id: `dock_${level}` }) ?? this.respawnPoint(level);
+    return { x: r.x, y: r.y + 0.05, z: r.z };
   }
   warping = false;
 
@@ -513,10 +543,8 @@ export class Game {
     this.fx.sparkle(this.player.pos, 0x2dffa8, 80, 5);
     hud.fade(true);
     await new Promise((r) => setTimeout(r, 520));
-    const def = { x: 38, z: -38 };
-    await this.warp(level, def.x + 2.5, floorY(level) + 0.4, def.z + 2.5);
-    const p = this.build?.places.get(`dock_${level}`);
-    if (p) this.player.teleport(p.x + 2.5, p.y + 0.4, p.z + 2.5);
+    // the dock's designed landing, settled on today's ground (dock_1's raw place + 0.4 m stood 0.5 m inside a box)
+    await this.warp(level, 40.5, floorY(level) + 0.4, -35.5, undefined, () => this.travelSpot(level));
     this.enemies.clear();
     this.player.setBusy(false);
     this.rpg.dispatch({ type: 'traversed', kind: 'dragonline', amount: 1 });

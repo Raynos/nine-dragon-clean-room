@@ -2,7 +2,8 @@
 // when it exists.
 //
 // The file is an envelope: { v, world, savedAt, state }. `v` is the progress schema (STATE_VERSION):
-// a save of any other version is dropped (its key removed), never half-loaded; add a migration here
+// a save of an older version is dropped (its key removed), never half-loaded; a newer build's save is
+// left alone (never read, removed or written over); add a migration here
 // before bumping it if old progress should survive. `world` is the stamp of the level the checkpoint
 // stands on (src/core/world-stamp.ts), written by the runtime: when it no longer matches the world
 // just built, the progress loads but the position is thrown away (src/core/game.ts placeFromSave).
@@ -184,8 +185,25 @@ export function nukeLegacySaves(storage: SaveStorage | null = defaultStorage()):
   return gone;
 }
 
+/**
+ * The save's version when a NEWER build wrote it (an older build of this game, cached on a phone or a
+ * shared origin, must never delete or overwrite a newer one), else null.
+ */
+export function newerSaveVersion(storage: SaveStorage | null = defaultStorage()): number | null {
+  try {
+    const raw = storage?.getItem(SAVE_KEY);
+    if (!raw) return null;
+    const v = (JSON.parse(raw) as { v?: unknown } | null)?.v;
+    return typeof v === 'number' && Number.isFinite(v) && v > SAVE_VERSION ? v : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Writes the save; false when storage is missing or full, or a newer build's save is there (left alone). */
 export function saveGame(state: GameState, storage: SaveStorage | null = defaultStorage(), world: string | null = null): boolean {
   if (!storage) return false;
+  if (newerSaveVersion(storage) !== null) return false;
   try {
     storage.setItem(SAVE_KEY, serialize(state, world));
     return true;
@@ -196,13 +214,16 @@ export function saveGame(state: GameState, storage: SaveStorage | null = default
 
 /**
  * The save, if there is a good one. Legacy keys are removed first; a save that cannot be read (bad
- * JSON, another version, no progress) is removed too, so "Continue" never offers a dead save.
+ * JSON, an OLDER version, no progress) is removed too, so "Continue" never offers a dead save. A NEWER
+ * version's save is left alone: not loaded (null), not removed.
  */
 export function readSave(storage: SaveStorage | null = defaultStorage(), content?: Content): Loaded | null {
   if (!storage) return null;
   nukeLegacySaves(storage);
   try {
     const raw = storage.getItem(SAVE_KEY);
+    // a newer build's save: not ours to read, nor to remove
+    if (newerSaveVersion(storage) !== null) return null;
     const got = parseSave(raw, content);
     if (raw !== null && !got) storage.removeItem(SAVE_KEY);
     return got;
@@ -217,6 +238,7 @@ export function loadGame(storage: SaveStorage | null = defaultStorage(), content
 
 export function clearSave(storage: SaveStorage | null = defaultStorage()): void {
   try {
+    if (newerSaveVersion(storage) !== null) return; // a newer build's save stays
     storage?.removeItem(SAVE_KEY);
   } catch {
     /* nothing to clear */

@@ -5,7 +5,8 @@ import type { Game } from './game';
 import type { Enemy } from '../actors/enemy';
 import { GeoBuilder, mul, rgb, type RGB } from '../world/geo';
 import { NEON } from '../world/theme';
-import { RAIL, RAIL_LEN, RAIL_STATIONS, railAt, CABLE, PAGODA, type RailPt } from '../world/rail';
+import { RAIL, RAIL_LEN, RAIL_STATIONS, railAt, CABLE, PAGODA, RIDE_EXITS, type RailPt } from '../world/rail';
+import { bodyBlocked } from './safe-ground';
 import { floorY } from './constants';
 import { audio } from './audio';
 import type { BoxCol } from '../world/ctx';
@@ -241,7 +242,9 @@ class Train {
         const c = this.cars[hit].cur, side = l.lz >= 0 ? 1 : -1;
         const from = new THREE.Vector3(pl.pos.x + c.tz * side, pl.pos.y, pl.pos.z - c.tx * side);
         pl.hurt(g.rpg.stats().maxHp * 0.3, from, 10, true);
-        pl.teleport(pl.pos.x - c.tz * side * (CAR_W / 2 + 0.7 - Math.abs(l.lz)), pl.pos.y + 0.3, pl.pos.z + c.tx * side * (CAR_W / 2 + 0.7 - Math.abs(l.lz)));
+        // thrown clear of the car, never into a wall or a pillar (then the knock alone moves them)
+        const ox = pl.pos.x - c.tz * side * (CAR_W / 2 + 0.7 - Math.abs(l.lz)), oz = pl.pos.z + c.tx * side * (CAR_W / 2 + 0.7 - Math.abs(l.lz));
+        if (!bodyBlocked(g.phys, ox, pl.pos.y + 0.3, oz)) pl.teleport(ox, pl.pos.y + 0.3, oz);
         pl.vel.set(c.tx * this.v * 0.5 - c.tz * side * 9, 8, c.tz * this.v * 0.5 + c.tx * side * 9);
         g.cam.shake(1); g.sfx('monorail_pass', pl.pos); g.freeze(0.09);
         g.hud.toast('撞 · Mind the 9:40', 0xff7a50);
@@ -420,9 +423,9 @@ class CableCar {
         this.riding = 0;
         pl.mount = null;
         pl.setBusy(false);
-        // step out onto the landing
-        const out = end === this.pts[0] ? [0, 2.6] : [-2.6, 0];
-        pl.teleport(end.x + out[0], end.y, end.z + out[1]);
+        // step out onto the landing, through open ground
+        const ex = end === this.pts[0] ? RIDE_EXITS.cableA : RIDE_EXITS.cableB;
+        g.placeOpen(ex.x, ex.y, ex.z);
         g.sfx('bell', pl.pos, 0.5);
         g.rpg.dispatch({ type: 'traversed', kind: 'cablecar', amount: 1 });
         audio.loop('wind', 0);
@@ -434,7 +437,7 @@ class CableCar {
 // ---------------------------------------------------------------- the vein lift
 class Lift {
   group: THREE.Group;
-  x = 10.9; z = -6.3;
+  x = RIDE_EXITS.liftHub.x; z = RIDE_EXITS.liftHub.z;
   y0 = PAGODA.hubY; y1 = PAGODA.crownY;
   riding = 0;
   t = 0;
@@ -485,7 +488,8 @@ class Lift {
       this.at = this.riding > 0 ? 1 : 0;
       this.riding = 0;
       pl.mount = null; pl.setBusy(false);
-      pl.teleport(this.x, (this.at ? this.y1 : this.y0) + 0.2, this.z);
+      const ex = this.at ? RIDE_EXITS.liftCrown : RIDE_EXITS.liftHub;
+      g.placeOpen(ex.x, ex.y, ex.z);
       g.fx.slam(pl.pos, 5, 0xb48cff);
       g.sfx('seal_relight', pl.pos, 0.5);
       g.rpg.dispatch({ type: 'traversed', kind: 'lift', amount: 1 });

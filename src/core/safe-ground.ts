@@ -4,6 +4,7 @@
 import RAPIER from '@dimforge/rapier3d-compat';
 import { G_PLATFORM, G_WORLD, groups, type Physics } from './physics';
 import { LEVEL_COUNT, WATER_Y, WORLD_HALF, floorY } from './constants';
+import { NO_PROGRESS, NoProgressWatch, insideMesh, lineClear, overlapsInto, type P3 } from './never-stuck';
 
 /** The Courier's capsule (actors/player.ts): radius, half height of the straight part; pos is the feet. */
 export const BODY_R = 0.32;
@@ -44,12 +45,70 @@ export function bodyBlocked(phys: Physics, x: number, y: number, z: number): boo
   return !!phys.world.intersectionWithShape({ x, y: y + BODY_C + 0.06, z }, ID, shrunk, undefined, solids(phys));
 }
 
-/** Buried for real: a small ball at the feet AND one at the chest both inside solids. */
+/** The feet ball: radius FEET_R, FEET_UP over the feet, 5 cm inside the capsule, so touching a solid is real penetration. */
+export const FEET_R = 0.2;
+export const FEET_UP = 0.25;
+let feet: RAPIER.Ball | null = null;
+/** The feet are in a solid (the chest maybe not): a sunk step, a slab edge. */
+export function feetSunk(phys: Physics, x: number, y: number, z: number): boolean {
+  feet ??= new RAPIER.Ball(FEET_R);
+  return !!phys.world.intersectionWithShape({ x, y: y + FEET_UP, z }, ID, feet, undefined, solids(phys));
+}
+
+/**
+ * The body's middle is inside a closed trimesh. Rapier 0.21 sees only a trimesh's skin (a point inside
+ * reads as open), so this counts ray crossings, mesh by mesh (never-stuck.ts insideMesh).
+ */
+export function insideSolidMesh(phys: Physics, x: number, y: number, z: number): RAPIER.Collider | null {
+  return insideMesh(RAPIER, phys.world, x, y + 1.0, z, solids(phys));
+}
+
+/** Buried for real: a small ball at the feet AND one at the chest both inside solids, or the body inside a closed mesh. */
 export function bodyBuried(phys: Physics, x: number, y: number, z: number): boolean {
   probe ??= new RAPIER.Ball(0.18);
   const g = solids(phys);
-  return !!phys.world.intersectionWithShape({ x, y: y + 0.45, z }, ID, probe, undefined, g)
-    && !!phys.world.intersectionWithShape({ x, y: y + 1.3, z }, ID, probe, undefined, g);
+  return (!!phys.world.intersectionWithShape({ x, y: y + 0.45, z }, ID, probe, undefined, g)
+    && !!phys.world.intersectionWithShape({ x, y: y + 1.3, z }, ID, probe, undefined, g))
+    || insideSolidMesh(phys, x, y, z) !== null;
+}
+
+/** Solid within 0.5 m of the body every way it could turn, at the knees or the chest. */
+export function boxedIn(phys: Physics, x: number, y: number, z: number): boolean {
+  const d = BODY_R + 0.5;
+  for (let i = 0; i < 8; i++) {
+    const a = (i * Math.PI) / 4, sx = Math.sin(a), cz = Math.cos(a);
+    if (!phys.cast(x, y + 0.5, z, sx, 0, cz, d, G_WORLD) && !phys.cast(x, y + 1.2, z, sx, 0, cz, d, G_WORLD)) return false;
+  }
+  return true;
+}
+
+// ---------------------------------------------------------------- reach: a rescue never crosses a wall
+
+/** knees and chest: the heights (over the feet) a rescue's way must be clear at */
+const REACH_H = [0.6, 1.4];
+/** a target this close (m, level) cannot be past a wall: the body needs its radius on both sides of one */
+const REACH_NEAR = 0.9;
+
+/** The solids a body with feet at `from` stands in: a way out of them is no wall. */
+export function embeddingOf(phys: Physics, from: Spot): Set<number> {
+  const s = new Set<number>(), g = solids(phys), r = BODY_R - 0.02;
+  overlapsInto(RAPIER, phys.world, from.x, from.y + FEET_UP, from.z, FEET_R, g, s);
+  overlapsInto(RAPIER, phys.world, from.x, from.y + BODY_R + 0.08, from.z, r, g, s);
+  overlapsInto(RAPIER, phys.world, from.x, from.y + 1.4, from.z, r, g, s);
+  const m = insideSolidMesh(phys, from.x, from.y, from.z);
+  if (m) s.add(m.handle);
+  return s;
+}
+
+/** A body at `from` can get to `to` (both feet): nothing solid on the way at the knees or the chest, but what it stands in. */
+export function reaches(phys: Physics, from: Spot, to: Spot, skip: ReadonlySet<number>): boolean {
+  if (Math.hypot(to.x - from.x, to.z - from.z) <= REACH_NEAR) return true;
+  const g = solids(phys);
+  for (const h of REACH_H) {
+    const a: P3 = { x: from.x, y: from.y + h, z: from.z }, b: P3 = { x: to.x, y: to.y + h, z: to.z };
+    if (!lineClear(RAPIER, phys.world, a, b, g, skip)) return false;
+  }
+  return true;
 }
 
 /** The static ground under (x, z) from height y (feet), within MAX_DROP: its height and slope, or null. */
@@ -66,17 +125,19 @@ export function onPlatform(phys: Physics, x: number, y: number, z: number): bool
 
 /**
  * Why the Courier may not stand at feet (x, y, z), or null when it is open ground: finite, inside the
- * cube, out of the black water, the body clear of every solid, and walkable ground under the feet
- * within a short drop. The query pipeline must be current (Physics.refreshQueries after adding colliders).
+ * cube, out of the black water, the body clear of every solid (the capsule, the feet ball, the inside of
+ * any closed mesh), and walkable ground under the feet within a short drop. Nine Dragon has no
+ * heightfield (every floor is a box or a mesh), so no ground-height test is needed. The query pipeline must be current (Physics.refreshQueries after adding colliders).
  */
 export function spotFault(phys: Physics, x: number, y: number, z: number): SpotFault | null {
   if (!fin(x) || !fin(y) || !fin(z)) return 'nan';
   if (!inBounds(x, y, z)) return 'bounds';
   if (y < WATER_Y + 0.3) return 'water';
-  if (bodyBlocked(phys, x, y, z)) return 'buried';
+  if (bodyBlocked(phys, x, y, z) || feetSunk(phys, x, y, z)) return 'buried';
   const g = groundUnder(phys, x, y, z);
   if (!g) return 'no-ground';
   if (g.ny < MIN_NY) return 'steep';
+  if (insideSolidMesh(phys, x, y, z)) return 'buried';
   return null;
 }
 export function isOpenGround(phys: Physics, x: number, y: number, z: number): boolean {
@@ -92,10 +153,13 @@ export function settle(phys: Physics, x: number, y: number, z: number, above = 2
 
 /**
  * The nearest open ground to (x, y, z): rings out to `maxR` metres, each candidate settled from a few
- * heights (on top of what grew there, at the same height, a step below). Null when nothing is open.
+ * heights (on top of what grew there, at the same height, a step below). With `from` (a body's feet),
+ * only ground that body can reach (reaches). Null when nothing is open.
  */
-export function findOpenGround(phys: Physics, x: number, y: number, z: number, maxR = SEARCH_R, minR = 0): Spot | null {
+export function findOpenGround(phys: Physics, x: number, y: number, z: number, maxR = SEARCH_R, minR = 0, from?: Spot): Spot | null {
   if (!fin(x) || !fin(y) || !fin(z)) return null;
+  // from a body: only ground it can reach (never through a gate, a wall or into a shell)
+  const skip = from ? embeddingOf(phys, from) : null;
   let best: Spot | null = null, bestD = Infinity;
   for (let r = minR; r <= maxR + 1e-6; r += r < 2 ? 0.5 : 1) {
     const n = r === 0 ? 1 : Math.max(8, Math.round((2 * Math.PI * r) / 0.75));
@@ -106,7 +170,9 @@ export function findOpenGround(phys: Physics, x: number, y: number, z: number, m
         const s = settle(phys, cx, y, cz, above);
         if (!s || spotFault(phys, s.x, s.y + 0.02, s.z)) continue;
         const d = Math.hypot(s.x - x, (s.y - y) * 1.5, s.z - z);
-        if (d < bestD) { bestD = d; best = { x: s.x, y: s.y + 0.02, z: s.z }; }
+        if (d >= bestD) continue;
+        if (from && skip && !reaches(phys, from, s, skip)) continue;
+        bestD = d; best = { x: s.x, y: s.y + 0.02, z: s.z };
       }
     }
     // a find in this ring beats anything further out
@@ -117,7 +183,7 @@ export function findOpenGround(phys: Physics, x: number, y: number, z: number, m
 
 // ---------------------------------------------------------------- the stuck detector
 
-export type StuckKind = 'nan' | 'bounds' | 'fallen' | 'buried' | 'wedged' | 'crease';
+export type StuckKind = 'nan' | 'bounds' | 'fallen' | 'buried' | 'wedged' | 'crease' | 'sunk' | 'trapped';
 
 /** One frame of the Courier, as the detector sees it. */
 export interface StuckSample {
@@ -189,13 +255,50 @@ export interface RescuePlan { via: RescueVia; spot: Spot | null }
  * safe spot, then the respawn); out of bounds and fallen go to the last safe spot (then the respawn);
  * NaN always to the respawn. `spot` is null for the respawn (the runtime resolves its checkpoint).
  */
-export function planRescue(phys: Physics, kind: StuckKind, at: Spot, lastSafe: Spot | null): RescuePlan {
-  if (kind === 'buried' || kind === 'wedged' || kind === 'crease') {
-    const near = findOpenGround(phys, at.x, at.y, at.z, SEARCH_R, kind === 'buried' ? 0 : 0.5);
+export function planRescue(phys: Physics, kind: StuckKind, at: Spot, lastSafe: Spot | null, again = false): RescuePlan {
+  // (again: the ground the last rescue found did not hold, so straight to the last safe spot)
+  if (!again && (kind === 'buried' || kind === 'sunk' || kind === 'wedged' || kind === 'crease' || kind === 'trapped')) {
+    const minR = kind === 'buried' || kind === 'sunk' ? 0 : kind === 'trapped' ? 0.8 : 0.5;
+    const near = findOpenGround(phys, at.x, at.y, at.z, SEARCH_R, minR, at);
     if (near) return { via: 'near', spot: near };
   }
-  if (kind !== 'nan' && lastSafe && isOpenGround(phys, lastSafe.x, lastSafe.y, lastSafe.z)) return { via: 'safe', spot: lastSafe };
+  const far = !lastSafe || Math.hypot(lastSafe.x - at.x, lastSafe.y - at.y, lastSafe.z - at.z) > 0.5;
+  if (kind !== 'nan' && lastSafe && far && isOpenGround(phys, lastSafe.x, lastSafe.y, lastSafe.z)) return { via: 'safe', spot: lastSafe };
   return { via: 'respawn', spot: null };
+}
+
+// ---------------------------------------------------------------- the trap watch
+
+/**
+ * What the geometry checks cannot see, the no-progress watch does (never-stuck.ts): pushed (or jumping)
+ * 1.5 s within 0.2 m and a trap, not a wall (dead pushes 135 degrees apart, a dead jump, or the feet sunk /
+ * boxed in): 'trapped'. And the feet in a solid while going nowhere for 0.5 s: 'sunk'. One push into a
+ * wall, a fence, a corner or an NPC never fires: the way back or along is open.
+ */
+export class TrapWatch {
+  readonly np = new NoProgressWatch();
+  sunkT = 0;
+  private sunk = false;
+
+  reset(p: P3): void { this.np.reset(p); this.sunkT = 0; this.sunk = false; }
+
+  /**
+   * One tick. `free`: the Courier moves by themself (not riding, warping, zipping, dead, in a cutscene).
+   * (pushX, pushZ): the stick in world space. `probe`: sample the feet ball this tick (the runtime does 10 Hz).
+   */
+  step(phys: Physics, dt: number, p: P3, free: boolean, pushX: number, pushZ: number, jumped: boolean, falling: boolean, probe = true): 'sunk' | 'trapped' | null {
+    const W = this.np;
+    W.step(dt, p, free, pushX, pushZ, jumped, falling);
+    if (!free) { this.sunkT = 0; this.sunk = false; return null; }
+    if (probe) this.sunk = feetSunk(phys, p.x, p.y, p.z);
+    this.sunkT = this.sunk ? this.sunkT + dt : 0;
+    if (this.sunkT >= STUCK_SEC && W.still >= STUCK_SEC) return 'sunk';
+    if (W.held >= NO_PROGRESS.hold && W.trapped(this.sunkT > 0 || boxedIn(phys, p.x, p.y, p.z))) return 'trapped';
+    return null;
+  }
+
+  /** pushed and going nowhere, or the feet in a solid: this spot is never kept as safe nor saved */
+  get suspect(): boolean { return this.np.suspect || this.sunkT > 0; }
 }
 
 // ---------------------------------------------------------------- designed spots and the load spot

@@ -52,9 +52,8 @@ describe('save envelope', () => {
     expect([...st.data.keys()].sort()).toEqual(['driftwood-save-v1', SAVE_KEY].sort());
   });
 
-  it('drops a save of another schema version, and an unreadable one, removing the key', () => {
+  it('drops a save of an older schema version, and an unreadable one, removing the key', () => {
     for (const raw of [
-      JSON.stringify({ v: SAVE_VERSION + 1, world: 's', savedAt: 1, state: newGame() }),
       JSON.stringify({ v: 1, world: 's', savedAt: 1, state: newGame() }),
       JSON.stringify({ version: 1, savedAt: 1, state: newGame() }),
       JSON.stringify({ v: SAVE_VERSION, world: 's', savedAt: 1, state: 'nope' }),
@@ -65,6 +64,22 @@ describe('save envelope', () => {
       expect(readSave(st, content)).toBeNull();
       expect(st.data.has(SAVE_KEY)).toBe(false);
     }
+  });
+
+  it('leaves a NEWER build\'s save alone: not loaded, not removed, not written over, not cleared by New game', () => {
+    const newer = JSON.stringify({ v: SAVE_VERSION + 1, world: 's', savedAt: 1, state: { ...newGame(), cash: 999 } });
+    const st = memoryStorage();
+    st.setItem(SAVE_KEY, newer);
+    expect(readSave(st, content)).toBeNull();
+    expect(st.data.get(SAVE_KEY)).toBe(newer);
+    expect(saveGame(newGame(), st, 'w')).toBe(false);
+    expect(st.data.get(SAVE_KEY)).toBe(newer);
+    // the title offers no Continue (a fresh Rpg is a new game), and its autosave and New game leave it be
+    const rpg = createRpg(undefined, seeded(1), { storage: st });
+    expect(rpg.state.playSeconds).toBe(0);
+    rpg.save();
+    rpg.reset();
+    expect(st.data.get(SAVE_KEY)).toBe(newer);
   });
 
   it('checks every field: finite numbers, known ids, enums, a real checkpoint', () => {

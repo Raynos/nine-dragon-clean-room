@@ -170,6 +170,8 @@ export class Player {
     this.vel.set(0, 0, 0);
     if (facing !== undefined) this.facing = facing;
     this.game.phys.teleport(this.cap, x, y + CAP_C, z);
+    // (put somewhere new: the last safe spot and the trap watch start over from here)
+    this.game.unstuck?.placed();
     this.endZip();
     if (this.st !== 'dead' && this.st !== 'busy') this.st = 'move';
   }
@@ -362,10 +364,10 @@ export class Player {
     // ---- actions
     if (inp.consume('jump')) {
       if (this.grounded || this.coyote > 0) {
-        this.vel.y = 10.6; this.grounded = false; this.coyote = 0; this.jumpCut = true; this.fallStart = this.pos.y;
+        this.vel.y = 10.6; this.grounded = false; this.coyote = 0; this.jumpCut = true; this.fallStart = this.pos.y; this.jumps++;
         g.fx.step(this.pos, 1.6); g.sfx('jump', this.pos, 0.5);
       } else if (this.airJumps > 0) {
-        this.airJumps--; this.vel.y = 9.8; this.jumpCut = false;
+        this.airJumps--; this.vel.y = 9.8; this.jumpCut = false; this.jumps++;
         if (wl > 0.1) { this.vel.x = wish.x * Math.max(RUN, Math.hypot(this.vel.x, this.vel.z)); this.vel.z = wish.z * Math.max(RUN, Math.hypot(this.vel.x, this.vel.z)); }
         this.anim.play(C.FLIP, { restart: true, fadeIn: 0.04, fadeOut: 0.12 });
         g.fx.one(3, this.pos.x, this.pos.y + 0.1, this.pos.z, 0, 0, 0, 0.3, 0.2, 1.1, 0x9fd8ff, 2, 0, 0, 0.1);
@@ -389,6 +391,8 @@ export class Player {
     }
   }
   private jumpCut = false;
+  /** jumps made so far (the unstuck facility's no-progress watch sees a dead jump by it) */
+  jumps = 0;
 
   private heightAbove(): number {
     const h = this.game.phys.cast(this.pos.x, this.pos.y + 0.5, this.pos.z, 0, -1, 0, 80);

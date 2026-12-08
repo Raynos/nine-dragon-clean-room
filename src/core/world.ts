@@ -165,7 +165,7 @@ function thingMesh(kind: InteractableDef['kind']): { group: THREE.Group; beacon:
   return { group, beacon };
 }
 
-interface Gate { id: string; pos: THREE.Vector3; rot: number; w: number; group: THREE.Group; body: ReturnType<Game['phys']['addStatic']> | null; open: boolean; }
+interface Gate { id: string; group: THREE.Group; open: boolean; }
 
 export class World {
   npcs: Npc[] = [];
@@ -288,10 +288,10 @@ export class World {
   // ---------------------------------------------------------------- gates (dungeon doors)
   private buildGates() {
     const g = this.game;
-    for (const s of g.city.shafts.spots) {
-      if (s.kind !== 'gate') continue;
+    // the solids were built at boot (core/gates.ts, before the save placed the Courier); these are their looks
+    for (const s of g.gates.gates) {
       const b = new GeoBuilder(0);
-      const w = s.data?.w ?? 3, red = hx(0x8a2a1e), gold = hx(0xd0a850);
+      const w = s.w, red = hx(0x8a2a1e), gold = hx(0xd0a850);
       for (let i = 0; i <= 6; i++) b.box('solid', 0, 1.3, -w / 2 + (w * i) / 6, 0.12, 2.6, 0.12, red);
       for (const y of [0.4, 1.5, 2.5]) b.box('solid', 0, y, 0, 0.16, 0.14, w + 0.2, gold, { params: [0.3, 0, 0, 0] });
       b.ball('neon', 0.12, 1.5, 0, 0.16, 0.16, 0.16, hx(0xb48cff), { params: [2.6, 0, 0, 0.3], seg: 6, rings: 4 });
@@ -300,17 +300,16 @@ export class World {
       group.rotation.y = s.rot;
       group.traverse((o) => { (o as THREE.Mesh).frustumCulled = false; o.matrixAutoUpdate = true; });
       g.pipe.scene.add(group);
-      this.gates.push({ id: s.data.id, pos: new THREE.Vector3(s.x, s.y, s.z), rot: s.rot, w, group, body: null, open: true });
+      const open = g.gates.isOpen(s.id);
+      group.visible = !open;
+      this.gates.push({ id: s.id, group, open });
     }
-    for (const gt of this.gates) { gt.open = true; this.setGate(gt, false); }
   }
   private setGate(gt: Gate, open: boolean) {
     if (gt.open === open) return;
     gt.open = open;
     gt.group.visible = !open;
-    const ph = this.game.phys;
-    if (!open && !gt.body) gt.body = ph.addStatic([{ x: gt.pos.x, y: gt.pos.y + 1.5, z: gt.pos.z, hx: 0.2, hy: 1.5, hz: gt.w / 2, rotY: gt.rot }]);
-    else if (open && gt.body) { ph.world.removeRigidBody(gt.body); gt.body = null; }
+    this.game.gates.set(gt.id, open);
   }
   /** dungeon scripts open their inner gates through this */
   openGate(id: string) {

@@ -55,3 +55,17 @@ export const PAGODA = {
   /** where the final fight respawns the Courier: on the hub, inside its rim (it was 14.1 m out, past the 14 m hub: no ground) */
   respawn: { x: 9.3, z: -7.6 },
 };
+
+/**
+ * Where each ride sets the Courier down (feet, at the exact height it teleports to; core/rides.ts). The
+ * runtime still passes them through open ground (Game.placeOpen); tests/world-safety.test.ts holds them open.
+ */
+export const RIDE_EXITS = {
+  /** the cable car's level-6 landing (the car's end a, stepped 2.6 m out) */
+  cableA: { level: CABLE.a.level, x: CABLE.a.x, y: floorY(CABLE.a.level) + 0.3, z: CABLE.a.z + 2.6 },
+  /** the cable car's level-4 landing */
+  cableB: { level: CABLE.b.level, x: CABLE.b.x - 2.6, y: floorY(CABLE.b.level) + 0.3, z: CABLE.b.z },
+  /** the vein lift on the pagoda hub, and at the Crown */
+  liftHub: { level: 9, x: 10.9, y: PAGODA.hubY + 0.2, z: -6.3 },
+  liftCrown: { level: 9, x: 10.9, y: PAGODA.crownY + 0.2, z: -6.3 },
+} as const;

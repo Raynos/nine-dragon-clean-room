@@ -17,13 +17,16 @@ import { readSave } from '../src/game/save';
 import type { Checkpoint } from '../src/game/types';
 import type { LevelBuild } from '../src/world/ctx';
 import { memoryStorage, seeded } from './fixtures';
+import { addBootSolids } from '../src/core/gates';
+import { newGame } from '../src/game/state';
 
 let city: CityData;
 let phys: Physics;
 
+/** the game's own boot order (Game.init): the shafts and the closed quest gates, then the levels */
 async function physicsWith(levels: LevelBuild[]): Promise<Physics> {
   const p = await Physics.create();
-  p.addBase(city.shafts.colliders, city.shafts.tris);
+  addBootSolids(p, city.shafts, newGame().flags);
   for (const b of levels) p.addLevel(b);
   p.refreshQueries();
   return p;
