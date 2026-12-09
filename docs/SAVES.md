@@ -117,8 +117,11 @@ skips the near search (the ground it found did not hold).
 shared by every clean room): no geometry at all, it sees the Courier pushed
 (or jumping) 1.5 s and staying within 0.2 m. A wall stops a body too, so it
 fires only for a trap: dead pushes at least 135 degrees apart (one way,
-then back), a dead jump, or the feet sunk or boxed in. One push into a wall,
-a fence, a corner or an NPC never fires: the way back or along is open.
+then back), or the feet sunk or boxed in. One push into a wall, a fence, a
+corner or an NPC never fires: the way back or along is open. A dead jump
+alone never fires either (a jump at a wall under a leaning rock goes
+nowhere too), and only jumps that really started are fed to the watch
+(`Player.jumps`), never a press refused during a dodge or a swing.
 
 The last safe spot is open, static ground the Courier stood on and then
 walked 0.5 m off (a trap is never left, so never kept); never on a train,

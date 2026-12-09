@@ -119,9 +119,10 @@ describe('the no-progress watch frees a trap no geometric test sees', () => {
     expect(Math.max(...DIRS8.map((a) => drive(p, plan.spot!, 1, way(a)).moved))).toBeGreaterThan(2);
   });
 
-  it('a cage under a lid: a dead jump while pushing one way is a trap too', async () => {
+  it('a cage under a lid: freed by dead pushes one way, then back (a dead jump alone is never a trap)', async () => {
     const p = await rig(cage(true));
-    const run = drive(p, ORIGIN50, 6, way(0.3), 0.5);
+    expect(drive(p, ORIGIN50, 6, way(0.3), 0.5).kind).toBeNull();
+    const run = drive(p, ORIGIN50, 6, (t) => (t < 1 ? [Math.sin(0.3), Math.cos(0.3)] : [-Math.sin(0.3), -Math.cos(0.3)]));
     expect(run.kind).toBe('trapped');
   });
 

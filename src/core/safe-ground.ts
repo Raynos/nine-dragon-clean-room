@@ -271,8 +271,8 @@ export function planRescue(phys: Physics, kind: StuckKind, at: Spot, lastSafe: S
 
 /**
  * What the geometry checks cannot see, the no-progress watch does (never-stuck.ts): pushed (or jumping)
- * 1.5 s within 0.2 m and a trap, not a wall (dead pushes 135 degrees apart, a dead jump, or the feet sunk /
- * boxed in): 'trapped'. And the feet in a solid while going nowhere for 0.5 s: 'sunk'. One push into a
+ * 1.5 s within 0.2 m and a trap, not a wall (dead pushes 135 degrees apart, or the feet sunk / boxed in; a
+ * dead jump alone never is): 'trapped'. And the feet in a solid while going nowhere for 0.5 s: 'sunk'. One push into a
  * wall, a fence, a corner or an NPC never fires: the way back or along is open.
  */
 export class TrapWatch {

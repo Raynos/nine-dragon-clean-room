@@ -85,9 +85,11 @@ export function lineClear(R: Rapier, world: World, a: P3, b: P3, groups: number 
  * body go some other way. A push is dead when the stick held one way for NO_PROGRESS.dead s moves the body
  * less than NO_PROGRESS.move m; a jump is dead when the body rises less than that. The watch judges while
  * the body stays within NO_PROGRESS.region m of where it began (leaving that is progress: it starts over).
- * Dead pushes at least NO_PROGRESS.spread apart (one way, then back), or a dead jump, with the stick held
- * NO_PROGRESS.hold s in all: a trap. A player walking into a wall, a fence or a corner has dead pushes
- * within 90 degrees at most and is never moved; the way back or along is open and walks out of the region.
+ * Dead pushes at least NO_PROGRESS.spread apart (one way, then back), with the stick held NO_PROGRESS.hold s
+ * in all: a trap. A player walking into a wall, a fence or a corner has dead pushes within 90 degrees at most
+ * and is never moved; the way back or along is open and walks out of the region. A dead jump alone is never
+ * a trap: a jump at a wall under a leaning rock goes nowhere too, and the way back is open. Feed the watch
+ * only jumps that really started (the controller applied jump velocity this frame), never a refused press.
  */
 export const NO_PROGRESS = {
   /** seconds pushed in the region before the watch judges */
@@ -120,11 +122,13 @@ export class NoProgressWatch {
   private readonly push = { k: -1, x: 0, y: 0, z: 0, t: 0 };
   private readonly jump = { wait: 0, y: 0, top: 0 };
   private deadWays = 0;
-  private deadJump = false;
+  /** a jump went nowhere in this region: told, never a trap alone (a wall under a leaning rock does it too) */
+  deadJump = false;
 
   /**
    * One tick. `free`: the body moves by itself now (on foot, in the air or swimming; not scripted, mounted,
-   * rooted, rolling or carried). (pushX, pushZ): the stick in world space. `jump`: a jump pressed this tick.
+   * rooted, rolling or carried). (pushX, pushZ): the stick in world space. `jump`: a jump that really started
+   * this tick (jump velocity applied), never a press the controller refused.
    * `falling`: off the ground and wanting down.
    */
   step(dt: number, p: P3, free: boolean, pushX: number, pushZ: number, jump: boolean, falling: boolean): void {
@@ -153,9 +157,8 @@ export class NoProgressWatch {
     this.push.k = -1; this.jump.wait = 0;
   }
 
-  /** dead pushes at least NO_PROGRESS.spread apart, or a dead jump: a trap, not a wall */
+  /** dead pushes at least NO_PROGRESS.spread apart: a trap, not a wall (a dead jump alone never is) */
   get tried(): boolean {
-    if (this.deadJump) return true;
     const w = this.deadWays, need = Math.ceil((NO_PROGRESS.spread / (2 * Math.PI)) * SECTORS);
     for (let i = 0; i < SECTORS; i++) {
       if (!(w & (1 << i))) continue;
