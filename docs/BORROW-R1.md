@@ -1,53 +1,53 @@
 # Round 1: Nine Dragon
 
-Scored 6.1/10 as an MMO zone (evidence in `docs/REVIEW-R1.md`). Aim for
-7 in every category; polish (5.5) and UI and HUD (5.7) are weakest. Keep
-the Throat dive under the umbrella, the ink-and-neon look of all nine
-levels, and the dragon on the Crown.
+The Stack scores 6.1 out of 10 as an MMO zone (evidence in
+`docs/REVIEW-R1.md`); the aim is 7 in every category. Weakest: polish
+5.5, UI and HUD 5.7. Keep the Throat dive and umbrella, the ink-and-neon
+look, and the breadth of quests up to the dragon.
 
 ## Fix first (confirm each is still broken)
 
-1. Route the waypoint via stairs and lifts, never off wells or into
-   water.
-2. A Crown death resets dragon health and phase together; revive on
-   solid ground.
-3. Rat Alley's wall tap out of the facade, two anchors in view.
-4. Fort Breach door apart from the dock; no call prompt before the line
-   wakes.
-5. Mr. Ho reachable from both approaches.
-6. Enemies falling out of the world pay nothing.
-7. No hit without a visible attacker or warning.
-8. Camera pulls in, never inside walls.
-9. No snags on marked routes.
-10. Dialogue never stops you unasked.
-11. Desktop right-click aim toggles.
+1. Waypoint follows walkable ground, never off rims or into black water;
+   rail edges beside routes.
+2. Crown death resets dragon health and phase; respawn at checkpoint.
+3. Rat Alley wall tap on an open face, anchors in view.
+4. Fort Breach door and Dragon Line dock 4 m apart.
+5. Mr. Ho reachable from the street.
+6. No kill or experience for falls.
+7. Camera out of walls; Courier and target in frame; no snags.
+8. Desktop right-click aim toggles.
+9. Dialogue only on interact; turn-ins pay after the choice.
+10. Loot and banners never cover controls or each other.
 
-## Five borrows, in order
+## 1. The gangs take turns
 
-1. **One budget for every attacker.** At most two enemies attacking at
-   once (one in the 1–3 band), ranged and elites included; a pull wakes
-   at most four. Heavy hits get a 0.6 s wind-up, ground marks, an edge
-   arc if off screen.
-2. **A plan of every level.** Nine top-down ink plans: legend, zoom,
-   re-centre, unwalked wash, connectors, a dotted route. The minimap
-   hatches drops. Rails wherever a marked route meets a drop.
-3. **Other couriers and a radio.** At least eight named couriers with
-   levels, one on your level; a badged radio, six quick replies answered
-   within 10 s; five named people walk routines.
-4. **A HUD that rests.** At rest: minimap, one chip, waypoint, thumbs.
-   Health only in fights, one 2.5 s toast, seven fight buttons at most.
-   Each first hook, glide and dive gets one hint, once.
-5. **Secrets that point at themselves.** At least 18 rumours naming
-   landmarks; a cue seen from 20 m; a journal page; finds pay something
-   unbuyable, reachable within 60 s; a notice every 20–40 s.
+At most two foes attack at once, gunners, casters, elites and dragon
+adds included. Hits over a tenth of health wind up 0.5 s over a cinnabar
+ground mark (heavy 0.9 s); off-screen attackers flash an edge arc first.
+Check: a bot's Crown attack log never shows three attacks at once.
 
-## Not this round
+## 2. Nine drawn plans
 
-A money sink, loading screens, new models, mounts.
+Each level opens an ink plan: wells and black water marked, stairs and
+lifts linked, five or more pins, fog, legend, the tracked route dotted.
+The minimap draws well rims. Check: a tester plans the walk to Mr. Ho
+from the map alone.
 
-## Done means
+## 3. Couriers on the ward radio
 
-Each item checked in a real browser, phone portrait and desktop, from a
-fresh save, with a shot in `docs/media/`; then a fresh run to the ending
-card. Write `docs/ROUND-1.md`: each item done, partial or skipped, with
-its commit and shot.
+Three to six simulated couriers fight and travel in view. A radio icon
+with an unread badge carries event lines and four answered quick
+replies; Mei, Tam, Lam and Wong walk rounds. Check: the badge lights
+three times in 15 minutes.
+
+## 4. Every find has a whisper
+
+Eighteen rumours name real landmarks. Each find glints gold from 20 m
+and pays twice, found and with its level's set. Check: the first rumour
+comes before 5:00 and its cache within 3 minutes.
+
+## 5. A quiet HUD that teaches once
+
+At rest: menu, minimap, one objective line, thumbs; health shows in a
+fight, fading 4 s after; one 2.5 s toast slot. Coach hints show once.
+Check: a two-minute calm walk shows no health or experience.
