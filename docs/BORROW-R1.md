@@ -1,53 +1,55 @@
-# Round 1: Nine Dragon
+# Round 1: Nine Dragon Stack
 
-The Stack scores 6.1 out of 10 as an MMO zone (evidence in
-`docs/REVIEW-R1.md`); the aim is 7 in every category. Weakest: polish
-5.5, UI and HUD 5.7. Keep the Throat dive and umbrella, the ink-and-neon
-look, and the breadth of quests up to the dragon.
+Overall 6.14 of 10; evidence in `docs/REVIEW-R1.md`. Aim: 7 in every
+category. Weakest: polish 5.5, UI 5.7, animation 6.0. Keep the
+ink-and-neon look, the Throat dive and the dragon.
 
 ## Fix first (confirm each is still broken)
 
-1. Waypoint follows walkable ground, never off rims or into black water;
-   rail edges beside routes.
-2. Crown death resets dragon health and phase; respawn at checkpoint.
-3. Rat Alley wall tap on an open face, anchors in view.
-4. Fort Breach door and Dragon Line dock 4 m apart.
-5. Mr. Ho reachable from the street.
-6. No kill or experience for falls.
-7. Camera out of walls; Courier and target in frame; no snags.
-8. Desktop right-click aim toggles.
-9. Dialogue only on interact; turn-ins pay after the choice.
-10. Loot and banners never cover controls or each other.
+1. Waypoint follows walkable ground; the first points at Lam. Check: a
+   waypoint-only bot never falls unplanned.
+2. A Crown death resets the dragon: full health, phase one, no adds.
+   Check: retry thrice.
+3. Rat Alley's buried tap onto a reachable face, with anchors. Check:
+   three taps cut within 60 s.
+4. Fort Breach door and dock get separate interacts. Check: door works.
+5. Mr. Ho at an open counter. Check: both approaches.
+6. XP only for kills the Courier causes. Check: climbing pays nothing.
+7. All attacks share the two-attacker budget; off-screen hits warn.
+   Check: bot log.
+8. Camera pulls in before walls. Check: under 1 frame in 1,000 inside.
+9. Talk, trade and turn-in by choice. Check: walk past Mei.
+10. One alert slot, one fire button. Check: no overlaps.
+11. Desktop aim toggles. Check: two clicks, in and out.
+12. "Call the Dragon Line" only once it works. Check: new save.
 
-## 1. The gangs take turns
+## Borrow
 
-At most two foes attack at once, gunners, casters, elites and dragon
-adds included. Hits over a tenth of health wind up 0.5 s over a cinnabar
-ground mark (heavy 0.9 s); off-screen attackers flash an edge arc first.
-Check: a bot's Crown attack log never shows three attacks at once.
+**A plan of every street.** Each level opens as an ink plan with fog,
+legend, search, a pin and a dotted route ("212 m by route · up the
+Coin Well stair"); rails on well edges. Done when route and tracker
+agree within 5 %.
 
-## 2. Nine drawn plans
+**A radio and a resting HUD.** A radio with an unread badge and
+replies that drop pins, hints once, a desktop target frame, a cutaway
+loading screen. Done when a rest shows only minimap, quest chip and
+thumbs.
 
-Each level opens an ink plan: wells and black water marked, stairs and
-lifts linked, five or more pins, fog, legend, the tracked route dotted.
-The minimap draws well rims. Check: a tester plans the walk to Mr. Ho
-from the map alone.
+**Streets that hold up.** Two places per level orbited at six
+headings; backs and undersides dressed; contact shadows. Done when
+no orbit shows a bare face.
 
-## 3. Couriers on the ward radio
+**Every blow announced.** Heavy hits wind up 0.5 s with pose, ground
+mark and sided caption. Done when every heavy hit has a tell.
 
-Three to six simulated couriers fight and travel in view. A radio icon
-with an unread badge carries event lines and four answered quick
-replies; Mei, Tam, Lam and Wong walk rounds. Check: the badge lights
-three times in 15 minutes.
+**A city at work.** Named people walk rounds and gesture;
+couriers work the streets and talk on radio; chalk notes point at
+finds. Done when four people change post in 5 minutes.
 
-## 4. Every find has a whisper
+## Not this round
 
-Eighteen rumours name real landmarks. Each find glints gold from 20 m
-and pays twice, found and with its level's set. Check: the first rumour
-comes before 5:00 and its cache within 3 minutes.
+Economy sink, return hooks, hero and dragon detail, phone tests.
 
-## 5. A quiet HUD that teaches once
+## Projected
 
-At rest: menu, minimap, one objective line, thumbs; health shows in a
-fight, fading 4 s after; one 2.5 s toast slot. Coach hints show once.
-Check: a two-minute calm walk shows no health or experience.
+G 7.0 · W 7.3 · M 6.8 · A 6.6 · U 7.0 · P 6.8 · overall 6.9
