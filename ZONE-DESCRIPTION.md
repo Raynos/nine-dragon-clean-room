@@ -67,27 +67,31 @@ the city gets harder going up and going down from there.
 To get a feeling for what to build, here are some ideas for the zone
 that you can start with:
 
-- **The wells:** great shafts drop through every level, crossed by
-  bridges, with nine levels of neon mist below you.
+- **The wells:** narrow wells and canyons crack the city top to
+  bottom, crossed by bridges, with neon mist falling away below you.
+  One, the Dragon's Throat, runs the full height.
 - **The wrist grapple:** hook any sign, mast or balcony; swing and zip.
-- **The freefall:** dive a well through level after level, pop an
+- **The freefall:** dive the Throat past band after band, pop an
   oil-paper umbrella at the last second and glide out.
 - **The monorail** runs through a tower: ride it, or fight on its roof.
-- You start on a peaceful square at street level. It gets wilder the
-  deeper or higher you go.
-- Life on every level, for example teahouses, mahjong parlours, night
-  markets, shrines, and more.
-- Weather with weight: drizzle, and typhoons that take your glide.
-- Secrets, vistas, caches and collectibles on every level.
+- You start on a peaceful square where the roads come in, halfway up.
+  It gets wilder the deeper or higher you go.
+- Life at every height, for example teahouses, mahjong parlours,
+  night markets, shrines, and more.
+- Weather with weight: rain pours down the wells and canyons and drips
+  through every gap below; the full drizzle and the typhoons that take
+  your glide live in the Heights; the Undercity only hears them.
+- Secrets, vistas, caches and collectibles at every height.
 - Levels 1 to 20, levelled by fighting.
 - Three mini dungeons: the old stone fort the whole city was built
-  on, still standing in the black water of the sump with nine cities
-  pressing down on its roof, fought hall by hall through its
-  courtyards to its gate; a gilded floating restaurant as big as a
-  palace, moored in the black water, fought deck by deck from its
-  banquet halls down to its hull; and a pagoda of humming servers
-  hung under the crown, fought floor by floor from its roof to its
-  root.
+  over, still standing in the Undercity with the whole city pressing
+  down on its roof, fought hall by hall through its courtyards to its
+  gate; a gilded restaurant as big as a palace, slung on cables
+  across a canyon between towers, fought deck by deck from its
+  banquet halls down to its swaying keel with the drop under every
+  window; and the Spire, the lit tower atop the Heights that you have
+  glimpsed through every well all game, fought floor by floor up to
+  its tip.
 
 ## Features
 
