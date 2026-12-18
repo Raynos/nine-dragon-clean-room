@@ -127,12 +127,26 @@ the boss are yours to design.
 
 ## Weapons
 
-- Melee: a neon jian whose strokes hang glowing in the mist; a hooked
-  guandao that catches a foe and throws them over the rail; and more.
-- Ranged: a repeating crossbow whose charged bolts jump between foes
-  on wet stone; a firework launcher whose rockets weave down a crowded
-  alley, then burst in gold and cinnabar; and more.
+Every weapon uses the height or the city itself.
+
+- Melee: a vibro-jian, a high-frequency blade whose edge glows hot and
+  leaves heat trails hanging in the mist, and cuts cables and sign
+  mounts; a motor-hook guandao that catches a foe and throws them over
+  the rail and down a well, and spins to clear a crowded stairwell;
+  twin butterfly swords, the fastest, for cramped alleys and rooms
+  where a long blade hits the walls.
+- Ranged: an arc crossbow whose charged bolts carry a current that
+  jumps between foes standing on wet ground; a firework launcher whose
+  rockets weave down a crowded alley, then burst in gold and cinnabar;
+  a rail rifle for one long, precise shot across a canyon or up and
+  down a well.
 - The grapple fights too: yank a foe off a ledge, or yourself to them.
+- Drop strikes: plunge from a balcony, a sign or the umbrella onto a
+  foe below; every fight has a perch above it.
+- The city falls on them: cut a sign, a water tank or an AC unit loose
+  to crush foes below.
+- Foes use height too: snipers on balconies, triads who drop from
+  above, foes who cut your grapple line.
 
 ## Enemies
 
