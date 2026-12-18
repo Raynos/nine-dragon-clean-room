@@ -101,7 +101,7 @@ that you can start with:
 - Freefall down the wells.
 - A monorail that you can ride.
 - Fast travel up the city: a lift, a line, a creature or something
-  else; yours to design.
+  else; yours to design. It never replaces the climb.
 
 ## Main quest
 
@@ -151,8 +151,13 @@ Every weapon uses the height or the city itself.
 ## Enemies
 
 - Fill the city with enemies as you see fit, from the Undercity to
-  the Heights, among them neon-visored triads who own the stairwells and
-  cyborg hopping vampires.
+  the Heights, among them triads in visor rigs who own the
+  stairwells, and jiangshi: cyborgs whose failing implants make them
+  hop, a talisman tag on the forehead their kill-switch.
+- Each part of the city has its own family of foes, so a fight tells
+  you how high you are: street triads near the roads, scavengers and
+  machine cults in the Undercity, corporate security and drones in the
+  Heights. A few, like the jiangshi, roam everywhere.
 - Like an MMO, they come in level bands, each with its own part of
   the city: 1–3, 4–6, 7–9, 10–12, 13–15 and 16–18. They run down
   first, then up: 1–3 where the roads come in halfway up, 4–6 to
@@ -166,5 +171,7 @@ Every weapon uses the height or the city itself.
 ## Quests
 
 - Side quests from people at every height.
-- Happenings, for example a blackout that kills the neon, and more.
+- Happenings, for example a blackout that kills the neon, a lift
+  that jams with people inside, a fire that climbs a well, and the
+  typhoon tearing through the Heights; each pulls you up or down.
 - A bounty wall on the square.
