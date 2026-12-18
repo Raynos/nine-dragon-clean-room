@@ -95,20 +95,19 @@ that you can start with:
 
 ## Features
 
-- Vertical exploration, sump to crown.
+- Vertical exploration, Undercity to Heights.
 - A wrist grapple.
 - An umbrella glide.
 - Freefall down the wells.
 - A monorail that you can ride.
 - Fast travel up the city: a lift, a line, a creature or something
   else; yours to design.
-- A city stacked nine streets high: nine whole districts, one on top
-  of another, each one the ground.
 
 ## Main quest
 
-An epic quest line in many steps that takes you through all nine
-levels and ends in an epic final boss fight. The story, the steps and
+An epic quest line in many steps that takes you through the whole
+city, from the Undercity to the Heights, and ends in an epic final
+boss fight. The story, the steps and
 the boss are yours to design.
 
 ## Look
@@ -130,11 +129,14 @@ the boss are yours to design.
 
 ## Enemies
 
-- Fill the city with enemies as you see fit, from the sump to the
-  crown, among them neon-visored triads who own the stairwells and
+- Fill the city with enemies as you see fit, from the Undercity to
+  the Heights, among them neon-visored triads who own the stairwells and
   cyborg hopping vampires.
 - Like an MMO, they come in level bands, each with its own part of
-  the city: 1–3, 4–6, 7–9, 10–12, 13–15 and 16–18.
+  the city: 1–3, 4–6, 7–9, 10–12, 13–15 and 16–18. They run down
+  first, then up: 1–3 where the roads come in halfway up, 4–6 to
+  10–12 going down to the Undercity, then 13–15 and 16–18 on the
+  long climb to the Heights.
 - Level 20 is the endgame: bosses and endgame content worth coming
   back for.
 - Many enemies, each with a rare variant. Elites are scattered around.
@@ -142,6 +144,6 @@ the boss are yours to design.
 
 ## Quests
 
-- Side quests from people on every level.
+- Side quests from people at every height.
 - Happenings, for example a blackout that kills the neon, and more.
 - A bounty wall on the square.
