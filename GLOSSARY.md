@@ -19,6 +19,20 @@ _Avoid_: Level, floor, tier, layer
 A named place in the **Mass** with its own people, quests and set pieces.
 _Avoid_: Level, city, zone, ward
 
+**Undercity**:
+The dry bottom of the **Mass**: tunnels, foundations and the old fort the city
+was built over; it never sees the sky.
+_Avoid_: Sump, black water, basement
+
+**Heights**:
+The top of the **Mass** and the only open sky, above a lid of smog and cloud.
+_Avoid_: Crown, roof, top level
+
+**Spire**:
+The one lit tower at the top of the **Heights**, seen from below through every
+**Well** and canyon.
+_Avoid_: Antenna crown, beacon
+
 **Well**:
 A vertical shaft cut through the **Mass**, open across several **Strata**.
 _Avoid_: Hole, pit, void

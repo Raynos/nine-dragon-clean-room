@@ -32,18 +32,30 @@ a new hero starts: the level 1 area sits where the roads come in, and
 the city gets harder going up and going down from there.
 
 - **Use the whole cube, every corner of it.** The city fills the full
-  500 × 500 m footprint and its full height, from the black water on
-  the cube's floor to the antenna crown at its top: towers on towers,
-  streets on roofs. The only gaps are the wells; open sky is never
-  most of the view.
-- **Nine cities, stacked:** nine street levels from sump to crown,
-  each a whole district as dense, varied and worth exploring as a
-  zone of its own, with its own places, people, quests, secrets and
-  set pieces. Each one feels like the ground: a real street, a sky
-  screen overhead, mist at the edges. Only the wells show the drop.
+  500 × 500 m footprint and its full height, from the Undercity on the
+  cube's floor to the Heights at its top: towers on towers, streets on
+  roofs. The only gaps are the wells and canyons cut through it; open
+  sky is never most of the view.
+- **Ground is local; height has character.** There are no floors. The
+  street you walk in on is the ground, and streets climb, lean and
+  spiral from one band of height into the next without a lift. Each
+  band of height has its own life, light, materials and way of moving,
+  so one frame tells you how high you are. The city's districts are
+  each as dense, varied and worth exploring as a zone of its own, with
+  their own places, people, quests, secrets and set pieces.
+- **The Undercity** is the bottom: the dry roots the city stands on.
+  Old metro tunnels, foundations cut into rock, pumps and foundries,
+  and the old stone fort the whole city was built over. It never sees
+  the sky; neon and fire are its only light.
+- **The Heights** are the top, and the only open sky: rich towers, sky
+  bridges and roof gardens above a lid of smog and cloud, crowned by
+  one lit spire whose tip you glimpse through every well and canyon
+  below.
 - **Every way across:** stairs and alleys, bridges over the wells,
   the wrist grapple, lifts, cable cars, the monorail and an umbrella
-  glide, with rooftop runs as an extra.
+  glide, with rooftop runs as an extra. No climb is bigger than one or
+  two grapple lengths; every way down has a way back up; updrafts let
+  the glide rise as well as fall; anything you can see, you can reach.
 - **One open zone**, no fixed sides: go anywhere, up or down.
 - **Five or more epic set pieces**: moments a player remembers and
   wants to show someone.
