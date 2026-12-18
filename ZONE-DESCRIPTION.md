@@ -1,12 +1,22 @@
-# Nine Dragon Stack (九龍疊城)
+# Nine Dragon City (九龍城)
 
-A single hand-made MMO zone, played alone: one impossibly dense
-megablock filling the zone from black water to an antenna crown in the
-clouds. Built like the Kowloon Walled City, climbing like Chongqing,
-where a monorail runs through a tower. Chinese, cyberpunk, futuristic.
-Think Ghost in the Shell, Cyberpunk 2077, Sekiro's grapple and
-Crouching Tiger, Hidden Dragon. It should feel like the biggest city
-ever built, from the first step to the last.
+A single hand-made MMO zone, played alone: an insane, hyper-vertical
+city, one impossibly dense mass of building that fills the zone from
+top to bottom. It builds on three real places:
+
+- **The Kowloon Walled City:** buildings grown together into one
+  block, alleys running through them rather than between, and the
+  roofs a second city on top.
+- **Chongqing, the "8D" city:** the street you walk in on is the
+  ground; one block's ground floor is the next block's twentieth, and
+  a monorail runs through a tower.
+- **Cyberpunk 2077's Night City:** whole neighbourhoods inside one
+  megabuilding, walkways and roads at every height, neon on
+  everything.
+
+Chinese, cyberpunk, futuristic. Think Ghost in the Shell and
+Crouching Tiger, Hidden Dragon, with Sekiro's grapple. It should feel
+like the biggest city ever built, from the first step to the last.
 
 ## Shape
 
@@ -16,6 +26,10 @@ Four streets enter at the middle of the cube's four sides, halfway up,
 each crossing a bridge off the edge to the rest of the world;
 nothing beyond needs to exist yet. All three mini dungeons sit
 inside the cube too.
+
+Because the roads arrive halfway up, the middle of the city is where
+a new hero starts: the level 1 area sits where the roads come in, and
+the city gets harder going up and going down from there.
 
 - **Use the whole cube, every corner of it.** The city fills the full
   500 × 500 m footprint and its full height, from the black water on

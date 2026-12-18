@@ -1,7 +1,7 @@
-# Nine Dragon Stack
+# Nine Dragon City
 
-One zone of a bigger MMO world: a single megacity filling a 500 m cube from
-black water to an antenna crown, played alone.
+One zone of a bigger MMO world: a single hyper-vertical city filling a 500 m
+cube, played alone.
 
 ## The city
 
@@ -24,7 +24,7 @@ A vertical shaft cut through the **Mass**, open across several **Strata**.
 _Avoid_: Hole, pit, void
 
 **Dragon's Throat**:
-The one **Well** that runs from the crown to the black water, the route of the
+The one **Well** that runs the full height of the **Mass**, the route of the
 full-height freefall; narrow, irregular and off-centre.
 _Avoid_: The hole, the centre
 
