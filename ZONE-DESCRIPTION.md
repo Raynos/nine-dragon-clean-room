@@ -56,6 +56,11 @@ the city gets harder going up and going down from there.
   glide, with rooftop runs as an extra. No climb is bigger than one or
   two grapple lengths; every way down has a way back up; updrafts let
   the glide rise as well as fall; anything you can see, you can reach.
+- **No traps, ever.** Every band of height joins the bands above and
+  below it by several ways both up and down: stairs, ramps, lifts,
+  ladders, grapple chains, updrafts. Wherever a fall, a dive or a
+  glide can land you, there is a way back up from there, in sight
+  or close by. No well, canyon or drop is a one-way door.
 - **One open zone**, no fixed sides: go anywhere, up or down.
 - **Five or more epic set pieces**: moments a player remembers and
   wants to show someone.
