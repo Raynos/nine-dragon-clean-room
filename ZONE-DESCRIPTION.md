@@ -112,11 +112,18 @@ the boss are yours to design.
 
 ## Look
 
-- A Song-dynasty ruled-line ink painting come alive at blue hour: ink
-  on every edge, blue-grey washes, cinnabar and gold leaf, silk mist.
-- Neon is the only saturated light; it bleeds into the mist and
-  streaks across wet stone. Drizzle, and Chinese signs everywhere.
-- Ghost in the Shell's Hong Kong, painted in ink, as the inspiration.
+- AAA realistic, at the rendering bar of Cyberpunk 2077: real
+  materials, real light, real scale. Not painted, not stylised.
+- A real day and night in the Heights and down the wells. Below the
+  cloud lid it is always neon night, like the sunless alleys of the
+  real Walled City: darker and mistier the deeper you go, lit windows
+  thickening as you climb.
+- Neon is the city's light; it bleeds into the mist and streaks across
+  wet streets. Rain, and Chinese signs, neon and painted, on every
+  surface. Cinnabar and gold are the city's own colours against it.
+- References: Cyberpunk 2077 for the rendering bar; Ghost in the
+  Shell's Hong Kong, Blade Runner 2049 and Chungking Express for the
+  mood.
 
 ## Weapons
 
