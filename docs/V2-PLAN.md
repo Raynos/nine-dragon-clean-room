@@ -135,6 +135,20 @@ Locked; do not reopen. Sources: `ZONE-DESCRIPTION.md` (truth),
     are strong at raw GPU code.
   - Grapple: a Sekiro-style hook, about 15 m, point to point onto
     marked anchors; the anchors come from the kit.
+  - People: one parametric human body generated in code (shape,
+    clothes and faces varied by seed), rigged and animated by code
+    (IK, procedural gait, keyed attacks). Blender-by-script only bakes
+    what code does badly.
+  - Signs: a subset of a free CJK font (Noto Serif/Sans CJK, SIL Open
+    Font Licence) is the allowed exception; signs are drawn from it in
+    code with real words.
+  - Sound: Web Audio synthesis from code, plus music and effects
+    generated with the local models in Jake's localai project (see
+    `docs/v2/AUDIO-LOCALAI.md`, pending).
+  - Phone readings: Jake reads the real iPhone every slice or night.
+    The lead stages a link and a short checklist each time.
+  - Renderer spike: PASS on desktop, both backends; phone owed to a
+    device. See `docs/v2/SPIKE-WEBGPU.md`.
 - **Staffing:** Opus 5.5 lead; up to two Fable subagents for look work
   (look work is Fable-only, bible §11.3); up to three Opus subagents
   for engine, backend, tests and perf; one Codex CLI worker for
