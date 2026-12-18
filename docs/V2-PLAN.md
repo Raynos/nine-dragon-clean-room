@@ -123,6 +123,18 @@ Locked; do not reopen. Sources: `ZONE-DESCRIPTION.md` (truth),
     sign colour; tested on the square in M1.
   - The twelve mockups on the board are approved as look targets
     (form, density, material, composition; never light values).
+  - Phone leads, as planned: the phone sets every budget and is where
+    the review plays; desktop is the bigger window on the same build.
+  - Frame rate: 60 fps on desktop, a locked 30 fps on the phone tier,
+    both in the worst view.
+  - Assets are code-only procedural (geometry, materials and shaders
+    generated in three.js/TSL), with a little Blender-by-script where
+    code alone is clumsy. No CC0 or bought assets unless one is truly
+    a no-brainer. Jake's reasoning: across the other eight rooms,
+    code-only procedural maxed out best, and agents (Fable above all)
+    are strong at raw GPU code.
+  - Grapple: a Sekiro-style hook, about 15 m, point to point onto
+    marked anchors; the anchors come from the kit.
 - **Staffing:** Opus 5.5 lead; up to two Fable subagents for look work
   (look work is Fable-only, bible §11.3); up to three Opus subagents
   for engine, backend, tests and perf; one Codex CLI worker for
