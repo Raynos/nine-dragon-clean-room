@@ -106,6 +106,23 @@ Locked; do not reopen. Sources: `ZONE-DESCRIPTION.md` (truth),
 - **Strategy:** a new tree on `main`; `WebGPURenderer`, node and TSL
   materials, WebGL2 fallback, after the spike. First AAA slice: the
   arrival square, inside a whole-cube greybox built in parallel.
+- **Answered 2026-12-18:**
+  - Story: one line runs down, then up. From the roads to the old fort
+    in the Undercity, then up to the Heights. The final boss is fought
+    at the Spire's tip.
+  - Undercity: 0–110 m, two strata (the dry floor and fort at 0–40,
+    metro, pumps, foundries and black markets at 40–110).
+  - Levels follow height, edges marked; the climb back up from the
+    Undercity is a fresh route, not a replay of 4–12 ground.
+  - Level 19 comes from Heights side quests, before the Spire.
+  - Getting around: a line of express lifts whose stations open only
+    once reached on foot, plus the monorail. Neither is fast travel:
+    both are rides that take real time, never a teleport.
+  - Hero: the Courier, same silhouette, rebuilt realistically.
+  - "Grab this" is a cold white-jade glow, never cinnabar, gold or a
+    sign colour; tested on the square in M1.
+  - The twelve mockups on the board are approved as look targets
+    (form, density, material, composition; never light values).
 - **Staffing:** Opus 5.5 lead; up to two Fable subagents for look work
   (look work is Fable-only, bible §11.3); up to three Opus subagents
   for engine, backend, tests and perf; one Codex CLI worker for
@@ -402,36 +419,19 @@ to `NEXT.md` and Jake decides.
 
 ## 8. Open decisions for Jake
 
-1. **Story, main quest and final boss?** Recommended: one line that
-   runs down then up with the level bands, tying the old fort (the
-   city's first root) to the Spire (its newest crown); the boss fought
-   at the Spire's tip with the whole city below.
-2. **The District list?** Recommended: the lead drafts 24 (three or
-   four per stratum) from the brief's ideas, each with a vertical
-   machine and a set piece; Jake prunes on a board before M2.
-3. **Foe families per stratum?** Recommended: the brief's start
-   (street triads at the roads, scavengers and machine cults below,
-   corporate security and drones above) plus one family per remaining
-   stratum, drafted as a table for Jake before M3.
-4. **Is 40–110 m part of the Undercity?** The brief puts metro,
-   pumps and foundries in the Undercity; the first cut gives them
-   their own stratum. Recommended: the Undercity is 0–110, two strata.
-5. **How do bands sit in height?** 13–15 ground lies just above the
-   1–3 start. Recommended: keep bands by height; mark the edges; make
-   the climb back from the Undercity a fresh route (a far side of the
-   Mass), not a replay of 4–12 ground.
-6. **Where is level 19?** Bands end at 18 and the endgame is 20.
-   Recommended: 19 is earned on the Spire climb.
-7. **Fast travel?** Recommended: a lift line whose stations open only
-   when reached on foot, so it never replaces the climb.
-8. **The hero?** Recommended: keep the Courier (red scarf, the mockups)
-   and rebuild the body.
-9. **The "grab this" accent colour?** It must not be cinnabar, gold or
-   a sign colour. Recommended: a cold white-jade glow, tested on the
-   square in M1.
-10. **Mockups still to paint** (the Heights by day, the Undercity and
-    fort, the restaurant, the monorail tower, the Spire)? Recommended:
-    paint each before its stratum's slice, from greybox frames.
+Round 1 answered on 2026-12-18 (see section 2, "Answered 2026-12-18").
+Still open:
+
+1. **The District list.** The lead drafts 24 (three or four per
+   stratum), each with a vertical machine and a set piece; Jake
+   prunes on a board before M2.
+2. **Foe families per stratum.** The brief's start (street triads at
+   the roads, scavengers and machine cults below, corporate security
+   and drones above) plus one family per remaining stratum, drafted
+   as a table for Jake before M3.
+3. **Mockups still to paint** (the Heights by day, the Undercity and
+   fort, the restaurant, the monorail tower, the Spire): paint each
+   before its stratum's slice, from greybox frames.
 
 ## 9. Bible: what was wrong or missing
 

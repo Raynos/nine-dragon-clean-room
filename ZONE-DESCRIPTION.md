@@ -43,7 +43,7 @@ the city gets harder going up and going down from there.
   so one frame tells you how high you are. The city's districts are
   each as dense, varied and worth exploring as a zone of its own, with
   their own places, people, quests, secrets and set pieces.
-- **The Undercity** is the bottom: the dry roots the city stands on.
+- **The Undercity** is the bottom 110 m: the dry roots the city stands on.
   Old metro tunnels, foundations cut into rock, pumps and foundries,
   and the old stone fort the whole city was built over. It never sees
   the sky; neon and fire are its only light.
@@ -105,8 +105,10 @@ that you can start with:
 - An umbrella glide.
 - Freefall down the wells.
 - A monorail that you can ride.
-- Fast travel up the city: a lift, a line, a creature or something
-  else; yours to design. It never replaces the climb.
+- Express lifts up and down the city, whose stations open only once
+  you have reached them on foot. Like the monorail, they are rides
+  that take real time, not fast travel: nothing teleports, and they
+  never replace the climb.
 
 ## Main quest
 

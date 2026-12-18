@@ -20,8 +20,9 @@ A named place in the **Mass** with its own people, quests and set pieces.
 _Avoid_: Level, city, zone, ward
 
 **Undercity**:
-The dry bottom of the **Mass**: tunnels, foundations and the old fort the city
-was built over; it never sees the sky.
+The dry bottom 110 m of the **Mass**: tunnels, foundations and the old fort the
+city was built over, and above them old metro, pumps, foundries and black
+markets; it never sees the sky.
 _Avoid_: Sump, black water, basement
 
 **Heights**:
