@@ -1,0 +1,443 @@
+# Nine Dragon City V2: the plan
+
+> Written by: Claude (Opus 5.5), 2026-12-18, at `7473008`.
+> The master plan and the resume state for V2. A session that arrives
+> cold reads "Where it stands" first, then the milestone it is on.
+
+**Status:** planning. No V2 code exists. Four inputs are being
+written and are not in yet: `docs/v2/AUDIT.md`,
+`docs/v2/SPIKE-WEBGPU.md`, `docs/v2/SIBLINGS-WEBGPU.md` and
+`docs/v2/LESSONS-SHOWCASE.md`.
+
+## Where it stands
+
+- 2026-12-18: Jake judged the old shape (nine flat slabs round a 40 m
+  hole) "a really bad idea". Twelve games were researched
+  (`docs/research/vertical-cities/`), the brief was rewritten with
+  Jake, and section 2 was locked. Codex painted four views
+  (`docs/mockups/`, board at `docs/board/index.html`).
+- `src/` is the wrong way to build the zone. V2 is a new tree on
+  `main`; old modules are ported only where the audit says keep.
+- Pending inputs; do not guess them. Read each when it lands and
+  write its verdict into M0:
+  - `docs/v2/AUDIT.md`: keep, adapt or drop per old module.
+  - `docs/v2/SPIKE-WEBGPU.md`: does `WebGPURenderer` hold the budget
+    on a dense, realistic street.
+  - `docs/v2/SIBLINGS-WEBGPU.md`: which sibling rooms got onto
+    `WebGPURenderer`, how, and their numbers.
+  - `docs/v2/LESSONS-SHOWCASE.md`: the saga's review rubric, every
+    room's scores, cross-room patterns, and what V2 must do to score
+    8 everywhere. It may sharpen section 1's per-category list.
+- Next action: when the four land, finish M0 and start M1's two lanes
+  the same day.
+
+## 1. The goal and the bar
+
+Rebuild Nine Dragon City as one continuous, hyper-vertical Mass that
+a hero plays alone from level 1 to the final boss, on a phone, at a
+AAA realistic look.
+
+**The bar:** a fresh blind review on the same 56 criteria as
+`docs/REVIEW-R1.md` (two reviewers and a merger) scores **8 or more
+in every category**, played on the iPhone 17 Pro from level 1 to the
+final boss. No sibling room has reached it. Sky Reach's V2 plan shows
+why the leaders stayed near seven: set pieces, bosses and hubs earned
+8, while framing, clean traversal and physics never passed 6. Those
+three are this plan's spine, not its polish.
+
+| Cat | Name                 | R1   | Weakest in R1            |
+|-----|----------------------|------|--------------------------|
+| G   | Graphics             | 6.50 | G4 composition 5         |
+| W   | Zone and content     | 6.92 | W10 clean traversal 4    |
+| M   | Good and fun MMO     | 6.25 | M1 alive 5, M7 combat 5  |
+| A   | Animation and detail | 6.00 | A6, A7 NPCs 5            |
+| U   | UI and HUD           | 5.70 | U3 minimal 4, U10 shop 4 |
+| P   | Polish               | 5.50 | P4 physics 4             |
+
+What a player must be able to do for each category to earn an 8:
+
+- **G:** tell their height from any one frame; see wet neon, rain,
+  cast shadows and real materials up close; find the Spire up any
+  Well; never see the camera in a wall; get a wow from frame one.
+- **W:** go from the roads to the Undercity and up to the Spire's tip
+  with no dead end, snag or one-way fall; find something worth the
+  detour in every District; film five set pieces; trust the waypoint.
+- **M:** fight two foes at a time, never eight; see every wind-up;
+  feel six weapons differ; use height in a fight; see a lived-in city
+  (routines, happenings seen from afar); spend money that matters.
+- **A:** see hero, foes and townsfolk move like a shipped game:
+  planted feet, readable attacks, faces that hold up in dialogue.
+- **U:** play portrait and landscape clear of safe areas; see a HUD
+  that rests; plan a route two strata away from the map alone; shop
+  without fighting the screen; see each hint once.
+- **P:** orbit anywhere and find no placeholder or floating prop;
+  never snag; resume after backgrounding; hold 60 fps on the phone.
+
+## 2. Decisions
+
+Locked; do not reopen. Sources: `ZONE-DESCRIPTION.md` (truth),
+`GLOSSARY.md` (terms), `docs/adr/0001-one-mass-not-nine-slabs.md`,
+`docs/adr/0002-realistic-look-not-ink.md`, `docs/board/index.html`.
+
+- **Name:** Nine Dragon City (九龍城).
+- **Shape:** one Mass in a 500 m cube; ground is local; strata of
+  character; 20+ small Districts; Wells and canyons the only gaps; sky
+  only in the Heights; a dry Undercity; one lit Spire seen through
+  every Well. The Dragon's Throat is narrow, off-centre, full height.
+- **First-cut strata:** 0–40 Undercity; 40–110 metro, pumps,
+  foundries, black markets; 110–180 old streets and temples; 180–250
+  walled-city maze; 250–320 roads in and the monorail (heroes start);
+  320–400 roof villages; 400–500 Heights and Spire. Four roads enter
+  at 250 m, mid-side.
+- **No traps, ever:** every stratum joins the ones above and below
+  both ways; every landing has a way back up; no climb over one or
+  two grapple lengths; updrafts let the glide rise; anything visible
+  is reachable. It becomes an automated test (section 4).
+- **Levels:** 1–3 at the roads; 4–12 down to the Undercity; 13–18 up
+  to the Heights; 20 endgame. Foe families per height plus roamers
+  (triads in visor rigs, cyborg jiangshi).
+- **Dungeons:** the old fort, the restaurant over a canyon, the Spire.
+- **Weapons:** three melee (third person), three ranged (first
+  person); grapple fights, drop strikes, cut-loose objects.
+- **Look:** AAA realistic at the Cyberpunk 2077 bar; day and night in
+  the Heights, permanent neon night below; rain, Chinese signs,
+  cinnabar and gold.
+- **Content:** all old quests, story, boss and places are open.
+- **Strategy:** a new tree on `main`; `WebGPURenderer`, node and TSL
+  materials, WebGL2 fallback, after the spike. First AAA slice: the
+  arrival square, inside a whole-cube greybox built in parallel.
+- **Staffing:** Opus 5.5 lead; up to two Fable subagents for look work
+  (look work is Fable-only, bible §11.3); up to three Opus subagents
+  for engine, backend, tests and perf; one Codex CLI worker for
+  targets, blind play and critic rounds (bible §11.10).
+
+## 3. Movement metrics to lock in week 1
+
+Every kit piece, gap and test reads one metrics file in the V2 tree.
+"V1" is what `src/actors/player.ts` and `src/core/rides.ts` use now.
+"Start" is the research's starting point; play on a test course in
+M1 sets the final number.
+
+| Metric              | V1         | Start            | Source        |
+|---------------------|------------|------------------|---------------|
+| Grapple fire range  | 42 m       | 15 m             | sekiro        |
+| Grapple find range  | none       | 25 m (grey ring) | sekiro        |
+| Grapple min range   | none       | 3 m              | sekiro        |
+| Biggest single climb| 54 m slab  | 2 grapple lengths| brief, sekiro |
+| Zip speed           | 14 m/s     | keep, test       | (inference)   |
+| Run / sprint        | 6.3 / 9.6  | keep, test       | V1            |
+| Jump apex           | about 2.1 m| from controller  | dying-light-2 |
+| Jump gap, mantle    | unset      | from controller  | mirrors-edge  |
+| Glide speed / sink  | 11.5 / 2.6 | keep, test       | V1            |
+| Updraft lift        | per vent   | above sink rate  | dying-light-2 |
+| Freefall cap        | 58 m/s     | 30–32 m/s        | spider-man    |
+| Top speed, any move | 58 m/s     | 32 m/s           | spider-man    |
+| Streaming cell      | per slab   | 64 m cube        | spider-man    |
+| Well, canyon width  | 17–40 m    | 15–40 m          | spider-man    |
+| Links per cluster   | unset      | 3 or more        | mirrors-edge  |
+| Storey height       | unset      | about 3.5 m      | README synth  |
+| Sky                 | per slab   | Heights only     | stray, sekiro |
+
+Notes:
+
+- **Grapple.** 15 m is a start. V1's 42 m line let players skip the
+  city (inference). Marker grey at find range, green at fire range,
+  auto-picked (sekiro); anchors come from the kit, scored, then one
+  raycast (spider-man).
+- **Speed and streaming are one decision.** Spider-Man capped swing
+  speed at about 30 m/s so 128 m tiles could load in 0.8–1.33 s. A
+  500 m Throat dive at 32 m/s takes about 16 s, at 58 m/s about 9 s.
+  The cap must be what the cells can load on the phone; the dive's
+  feel comes from camera, wind and passing detail (inference).
+- **Two grammars** (dying-light-2): gaps you jump where rooftop runs
+  belong; gaps too wide to jump, with launch points above, where the
+  glide and grapple belong. Keep them apart in the kit.
+- **Camera.** Lock alley width with the camera boom (bible §9.5b);
+  R1's camera sat in walls in narrow lanes (G4 5, M9 6).
+
+## 4. The world build method
+
+### Generator plus hand pass
+
+- A seeded generator builds the Mass from the metrics: stepped blocks
+  with local grounds, carved Wells and canyons, streets that climb
+  between strata (dying-light-2, hitman-3-chongqing).
+- The same run emits collision, walkable surfaces, the link graph,
+  District volumes and the cell index (spider-man lesson 1).
+- A hand pass on top places Districts, set pieces, shortcuts and
+  reveal balconies as override data. A generator rerun never erases
+  hand work (inference).
+- Each District has one vertical machine (a pump, a lift, a stair
+  spiral) and a shortcut home to the arrival square, the mid-height
+  hub (dark-souls).
+
+### Kit built to metrics
+
+- One ruler kit per stratum; every piece snaps to the metrics. Signs,
+  masts and balconies carry their grapple anchors. The clutter is the
+  traversal (gravity-rush-2, stray).
+- One reserved accent marks "grab this" and is used nowhere else
+  (stray, ghostrunner, mirrors-edge-catalyst). Its colour is open
+  (section 8).
+- One trim-sheet atlas (the-ascent); interior-mapped windows
+  (spider-man); no smooth 100 m walls (mirrors-edge-catalyst).
+
+### Streaming in 3D cells
+
+- 64 m cubes, eight a side, loaded ahead along the velocity; the
+  whole Mass stays resident as a low-detail shell (spider-man,
+  cloudpunk). Borders at chokepoints where possible (ghostrunner);
+  haze at stratum seams hides them (gravity-rush-2).
+- Resident counts and load times come from the spike and a phone
+  reading, not from this plan.
+
+### The reachability test ("no traps")
+
+Runs headless under vitest on the generator's output with Rapier
+colliders; no renderer. It fails the build and prints coordinates and
+a side-view plot of each failure.
+
+- **Samples:**
+  1. Every walkable surface, as patches from the generator, plus a
+     2 m point grid on each patch.
+  2. Every landing: fall, dive and glide simulated with the real
+     controller from every edge and Well rim in eight directions,
+     plus every grapple and updraft exit point.
+  3. Every surface that looks walkable from route cameras (a flat top
+     over 4 m² seen from sampled street points). "Anything visible is
+     reachable."
+- **Edges:** walk (step and slope limits), jump (gap metric), grapple
+  (anchor within fire range, line clear), stairs, ladders, lifts,
+  updraft (glide rises), drop (one way down). Monorail and fast travel
+  are excluded.
+- **Pass when all hold:**
+  1. Every patch reaches every other patch (one strongly connected
+     graph).
+  2. Each pair of neighbouring strata has at least three up routes
+     and three down routes at different places (mirrors-edge).
+  3. Every landing reaches a way up (stairs, lift, ladder, anchor,
+     updraft) within a set path length (start: 60 m, inference) or in
+     line of sight.
+  4. No climb on any up route needs more than two grapple lengths.
+  5. Every sampled walkable-looking surface is a node of the graph.
+  6. Every waypoint route the quest system can draw lies on graph
+     edges (R1's top fault).
+- A real-input bot then walks random pairs and quest legs, to prove
+  the controller matches the graph.
+
+### Landmarks and sightlines
+
+- The Spire's tip is visible from most Well and canyon floors. Test:
+  sample those floors in every stratum and ray-cast to the tip; pass
+  at 90% or more (start value, inference).
+- Every rest ledge, lift exit and monorail stop frames the next
+  landmark upward (ghostrunner lesson 3).
+- One or two silhouettes per stratum seen across Wells: the fort's
+  roof, the monorail tower, a lit shaft (mirrors-edge lesson 7,
+  cyberpunk-2077 lesson 4). The Throat is a route, never the only
+  landmark.
+- Four to six reveal balconies (the-ascent); density where the eye
+  goes (gravity-rush-2).
+
+### Light by depth
+
+- Sky only in the Heights, with a real day and night there and down
+  the Wells. Below the cloud lid, permanent neon night.
+- Darker and mistier going down; lit windows thicken going up
+  (cloudpunk). Neon and fire are the Undercity's only light.
+- One atmosphere function keyed by height for fog, sky and far blocks
+  (law 8). A sky-visibility bake is the "underground" switch (§2.6);
+  fixed lamps bake into pool maps (§2.8); exposure by meter below the
+  lid (§10.4); only marked emitters bloom (law 9, §10.5).
+- Light values come from real references (bible §11.2 step 3), never
+  from the mockups (law 3, §11.9). Mockups steer form, density,
+  material and composition only.
+
+## 5. Milestones in build order
+
+Each closes with a board to Jake (a claude.ai artifact), a `NEXT.md`
+refresh and the phone readings owed. Lanes: **L** lead (Opus 5.5),
+**F** Fable look lane, **O** Opus subagent, **C** Codex worker.
+
+| M  | What                                   | Lanes         |
+|----|----------------------------------------|---------------|
+| 0  | Inputs: four reports, metrics draft    | L, O x2       |
+| 1  | Greybox, no-traps test, arrival square | L, O x2, F, C |
+| 2  | Strata and Districts across the Mass   | L, O, F x2, C |
+| 3  | Combat and foe families                | L, O x2, F, C |
+| 4  | Traversal set pieces                   | L, O, F, C    |
+| 5  | Three dungeons                         | L, O, F x2, C |
+| 6  | Story, main quest, side content        | L, O x2, C    |
+| 7  | HUD and UI, three layouts              | L, O, F, C    |
+| 8  | Audio                                  | L, O          |
+| 9  | Polish and phone                       | all           |
+| 10 | Blind review and fix                   | C, fresh O    |
+
+**M0. Inputs.** Read the four pending `docs/v2/` reports (audit,
+spike, siblings on WebGPU, showcase lessons) and write their verdicts
+here; the spike and siblings reports pick the renderer path (bible
+§11.4: pass, over, or fail to WebGL). Pick the V2 tree's path, its
+own Vite config and port. Draft the metrics file. Declare the
+realistic look atop a new `docs/LOOK.md` (bible §11.2 steps 2 and 3).
+Done when: all four reports are cited here; the V2 tree boots a lit
+frame on desktop and at `?tier=phone` and reports its tier; `pnpm
+test` runs V2 tests. Owed to Jake: none.
+
+**M1. Greybox, no-traps test, arrival square (week 1).** Lane A (O x2):
+lock the metrics on a test course; generate the whole cube in grey;
+make the reachability test pass; prototype cell streaming with a
+dive at the cap. Lane B (F, then the lead merges): the arrival square
+to AAA inside the greybox, with the hero and townsfolk. C paints
+registered targets from greybox frames (§11.9). Done when: the
+reachability test passes on the whole cube; timed greybox races
+(roads to Undercity floor, Undercity to Spire tip) are logged as in
+mirrors-edge-catalyst; the square passes the critic (§11.5: two rounds
+running, no severity 3, at most two severity 2) on both tiers; worst
+view inside §1.2's ceilings. Owed: Jake's phone fps on the square,
+portrait and landscape, and his read of the greybox races.
+
+**M2. Strata and Districts.** Place the District list (section 8) and
+give each stratum its kit, light and life. One District per stratum
+reaches the M1 bar first; the rest follow. Streaming covers the whole
+Mass. Done when: reachability passes; a blind critic sorts seven
+unlabelled frames into height order; a Throat dive from the Heights
+to the Undercity shows no frame over 50 ms; every District has its
+shortcut home. Owed: worst-view phone fps.
+
+**M3. Combat and foes.** Six weapons, the camera rule (melee third
+person, ranged first person, smooth switch), grapple yank, drop
+strikes, cut-loose loads, foes that snipe and drop from above, foe
+families per band, the roamers, elites and rares. Done when:
+per-second samples show at most two attackers of every kind; 15
+minutes bring no untold hit; the camera is inside a solid in under
+0.5% of sampled frames; foes never leave the nav graph in a ten-minute
+soak; the critic plays first-person aim by touch in portrait. Owed:
+Jake's thumb-aim reading.
+
+**M4. Traversal set pieces.** The Throat dive and umbrella catch, the
+monorail ride and roof fight, lifts, cable cars, updraft chains, fast
+travel. Five or more set pieces. Done when: each set piece is a
+ten-second portrait clip in `docs/media/`; every set piece's landing
+passes the reachability test; no set piece needs the monorail or
+fast travel to leave. Owed: Jake watches the clips.
+
+**M5. Dungeons.** The fort, the restaurant, the Spire. Done when: a
+real-input bot clears each from a fresh entry; a death resets the
+boss's health and phase together and respawns on solid ground (R1's
+Crown fault, as a test); the critic passes each interior. Owed: one
+dungeon by Jake on the phone.
+
+**M6. Story and quests.** Main quest from Jake's answer (section 8),
+side quests at every height, happenings, the bounty wall, named
+people with routines. Done when: a fresh-save bot finishes the main
+quest by real input with no teleports, grants or quest writes; every
+waypoint leg passes the reachability check; logged pace has a new
+sight or sound every 20–40 s (sky-reach checks). Owed: Jake's first
+15 minutes.
+
+**M7. HUD and UI.** Portrait and landscape touch HUDs, the desktop HUD,
+a map that shows strata and drops, minimap, title, loading, shop,
+dialogue, a quiet HUD (§10.14). Done when: 30 quiet seconds show no HP
+bar; nothing under safe areas at 402x874 and 874x402; a route two
+strata away is planned from the map alone (`docs/BORROW-R1.md`);
+messages never stack. Owed: Jake's landscape read against Genshin.
+
+**M8. Audio.** A bed per stratum, rain by depth, weapons, music.
+Starts beside M3. Done when: a coverage test finds a sound for every
+event. Owed: Jake listens (V1's audio was never heard).
+
+**M9. Polish and phone.** Orbit sweeps, snag bot on every route,
+backgrounding, memory, cold boot. Done when: no severity 2 or 3 open;
+60 fps in the worst view on the phone. Owed: Jake signs (§11.1).
+
+**M10. Review.** A fresh blind review on the 56 criteria. Fix the
+lowest; review again. Stop when every category is 8, or when three
+rounds fail to move a category; then the category and the reason go
+to `NEXT.md` and Jake decides.
+
+## 6. Checks that travel with every slice
+
+- **Budget:** draws and triangles per pass, worst view, both tiers,
+  every look commit, inside §1.2's ceilings. A lane never raises the
+  phone ceiling above the last iPhone reading. V2's ceilings come from
+  the spike.
+- **Phone tier shots (law 10):** `?tier=phone` read before the world
+  builds, the frame reports it; 402x874, 874x402 and 1440x900.
+- **No traps:** the reachability test runs on every commit that
+  touches the generator, the kit or the hand pass.
+- **Blind critic (§11.5):** a fresh agent each round, never the
+  builder or the painter; Codex is cheap. Targets per §11.9.
+- **Play samples:** camera-in-solid and hero visibility every 0.25 s;
+  attackers per second; waypoint bot to eight targets with zero falls;
+  snag bot. These carry R1's failure classes: waypoints, camera in
+  solids, snags, attack crowding, messages.
+- **Proof before done:** a shot in `docs/media/`, a test, or a bot run
+  (pine-hollow rule). A claim with none of the three is not done.
+- **Hand-over (§11.1):** `NEXT.md` lists phone readings owed, open
+  fault ids and "Bible: what was wrong or missing".
+
+## 7. Risks
+
+- **Realism on a phone in a browser.** Wet neon, rain and dense
+  streets may not hold 60 fps in Safari. First mitigation: the spike
+  answers before shading work, and the square gets a phone reading at
+  the end of M1, not M9. Then bake lamps (§2.8) and cut draws (law 6).
+- **Streaming a 500 m dense cube.** A dive or glide outruns the cells
+  and hitches. First mitigation: prototype streaming in the greybox
+  in week 1 with a dive at the speed cap, and log hitches before any
+  art loads into the cells.
+- **Scope of 20+ Districts.** More than any room has built. First
+  mitigation: the generator does the mass, the hand pass the places;
+  one District per stratum reaches the bar before widening.
+- **Level bands side by side.** The level 1–3 start (250–320) sits
+  directly under level 13–15 ground (320–400) in the first cut.
+  Mossgate dropped a level-3 player into level 18 and lost polish for
+  it (sky-reach). First mitigation: con colours and a warning at every
+  band edge from M3; see section 8.
+- **Characters made in code.** Animation scored 6.0, NPCs 5 (bible
+  §7.11 calls bodies unproven). First mitigation: the hero and
+  townsfolk are in the M1 square, so the risk shows in week 1.
+- **Many agents, one checkout.** Lanes use own worktrees and ports;
+  the lead merges by pathspec.
+
+## 8. Open decisions for Jake
+
+1. **Story, main quest and final boss?** Recommended: one line that
+   runs down then up with the level bands, tying the old fort (the
+   city's first root) to the Spire (its newest crown); the boss fought
+   at the Spire's tip with the whole city below.
+2. **The District list?** Recommended: the lead drafts 24 (three or
+   four per stratum) from the brief's ideas, each with a vertical
+   machine and a set piece; Jake prunes on a board before M2.
+3. **Foe families per stratum?** Recommended: the brief's start
+   (street triads at the roads, scavengers and machine cults below,
+   corporate security and drones above) plus one family per remaining
+   stratum, drafted as a table for Jake before M3.
+4. **Is 40–110 m part of the Undercity?** The brief puts metro,
+   pumps and foundries in the Undercity; the first cut gives them
+   their own stratum. Recommended: the Undercity is 0–110, two strata.
+5. **How do bands sit in height?** 13–15 ground lies just above the
+   1–3 start. Recommended: keep bands by height; mark the edges; make
+   the climb back from the Undercity a fresh route (a far side of the
+   Mass), not a replay of 4–12 ground.
+6. **Where is level 19?** Bands end at 18 and the endgame is 20.
+   Recommended: 19 is earned on the Spire climb.
+7. **Fast travel?** Recommended: a lift line whose stations open only
+   when reached on foot, so it never replaces the climb.
+8. **The hero?** Recommended: keep the Courier (red scarf, the mockups)
+   and rebuild the body.
+9. **The "grab this" accent colour?** It must not be cinnabar, gold or
+   a sign colour. Recommended: a cold white-jade glow, tested on the
+   square in M1.
+10. **Mockups still to paint** (the Heights by day, the Undercity and
+    fort, the restaurant, the monorail tower, the Spire)? Recommended:
+    paint each before its stratum's slice, from greybox frames.
+
+## 9. Bible: what was wrong or missing
+
+- §11.3 has a Fable lead build or merge every look change; V2 has an
+  Opus lead with Fable look lanes. Fable builds; the lead merges.
+- The bible and `docs/REMASTER.md` assume the ink look; ADR 0002
+  retires the ink advice. Read each entry against realism first.
+- §11.8 puts the plan in `docs/REMASTER-PLAN.md`; V2's plan is this
+  file.
