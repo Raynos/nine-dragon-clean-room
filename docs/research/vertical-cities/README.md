@@ -6,20 +6,20 @@ throat, the hole, the 9 stacks, its a really bad idea." The new direction takes
 its lead from Cyberpunk 2077, Chongqing (the real "8D" city) and Kowloon Walled
 City. Each report below is sourced; claims marked *(inference)* there are ours.
 
-| Game                   | Report                                                 |
-|------------------------|--------------------------------------------------------|
-| Stray                  | [stray.md](stray.md)                                   |
-| The Ascent             | [the-ascent.md](the-ascent.md)                         |
-| Cyberpunk 2077         | [cyberpunk-2077.md](cyberpunk-2077.md)                 |
-| Marvel's Spider-Man 1–2 | [spider-man.md](spider-man.md)                        |
-| Mirror's Edge Catalyst | [mirrors-edge-catalyst.md](mirrors-edge-catalyst.md)   |
-| Cloudpunk              | [cloudpunk.md](cloudpunk.md)                           |
-| Dying Light 2          | [dying-light-2.md](dying-light-2.md)                   |
-| Ghostrunner 1–2        | [ghostrunner.md](ghostrunner.md)                       |
-| Hitman 3, Chongqing    | [hitman-3-chongqing.md](hitman-3-chongqing.md)         |
-| Dark Souls             | [dark-souls.md](dark-souls.md)                         |
-| Sekiro                 | [sekiro.md](sekiro.md)                                 |
-| Gravity Rush 2         | [gravity-rush-2.md](gravity-rush-2.md)                 |
+| Game | Report |
+|---|---|
+| Stray | [stray](./stray.md) |
+| The Ascent | [the-ascent](./the-ascent.md) |
+| Cyberpunk 2077 | [cyberpunk-2077](./cyberpunk-2077.md) |
+| Marvel's Spider-Man 1–2 | [spider-man](./spider-man.md) |
+| Mirror's Edge Catalyst | [mirrors-edge-catalyst](./mirrors-edge-catalyst.md) |
+| Cloudpunk | [cloudpunk](./cloudpunk.md) |
+| Dying Light 2 | [dying-light-2](./dying-light-2.md) |
+| Ghostrunner 1–2 | [ghostrunner](./ghostrunner.md) |
+| Hitman 3, Chongqing | [hitman-3-chongqing](./hitman-3-chongqing.md) |
+| Dark Souls | [dark-souls](./dark-souls.md) |
+| Sekiro | [sekiro](./sekiro.md) |
+| Gravity Rush 2 | [gravity-rush-2](./gravity-rush-2.md) |
 
 ## What every report agrees on
 
@@ -75,15 +75,15 @@ each, every stratum many real storeys (about 140 in the cube), each leaning
 into the next so streets climb across bands without a lift. The band list
 started from a ChatGPT sketch Jake shared and is fitted to the zone brief:
 
-| Height   | Stratum                                                     |
-|----------|-------------------------------------------------------------|
-| 0–40 m   | Black water, the drowned fort, stilt slums, floating palace |
-| 40–110 m | Old metro, pumps, foundries, black markets                  |
-| 110–180 m | Old streets: food markets, temples, mahjong, the start square |
-| 180–250 m | Walled-city maze: homes, alleys through buildings, roads in |
-| 250–320 m | Elevated roads, the monorail through a tower, commerce     |
-| 320–400 m | Roof villages, gardens, teahouses on the roofs below       |
-| 400–500 m | Towers, sky bridges, the server pagoda, the antenna crown  |
+| Height | Stratum |
+|---|---|
+| 0–40 m | Black water, drowned fort, stilt slums, the palace boat |
+| 40–110 m | Old metro, pumps, foundries, black markets |
+| 110–180 m | Old streets: food, temples, mahjong, the start square |
+| 180–250 m | Walled-city maze: homes, alleys through buildings |
+| 250–320 m | Elevated roads in, the monorail through a tower |
+| 320–400 m | Roof villages, gardens, teahouses on roofs below |
+| 400–500 m | Towers, sky bridges, server pagoda, antenna crown |
 
 The four roads enter at 250 m, halfway up, as the brief requires. The nine
 cities of the brief become nine districts placed through these bands, not
