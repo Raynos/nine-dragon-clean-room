@@ -1,19 +1,20 @@
 #!/bin/bash
 # Paint mockups of the NEW Nine Dragon City with the codex CLI's image tool.
 #
-#   tools/mockup/run.sh <view>-<p|l> [more...]      e.g. up-a-canyon-p
-#   tools/mockup/run.sh all [--jobs 8]               every view, both shapes
+#   tools/mockup/run.sh <view>-<p|l|d> [more...]    e.g. up-a-canyon-d
+#   tools/mockup/run.sh all [--jobs 8]               every view, all three shapes
 #
 # A view is tools/mockup/views/<view>.txt: line 1 "source: <zone still>",
 # the rest describes the view. The source still (docs/media/zone/<still>-p.jpg
-# or -l.jpg: the current build, with its touch HUD) is attached as a hint for
+# -l.jpg or -d.jpg: the current build, with its HUD) is attached as a hint for
 # the hero and the HUD; the world itself is painted from brief.txt, which
 # carries the new zone description (ZONE-DESCRIPTION.md). Output:
-# docs/mockups/<view>-<p|l>.jpg at the size the model painted (no crop).
+# docs/mockups/<view>-<p|l|d>.jpg at the size the model painted (no crop).
 # One image takes about four minutes. Scratch, with each codex log, goes under
 # $MOCKUP_SCRATCH (default: a temp directory).
 #
-# Always look at each result before using it.
+# Always look at each result before using it. A redo overwrites the output;
+# keep rejected takes by moving them aside first (docs/mockups/rejected/).
 set -u
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(dirname "$(dirname "$HERE")")"
@@ -34,7 +35,7 @@ mkdir -p "$OUT" "$SCRATCH"
 
 if [ "${WANT[0]}" = "all" ]; then
   for v in "$HERE"/views/*.txt; do
-    n="$(basename "$v" .txt)"; echo "$n-p"; echo "$n-l"
+    n="$(basename "$v" .txt)"; echo "$n-p"; echo "$n-l"; echo "$n-d"
   done | xargs -P "$JOBS" -n 1 "$0"
   exit $?
 fi
@@ -47,15 +48,21 @@ for job in "${WANT[@]}"; do
   still="$(sed -n '1s/^source: *//p' "$spec")"
   src="$MEDIA/$still-$shape.jpg"
   if [ ! -f "$src" ]; then echo "no source still: $src" >&2; fail=1; continue; fi
-  case "$shape" in p) shapeword="portrait" ;; l) shapeword="landscape" ;; *) echo "bad shape: $job" >&2; fail=1; continue ;; esac
+  case "$shape" in
+    p) shapeword="tall portrait phone"; size="tallest portrait"; hud="phone touch layout: level badge, health bar, minimap, quest card, move stick, action buttons" ;;
+    l) shapeword="wide landscape phone"; size="widest landscape"; hud="phone touch layout: level badge, health bar, minimap, quest card, move stick, action buttons" ;;
+    d) shapeword="16:10 widescreen desktop monitor"; size="widest landscape"; hud="desktop MMO layout: minimap top right, quest card under it, level badge and health bar bottom centre, an action bar of key-labelled skill slots under it; no touch controls" ;;
+    *) echo "bad shape: $job" >&2; fail=1; continue ;;
+  esac
   dir="$SCRATCH/$job.$$"
   mkdir -p "$dir"
   sips -s format png "$src" --out "$dir/source.png" >/dev/null
-  python3 - "$HERE/brief.txt" "$spec" "$shapeword" > "$dir/prompt.txt" <<'EOF'
+  python3 - "$HERE/brief.txt" "$spec" "$shapeword" "$size" "$hud" > "$dir/prompt.txt" <<'EOF'
 import sys
 brief = open(sys.argv[1]).read()
 view = open(sys.argv[2]).read().split('\n', 1)[1].strip()
-sys.stdout.write(brief.replace('{SHAPE}', sys.argv[3]).replace('{VIEW}', view))
+out = brief.replace('{SHAPE}', sys.argv[3]).replace('{VIEW}', view)
+sys.stdout.write(out.replace('{SIZE}', sys.argv[4]).replace('{HUD}', sys.argv[5]))
 EOF
   codex exec --skip-git-repo-check -s workspace-write -C "$dir" -i "$dir/source.png" - < "$dir/prompt.txt" > "$dir/codex.log" 2>&1
   if [ ! -f "$dir/mockup.png" ]; then echo "FAILED $job (no mockup.png; see $dir/codex.log)" >&2; fail=1; continue; fi
