@@ -203,7 +203,7 @@ export class Play {
   private dt = 0;
   private k = 0;
   /** what the picture is taken through, after everything that moves the play camera */
-  eye(dt: number, aspect: number, k: number): SceneLens { this.dt = dt; this.k = k; return (this.seen = this.scenes.lens(dt, aspect, k)); }
+  eye(dt: number, aspect: number, k: number): SceneLens { this.dt = dt; this.k = this.game.moments.k = k; return (this.seen = this.scenes.lens(dt, aspect, k)); }
   speaking(): Speaking[] { return this.scenes.player.speaking(); }
   get paused(): boolean { return this.hud.paused; }
   get fighting(): boolean { return this.game.fight.fighting || this.game.fight.fighter.fp > 0; }
