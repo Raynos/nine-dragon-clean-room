@@ -21,8 +21,10 @@ const T = {
   sheen:   [0.2,  0.3,  0,    0.12, 0,    0.22, 0,    0.15, 0,    0,    0.22],
   colV:    [0.16, 0.24, 0.3,  0.55, 0.12, 0.05, 0,    0.35, 0.12, 0,    0.05],
   cavity:  [0.3,  0.55, 0.5,  0.6,  0.2,  0.12, 0,    0.5,  0.3,  0,    0.12],
-  wetDark: [0.45, 0.4,  0.25, 0.35, 0,    0.03, 0,    0.2,  0.3,  0,    0.03],
+  wetDark: [0.62, 0.5,  0.25, 0.35, 0,    0.03, 0,    0.2,  0.3,  0,    0.03],
   wetRough:[0.6,  0.7,  0.14, 0.4,  0.12, 0.4,  0.16, 0.2,  0.3,  0.4,  0.46],
+  // how deeply it folds when it hangs: heavy cloth much, knit less, hide a little
+  fold:    [1,    0.55, 0.2,  0,    0,    0,    0,    0,    0,    0,    0],
 };
 
 export interface HeroUniforms { wet: { value: number }; glow: { value: number }; glowColor: { value: THREE.Color };
@@ -66,12 +68,28 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
     Nw = normalize(modelWorldMatrix.mul(vec4(o.cloth.normalNode, 0)).xyz);
   }
   // Noise rides the body as it was built, so it does not swim when a limb bends.
-  const P0: any = o.cloth ? positionLocal : positionGeometry;
+  const P0: any = positionGeometry;
   const blotch = mx_noise_float(P0.mul(9)).mul(0.5).add(0.5);
   // Skin is wet in beads and runs, and only where the sky can see it: a brim or a hood keeps a face dry.
   const bead = smoothstep(0.1, 0.45, mx_noise_float(P0.mul(vec3(260, 90, 260))));
   const reach = mix(float(1), skinWet.mul(bead.mul(0.75).add(0.25)), isSkin);
-  const rain = wet.mul(smoothstep(-0.35, 0.75, Nw.y)).mul(blotch.mul(0.5).add(0.5)).mul(reach);
+  // Cloth soaks: what the rain lands on, and below that the water runs down in streaks from the shoulders.
+  const soak = smoothstep(1.0, 1.45, P0.y).mul(smoothstep(-0.1, 0.5, mx_noise_float(P0.mul(vec3(34, 2.6, 34))))).mul(0.55).mul(tab('fold').min(1));
+  const rain = wet.mul(smoothstep(-0.35, 0.75, Nw.y).mul(blotch.mul(0.5).add(0.5)).max(soak)).mul(reach);
+  // Folds: long ridges that run down hanging cloth and wander. They bend the light (below) and shade their own valleys.
+  const fq: any = P0.mul(vec3(19, 3, 19));
+  // (smooth swells, not creases: a crease's sudden turn shows the screen's own grain)
+  const swell = (n: any): any => smoothstep(-0.55, 0.55, n);
+  const foldH: any = swell(mx_noise_float(fq)).mul(0.7).add(swell(mx_noise_float(fq.mul(2.1).add(vec3(7.1, 3.3, 1.7)))).mul(0.3));
+  const foldK: any = tab('fold');
+  {
+    const h: any = foldH.mul(foldK).mul(0.014), sx = dFdx(positionView), sy = dFdy(positionView);
+    const r1 = cross(sy, N), r2 = cross(N, sx), det: any = dot(sx, r1);
+    const grad = r1.mul(dFdx(h)).add(r2.mul(dFdy(h))).mul(det.sign());
+    N = normalize(N.mul(det.abs()).sub(grad));
+  }
+  // Wear: the lower a cloth hangs the more street is in it: paler, dustier, in patches; and its folds' crests rub pale.
+  const wear = smoothstep(0.75, 0.3, P0.y).mul(mx_noise_float(P0.mul(vec3(17, 9, 17))).mul(0.5).add(0.6)).add(foldH.mul(0.18)).mul(foldK.min(1)).clamp(0, 1);
   // Living skin is not one colour: red and sallow patches a centimetre or two across, finer mottle inside them, more with age.
   const patch: any = mx_noise_float(P0.mul(46)), mottle: any = mx_noise_float(P0.mul(210)), fine: any = mx_noise_float(P0.mul(900));
   const skinVar = patch.mul(0.6).add(mottle.mul(0.4)).mul(age.mul(0.7).add(0.75));
@@ -80,6 +98,8 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
   let base: any = vc.rgb;
   if (o.face) base = mix(base, base.mul(texture(o.face, attribute('uv1', 'vec2')).rgb), isFace);
   base = mix(base, base.mul(skinTint), isSkin);
+  base = mix(base, base.mul(1.25).add(vec3(0.016, 0.014, 0.011)), wear.mul(0.55));
+  base = base.mul(foldH.oneMinus().mul(foldK).mul(0.22).oneMinus());
   const variation = d.a.sub(0.5).mul(2).mul(tab('colV')).add(1);
   const cavity = mix(float(1), d.b.mul(0.9).add(0.25).min(1), tab('cavity'));
   // seen through an open mouth, the inside of the skull must be dark, not a lit wall
