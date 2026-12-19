@@ -224,6 +224,8 @@ export function props(plan: CityPlan, id: CellId): Prop[] {
   // the west row looks east across the square, the east row looks west; each stall 3 by 2.9 by 2.6 m
   for (let n = 0; n < 7; n++) { const z = -17 + n * 4.3; all.push({ id: `market/west-${n}`, kind: 'stall', at: [18.6 + (z + 18) * 0.107 + 1.5, y, z], yaw: Math.PI / 2, size: [3, 2.9, 2.6], seed: (n * 0.37 + 0.11) % 1 }); }
   for (let n = 0; n < 4; n++) { const z = 8 + n * 4.3; all.push({ id: `market/east-${n}`, kind: 'stall', at: [100 - (z + 10) * 0.111 - 2.6, y, z], yaw: -Math.PI / 2, size: [3, 2.9, 2.6], seed: (n * 0.29 + 0.63) % 1 }); }
+  // by the foot of the rim stairs, where the first scene is played: 5.6 m to the right of the stairs' line, facing the floor before them
+  all.push({ id: 'market/rim-stairs', kind: 'stall', at: [24 + 5.6 * 0.6 + 1.5 * 0.8, y, -34 + 5.6 * 0.8 - 1.5 * 0.6], yaw: 2.214, size: [3, 2.9, 2.6], seed: 0.83 });
   all.push({ id: 'notice-wall', kind: 'bounty-wall', at: [84, y, -30], yaw: -1.03, size: [5.4, 3.6, 1.2], seed: 0.4 });
   return all.filter((p) => cellOf(p.at[0], p.at[1], p.at[2]) === id);
 }

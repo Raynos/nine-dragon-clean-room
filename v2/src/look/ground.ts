@@ -119,8 +119,8 @@ export function makeWetGround(ctx: LookCtx, y = 0): WetGround {
   const phone = ctx.tier.name === 'phone';
   const taps = phone ? [-1.0, -0.4, 0.15, 0.75] : [-1.0, -0.66, -0.33, 0.0, 0.33, 0.66, 1.0];
   const wts = phone ? [0.2, 0.3, 0.3, 0.2] : [0.07, 0.13, 0.19, 0.22, 0.19, 0.13, 0.07];
-  const jit = fract(float(52.9829189).mul(fract(dot(screenCoordinate.xy, vec2(0.06711056, 0.00583715))))).sub(0.5).mul(phone ? 0.1 : 0.0);
-  const lod = max(rough.mul(3.2), log2(smear.mul(phone ? 110 : 150).add(1)));
+  const jit = fract(float(52.9829189).mul(fract(dot(screenCoordinate.xy, vec2(0.06711056, 0.00583715))))).sub(0.5).mul(phone ? 0.2 : 0.12);
+  const lod = max(rough.mul(3.2), log2(smear.mul(phone ? 40 : 55).add(1)));
   let refl: N = vec3(0);
   const src = reflection as N;
   taps.forEach((tp, i) => {

@@ -15,7 +15,7 @@ import { createLook, LAYER_SMALL, xform, type Look, type KitChunk } from './inde
 import { KitChunk as Chunk } from './kit';
 import { dressWall, type WallSpec } from './facade';
 import { bountyWall, slab, temple } from './sets';
-import { S } from './geo';
+import { Geo, S } from './geo';
 import { makeShellMaterial, type Shell } from './shell';
 
 type Box6 = readonly [number, number, number, number, number, number];
@@ -69,6 +69,12 @@ export interface CityPage {
 interface Dressed { chunk: KitChunk | null; own: THREE.Group; count: DressCount | null }
 
 const SQUARE = 'dragon-gate-square/square';
+/**
+ * The foot of the rim stairs, where the first scene is played. The scene's own set (v2/hero/scene-data.ts) has
+ * its stairs climb toward +z from z = -2 between x = -9 and x = -6: put that set's origin at `origin` and turn it
+ * by `yaw` about +y, and its stairs lie on these.
+ */
+export const STAIRS = { foot: [24, -34] as [number, number], yaw: -0.927, origin: [26.9, 260, -26.8] as [number, number, number] };
 /** a layer no camera looks at */
 const UNSEEN = 30;
 /** street lamps on the square's paving: pools of light with dark between (x, z) */
@@ -78,6 +84,8 @@ export class CityDress {
   readonly cells = new Map<CellId, Dressed>();
   readonly body: Body;
   private instanced: THREE.Group | null = null;
+  /** false hands the key and the rim to a scene, which aims them itself with `look.actorLight` */
+  lightCourier = true;
   /** draws and triangles of the last frame, every pass counted */
   stats = { draws: 0, tris: 0 };
   private dirty = true;
@@ -234,6 +242,16 @@ export class CityDress {
       }
     } else if (p.kind === 'stall') {
       chunk.add('stall', xform(x, y, z, p.yaw), p.seed);
+      if (p.id === 'market/rim-stairs') {
+        // the scene's stall: a neon blade over it for colour on the wet floor, and a lamp each side of the stairs' foot
+        const bx = Math.sin(p.yaw), bz = Math.cos(p.yaw);
+        look.sign(chunk, 'wonton', xform(x - bx * 1.2 + bz * 1.9, y + 4.3, z - bz * 1.2 - bx * 1.9, p.yaw), 2.6, { depth: 0.18 });
+        const pole = new Geo();
+        pole.hex(0x2f3233).surf(S.bareMetal);
+        pole.cyl(0.05, 0.05, 5.7, 6, x - bx * 1.3 + bz * 1.9, y, z - bz * 1.3 - bx * 1.9, 'y', false);
+        chunk.addGeo(pole);
+        for (const s of [-1, 1]) chunk.add('railing.lamp', xform(STAIRS.foot[0] + s * 3.0 * 0.6, y, STAIRS.foot[1] + s * 3.0 * 0.8, STAIRS.yaw), 0.3 + s * 0.2);
+      }
       const fx = Math.sin(p.yaw), fzz = Math.cos(p.yaw);
       for (const s of [-0.9, 0.5]) chunk.add('stool', xform(x + fx * 2.0 + fzz * s, y, z + fzz * 2.0 - fx * s), (p.seed + s) % 1);
     } else if (p.kind === 'bounty-wall') bountyWall(look, chunk, x, y, z, p.yaw);
@@ -305,7 +323,7 @@ export class CityDress {
     const now = performance.now(), dt = this.last ? Math.min((now - this.last) / 1000, 0.1) : 0;
     this.last = now;
     this.body.update(dt, { pos: feet, facing: m.facing, vel: m.vel, grounded: m.grounded, mode: m.st, sprinting: m.sprinting, hookTarget: m.zip?.a ?? m.hook ?? null });
-    this.look.lightActor(shown ? new THREE.Vector3(feet.x, feet.y, feet.z) : null, { power: 9 });
+    if (this.lightCourier) this.look.lightActor(shown ? new THREE.Vector3(feet.x, feet.y, feet.z) : null, { power: 9 });
   }
 
   /** One frame, in place of the grey page's own. */

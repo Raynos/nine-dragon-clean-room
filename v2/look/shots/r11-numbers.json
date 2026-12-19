@@ -3,41 +3,41 @@
   "tier": "desktop",
   "backend": "WebGPU",
   "canvas": "1440x900",
-  "draws": 180,
-  "tris": 2226358,
-  "scene": 101,
-  "mirror": 63,
+  "draws": 164,
+  "tris": 2238158,
+  "scene": 93,
+  "mirror": 55,
   "post": 16,
   "passes": {
    "mirror": {
-    "draws": 63,
-    "tris": 533108
+    "draws": 55,
+    "tris": 539008
    },
    "scene": {
-    "draws": 101,
-    "tris": 1693234
+    "draws": 93,
+    "tris": 1699134
    },
    "post": {
     "draws": 16,
     "tris": 16
    }
   },
-  "programs": 123,
-  "gpuMs": 3.44,
-  "cpuMs": 2.2,
+  "programs": 118,
+  "gpuMs": 3.38,
+  "cpuMs": 2.3,
   "lamps": 459,
   "timings": {
-   "noise": 15.899999976158142,
-   "signs": 7.800000011920929,
-   "lampBake": 60.80000001192093,
-   "envJs": 121,
-   "env": 132.5,
-   "compile": 1348.8999999761581,
-   "warmJs": 1703.699999988079,
-   "warm": 1708.300000011921
+   "noise": 18.299999952316284,
+   "signs": 18.30000001192093,
+   "lampBake": 75.30000001192093,
+   "envJs": 210.5999999642372,
+   "env": 222.0999999642372,
+   "compile": 1861.9000000357628,
+   "warmJs": 2253.5,
+   "warm": 2266.400000035763
   },
-  "buildMs": 67,
-  "loadS": 1.97,
+  "buildMs": 101,
+  "loadS": 2.67,
   "kit": {
    "bay.shop": 58,
    "bay.room": 796,
@@ -80,19 +80,19 @@
   "tier": "phone",
   "backend": "WebGPU",
   "canvas": "804x1748",
-  "draws": 177,
-  "tris": 902850,
-  "scene": 100,
-  "mirror": 63,
+  "draws": 161,
+  "tris": 922550,
+  "scene": 92,
+  "mirror": 55,
   "post": 14,
   "passes": {
    "mirror": {
-    "draws": 63,
-    "tris": 247754
+    "draws": 55,
+    "tris": 257604
    },
    "scene": {
-    "draws": 100,
-    "tris": 655082
+    "draws": 92,
+    "tris": 664932
    },
    "post": {
     "draws": 14,
@@ -100,21 +100,21 @@
    }
   },
   "programs": 42,
-  "gpuMs": 1.99,
-  "cpuMs": 1.1,
+  "gpuMs": 1.95,
+  "cpuMs": 1.2,
   "lamps": 298,
   "timings": {
-   "noise": 15.5,
-   "signs": 7.300000011920929,
-   "lampBake": 61,
-   "envJs": 141.69999998807907,
-   "env": 148.30000001192093,
-   "compile": 189,
-   "warmJs": 204.29999995231628,
-   "warm": 205.5999999642372
+   "noise": 18.5,
+   "signs": 8.100000023841858,
+   "lampBake": 82.40000003576279,
+   "envJs": 189.5,
+   "env": 196.39999997615814,
+   "compile": 583.3999999761581,
+   "warmJs": 598.1000000238419,
+   "warm": 606.6000000238419
   },
-  "buildMs": 60,
-  "loadS": 0.48,
+  "buildMs": 73,
+  "loadS": 0.99,
   "kit": {
    "bay.shop": 59,
    "bay.room": 833,

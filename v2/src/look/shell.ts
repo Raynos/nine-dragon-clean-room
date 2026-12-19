@@ -52,7 +52,10 @@ export function makeShellMaterial(ctx: LookCtx): Shell {
   const jd = min(abs(fract(p.x.div(2)).sub(0.5)), abs(fract(p.z.div(2)).sub(0.5)));
   const joint = float(1).sub(smoothstep(0.0, 0.012, jd)).mul(float(1).sub(smoothstep(0.02, 0.2, fwidth(p.x).add(fwidth(p.z)))));
   const slab = hash(floor(p.x.div(2)).mul(5.3).add(floor(p.z.div(2)).mul(71.7))).mul(0.3).add(0.7);
-  const paved = tint.xyz.mul(0.2).mul(slab).mul(float(1).sub(joint.mul(0.7)));
+  // a floor that slopes is a stair: a dark riser every 17.5 cm of height, a worn light nosing over it
+  const slope = float(1).sub(step(0.9965, ng.y)), tr = fract(p.y.div(0.175));
+  const riser = float(1).sub(smoothstep(0.0, 0.3, tr)).mul(slope), nose = smoothstep(0.82, 0.97, tr).mul(slope);
+  const paved = tint.xyz.mul(0.2).mul(slab).mul(float(1).sub(joint.mul(0.7).mul(float(1).sub(slope)))).mul(float(1).sub(riser.mul(0.75))).mul(nose.mul(0.9).add(1));
   const other = tint.xyz.mul(0.3).mul(stain.mul(0.5).add(0.6));
   const col = mix(mix(other, paved, flat), wallCol, wall);
   m.colorNode = col;
