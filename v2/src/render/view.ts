@@ -10,6 +10,7 @@ import type { PlaceGeo, Tone } from '../core/place';
 import type { Rides } from '../core/rides';
 import { M } from '../metrics';
 import type { Tier } from './tier';
+import type { Pass } from './warm';
 
 const TONE: Record<Tone, number> = { floor: 0x6d7076, wall: 0x9a9388, pass: 0x3f9a68, fail: 0xa8463c };
 /** "take this": a cold white-jade, kept for anchors alone (V2-PLAN section 2) */
@@ -45,6 +46,22 @@ export class View {
   set light(v: number) { this.sun.intensity = v * SUN; }
   /** Set to draw the frame through another pipeline (src/look): `draw` still poses everything first. */
   onRender: (() => void) | null = null;
+  /** Set with `onRender`: gets every shader of the scene ready for that pipeline. */
+  onWarm: ((only?: THREE.Object3D) => Promise<void>) | null = null;
+  private readonly scenePass: ReturnType<typeof pass>;
+  /**
+   * Before the first frame is shown, with everything in the scene that will ever be new: shaders are built here, and one
+   * frame is drawn so that every mesh and picture is on the GPU. With `only`: the same for one thing that is in the scene
+   * but not seen yet, while the game runs; show it once this is done.
+   */
+  async warm(only?: THREE.Object3D): Promise<void> {
+    this.camera.updateMatrixWorld();
+    if (this.onWarm) await this.onWarm(only);
+    // (the grey page's sun redraws its shadow map while a thing is built, and the GPU refuses that: here the first draw pays)
+    else if (!only) await (this.scenePass as unknown as Pass).compileAsync?.(this.renderer);
+    if (!only) this.show();
+  }
+  private show(): void { if (this.onRender) this.onRender(); else this.pipeline.render(); }
   /** Called each frame after the hero is placed: for a body that animates itself. */
   onPose: ((hero: Mover, feet: Vec, shown: boolean, k: number) => void) | null = null;
   private hero = new THREE.Group();
@@ -131,7 +148,8 @@ export class View {
     // the one render path: the scene in linear light with MSAA, then tone map and sRGB, once
     this.pipeline = new THREE.RenderPipeline(renderer);
     this.pipeline.outputColorTransform = false;
-    this.pipeline.outputNode = renderOutput(pass(s, this.camera, { samples: 4 }).getTextureNode('output'), THREE.ACESFilmicToneMapping, THREE.SRGBColorSpace);
+    this.scenePass = pass(s, this.camera, { samples: 4 });
+    this.pipeline.outputNode = renderOutput(this.scenePass.getTextureNode('output'), THREE.ACESFilmicToneMapping, THREE.SRGBColorSpace);
   }
 
   /**
@@ -196,7 +214,7 @@ export class View {
     c.rotation.set(cam.look.pitch, cam.look.yaw, cam.roll, 'YXZ');
     c.fov = cam.fov;
     c.updateProjectionMatrix();
-    if (this.onRender) this.onRender(); else this.pipeline.render();
+    this.show();
   }
 }
 

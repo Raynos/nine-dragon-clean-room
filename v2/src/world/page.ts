@@ -4,6 +4,7 @@
 //   ?story=<state>       netsUp, fallen, returned, fortDone, climbedOut (default: netsUp)
 //   (none of these)      the game itself, from a fresh start (game/play.ts); ?walk=1 walks in the empty city instead
 //   ?rain=0..1           how hard it rains, to the ear (default 0.7); ?mute=1 for no sound
+//   ?town=0              nobody on the street, to see what its people cost
 //   ?still=1             no hero and no readings: a picture from eye height at the start
 import * as THREE from 'three/webgpu';
 import { SpringCamera } from '../actors/camera';
@@ -28,7 +29,9 @@ import { View } from '../render/view';
 import { drawStops } from '../ui/stops';
 import { touchControls } from '../ui/touch';
 import { NO_SCENES, scenePage } from '../scene/page';
+import { plans } from '../town/plans';
 import { Town } from '../town/town';
+import { warmLook } from '../render/warm';
 import { cellOf } from '../core/space';
 import { CityLook } from './look';
 import { rideSpecs, shutRides } from './rides';
@@ -67,6 +70,8 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   const still = q.get('still') === '1';
 
   const game = await import('../game/play'), begin = game.played(q) ? game.begin(q) : null;
+  const peopled = !still && q.get('town') !== '0';
+  if (peopled && !begin) void plans(); // the street's people are worked out while the city loads
   const spawn = begin?.spawn ?? startAt(q.get('at') ?? 'dragon-gate-square'), name = q.get('story') ?? 'netsUp';
   const story = (name in STORY ? name : 'netsUp') as keyof typeof STORY;
   const geo = { solids: [], anchors: [], updrafts: [], labels: [], spawn };
@@ -89,7 +94,8 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   const resize = () => view.resize(innerWidth, innerHeight, Math.min(devicePixelRatio, tier.maxDpr));
   addEventListener('resize', resize);
   resize();
-  if (q.get('dress') === '1') dressed = await (await import('../look/city')).CityDress.create({ renderer, view, tier, source, at: spawn });
+  const dress = q.get('dress') === '1' ? await (await import('../look/city')).CityDress.create({ renderer, view, tier, source, at: spawn }) : null;
+  dressed = dress;
   const where = new CityQuery(PLAN), size = () => `${canvas.width}x${canvas.height}`;
   const draws = () => { const r = renderer.info.render; return `${r.drawCalls} draws, ${(r.triangles / 1000).toFixed(0)}k triangles`; };
   const live = q.get('live') === '1' ? livePanel(tier.fps, () => `${tier.name} tier, ${backend}, ${size()}\n${draws()}\ncells in ${stream.loaded}, stood still for one ${stream.heldFor.toFixed(1)} s\nslowest cell ${source.worst.id} ${source.worst.ms.toFixed(0)} ms`) : null;
@@ -97,7 +103,9 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   const sound = new PageSound(q, tier.name, { where, phys });
   const play = begin && new game.Play({ begin, scene: view.scene, camera: view.camera, place, hero, rides, cam, input, sound, q });
   // the street's people: in the empty city for now; the game gives them its own folk, foes and quests first (town/town.ts, TownNow)
-  const town = still || play ? null : new Town({ scene: view.scene, phys, tier, sound, rides, ready: (p) => stream.ready(cellOf(p.x, p.y, p.z)) }), subs = town && scenePage(NO_SCENES, () => town.said());
+  const town = !peopled || play ? null : new Town({ scene: view.scene, phys, tier, sound, rides, ready: (p) => stream.ready(cellOf(p.x, p.y, p.z)) }), subs = town && scenePage(NO_SCENES, () => town.said());
+  if (dress) view.onWarm = (only) => warmLook(dress.look, renderer, only);
+  await town?.load((only) => view.warm(only));
   const governor = new FrameGovernor(tier.fps), clock = new TickClock();
   const was = { ...hero.pos }, feet = { ...hero.pos }, looked = { x: 0, y: 0 };
   let last = 0, time = 0, tagged = 0, said = 0, news = '', st = hero.st;

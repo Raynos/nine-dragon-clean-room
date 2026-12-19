@@ -7,22 +7,31 @@ import type { Vec } from '../core/hook';
 import { angDiff, hash2, hashStr } from '../core/rng';
 import type { FacePose } from '../hero/anim/face';
 import { create, type Hero } from '../hero/hero';
+import type { HeadMarks } from '../hero/head';
+import { TIERS } from '../hero/params';
 import { townOutfit } from '../hero/outfits';
 import type { HeroState } from '../hero/state';
 import type { Live } from './crowd';
+import { blank, gridding, paint, quick } from './faces';
 import { STALL } from './ground';
+import { Shared } from './shared';
 import type { StreetVoiceId } from './lines';
 import type { Stall } from './plan';
 
 /** bodies at once, theirs included; and a body goes no farther off than this (m) */
 export const BODIES = { phone: 12, desktop: 16 } as const;
 const REACH = 34;
+/** a quest person's own body is begun when they are this near, long before it is seen (m) */
+const AHEAD = 90;
+/** ms a frame for work that can be cut up */
+const SLICE = 3;
 /** who has a body keeps it until somebody else is this much nearer (m) */
 const KEEP = 4;
-/** s between two bodies made: while the eye is still, and while it moves. Each costs a few frames on a phone */
-const PACE = { still: 0.4, moving: 2.5 } as const;
 /** plain figures at most */
 const MOST = 160;
+
+/** View.warm: builds the shaders of the whole scene, or of one thing in it */
+export type Warm = (only?: THREE.Object3D) => Promise<void>;
 
 /** Somebody to draw. `key` is who they are: the same body every time. */
 export interface Figure {
@@ -53,14 +62,13 @@ export class TownView {
   /** ms the last body took to make, and how many there are */
   made = 0; slowest = 0;
   private readonly pool: Body[] = [];
+  private readonly shared = new Shared();
   private readonly own = new Map<string, Body>();
   private readonly shown = new Map<string, Shown>();
   private readonly robe: THREE.InstancedMesh;
   private readonly head: THREE.InstancedMesh;
   private readonly foot: THREE.InstancedMesh;
   private readonly coats: THREE.Color[];
-  private since = 0;
-  private readonly eye: Vec = { x: 0, y: 0, z: 0 };
   private readonly m = new THREE.Matrix4();
   private readonly q = new THREE.Quaternion();
   private readonly p = new THREE.Vector3();
@@ -118,15 +126,13 @@ export class TownView {
     // ---- who gets a body: the nearest, theirs before ours
     const most = BODIES[this.tier], want = all.filter((x) => x.f.key && gap(x.f.pos, eye) < REACH).slice(0, most), bodied = new Set(want.map((x) => x.f.key));
     for (const b of this.pool) if (b.who && !bodied.has(b.who)) b.who = null;
-    this.since += dt;
-    const still = gap(this.eye, eye) < 1.5 * dt, pace = still ? PACE.still : PACE.moving;
-    Object.assign(this.eye, eye);
+    const next = this.warm && !this.busy && yours.find((f) => !this.own.has(f.key) && gap(f.pos, eye) < AHEAD);
+    if (next) void this.ahead(next);
     const got = new Map<string, Body>();
     for (const x of want) {
       const { key } = x.f;
       let b = x.voice ? this.pool.find((k) => k.who === key) : this.own.get(key);
-      if (!b && x.voice) { b = this.pool.find((k) => !k.who && k.voice === x.voice) ?? (this.full(most) ? this.pool.find((k) => !k.who) : undefined); if (b) { b.who = key; b.age = 0; } }
-      if (!b && this.since > pace && !this.full(most + (x.voice ? 0 : 4))) b = this.make(x.f, x.voice);
+      if (!b && x.voice) { b = this.pool.find((k) => !k.who && k.voice === x.voice) ?? this.pool.find((k) => !k.who); if (b) { b.who = key; b.age = 0; } }
       if (b) got.set(key, b);
     }
 
@@ -150,7 +156,6 @@ export class TownView {
     for (const x of [this.robe, this.head, this.foot]) { x.count = n; x.instanceMatrix.needsUpdate = true; }
     this.robe.instanceColor!.needsUpdate = true;
   }
-  private full(most: number): boolean { return this.pool.length + this.own.size >= most; }
 
   /** between ticks they go on as they were going; the far ones are thought about only now and then */
   private place(f: Figure, dt: number): Shown {
@@ -172,20 +177,51 @@ export class TownView {
     st.action = f.action ?? null; st.talk = f.talk ?? 0; st.face = f.face ?? null;
     b.hero.update(dt, st);
   }
-  private make(f: Figure, voice: StreetVoiceId | null): Body {
-    const from = performance.now(), i = this.pool.length, who = voice ? BODY[i % BODY.length] : null, seed = voice ? seedOf(i) : 1 + (hashStr(f.key) % 100000), is = who ? CAST[who] : { sex: f.sex, age: f.age, height: f.height };
-    const params = Object.fromEntries(Object.entries(is).filter(([, v]) => v !== undefined)), hero = create(params, seed, this.tier === 'phone' ? 'npcPhone' : 'npc', { outfit: townOutfit(seed, is.age ?? 35) });
-    const b: Body = { hero, who: null, voice: who, age: 0, st: { pos: { ...f.pos }, facing: f.facing, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move' } };
+  /**
+   * Every body there will ever be, all in the scene and to be seen, so that one warm() of the page's View pays for all of
+   * them behind the loading screen; then `ready` hides them. A body made while somebody plays costs a phone frames.
+   */
+  async make(yours: readonly Figure[], warm: Warm): Promise<void> {
+    const breath = (): Promise<void> => new Promise((go) => { setTimeout(go); });
+    this.warm = warm;
+    for (let i = this.pool.length; i < BODIES[this.tier]; i++) { const { b, paint } = this.body(null); paint(quick(b.hero.marks!)); this.pool.push(b); await breath(); }
+    for (const f of yours) if (!this.own.has(f.key)) { const { b, paint } = this.body(f); paint(quick(b.hero.marks!)); this.own.set(f.key, b); await breath(); }
+    for (const x of [this.robe, this.head, this.foot]) x.count = 1;
+  }
+  ready(): void { for (const b of [...this.pool, ...this.own.values()]) b.hero.group.visible = false; }
+  private warm: Warm | null = null;
+  private busy = false;
+  /** Somebody of the quests' comes near whose body is not there yet: made over many frames, a piece in each, and shown when all of it is ready. One at a time. */
+  private async ahead(f: Figure): Promise<void> {
+    const frame = (): Promise<void> => new Promise((go) => { requestAnimationFrame(() => go()); }), rest = async (): Promise<void> => { for (let i = 0; i < 6; i++) await frame(); };
+    this.busy = true;
+    await rest();
+    const { b, paint } = this.body(f);
+    b.hero.group.visible = false;
+    const grid = gridding(b.hero.marks!);
+    for (let r = grid.next(); ; ) {
+      await frame();
+      for (const from = performance.now(); !r.done && performance.now() - from < SLICE; ) r = grid.next();
+      if (r.done) { await rest(); paint(r.value); break; }
+    }
+    await rest(); await this.warm!(b.hero.group);
+    this.own.set(f.key, b);
+    await rest();
+    this.busy = false;
+  }
+  /** one of the street's, or somebody's own; and the painting of their face, for a later frame */
+  private body(f: Figure | null): { b: Body; paint: (m: HeadMarks) => void } {
+    const from = performance.now(), i = this.pool.length, voice = f ? null : BODY[i], seed = f ? 1 + (hashStr(f.key) % 100000) : seedOf(i), is = voice ? CAST[voice] : { sex: f!.sex, age: f!.age, height: f!.height }, tier = this.tier === 'phone' ? 'npcPhone' : 'npc';
+    const params = Object.fromEntries(Object.entries(is).filter(([, v]) => v !== undefined)), outfit = townOutfit(seed, is.age ?? 35), face = blank(), hero = create(params, seed, tier, { outfit, face });
+    const painted = (m: HeadMarks): void => paint(face, m, hero.body.p, outfit.hair, TIERS[tier].faceTex, seed);
+    this.shared.dress(hero);
+    const b: Body = { hero, who: f?.key ?? null, voice, age: 0, st: { pos: { x: 0, y: 0, z: 0 }, facing: 0, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move' } };
     // (a phone has one shadow map, for the hero and the near walls)
     if (this.tier === 'phone') hero.group.traverse((o) => { o.castShadow = false; });
-    hero.group.visible = false;
     this.group.add(hero.group);
-    // a body made for one voice may not be the one that asked: it is theirs the next time round
-    if (voice) { if (who === voice) b.who = f.key; this.pool.push(b); } else { b.who = f.key; this.own.set(f.key, b); }
-    this.since = 0;
     this.made = performance.now() - from;
     this.slowest = Math.max(this.slowest, this.made);
-    return b;
+    return { b, paint: painted };
   }
 }
 

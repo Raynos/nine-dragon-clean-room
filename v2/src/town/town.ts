@@ -14,8 +14,9 @@ import { STALL } from './ground';
 import { LIFE, type Activity } from './life';
 import { ARRIVING, STATIONS } from './lines';
 import type { TownPlan } from './plan';
+import { plans } from './plans';
 import { StreetTalk } from './talk';
-import { TownView, type Figure } from './view';
+import { TownView, type Figure, type Warm } from './view';
 
 export interface TownParts { scene: THREE.Scene; phys: Physics; tier: { name: 'phone' | 'desktop' }; sound: PageSound; rides?: Rides; /** is the city there, at this point? */ ready(p: Vec): boolean }
 export interface TownNow {
@@ -40,9 +41,9 @@ export class Town {
   readonly crowd = new Crowd();
   readonly view: TownView;
   readonly talk: StreetTalk;
-  /** what the planner took (ms), and what the last tick did */
-  planned = 0; tickMs = 0;
-  private started = false;
+  /** ms from the start of load() until each was there, and what the last tick took */
+  readonly steps = { bodies: 0, plans: 0, shaders: 0 };
+  tickMs = 0;
   private readonly hearts: { at: Vec; sound: Activity['sound']; next: number }[] = [];
   private readonly rng = new Rng('town');
   private clock = 0;
@@ -56,12 +57,18 @@ export class Town {
     this.view = new TownView(w.scene, w.tier.name);
     this.talk = new StreetTalk(w.sound.street);
   }
-  private start(): void {
-    this.started = true;
-    const worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' }), from = performance.now();
-    worker.onmessage = ({ data }: MessageEvent<TownPlan | null>) => { if (data) this.add(data); else { this.planned = performance.now() - from; worker.terminate(); } };
-    // a street with nobody in it is still a street
-    worker.onerror = (e) => { console.warn(`the town has no people: ${e.message}`); worker.terminate(); };
+  private start(): Promise<void> { return (this.planning ??= plans().then((all) => all.forEach((p) => this.add(p)))); }
+  private planning: Promise<void> | null = null;
+  /**
+   * Awaited by the page before its first frame: everybody is planned, every body made, every shader built (`warm`:
+   * View.warm), so that nobody who comes round a corner costs a frame. `yours`: people who are not the street's.
+   */
+  async load(warm: Warm, yours: readonly Figure[] = []): Promise<void> {
+    const from = performance.now(), took = (): number => Math.round(performance.now() - from);
+    await this.view.make(yours, warm); this.steps.bodies = took();
+    await this.start(); this.steps.plans = took();
+    await warm(); this.steps.shaders = took();
+    this.view.ready();
   }
   add(p: TownPlan): void {
     this.crowd.add(p);
@@ -75,7 +82,7 @@ export class Town {
   /** once a tick of the game, after the hero's own */
   tick(n: TownNow): void {
     const from = performance.now(), { w, crowd, talk } = this, danger = n.danger ?? [], rain = w.sound.wet;
-    if (!this.started) this.start();
+    void this.start();
     this.clock += M.tick;
     this.hero = n.hero;
     crowd.tick(M.tick, { hero: n.hero, vel: n.vel, rain, danger, keep: n.keep ?? [], ready: w.ready, feel: this.feel });
