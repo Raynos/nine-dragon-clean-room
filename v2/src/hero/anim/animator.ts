@@ -48,6 +48,8 @@ const _v = new Vector3(), _w = new Vector3(), _q = new Quaternion(), _aim = new 
 const SEAT_TIME = 0.45;
 /** how far the heels come up when it is down on them */
 const HEEL = 0.8;
+/** how far under the hand that carries it a kettle's foot is, for a body 1.75 m tall */
+const KETTLE_HANG = 0.375;
 const ease = (w: number) => w * w * (3 - 2 * w);
 const _knee = { L: new Vector3(), R: new Vector3() };
 export class Animator {
@@ -277,7 +279,11 @@ export class Animator {
       S.trunk(p);
       if (carry === 'kettle') {
         // by its handle, at the side and a little out from the leg; it swings as she walks
-        S.grip(this.tmp.copy(p), 'R', S.fromChest(-0.29, -0.41, 0.07 + 0.05 * aA * ph, _hp), S.dirFromChest(_blade.set(0.12, -0.06 + 0.12 * aA * ph, 1).normalize()), S.dirFromChest(_edge.set(0.06, -1, 0.05).normalize()));
+        S.fromChest(-0.29, -0.41, 0.07 + 0.05 * aA * ph, _hp);
+        // seated, it stands on her knee with her hand on its handle: at her side it would be in the seat
+        const lap = ease(this.wSit);
+        if (lap > 0) _hp.lerp(_w.set(_knee.R.x - 0.02 * this.s, _knee.R.y + KETTLE_HANG * this.s, _knee.R.z - 0.05 * this.s), lap);
+        S.grip(this.tmp.copy(p), 'R', _hp, S.dirFromChest(_blade.set(0.12, -0.06 + 0.12 * aA * ph, 1).normalize()), S.dirFromChest(_edge.set(0.06, -1, 0.05).normalize()));
         this.tmp.handR.pole.copy(S.dirFromChest(_v.set(-0.5, -0.2, -0.8)));
       } else if (carry === 'lantern') {
         // a lantern on its stick, upright before the right shoulder and out from it, so that it hangs clear of his face. A blow
@@ -587,9 +593,10 @@ export class Animator {
     // (every rate here is a whole number of turns in 2 s)
     const breath = Math.sin(t * T * 2), fit = 0.6 + 0.4 * Math.sin(t * T + 0.7), sh1 = Math.sin(t * T * 13) * fit, sh2 = Math.sin(t * T * 17 + 1) * fit, sh3 = Math.sin(t * T * 11 + 2) * fit;
     p.copy(ground);
-    p.hipsRot.set(0.5, 0, 0.012 * sh1);
-    p.spine.set(0.52 + 0.02 * breath, 0.01 * sh2, 0); p.chest.set(0.5 - 0.03 * breath, 0, 0.012 * sh3);
-    p.neck.set(0.3, 0.012 * sh1, 0); p.head.set(0.28, 0.016 * sh2, 0);
+    // (bent over the knees, not folded flat on them: the head stays above them, the back a curve from seat to crown)
+    p.hipsRot.set(0.12, 0, 0.012 * sh1);
+    p.spine.set(0.28 + 0.02 * breath, 0.01 * sh2, 0); p.chest.set(0.32 - 0.03 * breath, 0, 0.012 * sh3);
+    p.neck.set(0.34, 0.012 * sh1, 0); p.head.set(0.3, 0.016 * sh2, 0);
     p.shrugL = p.shrugR = 0.2 + 0.02 * breath;
     // heels up, the weight on the balls of the feet where they stand; the seat down on the heels
     let ax = 0, ay = 0, az = 0;
@@ -603,7 +610,7 @@ export class Animator {
     }
     p.hips.set(0, 0, 0); S.trunk(p);
     const hx = 0.5 * (S.wp[id.thighL].x + S.wp[id.thighR].x), hy = S.wp[id.thighL].y, hz = 0.5 * (S.wp[id.thighL].z + S.wp[id.thighR].z);
-    p.hips.set(ax - hx + 0.0025 * s * sh2, ay + 0.125 * s - hy + 0.002 * s * sh1, az - 0.045 * s - hz + 0.002 * s * sh3);
+    p.hips.set(ax - hx + 0.0025 * s * sh2, ay + 0.125 * s - hy + 0.002 * s * sh1, az - 0.13 * s - hz + 0.002 * s * sh3);
     S.trunk(p);
     // the arms: wrists by the crown, hands over it, elbows forward by the knees
     const hq = S.wq[id.head], hp = S.wp[id.head], hk = r.m.hk;
@@ -706,6 +713,8 @@ export class Animator {
       if (Math.abs(yaw) > 2.2) yaw = 0;
     } else if (moving) {
       yaw = clamp(Math.atan2(vs, Math.max(0.2, vf)) * 0.6 + this.yawRate * 0.14, -0.8, 0.8);
+    } else if (st.mode === 'sit' || st.mode === 'cower') {
+      // seated or cowering it looks ahead unless it is told where: nothing here moves that does not come round again in 2 s
     } else {
       this.glanceT -= dt;
       if (this.glanceT < 0) { this.glanceT = 1.5 + this.r() * 3.5; this.glanceYaw = (this.r() - 0.5) * 0.7; this.glancePitch = (this.r() - 0.4) * 0.16; }
