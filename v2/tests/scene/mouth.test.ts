@@ -1,13 +1,13 @@
 // The baked mouth tracks, read through the Courier's own face rig: what matters is where the lips end up.
 import { describe, expect, it } from 'vitest';
 import { line, LINES, spoken, type LineId } from '../../src/audio/voices/lines';
-import { lengthOf, mouthTrack, takesOf } from '../../src/audio/voices/files';
+import { lengthOf, mouthTrack, recorded, takesOf } from '../../src/audio/voices/files';
 import { Face } from '../../src/hero/anim/face';
 import { MORPHS } from '../../src/hero/head';
 import { rng } from '../../src/hero/rng';
 import { MOUTH, mouthAt, mouthPose, type MouthTrack } from '../../src/scene/mouth';
 
-const all = await Promise.all((Object.keys(LINES) as LineId[]).flatMap((id) => Array.from({ length: takesOf(id) }, (_, i) => mouthTrack(id, i + 1).then((track) => ({ id, take: i + 1, track })))));
+const all = await Promise.all((Object.keys(LINES) as LineId[]).filter(recorded).flatMap((id) => Array.from({ length: takesOf(id) }, (_, i) => mouthTrack(id, i + 1).then((track) => ({ id, take: i + 1, track })))));
 const PRESS = MOUTH.indexOf('press') + 1, weight = (f: Face, m: (typeof MORPHS)[number]) => f.weights[MORPHS.indexOf(m)];
 
 /** the rig's lips and jaw all through a clip, at a frame rate */
@@ -25,7 +25,10 @@ describe('mouth tracks', () => {
       expect(k[0]).toBeGreaterThanOrEqual(i ? track.keys[i - 1][0] : 0);
       for (const v of k.slice(1)) { expect(v).toBeGreaterThanOrEqual(0); expect(v).toBeLessThanOrEqual(100); }
     });
-    expect(track.words).toHaveLength(spoken(line(id).text).match(/[A-Za-z][A-Za-z']*/g)!.length);
+    // (a Chinese word is one to four characters: at least a word for every four)
+    const text = spoken(line(id).text), han = text.match(/\p{Script=Han}/gu)?.length ?? 0;
+    if (line(id).lang === 'en') expect(track.words).toHaveLength(text.match(/[A-Za-z][A-Za-z']*/g)!.length);
+    else { expect(track.words.length).toBeGreaterThanOrEqual(han / 4); expect(track.words.length).toBeLessThanOrEqual(han); }
     expect([...track.words]).toEqual([...track.words].sort((a, b) => a - b));
     expect(JSON.stringify(track).length).toBeLessThan(2048);
   });
