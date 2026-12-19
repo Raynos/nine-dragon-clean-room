@@ -205,7 +205,7 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   // at head height, a rain pipe runs down it, green hangs over its top. Which of these, a face at a time, from where
   // its plane lies. All of it is paint: no triangle, no draw. Far off it settles to its mean.
   const big = wall.mul(any(S.concrete, S.plaster)).mul(float(1).sub(tintable)).mul(step(4.6, fh)).mul(step(5, fw)).mul(dayP);
-  const key = hash(floor(dot(P, Ng).mul(2).add(0.25)).add(floor(fw.mul(3.1)).mul(7)).add(floor(fh.mul(1.7)).mul(131)));
+  const key = hash(abs(floor(dot(P, Ng).mul(2).add(0.25))).add(floor(fw.mul(3.1)).mul(7)).add(floor(fh.mul(1.7)).mul(131)));
   const k2 = fract(key.mul(57.3)), k3 = fract(key.mul(113.1)), k4 = fract(key.mul(7.71)), k5 = fract(key.mul(31.7));
   const seenW = float(1).sub(smoothstep(0.12, 0.45, fwidth(fu).add(fwidth(fv))));
   let dec: N = alb, glassW: N = float(0);
@@ -269,6 +269,13 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   const leafCol = mix(vec3(0.04, 0.12, 0.03), vec3(0.12, 0.27, 0.05), smoothstep(0.3, 0.7, nC.r)).mul(nB.g.mul(0.5).add(0.75));
   dec = mix(dec, leafCol, vineOn);
   alb = mix(alb, dec, big);
+  // and the underside of a broad deck is grey concrete in coffers between beams 4 m apart, with a run of pipes
+  const soffit = step(Ng.y, -0.5).mul(any(S.concrete, S.plaster, S.stone)).mul(float(1).sub(tintable)).mul(step(1.4, min(fw, fh))).mul(step(5, max(fw, fh))).mul(dayP);
+  const bu = abs(fract(fu.div(4)).sub(0.5)), bv = abs(fract(fv.div(4)).sub(0.5));
+  const beamS = max(step(0.44, bu), step(0.44, bv)), lipS = max(step(0.4, bu), step(0.4, bv)).mul(float(1).sub(beamS));
+  const runS = fract(mix(fu, fv, step(fw, fh)).div(9)), pipeS = max(step(abs(runS.sub(0.3)), 0.012), step(abs(runS.sub(0.36)), 0.02)).mul(seenW);
+  const grey = dot(alb, vec3(0.3, 0.5, 0.2));
+  alb = mix(alb, mix(mix(alb, vec3(grey), 0.6).mul(beamS.mul(0.3).add(0.62)).mul(float(1).sub(lipS.mul(0.4))), vec3(0.22, 0.1, 0.05), pipeS), soffit);
 
   const roughDry: N = is(S.concrete).mul(0.88)
     .add(is(S.plaster).mul(r1)).add(is(S.tile).mul(r2)).add(is(S.paintedMetal).mul(r3)).add(is(S.bareMetal).mul(r4))
