@@ -67,24 +67,25 @@ function setHand(h: Pose['handR'], k: Hand) {
   if (k.shape) for (let i = 0; i < 4; i++) h.shape[i] = k.shape[i];
 }
 
-export interface ActionCtx { /** Unit direction to the hook's anchor, person space. */ aim: Vector3; armed: boolean }
+export interface ActionCtx { /** Unit direction to the hook's anchor, person space. */ aim: Vector3; armed: boolean; /** the right hand is full: what a move gives the right arm alone, the left does, mirrored */ left?: boolean }
 
 const _p = new Vector3(), _b = new Vector3(), _e = new Vector3(), _pole = new Vector3();
 
 function setKey(k: Key, base: Pose, p: Pose, S: Solver, c: ActionCtx) {
   p.copy(base);
+  const left = !!c.left && !!k.R && 'arm' in k.R && !k.L, my = left ? -1 : 1;
   if (k.hips) {
     p.hips.z += k.hips[0]; p.hips.y -= k.hips[1]; p.hips.x += k.hips[2];
     p.hipsRot.x += k.hips[3]; p.hipsRot.y += k.hips[4]; p.hipsRot.z += k.hips[5];
   }
   if (k.chest) {
-    p.spine.set(base.spine.x * 0.4 + k.chest[0] * 0.4, k.chest[1] * 0.4, k.chest[2] * 0.4);
-    p.chest.set(base.chest.x * 0.4 + k.chest[0] * 0.6, k.chest[1] * 0.6, k.chest[2] * 0.6);
+    p.spine.set(base.spine.x * 0.4 + k.chest[0] * 0.4, k.chest[1] * 0.4 * my, k.chest[2] * 0.4 * my);
+    p.chest.set(base.chest.x * 0.4 + k.chest[0] * 0.6, k.chest[1] * 0.6 * my, k.chest[2] * 0.6 * my);
   }
-  if (k.head) { p.neck.set(k.head[0] * 0.4, k.head[1] * 0.4, k.head[2] * 0.4); p.head.set(k.head[0] * 0.6, k.head[1] * 0.6, k.head[2] * 0.6); }
+  if (k.head) { p.neck.set(k.head[0] * 0.4, k.head[1] * 0.4 * my, k.head[2] * 0.4 * my); p.head.set(k.head[0] * 0.6, k.head[1] * 0.6 * my, k.head[2] * 0.6 * my); }
   S.trunk(p);
   if (k.R) {
-    if ('arm' in k.R) { S.arm(p, 'R', ...k.R.arm); setHand(p.handR, k.R); }
+    if ('arm' in k.R) { S.arm(p, left ? 'L' : 'R', ...k.R.arm); setHand(left ? p.handL : p.handR, k.R); }
     else {
       S.fromChest(...k.R.at, _p); S.dirFromChest(_b.set(...k.R.blade)); S.dirFromChest(_e.set(...k.R.edge));
       if (k.R.aimed) { _b.lerp(_pole.copy(c.aim).setY(c.aim.y + (k.R.kick ?? 0)).normalize(), k.R.aimed).normalize(); _e.addScaledVector(_b, -_b.dot(_e)).normalize(); }
