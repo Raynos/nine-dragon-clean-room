@@ -129,7 +129,7 @@ export class GameHud {
     g.log.on((e) => { if (e.type === 'quest') feed.add('quest', `New: ${e.quest.name}`, g.time); if (e.type === 'quest_done') feed.add('quest', `Done: ${e.quest.name}`, g.time); });
   }
   /** their name, health and blow are on the screen already */
-  shows(f: Foe): boolean { return this.desk.now === f; }
+  shows(f: Foe): boolean { return this.desk.shows(f); }
   private far(to: NonNullable<ReturnType<Game['target']>>): string { return `${Math.round(to.left)} m${Math.abs(to.up) > 3 ? `, ${Math.abs(Math.round(to.up))} m ${to.up > 0 ? 'up' : 'down'}` : ''}`; }
   private get playing(): boolean { return document.body.classList.contains('playing'); }
   /** the last quest there is has ended: said once, when its own words are over */

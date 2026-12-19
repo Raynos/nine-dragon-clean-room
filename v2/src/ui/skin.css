@@ -1,14 +1,7 @@
 /* How the game's own signs on the screen look: the bar of deeds, the health, the target, the small map, the talk box, the
    counter, the thumb's buttons. What is on them is src/game/hud.ts and desk-hud.ts; nothing here is known there but the
-   class names. Dark glass in worn steel, lines of cinnabar and brass, and neon for what is ready (docs/v2/DEAD-DROP.md).
+   class names. The colours and the fonts are ui/screen.css's.
    In the middle of the screen there is nothing while nothing happens. */
-:root {
-  --glass: #0d1316d9; --glass-2: #182126f0; --steel: #66747a; --steel-2: #2c363b; --cinnabar: #e0432c; --gilt: #ffc65c; --neon: #5ef2d6; --text: #f1ece0; --dim: #b3bdbe;
-  --cond: "Avenir Next Condensed", "DIN Alternate", Bahnschrift, "Roboto Condensed", "Arial Narrow", system-ui, sans-serif;
-  --plate: linear-gradient(#212c31f0, #0d1316f0);
-  /* a square with its corners cut off */
-  --cut: polygon(9px 0, calc(100% - 9px) 0, 100% 9px, 100% calc(100% - 9px), calc(100% - 9px) 100%, 9px 100%, 0 calc(100% - 9px), 0 9px);
-}
 #game { --words: 1; position: fixed; inset: 0; z-index: 4; pointer-events: none; font: 600 16px/1.3 system-ui, sans-serif; color: var(--text); overflow: hidden; }
 #game button { font: inherit; color: var(--text); background: var(--plate); border: 1.5px solid var(--steel); border-radius: 4px; pointer-events: auto; touch-action: manipulation; min-height: 46px; padding: 8px 14px; }
 #game .icon { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }

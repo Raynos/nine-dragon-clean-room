@@ -12,8 +12,8 @@ import { settings } from '../ui/settings';
 import type { Game } from './game';
 
 /** What the fight says beside what it always had: the skills, the parry, the broken guard. Any of it may not be there yet */
-export interface Skill { id: string; name: string; deed: string; /** seconds until it can be used again, and of how many */ left: number; cooldown: number }
-export interface Skilled { skills?: readonly Skill[]; ultimate?: { id: string; name: string; deed: string; /** 0 to 1 */ charge: number } | null; /** Cut finishes this one now */ finish?: unknown; /** Cut is a counter now */ counter?: number }
+export interface Skill { id: string; name: string; deed: string; level?: number; /** in a sentence */ what?: string; /** seconds until it can be used again, and of how many */ left: number; cooldown: number }
+export interface Skilled { skills?: readonly Skill[]; ultimate?: { id: string; name: string; deed: string; level?: number; what?: string; /** 0 to 1 */ charge: number } | null; /** Cut finishes this one now */ finish?: unknown; /** Cut is a counter now */ counter?: number }
 export interface Read { stagger?: number; broken?: boolean; rank?: 'common' | 'elite' | 'rare' | 'boss' }
 
 /** a thing to do: its picture, its word, the key or the side of the mouse that does it, and which side of the health it is on */
@@ -159,10 +159,9 @@ export class DeskHud {
     }
   }
 
-  /** whose name and health are shown */
-  now: Foe | null = null;
+  /** is it this one whose name, health and blow are written there? */
+  shows(f: Foe): boolean { return this.opponent.now() === f; }
   private target(foe: Foe | null): void {
-    this.now = foe;
     this.foe.classList.toggle('on', foe !== null);
     if (!foe) return;
     const r = foe as unknown as Read, rank = r.rank ?? (foe.kind.elite ? 'elite' : foe.rare ? 'rare' : 'common'), act = foe.act && !foe.act.tell.struck ? foe.act.tell.attack.name : '';

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { heroHp } from '../../src/combat/balance';
 import { slots } from '../../src/game/desk-hud';
 import { newProgress, TOP_LEVEL } from '../../src/game/progress';
-import { bagSheet, characterSheet, gives, logSheet } from '../../src/game/screens';
+import { bagSheet, characterSheet, gives, logSheet, skillsSheet } from '../../src/game/screens';
 import { built } from '../../src/game/state';
 import { STORY, wages } from '../../src/game/story';
 import { PICTURES } from '../../src/ui/icons';
@@ -36,6 +36,15 @@ describe('the screens', () => {
     expect(bagSheet(g)).not.toContain('A parcel'); expect(bagSheet(g)).toContain('plumb line');
     expect(bagSheet(g) + logSheet(g)).not.toMatch(/undefined|NaN/);
     for (const x of Object.values(PICTURES)) expect(x).toMatch(/^<(g|path)/);
+  });
+
+  it('the skills: what is there now, when the rest comes, and the fight’s own once it has them', () => {
+    const one = skillsSheet(1, {}, true);
+    expect(one).not.toContain('<h3>Skills</h3>'); expect(one).toContain('Yours at level 2'); expect(one).toContain('Yours at level 4');
+    expect(skillsSheet(4, {}, false)).not.toContain('Yours at');
+    const more = skillsSheet(2, { skills: [{ id: 'gale', name: 'Gale Cut', deed: 'skill1', level: 2, left: 0, cooldown: 8 }], ultimate: { id: 'dragon', name: 'Nine Dragons', deed: 'ultimate', level: 5, charge: 0 } }, true);
+    expect(more).toContain('Gale Cut'); expect(more).toContain('Yours at level 5');
+    expect(one + more).not.toMatch(/undefined|NaN/);
   });
 
   it('the bar at a desk shows only what can be had', async () => {

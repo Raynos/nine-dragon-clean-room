@@ -41,8 +41,8 @@ export function panelLayout(w: number, h: number, safe: Insets, n: number, left 
 
 const CSS = `
 #stops { position: fixed; inset: 0; z-index: 4; pointer-events: none; font: 600 15px/1.15 system-ui, sans-serif; }
-#stops button { position: absolute; box-sizing: border-box; padding: 0 8px; font: inherit; color: #fff3dc; background: linear-gradient(#8e1b11e6, #5c0f09e6); border: 2px solid #e2b04a; border-radius: 6px; pointer-events: auto; touch-action: none; }
-#stops button.here { opacity: 0.6; border-style: dashed; } #stops button.going { background: linear-gradient(#f7d98c, #e2b04a); color: #2a1c14; }
+#stops button { position: absolute; box-sizing: border-box; padding: 0 8px; font: inherit; color: #f1ece0; background: linear-gradient(#212c31f0, #0d1316f0); border: 1.5px solid #66747a; border-radius: 4px; pointer-events: auto; touch-action: none; }
+#stops button.here { opacity: 0.6; border-style: dashed; } #stops button.going { background: linear-gradient(#ffe2a0, #ffc65c); color: #14191b; }
 #stops b { margin-right: 8px; opacity: 0.7; } .touch #stops b { display: none; }`;
 
 let root: HTMLElement | null = null, panel: Panel | null = null, drawn = '';

@@ -1,4 +1,4 @@
-// One frame for every full screen of the game: the map, the character, the bag, the log, the settings. A screen says its
+// One frame for every full screen of the game: the map, the character, the bag, the skills, the log, the settings. A screen says its
 // name, its icon and its key, and fills an empty sheet each time it is shown; the frame has the tabs, the way out, the
 // keys, and stops the game behind it. Its looks, and the colours and fonts for anything in the same skin, are screen.css.
 import { keyName, type Deed } from '../core/keys';
@@ -6,9 +6,9 @@ import { arrows } from './menu';
 import { settings } from './settings';
 import './screen.css';
 
-export type ScreenId = 'map' | 'character' | 'bag' | 'log' | 'settings';
+export type ScreenId = 'map' | 'character' | 'bag' | 'skills' | 'log' | 'settings';
 /** in this order on the frame, whoever comes first */
-const ORDER: readonly ScreenId[] = ['map', 'character', 'bag', 'log', 'settings'];
+const ORDER: readonly ScreenId[] = ['map', 'character', 'bag', 'skills', 'log', 'settings'];
 
 export interface Screen {
   readonly id: ScreenId;
