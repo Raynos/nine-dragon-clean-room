@@ -235,8 +235,9 @@ export class Play {
     this.scenes.player.paused = this.paused;
     this.ahead?.run(feet.x, feet.z, 1.5);
     if (!this.paused) this.aim.update(dt);
-    this.framing.update(dt, feet, aspect);
-    const id = game.box?.who ?? game.shop?.who, who = id && game.folk.of(id).pos, up = this.lift.seen;
+    const id = game.box?.who ?? game.shop?.who;
+    this.framing.busy = !!id || game.framed; this.framing.update(dt, feet, aspect);
+    const who = id && game.folk.of(id).pos, up = this.lift.seen;
     if (up) {
       // (everyone looks up: past whoever speaks, at what they speak of; a little to the side, or the hero stands before it)
       const x = up.x - feet.x, z = up.z - feet.z;

@@ -15,6 +15,7 @@ export type Shade =
   | 'warm' | 'dim' | 'cold' | 'jade' | 'rose' | 'glow' | 'gold' | 'lamp' | 'tube' | 'ember' | 'sign';
 /** these give light */
 export const LIT: ReadonlySet<Shade> = new Set<Shade>(['warm', 'dim', 'cold', 'jade', 'rose', 'glow', 'gold', 'lamp', 'tube', 'ember', 'sign']);
+const SEEN_PAST: ReadonlySet<Shade> = new Set<Shade>(['bars', 'rail', 'folk']);
 /** `home`: which call of homes() made it (Build.walls); `mark`: which set piece it stands in for (Build.marks) */
 export interface Part extends BoxCol { shade: Shade; drum?: boolean; soft?: boolean; ghost?: boolean; home?: number; mark?: number }
 /** one call of homes(), so that a painter can draw it with better windows */
@@ -140,7 +141,15 @@ export class Build {
   mark(m: Mark, draw: () => void): void { const n = this.parts.length; draw(); const k = this.marks.push(m) - 1; for (let i = n; i < this.parts.length; i++) this.parts[i].mark = k; }
 
   /** Take away what shuts the ways to these Districts (marks of kind 'closed', their id the District's): they are built now. */
-  openTo(ids: Iterable<string>): void { const open = new Set(ids); for (let i = this.parts.length - 1; i >= 0; i--) { const m = this.parts[i].mark; if (m !== undefined && this.marks[m].kind === 'closed' && open.has(this.marks[m].id ?? '')) this.parts.splice(i, 1); } }
+  openTo(ids: Iterable<string>): void {
+    const open = new Set(ids), gone = new Set<number>(), kept: Part[] = [];
+    for (const p of this.parts) { const m = p.mark; if (m !== undefined && this.marks[m].kind === 'closed' && open.has(this.marks[m].id ?? '')) { if (p.home !== undefined) gone.add(p.home); } else kept.push(p); }
+    // (and the walls of homes that were part of it: the painter draws them from the list, and drew a house front across Dragon Vein's gas main)
+    for (const p of kept) if (p.home !== undefined) gone.delete(p.home);
+    const at = new Map<number, number>(), walls = this.walls.filter((_, n) => { if (gone.has(n)) return false; at.set(n, at.size); return true; });
+    this.parts.splice(0, this.parts.length); for (const p of kept) this.parts.push(p.home === undefined ? p : { ...p, home: at.get(p.home) });
+    this.walls.splice(0, this.walls.length, ...walls);
+  }
 
   /** A shop's canopy you can stand on, half way down from a roof's lip: roof to canopy to street, no fall over 4 m.
    *  `at`: the roof's edge over it; `way`: from the street into the roof, as for lip(); `y`: its top. */
@@ -312,7 +321,9 @@ export class Build {
   /** what the hero meets */
   geo(spawn: Vec): PlaceGeo {
     const solids: Solid[] = this.parts.filter((p) => !p.soft).map(({ x, y, z, hx, hy, hz, rot }) => ({ x, y, z, hx, hy, hz, rot, tone: 'wall' }));
-    return { solids, anchors: this.anchors, updrafts: this.updrafts, labels: [], spawn };
+    // (a sheet of a metre and more each way; bars and people are seen past)
+    const veils = this.parts.filter((p) => p.soft && !SEEN_PAST.has(p.shade) && [p.hx, p.hy, p.hz].sort((a, b) => b - a)[1] >= 0.5).map(({ x, y, z, hx, hy, hz, rot }) => ({ x, y, z, hx, hy, hz, rot }));
+    return { solids, veils, anchors: this.anchors, updrafts: this.updrafts, labels: [], spawn };
   }
   get chance(): Rng { return this.rng; }
 }

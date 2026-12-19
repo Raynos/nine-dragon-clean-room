@@ -22,6 +22,10 @@ const WARN = 0xff5a1f, DANGER = 0xe8200c, EDGE = 0xffffff, DARK = 0x160202, JADE
 /** how a body lights up when it is hit. Pure white is harsh by night: soften it here, with the real look. */
 export const HIT_FLASH = { color: 0xffffff, strength: 0.9, secs: 0.12 };
 
+/** the "!" is this large (m), and over a foe close by never larger than so much of the screen (points); the same for his bar */
+const BANG = 0.62, BANG_PX = 34, BAR_PX = 84;
+const V = new THREE.Vector3();
+
 /** a flat piece of ring facing +z (yaw 0), `arc` degrees of it */
 function sector(inner: number, outer: number, arc: number): THREE.BufferGeometry {
   const n = Math.max(6, Math.ceil(arc / 8)), pos: number[] = [], idx: number[] = [];
@@ -167,7 +171,7 @@ export class FightView {
     bar.position.y = top + 0.3;
     const jade = new THREE.Mesh(new THREE.OctahedronGeometry(0.2), new THREE.MeshStandardNodeMaterial({ color: JADE, emissive: JADE, emissiveIntensity: 0.9 }));
     jade.position.y = top + 0.7;
-    const mark = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.62), this.bang);
+    const mark = new THREE.Mesh(new THREE.PlaneGeometry(BANG, BANG), this.bang);
     mark.position.y = top + 0.77; mark.renderOrder = 8;
     group.add(lean, bar, jade, mark);
     this.scene.add(group);
@@ -224,7 +228,14 @@ export class FightView {
     b.jade.visible = taken;
     b.bang.visible = meant && !!act && !act.tell.struck && act.a.strike !== 'call';
     b.bang.quaternion.copy(this.camera.quaternion);
-    b.bang.scale.setScalar(act?.tell.locked ? 1.5 : 1);
+    // So large and no larger however near they come: between the lens and the hero it would cover him and the buttons.
+    // (both hang level with the lens's own picture: what a metre is there, in points)
+    const { camera } = this, at = V.copy(b.group.position).setY(b.group.position.y + b.bang.position.y), deep = -at.applyMatrix4(camera.matrixWorldInverse).z, tv = Math.tan((camera.fov * Math.PI) / 360), px = innerHeight / (2 * Math.max(0.3, deep) * tv);
+    b.bang.scale.setScalar(Math.min(act?.tell.locked ? 1.5 : 1, (act?.tell.locked ? BANG_PX : BANG_PX * 0.75) / (BANG * px)));
+    b.bar.scale.setScalar(Math.min(1, BAR_PX / (w * px)));
+    // and not down among the buttons: it slides up the picture
+    const low = -(camera.aspect < 1 ? 0.06 : 0.2), y = at.y / (Math.max(0.3, deep) * tv);
+    if (b.bang.visible && deep > 0.3 && y < low && at.x > -0.2 * deep * tv * camera.aspect) b.bang.position.y += ((low - y) * deep * tv) / Math.max(0.3, camera.matrixWorld.elements[5]);
     b.jade.position.y = top + (b.bang.visible ? 1.5 : 0.75);
     if (b.paper) { b.paper.visible = f.talisman; (b.paper.material as THREE.MeshStandardNodeMaterial).emissiveIntensity = f.loose ? 1 : 0; }
   }

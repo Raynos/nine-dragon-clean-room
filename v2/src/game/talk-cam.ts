@@ -4,7 +4,7 @@
 // another: the other side, farther round, nearer, and at last out of the hero's own eyes, which is clear in any room.
 import { CLEAR, type SpringCamera } from '../actors/camera';
 import type { Vec } from '../core/hook';
-import { G_PLATFORM, G_WORLD, type Physics } from '../core/physics';
+import { G_PLATFORM, G_VEIL, G_WORLD, type Physics } from '../core/physics';
 import { angDiff, clamp, damp } from '../core/rng';
 import { M } from '../metrics';
 
@@ -77,7 +77,7 @@ export class TalkCam {
     return { face, all: 2 * face + (face >= 1 ? 1 : 0) + (face ? 0.4 * share(CHEST, -1) : 0) };
   }
   /** nothing that stands there is between */
-  private open(x: number, y: number, z: number): boolean { const { eye: e } = this, d = Math.hypot(x, y, z); return !this.phys.cast(e.x, e.y, e.z, x / d, y / d, z / d, d - 0.12, G_WORLD | G_PLATFORM); }
+  private open(x: number, y: number, z: number): boolean { const { eye: e } = this, d = Math.hypot(x, y, z); return !this.phys.cast(e.x, e.y, e.z, x / d, y / d, z / d, d - 0.12, G_WORLD | G_PLATFORM | G_VEIL); }
   /** does the line from the eye by (x, y, z) go through the hero, hat and all? */
   private behind(feet: Vec, x: number, y: number, z: number): boolean {
     const { eye: e } = this, hx = feet.x - e.x, hz = feet.z - e.z, f = x * x + z * z, t = f > 1e-6 ? (hx * x + hz * z) / f : 0;

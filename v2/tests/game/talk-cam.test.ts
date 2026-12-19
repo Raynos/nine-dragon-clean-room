@@ -3,6 +3,7 @@
 import { expect, it } from 'vitest';
 import { SpringCamera } from '../../src/actors/camera';
 import type { Vec } from '../../src/core/hook';
+import { G_PLATFORM, G_VEIL, G_WORLD } from '../../src/core/physics';
 import { Folk } from '../../src/game/folk';
 import { testSave } from '../../src/game/state';
 import { TalkCam } from '../../src/game/talk-cam';
@@ -37,7 +38,7 @@ function faceSeen(cam: SpringCamera, s: Sunny, aspect: number, hero: Vec, at: Ve
     }
     if (hid) { why.add('behind the hero'); continue; }
     const d = Math.hypot(p[0], p[1], p[2]);
-    if (s.game.fight.phys.cast(e.x, e.y, e.z, p[0] / d, p[1] / d, p[2] / d, d - 0.1)) { why.add('behind a wall'); continue; }
+    if (s.game.fight.phys.cast(e.x, e.y, e.z, p[0] / d, p[1] / d, p[2] / d, d - 0.1, G_WORLD | G_PLATFORM | G_VEIL)) { why.add('behind a wall'); continue; }
     ok++;
   }
   return { share: ok / n, why: [...why].join('; ') };
