@@ -113,7 +113,7 @@ async function boot() {
   (window as any).__v2 = { tier, backend, hero, rescue, rides, stream, cam, place, input, renderer, view, geo };
 }
 
-boot().catch((e) => {
+(q.get('arena') === '1' ? import('./combat/page').then((m) => m.bootArena(tier, q)) : boot()).catch((e) => {
   tag.textContent = `could not start: ${e?.message ?? e}`;
   throw e;
 });
