@@ -3,11 +3,12 @@
  * in any order and always the same. One run makes its colliders (what core/physics.ts addCell takes), the
  * patches you can stand on, anchors, updrafts, and a light mesh.
  */
-import type { CityPlan, Condition, DistrictId, Vec3 } from '../city/types';
+import type { CityPlan, CityState, Condition, DistrictId, Vec3 } from '../city/types';
+import { inPoly } from '../city/geom';
 import { hash2 } from '../core/rng';
 import { cellOf, CELLS, type CellId } from '../core/space';
 import { turn, type BoxCol, type CellGeo, type TriCol } from '../core/physics';
-import type { Updraft } from '../core/place';
+import type { CellData, Updraft } from '../core/place';
 import { M } from '../metrics';
 import { COL, corner, DECK, inCube, LAYERS, mid, SIDE, STOREY, type Column, type Floor } from './columns';
 import { HAND, type Hand } from './hand';
@@ -35,6 +36,9 @@ export interface CityCell extends CellGeo {
   readonly mesh: CellMesh;
 }
 
+/** What the game loads: one cell as it stands in one state of the story. */
+export interface LiveCell extends CellData { readonly mesh: CellMesh }
+
 /** columns a side of a cell */
 const N = M.cellSize / COL;
 
@@ -56,13 +60,45 @@ export class City {
     return out;
   }
 
-  cell(id: CellId): CityCell {
+  /** One cell for core/stream.ts: only the anchors, updrafts and nets this state of the story has. */
+  live(id: CellId, state: CityState): LiveCell {
+    const c = this.cell(id), open = (o: { readonly needs: readonly Condition[] }): boolean => o.needs.every((n) => state[n]);
+    const nets = state.netsCut ? [] : this.nets(id), mesh = new MeshMaker();
+    for (const b of nets) mesh.box(b, 'net');
+    return {
+      boxes: [...c.boxes, ...nets], tris: c.tris, updrafts: c.updrafts.filter(open),
+      anchors: c.anchors.filter(open).map((a) => ({ id: a.id, x: a.x, y: a.y, z: a.z, land: { x: a.land[0], y: a.land[1], z: a.land[2] } })),
+      mesh: join(c.mesh, mesh.done()),
+    };
+  }
+  /** The Throat's nets, a strip of box for each row of columns. */
+  private nets(id: CellId): BoxCol[] {
+    const out: BoxCol[] = [];
+    for (const n of this.plan.nets) {
+      const xs = n.poly.map((p) => p[0]), zs = n.poly.map((p) => p[1]);
+      for (let z = Math.floor(Math.min(...zs) / COL) * COL; z < Math.max(...zs); z += COL) {
+        let from = NaN;
+        for (let x = Math.floor(Math.min(...xs) / COL) * COL; x <= Math.max(...xs) + COL; x += COL) {
+          const on = inPoly(n.poly, x + COL / 2, z + COL / 2);
+          if (on && Number.isNaN(from)) from = x;
+          if (!on && !Number.isNaN(from)) { out.push(...cut([from, n.y - 0.3, z], [x, n.y, z + COL], id)); from = NaN; }
+        }
+      }
+    }
+    return out;
+  }
+
+  /** The walls, paving and bridges of one cell and nothing smaller: what stands across a canyon, out of reach. */
+  far(id: CellId): CellMesh { return this.build(id, true).mesh; }
+  cell(id: CellId): CityCell { return this.build(id, false); }
+
+  private build(id: CellId, far: boolean): CityCell {
     const [ci, cj, ck] = id.split(',').map(Number), cols = this.kit.columns;
     const i0 = ci * N, j0 = ck * N, y0 = cj * M.cellSize, y1 = y0 + M.cellSize;
     // a storey belongs to the cell its foot is in
     const k0 = Math.ceil(y0 / STOREY - 1e-6), k1 = Math.min(LAYERS, Math.ceil(y1 / STOREY - 1e-6));
     const kit = this.kit.of(id, i0, j0, y0, y1, N);
-    const boxes: BoxCol[] = [], floor = new TriMaker(), mesh = new MeshMaker();
+    const boxes: BoxCol[] = [], floor = new TriMaker(), mesh = new MeshMaker(far);
 
     // ---- walls, roofs and undersides: solid storeys that touch the air
     const K = k1 - k0, solid = (i: number, j: number, k: number): boolean => k < 0 || (k < LAYERS && !cols.openAt(i, j, k));
@@ -138,7 +174,7 @@ export class City {
     }
     return {
       id, boxes, tris: floor.done(), patches: [...patches.values()], anchors: kit.anchors, pieces: kit.pieces,
-      updrafts: this.drafts.filter((u) => cellOf(u.x, (u.y0 + u.y1) / 2, u.z) === id), districts: [...districts], mesh: mesh.done(),
+      updrafts: this.drafts.filter((u) => touches(u, ci, cj, ck)), districts: [...districts], mesh: mesh.done(),
     };
   }
 
@@ -186,6 +222,21 @@ class TriMaker {
     this.idx.push(n, n + 1, n + 2, n, n + 2, n + 3);
   }
   done(): TriCol { return { verts: new Float32Array(this.verts), idx: new Uint32Array(this.idx) }; }
+}
+
+const touches = (u: Updraft, i: number, j: number, k: number): boolean => {
+  const S = M.cellSize, o = (-CELLS * S) / 2;
+  return u.y1 >= j * S && u.y0 < (j + 1) * S && u.x + u.r >= o + i * S && u.x - u.r < o + (i + 1) * S && u.z + u.r >= o + k * S && u.z - u.r < o + (k + 1) * S;
+};
+function join(a: CellMesh, b: CellMesh): CellMesh {
+  if (!b.idx.length) return a;
+  const n = a.pos.length / 3, put = <T extends Float32Array | Int8Array | Uint8Array>(out: T, x: T, y: T): T => { out.set(x); out.set(y, x.length); return out; };
+  const idx = new Uint32Array(a.idx.length + b.idx.length);
+  idx.set(a.idx); b.idx.forEach((v, m) => { idx[a.idx.length + m] = v + n; });
+  return {
+    pos: put(new Float32Array(a.pos.length + b.pos.length), a.pos, b.pos), normal: put(new Int8Array(a.normal.length + b.normal.length), a.normal, b.normal),
+    tint: put(new Uint8Array(a.tint.length + b.tint.length), a.tint, b.tint), idx,
+  };
 }
 
 /** The part of a box in one cell. */

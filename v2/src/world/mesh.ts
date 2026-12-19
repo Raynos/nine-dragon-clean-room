@@ -3,9 +3,15 @@ import type { BoxCol } from '../core/physics';
 import { COL, corner, STOREY } from './columns';
 import type { KitAnchor, Piece } from './kit';
 
-export const TONES = ['wall', 'floor', 'place', 'link', 'deck', 'ledge', 'slot', 'piece', 'pipe', 'door', 'shop', 'rail', 'anchor', 'landmark'] as const;
+export const TONES = ['wall', 'floor', 'place', 'link', 'deck', 'ledge', 'slot', 'piece', 'pipe', 'door', 'shop', 'rail', 'anchor', 'landmark', 'net'] as const;
 export type Tone = (typeof TONES)[number];
-export interface CellMesh { pos: Float32Array; normal: Int8Array; tone: Uint8Array; idx: Uint32Array }
+/** `normal` and `tint` take four bytes a corner; the fourth of `tint` is the tone's place in TONES. */
+export interface CellMesh { pos: Float32Array; normal: Int8Array; tint: Uint8Array; idx: Uint32Array }
+
+const PAINT: Record<Tone, number> = {
+  wall: 0xa39c90, floor: 0x77797d, place: 0x8b8578, link: 0x7d8890, deck: 0x6a655d, ledge: 0x8f8d86, slot: 0x817f79, piece: 0xb07a4a,
+  pipe: 0x7f9187, door: 0x3d4a52, shop: 0xd9b063, rail: 0x50565a, anchor: 0x9aa7a2, landmark: 0xb5483a, net: 0xc9c0a4,
+};
 type P = readonly [number, number, number];
 
 export class MeshMaker {
@@ -14,12 +20,15 @@ export class MeshMaker {
   private readonly tones: number[] = [];
   private readonly idx: number[] = [];
 
+  /** `far`: leave out what is too small to see from over 64 m off */
+  constructor(private readonly far = false) {}
+
   /** four corners, counter-clockwise from outside */
   quad(q: readonly P[], tone: Tone): void {
     const [a, b, , d] = q, u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [d[0] - a[0], d[1] - a[1], d[2] - a[2]];
     const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], l = Math.hypot(...n) || 1;
     const at = this.pos.length / 3, t = TONES.indexOf(tone);
-    for (const p of q) { this.pos.push(p[0], p[1], p[2]); this.nor.push(Math.round((n[0] / l) * 127), Math.round((n[1] / l) * 127), Math.round((n[2] / l) * 127), 0); this.tones.push(t); }
+    for (const p of q) { this.pos.push(p[0], p[1], p[2]); this.nor.push(Math.round((n[0] / l) * 127), Math.round((n[1] / l) * 127), Math.round((n[2] / l) * 127), 0); this.tones.push(PAINT[tone] >> 16, (PAINT[tone] >> 8) & 255, PAINT[tone] & 255, t); }
     this.idx.push(at, at + 1, at + 2, at, at + 2, at + 3);
   }
 
@@ -83,6 +92,7 @@ export class MeshMaker {
   }
 
   rail(a: P, b: P): void {
+    if (this.far) return;
     for (const [lo, hi] of [[0.95, 1.05], [0.5, 0.56]]) {
       const q: P[] = [[a[0], a[1] + lo, a[2]], [b[0], b[1] + lo, b[2]], [b[0], b[1] + hi, b[2]], [a[0], a[1] + hi, a[2]]];
       this.quad(q, 'rail'); this.quad([q[1], q[0], q[3], q[2]], 'rail');
@@ -93,6 +103,7 @@ export class MeshMaker {
   }
   /** a door 0.95 by 2.1 m, or a shop front 1.8 by 2.5 m, facing back along (-di, -dj) */
   front(x: number, y: number, z: number, di: number, dj: number, kind: 'door' | 'shop'): void {
+    if (this.far) return;
     const w = kind === 'door' ? 0.475 : 0.9, h = kind === 'door' ? 2.1 : 2.5, foot = kind === 'door' ? 0 : 0.7;
     const tx = dj, tz = -di;
     this.quad([[x + tx * w, y + foot, z + tz * w], [x - tx * w, y + foot, z - tz * w], [x - tx * w, y + h, z - tz * w], [x + tx * w, y + h, z + tz * w]], kind);
@@ -107,9 +118,10 @@ export class MeshMaker {
     }
   }
   anchor(a: KitAnchor): void {
+    if (this.far) return;
     this.box({ x: a.x, y: a.y, z: a.z, hx: 0.16, hy: 0.16, hz: 0.16 }, 'anchor');
   }
   done(): CellMesh {
-    return { pos: new Float32Array(this.pos), normal: new Int8Array(this.nor), tone: new Uint8Array(this.tones), idx: new Uint32Array(this.idx) };
+    return { pos: new Float32Array(this.pos), normal: new Int8Array(this.nor), tint: new Uint8Array(this.tones), idx: new Uint32Array(this.idx) };
   }
 }
