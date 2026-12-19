@@ -60,6 +60,7 @@ export const SIGNS: SignSpec[] = [
   { id: 'goldsmith', text: '金行', gloss: 'goldsmith', style: 'box', vertical: true, fg: '#f8d560', bg: '#8f120d' },
   { id: 'store', text: '士多', gloss: 'corner store', style: 'box', fg: '#f6f2e2', bg: '#c4281c' },
   { id: 'teahouse', text: '七姨茶館', gloss: "Auntie Seven's teahouse", style: 'paint', fg: '#f0c95a', bg: '#1c1410', font: 'kai' },
+  { id: 'kowloon-plaque', text: '九龍城', gloss: 'Kowloon City (the turning sign of West Market, by day)', style: 'paint', vertical: true, fg: '#f3cf62', bg: '#8a1711', font: 'kai' },
   { id: 'incense', text: '香燭', gloss: 'incense and candles', style: 'paint', vertical: true, fg: '#f3cf62', bg: '#8a1711', font: 'kai' },
   { id: 'seafood', text: '海鮮', gloss: 'seafood', style: 'neon', fg: '#40e8ff' },
   { id: 'clinic', text: '診所', gloss: 'clinic', style: 'box', vertical: true, fg: '#0f6a3a', bg: '#f1f1ea' },

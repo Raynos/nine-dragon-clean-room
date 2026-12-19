@@ -5,7 +5,7 @@
 //
 // The shapes below are the Build's own, written out here so the look does not import the places lane.
 import * as THREE from 'three/webgpu';
-import { Geo, S, type SurfaceId } from './geo';
+import { Geo, PY, S, type SurfaceId } from './geo';
 import { KitBatch, type KitChunk } from './kit';
 import { rng } from './rng';
 import { frontRelief, pickFront } from './fronts';
@@ -141,6 +141,9 @@ export function dressPlace(look: Look, input: PlaceInput, o: { seed?: number; se
   return { group, chunk: chunk.chunk, count: { ...chunk.count, triangles: chunk.chunk.triangles + chunk.cells.reduce((n, c) => n + c.chunk.triangles, 0), draws: statics.children.length + batch.group.children.length } };
 }
 
+/** the shades a hung paper lantern comes in */
+const LANTERN: Record<string, true> = { glow: true, red: true, rose: true };
+
 /** triangles spent on set pieces so far, by the kind of mark: for the budget's print */
 export const WEIGHT: Record<string, number> = {};
 
@@ -212,6 +215,12 @@ export function dressInto(look: Look, input: PlaceInput, o: { seed?: number; fla
       // a clump of leaves in place of a box: two rough balls that fill it
       g.sphere(1, -p.hx * 0.2, -p.hy * 0.1, 0, 7, 5, p.hy * 0.95, p.hx * 0.85, p.hz * 0.95);
       g.sphere(1, p.hx * 0.3, p.hy * 0.2, p.hz * 0.1, 6, 4, p.hy * 0.7, p.hx * 0.7, p.hz * 0.75);
+    } else if (p.drum && p.soft && !p.rot && p.hx >= 0.15 && p.hx <= 0.6 && p.hy / p.hx > 0.5 && p.hy / p.hx < 1.8 && (LANTERN[p.shade] || (p.shade === 'gold' && (input.marks?.[p.mark ?? -1]?.kind ?? '').startsWith('lantern')))) {
+      // a small drum hung in the air in a lantern's colour is a paper lantern: a round belly, gilt caps, a tassel
+      const n = phone ? 6 : 10, r = p.hx, h = p.hy;
+      g.lathe([[r * 0.5, -h * 0.84], [r * 0.93, -h * 0.46], [r * 1.04, 0], [r * 0.93, h * 0.46], [r * 0.5, h * 0.84]], n);
+      g.color(0.5, 0.36, 0.1).surf(S.gold).cyl(r * 0.52, r * 0.52, h * 0.16, n, 0, -h, 0, 'y', true).cyl(r * 0.52, r * 0.52, h * 0.16, n, 0, h * 0.84, 0, 'y', true);
+      g.color(0.5, 0.05, 0.03).surf(S.cloth).box(0.05, h * 0.9, 0.05, 0, -h * 1.45, 0, PY);
     } else if (p.drum) g.cyl(p.hx, p.hx, p.hy * 2, p.hx > 0.5 ? 16 : 8, 0, -p.hy, 0);
     else g.box(p.hx * 2, p.hy * 2, p.hz * 2);
     g.pop();

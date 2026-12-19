@@ -14,7 +14,7 @@ import { OPEN, applyLight } from './day';
 import { farCity, type FarMark, type FarWall } from './far';
 import { dressInto, shadeHex, WEIGHT, type HomeCell, type PlaceInput, type PlaceMark, type PlacePart } from './place';
 import { bountyWall, lanternString, paifang, temple } from './sets';
-import { bench, booth, clockTower, dragonPost, handCart, portal, postClock, railBeam, railPier, teaStall, tree } from './pieces';
+import { bench, booth, clockTower, dragonPost, greatLantern, handCart, portal, postClock, railBeam, railPier, teaStall, tree, turningSign } from './pieces';
 import { makeShellMaterial } from './shell';
 
 /** what the mirror in the wet paving draws: the place and the far city, and nobody who walks in them */
@@ -49,7 +49,10 @@ export interface PlacedPage {
 const GATE_SIGN: Record<string, string> = { 'train-gate': 'train-street', 'south-gate': 'square', 'customs-gate': 'customs' };
 
 /** The look's own models on a Build's marks. False for a kind it has none for: its grey parts are then dressed by shade. */
-export function setPiece(look: Look, chunk: KitChunk, m: PlaceMark, parts: readonly PlacePart[]): boolean {
+export /** the turning signs met while a place was dressed: PlaceLook builds each one about its own axis */
+const TURNING: { x: number; y: number; z: number; r: number; high: number; top: number }[] = [];
+
+function setPiece(look: Look, chunk: KitChunk, m: PlaceMark, parts: readonly PlacePart[]): boolean {
   const [x, y, z] = m.at, s = m.size ?? [1, 1, 1], seed = Math.abs(Math.sin(x * 12.9898 + z * 78.233) * 43758.5453) % 1;
   // along its own width, from where it stands
   const cos = Math.cos(m.yaw), sin = Math.sin(m.yaw), across = (p: PlacePart) => (p.x - x) * cos - (p.z - z) * sin;
@@ -79,6 +82,26 @@ export function setPiece(look: Look, chunk: KitChunk, m: PlaceMark, parts: reado
   if (m.kind === 'grove') {
     const tub = parts.find((p) => p.drum && p.shade === 'slab');
     tree(chunk, x, y, z, s[1], (tub ? tub.hx : s[0] / 2) * 2, seed, light);
+    return true;
+  }
+  if (m.kind === 'turning-sign') {
+    // (it turns: built about its own axis into a batch of its own, by PlaceLook)
+    const body = parts.filter((p) => p.drum).sort((a, b) => b.hx * b.hy - a.hx * a.hy)[0], pole = parts.filter((p) => p.drum && p.hx < 0.6).sort((a, b) => b.y + b.hy - a.y - a.hy)[0];
+    if (!body) return false;
+    TURNING.push({ x: body.x, y: y, z: body.z, r: body.hx, high: s[1], top: pole ? pole.y + pole.hy : y + s[1] });
+    return true;
+  }
+  if (m.kind === 'great-lantern') {
+    // (in place of the Build's plain drums; the lines it hangs from are drawn here as they were planned)
+    const drum = parts.filter((p) => p.drum && p.shade === 'red').sort((a, b) => b.hx - a.hx)[0];
+    if (!drum) return false;
+    greatLantern(chunk, drum.x, drum.z, drum.y - drum.hy, drum.y + drum.hy, drum.hx);
+    const lines = new Geo().hex(0x3a2a20).surf(S.bareMetal), q = new THREE.Quaternion(), one = new THREE.Vector3(1, 1, 1);
+    for (const p of parts) if (!p.drum && !p.ghost) {
+      if (p.rot) q.set(p.rot.x, p.rot.y, p.rot.z, p.rot.w); else q.identity();
+      lines.push(new THREE.Matrix4().compose(new THREE.Vector3(p.x, p.y, p.z), q, one)).box(p.hx * 2, p.hy * 2, p.hz * 2).pop();
+    }
+    chunk.addGeo(lines);
     return true;
   }
   if (m.kind === 'stone-dragon') { dragonPost(chunk, x, y, z, m.yaw, s[0]); return true; }
@@ -134,6 +157,8 @@ export class PlaceLook {
   private veils: THREE.Mesh[] = [];
   private groundY = 0;
   /** the kit's modules by where they stand: a place's own (its box is the place's) and its homes a square of ground at a time */
+  /** things that turn about their own upright axis, a turn in about 40 s */
+  private turning: THREE.Group[] = [];
   private lots: { chunk: KitChunk; flat: KitChunk | null; near: boolean; box: THREE.Box3; seen: number }[] = [];
   private batch: KitBatch | null = null;
   private shown = '';
@@ -186,6 +211,21 @@ export class PlaceLook {
       me.count.parts += d.count.parts; me.count.bays += d.count.bays; me.count.marks += d.count.marks; me.count.triangles += d.chunk.triangles;
     }
     for (const l of me.lots) chunks.push(l.chunk);
+    // a turning sign is a batch of its own on a group that turns about the sign's axis: two or three draws
+    for (const t of TURNING.splice(0)) {
+      const tc = look.kit.chunk(), tb = new KitBatch(look.kit), grp = new THREE.Group(), geo = new Geo();
+      turningSign(look, tc, t.r, t.high, phone);
+      // (the rod it hangs from, up to the arm)
+      geo.hex(0x2a2c2e).surf(S.bareMetal).cyl(0.16, 0.16, Math.max(0.2, t.top - t.y - t.high - 2.1), 8, 0, t.high + 2.1, 0, 'y', false);
+      tc.addGeo(geo);
+      tb.set([tc]);
+      grp.position.set(t.x, t.y, t.z);
+      grp.add(tc.buildStatics(), tb.group);
+      grp.name = 'turning-sign';
+      me.group.add(grp);
+      me.turning.push(grp);
+      me.count.triangles += tc.triangles;
+    }
     lap('dress');
     // every module of every place in one batch, all of it to begin with: each part is then made, and its shader built,
     // before play. In play only the lots in sight are written into it (see())
@@ -372,6 +412,7 @@ export class PlaceLook {
     if (body && body !== this.hero) { this.hero = body; body.traverse((o) => o.layers.enable(SHADOW)); }
     this.light(0.04);
     this.look.day.far(this.page.renderer, this.heroAt, this.blocks, this.veils);
+    for (const g of this.turning) { g.rotation.y = ((now - this.t0) / 1000) * 0.16; g.updateMatrixWorld(true); }
     this.see(now);
     info.autoReset = false;
     info.reset();

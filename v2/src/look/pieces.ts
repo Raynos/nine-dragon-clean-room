@@ -56,6 +56,63 @@ export function tree(chunk: KitChunk, x: number, y: number, z: number, h: number
   chunk.addGeo(g);
 }
 
+/**
+ * West Market's turning sign, about its own axis at the origin and from y 0 to `high`: an eight-sided drum of
+ * cinnabar lacquer between two gilt rims, 九龍城 down four of its sides and a gilt fret on the other four, a tiled
+ * cap with a finial, lanterns under its lower rim. It is built about the origin so that whoever holds it can turn it.
+ */
+export function turningSign(look: Look, chunk: KitChunk, r: number, high: number, light: boolean): void {
+  const g = new Geo(), rb = r * 0.94, apo = rb * Math.cos(Math.PI / 8);
+  g.push(new THREE.Matrix4().makeRotationY(Math.PI / 8));
+  g.hex(C.cinnabar).surf(S.lacquer).lathe([[rb, 0.3], [rb, high - 0.3]], 8);
+  g.hex(C.gold).surf(S.gold).lathe([[rb * 0.6, 0], [r + 0.22, 0.04], [r + 0.22, 0.3], [rb, 0.34]], 8).lathe([[rb, high - 0.34], [r + 0.22, high - 0.3], [r + 0.22, high - 0.04], [rb * 0.6, high]], 8);
+  g.hex(0x1f6a4a).surf(S.roofTile).lathe([[r + 0.5, high - 0.06], [r * 0.55, high + 0.7], [0.5, high + 1.25]], 8);
+  g.hex(C.gold).surf(S.gold).lathe([[0.5, high + 1.25], [0.2, high + 1.5], [0.34, high + 1.8], [0.04, high + 2.2]], 8);
+  g.pop();
+  for (let k = 0; k < 8; k++) {
+    const a = (k / 8) * Math.PI * 2, face = new THREE.Matrix4().makeRotationY(a);
+    g.push(face);
+    if (k % 2 === 0) {
+      // (the board itself is the sign atlas's; a gilt frame round it here)
+      g.hex(C.gold).surf(S.gold);
+      for (const sx of [-1, 1]) g.box(0.08, high - 1.3, 0.06, sx * 0.98, high / 2, apo + 0.03);
+      g.box(2.04, 0.08, 0.06, 0, 0.69, apo + 0.03).box(2.04, 0.08, 0.06, 0, high - 0.69, apo + 0.03);
+    } else {
+      // a fret: a gilt border and a lozenge in it
+      g.hex(C.gold).surf(S.gold);
+      for (const sx of [-1, 1]) g.box(0.06, high - 1.6, 0.04, sx * 0.8, high / 2, apo + 0.02);
+      g.box(1.66, 0.06, 0.04, 0, 0.83, apo + 0.02).box(1.66, 0.06, 0.04, 0, high - 0.83, apo + 0.02);
+      g.push(new THREE.Matrix4().makeTranslation(0, high / 2, apo + 0.02).multiply(new THREE.Matrix4().makeRotationZ(Math.PI / 4)));
+      g.box(0.9, 0.06, 0.04, 0, 0.45, 0).box(0.9, 0.06, 0.04, 0, -0.45, 0).box(0.06, 0.9, 0.04, 0.45, 0, 0).box(0.06, 0.9, 0.04, -0.45, 0, 0);
+      g.pop();
+    }
+    g.pop();
+    if (k % 2 === 0) look.sign(chunk, 'kowloon-plaque', new THREE.Matrix4().multiplyMatrices(face, new THREE.Matrix4().makeTranslation(0, high / 2, apo + 0.05)), high - 1.5, { lamp: false, depth: 0.06 });
+    chunk.add('lantern', new THREE.Matrix4().multiplyMatrices(new THREE.Matrix4().makeRotationY(a + Math.PI / 8), new THREE.Matrix4().makeTranslation(0, -0.02, r + 0.05)), (k * 0.37 + 0.13) % 1, { lod: light });
+  }
+  chunk.addGeo(g);
+}
+
+/** A great paper lantern, its middle at (x, z), from `lo` to `hi` and `r` across at its widest: ribs, gilt caps, a tassel. */
+export function greatLantern(chunk: KitChunk, x: number, z: number, lo: number, hi: number, r: number): void {
+  const g = new Geo(), h = hi - lo, mid = (lo + hi) / 2;
+  g.at(x, 0, z);
+  g.hex(0xc8200f).surf(S.paper).lathe([[r * 0.56, lo + h * 0.03], [r * 0.9, lo + h * 0.14], [r * 1.04, lo + h * 0.3], [r * 1.1, mid], [r * 1.04, hi - h * 0.3], [r * 0.9, hi - h * 0.14], [r * 0.56, hi - h * 0.03]], 16);
+  g.hex(C.gold).surf(S.gold).cyl(r * 0.6, r * 0.6, h * 0.1, 12, 0, lo - h * 0.06, 0, 'y', true).cyl(r * 0.6, r * 0.6, h * 0.1, 12, 0, hi - h * 0.04, 0, 'y', true);
+  // ribs down its sides, proud of the paper
+  g.hex(0x7a1208).surf(S.lacquer);
+  for (let k = 0; k < 8; k++) {
+    const a = (k / 8) * Math.PI * 2, c = Math.cos(a), s = Math.sin(a), pts: THREE.Vector3[] = [];
+    for (const [rr, yy] of [[0.58, lo + h * 0.03], [0.93, lo + h * 0.14], [1.07, lo + h * 0.3], [1.13, mid], [1.07, hi - h * 0.3], [0.93, hi - h * 0.14], [0.58, hi - h * 0.03]]) pts.push(V3(c * r * rr, yy, s * r * rr));
+    g.tube(pts, 0.035, 4);
+  }
+  // the tassel: a gilt knot, a red skirt of cords
+  g.hex(C.gold).surf(S.gold).sphere(r * 0.16, 0, lo - h * 0.12, 0, 8, 5);
+  g.hex(0xb01a0c).surf(S.cloth).lathe([[r * 0.05, lo - h * 0.14], [r * 0.2, lo - h * 0.22], [r * 0.16, lo - h * 0.48]], 8);
+  g.pop();
+  chunk.addGeo(g);
+}
+
 /** A dragon post of the Square's heart: a stone plinth, a bronze dragon wound up a drum, its pearl in gilt on top. */
 export function dragonPost(chunk: KitChunk, x: number, y: number, z: number, yaw: number, wide: number): void {
   const g = new Geo(), w = wide;
