@@ -76,7 +76,7 @@ export class FoeBody {
     st.mode = lying ? 'down' : 'move';
     st.down = lying ? { t: f.stT, up: f.st === 'down' ? FOES.down - 0.55 : f.st === 'fallen' ? FOES.risesAfter - 0.55 : undefined } : null;
     st.armed = f.awake && !lying;
-    st.lookAt = f.awake && !lying ? Object.assign(this.look, { x: s.hero.x, y: s.hero.y + 1.5, z: s.hero.z }) : null;
+    st.lookAt = f.gaping ? Object.assign(this.look, f.gaping.at) : f.awake && !lying ? Object.assign(this.look, { x: s.hero.x, y: s.hero.y + 1.5, z: s.hero.z }) : null;
     st.action = null; st.hookTarget = null;
     let face: FacePose | null = f.awake ? FACES.fight : null;
     if (lying) face = f.st === 'dead' ? FACES.dead : FACES.down;
@@ -168,6 +168,7 @@ export class FoeBodies {
     return b;
   }
 
+  has(kind: string): boolean { return kind in GANG; }
   /** a body for this foe, if its kind has bodies and one is free; a dead man gives his up to the living */
   take(f: Foe): FoeBody | null {
     const had = this.lent.get(f);

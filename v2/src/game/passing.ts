@@ -1,0 +1,65 @@
+// The train goes over: everybody looks up, the hero too, and whoever is in the middle of a fight drops their guard for a
+// second. Those who live under it do not look at every one of them, and it does this to a fight once.
+import type { Ride, Rides } from '../core/rides';
+import type { Vec } from '../core/hook';
+import { M } from '../metrics';
+import type { Game } from './game';
+
+/** it goes over somebody from this near (m), this fast or faster (m/s), and this far over their feet; and is gone again at so far (m) */
+const OVER = 28, RUNS = 5, ABOVE = [2.5, 20] as const, GONE = 62;
+/** heads follow it for so long; a foe's guard is down for so long, after the time it takes them to hear it (s) */
+const LOOKS = 3.4, GAPES = 1.1, HEARS = 0.35;
+/** who lives under it looks up at one in so many seconds */
+const USED_TO = 75;
+/** a fight that goes on for so long beside the line (s, m) gets its train: one that nobody can see is sent for */
+const SENT = 3, BESIDE = 48;
+
+export class Passing {
+  /** where the train is while heads follow it: one and the same point, moved along */
+  readonly at: Vec = { x: 0, y: 0, z: 0 };
+  /** heads are up for so much longer (s) */
+  left = 0;
+  private near = false;
+  private looked = -Infinity;
+  private fight = 0;
+  private calm = 0;
+  private done = false;
+  private gape = 0;
+  constructor(private readonly g: Game, private readonly rides: Rides) {}
+  /** what the hero looks up at */
+  get look(): Vec | null { return this.left > 0 ? this.at : null; }
+
+  /** the car nearest to somebody, and how far off it is */
+  private car(r: Ride, h: Vec): { p: Vec; d: number } { return r.cars.map(({ pose: p }) => ({ p, d: Math.hypot(p.x - h.x, p.z - h.z) })).reduce((a, b) => (b.d < a.d ? b : a)); }
+
+  tick(): void {
+    const { g } = this, h = g.fight.hero.pos, r = this.rides.rides.find((x) => x.spec.kind === 'rail' && x.spec.skin === 'train');
+    if (!r) return;
+    const c = this.car(r, h), up = c.p.y - h.y;
+    Object.assign(this.at, { x: c.p.x, y: c.p.y + 1.5, z: c.p.z });
+    this.left -= M.tick;
+    if (g.fight.fighting) { this.fight += M.tick; this.calm = 0; } else if ((this.calm += M.tick) > 4) { this.fight = 0; this.done = false; }
+    if (c.d > GONE) this.near = false;
+    if (this.gape > 0 && (this.gape -= M.tick) <= 0) for (const f of g.fight.foes) f.gape(this.at, GAPES);
+    if (!this.near && r.aboard === null && r.v > RUNS && c.d < OVER && up > ABOVE[0] && up < ABOVE[1]) {
+      this.near = true;
+      g.train(c.p);
+      if (!this.fight && g.time - this.looked > USED_TO) this.heads();
+    }
+    // (they are at blows by then: in the first seconds of a fight it would be lost on everybody)
+    if (this.near && this.fight > SENT + 1 && !this.done && r.v > RUNS && c.d < OVER) { this.done = true; this.gape = HEARS; this.heads(); }
+    if (this.fight > SENT && !this.done && !this.near) this.send(r, h);
+  }
+  private heads(): void { this.looked = this.g.time; this.left = LOOKS; this.g.startle(this.at, LOOKS); }
+  private tried = 0;
+  private send(r: Ride, h: Vec): void {
+    if ((this.tried -= M.tick) > 0) return;
+    this.tried = 0.5;
+    // (beside the line, or it would be heard by nobody)
+    let at = Infinity;
+    for (let s = 0; s < r.track.length; s += 6) { const p = r.track.at(s); if (p.y > h.y + ABOVE[0]) at = Math.min(at, Math.hypot(p.x - h.x, p.z - h.z)); }
+    if (at > BESIDE || this.car(r, h).d < 100) return;
+    const stops = r.spec.stops.map(({ at: p }, i) => ({ i, d: Math.hypot(p.x - h.x, p.z - h.z) })).sort((a, b) => a.d - b.d);
+    for (let before = 130; before < 320; before += 30) if (r.bring(stops[0].i, before, h, 90)) return;
+  }
+}

@@ -121,7 +121,7 @@ export class Play {
     // the real Courier, dressed city or grey
     const { view, dress, phone } = s, body = dress?.body ?? create({}, 1, phone ? 'heroPhone' : 'hero');
     if (!dress) view.setBody(body.group);
-    this.body = new CourierBody(body, hero, fight, s.rides);
+    this.body = new CourierBody(body, hero, fight, s.rides, () => this.game.passing.look);
     view.onPose = (m, feet, _shown, k) => { dress?.walked(feet, m.grounded); const lens = this.seen!, acted = this.scenes.draw(this.dt, this.k, feet, lens); this.body.draw(this.paused ? 0 : this.dt, feet, acted, k); };
     this.scenes = new CityScenes({ game: this.game, scene, place: s.place, hero, cam, rides: s.rides, sound: s.sound, dress, phone, town: s.town, busy: () => !!(this.hints?.now || this.game.saying || this.game.box || this.game.prompt) });
     this.grow = new GrowView(scene);
@@ -141,7 +141,8 @@ export class Play {
     });
     this.game.on((e) => {
       if (e.type === 'coins') this.hud.coin();
-      if (e.type === 'startle') s.town?.notice(e.at);
+      if (e.type === 'startle') s.town?.notice(e.at, e.secs);
+      if (e.type === 'train') s.sound.audio.play('monorail_pass', { pos: e.at });
       if (e.type === 'out') console.info(`get me out: from ${[e.from.x, e.from.y, e.from.z].map((v) => v.toFixed(1)).join(', ')} to ${e.street}`);
       const { audio } = s.sound;
       if (e.type === 'level') {
@@ -230,8 +231,18 @@ export class Play {
     cam.arm = fightLens(cam, this.s.place.phys, feet, aspect, f.fp, f.sights);
     return arm;
   }
+  /** the train's own noise: under the feet, or going by */
+  private rumble(): void {
+    const h = this.s.hero.pos;
+    for (const r of this.s.rides.rides) {
+      if (r.spec.skin !== 'train') continue;
+      const d = r.aboard !== null ? 0 : Math.min(...r.cars.map(({ pose: p }) => Math.hypot(p.x - h.x, p.y - h.y, p.z - h.z))), fast = Math.min(1, r.v / M.railSpeed);
+      this.s.sound.audio.loop('monorail', this.paused ? 0 : 0.55 * fast * Math.max(0, 1 - d / 60) ** 2, 0.7 + 0.45 * fast);
+    }
+  }
   draw(dt: number): void {
     const { cam } = this.s;
+    this.rumble();
     this.fightView.draw(dt, cam);
     this.folk.draw(cam.eye, this.s.hero);
     this.grow.draw(this.paused ? 0 : dt, this.s.hero.pos);

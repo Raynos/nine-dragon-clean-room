@@ -280,15 +280,27 @@ export class FightView {
     }
   }
 
+  /** who is looked at first: whoever is awake, or at blows, and then the nearest (m, and a long way for the others) */
+  private first(f: Foe): number { const h = this.fight.hero.pos; return Math.hypot(f.pos.x - h.x, f.pos.y - h.y, f.pos.z - h.z) + (f.awake || f.sparring ? 0 : 20); }
+  /** There are fewer bodies than foes in all the yards about: one who is looked at gets the body of one who is not. */
+  private lend(f: Foe): boolean {
+    let far: Foe | null = null, most = this.first(f) + 8;
+    for (const [g, b] of this.bodies) if (b.real && g.alive && g.kind.id === f.kind.id && this.first(g) > most) { far = g; most = this.first(g); }
+    if (!far) return false;
+    this.scene.remove(this.bodies.get(far)!.group); this.bodies.delete(far); this.people!.release(far);
+    return !!this.people!.take(f);
+  }
   /** what to add to the scene this frame; the caller has set the camera */
   draw(dt: number, cam: SpringCamera): void {
     const { fight } = this, { fighter, hero } = fight;
     for (const f of fight.foes) {
       let b = this.bodies.get(f);
       // (a stand-in becomes a person as soon as there is a body for it: they are made while the page loads)
-      if (b && !b.real && this.people?.take(f)) { this.scene.remove(b.group); b = undefined; }
+      if (b && !b.real && this.people && (this.people.take(f) ?? this.lend(f))) { this.scene.remove(b.group); b = undefined; }
       if (!b) this.bodies.set(f, (b = this.body(f)));
       this.drawFoe(f, b, dt);
+      // (nobody's stand-in is looked at from afar)
+      b.group.visible = !!b.real || this.first(f) < 30 || !this.people?.has(f.kind.id);
     }
     for (const [f, b] of this.bodies) if (!fight.foes.includes(f)) { this.scene.remove(b.group); this.bodies.delete(f); this.flash.delete(f); this.people?.release(f); }
     this.people?.end(dt);

@@ -30,11 +30,12 @@ export class CourierBody {
   private hurt = Infinity;
   /** the car they were drawn in last, and where it was */
   private car: { r: Ride; i: number; x: number; y: number; z: number; yaw: number } | null = null;
-  constructor(readonly body: Hero, private readonly hero: Mover, private readonly fight: Fight, private readonly rides: Rides) {
+  constructor(readonly body: Hero, private readonly hero: Mover, private readonly fight: Fight, private readonly rides: Rides, /** something overhead */ private readonly over: () => Vec | null) {
     fight.on((e) => { if (e.type === 'hurt') this.hurt = 0; });
   }
   state(feet: Vec, acted: (ActorPose & { talk?: number }) | null): HeroState {
     const { hero: h, fight } = this, { fighter } = fight, a = fighter.act;
+    const over = this.over();
     let action: HeroState['action'] = null;
     if (acted) action = acted.action && acted.action.name in ACTIONS ? { name: acted.action.name as HeroActionName, t: acted.action.t } : null;
     else if (a) { const name = SWING[a.move.id] ?? 'slash1'; action = { name, t: onClip(name, a.t, a.move.wind, a.move.active, a.move.end) }; } else if (this.hurt < ACTIONS.hit.dur) action = { name: 'hit', t: this.hurt };
@@ -42,7 +43,7 @@ export class CourierBody {
     return {
       pos: feet, facing: h.facing, vel: h.vel, grounded: h.grounded, mode: h.st, sprinting: h.sprinting, hookTarget: h.zip?.a ?? h.hook ?? null,
       armed: !acted && fighter.drawn === 'melee' && this.since < OUT, action,
-      ...(acted ? { lookAt: acted.lookAt, gaze: acted.gaze, face: speakingFace(acted.face, acted.line !== null), talk: acted.talk ?? 0 } : {}),
+      ...(acted ? { lookAt: acted.lookAt, gaze: acted.gaze, face: speakingFace(acted.face, acted.line !== null), talk: acted.talk ?? 0 } : over && !a ? { lookAt: over, gaze: over } : {}),
     };
   }
   /** `k`: how far this picture is from the last tick to this one */

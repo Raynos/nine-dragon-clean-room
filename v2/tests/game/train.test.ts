@@ -32,6 +32,30 @@ describe('the train', () => {
   }, 90_000);
 });
 
+describe('a train that goes by', () => {
+  it('comes to a fight beside the line, once: everybody looks up, and the first blow on who looks tells', async () => {
+    await beginSunny(1);
+    const s = await beginSunny(2, { save: testSave('doors-that-stick')! }), g = s.game, looks: number[] = [], yard = { x: -2, y: 262.1, z: -138 };
+    g.on((e) => { if (e.type === 'startle' && e.secs) looks.push(g.time); });
+    s.hero.teleport(yard);
+    const boys = [-5, 5].map((z) => g.fight.spawn('cleaver_boy', 1, { x: -6, y: 262, z: yard.z + z }, { den: 'test', rare: false })), calm = { move: { x: 0, y: 0 }, isHeld: () => false, heldFor: () => 0, consume: () => false };
+    let gaped = 0, struck = 0, t = 0;
+    for (; t < 40 && gaped < 2; t += M.tick) {
+      for (const b of boys) if (b.alive && !b.awake) b.wake();
+      g.fight.fighter.hp = 100;
+      g.tick(calm, s.bot.look);
+      gaped = boys.filter((b) => b.gaping).length;
+    }
+    expect(gaped, 'boys who look up').toBe(2); expect(looks).toHaveLength(1);
+    expect(g.passing.look).not.toBeNull();
+    boys[0].hit({ amount: 5, poise: 0, knock: 0, heavy: false, dx: 1, dz: 0 } as never);
+    expect(boys[0].st).toBe('stagger'); expect(boys[1].gaping).not.toBeNull();
+    for (let k = 0; k < 2 / M.tick; k++) { g.fight.fighter.hp = 100; g.tick(calm, s.bot.look); struck += boys[1].gaping ? M.tick : 0; }
+    expect(struck).toBeLessThan(1.2); expect(looks).toHaveLength(1);
+    console.info(`the train came after ${t.toFixed(0)} s`);
+  }, 60_000);
+});
+
 describe('the third quest', () => {
   it.each(['one', 'two', 'three'])('is played through, train and all (%s)', async (seed) => {
     await beginSunny(1); // (the city stands before the save is made, as on the page)
