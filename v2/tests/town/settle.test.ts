@@ -43,6 +43,10 @@ describe('a place that says who is where', () => {
     expect(who('high').stops[0].spot.y).toBe(4);
     for (const id of ['clap', 'table-a', 'table-b', 'kid']) expect(who(id).stops.length, id).toBe(3);
   });
+  it('nobody is kept at home by a place with no way back from it', () => {
+    const trap = life.spots.find((x) => x.id === 'yard/buy-2')!.at, oneWay: Nav = { ...flat, path: (from, to) => (Math.hypot(from.x - trap[0], from.z - trap[2]) < 1 ? null : flat.path(from, to)) };
+    for (const r of settle(life, oneWay).residents) if (['clap', 'table-a', 'table-b', 'kid'].some((id) => r.id === `yard/${id}`)) { expect(r.stops.length, r.id).toBe(3); expect(r.stops.some(({ spot }) => spot.x === trap[0] && spot.z === trap[2]), r.id).toBe(false); }
+  });
   it('nobody goes through the lion’s ground', () => {
     for (const r of plan.residents) for (const k of r.walks) for (let i = 0; i < k.pts.length; i += 4) if (!/kids/.test(r.id)) expect(Math.hypot(k.pts[i], k.pts[i + 2]), r.id).toBeGreaterThan(3.99);
   });

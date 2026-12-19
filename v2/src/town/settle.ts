@@ -65,14 +65,15 @@ export function settle(life: PlaceLife, nav: Nav): TownPlan {
   const goes = new Map(rng.shuffle([...visits]).map((v) => [v, 0]));
   for (const r of homes) {
     const home = r.stops[0].spot, stops = [home], walks: Walk[] = [];
+    let back: Walk | null = null;
+    // (a place is only good if there is a way home from it as well)
     for (const no = new Set<Spot>([home]); stops.length < 3;) {
       const last = stops[stops.length - 1], [next] = [...goes.keys()].filter((v) => !no.has(v) && away(v, last) > 5 && away(v, home) < 46).sort((a, b) => goes.get(a)! - goes.get(b)!);
       if (!next) break;
       no.add(next);
-      const way = walk(nav, last, next, [], rings, true);
-      if (way) { stops.push(next); walks.push(way); goes.set(next, goes.get(next)! + 1); }
+      const way = walk(nav, last, next, [], rings, true), homeward = way && walk(nav, next, home, [], rings, true);
+      if (way && homeward) { stops.push(next); walks.push(way); back = homeward; goes.set(next, goes.get(next)! + 1); }
     }
-    const back = stops.length > 1 ? walk(nav, stops[stops.length - 1], home, [], rings, true) : null;
     if (!back) continue;
     r.stops = stops.map((spot, i) => ({ spot, secs: i ? rng.range(12, 30) : rng.range(150, 300) }));
     r.walks = [...walks, back];
