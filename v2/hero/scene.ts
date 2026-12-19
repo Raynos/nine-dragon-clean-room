@@ -12,6 +12,8 @@ import { ACTIONS } from '../src/hero/anim/clips';
 import { analyseSpeech, decodeWav, sampleMouth, type MouthTrack as Heard } from '../src/hero/anim/lipsync';
 import { mouthTrack } from '../src/audio/voices/files';
 import { MOUTH, mouthAt, mouthPose, type MouthTrack } from '../src/scene/mouth';
+import { aim, axes, between, frameShot, isTall, type Pose, type Subject } from '../src/scene/shot';
+import { PARTS, type P3, type Part } from '../src/scene/data';
 import { clamp, rng, ss } from '../src/hero/rng';
 import { CAST } from './cast';
 import type { SceneData, Shot, Target } from './scene-data';
@@ -20,7 +22,6 @@ import type { Stage } from './stage';
 const RAD = Math.PI / 180;
 const damp = (a: number, b: number, k: number, dt: number) => a + (b - a) * (1 - Math.exp(-k * dt));
 const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
-const PART_R: Record<string, number> = { eyes: 0.03, head: 0.1, top: 0.02, chest: 0.1, hips: 0.1, feet: 0.06 };
 const MOUTH_KEYS = ['jaw', 'wide', 'round', 'press', 'fv'] as const;
 
 class Actor {
@@ -58,9 +59,11 @@ export class ScenePlay {
   readonly lengths: Record<string, number> = {};
   readonly rain: THREE.LineSegments;
   private shot = -1; private shotT = 0; private cut = true;
-  private readonly centre = new THREE.Vector3(); private dist = 3; private camYaw = 0; private az0 = 0;
+  private readonly centre = new THREE.Vector3(); private camYaw = 0;
+  /** each thing in frame, as the lens has caught up with it */
+  private readonly seen: P3[] = [];
   private readonly lightAz = { key: 0, rimA: 0, rimB: 0 };
-  private readonly _a = new THREE.Vector3(); private readonly _b = new THREE.Vector3(); private readonly _c = new THREE.Vector3(); private readonly _d = new THREE.Vector3();
+  private readonly _a = new THREE.Vector3(); private readonly _b = new THREE.Vector3();
   private rainBase: Float32Array;
   private fill0 = 22;
 
@@ -190,59 +193,40 @@ export class ScenePlay {
   get shotName() { return this.data.shots[Math.max(0, this.shot)].name; }
 
   /** The game's follow camera behind an actor (v2/src/camera.ts numbers), for taking and giving back control. */
-  private followCam(who: string, tall: boolean, dt: number, pos: THREE.Vector3, at: THREE.Vector3): number {
+  private followCam(who: string, tall: boolean, dt: number): Pose {
     const a = this.actors[who], boom = (tall ? 5.1 : 4.3) * 1.028, shoulder = tall ? 0 : 0.62, pivot = tall ? 1.72 : 1.5, p = -0.1;
     this.camYaw = this.cut ? a.facing : this.camYaw + wrap(a.facing - this.camYaw) * (1 - Math.exp(-2.5 * dt));
     const s = Math.sin(this.camYaw), c = Math.cos(this.camYaw), y = a.hero.group.position.y;
     const lx = -shoulder, lz = -Math.cos(p) * boom;
-    pos.set(a.pos.x + lx * c + lz * s, y + pivot - Math.sin(p) * boom, a.pos.z - lx * s + lz * c);
-    at.set(a.pos.x + lx * c + 10 * Math.cos(p) * s, y + pivot + Math.sin(p) * 10, a.pos.z - lx * s + 10 * Math.cos(p) * c);
-    return tall ? 74 : 52;
+    const eye = { x: a.pos.x + lx * c + lz * s, y: y + pivot - Math.sin(p) * boom, z: a.pos.z - lx * s + lz * c };
+    return { eye, ...aim(eye, { x: a.pos.x + lx * c + 10 * Math.cos(p) * s, y: y + pivot + Math.sin(p) * 10, z: a.pos.z - lx * s + 10 * Math.cos(p) * c }), roll: 0, fov: tall ? 74 : 52 };
   }
 
-  /** Place the camera and the lights for this moment, on a screen of this shape. */
+  /** Place the camera and the lights for this moment, on a screen of this shape. The lens is the scene engine's (v2/src/scene/shot.ts): one solver for the viewer and the game. */
   frame(cam: THREE.PerspectiveCamera, aspect: number, dt: number) {
-    const tall = aspect < 1, base = this.data.shots[this.shot < 0 ? 0 : this.shot];
+    const tall = isTall(aspect), base = this.data.shots[this.shot < 0 ? 0 : this.shot];
     const sh: Shot = tall && base.tall ? { ...base, ...base.tall } : base;
-    const next = this.data.shots[this.shot + 1], len = (next ? next.t : this.data.length) - base.t, u = clamp(this.shotT / len, 0, 1);
-    // what must be in frame
-    const lo = this._a.set(1e9, 1e9, 1e9), hi = this._b.set(-1e9, -1e9, -1e9), pts: [THREE.Vector3, number][] = [];
-    for (const tg of sh.frame) {
-      const p = this.point(tg, new THREE.Vector3()), r = typeof tg === 'string' ? PART_R[tg.split(':')[1]] : 0.1;
-      pts.push([p, r]); lo.min(p); hi.max(p);
-    }
-    const c = this._c.addVectors(lo, hi).multiplyScalar(0.5);
+    const next = this.data.shots[this.shot + 1], len = (next ? next.t : this.data.length) - base.t, u = clamp(this.shotT / len, 0, 1), e = ss(0, 1, u);
+    // What must be in frame. The lens closes on a walker at the shot's rate, so it sees where they were a moment ago.
     const k = this.cut ? 1 : sh.track === 0 ? 0 : 1 - Math.exp(-(sh.track ?? 2) * dt);
-    this.centre.lerp(c, k);
-    if (this.cut) this.az0 = sh.az;
-    const az = (this.az0 + (sh.orbit ?? 0) * u) * RAD, el = sh.el * RAD;
-    const dir = this._d.set(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el));
-    const fov = sh.fov, tv = Math.tan((fov * RAD) / 2) * (sh.fill ?? 0.6), th = tv * aspect;
-    // back off until every point fits both ways
-    const right = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), dir).normalize(), up = new THREE.Vector3().crossVectors(dir, right);
-    let need = 0.6;
-    for (const [p, r] of pts) {
-      const o = p.clone().sub(this.centre), along = o.dot(dir);
-      need = Math.max(need, along + (Math.abs(o.dot(up)) + r) / tv, along + (Math.abs(o.dot(right)) + r) / th);
-    }
-    this.dist = this.cut ? need : damp(this.dist, need, sh.track === 0 ? 0 : (sh.track ?? 2) * 0.8, dt);
-    const D = this.dist * (1 + ((sh.push ?? 1) - 1) * ss(0, 1, u));
-    const pos = new THREE.Vector3().copy(this.centre).addScaledVector(dir, D), at = new THREE.Vector3().copy(this.centre);
-    if (sh.from) { pos.set(sh.from[0], sh.from[1], sh.from[2]); if (sh.to) pos.lerp(this._a.set(sh.to[0], sh.to[1], sh.to[2]), ss(0, 1, u)); dir.copy(pos).sub(at).normalize(); right.crossVectors(up.set(0, 1, 0), dir).normalize(); up.crossVectors(dir, right); }
-    // look room: aim beside the subject so it sits off centre (positive is right and up on screen)
-    if (sh.lead) { const hh = pos.distanceTo(at) * Math.tan((fov * RAD) / 2); at.addScaledVector(right, -sh.lead[0] * hh * aspect).addScaledVector(up, -sh.lead[1] * hh); }
-    let f = fov;
+    if (this.cut) this.seen.length = 0;
+    const subjects: Subject[] = sh.frame.map((tg, i) => {
+      const p = this.point(tg, this._a), part = typeof tg === 'string' ? (tg.split(':')[1] as Part) : null;
+      const at = (this.seen[i] ??= { x: p.x, y: p.y, z: p.z });
+      at.x += (p.x - at.x) * k; at.y += (p.y - at.y) * k; at.z += (p.z - at.z) * k;
+      return { at, r: part ? PARTS[part].r : 0.1, face: part === 'eyes' || part === 'head' || part === 'top' };
+    });
+    const from = sh.from && (sh.to ? { x: sh.from[0] + (sh.to[0] - sh.from[0]) * e, y: sh.from[1] + (sh.to[1] - sh.from[1]) * e, z: sh.from[2] + (sh.to[2] - sh.from[2]) * e } : { x: sh.from[0], y: sh.from[1], z: sh.from[2] });
+    const { pose: solved, centre } = frameShot(subjects, { az: (sh.az + (sh.orbit ?? 0) * u) * RAD, el: sh.el * RAD, fov: sh.fov, fill: sh.fill ?? 0.6, push: 1 + ((sh.push ?? 1) - 1) * e, lead: sh.lead ?? [0, 0], from }, aspect);
+    this.centre.set(centre.x, centre.y, centre.z);
+    let pose = solved;
     if (sh.follow) {
-      const fp = new THREE.Vector3(), fa = new THREE.Vector3(), ff = this.followCam(sh.follow.who, tall, dt, fp, fa);
       const w = sh.follow.from ? 1 - ss(sh.follow.from[0], sh.follow.from[1], this.shotT) : sh.follow.into ? ss(sh.follow.into[0], sh.follow.into[1], this.shotT) : 0;
-      // aim both at a point the same distance ahead, so the blend turns the head smoothly
-      const aim = at.clone().sub(pos).normalize().multiplyScalar(6).add(pos), faim = fa.clone().sub(fp).normalize().multiplyScalar(6).add(fp);
-      pos.lerp(fp, w); at.copy(aim.lerp(faim, w)); f = fov + (ff - fov) * w;
+      pose = between(solved, this.followCam(sh.follow.who, tall, dt), w);
     }
     // a camera held by a person: it breathes
-    const tt = this.t, hh = 0.0035;
-    cam.fov = f; cam.aspect = aspect; cam.position.copy(pos); cam.up.set(0, 1, 0); cam.lookAt(at);
-    cam.rotateX(hh * (Math.sin(tt * 1.3) + 0.5 * Math.sin(tt * 2.9 + 1))); cam.rotateY(hh * (Math.sin(tt * 1.1 + 2) + 0.5 * Math.sin(tt * 2.3)));
+    const tt = this.t, hh = 0.0035, pos = pose.eye, f = axes(pose.yaw + hh * (Math.sin(tt * 1.1 + 2) + 0.5 * Math.sin(tt * 2.3)), pose.pitch + hh * (Math.sin(tt * 1.3) + 0.5 * Math.sin(tt * 2.9 + 1))).f;
+    cam.fov = pose.fov; cam.aspect = aspect; cam.position.set(pos.x, pos.y, pos.z); cam.up.set(0, 1, 0); cam.lookAt(pos.x + f.x, pos.y + f.y, pos.z + f.z);
     cam.updateProjectionMatrix(); cam.updateMatrixWorld();
 
     // light: a key from the lens side, a wet rim from behind each shoulder. Set at the cut, so shadows hold still.

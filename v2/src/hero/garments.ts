@@ -72,7 +72,9 @@ export function boots(W: Wardrobe) {
     const sx = sd === 'L' ? 1 : -1, seed = sd === 'L' ? 11 : 13;
     const m0 = g.mark();
     // shaft, with a turned cuff
-    const grow = (t: number) => spl([[top, 0.02], [top + 0.12, 0.014], [1.6, 0.012], [1.85, 0.014], [1.96, 0.016]], t) * s;
+    // (a short boot's cuff starts above the fixed keys: only those past it are kept, so the keys stay in order)
+    const keys: [number, number][] = [[top, 0.02], [top + 0.12, 0.014], ...([[1.6, 0.012], [1.85, 0.014], [1.96, 0.016]] as [number, number][]).filter((k) => k[0] > top + 0.14)];
+    const grow = (t: number) => spl(keys, t) * s;
     const sts = stations(top, 1.96, Math.round(12 * B.q), 9);
     const rings: Ring[] = [
       { ...B.limbRing('leg', sd, top + 0.07, grow(top) - 0.008 * s), s: top + 0.07 },
