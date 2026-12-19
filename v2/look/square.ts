@@ -5,7 +5,7 @@
 // beyond the east railing, and the Spire far above up the north alley.
 import * as THREE from 'three/webgpu';
 import { Look, BAY_W, ST, Geo, S, V3, xform, KitChunk } from '../src/look/index';
-import { dressFacade, dressBlock } from '../src/look/facade';
+import { dressFacade, dressBlock, dressWall, slotsFor } from '../src/look/facade';
 import { temple, bountyWall, lanternString, cableSpan, skyBridge, monorailBeam, monorailTrain, spireGeo, slab } from '../src/look/sets';
 import { rng } from '../src/look/rng';
 
@@ -111,7 +111,9 @@ export function buildSquare(look: Look): Square {
   look.lamps.occlude(SQ.x1, -5, SQ.z0, rtX1, 200, rtZ);
 
   // ---- the Throat: its far wall, its north end, and the faces under the square ----
-  dressBlock(look, chunk, { x: SQ.canyonX, y: -ST * 30, z: -64, yaw: -Math.PI / 2, bays: 32, floors: 60, seed: 8, detail, signs: 0, relief: 4.0, vary: 14, body: 9 });
+  // (dressed as the city's walls are: bays from end to end, and stacked additions in slots of free air)
+  slab(chunk, SQ.canyonX + 0.1, -ST * 30, -64, SQ.canyonX + 0.4, ST * 30, 38.4, 0x3a3936);
+  dressWall(look, chunk, { x: SQ.canyonX, y: -ST * 30, z: -64, yaw: -Math.PI / 2, width: 102.4, floors: 60, seed: 8, clear: 1.5, slots: slotsFor(102.4, 60, 4, 8, 0) }, { detail, skin: 0.05, spare: 0.16 });
   dressFacade(look, chunk, { x: rtX1, y: -ST * 30, z: -64, yaw: 0, bays: 5, floors: 60, seed: 9, detail });
   dressBlock(look, chunk, { x: rtX1, y: -ST * 30, z: rtZ, yaw: Math.PI / 2, bays: 12, floors: 60, seed: 10, detail, relief: 3.0, vary: 8 });
   // under the square's east and south edges

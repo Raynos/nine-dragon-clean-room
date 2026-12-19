@@ -6,7 +6,7 @@
 import '@fontsource/noto-serif-tc/900.css';
 import '@fontsource/lxgw-wenkai-tc/700.css';
 import * as THREE from 'three/webgpu';
-import { attribute, uv, texture, vec2, vec3, float, step, abs, mix, sin, normalGeometry, positionWorld, normalWorldGeometry, hash } from './tsl';
+import { attribute, uv, texture, vec2, vec3, float, step, abs, mix, sin, normalGeometry, positionWorld, normalWorldGeometry, hash, uniform } from './tsl';
 import type { LookCtx } from './surface';
 
 export type SignStyle = 'neon' | 'box' | 'paint';
@@ -197,6 +197,9 @@ export function signBox(): THREE.BufferGeometry {
 }
 
 /** aData = atlas rect (u, v, du, dv); aTint = (emissive gain, lit by the scene 0..1, flicker 0..1). */
+/** every sign's light, times this: the neon dial */
+export const signGain = uniform(1);
+
 export function makeSignMaterial(ctx: LookCtx, atlas: SignAtlas): THREE.MeshStandardNodeMaterial {
   const mat = new THREE.MeshStandardNodeMaterial();
   const rect = attribute('aData', 'vec4'), par = attribute('aTint', 'vec3'), seed = attribute('aSeed', 'float');
@@ -219,6 +222,6 @@ export function makeSignMaterial(ctx: LookCtx, atlas: SignAtlas): THREE.MeshStan
   const drop = step(0.985, hash(t.mul(8).floor().add(seed.mul(977)))).mul(par.z);
   const fl = mix(buzz, float(0.25), drop);
   const fill = ctx.lamps.fill(P, normalWorldGeometry);
-  mat.emissiveNode = tex.mul(tex.mul(0.5).add(0.5)).mul(par.x).mul(fl).mul(face).add(col.mul(fill));
+  mat.emissiveNode = tex.mul(tex.mul(0.5).add(0.5)).mul(par.x).mul(signGain).mul(fl).mul(face).add(col.mul(fill));
   return mat;
 }

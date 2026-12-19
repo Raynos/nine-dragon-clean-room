@@ -116,7 +116,7 @@ export function makeAir(ctx: LookCtx, scene: THREE.Scene): Air {
     const fade = smoothstep(0.0, 0.3, u.y).mul(smoothstep(1.0, 0.6, u.y)).mul(float(1).sub(abs(u.x.sub(0.5)).mul(2)));
     // a drop is a lens: it shows the lamps round it, plus a little of the sky
     const near = smoothstep(0.5, 3.0, length(wp.sub(cameraPosition)));
-    rainMat.colorNode = vec3(0.07, 0.08, 0.1).add(lamps.at(wp).mul(0.11)).mul(fade).mul(near);
+    rainMat.colorNode = vec3(0.07, 0.08, 0.1).add(lamps.at(wp).add(lamps.actorAt(wp)).mul(0.11)).mul(fade).mul(near);
   }
   const rain = new THREE.Mesh(rainGeo, rainMat);
   rain.frustumCulled = false;
@@ -197,7 +197,7 @@ export function makeAir(ctx: LookCtx, scene: THREE.Scene): Air {
       const r = length(u.sub(0.5)).mul(2);
       const nz = texture(ctx.noise, u.mul(0.35).add(vec2(h0, h1.add(time.mul(0.03))))).r;
       const a = smoothstep(1.0, 0.2, r).mul(nz.mul(1.2).add(0.15)).mul(smoothstep(0.0, 0.12, life)).mul(float(1).sub(life)).mul(0.2);
-      const lit = lamps.at(centre).mul(0.34).add(vec3(0.008, 0.009, 0.011));
+      const lit = lamps.at(centre).add(lamps.actorAt(centre)).mul(0.34).add(vec3(0.008, 0.009, 0.011));
       m.colorNode = lit;
       m.opacityNode = clamp(a, 0, 1);
       const mesh = new THREE.Mesh(geo, m);

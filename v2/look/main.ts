@@ -14,6 +14,7 @@ import * as THREE from 'three/webgpu';
 import { pickTier } from '../src/render/tier';
 import { FrameGovernor } from '../src/render/frames';
 import { createLook, type Look } from '../src/look/index';
+import { signGain } from '../src/look/signs';
 import type { Grade } from '../src/look/post';
 import { buildSquare, FIELD, SKY, WALK } from './square';
 import camerasJson from './cameras.json';
@@ -65,11 +66,20 @@ const square = buildSquare(look);
 // taste dials for an A/B/C board: ?mist=a|b|c, ?neon=a|b|c
 const mist = q.get('mist'), neon = q.get('neon');
 if (mist) { look.air.scatter.value = { a: 0.04, b: 0.16, c: 0.45 }[mist] ?? 0.16; look.air.density.value = { a: 0.002, b: 0.005, c: 0.014 }[mist] ?? 0.005; }
-if (neon) look.lamps.gain.value = { a: 0.18, b: 0.34, c: 0.6 }[neon] ?? 0.34;
+if (neon === 'a' || neon === 'c') {
+  // A: a dark city with a few signs. C: the whole street burning.
+  const hot = neon === 'c';
+  signGain.value = hot ? 2.6 : 0.2;
+  look.lamps.gain.value = hot ? 0.85 : 0.11;
+  look.air.scatter.value *= hot ? 2.2 : 0.5;
+}
 const tBuilt = performance.now();
 pose(q.get('cam') ?? 'hero');
 if (!q.get('cam') && (q.get('walk') ? q.get('walk') === '1' : matchMedia('(pointer: coarse)').matches)) { camera.position.set(WALK.start[0], 1.7, WALK.start[1]); yaw = 0; pitch = 0.08; }
 await look.finish(new THREE.Vector3(0, 2.2, -14));
+if (neon === 'a' || neon === 'c') { const b: any = look.post.bloomNode; b.strength.value = neon === "c" ? 0.85 : 0.05; }
+// ?actor=1: the cutscene key and rim on a stand-in at the first mark
+if (q.get('actor')) look.lightActor(new THREE.Vector3(WALK.marks[0][0], 0, WALK.marks[0][1]));
 const tReady = performance.now();
 
 // ---- per-pass draw counts (bible 1.8d): the scene, the mirror pass and post, each counted once ----

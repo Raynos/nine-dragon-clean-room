@@ -25,6 +25,10 @@ export interface FacadeOpts {
   signs?: number;
   /** skip bays: return true to leave a hole (for a bridge mouth, a gate) */
   skip?: (bay: number, floor: number) => boolean;
+  /** bays are this many times their 3.2 m wide, so a wall of any width is filled from end to end */
+  bayScale?: number;
+  /** nothing on the wall reaches further out than this (m); balconies, cages and blades drop out first */
+  out?: number;
 }
 
 const PAINTS: [number, number, number][] = [
@@ -47,6 +51,7 @@ export function dressFacade(look: Look, chunk: KitChunk, o: FacadeOpts): void {
     return new THREE.Matrix4().multiplyMatrices(base, l);
   };
   const world = (lx: number, ly: number, lz = 0) => _p.set(lx, ly, lz).applyMatrix4(base);
+  const bs = o.bayScale ?? 1, bw = 3.2 * bs, out = o.out ?? 9, wide = new THREE.Vector3(bs, 1, 1);
 
   let b = 0;
   while (b < o.bays) {
@@ -60,7 +65,7 @@ export function dressFacade(look: Look, chunk: KitChunk, o: FacadeOpts): void {
     const pipeTint = r.pick(PIPE_TINTS);
     const hasBig = r.chance(0.35);
     for (let i = b; i < b + tw; i++) {
-      const lx = (i + 0.5) * BAY_W;
+      const lx = (i + 0.5) * bw;
       for (let f = 0; f < o.floors; f++) {
         if (o.skip?.(i, f)) { r(); r(); r(); continue; }
         const ly = f * ST;
@@ -70,7 +75,7 @@ export function dressFacade(look: Look, chunk: KitChunk, o: FacadeOpts): void {
         const flat = r.chance(0.12) ? r.pick(PAINTS) : paint;
         const shade = r.range(0.82, 1.08);
         const tint: [number, number, number] = [flat[0] * shade, flat[1] * shade, flat[2] * shade];
-        const m = at(lx, ly);
+        const m = bs === 1 ? at(lx, ly) : at(lx, ly).scale(wide);
         const lod = !(det & 1);
         let type: string;
         if (o.shops && f === 0) type = r.chance(0.85) ? 'bay.shop' : 'bay.blank';
@@ -79,6 +84,8 @@ export function dressFacade(look: Look, chunk: KitChunk, o: FacadeOpts): void {
         else if (k < pBalcony + pWide + pRoom) type = 'bay.room';
         else if (k < pBalcony + pWide + pRoom + 0.07) type = 'bay.blank';
         else type = 'bay.window';
+        // nothing may reach further out than the air the wall has
+        if ((type === 'bay.room' && out < 1.5) || (type === 'bay.balcony' && out < 1.1)) type = 'bay.window';
         chunk.add(type, m, seed, { tint, lod });
         if (!(det & 2) || type === 'bay.shop') {
           // far bays still roll the dice, so nearer walls do not change when the tier does
@@ -87,10 +94,10 @@ export function dressFacade(look: Look, chunk: KitChunk, o: FacadeOpts): void {
         }
         const d1 = r(), d2 = r(), d3 = r(), d4 = r();
         if (type === 'bay.window' || type === 'bay.wide') {
-          if (d1 < pCage) chunk.add('attach.cage', at(lx, ly + 0.85, 0.0), seed);
-          else if (d1 < pCage + 0.12) chunk.add('attach.awning', at(lx, ly + 3.05, 0.0), seed, { tint: [0.9, 0.9, 0.9] });
-          if (d2 < pAC) chunk.add('attach.ac', at(lx + (d2 * 7 % 1 - 0.5) * 1.6, ly + 0.18, d1 < pCage ? 0.62 : 0.0), seed);
-          if (d3 < pWash && d1 >= pCage) chunk.add('attach.laundry', at(lx + (d3 * 5 % 1 - 0.5) * 1.2, ly + 1.15, 0.05), seed);
+          if (d1 < pCage && out >= 0.7) chunk.add('attach.cage', at(lx, ly + 0.85, 0.0), seed);
+          else if (d1 >= pCage && d1 < pCage + 0.12 && out >= 1.2) chunk.add('attach.awning', at(lx, ly + 3.05, 0.0), seed, { tint: [0.9, 0.9, 0.9] });
+          if (d2 < pAC && out >= (d1 < pCage ? 1.1 : 0.5)) chunk.add('attach.ac', at(lx + (d2 * 7 % 1 - 0.5) * 1.6 * bs, ly + 0.18, d1 < pCage && out >= 0.7 ? 0.62 : 0.0), seed);
+          if (d3 < pWash && d1 >= pCage && out >= 0.9) chunk.add('attach.laundry', at(lx + (d3 * 5 % 1 - 0.5) * 1.2, ly + 1.15, 0.05), seed);
         } else if (type === 'bay.balcony') {
           if (d1 < 0.5) chunk.add('planter', at(lx + (d1 - 0.25) * 3, ly + 0.16, 0.6), seed);
           if (d2 < 0.35) chunk.add('attach.laundry', at(lx + 0.8, ly + 2.3, 0.3), seed);
@@ -112,9 +119,9 @@ export function dressFacade(look: Look, chunk: KitChunk, o: FacadeOpts): void {
       {
         if (i === b || r.chance(0.25)) {
           for (let f = 0; f < o.floors; f++) {
-            if (!(o.detail(world(i * BAY_W + 0.1, f * ST, 0)) & 2)) continue;
+            if (!(o.detail(world(i * bw + 0.1, f * ST, 0)) & 2)) continue;
             const big = hasBig && i === b;
-            chunk.add(big ? 'attach.pipe.big' : 'attach.pipe', at(i * BAY_W + (big ? 0.2 : 0.08), f * ST), f * 0.137 % 1, { tint: pipeTint });
+            chunk.add(big ? 'attach.pipe.big' : 'attach.pipe', at(i * bw + (big ? 0.2 : 0.08), f * ST), f * 0.137 % 1, { tint: pipeTint });
           }
         }
       }
@@ -134,15 +141,15 @@ export function dressFacade(look: Look, chunk: KitChunk, o: FacadeOpts): void {
       const id = rs.pick(BLADE_SIGNS);
       const rect = look.atlas.rect(id);
       const w = h * rect.aspect;
-      const lx = bi * BAY_W, ly = f * ST + rs.range(0.2, 1.2) + h / 2;
-      const out = 0.35 + w / 2;
-      look.sign(chunk, id, at(lx, ly, out, Math.PI / 2), h, { depth: 0.18 });
+      const lx = bi * bw, ly = f * ST + rs.range(0.2, 1.2) + h / 2;
+      if (0.35 + w > out) continue;
+      look.sign(chunk, id, at(lx, ly, 0.35 + w / 2, Math.PI / 2), h, { depth: 0.18 });
       chunk.add('sign.bracket', at(lx, ly + h / 2 + 0.05, 0, -Math.PI / 2), 0);
     } else if (o.shops) {
       const id = rs.pick(FLAT_SIGNS);
       const rect = look.atlas.rect(id);
-      const h = Math.min(0.75, (BAY_W * 0.8) / rect.aspect);
-      look.sign(chunk, id, at((bi + 0.5) * BAY_W, 3.05, 0.2), h, { depth: 0.14 });
+      const h = Math.min(0.75, (bw * 0.8) / rect.aspect);
+      look.sign(chunk, id, at((bi + 0.5) * bw, 3.05, 0.2), h, { depth: 0.14 });
     }
   }
 }
@@ -266,4 +273,157 @@ export function dressBlock(look: Look, chunk: KitChunk, o: BlockOpts): void {
     b += tw;
   }
   chunk.addGeo(G, undefined, (o.seed * 0.173) % 1);
+}
+
+/** Room on a wall for something built out from it, as the greybox city gives it (world/dress.ts `Slot`). */
+export interface SlotSpec { u: number; v: number; width: number; height: number; depth: number }
+/** A flat upright wall, as the greybox city gives it (world/dress.ts `WallFace`); read by shape, nothing imported. */
+export interface WallSpec {
+  x: number; y: number; z: number; yaw: number;
+  width: number; floors: number; seed: number;
+  shops?: boolean;
+  /** how far flat things may stick out all over it (m) */
+  clear?: number;
+  slots?: readonly SlotSpec[];
+}
+export interface WallOpts {
+  detail: FacadeOpts['detail'];
+  signs?: number;
+  /** the dressing stands this far off the grey wall, so window reveals are not buried in it (m) */
+  skin?: number;
+  /** 0..1: the share of slot room left bare */
+  spare?: number;
+  /** shadow the lamp field with the additions */
+  occlude?: boolean;
+}
+
+/**
+ * One wall from the city's data: bays from end to end (stretched a little to fit any width), and
+ * in each slot a stack of additions that stay inside it: rooms built out one to four metres with
+ * their own windows, cheeks and soffits, roofs with tanks and sheds on them, gantries, tank racks
+ * and blade signs. The same seed gives the same wall. Yaw must be a quarter turn.
+ */
+export function dressWall(look: Look, chunk: KitChunk, w: WallSpec, o: WallOpts): void {
+  const skin = o.skin ?? 0.22, spare = o.spare ?? 0.22;
+  const s = Math.sin(w.yaw), c = Math.cos(w.yaw), ox = w.x + skin * s, oz = w.z + skin * c;
+  const W = (lx: number, ly: number, lz: number) => V3(ox + lx * c + lz * s, w.y + ly, oz - lx * s + lz * c);
+  const M = (lx: number, ly: number, lz: number, ry = 0, sx = 1) => xform(ox + lx * c + lz * s, w.y + ly, oz - lx * s + lz * c, w.yaw + ry, sx, 1, 1);
+  const G = new Geo();
+  const box = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, hex: number, surf: number = S.concrete) => {
+    const a = W(x0, y0, z0), b = W(x1, y1, z1);
+    G.hex(hex).surf(surf as never);
+    G.box(Math.abs(b.x - a.x), Math.abs(b.y - a.y), Math.abs(b.z - a.z), (a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2);
+  };
+  const near = (lx: number, ly: number, lz: number) => o.detail(W(lx, ly, lz));
+  const r = rng(w.seed * 131 + 3);
+  const pipeCols = [0x8f989b, 0x6a2a1c, 0x5d6f62, 0x9a958a];
+  const nb = Math.max(1, Math.round(w.width / BAY_W)), bs = w.width / (nb * BAY_W), bw = BAY_W * bs;
+
+  // ---- plan the additions: each slot in columns 4 to 10 m wide, each column a stack of parts ----
+  interface Part { u0: number; u1: number; f0: number; f1: number; nf: number; d: number; room: number; kind: 'room' | 'gantry' | 'rack' | 'sign' }
+  const parts: Part[] = [];
+  for (const sl of w.slots ?? []) {
+    const uEnd = sl.u + sl.width, F0 = Math.round(sl.v / ST), F1 = F0 + Math.max(1, Math.round(sl.height / ST));
+    let u = sl.u;
+    while (uEnd - u >= 4 - 1e-3) {
+      let pw = Math.min(uEnd - u, 2 * r.int(2, 5));
+      if (uEnd - u - pw < 4) pw = uEnd - u;
+      let f = F0, last = -1;
+      while (f < F1) {
+        const left = F1 - f, h = left <= 3 ? left : r.int(2, Math.min(7, left));
+        let d = r.chance(spare) ? 0 : Math.max(1, Math.round(sl.depth * r.pick([0.5, 0.75, 1, 1])));
+        if (d === last && sl.depth > 1) d = d > 1 ? d - 1 : d + 1; // a step between a part and the one under it, always
+        last = d;
+        const kind = d === 0 ? 'sign' : h === 1 ? (d >= 2 && r.chance(0.45) ? 'rack' : 'gantry') : 'room';
+        if (d > 0 || (h >= 2 && r.chance(0.6))) parts.push({ u0: u, u1: u + pw, f0: f, f1: f + h, nf: kind === 'room' && h >= 3 && r.chance(0.65) ? h - 1 : h, d, room: sl.depth, kind });
+        f += h;
+      }
+      u += pw;
+    }
+  }
+  const rooms = parts.filter(p => p.kind === 'room');
+  const p0 = W(0, 0, 0);
+  dressFacade(look, chunk, {
+    x: p0.x, y: p0.y, z: p0.z, yaw: w.yaw, bays: nb, floors: w.floors, seed: w.seed, shops: w.shops, detail: o.detail, signs: o.signs,
+    bayScale: bs, out: Math.max(0.3, (w.clear ?? 1.5) - skin),
+    // a bay wholly behind a room is never seen
+    skip: rooms.length ? (bay, fl) => rooms.some(p => fl >= p.f0 && fl < p.f0 + p.nf && bay * bw >= p.u0 + 0.05 && (bay + 1) * bw <= p.u1 - 0.05) : undefined,
+  });
+
+  for (const p of parts) {
+    const { u0, u1, f0, f1, d } = p, y0 = f0 * ST, zf = d - skin, pw = u1 - u0, h = f1 - f0;
+    const det = near((u0 + u1) / 2, (f0 + f1) * ST / 2, zf);
+    if (p.kind === 'room') {
+      // the top storey of a tall part is left to the roof and what stands on it
+      const nf = p.nf, roof = nf < h, yt = (f0 + nf) * ST;
+      const n = Math.max(1, Math.round(pw / BAY_W)), a = W(u0, y0, zf);
+      dressFacade(look, chunk, { x: a.x, y: a.y, z: a.z, yaw: w.yaw, bays: n, floors: nf, seed: w.seed * 7 + Math.round(u0 * 3) + f0 * 31, detail: o.detail, bayScale: pw / (n * BAY_W), out: p.room - d + 0.7 });
+      const wallCol = r.pick([0x6b6862, 0x77746d, 0x5f5c57, 0x6e675c]);
+      box(u0, y0, -skin, u0 + 0.07, yt, zf, wallCol);
+      box(u1 - 0.07, y0, -skin, u1, yt, zf, wallCol);
+      box(u0, y0, -skin, u1, y0 + 0.12, zf, 0x4f4d49);
+      box(u0, yt - 0.14, -skin, u1, yt, zf + 0.05, 0x5a5852);
+      if (o.occlude) {
+        const q0 = W(u0, y0, -skin), q1 = W(u1, yt, zf);
+        look.lamps.occlude(Math.min(q0.x, q1.x), q0.y, Math.min(q0.z, q1.z), Math.max(q0.x, q1.x), q1.y, Math.max(q0.z, q1.z));
+      }
+      if (roof) {
+        box(u0, yt, zf - 0.1, u1, yt + 0.6, zf, 0x77746d, S.plaster);
+        const mid = (zf - skin) / 2;
+        if (det & 2 || d >= 3) for (let x = u0 + 1.5; x < u1 - 1.1; x += r.range(2.6, 4.2)) {
+          const roll = r();
+          if (roll < 0.3 && d >= 2) chunk.add('tank', M(x, yt, mid, r() * 6, Math.min(0.78, d / 3.2)), r());
+          else if (roll < 0.6 && d >= 2) chunk.add('roof.shed', M(x, yt, mid - 0.1, 0, Math.min(1, (d - 0.3) / 2.4)), r());
+          else if (roll < 0.8) chunk.add('roof.mast', M(x, yt, mid, 0, 0.7), r());
+          else chunk.add('planter', M(x, yt, zf - 0.5, 0, 1.3), r());
+        }
+        if (det & 2 && r.chance(0.5)) chunk.add('vine', M(u0 + r.range(1, pw - 1), yt + 0.4, zf + 0.02), r());
+      }
+      // a fat pipe up the cheek of a deep part, turning the corner onto its face
+      if (d >= 2 && nf >= 2 && r.chance(0.5)) {
+        const rad = r.range(0.14, 0.26), left = r.chance(0.5), px = left ? u0 - rad - 0.06 : u1 + rad + 0.06, fx = left ? u0 + 0.5 : u1 - 0.5, ym = y0 + (yt - y0) * r.range(0.35, 0.75);
+        if (px > rad && px < w.width - rad) {
+          G.hex(r.pick(pipeCols)).surf(S.paintedMetal);
+          G.tube([W(px, y0 + 0.3, 0.02 + rad), W(px, ym, 0.02 + rad), W(px, ym, zf + rad + 0.08), W(fx, ym, zf + rad + 0.08), W(fx, yt - 0.3, zf + rad + 0.08), W(fx, yt - 0.3, zf - 0.2)], rad, 7);
+        }
+      }
+    } else if (p.kind === 'gantry' || p.kind === 'rack') {
+      // a deck hung on the wall: brackets under it inside the slot, a rail, a light; or tanks stood on it
+      const out = Math.min(d, p.kind === 'rack' ? 2.6 : 1.5) - skin, yd = y0 + 0.5;
+      box(u0 + 0.1, yd - 0.1, -skin, u1 - 0.1, yd, out, 0x3b3f40, S.bareMetal);
+      for (let x = u0 + 0.5; x < u1 - 0.2; x += 2) { G.hex(0x2f3233).surf(S.bareMetal); G.tube([W(x, y0 + 0.05, -skin + 0.05), W(x, yd - 0.1, out - 0.1)], 0.05, 5); }
+      if (det & 2) {
+        const n = Math.max(1, Math.round((pw - 0.2) / 2)), len = (pw - 0.2) / n;
+        for (let i = 0; i < n; i++) chunk.add('railing', M(u0 + 0.1 + (i + 0.5) * len, yd, out - 0.05, 0, len / 2), r());
+        if (r.chance(0.6)) chunk.add('tube.light', M((u0 + u1) / 2, yd + 2.4, 0.09), r(), { lampScale: 0.5 });
+      }
+      if (p.kind === 'rack') for (let x = u0 + 1.4; x < u1 - 1.0; x += r.range(2.4, 3.4)) chunk.add('tank', M(x, yd, (out - skin) / 2, r() * 6, Math.min(0.66, (out + skin) / 3.2)), r());
+    } else {
+      // a blade sign standing out into the room, as tall as the part allows
+      const id = r.pick(BLADE_SIGNS), rect = look.atlas.rect(id);
+      const hs = Math.min(h * ST - 1.0, 7.5, (p.room - 0.5) / rect.aspect), ws = hs * rect.aspect;
+      if (hs < 1.6) continue;
+      const lx = u0 + r.range(0.6, pw - 0.6), ly = y0 + (h * ST) / 2;
+      look.sign(chunk, id, M(lx, ly, 0.3 + ws / 2, Math.PI / 2), hs, { depth: 0.2, gain: hs > 5 ? 1.25 : undefined });
+      for (const by of [ly + hs / 2 - 0.15, ly - hs / 2 + 0.15]) { G.hex(0x2f3233).surf(S.bareMetal); G.tube([W(lx, by, -skin), W(lx, by, 0.3 + ws)], 0.035, 4); }
+    }
+  }
+  chunk.addGeo(G, undefined, (w.seed * 0.0173) % 1);
+}
+
+/** Slots as the city would cut them, for a wall that has open air before it: for trying walls outside the city. */
+export function slotsFor(width: number, floors: number, depth: number, seed: number, from = 2): SlotSpec[] {
+  const r = rng(seed * 57 + 11), out: SlotSpec[] = [];
+  let u = r.int(0, 2) * 2;
+  while (width - u >= 4) {
+    const sw = Math.min(Math.floor((width - u) / 2) * 2, 2 * r.int(2, 9));
+    let f = from + r.int(0, 3);
+    while (floors - f >= 1) {
+      const sh = Math.min(floors - f, r.int(1, 12));
+      out.push({ u, v: f * ST, width: sw, height: sh * ST, depth: Math.max(1, Math.min(4, Math.round(depth * r.pick([0.5, 1, 1])))) });
+      f += sh + r.int(0, 4);
+    }
+    u += sw + r.int(0, 3) * 2;
+  }
+  return out;
 }

@@ -222,6 +222,22 @@ export class LampField {
   }
 
   /** Create the fixed pool. Call once; the count never changes (no recompiles). */
+  /**
+   * Two lights held for an actor in a cutscene: a key and a rim. They are taken from the pool while set
+   * (no new light, so no shader is rebuilt), and the rain, splashes and steam catch them too.
+   */
+  readonly actor: { at: N; color: N; radius: N; on: boolean }[] = [0, 1].map(() => ({ at: uniform(new THREE.Vector3()), color: uniform(new THREE.Color(0, 0, 0)), radius: uniform(8), on: false }));
+
+  /** TSL: the actor lights' radiance at a point in the air (zero when none is set). */
+  actorAt(p: N): N {
+    let sum: N = vec3(0);
+    for (const a of this.actor) {
+      const d = length(p.sub(a.at)), w = max(float(1).sub(d.div(a.radius)), 0);
+      sum = sum.add(a.color.mul(w.mul(w)).div(d.mul(d).add(1)));
+    }
+    return sum;
+  }
+
   makePool(scene: THREE.Scene, tier: LookTier): void {
     for (let i = 0; i < tier.lights; i++) {
       const l = new THREE.PointLight(0xffffff, 0, 10, 2);
@@ -232,8 +248,17 @@ export class LampField {
 
   /** Give the pool to the lamps that matter most from this camera. Lights fade out before they are re-used. */
   assign(camera: THREE.Camera, time = 0): void {
-    const n = this.pool.length;
-    if (!n) return;
+    const held = this.actor.filter(a => a.on);
+    const n = this.pool.length - held.length;
+    held.forEach((a, i) => {
+      const p = this.pool[n + i], v = a.at.value as THREE.Vector3, col = a.color.value as THREE.Color, pk = Math.max(col.r, col.g, col.b, 1e-4);
+      if (!p) return;
+      p.position.copy(v);
+      p.color.setRGB(col.r / pk, col.g / pk, col.b / pk);
+      p.distance = a.radius.value;
+      p.intensity = pk;
+    });
+    if (n <= 0) return;
     const c = camera.position;
     const f = new THREE.Vector3();
     camera.getWorldDirection(f);

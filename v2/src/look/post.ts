@@ -94,6 +94,15 @@ export function makePost(renderer: THREE.WebGPURenderer, scene: THREE.Scene, cam
     const c2 = ldr.rgb.mul(con.div(max(l, 1e-4)));
     ldr = vec4(mix(vec3(dot(c2, vec3(0.2126, 0.7152, 0.0722))), c2, 1.25), 1);
   }
+  if (grade === 'b' || grade === 'c') {
+    // B and C are told from A at a glance on a phone: B cold and thin as old film, C hot and deep as lacquer
+    const l2 = dot(ldr.rgb, vec3(0.2126, 0.7152, 0.0722));
+    let c3: N = mix(vec3(l2), ldr.rgb, grade === 'b' ? 0.45 : 1.5);
+    const sh = grade === 'b' ? vec3(0.78, 1.0, 1.2) : vec3(1.18, 0.96, 0.8), hi = grade === 'b' ? vec3(0.98, 1.02, 1.05) : vec3(1.1, 1.0, 0.86);
+    c3 = c3.mul(mix(sh, hi, smoothstep(0.0, 0.6, l2)));
+    c3 = grade === 'b' ? c3.mul(0.88).add(0.04) : c3.clamp(0, 1).mul(c3.clamp(0, 1).mul(0.35).add(0.75));
+    ldr = vec4(c3.clamp(0, 1), 1);
+  }
   ldr = vec4(ldr.rgb.mul(vig), 1);
   pipeline.outputNode = tier.traa ? ldr : fxaa(ldr);
   void hash;

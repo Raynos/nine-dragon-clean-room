@@ -120,6 +120,32 @@ export class Look {
 
   lamp(l: Lamp): Lamp { return this.lamps.add(l); }
 
+  /**
+   * A cutscene light on an actor: `which` 0 is the key, 1 the rim. Pass `at` null to give it back.
+   * `power` is in the lamps' own unit (a lantern is 7, a street lamp 26). Free to move every frame.
+   */
+  actorLight(which: 0 | 1, at: THREE.Vector3 | null, color: [number, number, number] = [1, 0.86, 0.7], power = 30, radius = 9): void {
+    const a = this.lamps.actor[which];
+    a.on = at !== null;
+    if (at) (a.at.value as THREE.Vector3).copy(at);
+    (a.color.value as THREE.Color).setRGB(color[0] * (at ? power : 0), color[1] * (at ? power : 0), color[2] * (at ? power : 0));
+    a.radius.value = radius;
+  }
+
+  /**
+   * Key and rim on an actor standing at `feet` and facing `yaw`, seen from `camera`: the key from the
+   * camera's side and above, the rim from behind on the other side, so the edge wet with rain lights up.
+   */
+  lightActor(feet: THREE.Vector3 | null, o: { key?: [number, number, number]; rim?: [number, number, number]; power?: number; height?: number } = {}): void {
+    if (!feet) { this.actorLight(0, null); this.actorLight(1, null); return; }
+    const h = o.height ?? 1.7, p = o.power ?? 26, c = this.camera.position;
+    const dx = c.x - feet.x, dz = c.z - feet.z, d = Math.hypot(dx, dz) || 1, fx = dx / d, fz = dz / d;
+    // side is the camera's right, seen from the actor
+    const sx = -fz, sz = fx;
+    this.actorLight(0, new THREE.Vector3(feet.x + fx * 1.6 + sx * 1.7, feet.y + h + 0.9, feet.z + fz * 1.6 + sz * 1.7), o.key ?? [1, 0.84, 0.66], p, 8);
+    this.actorLight(1, new THREE.Vector3(feet.x - fx * 1.5 - sx * 1.2, feet.y + h + 0.5, feet.z - fz * 1.5 - sz * 1.2), o.rim ?? [0.45, 0.8, 1], p * 1.5, 7);
+  }
+
   /** Place a sign by id from SIGNS. `m` is position and yaw only; `height` is the board's height in metres. */
   sign(chunk: KitChunk, id: string, m: THREE.Matrix4, height: number, o: SignOpts = {}): void {
     const r = this.atlas.rect(id);
