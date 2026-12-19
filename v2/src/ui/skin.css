@@ -62,3 +62,9 @@ body.framed #game .top, body.framed #game .menu, body.framed #game .low, body.fr
   #game .banner { top: calc(var(--safe-top) + 12px); }
   #game .shop { max-width: 760px; padding: 10px 14px; } #game .shop .wares { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
 }
+/* the last quest there is has ended */
+#game .end { position: absolute; inset: 0; display: none; place-items: center; box-sizing: border-box; padding: 24px; background: linear-gradient(#7a3a14d0, #2a120ce8); pointer-events: auto; }
+#game .end.on { display: grid; animation: gin .8s; } #game .end > div { display: grid; gap: 12px; width: 100%; max-width: 420px; text-align: center; }
+body.ended #touch, body.ended #game .top, body.ended #game .menu, body.ended #game .mark { display: none; }
+#game .end h2 { margin: 0; font-size: 28px; line-height: 1.15; color: #ffd257; } #game .end p { margin: 0; font-weight: 500; font-size: 17px; }
+#game .end button { min-height: 54px; font-size: 18px; } #game .end button.main { margin-top: 10px; color: #14100a; background: #ffd257; border-color: #ffd257; }

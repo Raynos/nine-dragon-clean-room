@@ -24,12 +24,14 @@ twice that. Nobody has timed a person yet.
 | 1:25  | 4:00   | Her counter, 51 coins  | Coins buy something   |
 | 1:30  | 4:30   | Up to the clock yard   | Stairs, height        |
 | 2:08  | 6:00   | The note. Quest 1 done | Reading a clue        |
-| 2:15  | 6:15   | The monorail, one stop | Riding                |
+| 2:15  | 6:15   | Train Street on foot,  | Finding the way by    |
+|       |        | trains overhead        | looking               |
 | 3:00  | 7:15   | Conductor Pang         | What a quest is       |
 | 3:10  | 7:45   | The toll yard: a real  | A shooter; dodging    |
 |       |        | den                    | a line                |
 | 3:50  | 9:15   | The crowbar, the door  | Carry and bring back  |
-| 4:00  | 10:00  | Quest 2 done. Level 3  |                       |
+| 4:00  | 10:00  | Quest 2 done. Level 3. | (until quest 3 has    |
+|       |        | The end card           | its ground)           |
 
 ## Five moments (proposed, not built)
 
