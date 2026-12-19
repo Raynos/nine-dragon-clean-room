@@ -9,6 +9,7 @@ import { words } from '../quests/words';
 import type { Game } from './game';
 import type { Hints } from './hints';
 import { WARES } from './shop';
+import { onSettings, openSettings } from '../ui/settings';
 import '../ui/skin.css';
 
 export class GameHud {
@@ -31,7 +32,7 @@ export class GameHud {
       <div class="shop"><header><b></b><span></span></header><div class="wares"></div><button class="go"></button></div>
       <div class="banner"></div>
       <button class="menu" aria-label="Pause">II</button>
-      <div class="sheet"><div style="font-size:22px">Paused</div><div class="how"></div><div class="list"></div><button data-do="back">Go on</button><button data-do="out">Get me out of here</button><button data-do="again"></button><div class="why" style="font-weight:500"></div></div>`;
+      <div class="sheet"><div style="font-size:22px">Paused</div><div class="how"></div><div class="list"></div><button data-do="back">Go on</button><button data-do="settings">Settings</button><button data-do="out">Get me out of here</button><button data-do="again"></button><div class="why" style="font-weight:500"></div></div>`;
     document.body.append(this.root);
     const $ = (s: string): HTMLElement => this.root.querySelector<HTMLElement>(s)!;
     this.el = { hp: $('.hp'), hpFill: $('.hp i'), st: $('.st'), stFill: $('.st i'), lv: $('.lv'), goal: $('.goal'), mark: $('.mark'), markText: $('.mark span'), hint: $('.hint'), bark: $('.bark'), press: $('.press'), note: $('.note'), talk: $('.talk'), said: $('.said'), picks: $('.picks'), sheet: $('.sheet'), test: $('.test'), banner: $('.banner'), shop: $('.shop'), purse: $('.shop header'), wares: $('.wares') };
@@ -48,12 +49,14 @@ export class GameHud {
       const what = (e.target as HTMLElement).dataset.do, follow = (e.target as HTMLElement).closest<HTMLElement>('[data-quest]')?.dataset.quest;
       if (follow) { g.log.track(follow); this.pause(false); return; }
       if (what === 'back') this.pause(false);
+      if (what === 'settings') openSettings();
       // (asked twice: it cannot be taken back)
       if (what === 'again') { if (this.sure) this.again?.(); else this.ask(true); } else this.ask(false);
       if (what === 'out') { if (g.getOut()) this.pause(false); else $('.why').textContent = 'Not in the middle of a fight. Wait a few seconds.'; }
     });
+    onSettings((s) => this.root.style.setProperty('--words', String(s.words)));
     addEventListener('keydown', (e) => {
-      if (e.repeat) return;
+      if (e.repeat || !document.body.classList.contains('playing')) return;
       if (e.code === 'KeyP') this.pause(!this.paused);
       const ware = g.shop?.wares[Number(e.code.replace('Digit', '')) - 1];
       if (ware && !this.paused) g.buy(ware);

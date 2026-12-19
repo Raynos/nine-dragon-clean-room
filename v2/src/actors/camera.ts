@@ -56,7 +56,9 @@ export class SpringCamera {
   ease(dyaw: number): void { this.yaw += dyaw; }
   /** seconds since the player last turned it */
   get handsOff(): number { return this.idle; }
-  shake(amount: number): void { this.trauma = Math.min(1, this.trauma + amount); }
+  shake(amount: number): void { this.trauma = Math.min(1, this.trauma + amount * this.shakes); }
+  /** how much of every shake they want (ui/settings.ts) */
+  shakes = 1;
 
   /** how far a point is from the upright line through a body standing at `feet`: the lens may be short of boom and still well over their head */
   private off(p: Vec, feet: Vec): number { return Math.hypot(p.x - feet.x, p.y - clamp(p.y, feet.y + M.bodyRadius, feet.y + NECK), p.z - feet.z); }
