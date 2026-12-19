@@ -52,6 +52,7 @@ export const PLACES = {
   'eighteen-steps:bench': 'eighteen-steps/cobblers@0.75', // a bench for two
 
   'taiping-ward:heart': 'taiping-ward/noodle-court', // Mr. Ho’s noodle court, to be glided down to
+  'taiping-ward:plank': 'taiping-ward/noodle-court', // out over the court, at the Water Gate: glided off
   'taiping-ward:chalk-first': 'taiping-ward/noodle-street@0.62', // the first chalk mark, a short walk from the heart
   'taiping-ward:chalk-last': 'taiping-ward/pipe-mouth@0.3', // where the chalk ends, on the way down to Dragon Vein
   'taiping-ward:cut-through': 'taiping-ward/through-alley@0.5', // a tight way through

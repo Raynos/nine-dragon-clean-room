@@ -5,11 +5,15 @@ import type { Game } from './game';
 
 interface Hint { id: string; touch: string; keys: string; when(g: Game, s: Seen): boolean; done(g: Game, s: Seen): boolean; /** shown this long at most (s) */ most?: number }
 /** what the player has done so far */
-export interface Seen { walked: number; looked: number; sprinted: number; hits: number; dodged: number; carried: boolean }
+export interface Seen { walked: number; looked: number; sprinted: number; hits: number; dodged: number; carried: boolean; glided: number }
 
 const goal = (g: Game): string | undefined => g.log.tracked()?.step.goal.do;
+/** (said a few steps before the edge: on it there is no time to read) */
+const brink = (g: Game): boolean => { const l = g.log.tracked()?.step.goal, t = g.target(); return l?.do === 'go' && !!l.leap && !!t && t.left < 16 && Math.abs(t.at.y - g.at(l.leap).y) < 1; };
 const HINTS: readonly Hint[] = [
   { id: 'hook', touch: 'Tap Hook when the green mark is over you', keys: 'Q throws your hook at the green mark', when: (g) => goal(g) === 'hook', done: () => false },
+  { id: 'glide', touch: 'Jump off, then hold Jump to glide', keys: 'Jump off, then hold Space to glide', when: (g) => (!!g.leaping || brink(g)) && g.fight.hero.st !== 'glide', done: (_, s) => s.glided > 0.5 },
+  { id: 'fold', touch: 'Tap Jump to let go', keys: 'Tap Space to let go', when: (g) => !!g.leaping && g.fight.hero.st === 'glide', done: (g, s) => s.glided > 0.5 && g.fight.hero.grounded, most: 6 },
   { id: 'cut', touch: 'Tap Cut to strike', keys: 'Click to strike', when: (g) => g.fight.fighting, done: (_, s) => s.hits >= 2, most: 12 },
   { id: 'dodge', touch: 'Red shape on the floor? Tap Dodge', keys: 'Red shape on the floor? Shift dodges', when: (g, s) => g.fight.fighting && s.hits >= 2, done: (_, s) => s.dodged >= 2, most: 14 },
   { id: 'aboard', touch: 'Stand still. The train goes by itself', keys: 'Stand still. The train goes by itself', when: (g) => goal(g) === 'ride' && g.riding && !g.atStop, done: (_, s) => s.carried, most: 10 },
@@ -21,7 +25,7 @@ const HINTS: readonly Hint[] = [
 ];
 
 export class Hints {
-  readonly seen: Seen = { walked: 0, looked: 0, sprinted: 0, hits: 0, dodged: 0, carried: false };
+  readonly seen: Seen = { walked: 0, looked: 0, sprinted: 0, hits: 0, dodged: 0, carried: false, glided: 0 };
   private readonly over = new Set<string>();
   private readonly shown = new Map<string, number>();
   /** what is said now */
@@ -35,6 +39,7 @@ export class Hints {
     const { g, seen } = this, { hero } = g.fight, h = hero.pos;
     if (this.was && !g.riding && hero.grounded) seen.walked += Math.min(0.5, Math.hypot(h.x - this.was.x, h.z - this.was.z));
     this.was = { x: h.x, z: h.z };
+    if (hero.st === 'glide') seen.glided += M.tick;
     if (hero.sprinting) seen.sprinted += M.tick;
     if (g.riding && g.fight.time > 1 && goal(g) !== 'ride' && !g.atStop) seen.carried = true;
     // (one thing at a time: a hint waits for whoever is talking, and its time does not run while it does)

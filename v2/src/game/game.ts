@@ -68,6 +68,9 @@ const QUIET: FightControls = { move: { x: 0, y: 0 }, isHeld: () => false, heldFo
 /** where the blade is honed */
 export const STALL = 'west-market:smith';
 
+/** this near the edge of a glide the marker stops meaning the edge and means where it goes (m) */
+const BRINK = 3;
+
 export interface GameSetup { place: Place; hero: Mover; rides: Rides; /** the old plan's floor map, or the way-finder of the hand-built city */ cols: Columns | Nav; save?: GameSave; seed?: number | string }
 
 export class Game {
@@ -500,15 +503,25 @@ export class Game {
     let to: Target | null = null;
     if (at) {
       // (aboard there is no way on foot, and to look for one is to look through the whole city)
-      const way = t.step.goal.do === 'hook' || this.riding ? { at, left: Math.hypot(at.x - h.x, at.y - h.y, at.z - h.z), stairs: true } : this.ways.to(h, at, this.nav);
+      const way = t.step.goal.do === 'hook' || this.riding || this.leaping ? { at, left: Math.hypot(at.x - h.x, at.y - h.y, at.z - h.z), stairs: true } : this.ways.to(h, at, this.nav);
       to = { at, go: way.at, left: way.left, dist: Math.hypot(at.x - h.x, at.y - h.y, at.z - h.z), up: way.stairs ? at.y - h.y : 0 };
     }
     this.shown = { key, t: this.time, to };
     return to;
   }
+  /** on the edge this step is glided down from, or in the air off it: where it goes */
+  get leaping(): Vec | null {
+    const g = this.log.tracked()?.step.goal;
+    if (g?.do !== 'go' || !g.leap) return null;
+    const to = this.at(g.at), h = this.hero.pos, e = this.at(g.leap);
+    const off = this.hero.grounded ? Math.hypot(h.x - e.x, h.y - e.y, h.z - e.z) < BRINK : Math.hypot(h.x - to.x, h.z - to.z) < Math.hypot(e.x - to.x, e.z - to.z) + BRINK;
+    return off && h.y > to.y + 1 ? to : null;
+  }
   private aim({ goal: g }: Step): Vec | null {
     switch (g.do) {
-      case 'go': case 'use': case 'look': return this.at(g.at);
+      // (who took the stair is past the edge, and is not sent back up to it)
+      case 'go': return this.at(g.leap && !this.leaping && this.hero.pos.y > (this.at(g.at).y + this.at(g.leap).y) / 2 + 4 ? g.leap : g.at);
+      case 'use': case 'look': return this.at(g.at);
       case 'height': return this.at(g.as);
       case 'hook': {
         if (this.hero.hook) return this.hero.hook;

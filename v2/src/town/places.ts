@@ -2,6 +2,7 @@
 // place has to be in the city as well (ground/sunny.ts). Add a place here and it is lived in.
 import { LIFE as square, roadY } from '../places/dragon-gate-square/plan';
 import { LIFE as steps } from '../places/eighteen-steps/plan';
+import { LIFE as ward } from '../places/taiping-ward/plan';
 import { LIFE as station } from '../places/through-tower-station/plan';
 import { LIFE as market } from '../places/west-market/plan';
 import type { At, LifeSpot, LifeWay, PlaceLife, SpotWho } from './spots';
@@ -84,4 +85,5 @@ export const LIVES: readonly PlaceLife[] = [
     ],
   },
   steps,
+  ward,
 ];

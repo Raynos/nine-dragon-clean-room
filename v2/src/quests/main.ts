@@ -75,7 +75,7 @@ export const MAIN: readonly Quest[] = [
   {
     id: 'weighing-the-kitchen', name: 'Weighing the Kitchen', main: true, district: 'taiping-ward', level: 4, teaches: 'glide', after: ['the-nineteenth-step'], xp: 300, coins: 60,
     steps: [
-      { text: 'Glide down to Mr. Ho’s noodle court', goal: { do: 'go', at: 'taiping-ward:heart', near: 14 } },
+      { text: 'Glide down to Mr. Ho’s noodle court', goal: { do: 'go', at: 'taiping-ward:heart', near: 14, leap: 'taiping-ward:plank' } },
       { text: 'Talk to Mr. Ho', goal: { do: 'talk', to: 'ho', say: ['ho.sit', 'ho.pork', 'ho.weighs', 'ho.chalk', 'ho.move', { choose: [{ say: 'courier.want', then: ['ho.pot'] }, { say: 'courier.where', then: ['ho.up'] }] }] } },
       { text: 'Keep the kitchen open', goal: { do: 'fight', den: 'taiping-ward:heart', taunt: 'mask.closed' } },
       { text: 'Talk to Mr. Ho', goal: { do: 'talk', to: 'ho', say: ['ho.eat', 'ho.boots', 'ho.heavy'] } },
