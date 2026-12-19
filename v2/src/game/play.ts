@@ -15,7 +15,11 @@ import { fetchPlan, heldPlan } from '../city/held';
 import { AimHelp } from '../combat/aim';
 import { Framing } from '../combat/framing';
 import { TalkCam } from './talk-cam';
+import { TalkLens, type Talk } from './talk-lens';
+import { clearWay } from '../town/clearing';
 import { tallOf } from '../town/game';
+import { crownOf, type Crown } from '../town/view';
+import type { PersonId } from '../quests/people';
 import { ArenaHud } from '../combat/hud';
 import { Kit } from '../combat/kit';
 import { fightLens } from '../combat/lens';
@@ -29,7 +33,7 @@ import { setWet } from '../hero/materials';
 import { angDiff, clamp, damp } from '../core/rng';
 import { CityNav } from '../foes/city-nav';
 import { COURIER_OUTFIT } from '../hero/garments';
-import { create } from '../hero/hero';
+import { create, type Hero } from '../hero/hero';
 import { headFor } from '../heads/heads';
 import type { CityDress } from '../look/city';
 import { M } from '../metrics';
@@ -66,6 +70,10 @@ import { built, START, testSave, type GameSave } from './state';
 import { honestKeys, WarmUp } from './warm';
 import { groundOf, districtOf, openWay } from './where';
 
+/** near enough to stand before a lens that looks at a talk */
+const by = (a: Vec, b: Vec): boolean => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z) < 14;
+/** from the top of a head down to the eyes (m) */
+const BROW = 0.12;
 const near = (a: Vec, b: Vec): boolean => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z) < 40;
 /** is this page the game, or only the city? */
 export const played = (q: URLSearchParams): boolean => !['still', 'walk', 'at'].some((k) => q.has(k));
@@ -113,6 +121,7 @@ export class Play {
   readonly hud: GameHud;
   private readonly framing: Framing;
   private readonly talk: TalkCam;
+  private readonly close: TalkLens;
   private readonly ahead: Ahead | null;
   private readonly aim: AimHelp;
   private readonly kit: Kit;
@@ -136,13 +145,14 @@ export class Play {
     this.ahead = 'plan' in s.begin.cols ? new Ahead(s.begin.cols) : null;
     this.game = new Game({ place: s.place, hero, rides: s.rides, cols: s.begin.cols, save: s.begin.save });
     const { fight } = this.game;
-    this.framing = new Framing(cam, fight); this.talk = new TalkCam(cam, s.place.phys); this.aim = new AimHelp(cam, fight); this.kit = new Kit(fight);
+    this.framing = new Framing(cam, fight); this.talk = new TalkCam(cam, s.place.phys); this.close = new TalkLens(s.place.phys); this.aim = new AimHelp(cam, fight); this.kit = new Kit(fight);
     this.fightView = new FightView(scene, camera, fight, { wet: [] }, { tier: s.phone ? 'phone' : 'desktop', shared: s.town?.view.shared });
     honestKeys(s.view.renderer);
     this.warmUp = new WarmUp(scene, () => this.fightView.stock());
     this.fightHud = new ArenaHud(fight, camera, true);
     // the real Courier, dressed city or grey
     const { view, dress, phone } = s, tier = phone ? 'heroPhone' : 'hero', body = dress?.body ?? create({}, 1, tier, { head: headFor({ params: {}, seed: 1, tier, outfit: COURIER_OUTFIT }) });
+    this.courier = body;
     if (!dress) view.setBody(body.group);
     const { teller } = s.sound;
     this.body = new CourierBody(body, hero, fight, s.rides, () => this.game.passing.look, () => {
@@ -155,7 +165,8 @@ export class Play {
     this.moments = new MomentView(scene, this.game, phone, (x, z, y) => { const h = s.place.phys.cast(x, y + 1.2, z, 0, -1, 0, 4, G_WORLD); return h ? y + 1.2 - h.t : y; });
     this.rats = new RatView(scene, this.game); this.way = new WayView(scene, this.game, phone);
     this.lift = new LiftView(scene, this.game, (cue, pos) => { s.sound.audio.play(cue as 'lift', { pos, volume: cue === 'lift' ? 1 : 1.3, pitch: cue === 'gong' ? 0.55 : 0.8 }); if (cue === 'hit_metal') s.town?.notice(pos, 45); if (cue !== 'lift') cam.shake(cue === 'gong' ? 0.55 : 0.3); });
-    this.folk = new FolkView(scene, this.game, (id) => this.scenes.crown(id) ?? s.town?.crown(id) ?? null);
+    this.crown = (id) => this.scenes.crown(id) ?? s.town?.crown(id) ?? null;
+    this.folk = new FolkView(scene, this.game, this.crown);
     this.bot = s.q.get('bot') === '1' ? new Stranger(this.game, s.rides).holds(cam) : null;
     this.hints = new Hints(this.game);
     this.hud = new GameHud(this.game, this.hints, camera, input, s.begin.test);
@@ -221,7 +232,12 @@ export class Play {
   private dt = 0;
   private k = 0;
   /** what the picture is taken through, after everything that moves the play camera */
-  eye(dt: number, aspect: number, k: number): SceneLens { this.dt = dt; this.k = this.game.moments.k = k; return (this.seen = this.scenes.lens(dt, aspect, k)); }
+  eye(dt: number, aspect: number, k: number): SceneLens { this.dt = dt; this.k = this.game.moments.k = k; const lens = (this.seen = this.scenes.lens(dt, aspect, k)), { feet, eyes } = this.looked;
+    // whoever stands before the hero, or before the one who speaks to them, gives way; a foe not altogether
+    clearWay(lens.eye, this.game.framed ? lens.eye : eyes ?? { x: feet.x, y: feet.y + 1.15, z: feet.z }, this.game.fight.fighting ? 0.45 : 0);
+    return lens;
+  }
+  private readonly looked: { feet: Vec; eyes: Vec | null } = { feet: { x: 0, y: 0, z: 0 }, eyes: null };
   speaking(): Speaking[] { return this.scenes.player.speaking(); }
   get paused(): boolean { return this.hud.paused; }
   get fighting(): boolean { return this.game.fight.fighting || this.game.fight.fighter.fp > 0; }
@@ -260,14 +276,40 @@ export class Play {
       const { hero } = this.s; hero.facing += angDiff(hero.facing, Math.atan2(x, z)) * (1 - Math.exp(-5 * dt));
       cam.pitch = damp(cam.pitch, clamp(0.75 * Math.atan2(up.y - 2 - feet.y - 1.6, Math.hypot(x, z)), -0.2, 0.6), 5, dt);
     }
-    this.talk.update(dt, id, up ? null : who || null, feet, aspect, id ? tallOf(id) : undefined);
+    this.talk.update(dt, id, up || this.close.on ? null : who || null, feet, aspect, id ? tallOf(id) : undefined);
   }
   /** after it: down the sights. Gives the arm to put back when the picture is drawn */
   lens(feet: Vec, aspect: number): number {
     const { cam } = this.s, f = this.game.fight.fighter, arm = cam.arm;
     cam.arm = fightLens(cam, this.s.place.phys, feet, aspect, f.fp, f.sights);
+    const talk = this.talking(feet);
+    this.close.update(this.paused ? 0 : this.dt, talk, cam, aspect);
+    Object.assign(this.looked.feet, feet); this.looked.eyes = talk && this.close.on ? { ...(this.close.view === 'hero' ? talk.hero : talk.who).eyes } : null;
     return arm;
   }
+  /** the talk on the screen, as the lens needs it. A seller's counter has none, nor a talk on a train, nor one that looks up */
+  private talking(feet: Vec): Talk | null {
+    const { game } = this, b = game.box, { hero } = this.s;
+    if (!b?.who || this.lift.seen || game.framed || game.riding || b.who === 'courier' as string) return null;
+    const p = game.folk.of(b.who), eyes = (at: Vec, facing: number, c: Crown | null, tall: number): Vec => ({ x: at.x + Math.sin(facing) * (c?.out ?? 0.06), y: at.y + (c ? c.up - BROW : tall * 0.93), z: at.z + Math.cos(facing) * (c?.out ?? 0.06) });
+    if (Math.hypot(p.pos.x - feet.x, p.pos.z - feet.z) > 9) return null;
+    if (b !== this.boxed) { this.boxed = b; this.lone = b.left.length === 0; }
+    // (they turn to each other: the hero's face is in this as well)
+    if (!this.paused && hero.grounded) hero.facing += angDiff(hero.facing, Math.atan2(p.pos.x - feet.x, p.pos.z - feet.z)) * (1 - Math.exp(-6 * this.dt));
+    const others: Vec[] = [];
+    for (const o of game.folk.bodies) if (o !== p && by(o.pos, feet)) others.push(o.pos);
+    for (const o of game.moments.people) if (by(o.pos, feet)) others.push(o.pos);
+    for (const o of this.s.town?.crowd.awake ?? []) if (by(o.pos, feet)) others.push(o.pos);
+    const said = b.now?.who;
+    return {
+      id: b.who, others, choices: !!b.choices, brief: this.lone, speaks: said === 'courier' ? 'hero' : said === b.who ? 'who' : null,
+      who: { feet: p.pos, eyes: eyes(p.pos, p.facing, this.crown(b.who), tallOf(b.who) ?? 1.7) }, hero: { feet, eyes: eyes(feet, hero.facing, crownOf(this.courier), 1.74) },
+    };
+  }
+  private readonly courier: Hero;
+  private boxed: unknown = null;
+  private lone = false;
+  private readonly crown: (id: PersonId) => Crown | null;
   /** the last quest is told late in the day: every step of it a little more gold (look/day.ts), and after it the light stays */
   private evening(dt: number): void {
     const { log } = this.game, to = log.isDone(LAST) ? 1 : LAST in log.save.on ? GOLD[Math.min(GOLD.length - 1, log.save.on[LAST])] : 0;

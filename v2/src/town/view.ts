@@ -2,6 +2,7 @@
 // colours; everybody else is a figure made from the same body (figures.ts), one draw for each of the street's few looks. The
 // quests' own people come first and keep a body of their own. What a body is made of comes from a worker (tailoring.ts).
 import * as THREE from 'three/webgpu';
+import { givesWay } from './clearing';
 import type { Vec } from '../core/hook';
 import { angDiff, hash2, hashStr } from '../core/rng';
 import type { FacePose } from '../hero/anim/face';
@@ -189,7 +190,7 @@ export class TownView {
   /** what stands about: stalls, stools, the drum */
   furnish(list: readonly Piece[]): void {
     if (!list.length) return;
-    const m = new THREE.Mesh(furniture(list), new THREE.MeshStandardNodeMaterial({ roughness: 0.85, vertexColors: true }));
+    const m = new THREE.Mesh(furniture(list), givesWay(new THREE.MeshStandardNodeMaterial({ roughness: 0.85, vertexColors: true })));
     m.castShadow = this.tier === 'desktop'; m.receiveShadow = true; m.name = 'furniture';
     this.group.add(m); this.fit(m);
   }

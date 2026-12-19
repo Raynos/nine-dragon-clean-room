@@ -1,6 +1,7 @@
 // The lion: a big head of papier-mache and fur, a cloth back, and two dancers of whom you see the legs. One mesh on a small
 // skeleton, so one draw. It prances round its ring, shakes its head, bows, rears up, and makes way for whoever comes in.
 import * as THREE from 'three/webgpu';
+import { givesWay } from './clearing';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Vec } from '../core/hook';
 import { angDiff, clamp } from '../core/rng';
@@ -37,7 +38,7 @@ export class Lion {
     for (const l of LEGS) { const x = l[1] === 'L' ? 0.13 : -0.13, z = l[0] === 'F' ? 0.36 : -0.72; add(`${l}u`, 'root', x, 0.88, z); add(`${l}d`, `${l}u`, x, 0.47, z + 0.02); }
     const g = shape(bones.map((b) => Object.keys(this.b).find((k) => this.b[k] === b)!));
     this.triangles = g.attributes.position.count / 3;
-    this.mesh = new THREE.SkinnedMesh(g, new THREE.MeshStandardNodeMaterial({ roughness: 0.75, vertexColors: true, side: THREE.DoubleSide }));
+    this.mesh = new THREE.SkinnedMesh(g, givesWay(new THREE.MeshStandardNodeMaterial({ roughness: 0.75, vertexColors: true, side: THREE.DoubleSide })));
     this.mesh.add(this.b.root); this.mesh.bind(new THREE.Skeleton(bones));
     this.mesh.frustumCulled = false; this.mesh.castShadow = true; this.mesh.name = 'lion';
     this.pos.set(at.x, at.y, at.z + ROUND);
