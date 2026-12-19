@@ -21,7 +21,7 @@ export type Beat = LineRef | { choose: readonly Choice[] } | { if: string; say: 
 
 export type Goal =
   /** be there. `brisk`: in this many seconds there is something extra in it; late is never a failure */
-  | { do: 'go'; at: Where; near?: number; brisk?: number }
+  | { do: 'go'; at: Where; near?: number; brisk?: number; /** who is sent to that den runs there too, from here: be first and there is something extra */ race?: Where; /** the edge over it to glide down from, for who is still up there */ leap?: Where }
   | { do: 'talk'; to: PersonId; say: readonly Beat[] }
   /** look at what they sell (game/shop.ts). Buying is up to them */
   | { do: 'shop'; to: PersonId }
@@ -45,7 +45,11 @@ export type Goal =
 export interface Step {
   /** what the player is told, in a few words */
   text: string;
+  /** and from here on, when what they were sent to find is behind them: within `m` of that place */
+  close?: { at: Where; m: number; text: string };
   goal: Goal;
+  /** called out once by whoever waits there, as the hero comes this near (m): heard before they are seen */
+  call?: { say: LineRef; m: number };
   /** said as the step begins, without stopping anybody */
   start?: readonly LineRef[];
   /** and as it ends */

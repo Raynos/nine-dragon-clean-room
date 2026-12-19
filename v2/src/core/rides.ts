@@ -43,9 +43,17 @@ export interface RideSpec {
   /** cars in the train, and metres from middle to middle */
   cars?: number;
   pitch?: number;
+  /** the side there is most to see on, as it runs from its first stop (1 left, -1 right): a rider's camera looks out over it */
+  view?: 1 | -1;
+  /** drawn as this, not as its boxes (render/train.ts) */
+  skin?: 'train';
   /** a lift's turn about y */
   yaw?: number;
 }
+/** a rider's camera: this far round from straight ahead (rad), this much higher than on foot (m: over the car's waist, down on the streets); and this far before their stop it turns to the door (m) */
+const OUTWARD = 0.8, LIFT = 1.5, ARRIVES = 22;
+/** who stands this near to a train at its stop waits for it (m) */
+const PLATFORM = 30;
 /** what a save keeps of a ride */
 export interface RideState { reached: string[]; shut: string[]; at: string | null }
 
@@ -65,6 +73,8 @@ const CHOOSE = 8;
 const CALL = 2.5;
 /** closing doors move a rider in their way this fast (m/s) */
 const EASE = 1.2;
+/** where a rail car's bogies are, as a part of the way from its middle to its ends */
+const BOGIE = 0.7;
 /** rides further off than this from the hero only move */
 const NEAR = 40;
 
@@ -99,6 +109,10 @@ export class Ride {
   readonly gateOpen: boolean[];
   /** the car the hero rides, or null */
   aboard: number | null = null;
+  /** The stop the hero is to go to. A train of a line run out and back that has them aboard, or at its platform, goes on that
+   *  way from there, whichever way it came; and the camera turns to the door of it in time */
+  off: number | null = null;
+  private sight = 1;
   /** it waits: someone is in its way */
   held = 0;
   private readonly stopS: number[];
@@ -164,20 +178,50 @@ export class Ride {
     this.unasked = false;
     return true;
   }
-  /** seconds until a train on a loop opens its doors at stop `i`, about; 0 when it stands there */
+  /** standing at a stop, a train goes on no sooner, or no later, than this many seconds from now */
+  dwell(o: { least?: number; most?: number }): void {
+    if (o.least !== undefined) this.wait = Math.min(this.wait, M.railDwell - o.least);
+    if (o.most !== undefined) this.wait = Math.max(this.wait, M.railDwell - o.most);
+  }
+  /** where the camera of a rider who leaves it alone looks (a yaw), and how far over their head it stands (m); null: as they have it */
+  get outlook(): { yaw: number; lift: number } | null {
+    if (this.aboard === null || this.spec.kind !== 'rail' || !this.spec.view) return null;
+    const last = this.off !== null && (this.at === this.off || (this.to === this.off && Math.abs(this.stopS[this.off] - this.s) < ARRIVES)), { yaw } = this.cars[this.aboard].pose;
+    if (this.to !== null && this.v >= 2) this.sight = this.stopS[this.to] > this.s ? 1 : -1;
+    else if (!last) return this.at === null ? null : { yaw: this.over(yaw), lift: LIFT };
+    // (the door of the stop: and not square on: across the car there is no room for the lens)
+    if (last) return { yaw: yaw + (this.sight > 0 ? Math.PI : 0) + (this.spec.stops[this.off!].doors?.[0] === 1 ? -1 : 1) * this.sight * 0.9, lift: 0.7 };
+    return { yaw: this.over(yaw), lift: LIFT };
+  }
+  private over(yaw: number): number { return yaw + (this.sight > 0 ? Math.PI : 0) + (this.spec.view ?? 0) * this.sight * OUTWARD; }
+  /** seconds until a train opens its doors at stop `i`, about; 0 when it stands there */
   eta(i: number): number {
     if (this.at === i) return 0;
+    if (!this.track.loop) {
+      const run = (a: number, b: number): number => Math.abs(b - a) / this.vmax + this.vmax / this.accel;
+      let k = this.at ?? this.to ?? 0, dir = this.dir, t = this.at === null ? run(this.s, this.stopS[k]) : Math.max(0, M.railDwell - this.wait);
+      for (let n = 0; n <= 2 * this.stopS.length && k !== i; n++) {
+        let to = k + dir;
+        while (this.stopS[to] !== undefined && !this.isOpen(to)) to += dir;
+        if (this.stopS[to] === undefined) { dir = -dir as 1 | -1; continue; }
+        t += run(this.stopS[k], this.stopS[to]) + (k === this.at ? 0 : M.railDwell);
+        k = to;
+      }
+      return k === i ? t : Infinity;
+    }
     const L = this.track.length, ahead = (a: number, b: number): number => (((b - a) % L) + L) % L, d = ahead(this.s, this.stopS[i]);
     const between = this.stopS.filter((s, k) => k !== i && k !== this.at && this.isOpen(k) && ahead(this.s, s) < d).length;
     return d / this.vmax + (this.vmax - this.v / 2) / this.accel / 2 + between * (M.railDwell + this.vmax / this.accel) + (this.at === null ? 0 : Math.max(0, M.railDwell - this.wait));
   }
   /** An empty train that the hero cannot see comes to stop `i` from `before` metres down the line: nobody should wait a
-   *  whole round of a loop for it. False, and nothing done, when it is near them now or would be then (m). */
+   *  whole round for it. To the first stop of a line that is run out and back it comes from further up. False, and nothing done, when it is near them now or would be then (m). */
   bring(i: number, before: number, h: Vec, unseen = 100): boolean {
-    if (!this.track.loop || this.aboard !== null || !this.isOpen(i) || (this.to === i && this.at === null)) return false;
-    const L = this.track.length, s = (((this.stopS[i] - before) % L) + L) % L, to = this.cars.map((_, k) => this.poseOf(k, s));
+    if (this.aboard !== null || !this.isOpen(i) || (this.to === i && this.at === null)) return false;
+    const L = this.track.length, way = !this.track.loop && i === 0 ? -1 : 1, s = this.track.loop ? (((this.stopS[i] - before) % L) + L) % L : this.stopS[i] - way * before, half = (((this.spec.cars ?? 1) - 1) / 2) * (this.spec.pitch ?? 0) + this.spec.car.hz;
+    if (!this.track.loop && (s < half || s > L - half)) return false;
+    const to = this.cars.map((_, k) => this.poseOf(k, s));
     if ([...this.cars.map((c) => c.pose), ...to].some((p) => Math.hypot(p.x - h.x, p.y - h.y, p.z - h.z) < unseen)) return false;
-    this.s = s; this.at = null; this.to = i; this.v = this.vmax; this.held = 0;
+    this.s = s; this.at = null; this.to = i; this.v = this.vmax; this.held = 0; this.dir = way;
     this.cars.forEach((c, k) => { c.pose = c.prev = to[k]; });
     this.put();
     return true;
@@ -206,6 +250,7 @@ export class Ride {
     if (this.at === null) return;
     const on = this.aboard !== null;
     if (!on && this.unasked) { this.to = null; this.unasked = false; }
+    if (this.off !== null && this.off !== this.at && !this.track.loop && this.spec.kind === 'rail' && (on || this.waits(h.pos))) { this.dir = this.off > this.at ? 1 : -1; this.sight = this.dir; }
     if (this.to === null) {
       this.wait += DT;
       if (this.spec.kind === 'rail') { if (this.wait >= M.railDwell) this.to = this.next(); }
@@ -218,6 +263,10 @@ export class Ride {
     // a lift goes with its doors shut; a train keeps time, and a door that someone stands in shuts later
     if (this.to !== null && (this.spec.kind === 'rail' || this.allShut())) { this.at = null; this.v = 0; }
   }
+  /** is the hero on the platform it stands at? */
+  private waits(p: Vec): boolean { const { at } = this.spec.stops[this.at!]; return Math.abs(p.y - at.y) < 2 && Math.hypot(p.x - at.x, p.z - at.z) < PLATFORM; }
+  /** does it take its rider away from where they are to go? */
+  get astray(): boolean { return this.aboard !== null && this.at === null && this.to !== null && this.off !== null && !this.track.loop && (this.stopS[this.to] > this.s) !== (this.stopS[this.off] > this.s); }
   /** the next open stop this way, then the other */
   private next(): number | null {
     const n = this.spec.stops.length, i = this.at!;
@@ -270,8 +319,11 @@ export class Ride {
 
   private poseOf(i: number, s: number): Pose {
     const { kind, pitch = 0, yaw = 0, cars = 1 } = this.spec;
-    const p = this.track.at(s + (kind === 'rail' ? ((cars - 1) / 2 - i) * pitch : 0));
-    return kind === 'rail' ? { x: p.x, y: p.y, z: p.z, yaw: Math.atan2(p.dx, p.dz), rot: along(p) } : { x: p.x, y: p.y, z: p.z, yaw, rot: turn('y', yaw) };
+    if (kind === 'lift') { const p = this.track.at(s); return { x: p.x, y: p.y, z: p.z, yaw, rot: turn('y', yaw) }; }
+    // a car stands on two bogies and not on its middle, so on a bend its ends keep to the line and do not swing out
+    const m = s + ((cars - 1) / 2 - i) * pitch, k = this.spec.car.hz * BOGIE, p = this.track.at(m + k), q = this.track.at(m - k);
+    const x = p.x - q.x, y = p.y - q.y, z = p.z - q.z, l = Math.hypot(x, y, z);
+    return { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2, z: (p.z + q.z) / 2, yaw: Math.atan2(x, z), rot: along({ dx: x / l, dy: y / l, dz: z / l }) };
   }
   private put(): void { for (const c of this.cars) this.phys.movePlatform(c.body, c.pose.x, c.pose.y, c.pose.z, c.pose.rot); }
 
@@ -343,7 +395,8 @@ export class Ride {
       const t = Math.max(0, hit.time_of_impact - 1e-3) / l, n = hit.normal1;
       p.x += dx * t; p.y += dy * t; p.z += dz * t;
       dx *= 1 - t; dy *= 1 - t; dz *= 1 - t;
-      const into = Math.min(0, dx * n.x + dy * n.y + dz * n.z);
+      // (and a hair away from it: a way that rounding tips into the floor they stand on would go nowhere at all)
+      const into = Math.min(0, dx * n.x + dy * n.y + dz * n.z) - 1e-6;
       dx -= n.x * into; dy -= n.y * into; dz -= n.z * into;
     }
     return p;

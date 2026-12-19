@@ -5,6 +5,7 @@
 //   a place of the plan is its middle; 'street@0.2' is a fifth of the way along one; 'monorail/..' is a station's door
 export const PLACES = {
   'dragon-gate-square:way-in': 'dragon-gate-square/east-road@0.45', // where the Courier walks in from the Covered Road
+  'dragon-gate-square:gate': 'dragon-gate-square/square', // the big gate at the end of the road in
   'dragon-gate-square:heart': 'dragon-gate-square/square', // the open square before the temple
   'dragon-gate-square:first-scene': 'dragon-gate-square/rim-balcony@0', // the foot of the rim stairs: Old Yeung’s warning (look/city.ts STAIRS)
   'dragon-gate-square:yeung': 'dragon-gate-square/rim-balcony@0.06', // beside the stairs
@@ -40,6 +41,7 @@ export const PLACES = {
   'eighteen-steps:station': 'monorail/eighteen-steps',
   'eighteen-steps:stair-high': 'eighteen-steps/steps-up@0.22', // on the great stair, above its middle: Old Yeung counts here
   'eighteen-steps:stair-high-2': 'eighteen-steps/steps-up@0.25', // a few steps from him: Siu Ling
+  'eighteen-steps:barber': 'eighteen-steps/steps-up@0.4', // out of sight beside the first landing down: the Visors come from here
   'eighteen-steps:stair-top': 'eighteen-steps/steps-up@0.72', // the head of the stair
   'eighteen-steps:heart': 'eighteen-steps/mid-landing', // the long landing in the middle of the great stair, a race down from the two of them
   'eighteen-steps:back-stair': 'eighteen-steps/back-steps@0.6', // the other way up
@@ -51,6 +53,7 @@ export const PLACES = {
   'eighteen-steps:bench': 'eighteen-steps/cobblers@0.75', // a bench for two
 
   'taiping-ward:heart': 'taiping-ward/noodle-court', // Mr. Ho’s noodle court, to be glided down to
+  'taiping-ward:plank': 'taiping-ward/noodle-court', // out over the court, at the Water Gate: glided off
   'taiping-ward:chalk-first': 'taiping-ward/noodle-street@0.62', // the first chalk mark, a short walk from the heart
   'taiping-ward:chalk-last': 'taiping-ward/pipe-mouth@0.3', // where the chalk ends, on the way down to Dragon Vein
   'taiping-ward:cut-through': 'taiping-ward/through-alley@0.5', // a tight way through

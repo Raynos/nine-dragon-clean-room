@@ -14,7 +14,7 @@ import type { Kind } from './looks';
 import type { Flock, Kite } from './spots';
 import type { Piece } from './props';
 
-export interface Spot { x: number; y: number; z: number; /** forward is (sin, cos), as the hero's */ face: number; kind: 'vendor' | 'customer' | 'sit' | 'stand'; dry: boolean; /** something to look at from here, always */ see?: Vec; /** what is done here, if anything */ act?: { name: HeroActionName; every: number }; /** and what the hands are at */ job?: Job }
+export interface Spot { x: number; y: number; z: number; /** waves to the hero as soon as he is in sight */ greets?: boolean; /** forward is (sin, cos), as the hero's */ face: number; kind: 'vendor' | 'customer' | 'sit' | 'stand'; dry: boolean; /** something to look at from here, always */ see?: Vec; /** what is done here, if anything */ act?: { name: HeroActionName; every: number }; /** and what the hands are at */ job?: Job }
 export interface Stall { x: number; y: number; z: number; /** out from the back */ face: number; seed: number }
 /** a way somebody walks: x, y, z and the metres walked so far, for every point */
 export interface Walk { pts: Float32Array; length: number }
@@ -183,7 +183,7 @@ export function walk(nav: Nav, from: Vec, to: Vec, stalls: readonly Stall[], rin
   for (const b of [...way, to]) {
     const l = Math.hypot(b.x - a.x, b.z - a.z), n = Math.ceil(l);
     for (let i = 1; i <= n; i++) {
-      const t = i / n, p = { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, z: a.z + (b.z - a.z) * t };
+      const t = i / n, p = { x: a.x + (b.x - a.x) * t, y: pts[pts.length - 1].y, z: a.z + (b.z - a.z) * t }; // (the last step's height: a landing and a stair in one line are not straight in height)
       const q = nav.nearest({ x: p.x - ((b.z - a.z) / l) * 0.45, y: p.y, z: p.z + ((b.x - a.x) / l) * 0.45 }, 0.9) ?? nav.nearest(p, 1.2);
       if (!q) return null;
       pts.push(q);

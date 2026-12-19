@@ -1,6 +1,7 @@
 // What a place built by hand hands over (places/<district>/layout.ts exports one as `place`). The game, the look, the
 // street's people and the way-finder all read this and nothing else about it.
 import type { Build, P3 } from './build';
+import type { Under } from './light';
 
 /** A road by its centre line. Where two roads come within 4 m of each other, or a road's end within 8 m, they join. */
 export interface Road { readonly id: string; readonly name: string; readonly path: readonly P3[]; readonly wide: number }
@@ -23,6 +24,8 @@ export interface PlaceDef {
   readonly perches?: Readonly<Record<string, readonly P3[]>>;
   /** where a cutscene is played, by the scene: the foot of its stairs, and the bearing they go up on (degrees, 0 north, 90 east) */
   readonly stages?: Readonly<Record<string, { readonly foot: P3; readonly up: number }>>;
+  /** a place in the dark: how far its daylight is down, and its lamps up (places/light.ts) */
+  readonly under?: Under;
   readonly roads: readonly Road[];
   readonly courts: readonly Court[];
 }

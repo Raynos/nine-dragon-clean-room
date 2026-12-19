@@ -315,6 +315,40 @@ export class Geo {
     return this;
   }
 
+  /**
+   * A lump of leaf: a ball whose skin swells and dips by `lump` of its radius, `sy` as tall as it is wide.
+   * Its normals follow the lumps, so the sun picks them out.
+   */
+  blob(r: number, x: number, y: number, z: number, ws: number, hs: number, sy: number, lump: number, seed: number): this {
+    const base = this.pos.length / 3, c = new THREE.Vector3(x, y, z), pts: THREE.Vector3[] = [];
+    const s1 = seed * 6.1, s2 = seed * 11.3 + 1.7, s3 = seed * 4.3 + 0.6;
+    for (let j = 0; j <= hs; j++) {
+      const ph = (j / hs) * Math.PI;
+      for (let i = 0; i <= ws; i++) {
+        const th = (i / ws) * Math.PI * 2, dx = Math.sin(ph) * Math.cos(th), dy = Math.cos(ph), dz = Math.sin(ph) * Math.sin(th);
+        const f = Math.sin(dx * 4.1 + s1) * Math.sin(dz * 3.7 + s2) + 0.6 * Math.sin(dy * 5.3 + s3) * Math.sin((dx - dz) * 2.9 + s1);
+        const k = r * (1 + lump * f);
+        pts.push(new THREE.Vector3(x + dx * k, y + dy * k * sy, z + dz * k));
+      }
+    }
+    const at = (i: number, j: number) => pts[j * (ws + 1) + ((i % ws) + ws) % ws];
+    for (let j = 0; j <= hs; j++) for (let i = 0; i <= ws; i++) {
+      const p = pts[j * (ws + 1) + i], out = new THREE.Vector3().copy(p).sub(c);
+      let n = out.clone().normalize();
+      if (j > 0 && j < hs) {
+        const du = new THREE.Vector3().copy(at(i + 1, j)).sub(at(i - 1, j)), dv = new THREE.Vector3().copy(at(i, j + 1)).sub(at(i, j - 1));
+        const cr = dv.cross(du);
+        if (cr.lengthSq() > 1e-10) { cr.normalize(); if (cr.dot(out) < 0) cr.negate(); n = cr; }
+      }
+      this.vert(p, n, (i / ws) * 6.283 * r, (1 - j / hs) * Math.PI * r, 1e3, Math.PI * r);
+    }
+    for (let j = 0; j < hs; j++) for (let i = 0; i < ws; i++) {
+      const a = base + j * (ws + 1) + i, b = a + 1, d0 = a + ws + 1, d = d0 + 1;
+      this.idx.push(a, b, d, a, d, d0);
+    }
+    return this;
+  }
+
   /** A lathe about the y axis from a profile of [radius, height] pairs, bottom to top. */
   lathe(profile: [number, number][], seg: number, x = 0, y = 0, z = 0): this {
     const base = this.pos.length / 3;

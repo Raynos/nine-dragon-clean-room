@@ -2,7 +2,8 @@
 // the Mass. Centre lines only, so it is small enough for a phone; the marker stands a little way ahead on it.
 import { isOpen, isRide } from '../city/graph';
 import { centroid, polyDist } from '../city/geom';
-import { PLAN, STORY } from '../city/plan';
+import { oldPlan } from '../city/held';
+import type { STORY } from '../city/plan';
 import type { Vec3 } from '../city/types';
 import type { Vec } from '../core/hook';
 import { Heap, pathLength, type Nav, type Way } from '../foes/nav';
@@ -26,6 +27,15 @@ const AHEAD = 24, LEAST = 5;
 
 interface Dot extends Vec { on: string; from: { k: number; l: number }[] }
 const dist = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
+
+/** The floor under `to`, felt for a step at a time along a clear line: over a landing and then a stair the line is straight
+ * on the plan but not in height, and its middle hangs in the air. */
+function feel(from: Vec, to: Vec, nav: Nav): Vec {
+  const n = Math.ceil(Math.hypot(to.x - from.x, to.z - from.z));
+  let on = from;
+  for (let i = 1; i <= n; i++) on = nav.nearest({ x: from.x + ((to.x - from.x) * i) / n, y: on.y, z: from.z + ((to.z - from.z) * i) / n }, 1.2) ?? on;
+  return on;
+}
 
 export class Ways {
   readonly dots: Dot[] = [];
@@ -56,6 +66,7 @@ export class Ways {
     const hand = handCity();
     this.hand = !!hand;
     if (hand) { this.byHand(hand, dot, join, line); return; }
+    const { PLAN, STORY } = oldPlan();
     for (const d of PLAN.districts) {
       const all: number[] = [];
       for (const s of d.streets) { const l = line(s.path, s.id, BROKEN.includes(s.id) ? 6 : 1); first.set(s.id, l); all.push(...l); }
@@ -166,7 +177,7 @@ export class Ways {
         if (d < 0.8 && k + 1 < way.length) { this.trail.on = k + 1; return { at: way[k + 1], left: d + left[k], stairs: stairs[k] }; }
         this.trail.on = k;
         const t = edge ? 1 : Math.min(1, AHEAD / (d || 1)), q = { x: h.x + (p.x - h.x) * t, y: h.y + (p.y - h.y) * t, z: h.z + (p.z - h.z) * t };
-        return { at: t < 1 ? nav.nearest(q, 2) ?? q : k === way.length - 1 ? goal : p, left: d + left[k], stairs: stairs[k] || (!edge && this.stairs(h, p, nav)) };
+        return { at: t < 1 ? feel(eye, q, nav) : k === way.length - 1 ? goal : p, left: d + left[k], stairs: stairs[k] || (!edge && this.stairs(h, p, nav)) };
       }
     }
     // (a way just found holds, though a line to its first corner grazes something: never the streets' way round instead)

@@ -24,6 +24,8 @@ export interface DenPlan {
   wide?: number;
   /** nobody is there until a quest sends them (CityDens.need), and cleared once it stays so */
   quest?: boolean;
+  /** nobody is there before this quest is done: they stand on the road to it, and came with what it tells */
+  after?: string;
   /** people live here, and the foes only come by: the street keeps its places (town/ground.ts) */
   passing?: boolean;
 }
@@ -47,15 +49,16 @@ export const DENS: readonly DenPlan[] = [
   den('west-market:workshops', 'Tinkers’ Row', 3, ['cleaver_boy', 'cleaver_boy', 'cleaver_boy'], ['toll_shooter']),
   // Eighteen Steps: the Visors and their hammers
   sent('eighteen-steps:heart', 'The long landing', 3, ['visor_blade', 'visor_blade', 'visor_gunner']),
-  den('eighteen-steps:back-stair', 'The back steps', 3, ['cleaver_boy', 'cleaver_boy', 'red_pole']),
-  den('eighteen-steps:dye-works', 'The dye vats', 3, ['visor_blade', 'visor_blade'], ['visor_gunner', 'lookout']),
-  den('eighteen-steps:stair-top', 'The top of the stairs', 4, ['visor_blade', 'visor_blade', 'visor_gunner'], ['lookout']),
+  { ...den('eighteen-steps:back-stair', 'The back steps', 3, ['cleaver_boy', 'cleaver_boy', 'red_pole']), after: 'weighing-the-kitchen' },
+  { ...den('eighteen-steps:dye-works', 'The dye vats', 3, ['visor_blade', 'visor_blade'], ['visor_gunner', 'lookout']), after: 'the-nineteenth-step' },
+  { ...den('eighteen-steps:stair-top', 'The top of the stairs', 4, ['visor_blade', 'visor_blade', 'visor_gunner'], ['lookout']), after: 'the-nineteenth-step' },
+  // (the way down to Mr. Ho, and his court, are free until the quest's own fight there: one at a time)
   // Taiping Ward: Painted Faces by day, jiangshi where it drips
   sent('taiping-ward:heart', 'Mr. Ho’s noodle court', 4, ['painted_knife', 'painted_knife', 'rope_dart', 'lantern_smoker']),
   den('taiping-ward:cut-through', 'The through alley', 4, ['hopper', 'hopper'], undefined, 6),
-  den('taiping-ward:laundry', 'The laundry lane', 4, ['painted_knife', 'painted_knife'], ['rope_dart'], 6),
-  den('taiping-ward:drips', 'Dripping Row', 5, ['hopper', 'hopper', 'hopper'], undefined, 7),
-  den('taiping-ward:kitchen', 'The shared kitchen', 5, ['red_mask'], undefined, 6),
+  { ...den('taiping-ward:laundry', 'The laundry lane', 4, ['painted_knife', 'painted_knife'], ['rope_dart'], 6), after: 'weighing-the-kitchen' },
+  { ...den('taiping-ward:drips', 'Dripping Row', 5, ['hopper', 'hopper', 'hopper'], undefined, 7), after: 'weighing-the-kitchen' },
+  { ...den('taiping-ward:kitchen', 'The shared kitchen', 5, ['red_mask'], undefined, 6), after: 'weighing-the-kitchen' },
   // Dragon Vein: everybody who wants nobody to look
   den('dragon-vein:main-street', 'Trunk Street', 5, ['visor_blade', 'visor_blade', 'visor_gunner'], ['lookout']),
   sent('dragon-vein:pipe-top', 'The gas main', 5, ['neon_hawk'], 6),
@@ -138,7 +141,7 @@ export class CityDens {
   private readonly navs = new Map<DistrictId, CityNav>();
   private todo = DENS.filter((d) => !d.quest && known(d.at)).map((d) => ({ d, at: pointOf(d.at) }));
   /** `all`: the nav of a hand-built city, which has no Columns */
-  constructor(private readonly fight: Fight, private readonly cols: Columns | null, private readonly all: Nav) {}
+  constructor(private readonly fight: Fight, private readonly cols: Columns | null, private readonly all: Nav, /** is this quest done? */ private readonly done: (quest: string) => boolean = () => true) {}
   nav(id: DistrictId): Nav {
     if (!this.cols) return this.all;
     let n = this.navs.get(id);
@@ -146,8 +149,16 @@ export class CityDens {
     return n;
   }
   tick(): void {
-    const h = this.fight.hero.pos, i = this.todo.findIndex(({ at }) => Math.hypot(at.x - h.x, at.y - h.y, at.z - h.z) < NEAR);
+    const h = this.fight.hero.pos, i = this.todo.findIndex(({ d, at }) => Math.hypot(at.x - h.x, at.y - h.y, at.z - h.z) < NEAR && (!d.after || this.done(d.after)));
     if (i >= 0) this.put(this.todo.splice(i, 1)[0].d);
+  }
+  /** two of them run there with the hero, from a place out of their sight */
+  race(id: string, from: Where): void {
+    const d = DENS.find((x) => x.id === id);
+    if (!d || this.fight.dens.has(id)) return;
+    const den = settle(d, this.nav(districtOf(d.at)), this.cols), c = groundOf(from, this.all);
+    den.foes.slice(0, 2).forEach((f, i) => { f.from = this.all.nearest({ x: c.x + i * 1.6, y: c.y, z: c.z + i * 0.8 }, 1) ?? c; });
+    this.fight.dens.add(den);
   }
   private put(d: DenPlan, near = false): void { this.fight.dens.add(settle(d, this.nav(districtOf(d.at)), this.cols, near)); }
   /** a quest sends them: they stand there when the hero comes, or come when the hero stands there */

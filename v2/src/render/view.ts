@@ -8,6 +8,7 @@ import type { Anchor, Vec } from '../core/hook';
 import type { BoxCol } from '../core/physics';
 import type { PlaceGeo, Tone } from '../core/place';
 import type { Rides } from '../core/rides';
+import { trainCar } from './train';
 import { M } from '../metrics';
 import type { Tier } from './tier';
 
@@ -77,7 +78,7 @@ export class View {
   private umbrella: THREE.Mesh;
   private rope: THREE.Mesh;
   private marks: { a: Anchor; mesh: THREE.Mesh }[];
-  private cars: { g: THREE.Group; doors: THREE.Mesh[] }[][];
+  private cars: { g: THREE.Group; doors: THREE.Mesh[]; roof?: THREE.Mesh; walls?: THREE.Mesh[] }[][];
   private gates: THREE.Mesh[][][];
   private far = new THREE.MeshStandardNodeMaterial({ color: 0x777b80, roughness: 0.6 });
   private marked = new THREE.MeshStandardNodeMaterial({ color: JADE, emissive: JADE, emissiveIntensity: 0.9 });
@@ -111,7 +112,7 @@ export class View {
     }
 
     for (const u of geo.updrafts) {
-      const air = new THREE.Mesh(new THREE.CylinderGeometry(u.r, u.r, u.y1 - u.y0, 40, 1, true), new THREE.MeshBasicNodeMaterial({ color: 0xbfe6ff, transparent: true, opacity: 0.16, side: THREE.DoubleSide, depthWrite: false }));
+      const air = new THREE.Mesh(new THREE.CylinderGeometry(u.r, u.r, u.y1 - u.y0, 40, 1, true), new THREE.MeshBasicNodeMaterial({ color: 0xbfe6ff, transparent: true, opacity: 0.09, side: THREE.DoubleSide, depthWrite: false }));
       air.position.set(u.x, (u.y0 + u.y1) / 2, u.z);
       s.add(air);
     }
@@ -135,6 +136,7 @@ export class View {
       return mesh;
     });
     this.cars = rides.rides.map((r) => r.cars.map(() => {
+      if (r.spec.skin) { const c = trainCar(); s.add(c.group); return { g: c.group, doors: c.doors, roof: c.roof, walls: c.walls }; }
       const g = new THREE.Group();
       s.add(g);
       boxes(g, r.spec.car.boxes, deck);
@@ -182,13 +184,20 @@ export class View {
 
   /** draw the hero with their feet at `feet`, through `cam`, `k` of the way from the last tick to this one */
   draw(hero: Mover, feet: Vec, cam: Lens, k: number): void {
-    const then = new THREE.Quaternion();
+    const then = new THREE.Quaternion(), lens = new THREE.Vector3();
     this.rides.rides.forEach((r, i) => {
       r.cars.forEach(({ prev, pose }, c) => {
-        const { g, doors } = this.cars[i][c];
+        const { g, doors, roof, walls } = this.cars[i][c];
         g.position.set(prev.x + (pose.x - prev.x) * k, prev.y + (pose.y - prev.y) * k, prev.z + (pose.z - prev.z) * k);
         g.quaternion.set(prev.rot.x, prev.rot.y, prev.rot.z, prev.rot.w).slerp(then.set(pose.rot.x, pose.rot.y, pose.rot.z, pose.rot.w), k);
         doors.forEach((m, d) => { m.visible = !r.doorOpen[c][d]; });
+        // a rider is looked at from outside: the roof goes, and the side the eye is behind
+        if (roof) roof.visible = r.aboard === null;
+        if (walls) {
+          const x = r.aboard === null ? 0 : lens.set(cam.eye.x, cam.eye.y, cam.eye.z).sub(g.position).applyQuaternion(then.copy(g.quaternion).invert()).x;
+          walls.forEach((m, w) => { m.visible = (w ? -x : x) < r.spec.car.hx - 0.1; });
+          doors.forEach((m, d) => { if (!walls[r.spec.car.doors[d].x > 0 ? 0 : 1].visible) m.visible = false; });
+        }
       });
       r.gateOpen.forEach((open, g) => this.gates[i][g].forEach((m) => { m.visible = !open; }));
     });

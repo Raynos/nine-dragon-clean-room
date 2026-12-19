@@ -1,4 +1,5 @@
 // The square with its people, on the city's own ground; and the same people in a place that is nothing but its marks.
+import '../old-plan';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { PLAN } from '../../src/city/plan';
 import { CityQuery } from '../../src/city/query';

@@ -187,13 +187,13 @@ export class FightView {
   }
 
   private drawFoe(f: Foe, b: Body, dt: number): void {
-    const now = this.fight.time, act = f.act, k = f.kind;
+    const now = this.fight.time, act = f.act, k = f.kind, meant = f.awake; // (two who spar warn nobody)
     b.group.position.set(f.pos.x, f.pos.y, f.pos.z);
     b.lean.rotation.set(0, f.facing, 0);
     const lying = f.st === 'down' || f.st === 'fallen' || f.st === 'dead';
     const lit = this.flash.get(f) ?? 0;
     this.flash.set(f, lit - dt);
-    const t = act && !act.tell.struck ? tellProgress(act.tell, now) : 0;
+    const t = act && !act.tell.struck ? tellProgress(act.tell, now) : 0, hot = meant ? t : 0;
     // a kind that has bodies is a person or is not drawn: a stand-in only for somebody in the fight whom no body could be
     // found for, so that nothing unseen ever strikes
     const person = !!this.people?.has(k.id), real = (b.real = this.people?.of(f) ?? null), top = real ? real.tall * (f.rare ? 1.08 : 1) : k.height;
@@ -212,8 +212,8 @@ export class FightView {
       b.lean.position.y = lying ? k.radius : 0;
       if (f.st === 'dead') b.group.scale.setScalar(clamp(1.2 - f.stT, 0.01, 1));
       b.skin.emissive.setHex(lit > 0 ? HIT_FLASH.color : WARN);
-      b.skin.emissiveIntensity = lit > 0 ? HIT_FLASH.strength : t * t * 0.9;
-      b.arm.rotation.x = act && !act.tell.struck && act.a.strike !== 'shot' ? -1.5 * Math.min(1, t * 2) : act && act.t < 0.15 ? 0.5 : 0;
+      b.skin.emissiveIntensity = lit > 0 ? HIT_FLASH.strength : hot * hot * 0.9;
+      if (b.arm) b.arm.rotation.x = act && !act.tell.struck && act.a.strike !== 'shot' ? -1.5 * Math.min(1, t * 2) : act && act.t < 0.15 ? 0.5 : 0;
     }
     b.bar.visible = f.awake && f.alive && f.st !== 'fallen';
     b.bar.quaternion.copy(this.camera.quaternion);
@@ -222,7 +222,7 @@ export class FightView {
     b.fill.position.x = (-w * (1 - share)) / 2;
     const taken = this.fight.fighter.hookFoe === f;
     b.jade.visible = taken;
-    b.bang.visible = !!act && !act.tell.struck && act.a.strike !== 'call';
+    b.bang.visible = meant && !!act && !act.tell.struck && act.a.strike !== 'call';
     b.bang.quaternion.copy(this.camera.quaternion);
     b.bang.scale.setScalar(act?.tell.locked ? 1.5 : 1);
     b.jade.position.y = top + (b.bang.visible ? 1.5 : 0.75);
@@ -289,7 +289,7 @@ export class FightView {
     for (const f of fight.foes) { let b = this.bodies.get(f); if (!b) this.bodies.set(f, (b = this.body(f))); this.drawFoe(f, b, dt); }
     for (const [f, b] of this.bodies) if (!fight.foes.includes(f)) { this.scene.remove(b.group); this.bodies.delete(f); this.flash.delete(f); }
     this.people?.end(dt);
-    const tells = new Set(fight.foes.flatMap((f) => (f.act ? [f.act.tell] : [])));
+    const tells = new Set(fight.foes.flatMap((f) => (f.act && !f.sparring ? [f.act.tell] : [])));
     for (const t of tells) this.drawTell(t);
     for (const [t, m] of this.marks) if (!tells.has(t)) { this.scene.remove(m.base, m.fill, ...m.edges); this.marks.delete(t); }
 

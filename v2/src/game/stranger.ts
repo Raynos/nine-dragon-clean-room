@@ -69,6 +69,15 @@ export class Stranger {
       if (game.fight.hero.hook) { if (this.n % 30 === 0) hand.tap('grapple'); } else if (Math.hypot(t.at.x - h.x, t.at.z - h.z) > 3) this.toward(t.at, 0.6);
       return;
     }
+    // off the edge at it, the umbrella up, and folded over the place
+    const leap = game.leaping, hero = game.fight.hero;
+    if (leap && !hero.grounded) {
+      const far = Math.hypot(leap.x - h.x, leap.z - h.z);
+      this.toward(leap);
+      if (hero.st !== 'glide') { if (far > 5) hand.press('jump'); } else { hand.release('jump'); if (far < 4 && this.n % 30 === 0) hand.tap('jump'); }
+      return;
+    }
+    hand.release('jump');
     if (t.dist < 1.3) return;
     this.toward(t.go);
     // no nearer for a while: a jump at it, then a step to one side, then the other
@@ -82,14 +91,14 @@ export class Stranger {
     else if (game.time - this.aim.since > LOST) { this.lost.push({ at: { ...h }, step }); this.aim.since = game.time; }
     if ((this.aside -= M.tick) > 0) { hand.move.x = this.side; hand.move.y = 0.2; }
   }
-  private face(p: Vec, k = 0.12): void {
+  private face(p: Vec, k = 0.12, tilt = true): void {
     const h = this.game.fight.hero.pos, dx = p.x - h.x, dz = p.z - h.z;
     this.look.yaw += angDiff(this.look.yaw, Math.atan2(-dx, -dz)) * k;
-    this.look.pitch += (Math.max(-0.9, Math.min(0.9, Math.atan2(p.y - h.y - M.pivotTall, Math.hypot(dx, dz)))) - this.look.pitch) * k;
+    if (tilt) this.look.pitch += (Math.max(-0.9, Math.min(0.9, Math.atan2(p.y - h.y - M.pivotTall, Math.hypot(dx, dz)))) - this.look.pitch) * k;
   }
   private toward(p: Vec, k = 1): void {
     const h = this.game.fight.hero.pos, dx = p.x - h.x, dz = p.z - h.z, d = Math.hypot(dx, dz) || 1, { look, hand } = this;
-    if (d > 1) this.face({ x: p.x, y: h.y + M.pivotTall - 0.2 * d, z: p.z }, 0.1);
+    if (d > 1) this.face({ x: p.x, y: h.y + M.pivotTall - 0.2 * d, z: p.z }, 0.1, !this.cam); // (on the run the thumb turns the camera and leaves its tilt to itself)
     const s = Math.sin(look.yaw), c = Math.cos(look.yaw);
     hand.move.x = ((c * dx - s * dz) / d) * k; hand.move.y = ((-s * dx - c * dz) / d) * k;
   }

@@ -1,4 +1,5 @@
 // The quests as data: nothing in them may name a place, a person, a den or a line that is not there.
+import '../old-plan';
 import { MOMENTS } from '../../src/game/moments';
 import { describe, expect, it } from 'vitest';
 import { PLAN } from '../../src/city/plan';
@@ -20,7 +21,7 @@ import { CITY } from '../world/town';
 const ALL = [...MAIN, ...SIDES], steps = ALL.flatMap((q) => q.steps.map((s) => ({ q, s })));
 const flat = (b: Beat): LineRef[] => (typeof b === 'string' ? [b] : 'if' in b ? [...b.say, ...(b.or ?? [])] : b.choose.flatMap((c) => [c.say, ...(c.then ?? [])]));
 const lines = [
-  ...steps.flatMap(({ s }) => [...(s.start ?? []), ...(s.end ?? []), ...(s.goal.do === 'talk' ? s.goal.say.flatMap(flat) : s.goal.do === 'scene' ? s.goal.say : s.goal.do === 'fight' && s.goal.taunt ? [s.goal.taunt] : [])]),
+  ...steps.flatMap(({ s }) => [...(s.start ?? []), ...(s.end ?? []), ...(s.call ? [s.call.say] : []), ...(s.goal.do === 'talk' ? s.goal.say.flatMap(flat) : s.goal.do === 'scene' ? s.goal.say : s.goal.do === 'fight' && s.goal.taunt ? [s.goal.taunt] : [])]),
   ...PEOPLE.flatMap((p) => p.chat.flatMap((c) => c.say)),
 ];
 const places = (g: Goal): string[] => (g.do === 'go' || g.do === 'use' || g.do === 'look' ? [g.at] : g.do === 'carry' || g.do === 'ride' ? [g.to] : g.do === 'height' ? [g.as] : g.do === 'scene' && g.at ? [g.at] : []);
@@ -49,8 +50,7 @@ describe('the quests', () => {
     for (const l of lines) expect(words(l).text.length, l).toBeGreaterThan(1);
   });
   it('say every line that was recorded for them', () => {
-    // (the duel's two wait for the duel: take them out of here when it is built)
-    const said = new Set<string>([...lines, ...MOMENTS.flatMap((m) => [m.says, m.thanks, ...(m.nudge ? [m.nudge] : [])]), 'onlooker.noodles', 'boy.private']);
+    const said = new Set<string>([...lines, ...MOMENTS.flatMap((m) => (m.kind === 'duel' ? [m.says, m.dares] : [m.says, m.thanks, ...(m.nudge ? [m.nudge] : [])]))]);
     expect(Object.keys(QUEST_LINES).filter((l) => !said.has(l))).toEqual([]);
   });
   it('teach a way of moving each, and no two in a row alike', () => {

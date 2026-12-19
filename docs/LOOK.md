@@ -397,3 +397,86 @@ What still loses, against the painting: the paving is pale where the
 painting's is dark and mirror-wet; homes lack depth at the roofline and
 plants in the ground; far towers are mostly pale; two gates, the clock,
 the tea stall and the gate tower are still grey parts in materials.
+
+## A kept city in the sun (round 17)
+
+Jake's word on round 16 was "still grimy". By day the city is now kept:
+rust, peeling paint and chipped lacquer fall to a trace above 240 m, and
+the undercity keeps all of them (`kept` in `surface.ts`).
+
+- **Safari without WebGPU** returned 0 from every `sampler2DShadow` read
+  in the iPhone simulator, so the ground and the people stood in shade.
+  On the WebGL2 backend the sun's shadow is now compared by hand: plain
+  depth, four taps, blended (`compareByHand` in `render/view.ts`).
+- **Loading:** lights are on the mirror's layer, so a material is built
+  once and not once per light set; the sun's shadow is drawn once a
+  frame; the environment is captured from the far city and a plain
+  stand-in of the place. 17 fewer shaders are built before play.
+- **Materials:** sheet iron and rails are painted (cream, jade, cinnabar,
+  sky); iron in a block is painted plaster; concrete is warm. A sheet of
+  bars is one see-through quad (`MESH.bars`), so a rail hides no view.
+- **Light:** a street in shadow takes warm light from the sunlit walls
+  over it (`streetAt` in `day.ts`); the sky's fill is stronger and less
+  blue; the haze is warm; far towers are painted under the level where
+  the sun turns them white.
+- **Set pieces** (`look/pieces.ts`, on the Build's marks): trees with a
+  bent trunk and a crown of lumped leaf (`Geo.blob`), some in blossom;
+  the clock tower; Auntie Seven's tea stall; Train Street's iron gate
+  and the stone south gate (`portal`); the railway's girder and piers;
+  dragon posts, hand carts, benches, booths, the Station's name board
+  and post clock. All merge into the District's static mesh: no draws.
+- **Stone:** the paving is darker and warmer, damp over more of it, with
+  more standing water. A sheet lying on the floor is stone let into the
+  paving (`INLAY`), not cloth.
+- **Words:** turned boards keep their words; a shut gate says 此路不通;
+  the atlas packs tallest first, which made room for five new boards.
+- Washing is dyed a piece at a time; leaves are matt, wet or dry.
+
+| Phone 402x874, with the street's people | Draws | Triangles |
+|-----------------------------------------|-------|-----------|
+| First view, foot of road                | 76    | 0.46M     |
+| Heart, facing east                      | 115   | 0.72M     |
+| Heart, facing north                     | 125   | 0.80M     |
+| Train Street, under the deck            | 102   | 0.63M     |
+| Tea stall                               | 111   | 0.72M     |
+| The walk down the road, the most        | 120   | 0.75M     |
+
+Bench (60 s, processor slowed 4 times, phone size): 69 pipelines, none
+built in play, no frame over 50 ms (worst 50). Play starts after about
+9 s there; it was 10.7 s. Of that the look is about 2.1 s (sky and
+environment 0.85, shader warm-up 0.65, dressing 0.2 to 0.4, the look's
+own bakes 0.2). The rest is not the look's: the hero's face bake, the
+scenes, and the people's shaders behind the title. Nothing of the look
+moved into the site's build: its processor bakes are a third of a second
+in the simulator, less than the download a geometry file would cost.
+
+The film strip (`...-road-strip-phone.jpg`) is the bot's run down the
+Covered Road on the phone tier, a frame every half second straight off
+the canvas: 48 frames, 150 m. The temple and the gate are there from the
+first frame and nothing appears inside the picture.
+
+Own score against `docs/mockups/daylight/c-after-rain.jpg`
+(`r17-board.jpg`), out of ten, form first:
+
+| What                                     | Score | Why                    |
+|------------------------------------------|-------|------------------------|
+| Form of the Square's edge                | 4     | flat fronts, bare roofs|
+| Set pieces                               | 6     | built, still blocky    |
+| Stone                                    | 6     | wet, joints too faint  |
+| Light and openness                       | 7     | sunny, open sky        |
+| Colour of walls and accents              | 5     | pale, few accents      |
+| Far city                                 | 4     | plain painted boxes    |
+| Plants                                   | 3     | pots only, no climbers |
+
+What still loses: the homes round the Square have no depth at the
+roofline, no plants spilling from balconies, few awnings and signs at
+street level; the far towers are plain boxes with no terraces or green;
+the painting's stone has strong warm highlights and dark joints where
+ours is an even pale mirror; trees are lumps without leaves' edge; the
+Covered Road's paving is dry and grey beside the Square's wet stone; the
+gate tower, kiosk, shops and stairs of the Station are still grey parts
+in materials.
+
+Not checked: a real iPhone older than WebGPU (the simulator only). The
+time to play was measured on a machine other agents were loading: runs
+of the same build gave 9.0 s and 13.9 s, so read it as about 9 at best.

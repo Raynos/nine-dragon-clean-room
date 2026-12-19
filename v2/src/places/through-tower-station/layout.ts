@@ -164,7 +164,8 @@ function line(b: Build): void {
   // one beam, 6 m over the road, from the Square through the hole to its buffers in the back court: this is the end of the line
   const end = BACK[0] + 3;
   b.mark({ kind: 'line', at: [MID, G, (end + STREET[1]) / 2], yaw: 0, size: [1.2, LINE - G, STREET[1] - end], id: 'line' }, () => {
-    b.box('metal', [MID - 0.6, MID + 0.6], [LINE - 1.6, LINE], [end, STREET[1]]);
+    // (felt a hand lower than it is seen: whoever stands on the middle line of a car must stand on the car)
+    b.box('metal', [MID - 0.6, MID + 0.6], [LINE - 0.3, LINE], [end, STREET[1]], { soft: true }); b.box('metal', [MID - 0.6, MID + 0.6], [LINE - 1.6, LINE - 0.3], [end, STREET[1]]);
     b.box('trim', [MID - 0.66, MID + 0.66], [LINE - 0.5, LINE - 0.3], [end, STREET[1]], { soft: true });
   });
   b.mark({ kind: 'buffer', at: [MID, LINE, end + 0.6], yaw: 0, size: [2.4, 1.6, 1.2], id: 'buffer' }, () => { b.box('red', [MID - 1.2, MID + 1.2], [LINE - 1.8, LINE + 1.5], [end - 0.4, end + 0.8]); b.box('sign', [MID - 0.9, MID + 0.9], [LINE + 0.3, LINE + 1.1], [end + 0.8, end + 0.84], { soft: true }); });
@@ -275,9 +276,11 @@ function tower(b: Build): void {
   // the platform hall: a platform each side of the line, 6 m up; the road goes on under them to the back court
   for (const [x, edge] of [[[ROAD[0], MID - 1.7], MID - 1.7], [[MID + 1.7, ROAD[1]], MID + 1.7]] as const) {
     b.box('slab', x, [LINE - 0.5, LINE], [z0 - 2.7, z1 + 2.7]);
-    b.box('ochre', [edge - 0.15, edge + 0.15], [LINE, LINE + 0.02], [z0, z1], { soft: true });
+    // (the train is 3 m wide: nothing of the platform is nearer than 1.7 m to the middle of the line, and its rails stand 1.8 m off)
+    const off = Math.sign(edge - MID), back = edge + off * 0.14;
+    b.box('ochre', [Math.min(edge, edge + off * 0.3), Math.max(edge, edge + off * 0.3)], [LINE, LINE + 0.02], [z0, z1], { soft: true });
     // (the landings before and behind the tower have a rail; the platform's own edge has none)
-    for (const [z, out] of [[z1 + 2.64, z1], [z0 - 2.64, z0]] as const) { b.rail([x[0], LINE, z], [x[1], LINE, z]); b.rail([edge - Math.sign(edge - MID) * 0.06, LINE, z], [edge - Math.sign(edge - MID) * 0.06, LINE, out]); }
+    for (const [z, out] of [[z1 + 2.64, z1], [z0 - 2.64, z0]] as const) { b.rail([off > 0 ? back : x[0], LINE, z], [off > 0 ? x[1] : back, LINE, z]); b.rail([back, LINE, z], [back, LINE, out]); }
   }
   // four stairs along its faces, from the corners up to the landings
   for (const side of [[z1 + 0.1, z1 + 2.7], [z0 - 2.7, z0 - 0.1]] as const) {

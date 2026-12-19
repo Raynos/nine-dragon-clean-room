@@ -200,8 +200,7 @@ function trainStreet(b: Build): void {
   const { top, wide, x, z, turn, platform } = BEAM, low = top - 1.2, track: P3[] = [[x, top, Z0], ...[1, 2, 3, 4, 5, 6].map((k): P3 => { const a = (k / 6) * (Math.PI / 2); return [x - turn + Math.cos(a) * turn, top, Z0 + Math.sin(a) * turn]; }), ...LINE.slice(2, 5)];
   for (let i = 1; i < track.length; i++) { const [p, q] = [track[i - 1], track[i]]; b.beam('metal', [p[0], p[1] - 0.6, p[2]], [q[0], q[1] - 0.6, q[2]], wide, 1.2, { soft: true }); }
   for (const [px, pz] of [[x - 4, -42.2], [6.4, z]]) b.drum('slab', px, [F, low], pz, 0.55);
-  const car = (p: P3, q: P3): void => { b.beam('red', [p[0], top + 0.75, p[2]], [q[0], top + 0.75, q[2]], 2.5, 1.3, { soft: true }); b.beam('cold', [p[0], top + 1.9, p[2]], [q[0], top + 1.9, q[2]], 2.4, 1, { soft: true }); b.beam('cloth', [p[0], top + 2.7, p[2]], [q[0], top + 2.7, q[2]], 2.5, 0.6, { soft: true }); };
-  car([8.4, top, z], [19.6, top, z]);
+  // (the train that runs on it is world/open-rides.ts)
   // the platform, and the red lift up to it
   b.box('slab', [platform[0], platform[1] - 3], [top - 0.4, top], [-46.6, z - 1.4]); b.box('metal', [platform[0], platform[1] - 3], [top + 4, top + 4.2], [-46.6, z + 1.4]); for (const u of [platform[0] + 0.3, platform[1] - 3.3]) b.box('trim', [u - 0.15, u + 0.15], [F, top + 4], [-46.5, -46.2]);
   b.mark({ kind: 'lift', at: [10, F, -47.2], yaw: 0, size: [3, 7, 2], id: 'station' }, () => { b.box('metal', [8.5, 11.5], [F, top], [-49.4, -46.4]); b.box('red', [8.9, 11.1], [F, F + 3], [-46.4, -46.3], { soft: true }); b.box('sign', [8.5, 11.5], [F + 3.4, F + 4.6], [-46.4, -46.25], { soft: true }); });

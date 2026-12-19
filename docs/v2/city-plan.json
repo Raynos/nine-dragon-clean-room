@@ -152,7 +152,7 @@
     { "id": "spire", "say": "The Spire stands north of the Square and is sunlit on the sides the open city sees. From any open place it tells you where home is." },
     {
       "id": "three-sounds",
-      "say": "Three sounds at three heights. The pumps beat at the bottom, once every two seconds. The monorail rumbles at 270 to 285 m. The wind and the Spire's chime are at the top."
+      "say": "Three sounds at three heights. The pumps beat at the bottom, once every two seconds. The monorail rumbles at 265 to 275 m. The wind and the Spire's chime are at the top."
     },
     { "id": "metres", "say": "Every stair head, lift door and pipe collar carries its height in metres, painted in white. 262 is home." },
     { "id": "home-mark", "say": "A small cinnabar gate mark at every junction points the short way back to Dragon Gate Square." },
@@ -244,20 +244,27 @@
       "kind": "set",
       "band": "maze",
       "levels": [2, 4],
-      "box": { "min": [-55, 205, 112], "size": [30, 85, 123] },
-      "heart": [-40, 231, 170],
+      "box": { "min": [-55, 205, 112], "size": [30, 85, 136] },
+      "heart": [-40, 230, 157],
       "landmark": { "name": "red lanterns down the whole stair", "at": [-40, 240, 195] },
       "idea": "One straight stair street, eighteen flights, from the sun at the top to the steam at the bottom.",
       "do": "Race the Visors down it. A shop on every landing: cobbler, barber, herbalist.",
-      "shape": "A stair street 30 m wide and 113 m long that falls 41 m down the east edge of Sun Bay: houses on your left going down, the whole sunny bay on your right.",
-      "zones": ["Head", "Barber's Landing", "Bridge House", "Long Landing", "Herbalist", "Foot"],
+      "shape": "One stair 14 m wide, dead straight, from the train's platform at 265 m to the Head at 249 m and the Water Gate at 211 m, down the east edge of Sun Bay: houses on your right going down, the goods funicular and the whole sunny bay on your left. Three landings, one thing on each. Red hook poles pull you back up. As built in v2/src/places/eighteen-steps.",
+      "zones": ["Station", "Head", "Barber's Landing", "Long Landing", "Cobbler's Landing", "Bridge House", "Foot"],
       "above": ["dragon-gate-square"],
       "below": ["taiping-ward"],
       "beside": [],
       "part": "deck",
-      "light": { "ground": [{ "y": 215, "x": [-55, -25], "z": [112, 150] }, { "y": 231, "x": [-55, -25], "z": [150, 195] }, { "y": 250, "x": [-55, -25], "z": [195, 235] }] },
-      "lit": 92,
-      "sky": 53.8
+      "light": {
+        "ground": [
+          { "y": 216, "x": [-55, -25], "z": [112, 150] },
+          { "y": 235, "x": [-55, -25], "z": [150, 197] },
+          { "y": 249, "x": [-55, -25], "z": [197, 210] },
+          { "y": 265, "x": [-55, -25], "z": [210, 248] }
+        ]
+      },
+      "lit": 95,
+      "sky": 52.3
     },
     {
       "id": "taiping-ward",
@@ -302,18 +309,31 @@
       "band": "maze",
       "levels": [5, 6],
       "box": { "min": [-200, 182, -80], "size": [130, 63, 97] },
-      "heart": [-125, 187, -20],
+      "heart": [-125, 187, -18.4],
       "landmark": { "name": "the Dial, an 8 m brass gauge on the red trunk", "at": [-125, 205, -30] },
       "idea": "The city's pipes, as thick as houses, with families living in the gaps.",
       "do": "Shut two valves, climb the trunks between steam blasts, beat the Neon Hawk.",
-      "shape": "A hall of upright trunks; its whole south face is open pipework onto Taiping's canyon.",
-      "zones": ["Lantern Landing", "Gauge Yard", "Warm Row", "Valve Floor", "Trunk Shaft", "Pipe Gate"],
+      "shape": "One red pipe as thick as a house, followed from daylight to daylight: in over the canyon to the yard under the Dial, along Trunk Street on the roofs of the houses, and up the Vein Well into the sky.",
+      "zones": ["Pipe Gate", "Gauge Yard", "Trunk Street", "Warm Row", "Gas Main", "Well Stair"],
       "above": ["west-market"],
       "below": ["temple-street"],
       "beside": ["taiping-ward"],
       "part": "shade",
-      "lit": 13,
-      "sky": 4.9
+      "light": {
+        "ground": [{ "y": 187, "x": [-190, -106], "z": [-30, 10] }],
+        "open": [
+          { "min": [-136, 187, -30], "size": [30, 35, 34] },
+          { "min": [-128, 182, 4], "size": [58, 63, 13] },
+          { "min": [-160, 187, -30], "size": [24, 21, 22] },
+          { "min": [-155, 187, -8], "size": [12, 5, 9] },
+          { "min": [-190, 187, -30], "size": [30, 19, 10] },
+          { "min": [-190, 187, -20], "size": [30, 58, 30] },
+          { "min": [-190, 242, 10], "size": [5, 3, 7] }
+        ],
+        "say": "Built by hand. Dark in the middle, with the sky at both ends: over the canyon at the gate, and up the Vein Well at the street's far end. Its lamps light the way between."
+      },
+      "lit": 9,
+      "sky": 0.9
     },
     {
       "id": "pear-garden",
@@ -694,7 +714,7 @@
       "kind": "cut",
       "cut": true,
       "box": { "min": [-250, 215, 140], "size": [195, 25, 110] },
-      "shows": "Roof gardens and laundry in full sun. It comes right up to Eighteen Steps, so from the third flight down the bay is open on your right."
+      "shows": "Roof gardens and laundry in full sun. It comes right up to Eighteen Steps, so from the third flight down the bay is open on your left."
     },
     { "id": "sun-bay-190", "name": "Sun Bay, the third terrace", "kind": "cut", "cut": true, "box": { "min": [-250, 190, 175], "size": [100, 25, 75] }, "shows": "" },
     {
@@ -771,15 +791,15 @@
       "h": 7,
       "ways": "both",
       "a": { "d": "dragon-gate-square", "at": [30, 262, 50], "turns": 1, "via": [30, 262, 14] },
-      "b": { "d": "eighteen-steps", "at": [-25, 253, 222] },
+      "b": { "d": "eighteen-steps", "at": [-25, 249, 203.6] },
       "what": "A dyers' street: cloth hung to dry the whole way, dripping colour.",
-      "first": "The Head: the monorail stop, the South gate ahead on the left. The stair drops away behind your right shoulder, lanterns all the way down, Sun Bay wide open beyond it.",
+      "first": "The Head: Sun Bay wide open straight ahead, the train's green ring up on your left, and the great stair dropping away on your right, lanterns all the way down.",
       "back": "The back of the temple and the square's south door.",
-      "len": 181,
-      "secs": 29,
-      "secsBack": 29,
-      "arrive": { "bearing": 198, "compass": "south", "pitch": -3 },
-      "arriveBack": { "bearing": 18, "compass": "north", "pitch": 3 }
+      "len": 164,
+      "secs": 26,
+      "secsBack": 26,
+      "arrive": { "bearing": 200, "compass": "south", "pitch": -5 },
+      "arriveBack": { "bearing": 20, "compass": "north", "pitch": 5 }
     },
     {
       "id": "water-gate",
@@ -803,12 +823,12 @@
       "id": "pipe-bridge",
       "name": "The Pipe Bridge",
       "kind": "door",
-      "w": 3,
+      "w": 5,
       "h": 6,
       "ways": "both",
-      "a": { "d": "taiping-ward", "at": [-114, 187, 17], "turns": 1, "via": [-113, 194, 62] },
-      "b": { "d": "dragon-vein", "at": [-114, 187, 17] },
-      "what": "A 3 m bridge beside three red pipes, across the Vein canyon. As built.",
+      "a": { "d": "taiping-ward", "at": [-113, 187, 17], "turns": 1, "via": [-113, 194, 62] },
+      "b": { "d": "dragon-vein", "at": [-113, 187, 17] },
+      "what": "A bridge 6 m wide beside three red pipes, across the Vein canyon. As built.",
       "first": "The Dial, an 8 m brass gauge on the red trunk, straight ahead through the steam.",
       "back": "Tea lamps in the Vein gallery and, behind them, the Noodle Court's light.",
       "len": 0,
@@ -826,7 +846,7 @@
       "ways": "both",
       "a": { "d": "dragon-vein", "at": [-175, 187, -5] },
       "b": { "d": "west-market", "at": [-175, 250, -5], "turns": 1, "via": [-170, 262, 0] },
-      "what": "Steam vents fire in turn and lift a glide; pipe ladders beside them. Down is a dive.",
+      "what": "A vent's steam lifts a glide; the Well Stair goes up round it. Down is a dive.",
       "first": "You rise through the market's floor by Goldfish Steps, into the sun.",
       "back": "Red trunks and white steam, the Dial's face below.",
       "len": 63,
@@ -837,21 +857,21 @@
     },
     {
       "id": "ramp-foot",
-      "name": "The last turns of the ramp",
-      "kind": "ramp",
-      "w": 6,
+      "name": "The Well Stair",
+      "kind": "stair",
+      "w": 5,
       "h": 5,
       "ways": "both",
       "secs": 25,
       "secsBack": 20,
-      "a": { "d": "west-market", "at": [-195, 250, 20], "turns": 1, "via": [-195, 262, 40] },
-      "b": { "d": "dragon-vein", "at": [-195, 240, 10] },
-      "what": "The car park's spiral keeps going two turns below the market, into the pipes.",
-      "first": "The Pipe Gate: a wall of valves, warm air.",
-      "back": "The Chop Shop's sparks and the ramp winding up.",
-      "len": 14,
-      "arrive": { "bearing": 0, "compass": "north", "pitch": -45 },
-      "arriveBack": { "bearing": 180, "compass": "south", "pitch": 45 },
+      "a": { "d": "west-market", "at": [-187.6, 250, 22], "turns": 1, "via": [-187.6, 262, 40] },
+      "b": { "d": "dragon-vein", "at": [-187.6, 244.7, 14] },
+      "what": "From the middle of the car park's spiral one stair goes down under the market, then four flights round the Vein Well with the sky over them.",
+      "first": "The Vein, red and as thick as a house, down the middle of the shaft.",
+      "back": "The great lantern, and the ramp winding up round it.",
+      "len": 10,
+      "arrive": { "bearing": 0, "compass": "north", "pitch": -34 },
+      "arriveBack": { "bearing": 180, "compass": "south", "pitch": 34 },
       "time": [25, 20]
     },
     {
@@ -1299,12 +1319,12 @@
       "name": "The monorail",
       "loop": false,
       "y": 274,
-      "say": "One line, in the open air. It starts at its buffers in the Station's back court, runs through the hole in the tower and low down Train Street, 6 m over the road, turns west in the Square, and climbs to its viaduct for West Market and the Head of Eighteen Steps. A ride that takes real time, never a jump.",
+      "say": "One line, in the open air. It starts at its buffers in the Station's back court, runs through the hole in the tower and low down Train Street, 6 m over the road, turns west in the Square, climbs to its viaduct for West Market, and comes down over Sun Bay to its buffers at the top of Eighteen Steps. A ride that takes real time, never a jump.",
       "stops": [
         { "d": "through-tower-station", "at": [31, 268, -171], "via": [[31, 268, -50], [21, 268, -40]] },
         { "d": "dragon-gate-square", "at": [16, 268, -40], "via": [[-4, 268, -40], [-60, 271, -24], [-97, 272.6, -6], [-141, 274, 3]] },
-        { "d": "west-market", "at": [-141, 274, 33], "via": [[-141, 274, 78], [-100, 278, 136]] },
-        { "d": "eighteen-steps", "at": [-40, 284, 225] }
+        { "d": "west-market", "at": [-141, 274, 33], "via": [[-141, 274, 78], [-100, 270.6, 136], [-80, 266.1, 228], [-66, 265, 245]] },
+        { "d": "eighteen-steps", "at": [-40, 265, 245] }
       ],
       "viaduct": true
     },
@@ -1606,15 +1626,15 @@
     },
     {
       "from": "eighteen-steps",
-      "eye": [-40, 232.6, 170],
+      "eye": [-40, 231.6, 157],
       "to": "taiping-ward",
       "target": [-40, 214, 105],
       "through": [],
       "mark": "the Water Gate's drips",
       "bearing": 0,
       "compass": "north",
-      "elev": -16,
-      "dist": 68
+      "elev": -19,
+      "dist": 55
     },
     {
       "from": "dragon-vein",
@@ -1781,15 +1801,15 @@
     },
     {
       "from": "eighteen-steps",
-      "eye": [-40, 232.6, 170],
+      "eye": [-40, 231.6, 157],
       "to": "spire-foot",
       "target": [60, 490, -95],
       "through": [],
       "mark": "the Spire over the roofs, behind you as you go down",
-      "bearing": 21,
+      "bearing": 22,
       "compass": "north",
-      "elev": 42,
-      "dist": 383
+      "elev": 44,
+      "dist": 375
     },
     {
       "from": "hanging-wall",
@@ -2255,8 +2275,7 @@
       [-13, 39, 8.5, 21],
       [-13, 50.5, 8.5, 17.5],
       [-13, 65, 20, 21],
-      [-13, 91, 8.5, 21],
-      [-13, 102.5, 8.5, 21],
+      [-13, 91, 20, 17.5],
       [-13, 117, 20, 21],
       [-13, 143, 20, 10.5],
       [-13, 169, 20, 14],

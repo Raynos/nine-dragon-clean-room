@@ -211,7 +211,7 @@ function vein(b: Build): void {
     fence(b, [jx - half, LOW, end - 0.3], [jx + half, LOW, end - 0.3], 50);
     b.box('bars', [jx - half + 0.2, jx + half - 0.2], [LOW + 0.1, LOW + 3.4], [end - 0.2, end - 0.16], { soft: true }); for (const y of [0.15, 1.7, 3.3]) b.box('metal', [jx - half + 0.2, jx + half - 0.2], [LOW + y, LOW + y + 0.12], [end - 0.24, end - 0.1], { soft: true }); b.box('sign', [jx - 1.1, jx + 1.1], [LOW + 1.9, LOW + 2.7], [end - 0.16, end - 0.02], { soft: true });
     b.box('slab', [jx - half, jx + half], [LOW - 0.6, LOW], [4, end - 0.4], { soft: true });
-    for (const [x, r] of [[-108.6, 1.5], [-104.4, 1.2], [-100.8, 1.5]] as const) { b.drum('red', x, [168, TOP], 10, r, { soft: true }); for (let y = 176; y < TOP; y += 12) b.drum('trim', x, [y, y + 0.8], 10, r + 0.2, { soft: true }); }
+    for (const [x, r] of [[-107, 1.5], [-103.4, 1.2], [-99.6, 1.5]] as const) { b.drum('red', x, [168, TOP], 10, r, { soft: true }); for (let y = 176; y < TOP; y += 12) b.drum('trim', x, [y, y + 0.8], 10, r + 0.2, { soft: true }); }
     const [dx, dy, dz] = VEIN_JOIN.dial; b.beam('gold', [dx, dy, dz], [dx + 0.4, dy, dz + 1], 8, 8, { drum: true, soft: true }); b.beam('sign', [dx + 0.4, dy, dz + 1], [dx + 0.5, dy, dz + 1.2], 6.8, 6.8, { drum: true, soft: true }); b.beam('red', [dx + 0.6, dy - 0.4, dz + 1.3], [dx + 2, dy + 2.2, dz + 0.9], 0.4, 0.2, { soft: true }); b.drum('red', dx, [168, TOP], dz - 3, 3, { soft: true });
     const soft = { soft: true }; b.box('slab', [-133, -70], [TOP, TOP + 0.5], [-36, 1], soft); b.box('slab', [-133, -70], [168, 168.5], [-34, end - 1], soft);
     b.homes(Z(-132, 1), [-34, 17], 176, ['wwBwwPwwBwwPww', 'BwwPwwBwwPwwBw', 'wwBwwPwwBwwPww', 'BwwPwwBwwPwwBw', 'wwBwwPwwBwwPww', 'BwwPwwBwwPwwBw', 'wwBwwPwwBwwPww', 'BwwPwwBwwPwwBw'], { back: 0.2, to: TOP, seed: 773, tint: 'red', shade: 'ochre', pipes: false });
@@ -245,6 +245,8 @@ function fill(b: Build): void {
     b.beam('wood', p(-1, 0.6), p(1, 0.6), 1, 0.4); b.beam('wood', p(-1, 0.2), p(1, 0.2), 0.7, 0.4);
     for (const [u, k] of [[-0.66, 0], [0, 1], [0.66, 2]] as const) b.beam((i % 2 ? ['red', 'ochre', 'plant'] : ['rose', 'plant', 'blush'])[k] as Shade, p(u - 0.3, 0.97), p(u + 0.3, 0.97), 0.86, 0.34, { soft: true });
   }));
+  // the fortune teller, against the stair
+  b.mark({ kind: 'fortune-teller', at: [-47.6, F, 82], yaw: -Math.PI / 2, size: [2.6, 3, 2], id: 'fortune-teller' }, () => { b.box('red', [-48.3, -47.5], [F, F + 0.8], [81.1, 82.9]); b.box('gold', [-48.1, -47.7], [F + 0.8, F + 1.1], [81.3, 81.6], { soft: true }); b.beam('rose', [-46.1, F + 3, 82], [-48.8, F + 2.6, 82], 2.8, 0.07, { soft: true }); b.box('sign', [-48.7, -48.5], [F + 1.7, F + 2.5], [80.7, 81.1], { soft: true }); b.box('wood', [-47.1, -46.6], [F, F + 0.46], [81.6, 82.4]); });
   // the shrine under the terrace, and the water that gives the corner its name
   b.mark({ kind: 'shrine', at: [-57, F, 93], yaw: Math.PI, size: [2.4, 2.8, 1], id: 'court-shrine' }, () => { b.box('red', [-58.2, -55.8], [F, F + 0.9], [92.8, 93.9]); b.box('ember', [-57.7, -56.3], [F + 0.9, F + 2], [93.5, 93.8], { soft: true }); b.box('red', [-58.5, -55.5], [F + 2.3, F + 2.6], [92.6, 93.9], { soft: true }); b.drum('gold', -57, [F + 0.9, F + 1.2], 93.1, 0.2, { soft: true }); });
   for (let i = 0; i < 9; i++) b.box('cold', [-53.6 + i * 0.7, -53.57 + i * 0.7], [F + 0.1, F + 7 + (i % 3)], [91.5 + (i % 2) * 0.5, 91.53 + (i % 2) * 0.5], { soft: true }); b.box('cold', [-54, -47.6], [F, F + 0.035], [90.6, 93], { soft: true });

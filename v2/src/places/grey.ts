@@ -33,7 +33,7 @@ export class Grey {
       let g = blocks.get(key); if (!g) blocks.set(key, (g = { at: [], n: [], c: [], k: [], idx: [] }));
       if (p.rot) q.set(p.rot.x, p.rot.y, p.rot.z, p.rot.w); else q.identity();
       // (no two neighbours quite the same, or a wall of homes is one flat sheet)
-      const pick = Math.abs(Math.sin(p.x * 41.3 + p.y * 17.1 + p.z * 63.9) * 9177.3) % 1, dye = DYE[p.shade]; c.set(dye ? dye[Math.floor(pick * dye.length)] : TONE[p.shade]).multiplyScalar((GAIN[p.shade] ?? 1) * (0.93 + (Math.abs(Math.sin(p.x * 12.9 + p.y * 78.2 + p.z * 37.7) * 43758.5) % 1) * 0.12));
+      const pick = Math.abs(Math.sin(p.x * 41.3 + p.y * 17.1 + p.z * 63.9) * 9177.3) % 1, dye = p.drum && p.shade === 'red' ? undefined : DYE[p.shade]; c.set(dye ? dye[Math.floor(pick * dye.length)] : TONE[p.shade]).multiplyScalar((GAIN[p.shade] ?? 1) * (0.93 + (Math.abs(Math.sin(p.x * 12.9 + p.y * 78.2 + p.z * 37.7) * 43758.5) % 1) * 0.12));
       const put = (): number => { g.at.push(v.x + p.x, v.y + p.y, v.z + p.z); g.n.push(w.x, w.y, w.z); g.c.push(c.r, c.g, c.b); g.k.push(PANES.has(p.shade) && !p.drum ? 1 : 0); return g.at.length / 3 - 1; };
       this.counts.parts++;
       if (p.drum) { for (let i = 0; i < dp.count; i++) { v.fromBufferAttribute(dp, i).multiply(w.set(p.hx * 2, p.hy * 2, p.hz * 2)).applyQuaternion(q); w.fromBufferAttribute(dn, i).applyQuaternion(q); g.idx.push(put()); } continue; }

@@ -11,20 +11,24 @@ import type { Mover } from '../actors/mover';
 import type { PageSound } from '../audio/page';
 import { linesAhead } from '../audio/voices/ahead';
 import { LINES, type LineId } from '../audio/voices/lines';
-import { PLAN } from '../city/plan';
+import { fetchPlan, heldPlan } from '../city/held';
 import { AimHelp } from '../combat/aim';
 import { Framing } from '../combat/framing';
 import { ArenaHud } from '../combat/hud';
 import { Kit } from '../combat/kit';
 import { fightLens } from '../combat/lens';
 import { FightView } from '../combat/view';
+export { gang } from '../combat/bodies';
 import type { Vec } from '../core/hook';
 import type { Input } from '../core/input';
 import type { Place } from '../core/place';
 import type { Rides } from '../core/rides';
+import { setWet } from '../hero/materials';
 import { angDiff, damp } from '../core/rng';
 import { CityNav } from '../foes/city-nav';
+import { COURIER_OUTFIT } from '../hero/garments';
 import { create } from '../hero/hero';
+import { headFor } from '../heads/heads';
 import type { CityDress } from '../look/city';
 import { M } from '../metrics';
 import type { Town } from '../town/town';
@@ -62,7 +66,7 @@ export const played = (q: URLSearchParams): boolean => !['still', 'walk', 'at'].
 export interface Begin { /** the hand-built city the game is played in; null: the old one, off the plan */ hand: HandCity | null; shade: Shade | null; cols: Columns | Nav; save: GameSave | undefined; spawn: Vec; test: string; /** null: this game is not kept */ keeper: Keeper | null; back: boolean }
 export async function begin(q: URLSearchParams): Promise<Begin> {
   // (?old=1: the city off the plan, until every District of the slice is built by hand)
-  const sunny = q.get('old') === '1' ? null : await openSunny(), hand = sunny?.city ?? null, plan = sunny ? null : groundOfCity(PLAN), cols = sunny?.nav ?? plan!, id = q.get('quest'), test = id ? testSave(id) : null, nav = sunny?.nav ?? CityNav.all(plan!);
+  const sunny = q.get('old') === '1' ? null : await openSunny(), hand = sunny?.city ?? null, plan = sunny ? null : groundOfCity((await fetchPlan()).PLAN), cols = sunny?.nav ?? plan!, id = q.get('quest'), test = id ? testSave(id) : null, nav = sunny?.nav ?? CityNav.all(plan!);
   const keeper = id || q.get('bot') === '1' ? null : new Keeper();
   if (q.get('new') === '1') {
     keeper?.forget();
@@ -83,7 +87,7 @@ export function choices(b: Begin, q: URLSearchParams, start: () => void): Choice
     location.replace(url);
   };
   if (!b.back) return [{ name: 'New game', under: b.test, go: start }];
-  const level = b.save!.progress.level, home = (b.hand?.places ?? PLAN.districts).find((d) => d.id === districtOf(b.save!.spot.on));
+  const level = b.save!.progress.level, home = (b.hand?.places ?? heldPlan()?.PLAN.districts ?? []).find((d) => d.id === districtOf(b.save!.spot.on));
   return [{ name: 'Continue', under: `Level ${level}${home ? `, ${home.name}` : ''}`, go: start }, { name: 'New game', sure: `Yes, forget level ${level}`, go: fresh }];
 }
 
@@ -119,10 +123,10 @@ export class Play {
     this.warmUp = new WarmUp(scene, () => this.fightView.stock());
     this.fightHud = new ArenaHud(fight, camera, true);
     // the real Courier, dressed city or grey
-    const { view, dress, phone } = s, body = dress?.body ?? create({}, 1, phone ? 'heroPhone' : 'hero');
+    const { view, dress, phone } = s, tier = phone ? 'heroPhone' : 'hero', body = dress?.body ?? create({}, 1, tier, { head: headFor({ params: {}, seed: 1, tier, outfit: COURIER_OUTFIT }) });
     if (!dress) view.setBody(body.group);
-    this.body = new CourierBody(body, hero, fight);
-    view.onPose = (m, feet) => { dress?.walked(feet, m.grounded); const lens = this.seen!, acted = this.scenes.draw(this.dt, this.k, feet, lens); this.body.draw(this.paused ? 0 : this.dt, feet, acted); };
+    this.body = new CourierBody(body, hero, fight, s.rides, () => this.game.passing.look);
+    view.onPose = (m, feet, _shown, k) => { dress?.walked(feet, m.grounded); const lens = this.seen!, acted = this.scenes.draw(this.dt, this.k, feet, lens); this.body.draw(this.paused ? 0 : this.dt, feet, acted, k); };
     this.scenes = new CityScenes({ game: this.game, scene, place: s.place, hero, cam, rides: s.rides, sound: s.sound, dress, phone, town: s.town, busy: () => !!(this.hints?.now || this.game.saying || this.game.box || this.game.prompt) });
     this.grow = new GrowView(scene);
     this.moments = new MomentView(scene, this.game, phone, (x, z, y) => { const h = s.place.phys.cast(x, y + 1.2, z, 0, -1, 0, 4, G_WORLD); return h ? y + 1.2 - h.t : y; });
@@ -141,7 +145,8 @@ export class Play {
     });
     this.game.on((e) => {
       if (e.type === 'coins') this.hud.coin();
-      if (e.type === 'startle') s.town?.notice(e.at);
+      if (e.type === 'startle') s.town?.notice(e.at, e.secs);
+      if (e.type === 'train') s.sound.audio.play('monorail_pass', { pos: e.at });
       if (e.type === 'out') console.info(`get me out: from ${[e.from.x, e.from.y, e.from.z].map((v) => v.toFixed(1)).join(', ')} to ${e.street}`);
       const { audio } = s.sound;
       if (e.type === 'level') {
@@ -230,8 +235,19 @@ export class Play {
     cam.arm = fightLens(cam, this.s.place.phys, feet, aspect, f.fp, f.sights);
     return arm;
   }
+  /** the train's own noise: under the feet, or going by */
+  private rumble(): void {
+    const h = this.s.hero.pos;
+    for (const r of this.s.rides.rides) {
+      if (r.spec.skin !== 'train') continue;
+      const d = r.aboard !== null ? 0 : Math.min(...r.cars.map(({ pose: p }) => Math.hypot(p.x - h.x, p.y - h.y, p.z - h.z))), fast = Math.min(1, r.v / M.railSpeed);
+      this.s.sound.audio.loop('monorail', this.paused ? 0 : 0.55 * fast * Math.max(0, 1 - d / 60) ** 2, 0.7 + 0.45 * fast);
+    }
+  }
   draw(dt: number): void {
     const { cam } = this.s;
+    this.rumble();
+    setWet(this.s.sound.wet);
     this.fightView.draw(dt, cam);
     this.folk.draw(cam.eye, this.s.hero);
     this.grow.draw(this.paused ? 0 : dt, this.s.hero.pos);

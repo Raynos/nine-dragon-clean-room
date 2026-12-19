@@ -24,9 +24,11 @@ const VISITED: ReadonlySet<SpotDoing> = new Set<SpotDoing>(['buy', 'bow']);
 /** the seat the sitting pose is made for (m), how far a lion's ground is kept free, and how wide it dances */
 export const HAND = 1.3;
 const SEAT = 0.46, FREE = 4, DANCE = 5;
-const RUNS: Record<'children' | 'thief and guard', { pace: number; apart: number; who: readonly { kind: Kind; carries?: Job }[] }> = {
+const RUNS: Record<'children' | 'thief and guard' | 'bicycles', { pace: number; apart: number; who: readonly { kind?: Kind; voice?: StreetVoiceId; carries?: Job }[] }> = {
   children: { pace: 3.1, apart: 0.75, who: [{ kind: 'child' }] },
   'thief and guard': { pace: 4.5, apart: 1.5, who: [{ kind: 'thief', carries: 'parcel' }, { kind: 'guard' }] },
+  // (`apart` is nothing here: they are spread all along it)
+  bicycles: { pace: 3.4, apart: 0, who: [{ voice: 'skewer', carries: 'ride' }, { voice: 'shop', carries: 'ride' }, { voice: 'tiles', carries: 'ride' }, { voice: 'porter', carries: 'ride' }] },
 };
 
 const vec = (p: At): Vec => ({ x: p[0], y: p[1], z: p[2] });
@@ -43,7 +45,7 @@ export function settle(life: PlaceLife, nav: Nav): TownPlan {
   const spotOf = (s: LifeSpot): Spot => ({
     ...vec(s.at), y: s.at[1] + (s.doing === 'sit' ? (s.seat ?? SEAT) - SEAT : 0), face: s.facing, dry: !!s.dry,
     kind: s.doing === 'sit' ? 'sit' : s.doing === 'buy' ? 'customer' : s.doing === 'cook' || s.doing === 'sell' ? 'vendor' : 'stand',
-    ...(s.doing === 'bow' && { act: { name: 'nod' as const, every: 7 } }), ...(JOB[s.doing] && { job: JOB[s.doing] }),
+    ...(s.greets && { greets: true }), ...(s.doing === 'bow' && { act: { name: 'nod' as const, every: 7 } }), ...(JOB[s.doing] && { job: JOB[s.doing] }),
   });
 
   // ---- who has a spot of their own
@@ -90,9 +92,9 @@ export function settle(life: PlaceLife, nav: Nav): TownPlan {
   // ---- who is on the way
   const sights = [...new Set(life.spots.map((s) => s.group).filter((g) => g))].map((g) => { const of = life.spots.filter((s) => s.group === g), n = of.length; return { x: of.reduce((a, s) => a + s.at[0], 0) / n, y: of[0].at[1], z: of.reduce((a, s) => a + s.at[2], 0) / n }; });
   for (const w of life.ways) {
-    if (w.who === 'children' || w.who === 'thief and guard') {
-      const { pace, apart, who } = RUNS[w.who], line = lineOf(w, 0), on = pause(line, 0, sights);
-      for (let i = 0; i < w.people; i++) Object.assign(live(`${w.id}-${i}`, 'runner', null, [{ spot: on, secs: 0 }], pace), { walks: [line], from: 1000 - i * apart, ...who[i % who.length] });
+    if (w.who === 'children' || w.who === 'thief and guard' || w.who === 'bicycles') {
+      const { pace, apart, who } = RUNS[w.who], bikes = w.who === 'bicycles', line = lineOf(w, 0, bikes ? 14 : 3), on = pause(line, 0, sights);
+      for (let i = 0; i < w.people; i++) Object.assign(live(`${w.id}-${i}`, 'runner', null, [{ spot: on, secs: 0 }], pace), { walks: [line], from: bikes ? ((i + rng.range(0.1, 0.6)) / w.people) * (line.length / pace) : 1000 - i * apart, ...who[i % who.length] });
       continue;
     }
     // they keep to the right, so that those who meet pass each other; every other stroller goes round the other way
@@ -126,8 +128,8 @@ function pause(w: Walk, k: number, sights: readonly Vec[]): Spot {
   const see = sights.filter((s) => away(s, at) < 16 && away(s, at) > 1.5).sort((a, b) => away(a, at) - away(b, at))[0] ?? { x: w.pts[j], y, z: w.pts[j + 2] };
   return { ...at, face: Math.atan2(see.x - x, see.z - z), kind: 'stand', dry: false };
 }
-/** a way's whole line, a point about every metre, its corners rounded, so far to the right of the middle (m) */
-export function lineOf(w: LifeWay, right: number): Walk {
+/** a way's whole line, a point about every metre, its corners rounded (`round` times over), so far to the right of the middle (m) */
+export function lineOf(w: LifeWay, right: number, round = 3): Walk {
   const ends = w.loop ? [...w.points, w.points[0]] : w.points;
   let pts: Vec[] = [vec(ends[0])];
   for (let i = 1; i < ends.length; i++) {
@@ -136,7 +138,7 @@ export function lineOf(w: LifeWay, right: number): Walk {
   }
   const last = pts.length - 1, at = (i: number): Vec => pts[w.loop ? (i + last) % last : Math.min(last, Math.max(0, i))];
   const ease = (f: (p: Vec, a: Vec, b: Vec, i: number) => Vec): void => { pts = pts.map((p, i) => f(p, at(i - 1), at(i + 1), i)); if (w.loop) pts[last] = { ...pts[0] }; };
-  for (let turn = 0; turn < 3; turn++) ease((p, a, b, i) => (!w.loop && (i === 0 || i === last) ? p : { x: (a.x + 2 * p.x + b.x) / 4, y: p.y, z: (a.z + 2 * p.z + b.z) / 4 }));
+  for (let turn = 0; turn < round; turn++) ease((p, a, b, i) => (!w.loop && (i === 0 || i === last) ? p : { x: (a.x + 2 * p.x + b.x) / 4, y: p.y, z: (a.z + 2 * p.z + b.z) / 4 }));
   // (the two ways along a line that is no loop meet at its ends)
   if (right) ease((p, a, b, i) => { if (!w.loop && (i === 0 || i === last)) return p; const x = b.x - a.x, z = b.z - a.z, l = Math.hypot(x, z) || 1; return { x: p.x - (z / l) * right, y: p.y, z: p.z + (x / l) * right }; });
   return measured(pts);

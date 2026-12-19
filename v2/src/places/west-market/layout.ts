@@ -11,7 +11,7 @@
 import { Build, type Face, type P3, type Shade, type Span } from '../build';
 import { EDGE, LINE, STOPS } from '../line';
 import type { PlaceDef } from '../types';
-import { ARCADE, ARCADE_LONG, BAYS, BOOTHS, BOX, CARTS, COOKS, down, F, GROVES, HEART, LIFE, perches, POND, RAMP, rampAt, ROUNDS, SHED, SHOPS, SIGN, SOUTH, spots, STALLS, STEPS, T, TABLES, TAILORS, TERRACE, VEIN_GATE, WELL, YARD, YEE } from './plan';
+import { ARCADE, ARCADE_LONG, BAYS, BOOTHS, BOX, CARTS, COOKS, down, F, GROVES, HEART, LIFE, perches, POND, RAMP, rampAt, ROUNDS, SHED, SHOPS, SIGN, SOUTH, spots, STALLS, STEPS, T, TABLES, TAILORS, TERRACE, VEIN_GATE, VEIN_STAIR, WELL, YARD, YEE } from './plan';
 
 const X = (at: number, out: 1 | -1): Face => ({ along: 'x', at, out }), Z = (at: number, out: 1 | -1): Face => ({ along: 'z', at, out });
 const { x: [X0, X1], z: [Z0, Z1] } = BOX, TRACK = STOPS['west-market'].at[0];
@@ -42,6 +42,8 @@ export const place: PlaceDef = {
 
 // ---------------------------------------------------------------- small things
 /** a wall for the body only: the edge of what is built */
+/** how high the Arcade's fences may be: the train crosses its mouth at 274 m */
+const UNDER = 11;
 const fence = (b: Build, p: P3, q: P3, high = 16): void => b.beam('mass', [p[0], p[1] + high / 2, p[2]], [q[0], q[1] + high / 2, q[2]], 0.3, high, { ghost: true });
 /** a counter under a cloth. `s`: which way its front looks along z */
 function stall(b: Build, x: number, y: number, z: number, s: 1 | -1, cloth: Shade, k: number, kind = 'stall', long = 4): void {
@@ -70,9 +72,9 @@ function arcade(b: Build): void {
   lie(from, to, 0, 9, -1.6, 0, 'floor');
   for (let d = from + 2; d < to - 4; d += 8) lie(d, d + 0.14, 0, 8.4, 0, 0.02, 'slab', { soft: true });
   // north side: one rail. South side: open at each bay
-  b.rail(down(ARCADE.built + 2, -half), down(ARCADE_LONG - 1, -half)); fence(b, down(ARCADE.built + 3, -half), down(ARCADE_LONG - 0.4, -half));
+  b.rail(down(ARCADE.built + 2, -half), down(ARCADE_LONG - 1, -half)); fence(b, down(ARCADE.built + 3, -half), down(ARCADE_LONG - 0.4, -half), UNDER);
   let at = ARCADE.built + 2;
-  for (const [p, q] of [...BAYS, [ARCADE_LONG - 1, ARCADE_LONG - 1] as Span]) { b.rail(down(at, half), down(p, half)); fence(b, down(at, half), down(p, half)); at = q; }
+  for (const [p, q] of [...BAYS, [ARCADE_LONG - 1, ARCADE_LONG - 1] as Span]) { b.rail(down(at, half), down(p, half)); fence(b, down(at, half), down(p, half), UNDER); at = q; }
   BAYS.forEach(([p, q], i) => {
     lie(p, q, half + 2.2, 4.6, -1.2, 0, 'floor'); for (const [u, v] of [[[p, half], [p, 8.6]], [[p, 8.6], [q, 8.6]], [[q, 8.6], [q, half]]] as const) { b.rail(down(u[0], u[1]), down(v[0], v[1])); fence(b, down(u[0], u[1]), down(v[0], v[1])); }
     // a lantern seller against the sky
@@ -102,7 +104,9 @@ function gate(b: Build): void {
 
 // ---------------------------------------------------------------- the floor: one level, whole but for the well
 function floor(b: Build): void {
-  b.plate('floor', [X0 - 1, X1 + 0.6], F, [Z0, Z1 + 1], 1.6, [[WELL.x, WELL.z]]); b.box('slab', [-240, X1 + 0.6], [F - 1.6, F - 0.05], [Z1 + 1, 95], { soft: true }); b.box('slab', [X1 + 0.6, -139], [F - 1.6, F - 0.05], [Z0, 95], { soft: true }); b.box('slab', [-240, X0 - 1], [F - 1.6, F - 0.05], [Z0, Z1 + 1], { soft: true });
+  b.plate('floor', [X0 - 1, X1 + 0.6], F, [Z0, Z1 + 1], 1.6, [[WELL.x, WELL.z], [VEIN_STAIR.x, VEIN_STAIR.z]]);
+  b.mark({ kind: 'closed', at: [-187.6, F, 34.6], yaw: 0, size: [4.8, 0.1, 10.2], id: 'dragon-vein' }, () => b.plate('floor', VEIN_STAIR.x, F, VEIN_STAIR.z, 1.6));
+  b.box('slab', [-240, X1 + 0.6], [F - 1.6, F - 0.05], [Z1 + 1, 95], { soft: true }); b.box('slab', [X1 + 0.6, -139], [F - 1.6, F - 0.05], [Z0, 95], { soft: true }); b.box('slab', [-240, X0 - 1], [F - 1.6, F - 0.05], [Z0, Z1 + 1], { soft: true });
   for (let x = X0 + 8; x < X1; x += 12) b.box('slab', [x - 0.06, x + 0.06], [F, F + 0.032], [10, Z1], { soft: true });
   // a car park's painted lines along the street, and arrows round the ramp
   for (const [p, q] of [[[-147, 57.2], [-168, 62]], [[-147, 64.8], [-168, 71]]] as const) b.beam('ochre', [p[0], F + 0.02, p[1]], [q[0], F + 0.02, q[1]], 0.16, 0.03, { soft: true });
@@ -173,7 +177,7 @@ function terrace(b: Build): void {
   // rails: round it all but the two ways up and the platform's edge
   const r = { shade: 'red' } as const;
   b.rail([w + 0.06, T, z0], [w + 0.06, T, 18], r); b.rail([strip + 0.06, T, z1], [strip + 0.06, T, q0], r); b.rail([quietX + 0.06, T, q0], [quietX + 0.06, T, q1], r); b.rail([quietX, T, q0 + 0.06], [strip, T, q0 + 0.06], r); b.rail([quietX, T, q1 - 0.06], [edge, T, q1 - 0.06], r);
-  for (const [p, q] of [[z0, 13], [50.5, q1]]) b.rail([edge - 0.06, T, p], [edge - 0.06, T, q], r);
+  for (const [p, q] of [[z0, 13], [50.5, q1]]) b.rail([edge - 0.3, T, p], [edge - 0.3, T, q], r); // (in from the edge: the train's corner comes by)
   // the platform: a line along its edge, a roof on posts, its name
   b.box('ochre', [edge - 0.5, edge - 0.2], [T, T + 0.02], [13, 50.5], { soft: true }); b.box('metal', [edge - 4, edge + 0.4], [T + 4, T + 4.2], [20, 46]); for (const z of [21, 29, 37, 45]) { b.box('red', [edge - 3.8, edge - 3.5], [T, T + 4], [z - 0.15, z + 0.15]); b.drum('glow', edge - 2, [T + 3.2, T + 3.8], z, 0.24, { soft: true }); }
   b.mark({ kind: 'sign', at: [edge - 4, T, 33], yaw: -Math.PI / 2, size: [6, 1.1, 0.2], id: 'market-platform' }, () => b.sign(Z(edge - 4, -1), [30, 36], [T + 3, T + 4], [0, 0.16]));
@@ -186,9 +190,10 @@ function terrace(b: Build): void {
 function line(b: Build, train: boolean): void {
   const low = 1.2, from = LINE.findIndex((p) => p[0] === -97);
   for (let i = from; i + 1 < LINE.length; i++) { const p = LINE[i], q = LINE[i + 1]; b.beam('metal', [p[0], p[1] - low / 2, p[2]], [q[0], q[1] - low / 2, q[2]], 1.2, low, { soft: true }); }
-  b.box('metal', [TRACK - 0.6, TRACK + 0.6], [T - low, T], [10, 54], { ghost: true });
+  // (felt a hand lower than it is seen: whoever stands on the middle line of a car must stand on the car)
+  b.box('metal', [TRACK - 0.6, TRACK + 0.6], [T - low, T - 0.3], [10, 54], { ghost: true });
   // (who steps off the edge stands on the maintenance deck beside the beam, and hops out)
-  b.box('slab', [TRACK - EDGE - 0.1, TRACK + 1.9], [T - low - 0.3, T - low], [8, 55.6]); fence(b, [TRACK + 1.9, T - low, 8], [TRACK + 1.9, T - low, 55.6], 12);
+  b.box('slab', [TRACK - EDGE - 0.1, TRACK + 2.3], [T - low - 0.3, T - low], [8, 55.6]); fence(b, [TRACK + 2.3, T - low, 11], [TRACK + 2.3, T - low, 55.6], 12);
   for (const z of [-2, 8, 51, 76]) b.box('slab', [TRACK + (z > 50 ? 1.6 : -0.6), TRACK + (z > 50 ? 2.8 : 0.6)], [246, T - low], [z - 0.6, z + 0.6], { soft: true });
   const car = (z: number): void => { b.box('red', [TRACK - 1.25, TRACK + 1.25], [T + 0.1, T + 1.4], [z - 4.4, z + 4.4], { soft: true }); b.box('cold', [TRACK - 1.2, TRACK + 1.2], [T + 1.4, T + 2.4], [z - 4.3, z + 4.3], { soft: true }); b.box('cloth', [TRACK - 1.25, TRACK + 1.25], [T + 2.4, T + 2.9], [z - 4.4, z + 4.4], { soft: true }); };
   if (train) { car(28.3); car(37.7); }
@@ -198,8 +203,10 @@ function line(b: Build, train: boolean): void {
 function well(b: Build): void {
   const { x: [x0, x1], z: [z0, z1] } = WELL, rows = ['wBwPwB', 'PwXwCw', 'BwPwSw', 'wCwBwP'];
   b.homes(X(z1, -1), [x0, x1], 246, rows.map((r) => r + r), { back: 1, to: F - 1.6, seed: 611, tint: 'red' }); b.homes(Z(x0, 1), [z0, z1], 246, rows, { back: 1, to: F - 1.6, seed: 612, tint: 'red' });
-  b.rail([x0, F, z1 + 0.1], [x1, F, z1 + 0.1], { shade: 'red' }); for (const [p, q] of [[[x0, z1], [x1, z1]], [[x0, z0], [x0, z1]], [[x1, z0], [x1, z1]]] as const) fence(b, [p[0], F, p[1]], [q[0], F, q[1]], 40);
-  for (const x of [-184, -175, -166]) b.drum('red', x, [184, F - 3], z0 + 6, 1.4, { soft: true }); b.marks.push({ kind: 'steam', at: [-175, F - 10, -5], yaw: 0, id: 'well-steam' });
+  b.rail([x0, F, z1 + 0.1], [x1, F, z1 + 0.1], { shade: 'red' }); for (const [p, q] of [[[x0, z0], [x0, z1]], [[x1, z0], [x1, z1]], [[x0, z0], [x1, z0]]] as const) fence(b, [p[0], F, p[1]], [q[0], F, q[1]], 40);
+  // (nobody goes in by the rail until Dragon Vein is there; then its steam puts you down here)
+  b.mark({ kind: 'closed', at: [(x0 + x1) / 2, F, z1], yaw: Math.PI, size: [x1 - x0, 1, 0.3], id: 'dragon-vein' }, () => fence(b, [x0, F, z1], [x1, F, z1], 40));
+  b.mark({ kind: 'closed', at: [-175, 184, z0 + 6], yaw: 0, size: [20, 70, 3], id: 'dragon-vein' }, () => { for (const x of [-184, -175, -166]) b.drum('red', x, [184, F - 3], z0 + 6, 1.4, { soft: true }); }); b.marks.push({ kind: 'steam', at: [-175, F - 10, -5], yaw: 0, id: 'well-steam' });
 }
 function north(b: Build): void {
   // the tailors' houses, and cloth from their roofs to the ramp

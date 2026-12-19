@@ -33,6 +33,9 @@ export class SpringCamera {
   speedFov = 0;
   /** aboard a ride: its own rails and walls do not stop the lens (a closed car must be drawn cut away) */
   riding = false;
+  /** ... and where a rider who leaves the camera alone looks, from how high over where it is on foot (core/rides.ts) */
+  outlook: { yaw: number; lift: number } | null = null;
+  private lift = 0;
   /** A shot someone asks for on top of where the player points it (combat/framing.ts): a tilt (rad), the boom
    *  let out by this factor, the look point raised (m). The player's own yaw and pitch stay as they are. */
   readonly shot = { tilt: 0, boom: 1, rise: 0 };
@@ -41,6 +44,7 @@ export class SpringCamera {
   readonly shoulder: Vec = { x: 0, y: 0, z: 0 };
   private readonly feet: Vec = { x: 0, y: 0, z: 0 };
   private side = 0;
+  private slope = 0;
   private trauma = 0;
   private idle = 0;
   private t = 0;
@@ -70,7 +74,7 @@ export class SpringCamera {
     return free < max ? Math.max(0, free - GAP) : max;
   }
 
-  private pivot(tall: boolean, rise = this.shot.rise): number { return (tall ? M.pivotTall : M.pivotWide) + rise; }
+  private pivot(tall: boolean, rise = this.shot.rise): number { return (tall ? M.pivotTall : M.pivotWide) + rise + this.lift; }
   private boomAt(pitch: number, tall: boolean): number { return (tall ? M.boomTall : M.boomWide) * (1 + clamp(-pitch, -0.9, 1) * 0.28) * this.shot.boom; }
   /** the whole boom at this window shape, as the player has it pitched */
   boom(aspect: number): number { return this.boomAt(clamp(this.pitch + this.shot.tilt, -1.35, 1.3), aspect < 1); }
@@ -93,11 +97,20 @@ export class SpringCamera {
   update(dt: number, feet: Vec, aspect: number, follow?: { facing: number; speed: number }): void {
     this.t += dt;
     this.idle += dt;
+    // how steep the ground is they run on (a fall or a jump is not ground): down a stair the lens looks down it, not out over it
+    const run = Math.hypot(feet.x - this.feet.x, feet.z - this.feet.z), up = feet.y - this.feet.y;
+    this.slope = damp(this.slope, run > 1e-3 && run < 1 && Math.abs(up) < run ? up / run : 0, 2.5, dt);
     Object.assign(this.feet, feet);
     if (follow && this.idle > 1.6 && follow.speed > 3) {
       const d = angDiff(this.yaw, follow.facing + Math.PI);
       if (Math.abs(d) < 0.76 * Math.PI) this.yaw += d * Math.min(1, dt * 0.9);
-      this.pitch = damp(this.pitch, -0.1, 0.5, dt);
+      this.pitch = damp(this.pitch, -0.1 + clamp(this.slope, -0.7, 0.4) * 0.55, Math.abs(this.slope) > 0.15 ? 1.6 : 0.5, dt);
+    }
+    const o = this.outlook;
+    this.lift = damp(this.lift, (o?.lift ?? 0) * (aspect < 1 ? 1 : 0.5), 1.2, dt); // (a wide picture has less room below)
+    if (o && this.idle > 1.6) {
+      this.yaw += angDiff(this.yaw, o.yaw) * Math.min(1, dt * 1.1);
+      this.pitch = damp(this.pitch, -0.15 * o.lift, 0.8, dt);
     }
     const tall = aspect < 1;
     this.trauma = Math.max(0, this.trauma - dt * 1.9);

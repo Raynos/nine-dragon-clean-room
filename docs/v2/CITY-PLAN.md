@@ -38,9 +38,9 @@ striking one.
 | 1  | Dragon Gate Square    | hub  | 1-2   | 250-300 | 100 | 53  |
 | 2  | Through-Tower Station | set  | 1-2   | 250-325 | 91  | 30  |
 | 3  | West Market           | hub  | 2-3   | 248-305 | 100 | 81  |
-| 4  | Eighteen Steps        | set  | 2-4   | 205-290 | 92  | 54  |
+| 4  | Eighteen Steps        | set  | 2-4   | 205-290 | 95  | 52  |
 | 5  | Taiping Ward          | hub  | 4-5   | 168-240 | 59  | 14  |
-| 6  | Dragon Vein           | set  | 5-6   | 182-245 | 13  | 5   |
+| 6  | Dragon Vein           | set  | 5-6   | 182-245 | 9   | 1   |
 | 7  | Pear Garden           | set  | 6-7   | 190-245 | 0   | 1   |
 | 8  | Temple Street         | hub  | 7-9   | 110-180 | 0   | 0   |
 | 9  | Ghost Station         | hub  | 9-10  | 60-108  | 0   | 0   |
@@ -76,16 +76,16 @@ The slice six and the three fixed beats (7, 12, 20) stand as approved.
   high ground is always behind you when the sun is in your face.
 - **Four roads make a cross at the Square**, one from each gate. The
   monorail is one line: from its buffers behind the Station, through
-  the tower, 6 m over Train Street, then west and south on a viaduct
-  that climbs: 268 m in the Square, 274 m at West Market, 284 m at the
-  Head of Eighteen Steps. No home stands within 8 m of it. Follow the
-  line.
+  the tower, 6 m over Train Street, then west and south on a viaduct:
+  268 m in the Square, up to 274 m at West Market, and down over Sun Bay
+  to 265 m at the top of Eighteen Steps. No home stands within 8 m of
+  it. Follow the line.
 - **The route is one spiral.** Down on the west side, up on the east.
 - **No big hole with rings.** The Throat is 26 m wide, off centre, and
   only four Districts touch it, each on one side.
 - **Small cues everywhere:** heights painted in metres at every stair
   head (262 is home); a cinnabar gate mark at each junction points the
-  short way home; pumps beat at the bottom, trains rumble at 270 to 285 m, wind
+  short way home; pumps beat at the bottom, trains rumble at 265 to 275 m, wind
   and the Spire's chime at the top; water runs down, toward a Well.
 - **One landmark per District**, in the first frame when you arrive.
 
@@ -133,16 +133,18 @@ Time is at a run. "Face" is the way you look as you step out.
 - **South Road** (Square > head of the Steps, 29 s, south): the dyers'
   street, cloth dripping colour the whole way.
 - **Water Gate** (Steps > Taiping, a door): in behind a curtain of drips.
-- **Pipe Bridge** (Taiping > Vein, a door): 3 m wide beside red pipes.
+- **Pipe Bridge** (Taiping > Vein, a door): 6 m wide beside red pipes.
 - **Vein Well** (Vein > West Market, 13 s up, a dive down): ride the steam
   up into the market you know.
-- **Ramp foot** (West Market > Vein, 25 s): the car park keeps spiralling.
+- **Well Stair** (West Market > Vein, 25 s): from the middle of the ramp
+  down under the market, then round the Well, the sky over it.
 - **Rim Stair** (Square > Pear Garden, 13 s): down the Throat's wall.
 - **Fire Stairs** (Station > Pear Garden, 10 s): opera posters.
 - **The fall** (Pear Garden > Fort Ward, 7 s, down only): 213 m.
 - **Exit C** (Fort Ward > Temple Street, 47 s): three dead escalators.
-- **Gold Roofs door** (Temple Street > Taiping): the foot of the Shaft.
-- **Shaft Ladder** (Taiping > the Arcade, 15 s): the first shortcut home.
+- **Gold Roofs door** and **Shaft Ladder** (the foot of Taiping's Light
+  Shaft): not promised. As built, the Shaft is to look down only; both
+  are settled when Temple Street is built.
 - **Trunk Ladders** (Temple Street > Vein, 5 s): rungs on a warm pipe.
 - **Exit B** (Temple Street > Ghost Station, 20 s): charms, colder.
 - **The 9:40** (Ghost Station > Furnace Ward, 15 s): a driverless train.
@@ -184,7 +186,6 @@ Covered Road's burst into light, the Balance drawing back under you.
 | West Market     | Cloud Tower's glass lift, north  | the rich, overhead    |
 | Taiping Ward    | lanterns of the Steps, south     | the way you came      |
 | Taiping Ward    | the Dial, north, down Chalk St.  | the Vein              |
-| Taiping Ward    | incense coils, down the Shaft    | Temple Street         |
 | Temple Street   | laundry and sky, up the Shaft    | Taiping, and day      |
 | Ghost Station   | furnace glow, west               | deeper                |
 | Fort Ward       | the Spire's light, 466 m up      | how far you fell      |

@@ -1,9 +1,11 @@
 // Things that happen on the way and are nobody's quest: miss one and nothing is lost. One list; each is a place, when
 // it begins, who is in it and what ends it. They know nothing of the screen: play/… draws whom they name.
 import type { Vec } from '../core/hook';
-import { angDiff } from '../core/rng';
+import { angDiff, TAU } from '../core/rng';
 import { M } from '../metrics';
 import type { LineRef } from '../quests/types';
+import type { Foe } from '../foes/foe';
+import type { Passer } from '../town/game';
 import type { Game } from './game';
 
 type At = readonly [number, number, number];
@@ -15,30 +17,53 @@ export interface Chase {
   /** it begins when the hero is this near to a point (m) */
   from: At; near: number;
   porter: At;
+  /** where he goes when it is over, at a walk */
+  home: At;
   /** where the thief is at first, and his way; from `round` on he goes round and round it until he has had enough */
   way: readonly At[]; round?: number;
   /** where he drops from on to the porter, whose parcel it still is; none: he has it already */
   drops?: At;
   /** m/s, slower than a hero who sprints */
   pace: number;
+  /** He feels a hand coming, and is over their head: to where, and where he runs from there. At the end of that he stands
+   *  and looks back until they come; after the last of these he goes his round again, and a hand gets him */
+  slips?: readonly { to: At; then: readonly At[] }[];
   /** he is off after this long (s), by a leap to here */
   secs: number; off: At;
   says: LineRef; /** to somebody still standing below after a while */ nudge?: LineRef; thanks: LineRef; coins: number;
 }
-export type Moment = Chase;
+/** two of them fight in a ring of people. Go by, or step in: then it is about you, and one of them means it */
+export interface Duel {
+  kind: 'duel'; id: string; quest: string; step: string;
+  /** the middle of the ring, and how near the hero is when somebody in it speaks (m) */
+  from: At; near: number;
+  /** how wide the ring stands, and how many */
+  ring: number; watchers: number;
+  level: number;
+  /** the ring's word, on whoever comes by; and a fighter's, on whoever steps in */
+  says: LineRef; dares: LineRef; coins: number;
+}
+export type Moment = Chase | Duel;
 
 export const MOMENTS: readonly Moment[] = [
   {
-    kind: 'chase', id: 'parcel-road', quest: 'covered-road', step: 'Follow the road into the square', from: [163, 258, 0], near: 8,
+    // between Auntie Seven's stall and the broken clock, a step off the straight way
+    kind: 'duel', id: 'carp-duel', quest: 'covered-road', step: 'Go to the broken clock tower', from: [53, 262, -23.5], near: 15,
+    ring: 4.6, watchers: 11, level: 1, says: 'onlooker.noodles', dares: 'boy.private', coins: 12,
+  },
+  {
+    kind: 'chase', id: 'parcel-road', quest: 'covered-road', step: 'Follow the road to the big gate', from: [163, 258, 0], near: 8,
     // (on the right, clear of the mark, and after Ma's announcement)
-    porter: [148, 259.1, -3.4], drops: [149, 263.6, -7.4], way: [[147, 259.1, -2.4], [128, 260.5, -3.6], [108, 261.8, -4], [70, 262, 12], [24, 262, 24]],
+    porter: [148, 259.1, -3.4], home: [60, 262, 12], drops: [149, 263.6, -7.4], way: [[147, 259.1, -2.4], [128, 260.5, -3.6], [108, 261.8, -4], [70, 262, 12], [24, 262, 24]],
     pace: 8.3, secs: 40, off: [1, 269, 24], says: 'porter.stop-him', thanks: 'porter.thanks', coins: 15,
   },
   {
     kind: 'chase', id: 'parcel-roofs', quest: 'doors-that-stick', step: 'Follow Train Street to the tower', from: [34, 262, -52], near: 12,
     // (at the very edge, far enough up the street to be in an upright picture)
-    porter: [34.6, 262, -65], way: [[38.4, 266.2, -69], [38.4, 266.2, -75], [42, 266.2, -79], [49, 266.2, -79], [49, 266.2, -85], [42, 266.2, -85]], round: 2,
-    pace: 7, secs: 45, off: [45, 262, -100], says: 'porter.up-there', nudge: 'porter.hook', thanks: 'porter.thanks', coins: 25,
+    porter: [34.6, 262, -65], home: [40, 262, 20], way: [[38.4, 266.2, -69], [38.4, 266.2, -75], [42, 266.2, -79], [49, 266.2, -79], [49, 266.2, -85], [42, 266.2, -85]], round: 2,
+    pace: 7.4, secs: 45, off: [45, 262, -100], says: 'porter.up-there', nudge: 'porter.hook', thanks: 'porter.thanks', coins: 25,
+    // (all of it on the one roof: the strip along the street, and the yard behind it)
+    slips: [{ to: [40, 266.2, -73], then: [[40, 266.2, -53]] }, { to: [40, 266.2, -64], then: [] }],
   },
 ];
 /** kept in the save beside the quests' own flags: it has been, and he was caught */
@@ -47,19 +72,39 @@ export const MOMENT_FLAGS: readonly string[] = MOMENTS.flatMap((m) => [wasOn(m.i
 
 /** how near a hand has to be (m), and how near the porter has to be to be given it back */
 const REACH = 1.5, GIVE = 4.5;
+const GIVE_IT = 'You have the parcel. Give it back to the porter';
 /** the porter runs at this (m/s); a leap of his takes this long (s) */
 const PUFF = 4.4, LEAP = 0.9;
+/** he says his thanks, or gets his breath back, for so long (s); then he walks home (m/s) */
+const THANKS = 7, HOME = 1.5;
+/** he feels a hand from this far (m); hops this fast (m/s) */
+const FEELS = 3.1, HOP = 13;
+/** from one slip to the next he runs as fast as they can */
+const DASH = 9.6;
 /** they are there from this far off (m), so that nobody sees them come out of nothing */
 const THERE = 75;
 /** ... and how long he lets them stand there before he asks (s) */
 const NUDGE = 5;
 /** over this far off (m) a moment that is done has nobody in it any more */
 const GONE = 55;
+/** the ring: step this near to the middle and you are in it; in a fight it stands back by so much; a duel nobody looks at is over this far off (m) */
+const INSIDE = 2.7, BACK = 1.6, LEFT = 85;
+/** from "now it's about you" to the first blow may be asked for (s) */
+const DARE = 1.6;
+/** the ring makes room for whoever comes through it, and for the eye behind them, so far each side (m) */
+const ROOM = 1.5, EYE = 5;
 
-export interface Actor { who: 'magpie' | 'porter'; pos: Vec; facing: number; pace: number; grounded: boolean; /** under one arm */ holds: boolean; look: Vec | null }
+export interface Actor { who: 'magpie' | 'porter' | 'onlooker' | `ring${number}`; pos: Vec; facing: number; pace: number; grounded: boolean; /** under one arm */ holds: boolean; look: Vec | null; /** one of the ring */ age?: number; sex?: number; claps?: boolean }
 const v = (p: At): Vec => ({ x: p[0], y: p[1], z: p[2] }), flat = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.z - b.z);
 
 class ChaseRun {
+  get cast(): readonly Actor[] { return this.away ? [this.porter] : [this.thief, this.porter]; }
+  /** he has leapt out of sight (a moment's `off` is behind something) */
+  away = false;
+  readonly ball = null;
+  /** nobody has seen it yet and its time is over */
+  stale(): boolean { return this.state === 'wait'; }
+  drop(): void {}
   readonly thief: Actor;
   readonly porter: Actor;
   /** run: with the parcel or after it; off: away without stopping; done: nobody here */
@@ -72,12 +117,18 @@ class ChaseRun {
   private t = 0;
   private from: Vec = { x: 0, y: 0, z: 0 };
   private leapT = 0;
+  private slips = 0;
+  private way: readonly At[];
+  private round: number | undefined;
+  /** he is hopping, not leaving */
+  private hop = false;
   constructor(readonly m: Chase, private readonly g: Game) {
     this.thief = { who: 'magpie', pos: v(m.drops ?? m.way[0]), facing: 0, pace: 0, grounded: true, holds: !m.drops, look: null };
-    this.to = v(m.off);
+    this.to = v(m.off); this.way = m.way; this.round = m.round;
     this.porter = { who: 'porter', pos: g.nav.nearest(v(m.porter), 2) ?? v(m.porter), facing: 0, pace: 0, grounded: true, holds: !!m.drops, look: null };
   }
-  private shout(): void { this.g.bark(this.m.says); }
+  private rest = 0;
+  private shout(): void { this.g.bark(this.m.says, true); }
   private nudged = false;
   /** over the floor and round what stands on it to a point; true when there. The way is looked for again only for a new point */
   private readonly ways = new Map<Actor, { to: Vec; left: Vec[] }>();
@@ -101,6 +152,14 @@ class ChaseRun {
     g.log.raise(wasOn(m.id)); this.t = 0;
     if (m.drops) { this.to = v(m.way[0]); this.leap(); } else { this.state = 'run'; this.shout(); }
   }
+  /** out from under a hand, and on from there */
+  private slip(): void {
+    const { to, then } = this.m.slips![this.slips++], { way, round = 1 } = this.m, more = this.slips < this.m.slips!.length;
+    this.way = more ? then : [...then, ...way.slice(round)]; this.round = more ? undefined : then.length; this.k = 0;
+    this.hop = true; this.to = v(to);
+    this.ways.delete(this.thief);
+    this.leap();
+  }
   private leap(): void { this.state = 'leap'; this.leapT = 0; this.from = { ...this.thief.pos }; this.thief.grounded = false; }
 
   tick(): void {
@@ -113,27 +172,32 @@ class ChaseRun {
       return;
     }
     if (this.state === 'run') {
-      const last = this.k >= m.way.length, off = Math.hypot(h.x - thief.pos.x, h.y - thief.pos.y, h.z - thief.pos.z);
+      const more = this.slips < (m.slips?.length ?? 0), end = this.k >= this.way.length, last = end && !more, off = Math.hypot(h.x - thief.pos.x, h.y - thief.pos.y, h.z - thief.pos.z);
       // he plays with whoever cannot reach him: stands at the edge and looks down at them until they come up
-      const waits = !m.drops && this.k === 2 && Math.abs(h.y - thief.pos.y) > 1.5;
+      const waits = !m.drops && !this.slips && this.k === 2 && Math.abs(h.y - thief.pos.y) > 1.5;
       if (last) this.leap();
+      else if (more && off < FEELS && Math.abs(h.y - thief.pos.y) < 1.3) { this.slip(); return; }
+      else if (end) { thief.pace = 0; thief.look = { x: h.x, y: h.y + 1.5, z: h.z }; thief.facing += angDiff(thief.facing, Math.atan2(h.x - thief.pos.x, h.z - thief.pos.z)) * 0.2; }
       else if (waits) { thief.pace = 0; thief.look = { x: h.x, y: h.y + 1.5, z: h.z }; thief.facing += angDiff(thief.facing, Math.atan2(h.x - thief.pos.x, h.z - thief.pos.z)) * 0.1; }
-      else if (this.walk(thief, v(m.way[this.k]), m.pace)) { this.k++; if (this.k >= m.way.length && m.round !== undefined) this.k = m.round; }
+      else if (this.walk(thief, v(this.way[this.k]), this.slips && more ? DASH : m.pace)) { this.k++; if (this.k >= this.way.length && this.round !== undefined) this.k = this.round; }
       if (this.t > m.secs) this.leap();
-      if (thief.holds && this.reached(off)) { this.caught = true; thief.holds = false; g.log.raise(wasCaught(m.id)); g.say('You have the parcel. Give it back to the porter', 4); this.leap(); }
+      if (thief.holds && this.reached(off)) { this.caught = true; thief.holds = false; g.log.raise(wasCaught(m.id)); g.say(GIVE_IT, 4); this.leap(); }
     } else if (this.state === 'leap') {
-      const k = Math.min(1, (this.leapT += M.tick) / LEAP), b = this.to, up = Math.max(1.5, b.y - this.from.y + 1.2);
+      const k = Math.min(1, (this.leapT += M.tick) / (this.hop ? Math.max(0.5, Math.hypot(this.to.x - this.from.x, this.to.z - this.from.z) / HOP) : LEAP)), b = this.to, up = this.hop ? 5 : Math.max(1.5, b.y - this.from.y + 1.2);
       thief.pos = { x: this.from.x + (b.x - this.from.x) * k, y: this.from.y + (b.y - this.from.y) * k + up * 4 * k * (1 - k) * 0.5, z: this.from.z + (b.z - this.from.z) * k };
       thief.facing = Math.atan2(b.x - this.from.x, b.z - this.from.z); thief.pace = m.pace;
       if (k >= 1) {
         thief.grounded = true;
+        if (this.hop) { this.hop = false; this.state = 'run'; this.to = v(m.off); return; }
         // (down beside the porter: the parcel is his, and off he goes)
         if (!thief.holds && porter.holds && !this.given) { thief.holds = true; porter.holds = false; this.state = 'run'; this.to = v(m.off); this.shout(); g.startle(thief.pos); } else this.state = 'off';
       }
     }
     if (m.nudge && !this.nudged && this.state === 'run' && this.t > NUDGE && !g.saying && thief.pos.y - h.y > 2) { this.nudged = true; g.bark(m.nudge); }
     this.follow(h);
-    if (this.state === 'off' && (this.given || !this.caught || flat(h, porter.pos) > GONE) && (flat(h, thief.pos) > 12)) this.state = 'done';
+    // (nobody is gone while they can be looked at)
+    if (this.state === 'off' && flat(h, thief.pos) > 12) this.away = true;
+    if (this.away && flat(h, porter.pos) > GONE) this.state = 'done';
   }
   /** a hand, a blade, or a bolt */
   private reached(off: number): boolean {
@@ -145,13 +209,19 @@ class ChaseRun {
   /** the porter: after his parcel, along the floor he is on, as well as he can; then to whoever has it */
   private follow(h: Vec): void {
     const { porter, thief, g, m } = this;
+    if (this.given || (this.state === 'off' && !this.caught)) {
+      if ((this.rest += M.tick) > THANKS) { porter.look = null; this.walk(porter, v(m.home), HOME); return; }
+      porter.pace = 0; porter.look = { x: h.x, y: h.y + 1.5, z: h.z };
+      porter.facing += angDiff(porter.facing, Math.atan2(h.x - porter.pos.x, h.z - porter.pos.z)) * 0.1;
+      return;
+    }
     if (porter.holds) { porter.look = null; return; }
-    if (this.given) { porter.pace = 0; return; }
     const goal = this.caught ? h : thief.pos, to = g.nav.nearest({ x: goal.x, y: porter.pos.y, z: goal.z }, 6);
     if (this.caught && flat(h, porter.pos) < GIVE && Math.abs(h.y - porter.pos.y) < 1.5) {
       this.given = true; porter.holds = true; porter.pace = 0;
       porter.look = { x: h.x, y: h.y + 1.5, z: h.z };
       g.log.raise(wasOn(m.id)); g.earn(m.coins); g.bark(m.thanks);
+      if (g.note === GIVE_IT) g.note = null;
       return;
     }
     // (never so near that he is in the way of a camera, nor under the roof the thief is on)
@@ -159,26 +229,94 @@ class ChaseRun {
   }
 }
 
+class DuelRun {
+  readonly boys: readonly Foe[];
+  readonly cast: readonly Actor[];
+  /** spar: for each other; fight: the tall one for the hero; off: it is over and they still stand about */
+  state: 'spar' | 'dare' | 'fight' | 'off' | 'done' = 'spar';
+  private t = 0;
+  private said = false;
+  private readonly at: Vec;
+  private wide: number;
+  constructor(readonly m: Duel, private readonly g: Game) {
+    const { fight, nav } = g, c = (this.at = nav.nearest(v(m.from), 2) ?? v(m.from));
+    this.wide = m.ring;
+    this.boys = [-1, 1].map((s) => fight.spawn('cleaver_boy', m.level, { x: c.x + s * 0.9, y: c.y, z: c.z }, { facing: (-s * Math.PI) / 2, den: m.id, rare: false }));
+    this.boys[0].sparWith(this.boys[1]); this.boys[1].sparWith(this.boys[0]);
+    this.cast = Array.from({ length: m.watchers }, (_, i): Actor => {
+      const p = this.spot(i), n = i * 7 + 3;
+      return { who: i ? `ring${i}` : 'onlooker', pos: p, facing: Math.atan2(c.x - p.x, c.z - p.z), pace: 0, grounded: true, holds: false, look: null, claps: i % 3 !== 1, sex: n % 2, age: 18 + ((n * 13) % 50) };
+    });
+  }
+  private spot(i: number): Vec {
+    // (not quite even: people do not stand like the hours of a clock)
+    const a = ((i + 0.22 * Math.sin(i * 5.1)) / this.m.watchers) * TAU, r = this.wide + 0.35 * Math.sin(i * 3.7), p = { x: this.at.x + Math.sin(a) * r, y: this.at.y, z: this.at.z + Math.cos(a) * r };
+    return this.g.nav.nearest(p, 1.5) ?? p;
+  }
+  get ball() { return { ...this.at, r: this.wide + 1.2 }; }
+  stale(): boolean { return false; }
+  /** they are taken away with it */
+  drop(): void { for (const b of this.boys) this.g.fight.remove(b); }
+  tick(): void {
+    const { m, g, at, boys: [tall, other] } = this, h = g.fight.hero.pos, off = flat(h, at), level = Math.abs(h.y - at.y) < 3, here = (b: Foe): boolean => g.fight.foes.includes(b) && b.alive;
+    this.t += M.tick;
+    if (!this.said && off < m.near && level && !g.speaking && !g.fight.fighting) { this.said = true; g.log.raise(wasOn(m.id)); g.bark(m.says); }
+    if (this.state === 'spar' && (tall.awake || other.awake || (off < INSIDE && level && !g.fight.fighting))) {
+      // the other one is glad of the rest: one at a time
+      this.state = 'dare'; this.t = 0; this.said = true;
+      g.log.raise(wasOn(m.id)); g.bark(m.dares, true);
+      tall.sparWith(null);
+      if (!other.awake) other.leave(this.spot(1.5));
+      this.wide += BACK;
+    } else if (this.state === 'dare' && (this.t > DARE || tall.awake)) { this.state = 'fight'; tall.wake(); }
+    else if (this.state === 'fight') {
+      if (!here(tall)) { this.state = 'off'; if (!g.fight.fighter.down) { g.log.raise(wasCaught(m.id)); g.earn(m.coins); } }
+      // (he was left standing, or the hero went down)
+      else if (!tall.awake) this.state = 'off';
+    }
+    this.cast.forEach((a, i) => {
+      const to = this.spot(i), yaw = g.fight.look.yaw, bx = Math.sin(yaw), bz = Math.cos(yaw), along = Math.max(0, Math.min(EYE, (to.x - h.x) * bx + (to.z - h.z) * bz));
+      const sx = to.x - h.x - bx * along, sz = to.z - h.z - bz * along, near = Math.hypot(sx, sz);
+      if (near < ROOM) { const k = (ROOM - near) / (near || 1), q = g.nav.nearest({ x: to.x + (near ? sx : bz) * k, y: to.y, z: to.z + (near ? sz : -bx) * k }, 0.5); if (q) Object.assign(to, q); }
+      const dx = to.x - a.pos.x, dz = to.z - a.pos.z, d = Math.hypot(dx, dz), s = Math.min(d, 2.6 * M.tick), who = this.state === 'fight' ? tall.pos : at;
+      if (d > 0.05) a.pos = { x: a.pos.x + (dx / d) * s, y: to.y, z: a.pos.z + (dz / d) * s };
+      a.facing += angDiff(a.facing, Math.atan2(at.x - a.pos.x, at.z - a.pos.z)) * 0.1;
+      a.look = { x: who.x, y: who.y + 1.4, z: who.z };
+    });
+    if (off > LEFT) this.state = 'done';
+  }
+}
+
+type Run = ChaseRun | DuelRun;
 export class Moments {
-  now: ChaseRun | null = null;
+  /** what goes on, or waits for the hero to come: near one another, there may be two */
+  readonly runs: Run[] = [];
   constructor(private readonly g: Game) {}
-  /** who is in it, for whoever draws them */
-  get cast(): readonly Actor[] { return this.now ? [this.now.thief, this.now.porter] : []; }
+  /** the chase there is, if there is one */
+  get now(): ChaseRun | null { return this.runs.find((r): r is ChaseRun => r.m.kind === 'chase') ?? null; }
+  get duel(): DuelRun | null { return this.runs.find((r): r is DuelRun => r.m.kind === 'duel') ?? null; }
+  /** who is in them, for whoever draws them */
+  get cast(): readonly Actor[] { return this.runs.flatMap((r) => r.cast); }
   /** ... and of them those the street draws (town/game.ts) */
-  get people() { return this.cast.filter((a) => a.who !== 'magpie').map((a) => ({ person: { id: a.who }, pos: a.pos, facing: a.facing, walking: a.pace > 0, pace: a.pace, holds: a.holds, look: a.look })); }
+  get people(): Passer[] {
+    return this.cast.filter((a) => a.who !== 'magpie').map((a) => ({
+      person: { id: a.who }, pos: a.pos, facing: a.facing, walking: a.pace > 0, pace: a.pace, holds: a.holds, look: a.look,
+      ...(a.claps && { job: 'watch' as const }), ...(a.who.startsWith('ring') && { plain: true, sex: a.sex, age: a.age }),
+    }));
+  }
+  /** ground the street keeps out of */
+  get rings() { return this.runs.flatMap((r) => r.ball ?? []); }
   /** the parcel is in the hero's hands */
   get carrying(): boolean { return !!this.now?.caught && !this.now.given; }
   tick(): void {
-    const { g } = this;
-    if (this.now) {
-      this.now.tick();
-      const { state, m } = this.now;
-      if (state === 'done' || (state === 'wait' && !this.due(m))) this.now = null;
-      return;
+    const { g, runs } = this;
+    for (const r of [...runs]) {
+      r.tick();
+      if (r.state === 'done' || (r.stale() && !this.due(r.m))) { r.drop(); runs.splice(runs.indexOf(r), 1); }
     }
     if (g.fight.fighting || g.framed || g.box) return;
-    const m = MOMENTS.find((x) => this.due(x));
-    if (m) this.now = new ChaseRun(m, g);
+    const m = MOMENTS.find((x) => !runs.some((r) => r.m === x) && this.due(x));
+    if (m) runs.push(m.kind === 'chase' ? new ChaseRun(m, g) : new DuelRun(m, g));
   }
   /** its step is on, it has not been, and the hero is not far */
   private due(m: Moment): boolean {

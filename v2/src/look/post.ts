@@ -21,6 +21,8 @@ export type Grade = 'a' | 'b' | 'c';
 export interface Post {
   pipeline: THREE.RenderPipeline;
   exposure: N;
+  /** how far the day's tones are pulled apart about the middle, 0 for the night's own curve */
+  depth: N;
   /** how far the corners of the picture fall off, 0 to 1 */
   vignette: N;
   bloomNode: N;
@@ -35,7 +37,7 @@ export function makePost(renderer: THREE.WebGPURenderer, scene: THREE.Scene, cam
   const tier = ctx.tier;
   const pipeline = new THREE.RenderPipeline(renderer);
   pipeline.outputColorTransform = false;
-  const exposure = uniform(1.0), vignette = uniform(0.32);
+  const exposure = uniform(1.0), vignette = uniform(0.32), depth = uniform(0);
   // tight and high (bible 10.5): neon and lamps glow, lit walls do not
   const B = { strength: 0.3, radius: 0.62, threshold: 1.1 };
   let bloomNode: N;
@@ -89,6 +91,14 @@ export function makePost(renderer: THREE.WebGPURenderer, scene: THREE.Scene, cam
   let ldr: N = renderOutput(exposed, curve, THREE.SRGBColorSpace);
   const r = length(screenUV.sub(0.5).mul(vec3(1.0, 1.0, 0).xy));
   const vig = float(1).sub(smoothstep(0.35, 0.95, r).mul(vignette));
+  {
+    // by day the picture is all in the middle unless the curve has a foot: darks go down and lights up about
+    // mid grey, by luma so that a colour keeps its hue, and colour comes up a little with it
+    const l = dot(ldr.rgb, vec3(0.2126, 0.7152, 0.0722)).clamp(0, 1);
+    const s = l.mul(l).mul(l.mul(-2).add(3));
+    const c2 = ldr.rgb.mul(mix(l, s, depth).div(max(l, 1e-4)));
+    ldr = vec4(mix(vec3(dot(c2, vec3(0.2126, 0.7152, 0.0722))), c2, depth.mul(0.22).add(1)).clamp(0, 1), 1);
+  }
   if (grade === 'b') {
     // AgX is flat by design: put back contrast and colour by luma
     const l = dot(ldr.rgb, vec3(0.2126, 0.7152, 0.0722));
@@ -110,7 +120,7 @@ export function makePost(renderer: THREE.WebGPURenderer, scene: THREE.Scene, cam
   void hash;
 
   return {
-    pipeline, exposure, vignette, bloomNode,
+    pipeline, exposure, depth, vignette, bloomNode,
     transparent(mat) { if (zero) (mat as N).mrtNode = zero; },
     render() { pipeline.render(); },
     async compile() { if (mainPass?.compileAsync) await mainPass.compileAsync(renderer); },

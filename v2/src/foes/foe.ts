@@ -123,23 +123,71 @@ export class Foe {
   /** the hero can hurt it, hook it, aim at it */
   get open(): boolean { return this.st !== 'dead' && this.st !== 'home'; }
   get chest(): Vec { return { x: this.pos.x, y: this.pos.y + this.kind.height * 0.65, z: this.pos.z }; }
-  get guarding(): boolean { return !!this.kind.guard && (this.st === 'fight' || this.st === 'idle' || this.st === 'perch'); }
+  get guarding(): boolean { return !!this.kind.guard && !this.gaping && (this.st === 'fight' || this.st === 'idle' || this.st === 'perch'); }
 
   /** a talisman that can be torn off now: it has just struck, it reels, or it lies there. The paper glows. */
   get loose(): boolean { return this.talisman && (this.st === 'stagger' || this.st === 'down' || this.st === 'fallen' || (this.st === 'attack' && !!this.act?.tell.struck)); }
 
   private enter(st: FoeState): void { this.st = st; this.stT = 0; }
+
+  /** at blows with one of its own (game/moments.ts): they mean it for nobody else, so no warning on the floor and no harm */
+  private spar: { with: Foe; rest: number } | null = null;
+  sparWith(o: Foe | null): void { if (this.spar && !o) { this.act = null; this.enter('idle'); } this.spar = o && { with: o, rest: this.fight.rng.range(0.3, 1.2) }; }
+  get sparring(): boolean { return !!this.spar; }
+  /** something goes over: it looks up, and for so long (s) nothing is further from its mind than a sword. A blow meant is not struck */
+  gape(at: Vec, secs: number): void {
+    if (!this.awake || !this.alive || !this.grounded || (this.st !== 'fight' && !(this.st === 'attack' && !this.act?.tell.struck))) return;
+    this.cancel('fight');
+    this.gaping = { at, left: secs };
+  }
+  /** runs to its place before the hero gets there, and minds nothing else until it is struck, or they are all called to the fight */
+  race: { to: Vec; lead: number } | null = null;
+  /** it won that */
+  first = false;
+  private tickRace(r: { to: Vec; lead: number }): void {
+    if (!this.grounded) return;
+    const h = this.fight.hero.pos, left = flat(this.pos, r.to), R = FOES.race, ahead = flat(h, r.to) - left, v = this.fight.hero.vel;
+    if (left < 0.8 && Math.abs(this.pos.y - r.to.y) < 1.5) { this.race = null; this.way = null; this.first = true; return; }
+    const most = ahead < R.close ? R.dash : R.most;
+    if (!this.follow(r.to, Math.min(most, Math.max(R.least, Math.hypot(v.x, v.z) + (r.lead - ahead) * 1.2)))) this.race = null;
+  }
+  /** looks up there, its guard down: the first blow tells */
+  gaping: { at: Vec; left: number } | null = null;
+  /** off to there, out of it */
+  leave(to: Vec): void { this.sparWith(null); this.home = { ...to }; this.awake = false; this.way = null; this.enter('home'); }
+  private tickSpar(s: { with: Foe; rest: number }): void {
+    const f = this.fight, o = s.with, { act } = this, d = flat(this.pos, o.pos) || 1, x = (o.pos.x - this.pos.x) / d, z = (o.pos.z - this.pos.z) / d;
+    if (!o.alive || o.gone) return this.sparWith(null);
+    this.turn(o.pos, FOES.turn);
+    if (act) {
+      if (act.tell.struck) { if ((act.t += DT) > act.a.recover * 0.7) { this.act = null; this.enter('idle'); s.rest = f.rng.range(0.4, 1.5); } return; }
+      if (f.time < act.tell.strikeAt) return;
+      act.tell.struck = true; act.t = 0;
+      // (two times in three it lands; the other takes it on the arm and gives ground)
+      if (!o.act && d < 2.2 && f.rng.chance(0.67)) { o.enter('stagger'); f.emit({ type: 'spar', at: { x: (this.pos.x + o.pos.x) / 2, y: this.pos.y + 1.2, z: (this.pos.z + o.pos.z) / 2 } }); }
+      return;
+    }
+    if (this.st === 'stagger') { if (this.stT < 0.4) this.steer(-x, -z, 1.6); else this.enter('idle'); return; }
+    // round each other, at arm's length
+    const off = d - 1.6, w = Math.hypot(off * 1.2, 0.7) || 1;
+    this.steer((x * off * 1.2 - z * 0.7) / w, (z * off * 1.2 + x * 0.7) / w, Math.min(2, 0.9 + Math.abs(off)));
+    if ((s.rest -= DT) > 0 || o.act || o.st !== 'idle' || Math.abs(off) > 0.5) return;
+    const a = this.kind.attacks[0], tell: Tell = { id: f.nextId(), foe: this, attack: a, t0: f.time, strikeAt: f.time + a.wind * 0.75, at: { ...this.pos }, yaw: this.facing, spot: null, to: null, locked: false, struck: false, cancelled: false, done: true, flying: 0 };
+    this.act = { a, tell, t: 0, hit: true, shots: 0, dir: { x: 0, y: 0, z: 0 }, dashed: 0, over: true, unseen: 0 };
+    this.enter('attack');
+  }
   /** done with what it was doing */
   private back(): void { this.enter(this.perched ? 'perch' : this.awake ? 'fight' : 'idle'); }
   private drop(): boolean { return this.perched && this.kind.attacks.some((a) => a.id === 'drop'); }
 
   wake(): void {
     if (this.awake || !this.open || this.rest > 0) return;
+    this.sparWith(null); this.race = null; this.way = null;
     this.awake = true;
     this.lost = this.noWay = this.leashT = 0;
     if (this.st === 'idle') this.enter('fight');
   }
-  private gone = false;
+  gone = false;
   dispose(): void { this.gone = true; this.fight.phys.removeCapsule(this.cap); }
 
   // ---------------------------------------------------------------- one tick
@@ -152,9 +200,12 @@ export class Foe {
     this.want.speed = 0;
 
     if (this.slipT > 0) return this.move();
+    if (this.gaping && ((this.gaping.left -= DT) <= 0 || this.st !== 'fight')) this.gaping = null;
+    if (this.gaping) { this.turn(this.gaping.at, FOES.turn); return this.move(); }
+    if (this.spar && !this.awake && this.st !== 'dead') { this.tickSpar(this.spar); return this.move(); }
     switch (this.st) {
       case 'perch': this.tickPerch(); break;
-      case 'idle': break;
+      case 'idle': if (this.race) this.tickRace(this.race); break;
       case 'fight': this.tickFight(); break;
       case 'attack': this.tickAttack(); break;
       case 'stagger': if (this.stT >= this.stunFor) this.back(); break;
@@ -174,7 +225,8 @@ export class Foe {
     if (!this.awake || f.fighter.down) return;
     this.turn(h, FOES.turn);
     const dy = this.pos.y - h.y, d = flat(this.pos, h);
-    if (d < 3 && Math.abs(dy) < 1.5) { this.perched = false; return this.enter('fight'); }
+    // (beside the hero but with a wall or a gap between: down there it could only stand and look)
+    if (d < 3 && Math.abs(dy) < 1.5 && this.nav.lineClear(this.pos, f.heroGround)) { this.perched = false; return this.enter('fight'); }
     if (this.giveUp()) return;
     if (this.drop()) {
       const a = this.kind.attacks.find((x) => x.id === 'drop')!;
@@ -532,6 +584,8 @@ export class Foe {
     this.hurtAt = f.time;
     this.rest = 0;
     f.dens.alarm(this);
+    const looking = !!this.gaping;
+    this.gaping = null;
     if (this.st === 'fallen') {
       if (!b.heavy && !b.drop) return { amount: 0, blocked: true, killed: false };
       this.talisman = false;
@@ -557,7 +611,7 @@ export class Foe {
     if (blocked) return { amount, blocked, killed: false };
     // a drop strike cracks what nothing else does
     if (b.drop && this.kind.cracks && this.soft === 1) { this.soft = this.kind.cracks.takes; this.stagger(this.kind.cracks.stun, true); }
-    else if (broke) this.stagger(FOES.guardBreak, true);
+    else if (broke || (looking && !this.kind.elite)) this.stagger(FOES.guardBreak, true);
     // an elite in its swing is not to be traded with: light cuts count, but only a heavy stops the blow
     else if (this.kind.elite && !b.heavy && this.st === 'attack' && !this.act?.tell.struck) this.poise = Math.min(this.kind.poise - 0.5, this.poise + b.poise);
     else if (this.steady <= 0 && this.st !== 'air' && (this.poise += b.poise) >= this.kind.poise) this.stagger(FOES.stagger, false);
@@ -637,7 +691,7 @@ export class Foe {
     let x = dx / d, z = dz / d;
     if (this.side) { const s = this.side; [x, z] = [x * 0.4 - z * s, z * 0.4 + x * s]; } // round whatever it was
     if (w.drop || this.way[1]?.drop || this.floor(x * 0.4, z * 0.4)) this.want = { x, z, speed: Math.min(speed, Math.max(1, d / DT / 4)) };
-    if (this.st === 'home') this.facing += angDiff(this.facing, Math.atan2(x, z)) * (1 - Math.exp(-FOES.turn * DT));
+    if (this.st === 'home' || this.race) this.facing += angDiff(this.facing, Math.atan2(x, z)) * (1 - Math.exp(-FOES.turn * DT));
     return true;
   }
 

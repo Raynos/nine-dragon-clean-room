@@ -8,11 +8,13 @@ import type { Tier } from '../render/tier';
 import type { Mover } from '../actors/mover';
 import { create as createBody, type Hero as Body } from '../hero/hero';
 import { createLook, xform, type KitChunk, type Look } from './index';
+import { Geo, S } from './geo';
 import { KitBatch } from './kit';
 import { OPEN, applyLight } from './day';
 import { farCity, type FarMark, type FarWall } from './far';
-import { dressInto, type PlaceInput, type PlaceMark, type PlacePart } from './place';
-import { bountyWall, paifang, temple } from './sets';
+import { dressInto, shadeHex, type HomeCell, type PlaceInput, type PlaceMark, type PlacePart } from './place';
+import { bountyWall, lanternString, paifang, temple } from './sets';
+import { bench, booth, clockTower, dragonPost, handCart, portal, postClock, railBeam, railPier, teaStall, tree } from './pieces';
 import { makeShellMaterial } from './shell';
 
 /** what the mirror in the wet paving draws: the place and the far city, and nobody who walks in them */
@@ -44,6 +46,8 @@ export interface PlacedPage {
   done?: (part: number) => void;
 }
 
+const GATE_SIGN: Record<string, string> = { 'train-gate': 'train-street', 'south-gate': 'square', 'customs-gate': 'customs' };
+
 /** The look's own models on a Build's marks. False for a kind it has none for: its grey parts are then dressed by shade. */
 export function setPiece(look: Look, chunk: KitChunk, m: PlaceMark, parts: readonly PlacePart[]): boolean {
   const [x, y, z] = m.at, s = m.size ?? [1, 1, 1], seed = Math.abs(Math.sin(x * 12.9898 + z * 78.233) * 43758.5453) % 1;
@@ -57,10 +61,54 @@ export function setPiece(look: Look, chunk: KitChunk, m: PlaceMark, parts: reado
   if (m.kind === 'gate') {
     // a paifang where the Build stood red columns: on its columns, under its beam, as tall as it
     const cols = parts.filter((p) => p.shade === 'red' && !p.soft && p.hy > 2.5 && Math.max(p.hx, p.hz) < 1.2);
-    if (cols.length < 2) return false;
+    if (cols.length < 2) {
+      // a gate of iron or stone, on its own piers and under its own lintels
+      const piers = parts.filter((p) => !p.soft && !p.drum && p.hy > 2 && Math.max(p.hx, p.hz) < 1.2 && (p.shade === 'metal' || p.shade === 'trim' || p.shade === 'slab'));
+      const lintels = parts.filter((p) => !p.soft && p.hy < 1.2 && Math.min(p.hx, p.hz) > 0.1 && Math.max(p.hx, p.hz) > 2).map((p) => p.y - p.hy - y).sort((a, b) => a - b);
+      if (piers.length < 2 || !lintels.length) return false;
+      const stone = piers[0].shade === 'slab', top = Math.max(stone ? s[1] : 0, ...parts.map((p) => p.y + p.hy - y));
+      portal(look, chunk, x, y, z, m.yaw, { style: stone ? 'stone' : 'iron', cols: piers.map(across), pier: Math.max(piers[0].hx, piers[0].hz) * 2, beams: lintels, top, sign: GATE_SIGN[m.id ?? ''] });
+      return true;
+    }
     const beams = parts.filter((p) => !p.soft && p.hy < 1.2 && Math.max(p.hx, p.hz) > 2), top = Math.max(...parts.map((p) => p.y + p.hy)) - y;
     const beam = beams.length ? Math.min(...beams.map((p) => p.y - p.hy)) - y : Math.max(...cols.map((p) => p.y + p.hy)) - y - 1;
     paifang(look, chunk, x, y, z, m.yaw, { cols: cols.map(across), beam, top, sign: m.id === 'dragon-gate' ? 'dragon-gate' : undefined });
+    return true;
+  }
+  const light = look.tier.name === 'phone';
+  if (m.kind === 'grove') {
+    const tub = parts.find((p) => p.drum && p.shade === 'slab');
+    tree(chunk, x, y, z, s[1], (tub ? tub.hx : s[0] / 2) * 2, seed, light);
+    return true;
+  }
+  if (m.kind === 'stone-dragon') { dragonPost(chunk, x, y, z, m.yaw, s[0]); return true; }
+  if (m.kind === 'cart' && parts.some((p) => p.shade === 'wood' && p.rot)) { handCart(chunk, x, y, z, m.yaw, seed); return true; }
+  if (m.kind === 'clock') { if (s[1] > 10) clockTower(chunk, x, y, z, m.yaw, s); else postClock(chunk, x, y, z, m.yaw, s[1]); return true; }
+  if (m.kind === 'pier') { const head = parts.find((p) => p.soft); railPier(chunk, x, y, z, m.yaw, s, head ? Math.max(head.hx, head.hz) * 2 : s[0] * 2.4); return true; }
+  if (m.kind === 'line') {
+    const beam = parts.find((p) => !p.soft);
+    if (!beam) return false;
+    railBeam(chunk, beam.x, y, beam.z, m.yaw, Math.min(beam.hx, beam.hz) * 2, beam.y - beam.hy - y, beam.y + beam.hy - y, Math.max(beam.hx, beam.hz) * 2);
+    return true;
+  }
+  if (m.kind === 'bench') { bench(chunk, x, y, z, m.yaw, s[0]); return true; }
+  if (m.kind === 'booth') { booth(look, chunk, x, y, z, m.yaw, s, 'tickets'); return true; }
+  if (m.kind === 'lantern-line') {
+    const n = parts.filter((p) => p.drum).length, half = s[0] / 2;
+    lanternString(look, chunk, new THREE.Vector3(x - cos * half, y, z + sin * half), new THREE.Vector3(x + cos * half, y, z - sin * half), Math.max(2, n), 0.5, Math.floor(seed * 97) + 1);
+    return true;
+  }
+  if (m.kind === 'tea-stall') { teaStall(look, chunk, x, y, z, m.yaw, s, light); return true; }
+  if (m.kind === 'sign' && m.id === 'station-name') {
+    // the Station's name over its concourse: a gilt-edged cinnabar frame, the words on both faces
+    const g = new Geo();
+    g.at(x, y, z + 0.2, m.yaw);
+    g.hex(0x7a160c).surf(S.lacquer).box(s[0] + 0.5, s[1] + 0.5, 0.24);
+    g.hex(0xd8a437).surf(S.gold).box(s[0] + 0.7, 0.14, 0.34, 0, s[1] / 2 + 0.25, 0).box(s[0] + 0.7, 0.14, 0.34, 0, -s[1] / 2 - 0.25, 0);
+    g.pop();
+    chunk.addGeo(g);
+    const r = look.atlas.rect('station');
+    look.sign(chunk, 'station', xform(x, y, z + 0.2, m.yaw), Math.min(s[1] * 0.92, (s[0] * 0.94) / r.aspect), { lamp: false, depth: 0.34 });
     return true;
   }
   if (m.kind === 'stall') { chunk.add('stall', xform(x, y, z, m.yaw), seed); return true; }
@@ -73,6 +121,8 @@ export class PlaceLook {
   readonly body: Body | null;
   stats = { draws: 0, tris: 0 };
   count = { parts: 0, bays: 0, marks: 0, triangles: 0, draws: 0, far: 0, ms: 0 };
+  /** where the time before play went, in ms, by step */
+  times: Record<string, number> = {};
   /** set to hold the day at one value whatever the height: 0 night, 1 day */
   dayHeld: number | null = null;
   readonly group = new THREE.Group();
@@ -80,7 +130,13 @@ export class PlaceLook {
   private last = 0;
   private heroAt = new THREE.Vector3();
   private blocks: THREE.Mesh[] = [];
+  /** cloth roofs: they throw a shadow the sun comes partly through */
+  private veils: THREE.Mesh[] = [];
   private groundY = 0;
+  /** the kit's modules by where they stand: a place's own (its box is the place's) and its homes a square of ground at a time */
+  private lots: { chunk: KitChunk; box: THREE.Box3; seen: number }[] = [];
+  private batch: KitBatch | null = null;
+  private shown = '';
   /** the hero's body once it is known: the one walker in the sun's near shadow */
   private hero: THREE.Object3D | null = null;
 
@@ -92,6 +148,9 @@ export class PlaceLook {
     const t0 = performance.now(), { scene, camera } = p.view, phone = p.tier.name === 'phone';
     // a hand-built place is already open to the sky: nothing of it is cut away
     OPEN.on = false;
+    const times: Record<string, number> = {};
+    let lapAt = t0;
+    const lap = (k: string): void => { const n = performance.now(); times[k] = Math.round(n - lapAt); lapAt = n; };
     for (const o of p.hide ?? []) { o.visible = false; o.parent?.remove(o); }
     // what is built, and how far it reaches: the far shadow covers it all, the mirror lies on its commonest floor
     const min = new THREE.Vector3(Infinity, Infinity, Infinity), max = new THREE.Vector3(-Infinity, -Infinity, -Infinity), tops = new Map<number, number>();
@@ -107,6 +166,7 @@ export class PlaceLook {
     const cell = 2, size = new THREE.Vector3(64, 32, 64), fmin = new THREE.Vector3(Math.floor(p.at.x / cell) * cell - 32, Math.floor(p.at.y / cell) * cell - 8, Math.floor(p.at.z / cell) * cell - 32);
     const look = await createLook(p.renderer, scene, camera, p.tier, { fieldMin: fmin, fieldMax: fmin.clone().add(size), fieldCell: cell, mirrorLayer: MIRROR, tweak: { lights: 0, clustered: false } });
     look.kit.sinks.lamp = (l) => l;
+    lap('look');
     const me = new PlaceLook(look, p);
     me.groundY = groundY;
     me.heroAt.set(p.at.x, p.at.y, p.at.z);
@@ -115,19 +175,38 @@ export class PlaceLook {
     p.done?.(0.15);
 
     // ---- every District, whole: its fixed parts a few meshes each, its kit modules one batch for all of them ----
-    const chunks: KitChunk[] = [];
+    const chunks: KitChunk[] = [], flats: KitChunk[] = [];
     for (const b of p.builds) {
-      const d = dressInto(look, b, { setPiece: (chunk, mark, parts) => setPiece(look, chunk, mark, parts) });
-      chunks.push(d.chunk);
+      const d = dressInto(look, b, { flat: phone, setPiece: (chunk, mark, parts) => setPiece(look, chunk, mark, parts) });
+      const box = new THREE.Box3();
+      for (const f of b.parts) if (!f.ghost) { const r = f.rot ? Math.hypot(f.hx, f.hy, f.hz) : 0; box.expandByPoint(new THREE.Vector3(f.x - (r || f.hx), f.y - (r || f.hy), f.z - (r || f.hz))); box.expandByPoint(new THREE.Vector3(f.x + (r || f.hx), f.y + (r || f.hy), f.z + (r || f.hz))); }
+      me.lots.push({ chunk: d.chunk, box, seen: 0 });
+      for (const c of d.cells as HomeCell[]) { me.lots.push({ chunk: c.chunk, box: c.box, seen: 0 }); if (c.flat) flats.push(c.flat); me.count.triangles += c.chunk.triangles; }
       me.group.add(d.chunk.buildStatics());
       me.count.parts += d.count.parts; me.count.bays += d.count.bays; me.count.marks += d.count.marks; me.count.triangles += d.chunk.triangles;
     }
+    for (const l of me.lots) chunks.push(l.chunk);
+    lap('dress');
+    // every module of every place in one batch, all of it to begin with: each part is then made, and its shader built,
+    // before play. In play only the lots in sight are written into it (see())
     const batch = new KitBatch(look.kit);
     batch.set(chunks);
+    me.batch = batch;
     me.group.add(batch.group);
+    // the phone's mirror is rough and small: it draws every home as its flat stand-in, and none of the homes themselves
+    if (flats.length) {
+      const fb = new KitBatch(look.kit);
+      fb.set(flats);
+      fb.group.name = 'flat';
+      fb.group.traverse((o) => { o.layers.set(MIRROR); (o as THREE.Mesh).castShadow = false; });
+      me.group.add(fb.group);
+    }
     me.group.name = 'place';
+    lap('batch');
     // ---- the city past them ----
-    if (p.far) { const far = farCity(p.far.walls, p.far.marks, makeShellMaterial(look.ctx).material); me.group.add(far); me.count.far = far.geometry.index!.count / 3; }
+    const shell = makeShellMaterial(look.ctx).material, far = p.far ? farCity(p.far.walls, p.far.marks, shell) : null;
+    if (far) { me.group.add(far); me.count.far = far.geometry.index!.count / 3; }
+    lap('far');
     scene.add(me.group);
     // wet paving on every big level floor at that height: one mirror, one draw
     const pos: number[] = [], idx: number[] = [];
@@ -155,8 +234,9 @@ export class PlaceLook {
       if (!m.isMesh) return;
       // (the phone's mirror is rough and small: walls, floors and far blocks are in it, panes, boards and oddments are not)
       const inst = m as THREE.InstancedMesh;
-      if (m.layers.mask === 1 && (!phone || !inst.isInstancedMesh || (m.material === look.materials.kit && inst.count >= 12))) m.layers.enable(MIRROR);
+      if (m.layers.mask === 1 && (!phone || !inst.isInstancedMesh)) m.layers.enable(MIRROR);
       if (m.castShadow) { me.blocks.push(m); if (phone) m.castShadow = false; else m.layers.enable(SHADOW); }
+      else if (m.userData.veil) me.veils.push(m);
     });
     me.count.draws = me.group.children.reduce((n, c) => n + Math.max(1, c.children.length), 0);
     p.done?.(0.5);
@@ -167,6 +247,9 @@ export class PlaceLook {
     camera.far = 1500;
     camera.updateProjectionMatrix();
     p.view.sun.visible = p.view.fill.visible = true;
+    // the lights are in the mirror too. Left out of it, the mirrored city is lit by the sky alone, and three keys every
+    // shader on the lights of the pass before: whatever is drawn after the paving in a frame was built a second time
+    scene.traverse((o) => { if ((o as THREE.Light).isLight) o.layers.enable(MIRROR); });
     p.view.sun.castShadow = true;
     const sh = p.view.sun.shadow;
     Object.assign(sh.camera, { left: -36, right: 36, top: 36, bottom: -36, near: 1, far: 330 });
@@ -175,8 +258,9 @@ export class PlaceLook {
     sh.bias = -0.0003;
     sh.normalBias = 0.06;
     me.light(1);
-    look.day.hold(mid, half + 24);
-    look.day.far(p.renderer, p.at, me.blocks);
+    look.day.hold(mid, half + 24, min.y);
+    look.day.far(p.renderer, p.at, me.blocks, me.veils);
+    lap('shadow');
 
     // ---- the Courier, where the page has none of its own ----
     if (me.body) {
@@ -188,8 +272,23 @@ export class PlaceLook {
     }
 
     // the sky and the roofs from above them: what a window or a puddle has to show
-    await look.finish(new THREE.Vector3(mid.x, groundY + 30, mid.z));
+    // taken of the far city and of the place as plain blocks in the far city's material: a window or a puddle shows
+    // sky, towers and the lie of the roofs, and none of the place's own materials is built for this one picture
+    const floors: FarWall[] = [], blocks: FarMark[] = [];
+    for (const b of p.builds) for (const f of b.parts) {
+      if (f.ghost || f.soft || f.rot || Math.max(f.hx, f.hy, f.hz) < 1.5) continue;
+      if (f.shade === 'floor' && f.hy < 2) floors.push({ at: [f.x, f.y, f.z], size: [f.hx * 2, f.hy * 2, f.hz * 2], tint: 0xffffff });
+      else blocks.push({ at: [f.x, f.y, f.z], size: [f.hx * 2, f.hy * 2, f.hz * 2], hex: shadeHex(f.shade), drum: f.drum });
+    }
+    const stand = farCity(floors, blocks, shell);
+    stand.name = 'place-blocks';
+    stand.castShadow = stand.visible = false;
+    scene.add(stand);
+    await look.finish(new THREE.Vector3(mid.x, groundY + 30, mid.z), far ? [far, stand] : [stand]);
+    scene.remove(stand);
+    stand.geometry.dispose();
     me.light(1);
+    lap('sky');
     // one frame from over the paving with nothing left out: the mirror is drawn (it is not while the eye is under its
     // plane, as at the foot of the Covered Road) and every mesh is in it, so their shaders are built now and not in play
     const was = { pos: camera.position.clone(), quat: camera.quaternion.clone() }, culled: THREE.Object3D[] = [];
@@ -201,6 +300,17 @@ export class PlaceLook {
     }
     for (const o of culled) o.frustumCulled = true;
     camera.position.copy(was.pos); camera.quaternion.copy(was.quat); camera.updateMatrixWorld(true);
+    lap('warm');
+    me.times = times;
+    // (?times=1: the same on the page, for a browser with no console to read: `from` is when dressing began)
+    if (new URLSearchParams(location.search).get('times') === '1') {
+      const el = document.createElement('pre');
+      el.style.cssText = 'position:fixed;left:4px;top:160px;z-index:99999;font:10px/1.3 monospace;color:#fff;background:rgba(0,0,0,.7);margin:0;padding:3px;pointer-events:none';
+      el.textContent = `from ${Math.round(t0)} ms\n` + Object.entries({ ...times, ...look.timings }).map(([k, v]) => `${k} ${Math.round(v)}`).join('\n');
+      document.body.appendChild(el);
+      const went = (): void => { if (document.body.classList.contains('playing')) el.textContent += `\nplaying ${Math.round(performance.now())}`; else setTimeout(went, 50); };
+      went();
+    }
     p.view.onRender = () => me.frame();
     me.count.ms = performance.now() - t0;
     p.done?.(1);
@@ -224,6 +334,30 @@ export class PlaceLook {
   /** once a frame, with where the hero's feet are */
   follow(feet: { x: number; y: number; z: number }): void { this.heroAt.set(feet.x, feet.y + 0.8, feet.z); }
 
+  /**
+   * Write into the batch the lots that can be seen: those the eye's view or its picture in the wet paving reaches,
+   * and those near the hero (they throw the sun's near shadow). A lot stays a second after it was last in sight, so
+   * a turning head does not write it out and in again; nothing is made or built here, only numbers copied.
+   */
+  private see(now: number): void {
+    if (!this.batch) return;
+    const cam = this.page.view.camera, f = PlaceLook.frustum.setFromProjectionMatrix(PlaceLook.m4.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
+    const under = PlaceLook.box, y0 = this.groundY;
+    let key = '';
+    for (let i = 0; i < this.lots.length; i++) {
+      const l = this.lots[i];
+      under.min.set(l.box.min.x, 2 * y0 - l.box.max.y, l.box.min.z); under.max.set(l.box.max.x, 2 * y0 - l.box.min.y, l.box.max.z);
+      if (f.intersectsBox(l.box) || f.intersectsBox(under) || l.box.distanceToPoint(this.heroAt) < 60) l.seen = now;
+      if (now - l.seen < 1000) key += i + ',';
+    }
+    if (key === this.shown) return;
+    this.shown = key;
+    this.batch.set(this.lots.filter((l) => now - l.seen < 1000).map((l) => l.chunk));
+  }
+  private static frustum = new THREE.Frustum();
+  private static m4 = new THREE.Matrix4();
+  private static box = new THREE.Box3();
+
   /** One frame, in place of the page's own. */
   frame(): void {
     const now = performance.now(), info = this.page.renderer.info;
@@ -231,7 +365,8 @@ export class PlaceLook {
     const body = (this.page.view as unknown as { body?: THREE.Object3D | null }).body;
     if (body && body !== this.hero) { this.hero = body; body.traverse((o) => o.layers.enable(SHADOW)); }
     this.light(0.04);
-    this.look.day.far(this.page.renderer, this.heroAt, this.blocks);
+    this.look.day.far(this.page.renderer, this.heroAt, this.blocks, this.veils);
+    this.see(now);
     info.autoReset = false;
     info.reset();
     this.look.frame((now - this.t0) / 1000);

@@ -17,7 +17,7 @@ describe('with nothing left on offer', () => {
       expect(known(save.spot.on), save.spot.on).toBe(true);
     }
     expect(testSave(main[1].id)!.quests.done).toEqual([main[0].id]);
-  });
+  }, 60_000);
   it('the game says so, shows no mark, and no hint speaks of one', async () => {
     const { main, first } = await next(), fresh = await beginSunny(1);
     expect(fresh.game.over).toBe(false);

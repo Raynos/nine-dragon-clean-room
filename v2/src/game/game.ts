@@ -1,7 +1,7 @@
 // The game round the fight: the first slice from a fresh start to its last scene. No renderer and no page: the
 // tests and the bot play exactly this. The page (play.ts) feeds it the buttons, draws what it says, and saves it.
 import type { Look, Mover } from '../actors/mover';
-import { PLAN } from '../city/plan';
+import { oldPlan } from '../city/held';
 import type { Station } from '../city/types';
 import { CityQuery } from '../city/query';
 import type { FightEvent } from '../combat/events';
@@ -11,7 +11,7 @@ import type { FightControls } from '../combat/fighter';
 import type { Vec } from '../core/hook';
 import type { Place } from '../core/place';
 import { Rescue } from '../core/rescue';
-import type { Rides } from '../core/rides';
+import type { Ride, Rides } from '../core/rides';
 import { cellOf } from '../core/space';
 import { CityNav } from '../foes/city-nav';
 import { angDiff } from '../core/rng';
@@ -24,6 +24,7 @@ import { words, type Words } from '../quests/words';
 import type { Columns } from '../world/columns';
 import { CityDens } from './dens';
 import { Folk } from './folk';
+import { Passing } from './passing';
 import { Moments } from './moments';
 import { EDGE, Progress, type Grown } from './progress';
 import { built, freshSave, type GameSave } from './state';
@@ -39,7 +40,9 @@ export type GameEvent =
   | { type: 'soon'; lines: LineRef[] }
   | { type: 'level'; grown: Grown }
   | { type: 'coins'; n: number }
-  | { type: 'startle'; at: Vec }
+  | { type: 'startle'; at: Vec; /** something to look at, not to be afraid of: so long (s) */ secs?: number }
+  /** a train goes by near the hero, whose nearest car is there */
+  | { type: 'train'; at: Vec }
   | { type: 'xp'; n: number }
   | { type: 'note'; text: string }
   | { type: 'down' } | { type: 'up' }
@@ -65,6 +68,9 @@ const QUIET: FightControls = { move: { x: 0, y: 0 }, isHeld: () => false, heldFo
 /** where the blade is honed */
 export const STALL = 'west-market:smith';
 
+/** this near the edge of a glide the marker stops meaning the edge and means where it goes (m) */
+const BRINK = 3;
+
 export interface GameSetup { place: Place; hero: Mover; rides: Rides; /** the old plan's floor map, or the way-finder of the hand-built city */ cols: Columns | Nav; save?: GameSave; seed?: number | string }
 
 export class Game {
@@ -72,11 +78,13 @@ export class Game {
   readonly dens: CityDens;
   readonly nav: Nav;
   readonly moments: Moments;
+  readonly passing: Passing;
   readonly log: QuestLog;
   readonly progress: Progress;
   readonly rescue: Rescue;
   readonly folk: Folk;
-  readonly where = new CityQuery(PLAN);
+  /** (of the old city only) */
+  readonly where = handCity() ? null : new CityQuery(oldPlan().PLAN);
   box: Box | null = null;
   prompt: Prompt | null = null;
   /** what is being said by the way, and what comes after it */
@@ -133,9 +141,9 @@ export class Game {
     const { phys } = s.place, ready = (p: Vec): boolean => phys.hasCell(cellOf(p.x, p.y, p.z)) && phys.hasCell(cellOf(p.x, Math.max(0, p.y - 2), p.z));
     this.fight = new Fight({ place: s.place, hero: s.hero, nav: this.nav, level: this.progress.save.level, tier: this.tier(), seed: s.seed ?? 'city', ready, moved: () => this.moved() });
     this.fight.fighter.grow(this.progress.save.level, this.tier(), this.progress.save.lining * LINING);
-    this.dens = new CityDens(this.fight, cols, this.nav);
+    this.dens = new CityDens(this.fight, cols, this.nav, (q) => this.log.isDone(q));
     this.folk = new Folk(this.log, this.nav);
-    this.moments = new Moments(this);
+    this.moments = new Moments(this); this.passing = new Passing(this, this.rides);
     this.fight.on((e) => this.fought(e));
     this.log.on((e) => this.quested(e));
     for (const { step } of this.log.live()) this.prepare(step);
@@ -166,6 +174,7 @@ export class Game {
     this.dens.tick();
     this.folk.tick(this.hero.pos);
     this.moments.tick();
+    this.passing.tick();
     this.speak();
     if ((this.noteT -= M.tick) <= 0) this.note = null;
 
@@ -178,7 +187,7 @@ export class Game {
     if (this.fight.fighting) this.foughtAt = this.time;
     if (this.hero.st === 'vault') this.hookedAt = this.time;
     this.log.tick(this.facts());
-    if ((this.streetT -= M.tick) <= 0) { this.streetT = STREET; this.walked(); this.train(); }
+    if ((this.streetT -= M.tick) <= 0) { this.streetT = STREET; this.walked(); this.meetTrain(); }
   }
   /** between the hero's own move and the foes': the order core/rides.ts asks for */
   private moved(): void {
@@ -212,7 +221,7 @@ export class Game {
   private walked(): void {
     const h = this.hero.pos;
     if (!this.hero.grounded || this.rides.carrying) return;
-    const hand = handCity(), on = hand ? hand.streetAt(h) : this.where.at(h.x, h.y + 0.6, h.z).on;
+    const hand = handCity(), on = hand ? hand.streetAt(h) : this.where!.at(h.x, h.y + 0.6, h.z).on;
     if (!on || !known(on)) return;
     this.street = on;
     const safe = this.rescue.lastSafe;
@@ -226,18 +235,31 @@ export class Game {
   /** seconds until the train the hero waits for is in, when they wait for one */
   trainIn: number | null = null;
   /** who comes to a platform for a quest's train sees it come, and does not wait out a whole round */
-  private train(): void {
+  private ridden: Ride | null = null;
+  private meetTrain(): void {
     const g = this.log.tracked()?.step.goal, to = g?.do === 'ride' && !this.riding ? this.target() : null;
     this.trainIn = null;
-    if (g?.do !== 'ride' || !to || to.left > 45) return;
+    // aboard, the driver does not wait for anybody else
+    if (g?.do === 'ride' && this.rides.carrying?.spec.id === g.line && this.atStop) this.rides.carrying.dwell({ most: 2.5 });
+    // where they get off, for the camera: it holds until they are out, though the step is done as the doors open
+    if (g?.do === 'ride') {
+      const r = this.rides.get(g.line), there = handCity()?.places.find((p) => g.to.startsWith(`${p.id}:`))?.name, i = r.spec.stops.findIndex((s) => s.id === there);
+      r.off = i < 0 ? null : i; this.ridden = r;
+    } else if (this.ridden && !this.riding) { this.ridden.off = null; this.ridden = null; }
+    if (g?.do !== 'ride' || !to) return;
     const r = this.rides.get(g.line), name = this.stationFor(g).name, i = r.spec.stops.findIndex((s) => s.id === name);
-    if (!r.track.loop || i < 0) return;
-    for (let before = 220; r.eta(i) > 18 && before < 420; before += 50) if (r.bring(i, before, this.hero.pos)) break;
+    if (i < 0) return;
+    // ... and for who is on the way to it, he does
+    if (r.at === i && to.left < 120) r.dwell({ least: 3 });
+    if (to.left > 45) return;
+    for (let before = 115; r.eta(i) > 14 && before < 420; before += 30) if (r.bring(i, before, this.hero.pos)) break;
     if (to.left < 14) this.trainIn = r.eta(i);
   }
   /** the nearest platform of a ride's line */
-  private stationFor(g: { line: string; to: string }): Station {
-    const h = this.hero.pos, stops = PLAN.rides.filter((r) => r.id === g.line).flatMap((r) => r.stations).filter((s) => s.id !== g.to);
+  private stationFor(g: { line: string; to: string }): { id: string; name: string } {
+    const h = this.hero.pos, hand = handCity();
+    // (on the platform itself, where a place says where that is)
+    const stops = hand ? this.rides.get(g.line).spec.stops.flatMap((s) => hand.places.filter((p) => p.name === s.id && !g.to.startsWith(p.id)).map((p) => ({ id: known(`${p.id}:platform`) ? `${p.id}:platform` : `${p.id}:station`, name: p.name }))) : oldPlan().PLAN.rides.filter((r) => r.id === g.line).flatMap((r) => r.stations).filter((s) => s.id !== g.to);
     const far = (id: string): number => { const p = pointOf(id); return Math.hypot(p.x - h.x, (p.y - h.y) * 2, p.z - h.z); };
     return stops.reduce((a, b) => (far(b.id) < far(a.id) ? b : a));
   }
@@ -278,6 +300,8 @@ export class Game {
     const r = this.rides.carrying, i = r ? r.at ?? r.to : null;
     return r && i !== null ? r.spec.stops[i].id : null;
   }
+  /** they got in going the other way */
+  get astray(): boolean { return !!this.rides.carrying?.astray; }
   /** ... that stands at a stop with its doors open */
   get atStop(): boolean { const r = this.rides.carrying; return !!r && r.at !== null && r.doorOpen.some((c) => c.some(Boolean)); }
   /** a few seconds after the last blow, and never while somebody is after the hero */
@@ -285,7 +309,7 @@ export class Game {
   /** "Get me out of here": the middle of the last named street, or its far end when that is where they stand */
   getOut(): boolean {
     if (!this.mayLeave) return false;
-    const h = this.hero.pos, street = (handCity()?.roads ?? PLAN.districts.flatMap((d) => d.streets)).find((s) => s.id === this.street), from = { ...h };
+    const h = this.hero.pos, street = (handCity()?.roads ?? oldPlan().PLAN.districts.flatMap((d) => d.streets)).find((s) => s.id === this.street), from = { ...h };
     const spots = street ? [0.5, 0.15, 0.85].map((t) => `${street.id}@${t}`) : [this.street];
     const to = spots.map((s) => this.at(s)).find((p) => Math.hypot(p.x - h.x, p.y - h.y, p.z - h.z) > 8) ?? this.at(spots[0]);
     this.shut();
@@ -398,6 +422,7 @@ export class Game {
 
   private speak(): void {
     if (this.box || this.held || this.framed || this.shop) return;
+    this.calls();
     if (this.saying && (this.sayT -= M.tick) > 0) return;
     const l = this.queue.shift();
     this.saying = l ? words(l) : null;
@@ -408,14 +433,18 @@ export class Game {
   }
 
   // ---------------------------------------------------------------- what happened
-  private prepare(step: Step): void { if (step.goal.do === 'fight') this.dens.need(step.goal.den); }
+  private prepare(step: Step): void {
+    if (step.goal.do === 'go' && step.goal.race) this.dens.race(step.goal.at, step.goal.race);
+    if (step.goal.do === 'fight') this.dens.need(step.goal.den);
+  }
   private quested(e: QuestEvent): void {
     this.emit(e);
     if (e.type === 'step') { this.prepare(e.step); this.queue.push(...(e.step.start ?? [])); }
     if (e.type === 'step_done') {
       this.win(e.step.coins ?? 0); this.gain(e.step.xp ?? 0);
       this.queue.push(...(e.step.end ?? []));
-      if (e.brisk) { this.win(15); this.say('First down the stairs'); }
+      const g = e.step.goal, won = g.do === 'go' && !!g.race && !this.fight.dens.of(g.at).some((f) => f.first);
+      if (e.brisk || won) { this.win(15); this.say('First down the stairs'); }
     }
     if (e.type === 'quest_done') { this.win(e.quest.coins); this.gain(e.quest.xp); }
     if (e.type === 'scene') this.scene(e.id, e.quest, e.step);
@@ -432,10 +461,17 @@ export class Game {
 
   // ---------------------------------------------------------------- on the way (game/moments.ts)
   /** said by the way, when whoever is speaking is done */
-  bark(id: LineRef): void { this.queue.push(id); }
+  /** `now`: before whatever else is waiting, and over a loudspeaker if one is on */
+  bark(id: LineRef, now = false): void {
+    if (!now) { this.queue.push(id); return; }
+    this.queue.unshift(id);
+    if (this.saying?.id.startsWith('ma.')) { this.sayT = 0; this.hush?.(); }
+  }
   earn(coins: number): void { this.win(coins); }
   /** people near look at it (the street sees to that) */
-  startle(at: Vec): void { this.emit({ type: 'startle', at }); }
+  startle(at: Vec, secs?: number): void { this.emit({ type: 'startle', at, secs }); }
+  /** ... that they cannot help hearing */
+  train(at: Vec): void { this.emit({ type: 'train', at: { ...at } }); }
   private win(coins: number): void { if (coins > 0) { this.progress.save.coins += coins; this.emit({ type: 'coins', n: coins }); } }
   private gain(xp: number): void {
     if (xp <= 0) return;
@@ -467,15 +503,43 @@ export class Game {
     const at = this.aim(t.step), h = this.hero.pos;
     let to: Target | null = null;
     if (at) {
-      const way = t.step.goal.do === 'hook' ? { at, left: Math.hypot(at.x - h.x, at.y - h.y, at.z - h.z), stairs: true } : this.ways.to(h, at, this.nav);
+      // (aboard there is no way on foot, and to look for one is to look through the whole city)
+      const way = t.step.goal.do === 'hook' || this.riding || this.leaping ? { at, left: Math.hypot(at.x - h.x, at.y - h.y, at.z - h.z), stairs: true } : this.ways.to(h, at, this.nav);
       to = { at, go: way.at, left: way.left, dist: Math.hypot(at.x - h.x, at.y - h.y, at.z - h.z), up: way.stairs ? at.y - h.y : 0 };
     }
     this.shown = { key, t: this.time, to };
     return to;
   }
+  /** what the box says: the step, or what is left of it here. Kept until they are well away again */
+  get words(): string | null {
+    const t = this.log.tracked(), c = t?.step.close;
+    if (!t || !c) return t?.step.text ?? null;
+    const h = this.hero.pos, p = this.at(c.at), far = Math.hypot(h.x - p.x, (h.y - p.y) * 2, h.z - p.z), key = `${t.quest.id}/${t.step.text}`;
+    if (far < c.m) this.closeTo = key; else if (far > c.m * 4) this.closeTo = null;
+    return this.closeTo === key ? c.text : t.step.text;
+  }
+  private closeTo: string | null = null;
+  /** whoever waits at the end of the step calls out, once (not over somebody's talk, and not in a fight) */
+  private calls(): void {
+    const t = this.log.tracked(), c = t?.step.call;
+    if (!t || !c || this.box || this.saying || this.queue.length || this.fight.fighting || this.told.has(`${t.quest.id} ${c.say}`)) return;
+    const to = this.aim(t.step), h = this.hero.pos;
+    if (!to || Math.hypot(to.x - h.x, (to.y - h.y) * 1.5, to.z - h.z) > c.m) return;
+    this.told.add(`${t.quest.id} ${c.say}`); this.queue.push(c.say);
+  }
+  /** on the edge this step is glided down from, or in the air off it: where it goes */
+  get leaping(): Vec | null {
+    const g = this.log.tracked()?.step.goal;
+    if (g?.do !== 'go' || !g.leap) return null;
+    const to = this.at(g.at), h = this.hero.pos, e = this.at(g.leap);
+    const off = this.hero.grounded ? Math.hypot(h.x - e.x, h.y - e.y, h.z - e.z) < BRINK : Math.hypot(h.x - to.x, h.z - to.z) < Math.hypot(e.x - to.x, e.z - to.z) + BRINK;
+    return off && h.y > to.y + 1 ? to : null;
+  }
   private aim({ goal: g }: Step): Vec | null {
     switch (g.do) {
-      case 'go': case 'use': case 'look': return this.at(g.at);
+      // (who took the stair is past the edge, and is not sent back up to it)
+      case 'go': return this.at(g.leap && !this.leaping && this.hero.pos.y > (this.at(g.at).y + this.at(g.leap).y) / 2 + 4 ? g.leap : g.at);
+      case 'use': case 'look': return this.at(g.at);
       case 'height': return this.at(g.as);
       case 'hook': {
         if (this.hero.hook) return this.hero.hook;

@@ -43,7 +43,7 @@ function people(s: Sunny) {
 }
 
 it('at each of the Station\'s yards, and walking between them, every foe near or on the screen has a body', async () => {
-  const s = await beginSunny(3, { save: testSave('doors-that-stick')! }), { game, hero } = s, hand = new Hand(), p = people(s);
+  const s = await beginSunny(3, { save: () => testSave('doors-that-stick')! }), { game, hero } = s, hand = new Hand(), p = people(s);
   for (const id of DENS) game.dens.need(id);
   const mid = (id: string): Vec => { const b = game.fight.dens.box(id)!; return { x: (b.min.x + b.max.x) / 2, y: b.min.y + 0.2, z: (b.min.z + b.max.z) / 2 }; };
   const stand = (at: Vec): boolean => { const q = game.nav.nearest(at, 10); if (q) hero.teleport({ x: q.x, y: q.y + 0.1, z: q.z }); return !!q; };
@@ -73,7 +73,7 @@ it('at each of the Station\'s yards, and walking between them, every foe near or
 }, 120000);
 
 it('the tower yard fought to its end by the bot: nobody in it is ever without a body, the dead and a called friend included', async () => {
-  const s = await beginSunny(5, { save: testSave('doors-that-stick')! }), { game } = s, p = people(s);
+  const s = await beginSunny(5, { save: () => testSave('doors-that-stick')! }), { game } = s, p = people(s);
   let fought = 0;
   for (let i = 0; i < 240 / M.tick && !game.log.isDone('doors-that-stick'); i++) {
     if (!s.tick()) continue;

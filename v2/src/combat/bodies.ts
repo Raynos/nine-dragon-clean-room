@@ -13,6 +13,7 @@ import { tellProgress } from '../foes/foe';
 import type { FacePose } from '../hero/anim/face';
 import { GANG, type GangKind, type GangRole } from '../hero/gang';
 import { create, type Hero } from '../hero/hero';
+import { headsUrl } from '../heads/urls';
 import type { HeroActionName, HeroState } from '../hero/state';
 import { Shapes, Shared } from '../town/shared';
 import { headOf, type Made, type Order } from '../town/tailor';
@@ -34,6 +35,14 @@ export const POOL: Readonly<Record<GangKind, number>> = { cleaver_boy: 6, toll_s
 export const LATER: readonly GangKind[] = ['visor_blade', 'visor_gunner'];
 /** look/kit.ts's, by value: what a phone's wet ground does not mirror */
 const LAYER_SMALL = 1;
+const asked: Partial<Record<'phone' | 'desktop', { kind: GangKind; role: GangRole; o: Order; done: Promise<Made> }[]>> = {};
+/** The gang's heads and faces, asked of the street's worker once. Call it early: it works while the city loads. */
+export function gang(tier: 'phone' | 'desktop'): NonNullable<(typeof asked)['phone']> {
+  return (asked[tier] ??= (Object.keys(GANG) as GangKind[]).flatMap((kind) => Array.from({ length: POOL[kind] }, (_, i) => {
+    const role = GANG[kind][i % GANG[kind].length], o: Order = { key: `foe ${kind} ${i}`, seed: role.seed, tier: kitOf(tier), params: role.params as Order['params'], outfit: role.outfit, heads: headsUrl(tier, 'rest') };
+    return { kind, role, o, done: tailoring().make(o) };
+  })));
+}
 /** farther off than these (m) a body moves on every second frame, and on every fourth */
 const HALF = 26, QUARTER = 50;
 /** somebody killed lies this long, then is gone in this (s) */
@@ -81,7 +90,7 @@ export class FoeBody {
     // the light is the fight's, and is never a frame late
     const tell = act && !act.tell.struck ? tellProgress(act.tell, s.now) : 0;
     // (half of what a capsule is given: in daylight a body lit white all over is lost against pale ground)
-    if (s.flash > 0) hero.lit.copy(s.flashColor).multiplyScalar(s.flashStrength * 0.5); else hero.lit.copy(WARN).multiplyScalar(tell * tell * 0.55);
+    if (s.flash > 0) hero.lit.copy(s.flashColor).multiplyScalar(s.flashStrength * 0.5); else hero.lit.copy(WARN).multiplyScalar(f.awake ? tell * tell * 0.55 : 0);
     // what he wears that is lit flares as the blow comes, is brightest as it lands, and goes out with him
     hero.neon.value = f.st === 'dead' ? OUT : act ? (!act.tell.struck ? tell * tell : Math.max(0, 1 - act.t / 0.3)) : 0;
     this.due += dt;
@@ -95,7 +104,7 @@ export class FoeBody {
     st.mode = lying ? 'down' : 'move';
     st.down = lying ? { t: f.stT, up: f.st === 'down' ? FOES.down - 0.55 : f.st === 'fallen' ? FOES.risesAfter - 0.55 : undefined } : null;
     st.armed = f.awake && !lying && this.fights;
-    st.lookAt = f.awake && !lying ? Object.assign(this.look, { x: s.hero.x, y: s.hero.y + 1.5, z: s.hero.z }) : null;
+    st.lookAt = f.gaping ? Object.assign(this.look, f.gaping.at) : f.awake && !lying ? Object.assign(this.look, { x: s.hero.x, y: s.hero.y + 1.5, z: s.hero.z }) : null;
     st.action = null; st.hookTarget = null;
     let face: FacePose | null = f.awake ? FACES.fight : null;
     if (lying) face = f.st === 'dead' ? FACES.dead : FACES.down;
@@ -157,25 +166,17 @@ export class FoeBodies {
     this.ready = this.make();
   }
 
-  /** Asks the street's worker for their heads and faces, then puts each together in a frame of its own. */
+  /** Puts each together in a frame of its own, as their heads and faces come from the street's worker. */
   private async make(): Promise<void> {
-    const t = tailoring(), jobs: Promise<void>[] = [], from = performance.now();
-    let first = 0;
-    let turn: Promise<void> = Promise.resolve();
-    const kinds = Object.keys(GANG) as GangKind[];
-    for (const kind of [...kinds.filter((k) => !LATER.includes(k)), ...kinds.filter((k) => LATER.includes(k))]) for (let i = 0; i < POOL[kind]; i++) {
-      const role: GangRole = GANG[kind][i % GANG[kind].length], o: Order = { key: `foe ${kind} ${i}`, seed: role.seed, tier: kitOf(this.tier), params: role.params as Order['params'], outfit: role.outfit };
-      const made = t.make(o);
-      jobs.push((turn = turn.then(async () => {
-        const m = await made;
-        await new Promise<void>((go) => setTimeout(go));
-        const b = this.build(kind, role, o, m);
-        // drawn a few times where nobody sees it (under the ground: nothing of a body is culled), so that its buffers are there
-        await new Promise<void>((go) => { let n = 3; const f = (): void => { if (n-- > 0) requestAnimationFrame(f); else go(); }; f(); });
-        b.hero.group.visible = false; b.hero.group.position.y = 0;
-        this.all.push(b);
-      })));
-      // (in the order they are asked for: the last of those the title waits for)
+    const from = performance.now(), jobs: Promise<void>[] = [], frame = (): Promise<void> => new Promise((go) => requestAnimationFrame(() => go()));
+    let turn: Promise<unknown> = Promise.resolve(), first = 0;
+    for (const { kind, role, o, done } of gang(this.tier)) {
+      const built = turn.then(async () => { const m = await done; await frame(); return this.build(kind, role, o, m); });
+      turn = built;
+      // drawn a few times where nobody sees it (under the ground: nothing of a body is culled), so that its buffers are there.
+      // The next is built meanwhile: a first look round has few frames, and long ones
+      jobs.push(built.then(async (b) => { for (let n = 0; n < 3; n++) await frame(); b.hero.group.visible = false; b.hero.group.position.y = 0; this.all.push(b); }));
+      // (GANG has those of LATER last: the last of the others is who the title waits for)
       if (!LATER.includes(kind)) first = jobs.length;
     }
     this.everybody = Promise.all(jobs).then(() => { this.tookAll = performance.now() - from; });
