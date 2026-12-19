@@ -9,7 +9,7 @@ import { ground, RAMP, STAIRS } from './stage';
 export const SCENARIOS = ['idle', 'walk', 'run', 'sprint', 'startstop', 'turn', 'circle', 'jump', 'fall', 'hardland', 'dive', 'glide', 'dodge',
   'climb', 'ladder', 'hook', 'pull', 'draw', 'sword', 'swordrun', 'ramp', 'stairs', 'talk', 'reel',
   // a foe's: what the fight view asks of a body (combat/bodies.ts)
-  'foe', 'chop', 'aim', 'club', 'whistle', 'haymaker', 'backhand', 'slam', 'sweep', 'thrust', 'plunge', 'stagger', 'down', 'dead', 'brawl',
+  'foe', 'chop', 'aim', 'club', 'whistle', 'haymaker', 'backhand', 'slam', 'sweep', 'thrust', 'plunge', 'cast', 'cleave', 'halt', 'shove', 'stagger', 'down', 'dead', 'brawl',
   // a townsperson's: seated, sitting down and standing up again, and down on the heels with the arms over the head
   'sit', 'sitdown', 'cower'] as const;
 export type Scenario = typeof SCENARIOS[number];
@@ -124,7 +124,7 @@ export class Driver {
       }
       // ---- a foe's. A blow: 0.8 s of wind-up, the blow, 0.9 s of rest, then a second of standing ready
       case 'foe': { const u = t % 8; s.armed = u > 3; targetSpeed = u > 4 && u < 6.5 ? 2.2 : u > 6.5 ? 5 : 0; fwd(); loopZ(8, -8); break; }
-      case 'chop': case 'aim': case 'club': case 'whistle': case 'haymaker': case 'backhand': case 'slam': case 'sweep': case 'thrust': case 'plunge': {
+      case 'chop': case 'aim': case 'club': case 'whistle': case 'haymaker': case 'backhand': case 'slam': case 'sweep': case 'thrust': case 'plunge': case 'cast': case 'cleave': case 'halt': case 'shove': {
         const wind = this.name === 'aim' ? 0.95 : this.name === 'whistle' ? 1.6 : this.name === 'slam' || this.name === 'plunge' ? 1.15 : 0.7, rest = this.name === 'slam' ? 1.4 : 0.85, u = t % (wind + rest + 1.2);
         s.armed = true; s.hookTarget = { x: 0.4, y: 1.3, z: 12 };
         // (what he wears that is lit flares as the blow comes: Hero.neon, which the page sets from this)

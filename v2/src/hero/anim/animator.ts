@@ -270,15 +270,23 @@ export class Animator {
       p.handR.lerp(this.tmp.handR, this.wArmed);
     }
     this.swordInHand = !!st.armed;
-    const ctx: ActionCtx = { aim: _aim, armed: !!st.armed, left: carry === 'kettle' || carry === 'paddle' };
+    const ctx: ActionCtx = { aim: _aim, armed: !!st.armed, left: carry === 'kettle' || carry === 'paddle' || carry === 'lantern' };
     if (act) this.swordInHand = applyAction(act.name, act.t, p, S, ctx);
     // what somebody has in hand for their work stays there through whatever else they do: the other hand does the talking
-    if ((carry === 'kettle' || carry === 'paddle') && this.wCarry > 0.01) {
+    if ((carry === 'kettle' || carry === 'paddle' || carry === 'lantern') && this.wCarry > 0.01) {
       S.trunk(p);
       if (carry === 'kettle') {
         // by its handle, at the side and a little out from the leg; it swings as she walks
         S.grip(this.tmp.copy(p), 'R', S.fromChest(-0.29, -0.41, 0.07 + 0.05 * aA * ph, _hp), S.dirFromChest(_blade.set(0.12, -0.06 + 0.12 * aA * ph, 1).normalize()), S.dirFromChest(_edge.set(0.06, -1, 0.05).normalize()));
         this.tmp.handR.pole.copy(S.dirFromChest(_v.set(-0.5, -0.2, -0.8)));
+      } else if (carry === 'lantern') {
+        // a lantern on its stick, upright before the right shoulder and out from it, so that it hangs clear of his face. A blow
+        // of his, whichever it is, lifts it high through the wind-up and swings it down and forward as the blow lands.
+        const bt = act && act.name !== 'stagger' ? act.t : -1;
+        const up = bt < 0 ? 0 : ss(0, 0.8, bt) * (1 - ss(1, 1.1, bt)), swing = bt < 0 ? 0 : ss(1, 1.1, bt) * (1 - ss(1.5, 2, bt));
+        S.grip(this.tmp.copy(p), 'R', S.fromChest(-0.33 + 0.03 * up + 0.14 * swing, -0.3 + 0.36 * up - 0.04 * swing + 0.012 * aA * ph, 0.2 + 0.04 * up + 0.26 * swing, _hp),
+          S.dirFromChest(_blade.set(-0.2 - 0.06 * up + 0.3 * swing, 0.97 - 0.45 * swing, 0.14 - 0.1 * up + 0.85 * swing).normalize()), S.dirFromChest(_edge.set(0.1, -0.16 - 0.8 * swing, 1 - 0.5 * swing).normalize()));
+        this.tmp.handR.pole.copy(S.dirFromChest(_v.set(-0.6, -0.6, -0.4)));
       } else {
         // upright before the right shoulder, its face to whoever is in front
         S.grip(this.tmp.copy(p), 'R', S.fromChest(-0.23, -0.2 + 0.015 * aA * ph, 0.2, _hp), S.dirFromChest(_blade.set(-0.08, 0.97, 0.16).normalize()), S.dirFromChest(_edge.set(0, -0.16, 1).normalize()));

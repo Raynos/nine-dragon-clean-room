@@ -58,8 +58,10 @@ export type HeroActionName = 'slash1' | 'slash2' | 'slash3' | 'hookFire' | 'hook
    * sweep: a long knife drawn back flat past the right shoulder, then across at the height of a chest. thrust: the knife
    * back at the hip, its point at you, then the whole body behind it. plunge: the knife in both hands over the head, then
    * down into a deep crouch (he is coming down from above).
+   * cast: something on a rope, drawn far back behind the right shoulder, then thrown along `hookTarget`; the arm stays out
+   * while the rope is. cleave: a blade on a pole in both hands, up over the head, then straight down in front.
    */
-  | 'chop' | 'aim' | 'club' | 'shove' | 'stagger' | 'whistle' | 'haymaker' | 'backhand' | 'slam' | 'sweep' | 'thrust' | 'plunge';
+  | 'chop' | 'aim' | 'club' | 'shove' | 'stagger' | 'whistle' | 'haymaker' | 'backhand' | 'slam' | 'sweep' | 'thrust' | 'plunge' | 'cast' | 'cleave';
 
 export interface HeroState {
   /** The feet, in the world. */
@@ -84,11 +86,12 @@ export interface HeroState {
   /**
    * What the right hand has in it for good, and so how it is carried: 'chopper' low at the side, up and ready when `armed`;
    * 'long' a long gun across the body in both hands, lower and forward when `armed`; 'kettle' hanging at the side and
-   * 'paddle' upright before the shoulder, which stay so through whatever else the body does; 'fists' nothing, and both
+   * 'paddle' upright before the shoulder, which stay so through whatever else the body does; 'lantern' a lantern on a stick,
+   * upright before the shoulder too, lifted high through a blow's wind-up and swung down with the blow, whatever the blow is; 'fists' nothing, and both
    * fists up before the chest when `armed`. Omit for what the body was made holding (its outfit's `held`), or for the
    * Courier's sword.
    */
-  carry?: 'chopper' | 'long' | 'kettle' | 'paddle' | 'fists' | 'blade';
+  carry?: 'chopper' | 'long' | 'kettle' | 'paddle' | 'fists' | 'blade' | 'lantern';
   /** With mode 'down': seconds since it fell; `up`, the second at which it starts to get up again (omit: it stays down). */
   down?: { t: number; up?: number } | null;
   /** Wind at the body, world metres a second. */

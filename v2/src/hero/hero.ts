@@ -230,7 +230,7 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
     if (out.hood) hood(W);
     gangPieces(W);
     tradePieces(W);
-    hero.anim.carry = out.held === 'longgun' || out.held === 'smg' ? 'long' : out.held === 'vibro' ? 'blade' : out.held ?? null;
+    hero.anim.carry = out.held === 'longgun' || out.held === 'smg' || out.held === 'guandao' ? 'long' : out.held === 'vibro' || out.held === 'butterfly' || out.held === 'dart' ? 'blade' : out.held ?? null;
     if (out.sword) {
       const sp = socketSpecs(rig).sheath, hb = rig.id.hips;
       scabbard(W, sp.pos.clone().applyQuaternion(rig.restQ[hb]).add(rig.restPos[hb]), rig.restQ[hb].clone().multiply(sp.q));
