@@ -113,11 +113,20 @@ export const METRICS = {
   gapDouble: measured(15.1, 'm', 'widest level gap, sprinting, two jumps, best timing; no dodge, no umbrella'),
   updraftRadius: measured(5, 'm', 'narrowest column a bot circles up in (4 m throws it out)'),
 
+  // ---- what the generator builds: every jump the player MUST make. The limits above need perfect timing; at
+  //      these sizes the jump may be pressed over a quarter of a second or more (tests/design.test.ts times it)
+  designGapRun: start(4.4, 'm', '3/4 of gapRun: a press from 0.13 s before the edge to the end of the coyote time lands; at the limit only one tick does'),
+  designGapSprint: start(6.5, 'm', '3/4 of gapSprint: from 0.13 s before the edge, and a press past the coyote time still lands on the air jump'),
+  designGapDouble: start(11, 'm', 'under 3/4 of gapDouble: 0.3 s for the first press, with the second anywhere 0.4 to 0.7 s later'),
+  designLedgeJump: start(2.3, 'm', '0.35 m under ledgeJump: 0.5 s of run-up works, not 0.3'),
+  designLedgeDoubleJump: start(3.5, 'm', 'one storey, 1 m under ledgeDoubleJump: 0.7 s of run-up, second press anywhere 0.2 to 0.6 s later'),
+  headroomMin: start(1.8, 'm', 'no margin to spare: the hero walks under 1.80 m every time and under 1.78 m never (1.74 m and two skins)'),
+
   // ---- the world the moves are for
   cubeSize: start(500, 'm', 'brief'),
   cellSize: start(64, 'm', 'spider-man: streaming cube'),
   storeyHeight: start(3.5, 'm', 'README synthesis'),
-  wellMin: start(15, 'm', 'spider-man: narrowest Well or canyon'),
+  wellMin: start(18, 'm', 'narrowest Well or canyon: 2.9 m over gapDouble, so none is ever jumped; an air dodge adds nothing to that jump'),
   wellMax: start(40, 'm', 'spider-man'),
   linksPerCluster: start(3, 'count', 'mirrors-edge: least ways on from a cluster'),
   alleyMin: start(1.5, 'm', 'the camera is tested from here up'),
