@@ -11,6 +11,7 @@ import { beltY, prism, type Outfit, type RGB, type Wardrobe } from './garments';
 import type { BodyParams, FaceParams } from './params';
 import { clamp, lerp, spl, ss } from './rng';
 import { sockets } from './skeleton';
+import { DEAD, deadCap, pigtail, talisman } from './dead';
 import { aerial, beamGeo, faceplate, fins, helmet, neon, NEON, smgGeo, vest, vibroGeo, visor } from './visors';
 import { butterflyGeo, coil, dartGeo, flags, guandaoGeo, lanternGeo, mask, OPERA, plumes, pompoms, wings, yoke } from './opera';
 
@@ -263,6 +264,10 @@ export function gangPieces(W: Wardrobe) {
   if (o.held === 'beam') hold(W, beamGeo(o.visor?.glow ?? NEON.frost, s));
   // (a sword as long as a leg of 1.75 m, for a man of 1.95: no longer for his height)
   if (o.held === 'sabre') hold(W, vibroGeo(o.faceplate?.glow ?? NEON.hawk, Math.min(s, 1.06), 0.98, 1.3));
+  // the jiangshi's (dead.ts)
+  if (o.deadCap) deadCap(W);
+  if (o.pigtail) pigtail(W);
+  if (o.talisman) talisman(W);
   // the Painted Faces' (opera.ts)
   if (o.yoke) yoke(W);
   if (o.flags) flags(W);
@@ -334,6 +339,12 @@ const hawk: Outfit = {
   hair: { col: HAIR, style: 'bald' }, helmet: { col: NEON.pitch, glow: NEON.hawk, full: true }, faceplate: { col: [0.016, 0.02, 0.028], glow: NEON.hawk }, vest: { col: NEON.pitch, rib: NEON.steel, glow: NEON.hawk },
   neon: NEON.hawk, fins: { col: NEON.pitch, glow: NEON.hawk }, held: 'sabre',
 };
+/** A Hopper's: a robe to the ankle the colour of deep water, a cap with its brim turned up, a pigtail, the paper over its face; nothing in its hands, which are held out. */
+const hopper = (robe: RGB): Outfit => ({
+  coat: { col: robe, trim: DEAD.trim, hem: 0.13, flare: 0.09, sleeve: 1.96, sash: null, belt: DEAD.ink },
+  trousers: DEAD.ink, boots: { col: DEAD.ink, top: 1.1, sole: 0.03 }, bracers: null, scarf: null, hat: null, sword: false, hook: false,
+  hair: { col: HAIR, style: 'bald' }, deadCap: { col: robe, brim: DEAD.ink, bead: DEAD.bead }, pigtail: { col: DEAD.ink, tie: DEAD.bead }, talisman: { paper: DEAD.paper, mark: DEAD.mark, glow: DEAD.jade }, held: 'claws',
+});
 
 /** What every Painted Face wears: black silk shut to the neck and the wrist, a sash, boots on thick white soles. */
 const silk = (hem: number, flare: number, sash: RGB, top: number): Pick<Outfit, 'coat' | 'trousers' | 'boots' | 'bracers' | 'scarf' | 'hat' | 'sword' | 'hook'> => ({
@@ -368,7 +379,7 @@ const general: Outfit = {
  * (visors.ts) and the Painted Faces (opera.ts). Several of each, so that two who stand in one yard are two people: their own faces, builds and colours.
  * All men, the Runners boys of seventeen; nobody's likeness.
  */
-export const GANG: Record<'cleaver_boy' | 'toll_shooter' | 'runner' | 'red_pole' | 'visor_blade' | 'visor_gunner' | 'lookout' | 'neon_hawk' | 'painted_knife' | 'rope_dart' | 'lantern_smoker' | 'red_mask', readonly GangRole[]> = {
+export const GANG: Record<'cleaver_boy' | 'toll_shooter' | 'runner' | 'red_pole' | 'visor_blade' | 'visor_gunner' | 'lookout' | 'neon_hawk' | 'painted_knife' | 'rope_dart' | 'lantern_smoker' | 'red_mask' | 'hopper', readonly GangRole[]> = {
   cleaver_boy: [
     { seed: 311, params: { sex: 0, age: 22, height: 1.72, build: 0.5, muscle: 0.9, skin: 0.42, legRatio: -0.1, face: { jawWidth: 0.6, chin: 0.2, brow: 0.5, browTilt: 0.6, fat: 0.1, noseWidth: 0.4 } }, outfit: cleaver(CARP.orange, CARP.gold, CARP.gold, CARP.deep, 'bun') },
     { seed: 322, params: { sex: 0, age: 19, height: 1.76, build: 0.15, muscle: 0.8, skin: 0.34, legRatio: 0.1, face: { jawWidth: 0.1, chin: 0.5, cheek: 0.5, brow: 0.2, browTilt: 0.7, fat: -0.4, eyeTilt: 0.5 } }, outfit: cleaver(CARP.red, CARP.gold, CARP.orange, CARP.ink, 'short') },
@@ -413,6 +424,11 @@ export const GANG: Record<'cleaver_boy' | 'toll_shooter' | 'runner' | 'red_pole'
   ],
   red_mask: [
     { seed: 499, params: { sex: 0, age: 36, height: 2.0, build: 0.5, muscle: 1, skin: 0.44, legRatio: 0.2, headScale: 0.95, face: { jawWidth: 0.4 } }, outfit: general },
+  ],
+  // (the dead: gaunt, old, and the colour of pond water)
+  hopper: [
+    { seed: 533, params: { sex: 0, age: 66, height: 1.84, build: -0.7, muscle: 0.2, skin: 0.3, legRatio: 0.3, pallor: 1, face: { fat: -0.9, cheek: 0.8, jawWidth: -0.2, brow: 0.5 } }, outfit: hopper(DEAD.robe) },
+    { seed: 544, params: { sex: 0, age: 58, height: 1.78, build: -0.4, muscle: 0.3, skin: 0.42, legRatio: 0.1, pallor: 1, face: { fat: -0.7, cheek: 0.5, jawWidth: 0.3, brow: 0.7 } }, outfit: hopper(DEAD.robe2) },
   ],
 };
 export type GangKind = keyof typeof GANG;

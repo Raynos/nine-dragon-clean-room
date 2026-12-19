@@ -63,8 +63,9 @@ export type HeroActionName = 'slash1' | 'slash2' | 'slash3' | 'hookFire' | 'hook
    * down into a deep crouch (he is coming down from above).
    * cast: something on a rope, drawn far back behind the right shoulder, then thrown along `hookTarget`; the arm stays out
    * while the rope is. cleave: a blade on a pole in both hands, up over the head, then straight down in front.
+   * claw: both arms thrown up and back, hands hooked, then raked down in front (a jiangshi's, from arms held out).
    */
-  | 'chop' | 'aim' | 'club' | 'shove' | 'stagger' | 'whistle' | 'haymaker' | 'backhand' | 'slam' | 'sweep' | 'thrust' | 'plunge' | 'cast' | 'cleave';
+  | 'chop' | 'aim' | 'club' | 'shove' | 'stagger' | 'whistle' | 'haymaker' | 'backhand' | 'slam' | 'sweep' | 'thrust' | 'plunge' | 'cast' | 'cleave' | 'claw';
 
 export interface HeroState {
   /** The feet, in the world. */
@@ -91,10 +92,11 @@ export interface HeroState {
    * 'long' a long gun across the body in both hands, lower and forward when `armed`; 'kettle' hanging at the side and
    * 'paddle' upright before the shoulder, which stay so through whatever else the body does; 'lantern' a lantern on a stick,
    * upright before the shoulder too, lifted high through a blow's wind-up and swung down with the blow, whatever the blow is; 'fists' nothing, and both
-   * fists up before the chest when `armed`. Omit for what the body was made holding (its outfit's `held`), or for the
+   * fists up before the chest when `armed`; 'claws' nothing, both arms straight out in front, and the whole body stiff: feet
+   * together, legs that do not bend, and off the ground (`grounded` false) it goes up and comes down as a plank does. Omit for what the body was made holding (its outfit's `held`), or for the
    * Courier's sword.
    */
-  carry?: 'chopper' | 'long' | 'kettle' | 'paddle' | 'fists' | 'blade' | 'lantern';
+  carry?: 'chopper' | 'long' | 'kettle' | 'paddle' | 'fists' | 'blade' | 'lantern' | 'claws';
   /** With mode 'down': seconds since it fell; `up`, the second at which it starts to get up again (omit: it stays down). */
   down?: { t: number; up?: number } | null;
   /** Wind at the body, world metres a second. */

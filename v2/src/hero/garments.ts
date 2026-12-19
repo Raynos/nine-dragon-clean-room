@@ -30,7 +30,7 @@ export interface Outfit {
   /** A round flat-topped cap. */
   cap?: { col: RGB; band: RGB; /** a peak over the eyes, and a badge (trades.ts) */ peak?: RGB } | null;
   /** In the right hand for good, part of the body's own mesh; or 'fists': nothing, and the hands are carried as fists. */
-  held?: 'chopper' | 'longgun' | 'kettle' | 'paddle' | 'fists' | 'vibro' | 'smg' | 'butterfly' | 'dart' | 'lantern' | 'guandao' | 'beam' | 'sabre' | null;
+  held?: 'chopper' | 'longgun' | 'kettle' | 'paddle' | 'fists' | 'vibro' | 'smg' | 'butterfly' | 'dart' | 'lantern' | 'guandao' | 'beam' | 'sabre' | 'claws' | null;
   /** A band of cloth tied round the head, its ends hanging behind. */
   band?: RGB | null;
   /** The right arm is a machine's, shoulder to fingertips, in this metal; with plates and rings in the second. */
@@ -50,6 +50,13 @@ export interface Outfit {
   fins?: { col: RGB; glow: RGB } | null;
   /** A pack on the back with two masts, the taller with a light at its tip. */
   aerial?: { col: RGB; glow: RGB } | null;
+  // ---- the jiangshi's own (dead.ts)
+  /** A round cap with its brim turned up and a bead on its crown. */
+  deadCap?: { col: RGB; brim: RGB; bead: RGB } | null;
+  /** A strip of paper from the cap's brim to the chin, strokes on it, a seal that is a light. */
+  talisman?: { paper: RGB; mark: RGB; glow: RGB } | null;
+  /** A pigtail down the back to the belt, tied near its end. */
+  pigtail?: { col: RGB; tie: RGB } | null;
   // ---- the Painted Faces' own (opera.ts)
   /** A lacquered mask over the face: its ground, the colour it is painted in, which of the painted faces it is, and its eyes' light. */
   mask?: { ground: RGB; paint: RGB; style: number; glow: RGB } | null;

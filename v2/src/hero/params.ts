@@ -40,6 +40,8 @@ export interface BodyParams {
   /** Head size against the body; 1 is average. */
   headScale: number;
   face: FaceParams;
+  /** 0 living (omit) .. 1 dead: the skin goes grey-green, whatever it was (body.ts). */
+  pallor?: number;
 }
 
 export type Tier = 'hero' | 'heroPhone' | 'npc' | 'npcPhone';
@@ -89,6 +91,7 @@ export function resolveParams(p: Partial<Omit<BodyParams, 'face'>> & { face?: Pa
     skin: p.skin ?? clamp(0.3 + bell(r) * 0.3, 0, 1),
     legRatio: p.legRatio ?? bell(r) * 0.7,
     headScale: p.headScale ?? 1 + bell(r) * 0.03,
+    ...(p.pallor ? { pallor: p.pallor } : {}),
   };
 }
 
