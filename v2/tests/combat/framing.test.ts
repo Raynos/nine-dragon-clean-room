@@ -28,7 +28,7 @@ it.each([['upright', 402 / 874, FRAME.turnFar * FRAME.tallFar], ['wide', 874 / 4
   cam.yaw = 2.6;
   for (let i = 0; i < 120; i++) { const was = cam.yaw; step(); expect(Math.abs(cam.yaw - was)).toBeLessThanOrEqual(limit * DT + 1e-9); }
   const off = Math.abs(angDiff(cam.yaw, Math.atan2(r.hero.pos.x - f.pos.x, r.hero.pos.z - f.pos.z)));
-  expect(off).toBeLessThan(0.6);
+  expect(off, 'he is in the picture').toBeLessThan(r.fight.halfView);
   f.tick = () => {}; // both stand: so does the camera
   for (let i = 0; i < 30; i++) step();
   const still = cam.yaw;
