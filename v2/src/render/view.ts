@@ -2,7 +2,7 @@
 // only, so the same scene runs on WebGPU and on WebGPURenderer's own WebGL2 backend.
 import * as THREE from 'three/webgpu';
 import { abs, color, fract, fwidth, max, mix, normalWorld, positionWorld, pass, renderOutput, select, smoothstep, vec2 } from 'three/tsl';
-import { SpringCamera, NEAR } from '../actors/camera';
+import { NEAR } from '../actors/camera';
 import type { Mover } from '../actors/mover';
 import type { Anchor, Vec } from '../core/hook';
 import type { BoxCol } from '../core/physics';
@@ -28,11 +28,20 @@ function gridMaterial(hex: number): THREE.MeshStandardNodeMaterial {
   return m;
 }
 
+/** what the scene is seen through: the play camera (actors/camera.ts) as it is, or a cutscene's (scene/player.ts) */
+export interface Lens { eye: Vec; look: { yaw: number; pitch: number }; roll: number; fov: number; heroShown: boolean }
+const SUN = 3;
+
+/** `bare`: the place, its light and the hero's body are drawn by someone else, into `scene` */
 export class View {
   readonly scene = new THREE.Scene();
   readonly camera = new THREE.PerspectiveCamera(60, 1, NEAR, 600);
   private pipeline: THREE.RenderPipeline;
-  private sun = new THREE.DirectionalLight(0xfff0dd, 3);
+  private hemi = new THREE.HemisphereLight(0xbfd4e6, 0x5a5048, 1.6);
+  private sun = new THREE.DirectionalLight(0xfff0dd, SUN);
+  /** the sun's strength, 0 to 1 */
+  get light(): number { return this.sun.intensity / SUN; }
+  set light(v: number) { this.sun.intensity = v * SUN; }
   private hero = new THREE.Group();
   private umbrella: THREE.Mesh;
   private rope: THREE.Mesh;
@@ -42,11 +51,12 @@ export class View {
   private far = new THREE.MeshStandardNodeMaterial({ color: 0x777b80, roughness: 0.6 });
   private marked = new THREE.MeshStandardNodeMaterial({ color: JADE, emissive: JADE, emissiveIntensity: 0.9 });
 
-  constructor(private renderer: THREE.WebGPURenderer, tier: Tier, geo: PlaceGeo, private rides: Rides) {
+  constructor(private renderer: THREE.WebGPURenderer, tier: Tier, geo: PlaceGeo, private rides: Rides, private bare = false) {
     const s = this.scene, haze = new THREE.Color(0x8fa0ae);
     s.background = haze;
     s.fog = new THREE.Fog(haze, 60, 320);
-    s.add(new THREE.HemisphereLight(0xbfd4e6, 0x5a5048, 1.6));
+    s.add(this.hemi);
+    this.sun.visible = this.hemi.visible = !bare;
     this.sun.castShadow = true;
     this.sun.shadow.mapSize.setScalar(tier.shadowMap);
     this.sun.shadow.normalBias = 0.05;
@@ -55,7 +65,7 @@ export class View {
 
     // one instanced mesh per tone
     const unit = new THREE.BoxGeometry(1, 1, 1), m4 = new THREE.Matrix4(), q = new THREE.Quaternion();
-    for (const tone of Object.keys(TONE) as Tone[]) {
+    for (const tone of bare ? [] : Object.keys(TONE) as Tone[]) {
       const boxes = geo.solids.filter((b) => b.tone === tone);
       if (!boxes.length) continue;
       const mesh = new THREE.InstancedMesh(unit, gridMaterial(TONE[tone]), boxes.length);
@@ -124,7 +134,7 @@ export class View {
   }
 
   /** draw the hero with their feet at `feet`, through `cam`, `k` of the way from the last tick to this one */
-  draw(hero: Mover, feet: Vec, cam: SpringCamera, k: number): void {
+  draw(hero: Mover, feet: Vec, cam: Lens, k: number): void {
     const then = new THREE.Quaternion();
     this.rides.rides.forEach((r, i) => {
       r.cars.forEach(({ prev, pose }, c) => {
@@ -138,7 +148,7 @@ export class View {
 
     this.hero.position.set(feet.x, feet.y, feet.z);
     this.hero.rotation.y = hero.facing;
-    this.hero.visible = cam.heroShown;
+    this.hero.visible = cam.heroShown && !this.bare;
     this.umbrella.visible = hero.st === 'glide';
 
     const eye = hero.eye;
