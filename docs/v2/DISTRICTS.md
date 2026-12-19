@@ -1,5 +1,10 @@
 # Nine Dragon City V2: Districts and foe families
 
+**19 December 2026: read this for ideas, foes and people. The list of
+Districts is now in `MASTER-PLAN.md`, section 3 (31 of them), and the story
+of levels 1 to 6 in `DEAD-DROP.md`.**
+
+
 A draft for Jake to prune (V2-PLAN section 8, items 1 and 2). Written
 2026-12-18. Terms follow `GLOSSARY.md`: "Level" is only a hero's or a
 foe's rank. Anything that bends the brief is marked (stretch). Names of

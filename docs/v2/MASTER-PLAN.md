@@ -1,8 +1,9 @@
 # Nine Dragon City: the master plan
 
-The whole game, start to finish. The plan for the first part, levels 1
-to 6, is `SLICE-1-PLAN.md`. Where an older document disagrees with these
-two, these two win.
+The whole game, start to finish. **New here? Read `HANDOFF.md` first.** The
+first part, levels 1 to 6, is in `SQUARE-ONE.md` (the city) and
+`DEAD-DROP.md` (story, fight, HUD, grinding). Where an older document
+disagrees with these, these win.
 
 ## 1. What we are making
 
@@ -228,11 +229,14 @@ until a real iPhone says otherwise.
 
 | Question                        | Read                           |
 |---------------------------------|--------------------------------|
-| The first slice                 | `SLICE-1-PLAN.md`              |
+| Where we are, what is next      | `HANDOFF.md`                   |
+| The new city, its rules         | `SQUARE-ONE.md`                |
+| Story, fight, HUD, grinding     | `DEAD-DROP.md`                 |
+| What nine out of ten means      | `SLICE-1-PLAN.md`, section 2   |
 | Light, Districts, grey checks   | `CITY-DESIGN.md`               |
-| Where everything is             | `city-plan.json`               |
-| Quests and words, levels 1 to 6 | `QUESTS.md`                    |
-| The first ten minutes           | `FIRST-TEN.md`                 |
+| Where everything is             | The stack plan, unfinished, on |
+|                                 | the branch `wip/stack-plan`    |
+| The old quests, still live      | `QUESTS.md`, `FIRST-TEN.md`    |
 | Scenes and voices               | `CUTSCENES.md`                 |
 | Faults to avoid, checks to pass | `POLISH.md`                    |
 | Every old decision and number   | `../V2-PLAN.md`, now a log     |

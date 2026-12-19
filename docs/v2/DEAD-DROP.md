@@ -13,7 +13,15 @@
 > enemies you can grind on like the other 8 clean rooms
 
 The story is Dead Drop, with about half of the time spent fighting. This
-page replaces `QUESTS.md`. What is under the city stays as in pitch 3 of
+page replaces `QUESTS.md`.
+
+**Progress, 19 December:** all eight missions, the HUD, a camp and the
+contract board are painted (`docs/mockups/day/fights/`, `hud/`). The new
+weight of the fight, the parry and the stagger bar are live. The Hawk, the
+HUD, gear and loot are on branches (`HANDOFF.md`). No line is written and
+no mission is in the game.
+
+What is under the city stays as in pitch 3 of
 `STORY-PITCHES.md`.
 
 ## The story in six lines
