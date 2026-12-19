@@ -12,6 +12,8 @@ import { NAMED } from '../hero/trades';
 import { kites, Wings } from './air';
 import { Bikes } from './bikes';
 import { Birds } from './birds';
+import { Drones } from './drones';
+import { Freight } from './freight';
 import { Body } from './body';
 import { cut, dyeOf, type Dye, type RGB } from './clothes';
 import type { Live } from './crowd';
@@ -21,7 +23,7 @@ import { inLight, shadows, type Sunlight } from './light';
 import { Lion } from './lion';
 import { LOOKS, like, likest, lookOf, type LookId, type LookSpec } from './looks';
 import { furniture, type Piece } from './props';
-import type { Flock, Kite } from './spots';
+import type { Flock, Kite, Lane } from './spots';
 import { Shared } from './shared';
 import type { Made, Order } from './tailor';
 import { kitOf, orders, tailoring } from './tailoring';
@@ -72,6 +74,8 @@ interface One { f: Figure; look: LookId; dye: Dye; seed: number; ours: boolean; 
 const FIGURE = 1.72, STILL: Vec = { x: 0, y: 0, z: 0 };
 /** soft shadows at most: people, and pigeons on the ground */
 const SHADES = 260;
+/** farther than this from its lanes a place's drones are not drawn (m) */
+const FLIES = 110;
 const FRAMES: readonly RGB[] = [0x2f6fc0, 0x1f8a5a, 0xc22c22, 0x23232a, 0xe0b030].map((c) => new THREE.Color(c).toArray() as RGB);
 
 export class TownView {
@@ -189,12 +193,14 @@ export class TownView {
   }
 
   /** what is in the air over a place */
-  fly(list: readonly Kite[], flocks: readonly Flock[]): void {
+  fly(list: readonly Kite[], flocks: readonly Flock[], lanes: readonly Lane[] = []): void {
     if (list.length) { const k = kites(list); this.sails.push(k); this.group.add(k); this.fit(k); }
     if (flocks.length) { const w = new Wings(new Birds(flocks)); this.wings.push(w); this.group.add(w.mesh); this.fit(w.mesh); }
+    if (lanes.length) { const f = new Freight(new Drones(lanes)); this.freight.push(f); this.group.add(f.mesh); this.fit(f.mesh); }
   }
   private readonly sails: ReturnType<typeof kites>[] = [];
   readonly wings: Wings[] = [];
+  readonly freight: Freight[] = [];
 
   /** a lion dances here, in a ring so wide (m) */
   dance(at: Vec, wide: number): void { const l = new Lion(at, wide); if (this.tier === 'phone') l.mesh.castShadow = false; this.group.add(l.mesh); this.fit(l.mesh); this.lions.push(l); }
@@ -270,6 +276,7 @@ export class TownView {
     }
     for (const l of this.lions) if ((l.mesh.visible = gap(l.where, eye) < FAR && this.inSight(l.where, 2.5))) l.draw(dt, yoursAt ?? eye, 0.6);
     for (const k of this.sails) k.userData.time.value += dt;
+    for (const f of this.freight) { f.drones.tick(Math.min(dt, 0.05), yoursAt ?? eye); if ((f.mesh.visible = f.drones.far(eye) < FLIES)) f.draw(dt); }
     for (const w of this.wings) {
       w.birds.tick(Math.min(dt, 0.05), yoursAt ?? eye, go, danger); w.draw();
       for (const b of w.birds.all) if (!b.up && n < SHADES && gap(b.pos, eye) < 45) this.shade.setMatrixAt(n++, this.m.compose(this.p.set(b.pos.x, b.pos.y, b.pos.z), this.q.identity(), this.s.set(0.2, 1, 0.2)));
