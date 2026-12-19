@@ -257,6 +257,7 @@ export const decided = [
 
 // Newest first: [day, title, text, pictures]. Append at the top, never rewrite.
 export const diary = [
+  ['19 December', 'Taiping Ward stands in grey', 'One wide stair down to one open court, with an orange awning in the middle that you see from the gate. Not in the game yet: quests 3 and 4 come first.', ['n/taiping-grey.jpg']],
   ['19 December', 'A thief, kites and real enemies', 'A thief takes a porter\'s parcel on the road in, and turns up again on the roofs of Train Street. Kites fly over the square and pigeons go up when you run at them. The Golden Carp Boys have real bodies, but some in the tower yard still show as capsules; that is being fixed.', ['n/thief-kites-run.jpg', 'n/carp-boys.jpg']],
   ['19 December', 'The new streets in sunlight, online', 'Real materials, wet stone, a green-roofed temple and sun through the cloth. At least 30 people in view from the gate. About 5 out of 10 against the painting: still too rusty, and Train Street is too dark.', ['n/look-sunny-wide.jpg', 'n/look-bot-run.jpg']],
   ['19 December', 'West Market stands in grey', 'Straight on from the square through the lantern arcade, with its turning sign in sight from the first step. Not in the game yet.', ['n/west-market-grey.jpg']],
