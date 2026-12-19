@@ -79,6 +79,8 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   const resize = () => view.resize(innerWidth, innerHeight, Math.min(devicePixelRatio, tier.maxDpr));
   addEventListener('resize', resize);
   resize();
+  // ?dress=1: the look kit dresses the cell the hero starts in and draws the frame in this page's place (look/city.ts)
+  if (q.get('dress') === '1') await (await import('../look/city')).dressCity({ renderer, view, tier, source, at: spawn });
   const where = new CityQuery(PLAN), size = () => `${canvas.width}x${canvas.height}`;
   const draws = () => { const r = renderer.info.render; return `${r.drawCalls} draws, ${(r.triangles / 1000).toFixed(0)}k triangles`; };
   const live = q.get('live') === '1' ? livePanel(tier.fps, () => `${tier.name} tier, ${backend}, ${size()}\n${draws()}\ncells in ${stream.loaded}, stood still for one ${stream.heldFor.toFixed(1)} s\nslowest cell ${source.worst.id} ${source.worst.ms.toFixed(0)} ms`) : null;

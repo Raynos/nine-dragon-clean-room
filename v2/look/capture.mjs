@@ -13,23 +13,28 @@
 //   <tag>-stand.jpg, <tag>-focus.jpg       the two domes, nine cameras each
 //   <tag>-orbit.jpg                        the twelve-step walk round the square
 //   <tag>-numbers.json                     draws, triangles, programs, GPU ms per tier
-//   <tag>.mp4 (with --clip)                eight seconds through the square in the rain
+//   ~/.cache/nine-dragon-look/clips/<tag>.mp4 (with --clip)   eight seconds through the square in the rain;
+//                                          the run fails if any frame is near black
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync, rmSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
+import { homedir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const args = Object.fromEntries(process.argv.slice(2).map(a => { const m = /^--([a-z-]+)(?:=(.*))?$/u.exec(a); if (!m) throw new Error(`bad argument ${a}`); return [m[1], m[2] ?? true]; }));
 const TAG = String(args.tag ?? 'r0');
 const URL_ = String(args.url ?? 'http://127.0.0.1:47341');
-const FRAMES = process.env.LOOK_FRAMES ?? resolve(here, '..', '.vite', 'look-frames');
+const CACHE = process.env.LOOK_CACHE ?? resolve(homedir(), '.cache', 'nine-dragon-look');
+const FRAMES = process.env.LOOK_FRAMES ?? join(CACHE, 'frames');
+const CLIPS = join(CACHE, 'clips');
 const SHOTS = join(here, 'shots');
 const only = args.only ? String(args.only).split(',') : null;
 const extra = args.grade ? `&grade=${args.grade}` : '';
 const env = { ...process.env, AGENT_BROWSER_SESSION: 'nine-dragon-look' };
 mkdirSync(FRAMES, { recursive: true });
 mkdirSync(SHOTS, { recursive: true });
+mkdirSync(CLIPS, { recursive: true });
 
 const ab = (...a) => execFileSync('agent-browser', a, { env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 600000 }).trim();
 const ev = (js) => { const out = ab('eval', js); const line = out.split('\n').pop(); try { return JSON.parse(JSON.parse(line)); } catch { try { return JSON.parse(line); } catch { return line; } } };
@@ -59,8 +64,19 @@ if (args.clip) {
   const keys = JSON.parse(readFileSync(join(here, 'cameras.json'), 'utf8')).clip;
   for (const f of readdirSync(FRAMES)) if (f.startsWith(`${TAG}-clip-`)) rmSync(join(FRAMES, f));
   const n = ev(`(async()=>JSON.stringify(await __look.clip('${TAG}-clip', ${JSON.stringify(keys)}, 8, 30)))()`);
+  // no frame may be near black: a recorder that reads the canvas after it is presented gets cleared frames
+  const dark = execFileSync('python3', ['-I', '-c', `
+import sys, glob
+from PIL import Image, ImageStat
+bad = [f for f in sorted(glob.glob(sys.argv[1])) if sum(ImageStat.Stat(Image.open(f).convert('L').resize((64, 36))).mean) < 6]
+print(len(bad))`, join(FRAMES, `${TAG}-clip-*.jpg`)], { encoding: 'utf8' }).trim();
+  if (dark !== '0') throw new Error(`clip ${TAG}: ${dark} of ${n} frames are near black; not encoding`);
+  const mp4 = join(CLIPS, `${TAG}.mp4`);
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', '30', '-i', join(FRAMES, `${TAG}-clip-%04d.jpg`), '-frames:v', String(n),
-    '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-preset', 'slow', '-crf', '23', '-maxrate', '5M', '-bufsize', '10M', '-movflags', '+faststart', '-an', join(SHOTS, `${TAG}.mp4`)]);
+    '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-preset', 'slow', '-crf', '23', '-maxrate', '5M', '-bufsize', '10M', '-movflags', '+faststart', '-an', mp4]);
+  const probe = execFileSync('sh', ['-c', `ffmpeg -hide_banner -i "${mp4}" -vf blackdetect=d=0:pix_th=0.06 -an -f null - 2>&1 | grep -c black_start || true`], { encoding: 'utf8' }).trim();
+  if (probe !== '0') throw new Error(`clip ${TAG}: blackdetect found ${probe} black runs in ${mp4}`);
+  console.log(`clip ${mp4}: ${n} frames, none black`);
 }
 
 // ---- phone tier: the portrait mockup's camera, the desktop one, and the four eye-level views at P ----

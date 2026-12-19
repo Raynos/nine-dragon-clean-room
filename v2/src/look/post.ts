@@ -24,6 +24,8 @@ export interface Post {
   bloomNode: N;
   /** give a see-through material (rain, steam, glow) zeros in the extra targets, so it cannot stamp on normals */
   transparent(mat: THREE.Material): void;
+  /** compile the scene pass's pipelines off the main thread, all at once, before the first frame */
+  compile(): Promise<void>;
   render(): void;
 }
 
@@ -35,11 +37,13 @@ export function makePost(renderer: THREE.WebGPURenderer, scene: THREE.Scene, cam
   // tight and high (bible 10.5): neon and lamps glow, lit walls do not
   const B = { strength: 0.3, radius: 0.62, threshold: 1.1 };
   let bloomNode: N;
+  let mainPass: N = null;
   let hdr: N;
   let zero: N = null;
 
   if (tier.traa) {
     const scenePass = pass(scene, camera);
+    mainPass = scenePass;
     const outs: Record<string, N> = { output, velocity };
     if (tier.gtao) outs.normal = packNormalToRGB(normalView);
     const targets = mrt(outs);
@@ -71,6 +75,7 @@ export function makePost(renderer: THREE.WebGPURenderer, scene: THREE.Scene, cam
     hdr = aa.add(bloomNode);
   } else {
     const scenePass = pass(scene, camera, { samples: tier.msaa });
+    mainPass = scenePass;
     const beauty = scenePass.getTextureNode('output');
     bloomNode = bloom(beauty, B.strength, B.radius, B.threshold);
     hdr = beauty.add(bloomNode);
@@ -89,6 +94,15 @@ export function makePost(renderer: THREE.WebGPURenderer, scene: THREE.Scene, cam
     const c2 = ldr.rgb.mul(con.div(max(l, 1e-4)));
     ldr = vec4(mix(vec3(dot(c2, vec3(0.2126, 0.7152, 0.0722))), c2, 1.25), 1);
   }
+  if (grade === 'b' || grade === 'c') {
+    // B and C are told from A at a glance on a phone: B cold and thin as old film, C hot and deep as lacquer
+    const l2 = dot(ldr.rgb, vec3(0.2126, 0.7152, 0.0722));
+    let c3: N = mix(vec3(l2), ldr.rgb, grade === 'b' ? 0.45 : 1.5);
+    const sh = grade === 'b' ? vec3(0.78, 1.0, 1.2) : vec3(1.18, 0.96, 0.8), hi = grade === 'b' ? vec3(0.98, 1.02, 1.05) : vec3(1.1, 1.0, 0.86);
+    c3 = c3.mul(mix(sh, hi, smoothstep(0.0, 0.6, l2)));
+    c3 = grade === 'b' ? c3.mul(0.88).add(0.04) : c3.clamp(0, 1).mul(c3.clamp(0, 1).mul(0.35).add(0.75));
+    ldr = vec4(c3.clamp(0, 1), 1);
+  }
   ldr = vec4(ldr.rgb.mul(vig), 1);
   pipeline.outputNode = tier.traa ? ldr : fxaa(ldr);
   void hash;
@@ -97,5 +111,6 @@ export function makePost(renderer: THREE.WebGPURenderer, scene: THREE.Scene, cam
     pipeline, exposure, bloomNode,
     transparent(mat) { if (zero) (mat as N).mrtNode = zero; },
     render() { pipeline.render(); },
+    async compile() { if (mainPass?.compileAsync) await mainPass.compileAsync(renderer); },
   };
 }

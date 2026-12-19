@@ -6,7 +6,7 @@
 import '@fontsource/noto-serif-tc/900.css';
 import '@fontsource/lxgw-wenkai-tc/700.css';
 import * as THREE from 'three/webgpu';
-import { attribute, uv, texture, vec2, vec3, float, step, abs, mix, sin, normalGeometry, positionWorld, normalWorldGeometry, hash } from './tsl';
+import { attribute, uv, texture, vec2, vec3, float, step, abs, mix, sin, normalGeometry, positionWorld, normalWorldGeometry, hash, uniform } from './tsl';
 import type { LookCtx } from './surface';
 
 export type SignStyle = 'neon' | 'box' | 'paint';
@@ -27,6 +27,12 @@ export interface SignSpec {
 
 /** The city's sign vocabulary. Traditional characters, as Hong Kong writes them. */
 export const SIGNS: SignSpec[] = [
+  { id: 'couplet-a', text: '風調雨順', gloss: 'fair winds and timely rain (temple couplet, first line)', style: 'paint', vertical: true, fg: '#f3cf62', bg: '#7a140e', font: 'kai' },
+  { id: 'couplet-b', text: '國泰民安', gloss: 'the land at peace, the people safe (temple couplet, second line)', style: 'paint', vertical: true, fg: '#f3cf62', bg: '#7a140e', font: 'kai' },
+  { id: 'poster-reward', text: '懸賞', gloss: 'reward offered (poster heading)', style: 'paint', fg: '#161210', bg: '#d8cfae', font: 'kai' },
+  { id: 'poster-wanted', text: '通緝', gloss: 'wanted (poster heading)', style: 'paint', fg: '#a3150f', bg: '#d8cfae', font: 'kai' },
+  { id: 'poster-silver', text: '賞銀百兩', gloss: 'reward: a hundred taels of silver', style: 'paint', fg: '#161210', bg: '#d8cfae', font: 'kai' },
+  { id: 'poster-missing', text: '尋人', gloss: 'missing person (poster heading)', style: 'paint', fg: '#161210', bg: '#b9ab82', font: 'kai' },
   { id: 'kowloon-cyan', text: '九龍城', gloss: 'Kowloon City', style: 'neon', vertical: true, fg: '#35f0e0' },
   { id: 'kowloon-red', text: '九龍城', gloss: 'Kowloon City', style: 'neon', vertical: true, fg: '#ff3a2a' },
   { id: 'temple', text: '福德廟', gloss: 'Fook Tak temple (the Earth God)', style: 'paint', fg: '#f2c14a', bg: '#3a0d08', font: 'kai' },
@@ -67,7 +73,7 @@ export const SIGNS: SignSpec[] = [
 
 export interface SignRect { u: number; v: number; du: number; dv: number; aspect: number; spec: SignSpec; r: number; g: number; b: number }
 
-const CELL = 112;
+const CELL = 100;
 
 export class SignAtlas {
   readonly canvas: HTMLCanvasElement;
@@ -191,6 +197,9 @@ export function signBox(): THREE.BufferGeometry {
 }
 
 /** aData = atlas rect (u, v, du, dv); aTint = (emissive gain, lit by the scene 0..1, flicker 0..1). */
+/** every sign's light, times this: the neon dial */
+export const signGain = uniform(1);
+
 export function makeSignMaterial(ctx: LookCtx, atlas: SignAtlas): THREE.MeshStandardNodeMaterial {
   const mat = new THREE.MeshStandardNodeMaterial();
   const rect = attribute('aData', 'vec4'), par = attribute('aTint', 'vec3'), seed = attribute('aSeed', 'float');
@@ -213,6 +222,6 @@ export function makeSignMaterial(ctx: LookCtx, atlas: SignAtlas): THREE.MeshStan
   const drop = step(0.985, hash(t.mul(8).floor().add(seed.mul(977)))).mul(par.z);
   const fl = mix(buzz, float(0.25), drop);
   const fill = ctx.lamps.fill(P, normalWorldGeometry);
-  mat.emissiveNode = tex.mul(tex.mul(0.5).add(0.5)).mul(par.x).mul(fl).mul(face).add(col.mul(fill));
+  mat.emissiveNode = tex.mul(tex.mul(0.5).add(0.5)).mul(par.x).mul(signGain).mul(fl).mul(face).add(col.mul(fill));
   return mat;
 }

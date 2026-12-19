@@ -19,7 +19,7 @@ def font(size):
 
 
 def save(img, path, cap=490_000):
-    q = 88
+    q = 80
     while True:
         img.save(path, 'JPEG', quality=q, optimize=True)
         if os.path.getsize(path) <= cap or q <= 50:
