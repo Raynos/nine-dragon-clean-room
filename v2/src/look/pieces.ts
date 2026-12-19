@@ -27,7 +27,9 @@ export function tree(chunk: KitChunk, x: number, y: number, z: number, h: number
   g.hex(C.soil).surf(S.concrete).cyl(pr * 0.7, pr * 0.7, 0.04, light ? 8 : 12, 0, 0.72, 0);
   for (let i = 0, n = light ? 4 : 7; i < n; i++) {
     const a = (i / n) * 6.28 + r() * 0.5, c = LEAF[i % LEAF.length];
-    g.color(c[0], c[1], c[2]).surf(S.foliage).blob(0.3 + r() * 0.14, Math.cos(a) * pr * 0.46, 0.88, Math.sin(a) * pr * 0.46, 6, 4, 0.75, 0.16, r());
+    const br = 0.3 + r() * 0.14, bx = Math.cos(a) * pr * 0.46, bz = Math.sin(a) * pr * 0.46, bs = r();
+    g.color(c[0] * 0.55, c[1] * 0.55, c[2] * 0.55).surf(S.foliage).blob(br * 0.8, bx, 0.88, bz, 5, 3, 0.75, 0.16, bs);
+    g.color(c[0], c[1], c[2]).leaves(br, bx, 0.9, bz, light ? 7 : 14, 0.26, 0.8, bs, 2);
   }
   // the trunk leans a little and forks; each bough ends in the crown
   const top = 2.7 * k, lean = (r() - 0.5) * 0.5;
@@ -40,7 +42,10 @@ export function tree(chunk: KitChunk, x: number, y: number, z: number, h: number
     const cx = lean + Math.cos(a) * out, cz = -lean * 0.4 + Math.sin(a) * out, rad = (i === 0 ? 1.25 : 0.75 + r() * 0.4) * k;
     if (i > 0 && !light) { g.hex(C.timber).surf(S.timber); g.tube([V3(lean, cy - 0.2 * k, -lean * 0.4), V3(cx * 0.8, cy + up * 0.6, cz * 0.8)], 0.06 * k, 5); }
     const c = LEAF[Math.floor(r() * LEAF.length)], by = cy + up + 0.5 * k;
-    g.color(c[0], c[1], c[2]).surf(S.foliage).blob(rad * 1.1, cx, by, cz, light ? 8 : 12, light ? 5 : 8, 0.74 + r() * 0.2, 0.2, r());
+    // a crown is leaves over a dark heart: its outline is leaf points and never a ball's
+    const sy = 0.74 + r() * 0.2, sd = r();
+    g.color(c[0] * 0.5, c[1] * 0.5, c[2] * 0.5).surf(S.foliage).blob(rad * 0.86, cx, by, cz, light ? 6 : 8, light ? 4 : 5, sy, 0.16, sd);
+    g.color(c[0], c[1], c[2]).leaves(rad * 1.0, cx, by, cz, light ? 30 : 70, (light ? 0.5 : 0.4) * k, sy, sd);
     // in flower: sprays of blossom on the crown's sunny side
     if (flower) for (let j = 0, n = light ? 2 : 4; j < n; j++) {
       const fa = r() * 6.28, fu = 0.2 + r() * 0.7, fr = rad * 1.06;
