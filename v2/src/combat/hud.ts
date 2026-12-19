@@ -9,21 +9,27 @@ import type { Fight } from './fight';
 
 const CSS = `
 #arena { position: fixed; inset: 0; pointer-events: none; font: 600 14px/1.2 system-ui, sans-serif; color: #f4efe4; text-shadow: 0 1px 2px #000a; overflow: hidden; }
-#arena .bars { position: absolute; left: calc(env(safe-area-inset-left) + 16px); bottom: calc(env(safe-area-inset-bottom) + 18px); width: 210px; }
+/* the facts are at the top: the foot of a phone is for thumbs */
+#arena .bars { position: absolute; left: calc(var(--safe-left) + 14px); top: calc(var(--safe-top) + 10px); width: min(190px, 100vw - 200px); } #arena .wave { min-height: 34px; }
 #arena .bar { height: 10px; background: #0b0d10b8; margin-top: 6px; } #arena .bar i { display: block; height: 100%; background: #d8452e; } #arena .bar.st { height: 5px; } #arena .bar.st i { background: #d9b45a; }
-#arena .arm { position: absolute; right: calc(env(safe-area-inset-right) + 18px); bottom: calc(env(safe-area-inset-bottom) + 18px); text-align: right; font-size: 20px; }
+#arena .arm { margin-top: 8px; font-size: 17px; }
 #arena .arm small { display: block; font-size: 13px; opacity: .8; }
-#arena .say { position: absolute; left: 0; right: 0; bottom: 11%; width: fit-content; max-width: 90%; margin: 0 auto; padding: 4px 10px; background: #0b0d10b8; text-align: center; font-size: 17px; }
+#arena .say { position: absolute; left: 0; right: 0; top: calc(var(--safe-top) + 150px); width: fit-content; max-width: 90%; margin: 0 auto; padding: 4px 10px; background: #0b0d10b8; text-align: center; font-size: 17px; }
 #arena .cross { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px; border: 2px solid #f4efe4cc; border-radius: 50%; box-sizing: border-box; }
 #arena .cross i { position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px; background: #f4efe4; border-radius: 50%; }
 #arena .num { position: absolute; left: 0; top: 0; font-size: 18px; white-space: nowrap; } #arena .num.crit { font-size: 25px; color: #ffd27a; } #arena .num.weak { font-size: 14px; color: #b9c0c8; }
 #arena .edge { position: absolute; left: 0; top: 0; width: 0; height: 0; border: 13px solid transparent; border-bottom: 24px solid #ff5a1f; border-top: 0; margin: -12px -13px; }
 #arena .hurt { position: absolute; inset: 0; box-shadow: inset 0 0 110px 20px #c8281a; opacity: 0; }
-#arena .down { position: absolute; left: 0; right: 0; top: 40%; text-align: center; font-size: 30px; }`;
+#arena .down { position: absolute; left: 8%; right: 8%; top: 30%; text-align: center; font-size: 26px; }
+@media (orientation: landscape) { #arena .say { top: calc(var(--safe-top) + 64px); } #arena .wave { min-height: 0; } #arena .bars { width: 250px; } }`;
 
 export class ArenaHud {
   private root = document.createElement('div');
   private hp: HTMLElement; private st: HTMLElement; private arm: HTMLElement; private say: HTMLElement; private cross: HTMLElement; private red: HTMLElement; private down: HTMLElement;
+  private wave: HTMLElement;
+  /** what this fight is, and the big word in the middle */
+  title = '';
+  word = '';
   private nums: { el: HTMLElement; at: THREE.Vector3; t: number }[] = [];
   private edges: HTMLElement[] = [];
   private sayT = 0;
@@ -35,10 +41,10 @@ export class ArenaHud {
     style.textContent = CSS;
     document.head.append(style);
     this.root.id = 'arena';
-    this.root.innerHTML = '<div class="hurt"></div><div class="bars"><div class="bar"><i></i></div><div class="bar st"><i></i></div></div><div class="arm"></div><div class="say"></div><div class="cross"><i></i></div><div class="down"></div>';
+    this.root.innerHTML = '<div class="hurt"></div><div class="bars"><div class="wave"></div><div class="bar"><i></i></div><div class="bar st"><i></i></div><div class="arm"></div></div><div class="say"></div><div class="cross"><i></i></div><div class="down"></div>';
     document.body.append(this.root);
     const $ = (s: string) => this.root.querySelector<HTMLElement>(s)!;
-    this.hp = $('.bar i'); this.st = $('.bar.st i'); this.arm = $('.arm'); this.say = $('.say'); this.cross = $('.cross'); this.red = $('.hurt'); this.down = $('.down');
+    this.hp = $('.bar i'); this.st = $('.bar.st i'); this.arm = $('.arm'); this.say = $('.say'); this.cross = $('.cross'); this.red = $('.hurt'); this.down = $('.down'); this.wave = $('.wave');
     const word = (text: string, secs = 1.4) => { this.say.textContent = text; this.sayT = secs; };
     fight.on((e) => {
       if (e.type === 'tell') word(`${e.tell.foe.name}: ${e.tell.attack.name}`, 1.2);
@@ -75,7 +81,8 @@ export class ArenaHud {
     this.sayT -= dt; this.hurtT -= dt;
     this.say.style.opacity = this.sayT > 0 ? '1' : '0';
     this.red.style.opacity = `${Math.max(0, this.hurtT / 0.4) * 0.7}`;
-    this.down.textContent = f.down ? 'Down' : '';
+    if (this.down.textContent !== this.word) this.down.textContent = this.word;
+    if (this.wave.textContent !== this.title) this.wave.textContent = this.title;
 
     for (let i = this.nums.length - 1; i >= 0; i--) {
       const n = this.nums[i];
@@ -91,7 +98,7 @@ export class ArenaHud {
       const el = (this.edges[i] ??= this.root.appendChild(Object.assign(document.createElement('div'), { className: 'edge' })));
       const p = t.foe.pos, dx = p.x - hero.pos.x, dz = p.z - hero.pos.z, s = Math.sin(cam.yaw), c = Math.cos(cam.yaw);
       const a = Math.atan2(c * dx - s * dz, -s * dx - c * dz); // round from straight ahead, to the right
-      const x = innerWidth / 2 + Math.sin(a) * innerWidth * 0.42, y = innerHeight / 2 - Math.cos(a) * innerHeight * 0.34;
+      const x = innerWidth / 2 + Math.sin(a) * innerWidth * 0.42, y = innerHeight * 0.44 - Math.cos(a) * innerHeight * 0.26; // (over the thumbs)
       el.style.display = '';
       el.style.transform = `translate(${x.toFixed(0)}px, ${y.toFixed(0)}px) rotate(${a.toFixed(2)}rad)`;
     });
