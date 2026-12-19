@@ -125,10 +125,11 @@ export function giantTooth(look: Look, chunk: KitChunk, x: number, y: number, z:
 
 /**
  * A board of the way up out of Dragon Vein: painted tin in a dark iron frame, hung on two straps under a hooded lamp
- * of its own. A cinnabar arrow and the word for the way out. Its middle at (x, y, z), `w` by `h`, looking the way
- * `yaw` turns +z; `arrow`: up, or to its reader's left or right.
+ * of its own, and a cinnabar arrow at `at` along it (0: at the end it points to). Where it leads is written on the
+ * Build's own board over the rest of the tin. Its middle at (x, y, z), `w` by `h`, looking the way `yaw` turns +z;
+ * `arrow`: up, or to its reader's left or right.
  */
-export function daySign(look: Look, chunk: KitChunk, x: number, y: number, z: number, yaw: number, w: number, h: number, arrow: 'on' | 'left' | 'right'): void {
+export function daySign(look: Look, chunk: KitChunk, x: number, y: number, z: number, yaw: number, w: number, h: number, arrow: 'on' | 'left' | 'right', at = 0): void {
   const g = new Geo(), V = (a: number, b: number): THREE.Vector3 => new THREE.Vector3(a, b, 0.036);
   g.at(x, y, z, yaw);
   // the frame, the tin, a painted line round it, a bolt in each corner
@@ -146,16 +147,14 @@ export function daySign(look: Look, chunk: KitChunk, x: number, y: number, z: nu
   g.hex(0x1a211f).surf(S.paintedMetal).box(w * 0.56, 0.05, 0.36, 0, h * 0.58 + 0.17, 0.26).box(w * 0.56, 0.16, 0.04, 0, h * 0.58 + 0.09, 0.44);
   g.color(2.4, 1.9, 1.1).surf(S.emissive).box(w * 0.5, 0.05, 0.07, 0, h * 0.58 + 0.11, 0.3);
   // the arrow, painted on: a shaft and a head, the way it points
-  const a = h * 0.27, side = arrow === 'left' ? -1 : 1, ax = arrow === 'on' ? -(w / 2 - h * 0.5) : side * (w / 2 - h * 0.5);
+  // (on the end of the board the Build gave it; the words on the other end are a board of the Build's own)
+  const a = h * 0.27, side = arrow === 'left' ? -1 : 1, ax = at || side * (w / 2 - h * 0.5);
   const dx = arrow === 'on' ? 0 : side, dy = arrow === 'on' ? 1 : 0, nx = -dy, ny = dx, t = a * 0.24;
   const P = (along: number, off: number): THREE.Vector3 => V(ax + dx * along + nx * off, dy * along + ny * off);
   g.hex(C.cinnabarDeep).surf(S.paintedMetal).quad(P(-a, -t), P(a * 0.2, -t), P(a * 0.2, t), P(-a, t)).quad(P(a * 0.1, -a * 0.72), P(a, 0), P(a, 0), P(a * 0.1, a * 0.72));
   g.pop();
   chunk.addGeo(g);
-  // the word on the other side of the board from the arrow
-  const r = look.atlas.rect('way-out'), room = w - h * 1.05, high = Math.min(h * 0.74, (room * 0.92) / r.aspect), wx = -Math.sign(ax) * (w / 2 - room / 2 - h * 0.06);
-  const cos = Math.cos(yaw), sin = Math.sin(yaw);
-  look.sign(chunk, 'way-out', new THREE.Matrix4().makeRotationY(yaw).setPosition(x + cos * wx, y, z - sin * wx), high, { lamp: false, depth: 0.074 });
+  const sin = Math.sin(yaw), cos = Math.cos(yaw);
   look.lamp({ x: x + sin * 1.1, y: y + h * 0.5, z: z + cos * 1.1, r: 1, g: 0.86, b: 0.62, power: 8 + w, radius: 7 + w * 0.4 });
 }
 

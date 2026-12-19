@@ -218,7 +218,8 @@ export function dressInto(look: Look, input: PlaceInput, o: { seed?: number; fla
     // a round face with no room for a word is a dial's: cream enamel, and the Build's own strokes and needle on it
     const dial = p.shade === 'sign' && p.drum === true && p.hy <= 0.2 && p.hx >= 0.5;
     if (dial) { s = S.paintedMetal; c = [0.6, 0.55, 0.42]; }
-    else if (p.shade === 'sign' || (BOARDS[mk?.id ?? ''] && p.soft && thin <= 0.2 && thin >= 0.08)) signOn(look, chunk, p, mk);
+    // (a board is painted the colour its words stand on, so that it reads as one board out to its edges)
+    else if (p.shade === 'sign' || (BOARDS[mk?.id ?? ''] && p.soft && thin <= 0.2 && thin >= 0.08)) { const bg = signOn(look, chunk, p, mk); if (bg && p.shade === 'sign') c = bg; }
     // every board wants its word: a gold or red board on a wall that the Build left bare is a shop's, and says so
     else if ((p.shade === 'gold' || p.shade === 'red') && p.soft && !p.rot && upright && thin >= 0.065 && thin <= 0.2 && face >= 0.35 && face <= 6 && p.hy >= 0.3 && !(p.mark !== undefined && worded.has(p.mark)) && !NOT_LAMP[mk?.kind ?? '']) signOn(look, chunk, p, mk, p.shade === 'gold' ? SIGN_GOLD : undefined);
     // a gold square sewn on a banner is the word for good fortune
@@ -295,6 +296,9 @@ export function dressInto(look: Look, input: PlaceInput, o: { seed?: number; fla
   const painted = new Map<number, string>();
   for (const p of input.parts) if (p.home !== undefined && HOME_PAINT[p.shade] && !painted.has(p.home)) painted.set(p.home, p.shade);
   const shell = new Geo();
+  // (no board, awning or washing where a stair or a floor goes by it at that height: nobody hangs one across a step)
+  const treads = input.parts.filter((p) => p.shade === 'floor' && !p.ghost && !p.rot), wp = new THREE.Vector3();
+  const clear = (at: THREE.Matrix4, under: number, over: number, reach: number): boolean => { wp.setFromMatrixPosition(at); return !treads.some((p) => { const top = p.y + p.hy; return top > wp.y - under && p.y - p.hy < wp.y + over && Math.abs(p.x - wp.x) < p.hx + reach && Math.abs(p.z - wp.z) < p.hz + reach; }); };
   (input.walls ?? []).forEach((w, wi) => {
     const wr = rng((w.seed ?? Math.round(w.face.at * 31 + w.u[0] * 17 + w.y0 * 7)) + 11);
     const h = w.h ?? ST, back = w.back ?? 3, f = w.face;
@@ -335,13 +339,14 @@ export function dressInto(look: Look, input: PlaceInput, o: { seed?: number; fla
         // a shop has its name on a board hung out over the street, on the storey above it
         if (shops && storey === 0 && row[i] === 's' && fr() < 0.7) {
           const id = fr.pick(BLADES), hgt = Math.min(h * 0.8, 2.3 + fr() * 0.8), wide = hgt * look.atlas.rect(id).aspect, edge = lx + (fr() < 0.5 ? -0.5 : 0.5) * bw * 0.86;
-          const sm = new THREE.Matrix4().multiplyMatrices(at(edge, h + 0.35 + hgt / 2, 0.3 + wide / 2), new THREE.Matrix4().makeRotationY(Math.PI / 2));
-          look.sign(cell.chunk, id, sm, hgt, { lamp: false, depth: 0.12 });
-          if (cell.flat) look.sign(cell.flat, id, sm, hgt, { lamp: false, depth: 0.12 });
-          cell.chunk.add('sign.bracket', new THREE.Matrix4().multiplyMatrices(at(edge, h + 0.42 + hgt, 0), new THREE.Matrix4().makeRotationY(-Math.PI / 2)), fr());
+          const sm = new THREE.Matrix4().multiplyMatrices(at(edge, h + 0.35 + hgt / 2, 0.3 + wide / 2), new THREE.Matrix4().makeRotationY(Math.PI / 2)), free = clear(sm, hgt / 2 + 2.1, hgt / 2, 0.2);
+          if (free) look.sign(cell.chunk, id, sm, hgt, { lamp: false, depth: 0.12 });
+          if (free && cell.flat) look.sign(cell.flat, id, sm, hgt, { lamp: false, depth: 0.12 });
+          if (free) cell.chunk.add('sign.bracket', new THREE.Matrix4().multiplyMatrices(at(edge, h + 0.42 + hgt, 0), new THREE.Matrix4().makeRotationY(-Math.PI / 2)), fr());
         }
         for (const [mod, ax, ay, az] of adds) {
           const am = at(lx + ax * Math.min(1, bw / BAY), ly + ay * (h / ST), az), as = wr();
+          if ((mod === 'attach.awning' && !clear(am, 2, 0.3, 0.3)) || (mod === 'attach.laundry' && !clear(am, 0.95, 0.6, 0.5))) continue;
           cell.chunk.add(mod, am, as, { lod: phone || w.rows.length - 1 - k >= 3 });
           // (an awning is colour a street is known by: the stand-in keeps it)
           if (mod === 'attach.awning') cell.flat?.add(mod, am, as, { lod: true });
@@ -369,6 +374,9 @@ const SIGN_OF: Record<string, string> = {
   'auntie-seven': 'teahouse', 'bounty-wall': 'bounty', 'fook-tak': 'temple', 'dragon-vein': 'no-way', barber: 'barber', herbalist: 'herbalist',
   'west-market-gap': 'west-market', trains: 'trains', 'market-platform': 'west-market', 'night-market': 'night-market', 'goldfish-sign': 'goldfish-steps',
   'the-rim': 'the-rim', 'tower-yard': 'tower-yard', 'stair-arch': 'eighteen-steps', 'steps-station': 'steps-stop', 'station-mast': 'steps-stop',
+  'station-board': 'station', 'kite-house': 'kites',
+  // the doors counted in chalk, down the street to the child's bed
+  'chalk 62': 'chalk-208', 'chalk 53': 'chalk-163', 'chalk 46.4': 'chalk-121', 'chalk 39.4': 'chalk-84', 'chalk 34': 'chalk-52', 'chalk 29.4': 'chalk-31', cot: 'chalk-19',
 };
 /** a wall of one trade: every board of the mark, whatever its paint, says that trade; lying boards and standing ones */
 const BOARDS: Record<string, { wide: string[]; tall: string[] }> = {
@@ -388,22 +396,26 @@ function boxLamp(p: PlacePart, mark?: PlaceMark): boolean {
   return p.shade !== 'red' || ((!mark || mark.kind.startsWith('lantern')) && lo >= 0.2 && hi <= 0.45);
 }
 /** The words on a board: by whose it is where the Build says, else one of the street's own, fitted to the board. */
-function signOn(look: Look, chunk: KitChunk, p: PlacePart, mark?: PlaceMark, own?: readonly string[]): void {
+function signOn(look: Look, chunk: KitChunk, p: PlacePart, mark?: PlaceMark, own?: readonly string[]): RGB | null {
   const alongX = p.hx >= p.hz, wide = (alongX ? p.hx : p.hz) * 2, tall = p.hy * 2, deep = (alongX ? p.hz : p.hx) * 2;
   const lying = wide >= tall * 1.4, set = BOARDS[mark?.id ?? ''];
-  if (tall < 0.4 || wide < 0.3) return;
+  if (tall < 0.4 || wide < 0.3) return null;
   const one = !lying && tall < wide * 1.4;
-  if (one && set) return;
+  if (one && set) return null;
   const h = Math.sin(p.x * 12.9898 + p.z * 78.233 + p.y * 37.7) * 43758.5453, f = h - Math.floor(h);
   const all = own && (own.length === 1 || lying) ? own : one ? SIGN_ONE : set ? (lying ? set.wide : set.tall) : lying ? SIGN_WIDE : SIGN_TALL;
   // (a word written downwards is lost on a lying board, and one written across on a standing one)
   const fits = all.filter((id) => { const a = look.atlas.rect(id).aspect; return one || (lying ? a > 1.15 : a < 0.87); }), from = fits.length ? fits : all;
-  const pick = SIGN_OF[mark?.id ?? ''] ?? from[Math.floor(f * from.length)];
+  // (a mark's id up to '@' is whose it is: 'trains@gate' is 'trains')
+  const pick = SIGN_OF[(mark?.id ?? '').split('@')[0]] ?? from[Math.floor(f * from.length)];
   const r = look.atlas.rect(pick), height = Math.min(tall * 0.92, (wide * 0.94) / r.aspect);
   const turn = new THREE.Matrix4().makeRotationY(alongX ? 0 : Math.PI / 2);
   // (a board that is turned, a sign on a spindle or a gate's leaf, keeps its words: its own turn first)
   const at = p.rot ? new THREE.Matrix4().compose(new THREE.Vector3(p.x, p.y, p.z), new THREE.Quaternion(p.rot.x, p.rot.y, p.rot.z, p.rot.w), new THREE.Vector3(1, 1, 1)).multiply(turn) : turn.setPosition(p.x, p.y, p.z);
   look.sign(chunk, pick, at, height, { depth: deep + 0.06, lamp: false });
+  if (!r.spec.bg) return null;
+  const g = new THREE.Color(r.spec.bg);
+  return [g.r, g.g, g.b];
 }
 
 /** A small place for trying the dressing on: a paved yard and two walls of homes, written as a Build would give them. */

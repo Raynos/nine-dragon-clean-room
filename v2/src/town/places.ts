@@ -10,10 +10,10 @@ import type { At, LifeSpot, LifeWay, PlaceLife, SpotWho } from './spots';
 
 /**
  * People out on the balconies of the homes (the B and the P in a layout's walls): they wave to who comes by. Given the middle
- * of its slab, on top. As it is dressed (look/modules.ts) the front stands 0.95 m out from the wall and the floor 0.16 higher.
+ * of its slab, on top (`beside`: so far to their right of it, where a plant hangs in the middle). As it is dressed (look/modules.ts) the front stands 0.95 m out from the wall and the floor 0.16 higher.
  */
 const N = Math.PI, E = Math.PI / 2, S = 0, W = -Math.PI / 2, OUT = 0.6 - 0.675, UP = 0.16;
-const homes = (place: string, list: readonly (readonly [slab: At, facing: number, who: SpotWho])[]): LifeSpot[] => list.map(([[x, y, z], facing, who], i) => ({ id: `${place}/home-${i}`, at: [x + Math.sin(facing) * OUT, y + UP, z + Math.cos(facing) * OUT], facing, doing: 'lean', who, dry: true }));
+const homes = (place: string, list: readonly (readonly [slab: At, facing: number, who: SpotWho])[], beside = 0): LifeSpot[] => list.map(([[x, y, z], facing, who], i) => ({ id: `${place}/home-${i}`, at: [x + Math.sin(facing) * OUT - Math.cos(facing) * beside, y + UP, z + Math.cos(facing) * OUT + Math.sin(facing) * beside], facing, doing: 'lean', who, dry: true }));
 
 /** a loop for bicycles: x and z, the floor found by `y` */
 const ride = (id: string, people: number, y: (x: number) => number, line: readonly (readonly [x: number, z: number])[]): LifeWay => ({
@@ -24,6 +24,7 @@ const ride = (id: string, people: number, y: (x: number) => number, line: readon
 export const LIVES: readonly PlaceLife[] = [
   {
     ...square,
+    lanes: [{ id: 'dragon-gate-square/freight', many: 8, stops: [5, 7], points: [[80, 268.5, -36], [90.5, 270, -20], [91, 269.5, 4], [88, 270, 22], [85.5, 270.6, 36], [81.6, 267.2, 45], [66, 268.5, 40], [49.6, 267.2, 45], [40, 268.5, 30], [38, 269, 2], [44, 269, -30], [62, 268.5, -40]] }],
     spots: [...square.spots, ...homes('dragon-gate-square', [
       [[91.2, 269.4, -49.33], S, 'granny'], [[16.3, 269.2, -49.33], S, 'girl'], [[14.5, 265.4, 49.33], N, 'auntie'], [[49.6, 265.4, 49.33], N, 'granny'], [[81.6, 265.4, 49.33], N, 'girl'],
       [[104.33, 265.7, -13.3], W, 'child'], [[104.33, 265.6, 15.3], W, 'auntie'], [[5.67, 265.5, 30.6], E, 'old man'],
@@ -50,6 +51,7 @@ export const LIVES: readonly PlaceLife[] = [
   },
   {
     ...station,
+    lanes: [{ id: 'through-tower-station/freight', many: 4, points: [[16, 272.5, -152], [30, 273.5, -154], [44, 273, -149], [46, 272.5, -134], [40, 273, -125], [25, 273.5, -124], [14, 272.5, -135]] }],
     // Train Street, both sides, the first and second floors over the shops; and one over the forecourt
     spots: [...station.spots, ...homes('through-tower-station', [
       [[24.68, 266.2, -58.35], E, 'granny'], [[24.68, 269.7, -70.4], E, 'man'], [[24.68, 266.2, -83], E, 'girl'], [[24.68, 269.7, -99.8], E, 'auntie'], [[24.68, 266.2, -111.4], E, 'man'],
@@ -61,6 +63,7 @@ export const LIVES: readonly PlaceLife[] = [
   },
   {
     ...market,
+    lanes: [{ id: 'west-market/freight', many: 6, points: [[-212, 274, 49], [-200, 274, 47.5], [-186, 274, 47.5], [-172, 273.6, 49], [-167, 273, 58], [-170, 272.5, 72], [-186, 272, 77], [-204, 272.5, 75], [-213, 273, 61]] }],
     spots: [...market.spots, ...homes('west-market', [
       // over the street, over Cloth Way, over the terrace, and over the Arcade where it runs in
       [[-216.11, 265.4, 83.33], N, 'auntie'], [[-202.43, 265.4, 83.33], N, 'child'], [[-180.92, 265.4, 83.33], N, 'granny'], [[-168, 265.4, 83.33], N, 'girl'], [[-149.28, 265.4, 83.33], N, 'auntie'],
@@ -89,6 +92,7 @@ export const LIVES: readonly PlaceLife[] = [
   },
   {
     ...steps,
+    lanes: [{ id: 'eighteen-steps/freight', many: 8, points: [[-46, 275, 222], [-46, 268, 200], [-47, 258, 178], [-46, 248, 158], [-45, 243, 138], [-42.5, 239, 125], [-38.5, 242.5, 126], [-38, 250, 142], [-40, 258, 162], [-43, 264.5, 184], [-42, 272, 206], [-42, 278, 220]] }],
     // at the head, over each landing's bay, at the foot, and two on the stair itself
     spots: [...steps.spots, ...homes('eighteen-steps', [
       [[-31.81, 253.16, 209.32], N, 'auntie'], [[-31.63, 244.76, 182.82], N, 'granny'], [[-31.8, 243.95, 178.68], S, 'man'], [[-25.68, 236.4, 159.2], W, 'girl'], [[-31.82, 235.16, 162.32], N, 'old man'],
@@ -99,7 +103,43 @@ export const LIVES: readonly PlaceLife[] = [
     kites: [{ id: 'eighteen-steps/kite-swallow', kind: 'swallow', hand: [-46.2, 250.3, 207.4], up: [-38, 274, 186], who: 'child' }],
     birds: [{ id: 'eighteen-steps/birds-long', at: [-40, 230, 157.6], wide: 1.6, many: 9 }],
   },
-  // (the bench where they wait at the tooth-puller's: round its end, not over it)
-  { ...ward, round: [{ at: [-116.3, 194, 88.5], r: 1.25 }] },
-  { ...vein, round: [{ at: [-164, 187, -21.4], r: 0.9 }] },
+  {
+    ...ward,
+    lanes: [{ id: 'taiping-ward/freight', many: 6, stops: [3], points: [[-108, 202.5, 70], [-97, 202, 62], [-84, 204.5, 60.5], [-77.9, 206.3, 54.6], [-66, 205, 58.5], [-54, 203, 66], [-53, 202, 78], [-62, 202, 88], [-82, 202, 90], [-102, 202, 84]] }],
+    // round the court, low enough to be seen from it; over the stair, over the arcade's roof, and two on the chalk street
+    spots: [...ward.spots, ...homes('taiping-ward', [
+      [[-84.7, 211.64, 50.67], S, 'man'], [[-64, 211.64, 50.67], S, 'auntie'], [[-77.87, 204.55, 50.67], S, 'granny'], [[-53.64, 204.62, 48.67], S, 'girl'],
+      [[-36.67, 204.62, 64.52], W, 'girl'], [[-36.67, 211.69, 84.9], W, 'old man'], [[-117.33, 211.69, 73.72], E, 'auntie'], [[-117.33, 211.69, 89.11], E, 'child'],
+      [[-78.78, 204.5, 103.33], N, 'auntie'], [[-86.75, 204.5, 103.33], N, 'child'], [[-95.24, 211.5, 103.33], N, 'man'],
+      [[-108.67, 201, 36.61], W, 'girl'], [[-117.33, 197.6, 44.05], E, 'granny'],
+    ], 0.6)],
+    // before the noodle tables, and those of the loft
+    birds: [{ id: 'taiping-ward/birds-court', at: [-93, 194, 74.5], wide: 1.8, many: 11 }, { id: 'taiping-ward/birds-loft', at: [-76, 201, 54], wide: 1.5, many: 8 }],
+    // (the bench where they wait at the tooth-puller's: round its end, not over it)
+    round: [{ at: [-116.3, 194, 88.5], r: 1.25 }],
+  },
+  {
+    ...vein,
+    lanes: [
+      { id: 'dragon-vein/freight-well', many: 6, stops: [3], points: [[-170, 197, 0], [-169, 209, -2], [-169, 223, 0], [-165.2, 240.6, -2.7], [-169, 250, 0], [-176, 257, -1], [-182, 250, 0], [-182.4, 236, -1], [-182, 222, 0], [-182, 208, 0], [-177, 197, 2]] },
+      { id: 'dragon-vein/freight-yard', many: 3, points: [[-127, 208, -21], [-118, 209, -23], [-111.5, 208, -16], [-114, 207, -6], [-124, 208, -5.5], [-128.5, 208, -13]] },
+    ],
+    spots: [
+      ...vein.spots,
+      // over Trunk Street, over the foot of the Well and its stair, and round the yard
+      ...homes('dragon-vein', [
+        [[-138.36, 197.5, -8.68], N, 'girl'], [[-158.27, 190.5, -8.68], N, 'child'], [[-144.27, 199.9, -8.68], N, 'granny'], [[-160.68, 194, 1.03], W, 'auntie'], [[-189.32, 209.13, 1.55], E, 'old man'],
+        [[-171.91, 224.13, -19.32], S, 'auntie'], [[-160.68, 239.44, -2.72], W, 'girl'], [[-106.67, 204.5, -0.48], W, 'auntie'], [[-107.75, 197.5, -29.32], S, 'man'], [[-135.32, 197.5, 2.65], E, 'child'],
+      ], 0.6),
+      // on a stool by her door and who stops there; two at the rail of the pipe's top; who warms himself at the steam; the last corner's lamp seller
+      { id: 'dragon-vein/door', at: [-143, 187, -18.8], facing: S, doing: 'sit', on: 'stool', group: 'door', who: 'granny', always: true }, { id: 'dragon-vein/door-by', at: [-143.5, 187, -17.5], facing: 2.8, doing: 'talk', group: 'door', who: 'man' },
+      { id: 'dragon-vein/rail-1', at: [-146, 199.9, -22.55], facing: S, doing: 'lean', group: 'rail', who: 'man' }, { id: 'dragon-vein/rail-2', at: [-144.9, 199.9, -22.55], facing: S, doing: 'lean', group: 'rail', who: 'girl' },
+      { id: 'dragon-vein/warm-1', at: [-168.3, 187, 3.4], facing: -2.1, doing: 'talk', group: 'steam', who: 'man' }, { id: 'dragon-vein/warm-2', at: [-168.9, 187, 4.4], facing: -2.5, doing: 'talk', group: 'steam', who: 'auntie' },
+      { id: 'dragon-vein/lamps', at: [-189.1, 242, 6.1], facing: E, doing: 'sit', on: 'stool', group: 'lamps', who: 'old man', always: true },
+    ],
+    // round and round the steam
+    ways: [...vein.ways, { id: 'dragon-vein/round-steam', loop: true, who: 'children', people: 3, points: [[-169, 187, -4], [-168.6, 187, 1], [-172, 187, 4.4], [-177, 187, 4.4], [-180.6, 187, 0.5], [-180, 187, -4.5], [-175, 187, -6.6]] }],
+    birds: [{ id: 'dragon-vein/birds-yard', at: [-119.4, 187, -5], wide: 1.6, many: 9 }],
+    round: [{ at: [-164, 187, -21.4], r: 0.9 }, { at: [-154.6, 187, -9], r: 0.9 }],
+  },
 ];

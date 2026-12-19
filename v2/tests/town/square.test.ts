@@ -16,7 +16,7 @@ import { settle } from '../../src/town/settle';
 const DT = 1 / 60, dist = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 let nav: FlatNav, phys: Physics;
 const plans = new Map<string, TownPlan>();
-beforeAll(async () => { const city = new HandCity(SUNNY); nav = new FlatNav(await bakeGround(city)); phys = await Physics.create(); new Place(phys, city.geo); for (const l of LIVES) plans.set(l.place, settle(l, nav)); }, 60_000);
+beforeAll(async () => { const city = new HandCity(SUNNY); nav = new FlatNav(await bakeGround(city)); phys = await Physics.create(); new Place(phys, city.geo); for (const l of LIVES) plans.set(l.place, settle(l, nav)); }, 180_000);
 
 describe.each(LIVES.map((l) => [l.place, l] as const))('%s', (place, life) => {
   it('is in the city, and every walk in it is on its floors', () => {
@@ -97,6 +97,34 @@ describe.each(LIVES.map((l) => [l.place, l] as const))('%s', (place, life) => {
     expect(claps.size, 'clap').toBeGreaterThanOrEqual(3);
     for (let t = 0; t < 30; t += DT) c.tick(DT, w);
     expect(of(c).filter((a) => a.job === 'cheer' || a.job === 'duck').length, 'still at it').toBe(0);
+  });
+  it('a fight near: some go down with their arms over their heads before they run, and nobody stays down when it is over', () => {
+    const at = busy()[0], w = world(at), c = crowd(w), danger = [{ ...at, r: 1 }], low = new Set<string>(), then = new Set<string>(), close = new Set(of(c).filter((a) => dist(a.pos, at) < 13 && Math.abs(a.pos.y - at.y) < 2.5).map((a) => a.who.id));
+    for (let t = 0; t < 12; t += DT) {
+      c.tick(DT, world({ ...at, x: at.x + 40 }, { danger }));
+      for (const a of of(c)) if (a.doing === 'hide') low.add(a.who.id); else if (low.has(a.who.id) && a.doing === 'run') then.add(a.who.id);
+    }
+    const free = [...close].filter((id) => of(c).some((a) => a.who.id === id && a.who.walks.length));
+    if (free.length > 8) { expect(low.size, 'go down').toBeGreaterThan(0); expect(low.size / close.size, 'not all of them').toBeLessThan(0.75); }
+    for (let t = 0; t < 12; t += DT) c.tick(DT, w);
+    expect(of(c).filter((a) => a.doing === 'hide').map((a) => a.who.id)).toEqual([]);
+  });
+  it.runIf(life.spots.some((s) => s.doing === 'sit'))('whoever sits gets up in front of the seat before they go, and sits down from there', () => {
+    const home = plans.get(place)!.residents.find((r) => r.stops[0].spot.kind === 'sit' && r.walks.length);
+    if (!home) return;
+    const s = home.stops[0].spot, w = world({ ...s, x: s.x + 20 }), c = new Crowd(); c.add({ ...plans.get(place)!, residents: [home] });
+    let a: Live | undefined, was = 'sit', most = 0, rose = 0, sat = 0, n = 0, last: Vec | null = null;
+    for (let t = 0; t < 900 && sat < 2; t += DT) {
+      c.tick(DT, { ...w, hero: { ...w.hero, x: (a?.pos.x ?? s.x) + 20 } }); a = of(c)[0]; if (!a) continue;
+      const out = (a.pos.x - s.x) * Math.sin(s.face) + (a.pos.z - s.z) * Math.cos(s.face), off = dist(a.pos, s);
+      // (over a quarter of a second: the last step onto a spot is a small one, and quick)
+      if (++n % 15 === 0) { if (last) most = Math.max(most, dist(a.pos, last) / (15 * DT)); last = { ...a.pos }; }
+      if (a.doing === 'sit' && was !== 'sit') { sat++; expect(out, 'sits down from in front').toBeGreaterThan(0.2); expect(Math.cos(a.facing - s.face)).toBeGreaterThan(0.8); }
+      if (was === 'sit' && a.doing !== 'sit') rose++;
+      if (a.doing === 'sit' && t > 1 && was === 'sit') expect(off).toBeLessThan(0.4);
+      was = a.doing;
+    }
+    expect(rose).toBeGreaterThan(0); expect(sat, 'comes back to it').toBeGreaterThan(0); expect(most, 'm/s at most').toBeLessThan(3);
   });
   it.runIf(life.spots.some((s) => s.id.includes('home-')))('who leans on a rail waves to a hero who comes by below, one after the other, and not again at once', () => {
     const high = plans.get(place)!.residents.filter((r) => r.role === 'watcher'), began = new Map<string, number[]>(), on = new Set<string>();

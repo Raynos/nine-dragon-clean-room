@@ -27,10 +27,15 @@ describe('the street in the game', () => {
     expect(t.keep!.at(-1)).toMatchObject({ z: 9, r: 8 });
   });
   it('draws everybody but the two the scenes draw, each as who they are', () => {
-    const all = cast(story(), hero, teller);
+    const all = cast(story({ fight: { foes: [] } }), hero, teller);
     expect(all.map((f) => f.key)).toEqual(PEOPLE.map((p) => p.id).filter((id) => id !== 'yeung' && id !== 'ling'));
     for (const f of all) expect(f.age, f.key).toBeGreaterThan(5);
     expect(all.filter((f) => f.look).map((f) => f.key)).toEqual([PEOPLE[2].id]);
+  });
+  it('whoever of them is beside a fight gets down, and stays down until it is well away', () => {
+    const at = (x: number, awake = true): string[] => cast(story({ fight: { foes: [{ alive: true, awake, pos: { x, y: 0, z: 0 } }] } }), hero, teller).filter((f) => f.job === 'duck').map((f) => f.key), seven = 'seven';
+    expect(at(40)).not.toContain(seven); expect(at(8)).toContain(seven); expect(at(14)).toContain(seven); expect(at(40)).not.toContain(seven);
+    expect(at(5)).toContain(seven); expect(at(5, false)).not.toContain(seven);
   });
   it('who speaks moves their mouth and hands, four ways in a talk', () => {
     const seen = new Set<string>();

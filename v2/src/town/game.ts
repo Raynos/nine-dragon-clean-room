@@ -36,10 +36,14 @@ const WHO: Readonly<Record<string, { sex: number; age: number; height?: number }
   lau: { sex: 0, age: 78 }, mrs: { sex: 1, age: 74 }, ping: { sex: 1, age: 33 }, guo: { sex: 0, age: 64 }, fei: { sex: 0, age: 65 }, bo: { sex: 0, age: 56 }, jun: { sex: 0, age: 48 },
   fong: { sex: 1, age: 43 }, tam: { sex: 0, age: 44 }, lan: { sex: 1, age: 34 }, dou: { sex: 0, age: 16, height: 1.12 },
 };
+/** how tall they are, where it is said (m) */
+export const tallOf = (id: string): number | undefined => WHO[id]?.height;
 /** the scenes draw these two themselves (game/scenes.ts) */
 const SCENES: ReadonlySet<string> = new Set(['yeung', 'ling']);
 /** m/s they walk at (game/folk.ts), and how near the hero is looked at (m) */
 const WALK = 3.6, EYES = 9;
+/** a quest's person gets down when a foe is so near, and up again when none is within this (m) */
+const DOWN = 9, UP = 14, down = new Set<string>();
 /** what the hands do while they talk, one after the other, about every so many seconds */
 const HANDS: readonly HeroActionName[] = ['nod', 'shrug', 'tilt', 'beckon', 'shift', 'lean'], HAND = 1.9;
 
@@ -71,6 +75,11 @@ export function cast(g: Story, hero: Pick<Walker, 'pos'>, teller: Pick<Teller, '
     if (holds) f.job = 'parcel';
     if (look) f.look = look;
     if (!plain && Math.hypot(pos.x - h.x, pos.y - h.y, pos.z - h.z) < EYES) f.look = { x: h.x, y: h.y + 1.6, z: h.z };
+    if (!plain && !walking && !f.job && says !== id) {
+      const foe = g.fight.foes.reduce((m, k) => (k.alive && k.awake ? Math.min(m, Math.hypot(k.pos.x - pos.x, (k.pos.y - pos.y) * 2, k.pos.z - pos.z)) : m), Infinity);
+      if (foe < DOWN) down.add(id); else if (foe > UP) down.delete(id);
+      if (down.has(id)) { f.job = 'duck'; f.look = null; }
+    } else down.delete(id);
     if (now && says === id) {
       const face: FacePose = {}, n = Math.floor(now.t / HAND);
       f.talk = teller.mouth(face, late); f.face = face;

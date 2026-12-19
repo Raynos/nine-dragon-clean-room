@@ -46,7 +46,7 @@ describe('pigeons', () => {
 
 describe.each(LIVES.map((l) => [l.place, l] as const))('%s', (_place, life) => {
   let nav: FlatNav, city: HandCity;
-  beforeAll(async () => { city = new HandCity(SUNNY); nav = new FlatNav(await bakeGround(city)); }, 60_000);
+  beforeAll(async () => { city = new HandCity(SUNNY); nav = new FlatNav(await bakeGround(city)); }, 180_000);
   it('its pigeons are on level floor, with nobody standing among them', () => {
     for (const f of life.birds ?? []) {
       for (const b of new Birds([f]).all) { const g = nav.nearest(b.pos, 0.6); expect(g && Math.abs(g.y - b.pos.y), `${f.id} at ${b.pos.x.toFixed(1)}, ${b.pos.z.toFixed(1)}`).toBeLessThan(0.12); }

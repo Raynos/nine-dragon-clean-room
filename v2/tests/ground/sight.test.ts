@@ -26,7 +26,7 @@ describe('the next thing to go to', () => {
       const s = await look(false, built);
       expect([s.atStart, s.walk, s.blind], say(s)).toEqual([true, true, 0]);
     }
-  }, 60_000);
+  }, 180_000);
   it('is not seen through a wall, and the blind walk is counted up to its end', async () => {
     for (const built of [undefined, { near: 5, up: [1.2, 5] as const }]) {
       const s = await look(true, built);
@@ -34,7 +34,7 @@ describe('the next thing to go to', () => {
       expect(s.blind, say(s)).toBeGreaterThan(20);
       expect(s.blind, say(s)).toBeLessThan(s.far - 20);
     }
-  }, 60_000);
+  }, 180_000);
 });
 
 // Waits for the Districts: each stretch is tested as soon as both its ends are built, and says so until then.

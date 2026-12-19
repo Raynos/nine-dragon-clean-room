@@ -3,7 +3,7 @@
 // boom with the shake already in it. So it cannot end in a solid or behind a wall, however tight the alley,
 // and there is no least distance to break that. Plain numbers, no three.js: the tests run it headless.
 import type { Vec } from '../core/hook';
-import { G_PLATFORM, G_WORLD, type Physics } from '../core/physics';
+import { G_PLATFORM, G_VEIL, G_WORLD, type Physics } from '../core/physics';
 import { angDiff, clamp, damp, lerp, vnoise } from '../core/rng';
 import { M } from '../metrics';
 
@@ -71,7 +71,11 @@ export class SpringCamera {
 
   private sweep(p: Vec, dx: number, dy: number, dz: number, max: number): number {
     const free = this.phys.sweepBall(M.lensRadius, p.x, p.y, p.z, dx, dy, dz, max, this.riding ? G_WORLD : G_WORLD | G_PLATFORM);
-    return free < max ? Math.max(0, free - GAP) : max;
+    const open = free < max ? Math.max(0, free - GAP) : max;
+    // not behind a cloth or a shutter either (aboard, they go by); one that hangs on the hero's own head counts for nothing
+    if (this.riding || open <= 0) return open;
+    const veil = this.phys.sweepBall(M.lensRadius, p.x, p.y, p.z, dx, dy, dz, open, G_VEIL);
+    return veil < open && veil > GAP ? veil - GAP : open;
   }
 
   private pivot(tall: boolean, rise = this.shot.rise): number { return (tall ? M.pivotTall : M.pivotWide) + rise + this.lift; }

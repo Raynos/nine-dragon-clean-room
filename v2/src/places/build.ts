@@ -15,10 +15,11 @@ export type Shade =
   | 'warm' | 'dim' | 'cold' | 'jade' | 'rose' | 'glow' | 'gold' | 'lamp' | 'tube' | 'ember' | 'sign';
 /** these give light */
 export const LIT: ReadonlySet<Shade> = new Set<Shade>(['warm', 'dim', 'cold', 'jade', 'rose', 'glow', 'gold', 'lamp', 'tube', 'ember', 'sign']);
+const SEEN_PAST: ReadonlySet<Shade> = new Set<Shade>(['bars', 'rail', 'folk']);
 /** `home`: which call of homes() made it (Build.walls); `mark`: which set piece it stands in for (Build.marks) */
 export interface Part extends BoxCol { shade: Shade; drum?: boolean; soft?: boolean; ghost?: boolean; home?: number; mark?: number }
 /** one call of homes(), so that a painter can draw it with better windows */
-export interface HomeWall { face: Face; u: Span; y0: number; rows: readonly string[]; h: number; back: number; seed?: number }
+export interface HomeWall { face: Face; u: Span; y0: number; rows: readonly string[]; h: number; back: number; seed?: number; mark?: number }
 /** a thing a painter has a model for: its middle on the floor, and which way its front looks (0 along +z, a quarter turn along +x) */
 export interface Mark { kind: string; at: P3; yaw: number; size?: P3; id?: string }
 export interface How { soft?: boolean; ghost?: boolean; drum?: boolean; rot?: Quat }
@@ -132,15 +133,23 @@ export class Build {
     if (l < 0.05) return;
     for (let i = 0; i <= n; i++) { const t = i / n, x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t, z = a[2] + (b[2] - a[2]) * t; this.box(s, [x - 0.04, x + 0.04], [y, y + h], [z - 0.04, z + 0.04], { soft: true }); }
     this.beam(s, up(a, h), up(b, h), 0.09, 0.09, { soft: true });
-    this.beam(o.solid ? s : 'bars', up(a, h / 2 + 0.03), up(b, h / 2 + 0.03), 0.03, h - 0.06, { soft: true });
+    // (down a stair the sheet of it leans over: it is cut short by what would stick out past the posts at its ends, and no higher than its rail)
+    const dy = b[1] - a[1], flat = l / Math.hypot(l, dy), lap = Math.min(0.45, ((h / 2) * Math.abs(dy) * flat) / (l * l)), on = (t: number): P3 => [a[0] + (b[0] - a[0]) * t, a[1] + dy * t + h / 2 + 0.03, a[2] + (b[2] - a[2]) * t];
+    this.beam(o.solid ? s : 'bars', on(lap), on(1 - lap), 0.03, (h - 0.06) * flat, { soft: true });
     this.beam(s, up(a, h / 2), up(b, h / 2), 0.1, h, { ghost: true });
   }
 
   /** Whatever `draw` builds is the grey stand-in, and the collider, of one set piece. */
-  mark(m: Mark, draw: () => void): void { const n = this.parts.length; draw(); const k = this.marks.push(m) - 1; for (let i = n; i < this.parts.length; i++) this.parts[i].mark = k; }
+  mark(m: Mark, draw: () => void): void { const n = this.parts.length, w = this.walls.length; draw(); const k = this.marks.push(m) - 1; for (let i = n; i < this.parts.length; i++) this.parts[i].mark = k; for (let i = w; i < this.walls.length; i++) this.walls[i].mark = k; }
 
   /** Take away what shuts the ways to these Districts (marks of kind 'closed', their id the District's): they are built now. */
-  openTo(ids: Iterable<string>): void { const open = new Set(ids); for (let i = this.parts.length - 1; i >= 0; i--) { const m = this.parts[i].mark; if (m !== undefined && this.marks[m].kind === 'closed' && open.has(this.marks[m].id ?? '')) this.parts.splice(i, 1); } }
+  openTo(ids: Iterable<string>): void {
+    const open = new Set(ids), shut = (m?: number): boolean => m !== undefined && this.marks[m].kind === 'closed' && open.has(this.marks[m].id ?? '');
+    for (let i = this.parts.length - 1; i >= 0; i--) if (shut(this.parts[i].mark)) this.parts.splice(i, 1);
+    // (and its walls of homes: a painter draws those from the list, not from their parts)
+    const now = new Map<number, number>(); this.walls.splice(0).forEach((w, i) => { if (!shut(w.mark)) now.set(i, this.walls.push(w) - 1); });
+    for (const p of this.parts) if (p.home !== undefined) p.home = now.get(p.home);
+  }
 
   /** A shop's canopy you can stand on, half way down from a roof's lip: roof to canopy to street, no fall over 4 m.
    *  `at`: the roof's edge over it; `way`: from the street into the roof, as for lip(); `y`: its top. */
@@ -312,7 +321,9 @@ export class Build {
   /** what the hero meets */
   geo(spawn: Vec): PlaceGeo {
     const solids: Solid[] = this.parts.filter((p) => !p.soft).map(({ x, y, z, hx, hy, hz, rot }) => ({ x, y, z, hx, hy, hz, rot, tone: 'wall' }));
-    return { solids, anchors: this.anchors, updrafts: this.updrafts, labels: [], spawn };
+    // (a sheet of a metre and more each way; bars and people are seen past)
+    const veils = this.parts.filter((p) => p.soft && !SEEN_PAST.has(p.shade) && [p.hx, p.hy, p.hz].sort((a, b) => b - a)[1] >= 0.5).map(({ x, y, z, hx, hy, hz, rot }) => ({ x, y, z, hx, hy, hz, rot }));
+    return { solids, veils, anchors: this.anchors, updrafts: this.updrafts, labels: [], spawn };
   }
   get chance(): Rng { return this.rng; }
 }

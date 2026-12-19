@@ -48,11 +48,13 @@ export const UNDER = { day: 0.2, lamps: 2, sky: 2, top: 244 } as const;
 export const STEAM = { at: [-175, -1.2], r: 5.6, y: [F, 272] } as const;
 /** bays off the main way, all on its own level: the bath, east of the yard; Warm Row, south of the street */
 export const BATH = { x: [-106, -97], z: [-18, -8] } as const satisfies Record<string, Span>;
+/** the soup shop's tables in it */
+export const SOUPS: readonly (readonly [x: number, z: number])[] = [[-145.6, -2], [-145.4, -5.4]];
 export const WARM = { x: [-155, -143], z: [-8, 1] } as const satisfies Record<string, Span>;
 
 /** where each part of the story stands (quests/places.ts) */
 export const spots: Record<string, P3> = {
-  'dragon-vein:way-in': [-115.4, F, -0.6], 'dragon-vein:wheel-first': [-139.6, F, -18.4], 'dragon-vein:main-street': [-148, F, -14], 'dragon-vein:wheel-second': [-169.4, F, -10.4],
+  'dragon-vein:way-in': [-115.4, F, -0.6], 'dragon-vein:wheel-first': [-139, F, -18], 'dragon-vein:main-street': [-148, F, -14], 'dragon-vein:wheel-second': [-169.4, F, -10.4],
   'dragon-vein:pipe-foot': [-157, F, -17.6], 'dragon-vein:pipe-way': [-150, VEIN.top, -26], 'dragon-vein:pipe-top': [-125, VEIN.top, -24.4], 'dragon-vein:heart': [-125, F, -18.4],
   'dragon-vein:ledge': [-149, F, -3.6], 'dragon-vein:condensers': [-166.6, F, 1.4], 'dragon-vein:bath': [-102, F, -13], 'dragon-vein:bath-wheel': [-133, F, -0.4],
 };
@@ -75,7 +77,11 @@ const life: LifeSpot[] = [
   { id: id('dom-1'), at: [-184.85, F, -27], facing: E, doing: 'sit', on: 'bench', seat: 0.5, group: 'dominoes' }, { id: id('dom-2'), at: [-183.15, F, -27], facing: W, doing: 'sit', on: 'bench', seat: 0.5, group: 'dominoes' },
   { id: id('canyon-1'), at: [-125.4, F, 3.1], facing: S, doing: 'lean', group: 'canyon' }, { id: id('canyon-2'), at: [-124.2, F, 3.1], facing: S, doing: 'lean', group: 'canyon', who: 'child' },
   { id: id('street-1'), at: [-142.6, F, -9.2], facing: W, doing: 'talk', group: 'street' }, { id: id('street-2'), at: [-143.8, F, -9.2], facing: E, doing: 'talk', group: 'street', who: 'auntie' },
-  { id: id('soup-sell'), at: [-150.6, F, 0], facing: N, doing: 'sell', group: 'soup', always: true, dry: true }, { id: id('soup-buy'), at: [-150.6, F, -3.4], facing: S, doing: 'buy', group: 'soup' },
+  { id: id('soup-sell'), at: [-150.6, F, 0], facing: N, doing: 'sell', group: 'soup', always: true, dry: true }, { id: id('soup-buy'), at: [-150.6, F, -2], facing: S, doing: 'buy', group: 'soup' },
+  // who waits behind them with a bowl, who looks in the pot, and both tables full: this is where the street is warm
+  ...([[-150.5, -3.1, 'granny'], [-150.8, -4.2, undefined], [-150.5, -5.3, 'man']] as const).map(([x, z, who], i): LifeSpot => ({ id: id(`soup-queue-${i + 1}`), at: [x, F, z], facing: S, doing: 'stand', group: 'soup', who })),
+  { id: id('soup-look'), at: [-149, F, -1.9], facing: S, doing: 'buy', group: 'soup', who: 'child' },
+  ...SOUPS.flatMap(([x, z], t) => ([[0, 0.85, N], [0.85, 0, W], [0, -0.85, S], [-0.85, 0, E]] as const).slice(0, t ? 3 : 4).map(([u, v, facing], i): LifeSpot => ({ id: id(`soup-table-${t}${'abcd'[i]}`), at: [x + u, F, z + v], facing, doing: 'sit', on: 'bench', seat: 0.5, group: `soup-table-${t}` }))),
   { id: id('birds'), at: [-159.7, CORNERS[1][1], -17.6], facing: W, doing: 'stand', group: 'birds', who: 'old man', always: true }, { id: id('bowl'), at: [-158, CORNERS[2][1], 7.6], facing: W, doing: 'sell', group: 'bowl', always: true, dry: true },
   { id: id('well-look'), at: [-163.4, VEIN.top, -22.8], facing: S, doing: 'lean', group: 'well' },
   // who looks on at the dominoes; the gasmen at their boiler; who waits for the bath; who talks under the pipe, in the yard and at the foot of the Well

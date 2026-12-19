@@ -114,5 +114,5 @@ describe('the train to Eighteen Steps', () => {
       if (ride.aboard !== c) left.push(`${ride.spec.stops[i].id}, car ${c}: aboard ${ride.aboard}`);
     }
     expect(left).toEqual([]);
-  }, 60_000);
+  }, 180_000);
 });

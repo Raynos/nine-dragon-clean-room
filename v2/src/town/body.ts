@@ -4,7 +4,7 @@ import { create, type CreateOptions, type Hero } from '../hero/hero';
 import type { Outfit } from '../hero/garments';
 import type { HeroState } from '../hero/state';
 import { dyed, type Dye } from './clothes';
-import { Doll, LOOP, work, type Job } from './jobs';
+import { Doll, LOOP, modeOf, work, type Job } from './jobs';
 import type { LookId } from './looks';
 import { PROPS, usedBy, type Prop } from './props';
 import { Shapes, Shared } from './shared';
@@ -25,6 +25,8 @@ export class Body {
   on: { x: number; y: number; z: number; yaw: number } | null = null;
   job: Job | null = null;
   private now: Job | null = null;
+  private fresh = false;
+  private readonly settle: (dt: number) => void;
   private full = 0;
   private t = 0;
   private readonly doll: Doll;
@@ -39,6 +41,7 @@ export class Body {
     this.doll = new Doll(hero.rig);
     // what the hands do goes in between the walk and the cloth, so a lap pushes a coat up as a leg does
     const { anim } = hero, walk = anim.update.bind(anim);
+    this.settle = (dt) => walk(dt, this.st, null);
     anim.update = (dt, st, ground) => { walk(dt, st, ground); this.labour(dt); };
     for (const p of props) {
       if (!things.has(p)) things.set(p, PROPS[p].make());
@@ -65,8 +68,15 @@ export class Body {
   /** how far into their work they are, where something else moves with it */
   beat(t: number): void { this.t = t; }
   /** handed to somebody else */
-  give(who: string): void { this.who = who; this.age = 0; this.due = 0; this.on = null; this.now = this.job; this.full = 1; }
-  update(dt: number, close: boolean): void { this.hero.update(dt, this.st); if (close) this.shapes?.apply(); }
+  give(who: string): void { this.who = who; this.age = 0; this.due = 0; this.on = null; this.now = this.job; this.full = 1; this.fresh = true; }
+  update(dt: number, close: boolean): void {
+    const { st } = this, was = st.mode;
+    st.mode = modeOf(this.job);
+    // (whoever is handed a body sits there already: nobody sits down as they come into sight)
+    if (this.fresh && (st.mode !== 'move' || was !== 'move')) this.settle(0.6);
+    this.fresh = false;
+    this.hero.update(dt, st); if (close) this.shapes?.apply();
+  }
 
   private labour(dt: number): void {
     const { hero: { anim: { S } }, doll } = this;

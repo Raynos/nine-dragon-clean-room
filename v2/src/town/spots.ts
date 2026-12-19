@@ -55,5 +55,7 @@ export interface LifeWay {
 export interface Kite { id: string; kind: 'swallow' | 'blue swallow' | 'dragon' | 'goldfish' | 'diamond'; hand: At; up: At; who?: SpotWho }
 /** Pigeons on open, level floor, so far about its middle (m). They go up when somebody runs at them. Keep it off everybody's spot and 9 m clear above */
 export interface Flock { id: string; at: At; wide: number; many: number }
+/** A lane in the air for small freight (drones.ts): a round loop through points 5 to 20 m apart, 1.3 m clear of everything all the way. `stops`: at which of the points they wait, a balcony's rail 2 m off. One drone for every 15 m at most */
+export interface Lane { id: string; points: readonly At[]; stops?: readonly number[]; many: number }
 
-export interface PlaceLife { place: string; spots: readonly LifeSpot[]; ways: readonly LifeWay[]; kites?: readonly Kite[]; birds?: readonly Flock[]; /** what stands in somebody's way there, a post, a bench, a planter, and how far round it they go (m): the way-finder takes a step of half a metre for a stair. tests/town/furniture.test.ts says which are wanted */ round?: readonly { at: At; r: number }[] }
+export interface PlaceLife { place: string; spots: readonly LifeSpot[]; ways: readonly LifeWay[]; kites?: readonly Kite[]; birds?: readonly Flock[]; lanes?: readonly Lane[]; /** what stands in somebody's way there, a post, a bench, a planter, and how far round it they go (m): the way-finder takes a step of half a metre for a stair. tests/town/furniture.test.ts says which are wanted */ round?: readonly { at: At; r: number }[] }

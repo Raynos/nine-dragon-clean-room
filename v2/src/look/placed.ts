@@ -146,10 +146,12 @@ export function setPiece(look: Look, chunk: KitChunk, m: PlaceMark, parts: reado
     return true;
   }
   if (m.kind === 'day-sign') {
-    // which way its arrow goes, read back from the three strokes the Build drew it with: they meet at its tip
-    const dark = parts.filter((p) => p.shade === 'dark'), n = Math.max(1, dark.length);
-    const up = dark.reduce((t, p) => t + p.y, 0) / n - (y + s[1] / 2), right = dark.reduce((t, p) => t + across(p), 0) / n;
-    daySign(look, chunk, x, y + s[1] / 2, z, m.yaw, s[0], s[1], Math.abs(up) > Math.abs(right) ? 'on' : right > 0 ? 'right' : 'left');
+    // which way its arrow goes, read back from the three strokes the Build drew it with (they meet at its tip), and
+    // which end of the board it is on (the Build's red square); the words on the other end are a board of their own
+    const sq = parts.find((p) => p.shade === 'red'), ax = sq ? across(sq) : 0;
+    const strokes = parts.filter((p) => p.shade === 'tube' && Math.min(p.hx, p.hy, p.hz) > s[1] * 0.045), n = Math.max(1, strokes.length);
+    const up = strokes.reduce((t, p) => t + p.y, 0) / n - (y + s[1] / 2), right = strokes.reduce((t, p) => t + across(p), 0) / n - ax;
+    daySign(look, chunk, x, y + s[1] / 2, z, m.yaw, s[0], s[1], Math.abs(up) > Math.abs(right) ? 'on' : right > 0 ? 'right' : 'left', ax);
     return true;
   }
   if (m.kind === 'stone-dragon') { dragonPost(chunk, x, y, z, m.yaw, s[0]); return true; }

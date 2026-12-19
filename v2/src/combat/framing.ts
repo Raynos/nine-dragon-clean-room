@@ -24,6 +24,9 @@ export class Framing {
   private wantYaw = 0;
   private wantTilt: number = FRAME.level;
   private wantOver = 0;
+  private restTilt = 0;
+  /** somebody else has the camera: a talk, a ride */
+  busy = false;
   private over = 0;
   private upFor = 0;
   private side = 0;
@@ -42,20 +45,39 @@ export class Framing {
     const foe = fight.fighter.drawn === 'melee' && fight.hero.st !== 'glide' && fight.hero.st !== 'dive' ? this.foe : null;
     this.on = damp(this.on, foe ? 1 : 0, FRAME.blend, dt);
     const late = fight.director.tells.some((t) => !t.struck && t.foe.open && !fight.inView(t.foe)), free = cam.handsOff > (late ? FRAME.handsOffLate : FRAME.handsOff);
-    if (foe && (this.wait -= dt) <= 0) { this.wait = FRAME.every; this.plan(foe, feet, aspect, free); }
+    if ((this.wait -= dt) <= 0) { this.wait = FRAME.every; if (foe) this.plan(foe, feet, aspect, free); else this.room(feet, aspect); }
     this.upFor -= dt;
-    if (!foe && this.upFor <= 0) this.wantOver = 0;
     const over = this.wantOver, going = over > this.over;
     this.over = damp(this.over, over, going ? FRAME.up : FRAME.down, dt);
     shot.rise = FRAME.rise * this.on + this.over;
     const long = 1 + (FRAME.boom - 1) * this.on;
-    shot.boom = long + (FRAME.overBoom - long) * clamp(this.over / FRAME.over[0], 0, 1);
+    shot.boom = long + (foe ? (FRAME.overBoom - long) * clamp(this.over / FRAME.over[0], 0, 1) : 0);
     // (the look down comes with the climb, or it looks at the sky on the way)
-    shot.tilt = damp(shot.tilt, foe ? Math.max(this.wantTilt, this.floor(this.over) - cam.pitch) : 0, this.over > 0.3 ? FRAME.up : FRAME.ease, dt);
+    shot.tilt = damp(shot.tilt, foe ? Math.max(this.wantTilt, this.floor(this.over) - cam.pitch) : this.restTilt, this.over > 0.3 ? FRAME.up : FRAME.ease, dt);
     if (!foe || !free || !this.turning) return;
     const d = angDiff(cam.yaw, this.wantYaw), far = clamp((Math.abs(d) - 0.35) / 1.2, 0, 1), max = (FRAME.turnRate + (FRAME.turnFar * (aspect < 1 ? FRAME.tallFar : 1) - FRAME.turnRate) * far) * dt;
     cam.ease(clamp(d * (1 - Math.exp(-FRAME.ease * dt)), -max, max));
     if (Math.abs(d) < 0.02) this.turning = false;
+  }
+
+  /** Nobody to fight, but a wall at the hero's back: the boom is cut short and their coat would fill a phone. It looks from higher up then, and down past the hat. */
+  private room(feet: Vec, aspect: number): void {
+    const { cam, fight } = this, { st } = fight.hero, { shot } = cam;
+    if (this.busy || cam.riding || fight.fighter.fp || fight.fighter.sights || (st !== 'move' && st !== 'stun')) { this.wantOver = 0; this.restTilt = 0; return; }
+    const now = shot.boom;
+    let best = Infinity, over = 0, tilt = 0;
+    for (const up of [0, ...FRAME.walkOver]) for (const t of up ? FRAME.walkTilt : [0]) {
+      shot.boom = 1;
+      const pitch = clamp(cam.pitch + t, -1.35, 1.3);
+      cam.probe(feet, aspect, cam.yaw, pitch, this.eye, up);
+      const cost = this.crowds(feet, aspect, pitch) + FRAME.lostCost * this.lost(feet, aspect, cam.yaw, pitch) + (up ? 0.12 + up * 0.05 : 0) - t * 0.08 - (up === this.wantOver ? FRAME.hold : 0);
+      if (cost < best - 1e-6) { best = cost; over = up; tilt = t; }
+    }
+    shot.boom = now;
+    // (once up it stays up a while: it must not bob as they walk by a row of doors)
+    if (over < this.wantOver && this.upFor > 0) return;
+    if (over > this.wantOver) this.upFor = FRAME.overStay;
+    this.wantOver = over; this.restTilt = tilt;
   }
 
   /** one foe at a time, and not a new one at every blow */

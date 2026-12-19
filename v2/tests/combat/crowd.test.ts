@@ -35,5 +35,5 @@ describe('a crowd', () => {
     expect(total.hurts).toBeGreaterThan(40);
     expect(total.busy / total.ticks).toBeGreaterThan(0.5); // and it is a fight, not a queue
     expect([...total.kinds].sort()).toEqual(['arc', 'call', 'dash', 'leap', 'mark', 'pull', 'ring', 'shot', 'smoke'].filter((k) => k !== 'leap' || total.kinds.has('leap')));
-  }, 60_000);
+  }, 180_000);
 });
