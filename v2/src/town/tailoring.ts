@@ -1,7 +1,27 @@
 // Asks the worker for people's parts. Where there is no worker, or it fails, they are made here: slower, and still right.
+import { cut } from './clothes';
+import { BODIES, LOOKS, type LookId, type LookSpec } from './looks';
 import type { Made, Order } from './tailor';
 
-export class Tailoring {
+export type TownTier = keyof typeof BODIES;
+/** hero/params.ts, TIERS */
+export const kitOf = (t: TownTier): 'npcPhone' | 'npc' => (t === 'phone' ? 'npcPhone' : 'npc');
+/** The street's bodies, in the order they are made. The first of each look is a figure too. */
+export function orders(tier: TownTier): { look: LookId; o: Order; done: Promise<Made> }[] {
+  const seen = new Set<LookId>(), t = tailoring();
+  return (street[tier] ??= BODIES[tier].map((look, i) => {
+    const l: LookSpec = LOOKS[look], first = !seen.has(look), seed = l.seed + (first ? 0 : 1000 * i);
+    seen.add(look);
+    const o: Order = { key: `${look} ${i}`, seed, tier: kitOf(tier), params: { sex: l.sex, age: l.age, ...(l.height && { height: l.height }), ...l.more }, outfit: cut(l.seed, l.age, l), ...(first && { figure: l.props }) };
+    return { look, o, done: t.make(o) };
+  }));
+}
+const street: Partial<Record<TownTier, { look: LookId; o: Order; done: Promise<Made> }[]>> = {};
+let one: Tailoring | null = null;
+/** there is one for the page. Call orders() early: it works while other things load */
+export const tailoring = (): Tailoring => (one ??= new Tailoring());
+
+class Tailoring {
   private readonly waiting = new Map<string, { o: Order; done(m: Made): void }>();
   private worker: Worker | null = null;
   constructor() {

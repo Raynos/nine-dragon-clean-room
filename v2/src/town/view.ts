@@ -13,11 +13,11 @@ import type { Live } from './crowd';
 import { Figures, clipOf } from './figures';
 import { LOOP, type Job } from './jobs';
 import { Lion } from './lion';
-import { BODIES, LOOKS, LOOK_IDS, like, likest, lookOf, type LookId, type LookSpec } from './looks';
+import { LOOKS, like, likest, lookOf, type LookId, type LookSpec } from './looks';
 import { furniture, type Piece } from './props';
 import { Shared } from './shared';
 import type { Made, Order } from './tailor';
-import { Tailoring } from './tailoring';
+import { kitOf, orders, tailoring } from './tailoring';
 
 /** a body goes no farther off than this (m) */
 const REACH = { phone: 22, desktop: 34 } as const;
@@ -72,7 +72,6 @@ export class TownView {
   private readonly own = new Map<string, Body>();
   private readonly figures = new Map<LookId, Figures>();
   private readonly shared = new Shared();
-  private readonly tailoring = new Tailoring();
   private readonly shown = new Map<string, Shown>();
   private readonly who = new Map<string, Pick<One, 'look' | 'dye' | 'seed'>>();
   private readonly tall = new Map<string, number>();
@@ -106,21 +105,16 @@ export class TownView {
    */
   async make(yours: readonly Figure[], warm: Warm): Promise<void> {
     this.warm = warm;
-    const own = yours.map((f) => this.theirs(f)), seen = new Set<LookId>(), pool: Promise<void>[] = [];
-    const figures: Promise<void>[] = [];
-    for (const [i, look] of BODIES[this.tier].entries()) {
-      const l: LookSpec = LOOKS[look], first = !seen.has(look), seed = l.seed + (first ? 0 : 1000 * i), o: Order = { key: `${look} ${i}`, seed, tier: this.kit, params: { sex: l.sex, age: l.age, ...(l.height && { height: l.height }), ...l.more }, outfit: cut(l.seed, l.age, l), ...(first && { figure: l.props }) };
-      seen.add(look);
-      const made = this.tailoring.make(o);
-      if (first) figures.push(made.then((m) => { const f = new Figures(m.figure!); this.figures.set(look, f); this.group.add(f.mesh); this.unmirrored(f.mesh); f.begin(); f.add(0, -50, 0, 0, 1, 'idle', 0, dyeOf(1, 'shop')); f.end(); }));
-      pool.push(made.then(async (m) => { await this.turn(); const b = this.body(o, m, look, l.props); this.pool.push(b); }));
+    const pool: Promise<void>[] = [], figures: Promise<void>[] = [], street = orders(this.tier), own = yours.map((f) => this.theirs(f));
+    for (const { look, o, done } of street) {
+      if (o.figure) figures.push(done.then((m) => { const f = new Figures(m.figure!); this.figures.set(look, f); this.group.add(f.mesh); this.unmirrored(f.mesh); f.begin(); f.add(0, -50, 0, 0, 1, 'idle', 0, dyeOf(1, 'shop')); f.end(); }));
+      pool.push(done.then(async (m) => { await this.turn(); const b = this.body(o, m, look, LOOKS[look].props); this.pool.push(b); }));
     }
     this.shade.count = 1;
     await Promise.all([...own, ...figures, pool[0]]);
   }
   ready(): void { for (const b of [...this.pool, ...this.own.values()]) b.hero.group.visible = false; this.playing = true; }
   private playing = false;
-  private get kit(): 'npcPhone' | 'npc' { return this.tier === 'phone' ? 'npcPhone' : 'npc'; }
   /** one at a time, each in a frame of its own: what is left to do here takes a few ms */
   private queue: Promise<void> = Promise.resolve();
   private turn(): Promise<void> { return (this.queue = this.queue.then(() => new Promise((go) => { if (this.playing) requestAnimationFrame(() => requestAnimationFrame(() => go())); else setTimeout(go); }))); }
@@ -130,7 +124,7 @@ export class TownView {
     if (this.asked.has(f.key)) return;
     this.asked.add(f.key);
     const { seed, dye } = this.is(f, true, null), age = f.age ?? 35, params = Object.fromEntries(Object.entries({ sex: f.sex, age, height: f.height }).filter(([, v]) => v !== undefined));
-    const o: Order = { key: f.key, seed, tier: this.kit, params, outfit: cut(seed, age, { hat: false }) }, m = await this.tailoring.make(o);
+    const o: Order = { key: f.key, seed, tier: kitOf(this.tier), params, outfit: cut(seed, age, { hat: false }) }, m = await tailoring().make(o);
     await this.turn();
     const b = this.body(o, m, null, []);
     b.dye(dye);

@@ -60,14 +60,14 @@ export class Town {
   private start(): Promise<void> { return (this.planning ??= plans().then((all) => all.forEach((p) => this.add(p)))); }
   private planning: Promise<void> | null = null;
   /**
-   * Awaited by the page before its first frame: everybody is planned, every body made, every shader built (`warm`:
-   * View.warm), so that nobody who comes round a corner costs a frame. `yours`: people who are not the street's.
+   * Awaited by the page before its first frame: everybody is planned, every look there, every shader of the street's
+   * built (`warm`: View.warm; the city's own are not the street's to wait for), so that nobody who comes round a corner costs a frame. `yours`: people who are not the street's.
    */
   async load(warm: Warm, yours: readonly Figure[] = []): Promise<void> {
     const from = performance.now(), took = (): number => Math.round(performance.now() - from);
     await this.view.make(yours, warm); this.steps.bodies = took();
     await this.start(); this.steps.plans = took();
-    await warm(); this.steps.shaders = took();
+    await warm(this.view.group); this.steps.shaders = took();
     this.view.ready();
   }
   add(p: TownPlan): void {

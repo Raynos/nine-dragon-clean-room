@@ -31,6 +31,7 @@ import { drawStops } from '../ui/stops';
 import { touchControls } from '../ui/touch';
 import { NO_SCENES, scenePage } from '../scene/page';
 import { cast, street } from '../town/game';
+import { orders } from '../town/tailoring';
 import { plans } from '../town/plans';
 import { Town } from '../town/town';
 import { warmLook } from '../render/warm';
@@ -74,7 +75,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
 
   const game = await import('../game/play'), begin = game.played(q) ? game.begin(q) : null;
   const peopled = !still && q.get('town') !== '0';
-  if (peopled) void plans(); // the street's people are worked out while the city loads
+  if (peopled) { void plans(); orders(tier.name); } // the street's people are worked out, and made, while the city loads
   const spawn = begin?.spawn ?? startAt(q.get('at') ?? 'dragon-gate-square'), name = q.get('story') ?? 'netsUp';
   const story = (name in STORY ? name : 'netsUp') as keyof typeof STORY;
   const geo = { solids: [], anchors: [], updrafts: [], labels: [], spawn };
