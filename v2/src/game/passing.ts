@@ -5,8 +5,8 @@ import type { Vec } from '../core/hook';
 import { M } from '../metrics';
 import type { Game } from './game';
 
-/** it goes over somebody from this near (m), this fast or faster (m/s), and this far over their feet; and is gone again at so far (m) */
-const OVER = 28, RUNS = 5, ABOVE = [2.5, 20] as const, GONE = 62;
+/** it goes over a street from this near (m), and is heard over a fight from this near; this fast or faster (m/s), and this far over their feet; and is gone again at so far (m) */
+const OVER = 28, FIGHT = 44, RUNS = 5, ABOVE = [2.5, 20] as const, GONE = 62;
 /** heads follow it for so long; a foe's guard is down for so long, after the time it takes them to hear it (s) */
 const LOOKS = 3.4, GAPES = 1.1, HEARS = 0.35;
 /** who lives under it looks up at one in so many seconds */
@@ -47,7 +47,7 @@ export class Passing {
       if (!this.fight && g.time - this.looked > USED_TO) this.heads();
     }
     // (they are at blows by then: in the first seconds of a fight it would be lost on everybody)
-    if (this.near && this.fight > SENT + 1 && !this.done && r.v > RUNS && c.d < OVER) { this.done = true; this.gape = HEARS; this.heads(); }
+    if (this.fight > SENT + 1 && !this.done && r.aboard === null && r.v > RUNS && c.d < FIGHT && up > ABOVE[0] && up < ABOVE[1]) { this.done = true; this.gape = HEARS; this.heads(); }
     if (this.fight > SENT && !this.done && !this.near) this.send(r, h);
   }
   private heads(): void { this.looked = this.g.time; this.left = LOOKS; this.g.startle(this.at, LOOKS); }

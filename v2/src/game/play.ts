@@ -22,6 +22,7 @@ import type { Vec } from '../core/hook';
 import type { Input } from '../core/input';
 import type { Place } from '../core/place';
 import type { Rides } from '../core/rides';
+import { setWet } from '../hero/materials';
 import { angDiff, damp } from '../core/rng';
 import { CityNav } from '../foes/city-nav';
 import { create } from '../hero/hero';
@@ -243,6 +244,7 @@ export class Play {
   draw(dt: number): void {
     const { cam } = this.s;
     this.rumble();
+    setWet(this.s.sound.wet);
     this.fightView.draw(dt, cam);
     this.folk.draw(cam.eye, this.s.hero);
     this.grow.draw(this.paused ? 0 : dt, this.s.hero.pos);
