@@ -12,7 +12,7 @@
 > Remember it's still an mmo zone your supposed to have a mini map and
 > enemies you can grind on like the other 8 clean rooms
 
-He picked story A, Dead Drop, and "about half" of the time fighting. This
+The story is Dead Drop, with about half of the time spent fighting. This
 page replaces `QUESTS.md`. What is under the city stays as in pitch 3 of
 `STORY-PITCHES.md`.
 
