@@ -39,6 +39,15 @@ reports are in.
   milestones. Take the recommended default on small calls, write it
   in section 2, and share progress as boards. Phone readings, voices
   and taste stay Jake's.
+- **Stop at the end of the first slice** (Jake, same day: "we should
+  pause at the first slice, but you can definitely look loop the first
+  slice"). The whole-cube greybox and levels 1 to 6 are in. Loop on
+  their look and feel as long as it helps. Do not start the second
+  slice or anything after it until Jake has played the first and says
+  go.
+- **Boards for Jake:** progress photos and videos on one page
+  (`docs/board/progress.html`), with A/B/C picks wherever taste
+  decides. Build on with the recommended option until he picks.
 - Running: M0 scaffold and the 3D city plan (Opus); the look kit and
   the Courier (Fable). Next: merge M0, then the greybox generator and
   the arrival square inside it.
