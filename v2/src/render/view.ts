@@ -37,15 +37,16 @@ const SUN = 3;
  * A light's shadow map read as plain depth and compared in the shader, four texels blended, in place of the
  * driver's own compare. For WebGL2: Safari's in the iPhone simulator answers "in shadow" to every such compare
  * (the map itself is right), which put the whole ground and everybody on it in shade. Call before the first frame.
+ * `reversed`: the renderer's depth runs from 1 at the eye to 0 far away.
  */
-export function compareByHand(shadow: THREE.LightShadow): void {
+export function compareByHand(shadow: THREE.LightShadow, reversed = false): void {
   /* eslint-disable @typescript-eslint/no-explicit-any */
   (shadow as any).filterNode = ({ depthTexture, shadowCoord }: { depthTexture: THREE.DepthTexture; shadowCoord: any }): unknown => {
     // (read as depth, so no compare on the sampler, and no blend between depths either)
     depthTexture.compareFunction = null;
     depthTexture.minFilter = depthTexture.magFilter = THREE.NearestFilter;
     const size = vec2(shadow.mapSize.x, shadow.mapSize.y), st = shadowCoord.xy.mul(size).sub(0.5), at = floor(st), f = fract(st) as any;
-    const tap = (i: number, j: number): any => step(shadowCoord.z, (texture(depthTexture, at.add(vec2(i + 0.5, j + 0.5)).div(size)) as any).r);
+    const tap = (i: number, j: number): any => { const there = (texture(depthTexture, at.add(vec2(i + 0.5, j + 0.5)).div(size)) as any).r; return reversed ? step(there, shadowCoord.z) : step(shadowCoord.z, there); };
     return mix(mix(tap(0, 0), tap(1, 0), f.x), mix(tap(0, 1), tap(1, 1), f.x), f.y);
   };
   /* eslint-enable @typescript-eslint/no-explicit-any */
@@ -115,7 +116,7 @@ export class View {
     this.sun.castShadow = true;
     this.sun.shadow.mapSize.setScalar(tier.shadowMap);
     this.sun.shadow.normalBias = 0.05;
-    if ((renderer.backend as { isWebGLBackend?: boolean }).isWebGLBackend) compareByHand(this.sun.shadow);
+    if ((renderer.backend as { isWebGLBackend?: boolean }).isWebGLBackend) compareByHand(this.sun.shadow, renderer.reversedDepthBuffer);
     Object.assign(this.sun.shadow.camera, { left: -32, right: 32, top: 32, bottom: -32, near: 1, far: 140 });
     s.add(this.sun, this.sun.target);
 

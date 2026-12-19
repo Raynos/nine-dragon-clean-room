@@ -4,7 +4,8 @@ import navFile from 'virtual:sunny.nav';
 import { standOn } from '../game/where';
 import { HandCity } from './city';
 import { FlatNav, unpack } from './flat-nav';
-import { unpackShade, type Shade } from './shade';
+import { putApart } from '../places/planes';
+import { partsOf, unpackShade, type Shade } from './shade';
 import { SUNNY } from './sunny';
 
 export interface Sunny { city: HandCity; nav: FlatNav; shade: Shade }
@@ -13,6 +14,8 @@ export async function openSunny(): Promise<Sunny | null> {
   if (!SUNNY.length) return null;
   const file = async (url: string): Promise<ArrayBuffer> => { const res = await fetch(url); if (!res.ok) throw new Error(`${url}: ${res.status}`); return res.arrayBuffer(); };
   const got = Promise.all([file(navFile), file(dayFile).then(unpackShade)]), city = new HandCity(SUNNY), [flat, shade] = await got, nav = new FlatNav(unpack(flat));
+  // (for the eye: what the body meets was taken from them before)
+  putApart(partsOf(city), shade.apart);
   standOn(city);
   return { city, nav, shade };
 }

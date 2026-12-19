@@ -76,7 +76,8 @@ export function startAt(at: string, PLAN: CityPlan): Vec {
 
 export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   const tag = document.getElementById('tag')!, canvas = document.getElementById('gl') as HTMLCanvasElement;
-  const renderer = new THREE.WebGPURenderer({ canvas, antialias: false, forceWebGL: q.get('gl') === '1' });
+  // (?depth=1: depth reversed, which tells two faces 2 cm apart at any distance, where the usual way round ends at about 180 m. Not yet the rule: the wet floor's mirror is lost with it)
+  const renderer = new THREE.WebGPURenderer({ canvas, antialias: false, forceWebGL: q.get('gl') === '1', reversedDepthBuffer: q.get('depth') === '1' });
   renderer.shadowMap.enabled = true;
   // the graphics can be taken away at any moment, and then nothing is drawn any more: the game stops there, and says so
   const onLost = renderer.onDeviceLost;
