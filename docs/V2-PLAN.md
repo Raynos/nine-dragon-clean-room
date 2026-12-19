@@ -45,6 +45,16 @@ reports are in.
   their look and feel as long as it helps. Do not start the second
   slice or anything after it until Jake has played the first and says
   go.
+- **Compare before the stop** (Jake: "when the first slice is done
+  compare it to the other highly ranked clean rooms in their photos &
+  videos and see what we can do to IMPROVE graphics quality"). Shoot
+  the slice with the same kinds of stills and clips, and put them
+  beside the best of Signal Dunes (7.10), Cratefall (7.02), Mossgate
+  (6.94) and Brasscap (6.82) from each room's `docs/media/`, and
+  beside our own mockups. A fresh blind critic ranks them per graphics
+  criterion and names what the winner does better. Fable fixes the
+  biggest gaps; shoot and rank again. Borrow technique, never content.
+  Publish the comparison as a board.
 - **Boards for Jake:** progress photos and videos on one page
   (`docs/board/progress.html`), with A/B/C picks wherever taste
   decides. Build on with the recommended option until he picks.
