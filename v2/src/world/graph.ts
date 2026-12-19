@@ -107,7 +107,7 @@ export class Ground {
             }
             if (landed) break;
             landed = true;
-            if (room(a, b, g.y + 0.1, top + HEADROOM, g) && room(i, j, top + 0.1, top + HEADROOM, f)) drop(me, e1, a, b, m, g.y);
+            if (room(a, b, Math.max(top, g.y) + 0.1, top + HEADROOM, g) && room(i, j, Math.max(top, f.y) + 0.1, top + HEADROOM, f)) drop(me, e1, a, b, m, g.y);
           }
         }
       });

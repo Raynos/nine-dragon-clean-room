@@ -45,7 +45,7 @@ const STEP = 10;
 /** One way up to a ledge in every so many columns of its edge. */
 const REACH = 4;
 /** Ledges with more air than this below them are left to glide and drop from. */
-const TALLEST = 64;
+const TALLEST = 90;
 
 export class KitMaker {
   readonly climbs: Climbs;
@@ -145,7 +145,7 @@ export class KitMaker {
   /** Height of the floor a step off this edge meets, if its steps would hang on solid wall and in free air. */
   private drop(i: number, j: number, di: number, dj: number, f: Floor): number | null {
     const c = this.columns, oi = i + di, oj = j + dj, k = Math.floor(f.y / STOREY + 1e-6);
-    if (!c.openAt(oi, oj, k) || !c.openAt(oi + di, oj + dj, k)) return null;
+    if (!c.openAt(oi, oj, k)) return null;
     const under = c.floorUnder(oi, oj, f.y + 0.3);
     if (!under || under.kind === 'slot') return null;
     for (let s = 1; s * STEP < f.y - under.y - 3; s++) {

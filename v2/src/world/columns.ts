@@ -223,6 +223,8 @@ export class Columns {
     for (const b of bk.bodies) {
       if (!inPoly(b.poly, x, z)) continue;
       for (let k = Math.ceil(b.y0 / STOREY); (k + 1) * STOREY <= b.y1; k++) open[k] = 0;
+      // no paving under its walls, nor a crawl space
+      for (let n = floors.length - 1; n >= 0; n--) if (floors[n].y > b.y0 - 2 && floors[n].y < b.y1 - 0.8) { open[Math.floor(floors[n].y / STOREY)] = 0; floors.splice(n, 1); }
       tops.push(b.y1);
     }
 

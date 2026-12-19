@@ -49,6 +49,8 @@ export interface Street {
   readonly open: number;
   /** Wall to wall above the shop fronts, metres. */
   readonly gap: number;
+  /** A back lane: it may leave its District's volumes and run through the blank Mass. */
+  readonly back?: boolean;
   /** Crosses a Well on a deck of its own. */
   readonly bridge?: boolean;
   /** Under a roof of its own: no view of the sky or the Spire. */
@@ -64,6 +66,8 @@ export interface Place {
   readonly y: number;
   /** Open height above the paving, metres. */
   readonly clear: number;
+  /** A court off a back lane. */
+  readonly back?: boolean;
   /** Hangs over, or is the foot of, this Well. */
   readonly well?: WellId;
 }

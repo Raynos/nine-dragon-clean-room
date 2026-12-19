@@ -127,3 +127,21 @@ export function segDist(p: Vec3, a: Vec3, b: Vec3): number {
   const t = l2 ? clamp01(((p[0] - a[0]) * dx + (p[1] - a[1]) * dy + (p[2] - a[2]) * dz) / l2) : 0;
   return Math.hypot(p[0] - a[0] - dx * t, p[1] - a[1] - dy * t, p[2] - a[2] - dz * t);
 }
+
+export interface Way { readonly id: string; readonly width: number; readonly path: readonly Vec3[]; readonly pts: readonly Vec3[]; readonly ends: readonly Vec3[] }
+/** Where two ways pass closer than 4 m over one another without joining there. `joined`: spots where a Link joins them. */
+export function clash(a: Way, b: Way, joined: readonly Vec3[] = []): Vec3 | null {
+  const reach = (a.width + b.width) / 2 - 0.5, room = Math.max(13, a.width + b.width + 4);
+  const on = (p: Vec3, w: readonly Vec3[]): boolean => w.some((q, k) => k + 1 < w.length && segDist(p, q, w[k + 1]) < 0.8);
+  let joins: Vec3[] | null = null;
+  for (const p of a.pts) {
+    if (!b.pts.some((r) => Math.abs(r[1] - p[1]) < 4 && distXZ(p, r) < reach)) continue;
+    joins ??= [...[...a.path, ...a.ends].filter((q) => on(q, b.path)), ...b.path.filter((q) => on(q, a.path)), ...joined];
+    if (!joins.some((j) => dist3(j, p) < room)) return p;
+  }
+  return null;
+}
+
+/** Square metres of a polygon. */
+export const area = (poly: readonly Vec2[]): number =>
+  Math.abs(poly.reduce((s, p, i) => { const q = poly[(i + 1) % poly.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;

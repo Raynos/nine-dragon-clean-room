@@ -30,6 +30,8 @@ export interface Crossing {
 const EVERY = 26;
 /** Chain steps in height: a hook with room to spare. */
 const STEP = [8.5, 10.5] as const;
+/** The lowest one clears the roofs of the shops along the paving. */
+const LOWEST = 12.6;
 const DECK = { bridge: 3, balcony: 2.6, pipe: 0.9 } as const;
 
 export function crossings(q: CityQuery): Crossing[] {
@@ -55,7 +57,7 @@ function site(q: CityQuery, s: Street, along: number, rnd: (salt: number) => num
   if (q.plan.wells.some(() => q.wellAt(foot[0], foot[1] + 5, foot[2])) || q.district(s.district).places.some((p) => inPoly(p.poly, foot[0], foot[2]) && Math.abs(p.y - foot[1]) < p.clear)) return;
   let from: Vec3 = foot;
   let side = rnd(2) < 0.5 ? -1 : 1;
-  for (let j = 0, over = STEP[0] + rnd(3) * 1.5; over < s.open - 4; j++, over += STEP[0] + rnd(10 + j) * (STEP[1] - STEP[0])) {
+  for (let j = 0, over = LOWEST + rnd(3) * 0.6; over < s.open - 4; j++, over += STEP[0] + rnd(10 + j) * (STEP[1] - STEP[0])) {
     const kind = rnd(20 + j) < 0.45 ? 'bridge' : 'balcony';
     const off = kind === 'bridge' ? 0 : side * (s.gap / 2 - 1.2);
     const at: Vec3 = [foot[0] + across[0] * off, foot[1] + over, foot[2] + across[1] * off];

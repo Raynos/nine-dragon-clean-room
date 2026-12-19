@@ -19,7 +19,7 @@ export interface Hand {
 export const HAND: Hand = {
   carve: [
     // The spiral's eye: look up or down all six turns.
-    { id: 'spiral-eye', from: [-200, 256, 22], to: [-180, 305, 42] },
+    { id: 'spiral-eye', from: [-205, 254, 17], to: [-175, 305, 47] },
   ],
   fill: [],
   solid: [],

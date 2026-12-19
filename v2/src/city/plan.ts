@@ -12,6 +12,8 @@ import { box, drum, end } from './make';
 import { overlooks } from './overlooks';
 import { LINKS, CONNECTIONS } from './links';
 import { RIDES } from './rides';
+import { gapFor } from './open';
+import { BACK } from './strata/back-lanes';
 import { FLOOR } from './strata/floor';
 import { HEIGHTS, SPIRE_TIP } from './strata/heights';
 import { MAZE } from './strata/maze';
@@ -125,7 +127,8 @@ const ANCHORS: readonly AnchorVolume[] = [
     }))),
 ];
 
-const BASE: CityPlan = {
+/** The plan as drawn by hand, before the back lanes. */
+export const BARE: CityPlan = {
   size: 500,
   strata: STRATA,
   districts: [...HEIGHTS, ...ROOFS, ...ROADS, ...MAZE, ...OLD_STREETS, ...METRO, ...FLOOR],
@@ -179,4 +182,12 @@ const BASE: CityPlan = {
   ],
 };
 
-export const PLAN: CityPlan = { ...BASE, overlooks: overlooks(BASE) };
+const WITH_BACK: CityPlan = {
+  ...BARE,
+  districts: BARE.districts.map((d) => ({
+    ...d,
+    streets: [...d.streets, ...(BACK.lanes[d.id] ?? []).map((l) => ({ ...l, id: `${d.id}/${l.id}`, district: d.id, gap: gapFor(l.open, l.width), back: true }))],
+    places: [...d.places, ...(BACK.courts[d.id] ?? []).map((c) => ({ ...c, id: `${d.id}/${c.id}`, district: d.id, back: true }))],
+  })),
+};
+export const PLAN: CityPlan = { ...WITH_BACK, overlooks: overlooks(WITH_BACK) };

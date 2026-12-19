@@ -59,9 +59,9 @@ const OPEN: Readonly<Record<string, Readonly<Record<string, number>>>> = {
 export function openOver(id: string, width: number): { open: number; gap: number } {
   const [district, street] = id.split('/');
   const open = OPEN[district]?.[street] ?? Math.min(8, 3.5 + width * 0.6);
-  const gap = open >= HERO ? width + 9 : open >= CANYON ? width + 5 : width;
-  return { open, gap: Math.min(WIDEST, gap) };
+  return { open, gap: gapFor(open, width) };
 }
+export const gapFor = (open: number, width: number): number => Math.min(WIDEST, open >= HERO ? width + 9 : open >= CANYON ? width + 5 : width);
 
 /** Streets named above that do not exist: a test keeps this empty. */
 export const listed = (): string[] => Object.entries(OPEN).flatMap(([d, s]) => Object.keys(s).map((k) => `${d}/${k}`));
