@@ -12,6 +12,7 @@ import type { Vec } from '../core/hook';
 import type { Place } from '../core/place';
 import { Rescue } from '../core/rescue';
 import type { Ride, Rides } from '../core/rides';
+import { G_WORLD } from '../core/physics';
 import { cellOf } from '../core/space';
 import { CityNav } from '../foes/city-nav';
 import { angDiff } from '../core/rng';
@@ -22,6 +23,7 @@ import { PEOPLE, type PersonId } from '../quests/people';
 import type { Beat, Choice, LineRef, Quest, SceneId, Step } from '../quests/types';
 import { words, type Words } from '../quests/words';
 import type { Columns } from '../world/columns';
+import { LINE_ID } from '../world/open-rides';
 import { CityDens } from './dens';
 import { Folk } from './folk';
 import { Passing } from './passing';
@@ -118,7 +120,7 @@ export class Game {
   private streetT = 0;
   private readonly rides: Rides;
   private readonly place: Place;
-  private readonly hero: Mover;
+  readonly hero: Mover;
   private readonly ground = new Map<string, Vec>();
   /** places to get up at, the latest last */
   private camps: { at: Vec; on: string }[] = [];
@@ -538,10 +540,26 @@ export class Game {
     if (at) {
       // (aboard there is no way on foot, and to look for one is to look through the whole city)
       const way = t.step.goal.do === 'hook' || this.riding || this.leaping || (this.rising && !this.hero.grounded) ? { at, left: Math.hypot(at.x - h.x, at.y - h.y, at.z - h.z), stairs: true } : this.ways.to(h, at, this.nav);
-      to = { at, go: way.at, left: way.left, dist: Math.hypot(at.x - h.x, at.y - h.y, at.z - h.z), up: way.stairs ? at.y - h.y : 0 };
+      to = { at, go: this.inSight(h, way.at), left: way.left, dist: Math.hypot(at.x - h.x, at.y - h.y, at.z - h.z), up: way.stairs ? at.y - h.y : 0 };
     }
     this.shown = { key, t: this.time, to };
     return to;
+  }
+  /** the mark is not put behind a wall, a pillar or a floor: then it stands nearer, where the hero can see it */
+  private inSight(h: Vec, at: Vec): Vec {
+    const dx = at.x - h.x, dy = at.y - h.y, dz = at.z - h.z, l = Math.hypot(dx, dy + 0.2, dz);
+    if (l < 4) return at;
+    const hit = this.fight.phys.cast(h.x, h.y + 1.6, h.z, dx / l, (dy - 0.2) / l, dz / l, l, G_WORLD);
+    if (!hit || hit.t > l - 1) return at;
+    const t = Math.max(2.6, hit.t - 1) / l, q = { x: h.x + dx * t, y: h.y + dy * t, z: h.z + dz * t };
+    return this.nav.nearest(q, 2.5) ?? at;
+  }
+  /** The way to the goal as the maps draw it: on foot, over the floor, and from a platform on by the train to the stop of that name. The same way the mark stands on */
+  route(): { at: Vec; walk: readonly Vec[]; ride: { from: Vec; stop: string } | null } | null {
+    const to = this.target(), g = this.log.tracked()?.step.goal;
+    if (!to || !g || g.do === 'hook') return null;
+    const ride = g.do === 'ride' && g.line === LINE_ID ? { from: this.riding ? this.hero.pos : to.at, stop: g.to.split(':')[0] } : null;
+    return { at: to.at, walk: this.riding || !this.hero.grounded ? [] : this.ways.line(this.hero.pos, this.nav) ?? [], ride };
   }
   /** what the box says: the step, or what is left of it here. Kept until they are well away again */
   get words(): string | null {
