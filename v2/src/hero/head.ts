@@ -181,7 +181,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: { col: [num
   if (jM - nu / 2 < 2) jM = nu / 2 + 2;
   const mwCol = Math.sin(thetaOf(jM)) * (zL - 0.012 - ZC) / Math.cos(thetaOf(jM)); // the half width the grid really has
   const young = ss(22, 12, p.age);
-  const hU = 0.0047 * (1 + 0.22 * F.eyeSize + 0.12 * young) * (1 - 0.2 * old), hL = 0.0046 * (1 + 0.12 * F.eyeSize + 0.06 * young), bandU = 0.017, bandL = 0.012;
+  const hU = 0.0053 * (1 + 0.22 * F.eyeSize + 0.12 * young) * (1 - 0.2 * old), hL = 0.0046 * (1 + 0.12 * F.eyeSize + 0.06 * young), bandU = 0.017, bandL = 0.012;
   /** Eye opening at a column: 0..1 across the eye, or -1 outside it. */
   const eyeT = (j: number) => { const jj = j > nu / 2 ? j : nu - j; return jj > jIn && jj < jOut ? (thetaOf(jj) - thIn) / (thOut - thIn) : -1; };
   const lidU = (t: number) => hU * Math.pow(Math.sin(Math.PI * Math.pow(t, 0.85)), 0.8);
@@ -239,7 +239,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: { col: [num
       // cavity: how open the sculpt is in front of the skin
       grad(x, y, z, N);
       const ao = clamp(0.5 * (sdf(x + N.x * 0.006, y + N.y * 0.006, z + N.z * 0.006) / 0.006 + sdf(x + N.x * 0.018, y + N.y * 0.018, z + N.z * 0.018) / 0.018), 0, 1);
-      col[3] = lerp(0.5, 1, Math.pow(ao, 0.8));
+      col[3] = lerp(0.6, 1, Math.pow(ao, 0.8));
       const Yv = P.y > YC - 1e-6 && Y > YC ? Y : P.y;
       P.multiplyScalar(hk).add(origin);
       g.vert(P, sk, theta * 0.09 * hk, Y * hk, MAT.face, col, uvU(theta), uvV(Yv));
@@ -280,7 +280,8 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: { col: [num
   for (const sgn of [1, -1]) {
     const j0 = sgn > 0 ? jIn : nu - jOut, j1 = sgn > 0 ? jOut : nu - jIn;
     const toEye = (hp: Vector3, out: Vector3) => out.set(sgn * ex - hp.x, ey - hp.y, ez - hp.z).normalize().multiplyScalar(0.003);
-    rim(eyeRow + 1, j0, j1, toEye, lash, new Vector3(0, -1, 0.3));
+    // (thinner than it is deep: the upper edge turned in by its full depth hung over the iris like a tired lid)
+    rim(eyeRow + 1, j0, j1, (hp, out) => toEye(hp, out).multiplyScalar(0.6), lash, new Vector3(0, -1, 0.3));
     // (the lower lid's edge is thin: seen from below, a thick one is a pale bar under the eye)
     rim(eyeRow, j0, j1, (hp, out) => toEye(hp, out).multiplyScalar(0.45), wet, new Vector3(0, 1, 0.3));
   }
@@ -420,26 +421,30 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: { col: [num
         prev = cur;
       }
     }
-    // brows: two rows of hairs lying up and out along the ridge; they move with the brow's own shapes
+    // brows: three thin rows of hairs lying up and out along the ridge, each thick only in its middle, so that the skin
+    // and the painted hairs under them show through at the head and the tail: a brow, not a stroke. They move with the
+    // brow's own shapes.
     if (opts.hair) {
-      const hc = opts.hair.col, heavy = 0.75 + 0.3 * F.brow + 0.3 * (1 - p.sex) - 0.25 * old, bc = [Math.min(0.24, hc[0] * 0.9), Math.min(0.23, hc[1] * 0.9), Math.min(0.23, hc[2] * 0.9), 0.95 - 0.35 * old];
+      const hc = opts.hair.col, heavy = 0.75 + 0.3 * F.brow + 0.3 * (1 - p.sex) - 0.25 * old, bc = [Math.min(0.24, hc[0] * 0.9) + tone[0] * 0.05, Math.min(0.23, hc[1] * 0.9) + tone[1] * 0.04, Math.min(0.23, hc[2] * 0.9) + tone[2] * 0.04], full = (0.9 - 0.35 * old) * (0.7 + 0.3 * Math.min(1, heavy));
       const browY = (t: number) => yBrow + 0.0042 * Math.sin(Math.PI * Math.pow(t, 0.75)) + F.browTilt * 0.003 * (t - 0.4) - 0.003 * t * t;
       const onSkin = (x: number, y: number, lift: number, out: Vector3) => { let z = 0.16; for (let i = 0; i < 40; i++) { const dd = sdf(x, y, z); if (dd < 5e-5) break; z -= dd * 0.9; } grad(x, y, z, nn); return out.set(x, y, z).addScaledVector(nn, lift); };
       sk.one(id.head);
-      for (const sgn of [1, -1]) for (let row = 0; row < 2; row++) {
+      for (const sgn of [1, -1]) for (let row = 0; row < 3; row++) {
         cardNo += 5;
-        const n = 12, units = 2.3;
+        const n = 12, units = 3.4;
         let prev: number[] = [];
         for (let i = 0; i <= n; i++) {
-          const t = i / n, x = 0.0105 + 0.043 * t, th = (0.0048 - 0.0032 * t) * (0.6 + 0.4 * heavy), y0 = browY(t) - th * 0.5 + row * th * 0.5;
+          const t = i / n, x = 0.0105 + 0.043 * t, th = (0.0048 - 0.0032 * t) * (0.6 + 0.4 * heavy), y0 = browY(t) - th * 0.62 + row * th * 0.45;
           // hairs stand nearly upright by the nose and lie over toward the temple
-          const ang = 1.2 - 1.35 * t, len = (0.0062 - 0.002 * t) * (0.8 + 0.3 * heavy);
+          const ang = 1.2 - 1.35 * t + (row - 1) * 0.18, len = (0.0056 - 0.002 * t) * (0.8 + 0.3 * heavy) * (row === 1 ? 1 : 0.82);
+          // how many of the strands are there: most a third of the way along, few by the nose and at the tail, thinning to their tips
+          const along = 0.3 + 0.7 * Math.sin(Math.PI * Math.pow(t, 0.55)) * (row === 1 ? 1 : 0.75);
           const u1 = cardNo + (sgn > 0 ? t : 1 - t) * units;
           const cur: number[] = [];
           for (let k = 0; k <= 2; k++) {
             const f = k / 2;
             onSkin(sgn * (x + Math.cos(ang) * len * f), y0 + Math.sin(ang) * len * f, 0.0003 + 0.0011 * f, E);
-            const v = put(E, MAT.hair, bc, u1, f, nn); follow.add(v); cur.push(v);
+            const v = put(E, MAT.hair, [bc[0], bc[1], bc[2], full * along * (1 - 0.3 * f)], u1, f, nn); follow.add(v); cur.push(v);
           }
           if (prev.length) for (let k = 0; k < 2; k++) sgn > 0 ? g.quad(prev[k], cur[k], cur[k + 1], prev[k + 1]) : g.quad(prev[k + 1], cur[k + 1], cur[k], prev[k]);
           prev = cur;
