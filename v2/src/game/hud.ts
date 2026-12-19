@@ -19,7 +19,9 @@ import { addScreen, closeScreen, openScreen, screensOver } from '../ui/screen';
 import { onSettings, settings } from '../ui/settings';
 import '../ui/skin.css';
 
-const told = (x: string | (() => string)): string => (typeof x === 'string' ? x : x());
+/** a banner that has been there so long has been read (s) */
+const READ = 1.2;
+const told = (x: string | ((g: Game) => string), g: Game): string => (typeof x === 'string' ? x : x(g));
 /** what each quest of the story left them with, for the card at the end */
 const SEEN: readonly (readonly [quest: string, what: string])[] = [
   ['doors-that-stick', 'A train door that will not shut'], ['every-lantern-leans', 'Lanterns that all hang off true'], ['the-nineteenth-step', 'Eighteen steps, and a nineteenth'],
@@ -120,8 +122,8 @@ export class GameHud {
     again.onclick = () => { if (sure) this.again?.(); sure = true; again.textContent = 'Yes, forget this game'; };
   }
   /** the big words, one at a time: a level, a quest done */
-  private readonly banners: { html: string; left: number }[] = [];
-  banner(title: string, under: string, secs = 3.2): void { this.banners.push({ html: `<b>${title}</b>${under}`, left: secs }); }
+  private readonly banners: { html: string; left: number; seen: number }[] = [];
+  banner(title: string, under: string, secs = 3.2): void { this.banners.push({ html: `<b>${title}</b>${under}`, left: secs, seen: 0 }); }
   /** won: seen for a moment beside the health */
   coin(): void { this.coinsTill = this.g.time + 3; }
   private coinsTill = 0;
@@ -173,7 +175,7 @@ export class GameHud {
     if (t && this.last.step !== g.words) { this.last.step = g.words!; el.goal.classList.remove('new'); void el.goal.offsetWidth; el.goal.classList.add('new'); }
     const train = g.trainIn === null ? '' : g.trainIn > 1 ? `Train in ${Math.ceil(g.trainIn)} s` : 'The train is in';
     const goal = t?.step.goal, foes = goal?.do === 'fight' && g.fight.fighting ? g.fight.dens.of(goal.den).filter((x) => x.alive).length : 0;
-    const under = foes ? `${foes} left` : g.astray ? `This train goes the other way. Stay on: it turns round at ${g.stopName}` : g.stopName ? `${g.atStop ? 'This is' : 'Next stop:'} ${g.stopName}` : train || way || t?.quest.name;
+    const under = foes ? `${foes} left` : g.astray ? `This train goes the other way. Stay on: it turns round at ${g.stopName}` : g.missed ? `You rode past ${g.missed}. Stay on: the train comes back` : g.stopName ? `${g.atStop ? 'This is' : 'Next stop:'} ${g.stopName}` : train || way || t?.quest.name;
     this.set('goal', t ? `<b>${g.words}</b><span>${under}</span>` : g.over ? '<b>The next street is being built</b><span>Walk where you like</span>' : '');
     this.mark(to);
     const lens = this.camera.matrixWorld.elements;
@@ -185,7 +187,9 @@ export class GameHud {
     const big = this.banners[0];
     // (a note to read goes first: one thing at a time)
     const free = !box && !g.shop && !g.framed && !g.note;
-    if (big && free && (big.left -= dt) <= 0) this.banners.shift();
+    // (what was read and then had to make way has been said: it does not come back and say it again)
+    if (big && free) big.seen += dt;
+    if (big && ((free && (big.left -= dt) <= 0) || (!free && big.seen > READ))) this.banners.shift();
     this.set('banner', this.banners[0] && free ? this.banners[0].html : '');
 
     if (this.finished && !this.banners.length && !box && !g.saying && !g.fight.fighting) { if (g.log.live().some((l) => l.quest.main)) this.finished = false; else this.end(); }
@@ -206,7 +210,7 @@ export class GameHud {
     const say = g.saying ?? this.overheard(), hint = this.paused || big || g.note || f.down ? null : this.hints.now;
     el.bark.classList.toggle('street', !g.saying);
     this.set('bark', say ? `<b>${say.name}</b>${say.text}` : '');
-    this.set('hint', hint ? (told(touch ? hint.touch : hint.keys)) : '');
+    this.set('hint', hint ? told(touch ? hint.touch : hint.keys, g) : '');
     const p = g.prompt;
     this.set('press', p ? `${touch ? '' : `<kbd>${keyName(settings.keys.interact)}</kbd>`}${p.hold ? 'Hold: ' : ''}${p.text}<i></i>` : '');
     const held = el.press.querySelector('i');

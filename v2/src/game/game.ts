@@ -11,7 +11,7 @@ import type { FightControls } from '../combat/fighter';
 import type { Vec } from '../core/hook';
 import type { Place } from '../core/place';
 import { Rescue } from '../core/rescue';
-import type { Ride, Rides } from '../core/rides';
+import { fromCar, type Ride, type Rides } from '../core/rides';
 import { G_WORLD } from '../core/physics';
 import { cellOf } from '../core/space';
 import { CityNav } from '../foes/city-nav';
@@ -27,6 +27,7 @@ import { LINE_ID } from '../world/open-rides';
 import { CityDens } from './dens';
 import { Folk } from './folk';
 import { Passing } from './passing';
+import { Rats } from './rats';
 import { Moments } from './moments';
 import { EDGE, Progress, type Grown } from './progress';
 import { built, freshSave, type GameSave } from './state';
@@ -61,6 +62,8 @@ export interface Target { at: Vec; go: Vec; left: number; dist: number; up: numb
 const TALK = 2.9, USE = 2.6;
 /** after a talk or a counter this long (s) nothing is offered */
 const REST = 0.6;
+/** the train waits so long at their stop for whoever is still in it (s) */
+const WAITS = 60;
 const STREET = 0.5;
 /** down this long (s), then up again where it was last safe */
 const DOWN = 2.4;
@@ -85,6 +88,7 @@ export class Game {
   readonly nav: Nav;
   readonly moments: Moments;
   readonly passing: Passing;
+  readonly rats = new Rats(this);
   readonly log: QuestLog;
   readonly progress: Progress;
   readonly rescue: Rescue;
@@ -150,6 +154,8 @@ export class Game {
     this.dens = new CityDens(this.fight, cols, this.nav, (q) => this.log.isDone(q));
     this.folk = new Folk(this.log, this.nav);
     this.moments = new Moments(this, this.rides); this.passing = new Passing(this, this.rides);
+    // (the hook takes hold of what is in a moment as it does of a foe)
+    const foes = this.hero.moreHooks; this.hero.moreHooks = (eye) => [...foes(eye), ...this.moments.holds().filter((a) => Math.hypot(a.x - eye.x, a.y - eye.y, a.z - eye.z) < M.grappleRange)];
     this.fight.on((e) => this.fought(e));
     this.log.on((e) => this.quested(e));
     for (const { step } of this.log.live()) this.prepare(step);
@@ -180,7 +186,7 @@ export class Game {
     this.dens.tick();
     this.folk.tick(this.hero.pos, this.fight.foes.filter((f) => f.alive && f.awake).map((f) => f.pos));
     this.moments.tick();
-    this.passing.tick();
+    this.passing.tick(); this.rats.tick();
     this.speak();
     if ((this.noteT -= M.tick) <= 0) this.note = null;
 
@@ -198,7 +204,9 @@ export class Game {
   /** between the hero's own move and the foes': the order core/rides.ts asks for */
   private moved(): void {
     this.turned = this.rides.tick(this.hero);
-    if (this.rescue.tick(this.framed)) this.say('Back on solid ground');
+    const { x, y, z } = this.hero.pos;
+    // (a nudge out of a crease is nobody's news)
+    if (this.rescue.tick(this.framed) && Math.hypot(this.hero.pos.x - x, this.hero.pos.y - y, this.hero.pos.z - z) > 2) this.say('Back on solid ground');
     this.offTop();
     if (this.rides.news) { this.say(`Open now: ${this.rides.news}`); this.rides.news = null; }
   }
@@ -277,7 +285,9 @@ export class Game {
     if (g?.do === 'ride') {
       const r = this.rides.get(g.line), there = handCity()?.places.find((p) => g.to.startsWith(`${p.id}:`))?.name, i = r.spec.stops.findIndex((s) => s.id === there);
       r.off = i < 0 ? null : i; this.ridden = r;
-    } else if (this.ridden && !this.riding) { this.ridden.off = null; this.ridden = null; }
+    } else if (this.ridden && !this.riding) { this.ridden.off = null; this.ridden = null; this.waited = 0; }
+    // (and at their stop he waits until they are out)
+    else if (this.ridden && this.yourStop && (this.waited += M.tick) < WAITS) this.ridden.dwell({ least: 2 });
     if (g?.do !== 'ride' || !to) return;
     const r = this.rides.get(g.line), name = this.stationFor(g).name, i = r.spec.stops.findIndex((s) => s.id === name);
     if (i < 0) return;
@@ -336,6 +346,20 @@ export class Game {
   get astray(): boolean { return !!this.rides.carrying?.astray; }
   /** ... that stands at a stop with its doors open */
   get atStop(): boolean { const r = this.rides.carrying; return !!r && r.at !== null && r.doorOpen.some((c) => c.some(Boolean)); }
+  private waited = 0;
+  /** ... and it is the one they wanted to get off at */
+  get yourStop(): boolean { const r = this.rides.carrying; return this.atStop && r!.at === r!.off; }
+  /** they stayed on past it: what it is called */
+  get missed(): string | null { const r = this.rides.carrying; return r && r === this.ridden && r.off !== null && r.at !== r.off && this.log.tracked()?.step.goal.do !== 'ride' ? r.spec.stops[r.off].id : null; }
+  /** where the open door is, as they look now */
+  get door(): string {
+    const r = this.rides.carrying, h = this.hero.pos, { yaw } = this.fight.look;
+    if (!r || r.aboard === null) return '';
+    const car = r.cars[r.aboard].pose, d = r.spec.car.doors.filter((_, i) => r.doorOpen[r.aboard!][i]).map((b) => fromCar(car, { x: b.x, y: b.y, z: b.z })).sort((a, b) => Math.hypot(a.x - h.x, a.z - h.z) - Math.hypot(b.x - h.x, b.z - h.z))[0];
+    if (!d) return '';
+    const off = angDiff(Math.atan2(-Math.sin(yaw), -Math.cos(yaw)), Math.atan2(d.x - h.x, d.z - h.z));
+    return Math.abs(off) < 0.6 ? 'straight ahead' : Math.abs(off) > 2.5 ? 'behind you' : off > 0 ? 'on the left' : 'on the right';
+  }
   /** a few seconds after the last blow, and never while somebody is after the hero */
   get mayLeave(): boolean { return !this.fight.fighting && this.time - this.foughtAt > 4 && !this.fight.fighter.down; }
   /** "Get me out of here": the middle of the last named street, or its far end when that is where they stand */

@@ -142,7 +142,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   // the street's people. In the game they know its foes, its folk and its quests (town/game.ts)
   const town = peopled ? new Town({ scene: view.scene, camera: view.camera, sun: day && 'look' in day ? day.look.day : null, phys, tier, sound, rides, plans: who, ready: (p) => stream.ready(cellOf(p.x, p.y, p.z)) }) : null;
   await heads;
-  const play = begin && new game.Play({ begin, town, scene: view.scene, camera: view.camera, place, hero, rides, cam, input, sound, q, view, dress: look2, phone: tier.name === 'phone' });
+  const play = begin && new game.Play({ begin, town, scene: view.scene, camera: view.camera, place, hero, rides, cam, input, sound, q, view, sky: day && 'look' in day ? day.look.day : null, dress: look2, phone: tier.name === 'phone' });
   const subs = town && !play ? scenePage(NO_SCENES, () => town.said()) : null, folk = () => (play ? cast(play.game, hero, sound.teller, sound.audio.latency, play.sight) : []);
   // (beside the cells and the first frames; the title waits for them too)
   void town?.load(() => view.drawn(), folk().filter((f) => Math.hypot(f.pos.x - spawn.x, f.pos.y - spawn.y, f.pos.z - spawn.z) < 90));

@@ -53,6 +53,19 @@ export const BATH = { x: [-106, -97], z: [-18, -8] } as const satisfies Record<s
 export const SOUPS: readonly (readonly [x: number, z: number])[] = [[-145.6, -2], [-145.4, -5.4]];
 export const WARM = { x: [-155, -143], z: [-8, 1] } as const satisfies Record<string, Span>;
 
+/** The rats' roads, all the time that they go up (game/rats.ts): over the floor, and up a trunk; `wide` to either side.
+ *  In daylight up two pipes beside the bridge; out of the canyon over the yard and up to the Dial; west along the side of the
+ *  Vein over the street; and from a drain along the street to the Well, and up the great trunk into the sky */
+export interface RatRoad { n: number; wide: number; way?: readonly P3[]; trunk?: { at: readonly [x: number, z: number]; r: number; y: readonly [number, number]; /** from +x towards +z */ face: number }; purse?: true;
+  /** or west along the Vein itself, over the street: `low`, how far down its side from level (rad) */ vein?: { from: number; to: number; low: number } }
+export const RATS: readonly RatRoad[] = [
+  { n: 64, wide: 0.75, trunk: { at: [CANYON.pipes[0][0], 10], r: 1.5, y: [172, 250], face: 2.5 } },
+  { n: 44, wide: 0.6, trunk: { at: [CANYON.pipes[1][0], 10], r: 1.2, y: [172, 250], face: 2.5 } },
+  { n: 90, wide: 0.8, way: [[-123.6, F, 3.8], [-125.2, F, -4], [-126.8, F, -17], [DIAL.at[0], F, -28.6]], trunk: { at: [DIAL.at[0], -32], r: 3.4, y: [F, VEIN.y - VEIN.r - 0.2], face: Math.PI / 2 } },
+  { n: 120, wide: 0.9, vein: { from: -119, to: VEIN.up[0] + 4.6, low: 0.1 } },
+  { n: 170, wide: 0.75, way: [[-134.6, F, -28.8], [-134.6, F, -18.6], [-137, F, -17.2], [-160, F, -16.8], [-168, F, -8.6], [VEIN.up[0] + 3.2 * Math.SQRT1_2, F, VEIN.up[1] + 3.2 * Math.SQRT1_2]], trunk: { at: VEIN.up, r: VEIN.r - 0.4, y: [F, MARKET - 4.2], face: Math.PI / 4 }, purse: true },
+];
+
 /** where each part of the story stands (quests/places.ts) */
 export const spots: Record<string, P3> = {
   'dragon-vein:way-in': [-115.4, F, -0.6], 'dragon-vein:wheel-first': [-139, F, -18], 'dragon-vein:main-street': [-148, F, -14], 'dragon-vein:wheel-second': [-169.4, F, -10.4],

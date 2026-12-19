@@ -8,10 +8,10 @@ export const updated = '19 December 2026';
 export const lanes = [
   { id: 'first-ten', title: 'The whole story, quests 1 to 8', state: 'now', to: 'play', img: 'n/eight-quests-run.jpg',
     now: 'All eight quests of levels 1 to 6 are online, over six streets built by hand. A bot plays them from start to the written ending.',
-    next: 'Newcomers find their way 94 times in 100. Next is pace: no dull stretch longer than 40 seconds.' },
-  { id: 'daylight', title: 'How the city looks', state: 'now', to: 'plan-slice', img: 'n/look-r19.jpg',
-    now: 'House fronts with balconies, plants and shutters, and far towers that look lived in. About 6 out of 10 against the painting.',
-    next: 'Trees, haze, West Market’s lanterns, then Taiping Ward and Dragon Vein.' },
+    next: 'A fresh reviewer gave it 5.0 out of 10. Next: a last boss worth the name, a map, and talks that show faces.' },
+  { id: 'daylight', title: 'How the city looks', state: 'now', to: 'plan-slice', img: 'n/look-r22.jpg',
+    now: 'Every street has one strong thing to look at, with real lanterns and leafy trees. About 6 out of 10 against the painting.',
+    next: 'Sword and level-up effects, and better things close to your hands.' },
   { id: 'people', title: 'People and enemies', state: 'now', to: 'game', img: 'n/painted-faces.jpg',
     now: 'Every enemy has a real body. Faces have bones and real skin colour. Chief Engineer Ma is in.',
     next: 'Mouths, and people who sit down and duck when a fight starts.' },
@@ -248,6 +248,8 @@ export const decided = [
 
 // Newest first: [day, title, text, pictures]. Append at the top, never rewrite.
 export const diary = [
+  ['19 December', 'The first real score: 5.0', 'A fresh reviewer played the slice on the same 56 point sheet as the other rooms. World 5.5, graphics 5.7, characters 5.4, play 4.8, interface 3.7, polish 5.0. Best: the open train, the writing, the glide and the crowded streets. Worst: the last boss can vanish, there is no map or bag, and effects are flat. Every fault now has an owner.', []],
+  ['19 December', 'One strong thing in every street', 'A train through a lit hole in the tower, a lion dancing at the temple, a giant fish tank, a lit teahouse in a bridge, a glowing tooth, a huge gauge. Also leafy trees, real lanterns and a second train high over the temple.', ['n/look-r22.jpg', 'n/look-r22-board.jpg']],
   ['19 December', 'Newcomers find their way', 'Three fresh AI viewers looked at 58 spots over the whole story with the marker hidden. They chose right 54, 54 and 55 times, or 94 in 100. At the 30 places where you have to turn, they were right 28, 27 and 28 times. The bar was 9 in 10. Still weak: the top and foot of the red stair.', ['n/strangers-21.jpg']],
   ['19 December', 'Every enemy has a body, and a chase on a train roof', 'The Lookout, the Neon Hawk and the Hopper were the last plain capsules. In quest 4 you can now chase the parcel thief along the roof of the moving train.', ['n/hawk.jpg']],
   ['19 December', 'All eight quests are in', 'The story of levels 1 to 6 now plays to its written ending, through Taiping Ward and Dragon Vein. A bot played nine and a half minutes from a new game, into quest 7, with one slow frame. House fronts and far towers are new too.', ['n/eight-quests-run.jpg']],

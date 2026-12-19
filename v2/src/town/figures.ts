@@ -2,6 +2,7 @@
 // limbs, coat and hat, a simple head, and the hero kit's own walk, run and work, worked out once into a small picture of bone
 // positions. One draw a look, however many wear it; a figure costs its place, its moment in the walk and three colours.
 import * as THREE from 'three/webgpu';
+import { givesWay } from './clearing';
 import { attribute, cos, float, int, ivec2, mix, normalize, sin, textureLoad, transformNormalToView, vec3, vec4 } from 'three/tsl';
 import type { Dye } from './clothes';
 import { rides, type Job } from './jobs';
@@ -56,7 +57,7 @@ function material(first: THREE.DataTexture): THREE.Material {
   m.normalNode = transformNormalToView(normalize(turn(vec3(r0.xyz.dot(n), r1.xyz.dot(n), r2.xyz.dot(n))))).toVarying();
   const own = float(1).sub(dye.x).sub(dye.y).sub(dye.z).max(0);
   m.colorNode = (attribute('color', 'vec3') as any).mul(own).add((attribute('iCoat', 'vec3') as any).mul(dye.x)).add((attribute('iTrim', 'vec3') as any).mul(dye.y)).add((attribute('iLegs', 'vec3') as any).mul(dye.z)).toVarying();
-  return m;
+  return givesWay(m);
 }
 
 /** what somebody does, as a clip */
