@@ -11,7 +11,7 @@ import { angDiff, clamp, TAU } from '../core/rng';
 import { KILL_Y } from '../core/safe-ground';
 import { BODY_C, M } from '../metrics';
 import { FOES, KINDS, type Attack, type Kind, type KindId } from './data';
-import { pathLength, type Way } from './nav';
+import { pathLength, type Nav, type Way } from './nav';
 
 export type FoeState = 'perch' | 'idle' | 'fight' | 'attack' | 'stagger' | 'down' | 'air' | 'home' | 'fallen' | 'dead';
 export interface Blow {
@@ -95,7 +95,7 @@ export class Foe {
   private want = { x: 0, z: 0, speed: 0 };
   private readonly out: Vec = { x: 0, y: 0, z: 0 };
 
-  constructor(readonly fight: Fight, readonly id: number, kind: KindId, readonly level: number, at: Vec, o: { facing?: number; perch?: boolean; rare?: boolean; den?: string } = {}) {
+  constructor(readonly fight: Fight, readonly id: number, kind: KindId, readonly level: number, at: Vec, o: { facing?: number; perch?: boolean; rare?: boolean; den?: string; nav?: Nav } = {}) {
     this.kind = KINDS[kind];
     const r = o.rare ? this.kind.rare : undefined;
     this.rare = !!r;
@@ -107,12 +107,15 @@ export class Foe {
     this.facing = o.facing ?? 0;
     this.perched = !!o.perch;
     this.den = o.den ?? '';
+    this.nav = o.nav ?? fight.nav;
     this.talisman = !!this.kind.talisman;
     this.st = this.perched ? 'perch' : 'idle';
     this.strafe = fight.rng.sign();
     this.cap = fight.phys.capsule(at.x, at.y + BODY_C, at.z, M.bodyHalfHeight, M.bodyRadius, G_ENEMY, G_WORLD | G_PLATFORM);
   }
   readonly den: string;
+  /** the ground it knows: its own District's, in the city */
+  readonly nav: Nav;
 
   get alive(): boolean { return this.st !== 'dead'; }
   /** the hero can hurt it, hook it, aim at it */
@@ -261,7 +264,7 @@ export class Foe {
     if (!this.perched && (this.leashT += DT) > 1) {
       this.leashT = 0;
       // measured along the ground, so one flight of stairs is one flight, not a wall
-      const back = this.fight.nav.path(this.home, this.pos);
+      const back = this.nav.path(this.home, this.pos);
       if (back && pathLength(this.home, back) > FOES.leash) this.lost = Infinity;
     }
     if (this.lost < FOES.loseTime && this.noWay < FOES.loseNoWay) return false;
@@ -297,7 +300,7 @@ export class Foe {
       if (!far && !level) continue;
       if (!this.sees()) continue;
       // nothing is dragged or cut across a gap, and nobody leaps at a spot they cannot reach
-      if ((a.strike === 'pull' || a.strike === 'dash' || (a.lunge ?? 0) > 1) && !f.nav.lineClear(this.pos, f.heroGround)) continue;
+      if ((a.strike === 'pull' || a.strike === 'dash' || (a.lunge ?? 0) > 1) && !this.nav.lineClear(this.pos, f.heroGround)) continue;
       if (a.strike === 'leap' && !this.landing(a)) continue;
       if (a.strike === 'mark' && f.markedBy) continue;
       if (a.strike === 'smoke' && f.inSmoke(f.heroGround)) continue;
@@ -309,7 +312,7 @@ export class Foe {
 
   /** the spot a leap comes down on: the ground under the hero, if the way through the air is open */
   private landing(a: Attack): Vec | null {
-    const f = this.fight, s = f.nav.nearest(f.heroGround, 1.5);
+    const f = this.fight, s = this.nav.nearest(f.heroGround, 1.5);
     if (!s || flat(s, this.pos) > a.from[1] + 1.5) return null;
     const air = flight(this.pos.y - s.y), v = this.lob(s, air), n = 6;
     let p: Vec = { ...this.pos, y: this.pos.y + 1 };
@@ -359,7 +362,7 @@ export class Foe {
       tell.at = from;
       tell.to = { x: from.x + dir.x * e, y: from.y + dir.y * e, z: from.z + dir.z * e };
     } else if (a.strike === 'leap' || a.strike === 'smoke') {
-      tell.spot = (a.strike === 'leap' ? this.landing(a) : f.nav.nearest(f.heroGround, 2)) ?? tell.spot;
+      tell.spot = (a.strike === 'leap' ? this.landing(a) : this.nav.nearest(f.heroGround, 2)) ?? tell.spot;
     } else if (a.strike === 'dash') {
       dir.x = Math.sin(this.facing); dir.z = Math.cos(this.facing);
       tell.to = this.run(dir, a.far!);
@@ -370,7 +373,7 @@ export class Foe {
   private run(dir: Vec, far: number): Vec {
     let end = { ...this.pos };
     for (let s = 0.5; s <= far; s += 0.5) {
-      const p = { x: this.pos.x + dir.x * s, y: end.y, z: this.pos.z + dir.z * s }, n = this.fight.nav.nearest(p, 0.5);
+      const p = { x: this.pos.x + dir.x * s, y: end.y, z: this.pos.z + dir.z * s }, n = this.nav.nearest(p, 0.5);
       if (!n || Math.abs(n.y - end.y) > M.stepHeight) break;
       end = { x: p.x, y: n.y, z: p.z };
     }
@@ -597,7 +600,7 @@ export class Foe {
   private push(x: number, z: number): void { this.vel.x = x; this.vel.z = z; }
   /** is there floor that way? A foe never walks, lunges or is shoved off an edge it did not choose. */
   private floor(x: number, z: number): boolean {
-    const n = this.fight.nav.nearest({ x: this.pos.x + x, y: this.pos.y, z: this.pos.z + z }, 0.6);
+    const n = this.nav.nearest({ x: this.pos.x + x, y: this.pos.y, z: this.pos.z + z }, 0.6);
     return !!n && Math.abs(n.y - this.pos.y) <= M.stepHeight + 0.1;
   }
   private steer(x: number, z: number, speed: number): boolean {
@@ -608,7 +611,7 @@ export class Foe {
 
   /** on along the way to `to`; false when there is none */
   private follow(to: Vec, speed: number): boolean {
-    const nav = this.fight.nav;
+    const { nav } = this;
     this.wayT -= DT;
     if (this.grounded && (this.wayT <= 0 || !this.wayTo || flat(to, this.wayTo) > 2)) {
       this.wayT = 0.5 + (this.id % 5) * 0.05;
@@ -706,8 +709,8 @@ export class Foe {
     this.way = null;
     this.peak = this.pos.y;
     // come down somewhere no foot goes: back onto the floor beside it, or it is gone
-    if (this.alive && !f.nav.nearest(this.pos, 0.9)) {
-      const back = f.nav.nearest(this.pos, 4);
+    if (this.alive && !this.nav.nearest(this.pos, 0.9)) {
+      const back = this.nav.nearest(this.pos, 4);
       if (!back) return this.die('lost');
       Object.assign(this.vel, this.lob(back, 0.4));
       this.grounded = false;
@@ -727,7 +730,7 @@ export class Foe {
     Object.assign(m, this.pos);
     m.t = 0;
     if (this.stuck < 4) return;
-    const n = this.fight.nav.nearest(this.pos, 4);
+    const n = this.nav.nearest(this.pos, 4);
     if (n) { Object.assign(this.pos, n); this.fight.phys.teleport(this.cap, n.x, n.y + BODY_C, n.z); this.rescued++; this.stuck = 0; }
   }
 }

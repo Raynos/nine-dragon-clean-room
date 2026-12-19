@@ -24,6 +24,8 @@ export interface FightSetup {
   seed?: number | string;
   /** is this ground wet? (the arc crossbow's current runs on it) */
   wet?: (p: Vec) => boolean;
+  /** is the ground here in? In the city, dens wake and sleep with the streaming cells */
+  ready?: (p: Vec) => boolean;
 }
 
 export class Fight {
@@ -48,6 +50,7 @@ export class Fight {
   /** aim help for a thumb, not a mouse */
   thumb = false;
   readonly wet: (p: Vec) => boolean;
+  readonly ready: (p: Vec) => boolean;
   /** the jiangshi's beat falls on this tick */
   beatNow = false;
   private beats = 0;
@@ -59,6 +62,7 @@ export class Fight {
     this.place = s.place; this.phys = s.place.phys; this.hero = s.hero; this.nav = s.nav;
     this.rng = new Rng(s.seed ?? 1);
     this.wet = s.wet ?? (() => false);
+    this.ready = s.ready ?? (() => true);
     this.heroGround = { ...s.hero.pos };
     this.fighter = new Fighter(this, s.hero, s.level, s.tier ?? expectedTier(s.level));
     this.shots = new Shots(this.phys, () => this.hero.pos, () => this.foes, (p) => this.inSmoke(p));
@@ -149,8 +153,8 @@ export class Fight {
     this.emit({ type: 'line_cut' });
   }
   call(by: Foe): void {
-    const at = this.nav.nearest(this.dens.callAt(by) ?? by.pos, 3) ?? by.pos;
-    const friend = this.spawn(FOES.friend, by.level, at, { den: by.den });
+    const there = this.dens.callAt(by), at = by.nav.nearest(there && this.ready(there) ? there : by.pos, 3) ?? by.pos;
+    const friend = this.spawn(FOES.friend, by.level, at, { den: by.den, nav: by.nav });
     friend.friend = true;
     this.dens.join(friend);
     friend.wake();
