@@ -229,7 +229,7 @@ export function makeShellMaterial(ctx: LookCtx): Shell {
   const fill = ctx.lamps.fill(p, ng).mul(ctx.day.lamps(p)).add(ctx.lamps.skyLight(p, ng).mul(night)).add(ctx.day.bounceAt(p, ng));
   // by day a window is dark glass that takes the sky; its lamp is a trace
   const lampOn = mix(float(1), float(0.06), dayP);
-  m.emissiveNode = vec3(0.4, 0.53, 0.72).mul(haze).mul(0.62).add(col.mul(fill).mul(float(1).sub(haze.mul(0.6)))).add(glow.mul(lit).mul(mix(float(1), mix(glass, float(1), far), dayOn)).mul(wall).mul(windows).mul(lampOn)).add(signCol.mul(signLit).mul(wall).mul(windows).mul(1.3).mul(lampOn)).add(tint.xyz.mul(is('shop')).mul(0.5).mul(lampOn));
+  m.emissiveNode = ctx.day.horizon.mul(vec3(0.95, 0.83, 0.72)).mul(haze).mul(0.62).add(col.mul(fill).mul(float(1).sub(haze.mul(0.6)))).add(glow.mul(lit).mul(mix(float(1), mix(glass, float(1), far), dayOn)).mul(wall).mul(windows).mul(lampOn)).add(signCol.mul(signLit).mul(wall).mul(windows).mul(1.3).mul(lampOn)).add(tint.xyz.mul(is('shop')).mul(0.5).mul(lampOn));
   const glassR = dayGlass.mul(wall).mul(dayP);
   m.roughnessNode = mix(mix(float(0.9), mix(slab.mul(0.3).add(0.3), float(0.05), wet), flat), float(0.08), glassR);
   (m as N).receivedShadowNode = ctx.day.received;
