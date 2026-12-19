@@ -42,6 +42,7 @@ import groundFile from 'virtual:sunny.nav';
 import { Town } from '../town/town';
 import { cellOf } from '../core/space';
 import { CityLook } from './look';
+import { openRides } from './open-rides';
 import { rideSpecs, shutRides } from './rides';
 import { CitySource } from './source';
 
@@ -88,7 +89,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   const spawn = begin?.spawn ?? startAt(q.get('at') ?? 'dragon-gate-square'), name = q.get('story') ?? 'netsUp';
   const story = (name in STORY ? name : 'netsUp') as keyof typeof STORY;
   const geo = { solids: [], anchors: [], updrafts: [], labels: [], spawn };
-  const place = new Place(phys), old = hand ? null : new CitySource(story), source: CellSource = hand ?? old!, rides = new Rides(phys, hand ? [] : rideSpecs(PLAN));
+  const place = new Place(phys), old = hand ? null : new CitySource(story), source: CellSource = hand ?? old!, rides = new Rides(phys, hand ? openRides(hand.places) : rideSpecs(PLAN));
   if (!hand) for (const id of shutRides(PLAN, STORY[story])) rides.get(id).setShut(true);
   const view = new View(renderer, tier, geo, rides), look = old && new CityLook(view.scene, old);
   // ?dress=1: the look kit (look/city.ts) dresses cells as they stream, beside the grey mesh
@@ -206,7 +207,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
     const turned = turn.was + (turn.now - turn.was) * k;
     cam.yaw += turned - turn.shown;
     turn.shown = turned;
-    cam.riding = rides.carrying !== null;
+    cam.riding = rides.carrying !== null; cam.along = rides.carrying?.heading ?? null;
     const rush = Math.max(0, (hero.speed - M.sprintSpeed) / (M.topSpeed - M.sprintSpeed));
     cam.speedFov = damp(cam.speedFov, rush * 12, 5, dt);
     play?.frame(dt, feet, innerWidth / innerHeight);

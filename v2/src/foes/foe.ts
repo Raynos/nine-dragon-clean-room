@@ -129,17 +129,46 @@ export class Foe {
   get loose(): boolean { return this.talisman && (this.st === 'stagger' || this.st === 'down' || this.st === 'fallen' || (this.st === 'attack' && !!this.act?.tell.struck)); }
 
   private enter(st: FoeState): void { this.st = st; this.stT = 0; }
+
+  /** at blows with one of its own (game/moments.ts): they mean it for nobody else, so no warning on the floor and no harm */
+  private spar: { with: Foe; rest: number } | null = null;
+  sparWith(o: Foe | null): void { if (this.spar && !o) { this.act = null; this.enter('idle'); } this.spar = o && { with: o, rest: this.fight.rng.range(0.3, 1.2) }; }
+  get sparring(): boolean { return !!this.spar; }
+  /** off to there, out of it */
+  leave(to: Vec): void { this.sparWith(null); this.home = { ...to }; this.awake = false; this.way = null; this.enter('home'); }
+  private tickSpar(s: { with: Foe; rest: number }): void {
+    const f = this.fight, o = s.with, { act } = this, d = flat(this.pos, o.pos) || 1, x = (o.pos.x - this.pos.x) / d, z = (o.pos.z - this.pos.z) / d;
+    if (!o.alive || o.gone) return this.sparWith(null);
+    this.turn(o.pos, FOES.turn);
+    if (act) {
+      if (act.tell.struck) { if ((act.t += DT) > act.a.recover * 0.7) { this.act = null; this.enter('idle'); s.rest = f.rng.range(0.4, 1.5); } return; }
+      if (f.time < act.tell.strikeAt) return;
+      act.tell.struck = true; act.t = 0;
+      // (two times in three it lands; the other takes it on the arm and gives ground)
+      if (!o.act && d < 2.2 && f.rng.chance(0.67)) { o.enter('stagger'); f.emit({ type: 'spar', at: { x: (this.pos.x + o.pos.x) / 2, y: this.pos.y + 1.2, z: (this.pos.z + o.pos.z) / 2 } }); }
+      return;
+    }
+    if (this.st === 'stagger') { if (this.stT < 0.4) this.steer(-x, -z, 1.6); else this.enter('idle'); return; }
+    // round each other, at arm's length
+    const off = d - 1.6, w = Math.hypot(off * 1.2, 0.7) || 1;
+    this.steer((x * off * 1.2 - z * 0.7) / w, (z * off * 1.2 + x * 0.7) / w, Math.min(2, 0.9 + Math.abs(off)));
+    if ((s.rest -= DT) > 0 || o.act || o.st !== 'idle' || Math.abs(off) > 0.5) return;
+    const a = this.kind.attacks[0], tell: Tell = { id: f.nextId(), foe: this, attack: a, t0: f.time, strikeAt: f.time + a.wind * 0.75, at: { ...this.pos }, yaw: this.facing, spot: null, to: null, locked: false, struck: false, cancelled: false, done: true, flying: 0 };
+    this.act = { a, tell, t: 0, hit: true, shots: 0, dir: { x: 0, y: 0, z: 0 }, dashed: 0, over: true, unseen: 0 };
+    this.enter('attack');
+  }
   /** done with what it was doing */
   private back(): void { this.enter(this.perched ? 'perch' : this.awake ? 'fight' : 'idle'); }
   private drop(): boolean { return this.perched && this.kind.attacks.some((a) => a.id === 'drop'); }
 
   wake(): void {
     if (this.awake || !this.open || this.rest > 0) return;
+    this.sparWith(null);
     this.awake = true;
     this.lost = this.noWay = this.leashT = 0;
     if (this.st === 'idle') this.enter('fight');
   }
-  private gone = false;
+  gone = false;
   dispose(): void { this.gone = true; this.fight.phys.removeCapsule(this.cap); }
 
   // ---------------------------------------------------------------- one tick
@@ -152,6 +181,7 @@ export class Foe {
     this.want.speed = 0;
 
     if (this.slipT > 0) return this.move();
+    if (this.spar && !this.awake && this.st !== 'dead') { this.tickSpar(this.spar); return this.move(); }
     switch (this.st) {
       case 'perch': this.tickPerch(); break;
       case 'idle': break;

@@ -33,6 +33,8 @@ export class SpringCamera {
   speedFov = 0;
   /** aboard a ride: its own rails and walls do not stop the lens (a closed car must be drawn cut away) */
   riding = false;
+  /** ... and the way it goes (a yaw): a rider who leaves the camera alone looks along the line */
+  along: number | null = null;
   /** A shot someone asks for on top of where the player points it (combat/framing.ts): a tilt (rad), the boom
    *  let out by this factor, the look point raised (m). The player's own yaw and pitch stay as they are. */
   readonly shot = { tilt: 0, boom: 1, rise: 0 };
@@ -98,6 +100,10 @@ export class SpringCamera {
       const d = angDiff(this.yaw, follow.facing + Math.PI);
       if (Math.abs(d) < 0.76 * Math.PI) this.yaw += d * Math.min(1, dt * 0.9);
       this.pitch = damp(this.pitch, -0.1, 0.5, dt);
+    }
+    if (this.along !== null && this.idle > 1.6) {
+      this.yaw += angDiff(this.yaw, this.along) * Math.min(1, dt * 1.1);
+      this.pitch = damp(this.pitch, -0.12, 0.8, dt);
     }
     const tall = aspect < 1;
     this.trauma = Math.max(0, this.trauma - dt * 1.9);

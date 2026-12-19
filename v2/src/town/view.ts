@@ -57,6 +57,8 @@ export interface Figure {
   job?: Job | null;
   /** who they are, when the street may not choose: 0 man to 1 woman, and years */
   sex?: number; age?: number; /** m */ height?: number;
+  /** one of many: dressed from the street's own pool, and never given a body made for them */
+  plain?: boolean;
 }
 
 interface Shown { pos: Vec; facing: number; vel: Vec; /** how often round its clip a figure has been */ round: number }
@@ -200,7 +202,7 @@ export class TownView {
     if (!this.playing) return;
     this.frame++;
     if (this.camera) this.frustum.setFromProjectionMatrix(this.m.multiplyMatrices(this.camera.projectionMatrix, this.camera.matrixWorldInverse), this.camera.coordinateSystem);
-    const all: One[] = yours.map((f) => { const far = gap(f.pos, eye); return { f, ...this.is(f, true, null), ours: false, near: -1000 + far, far }; });
+    const all: One[] = yours.map((f) => { const far = gap(f.pos, eye); return { f, ...this.is(f, true, null), ours: !!f.plain, near: f.plain ? far - KEEP : -1000 + far, far }; });
     const has = new Set(this.pool.map((b) => b.who));
     for (const a of street) {
       const key = a.who.id, far = gap(a.pos, eye), speaks = talk.speaker === a, s = talk.speaker, f: Figure = {
@@ -216,7 +218,7 @@ export class TownView {
 
     // ---- who gets a body: the nearest, theirs before ours
     const reach = REACH[this.tier], got = new Map<string, Body>(), free = new Set(this.pool);
-    for (const f of yours) if (this.playing && !this.asked.has(f.key) && gap(f.pos, eye) < AHEAD) void this.theirs(f);
+    for (const f of yours) if (this.playing && !f.plain && !this.asked.has(f.key) && gap(f.pos, eye) < AHEAD) void this.theirs(f);
     const want = all.filter((x) => x.far < reach);
     for (const x of want) if (x.ours) { const b = this.pool.find((k) => k.who === x.f.key); if (b) { got.set(x.f.key, b); free.delete(b); } } else { const b = this.own.get(x.f.key); if (b) got.set(x.f.key, b); }
     for (const x of want) {

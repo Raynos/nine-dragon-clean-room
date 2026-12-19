@@ -49,8 +49,7 @@ describe('the quests', () => {
     for (const l of lines) expect(words(l).text.length, l).toBeGreaterThan(1);
   });
   it('say every line that was recorded for them', () => {
-    // (the duel's two wait for the duel: take them out of here when it is built)
-    const said = new Set<string>([...lines, ...MOMENTS.flatMap((m) => [m.says, m.thanks, ...(m.nudge ? [m.nudge] : [])]), 'onlooker.noodles', 'boy.private']);
+    const said = new Set<string>([...lines, ...MOMENTS.flatMap((m) => (m.kind === 'duel' ? [m.says, m.dares] : [m.says, m.thanks, ...(m.nudge ? [m.nudge] : [])]))]);
     expect(Object.keys(QUEST_LINES).filter((l) => !said.has(l))).toEqual([]);
   });
   it('teach a way of moving each, and no two in a row alike', () => {
