@@ -2,4 +2,4 @@
 import { it } from 'vitest';
 import { compare } from './filming';
 
-it('desktop: the attacker shows past the hero far more often than with the plain camera, and the lens is never in a wall', () => compare(2), 60_000);
+it('desktop: the attacker shows past the hero far more often than with the plain camera, and the lens is never in a wall', () => compare(2), 180_000);

@@ -94,6 +94,10 @@ export const FRAME = {
    *  higher (m), tilted down this far; tried only when the boom is cut under this length (m) */
   over: [1.3, 2.3],
   overTilt: [-0.5, -0.7, -0.9],
+  /** However the player left it, a fight is never looked at from steeper than this, nor from steeper than this up and over
+   *  a wall: past it there is only floor in the picture. */
+  steep: -0.55,
+  steepOver: -0.9,
   /** up there a short boom does: a long one reaches over the top of the wall and is snatched back */
   overBoom: 0.5,
   cramped: 2.6,

@@ -20,17 +20,25 @@ export async function groundFile(): Promise<Buffer> {
   return out;
 }
 
+const ID = 'virtual:sunny-nav', SELF = `\0${ID}`;
+/** `import url from 'virtual:sunny-nav'`: named after what is in it, so that no page is given an older city's file */
 export function ground(): Plugin {
+  let serve = false;
   return {
     name: 'nine-dragon-ground',
-    configureServer(server) {
-      server.middlewares.use('/ground/sunny.nav', (_, res) => { groundFile().then((b) => { res.setHeader('content-type', 'application/octet-stream'); res.setHeader('cache-control', 'no-store'); res.end(b); }, (e: unknown) => { res.statusCode = 500; res.end(String(e)); server.config.logger.error(`ground: ${String(e)}`); }); });
-    },
-    async generateBundle() {
-      if (process.env.VITEST) return;
-      const t = performance.now(), source = await groundFile();
-      this.emitFile({ type: 'asset', fileName: 'ground/sunny.nav', source });
+    configResolved(c) { serve = c.command === 'serve'; },
+    resolveId: (id) => (id === ID ? SELF : undefined),
+    async load(id) {
+      if (id !== SELF) return;
+      if (serve || process.env.VITEST) return "export default '/ground/sunny.nav';";
+      const t = performance.now(), source = await groundFile(), ref = this.emitFile({ type: 'asset', name: 'sunny.nav', source });
       this.info(`ground: ${(source.length / 1e6).toFixed(2)} MB in ${((performance.now() - t) / 1000).toFixed(1)} s`);
+      return `export default import.meta.ROLLUP_FILE_URL_${ref};`;
+    },
+    configureServer(server) {
+      server.middlewares.use('/ground/sunny.nav', (_, res) => {
+        groundFile().then((b) => { res.setHeader('content-type', 'application/octet-stream'); res.setHeader('cache-control', 'no-store'); res.end(b); }, (e) => { console.error(e); res.statusCode = 500; res.end(String(e)); });
+      });
     },
   };
 }
