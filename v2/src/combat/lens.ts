@@ -13,6 +13,7 @@ const FP = { wide: 60, tall: 80, sightsWide: 38, sightsTall: 52 };
 
 /** Call after cam.update(): moves cam.eye and cam.fov. Gives the arm left, for who shows the hero. */
 export function fightLens(cam: SpringCamera, phys: Physics, feet: Vec, aspect: number, fp: number, sights: number): number {
+  cam.aims = fp > 0;
   if (fp <= 0) return cam.arm;
   const tall = aspect < 1, e = cam.eye, k = 1 - smooth(0, 1, fp);
   // the corners of the way, from the head out: the very ones the arm took
@@ -29,7 +30,7 @@ export function fightLens(cam: SpringCamera, phys: Physics, feet: Vec, aspect: n
   }
   Object.assign(e, at);
   // a fight's tilt belongs to the third person: down the bolt it looks just where the player points
-  cam.look.pitch -= cam.shot.tilt * (1 - k);
+  cam.look.pitch -= (cam.shot.tilt + cam.relief) * (1 - k);
   const eye = lerp(tall ? FP.tall : FP.wide, tall ? FP.sightsTall : FP.sightsWide, smooth(0, 1, sights));
   cam.fov = lerp(cam.fov, eye + (cam.fov - (tall ? FOV_TALL : FOV_WIDE)), 1 - k);
   return cam.arm * k;

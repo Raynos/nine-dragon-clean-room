@@ -8,6 +8,7 @@ import type { Foe } from '../foes/foe';
 import type { Passer } from '../town/game';
 import type { Game } from './game';
 import { drawn, type Car, type Rides } from '../core/rides';
+import type { Job } from '../town/jobs';
 import { RoofRun, type RoofChase } from './roof-run';
 
 type At = readonly [number, number, number];
@@ -109,8 +110,17 @@ const DARE = 1.6;
 /** the ring makes room for whoever comes through it, and for the eye behind them, so far each side (m) */
 const ROOM = 1.5, EYE = 5;
 
-export interface Actor { who: 'magpie' | 'porter' | 'onlooker' | `ring${number}`; pos: Vec; facing: number; pace: number; grounded: boolean; /** under one arm */ holds: boolean; /** the car they are carried by: they are drawn where it is drawn */ on?: Car | null; look: Vec | null; /** one of the ring */ age?: number; sex?: number; claps?: boolean }
+export interface Actor { who: 'magpie' | 'porter' | 'onlooker' | `ring${number}`; pos: Vec; facing: number; pace: number; grounded: boolean; /** under one arm */ holds: boolean; /** the car they are carried by: they are drawn where it is drawn */ on?: Car | null; look: Vec | null; /** one of the ring */ age?: number; sex?: number; claps?: boolean; job?: Job }
 const v = (p: At): Vec => ({ x: p[0], y: p[1], z: p[2] }), flat = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.z - b.z);
+
+/** where somebody stands who makes room for the hero, and for the eye behind them */
+export function roomFor(g: Game, to: Vec): Vec {
+  const h = g.fight.hero.pos, { yaw } = g.fight.look, bx = Math.sin(yaw), bz = Math.cos(yaw), along = Math.max(0, Math.min(EYE, (to.x - h.x) * bx + (to.z - h.z) * bz));
+  const sx = to.x - h.x - bx * along, sz = to.z - h.z - bz * along, near = Math.hypot(sx, sz);
+  if (near >= ROOM) return to;
+  const k = (ROOM - near) / (near || 1);
+  return g.nav.nearest({ x: to.x + (near ? sx : bz) * k, y: to.y, z: to.z + (near ? sz : -bx) * k }, 0.5) ?? to;
+}
 
 class ChaseRun {
   get cast(): readonly Actor[] { return this.away ? [this.porter] : [this.thief, this.porter]; }
@@ -281,7 +291,8 @@ class DuelRun {
       this.state = 'dare'; this.t = 0; this.said = true;
       g.log.raise(wasOn(m.id)); g.bark(m.dares, true);
       tall.sparWith(null);
-      if (!other.awake) other.leave(this.spot(1.5));
+      // (behind the people, where no sweep of a blade finds him)
+      if (!other.awake) { const e = this.spot(1.5), k = (this.wide + BACK + 2.5) / (flat(e, at) || 1); other.leave(g.nav.nearest({ x: at.x + (e.x - at.x) * k, y: at.y, z: at.z + (e.z - at.z) * k }, 2) ?? e); }
       this.wide += BACK;
     } else if (this.state === 'dare' && (this.t > DARE || tall.awake)) { this.state = 'fight'; tall.wake(); }
     else if (this.state === 'fight') {
@@ -290,9 +301,7 @@ class DuelRun {
       else if (!tall.awake) this.state = 'off';
     }
     this.cast.forEach((a, i) => {
-      const to = this.spot(i), yaw = g.fight.look.yaw, bx = Math.sin(yaw), bz = Math.cos(yaw), along = Math.max(0, Math.min(EYE, (to.x - h.x) * bx + (to.z - h.z) * bz));
-      const sx = to.x - h.x - bx * along, sz = to.z - h.z - bz * along, near = Math.hypot(sx, sz);
-      if (near < ROOM) { const k = (ROOM - near) / (near || 1), q = g.nav.nearest({ x: to.x + (near ? sx : bz) * k, y: to.y, z: to.z + (near ? sz : -bx) * k }, 0.5); if (q) Object.assign(to, q); }
+      const to = roomFor(g, this.spot(i));
       const dx = to.x - a.pos.x, dz = to.z - a.pos.z, d = Math.hypot(dx, dz), s = Math.min(d, 2.6 * M.tick), who = this.state === 'fight' ? tall.pos : at;
       if (d > 0.05) a.pos = { x: a.pos.x + (dx / d) * s, y: to.y, z: a.pos.z + (dz / d) * s };
       a.facing += angDiff(a.facing, Math.atan2(at.x - a.pos.x, at.z - a.pos.z)) * 0.1;
@@ -336,7 +345,7 @@ export class Moments {
   get people(): Passer[] {
     return this.cast.filter((a) => a.who !== 'magpie').map((a) => ({
       person: { id: a.who }, pos: this.seenAt(a), on: a.on && drawn(a.on, this.k), facing: a.facing, walking: a.pace > 0, pace: a.pace, holds: a.holds, look: a.look,
-      ...(a.claps && { job: 'watch' as const }), ...(a.who.startsWith('ring') && { plain: true, sex: a.sex, age: a.age }),
+      ...(a.claps && { job: 'watch' as const }), ...(a.job && { job: a.job }), ...(a.who.startsWith('ring') && { plain: true, sex: a.sex, age: a.age }),
     }));
   }
   /** how far the picture is from the last tick to this one (game/play.ts says so) */

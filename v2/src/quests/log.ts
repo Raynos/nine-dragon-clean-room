@@ -90,6 +90,12 @@ export class QuestLog {
     return at;
   }
 
+  /** may their name be read over their head? Who the main line has yet to introduce is a stranger until it sends the hero to them */
+  met(id: PersonId): boolean {
+    for (const q of this.quests) if (q.main) for (const [n, s] of q.steps.entries()) if (s.goal.do === 'talk' && s.goal.to === id) return this.isDone(q.id) || (this.save.on[q.id] ?? -1) >= n;
+    return true;
+  }
+
   // ---------------------------------------------------------------- moving on
   start(id: string): void {
     const q = this.byId.get(id);

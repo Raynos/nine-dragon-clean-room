@@ -4,11 +4,11 @@
 import { USUAL, type Deed, type Keys } from './keys';
 
 export type Action =
-  | 'jump' | 'dodge' | 'sprint' | 'attack' | 'heavy' | 'fire' | 'aim' | 'reload' | 'grapple' | 'interact'
+  | 'jump' | 'dodge' | 'parry' | 'sprint' | 'attack' | 'heavy' | 'fire' | 'aim' | 'reload' | 'grapple' | 'interact'
   | 'holster' | 'nextMelee' | 'nextRanged' | 'skill' | 'heal' | 'map' | 'menu' | 'bag' | 'quests';
 
 /** what each deed of the keys is to the game; the four ways to walk are read as they are held */
-const DOES: Partial<Record<Deed, Action>> = { jump: 'jump', dodge: 'dodge', attack: 'attack', aim: 'aim', grapple: 'grapple', interact: 'interact', holster: 'holster', nextMelee: 'nextMelee', reload: 'reload' };
+const DOES: Partial<Record<Deed, Action>> = { jump: 'jump', dodge: 'dodge', parry: 'parry', attack: 'attack', aim: 'aim', grapple: 'grapple', interact: 'interact', holster: 'holster', nextMelee: 'nextMelee', reload: 'reload' };
 
 /** How far a drag of (dx, dy) CSS pixels turns the camera (rad): slow drags are precise, fast flicks turn far. */
 export function touchTurn(dx: number, dy: number, sens: number): { x: number; y: number } {
@@ -91,10 +91,12 @@ export class Input {
       }
       if (e.button === 0) this.set(this.rangedMode ? 'fire' : 'attack', true);
       if (e.button === 2) this.set(this.rangedMode ? 'aim' : 'heavy', true);
+      if (e.button === 3 || e.button === 4) { e.preventDefault(); this.set('parry', true); }
     });
     window.addEventListener('mouseup', (e) => {
       if (e.button === 0) { this.set('fire', false); this.set('attack', false); }
       if (e.button === 2) { this.set('aim', false); this.set('heavy', false); }
+      if (e.button === 3 || e.button === 4) { e.preventDefault(); this.set('parry', false); }
     });
     el.addEventListener('contextmenu', (e) => e.preventDefault());
     window.addEventListener('mousemove', (e) => {

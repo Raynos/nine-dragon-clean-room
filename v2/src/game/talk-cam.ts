@@ -38,6 +38,7 @@ export class TalkCam {
   /** before cam.update(), after the fight's framing. `id`: who speaks; null: nobody does */
   update(dt: number, id: unknown, at: Vec | null, feet: Vec, aspect: number, tall?: number): void {
     const { cam } = this;
+    cam.placed = !!at;
     if (!at) { this.shot = null; this.who = null; return; }
     if (id !== this.who || (this.wait -= dt) <= 0) { const same = id === this.who; this.wait = EVERY; this.who = id; this.shot = this.plan(at, feet, aspect, tall, same ? this.shot : null); }
     const s = this.shot!;

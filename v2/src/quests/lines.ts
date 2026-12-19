@@ -182,6 +182,11 @@ export const QUEST_LINES = {
   'porter.thanks': { who: 'porter', lang: 'en', kind: 'story', text: '[laughing out loud, amazed, still out of breath, to the whole street] Forty years and nobody ever brought one back.', takes: two('porter.thanks') },
   'onlooker.noodles': { who: 'onlooker', lang: 'en', kind: 'story', text: '[to a friend, over a street fight, delighted] Two bowls of noodles on the tall one.', takes: two('onlooker.noodles') },
   'boy.private': { who: 'boy', lang: 'en', kind: 'story', text: "[turning round, put out] This is private. [a grin] Now it's about you.", takes: two('boy.private') },
+  'porter.stove': { who: 'porter', lang: 'en', kind: 'story', text: "[running downhill after a runaway cart, shouting] Stove! Stove! Mind the stove!", takes: two('porter.stove') },
+  'porter.stove-held': { who: 'porter', lang: 'en', kind: 'story', text: "[out of breath, laughing, amazed] You stopped it! That stove weighs more than I do.", takes: two('porter.stove-held') },
+  'porter.stove-gone': { who: 'porter', lang: 'en', kind: 'story', text: "[standing over a broken stove, a long sigh, then cheerful] Well. It was an ugly stove.", takes: two('porter.stove-gone') },
+  'onlooker.reach': { who: 'onlooker', lang: 'en', kind: 'story', text: "[to a friend, watching a lion dancer jump for a cabbage, delighted] Two bowls of noodles says he never reaches it.", takes: two('onlooker.reach') },
+  'onlooker.helped': { who: 'onlooker', lang: 'en', kind: 'story', text: "[outraged, laughing] He had help! That doesn't count!", takes: two('onlooker.helped') },
 
   // ---- 8. Everyone Looks Up
   'pang.door': { who: 'pang', lang: 'en', kind: 'story', text: "[beaming] Conductor's friend rides free! Do not touch the door.", takes: two('pang.door') },

@@ -1,6 +1,7 @@
 // The bicycles of the street, all in one draw: the wheels and the pedals turn on the graphics card, as far as each has gone.
 // Who rides sits over it with the feet on the pedals (jobs.ts, ride), near by and far off, so the measures are shared.
 import * as THREE from 'three/webgpu';
+import { givesWay } from './clearing';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { attribute, cos, float, mix, normalize, select, sin, transformNormalToView, vec3 } from 'three/tsl';
 import type { RGB } from './clothes';
@@ -56,7 +57,7 @@ export class Bikes {
     buf.setUsage(THREE.DynamicDrawUsage);
     for (const [k, size, at] of [['iAt', 4, 0], ['iHow', 4, 4], ['iDye', 3, 8]] as const) geo.setAttribute(k, new THREE.InterleavedBufferAttribute(buf, size, at));
     geo.instanceCount = 0;
-    const m = new THREE.MeshStandardNodeMaterial({ roughness: 0.55, metalness: 0.1 }), at: any = attribute('iAt', 'vec4'), how: any = attribute('iHow', 'vec4'), kind: any = attribute('aKind', 'float'), hub: any = attribute('aHub', 'vec3'), p: any = attribute('position', 'vec3'), nrm: any = attribute('normal', 'vec3');
+    const m = givesWay(new THREE.MeshStandardNodeMaterial({ roughness: 0.55, metalness: 0.1 })), at: any = attribute('iAt', 'vec4'), how: any = attribute('iHow', 'vec4'), kind: any = attribute('aKind', 'float'), hub: any = attribute('aHub', 'vec3'), p: any = attribute('position', 'vec3'), nrm: any = attribute('normal', 'vec3');
     const is = (k: number): any => kind.sub(k).abs().lessThan(0.5), a: any = select(is(WHEEL), how.x, how.y), c: any = cos(a), s: any = sin(a), turns: any = is(WHEEL).or(is(CRANK)), cy: any = cos(at.w), sy: any = sin(at.w);
     const spin = (v: any): any => vec3(v.x, v.y.mul(c).sub(v.z.mul(s)), v.y.mul(s).add(v.z.mul(c))), yaw = (v: any): any => vec3(v.x.mul(cy).add(v.z.mul(sy)), v.y, v.z.mul(cy).sub(v.x.mul(sy)));
     // (a load that is not there is folded into a point)

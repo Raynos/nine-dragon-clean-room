@@ -12,7 +12,7 @@ it('runs from the boom to the eye and back without a jump, and never touches a s
     const cam = new SpringCamera(phys), feet = { x, y: 50, z };
     cam.yaw = yaw;
     Object.assign(cam.shot, { tilt: -0.3, boom: 1.12, rise: 0.2 }); // as a fight has it
-    for (let i = 0; i < 90; i++) cam.update(1 / 60, feet, aspect);
+    for (let i = 0; i < 240; i++) cam.update(1 / 60, feet, aspect);
     const out = { ...cam.eye };
     let last = { ...cam.eye }, most = 0, fp = 0;
     for (let i = 0; i < 40; i++) {
@@ -26,6 +26,8 @@ it('runs from the boom to the eye and back without a jump, and never touches a s
       if (i === 15) { expect(cam.look.pitch).toBeCloseTo(cam.pitch, 6); expect(e.y).toBeCloseTo(50 + RULES.eyeHeight, 2); expect(Math.hypot(e.x - x, e.z - z)).toBeLessThan(0.01); }
     }
     expect(most).toBeLessThan(1); // of some six metres of boom, at 60 fps
+    // (with a wall at the back it had found itself another place, and finds it again)
+    for (let i = 0; i < 200; i++) { cam.update(1 / 60, feet, aspect); last = { ...cam.eye }; }
     expect(Math.hypot(last.x - out.x, last.y - out.y, last.z - out.z)).toBeLessThan(0.05);
   }
 });

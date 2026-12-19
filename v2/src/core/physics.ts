@@ -230,6 +230,8 @@ export class Physics {
     return b && Math.abs(a.t - b.t) < 0.01 ? a : h;
   }
 
+  /** does a ball here touch something solid? (A sweep that starts inside a wall and goes out of it finds nothing.) */
+  holds(r: number, p: { x: number; y: number; z: number }, filter = G_WORLD | G_PLATFORM): boolean { return !!this.world.intersectionWithShape(p, NO_TURN, this.ball(r), undefined, groups(0xffff, filter)); }
   private ball(r: number): RAPIER.Ball {
     let b = this.balls.get(r);
     if (!b) this.balls.set(r, (b = new RAPIER.Ball(r)));

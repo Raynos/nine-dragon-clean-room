@@ -17,6 +17,10 @@ const NECK = M.bodyRadius + 2 * M.bodyHalfHeight;
 export const CLEAR = 2 * M.bodyRadius + M.lensRadius;
 /** kept off what it touched, so the next leg starts free */
 const GAP = 0.01;
+/** Nothing but the floor is seen steeper than `floor` (rad). A wall at the hero's back pushes the lens into their coat, and they are gone from the picture. With less room than `least` to
+ *  the body (m; `enough` to be done with it) it looks for another place: from higher up, and, while the player leaves it alone
+ *  for so long (s), from farther round. [how much lower it looks], [how far round] (rad), and how fast it goes there and back (1/s) */
+const CRAMPED = { least: 1.5, enough: 1.85, down: [0, 0.35, 0.7, 1.05], round: [0, 0.45, 0.9, 1.4, 2, 2.7], idle: 0.3, post: 0.6, every: 0.1, go: 7, back: 2, floor: -0.9 } as const;
 /** the look point stays this far under a roof or a cloth: hard against a sloping one, every way back from there is shut at once */
 const UNDER = 0.35;
 
@@ -45,6 +49,15 @@ export class SpringCamera {
   readonly hub: Vec = { x: 0, y: 0, z: 0 };
   readonly shoulder: Vec = { x: 0, y: 0, z: 0 };
   private readonly feet: Vec = { x: 0, y: 0, z: 0 };
+  /** how much lower it looks than the player asks, to have the hero in the picture (rad, 0 or less) */
+  relief = 0;
+  /** down the sights it looks where the player points it and nowhere else (combat/lens.ts) */
+  aims = false;
+  /** somebody else has found the place for it: it looks for no other (game/talk-cam.ts) */
+  placed = false;
+  private out = { down: 0, round: 0 };
+  private outT = 0;
+  private hid = 0;
   private side = 0;
   private slope = 0;
   private trauma = 0;
@@ -63,6 +76,11 @@ export class SpringCamera {
   /** seconds since the player last turned it */
   get handsOff(): number { return this.idle; }
   shake(amount: number): void { this.trauma = Math.min(1, this.trauma + amount * this.shakes); }
+  /** knocked to one side (rad), and the picture closed in (degrees, under 0) or thrown open: both are gone again in a moment */
+  kick(yaw: number, pitch: number): void { this.kicked.yaw += yaw * this.shakes; this.kicked.pitch += pitch * this.shakes; }
+  punch(deg: number): void { this.punched += deg * this.shakes; }
+  private readonly kicked = { yaw: 0, pitch: 0 };
+  private punched = 0;
   /** how much of every shake they want (ui/settings.ts) */
   shakes = 1;
 
@@ -96,6 +114,37 @@ export class SpringCamera {
     return free / boom;
   }
 
+  /** are the hero's chest and head in the picture from there, with nothing before them? */
+  private shows(e: Vec, yaw: number, pitch: number, feet: Vec, aspect: number): boolean {
+    const sy = Math.sin(yaw), cy = Math.cos(yaw), sp = Math.sin(pitch), cp = Math.cos(pitch), tv = Math.tan(((aspect < 1 ? FOV_TALL : FOV_WIDE) * Math.PI) / 360), x = feet.x - e.x, z = feet.z - e.z;
+    for (const up of [1.2, 1.6]) {
+      const y = feet.y + up - e.y, ahead = -sy * cp * x + sp * y - cy * cp * z, d = Math.hypot(x, y, z);
+      if (ahead < 0.1 || Math.abs(cy * x - sy * z) > 0.92 * ahead * tv * aspect || Math.abs(sy * sp * x + cp * y + cy * sp * z) > 0.95 * ahead * tv) return false;
+      if (d > M.bodyRadius && this.phys.cast(e.x, e.y, e.z, x / d, y / d, z / d, d - M.bodyRadius, G_WORLD | G_PLATFORM | G_VEIL)) return false;
+    }
+    return true;
+  }
+  private readonly tried: Vec = { x: 0, y: 0, z: 0 };
+  /** where else the lens could be when there is no room for it here: the least it has to turn */
+  private wayOut(feet: Vec, aspect: number): { down: number; round: number } {
+    const none = { down: 0, round: 0 }, pitch = clamp(this.pitch + this.shot.tilt, -1.35, 1.3), room = (down: number, round: number): number => {
+      const yaw = this.yaw + round, tilt = Math.min(pitch, Math.max(CRAMPED.floor, pitch - down)); this.probe(feet, aspect, yaw, tilt, this.tried);
+      return this.shows(this.tried, yaw, tilt, feet, aspect) ? this.off(this.tried, feet) : Math.min(0.6, 0.4 * this.off(this.tried, feet));
+    };
+    const had = room(0, 0), begun = this.out.down !== 0 || this.out.round !== 0;
+    if (this.riding || this.aims || this.placed || had >= (begun ? CRAMPED.enough : CRAMPED.least)) { this.hid = 0; return none; }
+    // (a post they walk past is no reason to turn: only one they stay behind)
+    if (!begun && this.off(this.eye, feet) > CRAMPED.least && (this.hid += CRAMPED.every) < CRAMPED.post) return none;
+    let best = none, least = Infinity, most = 0;
+    const still = this.idle > CRAMPED.idle;
+    for (const down of CRAMPED.down) for (const round of still ? CRAMPED.round : [0]) for (const s of round ? [1, -1] : [1]) {
+      const r = Math.min(room(down, round * s), CRAMPED.enough), cost = round + down * 1.6;
+      // (what is begun is gone on with; and where nothing is enough, the most there is)
+      if (r > most + 0.05 || (r > most - 0.05 && cost - (this.out.round * s > 0 ? 0.3 : 0) < least)) { most = Math.max(most, r); least = cost; best = { down: Math.min(0, Math.max(CRAMPED.floor - pitch, -down)), round: round * s }; }
+    }
+    return best;
+  }
+
   /**
    * @param feet the hero's feet
    * @param follow the hero's heading and level speed: the camera drifts behind a runner who leaves it alone
@@ -123,7 +172,10 @@ export class SpringCamera {
     const s = this.trauma * this.trauma;
     const n = (o: number) => vnoise(this.t * 34 + o, o * 7.3) * 2 - 1;
 
-    const pitch = clamp(this.pitch + this.shot.tilt, -1.35, 1.3), pivot = this.pivot(tall);
+    if ((this.outT -= dt) <= 0) { this.outT = CRAMPED.every; this.out = this.wayOut(feet, aspect); }
+    this.relief = damp(this.relief, this.out.down, this.out.down ? CRAMPED.go : CRAMPED.back, dt);
+    if (this.out.round && this.idle > CRAMPED.idle) { const turn = this.out.round * (1 - Math.exp(-4 * dt)); this.yaw += turn; this.out.round -= turn; }
+    const own = clamp(this.pitch + this.shot.tilt, -1.35, 1.3), pitch = Math.min(own, Math.max(CRAMPED.floor, own + this.relief)), pivot = this.pivot(tall);
     const rx = Math.cos(this.yaw), rz = -Math.sin(this.yaw), cp = Math.cos(pitch);
     const fx = -Math.sin(this.yaw) * cp, fy = Math.sin(pitch), fz = -Math.cos(this.yaw) * cp;
 
@@ -145,9 +197,11 @@ export class SpringCamera {
     this.arm = Math.min(free, damp(this.arm, free, M.boomOut * this.shot.haste, dt));
     e.x += (bx / len) * this.arm; e.y += (by / len) * this.arm; e.z += (bz / len) * this.arm;
 
-    this.look.yaw = this.yaw + n(11) * s * 0.045;
-    this.look.pitch = pitch + n(1) * s * 0.045;
+    const back = Math.exp(-11 * dt);
+    this.kicked.yaw *= back; this.kicked.pitch *= back; this.punched *= Math.exp(-8 * dt);
+    this.look.yaw = this.yaw + n(11) * s * 0.045 + this.kicked.yaw;
+    this.look.pitch = pitch + n(1) * s * 0.045 + this.kicked.pitch;
     this.roll = n(31) * s * 0.05;
-    this.fov = lerp(FOV_WIDE, FOV_TALL, tall ? 1 : 0) + this.speedFov;
+    this.fov = lerp(FOV_WIDE, FOV_TALL, tall ? 1 : 0) + this.speedFov + this.punched;
   }
 }

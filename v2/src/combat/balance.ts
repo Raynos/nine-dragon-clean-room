@@ -1,5 +1,5 @@
 // How fights scale with level: pure numbers and formulas. Ported from V1's game/balance.ts (13% a level,
-// 22% a weapon tier), with a foe worth eight jian lights, not four, and a hero who falls to seven plain hits,
+// 22% a weapon tier), with a foe worth eight jian lights, not four, and a hero who falls to six plain hits,
 // not nine: R1 found "in band nobody dies", so level 1 has bite.
 export const MAX_LEVEL = 20;
 const GROWTH = 1.13;
@@ -9,7 +9,7 @@ const BASE_HP = 100;
 /** damage of one plain jian light at level 1, tier 1: the yardstick for every other number */
 const YARDSTICK = 10;
 const HITS_TO_KILL = 8;
-const HITS_TO_DIE = 7;
+const HITS_TO_DIE = 6;
 
 const clamp = (v: number, a: number, b: number) => (v < a ? a : v > b ? b : v);
 
@@ -21,7 +21,7 @@ export const expectedTier = (level: number): number => 1 + ((clamp(level, 1, MAX
 export const heroHp = (level: number): number => Math.round(BASE_HP * levelScale(level));
 /** hp of a plain foe of this level */
 export const foeHp = (level: number): number => HITS_TO_KILL * YARDSTICK * levelScale(level) * tierMul(expectedTier(level));
-/** blows bite a little more each level, up to level 6 and on: seven plain ones fell a level 1, fewer than six a level 6 */
+/** blows bite a little more each level, up to level 6 and on: six plain ones fell a level 1, fewer than five a level 6 */
 const bite = (level: number): number => 1 + 0.05 * (clamp(level, 1, 6) - 1);
 /** damage of a plain blow from a foe of this level */
 export const foeDamage = (level: number): number => (BASE_HP * levelScale(level) * bite(level)) / HITS_TO_DIE;

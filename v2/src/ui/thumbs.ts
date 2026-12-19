@@ -2,10 +2,10 @@
 // way round, for a left hand: ui/settings.ts). Three are always there; a fight brings its own, each in a place of its own, so no button ever moves under a thumb. Plain
 // numbers in CSS pixels, no DOM (touch.ts feeds and draws it), so the tests play the course through it.
 
-export type ThumbAction = 'jump' | 'dodge' | 'grapple' | 'attack' | 'fire' | 'aim' | 'holster' | 'nextMelee';
+export type ThumbAction = 'jump' | 'dodge' | 'parry' | 'grapple' | 'attack' | 'fire' | 'aim' | 'holster' | 'nextMelee';
 export const ALWAYS: readonly ThumbAction[] = ['jump', 'dodge', 'grapple'];
 /** never more than this many on the screen */
-export const MOST = 6;
+export const MOST = 7;
 /** where the thumbs' wishes go (core/input.ts) */
 export interface ThumbSink {
   setTouchMove(x: number, y: number, active: boolean): void;
@@ -53,6 +53,7 @@ export function thumbLayout(w: number, h: number, safe: Insets, left = false): T
     buttons: {
       jump: at(64, 68, 42),
       dodge: at(154, 48, 32),
+      parry: at(222, 162, 32),
       grapple: at(58, 168, 36),
       // a blade's button and a bow's are never out together, so they share a place
       attack: at(148, 142, 40), fire: at(148, 142, 40),
