@@ -1,0 +1,100 @@
+// A coat's skirt is a simulated sheet. Whatever the body does under it, the
+// sheet must stay sewn to the belt, keep near its own length, and keep the
+// body inside it. Measured on the particles, every frame of every gait, on
+// stairs, and through the move that first tore it: Siu Ling spinning round
+// on the steps and running up them.
+//
+// The limits are what the cloth holds to with room to spare, not zero. Where
+// a knee comes up to the belt there is no room for the cloth to be both its
+// own length and outside the leg, and it gives a little of each. Before the
+// skirt rode the thighs and knew where the seat was, the same moves gave 77
+// to 88 mm of body through the cloth and cloth pulled to three times its
+// length (heroPhone): this test fails on that code.
+import { describe, expect, it } from 'vitest';
+import { create, type Hero } from '../../src/hero/hero';
+import type { Tier } from '../../src/hero/params';
+import { idleState, type HeroState } from '../../src/hero/state';
+import { CAST } from '../../hero/cast';
+import { Driver, type Scenario } from '../../hero/driver';
+import { ground } from '../../hero/stage';
+
+const GAITS: Scenario[] = ['idle', 'walk', 'run', 'sprint', 'startstop', 'turn', 'circle', 'ramp', 'stairs', 'dodge', 'jump'];
+const DT = 1 / 60;
+
+interface Worst { pin: number; row: number; side: number; long: number; inside: number }
+const worst = (): Worst => ({ pin: 0, row: 0, side: 0, long: 0, inside: 0 });
+const KEYS = Object.keys(worst()) as (keyof Worst)[];
+
+/** Measure the skirt as it is now and keep the worst of each thing. */
+function look(h: Hero, w: Worst) {
+  const p = h.sim.patches.find((q) => q.spec.name === 'skirt');
+  if (!p) return;
+  const { cols, rows, skin } = p.spec, P = p.pos, G = p.goal;
+  const d = (a: number, b: number) => Math.hypot(P[a * 3] - P[b * 3], P[a * 3 + 1] - P[b * 3 + 1], P[a * 3 + 2] - P[b * 3 + 2]);
+  for (let c = 0; c < cols; c++) {
+    // sewn on: the top row is where the belt is
+    w.pin = Math.max(w.pin, Math.hypot(P[c * 3] - G[c * 3], P[c * 3 + 1] - G[c * 3 + 1], P[c * 3 + 2] - G[c * 3 + 2]));
+    // its own length: no particle is further from the belt than the cloth between them is long
+    for (let r = 1; r < rows; r++) w.long = Math.max(w.long, d(r * cols + c, c) / p.lenTop[r * cols + c]);
+  }
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const i = r * cols + c;
+    if (r + 1 < rows) w.row = Math.max(w.row, d(i, i + cols) / p.lenV[i]);
+    if (c + 1 < cols) w.side = Math.max(w.side, d(i, i + 1) / p.lenU[i]);
+    // whole: no particle is under the surface of a leg or the pelvis, where the body would show through
+    if (r > 0) for (const cp of h.sim.caps) {
+      if (!(cp.group & p.spec.collide)) continue;
+      const ax = cp.b.x - cp.a.x, ay = cp.b.y - cp.a.y, az = cp.b.z - cp.a.z, ll = ax * ax + ay * ay + az * az;
+      let u = ll > 0 ? ((P[i * 3] - cp.a.x) * ax + (P[i * 3 + 1] - cp.a.y) * ay + (P[i * 3 + 2] - cp.a.z) * az) / ll : 0;
+      u = Math.min(1, Math.max(0, u));
+      const q = Math.hypot(P[i * 3] - cp.a.x - ax * u, P[i * 3 + 1] - cp.a.y - ay * u, P[i * 3 + 2] - cp.a.z - az * u);
+      w.inside = Math.max(w.inside, cp.r + skin * 0.5 - q);
+    }
+  }
+}
+
+/** Siu Ling's turn on the stairs: she stands facing down them, spins round and runs up at 4.2 m/s. */
+function whip(h: Hero, w: Worst) {
+  const st: HeroState = idleState();
+  const x = -7.0;
+  let z = 2.7, facing = Math.PI, v = 0;
+  for (let i = 0; i < 150; i++) {
+    if (i * DT > 0.5) { facing = Math.max(0, facing - 14 * DT); v = Math.min(4.2, v + 12 * DT); z += v * DT; }
+    st.pos = { x, y: ground(x, z), z }; st.facing = facing; st.vel = { x: 0, y: 0, z: v };
+    h.update(DT, st);
+    if (i > 20) look(h, w);
+  }
+}
+
+/** [a row's length, a column's width, a particle's distance from the belt] as a ratio of the cut, then millimetres of body through the cloth. */
+const LIMIT: Record<string, [number, number, number, number]> = { hero: [3.6, 5, 1.8, 42], heroPhone: [1.9, 2.9, 1.6, 32], npc: [2.5, 2.9, 1.7, 44] };
+
+describe('the coat skirt', () => {
+  for (const tier of ['hero', 'heroPhone', 'npc'] as Tier[]) for (const who of ['courier', 'grandpa', 'girl']) {
+    const r = CAST[who];
+    it(`stays sewn on, near its length and whole on ${who} (${tier})`, () => {
+      const h = create(r.params, r.seed, tier, { outfit: r.outfit });
+      h.ground = (x, z) => ground(x, z);
+      const all = worst();
+      let ms = 0, n = 0, usual = 0, un = 0;
+      for (const sc of GAITS) {
+        const d = new Driver(), w = worst();
+        d.set(sc);
+        for (let i = 0; i < 4 * 60; i++) { d.step(DT); h.update(DT, d.st); ms += h.lastMs; n++; if (i > 20) look(h, w); }
+        for (const k of KEYS) all[k] = Math.max(all[k], w[k]);
+        if (sc === 'walk' || sc === 'run') { usual = Math.max(usual, w.row); un = Math.max(un, w.inside); }
+      }
+      whip(h, all);
+      console.log(`${tier.padEnd(9)} ${who.padEnd(8)} row ${all.row.toFixed(2)}  side ${all.side.toFixed(2)}  from belt ${all.long.toFixed(2)}  body through ${(all.inside * 1000).toFixed(0)} mm  (walk and run: row ${usual.toFixed(2)}, ${(un * 1000).toFixed(0)} mm)  ${(ms / n).toFixed(2)} ms a frame`);
+      const [row, side, long, mm] = LIMIT[tier];
+      expect(all.pin).toBeLessThan(1e-4);
+      expect(all.row).toBeLessThan(row);
+      expect(all.side).toBeLessThan(side);
+      expect(all.long).toBeLessThan(long);
+      expect(all.inside * 1000).toBeLessThan(mm);
+      // walking and running, which is most of the game, it is simply right
+      expect(usual).toBeLessThan(1.35);
+      expect(un * 1000).toBeLessThan(20);
+    });
+  }
+});

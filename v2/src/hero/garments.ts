@@ -320,11 +320,19 @@ export function skirt(W: Wardrobe) {
       rest.set([p.x, p.y, p.z], (r * cols + cI) * 3);
     }
   }
-  const prof = (k: number[]) => Array.from({ length: rows }, (_v, r) => spl(k.map((v, i) => [i / (k.length - 1), v] as const), r / (rows - 1)));
+  const depth = Array.from({ length: rows }, (_v, r) => yTop - lerp(yTop, yHem, Math.pow(r / (rows - 1), 0.92)));
   const spec: PatchSpec = {
     name: 'skirt', cols, rows, rest, bone: B.rig.id.hips,
-    hold: prof([1, 0.4, 0.16, 0.085, 0.055, 0.04, 0.032, 0.028]), reach: prof([0, 0.02, 0.06, 0.13, 0.2, 0.28, 0.36, 0.44]).map((v) => v * s),
-    hang: prof([0, 0.25, 0.6, 0.85, 1, 1, 1, 1]), skin: 0.012 * s, collide: 1, drag: 2.2,
+    // By how far below the belt a row is, not by its number: the first hand's width goes with the pelvis, and a
+    // short jacket's hem is no freer than the same place on a long coat.
+    hold: depth.map((d) => Math.min(1, 0.028 + 0.38 * Math.exp(-(d / s - 0.08) / 0.075))),
+    reach: depth.map((d) => d * (0.4 + 0.65 * ss(0, 0.3 * s, d))),
+    hang: depth.map((d) => ss(0.05 * s, 0.4 * s, d)), skin: 0.012 * s, collide: 1, drag: 2.2,
+    ride: (['L', 'R'] as const).map((sd) => {
+      const id = B.rig.id, at = B.rig.restPos[id['thigh' + sd]], sgn = Math.sign(at.x) || 1, w = new Float32Array(cols * rows);
+      for (let i = 0; i < cols * rows; i++) w[i] = ss(-0.02 * s, 0.06 * s, rest[i * 3] * sgn) * ss(at.y + 0.04 * s, at.y - 0.08 * s, rest[i * 3 + 1]);
+      return { bone: id['thigh' + sd], w, at: at.clone(), end: B.rig.restPos[id['shin' + sd]].y };
+    }),
   };
   const patch = sim.add(spec, B.rig.restPos[spec.bone], B.rig.restQ[spec.bone]);
   const slot = cloth.reserve(cols, rows);
