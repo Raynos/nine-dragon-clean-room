@@ -1,7 +1,7 @@
 // A scene at any moment. Once the takes are chosen every cue has its time, and everything below is a plain function of that
 // time: nothing is kept between two calls, so a scene can be stepped, jumped about in, skipped or filmed and is always the
 // same. The player (player.ts) adds the clock, the hero and the safety.
-import { SPEAKERS, line, spoken, type Line, type LineId } from '../audio/voices/lines';
+import { SPEAKERS, guessLength, line, spoken, type Line, type LineId } from '../audio/voices/lines';
 import type { TakeKey } from '../audio/voices/shelf';
 import type { FacePose } from '../hero/anim/face';
 import { type At, type EventCue, type LineCue, PARTS, type P3, type Part, type SceneData, type Shot, type Target, type Where } from './data';
@@ -86,7 +86,7 @@ export class Score {
       const [l] = todo.splice(i, 1), said = line(l.id), id = l.cue ?? l.id, take = l.take ?? takes.take(l.id), t = this.time(l.at);
       if (this.starts.has(id)) this.bad(`two lines are called ${id}: give one a cue`);
       if (!(l.who in data.cast)) this.bad(`${l.who} speaks and is not in the cast`);
-      this.starts.set(id, { id, who: l.who, name: SPEAKERS[said.who].name, line: said, key: `${l.id}.${take}`, t, end: t + (takes.length(l.id, take) || 0.6 + wordsIn(said) / 2.6), subs: l.subs });
+      this.starts.set(id, { id, who: l.who, name: SPEAKERS[said.who].name, line: said, key: `${l.id}.${take}`, t, end: t + (takes.length(l.id, take) || guessLength(said)), subs: l.subs });
     }
     this.lines = [...this.starts.values()].sort((a, b) => a.t - b.t);
     const when = <C extends { t: At }>(list: readonly C[] | undefined): Timed<C>[] => (list ?? []).map((c) => ({ ...c, t: this.time(c.t) })).sort((a, b) => a.t - b.t);

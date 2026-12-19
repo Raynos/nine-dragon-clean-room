@@ -7,7 +7,7 @@ import { makeBody, buildTorso, buildLimb, buildHand, type Body } from './body';
 import { resolveParams, TIERS, type BodyParams, type FaceParams, type Tier } from './params';
 import { ClothGeo, ClothGPU } from './cloth';
 import { ClothSim, type Capsule, type Frame } from './clothsim';
-import { heroMaterial, type HeroUniforms } from './materials';
+import { heroMaterial, shadeMaterial, type HeroUniforms } from './materials';
 import { Animator } from './anim/animator';
 import { idleState, type GroundProbe, type HeroState } from './state';
 import { umbrellaGeo } from './props';
@@ -193,9 +193,11 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
   hero.addSkinned(skin, mats.material, 'skin');
   // the head is its own mesh: it alone carries the face's morph targets and painted map
   const face = faceTexture(head.marks, p, out.hair, T.faceTex, seed);
-  const hm = face ? heroMaterial({ face }) : mats;
+  const hm = face ? heroMaterial({ face, hair: true }) : mats;
+  hm.uniforms.hairBody.value = 1 - 0.45 * head.marks.thin;
   if (face) hero.uniforms.push(hm.uniforms);
   hero.head = hero.addSkinned(head.geo, hm.material, 'head', head.morphs, head.morphNormals);
+  if (head.shade && face) { const sh = hero.addSkinned(head.shade, shadeMaterial(), 'eyeShade'); sh.castShadow = sh.receiveShadow = false; sh.renderOrder = 2; }
   if (gear.tris) hero.addSkinned(gear, mats.material, 'gear');
   if (cloth.tris) {
     hero.clothGPU = new ClothGPU(cloth.cols, cloth.rows);
@@ -216,6 +218,9 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
     um.name = 'umbrella'; um.castShadow = true; um.visible = false;
     hero.umbrella = um; hero.sockets.gripR.add(um); hero.meshes.push(um);
   }
+  // skin: older is drier and more mottled; a brim or a hood keeps the rain off a face
+  for (const u of hero.uniforms) { u.age.value = Math.min(1, Math.max(0, (p.age - 30) / 48)); }
+  if (face && !opts.bare && (out.hat || out.hood)) hm.uniforms.skinWet.value = 0.12;
   hero.update(0);
   return hero;
 }

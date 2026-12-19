@@ -72,7 +72,9 @@ export function boots(W: Wardrobe) {
     const sx = sd === 'L' ? 1 : -1, seed = sd === 'L' ? 11 : 13;
     const m0 = g.mark();
     // shaft, with a turned cuff
-    const grow = (t: number) => spl([[top, 0.02], [top + 0.12, 0.014], [1.6, 0.012], [1.85, 0.014], [1.96, 0.016]], t) * s;
+    // (a short boot's cuff starts above the fixed keys: only those past it are kept, so the keys stay in order)
+    const keys: [number, number][] = [[top, 0.02], [top + 0.12, 0.014], ...([[1.6, 0.012], [1.85, 0.014], [1.96, 0.016]] as [number, number][]).filter((k) => k[0] > top + 0.14)];
+    const grow = (t: number) => spl(keys, t) * s;
     const sts = stations(top, 1.96, Math.round(12 * B.q), 9);
     const rings: Ring[] = [
       { ...B.limbRing('leg', sd, top + 0.07, grow(top) - 0.008 * s), s: top + 0.07 },
@@ -156,7 +158,10 @@ export function coatUpper(W: Wardrobe) {
     disp: (r, _i, a) => {
       const y = r.s!;
       const blouse = gauss(y, yb + 0.07 * s, 0.05 * s);
-      return (0.003 + 0.007 * blouse) * s * fold(a * 2.2, y * 9, 5) * ss(shTop + 0.01, shTop - 0.06, y);
+      // over the belt the cloth blouses out in pleats; down the back it hangs in two or three long folds
+      const pleat = blouse * (0.5 + 0.5 * Math.sin(a * 9 + 2 * Math.sin(y * 31)));
+      const drape = ss(yb + 0.1 * s, yb + 0.25 * s, y) * ss(-0.2, -0.9, Math.cos(a)) * Math.sin(a * 5 + 1.2 * Math.sin(y * 9));
+      return ((0.003 + 0.007 * blouse) * s * fold(a * 2.2, y * 9, 5) + 0.009 * s * pleat + 0.005 * s * drape) * ss(shTop + 0.01, shTop - 0.06, y);
     },
   });
   g.smooth(m0);
@@ -194,7 +199,10 @@ export function sleeves(W: Wardrobe) {
         if (i >= last) return 0;
         const t = r.s!;
         const elbow = gauss(t, 1, 0.16), bag = gauss(t, end - 0.2, 0.16), arm = ss(0, 0.2, t);
-        return arm * s * ((0.004 + 0.009 * elbow + 0.009 * bag) * fold(a * 1.1, t * 6.5, seed) + 0.006 * bag * Math.sin(a * 7 + seed) * ss(end, end - 0.15, t));
+        // at the crook of the arm the cloth stacks in rings; below it, it hangs in a bag off the forearm
+        const crook = gauss(t, 1.0, 0.13) * ss(-0.3, 0.7, Math.cos(a)) * Math.sin(t * 52 + 1.5 * Math.sin(a * 2 + seed));
+        const hang = gauss(t, 1.3, 0.22) * ss(-0.2, 0.9, -Math.cos(a));
+        return arm * s * ((0.004 + 0.009 * elbow + 0.009 * bag) * fold(a * 1.1, t * 6.5, seed) + 0.006 * bag * Math.sin(a * 7 + seed) * ss(end, end - 0.15, t) + 0.0065 * crook + 0.012 * hang);
       },
     });
     g.smooth(m0);

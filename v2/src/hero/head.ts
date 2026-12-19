@@ -11,7 +11,7 @@ import { Vector3 } from 'three/webgpu';
 import { Geo, MAT, Skin } from './geo';
 import type { Body } from './body';
 import type { BodyParams } from './params';
-import { clamp, fbm, lerp, ss } from './rng';
+import { clamp, fbm, lerp, rng, ss } from './rng';
 
 /** The morph targets, in the order the mesh carries them. Each is 0..1. */
 export const MORPHS = ['wide', 'pucker', 'funnel', 'upperUp', 'lowerDown', 'press', 'fv', 'smileL', 'smileR', 'frownL', 'frownR',
@@ -49,8 +49,12 @@ export interface HeadMarks {
   uvAt(x: number, y: number, z: number): [number, number];
   /** Lowest hair-bearing height at an angle round the head. */
   hairline(theta: number): number;
+  /** 0 a full head of hair .. 1 thin with age: the scalp shows through. */
+  thin: number;
 }
-export interface HeadBuild { geo: Geo; morphs: Float32Array[]; morphNormals: Float32Array[] | null; marks: HeadMarks; verts: number }
+export interface HeadBuild { geo: Geo; morphs: Float32Array[]; morphNormals: Float32Array[] | null; marks: HeadMarks; verts: number;
+  /** The lids' shade on the eyes, for the close tiers: black, with its strength in the colour's alpha. Draw it see-through. */
+  shade: Geo | null }
 
 const ZC = -0.004, YC = 0.08, CAP = 0.1;
 const UVK = 3, Y0 = -0.142, Y1 = YC + CAP * Math.PI / 2 + 0.004;
@@ -91,10 +95,7 @@ function sculpt(p: BodyParams, ex: number, ey: number, ez: number, R: number, yM
     d = smin(d, ell(x, y, z, 0, yM + 0.0046 * lipT, zL - 0.0085, mw * 0.95, 0.0046 * lipT, 0.0085), 0.005);
     d = smin(d, ell(x, y, z, 0, yM - 0.0058 * lipT, zL - 0.0105, mw * 0.82, 0.0058 * lipT, 0.009), 0.005);
     d = smax(d, -sph(x, y, z, 0, yM + 0.0125, zL + 0.004, 0.0048), 0.006);                             // philtrum
-    // ears
-    { const ex2 = ax - 0.005 * ss(0.012, -0.03, z); // the ear stands off the skull toward its back edge
-      d = smin(d, ell(ex2, y, z, 0.0775, 0.04, -0.008, 0.0055, 0.029, 0.0155), 0.007);
-      d = smax(d, -ell(ex2, y, z, 0.084, 0.039, -0.004, 0.005, 0.015, 0.0075), 0.005); }
+    // (the ears are their own mesh, built in buildHead: a cast from the head's axis cannot see behind one)
     return d;
   };
 }
@@ -281,11 +282,12 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: { col: [num
   // ---- eyeballs: the pole looks forward; rings set pupil, iris, the dark ring round it and the white
   for (const sd of ['L', 'R'] as const) {
     const m0 = g.mark(), bone = id['eye' + sd], c = rig.restPos[bone], rr = R * hk;
-    const rings = [0, 0.09, 0.17, 0.2, 0.3, 0.42, 0.5, 0.535, 0.6, 0.8, 1.1, 1.5, 2.0], nuE = Math.max(10, Math.round(18 * q));
+    const rings = [0, 0.1, 0.2, 0.23, 0.31, 0.42, 0.5, 0.535, 0.6, 0.8, 1.1, 1.5, 2.0], nuE = Math.max(10, Math.round(18 * q));
     const iris = [0.11 + 0.06 * (1 - p.skin), 0.05 + 0.04 * (1 - p.skin), 0.025];
     const ringCol = (a: number, k: number): number[] => {
-      if (a <= 0.17) return [0.004, 0.004, 0.005, 1];
-      if (a <= 0.5) { const t = (a - 0.2) / 0.3, s = 0.75 + 0.5 * ((k * 7919) % 5) / 5; return [iris[0] * (0.5 + t) * s, iris[1] * (0.5 + t) * s, iris[2] * (0.6 + t), 1]; }
+      if (a <= 0.2) return [0.003, 0.003, 0.004, 1];
+      // a brown eye at night is nearly black, with a little colour toward its rim
+      if (a <= 0.5) { const t = (a - 0.2) / 0.3, s = 0.75 + 0.5 * ((k * 7919) % 5) / 5; return [iris[0] * (0.12 + 0.5 * t) * s, iris[1] * (0.12 + 0.5 * t) * s, iris[2] * (0.2 + 0.5 * t), 1]; }
       if (a <= 0.54) return [0.03, 0.02, 0.016, 1];
       const t = ss(0.6, 2, a); return [0.34 - 0.12 * t, 0.32 - 0.15 * t, 0.3 - 0.15 * t, 1];
     };
@@ -301,6 +303,120 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: { col: [num
     for (let i = 0; i < rings.length - 1; i++) for (let k = 0; k < nuE; k++) { const a = b0 + i * (nuE + 1) + k; g.quad(a, a + nuE + 1, a + nuE + 2, a + 1); }
     g.smooth(m0);
   }
+  // ---- ears: a dished shell standing off the skull, open to the front and side. Rings run from the bowl out to the
+  // rolled rim, over it, and back to the head behind. Height off the ear's own plane makes the rim, the groove inside
+  // it, the inner ridge, the bowl, the flap over the canal and the lobe.
+  {
+    const G1 = (x: number) => Math.exp(-x * x);
+    const rho = q >= 0.6 ? [0, 0.14, 0.27, 0.38, 0.47, 0.55, 0.63, 0.71, 0.79, 0.86, 0.92, 0.97, 1] : [0, 0.27, 0.47, 0.63, 0.79, 0.92, 1], nphi = Math.max(10, Math.round(22 * q));
+    const earCol = [tone[0], tone[1] * 0.87, tone[2] * 0.84];
+    for (const sgn of [1, -1]) {
+      const al = 0.36, C = new Vector3(sgn * 0.0765, 0.039, -0.009), U = new Vector3(0, Math.cos(0.2), -Math.sin(0.2));
+      const Fw = new Vector3(sgn * Math.sin(al), 0, -Math.cos(al)); Fw.addScaledVector(U, -Fw.dot(U)).normalize();
+      const Nr = new Vector3().crossVectors(Fw, U).multiplyScalar(sgn).normalize();
+      const m0 = g.mark();
+      const at2 = (r: number, phi: number, dh: number, out: Vector3) => {
+        const cs = Math.cos(phi), sn = Math.sin(phi);
+        const lobe = ss(-0.55, -0.95, sn), rx = (cs > 0 ? 0.0168 : 0.0128) * (1 + 0.1 * sn) * (1 - 0.38 * lobe), ry = sn > 0 ? 0.031 : 0.0305;
+        const x = cs * rx * r - 0.001, y = sn * ry * r;
+        const helix = ss(-0.8, -0.4, sn) * (1 - ss(0.25, 0.7, -cs) * ss(0.65, 0.05, sn));
+        const anti = ss(-0.55, 0.05, cs * 0.8 + sn * 0.35) * ss(-0.85, -0.35, sn);
+        const trag = ss(0.5, 0.9, -cs) * G1((sn + 0.12) / 0.42);
+        let h = 0.0044 * helix * G1((r - 0.9) / 0.1) - 0.0022 * helix * G1((r - 0.7) / 0.09) + 0.0036 * anti * G1((r - 0.5) / 0.11)
+          - 0.0088 * ss(0.44, 0, r) + 0.0042 * trag * G1((r - 0.62) / 0.2);
+        h = lerp(h, 0.0012, lobe * ss(0.3, 0.7, r));
+        out.copy(C).addScaledVector(Fw, x).addScaledVector(U, y).addScaledVector(Nr, h + dh);
+        return h;
+      };
+      sk.one(id.head);
+      const rows: [number, number][] = [...rho.map((r): [number, number] => [r, 0]), ...((q >= 0.6 ? [[1.0, -0.0024], [0.93, -0.0042], [0.8, -0.0058], [0.64, -0.0075], [0.5, -1]] : [[1.0, -0.0024], [0.8, -0.0058], [0.5, -1]]) as [number, number][])];
+      g.grid(nphi, rows.length - 1, (i, j) => {
+        const [r, dh] = rows[i], phi = (j / nphi) * Math.PI * 2;
+        const h = at2(r, phi, dh < -0.5 ? -0.008 : dh, P);
+        // the last ring is the root behind the ear: sink it into the head
+        if (dh < -0.5) for (let k = 0; k < 24 && sdf(P.x, P.y, P.z) > -0.0015; k++) P.addScaledVector(Nr, -0.001);
+        const deep = ss(0.001, -0.007, h) * (i < rho.length ? 1 : 0), back = i >= rho.length ? 0.6 : 1;
+        const col = [earCol[0] * back * (1 - 0.25 * deep), earCol[1] * back * (1 - 0.4 * deep), earCol[2] * back * (1 - 0.4 * deep), lerp(1, 0.4, deep)];
+        const u = Math.cos(phi) * r * 0.017 * hk, v = Math.sin(phi) * r * 0.031 * hk;
+        P.multiplyScalar(hk).add(origin);
+        lipSide.push(0); lidW.push(0);
+        return g.vert(P, sk, u, v, MAT.face, col, 0.004, 0.004);
+      }, sgn > 0);
+      g.smooth(m0);
+    }
+  }
+
+  // ---- what grows on a face and what wets it: these are strips the hair shader cuts into single hairs (uv1 as for the
+  // locks of the head), and they ride the skin they stand on.
+  let cardNo = 0;
+  const follow = new Set<number>();
+  const fine = q >= 0.6;
+  if (fine) {
+    const E = new Vector3(), o = new Vector3(), d1 = new Vector3(), s1 = new Vector3(), s2 = new Vector3(), up = new Vector3(0, 1, 0), nn = new Vector3();
+    const like = (v: number) => { sk.clear(); for (let k = 0; k < 4; k++) sk.add(g.si[v * 4 + k], g.sw[v * 4 + k]); };
+    const put = (pt: Vector3, mat: number, col: number[], u1: number, v1: number, n: Vector3) => { tmp.copy(pt).multiplyScalar(hk).add(origin); const v = g.vert(tmp, sk, 0, 0, mat, col, u1, v1); g.setNormal(v, n); lipSide.push(0); lidW.push(0); return v; };
+    const lashCol = [0.018, 0.013, 0.011, 1 - 0.3 * old], tear = [tone[0] * 0.95, tone[1] * 0.7, tone[2] * 0.66, 1];
+    for (const sgn of [1, -1]) {
+      const j0 = sgn > 0 ? jIn : nu - jOut, j1 = sgn > 0 ? jOut : nu - jIn;
+      // lashes: out from the upper lid, then curling up; none at the corners
+      cardNo += 4;
+      let prev: number[] = [];
+      for (let j = j0; j <= j1; j++) {
+        const e = at(eyeRow + 1, j), t = (j - j0) / (j1 - j0), tt = sgn > 0 ? t : 1 - t; // tt: inner corner to outer
+        pos(e, E); like(e);
+        o.set(E.x - sgn * ex, E.y - ey, E.z - ez).normalize();
+        const L = 0.0056 * Math.pow(Math.sin(Math.PI * Math.pow(tt, 0.8)), 0.6) * (0.75 + 0.45 * tt) * (1 + 0.25 * p.sex);
+        d1.copy(o).addScaledVector(up, -0.2).normalize(); d1.x += sgn * 0.35 * (tt - 0.35); d1.normalize();
+        s1.copy(E).addScaledVector(d1, L * 0.5);
+        s2.copy(o).multiplyScalar(0.5).addScaledVector(up, 0.9).normalize().multiplyScalar(L * 0.55).add(s1);
+        E.addScaledVector(o, -0.0004);
+        nn.set(0, 0.6, 0.8);
+        const u1 = cardNo + 0.25 + 2.5 * t;
+        const cur = [put(E, MAT.hair, lashCol, u1, 0, nn), put(s1, MAT.hair, lashCol, u1, 0.5, nn), put(s2, MAT.hair, lashCol, u1, 1, nn)];
+        if (prev.length) for (let k = 0; k < 2; k++) g.quad(prev[k + 1], cur[k + 1], cur[k], prev[k]);
+        prev = cur;
+      }
+      // the wet line where the lower lid meets the eye
+      prev = [];
+      for (let j = j0; j <= j1; j++) {
+        const e = at(eyeRow, j);
+        pos(e, E); like(e);
+        o.set(sgn * ex - E.x, ey - E.y, ez - E.z).normalize();
+        s1.copy(E).addScaledVector(o, 0.0011); s1.y += 0.0003;
+        s2.set(E.x - sgn * ex, E.y - ey + 0.0016, E.z - ez).normalize().multiplyScalar(R + 0.0004); s2.x += sgn * ex; s2.y += ey; s2.z += ez;
+        nn.set(0, 0.75, 0.66);
+        const cur = [put(s1, MAT.eye, tear, 0.004, 0.004, nn), put(s2, MAT.eye, tear, 0.004, 0.004, nn)];
+        if (prev.length) g.quad(prev[0], cur[0], cur[1], prev[1]);
+        prev = cur;
+      }
+    }
+    // brows: two rows of hairs lying up and out along the ridge; they move with the brow's own shapes
+    if (opts.hair) {
+      const hc = opts.hair.col, heavy = 0.75 + 0.3 * F.brow + 0.3 * (1 - p.sex) - 0.25 * old, bc = [Math.min(0.24, hc[0] * 0.9), Math.min(0.23, hc[1] * 0.9), Math.min(0.23, hc[2] * 0.9), 0.95 - 0.35 * old];
+      const browY = (t: number) => yBrow + 0.0042 * Math.sin(Math.PI * Math.pow(t, 0.75)) + F.browTilt * 0.003 * (t - 0.4) - 0.003 * t * t;
+      const onSkin = (x: number, y: number, lift: number, out: Vector3) => { let z = 0.16; for (let i = 0; i < 40; i++) { const dd = sdf(x, y, z); if (dd < 5e-5) break; z -= dd * 0.9; } grad(x, y, z, nn); return out.set(x, y, z).addScaledVector(nn, lift); };
+      sk.one(id.head);
+      for (const sgn of [1, -1]) for (let row = 0; row < 2; row++) {
+        cardNo += 5;
+        const n = 12, units = 2.3;
+        let prev: number[] = [];
+        for (let i = 0; i <= n; i++) {
+          const t = i / n, x = 0.0105 + 0.043 * t, th = (0.0048 - 0.0032 * t) * (0.6 + 0.4 * heavy), y0 = browY(t) - th * 0.5 + row * th * 0.5;
+          // hairs stand nearly upright by the nose and lie over toward the temple
+          const ang = 1.2 - 1.35 * t, len = (0.0062 - 0.002 * t) * (0.8 + 0.3 * heavy);
+          const u1 = cardNo + (sgn > 0 ? t : 1 - t) * units;
+          const cur: number[] = [];
+          for (let k = 0; k <= 2; k++) {
+            const f = k / 2;
+            onSkin(sgn * (x + Math.cos(ang) * len * f), y0 + Math.sin(ang) * len * f, 0.0003 + 0.0011 * f, E);
+            const v = put(E, MAT.hair, bc, u1, f, nn); follow.add(v); cur.push(v);
+          }
+          if (prev.length) for (let k = 0; k < 2; k++) sgn > 0 ? g.quad(prev[k], cur[k], cur[k + 1], prev[k + 1]) : g.quad(prev[k + 1], cur[k + 1], cur[k], prev[k]);
+          prev = cur;
+        }
+      }
+    }
+  }
   const headVerts = g.verts;
 
   // ---- hair: a shell cast over the scalp, thin at the hairline
@@ -314,27 +430,123 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: { col: [num
     const overEar = lerp(side, 0.074, ss(1.24, 1.4, a));
     return lerp(overEar, style === 'long' ? -0.1 : -0.036, ss(1.75, 2.15, a));
   };
-  if (opts.hair && style !== 'bald') {
+  // How thin the hair has grown: an old man's lets the scalp show.
+  const thin = ss(62, 80, p.age) * (1 - p.sex);
+  const cards = q >= 0.5 && !!opts.hair && style !== 'bald';
+  if (opts.hair && style !== 'bald' && !(cards && thin > 0.5)) {
     const m0 = g.mark(), hc = opts.hair.col, nuH = Math.max(20, Math.round(44 * q)), nvH = Math.max(8, Math.round(16 * q));
-    const T = style === 'long' ? 0.012 : style === 'short' ? 0.0065 : 0.004, Ytop = YC + CAP * Math.PI / 2;
+    // under cards the shell is only an undercoat, so no scalp shows between locks
+    const T = cards ? (style === 'bun' ? 0.003 : 0.002) : style === 'long' ? 0.012 : style === 'short' ? 0.0065 : 0.004, Ytop = YC + CAP * Math.PI / 2;
     sk.one(id.head);
     const hb = g.verts;
     for (let i = 0; i <= nvH; i++) for (let j = 0; j <= nuH; j++) {
       const theta = -Math.PI + (j / nuH) * Math.PI * 2, s = i / nvH;
-      const low = hairline(theta) + 0.0025 * fbm(theta * 2.5, 1, 3, 2, 17);
+      const low = hairline(theta) + 0.0025 * fbm(theta * 2.5, 1, 3, 2, 17) + (cards ? 0.016 * ss(2.4, 1.6, Math.abs(theta)) : 0);
       const Y = lerp(low, Ytop, Math.pow(s, 0.9));
       cast(theta, Y, P); grad(P.x, P.y, P.z, N);
       const clump = 0.8 + 0.3 * Math.abs(fbm(theta * 5, Y * 14, 5, 2, 23)) * 2 * ss(0.1, 0.5, s);
       let th = T * ss(0, 0.3, s) * clump + 0.0006;
-      if (style === 'long' && Y < 0) th += 0.01 * ss(0, -0.06, Y);
+      if (style === 'long' && Y < 0 && !cards) th += 0.01 * ss(0, -0.06, Y);
       P.addScaledVector(N, th);
       if (style === 'bun') { const d = Math.hypot(P.x, P.y - 0.118, P.z + 0.088); if (d < 0.05) P.addScaledVector(tmp.set(P.x, P.y - 0.118, P.z + 0.088).normalize(), 0.03 * ss(0.05, 0.015, d)); }
-      const k = 0.75 + 0.5 * clump * 0.5;
+      const k = (0.75 + 0.5 * clump * 0.5) * (cards ? 0.6 : 1);
       P.multiplyScalar(hk).add(origin);
       g.vert(P, sk, theta * 0.09 * hk, Y * hk, MAT.hair, [hc[0] * k, hc[1] * k, hc[2] * k, lerp(0.5, 1, s)]); lipSide.push(0); lidW.push(0);
     }
     for (let i = 0; i < nvH; i++) for (let j = 0; j < nuH; j++) { const a = hb + i * (nuH + 1) + j; g.quad(a, a + 1, a + nuH + 2, a + nuH + 1); }
     g.smooth(m0);
+  }
+  // ---- hair as locks: cards laid like roof tiles from the nape up, each a strip that follows the way the hair is
+  // combed, lifts off the scalp and hangs when it is long. The shader cuts every card into strands of uneven length
+  // (uv1: the card's number plus the place across it, and the place along it), so the hairline is ragged, not drawn.
+  if (cards && opts.hair) {
+    const hc = opts.hair.col, r = rng(Math.round(p.height * 1000) + Math.round(p.age) * 131 + Math.round(p.skin * 97) + 7);
+    const Ytop = YC + CAP * Math.PI / 2, na = q >= 0.6 ? 2 : 1;
+    const BUN = new Vector3(0, 0.118, -0.088), WHORL = new Vector3(0.012, 0.178, -0.05);
+    const d = new Vector3(), n = new Vector3(), side = new Vector3(), tk = new Vector3(), pk = new Vector3(), vn = new Vector3();
+    cardNo += 10;
+    sk.one(id.head);
+    interface Lock { len: number; width: number; nseg: number; grav: number; lift0: number; lift1: number; flow: (pt: Vector3, out: Vector3) => void; shade: number; /** how full its strands are, 0 to 1 */ body?: number }
+    const lock = (theta: number, Y: number, o: Lock) => {
+      cast(theta, Y, P); grad(P.x, P.y, P.z, n);
+      const pts: Vector3[] = [], nrm: Vector3[] = [], pt = P.clone().addScaledVector(n, -0.0006);
+      for (let k = 0; k <= o.nseg; k++) {
+        pts.push(pt.clone()); nrm.push(n.clone());
+        if (k === o.nseg) break;
+        o.flow(pt, d); d.addScaledVector(n, -d.dot(n)).normalize();
+        const gk = o.grav * ss(0.1, 0.55, (k + 0.5) / o.nseg);
+        d.multiplyScalar(1 - gk); d.y -= gk; d.normalize();
+        pt.addScaledVector(d, o.len / o.nseg);
+        const want = o.lift0 + o.lift1 * ((k + 1) / o.nseg), dd = Math.min(sdf(pt.x, pt.y, pt.z), ell(Math.abs(pt.x), pt.y, pt.z, 0.083, 0.039, -0.014, 0.011, 0.034, 0.02));
+        grad(pt.x, pt.y, pt.z, n);
+        // out of the head always; back down onto it while the lock is still lying on the scalp
+        pt.addScaledVector(n, dd < want ? want - dd : (want - dd) * 0.75 * (1 - gk));
+      }
+      cardNo++;
+      const b0 = g.verts, w = na + 1, tone = o.shade;
+      for (let k = 0; k <= o.nseg; k++) {
+        const t = k / o.nseg;
+        tk.subVectors(pts[Math.min(o.nseg, k + 1)], pts[Math.max(0, k - 1)]).normalize();
+        side.crossVectors(tk, nrm[k]).normalize();
+        const wk = o.width * (0.8 + 0.35 * t);
+        for (let a = 0; a <= na; a++) {
+          const x = a / na - 0.5;
+          pk.copy(pts[k]).addScaledVector(side, x * wk).addScaledVector(nrm[k], (0.25 - x * x) * wk * 0.5);
+          vn.copy(nrm[k]).addScaledVector(side, x * 1.1).normalize();
+          pk.multiplyScalar(hk).add(origin);
+          // darker at the root, where one lock shades the next
+          const c = tone * lerp(0.62, 1.05, ss(0, 0.5, t));
+          const v = g.vert(pk, sk, cardNo * 0.37 + x * wk * hk, t * o.len * hk, MAT.hair, [hc[0] * c, hc[1] * c, hc[2] * c, o.body ?? 1], cardNo + 0.03 + 0.94 * (x + 0.5), t);
+          g.setNormal(v, vn); lipSide.push(0); lidW.push(0);
+        }
+      }
+      for (let k = 0; k < o.nseg; k++) for (let a = 0; a < na; a++) { const v = b0 + k * w + a; g.quad(v, v + 1, v + w + 1, v + w); }
+    };
+    const rowsH = Math.max(5, Math.round(13 * q)), per = (thin > 0.5 ? 30 : 34) * q;
+    const old = thin > 0.5;
+    for (let i = 0; i < rowsH; i++) {
+      const s0 = i / rowsH, count = Math.max(4, Math.round(per * (1 - 0.82 * s0)));
+      for (let j = 0; j < count; j++) {
+        const theta = -Math.PI + ((j + (i % 2) * 0.5 + (r() - 0.5) * 0.7) / count) * Math.PI * 2, a = Math.abs(theta);
+        const s = Math.min(0.97, s0 + (r() - 0.2) * (0.8 / rowsH)), low = hairline(theta) + (i === 0 ? (r() - 0.5) * 0.006 : 0.002);
+        const Y = lerp(low, Ytop, Math.pow(Math.max(0, s), 0.9));
+        cast(theta, Y, P);
+        const px0 = P.x, py0 = P.y, pz0 = P.z, sgn = Math.sign(px0) || 1, shade = 0.72 + 0.5 * r();
+        const spacing = (2 * Math.PI * Math.max(0.02, Math.hypot(px0, pz0 - ZC))) / count;
+        const width = Math.min(0.03, Math.max(0.01, spacing * 1.9));
+        if (style === 'bun') {
+          const dist = Math.hypot(px0 - BUN.x, py0 - BUN.y, pz0 - BUN.z);
+          if (dist < 0.03) continue;
+          lock(theta, Y, { len: clamp(dist * 0.85, 0.03, 0.075) * (0.85 + 0.3 * r()), width, nseg: q >= 0.9 ? 4 : 3, grav: 0, lift0: 0.0012, lift1: 0.0022 + 0.002 * r(), shade,
+            flow: (pt, out) => { out.subVectors(BUN, pt); } });
+        } else if (style === 'long') {
+          // a fringe to the brow in front; the rest falls from a parting to the jaw
+          const fringe = a < 1.0 && py0 > 0.085 && pz0 > 0.02 && s < 0.5;
+          if (fringe) lock(theta, Y, { len: clamp((py0 - (yBrow + 0.001 + 0.016 * r() * r())) * (1.05 + 0.3 * r()), 0.02, 0.08), width: width * 0.8, nseg: 5, grav: 0.75, lift0: 0.002, lift1: 0.004 + 0.003 * r(), shade,
+            flow: (pt, out) => { out.set(0.25 * Math.sign(pt.x) * ss(0.02, 0.06, Math.abs(pt.x)), -1, 0.55); } });
+          else lock(theta, Y, { len: (py0 + 0.07 + 0.02 * r()) * 1.02 + 0.03 * ss(0.12, 0.17, py0), width, nseg: q >= 0.9 ? 7 : 5, grav: 0.8, lift0: 0.0025, lift1: 0.006 + 0.004 * r(), shade,
+            flow: (pt, out) => { const top = ss(0.13, 0.17, pt.y); out.set(Math.sign(pt.x || sgn) * (0.9 * top + 0.08), -1, -0.12 * top); } });
+        } else if (old) {
+          // combed straight back, what is left of it
+          // thin on top, still a fringe of it round the sides and the back
+          const top = ss(0.25, 0.6, s) * ss(2.3, 1.2, a);
+          if (r() < 0.3 * top) continue;
+          lock(theta, Y, { len: 0.03 + 0.026 * r() + 0.012 * (1 - top), width: width * (0.85 + 0.25 * (1 - top)), nseg: 3, grav: 0, lift0: 0.0008, lift1: 0.0015 + 0.003 * r(), shade: 0.6 + 0.6 * r(), body: lerp(0.95, 0.5, top),
+            flow: (pt, out) => { out.set(0.04 * Math.sign(pt.x), -0.45 - 0.4 * ss(0.035, 0.07, Math.abs(pt.x)), -1); } });
+        } else {
+          // short: grows out from the crown, swept to one side over the brow
+          lock(theta, Y, { len: 0.03 + 0.022 * r(), width, nseg: 3, grav: 0.15, lift0: 0.002, lift1: 0.004 + 0.005 * r(), shade,
+            flow: (pt, out) => { out.subVectors(pt, WHORL); out.x += 0.6 * out.length() * ss(0.02, 0.07, pt.z); } });
+        }
+      }
+    }
+    // loose ends: a few thin locks that leave the mass, at the nape and the temples
+    const loose = Math.round((style === 'bun' ? 14 : style === 'long' ? 10 : 6) * q);
+    for (let i = 0; i < loose; i++) {
+      const back = r() < 0.6, theta = back ? (r() < 0.5 ? -1 : 1) * (2.2 + r() * 0.9) : (r() < 0.5 ? -1 : 1) * (0.9 + r() * 0.5);
+      lock(theta, hairline(theta) + 0.004 + 0.01 * r(), { len: 0.02 + 0.03 * r(), width: 0.008 + 0.006 * r(), nseg: 3, grav: 0.7, lift0: 0.0015, lift1: 0.004 + 0.006 * r(), shade: 0.8 + 0.4 * r(),
+        flow: (pt, out) => { out.set(0.2 * Math.sign(pt.x), -1, back ? -0.3 : 0.25); } });
+    }
   }
 
   // ---- expression: displacement fields about the landmarks
@@ -342,7 +554,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: { col: [num
   const G = (d: number, s: number) => Math.exp(-(d * d) / (s * s));
   const hp = new Vector3(), dl = new Vector3();
   for (let v = base; v < headVerts; v++) {
-    if (g.mat[v] !== MAT.face) continue;
+    if (g.mat[v] !== MAT.face && !follow.has(v)) continue;
     pos(v, hp);
     const x = hp.x, y = hp.y, z = hp.z, ax = Math.abs(x), sg = Math.sign(x) || 1;
     // past the corners the two copies of the cut row must move as one, or the cheek tears
@@ -382,6 +594,31 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: { col: [num
     morphNormals = morphs.map((m) => { const n = smoothNormals(g, base, headVerts, m); for (let k = 0; k < n.length; k++) n[k] -= rest[k]; return n; });
   }
 
+  // ---- the shade the lids throw on the eye: a dark veil just off the ball, deepest under the upper lid and in the corners.
+  // Its own mesh, because it is the one thing here that is seen through.
+  let shade: Geo | null = null;
+  if (fine) {
+    shade = new Geo();
+    const U = new Vector3(), L = new Vector3(), c = new Vector3(), a = new Vector3(), b = new Vector3(), ny = 5;
+    for (const sgn of [1, -1]) {
+      const j0 = sgn > 0 ? jIn : nu - jOut, j1 = sgn > 0 ? jOut : nu - jIn, b0 = shade.verts, w = j1 - j0 + 1;
+      c.set(sgn * ex, ey, ez);
+      for (let k = 0; k <= ny; k++) for (let j = j0; j <= j1; j++) {
+        const t = k / ny, sx = (j - j0) / (j1 - j0), e = at(eyeRow + 1, j);
+        pos(e, U); pos(at(eyeRow, j), L);
+        a.subVectors(U, c).normalize(); b.subVectors(L, c).normalize();
+        P.copy(a).lerp(b, t).normalize().multiplyScalar(R * 1.075).add(c).multiplyScalar(hk).add(origin);
+        // the top of the veil comes down with the lid
+        sk.clear(); for (let m = 0; m < 4; m++) sk.add(g.si[e * 4 + m], g.sw[e * 4 + m] * (rig.names[g.si[e * 4 + m]].startsWith('lid') ? Math.pow(1 - t, 1.5) : 1));
+        sk.add(id.head, 1e-3 + t);
+        const corner = Math.pow(Math.abs(2 * sx - 1), 3);
+        shade.vert(P, sk, 0, 0, MAT.eye, [0.012, 0.006, 0.006, Math.min(0.85, 0.66 * Math.pow(1 - t, 2.4) + 0.2 * Math.pow(t, 4) + 0.4 * corner)]);
+      }
+      for (let k = 0; k < ny; k++) for (let j = 0; j < w - 1; j++) { const v = b0 + k * w + j; shade.quad(v, v + w, v + w + 1, v + 1); }
+    }
+    shade.smooth();
+  }
+
   const edge = (i: number, j0: number, j1: number) => { const out: number[][] = []; for (let j = j0; j <= j1; j++) { pos(at(i, j), hp); out.push([hp.x, hp.y, hp.z]); } return out; };
   const marks: HeadMarks = {
     hk, origin, ex, ey, ez, R, yM, zL, mw, yBrow,
@@ -390,10 +627,10 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: { col: [num
     sdf,
     uvOf: (x, y) => { let z = 0.16; for (let i = 0; i < 40; i++) { const d = sdf(x, y, z); if (d < 5e-5) break; z -= d * 0.9; } return [uvU(Math.atan2(x, z - ZC)), uvV(y)]; },
     uvAt: (x, y, z) => [uvU(Math.atan2(x, z - ZC)), uvV(y)],
-    hairline,
+    hairline, thin,
   };
   void jawPivot;
-  return { geo: g, morphs, morphNormals, marks, verts: nV };
+  return { geo: g, morphs, morphNormals, marks, verts: nV, shade };
 }
 
 /** Area-weighted normals of a vertex range, welded by rest position, with an optional offset on the positions. */
