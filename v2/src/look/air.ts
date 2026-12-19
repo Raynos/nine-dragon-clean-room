@@ -29,8 +29,8 @@ export interface Air {
 }
 
 export function makeAir(ctx: LookCtx, scene: THREE.Scene): Air {
-  const density = uniform(0.0075), floorDensity = uniform(0.0016), mistHeight = uniform(34);
-  const glow = uniform(0.016), depthGlow = uniform(1), scatter = uniform(0.24);
+  const density = uniform(0.005), floorDensity = uniform(0.0012), mistHeight = uniform(34);
+  const glow = uniform(0.007), depthGlow = uniform(1), scatter = uniform(0.16);
   const { lamps, time } = ctx;
 
   // the sky: low cloud lit from below by the city, brighter than the walls that cut it
@@ -77,7 +77,7 @@ export function makeAir(ctx: LookCtx, scene: THREE.Scene): Air {
     // the wells glow from far below; the cloud glows above
     const deep = smoothstep(2, -60, P.y).mul(depthGlow);
     const high = smoothstep(30, 160, P.y);
-    const col = vec3(0.036, 0.062, 0.085)
+    const col = vec3(0.018, 0.03, 0.042 + (ctx.salt ?? 0) * 1e-7)
       .add(vec3(0.012, 0.075, 0.09).mul(deep))
       .add(vec3(0.03, 0.036, 0.055).mul(high))
       .add(g);
@@ -116,7 +116,7 @@ export function makeAir(ctx: LookCtx, scene: THREE.Scene): Air {
     const fade = smoothstep(0.0, 0.3, u.y).mul(smoothstep(1.0, 0.6, u.y)).mul(float(1).sub(abs(u.x.sub(0.5)).mul(2)));
     // a drop is a lens: it shows the lamps round it, plus a little of the sky
     const near = smoothstep(0.5, 3.0, length(wp.sub(cameraPosition)));
-    rainMat.colorNode = vec3(0.07, 0.08, 0.1).add(lamps.at(wp).mul(0.11)).mul(fade).mul(near);
+    rainMat.colorNode = vec3(0.07, 0.08, 0.1).add(lamps.at(wp).add(lamps.actorAt(wp)).mul(0.11)).mul(fade).mul(near);
   }
   const rain = new THREE.Mesh(rainGeo, rainMat);
   rain.frustumCulled = false;
@@ -196,8 +196,8 @@ export function makeAir(ctx: LookCtx, scene: THREE.Scene): Air {
       const u = uv();
       const r = length(u.sub(0.5)).mul(2);
       const nz = texture(ctx.noise, u.mul(0.35).add(vec2(h0, h1.add(time.mul(0.03))))).r;
-      const a = smoothstep(1.0, 0.2, r).mul(nz.mul(1.2).add(0.15)).mul(smoothstep(0.0, 0.12, life)).mul(float(1).sub(life)).mul(0.2);
-      const lit = lamps.at(centre).mul(0.12).add(vec3(0.02, 0.022, 0.026));
+      const a = smoothstep(1.0, 0.05, r).mul(smoothstep(0.38, 0.8, nz.add(float(1).sub(r).mul(0.3)))).mul(0.55).mul(smoothstep(0.0, 0.12, life)).mul(float(1).sub(life)).mul(0.2);
+      const lit = lamps.at(centre).add(lamps.actorAt(centre)).mul(0.2).add(vec3(0.008, 0.009, 0.011));
       m.colorNode = lit;
       m.opacityNode = clamp(a, 0, 1);
       const mesh = new THREE.Mesh(geo, m);

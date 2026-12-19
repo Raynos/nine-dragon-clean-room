@@ -17,6 +17,8 @@ export const SFX_IDS = [
   // enemies
   'enemy_alert', 'enemy_swing', 'enemy_shot', 'enemy_die', 'jiangshi_hop', 'jiangshi_groan', 'drone_hum', 'drone_zap', 'flame_burst',
   'lightning_strike', 'boss_roar', 'boss_slam', 'dragon_roar',
+  // a foe is about to: one for each way a blow lands (foes/data.ts, Strike), and the jiangshi's beat
+  'tell_arc', 'tell_ring', 'tell_shot', 'tell_pull', 'tell_leap', 'tell_dash', 'tell_smoke', 'tell_mark', 'tell_call', 'hop_beat',
   // player state
   'hurt', 'death', 'heal', 'level_up', 'xp_tick', 'low_hp_beat',
   // world + ui
@@ -27,7 +29,7 @@ export const SFX_IDS = [
 
 export type SfxId = (typeof SFX_IDS)[number];
 
-export const LOOP_IDS = ['wind', 'glide', 'rain', 'monorail', 'zip', 'charge', 'furnace', 'storm', 'crowd', 'water'] as const;
+export const LOOP_IDS = ['wind', 'glide', 'rain', 'monorail', 'zip', 'charge', 'furnace', 'storm', 'crowd', 'water', 'rain_roof', 'rain_far'] as const;
 export type LoopId = (typeof LOOP_IDS)[number];
 
 export const MUSIC_MOODS = ['silence', 'title', 'peace', 'explore', 'tension', 'combat', 'boss', 'final_boss', 'victory'] as const;
@@ -52,7 +54,8 @@ export interface AudioStats {
   ambienceVoices: number;
   loops: number;
   mood: MusicMood;
-  ambience: Stratum | null;
+  /** the bed that is on (ambience.ts, BedId) */
+  ambience: string | null;
   /** lines being spoken */
   speech: number;
 }

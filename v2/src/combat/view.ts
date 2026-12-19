@@ -1,6 +1,7 @@
 // Draws a fight in stand-ins: capsules with a face, and every telegraph as what it is, a shape on the floor or
 // a line in the air that fills as the blow comes. It reads the fight and keeps nothing the fight does not know.
 import * as THREE from 'three/webgpu';
+import { float, fract, positionWorld, step } from 'three/tsl';
 import type { SpringCamera } from '../actors/camera';
 import { clamp, TAU } from '../core/rng';
 import type { Foe } from '../foes/foe';
@@ -9,8 +10,13 @@ import type { Arena } from './arena';
 import type { Tell } from './events';
 import type { Fight } from './fight';
 
-/** a warning is hot orange; cold white-jade is only ever "take this" */
-const WARN = 0xff5a1f, HOT = 0xffd9a0, JADE = 0x9cf5d6, BOLT = 0x7fc8ff;
+/** A warning is hot; cold white-jade is only ever "take this". Colour is not all of it: danger on the floor is
+ *  striped, with a light edge inside a dark one, on any ground; the edge doubles when the blow can no longer
+ *  turn after you; and whoever is about to hit wears a "!" that grows at the same moment. */
+const WARN = 0xff5a1f, DANGER = 0xe8200c, EDGE = 0xffffff, DARK = 0x160202, JADE = 0x9cf5d6, BOLT = 0x7fc8ff;
+
+/** how a body lights up when it is hit. Pure white is harsh by night: soften it here, with the real look. */
+export const HIT_FLASH = { color: 0xffffff, strength: 0.9, secs: 0.12 };
 
 /** a flat piece of ring facing +z (yaw 0), `arc` degrees of it */
 function sector(inner: number, outer: number, arc: number): THREE.BufferGeometry {
@@ -25,18 +31,58 @@ function sector(inner: number, outer: number, arc: number): THREE.BufferGeometry
   g.setIndex(idx);
   return g;
 }
+/** the edge of a flat shape, as a band `w` wide running inside it; `pts` go round it, in metres */
+function edge(pts: readonly (readonly [number, number])[], w: number): THREE.BufferGeometry {
+  const n = pts.length, pos: number[] = [], idx: number[] = [];
+  let area = 0;
+  pts.forEach(([x, z], i) => { const [u, v] = pts[(i + 1) % n]; area += x * v - u * z; });
+  const turn = Math.sign(area) || 1, normal = (a: readonly [number, number], b: readonly [number, number]) => { const x = b[0] - a[0], z = b[1] - a[1], l = Math.hypot(x, z) || 1; return [(-z / l) * turn, (x / l) * turn]; };
+  pts.forEach((p, i) => {
+    const a = normal(pts[(i + n - 1) % n], p), b = normal(p, pts[(i + 1) % n]), k = w / Math.max(0.35, 1 + a[0] * b[0] + a[1] * b[1]);
+    pos.push(p[0], 0, p[1], p[0] + (a[0] + b[0]) * k, 0, p[1] + (a[1] + b[1]) * k);
+    const q = i * 2, r = ((i + 1) % n) * 2;
+    idx.push(q, r, r + 1, q, r + 1, q + 1);
+  });
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setIndex(idx);
+  return g;
+}
+/** round a piece of ring, as sector() has it; a whole circle has no sides */
+function round(inner: number, outer: number, arc: number): [number, number][][] {
+  const n = Math.max(8, Math.ceil(arc / 6)), at = (r: number, i: number): [number, number] => { const a = ((i / n - 0.5) * arc * TAU) / 360; return [Math.sin(a) * r, Math.cos(a) * r]; };
+  const run = (r: number, last: number) => Array.from({ length: last }, (_, i) => at(r, i));
+  if (arc >= 360) return [run(outer, n), ...(inner > 0.05 ? [run(inner, n)] : [])];
+  return [[...run(outer, n + 1), ...(inner > 0.05 ? run(inner, n + 1).reverse() : [[0, 0] as [number, number]])]];
+}
+/** a "!" in a triangle */
+function bang(): THREE.Texture {
+  const c = document.createElement('canvas'), g = c.getContext('2d')!;
+  c.width = c.height = 128;
+  g.lineJoin = 'round';
+  g.beginPath(); g.moveTo(64, 14); g.lineTo(118, 112); g.lineTo(10, 112); g.closePath();
+  g.lineWidth = 18; g.strokeStyle = '#160202'; g.stroke(); g.fillStyle = '#e8200c'; g.fill(); g.lineWidth = 6; g.strokeStyle = '#fff'; g.stroke();
+  g.fillStyle = '#fff'; g.fillRect(57, 44, 14, 36); g.fillRect(57, 88, 14, 13);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
 const glow = (hex: number, opacity: number) => new THREE.MeshBasicNodeMaterial({ color: hex, transparent: true, opacity, depthWrite: false, side: THREE.DoubleSide, fog: false });
 
-interface Body { group: THREE.Group; lean: THREE.Group; skin: THREE.MeshStandardNodeMaterial; arm: THREE.Mesh; bar: THREE.Group; fill: THREE.Mesh; paper: THREE.Mesh | null; jade: THREE.Mesh }
-interface Mark { base: THREE.Mesh; fill: THREE.Mesh; line: boolean }
+interface Body { group: THREE.Group; lean: THREE.Group; skin: THREE.MeshStandardNodeMaterial; arm: THREE.Mesh; bar: THREE.Group; fill: THREE.Mesh; paper: THREE.Mesh | null; jade: THREE.Mesh; bang: THREE.Mesh }
+interface Mark { base: THREE.Mesh; fill: THREE.Mesh; /** dark, light; and both again, wider, for when it is locked */ edges: THREE.Mesh[] }
 
 export class FightView {
   private bodies = new Map<Foe, Body>();
   private marks = new Map<Tell, Mark>();
   private shapes = new Map<string, THREE.BufferGeometry>();
-  private faint = glow(WARN, 0.26);
-  private full = glow(WARN, 0.62);
-  private set_ = glow(HOT, 0.85);
+  private faint = glow(WARN, 0.4);
+  private full = glow(DANGER, 0.9);
+  private striped = glow(DANGER, 1);
+  private filled = glow(DANGER, 0.72);
+  private dark = glow(DARK, 0.9);
+  private light = glow(EDGE, 1);
+  private bang = new THREE.MeshBasicNodeMaterial({ map: bang(), transparent: true, depthTest: false, depthWrite: false, fog: false });
   private unit = new THREE.BoxGeometry(1, 1, 1);
   private shots: THREE.Mesh[] = [];
   private foeShot = glow(0xff8a3a, 1);
@@ -49,7 +95,9 @@ export class FightView {
   private sparks: { mesh: THREE.Mesh; left: number }[] = [];
   private flash = new Map<Foe, number>();
 
-  constructor(private scene: THREE.Scene, private camera: THREE.PerspectiveCamera, private fight: Fight, arena: Arena) {
+  constructor(private scene: THREE.Scene, private camera: THREE.PerspectiveCamera, private fight: Fight, arena: Pick<Arena, 'wet'>) {
+    // stripes 30 cm wide, the same way everywhere
+    this.striped.opacityNode = step(float(0.5), fract(positionWorld.x.add(positionWorld.z).mul(1.2))).mul(0.42).add(0.2);
     const wet = new THREE.MeshStandardNodeMaterial({ color: 0x28333e, roughness: 0.12, metalness: 0.1, transparent: true, opacity: 0.72, depthWrite: false });
     for (const b of arena.wet) {
       const m = new THREE.Mesh(new THREE.PlaneGeometry(b.max.x - b.min.x, b.max.z - b.min.z), wet);
@@ -65,7 +113,7 @@ export class FightView {
     part(0.05, 0.07, 0.52, 0, 0, -0.1, wood); part(0.44, 0.025, 0.04, 0, 0.02, -0.32, wood); part(0.42, 0.006, 0.006, 0, 0.03, -0.16, wire); part(0.04, 0.12, 0.05, 0, -0.08, 0.08, wood);
     scene.add(this.bow);
     fight.on((e) => {
-      if (e.type === 'hit') this.flash.set(e.hit.foe, 0.12);
+      if (e.type === 'hit') this.flash.set(e.hit.foe, HIT_FLASH.secs);
       if (e.type === 'arc') this.spark(e.from, e.to, BOLT, 0.18);
       if (e.type === 'yank' || e.type === 'reel') this.spark(fight.hero.eye, e.foe.chest, JADE, 0.16);
     });
@@ -109,9 +157,11 @@ export class FightView {
     bar.position.y = k.height + 0.35;
     const jade = new THREE.Mesh(new THREE.OctahedronGeometry(0.2), new THREE.MeshStandardNodeMaterial({ color: JADE, emissive: JADE, emissiveIntensity: 0.9 }));
     jade.position.y = k.height + 0.75;
-    group.add(lean, bar, jade);
+    const mark = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.62), this.bang);
+    mark.position.y = k.height + 0.82; mark.renderOrder = 8;
+    group.add(lean, bar, jade, mark);
     this.scene.add(group);
-    return { group, lean, skin, arm, bar, fill, paper, jade };
+    return { group, lean, skin, arm, bar, fill, paper, jade, bang: mark };
   }
 
   private drawFoe(f: Foe, b: Body, dt: number): void {
@@ -126,8 +176,8 @@ export class FightView {
     const lit = this.flash.get(f) ?? 0;
     this.flash.set(f, lit - dt);
     const t = act && !act.tell.struck ? tellProgress(act.tell, now) : 0;
-    b.skin.emissive.setHex(lit > 0 ? 0xffffff : WARN);
-    b.skin.emissiveIntensity = lit > 0 ? 0.9 : t * t * 0.9;
+    b.skin.emissive.setHex(lit > 0 ? HIT_FLASH.color : WARN);
+    b.skin.emissiveIntensity = lit > 0 ? HIT_FLASH.strength : t * t * 0.9;
     b.arm.rotation.x = act && !act.tell.struck && act.a.strike !== 'shot' ? -1.5 * Math.min(1, t * 2) : act && act.t < 0.15 ? 0.5 : 0;
     b.bar.visible = f.awake && f.alive && f.st !== 'fallen';
     b.bar.quaternion.copy(this.camera.quaternion);
@@ -136,35 +186,63 @@ export class FightView {
     b.fill.position.x = (-w * (1 - share)) / 2;
     const taken = this.fight.fighter.hookFoe === f;
     b.jade.visible = taken;
+    b.bang.visible = !!act && !act.tell.struck && act.a.strike !== 'call';
+    b.bang.quaternion.copy(this.camera.quaternion);
+    b.bang.scale.setScalar(act?.tell.locked ? 1.5 : 1);
+    if (b.bang.visible) b.jade.position.y = k.height + 1.5; else b.jade.position.y = k.height + 0.75;
     if (b.paper) { b.paper.visible = f.talisman; (b.paper.material as THREE.MeshStandardNodeMaterial).emissiveIntensity = f.loose ? 1 : 0; }
   }
 
+  private rims = new Map<string, THREE.BufferGeometry[]>();
+  /** the edges of a tell's shape, in metres (a dash's: a strip one unit long) */
+  private edges(t: Tell): THREE.Mesh[] {
+    const a = t.attack, k = `${t.foe.kind.id} ${a.id}`;
+    let gs = this.rims.get(k);
+    if (!gs) {
+      const r = a.strike === 'call' ? 1.6 : a.reach + (a.lunge ?? 0), spot = a.strike === 'leap' || a.strike === 'smoke';
+      const sides = (w: number): [number, number][][] => [1, -1].map((s) => [[s * a.reach, -0.5], [s * (a.reach - w), -0.5], [s * (a.reach - w), 0.5], [s * a.reach, 0.5]]);
+      const ring = a.strike === 'dash' ? null : round(a.strike === 'call' ? 0.9 * r : spot ? 0 : a.inside ?? 0, r, spot || a.strike === 'call' ? 360 : a.arc ?? 360);
+      const band = (w: number) => {
+        if (!ring) { const g = new THREE.BufferGeometry(), p: number[] = []; for (const q of sides(w)) for (const i of [0, 1, 2, 0, 2, 3]) p.push(q[i][0], 0, q[i][1]); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); return [g]; }
+        return ring.map((pts) => edge(pts, w));
+      };
+      const join = (list: THREE.BufferGeometry[]) => { if (list.length === 1) return list[0]; const p = list.flatMap((g) => [...(g.index ? g.toNonIndexed() : g).getAttribute('position').array]), g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); return g; };
+      gs = [0.12, 0.06, 0.24, 0.15].map((w) => join(band(w)));
+      this.rims.set(k, gs);
+    }
+    return gs.map((g, i) => new THREE.Mesh(g, i % 2 ? this.light : this.dark));
+  }
   private drawTell(t: Tell): void {
     let m = this.marks.get(t);
     const a = t.attack, line = a.strike === 'shot' || a.strike === 'pull' || a.strike === 'mark', strip = a.strike === 'dash', spot = a.strike === 'leap' || a.strike === 'smoke';
     if (!m) {
       const g = line || strip ? this.unit : spot ? this.shape(0, 1, 360) : a.strike === 'call' ? this.shape(0.9, 1, 360) : this.shape((a.inside ?? 0) / (a.reach + (a.lunge ?? 0)), 1, a.arc ?? 360);
-      m = { base: new THREE.Mesh(g, this.faint), fill: new THREE.Mesh(g, this.full), line };
+      m = { base: new THREE.Mesh(g, line ? this.faint : this.striped), fill: new THREE.Mesh(g, line ? this.full : this.filled), edges: line ? [] : this.edges(t) };
       m.base.renderOrder = 2; m.fill.renderOrder = 3;
-      this.scene.add(m.base, m.fill);
+      m.edges.forEach((e, i) => { e.renderOrder = 4 + (i % 2); });
+      this.scene.add(m.base, m.fill, ...m.edges);
       this.marks.set(t, m);
     }
     const p = tellProgress(t, this.fight.time), show = !t.struck || strip;
     m.base.visible = m.fill.visible = show;
-    m.fill.material = t.locked ? this.set_ : this.full;
+    m.edges.forEach((e, i) => { e.visible = show && i >= 2 === t.locked; });
     if (!show) return;
     if (line) {
       if (!t.to) return;
-      this.span(m.base, t.at, t.to, 0.02 + 0.03 * p); this.span(m.fill, t.at, new THREE.Vector3().lerpVectors(new THREE.Vector3().copy(t.at), new THREE.Vector3().copy(t.to), p), 0.05);
+      this.span(m.base, t.at, t.to, 0.02 + 0.03 * p); this.span(m.fill, t.at, new THREE.Vector3().lerpVectors(new THREE.Vector3().copy(t.at), new THREE.Vector3().copy(t.to), p), t.locked ? 0.1 : 0.05);
     } else if (strip) {
       if (!t.to) return;
       const from = { x: t.at.x, y: t.at.y + 0.06, z: t.at.z }, to = { x: t.to.x, y: t.to.y + 0.06, z: t.to.z };
       this.span(m.base, from, to, a.reach * 2, 0.02);
       this.span(m.fill, from, new THREE.Vector3().lerpVectors(new THREE.Vector3().copy(from), new THREE.Vector3().copy(to), p), a.reach * 2, 0.04);
+      for (const e of m.edges) { e.position.set((from.x + to.x) / 2, (from.y + to.y) / 2 + 0.05, (from.z + to.z) / 2); e.lookAt(to.x, to.y + 0.05, to.z); e.scale.set(1, 1, Math.hypot(to.x - from.x, to.y - from.y, to.z - from.z)); }
     } else {
       const c = spot ? t.spot : t.at, r = a.strike === 'call' ? 1.6 : a.reach + (a.lunge ?? 0);
       if (!c) return;
       for (const [o, k, y] of [[m.base, 1, 0.05], [m.fill, p, 0.07]] as const) { o.position.set(c.x, c.y + y, c.z); o.rotation.y = t.yaw; o.scale.set(r * k, 1, r * k); }
+      // a blow with a safe middle fills from that middle's rim out, never over it
+      if (a.inside && !spot) { const i = a.inside / r; m.fill.geometry = this.shape(i, i + (1 - i) * (Math.max(1, Math.round(p * 20)) / 20), a.arc ?? 360); m.fill.scale.set(r, 1, r); }
+      for (const e of m.edges) { e.position.set(c.x, c.y + 0.09, c.z); e.rotation.y = t.yaw; }
     }
   }
 
@@ -175,7 +253,7 @@ export class FightView {
     for (const [f, b] of this.bodies) if (!fight.foes.includes(f)) { this.scene.remove(b.group); this.bodies.delete(f); this.flash.delete(f); }
     const tells = new Set(fight.foes.flatMap((f) => (f.act ? [f.act.tell] : [])));
     for (const t of tells) this.drawTell(t);
-    for (const [t, m] of this.marks) if (!tells.has(t)) { this.scene.remove(m.base, m.fill); this.marks.delete(t); }
+    for (const [t, m] of this.marks) if (!tells.has(t)) { this.scene.remove(m.base, m.fill, ...m.edges); this.marks.delete(t); }
 
     fight.shots.live.forEach((s, i) => {
       const m = (this.shots[i] ??= new THREE.Mesh(this.unit, this.bolt));
@@ -202,7 +280,8 @@ export class FightView {
       this.blade.position.set(hero.pos.x, hero.pos.y + 1.1, hero.pos.z);
       this.blade.rotation.y = a.yaw;
       this.blade.scale.set(a.move.reach, 1, a.move.reach);
-      this.bladeSkin.color.setHex(a.move.heavy ? 0xffb070 : 0xdff2ff);
+      // the courier's own blade is always cold: a warm patch on the ground is somebody else's
+      this.bladeSkin.color.setHex(a.move.heavy ? 0x58b4ff : 0xdff2ff);
     }
     // the crossbow comes up with the lens
     this.bow.visible = fighter.fp > 0.5;

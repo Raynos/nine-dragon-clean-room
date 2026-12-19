@@ -12,7 +12,7 @@ import { polyDist, triDist } from '../city/geom';
 import type { CityPlan, DistrictId, Vec2, Vec3 } from '../city/types';
 import { hash2 } from '../core/rng';
 import type { CellId } from '../core/space';
-import { CELLS } from '../core/space';
+import { CELLS, cellOf } from '../core/space';
 import { M } from '../metrics';
 import { COL, corner, inCube, LAYERS, mid, STOREY, type Columns } from './columns';
 import type { Kit } from './kit';
@@ -57,13 +57,21 @@ export interface SkyOpening {
 /** A set piece or module of the look kit at its true place. The grey city stands a block of `size` there, with a collider. */
 export interface Prop {
   readonly id: string;
-  readonly kind: 'temple' | 'stall' | 'bounty-wall' | 'gangway' | 'stairs' | 'tank' | 'planter';
+  readonly kind: 'temple' | 'stall' | 'bounty-wall' | 'gangway' | 'stairs' | 'tank' | 'planter' | 'lamp-post' | 'lamp';
   /** The middle of its foot; its front faces +z turned by `yaw`. */
   readonly at: Vec3; readonly yaw: number;
   /** Width, height, depth, before the turn. */
   readonly size: Vec3;
   /** 0 to 1, as Kit.add takes it. */
   readonly seed: number;
+}
+/** A level rectangle of paving, in world metres: where wet ground, plate and puddles are laid. */
+export interface FloorRect {
+  /** The street, place or Link it is part of (a Patch's id), and that Patch's kind. */
+  readonly id: string;
+  readonly kind: string;
+  readonly y: number;
+  readonly rect: readonly [x0: number, z0: number, x1: number, z1: number];
 }
 export interface CellDressing {
   /** Upright boxes, lowest corner then highest: for LampField.occlude. They fill walls, not whole blocks. */
@@ -72,6 +80,8 @@ export interface CellDressing {
   readonly openings: readonly SkyOpening[];
   readonly walls: readonly WallFace[];
   readonly props: readonly Prop[];
+  /** Every level run of paving in the cell, tiles joined into rectangles. Slopes and stairs come as 2 m strips. */
+  readonly floors: readonly FloorRect[];
 }
 
 const N = M.cellSize / COL;
@@ -170,4 +180,57 @@ function slots(room: number[], w: number, h: number): Slot[] {
     if (a - u > 1) out.push({ u: u * COL, v: v * STOREY, width: (a - u) * COL, height: (b - v) * STOREY, depth: d });
   }
   return out;
+}
+
+/** The level paving of a cell as rectangles: tiles of one height in one patch, joined. */
+export function floors(patches: readonly { readonly id: string; readonly kind: string; readonly tiles: readonly Vec3[] }[]): FloorRect[] {
+  const out: FloorRect[] = [];
+  for (const p of patches) {
+    const levels = new Map<number, Set<string>>();
+    for (const t of p.tiles) {
+      const y = Math.round(t[1] * 100);
+      let s = levels.get(y);
+      if (!s) levels.set(y, (s = new Set()));
+      s.add(`${Math.round((t[0] - COL / 2) / COL)},${Math.round((t[2] - COL / 2) / COL)}`);
+    }
+    for (const [y, left] of levels) {
+      for (const first of [...left]) {
+        if (!left.has(first)) continue;
+        const [i, j] = first.split(',').map(Number);
+        let a = i + 1, b = j + 1;
+        while (left.has(`${a},${j}`)) a++;
+        grow: for (;;) { for (let x = i; x < a; x++) if (!left.has(`${x},${b}`)) break grow; b++; }
+        for (let z = j; z < b; z++) for (let x = i; x < a; x++) left.delete(`${x},${z}`);
+        out.push({ id: p.id, kind: p.kind, y: y / 100, rect: [i * COL, j * COL, a * COL, b * COL] });
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * The set pieces of Dragon Gate Square, placed by hand on the plan's own paving: the Fook Tak temple where its
+ * landmark stands, the market's two rows, the notice wall by the toll lane. `size` is each one's collider.
+ */
+export function props(plan: CityPlan, id: CellId): Prop[] {
+  const d = plan.districts.find((k) => k.id === 'dragon-gate-square'), sq = d?.places.find((p) => p.id === 'dragon-gate-square/square');
+  if (!d || !sq) return [];
+  const all: Prop[] = [], y = sq.y, body = d.landmark.body[0];
+  if (body) {
+    const xs = body.poly.map((p) => p[0]), zs = body.poly.map((p) => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), z0 = Math.min(...zs), z1 = Math.max(...zs);
+    const top = Math.max(...d.landmark.body.map((b) => b.y1));
+    all.push({ id: `${d.landmark.id}/temple`, kind: 'temple', at: [(x0 + x1) / 2, y, (z0 + z1) / 2], yaw: Math.PI, size: [x1 - x0, top - y, z1 - z0], seed: 0.5 });
+  }
+  // the west row looks east across the square, the east row looks west; each stall 3 by 2.9 by 2.6 m
+  for (let n = 0; n < 7; n++) { const z = -17 + n * 4.3; all.push({ id: `market/west-${n}`, kind: 'stall', at: [18.6 + (z + 18) * 0.107 + 1.5, y, z], yaw: Math.PI / 2, size: [3, 2.9, 2.6], seed: (n * 0.37 + 0.11) % 1 }); }
+  for (let n = 0; n < 4; n++) { const z = 8 + n * 4.3; all.push({ id: `market/east-${n}`, kind: 'stall', at: [100 - (z + 10) * 0.111 - 2.6, y, z], yaw: -Math.PI / 2, size: [3, 2.9, 2.6], seed: (n * 0.29 + 0.63) % 1 }); }
+  // by the foot of the rim stairs, where the first scene is played: 5.6 m to the right of the stairs' line, facing the floor before them
+  all.push({ id: 'market/rim-stairs', kind: 'stall', at: [24 + 5.6 * 0.6 + 1.5 * 0.8, y, -34 + 5.6 * 0.8 - 1.5 * 0.6], yaw: 2.214, size: [3, 2.9, 2.6], seed: 0.83 });
+  // a low lamp each side of the stairs' foot, 3 m off its middle
+  for (const s of [-1, 1]) all.push({ id: `lamp/rim-stairs-${s < 0 ? 'a' : 'b'}`, kind: 'lamp', at: [24 + s * 1.8, y, -34 + s * 2.4], yaw: -0.927, size: [0.4, 0.9, 0.4], seed: 0.3 + s * 0.2 });
+  // the square's street lamps: a post 0.3 m across at the foot, its arms 5.5 m up
+  const posts: [number, number][] = [[40, -22], [72, -24], [34, 6], [78, 8], [56, -38], [58, -4], [28, -8], [88, -12]];
+  for (const [x, z] of posts) all.push({ id: `lamp/post-${x}-${z}`, kind: 'lamp-post', at: [x, y, z], yaw: (x * 0.37) % 3, size: [0.4, 5.6, 0.4], seed: (x * 0.13) % 1 });
+  all.push({ id: 'notice-wall', kind: 'bounty-wall', at: [84, y, -30], yaw: -1.03, size: [5.4, 3.6, 1.2], seed: 0.4 });
+  return all.filter((p) => cellOf(p.at[0], p.at[1], p.at[2]) === id);
 }

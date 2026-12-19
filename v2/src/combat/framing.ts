@@ -4,7 +4,7 @@
 // arm where the lens would really end up in each, and takes the one that shows the most of the foe for the
 // least turning: in a lane too narrow to step aside that is the one over the hero's head. While the player
 // turns the camera, and a moment after, it turns nothing.
-import type { SpringCamera } from '../actors/camera';
+import { CLEAR, type SpringCamera } from '../actors/camera';
 import type { Vec } from '../core/hook';
 import { angDiff, clamp, damp } from '../core/rng';
 import type { Foe } from '../foes/foe';
@@ -23,6 +23,9 @@ export class Framing {
   private other: { foe: Foe | null; t: number } = { foe: null, t: 0 };
   private wantYaw = 0;
   private wantTilt: number = FRAME.level;
+  private wantOver = 0;
+  private over = 0;
+  private upFor = 0;
   private side = 0;
   private turning = false;
   private wait = 0;
@@ -37,11 +40,17 @@ export class Framing {
     this.choose(dt);
     const foe = fight.fighter.drawn === 'melee' && fight.hero.st !== 'glide' && fight.hero.st !== 'dive' ? this.foe : null;
     this.on = damp(this.on, foe ? 1 : 0, FRAME.blend, dt);
-    shot.boom = 1 + (FRAME.boom - 1) * this.on;
-    shot.rise = FRAME.rise * this.on;
     const free = cam.handsOff > FRAME.handsOff;
     if (foe && (this.wait -= dt) <= 0) { this.wait = FRAME.every; this.plan(foe, feet, aspect, free); }
-    shot.tilt = damp(shot.tilt, foe ? this.wantTilt : 0, FRAME.ease, dt);
+    this.upFor -= dt;
+    if (!foe && this.upFor <= 0) this.wantOver = 0;
+    const over = this.wantOver, going = over > this.over;
+    this.over = damp(this.over, over, going ? FRAME.up : FRAME.down, dt);
+    shot.rise = FRAME.rise * this.on + this.over;
+    const long = 1 + (FRAME.boom - 1) * this.on;
+    shot.boom = long + (FRAME.overBoom - long) * clamp(this.over / FRAME.over[0], 0, 1);
+    // (the look down comes with the climb, or it looks at the sky on the way)
+    shot.tilt = damp(shot.tilt, foe ? this.wantTilt : 0, this.over > 0.3 ? FRAME.up : FRAME.ease, dt);
     if (!foe || !free || !this.turning) return;
     const d = angDiff(cam.yaw, this.wantYaw), far = clamp((Math.abs(d) - 0.35) / 1.2, 0, 1), max = (FRAME.turnRate + (FRAME.turnFar - FRAME.turnRate) * far) * dt;
     cam.ease(clamp(d * (1 - Math.exp(-FRAME.ease * dt)), -max, max));
@@ -65,28 +74,49 @@ export class Framing {
 
   private plan(foe: Foe, feet: Vec, aspect: number, free: boolean): void {
     const { cam, also } = this, to = Math.atan2(feet.x - foe.pos.x, feet.z - foe.pos.z), near = Math.hypot(feet.x - foe.pos.x, feet.z - foe.pos.z);
-    let best = -Infinity, yaw = cam.yaw, tilt = this.wantTilt, side = 0;
-    const look = (y: number, s: number) => {
-      for (const t of FRAME.tilt) {
-        const pitch = clamp(cam.pitch + t, -1.35, 1.3), arm = cam.probe(feet, aspect, y, pitch, this.eye);
-        const score = this.shows(foe, feet, aspect, y, pitch, arm) + (also ? FRAME.second * this.shows(also, feet, aspect, y, pitch, arm) : 0) - FRAME.turnCost * Math.abs(angDiff(cam.yaw, y)) - FRAME.tiltCost * Math.abs(t - FRAME.level) - FRAME.shortCost * (1 - arm)
-          + (s !== 0 && s === this.side ? FRAME.hold : 0) + (t === this.wantTilt ? FRAME.hold / 2 : 0);
-        if (score > best) { best = score; yaw = y; tilt = t; side = s; }
+    let best = -Infinity, yaw = cam.yaw, tilt = this.wantTilt, side = 0, over = 0, longest = 0;
+    const now = cam.shot.boom;
+    const look = (y: number, s: number, up = 0) => {
+      cam.shot.boom = up ? FRAME.overBoom : FRAME.boom;
+      for (const t of up ? FRAME.overTilt : FRAME.tilt) {
+        const pitch = clamp(cam.pitch + t, -1.35, 1.3), arm = cam.probe(feet, aspect, y, pitch, this.eye, FRAME.rise + up), whole = cam.boom(aspect);
+        if (!up) longest = Math.max(longest, arm * whole);
+        const score = this.shows(foe, feet, aspect, y, pitch) + (also ? FRAME.second * this.shows(also, feet, aspect, y, pitch) : 0) - FRAME.turnCost * Math.abs(angDiff(cam.yaw, y)) - FRAME.tiltCost * Math.abs(t - FRAME.level) - FRAME.shortCost * (up ? 0.5 : 1 - arm) - this.crowds(feet, aspect, pitch) - FRAME.overCost * up
+          + (s !== 0 && s === this.side ? FRAME.hold : 0) + (t === this.wantTilt ? FRAME.hold / 2 : 0) + (up && up === this.wantOver ? FRAME.hold : 0);
+        if (score > best) { best = score; yaw = y; tilt = t; side = s; over = up; }
       }
     };
     look(cam.yaw, 0);
+    // a wall at their back: up and over
+    if (longest < (this.wantOver ? FRAME.roomy : FRAME.cramped) || this.upFor > 0) {
+      if (this.upFor > 0) best = -Infinity;
+      for (const up of FRAME.over) { look(cam.yaw, 0, up); if (free && near > 0.6) look(to, 0, up); }
+    }
     // (nose to nose there is no line to step off)
     if (free && near > 0.6) for (const o of FRAME.off) for (const s of o ? [1, -1] : [0]) look(to + o * s, s);
     if (free && also) { const b = Math.atan2(feet.x - also.pos.x, feet.z - also.pos.z); look(to + angDiff(to, b) / 2, 0); look(b, 0); }
+    cam.shot.boom = now;
     this.wantTilt = tilt;
+    if (over && !this.wantOver) this.upFor = FRAME.overStay;
+    this.wantOver = over;
     this.side = side || this.side;
     // staying put is a choice too: it only turns for a shot that is worth it
     if (free && Math.abs(angDiff(cam.yaw, yaw)) > 0.02) { this.wantYaw = yaw; this.turning = true; } else if (free) this.turning = false;
   }
 
+  /** what it costs that the hero stands this large in the picture from this.eye, or that it is in their coat */
+  private crowds(feet: Vec, aspect: number, pitch: number): number {
+    const e = this.eye, up = e.y - (feet.y + TOP / 2), flat = Math.hypot(e.x - feet.x, e.z - feet.z), d = Math.hypot(up, flat);
+    const near = Math.hypot(flat, Math.max(0, e.y - (feet.y + TOP - M.bodyRadius)));
+    if (near <= CLEAR) return FRAME.insideCost;
+    // a capsule d metres off, as tall as it looks from this steep, and as much of it as is on the screen
+    const tv = Math.tan((this.cam.fov * Math.PI) / 360), steep = Math.abs(up) / d, half = (TOP * Math.sqrt(1 - steep * steep) + 2 * M.bodyRadius * steep) / (2 * d * tv), mid = Math.tan(clamp(-Math.atan2(up, flat) - pitch, -1.5, 1.5)) / tv;
+    const high = Math.max(0, Math.min(1, mid + half) - Math.max(-1, mid - half)) / 2, wide = Math.min(1, M.bodyRadius / (d * tv * aspect));
+    return FRAME.coverCost * Math.max(0, high * wide - FRAME.coverFree);
+  }
   /** the share of the foe seen from this.eye */
-  private shows(foe: Foe, feet: Vec, aspect: number, yaw: number, pitch: number, arm: number): number {
-    const e = this.eye, p = foe.pos, dx = p.x - e.x, dz = p.z - e.z, l = Math.hypot(dx, dz) || 1, hidden = arm * this.cam.boom(aspect) <= 2 * M.bodyRadius + M.lensRadius;
+  private shows(foe: Foe, feet: Vec, aspect: number, yaw: number, pitch: number): number {
+    const e = this.eye, p = foe.pos, dx = p.x - e.x, dz = p.z - e.z, l = Math.hypot(dx, dz) || 1, hidden = Math.hypot(e.x - feet.x, e.y - clamp(e.y, feet.y + M.bodyRadius, feet.y + TOP - M.bodyRadius), e.z - feet.z) <= CLEAR;
     const sy = Math.sin(yaw), cy = Math.cos(yaw), sp = Math.sin(pitch), cp = Math.cos(pitch), tv = Math.tan((this.cam.fov * Math.PI) / 360) * 0.94, th = tv * aspect;
     let ok = 0;
     for (const [up, off] of POINTS) {

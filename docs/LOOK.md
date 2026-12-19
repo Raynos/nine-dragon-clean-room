@@ -15,9 +15,15 @@ http://127.0.0.1:47341/?tier=phone&dpr=2   phone tier
 
 Other switches: `?gl=1` (WebGL2 backend), `?grade=a|b|c`, `?mist=a|b|c`,
 `?neon=a|b|c`, `?cam=<id>` (a camera from `cameras.json`), `?still=1` (no
-loop; a script asks for frames). Drag to look, WASD to fly, Q and E down and
-up. Tier, backend, draws, triangles and shader programs are printed on the
-frame.
+loop; a script asks for frames), `?cold=1` (defeat the pipeline cache, to
+time a cold load), `?actor=1` (the cutscene key and rim at the first mark),
+`?walk=1`. On a phone: left thumb walks at eye height, right thumb looks,
+and the top line reads fps now, the 4 s average and the worst frame. Drag to
+look, WASD to fly, Q and E down and up on a desktop. Tier, backend, draws,
+triangles and shader programs are printed on the frame.
+
+The city page dresses one real cell with the kit: `/v2/?city=1&dress=1`
+(see "The city's cells" below).
 
 ## What is in the kit
 
@@ -103,8 +109,90 @@ Sizes are width, height, depth in metres. A bay is 3.2 m wide and one storey
 | `umbrella` | 1.1, 0.9, 1.1 | 1 | oil-paper umbrella |
 | `anchor.mark` | 0.3, 0.3, 0.1 | 1 | grapple ring: the only white-jade |
 
+Added since round 6: `bay.room` (a room built out), `escape` (an outside
+stair, one storey), `roof.shed`, `roof.mast`, `vine`, `lamp.post`.
+
 Set pieces in `sets.ts`: `temple`, `bountyWall`, `lanternString`, `cableSpan`,
 `skyBridge`, `monorailBeam`, `monorailTrain`, `spireGeo`, `slab`.
+
+### Walls
+
+Three callers in `facade.ts`, each on the one before:
+
+- `dressFacade(look, chunk, o)`: bays on a flat wall. `bayScale` stretches
+  bays so any width is filled; `out` drops whatever would reach further
+  from the wall than the air it has.
+- `dressBlock(look, chunk, o)`: a block face for a hand-built scene:
+  tenements of different heights, parts stepping out and back, lightwells,
+  terraces, fat pipes, outside stairs, gantries.
+- `dressWall(look, chunk, wall, o)`: one wall as the city gives it
+  (`world/dress.ts` `WallFace`, read by shape). Each `slot` gets a stack of
+  additions that stay inside it: rooms built out 1 to 4 m with their own
+  windows, cheeks and soffit, roofs with tanks and sheds, gantries, tank
+  racks and blade signs. `slotsFor()` makes slots for a wall outside the
+  city; the far Throat wall of the proof corner is dressed this way.
+
+### The city's cells
+
+`/v2/?city=1&dress=1` dresses the city through its stream. `&at=` takes a
+District, a place or a street (`&at=taiping-ward/dentists-alley`).
+
+- `look/city.ts`, `CityDress.create(page)`: finds the place the hero starts
+  on (or 26 m of street each way), makes one `Look` with a lamp field over
+  it, and takes `add(id, data)` / `remove(id)` from the stream beside the
+  grey `CityLook`.
+- A cell that touches the place gets the kit: `dressCell` on its walls, its
+  props as set pieces, wet ground on its floor outlines, lamps baked into
+  the field for that cell's box only (`lamps.bake(region)`), and dropped
+  with the cell (`lamps.drop(id)`).
+- Every other cell keeps the city's grey mesh in the night shell
+  (`look/shell.ts`): stained concrete, a window to most 2 m bays with a
+  quarter lit, wet flags, treads where a floor slopes, panels on bare sides.
+  Far shells are joined into four draws.
+- `render/view.ts` has the seam: `onRender`, `onPose`, `setBody`, and the
+  sun and fill made public. The Courier (`v2/src/hero`) stands in for the
+  capsule, with a key and a rim; set `dress.lightCourier = false` to aim
+  them from a scene.
+- `world/dress.ts` now carries `floors` (level rectangles per patch) and
+  `props` (temple, stalls, notice wall, lamps); the city lane makes
+  colliders from each prop's `at` and `size`.
+- `STAIRS` in `look/city.ts` is where the first cutscene's set sits: the
+  foot of the rim stairs, with a stall, a neon and two lamps.
+
+Each slice District has a `Theme` in `THEMES`: sky and city glow, the two
+window colours, a tint on every lamp, mist, how many signs, and one
+picture built on the landmark's own body from the plan.
+
+| District | Cast | The one picture |
+|---|---|---|
+| Dragon Gate Square | amber and cinnabar | the Fook Tak temple |
+| Through-Tower Station | cold white strip light | the lit hole |
+| West Market | magenta and gold | the turning 九龍城 sign |
+| Eighteen Steps | red lantern light | lanterns down the stair |
+| Taiping Ward | clinic green-white | a hundred 牙醫 signs |
+| Dragon Vein | brass and amber | the Dial, needle in the red |
+
+Phone size (804x1748, phone tier), the Courier in view:
+
+| Where | Draws | Triangles | GPU ms |
+|---|---|---|---|
+| square, worst of 9 spots x 12 turns | 196 | 0.83M | 2.4 |
+| Through-Tower Station, start | 94 | 0.20M | - |
+| West Market, start | 156 | 0.36M | - |
+| Eighteen Steps, start | 140 | 0.33M | - |
+| Taiping Ward, start | 143 | 0.36M | - |
+| Dragon Vein, start | 153 | 0.38M | - |
+
+Desktop in the square, worst while walking and turning: 208 draws, 1.96M
+triangles, 3.5 ms. The budget is 250 draws and 1.0M triangles on a phone
+with twelve people still to come; the square has 54 draws and 0.17M left.
+
+### Cutscene lights
+
+`look.actorLight(0 | 1, at, color, power, radius)` sets a key (0) or a rim
+(1); `look.lightActor(feet)` places both from the camera's side. They are
+taken from the pool while set, so no shader is rebuilt, and the rain and
+steam catch them. Pass `null` to give them back.
 
 ### Materials
 
@@ -129,48 +217,38 @@ Styles: `neon`, `box` (a lit box) and `paint`.
   `occlude()`; every material reads it. A fixed pool of real point lights
   (48 clustered on WebGPU, 12 on the phone tier and on WebGL2) follows the
   nearest lamps and fades before it is reused.
-- The wet ground has a true planar mirror, smeared down the screen by
-  roughness, with puddles, rain rings and tilted slabs.
-- Mist thickens with depth and takes colour from the lamp field. Up to six
-  big glows (three on phone) are added in closed form along the view ray.
+- The field keeps where its light comes from, so a face turned from the
+  lamps goes dark (`lamps.shape`), and how open each cell is, so corners,
+  feet of walls and undersides go dark on every tier (`lamps.contact`).
+  This is the phone's contact shadow; it costs no draws.
+- The wet ground has a true planar mirror, dragged into long streaks by
+  roughness. Each slab has its own tilt and tone; water stands in joints
+  and a few dips. `ground.plate` marks a rectangle as steel chequer plate.
+- Mist is thin and takes colour from the lamp field. Up to six big glows
+  (three on phone) are added in closed form along the view ray.
 - Desktop: GTAO, TRAA, bloom. Phone: MSAA 4, bloom, FXAA.
-
-### The sky opening
-
-`look.lamps.opening` holds the opening overhead, and every opening in the
-city can reuse it:
-
-| Field | Meaning | Square |
-|---|---|---|
-| `rect` | footprint: centre x, z and half sizes | square + Throat |
-| `top` | height of the lip, metres | 98 |
-| `falloff` | depth for sky light to fall to 1/e | 95 |
-| `color` | the sky's radiance, cool | 0.062, 0.10, 0.15 |
-| `cityGlow` | city glow on the cloud's underside | 0.085, 0.04, 0.045 |
-| `spread` | how the shaft widens per metre down | 0.3 |
-| `bounce` | share reaching outside the shaft | 0.18 |
-
-The same colour draws the cloud (two layers drifting across each other) and
-lights surfaces, strongest under the opening and weaker with depth. Limits:
-one opening per `Look`, and rain is not yet cut off under cover.
 
 ## Measured
 
-Worst view of the fixed set, round 6. GPU time is by throughput (60 frames
-queued, then wait for the queue), on this desktop's GPU, not a phone.
+Worst view of the proof corner's fixed set, round 11. GPU time is by
+throughput (frames queued, then wait for the queue), on this desktop's GPU,
+not a phone.
 
 | Tier | Draws | Triangles | Programs | GPU ms |
 |---|---|---|---|---|
-| desktop, WebGPU, 1440x900 | 161 | 1.85M | 128 | 3.0 |
-| phone, WebGPU, 804x1748 | 160 | 0.71M | 50 | 1.8 |
-| desktop, WebGL2, 1440x900 | 161 | 1.85M | 98 | 3.8 |
-| phone, WebGL2, 804x1748 | 160 | 0.71M | 50 | 3.1 |
+| desktop, WebGPU, 1440x900 | 164 | 2.24M | 118 | 3.4 |
+| phone, WebGPU, 804x1748 | 161 | 0.92M | 42 | 2.0 |
 
-Draws by pass on desktop: scene 88, mirror 57, post 16. Load to first frame:
-0.4 to 0.5 s with the browser's pipeline cache warm; cold, 2.4 to 3.4 s on
-the phone tier and 5 to 9 s on the desktop tier, nearly all of it the GPU
-compiling pipelines. The cold desktop load is over the 5 s budget. Every
-shader is compiled in `finish()`, before the first frame is shown.
+WebGL2 was last measured in round 10 (180 draws, 4.7 ms desktop); the city
+page on WebGL2 at phone size draws the same 194 as WebGPU.
+
+Draws by pass on desktop: scene 101, mirror 63, post 16. Load to first
+frame: about 0.5 s with the browser's pipeline cache warm. Cold (`?cold=1`):
+5.0 s desktop and 3.0 s phone on WebGPU, down from 9 s, because every
+pipeline is now compiled off the main thread at once (`compileAsync` for the
+capture, the mirror and the scene pass) and the wet ground sits the
+environment capture out. WebGL2 cold: 8.4 s desktop, 5.7 s phone. The phone
+tier is at 0.90M of its 1.0M triangles.
 
 ## The look loop
 
@@ -178,8 +256,10 @@ shader is compiled in `finish()`, before the first frame is shown.
 mockups' cameras), `up` (straight up at the sky), dome A (nine at the
 standing point P on the gangway), dome B (nine round the paving before the
 temple, one looking back at P), a twelve-step orbit, and the clip's path.
-`node v2/look/capture.mjs --tag=rN [--dated] [--clip]` re-shoots them all and
-writes boards, sheets, numbers and the clip to `v2/look/shots/`.
+`node v2/look/capture.mjs --tag=rN [--dated] [--clip]` re-shoots them all.
+Boards and dated stills go to `v2/look/shots/` (latest round only, JPEG at
+80); frames and clips go to `~/.cache/nine-dragon-look/`. The clip fails if
+any frame is near black.
 
 | Round | Biggest gap named | What changed |
 |---|---|---|
@@ -189,41 +269,79 @@ writes boards, sheets, numbers and the clip to `v2/look/shots/`.
 | 4 | flat light, no depth in the air | mist glows; floods; the sky opening |
 | 5 | bare walls, flat sky | wall lamps; more signs; cloud; anchors |
 | 6 | milky market, soft ground | less haze; sharper mirror; thin Spire |
+| 7 | form at every scale | `dressBlock`: stacks, terraces, stairs, pipes |
+| 8 | even haze, oily floor | light with direction; slabs; chequer plate |
+| 9 | the place's own things | Earth God, lions, posters, train, food |
+| 10 | far wall; city data | `dressWall` in slots; actor lights; tastes |
 
-Judged against the reference game frames each round (kept outside the repo).
-Round 6 verdict: the references still win on form and density, on material
-sharpness, on light contrast and on back-lit haze. The wet ground is level
-with them. Signs are legible and correct but come in fewer sizes.
+Judged against the reference game frames each round (kept outside the
+repo). Round 10, a harsh critic's marks out of 10:
+
+| Category | Mark | What separates it from an 8 |
+|---|---|---|
+| Form and density | 6 | no people, carts or clutter; far windows grid |
+| Materials | 5.5 | no decals or grime at arm's length; flat far off |
+| Light | 6.5 | no cast shadow from a lamp; small pools only |
+| Depth and haze | 5.5 | no back-lit layers parting the silhouettes |
+| Wet ground | 7 | puddles do not gather at kerbs and drains |
+| Signs | 6.5 | no picture boards, few very large ones |
 
 ## What still falls short of the mockup
 
-1. Mid-scale form. Walls are one bay type repeated at one scale. The mockup
-   has stacked additions, stairs, gantries and plants at every size.
-2. Life. No people, no hero, no umbrellas moving; the square is empty.
-3. Light contrast. The baked field is soft and has no direction, so pools of
-   light are weaker than the mockup's and darks are not as deep.
-4. The temple lacks carved and gilded detail; its hall is a plain box.
-5. The gangway is paving, not the mockup's steel plate.
-6. Far windows show their grid; the far Throat wall is flat.
-7. The phone tier has no contact shadow (no GTAO).
+1. Life. No people, no hero, no umbrellas moving; the square is empty.
+   `WALK.marks` in `v2/look/square.ts` are the spots the mockup puts them.
+2. Depth. With thin mist the far walls do not part into layers; the mockup
+   has back-lit haze between them.
+3. Lamps cast no real shadow; the baked field shadows only by its 1 m grid.
+4. Materials have no decals, posters on walls or grime at arm's length.
+5. Far windows still show their grid.
+6. In the city only the place stood on is dressed with the kit. Walk out of
+   it and the walls are night shell; the lamp field does not follow.
+7. The other five Districts are a theme and a landmark piece, not a set:
+   no stalls in West Market, no track or train at the Station, stairs that
+   are ramps with painted treads, no pipes in Dragon Vein.
+8. Three landmark pieces are not seen from their District's main place
+   (the 九龍城 sign, the Dial, the dentists' wall): the massing hides them.
+
+Marks out of 10 against the reference shots, round 12, judged harshly:
+
+| District | Mark | What keeps it from a 6 or an 8 |
+|---|---|---|
+| Dragon Gate Square | 6.5 | no people or clutter; few light pools |
+| Eighteen Steps | 5.5 | ramps for stairs; no shop life |
+| Taiping Ward | 5 | the wall is seen only from its alley |
+| West Market | 4.5 | no market on the ground; sign unseen |
+| Through-Tower Station | 4.5 | bare platform walls; no train |
+| Dragon Vein | 4.5 | no pipes or steam; the Dial unseen |
+
+By category in the square: form 6, materials 5.5, light 6, depth and haze
+5, wet ground 7, signs 6. An 8 needs people and things on the ground,
+large forms between near and far (bridges, hoardings), and coloured light
+standing in haze.
 
 ## Only Jake can judge
 
-A, B and C of the same frame are in `v2/look/shots/`, dated, for three
-choices. The kit carries on with A for grade and B for mist and neon.
+A, B and C of the same frame at phone size are in `v2/look/shots/`, dated.
+The kit carries on with A for grade and B for mist and neon.
 
-- Grade: A ACES filmic, B AgX with more contrast, C neutral.
-- Mist: A thin, B middling, C heavy.
-- Neon spill on walls: A less, B middling, C more.
+- Grade: A filmic, B cold and thin (steel), C hot and deep (lacquer).
+- Neon: A a dark city with a few signs, B middling, C the street burning.
+- Mist: A thin, B middling, C heavy (the round 6 board; mist is thinner
+  since round 8).
 
 ## Needed from the engine and the city plan
 
-- The mirror is one plane at `groundY`. The engine must move
-  `look.ground.target` to the floor the hero stands on.
-- One lamp field per `Look`. Streaming needs one per 64 m cell, baked as the
-  cell loads (about 40 ms for 260 lamps here), or a worker.
-- The generator must pass its solids to `lamps.occlude()` and its openings
-  to `lamps.opening`; several openings in view need a small array.
-- `v2/src/render/`: the look builds its own post chain and needs
-  `renderer.toneMapping = NoToneMapping`; nothing there was edited.
+- The mirror is one plane at the place's height. A stair District wants
+  the wet ground on every level floor; today only floors at the place's
+  height get it and the rest are shell.
+- One lamp field per page, fixed over the place started on. Walking to the
+  next place needs the field to move or a second one to be baked.
+- `world/dress.ts`: a `landmark` flag on a WallFace and a solid that belong
+  to a landmark's body (agreed with the city lane), so the kit need not
+  filter them by rectangle; colliders for props; a ramp under the temple's
+  five steps (0.25 m rise, 0.48 m going, 7.3 m wide).
+- The plan: each landmark should be seen from its District's main place.
+- Station, Taiping Ward and Dragon Vein are to be remassed; nothing is
+  placed by hand there, only from the plan and `cell.dress`.
+- Several openings in view need a small array in `lamps.opening`.
 - A crowd and the hero, to judge scale and light on skin and cloth.

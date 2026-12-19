@@ -5,7 +5,7 @@ Cyberpunk 2077's? Short answer: yes to scenes that play in the real
 place with the real characters and real voices. No to matching 2077's
 faces shot for shot. We can match its staging, and that is where most of
 the feeling comes from. Every scene, main quest and side quest line is
-spoken in English. Cantonese and Mandarin stay in the street: hawkers,
+spoken in English. Mandarin stays in the street, no Cantonese: hawkers,
 crowd, announcements, fight shouts. Everything gets English subtitles.
 
 ## 1. Four kinds of scene
@@ -32,10 +32,10 @@ sit above the thumb zone in portrait.
 
 1. **Line.** Id, speaker, English text, an acting note, a feeling.
 2. **Voice.** The local speech model; two takes; the better one kept.
-3. **Mouth timing from the sound.** We measure loudness and the shape of
-   the sound 60 times a second and turn it into jaw, wide, round, closed
-   and teeth-on-lip. No text needed, so barks in any language work too.
-   For main-quest lines we can add a local aligner that knows the words.
+3. **Mouth timing.** Scene lines: an offline aligner that knows the
+   words bakes a small track per take (jaw, wide, round, lips shut,
+   teeth on lip). Barks and street talk with no track: the mouth is
+   measured from the sound alone, 60 times a second, in any language.
 4. **Face.** A feeling held for the line, with brow and lid accents on
    the loud syllables.
 5. **Gaze.** Eyes move apart from the head: at the speaker, away to
@@ -126,8 +126,10 @@ Place and cast of 3 need the lead's nod against `DISTRICTS.md`.
 
 ## 7. Build order, who builds what, and the score sheet
 
-1. Face rig and mouth timing (done in the hero viewer).
-2. The proof scene on the hero stage, phone and desktop.
+1. Face rig (in the hero viewer) and mouth tracks baked from each
+   line's words (`v2/tools/voice`). Both exist.
+2. The proof scene on the hero stage, phone and desktop. It plays;
+   it is being looped.
 3. Scene player in the game. 4. Scenes 2 to 4. 5. Camera capture, if
    Jake agrees.
 

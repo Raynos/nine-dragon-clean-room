@@ -63,11 +63,12 @@ video{display:block;width:100%;height:auto;background:#000}
 <header class="wrap top">
   <h1>Nine Dragon City <span lang="zh-Hant">九龍城</span> progress</h1>
   <p>The target is approved, the phone test passed, and the first real graphics are in. Newest photos come first, and your picks are below them. Updated 18 December 2026.</p>
+  <p><a href="https://raynos.github.io/nine-dragon-clean-room/" target="_blank" rel="noopener" style="color:var(--jade);font-weight:700">Play the latest build</a></p>
 </header>
 
 <section class="duo" aria-label="Target beside today">
   <figure><img src="m/arrival-square-d.jpg" alt="Painted target: the arrival square in the rain, with a temple, food stalls, a bounty wall and the lit Spire above"><figcaption><b>The target.</b> The arrival square, painted as a mockup. This is a goal, not a screenshot.</figcaption></figure>
-  <figure><img src="p/2026-12-18-look-desktop.jpg" alt="Engine today: a rainy square at night with a red temple, neon signs on tall walls, food stalls and a wet floor"><figcaption><b>The engine today.</b> A real picture from the game engine, made entirely in code. Still missing: people, deeper shadows, and walls with more layers.</figcaption></figure>
+  <figure><img src="p/2026-12-18-look-desktop-r10.jpg" alt="Engine today: a dark rainy square with a red temple, bright neon signs, lanterns, food stalls and long reflections on the floor"><figcaption><b>The engine today.</b> A real picture from the game engine, made entirely in code. Still missing: people, clutter, and grime you can see up close.</figcaption></figure>
 </section>
 
 <section class="wrap" id="photos">
@@ -95,6 +96,10 @@ video{display:block;width:100%;height:auto;background:#000}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Newest first. shots: [file, alt]; tall: true for phone-shaped photos.
 const log=[
+ {when:'18 December',title:'The real city, with graphics and the Courier',text:'No more blue capsule: this is the Courier in the real city, and you can walk it with the play link at the top. The square is the furthest along. The other five areas have their own light, but their floors are rough and their streets are empty.',shots:[['p/2026-12-18-city-square.jpg','Four views of Dragon Gate Square at night in the rain, with the Courier in front of the temple, the food stalls and lit towers'],['p/2026-12-18-six-areas.jpg','All six areas for levels 1 to 6: the square, the station, West Market, Eighteen Steps, Taiping Ward and Dragon Vein']]},
+ {when:'18 December',title:'The cutscene, second try',text:'Three people who look like three people: a thin, bent old man, a small kid in a yellow hood, and the Courier. The scene now also plays inside the game, with a hold-to-skip button, and hands control back to you at the end. Turn the sound on. Still wrong: waxy skin, the old man\u2019s hair, stiff hands and smooth cloth.',shots:[['p/2026-12-18-scene2-tall.mp4','The cutscene again in portrait, with sound: a bent old man in a scarf warns the Courier, and a kid in a yellow hood leads the way','sound'],['p/2026-12-18-scene2-wide.mp4','The same cutscene in landscape, with sound','sound']]},
+ {when:'18 December',title:'The first cutscene, with voices',text:'\u201cDon\u2019t go up there\u201d, 26 seconds, played live by the game and recorded. Turn the sound on. The staging and light are on the right track. The people are not there yet: the kid looks like an adult, hair sits like a helmet, and shoulders stick out. Those come next.',shots:[['p/2026-12-18-scene-tall.mp4','The first cutscene in portrait, with sound: an old man warns the Courier off the stairs and a street kid leads the way up','sound'],['p/2026-12-18-scene-wide.mp4','The same cutscene in landscape, with sound','sound']]},
+ {when:'18 December',title:'The square, four rounds later',text:'Deeper shadows, rooms and signs piled onto the walls, a lit covered road, food on the stalls, and long reflections on the wet floor. The big green sign is too bright to read and the steam looks like cotton wool. Both are being fixed.',shots:[['p/2026-12-18-square-r10.mp4','A slow move through the square at night in the rain, towards the temple'],['p/2026-12-18-city-dressed.jpg','The same spot in the real city, grey on the left and dressed with lit windows and signs on the right']]},
  {when:'18 December',title:'Meet the Courier',text:'The first full body, made in code, with a coat and scarf that swing as you move and a face that can talk. The hat, coat, scarf and sword match the painting. Still wrong: pale mannequin hands, a coat that looks too smooth, and a stiff way of standing.',shots:[['p/2026-12-18-courier-back.jpg','The Courier from behind: straw hat, navy coat with red trim, long red scarf and a sword'],['p/2026-12-18-courier-face.jpg','The Courier close up under the hat brim, lit pink on one side and teal on the other']]},
  {when:'18 December',title:'You can walk the whole city, in grey',text:'All 24 districts stand, loading around you as you go. The first picture looks straight up from the arrival square, the second down the market stairs. The monorail and the first lifts have just gone in. Some spots may still trap you, and the test for that comes next.',shots:[['p/2026-12-18-city-up.jpg','Looking up from the square at grey towers stacked far overhead with a small patch of sky'],['p/2026-12-18-city-steps.jpg','Wide grey stairs running down between tall buildings with lit windows']]},
  {when:'18 December',title:'The arrival square has its first real graphics',text:'Six rounds in: a temple, food stalls, neon in real Chinese, rain, and a floor that mirrors it all. Look up and you can see the sky between the towers. The painted target still wins on layered walls, strong light and shadow, and carved detail, so those come next.',shots:[['p/2026-12-18-look-phone.jpg','The square on a phone: a bounty wall under a red roof, the temple behind it, and neon signs in the rain'],['p/2026-12-18-look-up.jpg','Looking straight up from the square at a patch of cloudy sky between lit towers']]},
@@ -113,9 +118,9 @@ const steps=[
  ['Done','Thumb controls for the phone, a lift and the monorail'],
  ['Done','The 3D plan of all 24 districts'],
  ['Done','Voices: a speech model chosen. The story is in English, the street in Chinese'],
- ['Building','Voiced cutscenes inside the game, starting with one short scene'],
+ ['Building','Cutscenes: the first one plays with voices; better people come next'],
  ['Done','Foes and weapons for levels 1 to 6, on a grey arena'],
- ['Building','Fight buttons for the phone, a better fight camera, and difficulty'],
+ ['Building','Fights: playable by thumb; the camera near walls is being fixed'],
  ['Done','The whole city in grey, walkable'],
  ['Building','A test that you can always climb back out'],
  ['Next','The arrival square, finished and playable'],
@@ -123,7 +128,7 @@ const steps=[
 ];
 // Open decisions. Keep each id forever: saved picks are keyed by it. use: the option built meanwhile.
 const asks=[
- {id:'scene-acting',q:'Would you act a few lines to your phone camera?',why:'We have no motion capture, so faces in cutscenes are animated by hand. Filming a real face for the ten or so biggest lines would look more natural. It needs a small free face-tracking model. The film would stay on your machines and never go in the game.',use:'A',opts:[['A','No, animate by hand','Nothing needed from you.'],['B','Yes, I\u2019ll do it','A few minutes of pulling faces. I send the lines.'],['C','Decide after the first scene','See how the hand-made version looks, then choose.']]},
+ {id:'scene-acting',q:'Would you act a few lines to your phone camera?',why:'We have no motion capture, so faces in cutscenes are animated by hand. Filming a real face for the ten or so biggest lines would look more natural. It needs a small free face-tracking model. The film would stay on your machines and never go in the game.',use:'A',opts:[['A','No, animate by hand','Nothing needed from you.'],['B','Yes, I\u2019ll do it','A few minutes of pulling faces. I send the lines.'],['C','Decide after a few more rounds','The first hand-made scene is at the top of this page. It will get better.']]},
  {id:'look-mist',q:'How misty should the city be?',why:'Same spot, same rain. Thin mist gives darker shadows and sharper signs. Heavy mist hides the far walls.',use:'A',opts:[['A','Thin','Crisp and dark, closest to the painting.','p/2026-12-18-mist-A.jpg'],['B','Middling','Softer, with some glow in the air.','p/2026-12-18-mist-B.jpg'],['C','Heavy','Pale and quiet. Towers fade away.','p/2026-12-18-mist-C.jpg']]},
 ];
 // Answered. Newest first.
@@ -133,7 +138,7 @@ const decided=[
  ['The 9:40','A ride you keep. Once fixed, it runs for good.'],
  ['Chief Engineer Ma','You choose whether to spare her, so there are two endings.']
 ];
-document.getElementById('log').innerHTML=log.map(e=>`<article class="entry${e.tall?' tall':''}"><div><time>${esc(e.when)}</time><h3>${esc(e.title)}</h3><p>${esc(e.text)}</p></div><div class="shots">${e.shots.map(([f,a])=>/\.mp4$/.test(f)?`<video controls muted loop playsinline preload="metadata" src="${esc(f)}" aria-label="${esc(a)}"></video>`:`<img loading="lazy" src="${esc(f)}" alt="${esc(a)}">`).join('')}</div></article>`).join('');
+document.getElementById('log').innerHTML=log.map(e=>`<article class="entry${e.tall?' tall':''}"><div><time>${esc(e.when)}</time><h3>${esc(e.title)}</h3><p>${esc(e.text)}</p></div><div class="shots">${e.shots.map(([f,a,s])=>/\.mp4$/.test(f)?`<video controls ${s==='sound'?'':'muted loop '}playsinline preload="metadata" src="${esc(f)}" aria-label="${esc(a)}"></video>`:`<img loading="lazy" src="${esc(f)}" alt="${esc(a)}">`).join('')}</div></article>`).join('');
 document.getElementById('steps').innerHTML=steps.map(([s,t])=>`<li class="${s==='Building'?'now':s==='Next'?'next':''}"><b>${esc(s)}</b><span>${esc(t)}</span></li>`).join('');
 document.getElementById('asks').innerHTML=asks.map(a=>`<article class="ask" data-id="${esc(a.id)}"><h3>${esc(a.q)}</h3><p>${esc(a.why)}</p><div class="opts">${a.opts.map(([k,t,d,img])=>`<button type="button" data-k="${k}" aria-pressed="false" disabled>${img?`<img loading="lazy" src="${esc(img)}" alt="">`:''}<b>${k}. ${esc(t)}${k===a.use?' (building this)':''}</b><span>${esc(d)}</span></button>`).join('')}</div><label>Note<textarea id="note-${esc(a.id)}" rows="1" disabled></textarea></label><p class="state" role="status"></p></article>`).join('');
 

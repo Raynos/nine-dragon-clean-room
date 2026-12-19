@@ -1,0 +1,41 @@
+// Where a name is. Quests, dens and people stand at places of the city plan and never at numbers, so the plan may
+// move under them: 'west-market/night-market' is a place's middle, 'eighteen-steps/steps-down@0.2' a fifth of the
+// way along a street. A station's name is its door.
+import { centroid, pathLength } from '../city/geom';
+import { PLAN } from '../city/plan';
+import type { DistrictId, Vec3 } from '../city/types';
+import type { Vec } from '../core/hook';
+import type { Nav } from '../foes/nav';
+
+export type Where = `${DistrictId}/${string}` | `monorail/${string}`;
+
+const paths = new Map<string, readonly Vec3[]>(), spots = new Map<string, Vec3>(), names = new Map<string, string>();
+for (const d of PLAN.districts) {
+  for (const s of d.streets) { paths.set(s.id, s.path); names.set(s.id, s.name); }
+  for (const p of d.places) { const c = centroid(p.poly); spots.set(p.id, [c[0], p.y, c[1]]); names.set(p.id, p.name); }
+}
+for (const r of PLAN.rides) for (const s of r.stations) { spots.set(s.id, s.door); names.set(s.id, s.name); }
+
+export const districtOf = (w: string): DistrictId => w.split('/')[0] as DistrictId;
+export const nameOf = (w: string): string => names.get(w.split('@')[0]) ?? w;
+export const known = (w: string): boolean => names.has(w.split('@')[0]);
+
+/** the point a name stands for, on the plan */
+export function pointOf(w: string): Vec {
+  const [id, part] = w.split('@'), spot = spots.get(id), path = paths.get(id);
+  if (spot) return { x: spot[0], y: spot[1], z: spot[2] };
+  if (!path) throw new Error(`no such place: ${w}`);
+  let run = pathLength(path) * Math.min(1, Math.max(0, Number(part ?? 0.5)));
+  for (let i = 0; i + 1 < path.length; i++) {
+    const a = path[i], b = path[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
+    if (run <= l || i + 2 === path.length) { const t = l ? Math.min(1, run / l) : 0; return { x: a[0] + (b[0] - a[0]) * t, y: a[1] + (b[1] - a[1]) * t, z: a[2] + (b[2] - a[2]) * t }; }
+    run -= l;
+  }
+  return { x: path[0][0], y: path[0][1], z: path[0][2] };
+}
+/** and the ground there that a body can stand on: a landmark or a stall may have the very middle */
+export function groundOf(w: string, nav: Nav): Vec {
+  const p = pointOf(w);
+  for (const r of [2, 6, 14]) { const n = nav.nearest(p, r); if (n) return n; }
+  return p;
+}

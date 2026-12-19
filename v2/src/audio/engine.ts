@@ -10,7 +10,7 @@
 //
 // `duck` is the dip under a big effect; `under` is the dip while someone speaks.
 
-import { Ambience, LOOP_BUS, Rig, bedReverb, buildLoop } from './ambience';
+import { Ambience, LOOP_BUS, Rig, bedReverb, buildLoop, type BedId } from './ambience';
 import { Bank } from './bank';
 import { Music } from './music';
 import { RECIPES } from './sfx';
@@ -95,7 +95,7 @@ export class AudioEngine {
   private muted = false;
   private mood: MusicMood = 'silence';
   private intensity = 0;
-  private stratum: Stratum | null = null;
+  private bed: BedId | null = null;
   private reverb = 0.35;
   private lpos: Vec3 = { x: 0, y: 0, z: 0 };
   private lright: Vec3 = { x: 1, y: 0, z: 0 };
@@ -252,7 +252,7 @@ export class AudioEngine {
     const now = ctx.currentTime;
     if (this.mood !== 'silence') this.music.setMood(this.mood, now);
     this.music.target = this.intensity;
-    this.amb.set(this.stratum, now);
+    this.amb.set(this.bed, now);
   }
 
   /** iOS interruptions (calls, Siri, other audio) leave the context 'interrupted'/'suspended'; recover on the next touch */
@@ -456,11 +456,11 @@ export class AudioEngine {
     }
   }
 
-  /** the bed of the stratum the hero is in, or none; it crosses over by itself. Also sets the reverb to that stratum's. */
-  setAmbience(id: Stratum | null): void {
+  /** the bed of the District or stratum the hero is in, or none; it crosses over by itself. Also sets the reverb to that bed's. */
+  setAmbience(id: BedId | null): void {
     try {
-      if (id === this.stratum) return; // cheap when called every frame
-      this.stratum = id;
+      if (id === this.bed) return; // cheap when called every frame
+      this.bed = id;
       if (id) this.setReverb(bedReverb(id));
       const ctx = this.ready();
       if (ctx && this.amb) this.amb.set(id, ctx.currentTime);
@@ -596,7 +596,7 @@ export class AudioEngine {
       ambienceVoices: this.amb?.voices ?? 0,
       loops,
       mood: this.mood,
-      ambience: this.stratum,
+      ambience: this.bed,
       speech: this.desk?.count ?? 0,
     };
   }

@@ -35,6 +35,8 @@ export interface LookOpts {
   grade?: Grade;
   /** the sky opening over this place: footprint [x0, z0, x1, z1], lip height, and optionally colour and fall-off */
   sky?: { rect: [number, number, number, number]; top: number; falloff?: number; color?: [number, number, number]; cityGlow?: [number, number, number] };
+  /** see LookCtx.salt */
+  salt?: number;
   /** override tier rows for an experiment */
   tweak?: Partial<LookTier>;
 }
@@ -66,7 +68,7 @@ export class Look {
   readonly isGL: boolean;
   readonly time = uniform(0);
   readonly wet = uniform(1);
-  envIntensity = 0.55;
+  envIntensity = 0.4;
   timings: Record<string, number> = {};
   private cubeRT: THREE.CubeRenderTarget | null = null;
 
@@ -88,7 +90,7 @@ export class Look {
       if (opts.sky.color) o.color.value.setRGB(...opts.sky.color);
       if (opts.sky.cityGlow) o.cityGlow.value.setRGB(...opts.sky.cityGlow);
     }
-    this.ctx = { tier: this.tier, noise, lamps: this.lamps, time: this.time, wet: this.wet, isGL: this.isGL };
+    this.ctx = { tier: this.tier, noise, lamps: this.lamps, time: this.time, wet: this.wet, isGL: this.isGL, salt: opts.salt };
     this.atlas = new SignAtlas();
     this.ground = makeWetGround(this.ctx, opts.groundY ?? 0);
     scene.add(this.ground.target);
@@ -118,12 +120,39 @@ export class Look {
 
   lamp(l: Lamp): Lamp { return this.lamps.add(l); }
 
+  /**
+   * A cutscene light on an actor: `which` 0 is the key, 1 the rim. Pass `at` null to give it back.
+   * `power` is in the lamps' own unit (a lantern is 7, a street lamp 26). Free to move every frame.
+   */
+  actorLight(which: 0 | 1, at: THREE.Vector3 | null, color: [number, number, number] = [1, 0.86, 0.7], power = 30, radius = 9): void {
+    const a = this.lamps.actor[which];
+    a.on = at !== null;
+    if (at) (a.at.value as THREE.Vector3).copy(at);
+    (a.color.value as THREE.Color).setRGB(color[0] * (at ? power : 0), color[1] * (at ? power : 0), color[2] * (at ? power : 0));
+    a.radius.value = radius;
+  }
+
+  /**
+   * Key and rim on an actor standing at `feet` and facing `yaw`, seen from `camera`: the key from the
+   * camera's side and above, the rim from behind on the other side, so the edge wet with rain lights up.
+   */
+  lightActor(feet: THREE.Vector3 | null, o: { key?: [number, number, number]; rim?: [number, number, number]; power?: number; height?: number } = {}): void {
+    if (!feet) { this.actorLight(0, null); this.actorLight(1, null); return; }
+    const h = o.height ?? 1.7, p = o.power ?? 26, c = this.camera.position;
+    const dx = c.x - feet.x, dz = c.z - feet.z, d = Math.hypot(dx, dz) || 1, fx = dx / d, fz = dz / d;
+    // side is the camera's right, seen from the actor
+    const sx = -fz, sz = fx;
+    this.actorLight(0, new THREE.Vector3(feet.x + fx * 1.6 + sx * 1.7, feet.y + h + 0.9, feet.z + fz * 1.6 + sz * 1.7), o.key ?? [1, 0.84, 0.66], p, 8);
+    this.actorLight(1, new THREE.Vector3(feet.x - fx * 1.5 - sx * 1.2, feet.y + h + 0.5, feet.z - fz * 1.5 - sz * 1.2), o.rim ?? [0.45, 0.8, 1], p * 1.5, 7);
+  }
+
   /** Place a sign by id from SIGNS. `m` is position and yaw only; `height` is the board's height in metres. */
   sign(chunk: KitChunk, id: string, m: THREE.Matrix4, height: number, o: SignOpts = {}): void {
     const r = this.atlas.rect(id);
     const style = r.spec.style;
     const w = height * r.aspect, d = o.depth ?? (style === 'paint' ? 0.06 : 0.16);
-    const gain = o.gain ?? (style === 'neon' ? 3.4 : style === 'box' ? 1.5 : 0);
+    const big = Math.min(1, Math.max(0.42, 1.7 / Math.sqrt(w * height)));
+    const gain = o.gain ?? (style === 'neon' ? 3.0 * big : style === 'box' ? 1.5 * Math.max(big, 0.7) : 0);
     const s = new THREE.Matrix4().makeScale(w, height, d);
     const full = new THREE.Matrix4().multiplyMatrices(m, s);
     const seed = (Math.abs(m.elements[12] * 0.731 + m.elements[13] * 0.317 + m.elements[14] * 0.559) % 1);
@@ -151,7 +180,17 @@ export class Look {
     this.cubeRT = new THREE.CubeRenderTarget(128, { type: THREE.HalfFloatType });
     const cubeCam = new THREE.CubeCamera(0.5, 700, this.cubeRT);
     cubeCam.position.copy(envAt);
+    const rr: any = renderer;
+    // pipelines are compiled off the main thread and all at once, never one by one at first draw:
+    // first the capture's, then the mirror's and the scene pass's
+    // the wet ground sits the capture out: its mirror would be drawn, and compiled, six more times
+    const wetMeshes: THREE.Object3D[] = [];
+    scene.traverse(o => { if ((o as THREE.Mesh).material === this.ground.material && o.visible) wetMeshes.push(o); });
+    for (const o of wetMeshes) o.visible = false;
+    try { rr.setRenderTarget(this.cubeRT, 0); await rr.compileAsync(scene, cubeCam.children[0]); } catch { /* falls back to compiling at first draw */ }
+    rr.setRenderTarget(null);
     cubeCam.update(renderer as any, scene);
+    for (const o of wetMeshes) o.visible = true;
     this.timings.envJs = performance.now() - t;
     await (renderer.backend as any).device?.queue?.onSubmittedWorkDone?.();
     scene.environment = this.cubeRT.texture;
@@ -168,6 +207,14 @@ export class Look {
     const refl: any = this.ground.reflection;
     const base = refl.reflector ?? refl._reflectorBaseNode;
     if (base?.getVirtualCamera) base.getVirtualCamera(camera).layers.set(0);
+    try {
+      if (base?.getRenderTarget) {
+        const vc = base.getVirtualCamera(camera);
+        rr.setRenderTarget(base.getRenderTarget(vc)); await rr.compileAsync(scene, vc); rr.setRenderTarget(null);
+      }
+      await this.post.compile();
+    } catch { rr.setRenderTarget(null); }
+    this.timings.compile = performance.now() - t;
     // warm-up through the real pipeline (bible 1.5): compile what the frame uses, before it is shown
     this.frame(0);
     this.timings.warmJs = performance.now() - t;

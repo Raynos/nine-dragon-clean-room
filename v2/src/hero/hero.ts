@@ -7,13 +7,13 @@ import { makeBody, buildTorso, buildLimb, buildHand, type Body } from './body';
 import { resolveParams, TIERS, type BodyParams, type FaceParams, type Tier } from './params';
 import { ClothGeo, ClothGPU } from './cloth';
 import { ClothSim, type Capsule, type Frame } from './clothsim';
-import { heroMaterial, type HeroUniforms } from './materials';
+import { heroMaterial, shadeMaterial, type HeroUniforms } from './materials';
 import { Animator } from './anim/animator';
 import { idleState, type GroundProbe, type HeroState } from './state';
 import { umbrellaGeo } from './props';
 import { buildHead, MORPHS, type HeadMarks } from './head';
 import { faceTexture } from './facetex';
-import { COURIER_OUTFIT, SWORD, bracers, boots, coatUpper, hat, sashBelt, scabbard, scarf, skirt, sleeves, swordGeo, trousers, type Outfit, type Wardrobe } from './garments';
+import { COURIER_OUTFIT, SWORD, bracers, boots, coatUpper, hat, hood, sashBelt, scabbard, scarf, skirt, sleeves, swordGeo, trousers, type Outfit, type Wardrobe } from './garments';
 
 const _s = new THREE.Vector3(), _q = new THREE.Quaternion();
 
@@ -168,6 +168,7 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
   const body = makeBody(rig, p, T.q);
   const head = buildHead(body, { normals: tier === 'hero' || tier === 'heroPhone', hair: opts.bare ? undefined : out.hair });
   const hero = new Hero(rig, body, tier, seed, head.marks);
+  hero.anim.stoop = Math.min(1, Math.max(0, (p.age - 58) / 26));
   const skin = new Geo(), gear = new Geo(), cloth = new ClothGeo();
   const W: Wardrobe = { B: body, gear, cloth, sim: hero.sim, sheets: hero.sheets, out };
   for (const sd of ['L', 'R'] as const) buildHand(skin, body, sd);
@@ -181,6 +182,7 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
     sashBelt(W); skirt(W);
     if (out.scarf) scarf(W);
     if (out.hat) hat(W);
+    if (out.hood) hood(W);
     if (out.sword) {
       const sp = socketSpecs(rig).sheath, hb = rig.id.hips;
       scabbard(W, sp.pos.clone().applyQuaternion(rig.restQ[hb]).add(rig.restPos[hb]), rig.restQ[hb].clone().multiply(sp.q));
@@ -191,9 +193,11 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
   hero.addSkinned(skin, mats.material, 'skin');
   // the head is its own mesh: it alone carries the face's morph targets and painted map
   const face = faceTexture(head.marks, p, out.hair, T.faceTex, seed);
-  const hm = face ? heroMaterial({ face }) : mats;
+  const hm = face ? heroMaterial({ face, hair: true }) : mats;
+  hm.uniforms.hairBody.value = 1 - 0.45 * head.marks.thin;
   if (face) hero.uniforms.push(hm.uniforms);
   hero.head = hero.addSkinned(head.geo, hm.material, 'head', head.morphs, head.morphNormals);
+  if (head.shade && face) { const sh = hero.addSkinned(head.shade, shadeMaterial(), 'eyeShade'); sh.castShadow = sh.receiveShadow = false; sh.renderOrder = 2; }
   if (gear.tris) hero.addSkinned(gear, mats.material, 'gear');
   if (cloth.tris) {
     hero.clothGPU = new ClothGPU(cloth.cols, cloth.rows);
@@ -214,6 +218,9 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
     um.name = 'umbrella'; um.castShadow = true; um.visible = false;
     hero.umbrella = um; hero.sockets.gripR.add(um); hero.meshes.push(um);
   }
+  // skin: older is drier and more mottled; a brim or a hood keeps the rain off a face
+  for (const u of hero.uniforms) { u.age.value = Math.min(1, Math.max(0, (p.age - 30) / 48)); }
+  if (face && !opts.bare && (out.hat || out.hood)) hm.uniforms.skinWet.value = 0.12;
   hero.update(0);
   return hero;
 }

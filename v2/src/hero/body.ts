@@ -28,7 +28,7 @@ const _q = new Quaternion();
 
 /** Skin albedo from the tone number, linear RGB. */
 export function skinColor(tone: number): [number, number, number] {
-  const a = [0.78, 0.55, 0.42], b = [0.5, 0.31, 0.2], c = [0.2, 0.115, 0.075];
+  const a = [0.62, 0.43, 0.32], b = [0.4, 0.245, 0.155], c = [0.17, 0.097, 0.063];
   const t = clamp(tone, 0, 1);
   const m = (i: number) => (t < 0.5 ? lerp(a[i], b[i], t * 2) : lerp(b[i], c[i], t * 2 - 1));
   return [m(0), m(1), m(2)];
@@ -37,7 +37,9 @@ export function skinColor(tone: number): [number, number, number] {
 export function makeBody(rig: Rig, p: BodyParams, q: number): Body {
   const M = rig.m, s = M.H / 1.75, id = rig.id;
   const T = M.shY - M.hipsY;
-  const gb = 1 + 0.14 * p.build, gm = 0.96 + 0.08 * p.muscle;
+  // a child is slight and an old body has lost its chest: build alone does not say that
+  const young = ss(19, 11, p.age), aged = ss(60, 82, p.age);
+  const gb = (1 + 0.2 * p.build) * (1 - 0.1 * young - 0.05 * aged), gm = (0.96 + 0.08 * p.muscle) * (1 - 0.06 * young - 0.07 * aged);
   const belly = Math.max(0, p.build) * 0.05 * s + Math.max(0, p.age - 45) * 0.0004 * s;
   const crotchY = M.hipY - 0.105 * s, waistY = M.hipsY + 0.27 * T, chestY = M.hipsY + 0.72 * T;
   const fem = p.sex;
@@ -77,7 +79,7 @@ export function makeBody(rig: Rig, p: BodyParams, q: number): Body {
   const legR: [number, number][] = [[0, 0.089], [0.3, 0.083], [0.7, 0.064], [0.92, 0.056], [1, 0.054], [1.12, 0.05], [1.35, 0.056], [1.7, 0.041], [1.92, 0.036], [2, 0.037]];
   const armR: [number, number][] = [[0, 0.056], [0.25, 0.052], [0.55, 0.046], [0.9, 0.04], [1, 0.041], [1.2, 0.043], [1.6, 0.034], [1.9, 0.027], [2, 0.027]];
   const limbRadius = (kind: 'arm' | 'leg', t: number) =>
-    spl(kind === 'arm' ? armR : legR, t) * s * (1 + (kind === 'arm' ? 0.11 : 0.13) * p.build * (t < 1.6 ? 1 : 0.5)) * (0.94 + 0.1 * p.muscle);
+    spl(kind === 'arm' ? armR : legR, t) * s * (1 + (kind === 'arm' ? 0.16 : 0.18) * p.build * (t < 1.6 ? 1 : 0.5)) * (0.94 + 0.1 * p.muscle) * (1 - 0.1 * young - 0.08 * aged);
 
   const limbRing = (kind: 'arm' | 'leg', side: Side, t: number, grow = 0): Ring => {
     const [a, b, e] = kind === 'arm' ? [id['arm' + side], id['fore' + side], id['hand' + side]] : [id['thigh' + side], id['shin' + side], id['foot' + side]];
@@ -143,47 +145,58 @@ export function buildLimb(g: Geo, B: Body, kind: 'arm' | 'leg', side: Side, a: n
   const m0 = g.mark(), nu = Math.max(8, Math.round((kind === 'arm' ? 14 : 16) * B.q));
   const sts = stations(a, b, Math.max(3, Math.round((b - a) * 7 * B.q)));
   const rings = sts.map((t) => B.limbRing(kind, side, t));
-  const c = colour ?? B.skinTone;
+  const c = colour ?? [B.skinTone[0] * BODY_TINT, B.skinTone[1] * BODY_TINT, B.skinTone[2] * BODY_TINT];
   g.tube(rings, nu, { mat, skin: (r, _i, _a, _p, o) => B.limbSkin(kind, side, r.s!, o), col: (_r, _i, _a, o) => { o[0] = c[0]; o[1] = c[1]; o[2] = c[2]; }, cap0: true, cap1: true });
   g.smooth(m0);
 }
 
 /** A hand: boxed palm and five jointed fingers. */
+/** Skin of the body sits under no painted map, so it is this much darker than the tone the face starts from. */
+export const BODY_TINT = 0.76;
+
 export function buildHand(g: Geo, B: Body, side: Side, mat: number = MAT.skin) {
   const rig = B.rig, sx = SX[side], hb = rig.id['hand' + side], hq = rig.restQ[hb], hp = rig.restPos[hb];
   const hs = rig.m.hand / 0.189, tone = B.skinTone;
   const m0 = g.mark();
-  const nuP = Math.max(8, Math.round(14 * B.q)), nuF = B.q > 0.8 ? 8 : 6;
-  // palm rings: [y, halfWidth, back, palm, centreX]
-  const pr = [[-0.014, 0.026, 0.0185, 0.0185, 0], [0.008, 0.029, 0.018, 0.019, 0.001], [0.034, 0.04, 0.0175, 0.022, 0.004],
-    [0.062, 0.042, 0.015, 0.019, 0.001], [0.086, 0.0415, 0.0125, 0.015, -0.001], [0.099, 0.039, 0.0105, 0.0115, -0.001], [0.106, 0.031, 0.006, 0.006, -0.001]];
-  const tint = (o: number[], k = 1) => { o[0] = tone[0] * k; o[1] = tone[1] * k; o[2] = tone[2] * k; };
+  const nuP = Math.max(8, Math.round(16 * B.q)), nuF = B.q > 0.8 ? 10 : B.q > 0.6 ? 8 : 6;
+  // The palm grows out of the forearm's own last ring, so the wrist shows no step; it is thick at the ball of the thumb and
+  // thins to the knuckle line, where it is no thicker than a finger, so the knuckles stand proud of it.
+  // rings: [y, halfWidth, back, palm, centreX, squareness]
+  const wr = B.limbRing('arm', side, 2), wx = wr.rx / hs, wz = wr.rz / hs;
+  const pr = [[-0.03, wx * 0.9, wz * 0.9, wz * 0.9, 0, 2], [-0.006, wx * 1.035, wz * 1.04, wz * 1.05, 0, 2.05], [0.006, 0.0275, 0.0165, 0.0175, 0.001, 2.2],
+    [0.03, 0.037, 0.0155, 0.021, 0.004, 2.4], [0.055, 0.0415, 0.0135, 0.0185, 0.002, 2.5], [0.078, 0.042, 0.0115, 0.0145, -0.0005, 2.5],
+    [0.092, 0.041, 0.0095, 0.011, -0.001, 2.5], [0.101, 0.0385, 0.007, 0.0075, -0.001, 2.4], [0.107, 0.033, 0.0035, 0.004, -0.001, 2.2]];
+  const tint = (o: number[], k = 1, red = 0) => { o[0] = tone[0] * BODY_TINT * k; o[1] = tone[1] * BODY_TINT * k * (1 - 0.1 * red); o[2] = tone[2] * BODY_TINT * k * (1 - 0.14 * red); };
   const rings: Ring[] = pr.map((r) => ({
-    c: new Vector3(r[4] * sx, r[0], 0).multiplyScalar(hs).applyQuaternion(hq).add(hp), q: hq, rx: r[1] * hs, rz: r[2] * hs, rzb: r[3] * hs, n: 3.2, v: r[0] * hs,
+    c: new Vector3(r[4] * sx, r[0], 0).multiplyScalar(hs).applyQuaternion(hq).add(hp), q: hq, rx: r[1] * hs, rz: r[2] * hs, rzb: r[3] * hs, n: r[5], v: r[0] * hs,
   }));
-  g.tube(rings, nuP, { mat, skin: (_r, _i, _a, _p, o) => o.add(hb, 1), col: (_r, _i, _a, o) => tint(o), cap1: true, uScale: 1 });
+  // back of the hand darker with tendons and veins, palm paler
+  g.tube(rings, nuP, { mat, skin: (r, _i, _a, _p, o) => { o.add(hb, 1); if (r.v! < 0) B.limbSkin('arm', side, 2, o.clear()); },
+    col: (r, _i, a, o) => { const y = r.v! / hs, back = ss(-0.2, 0.5, Math.cos(a)) * ss(-0.005, 0.02, y), tendon = back * ss(0.03, 0.08, y) * Math.pow(Math.abs(Math.sin(a * 4.5)), 3); tint(o, lerp(1.1, 0.94, back) * (1 - 0.1 * tendon), 0.25 * back); o[3] = 1 - 0.3 * tendon; },
+    disp: (r, _i, a) => { const y = r.v! / hs; return 0.0011 * hs * ss(0.03, 0.07, y) * ss(0.2, 0.7, Math.cos(a)) * Math.pow(Math.abs(Math.sin(a * 4.5)), 4); }, cap1: true, uScale: 1 });
   g.smooth(m0);
   for (let f = 0; f < 5; f++) {
     const mf = g.mark();
     const b0 = rig.finger(side, f, 0), q = rig.restQ[b0], base = rig.restPos[b0];
     const L = HAND.len[f].map((l) => l * hs), r0 = HAND.rad[f] * hs;
     const total = L[0] + L[1] + L[2];
-    const ts: number[] = [-0.013 * hs, -0.004 * hs];
+    const ts: number[] = [-0.018 * hs, -0.009 * hs, 0, 0.007 * hs];
     let acc = 0;
     for (let k = 0; k < 3; k++) {
       const n = B.q > 0.8 ? [0.12, 0.5, 0.88] : [0.5];
-      for (const u of n) ts.push(acc + u * L[k]);
+      for (const u of n) if (acc + u * L[k] > 0.009 * hs) ts.push(acc + u * L[k]);
       acc += L[k];
       if (k < 2) ts.push(acc);
     }
-    ts.push(total - r0 * 0.25);
+    ts.push(total - r0 * 0.55, total - r0 * 0.22, total - r0 * 0.04);
     const dir = new Vector3(0, 1, 0).applyQuaternion(q);
     const fr: Ring[] = ts.map((t) => {
       const u = clamp(t / total, 0, 1);
-      const tip = t > total - r0 * 1.2 ? Math.sqrt(Math.max(0.05, 1 - Math.pow((t - (total - r0 * 1.2)) / (r0 * 1.25), 2))) : 1;
-      const knob = 1 + 0.07 * (Math.exp(-Math.pow((t - L[0]) / (0.004 * hs), 2)) + Math.exp(-Math.pow((t - L[0] - L[1]) / (0.004 * hs), 2)));
-      const r = r0 * lerp(1.04, 0.8, u) * tip * knob;
-      return { c: base.clone().addScaledVector(dir, t), q, rx: r, rz: r * 0.9, v: t, s: t };
+      const tip = t > total - r0 ? Math.sqrt(Math.max(0.03, 1 - Math.pow((t - (total - r0)) / r0, 2))) : 1;
+      const knob = 1 + 0.11 * (Math.exp(-Math.pow((t - L[0]) / (0.004 * hs), 2)) + Math.exp(-Math.pow((t - L[0] - L[1]) / (0.004 * hs), 2)));
+      // in the palm the root is fatter than the finger, so neighbours meet in a web
+      const r = r0 * lerp(1.04, 0.86, u) * tip * knob * (1 + 0.16 * ss(0.004 * hs, -0.012 * hs, t));
+      return { c: base.clone().addScaledVector(dir, t), q, rx: r, rz: r * 0.92, v: t, s: t };
     });
     g.tube(fr, nuF, {
       mat,
@@ -193,10 +206,14 @@ export function buildHand(g: Geo, B: Body, side: Side, mat: number = MAT.skin) {
         o.add(b0, 1 - a).add(rig.finger(side, f, 1), a * (1 - b)).add(rig.finger(side, f, 2), b);
         o.mix(hb, 1 - ss(-0.012 * hs, 0.004 * hs, t));
       },
+      // the knuckle: a boss on the back of the hand where the finger begins
+      disp: (r, _i, a) => (f > 0 ? 0.0024 : 0.001) * hs * Math.exp(-Math.pow(r.s! / (0.0075 * hs), 2)) * ss(0.1, 0.85, Math.cos(a)),
       col: (r, _i, a, o) => {
         // nail: a paler, glossier patch on the back of the last joint
         const nail = ss(total - L[2] * 0.62, total - L[2] * 0.5, r.s!) * ss(0.55, 0.8, Math.cos(a));
-        tint(o, 1 + 0.25 * nail); o[3] = 1 - 0.6 * nail;
+        const kn = (Math.exp(-Math.pow((r.s! - L[0]) / (0.005 * hs), 2)) + Math.exp(-Math.pow((r.s! - L[0] - L[1]) / (0.004 * hs), 2)) + Math.exp(-Math.pow(r.s! / (0.006 * hs), 2))) * ss(0.2, 0.8, Math.cos(a));
+        const crease = (Math.exp(-Math.pow((r.s! - L[0]) / (0.0022 * hs), 2)) + Math.exp(-Math.pow((r.s! - L[0] - L[1]) / (0.002 * hs), 2))) * ss(0.3, -0.5, Math.cos(a));
+        tint(o, (1 + 0.3 * nail) * (1 - 0.1 * kn) * (1 - 0.3 * crease) * lerp(1.1, 0.93, ss(-0.3, 0.4, Math.cos(a))), 0.8 * kn * (1 - nail) + 0.35 * nail); o[3] = 1 - 0.3 * nail - 0.3 * kn - 0.5 * crease;
       },
       cap1: true,
     });

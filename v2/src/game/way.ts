@@ -1,0 +1,135 @@
+// The way there, for the marker on the screen: along the city's streets, places and links, never straight through
+// the Mass. Centre lines only, so it is small enough for a phone; the marker stands a little way ahead on it.
+import { isOpen, isRide } from '../city/graph';
+import { centroid, polyDist } from '../city/geom';
+import { PLAN, STORY } from '../city/plan';
+import type { Vec3 } from '../city/types';
+import type { Vec } from '../core/hook';
+import { Heap, pathLength, type Nav } from '../foes/nav';
+
+/** a point of the way every so many metres */
+const EVERY = 5;
+/** streets a walker still falls off: gone round while there is another way. Take one out when it is mended.
+ *  (The list of v2/tests/world/known-bad.ts: none in the first slice.) */
+export const BROKEN: readonly string[] = [
+  'temple-street/bell-stair', 'coffin-row/back-7', 'black-lotus/theatre-walk', 'black-lotus/back-4', 'ghost-station/track-bed',
+  'pile-forest/ossuary-loop',
+];
+/** the marker stands this far ahead at most, and no nearer than this while there is way left (m) */
+const AHEAD = 24, LEAST = 5;
+
+interface Dot extends Vec { on: string; from: { k: number; l: number }[] }
+const dist = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
+
+export class Ways {
+  readonly dots: Dot[] = [];
+  private goal: Vec | null = null;
+  /** what is left from each dot (metres, a poor street counting for more), the true metres, and the dot after it */
+  private left = new Float64Array(0);
+  private metres = new Float64Array(0);
+  private next = new Int32Array(0);
+
+  constructor(story: keyof typeof STORY = 'netsUp') {
+    const first = new Map<string, number[]>(), join = (a: number, b: number, k = 1, way: 'both' | 'up' | 'down' = 'both'): void => {
+      const l = dist(this.dots[a], this.dots[b]) * k;
+      if (way !== 'down') this.dots[b].from.push({ k: a, l });
+      if (way !== 'up') this.dots[a].from.push({ k: b, l });
+    };
+    const dot = (p: Vec3, on: string): number => this.dots.push({ x: p[0], y: p[1], z: p[2], on, from: [] }) - 1;
+    const line = (path: readonly Vec3[], on: string, k: number, way: 'both' | 'up' | 'down' = 'both'): number[] => {
+      const out = [dot(path[0], on)];
+      for (let i = 0; i + 1 < path.length; i++) {
+        const a = path[i], b = path[i + 1], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) / EVERY));
+        for (let s = 1; s <= n; s++) { const t = s / n, d = dot([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t], on); join(out[out.length - 1], d, k, way); out.push(d); }
+      }
+      return out;
+    };
+    for (const d of PLAN.districts) {
+      const all: number[] = [];
+      for (const s of d.streets) { const l = line(s.path, s.id, BROKEN.includes(s.id) ? 6 : 1); first.set(s.id, l); all.push(...l); }
+      // where two streets of a District meet
+      for (const a of all) for (const b of all) if (a < b && this.dots[a].on !== this.dots[b].on && Math.hypot(this.dots[a].x - this.dots[b].x, this.dots[a].z - this.dots[b].z) < 4 && Math.abs(this.dots[a].y - this.dots[b].y) < 1.5) join(a, b);
+      for (const p of d.places) {
+        const c = centroid(p.poly), m = dot([c[0], p.y, c[1]], p.id), own = [m];
+        for (const a of all) { const q = this.dots[a]; if (Math.abs(q.y - p.y) < 1.5 && polyDist(p.poly, q.x, q.z) < 1.5) { join(a, m); own.push(a); } }
+        first.set(p.id, own);
+      }
+    }
+    for (const r of PLAN.rides) for (const s of r.stations) {
+      const m = dot(s.door, s.id), near = (first.get(s.on) ?? []).reduce((a, b) => (dist(this.dots[b], this.dots[m]) < dist(this.dots[a], this.dots[m]) ? b : a), first.get(s.on)?.[0] ?? -1);
+      if (near >= 0) join(near, m);
+    }
+    for (const l of PLAN.links) {
+      if (isRide(l) || l.kind === 'updraft' || !isOpen(l, STORY[story])) continue;
+      const own = line(l.path, l.id, l.kind === 'hooks' || l.kind === 'ladder' ? 2 : 1, l.way), end = (e: typeof l.a, k: number): void => {
+        const list = first.get(e.on);
+        if (list?.length) join(list.reduce((a, b) => (dist(this.dots[b], this.dots[k]) < dist(this.dots[a], this.dots[k]) ? b : a)), k);
+      };
+      end(l.a, own[0]); end(l.b, own[own.length - 1]);
+    }
+  }
+
+  /** the dot nearest a goal: above all on its own level */
+  private at(p: Vec): number {
+    let best = -1, bs = Infinity;
+    this.dots.forEach((d, k) => { const s = Math.hypot(d.x - p.x, d.z - p.z) + Math.abs(d.y - p.y) * 4; if (s < bs) { bs = s; best = k; } });
+    return best;
+  }
+  /** the dots a body may join the way at, the best first; one of each street, so a wall between does not spoil them all */
+  private around(p: Vec): number[] {
+    const best = new Map<string, [number, number]>();
+    this.dots.forEach((d, k) => {
+      const off = Math.hypot(d.x - p.x, d.z - p.z) + Math.abs(d.y - p.y) * 4, s = off * 1.4 + this.left[k], was = best.get(d.on);
+      if (off < 60 && s < Infinity && (!was || s < was[0])) best.set(d.on, [s, k]);
+    });
+    return [...best.values()].sort((a, b) => a[0] - b[0]).slice(0, 6).map(([, k]) => k);
+  }
+  /** the way to a new goal, worked out once from its end */
+  private plan(goal: Vec): void {
+    this.goal = { ...goal };
+    this.left = new Float64Array(this.dots.length).fill(Infinity);
+    this.metres = new Float64Array(this.dots.length);
+    this.next = new Int32Array(this.dots.length).fill(-1);
+    const heap = new Heap(), end = this.at(goal);
+    this.left[end] = this.metres[end] = dist(this.dots[end], goal);
+    heap.push(this.left[end], end);
+    while (heap.size) {
+      const [g, k] = heap.pop();
+      if (g > this.left[k]) continue;
+      for (const e of this.dots[k].from) if (g + e.l < this.left[e.k]) { this.left[e.k] = g + e.l; this.metres[e.k] = this.metres[k] + dist(this.dots[k], this.dots[e.k]); this.next[e.k] = k; heap.push(g + e.l, e.k); }
+    }
+  }
+  /** how far it still is from `h` to `goal`, and where to run now: always somewhere the hero can simply walk at */
+  to(h: Vec, goal: Vec, nav: Nav): { at: Vec; left: number } {
+    const far = dist(h, goal);
+    if (far < 14 && Math.abs(h.y - goal.y) < 2.5) return { at: this.round(h, goal, nav) ?? goal, left: far };
+    if (!this.goal || dist(this.goal, goal) > 1.5) this.plan(goal);
+    for (const start of this.around(h)) {
+      let at: Vec | null = null, k = start, from = start;
+      for (; k >= 0; from = k, k = this.next[k]) {
+        const d = this.dots[k], off = dist(h, d), floor = nav.nearest(d, 2) ?? d;
+        if (off < LEAST) continue;
+        // the first one ahead by whatever way there is; then on, as far as the floor goes straight there
+        if (!at) at = this.round(h, floor, nav);
+        // (over a wide place one step of the way is long, and its middle may lie behind the hero)
+        else if ((off <= AHEAD || dist(this.dots[from], d) > EVERY * 1.5) && nav.lineClear(h, floor)) at = { x: d.x, y: d.y, z: d.z };
+        else break;
+        if (!at) break;
+      }
+      if (at) return { at, left: this.metres[start] + this.walk(h, this.dots[start], nav) };
+      if (k < 0) return { at: goal, left: far };
+    }
+    return { at: goal, left: far };
+  }
+  /** how far it is to a dot: to one on another level by the way there, not through the floor between */
+  private walk(h: Vec, d: Vec, nav: Nav): number {
+    const way = Math.abs(h.y - d.y) < 2.5 ? null : nav.path(h, nav.nearest(d, 2) ?? d);
+    return way ? pathLength(h, way) : dist(h, d);
+  }
+  /** straight at it, or the first corner on the way round to it; null when there is no way */
+  private round(h: Vec, to: Vec, nav: Nav): Vec | null {
+    if (nav.lineClear(h, to)) return to;
+    const way = nav.path(h, to);
+    return way && (way.find((w) => Math.hypot(w.x - h.x, w.z - h.z) > 2 || w.drop) ?? to);
+  }
+}

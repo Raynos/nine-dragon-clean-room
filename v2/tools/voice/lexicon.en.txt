@@ -1,530 +1,666 @@
-# How English words sound, in ARPAbet. AX is the weak vowel (a in "about"). A word with two common ways has a | between.
-# build.mjs lists every word it had to guess (rules.en.mjs); add the ones it got wrong here.
-the DH AX | DH IY
+# Made by lexicon.mjs; do not edit. How English words sound, in ARPAbet, | between two ways: 629 entries of the
+# CMU Pronouncing Dictionary (github.com/cmusphinx/cmudict), without stress marks, AX for an unstressed AH.
+# What it lacks, and weak forms, are in lexicon.own.txt, which wins.
+#
+#   Copyright (C) 1993-2015 Carnegie Mellon University. All rights reserved.
+#
+#   Redistribution and use in source and binary forms, with or without
+#   modification, are permitted provided that the following conditions
+#   are met:
+#
+#   1. Redistributions of source code must retain the above copyright
+#      notice, this list of conditions and the following disclaimer.
+#      The contents of this file are deemed to be source code.
+#
+#   2. Redistributions in binary form must reproduce the above copyright
+#      notice, this list of conditions and the following disclaimer in
+#      the documentation and/or other materials provided with the
+#      distribution.
+#
+#   This work was supported in part by funding from the Defense Advanced
+#   Research Projects Agency, the Office of Naval Research and the National
+#   Science Foundation of the United States of America, and by member
+#   companies of the Carnegie Mellon Sphinx Speech Consortium. We acknowledge
+#   the contributions of many volunteers to the expansion and improvement of
+#   this dictionary.
+#
+#   THIS SOFTWARE IS PROVIDED BY CARNEGIE MELLON UNIVERSITY ``AS IS'' AND
+#   ANY EXPRESSED OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+#   THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+#   PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL CARNEGIE MELLON UNIVERSITY
+#   NOR ITS EMPLOYEES BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+#   SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+#   LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+#   DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+#   THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+#   (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+#   OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 a AX | EY
-an AE N | AX N
-to T UW | T AX
-of AH V | AX V
-and AE N D | AX N D | AX N
-in IH N
-is IH Z
-it IH T
-it's IH T S
-on AA N
-at AE T | AX T
-was W AA Z | W AX Z
-for F AO R | F ER
-from F R AH M | F R AX M
-you Y UW | Y AX
-your Y AO R | Y ER
-he HH IY
-her HH ER
-his HH IH Z
-him HH IH M
-she SH IY
-we W IY
-they DH EY
-them DH EH M | DH AX M
-their DH EH R
-there DH EH R
-they're DH EH R
-there's DH EH R Z
-these DH IY Z
-those DH OW Z
-this DH IH S
-that DH AE T
-that's DH AE T S
-then DH EH N
-than DH AE N | DH AX N
-us AH S
-our AW ER | AA R
-are AA R | ER
-were W ER
-i AY
-i'll AY L
-i'm AY M
-i've AY V
-i'd AY D
-me M IY
-my M AY
-mine M AY N
-no N OW
-not N AA T
-now N AW
-know N OW
-knows N OW Z
-do D UW
-does D AH Z
-did D IH D
-done D AH N
-don't D OW N T
-doesn't D AH Z AX N T
-didn't D IH D AX N T
-can't K AE N T
-can K AE N | K AX N
-won't W OW N T
-will W IH L
-would W UH D
-could K UH D
-should SH UH D
-have HH AE V
-has HH AE Z
-had HH AE D
-been B IH N
-be B IY
-go G OW
-goes G OW Z
-going G OW IH NG
-gone G AO N
-get G EH T
-gets G EH T S
-got G AA T
-give G IH V
-gave G EY V
-let L EH T
-come K AH M
-came K EY M
-keep K IY P
-keeps K IY P S
-kept K EH P T
-up AH P
-down D AW N
-out AW T
-off AO F
-over OW V ER
-only OW N L IY
-who HH UW
-who's HH UW Z
-what W AH T
-what's W AH T S
-when W EH N
-where W EH R
-why W AY
-how HH AW
-here HH IH R
-hear HH IH R
-heard HH ER D
-all AO L
-always AO L W EY Z
-some S AH M
-something S AH M TH IH NG
-nothing N AH TH IH NG
-any EH N IY
-every EH V R IY
-everything EH V R IY TH IH NG
-nobody N OW B AA D IY
-anybody EH N IY B AA D IY
-one W AH N
-two T UW
-three TH R IY
-four F AO R
-five F AY V
-six S IH K S
-seven S EH V AX N
-eight EY T
-nine N AY N
-ten T EH N
-eleven IH L EH V AX N
-fifty F IH F T IY
-first F ER S T
-third TH ER D
-once W AH N S
-both B OW TH
-before B IH F AO R
-because B IH K AO Z
 about AX B AW T
-after AE F T ER
-again AX G EH N
-away AX W EY
 across AX K R AO S
-apart AX P AA R T
-back B AE K
-beside B IH S AY D
-inside IH N S AY D
-through TH R UW
-though DH OW
-until AX N T IH L
-why's W AY Z
-with W IH DH | W IH TH
-without W IH DH AW T
-want W AA N T
-wants W AA N T S
-watch W AA CH
-watching W AA CH IH NG
-water W AO T ER
-work W ER K
-works W ER K S
-world W ER L D
-wait W EY T
-waiting W EY T IH NG
-walk W AO K
-talked T AO K T
-talk T AO K
-say S EY
-says S EH Z
-said S EH D
-see S IY
-sea S IY
-seen S IY N
-sent S EH N T
-show SH OW
-shown SH OW N
-so S OW
-soon S UW N
-sorry S AA R IY
-tell T EH L
-thank TH AE NG K
-think TH IH NG K
-time T AY M
-too T UW
-true T R UW
-truth T R UW TH
-took T UH K
-take T EY K
-look L UH K
-looks L UH K S
-old OW L D
-new N UW
-young Y AH NG
-man M AE N
-man's M AE N Z
-men M EH N
-woman W UH M AX N
-women W IH M AX N
-boy B OY
-girl G ER L
-child CH AY L D
-grandpa G R AE N D P AA | G R AE M P AA
-grandma G R AE N D M AA | G R AE M AA
-uncle AH NG K AX L
-auntie AE N T IY
-father F AA DH ER
-mother M AH DH ER
-brother B R AH DH ER
-sister S IH S T ER
-friend F R EH N D
-friendly F R EH N D L IY
-city S IH T IY
-street S T R IY T
-stairs S T EH R Z
-stair S T EH R
-roof R UW F
-floor F L AO R
-floors F L AO R Z
-bottom B AA T AX M
-bridge B R IH JH
-tower T AW ER
-night N AY T
-tonight T AX N AY T
-tomorrow T AX M AA R OW
-today T AX D EY
-morning M AO R N IH NG
-evening IY V N IH NG
-year Y IH R
-years Y IH R Z
-day D EY
-days D EY Z
-week W IY K
-open OW P AX N
-pay P EY
-pays P EY Z
-parcel P AA R S AX L
-carry K AE R IY
-carries K AE R IY Z
-carried K AE R IY D
-ask AE S K
-asked AE S K T
-answer AE N S ER
-question K W EH S CH AX N
 add AE D
 adding AE D IH NG
-long L AO NG
-hold HH OW L D
-fine F AY N
-reach R IY CH
-move M UW V
-moved M UW V D
-right R AY T
-alright AO L R AY T
-arm AA R M
-cut K AH T
+again AX G EH N | AX G EY N
+agree AX G R IY
+ah AA
+air EH R
+all AO L
+along AX L AO NG
+also AO L S OW
+always AO L W EY Z | AO L W IY Z
+am AE M | EY EH M
+and AX N D | AE N D
+anything EH N IY TH IH NG
+anywhere EH N IY W EH R | EH N IY HH W EH R
+apart AX P AA R T
+are AA R | ER
+aren't AA R AX N T | AA R N T
+arguing AA R G Y UW IH NG
+aside AX S AY D
+ask AE S K
+asked AE S K T | AE S T
+at AE T
+auntie AE N T IY | AO N T IY
+away AX W EY
+back B AE K
+background B AE K G R AW N D
 bad B AE D
 badly B AE D L IY
-understand AH N D ER S T AE N D
-ahem AX HH EH M
-aaargh AA R
-aargh AA R
-argh AA R
-ah AA
-oh OW
-ugh AH G
-uh AH
-um AH M
-hey HH EY
-hmm HH M
-huh HH AH
-yes Y EH S
-yeah Y EH AX
-okay OW K EY
-please P L IY Z
-pleasure P L EH ZH ER
-measure M EH ZH ER
-usually Y UW ZH UW AX L IY
-vision V IH ZH AX N
-maybe M EY B IY
-key K IY
-rain R EY N
-fire F AY ER
-fires F AY ER Z
-numbers N AH M B ER Z
-number N AH M B ER
-checked CH EH K T
-change CH EY N JH
-sad S AE D
-tall T AO L
-sky S K AY
-pipes P AY P S
-rules R UW L Z
-ruled R UW L D
-simple S IH M P AX L
-speak S P IY K
-plainly P L EY N L IY
-hurt HH ER T
-hurts HH ER T S
-like L AY K
-noise N OY Z
-stick S T IH K
-eat IY T
-people P IY P AX L
-dragon D R AE G AX N
-nine's N AY N Z
-courier K UH R IY ER
-monorail M AA N OW R EY L
-lotus L OW T AX S
-birch B ER CH
-canoe K AX N UW
-slid S L IH D
-smooth S M UW DH
-planks P L AE NG K S
-glue G L UW
-sheet SH IY T
-dark D AA R K
-blue B L UW
-background B AE K G R AW N D
-easy IY Z IY
-depth D EH P TH
-well W EH L
-chicken CH IH K AX N
-leg L EH G
-rare R EH R
-dish D IH SH
-rice R AY S
-often AO F AX N
-served S ER V D
-round R AW N D
-bowls B OW L Z
-juice JH UW S
-lemons L EH M AX N Z
-makes M EY K S
-making M EY K IH NG
-punch P AH N CH
-box B AA K S
-thrown TH R OW N
-parked P AA R K T
-truck T R AH K
-hours AW ER Z
-steady S T EH D IY
-faced F EY S T
-face F EY S
-large L AA R JH
-size S AY Z
-stockings S T AA K IH NG Z
-hard HH AA R D
-sell S EH L
-sold S OW L D
-sun S AH N
-rose R OW Z
-rod R AA D
-used Y UW Z D
-useless Y UW S L AX S
-catch K AE CH
-pink P IH NG K
-salmon S AE M AX N
-source S AO R S
-huge HH Y UW JH
-river R IH V ER
-clear K L IH R
-spring S P R IH NG
-kick K IH K
 ball B AO L
-straight S T R EY T
+be B IY
+beauty B Y UW T IY
+bed B EH D
+before B IH F AO R | B IY F AO R
+bell B EH L
+bent B EH N T
+beside B IH S AY D | B IY S AY D
+big B IH G
+bind B AY N D
+birch B ER CH
+birth B ER TH
+blue B L UW
+boards B AO R D Z
+bonds B AA N D Z
+books B UH K S
+booth B UW TH
+boots B UW T S
+both B OW TH
+bottom B AA T AX M
+bought B AA T | B AO T
+bowls B OW L Z
+box B AA K S
+boy B OY
+boys B OY Z
+breaking B R EY K IH NG
+breeze B R IY Z
+bridge B R IH JH
+broke B R OW K
+broken B R OW K AX N
+button B AH T AX N
+by B AY
+came K EY M
+canoe K AX N UW
+careful K EH R F AX L
+carp K AA R P
+carries K AE R IY Z | K EH R IY Z
+carry K AE R IY | K EH R IY
+cat K AE T
+catch K AE CH
+chalk CH AA K | CH AO K
+chicken CH IH K AX N
+chicks CH IH K S
+chief CH IY F
+child CH AY L D
+child's CH AY L D Z
+circus S ER K AX S
+clear K L IH R
+climb K L AY M
+clock K L AA K
+closed K L OW Z D
+closely K L OW S L IY
+coat K OW T
+coins K OY N Z
+colt K OW L T
+come K AH M
+conductor K AX N D AH K T ER
+cooked K UH K T
+cool K UW L
+could K UH D
+count K AW N T
+counted K AW N T IH D | K AW N IH D | K AW N AX D
+counting K AW N T IH NG | K AW N IH NG
+courier K ER IY ER
+course K AO R S
+cow K AW
+crack K R AE K
+cracks K R AE K S
+crooked K R UH K AX D
+crowbar K R OW B AA R
+cup K AH P
+cushion K UH SH AX N
+dark D AA R K
+days D EY Z
+depth D EH P TH
+did D IH D
+dirty D ER T IY
+dish D IH SH
+distance D IH S T AX N S
+dive D AY V
+do D UW
+does D AH Z | D IH Z
+doesn't D AH Z AX N T | D AH Z AX N
+don't D OW N T | D OW N
+door D AO R
+down D AW N
+dragon D R AE G AX N
+drinks D R IH NG K S
+drug D R AH G
+early ER L IY
+easy IY Z IY
+eat IY T
+edge EH JH
+eighteen EY T IY N
+engineer EH N JH AX N IH R
+evening IY V N IH NG
+every EH V ER IY | EH V R IY
+everybody EH V R IY B AA D IY
+everyone EH V R IY W AH N
+face F EY S
+faced F EY S T
+failed F EY L D
+fall F AO L | F AA L
+far F AA R
+fast F AE S T
+father F AA DH ER
+feet F IY T
+fence F EH N S
+fifty F IH F T IY
+fighting F AY T IH NG
+fine F AY N | F IH N AX
+fire F AY ER | F AY R
+fires F AY ER Z | F AY R Z
+first F ER S T
+fish F IH SH
+flame F L EY M
+floor F L AO R
+flop F L AA P
 follow F AA L OW
+food F UW D
+fool F UW L
+for F AO R | F ER | F R ER
+forty F AO R T IY
+four F AO R
+frame F R EY M
+free F R IY
+friend F R EH N D
+friendly F R EH N D L IY | F R EH N L IY
+frighten F R AY T AX N
+frightens F R AY T AX N Z
+from F R AH M
+frosty F R AO S T IY
+fudge F AH JH
+full F UH L
+gang G AE NG
+gap G AE P
+garden G AA R D AX N
+gas G AE S
+gate G EY T
+gauge G EY JH
+gave G EY V
+get G EH T | G IH T
+girl G ER L
+give G IH V
+glass G L AE S
+glue G L UW
+glues G L UW Z
+gnawed N AO D
+go G OW
+goes G OW Z
+going G OW IH NG | G OW IH N
+goldfish G OW L D F IH SH
+gone G AO N
+good G UH D | G IH D
+got G AA T
+grandpa G R AE N D P AA
+grandpa's G R AE N P AA Z
+grass G R AE S
+grease G R IY S
+guess G EH S
+hailed HH EY L D
+half HH AE F
+hand HH AE N D
+hand's HH AE N D Z
+hang HH AE NG
+hard HH AA R D
+has HH AE Z | HH AX Z
+have HH AE V
+he HH IY
+hear HH IY R
+heat HH IY T
+heavy HH EH V IY
+held HH EH L D
 help HH EH L P
 helps HH EH L P S
-feet F IY T
-pot P AA T
-tea T IY
+her HH ER
+here HH IY R
+hey HH EY
+hill HH IH L
+him HH IH M | IH M
+his HH IH Z
+hiss HH IH S
+hoist HH OY S T
+hold HH OW L D
+holding HH OW L D IH NG
+holds HH OW L D Z
+hole HH OW L
+home HH OW M
+hook HH UH K
+hop HH AA P
+hot HH AA T
+hours AW ER Z | AW R Z
+how HH AW
+huge HH Y UW JH | Y UW JH
+hundred HH AH N D R AX D | HH AH N D R IH D | HH AH N ER D | HH AH N D ER D
+hung HH AH NG
+i AY
+i'll AY L
+i'm AY M | AX M
+i've AY V
+if IH F
+in IH N
+indoors IH N D AO R Z
+inside IH N S AY D
+is IH Z
+isn't IH Z AX N T | IH Z AX N
+it IH T
+it's IH T S
+joy JH OY
+juice JH UW S
+jump JH AH M P
+keep K IY P
+keeps K IY P S
+kept K EH P T | K AE P T
+key K IY
+kick K IH K
+kind K AY N D
+king K IH NG
+kitchen K IH CH AX N
+kittens K IH T AX N Z
+know N OW
+lack L AE K
+lake L EY K
+lamp L AE M P
+landing L AE N D IH NG
+lanterns L AE N T ER N Z
+large L AA R JH
+last L AE S T | L AE S
+lay L EY
+lazy L EY Z IY
+leads L IY D Z
+lean L IY N
+leans L IY N Z
+leave L IY V
+left L EH F T
+leg L EH G
+lemons L EH M AX N Z
+less L EH S
+let L EH T
+level L EH V AX L
+lift L IH F T
+like L AY K
+liked L AY K T
+limp L IH M P
+line L AY N
+lit L IH T
+lives L IH V Z | L AY V Z
+living L IH V IH NG
+load L OW D
+long L AO NG
+look L UH K
+looking L UH K IH NG
+lost L AO S T
+loud L AW D
+ma M AA
+main M EY N
+makes M EY K S
+making M EY K IH NG
+man M AE N
+man's M AE N Z
+many M EH N IY
+march M AA R CH
+market M AA R K AX T | M AA R K IH T
+masks M AE S K S
+maybe M EY B IY
+maze M EY Z
+me M IY
+meal M IY L
+measure M EH ZH ER
+meet M IY T
+mend M EH N D
+mesh M EH SH
+mind M AY N D
+minute M IH N AX T | M AY N UW T | M AY N Y UW T
+moment M OW M AX N T
+money M AH N IY
+month M AH N TH
+more M AO R
+morning M AO R N IH NG
+mouse M AW S
+move M UW V
+moved M UW V D
+my M AY
+near N IH R
+need N IY D
+needle N IY D AX L
+never N EH V ER
+new N UW | N Y UW
+next N EH K S T | N EH K S
+nicely N AY S L IY
+night N AY T
+nine N AY N
+nineteen N AY N T IY N
+no N OW
+nobody N OW B AA D IY | N OW B AX D IY
+not N AA T
+note N OW T
+nothing N AH TH IH NG
+now N AW
+numbers N AH M B ER Z
+of AH V
+off AO F
+office AO F IH S
+often AO F AX N | AO F T AX N
+oh OW
+oiled OY L D
+old OW L D
+on AA N | AO N
+once W AH N S
+one W AH N
+only OW N L IY
+open OW P AX N
+opera AA P R AX
+or AO R | ER
+out AW T
+over OW V ER
+own OW N
+paid P EY D
+painted P EY N T IH D
+pang P AE NG
+pants P AE N T S
+paper P EY P ER
+parcel P AA R S AX L
+parked P AA R K T
 pass P AE S
 passed P AE S T
 past P AE S T
-smoky S M OW K IY
-lack L AE K
-flame F L EY M
-heat HH IY T
-soft S AO F T
-cushion K UH SH AX N
-broke B R OW K
-fall F AO L
-salt S AO L T
-breeze B R IY Z
-booth B UW TH
-bonds B AA N D Z
-small S M AO L
-pup P AH P
-gnawed N AO D
-hole HH OW L
-sock S AA K
-fish F IH SH
-twisted T W IH S T AX D
-turned T ER N D
-bent B EH N T
-hook HH UH K
-press P R EH S
-pants P AE N T S
-sew S OW
-button B AH T AX N
-vest V EH S T
-swan S W AA N
-dive D AY V
-far F AA R
-short SH AO R T
-perfect P ER F AX K T
-beauty B Y UW T IY
-view V Y UW
-stunned S T AH N D
-swam S W AE M
-tank T AE NG K
-purse P ER S
-full F UH L
-trash T R AE SH
-colt K OW L T
-reared R IH R D
-threw TH R UW
-rider R AY D ER
-snowed S N OW D
-rained R EY N D
-hailed HH EY L D
-same S EY M
-read R IY D
-verse V ER S
-loud L AW D
-hoist HH OY S T
-load L OW D
-left L EH F T
-shoulder SH OW L D ER
-winding W AY N D IH NG
 path P AE TH
-lake L EY K
-note N OW T
-closely K L OW S L IY
-gas G AE S
-wipe W AY P
-grease G R IY S
-dirty D ER T IY
-mend M EH N D
-coat K OW T
-wrist R IH S T
-strained S T R EY N D
-hung HH AH NG
-limp L IH M P
-stray S T R EY
-cat K AE T
-birth B ER TH
-kittens K IH T AX N Z
-response R IH S P AA N S
-meal M IY L
-cooked K UH K T
-bell B EH L
-rang R AE NG
-joy JH OY
-living L IH V IH NG
-king K IH NG
-state S T EY T
-early ER L IY
-ship SH IH P
-torn T AO R N
-sharp SH AA R P
-reef R IY F
-sickness S IH K N AX S
-home HH OW M
-wide W AY D
-road R OW D
-shimmered SH IH M ER D
-hot HH AA T
-lazy L EY Z IY
-cow K AW
-lay L EY
-cool K UW L
-grass G R AE S
-lift L IH F T
-square S K W EH R
-stone S T OW N
-fence F EH N S
-rope R OW P
-bind B AY N D
-books B UH K S
-hop HH AA P
-plunge P L AH N JH
-gang G AE NG
-drug D R AH G
-store S T AO R
-mesh M EH SH
-wire W AY ER
-chicks CH IH K S
-frosty F R AO S T IY
-air EH R
-crooked K R UH K AX D
-maze M EY Z
-failed F EY L D
-fool F UW L
-mouse M AW S
-fast F AE S T
-leads L IY D Z
-wrong R AO NG
-sums S AH M Z
-flop F L AA P
-very V EH R IY
-start S T AA R T
-saw S AO
-tool T UW L
-boards B AO R D Z
-wagon W AE G AX N
-oiled OY L D
-wheels W IY L Z
-march M AA R CH
-soldiers S OW L JH ER Z
-next N EH K S T
-hill HH IH L
-cup K AH P
-sugar SH UH G ER
-sweet S W IY T
-fudge F AH JH
+pay P EY
+pays P EY Z
+pear P EH R
+people P IY P AX L
+perfect P ER F EH K T | P ER F IH K T
+pink P IH NG K
 place P L EY S
-rosebush R OW Z B UH SH
-near N IH R
+planks P L AE NG K S
+please P L IY Z
+pleasure P L EH ZH ER
+plunge P L AH N JH
+points P OY N T S
 porch P AO R CH
-steps S T EH P S
-lost L AO S T
-lives L AY V Z
+pork P AO R K
+pot P AA T
+praise P R EY Z
+press P R EH S
+pretty P R IH T IY
+problem P R AA B L AX M
+prove P R UW V
+punch P AH N CH
+pup P AH P
+purse P ER S
+quick K W IH K
+quiet K W AY AX T
+quite K W AY T
 raging R EY JH IH NG
-storm S T AO R M
+rain R EY N
+rained R EY N D
+rang R AE NG
+rare R EH R
+rat R AE T
+rats R AE T S
+reach R IY CH
+read R EH D | R IY D
+reared R IH R D
+red R EH D
+reef R IY F
+rent R EH N T
+response R IH S P AA N S | R IY S P AA N S
+rice R AY S
+rider R AY D ER
+rides R AY D Z
+right R AY T
+rim R IH M
+river R IH V ER
+road R OW D
+rod R AA D
+roof R UW F | R UH F
+rope R OW P
+rose R OW Z
+rosebush R OW Z B UH SH
+round R AW N D
+row R OW
+ruled R UW L D
+ruler R UW L ER
+run R AH N
+running R AH N IH NG
+safe S EY F
+said S EH D
+salmon S AE M AX N
+salt S AO L T
+same S EY M
+saw S AO
+say S EY
+says S EH Z | S IH Z
+sea S IY
+see S IY
+seen S IY N
+sell S EH L
+sent S EH N T
+served S ER V D
+settle S EH T AX L
+seven S EH V AX N
+seventeen S EH V AX N T IY N
+sew S OW
+sharp SH AA R P
+she SH IY
+she's SH IY Z
+sheet SH IY T
+shimmered SH IH M ER D
+ship SH IH P
+shop SH AA P
+short SH AO R T
+should SH UH D
+shoulder SH OW L D ER
+shout SH AW T
+show SH OW
+shut SH AH T
+sickness S IH K N AX S
 side S AY D
-circus S ER K AX S
 since S IH N S
+sit S IH T
+sixteen S IH K S T IY N
+sixty S IH K S T IY
+size S AY Z
+slid S L IH D
+small S M AO L
+smashing S M AE SH IH NG
+smoky S M OW K IY
+smooth S M UW DH
+snap S N AE P
+snaps S N AE P S
+snowed S N OW D
+so S OW
+sock S AA K
+soft S AA F T | S AO F T
+sold S OW L D
+soldiers S OW L JH ER Z
+somebody S AH M B AA D IY | S AH M B AX D IY
+somebody's S AH M B AA D IY Z
+something S AH M TH IH NG
+sound S AW N D
+source S AO R S
+spill S P IH L
+split S P L IH T
+spring S P R IH NG | S P ER IH NG
+square S K W EH R
+stair S T EH R
+stairs S T EH R Z
+start S T AA R T
+starting S T AA R T IH NG
+state S T EY T
+steady S T EH D IY
+steamed S T IY M D
+step S T EH P
+steps S T EH P S
+still S T IH L
+stockings S T AA K IH NG Z
+stone S T OW N
+stopped S T AA P T
+stopping S T AA P IH NG
+store S T AO R
+storm S T AO R M
+straight S T R EY T
+strained S T R EY N D
+stray S T R EY
+street S T R IY T
+stuck S T AH K
+stunned S T AH N D
+sugar SH UH G ER
+sums S AH M Z
+sun S AH N
+surprised S ER P R AY Z D | S AX P R AY Z D
+swam S W AE M
+swan S W AA N | S W AO N
+sweet S W IY T
+table T EY B AX L
+take T EY K
+talked T AO K T
+tall T AO L
+tank T AE NG K
+tea T IY
+teas T IY Z
+tell T EH L
+than DH AE N | DH AX N
+thank TH AE NG K
+that DH AE T | DH AX T
+that's DH AE T S
+the DH AX | DH AH | DH IY
+their DH EH R
+them DH EH M | DH AX M
+then DH EH N
+there DH EH R
+there's DH EH R Z
+these DH IY Z
+they DH EY
+they're DH EH R
 things TH IH NG Z
+thinking TH IH NG K IH NG
+third TH ER D
+this DH IH S
+three TH R IY
+threw TH R UW
+throat TH R OW T
+through TH R UW
+throw TH R OW
+thrown TH R OW N
+to T UW | T IH | T AX
+today T AX D EY | T UW D EY
+told T OW L D
+tomorrow T AX M AA R OW | T UW M AA R OW
+too T UW
+took T UH K
+tool T UW L
+top T AA P | T AO P
+torn T AO R N
+touch T AH CH
+tower T AW ER
+train T R EY N
+trash T R AE SH
+truck T R AH K
+trunk T R AH NG K
+trunks T R AH NG K S
+turned T ER N D
+twelve T W EH L V
+twisted T W IH S T IH D
+two T UW
+umbrella AX M B R EH L AX | AH M B R EH L AX
+uncle AH NG K AX L
+under AH N D ER
+up AH P
+us AH S | Y UW EH S
+used Y UW Z D
+useless Y UW S L AX S
+usually Y UW ZH AX W AX L IY | Y UW ZH AX L IY
+vein V EY N
+verse V ER S
+very V EH R IY
+vest V EH S T
+view V Y UW
+vision V IH ZH AX N
+visors V AY Z ER Z
+wagon W AE G AX N
+wait W EY T
+walk W AO K | W AA K
+walking W AO K IH NG
+wall W AO L
+want W AA N T | W AO N T
+wants W AA N T S | W AO N T S
+ward W AO R D
+was W AA Z | W AX Z
+wasn't W AA Z AX N T | W AH Z AX N T
+watching W AA CH IH NG
 way W EY
-never N EH V ER
-everyone EH V R IY W AH N
-mind M AY N D
-last L AE S T
-or AO R | ER
+we W IY
+we'd W IY D
+weather W EH DH ER
+week W IY K
+weighs W EY Z
+well W EH L
+went W EH N T
+were W ER
+west W EH S T
+what W AH T | HH W AH T
+wheels W IY L Z | HH W IY L Z
+when W EH N | HH W EH N | W IH N | HH W IH N
+where W EH R | HH W EH R
+who HH UW
+who's HH UW Z
+whoever HH UW EH V ER
+whole HH OW L
+why W AY | HH W AY
+wide W AY D
+width W IH D TH
+will W IH L | W AX L
+winch W IH N CH
+wind W AY N D | W IH N D
+winding W AY N D IH NG
+wipe W AY P
+wiped W AY P T
+wire W AY ER | W AY R
+with W IH DH | W IH TH
+woman W UH M AX N
+won't W OW N T
+word W ER D
+work W ER K
+works W ER K S
+worse W ER S
+would W UH D
+wrist R IH S T
+wrong R AO NG
+yard Y AA R D
+year Y IH R
+years Y IH R Z | Y ER Z
+yet Y EH T
+you Y UW
+you're Y UH R | Y UW R
+young Y AH NG
+your Y AO R | Y UH R

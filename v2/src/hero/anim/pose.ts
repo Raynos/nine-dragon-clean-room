@@ -248,7 +248,7 @@ export class Solver {
         const b = rig.finger(s, f, k);
         let ang: number;
         if (f === 0) ang = (k === 0 ? 0.5 : k === 1 ? 0.55 : 0.8) * h.thumb;
-        else ang = (k === 0 ? 1.35 : k === 1 ? 1.6 : 1.05) * clamp(h.curl * (1 + 0.1 * (f - 2)), 0, 1.05);
+        else ang = (k === 0 ? 1.35 : k === 1 ? 1.6 : 1.05) * clamp(h.curl * (0.86 + 0.1 * (f - 1)), 0, 1.05);
         _q.setFromAxisAngle(_d.set(1, 0, 0), -ang);
         if (k === 0 && f > 0 && h.spread) _q.multiply(_q2.setFromAxisAngle(_d.set(0, 0, 1), (f - 2.5) * -0.14 * h.spread * SX[s]));
         localQ[b].copy(rig.localQ[b]).multiply(_q);

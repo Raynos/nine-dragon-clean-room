@@ -47,7 +47,9 @@ export class ClothGeo {
       const e = 0.02;
       at(Math.min(maxC, cu + e), rv, b); const mu = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) / e || 1;
       at(cu, Math.min(maxR, rv + e), b); const mv = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) / e || 1;
-      const su = (off(cu + e, rv) - off(cu - e, rv)) / (2 * e * mu), sv = (off(cu, rv + e) - off(cu, rv - e)) / (2 * e * mv);
+      // (asked only inside the sheet: an offset may be a root or a power of its place, and off the edge that is not a number)
+      const u0 = Math.max(0, cu - e), u1 = Math.min(maxC, cu + e), v0 = Math.max(0, rv - e), v1 = Math.min(maxR, rv + e);
+      const su = (off(u1, rv) - off(u0, rv)) / ((u1 - u0) * mu || 1), sv = (off(cu, v1) - off(cu, v0)) / ((v1 - v0) * mv || 1);
       at(cu, rv, a);
       this.pos.push(a[0], a[1], a[2]);
       this.aCloth.push(cu, rv + row0, off(cu, rv) + side * o.thick * 0.5, ext);

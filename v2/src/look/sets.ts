@@ -107,9 +107,63 @@ export function temple(look: Look, chunk: KitChunk, x: number, y: number, z: num
   g.box(3.4, 1.0, 1.0, 0, 1.4, -D + 1.3);
   g.hex(C.gold).surf(S.gold);
   g.box(3.5, 0.06, 1.1, 0, 1.93, -D + 1.3);
-  g.sphere(0.42, 0, 2.55, -D + 1.1, 10, 7, 1.25);
-  g.sphere(0.24, 0, 3.22, -D + 1.1, 9, 6);
-  g.cyl(0.6, 0.5, 0.22, 10, 0, 1.96, -D + 1.1);
+  // the Earth God, seated: gilt robe, an official's cap with its two wings, a white beard, a staff
+  const gz = -D + 1.1;
+  g.lathe([[0.62, 1.96], [0.66, 2.1], [0.5, 2.5], [0.4, 2.95], [0.3, 3.1], [0.12, 3.16]], 12, 0, 0, gz);
+  g.sphere(0.3, -0.3, 2.42, gz + 0.42, 7, 5, 0.7); g.sphere(0.3, 0.3, 2.42, gz + 0.42, 7, 5, 0.7);
+  g.tube([V3(-0.38, 3.0, gz), V3(-0.52, 2.7, gz + 0.25), V3(-0.3, 2.56, gz + 0.5)], 0.1, 6, true);
+  g.tube([V3(0.38, 3.0, gz), V3(0.52, 2.7, gz + 0.25), V3(0.34, 2.6, gz + 0.5)], 0.1, 6, true);
+  g.hex(0xd9a47c).surf(S.paper);
+  g.sphere(0.21, 0, 3.36, gz + 0.02, 10, 7, 1.1);
+  g.hex(0xe8e4d8).surf(S.paper);
+  g.cyl(0.13, 0.02, 0.34, 7, 0, 2.92, gz + 0.19, 'y', false);
+  g.hex(0x141210).surf(S.lacquer);
+  g.box(0.36, 0.16, 0.3, 0, 3.6, gz); g.box(0.24, 0.14, 0.2, 0, 3.74, gz - 0.04);
+  g.box(0.3, 0.05, 0.03, -0.32, 3.6, gz - 0.1); g.box(0.3, 0.05, 0.03, 0.32, 3.6, gz - 0.1);
+  g.hex(C.timberDark).surf(S.timber);
+  g.cyl(0.025, 0.025, 1.5, 5, 0.56, 1.96, gz + 0.46, 'y', false);
+  g.hex(C.gold).surf(S.gold);
+  g.sphere(0.07, 0.56, 3.5, gz + 0.46, 6, 4); g.sphere(0.09, -0.3, 2.62, gz + 0.52, 6, 4, 0.6);
+  // his throne's back and the offerings: oranges in pyramids, a pot of joss sticks
+  g.hex(C.cinnabarDeep).surf(S.lacquer);
+  g.box(1.5, 1.9, 0.12, 0, 2.9, gz - 0.42);
+  g.hex(C.gold).surf(S.gold);
+  g.box(1.62, 0.1, 0.16, 0, 3.9, gz - 0.42); g.box(0.1, 1.9, 0.16, -0.78, 2.9, gz - 0.42); g.box(0.1, 1.9, 0.16, 0.78, 2.9, gz - 0.42);
+  for (const ox of [-1.25, 1.25]) {
+    g.hex(0xd9d4c8).surf(S.tile); g.cyl(0.2, 0.12, 0.06, 10, ox, 1.96, gz + 0.62);
+    g.hex(0xe07a16).surf(S.paintedMetal);
+    for (const [ax, ay, az] of [[-0.08, 0, 0], [0.08, 0, 0], [0, 0, 0.09], [0, 0, -0.09], [0, 0.1, 0]]) g.sphere(0.07, ox + ax, 2.08 + ay, gz + 0.62 + az, 6, 4);
+  }
+  g.hex(C.bronze).surf(S.bareMetal);
+  g.cyl(0.16, 0.12, 0.16, 9, 0, 1.96, gz + 0.72);
+  g.hex(0x7a2018).surf(S.timber);
+  for (let i = 0; i < 5; i++) g.cyl(0.006, 0.006, 0.32, 3, (i - 2) * 0.04, 2.1, gz + 0.72 + (i % 2) * 0.03, 'y', false);
+  // carving and gilding: a corbel each side of every column, drip tiles along the eave, beasts down the hips
+  g.hex(C.gold).surf(S.gold);
+  for (const cx of [-4.6, -1.7, 1.7, 4.6]) for (const sx of [-1, 1]) {
+    if (Math.abs(cx + sx * 0.8) > 5.2) continue;
+    g.tube([V3(cx + sx * 0.22, 4.25, D - 0.2), V3(cx + sx * 0.5, 4.55, D - 0.2), V3(cx + sx * 0.6, 4.86, D - 0.2), V3(cx + sx * 1.05, 4.98, D - 0.2)], 0.055, 5, true);
+    g.sphere(0.09, cx + sx * 0.62, 4.6, D - 0.2, 6, 4);
+  }
+  for (let i = -19; i <= 19; i++) { g.hex(i % 2 ? C.gold : C.jadeTile).surf(i % 2 ? S.gold : S.tile); g.cyl(0.1, 0.1, 0.05, 8, i * 0.36, 6.02 + Math.pow(Math.abs(i) / 19, 3) * 1.0, D + 1.68, 'z'); }
+  g.hex(C.gold).surf(S.gold);
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) for (let i = 1; i <= 4; i++) {
+    const t = i / 5.5;
+    g.sphere(0.12, sx * (W + 1.7 - (W + 1.7 - 3.2) * t) * 0.98, 6.0 + 2.3 * (0.3 * t + 0.7 * t * t) + 0.22 + Math.pow(1 - t, 2) * 0.9, sz * (D + 1.7) * (1 - t) * 0.98, 6, 4, 1.3);
+  }
+  // two dragons on the top ridge, facing the pearl
+  for (const sx of [-1, 1]) {
+    g.hex(C.jadeTile).surf(S.tile);
+    g.tube([V3(sx * 2.0, 10.75, 0), V3(sx * 1.6, 11.15, 0), V3(sx * 1.2, 10.85, 0), V3(sx * 0.85, 11.2, 0), V3(sx * 0.5, 11.05, 0)], 0.09, 6, true);
+    g.hex(C.gold).surf(S.gold);
+    g.sphere(0.13, sx * 0.44, 11.07, 0, 6, 4, 0.8, 1.3); g.box(0.05, 0.16, 0.03, sx * 0.5, 11.22, 0.06); g.box(0.05, 0.16, 0.03, sx * 0.5, 11.22, -0.06);
+  }
+  // a stone balustrade along the plinth's front, either side of the steps
+  g.hex(C.stone).surf(S.stone);
+  for (const sx of [-1, 1]) {
+    for (let i = 0; i < 4; i++) { g.post(0.16, 0.75, 0.16, sx * (3.2 + i * 1.0), 0.9, D + 0.7); g.sphere(0.1, sx * (3.2 + i * 1.0), 1.72, D + 0.7, 6, 4); }
+    g.box(3.0, 0.1, 0.12, sx * 4.7, 1.5, D + 0.7); g.box(3.0, 0.3, 0.08, sx * 4.7, 1.15, D + 0.7);
+  }
   g.hex(C.cinnabar).surf(S.lacquer);
   g.box(2.6, 2.6, 0.12, 0, 3.4, -D + 0.55);
   for (const sx of [-1.2, -0.8, 0.8, 1.2]) {
@@ -131,13 +185,20 @@ export function temple(look: Look, chunk: KitChunk, x: number, y: number, z: num
   g.hex(C.gold).surf(S.gold);
   g.sphere(0.26, 0, 10.95, 0, 9, 6);
   for (const sx of [-1, 1]) g.tube([V3(sx * 2.4, 10.6, 0), V3(sx * 2.7, 11.0, 0), V3(sx * 2.5, 11.4, 0), V3(sx * 2.2, 11.5, 0)], 0.1, 5, true);
-  // stone lions on pedestals, either side of the steps
+  // stone lions on pedestals, either side of the steps: haunches down, chest up, a mane of curls, a ball under one paw
   for (const sx of [-1, 1]) {
+    const lx = sx * 3.9, lz = D + 2.3;
     g.hex(C.stone).surf(S.stone);
-    g.box(0.9, 0.8, 1.2, sx * 3.9, 0.4, D + 2.3, NY);
-    g.sphere(0.42, sx * 3.9, 1.25, D + 2.2, 9, 6, 1.05, 0.9, 1.25);
-    g.sphere(0.3, sx * 3.9, 1.8, D + 2.55, 9, 6);
-    g.box(0.16, 0.5, 0.16, sx * 3.9 - 0.18, 1.05, D + 2.75); g.box(0.16, 0.5, 0.16, sx * 3.9 + 0.18, 1.05, D + 2.75);
+    g.box(1.0, 0.16, 1.4, lx, 0.08, lz, NY); g.box(0.84, 0.62, 1.24, lx, 0.47, lz, NY); g.box(1.0, 0.12, 1.4, lx, 0.84, lz);
+    g.sphere(0.36, lx, 1.22, lz - 0.26, 9, 6, 0.9, 1.0, 1.15);          // haunches
+    g.sphere(0.3, lx, 1.42, lz + 0.12, 9, 6, 1.25, 0.95, 0.9);          // chest
+    g.sphere(0.25, lx, 1.92, lz + 0.26, 9, 6);                          // head
+    g.box(0.22, 0.16, 0.2, lx, 1.84, lz + 0.5);                         // muzzle
+    for (let k = 0; k < 9; k++) { const a = (k / 9) * Math.PI * 2; g.sphere(0.085, lx + Math.cos(a) * 0.24, 1.94 + Math.sin(a) * 0.24, lz + 0.14, 5, 4); }
+    for (const ex of [-0.13, 0.13]) g.sphere(0.06, lx + ex, 2.16, lz + 0.26, 5, 4);
+    for (const px of [-0.2, 0.2]) { g.post(0.14, 0.62, 0.16, lx + px, 0.9, lz + 0.36); g.box(0.16, 0.08, 0.24, lx + px, 0.94, lz + 0.46); }
+    g.sphere(0.15, lx + sx * 0.2, 1.06, lz + 0.5, 7, 5);                // the ball
+    g.tube([V3(lx, 1.2, lz - 0.6), V3(lx, 1.55, lz - 0.72), V3(lx, 1.8, lz - 0.6)], 0.07, 5, true); // tail
   }
   // the incense burner out front
   g.hex(C.stoneDark).surf(S.stone);
@@ -157,6 +218,8 @@ export function temple(look: Look, chunk: KitChunk, x: number, y: number, z: num
   chunk.addGeo(m, base, 0, [1, 1, 1], 'mesh');
   // the plaque, lanterns under the eave, and the hall's own light
   look.sign(chunk, 'temple', P(0, 4.45, D + 0.02), 0.78, { depth: 0.1 });
+  look.sign(chunk, 'couplet-a', P(1.7, 2.9, D + 0.08), 2.2, { depth: 0.05, lamp: false });
+  look.sign(chunk, 'couplet-b', P(-1.7, 2.9, D + 0.08), 2.2, { depth: 0.05, lamp: false });
   for (const lx of [-4.6, -1.7, 1.7, 4.6]) chunk.add('lantern', P(lx, 5.05, D + 0.75), Math.abs(lx) * 0.13 % 1);
   for (const lx of [-5.9, 5.9]) chunk.add('lantern', P(lx, 5.6, D + 1.2), 0.61);
   const a = world(0, 3.6, -D + 2.0), b = world(-3, 3.9, 0), c = world(3, 3.9, 0);
@@ -191,24 +254,34 @@ export function bountyWall(look: Look, chunk: KitChunk, x: number, y: number, z:
   g.box(w - 0.1, 0.06, 0.4, 0, 0.62, -0.1);
   g.hex(C.stone).surf(S.stone);
   g.box(w + 0.6, 0.18, 1.6, 0, 0.09, 0, NY);
-  // posters: paper sheets, each with its ink portrait block and a red seal
+  // posters: a heading, a face in ink, the price, a red seal. The words are signs; the faces are cut from ink.
+  const heads: [string, number, number, number, number][] = [];
   let px = -w / 2 + 0.35;
   while (px < w / 2 - 0.5) {
-    const pw = r.range(0.42, 0.62), ph = r.range(0.6, 0.85);
+    const pw = r.range(0.44, 0.6), ph = r.range(0.66, 0.86);
     for (let row = 0; row < 2; row++) {
-      if (r.chance(0.12)) continue;
-      const cy = 1.3 + row * 0.95 + r.range(-0.06, 0.06), tilt = r.range(-0.06, 0.06);
-      g.at(px + pw / 2, cy, -0.25 + row * 0.004, 0, 0, tilt);
-      g.hex(r.chance(0.5) ? C.paper : C.paperOld).surf(S.paper);
+      if (r.chance(0.1)) continue;
+      const cy = 1.3 + row * 0.95 + r.range(-0.05, 0.05), tilt = r.range(-0.05, 0.05), cx = px + pw / 2, z = -0.25 + row * 0.004;
+      const old = r.chance(0.4);
+      g.at(cx, cy, z, 0, 0, tilt);
+      g.hex(old ? C.paperOld : C.paper).surf(S.paper);
       g.rectZ(-pw / 2, -ph / 2, pw / 2, ph / 2, 0);
-      g.hex(0x2a2622).surf(S.paper);
-      g.rectZ(-pw * 0.3, -ph * 0.05, pw * 0.3, ph * 0.38, 0.003);
-      for (let l = 0; l < 3; l++) g.rectZ(-pw * 0.32, -ph * 0.2 - l * 0.07, pw * (0.1 + r() * 0.2), -ph * 0.2 - l * 0.07 + 0.025, 0.003);
+      // the bust: shoulders, neck, head, and a hat, a topknot or a scar's patch
+      g.hex(0x1d1a17).surf(S.paper);
+      const hy = ph * 0.1, hr = pw * 0.15;
+      g.quad(V3(-pw * 0.3, hy - hr * 2.3, 0.003), V3(pw * 0.3, hy - hr * 2.3, 0.003), V3(pw * 0.16, hy - hr * 1.2, 0.003), V3(-pw * 0.16, hy - hr * 1.2, 0.003));
+      g.cyl(hr, hr, 0.002, 10, 0, hy, 0.003, 'z');
+      const kind = r.int(0, 3);
+      if (kind === 0) g.quad(V3(-hr * 1.8, hy + hr * 0.5, 0.004), V3(hr * 1.8, hy + hr * 0.5, 0.004), V3(hr * 0.2, hy + hr * 1.7, 0.004), V3(-hr * 0.2, hy + hr * 1.7, 0.004));
+      else if (kind === 1) g.cyl(hr * 0.4, hr * 0.4, 0.002, 7, 0, hy + hr * 1.15, 0.004, 'z');
+      else if (kind === 2) { g.hex(old ? C.paperOld : C.paper).surf(S.paper); g.rectZ(-hr * 0.7, hy - hr * 0.1, hr * 0.1, hy + hr * 0.25, 0.005); }
       g.hex(0xa81a12).surf(S.paper);
-      g.rectZ(pw * 0.16, -ph * 0.42, pw * 0.36, -ph * 0.42 + pw * 0.2, 0.004);
+      g.rectZ(pw * 0.2, -ph * 0.46, pw * 0.38, -ph * 0.46 + pw * 0.18, 0.004);
       g.pop();
+      heads.push([old ? 'poster-missing' : r.chance(0.5) ? 'poster-reward' : 'poster-wanted', cx, cy + ph * 0.36, z + 0.006, pw * 0.2]);
+      if (!old) heads.push(['poster-silver', cx - pw * 0.08, cy - ph * 0.38, z + 0.006, pw * 0.12]);
     }
-    px += pw + r.range(0.03, 0.12);
+    px += pw + r.range(0.03, 0.1);
   }
   // a small tiled roof
   g.at(0, h + 0.55, 0);
@@ -217,6 +290,7 @@ export function bountyWall(look: Look, chunk: KitChunk, x: number, y: number, z:
   chunk.addGeo(g, base, 0.71);
   const P = (lx: number, ly: number, lz: number, ry = 0) => new THREE.Matrix4().multiplyMatrices(base, xform(lx, ly, lz, ry));
   look.sign(chunk, 'bounty', P(0, h + 0.02, 0.62), 0.5, { depth: 0.06 });
+  for (const [id, hx, hy, hz, hh] of heads) look.sign(chunk, id, P(hx, hy, hz), hh, { depth: 0.004, lamp: false });
   chunk.add('bulb', P(-1.4, h + 0.1, 0.75), 0.3);
   chunk.add('bulb', P(1.4, h + 0.1, 0.75), 0.6);
   chunk.add('crate', P(-2.0, 0.18, 0.5, 0.3), 0.2, { tint: [0.7, 0.2, 0.15] });
@@ -315,11 +389,20 @@ export function monorailTrain(): Geo {
     g.hex(0x2a2c30).surf(S.bareMetal);
     g.box(L - 1, 0.6, w + 0.3, x0 + L / 2, 0.0, 0);
     g.box(L * 0.6, 0.3, w * 0.6, x0 + L / 2, h + 0.4, 0);
-    // the windows are the light
-    for (const sz of [-1, 1]) for (let i = 0; i < 6; i++) {
-      g.color(2.6, 2.3, 1.7).surf(S.emissive);
-      g.box(1.5, 1.0, 0.03, x0 + 1.4 + i * 2.05, 2.1, sz * (w / 2 + 0.012), sz > 0 ? NZ : PZ);
+    // a strip of windows each side: lit glass between posts, two doors, heads and seat backs against the light
+    for (const sz of [-1, 1]) {
+      const zf = sz * (w / 2 + 0.012), skip = sz > 0 ? NZ : PZ;
+      g.color(2.3, 2.0, 1.45).surf(S.emissive);
+      g.box(L - 1.0, 0.95, 0.03, x0 + L / 2, 2.1, zf, skip);
+      g.hex(0xb9b6ab).surf(S.paintedMetal);
+      for (let i = 0; i <= 12; i++) g.box(i % 4 === 0 ? 0.3 : 0.07, 1.0, 0.05, x0 + 0.5 + i * ((L - 1.0) / 12), 2.1, zf, skip);
+      g.box(L - 1.0, 0.05, 0.05, x0 + L / 2, 2.3, zf, skip);
+      for (const dx of [L * 0.27, L * 0.73]) { g.hex(0x8c1a10).surf(S.paintedMetal); g.box(1.3, 2.1, 0.045, x0 + dx, 1.5, zf, skip); g.color(2.0, 1.8, 1.3).surf(S.emissive); g.box(0.44, 0.9, 0.05, x0 + dx - 0.3, 2.05, zf, skip); g.box(0.44, 0.9, 0.05, x0 + dx + 0.3, 2.05, zf, skip); }
+      g.hex(0x0c0c0e).surf(S.rubber);
+      for (let i = 0; i < 9; i++) { const hx = x0 + 1.0 + i * 1.3 + (i * 7 % 3) * 0.2; g.sphere(0.13, hx, 1.98 + (i % 3) * 0.06, zf + sz * 0.02, 6, 4, 1.15, 1, 0.2); g.box(0.36, 0.3, 0.02, hx, 1.74, zf + sz * 0.02); }
     }
+    g.hex(0x55585c).surf(S.bareMetal);
+    g.box(1.6, 0.25, 1.2, x0 + L * 0.25, h + 0.65, 0); g.box(2.2, 0.2, 1.0, x0 + L * 0.7, h + 0.62, 0);
     g.color(3, 3, 3.4).surf(S.emissive);
     if (c === 0) g.box(0.03, 0.3, 1.6, x0 - 0.012, 1.2, 0);
     if (c === 2) { g.color(4, 0.3, 0.2).surf(S.emissive); g.box(0.03, 0.2, 1.6, x0 + L + 0.012, 1.2, 0); }
