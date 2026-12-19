@@ -1,4 +1,4 @@
-# Made by lexicon.mjs; do not edit. How English words sound, in ARPAbet, | between two ways: 646 entries of the
+# Made by lexicon.mjs; do not edit. How English words sound, in ARPAbet, | between two ways: 647 entries of the
 # CMU Pronouncing Dictionary (github.com/cmusphinx/cmudict), without stress marks, AX for an unstressed AH.
 # What it lacks, and weak forms, are in lexicon.own.txt, which wins.
 #
@@ -355,6 +355,7 @@ month M AH N TH
 more M AO R
 morning M AO R N IH NG
 mouse M AW S
+mouth M AW TH
 move M UW V
 moved M UW V D
 my M AY

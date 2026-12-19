@@ -69,7 +69,7 @@ export class FoeBody {
     // the light is the fight's, and is never a frame late
     const tell = act && !act.tell.struck ? tellProgress(act.tell, s.now) : 0;
     // (half of what a capsule is given: in daylight a body lit white all over is lost against pale ground)
-    if (s.flash > 0) hero.lit.copy(s.flashColor).multiplyScalar(s.flashStrength * 0.5); else hero.lit.copy(WARN).multiplyScalar(tell * tell * 0.55);
+    if (s.flash > 0) hero.lit.copy(s.flashColor).multiplyScalar(s.flashStrength * 0.5); else hero.lit.copy(WARN).multiplyScalar(f.awake ? tell * tell * 0.55 : 0);
     this.due += dt;
     if (this.age++ > 1 && (s.frame + hero.group.id) % every) return;
     Object.assign(st.pos, f.pos);

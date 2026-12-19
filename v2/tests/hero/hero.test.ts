@@ -39,6 +39,21 @@ describe('the animator', () => {
   hero.ground = (x, z) => ground(x, z);
   const a = new Vector3(), b = new Vector3();
   const bend = (p0: number, p1: number, p2: number) => { a.copy(P[p1]).sub(P[p0]).normalize(); b.copy(P[p2]).sub(P[p1]).normalize(); return Math.acos(Math.min(1, Math.max(-1, a.dot(b)))); };
+  it('stands still in a car that climbs and turns: no step, and both feet stay where they are on its floor', () => {
+    const h = create({}, 1, 'heroPhone'), st = { pos: { x: 0, y: 0, z: 0 }, facing: 0.4, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move' as const };
+    let car = { x: 0, y: 0, z: 0, yaw: 0 }, floor = 0;
+    h.ground = () => floor;
+    for (let i = 0; i < 60; i++) h.update(1 / 60, st);
+    const at = (s: 'L' | 'R') => { const f = h.anim.feet[s], dx = f.x - car.x, dz = f.z - car.z, c = Math.cos(car.yaw), k = Math.sin(car.yaw); return [c * dx - k * dz, f.y - car.y, k * dx + c * dz]; };
+    const was = { L: at('L'), R: at('R') };
+    for (let i = 1; i <= 240; i++) {
+      const yaw = car.yaw + 0.008, to = { x: car.x + 0.33 * Math.sin(yaw), y: i * 0.01, z: car.z + 0.33 * Math.cos(yaw), yaw };
+      h.anim.carried(car, to); car = to; floor = to.y;
+      h.update(1 / 60, { ...st, pos: { x: car.x, y: car.y, z: car.z }, facing: 0.4 + yaw });
+      expect([h.anim.feet.L.planted, h.anim.feet.R.planted]).toEqual([true, true]);
+    }
+    for (const s of ['L', 'R'] as const) at(s).forEach((v, i) => { expect(v).toBeCloseTo(was[s][i], 3); });
+  });
   /** Run a move and report, from the bones as drawn: the furthest a planted foot crept in one step of time, and the sharpest knee and elbow. */
   function measure(sc: Scenario, seconds: number) {
     const d = new Driver(), was = { L: false, R: false };
