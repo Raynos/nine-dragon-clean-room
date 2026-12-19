@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="1190" font-family="Helvetica, Arial, sans-serif"><rect width="100%" height="100%" fill="#f3efe6"/><text x="70" y="76" font-size="17" font-weight="700">Plan, seen from above (north is up; x across, z down)</text>
+<rect x="70" y="90" width="620" height="682" fill="#2b2f36"/>
+<rect x="82.4" y="121" width="359.6" height="68.2" fill="#45566c" stroke="#111" stroke-width="1.5" fill-opacity="0.92"/>
+<text x="262.20000000000005" y="152.1" font-size="13" text-anchor="middle" font-weight="700">Vein canyon</text>
+<text x="262.20000000000005" y="168.1" font-size="12" text-anchor="middle">168 m</text>
+<rect x="181.60000000000002" y="189.2" width="223.20000000000002" height="86.8" fill="#7fae7a" stroke="#111" stroke-width="1.5" fill-opacity="0.92"/>
+<text x="293.20000000000005" y="229.6" font-size="13" text-anchor="middle" font-weight="700">Vein gallery</text>
+<text x="293.20000000000005" y="245.6" font-size="12" text-anchor="middle">187 m</text>
+<rect x="132" y="276" width="210.8" height="86.8" fill="#5d6f8a" stroke="#111" stroke-width="1.5" fill-opacity="0.92"/>
+<text x="237.4" y="316.4" font-size="13" text-anchor="middle" font-weight="700">Light Shaft</text>
+<text x="237.4" y="332.4" font-size="12" text-anchor="middle">168 m</text>
+<rect x="330.40000000000003" y="387.6" width="179.8" height="186" fill="#e9a23b" stroke="#111" stroke-width="1.5" fill-opacity="0.92"/>
+<text x="420.3" y="477.6" font-size="13" text-anchor="middle" font-weight="700">Noodle Court</text>
+<text x="420.3" y="493.6" font-size="12" text-anchor="middle">194 m</text>
+<rect x="194" y="362.8" width="136.4" height="198.4" fill="#d98aa0" stroke="#111" stroke-width="1.5" fill-opacity="0.92"/>
+<text x="262.20000000000005" y="459" font-size="13" text-anchor="middle" font-weight="700">Laundry Deck over Dentist Row over Cut Flats</text>
+<text x="262.20000000000005" y="475" font-size="12" text-anchor="middle">218 m</text>
+<rect x="330.40000000000003" y="610.8000000000001" width="260.40000000000003" height="49.6" fill="#c7a25c" stroke="#111" stroke-width="1.5" fill-opacity="0.92"/>
+<text x="460.6" y="632.6" font-size="13" text-anchor="middle" font-weight="700">Gate street</text>
+<text x="460.6" y="648.6" font-size="12" text-anchor="middle">201 m</text>
+<rect x="590.8000000000001" y="579.8" width="74.4" height="130.20000000000002" fill="#9aa7b4" stroke="#111" stroke-width="1.5" fill-opacity="0.92"/>
+<text x="628" y="641.9" font-size="13" text-anchor="middle" font-weight="700">Water Gate</text>
+<text x="628" y="657.9" font-size="12" text-anchor="middle">211 m</text>
+<polyline points="590.8000000000001,635.6 553.6,635.6 435.8,635.6 376.90000000000003,635.6 305.6,635.6" fill="none" stroke="#111" stroke-width="4"  stroke-linejoin="round"/>
+<polyline points="318,592.2 336.6,592.2 417.2,592.2 435.8,561.2" fill="none" stroke="#111" stroke-width="4"  stroke-linejoin="round"/>
+<polyline points="318,377.06 355.2,377.06 435.8,377.06 448.2,412.40000000000003" fill="none" stroke="#111" stroke-width="4"  stroke-linejoin="round"/>
+<polyline points="345.90000000000003,561.2 345.90000000000003,480.6 318,462" fill="none" stroke="#111" stroke-width="4"  stroke-linejoin="round"/>
+<polyline points="305.6,369 305.6,269.8" fill="none" stroke="#111" stroke-width="4"  stroke-linejoin="round"/>
+<polyline points="231.20000000000002,195.4 169.2,121" fill="none" stroke="#111" stroke-width="4"  stroke-linejoin="round"/>
+<polyline points="590.8000000000001,592.2 510.2,592.2 330.40000000000003,592.2 311.8,561.2" fill="none" stroke="#111" stroke-width="4"  stroke-linejoin="round"/>
+<polyline points="274.6,355.36 175.4,355.36 175.4,339.24 274.6,339.24" fill="none" stroke="#111" stroke-width="4"  stroke-linejoin="round"/>
+<polyline points="330.40000000000003,493 510.2,493" fill="none" stroke="#111" stroke-width="4"  stroke-linejoin="round"/>
+<polyline points="355.2,449.6 330.40000000000003,449.6" fill="none" stroke="#0a8a5f" stroke-width="2.5" stroke-dasharray="6 5" stroke-linejoin="round"/>
+<polyline points="318,462 339.7,462 330.40000000000003,462" fill="none" stroke="#0a8a5f" stroke-width="2.5" stroke-dasharray="6 5" stroke-linejoin="round"/>
+<polyline points="510.2,586 442,499.2" fill="none" stroke="#2457c5" stroke-width="2.5" stroke-dasharray="6 5" stroke-linejoin="round"/>
+<line x1="62" x2="70" y1="139.6" y2="139.6" stroke="#555"/>
+<text x="58" y="143.6" font-size="11" text-anchor="end" fill="#555">20</text>
+<line x1="62" x2="70" y1="201.60000000000002" y2="201.60000000000002" stroke="#555"/>
+<text x="58" y="205.60000000000002" font-size="11" text-anchor="end" fill="#555">30</text>
+<line x1="62" x2="70" y1="263.6" y2="263.6" stroke="#555"/>
+<text x="58" y="267.6" font-size="11" text-anchor="end" fill="#555">40</text>
+<line x1="62" x2="70" y1="325.6" y2="325.6" stroke="#555"/>
+<text x="58" y="329.6" font-size="11" text-anchor="end" fill="#555">50</text>
+<line x1="62" x2="70" y1="387.6" y2="387.6" stroke="#555"/>
+<text x="58" y="391.6" font-size="11" text-anchor="end" fill="#555">60</text>
+<line x1="62" x2="70" y1="449.6" y2="449.6" stroke="#555"/>
+<text x="58" y="453.6" font-size="11" text-anchor="end" fill="#555">70</text>
+<line x1="62" x2="70" y1="511.6" y2="511.6" stroke="#555"/>
+<text x="58" y="515.6" font-size="11" text-anchor="end" fill="#555">80</text>
+<line x1="62" x2="70" y1="573.6" y2="573.6" stroke="#555"/>
+<text x="58" y="577.6" font-size="11" text-anchor="end" fill="#555">90</text>
+<line x1="62" x2="70" y1="635.6" y2="635.6" stroke="#555"/>
+<text x="58" y="639.6" font-size="11" text-anchor="end" fill="#555">100</text>
+<line x1="62" x2="70" y1="697.6" y2="697.6" stroke="#555"/>
+<text x="58" y="701.6" font-size="11" text-anchor="end" fill="#555">110</text>
+<line x1="62" x2="70" y1="759.6" y2="759.6" stroke="#555"/>
+<text x="58" y="763.6" font-size="11" text-anchor="end" fill="#555">120</text>
+<rect x="404.8" y="449.6" width="24.8" height="62" fill="none" stroke="#2457c5" stroke-width="2"/>
+<rect x="392.40000000000003" y="455.8" width="49.6" height="31" fill="#b3261e"/>
+<rect x="280.8" y="362.8" width="49.6" height="297.6" fill="none" stroke="#0b6b80" stroke-width="3"/>
+<circle cx="628" cy="710" r="9" fill="#fff" stroke="#b3261e" stroke-width="4"/>
+<text x="628" y="736" font-size="12" text-anchor="middle" fill="#fff" font-weight="700">eighteen-steps 211 m, 10 m wide</text>
+<circle cx="169.2" cy="121" r="9" fill="#fff" stroke="#b3261e" stroke-width="4"/>
+<text x="190" y="147" font-size="12" text-anchor="middle" fill="#fff" font-weight="700">dragon-vein 187 m, 3 m wide</text>
+<circle cx="138.2" cy="319.4" r="9" fill="#fff" stroke="#b3261e" stroke-width="4"/>
+<text x="190" y="297.4" font-size="12" text-anchor="middle" fill="#fff" font-weight="700">temple-street 168 m, 8 m wide</text>
+<text x="800" y="76" font-size="17" font-weight="700">Section west to east through the court (looking north)</text>
+<rect x="800" y="90" width="620" height="483.6" fill="#2b2f36"/>
+<rect x="1060.4" y="158.2" width="179.8" height="235.6" fill="#e9a23b" stroke="#111" stroke-width="1.5" fill-opacity="0.92"/>
+<text x="1150.3" y="273" font-size="13" text-anchor="middle" font-weight="700">Noodle Court</text>
+<text x="1150.3" y="289" font-size="12" text-anchor="middle">194 m</text>
+<rect x="1010.8" y="400" width="49.6" height="37.2" fill="#c98f5a" stroke="#111" stroke-width="1.5" fill-opacity="0.92"/>
+<text x="1035.6" y="415.6" font-size="13" text-anchor="middle" font-weight="700">Cut Flats</text>
+<text x="1035.6" y="431.6" font-size="12" text-anchor="middle">187 m</text>
+<rect x="1010.8" y="276" width="49.6" height="74.4" fill="#8fd0de" stroke="#111" stroke-width="1.5" fill-opacity="0.92"/>
+<text x="1035.6" y="310.2" font-size="13" text-anchor="middle" font-weight="700">Dentist Row</text>
+<text x="1035.6" y="326.2" font-size="12" text-anchor="middle">201 m</text>
+<rect x="924" y="189.2" width="136.4" height="55.800000000000004" fill="#d98aa0" stroke="#111" stroke-width="1.5" fill-opacity="0.92"/>
+<text x="992.2" y="214.1" font-size="13" text-anchor="middle" font-weight="700">Laundry Deck</text>
+<text x="992.2" y="230.1" font-size="12" text-anchor="middle">218 m</text>
+<rect x="1320.8000000000002" y="195.4" width="74.4" height="93" fill="#9aa7b4" stroke="#111" stroke-width="1.5" fill-opacity="0.92"/>
+<text x="1358" y="238.9" font-size="13" text-anchor="middle" font-weight="700">Water Gate</text>
+<text x="1358" y="254.9" font-size="12" text-anchor="middle">211 m</text>
+<polyline points="1320.8000000000002,288.4 1283.6,303.9 1165.8,319.4 1106.9,350.40000000000003 1035.6,350.40000000000003" fill="none" stroke="#111" stroke-width="4"  stroke-linejoin="round"/>
+<polyline points="1048,350.40000000000003 1066.6,350.40000000000003 1147.2,393.8 1165.8,393.8" fill="none" stroke="#111" stroke-width="4"  stroke-linejoin="round"/>
+<polyline points="1048,350.40000000000003 1085.2,350.40000000000003 1165.8,393.8 1178.2,393.8" fill="none" stroke="#111" stroke-width="4"  stroke-linejoin="round"/>
+<polyline points="1075.9,393.8 1075.9,437.2 1048,437.2" fill="none" stroke="#111" stroke-width="4"  stroke-linejoin="round"/>
+<polyline points="1320.8000000000002,288.4 1240.2,288.4 1060.4,245 1041.8,245" fill="none" stroke="#111" stroke-width="4"  stroke-linejoin="round"/>
+<polyline points="1060.4,245 1240.2,245" fill="none" stroke="#111" stroke-width="4"  stroke-linejoin="round"/>
+<polyline points="1085.2,393.8 1060.4,350.40000000000003" fill="none" stroke="#0a8a5f" stroke-width="2.5" stroke-dasharray="6 5" stroke-linejoin="round"/>
+<polyline points="1048,350.40000000000003 1069.7,300.8 1060.4,245" fill="none" stroke="#0a8a5f" stroke-width="2.5" stroke-dasharray="6 5" stroke-linejoin="round"/>
+<polyline points="1240.2,288.4 1172,393.8" fill="none" stroke="#2457c5" stroke-width="2.5" stroke-dasharray="6 5" stroke-linejoin="round"/>
+<line x1="792" x2="800" y1="542.6" y2="542.6" stroke="#555"/>
+<text x="788" y="546.6" font-size="11" text-anchor="end" fill="#555">170</text>
+<line x1="792" x2="800" y1="480.6" y2="480.6" stroke="#555"/>
+<text x="788" y="484.6" font-size="11" text-anchor="end" fill="#555">180</text>
+<line x1="792" x2="800" y1="418.6" y2="418.6" stroke="#555"/>
+<text x="788" y="422.6" font-size="11" text-anchor="end" fill="#555">190</text>
+<line x1="792" x2="800" y1="356.6" y2="356.6" stroke="#555"/>
+<text x="788" y="360.6" font-size="11" text-anchor="end" fill="#555">200</text>
+<line x1="792" x2="800" y1="294.6" y2="294.6" stroke="#555"/>
+<text x="788" y="298.6" font-size="11" text-anchor="end" fill="#555">210</text>
+<line x1="792" x2="800" y1="232.6" y2="232.6" stroke="#555"/>
+<text x="788" y="236.6" font-size="11" text-anchor="end" fill="#555">220</text>
+<line x1="792" x2="800" y1="170.60000000000002" y2="170.60000000000002" stroke="#555"/>
+<text x="788" y="174.60000000000002" font-size="11" text-anchor="end" fill="#555">230</text>
+<line x1="792" x2="800" y1="108.6" y2="108.6" stroke="#555"/>
+<text x="788" y="112.6" font-size="11" text-anchor="end" fill="#555">240</text>
+<text x="800" y="646" font-size="17" font-weight="700">Section north to south through the stacked zones (looking west)</text>
+<rect x="800" y="660" width="682" height="483.6" fill="#2b2f36"/>
+<rect x="831" y="678.6" width="68.2" height="446.40000000000003" fill="#45566c" stroke="#111" stroke-width="1.5" fill-opacity="0.92"/>
+<text x="865.1" y="898.8000000000001" font-size="13" text-anchor="middle" font-weight="700">Vein canyon</text>
+<text x="865.1" y="914.8000000000001" font-size="12" text-anchor="middle">168 m</text>
+<rect x="986" y="678.6" width="86.8" height="446.40000000000003" fill="#5d6f8a" stroke="#111" stroke-width="1.5" fill-opacity="0.92"/>
+<text x="1029.4" y="898.8000000000001" font-size="13" text-anchor="middle" font-weight="700">Light Shaft</text>
+<text x="1029.4" y="914.8000000000001" font-size="12" text-anchor="middle">168 m</text>
+<rect x="899.2" y="966.9000000000001" width="86.8" height="40.300000000000004" fill="#7fae7a" stroke="#111" stroke-width="1.5" fill-opacity="0.92"/>
+<text x="942.6" y="984.0500000000001" font-size="13" text-anchor="middle" font-weight="700">Vein gallery</text>
+<text x="942.6" y="1000.0500000000001" font-size="12" text-anchor="middle">187 m</text>
+<rect x="1072.8" y="970" width="254.20000000000002" height="37.2" fill="#c98f5a" stroke="#111" stroke-width="1.5" fill-opacity="0.92"/>
+<text x="1199.9" y="985.6" font-size="13" text-anchor="middle" font-weight="700">Cut Flats</text>
+<text x="1199.9" y="1001.6" font-size="12" text-anchor="middle">187 m</text>
+<rect x="1072.8" y="846" width="297.6" height="74.4" fill="#8fd0de" stroke="#111" stroke-width="1.5" fill-opacity="0.92"/>
+<text x="1221.6" y="880.2" font-size="13" text-anchor="middle" font-weight="700">Dentist Row</text>
+<text x="1221.6" y="896.2" font-size="12" text-anchor="middle">201 m</text>
+<rect x="1072.8" y="759.2" width="198.4" height="55.800000000000004" fill="#d98aa0" stroke="#111" stroke-width="1.5" fill-opacity="0.92"/>
+<text x="1172" y="784.1" font-size="13" text-anchor="middle" font-weight="700">Laundry Deck</text>
+<text x="1172" y="800.1" font-size="12" text-anchor="middle">218 m</text>
+<polyline points="1079,1007.2 979.8,1007.2" fill="none" stroke="#111" stroke-width="4"  stroke-linejoin="round"/>
+<polyline points="905.4,1007.2 831,1007.2" fill="none" stroke="#111" stroke-width="4"  stroke-linejoin="round"/>
+<polyline points="1065.3600000000001,1007.2 1065.3600000000001,1066.1 1049.24,1066.1 1049.24,1125" fill="none" stroke="#111" stroke-width="4"  stroke-linejoin="round"/>
+<polyline points="1172,920.4000000000001 1172,870.8 1172,815" fill="none" stroke="#0a8a5f" stroke-width="2.5" stroke-dasharray="6 5" stroke-linejoin="round"/>
+<line x1="792" x2="800" y1="1112.6" y2="1112.6" stroke="#555"/>
+<text x="788" y="1116.6" font-size="11" text-anchor="end" fill="#555">170</text>
+<line x1="792" x2="800" y1="1050.6" y2="1050.6" stroke="#555"/>
+<text x="788" y="1054.6" font-size="11" text-anchor="end" fill="#555">180</text>
+<line x1="792" x2="800" y1="988.6" y2="988.6" stroke="#555"/>
+<text x="788" y="992.6" font-size="11" text-anchor="end" fill="#555">190</text>
+<line x1="792" x2="800" y1="926.6" y2="926.6" stroke="#555"/>
+<text x="788" y="930.6" font-size="11" text-anchor="end" fill="#555">200</text>
+<line x1="792" x2="800" y1="864.6" y2="864.6" stroke="#555"/>
+<text x="788" y="868.6" font-size="11" text-anchor="end" fill="#555">210</text>
+<line x1="792" x2="800" y1="802.6" y2="802.6" stroke="#555"/>
+<text x="788" y="806.6" font-size="11" text-anchor="end" fill="#555">220</text>
+<line x1="792" x2="800" y1="740.6" y2="740.6" stroke="#555"/>
+<text x="788" y="744.6" font-size="11" text-anchor="end" fill="#555">230</text>
+<line x1="792" x2="800" y1="678.6" y2="678.6" stroke="#555"/>
+<text x="788" y="682.6" font-size="11" text-anchor="end" fill="#555">240</text>
+<text x="70" y="830" font-size="17" font-weight="700">What each room is for</text>
+<text x="70" y="851" font-size="13" >Noodle Court: 29 x 30 m, floor 194, 38 m high. eat, talk, fight</text>
+<text x="70" y="872" font-size="13" >Dentist Row: 8 x 48 m, floor 201, 12 m high. teeth pulled in shop windows</text>
+<text x="70" y="893" font-size="13" >Cut Flats: 8 x 41 m, floor 187, 6 m high. mahjong and dinner in open rooms</text>
+<text x="70" y="914" font-size="13" >Laundry Deck: 22 x 32 m, floor 218, 9 m high. washing, children, birdcages</text>
+<text x="70" y="935" font-size="13" >Water Gate: 12 x 21 m, floor 211, 15 m high. the way in; first look down</text>
+<text x="70" y="956" font-size="13" >Gate street: 42 x 8 m, floor 201, 18 m high. amber shops</text>
+<text x="70" y="977" font-size="13" >Light Shaft: 34 x 14 m, floor 168, 72 m high. climb, drop, look</text>
+<text x="70" y="998" font-size="13" >Vein gallery: 36 x 14 m, floor 187, 7 m high. tea, and the red pipes</text>
+<text x="70" y="1019" font-size="13" >Vein canyon: 58 x 11 m, floor 168, 72 m high. the gap to Dragon Vein</text>
+<text x="70" y="1053" font-size="13" >Black: walked. Green: hook. Blue dashes: glide. Blue box: the one slit for rain. Red: Mr. Ho’s counter.</text>
+<text x="70" y="1074" font-size="13" >Red rings: the joins. Dragon Vein and Temple Street get real links here for the first time.</text></svg>
