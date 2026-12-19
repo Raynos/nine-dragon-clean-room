@@ -117,6 +117,7 @@ export class Player {
 
   private think(): void {
     const { game, hand } = this;
+    if (game.shop) { hand.now += M.tick; hand.move.x = hand.move.y = 0; if (this.n % 60 === 0 && !game.shop.wares.some((w) => game.buy(w))) hand.tap('interact'); return; }
     if (game.box) { hand.now += M.tick; hand.move.x = hand.move.y = 0; return this.answer(); }
     if (game.fight.fighting) { hand.release('jump'); this.legs = []; this.goal = null; this.fighter.goal = null; return this.fighter.think(); }
     hand.now += M.tick;
@@ -125,7 +126,7 @@ export class Player {
     if (game.fight.fighter.drawn === 'ranged' && this.n % 40 === 0) hand.tap('holster');
     // a thing to do here, if it is what the quest asks
     const t = game.log.tracked(), g = t?.step.goal;
-    if (game.prompt && g && (g.do === 'talk' || g.do === 'use' || g.do === 'carry')) {
+    if (game.prompt && g && (g.do === 'talk' || g.do === 'use' || g.do === 'carry' || g.do === 'shop')) {
       const near = game.target()!;
       if (near.dist < 4) { if (game.prompt.hold) hand.press('interact'); else if (this.n % 20 === 0) hand.tap('interact'); if (this.n % 20 !== 0 && !game.prompt.hold) return; return; }
     } else hand.release('interact');

@@ -58,7 +58,8 @@ export class QuestLog {
 
   get(id: string): Quest { return this.byId.get(id)!; }
   isDone(id: string): boolean { return this.save.done.includes(id); }
-  flag(f: string): boolean { return this.save.flags.includes(f); }
+  /** 'a+b': both */
+  flag(f: string): boolean { return f.split('+').every((x) => this.save.flags.includes(x)); }
   raise(f: string): void { if (!this.flag(f)) this.save.flags.push(f); }
   /** may it begin? */
   open(q: Quest): boolean { return !this.isDone(q.id) && !(q.id in this.save.on) && (q.after ?? []).every((a) => this.isDone(a)); }
@@ -78,7 +79,9 @@ export class QuestLog {
 
   /** where somebody stands: as the last step that moved them says */
   stands(id: PersonId): string {
-    let at: string = PEOPLE.find((p) => p.id === id)!.at;
+    const who = PEOPLE.find((p) => p.id === id)!, moved = who.moves?.filter((m) => this.flag(m.flag)).pop();
+    if (moved) return moved.at;
+    let at: string = who.at;
     const take = (q: Quest, n: number): void => { for (const s of q.steps.slice(0, n)) if (s.cast?.[id]) at = s.cast[id]!; };
     // (done first, in the order they were done; then those that are on)
     for (const d of this.save.done) { const q = this.byId.get(d); if (q) take(q, q.steps.length); }
@@ -149,6 +152,8 @@ export class QuestLog {
     if (!(q.id in this.save.on) && this.open(q) && q.steps[0] === step) { this.start(q.id); this.track(q.id); }
     if (this.is(q, step) && step.goal.do === 'talk') this.finish(q);
   }
+  /** they looked at what is for sale and went on */
+  shopped(who: PersonId): void { for (const { quest, step, begun } of this.live()) if (begun && step.goal.do === 'shop' && step.goal.to === who) this.finish(quest); }
   used(q: Quest, step: Step): void { if (this.is(q, step) && (step.goal.do === 'use' || step.goal.do === 'carry')) this.finish(q); }
   sceneOver(id: SceneId): void {
     for (const { quest, step, begun } of this.live()) if (begun && step.goal.do === 'scene' && step.goal.id === id) { this.asked.delete(quest.id); this.finish(quest); }

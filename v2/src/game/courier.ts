@@ -1,0 +1,49 @@
+// What the Courier's body does, from what the hero and the fight are doing: the swing's own clock drives the sword arm,
+// so a hit-stop holds the body too, and in a cutscene the head, hands and face are the scene's.
+import type { Mover } from '../actors/mover';
+import type { Fight } from '../combat/fight';
+import type { Vec } from '../core/hook';
+import { ACTIONS } from '../hero/anim/clips';
+import type { Hero } from '../hero/hero';
+import type { HeroActionName, HeroState } from '../hero/state';
+import { M } from '../metrics';
+import { speakingFace } from '../scene/bodies';
+import type { ActorPose } from '../scene/score';
+
+/** the blade stays out this long after a fight (s) */
+const OUT = 4;
+/** which of the body's three swings a move is */
+const SWING: Record<string, HeroActionName> = { cut: 'slash1', 'back cut': 'slash2', thrust: 'slash3', 'draw cut': 'slash3', left: 'slash1', right: 'slash2', 'left again': 'slash1', scissor: 'slash3', 'slip cut': 'slash3' };
+
+/** a swing's time on the body's clip: wind-up on wind-up, blade on blade */
+export function onClip(name: HeroActionName, t: number, wind: number, active: number, end: number): number {
+  const c = ACTIONS[name], live = wind + active;
+  if (t < wind) return (t / wind) * c.windup;
+  if (t < live) return c.windup + ((t - wind) / active) * (c.strike - c.windup);
+  return c.strike + ((t - live) / Math.max(0.01, end - live)) * (c.cancel - c.strike);
+}
+
+export class CourierBody {
+  private since = Infinity;
+  private hurt = Infinity;
+  constructor(readonly body: Hero, private readonly hero: Mover, private readonly fight: Fight) {
+    fight.on((e) => { if (e.type === 'hurt') this.hurt = 0; });
+  }
+  state(feet: Vec, acted: (ActorPose & { talk?: number }) | null): HeroState {
+    const { hero: h, fight } = this, { fighter } = fight, a = fighter.act;
+    let action: HeroState['action'] = null;
+    if (acted) action = acted.action && acted.action.name in ACTIONS ? { name: acted.action.name as HeroActionName, t: acted.action.t } : null;
+    else if (a) { const name = SWING[a.move.id] ?? 'slash1'; action = { name, t: onClip(name, a.t, a.move.wind, a.move.active, a.move.end) }; } else if (this.hurt < ACTIONS.hit.dur) action = { name: 'hit', t: this.hurt };
+    else if (h.zip && h.zip.t < M.grappleWindup) action = { name: 'hookFire', t: h.zip.t };
+    return {
+      pos: feet, facing: h.facing, vel: h.vel, grounded: h.grounded, mode: h.st, sprinting: h.sprinting, hookTarget: h.zip?.a ?? h.hook ?? null,
+      armed: !acted && fighter.drawn === 'melee' && this.since < OUT, action,
+      ...(acted ? { lookAt: acted.lookAt, gaze: acted.gaze, face: speakingFace(acted.face, acted.line !== null), talk: acted.talk ?? 0 } : {}),
+    };
+  }
+  draw(dt: number, feet: Vec, acted: (ActorPose & { talk?: number }) | null): void {
+    this.hurt += dt;
+    this.since = this.fight.fighting || this.fight.fighter.act ? 0 : this.since + dt;
+    this.body.update(dt, this.state(feet, acted));
+  }
+}

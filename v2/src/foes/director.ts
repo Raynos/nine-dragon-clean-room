@@ -13,6 +13,8 @@ export class Director {
   private since = new Map<Foe, number>();
   private last = -Infinity;
 
+  /** how many may attack at once: a beginner learns one blow at a time (docs/v2/POLISH.md) */
+  static slots(level: number): number { return level <= 3 ? 1 : FOES.slots; }
   /** foes attacking now */
   get attackers(): number { return new Set(this.tells.filter(tellLive).map((t) => t.foe)).size; }
 
@@ -40,7 +42,7 @@ export class Director {
     for (const f of this.since.keys()) if (!asks.some((a) => a.foe === f)) this.since.delete(f);
     const breath = lerp(FOES.breath[0], FOES.breath[1], Math.min(1, (level - 1) / 5));
     for (const a of asks) {
-      if (this.attackers >= FOES.slots || now - this.last < breath) return;
+      if (this.attackers >= Director.slots(level) || now - this.last < breath) return;
       const at = now + a.wind;
       if (this.clearOf(a.foe, a.wind, now) > at + 1e-9) continue;
       this.last = now;

@@ -188,9 +188,22 @@ export interface CityPage {
   tier: Tier;
   source: { load(id: CellId, stop: AbortSignal): Promise<{ dress: DressData }> };
   at: { x: number; y: number; z: number };
+  /** the page's camera and hero, turned to the District's first view unless `yawGiven` */
+  cam?: { yaw: number };
+  hero?: { facing: number };
+  yawGiven?: boolean;
 }
 
-interface Dressed { chunk: KitChunk | null; own: THREE.Group; count: DressCount | null }
+interface Dressed { data: DressData | null; chunk: KitChunk | null; own: THREE.Group; count: DressCount | null; stale: boolean }
+type District = (typeof PLAN.districts)[number];
+interface Vec { x: number; y: number; z: number }
+/** every place of the plan, as a rectangle at a height */
+const PLACES = PLAN.districts.flatMap((d) => d.places.map((pl) => {
+  const xs = pl.poly.map((v) => v[0]), zs = pl.poly.map((v) => v[1]);
+  return { d, y: pl.y, x0: Math.min(...xs), x1: Math.max(...xs), z0: Math.min(...zs), z1: Math.max(...zs) };
+}));
+/** paving whose street lamps are placed by hand, as props */
+const HAND_LIT = ['dragon-gate-square/square'];
 
 /**
  * The foot of the rim stairs, where the first scene is played. The scene's own set (v2/hero/scene-data.ts) has
@@ -206,13 +219,11 @@ export class CityDress {
   readonly body: Body;
   private instanced: THREE.Group | null = null;
   theme: Theme = THEMES['dragon-gate-square'];
-  district = 'dragon-gate-square';
+  district = '';
   beacon: { at: THREE.Vector3; yaw: number } | null = null;
   face: Face | null = null;
   /** rectangles (x0, z0, x1, z1) whose walls and solids the kit leaves alone: a landmark's own body */
   bare: [number, number, number, number][] = [];
-  /** street lamps of a place whose props carry none: one every 22 m of its paving */
-  posts: [number, number][] = [];
   lanterns: [number, number, number][] = [];
   /** the West Market's sign, which turns */
   private spin: THREE.Group | null = null;
@@ -220,6 +231,18 @@ export class CityDress {
   lightCourier = true;
   /** draws and triangles of the last frame, every pass counted */
   stats = { draws: 0, tris: 0 };
+  /** the box whose nearness decides how much of a wall is built: the place stood on, or 40 m of street each way */
+  readonly focus = new THREE.Box3();
+  /** the height of the floor stood on, where the mirror plane is */
+  mirrorY = 0;
+  /** following the hero: cells dressed or stripped, the longest such step in ms, and slides of the lamp window */
+  work = { jobs: 0, worst: 0, moves: 0, move: 0, rebuild: 0, slab: 0, reskin: 0 };
+  private streetAt = new THREE.Vector3(1e9, 0, 0);
+  private entered = new Set<string>();
+  private bakes: THREE.Box3[] = [];
+  private followed = 0;
+  private temple: CellId | null = null;
+  private onPlace = true;
   private dirty = true;
   private ready = false;
   private checked = 0;
@@ -230,81 +253,38 @@ export class CityDress {
   private far: THREE.Mesh[] = [];
   private shellSig = '';
 
-  private constructor(readonly look: Look, private page: CityPage, readonly focus: THREE.Box3, readonly y: number, private shell: Shell) {
+  private constructor(readonly look: Look, private page: CityPage, private shell: Shell) {
     this.body = createBody({}, 1, page.tier.name === 'phone' ? 'heroPhone' : 'hero');
   }
 
-  /** Dress the square's own cells, turn the grey day to the look's wet night, and take over the frame. */
+  /**
+   * Turn the grey day to the look's wet night, dress the cells round the start, and take over the frame.
+   * After that the dressing follows the hero: see `follow`.
+   */
   static async create(p: CityPage): Promise<CityDress> {
-    const { scene, camera } = p.view, S64 = METRICS.cellSize;
-    // the District the hero starts in, and the place of it they stand nearest: that is what gets dressed
-    const mids = PLAN.districts.flatMap((d) => d.places.map((pl) => ({ d, pl, far: Math.hypot(pl.poly.reduce((a, v) => a + v[0], 0) / pl.poly.length - p.at.x, pl.poly.reduce((a, v) => a + v[1], 0) / pl.poly.length - p.at.z, (pl.y - p.at.y) * 2) })));
-    const here = mids.sort((a, b) => a.far - b.far)[0], district = here.d, theme = THEMES[district.id] ?? THEMES['dragon-gate-square'];
-    // started on a street, off every place: 26 m of it each way is dressed instead, at the height stood on
-    const px = here.pl.poly.map((v) => v[0]), pz = here.pl.poly.map((v) => v[1]), gy = p.at.y - 0.8, R = 26;
-    const onPlace = Math.abs(here.pl.y - gy) < 4 && p.at.x > Math.min(...px) - 8 && p.at.x < Math.max(...px) + 8 && p.at.z > Math.min(...pz) - 8 && p.at.z < Math.max(...pz) + 8;
-    const sq: { y: number; poly: readonly (readonly [number, number])[] } = onPlace ? here.pl : { y: gy, poly: [[p.at.x - R, p.at.z - R], [p.at.x + R, p.at.z - R], [p.at.x + R, p.at.z + R], [p.at.x - R, p.at.z + R]] };
-    const xs = sq.poly.map((v) => v[0]), zs = sq.poly.map((v) => v[1]);
-    const focus = new THREE.Box3(new THREE.Vector3(Math.min(...xs), sq.y - 1, Math.min(...zs)), new THREE.Vector3(Math.max(...xs), sq.y + 3, Math.max(...zs)));
-    // the square's own cells are dressed before the first frame, so their shaders are built with it
-    const ids = new Set<CellId>();
-    for (let x = focus.min.x; x <= focus.max.x + S64; x += S64) for (let z = focus.min.z; z <= focus.max.z + S64; z += S64) ids.add(cellOf(Math.min(x, focus.max.x), sq.y + 1, Math.min(z, focus.max.z)));
-    const loaded = await Promise.all([...ids].map(async (id) => ({ id, cell: await p.source.load(id, new AbortController().signal) })));
-    const sky = loaded.find((l) => l.id === cellOf(p.at.x, p.at.y, p.at.z))?.cell.dress.openings[0] ?? loaded[0].cell.dress.openings[0];
-    const phone = p.tier.name === 'phone', pad = 14;
+    const { scene, camera } = p.view, phone = p.tier.name === 'phone';
     // the grey page's own things (ride cars, gates, the rope) are drawn once, not again in the mirror
     for (const o of scene.children) if (!(o as any).isLight) o.traverse((x) => x.layers.set(LAYER_SMALL));
-    const look = await createLook(p.renderer, scene, camera, p.tier, {
-      fieldMin: new THREE.Vector3(focus.min.x - pad, sq.y - 6, focus.min.z - pad), fieldMax: new THREE.Vector3(focus.max.x + pad, sq.y + 38, focus.max.z + pad),
-      fieldCell: phone ? 2 : 1.25, groundY: sq.y + 0.03,
-      sky: sky ? { rect: [sky.rect[0], sky.rect[1], sky.rect[2], sky.rect[3]], top: sky.top } : undefined,
-    });
+    // the lamp field is a window 128 m square and 48 m tall that slides with the hero
+    const cell = phone ? 2 : 1.6, size = new THREE.Vector3(128, 48, 128), fmin = CityDress.corner(p.at, cell, size);
+    const look = await createLook(p.renderer, scene, camera, p.tier, { fieldMin: fmin, fieldMax: fmin.clone().add(size), fieldCell: cell, groundY: p.at.y - 0.8 + 0.03 });
+    // the city is played on a phone in daylight: more of the lamps' light and of the sky's on every surface than the proof corner has
+    look.lamps.gain.value = 0.6;
+    look.lamps.opening.gain.value = 0.62;
     const shell = makeShellMaterial(look.ctx);
-    // the District's own light and colour
-    look.lamps.tint = theme.lamp;
-    look.lamps.opening.color.value.setRGB(...theme.sky);
-    look.lamps.opening.cityGlow.value.setRGB(...theme.city);
-    look.air.density.value = theme.density;
-    (shell.warm.value as THREE.Color).setRGB(...theme.warm);
-    (shell.cool.value as THREE.Color).setRGB(...theme.cool);
-    const b = district.landmark.beacon, mid = focus.getCenter(new THREE.Vector3());
-    look.air.addGlow(b[0], b[1] - 4, b[2], theme.glow[0], theme.glow[1], theme.glow[2], 12);
-    const dress = new CityDress(look, p, focus, sq.y, shell);
-    dress.theme = theme;
-    dress.district = district.id;
-    dress.beacon = { at: new THREE.Vector3(b[0], b[1], b[2]), yaw: Math.atan2(mid.x - b[0], mid.z - b[2]) };
-    if (theme.memory || theme.replaces) {
-      const boxes = district.landmark.body.map((pr) => new THREE.Box3(
-        new THREE.Vector3(Math.min(...pr.poly.map((v) => v[0])), pr.y0, Math.min(...pr.poly.map((v) => v[1]))),
-        new THREE.Vector3(Math.max(...pr.poly.map((v) => v[0])), pr.y1, Math.max(...pr.poly.map((v) => v[1])))));
-      const body = boxes.reduce((u, x) => u.union(x), boxes[0].clone()), c = body.getCenter(new THREE.Vector3()), sz = body.getSize(new THREE.Vector3());
-      const thinX = sz.x < sz.z, nx = thinX ? Math.sign(mid.x - c.x) || 1 : 0, nz = thinX ? 0 : Math.sign(mid.z - c.z) || 1;
-      dress.face = { at: new THREE.Vector3(c.x + (nx * sz.x) / 2, c.y, c.z + (nz * sz.z) / 2), yaw: Math.atan2(nx, nz), w: thinX ? sz.z : sz.x, h: sz.y, t: thinX ? sz.x : sz.z, body, boxes };
-      dress.bare.push([body.min.x - 0.3, body.min.z - 0.3, body.max.x + 0.3, body.max.z + 0.3]);
-      if (theme.replaces) {
-        shell.hide.value.set(body.min.x - 0.2, body.min.z - 0.2, body.max.x + 0.2, body.max.z + 0.2);
-        shell.hideY.value.set(body.min.y - 0.2, body.max.y + 0.2);
-      }
-      dress.landmark();
-    }
-    // street lamps: the square's are placed by hand; any other place gets one every 22 m of its paving
-    if (!loaded.some((l) => l.cell.dress.props.some((q) => q.kind === 'lamp-post'))) {
-      // a post stands only on level paving of that height with 3 m of it all round
-      const level = loaded.flatMap((l) => l.cell.dress.floors ?? []).filter((f) => Math.abs(f.y - sq.y) < 0.1);
-      const paved = (x: number, z: number) => level.some((f) => x > f.rect[0] && x < f.rect[2] && z > f.rect[1] && z < f.rect[3]);
-      dress.posts = [];
-      for (let x = focus.min.x + 7; x < focus.max.x; x += 22) for (let z = focus.min.z + 7; z < focus.max.z; z += 22) if (paved(x, z) && paved(x + 3, z) && paved(x - 3, z) && paved(x, z + 3) && paved(x, z - 3)) dress.posts.push([x, z]);
-      // red lanterns down every stair of the District (Eighteen Steps is all stair)
-      if (district.id === 'eighteen-steps') for (const st of district.streets) for (let k = 1; k < st.path.length; k++) {
-        const a = st.path[k - 1], q = st.path[k], len = Math.hypot(q[0] - a[0], q[2] - a[2]), nx = -(q[2] - a[2]) / (len || 1), nz = (q[0] - a[0]) / (len || 1);
-        for (let t = 1.5, n = 0; t < len; t += 3.2, n++) { const u = t / len, side = (n % 2 ? 1 : -1) * (st.width / 2 - 0.3); dress.lanterns.push([a[0] + (q[0] - a[0]) * u + nx * side, a[1] + (q[1] - a[1]) * u + 3.3, a[2] + (q[2] - a[2]) * u + nz * side]); }
-      }
-    }
-    const temple = loaded.flatMap((l) => l.cell.dress.props).find((q) => q.kind === 'temple');
-    if (temple) shell.hide.value.set(temple.at[0] - temple.size[0] / 2 - 0.6, temple.at[2] - temple.size[2] / 2 - 0.6, temple.at[0] + temple.size[0] / 2 + 0.6, temple.at[2] + temple.size[2] / 2 + 0.6);
-    if (temple) shell.hideY.value.set(temple.at[1] + 0.05, temple.at[1] + temple.size[1] + 0.6);
-    for (const { id, cell } of loaded) dress.build(id, cell.dress);
-    look.air.setOpenGround(focus.min.x, focus.max.x, focus.min.z, focus.max.z, sq.y);
+    const dress = new CityDress(look, p, shell);
+    dress.mirrorY = p.at.y - 0.8;
+    const f = dress.focusFor(p.at);
+    dress.focus.copy(f.box);
+    dress.onPlace = f.place;
+    dress.enter(f.district, true);
+    // the cells round the start are dressed before the first frame, so their shaders are built with it
+    const ids = new Set<CellId>();
+    for (const dx of [-40, 0, 40]) for (const dz of [-40, 0, 40]) ids.add(cellOf(p.at.x + dx, p.at.y, p.at.z + dz));
+    const loaded = await Promise.all([...ids].map(async (id) => ({ id, cell: await p.source.load(id, new AbortController().signal) })));
+    for (const { id, cell: c } of loaded) dress.cells.set(id, { data: c.dress, chunk: null, own: new THREE.Group(), count: null, stale: false });
+    for (const { id } of loaded) if (dress.near(id, p.at) < 40) dress.dressNow(id);
+    dress.settle(p.at);
     const g: any = look.materials.ground;
     g.polygonOffset = true; g.polygonOffsetFactor = -2; g.polygonOffsetUnits = -2;
 
@@ -313,46 +293,217 @@ export class CityDress {
     scene.background = null;
     p.view.sun.intensity = 0;
     p.view.sun.castShadow = false;
-    p.view.fill.intensity = 0.02;
+    // a little of the sky on everything and a touch more exposure, so the square reads on a phone in daylight
+    p.view.fill.color.setRGB(0.5, 0.66, 1.0);
+    p.view.fill.groundColor.setRGB(0.5, 0.33, 0.26);
+    p.view.fill.intensity = phone ? 0.16 : 0.1;
     dress.reskin();
     dress.rebuild();
 
+    // the first view: hero and camera face the District's landmark, unless the link asks for a turn of its own
+    const tgt = dress.face?.at ?? dress.beacon?.at;
+    let facing = Math.PI;
+    if (tgt && p.cam && p.hero && !p.yawGiven && Math.hypot(tgt.x - p.at.x, tgt.z - p.at.z) > 6) {
+      p.cam.yaw = Math.atan2(-(tgt.x - p.at.x), -(tgt.z - p.at.z));
+      facing = p.hero.facing = p.cam.yaw - Math.PI;
+    }
     // the Courier in place of the capsule, with a key and a rim that follow
     p.view.setBody(dress.body.group);
     p.view.onPose = (m, feet, shown) => dress.pose(m, feet, shown);
-    dress.body.update(0, { pos: p.at, facing: Math.PI, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move' });
+    dress.body.update(0, { pos: p.at, facing, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move' });
 
     await look.finish(new THREE.Vector3(p.at.x, p.at.y + 2.2, p.at.z));
+    look.post.exposure.value = phone ? 1.18 : 1.06;
     dress.ready = true;
     p.view.onRender = () => dress.frame();
     (window as any).__dress = dress;
     return dress;
   }
 
-  /** The stream's hook: a cell has come in. */
+  /** the lamp window's low corner for someone at `p`: centred on them, on a grid of 8 cells (4 in height) */
+  private static corner(p: Vec, cell: number, size: THREE.Vector3): THREE.Vector3 {
+    const s = cell * 8, sy = cell * 4, below = Math.round(12 / cell) * cell;
+    return new THREE.Vector3(Math.round(p.x / s) * s - size.x / 2, Math.round((p.y - 0.8) / sy) * sy - below, Math.round(p.z / s) * s - size.z / 2);
+  }
+
+  /** The stream's hook: a cell has come in. It is dressed when the hero is near it. */
   add(id: CellId, data: unknown): void {
     if (this.cells.has(id)) return;
-    this.build(id, (data as { dress: DressData }).dress);
-    if (this.ready && this.cells.get(id)!.chunk) this.look.lamps.bake(this.reach(id));
+    this.cells.set(id, { data: (data as { dress: DressData }).dress ?? null, chunk: null, own: new THREE.Group(), count: null, stale: false });
   }
 
   /** The stream's hook: a cell has gone. */
   remove(id: CellId): void {
     const c = this.cells.get(id);
     if (!c) return;
+    if (c.chunk) { this.strip(id, c); this.queueBake(id); }
     this.cells.delete(id);
+  }
+
+  /** metres from `p` to a cell's box across the ground; endless when `p` is not at that cell's height */
+  private near(id: CellId, p: Vec): number {
+    const c = cellMid(id), h = METRICS.cellSize / 2;
+    if (p.y < c.y - h - 3 || p.y > c.y + h + 3) return Infinity;
+    return Math.hypot(Math.max(Math.abs(p.x - c.x) - h, 0), Math.max(Math.abs(p.z - c.z) - h, 0));
+  }
+
+  /**
+   * The box whose nearness decides how much of each wall is built. On a place it is the whole place, so nothing
+   * is built again while the hero stays on it. On a street it is 40 m each way, and moves on when they have
+   * walked 24 m from its middle.
+   */
+  private focusFor(p: Vec): { box: THREE.Box3; district: District; place: boolean } {
+    const gy = p.y - 0.8, V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
+    const on = PLACES.find((k) => gy > k.y - 4 && gy < k.y + 14 && p.x > k.x0 - 8 && p.x < k.x1 + 8 && p.z > k.z0 - 8 && p.z < k.z1 + 8);
+    if (on) return { box: new THREE.Box3(V(on.x0, on.y - 1, on.z0), V(on.x1, on.y + 3, on.z1)), district: on.d, place: true };
+    // coming up to a place it is the focus already, with the stretch walked on added to that side of it: what
+    // is ahead is built before it is reached
+    const by = PLACES.find((k) => gy > k.y - 4 && gy < k.y + 14 && p.x > k.x0 - 34 && p.x < k.x1 + 34 && p.z > k.z0 - 34 && p.z < k.z1 + 34);
+    if (by) return { box: new THREE.Box3(V(p.x < by.x0 - 8 ? by.x0 - 36 : by.x0, by.y - 1, p.z < by.z0 - 8 ? by.z0 - 36 : by.z0), V(p.x > by.x1 + 8 ? by.x1 + 36 : by.x1, by.y + 3, p.z > by.z1 + 8 ? by.z1 + 36 : by.z1)), district: by.d, place: true };
+    const s = this.streetAt;
+    if (Math.abs(p.x - s.x) > 24 || Math.abs(p.z - s.z) > 24 || Math.abs(gy - s.y) > 5) s.set(Math.round(p.x / 4) * 4, Math.round(gy), Math.round(p.z / 4) * 4);
+    let nearest = PLACES[0], best = 1e9;
+    for (const k of PLACES) {
+      const d = Math.hypot(Math.max(k.x0 - p.x, 0, p.x - k.x1), Math.max(k.z0 - p.z, 0, p.z - k.z1), (k.y - gy) * 2);
+      if (d < best) { best = d; nearest = k; }
+    }
+    return { box: new THREE.Box3(V(s.x - 40, s.y - 1, s.z - 40), V(s.x + 40, s.y + 3, s.z + 40)), district: nearest.d, place: false };
+  }
+
+  /** A District is walked into: its light and colour take over, and its one picture is built the first time. */
+  private enter(d: District, now = false): void {
+    if (d.id === this.district) return;
+    const theme = THEMES[d.id] ?? THEMES['dragon-gate-square'], look = this.look;
+    this.theme = theme;
+    this.district = d.id;
+    look.lamps.tint = theme.lamp;
+    if (now) this.tone(1);
+    const b = d.landmark.beacon, pl = d.places[0];
+    const mid = pl ? new THREE.Vector3(pl.poly.reduce((a, v) => a + v[0], 0) / pl.poly.length, pl.y, pl.poly.reduce((a, v) => a + v[1], 0) / pl.poly.length) : new THREE.Vector3(b[0], b[1], b[2] - 1);
+    this.beacon = { at: new THREE.Vector3(b[0], b[1], b[2]), yaw: Math.atan2(mid.x - b[0], mid.z - b[2]) };
+    this.face = null;
+    if (d.landmark.body.length) {
+      const boxes = d.landmark.body.map((pr) => new THREE.Box3(
+        new THREE.Vector3(Math.min(...pr.poly.map((v) => v[0])), pr.y0, Math.min(...pr.poly.map((v) => v[1]))),
+        new THREE.Vector3(Math.max(...pr.poly.map((v) => v[0])), pr.y1, Math.max(...pr.poly.map((v) => v[1])))));
+      const body = boxes.reduce((u, x) => u.union(x), boxes[0].clone()), c = body.getCenter(new THREE.Vector3()), sz = body.getSize(new THREE.Vector3());
+      const thinX = sz.x < sz.z, nx = thinX ? Math.sign(mid.x - c.x) || 1 : 0, nz = thinX ? 0 : Math.sign(mid.z - c.z) || 1;
+      this.face = { at: new THREE.Vector3(c.x + (nx * sz.x) / 2, c.y, c.z + (nz * sz.z) / 2), yaw: Math.atan2(nx, nz), w: thinX ? sz.z : sz.x, h: sz.y, t: thinX ? sz.x : sz.z, body, boxes };
+      if (theme.replaces) {
+        this.shell.hide.value.set(body.min.x - 0.2, body.min.z - 0.2, body.max.x + 0.2, body.max.z + 0.2);
+        this.shell.hideY.value.set(body.min.y - 0.2, body.max.y + 0.2);
+      }
+    }
+    if (this.entered.has(d.id)) return;
+    this.entered.add(d.id);
+    look.air.addGlow(b[0], b[1] - 4, b[2], theme.glow[0], theme.glow[1], theme.glow[2], 12);
+    if (this.face) {
+      // the kit never dresses a landmark's own body: its set piece or its one picture stands there
+      const body = this.face.body;
+      this.bare.push([body.min.x - 0.6, body.min.z - 0.6, body.max.x + 0.6, body.max.z + 0.6]);
+      if (theme.memory || theme.replaces) {
+        this.landmark();
+        if (this.ready) this.queueBox(body.clone().expandByScalar(24));
+      }
+    }
+    // red lanterns down every stair of the District (Eighteen Steps is all stair)
+    if (d.id === 'eighteen-steps') for (const st of d.streets) for (let k = 1; k < st.path.length; k++) {
+      const a = st.path[k - 1], q = st.path[k], len = Math.hypot(q[0] - a[0], q[2] - a[2]), nx = -(q[2] - a[2]) / (len || 1), nz = (q[0] - a[0]) / (len || 1);
+      for (let t = 1.5, n = 0; t < len; t += 3.2, n++) { const u = t / len, side = (n % 2 ? 1 : -1) * (st.width / 2 - 0.3); this.lanterns.push([a[0] + (q[0] - a[0]) * u + nx * side, a[1] + (q[1] - a[1]) * u + 3.3, a[2] + (q[2] - a[2]) * u + nz * side]); }
+    }
+  }
+
+  /** move the sky, the windows and the mist a part `k` of the way to the District's own */
+  private tone(k: number): void {
+    const t = this.theme, o = this.look.lamps.opening, c = new THREE.Color();
+    (o.color.value as THREE.Color).lerp(c.setRGB(...t.sky), k);
+    (o.cityGlow.value as THREE.Color).lerp(c.setRGB(...t.city), k);
+    (this.shell.warm.value as THREE.Color).lerp(c.setRGB(...t.warm), k);
+    (this.shell.cool.value as THREE.Color).lerp(c.setRGB(...t.cool), k);
+    this.look.air.density.value += (t.density - this.look.air.density.value) * k;
+  }
+
+  /** the mirror plane, the wet ground on it, the sky opening and the open ground, for someone at `p` */
+  private settle(p: Vec): void {
+    const look = this.look;
+    let y: number | null = null;
+    for (const c of this.cells.values()) {
+      if (!c.chunk || !c.data) continue;
+      for (const f of c.data.floors ?? []) if (p.x >= f.rect[0] && p.x <= f.rect[2] && p.z >= f.rect[1] && p.z <= f.rect[3] && f.y < p.y - 0.3 && f.y > p.y - 2.3 && (y === null || f.y > y)) y = f.y;
+    }
+    if (y !== null && Math.abs(y - this.mirrorY) > 0.01) this.mirrorY = y;
+    look.ground.target.position.y = this.mirrorY + 0.03;
+    for (const c of this.cells.values()) for (const m of c.own.children) if (m.name === 'wet-ground') m.visible = Math.abs(m.userData.y - this.mirrorY) < 0.06;
+    const o = this.cells.get(cellOf(p.x, p.y, p.z))?.data?.openings[0], op = look.lamps.opening;
+    if (o) { op.rect.value.set((o.rect[0] + o.rect[2]) / 2, (o.rect[1] + o.rect[3]) / 2, (o.rect[2] - o.rect[0]) / 2, (o.rect[3] - o.rect[1]) / 2); op.top.value = o.top; }
+    look.air.setOpenGround(this.focus.min.x, this.focus.max.x, this.focus.min.z, this.focus.max.z, this.mirrorY);
+  }
+
+  /**
+   * The dressing follows the hero. Five times a second: the lamp window slides when they near its middle's
+   * edge; the focus is found again; and one cell is dressed, stripped or built again, the nearest first.
+   * A cell is dressed within 40 m and stripped beyond 56 m.
+   */
+  private follow(p: Vec, grounded = true): void {
+    const t0 = performance.now(), L = this.look.lamps, cell = L.cell, size = L.max.clone().sub(L.min);
+    const cx = (L.min.x + L.max.x) / 2, cz = (L.min.z + L.max.z) / 2, cy = L.min.y + Math.round(12 / cell) * cell, gy = p.y - 0.8;
+    // in the air nothing is decided: a jump or a fall is not a new place to stand
+    if (grounded && (Math.abs(p.x - cx) > cell * 6 || Math.abs(p.z - cz) > cell * 6 || Math.abs(gy - cy) > cell * 3)) {
+      // what stays in the window keeps its light; the slabs that came in were baked by the move
+      if (L.move(CityDress.corner(p, cell, size))) { this.work.moves++; this.work.move = Math.max(this.work.move, performance.now() - t0); }
+    }
+    const f = grounded ? this.focusFor(p) : { box: this.focus, district: null, place: this.onPlace };
+    if (f.district) this.enter(f.district);
+    if (!f.box.equals(this.focus)) {
+      // only a cell near the old focus or the new one can come out different
+      const reach = this.page.tier.name === 'phone' ? 27 : 40, h = METRICS.cellSize / 2;
+      for (const [id, c] of this.cells) {
+        if (!c.chunk) continue;
+        const m = cellMid(id), box = new THREE.Box3(new THREE.Vector3(m.x - h, m.y - h, m.z - h), new THREE.Vector3(m.x + h, m.y + h, m.z + h));
+        if (this.focus.distanceToPoint(box.clampPoint(this.focus.getCenter(new THREE.Vector3()), new THREE.Vector3())) < reach || f.box.distanceToPoint(box.clampPoint(f.box.getCenter(new THREE.Vector3()), new THREE.Vector3())) < reach) c.stale = true;
+      }
+      this.onPlace = f.place;
+      this.focus.copy(f.box);
+    }
+    let job: CellId | null = null, best = Infinity, strip = false;
+    for (const [id, c] of this.cells) {
+      const d = this.near(id, p), want = c.data !== null && d < (c.chunk ? 56 : 40);
+      const todo = want ? !c.chunk || c.stale : c.chunk !== null;
+      if (todo && (job === null || Math.min(d, 1e6) < best)) { job = id; best = Math.min(d, 1e6); strip = !want; }
+    }
+    if (job !== null) {
+      const c = this.cells.get(job)!;
+      if (strip) this.strip(job, c); else this.dressNow(job);
+      this.queueBake(job);
+      this.work.jobs++;
+    }
+    this.settle(p);
+    if (job !== null) this.work.worst = Math.max(this.work.worst, performance.now() - t0);
+  }
+
+  /** take a cell's kit, lamps and wet ground away; the night shell is what is left */
+  private strip(id: CellId, c: Dressed): void {
     this.page.view.scene.remove(c.own);
     c.own.traverse((o) => (o as THREE.Mesh).geometry?.dispose());
-    if (!c.chunk) return;
     this.look.lamps.drop(id);
-    this.look.lamps.bake(this.reach(id));
+    if (this.temple === id) { this.temple = null; this.shell.hide.value.set(1e6, 1e6, 1e6, 1e6); }
+    c.chunk = null; c.count = null; c.own = new THREE.Group(); c.stale = false;
     this.dirty = true;
   }
 
-  /** the block of the lamp field a cell's lamps and walls can change */
-  private reach(id: CellId): THREE.Box3 {
-    const c = cellMid(id), h = METRICS.cellSize / 2 + 16;
-    return new THREE.Box3(new THREE.Vector3(c.x - h, c.y - h, c.z - h), new THREE.Vector3(c.x + h, c.y + h, c.z + h));
+  /** the block of the lamp field a cell's lamps and walls can change, queued to be baked a slab a frame */
+  private queueBake(id: CellId): void {
+    const c = cellMid(id), h = METRICS.cellSize / 2 + 18;
+    this.queueBox(new THREE.Box3(new THREE.Vector3(c.x - h, c.y - h, c.z - h), new THREE.Vector3(c.x + h, c.y + h, c.z + h)));
+  }
+
+  private queueBox(box: THREE.Box3): void {
+    if (!this.ready) return;
+    const L = this.look.lamps, b = box.clone().intersect(new THREE.Box3(L.min, L.max)), step = L.cell * 8;
+    if (b.isEmpty()) return;
+    // too much waiting: bake the whole window once instead
+    if (this.bakes.length > 24) { this.bakes.length = 0; b.copy(new THREE.Box3(L.min, L.max)); }
+    for (let z = b.min.z; z < b.max.z; z += step) this.bakes.push(new THREE.Box3(new THREE.Vector3(b.min.x, b.min.y, z), new THREE.Vector3(b.max.x, b.max.y, Math.min(z + step, b.max.z) - 0.01)));
   }
 
   /** The District's one picture. It is built once and stays, whatever cells stream in or out, so it is seen from afar. */
@@ -382,50 +533,65 @@ export class CityDress {
     }
   }
 
-  private build(id: CellId, d: DressData): void {
-    const c = cellMid(id), h = METRICS.cellSize / 2, look = this.look, own = new THREE.Group();
+  /** Dress one cell with the kit, as the focus now stands: walls, set pieces, lamps and wet ground. */
+  private dressNow(id: CellId): void {
+    const cur = this.cells.get(id);
+    if (!cur || !cur.data) return;
+    if (cur.chunk) this.strip(id, cur);
+    const d = cur.data, c = cellMid(id), h = METRICS.cellSize / 2, look = this.look, own = new THREE.Group();
     const box = new THREE.Box3(new THREE.Vector3(c.x - h, c.y - h, c.z - h), new THREE.Vector3(c.x + h, c.y + h, c.z + h));
-    // only a cell the square lies in is dressed with the kit
-    if (!box.intersectsBox(this.focus) || !d) { this.cells.set(id, { chunk: null, own, count: null }); return; }
     const chunk = look.kit.chunk();
     look.lamps.owner = id;
-    // the focus is the whole square, so these are heights up its walls: the kit is not culled, and a phone pays for every
-    // storey. Above `none` the wall is the grey mesh in the night shell, windows and all.
-    // a set piece stands where its landmark's grey block is: that block's own walls and solid are not dressed
     for (const p of d.props) this.prop(chunk, p);
-    const h4 = this.shell.hide.value as THREE.Vector4;
-    const inside = (x: number, z: number) => (x > h4.x && x < h4.z && z > h4.y && z < h4.w) || this.bare.some((r) => x > r[0] && x < r[2] && z > r[1] && z < r[3]);
+    // a set piece stands where its landmark's grey block is: that block is not drawn while the piece is
+    const temple = d.props.find((q) => q.kind === 'temple');
+    if (temple) {
+      this.temple = id;
+      this.shell.hide.value.set(temple.at[0] - temple.size[0] / 2 - 0.6, temple.at[2] - temple.size[2] / 2 - 0.6, temple.at[0] + temple.size[0] / 2 + 0.6, temple.at[2] + temple.size[2] / 2 + 0.6);
+      this.shell.hideY.value.set(temple.at[1] + 0.05, temple.at[1] + temple.size[1] + 0.6);
+    }
+    const inside = (x: number, z: number) => this.bare.some((r) => x > r[0] && x < r[2] && z > r[1] && z < r[3]);
     const dd: DressData = {
       ...d,
       walls: d.walls.filter((w) => !inside(w.x + Math.cos(w.yaw) * w.width / 2, w.z - Math.sin(w.yaw) * w.width / 2)),
       solids: d.solids.filter((b) => !(inside(b[0], b[2]) && inside(b[3], b[5]))),
     };
-    const count = dressCell(look, chunk, dd, this.focus, this.page.tier.name === 'phone' ? { bay: 13, small: 8, none: 27 } : { bay: 40, small: 24, none: 1e9 }, this.theme.signs);
-    for (const [x, z] of this.posts) if (box.containsPoint(new THREE.Vector3(x, this.y + 1, z))) chunk.add('lamp.post', xform(x, this.y, z, (x * 0.37) % 3), Math.abs(x * 0.13) % 1);
+    // nearness to the focus decides what a wall gets: the kit is not culled, and a phone pays for every storey.
+    // Beyond `none` the wall is the grey mesh in the night shell, windows and all.
+    const count = dressCell(look, chunk, dd, this.focus, this.page.tier.name !== 'phone' ? { bay: 40, small: 24, none: 1e9 } : this.onPlace ? { bay: 13, small: 8, none: 27 } : { bay: 10, small: 6, none: 20 }, this.theme.signs);
+    const floors = (d.floors ?? []).filter((f) => f.kind === 'place' || f.kind === 'street');
+    // street lamps where the props carry none: one every 22 m of level paving with 3 m of it all round
+    if (!d.props.some((q) => q.kind === 'lamp-post')) for (const f of floors) {
+      if (HAND_LIT.some((k) => f.id.startsWith(k))) continue;
+      for (let x = Math.ceil((f.rect[0] + 3 - 7) / 22) * 22 + 7; x <= f.rect[2] - 3; x += 22) for (let z = Math.ceil((f.rect[1] + 3 - 7) / 22) * 22 + 7; z <= f.rect[3] - 3; z += 22)
+        chunk.add('lamp.post', xform(x, f.y, z, Math.abs(x * 0.37) % 3), Math.abs(x * 0.13 + z * 0.07) % 1);
+    }
     for (const [x, y, z] of this.lanterns) if (box.containsPoint(new THREE.Vector3(x, y, z))) chunk.add('lantern', xform(x, y, z), Math.abs(x * 0.31 + z * 0.17) % 1);
     look.lamps.owner = null;
     for (const m of [...chunk.buildStatics().children]) own.add(m);
 
-    // wet ground on the square's own level, where the mirror plane is; other floors keep the shell's wet stone
-    const pos: number[] = [], nor: number[] = [], idx: number[] = [];
-    for (const f of d.floors ?? []) {
-      if (Math.abs(f.y - this.y) > 0.06 || (f.kind !== 'place' && f.kind !== 'street')) continue;
-      const [x0, z0, x1, z1] = f.rect, b = pos.length / 3, y = f.y + 0.03;
-      pos.push(x0, y, z1, x1, y, z1, x1, y, z0, x0, y, z0);
-      nor.push(0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0);
-      idx.push(b, b + 1, b + 2, b, b + 2, b + 3);
+    // wet ground on every level floor, a mesh to a height: only the one the mirror plane is on is shown
+    const levels = new Map<number, { y: number; pos: number[]; idx: number[] }>();
+    for (const f of floors) {
+      const key = Math.round(f.y * 20), lv = levels.get(key) ?? { y: f.y, pos: [], idx: [] };
+      levels.set(key, lv);
+      const [x0, z0, x1, z1] = f.rect, b = lv.pos.length / 3, y = f.y + 0.03;
+      lv.pos.push(x0, y, z1, x1, y, z1, x1, y, z0, x0, y, z0);
+      lv.idx.push(b, b + 1, b + 2, b, b + 2, b + 3);
     }
-    if (idx.length) {
+    for (const lv of levels.values()) {
       const g = new THREE.BufferGeometry();
-      g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-      g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
-      g.setIndex(idx);
+      g.setAttribute('position', new THREE.Float32BufferAttribute(lv.pos, 3));
+      g.setAttribute('normal', new THREE.Float32BufferAttribute(lv.pos.map((_, i) => (i % 3 === 1 ? 1 : 0)), 3));
+      g.setIndex(lv.idx);
       const ground = new THREE.Mesh(g, look.materials.ground);
       ground.name = 'wet-ground';
+      ground.userData.y = lv.y;
+      ground.visible = Math.abs(lv.y - this.mirrorY) < 0.06;
       own.add(ground);
     }
     this.page.view.scene.add(own);
-    this.cells.set(id, { chunk, own, count });
+    cur.chunk = chunk; cur.own = own; cur.count = count; cur.stale = false;
     this.dirty = true;
   }
 
@@ -459,6 +625,51 @@ export class CityDress {
       const fx = Math.sin(p.yaw), fzz = Math.cos(p.yaw);
       for (const s of [-0.9, 0.5]) chunk.add('stool', xform(x + fx * 2.0 + fzz * s, y, z + fzz * 2.0 - fx * s), (p.seed + s) % 1);
     } else if (p.kind === 'bounty-wall') bountyWall(look, chunk, x, y, z, p.yaw);
+    else if (p.kind === 'gate') {
+      // a paifang: cinnabar columns on stone drums, two lintels, the board between them, a tiled roof, lanterns
+      const g = new Geo(), sn = Math.sin(p.yaw), cs = Math.cos(p.yaw), half = w / 2 - 0.7;
+      const W = (lx: number, lz: number): [number, number] => [x + cs * lx + sn * lz, z - sn * lx + cs * lz];
+      g.at(x, y, z, p.yaw);
+      for (const sx of [-1, 1]) {
+        g.hex(0x8a8578).surf(S.stone);
+        g.box(1.0, 0.7, 1.0, sx * half, 0.35, 0);
+        g.hex(0xa3231a).surf(S.lacquer);
+        g.box(0.62, hgt - 1.2, 0.62, sx * half, (hgt - 1.2) / 2 + 0.6, 0);
+      }
+      g.hex(0x7a1f16).surf(S.lacquer);
+      g.box(w - 0.6, 0.5, 0.5, 0, hgt - 2.4, 0);
+      g.box(w, 0.45, 0.56, 0, hgt - 1.1, 0);
+      g.box(3.4, 1.0, 0.16, 0, hgt - 1.75, 0);
+      g.hex(0x1f5a48).surf(S.roofTile);
+      g.box(w + 1.2, 0.2, dep, 0, hgt - 0.6, 0);
+      g.box(w * 0.5, 0.2, dep * 0.8, 0, hgt - 0.05, 0);
+      g.hex(0xc9a23a).surf(S.gold);
+      g.box(w + 0.6, 0.16, 0.24, 0, hgt - 0.42, 0);
+      g.box(w * 0.46, 0.16, 0.24, 0, hgt + 0.13, 0);
+      g.pop();
+      chunk.addGeo(g);
+      for (const face of [1, -1]) { const [sx2, sz2] = W(0, face * 0.1); look.sign(chunk, 'dragon-gate', xform(sx2, y + hgt - 1.75, sz2, face > 0 ? p.yaw : p.yaw + Math.PI), 0.86, { depth: 0.04, lamp: false }); }
+      for (const lx of [-3.3, -1.9, 1.9, 3.3]) { const [qx, qz] = W(lx, 0); chunk.add('lantern', xform(qx, y + hgt - 3.35, qz), Math.abs(lx * 0.23) % 1); }
+      for (const lz of [-3, 3]) { const [qx, qz] = W(0, lz); look.lamp({ x: qx, y: y + hgt - 2.2, z: qz, r: 1, g: 0.62, b: 0.3, power: 26, radius: 13 }); }
+    }
+    else if (p.kind === 'canopy') {
+      // a covered road: cinnabar posts, steel ties, a pitched iron roof, lanterns under the ridge
+      const g = new Geo(), n = Math.max(2, Math.round(dep / 5.5)), sn = Math.sin(p.yaw), cs = Math.cos(p.yaw);
+      g.at(x, y, z, p.yaw);
+      for (let i = 0; i <= n; i++) {
+        const zz = -dep / 2 + (dep * i) / n;
+        g.hex(0x7a1f16).surf(S.lacquer);
+        for (const sx of [-1, 1]) g.box(0.3, hgt, 0.3, sx * (w / 2 - 0.2), hgt / 2, zz);
+        g.hex(0x2a2c30).surf(S.bareMetal);
+        g.box(w, 0.28, 0.28, 0, hgt, zz);
+        g.box(0.18, 1.5, 0.18, 0, hgt + 0.75, zz);
+        if (i < n) chunk.add('lantern', xform(x + sn * (zz + dep / n / 2), y + hgt - 0.75, z + cs * (zz + dep / n / 2)), (p.seed + i * 0.37) % 1);
+      }
+      g.hex(0x34443f).surf(S.paintedMetal);
+      for (const sx of [-1, 1]) { g.at(sx * w / 4, hgt + 0.85, 0, 0, 0, sx * -0.3); g.box(w / 2 + 0.8, 0.08, dep + 0.6, 0, 0, 0); g.pop(); }
+      g.pop();
+      chunk.addGeo(g);
+    }
     else if (p.kind === 'lamp-post') chunk.add('lamp.post', xform(x, y, z, p.yaw), p.seed);
     else if (p.kind === 'lamp') chunk.add('railing.lamp', xform(x, y, z, p.yaw), p.seed);
   }
@@ -529,14 +740,19 @@ export class CityDress {
     const now = performance.now(), dt = this.last ? Math.min((now - this.last) / 1000, 0.1) : 0;
     this.last = now;
     this.body.update(dt, { pos: feet, facing: m.facing, vel: m.vel, grounded: m.grounded, mode: m.st, sprinting: m.sprinting, hookTarget: m.zip?.a ?? m.hook ?? null });
-    if (this.lightCourier) this.look.lightActor(shown ? new THREE.Vector3(feet.x, feet.y, feet.z) : null, { power: 9 });
+    if (this.lightCourier) this.look.lightActor(shown ? new THREE.Vector3(feet.x, feet.y, feet.z) : null, { power: 30 });
+    if (this.ready && now - this.followed > 200) { this.followed = now; this.follow({ x: feet.x, y: feet.y + 0.8, z: feet.z }, m.grounded); }
   }
 
   /** One frame, in place of the grey page's own. */
   frame(): void {
     const now = performance.now();
-    if (now - this.checked > 300) { this.checked = now; this.reskin(); }
-    if (this.dirty) this.rebuild();
+    if (now - this.checked > 300) { this.checked = now; this.reskin(); if (this.ready) this.work.reskin = Math.max(this.work.reskin, performance.now() - now); }
+    if (this.dirty) { this.rebuild(); if (this.ready) this.work.rebuild = Math.max(this.work.rebuild, performance.now() - now); }
+    // one slab of the lamp field a frame, and the District's light eased in
+    const slab = this.bakes.shift();
+    if (slab) { this.look.lamps.bake(slab); this.work.slab = Math.max(this.work.slab, this.look.lamps.bakeMs); }
+    this.tone(0.03);
     if (this.spin) this.spin.rotation.y = (now - this.t0) * 0.00025;
     const info = this.page.renderer.info;
     info.autoReset = false;

@@ -260,7 +260,10 @@ export class Foe {
   private giveUp(): boolean {
     const h = this.fight.hero.pos;
     const gone = h.y - this.pos.y > FOES.loseUp || Math.hypot(h.x - this.pos.x, h.y - this.pos.y, h.z - this.pos.z) > FOES.loseFar;
-    this.lost = gone ? this.lost + DT : 0;
+    // up on a perch it cannot come after anybody: out of its sight is gone, and a lookout with nobody left to tell goes quiet.
+    // (Else a fight nobody can finish goes on for ever, and while it does nobody can talk or turn a wheel.)
+    const idle = this.perched && (!this.sees() || (this.kind.brain === 'support' && !this.fight.foes.some((x) => x !== this && x.alive && x.awake)));
+    this.lost = gone || idle ? this.lost + DT : 0;
     if (!this.perched && (this.leashT += DT) > 1) {
       this.leashT = 0;
       // measured along the ground, so one flight of stairs is one flight, not a wall
