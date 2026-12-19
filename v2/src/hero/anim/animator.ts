@@ -65,8 +65,22 @@ export const SWAY = { k: 81, c: 9.9, gain: 0.42, most: 70, far: 0.24, shift: 0.2
  */
 export const CONVERSE = {
   hand: [0.56, 0.26, 1.6, 0.1], beat: [0.42, 0.1, 0.045], nod: 0.2, nods: [2.2, 2.6], hold: [5, 4], shift: 0.6,
-  arms: { fold: [0.32, 0.12, 1.72, 1.25], hip: [-0.28, 0.5, 1.55, 1.0], back: [-0.32, 0.1, 0.95, 2.5] },
+  arms: { fold: [0.32, 0.12, 1.72, 1.25], hip: [-0.28, 0.5, 1.55, 1.0], back: [-0.2, 0.16, 1.45, 2.0] },
 };
+/**
+ * Staring up at something (Animator.stare). `steep`: the neck alone sees this far up (rad); `back`: of what is steeper, how
+ * much goes into the spine, the chest, the neck and the head; `hips`: how far the hips come forward under it (m a rad).
+ * The hands: where the wrist goes from the head's joint [across to its own side, up, forward] (m at 1.75 m tall) and where
+ * the elbow points; `point`: the arm that points, as Solver.arm has it, its first number added to how steep it is.
+ */
+export const STARE = {
+  steep: 0.45, back: [0.2, 0.36, 0.16, 0.2], hips: 0.1,
+  shade: { at: [0.09, 0.1, 0.12], pole: [0.8, -0.5, 0.3] },
+  mouth: { at: [0.045, -0.085, 0.125], pole: [0.5, -0.85, 0.1] },
+  head: { at: [0.115, 0.12, 0.03], pole: [0.9, 0, 0.45] },
+  point: [1.6, 0.4, 0.14, 0.2],
+  face: { jaw: 0.24, browUp: 0.7, wideEyes: 0.6 },
+} as const;
 const TRUNK_ONLY: ReadonlySet<string> = new Set(['nod', 'shift', 'tilt', 'lean', 'bounce', 'sigh']);
 export const LAND = { k: 75, damp: 0.75, take: 0.48, most: 3.4 };
 /** seconds to sit down, to stand up, to drop into a cower or to come out of one */
@@ -117,6 +131,8 @@ export class Animator {
   /** talking and listening (converse()): how much they speak, how loud just now, how much they listen */
   private spk = 0; private loud = 0; private lis = 0; private cv = 0;
   /** the speaker's hands: until the next change of them (s), which (0 right, 1 left, 2 both, 3 neither), how much of each is up, and a lean of the head */
+  /** staring up: how much, how steep past the neck's own, and which way they do it this time (-1: not chosen yet) */
+  private stW = 0; private stUp = 0; private stAng = 0; private stKind = -1; private stOn = false;
   private cvT = 0; private cvHands = 3; private cvR = 0; private cvL = 0; private cvTilt = 0;
   /** the listener's: until the next nod and the next change of arms (s), the nod's clock (under 0: none) and count, the arms (CONVERSE.arms) and how much of each */
   private nodT = 1; private nod = -1; private nodN = 1; private lsT = 0; private lsArms = 0; private readonly lsW = [0, 0, 0, 0]; private lsTilt = 0;
@@ -406,6 +422,7 @@ export class Animator {
     const lookW = 1 - Math.max(this.wDive, this.wDown, this.wStun * 0.8, this.wClimb * 0.6, this.wLadder * 0.6, this.wCower);
     p.neck.y += this.lookYaw * 0.33 * lookW; p.head.y += this.lookYaw * 0.5 * lookW; p.chest.y += this.lookYaw * 0.08 * lookW;
     p.neck.x += this.lookPitch * 0.35 * lookW; p.head.x += this.lookPitch * 0.5 * lookW;
+    this.stare(dt, st, p, m === 'move' && st.grounded && !moving);
     S.solve(p);
     // the eyes: aimed on their own at `gaze`, else they lead the head a little
     const id = this.rig.id;
@@ -418,7 +435,7 @@ export class Animator {
       if (Math.abs(gy) > 1.3) { gy = 0; gp = 0; }
     }
     const F = this.face;
-    F.update(dt, st.face ?? null, st.talk ?? 0, gy, gp);
+    F.update(dt, st.face ?? (this.stW > 0.3 ? STARE.face : null), st.talk ?? 0, gy, gp);
     for (const sd of SIDES) {
       S.localQ[id['eye' + sd]].setFromEuler(_eu.set(F.eyePitch, F.eyeYaw, 0, 'YXZ'));
       S.localQ[id['lid' + sd]].setFromAxisAngle(_v.set(1, 0, 0), F.lid);
@@ -581,6 +598,45 @@ export class Animator {
    * width away, where a body is 85 pixels tall on a phone: a hand has to travel, a tilt of the head is nothing.
    * A one-shot move takes the arms from it while it plays; what a hand carries keeps that hand.
    */
+  /**
+   * Something overhead has stopped them: back go the head and the chest until they see it, and a hand shades the eyes,
+   * points at it, covers the mouth, or both go to the head; some only stand and stare. After the look, before the solve.
+   */
+  private stare(dt: number, st: HeroState, p: Pose, still: boolean) {
+    const at = st.lookAt, on = still && (st.stare ?? 0) > 0 && !st.armed && !!at;
+    if (on && !this.stOn && this.stW < 0.4) this.stKind = -1;
+    this.stOn = on;
+    this.stW = damp(this.stW, on ? 1 : 0, on ? 6 : 2.5, dt);
+    if (this.stW < 0.002) return;
+    const C = STARE, S = this.S, s = this.s, id = this.rig.id, w = ease(clamp(this.stW, 0, 1));
+    if (this.stKind < 0) { const k = this.r(); this.stKind = k < 0.22 ? 0 : k < 0.34 ? 1 : k < 0.56 ? 2 : k < 0.74 ? 3 : k < 0.84 ? 4 : 5; }
+    if (at) {
+      const ang = Math.atan2(at.y - (st.pos.y + 1.62 * s), Math.hypot(at.x - st.pos.x, at.z - st.pos.z));
+      this.stAng = damp(this.stAng, clamp(ang, 0, 1.3), 6, dt); this.stUp = damp(this.stUp, clamp(ang - C.steep, 0, 0.8), 6, dt);
+    }
+    const more = this.stUp * w, B = C.back;
+    p.spine.x -= B[0] * more; p.chest.x -= B[1] * more; p.neck.x -= B[2] * more; p.head.x -= B[3] * more; p.hips.z += C.hips * more * s;
+    S.trunk(p);
+    const carry = st.carry ?? this.carry, kind = carry == null ? this.stKind : this.stKind === 5 ? 5 : 1;
+    const hq = S.wq[id.head], hp = S.wp[id.head], cq = S.wq[id.chest];
+    const put = (sd: Side, to: { readonly at: readonly number[]; readonly pole: readonly number[] }, curl: number) => {
+      const sx = sd === 'L' ? 1 : -1, h = S.arm(this.tmp, sd, 1.2, 0.3, 1.8, 0.5);
+      h.pos.set(sx * to.at[0] * s, to.at[1] * s, to.at[2] * s).applyQuaternion(hq).add(hp);
+      h.pole.set(sx * to.pole[0], to.pole[1], to.pole[2]).normalize().applyQuaternion(cq);
+      h.curl = curl; h.spread = 0.05; h.thumb = 0.2;
+      // (up in front of the chest, not straight up past the shoulder, which no elbow folds for)
+      const to2 = p.hand(sd); to2.lerp(h, w); to2.pos.z += 0.22 * s * Math.sin(Math.PI * w);
+    };
+    if (kind === 0) put('R', C.shade, 0.08);
+    else if (kind === 1) put('L', C.shade, 0.08);
+    else if (kind === 2) {
+      const P = C.point, h = S.arm(this.tmp, 'R', Math.min(2.7, P[0] + this.stAng * 0.92 + 0.04 * Math.sin(this.t * 1.3)), P[1], P[2] + 0.05 * Math.sin(this.t * 1.3 + 1), P[3]);
+      h.curl = 0.1; h.spread = 0.1; h.thumb = 0.3;
+      p.hand('R').lerp(h, w);
+    } else if (kind === 3) put('R', C.mouth, 0.25);
+    else if (kind === 4) { put('R', C.head, 0.3); put('L', C.head, 0.3); }
+  }
+
   private converse(dt: number, st: HeroState, p: Pose, still: boolean) {
     // (a line with a speech track has no loudness: its mouth shapes come in `face`, and the jaw is how loud it is; a line
     // with no voice at all has only `speak`, and beats to a rhythm of its own)

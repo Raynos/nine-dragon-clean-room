@@ -47,6 +47,8 @@ const WALK = 3.6, EYES = 9;
 /** a quest's person gets down when a foe is so near, and up again when none is within this (m) */
 const DOWN = 9, UP = 14, down = new Set<string>();
 /** what the hands do while they talk, one after the other, about every so many seconds */
+/** something overhead is stared at from this far off (m, on the ground) */
+const STARES = 160;
 const HANDS: readonly HeroActionName[] = ['nod', 'shrug', 'tilt', 'beckon', 'shift', 'lean'], HAND = 1.9;
 
 /** the street's side of a tick: `town.tick(street(game, hero))`, after the game's own */
@@ -67,9 +69,10 @@ export function street(g: Story, hero: Walker, scene: Ball | null = null): TownN
 /**
  * The quests' people to draw: `town.draw(dt, eye, cast(game, hero, teller, late))`. Who speaks moves their mouth and hands,
  * and looks at the hero, as the others near do. Whoever the hero is in talk with listens while the line is not theirs: the
- * body nods and does something with its arms (hero/anim/animator.ts, converse).
+ * body nods and does something with its arms (hero/anim/animator.ts, converse). `sight`: something overhead that has stopped
+ * everybody (the lift, as it sticks): whoever stands within sight of it turns to it and stares.
  */
-export function cast(g: Story, hero: Pick<Walker, 'pos'>, teller: Pick<Teller, 'now' | 'mouth'>, late = 0): Figure[] {
+export function cast(g: Story, hero: Pick<Walker, 'pos'>, teller: Pick<Teller, 'now' | 'mouth'>, late = 0, sight: Vec | null = null): Figure[] {
   const { now } = teller, says = now && line(now.id).who, h = hero.pos, out: Figure[] = [], box = g.box, said = box?.now?.who ?? null;
   const all: readonly Passer[] = [...g.folk.bodies, ...(g.moments?.people ?? [])];
   for (const { person: { id }, pos, facing, walking, pace, holds, on, look, job, plain, sex, age } of all) {
@@ -93,6 +96,7 @@ export function cast(g: Story, hero: Pick<Walker, 'pos'>, teller: Pick<Teller, '
     }
     // (a line of the talk with no voice has no mouth to move, and is spoken with the hands all the same)
     if (says === id || said === id) f.speak = 1; else if (said && box?.who === id && !walking) f.listen = 1;
+    if (sight && !plain && !walking && f.job !== 'duck' && Math.hypot(sight.x - pos.x, sight.z - pos.z) < STARES) Object.assign(f, { look: sight, stare: 1, facing: Math.atan2(sight.x - pos.x, sight.z - pos.z) });
     out.push(f);
   }
   return out;

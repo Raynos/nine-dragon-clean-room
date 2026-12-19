@@ -136,8 +136,10 @@ export class Play {
     if (!dress) view.setBody(body.group);
     this.fightView.sword = body.sword;
     const { teller } = s.sound;
-    this.body = new CourierBody(body, hero, fight, s.rides, () => this.game.passing.look, () => {
-      const b = this.game.box, w = b?.now, p = b?.who && w ? this.game.folk.of(b.who) : null;
+    this.body = new CourierBody(body, hero, fight, s.rides, () => this.lift.seen ?? this.game.passing.look, () => {
+      // (a scene told in the box is nobody's talk: there he looks at whoever speaks, if they stand near)
+      const b = this.game.box, w = b?.now, id = b?.who ?? (w && w.who !== 'courier' && !this.lift.seen ? w.who : null);
+      const p = id && w ? this.game.folk.bodies.find((x) => x.person.id === id && Math.hypot(x.pos.x - hero.pos.x, x.pos.z - hero.pos.z) < 12) : null;
       return p && w ? { eyes: { x: p.pos.x, y: p.pos.y + 0.93 * (tallOf(p.person.id) ?? 1.7), z: p.pos.z }, mine: w.who === 'courier' } : null;
     }, (face) => teller.now && LINES[teller.now.id]?.who === 'courier' ? teller.mouth(face, s.sound.audio.latency) : 0);
     view.onPose = (m, feet, _shown, k) => { dress?.walked(feet, m.grounded); const lens = this.seen!, acted = this.scenes.draw(this.dt, this.k, feet, lens); this.body.draw(this.paused ? 0 : this.dt, feet, acted, k); };
@@ -213,6 +215,8 @@ export class Play {
   /** what the picture is taken through, after everything that moves the play camera */
   eye(dt: number, aspect: number, k: number): SceneLens { this.dt = dt; this.k = this.game.moments.k = k; return (this.seen = this.scenes.lens(dt, aspect, k)); }
   speaking(): Speaking[] { return this.scenes.player.speaking(); }
+  /** something overhead that everybody looks up at now: the lift, as it sticks */
+  get sight(): Vec | null { return this.lift.seen; }
   get paused(): boolean { return this.hud.paused; }
   get fighting(): boolean { return this.game.fight.fighting || this.game.fight.fighter.fp > 0; }
   /** a drag turns the camera less down the sights */
