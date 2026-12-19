@@ -49,8 +49,6 @@ const THROUGH: Partial<Record<LineId, Through>> = { 'ma.morning': 'speaker', 'ma
 const MORE: Partial<Record<LineId, Partial<Line>>> = {
   // the old announcement itself, failing: so it is that very recording, and it stops inside its last word
   'ma.please': { text: QUEST_LINES['ma.walk'].text, sub: 'The stairs are quite safe. Please w...', takes: QUEST_LINES['ma.walk'].takes, breaks: true },
-  // (recorded with these words; the quests' copy is being changed)
-  'courier.cot': { text: "[reading chalk off a wall, slowly] Nineteen. [a beat, quieter] That's a child's bed." },
 };
 export const line = (id: LineId): Line => {
   const l: Line = LINES[id], through = l.through ?? THROUGH[id];

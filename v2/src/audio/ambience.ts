@@ -5,6 +5,7 @@ import type { Bank, NoiseColor } from './bank';
 import { legato } from './instruments';
 import { RECIPES } from './sfx';
 import { S, bell, chime, nyquist } from './synth';
+import type { DistrictId } from '../city/types';
 import type { LoopId, Stratum } from './types';
 import { VoicePool, chance, mtof, pick, quiet, rand } from './voice';
 
@@ -163,6 +164,12 @@ const shots = {
     const n = s.noise({ dur: 1.2, a: 0.2, peak: 0.12, type: 'bandpass', f: rand(500, 800), q: 14, lin: true });
     s.lfo(n.frequency, 19, 70, 0, 1.2, 'sawtooth');
   },
+  templeBell: (s: S) => bell(s, 0, rand(0.92, 1.06) * 165, 0.5, 5),
+  windChime: (s: S) => { const n = 2 + ((Math.random() * 4) | 0); for (let i = 0; i < n; i++) s.ring({ t: i * rand(0.09, 0.3), f: mtof(pick(PENT_HI)), r: [1, 2.76], dur: 1.1, peak: 0.05 }); },
+  trainInWall: (s: S) => { s.noise({ dur: 4.5, a: 1.8, peak: 0.9, color: 'b', type: 'lowpass', f: 90, f2: 230, f3: 90, sw: 0.5, q: 1.2, lin: true }); for (let i = 0; i < 9; i++) s.noise({ t: 1 + i * 0.3, dur: 0.05, peak: 0.16 * Math.sin((i / 9) * Math.PI), type: 'bandpass', f: 420, q: 3 }); },
+  motorbike: (s: S) => { const lp = s.filter('lowpass', 700, 1.5); s.tone({ f: 62, f2: 118, f3: 70, dur: 2.6, a: 0.5, peak: 0.3, w: 'sawtooth', to: lp, lin: true }); s.tone({ f: 93, f2: 176, f3: 104, dur: 2.6, a: 0.5, peak: 0.14, w: 'square', to: lp, lin: true }); },
+  ratchet: (s: S) => { const n = 10 + ((Math.random() * 8) | 0); for (let i = 0; i < n; i++) s.noise({ t: i * 0.11, dur: 0.02, peak: 0.35, type: 'bandpass', f: i % 2 ? 1700 : 1450, q: 6 }); },
+  drill: (s: S) => { const bp = s.filter('bandpass', 2600, 3); for (const [t, d, f] of [[0, 0.7, 1900], [0.9, 1.1, 2150]] as const) s.tone({ t, f: f * 0.6, f2: f, gl: 0.12, dur: d, a: 0.05, peak: 0.12, w: 'sawtooth', to: bp, lin: true }); },
   cableTwang: (s: S) => {
     s.tone({ f: rand(140, 190), f2: rand(120, 140), dur: 1.6, peak: 0.15, w: 'triangle' });
     s.ring({ f: 900, r: [1, 2.3], dur: 0.8, peak: 0.04 });
@@ -195,8 +202,94 @@ function crowd(r: Rig, level: number): void {
   r.lfo(b.f.frequency, 0.5, 200);
 }
 
-/** one bed per stratum of the city (city/types.ts): V1 had one per city level */
-const BEDS: Record<Stratum, BedDef> = {
+/** the first slice's Districts have a bed each; elsewhere the stratum's */
+const OWN = ['dragon-gate-square', 'through-tower-station', 'west-market', 'eighteen-steps', 'taiping-ward', 'dragon-vein'] as const satisfies readonly DistrictId[];
+export type BedId = Stratum | (typeof OWN)[number];
+export const BED_IDS: readonly BedId[] = ['floor', 'metro', 'old-streets', 'maze', 'roads', 'roofs', 'heights', ...OWN];
+export const bedOf = (district: DistrictId | null, stratum: Stratum | null): BedId | null => ((OWN as readonly string[]).includes(district ?? '') ? (district as BedId) : stratum);
+
+const BEDS: Record<BedId, BedDef> = {
+  // the rim of the Throat: people at ease, a temple, and something very large breathing below
+  'dragon-gate-square': { reverb: 0.3, gain: 1, build: (r) => {
+    crowd(r, 0.55);
+    const w = r.noise('b', 'lowpass', 130, 0.8, 0.22);
+    r.lfo(w.g.gain, 0.06, 0.12);
+    const c = r.noise('p', 'bandpass', 2600, 1.2, 0.015);
+    r.lfo(c.g.gain, 0.11, 0.012);
+  }, events: [
+    { rate: 0.016, shot: shots.templeBell, gain: 0.8, lp: 1600 },
+    { rate: 0.2, shot: shots.clink, gain: 0.4 },
+    { rate: 0.05, shot: shots.windChime, gain: 0.4 },
+    { rate: 0.03, shot: shots.vendorCall, gain: 0.3, lp: 1800 },
+    { rate: 0.012, shot: 'erhu', gain: 0.8, lp: 2000 },
+  ] },
+  // rails through a block of flats: current in the wires, trains in the walls
+  'through-tower-station': { reverb: 0.4, gain: 0.8, build: (r) => {
+    crowd(r, 0.4);
+    r.osc('sine', 100, 0.035); r.osc('sine', 300, 0.008);
+    r.noise('b', 'lowpass', 150, 0.7, 0.28);
+    const e = r.noise('w', 'bandpass', 6200, 3, 0.006);
+    r.lfo(e.g.gain, 0.21, 0.005);
+  }, events: [
+    { rate: 0.035, shot: shots.stationChime, gain: 0.5, lp: 3500 },
+    { rate: 0.09, shot: shots.railClatter, gain: 0.5, lp: 2400 },
+    { rate: 0.02, shot: shots.trainInWall, gain: 0.9, lp: 700 },
+    { rate: 0.05, shot: shots.clank, gain: 0.25, lp: 2200 },
+  ] },
+  // a night market in a car park: fat, coins, bargaining, and the big sign turning over the gate
+  'west-market': { reverb: 0.4, gain: 1.7, build: (r) => {
+    crowd(r, 1.1);
+    r.osc('sawtooth', 100, 0.006, r.filter('bandpass', 900, 2, r.out));
+    const f = r.noise('c', 'highpass', 3800, 0.5, 0.05);
+    r.lfo(f.g.gain, 0.23, 0.03);
+  }, events: [
+    { rate: 0.28, shot: shots.sizzle, gain: 0.55 },
+    { rate: 0.35, shot: shots.clink, gain: 0.45 },
+    { rate: 0.12, shot: shots.vendorCall, gain: 0.45, lp: 3000 },
+    { rate: 0.06, shot: shots.creak, gain: 0.45, lp: 2500 },
+    { rate: 0.03, shot: shots.motorbike, gain: 0.5, lp: 900 },
+  ] },
+  // a street that is a stair: the water runs down it, the goods car ticks up it
+  'eighteen-steps': { reverb: 0.35, gain: 2.4, build: (r) => {
+    crowd(r, 0.4);
+    const w = r.noise('p', 'bandpass', 1100, 0.8, 0.07);
+    r.lfo(w.g.gain, 0.37, 0.025);
+    r.noise('p', 'bandpass', 480, 1.6, 0.05);
+  }, events: [
+    { rate: 0.06, shot: shots.ratchet, gain: 0.45, lp: 2600 },
+    { rate: 0.3, shot: shots.drip, gain: 0.4 },
+    { rate: 0.1, shot: shots.mahjong, gain: 0.3, lp: 2400 },
+    { rate: 0.12, shot: shots.clink, gain: 0.35 },
+    { rate: 0.04, shot: shots.windChime, gain: 0.3 },
+  ] },
+  // an alley a hundred dentists wide: a pot on the boil, neon, a drill behind a wall
+  'taiping-ward': { reverb: 0.45, gain: 1, build: (r) => {
+    crowd(r, 0.3);
+    const b = r.noise('b', 'bandpass', 260, 1.2, 0.3);
+    r.lfo(b.g.gain, 5.3, 0.1, 'triangle');
+    const n = r.osc('sawtooth', 120, 0.01, r.filter('highpass', 900, 0.7, r.out));
+    r.lfo(n.g.gain, 7.7, 0.004, 'square');
+  }, events: [
+    { rate: 0.035, shot: shots.drill, gain: 0.4, lp: 3200 },
+    { rate: 0.2, shot: shots.mahjong, gain: 0.35, lp: 2400 },
+    { rate: 0.12, shot: shots.sizzle, gain: 0.4 },
+    { rate: 0.35, shot: shots.drip, gain: 0.35 },
+    { rate: 0.04, shot: shots.vendorCall, gain: 0.3, lp: 1400 },
+  ] },
+  // inside the pipes: everything flows, some of it groans
+  'dragon-vein': { reverb: 0.55, gain: 0.65, build: (r) => {
+    r.osc('sine', 50, 0.06); r.osc('sine', 100.4, 0.03);
+    const f = r.noise('p', 'bandpass', 340, 2.5, 0.3);
+    r.lfo(f.f.frequency, 0.07, 90); r.lfo(f.g.gain, 0.19, 0.1);
+    r.noise('b', 'lowpass', 170, 0.7, 0.28);
+    crowd(r, 0.08);
+  }, events: [
+    { rate: 0.22, shot: shots.steam, gain: 0.45 },
+    { rate: 0.07, shot: shots.pipeGroan, gain: 0.8, lp: 900 },
+    { rate: 0.14, shot: shots.clank, gain: 0.4, lp: 2200 },
+    { rate: 0.45, shot: shots.drip, gain: 0.45 },
+  ] },
+
   floor: { reverb: 0.85, gain: 0.35, build: (r) => {
     const w = r.noise('b', 'lowpass', 320, 0.7, 0.35);
     r.lfo(w.g.gain, 0.08, 0.12);
@@ -270,7 +363,7 @@ const BEDS: Record<Stratum, BedDef> = {
   ] },
 };
 
-export function bedReverb(id: Stratum): number { return BEDS[id].reverb; }
+export function bedReverb(id: BedId): number { return BEDS[id].reverb; }
 
 interface LiveEv extends EvDef {
   next: number;
@@ -278,7 +371,7 @@ interface LiveEv extends EvDef {
 
 export class Ambience {
   readonly pool: VoicePool;
-  bed: Stratum | null = null;
+  bed: BedId | null = null;
   private cur: { rig: Rig; evs: LiveEv[] } | null = null;
   private old: { rig: Rig; killAt: number }[] = [];
 
@@ -289,7 +382,7 @@ export class Ambience {
     cap: number,
   ) { this.pool = new VoicePool(cap, 'oldest'); }
 
-  set(id: Stratum | null, now: number): void {
+  set(id: BedId | null, now: number): void {
     if (id === this.bed) return;
     this.bed = id;
     const def = id && BEDS[id];
@@ -378,7 +471,7 @@ function expo(rate: number): number {
 
 export const LOOP_BUS: Record<LoopId, 'sfx' | 'amb'> = {
   wind: 'sfx', glide: 'sfx', monorail: 'sfx', zip: 'sfx', charge: 'sfx',
-  rain: 'amb', furnace: 'amb', storm: 'amb', crowd: 'amb', water: 'amb',
+  rain: 'amb', rain_roof: 'amb', rain_far: 'amb', furnace: 'amb', storm: 'amb', crowd: 'amb', water: 'amb',
 };
 
 export function buildLoop(id: LoopId, r: Rig): void {
@@ -399,6 +492,18 @@ export function buildLoop(id: LoopId, r: Rig): void {
       const hp = r.filter('lowpass', 9000, 0.5, r.out);
       r.noise('p', 'highpass', 1200, 0.5, 0.35, false, hp);
       r.noise('c', 'highpass', 3000, 0.5, 0.25, true);
+      break;
+    }
+    case 'rain_roof': { // on cloth and tin a little overhead: single drops on top of a low roar
+      const b = r.noise('p', 'bandpass', 420, 0.8, 0.5);
+      r.lfo(b.g.gain, 0.4, 0.08);
+      r.noise('c', 'bandpass', 1300, 1.1, 0.7);
+      r.noise('c', 'bandpass', 2600, 1.4, 0.25);
+      break;
+    }
+    case 'rain_far': { // falling somewhere else: the hiss has lost its top
+      const p = r.noise('p', 'lowpass', 1100, 0.4, 0.3);
+      r.lfo(p.g.gain, 0.17, 0.05);
       break;
     }
     case 'monorail': {
