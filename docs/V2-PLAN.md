@@ -124,7 +124,9 @@ reports are in.
   voiced lines, eight shots, both screen shapes; live at
   `/hero/?scene=1` on the phone link. Staging and light hold up;
   bodies, hair and faces do not yet, so that lane loops on people
-  before any new scene.
+  before any new scene. It is a first pass (Jake): scene, background,
+  animation and models all stay in the look loop, scored each round,
+  and it moves into the real square once that is dressed.
 - **Look rounds 7 to 10 merged** (`e3b5c03`): own scores 5.5 to 7 out of
   10 against a bar of 8. One city cell is dressed at
   `/v2/?city=1&dress=1`; next the whole view from the square, with the
