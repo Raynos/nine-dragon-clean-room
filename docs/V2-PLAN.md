@@ -74,6 +74,16 @@ reports are in.
 - **Picks in** (Jake, same day): the lift home is broken until you have
   climbed out once; the 9:40 is a ride you keep; you choose whether to
   spare Ma, so there are two endings.
+- **The 3D plan is a starting place** (Jake, 2026-12-18: "leave it as
+  kind of a starting place and then kind of vibe out the rest"). It
+  looked partial. Shape the greybox by eye from inside it, fill the
+  blank mass between Districts, and change the plan freely; only the
+  settled decisions, the level path, the Throat as the one full-height
+  shaft and the no-traps tests are fixed.
+- **More sky** (Jake, same day: "we might need multiple points where
+  we can look to the sky"). About eight openings, each its own shape,
+  smaller and rarer the deeper you are. The Floor and Metro keep only
+  the Throat's distant light.
 - **Boards for Jake:** progress photos and videos on one page
   (`docs/board/progress.html`), with A/B/C picks wherever taste
   decides. Build on with the recommended option until he picks.
@@ -276,7 +286,8 @@ M1 sets the final number.
 | Well, canyon width  | 17–40 m    | 18–40 m          | lead          |
 | Links per cluster   | unset      | 3 or more        | mirrors-edge  |
 | Storey height       | unset      | about 3.5 m      | README synth  |
-| Sky                 | per slab   | Heights only     | stray, sekiro |
+| Places to see sky   | per slab   | about 8, fewer   | Jake          |
+|                     |            | and smaller down |               |
 
 Notes:
 
@@ -387,7 +398,8 @@ a side-view plot of each failure.
 
 ### Light by depth
 
-- Sky only in the Heights, with a real day and night there and down
+- Real sky in the Heights and through about eight openings below it
+  (Jake, 2026-12-18), with a real day and night there and down
   the Wells. Below the cloud lid, permanent neon night.
 - Darker and mistier going down; lit windows thicken going up
   (cloudpunk). Neon and fire are the Undercity's only light.
