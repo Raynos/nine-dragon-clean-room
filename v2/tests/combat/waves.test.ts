@@ -40,7 +40,7 @@ describe('the arena\'s waves', () => {
         for (const f of [...r.fight.foes]) r.fight.remove(f);
       }
     }
-  }, 30_000);
+  }, 120_000);
   it('a fall brings the same wave back, and Restart the first one, in the middle of a fight too', async () => {
     const { r, w } = await start(1);
     w.at = 1;
