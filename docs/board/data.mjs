@@ -6,18 +6,18 @@ export const updated = '18 December 2026';
 
 // What runs side by side. state: now, next or wait.
 export const lanes = [
-  { id: 'daylight', title: 'Daylight in the square', state: 'now', to: 'plan-slice', img: 'n/day-c.jpg',
-    now: 'This is a painting over our real square, and it is the target. The sun, the sky and the clean bright walls are being built now.',
-    next: 'A first rough picture from the game, beside this one. No other District gets real graphics before this one is right.' },
-  { id: 'first-ten', title: 'Your first ten minutes', state: 'now', to: 'play', img: 'n/ten-square.jpg',
-    now: 'It plays from the arrival to the end of the second quest. Rough, and still the night version.',
-    next: 'A better fight camera, and five things that happen to you on the way, such as a parcel thief to chase.' },
-  { id: 'taiping', title: 'Taiping Ward in grey', state: 'now', to: 'city-taiping-ward', img: 'n/taiping-over-03.jpg',
-    now: 'The first rough version stands: streets, flats and a washing deck stacked round one noodle court. Now it gets walked, and the weak views fixed.',
-    next: 'Once it passes on foot, the mockups are painted again on top of it.' },
-  { id: 'plan', title: 'How the whole city fits together', state: 'now', to: 'city', img: 'p/2026-12-18-section.jpg',
-    now: 'Which Districts stay, how you get from one to the next, which way you face and what you see in the distance.',
-    next: 'A 3D model here that you can turn, cut open and walk through.' },
+  { id: 'daylight', title: 'Daylight', state: 'now', to: 'plan-slice', img: 'n/day-rough.jpg',
+    now: 'The first rough daylight in the game. About 3 out of 10 against the painting: the sun is right, the walls are still grey and grimy.',
+    next: 'Bright plaster, plants and gaps of sky, on the new hand-built square.' },
+  { id: 'first-ten', title: 'Your first ten minutes, on new streets', state: 'now', to: 'play', img: 'n/square-north-grey.jpg',
+    now: 'What you can play today still runs on the old city we rejected, so it is a maze. The game is moving to a new one built by hand: one straight market road, one open square, one street to the train.',
+    next: 'A first version in plain grey that you can walk. Then the graphics go on top.' },
+  { id: 'taiping', title: 'Taiping Ward in grey', state: 'next', to: 'city-taiping-ward', img: 'n/taiping-day-03.jpg',
+    now: 'Round 2 is in: open to the sky, in daylight, and walked both ways by a bot. It waits for its turn as quest 5.',
+    next: 'The places you see first come first.' },
+  { id: 'plan', title: 'How the whole city fits together', state: 'now', to: 'city', img: 'n/city-open.jpg',
+    now: 'The opened city, as plain blocks. The square now gets full sun, and only the undercity is dark.',
+    next: 'Train Street and the Station built by hand.' },
   { id: 'mockups', title: 'Mockups, ten for each District', state: 'now', to: 'city', img: 'c/slice-dragon-vein-05-valve-floor.jpg',
     now: 'Round 1 for the six Districts of levels 1 to 6.',
     next: 'Round 2 is painted over real grey screenshots, one District at a time.' },
@@ -153,7 +153,7 @@ export const upper = [
 ];
 
 export const play = {
-  main: [SITE + 'play/?city=1&new=1', 'Play the first ten minutes', 'Rough but whole: the square, the first scene, the hook, a fight, a level up, the shop, the train and quest 2. Enemies and shopkeepers are still plain capsules, and some places are dark. Turn the sound on.'],
+  main: [SITE + 'play/?city=1&new=1', 'Play the first ten minutes', 'Still the old dark city, which is being replaced. Wait for the new streets unless you want to see the change. Enemies and shopkeepers are plain capsules.'],
   more: [
     [SITE + 'play/?city=1', 'Go on where you stopped', 'It saves by itself.'],
     [SITE + 'play/?city=1&dress=1&at=dragon-gate-square&yaw=180', 'Walk the square with graphics', 'The Courier, rain, neon and the temple.'],
@@ -257,6 +257,9 @@ export const decided = [
 
 // Newest first: [day, title, text, pictures]. Append at the top, never rewrite.
 export const diary = [
+  ['18 December', 'Jake: the first ten minutes are still the old maze', 'True. The game still ran on the old generated city while the new one was being drawn. New order: the covered road, the square, Train Street and the station are built by hand first, with one rule: you can read the way by looking.', ['n/square-north-grey.jpg', 'n/city-open.jpg']],
+  ['18 December', 'First test on a real iPhone: it failed', 'A black screen, buttons showing too early, and heavy stutter. The worst stutter came from building the same graphics programs again and again; that is fixed. A proper title and loading screen is being checked.', []],
+  ['18 December', 'First rough daylight in the game', 'The sun and shadows match the painting. The walls do not yet.', ['n/day-rough.jpg']],
   ['18 December', 'Two plans: the whole game, and levels 1 to 6 at nine out of ten', 'They are in the Plan tab. They put the sunny square first and say what nine means, area by area.', ['n/day-c.jpg']],
   ['18 December', 'The city turns to daylight', 'Jake: it was far too dark. Now it is open and sunny where you start and brighter going up. Only the undercity stays dark. All the earlier mockups here are still night ones.', ['n/day-night.jpg', 'n/day-c.jpg']],
   ['18 December', 'The first ten minutes run from start to end', 'Arrive, meet Siu Ling, get the hook, fight, level up, buy something, ride the train, finish quest 2. Only a bot has played it so far.', ['n/ten-square.jpg', 'n/ten-scene.jpg']],

@@ -30,7 +30,11 @@ import { M } from '../metrics';
 import type { View } from '../render/view';
 import type { SceneLens } from '../scene/player';
 import type { Speaking } from '../audio/speech';
+import type { Choice } from '../ui/cover';
 import type { ThumbKit } from '../ui/touch';
+import type { HandCity } from '../ground/city';
+import type { Nav } from '../foes/nav';
+import { openSunny } from '../ground/open';
 import type { Columns } from '../world/columns';
 import { Ahead } from '../world/ahead';
 import { groundOfCity } from '../world/generate';
@@ -43,29 +47,40 @@ import { CityScenes } from './scenes';
 import { FolkView, GrowView } from './show';
 import { Stranger } from './stranger';
 import { START, testSave, type GameSave } from './state';
-import { districtOf, groundOf } from './where';
+import { groundOf, districtOf } from './where';
 
 const near = (a: Vec, b: Vec): boolean => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z) < 40;
 /** is this page the game, or only the city? */
 export const played = (q: URLSearchParams): boolean => !['still', 'walk', 'at'].some((k) => q.has(k));
 
 /** what is known before the world is there: the ground, and where on it this game begins */
-export interface Begin { cols: Columns; save: GameSave | undefined; spawn: Vec; test: string; /** null: this game is not kept */ keeper: Keeper | null; back: boolean }
-export function begin(q: URLSearchParams): Begin {
-  const cols = groundOfCity(PLAN), id = q.get('quest'), test = id ? testSave(id) : null, nav = CityNav.all(cols);
+export interface Begin { /** the hand-built city the game is played in; null: the old one, off the plan */ hand: HandCity | null; cols: Columns | Nav; save: GameSave | undefined; spawn: Vec; test: string; /** null: this game is not kept */ keeper: Keeper | null; back: boolean }
+export async function begin(q: URLSearchParams): Promise<Begin> {
+  // (?old=1: the city off the plan, until every District of the slice is built by hand)
+  const sunny = q.get('old') === '1' ? null : await openSunny(), hand = sunny?.city ?? null, plan = sunny ? null : groundOfCity(PLAN), cols = sunny?.nav ?? plan!, id = q.get('quest'), test = id ? testSave(id) : null, nav = sunny?.nav ?? CityNav.all(plan!);
   const keeper = id || q.get('bot') === '1' ? null : new Keeper();
   if (q.get('new') === '1') {
     keeper?.forget();
     // (so that coming back to this page goes on with the game, and does not throw it away again)
-    const url = new URL(location.href); url.searchParams.delete('new'); history.replaceState(null, '', url);
+    const url = new URL(location.href); url.searchParams.delete('new'); url.searchParams.delete('go'); history.replaceState(null, '', url);
   }
   const old = keeper?.load() ?? null, save = test ?? old?.save, spawn = old ? settleIn(old, nav) : groundOf(save?.spot.on ?? START, nav);
   if (save) save.spot.at = { ...spawn };
-  return { cols, save, spawn: { ...spawn, y: spawn.y + 0.1 }, keeper, back: !!old, test: test ? `Test start: ${id}` : id ? `No such quest: ${id}` : '' };
+  return { hand, cols, save, spawn: { ...spawn, y: spawn.y + 0.1 }, keeper, back: !!old, test: test ? `Test start: ${id}` : id ? `No such quest: ${id}` : '' };
 }
 
-/** what the look dresses: the square for whoever is in it or on the road to it, else where they are */
-export const dressAt = (b: Begin): Vec => { const on = b.save?.spot.on ?? START; return districtOf(on) === districtOf(START) ? groundOf('dragon-gate-square:heart', CityNav.all(b.cols)) : b.spawn; };
+/** what the title offers: where they left off first. Nothing at all when a bot plays, or they have just chosen (?go=1) */
+export function choices(b: Begin, q: URLSearchParams, start: () => void): Choice[] {
+  if (q.get('bot') === '1' || q.get('go') === '1') return [];
+  const fresh = (): void => {
+    b.keeper?.forget(true);
+    const url = new URL(location.href); url.searchParams.set('new', '1'); url.searchParams.set('go', '1');
+    location.replace(url);
+  };
+  if (!b.back) return [{ name: 'New game', under: b.test, go: start }];
+  const level = b.save!.progress.level, home = (b.hand?.places ?? PLAN.districts).find((d) => d.id === districtOf(b.save!.spot.on));
+  return [{ name: 'Continue', under: `Level ${level}${home ? `, ${home.name}` : ''}`, go: start }, { name: 'New game', sure: `Yes, forget level ${level}`, go: fresh }];
+}
 
 export interface Stage { view: View; dress: CityDress | null; phone: boolean; begin: Begin; scene: THREE.Scene; camera: THREE.PerspectiveCamera; place: Place; hero: Mover; rides: Rides; cam: SpringCamera; input: Input; sound: PageSound; q: URLSearchParams }
 
@@ -74,7 +89,7 @@ export class Play {
   readonly hints: Hints;
   readonly hud: GameHud;
   private readonly framing: Framing;
-  private readonly ahead: Ahead;
+  private readonly ahead: Ahead | null;
   private readonly aim: AimHelp;
   private readonly kit: Kit;
   private readonly fightView: FightView;
@@ -89,7 +104,7 @@ export class Play {
 
   constructor(private readonly s: Stage) {
     const { cam, hero, scene, camera, input } = s;
-    this.ahead = new Ahead(s.begin.cols);
+    this.ahead = 'plan' in s.begin.cols ? new Ahead(s.begin.cols) : null;
     this.game = new Game({ place: s.place, hero, rides: s.rides, cols: s.begin.cols, save: s.begin.save });
     const { fight } = this.game;
     this.framing = new Framing(cam, fight); this.aim = new AimHelp(cam, fight); this.kit = new Kit(fight);
@@ -103,7 +118,7 @@ export class Play {
     this.scenes = new CityScenes({ game: this.game, scene, place: s.place, hero, cam, rides: s.rides, sound: s.sound, dress, phone });
     this.grow = new GrowView(scene);
     this.folk = new FolkView(scene, this.game, (id) => this.scenes.draws(id));
-    this.bot = s.q.get('bot') === '1' ? new Stranger(this.game, s.rides) : null;
+    this.bot = s.q.get('bot') === '1' ? new Stranger(this.game, s.rides).holds(cam) : null;
     this.hints = new Hints(this.game);
     this.hud = new GameHud(this.game, this.hints, camera, input, s.begin.test);
     this.keep();
@@ -123,7 +138,7 @@ export class Play {
         this.grow.burst(); cam.shake(0.25); audio.play('level_up');
         this.hud.banner(`Level ${e.grown.level}`, `Health +${e.grown.health}. Your cuts land harder.${e.grown.weapon ? `<br>New: ${e.grown.weapon}` : ''}`, 4);
       }
-      if (e.type === 'quest_done') { audio.play('quest_done'); this.hud.banner(e.quest.name, 'Done'); }
+      if (e.type === 'quest_done') { audio.play('quest_done'); this.hud.banner(e.quest.name, 'Done'); if (e.quest.main) this.hud.finished = true; }
       if (e.type === 'step_done') audio.play('quest_step');
       if (e.type === 'bought') { audio.play('cash'); this.game.say(`${e.name}: yours`, 2); }
     });
@@ -179,7 +194,8 @@ export class Play {
     if (!this.faced) { const t = game.target(); if (t) { this.faced = true; cam.yaw = Math.atan2(-(t.go.x - hero.pos.x), -(t.go.z - hero.pos.z)); hero.facing = cam.yaw + Math.PI; } }
     if (this.bot) { this.bot.look.yaw = cam.yaw; this.bot.look.pitch = cam.pitch; this.bot.think(); game.tick(this.bot.hand, this.bot.look); cam.yaw = this.bot.look.yaw; cam.pitch = this.bot.look.pitch; } else game.tick(input, cam);
     // a page may not sound before the first touch: the first words wait for it, but not for ever
-    game.held = !this.s.sound.audio.unlocked && game.time < 8 && !navigator.webdriver;
+    // (nor over the very first thing to know: how to walk)
+    game.held = game.time < 8 && (!this.s.sound.audio.unlocked && !navigator.webdriver || !game.log.save.done.length && this.hints.seen.walked < 3);
     this.hints.tick();
     const { keeper } = this.s.begin;
     if (this.dirty) { this.dirty = false; keeper?.keep(game.kept()); } else keeper?.tick(M.tick, () => game.kept());
@@ -188,7 +204,7 @@ export class Play {
   frame(dt: number, feet: Vec, aspect: number): void {
     const { cam } = this.s, { game } = this;
     this.scenes.player.paused = this.paused;
-    this.ahead.run(feet.x, feet.z, 1.5);
+    this.ahead?.run(feet.x, feet.z, 1.5);
     if (!this.paused) this.aim.update(dt);
     this.framing.update(dt, feet, aspect);
     const id = game.box?.who ?? game.shop?.who, who = id && game.folk.of(id).pos;
@@ -216,5 +232,7 @@ export class Play {
     this.fightHud.draw(dt, cam);
     this.hud.draw(dt);
   }
-  thumbs(): ThumbKit { return this.kit.now(); }
+  /** behind the title: draw what play will soon need, the way the lens looks; null when that is done */
+  warm(yaw: number | null): void { this.scenes.warm = yaw; }
+  thumbs(): ThumbKit { const kit = this.kit.now(); document.body.classList.toggle('armed', kit.shown.length > 3); return kit; }
 }

@@ -7,7 +7,7 @@ import { pathLength } from '../foes/nav';
 import { M } from '../metrics';
 import type { QuestLog } from '../quests/log';
 import { PEOPLE, type Person, type PersonId } from '../quests/people';
-import { groundOf } from './where';
+import { groundOf, known } from './where';
 
 const PACE = 3.6;
 /** somebody who has to be elsewhere and has no way there goes when the hero is this far off (m) */
@@ -33,6 +33,7 @@ export class Folk {
 
   /** their own spot at a place: two people there stand beside each other, not in each other */
   private spot(id: PersonId, at: string): Vec {
+    if (!known(at)) return { x: 0, y: -5000, z: 0 }; // (a District that is not built yet: they are nowhere)
     const c = groundOf(at, this.nav), n = PEOPLE.findIndex((p) => p.id === id);
     for (let r = 1.2; r < 3; r += 0.6) for (let i = 0; i < 8; i++) {
       const a = (n * 2.4 + i * 0.8), p = this.nav.nearest({ x: c.x + Math.sin(a) * r, y: c.y, z: c.z + Math.cos(a) * r }, 0.4);

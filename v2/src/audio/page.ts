@@ -1,10 +1,9 @@
 // The sound of a page of the game, in three calls: make it, tell it once a frame where the ears are, give it the fight.
-import type { CityQuery } from '../city/query';
 import type { Fight } from '../combat/fight';
 import type { Physics } from '../core/physics';
 import { AudioEngine, listenToPage, wantsSilence, type Speaking } from './engine';
 import { fightCues } from './fight-cues';
-import { Listener } from './place';
+import { Listener, type Whereabouts } from './place';
 import { files, unpack } from './voices/files';
 import { Shelf } from './voices/shelf';
 import { Teller } from './voices/teller';
@@ -22,7 +21,7 @@ export class PageSound {
   wet: number;
   readonly place: Listener | null;
 
-  constructor(q: URLSearchParams, tier: 'phone' | 'desktop', city?: { where: CityQuery; phys: Physics }) {
+  constructor(q: URLSearchParams, tier: 'phone' | 'desktop', city?: { where: Whereabouts; phys: Physics }) {
     this.audio = new AudioEngine(tier);
     this.audio.setMuted(wantsSilence(q, navigator.webdriver));
     listenToPage(this.audio, document, window);

@@ -12,7 +12,7 @@ import type { Quest } from '../quests/types';
 import { EDGE, newProgress, NEXT, TOP_LEVEL } from './progress';
 import { POCKET } from './shop';
 import { freshSave, START, type GameSave } from './state';
-import { groundOf, known, placeOf } from './where';
+import { groundOf, handCity, known, placeOf } from './where';
 
 export const KEY = 'nine-dragon.v2.save', VERSION = 1;
 interface File { v: number; at: number; state: unknown; /** the words of each step in state.quests.on */ steps: Record<string, string>; /** the shape of the District they stood in */ shape: string }
@@ -22,7 +22,7 @@ const ALL: readonly Quest[] = [...MAIN, ...SIDES];
 const districtId = (on: string): string => placeOf(on).split('/')[0];
 /** changes whenever a street or a place of that District does */
 export function shapeOf(on: string): string {
-  const id = districtId(on), d = PLAN.districts.find((x) => x.id === id), s = d ? JSON.stringify([d.streets.map((x) => [x.id, x.path]), d.places.map((x) => [x.id, x.y, x.poly])]) : '';
+  const id = districtId(on), d = PLAN.districts.find((x) => x.id === id), s = handCity()?.shapeOf(on) ?? (d ? JSON.stringify([d.streets.map((x) => [x.id, x.path]), d.places.map((x) => [x.id, x.y, x.poly])]) : '');
   let h = 2166136261;
   for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
   return (h >>> 0).toString(36);
@@ -83,7 +83,7 @@ export function read(raw: string | null): Loaded | 'newer' | null {
   const name = typeof spot.on === 'string' ? spot.on : START, point = [at.x, at.y, at.z], whole = point.every((v) => typeof v === 'number' && Number.isFinite(v));
   // a street that is gone: the heart of its District, if that still has one
   const heart = `${districtId(name)}:heart`;
-  save.spot.on = known(name) ? name : heart in PLACES ? heart : START;
+  save.spot.on = known(name) ? name : heart in PLACES && known(heart) ? heart : START;
   if (whole) save.spot.at = { x: at.x as number, y: at.y as number, z: at.z as number };
   return { save, sure: whole && save.spot.on === name && file.shape === shapeOf(name) };
 }

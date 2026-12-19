@@ -144,6 +144,11 @@ export class CellStream {
     if (held) this.heldFor += M.tick;
     return held;
   }
+  /** how many of the cells worth having round someone standing here are in, and how many there are */
+  around(p: Vec): [number, number] {
+    const want = [...this.wanted(p, { x: 0, y: 0, z: 0 }).keys()];
+    return [want.filter((id) => this.cells.get(id)?.st === 'in').length, want.length];
+  }
   get loaded(): number { let n = 0; for (const c of this.cells.values()) if (c.st === 'in') n++; return n; }
 }
 

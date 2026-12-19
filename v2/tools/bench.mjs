@@ -49,11 +49,11 @@ try {
   await send('Profiler.start');
   await send('Page.navigate', { url });
   const snap = async (n) => { if (!shot) return; mkdirSync(shot, { recursive: true }); const r = await send('Page.captureScreenshot', { format: 'jpeg', quality: 70 }); writeFileSync(join(shot, `${n}.jpg`), Buffer.from(r.data, 'base64')); };
-  // playing: the game is there and its clock runs
+  // playing: the title is gone (ui/cover.ts). Give it ?bot=1 or ?go=1, or it waits there for a thumb
   const t0 = Date.now();
   let started = 0;
   for (const at of [500, 2000, 4000]) { await wait(Math.max(0, at - (Date.now() - t0))); await snap(`load-${at}`); }
-  while (!started && Date.now() - t0 < 90_000) { started = await run('window.__city?.play && window.__city.renderer.info.frame > 3 ? performance.now() : 0') || 0; if (!started) await wait(200); }
+  while (!started && Date.now() - t0 < 90_000) { started = await run('window.__city?.play && document.body.classList.contains("playing") ? performance.now() : 0') || 0; if (!started) await wait(200); }
   if (!started) throw new Error('the game did not start within 90 s');
   const every = Math.max(1, Math.round(secs / 12));
   for (let s = 0; s < secs; s += every) { await wait(every * 1000); await snap(`play-${String(s + every).padStart(3, '0')}`); }

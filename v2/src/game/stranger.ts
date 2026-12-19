@@ -1,6 +1,7 @@
 // Somebody who has never played: runs at the yellow mark, presses what the screen offers, reads the box and taps it.
 // It knows nothing of the city, so where it gets lost, a player does. `?city=1&bot=1` watches it; the tests play it.
 import { Bot as Fighter, Hand } from '../combat/bot';
+import type { SpringCamera } from '../actors/camera';
 import type { Vec } from '../core/hook';
 import type { Ride, Rides } from '../core/rides';
 import { angDiff } from '../core/rng';
@@ -23,13 +24,16 @@ export class Stranger {
   constructor(private readonly game: Game, private readonly rides: Rides, seed: number | string = 1) {
     this.fighter = new Fighter(game.fight, undefined, seed, undefined, this.hand);
   }
+  /** with a real camera: in a fight it turns that one as a thumb busy with buttons does, and the framing does the rest */
+  holds(cam: SpringCamera): this { this.fighter.holds(cam); this.cam = cam; return this; }
+  private cam: SpringCamera | null = null;
   /** once a tick, before the game's own */
   think(): void {
     const { game, hand, look, fighter } = this, h = game.fight.hero.pos;
     this.n++;
     hand.move.x = hand.move.y = 0;
     if (!game.box && game.fight.fighting) {
-      Object.assign(fighter.look, look);
+      if (!this.cam) Object.assign(fighter.look, look);
       hand.release('interact');
       fighter.goal = null;
       fighter.think();
