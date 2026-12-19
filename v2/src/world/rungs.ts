@@ -31,7 +31,7 @@ export function climbs(plan: CityPlan): Climbs {
   const chain = (id: string, path: readonly Vec3[], on: string, needs: readonly Condition[]): void => {
     const top = path[path.length - 1], before = path[path.length - 2];
     const side = outwards(streets.get(on), top, before);
-    const s = streets.get(on), reach = s ? Math.max(1.2, s.width / 2 - 0.2) : 2.6;
+    const s = streets.get(on), reach = s ? s.width / 2 + HATCH - 0.4 : 2.6; // (beside the paving: who keeps to the street walks by)
     const hatch: Vec3 = [top[0] + side[0] * reach, top[1], top[2] + side[1] * reach];
     hatches.push({ at: hatch, r: HATCH, needs });
     const line: Vec3[] = [...path.slice(0, -1), hatch];

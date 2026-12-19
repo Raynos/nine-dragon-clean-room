@@ -9,6 +9,7 @@ import type { CityPlan, Link, Prism, Vec3 } from '../city/types';
 import { CELLS } from '../core/space';
 import { M } from '../metrics';
 import { isRail, platformLine, TRAIN, trackOf } from './rides';
+import { forks } from './forks';
 import type { Hand, HandBox } from './hand';
 import type { Climbs, Hatch } from './rungs';
 
@@ -80,13 +81,14 @@ export class Columns {
       const xs = poly.map((p) => p[0]), zs = poly.map((p) => p[1]);
       this.each(Math.min(...xs) - 3, Math.max(...xs) + 3, Math.min(...zs) - 3, Math.max(...zs) + 3, put);
     };
+    const paths = forks(plan);
     for (const d of plan.districts) {
-      for (const s of d.streets) way(s.path, { half: s.width / 2, wide: s.gap / 2, open: s.open, id: s.id, kind: 'street' });
+      for (const s of d.streets) way(paths.get(s.id)!, { half: s.width / 2, wide: s.gap / 2, open: s.open, id: s.id, kind: 'street' });
       for (const p of d.places) over(p.poly, (k) => k.pads.push({ poly: p.poly, y: p.y, clear: p.clear, id: p.id, well: p.well !== undefined }));
       for (const b of d.landmark.body) over(b.poly, (k) => k.bodies.push(b));
     }
     for (const l of plan.links) {
-      if (isPaved(l)) way(l.path, { half: l.width / 2, wide: l.width / 2, open: 4.6, id: l.id, kind: 'link' });
+      if (isPaved(l)) way(paths.get(l.id)!, { half: l.width / 2, wide: l.width / 2, open: 4.6, id: l.id, kind: 'link' });
       else if (l.kind === 'updraft') l.path.slice(1).forEach((b, i) => tube(l.path[i], b, i + 2 === l.path.length ? 3.2 : M.updraftRadius + 0.8, 0));
     }
     for (const [a, b] of climbs.shafts) tube(a, b, 2.8, 0);
@@ -175,7 +177,8 @@ export class Columns {
       for (let n = c.floors.length - 1; n >= 0; n--) {
         const f = c.floors[n];
         // too high, or no air over us to rise through: the pit's edge, and solid ground hides what is below it
-        if (f.y > h + M.designLedgeDoubleJump + 0.05 || (f.y > h + 0.45 && !airOver(own, h, f.y + M.headroomMin))) {
+        // (a hand less than the jump: a tile's edge may stand higher than its middle)
+        if (f.y > h + M.designLedgeDoubleJump - 0.2 || (f.y > h + 0.45 && !airOver(own, h, f.y + M.headroomMin))) {
           rim = Math.min(rim, f.y);
           if (f.ground && Math.floor(f.y / STOREY) * STOREY <= h + 0.5) break;
           continue;
@@ -301,7 +304,7 @@ export class Columns {
     }
 
     for (let n = floors.length - 1; n >= 0; n--) if (!open[Math.floor(Math.max(0, floors[n].y) / STOREY)]) floors.splice(n, 1);
-    for (const y of tops) if (open[Math.min(LAYERS - 1, Math.floor(y / STOREY))] && !floors.some((f) => Math.abs(f.y - y) < HEAD)) floors.push(flat(y, 'ledge'));
+    for (const y of tops) if (open[Math.min(LAYERS - 1, Math.floor(y / STOREY))] && open[Math.min(LAYERS - 1, Math.floor((y + M.headroomMin) / STOREY))] && !floors.some((f) => Math.abs(f.y - y) < HEAD)) floors.push(flat(y, 'ledge'));
     for (let k = 0; k < LAYERS; k++) {
       if (!open[k] || (k > 0 && open[k - 1])) continue;
       const own = floors.filter((f) => Math.floor(f.y / STOREY) === k).sort((a, b) => a.y - b.y)[0];
@@ -321,8 +324,11 @@ export class Columns {
       sum += h * w; all += w;
       if (d < best) { best = d; near = h; }
     };
-    for (const s of bk.ways) {
-      const [d, h] = beside(s, x, z);
+    // (each way counts once, by its nearest piece)
+    for (let n = 0; n < bk.ways.length;) {
+      const s = bk.ways[n];
+      let d = Infinity, h = 0;
+      for (; n < bk.ways.length && bk.ways[n].id === s.id; n++) { const [e, g] = beside(bk.ways[n], x, z); if (e < d && Math.abs(g - y) <= SAME) { d = e; h = g; } }
       if (d < s.half + 2.6) add(h, (1 - d / (s.half + 2.6)) ** 2 * (s.kind === 'street' ? 1 : 0.5), d);
     }
     for (const p of bk.pads) if (Math.abs(p.y - y) <= SAME) { const d = polyDist(p.poly, x, z); if (d < 2.4) add(p.y, 0.04 * (1 - d / 2.4), d); }

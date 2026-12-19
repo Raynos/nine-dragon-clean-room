@@ -21,7 +21,7 @@ const COURTS = ['Cat court', 'The dry cistern', 'Nobody’s shrine', 'Moss yard'
 
 interface Solid { path: readonly Vec3[]; half: number; id: string; low: number; high: number }
 
-export function grow(plan: CityPlan, seed = 'nine dragons'): Grown {
+export function grow(plan: CityPlan, seed = '2'): Grown {
   const rng = new Rng(seed), lanes: Grown['lanes'] = {}, courts: Grown['courts'] = {};
   const taken: Solid[] = [];
   const pads: { poly: readonly Vec2[]; y: number; clear: number }[] = [];
@@ -107,9 +107,11 @@ export function grow(plan: CityPlan, seed = 'nine dragons'): Grown {
       if (!path || path.length < 4) continue;
       const me = way('', width, path);
       if (path.some((p, i) => i > 0 && Math.abs(p[1] - path[i - 1][1]) > 0.6 * distXZ(p, path[i - 1]))) continue;
+      // no hairpins: the far leg would hang right over or under the near one
+      if (path.some((p, i) => i > 0 && i + 1 < path.length && (p[0] - path[i - 1][0]) * (path[i + 1][0] - p[0]) + (p[2] - path[i - 1][2]) * (path[i + 1][2] - p[2]) < -0.2 * distXZ(p, path[i - 1]) * distXZ(path[i + 1], p))) continue;
       // it leaves its street to the side: never along over or under it, where the paving would tear
       const ended = [a.id, goal.id].map((id) => ways.find((w) => w.id === id)).filter((w) => w !== undefined);
-      if (me.pts.some((p) => dist3(p, a.p) > 13 && dist3(p, goal!.p) > 13 && ended.some((w) => w.pts.some((q) => Math.abs(q[1] - p[1]) < 7 && distXZ(p, q) < (w.width + width) / 2 + 1.5)))) continue;
+      if (me.pts.some((p) => dist3(p, a.p) > 10 && dist3(p, goal!.p) > 10 && ended.some((w) => w.pts.some((q) => Math.abs(q[1] - p[1]) < 7 && distXZ(p, q) < (w.width + width) / 2 + 1.5)))) continue;
       let flat = 0;
       if (path.some((p, i) => i > 0 && (flat = Math.abs(p[1] - path[i - 1][1]) < 0.03 * distXZ(p, path[i - 1]) ? flat + distXZ(p, path[i - 1]) : 0) > 56)) continue;
       if (ways.some((w) => clash(w, me)) || path.some((p, i) => path.slice(i + 2).some((q) => Math.abs(p[1] - q[1]) < 5 && distXZ(p, q) < width + 3))) continue;
@@ -125,15 +127,17 @@ export function grow(plan: CityPlan, seed = 'nine dragons'): Grown {
       taken.push(s); index(s); ways.push({ ...me, id: street });
       made = true;
       // a court off the lane, for no reason but to be found
-      if (yard < yards.length && (overlook || rng.chance(0.5))) {
-        const at = overlook ? path.length - 2 : 2 + Math.floor(rng.next() * (path.length - 4)), m = path[Math.min(path.length - 2, at)], r = rng.range(6, 9.5);
-        const q = path[at - 1], l = distXZ(m, q) || 1, side = rng.sign(), c: Vec3 = [m[0] + (-(m[2] - q[2]) / l) * side * (r * 0.55), m[1], m[2] + ((m[0] - q[0]) / l) * side * (r * 0.55)];
+      if (yard < yards.length && (overlook || rng.chance(0.5))) for (const at of rng.shuffle(path.slice(1, -1).map((_, k) => k + 1))) {
+        const m = path[at], q = path[at - 1], l = distXZ(m, q) || 1, side = rng.sign(), r = rng.range(5.5, 9.5);
+        const c: Vec3 = [m[0] + (-(m[2] - q[2]) / l) * side * r * 0.7, m[1], m[2] + ((m[0] - q[0]) / l) * side * r * 0.7];
         const poly = Array.from({ length: 6 }, (_, k): Vec2 => { const g = (k / 6) * Math.PI * 2 + rng.range(-0.2, 0.2), e = r * rng.range(0.8, 1.15); return [+(c[0] + Math.cos(g) * e).toFixed(1), +(c[2] + Math.sin(g) * e).toFixed(1)]; });
-        if ([c, ...poly.map((v): Vec3 => [v[0], c[1], v[1]])].every((v) => free(v, 0.5, [street], [m, c]))) {
-          const clear = rng.pick([9, 14, 22]);
-          (courts[d.id] ??= []).push({ id: `court-${round + 1}`, name: yards[yard++], y: m[1], clear, poly });
-          pads.push({ poly, y: m[1], clear });
-        }
+        // (level with the lane wherever the lane crosses it)
+        if (me.pts.some((p) => Math.abs(p[1] - m[1]) > 1.5 && polyDist(poly, p[0], p[2]) < half + 0.5)) continue;
+        if (![c, ...poly.map((v): Vec3 => [v[0], c[1], v[1]])].every((v) => free(v, 0.5, [street], [m, c]))) continue;
+        const clear = rng.pick([9, 14, 22]);
+        (courts[d.id] ??= []).push({ id: `court-${round + 1}`, name: yards[yard++], y: m[1], clear, poly });
+        pads.push({ poly, y: m[1], clear });
+        break;
       }
     }
   }
@@ -154,13 +158,14 @@ function route(a: Vec3, b: Vec3, ok: (p: Vec3) => boolean, cost: (p: Vec3) => nu
     let m = 0;
     for (let n = 1; n < open.length; n++) if (open[n].f < open[m].f) m = n;
     const c = open.splice(m, 1)[0], ck = key(c.i, c.j, c.k), p = at(c.i, c.j, c.k);
-    if (distXZ(p, b) < XZ * 1.5 && Math.abs(p[1] - b[1]) < 0.5 * distXZ(p, b)) {
+    if (distXZ(p, b) < XZ * 1.5 && distXZ(p, b) > 6 && Math.abs(p[1] - b[1]) <= Y * 0.55) {
       const out: Vec3[] = [];
       for (let k: string | undefined = ck; k; k = prev.get(k)) { const [x, y, z] = k.split(',').map(Number); out.unshift(at(x, y, z)); }
-      return tidy([...out.slice(0, -1), ...(distXZ(p, b) > 6 ? [p] : []), b]);
+      return tidy([...out, b]);
     }
     for (let di = -1; di <= 1; di++) for (let dk = -1; dk <= 1; dk++) for (let dj = -1; dj <= 1; dj++) {
-      if (!di && !dk) continue;
+      // level off its street, and only then up or down
+      if ((!di && !dk) || (dj && !c.i && !c.k)) continue;
       const n = { i: c.i + di, j: c.j + dj, k: c.k + dk }, nk = key(n.i, n.j, n.k);
       let w = okay.get(nk);
       if (w === undefined) { const q = at(n.i, n.j, n.k); w = ok(q) ? cost(q) * rough(n.i, n.j, n.k) : Infinity; okay.set(nk, w); }

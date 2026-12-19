@@ -139,7 +139,7 @@ export class Walker extends Bot {
       const p = g.nodes[way[i]].at, a = g.hooked(way[i - 1], way[i]), fail = (why: string): { step: number; why: string } => ({ step: i, why });
       if (a) {
         this.to([a.from[0], a.from[1], a.from[2]], 0.5, 3);
-        const bad = this.hook(a) && this.hook(a);
+        const bad = this.hook(a);
         if (bad) return fail(`hook ${a.id}: ${bad}`);
         continue;
       }

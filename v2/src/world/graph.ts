@@ -4,6 +4,7 @@
  * it knows no gap jump, no glide and no luck, so what it finds reachable is.
  */
 import type { CityState, Vec3 } from '../city/types';
+import { inPoly } from '../city/geom';
 import { M } from '../metrics';
 import { colOf, DECK, mid, SIDE, STOREY, type Floor } from './columns';
 import type { City } from './generate';
@@ -56,7 +57,7 @@ export class Ground {
 
   node(i: number, j: number, n: number): number { return this.base[i * SIDE + j] + n; }
   /** The ground under a point: the tile or piece a body there stands on or falls to. */
-  under(x: number, y: number, z: number): number | null {
+  under(x: number, y: number, z: number, nets = false): number | null {
     const i = colOf(x), j = colOf(z);
     if (i < 0 || j < 0 || i >= SIDE || j >= SIDE) return null;
     const cols = this.city.kit.columns;
@@ -70,6 +71,7 @@ export class Ground {
       const dx = x - p.x, dz = z - p.z, along = Math.abs(dx * p.ax + dz * p.az), side = Math.abs(dz * p.ax - dx * p.az);
       if (p.y <= y + 0.9 && p.y > top && along < p.length / 2 + LEAN && side < p.width / 2 + LEAN) { top = p.y; best = node; }
     }
+    if (nets) for (const n of this.city.plan.nets) if (n.y <= y + 0.9 && n.y > top && inPoly(n.poly, x, z)) { top = n.y; best = this.pieceAt.get(n.id)!; }
     return best;
   }
 
