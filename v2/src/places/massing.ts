@@ -11,6 +11,7 @@ import { abs, attribute, cameraPosition, dot, float, floor, fract, max, min, mix
 import PLAN from '../../../docs/v2/city-plan.json';
 import { TAKEN as SQUARE } from './dragon-gate-square/plan';
 import { TAKEN as STATION } from './through-tower-station/plan';
+import { TAKEN as MARKET } from './west-market/plan';
 
 type V3 = readonly [number, number, number];
 interface Box3 { min: number[]; size: number[] }
@@ -85,7 +86,7 @@ const STONE_TINT = 0x8a93a0;
  *  no block, a road cut into the deck say. `drop`: blocks and links by name. `cover`: boxes cut out of the faces of
  *  plain blocks, where its own walls of homes stand. Every page gets them with the id: a new place adds its own here. */
 export interface Taken { clear?: readonly (readonly [number, number, number, number])[]; drop?: readonly string[]; cover?: readonly Box3[] }
-const HAND: Record<string, Taken> = { 'dragon-gate-square': SQUARE, 'through-tower-station': STATION };
+const HAND: Record<string, Taken> = { 'dragon-gate-square': SQUARE, 'through-tower-station': STATION, 'west-market': MARKET };
 const takenBy = (built: Iterable<string>): Required<Taken> => { const all = [...built].map((id) => HAND[id] ?? {}); return { clear: all.flatMap((t) => t.clear ?? []), drop: all.flatMap((t) => t.drop ?? []), cover: all.flatMap((t) => t.cover ?? []) }; };
 
 /** Every block of the city that is not built by hand. Pure data, so a test can count it. */

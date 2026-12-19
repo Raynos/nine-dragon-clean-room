@@ -139,6 +139,9 @@ export class Build {
   /** Whatever `draw` builds is the grey stand-in, and the collider, of one set piece. */
   mark(m: Mark, draw: () => void): void { const n = this.parts.length; draw(); const k = this.marks.push(m) - 1; for (let i = n; i < this.parts.length; i++) this.parts[i].mark = k; }
 
+  /** Take away what shuts the ways to these Districts (marks of kind 'closed', their id the District's): they are built now. */
+  openTo(ids: Iterable<string>): void { const open = new Set(ids); for (let i = this.parts.length - 1; i >= 0; i--) { const m = this.parts[i].mark; if (m !== undefined && this.marks[m].kind === 'closed' && open.has(this.marks[m].id ?? '')) this.parts.splice(i, 1); } }
+
   // ---------------------------------------------------------------- things
   /** washing on a line between two points */
   washing(a: P3, b: P3, n: number, seed = 1): void {

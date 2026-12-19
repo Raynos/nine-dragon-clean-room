@@ -1,6 +1,7 @@
 // Dragon Gate Square and the Covered Road in grey, by hand, from plan.ts. Read it side by side: the street, the floor,
 // north, east, south, west, the temple, the four ways out. Walls of homes are text, a letter a window (Build.homes).
 import { Build, type Face, type P3, type Shade, type Span } from '../build';
+import { LINE } from '../line';
 import type { PlaceDef } from '../types';
 import { BEAM, CLOCK, BOOTHS, CARTS, COOKS, GATES, GROVES, HEART, LIFE, LION, perches, RAILS, RIM, ROAD, roadY, ROOFS, spots, SQUARE, STEPS, STUB, TABLES, TEMPLE, THROAT } from './plan';
 
@@ -166,7 +167,7 @@ function south(b: Build): void {
 function west(b: Build): void {
   const f = Z(X0, 1), low = (u: Span, rows: readonly string[], seed: number, shade: Shade): void => { b.homes(f, u, F, rows, { back: 6, h: 3.5, seed, tint: 'amber', shade }); b.box('metal', [X0 - 6, X0 + 0.3], [F + rows.length * 3.5, F + rows.length * 3.5 + 0.2], [u[0] - 0.2, u[1] + 0.2]); };
   low([Z0, -44.5], ['wB', 'Pw', 'TD'], 431, 'mint'); b.box('wall', [X0 - 0.4, X0], [F, F + 2.4], [-44.5, -35.5]); low([-35.5, -24], ['BwP', 'TsT'], 432, 'wall'); low([14.5, 18.6], ['w', 'D'], 433, 'pale'); low([29.4, Z1], ['BwPwB', 'TDTsT'], 434, 'ochre');
-  b.box('wall', [X0 - 0.4, X0], [F, F + 2.4], [-24, 14.5]); for (const z of [-21, 13]) tree(b, X0 + 2, z, 1.2); fence(b, [X0 - 0.2, F, Z0], [X0 - 0.2, F, 19.6], 40); fence(b, [X0 - 0.2, F, 28.4], [X0 - 0.2, F, Z1], 40);
+  b.box('wall', [X0 - 0.4, X0], [F, F + 2.4], [-24, 14.5]); for (const z of [-21, 13]) tree(b, X0 + 2, z, 1.2); fence(b, [X0 - 0.2, F, Z0], [X0 - 0.2, F, -43], 40); fence(b, [X0 - 0.2, F, -43], [X0 - 0.2, F, -37], 5); b.mark({ kind: 'closed', at: [X0, 267, -40], yaw: 0, id: 'west-market' }, () => fence(b, [X0 - 0.2, 267, -43], [X0 - 0.2, 267, -37], 35)); fence(b, [X0 - 0.2, F, -37], [X0 - 0.2, F, 19.6], 40); fence(b, [X0 - 0.2, F, 28.4], [X0 - 0.2, F, Z1], 40);
 }
 
 // ---------------------------------------------------------------- the temple, on the street's own line
@@ -196,7 +197,7 @@ function walls(g: { at: P3; to: P3 }, from: number, to: number, n: number, half:
 function trainStreet(b: Build): void {
   // (the street itself is the Station's, from here on: places/through-tower-station)
   // the line: in over the middle of the mouth, a quarter turn west, along a platform, and out over the low west side
-  const { top, wide, x, z, turn, platform } = BEAM, low = top - 1.2, track: P3[] = [[x, top, Z0], ...[1, 2, 3, 4, 5, 6].map((k): P3 => { const a = (k / 6) * (Math.PI / 2); return [x - turn + Math.cos(a) * turn, top, Z0 + Math.sin(a) * turn]; }), [-4, top, z], [-60, 271, -24], [-150, 285, 20]];
+  const { top, wide, x, z, turn, platform } = BEAM, low = top - 1.2, track: P3[] = [[x, top, Z0], ...[1, 2, 3, 4, 5, 6].map((k): P3 => { const a = (k / 6) * (Math.PI / 2); return [x - turn + Math.cos(a) * turn, top, Z0 + Math.sin(a) * turn]; }), ...LINE.slice(2, 5)];
   for (let i = 1; i < track.length; i++) { const [p, q] = [track[i - 1], track[i]]; b.beam('metal', [p[0], p[1] - 0.6, p[2]], [q[0], q[1] - 0.6, q[2]], wide, 1.2, { soft: true }); }
   for (const [px, pz] of [[x - 4, -42.2], [6.4, z]]) b.drum('slab', px, [F, low], pz, 0.55);
   const car = (p: P3, q: P3): void => { b.beam('red', [p[0], top + 0.75, p[2]], [q[0], top + 0.75, q[2]], 2.5, 1.3, { soft: true }); b.beam('cold', [p[0], top + 1.9, p[2]], [q[0], top + 1.9, q[2]], 2.4, 1, { soft: true }); b.beam('cloth', [p[0], top + 2.7, p[2]], [q[0], top + 2.7, q[2]], 2.5, 0.6, { soft: true }); };
@@ -213,8 +214,8 @@ function arcade(b: Build): void {
   for (const s of [-4.2, 4.2]) { b.rail(p(1.6, s), p(STUB + 2, s)); fence(b, p(-0.6, s), p(STUB + 4, s)); }
   // red hoops and lanterns, all the way to the West Market's sign
   b.mark({ kind: 'gate', at: a, yaw: Math.PI / 2, size: [1, 11, 10], id: 'arcade-gate' }, () => { for (const s of [-4.6, 4.6]) { b.box('red', [X0 - 0.6, X0 + 0.6], [F, F + 9.2], [a[2] + s - 0.5, a[2] + s + 0.5]); } b.box('red', [X0 - 0.5, X0 + 0.5], [F + 8.2, F + 9.4], [a[2] - 6, a[2] + 6]); b.box('gold', [X0 + 0.5, X0 + 0.6], [F + 8.3, F + 9.3], [a[2] - 2.4, a[2] + 2.4], { soft: true }); });
-  for (let d = 4, i = 0; d < l - 4; d += 7.4, i++) { for (const s of [-4.1, 4.1]) { const q = p(d, s); b.box('red', [q[0] - 0.13, q[0] + 0.13], [F, F + 7.4], [q[2] - 0.13, q[2] + 0.13], { soft: true }); } b.beam('red', p(d, -4.4, 7.4), p(d, 4.4, 7.4), 0.22, 0.22, { soft: true }); for (const [s, v] of [[-3.5, 5.9], [-2, 6.7], [2, 6.7], [3.5, 5.9]]) { const q = p(d, s, v); b.drum('glow', q[0], [q[1] - 0.4, q[1] + 0.4], q[2], 0.4, { soft: true }); } }
-  closed(b, p(STUB, 0), ARCADE.to, 8);
+  for (let d = 4, i = 0; d < l - 14; d += 7.4, i++) { for (const s of [-4.1, 4.1]) { const q = p(d, s); b.box('red', [q[0] - 0.13, q[0] + 0.13], [F, F + 7.4], [q[2] - 0.13, q[2] + 0.13], { soft: true }); } b.beam('red', p(d, -4.4, 7.4), p(d, 4.4, 7.4), 0.22, 0.22, { soft: true }); for (const [s, v] of [[-3.5, 5.9], [-2, 6.7], [2, 6.7], [3.5, 5.9]]) { const q = p(d, s, v); b.drum('glow', q[0], [q[1] - 0.4, q[1] + 0.4], q[2], 0.4, { soft: true }); } }
+  b.mark({ kind: 'closed', at: p(STUB, 0), yaw: -Math.PI / 2, id: 'west-market' }, () => closed(b, p(STUB, 0), ARCADE.to, 8));
 }
 function southRoad(b: Build): void {
   const [sx] = SOUTH.at, low = 259.6, s: Span = [sx - 4.5, sx + 4.5], end = southEnd(), from: P3 = [30, low, 57.5], g = { at: from, to: [end[0], low, end[2]] as P3 }, l = Math.hypot(end[0] - from[0], end[2] - from[2]);
