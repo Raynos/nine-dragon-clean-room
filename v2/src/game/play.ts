@@ -27,6 +27,7 @@ import { CityNav } from '../foes/city-nav';
 import { create } from '../hero/hero';
 import type { CityDress } from '../look/city';
 import { M } from '../metrics';
+import type { Town } from '../town/town';
 import type { View } from '../render/view';
 import type { SceneLens } from '../scene/player';
 import type { Speaking } from '../audio/speech';
@@ -66,7 +67,7 @@ export function begin(q: URLSearchParams): Begin {
 /** what the look dresses: the square for whoever is in it or on the road to it, else where they are */
 export const dressAt = (b: Begin): Vec => { const on = b.save?.spot.on ?? START; return districtOf(on) === districtOf(START) ? groundOf('dragon-gate-square:heart', CityNav.all(b.cols)) : b.spawn; };
 
-export interface Stage { view: View; dress: CityDress | null; phone: boolean; begin: Begin; scene: THREE.Scene; camera: THREE.PerspectiveCamera; place: Place; hero: Mover; rides: Rides; cam: SpringCamera; input: Input; sound: PageSound; q: URLSearchParams }
+export interface Stage { view: View; /** the street's people, who draw the quests' own as well */ town: Town | null; dress: CityDress | null; phone: boolean; begin: Begin; scene: THREE.Scene; camera: THREE.PerspectiveCamera; place: Place; hero: Mover; rides: Rides; cam: SpringCamera; input: Input; sound: PageSound; q: URLSearchParams }
 
 export class Play {
   readonly game: Game;
@@ -97,9 +98,9 @@ export class Play {
     if (!dress) view.setBody(body.group);
     this.body = new CourierBody(body, hero, fight);
     view.onPose = (_, feet) => { const lens = this.seen!, acted = this.scenes.draw(this.dt, this.k, feet, lens); this.body.draw(this.paused ? 0 : this.dt, feet, acted); };
-    this.scenes = new CityScenes({ game: this.game, scene, place: s.place, hero, cam, rides: s.rides, sound: s.sound, dress, phone });
+    this.scenes = new CityScenes({ game: this.game, scene, place: s.place, hero, cam, rides: s.rides, sound: s.sound, dress, phone, town: s.town });
     this.grow = new GrowView(scene);
-    this.folk = new FolkView(scene, this.game, (id) => this.scenes.draws(id));
+    this.folk = new FolkView(scene, this.game, (id) => this.scenes.crown(id) ?? s.town?.crown(id) ?? null);
     this.bot = s.q.get('bot') === '1' ? new Stranger(this.game, s.rides) : null;
     this.hints = new Hints(this.game);
     this.hud = new GameHud(this.game, this.hints, camera, input, s.begin.test);

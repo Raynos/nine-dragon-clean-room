@@ -11,7 +11,6 @@ import type { Figure } from './view';
 
 /** the part of game/game.ts that the street reads */
 export interface Story {
-  hero: { pos: Vec; vel: Vec; grounded: boolean };
   riding?: unknown;
   fight: { foes: readonly { alive: boolean; awake: boolean; pos: Vec }[] };
   folk: { bodies: readonly { person: { id: string }; pos: Vec; facing: number; walking: boolean }[] };
@@ -20,6 +19,8 @@ export interface Story {
   /** somebody in the story speaks, or a choice is open */
   speaking?: boolean;
 }
+/** the part of actors/mover.ts */
+export interface Walker { pos: Vec; vel: Vec; grounded: boolean }
 /** room round a quest person, round the place the quest points at, and round a scene's stage (m) */
 const PERSON = 1.7, GOAL = 2.2, SCENE = 8;
 
@@ -36,23 +37,23 @@ const WALK = 3.6, EYES = 9;
 /** what the hands do while they talk, one after the other, about every so many seconds */
 const HANDS: readonly HeroActionName[] = ['nod', 'shrug', 'tilt', 'beckon', 'shift', 'lean'], HAND = 1.9;
 
-/** the street's side of a tick: `town.tick(street(game))`, after the game's own */
-export function street(g: Story, scene: Ball | null = null): TownNow {
-  const h = g.hero.pos, near = (p: Vec): boolean => Math.hypot(p.x - h.x, p.y - h.y, p.z - h.z) < 80, keep: Ball[] = [];
+/** the street's side of a tick: `town.tick(street(game, hero))`, after the game's own */
+export function street(g: Story, hero: Walker, scene: Ball | null = null): TownNow {
+  const h = hero.pos, near = (p: Vec): boolean => Math.hypot(p.x - h.x, p.y - h.y, p.z - h.z) < 80, keep: Ball[] = [];
   for (const b of g.folk.bodies) if (near(b.pos)) keep.push({ ...b.pos, r: PERSON });
   const at = g.target()?.at;
   if (at && near(at)) keep.push({ ...at, r: g.log.tracked()?.step.goal.do === 'scene' ? SCENE : GOAL });
   if (scene) keep.push(scene);
   return {
-    hero: h, vel: g.hero.vel, grounded: g.hero.grounded || !!g.riding, keep,
+    hero: h, vel: hero.vel, grounded: hero.grounded || !!g.riding, keep,
     danger: g.fight.foes.filter((f) => f.alive && f.awake).map((f) => ({ ...f.pos, r: 1 })),
     hush: !!g.speaking, done: (q) => g.log.isDone(q),
   };
 }
 
-/** The quests' people to draw: `town.draw(dt, eye, cast(game, teller, late))`. Who speaks moves their mouth and hands, and looks at the hero, as the others near do. */
-export function cast(g: Story, teller: Pick<Teller, 'now' | 'mouth'>, late = 0): Figure[] {
-  const { now } = teller, says = now && line(now.id).who, h = g.hero.pos, out: Figure[] = [];
+/** The quests' people to draw: `town.draw(dt, eye, cast(game, hero, teller, late))`. Who speaks moves their mouth and hands, and looks at the hero, as the others near do. */
+export function cast(g: Story, hero: Pick<Walker, 'pos'>, teller: Pick<Teller, 'now' | 'mouth'>, late = 0): Figure[] {
+  const { now } = teller, says = now && line(now.id).who, h = hero.pos, out: Figure[] = [];
   for (const { person: { id }, pos, facing, walking } of g.folk.bodies) {
     if (SCENES.has(id)) continue;
     const f: Figure = { key: id, pos, facing, pace: walking ? WALK : 0, ...WHO[id] };

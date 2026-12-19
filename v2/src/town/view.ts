@@ -23,6 +23,8 @@ export const BODIES = { phone: 12, desktop: 16 } as const;
 const REACH = 34;
 /** a quest person's own body is begun when they are this near, long before it is seen (m) */
 const AHEAD = 90;
+/** the layer that mirrors skip: look/kit.ts's, by value, so that the street does not bring the look's code with it */
+export const LAYER_SMALL = 1;
 /** ms a frame for work that can be cut up */
 const SLICE = 3;
 /** who has a body keeps it until somebody else is this much nearer (m) */
@@ -32,6 +34,11 @@ const MOST = 160;
 
 /** View.warm: builds the shaders of the whole scene, or of one thing in it */
 export type Warm = (only?: THREE.Object3D) => Promise<void>;
+
+/** the top of a head, in metres: over the feet, and in front of them (an old back bends) */
+export interface Crown { up: number; out: number }
+const _c = new THREE.Vector3();
+export function crownOf(h: Hero): Crown { const p = h.sockets.head.getWorldPosition(_c).sub(h.group.position), a = h.group.rotation.y; return { up: p.y, out: p.x * Math.sin(a) + p.z * Math.cos(a) }; }
 
 /** Somebody to draw. `key` is who they are: the same body every time. */
 export interface Figure {
@@ -80,17 +87,17 @@ export class TownView {
     this.robe = new THREE.InstancedMesh(robe(), cloth, MOST);
     this.head = new THREE.InstancedMesh(head(), skin, MOST);
     this.foot = new THREE.InstancedMesh(new THREE.CircleGeometry(0.36, 14).rotateX(-Math.PI / 2).translate(0, 0.03, 0), dark, MOST);
-    for (const x of [this.robe, this.head, this.foot]) { x.count = 0; x.frustumCulled = false; this.group.add(x); }
+    for (const x of [this.robe, this.head, this.foot]) { x.count = 0; x.frustumCulled = false; this.group.add(x); this.unmirrored(x); }
     this.robe.castShadow = this.head.castShadow = tier === 'desktop';
     // (there before the first draw, or the material is made without it)
     this.robe.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(MOST * 3), 3);
     this.coats = BODY.map((v, i) => new THREE.Color(...townOutfit(seedOf(i), CAST[v].age).coat.col).multiplyScalar(1.6));
     scene.add(this.group);
   }
-  /** metres from somebody's feet to just over their head, for a name to hang there: their own body's, or the plain figure's */
-  top(key: string): number {
-    const b = this.own.get(key) ?? this.pool.find((x) => x.who === key), m = b?.hero.body.rig.m;
-    return (m ? m.H + m.sole : this.tall.get(key) ?? 1.7) + 0.14;
+  /** where the top of somebody's head is, for a name to hang over: their own body's, or the plain figure's */
+  crown(key: string): Crown {
+    const b = this.own.get(key) ?? this.pool.find((x) => x.who === key);
+    return b && b.hero.group.visible ? crownOf(b.hero) : { up: this.tall.get(key) ?? FIGURE, out: 0 };
   }
   private readonly tall = new Map<string, number>();
   get bodies(): number { return this.pool.length + this.own.size; }
@@ -104,7 +111,7 @@ export class TownView {
       wood.setMatrixAt(i, this.m); roof.setMatrixAt(i, this.m);
       roof.setColorAt(i, new THREE.Color(CANVAS[Math.floor(s.seed * CANVAS.length)]));
     });
-    for (const x of [wood, roof]) { x.castShadow = this.tier === 'desktop'; x.receiveShadow = true; x.computeBoundingSphere(); this.group.add(x); }
+    for (const x of [wood, roof]) { x.castShadow = this.tier === 'desktop'; x.receiveShadow = true; x.computeBoundingSphere(); this.group.add(x); this.unmirrored(x); }
   }
 
   /** Once a frame. `talk`: the street's speaker, what their face does, and who listens to them */
@@ -189,6 +196,8 @@ export class TownView {
     for (const x of [this.robe, this.head, this.foot]) x.count = 1;
   }
   ready(): void { for (const b of [...this.pool, ...this.own.values()]) b.hero.group.visible = false; }
+  /** A phone's wet ground does not mirror people: it would draw each of them twice, and build their shaders twice */
+  private unmirrored(o: THREE.Object3D): void { if (this.tier === 'phone') o.traverse((x) => x.layers.set(LAYER_SMALL)); }
   private warm: Warm | null = null;
   private busy = false;
   /** Somebody of the quests' comes near whose body is not there yet: made over many frames, a piece in each, and shown when all of it is ready. One at a time. */
@@ -218,6 +227,7 @@ export class TownView {
     const b: Body = { hero, who: f?.key ?? null, voice, age: 0, st: { pos: { x: 0, y: 0, z: 0 }, facing: 0, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move' } };
     // (a phone has one shadow map, for the hero and the near walls)
     if (this.tier === 'phone') hero.group.traverse((o) => { o.castShadow = false; });
+    this.unmirrored(hero.group);
     this.group.add(hero.group);
     this.made = performance.now() - from;
     this.slowest = Math.max(this.slowest, this.made);

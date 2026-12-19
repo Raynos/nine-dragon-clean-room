@@ -59,7 +59,10 @@ export class View {
     if (this.onWarm) await this.onWarm(only);
     // (the grey page's sun redraws its shadow map while a thing is built, and the GPU refuses that: here the first draw pays)
     else if (!only) await (this.scenePass as unknown as Pass).compileAsync?.(this.renderer);
-    if (!only) this.show();
+    if (only) return;
+    // (a picture is drawn once a frame, and only the animation loop, which has not begun, says when a new one is)
+    (this.renderer as unknown as { _nodes: { nodeFrame: { update(): void } } })._nodes.nodeFrame.update();
+    this.show();
   }
   private show(): void { if (this.onRender) this.onRender(); else this.pipeline.render(); }
   /** Called each frame after the hero is placed: for a body that animates itself. */
@@ -75,6 +78,7 @@ export class View {
   private marked = new THREE.MeshStandardNodeMaterial({ color: JADE, emissive: JADE, emissiveIntensity: 0.9 });
 
   constructor(private renderer: THREE.WebGPURenderer, tier: Tier, geo: PlaceGeo, private rides: Rides, private bare = false) {
+    this.camera.layers.enable(1); // (what the dressed city's mirror leaves out: look/kit.ts, LAYER_SMALL)
     const s = this.scene, haze = new THREE.Color(0x8fa0ae);
     s.background = haze;
     s.fog = new THREE.Fog(haze, 60, 320);

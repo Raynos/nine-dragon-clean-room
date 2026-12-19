@@ -16,7 +16,7 @@ import { ARRIVING, STATIONS } from './lines';
 import type { TownPlan } from './plan';
 import { plans } from './plans';
 import { StreetTalk } from './talk';
-import { TownView, type Figure, type Warm } from './view';
+import { TownView, type Crown, type Figure, type Warm } from './view';
 
 export interface TownParts { scene: THREE.Scene; phys: Physics; tier: { name: 'phone' | 'desktop' }; sound: PageSound; rides?: Rides; /** is the city there, at this point? */ ready(p: Vec): boolean }
 export interface TownNow {
@@ -114,8 +114,8 @@ export class Town {
     const { talk, w } = this, face: FacePose = {}, loud = talk.speaker ? w.sound.street.mouth(face, w.sound.audio.latency) : 0;
     this.view.draw(dt, eye, this.crowd.awake, yours, { speaker: talk.speaker, party: talk.party, face: talk.speaker ? face : null, loud });
   }
-  /** metres from somebody's feet to just over their head: where their name hangs */
-  top(key: string): number { return this.view.top(key); }
+  /** where the top of somebody's head is: a name hangs over it */
+  crown(key: string): Crown { return this.view.crown(key); }
   said(): Said[] { return this.talk.said(this.hero); }
 
   /** the stop nearest the hero says what comes, and what has come */

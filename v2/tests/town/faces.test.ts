@@ -4,7 +4,11 @@ import { makeBody } from '../../src/hero/body';
 import { buildHead } from '../../src/hero/head';
 import { resolveParams, TIERS } from '../../src/hero/params';
 import { buildRig } from '../../src/hero/skeleton';
+import { LAYER_SMALL } from '../../src/look/kit';
 import { quick } from '../../src/town/faces';
+import { LAYER_SMALL as OURS } from '../../src/town/view';
+
+it('what the mirror skips is the same layer here and in the look', () => expect(OURS).toBe(LAYER_SMALL));
 
 it('every point of a street face lies where the painter has it, to a pixel or so', () => {
   for (const [sex, age, seed] of [[0, 28, 5], [1, 78, 211], [0, 66, 359], [1, 22, 433]]) {

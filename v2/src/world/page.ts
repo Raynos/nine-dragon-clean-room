@@ -29,6 +29,7 @@ import { View } from '../render/view';
 import { drawStops } from '../ui/stops';
 import { touchControls } from '../ui/touch';
 import { NO_SCENES, scenePage } from '../scene/page';
+import { cast, street } from '../town/game';
 import { plans } from '../town/plans';
 import { Town } from '../town/town';
 import { warmLook } from '../render/warm';
@@ -71,7 +72,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
 
   const game = await import('../game/play'), begin = game.played(q) ? game.begin(q) : null;
   const peopled = !still && q.get('town') !== '0';
-  if (peopled && !begin) void plans(); // the street's people are worked out while the city loads
+  if (peopled) void plans(); // the street's people are worked out while the city loads
   const spawn = begin?.spawn ?? startAt(q.get('at') ?? 'dragon-gate-square'), name = q.get('story') ?? 'netsUp';
   const story = (name in STORY ? name : 'netsUp') as keyof typeof STORY;
   const geo = { solids: [], anchors: [], updrafts: [], labels: [], spawn };
@@ -102,11 +103,12 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   const live = q.get('live') === '1' ? livePanel(tier.fps, () => `${tier.name} tier, ${backend}, ${size()}\n${draws()}\ncells in ${stream.loaded}, stood still for one ${stream.heldFor.toFixed(1)} s\nslowest cell ${source.worst.id} ${source.worst.ms.toFixed(0)} ms`) : null;
 
   const sound = new PageSound(q, tier.name, { where, phys });
-  const play = begin && new game.Play({ begin, scene: view.scene, camera: view.camera, place, hero, rides, cam, input, sound, q, view, dress: look2, phone: tier.name === 'phone' });
-  // the street's people: in the empty city for now; the game gives them its own folk, foes and quests first (town/town.ts, TownNow)
-  const town = !peopled || play ? null : new Town({ scene: view.scene, phys, tier, sound, rides, ready: (p) => stream.ready(cellOf(p.x, p.y, p.z)) }), subs = town && scenePage(NO_SCENES, () => town.said());
+  // the street's people. In the game they know its foes, its folk and its quests (town/game.ts)
+  const town = peopled ? new Town({ scene: view.scene, phys, tier, sound, rides, ready: (p) => stream.ready(cellOf(p.x, p.y, p.z)) }) : null;
+  const play = begin && new game.Play({ begin, town, scene: view.scene, camera: view.camera, place, hero, rides, cam, input, sound, q, view, dress: look2, phone: tier.name === 'phone' });
+  const subs = town && !play ? scenePage(NO_SCENES, () => town.said()) : null, folk = () => (play ? cast(play.game, hero, sound.teller, sound.audio.latency) : []);
   if (look2) view.onWarm = (only) => warmLook(look2.look, renderer, only);
-  await town?.load((only) => view.warm(only));
+  await town?.load((only) => view.warm(only), folk().filter((f) => Math.hypot(f.pos.x - spawn.x, f.pos.y - spawn.y, f.pos.z - spawn.z) < 90));
   const governor = new FrameGovernor(tier.fps), clock = new TickClock();
   const was = { ...hero.pos }, feet = { ...hero.pos }, looked = { x: 0, y: 0 };
   let last = 0, time = 0, tagged = 0, said = 0, news = '', st = hero.st;
@@ -118,7 +120,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
     turn.was = turn.now;
     stream.tick(hero.pos, hero.vel);
     if (stream.holds(hero.pos, hero.vel)) { rides.still(); phys.step(); return; }
-    if (play) { play.tick(); turn.now += play.game.turned; if (Math.hypot(hero.pos.x - was.x, hero.pos.y - was.y, hero.pos.z - was.z) > 3) Object.assign(was, hero.pos); return; }
+    if (play) { play.tick(); town?.tick(street(play.game, hero)); turn.now += play.game.turned; if (Math.hypot(hero.pos.x - was.x, hero.pos.y - was.y, hero.pos.z - was.z) > 3) Object.assign(was, hero.pos); return; }
     hero.tick(input, cam);
     turn.now += rides.tick(hero);
     if (rescue.tick()) { Object.assign(was, hero.pos); said = time + 3; news = 'back on solid ground'; }
@@ -162,7 +164,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
     if (arm !== undefined) cam.arm = arm;
     drawTouch(hero.hook !== null, play?.thumbs());
     drawStops(rides);
-    town?.draw(dt, cam.eye);
+    town?.draw(play?.paused ? 0 : dt, lens.eye, folk());
     subs?.draw(dt);
     live?.(now);
     if (play) tag.style.display = stream.holds(hero.pos, { x: 0, y: 0, z: 0 }) ? '' : 'none';
