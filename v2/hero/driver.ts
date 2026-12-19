@@ -7,7 +7,9 @@ import type { HeroActionName, HeroState } from '../src/hero/state';
 import { ground, RAMP, STAIRS } from './stage';
 
 export const SCENARIOS = ['idle', 'walk', 'run', 'sprint', 'startstop', 'turn', 'circle', 'jump', 'fall', 'hardland', 'dive', 'glide', 'dodge',
-  'climb', 'ladder', 'hook', 'pull', 'draw', 'sword', 'swordrun', 'ramp', 'stairs', 'talk', 'reel'] as const;
+  'climb', 'ladder', 'hook', 'pull', 'draw', 'sword', 'swordrun', 'ramp', 'stairs', 'talk', 'reel',
+  // a foe's: what the fight view asks of a body (combat/bodies.ts)
+  'foe', 'chop', 'aim', 'club', 'stagger', 'down', 'dead', 'brawl'] as const;
 export type Scenario = typeof SCENARIOS[number];
 
 const TICK = 1 / 60;
@@ -16,6 +18,8 @@ const damp = (a: number, b: number, rate: number, dt: number) => a + (b - a) * (
 export class Driver {
   readonly st: HeroState = { pos: { x: 0, y: 0, z: 0 }, facing: 0, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', sprinting: false, armed: false, action: null, lookAt: null, hookTarget: null, wind: null, edgeGlow: 0, talk: 0 };
   name: Scenario = 'idle';
+  /** what this body has in its hand for good (an outfit's `held`) */
+  carry: HeroState['carry'];
   t = 0;
   /** True when the script moved the body somewhere new at once. */
   teleported = false;
@@ -26,7 +30,7 @@ export class Driver {
   set(name: Scenario) {
     this.name = name; this.t = 0; this.acc = 0; this.stun = 0; this.k = 0; this.act = null; this.heading = 0;
     const s = this.st;
-    Object.assign(s, { facing: 0, grounded: true, mode: 'move', sprinting: false, armed: false, action: null, lookAt: null, hookTarget: null, wind: null, edgeGlow: 0, talk: 0 });
+    Object.assign(s, { facing: 0, grounded: true, mode: 'move', sprinting: false, armed: false, action: null, lookAt: null, hookTarget: null, wind: null, edgeGlow: 0, talk: 0, carry: this.carry, down: null, face: null });
     s.pos = { x: 0, y: 0, z: 0 }; s.vel = { x: 0, y: 0, z: 0 };
     if (name === 'walk' || name === 'run' || name === 'sprint' || name === 'swordrun' || name === 'dodge') s.pos.z = -6;
     if (name === 'ramp') { s.pos.x = (RAMP.x0 + RAMP.x1) / 2; s.pos.z = RAMP.z0 - 3; }
@@ -36,6 +40,7 @@ export class Driver {
     if (name === 'dive' || name === 'glide') { s.pos.y = 30; s.grounded = false; }
     if (name === 'circle') s.pos.x = 3;
     if (name === 'reel') s.pos.z = -11;
+    if (name === 'brawl') s.pos.z = -5;
     this.teleported = true;
   }
 
@@ -103,6 +108,30 @@ export class Driver {
         targetSpeed = t < 2.6 ? M.walkSpeed : t < 5.0 ? M.runSpeed : 0; fwd();
         s.armed = t > 5.3 + ACTIONS.draw.windup;
         for (const [at, nm] of [[5.3, 'draw'], [5.9, 'slash1'], [5.9 + ACTIONS.slash1.cancel, 'slash2'], [5.9 + ACTIONS.slash1.cancel + ACTIONS.slash2.cancel, 'slash3']] as const) if (t >= at && t < at + dt * 1.5) this.play(nm);
+        break;
+      }
+      // ---- a foe's. A blow: 0.8 s of wind-up, the blow, 0.9 s of rest, then a second of standing ready
+      case 'foe': { const u = t % 8; s.armed = u > 3; targetSpeed = u > 4 && u < 6.5 ? 2.2 : u > 6.5 ? 5 : 0; fwd(); loopZ(8, -8); break; }
+      case 'chop': case 'aim': case 'club': {
+        const wind = this.name === 'aim' ? 0.95 : 0.7, rest = 0.85, u = t % (wind + rest + 1.2);
+        s.armed = true; s.hookTarget = { x: 0.4, y: 1.3, z: 12 };
+        s.action = u < wind ? { name: this.name, t: u / wind } : u < wind + 0.25 ? { name: this.name, t: 1 + (u - wind) } : u < wind + rest ? { name: this.name, t: 1.25 + ((u - wind - 0.25) / (rest - 0.25)) * 0.75 } : null;
+        s.face = u < wind ? { browDown: 0.9, squint: 0.4, upper: 0.5, jaw: 0.25 * (u / wind) } : u < wind + 0.3 ? { browDown: 1, jaw: 0.7, wide: 0.6, upper: 0.6, lower: 0.5 } : { browDown: 0.4 };
+        return;
+      }
+      case 'stagger': { const u = t % 2; s.armed = true; s.action = u < 0.55 ? { name: 'stagger', t: u / 0.55 } : null; s.face = u < 0.55 ? { shut: 0.8, browSad: 0.7, jaw: 0.5, wide: 0.5 } : { browDown: 0.5 }; return; }
+      case 'down': { const u = t % 3.2; s.armed = true; s.mode = u > 0.6 && u < 1.9 ? 'down' : 'move'; s.down = { t: u - 0.6, up: 0.85 }; s.face = s.mode === 'down' ? { shut: 0.6, browSad: 0.6, jaw: 0.4 } : null; return; }
+      case 'dead': { const u = t % 4; s.armed = u < 0.6; s.mode = u > 0.6 ? 'down' : 'move'; s.down = { t: u - 0.6 }; s.face = s.mode === 'down' ? { shut: 1, jaw: 0.35 } : null; return; }
+      case 'brawl': {
+        // the whole of it, for a clip: stands about, sees you, comes, winds up, strikes, is hit, strikes again, is knocked down, gets up, is killed
+        const blow = this.carry === 'long' ? 'aim' : 'chop', wind = blow === 'aim' ? 0.95 : 0.7;
+        const hit = (from: number): HeroState['action'] => { const u = t - from; return u < 0 ? null : u < wind ? { name: blow, t: u / wind } : u < wind + 0.25 ? { name: blow, t: 1 + u - wind } : u < wind + 0.85 ? { name: blow, t: 1.25 + ((u - wind - 0.25) / 0.6) * 0.75 } : null; };
+        s.armed = t > 1.5; targetSpeed = t > 2 && t < 3.4 ? (blow === 'aim' ? 1.4 : 4.2) : 0; fwd();
+        s.hookTarget = { x: s.pos.x + 0.3, y: 1.3, z: s.pos.z + 10 };
+        s.action = hit(3.6) ?? (t > 5.6 && t < 6.15 ? { name: 'stagger', t: (t - 5.6) / 0.55 } : null) ?? hit(6.6);
+        s.mode = (t > 8.8 && t < 10.1) || t > 11.2 ? 'down' : 'move'; s.down = t > 11.2 ? { t: t - 11.2 } : { t: t - 8.8, up: 0.85 };
+        s.face = s.mode === 'down' ? { shut: t > 11.2 ? 1 : 0.6, jaw: 0.35, browSad: 0.5 } : s.action?.name === 'stagger' ? { shut: 0.8, browSad: 0.7, jaw: 0.5, wide: 0.5 } : s.action ? { browDown: 0.9, squint: 0.4, upper: 0.5, jaw: 0.3 } : t > 1.5 ? { browDown: 0.5 } : null;
+        if (t > 14) this.set('brawl');
         break;
       }
       case 'sword': case 'swordrun': {

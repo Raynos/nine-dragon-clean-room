@@ -114,7 +114,7 @@ export class Play {
     this.game = new Game({ place: s.place, hero, rides: s.rides, cols: s.begin.cols, save: s.begin.save });
     const { fight } = this.game;
     this.framing = new Framing(cam, fight); this.aim = new AimHelp(cam, fight); this.kit = new Kit(fight);
-    this.fightView = new FightView(scene, camera, fight, { wet: [] });
+    this.fightView = new FightView(scene, camera, fight, { wet: [] }, { tier: s.phone ? 'phone' : 'desktop', shared: s.town?.view.shared });
     honestKeys(s.view.renderer);
     this.warmUp = new WarmUp(scene, () => this.fightView.stock());
     this.fightHud = new ArenaHud(fight, camera, true);
@@ -246,5 +246,7 @@ export class Play {
   /** behind the title: draw what play will soon need, the way the lens looks; null when that is done */
   warm(yaw: number | null): void { this.scenes.warm = yaw; if (yaw === null) this.warmUp.done(); else this.warmUp.show(); }
   private readonly warmUp: WarmUp;
+  /** the foes that are people have their bodies: the title waits for this as it does for the street's people */
+  get peopled(): boolean { return this.fightView.people?.there ?? true; }
   thumbs(): ThumbKit { const kit = this.kit.now(); document.body.classList.toggle('armed', kit.shown.length > 3); return kit; }
 }

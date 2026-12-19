@@ -69,7 +69,8 @@ export class TownView {
   private readonly pool: Body[] = [];
   private readonly own = new Map<string, Body>();
   private readonly figures = new Map<LookId, Figures>();
-  private readonly shared = new Shared();
+  /** the street's shaders: who else is a person on this street wears them too (combat/bodies.ts) */
+  readonly shared = new Shared();
   private readonly shown = new Map<string, Shown>();
   private readonly who = new Map<string, Pick<One, 'look' | 'dye' | 'seed'>>();
   private readonly tall = new Map<string, number>();
