@@ -4,11 +4,12 @@ import * as THREE from 'three/webgpu';
 import { color, lights, mix, positionWorldDirection, smoothstep, uv } from 'three/tsl';
 import type { Vec } from '../core/hook';
 import { Grey } from '../places/grey';
-import { daylight, SUN } from '../places/light';
+import { nightOf, SUN } from '../places/light';
 import { Massing } from '../places/massing';
 import type { Tier } from '../render/tier';
 import type { View } from '../render/view';
 import type { HandCity } from './city';
+import type { Shade } from './shade';
 
 /** the shadow picture covers this far each way (m), and is taken again when the hero has gone this far from its middle */
 const REACH = 70, AGAIN = 22;
@@ -19,16 +20,16 @@ export class PlainDay {
   private readonly under: THREE.Mesh;
   readonly counts = { meshes: 0, triangles: 0, ms: 0 };
 
-  constructor(private readonly view: View, tier: Tier, city: HandCity, private readonly floor: (p: Vec) => number | null) {
+  constructor(private readonly view: View, tier: Tier, city: HandCity, shade: Shade, private readonly floor: (p: Vec) => number | null) {
     const t0 = performance.now(), { sun } = this, { shadow } = sun, only = lights([sun]);
-    for (const b of city.builds.values()) {
-      const g = new Grey(b.parts, daylight(b.parts));
+    for (const [id, b] of city.builds) {
+      const g = new Grey(b.parts, nightOf(shade.places[id]));
       // (its own share of the sky is in its shade already: of the lights it takes the sun alone, the fill is for people)
       g.group.traverse((o) => { this.city.add(o); const m = (o as THREE.Mesh).material as THREE.MeshLambertNodeMaterial | undefined; if (m?.isMeshLambertNodeMaterial) m.lightsNode = only; });
       view.scene.add(g.group);
       this.counts.meshes += g.counts.meshes; this.counts.triangles += g.counts.triangles;
     }
-    view.scene.add(new Massing({ built: city.places.map((p) => p.id) }).group);
+    view.scene.add(new Massing({ built: city.places.map((p) => p.id), cells: shade.far }).group);
     (view.scene as any).background = null;
     (view.scene as any).backgroundNode = mix(color(0xcfe0ea), color(0x5f9fd8), smoothstep(-0.05, 0.75, positionWorldDirection.y));
     view.scene.fog = new THREE.Fog(0xc4d6e2, 150, 1400);

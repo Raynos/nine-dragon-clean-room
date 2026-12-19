@@ -3,6 +3,7 @@ import * as THREE from 'three/webgpu';
 import type { PersonId } from '../quests/people';
 import { TRACES } from '../quests/sides';
 import type { Item } from '../quests/types';
+import type { Crown } from '../town/view';
 import type { Game } from './game';
 import { known } from './where';
 
@@ -34,7 +35,7 @@ export class FolkView {
   private readonly at: { group: THREE.Group; trunk: THREE.Group; name: THREE.Sprite; wants: THREE.Sprite }[];
   private readonly thing = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardNodeMaterial({ roughness: 0.7 }));
   private readonly traces: { group: THREE.Group; puffs: THREE.Mesh[]; flag?: string }[];
-  constructor(scene: THREE.Scene, private readonly g: Game, private readonly drawn: (id: PersonId) => boolean = () => false) {
+  constructor(scene: THREE.Scene, private readonly g: Game, private readonly crown: (id: PersonId) => Crown | null = () => null) {
     const skin = new THREE.MeshStandardNodeMaterial({ color: 0xc99a78, roughness: 0.8 }), dark = new THREE.MeshStandardNodeMaterial({ color: 0x1d1a18, roughness: 0.9 });
     const trunk = new THREE.CapsuleGeometry(0.27, 0.85, 6, 16), head = new THREE.SphereGeometry(0.155, 16, 12), hair = new THREE.SphereGeometry(0.165, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.45);
     this.at = g.folk.bodies.map(({ person }) => {
@@ -43,13 +44,12 @@ export class FolkView {
       put(trunk, coat, 0.7); put(head, skin, 1.5); put(hair, dark, 1.52, -0.02).rotation.x = -0.35;
       const nose = put(new THREE.BoxGeometry(0.05, 0.06, 0.07), skin, 1.48, 0.16);
       nose.castShadow = false;
-      group.scale.setScalar(tall);
+      figure.scale.setScalar(tall);
       group.add(figure);
       const name = board(person.name);
-      name.position.y = 2.02;
       group.add(name);
       const wants = board(' ! ', '#ffd257', '#16191d');
-      wants.position.y = 2.36; wants.scale.multiplyScalar(1.5);
+      wants.scale.multiplyScalar(1.5);
       group.add(wants);
       scene.add(group);
       return { group, trunk: figure, name, wants };
@@ -80,8 +80,11 @@ export class FolkView {
     this.g.folk.bodies.forEach((b, i) => {
       const { group, trunk, name, wants } = this.at[i], off = Math.hypot(b.pos.x - eye.x, b.pos.y - eye.y, b.pos.z - eye.z);
       group.visible = off < FAR;
-      // (somebody with a real body is drawn by the scenes: here only what hangs over them)
-      trunk.visible = !this.drawn(b.person.id);
+      // who has a real body is drawn by the scenes or the street: here only what hangs over their head, wherever it is
+      const top = this.crown(b.person.id), up = (top?.up ?? 1.75 * COAT[b.person.id][1]) + 0.24;
+      trunk.visible = !top;
+      name.position.set(0, up, top?.out ?? 0);
+      wants.position.set(0, up + 0.34, top?.out ?? 0);
       name.visible = off < NAME && !this.g.speaking;
       wants.visible = off < WANTS && !this.g.speaking && this.g.wants(b.person.id);
       // a walk with a little bob in it

@@ -2,6 +2,7 @@
 // the paving and the way it faces. A District that is designed names its own marks; marksOf() finds some in a generated
 // one, by looking for walls, shop fronts and cover, and goes when the last of those does. No three.js, no physics.
 import { falls } from '../audio/place';
+import { crossings } from '../city/crossings';
 import { segDist } from '../city/geom';
 import type { CityQuery } from '../city/query';
 import type { DistrictId } from '../city/types';
@@ -18,8 +19,10 @@ import { COL, colOf, mid, STOREY, type Columns } from '../world/columns';
  * - shelter: somewhere to stand, out of the rain
  * - street: somewhere to stand, in the open
  * - landmark: the middle of the paving before it, facing it
+ * - open: the middle of the widest open paving, 6 m of it all round
+ * - balcony: at its rail, facing out
  */
-export type MarkKind = 'stall' | 'bench' | 'shelter' | 'street' | 'landmark';
+export type MarkKind = 'stall' | 'bench' | 'shelter' | 'street' | 'landmark' | 'open' | 'balcony';
 export interface Mark {
   kind: MarkKind;
   x: number; y: number; z: number;
@@ -41,6 +44,8 @@ const WET = 0.12;
 const DOOR = 5, MIDDLE = 4.5, DEN = 13;
 /** and this much paving round a landmark is for what goes on there */
 const BEFORE = 8;
+/** open paving round its middle for what a whole crowd watches, and a balcony is at least this high over the street (m) */
+const OPEN = 6.5, HIGH = 3.5;
 
 const DIRS = [[1, 0], [0, 1], [-1, 0], [0, -1]] as const;
 interface Wall { x: number; y: number; z: number; out: readonly [number, number]; shop: boolean; door: boolean; main: boolean; /** open paving before it */ deep: number; /** open along it, each way */ along: number }
@@ -51,7 +56,7 @@ export function marksOf(district: DistrictId, cols: Columns, nav: Nav, query: Ci
   const stations = cols.plan.rides.flatMap((r) => r.stations), dens = DENS.filter((k) => !k.passing).map((k) => pointOf(k.at)), middles = d.places.map((p) => pointOf(p.id));
   const off = (p: Vec, q: Vec): number => Math.hypot(p.x - q.x, (p.y - q.y) * 2, p.z - q.z);
   const kept = (p: Vec): boolean => stations.some((s) => segDist([p.x, p.y, p.z], s.door, s.at) < DOOR) || dens.some((q) => off(p, q) < DEN) || middles.some((q) => off(p, q) < MIDDLE);
-  const roomy = (p: Vec, r: number): boolean => !kept(p) && marks.every((q) => off(p, q) >= (q.kind === 'landmark' ? Math.max(BEFORE, r) : r));
+  const roomy = (p: Vec, r: number): boolean => !kept(p) && marks.every((q) => off(p, q) >= (q.kind === 'landmark' ? Math.max(BEFORE, r) : q.kind === 'open' ? OPEN + r / 2 : r));
   const put = (kind: MarkKind, p: Vec, [dx, dz]: readonly [number, number], main: boolean, dry = falls(query, { x: p.x, y: p.y + 1.7, z: p.z }) < WET): void => { marks.push({ kind, x: p.x, y: p.y, z: p.z, face: Math.atan2(dx, dz), main, dry }); };
 
   // ---- before the landmark, on the side with the most open paving
@@ -72,6 +77,24 @@ export function marksOf(district: DistrictId, cols: Columns, nav: Nav, query: Ci
       }
     }
     if (best) put('landmark', best.p, [-best.dir[0], -best.dir[1]], true);
+  }
+
+  // ---- the widest open paving of its places, not before the landmark
+  {
+    const found: { p: Vec; room: number }[] = [];
+    for (const p of d.places) {
+      const xs = p.poly.map((q) => q[0]), zs = p.poly.map((q) => q[1]);
+      for (let x = Math.min(...xs); x <= Math.max(...xs); x += 1.5) for (let z = Math.min(...zs); z <= Math.max(...zs); z += 1.5) {
+        const at = nav.nearest({ x, y: p.y, z }, 0.5);
+        if (!at || Math.abs(at.y - p.y) > 1 || stations.some((s) => segDist([at.x, at.y, at.z], s.door, s.at) < DOOR + OPEN) || dens.some((q) => off(at, q) < DEN + 3) || marks.some((q) => off(at, q) < OPEN + 4)) continue;
+        let room = Infinity;
+        for (let a = 0; a < 16 && room > OPEN; a++) { let l = 0; while (l < 12 && nav.lineClear(at, { x: at.x + Math.sin((a * Math.PI) / 8) * (l + 1), y: at.y, z: at.z + Math.cos((a * Math.PI) / 8) * (l + 1) })) l++; room = Math.min(room, l); }
+        if (room >= OPEN) found.push({ p: at, room });
+      }
+      if (found.length) break;
+    }
+    const beacon = marks[0], best = found.sort((a, b) => b.room - a.room)[0];
+    if (best) { const a = beacon ? Math.atan2(beacon.x - best.p.x, beacon.z - best.p.z) : 0; put('open', best.p, [Math.sin(a), Math.cos(a)], true); }
   }
 
   // ---- every wall with the District's paving before it
@@ -129,6 +152,12 @@ export function marksOf(district: DistrictId, cols: Columns, nav: Nav, query: Ci
     if (w.door || w.deep < 0.6 + LANE || !roomy(w, 2.6)) continue;
     const p = { x: w.x + w.out[0] * 0.6, y: w.y, z: w.z + w.out[1] * 0.6 }, dry = falls(query, { x: p.x, y: p.y + 1.7, z: p.z }) < WET;
     put(dry ? 'shelter' : 'street', p, w.out, w.main, dry);
+  }
+  // ---- and over it all, the balconies that hang in its streets, the nearest to its heart first
+  const heart = middles[0] ?? marks[0];
+  for (const c of crossings(query).filter((k) => k.kind === 'balcony' && k.over > HIGH && k.id.startsWith(`${district}/`)).sort((a, b) => (heart ? off({ x: a.at[0], y: a.at[1], z: a.at[2] }, heart) - off({ x: b.at[0], y: b.at[1], z: b.at[2] }, heart) : 0))) {
+    const to = c.from ? (c.from[0] - c.at[0]) * c.across[0] + (c.from[2] - c.at[2]) * c.across[1] : 1, k = to < 0 ? -1 : 1, out = [c.across[0] * k, c.across[1] * k] as const;
+    put('balcony', { x: c.at[0] + out[0] * (c.length / 2 - 0.35), y: c.at[1], z: c.at[2] + out[1] * (c.length / 2 - 0.35) }, out, false);
   }
   return marks;
 }

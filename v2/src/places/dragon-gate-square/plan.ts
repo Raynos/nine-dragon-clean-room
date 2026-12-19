@@ -16,54 +16,55 @@ export const TEMPLE = { x: 19, z: -2 } as const;
 /** the ways out: the middle of each, how wide, where it goes on to, and the landmark behind it */
 export const GATES = {
   'covered-road': { at: [105, 262, 0], wide: 16, side: 'east', to: [250, 252, 0], mark: [249, 259.8, -5], sees: 'the bright East gate under the cloth' },
-  'train-street': { at: [31, 262, -50], wide: 10, side: 'north', to: [31, 262, -150], mark: [31, 270, -48], sees: 'the train coming in over the gate; from under it, the tower straight ahead' },
+  'train-street': { at: [31, 262, -50], wide: 10, side: 'north', to: [31, 262, -150], mark: [42, 312, -159.5], sees: 'the top of the tower over the end of the street, and the train coming in' },
   'lantern-arcade': { at: [5, 262, 24], wide: 8, side: 'west', to: [-145, 262, 60], mark: [-150, 266.4, 61], sees: 'the turning sign of the West Market' },
   'south-road': { at: [30, 262, 50], wide: 8, side: 'south', to: [-25, 253, 222], mark: [19, 279, 82], sees: 'red lanterns going down, and a red gate tower over the low roofs' },
 } as const satisfies Record<string, { at: P3; wide: number; side: string; to: P3; mark: P3; sees: string }>;
-/** how far down each way one can walk until its District is built */
 /** the monorail (agreed with the Station): one beam 1.2 m wide, its top at 268, in over the middle of Train Street's mouth, then west to a platform in the corner */
 export const BEAM = { top: 268, wide: 1.2, x: 31, z: -40, turn: 10, platform: [8, 24] } as const;
+/** how far down a way one can walk until its District is built */
 export const STUB = 46;
-/** the Dragon's Throat, and the one rise: a stair at its east end up to a balcony along it */
+/** the Dragon's Throat, and the one rise: a stair at its west end, in sight from the mouth of the road, up to a balcony along it */
 export const THROAT = { x: [42, 68], z: [-76, -50] } as const;
-export const RIM = { y: 266, x: [40, 70], z: [-51, -45.6], foot: 77.5 } as const;
+export const RIM = { y: 266, x: [50, 63], z: [-51, -45.6], foot: 42.5 } as const;
+/** the kite-seller's house at the balcony's east end: roofs in steps of 2 m, down to the tea stall. The first hook goes to the top one */
+export const STEPS: readonly (readonly [x0: number, x1: number, y: number])[] = [[64, 72, 270], [72, 77, 268], [77, 82, 266], [82, 86.4, 264]];
 /** the low rows south and west: a roof to hook up to, and drop from */
 export const ROOFS = { y: 269, south: [50, 56] as Span, west: [-1, 5] as Span } as const;
 /** what of the plain city (places/massing.ts) this place has built its own way: the street cut into the deck, the South Road's cut, the street's south side */
 export const TAKEN = { clear: [[105, 250, -12, 12], [8, 40, 50, 102]] as [number, number, number, number][], drop: ['east-row-south', 'east-terrace-south', 'covered-road', 'south-road', 'delivery-stair', 'train-street'],
-  cover: [{ min: [24, 262, -82.5], size: [13, 79, 1] }, { min: [24, 262, -150.5], size: [13, 79, 1] }, { min: [24, 339, -150], size: [13, 2, 68] }, { min: [74, 250, -50.5], size: [31, 38, 1] }, { min: [104.5, 250, -50], size: [1, 38, 40] }, { min: [105, 240, -12.5], size: [145, 76, 1] }] as { min: [number, number, number]; size: [number, number, number] }[] };
-/** where its light is gathered, and the box it is checked in */
-export const LIGHT: readonly Span[] = [[-44, 254], [248, 300], [-100, 104]];
-export const HULL = [[-44, 254], [246, 300], [-100, 104]] as const satisfies readonly Span[];
+  cover: [{ min: [74, 250, -50.5], size: [31, 38, 1] }, { min: [104.5, 250, -50], size: [1, 38, 40] }, { min: [105, 240, -12.5], size: [145, 76, 1] }] as { min: [number, number, number]; size: [number, number, number] }[] };
+/** where its light is gathered */
+export const LIGHT: readonly Span[] = [[-44, 254], [248, 300], [-125, 104]];
 
-/** where a shooter stands over the first fight's ground: the balcony, 4 m up */
-export const perches: Record<string, readonly P3[]> = { 'dragon-gate-square:tea-yard': [[67, 266, -47.4], [57, 266, -47.4]] };
+/** where a shooter stands over the first fight's ground: the stepped roofs, 4 and 6 m up */
+export const perches: Record<string, readonly P3[]> = { 'dragon-gate-square:tea-yard': [[79.5, 266, -46.4], [74.5, 268, -46.4]] };
 /** the places the story asks for, by the parts in quests/places.ts */
 export const spots: Record<string, P3> = {
   'dragon-gate-square:way-in': [238, roadY(238), 0],
   'dragon-gate-square:heart': HEART,
-  'dragon-gate-square:first-scene': [79.4, 262, -48],
-  'dragon-gate-square:yeung': [68.6, 266, -48.4],
-  'dragon-gate-square:rail': [62, 266, -50.3],
-  'dragon-gate-square:ling': [64.8, 266, -49.6],
-  'dragon-gate-square:far-rail': [42, 266, -50.3],
-  'dragon-gate-square:tea-stall': [92.6, 262, -32.4],
-  'dragon-gate-square:tea-yard': [84, 262, -26],
+  'dragon-gate-square:first-scene': [40.6, 262, -48],
+  'dragon-gate-square:yeung': [51.4, 266, -48.4],
+  'dragon-gate-square:rail': [58, 266, -50.3],
+  'dragon-gate-square:ling': [55.2, 266, -49.6],
+  'dragon-gate-square:far-rail': [61.8, 266, -50.3],
+  'dragon-gate-square:tea-stall': [92.6, 262, -28.4],
+  'dragon-gate-square:tea-yard': [82, 262, -24],
   'dragon-gate-square:clock-yard': [43.4, 262, 40],
-  'dragon-gate-square:upper-street': [44.5, 266, -47.4],
+  'dragon-gate-square:upper-street': [57.5, 266, -47],
   'dragon-gate-square:station': [10, 262, -44.8],
   'dragon-gate-square:cat-low': [98, 262, 45],
-  'dragon-gate-square:cat-high': [52, 266, -47.4],
+  'dragon-gate-square:cat-high': [61.4, 266, -47.2],
 };
 
 /** where the lion dances */
 export const LION = { x: 82, z: 29, r: 6 } as const;
 /** the cooks' stalls, along the south row; a counter 3 m long, its front to the north */
 export const COOKS: readonly (readonly [x: number, z: number, cloth: 'red' | 'ochre' | 'mint'])[] = [[51, 44.6, 'red'], [57.4, 44.6, 'ochre'], [63.8, 44.6, 'mint']];
-export const TABLES: readonly (readonly [x: number, z: number])[] = [[54, 38.4], [61.4, 38.4], [87.6, -36], [87.6, -42]];
+export const TABLES: readonly (readonly [x: number, z: number])[] = [[54, 38.4], [61.4, 38.4], [87.4, -31], [87.4, -37]];
 
 /** first-floor balconies where somebody leans: the person, and the way they look */
-export const RAILS: readonly (readonly [x: number, z: number, facing: number])[] = [[84.8, -49.05, 0], [102.5, -49.05, 0], [80.4, -49.05, 0], [98.2, -49.05, 0], [104.05, 27, -Math.PI / 2], [104.05, 38, -Math.PI / 2]];
+export const RAILS: readonly (readonly [x: number, z: number, facing: number])[] = [[98.2, -49.05, 0], [102.6, -49.05, 0], [104.05, -24, -Math.PI / 2], [104.05, -32, -Math.PI / 2], [104.05, 27, -Math.PI / 2], [104.05, 38, -Math.PI / 2]];
 const E = Math.PI / 2, W = -Math.PI / 2, S = 0, N = Math.PI, id = (s: string): string => `dragon-gate-square/${s}`, y = SQUARE.y;
 const ring = (n: number, cx: number, cz: number, r: number, from = 0): { x: number; z: number; in: number }[] => Array.from({ length: n }, (_, i) => { const a = from + (i / n) * Math.PI * 2; return { x: cx + Math.sin(a) * r, z: cz + Math.cos(a) * r, in: a + Math.PI }; });
 const life: LifeSpot[] = [
@@ -75,7 +76,7 @@ const life: LifeSpot[] = [
   ...COOKS.flatMap(([x, z], i): LifeSpot[] => [{ id: id(`cook-${i}`), at: [x, y, z + 0.75], facing: N, doing: 'cook', group: `cook-${i}`, always: true, dry: true }, { id: id(`buy-${i}a`), at: [x - 0.6, y, z - 1.1], facing: S, doing: 'buy', group: `cook-${i}` }, { id: id(`buy-${i}b`), at: [x + 0.7, y, z - 1.2], facing: S, doing: 'buy', group: `cook-${i}` }]),
   ...TABLES.flatMap(([x, z], t) => ring(4, x, z, 1).slice(0, t % 2 ? 3 : 4).map((p, i): LifeSpot => ({ id: id(`table-${t}${'abcd'[i]}`), at: [p.x, y, p.z], facing: p.in, doing: 'sit', on: 'stool', group: `table-${t}` }))),
   // Auntie Seven's neighbours at the tea stall
-  { id: id('tea-1'), at: [91.6, y, -40.6], facing: E, doing: 'buy', group: 'tea' }, { id: id('tea-2'), at: [91.6, y, -35.4], facing: E, doing: 'buy', group: 'tea' },
+  { id: id('tea-1'), at: [91.6, y, -36.6], facing: E, doing: 'buy', group: 'tea' }, { id: id('tea-2'), at: [91.6, y, -31.4], facing: E, doing: 'buy', group: 'tea' },
   // at the temple
   { id: id('bow-1'), at: [37.6, y, -4.5], facing: W, doing: 'bow', group: 'temple' }, { id: id('bow-2'), at: [37.6, y, 0.6], facing: W, doing: 'bow', group: 'temple' }, { id: id('incense'), at: [34.6, y, 9], facing: N, doing: 'sell', group: 'incense', who: 'granny', always: true }, { id: id('incense-b'), at: [34.4, y, 6.8], facing: S, doing: 'buy', group: 'incense' },
   // the bounty wall
@@ -86,7 +87,7 @@ const life: LifeSpot[] = [
   { id: id('talk-1'), at: [70, y, -38], facing: E, doing: 'talk', group: 'talk-a' }, { id: id('talk-2'), at: [71.1, y, -38], facing: W, doing: 'talk', group: 'talk-a' }, { id: id('talk-3'), at: [70.5, y, -37], facing: N, doing: 'talk', group: 'talk-a' },
   { id: id('wait-1'), at: [17, y, -36], facing: W, doing: 'stand', group: 'station' }, { id: id('wait-2'), at: [18.2, y, -35.4], facing: W, doing: 'stand', group: 'station', who: 'girl' },
   // on the balcony, and at the rails of the homes round the floor
-  { id: id('rim-1'), at: [47, RIM.y, -50.6], facing: N, doing: 'lean', group: 'rim' }, { id: id('rim-2'), at: [48.2, RIM.y, -50.6], facing: N, doing: 'lean', group: 'rim' },
+  { id: id('rim-1'), at: [59.6, RIM.y, -50.6], facing: N, doing: 'lean', group: 'rim' }, { id: id('rim-2'), at: [60.7, RIM.y, -50.6], facing: N, doing: 'lean', group: 'rim' },
   ...(RAILS).map(([x, z, f], i): LifeSpot => ({ id: id(`rail-${i}`), at: [x, 265.6, z], facing: f, doing: 'lean', group: `rail-${i >> 1}` })),
   // the Covered Road: sellers behind their counters, buyers before them, never on the middle of the street
   ...[232, 214, 196, 178, 160, 142, 124].flatMap((x, i): LifeSpot[] => { const s = i % 2 ? 1 : -1, f = s > 0 ? N : S; return [{ id: id(`road-sell-${i}`), at: [x, roadY(x), s * 9.5], facing: f, doing: 'sell', group: `road-${i}`, always: true, dry: true }, { id: id(`road-buy-${i}`), at: [x + 0.5, roadY(x + 0.5), s * 7.3], facing: f + Math.PI, doing: 'buy', group: `road-${i}` }]; }),
