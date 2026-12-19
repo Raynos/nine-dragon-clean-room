@@ -48,7 +48,7 @@ interface Wall { x: number; y: number; z: number; out: readonly [number, number]
 /** Marks in a District as the generator left it, the same ones every time. Its first street is the main one, its first place the heart. */
 export function marksOf(district: DistrictId, cols: Columns, nav: Nav, query: CityQuery): Mark[] {
   const rng = new Rng(`marks ${district}`), d = cols.plan.districts.find((k) => k.id === district)!, marks: Mark[] = [];
-  const stations = cols.plan.rides.flatMap((r) => r.stations), dens = DENS.map((k) => pointOf(k.at)), middles = d.places.map((p) => pointOf(p.id));
+  const stations = cols.plan.rides.flatMap((r) => r.stations), dens = DENS.filter((k) => !k.passing).map((k) => pointOf(k.at)), middles = d.places.map((p) => pointOf(p.id));
   const off = (p: Vec, q: Vec): number => Math.hypot(p.x - q.x, (p.y - q.y) * 2, p.z - q.z);
   const kept = (p: Vec): boolean => stations.some((s) => segDist([p.x, p.y, p.z], s.door, s.at) < DOOR) || dens.some((q) => off(p, q) < DEN) || middles.some((q) => off(p, q) < MIDDLE);
   const roomy = (p: Vec, r: number): boolean => !kept(p) && marks.every((q) => off(p, q) >= (q.kind === 'landmark' ? Math.max(BEFORE, r) : r));

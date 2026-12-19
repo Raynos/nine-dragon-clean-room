@@ -24,6 +24,8 @@ export interface DenPlan {
   wide?: number;
   /** nobody is there until a quest sends them (CityDens.need), and cleared once it stays so */
   quest?: boolean;
+  /** people live here, and the foes only come by: the street keeps its places (town/ground.ts) */
+  passing?: boolean;
 }
 
 const den = (at: Where, name: string, level: number, foes: readonly KindId[], perches?: readonly KindId[], wide?: number): DenPlan =>
@@ -32,7 +34,7 @@ const sent = (at: Where, name: string, level: number, foes: readonly KindId[], w
 
 export const DENS: readonly DenPlan[] = [
   // the very first fight, and the only one the square ever has: two boys, after Auntie Seven's tea money
-  sent('dragon-gate-square:tea-yard', 'Auntie Seven’s stall', 1, ['cleaver_boy', 'cleaver_boy'], 6),
+  { ...sent('dragon-gate-square:tea-yard', 'Auntie Seven’s stall', 1, ['cleaver_boy', 'cleaver_boy'], 6), passing: true },
   // Golden Carp Boys, who sell people the way out; a first look at the Visors
   sent('through-tower-station:toll-yard', 'The toll yard', 1, ['cleaver_boy', 'cleaver_boy', 'toll_shooter']),
   den('through-tower-station:back-way', 'Customs alley', 1, ['cleaver_boy', 'toll_shooter'], undefined, 5),
