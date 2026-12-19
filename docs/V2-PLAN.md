@@ -663,7 +663,8 @@ Answers so far are in section 2, "Answered 2026-12-18". Still open:
    on 2026-12-18 and picked Drama 3 over VoxCPM2 for every spoken
    line; VoxCPM2 only invents the voice it copies. Jake hears no
    difference between takes, so ship two or three takes per line as
-   variations and do not ask again. A Chinese speaker Jake
+   variations and do not ask again. Casting is the lead's too (Jake:
+   "figure it out yourself"). A Chinese speaker Jake
    knows listened the same day: the Mandarin is good, the Cantonese is
    not accurate.
    **Languages** (Jake, 2026-12-18, replacing his earlier "mix and
