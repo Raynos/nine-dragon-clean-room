@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nine Dragon City voices</title>
+<meta name="claude:search" content="A listening board for the Cantonese, Mandarin and English game voices of Nine Dragon City, made on a local speech model. Six character voices with two takes each, and two speech models reading the same lines. You play clips, pick the take you like or ask for a new voice, and leave a note. Deep cinnabar red with pale jade.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#4b120d;--deep:#360b08;--ink:#f7ece2;--soft:#e0bfb1;--jade:#d5f0e3;--line:#7d2f26}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.05;font-weight:800;font-stretch:112%;text-wrap:balance}
+h1{font-size:clamp(32px,5.4vw,52px)}
+h1 span{font-family:"Noto Serif TC",serif;font-weight:700}
+h2{font-size:clamp(25px,3.4vw,36px);margin-bottom:12px}
+h3{font-size:22px}
+p{margin:0;max-width:66ch}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(28px,4.5vw,56px) max(16px,4vw)}
+.deep{background:var(--deep)}
+.top{padding-bottom:8px}
+.top p{margin-top:12px;font-size:18px;color:var(--soft)}
+.soft{color:var(--soft)}
+.state{min-height:24px;color:var(--jade);margin-top:8px}
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px;margin-top:22px}
+.card{background:var(--deep);border-radius:8px;padding:18px}
+.zh{font:700 20px/1.5 "Noto Serif TC",serif;margin-top:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+button{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border-radius:6px;cursor:pointer;color:var(--ink);background:none;border:2px solid var(--line)}
+button:hover{border-color:var(--soft)}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--jade);outline-offset:2px}
+.play{background:var(--ink);color:#360b08;border-color:var(--ink)}
+.play.on{background:var(--jade);border-color:var(--jade)}
+[aria-pressed=true]{background:var(--jade);color:#1d1210;border-color:var(--jade)}
+button:disabled{cursor:default;opacity:.6}
+label{display:block;margin-top:14px;color:var(--soft)}
+textarea{display:block;width:100%;margin-top:4px;font:16px/1.4 Archivo,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px;min-height:48px;resize:vertical}
+.deep textarea{background:var(--bg)}
+.line{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:8px 24px;align-items:start;padding:18px 0;border-top:1px solid var(--line)}
+.line .zh{margin-top:4px}
+.line .row{margin-top:6px}
+@media(max-width:760px){.line{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <h1>Nine Dragon City voices <span lang="zh-Hant">人聲</span></h1>
+  <p>Every voice here is invented, made on your own machine. Play the takes and pick by ear. No one has listened to these yet.</p>
+  <p class="state" id="db" role="status">Loading your saved picks…</p>
+</header>
+
+<section class="wrap">
+  <h2>Six people</h2>
+  <p class="soft">Two takes of one acted line, then the same person just talking.</p>
+  <div class="cast" id="cast"></div>
+</section>
+
+<section class="deep"><div class="wrap">
+  <h2>Two speech models, same lines</h2>
+  <p class="soft">The six people above use both: VoxCPM2 invents the voice, Drama 3 acts with it. Here each model works alone, so no voice repeats between lines.</p>
+  <div id="lines" style="margin-top:22px"></div>
+  <div id="model"></div>
+  <p class="soft" style="margin-top:28px">Built with Fish Audio.</p>
+</div></section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Keep each id forever: saved picks are keyed by it.
+const cast=[
+ ['boss','The gang boss','A man in his fifties, low and hoarse, never in a hurry.','你當我冇到？同我打斷佢隻腳！','“You think I’m not here? Break his leg for me!”'],
+ ['thug','The street thug','A loud, rough man in his twenties.','喂！企喺度！再走我就斬死你！','“Hey! Stand still! Run again and I’ll cut you down!”'],
+ ['hawker','The market hawker','A big-voiced woman of fifty.','靚菜呀！五蚊一斤！執平貨就快手啦！','“Fresh greens! Five dollars a catty! Be quick if you want a bargain!”'],
+ ['grandpa','The old man','Past seventy, slow and worn.','咳咳……後生仔，上面嗰度，唔好去呀。','“Cough… Young one, up there… don’t go.”'],
+ ['girl','The street kid','A quick, cheeky girl in her teens.','嘘，唔好出聲。佢哋嚟緊喇，快啲走！','“Shh, not a sound. They’re coming, go!”'],
+ ['medic','The medic','A cool, brisk doctor in her thirties.','佢流緊好多血！快啲拎止血棉過嚟！','“He’s losing a lot of blood! Bring the gauze, quick!”']
+];
+const lines=[
+ ['yue_metro','Cantonese station announcer','下一站，龍城。請小心月台空隙。','“Next stop, Dragon City. Mind the gap.”'],
+ ['yue_hawker','Cantonese hawker','埋嚟睇，埋嚟揀呀！新鮮魚蛋，十蚊一串！','“Come look, come choose! Fresh fish balls, ten a stick!”'],
+ ['yue_threat','Cantonese threat','呢條街係我哋睇嘅。','“This street is ours to watch.”'],
+ ['yue_bark','Cantonese fight shout','斬佢！唔好俾佢走甩！上呀！','“Cut him! Don’t let him get away! Go!”'],
+ ['yue_calm','Cantonese, quiet talk','今晚好大雨呀，你快啲返屋企啦。','“It’s pouring tonight, hurry home.”'],
+ ['cmn_hawker','Mandarin hawker','来来来，看一看，瞧一瞧！','“Come, come, take a look!”'],
+ ['en_threat','English threat','','“This is our street. You pay tonight, or you don’t open tomorrow.”'],
+ ['en_pain','English, hurt','','“My arm! He cut me bad.”']
+];
+const play=(f,t,n)=>`<button type="button" class="play" data-f="${f}" aria-label="Play ${esc(n)}">${t}</button>`;
+const ask=(id,opts)=>`<div class="pick" data-id="${id}"><div class="row">${opts.map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="false" disabled>${esc(t)}</button>`).join('')}</div><label for="n-${id}">Note<textarea id="n-${id}" rows="1" disabled></textarea></label><p class="state" role="status"></p></div>`;
+document.getElementById('cast').innerHTML=cast.map(([id,n,d,zh,en])=>`<article class="card"><h3>${esc(n)}</h3><p class="soft">${esc(d)}</p><p class="zh" lang="zh-Hant">${esc(zh)}</p><p>${esc(en)}</p><div class="row">${play(`a/${id}-1.mp3`,'Take 1',n+', take 1')}${play(`a/${id}-2.mp3`,'Take 2',n+', take 2')}${play(`a/${id}-talk.mp3`,'Talking',n+', talking')}</div>${ask('voice-'+id,[['1','Use take 1'],['2','Use take 2'],['new','New voice']])}</article>`).join('');
+document.getElementById('lines').innerHTML=lines.map(([id,n,zh,en])=>`<div class="line"><div><b>${esc(n)}</b>${zh?`<p class="zh" lang="zh">${esc(zh)}</p>`:''}<p class="soft">${esc(en)}</p></div>${[['d','Drama 3'],['v','VoxCPM2']].map(([m,t])=>`<div><span class="soft">${t}</span><div class="row">${[1,2].map(k=>play(`a/${id}-${m}${k}.mp3`,'Take '+k,`${n}, ${t}, take ${k}`)).join('')}</div></div>`).join('')}</div>`).join('');
+document.getElementById('model').innerHTML='<h3 style="margin-top:28px">Which one sounds more real?</h3>'+ask('speech-model',[['drama','Drama 3'],['vox','VoxCPM2'],['neither','Neither']]);
+
+const au=new Audio();let on=null;
+const stop=()=>{on?.classList.remove('on');on=null};
+au.addEventListener('ended',stop);
+document.querySelectorAll('.play').forEach(b=>b.addEventListener('click',()=>{
+ if(on===b){au.pause();stop();return}
+ stop();on=b;b.classList.add('on');au.src=b.dataset.f;
+ au.play().catch(e=>{if(e.name!=='AbortError'&&on===b){stop();document.getElementById('db').textContent='That clip would not play. Try again.'}});
+}));
+
+const top=document.getElementById('db'),picks=[...document.querySelectorAll('.pick')],cur={},busy={},again={},timers={};
+const row=id=>picks.find(p=>p.dataset.id===id);
+const paint=id=>{const el=row(id),d=cur[id]||{};el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===d.pick)));const t=el.querySelector('textarea');if(document.activeElement!==t&&!timers[id])t.value=d.note||''};
+(async()=>{
+ let db=null;
+ try{db=await window.claude?.use?.('db')}catch{}
+ if(!db){top.textContent='Picks can’t be saved in this view. Tell Claude in chat instead.';return}
+ const say=(id,t)=>{row(id).querySelector('.state').textContent=t};
+ const save=async id=>{
+  if(busy[id]){again[id]=true;return}
+  busy[id]=true;say(id,'Saving…');
+  try{const d=cur[id]||{};await db.doc('picks/'+id).set({pick:d.pick||'',note:d.note||'',at:new Date().toISOString()});say(id,'Saved')}
+  catch{say(id,'Not saved. Try again, or tell Claude in chat.')}
+  busy[id]=false;
+  if(again[id]){again[id]=false;save(id)}
+ };
+ let ready=false;
+ db.collection('picks').onSnapshot(snap=>{
+  snap.docs.forEach(d=>{if(row(d.id)&&!busy[d.id]&&!timers[d.id])cur[d.id]=d.data()});
+  picks.forEach(p=>paint(p.dataset.id));
+  if(!ready&&!snap.metadata?.fromCache){ready=true;top.textContent='Picks save as you tap.';document.querySelectorAll('.pick button,.pick textarea').forEach(e=>{e.disabled=false})}
+ },()=>{top.textContent='Saved picks did not load. Reload, or tell Claude in chat.'});
+ picks.forEach(el=>{
+  const id=el.dataset.id;
+  el.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const was=cur[id]||{};cur[id]={...was,pick:was.pick===b.dataset.k?'':b.dataset.k};paint(id);save(id)}));
+  el.querySelector('textarea').addEventListener('input',e=>{cur[id]={...(cur[id]||{}),note:e.target.value};clearTimeout(timers[id]);timers[id]=setTimeout(()=>{timers[id]=0;save(id)},700)});
+ });
+})();
+}
+</script>
+</body>
+</html>

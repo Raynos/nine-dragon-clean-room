@@ -84,8 +84,8 @@ reports are in.
   owed from M0: `docs/LOOK.md` (with the look kit) and the
   per-criterion table.
 - Running: touch controls, rescue, rides and cell streaming (Opus); the
-  3D city plan and the local voices (Opus); the look kit and the
-  Courier (Fable). Next: the greybox generator from the city plan, then
+  3D city plan (Opus); combat and foes for levels 1 to 6 on a grey
+  arena (Opus); the look kit and the Courier (Fable). Next: the greybox generator from the city plan, then
   the arrival square inside it.
 
 ## 1. The goal and the bar
@@ -547,9 +547,12 @@ Answers so far are in section 2, "Answered 2026-12-18". Still open:
 1. **Districts and foe families.** `docs/v2/DISTRICTS.md` drafts 24
    Districts, seven foe families and two roamers. Its last section
    holds the questions left for Jake.
-2. **Voices.** Decided: a local speech model (Cantonese, Mandarin,
-   English) whose licence lets its output ship. Being chosen; Jake
-   picks the voices by ear before M8.
+2. **Voices.** Two local models are installed: VoxCPM2 (Apache-2.0)
+   invents a voice, Fish Audio Drama 3 acts with it. Drama 3's licence
+   allows commercial use under USD 500,000 a year of revenue and asks
+   for the line "Built with Fish Audio" in the credits. Jake picks six
+   test voices by ear on the listening page (`docs/board/voices.html`).
+   Nobody has checked the Cantonese tones yet.
 3. **Mockups still to paint** (the Heights by day, the Undercity and
    fort, the restaurant, the monorail tower, the Spire): paint each
    before its stratum's slice, from greybox frames.
