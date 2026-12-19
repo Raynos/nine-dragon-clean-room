@@ -1,13 +1,13 @@
 // The monorail of the hand-built city, as core/rides.ts runs it: the line and its stops are the places' own numbers
 // (places/line.ts), and it goes as far as the last District that is built. Plain data: no physics here.
 import type { RideSpec } from '../core/rides';
-import { TRAM } from '../course/cars';
+import { CARS, PITCH } from '../course/car-plan';
+import { CARRIAGE } from '../course/cars';
 import { BEND, LINE, STOPS } from '../places/line';
 
 /** its name in the quests and the save */
 export const LINE_ID = 'monorail';
-/** three cars (places/line.ts DOORS says where their doors stand), 28 m in all: the shortest platform has 22 m of edge, and every door of the train is at it */
-const CARS = 3, PITCH = 2 * TRAM.hz + 0.6;
+// (three cars, 28 m in all; places/line.ts DOORS says where their doors stand)
 
 /** the leg of the line a stop lies on */
 function leg(at: readonly number[]): number {
@@ -24,7 +24,7 @@ export function openRides(built: readonly { id: string; name: string }[]): RideS
   const stops = Object.entries(STOPS).flatMap(([id, s]) => built.filter((p) => p.id === id).map((p) => ({ id: p.name, ...s, both: 'both' in s, leg: leg(s.at) }))).sort((a, b) => a.leg - b.leg);
   if (stops.length < 2) return [];
   return [{
-    id: LINE_ID, kind: 'rail', loop: false, radius: BEND, car: TRAM, cars: CARS, pitch: PITCH, skin: 'train', view: 1, // (the city's side, the whole way: the other is the Bay)
+    id: LINE_ID, kind: 'rail', loop: false, radius: BEND, car: CARRIAGE, cars: CARS.length, pitch: PITCH, skin: 'train', view: 1, // (the city's side, the whole way: the other is the Bay)
     corners: LINE.slice(0, stops[stops.length - 1].leg + 2).map(([x, y, z]) => ({ x, y, z })),
     stops: stops.map(({ id, at, out, both, leg: i }) => {
       // door 0 is on the car's left as it goes, 1 on its right (course/cars.ts)
