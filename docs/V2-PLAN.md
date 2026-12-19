@@ -160,6 +160,36 @@ reports are in.
   dressed, with the Courier in it (Fable, look); better people for the
   first cutscene (Fable, Courier).
 
+### First slice checklist (levels 1 to 6)
+
+The slice is the priority (Jake, 2026-12-18); the first cutscene is one
+piece of it. Jake likes the square's look ("a great start"), so it sets
+the standard for the other five Districts. All six reach a 6 out of 10
+before any one is pushed to 8.
+
+| Piece                     | State                                  |
+|---------------------------|----------------------------------------|
+| Grey city, streaming      | on main                                |
+| No traps in the six       | running; does not pass yet             |
+| Moving, hook, glide, rides| on main                                |
+| Fights, 13 foes, 3 elites | on main in the arena                   |
+| Foes in the streets       | on a branch                            |
+| Levels, saves, small HUD  | to build                               |
+| 8 main quests             | outline and lines done; engine to build|
+| 6 side quests             | outline done                           |
+| Voices                    | main line being recorded               |
+| Dragon Gate Square look   | being dressed in the city              |
+| Station look              | to build                               |
+| West Market look          | to build                               |
+| Eighteen Steps look       | to build                               |
+| Taiping Ward look         | to build                               |
+| Dragon Vein look          | to build                               |
+| Courier in the game       | in the scene; not yet in the city      |
+| Foes' and people's bodies | to build                               |
+| Cutscenes                 | 1 of 4, first pass                     |
+| Sound in the city         | running                                |
+| Real iPhone reading       | owed                                   |
+
 ## 1. The goal and the bar
 
 Rebuild Nine Dragon City as one continuous, hyper-vertical Mass that
