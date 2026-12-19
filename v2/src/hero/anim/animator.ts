@@ -57,6 +57,17 @@ export const SWAY = { k: 81, c: 9.9, gain: 0.42, most: 70, far: 0.24, shift: 0.2
  * (it was 1.5 cm: nobody was seen to land); `most` is the most speed it takes, so a long fall, which has a pose of its
  * own for the knees, does not fold them shut.
  */
+/**
+ * Talking and listening (Animator.converse). `hand`: a speaker's hand at rest in a gesture, as the upper arm forward and out,
+ * the elbow's bend and the forearm's turn (rad); `beat`: how far the elbow opens, the head dips and the chest goes on a loud
+ * sound. `nod`: a listener's nod (rad), `nods` and `hold`: the least and the spread of seconds between nods, and between
+ * changes of the arms. `arms`: the listener's arms, the same four numbers. `shift`: how much further the weight goes over.
+ */
+export const CONVERSE = {
+  hand: [0.56, 0.26, 1.6, 0.1], beat: [0.42, 0.1, 0.045], nod: 0.2, nods: [2.2, 2.6], hold: [5, 4], shift: 0.6,
+  arms: { fold: [0.32, 0.12, 1.72, 1.25], hip: [-0.28, 0.5, 1.55, 1.0], back: [-0.32, 0.1, 0.95, 2.5] },
+};
+const TRUNK_ONLY: ReadonlySet<string> = new Set(['nod', 'shift', 'tilt', 'lean', 'bounce', 'sigh']);
 export const LAND = { k: 75, damp: 0.75, take: 0.48, most: 3.4 };
 /** seconds to sit down, to stand up, to drop into a cower or to come out of one */
 const SEAT_TIME = 0.45;
@@ -103,6 +114,12 @@ export class Animator {
   /** how much of a stride is in the arms and the hips, 0 to 1: it follows the speed, a little late */
   private amp = 0;
   private lx = 0; private ly = 0; private lz = 0;
+  /** talking and listening (converse()): how much they speak, how loud just now, how much they listen */
+  private spk = 0; private loud = 0; private lis = 0; private cv = 0;
+  /** the speaker's hands: until the next change of them (s), which (0 right, 1 left, 2 both, 3 neither), how much of each is up, and a lean of the head */
+  private cvT = 0; private cvHands = 3; private cvR = 0; private cvL = 0; private cvTilt = 0;
+  /** the listener's: until the next nod and the next change of arms (s), the nod's clock (under 0: none) and count, the arms (CONVERSE.arms) and how much of each */
+  private nodT = 1; private nod = -1; private nodN = 1; private lsT = 0; private lsArms = 0; private readonly lsW = [0, 0, 0, 0]; private lsTilt = 0;
 
   /** 0 upright .. 1 bent with age. */
   stoop = 0;
@@ -212,9 +229,11 @@ export class Animator {
 
     // idle: weight settles on one leg, then the other
     this.supportT -= dt;
+    // (in a talk sooner and further: somebody who listens does not stand evenly on two feet for a minute)
+    if (this.cv > 0.5 && this.supportT > 3.4) this.supportT = 1.4 + this.r() * 2;
     if (this.supportT < 0 && !moving) { this.support = -this.support; this.supportT = 4 + this.r() * 7; }
     this.shift = damp(this.shift, moving ? 0 : this.support, 1.6, dt);
-    const breath = Math.sin(this.t * 1.7), idle = 1 - amp, sh = this.shift * idle;
+    const breath = Math.sin(this.t * 1.7), idle = 1 - amp, sh = this.shift * idle * (1 + CONVERSE.shift * this.cv);
 
     p.hips.set(sh * 0.046 * s + amp * 0.018 * s * (1 - run) * Math.sin(th - 0.3), 0, 0);
     const bobA = lerp(0.022, -0.045, run) * s * amp;
@@ -257,6 +276,8 @@ export class Animator {
     if (this.wZip > 0.002) { this.poseZip(this.tmp); p.lerp(this.tmp, this.wZip); }
     if (this.wClimb > 0.002) { this.poseClimb(this.tmp, st, dt, false); p.lerp(this.tmp, this.wClimb); }
     if (this.wLadder > 0.002) { this.poseClimb(this.tmp, st, dt, true); p.lerp(this.tmp, this.wLadder); }
+
+    this.converse(dt, st, p, (m === 'move' && st.grounded && !moving) || m === 'sit');
 
     // ---- the sword in hand, then any one-shot move
     let act = st.action && st.action.t < ACTIONS[st.action.name].dur ? st.action : null;
@@ -551,6 +572,64 @@ export class Animator {
   }
 
   // ------------------------------------------------------------ poses
+
+  /**
+   * Nobody who talks, or is talked to, stands like a post. Whoever speaks (`speak`, `talk` or a mouth that moves) has a hand up that beats
+   * with the voice, one hand, the other, both or neither for a phrase at a time, and a head that goes with it. Whoever
+   * listens (`listen`) nods, a nod or two every few seconds, and does something with the arms: folds them, puts a hand on
+   * a hip, puts both behind the back. Both shift their weight sooner and further. It is made to be read from a street's
+   * width away, where a body is 85 pixels tall on a phone: a hand has to travel, a tilt of the head is nothing.
+   * A one-shot move takes the arms from it while it plays; what a hand carries keeps that hand.
+   */
+  private converse(dt: number, st: HeroState, p: Pose, still: boolean) {
+    // (a line with a speech track has no loudness: its mouth shapes come in `face`, and the jaw is how loud it is; a line
+    // with no voice at all has only `speak`, and beats to a rhythm of its own)
+    const f = st.face, shapes = f ? Math.max((f.jaw ?? 0) * 1.5, f.round ?? 0, f.funnel ?? 0, (f.wide ?? 0) * 0.7) : 0, told = (st.speak ?? 0) > 0;
+    const mute = told && shapes < 0.04 && (st.talk ?? 0) < 0.02 ? 0.3 + 0.7 * Math.max(0, Math.sin(this.t * 7.3) * Math.sin(this.t * 2.1 + 1)) : 0;
+    const C = CONVERSE, talk = Math.max(st.talk ?? 0, Math.min(1, shapes), told ? 0.05 : 0, mute), carry = st.carry ?? this.carry, onLeft = carry === 'kettle' || carry === 'paddle' || carry === 'lantern';
+    const may = still && !st.armed && (carry == null || onLeft);
+    this.spk = damp(this.spk, may && talk > 0.02 ? 1 : 0, talk > 0.02 ? 9 : 1.4, dt);
+    this.loud = damp(this.loud, talk, 16, dt);
+    this.lis = damp(this.lis, may && (st.listen ?? 0) > 0 && talk <= 0.02 ? 1 : 0, 3, dt);
+    const sk = this.spk, ls = this.lis * (1 - sk);
+    this.cv = Math.max(sk, ls);
+    // (a nod, a tilt, a lean are the trunk's: the hands go on under them)
+    const a = st.action, arms = a && a.t < ACTIONS[a.name].dur && !TRUNK_ONLY.has(a.name) ? 0 : 1;
+    this.cvT -= dt;
+    if (this.cvT < 0) { this.cvT = 1.5 + this.r() * 2.2; const k = this.r(); this.cvHands = k < 0.38 ? 0 : k < 0.58 ? 1 : k < 0.88 ? 2 : 3; this.cvTilt = this.r() * 2 - 1; }
+    const hs = this.cvHands;
+    this.cvR = damp(this.cvR, !onLeft && (hs === 0 || hs === 2) ? sk * arms : 0, 6, dt);
+    this.cvL = damp(this.cvL, hs === 1 || hs === 2 || (onLeft && hs === 0) ? sk * arms : 0, 6, dt);
+    this.lsT -= dt;
+    if (this.lsT < 0) { this.lsT = C.hold[0] + this.r() * C.hold[1]; const k = this.r(); this.lsArms = onLeft ? (k < 0.5 ? 2 : 0) : k < 0.34 ? 1 : k < 0.6 ? 2 : k < 0.8 ? 3 : 0; this.lsTilt = this.r() * 2 - 1; }
+    for (let i = 1; i < 4; i++) this.lsW[i] = damp(this.lsW[i], this.lsArms === i ? ls * arms : 0, 3.2, dt);
+    this.nodT -= dt;
+    if (ls > 0.5 && this.nodT < 0) { this.nodT = C.nods[0] + this.r() * C.nods[1]; this.nod = 0; this.nodN = this.r() < 0.45 ? 2 : 1; }
+    let nod = 0;
+    if (this.nod >= 0) { this.nod += dt; const u = this.nod / 0.46; if (u >= this.nodN) this.nod = -1; else nod = 0.5 - 0.5 * Math.cos(2 * Math.PI * u); }
+    if (this.cv < 0.002 && this.lsW[1] + this.lsW[2] + this.lsW[3] + this.cvR + this.cvL < 0.004) return;
+    const S = this.S, t = this.t;
+    const beat = clamp(this.loud * 1.7, 0, 1), roll = Math.sin(t * 5.3 + this.cvTilt * 2), slow = Math.sin(t * 1.7 + this.cvTilt * 3);
+    p.spine.x += 0.03 * sk + 0.02 * ls;
+    p.chest.x += 0.05 * sk + C.beat[2] * sk * beat + 0.06 * nod * ls + 0.02 * ls; p.chest.y += 0.08 * sk * slow; p.chest.z += 0.03 * sk * this.cvTilt;
+    p.neck.x += 0.5 * C.nod * nod * ls;
+    p.head.x += C.beat[1] * sk * beat * (0.6 + 0.4 * roll) + C.nod * nod * ls; p.head.y += 0.06 * sk * slow; p.head.z += 0.08 * sk * this.cvTilt + 0.09 * ls * this.lsTilt;
+    S.trunk(p);
+    const set = (sd: Side, w: number, fwd: number, out: number, bend: number, twist: number, curl: number, spread: number) => {
+      if (w < 0.002) return;
+      const h = S.arm(this.tmp, sd, fwd, out, bend, twist); h.curl = curl; h.spread = spread; h.thumb = 0.25;
+      p.hand(sd).lerp(h, ease(clamp(w, 0, 1)));
+    };
+    // listening: folded, a hand on the hip, both behind the back
+    const A = C.arms, w1 = this.lsW[1], w2 = this.lsW[2], w3 = this.lsW[3];
+    set('R', w1, A.fold[0], A.fold[1], A.fold[2], A.fold[3], 0.55, 0); set('L', w1, A.fold[0] - 0.09, A.fold[1], A.fold[2] - 0.1, A.fold[3], 0.55, 0);
+    set(onLeft ? 'L' : 'R', w2, A.hip[0], A.hip[1], A.hip[2], A.hip[3], 0.6, 0.1);
+    set('R', w3, A.back[0], A.back[1], A.back[2], A.back[3], 0.5, 0); set('L', w3, A.back[0], A.back[1], A.back[2] + 0.1, A.back[3], 0.5, 0);
+    // speaking: the hand at the ribs, open, coming down on what is said loud and never quite still between
+    const G = C.hand, b = C.beat[0];
+    set('R', this.cvR, G[0] + 0.1 * slow + 0.12 * beat, G[1] + 0.08 * slow, G[2] - b * beat - 0.1 * roll, G[3], 0.2, 0.3);
+    set('L', this.cvL, G[0] - 0.06 * slow + 0.12 * beat, G[1] - 0.06 * slow, G[2] - b * beat * 0.85 + 0.1 * Math.sin(t * 5.3 + 1.9), G[3], 0.22, 0.28);
+  }
 
   private poseAir(p: Pose, st: HeroState, vault: boolean) {
     const S = this.S, vy = st.vel.y, up = ss(1.5, 7, vy), down = ss(-2, -11, vy), mid = 1 - up - down;

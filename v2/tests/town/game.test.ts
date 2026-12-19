@@ -47,4 +47,13 @@ describe('the street in the game', () => {
     }
     expect(seen.size).toBe(4);
   });
+  it('in a talk on the screen whoever has the line speaks, and whoever the hero talks with listens while it is not theirs', () => {
+    const her = PEOPLE[2].id, box = (who: string) => ({ who: her, now: { who } }), of = (o: Partial<Story>) => cast(story(o), hero, teller), one = (o: Partial<Story>) => of(o).find((f) => f.key === her)!;
+    expect([one({ box: box('courier') }).listen, one({ box: box('courier') }).speak]).toEqual([1, undefined]);
+    expect(of({ box: box('courier') }).filter((f) => f.listen || f.speak).map((f) => f.key)).toEqual([her]);
+    // (her own line, and no voice for it here: no face to move, and she speaks with her hands all the same)
+    expect([one({ box: box(her) }).listen, one({ box: box(her) }).speak, one({ box: box(her) }).face]).toEqual([undefined, 1, undefined]);
+    expect(of({}).some((f) => f.listen || f.speak)).toBe(false);
+    expect(of({ box: { who: her, now: null } }).some((f) => f.listen || f.speak)).toBe(false);
+  });
 });

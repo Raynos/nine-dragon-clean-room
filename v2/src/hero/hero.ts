@@ -105,6 +105,8 @@ export class Hero {
     // stairs arrive as jumps in height; the eye gets a ramp
     this.visY = Number.isNaN(this.visY) || !src.grounded || Math.abs(src.pos.y - this.visY) > 0.6 ? src.pos.y : this.visY + (src.pos.y - this.visY) * (1 - Math.exp(-16 * dt));
     Object.assign(st, src); st.pos = { x: src.pos.x, y: this.visY, z: src.pos.z };
+    // (what is left out of a state stays as it last was; these two are for now only)
+    st.speak = src.speak ?? 0; st.listen = src.listen ?? 0;
     this.group.position.set(st.pos.x, st.pos.y, st.pos.z);
     this.group.rotation.set(0, st.facing, 0);
     this.anim.update(dt, st, this.ground);

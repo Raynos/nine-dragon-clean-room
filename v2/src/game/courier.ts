@@ -6,6 +6,7 @@ import type { Vec } from '../core/hook';
 import { angDiff } from '../core/rng';
 import { ACTIONS } from '../hero/anim/clips';
 import type { Hero } from '../hero/hero';
+import type { FacePose } from '../hero/anim/face';
 import type { HeroActionName, HeroState } from '../hero/state';
 import { M } from '../metrics';
 import { speakingFace } from '../scene/bodies';
@@ -25,17 +26,26 @@ export function onClip(name: HeroActionName, t: number, wind: number, active: nu
   return c.strike + ((t - live) / Math.max(0.01, end - live)) * (c.cancel - c.strike);
 }
 
+/** The talk on the screen, for the Courier's body: where the eyes of whoever he talks with are, and whether the line now is his own. */
+export interface Talking { eyes: Vec; mine: boolean }
+/** what a state says when nothing asks for more: left out, the body would keep the last scene's or the last talk's */
+const PLAIN = { lookAt: null, gaze: null, face: null, talk: 0, speak: 0, listen: 0 } as const;
+
 export class CourierBody {
   private since = Infinity;
   private hurt = Infinity;
   /** the car they were drawn in last, and where it was */
   private car: { r: Ride; i: number; x: number; y: number; z: number; yaw: number } | null = null;
-  constructor(readonly body: Hero, private readonly hero: Mover, private readonly fight: Fight, private readonly rides: Rides, /** something overhead */ private readonly over: () => Vec | null) {
+  constructor(
+    readonly body: Hero, private readonly hero: Mover, private readonly fight: Fight, private readonly rides: Rides, /** something overhead */ private readonly over: () => Vec | null,
+    /** the talk on the screen, if there is one */ private readonly talking: () => Talking | null = () => null,
+    /** his mouth on his own line: fills the face's shapes, gives how loud (audio/voices/teller.ts, mouth) */ private readonly mouth: (face: FacePose) => number = () => 0,
+  ) {
     fight.on((e) => { if (e.type === 'hurt') this.hurt = 0; });
   }
   state(feet: Vec, acted: (ActorPose & { talk?: number }) | null): HeroState {
     const { hero: h, fight } = this, { fighter } = fight, a = fighter.act;
-    const over = this.over();
+    const over = this.over(), talk = acted || a ? null : this.talking();
     let action: HeroState['action'] = null;
     if (acted) action = acted.action && acted.action.name in ACTIONS ? { name: acted.action.name as HeroActionName, t: acted.action.t } : null;
     else if (a) { const name = SWING[a.move.id] ?? 'slash1'; action = { name, t: onClip(name, a.t, a.move.wind, a.move.active, a.move.end) }; } else if (this.hurt < ACTIONS.hit.dur) action = { name: 'hit', t: this.hurt };
@@ -43,8 +53,15 @@ export class CourierBody {
     return {
       pos: feet, facing: h.facing, vel: h.vel, grounded: h.grounded, mode: h.st, sprinting: h.sprinting, hookTarget: h.zip?.a ?? h.hook ?? null,
       armed: !acted && fighter.drawn === 'melee' && this.since < OUT, action,
-      ...(acted ? { lookAt: acted.lookAt, gaze: acted.gaze, face: speakingFace(acted.face, acted.line !== null), talk: acted.talk ?? 0 } : over && !a ? { lookAt: over, gaze: over } : {}),
+      ...PLAIN,
+      ...(acted ? { lookAt: acted.lookAt, gaze: acted.gaze, face: speakingFace(acted.face, acted.line !== null), talk: acted.talk ?? 0 } : talk ? this.talks(talk) : over && !a ? { lookAt: over, gaze: over } : {}),
     };
+  }
+  /** In a talk he looks at whoever he talks with; on his own line his mouth and a hand speak, on theirs he listens. */
+  private talks(t: Talking): Partial<HeroState> {
+    if (!t.mine) return { lookAt: t.eyes, gaze: t.eyes, listen: 1 };
+    const face: FacePose = {}, loud = this.mouth(face);
+    return { lookAt: t.eyes, gaze: t.eyes, face, talk: loud, speak: 1 };
   }
   /** `k`: how far this picture is from the last tick to this one */
   draw(dt: number, feet: Vec, acted: (ActorPose & { talk?: number }) | null, k: number): void {

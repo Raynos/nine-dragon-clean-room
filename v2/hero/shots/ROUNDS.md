@@ -799,3 +799,77 @@ What still looks wrong, against a good third-person game:
 - The fight view's pale flat arc over a cut is not the body's.
 - All of it was shot at about 30 pictures a second; at 60 it is
   smoother than these strips.
+
+## Loop round 10, part 2: talks in the game (2026-12-19)
+
+A talk with Auntie Seven in the game at 402x874, phone tier, four
+lines, one of them the Courier's, 17 s. Pictures in r10/:
+game-talk-before (the two of them every 0.7 s before this round),
+game-talk (the same talk now), game-talk-whole (five whole phone
+frames, with the talk camera that came in from main meanwhile),
+side-talk and side-listen (the viewer). Clip in the cache folder:
+tk-seven3.mp4. It has no sound and shut mouths: the voices do not play
+in the headless browser the pictures are taken with, so in it the
+hands are driven by whose line it is, not by the voice.
+
+What it showed before: two posts. Seven's six gestures were cycling,
+but they were made for close scenes and moved a pixel or two at this
+size. The Courier got nothing in a box talk: he did not look at who
+spoke, his mouth did not move on his own line, he never moved.
+
+What changed:
+
+- The animator has a talking and a listening layer (converse), made
+  to be read from a street's width away. A speaker's free hand comes
+  up to the chest and beats with the voice (the jaw's opening is the
+  loudness when a line has a speech track), one hand, the other, both
+  or neither a phrase at a time; the head goes with it. A listener
+  nods, a nod or two every 2 to 5 s, and does something with the
+  arms: folds them, a hand on a hip, both behind the back. Both shift
+  their weight sooner and further. A hand that carries something
+  keeps it; a clip that uses the arms takes them while it plays.
+- HeroState has `speak` and `listen`. A mouth that moves, or `talk`,
+  is a speaker without being told.
+- The town's cast gives `speak` to whoever has the box's line and
+  `listen` to whoever the hero talks with while it is not theirs; the
+  street's chats do the same for their party; the town view passes
+  both to the body.
+- The Courier's body, while a box is open: looks at the person's
+  eyes, moves his mouth and a hand on his own lines, listens on
+  theirs. A state that asks for nothing now says so: it used to keep
+  the last scene's look.
+
+Polish checks: "Four gestures a talk, eyes on you" passes in this talk
+(Seven: hand up on each of her three lines, eyes on the Courier; the
+Courier: hand on hip, hands behind the back, a nod, a hand up on his
+line). "Mouths hold at 1 m" still fails (no depth: next). Only this
+one talk was shot: the others use the same code, and a seated speaker
+was not looked at in the game.
+
+Scores: people 6.5, animation and acting 7 (was 6.5), staging and
+camera 7, light 6, background 7.5.
+
+What still looks wrong:
+
+- With the talk camera Seven is 150 px tall and her face 14 px: hands
+  and posture read, eyes and mouth do not. Tried in the page only,
+  same talk, same frame (pictures in the cache folder, zz-near2.jpg):
+
+  | talk camera               | Seven  | what it does to the picture  |
+  |---------------------------|--------|------------------------------|
+  | as it is                  | 150 px | top 45% is house fronts      |
+  | lens angle x 0.62         | 220 px | both grow alike; hat clear   |
+  | boom x 0.62               | 222 px | Courier 1.7x, hat at her ear |
+  | boom x 0.8, lens x 0.75   | 265 px | hat 10 px off her face       |
+
+  The lens is the one to take: about 0.62 of its angle while a talk
+  is on. A shorter boom grows the Courier's back faster than whoever
+  speaks. Even then her face is 21 px: a face needs a cut, as scenes
+  have.
+- Seven's free hand comes up to the same place each time. The Courier
+  has three listening poses and one speaking hand: a player who talks
+  to ten people will know them all.
+- The body does not turn its feet to whoever it talks with: only the
+  head and chest go.
+- Siu Ling's open mouth in the first scene shows the yellow of her
+  hood through it at 9.5 s: the mouth has no inside. Next.
