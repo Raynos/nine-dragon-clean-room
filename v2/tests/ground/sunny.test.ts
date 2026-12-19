@@ -34,5 +34,11 @@ describe('the Sunny City as it is built', () => {
       expect(Math.hypot(at.x - b.x, at.y - b.y, at.z - b.z), name).toBeLessThan(3);
     }
   });
+  it('has a roof to hook up to within reach of the girl who asks for it, and a way back down from it', () => {
+    const h = city.pointOf('dragon-gate-square:ling')!;
+    const over = city.geo.anchors.filter((a) => a.y > h.y + 3 && Math.hypot(a.x - h.x, a.y - h.y - 6, a.z - h.z) < 20);
+    expect(over.length).toBeGreaterThan(0);
+    for (const a of over) { const top = a.land && nav.nearest(a.land, 1.5); expect(top && nav.path(top, nav.nearest(city.pointOf('dragon-gate-square:tea-stall')!, 2)!), a.id).toBeTruthy(); }
+  });
   it('has a stage for each cutscene on the way', () => { for (const q of built) for (const s of q.steps) if (s.goal.do === 'scene' && s.goal.at) expect(city.stage(s.goal.id), s.goal.id).not.toBeNull(); });
 });
