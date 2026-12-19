@@ -27,7 +27,6 @@ import { LINE_ID } from '../world/open-rides';
 import { CityDens } from './dens';
 import { Folk } from './folk';
 import { Passing } from './passing';
-import { Rats } from './rats';
 import { Moments } from './moments';
 import { EDGE, Progress, type Grown } from './progress';
 import { built, freshSave, type GameSave } from './state';
@@ -94,7 +93,6 @@ export class Game {
   readonly nav: Nav;
   readonly moments: Moments;
   readonly passing: Passing;
-  readonly rats = new Rats(this);
   readonly log: QuestLog;
   readonly progress: Progress;
   readonly rescue: Rescue;
@@ -161,8 +159,6 @@ export class Game {
     this.dens = new CityDens(this.fight, cols, this.nav, (q) => this.log.isDone(q));
     this.folk = new Folk(this.log, this.nav);
     this.moments = new Moments(this, this.rides); this.passing = new Passing(this, this.rides);
-    // (the hook takes hold of what is in a moment as it does of a foe)
-    const foes = this.hero.moreHooks; this.hero.moreHooks = (eye) => [...foes(eye), ...this.moments.holds().filter((a) => Math.hypot(a.x - eye.x, a.y - eye.y, a.z - eye.z) < M.grappleRange)];
     this.fight.on((e) => this.fought(e));
     this.log.on((e) => this.quested(e));
     for (const { step } of this.log.live()) this.prepare(step);
@@ -243,7 +239,7 @@ export class Game {
     this.dens.tick();
     this.folk.tick(this.hero.pos, this.fight.foes.filter((f) => f.alive && f.awake).map((f) => f.pos));
     this.moments.tick();
-    this.passing.tick(); this.rats.tick();
+    this.passing.tick();
     this.speak();
     if ((this.noteT -= M.tick) <= 0) this.note = null;
 

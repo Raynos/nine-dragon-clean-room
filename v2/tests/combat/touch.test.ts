@@ -54,9 +54,9 @@ class GlassHand extends Hand implements ThumbSink {
 describe('the buttons', () => {
   it('the cut is always there, the rest come with the level, each always in its own place', async () => {
     const r = await ring({ level: 1 }), kit = new Kit(r.fight);
-    expect(kit.now().shown).toEqual([...ALWAYS, 'attack']); // no bow yet at level 1
+    expect(kit.now().shown).toEqual([...ALWAYS, 'attack', 'parry']); // no bow yet at level 1
     const s = await ring({ level: 4 }), most = new Kit(s.fight);
-    expect(most.now().shown).toEqual([...ALWAYS, 'attack', 'holster', 'nextMelee']);
+    expect(most.now().shown).toEqual([...ALWAYS, 'attack', 'parry', 'holster', 'nextMelee']);
     s.hand.tap('holster'); s.run(0.1);
     expect(most.now().shown).toEqual([...ALWAYS, 'fire', 'aim', 'holster']);
     expect(most.now().shown.length).toBeLessThanOrEqual(MOST);

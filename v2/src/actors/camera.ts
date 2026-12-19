@@ -76,6 +76,11 @@ export class SpringCamera {
   /** seconds since the player last turned it */
   get handsOff(): number { return this.idle; }
   shake(amount: number): void { this.trauma = Math.min(1, this.trauma + amount * this.shakes); }
+  /** knocked to one side (rad), and the picture closed in (degrees, under 0) or thrown open: both are gone again in a moment */
+  kick(yaw: number, pitch: number): void { this.kicked.yaw += yaw * this.shakes; this.kicked.pitch += pitch * this.shakes; }
+  punch(deg: number): void { this.punched += deg * this.shakes; }
+  private readonly kicked = { yaw: 0, pitch: 0 };
+  private punched = 0;
   /** how much of every shake they want (ui/settings.ts) */
   shakes = 1;
 
@@ -192,9 +197,11 @@ export class SpringCamera {
     this.arm = Math.min(free, damp(this.arm, free, M.boomOut * this.shot.haste, dt));
     e.x += (bx / len) * this.arm; e.y += (by / len) * this.arm; e.z += (bz / len) * this.arm;
 
-    this.look.yaw = this.yaw + n(11) * s * 0.045;
-    this.look.pitch = pitch + n(1) * s * 0.045;
+    const back = Math.exp(-11 * dt);
+    this.kicked.yaw *= back; this.kicked.pitch *= back; this.punched *= Math.exp(-8 * dt);
+    this.look.yaw = this.yaw + n(11) * s * 0.045 + this.kicked.yaw;
+    this.look.pitch = pitch + n(1) * s * 0.045 + this.kicked.pitch;
     this.roll = n(31) * s * 0.05;
-    this.fov = lerp(FOV_WIDE, FOV_TALL, tall ? 1 : 0) + this.speedFov;
+    this.fov = lerp(FOV_WIDE, FOV_TALL, tall ? 1 : 0) + this.speedFov + this.punched;
   }
 }

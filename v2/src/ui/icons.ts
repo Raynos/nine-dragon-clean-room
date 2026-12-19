@@ -47,6 +47,8 @@ export const DEEDS = {
   dragon: '<text class="a" x="24" y="38" text-anchor="middle" font-size="40" font-weight="700">龍</text>',
 } as const;
 export type DeedId = keyof typeof DEEDS;
+/** what a thumb's button is called now, and so which picture is on it */
+export const NAMED: Record<string, DeedId> = { Jump: 'jump', Dodge: 'dodge', Parry: 'parry', Hook: 'grapple', Cut: 'cut', Finish: 'cut', Counter: 'cut', Fire: 'fire', Sights: 'aim', Bow: 'bow', Blade: 'blade', Swap: 'swap' };
 export const deed = (id: DeedId): string => `<svg class="deed" viewBox="0 0 48 48" aria-hidden="true">${DEEDS[id]}</svg>`;
 
 // (every colour thing has the same ink round it, so they are one set)

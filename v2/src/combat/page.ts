@@ -8,6 +8,10 @@ import * as THREE from 'three/webgpu';
 import { SpringCamera } from '../actors/camera';
 import { Mover } from '../actors/mover';
 import { PageSound } from '../audio/page';
+import { CourierBody } from '../game/courier';
+import { headFor } from '../heads/heads';
+import { COURIER_OUTFIT } from '../hero/garments';
+import { create } from '../hero/hero';
 import { Input } from '../core/input';
 import { Physics } from '../core/physics';
 import { Place } from '../core/place';
@@ -25,6 +29,7 @@ import { AimHelp } from './aim';
 import { buildArena } from './arena';
 import { Bot } from './bot';
 import { RULES } from './data';
+import { feel } from './feel';
 import { Fight } from './fight';
 import { Framing } from './framing';
 import { ArenaHud } from './hud';
@@ -50,8 +55,15 @@ export async function bootArena(tier: Tier, q: URLSearchParams): Promise<void> {
   const start = (den && mid && nav.nearest({ x: mid.x === 0 ? 0 : mid.x < 0 ? den.box.max.x + 2 : den.box.min.x - 2, y: mid.y, z: Math.abs(mid.z) > 40 ? den.box.max.z + 3 : mid.z }, 6)) || arena.geo.spawn;
   const hero = new Mover(place, start);
   const fight = new Fight({ place, hero, nav, level, dens: den ? arena.dens : [], wet: arena.wetAt, seed: q.get('seed') ?? 'arena' });
-  const cam = new SpringCamera(phys), framing = new Framing(cam, fight), view = new View(renderer, tier, arena.geo, new Rides(phys, [])), input = new Input(canvas);
+  const rides = new Rides(phys, []), cam = new SpringCamera(phys), framing = new Framing(cam, fight), view = new View(renderer, tier, arena.geo, rides), input = new Input(canvas);
   const show = new FightView(view.scene, view.camera, fight, arena, q.get('stand') === '1' ? undefined : { tier: tier.name === 'phone' ? 'phone' : 'desktop' }), hud = new ArenaHud(fight, view.camera);
+  // (the real Courier: a capsule says nothing of how a blow feels)
+  let gone = 0;
+  if (q.get('stand') !== '1') {
+    const heads = tier.name === 'phone' ? 'heroPhone' : 'hero', body = create({}, 1, heads, { head: headFor({ params: {}, seed: 1, tier: heads, outfit: COURIER_OUTFIT }) }), courier = new CourierBody(body, hero, fight, rides, () => null);
+    view.setBody(body.group);
+    view.onPose = (_m, feet, _shown, k) => courier.draw(gone, feet, null, k);
+  }
   const bot = q.get('bot') === '1' ? new Bot(fight, undefined, q.get('seed') ?? 'arena') : null;
   if (q.get('weapon') === 'butterfly' && fight.fighter.has('butterfly')) fight.fighter.melee = 'butterfly';
   if (mid) cam.yaw = Math.atan2(-(mid.x - start.x), -(mid.z - start.z));
@@ -79,12 +91,7 @@ export async function bootArena(tier: Tier, q: URLSearchParams): Promise<void> {
   const size = () => `${canvas.width}x${canvas.height}`;
   const live = q.get('live') === '1' ? livePanel(tier.fps, () => `${tier.name} tier, ${backend}, ${size()}`) : null;
 
-  fight.on((e) => {
-    if (e.type === 'hurt') cam.shake(e.tell.attack.heavy ? 0.55 : 0.3);
-    if (e.type === 'drop_strike') cam.shake(0.6);
-    if (e.type === 'hit' && e.hit.stop >= 5) cam.shake(0.22);
-    if (e.type === 'fire') { cam.shake(e.charged ? 0.25 : 0.08); cam.turn(0, e.charged ? -0.03 : -0.006); }
-  });
+  feel(fight, cam);
 
   let time = 0, downFor = 0, stop = 0;
   const rooms = [...(den ? [den] : []), ...arena.dens.filter((d) => d !== den)];
@@ -120,14 +127,14 @@ export async function bootArena(tier: Tier, q: URLSearchParams): Promise<void> {
   renderer.setAnimationLoop((now: number) => {
     if (!governor.due(now)) return;
     const dt = last ? Math.min((now - last) / 1000, 0.1) : 0, f = fight.fighter;
-    last = now;
+    last = now; gone = menu.open ? 0 : fight.slowed(dt);
     input.consumeLook(turned);
     input.blocked = menu.open;
     tag.style.display = document.body.classList.contains('touch') ? 'none' : '';
     // down the sights, and over a foe for a thumb, the same drag turns less
     if (!bot) cam.turn(turned.x * aim.slow, turned.y * aim.slow);
     if (!menu.open && !bot) aim.update(dt);
-    for (let n = clock.advance(menu.open ? 0 : dt); n > 0; n--) { Object.assign(was, hero.pos); tick(); }
+    for (let n = clock.advance(menu.open ? 0 : fight.pace(dt)); n > 0; n--) { Object.assign(was, hero.pos); tick(); }
     const k = clock.between;
     for (const a of ['x', 'y', 'z'] as const) feet[a] = Math.abs(hero.pos[a] - was[a]) > 2 ? hero.pos[a] : was[a] + (hero.pos[a] - was[a]) * k;
     const aspect = innerWidth / innerHeight;
@@ -135,7 +142,7 @@ export async function bootArena(tier: Tier, q: URLSearchParams): Promise<void> {
     cam.update(dt, feet, aspect, fight.fighting || f.fp > 0 ? undefined : { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) });
     const arm = cam.arm;
     cam.arm = fightLens(cam, phys, feet, aspect, f.fp, f.sights);
-    show.draw(dt, cam);
+    show.draw(fight.slowed(dt), cam);
     view.draw(hero, feet, cam, k);
     cam.arm = arm;
     hud.title = waves?.title ?? `Level ${level}${arena.dens[0].level !== level ? `, foes ${arena.dens[0].level}` : ''}, the yards`;

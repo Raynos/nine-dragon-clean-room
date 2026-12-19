@@ -2,7 +2,7 @@
 // way round, for a left hand: ui/settings.ts). The cut is the largest and under the thumb itself, the rest go round it, each in a place of its own, so no button ever moves under a thumb. Plain
 // numbers in CSS pixels, no DOM (touch.ts feeds and draws it), so the tests play the course through it.
 
-export type ThumbAction = 'jump' | 'dodge' | 'grapple' | 'attack' | 'fire' | 'aim' | 'holster' | 'nextMelee';
+export type ThumbAction = 'jump' | 'dodge' | 'parry' | 'grapple' | 'attack' | 'fire' | 'aim' | 'holster' | 'nextMelee';
 export const ALWAYS: readonly ThumbAction[] = ['jump', 'dodge', 'grapple'];
 /** never more than this many on the screen */
 export const MOST = 11;
@@ -54,9 +54,9 @@ export function thumbLayout(w: number, h: number, safe: Insets, left = false): T
       // a blade's button and a bow's are never out together, so they share a place, and so do the parry and the sights
       attack: at(64, 92, 46), fire: at(64, 92, 46),
       // an arc round it, from the hand up: what is done without looking
-      dodge: at(155, 59, 30), aim: at(157, 119.5, 28), jump: at(122.5, 170, 30), grapple: at(63, 189, 30),
+      dodge: at(155, 59, 30), parry: at(157, 119.5, 28), aim: at(157, 119.5, 28), jump: at(122.5, 170, 30), grapple: at(63, 189, 30),
       // and past the arc what is wanted once in a fight. On its side a phone has no room up there, and more beside
-      holster: tall ? at(52, 247, 26.5) : at(214, 133, 26.5), nextMelee: tall && small ? at(52, 306, 26.5) : at(186, 183, 26.5),
+      holster: tall ? at(52, 247, 26.5) : at(214, 143, 26.5), nextMelee: tall && small ? at(52, 306, 26.5) : at(186, 196, 26.5),
     },
   };
 }

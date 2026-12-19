@@ -5,13 +5,13 @@ import type { ThumbKit } from '../ui/touch';
 import type { Fight } from './fight';
 
 const list = (...more: ThumbAction[]): readonly ThumbAction[] => [...ALWAYS, ...more];
-const BLADE = list('attack'), BLADE_BOW = list('attack', 'holster'), BLADES_BOW = list('attack', 'holster', 'nextMelee'), BOW = list('fire', 'aim', 'holster');
+const BLADE = list('attack', 'parry'), BLADE_BOW = list('attack', 'parry', 'holster'), BLADES_BOW = list('attack', 'parry', 'holster', 'nextMelee'), BOW = list('fire', 'aim', 'holster');
 
 export class Kit {
   constructor(private readonly fight: Fight) {}
   now(): ThumbKit {
     const f = this.fight.fighter;
     if (f.drawn === 'ranged') return { shown: BOW, names: { holster: 'Blade' }, lit: f.aiming ? ['aim'] : undefined };
-    return { shown: f.has('butterfly') ? BLADES_BOW : f.has('crossbow') ? BLADE_BOW : BLADE, names: { holster: 'Bow', nextMelee: 'Swap' } };
+    return { shown: f.has('butterfly') ? BLADES_BOW : f.has('crossbow') ? BLADE_BOW : BLADE, names: { holster: 'Bow', nextMelee: 'Swap', attack: f.finish ? 'Finish' : f.counter > 0 ? 'Counter' : 'Cut' }, lit: f.finish || f.counter > 0 ? ['attack'] : undefined };
   }
 }

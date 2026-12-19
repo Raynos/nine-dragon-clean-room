@@ -203,7 +203,7 @@ export class GameHud {
 
   draw(dt = 0): void {
     const { g, el } = this, f = g.fight.fighter, touch = document.body.classList.contains('touch'), box = g.box;
-    this.coins.classList.toggle('on', g.time < this.coinsTill || !!g.shop);
+    this.coins.classList.toggle('on', g.time < this.coinsTill && !g.shop);
     const coins = `${g.progress.save.coins}`;
     if (this.last.coins !== coins) { this.last.coins = coins; this.coins.innerHTML = `${picture('coins')}${coins}`; this.coins.setAttribute('aria-label', `${coins} coins`); }
 

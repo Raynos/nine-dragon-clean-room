@@ -49,7 +49,7 @@ describe('the screens', () => {
 
   it('the bar at a desk shows only what can be had', async () => {
     const { fight } = (await begin('one')).game, names = (): string[] => slots(fight).map((s) => s.name);
-    expect(names()).toEqual(['Cut', 'Heavy', 'Dodge', 'Jump', 'Hook']);
+    expect(names()).toEqual(['Cut', 'Heavy', 'Parry', 'Dodge', 'Jump', 'Hook']);
     fight.fighter.grow(4, 1.5);
     expect(names()).toContain('Bow'); expect(names()).toContain('Swap');
     fight.fighter.drawn = 'ranged';

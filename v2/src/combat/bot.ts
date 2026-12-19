@@ -44,6 +44,8 @@ export interface Skill {
   heedNew: number;
   /** how often it misreads one it saw: dodges at the wind-up, not the blow, or steps the wrong way */
   misread: number;
+  /** this share of the blows it heeds it meets with the blade, where that will do */
+  parry: number;
   /** presses a button at most this often (s) */
   press: number;
   /** presses dodge this long before the blow, give or take */
@@ -53,9 +55,9 @@ export interface Skill {
   aim: number;
 }
 /** an ordinary player: reads most wind-ups, misses or misreads some, and presses a bit early or late */
-export const ORDINARY: Skill = { react: [0.25, 0.35], heed: 0.82, heedHard: 0.65, heedNew: 0.5, misread: 0.12, press: 0.16, early: 0.16, jitter: 0.07, aim: 0.025 };
+export const ORDINARY: Skill = { react: [0.25, 0.35], heed: 0.82, heedHard: 0.65, heedNew: 0.5, misread: 0.12, parry: 0.3, press: 0.16, early: 0.16, jitter: 0.07, aim: 0.025 };
 /** holds attack and walks at them */
-export const CARELESS: Skill = { react: [0.3, 0.4], heed: 0, heedHard: 0, heedNew: 0, misread: 0, press: 0.16, early: 0, jitter: 0, aim: 0.04 };
+export const CARELESS: Skill = { react: [0.3, 0.4], heed: 0, heedHard: 0, heedNew: 0, misread: 0, parry: 0, press: 0.16, early: 0, jitter: 0, aim: 0.04 };
 
 export class Bot {
   look: Look = { yaw: 0, pitch: 0 };
@@ -65,7 +67,7 @@ export class Bot {
   foe: Foe | null = null;
   /** where it goes when there is nobody to fight */
   goal: Vec | null = null;
-  private plans = new Map<Tell, { off: number; heed: boolean; react: number; wrong: 'early' | 'way' | null }>();
+  private plans = new Map<Tell, { off: number; heed: boolean; react: number; wrong: 'early' | 'way' | null; parry: boolean }>();
   /** what it has seen of the foe it fights, oldest first: it acts on the picture of a moment ago */
   private past: { t: number; foe: Foe; st: Foe['st']; guarding: boolean; struck: boolean; hook: boolean; loose: boolean }[] = [];
   private pressT = 0;
@@ -110,7 +112,7 @@ export class Bot {
     }
 
     const dx = t.pos.x - p.x, dz = t.pos.z - p.z, d = Math.hypot(dx, dz) || 1e-3, up = t.pos.y - p.y;
-    const reachable = Math.abs(up) < 1.5 && !t.perched;
+    const reachable = Math.abs(up) < 1.5 && (!t.perched || t.walkable);
     if (f.fighter.drawn === 'ranged') {
       if (!this.wantsBow(t, d)) { hand.tap('holster'); return; }
       return this.shoot(t, d);
@@ -121,12 +123,13 @@ export class Bot {
     const anchor = f.hero.hook;
     if (this.use.hook && !reachable && up > 1.5 && anchor && this.hookT <= 0 && f.hero.grounded && Math.abs(anchor.land.y - t.pos.y) < 2) { this.hookT = 1.5; hand.tap('grapple'); return; }
 
+    if (f.fighter.finish || f.fighter.counter > 0 && d < 5) { this.stick(dx / d, dz / d, 0.5); this.tap('attack'); return; }
     const w = WEAPONS[f.fighter.melee], near = d - t.kind.radius;
     // hold off at the edge of its reach while a blow it has seen is on the way
     const threat = this.coming(t);
     if (reachable && near < w.lights[0].reach + 0.8 && !(threat && threat.left < 0.35 && this.plans.get(threat.tell)?.heed)) {
       this.stick(dx / d, dz / d, near > 1 ? 1 : 0.35);
-      const rest = saw.st === 'stagger' || saw.st === 'down' || saw.st === 'fallen' || (saw.st === 'attack' && saw.struck);
+      const rest = saw.st === 'stagger' || saw.st === 'broken' || saw.st === 'down' || saw.st === 'fallen' || (saw.st === 'attack' && saw.struck);
       const heavy = this.use.heavy && f.hero.stamina > 60 && ((saw.guarding && !rest) || saw.st === 'fallen' || (rest && t.kind.elite));
       if (heavy) this.tap('heavy');
       else if (!saw.guarding || rest || !this.use.heavy) this.tap('attack');
@@ -165,7 +168,7 @@ export class Bot {
     let best: Foe | null = null, bs = Infinity;
     for (const x of f.foes) {
       if (!x.open || !x.awake) continue;
-      const s = Math.hypot(x.pos.x - p.x, (x.pos.y - p.y) * 2, x.pos.z - p.z) * (x.kind.brain === 'fetch' ? 0.6 : 1) + (x.kind.elite ? 4 : 0) + (x.st === 'fallen' ? 3 : 0) - (x === this.foe ? 1.5 : 0);
+      const s = Math.hypot(x.pos.x - p.x, (x.pos.y - p.y) * 2, x.pos.z - p.z) * (x.kind.brain === 'fetch' ? 0.6 : 1) + (x.kind.elite ? 4 : 0) + (x.st === 'fallen' ? 3 : 0) - (x === this.foe ? 1.5 : 0) - (x.broken ? 3 : 0);
       if (s < bs) { bs = s; best = x; }
     }
     this.foe = best;
@@ -212,10 +215,17 @@ export class Bot {
         const hard = !f.inView(t.foe) || [...this.plans.keys()].some((o) => o.foe !== t.foe && !o.struck), wrong = this.rng.chance(skill.misread);
         const name = `${t.foe.kind.id} ${t.attack.id}`, met = this.met.get(name) ?? 0, known = Math.min(1, skill.heedNew + (met * (1 - skill.heedNew)) / 2);
         this.met.set(name, met + 1);
-        this.plans.set(t, plan = { off: this.rng.range(-1, 1) * skill.jitter, heed: this.rng.chance(skill.heed * (hard ? skill.heedHard : 1) * known), react: this.rng.range(skill.react[0], skill.react[1]), wrong: wrong ? (this.rng.chance(0.5) ? 'early' : 'way') : null });
+        this.plans.set(t, plan = { off: this.rng.range(-1, 1) * skill.jitter, heed: this.rng.chance(skill.heed * (hard ? skill.heedHard : 1) * known), react: this.rng.range(skill.react[0], skill.react[1]), wrong: wrong ? (this.rng.chance(0.5) ? 'early' : 'way') : null, parry: !t.attack.heavy && t.attack.strike !== 'shot' && t.attack.strike !== 'pull' && this.rng.chance(skill.parry) });
       }
       // a bullet, or a man coming down a line, takes a moment to arrive
       const fly = t.attack.speed ? Math.hypot(p.x - t.foe.pos.x, p.z - t.foe.pos.z) / t.attack.speed : 0;
+      if (plan.parry && plan.heed && f.fighter.drawn === 'melee' && f.hero.grounded) {
+        // the blade up a little before it lands: early, and the blow comes when it is down again
+        if (f.time < (plan.wrong ? t.t0 + plan.react : Math.max(t.t0 + plan.react, t.strikeAt + fly - 0.12 + plan.off * 1.2)) || !this.lands(t)) continue;
+        hand.tap('parry');
+        this.plans.set(t, { ...plan, heed: false });
+        return true;
+      }
       const at = plan.wrong === 'early' ? t.t0 + plan.react : Math.max(t.t0 + plan.react, t.strikeAt + fly * 0.8 - skill.early + plan.off);
       if (!plan.heed || f.time < at || !this.lands(t) || f.hero.stamina < M.dodgeCost || f.hero.st !== 'move') continue;
       // across a line, or round the side of a swing

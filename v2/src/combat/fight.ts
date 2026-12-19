@@ -105,6 +105,14 @@ export class Fight {
   }
 
   freeze(ticks: number): void { this.stop = Math.max(this.stop, ticks); }
+  private drag = { k: 1, left: 0 };
+  /** time drags: this share of it, for so many real seconds */
+  slow(k: number, secs: number): void { if (this.drag.left <= 0 || k <= this.drag.k) this.drag = { k, left: secs }; }
+  /** for the page's clock: how much of these `dt` real seconds goes by in the game */
+  pace(dt: number): number { if (this.drag.left <= 0 || this.stop > 0) return dt; // (a hold is as long as it says: the drag comes after it)
+    this.drag.left -= dt; return dt * this.drag.k; }
+  /** the same for who only draws: nothing is counted down */
+  slowed(dt: number): number { return this.drag.left > 0 && this.stop <= 0 ? dt * this.drag.k : dt; }
   get frozen(): boolean { return this.stop > 0; }
   /** whom this fight is about now, at most two: the attackers, the next blow first, then whoever was hit last or is nearest */
   focus(attacker: number, near: number): Foe[] {

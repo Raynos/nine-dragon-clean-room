@@ -13,6 +13,7 @@ import { linesAhead } from '../audio/voices/ahead';
 import { LINES, type LineId } from '../audio/voices/lines';
 import { fetchPlan, heldPlan } from '../city/held';
 import { AimHelp } from '../combat/aim';
+import { feel } from '../combat/feel';
 import { Framing } from '../combat/framing';
 import { TalkCam } from './talk-cam';
 import { TalkLens, type Talk } from './talk-lens';
@@ -59,9 +60,6 @@ import { Keeper, settleIn } from './save';
 import { CityScenes } from './scenes';
 import { G_WORLD } from '../core/physics';
 import { MomentView } from './moment-view';
-import { RatView } from './rat-view';
-import type { Rat } from './rats';
-import { WayView } from './way-view';
 import { SOUNDS } from '../town/life';
 import { LiftView } from './lift';
 import { LootView } from './loot-view';
@@ -111,10 +109,8 @@ export function choices(b: Begin, q: URLSearchParams, start: () => void): Choice
   return [{ name: 'Continue', under: `Level ${level}${home ? `, ${home.name}` : ''}`, go: start }, { name: 'New game', sure: `Yes, forget level ${level}`, go: fresh }];
 }
 
-/** how gold the sky is at each step of the last quest, and how long it would take to turn the whole way (s) */
-const LAST = 'everyone-looks-up', GOLD = [0.4, 0.55, 0.7, 0.85, 1] as const, TURNS = 60;
 
-export interface Stage { /** the day over the hand-built city: it may be told how late it is */ sky?: { gold(k: number): void } | null; view: View; /** the street's people, who draw the quests' own as well */ town: Town | null; dress: CityDress | null; phone: boolean; begin: Begin; scene: THREE.Scene; camera: THREE.PerspectiveCamera; place: Place; hero: Mover; rides: Rides; cam: SpringCamera; input: Input; sound: PageSound; q: URLSearchParams }
+export interface Stage { view: View; /** the street's people, who draw the quests' own as well */ town: Town | null; dress: CityDress | null; phone: boolean; begin: Begin; scene: THREE.Scene; camera: THREE.PerspectiveCamera; place: Place; hero: Mover; rides: Rides; cam: SpringCamera; input: Input; sound: PageSound; q: URLSearchParams }
 
 /** letters to a line of the street's talk, two lines at once (ui/skin.css, .bark) */
 const STREET_ACROSS = 42;
@@ -138,9 +134,6 @@ export class Play {
   private readonly grow: GrowView;
   private readonly loot: LootView;
   private readonly moments: MomentView;
-  private readonly rats: RatView;
-  private readonly way: WayView;
-  private late: number | null = null;
   private seen: SceneLens | null = null;
   private faced = false;
   private readonly bot: Stranger | null;
@@ -173,7 +166,6 @@ export class Play {
     let rang = -1;
     this.loot = new LootView(scene, () => { if (this.game.time - rang > 0.12) { rang = this.game.time; s.sound.audio.play('cash', { volume: 0.35, pitch: 1.2 }); } });
     this.moments = new MomentView(scene, this.game, phone, (x, z, y) => { const h = s.place.phys.cast(x, y + 1.2, z, 0, -1, 0, 4, G_WORLD); return h ? y + 1.2 - h.t : y; });
-    this.rats = new RatView(scene, this.game); this.way = new WayView(scene, this.game, phone);
     this.lift = new LiftView(scene, this.game, (cue, pos) => { s.sound.audio.play(cue as 'lift', { pos, volume: cue === 'lift' ? 1 : 1.3, pitch: cue === 'gong' ? 0.55 : 0.8 }); if (cue === 'hit_metal') s.town?.notice(pos, 45); if (cue !== 'lift') cam.shake(cue === 'gong' ? 0.55 : 0.3); });
     this.crown = (id) => this.scenes.crown(id) ?? s.town?.crown(id) ?? null;
     this.folk = new FolkView(scene, this.game, this.crown);
@@ -191,12 +183,7 @@ export class Play {
     this.keep();
     s.sound.fight(fight);
     this.voices();
-    fight.on((e) => {
-      if (e.type === 'hurt') cam.shake(e.tell.attack.heavy ? 0.55 : 0.3);
-      if (e.type === 'drop_strike') cam.shake(0.6);
-      if (e.type === 'hit' && e.hit.stop >= 5) cam.shake(0.22);
-      if (e.type === 'fire') { cam.shake(e.charged ? 0.25 : 0.08); cam.turn(0, e.charged ? -0.03 : -0.006); }
-    });
+    feel(fight, cam);
     this.game.on((e) => {
       if (e.type === 'coins') this.hud.coin();
       if (e.type === 'startle') s.town?.notice(e.at, e.secs);
@@ -271,11 +258,13 @@ export class Play {
   private stands(feet: Vec, acted: Parameters<CourierBody['draw']>[2], k: number): void {
     const { portrait: p, body } = this, on = p.pane !== null;
     body.posed = on ? p.facing : null;
-    body.draw(this.paused && !on ? 0 : this.dt, on ? p.feet : feet, acted, k);
+    body.draw(this.paused && !on ? 0 : on ? this.dt : this.game.fight.slowed(this.dt), on ? p.feet : feet, acted, k);
   }
   speaking(): Speaking[] { return this.scenes.player.speaking(); }
   /** something overhead that everybody looks up at now: the lift, as it sticks */
   get sight(): Vec | null { return this.lift.seen; }
+  /** how much of these real seconds goes by: time drags for a moment when a blow has told */
+  pace(dt: number): number { return this.game.fight.pace(dt); }
   get paused(): boolean { return this.hud.paused; }
   get fighting(): boolean { return this.game.fight.fighting || this.game.fight.fighter.fp > 0; }
   /** a drag turns the camera less down the sights */
@@ -347,34 +336,6 @@ export class Play {
   private boxed: unknown = null;
   private lone = false;
   private readonly crown: (id: PersonId) => Crown | null;
-  /** the last quest is told late in the day: every step of it a little more gold (look/day.ts), and after it the light stays */
-  private evening(dt: number): void {
-    const { log } = this.game, to = log.isDone(LAST) ? 1 : LAST in log.save.on ? GOLD[Math.min(GOLD.length - 1, log.save.on[LAST])] : 0;
-    // (a kept game begins in the light it was left in)
-    this.late = this.late === null ? to : this.late + clamp(to - this.late, -dt / TURNS, dt / TURNS);
-    this.s.sky?.gold(this.late);
-  }
-  /** what is heard of the moments on the way */
-  private cues(): void {
-    const { audio } = this.s.sound;
-    for (const r of this.game.moments.runs) if ('cues' in r) for (const [id, pos] of r.cues.splice(0)) {
-      if (id === 'drum') audio.play(SOUNDS.drum.id, { pos, volume: 0.9, pitch: SOUNDS.drum.pitch });
-      else { audio.play(id, { pos: { ...pos } }); if (id === 'crackers') this.s.cam.shake(0.12); }
-    }
-  }
-  /** the rats are heard from where one of the near ones is */
-  private clawT = 0;
-  private claws(dt: number): void {
-    const { rats, time } = this.game, h = this.s.hero.pos, { audio } = this.s.sound;
-    if (rats.caught) audio.play('squeal', { pos: { ...h } });
-    if (!rats.shown || (this.clawT -= dt) > 0) return;
-    this.clawT = 0.3;
-    for (let n = 0; n < 24; n++) {
-      const { pos, size } = rats.rat(Math.floor(Math.random() * rats.count), time, this.one);
-      if (size > 0.3 && Math.hypot(pos.x - h.x, pos.y - h.y, pos.z - h.z) < 12) { audio.play('rats', { pos: { ...pos }, volume: 0.8 }); return; }
-    }
-  }
-  private readonly one: Rat = { pos: { x: 0, y: 0, z: 0 }, nose: { x: 0, y: 0, z: 0 }, up: { x: 0, y: 0, z: 0 }, size: 0, step: 0 };
   /** the train's own noise: under the feet, or going by */
   private rumble(): void {
     const h = this.s.hero.pos;
@@ -388,15 +349,11 @@ export class Play {
     const { cam } = this.s;
     this.rumble();
     setWet(this.s.sound.wet);
-    this.fightView.draw(dt, cam);
+    this.fightView.draw(this.game.fight.slowed(dt), cam);
     this.lift.draw(this.game.time);
     this.folk.draw(cam.eye, this.s.hero, this.posing);
     this.grow.draw(this.paused ? 0 : dt, this.s.hero.pos); this.loot.draw(this.paused ? 0 : dt, this.s.hero.pos);
     this.moments.draw(this.paused ? 0 : dt, this.s.hero);
-    this.rats.draw((1 - this.k) * M.tick);
-    this.evening(this.paused ? 0 : dt);
-    this.way.draw(this.paused ? 0 : dt, this.s.hero.pos); this.cues();
-    if (!this.paused) this.claws(dt);
   }
   /** with the camera where the picture was taken */
   after(dt: number): void {
