@@ -12,6 +12,7 @@ import { Foe } from '../foes/foe';
 import type { Nav } from '../foes/nav';
 import { M } from '../metrics';
 import { expectedTier, foeXp } from './balance';
+import { Boss, PRESSES } from './boss';
 import { tellLive, type Cause, type FightEvent } from './events';
 import { Fighter, type FightControls } from './fighter';
 import { Shots } from './shots';
@@ -30,6 +31,10 @@ export interface FightSetup {
   moved?: () => void;
 }
 
+const STILL: FightControls = { move: { x: 0, y: 0 }, isHeld: () => false, heldFor: () => 0, consume: () => false };
+/** a boss lies there for as long as his end is looked at (s) */
+const LAID = 6;
+
 export class Fight {
   readonly place: Place;
   readonly phys: Physics;
@@ -40,6 +45,8 @@ export class Fight {
   readonly director = new Director();
   readonly shots: Shots;
   readonly dens: Dens;
+  /** whoever in it has a name */
+  readonly boss: Boss;
   foes: Foe[] = [];
   readonly clouds: { at: Vec; r: number; until: number }[] = [];
   /** who has marked the courier, and until when */
@@ -71,6 +78,7 @@ export class Fight {
     this.fighter = new Fighter(this, s.hero, s.level, s.tier ?? expectedTier(s.level));
     this.shots = new Shots(this.phys, () => this.hero.pos, () => this.foes, (p) => this.inSmoke(p));
     this.dens = new Dens(this, s.dens ?? []);
+    this.boss = new Boss(this);
   }
 
   on(f: (e: FightEvent) => void): void { this.ears.push(f); }
@@ -88,7 +96,9 @@ export class Fight {
     this.beats = beat;
     if (this.beatNow && this.foes.some((f) => f.kind.hops && f.awake && f.alive)) this.emit({ type: 'beat' });
 
-    this.hero.tick(this.fighter.before(c, look), look);
+    // (while the picture is his, the hero stands and looks)
+    const held = this.boss.holds;
+    this.hero.tick(this.fighter.before(held ? STILL : c, look), look);
     this.fighter.after(look);
     this.moved?.();
     if (this.hero.grounded) Object.assign(this.heroGround, this.hero.pos);
@@ -97,10 +107,11 @@ export class Fight {
     this.dens.tick();
     for (const f of [...this.foes]) f.tick();
     this.director.grant(this.time, this.fighter.level, (foe, a, at) => foe.begin(a, at), (foe) => !!foe.kind.hops || this.inView(foe)); // (who hops on the beat cannot wait for anybody)
+    this.boss.tick(() => PRESSES.some((a) => c.consume(a, 0.1)));
     this.shots.tick();
     for (let i = this.clouds.length - 1; i >= 0; i--) if (this.clouds[i].until < this.time) this.clouds.splice(i, 1);
     if (this.inSmoke(this.hero.pos)) this.hero.stamina = Math.max(0, this.hero.stamina - M.staminaRegen * M.tick);
-    for (const f of this.foes) if (!f.alive && f.stT > 1.2) this.remove(f);
+    for (const f of this.foes) if (!f.alive && f.stT > (f.boss ? LAID : 1.2)) this.remove(f);
     this.phys.step();
   }
 
@@ -199,7 +210,7 @@ export class Fight {
   revive(at: Vec): void {
     this.dens.reset();
     for (const f of [...this.foes]) this.remove(f);
-    this.shots.clear(); this.director.clear(); this.clouds.length = 0; this.markedBy = null; this.stop = 0;
+    this.boss.clear(); this.shots.clear(); this.director.clear(); this.clouds.length = 0; this.markedBy = null; this.stop = 0;
     this.hero.teleport(at);
     Object.assign(this.heroGround, at);
     this.fighter.revive();

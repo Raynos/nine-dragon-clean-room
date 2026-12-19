@@ -258,7 +258,7 @@ export class FightView {
       b.skin.emissiveIntensity = lit > 0 ? HIT_FLASH.strength : hot * hot * 0.9;
       if (b.arm) b.arm.rotation.x = act && !act.tell.struck && act.a.strike !== 'shot' ? -1.5 * Math.min(1, t * 2) : act && act.t < 0.15 ? 0.5 : 0;
     }
-    b.bar.visible = f.awake && f.alive && f.st !== 'fallen';
+    b.bar.visible = f.awake && f.alive && !f.boss && f.st !== 'fallen';
     b.bar.quaternion.copy(this.camera.quaternion);
     const w = k.elite ? 1.3 : 0.8, share = clamp(f.hp / f.maxHp, 0, 1);
     b.fill.scale.x = Math.max(0.001, share);

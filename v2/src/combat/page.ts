@@ -27,6 +27,7 @@ import { View } from '../render/view';
 import { touchControls } from '../ui/touch';
 import { AimHelp } from './aim';
 import { buildArena } from './arena';
+import { BossView } from './boss-view';
 import { Bot } from './bot';
 import { RULES } from './data';
 import { feel } from './feel';
@@ -92,6 +93,7 @@ export async function bootArena(tier: Tier, q: URLSearchParams): Promise<void> {
   const live = q.get('live') === '1' ? livePanel(tier.fps, () => `${tier.name} tier, ${backend}, ${size()}`) : null;
 
   feel(fight, cam);
+  const boss = new BossView(view.scene, view.camera, fight, cam);
 
   let time = 0, downFor = 0, stop = 0;
   const rooms = [...(den ? [den] : []), ...arena.dens.filter((d) => d !== den)];
@@ -143,7 +145,9 @@ export async function bootArena(tier: Tier, q: URLSearchParams): Promise<void> {
     const arm = cam.arm;
     cam.arm = fightLens(cam, phys, feet, aspect, f.fp, f.sights);
     show.draw(fight.slowed(dt), cam);
-    view.draw(hero, feet, cam, k);
+    const shot = boss.lens(dt, aspect);
+    view.draw(hero, feet, shot ?? cam, k);
+    boss.draw(fight.slowed(dt));
     cam.arm = arm;
     hud.title = waves?.title ?? `Level ${level}${arena.dens[0].level !== level ? `, foes ${arena.dens[0].level}` : ''}, the yards`;
     hud.word = waves ? waves.word : f.down ? 'Down' : '';

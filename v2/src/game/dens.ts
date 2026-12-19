@@ -1,6 +1,7 @@
 // The dens of the first slice, laid over the plan by name: who lives where, and at what level. Where each one
 // stands is found on the city's own ground when the hero comes near (settle), so a street may move. Dragon Gate
 // Square has none but its first lesson, and nobody else's foes can come there: their ground ends at their District's edge.
+import { BOSSES } from '../combat/boss';
 import type { DistrictId } from '../city/types';
 import type { Vec } from '../core/hook';
 import { hash2, Rng, TAU } from '../core/rng';
@@ -89,7 +90,7 @@ export function settle(d: DenPlan, nav: Nav, cols: Columns | null, near = false)
       if (way && pathLength(c, way) < wide * 2.5 && nav.path(p, c)) { at = p; break; }
     }
     stood.push(at);
-    foes.push({ kind, at, facing: toward(at) + rng.range(-0.6, 0.6) });
+    foes.push({ kind, at, facing: toward(at) + rng.range(-0.6, 0.6), boss: !!d.quest && !!BOSSES[kind] });
   };
   for (const kind of d.foes) onFoot(kind);
   for (const kind of d.perches ?? []) {
