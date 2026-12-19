@@ -339,3 +339,34 @@ Still failing, worst first:
 4. The first shot shows the Courier from the side and then from behind
    as he walks to the stairs: an outline against the gate, not a face.
    Nobody speaks in it.
+
+## The Neon Visors as bodies (2026-12-19)
+
+Pictures in v1/: studio.jpg (Blade above, Gunner below), blows.jpg
+(sweep, thrust, plunge, burst), and the game at three shapes with a
+Cleaver Boy beside them.
+
+What tells them from the Golden Carp Boys at a glance: slate and steel
+where those are orange and red; a band of light over the eyes, rings of
+it round both arms and both legs, which flare as a blow comes and go
+out when the man is dead; no fish on the back. The Blade is lean and
+bare-headed with a long straight knife (a flat cut across, a lunge with
+the point, a drop with both hands); the Gunner is broad, in a helmet
+and a ribbed vest, with a short gun.
+
+People check ("own face, outline and trade tool, readable at 10 m"):
+colour, lights and tool pass in the game pictures at 402x874, 874x402
+and 1440x900. Outline passes for the Gunner (helmet, vest) and only
+half for the Blade: his coat is the Carp Boys' cut in another colour.
+"Hold at 1 m" fails: the visor is a flat slab, and nothing of the face
+above the nose is there to read.
+
+Still wrong, worst first:
+
+1. The Blade's coat is the same tunic the Carp Boys wear, sleeves and
+   all. A short, close jacket would change his outline; this is colour.
+2. The Gunner's left hand rests on top of the gun at ease, not under
+   the fore-end; it finds it when he aims.
+3. After the sweep he ends turned a quarter away for the rest of it.
+4. In shade the Blade's slate is close to the Courier's dark blue; the
+   hat, the scarf and the lights keep them apart.
