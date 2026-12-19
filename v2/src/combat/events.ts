@@ -45,6 +45,8 @@ export type FightEvent =
   | { type: 'tell'; tell: Tell }
   | { type: 'tell_off'; tell: Tell }
   | { type: 'strike'; tell: Tell }
+  /** two foes who fight each other: one took it on the arm */
+  | { type: 'spar'; at: Vec }
   | { type: 'evade'; tell: Tell; slip: boolean }
   | { type: 'hurt'; tell: Tell; amount: number; hp: number }
   | { type: 'hero_down'; tell: Tell }

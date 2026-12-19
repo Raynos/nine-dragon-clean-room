@@ -96,7 +96,7 @@ export class ArenaHud {
       n.el.style.transform = `translate(${s.x.toFixed(0)}px, ${s.y.toFixed(0)}px) translate(-50%, -50%)`;
     }
     // whoever aims at you from off the screen is an arrow on its edge
-    const out: Tell[] = this.fight.foes.flatMap((x) => (x.act && !x.act.tell.struck ? [x.act.tell] : [])).filter((t) => !this.screen(t.foe.chest).on);
+    const out: Tell[] = this.fight.foes.flatMap((x) => (x.act && !x.sparring && !x.act.tell.struck ? [x.act.tell] : [])).filter((t) => !this.screen(t.foe.chest).on);
     out.forEach((t, i) => {
       const el = (this.edges[i] ??= this.root.appendChild(Object.assign(document.createElement('div'), { className: 'edge' })));
       const p = t.foe.pos, dx = p.x - hero.pos.x, dz = p.z - hero.pos.z, s = Math.sin(cam.yaw), c = Math.cos(cam.yaw);

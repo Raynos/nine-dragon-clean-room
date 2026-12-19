@@ -432,7 +432,12 @@ export class Game {
 
   // ---------------------------------------------------------------- on the way (game/moments.ts)
   /** said by the way, when whoever is speaking is done */
-  bark(id: LineRef): void { this.queue.push(id); }
+  /** `now`: before whatever else is waiting, and over a loudspeaker if one is on */
+  bark(id: LineRef, now = false): void {
+    if (!now) { this.queue.push(id); return; }
+    this.queue.unshift(id);
+    if (this.saying?.id.startsWith('ma.')) { this.sayT = 0; this.hush?.(); }
+  }
   earn(coins: number): void { this.win(coins); }
   /** people near look at it (the street sees to that) */
   startle(at: Vec): void { this.emit({ type: 'startle', at }); }

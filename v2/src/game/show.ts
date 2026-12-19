@@ -85,7 +85,7 @@ export class FolkView {
       trunk.visible = !top;
       name.position.set(0, up, top?.out ?? 0);
       wants.position.set(0, up + 0.34, top?.out ?? 0);
-      name.visible = off < NAME && !this.g.speaking;
+      name.visible = off < NAME && !this.g.speaking && !document.body.classList.contains('ended');
       wants.visible = off < WANTS && !this.g.speaking && this.g.wants(b.person.id);
       // a walk with a little bob in it
       group.position.set(b.pos.x, b.pos.y + (b.walking ? Math.abs(Math.sin(this.g.time * 9)) * 0.05 : 0), b.pos.z);

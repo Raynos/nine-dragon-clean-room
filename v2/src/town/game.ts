@@ -6,6 +6,7 @@ import type { Vec } from '../core/hook';
 import type { FacePose } from '../hero/anim/face';
 import type { HeroActionName } from '../hero/state';
 import type { Ball } from './crowd';
+import type { Job } from './jobs';
 import type { TownNow } from './town';
 import type { Figure } from './view';
 
@@ -14,7 +15,7 @@ export interface Story {
   riding?: unknown;
   fight: { foes: readonly { alive: boolean; awake: boolean; pos: Vec }[] };
   /** people of something that happens on the way (game/moments.ts) */
-  moments?: { people: readonly Passer[] };
+  moments?: { people: readonly Passer[]; /** ground of theirs that the street keeps out of */ rings?: readonly Ball[] };
   folk: { bodies: readonly { person: { id: string }; pos: Vec; facing: number; walking: boolean }[] };
   log: { isDone(quest: string): boolean; tracked(): { step: { goal: { do: string } } } | null };
   target(): { at: Vec } | null;
@@ -22,7 +23,7 @@ export interface Story {
   speaking?: boolean;
 }
 /** somebody in a moment on the way */
-export interface Passer { person: { id: string }; pos: Vec; facing: number; walking: boolean; pace?: number; holds?: boolean; look?: Vec | null }
+export interface Passer { person: { id: string }; pos: Vec; facing: number; walking: boolean; pace?: number; holds?: boolean; look?: Vec | null; job?: Job; /** one of a crowd */ plain?: boolean; sex?: number; age?: number }
 /** the part of actors/mover.ts */
 export interface Walker { pos: Vec; vel: Vec; grounded: boolean }
 /** room round a quest person, round the place the quest points at, and round a scene's stage (m) */
@@ -49,6 +50,7 @@ export function street(g: Story, hero: Walker, scene: Ball | null = null): TownN
   const at = g.target()?.at;
   if (at && near(at)) keep.push({ ...at, r: g.log.tracked()?.step.goal.do === 'scene' ? SCENE : GOAL });
   if (scene) keep.push(scene);
+  if (g.moments?.rings) keep.push(...g.moments.rings);
   return {
     hero: h, vel: hero.vel, grounded: hero.grounded || !!g.riding, keep,
     danger: g.fight.foes.filter((f) => f.alive && f.awake).map((f) => ({ ...f.pos, r: 1 })),
@@ -60,12 +62,14 @@ export function street(g: Story, hero: Walker, scene: Ball | null = null): TownN
 export function cast(g: Story, hero: Pick<Walker, 'pos'>, teller: Pick<Teller, 'now' | 'mouth'>, late = 0): Figure[] {
   const { now } = teller, says = now && line(now.id).who, h = hero.pos, out: Figure[] = [];
   const all: readonly Passer[] = [...g.folk.bodies, ...(g.moments?.people ?? [])];
-  for (const { person: { id }, pos, facing, walking, pace, holds, look } of all) {
+  for (const { person: { id }, pos, facing, walking, pace, holds, look, job, plain, sex, age } of all) {
     if (SCENES.has(id)) continue;
     const f: Figure = { key: id, pos, facing, pace: walking ? pace ?? WALK : 0, ...WHO[id] };
+    if (plain) Object.assign(f, { plain, sex, age });
+    if (job) f.job = job;
     if (holds) f.job = 'parcel';
     if (look) f.look = look;
-    if (Math.hypot(pos.x - h.x, pos.y - h.y, pos.z - h.z) < EYES) f.look = { x: h.x, y: h.y + 1.6, z: h.z };
+    if (!plain && Math.hypot(pos.x - h.x, pos.y - h.y, pos.z - h.z) < EYES) f.look = { x: h.x, y: h.y + 1.6, z: h.z };
     if (now && says === id) {
       const face: FacePose = {}, n = Math.floor(now.t / HAND);
       f.talk = teller.mouth(face, late); f.face = face;

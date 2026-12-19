@@ -28,6 +28,7 @@ export function fightCues(fight: Fight, out: Speaker): void {
       // ---- the foes
       case 'tell': warn(WARNING[e.tell.attack.strike], e.tell.foe.chest, e.tell.attack.heavy); break;
       case 'strike': { const id = BLOW[e.tell.attack.strike]; if (id) at(id, e.tell.foe.chest, e.tell.attack.heavy ? { pitch: 0.8 } : {}); break; }
+      case 'spar': at('hit_armor', e.at, { volume: 0.7, pitch: 1.15 }); break;
       case 'beat': {
         // once for all of them, from the nearest: it is one beat
         const h = fight.hero.pos, far = (p: Vec3) => Math.hypot(p.x - h.x, p.y - h.y, p.z - h.z);

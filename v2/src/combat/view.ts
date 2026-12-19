@@ -178,7 +178,7 @@ export class FightView {
   }
 
   private drawFoe(f: Foe, b: Body, dt: number): void {
-    const now = this.fight.time, act = f.act, k = f.kind;
+    const now = this.fight.time, act = f.act, k = f.kind, meant = f.awake; // (two who spar warn nobody)
     b.group.position.set(f.pos.x, f.pos.y, f.pos.z);
     b.lean.rotation.set(0, f.facing, 0);
     const lying = f.st === 'down' || f.st === 'fallen' || f.st === 'dead';
@@ -188,9 +188,9 @@ export class FightView {
     if (f.st === 'dead') b.group.scale.setScalar(clamp(1.2 - f.stT, 0.01, 1));
     const lit = this.flash.get(f) ?? 0;
     this.flash.set(f, lit - dt);
-    const t = act && !act.tell.struck ? tellProgress(act.tell, now) : 0;
+    const t = act && !act.tell.struck ? tellProgress(act.tell, now) : 0, hot = meant ? t : 0;
     b.skin.emissive.setHex(lit > 0 ? HIT_FLASH.color : WARN);
-    b.skin.emissiveIntensity = lit > 0 ? HIT_FLASH.strength : t * t * 0.9;
+    b.skin.emissiveIntensity = lit > 0 ? HIT_FLASH.strength : hot * hot * 0.9;
     b.arm.rotation.x = act && !act.tell.struck && act.a.strike !== 'shot' ? -1.5 * Math.min(1, t * 2) : act && act.t < 0.15 ? 0.5 : 0;
     b.bar.visible = f.awake && f.alive && f.st !== 'fallen';
     b.bar.quaternion.copy(this.camera.quaternion);
@@ -199,7 +199,7 @@ export class FightView {
     b.fill.position.x = (-w * (1 - share)) / 2;
     const taken = this.fight.fighter.hookFoe === f;
     b.jade.visible = taken;
-    b.bang.visible = !!act && !act.tell.struck && act.a.strike !== 'call';
+    b.bang.visible = meant && !!act && !act.tell.struck && act.a.strike !== 'call';
     b.bang.quaternion.copy(this.camera.quaternion);
     b.bang.scale.setScalar(act?.tell.locked ? 1.5 : 1);
     if (b.bang.visible) b.jade.position.y = k.height + 1.5; else b.jade.position.y = k.height + 0.75;
@@ -264,7 +264,7 @@ export class FightView {
     const { fight } = this, { fighter, hero } = fight;
     for (const f of fight.foes) { let b = this.bodies.get(f); if (!b) this.bodies.set(f, (b = this.body(f))); this.drawFoe(f, b, dt); }
     for (const [f, b] of this.bodies) if (!fight.foes.includes(f)) { this.scene.remove(b.group); this.bodies.delete(f); this.flash.delete(f); }
-    const tells = new Set(fight.foes.flatMap((f) => (f.act ? [f.act.tell] : [])));
+    const tells = new Set(fight.foes.flatMap((f) => (f.act && !f.sparring ? [f.act.tell] : [])));
     for (const t of tells) this.drawTell(t);
     for (const [t, m] of this.marks) if (!tells.has(t)) { this.scene.remove(m.base, m.fill, ...m.edges); this.marks.delete(t); }
 
