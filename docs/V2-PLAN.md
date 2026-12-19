@@ -77,8 +77,15 @@ reports are in.
 - **Boards for Jake:** progress photos and videos on one page
   (`docs/board/progress.html`), with A/B/C picks wherever taste
   decides. Build on with the recommended option until he picks.
-- Running: M0 scaffold and the 3D city plan (Opus); the look kit and
-  the Courier (Fable). Next: merge M0, then the greybox generator and
+- **M0 base merged** (`84f30b2`): V2 boots on WebGPU and its WebGL2
+  backend at both tiers; physics, hero, camera and hook picker pass 80
+  tests; the test course is `pnpm v2`, then
+  `http://localhost:47329/?course=1` (keyboard only so far). Still
+  owed from M0: `docs/LOOK.md` (with the look kit) and the
+  per-criterion table.
+- Running: touch controls, rescue, rides and cell streaming (Opus); the
+  3D city plan and the local voices (Opus); the look kit and the
+  Courier (Fable). Next: the greybox generator from the city plan, then
   the arrival square inside it.
 
 ## 1. The goal and the bar
@@ -236,7 +243,8 @@ Locked; do not reopen. Sources: `ZONE-DESCRIPTION.md` (truth),
 
 ## 3. Movement metrics to lock in week 1
 
-Every kit piece, gap and test reads one metrics file in the V2 tree.
+Every kit piece, gap and test reads one metrics file,
+`v2/src/metrics.ts`. Where it and this table differ, the file wins.
 "V1" is what `src/actors/player.ts` and `src/core/rides.ts` use now.
 "Start" is the research's starting point; play on a test course in
 M1 sets the final number.
@@ -249,14 +257,17 @@ M1 sets the final number.
 | Biggest single climb| 54 m slab  | 2 grapple lengths| brief, sekiro |
 | Zip speed           | 14 m/s     | keep, test       | (inference)   |
 | Run / sprint        | 6.3 / 9.6  | keep, test       | V1            |
-| Jump apex           | about 2.1 m| from controller  | dying-light-2 |
-| Jump gap, mantle    | unset      | from controller  | mirrors-edge  |
+| Jump apex, 1 / 2    | about 2.1 m| 2.1 / 4.0 m      | measured      |
+| Ledge, 1 / 2 jumps  | unset      | 2.65 / 4.5 m     | measured      |
+| Gap, run / sprint   | unset      | 5.9 / 8.7 m      | measured      |
+| Gap, sprint, 2 jumps| unset      | 15.1 m           | measured      |
+| Updraft radius      | unset      | 5 m or more      | measured, bot |
 | Glide speed / sink  | 11.5 / 2.6 | keep, test       | V1            |
 | Updraft lift        | per vent   | above sink rate  | dying-light-2 |
 | Freefall cap        | 58 m/s     | 30–32 m/s        | spider-man    |
 | Top speed, any move | 58 m/s     | 32 m/s           | spider-man    |
 | Streaming cell      | per slab   | 64 m cube        | spider-man    |
-| Well, canyon width  | 17–40 m    | 15–40 m          | spider-man    |
+| Well, canyon width  | 17–40 m    | 18–40 m          | lead          |
 | Links per cluster   | unset      | 3 or more        | mirrors-edge  |
 | Storey height       | unset      | about 3.5 m      | README synth  |
 | Sky                 | per slab   | Heights only     | stray, sekiro |
@@ -272,6 +283,11 @@ Notes:
   500 m Throat dive at 32 m/s takes about 16 s, at 58 m/s about 9 s.
   The cap must be what the cells can load on the phone; the dive's
   feel comes from camera, wind and passing detail (inference).
+- **Wells start at 18 m, not 15.** A sprinting double jump clears
+  15.1 m on the test course, so a 15 m Well could be jumped.
+- **Measured gaps are limits** with perfect timing. The generator
+  builds jumps the player must make with a margin under them.
+- **Passages need 1.8 m of headroom** or more.
 - **Two grammars** (dying-light-2): gaps you jump where rooftop runs
   belong; gaps too wide to jump, with launch points above, where the
   glide and grapple belong. Keep them apart in the kit.
