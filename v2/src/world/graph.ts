@@ -4,7 +4,7 @@
  * it knows no gap jump, no glide and no luck, so what it finds reachable is.
  */
 import type { CityState, Vec3 } from '../city/types';
-import { inPoly } from '../city/geom';
+import type { Net } from '../city/types';
 import { M } from '../metrics';
 import { colOf, DECK, mid, SIDE, STOREY, type Floor } from './columns';
 import type { City } from './generate';
@@ -71,8 +71,23 @@ export class Ground {
       const dx = x - p.x, dz = z - p.z, along = Math.abs(dx * p.ax + dz * p.az), side = Math.abs(dz * p.ax - dx * p.az);
       if (p.y <= y + 0.9 && p.y > top && along < p.length / 2 + LEAN && side < p.width / 2 + LEAN) { top = p.y; best = node; }
     }
-    if (nets) for (const n of this.city.plan.nets) if (n.y <= y + 0.9 && n.y > top && inPoly(n.poly, x, z)) { top = n.y; best = this.pieceAt.get(n.id)!; }
+    // (a ride's platform reaches a little past its tiles)
+    for (const s of this.city.stops) if (s.y + s.hy > top + 1.6 && Math.abs(s.y + s.hy - y) < 0.5 && Math.hypot(s.x - x, s.z - z) < Math.hypot(s.hx, s.hz) + LEAN) {
+      let d = 3;
+      for (let a = i - 1; a <= i + 1; a++) for (let b = j - 1; b <= j + 1; b++) cols.at(a, b).floors.forEach((f, n) => { const r = Math.hypot(mid(a) - x, mid(b) - z); if (Math.abs(f.y - y) < 0.6 && r < d) { d = r; top = f.y; best = this.node(a, b, n); } });
+    }
+    if (nets) for (const n of this.city.plan.nets) if (n.y <= y + 0.9 && n.y > top && this.held(n, x, z)) { top = n.y; best = this.pieceAt.get(n.id)!; }
     return best;
+  }
+
+  /** A body at this spot stands on a pipe. */
+  pipe(x: number, y: number, z: number): boolean {
+    return this.pieces.some((p) => p.kind === 'pipe' && Math.abs(p.y - y) < 0.3 && Math.abs((x - p.x) * p.ax + (z - p.z) * p.az) < p.length / 2 + LEAN && Math.abs((z - p.z) * p.ax - (x - p.x) * p.az) < p.width / 2 + LEAN);
+  }
+  /** A body at this spot stands on the net, or leans over its edge. */
+  private held(n: Net, x: number, z: number): boolean {
+    for (const dx of [0, -LEAN, LEAN]) for (const dz of [0, -LEAN, LEAN]) if (this.city.netAt(n, mid(colOf(x + dx)), mid(colOf(z + dz)))) return true;
+    return false;
   }
 
   private hooks: Map<string, KitAnchor> | null = null;
@@ -86,7 +101,8 @@ export class Ground {
   }
   /** The nodes an anchor is thrown from and lands on. */
   ends(a: KitAnchor): [number | null, number | null] {
-    return [a.off ? this.pieceAt.get(a.off) ?? null : this.under(...a.from), a.on ? this.pieceAt.get(a.on) ?? null : this.under(...a.land)];
+    const off = a.off ?? a.net;
+    return [off ? this.pieceAt.get(off) ?? null : this.under(...a.from), a.on ? this.pieceAt.get(a.on) ?? null : this.under(...a.land)];
   }
   /** Fewest steps from one node to another, or null. `not` holds steps to leave out, as "a b". */
   static way(out: readonly number[][], from: number, to: number, not?: ReadonlySet<string>): number[] | null {
@@ -108,12 +124,11 @@ export class Ground {
       out[a].push(b); back[b].push(a);
     };
     const nets = state.netsCut ? [] : this.city.plan.nets;
-    const throat = this.city.plan.wells[0];
     const drop = (a: number, y0: number, i: number, j: number, n: number, y1: number): void => {
       // a net in the Throat catches what falls
       const x = mid(i), z = mid(j);
       for (const net of [...nets].sort((p, q) => q.y - p.y)) {
-        if (net.y < y0 && net.y > y1 && Math.hypot(x - this.nodes[this.pieceAt.get(net.id)!].at[0], z - this.nodes[this.pieceAt.get(net.id)!].at[2]) < 15 && throat) return add(a, this.pieceAt.get(net.id)!);
+        if (net.y <= y0 + 0.45 && net.y > y1 && this.city.netAt(net, x, z)) return add(a, this.pieceAt.get(net.id)!);
       }
       add(a, this.node(i, j, n));
     };
@@ -150,7 +165,7 @@ export class Ground {
     }
     // hooks, and off a piece by its edge
     for (const a of this.anchors) {
-      if (a.needs.some((n) => !state[n])) continue;
+      if (a.needs.some((n) => !state[n]) || (a.net && state.netsCut)) continue;
       const [from, to] = this.ends(a);
       if (from !== null && to !== null) add(from, to);
     }
@@ -168,10 +183,21 @@ export class Ground {
       if (u.needs.some((n) => !state[n])) continue;
       const l = this.city.plan.links.find((k) => k.id === u.id)!, to = this.under(...l.b.at);
       for (let i = colOf(u.x - u.r); i <= colOf(u.x + u.r); i++) for (let j = colOf(u.z - u.r); j <= colOf(u.z + u.r); j++) {
+        if (Math.hypot(mid(i) - u.x, mid(j) - u.z) > u.r + 1) continue;
         cols.at(i, j).floors.forEach((f, n) => { if (f.y >= u.y0 - 1 && f.y < l.b.at[1] && to !== null) add(this.node(i, j, n), to); });
       }
     }
-    for (const net of nets) { const to = this.under(...net.exit.at); if (to !== null) add(this.pieceAt.get(net.id)!, to); }
+    // off a net onto the tiles round its edge
+    for (const net of nets) {
+      const me = this.pieceAt.get(net.id)!, xs = net.poly.map((p) => p[0]), zs = net.poly.map((p) => p[1]);
+      for (let i = colOf(Math.min(...xs)); i <= colOf(Math.max(...xs)); i++) for (let j = colOf(Math.min(...zs)); j <= colOf(Math.max(...zs)); j++) {
+        if (!this.city.netAt(net, mid(i), mid(j))) continue;
+        for (const [di, dj] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]] as const) cols.at(i + di, j + dj).floors.forEach((f, n) => {
+          const up = f.y - net.y;
+          if (up > -0.5 && up <= JUMP && room(i, j, net.y + 0.1, Math.max(f.y, net.y) + HEADROOM, null) && room(i + di, j + dj, f.y + 0.1, f.y + HEADROOM, f)) add(me, this.node(i + di, j + dj, n));
+        });
+      }
+    }
     return { out, back };
   }
 

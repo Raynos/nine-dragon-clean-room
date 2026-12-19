@@ -24,8 +24,8 @@ export function known(story: Story): { out: number[][]; home: Uint8Array } {
 }
 
 /** Every hook: offered where the city says you stand, and landing where it names. */
-export async function hooks(story: Story, every: number, salt = 1, only: (a: KitAnchor) => boolean = () => true): Promise<Found> {
-  const all = GROUND.anchors.map((a, n) => ({ a, n })).filter(({ a, n }) => a.needs.every((k) => STORY[story][k]) && picked(n, every, salt) && only(a));
+export async function hooks(story: Story, every: number, salt = 1, only: (a: KitAnchor) => boolean = () => true, also: readonly string[] = []): Promise<Found> {
+  const all = GROUND.anchors.map((a, n) => ({ a, n })).filter(({ a, n }) => a.needs.every((k) => STORY[story][k]) && !(a.net && STORY[story].netsCut) && ((picked(n, every, salt) && only(a)) || also.includes(a.id)));
   const key = (p: Vec3): number => Math.floor((p[0] + 256) / 64) * 64 + Math.floor((p[2] + 256) / 64) * 8 + Math.floor(p[1] / 64);
   all.sort((p, q) => key(p.a.from) - key(q.a.from));
   const h = new Walker(await town(story), SQUARE), bad: string[] = [];
@@ -69,7 +69,7 @@ export async function landings(story: Story, every: number, salt = 2): Promise<F
       h.run(40, () => { if (h.hero.st === 'glide') h.pad.release('jump'); return h.hero.grounded; });
       h.pad.release('jump');
       const down = h.settle();
-      const p = h.hero.pos, node = on(story, p);
+      const node = h.where(!STORY[story].netsCut), p = h.hero.pos;
       spots.push({ where, pos: [p.x, p.y, p.z], node });
       if (!down) bad.push(`${where}: never came down, at ${at(p)}`);
       else if (node === null || Math.abs(GROUND.nodes[node].at[1] - p.y) > 1.6) bad.push(`${where}: on ground the city does not know, ${at(p)}`);
@@ -91,7 +91,9 @@ export async function homeward(story: Story, from: readonly { where: string; pos
     let last = '';
     for (let n = 0; ; n++) {
       h.settle(5);
-      const p = h.hero.pos, node = on(story, p), way = node === null ? null : Ground.way(out, node, goal, not);
+      const node = h.where(!STORY[story].netsCut), p = h.hero.pos;
+      if (node !== null && Math.abs(GROUND.nodes[node].at[1] - p.y) > 1.6) { bad.push(`${where}: on or in ground the city does not know, ${at(p)}${last && `, after ${last}`}`); break; }
+      const way = node === null ? null : Ground.way(out, node, goal, not);
       if (!way) { bad.push(`${where}: no way left from ${at(p)}${last && ` after ${n} broken steps, the last ${last}`}`); break; }
       const r = h.follow(way);
       if (!r) { if (!n) straight++; break; }

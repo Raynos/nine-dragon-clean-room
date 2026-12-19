@@ -16,6 +16,7 @@ const NEAR_TIE = 0.02;
 /** Room over a lip for a body coming in over it. */
 const ROOM = M.hookClear + M.bodyHalfHeight * 2 + M.bodyRadius * 2 + 0.1;
 const FAT = M.bodyRadius + 0.1;
+const BESIDE = [[FAT, 0], [-FAT, 0], [0, FAT], [0, -FAT]] as const;
 
 const eyeOf = (p: Vec3): { x: number; y: number; z: number } => ({ x: p[0], y: p[1] + M.grappleFrom, z: p[2] });
 const gap = (a: KitAnchor): number => { const e = eyeOf(a.from); return Math.hypot(a.x - e.x, a.y - e.y, a.z - e.z); };
@@ -27,9 +28,12 @@ export function fits(c: Climb, cols: Columns): boolean {
     if (d < M.grappleMin + 0.15 || d > M.grappleRange - 0.3) return false;
     for (let t = 0.4; t < d - 0.5; t += 0.4) {
       const k = t / d;
-      if (!air(cols, e.x + (a.x - e.x) * k, e.y + (a.y - e.y) * k, e.z + (a.z - e.z) * k)) return false;
+      const x = e.x + (a.x - e.x) * k, y = e.y + (a.y - e.y) * k, z = e.z + (a.z - e.z) * k, feet = y - 1.1 - 0.2 * k;
+      if (!air(cols, x, y, z)) return false;
+      // the body that follows the rope up
+      if (feet > a.from[1] + 0.7 && BESIDE.some(([p, q]) => !air(cols, x + p, feet, z + q))) return false;
     }
-    return tall(cols, a.x, a.y, a.z) && tall(cols, a.land[0], a.land[1] + 0.2, a.land[2]);
+    return [[0, 0], ...BESIDE].every(([p, q]) => air(cols, a.x + p, a.y + 1, a.z + q)) && tall(cols, a.x, a.y, a.z) && tall(cols, a.land[0], a.land[1] + 0.2, a.land[2]);
   });
 }
 const air = (cols: Columns, x: number, y: number, z: number): boolean =>

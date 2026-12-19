@@ -33,6 +33,8 @@ export interface KitAnchor {
   readonly on?: string;
   /** The Piece it is thrown from. */
   readonly off?: string;
+  /** The net it is thrown from: only while that hangs. */
+  readonly net?: string;
   readonly needs: readonly Condition[];
 }
 export interface Kit { pieces: Piece[]; anchors: KitAnchor[] }
@@ -96,11 +98,11 @@ export class KitMaker {
         const at = (d: number): Vec3 => [r.land[0] - ox * d, r.land[1], r.land[2] - oz * d];
         const land = at(t + 1.4), hold = at(t - ARM), f = this.columns.floorUnder(colOf(land[0]), colOf(land[2]), r.land[1] + 1.5);
         const lip = this.columns.floorUnder(colOf(at(t + 0.05)[0]), colOf(at(t + 0.05)[2]), r.land[1] + 1.5);
-        put(null, { id: r.id, x: hold[0], y: Math.max(f?.y ?? 0, lip?.y ?? r.land[1]) + OVER + 0.1, z: hold[2], land: [land[0], f?.y ?? r.land[1], land[2]], from: r.from, off, needs: r.needs });
+        put(null, { id: r.id, x: hold[0], y: Math.max(f?.y ?? 0, lip?.y ?? r.land[1]) + OVER + 0.1, z: hold[2], land: [land[0], f?.y ?? r.land[1], land[2]], from: r.from, off, needs: r.needs, ...(r.net ? { net: r.net } : {}) });
       } else {
         rests.set(`${r.link} ${r.land.join()}`, r.id);
         put({ id: r.id, kind: 'rest', x: r.land[0], y: r.land[1], z: r.land[2], ax: ox, az: oz, length: 2.6, width: 3, thick: 0.3 }, {
-          id: `${r.id}/hook`, x: r.land[0] + ox * (1.3 + ARM), y: r.land[1] + OVER, z: r.land[2] + oz * (1.3 + ARM), land: r.land, from: r.from, on: r.id, off, needs: r.needs,
+          id: `${r.id}/hook`, x: r.land[0] + ox * (1.3 + ARM), y: r.land[1] + OVER, z: r.land[2] + oz * (1.3 + ARM), land: r.land, from: r.from, on: r.id, off, needs: r.needs, ...(r.net ? { net: r.net } : {}),
         });
       }
     }
@@ -109,6 +111,11 @@ export class KitMaker {
     for (const o of own) if (o.p) this.near({ pieces: [o.p], anchors: [] }, true);
     for (const o of [...own].sort((x, y) => Number(y.must) - Number(x.must))) {
       if (!o.a) continue;
+      if (!o.must && !o.a.off) {
+        const foot = this.columns.footing(o.a.from);
+        if (!foot) { o.a = null; continue; }
+        o.a = { ...o.a, from: foot };
+      }
       const c: Climb = { pieces: [], anchors: [o.a] };
       if (!o.must && (!fits(c, this.columns) || this.near(c).some((n) => clash(n, c)))) { o.a = null; continue; }
       this.near(c, true);
@@ -221,6 +228,9 @@ export class KitMaker {
     const under = this.columns.floorUnder(colOf(from[0]), colOf(from[2]), base + 1.5);
     from = [from[0], under ? under.y : base, from[2]];
     if (!under || Math.abs(under.y - base) > 2) from = [mid(i + e.di), base, mid(j + e.dj)];
+    const foot = this.columns.footing(from);
+    if (!foot) return null;
+    from = foot;
     for (let s = n; s >= 1; s--) {
       const side = (s % 2 ? 1.5 : -1.5) * hand, y = e.y - (s * (e.h - 0)) / (n + 1);
       const at: Vec3 = [fx + e.di * 0.9 + tx * side, y, fz + e.dj * 0.9 + tz * side], pid = `${id}/step-${s}`;

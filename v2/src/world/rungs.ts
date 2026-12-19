@@ -2,7 +2,7 @@
  * Ladders and hook climbs as chains of hooks: every step of a climb is one throw from a place to stand to a
  * place to stand, never more than HOP m up. The last one comes out through a hatch at the side of the street.
  */
-import { dist3 } from '../city/geom';
+import { dist3, inPoly } from '../city/geom';
 import type { CityPlan, Condition, Link, Street, Vec3 } from '../city/types';
 
 export interface Rung {
@@ -16,6 +16,8 @@ export interface Rung {
   readonly out: readonly [x: number, z: number];
   /** The last rung lands on the street itself, beside its hatch. */
   readonly last: boolean;
+  /** Thrown from this net, so only while it hangs. */
+  readonly net?: string;
 }
 /** A hole in a street's paving that a climb comes up through. */
 export interface Hatch { readonly at: Vec3; readonly r: number; /** a lid lies on it until the story meets these */ readonly needs: readonly Condition[] }
@@ -28,7 +30,7 @@ export const HATCH = 1.9;
 export function climbs(plan: CityPlan): Climbs {
   const rungs: Rung[] = [], hatches: Hatch[] = [], shafts: [Vec3, Vec3][] = [];
   const streets = new Map(plan.districts.flatMap((d) => d.streets.map((s): [string, Street] => [s.id, s])));
-  const chain = (id: string, path: readonly Vec3[], on: string, needs: readonly Condition[]): void => {
+  const chain = (id: string, path: readonly Vec3[], on: string, needs: readonly Condition[], net?: string): void => {
     const top = path[path.length - 1], before = path[path.length - 2];
     const side = outwards(streets.get(on), top, before);
     const s = streets.get(on), reach = s ? s.width / 2 + HATCH - 0.4 : 2.6; // (beside the paving: who keeps to the street walks by)
@@ -46,10 +48,20 @@ export function climbs(plan: CityPlan): Climbs {
       const dx = from[0] - land[0], dz = from[2] - land[2], l = Math.hypot(dx, dz);
       // straight overhead: out to alternate sides, so no ledge hangs over the throw to it
       const out: [number, number] = last ? side : l > 2.2 ? [dx / l, dz / l] : i % 2 ? [-side[1], side[0]] : [side[1], -side[0]];
-      rungs.push({ id: `${id}/rung-${i}`, link: id, needs, from, land, out, last });
+      rungs.push({ id: `${id}/rung-${i}`, link: id, needs, from, land, out, last, ...(net && i === 0 ? { net } : {}) });
     });
   };
   for (const l of plan.links) if (l.kind === 'ladder' || l.kind === 'hooks') chain(l.id, l.path, l.b.on, l.needs);
+  // off each net, up the wall of the Well to the street beside it
+  for (const n of plan.nets) {
+    const to = n.exit.at;
+    if (to[1] - n.y < 0.6) continue;
+    const c: Vec3 = [n.poly.reduce((s, p) => s + p[0], 0) / n.poly.length, n.y, n.poly.reduce((s, p) => s + p[1], 0) / n.poly.length];
+    const side = outwards(streets.get(n.exit.on), to, c), s = streets.get(n.exit.on), reach = (s ? s.width / 2 + HATCH - 0.4 : 2.6) + 3;
+    let out = reach;
+    while (out < reach + 12 && !inPoly(n.poly, to[0] + side[0] * (out - 1), to[2] + side[1] * (out - 1))) out += 0.5;
+    chain(`${n.id}-ladder`, [[to[0] + side[0] * out, n.y, to[2] + side[1] * out], to], n.exit.on, [], n.id);
+  }
   return { rungs, hatches, shafts };
 }
 
