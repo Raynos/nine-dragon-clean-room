@@ -23,7 +23,6 @@ import { floorUnder, ScenePlayer, type SceneLens } from '../scene/player';
 import { DONT_GO_SCENE } from '../scene/proof';
 import { Score, type ActorPose } from '../scene/score';
 import { crownOf, type Crown } from '../town/view';
-import type { Town } from '../town/town';
 import type { Game } from './game';
 
 const OLD = { x: STAIRS.origin[0], y: STAIRS.origin[1], z: STAIRS.origin[2], yaw: STAIRS.yaw };
@@ -134,7 +133,7 @@ export class CityScenes {
   private shot = -1;
   private bearing = 0;
 
-  constructor(private readonly s: { game: Game; scene: THREE.Scene; place: Place; hero: Mover; cam: SpringCamera; rides: Rides; sound: PageSound; dress: CityDress | null; phone: boolean; /** the game itself has words on the screen */ busy: () => boolean; town: Town | null }) {
+  constructor(private readonly s: { game: Game; scene: THREE.Scene; place: Place; hero: Mover; cam: SpringCamera; rides: Rides; sound: PageSound; dress: CityDress | null; phone: boolean }) {
     const { game, place: { phys }, hero, cam, rides, sound } = s;
     this.player = new ScenePlayer({
       hero, cam, phys, rides, shelf: sound.shelf,
@@ -144,7 +143,7 @@ export class CityScenes {
         music: (mood, n) => { sound.audio.setMood(mood); if (n !== undefined) sound.audio.setIntensity(n); },
       },
     });
-    this.page = scenePage(this.player, () => (s.busy() ? [] : s.town?.said() ?? [])); // (one thing at a time: the street's own talk is not written under ours)
+    this.page = scenePage(this.player);
     const floor = (x: number, z: number, y = 0): number => { const h = phys.cast(x, y + 1.2, z, 0, -1, 0, 4, G_WORLD | G_PLATFORM); return h ? y + 1.2 - h.t : y; };
     this.bodies = new Bodies(s.scene, floor);
     for (const [name, who] of Object.entries(WHO)) { const r = CAST[name], tier = s.phone ? 'heroPhone' : 'hero'; this.bodies.add(who, create(r.params, r.seed, tier, { outfit: r.outfit, head: headFor({ ...r, tier }) })); }
@@ -183,6 +182,14 @@ export class CityScenes {
    *  when the scene begins. The way the lens looks; null puts them back where they belong */
   warm: number | null = null;
 
+  private frame = 0;
+  /** s since each of them was last seen to */
+  private readonly due = new Map<string, number>();
+  /** could any of them be in the picture: before the lens, with room to spare at its edges */
+  private inSight(p: Vec, lens: SceneLens): boolean {
+    const x = p.x - lens.eye.x, z = p.z - lens.eye.z, d = Math.hypot(x, z);
+    return d < 6 || (-Math.sin(lens.look.yaw) * x - Math.cos(lens.look.yaw) * z) / d > 0.25;
+  }
   /** Everybody's bodies. Gives what the scene has the Courier do, if it has them. */
   draw(dt: number, k: number, feet: Vec, lens: SceneLens): (ActorPose & { talk: number }) | null {
     const { game, sound, dress, hero } = this.s, now = this.player.actors(k, sound.audio.latency);
@@ -193,8 +200,13 @@ export class CityScenes {
       const pace = b.walking ? 3.6 : 0, p = now.get(name);
       const mine: ActorPose = { pos: b.pos, facing: b.facing, vel: { x: Math.sin(b.facing) * pace, y: 0, z: Math.cos(b.facing) * pace }, lookAt: far < 9 ? { x: feet.x, y: feet.y + 1.6, z: feet.z } : null, gaze: null, action: null, face: {}, line: null };
       if (warm !== null) { const side = who === 'ling' ? 0.5 : -0.5; mine.pos = { x: feet.x - Math.sin(warm + side) * 2.5, y: feet.y, z: feet.z - Math.cos(warm + side) * 2.5 }; }
-      this.bodies.act(who, p ?? mine, dt);
+      // (a body costs a coat's cloth every time: one who only stands there, far off or behind the lens, is seen to now and then)
+      const due = (this.due.get(who) ?? 0) + dt, every = p || warm !== null ? 1 : !this.inSight(b.pos, lens) ? 12 : far > 45 ? 3 : far > 22 ? 2 : 1;
+      if ((this.frame + body.group.id) % every) { this.due.set(who, due); continue; }
+      this.due.set(who, 0);
+      this.bodies.act(who, p ?? mine, Math.min(0.1, due));
     }
+    this.frame++;
     const staged = this.player.staged(k);
     if (dress && this.warm !== null) {
       dress.look.actorLight(0, new THREE.Vector3(feet.x, feet.y + 2, feet.z + 1), LIT, 26, 9);

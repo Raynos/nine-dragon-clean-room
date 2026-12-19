@@ -78,6 +78,10 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   const tag = document.getElementById('tag')!, canvas = document.getElementById('gl') as HTMLCanvasElement;
   const renderer = new THREE.WebGPURenderer({ canvas, antialias: false, forceWebGL: q.get('gl') === '1' });
   renderer.shadowMap.enabled = true;
+  // the graphics can be taken away at any moment, and then nothing is drawn any more: the game stops there, and says so
+  const onLost = renderer.onDeviceLost;
+  let left = (): boolean => false;
+  renderer.onDeviceLost = (info) => { onLost.call(renderer, info); if (!cover.lost) cover.drop(left()); };
   const [phys] = await Promise.all([Physics.create(), renderer.init()]);
   keepShaders(renderer);
   cover.step('engines');
@@ -139,8 +143,9 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   const subs = town && !play ? scenePage(NO_SCENES, () => town.said()) : null, folk = () => (play ? cast(play.game, hero, sound.teller, sound.audio.latency) : []);
   // (beside the cells and the first frames; the title waits for them too)
   void town?.load(() => view.drawn(), folk().filter((f) => Math.hypot(f.pos.x - spawn.x, f.pos.y - spawn.y, f.pos.z - spawn.z) < 90));
+  left = () => { sound.audio.suspend(); return play ? play.save() : false; };
   const own = { touch: input.touchSens, mouse: input.mouseSens };
-  onSettings((s) => { input.touchSens = own.touch * s.turn; input.mouseSens = own.mouse * s.turn; input.invertY = s.invert; cam.shakes = s.shake; sound.audio.setVolumes(s); });
+  onSettings((s) => { input.touchSens = own.touch * s.turn; input.mouseSens = own.mouse * s.turn; input.invertY = s.invert; input.setKeys(s.keys); cam.shakes = s.shake; sound.audio.setVolumes(s); });
 
   // Before play: the cells round the hero come in and are dressed; then one look all round, so every shader is built
   // behind the title and none in play; then frames until they come evenly. Then cover.ready(): the signal
@@ -201,7 +206,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   };
 
   renderer.setAnimationLoop((now: number) => {
-    if (!governor.due(now)) return;
+    if (cover.lost || !governor.due(now)) return;
     // (a title somebody is reading needs no thirty pictures a second behind it)
     if (stage === 'choose') { if (now - asked < 500) return; asked = now; }
     const dt = last ? Math.min((now - last) / 1000, 0.1) : 0;

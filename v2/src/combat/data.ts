@@ -87,6 +87,8 @@ export const FRAME = {
   rise: 0.2,
   /** ways it may stand: off the line to the foe, to either side; and tilts down from where the player points it */
   off: [0, 0.18, 0.34, 0.52],
+  /** with a wall at their back, from the side as well */
+  round: [0.9, 1.3, 1.7],
   /** and this one on level ground */
   level: -0.26,
   tilt: [0.25, 0.05, -0.12, -0.26, -0.4, -0.55],
@@ -111,6 +113,8 @@ export const FRAME = {
   coverFree: 0.08,
   coverCost: 2.5,
   insideCost: 0.7,
+  /** and one without the hero in it: straight over their head the foe may show well, and nobody sees whom they play */
+  lostCost: 0.6,
   overCost: 0.06,
   /** what a shot is worth: the foe seen, less turning there (a radian), tilting, and a boom cut short */
   turnCost: 0.22,

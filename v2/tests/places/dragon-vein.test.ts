@@ -18,7 +18,8 @@ import { BLIND, say, sight, type Stretch } from '../ground/sight';
 import { noWayDown, runAtWalls, runThrough } from './body';
 
 const V = (p: P3): { x: number; y: number; z: number } => ({ x: p[0], y: p[1], z: p[2] }), at = (n: string): P3 => spots[`dragon-vein:${n}`], HEART = at('heart'), GATE: P3 = [-113, F, 14], RANGE = 15;
-const extra: Record<string, P3> = { 'dragon-vein:gate': GATE, 'dragon-vein:well-foot': [-166, F, -13], 'dragon-vein:stair-foot': FOOT_AT, 'dragon-vein:last-corner': CORNERS[3], 'dragon-vein:first-corner': CORNERS[0] };
+const extra: Record<string, P3> = { 'dragon-vein:gate': GATE, 'dragon-vein:well-foot': [-166, F, -13], 'dragon-vein:stair-foot': FOOT_AT, 'dragon-vein:last-corner': CORNERS[3], 'dragon-vein:first-corner': CORNERS[0],
+  'dragon-vein:street-mouth': [-137, F, -14], 'dragon-vein:corner-2': CORNERS[1], 'dragon-vein:corner-3': CORNERS[2], 'dragon-vein:out': OUT };
 let city: HandCity, nav: FlatNav;
 beforeAll(async () => { city = new HandCity([{ ...place, spots: { ...spots, ...extra } }, taiping, market]); nav = new FlatNav(await bakeGround(city)); }, 120_000);
 const length = (p: { x: number; y: number; z: number }[], a: { x: number; y: number; z: number }): number => { let l = 0, o = a; for (const q of p) { l += Math.hypot(q.x - o.x, q.y - o.y, q.z - o.z); o = q; } return l; };
@@ -43,13 +44,24 @@ describe('Dragon Vein', () => {
       { from: `${D}wheel-first`, to: `${D}wheel-second`, what: 'the second wheel, from the first', mark: 'wheel-second' },
       { from: `${D}wheel-second`, to: `${D}pipe-foot`, what: 'Chow, from the second wheel' },
       { from: `${D}pipe-way`, to: `${D}pipe-top`, what: 'the Dial, from the top of the pipe', mark: 'the-dial' },
-      { from: `${D}well-foot`, to: `${D}last-corner`, what: 'the stair up, from the street’s end', mark: 'way-up' },
       { from: `${D}stair-foot`, to: `${D}gate`, what: 'the Vein, from the foot of the stair', mark: 'the-vein' },
       { from: `${D}heart`, to: `${D}gate`, what: 'the gate out, from Ma', mark: 'pipe-gate' },
       { from: 'taiping-ward:vein-look', to: `${D}heart`, what: 'the Dial, from Taiping’s chalk street', mark: 'the-dial' },
     ];
     const seen = list.filter((s) => !s.from.startsWith('taiping')).map((s) => sight(city, nav, s)); for (const s of seen) console.log(say(s));
     expect(seen.slice(0, 6).filter((s) => !s.walk || !s.atStart || s.blind > BLIND).map(say)).toEqual([]); expect(seen.slice(6).filter((s) => !s.atStart).map(say)).toEqual([]);
+  });
+  it('shows the way up to daylight from anywhere on the main way, sign by sign, at the quest’s own bar', () => {
+    const D = 'dragon-vein:', home = (from: string, to: string, mark: string): Stretch => ({ from: D + from, to: D + to, what: `${mark}, from ${from}`, mark });
+    const steps = [home('gate', 'street-mouth', 'day-yard'), home('way-in', 'street-mouth', 'day-yard'), home('heart', 'street-mouth', 'day-yard'), home('street-mouth', 'well-foot', 'day-street'), home('main-street', 'well-foot', 'day-street'), home('wheel-second', 'stair-foot', 'day-foot'), home('well-foot', 'stair-foot', 'day-foot'),
+      home('stair-foot', 'first-corner', 'day-1'), home('pipe-way', 'first-corner', 'day-1'), home('first-corner', 'corner-2', 'day-2'), home('corner-2', 'corner-3', 'day-3'), home('corner-3', 'last-corner', 'day-4'), home('last-corner', 'out', 'vein-mouth')], main = steps.map((s) => sight(city, nav, s));
+    // (a ray finds a board right overhead; a player does not: where a stretch begins, its sign is under 40 degrees up)
+    const marks = place.build().marks, up = (s: Stretch): number => { const e = spots[s.from] ?? extra[s.from]; return Math.min(...marks.filter((m) => m.id === s.mark).map((m) => (Math.atan2(m.at[1] + m.size![1] / 2 - e[1] - 1.6, Math.hypot(m.at[0] - e[0], m.at[2] - e[2])) * 180) / Math.PI)); };
+    expect(steps.filter((s) => !(up(s) < 40)).map((s) => `${s.what}: ${up(s).toFixed(0)} degrees up`)).toEqual([]);
+    // out of the bays off it: the next sign is in sight as soon as one is back on the main way
+    const bays = [home('bath', 'street-mouth', 'day-yard'), home('ledge', 'well-foot', 'day-street')].map((s) => sight(city, nav, s));
+    for (const s of [...main, ...bays]) console.log(`home: ${say(s)}`);
+    expect(main.filter((s) => !s.walk || !s.atStart || s.blind > BLIND).map(say)).toEqual([]); expect(bays.filter((s) => !s.walk || s.blind > BLIND).map(say)).toEqual([]);
   });
   it('has the ring at the top of the pipe in reach of Chow at its foot, and the Dial’s in reach of the yard', () => {
     const ring = (id: string) => place.build().anchors.find((a) => a.id === id)!, far = (p: P3, id: string): number => { const r = ring(id); return Math.hypot(r.x - p[0], r.y - p[1] - 1.2, r.z - p[2]); };

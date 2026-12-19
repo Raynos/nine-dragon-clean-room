@@ -1,19 +1,22 @@
 // The people of the hand-built places, on the ground those places really have.
 import { beforeAll, describe, expect, it } from 'vitest';
+import { Physics } from '../../src/core/physics';
+import { Place } from '../../src/core/place';
 import { bakeGround } from '../../src/ground/bake';
 import { HandCity } from '../../src/ground/city';
 import { FlatNav } from '../../src/ground/flat-nav';
 import { SUNNY } from '../../src/ground/sunny';
 import type { Vec } from '../../src/core/hook';
 import { Crowd, type Live, type World } from '../../src/town/crowd';
+import { footing } from '../../src/town/footing';
 import { LIVES } from '../../src/town/places';
 import type { TownPlan } from '../../src/town/plan';
 import { settle } from '../../src/town/settle';
 
 const DT = 1 / 60, dist = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
-let nav: FlatNav;
+let nav: FlatNav, phys: Physics;
 const plans = new Map<string, TownPlan>();
-beforeAll(async () => { nav = new FlatNav(await bakeGround(new HandCity(SUNNY))); for (const l of LIVES) plans.set(l.place, settle(l, nav)); }, 60_000);
+beforeAll(async () => { const city = new HandCity(SUNNY); nav = new FlatNav(await bakeGround(city)); phys = await Physics.create(); new Place(phys, city.geo); for (const l of LIVES) plans.set(l.place, settle(l, nav)); }, 60_000);
 
 describe.each(LIVES.map((l) => [l.place, l] as const))('%s', (place, life) => {
   it('is in the city, and every walk in it is on its floors', () => {
@@ -32,7 +35,7 @@ describe.each(LIVES.map((l) => [l.place, l] as const))('%s', (place, life) => {
 
   // ---- what they do about things, on this ground
   const still: Vec = { x: 0, y: 0, z: 0 };
-  const feel: World['feel'] = (a, x, z) => { const g = nav.nearest({ x, y: a.y, z }, 0.35); return g && nav.lineClear(a, g) ? g.y : null; };
+  const feel: World['feel'] = (a, x, z) => footing(phys)(a, x, z);
   const world = (hero: Vec, over: Partial<World> = {}): World => ({ hero, vel: still, rain: 0, danger: [], keep: [], ready: () => true, feel, ...over });
   const crowd = (w: World, secs = 2): Crowd => { const c = new Crowd(); c.add(plans.get(place)!); for (let t = 0; t < secs; t += DT) c.tick(DT, w); return c; };
   const of = (c: Crowd): Live[] => [...c.awake];

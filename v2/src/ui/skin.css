@@ -16,35 +16,57 @@
 #game .mark span { position: absolute; top: 16px; transform: translateX(-50%); white-space: nowrap; font-size: 14px; padding: 0 5px; background: #0b0d10b8; border-radius: 3px; }
 #game .low { position: absolute; left: 14px; right: 14px; bottom: calc(var(--safe-bottom) + 24px); display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
 /* (over the three buttons that are always there; over a weapon's own when they are out) */
-.touch #game .low { bottom: calc(var(--safe-bottom) + 218px); }
-@media (orientation: portrait) { body.touch.armed:not(.fighting) #game .low { bottom: calc(var(--safe-bottom) + 292px); } }
+.touch #game .low { bottom: calc(var(--safe-bottom) + 210px); }
+@media (orientation: portrait) {
+  body.touch.armed:not(.fighting) #game .low { bottom: calc(var(--safe-bottom) + 292px); }
+  /* (beside the hero, who stands in the middle: on the side of the thumb that presses) */
+  body.touch:not(.fighting) #game .low { align-items: flex-end; } body.touch.left:not(.fighting) #game .low { align-items: flex-start; }
+  body.touch:not(.fighting) #game .press { max-width: calc(50% - 38px); padding: 8px 10px; font-size: 17px; }
+}
 body.fighting #game .low { bottom: auto; top: calc(var(--safe-top) + 178px); }
-#game .low > :empty { display: none; }
+#game .low > :empty, #game .words > :empty { display: none; }
+/* what is said, won and to be known: over the thing to press where there is room under the hero. On a phone there is none
+   (the thumbs have it), so it stands under the facts, and the mark keeps clear of it (game/hud.ts) */
+#game .words { display: contents; }
+.touch #game .words { display: flex; flex-direction: column; align-items: center; gap: 8px; position: fixed; left: 14px; right: 14px; top: calc(var(--safe-top) + 122px); }
+.touch #game .words > * { position: static; transform: none; }
+body.touch.fighting #game .words { position: static; align-items: inherit; }
 #game .coins { font-size: 14px; color: #ffd257; opacity: 0; transition: opacity .4s; } #game .coins.on { opacity: 1; }
 #game .sheet .list { display: grid; gap: 8px; } #game .sheet .list button.on { border: 2px solid #ffd257; } #game .sheet .list small { display: block; font-weight: 500; opacity: .75; }
 #game .sheet .how { font-weight: 500; } #game .sheet .how i { display: block; height: 6px; margin-top: 6px; background: #f4efe433; } #game .sheet .how i b { display: block; height: 100%; background: #ffd257; }
 #game .hint { padding: 9px 14px; background: #ffd257; color: #16191d; border-radius: 8px; max-width: 330px; }
-#game .bark { padding: 6px 12px; background: #0b0d10c8; border-radius: 6px; max-width: 400px; font-weight: 500; font-size: calc(16px * var(--words)); } #game .bark b, #game .talk b { display: block; font-size: 13px; color: #ffd257; }
+#game .bark { padding: 6px 12px; background: #0b0d10c8; border-radius: 6px; max-width: 400px; font-weight: 500; font-size: calc(16px * var(--words)); } #game .bark.street { font-style: italic; background: #0b0d1094; } #game .bark b, #game .talk b { display: block; font-size: 13px; color: #ffd257; }
+#game.mute .bark { display: none; }
 #game .press { min-height: 54px; font-size: 18px; background: #f4efe4; color: #16191d; border: 0; box-shadow: 0 0 0 3px #16191d88; position: relative; overflow: hidden; }
 #game .press i { position: absolute; left: 0; bottom: 0; height: 6px; background: #d8452e; } #game .press kbd { font: inherit; border: 2px solid #16191d; border-radius: 5px; padding: 0 7px; margin-right: 8px; }
-#game .note { position: absolute; left: 50%; top: 27%; transform: translateX(-50%); width: max-content; max-width: 78%; text-align: center; padding: 8px 16px; background: #0b0d10d0; border-radius: 6px; font-size: 18px; } #game .note:empty { display: none; }
+#game .note { position: fixed; left: 50%; top: 27%; transform: translateX(-50%); width: max-content; max-width: 78%; text-align: center; padding: 8px 16px; background: #0b0d10d0; border-radius: 6px; font-size: 18px; } #game .note:empty { display: none; }
 #game { --words: 1; }
 #game .talk { position: absolute; left: 12px; right: 12px; bottom: calc(var(--safe-bottom) + 14px); max-width: 560px; margin: auto; display: none; pointer-events: auto; }
 #game .talk.on { display: block; }
 #game .said { padding: 14px 16px 12px; background: #0b0d10e8; border-radius: 10px; font-size: calc(20px * var(--words)); font-weight: 500; min-height: 92px; box-sizing: border-box; } #game .said small { display: block; margin-top: 8px; font-size: 13px; opacity: .7; text-align: right; }
 #game .picks { display: grid; gap: 8px; margin-top: 8px; } #game .picks button { min-height: 54px; text-align: left; font-size: 18px; } #game .picks button.on { border: 2px solid #ffd257; } #game .picks:empty { display: none; }
-#game .sheet { position: absolute; inset: 0; display: none; flex-direction: column; justify-content: center; gap: 10px; box-sizing: border-box; padding: 24px; background: #0b0d10e0; pointer-events: auto; } #game .sheet.on { display: flex; } #game .sheet > * { width: 100%; max-width: 360px; margin: 0 auto; box-sizing: border-box; } #game .sheet button { min-height: 54px; }
+#game .sheet { position: absolute; inset: 0; display: none; flex-direction: column; justify-content: safe center; gap: 10px; box-sizing: border-box; padding: 24px; background: #0b0d10e0; pointer-events: auto; overflow: auto; overscroll-behavior: contain; touch-action: pan-y; } #game .sheet.on { display: flex; } #game .sheet > * { width: 100%; max-width: 360px; margin: 0 auto; box-sizing: border-box; } #game .sheet button { min-height: 54px; }
 #game .test { position: absolute; left: 50%; bottom: calc(var(--safe-bottom) + 2px); transform: translateX(-50%); padding: 1px 8px; background: #7a1fa2; font-size: 12px; } #game .test:empty { display: none; }
 body.talking #touch, body.talking #game .low, body.talking #game .mark, body.talking #game .goal, body.talking #game .note { display: none; }
 @media (orientation: landscape) {
-  .touch #game .low { bottom: calc(var(--safe-bottom) + 12px); left: calc(var(--safe-left) + 190px); right: calc(var(--safe-right) + 206px); }
+  .touch #game .low { bottom: calc(var(--safe-bottom) + 4px); left: calc(var(--safe-left) + 190px); right: calc(var(--safe-right) + 206px); }
+  /* (the hero stands left of the middle: what there is to press is to the right of them) */
+  body.touch:not(.fighting) #game .low { left: 49%; align-items: flex-start; } body.touch:not(.fighting) #game .press { padding: 8px 12px; font-size: 17px; }
   body.fighting #game .low { top: calc(var(--safe-top) + 64px); left: 50%; right: calc(var(--safe-right) + 70px); align-items: flex-end; }
   #game .note { top: 20%; max-width: 44%; } #game .said { min-height: 76px; font-size: calc(18px * var(--words)); } #game .top { width: 270px; }
   #game .talk.two .picks { grid-template-columns: 1fr 1fr; }
+  .touch #game .words { top: calc(var(--safe-top) + 10px); left: calc(var(--safe-left) + 296px); right: calc(var(--safe-right) + 66px); }
+  .touch #game .words .bark { max-width: 100%; font-size: calc(15px * var(--words)); } .touch #game .words .note { max-width: 100%; padding: 4px 12px; font-size: 16px; }
+  .touch.left #game .words { left: calc(var(--safe-left) + 66px); right: calc(var(--safe-right) + 296px); }
+  /* the buttons under the left thumb (ui/settings.ts): they reach up into the corner of the facts, which go to the other */
+  .touch.left #game .low { right: calc(var(--safe-right) + 190px); }
+  body.touch.left.fighting #game .low { left: calc(var(--safe-left) + 70px); right: 50%; align-items: flex-start; }
+  .touch.left #game .top { left: auto; right: calc(var(--safe-right) + 12px); } .touch.left #game .menu { right: auto; left: calc(var(--safe-left) + 10px); }
+  .touch.left #game .you { flex-direction: row-reverse; } .touch.left #game .goal { margin-left: auto; }
 }
 
 /* one banner at a time: a level, a quest done */
-#game .banner { position: absolute; left: 50%; top: calc(var(--safe-top) + 118px); transform: translateX(-50%); width: max-content; max-width: min(340px, 86vw); box-sizing: border-box; padding: 10px 22px; text-align: center; background: #0b0d10e0; border-top: 3px solid #ffd257; border-bottom: 3px solid #ffd257; font-weight: 500; font-size: 16px; }
+#game .banner { position: fixed; left: 50%; top: calc(var(--safe-top) + 118px); transform: translateX(-50%); width: max-content; max-width: min(340px, 86vw); box-sizing: border-box; padding: 10px 22px; text-align: center; background: #0b0d10e0; border-top: 3px solid #ffd257; border-bottom: 3px solid #ffd257; font-weight: 500; font-size: 16px; }
 #game .banner:empty { display: none; } #game .banner b { display: block; font-size: 26px; line-height: 1.15; color: #ffd257; } #game .banner { animation: gin .25s; }
 @keyframes gin { from { opacity: 0; } }
 /* the counter */
@@ -67,4 +89,10 @@ body.framed #game .top, body.framed #game .menu, body.framed #game .low, body.fr
 #game .end.on { display: grid; animation: gin .8s; } #game .end > div { display: grid; gap: 12px; width: 100%; max-width: 420px; text-align: center; }
 body.ended #touch, body.ended #game .top, body.ended #game .menu, body.ended #game .mark, body.ended #game .low, body.ended #game .press { display: none; }
 #game .end h2 { margin: 0; font-size: 28px; line-height: 1.15; color: #ffd257; } #game .end p { margin: 0; font-weight: 500; font-size: 17px; }
+#game .end ul { display: grid; gap: 7px; margin: 4px 0; padding: 0; list-style: none; font-size: 17px; line-height: 1.25; }
+@keyframes seen { to { opacity: 1; } }
+#game .end li { opacity: 0; animation: seen .7s forwards; } #game .end .next { color: #ffd257; font-weight: 700; } #game .end .how-far { font-size: 14px; opacity: .8; }
+@media (max-height: 520px) { #game .end > div { max-width: 640px; gap: 8px; } #game .end ul { grid-template-columns: 1fr 1fr; gap: 5px 18px; font-size: 15px; } #game .end .how-far { font-size: 13px; } }
 #game .end button { min-height: 54px; font-size: 18px; } #game .end button.main { margin-top: 10px; color: #14100a; background: #ffd257; border-color: #ffd257; }
+/* (at a desk too the words stand beside the hero, who is left of the middle, and not on their shoes) */
+@media (orientation: landscape) { body:not(.touch):not(.fighting) #game .low { left: 47%; align-items: flex-start; } body:not(.touch):not(.fighting) #game .bark { max-width: 560px; text-align: left; } }

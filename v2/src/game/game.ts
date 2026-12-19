@@ -346,8 +346,11 @@ export class Game {
     }
     if (known(STALL)) offer(this.at(STALL), USE, 'See what the smith has', () => this.trade(null, 'The smith', ['edge']), { small: true });
     // (nothing to say while they learn the hook: the one thing on the screen is the hook)
-    if (this.log.tracked()?.step.goal.do !== 'hook') for (const { pos, person } of this.folk.bodies) {
+    const asks = this.log.tracked()?.step.goal, waits = asks?.do === 'talk' ? this.folk.of(asks.to).pos : null;
+    if (asks?.do !== 'hook') for (const { pos, person } of this.folk.bodies) {
       const sells = this.log.isDone('covered-road') ? SELLERS[person.id] : undefined, say = person.chat.find((k) => !k.flag || this.log.flag(k.flag))?.say;
+      // (whoever the story waits for stands beside a counter now and then: the counter can wait)
+      if (sells && waits && Math.hypot(waits.x - h.x, waits.z - h.z) < 10) continue;
       if (sells) offer(pos, TALK - 0.5, `Buy from ${person.name}`, () => this.trade(person.id, person.name, sells), { small: true });
       else if (say) offer(pos, TALK - 0.5, `Talk to ${person.name}`, () => this.open(person.id, say, () => {}), { small: true });
     }

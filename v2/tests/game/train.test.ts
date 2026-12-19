@@ -106,6 +106,24 @@ describe('the fifth quest', () => {
   }, 120_000);
 });
 
+describe.each([
+  // Dragon Vein, and home again: up the Well on foot, the train from West Market, and the last scene over the rim
+  { quest: 'rats-go-up', secs: 260, fights: 2 }, { quest: 'the-plumb-line', secs: 90, fights: 0 }, { quest: 'everyone-looks-up', secs: 260, fights: 0 },
+])('$quest', ({ quest, secs, fights }) => {
+  it.each(['one', 'two'])('is played through, and nobody fights who the story did not send (%s)', async (seed) => {
+    await beginSunny(1);
+    const s = await beginSunny(seed, { save: testSave(quest)! }), g = s.game, dens = new Set<string>(), log: string[] = [];
+    let downs = 0;
+    g.on((e) => { if (e.type === 'step') log.push(`${g.time.toFixed(0)} s ${e.step.text}`); if (e.type === 'down') { downs++; log.push('down'); } });
+    while (g.time < secs && !g.log.isDone(quest)) { s.tick(); if (g.fight.fighting) for (const f of g.fight.foes) if (f.awake && f.den) dens.add(f.den); }
+    const h = s.hero.pos, all = [...log, `${g.time.toFixed(0)} s at ${h.x.toFixed(0)}, ${h.y.toFixed(0)}, ${h.z.toFixed(0)}; ${[...dens].join()}; lost ${JSON.stringify(s.bot.lost)}`].join('\n');
+    expect(g.log.isDone(quest), all).toBe(true);
+    expect(s.bot.lost, all).toEqual([]);
+    expect(dens.size, all).toBe(fights);
+    expect(downs, all).toBeLessThan(2);
+  }, 120_000);
+});
+
 describe('the stair below the train', () => {
   it('is free of Visors until the quest has brought them; then nobody up in the garden comes down where he can only stand and look', async () => {
     await beginSunny(1);

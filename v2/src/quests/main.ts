@@ -46,7 +46,7 @@ export const MAIN: readonly Quest[] = [
   {
     id: 'every-lantern-leans', name: 'Every Lantern Leans', main: true, district: 'west-market', level: 2, teaches: 'double jump', after: ['doors-that-stick'], xp: 130, coins: 35,
     steps: [
-      { text: 'Take the train to West Market', close: { at: 'through-tower-station:platform', m: 13, text: 'Wait at the gap in the rail, under “West Market”' }, goal: { do: 'ride', line: 'monorail', to: 'west-market:station' } },
+      { text: 'Take the train to West Market', close: { at: 'through-tower-station:platform', m: 17, text: 'Wait at the gap in the rail, under “West Market”' }, goal: { do: 'ride', line: 'monorail', to: 'west-market:station' } },
       {
         text: 'Find the lantern-maker down in the night market', call: { say: 'yee.calls', m: 34 }, gives: 'lantern',
         goal: {
@@ -63,7 +63,7 @@ export const MAIN: readonly Quest[] = [
   {
     id: 'the-nineteenth-step', name: 'The Nineteenth Step', main: true, district: 'eighteen-steps', level: 3, teaches: 'sprint', after: ['every-lantern-leans'], xp: 200, coins: 45,
     steps: [
-      { text: 'Take the train to Eighteen Steps', cast: { yee: 'west-market:heart' }, goal: { do: 'ride', line: 'monorail', to: 'eighteen-steps:station' } },
+      { text: 'Take the train to Eighteen Steps', cast: { yee: 'west-market:heart' }, close: { at: 'west-market:station', m: 17, text: 'Wait at the gap in the rail, under “Trains”' }, goal: { do: 'ride', line: 'monorail', to: 'eighteen-steps:station' } },
       { text: 'Find the old man who counts the stairs', call: { say: 'yeung.aloud', m: 30 }, goal: { do: 'talk', to: 'yeung', say: ['yeung.count', 'yeung.nineteen', 'yeung.sixty', 'yeung.mine'] } },
       {
         text: 'Talk to Siu Ling',
@@ -94,6 +94,7 @@ export const MAIN: readonly Quest[] = [
         goal: { do: 'talk', to: 'chow', say: ['chow.rats', 'chow.agree', 'chow.valves', { choose: [{ say: 'courier.where-ma', then: ['chow.needle'] }, { say: 'courier.safe', then: ['chow.ask'] }] }] },
       },
       { text: 'Shut the first red wheel', goal: { do: 'use', at: 'dragon-vein:wheel-first', verb: 'Turn the wheel', hold: 1.5 }, end: ['chow.one'] },
+      { text: 'Get the Visors away from the second red wheel', goal: { do: 'fight', den: 'dragon-vein:main-street' } },
       { text: 'Shut the second red wheel', goal: { do: 'use', at: 'dragon-vein:wheel-second', verb: 'Turn the wheel', hold: 1.5 }, end: ['chow.two', 'chow.man', 'chow.climb'] },
       { text: 'Climb the red pipe to the gas main', cast: { chow: 'dragon-vein:pipe-foot' }, goal: { do: 'height', as: 'dragon-vein:pipe-way' } },
       { text: 'Stop the Neon Hawk', goal: { do: 'fight', den: 'dragon-vein:pipe-top', taunt: 'hawk.nothing' }, end: ['hawk.paid', 'chow.rat'] },
@@ -112,7 +113,7 @@ export const MAIN: readonly Quest[] = [
     ],
   },
   {
-    id: 'everyone-looks-up', name: 'Everyone Looks Up', main: true, district: 'dragon-gate-square', level: 6, teaches: 'ride', after: ['the-plumb-line'], xp: 400, coins: 100,
+    id: 'everyone-looks-up', name: 'Everyone Looks Up', main: true, alone: true, district: 'dragon-gate-square', level: 6, teaches: 'ride', after: ['the-plumb-line'], xp: 400, coins: 100,
     steps: [
       { text: 'Take the train home to the square', cast: { yeung: 'dragon-gate-square:tea-stall', ling: 'dragon-gate-square:tea-stall', pang: 'dragon-gate-square:far-rail' }, goal: { do: 'ride', line: 'monorail', to: 'dragon-gate-square:station' }, end: ['pang.door'] },
       { text: 'Say hello to Auntie Seven', goal: { do: 'talk', to: 'seven', say: ['seven.less'] } },

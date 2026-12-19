@@ -36,8 +36,12 @@ class Cover {
     el.querySelector('.say')!.textContent = STEPS[next][1];
   }
 
+  /** the picture is gone for good: nothing on this page can be drawn any more */
+  lost = false;
+
   /** everything is there. With nothing to choose (a bot, a walk in the empty city) it begins by itself */
   ready(choices: readonly Choice[], settings: () => void): void {
+    if (this.lost) return;
     document.dispatchEvent(new Event(READY));
     const el = root();
     if (!el || !choices.length) return this.begin(choices[0]);
@@ -84,15 +88,26 @@ class Cover {
     el?.classList.toggle('gone', !on);
   }
   /** it could not start: say so, and let them try again */
-  fail(why: string): void {
+  fail(why: string): void { this.stop(`The city did not open. ${why}`, 'Try again'); }
+  /** The browser has taken the graphics away (Safari does when memory is short, or after a long sleep): the canvas is black from
+   *  now on and only a new page gets another. `kept`: the game was written down just now */
+  drop(kept: boolean): void {
+    if (this.lost) return;
+    this.lost = true;
+    document.body.classList.remove('playing');
+    document.exitPointerLock?.();
+    this.stop(`The browser has dropped the picture. It does that when memory runs short.${kept ? ' Your game is kept: you go on from the last safe place you stood.' : ''}`, 'Open the city again');
+  }
+  private stop(say: string, again: string): void {
     const el = root();
     if (!el) return;
-    el.classList.add('failed');
-    el.querySelector('.say')!.textContent = `The city did not open. ${why}`;
-    const list = el.querySelector<HTMLElement>('.choices')!, b = Object.assign(document.createElement('button'), { textContent: 'Try again', className: 'main' });
+    el.classList.remove('gone', 'wait');
+    el.classList.add('failed', 'ready');
+    el.querySelector('.say')!.textContent = say;
+    const b = Object.assign(document.createElement('button'), { textContent: again, className: 'main' });
     b.addEventListener('click', () => location.reload());
-    list.replaceChildren(b);
-    el.classList.add('ready');
+    el.querySelector<HTMLElement>('.choices')!.replaceChildren(b);
+    if (!document.body.classList.contains('touch')) b.focus({ preventScroll: true });
   }
 }
 export const cover = new Cover();
