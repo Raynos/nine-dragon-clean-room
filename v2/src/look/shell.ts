@@ -6,7 +6,7 @@ import * as THREE from 'three/webgpu';
 import { TONES } from '../world/mesh';
 import { FAR_CODED, FAR_STEP } from './far';
 import type { LookCtx } from './surface';
-import { abs, attribute, float, floor, fract, fwidth, hash, max, min, mix, mod, normalWorldGeometry, positionWorld, sin, smoothstep, step, texture, uniform, vec2, vec3 } from './tsl';
+import { abs, attribute, cameraPosition, exp, length, float, floor, fract, fwidth, hash, max, min, mix, mod, normalWorldGeometry, positionWorld, sin, smoothstep, step, texture, uniform, vec2, vec3 } from './tsl';
 
 type N = any;
 
@@ -179,15 +179,15 @@ export function makeShellMaterial(ctx: LookCtx): Shell {
   const coping = coded.mul(step(below, 0.55)), copeShade = coded.mul(R(below, 0.55, 1.0));
   near3 = mix(near3, trim.mul(1.12), coping).mul(float(1).sub(copeShade.mul(0.45)));
   const hangN = texture(ctx.noise, vec2(u.mul(0.045), tk.mul(0.013))).r, hangF = texture(ctx.noise, vec2(u.mul(0.4), below.mul(0.3))).g;
-  const hang = coded.mul(step(0.5, crownH)).mul(step(below, smoothstep(0.42, 0.7, hangN).mul(3.4).mul(hangF.mul(0.7).add(0.5))));
-  near3 = mix(near3, mix(mix(vec3(0.07, 0.26, 0.06), vec3(0.22, 0.44, 0.1), hangF), vec3(0.7, 0.1, 0.36), step(0.8, crownH).mul(step(0.62, hangF))), hang);
+  const hang = coded.mul(step(0.5, crownH)).mul(step(below, smoothstep(0.45, 0.72, hangN).mul(2.3).mul(hangF.mul(0.7).add(0.5))));
+  near3 = mix(near3, mix(mix(vec3(0.045, 0.17, 0.045), vec3(0.14, 0.31, 0.07), hangF), vec3(0.6, 0.08, 0.3), step(0.88, crownH).mul(step(0.74, hangF))), hang);
   glass = glass.mul(float(1).sub(coping)).mul(float(1).sub(hang));
   // far off: the same tower in its paint, its bands while a storey can still be told, its own share of glass
   const bandLow = step(at.y, 0.4);
   const meanBand = mix(mix(mix(paint.mul(0.82), paint.mul(0.92), bandLow), mix(paint.mul(0.5), tile, bandLow), max(stack, isC.mul(0.9))), trim, pier.mul(seenX));
   const meanFlat = mix(paint.mul(0.8), tile.mul(0.8).add(paint.mul(0.2)), max(isA.mul(0.3), isC.mul(0.4)));
   const meanCol = mix(meanFlat, mix(meanBand, gCol, gardenF.mul(0.7)), seenY);
-  const dayWall = mix(near3, mix(meanCol, mix(trim, vec3(0.1, 0.3, 0.08), hang), max(coping, hang).mul(seenY)), far);
+  const dayWall = mix(near3, mix(meanCol, mix(trim, vec3(0.08, 0.22, 0.06), hang), max(coping, hang).mul(seenY)), far);
   const dayGlass = glass.mul(float(1).sub(far));
   // by night: stained concrete and its panes
   const concrete = tintC.mul(0.42).mul(block).mul(stain.mul(0.6).add(0.55)).mul(float(1).sub(storey.mul(0.45)));
@@ -221,13 +221,15 @@ export function makeShellMaterial(ctx: LookCtx): Shell {
   const leafy = is('piece').mul(step(tint.x.add(0.06), tint.y)).mul(step(tint.z.add(0.04), tint.y)).mul(dayP);
   const leaves = tint.xyz.mul(texture(ctx.noise, vec2(p.x.add(p.y), p.z.sub(p.y)).mul(0.21)).g.mul(0.9).add(0.45));
   const col = mix(mix(mix(mix(other, paved, flat), soffit, underS), leaves, leafy), wallCol, wall);
-  m.colorNode = col;
+  // haze by distance, by day: a tower 300 m off is a third of the way to the sky's own blue, and its paint that much paler
+  const haze = float(1).sub(exp(length(cameraPosition.sub(p)).mul(-0.0014))).mul(dayP).mul(wall.mul(0.5).add(0.5));
+  m.colorNode = col.mul(float(1).sub(haze.mul(0.8)));
 
   const night = float(1).sub(dayP);
   const fill = ctx.lamps.fill(p, ng).mul(ctx.day.lamps(p)).add(ctx.lamps.skyLight(p, ng).mul(night)).add(ctx.day.bounceAt(p, ng));
   // by day a window is dark glass that takes the sky; its lamp is a trace
   const lampOn = mix(float(1), float(0.06), dayP);
-  m.emissiveNode = col.mul(fill).add(glow.mul(lit).mul(mix(float(1), mix(glass, float(1), far), dayOn)).mul(wall).mul(windows).mul(lampOn)).add(signCol.mul(signLit).mul(wall).mul(windows).mul(1.3).mul(lampOn)).add(tint.xyz.mul(is('shop')).mul(0.5).mul(lampOn));
+  m.emissiveNode = ctx.day.horizon.mul(vec3(0.95, 0.83, 0.72)).mul(haze).mul(0.62).add(col.mul(fill).mul(float(1).sub(haze.mul(0.6)))).add(glow.mul(lit).mul(mix(float(1), mix(glass, float(1), far), dayOn)).mul(wall).mul(windows).mul(lampOn)).add(signCol.mul(signLit).mul(wall).mul(windows).mul(1.3).mul(lampOn)).add(tint.xyz.mul(is('shop')).mul(0.5).mul(lampOn));
   const glassR = dayGlass.mul(wall).mul(dayP);
   m.roughnessNode = mix(mix(float(0.9), mix(slab.mul(0.3).add(0.3), float(0.05), wet), flat), float(0.08), glassR);
   (m as N).receivedShadowNode = ctx.day.received;

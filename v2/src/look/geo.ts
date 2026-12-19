@@ -349,6 +349,43 @@ export class Geo {
     return this;
   }
 
+  /**
+   * A crown of leaves about a point: `n` sprays of `spray` pointed leaves, standing out of a ball of radius `r`
+   * (squashed by `sy`), each leaf about `size` long. Their normals are the ball's, so the crown takes the sun as one
+   * round thing while its outline is leaves; a leaf is dark at its stem and bright at its tip, and the crown is
+   * brighter on top than underneath. Put a smaller, darker blob inside it to close the gaps.
+   */
+  leaves(r: number, x: number, y: number, z: number, n: number, size: number, sy: number, seed: number, spray = 3): this {
+    let a = (Math.floor(seed * 99991) * 0x9e3779b1) >>> 0 || 1;
+    const rnd = (): number => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const cr = this.r, cg = this.g, cb = this.b;
+    const d = new THREE.Vector3(), t1 = new THREE.Vector3(), t2 = new THREE.Vector3(), dir = new THREE.Vector3(), w = new THREE.Vector3(), nm = new THREE.Vector3();
+    const p = new THREE.Vector3(), q = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
+    const put = (v: THREE.Vector3, k: number): number => { this.r = cr * k; this.g = cg * k; this.b = cb * k; return this.vert(v, nm, 0.4, 0.4, 1e3, 1e3); };
+    for (let k = 0; k < n; k++) {
+      const ph = Math.acos(1 - (2 * (k + 0.5)) / n), th = k * 2.39996 + seed * 6.283;
+      d.set(Math.sin(ph) * Math.cos(th), Math.cos(ph), Math.sin(ph) * Math.sin(th));
+      const rr = r * (0.84 + 0.26 * rnd());
+      p.set(x + d.x * rr, y + d.y * rr * sy, z + d.z * rr);
+      t1.set(d.z, 0, -d.x); if (t1.lengthSq() < 1e-4) t1.set(1, 0, 0); t1.normalize(); t2.crossVectors(d, t1);
+      const tone = 0.74 + 0.4 * (d.y * 0.5 + 0.5) + (rnd() - 0.5) * 0.22;
+      for (let j = 0; j < spray; j++) {
+        const an = rnd() * 6.283, len = size * (0.8 + 0.5 * rnd()), wide = len * (0.24 + 0.1 * rnd());
+        dir.copy(d).multiplyScalar(0.55).addScaledVector(t1, Math.cos(an) * 0.85).addScaledVector(t2, Math.sin(an) * 0.85); dir.y -= 0.3 * rnd(); dir.normalize();
+        w.crossVectors(dir, d).normalize().multiplyScalar(wide);
+        nm.copy(d).addScaledVector(dir, 0.35).normalize();
+        q[0].copy(p); q[1].copy(p).addScaledVector(dir, len * 0.42).add(w); q[2].copy(p).addScaledVector(dir, len * 0.42).sub(w); q[3].copy(p).addScaledVector(dir, len);
+        // (the face that looks out of the crown is the front)
+        const out = t1.copy(q[1]).sub(q[0]).cross(t2.copy(q[2]).sub(q[0])).dot(d) > 0;
+        const i0 = put(q[0], tone * 0.5), i1 = put(q[out ? 1 : 2], tone * 0.95), i2 = put(q[out ? 2 : 1], tone * 0.95), i3 = put(q[3], tone * 1.3);
+        this.idx.push(i0, i1, i2, i1, i3, i2);
+        t1.set(d.z, 0, -d.x); if (t1.lengthSq() < 1e-4) t1.set(1, 0, 0); t1.normalize(); t2.crossVectors(d, t1);
+      }
+    }
+    this.r = cr; this.g = cg; this.b = cb;
+    return this;
+  }
+
   /** A lathe about the y axis from a profile of [radius, height] pairs, bottom to top. */
   lathe(profile: [number, number][], seg: number, x = 0, y = 0, z = 0): this {
     const base = this.pos.length / 3;

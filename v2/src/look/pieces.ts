@@ -2,7 +2,7 @@
 // Each is built where its mark stands, turned the mark's way (its front along +z at yaw 0), and merged into the
 // District's one static mesh: a piece costs triangles, never a draw. Words come from the sign atlas.
 import * as THREE from 'three/webgpu';
-import { Geo, S, V3, NY, xform } from './geo';
+import { Geo, S, V3, NX, NY, PX, PY, xform } from './geo';
 import { MESH } from './surface';
 import { rng } from './rng';
 import { roofTier } from './sets';
@@ -27,7 +27,9 @@ export function tree(chunk: KitChunk, x: number, y: number, z: number, h: number
   g.hex(C.soil).surf(S.concrete).cyl(pr * 0.7, pr * 0.7, 0.04, light ? 8 : 12, 0, 0.72, 0);
   for (let i = 0, n = light ? 4 : 7; i < n; i++) {
     const a = (i / n) * 6.28 + r() * 0.5, c = LEAF[i % LEAF.length];
-    g.color(c[0], c[1], c[2]).surf(S.foliage).blob(0.3 + r() * 0.14, Math.cos(a) * pr * 0.46, 0.88, Math.sin(a) * pr * 0.46, 6, 4, 0.75, 0.16, r());
+    const br = 0.3 + r() * 0.14, bx = Math.cos(a) * pr * 0.46, bz = Math.sin(a) * pr * 0.46, bs = r();
+    g.color(c[0] * 0.55, c[1] * 0.55, c[2] * 0.55).surf(S.foliage).blob(br * 0.8, bx, 0.88, bz, 5, 3, 0.75, 0.16, bs);
+    g.color(c[0], c[1], c[2]).leaves(br, bx, 0.9, bz, light ? 7 : 14, 0.26, 0.8, bs, 2);
   }
   // the trunk leans a little and forks; each bough ends in the crown
   const top = 2.7 * k, lean = (r() - 0.5) * 0.5;
@@ -40,13 +42,171 @@ export function tree(chunk: KitChunk, x: number, y: number, z: number, h: number
     const cx = lean + Math.cos(a) * out, cz = -lean * 0.4 + Math.sin(a) * out, rad = (i === 0 ? 1.25 : 0.75 + r() * 0.4) * k;
     if (i > 0 && !light) { g.hex(C.timber).surf(S.timber); g.tube([V3(lean, cy - 0.2 * k, -lean * 0.4), V3(cx * 0.8, cy + up * 0.6, cz * 0.8)], 0.06 * k, 5); }
     const c = LEAF[Math.floor(r() * LEAF.length)], by = cy + up + 0.5 * k;
-    g.color(c[0], c[1], c[2]).surf(S.foliage).blob(rad * 1.1, cx, by, cz, light ? 8 : 12, light ? 5 : 8, 0.74 + r() * 0.2, 0.2, r());
+    // a crown is leaves over a dark heart: its outline is leaf points and never a ball's
+    const sy = 0.74 + r() * 0.2, sd = r();
+    g.color(c[0] * 0.5, c[1] * 0.5, c[2] * 0.5).surf(S.foliage).blob(rad * 0.86, cx, by, cz, light ? 6 : 8, light ? 4 : 5, sy, 0.16, sd);
+    g.color(c[0], c[1], c[2]).leaves(rad * 1.0, cx, by, cz, light ? 30 : 70, (light ? 0.5 : 0.4) * k, sy, sd);
     // in flower: sprays of blossom on the crown's sunny side
     if (flower) for (let j = 0, n = light ? 2 : 4; j < n; j++) {
       const fa = r() * 6.28, fu = 0.2 + r() * 0.7, fr = rad * 1.06;
       g.color(petal[0], petal[1], petal[2]).surf(S.foliage).blob(0.2 * k + r() * 0.12, cx + Math.cos(fa) * fr * Math.sqrt(1 - fu * fu), by + fu * fr * 0.8, cz + Math.sin(fa) * fr * Math.sqrt(1 - fu * fu), 5, 3, 0.8, 0.2, r());
     }
   }
+  g.pop();
+  chunk.addGeo(g);
+}
+
+/**
+ * West Market's turning sign, about its own axis at the origin and from y 0 to `high`: an eight-sided drum of
+ * cinnabar lacquer between two gilt rims, 九龍城 down four of its sides and a gilt fret on the other four, a tiled
+ * cap with a finial, lanterns under its lower rim. It is built about the origin so that whoever holds it can turn it.
+ */
+export function turningSign(look: Look, chunk: KitChunk, r: number, high: number, light: boolean): void {
+  const g = new Geo(), rb = r * 0.94, apo = rb * Math.cos(Math.PI / 8);
+  g.push(new THREE.Matrix4().makeRotationY(Math.PI / 8));
+  g.hex(C.cinnabar).surf(S.lacquer).lathe([[rb, 0.3], [rb, high - 0.3]], 8);
+  g.hex(C.gold).surf(S.gold).lathe([[rb * 0.6, 0], [r + 0.22, 0.04], [r + 0.22, 0.3], [rb, 0.34]], 8).lathe([[rb, high - 0.34], [r + 0.22, high - 0.3], [r + 0.22, high - 0.04], [rb * 0.6, high]], 8);
+  g.hex(0x1f6a4a).surf(S.roofTile).lathe([[r + 0.5, high - 0.06], [r * 0.55, high + 0.7], [0.5, high + 1.25]], 8);
+  g.hex(C.gold).surf(S.gold).lathe([[0.5, high + 1.25], [0.2, high + 1.5], [0.34, high + 1.8], [0.04, high + 2.2]], 8);
+  g.pop();
+  for (let k = 0; k < 8; k++) {
+    const a = (k / 8) * Math.PI * 2, face = new THREE.Matrix4().makeRotationY(a);
+    g.push(face);
+    if (k % 2 === 0) {
+      // (the board itself is the sign atlas's; a gilt frame round it here)
+      g.hex(C.gold).surf(S.gold);
+      for (const sx of [-1, 1]) g.box(0.08, high - 1.3, 0.06, sx * 0.98, high / 2, apo + 0.03);
+      g.box(2.04, 0.08, 0.06, 0, 0.69, apo + 0.03).box(2.04, 0.08, 0.06, 0, high - 0.69, apo + 0.03);
+    } else {
+      // a fret: a gilt border and a lozenge in it
+      g.hex(C.gold).surf(S.gold);
+      for (const sx of [-1, 1]) g.box(0.06, high - 1.6, 0.04, sx * 0.8, high / 2, apo + 0.02);
+      g.box(1.66, 0.06, 0.04, 0, 0.83, apo + 0.02).box(1.66, 0.06, 0.04, 0, high - 0.83, apo + 0.02);
+      g.push(new THREE.Matrix4().makeTranslation(0, high / 2, apo + 0.02).multiply(new THREE.Matrix4().makeRotationZ(Math.PI / 4)));
+      g.box(0.9, 0.06, 0.04, 0, 0.45, 0).box(0.9, 0.06, 0.04, 0, -0.45, 0).box(0.06, 0.9, 0.04, 0.45, 0, 0).box(0.06, 0.9, 0.04, -0.45, 0, 0);
+      g.pop();
+    }
+    g.pop();
+    if (k % 2 === 0) look.sign(chunk, 'kowloon-plaque', new THREE.Matrix4().multiplyMatrices(face, new THREE.Matrix4().makeTranslation(0, high / 2, apo + 0.05)), high - 1.5, { lamp: false, depth: 0.06 });
+    chunk.add('lantern', new THREE.Matrix4().multiplyMatrices(new THREE.Matrix4().makeRotationY(a + Math.PI / 8), new THREE.Matrix4().makeTranslation(0, -0.02, r + 0.05)), (k * 0.37 + 0.13) % 1, { lod: light });
+  }
+  chunk.addGeo(g);
+}
+
+/**
+ * The giant tooth of Taiping Ward's dentists: a molar of ivory enamel on an arm out of the wall, four cusps on its
+ * crown, two roots under it and its word on the face that looks into the court. `x, y, z` is the middle of its crown
+ * where crown meets roots (y), `r` the crown's radius, `out` the way it faces (+1 or -1 along x), `wall` the wall's x.
+ */
+export function giantTooth(look: Look, chunk: KitChunk, x: number, y: number, z: number, r: number, out: number, wall: number): void {
+  const g = new Geo(), ivory = 0xe6dfc8, k = r / 2.5;
+  g.at(x, y, z);
+  // the crown: a waist where it meets the gum, a full belly, a shoulder; it is deeper along the wall than out from it
+  g.push(new THREE.Matrix4().makeScale(0.72, 1, 1));
+  g.hex(ivory).surf(S.lacquer).lathe([[1.5 * k, -0.9 * k], [2.05 * k, -0.5 * k], [2.45 * k, 0.5 * k], [2.5 * k, 1.5 * k], [2.2 * k, 2.25 * k], [1.5 * k, 2.6 * k], [0.4 * k, 2.5 * k]], 14);
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) g.sphere(1.25 * k, sx * 1.05 * k, 2.15 * k, sz * 1.1 * k, 9, 6, 0.62);
+  // the gum line, in rose
+  g.hex(0xb8504a).surf(S.lacquer).lathe([[1.48 * k, -1.0 * k], [1.62 * k, -0.86 * k], [1.56 * k, -0.7 * k]], 14);
+  // two roots, splayed, tapering to a blunt point
+  g.hex(0xd9cfb2).surf(S.lacquer);
+  for (const s of [-1, 1]) {
+    g.push(new THREE.Matrix4().makeTranslation(0, -0.8 * k, s * 1.1 * k).multiply(new THREE.Matrix4().makeRotationX(-s * 0.16)));
+    g.lathe([[0.18 * k, -2.75 * k], [0.5 * k, -2.5 * k], [0.85 * k, -1.2 * k], [1.0 * k, 0], [0.9 * k, 0.3 * k]], 10);
+    g.pop();
+  }
+  g.pop();
+  // the arm out of the wall and the two straps it hangs by
+  g.hex(0x2c2e30).surf(S.bareMetal).box(Math.abs(x - wall) + 1.2 * k, 0.22, 0.22, (wall - x) / 2 + out * 0.6 * k, 3.0 * k, 0);
+  for (const s of [-1, 1]) g.box(0.08, 0.6 * k, 0.08, 0, 2.75 * k, s * 0.8 * k);
+  g.pop();
+  chunk.addGeo(g);
+  look.sign(chunk, 'dentist-tooth', new THREE.Matrix4().makeRotationY((out * Math.PI) / 2).setPosition(x + out * 1.8 * k, y + 0.95 * k, z), 1.7 * k, { lamp: false, depth: 0.16 });
+}
+
+/**
+ * A board of the way up out of Dragon Vein: painted tin in a dark iron frame, hung on two straps under a hooded lamp
+ * of its own, and a cinnabar arrow at `at` along it (0: at the end it points to). Where it leads is written on the
+ * Build's own board over the rest of the tin. Its middle at (x, y, z), `w` by `h`, looking the way `yaw` turns +z;
+ * `arrow`: up, or to its reader's left or right.
+ */
+export function daySign(look: Look, chunk: KitChunk, x: number, y: number, z: number, yaw: number, w: number, h: number, arrow: 'on' | 'left' | 'right', at = 0): void {
+  const g = new Geo(), V = (a: number, b: number): THREE.Vector3 => new THREE.Vector3(a, b, 0.036);
+  g.at(x, y, z, yaw);
+  // the frame, the tin, a painted line round it, a bolt in each corner
+  g.hex(0x1a211f).surf(S.paintedMetal).box(w + h * 0.16, h * 1.16, 0.1, 0, 0, -0.06);
+  // its back: the tin's red underside, and the two iron straps that stiffen it
+  g.hex(C.cinnabarDeep).surf(S.paintedMetal).box(w, h, 0.02, 0, 0, -0.115);
+  g.hex(0x24201c).surf(S.bareMetal).box(w + h * 0.1, h * 0.07, 0.03, 0, h * 0.26, -0.13).box(w + h * 0.1, h * 0.07, 0.03, 0, -h * 0.26, -0.13);
+  g.color(0.6, 0.55, 0.4).surf(S.paintedMetal).box(w, h, 0.06);
+  g.hex(C.cinnabarDeep).surf(S.paintedMetal);
+  for (const s of [-1, 1]) g.box(w - h * 0.14, h * 0.03, 0.07, 0, s * (h / 2 - h * 0.085), 0, PX | NX).box(h * 0.03, h * 0.83 + h * 0.03, 0.07, s * (w / 2 - h * 0.085), 0, 0, PY | NY);
+  g.hex(0x24201c).surf(S.bareMetal);
+  for (const sx of [-1, 1]) for (const sy of [-1, 1]) g.box(h * 0.035, h * 0.035, 0.08, sx * (w / 2 - h * 0.035), sy * (h / 2 - h * 0.035), 0);
+  // the straps it hangs by, and its lamp: a tin hood on two arms, a tube under it
+  for (const s of [-1, 1]) g.box(0.07, 0.9, 0.04, s * w * 0.36, h * 0.58 + 0.45, -0.07).box(0.05, 0.05, 0.42, s * w * 0.2, h * 0.58 + 0.12, 0.13);
+  g.hex(0x1a211f).surf(S.paintedMetal).box(w * 0.56, 0.05, 0.36, 0, h * 0.58 + 0.17, 0.26).box(w * 0.56, 0.16, 0.04, 0, h * 0.58 + 0.09, 0.44);
+  g.color(2.4, 1.9, 1.1).surf(S.emissive).box(w * 0.5, 0.05, 0.07, 0, h * 0.58 + 0.11, 0.3);
+  // the arrow, painted on: a shaft and a head, the way it points
+  // (on the end of the board the Build gave it; the words on the other end are a board of the Build's own)
+  const a = h * 0.27, side = arrow === 'left' ? -1 : 1, ax = at || side * (w / 2 - h * 0.5);
+  const dx = arrow === 'on' ? 0 : side, dy = arrow === 'on' ? 1 : 0, nx = -dy, ny = dx, t = a * 0.24;
+  const P = (along: number, off: number): THREE.Vector3 => V(ax + dx * along + nx * off, dy * along + ny * off);
+  g.hex(C.cinnabarDeep).surf(S.paintedMetal).quad(P(-a, -t), P(a * 0.2, -t), P(a * 0.2, t), P(-a, t)).quad(P(a * 0.1, -a * 0.72), P(a, 0), P(a, 0), P(a * 0.1, a * 0.72));
+  g.pop();
+  chunk.addGeo(g);
+  const sin = Math.sin(yaw), cos = Math.cos(yaw);
+  look.lamp({ x: x + sin * 1.1, y: y + h * 0.5, z: z + cos * 1.1, r: 1, g: 0.86, b: 0.62, power: 8 + w, radius: 7 + w * 0.4 });
+}
+
+/**
+ * A noodle seller's great bowl, hung over his stall: a cinnabar bowl on a foot with a gilt rim and two gilt lines,
+ * broth and a heap of noodles in it, and a pair of chopsticks lifting a hank of them out. Middle at (x, z), from `lo`
+ * (under its foot) to `hi` (its rim), `r` at the rim.
+ */
+export function noodleBowl(chunk: KitChunk, x: number, z: number, lo: number, hi: number, r: number, seed: number): void {
+  const g = new Geo(), h = hi - lo, R = rng(Math.floor(seed * 9973) + 5);
+  g.at(x, lo, z);
+  g.hex(C.cinnabar).surf(S.lacquer).lathe([[r * 0.5, 0], [r * 0.52, h * 0.16], [r * 0.6, h * 0.24], [r * 0.82, h * 0.5], [r * 0.95, h * 0.78], [r, h * 0.97]], 18);
+  g.cyl(r * 0.5, r * 0.5, 0.04, 14, 0, 0, 0, 'y', true);
+  g.hex(C.gold).surf(S.gold).lathe([[r * 1.0, h * 0.95], [r * 1.03, h * 0.99], [r * 0.96, h * 1.01]], 18).lathe([[r * 0.84, h * 0.52], [r * 0.875, h * 0.56]], 18).lathe([[r * 0.505, 0.02], [r * 0.525, h * 0.15]], 18);
+  // broth to near the rim
+  g.hex(0xa8742c).surf(S.lacquer).cyl(r * 0.95, r * 0.95, 0.04, 18, 0, h * 0.9, 0, 'y', true);
+  // the noodles: loops heaped in the middle
+  g.hex(0xe9d596).surf(S.plaster);
+  for (let i = 0; i < 16; i++) {
+    const a = R() * Math.PI * 2, d = R() * r * 0.4, rx = r * (0.2 + R() * 0.22), rz = r * (0.14 + R() * 0.2), up = h * (0.93 + (1 - d / (r * 0.4)) * 0.1 + R() * 0.03), tw = R() * Math.PI, pts: THREE.Vector3[] = [];
+    for (let j = 0; j <= 10; j++) { const t = (j / 10) * Math.PI * 2, px = Math.cos(t) * rx, pz = Math.sin(t) * rz; pts.push(V3(Math.cos(a) * d + px * Math.cos(tw) - pz * Math.sin(tw), up + Math.sin(t * 2 + i) * 0.05, Math.sin(a) * d + px * Math.sin(tw) + pz * Math.cos(tw))); }
+    g.tube(pts, r * 0.03, 5);
+  }
+  // chopsticks from over the rim down into the heap, and the hank they lift
+  const tip = V3(-r * 0.05, h * 1.5, 0), end = V3(r * 1.15, h * 2.35, r * 0.25);
+  g.hex(0x6a1a10).surf(S.lacquer);
+  for (const s of [-1, 1]) g.tube([V3(tip.x, tip.y, tip.z + s * r * 0.05), V3(end.x, end.y, end.z + s * r * 0.11)], r * 0.028, 6, true);
+  g.hex(0xe9d596).surf(S.plaster);
+  for (let i = 0; i < 7; i++) {
+    const s = (i / 6 - 0.5) * r * 0.2, fx = (R() - 0.5) * r * 0.5, fz = (R() - 0.5) * r * 0.5, sway = (R() - 0.5) * r * 0.2;
+    g.tube([V3(fx, h * 0.96, fz), V3(fx * 0.6 + sway, h * 1.14, fz * 0.6), V3(tip.x + sway * 0.5, h * 1.34, s * 0.8), V3(tip.x + r * 0.06, tip.y + 0.04, s), V3(tip.x + r * 0.14 + R() * 0.1, tip.y - h * 0.1, s + sway * 0.3)], r * 0.03, 5);
+  }
+  g.pop();
+  chunk.addGeo(g);
+}
+
+/** A great paper lantern, its middle at (x, z), from `lo` to `hi` and `r` across at its widest: ribs, gilt caps, a tassel. */
+export function greatLantern(chunk: KitChunk, x: number, z: number, lo: number, hi: number, r: number): void {
+  const g = new Geo(), h = hi - lo, mid = (lo + hi) / 2;
+  g.at(x, 0, z);
+  g.hex(0xc8200f).surf(S.paper).lathe([[r * 0.56, lo + h * 0.03], [r * 0.9, lo + h * 0.14], [r * 1.04, lo + h * 0.3], [r * 1.1, mid], [r * 1.04, hi - h * 0.3], [r * 0.9, hi - h * 0.14], [r * 0.56, hi - h * 0.03]], 16);
+  g.hex(C.gold).surf(S.gold).cyl(r * 0.6, r * 0.6, h * 0.1, 12, 0, lo - h * 0.06, 0, 'y', true).cyl(r * 0.6, r * 0.6, h * 0.1, 12, 0, hi - h * 0.04, 0, 'y', true);
+  // ribs down its sides, proud of the paper
+  g.hex(0x7a1208).surf(S.lacquer);
+  for (let k = 0; k < 8; k++) {
+    const a = (k / 8) * Math.PI * 2, c = Math.cos(a), s = Math.sin(a), pts: THREE.Vector3[] = [];
+    for (const [rr, yy] of [[0.58, lo + h * 0.03], [0.93, lo + h * 0.14], [1.07, lo + h * 0.3], [1.13, mid], [1.07, hi - h * 0.3], [0.93, hi - h * 0.14], [0.58, hi - h * 0.03]]) pts.push(V3(c * r * rr, yy, s * r * rr));
+    g.tube(pts, 0.035, 4);
+  }
+  // the tassel: a gilt knot, a red skirt of cords
+  g.hex(C.gold).surf(S.gold).sphere(r * 0.16, 0, lo - h * 0.12, 0, 8, 5);
+  g.hex(0xb01a0c).surf(S.cloth).lathe([[r * 0.05, lo - h * 0.14], [r * 0.2, lo - h * 0.22], [r * 0.16, lo - h * 0.48]], 8);
   g.pop();
   chunk.addGeo(g);
 }

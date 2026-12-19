@@ -11,10 +11,11 @@ import { createLook, xform, type KitChunk, type Look } from './index';
 import { Geo, S } from './geo';
 import { KitBatch } from './kit';
 import { OPEN, applyLight } from './day';
+import { rimLine, rimPath, rimTrains } from './rim';
 import { farCity, type FarMark, type FarWall } from './far';
 import { dressInto, shadeHex, WEIGHT, type HomeCell, type PlaceInput, type PlaceMark, type PlacePart } from './place';
 import { bountyWall, lanternString, paifang, temple } from './sets';
-import { bench, booth, clockTower, dragonPost, handCart, portal, postClock, railBeam, railPier, teaStall, tree } from './pieces';
+import { bench, booth, clockTower, daySign, dragonPost, giantTooth, greatLantern, handCart, noodleBowl, portal, postClock, railBeam, railPier, teaStall, tree, turningSign } from './pieces';
 import { makeShellMaterial } from './shell';
 
 /** what the mirror in the wet paving draws: the place and the far city, and nobody who walks in them */
@@ -49,7 +50,10 @@ export interface PlacedPage {
 const GATE_SIGN: Record<string, string> = { 'train-gate': 'train-street', 'south-gate': 'square', 'customs-gate': 'customs', 'dragon-gate': 'dragon-gate' };
 
 /** The look's own models on a Build's marks. False for a kind it has none for: its grey parts are then dressed by shade. */
-export function setPiece(look: Look, chunk: KitChunk, m: PlaceMark, parts: readonly PlacePart[]): boolean {
+/** the turning signs met while a place was dressed: PlaceLook builds each one about its own axis */
+const TURNING: { x: number; y: number; z: number; r: number; high: number; top: number }[] = [];
+
+export function setPiece(look: Look, chunk: KitChunk, m: PlaceMark, parts: readonly PlacePart[], hide: (p: PlacePart) => void = () => {}): boolean {
   const [x, y, z] = m.at, s = m.size ?? [1, 1, 1], seed = Math.abs(Math.sin(x * 12.9898 + z * 78.233) * 43758.5453) % 1;
   // along its own width, from where it stands
   const cos = Math.cos(m.yaw), sin = Math.sin(m.yaw), across = (p: PlacePart) => (p.x - x) * cos - (p.z - z) * sin;
@@ -79,6 +83,75 @@ export function setPiece(look: Look, chunk: KitChunk, m: PlaceMark, parts: reado
   if (m.kind === 'grove') {
     const tub = parts.find((p) => p.drum && p.shade === 'slab');
     tree(chunk, x, y, z, s[1], (tub ? tub.hx : s[0] / 2) * 2, seed, light);
+    return true;
+  }
+  if (m.kind === 'turning-sign') {
+    // (it turns: built about its own axis into a batch of its own, by PlaceLook)
+    const body = parts.filter((p) => p.drum).sort((a, b) => b.hx * b.hy - a.hx * a.hy)[0], pole = parts.filter((p) => p.drum && p.hx < 0.6).sort((a, b) => b.y + b.hy - a.y - a.hy)[0];
+    if (!body) return false;
+    TURNING.push({ x: body.x, y: y, z: body.z, r: body.hx, high: s[1], top: pole ? pole.y + pole.hy : y + s[1] });
+    return true;
+  }
+  if (m.kind === 'great-lantern') {
+    // (in place of the Build's plain drums; the lines it hangs from are drawn here as they were planned)
+    const drum = parts.filter((p) => p.drum && p.shade === 'red').sort((a, b) => b.hx - a.hx)[0];
+    if (!drum) return false;
+    greatLantern(chunk, drum.x, drum.z, drum.y - drum.hy, drum.y + drum.hy, drum.hx);
+    const lines = new Geo().hex(0x3a2a20).surf(S.bareMetal), q = new THREE.Quaternion(), one = new THREE.Vector3(1, 1, 1);
+    for (const p of parts) if (!p.drum && !p.ghost) {
+      if (p.rot) q.set(p.rot.x, p.rot.y, p.rot.z, p.rot.w); else q.identity();
+      lines.push(new THREE.Matrix4().compose(new THREE.Vector3(p.x, p.y, p.z), q, one)).box(p.hx * 2, p.hy * 2, p.hz * 2).pop();
+    }
+    chunk.addGeo(lines);
+    return true;
+  }
+  if (m.kind === 'giant-tooth') {
+    const crown = parts.find((p) => p.drum);
+    if (!crown) return false;
+    const wall = Math.min(...parts.map((p) => p.x - p.hx)), far = Math.max(...parts.map((p) => p.x + p.hx)), out = Math.abs(wall - crown.x) > Math.abs(far - crown.x) ? 1 : -1;
+    giantTooth(look, chunk, crown.x, crown.y - crown.hy + 0.9 * (crown.hx / 2.5), crown.z, crown.hx, out, out > 0 ? wall : far);
+    return true;
+  }
+  if (m.kind === 'noodle-stall') {
+    // his great bowl over the court: the bowl in place of three plain drums, steam off the pot in place of a stack of them
+    const red = parts.filter((p) => p.drum && p.soft && p.shade === 'red' && p.y > y + 8), rim = parts.find((p) => p.drum && p.soft && p.shade === 'gold' && p.y > y + 8), puffs = parts.filter((p) => p.drum && p.soft && p.shade === 'pale');
+    const big = [...red].sort((a, b) => b.hx - a.hx)[0];
+    if (big && rim) {
+      noodleBowl(chunk, big.x, big.z, Math.min(...red.map((p) => p.y - p.hy)), rim.y + rim.hy, rim.hx, seed);
+      for (const p of [...red, rim, ...puffs]) hide(p);
+      const pot = parts.find((p) => p.drum && !p.soft && p.shade === 'metal' && p.hx > 0.8);
+      if (pot) look.air.addSteam(pot.x, pot.y + pot.hy + 0.2, pot.z, 1.6);
+    }
+    return false;
+  }
+  if (m.kind === 'steam') {
+    // a vent in the floor over the main: an iron curb, a grating of flat bars on three ties, the glow of the
+    // works far below it, warm and dim, and the steam coming up through the bars
+    const pit = parts.find((p) => p.drum && p.shade === 'cold'), r = pit ? pit.hx : s[0] * 0.42, g = new Geo();
+    g.at(x, y, z);
+    g.hex(0x2b2d2c).surf(S.bareMetal).lathe([[r + 0.8, 0], [r + 0.8, 0.12], [r + 0.16, 0.2], [r, 0.1]], 22);
+    // (dark at its rim and hot in the middle: three rounds of it, the hotter the smaller)
+    g.color(0.06, 0.02, 0.008).surf(S.emissive).cyl(r, r, 0.02, 22, 0, 0.02, 0);
+    g.color(0.16, 0.05, 0.014).cyl(r * 0.66, r * 0.66, 0.02, 18, 0, 0.03, 0);
+    g.color(0.34, 0.12, 0.03).cyl(r * 0.34, r * 0.34, 0.02, 14, 0, 0.04, 0);
+    g.hex(0x1d1f1f).surf(S.bareMetal);
+    for (let u = -r + 0.26; u < r; u += 0.4) g.box(Math.sqrt(r * r - u * u) * 2, 0.07, 0.11, 0, 0.165, u);
+    for (const u of [-r * 0.55, 0, r * 0.55]) g.box(0.14, 0.05, Math.sqrt(r * r - u * u) * 2, u, 0.11, 0);
+    g.pop();
+    chunk.addGeo(g);
+    look.lamp({ x, y: y + 1.2, z, r: 1, g: 0.5, b: 0.2, power: 9, radius: 8 });
+    look.air.addSteam(x - r * 0.3, y + 0.4, z, r * 0.7);
+    look.air.addSteam(x + r * 0.35, y + 0.6, z + r * 0.2, r * 0.8);
+    look.air.addSteam(x, y + 3.5, z - r * 0.2, r);
+    return true;
+  }
+  if (m.kind === 'day-sign') {
+    // which way its arrow goes, read back from the three strokes the Build drew it with (they meet at its tip), and
+    // which end of the board it is on (the Build's red square); the words on the other end are a board of their own
+    const sq = parts.find((p) => p.shade === 'red'), ax = sq ? across(sq) : 0;
+    const strokes = parts.filter((p) => p.shade === 'tube' && Math.min(p.hx, p.hy, p.hz) > s[1] * 0.045), n = Math.max(1, strokes.length);
+    const up = strokes.reduce((t, p) => t + p.y, 0) / n - (y + s[1] / 2), right = strokes.reduce((t, p) => t + across(p), 0) / n - ax;
+    daySign(look, chunk, x, y + s[1] / 2, z, m.yaw, s[0], s[1], Math.abs(up) > Math.abs(right) ? 'on' : right > 0 ? 'right' : 'left', ax);
     return true;
   }
   if (m.kind === 'stone-dragon') { dragonPost(chunk, x, y, z, m.yaw, s[0]); return true; }
@@ -134,7 +207,14 @@ export class PlaceLook {
   private veils: THREE.Mesh[] = [];
   private groundY = 0;
   /** the kit's modules by where they stand: a place's own (its box is the place's) and its homes a square of ground at a time */
-  private lots: { chunk: KitChunk; flat: KitChunk | null; near: boolean; box: THREE.Box3; seen: number }[] = [];
+  /** things that turn about their own upright axis, a turn in about 40 s */
+  private turning: THREE.Group[] = [];
+  /** puts the Rim Line's trains where they are at a time in seconds */
+  private trains: ((t: number) => void) | null = null;
+  private lots: { chunk: KitChunk; flat: KitChunk | null; near: boolean; box: THREE.Box3; seen: number; /** a place's fixed parts: out of the picture when its box is */ statics?: THREE.Object3D; mirror?: boolean; /** where most of the place stands, and how far out from there: what the phone's mirror goes by */ mid?: { x: number; z: number; r: number } }[] = [];
+  private phone = false;
+  /** how far off a square of homes becomes its flat stand-ins (m) */
+  private flatFrom = 90;
   private batch: KitBatch | null = null;
   private shown = '';
   /** the hero's body once it is known: the one walker in the sun's near shadow */
@@ -175,17 +255,41 @@ export class PlaceLook {
     p.done?.(0.15);
 
     // ---- every District, whole: its fixed parts a few meshes each, its kit modules one batch for all of them ----
-    const chunks: KitChunk[] = [], flats: KitChunk[] = [];
+    const chunks: KitChunk[] = [], flats: KitChunk[] = [], mirrored: KitChunk[] = [];
+    me.flatFrom = phone ? 90 : 170; me.phone = phone;
     for (const b of p.builds) {
-      const d = dressInto(look, b, { flat: phone, setPiece: (chunk, mark, parts) => setPiece(look, chunk, mark, parts) });
+      const d = dressInto(look, b, { flat: true, setPiece: (chunk, mark, parts, hide) => setPiece(look, chunk, mark, parts, hide) });
       const box = new THREE.Box3();
       for (const f of b.parts) if (!f.ghost) { const r = f.rot ? Math.hypot(f.hx, f.hy, f.hz) : 0; box.expandByPoint(new THREE.Vector3(f.x - (r || f.hx), f.y - (r || f.hy), f.z - (r || f.hz))); box.expandByPoint(new THREE.Vector3(f.x + (r || f.hx), f.y + (r || f.hy), f.z + (r || f.hz))); }
-      me.lots.push({ chunk: d.chunk, flat: null, near: true, box, seen: 0 });
-      for (const c of d.cells as HomeCell[]) { me.lots.push({ chunk: c.chunk, flat: c.flat, near: true, box: c.box, seen: 0 }); if (c.flat) flats.push(c.flat); me.count.triangles += c.chunk.triangles; }
-      me.group.add(d.chunk.buildStatics());
+      const statics = d.chunk.buildStatics();
+      // (what lies under the wet paving is never in its mirror: a place whose middle is well below it is such a place,
+      // whatever stair or gate of it comes up to the paving)
+      if ((box.min.y + box.max.y) / 2 < groundY - 8) statics.traverse((o) => { o.userData.low = true; });
+      // a place's box takes in every rail and road that leaves it: where most of it stands is a better measure of
+      // being in it. The middle of its parts, and the distance that four in five of them lie within.
+      const real = b.parts.filter((f) => !f.ghost), mx = real.reduce((t, f) => t + f.x, 0) / Math.max(1, real.length), mz = real.reduce((t, f) => t + f.z, 0) / Math.max(1, real.length);
+      const out = real.map((f) => Math.hypot(f.x - mx, f.z - mz)).sort((p, q) => p - q);
+      me.lots.push({ chunk: d.chunk, flat: null, near: true, box, seen: 0, statics, mirror: true, mid: { x: mx, z: mz, r: out[Math.floor(out.length * 0.8)] ?? 60 } });
+      for (const c of d.cells as HomeCell[]) { me.lots.push({ chunk: c.chunk, flat: c.flat, near: true, box: c.box, seen: 0 }); if (c.flat) { flats.push(c.flat); if (c.box.max.y > groundY + 1) mirrored.push(c.flat); } me.count.triangles += c.chunk.triangles; }
+      me.group.add(statics);
       me.count.parts += d.count.parts; me.count.bays += d.count.bays; me.count.marks += d.count.marks; me.count.triangles += d.chunk.triangles;
     }
     for (const l of me.lots) chunks.push(l.chunk);
+    // a turning sign is a batch of its own on a group that turns about the sign's axis: two or three draws
+    for (const t of TURNING.splice(0)) {
+      const tc = look.kit.chunk(), tb = new KitBatch(look.kit), grp = new THREE.Group(), geo = new Geo();
+      turningSign(look, tc, t.r, t.high, phone);
+      // (the rod it hangs from, up to the arm)
+      geo.hex(0x2a2c2e).surf(S.bareMetal).cyl(0.16, 0.16, Math.max(0.2, t.top - t.y - t.high - 2.1), 8, 0, t.high + 2.1, 0, 'y', false);
+      tc.addGeo(geo);
+      tb.set([tc]);
+      grp.position.set(t.x, t.y, t.z);
+      grp.add(tc.buildStatics(), tb.group);
+      grp.name = 'turning-sign';
+      me.group.add(grp);
+      me.turning.push(grp);
+      me.count.triangles += tc.triangles;
+    }
     lap('dress');
     // every module of every place in one batch, all of it to begin with: each part is then made, and its shader built,
     // before play. In play only the lots in sight are written into it (see())
@@ -195,10 +299,11 @@ export class PlaceLook {
     batch.set(chunks);
     me.batch = batch;
     me.group.add(batch.group);
-    // the phone's mirror is rough and small: it draws every home as its flat stand-in, and none of the homes themselves
-    if (flats.length) {
+    // the mirror is wet stone with rings on it: it draws every home as its flat stand-in, and none of the homes
+    // themselves. On the desktop too: the Square's two pictures cannot be told apart, and it is 350k triangles a frame.
+    if (mirrored.length) {
       const fb = new KitBatch(look.kit);
-      fb.set(flats);
+      fb.set(mirrored);
       fb.group.name = 'flat';
       fb.group.traverse((o) => { o.layers.set(MIRROR); (o as THREE.Mesh).castShadow = false; });
       me.group.add(fb.group);
@@ -206,8 +311,10 @@ export class PlaceLook {
     me.group.name = 'place';
     lap('batch');
     // ---- the city past them ----
-    const shell = makeShellMaterial(look.ctx).material, far = p.far ? farCity(p.far.walls, p.far.marks, shell) : null;
-    if (far) { me.group.add(far); me.count.far = far.geometry.index!.count / 3; }
+    // (with the Rim Line round it: the viaduct in the far mesh, its trains one instanced mesh that frame() moves)
+    const path = rimPath(), rim = p.far ? rimLine(path, (x, z) => !(x > 225 && Math.abs(z) < 40)) : null;
+    const shell = makeShellMaterial(look.ctx).material, far = p.far && rim ? farCity([...p.far.walls, ...rim.walls], [...p.far.marks, ...rim.marks], shell) : null;
+    if (far) { me.group.add(far); me.count.far = far.geometry.index!.count / 3; const t = rimTrains(look.kit, path); me.group.add(t.mesh); me.trains = t.move; }
     lap('far');
     scene.add(me.group);
     // wet paving on every big level floor at that height: one mirror, one draw
@@ -234,9 +341,9 @@ export class PlaceLook {
     me.group.traverse((o) => {
       const m = o as THREE.Mesh;
       if (!m.isMesh) return;
-      // (the phone's mirror is rough and small: walls, floors and far blocks are in it, panes, boards and oddments are not)
+      // (walls, floors, set pieces and far blocks are in the mirror; panes, boards and oddments are not)
       const inst = m as THREE.InstancedMesh;
-      if (m.layers.mask === 1 && (!phone || !inst.isInstancedMesh)) m.layers.enable(MIRROR);
+      if (m.layers.mask === 1 && !inst.isInstancedMesh && !m.userData.low) m.layers.enable(MIRROR);
       if (m.castShadow) { me.blocks.push(m); if (phone) m.castShadow = false; else m.layers.enable(SHADOW); }
       else if (m.userData.veil) me.veils.push(m);
     });
@@ -353,7 +460,14 @@ export class PlaceLook {
       const d = l.box.distanceToPoint(this.heroAt);
       if (f.intersectsBox(l.box) || f.intersectsBox(under) || d < 60) l.seen = now;
       // on the phone a square of homes far from the hero is its flat stand-ins
-      if (l.flat) l.near = d < (l.near ? 105 : 90);
+      if (l.flat) l.near = d < this.flatFrom + (l.near ? 15 : 0);
+      if (l.statics) {
+        l.statics.visible = now - l.seen < 1000;
+        // the phone's mirror is rough and small: of a place's fixed parts it shows those of the place one is in or beside
+        // (the desktop's is sharp and whole: there the places within a long street's length)
+        const reach = this.phone ? 32 : 120, mirror = l.mid ? Math.hypot(this.heroAt.x - l.mid.x, this.heroAt.z - l.mid.z) < l.mid.r + reach + (l.mirror ? 13 : 0) : d < 85;
+        if (mirror !== l.mirror) { l.mirror = mirror; l.statics.traverse((o) => { if (o.layers.mask & 1 && !o.userData.low) { if (mirror) o.layers.enable(MIRROR); else o.layers.disable(MIRROR); } }); }
+      }
       if (now - l.seen < 1000) key += i + (l.near ? ',' : 'f,');
     }
     if (key === this.shown) return;
@@ -372,6 +486,8 @@ export class PlaceLook {
     if (body && body !== this.hero) { this.hero = body; body.traverse((o) => o.layers.enable(SHADOW)); }
     this.light(0.04);
     this.look.day.far(this.page.renderer, this.heroAt, this.blocks, this.veils);
+    this.trains?.((now - this.t0) / 1000);
+    for (const g of this.turning) { g.rotation.y = ((now - this.t0) / 1000) * 0.16; g.updateMatrixWorld(true); }
     this.see(now);
     info.autoReset = false;
     info.reset();

@@ -7,7 +7,7 @@
 // frame), `at(p)` is a surface's own (a lamp deep in a well still glows while the roofs are in sun).
 import * as THREE from 'three/webgpu';
 import {
-  abs, atan, attribute, cameraPosition, clamp, dot, exp, float, length, max, min, mix, normalWorldGeometry, positionWorld, pow, smoothstep, step,
+  abs, atan, attribute, cameraPosition, clamp, dot, exp, float, length, max, min, mix, normalWorldGeometry, normalize, positionWorld, pow, smoothstep, step,
   texture, uniform, uv, vec2, vec3, vec4,
   floor, fract,
 } from './tsl';
@@ -24,6 +24,8 @@ export const DAY = {
   full: 240,
   sunColor: [1.0, 0.93, 0.82] as const,
   sunPower: 5.8,
+  /** the late, gold day (Day.gold): the sun, the horizon, the zenith, the sky's fill and the bounce at their warmest */
+  gold: { sun: [1.0, 0.7, 0.38], horizon: [1.0, 0.68, 0.4], zenith: [0.17, 0.25, 0.58], sky: [0.82, 0.66, 0.66], bounce: [0.52, 0.36, 0.2] } as const,
   /** the picture's exposure by day, and how far its tones are pulled apart (post.ts) */
   exposure: 0.68,
   depth: 0.5,
@@ -116,6 +118,14 @@ export class Day {
   readonly zenith = uniform(new THREE.Color(...DAY.zenith));
   readonly horizon = uniform(new THREE.Color(...DAY.horizon));
   readonly haze = uniform(DAY.haze);
+  /** 0 the blue day, 1 the gold one: clouds take it here, the rest in applyLight */
+  readonly warm = uniform(0);
+  /**
+   * Turn the day towards a late, warm gold: `k` from 0 (the blue day) to 1. The sun's colour, the horizon, the zenith,
+   * the clouds' lit sides, the sky's fill and the bounce move; the sun stays where it is, so no shadow is drawn
+   * again. A caller eases `k` itself. It is a handful of numbers a frame and builds nothing.
+   */
+  gold(k: number): void { this.warm.value = Math.min(1, Math.max(0, k)); }
   /** the height the haze is measured from: the hero's */
   readonly ref = uniform(260);
   /** the height of the paving the hero stands on: what the sun bounces off */
@@ -263,9 +273,22 @@ export class Day {
    */
   streetAt(p: N, n: N): N {
     const over = this.farAt(vec3(p.x.add(n.x.mul(2.5)), p.y.add(7), p.z.add(n.z.mul(2.5))), vec3(0, 1, 0), false);
+    // The houses across the street from the sun stand in it when the street does not, and so do the upper storeys
+    // of a deep court: a road under a railway or between tall rows has their light, a little less of it.
+    const from = normalize(this.sunDir.xz);
+    const across = this.sunAt(vec3(p.x.sub(from.x.mul(8)), p.y.add(6), p.z.sub(from.y.mul(8))));
+    const high = this.sunAt(vec3(p.x.sub(from.x.mul(7)), p.y.add(24), p.z.sub(from.y.mul(7))));
+    const lit = max(over, max(across.mul(0.85), high.mul(0.62)));
     const face = clamp(n.y.mul(0.3).add(0.7), 0, 1);
     // (and a street under a deck has the light of its two open ends)
-    return vec3(DAY.ground[0], DAY.ground[1], DAY.ground[2]).mul(DAY.streetPower).mul(face).mul(over.mul(0.68).add(0.32)).mul(this.at(p));
+    return vec3(DAY.ground[0], DAY.ground[1], DAY.ground[2]).mul(DAY.streetPower).mul(face).mul(lit.mul(0.68).add(0.32)).mul(this.at(p));
+  }
+  /** TSL: 1 where the sun reaches the open air at `p` past the far city, by one read: no cloth, no blend */
+  sunAt(p: N): N {
+    const c = this.farM.mul(vec4(p.add(this.sunDir.mul(this.farBias.y)), 1));
+    const lit = clamp(texture(this.farRT.texture, c.xy).level(0).r.sub(c.z).mul(this.farRange.div(this.farBias.z)).add(1), 0, 1);
+    const inside = step(0.002, c.x).mul(step(c.x, 0.998)).mul(step(0.002, c.y)).mul(step(c.y, 0.998));
+    return mix(float(1), lit, inside.mul(this.farOn));
   }
   /**
    * TSL: the cloth roof that a ray from `p` going up along `d` meets, as its colour and (in a) how much of the ray
@@ -316,7 +339,7 @@ export class Day {
     const toward = tap(az.sub(wrap.sign().mul(0.006)), h.add(0.05)).add(fine);
     const shade = smoothstep(thr.sub(0.02), thr.add(0.16), toward);
     const body = smoothstep(thr, thr.add(0.3), shape);
-    const white = vec3(1.7, 1.64, 1.54), grey = vec3(0.42, 0.52, 0.76);
+    const white = mix(vec3(1.7, 1.64, 1.54), vec3(1.95, 1.3, 0.72), this.warm), grey = mix(vec3(0.42, 0.52, 0.76), vec3(0.6, 0.4, 0.44), this.warm);
     let cloud: N = mix(white, grey, clamp(shade.mul(0.75).add(body.mul(0.3)), 0, 1));
     // the base is in its own shade; the far ones sink into the haze
     cloud = mix(cloud, this.horizon.mul(1.05), exp(h.mul(-9)).mul(0.75));
@@ -324,7 +347,7 @@ export class Day {
     // a few combed wisps high up
     const pl = d.xz.div(up.add(0.2));
     const wisp = smoothstep(0.5, 0.85, texture(nz, pl.mul(vec2(0.035, 0.09)).add(vec2(t.mul(0.0012), 0))).level(0).g).mul(smoothstep(0.25, 0.7, up)).mul(0.3);
-    col = mix(col, vec3(1.25, 1.25, 1.25), wisp);
+    col = mix(col, mix(vec3(1.25, 1.25, 1.25), vec3(1.5, 1.0, 0.62), this.warm), wisp);
     // below the horizon the city's own haze
     return mix(col, this.horizon.mul(0.82), smoothstep(0.0, -0.12, d.y));
   }
@@ -510,14 +533,19 @@ export function applyLight(r: LightRig, y: number, ground: number, ease: number,
   const lerp = (a: number, b: number) => a + (b - a) * k;
   const s = day.sunDir.value as THREE.Vector3;
   r.sunFrom.set(s.x * 170, s.y * 170, s.z * 170);
-  r.sun.color.setRGB(DAY.sunColor[0], DAY.sunColor[1], DAY.sunColor[2]);
+  // the gold day (Day.gold): every colour of the sky and the sun a part of the way to its warm one
+  const g = day.warm.value as number, G = DAY.gold, to = (a: readonly number[], b: readonly number[], i: number) => a[i] + (b[i] - a[i]) * g;
+  (day.sunColor.value as THREE.Color).setRGB(to(DAY.sunColor, G.sun, 0), to(DAY.sunColor, G.sun, 1), to(DAY.sunColor, G.sun, 2));
+  (day.horizon.value as THREE.Color).setRGB(to(DAY.horizon, G.horizon, 0), to(DAY.horizon, G.horizon, 1), to(DAY.horizon, G.horizon, 2));
+  (day.zenith.value as THREE.Color).setRGB(to(DAY.zenith, G.zenith, 0), to(DAY.zenith, G.zenith, 1), to(DAY.zenith, G.zenith, 2));
+  r.sun.color.copy(day.sunColor.value as THREE.Color);
   r.sun.intensity = DAY.sunPower * k;
   // the sun's shadow: once for each call of this, so once a frame. Left to itself three draws it again for every
   // eye in the frame, the mirror's among them
   r.sun.shadow.autoUpdate = false;
   r.sun.shadow.needsUpdate = k > 0.001;
-  r.fill.color.setRGB(lerp(0.5, DAY.sky[0]), lerp(0.66, DAY.sky[1]), lerp(1.0, DAY.sky[2]));
-  r.fill.groundColor.setRGB(lerp(0.5, DAY.bounce[0]), lerp(0.33, DAY.bounce[1]), lerp(0.26, DAY.bounce[2]));
+  r.fill.color.setRGB(lerp(0.5, to(DAY.sky, G.sky, 0)), lerp(0.66, to(DAY.sky, G.sky, 1)), lerp(1.0, to(DAY.sky, G.sky, 2)));
+  r.fill.groundColor.setRGB(lerp(0.5, to(DAY.bounce, G.bounce, 0)), lerp(0.33, to(DAY.bounce, G.bounce, 1)), lerp(0.26, to(DAY.bounce, G.bounce, 2)));
   r.fill.intensity = lerp(r.phone ? 0.16 : 0.1, DAY.skyPower);
   r.scene.environmentIntensity = lerp(r.envIntensity, 0.5);
   // no rain by day: the stone is wet from the shower that has passed

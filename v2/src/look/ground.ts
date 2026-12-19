@@ -95,7 +95,9 @@ export function makeWetGround(ctx: LookCtx, y = 0): WetGround {
   const lap = smoothstep(0.0, 0.5, edge.add(nB.r.sub(0.5).mul(0.5)));
   alb = mix(alb, steel, inPlate.mul(lap));
   alb = mix(alb, vec3(0.03, 0.032, 0.035), trim);
-  alb = alb.mul(mix(float(1), mix(float(0.55), float(0.46), dayG), damp)).mul(mix(float(1), float(0.6), dip));
+  // (under a deck or an arcade the shower did not reach the stone: by day it is drier there, and so paler)
+  const roofed = float(1).sub(ctx.day.openAt(P, vec3(0, 1, 0))).mul(dayG);
+  alb = alb.mul(mix(float(1), mix(float(0.55), float(0.46), dayG), damp.mul(mix(float(1), float(0.15), roofed)))).mul(mix(float(1), float(0.6), dip));
 
   // normal in world x, z: each slab lies at its own small tilt, so each throws the mirror its own way;
   // nothing swirls. Fine grain only close to; rings where water stands.
@@ -149,7 +151,7 @@ export function makeWetGround(ctx: LookCtx, y = 0): WetGround {
   // the mirror stands in for the environment on this surface
   (mat as N).envNode = vec3(0);
   const dayP = ctx.day.at(P);
-  const fill = ctx.lamps.fill(P, vec3(0, 1, 0)).mul(ctx.day.lamps(P)).add(ctx.lamps.skyLight(P, vec3(0, 1, 0)).mul(float(1).sub(dayP))).add(ctx.day.streetAt(P, vec3(0, 1, 0)).mul(open.mul(0.6).add(0.4)));
+  const fill = ctx.lamps.fill(P, vec3(0, 1, 0)).mul(ctx.day.lamps(P)).add(ctx.lamps.skyLight(P, vec3(0, 1, 0)).mul(float(1).sub(dayP))).add(ctx.day.streetAt(P, vec3(0, 1, 0)).mul(mix(vec3(1), vec3(1.8, 1.5, 1.2), dayP)).mul(open.mul(-1.0).add(1.6)));
   // warm glints: the sun caught on the worn wet edge of a slab, in flecks, where the sun reaches
   const sunUp = ctx.day.farAt(P, vec3(0, 1, 0), false).mul(dayG).mul(open).mul(ctx.wet);
   // (long soft runs of it, a slab in six, and only where the eye looks into the sun's own light on the stone)

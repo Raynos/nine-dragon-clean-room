@@ -179,7 +179,9 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   const h11 = corr.mul(0.009);
 
   // 12 foliage, 13 gilding, 14 cinnabar lacquer, 15 paper
-  const c12 = base.mul(nC.r.add(0.5)).mul(nB.r.mul(0.8).add(0.6));
+  // (by where it is in the world, and not by its face: a round crown's own picture ran in streaks to its poles)
+  const leafN = texture(ctx.noise, vec2(P.x.add(P.y.mul(0.6)), P.z.sub(P.y.mul(0.6))).mul(0.47));
+  const c12 = base.mul(leafN.g.mul(0.7).add(0.62)).mul(leafN.r.mul(0.4).add(0.8));
   const c13 = base.mul(nB.r.mul(0.3).add(0.85)).mul(float(1).sub(grime.mul(0.45)));
   const r13 = nC.r.mul(0.25).add(0.26);
   const chipped = wear.mul(0.6).add(smoothstep(0.7, 0.78, nB.g.add(nC.a.mul(0.2))).mul(0.6)).mul(kept);

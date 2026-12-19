@@ -5,7 +5,7 @@
 //
 // The shapes below are the Build's own, written out here so the look does not import the places lane.
 import * as THREE from 'three/webgpu';
-import { Geo, S, type SurfaceId } from './geo';
+import { Geo, NX, NY, NZ, PX, PY, PZ, S, type SurfaceId } from './geo';
 import { KitBatch, type KitChunk } from './kit';
 import { rng } from './rng';
 import { frontRelief, pickFront } from './fronts';
@@ -89,7 +89,7 @@ const SHADES: Record<string, { s: SurfaceId; c: RGB; pick?: readonly RGB[] }> = 
   sign: { s: S.paintedMetal, c: [0.05, 0.05, 0.055] },
 };
 /** stone let into the paving, by the shade the Build drew it in */
-const INLAY: Record<string, RGB> = { slab: [0.19, 0.175, 0.15], wall: [0.25, 0.225, 0.19], floor: [0.22, 0.2, 0.175], trim: [0.07, 0.07, 0.072], ochre: [0.42, 0.3, 0.1], mass: [0.17, 0.16, 0.14] };
+const INLAY: Record<string, RGB> = { slab: [0.19, 0.175, 0.15], wall: [0.25, 0.225, 0.19], floor: [0.22, 0.2, 0.175], trim: [0.07, 0.07, 0.072], ochre: [0.42, 0.3, 0.1], mass: [0.17, 0.16, 0.14], pale: [0.3, 0.285, 0.25] };
 /** what washing is dyed: white most, then the street's colours */
 const DYES: readonly RGB[] = [[0.62, 0.62, 0.58], [0.62, 0.62, 0.58], [0.12, 0.32, 0.6], [0.72, 0.5, 0.1], [0.7, 0.2, 0.32], [0.12, 0.45, 0.38], [0.62, 0.1, 0.06], [0.32, 0.26, 0.56]];
 /** a sheet of one of the house paints, or of red, is cloth: an awning, a canopy over a road, a banner */
@@ -132,7 +132,7 @@ export function shadeHex(shade: string): number {
   return new THREE.Color().setRGB(Math.min(1, c[0] * 3), Math.min(1, c[1] * 3), Math.min(1, c[2] * 3)).getHex();
 }
 
-export function dressPlace(look: Look, input: PlaceInput, o: { seed?: number; setPiece?: (chunk: KitChunk, mark: PlaceMark, parts: readonly PlacePart[]) => boolean } = {}): PlaceDress {
+export function dressPlace(look: Look, input: PlaceInput, o: { seed?: number; setPiece?: SetPiece } = {}): PlaceDress {
   const chunk = dressInto(look, input, o);
   const group = new THREE.Group(), statics = chunk.chunk.buildStatics(), batch = new KitBatch(look.kit);
   batch.set([chunk.chunk, ...chunk.cells.map((c) => c.chunk)]);
@@ -140,6 +140,24 @@ export function dressPlace(look: Look, input: PlaceInput, o: { seed?: number; se
   group.name = 'place';
   return { group, chunk: chunk.chunk, count: { ...chunk.count, triangles: chunk.chunk.triangles + chunk.cells.reduce((n, c) => n + c.chunk.triangles, 0), draws: statics.children.length + batch.group.children.length } };
 }
+
+/**
+ * The look's own model for a marked thing. True: all of the mark's parts are left out, the model stands for them.
+ * False: the parts are drawn as planned, but for those the hook handed to `hide`.
+ */
+export type SetPiece = (chunk: KitChunk, mark: PlaceMark, parts: readonly PlacePart[], hide: (p: PlacePart) => void) => boolean;
+
+/**
+ * A small soft box in a lamp's colour is a lantern: paper in a frame under a little roof, with a hook. What its
+ * paper is lit in, by the shade the Build drew it in (red: paper that is not lit).
+ */
+const BOX_LAMP: Record<string, RGB | null> = { glow: [1.9, 0.42, 0.12], ember: [2.0, 0.7, 0.16], gold: [1.45, 0.86, 0.26], red: null };
+/** marks whose small bright boxes are something else: an altar's tablet, a brazier, a wheel's hub */
+const NOT_LAMP: Record<string, true> = { shrine: true, cart: true, 'valve-wheel': true, temple: true, clock: true, 'big-goldfish': true, 'tea-stall': true };
+/** below this the city is dark enough for a lantern to light what is round it */
+const LAMP_LIT = 246;
+/** the shades a hung paper lantern comes in */
+const LANTERN: Record<string, true> = { glow: true, red: true, rose: true };
 
 /** triangles spent on set pieces so far, by the kind of mark: for the budget's print */
 export const WEIGHT: Record<string, number> = {};
@@ -155,7 +173,7 @@ export interface HomeCell { chunk: KitChunk; flat: KitChunk | null; box: THREE.B
  * can draw only the squares in sight. With `flat`, each cell also has every home as its flat stand-in: what a rough
  * mirror draws in place of the homes themselves.
  */
-export function dressInto(look: Look, input: PlaceInput, o: { seed?: number; flat?: boolean; setPiece?: (chunk: KitChunk, mark: PlaceMark, parts: readonly PlacePart[]) => boolean } = {}): { chunk: KitChunk; cells: HomeCell[]; count: { parts: number; bays: number; marks: number } } {
+export function dressInto(look: Look, input: PlaceInput, o: { seed?: number; flat?: boolean; setPiece?: SetPiece } = {}): { chunk: KitChunk; cells: HomeCell[]; count: { parts: number; bays: number; marks: number } } {
   const chunk = look.kit.chunk(), phone = look.tier.name === 'phone';
   const cells = new Map<string, HomeCell>();
   const cellAt = (mat: THREE.Matrix4, top: number): HomeCell => {
@@ -170,17 +188,20 @@ export function dressInto(look: Look, input: PlaceInput, o: { seed?: number; fla
   let parts = 0, bays = 0, marks = 0;
 
   // ---- set pieces: the look's own models on the marked spots ----
-  const drawn = new Set<number>();
+  const drawn = new Set<number>(), hid = new Set<PlacePart>(), hide = (p: PlacePart): void => { hid.add(p); };
   const own = new Map<number, PlacePart[]>();
   for (const p of input.parts) if (p.mark !== undefined) { const l = own.get(p.mark); if (l) l.push(p); else own.set(p.mark, [p]); }
-  (input.marks ?? []).forEach((mk, i) => { const t0 = chunk.triangles; if (o.setPiece?.(chunk, mk, own.get(i) ?? [])) { drawn.add(i); marks++; WEIGHT[mk.kind] = (WEIGHT[mk.kind] ?? 0) + chunk.triangles - t0; } });
+  (input.marks ?? []).forEach((mk, i) => { const t0 = chunk.triangles; if (o.setPiece?.(chunk, mk, own.get(i) ?? [], hide)) { drawn.add(i); marks++; WEIGHT[mk.kind] = (WEIGHT[mk.kind] ?? 0) + chunk.triangles - t0; } });
 
+  // a mark that has a board for words: its other boards are that board's back, and stay as they are
+  const worded = new Set<number>();
+  for (const p of input.parts) if (p.mark !== undefined && p.shade === 'sign') worded.add(p.mark);
   // ---- parts, by shade ----
   // a colour that is one of several is chosen by where the part stands, so a building is one paint from foot to roof
   const each = (p: PlacePart) => { const h = Math.sin(p.x * 12.9898 + p.y * 4.1 + p.z * 78.233) * 43758.5453; return h - Math.floor(h); };
   const here = (p: PlacePart, n: number) => { const h = Math.sin(Math.floor(p.x / 9) * 12.9898 + Math.floor(p.z / 9) * 78.233 + n * 3.7) * 43758.5453; return h - Math.floor(h); };
   for (const p of input.parts) {
-    if (p.ghost || p.shade === 'folk' || p.home !== undefined || (p.mark !== undefined && drawn.has(p.mark))) continue;
+    if (p.ghost || p.shade === 'folk' || p.home !== undefined || (p.mark !== undefined && drawn.has(p.mark)) || hid.has(p)) continue;
     const sh = SHADES[p.shade] ?? SHADES.mass, thin = Math.min(p.hx, p.hy, p.hz);
     let c: RGB = sh.pick ? sh.pick[Math.floor(here(p, sh.pick.length) * sh.pick.length)] : sh.c;
     let s: SurfaceId = sh.s;
@@ -193,8 +214,16 @@ export function dressInto(look: Look, input: PlaceInput, o: { seed?: number; fla
     // iron as a block and not a sheet is a wall somebody built and painted: plaster in that paint
     else if (p.shade === 'metal' && thin > 0.15 && !p.drum) s = S.plaster;
     // a board with words on it: the board here, the words by the sign atlas
-    // (and the board is painted the colour its words stand on, so that it reads as one board out to its edges)
-    if (p.shade === 'sign') c = signOn(look, chunk, p, input.marks?.[p.mark ?? -1]) ?? c;
+    const mk = input.marks?.[p.mark ?? -1], upright = thin !== p.hy && !p.drum, face = Math.max(p.hx, p.hz);
+    // a round face with no room for a word is a dial's: cream enamel, and the Build's own strokes and needle on it
+    const dial = p.shade === 'sign' && p.drum === true && p.hy <= 0.2 && p.hx >= 0.5;
+    if (dial) { s = S.paintedMetal; c = [0.6, 0.55, 0.42]; }
+    // (a board is painted the colour its words stand on, so that it reads as one board out to its edges)
+    else if (p.shade === 'sign' || (BOARDS[mk?.id ?? ''] && p.soft && thin <= 0.2 && thin >= 0.08)) { const bg = signOn(look, chunk, p, mk); if (bg && p.shade === 'sign') c = bg; }
+    // every board wants its word: a gold or red board on a wall that the Build left bare is a shop's, and says so
+    else if ((p.shade === 'gold' || p.shade === 'red') && p.soft && !p.rot && upright && thin >= 0.065 && thin <= 0.2 && face >= 0.35 && face <= 6 && p.hy >= 0.3 && !(p.mark !== undefined && worded.has(p.mark)) && !NOT_LAMP[mk?.kind ?? '']) signOn(look, chunk, p, mk, p.shade === 'gold' ? SIGN_GOLD : undefined);
+    // a gold square sewn on a banner is the word for good fortune
+    else if (p.shade === 'gold' && p.soft && !p.rot && upright && thin <= 0.03 && face >= 0.3 && face <= 0.7 && p.hy / face > 0.75 && p.hy / face < 1.34) signOn(look, chunk, p, mk, ['fortune']);
     const tiny = p.soft === true && Math.max(p.hx, p.hy, p.hz) < 1.2 && Math.min(p.hx, p.hz) < 0.12;
     // a wide sheet of cloth overhead is a roof the sun comes through
     const roof = s === S.cloth && thin === p.hy && p.hx * p.hz > 6 && !INLAY[p.shade + (p.soft && !p.rot && p.hy <= 0.04 ? '' : '!')];
@@ -209,12 +238,51 @@ export function dressInto(look: Look, input: PlaceInput, o: { seed?: number; fla
       parts++;
       continue;
     }
-    if (p.shade === 'plant') {
+    if (p.shade === 'plant' && !p.drum && !p.rot && Math.min(p.hx, p.hz) >= 0.8 && p.hy >= 0.3) {
+      // a crown of a tree, or a bush as wide as a cart: leaves over a dark heart, as the Square's trees are
+      const r = Math.max(p.hx, p.hz), sy = Math.min(1, p.hy / r), sd = each(p);
+      g.color(c[0] * 0.5, c[1] * 0.5, c[2] * 0.5).blob(r * 0.84, 0, 0, 0, phone ? 6 : 8, phone ? 4 : 5, sy, 0.16, sd);
+      g.color(c[0], c[1], c[2]).leaves(r, 0, 0, 0, phone ? 24 : 56, Math.min(0.55, r * 0.34), sy, sd);
+    } else if (p.shade === 'plant') {
       // a clump of leaves in place of a box: two rough balls that fill it
       g.sphere(1, -p.hx * 0.2, -p.hy * 0.1, 0, 7, 5, p.hy * 0.95, p.hx * 0.85, p.hz * 0.95);
       g.sphere(1, p.hx * 0.3, p.hy * 0.2, p.hz * 0.1, 6, 4, p.hy * 0.7, p.hx * 0.7, p.hz * 0.75);
+    } else if (boxLamp(p, mk)) {
+      const lit = BOX_LAMP[p.shade], t = Math.max(0.025, Math.min(p.hx, p.hz) * 0.13), dark = p.y < LAMP_LIT;
+      // the paper: lit where the Build drew a light, and where the city is dark; else yellow or red paper in the sun
+      if (lit && (dark || p.shade !== 'gold')) g.color(lit[0], lit[1], lit[2]).surf(S.emissive);
+      else if (p.shade === 'gold') g.color(0.78, 0.56, 0.16).surf(S.paper);
+      else g.color(0.62, 0.09, 0.05).surf(S.paper);
+      g.box(p.hx * 2 - t * 1.3, p.hy * 2 - t * 2, p.hz * 2 - t * 1.3);
+      // the frame: a post at each corner, a rim at head and foot, a bar across each pane
+      if (p.shade === 'red') g.color(0.5, 0.36, 0.1).surf(S.gold); else g.color(0.2, 0.05, 0.035).surf(S.lacquer);
+      for (const sx of [-1, 1]) for (const sz of [-1, 1]) g.box(t, p.hy * 2, t, sx * (p.hx - t / 2), 0, sz * (p.hz - t / 2), PY | NY);
+      g.box(p.hx * 2 + t, t, p.hz * 2 + t, 0, p.hy - t / 2, 0).box(p.hx * 2 + t, t, p.hz * 2 + t, 0, -p.hy + t / 2, 0);
+      if (!phone) for (const s of [-1, 1]) g.box(p.hx * 2, t * 0.7, t * 0.7, 0, 0, s * (p.hz - t * 0.35), PX | NX).box(t * 0.7, t * 0.7, p.hz * 2, s * (p.hx - t * 0.35), 0, 0, PZ | NZ);
+      // its little roof and the hook it hangs by
+      g.box(p.hx * 2.5, t * 1.4, p.hz * 2.5, 0, p.hy + t * 0.7, 0).box(p.hx * 1.3, t * 1.6, p.hz * 1.3, 0, p.hy + t * 2.2, 0);
+      g.color(0.07, 0.07, 0.07).surf(S.bareMetal).box(0.03, 0.2, 0.03, 0, p.hy + t * 3 + 0.1, 0, PY | NY);
+      if (lit && dark) look.lamp({ x: p.x, y: p.y, z: p.z, r: 1, g: lit[1] / lit[0] + 0.25, b: lit[2] / lit[0] + 0.12, power: 7, radius: 7 });
+    } else if (p.drum && p.soft && !p.rot && p.shade === 'cold' && p.hy <= 0.05 && p.hx > 0.5 && mk?.kind === 'bath') {
+      // a flat round of cold light is water standing in a tub: dark, and it shines
+      g.color(0.03, 0.09, 0.1).surf(S.lacquer).cyl(p.hx, p.hx, p.hy * 2, 16, 0, -p.hy, 0);
+      look.air.addSteam(p.x, p.y + 0.4, p.z, p.hx * 0.9);
+    } else if (p.drum && p.soft && !p.rot && p.hx >= 0.15 && p.hx <= (p.shade === 'glow' ? 1.3 : 0.6) && p.hy / p.hx > 0.5 && p.hy / p.hx < 1.8 && (LANTERN[p.shade] || (p.shade === 'gold' && (input.marks?.[p.mark ?? -1]?.kind ?? '').startsWith('lantern')))) {
+      // a small drum hung in the air in a lantern's colour is a paper lantern: a round belly, gilt caps, a tassel
+      const n = phone && p.hx <= 0.6 ? 6 : 10, r = p.hx, h = p.hy;
+      g.lathe([[r * 0.5, -h * 0.84], [r * 0.93, -h * 0.46], [r * 1.04, 0], [r * 0.93, h * 0.46], [r * 0.5, h * 0.84]], n);
+      g.color(0.5, 0.36, 0.1).surf(S.gold).cyl(r * 0.52, r * 0.52, h * 0.16, n, 0, -h, 0, 'y', true).cyl(r * 0.52, r * 0.52, h * 0.16, n, 0, h * 0.84, 0, 'y', true);
+      g.color(0.5, 0.05, 0.03).surf(S.cloth).box(0.05, h * 0.9, 0.05, 0, -h * 1.45, 0, PY);
     } else if (p.drum) g.cyl(p.hx, p.hx, p.hy * 2, p.hx > 0.5 ? 16 : 8, 0, -p.hy, 0);
-    else g.box(p.hx * 2, p.hy * 2, p.hz * 2);
+    else {
+      g.box(p.hx * 2, p.hy * 2, p.hz * 2);
+      // a long red sheet down a wall is a banner: a rod it hangs from, a gilt hem
+      if (p.shade === 'red' && p.soft && !p.rot && thin <= 0.04 && thin !== p.hy && p.hy >= 1.2 && Math.max(p.hx, p.hz) >= 0.5) {
+        const ax = p.hx >= p.hz;
+        g.color(0.3, 0.19, 0.1).surf(S.timber).cyl(0.05, 0.05, Math.max(p.hx, p.hz) * 2 + 0.3, 6, ax ? -p.hx - 0.15 : 0, p.hy, ax ? 0 : -p.hz - 0.15, ax ? 'x' : 'z');
+        g.color(0.6, 0.43, 0.12).surf(S.gold).box(ax ? p.hx * 2 : thin * 2 + 0.03, 0.12, ax ? thin * 2 + 0.03 : p.hz * 2, 0, -p.hy + 0.2, 0);
+      }
+    }
     g.pop();
     parts++;
   }
@@ -299,9 +367,10 @@ export function dressInto(look: Look, input: PlaceInput, o: { seed?: number; fla
   return { chunk, cells: [...cells.values()], count: { parts, bays, marks } };
 }
 
-const SIGN_WIDE = ['wanhinglung', 'congee', 'herbal', 'store', 'goldsmith', 'laundry', 'barber', 'clinic', 'watch', 'hardware', 'incense'];
+const SIGN_WIDE = ['wanhinglung', 'congee', 'herbal', 'store', 'goldsmith', 'laundry', 'barber', 'clinic', 'watch', 'hardware', 'incense', 'rice', 'tailor', 'cakes'];
 /** whose board says what: by the mark's id, as the Build names it */
 const SIGN_OF: Record<string, string> = {
+  'water-gate': 'taiping', 'mr-ho': 'ho-noodles', 'fortune-teller': 'fortunes-told', cobbler: 'cobbler', soup: 'soup', 'pipe-gate': 'dragon-vein', 'vein-mouth': 'dragon-vein', gasmen: 'gas', oiler: 'oil', 'warm-soup': 'hot-soup',
   'auntie-seven': 'teahouse', 'bounty-wall': 'bounty', 'fook-tak': 'temple', 'dragon-vein': 'no-way', barber: 'barber', herbalist: 'herbalist',
   'west-market-gap': 'west-market', trains: 'trains', 'market-platform': 'west-market', 'night-market': 'night-market', 'goldfish-sign': 'goldfish-steps',
   'the-rim': 'the-rim', 'tower-yard': 'tower-yard', 'stair-arch': 'eighteen-steps', 'steps-station': 'steps-stop', 'station-mast': 'steps-stop',
@@ -309,11 +378,36 @@ const SIGN_OF: Record<string, string> = {
   // the doors counted in chalk, down the street to the child's bed
   'chalk 62': 'chalk-208', 'chalk 53': 'chalk-163', 'chalk 46.4': 'chalk-121', 'chalk 39.4': 'chalk-84', 'chalk 34': 'chalk-52', 'chalk 29.4': 'chalk-31', cot: 'chalk-19',
 };
+/** a wall of one trade: every board of the mark, whatever its paint, says that trade; lying boards and standing ones */
+const BOARDS: Record<string, { wide: string[]; tall: string[] }> = {
+  'dentist-signs': { wide: ['dentist-wide', 'dentist-teeth', 'dentist-painless', 'dentist-blue'], tall: ['dentist-yi', 'dentist', 'dentist-yi-green', 'clinic'] },
+};
+const SIGN_TALL = ['herbal', 'incense', 'clinic', 'watch', 'dentist', 'goldsmith', 'wanhinglung'];
+/** what a yellow board says: dark words on gold */
+const SIGN_GOLD = ['rice', 'tailor', 'cakes', 'goldsmith'];
+/** a board as high as it is wide takes one word */
+const SIGN_ONE = ['fortune', 'tea', 'noodle', 'wine'];
+/** true for a part that is a lantern box (see BOX_LAMP) */
+function boxLamp(p: PlacePart, mark?: PlaceMark): boolean {
+  if (!p.soft || p.rot || p.drum || !(p.shade in BOX_LAMP) || NOT_LAMP[mark?.kind ?? '']) return false;
+  const lo = Math.min(p.hx, p.hy, p.hz), hi = Math.max(p.hx, p.hy, p.hz);
+  if (lo < 0.1 || hi > 0.5 || hi / lo > 3.2) return false;
+  // a red box is a lantern only in a string of them
+  return p.shade !== 'red' || ((!mark || mark.kind.startsWith('lantern')) && lo >= 0.2 && hi <= 0.45);
+}
 /** The words on a board: by whose it is where the Build says, else one of the street's own, fitted to the board. */
-function signOn(look: Look, chunk: KitChunk, p: PlacePart, mark?: PlaceMark): RGB | null {
+function signOn(look: Look, chunk: KitChunk, p: PlacePart, mark?: PlaceMark, own?: readonly string[]): RGB | null {
   const alongX = p.hx >= p.hz, wide = (alongX ? p.hx : p.hz) * 2, tall = p.hy * 2, deep = (alongX ? p.hz : p.hx) * 2;
-  if (wide < tall * 1.4 || tall < 0.4) return null;
-  const h = Math.sin(p.x * 12.9898 + p.z * 78.233 + p.y * 37.7) * 43758.5453, pick = SIGN_OF[(mark?.id ?? '').split('@')[0]] ?? SIGN_WIDE[Math.floor((h - Math.floor(h)) * SIGN_WIDE.length)];
+  const lying = wide >= tall * 1.4, set = BOARDS[mark?.id ?? ''];
+  if (tall < 0.4 || wide < 0.3) return null;
+  const one = !lying && tall < wide * 1.4;
+  if (one && set) return null;
+  const h = Math.sin(p.x * 12.9898 + p.z * 78.233 + p.y * 37.7) * 43758.5453, f = h - Math.floor(h);
+  const all = own && (own.length === 1 || lying) ? own : one ? SIGN_ONE : set ? (lying ? set.wide : set.tall) : lying ? SIGN_WIDE : SIGN_TALL;
+  // (a word written downwards is lost on a lying board, and one written across on a standing one)
+  const fits = all.filter((id) => { const a = look.atlas.rect(id).aspect; return one || (lying ? a > 1.15 : a < 0.87); }), from = fits.length ? fits : all;
+  // (a mark's id up to '@' is whose it is: 'trains@gate' is 'trains')
+  const pick = SIGN_OF[(mark?.id ?? '').split('@')[0]] ?? from[Math.floor(f * from.length)];
   const r = look.atlas.rect(pick), height = Math.min(tall * 0.92, (wide * 0.94) / r.aspect);
   const turn = new THREE.Matrix4().makeRotationY(alongX ? 0 : Math.PI / 2);
   // (a board that is turned, a sign on a spindle or a gate's leaf, keeps its words: its own turn first)
