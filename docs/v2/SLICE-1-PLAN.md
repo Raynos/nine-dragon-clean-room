@@ -1,5 +1,8 @@
 # Slice 1, The Sunny City: levels 1 to 6 at nine out of ten
 
+**Overridden on 19 December 2026 by `SQUARE-ONE.md`: the city starts
+again from the original paintings, one zone and one quest first.**
+
 Day one's plan. It says what is in, what nine out of ten means, and in
 what order we build. The whole game is in `MASTER-PLAN.md`.
 
