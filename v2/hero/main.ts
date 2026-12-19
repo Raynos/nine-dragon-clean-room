@@ -71,12 +71,16 @@ let play: ScenePlay | null = null;
 if (q.get('scene') === '1') { buildSet(scene); stage.setStudio((studio = false)); setWet(0.7); play = new ScenePlay(DONT_GO, stage, tier, { courier: hero }); await play.load(); }
 
 const driver = new Driver();
-driver.carry = outfit.held === 'longgun' || outfit.held === 'smg' ? 'long' : outfit.held === 'vibro' ? 'blade' : outfit.held ?? undefined;
+driver.carry = outfit.held === 'longgun' || outfit.held === 'smg' || outfit.held === 'guandao' || outfit.held === 'beam' ? 'long' : outfit.held === 'vibro' || outfit.held === 'butterfly' || outfit.held === 'dart' || outfit.held === 'sabre' ? 'blade' : outfit.held ?? undefined;
 driver.set((q.get('anim') as Scenario) ?? 'idle');
+// something to sit on, for the seated scenarios
+const seatBox = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.46, 0.4), new THREE.MeshStandardNodeMaterial({ color: 0x5a4632, roughness: 0.85 }));
+seatBox.position.set(0, 0.23, -0.06); seatBox.visible = false; seatBox.castShadow = seatBox.receiveShadow = true; scene.add(seatBox);
 const crowd = makeCrowd(scene, tier.endsWith('Phone') ? 'npcPhone' : 'npc');
 
 /** Advance the world by dt, in the fixed steps the game uses. */
 function sim(dt: number) {
+  seatBox.visible = driver.name === 'sit' || driver.name === 'sitdown';
   if (play) { play.step(dt); return; }
   driver.step(dt);
   hero.neon.value = driver.flare;
@@ -388,7 +392,7 @@ renderer.setAnimationLoop(() => {
 const job = q.get('cap');
 if (job) {
   const tag = q.get('tag') ?? 'r0';
-  const STRIPS: [Scenario, string, number, number, number][] = [
+  const STRIPS: [Scenario, string, number, number, number, string?][] = [
     ['idle', 'frontq', 10, 30, 1], ['walk', 'side', 10, 5, 2], ['run', 'side', 10, 3, 2], ['sprint', 'side', 10, 2, 2], ['startstop', 'side', 10, 9, 1.2], ['turn', 'frontq', 10, 6, 1.5],
     ['jump', 'sideTall', 10, 6, 1.5], ['hardland', 'side', 10, 4, 1.02], ['dive', 'sideTall', 5, 8, 1], ['glide', 'sideTall', 5, 12, 1], ['dodge', 'side', 10, 3, 1.45],
     ['climb', 'behind', 5, 9, 1], ['ladder', 'behind', 5, 6, 1], ['hook', 'sideTall', 10, 6, 0.45], ['sword', 'frontq', 20, 3, 0.42], ['sword', 'side', 20, 3, 0.42], ['swordrun', 'side', 10, 4, 0.42],
@@ -397,14 +401,18 @@ if (job) {
     ['foe', 'frontq', 10, 40, 0.5], ['chop', 'frontq', 10, 8, 0.02], ['chop', 'side', 10, 8, 0.02], ['aim', 'frontq', 10, 9, 0.02], ['aim', 'side', 10, 9, 0.02], ['club', 'frontq', 10, 8, 0.02],
     ['whistle', 'frontq', 10, 14, 0.02], ['haymaker', 'frontq', 10, 8, 0.02], ['backhand', 'frontq', 10, 8, 0.02], ['slam', 'frontq', 10, 14, 0.02], ['slam', 'side', 10, 14, 0.02],
     ['sweep', 'frontq', 10, 8, 0.02], ['thrust', 'frontq', 10, 8, 0.02], ['thrust', 'side', 10, 8, 0.02], ['plunge', 'frontq', 10, 10, 0.02],
+    // the Painted Faces' (who=pdart, psmoker, redmask)
+    ['cast', 'frontq', 10, 8, 0.02], ['cleave', 'frontq', 10, 8, 0.02], ['claw', 'frontq', 10, 8, 0.02, 'claw'], ['claw', 'side', 10, 8, 0.02, 'claw-side'], ['hop', 'side', 10, 4, 0.02, 'hop'], ['halt', 'frontq', 10, 8, 0.02], ['shove', 'frontq', 10, 8, 0.02],
     ['stagger', 'frontq', 10, 4, 0.02], ['down', 'side', 10, 12, 0.5], ['dead', 'frontq', 10, 8, 0.45],
+    // a townsperson's (pass only=sitdown,cower)
+    ['sitdown', 'side', 10, 5, 0.7, 'sitdown'], ['sitdown', 'side', 10, 5, 2.9, 'standup'], ['sitdown', 'frontq', 10, 5, 2.9, 'standup-frontq'], ['cower', 'side', 10, 5, 0.7, 'cower'], ['cower', 'frontq', 10, 5, 0.7, 'cower-frontq'], ['cower', 'side', 10, 5, 2.9, 'uncower'],
   ];
   try {
     api.begin();
-    if (job === 'stills' || job === 'round') await api.stills(tag, q.get('views')?.split(',') ?? undefined);
+    if (job === 'stills' || job === 'round') await api.stills(tag, q.get('views')?.split(',') ?? undefined, job === 'stills' ? ((q.get('anim') as Scenario) ?? 'idle') : 'idle', +(q.get('warm') ?? 3));
     if (job === 'strips' || job === 'round') {
       const only = q.get('only')?.split(',');
-      for (const [sc, view, n, every, warm] of STRIPS) if (!only || only.includes(sc)) await api.strip(tag, sc, view, n, every, warm, view === 'sideTall' || (view === 'side' && sc !== 'chop' && sc !== 'aim') || (sc !== 'sword' && sc !== 'run' && sc !== 'chop' && sc !== 'aim') ? sc : `${sc}-${view}`);
+      for (const [sc, view, n, every, warm, nm] of STRIPS) if (!only || only.includes(sc)) await api.strip(tag, sc, view, n, every, warm, nm ?? (view === 'sideTall' || (view === 'side' && sc !== 'chop' && sc !== 'aim') || (sc !== 'sword' && sc !== 'run' && sc !== 'chop' && sc !== 'aim') ? sc : `${sc}-${view}`));
     }
     if (job === 'faces') { await api.faces(tag, 'face'); await api.faces(tag, 'face34'); }
     if (job === 'clip') await api.clip(tag, (q.get('anim') as Scenario) ?? 'reel', +(q.get('secs') ?? 9), +(q.get('w') ?? 1280), +(q.get('h') ?? 720));

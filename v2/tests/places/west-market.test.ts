@@ -4,11 +4,14 @@ import { bakeGround } from '../../src/ground/bake';
 import { HandCity } from '../../src/ground/city';
 import { FlatNav } from '../../src/ground/flat-nav';
 import { SUNNY } from '../../src/ground/sunny';
+import { Physics } from '../../src/core/physics';
+import { Place } from '../../src/core/place';
 import type { P3 } from '../../src/places/build';
+import { Bot } from '../bot';
 import { BLIND, say, sight, type Stretch } from '../ground/sight';
 import { noWayDown, runAtWalls, runThrough } from './body';
 import { place } from '../../src/places/west-market/layout';
-import { LIFE, rampAt, ROUNDS, spots } from '../../src/places/west-market/plan';
+import { AWNINGS, F, LIFE, rampAt, ROUNDS, spots, STEPS, T } from '../../src/places/west-market/plan';
 
 const V = (p: P3): { x: number; y: number; z: number } => ({ x: p[0], y: p[1], z: p[2] });
 let city: HandCity, nav: FlatNav;
@@ -28,6 +31,8 @@ describe('West Market', () => {
       { from: 'west-market:station', to: 'west-market:heart', what: 'Yee under her lanterns, from the platform', built: { near: 7, up: [1.5, 8] } },
       { from: 'west-market:heart', to: 'west-market:rent-street', what: 'the rent collector' },
       { from: 'west-market:rent-street', to: 'west-market:quiet-height', what: 'the bare arm at the quiet end', built: { near: 4, up: [0.5, 4] } },
+      { from: 'west-market:heart', to: 'west-market:quiet-height', what: 'the goldfish, from Yee’s lanterns', mark: 'big-goldfish' },
+      { from: 'west-market:station', to: 'west-market:heart', what: 'the name of the way down', mark: 'night-market' },
       { from: 'dragon-gate-square:heart', to: 'west-market:heart', what: 'the market, from the Square', built: { near: 24, up: [3, 11] } },
     ], seen = list.map((s) => sight(city, nav, s));
     for (const s of seen) console.log(say(s)); expect(seen.filter((s) => !s.walk || !s.atStart || s.blind > BLIND).map(say)).toEqual([]);
@@ -54,5 +59,16 @@ describe('West Market, under the hero', () => {
     expect(await runThrough(city, nav, ['heart', 'station', 'quiet-height', 'old-well', 'rent-street', 'dumplings', 'scrapyard', 'workshops', 'old-works', 'smith', 'heart'].map((n) => spots[`west-market:${n}`]))).toEqual([]);
   }, 120_000);
   it('holds whoever runs at its walls and rails: nobody falls off, nobody is shut in', async () => { expect(await runAtWalls(city, nav, place, spots['west-market:heart'])).toEqual([]); }, 120_000);
+  it('is climbed by the red roofs as well as the steps: five of them, a double jump each', async () => {
+    const bot = new Bot(new Place(await Physics.create(), city.geo), V([STEPS.x[0] - 1.3, F, 52.2])), h = bot.hero, was = (): string => [h.pos.x, h.pos.y, h.pos.z].map((v) => v.toFixed(1)).join(' ');
+    for (const [z, y] of AWNINGS) {
+      bot.pad.press('jump'); bot.run(0.3); bot.pad.release('jump'); bot.run(0.05); bot.pad.press('jump'); bot.run(0.2); bot.stick(0, -1); bot.run(0.1); bot.pad.release('jump'); bot.run(1.2, () => h.pos.z < z + 1); bot.stick(0, 0); bot.run(0.8);
+      expect(Math.abs(h.pos.y - y), `the roof at ${z}: ${was()}`).toBeLessThan(0.3);
+      bot.stick(0, -0.4); bot.run(2, () => h.pos.z < z - 1); bot.stick(0, 0); bot.run(0.3);
+    }
+    // and off the last one, over the rail, on to the steps just under their head
+    bot.pad.press('jump'); bot.run(0.2); bot.stick(1, 0); bot.run(0.1); bot.pad.release('jump'); bot.run(1.2, () => h.pos.x > STEPS.x[0] + 2); bot.stick(0, 0); bot.run(0.6);
+    expect(h.pos.y, was()).toBeGreaterThan(T - 2); expect(nav.path(nav.nearest(h.pos, 1)!, V(spots['west-market:quiet-height']))).toBeTruthy();
+  });
   it('lets whoever hooks up to a roof down again', () => { expect(noWayDown(nav, place, spots['west-market:heart'])).toEqual([]); });
 });

@@ -313,8 +313,9 @@ const SIGN_WIDE = ['wanhinglung', 'congee', 'herbal', 'store', 'goldsmith', 'lau
 /** whose board says what: by the mark's id, as the Build names it */
 const SIGN_OF: Record<string, string> = {
   'water-gate': 'taiping', 'mr-ho': 'ho-noodles', 'fortune-teller': 'fortune',
-  'auntie-seven': 'teahouse', 'bounty-wall': 'bounty', 'fook-tak': 'temple', 'dragon-vein': 'no-way', 'market-platform': 'west-market',
-  barber: 'barber', herbalist: 'herbalist', 'steps-station': 'steps-stop', 'station-mast': 'steps-stop', 'stair-arch': 'eighteen-steps',
+  'auntie-seven': 'teahouse', 'bounty-wall': 'bounty', 'fook-tak': 'temple', 'dragon-vein': 'no-way', barber: 'barber', herbalist: 'herbalist',
+  'west-market-gap': 'west-market', trains: 'trains', 'market-platform': 'west-market', 'night-market': 'night-market', 'goldfish-sign': 'goldfish-steps',
+  'the-rim': 'the-rim', 'tower-yard': 'tower-yard', 'stair-arch': 'eighteen-steps', 'steps-station': 'steps-stop', 'station-mast': 'steps-stop',
 };
 /** a wall of one trade: every board of the mark, whatever its paint, says that trade; lying boards and standing ones */
 const BOARDS: Record<string, { wide: string[]; tall: string[] }> = {

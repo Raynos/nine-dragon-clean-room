@@ -68,13 +68,13 @@ export class QuestLog {
   /** every step that counts now: the quests that are on, then the first step of a side quest that waits to be found */
   live(): { quest: Quest; step: Step; begun: boolean }[] {
     const out = Object.keys(this.save.on).flatMap((id) => { const step = this.step(id); return step ? [{ quest: this.get(id), step, begun: true }] : []; });
-    for (const q of this.quests) if (!q.main && this.open(q)) out.push({ quest: q, step: q.steps[0], begun: false });
+    if (!out.some((l) => l.quest.alone)) for (const q of this.quests) if (!q.main && this.open(q)) out.push({ quest: q, step: q.steps[0], begun: false });
     return out;
   }
   /** what the screen shows: the one picked, else the main line */
   tracked(): { quest: Quest; step: Step } | null {
     const on = this.live().filter((l) => l.begun);
-    return on.find((l) => l.quest.id === this.save.tracked) ?? on.find((l) => l.quest.main) ?? on[0] ?? null;
+    return on.find((l) => l.quest.alone) ?? on.find((l) => l.quest.id === this.save.tracked) ?? on.find((l) => l.quest.main) ?? on[0] ?? null;
   }
   track(id: string | null): void { this.save.tracked = id; }
 

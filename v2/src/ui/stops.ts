@@ -2,6 +2,7 @@
 // landing. By thumb, by mouse, or by the number on it. Nobody has to: the lift goes on by itself (core/rides.ts).
 // With one way to go there is nothing to ask, and no panel. Greybox; the real HUD keeps everything but the CSS.
 import type { Ride, Rides } from '../core/rides';
+import { onSettings, settings } from './settings';
 import { SPRINT_R, thumbLayout, type Insets } from './thumbs';
 
 export interface Stop {
@@ -29,11 +30,11 @@ export function pickStop(p: Panel | null, key: number): boolean {
 export interface Rect { x: number; y: number; w: number; h: number }
 const ROW = 48, GAP = 8, WIDE = 380;
 /** Two columns: over the thumbs when the phone is upright, between them when it lies. */
-export function panelLayout(w: number, h: number, safe: Insets, n: number): Rect[] {
-  const l = thumbLayout(w, h, safe), b = Object.values(l.buttons), rows = Math.ceil(n / 2);
+export function panelLayout(w: number, h: number, safe: Insets, n: number, left = false): Rect[] {
+  const l = thumbLayout(w, h, safe, left), b = Object.values(l.buttons), rows = Math.ceil(n / 2);
   let x0 = safe.left + 12, x1 = w - safe.right - 12, foot: number;
   if (w < h) foot = Math.min(...b.map((d) => d.y - d.r), l.rest.y - SPRINT_R) - 16;
-  else { x0 = l.rest.x + SPRINT_R + 12; x1 = Math.min(...b.map((d) => d.x - d.r)) - 12; foot = h - safe.bottom - 16; }
+  else { x0 = left ? Math.max(...b.map((d) => d.x + d.r)) + 12 : l.rest.x + SPRINT_R + 12; x1 = left ? l.rest.x - SPRINT_R - 12 : Math.min(...b.map((d) => d.x - d.r)) - 12; foot = h - safe.bottom - 16; }
   const wide = Math.min(WIDE, x1 - x0), x = (x0 + x1 - wide) / 2, cw = (wide - GAP) / 2;
   return Array.from({ length: n }, (_, i) => ({ x: x + (i % 2) * (cw + GAP), y: foot - (rows - Math.floor(i / 2)) * (ROW + GAP) + GAP, w: cw, h: ROW }));
 }
@@ -59,6 +60,7 @@ function build(): HTMLElement {
     pickStop(panel, Number(key[1]));
   }, true);
   addEventListener('resize', () => { drawn = ''; });
+  onSettings(() => { drawn = ''; });
   return el;
 }
 function insets(): Insets {
@@ -76,7 +78,7 @@ export function drawStops(rides: Rides): void {
   drawn = now;
   root ??= build();
   if (!panel) { root.replaceChildren(); return; }
-  const at = panelLayout(innerWidth, innerHeight, insets(), panel.stops.length);
+  const at = panelLayout(innerWidth, innerHeight, insets(), panel.stops.length, settings.left);
   root.replaceChildren(...panel.stops.map((s, i) => {
     const b = document.createElement('button'), n = document.createElement('b'), r = at[i];
     n.textContent = `${s.key}`;

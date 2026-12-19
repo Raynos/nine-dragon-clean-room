@@ -1,6 +1,7 @@
 // The touch controls on the page: one layer that takes every finger, and plain discs that show where things
 // are. Greybox only; the real HUD replaces the drawing and keeps thumbs.ts.
 import type { Input } from '../core/input';
+import { onSettings, settings } from './settings';
 import { ALWAYS, STICK_R, SPRINT_R, Thumbs, thumbLayout, type Insets, type ThumbAction } from './thumbs';
 
 const NAMES: Record<ThumbAction, string> = {
@@ -41,7 +42,7 @@ export function touchControls(input: Input, show: boolean): (marked: boolean, ki
   for (const b of buttons) b.el.style.display = 'none';
   document.body.append(layer);
 
-  const layout = () => thumbLayout(innerWidth, innerHeight, safeArea());
+  const layout = () => thumbLayout(innerWidth, innerHeight, safeArea(), settings.left);
   const thumbs = new Thumbs(input, layout());
   const put = (el: HTMLElement, x: number, y: number, r: number) => {
     el.style.width = el.style.height = `${2 * r}px`;
@@ -51,7 +52,9 @@ export function touchControls(input: Input, show: boolean): (marked: boolean, ki
     thumbs.resize(layout());
     for (const { a, el } of buttons) { const b = thumbs.layout.buttons[a]; put(el, b.x, b.y, b.r); el.style.fontSize = b.r < 30 ? '13px' : ''; }
   };
+  let hand = settings.left;
   place();
+  onSettings((s) => { document.body.classList.toggle('left', s.left); if (s.left !== hand) { hand = s.left; place(); } });
   addEventListener('resize', place);
   // (iOS names the new insets a moment after it turns)
   addEventListener('orientationchange', () => setTimeout(place, 300));

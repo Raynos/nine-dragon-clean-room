@@ -70,6 +70,8 @@ export const STALL = 'west-market:smith';
 
 /** this near the edge of a glide the marker stops meaning the edge and means where it goes (m) */
 const BRINK = 3;
+/** so far under the rail a hero who was on the train's roof has fallen off it (m) */
+const FELL = 8;
 
 export interface GameSetup { place: Place; hero: Mover; rides: Rides; /** the old plan's floor map, or the way-finder of the hand-built city */ cols: Columns | Nav; save?: GameSave; seed?: number | string }
 
@@ -143,7 +145,7 @@ export class Game {
     this.fight.fighter.grow(this.progress.save.level, this.tier(), this.progress.save.lining * LINING);
     this.dens = new CityDens(this.fight, cols, this.nav, (q) => this.log.isDone(q));
     this.folk = new Folk(this.log, this.nav);
-    this.moments = new Moments(this); this.passing = new Passing(this, this.rides);
+    this.moments = new Moments(this, this.rides); this.passing = new Passing(this, this.rides);
     this.fight.on((e) => this.fought(e));
     this.log.on((e) => this.quested(e));
     for (const { step } of this.log.live()) this.prepare(step);
@@ -193,8 +195,34 @@ export class Game {
   private moved(): void {
     this.turned = this.rides.tick(this.hero);
     if (this.rescue.tick(this.framed)) this.say('Back on solid ground');
+    this.offTop();
     if (this.rides.news) { this.say(`Open now: ${this.rides.news}`); this.rides.news = null; }
   }
+  /** the train whose roof they were on, and the platform it last stood at */
+  private top: { r: Ride; at: Vec } | null = null;
+  private stood = 0;
+  private upT = 0;
+  /** Off the roof between two stations there is only the Bay, or a street a long way down: they are on the platform again before they get there. */
+  private offTop(): void {
+    const on = this.rides.carrying, h = this.hero, last = this.top;
+    if (on?.onTop) {
+      // (there are beams over the rail on the other ways: the driver goes with nobody up there but after the thief)
+      if (on.at !== null && !this.moments.roof?.goes) { on.dwell({ least: 2 }); if ((this.upT += M.tick) > 2.5) { this.upT = -9; this.say('Step down. The train waits for you'); } } else this.upT = 0;
+      // (the platform they came from; once it stands at another, that one)
+      const i = on.at ?? (last?.r === on ? null : this.nearestStop(on)), place = i === null ? null : handCity()?.places.find((p) => p.name === on.spec.stops[i].id);
+      if (place) this.top = { r: on, at: this.at(known(`${place.id}:platform`) ? `${place.id}:platform` : `${place.id}:station`) };
+      return;
+    }
+    if (!last) return;
+    const rail = last.r.cars.map((c) => c.pose).reduce((a, b) => (Math.hypot(b.x - h.pos.x, b.z - h.pos.z) < Math.hypot(a.x - h.pos.x, a.z - h.pos.z) ? b : a));
+    if (h.pos.y < rail.y - FELL) {
+      this.top = null;
+      h.teleport({ x: last.at.x, y: last.at.y + M.bodySkin, z: last.at.z }); this.rescue.placed();
+      this.say('Back on the platform');
+      // (in the tick they step off they still stand: it is ground only when it has held them a while)
+    } else if (on || (this.stood = h.grounded ? this.stood + M.tick : 0) > 0.5) { this.top = null; this.stood = 0; }
+  }
+  private nearestStop(r: Ride): number { const h = this.hero.pos, d = r.spec.stops.map(({ at }) => Math.hypot(at.x - h.x, at.z - h.z)); return d.indexOf(Math.min(...d)); }
   /** the story has the floor: a box, a cutscene, a counter, or a line by the way. The street keeps quiet */
   get speaking(): boolean { return !!this.box || !!this.saying || this.framed || !!this.shop; }
   say(text: string, secs = 3): void { this.note = text; this.noteT = secs; this.emit({ type: 'note', text }); }
@@ -346,8 +374,11 @@ export class Game {
     }
     if (known(STALL)) offer(this.at(STALL), USE, 'See what the smith has', () => this.trade(null, 'The smith', ['edge']), { small: true });
     // (nothing to say while they learn the hook: the one thing on the screen is the hook)
-    if (this.log.tracked()?.step.goal.do !== 'hook') for (const { pos, person } of this.folk.bodies) {
+    const asks = this.log.tracked()?.step.goal, waits = asks?.do === 'talk' ? this.folk.of(asks.to).pos : null;
+    if (asks?.do !== 'hook') for (const { pos, person } of this.folk.bodies) {
       const sells = this.log.isDone('covered-road') ? SELLERS[person.id] : undefined, say = person.chat.find((k) => !k.flag || this.log.flag(k.flag))?.say;
+      // (whoever the story waits for stands beside a counter now and then: the counter can wait)
+      if (sells && waits && Math.hypot(waits.x - h.x, waits.z - h.z) < 10) continue;
       if (sells) offer(pos, TALK - 0.5, `Buy from ${person.name}`, () => this.trade(person.id, person.name, sells), { small: true });
       else if (say) offer(pos, TALK - 0.5, `Talk to ${person.name}`, () => this.open(person.id, say, () => {}), { small: true });
     }
@@ -513,12 +544,15 @@ export class Game {
   /** what the box says: the step, or what is left of it here. Kept until they are well away again */
   get words(): string | null {
     const t = this.log.tracked(), c = t?.step.close;
-    if (!t || !c) return t?.step.text ?? null;
+    // (once they ride, what there was to do on the platform is done)
+    if (!t || !c || (t.step.goal.do === 'ride' && this.riding)) return t?.step.text ?? null;
     const h = this.hero.pos, p = this.at(c.at), far = Math.hypot(h.x - p.x, (h.y - p.y) * 2, h.z - p.z), key = `${t.quest.id}/${t.step.text}`;
     if (far < c.m) this.closeTo = key; else if (far > c.m * 4) this.closeTo = null;
     return this.closeTo === key ? c.text : t.step.text;
   }
   private closeTo: string | null = null;
+  /** over the platform: on its roof, or on the train's */
+  get high(): boolean { const m = this.moments.roof; return !!this.rides.carrying?.onTop || (!!m && m.state !== 'wait' && this.hero.pos.y > m.m.from[1] + 3); }
   /** whoever waits at the end of the step calls out, once (not over somebody's talk, and not in a fight) */
   private calls(): void {
     const t = this.log.tracked(), c = t?.step.call;

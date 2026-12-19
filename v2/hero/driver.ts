@@ -9,10 +9,14 @@ import { ground, RAMP, STAIRS } from './stage';
 export const SCENARIOS = ['idle', 'walk', 'run', 'sprint', 'startstop', 'turn', 'circle', 'jump', 'fall', 'hardland', 'dive', 'glide', 'dodge',
   'climb', 'ladder', 'hook', 'pull', 'draw', 'sword', 'swordrun', 'ramp', 'stairs', 'talk', 'reel',
   // a foe's: what the fight view asks of a body (combat/bodies.ts)
-  'foe', 'chop', 'aim', 'club', 'whistle', 'haymaker', 'backhand', 'slam', 'sweep', 'thrust', 'plunge', 'stagger', 'down', 'dead', 'brawl'] as const;
+  'foe', 'chop', 'aim', 'club', 'whistle', 'haymaker', 'backhand', 'slam', 'sweep', 'thrust', 'plunge', 'cast', 'cleave', 'claw', 'hop', 'halt', 'shove', 'stagger', 'down', 'dead', 'brawl',
+  // a townsperson's: seated, sitting down and standing up again, and down on the heels with the arms over the head
+  'sit', 'sitdown', 'cower'] as const;
 export type Scenario = typeof SCENARIOS[number];
 
 const TICK = 1 / 60;
+/** how far in front of a seat somebody stands who is about to sit on it */
+export const SIT_STEP = 0.36;
 const damp = (a: number, b: number, rate: number, dt: number) => a + (b - a) * (1 - Math.exp(-rate * dt));
 
 export class Driver {
@@ -44,6 +48,7 @@ export class Driver {
     if (name === 'circle') s.pos.x = 3;
     if (name === 'reel') s.pos.z = -11;
     if (name === 'brawl') s.pos.z = -5;
+    if (name === 'sitdown') s.pos.z = SIT_STEP;
     this.teleported = true;
   }
 
@@ -65,6 +70,10 @@ export class Driver {
     const loopZ = (to: number, from: number) => { if (s.pos.z > to) { s.pos.z = from; this.teleported = true; } };
     switch (this.name) {
       case 'idle': break;
+      // (the seat is at the origin; standing, the body is SIT_STEP in front of it)
+      case 'sit': s.mode = 'sit'; { const u = t % 6; if (u > 2 && u < 2 + dt * 1.5) this.play('nod'); if (u > 4 && u < 4 + dt * 1.5) this.play('shrug'); } break;
+      case 'sitdown': { const u = t % 4.4, down = u > 0.8 && u < 3; s.mode = down ? 'sit' : 'move'; this.k = Math.min(1, Math.max(0, this.k + (down ? dt : -dt) / 0.45)); s.pos.z = SIT_STEP * (1 - this.k * this.k * (3 - 2 * this.k)); break; }
+      case 'cower': { const u = t % 4.4; s.mode = u > 0.8 && u < 3 ? 'cower' : 'move'; s.face = s.mode === 'cower' ? { shut: 0.9, browSad: 0.8 } : null; break; }
       case 'talk': s.talk = Math.max(0, Math.sin(t * 9) * Math.sin(t * 2.3 + 1)) * (Math.sin(t * 0.8) > -0.3 ? 1 : 0); break;
       case 'walk': targetSpeed = M.walkSpeed; fwd(); loopZ(8, -8); break;
       case 'run': targetSpeed = M.runSpeed; fwd(); loopZ(9, -9); break;
@@ -115,13 +124,21 @@ export class Driver {
       }
       // ---- a foe's. A blow: 0.8 s of wind-up, the blow, 0.9 s of rest, then a second of standing ready
       case 'foe': { const u = t % 8; s.armed = u > 3; targetSpeed = u > 4 && u < 6.5 ? 2.2 : u > 6.5 ? 5 : 0; fwd(); loopZ(8, -8); break; }
-      case 'chop': case 'aim': case 'club': case 'whistle': case 'haymaker': case 'backhand': case 'slam': case 'sweep': case 'thrust': case 'plunge': {
+      case 'chop': case 'aim': case 'club': case 'whistle': case 'haymaker': case 'backhand': case 'slam': case 'sweep': case 'thrust': case 'plunge': case 'cast': case 'cleave': case 'claw': case 'halt': case 'shove': {
         const wind = this.name === 'aim' ? 0.95 : this.name === 'whistle' ? 1.6 : this.name === 'slam' || this.name === 'plunge' ? 1.15 : 0.7, rest = this.name === 'slam' ? 1.4 : 0.85, u = t % (wind + rest + 1.2);
         s.armed = true; s.hookTarget = { x: 0.4, y: 1.3, z: 12 };
         // (what he wears that is lit flares as the blow comes: Hero.neon, which the page sets from this)
         this.flare = u < wind ? (u / wind) ** 2 : Math.max(0, 1 - (u - wind) / 0.3);
         s.action = u < wind ? { name: this.name, t: u / wind } : u < wind + 0.25 ? { name: this.name, t: 1 + (u - wind) } : u < wind + rest ? { name: this.name, t: 1.25 + ((u - wind - 0.25) / (rest - 0.25)) * 0.75 } : null;
         s.face = u < wind ? { browDown: 0.9, squint: 0.4, upper: 0.5, jaw: 0.25 * (u / wind) } : u < wind + 0.3 ? { browDown: 1, jaw: 0.7, wide: 0.6, upper: 0.6, lower: 0.5 } : { browDown: 0.4 };
+        return;
+      }
+      // a jiangshi's: three hops on the beat, each 0.34 s in the air and 0.9 m on, then it stands
+      case 'hop': {
+        const beat = 0.62, air = 0.34, u = t % (beat * 5), k = u % beat, n = Math.floor(u / beat), up = n < 3 && k < air, g = 30, v0 = (g * air) / 2;
+        s.armed = true; s.grounded = !up;
+        s.pos.y = up ? v0 * k - 0.5 * g * k * k : 0; s.vel.y = up ? v0 - g * k : 0; s.vel.z = up ? 0.9 / air : 0; s.vel.x = 0;
+        s.pos.z = -1.35 + 0.9 * (Math.min(n, 3) + (n < 3 ? Math.min(1, k / air) : 0));
         return;
       }
       case 'stagger': { const u = t % 2; s.armed = true; s.action = u < 0.55 ? { name: 'stagger', t: u / 0.55 } : null; s.face = u < 0.55 ? { shut: 0.8, browSad: 0.7, jaw: 0.5, wide: 0.5 } : { browDown: 0.5 }; return; }

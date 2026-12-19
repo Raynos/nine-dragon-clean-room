@@ -24,7 +24,7 @@ import type { Input } from '../core/input';
 import type { Place } from '../core/place';
 import type { Rides } from '../core/rides';
 import { setWet } from '../hero/materials';
-import { angDiff, damp } from '../core/rng';
+import { angDiff, clamp, damp } from '../core/rng';
 import { CityNav } from '../foes/city-nav';
 import { COURIER_OUTFIT } from '../hero/garments';
 import { create } from '../hero/hero';
@@ -34,6 +34,7 @@ import { M } from '../metrics';
 import type { Town } from '../town/town';
 import type { View } from '../render/view';
 import type { SceneLens } from '../scene/player';
+import { subtitles } from '../scene/subtitles';
 import type { Speaking } from '../audio/speech';
 import type { Choice } from '../ui/cover';
 import type { ThumbKit } from '../ui/touch';
@@ -52,6 +53,7 @@ import { Keeper, settleIn } from './save';
 import { CityScenes } from './scenes';
 import { G_WORLD } from '../core/physics';
 import { MomentView } from './moment-view';
+import { LiftView } from './lift';
 import { FolkView, GrowView } from './show';
 import { Stranger } from './stranger';
 import { built, START, testSave, type GameSave } from './state';
@@ -93,6 +95,9 @@ export function choices(b: Begin, q: URLSearchParams, start: () => void): Choice
 
 export interface Stage { view: View; /** the street's people, who draw the quests' own as well */ town: Town | null; dress: CityDress | null; phone: boolean; begin: Begin; scene: THREE.Scene; camera: THREE.PerspectiveCamera; place: Place; hero: Mover; rides: Rides; cam: SpringCamera; input: Input; sound: PageSound; q: URLSearchParams }
 
+/** letters to a line of the street's talk, two lines at once (ui/skin.css, .bark) */
+const STREET_ACROSS = 42;
+
 export class Play {
   readonly game: Game;
   readonly hints: Hints;
@@ -104,6 +109,7 @@ export class Play {
   private readonly fightView: FightView;
   private readonly fightHud: ArenaHud;
   private readonly folk: FolkView;
+  private readonly lift: LiftView;
   private readonly body: CourierBody;
   private readonly scenes: CityScenes;
   private readonly grow: GrowView;
@@ -127,13 +133,16 @@ export class Play {
     if (!dress) view.setBody(body.group);
     this.body = new CourierBody(body, hero, fight, s.rides, () => this.game.passing.look);
     view.onPose = (m, feet, _shown, k) => { dress?.walked(feet, m.grounded); const lens = this.seen!, acted = this.scenes.draw(this.dt, this.k, feet, lens); this.body.draw(this.paused ? 0 : this.dt, feet, acted, k); };
-    this.scenes = new CityScenes({ game: this.game, scene, place: s.place, hero, cam, rides: s.rides, sound: s.sound, dress, phone, town: s.town, busy: () => !!(this.hints?.now || this.game.saying || this.game.box || this.game.prompt) });
+    this.scenes = new CityScenes({ game: this.game, scene, place: s.place, hero, cam, rides: s.rides, sound: s.sound, dress, phone });
     this.grow = new GrowView(scene);
     this.moments = new MomentView(scene, this.game, phone, (x, z, y) => { const h = s.place.phys.cast(x, y + 1.2, z, 0, -1, 0, 4, G_WORLD); return h ? y + 1.2 - h.t : y; });
+    this.lift = new LiftView(scene, this.game, (cue, pos) => { s.sound.audio.play(cue as 'lift', { pos, volume: cue === 'lift' ? 1 : 1.3, pitch: cue === 'gong' ? 0.55 : 0.8 }); if (cue === 'hit_metal') s.town?.notice(pos, 45); if (cue !== 'lift') cam.shake(cue === 'gong' ? 0.55 : 0.3); });
     this.folk = new FolkView(scene, this.game, (id) => this.scenes.crown(id) ?? s.town?.crown(id) ?? null);
     this.bot = s.q.get('bot') === '1' ? new Stranger(this.game, s.rides).holds(cam) : null;
     this.hints = new Hints(this.game);
     this.hud = new GameHud(this.game, this.hints, camera, input, s.begin.test);
+    // (one thing at a time: the street's own talk is not written over ours)
+    this.hud.overheard = () => (!s.town || this.game.box || this.game.prompt || this.game.framed ? null : subtitles(s.town.said(), STREET_ACROSS)[0] ?? null);
     this.keep();
     s.sound.fight(fight);
     this.voices();
@@ -169,6 +178,8 @@ export class Play {
     addEventListener('pagehide', now);
     this.hud.again = () => { keeper.forget(true); location.reload(); };
   }
+  /** written down now; false when it cannot be */
+  save(): boolean { return this.s.begin.keeper?.keep(this.game.kept()) ?? false; }
   /** something was won since the last write: not kept in the middle of the tick that won it */
   private dirty = false;
   /** who says it is where it is heard from; what may be said soon is fetched a quest ahead */
@@ -192,7 +203,7 @@ export class Play {
   private dt = 0;
   private k = 0;
   /** what the picture is taken through, after everything that moves the play camera */
-  eye(dt: number, aspect: number, k: number): SceneLens { this.dt = dt; this.k = k; return (this.seen = this.scenes.lens(dt, aspect, k)); }
+  eye(dt: number, aspect: number, k: number): SceneLens { this.dt = dt; this.k = this.game.moments.k = k; return (this.seen = this.scenes.lens(dt, aspect, k)); }
   speaking(): Speaking[] { return this.scenes.player.speaking(); }
   get paused(): boolean { return this.hud.paused; }
   get fighting(): boolean { return this.game.fight.fighting || this.game.fight.fighter.fp > 0; }
@@ -222,8 +233,14 @@ export class Play {
     this.ahead?.run(feet.x, feet.z, 1.5);
     if (!this.paused) this.aim.update(dt);
     this.framing.update(dt, feet, aspect);
-    const id = game.box?.who ?? game.shop?.who, who = id && game.folk.of(id).pos;
-    if (who) {
+    const id = game.box?.who ?? game.shop?.who, who = id && game.folk.of(id).pos, up = this.lift.seen;
+    if (up) {
+      // (everyone looks up: past whoever speaks, at what they speak of; a little to the side, or the hero stands before it)
+      const x = up.x - feet.x, z = up.z - feet.z;
+      cam.yaw += angDiff(cam.yaw, Math.atan2(-x, -z) + (aspect < 1 ? 0.08 : 0.25)) * (1 - Math.exp(-5 * dt));
+      const { hero } = this.s; hero.facing += angDiff(hero.facing, Math.atan2(x, z)) * (1 - Math.exp(-5 * dt));
+      cam.pitch = damp(cam.pitch, clamp(0.75 * Math.atan2(up.y - 2 - feet.y - 1.6, Math.hypot(x, z)), -0.2, 0.6), 5, dt);
+    } else if (who) {
       const yaw = Math.atan2(-(who.x - feet.x), -(who.z - feet.z)) + 0.5;
       cam.yaw += angDiff(cam.yaw, yaw) * (1 - Math.exp(-4 * dt));
       cam.pitch = damp(cam.pitch, -0.1, 4, dt);
@@ -249,6 +266,7 @@ export class Play {
     this.rumble();
     setWet(this.s.sound.wet);
     this.fightView.draw(dt, cam);
+    this.lift.draw(this.game.time);
     this.folk.draw(cam.eye, this.s.hero);
     this.grow.draw(this.paused ? 0 : dt, this.s.hero.pos);
     this.moments.draw(this.paused ? 0 : dt, this.s.hero);

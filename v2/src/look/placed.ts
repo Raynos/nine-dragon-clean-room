@@ -47,7 +47,7 @@ export interface PlacedPage {
   done?: (part: number) => void;
 }
 
-const GATE_SIGN: Record<string, string> = { 'train-gate': 'train-street', 'south-gate': 'square', 'customs-gate': 'customs' };
+const GATE_SIGN: Record<string, string> = { 'train-gate': 'train-street', 'south-gate': 'square', 'customs-gate': 'customs', 'dragon-gate': 'dragon-gate' };
 
 /** The look's own models on a Build's marks. False for a kind it has none for: its grey parts are then dressed by shade. */
 /** the turning signs met while a place was dressed: PlaceLook builds each one about its own axis */
@@ -76,7 +76,7 @@ export function setPiece(look: Look, chunk: KitChunk, m: PlaceMark, parts: reado
     }
     const beams = parts.filter((p) => !p.soft && p.hy < 1.2 && Math.max(p.hx, p.hz) > 2), top = Math.max(...parts.map((p) => p.y + p.hy)) - y;
     const beam = beams.length ? Math.min(...beams.map((p) => p.y - p.hy)) - y : Math.max(...cols.map((p) => p.y + p.hy)) - y - 1;
-    paifang(look, chunk, x, y, z, m.yaw, { cols: cols.map(across), beam, top, sign: m.id === 'dragon-gate' ? 'dragon-gate' : undefined });
+    paifang(look, chunk, x, y, z, m.yaw, { cols: cols.map(across), beam, top, sign: GATE_SIGN[m.id ?? ''] });
     return true;
   }
   const light = look.tier.name === 'phone';

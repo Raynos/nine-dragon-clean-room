@@ -13,7 +13,7 @@ export const SHOTS: Record<string, Shot> = {
   '09-tinkers-row': { hero: [-226.4, 262, 57], heading: 355, eye: [-225.2, 264.2, 62.4], look: [-227, 265, 30], fov: 70 },
   '10-cloth-way': { hero: [-209, 262, 13.6], heading: 88, eye: [-214.6, 264.2, 14.6], look: [-180, 265, 13], fov: 70 },
   '11-from-the-platform': { hero: [-149.6, 274, 46], heading: 225, eye: [-146.8, 276.4, 43.2], look: [-166, 267.4, 63], fov: 72 },
-  '12-quiet-end': { hero: [-151.6, 274, 53.6], heading: 250, eye: [-147, 276.2, 51.6], look: [-178, 264, 62], fov: 74 },
+  '12-quiet-end': { hero: [-152.6, 274, 52], heading: 250, eye: [-148.4, 276.2, 50.6], look: [-178, 264, 62], fov: 74 },
   '13-home': { hero: [-149, 274, 53.6], heading: 70, eye: [-153, 276.2, 54.6], look: [-60, 277, 24], fov: 64 },
   '15-vein-gate': { hero: [-199.6, 262, 35], heading: 308, eye: [-196, 264, 37.6], look: [-203, 263.4, 29], fov: 62 },
   '16-way-down': { hero: [-207, 262, 75], heading: 180, eye: [-210.5, 264.4, 69], look: [-205.4, 266, 84], fov: 62 },

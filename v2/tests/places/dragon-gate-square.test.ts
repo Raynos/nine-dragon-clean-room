@@ -53,7 +53,7 @@ describe('Dragon Gate Square', () => {
   it('shows the player each next thing with no marker', () => {
     const see = (what: string, from: P3, to: P3): string[] => { const h = blocked([from[0], from[1] + 1.6, from[2]], to); return h ? [`${what}: ${h}`] : []; }, stall: P3 = [93, 265.95, -34.5], clock: P3 = [26.5, 274.8, -32];
     expect([
-      ...see('the foot of the stairs, from the mouth of the road', [106, 262, 0], [41.4, 262.6, -45.9]), ...see('Yeung, from the mouth of the road', [106, 262, 0], [51.4, 267.5, -48.4]),
+      ...see('the foot of the stairs, from the mouth of the road', [106, 262, 0], [41.4, 262.6, -45.9]), ...see('the red banners, from the gate', [102, 262, 0], [43.9, 267.5, -45.9]), ...see('the red side of the stair, from the gate', [102, 262, 0], [48.5, 264, -46]), ...see('Yeung, from the mouth of the road', [106, 262, 0], [51.4, 267.5, -48.4]),
       ...see('the red awning, from the roof the first hook lands you on', [66.2, 270, -47.2], stall), ...see('the red awning, from the roof by the South Road', [46, 269, 51.4], stall),
       ...see('the clock, from the tea stall', [91, 262, -28.4], clock), ...see('the clock, from the tea yard', spots['dragon-gate-square:tea-yard'], clock), ...see('the clock, from the mouth of the road', [104, 262, 0], clock), ...see('the clock, from the heart', HEART, clock),
       ...see("Train Street's mouth, from the clock", spots['dragon-gate-square:clock-yard'], [31, 264, -51]), ...see('the far end of Train Street, from its mouth', [33, 262, -47], [33, 270, -94]),

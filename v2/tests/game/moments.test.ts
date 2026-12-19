@@ -31,7 +31,7 @@ describe('a thief on the way', () => {
         if (i) { const [a, b, c] = m.way[i - 1], way = s.game.nav.path({ x: a, y: b, z: c }, p!); expect(way && !way.some((w) => w.drop), `${m.id} ${i - 1} to ${i}`).toBe(true); }
       }
     }
-  }, 60_000);
+  });
 
   it.each(chases.map((m) => [m.id, m] as const))('%s: left alone he gets away, nothing is lost, and it does not come again', async (_, m) => {
     const s = await near(m, 'still'), g = s.game, coins = g.progress.save.coins;
@@ -44,7 +44,7 @@ describe('a thief on the way', () => {
     expect([g.log.flag(wasOn(m.id)), g.log.flag(wasCaught(m.id)), g.progress.save.coins]).toEqual([true, false, coins]);
     until(s, 3, () => {}, () => false);
     expect(g.moments.now).toBeNull();
-  }, 60_000);
+  });
 
   it.each(chases.map((m) => [m.id, m] as const))('%s: run down, he drops it, and the porter pays for it', async (_, m) => {
     const s = await near(m, 'chase'), g = s.game, coins = g.progress.save.coins, { hand, look } = s.bot, said: string[] = [];
@@ -66,7 +66,7 @@ describe('a thief on the way', () => {
     until(s, 12, () => {}, () => said.includes(m.thanks));
     console.info(`${m.id}: caught after ${took.toFixed(1)} s, given back after ${back.toFixed(1)} s`);
     expect([g.progress.save.coins - coins, g.log.flag(wasCaught(m.id)), said.includes(m.thanks)]).toEqual([m.coins, true, true]);
-  }, 60_000);
+  });
 });
 
 describe('two who fight in a ring of people', () => {
@@ -86,7 +86,7 @@ describe('two who fight in a ring of people', () => {
     for (const a of d.cast) for (const b of d.cast) if (a !== b) expect(Math.hypot(a.pos.x - b.pos.x, a.pos.z - b.pos.z), `${a.who} ${b.who}`).toBeGreaterThan(1.2);
     const to = g.target()!.at, way = [{ x: STALL[0], y: STALL[1], z: STALL[2] }, ...(g.nav.path({ x: STALL[0], y: STALL[1], z: STALL[2] }, to) ?? [])];
     for (let i = 1; i < way.length; i++) for (let k = 0; k <= 1; k += 0.02) expect(Math.hypot(way[i - 1].x + (way[i].x - way[i - 1].x) * k - m.from[0], way[i - 1].z + (way[i].z - way[i - 1].z) * k - m.from[2]), 'the way from the middle').toBeGreaterThan(4.4);
-  }, 60_000);
+  });
   it('can be walked past: they go on with each other, and the ring has its word', async () => {
     const { s, g, said, walk } = await start('past'), to = g.target()!.at;
     let woke = false, blows = 0;
@@ -98,7 +98,7 @@ describe('two who fight in a ring of people', () => {
     expect(g.fight.fighter.hp).toBe(g.fight.fighter.maxHp);
     const [a, b] = g.moments.duel!.boys;
     expect(Math.hypot(a.pos.x - m.from[0], a.pos.z - m.from[2]) + Math.hypot(b.pos.x - m.from[0], b.pos.z - m.from[2])).toBeLessThan(6);
-  }, 60_000);
+  });
   it('is about whoever steps in, and only one of them means it', async () => {
     const { s, g, said, walk } = await start('in'), coins = g.progress.save.coins;
     until(s, 30, () => walk({ x: m.from[0], z: m.from[2] }), () => g.moments.duel!.state !== 'spar');
@@ -111,5 +111,5 @@ describe('two who fight in a ring of people', () => {
     }, () => g.moments.duel!.state === 'off');
     console.info(`duel: over after ${took.toFixed(1)} s, ${g.fight.fighter.hp} of ${g.fight.fighter.maxHp} left`);
     expect([said.includes(m.dares), most, g.log.flag(wasCaught(m.id)), g.progress.save.coins >= coins + m.coins]).toEqual([true, 1, true, true]);
-  }, 60_000);
+  });
 });

@@ -19,6 +19,8 @@
 import type { Vec } from '../../core/hook';
 import { Rng } from '../../core/rng';
 import { Build, type Face, type P3, type Span } from '../build';
+import { STOPS } from '../line';
+import { trainGaps } from '../train-gaps';
 import type { PlaceDef } from '../types';
 import { BACK, BENCH, CHESS, CLOCK, COURT, EGGS, G, HOLE, LIFE, LINE, MID, NEWS, PASS, ROAD, SHOP, SHOPS, shopOf, STREET, TEA, TOP, TOWER, YARD } from './plan';
 
@@ -234,6 +236,8 @@ function forecourt(b: Build): void {
     b.box('red', [x - 0.4, x + 0.4], [G + 4.6, G + 5.2], [gate[0] - 0.4, gate[1] + 0.4]);
     b.sign(Z(x + 0.4, 1), [gate[0] + 2, gate[1] - 2], [G + 5.3, G + 6.6], [0, 0.16], 'glow');
   });
+  // and what is behind it, on a board under its beam
+  b.mark({ kind: 'name-board', at: [x, G, -138], yaw: Math.PI / 2, size: [4, 4.6, 0.2], id: 'tower-yard' }, () => { b.box('sign', [x - 0.08, x + 0.08], [G + 2.9, G + 4.5], [-139.9, -136.1], { soft: true }); });
   // the toll booth beside it
   b.mark({ kind: 'booth', at: [x + 1.45, G, -129.5], yaw: Math.PI / 2, size: [3, 2.7, 2.3], id: 'toll-booth' }, () => { b.box('wood', [x + 0.3, x + 2.6], [G, G + 2.6], [-131, -128]); b.box('metal', [x + 0.1, x + 2.9], [G + 2.6, G + 2.72], [-131.3, -127.7]); b.box('warm', [x + 2.6, x + 2.63], [G + 1.1, G + 2], [-130.6, -128.4], { soft: true }); });
   // the clock: where people meet
@@ -279,8 +283,8 @@ function tower(b: Build): void {
     // (the train is 3 m wide: nothing of the platform is nearer than 1.7 m to the middle of the line, and its rails stand 1.8 m off)
     const off = Math.sign(edge - MID), back = edge + off * 0.14;
     b.box('ochre', [Math.min(edge, edge + off * 0.3), Math.max(edge, edge + off * 0.3)], [LINE, LINE + 0.02], [z0, z1], { soft: true });
-    // (the landings before and behind the tower have a rail; the platform's own edge has none)
-    for (const [z, out] of [[z1 + 2.64, z1], [z0 - 2.64, z0]] as const) { b.rail([off > 0 ? back : x[0], LINE, z], [off > 0 ? x[1] : back, LINE, z]); b.rail([back, LINE, z], [back, LINE, out]); }
+    for (const z of [z1 + 2.64, z0 - 2.64]) b.rail([off > 0 ? back : x[0], LINE, z], [off > 0 ? x[1] : back, LINE, z], { shade: 'red' });
+    trainGaps(b, { edge, off: off as 1 | -1, y: LINE, run: [z0 - 2.64, z1 + 2.64], mid: STOPS['through-tower-station'].at[2], id: 'west-market-gap' });
   }
   // four stairs along its faces, from the corners up to the landings
   for (const side of [[z1 + 0.1, z1 + 2.7], [z0 - 2.7, z0 - 0.1]] as const) {

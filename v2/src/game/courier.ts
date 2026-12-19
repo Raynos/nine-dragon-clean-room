@@ -10,7 +10,7 @@ import type { HeroActionName, HeroState } from '../hero/state';
 import { M } from '../metrics';
 import { speakingFace } from '../scene/bodies';
 import type { ActorPose } from '../scene/score';
-import type { Ride, Rides } from '../core/rides';
+import { drawn, type Ride, type Rides } from '../core/rides';
 
 /** the blade stays out this long after a fight (s) */
 const OUT = 4;
@@ -51,8 +51,7 @@ export class CourierBody {
     const r = this.rides.carrying, was = this.car;
     this.car = null;
     if (r) {
-      const { prev: a, pose: b } = r.cars[r.aboard!];
-      this.car = { r, i: r.aboard!, x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k, z: a.z + (b.z - a.z) * k, yaw: a.yaw + angDiff(a.yaw, b.yaw) * k };
+      this.car = { r, i: r.aboard!, ...drawn(r.cars[r.aboard!], k) };
       if (was?.r === r && was.i === r.aboard) this.body.anim.carried(was, this.car);
     }
     this.hurt += dt;

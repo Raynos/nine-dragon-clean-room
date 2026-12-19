@@ -490,3 +490,155 @@ Still wrong, worst first:
 3. Mouths: no corner depth, no wet inner edge, lips one flat colour.
 4. Skin still has one grain of bump everywhere (the material's, not
    the paint's), and no light gets under it at the ears and nose.
+
+## The Painted Faces as bodies (2026-12-19)
+
+Pictures in p1/: studio.jpg (the five of them, and two from behind),
+masks.jpg (the five painted faces at 0.8 m), blows.jpg (the rope dart
+thrown, the lantern lifted, the pole brought down), and from the game
+at 1440x900, 402x874 and 874x402 (put by the Courier in the first
+street by hand: their own court is not on this branch's road yet).
+
+The third gang, made to be neither of the other two at any distance.
+Carp Boys are orange, bare-armed and loose; Visors slate, buttoned and
+lit. These are black silk from neck to ankle on thick white soles,
+with a white lacquer mask where a face should be and one strong colour
+each, on the mask, in a yoke over the shoulders and in the sash, so
+that it shows from behind. The masks' eyes are lamps, and flare as a
+blow comes, the way a Visor's lights do.
+
+| Kind           | Colour  | Outline                                  |
+|----------------|---------|------------------------------------------|
+| Painted Knife  | crimson | two balls of wool; a short broad sword   |
+| Rope Dart      | rose    | two tail feathers as long as a leg       |
+| Lantern Smoker | violet  | a winged cap, a robe, a lit lantern      |
+| Red Mask       | scarlet | 2 m tall, four flags, a blade on a pole  |
+
+The colours are the fight's own for the four kinds. The five painted
+faces are invented: none is a part from any opera.
+
+New moves: `cast` (the dart drawn far back, then thrown along the
+line), `cleave` (the pole over the head in both hands, then down), and
+a `lantern` carry that lifts the lantern through any wind-up and
+swings it down with the blow.
+
+People check: outline and colour read at 10 m at all three shapes
+(passed, pictures). Hands hold at 1 m: fails on the Red Mask, whose
+left hand lies open against the pole instead of round it.
+
+Still wrong, worst first:
+
+1. A mask's painted lines have a soft edge and, on a slant, small
+   steps: they are painted by the corner of a 46 by 50 grid. Fine at
+   three metres and more, not at one.
+2. From the side the wearer's own cheek and ear show behind the mask.
+3. The feathers are stiff: they do not sway.
+4. The Red Mask's left hand, as above.
+5. The yoke is a plain band. A scalloped collar would be more theirs.
+
+## Sitting and cowering (2026-12-19)
+
+Pictures: `s1/people.jpg` (six people seated, then cowering, front and
+side) and `s1/moves.jpg` (Auntie Seven sits down, stands up, cowers
+and rises: one frame every 1/12 s). All from the viewer: nothing in
+the game sits or cowers yet, that is the town's to wire.
+
+`mode: 'sit'` with `seat` (default 0.46 m): hips a thigh's half
+thickness over the seat, thighs out and near level, feet flat with one
+drawn back, a hand on each thigh, the back a little slack. The skirt
+and coat lie on the seat. A kettle stands on the knee.
+
+`mode: 'cower'`: on the heels, back at about 45 degrees, head over the
+knees, both hands on the crown, a shake that comes and goes.
+
+Both are reached and left in 0.45 s, and both repeat every 2 s to the
+bone (eyes and lids apart), which is what the town bakes.
+
+Tests: `v2/tests/hero/seat.test.ts`, eight, on five people.
+
+People check: readable at 10 m as seated and as cowering (passed,
+pictures). Not judged at 1 m.
+
+Still wrong, worst first:
+
+1. An open long coat (Ma) hangs off the sides of the seat in two
+   stiff tails.
+2. Cowering, a long coat's skirt stands out behind as a shell instead
+   of pooling on the floor.
+3. The Courier's hat goes through his forearms when he cowers. He
+   does not cower in the game.
+4. Standing up, the knees are still bent for a few frames after the
+   0.45 s: the body is up, the legs settle.
+
+## The Lookout and the Neon Hawk (2026-12-19)
+
+Pictures: `q6/studio.jpg`, `q6/blows.jpg`, and from the game
+`q6/game-1440x900.jpg`, `q6/game-402x874.jpg`, `q6/game-874x402.jpg`
+(put by the Courier in the first street by hand, with a Blade beside
+them: not on their own ground in Dragon Vein).
+
+The two Visors that quest 6 meets and that had no bodies.
+
+| Kind      | Light  | Outline                                       |
+|-----------|--------|-----------------------------------------------|
+| Lookout   | frost  | pale hooded coat, two masts, a lamp with lens |
+| Neon Hawk | cyan   | 1.95 m, no face, a fin a shoulder, long sword |
+
+The Lookout is the only pale Visor: a coat to the knee with its hood
+up, the band of light in the hood, a pack with two masts and a light
+over her head, a lamp with a lens 0.16 m across in both hands. She
+aims it as a gun is aimed (`mark`).
+
+The Hawk has black glass for a face, drawn out to a keel, two lines of
+light frowning across it; a helmet down to the jaw; a fin behind each
+shoulder; a coat to the calf; a sword 0.98 m long. His three cuts are
+a thrust, a sweep and a chop.
+
+Each is 12.2k to 12.4k triangles in three draws on the town tier,
+9.5k to 9.6k on the phone's. Both are made after the title.
+
+People check: outline and colour read at 10 m at all three shapes
+(passed, pictures). Not judged at 1 m.
+
+Still wrong, worst first:
+
+1. The Lookout's `Kick` is shown as a swing of the lamp: a clip
+   cannot move a foot yet.
+2. Her hair pokes out past the hood at the temples.
+3. The Hawk's neck is bare skin between helmet and collar.
+4. His fins are rigid, and go through a wall he backs into.
+
+## The Hopper (2026-12-19)
+
+Pictures: `j1/studio.jpg`, `j1/moves.jpg` (a hop, a claw from front
+and side, a fall and getting up), and from the game
+`j1/game-1440x900.jpg`, `j1/game-402x874.jpg`, `j1/game-874x402.jpg`
+(three put by the Courier in the first street by hand: not on their
+own ground in Taiping Ward).
+
+The jiangshi, the last kind that had no body. Grey-green skin
+(`pallor` in the body's params), a robe to the ankle the colour of
+deep water, a round cap with its brim turned up and a red bead, a
+pigtail, and a strip of yellow paper from the cap to the chin with
+red strokes and a seal that is a light. The strokes are strokes and
+no writing.
+
+It does not bend (`carry: 'claws'`): both arms straight out, feet
+together, straight legs. The fight throws it on the beat and it goes
+up and comes down as a plank, with a hand's width of give on landing.
+New move `claw`: both hooked hands up over the head, then raked down.
+
+The seal is its one light. It shines while the paper can be torn off
+and goes out when the paper is gone.
+
+People check: outline and colour read at 10 m at all three shapes
+(passed, pictures). Not judged at 1 m.
+
+Still wrong, worst first:
+
+1. The paper stays on the body after it has been torn off: only its
+   seal goes out.
+2. The robe's skirt streams out flat behind a fast hop.
+3. In the shade of the first road the dark robe loses its shape on
+   the phone, as the Courier's back does.
+4. Knocked down it lies with its knees up, as a living man does.

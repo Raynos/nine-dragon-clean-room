@@ -10,6 +10,7 @@ import type { FacePose } from '../hero/anim/face';
 import { M } from '../metrics';
 import type { Said } from '../scene/player';
 import { Crowd, type Ball, type Feel } from './crowd';
+import { footing } from './footing';
 import { STALL } from './ground';
 import type { Sound } from './life';
 import type { Sunlight } from './light';
@@ -57,7 +58,9 @@ export class Town {
   private danger: readonly Ball[] = [];
   private came = '';
 
+  private readonly feel: Feel;
   constructor(private readonly w: TownParts) {
+    this.feel = footing(w.phys);
     this.view = new TownView(w.scene, w.tier.name, w.camera, w.sun);
     this.talk = new StreetTalk(w.sound.street);
   }
@@ -154,12 +157,5 @@ export class Town {
       if (!n.hush && news) this.talk.announce(r.at === null ? ARRIVING : id, stop.at);
     }
   }
-  /** ground to step aside onto: no wall on the way, and no step up or down */
-  private readonly feel: Feel = (a, x, z) => {
-    const { phys } = this.w, dx = x - a.x, dz = z - a.z, l = Math.hypot(dx, dz);
-    if (l > 0.01 && phys.cast(a.x, a.y + 0.9, a.z, dx / l, 0, dz / l, l + 0.3)) return null;
-    const down = phys.cast(x, a.y + 1, z, 0, -1, 0, 1.6);
-    return down && down.ny > 0.7 ? a.y + 1 - down.t : null;
-  };
 }
 const stationOf = (ride: string, name: string): string => `${ride}/${name.toLowerCase().replace(/ /g, '-')}`;

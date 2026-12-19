@@ -27,6 +27,8 @@ const SX = { L: 1, R: -1 } as const;
 const _q = new Quaternion();
 
 /** Skin albedo from the tone number, linear RGB. */
+/** what the skin of the dead comes to (params.ts, `pallor`) */
+export const PALLOR = [0.3, 0.4, 0.36];
 export function skinColor(tone: number): [number, number, number] {
   const a = [0.62, 0.43, 0.32], b = [0.4, 0.245, 0.155], c = [0.17, 0.097, 0.063];
   const t = clamp(tone, 0, 1);
@@ -115,7 +117,9 @@ export function makeBody(rig: Rig, p: BodyParams, q: number): Body {
     }
   };
 
-  return { rig, p, q, s, skinTone: skinColor(p.skin), torso, torsoSkin, limbRing, limbSkin, limbRadius, crotchY, waistY, chestY };
+  // (the dead: grey-green, a little of whoever it was left in it)
+  const live = skinColor(p.skin), k = clamp(p.pallor ?? 0, 0, 1) * 0.86, skinTone: [number, number, number] = [lerp(live[0], PALLOR[0], k), lerp(live[1], PALLOR[1], k), lerp(live[2], PALLOR[2], k)];
+  return { rig, p, q, s, skinTone, torso, torsoSkin, limbRing, limbSkin, limbRadius, crotchY, waistY, chestY };
 }
 
 /** Stations along a limb with extra rings at the middle joint. */

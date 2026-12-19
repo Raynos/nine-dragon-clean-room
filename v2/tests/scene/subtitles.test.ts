@@ -10,8 +10,8 @@ const TALL: Insets = { top: 62, right: 0, bottom: 34, left: 0 }, WIDE: Insets = 
 const SCREENS: [string, number, number, Insets][] = [['tall phone', 402, 874, TALL], ['wide phone', 874, 402, WIDE], ['small tall', 375, 667, { top: 20, right: 0, bottom: 0, left: 0 }], ['small wide', 667, 375, { top: 0, right: 0, bottom: 0, left: 0 }], ['desktop', 1440, 900, { top: 0, right: 0, bottom: 0, left: 0 }]];
 
 describe.each(SCREENS)('on a %s screen', (_, w, h, safe) => {
-  const thumbs = thumbLayout(w, h, safe);
-  it.each(Object.keys(SIZES) as SubSize[])('size %s is in the safe area and off every thumb', (size) => {
+  it.each((Object.keys(SIZES) as SubSize[]).flatMap((s) => [[s, false], [s, true]] as const))('size %s is in the safe area and off every thumb, left-handed %s', (size, left) => {
+    const thumbs = thumbLayout(w, h, safe, left);
     const b = subtitleBox(w, h, safe, thumbs, SPRINT_R, size), top = b.bottom - b.h;
     expect(b.x).toBeGreaterThanOrEqual(safe.left); expect(b.x + b.w).toBeLessThanOrEqual(w - safe.right);
     expect(top).toBeGreaterThan(safe.top); expect(b.bottom).toBeLessThanOrEqual(h - safe.bottom);
@@ -24,7 +24,7 @@ describe.each(SCREENS)('on a %s screen', (_, w, h, safe) => {
   });
   // (a smaller phone says how high it reaches: ScenePlayer.subsTop)
   it.skipIf(_.startsWith('small'))('reaches no higher than a shot leaves for it', () => {
-    const b = subtitleBox(w, h, safe, thumbs, SPRINT_R, 'normal');
+    const b = subtitleBox(w, h, safe, thumbLayout(w, h, safe), SPRINT_R, 'normal');
     expect(1 - (2 * (b.bottom - b.h)) / h).toBeLessThanOrEqual((w < h ? SUBS_TOP.tall : SUBS_TOP.wide) + 1e-6);
   });
 });

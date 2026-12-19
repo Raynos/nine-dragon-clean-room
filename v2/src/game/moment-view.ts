@@ -3,6 +3,8 @@
 import * as THREE from 'three/webgpu';
 import { create, type Hero } from '../hero/hero';
 import { headFor } from '../heads/heads';
+import type { Vec } from '../core/hook';
+import { drawn } from '../core/rides';
 import { clamp } from '../core/rng';
 import type { Game } from './game';
 import { MAGPIE } from './magpie';
@@ -46,23 +48,40 @@ class Tail {
   }
 }
 
+/** A head of cabbage: leaves one over the other round a stalk, pale at the rib and dark at the rim. */
+const cabbage = (): THREE.Mesh => {
+  const geo = new THREE.SphereGeometry(0.17, 30, 16), p = geo.attributes.position, hue = new Float32Array(p.count * 3), c = new THREE.Color(), pale = new THREE.Color(0xdfe8b4), dark = new THREE.Color(0x5f9440);
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i), z = p.getZ(i), up = y / 0.17, round = Math.atan2(z, x) / (Math.PI * 2) * 5 + up * 0.35, leaf = round - Math.floor(round), rib = Math.abs(leaf - 0.5) * 2, out = 1 + 0.16 * rib ** 3 * (1 - up * up) + 0.04 * Math.sin(up * 9);
+    p.setXYZ(i, x * out, y * 0.88, z * out); c.copy(pale).lerp(dark, 0.15 + 0.85 * rib ** 0.8).toArray(hue, i * 3);
+  }
+  geo.setAttribute('color', new THREE.BufferAttribute(hue, 3)); geo.computeVertexNormals();
+  return new THREE.Mesh(geo, new THREE.MeshStandardNodeMaterial({ vertexColors: true, roughness: 0.75 }));
+};
+
 export class MomentView {
   private readonly body: Hero;
   private readonly tails: Tail[];
   private readonly parcel = new THREE.Group();
   private readonly all = new THREE.Group();
+  /** the car he was on in the last picture */
+  private on: (Vec & { yaw: number }) | null = null;
+  /** what he throws */
+  private readonly cabbage = cabbage();
   private t = 0;
   private was = 0;
   constructor(scene: THREE.Scene, private readonly g: Game, phone: boolean, floor: (x: number, z: number, y: number) => number) {
     const tier = phone ? 'npcPhone' : 'npc';
     this.body = create(MAGPIE.params, MAGPIE.seed, tier, { outfit: MAGPIE.outfit, head: headFor({ ...MAGPIE, tier }) });
-    this.body.ground = (x, z) => floor(x, z, this.was);
+    // (on the roof of a train the floor is under his feet, and not the beam three metres down)
+    this.body.ground = (x, z) => { const y = floor(x, z, this.was); return y < this.was - 0.8 ? this.was : y; };
     const cloth = new THREE.MeshStandardNodeMaterial({ vertexColors: true, roughness: 0.75, side: THREE.DoubleSide }), paper = new THREE.MeshStandardNodeMaterial({ color: 0xc08a4c, roughness: 0.85 }), string = new THREE.MeshStandardNodeMaterial({ color: 0xc8261c, roughness: 0.7 });
     this.tails = [-1, 1].map((s) => new Tail(s, cloth));
     const box = (w: number, h: number, d: number, m: THREE.Material): void => { this.parcel.add(new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m)); };
     box(0.2, 0.28, 0.4, paper); box(0.21, 0.29, 0.03, string); box(0.21, 0.03, 0.41, string);
     this.all.add(this.body.group, ...this.tails.map((x) => x.mesh));
-    scene.add(this.all, this.parcel);
+    this.cabbage.castShadow = true;
+    scene.add(this.all, this.parcel, this.cabbage);
   }
   private bone(n: string): THREE.Bone { return this.body.bones[this.body.rig.id[n]]; }
   /** turn a bone so that the next one lies that way from it: [left, up, forward] of him */
@@ -76,12 +95,17 @@ export class MomentView {
     const { g, body, parcel } = this, him = g.moments.cast.find((a) => a.who === 'magpie'), hers = g.moments.carrying, porter = g.moments.cast.find((a) => a.who === 'porter' && a.holds);
     this.t += dt;
     this.all.visible = !!him;
+    const flung = g.moments.roof?.thrown;
+    this.cabbage.visible = !!flung;
+    if (flung) { this.cabbage.position.set(flung.x, flung.y, flung.z); this.cabbage.rotation.set(this.t * 9, 0, this.t * 7); }
     parcel.visible = hers || !!him?.holds || !!porter;
     // (in both his arms: town/jobs.ts holds them out for it)
-    if (porter) { const { pos: p, facing } = porter, s = Math.sin(facing), c = Math.cos(facing); parcel.position.set(p.x + s * 0.38, p.y + 1.08, p.z + c * 0.38); parcel.rotation.y = facing + Math.PI / 2; }
+    if (porter) { const { facing } = porter, p = g.moments.seenAt(porter), s = Math.sin(facing), c = Math.cos(facing); parcel.position.set(p.x + s * 0.38, p.y + 1.08, p.z + c * 0.38); parcel.rotation.y = facing + Math.PI / 2; }
     if (him) {
-      const { pos: p, facing, pace } = him, s = Math.sin(facing), c = Math.cos(facing), rise = dt > 0 ? clamp((p.y - this.was) / dt, -12, 12) : 0;
+      const { facing, pace } = him, p = g.moments.seenAt(him), on = him.on ? drawn(him.on, g.moments.k) : null, s = Math.sin(facing), c = Math.cos(facing), rise = dt > 0 ? clamp((p.y - this.was) / dt, -12, 12) : 0;
       this.was = p.y;
+      if (on && this.on) body.anim.carried(this.on, on);
+      this.on = on;
       body.update(dt, { pos: p, facing, vel: { x: s * pace, y: him.grounded ? 0 : rise, z: c * pace }, grounded: him.grounded, mode: 'move', armed: false, lookAt: him.look, gaze: him.look, talk: 0 });
       for (const x of this.tails) x.draw(dt, new THREE.Vector3(p.x, p.y + 1.02, p.z), facing, pace, rise, this.t);
       if (him.holds) {

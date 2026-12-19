@@ -323,7 +323,7 @@ export function teaStall(look: Look, chunk: KitChunk, x: number, y: number, z: n
   const put = (lx: number, ly: number, lz: number): THREE.Matrix4 => xform(x + Math.cos(yaw) * lx + Math.sin(yaw) * lz, y + ly, z - Math.sin(yaw) * lx + Math.cos(yaw) * lz, yaw);
   for (let i = 0, n = light ? 3 : 5; i < n; i++) chunk.add('lantern', put(-hw + (i + 0.5) * (wide / n), eave - 0.08, reach - 0.25), (i * 0.37 + 0.2) % 1, { lod: light });
   for (let i = 0, n = light ? 3 : 6; i < n; i++) chunk.add('stool', put(-hw + 0.6 + i * ((wide - 1.2) / (n - 1)), 0, front + 0.85 + (i % 2) * 0.12), (i * 0.61 + 0.1) % 1);
-  look.sign(chunk, 'teahouse', put(0, eave + 0.66, reach - 0.2), 0.95, { lamp: false, depth: 0.16 });
+  look.sign(chunk, 'teahouse', put(0, eave + 0.86, reach - 0.2), 1.35, { lamp: false, depth: 0.16 });
 }
 
 /** what a gate is made of: painted iron (a railway's), or stone under a tiled roof */
