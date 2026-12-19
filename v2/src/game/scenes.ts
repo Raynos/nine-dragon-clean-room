@@ -11,8 +11,10 @@ import type { Place } from '../core/place';
 import type { Rides } from '../core/rides';
 import { G_PLATFORM, G_WORLD } from '../core/physics';
 import { create } from '../hero/hero';
+import { headFor } from '../heads/heads';
 import { handCity } from './where';
-import { STAIRS, type CityDress } from '../look/city';
+import type { CityDress } from '../look/city';
+import { STAIRS } from '../look/stairs';
 import type { PersonId } from '../quests/people';
 import { Bodies } from '../scene/bodies';
 import type { SceneData } from '../scene/data';
@@ -74,7 +76,7 @@ export class CityScenes {
     this.page = scenePage(this.player, () => (s.busy() ? [] : s.town?.said() ?? [])); // (one thing at a time: the street's own talk is not written under ours)
     const floor = (x: number, z: number, y = 0): number => { const h = phys.cast(x, y + 1.2, z, 0, -1, 0, 4, G_WORLD | G_PLATFORM); return h ? y + 1.2 - h.t : y; };
     this.bodies = new Bodies(s.scene, floor);
-    for (const [name, who] of Object.entries(WHO)) { const r = CAST[name]; this.bodies.add(who, create(r.params, r.seed, s.phone ? 'heroPhone' : 'hero', { outfit: r.outfit })); }
+    for (const [name, who] of Object.entries(WHO)) { const r = CAST[name], tier = s.phone ? 'heroPhone' : 'hero'; this.bodies.add(who, create(r.params, r.seed, tier, { outfit: r.outfit, head: headFor({ ...r, tier }) })); }
     const asked = game.log.live().some((l) => l.step.goal.do === 'scene' && l.step.goal.id === 'dont-go-up-there') || !game.log.save.done.length;
     if (asked) { this.player.prime([this.data]); if (game.log.save.on['covered-road'] < 3) this.stand(0); }
     game.playScene = (id) => {

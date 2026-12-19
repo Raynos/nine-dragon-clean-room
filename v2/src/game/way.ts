@@ -2,7 +2,8 @@
 // the Mass. Centre lines only, so it is small enough for a phone; the marker stands a little way ahead on it.
 import { isOpen, isRide } from '../city/graph';
 import { centroid, polyDist } from '../city/geom';
-import { PLAN, STORY } from '../city/plan';
+import { oldPlan } from '../city/held';
+import type { STORY } from '../city/plan';
 import type { Vec3 } from '../city/types';
 import type { Vec } from '../core/hook';
 import { Heap, pathLength, type Nav, type Way } from '../foes/nav';
@@ -65,6 +66,7 @@ export class Ways {
     const hand = handCity();
     this.hand = !!hand;
     if (hand) { this.byHand(hand, dot, join, line); return; }
+    const { PLAN, STORY } = oldPlan();
     for (const d of PLAN.districts) {
       const all: number[] = [];
       for (const s of d.streets) { const l = line(s.path, s.id, BROKEN.includes(s.id) ? 6 : 1); first.set(s.id, l); all.push(...l); }

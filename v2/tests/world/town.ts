@@ -1,4 +1,5 @@
 // The whole city with real colliders, and a hero to send through it.
+import '../old-plan';
 import { PLAN, STORY } from '../../src/city/plan';
 import type { Vec3 } from '../../src/city/types';
 import { Physics } from '../../src/core/physics';

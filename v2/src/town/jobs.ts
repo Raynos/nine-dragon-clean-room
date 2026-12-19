@@ -4,8 +4,10 @@
 import { Quaternion, Vector3 } from 'three/webgpu';
 import type { Rig } from '../hero/skeleton';
 
-export type Job = 'sit' | 'carry' | 'cook' | 'sell' | 'watch' | 'drum' | 'parcel' | 'lean' | 'kite' | 'cheer' | 'point' | 'duck' | 'wave' | 'ride';
-export const JOBS: readonly Job[] = ['sit', 'carry', 'cook', 'sell', 'watch', 'drum', 'parcel', 'lean', 'kite', 'cheer', 'point', 'duck', 'wave', 'ride'];
+export type Job = 'sit' | 'carry' | 'cook' | 'sell' | 'watch' | 'drum' | 'parcel' | 'lean' | 'kite' | 'cheer' | 'point' | 'duck' | 'wave' | 'ride' | 'astride';
+export const JOBS: readonly Job[] = ['sit', 'carry', 'cook', 'sell', 'watch', 'drum', 'parcel', 'lean', 'kite', 'cheer', 'point', 'duck', 'wave', 'ride', 'astride'];
+/** on a bicycle, going or not */
+export const rides = (j: Job | null | undefined): boolean => j === 'ride' || j === 'astride';
 /** s */
 export const LOOP = 2;
 
@@ -93,6 +95,19 @@ export function work(d: Doll, job: Job, t: number): void {
         // (the heel comes up behind and the toe points on)
         d.reach('thigh' + side, 'shin' + side, 'foot' + side, new Vector3(x * apart, crank[1] + pedal * c + drop, crank[2] + pedal * z - 0.09), new Vector3(0.12 * x, 0.2, 1));
         d.aim('foot' + side, 'toe' + side, 0.04 * x, -0.45 - 0.2 * z, 1);
+        d.reach('arm' + side, 'fore' + side, 'hand' + side, new Vector3(x * bar[0], bar[1] + 0.03, bar[2] - 0.04), new Vector3(0.7 * x, -1, -0.3));
+      }
+      return;
+    }
+    // stopped: off the saddle, a foot on the ground on either side of the frame, the hands still on the bar
+    case 'astride': {
+      const { rig } = d, { saddle, bar } = BIKE;
+      d.hips.z += saddle[2] + 0.2 - d.wp[rig.id.thighL].z; d.hips.y -= 0.03; d.hips.x += 0.02 * s(w);
+      d.solve();
+      for (const side of ['L', 'R'] as const) {
+        const x = Math.sign(rig.restPos[rig.id['thigh' + side]].x) || 1;
+        d.reach('thigh' + side, 'shin' + side, 'foot' + side, new Vector3(x * 0.25, rig.localPos[rig.id['toe' + side]].y < 0 ? -rig.localPos[rig.id['toe' + side]].y + 0.02 : 0.09, saddle[2] + 0.2), new Vector3(0.1 * x, 0, 1));
+        d.aim('foot' + side, 'toe' + side, 0.2 * x, -0.35, 1);
         d.reach('arm' + side, 'fore' + side, 'hand' + side, new Vector3(x * bar[0], bar[1] + 0.03, bar[2] - 0.04), new Vector3(0.7 * x, -1, -0.3));
       }
       return;

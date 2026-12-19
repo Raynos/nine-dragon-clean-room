@@ -45,7 +45,7 @@ export function settle(life: PlaceLife, nav: Nav): TownPlan {
   const spotOf = (s: LifeSpot): Spot => ({
     ...vec(s.at), y: s.at[1] + (s.doing === 'sit' ? (s.seat ?? SEAT) - SEAT : 0), face: s.facing, dry: !!s.dry,
     kind: s.doing === 'sit' ? 'sit' : s.doing === 'buy' ? 'customer' : s.doing === 'cook' || s.doing === 'sell' ? 'vendor' : 'stand',
-    ...(s.doing === 'bow' && { act: { name: 'nod' as const, every: 7 } }), ...(JOB[s.doing] && { job: JOB[s.doing] }),
+    ...(s.greets && { greets: true }), ...(s.doing === 'bow' && { act: { name: 'nod' as const, every: 7 } }), ...(JOB[s.doing] && { job: JOB[s.doing] }),
   });
 
   // ---- who has a spot of their own
