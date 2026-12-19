@@ -48,7 +48,7 @@ export class Hero {
   private rest = idleState();
   private st: HeroState = idleState();
   private visY = NaN;
-  private caps: { cap: Capsule; a: THREE.Bone; b: THREE.Bone }[] = [];
+  private caps: { cap: Capsule; a: THREE.Bone; b: THREE.Bone; offA?: THREE.Vector3; offB?: THREE.Vector3 }[] = [];
   private frames = new Map<number, Frame>();
   private lastPos = new THREE.Vector3(1e9, 0, 0);
 
@@ -81,9 +81,12 @@ export class Hero {
     this.sword.quaternion.identity();
   }
 
-  private cap(a: string, b: string, r: number, group: number) {
+  /** A capsule between two bones, or between two points given in person space at rest that ride on those bones. */
+  private cap(a: string, b: string, r: number, group: number, atA?: THREE.Vector3, atB?: THREE.Vector3) {
     const cap: Capsule = { a: new THREE.Vector3(), b: new THREE.Vector3(), r, group };
-    this.caps.push({ cap, a: this.bones[this.rig.id[a]], b: this.bones[this.rig.id[b]] }); this.sim.caps.push(cap);
+    const ia = this.rig.id[a], ib = this.rig.id[b];
+    const local = (p: THREE.Vector3 | undefined, i: number) => p && p.clone().sub(this.rig.restPos[i]).applyQuaternion(this.rig.restQ[i].clone().invert());
+    this.caps.push({ cap, a: this.bones[ia], b: this.bones[ib], offA: local(atA, ia), offB: local(atB, ib) }); this.sim.caps.push(cap);
   }
 
   /**
@@ -108,12 +111,24 @@ export class Hero {
     for (const u of this.uniforms) u.glow.value = st.edgeGlow ?? 0;
     if (st.wind) this.wind.set(st.wind.x, st.wind.y, st.wind.z); else this.wind.set(0, 0, 0);
     if (!this.caps.length && this.sim.patches.length) {
-      for (const sd of ['L', 'R']) { this.cap('thigh' + sd, 'shin' + sd, 0.092 * s, 1); this.cap('shin' + sd, 'foot' + sd, 0.066 * s, 1); }
+      // a skirt's thigh starts a hand below the hip: in the crease of a bent hip a real leg gives, and a capsule would not
+      const P = this.rig.restPos, id = this.rig.id;
+      for (const sd of ['L', 'R']) { this.cap('thigh' + sd, 'shin' + sd, 0.092 * s, 1, P[id['thigh' + sd]].clone().lerp(P[id['shin' + sd]], 0.24)); this.cap('shin' + sd, 'foot' + sd, 0.066 * s, 1); }
       this.cap('hips', 'spine', 0.15 * s, 2); this.cap('spine', 'neck', 0.135 * s, 2); this.cap('hips', 'hips', 0.17 * s, 2);
       for (const sd of ['L', 'R']) this.cap('thigh' + sd, 'shin' + sd, 0.11 * s, 2);
+      // the pelvis under a coat's skirt: two bars across it, as wide and as deep as the trousers there. A bent or
+      // leaning body turns its seat out through a skirt that hangs, unless the skirt is told where the seat is.
+      const M = this.rig.m, skin = 0.012 * s;
+      for (const y of [M.hipY + 0.01 * s, M.hipY + 0.085 * s]) {
+        const t = this.body.torso(y), r = (t.f + t.b) / 2 + 0.016 - skin, hw = Math.max(0.005, t.w + 0.016 - skin - r), z = t.cz + (t.f - t.b) / 2;
+        this.cap('hips', 'hips', r, 1, new THREE.Vector3(-hw, y, z), new THREE.Vector3(hw, y, z));
+      }
     }
     this.group.updateMatrixWorld(true);
-    for (const c of this.caps) { c.cap.a.setFromMatrixPosition(c.a.matrixWorld); c.cap.b.setFromMatrixPosition(c.b.matrixWorld); }
+    for (const c of this.caps) {
+      if (c.offA) c.cap.a.copy(c.offA).applyMatrix4(c.a.matrixWorld); else c.cap.a.setFromMatrixPosition(c.a.matrixWorld);
+      if (c.offB) c.cap.b.copy(c.offB).applyMatrix4(c.b.matrixWorld); else c.cap.b.setFromMatrixPosition(c.b.matrixWorld);
+    }
     if (this.sim.patches.length && this.clothGPU) {
       const floorY = this.ground ? this.ground(st.pos.x, st.pos.z, st.pos.y) : st.grounded ? st.pos.y : -1e9;
       const jumped = this.lastPos.distanceToSquared(this.group.position) > 4;
@@ -200,6 +215,8 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
   if (head.shade && face) { const sh = hero.addSkinned(head.shade, shadeMaterial(), 'eyeShade'); sh.castShadow = sh.receiveShadow = false; sh.renderOrder = 2; }
   if (gear.tris) hero.addSkinned(gear, mats.material, 'gear');
   if (cloth.tris) {
+    // the cloth is worked hardest on the one the camera sits behind; a face in the crowd gets one look a step
+    if (tier !== 'hero') { hero.sim.passes = 3; if (tier !== 'heroPhone') hero.sim.parts = 1; }
     hero.clothGPU = new ClothGPU(cloth.cols, cloth.rows);
     hero.clothRows = cloth.row0;
     const cm = heroMaterial({ cloth: hero.clothGPU });
