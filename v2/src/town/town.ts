@@ -104,6 +104,7 @@ export class Town {
     if (near) { this.fought = 4; const b = danger.reduce((p, q) => (Math.hypot(q.x - n.hero.x, q.z - n.hero.z) < Math.hypot(p.x - n.hero.x, p.z - n.hero.z) ? q : p)); Object.assign(this.ring, { x: b.x, y: b.y, z: b.z }); }
     else if (this.fought > 0 && (this.fought -= M.tick) <= 0) { talk.tell('after-fight'); crowd.aftermath({ ...this.ring }); }
 
+    this.rings(n);
     this.trains(n);
     talk.tick(M.tick, crowd.awake, { hero: n.hero, rain, done: n.done ?? (() => false), hush: !!n.hush });
     for (const { birds } of this.view.wings) for (let p = birds.rose.pop(); p; p = birds.rose.pop()) w.sound.audio.play('wings', { pos: { ...p, y: p.y + 1 } });
@@ -126,6 +127,18 @@ export class Town {
   crown(key: string): Crown { return this.view.crown(key); }
   said(): Said[] { return this.talk.said(this.hero); }
 
+  /** who rides at the hero rings the bell, once */
+  private rings(n: TownNow): void {
+    if (this.clock < this.rung) return;
+    for (const a of this.crowd.awake) {
+      if (a.job !== 'ride' || a.far > 10 || Math.abs(a.pos.y - n.hero.y) > 2) continue;
+      const x = n.hero.x - a.pos.x, z = n.hero.z - a.pos.z, v = Math.hypot(a.vel.x, a.vel.z), ahead = (x * a.vel.x + z * a.vel.z) / (v || 1);
+      if (v < 1.5 || ahead < 2.5 || Math.abs(x * a.vel.z - z * a.vel.x) / v > 1.6) continue;
+      this.rung = this.clock + 5; this.w.sound.audio.play('bike_bell', { pos: { x: a.pos.x, y: a.pos.y + 1, z: a.pos.z } });
+      return;
+    }
+  }
+  private rung = 0;
   /** the stop nearest the hero says what comes, and what has come */
   private trains(n: TownNow): void {
     for (const r of this.w.rides?.rides ?? []) {

@@ -17,7 +17,7 @@ import { noWayDown, runAtWalls, runThrough } from './body';
 const V = (p: P3): { x: number; y: number; z: number } => ({ x: p[0], y: p[1], z: p[2] }), HEART = spots['taiping-ward:heart'], IN = place.spawn.at;
 let city: HandCity, nav: FlatNav;
 beforeAll(async () => { city = new HandCity([{ ...place, spots: { ...spots, 'taiping-ward:way-in': IN } }]); nav = new FlatNav(await bakeGround(city)); }, 120_000);
-const way = (a: P3, b: P3): number => { const p = nav.path(nav.nearest(V(a), 1.5)!, nav.nearest(V(b), 1.5)!); if (!p || p.some((w) => w.drop)) return Infinity; let l = 0; for (let i = 1; i < p.length; i++) l += Math.hypot(p[i].x - p[i - 1].x, p[i].y - p[i - 1].y, p[i].z - p[i - 1].z); return l; };
+const way = (a: P3, b: P3): number => { const p = nav.path(nav.nearest(V(a), 1.5)!, nav.nearest(V(b), 1.5)!); if (!p || p.some((w) => w.drop)) return Infinity; let l = 0, o = V(a); for (const q of p) { l += Math.hypot(q.x - o.x, q.y - o.y, q.z - o.z); o = q; } return l; };
 
 describe('Taiping Ward', () => {
   it('stands everything the story asks for on a floor, and walks to it from the Gate and back, with no drop', () => {
@@ -42,7 +42,7 @@ describe('Taiping Ward', () => {
     const things = place.build().parts.filter((p) => !p.ghost && p.y + p.hy > F + 0.4 && p.y - p.hy < F + 1.5), bad: string[] = [];
     for (let x = -119; x < -34; x += 3) for (let z = 18; z < 112; z += 3) for (const y of [F, GATE, 187, 201]) {
       const q = nav.nearest({ x, y, z }, 0.6); if (!q || Math.abs(q.y - y) > 0.4) continue;
-      if (!DOES.some(([, p]) => Math.hypot(p[0] - x, p[2] - z) < 25 && Math.abs(p[1] - y) < 9 && (() => { const w = nav.path(q, nav.nearest(V(p), 1.5) ?? q); let l = 0; if (!w) return false; for (let i = 1; i < w.length; i++) l += Math.hypot(w[i].x - w[i - 1].x, w[i].z - w[i - 1].z); return l < 25; })())) bad.push(`${x} ${y} ${z}: nothing to do`);
+      if (!DOES.some(([, p]) => Math.hypot(p[0] - x, p[2] - z) < 25 && Math.abs(p[1] - y) < 9 && (() => { const w = nav.path(q, nav.nearest(V(p), 1.5) ?? q); let l = 0, o: { x: number; z: number } = q; if (!w) return false; for (const c of w) { l += Math.hypot(c.x - o.x, c.z - o.z); o = c; } return l < 25; })())) bad.push(`${x} ${y} ${z}: nothing to do`);
       if (y === F) { const d = Math.min(...things.map((p) => Math.hypot(Math.max(0, Math.abs(p.x - x) - p.hx), Math.max(0, Math.abs(p.z - z) - p.hz)))); if (d > 10) bad.push(`${x} ${z}: bare for ${d.toFixed(1)} m`); }
     }
     expect(DOES.filter(([, p]) => !nav.nearest(V(p), 1.5)).map(([n]) => n)).toEqual([]); expect(bad).toEqual([]);

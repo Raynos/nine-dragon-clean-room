@@ -94,7 +94,7 @@ describe.each(LIVES.map((l) => [l.place, l] as const))('%s', (place, life) => {
     for (let t = 0; t < 30; t += DT) c.tick(DT, w);
     expect(of(c).filter((a) => a.job === 'cheer' || a.job === 'duck').length, 'still at it').toBe(0);
   });
-  it('who leans on a rail waves to a hero who comes by below, one after the other, and not again at once', () => {
+  it.runIf(life.spots.some((s) => s.id.includes('home-')))('who leans on a rail waves to a hero who comes by below, one after the other, and not again at once', () => {
     const high = plans.get(place)!.residents.filter((r) => r.role === 'watcher'), began = new Map<string, number[]>(), on = new Set<string>();
     const a = high.find((r) => r.id.includes('home-'))!, s = a.stops[0].spot, below = nav.nearest({ x: s.x + Math.sin(s.face) * 9, y: life.ways[0].points[0][1], z: s.z + Math.cos(s.face) * 9 }, 4)!;
     const w = world(below), c = new Crowd(); c.add(plans.get(place)!);
@@ -112,5 +112,16 @@ describe.each(LIVES.map((l) => [l.place, l] as const))('%s', (place, life) => {
     // nobody waves at a fight
     for (let t = 0; t < 60; t += DT) c.tick(DT, w);
     for (let t = 0; t < 10; t += DT) { c.tick(DT, world(below, { danger: [{ ...below, r: 1 }] })); if (t > 4) expect(of(c).filter((x) => x.job === 'wave').map((x) => x.who.id)).toEqual([]); }
+  });
+  it.runIf(life.ways.some((w) => w.who === 'bicycles'))('bicycles go round on wide bends, keep clear of everybody who stands or sits, and one comes by at least every 40 s', () => {
+    const on = plans.get(place)!.residents.filter((r) => r.carries === 'ride');
+    expect(on.length).toBeGreaterThan(0);
+    const { pts, length } = on[0].walks[0], at = (i: number): Vec => ({ x: pts[i * 4], y: pts[i * 4 + 1], z: pts[i * 4 + 2] }), n = pts.length / 4;
+    expect(length / on[0].pace / on.length).toBeLessThan(40);
+    for (let i = 1; i < n; i++) {
+      const p = at(i);
+      for (const s of life.spots) if (s.doing !== 'lion') expect(dist(p, { x: s.at[0], y: s.at[1], z: s.at[2] }), `${s.id} at ${p.x.toFixed(0)}, ${p.z.toFixed(0)}`).toBeGreaterThan(0.9);
+      if (i > 2 && i + 2 < n) { const a = at(i - 2), b = at(i + 2), t = Math.abs(Math.atan2(Math.sin(Math.atan2(b.x - p.x, b.z - p.z) - Math.atan2(p.x - a.x, p.z - a.z)), Math.cos(Math.atan2(b.x - p.x, b.z - p.z) - Math.atan2(p.x - a.x, p.z - a.z)))); expect(t, `bend at ${p.x.toFixed(0)}, ${p.z.toFixed(0)}`).toBeLessThan(1.25); }
+    }
   });
 });

@@ -9,12 +9,13 @@ import type { Hero } from '../hero/hero';
 import type { HeroState } from '../hero/state';
 import { NAMED } from '../hero/trades';
 import { kites, Wings } from './air';
+import { Bikes } from './bikes';
 import { Birds } from './birds';
 import { Body } from './body';
-import { cut, dyeOf, type Dye } from './clothes';
+import { cut, dyeOf, type Dye, type RGB } from './clothes';
 import type { Live } from './crowd';
 import { Figures, clipOf } from './figures';
-import { LOOP, type Job } from './jobs';
+import { GEAR, LOOP, ROUNDS, type Job } from './jobs';
 import { inLight, shadows, type Sunlight } from './light';
 import { Lion } from './lion';
 import { LOOKS, like, likest, lookOf, type LookId, type LookSpec } from './looks';
@@ -66,6 +67,7 @@ interface One { f: Figure; look: LookId; dye: Dye; seed: number; ours: boolean; 
 const FIGURE = 1.72, STILL: Vec = { x: 0, y: 0, z: 0 };
 /** soft shadows at most: people, and pigeons on the ground */
 const SHADES = 260;
+const FRAMES: readonly RGB[] = [0x2f6fc0, 0x1f8a5a, 0xc22c22, 0x23232a, 0xe0b030].map((c) => new THREE.Color(c).toArray() as RGB);
 
 export class TownView {
   readonly group = new THREE.Group();
@@ -83,6 +85,7 @@ export class TownView {
   private readonly who = new Map<string, Pick<One, 'look' | 'dye' | 'seed'>>();
   private readonly tall = new Map<string, number>();
   private readonly shade: THREE.InstancedMesh;
+  private readonly bikes = new Bikes();
   private readonly m = new THREE.Matrix4();
   private readonly q = new THREE.Quaternion();
   private readonly p = new THREE.Vector3();
@@ -93,6 +96,7 @@ export class TownView {
 
   constructor(scene: THREE.Scene, private readonly tier: 'phone' | 'desktop', private readonly camera: THREE.Camera | null = null, private readonly sun: Sunlight | null = null) {
     this.shade = shadows(SHADES, sun);
+    this.bikes.add(0, -50, 0, 0, 0, 0, true, FRAMES[0]); this.bikes.end(); this.group.add(this.bikes.mesh); this.fit(this.bikes.mesh);
     this.group.add(this.shade); this.fit(this.shade);
     scene.add(this.group);
   }
@@ -238,17 +242,24 @@ export class TownView {
 
     // ---- everybody, where they are now
     for (const f of this.figures.values()) f.begin();
+    this.bikes.begin();
     let n = 0, bodies = 0, figures = 0;
     for (const x of all) {
       const { f, far } = x, s = this.place(f, dt), b = got.get(f.key), look = x.look, kit = this.figures.get(look) ?? this.figures.values().next().value;
-      const clip = clipOf({ pace: f.pace, job: f.job, nod: f.action?.name === 'nod' }), tall = x.ours ? 0.97 + 0.06 * hash2(x.seed, 5) : (f.height ?? LOOKS[look as 'child'].height ?? 1.7) / (kit?.tall ?? FIGURE);
-      s.round += f.pace > 0.25 ? (f.pace * dt) / ((kit?.stride(clip) ?? 1) * tall) : dt / (clip === 'nod' ? 0.7 : LOOP);
+      const clip = clipOf({ pace: f.pace, job: f.job, nod: f.action?.name === 'nod' }), rides = f.job === 'ride', tall = rides ? 1 : x.ours ? 0.97 + 0.06 * hash2(x.seed, 5) : (f.height ?? LOOKS[look as 'child'].height ?? 1.7) / (kit?.tall ?? FIGURE);
+      s.round += rides ? (f.pace * dt) / (GEAR * ROUNDS) : f.pace > 0.25 ? (f.pace * dt) / ((kit?.stride(clip) ?? 1) * tall) : dt / (clip === 'nod' ? 0.7 : LOOP);
       const sight = far < FAR && this.inSight(s.pos, this.tier === 'phone' ? 1.4 : 4);
+      if (b && rides) b.beat((s.round + hash2(x.seed, 8)) * LOOP);
       if (b) this.move(b, s, f, dt, far, sight);
       if (b && b.age > 1) this.show(b, sight);
       if (!sight) continue;
       if (b && b.age > 1) bodies++;
       else if (kit) { kit.add(s.pos.x, s.pos.y, s.pos.z, s.facing, tall, clip, s.round + hash2(x.seed, 8), x.dye); figures++; }
+      if (rides) {
+        const sin = Math.sin(s.facing), cos = Math.cos(s.facing), turns = (s.round + hash2(x.seed, 8)) * ROUNDS;
+        this.bikes.add(s.pos.x, s.pos.y, s.pos.z, s.facing, turns * GEAR, turns, hash2(x.seed, 31) < 0.55, FRAMES[x.seed % FRAMES.length]);
+        for (const k of [-0.5, 0.6]) if (n < SHADES) this.shade.setMatrixAt(n++, this.m.compose(this.p.set(s.pos.x + sin * k, s.pos.y, s.pos.z + cos * k), this.q.identity(), this.s.set(0.4, 1, 0.4)));
+      }
       this.tall.set(f.key, tall * (kit?.tall ?? FIGURE));
       if (n < SHADES) this.shade.setMatrixAt(n++, this.m.compose(this.p.set(s.pos.x, s.pos.y, s.pos.z), this.q.identity(), this.s.setScalar(tall)));
     }
@@ -259,6 +270,7 @@ export class TownView {
       for (const b of w.birds.all) if (!b.up && n < SHADES && gap(b.pos, eye) < 45) this.shade.setMatrixAt(n++, this.m.compose(this.p.set(b.pos.x, b.pos.y, b.pos.z), this.q.identity(), this.s.set(0.2, 1, 0.2)));
     }
     for (const f of this.figures.values()) f.end();
+    this.bikes.end();
     const used = new Set(got.values());
     for (const b of [...this.pool, ...this.own.values()]) if (!used.has(b)) this.show(b, false);
     this.shade.count = n; this.shade.instanceMatrix.needsUpdate = true;
@@ -277,7 +289,7 @@ export class TownView {
     return s;
   }
   private move(b: Body, s: Shown, f: Figure, dt: number, far: number, sight: boolean): void {
-    const { st } = b, { group } = b.hero, walks = f.pace > 0.2 && b.age > 1, every = !sight ? 12 : far > THIRD ? 3 : far > HALF ? 2 : 1;
+    const { st } = b, { group } = b.hero, rides = f.job === 'ride', walks = f.pace > 0.2 && b.age > 1 && !rides, every = !sight ? 12 : far > THIRD ? 3 : far > HALF ? 2 : 1;
     b.due += dt;
     Object.assign(st.pos, s.pos);
     st.facing = s.facing;
@@ -286,7 +298,9 @@ export class TownView {
     st.vel.x = walks ? s.vel.x : 0; st.vel.z = walks ? s.vel.z : 0;
     st.lookAt = f.look ?? null;
     st.action = f.action ?? null; st.talk = f.talk ?? 0; st.face = f.face ?? null;
-    b.job = f.pace > 2.6 ? (f.job === 'parcel' ? 'parcel' : null) : f.pace > 0.25 && f.job !== 'carry' && f.job !== 'parcel' ? null : (f.job ?? null);
+    // (sitting still over a moving saddle: only the wind says that they go)
+    st.wind = rides ? { x: -s.vel.x, y: 0, z: -s.vel.z } : null;
+    b.job = rides ? 'ride' : f.pace > 2.6 ? (f.job === 'parcel' ? 'parcel' : null) : f.pace > 0.25 && f.job !== 'carry' && f.job !== 'parcel' ? null : (f.job ?? null);
     b.update(Math.min(0.1, b.due), far < 14);
     b.due = 0;
   }

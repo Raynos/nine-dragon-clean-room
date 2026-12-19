@@ -60,7 +60,7 @@ export const perches: Record<string, readonly P3[]> = { 'taiping-ward:laundry': 
 export const DOES: readonly (readonly [what: string, at: P3])[] = [
   ['noodles', [-74, F, 69.6]], ['dentists', [-112.4, F, 83]], ['the first chalk', [-115.6, F, 62]], ['the last chalk', [-114.6, LOW, 24]], ['tea over the canyon', [-101, LOW, 23]], ['the wash-house', [-55, F, 52.4]],
   ['the shared kitchen', [-79, F, 97]], ['a herbalist', [-104.6, F, 97]], ['paper and gold', [-68.4, F, 97]], ['birds and cards at the Gate', [-56, GATE, 108]], ['the plank', [-54, GATE, 96]], ['soup on the landing', [-44, STAIR.mid, 75]],
-  ['beans on the arcade roof', [-96, ROOF, 99]], ['pigeons on the loft', [-76, ROOF, 54]], ['beans by the far end', [-66, ROOF, 99]],
+  ['beans on the arcade roof', [-96, ROOF, 99]], ['pigeons on the loft', [-76, ROOF, 54]], ['beans by the far end', [-66, ROOF, 99]], ['the fortune teller, under the stair', [-49.4, F, 82]],
 ];
 
 // ---------------------------------------------------------------- the life
@@ -77,6 +77,7 @@ const life: LifeSpot[] = [
   ...ring(3, -103, 72, 0.62, 0.4).map((p, i): LifeSpot => ({ id: id(`talk-${i}`), at: [p.x, F, p.z], facing: p.in, doing: 'talk', group: 'talk' })),
   { id: id('shaft-1'), at: [-96, F, 57.4], facing: N, doing: 'lean', group: 'shaft' }, { id: id('shaft-2'), at: [-95, F, 57.4], facing: N, doing: 'lean', group: 'shaft', who: 'child' },
   { id: id('wash-1'), at: [-59.4, F, 50.2], facing: N, doing: 'stand', group: 'wash', who: 'auntie' }, { id: id('wash-2'), at: [-50, F, 50], facing: N, doing: 'stand', group: 'wash-b', who: 'granny' },
+  { id: id('fortune'), at: [-46.9, F, 82], facing: W, doing: 'sit', on: 'bench', group: 'fortune', always: true, who: 'old man' }, { id: id('fortune-ask'), at: [-49.2, F, 82], facing: E, doing: 'stand', group: 'fortune' },
   // up at the Gate
   { id: id('gate-1'), at: [-57.6, GATE, 96.2], facing: N, doing: 'lean', group: 'gate', always: true }, { id: id('gate-2'), at: [-50.6, GATE, 95.6], facing: N, doing: 'lean', group: 'gate-b', who: 'child', always: true },
   ...ring(3, -56, 107, 0.85).map((p, i): LifeSpot => ({ id: id(`cards-${i}`), at: [p.x, GATE, p.z], facing: p.in, doing: 'sit', on: 'bench', seat: 0.5, group: 'cards', always: true })),
