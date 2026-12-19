@@ -15,11 +15,9 @@ const FP = { wide: 60, tall: 80, sightsWide: 38, sightsTall: 52 };
 export function fightLens(cam: SpringCamera, phys: Physics, feet: Vec, aspect: number, fp: number, sights: number): number {
   if (fp <= 0) return cam.arm;
   const tall = aspect < 1, e = cam.eye, k = 1 - smooth(0, 1, fp);
-  // the corners of the way, from the head out
-  const rise = phys.sweepBall(M.lensRadius, feet.x, feet.y + NECK, feet.z, 0, 1, 0, RULES.eyeHeight - NECK);
-  const rx = Math.cos(cam.yaw), rz = -Math.sin(cam.yaw), side = (e.x - feet.x) * rx + (e.z - feet.z) * rz;
-  const up = feet.y + Math.min(NECK + rise, tall ? M.pivotTall : M.pivotWide); // a low roof holds the pivot down as well
-  const way: Vec[] = [{ x: feet.x, y: feet.y + NECK + rise, z: feet.z }, { x: feet.x, y: up, z: feet.z }, { x: feet.x + rx * side, y: up, z: feet.z + rz * side }, { ...e }];
+  // the corners of the way, from the head out: the very ones the arm took
+  const head = feet.y + NECK + phys.sweepBall(M.lensRadius, feet.x, feet.y + NECK, feet.z, 0, 1, 0, RULES.eyeHeight - NECK);
+  const way: Vec[] = [{ x: feet.x, y: head, z: feet.z }, { ...cam.hub }, { ...cam.shoulder }, { ...e }];
   const legs = way.slice(1).map((p, i) => Math.hypot(p.x - way[i].x, p.y - way[i].y, p.z - way[i].z));
   let left = k * legs.reduce((a, b) => a + b, 0);
   let at = way[0];
@@ -30,6 +28,8 @@ export function fightLens(cam: SpringCamera, phys: Physics, feet: Vec, aspect: n
     left -= legs[i];
   }
   Object.assign(e, at);
+  // a fight's tilt belongs to the third person: down the bolt it looks just where the player points
+  cam.look.pitch -= cam.shot.tilt * (1 - k);
   const eye = lerp(tall ? FP.tall : FP.wide, tall ? FP.sightsTall : FP.sightsWide, smooth(0, 1, sights));
   cam.fov = lerp(cam.fov, eye + (cam.fov - (tall ? FOV_TALL : FOV_WIDE)), 1 - k);
   return cam.arm * k;

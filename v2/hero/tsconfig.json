@@ -1,0 +1,5 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": { "moduleResolution": "bundler", "types": ["vite/client", "node"] },
+  "include": ["*.ts", "../src/hero/**/*.ts", "../tests/hero/**/*.ts"]
+}

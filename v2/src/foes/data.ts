@@ -80,7 +80,7 @@ export interface Kind {
   heavy?: boolean;
   /** moves by hops on the shared beat */
   hops?: boolean;
-  /** wears a talisman: it rises once unless that is torn, and a yank tears it */
+  /** wears a talisman: it rises once unless that is torn; a yank tears it while it is loose (foe.ts) */
   talisman?: boolean;
   /** a drop strike cracks it: stunned this long, and softer for the rest of the fight */
   cracks?: { stun: number; takes: number };
@@ -126,9 +126,9 @@ const LIST = [
     asks: 'His chrome arm shrugs off light cuts. Do not trade: dodge the hook, jump the slam, punish the long rest after it.',
     hp: 4.8, speed: 4.6, keep: 2.4, poise: 9, radius: 0.5, height: 2.05, tint: 0xe2553a,
     attacks: [
-      { id: 'hook', name: 'Chrome hook', strike: 'arc', from: [0, 2.8], wind: 0.75, recover: 0.35, cd: 2.2, mul: 1.5, reach: 2.4, arc: 110, lunge: 1, knock: 6, then: 'backhand' },
+      { id: 'hook', name: 'Chrome hook', strike: 'arc', from: [0, 2.8], wind: 0.75, recover: 0.35, cd: 1.6, mul: 1.5, reach: 2.4, arc: 110, lunge: 1, knock: 6, then: 'backhand' },
       { id: 'backhand', name: 'Backhand', strike: 'arc', from: [0, 3.4], wind: 0.6, recover: 0.9, cd: 2.2, mul: 1.5, reach: 2.5, arc: 150, lunge: 1, knock: 7, chained: true },
-      { id: 'slam', name: 'Arm slam', strike: 'ring', from: [0, 4.2], wind: 1.15, recover: 1.4, cd: 6, mul: 2.6, reach: 4.4, knock: 10, heavy: true, low: true },
+      { id: 'slam', name: 'Arm slam', strike: 'ring', from: [0, 4.2], wind: 1.15, recover: 1.4, cd: 5, mul: 2.5, reach: 4.4, knock: 10, heavy: true, low: true },
     ],
   },
 
@@ -164,12 +164,13 @@ const LIST = [
   },
   {
     id: 'red_mask', family: 'faces', name: 'Red Mask', zh: '紅面武生', brain: 'brawl', elite: true, heavy: true,
-    asks: 'His guandao owns the space two to four metres out. Stand inside it or outside it, never at the blade.',
+    asks: 'His guandao owns the space two to four metres out. Step inside the sweep, then out again before the shaft comes round.',
     hp: 4.8, speed: 4.8, keep: 3.2, poise: 8, radius: 0.45, height: 2, tint: 0xff4a3a,
     attacks: [
-      { id: 'sweep', name: 'Wide sweep', strike: 'arc', from: [0, 4], wind: 0.9, recover: 0.8, cd: 2.8, mul: 1.5, reach: 4, inside: 1.5, arc: 240, knock: 7, low: true },
-      { id: 'cleave', name: 'Cleave', strike: 'arc', from: [0, 4], wind: 1, recover: 1.1, cd: 3.6, mul: 2.1, reach: 4.2, arc: 36, lunge: 1, knock: 8, heavy: true },
-      { id: 'vault', name: 'Pole vault', strike: 'leap', from: [5.5, 11], wind: 1.05, recover: 1.1, cd: 7, mul: 1.8, reach: 2.4, knock: 8, heavy: true },
+      { id: 'sweep', name: 'Wide sweep', strike: 'arc', from: [0, 4], wind: 0.9, recover: 0.3, cd: 2.4, mul: 1.6, reach: 4, inside: 1.5, arc: 240, knock: 7, low: true, then: 'shaft' },
+      { id: 'shaft', name: 'Shaft', strike: 'arc', from: [0, 2.6], wind: 0.6, recover: 0.9, cd: 2, mul: 1.3, reach: 2.1, arc: 170, lunge: 0.4, knock: 8, chained: true },
+      { id: 'cleave', name: 'Cleave', strike: 'arc', from: [0, 4], wind: 0.95, recover: 1, cd: 2.8, mul: 2.2, reach: 4.2, arc: 36, lunge: 1, knock: 8, heavy: true },
+      { id: 'vault', name: 'Pole vault', strike: 'leap', from: [5.5, 11], wind: 1.05, recover: 1.1, cd: 6, mul: 1.9, reach: 2.4, knock: 8, heavy: true },
     ],
   },
 
@@ -177,7 +178,7 @@ const LIST = [
   {
     id: 'visor_blade', family: 'visors', name: 'Visor Blade', zh: '霓虹刀手', brain: 'brawl',
     asks: 'He parries light cuts from the front. Get behind him, break his guard with a heavy, or land on him.',
-    hp: 1.25, speed: 5.4, keep: 2.2, poise: 3, radius: 0.4, height: 1.8, tint: VISORS,
+    hp: 1.15, speed: 5.4, keep: 2.2, poise: 3, radius: 0.4, height: 1.8, tint: VISORS,
     guard: { arc: 130, through: 0.15 },
     rare: { name: 'Pink-Visor Duelist', zh: '粉鏡決鬥者', chance: 0.05, hp: 2.4, dmg: 1.25 },
     attacks: [
@@ -189,7 +190,7 @@ const LIST = [
   {
     id: 'visor_gunner', family: 'visors', name: 'Visor Gunner', zh: '霓虹槍手', brain: 'shoot',
     asks: 'A burst that sweeps across you. Keep running one way, dodge through it or put a wall between you.',
-    hp: 0.95, speed: 4.8, keep: 9.5, poise: 2.5, radius: 0.4, height: 1.8, tint: 0x62d8e8,
+    hp: 0.9, speed: 4.8, keep: 8, poise: 2.5, radius: 0.4, height: 1.8, tint: 0x62d8e8,
     attacks: [
       { id: 'burst', name: 'SMG burst', strike: 'shot', from: [4, 20], wind: 0.75, recover: 0.7, cd: 2.2, mul: 0.9, reach: 0.1, speed: 30, far: 26, shots: 5, every: 0.09, sweep: 14, knock: 1 },
       { id: 'butt', name: 'Gun butt', strike: 'arc', from: [0, 2], wind: 0.55, recover: 0.8, cd: 2, mul: 0.7, reach: 1.8, arc: 90, knock: 6 },
@@ -198,7 +199,7 @@ const LIST = [
   {
     id: 'lookout', family: 'visors', name: 'Lookout', zh: '把風', brain: 'support',
     asks: 'Her beam marks you, and a marked courier has the next hook line cut. Break her line of sight or take her out.',
-    hp: 0.75, speed: 4.6, keep: 12, poise: 1.2, radius: 0.38, height: 1.75, tint: 0xa6f0f7,
+    hp: 0.65, speed: 4.6, keep: 8.5, poise: 1.2, radius: 0.38, height: 1.75, tint: 0xa6f0f7,
     attacks: [
       { id: 'mark', name: 'Marks you', strike: 'mark', from: [0, 24], wind: 1.2, recover: 0.5, cd: 9, mul: 0, reach: 0.3 },
       { id: 'kick', name: 'Kick', strike: 'arc', from: [0, 1.9], wind: 0.55, recover: 0.8, cd: 2.2, mul: 0.6, reach: 1.8, arc: 70, knock: 7 },
@@ -210,21 +211,21 @@ const LIST = [
     hp: 4.4, speed: 5.4, keep: 4.5, poise: 8, radius: 0.45, height: 1.95, tint: 0x2af0ff,
     guard: { arc: 100, through: 0.35 }, cracks: { stun: 2.6, takes: 1.35 },
     attacks: [
-      { id: 'dash', name: 'Hawk cut', strike: 'dash', from: [3, 9], wind: 0.85, recover: 0.15, cd: 5, mul: 1.3, reach: 0.9, speed: 24, far: 9, knock: 5, then: 'dash2' },
-      { id: 'dash2', name: 'Second cut', strike: 'dash', from: [0, 14], wind: 0.65, recover: 0.15, cd: 5, mul: 1.3, reach: 0.9, speed: 24, far: 9, knock: 5, chained: true, then: 'dash3' },
-      { id: 'dash3', name: 'Third cut', strike: 'dash', from: [0, 14], wind: 0.65, recover: 1.3, cd: 5, mul: 1.3, reach: 0.9, speed: 24, far: 9, knock: 7, chained: true },
-      { id: 'slash', name: 'Vibro slash', strike: 'arc', from: [0, 2.8], wind: 0.65, recover: 0.7, cd: 2.4, mul: 1.3, reach: 2.4, arc: 120, lunge: 0.8, knock: 5 },
+      { id: 'dash', name: 'Hawk cut', strike: 'dash', from: [3, 9], wind: 0.85, recover: 0.15, cd: 4, mul: 1.4, reach: 0.9, speed: 24, far: 9, knock: 5, then: 'dash2' },
+      { id: 'dash2', name: 'Second cut', strike: 'dash', from: [0, 14], wind: 0.65, recover: 0.15, cd: 5, mul: 1.4, reach: 0.9, speed: 24, far: 9, knock: 5, chained: true, then: 'dash3' },
+      { id: 'dash3', name: 'Third cut', strike: 'dash', from: [0, 14], wind: 0.65, recover: 1.3, cd: 5, mul: 1.4, reach: 0.9, speed: 24, far: 9, knock: 7, chained: true },
+      { id: 'slash', name: 'Vibro slash', strike: 'arc', from: [0, 2.8], wind: 0.65, recover: 0.7, cd: 1.6, mul: 1.4, reach: 2.4, arc: 120, lunge: 0.8, knock: 5 },
     ],
   },
 
   // ---------------------------------------------------------------- Jiangshi (roam)
   {
     id: 'hopper', family: 'jiangshi', name: 'Hopper', zh: '殭屍', brain: 'brawl',
-    asks: 'It moves on a beat you can hear and it gets up again. Yank the talisman off, or tear it with a heavy when it falls.',
+    asks: 'It moves on a beat you can hear and it gets up again. Hook the talisman off just after it claws or while it reels, or tear it with a heavy when it falls.',
     hp: 1.25, speed: 4.6, keep: 1.8, poise: 3.5, radius: 0.42, height: 1.85, hops: true, talisman: true, tint: DEAD,
     rare: { name: 'Ascended Jiangshi', zh: '飛殭', chance: 0.05, hp: 2.4, dmg: 1.25 },
     attacks: [
-      { id: 'claw', name: 'Hopping claw', strike: 'arc', from: [0, 4], wind: 0.8, recover: 0.8, cd: 1.4, mul: 1.2, reach: 1.9, arc: 80, lunge: 2.4, knock: 5 },
+      { id: 'claw', name: 'Hopping claw', strike: 'arc', from: [0, 4], wind: 0.75, recover: 0.8, cd: 1.1, mul: 1.25, reach: 1.9, arc: 80, lunge: 2.4, knock: 5 },
     ],
   },
 ] as const satisfies readonly Kind[];
@@ -297,8 +298,9 @@ export const FOES = {
   smoke: 7,
   smokeSight: 2.2,
   marked: 8,
-  /** a marked hero's line is cut this far into the pull */
-  cutAfter: 0.3,
+  /** a marked hero's line is cut this far into the pull, and this share of their speed is all they keep */
+  cutAfter: 0.2,
+  cutKeeps: 0.35,
 
   /** a den wakes its foes into the world from here, and lets them go from here */
   spawnFrom: 60,

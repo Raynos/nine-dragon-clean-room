@@ -185,6 +185,61 @@ describe('the lift', () => {
   });
 });
 
+describe('a lift with more than one way to go', () => {
+  const MID = G + 10;
+  const tall = (): RideSpec => { const s = liftSpec(); s.stops.splice(1, 0, { id: 'mid', at: { x: 0, y: MID, z: 0 }, doors: [2], gates: [box(-1.7, MID + 1.4, 0, 0.1, 1.4, 1.5)] }); return s; };
+  const in3 = async (at: Vec = { x: 0, y: FOOT, z: 0 }) => { const b = new Rider(await rig([TOPDECK]), at, [tall()]); b.run(0.2); return b; };
+
+  it('goes where its rider says, past the stops between', async () => {
+    const b = await in3();
+    expect(b.ride.choices).toEqual([1, 2]);
+    expect(b.ride.send('top')).toBe(true);
+    expect(b.run(1, () => b.ride.at === null)).toBe(true);
+    expect(b.ride.choices).toEqual([]); // on the way there is nothing to pick
+    expect(b.run(20, () => b.ride.at !== null)).toBe(true);
+    expect(b.ride.at).toBe(2);
+  });
+  it('waits 8 s for a first choice, then goes on to the next open stop by itself', async () => {
+    const b = await in3();
+    expect(b.run(7.5, () => b.ride.at === null)).toBe(false);
+    expect(b.run(1, () => b.ride.at === null)).toBe(true);
+    expect(b.run(20, () => b.ride.at !== null)).toBe(true);
+    expect(b.ride.at).toBe(1);
+  });
+  it('with only one other stop open it leaves as soon as it ever did', async () => {
+    const b = await in3();
+    b.ride.setShut(true, 'mid');
+    expect(b.ride.choices).toEqual([2]);
+    expect(b.run(M.liftWait + 0.2, () => b.ride.at === null)).toBe(true);
+  });
+  it('left waiting with the hero in the doorway: it never shuts on them nor goes, and either way out of the door works', async () => {
+    // (the foot's door is to the south: z 1.5 or so is the sill)
+    let held = 0;
+    for (const z of [1.2, 1.4, 1.6, 1.8]) for (const pick of [false, true]) for (const [way, where] of [[-1, 'in'], [1, 'off']] as const) {
+      const b = await in3({ x: 0, y: FOOT, z });
+      if (pick) b.ride.send('top');
+      const blocks = !b.run(12, () => b.ride.at === null || b.inCar() > 0.01 || b.inWall);
+      const why = `z ${z}, ${pick ? 'picked' : 'not picked'}, then ${where}`;
+      expect(b.inCar(), why).toBeLessThan(0.01); expect(b.inWall, why).toBe(false);
+      if (blocks) held++;
+      if (!blocks) { expect(b.ride.at, why).toBeNull(); expect(b.ride.aboard, why).not.toBeNull(); continue; } // stood far enough in: it went, with them
+      b.stick(0, way);
+      b.run(1, () => (way < 0 ? b.hero.pos.z < 0.2 : b.hero.pos.z > 3.4));
+      b.stick(0, 0);
+      if (way < 0) expect(b.run(10, () => b.ride.at === null), why).toBe(true);
+      // a stop they picked is still gone to, empty, as any sent lift is; one it would have gone to by itself is not
+      else if (pick) expect(b.run(1, () => b.ride.at === null), why).toBe(true);
+      else { expect(b.run(10, () => b.ride.at === null), why).toBe(false); expect(b.ride.to, why).toBeNull(); expect(b.ride.gateOpen[0], why).toBe(true); }
+      expect(b.cures, why).toEqual([]);
+    }
+    expect(held).toBeGreaterThan(8); // (the spots are in the doorway)
+  }, 30_000);
+  it('a call from a landing is not a rider\'s, and still brings the empty cage', async () => {
+    const b = await in3({ x: -3, y: HI, z: 0 });
+    expect(b.run(20, () => b.ride.at === 2)).toBe(true);
+  });
+});
+
 describe('stations', () => {
   it('open only once reached on foot at the street door: not from in front, not by a dive past it', async () => {
     const b = await lift({ x: 0, y: G, z: 4 }, true);

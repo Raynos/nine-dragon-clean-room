@@ -12,7 +12,7 @@ import { Foe } from '../foes/foe';
 import type { Nav } from '../foes/nav';
 import { M } from '../metrics';
 import { expectedTier, foeXp } from './balance';
-import type { Cause, FightEvent } from './events';
+import { tellLive, type Cause, type FightEvent } from './events';
 import { Fighter, type FightControls } from './fighter';
 import { Shots } from './shots';
 
@@ -97,6 +97,20 @@ export class Fight {
 
   freeze(ticks: number): void { this.stop = Math.max(this.stop, ticks); }
   get frozen(): boolean { return this.stop > 0; }
+  /** whom this fight is about now, at most two: the attackers, the next blow first, then whoever was hit last or is nearest */
+  focus(attacker: number, near: number): Foe[] {
+    const h = this.hero.pos, far = (f: Foe) => Math.hypot(f.pos.x - h.x, f.pos.y - h.y, f.pos.z - h.z);
+    const out: Foe[] = [];
+    for (const t of this.director.tells.filter(tellLive).sort((a, b) => a.strikeAt - b.strikeAt)) if (t.foe.open && !out.includes(t.foe) && far(t.foe) < attacker) out.push(t.foe);
+    let best: Foe | null = null, bd = Infinity;
+    for (const f of this.foes) {
+      if (!f.open || !f.awake || out.includes(f)) continue;
+      const d = far(f) - (this.time - f.hurtAt < 1.5 ? 3 : 0);
+      if (d < bd && far(f) < near) { bd = d; best = f; }
+    }
+    if (best) out.push(best);
+    return out.slice(0, 2);
+  }
   /** somebody is after the hero */
   get fighting(): boolean { return this.foes.some((f) => f.alive && f.awake); }
 
@@ -129,7 +143,9 @@ export class Fight {
     if (!by.alive || !by.awake || this.time > this.markedTo) { this.markedBy = null; return; }
     if (!z || z.t < M.grappleWindup + FOES.cutAfter || z.a.id.startsWith('foe-')) return;
     this.markedBy = null;
-    z.stuck = 1; // the Mover lets go of a line that is caught
+    this.hero.cutLine();
+    const v = this.hero.vel, k = FOES.cutKeeps;
+    v.x *= k; v.y *= k; v.z *= k;
     this.emit({ type: 'line_cut' });
   }
   call(by: Foe): void {

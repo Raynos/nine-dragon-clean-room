@@ -11,6 +11,12 @@ const KEYMAP: Record<string, Action> = {
   Digit1: 'nextMelee', Digit2: 'nextRanged', KeyC: 'heavy',
 };
 
+/** How far a drag of (dx, dy) CSS pixels turns the camera (rad): slow drags are precise, fast flicks turn far. */
+export function touchTurn(dx: number, dy: number, sens: number): { x: number; y: number } {
+  const k = sens * (0.75 + Math.min(1.1, Math.hypot(dx, dy) * 0.035));
+  return { x: dx * k, y: dy * k };
+}
+
 export class Input {
   move = { x: 0, y: 0 };
   /** raw look delta in "pixels" accumulated since last consumeLook() */
@@ -94,11 +100,9 @@ export class Input {
   }
   /** dx, dy in CSS pixels */
   addTouchLook(dx: number, dy: number) {
-    // gentle acceleration: slow drags are precise, fast flicks turn far
-    const sp = Math.hypot(dx, dy);
-    const k = this.touchSens * (0.75 + Math.min(1.1, sp * 0.035));
-    this.lookX += dx * k;
-    this.lookY += dy * k;
+    const t = touchTurn(dx, dy, this.touchSens);
+    this.lookX += t.x;
+    this.lookY += t.y;
     this.device = 'touch';
   }
   addLookRadians(dx: number, dy: number) {

@@ -1,4 +1,5 @@
 // A fight to test with: a bare 60 m floor (or the arena), a hero at a level, and the events written down.
+import { SpringCamera } from '../../src/actors/camera';
 import { Mover } from '../../src/actors/mover';
 import { buildArena, type Arena } from '../../src/combat/arena';
 import { Bot, Hand, type Skill } from '../../src/combat/bot';
@@ -29,6 +30,20 @@ export class Ring {
   run(secs: number, stop?: () => boolean): boolean {
     for (let i = Math.round(secs / M.tick); i > 0; i--) { this.tick(); if (stop?.()) return true; }
     return false;
+  }
+  /** the bot plays through a real camera; `view` is called once a frame of `fps`, after the camera has moved */
+  film(aspect: number, fps: number, view: (cam: SpringCamera) => void, before?: (cam: SpringCamera, dt: number) => void): void {
+    const cam = new SpringCamera(this.fight.phys), skip = Math.round(1 / M.tick / fps), bot = this.bot!;
+    cam.yaw = bot.look.yaw; bot.holds(cam);
+    let n = 0;
+    const tick = this.tick.bind(this);
+    this.tick = () => {
+      tick();
+      if (++n % skip) return;
+      before?.(cam, M.tick * skip);
+      cam.update(M.tick * skip, this.hero.pos, aspect);
+      if (this.fighter.fp === 0) view(cam);
+    };
   }
   play(skill?: Skill, seed: number | string = 1, use?: Bot['use']): Bot { return (this.bot = new Bot(this.fight, skill, seed, use)); }
   /** awake foes of a kind, `d` metres out, evenly round the hero starting straight ahead (-z) */

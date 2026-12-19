@@ -76,7 +76,7 @@ export class Foe {
   private slipRest = 0;
   private stunFor = 0;
   /** when the hero last did it harm */
-  private hurtAt = -Infinity;
+  hurtAt = -Infinity;
   private way: Way[] | null = null;
   private wayT = 0;
   private wayTo: Vec | null = null;
@@ -120,6 +120,9 @@ export class Foe {
   get chest(): Vec { return { x: this.pos.x, y: this.pos.y + this.kind.height * 0.65, z: this.pos.z }; }
   get guarding(): boolean { return !!this.kind.guard && (this.st === 'fight' || this.st === 'idle' || this.st === 'perch'); }
 
+  /** a talisman that can be torn off now: it has just struck, it reels, or it lies there. The paper glows. */
+  get loose(): boolean { return this.talisman && (this.st === 'stagger' || this.st === 'down' || this.st === 'fallen' || (this.st === 'attack' && !!this.act?.tell.struck)); }
+
   private enter(st: FoeState): void { this.st = st; this.stT = 0; }
   /** done with what it was doing */
   private back(): void { this.enter(this.perched ? 'perch' : this.awake ? 'fight' : 'idle'); }
@@ -131,10 +134,12 @@ export class Foe {
     this.lost = this.noWay = this.leashT = 0;
     if (this.st === 'idle') this.enter('fight');
   }
-  dispose(): void { this.fight.phys.removeCapsule(this.cap); }
+  private gone = false;
+  dispose(): void { this.gone = true; this.fight.phys.removeCapsule(this.cap); }
 
   // ---------------------------------------------------------------- one tick
   tick(): void {
+    if (this.gone) return; // taken away by another foe's tick
     this.stT += DT;
     for (const [k, v] of this.cds) this.cds.set(k, v - DT);
     this.poise = Math.max(0, this.poise - DT * FOES.poiseBack);
@@ -154,6 +159,7 @@ export class Foe {
       case 'fallen': if (this.stT >= FOES.risesAfter) this.rise(); break;
       case 'dead': break;
     }
+    if (this.gone) return; // it went its own way this very tick: there is no body left to move
     this.move();
   }
 
@@ -443,7 +449,8 @@ export class Foe {
         break;
       }
       case 'dash': {
-        const left = flat(this.pos, tell.to!), step = a.speed! * DT;
+        // along the line, not to its end: one bumped aside on the way must not run on past it
+        const left = (tell.to!.x - this.pos.x) * dir.x + (tell.to!.z - this.pos.z) * dir.z, step = a.speed! * DT;
         if (left > step && t < a.far! / a.speed! + 0.1) {
           this.push(dir.x * a.speed!, dir.z * a.speed!);
           if (!act.hit) act.hit = this.sweep({ ...a, arc: 360 }, tell, this.pos, a.reach);
@@ -467,6 +474,11 @@ export class Foe {
       const ox = h.x - tell.at.x, oz = h.z - tell.at.z, o = Math.hypot(ox, oz);
       if (o > a.reach + (a.lunge ?? 0) + M.bodyRadius) return false;
       if (a.arc && o > 0.5 && Math.abs(angDiff(tell.yaw, Math.atan2(ox, oz))) > rad(a.arc) / 2) return false;
+    }
+    if (a.strike === 'dash') {
+      const lx = tell.to!.x - tell.at.x, lz = tell.to!.z - tell.at.z, l = Math.hypot(lx, lz) || 1, ox = h.x - tell.at.x, oz = h.z - tell.at.z;
+      const s = Math.max(0, Math.min(l, (ox * lx + oz * lz) / l));
+      if (Math.hypot(ox - (lx / l) * s, oz - (lz / l) * s) > a.reach + M.bodyRadius) return false;
     }
     if (a.low && (dy > 0.45 || !f.hero.grounded)) return false;
     if (dy > 2 || dy < -1.6) return false;
@@ -532,6 +544,8 @@ export class Foe {
     // a drop strike cracks what nothing else does
     if (b.drop && this.kind.cracks && this.soft === 1) { this.soft = this.kind.cracks.takes; this.stagger(this.kind.cracks.stun, true); }
     else if (broke) this.stagger(FOES.guardBreak, true);
+    // an elite in its swing is not to be traded with: light cuts count, but only a heavy stops the blow
+    else if (this.kind.elite && !b.heavy && this.st === 'attack' && !this.act?.tell.struck) this.poise = Math.min(this.kind.poise - 0.5, this.poise + b.poise);
     else if (this.steady <= 0 && this.st !== 'air' && (this.poise += b.poise) >= this.kind.poise) this.stagger(FOES.stagger, false);
     if (b.knock && this.st !== 'air' && !this.kind.elite) this.push(b.dx * b.knock, b.dz * b.knock);
     return { amount, blocked, killed: false };
@@ -551,7 +565,7 @@ export class Foe {
     this.hookRest = RULES.yankRest;
     this.hurtAt = this.fight.time;
     this.fight.dens.alarm(this);
-    if (this.talisman) {
+    if (this.loose) {
       this.talisman = false;
       if (!this.rare && this.level - this.fight.fighter.level < 3) return this.die('talisman'); // one far above you only reels
       this.hp = Math.max(1, Math.round(this.hp / 2));
