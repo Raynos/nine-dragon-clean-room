@@ -13,9 +13,9 @@ import { STREET_LINES, TALK, type StreetLineId, type Talk } from './lines';
 
 type When = Talk['when'];
 /** m from the hero to who begins, at most */
-const REACH: Record<When, number> = { call: 14, chat: 9, pass: 7, rain: 10, hero: 4.5, wave: 18, falling: 16, fight: 18, 'after-fight': 14 };
+const REACH: Record<When, number> = { call: 14, chat: 9, pass: 7, rain: 10, hero: 4.5, wave: 18, greet: 16, falling: 16, fight: 18, 'after-fight': 14 };
 /** what is said first when several things could be */
-const FIRST: readonly (readonly When[])[] = [['wave'], ['hero'], ['pass', 'rain'], ['chat', 'call', 'chat']];
+const FIRST: readonly (readonly When[])[] = [['greet'], ['wave'], ['hero'], ['pass', 'rain'], ['chat', 'call', 'chat']];
 /** s before the same thing is said again, and of quiet between two things */
 const AGAIN = { call: 45, other: 200 }, QUIET = [4, 10] as const;
 /** people in one conversation stand this near each other (m); it is over when the hero is this far off */
@@ -68,7 +68,7 @@ export class StreetTalk {
     let waves = false;
     if ((this.quiet -= dt) > 0 && !this.news) { for (const a of all) waves ||= a.job === 'wave' && a.far < REACH.wave; if (!waves) return; }
     const near = [...all].filter((a) => a.far < 18).sort((a, b) => a.far - b.far);
-    for (const whens of this.news ? [[this.news.when]] : waves ? [['wave' as const]] : FIRST) {
+    for (const whens of this.news ? [[this.news.when]] : waves ? [['greet' as const], ['wave' as const]] : FIRST) {
       const can = TALK.flatMap((talk) => { const who = whens.includes(talk.when) && this.may(talk, w) ? cast(talk, near) : null; return who ? [{ talk, who }] : []; });
       if (!can.length) continue;
       this.on = { ...this.rng.pick(can), i: -1, wait: 0 };
@@ -117,6 +117,7 @@ function cast(talk: Talk, near: readonly Live[]): Live[] | null {
     if (a.who.voice !== voice) return false;
     switch (talk.when) {
       case 'call': return a.who.role === 'vendor' && a.idle;
+      case 'greet': return a.job === 'wave' && !!a.greets;
       case 'wave': return a.job === 'wave' && a.who.role === 'watcher';
       case 'pass': return a.doing === 'walk';
       case 'fight': return true;

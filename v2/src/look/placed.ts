@@ -12,7 +12,7 @@ import { Geo, S } from './geo';
 import { KitBatch } from './kit';
 import { OPEN, applyLight } from './day';
 import { farCity, type FarMark, type FarWall } from './far';
-import { dressInto, shadeHex, type PlaceInput, type PlaceMark, type PlacePart } from './place';
+import { dressInto, shadeHex, type HomeCell, type PlaceInput, type PlaceMark, type PlacePart } from './place';
 import { bountyWall, lanternString, paifang, temple } from './sets';
 import { bench, booth, clockTower, dragonPost, handCart, portal, postClock, railBeam, railPier, teaStall, tree } from './pieces';
 import { makeShellMaterial } from './shell';
@@ -130,7 +130,13 @@ export class PlaceLook {
   private last = 0;
   private heroAt = new THREE.Vector3();
   private blocks: THREE.Mesh[] = [];
+  /** cloth roofs: they throw a shadow the sun comes partly through */
+  private veils: THREE.Mesh[] = [];
   private groundY = 0;
+  /** the kit's modules by where they stand: a place's own (its box is the place's) and its homes a square of ground at a time */
+  private lots: { chunk: KitChunk; box: THREE.Box3; seen: number }[] = [];
+  private batch: KitBatch | null = null;
+  private shown = '';
   /** the hero's body once it is known: the one walker in the sun's near shadow */
   private hero: THREE.Object3D | null = null;
 
@@ -169,17 +175,32 @@ export class PlaceLook {
     p.done?.(0.15);
 
     // ---- every District, whole: its fixed parts a few meshes each, its kit modules one batch for all of them ----
-    const chunks: KitChunk[] = [];
+    const chunks: KitChunk[] = [], flats: KitChunk[] = [];
     for (const b of p.builds) {
-      const d = dressInto(look, b, { setPiece: (chunk, mark, parts) => setPiece(look, chunk, mark, parts) });
-      chunks.push(d.chunk);
+      const d = dressInto(look, b, { flat: phone, setPiece: (chunk, mark, parts) => setPiece(look, chunk, mark, parts) });
+      const box = new THREE.Box3();
+      for (const f of b.parts) if (!f.ghost) { const r = f.rot ? Math.hypot(f.hx, f.hy, f.hz) : 0; box.expandByPoint(new THREE.Vector3(f.x - (r || f.hx), f.y - (r || f.hy), f.z - (r || f.hz))); box.expandByPoint(new THREE.Vector3(f.x + (r || f.hx), f.y + (r || f.hy), f.z + (r || f.hz))); }
+      me.lots.push({ chunk: d.chunk, box, seen: 0 });
+      for (const c of d.cells as HomeCell[]) { me.lots.push({ chunk: c.chunk, box: c.box, seen: 0 }); if (c.flat) flats.push(c.flat); me.count.triangles += c.chunk.triangles; }
       me.group.add(d.chunk.buildStatics());
       me.count.parts += d.count.parts; me.count.bays += d.count.bays; me.count.marks += d.count.marks; me.count.triangles += d.chunk.triangles;
     }
+    for (const l of me.lots) chunks.push(l.chunk);
     lap('dress');
+    // every module of every place in one batch, all of it to begin with: each part is then made, and its shader built,
+    // before play. In play only the lots in sight are written into it (see())
     const batch = new KitBatch(look.kit);
     batch.set(chunks);
+    me.batch = batch;
     me.group.add(batch.group);
+    // the phone's mirror is rough and small: it draws every home as its flat stand-in, and none of the homes themselves
+    if (flats.length) {
+      const fb = new KitBatch(look.kit);
+      fb.set(flats);
+      fb.group.name = 'flat';
+      fb.group.traverse((o) => { o.layers.set(MIRROR); (o as THREE.Mesh).castShadow = false; });
+      me.group.add(fb.group);
+    }
     me.group.name = 'place';
     lap('batch');
     // ---- the city past them ----
@@ -213,8 +234,9 @@ export class PlaceLook {
       if (!m.isMesh) return;
       // (the phone's mirror is rough and small: walls, floors and far blocks are in it, panes, boards and oddments are not)
       const inst = m as THREE.InstancedMesh;
-      if (m.layers.mask === 1 && (!phone || !inst.isInstancedMesh || (m.material === look.materials.kit && inst.count >= 12))) m.layers.enable(MIRROR);
+      if (m.layers.mask === 1 && (!phone || !inst.isInstancedMesh)) m.layers.enable(MIRROR);
       if (m.castShadow) { me.blocks.push(m); if (phone) m.castShadow = false; else m.layers.enable(SHADOW); }
+      else if (m.userData.veil) me.veils.push(m);
     });
     me.count.draws = me.group.children.reduce((n, c) => n + Math.max(1, c.children.length), 0);
     p.done?.(0.5);
@@ -236,8 +258,8 @@ export class PlaceLook {
     sh.bias = -0.0003;
     sh.normalBias = 0.06;
     me.light(1);
-    look.day.hold(mid, half + 24);
-    look.day.far(p.renderer, p.at, me.blocks);
+    look.day.hold(mid, half + 24, min.y);
+    look.day.far(p.renderer, p.at, me.blocks, me.veils);
     lap('shadow');
 
     // ---- the Courier, where the page has none of its own ----
@@ -312,6 +334,30 @@ export class PlaceLook {
   /** once a frame, with where the hero's feet are */
   follow(feet: { x: number; y: number; z: number }): void { this.heroAt.set(feet.x, feet.y + 0.8, feet.z); }
 
+  /**
+   * Write into the batch the lots that can be seen: those the eye's view or its picture in the wet paving reaches,
+   * and those near the hero (they throw the sun's near shadow). A lot stays a second after it was last in sight, so
+   * a turning head does not write it out and in again; nothing is made or built here, only numbers copied.
+   */
+  private see(now: number): void {
+    if (!this.batch) return;
+    const cam = this.page.view.camera, f = PlaceLook.frustum.setFromProjectionMatrix(PlaceLook.m4.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
+    const under = PlaceLook.box, y0 = this.groundY;
+    let key = '';
+    for (let i = 0; i < this.lots.length; i++) {
+      const l = this.lots[i];
+      under.min.set(l.box.min.x, 2 * y0 - l.box.max.y, l.box.min.z); under.max.set(l.box.max.x, 2 * y0 - l.box.min.y, l.box.max.z);
+      if (f.intersectsBox(l.box) || f.intersectsBox(under) || l.box.distanceToPoint(this.heroAt) < 60) l.seen = now;
+      if (now - l.seen < 1000) key += i + ',';
+    }
+    if (key === this.shown) return;
+    this.shown = key;
+    this.batch.set(this.lots.filter((l) => now - l.seen < 1000).map((l) => l.chunk));
+  }
+  private static frustum = new THREE.Frustum();
+  private static m4 = new THREE.Matrix4();
+  private static box = new THREE.Box3();
+
   /** One frame, in place of the page's own. */
   frame(): void {
     const now = performance.now(), info = this.page.renderer.info;
@@ -319,7 +365,8 @@ export class PlaceLook {
     const body = (this.page.view as unknown as { body?: THREE.Object3D | null }).body;
     if (body && body !== this.hero) { this.hero = body; body.traverse((o) => o.layers.enable(SHADOW)); }
     this.light(0.04);
-    this.look.day.far(this.page.renderer, this.heroAt, this.blocks);
+    this.look.day.far(this.page.renderer, this.heroAt, this.blocks, this.veils);
+    this.see(now);
     info.autoReset = false;
     info.reset();
     this.look.frame((now - this.t0) / 1000);

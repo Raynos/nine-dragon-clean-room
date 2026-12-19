@@ -1,7 +1,7 @@
 // The game round the fight: the first slice from a fresh start to its last scene. No renderer and no page: the
 // tests and the bot play exactly this. The page (play.ts) feeds it the buttons, draws what it says, and saves it.
 import type { Look, Mover } from '../actors/mover';
-import { PLAN } from '../city/plan';
+import { oldPlan } from '../city/held';
 import type { Station } from '../city/types';
 import { CityQuery } from '../city/query';
 import type { FightEvent } from '../combat/events';
@@ -80,7 +80,8 @@ export class Game {
   readonly progress: Progress;
   readonly rescue: Rescue;
   readonly folk: Folk;
-  readonly where = new CityQuery(PLAN);
+  /** (of the old city only) */
+  readonly where = handCity() ? null : new CityQuery(oldPlan().PLAN);
   box: Box | null = null;
   prompt: Prompt | null = null;
   /** what is being said by the way, and what comes after it */
@@ -217,7 +218,7 @@ export class Game {
   private walked(): void {
     const h = this.hero.pos;
     if (!this.hero.grounded || this.rides.carrying) return;
-    const hand = handCity(), on = hand ? hand.streetAt(h) : this.where.at(h.x, h.y + 0.6, h.z).on;
+    const hand = handCity(), on = hand ? hand.streetAt(h) : this.where!.at(h.x, h.y + 0.6, h.z).on;
     if (!on || !known(on)) return;
     this.street = on;
     const safe = this.rescue.lastSafe;
@@ -255,7 +256,7 @@ export class Game {
   private stationFor(g: { line: string; to: string }): { id: string; name: string } {
     const h = this.hero.pos, hand = handCity();
     // (on the platform itself, where a place says where that is)
-    const stops = hand ? this.rides.get(g.line).spec.stops.flatMap((s) => hand.places.filter((p) => p.name === s.id && !g.to.startsWith(p.id)).map((p) => ({ id: known(`${p.id}:platform`) ? `${p.id}:platform` : `${p.id}:station`, name: p.name }))) : PLAN.rides.filter((r) => r.id === g.line).flatMap((r) => r.stations).filter((s) => s.id !== g.to);
+    const stops = hand ? this.rides.get(g.line).spec.stops.flatMap((s) => hand.places.filter((p) => p.name === s.id && !g.to.startsWith(p.id)).map((p) => ({ id: known(`${p.id}:platform`) ? `${p.id}:platform` : `${p.id}:station`, name: p.name }))) : oldPlan().PLAN.rides.filter((r) => r.id === g.line).flatMap((r) => r.stations).filter((s) => s.id !== g.to);
     const far = (id: string): number => { const p = pointOf(id); return Math.hypot(p.x - h.x, (p.y - h.y) * 2, p.z - h.z); };
     return stops.reduce((a, b) => (far(b.id) < far(a.id) ? b : a));
   }
@@ -305,7 +306,7 @@ export class Game {
   /** "Get me out of here": the middle of the last named street, or its far end when that is where they stand */
   getOut(): boolean {
     if (!this.mayLeave) return false;
-    const h = this.hero.pos, street = (handCity()?.roads ?? PLAN.districts.flatMap((d) => d.streets)).find((s) => s.id === this.street), from = { ...h };
+    const h = this.hero.pos, street = (handCity()?.roads ?? oldPlan().PLAN.districts.flatMap((d) => d.streets)).find((s) => s.id === this.street), from = { ...h };
     const spots = street ? [0.5, 0.15, 0.85].map((t) => `${street.id}@${t}`) : [this.street];
     const to = spots.map((s) => this.at(s)).find((p) => Math.hypot(p.x - h.x, p.y - h.y, p.z - h.z) > 8) ?? this.at(spots[0]);
     this.shut();

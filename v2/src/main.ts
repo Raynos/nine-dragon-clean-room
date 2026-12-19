@@ -22,8 +22,8 @@ const tag = document.getElementById('tag')!;
 tag.textContent = `${tier.name} tier, loading`;
 
 const city = on('city') && !on('arena') && !q.has('place');
-// the city's builder reads the plan while the engines are still on their way
-if (city) { wake(); cover.step('script'); }
+// the old city's builder reads its plan while the engines are still on their way
+if (city) { if (on('old')) wake(); cover.step('script'); }
 (q.has('place') ? import('./places/page').then((m) => m.bootPlace(tier, q)) : on('arena') ? import('./combat/page').then((m) => m.bootArena(tier, q)) : city ? import('./world/page').then((m) => m.bootCity(tier, q)) : import('./course/page').then((m) => m.bootCourse(tier, q))).catch((e) => {
   cover.fail(String(e?.message ?? e));
   tag.textContent = `could not start: ${e?.message ?? e}`;

@@ -2,7 +2,7 @@
 // by hand, the tests of the later quests still ask the old plan. The story asks by role ('west-market:heart', quests/places.ts); the walker's own
 // streets come with the names of the plan ('west-market/night-market', 'eighteen-steps/steps-down@0.2').
 import { centroid, pathLength } from '../city/geom';
-import { PLAN } from '../city/plan';
+import { heldPlan } from '../city/held';
 import type { DistrictId, Vec3 } from '../city/types';
 import type { Vec } from '../core/hook';
 import { G_WORLD, type Physics } from '../core/physics';
@@ -12,12 +12,21 @@ import { PLACES, type Where } from '../quests/places';
 
 export type { Where };
 
-const paths = new Map<string, readonly Vec3[]>(), spots = new Map<string, Vec3>(), names = new Map<string, string>();
-for (const d of PLAN.districts) {
-  for (const s of d.streets) { paths.set(s.id, s.path); names.set(s.id, s.name); }
-  for (const p of d.places) { const c = centroid(p.poly); spots.set(p.id, [c[0], p.y, c[1]]); names.set(p.id, p.name); }
+interface Names { paths: Map<string, readonly Vec3[]>; spots: Map<string, Vec3>; names: Map<string, string> }
+const NONE: Names = { paths: new Map(), spots: new Map(), names: new Map() };
+let found: Names | null = null;
+/** the names of the old plan, when it is held */
+function old(): Names {
+  const plan = heldPlan()?.PLAN;
+  if (found || !plan) return found ?? NONE;
+  const { paths, spots, names } = (found = { paths: new Map(), spots: new Map(), names: new Map() });
+  for (const d of plan.districts) {
+    for (const s of d.streets) { paths.set(s.id, s.path); names.set(s.id, s.name); }
+    for (const p of d.places) { const c = centroid(p.poly); spots.set(p.id, [c[0], p.y, c[1]]); names.set(p.id, p.name); }
+  }
+  for (const r of plan.rides) for (const s of r.stations) { spots.set(s.id, s.door); names.set(s.id, s.name); }
+  return found;
 }
-for (const r of PLAN.rides) for (const s of r.stations) { spots.set(s.id, s.door); names.set(s.id, s.name); }
 
 let hand: HandCity | null = null;
 /** the game is played on this hand-built city from now on; null: on the old plan */
@@ -28,13 +37,13 @@ export const handCity = (): HandCity | null => hand;
 export const placeOf = (w: string): string => (hand ? w : (PLACES as Record<string, string>)[w] ?? w);
 /** the District it lies in: a station belongs to its line, so there the role says */
 export const districtOf = (w: string): DistrictId => { if (hand) return w.split(/[:/]/)[0] as DistrictId; const d = placeOf(w).split('/')[0]; return (d === 'monorail' ? w.split(':')[0] : d) as DistrictId; };
-export const nameOf = (w: string): string => (hand ? hand.nameOf(w) : null) ?? names.get(placeOf(w).split('@')[0]) ?? w;
-export const known = (w: string): boolean => (hand ? hand.pointOf(w) !== null : names.has(placeOf(w).split('@')[0]));
+export const nameOf = (w: string): string => (hand ? hand.nameOf(w) : null) ?? old().names.get(placeOf(w).split('@')[0]) ?? w;
+export const known = (w: string): boolean => (hand ? hand.pointOf(w) !== null : old().names.has(placeOf(w).split('@')[0]));
 
 /** the point a name stands for, on the plan */
 export function pointOf(w: string): Vec {
   if (hand) { const p = hand.pointOf(w); if (!p) throw new Error(`no such place in the hand-built city: ${w}`); return p; }
-  const [id, part] = placeOf(w).split('@'), spot = spots.get(id), path = paths.get(id);
+  const [id, part] = placeOf(w).split('@'), spot = old().spots.get(id), path = old().paths.get(id);
   if (spot) return { x: spot[0], y: spot[1], z: spot[2] };
   if (!path) throw new Error(`no such place: ${w}`);
   let run = pathLength(path) * Math.min(1, Math.max(0, Number(part ?? 0.5)));

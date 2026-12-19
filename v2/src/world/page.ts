@@ -11,8 +11,12 @@ import { SpringCamera } from '../actors/camera';
 import { Mover } from '../actors/mover';
 import { PageSound } from '../audio/page';
 import { centroid, pathLength } from '../city/geom';
-import { PLAN, STORY } from '../city/plan';
+import { fetchPlan } from '../city/held';
+import type { CityPlan } from '../city/types';
+import type { STORY } from '../city/plan';
 import { CityQuery } from '../city/query';
+import { fetchHeads } from '../heads/heads';
+import { headsUrl } from '../heads/urls';
 import type { Vec } from '../core/hook';
 import { Input } from '../core/input';
 import { Physics } from '../core/physics';
@@ -47,7 +51,7 @@ import { rideSpecs, shutRides } from './rides';
 import { CitySource } from './source';
 
 /** where `at` names, a little over the paving */
-export function startAt(at: string): Vec {
+export function startAt(at: string, PLAN: CityPlan): Vec {
   const n = at.split(',').map(Number);
   if (n.length === 3 && n.every(Number.isFinite)) return { x: n[0], y: n[1], z: n[2] };
   const d = PLAN.districts.find((k) => k.id === at.split('/')[0]) ?? PLAN.districts.find((k) => k.id === 'dragon-gate-square')!;
@@ -80,17 +84,21 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   const backend = (renderer.backend as { isWebGLBackend?: boolean }).isWebGLBackend ? 'WebGL2' : 'WebGPU';
   const still = q.get('still') === '1';
 
+  // (the heads put together before play, out of their file: src/heads. The gang's are fetched by the worker that makes them)
+  const heads = q.has('still') || q.has('walk') || q.has('at') ? null : fetchHeads(headsUrl(tier.name, 'first'));
   const game = await import('../game/play'), begin = game.played(q) ? await game.begin(q) : null, hand = begin?.hand ?? null;
   cover.step('plan');
   // (the hand-built city says itself who lives in it: town/spots.ts)
   const peopled = !still && q.get('town') !== '0';
   const who = () => (hand ? settlers(groundFile) : plans());
   if (peopled) { void who(); orders(tier.name); } // the street's people are worked out, and made, while the city loads
-  const spawn = begin?.spawn ?? startAt(q.get('at') ?? 'dragon-gate-square'), name = q.get('story') ?? 'netsUp';
-  const story = (name in STORY ? name : 'netsUp') as keyof typeof STORY;
+  if (begin) game.gang(tier.name); // (and the gang's, after them)
+  const was0 = hand ? null : await fetchPlan(), PLAN = was0?.PLAN;
+  const spawn = begin?.spawn ?? startAt(q.get('at') ?? 'dragon-gate-square', PLAN!), name = q.get('story') ?? 'netsUp';
+  const story = (was0 && name in was0.STORY ? name : 'netsUp') as keyof typeof STORY;
   const geo = { solids: [], anchors: [], updrafts: [], labels: [], spawn };
-  const place = new Place(phys), old = hand ? null : new CitySource(story), source: CellSource = hand ?? old!, rides = new Rides(phys, hand ? openRides(hand.places) : rideSpecs(PLAN));
-  if (!hand) for (const id of shutRides(PLAN, STORY[story])) rides.get(id).setShut(true);
+  const place = new Place(phys), old = hand ? null : new CitySource(story), source: CellSource = hand ?? old!, rides = new Rides(phys, hand ? openRides(hand.places) : rideSpecs(PLAN!));
+  if (was0) for (const id of shutRides(was0.PLAN, was0.STORY[story])) rides.get(id).setShut(true);
   const view = new View(renderer, tier, geo, rides), look = old && new CityLook(view.scene, old);
   // ?dress=1: the look kit (look/city.ts) dresses cells as they stream, beside the grey mesh
   let dressed: CellMeshes | null = null;
@@ -117,15 +125,16 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   // the Sunny City dressed whole, before the title lifts: every District built by hand, and the blocks of the rest round them
   const day = plain ?? (hand ? await (await import('../look/placed')).PlaceLook.create({ renderer, view, tier, builds: [...hand.builds.values()], far: massing(new Set(hand.places.map((p) => p.id))), at: spawn, done: (part) => cover.step('dress', part) }) : null);
   cover.step('dress');
-  const where = new CityQuery(PLAN), size = () => `${canvas.width}x${canvas.height}`;
+  const where = PLAN ? new CityQuery(PLAN) : null, size = () => `${canvas.width}x${canvas.height}`;
   const draws = () => { const r = renderer.info.render; return `${r.drawCalls} draws, ${(r.triangles / 1000).toFixed(0)}k triangles`; };
   const live = q.get('live') === '1' ? livePanel(tier.fps, () => `${tier.name} tier, ${backend}, ${size()}\n${draws()}\ncells in ${stream.loaded}, stood still for one ${stream.heldFor.toFixed(1)} s\nslowest cell ${old?.worst.id} ${old?.worst.ms.toFixed(0)} ms`) : null;
 
-  const sound = new PageSound(q, tier.name, { where: hand ? ears(hand) : where, phys });
+  const sound = new PageSound(q, tier.name, { where: hand ? ears(hand) : where!, phys });
   // (after the rain: the stones are still wet, the sky is not)
   if (hand && !q.has('rain')) sound.wet = 0;
   // the street's people. In the game they know its foes, its folk and its quests (town/game.ts)
   const town = peopled ? new Town({ scene: view.scene, camera: view.camera, sun: day && 'look' in day ? day.look.day : null, phys, tier, sound, rides, plans: who, ready: (p) => stream.ready(cellOf(p.x, p.y, p.z)) }) : null;
+  await heads;
   const play = begin && new game.Play({ begin, town, scene: view.scene, camera: view.camera, place, hero, rides, cam, input, sound, q, view, dress: look2, phone: tier.name === 'phone' });
   const subs = town && !play ? scenePage(NO_SCENES, () => town.said()) : null, folk = () => (play ? cast(play.game, hero, sound.teller, sound.audio.latency) : []);
   // (beside the cells and the first frames; the title waits for them too)
@@ -233,7 +242,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
     live?.(now);
     if (now - tagged > 250 && !still && (!play || dev)) {
       tagged = now;
-      const at = where.at(hero.pos.x, hero.pos.y + 1, hero.pos.z), d = at.district ? PLAN.districts.find((x) => x.id === at.district) : null;
+      const at = where?.at(hero.pos.x, hero.pos.y + 1, hero.pos.z), d = at?.district ? PLAN!.districts.find((x) => x.id === at.district) : hand?.at(hero.pos);
       const keys = document.body.classList.contains('touch') ? '' : '\nclick to look; WASD run, Space jump (again in the air; hold to glide), Shift dodge, then sprint (dive when high), Q hook, R start';
       tag.textContent = `${d?.name ?? 'In the Mass'}, height ${hero.pos.y.toFixed(0)} m at ${hero.pos.x.toFixed(0)}, ${hero.pos.z.toFixed(0)}\n${stream.holds(hero.pos, { x: 0, y: 0, z: 0 }) ? 'building the city' : `${hero.st}, ${hero.speed.toFixed(1)} m/s`}${time < said ? `\n${news}` : ''}${keys}`;
     }
