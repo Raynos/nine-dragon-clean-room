@@ -75,6 +75,8 @@ function bang(): THREE.Texture {
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
 }
+const leave = <K, V>(m: Map<K, V[]>, k: K, v: V): void => { const l = m.get(k); if (l) l.push(v); else m.set(k, [v]); };
+const bodyKey = (f: Pick<Foe, 'kind' | 'rare'>): string => `${f.kind.id} ${f.rare}`, markKey = (t: Tell): string => `${t.foe.kind.id} ${t.attack.id}`;
 const glow = (hex: number, opacity: number) => new THREE.MeshBasicNodeMaterial({ color: hex, transparent: true, opacity, depthWrite: false, side: THREE.DoubleSide, fog: false });
 
 interface Body { group: THREE.Group; lean: THREE.Group; skin: THREE.MeshStandardNodeMaterial; arm: THREE.Mesh; bar: THREE.Group; fill: THREE.Mesh; paper: THREE.Mesh | null; jade: THREE.Mesh; bang: THREE.Mesh; /** a person, in place of the capsule: whoever has one now (bodies.ts) */ real: FoeBody | null }
@@ -85,6 +87,9 @@ export class FightView {
   private bodies = new Map<Foe, Body>();
   private marks = new Map<Tell, Mark>();
   private shapes = new Map<string, THREE.BufferGeometry>();
+  // Who is gone leaves their body, mark or spark for the next of the kind: the renderer keeps all it ever drew, and an
+  // evening of foes is hundreds.
+  private readonly spare = { bodies: new Map<string, Body[]>(), marks: new Map<string, Mark[]>(), sparks: new Map<number, THREE.Mesh[]>() };
   private faint = glow(WARN, 0.4);
   private full = glow(DANGER, 0.9);
   private striped = glow(DANGER, 1);
@@ -101,7 +106,7 @@ export class FightView {
   private blade: THREE.Mesh;
   private bladeSkin = glow(0xdff2ff, 0.5);
   private bow = new THREE.Group();
-  private sparks: { mesh: THREE.Mesh; left: number }[] = [];
+  private sparks: { mesh: THREE.Mesh; left: number; hex: number }[] = [];
   private flash = new Map<Foe, number>();
 
   /** the foes that are people; null where there are none (a test, a page that asked for stand-ins) */
@@ -146,12 +151,19 @@ export class FightView {
     mesh.scale.set(w, h, Math.max(0.01, l));
   }
   private spark(a: THREE.Vector3Like, b: THREE.Vector3Like, hex: number, secs: number): void {
-    const mesh = new THREE.Mesh(this.unit, glow(hex, 0.95));
+    const mesh = this.spare.sparks.get(hex)?.pop() ?? new THREE.Mesh(this.unit, glow(hex, 0.95));
     this.span(mesh, a, b, 0.05);
     this.scene.add(mesh);
-    this.sparks.push({ mesh, left: secs });
+    this.sparks.push({ mesh, left: secs, hex });
   }
 
+  private lend(f: Foe): Body {
+    const b = this.spare.bodies.get(bodyKey(f))?.pop();
+    if (!b) return this.body(f);
+    b.group.scale.setScalar(1); b.real = null; // (the last one shrank away)
+    this.scene.add(b.group);
+    return b;
+  }
   private body(f: Pick<Foe, 'kind' | 'rare'>): Body {
     const k = f.kind, group = new THREE.Group(), lean = new THREE.Group();
     const skin = new THREE.MeshStandardNodeMaterial({ color: k.tint, roughness: 0.65, emissive: WARN, emissiveIntensity: 0 });
@@ -261,6 +273,11 @@ export class FightView {
   }
   private drawTell(t: Tell): void {
     let m = this.marks.get(t);
+    if (!m && (m = this.spare.marks.get(markKey(t))?.pop())) {
+      for (const o of [m.base, m.fill, ...m.edges]) o.position.y = -1e4; // (out of sight until this one has a place)
+      this.scene.add(m.base, m.fill, ...m.edges);
+      this.marks.set(t, m);
+    }
     const a = t.attack, line = a.strike === 'shot' || a.strike === 'pull' || a.strike === 'mark', strip = a.strike === 'dash', spot = a.strike === 'leap' || a.strike === 'smoke';
     if (!m) {
       const g = line || strip ? this.unit : spot ? this.shape(0, 1, 360) : a.strike === 'call' ? this.shape(0.9, 1, 360) : this.shape((a.inside ?? 0) / (a.reach + (a.lunge ?? 0)), 1, a.arc ?? 360);
@@ -297,12 +314,12 @@ export class FightView {
   draw(dt: number, cam: SpringCamera): void {
     const { fight } = this, { fighter, hero } = fight;
     this.people?.begin(fight.time, fight.foes, fight.hero.pos, this.camera.position);
-    for (const f of fight.foes) { let b = this.bodies.get(f); if (!b) this.bodies.set(f, (b = this.body(f))); this.drawFoe(f, b, dt); }
-    for (const [f, b] of this.bodies) if (!fight.foes.includes(f)) { this.scene.remove(b.group); this.bodies.delete(f); this.flash.delete(f); }
+    for (const f of fight.foes) { let b = this.bodies.get(f); if (!b) this.bodies.set(f, (b = this.lend(f))); this.drawFoe(f, b, dt); }
+    for (const [f, b] of this.bodies) if (!fight.foes.includes(f)) { this.scene.remove(b.group); this.bodies.delete(f); this.flash.delete(f); leave(this.spare.bodies, bodyKey(f), b); }
     this.people?.end(dt);
     const tells = new Set(fight.foes.flatMap((f) => (f.act && !f.sparring ? [f.act.tell] : [])));
     for (const t of tells) this.drawTell(t);
-    for (const [t, m] of this.marks) if (!tells.has(t)) { this.scene.remove(m.base, m.fill, ...m.edges); this.marks.delete(t); }
+    for (const [t, m] of this.marks) if (!tells.has(t)) { this.scene.remove(m.base, m.fill, ...m.edges); this.marks.delete(t); leave(this.spare.marks, markKey(t), m); }
 
     fight.shots.live.forEach((s, i) => {
       const m = (this.shots[i] ??= new THREE.Mesh(this.unit, this.bolt));
@@ -319,7 +336,7 @@ export class FightView {
       m.position.set(c.at.x, c.at.y + 0.5, c.at.z); m.scale.setScalar(c.r); m.visible = true;
     });
     for (let i = fight.clouds.length; i < this.clouds.length; i++) this.clouds[i].visible = false;
-    for (let i = this.sparks.length - 1; i >= 0; i--) { const s = this.sparks[i]; if ((s.left -= dt) <= 0) { this.scene.remove(s.mesh); this.sparks.splice(i, 1); } }
+    for (let i = this.sparks.length - 1; i >= 0; i--) { const s = this.sparks[i]; if ((s.left -= dt) <= 0) { this.scene.remove(s.mesh); this.sparks.splice(i, 1); leave(this.spare.sparks, s.hex, s.mesh); } }
 
     // the swing: the piece of floor the blade really covers, while it covers it
     const a = fighter.act, live = !!a && a.t >= a.move.wind - 0.02 && a.t < a.move.wind + a.move.active + 0.06;
