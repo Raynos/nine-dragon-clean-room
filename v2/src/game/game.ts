@@ -56,7 +56,7 @@ const DOWN = 2.4;
 const CALM = 8;
 const QUIET: FightControls = { move: { x: 0, y: 0 }, isHeld: () => false, heldFor: () => 0, consume: () => false };
 /** where the blade is honed */
-export const STALL = 'west-market/arcade-west@0.8';
+export const STALL = 'west-market:smith';
 
 export interface GameSetup { place: Place; hero: Mover; rides: Rides; cols: Columns; save?: GameSave; seed?: number | string }
 

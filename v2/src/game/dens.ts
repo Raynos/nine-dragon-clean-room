@@ -27,36 +27,36 @@ export interface DenPlan {
 }
 
 const den = (at: Where, name: string, level: number, foes: readonly KindId[], perches?: readonly KindId[], wide?: number): DenPlan =>
-  ({ id: at.replace('@', ':'), at, name, level, foes, perches, wide });
+  ({ id: at, at, name, level, foes, perches, wide });
 const sent = (at: Where, name: string, level: number, foes: readonly KindId[], wide?: number): DenPlan => ({ ...den(at, name, level, foes, undefined, wide), quest: true });
 
 export const DENS: readonly DenPlan[] = [
   // Golden Carp Boys, who sell people the way out; a first look at the Visors
-  sent('through-tower-station/tower-yard', 'The toll yard', 1, ['cleaver_boy', 'cleaver_boy', 'toll_shooter']),
-  den('through-tower-station/customs-alley', 'Customs alley', 1, ['cleaver_boy', 'toll_shooter'], undefined, 5),
-  den('through-tower-station/freight-lane@0.45', 'The freight lane', 2, ['cleaver_boy', 'cleaver_boy', 'runner'], ['toll_shooter']),
-  den('through-tower-station/viaduct-lane', 'Under the viaduct', 2, ['visor_blade', 'visor_gunner']),
+  sent('through-tower-station:toll-yard', 'The toll yard', 1, ['cleaver_boy', 'cleaver_boy', 'toll_shooter']),
+  den('through-tower-station:back-way', 'Customs alley', 1, ['cleaver_boy', 'toll_shooter'], undefined, 5),
+  den('through-tower-station:freight', 'The freight lane', 2, ['cleaver_boy', 'cleaver_boy', 'runner'], ['toll_shooter']),
+  den('through-tower-station:under-tracks', 'Under the viaduct', 2, ['visor_blade', 'visor_gunner']),
   // West Market: rent day
-  den('west-market/engine-shed', 'The engine shed', 2, ['cleaver_boy', 'cleaver_boy', 'toll_shooter', 'runner']),
-  sent('west-market/lantern-lane@0.3', 'The rent collector', 2, ['red_pole'], 5),
-  den('west-market/car-breakers', 'The car breakers', 3, ['cleaver_boy', 'cleaver_boy', 'runner'], ['toll_shooter']),
-  den('west-market/tinkers-row', 'Tinkers’ Row', 3, ['cleaver_boy', 'cleaver_boy', 'cleaver_boy'], ['toll_shooter']),
+  den('west-market:old-works', 'The engine shed', 2, ['cleaver_boy', 'cleaver_boy', 'toll_shooter', 'runner']),
+  sent('west-market:rent-street', 'The rent collector', 2, ['red_pole'], 5),
+  den('west-market:scrapyard', 'The car breakers', 3, ['cleaver_boy', 'cleaver_boy', 'runner'], ['toll_shooter']),
+  den('west-market:workshops', 'Tinkers’ Row', 3, ['cleaver_boy', 'cleaver_boy', 'cleaver_boy'], ['toll_shooter']),
   // Eighteen Steps: the Visors and their hammers
-  sent('eighteen-steps/mid-landing', 'The long landing', 3, ['visor_blade', 'visor_blade', 'visor_gunner']),
-  den('eighteen-steps/back-steps@0.6', 'The back steps', 3, ['cleaver_boy', 'cleaver_boy', 'red_pole']),
-  den('eighteen-steps/dye-vats@0.4', 'The dye vats', 3, ['visor_blade', 'visor_blade'], ['visor_gunner', 'lookout']),
-  den('eighteen-steps/steps-up@0.75', 'The top of the stairs', 4, ['visor_blade', 'visor_blade', 'visor_gunner'], ['lookout']),
+  sent('eighteen-steps:heart', 'The long landing', 3, ['visor_blade', 'visor_blade', 'visor_gunner']),
+  den('eighteen-steps:back-stair', 'The back steps', 3, ['cleaver_boy', 'cleaver_boy', 'red_pole']),
+  den('eighteen-steps:dye-works', 'The dye vats', 3, ['visor_blade', 'visor_blade'], ['visor_gunner', 'lookout']),
+  den('eighteen-steps:stair-top', 'The top of the stairs', 4, ['visor_blade', 'visor_blade', 'visor_gunner'], ['lookout']),
   // Taiping Ward: Painted Faces by day, jiangshi where it drips
-  sent('taiping-ward/noodle-court', 'Mr. Ho’s noodle court', 4, ['painted_knife', 'painted_knife', 'rope_dart', 'lantern_smoker']),
-  den('taiping-ward/through-alley@0.5', 'The through alley', 4, ['hopper', 'hopper'], undefined, 6),
-  den('taiping-ward/laundry-lane@0.6', 'The laundry lane', 4, ['painted_knife', 'painted_knife'], ['rope_dart'], 6),
-  den('taiping-ward/dripping-row@0.45', 'Dripping Row', 5, ['hopper', 'hopper', 'hopper'], undefined, 7),
-  den('taiping-ward/shared-kitchen@0.5', 'The shared kitchen', 5, ['red_mask'], undefined, 6),
+  sent('taiping-ward:heart', 'Mr. Ho’s noodle court', 4, ['painted_knife', 'painted_knife', 'rope_dart', 'lantern_smoker']),
+  den('taiping-ward:cut-through', 'The through alley', 4, ['hopper', 'hopper'], undefined, 6),
+  den('taiping-ward:laundry', 'The laundry lane', 4, ['painted_knife', 'painted_knife'], ['rope_dart'], 6),
+  den('taiping-ward:drips', 'Dripping Row', 5, ['hopper', 'hopper', 'hopper'], undefined, 7),
+  den('taiping-ward:kitchen', 'The shared kitchen', 5, ['red_mask'], undefined, 6),
   // Dragon Vein: everybody who wants nobody to look
-  den('dragon-vein/trunk-street@0.33', 'Trunk Street', 5, ['visor_blade', 'visor_blade', 'visor_gunner'], ['lookout']),
-  sent('dragon-vein/gas-main@0.5', 'The gas main', 5, ['neon_hawk'], 6),
-  den('dragon-vein/family-ledge@0.5', 'The ledge', 5, ['painted_knife', 'painted_knife', 'lantern_smoker'], undefined, 6),
-  den('dragon-vein/condenser-row@0.5', 'The condensers', 6, ['hopper', 'hopper', 'hopper', 'lantern_smoker']),
+  den('dragon-vein:main-street', 'Trunk Street', 5, ['visor_blade', 'visor_blade', 'visor_gunner'], ['lookout']),
+  sent('dragon-vein:pipe-top', 'The gas main', 5, ['neon_hawk'], 6),
+  den('dragon-vein:ledge', 'The ledge', 5, ['painted_knife', 'painted_knife', 'lantern_smoker'], undefined, 6),
+  den('dragon-vein:condensers', 'The condensers', 6, ['hopper', 'hopper', 'hopper', 'lantern_smoker']),
 ];
 
 /** perches: this far over the ground, and this far to the side (m) */

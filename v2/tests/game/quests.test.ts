@@ -1,14 +1,16 @@
 // The quests as data: nothing in them may name a place, a person, a den or a line that is not there.
 import { describe, expect, it } from 'vitest';
+import { PLAN } from '../../src/city/plan';
 import { CityNav } from '../../src/foes/city-nav';
 import { DENS } from '../../src/game/dens';
 import { freshSave, testSave } from '../../src/game/state';
-import { groundOf, known, pointOf } from '../../src/game/where';
+import { groundOf, known, placeOf, pointOf } from '../../src/game/where';
 import { BROKEN, Ways } from '../../src/game/way';
 import { QUEST_LINES } from '../../src/quests/lines';
 import { QuestLog, type Facts } from '../../src/quests/log';
 import { MAIN } from '../../src/quests/main';
 import { PEOPLE } from '../../src/quests/people';
+import { PLACES } from '../../src/quests/places';
 import { SIDES } from '../../src/quests/sides';
 import type { Beat, Goal, LineRef, Quest } from '../../src/quests/types';
 import { words } from '../../src/quests/words';
@@ -21,6 +23,19 @@ const lines = [
   ...PEOPLE.flatMap((p) => p.chat.flatMap((c) => c.say)),
 ];
 const places = (g: Goal): string[] => (g.do === 'go' || g.do === 'use' || g.do === 'look' ? [g.at] : g.do === 'carry' || g.do === 'ride' ? [g.to] : g.do === 'height' ? [g.as] : g.do === 'scene' && g.at ? [g.at] : []);
+
+describe('the places', () => {
+  it('are all on the plan, each with ground to stand on', () => {
+    const nav = CityNav.all(CITY.kit.columns);
+    for (const role of Object.keys(PLACES)) { expect(known(role), role).toBe(true); const p = pointOf(role), g = groundOf(role, nav); expect(Math.hypot(g.x - p.x, g.y - p.y, g.z - p.z), role).toBeLessThan(14); expect(nav.nearest(g, 2), role).toBeTruthy(); }
+  });
+  it('are named in no other file, so a new layout changes one', () => {
+    const files = import.meta.glob<string>('../../src/{game,quests}/*.ts', { query: '?raw', import: 'default', eager: true });
+    const ids = PLAN.districts.map((d) => d.id).join('|'), bad = Object.entries(files).filter(([f]) => !/(places|way)\.ts$/.test(f)).flatMap(([f, s]) => s.split('\n').filter((l) => !/^\s*(\/\/|\*|\/\*)/.test(l) && new RegExp(`'(${ids}|monorail)/`).test(l)).map((l) => `${f}: ${l.trim()}`));
+    expect(Object.keys(files).length).toBeGreaterThan(10);
+    expect(bad).toEqual([]);
+  });
+});
 
 describe('the quests', () => {
   it('name only what is there', () => {
@@ -45,12 +60,12 @@ describe('the quests', () => {
   });
   it('always have a way for the marker, and round the streets that still break', () => {
     const nav = CityNav.all(CITY.kit.columns), ways = new Ways();
-    let was = groundOf('dragon-gate-square/square', nav);
+    let was = groundOf('dragon-gate-square:heart', nav);
     for (const { q, s } of steps) for (const at of places(s.goal)) {
       const to = groundOf(at, nav), straight = Math.hypot(to.x - was.x, to.y - was.y, to.z - was.z), r = ways.to(was, to, nav);
       expect(r.left, `${q.id}: ${at}`).toBeGreaterThanOrEqual(straight * 0.9);
       expect(r.left, `${q.id}: ${at}`).toBeLessThan(1500);
-      expect(BROKEN.some((b) => at.startsWith(b)), `${q.id}: ${at}`).toBe(false);
+      expect(BROKEN.some((b) => placeOf(at).startsWith(b)), `${q.id}: ${at}`).toBe(false);
       was = to;
     }
   });

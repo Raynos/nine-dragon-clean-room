@@ -1,7 +1,7 @@
 // What a quest is, as data. Places are names (game/where.ts), never numbers; people are ids; every word anybody
 // says is a line's id. The engine (log.ts) knows the goals below and nothing about any one quest.
 import type { DistrictId } from '../city/types';
-import type { Where } from '../game/where';
+import type { Where } from './places';
 import type { PersonId } from './people';
 import type { QuestLineId } from './lines';
 import type { SideLineId } from './side-lines';
@@ -25,7 +25,7 @@ export type Goal =
   /** stand there and press, or hold for `hold` seconds */
   | { do: 'use'; at: Where; verb: string; hold?: number; read?: string }
   /** clear a den (game/dens.ts). `taunt`: said as they come */
-  | { do: 'fight'; den: string; taunt?: LineRef }
+  | { do: 'fight'; den: Where; taunt?: LineRef }
   /** bring what is in your hands */
   | { do: 'carry'; to: Where; verb: string }
   /** by that line to that station; walking there is as good */
