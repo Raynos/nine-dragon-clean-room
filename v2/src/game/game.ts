@@ -1,0 +1,406 @@
+// The game round the fight: the first slice from a fresh start to its last scene. No renderer and no page: the
+// tests and the bot play exactly this. The page (play.ts) feeds it the buttons, draws what it says, and saves it.
+import type { Look, Mover } from '../actors/mover';
+import { PLAN } from '../city/plan';
+import type { Station } from '../city/types';
+import { CityQuery } from '../city/query';
+import type { FightEvent } from '../combat/events';
+import { expectedTier } from '../combat/balance';
+import { Fight } from '../combat/fight';
+import type { FightControls } from '../combat/fighter';
+import type { Vec } from '../core/hook';
+import type { Place } from '../core/place';
+import { Rescue } from '../core/rescue';
+import type { Rides } from '../core/rides';
+import { cellOf } from '../core/space';
+import { CityNav } from '../foes/city-nav';
+import { M } from '../metrics';
+import { QuestLog, type Facts, type QuestEvent } from '../quests/log';
+import { MAIN } from '../quests/main';
+import { PEOPLE, type PersonId } from '../quests/people';
+import { SIDES } from '../quests/sides';
+import type { Beat, Choice, LineRef, Quest, SceneId, Step } from '../quests/types';
+import { words, type Words } from '../quests/words';
+import type { Columns } from '../world/columns';
+import { CityDens } from './dens';
+import { Folk } from './folk';
+import { EDGE, Progress, type Grown } from './progress';
+import { freshSave, type GameSave } from './state';
+import { Ways } from './way';
+import { groundOf, known, nameOf, pointOf } from './where';
+
+export type GameEvent =
+  | QuestEvent
+  | { type: 'line'; words: Words; aloud: boolean }
+  | { type: 'level'; grown: Grown }
+  | { type: 'coins'; n: number }
+  | { type: 'xp'; n: number }
+  | { type: 'note'; text: string }
+  | { type: 'down' } | { type: 'up' }
+  | { type: 'out'; from: Vec; to: Vec; street: string };
+
+/** a talk on the screen */
+export interface Box { who: PersonId | null; now: Words | null; choices: readonly Choice[] | null; pick: number; age: number; left: Beat[]; done: () => void; scene: SceneId | null }
+export interface Prompt { text: string; hold: number; /** 0 to 1 */ held: number; act: () => void }
+/** `at`: the thing itself. `go`: where to run now, a little ahead on the way there. `left`: metres of way. `up`: over or under the hero */
+export interface Target { at: Vec; go: Vec; left: number; dist: number; up: number }
+
+/** press within reach: of a person, of a thing */
+const TALK = 2.9, USE = 2.6;
+const STREET = 0.5;
+/** down this long (s), then up again where it was last safe */
+const DOWN = 2.4;
+/** an honest place to get up: this far from any den (m) */
+const CALM = 8;
+const QUIET: FightControls = { move: { x: 0, y: 0 }, isHeld: () => false, heldFor: () => 0, consume: () => false };
+/** where the blade is honed */
+export const STALL = 'west-market/arcade-west@0.8';
+
+export interface GameSetup { place: Place; hero: Mover; rides: Rides; cols: Columns; save?: GameSave; seed?: number | string }
+
+export class Game {
+  readonly fight: Fight;
+  readonly dens: CityDens;
+  readonly nav: CityNav;
+  readonly log: QuestLog;
+  readonly progress: Progress;
+  readonly rescue: Rescue;
+  readonly folk: Folk;
+  readonly where = new CityQuery(PLAN);
+  box: Box | null = null;
+  prompt: Prompt | null = null;
+  /** what is being said by the way, and what comes after it */
+  saying: Words | null = null;
+  /** a short word for the player that nobody says */
+  note: string | null = null;
+  /** how far the rides turned the hero this tick */
+  turned = 0;
+  time = 0;
+  downs = 0;
+  /** set by whoever can play cutscenes: true when it has begun one, and then it calls sceneOver */
+  playScene: ((id: SceneId) => boolean) | null = null;
+  private sayT = 0;
+  private noteT = 0;
+  private queue: LineRef[] = [];
+  private downFor = 0;
+  private streetT = 0;
+  private readonly rides: Rides;
+  private readonly place: Place;
+  private readonly hero: Mover;
+  private readonly ground = new Map<string, Vec>();
+  /** places to get up at, the latest last */
+  private camps: { at: Vec; on: string }[] = [];
+  /** the last named street under the hero's feet */
+  street: string;
+  private told = new Set<string>();
+  private ears: ((e: GameEvent) => void)[] = [];
+  readonly save: GameSave;
+  private foughtAt = -Infinity;
+  private hookedAt = -Infinity;
+  private readonly ways = new Ways();
+  private shown: { key: string; t: number; to: Target | null } | null = null;
+
+  constructor(s: GameSetup) {
+    this.rides = s.rides; this.hero = s.hero; this.place = s.place;
+    this.save = s.save ?? freshSave();
+    this.nav = CityNav.all(s.cols);
+    this.progress = new Progress(this.save.progress);
+    this.log = new QuestLog([...MAIN, ...SIDES], this.save.quests);
+    this.camps = [{ ...this.save.spot, at: { ...this.save.spot.at } }];
+    this.street = this.save.spot.on;
+    this.rescue = new Rescue(s.hero, () => this.camps[this.camps.length - 1].at);
+    const { phys } = s.place, ready = (p: Vec): boolean => phys.hasCell(cellOf(p.x, p.y, p.z)) && phys.hasCell(cellOf(p.x, Math.max(0, p.y - 2), p.z));
+    this.fight = new Fight({ place: s.place, hero: s.hero, nav: this.nav, level: this.progress.save.level, tier: this.tier(), seed: s.seed ?? 'city', ready, moved: () => this.moved() });
+    this.dens = new CityDens(this.fight, s.cols);
+    this.folk = new Folk(this.log, this.nav);
+    this.fight.on((e) => this.fought(e));
+    this.log.on((e) => this.quested(e));
+    for (const { step } of this.log.live()) this.prepare(step);
+  }
+  on(f: (e: GameEvent) => void): void { this.ears.push(f); }
+  private emit(e: GameEvent): void { for (const f of this.ears) f(e); }
+  private tier(): number { const p = this.progress.save; return expectedTier(p.level) + p.edge * EDGE.tier; }
+  /** the ground at a name */
+  at(name: string): Vec {
+    let p = this.ground.get(name);
+    if (!p) this.ground.set(name, (p = groundOf(name, this.nav)));
+    return p;
+  }
+
+  // ---------------------------------------------------------------- one tick
+  tick(c: FightControls, look: Look): void {
+    this.time += M.tick;
+    this.save.seconds += M.tick;
+    this.turned = 0;
+    const { fighter } = this.fight;
+    if (this.box) { this.talk(c); this.fight.tick(QUIET, look); } else { this.offer(c); this.fight.tick(c, look); }
+    if (this.box && this.fight.fighting) this.shut();
+
+    this.dens.tick();
+    this.folk.tick(this.hero.pos);
+    this.speak();
+    if ((this.noteT -= M.tick) <= 0) this.note = null;
+
+    if (fighter.down) {
+      if (this.downFor === 0) { this.downs++; this.shut(); this.queue = []; this.emit({ type: 'down' }); }
+      if ((this.downFor += M.tick) > DOWN) this.getUp();
+      return;
+    }
+    this.downFor = 0;
+    if (this.fight.fighting) this.foughtAt = this.time;
+    if (this.hero.st === 'vault') this.hookedAt = this.time;
+    this.log.tick(this.facts());
+    if ((this.streetT -= M.tick) <= 0) { this.streetT = STREET; this.walked(); this.train(); }
+  }
+  /** between the hero's own move and the foes': the order core/rides.ts asks for */
+  private moved(): void {
+    this.turned = this.rides.tick(this.hero);
+    if (this.rescue.tick()) this.say('Back on solid ground');
+    if (this.rides.news) { this.say(`Open now: ${this.rides.news}`); this.rides.news = null; }
+  }
+  say(text: string, secs = 3): void { this.note = text; this.noteT = secs; this.emit({ type: 'note', text }); }
+
+  private facts(): Facts {
+    const h = this.hero.pos;
+    return {
+      time: this.time, grounded: this.hero.grounded, fighting: this.fight.fighting,
+      near: (at, r, dy = 2.5) => { const p = this.at(at); return Math.hypot(p.x - h.x, p.z - h.z) < r && Math.abs(p.y - h.y) < dy; },
+      high: (at) => { const p = this.at(at); return h.y > p.y - 1.2 && Math.hypot(p.x - h.x, p.z - h.z) < 45; },
+      hooked: this.hookedAt,
+      cleared: (den) => this.fight.dens.cleared(den),
+      atStation: (line, station) => this.atStation(line, station),
+    };
+  }
+  private atStation(line: string, station: string): boolean {
+    const r = this.rides.carrying;
+    if (r) return r.spec.id === line && r.at !== null && r.spec.stops[r.at].id === nameOf(station);
+    const p = this.at(station), h = this.hero.pos;
+    return this.hero.grounded && Math.hypot(p.x - h.x, p.z - h.z) < 9 && Math.abs(p.y - h.y) < 2.5;
+  }
+
+  /** every half second on foot: the street's name, and a place to get up at */
+  private walked(): void {
+    const h = this.hero.pos;
+    if (!this.hero.grounded || this.rides.carrying) return;
+    const on = this.where.at(h.x, h.y + 0.6, h.z).on;
+    if (!on || !known(on)) return;
+    this.street = on;
+    const safe = this.rescue.lastSafe;
+    if (!safe || this.fight.fighting || Math.hypot(safe.x - h.x, safe.y - h.y, safe.z - h.z) > 12 || this.fight.dens.inside(safe, CALM)) return;
+    const last = this.camps[this.camps.length - 1];
+    if (Math.hypot(last.at.x - safe.x, last.at.y - safe.y, last.at.z - safe.z) < 6) return;
+    this.camps.push({ at: { ...safe }, on });
+    if (this.camps.length > 10) this.camps.shift();
+    this.save.spot = { at: { ...safe }, on };
+  }
+  /** seconds until the train the hero waits for is in, when they wait for one */
+  trainIn: number | null = null;
+  /** who comes to a platform for a quest's train sees it come, and does not wait out a whole round */
+  private train(): void {
+    const g = this.log.tracked()?.step.goal, to = g?.do === 'ride' && !this.riding ? this.target() : null;
+    this.trainIn = null;
+    if (g?.do !== 'ride' || !to || to.left > 45) return;
+    const r = this.rides.get(g.line), name = this.stationFor(g).name, i = r.spec.stops.findIndex((s) => s.id === name);
+    if (!r.track.loop || i < 0) return;
+    for (let before = 220; r.eta(i) > 18 && before < 420; before += 50) if (r.bring(i, before, this.hero.pos)) break;
+    if (to.left < 14) this.trainIn = r.eta(i);
+  }
+  /** the nearest platform of a ride's line */
+  private stationFor(g: { line: string; to: string }): Station {
+    const h = this.hero.pos, stops = PLAN.rides.filter((r) => r.id === g.line).flatMap((r) => r.stations).filter((s) => s.id !== g.to);
+    const far = (id: string): number => { const p = pointOf(id); return Math.hypot(p.x - h.x, (p.y - h.y) * 2, p.z - h.z); };
+    return stops.reduce((a, b) => (far(b.id) < far(a.id) ? b : a));
+  }
+  private getUp(): void {
+    let i = this.camps.length - 1;
+    while (i > 0 && this.fight.dens.inside(this.camps[i].at, CALM)) i--;
+    this.camps.length = i + 1;
+    this.downFor = 0;
+    this.fight.revive(this.camps[i].at);
+    this.rescue.placed();
+    this.emit({ type: 'up' });
+  }
+  /** on a train or a lift */
+  get riding(): boolean { return this.rides.carrying !== null; }
+  /** the stop the car under the hero goes to, or stands at */
+  get stopName(): string | null {
+    const r = this.rides.carrying, i = r ? r.at ?? r.to : null;
+    return r && i !== null ? r.spec.stops[i].id : null;
+  }
+  /** ... that stands at a stop with its doors open */
+  get atStop(): boolean { const r = this.rides.carrying; return !!r && r.at !== null && r.doorOpen.some((c) => c.some(Boolean)); }
+  /** a few seconds after the last blow, and never while somebody is after the hero */
+  get mayLeave(): boolean { return !this.fight.fighting && this.time - this.foughtAt > 4 && !this.fight.fighter.down; }
+  /** "Get me out of here": the middle of the last named street, or its far end when that is where they stand */
+  getOut(): boolean {
+    if (!this.mayLeave) return false;
+    const h = this.hero.pos, street = PLAN.districts.flatMap((d) => d.streets).find((s) => s.id === this.street), from = { ...h };
+    const spots = street ? [0.5, 0.15, 0.85].map((t) => `${street.id}@${t}`) : [this.street];
+    const to = spots.map((s) => this.at(s)).find((p) => Math.hypot(p.x - h.x, p.y - h.y, p.z - h.z) > 8) ?? this.at(spots[0]);
+    this.shut();
+    this.hero.teleport({ x: to.x, y: to.y + 0.05, z: to.z });
+    this.rescue.placed();
+    this.emit({ type: 'out', from, to: { ...to }, street: this.street });
+    return true;
+  }
+
+  // ---------------------------------------------------------------- what the hero may do here
+  /** the first thing in reach: somebody a quest needs, a thing to use, anybody at all */
+  private offer(c: FightControls): void {
+    this.prompt = null;
+    const h = this.hero.pos;
+    if (this.fight.fighting || this.fight.fighter.down || !this.hero.grounded || this.hero.st !== 'move' || this.rides.carrying) return;
+    const here = (p: Vec, r: number): boolean => Math.hypot(p.x - h.x, p.z - h.z) < r && Math.abs(p.y - h.y) < 1.8;
+    const tracked = this.log.tracked()?.quest, live = this.log.live().sort((a, b) => Number(b.quest === tracked) - Number(a.quest === tracked) || Number(b.begun) - Number(a.begun));
+    for (const { quest, step } of live) {
+      const g = step.goal;
+      if (g.do === 'talk') { const b = this.folk.of(g.to); if (here(b.pos, TALK)) this.prompt ??= { text: `Talk to ${b.person.name}`, hold: 0, held: 0, act: () => this.open(g.to, g.say, () => this.log.talked(quest, step)) }; }
+      if ((g.do === 'use' || g.do === 'carry') && here(this.at(g.do === 'use' ? g.at : g.to), USE)) {
+        this.prompt ??= { text: g.verb, hold: g.do === 'use' ? g.hold ?? 0 : 0, held: 0, act: () => { if (g.do === 'use' && g.read) this.say(g.read, 6); this.log.used(quest, step); } };
+      }
+    }
+    const price = this.progress.edgePrice;
+    if (price !== null && here(this.at(STALL), USE)) this.prompt ??= { text: `Hone the blade, ${price} coins`, hold: 0, held: 0, act: () => this.hone() };
+    if (!this.prompt) for (const b of this.folk.bodies) if (here(b.pos, TALK - 0.5)) {
+      const say = b.person.chat.find((k) => !k.flag || this.log.flag(k.flag))?.say;
+      if (say) { this.prompt = { text: `Talk to ${b.person.name}`, hold: 0, held: 0, act: () => this.open(b.person.id, say, () => {}) }; break; }
+    }
+    const p = this.prompt as Prompt | null;
+    if (!p) return;
+    if (p.hold) { p.held = Math.min(1, c.heldFor('interact') / p.hold); if (p.held >= 1) { c.consume('interact', 99); p.act(); } } else if (c.consume('interact', 0.2)) p.act();
+  }
+  private hone(): void {
+    if (!this.progress.hone()) return this.say('Not enough coins');
+    this.fight.fighter.grow(this.progress.save.level, this.tier());
+    this.say('A keener edge');
+  }
+
+  // ---------------------------------------------------------------- talk
+  private open(who: PersonId | null, beats: readonly Beat[], done: () => void, scene: SceneId | null = null): void {
+    this.saying = null; this.queue = [];
+    this.box = { who, now: null, choices: null, pick: 0, age: 0, left: [...beats], done, scene };
+    this.next();
+  }
+  private next(): void {
+    const b = this.box!, beat = b.left.shift();
+    b.age = 0; b.choices = null; b.pick = 0;
+    if (!beat) { this.box = null; return b.done(); }
+    if (typeof beat === 'object') { b.choices = beat.choose; return; }
+    b.now = words(beat);
+    const p = PEOPLE.find((x) => x.id === b.now!.who);
+    if (p) b.who = p.id; // the camera turns to whoever speaks
+    this.emit({ type: 'line', words: b.now, aloud: true });
+  }
+  /** a choice, by its place in the list: the page's buttons call this too */
+  choose(i: number): void {
+    const b = this.box, c = b?.choices?.[i];
+    if (!b || !c) return;
+    if (c.flag) this.log.raise(c.flag);
+    b.left.unshift(c.say, ...(c.then ?? []));
+    this.next();
+  }
+  /** the stick goes up and down the choices; use, jump or cut goes on */
+  private stuck = false;
+  private talk(c: FightControls): void {
+    const b = this.box!;
+    this.prompt = null;
+    b.age += M.tick;
+    const on = [c.consume('interact', 0.2), c.consume('jump', 0.2), c.consume('attack', 0.2)].some(Boolean);
+    if (b.choices) {
+      const push = Math.abs(c.move.y) > 0.6 ? -Math.sign(c.move.y) : Math.abs(c.move.x) > 0.6 ? Math.sign(c.move.x) : 0;
+      if (push && !this.stuck) b.pick = (b.pick + push + b.choices.length) % b.choices.length;
+      this.stuck = push !== 0;
+      if (on && b.age > 0.3) this.choose(b.pick);
+    } else if (on && b.age > 0.25) this.next();
+  }
+  /** on with it: a tap on the box */
+  press(): void { if (this.box && !this.box.choices && this.box.age > 0.25) this.next(); }
+  /** broken off: nothing in it counts, and it can be had again */
+  private shut(): void { if (this.box?.scene) this.log.sceneOff(this.box.scene); this.box = null; }
+
+  private speak(): void {
+    if (this.box) return;
+    if (this.saying && (this.sayT -= M.tick) > 0) return;
+    const l = this.queue.shift();
+    this.saying = l ? words(l) : null;
+    if (!this.saying) return;
+    this.sayT = this.saying.secs;
+    this.emit({ type: 'line', words: this.saying, aloud: false });
+  }
+
+  // ---------------------------------------------------------------- what happened
+  private prepare(step: Step): void { if (step.goal.do === 'fight') this.dens.need(step.goal.den); }
+  private quested(e: QuestEvent): void {
+    this.emit(e);
+    if (e.type === 'step') { this.prepare(e.step); this.queue.push(...(e.step.start ?? [])); }
+    if (e.type === 'step_done') {
+      this.queue.push(...(e.step.end ?? []));
+      if (e.brisk) { this.win(15); this.say('First down the stairs'); }
+    }
+    if (e.type === 'quest_done') { this.win(e.quest.coins); this.gain(e.quest.xp); }
+    if (e.type === 'scene') this.scene(e.id, e.quest, e.step);
+  }
+  private scene(id: SceneId, _quest: Quest, step: Step): void {
+    if (step.goal.do !== 'scene') return;
+    if (this.playScene?.(id)) return;
+    // nobody plays it yet: its lines, in the box. One without a place is a voice from far off and stops nobody
+    if (step.goal.at) this.open(null, step.goal.say, () => this.log.sceneOver(id), id);
+    else { this.queue.push(...step.goal.say); this.log.sceneOver(id); }
+  }
+  /** from the scene player: seen to its end or skipped, or broken off */
+  sceneOver(id: SceneId, seen: boolean): void { if (seen) this.log.sceneOver(id); else this.log.sceneOff(id); }
+
+  private win(coins: number): void { if (coins > 0) { this.progress.save.coins += coins; this.emit({ type: 'coins', n: coins }); } }
+  private gain(xp: number): void {
+    if (xp <= 0) return;
+    this.emit({ type: 'xp', n: xp });
+    for (const grown of this.progress.gain(xp)) {
+      this.fight.fighter.grow(grown.level, this.tier());
+      this.emit({ type: 'level', grown });
+    }
+  }
+  private fought(e: FightEvent): void {
+    if (e.type === 'kill' && e.credited) { this.gain(e.xp); this.win(Progress.purse(e.foe.level, !!e.foe.kind.elite, this.fight.rng.next())); }
+    if (e.type === 'wake') for (const { quest, step } of this.log.live()) {
+      const g = step.goal;
+      if (g.do === 'fight' && g.den === e.den && g.taunt && !this.told.has(quest.id + g.den)) { this.told.add(quest.id + g.den); this.queue.unshift(g.taunt); }
+    }
+  }
+
+  // ---------------------------------------------------------------- where to
+  /** where the tracked step points */
+  target(): Target | null {
+    const t = this.log.tracked();
+    if (!t) return null;
+    // (looked up four times a second: the way changes slowly, and the page asks every frame)
+    const key = `${t.quest.id}/${t.step.text}`;
+    if (this.shown?.key === key && Math.abs(this.time - this.shown.t) < 0.25) return this.shown.to;
+    const at = this.aim(t.step), h = this.hero.pos;
+    let to: Target | null = null;
+    if (at) {
+      const way = t.step.goal.do === 'hook' ? { at, left: Math.hypot(at.x - h.x, at.y - h.y, at.z - h.z) } : this.ways.to(h, at, this.nav);
+      to = { at, go: way.at, left: way.left, dist: Math.hypot(at.x - h.x, at.y - h.y, at.z - h.z), up: at.y - h.y };
+    }
+    this.shown = { key, t: this.time, to };
+    return to;
+  }
+  private aim({ goal: g }: Step): Vec | null {
+    switch (g.do) {
+      case 'go': case 'use': case 'look': return this.at(g.at);
+      case 'height': return this.at(g.as);
+      case 'hook': {
+        if (this.hero.hook) return this.hero.hook;
+        const h = this.hero.pos, up = this.place.anchors.near({ x: h.x, y: h.y + 6, z: h.z }, 20).filter((a) => a.y > h.y + 3);
+        return up.length ? up.reduce((a, b) => (Math.hypot(b.x - h.x, b.z - h.z) < Math.hypot(a.x - h.x, a.z - h.z) ? b : a)) : null;
+      }
+      case 'carry': return this.at(g.to);
+      case 'talk': return this.folk.of(g.to).pos;
+      case 'fight': { const b = this.fight.dens.box(g.den); return b && { x: (b.min.x + b.max.x) / 2, y: b.min.y + 1.5, z: (b.min.z + b.max.z) / 2 }; }
+      case 'scene': return g.at ? this.at(g.at) : null;
+      case 'ride': {
+        if (this.rides.carrying) return this.at(g.to);
+        return this.at(this.stationFor(g).id);
+      }
+    }
+  }
+}

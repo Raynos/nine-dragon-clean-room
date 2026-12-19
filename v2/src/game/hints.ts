@@ -1,0 +1,51 @@
+// What a new player is told about the buttons: one thing at a time, when it is first of use, and never again once
+// they have done it. Two wordings: thumbs and keys.
+import { M } from '../metrics';
+import type { Game } from './game';
+
+interface Hint { id: string; touch: string; keys: string; when(g: Game, s: Seen): boolean; done(g: Game, s: Seen): boolean; /** shown this long at most (s) */ most?: number }
+/** what the player has done so far */
+export interface Seen { walked: number; looked: number; sprinted: number; hits: number; dodged: number; carried: boolean }
+
+const goal = (g: Game): string | undefined => g.log.tracked()?.step.goal.do;
+const HINTS: readonly Hint[] = [
+  { id: 'hook', touch: 'Tap Hook when the green mark is over you', keys: 'Q throws your hook at the green mark', when: (g) => goal(g) === 'hook', done: () => false },
+  { id: 'cut', touch: 'Tap Cut to strike', keys: 'Click to strike', when: (g) => g.fight.fighting, done: (_, s) => s.hits >= 2, most: 12 },
+  { id: 'dodge', touch: 'Red shape on the floor? Tap Dodge', keys: 'Red shape on the floor? Shift dodges', when: (g, s) => g.fight.fighting && s.hits >= 2, done: (_, s) => s.dodged >= 2, most: 14 },
+  { id: 'aboard', touch: 'Stand still. The train goes by itself', keys: 'Stand still. The train goes by itself', when: (g) => goal(g) === 'ride' && g.riding && !g.atStop, done: (_, s) => s.carried, most: 10 },
+  { id: 'out', touch: 'This is your stop. Step out', keys: 'This is your stop. Step out', when: (g) => g.atStop && goal(g) !== 'ride', done: () => false },
+  { id: 'doors', touch: 'Wait here. Step in when the doors open', keys: 'Wait here. Step in when the doors open', when: (g) => goal(g) === 'ride' && !g.riding && (g.target()?.left ?? 99) < 12, done: (_, s) => s.carried },
+  { id: 'walk', touch: 'Left thumb walks, right thumb looks. Follow the yellow mark', keys: 'Click, then W A S D to walk and the mouse to look. Follow the yellow mark', when: () => true, done: (_, s) => s.walked > 12 },
+  { id: 'run', touch: 'Push the left thumb right out to run', keys: 'Tap and hold Shift to run', when: (g, s) => s.walked > 25 && !g.fight.fighting, done: (_, s) => s.sprinted > 1, most: 9 },
+];
+
+export class Hints {
+  readonly seen: Seen = { walked: 0, looked: 0, sprinted: 0, hits: 0, dodged: 0, carried: false };
+  private readonly over = new Set<string>();
+  private readonly shown = new Map<string, number>();
+  /** what is said now */
+  now: Hint | null = null;
+  private was: { x: number; z: number } | null = null;
+  constructor(private readonly g: Game) {
+    g.fight.on((e) => { if (e.type === 'hit') this.seen.hits++; if (e.type === 'evade') this.seen.dodged++; });
+  }
+  tick(): void { this.now = this.pick(); }
+  private pick(): Hint | null {
+    const { g, seen } = this, { hero } = g.fight, h = hero.pos;
+    if (this.was && !g.riding && hero.grounded) seen.walked += Math.min(0.5, Math.hypot(h.x - this.was.x, h.z - this.was.z));
+    this.was = { x: h.x, z: h.z };
+    if (hero.sprinting) seen.sprinted += M.tick;
+    if (g.riding && g.fight.time > 1 && goal(g) !== 'ride' && !g.atStop) seen.carried = true;
+    if (g.box || g.fight.fighter.down) return null;
+    for (const t of HINTS) {
+      if (this.over.has(t.id)) continue;
+      if (t.done(g, seen)) { this.over.add(t.id); continue; }
+      if (!t.when(g, seen)) continue;
+      const n = (this.shown.get(t.id) ?? 0) + M.tick;
+      this.shown.set(t.id, n);
+      if (t.most && n > t.most) { this.over.add(t.id); continue; }
+      return t;
+    }
+    return null;
+  }
+}

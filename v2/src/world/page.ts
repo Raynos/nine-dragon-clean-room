@@ -2,6 +2,7 @@
 //   ?at=<district id>    start there; also a street or place id, or x,y,z (default: Dragon Gate Square)
 //   ?yaw=90&pitch=20     look that way at the start (degrees; yaw 0 is north, 90 east; pitch up)
 //   ?story=<state>       netsUp, fallen, returned, fortDone, climbedOut (default: netsUp)
+//   (none of these)      the game itself, from a fresh start (game/play.ts); ?walk=1 walks in the empty city instead
 //   ?still=1             no hero and no readings: a picture from eye height at the start
 import * as THREE from 'three/webgpu';
 import { SpringCamera } from '../actors/camera';
@@ -60,7 +61,8 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   const backend = (renderer.backend as { isWebGLBackend?: boolean }).isWebGLBackend ? 'WebGL2' : 'WebGPU';
   const still = q.get('still') === '1';
 
-  const spawn = startAt(q.get('at') ?? 'dragon-gate-square'), name = q.get('story') ?? 'netsUp';
+  const game = await import('../game/play'), begin = game.played(q) ? game.begin(q) : null;
+  const spawn = begin?.spawn ?? startAt(q.get('at') ?? 'dragon-gate-square'), name = q.get('story') ?? 'netsUp';
   const story = (name in STORY ? name : 'netsUp') as keyof typeof STORY;
   const geo = { solids: [], anchors: [], updrafts: [], labels: [], spawn };
   const place = new Place(phys), source = new CitySource(story), rides = new Rides(phys, rideSpecs(PLAN));
@@ -74,6 +76,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   cam.yaw = (-Number(q.get('yaw') ?? 0) * Math.PI) / 180;
   cam.pitch = (Number(q.get('pitch') ?? -4) * Math.PI) / 180;
   const drawTouch = touchControls(input, !still && (matchMedia('(pointer: coarse)').matches || q.get('touch') === '1'));
+  const play = begin && new game.Play({ begin, scene: view.scene, camera: view.camera, place, hero, rides, cam, input, tier: tier.name, q });
   if (still) tag.style.display = 'none';
 
   const resize = () => view.resize(innerWidth, innerHeight, Math.min(devicePixelRatio, tier.maxDpr));
@@ -96,6 +99,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
     turn.was = turn.now;
     stream.tick(hero.pos, hero.vel);
     if (stream.holds(hero.pos, hero.vel)) { rides.still(); phys.step(); return; }
+    if (play) { play.tick(); turn.now += play.game.turned; if (Math.hypot(hero.pos.x - was.x, hero.pos.y - was.y, hero.pos.z - was.z) > 3) Object.assign(was, hero.pos); return; }
     hero.tick(input, cam);
     turn.now += rides.tick(hero);
     if (rescue.tick()) { Object.assign(was, hero.pos); said = time + 3; news = 'back on solid ground'; }
@@ -111,8 +115,8 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
     const dt = last ? Math.min((now - last) / 1000, 0.1) : 0;
     last = now;
     input.consumeLook(looked);
-    if (!still) cam.turn(looked.x, looked.y);
-    for (let n = clock.advance(dt); n > 0; n--) tick();
+    if (!still) cam.turn(looked.x * (play?.slow ?? 1), looked.y * (play?.slow ?? 1));
+    for (let n = clock.advance(play?.paused ? 0 : dt); n > 0; n--) tick();
     const k = clock.between;
     for (const a of ['x', 'y', 'z'] as const) feet[a] = was[a] + (hero.pos[a] - was[a]) * k;
     const turned = turn.was + (turn.now - turn.was) * k;
@@ -121,23 +125,29 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
     cam.riding = rides.carrying !== null;
     const rush = Math.max(0, (hero.speed - M.sprintSpeed) / (M.topSpeed - M.sprintSpeed));
     cam.speedFov = damp(cam.speedFov, rush * 12, 5, dt);
+    play?.frame(dt, feet, innerWidth / innerHeight);
     if (still) {
       Object.assign(cam.eye, { x: feet.x, y: feet.y + M.pivotTall, z: feet.z });
       Object.assign(cam.look, { yaw: cam.yaw, pitch: cam.pitch });
       cam.arm = 0;
       cam.fov = Number(q.get('fov') ?? 72);
-    } else cam.update(dt, feet, innerWidth / innerHeight, { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) });
+    } else cam.update(dt, feet, innerWidth / innerHeight, play?.fighting ? undefined : { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) });
+    const arm = play?.lens(feet, innerWidth / innerHeight);
+    play?.draw(dt);
     look.draw(now, cam.eye, hero.zip?.a ?? (still ? null : hero.hook));
     view.draw(hero, feet, cam, k);
-    drawTouch(hero.hook !== null);
+    play?.after(dt);
+    if (arm !== undefined) cam.arm = arm;
+    drawTouch(hero.hook !== null, play?.thumbs());
     drawStops(rides);
     live?.(now);
-    if (now - tagged > 250 && !still) {
+    if (play) tag.style.display = stream.holds(hero.pos, { x: 0, y: 0, z: 0 }) ? '' : 'none';
+    else if (now - tagged > 250 && !still) {
       tagged = now;
       const at = where.at(hero.pos.x, hero.pos.y + 1, hero.pos.z), d = at.district ? PLAN.districts.find((x) => x.id === at.district) : null;
       const keys = document.body.classList.contains('touch') ? '' : '\nclick to look; WASD run, Space jump (again in the air; hold to glide), Shift dodge, then sprint (dive when high), Q hook, R start';
       tag.textContent = `${d?.name ?? 'In the Mass'}, height ${hero.pos.y.toFixed(0)} m at ${hero.pos.x.toFixed(0)}, ${hero.pos.z.toFixed(0)}\n${stream.holds(hero.pos, { x: 0, y: 0, z: 0 }) ? 'building the city' : `${hero.st}, ${hero.speed.toFixed(1)} m/s`}${time < said ? `\n${news}` : ''}${keys}`;
     }
   });
-  (window as any).__city = { hero, rescue, stream, source, cam, place, input, renderer, view, look, spawn };
+  (window as any).__city = { play, hero, rescue, stream, source, cam, place, input, renderer, view, look, spawn };
 }

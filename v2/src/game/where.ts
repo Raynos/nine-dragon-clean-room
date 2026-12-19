@@ -7,7 +7,7 @@ import type { DistrictId, Vec3 } from '../city/types';
 import type { Vec } from '../core/hook';
 import type { Nav } from '../foes/nav';
 
-export type Where = `${DistrictId}/${string}`;
+export type Where = `${DistrictId}/${string}` | `monorail/${string}`;
 
 const paths = new Map<string, readonly Vec3[]>(), spots = new Map<string, Vec3>(), names = new Map<string, string>();
 for (const d of PLAN.districts) {
