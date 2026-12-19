@@ -6,13 +6,13 @@ import type { Vec } from '../core/hook';
 export const HALF = { x: 1.5, z: 4.5 } as const, WALL = 0.1;
 /** waist, the windows' heads, the ceiling */
 export const WAIST = 1.1, HEAD = 2.6, CEILING = 2.75;
-/** from the middle of one car to the middle of the next; the cars of the train, first to last, and which end of each the driver's cab is at */
-export const PITCH = 9.6;
+/** from the middle of a car to its coupling, and to the middle of the next; the cars of the train, first to last, and which end of each the driver's cab is at */
+export const COUPLING = 4.8, PITCH = 2 * COUPLING;
 export const CARS: readonly { cab: 1 | -1 | 0 }[] = [{ cab: 1 }, { cab: 0 }, { cab: -1 }];
 /** one in the middle of each side (0 at +x, 1 at -x): half its width, its height; its two leaves slide apart along the outside in so long (s) */
 export const DOOR = { half: 1, high: 2.1, slide: 0.8 } as const;
 /** where two cars meet: a round plate about the coupling, half of a canvas drum on each car, and the way through the end wall */
-export const COUPLING = 4.8, PLATE = 0.75, DRUM = 0.78, PORTAL = { clear: 0.55, wall: 0.7, high: 2.1 } as const;
+export const PLATE = 0.75, DRUM = 0.78, PORTAL = { clear: 0.55, wall: 0.7, high: 2.1 } as const;
 /** the driver's end of an end car: the partition, the seat; and how far the nose goes on outside */
 export const CAB = { from: 3.4, to: 4.5, seat: [0, 3.85], nose: 4.95 } as const;
 /** the window posts, along the side */
