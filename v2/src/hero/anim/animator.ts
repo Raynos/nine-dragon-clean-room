@@ -1,0 +1,485 @@
+// The body's motion, made every frame from what it is told: velocity, mode
+// and what is underfoot. Feet are planted in the world and stay there until
+// the gait lifts them, so nothing slides; the pelvis, spine, arms and head are
+// then hung on the feet. One-shot moves from clips.ts are laid over the top.
+import { Quaternion, Vector3 } from 'three/webgpu';
+import { Pose, Solver } from './pose';
+import { ACTIONS, applyAction, type ActionCtx } from './clips';
+import { Face } from './face';
+import type { GroundProbe, HeroState } from '../state';
+import type { Rig, Side } from '../skeleton';
+import { clamp, lerp, rng, ss, type Rng } from '../rng';
+
+const SIDES: Side[] = ['L', 'R'];
+const TAU = Math.PI * 2;
+const damp = (a: number, b: number, rate: number, dt: number) => a + (b - a) * (1 - Math.exp(-rate * dt));
+const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
+
+class Foot {
+  planted = true;
+  /** Ball of the foot in the world, and the body yaw the foot was set down at. */
+  x = 0; y = 0; z = 0; yaw = 0;
+  slope = 0;
+  fx = 0; fy = 0; fz = 0; fyaw = 0; fslope = 0;
+  /** Where the foot left the ground, from the body. */
+  ox = 0; oz = 0;
+  tx = 0; ty = 0; tz = 0;
+  u = 1; dur = 0.25; lift = 0.05;
+  stance = 0; pitch = 0;
+  /** World slide of the planted ball in the last update, metres: the test reads it. */
+  slid = 0;
+  constructor(readonly side: Side, readonly sx: number) {}
+}
+
+/** Cadence, in strides a second, and the share of a stride a foot is down, for a ground speed. */
+export function gait(speed: number, sprint: boolean) {
+  const run = ss(2.6, 5.6, speed);
+  const hz = 0.86 + 0.13 * Math.min(speed, 7.5) + (sprint ? 0.12 : 0);
+  const reach = 0.86 - 0.07 * run;
+  const duty = speed > 0.05 ? clamp((reach * hz) / speed, 0.2, 0.62) : 0.62;
+  return { hz, duty, run, stride: speed / hz };
+}
+
+const _v = new Vector3(), _w = new Vector3(), _q = new Quaternion(), _aim = new Vector3(), _blade = new Vector3(), _edge = new Vector3(), _hp = new Vector3();
+
+export class Animator {
+  readonly S: Solver;
+  readonly pose = new Pose();
+  readonly feet: Record<Side, Foot> = { L: new Foot('L', 1), R: new Foot('R', -1) };
+  phase = 0; speed = 0;
+  /** True while the sword belongs in the hand; 0..1 how far the umbrella is open. */
+  swordInHand = false; umbrella = 0;
+  /** The face: morph weights and the jaw, eye and lid angles. */
+  readonly face: Face;
+  /** Seconds of the last update, for the budget test. */
+  private tmp = new Pose(); private tmp2 = new Pose();
+  private r: Rng;
+  private t = 0; private first = true;
+  private pvx = 0; private pvz = 0; private ax = 0; private az = 0; private pFacing = 0; private yawRate = 0;
+  private wAir = 0; private wGlide = 0; private wDive = 0; private wZip = 0; private wDodge = 0; private wStun = 0; private wClimb = 0; private wLadder = 0; private wArmed = 0;
+  private stunT = 0; private airT = 0; private wasGrounded = true; private lastVy = 0;
+  private land = 0; private landV = 0; private drop = 0;
+  private support = 1; private supportT = 4; private shift = 0;
+  private lookYaw = 0; private lookPitch = 0; private glanceYaw = 0; private glancePitch = 0; private glanceT = 1;
+  private blinkT = 2; private flip = 0;
+  private holds: Record<string, { k: number; y: number; from: number; u: number }> = {};
+  private restBall: Record<Side, Vector3>; private restVec: Record<Side, Vector3>;
+  private ballH: number; private s: number; private legMax: number;
+  private runBlend = 0;
+  private lx = 0; private ly = 0; private lz = 0;
+
+  constructor(readonly rig: Rig, grips: Record<string, { q: Quaternion }>, seed = 1, lidClose = 0.8) {
+    this.S = new Solver(rig, grips);
+    this.r = rng(seed * 31 + 7);
+    this.face = new Face(rng(seed * 53 + 3), lidClose);
+    const id = rig.id, P = rig.restPos;
+    this.restBall = { L: P[id.toeL].clone(), R: P[id.toeR].clone() };
+    this.restVec = { L: P[id.toeL].clone().sub(P[id.footL]), R: P[id.toeR].clone().sub(P[id.footR]) };
+    this.ballH = P[id.toeL].y;
+    this.s = rig.m.H / 1.75;
+    this.legMax = (this.S.thigh + this.S.shin) * 0.994;
+    this.supportT = 3 + this.r() * 5;
+  }
+
+  /** Advance by dt seconds toward what st says. ground gives the height under a world point. */
+  update(dt: number, st: HeroState, ground: GroundProbe | null = null) {
+    const S = this.S, p = this.pose, s = this.s;
+    const sinF = Math.sin(st.facing), cosF = Math.cos(st.facing);
+    const gnd = (x: number, z: number) => (ground ? ground(x, z, st.pos.y) : st.pos.y);
+    const vx = st.vel.x, vz = st.vel.z, speed = Math.hypot(vx, vz);
+    const vf = vx * sinF + vz * cosF, vs = vx * cosF - vz * sinF;
+    if (this.first) { this.pvx = vx; this.pvz = vz; this.pFacing = st.facing; this.plantBoth(st, gnd); this.first = false; this.lx = st.pos.x; this.ly = st.pos.y; this.lz = st.pos.z; }
+    // moved somewhere else at once (a respawn, a door): the feet come along, mid-stride
+    const jx = st.pos.x - this.lx, jy = st.pos.y - this.ly, jz = st.pos.z - this.lz;
+    if (jx * jx + jy * jy + jz * jz > 2.25) for (const sd of SIDES) { const f = this.feet[sd]; f.x += jx; f.y += jy; f.z += jz; f.fx += jx; f.fy += jy; f.fz += jz; }
+    this.lx = st.pos.x; this.ly = st.pos.y; this.lz = st.pos.z;
+    this.t += dt;
+    if (dt > 0) {
+      this.ax = damp(this.ax, (vx - this.pvx) / dt, 9, dt); this.az = damp(this.az, (vz - this.pvz) / dt, 9, dt);
+      this.yawRate = damp(this.yawRate, wrap(st.facing - this.pFacing) / dt, 10, dt);
+    }
+    this.pvx = vx; this.pvz = vz; this.pFacing = st.facing;
+    this.speed = speed;
+    const af = this.ax * sinF + this.az * cosF, as = this.ax * cosF - this.az * sinF;
+
+    // ---- which pose owns the body
+    const m = st.mode, onGround = st.grounded && (m === 'move' || m === 'stun' || m === 'dodge');
+    const air = !st.grounded && (m === 'move' || m === 'vault' || m === 'stun');
+    this.wAir = damp(this.wAir, air ? 1 : 0, air ? 14 : 22, dt);
+    this.wGlide = damp(this.wGlide, m === 'glide' ? 1 : 0, 9, dt);
+    this.wDive = damp(this.wDive, m === 'dive' ? 1 : 0, 7, dt);
+    this.wZip = damp(this.wZip, m === 'zip' ? 1 : 0, 16, dt);
+    this.wDodge = damp(this.wDodge, m === 'dodge' ? 1 : 0, 22, dt);
+    this.wClimb = damp(this.wClimb, m === 'climb' ? 1 : 0, 10, dt);
+    this.wLadder = damp(this.wLadder, m === 'ladder' ? 1 : 0, 10, dt);
+    this.wStun = damp(this.wStun, m === 'stun' ? 1 : 0, m === 'stun' ? 30 : 7, dt);
+    this.stunT = m === 'stun' ? this.stunT + dt : 0;
+    this.umbrella = damp(this.umbrella, m === 'glide' ? 1 : 0, m === 'glide' ? 14 : 20, dt);
+    if (!st.grounded) { this.airT += dt; if (st.vel.y > this.lastVy + 3 && this.airT > 0.12) this.flip = 1; } else this.airT = 0;
+    this.flip = Math.max(0, this.flip - dt * 2.6);
+    // landing: the legs take the fall on a spring
+    if (st.grounded && !this.wasGrounded) {
+      this.landV -= clamp(-this.lastVy, 0, 30) * 0.085;
+      this.plantBoth(st, gnd);
+      if (speed > 0.6) this.phase = gait(speed, !!st.sprinting).duty * 0.5;
+    }
+    this.wasGrounded = st.grounded; this.lastVy = st.vel.y;
+    const k = 120, c = 2 * 0.89 * Math.sqrt(k);
+    this.landV += (-k * this.land - c * this.landV) * dt; this.land = clamp(this.land + this.landV * dt, -0.42, 0.06);
+
+    // ---- on foot
+    const g = gait(speed, !!st.sprinting);
+    this.runBlend = damp(this.runBlend, g.run, 8, dt);
+    const run = this.runBlend, sprint = st.sprinting ? ss(7, 9.4, speed) : 0;
+    const moving = speed > 0.3;
+    if (onGround) this.stepFeet(dt, st, g, moving, gnd); else { this.feet.L.planted = this.feet.R.planted = false; this.feet.L.slid = this.feet.R.slid = 0; }
+    const amp = ss(0.25, 1.4, speed), th = this.phase * TAU;
+
+    // idle: weight settles on one leg, then the other
+    this.supportT -= dt;
+    if (this.supportT < 0 && !moving) { this.support = -this.support; this.supportT = 6 + this.r() * 6; }
+    this.shift = damp(this.shift, moving ? 0 : this.support, 1.6, dt);
+    const breath = Math.sin(this.t * 1.7), idle = 1 - amp, sh = this.shift * idle;
+
+    p.hips.set(sh * 0.028 * s + amp * 0.018 * s * (1 - run) * Math.sin(th - 0.3), 0, 0);
+    const bobA = lerp(0.022, -0.045, run) * s * amp;
+    p.hips.y = bobA * Math.cos(2 * (th - Math.PI * g.duty)) - amp * lerp(0.012, 0.035, run) * s - idle * 0.012 * s + this.land;
+    const leanF = clamp(af * 0.011, -0.16, 0.2) + amp * lerp(0.035, 0.2, run) + sprint * 0.1;
+    const leanS = clamp(-as * 0.008 - this.yawRate * speed * 0.006, -0.3, 0.3);
+    const pelYaw = -amp * lerp(0.11, 0.2, run) * Math.cos(th - 0.2);
+    p.hipsRot.set(leanF * 0.45 - this.land * 0.5, pelYaw, leanS * 0.5 + amp * lerp(0.05, 0.035, run) * Math.sin(th - 0.2) + sh * 0.045);
+    p.spine.set(leanF * 0.3 + breath * 0.006, -pelYaw * 0.8, leanS * 0.25 - sh * 0.03 - amp * 0.025 * Math.sin(th - 0.2));
+    p.chest.set(leanF * 0.25 - breath * 0.012 - this.land * 0.6, -pelYaw * 0.95, leanS * 0.25 - sh * 0.035 - amp * 0.02 * Math.sin(th - 0.2));
+    p.neck.set(-leanF * 0.25, pelYaw * 0.35, -leanS * 0.3);
+    p.head.set(-leanF * 0.35 + this.land * 0.4, pelYaw * 0.4, -leanS * 0.2 + sh * 0.02);
+    p.shrugL = p.shrugR = breath * 0.012 + 0.02 * run;
+    S.trunk(p);
+    const aA = amp * lerp(0.42, 0.78, run) + sprint * 0.3, bias = amp * lerp(0.04, 0.2, run), ph = Math.cos(th - 0.35);
+    const bend = lerp(0.26, 1.42, run * amp) + sprint * 0.1, tw = lerp(0.35, 0.55, run);
+    S.arm(p, 'L', bias - aA * ph + idle * 0.03, 0.11 + 0.07 * run + idle * 0.012 * breath, bend + 0.22 * amp * Math.max(0, -ph), tw);
+    S.arm(p, 'R', bias + aA * ph + idle * 0.03, 0.11 + 0.07 * run + idle * 0.012 * breath, bend + 0.22 * amp * Math.max(0, ph), tw);
+    p.handL.curl = p.handR.curl = lerp(0.32, 0.72, run) - sprint * 0.45; p.handL.thumb = p.handR.thumb = 0.4;
+    p.handL.spread = p.handR.spread = sprint * 0.3;
+    for (const sd of SIDES) this.footToPose(sd, st, sinF, cosF, p);
+
+    // ---- off the ground and the special modes
+    if (this.wAir > 0.002) { this.poseAir(this.tmp, st, m === 'vault'); p.lerp(this.tmp, this.wAir); }
+    if (this.wDodge > 0.002) { this.poseDodge(this.tmp, vf, vs, speed); p.lerp(this.tmp, this.wDodge); }
+    if (this.wStun > 0.002 && st.grounded) { this.poseStun(this.tmp, p); p.lerp(this.tmp, this.wStun); }
+    if (this.wGlide > 0.002) { this.poseGlide(this.tmp, vf, vs, st); p.lerp(this.tmp, this.wGlide); }
+    if (this.wDive > 0.002) { this.poseDive(this.tmp, vs); p.lerp(this.tmp, this.wDive); }
+    this.aim(st, sinF, cosF);
+    if (this.wZip > 0.002) { this.poseZip(this.tmp); p.lerp(this.tmp, this.wZip); }
+    if (this.wClimb > 0.002) { this.poseClimb(this.tmp, st, dt, false); p.lerp(this.tmp, this.wClimb); }
+    if (this.wLadder > 0.002) { this.poseClimb(this.tmp, st, dt, true); p.lerp(this.tmp, this.wLadder); }
+
+    // ---- the sword in hand, then any one-shot move
+    const act = st.action && st.action.t < ACTIONS[st.action.name].dur ? st.action : null;
+    this.wArmed = damp(this.wArmed, st.armed && m !== 'glide' && m !== 'climb' && m !== 'ladder' ? 1 : 0, 12, dt);
+    if (this.wArmed > 0.01) {
+      S.trunk(p);
+      const back = Math.max(run * amp, this.wAir, this.wDive);
+      const h = S.arm(this.tmp.copy(p), 'R', lerp(0.12, -0.45, back) + 0.25 * aA * ph, 0.2 + 0.1 * back, lerp(0.5, 0.75, back), 0.2);
+      S.dirFromChest(_blade.set(lerp(0.1, -0.25, back), lerp(-0.35, 0.1, back), lerp(0.93, -0.96, back)).normalize());
+      S.dirFromChest(_edge.set(0, -1, lerp(-0.3, 0.2, back)).normalize());
+      S.grip(this.tmp, 'R', _hp.copy(h.pos), _blade, _edge);
+      this.tmp.handR.curl = 1; this.tmp.handR.thumb = 0.9;
+      p.handR.lerp(this.tmp.handR, this.wArmed);
+    }
+    this.swordInHand = !!st.armed;
+    const ctx: ActionCtx = { aim: _aim, armed: !!st.armed };
+    if (act) this.swordInHand = applyAction(act.name, act.t, p, S, ctx);
+    if (m === 'glide') this.swordInHand = false;
+
+    // ---- the pelvis may not sit higher than planted legs can reach
+    if (onGround) {
+      S.trunk(p);
+      let need = 0;
+      for (const sd of SIDES) {
+        const f = this.feet[sd], a = p.foot(sd).pos, h = S.wp[this.rig.id['thigh' + sd]];
+        const dh2 = (a.x - h.x) * (a.x - h.x) + (a.z - h.z) * (a.z - h.z), L = this.legMax;
+        const top = dh2 < L * L ? a.y + Math.sqrt(L * L - dh2) : a.y + 0.2 * L;
+        const want = h.y - top;
+        if (f.planted || f.u > 0.85 || f.u < 0.1) need = Math.max(need, want); else need = Math.max(need, want - 0.08 * s);
+      }
+      need = clamp(need, 0, 0.5 * s);
+      this.drop = need > this.drop ? damp(this.drop, need, 40, dt) : damp(this.drop, need, 9, dt);
+      if (need - this.drop > 0.03) this.drop = need - 0.03;
+      p.hips.y -= this.drop;
+    } else this.drop = damp(this.drop, 0, 12, dt);
+
+    // ---- head and eyes: look where it is going, or at what it is told to
+    this.look(dt, st, sinF, cosF, vf, vs, moving);
+    const lookW = 1 - Math.max(this.wDive, this.wStun * 0.8, this.wClimb * 0.6, this.wLadder * 0.6);
+    p.neck.y += this.lookYaw * 0.33 * lookW; p.head.y += this.lookYaw * 0.5 * lookW; p.chest.y += this.lookYaw * 0.08 * lookW;
+    p.neck.x += this.lookPitch * 0.35 * lookW; p.head.x += this.lookPitch * 0.5 * lookW;
+    S.solve(p);
+    // the eyes: aimed on their own at `gaze`, else they lead the head a little
+    const id = this.rig.id;
+    let gy = this.lookYaw * 0.22 * lookW + (st.lookAt || moving ? 0 : this.glanceYaw * 0.5), gp = this.lookPitch * 0.2 * lookW;
+    const gz = st.gaze ?? null;
+    if (gz) {
+      const dx = gz.x - st.pos.x, dz = gz.z - st.pos.z, hp = S.wp[id.head];
+      _v.set(dx * cosF - dz * sinF - hp.x, gz.y - st.pos.y - hp.y - 0.05 * this.s, dx * sinF + dz * cosF - hp.z).applyQuaternion(_q.copy(S.wq[id.head]).invert());
+      gy = Math.atan2(_v.x, _v.z); gp = -Math.atan2(_v.y, Math.hypot(_v.x, _v.z));
+      if (Math.abs(gy) > 1.3) { gy = 0; gp = 0; }
+    }
+    const F = this.face;
+    F.update(dt, st.face ?? null, st.talk ?? 0, gy, gp);
+    for (const sd of SIDES) {
+      S.localQ[id['eye' + sd]].setFromEuler(_eu.set(F.eyePitch, F.eyeYaw, 0, 'YXZ'));
+      S.localQ[id['lid' + sd]].setFromAxisAngle(_v.set(1, 0, 0), F.lid);
+    }
+    S.localQ[id.jaw].setFromAxisAngle(_v.set(1, 0, 0), F.jaw);
+  }
+
+  // ------------------------------------------------------------ feet
+
+  private plantBoth(st: HeroState, gnd: (x: number, z: number) => number) {
+    const sinF = Math.sin(st.facing), cosF = Math.cos(st.facing);
+    for (const sd of SIDES) {
+      const f = this.feet[sd], rb = this.restBall[sd];
+      const bx = rb.x + 0.045 * this.s * f.sx, bz = rb.z - 0.02 * this.s * f.sx;
+      f.x = st.pos.x + cosF * bx + sinF * bz; f.z = st.pos.z - sinF * bx + cosF * bz;
+      f.y = gnd(f.x, f.z) + this.ballH; f.yaw = st.facing; f.planted = true; f.u = 1; f.stance = 0; f.slope = 0; f.pitch = 0;
+    }
+  }
+
+  private stepFeet(dt: number, st: HeroState, g: ReturnType<typeof gait>, moving: boolean, gnd: (x: number, z: number) => number) {
+    const sinF = Math.sin(st.facing), cosF = Math.cos(st.facing), s = this.s;
+    const vx = st.vel.x, vz = st.vel.z, speed = this.speed;
+    const prev = this.phase;
+    if (moving) this.phase = (this.phase + g.hz * dt) % 1;
+    for (const sd of SIDES) {
+      const f = this.feet[sd], off = sd === 'L' ? 0 : 0.5, rb = this.restBall[sd];
+      const p0 = (prev + off) % 1, p1 = (this.phase + off) % 1;
+      const ox = f.x, oz = f.z, wasPlanted = f.planted;
+      // where this foot wants to be set down
+      let tx: number, tz: number, left0 = 0;
+      if (moving) {
+        const left = (1 - p1) / g.hz; left0 = left; const half = (speed * g.duty) / g.hz / 2;
+        const side = rb.x * lerp(1, 0.42, g.run), dx = vx / speed, dz = vz / speed;
+        // a runner lands under the body and pushes off well behind it
+        const lead = left * speed + half + rb.z * 0.5 - 0.09 * g.run * s;
+        tx = st.pos.x + dx * lead + cosF * side; tz = st.pos.z + dz * lead - sinF * side;
+      } else {
+        // standing: feet a little wider than the hips, the right a touch ahead; wider still to fight
+        const stance = st.action || st.armed ? 1 : 0, wide = (0.045 + stance * 0.05) * s * f.sx, stag = -(0.02 + stance * 0.1) * s * f.sx;
+        tx = st.pos.x + cosF * (rb.x + wide) + sinF * (rb.z + stag); tz = st.pos.z - sinF * (rb.x + wide) + cosF * (rb.z + stag);
+      }
+      const other = this.feet[sd === 'L' ? 'R' : 'L'];
+      if (f.planted) {
+        f.stance += dt;
+        let lift = false;
+        if (moving) {
+          // the gait lifts it at the end of its stance; a foot left too far behind lifts early
+          lift = (p0 < g.duty && p1 >= g.duty) || (p1 >= g.duty && f.stance > 0.02 && Math.hypot(f.x - st.pos.x, f.z - st.pos.z) > 0.62 * s);
+          if (lift) { f.dur = Math.max(0.12, (1 - p1) / g.hz); f.lift = (lerp(0.07, 0.3, g.run) + (st.sprinting ? 0.08 : 0)) * s; }
+        } else if (other.planted || other.u > 0.7) {
+          const err = Math.hypot(f.x - tx, f.z - tz), yawErr = Math.abs(wrap(f.yaw - st.facing));
+          const oErr = Math.hypot(other.x - (2 * st.pos.x - tx), other.z - (2 * st.pos.z - tz));
+          lift = (err > 0.09 * s || yawErr > 0.45) && (err >= oErr * 0.6 || !other.planted || yawErr > 0.45);
+          if (lift && !other.planted) lift = other.u > 0.9;
+          if (lift) { f.dur = clamp(0.2 + err * 0.25, 0.2, 0.34); f.lift = clamp(0.03 + err * 0.12, 0.03, 0.09) * s; }
+        }
+        if (lift) { f.planted = false; f.u = 0; f.fx = f.x; f.fy = f.y; f.fz = f.z; f.fyaw = f.yaw; f.fslope = f.slope; f.ox = f.x - st.pos.x; f.oz = f.z - st.pos.z; }
+      }
+      if (!f.planted) {
+        f.u = Math.min(1, f.u + dt / f.dur);
+        f.tx = tx; f.tz = tz; f.ty = gnd(tx, tz) + this.ballH;
+        const rise = f.ty - f.fy, run = g.run * (moving ? 1 : 0);
+        // the swing is drawn from the body, not the ground: the foot trails, folds up behind, then comes
+        // through under the hips to where it will land. (Drawn across the ground it reached a stride ahead.)
+        const w = clamp((f.u - 0.12 * run) / (1 - 0.12 * run), 0, 1), e = w * w * (3 - 2 * w);
+        const lx = tx - left0 * vx - st.pos.x, lz = tz - left0 * vz - st.pos.z;
+        const trail = moving ? -0.1 * run * s * Math.sin(Math.PI * Math.min(1, f.u / 0.5)) / Math.max(speed, 1) : 0;
+        f.x = st.pos.x + lerp(f.ox, lx, e) + vx * trail; f.z = st.pos.z + lerp(f.oz, lz, e) + vz * trail;
+        // clear whatever is between: lift more when stepping up; a runner's heel peaks early, behind
+        const arc = Math.sin(Math.PI * Math.pow(f.u, rise > 0.04 ? 0.7 : lerp(0.9, 0.62, run)));
+        f.y = lerp(f.fy, f.ty, rise > 0 ? ss(0, 0.6, f.u) : ss(0.4, 1, f.u)) + (f.lift + Math.abs(rise) * 0.3) * arc;
+        f.yaw = f.fyaw + wrap(st.facing - f.fyaw) * e;
+        // heel up as it leaves, toes up before it lands
+        f.pitch = lerp(lerp(0.55, 1.0, run), 0, ss(0, 0.5, f.u)) * (moving ? 1 : 0.3) - lerp(0.3, 0.06, run) * ss(0.45, 0.8, f.u) * ss(1.02, 0.86, f.u) * (moving ? 1 : 0);
+        f.slope = f.fslope * (1 - e);
+        if (f.u >= 1) {
+          f.planted = true; f.stance = 0; f.x = f.tx; f.z = f.tz; f.y = f.ty; f.yaw = st.facing;
+          // lie along the ground, unless heel and toe are on different steps
+          const fx = Math.sin(f.yaw), fz = Math.cos(f.yaw), d = 0.1 * s;
+          const dy = gnd(f.x - fx * d * 1.6, f.z - fz * d * 1.6) - gnd(f.x + fx * d * 0.6, f.z + fz * d * 0.6);
+          f.slope = Math.abs(dy) < 0.1 * s ? Math.atan2(dy, d * 2.2) : 0;
+        }
+      } else {
+        // heel peels off late in the stance
+        const stanceLen = (g.duty / g.hz) || 1, k = moving ? clamp(f.stance / stanceLen, 0, 1.2) : 0;
+        f.pitch = lerp(0.45, 0.85, g.run) * ss(0.55, 1.05, k) * (moving ? 1 : 0);
+      }
+      f.slid = wasPlanted && f.planted ? Math.hypot(f.x - ox, f.z - oz) : 0;
+    }
+  }
+
+  /** A foot's world ball and heel lift, as an ankle target in person space. */
+  private footToPose(sd: Side, st: HeroState, sinF: number, cosF: number, p: Pose) {
+    const f = this.feet[sd], ft = p.foot(sd), rv = this.restVec[sd];
+    const yaw = wrap(f.yaw - st.facing) + f.sx * 0.13, pitch = f.pitch + f.slope;
+    const dx = f.x - st.pos.x, dz = f.z - st.pos.z;
+    const bx = dx * cosF - dz * sinF, bz = dx * sinF + dz * cosF;
+    let by = f.y - st.pos.y;
+    if (pitch < 0) by += 0.17 * this.s * Math.sin(-pitch); // toes up: the heel is what touches
+    const cp = Math.cos(pitch), sp = Math.sin(pitch), cy = Math.cos(yaw), sy = Math.sin(yaw);
+    const y1 = rv.y * cp - rv.z * sp, z1 = rv.y * sp + rv.z * cp;
+    ft.pos.set(bx - (rv.x * cy + z1 * sy), by - y1, bz - (-rv.x * sy + z1 * cy));
+    ft.pitch = pitch; ft.yaw = yaw; ft.roll = 0; ft.spread = 1;
+    ft.pole.set(Math.sin(yaw * 0.6) + f.sx * 0.1, 0.1, Math.cos(yaw * 0.6));
+  }
+
+  // ------------------------------------------------------------ poses
+
+  private poseAir(p: Pose, st: HeroState, vault: boolean) {
+    const S = this.S, vy = st.vel.y, up = ss(1.5, 7, vy), down = ss(-2, -11, vy), mid = 1 - up - down;
+    const t = this.t, flail = down * Math.min(1, this.airT * 0.7), fl = this.flip, tuck = Math.max(fl, vault ? 0.7 : 0);
+    p.hips.set(0, 0.03 * this.s * mid, 0);
+    p.hipsRot.set(0.16 * up - 0.1 * down + 0.5 * tuck, 0.12 * up, 0.03 * Math.sin(t * 5) * flail);
+    p.spine.set(0.1 * up - 0.06 * down + 0.3 * tuck, -0.06 * up, 0); p.chest.set(0.08 * up - 0.12 * down + 0.3 * tuck, -0.08 * up, 0);
+    p.neck.set(-0.1 * up + 0.12 * down, 0, 0); p.head.set(-0.12 * up + 0.2 * down - 0.2 * tuck, 0, 0);
+    p.shrugL = p.shrugR = 0.1 * down;
+    S.trunk(p);
+    // rising: one knee drives up, the other leg trails. falling: both reach for the ground
+    S.leg(p, 'L', 0.95 * up + 0.5 * mid + 0.28 * down + 0.9 * tuck + 0.08 * Math.sin(t * 6) * flail, 0.06 + 0.1 * down, 1.25 * up + 1.0 * mid + 0.5 * down + 1.2 * tuck);
+    S.leg(p, 'R', -0.3 * up + 0.15 * mid + 0.08 * down + 0.8 * tuck - 0.08 * Math.sin(t * 6) * flail, 0.06 + 0.12 * down, 0.45 * up + 0.75 * mid + 0.32 * down + 1.3 * tuck);
+    p.footL.pitch = 0.5 * up + 0.3 * mid + 0.1 * down; p.footR.pitch = 0.8 * up + 0.4 * mid + 0.1 * down; p.footL.yaw = p.footR.yaw = 0; p.footL.spread = p.footR.spread = 0;
+    S.arm(p, 'L', 0.9 * up + 0.2 * mid + 0.5 * down + 0.3 * Math.sin(t * 7) * flail, 0.25 + 0.5 * mid + 0.95 * down, 1.0 * up + 0.5 * mid + 0.45 * down, 0.3);
+    S.arm(p, 'R', -0.5 * up + 0.1 * mid + 0.4 * down - 0.3 * Math.sin(t * 7 + 1) * flail, 0.3 + 0.55 * mid + 1.0 * down, 0.7 * up + 0.5 * mid + 0.5 * down, 0.3);
+    p.handL.curl = p.handR.curl = 0.5 - 0.35 * down; p.handL.spread = p.handR.spread = down;
+  }
+
+  private poseDodge(p: Pose, vf: number, vs: number, speed: number) {
+    const S = this.S, s = this.s, df = speed > 0.1 ? vf / speed : 1, ds = speed > 0.1 ? vs / speed : 0;
+    p.hips.set(0, -0.3 * s, 0);
+    p.hipsRot.set(0.5 * df, 0, -0.45 * ds); p.spine.set(0.25 * df, 0, -0.15 * ds); p.chest.set(0.2 * df, 0, -0.1 * ds);
+    p.neck.set(-0.25 * df, 0, 0.1 * ds); p.head.set(-0.3 * df, 0, 0.1 * ds); p.shrugL = p.shrugR = 0.1;
+    S.trunk(p);
+    // lead leg folds under, the other trails long behind the dash
+    S.leg(p, 'L', 0.95 * df + 0.3, 0.1 + 0.5 * Math.max(0, ds), 1.5);
+    S.leg(p, 'R', -0.55 * df, 0.12 + 0.5 * Math.max(0, -ds), 0.35);
+    p.footL.pitch = 0.4; p.footR.pitch = 0.9; p.footL.yaw = p.footR.yaw = 0; p.footL.spread = p.footR.spread = 0;
+    S.arm(p, 'L', -0.7, 0.5, 0.5, 0); S.arm(p, 'R', 0.5, 0.25, 1.2, 0.5);
+    p.handL.curl = p.handR.curl = 0.5;
+  }
+
+  /** The hard landing: down on one knee with a hand to the ground, then up. */
+  private poseStun(p: Pose, ground: Pose) {
+    const S = this.S, s = this.s, u = ss(0.1, 0.0, this.stunT) * 0 + (1 - ss(0.18, 0.42, this.stunT));
+    p.copy(ground);
+    p.hips.y -= 0.4 * s * u; p.hips.z += 0.03 * s * u;
+    p.hipsRot.x += 0.5 * u; p.spine.x += 0.3 * u; p.chest.x += 0.25 * u; p.neck.x -= 0.1 * u; p.head.x += 0.2 * u;
+    S.trunk(p);
+    S.arm(this.tmp2.copy(p), 'L', 0.75, 0.2, 0.25, 0.2); p.handL.lerp(this.tmp2.handL, u);
+    S.arm(this.tmp2, 'R', -0.5, 0.6, 0.7, 0); p.handR.lerp(this.tmp2.handR, u);
+    p.handL.curl = lerp(p.handL.curl, 0.05, u); p.handL.spread = u;
+  }
+
+  private poseGlide(p: Pose, vf: number, vs: number, st: HeroState) {
+    const S = this.S, t = this.t, sway = Math.sin(t * 1.3) * 0.05, roll = clamp(-this.yawRate * 0.12 - vs * 0.02, -0.35, 0.35);
+    p.hips.set(0, 0, -0.03);
+    p.hipsRot.set(-0.1 + clamp(vf * 0.012, 0, 0.16), 0, roll + sway); p.spine.set(-0.04, 0, -roll * 0.3); p.chest.set(-0.08, 0, -roll * 0.3);
+    p.neck.set(0.05, 0, 0); p.head.set(0.12, 0, -roll * 0.3); p.shrugL = p.shrugR = 0.3;
+    S.trunk(p);
+    // both hands on the umbrella's shaft over the head; legs trail and swing
+    S.dirFromChest(_blade.set(0.03, 1, 0.1).normalize()); S.dirFromChest(_edge.set(0, 0, 1));
+    S.grip(p, 'R', S.fromChest(-0.07, 0.5, 0.16, _hp), _blade, _edge);
+    p.handR.pole.set(-0.8, -0.2, 0.3); p.handR.curl = 1; p.handR.thumb = 0.9;
+    p.handL.pos.copy(p.handR.pos).addScaledVector(_blade, -0.085); p.handL.pos.x += 0.02; p.handL.pole.set(0.8, -0.2, 0.3); p.handL.curl = 1; p.handL.thumb = 0.9; p.handL.rotW = 0;
+    S.leg(p, 'L', -0.08 + 0.1 * Math.sin(t * 1.3 + 1) - clamp(vf * 0.02, 0, 0.25), 0.05, 0.45 + 0.1 * Math.sin(t * 1.1));
+    S.leg(p, 'R', 0.2 + 0.1 * Math.sin(t * 1.3) - clamp(vf * 0.02, 0, 0.25), 0.04, 0.7 + 0.1 * Math.sin(t * 1.1 + 2));
+    p.footL.pitch = 0.6; p.footR.pitch = 0.5; p.footL.yaw = p.footR.yaw = 0; p.footL.spread = p.footR.spread = 0;
+    void st;
+  }
+
+  private poseDive(p: Pose, vs: number) {
+    const S = this.S, t = this.t, roll = clamp(-vs * 0.03 - this.yawRate * 0.1, -0.5, 0.5), sh = Math.sin(t * 11) * 0.012;
+    p.hips.set(0, 0.25 * this.s, 0);
+    p.hipsRot.set(1.32 + sh, 0, roll); p.spine.set(-0.06, 0, 0); p.chest.set(-0.1, 0, 0); p.neck.set(-0.3, 0, 0); p.head.set(-0.42, 0, 0);
+    p.shrugL = p.shrugR = 0.05;
+    S.trunk(p);
+    S.arm(p, 'L', -0.42 + sh * 3, 0.24, 0.12, 0); S.arm(p, 'R', -0.42 - sh * 3, 0.24, 0.12, 0);
+    p.handL.curl = p.handR.curl = 0.1; p.handL.spread = p.handR.spread = 0.2;
+    S.leg(p, 'L', -0.1 - sh * 2, 0.07, 0.12); S.leg(p, 'R', -0.05 + sh * 2, 0.07, 0.2);
+    p.footL.pitch = p.footR.pitch = 1.0; p.footL.yaw = p.footR.yaw = 0; p.footL.spread = p.footR.spread = 0;
+  }
+
+  /** Unit direction from the left shoulder to the hook's anchor, in person space. */
+  private aim(st: HeroState, sinF: number, cosF: number) {
+    const h = st.hookTarget;
+    if (!h) { _aim.set(0.1, 0.45, 0.9).normalize(); return; }
+    const dx = h.x - st.pos.x, dz = h.z - st.pos.z;
+    _aim.set(dx * cosF - dz * sinF - 0.18 * this.s, h.y - st.pos.y - 1.42 * this.s, dx * sinF + dz * cosF);
+    if (_aim.lengthSq() < 1e-6) _aim.set(0, 0.5, 1);
+    _aim.normalize();
+  }
+
+  private poseZip(p: Pose) {
+    const S = this.S, t = this.t, elev = Math.asin(clamp(_aim.y, -1, 1)), yaw = Math.atan2(_aim.x, Math.max(0.05, _aim.z));
+    p.hips.set(0, 0.1 * this.s, 0);
+    p.hipsRot.set(clamp((Math.PI / 2 - elev) * 0.62, 0, 1.1), yaw * 0.3, 0); p.spine.set(-0.08, yaw * 0.2 - 0.1, 0); p.chest.set(-0.12, yaw * 0.2 - 0.15, 0);
+    p.neck.set(-0.2, 0, 0); p.head.set(-0.25, 0.1, 0); p.shrugL = 0.3; p.shrugR = 0;
+    S.trunk(p);
+    p.handL.pos.copy(S.wp[this.rig.id.armL]).addScaledVector(_aim, (S.upper + S.fore) * 0.985);
+    p.handL.pole.set(0.6, -0.7, -0.2); p.handL.curl = 0.9; p.handL.thumb = 0.8; p.handL.rotW = 0;
+    S.arm(p, 'R', -0.6, 0.35, 0.45, 0); p.handR.curl = 0.5;
+    S.leg(p, 'L', 0.35 + 0.05 * Math.sin(t * 9), 0.06, 0.95); S.leg(p, 'R', -0.3 + 0.05 * Math.sin(t * 9 + 2), 0.08, 0.4);
+    p.footL.pitch = 0.5; p.footR.pitch = 0.95; p.footL.yaw = p.footR.yaw = 0; p.footL.spread = p.footR.spread = 0;
+  }
+
+  /** A limb's hold on a wall or ladder: fixed in the world, swapped for the next when the body has passed it. */
+  private hold(key: string, y: number, spacing: number, stagger: number, dt: number) {
+    let h = this.holds[key];
+    const k = Math.round((y - stagger) / spacing);
+    if (!h) h = this.holds[key] = { k, y: k * spacing + stagger, from: k * spacing + stagger, u: 1 };
+    if (k !== h.k) { h.from = this.holdY(h); h.k = k; h.y = k * spacing + stagger; h.u = 0; }
+    h.u = Math.min(1, h.u + dt / 0.2);
+    return h;
+  }
+  private holdY(h: { y: number; from: number; u: number }) { const e = h.u * h.u * (3 - 2 * h.u); return lerp(h.from, h.y, e); }
+
+  private poseClimb(p: Pose, st: HeroState, dt: number, ladder: boolean) {
+    const S = this.S, s = this.s, y = st.pos.y, sp = ladder ? 0.6 : 0.9, wallZ = (ladder ? 0.4 : 0.36) * s;
+    const hl = this.hold('hl' + ladder, y + 1.62 * s, sp, 0, dt), hr = this.hold('hr' + ladder, y + 1.62 * s, sp, sp / 2, dt);
+    const fl = this.hold('fl' + ladder, y + 0.32 * s, sp, sp / 2, dt), fr = this.hold('fr' + ladder, y + 0.32 * s, sp, 0, dt);
+    const sway = (this.holdY(hl) - this.holdY(hr)) / sp;
+    p.hips.set(sway * 0.035 * s, -0.06 * s, (ladder ? 0.1 : 0.13) * s);
+    p.hipsRot.set(ladder ? 0.05 : 0.1, 0, sway * 0.08); p.spine.set(0.02, -sway * 0.1, -sway * 0.05); p.chest.set(-0.05, -sway * 0.12, -sway * 0.05);
+    p.neck.set(-0.2, 0, 0); p.head.set(-0.25, 0, 0); p.shrugL = p.shrugR = 0.15;
+    const hx = (ladder ? 0.17 : 0.26) * s, fx = (ladder ? 0.11 : 0.2) * s;
+    const arc = (h: { u: number }) => Math.sin(h.u * Math.PI) * 0.09 * s;
+    p.handL.pos.set(hx, this.holdY(hl) - y, wallZ - arc(hl)); p.handR.pos.set(-hx, this.holdY(hr) - y, wallZ - arc(hr));
+    p.handL.pole.set(0.7, -0.6, -0.35); p.handR.pole.set(-0.7, -0.6, -0.35);
+    p.handL.curl = hl.u < 1 ? 0.3 : 0.95; p.handR.curl = hr.u < 1 ? 0.3 : 0.95; p.handL.rotW = p.handR.rotW = 0; p.handL.thumb = p.handR.thumb = 0.7;
+    const rv = this.restVec.L, toe = (ladder ? 0.3 : 0.31) * s;
+    p.footL.pos.set(fx, this.holdY(fl) - y - rv.y, toe - rv.z - arc(fl)); p.footR.pos.set(-fx, this.holdY(fr) - y - rv.y, toe - rv.z - arc(fr));
+    p.footL.pole.set(ladder ? 0.25 : 0.7, 0.2, 1); p.footR.pole.set(ladder ? -0.25 : -0.7, 0.2, 1);
+    p.footL.pitch = p.footR.pitch = ladder ? 0.05 : 0.35; p.footL.yaw = ladder ? 0 : 0.4; p.footR.yaw = ladder ? 0 : -0.4; p.footL.spread = p.footR.spread = 0;
+    void S;
+  }
+
+  private look(dt: number, st: HeroState, sinF: number, cosF: number, vf: number, vs: number, moving: boolean) {
+    let yaw = 0, pitch = 0;
+    if (st.lookAt) {
+      const dx = st.lookAt.x - st.pos.x, dz = st.lookAt.z - st.pos.z, dy = st.lookAt.y - (st.pos.y + 1.62 * this.s);
+      const px = dx * cosF - dz * sinF, pz = dx * sinF + dz * cosF;
+      yaw = Math.atan2(px, pz); pitch = -Math.atan2(dy, Math.hypot(px, pz));
+      if (Math.abs(yaw) > 2.2) yaw = 0;
+    } else if (moving) {
+      yaw = clamp(Math.atan2(vs, Math.max(0.2, vf)) * 0.6 + this.yawRate * 0.14, -0.8, 0.8);
+    } else {
+      this.glanceT -= dt;
+      if (this.glanceT < 0) { this.glanceT = 1.5 + this.r() * 3.5; this.glanceYaw = (this.r() - 0.5) * 0.7; this.glancePitch = (this.r() - 0.4) * 0.16; }
+      yaw = this.glanceYaw; pitch = this.glancePitch;
+    }
+    this.lookYaw = damp(this.lookYaw, clamp(yaw, -1.25, 1.25), 6, dt);
+    this.lookPitch = damp(this.lookPitch, clamp(pitch, -0.6, 0.6), 6, dt);
+  }
+}
+
+import { Euler } from 'three/webgpu';
+const _eu = new Euler();
+void _w;

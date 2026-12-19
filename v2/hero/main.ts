@@ -1,13 +1,17 @@
 // The Courier's viewer: turntable, every animation by button, fixed cameras,
 // and a capture mode that shoots the round's stills, strips and clips.
-//   ?tier=hero|heroPhone|npc|npcPhone   ?gl=1 (WebGL2 backend)   ?studio=1   ?cap=<job>&tag=<round>
+//   ?tier=hero|heroPhone|npc|npcPhone   ?gl=1 (WebGL2 backend)   ?studio=1   ?anim=<scenario>
+//   ?cap=<job>&tag=<round>   (jobs: stills, strips, clip, round; see capture.mjs)
 import * as THREE from 'three/webgpu';
 import { pass, renderOutput } from 'three/tsl';
 import { bloom } from 'three/addons/tsl/display/BloomNode.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { buildStage } from './stage';
-import { create } from '../src/hero/hero';
-import { COURIER, type Tier } from '../src/hero/params';
+import { buildStage, ground } from './stage';
+import { Driver, SCENARIOS, type Scenario } from './driver';
+import { create, type Hero } from '../src/hero/hero';
+import type { Tier } from '../src/hero/params';
+import { CAST } from './cast';
+import { makeCrowd } from './crowd';
 
 const q = new URLSearchParams(location.search);
 const tier = (q.get('tier') ?? 'hero') as Tier;
@@ -18,7 +22,6 @@ const renderer = new THREE.WebGPURenderer({ canvas, antialias: false, forceWebGL
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setSize(innerWidth, innerHeight, false);
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 await renderer.init();
 
 const stage = buildStage();
@@ -44,12 +47,38 @@ pipeline.outputNode = renderOutput(hdr.add(bloom(hdr, 0.35, 0.5, 1.2)), THREE.AC
 renderer.toneMappingExposure = 1;
 
 const t0 = performance.now();
-const hero = create(COURIER, 1, tier);
+const variant = q.get('variant') ?? '';
+const role = CAST[q.get('who') ?? 'courier'] ?? CAST.courier;
+const outfit = structuredClone(role.outfit);
+if (q.get('nohat') === '1') outfit.hat = null;
+if (q.get('noscarf') === '1') outfit.scarf = null;
+const hero: Hero = create(role.params, role.seed, tier, { outfit });
+void variant;
 const buildMs = performance.now() - t0;
 scene.add(hero.group);
-if (q.get('studio') === '1') stage.setStudio(true);
+hero.ground = (x, z) => ground(x, z);
+let studio = q.get('studio') === '1';
+stage.setStudio(studio);
 
-// ---- fixed cameras, the same every round. The hero stands at the origin facing +Z.
+const driver = new Driver();
+driver.set((q.get('anim') as Scenario) ?? 'idle');
+const crowd = makeCrowd(scene, tier.endsWith('Phone') ? 'npcPhone' : 'npc');
+
+/** Advance the world by dt, in the fixed steps the game uses. */
+function sim(dt: number) {
+  driver.step(dt);
+  hero.update(dt, driver.st);
+  crowd.update(dt);
+  // the key light and its shadow follow the figure, as the game's will
+  const p = hero.group.position, L = stage.lights;
+  L.key.position.set(p.x + 3.5, p.y + 7.5, p.z + 5.5); L.key.target.position.set(p.x, p.y + 1, p.z);
+  L.rimA.position.set(p.x - 5, p.y + 3.8, p.z - 6.5); L.rimA.target.position.set(p.x, p.y + 1.2, p.z);
+  L.rimB.position.set(p.x + 6, p.y + 4.5, p.z - 5); L.rimB.target.position.set(p.x, p.y + 1.2, p.z);
+  L.fill.position.set(p.x - 2.6, p.y + 1.7, p.z + 3.4);
+}
+function advance(seconds: number) { for (let i = 0, n = Math.round(seconds * 60); i < n; i++) sim(1 / 60); }
+
+// ---- fixed cameras, the same every round, placed from the hero's feet. The hero faces +Z.
 export interface ViewSpec { pos: [number, number, number]; at: [number, number, number]; fov: number; w: number; h: number }
 const followWide = (): ViewSpec => { const p = -0.1, b = 4.3 * 1.028; return { pos: [-0.62, 1.5 - Math.sin(p) * b, -Math.cos(p) * b], at: [-0.62, 1.5 + Math.sin(p) * 10, Math.cos(p) * 10], fov: 52, w: 1440, h: 900 }; };
 const followTall = (): ViewSpec => { const p = -0.1, b = 5.1 * 1.028; return { pos: [0, 1.72 - Math.sin(p) * b, -Math.cos(p) * b], at: [0, 1.72 + Math.sin(p) * 10, Math.cos(p) * 10], fov: 74, w: 402 * 2, h: 874 * 2 }; };
@@ -60,19 +89,40 @@ export const VIEWS: Record<string, ViewSpec> = {
   right: { pos: [-5, 1.02, 0], at: [0, 1.02, 0], fov: 28, w: 800, h: 1100 },
   threeq: { pos: [2.9, 1.5, 3.9], at: [0, 1.02, 0], fov: 28, w: 800, h: 1100 },
   top: { pos: [0, 6.5, 0.01], at: [0, 1, 0], fov: 22, w: 800, h: 800 },
-  face: { pos: [0.1, 1.61, 0.78], at: [0, 1.645, 0.06], fov: 22, w: 1000, h: 1000 },
+  face: { pos: [0.1, 1.6, 0.8], at: [0, 1.625, 0.06], fov: 22, w: 1000, h: 1000 },
+  faceSide: { pos: [0.8, 1.62, 0.1], at: [0, 1.625, 0.03], fov: 22, w: 1000, h: 1000 },
+  face34: { pos: [0.5, 1.64, 0.64], at: [0, 1.625, 0.04], fov: 22, w: 1000, h: 1000 },
   gear: { pos: [-0.75, 1.12, 0.85], at: [-0.12, 0.98, 0.02], fov: 30, w: 1000, h: 1000 },
+  bust: { pos: [1.1, 1.52, 2.0], at: [0, 1.4, 0], fov: 28, w: 900, h: 900 },
+  backq: { pos: [-2.4, 1.5, -4.2], at: [0, 1.02, 0], fov: 28, w: 800, h: 1100 },
   followWide: followWide(),
   followTall: followTall(),
+  // for strips: square on to the action, wide enough for a lunge or a jump
+  side: { pos: [6.5, 1.05, 0.2], at: [0, 1.05, 0.2], fov: 26, w: 560, h: 620 },
+  sideTall: { pos: [11, 2.2, 0.5], at: [0, 2.2, 0.5], fov: 26, w: 560, h: 620 },
+  behind: { pos: [-0.8, 1.9, -5.2], at: [0, 1.0, 0.4], fov: 30, w: 560, h: 620 },
+  frontq: { pos: [-2.6, 1.5, 4.6], at: [0, 1.05, 0], fov: 30, w: 560, h: 620 },
 };
 
-function applyView(v: ViewSpec) {
-  camera.fov = v.fov; camera.aspect = v.w / v.h;
-  camera.position.set(...v.pos); camera.up.set(0, 1, 0);
+const origin = new THREE.Vector3();
+let originY = 0;
+/** The point cameras are placed from: under the hero, on the ground unless it is hanging off something. */
+function setOrigin(snap = false) {
+  const s = driver.st, hang = s.mode === 'climb' || s.mode === 'ladder' || s.mode === 'zip' || s.mode === 'vault' || s.mode === 'glide' || s.mode === 'dive';
+  const y = hang ? s.pos.y : s.grounded ? hero.group.position.y : ground(s.pos.x, s.pos.z);
+  originY = snap ? y : originY + (y - originY) * 0.2;
+  origin.set(s.pos.x, originY, s.pos.z);
+}
+function applyView(v0: ViewSpec, keepAspect = false) {
+  // close views are written for a 1.75 m person: move them with this one's head
+  const dy = v0.at[1] > 1.3 && v0.fov < 29 && Math.abs(v0.pos[2]) < 2.5 ? hero.rig.m.headY - 1.608 : 0;
+  const v = dy ? { ...v0, pos: [v0.pos[0], v0.pos[1] + dy, v0.pos[2]] as [number, number, number], at: [v0.at[0], v0.at[1] + dy, v0.at[2]] as [number, number, number] } : v0;
+  camera.fov = v.fov; if (!keepAspect) camera.aspect = v.w / v.h;
+  camera.position.set(v.pos[0] + origin.x, v.pos[1] + origin.y, v.pos[2] + origin.z); camera.up.set(0, 1, 0);
   if (Math.abs(v.pos[0] - v.at[0]) + Math.abs(v.pos[2] - v.at[2]) < 0.05) camera.up.set(0, 0, 1);
-  camera.lookAt(...v.at);
+  camera.lookAt(v.at[0] + origin.x, v.at[1] + origin.y, v.at[2] + origin.z);
   camera.updateProjectionMatrix(); camera.updateMatrixWorld();
-  controls.target.set(...v.at);
+  controls.target.set(v.at[0] + origin.x, v.at[1] + origin.y, v.at[2] + origin.z);
 }
 
 let paused = false;
@@ -89,60 +139,181 @@ function frameStats() {
 }
 
 const grab = new OffscreenCanvas(4, 4);
-/** Copy the frame just drawn (in this same task, before it is presented) and post it as a JPEG. */
-async function save(name: string, quality = 0.9) {
-  grab.width = canvas.width; grab.height = canvas.height;
-  grab.getContext('2d')!.drawImage(canvas, 0, 0);
-  const blob = await grab.convertToBlob({ type: 'image/jpeg', quality });
+function size(w: number, h: number) {
+  renderer.setPixelRatio(1); renderer.setSize(w, h, false);
+  canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+}
+async function post(name: string, c: OffscreenCanvas, quality = 0.9) {
+  const blob = await c.convertToBlob({ type: 'image/jpeg', quality });
   await fetch('/__shot/' + name, { method: 'POST', body: blob });
 }
+/**
+ * Draw the frame into a texture and read that back: what is saved is the frame just drawn, whatever the
+ * browser is doing with the canvas. (Copying the canvas itself returned the frame before, now and then.)
+ */
+let rt: THREE.RenderTarget | null = null;
+async function draw(into: OffscreenCanvas, x = 0, y = 0) {
+  const w = canvas.width, h = canvas.height;
+  if (!rt || rt.width !== w || rt.height !== h) { rt?.dispose(); rt = new THREE.RenderTarget(w, h, { depthBuffer: false }); }
+  // a pass draws once per frame id: without this a second shot in the same browser frame repeats the first
+  (renderer as any)._nodes.nodeFrame.update();
+  renderer.info.reset();
+  renderer.setRenderTarget(rt);
+  pipeline.render();
+  renderer.setRenderTarget(null);
+  const px = await renderer.readRenderTargetPixelsAsync(rt, 0, 0, w, h);
+  into.getContext('2d')!.putImageData(new ImageData(new Uint8ClampedArray(px.buffer as ArrayBuffer, px.byteOffset, w * h * 4), w, h), x, y);
+}
 
-/** Shoot one fixed view to shots/<name>.jpg. */
+/** Shoot one fixed view to shots/<name>. */
 async function shoot(name: string, view: string) {
   const v = VIEWS[view];
-  renderer.setPixelRatio(1); renderer.setSize(v.w, v.h, false);
-  canvas.style.width = v.w + 'px'; canvas.style.height = v.h + 'px';
-  applyView(v);
-  pipeline.render();
-  await save(name);
+  size(v.w, v.h); applyView(v);
+  grab.width = v.w; grab.height = v.h;
+  await draw(grab);
+  await post(name, grab);
+}
+
+/** Bench: mean and worst CPU ms of hero.update over a run with a sword chain. */
+function bench() {
+  driver.set('swordrun'); advance(1);
+  let sum = 0, worst = 0; const n = 600;
+  for (let i = 0; i < n; i++) { sim(1 / 60); sum += hero.lastMs; worst = Math.max(worst, hero.lastMs); }
+  return { updateMs: +(sum / n).toFixed(3), worstMs: +worst.toFixed(3) };
 }
 
 const api = {
-  hero, stage, renderer, scene, camera, VIEWS, shoot, frameStats,
+  hero, stage, renderer, scene, camera, VIEWS, shoot, frameStats, driver, bench, advance,
+  /** Faces: the same close-up under a row of expressions and mouth shapes. */
+  async faces(tag: string, view = 'face') {
+    const v = VIEWS[view], poses: [string, any][] = [['rest', {}], ['aa', { jaw: 0.8 }], ['ee', { jaw: 0.25, wide: 1 }], ['oo', { jaw: 0.3, round: 1 }], ['mbp', { press: 1 }], ['fv', { fv: 1, jaw: 0.1 }], ['smile', { smile: 1 }], ['angry', { browDown: 1, frown: 0.6, squint: 0.5 }], ['worry', { browSad: 1, frown: 0.4 }], ['surprise', { browUp: 1, wideEyes: 1, jaw: 0.4 }]];
+    driver.set('idle'); advance(2); setOrigin(true); size(500, 500);
+    const sheet = new OffscreenCanvas(2500, 1000);
+    for (let i = 0; i < poses.length; i++) {
+      driver.st.face = { ...poses[i][1], shut: 0 }; driver.st.gaze = { x: origin.x + v.pos[0], y: origin.y + v.pos[1], z: origin.z + v.pos[2] };
+      advance(0.5); applyView(v);
+      await draw(sheet, (i % 5) * 500, Math.floor(i / 5) * 500);
+    }
+    driver.st.face = null; driver.st.gaze = null;
+    await post(`${tag}/faces-${view}.jpg`, sheet, 0.9);
+  },
   done: false as boolean | string,
-  info: () => ({ heroTris: hero.triangles, bones: hero.bones.length, buildMs: Math.round(buildMs), ...frameStats() }),
-  async stills(tag: string, views = Object.keys(VIEWS)) {
-    paused = true;
-    for (const v of views) await shoot(`${tag}/${v}.jpg`, v);
-    paused = false; canvas.style.width = canvas.style.height = ''; resize();
+  stats: {} as Record<string, unknown>,
+  info: () => ({ tier, heroTris: hero.triangles, bones: hero.bones.length, buildMs: Math.round(buildMs), ...frameStats(), ...api.stats }),
+  begin() { paused = true; },
+  end() { paused = false; canvas.style.width = canvas.style.height = ''; resize(); },
+  /** The fixed cameras on the idle stance. */
+  async stills(tag: string, views = ['front', 'back', 'left', 'right', 'threeq', 'backq', 'top', 'face', 'bust', 'gear', 'followWide', 'followTall'], scenario: Scenario = 'idle', warm = 3) {
+    driver.set(scenario); advance(warm); setOrigin(true);
+    for (const v of views) {
+      // close on the face the eyes and head find the lens
+      const close = v.startsWith('face') || v === 'bust', c = VIEWS[v].pos;
+      driver.st.lookAt = driver.st.gaze = close ? { x: origin.x + c[0], y: origin.y + c[1], z: origin.z + c[2] } : null;
+      if (close) advance(0.8);
+      await shoot(`${tag}/${v}.jpg`, v);
+    }
+    driver.st.lookAt = driver.st.gaze = null;
+    api.stats = { ...api.stats, ...frameStats() };
+  },
+  /** One movement as a row of frames, the camera travelling with the body. */
+  async strip(tag: string, scenario: Scenario, view = 'side', n = 10, every = 4, warm = 1.5, name = scenario as string) {
+    const v = VIEWS[view];
+    driver.set(scenario); advance(warm); setOrigin(true);
+    size(v.w, v.h);
+    const sheet = new OffscreenCanvas(v.w * Math.min(n, 5), v.h * Math.ceil(n / 5));
+    for (let i = 0; i < n; i++) {
+      setOrigin(true); applyView(v);
+      await draw(sheet, (i % 5) * v.w, Math.floor(i / 5) * v.h);
+      for (let k = 0; k < every; k++) sim(1 / 60);
+    }
+    await post(`${tag}/strip-${name}.jpg`, sheet, 0.86);
+  },
+  /** A clip, frame by frame at a fixed step: frames land in shots/frames/ for ffmpeg. */
+  async clip(tag: string, scenario: Scenario = 'reel', seconds = 9, w = 1280, h = 720, fps = 30) {
+    driver.set(scenario); advance(0.5); driver.set(scenario); advance(1 / 60); setOrigin(true);
+    size(w, h); grab.width = w; grab.height = h;
+    const eye = new THREE.Vector3(), at = new THREE.Vector3(), follow = new THREE.Vector3().copy(origin);
+    for (let i = 0; i < seconds * fps; i++) {
+      const t = i / fps;
+      setOrigin(); follow.lerp(origin, 0.25);
+      // from behind at game distance, round the side, to the front for the sword
+      const u = THREE.MathUtils.smoothstep(t, 2.0, 6.2), a = -0.15 + u * 2.55, d = 4.6 - 0.9 * u;
+      eye.set(follow.x + Math.sin(a) * d - 0.5 * Math.cos(a) * (1 - u), follow.y + 1.55 - 0.25 * u, follow.z - Math.cos(a) * d);
+      at.set(follow.x, follow.y + 1.1, follow.z);
+      camera.fov = 46; camera.aspect = w / h; camera.position.copy(eye); camera.up.set(0, 1, 0); camera.lookAt(at); camera.updateProjectionMatrix();
+      await draw(grab);
+      await post(`frames/${tag}-${String(i).padStart(4, '0')}.jpg`, grab, 0.93);
+      for (let k = 0; k < 60 / fps; k++) sim(1 / 60);
+    }
   },
 };
 (window as any).__hero = api;
 
-for (const name of Object.keys(VIEWS)) {
+// ---- buttons
+let turntable = false, camView: string | null = null, slow = 1;
+const button = (label: string, fn: (b: HTMLButtonElement) => void, group?: string) => {
   const b = document.createElement('button');
-  b.textContent = name;
-  b.onclick = () => { applyView(VIEWS[name]); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); };
-  ui.appendChild(b);
-}
+  b.textContent = label; if (group) b.dataset.group = group;
+  b.onclick = () => fn(b);
+  ui.appendChild(b); return b;
+};
+const label = (t: string) => { const s = document.createElement('span'); s.textContent = t; ui.appendChild(s); };
+const pick = (b: HTMLButtonElement) => { ui.querySelectorAll(`button[data-group="${b.dataset.group}"]`).forEach((o) => o.classList.remove('on')); b.classList.add('on'); };
+label('move');
+for (const name of SCENARIOS) { const b = button(name, (b) => { driver.set(name); pick(b); }, 'anim'); if (name === driver.name) b.classList.add('on'); }
+label('camera');
+button('orbit', (b) => { camView = null; pick(b); }, 'cam').classList.add('on');
+for (const name of ['followWide', 'followTall', 'face', 'gear', 'front', 'back', 'left', 'threeq']) button(name, (b) => { camView = name; pick(b); if (name === 'face' || name === 'gear') { setOrigin(true); applyView(VIEWS[name], true); camView = null; } }, 'cam');
+label('show');
+button('turntable', (b) => { turntable = !turntable; b.classList.toggle('on', turntable); });
+button('studio light', (b) => { studio = !studio; stage.setStudio(studio); b.classList.toggle('on', studio); }).classList.toggle('on', studio);
+button('crowd of 12', (b) => { crowd.show(!crowd.visible); b.classList.toggle('on', crowd.visible); });
+button('slow', (b) => { slow = slow === 1 ? 0.25 : 1; b.classList.toggle('on', slow !== 1); });
+if (q.get('crowd') === '1') crowd.show(true);
 
-const clock = new THREE.Clock();
+let last = performance.now(), msAvg = 0;
+const prevOrigin = new THREE.Vector3();
+setOrigin(true); prevOrigin.copy(origin);
 renderer.setAnimationLoop(() => {
   if (paused) return;
-  const dt = Math.min(0.05, clock.getDelta());
-  hero.update(dt, 0);
-  controls.update();
+  const now = performance.now(), dt = Math.min(0.05, (now - last) / 1000) * slow; last = now;
+  sim(dt);
+  msAvg += (hero.lastMs - msAvg) * 0.05;
+  setOrigin(driver.teleported); driver.teleported = false;
+  if (camView) applyView(VIEWS[camView], true);
+  else {
+    // the orbit camera rides along with the body
+    camera.position.add(origin).sub(prevOrigin); controls.target.add(origin).sub(prevOrigin);
+    if (turntable) { const a = dt * 0.5, o = camera.position.clone().sub(controls.target); o.applyAxisAngle(THREE.Object3D.DEFAULT_UP, a); camera.position.copy(controls.target).add(o); }
+    controls.update();
+  }
+  prevOrigin.copy(origin);
   renderer.info.reset();
   pipeline.render();
   const s = frameStats();
-  hud.textContent = `Courier  tier ${tier}  ${hero.triangles} tris  ${hero.bones.length} bones  build ${buildMs.toFixed(0)} ms\nframe ${s.draws} draws  ${s.tris} tris`;
+  hud.textContent = `Courier  tier ${tier}  ${hero.triangles} tris  ${hero.bones.length} bones  build ${buildMs.toFixed(0)} ms\nframe ${s.draws} draws  ${s.tris} tris   hero update ${msAvg.toFixed(2)} ms\n${driver.name}  ${Math.hypot(driver.st.vel.x, driver.st.vel.z).toFixed(1)} m/s  ${driver.st.mode}`;
 });
 
 const job = q.get('cap');
 if (job) {
   const tag = q.get('tag') ?? 'r0';
+  const STRIPS: [Scenario, string, number, number, number][] = [
+    ['idle', 'frontq', 10, 30, 1], ['walk', 'side', 10, 5, 2], ['run', 'side', 10, 3, 2], ['sprint', 'side', 10, 2, 2], ['startstop', 'side', 10, 9, 1.2], ['turn', 'frontq', 10, 6, 1.5],
+    ['jump', 'sideTall', 10, 6, 1.5], ['hardland', 'side', 10, 4, 1.02], ['dive', 'sideTall', 5, 8, 1], ['glide', 'sideTall', 5, 12, 1], ['dodge', 'side', 10, 3, 1.45],
+    ['climb', 'behind', 5, 9, 1], ['ladder', 'behind', 5, 6, 1], ['hook', 'sideTall', 10, 6, 0.45], ['sword', 'frontq', 20, 3, 0.42], ['sword', 'side', 20, 3, 0.42], ['swordrun', 'side', 10, 4, 0.42],
+    ['stairs', 'side', 10, 8, 1.3], ['ramp', 'side', 10, 6, 1.2], ['run', 'behind', 10, 3, 2],
+  ];
   try {
-    if (job === 'stills') await api.stills(tag);
+    api.begin();
+    if (job === 'stills' || job === 'round') await api.stills(tag, q.get('views')?.split(',') ?? undefined);
+    if (job === 'strips' || job === 'round') {
+      const only = q.get('only')?.split(',');
+      for (const [sc, view, n, every, warm] of STRIPS) if (!only || only.includes(sc)) await api.strip(tag, sc, view, n, every, warm, view === 'side' || view === 'sideTall' || (sc !== 'sword' && sc !== 'run') ? sc : `${sc}-${view}`);
+    }
+    if (job === 'faces') { await api.faces(tag, 'face'); await api.faces(tag, 'face34'); }
+    if (job === 'clip') await api.clip(tag, (q.get('anim') as Scenario) ?? 'reel', +(q.get('secs') ?? 9), +(q.get('w') ?? 1280), +(q.get('h') ?? 720));
+    if (job === 'bench' || job === 'round') api.stats = { ...api.stats, ...bench() };
+    api.end();
     api.done = true;
-  } catch (e) { api.done = 'error: ' + (e as Error).message; }
+  } catch (e) { api.done = 'error: ' + (e as Error).message + '\n' + (e as Error).stack; }
 }

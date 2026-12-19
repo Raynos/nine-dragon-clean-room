@@ -23,11 +23,11 @@ export interface Outfit {
 }
 
 export const COURIER_OUTFIT: Outfit = {
-  coat: { col: [0.028, 0.045, 0.105], trim: [0.42, 0.035, 0.03], hem: 0.34, flare: 0.14, sleeve: 1.5, sash: [0.4, 0.035, 0.03], belt: [0.09, 0.05, 0.028] },
+  coat: { col: [0.017, 0.026, 0.06], trim: [0.3, 0.03, 0.026], hem: 0.455, flare: 0.15, sleeve: 1.5, sash: [0.3, 0.03, 0.026], belt: [0.09, 0.05, 0.028] },
   trousers: [0.022, 0.026, 0.038],
   boots: { col: [0.03, 0.024, 0.02], top: 1.1, sole: 0.024 },
   bracers: [0.075, 0.042, 0.024],
-  scarf: { col: [0.5, 0.045, 0.035], tail: 0.66 },
+  scarf: { col: [0.3, 0.032, 0.027], tail: 0.86 },
   hat: { col: [0.52, 0.39, 0.2], radius: 0.275, height: 0.14 },
   sword: true, hook: true,
   hair: { col: [0.012, 0.011, 0.012], style: 'bun' },
@@ -147,7 +147,7 @@ export function coatUpper(W: Wardrobe) {
   for (let i = 1; i <= n2; i++) ys.push(lerp(shTop, neckTop, i / n2));
   const rings = ys.map((y) => coatRing(B, y));
   // a stand collar with a turned edge
-  rings.push(coatRing(B, neckTop + 0.03 * s, 0.004 * s), coatRing(B, neckTop + 0.032 * s, -0.002 * s), coatRing(B, neckTop, -0.004 * s));
+  rings.push(coatRing(B, neckTop + 0.012 * s, 0.004 * s), coatRing(B, neckTop + 0.014 * s, -0.002 * s), coatRing(B, neckTop - 0.01 * s, -0.004 * s));
   g.tube(rings, Math.round(34 * B.q), {
     mat: MAT.cloth, skin: (_r, _i, _a, p, o) => B.torsoSkin(p, o), col: flat(c.col),
     disp: (r, _i, a) => {
@@ -161,7 +161,7 @@ export function coatUpper(W: Wardrobe) {
   const m1 = g.mark(), nt = Math.round(18 * B.q), wd = 0.02 * s, p = new Vector3(), sk = new Skin();
   const base = g.verts;
   for (let i = 0; i <= nt; i++) {
-    const t = i / nt, y = lerp(neckTop + 0.02 * s, yb - 0.02 * s, t), a0 = lerp(0.62, -0.5, Math.pow(t, 0.75));
+    const t = i / nt, y = lerp(neckTop - 0.012 * s, yb - 0.02 * s, t), a0 = lerp(0.62, -0.5, Math.pow(t, 0.75));
     const ring = coatRing(B, y), r = Math.hypot(ring.rx, ring.rz), da = wd / r;
     for (const [k, lift] of [[-1.25, 0.0005], [-1, 0.0035], [1, 0.0035], [1.25, 0.0005]] as const) {
       g.ringPoint(ring, a0 + k * da, lift * s, p);
@@ -177,7 +177,7 @@ export function sleeves(W: Wardrobe) {
   const { B, gear: g } = W, s = B.s, c = W.out.coat, end = c.sleeve;
   for (const sd of ['L', 'R'] as const) {
     const m0 = g.mark(), seed = sd === 'L' ? 21 : 23;
-    const grow = (t: number) => spl([[-0.06, 0.02], [0.1, 0.026], [0.4, 0.036], [0.85, 0.04], [1.05, 0.042], [end - 0.22, 0.05], [end - 0.08, 0.04], [end, 0.012]], t) * s;
+    const grow = (t: number) => spl([[-0.06, 0.006], [0.1, 0.013], [0.4, 0.022], [0.85, 0.027], [1.05, 0.03], [end - 0.22, 0.04], [end - 0.08, 0.034], [end, 0.012]], t) * s;
     const sts = stations(-0.04, end, Math.round(14 * B.q));
     const rings = sts.map((t) => B.limbRing('arm', sd, t, grow(t)));
     // the cuff turns in
@@ -337,7 +337,7 @@ export function scarf(W: Wardrobe) {
   const { B, gear: g, sim, cloth } = W, M = B.rig.m, s = B.s, sc = W.out.scarf!, id = B.rig.id;
   const hero = B.q > 0.8;
   // two coils round the neck, resting on the shoulders
-  for (const [k, coil] of [[0, { rx: 0.108, rz: 0.1, y: 0.03, tilt: 0.034, r: 0.05, rv: 0.04, z: -0.014 }], [1, { rx: 0.086, rz: 0.085, y: 0.082, tilt: 0.022, r: 0.04, rv: 0.034, z: -0.012 }]] as const) {
+  for (const [k, coil] of [[0, { rx: 0.112, rz: 0.102, y: -0.008, tilt: 0.046, r: 0.05, rv: 0.038, z: -0.012 }], [1, { rx: 0.09, rz: 0.088, y: 0.03, tilt: 0.05, r: 0.04, rv: 0.03, z: -0.014 }]] as const) {
     const m0 = g.mark(), n = Math.round(28 * B.q), rings: Ring[] = [];
     for (let i = 0; i <= n; i++) {
       const ph = (i / n) * Math.PI * 2 + k * 0.7;
@@ -354,30 +354,37 @@ export function scarf(W: Wardrobe) {
     g.smooth(m0);
   }
   if (sc.tail <= 0) return;
-  // the long tail down the back, from the left of the nape
-  const cols = 4, rows = hero ? 9 : 6, rest = new Float32Array(cols * rows * 3);
+  // the long tail down the back, from the left of the nape: bunched where it leaves the wrap, opening
+  // into a wide fall with deep folds, hanging off toward the left hip
+  const cols = 5, rows = hero ? 10 : 6, rest = new Float32Array(cols * rows * 3);
   for (let r = 0; r < rows; r++) {
-    const t = r / (rows - 1), y = M.neckY + 0.035 * s - sc.tail * s * t, tor = B.torso(Math.max(y, B.waistY - 0.1));
-    const back = -(tor.b - tor.cz) - (0.028 + 0.03 * ss(0, 0.2, t) * ss(0.5, 0.2, t)) * s - Math.max(0, B.waistY + 0.02 - y) * 0.35;
-    const wd = lerp(0.085, 0.2, ss(0, 0.45, t)) * s, cx = lerp(0.07, 0.085, t) * s;
+    const t = r / (rows - 1), y = M.neckY + 0.04 * s - sc.tail * s * t, tor = B.torso(Math.max(y, B.waistY - 0.1));
+    const back = -(tor.b - tor.cz) - (0.03 + 0.035 * ss(0, 0.2, t) * ss(0.55, 0.2, t)) * s - Math.max(0, B.waistY + 0.02 - y) * 0.4;
+    const wd = lerp(0.07, 0.25, ss(0, 0.5, t)) * s, cx = lerp(0.045, 0.14, Math.pow(t, 1.2)) * s, turn = 0.5 * t;
     for (let cI = 0; cI < cols; cI++) {
       const u = cI / (cols - 1) - 0.5;
-      rest.set([cx + u * wd, y - 0.012 * s * Math.abs(u), back + 0.02 * s * Math.abs(u) * (1 - t) + (r === 0 ? 0.03 * s : 0)], (r * cols + cI) * 3);
+      // gathered into an arc at the top, a slow quarter twist on the way down
+      const arc = 0.05 * s * (1 - ss(0, 0.4, t)) * (1 - 4 * u * u);
+      rest.set([cx + u * wd * Math.cos(turn), y - 0.02 * s * Math.abs(u) * (1 - t), back - arc - u * wd * Math.sin(turn) * 0.5 + (r === 0 ? 0.035 * s : 0)], (r * cols + cI) * 3);
     }
   }
   const prof = (k: number[]) => Array.from({ length: rows }, (_v, r) => spl(k.map((v, i) => [i / (k.length - 1), v] as const), r / (rows - 1)));
   const spec: PatchSpec = {
     name: 'scarf', cols, rows, rest, bone: id.chest,
-    hold: prof([1, 0.2, 0.06, 0.03, 0.02, 0.016, 0.014, 0.012, 0.012]), reach: prof([0, 0.03, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7]).map((v) => v * s),
+    hold: prof([1, 0.25, 0.07, 0.035, 0.022, 0.017, 0.014, 0.012, 0.012]), reach: prof([0, 0.03, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7]).map((v) => v * s),
     hang: prof([0, 0.5, 1, 1, 1, 1, 1, 1, 1]), skin: 0.012 * s, collide: 2, drag: 3.2,
   };
   const patch = sim.add(spec, B.rig.restPos[spec.bone], B.rig.restQ[spec.bone]);
   const slot = cloth.reserve(cols, rows);
   cloth.sheet(patch, slot, {
-    nu: hero ? 12 : 6, nv: hero ? 30 : 12, thick: 0.007 * s, mat: MAT.wool,
-    off: (cu, rv) => 0.007 * s * Math.sin(cu * 4.1 + 0.6 * Math.sin(rv * 1.3)) * ss(0, 1.5, rv) + 0.004 * s * Math.sin(cu * 9 + rv),
-    col: (_cu, _rv, out) => { out[0] = sc.col[0]; out[1] = sc.col[1]; out[2] = sc.col[2]; },
-    fringe: [hero ? 16 : 8, 0.075 * s, 0.009 * s],
+    nu: hero ? 22 : 8, nv: hero ? 36 : 12, thick: 0.006 * s, mat: MAT.wool,
+    // three deep folds that wander down the length, tighter near the neck
+    off: (cu, rv) => {
+      const u = cu / (cols - 1), v = rv / (rows - 1);
+      return s * (0.02 * Math.sin(u * 9.4 + 1.2 * Math.sin(v * 5) + 0.5) * (0.45 + 0.55 * ss(0.05, 0.4, v)) + 0.007 * Math.sin(u * 23 + v * 9));
+    },
+    col: (cu, rv, out) => { const k = 0.9 + 0.1 * Math.sin(cu * 2.1 + rv * 0.7); out[0] = sc.col[0] * k; out[1] = sc.col[1] * k; out[2] = sc.col[2] * k; },
+    fringe: [hero ? 22 : 8, 0.085 * s, 0.008 * s],
   });
   W.sheets.push({ slot, patch: sim.patches.length - 1 });
 }

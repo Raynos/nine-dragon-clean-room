@@ -1,0 +1,120 @@
+// The face's painted map: brows, lashes, lips, stubble, the marks of age. It
+// multiplies the skin colour, so white leaves skin alone. Everything is
+// placed from the head's own landmarks, so it fits any face the numbers make.
+import * as THREE from 'three/webgpu';
+import { heightOfV, thetaOfU, type HeadMarks } from './head';
+import type { BodyParams } from './params';
+import { rng, ss } from './rng';
+
+export function faceTexture(m: HeadMarks, p: BodyParams, hair: { col: [number, number, number]; style: string }, size: number, seed: number): THREE.Texture | null {
+  const cv: any = typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(size, size) : typeof document !== 'undefined' ? Object.assign(document.createElement('canvas'), { width: size, height: size }) : null;
+  if (!cv) return null;
+  const c = cv.getContext('2d') as CanvasRenderingContext2D, r = rng(seed * 977 + 5), S = size, F = p.face;
+  const old = ss(42, 78, p.age), male = 1 - p.sex, mm = S / 1024; // one unit of line width at any size
+  c.fillStyle = '#fff'; c.fillRect(0, 0, S, S);
+  c.globalCompositeOperation = 'multiply';
+  const px = (x: number, y: number): [number, number] => { const [u, v] = m.uvOf(x, y); return [u * S, (1 - v) * S]; };
+  const p3 = (q: number[], sx = 1): [number, number] => { const [u, v] = m.uvAt(q[0] * sx, q[1], q[2]); return [u * S, (1 - v) * S]; };
+  const rgba = (R: number, G: number, B: number, a: number) => `rgba(${R | 0},${G | 0},${B | 0},${a})`;
+  const blob = (x: number, y: number, rx: number, ry: number, col: string) => {
+    const [X, Y] = px(x, y), [X2] = px(x + rx, y), [, Y2] = px(x, y + ry), a = Math.abs(X2 - X) || 1, b = Math.abs(Y2 - Y) || 1;
+    c.save(); c.translate(X, Y); c.scale(a, b);
+    const g = c.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, col); g.addColorStop(1, 'rgba(255,255,255,0)');
+    c.fillStyle = g; c.beginPath(); c.arc(0, 0, 1, 0, 7); c.fill(); c.restore();
+  };
+  const line = (pts: [number, number][], col: string, w: number, blur = 0) => {
+    c.strokeStyle = col; c.lineWidth = w * mm; c.lineCap = 'round'; c.lineJoin = 'round'; c.filter = blur ? `blur(${blur * mm}px)` : 'none';
+    c.beginPath(); pts.forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]))); c.stroke(); c.filter = 'none';
+  };
+  const curve = (f: (t: number) => [number, number], n = 14) => Array.from({ length: n + 1 }, (_v, i) => px(...f(i / n)));
+
+  // uneven skin: warm and cool patches, then pores
+  for (let i = 0; i < 260; i++) {
+    const x = (r() - 0.5) * 0.16, y = -0.09 + r() * 0.21, k = r();
+    blob(x, y, 0.006 + r() * 0.012, 0.006 + r() * 0.012, k < 0.5 ? rgba(255, 228, 220, 0.5) : k < 0.8 ? rgba(240, 232, 205, 0.5) : rgba(226, 214, 208, 0.5));
+  }
+  c.fillStyle = rgba(120, 80, 70, 0.16);
+  for (let i = 0; i < 9000; i++) { const [X, Y] = px((r() - 0.5) * 0.15, -0.075 + r() * 0.2); c.fillRect(X, Y, mm * (0.6 + r()), mm * (0.6 + r())); }
+  // blood under the skin; shadowed sockets
+  for (const sx of [1, -1]) {
+    blob(sx * 0.042, 0.008, 0.024, 0.02, rgba(255, 205, 196, 0.55));
+    blob(sx * m.ex, m.ey - 0.002, 0.022, 0.016, rgba(196, 178, 186, 0.75));
+    blob(sx * (m.ex - 0.004), m.ey - 0.011, 0.014, 0.006, rgba(176, 150, 160, 0.3 + 0.4 * old));
+    blob(sx * 0.0072, 0.0025 - 0.004 * F.noseLen, 0.003, 0.0022, rgba(40, 18, 16, 0.85));
+    blob(sx * 0.0135, 0.01, 0.006, 0.006, rgba(205, 170, 165, 0.5));
+  }
+  blob(0, 0.012, 0.012, 0.01, rgba(255, 200, 190, 0.5));
+  blob(0, m.yM + 0.0125, 0.006, 0.006, rgba(190, 160, 155, 0.5));
+  blob(0, m.yM - 0.017, 0.016, 0.005, rgba(180, 150, 145, 0.55));
+
+  // lips: tone, the dark line where they meet, fine creases
+  const lt = (1 + 0.28 * F.lips) * (1 - 0.3 * old), mw = m.mw;
+  const up = (t: number): [number, number] => { const x = (t * 2 - 1) * mw, k = 1 - (x / mw) * (x / mw); return [x, m.yM + 0.0086 * lt * Math.pow(Math.max(0, k), 0.62) * (1 - 0.16 * Math.exp(-(x * x) / 0.000014))]; };
+  const lo = (t: number): [number, number] => { const x = (t * 2 - 1) * mw, k = 1 - (x / mw) * (x / mw); return [x, m.yM - 0.0108 * lt * Math.pow(Math.max(0, k), 0.72)]; };
+  c.filter = `blur(${1.6 * mm}px)`; c.fillStyle = rgba(236, 190, 184, 1 - 0.35 * old);
+  c.beginPath(); curve(up, 22).forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]))); curve(lo, 22).reverse().forEach((q) => c.lineTo(q[0], q[1])); c.fill(); c.filter = 'none';
+  line(m.lipLine.map((q) => p3(q)), rgba(70, 24, 26, 0.9), 2.2, 0.7);
+  for (let i = 0; i < 46; i++) { const t = 0.08 + r() * 0.84, a = r() < 0.5 ? up(t) : lo(t), k = 0.25 + r() * 0.6; line([px(a[0], m.yM + (a[1] - m.yM) * 0.12), px(a[0] + (r() - 0.5) * 0.0012, m.yM + (a[1] - m.yM) * k)], rgba(150, 70, 70, 0.35), 1); }
+  blob(0, m.yM - 0.0065 * lt, 0.008, 0.003, rgba(255, 236, 232, 0.01));
+
+  // brows: single hairs, thick and upright by the nose, thin and lying over toward the temple
+  const dark = (k: number, a: number) => rgba(hair.col[0] * 255 * 3 * k + 14, hair.col[1] * 255 * 3 * k + 11, hair.col[2] * 255 * 3 * k + 10, a);
+  const browY = (t: number) => m.yBrow + 0.0042 * Math.sin(Math.PI * Math.pow(t, 0.75)) + F.browTilt * 0.003 * (t - 0.4) - 0.003 * t * t;
+  const heavy = 0.75 + 0.3 * F.brow + 0.3 * male - 0.2 * old;
+  for (const sx of [1, -1]) {
+    line(Array.from({ length: 9 }, (_v, i) => px(sx * (0.011 + 0.042 * (i / 8)), browY(i / 8))), rgba(120, 92, 84, 0.5 * heavy), 9, 3);
+    for (let i = 0; i < 300 * heavy; i++) {
+      const t = Math.pow(r(), 0.85), th = (0.0052 - 0.0036 * t) * (0.6 + 0.4 * heavy), x = 0.0095 + 0.045 * t, y = browY(t) + (r() - 0.5) * th;
+      const ang = 1.25 - 1.55 * t + (r() - 0.5) * 0.5, len = 0.0032 + r() * 0.003;
+      line([px(sx * x, y), px(sx * (x + Math.cos(ang) * len), y + Math.sin(ang) * len * 0.8)], dark(1, 0.55), 1.15);
+    }
+  }
+  // lids: lash line above, a faint one below, the fold
+  for (const sx of [1, -1]) {
+    const upL = m.lidUp.map((q) => p3(q, sx)), loL = m.lidLow.map((q) => p3(q, sx));
+    line(upL, rgba(26, 16, 14, 0.95), 3.2 + 1.6 * p.sex, 0.5); line(loL, rgba(90, 50, 46, 0.5), 1.6, 0.6);
+    for (let i = 1; i < m.lidUp.length - 1; i++) for (let k = 0; k < 3; k++) { const q = m.lidUp[i], t = i / (m.lidUp.length - 1); line([px(sx * (q[0] + (k - 1) * 0.0008), q[1]), px(sx * (q[0] + (k - 1) * 0.0008 + (t - 0.4) * 0.002), q[1] + 0.0016 + r() * 0.0012)], rgba(24, 14, 12, 0.7), 1); }
+    if (F.lidFold > 0.15) line(m.lidUp.slice(1, -1).map((q) => px(sx * q[0], q[1] + 0.0022 + 0.0026 * F.lidFold)), rgba(110, 70, 66, 0.3 + 0.4 * F.lidFold), 1.6, 0.8);
+  }
+  // beard shadow
+  const stub = male * (p.age < 17 ? 0 : 0.75 + 0.25 * r());
+  if (stub > 0.05) {
+    c.fillStyle = rgba(64, 70, 84, 0.32 * stub);
+    for (let i = 0; i < 16000; i++) {
+      const x = (r() - 0.5) * 0.118, y = -0.088 + r() * 0.085, ax = Math.abs(x);
+      const tache = y > m.yM + 0.003 && y < m.yM + 0.016 && ax < mw * 1.15, jaw = y < m.yM - 0.012 - 0.6 * Math.max(0, mw * 1.1 - ax) * 0 && (y < -0.04 || ax > mw * 0.9), chin = y < m.yM - 0.013 && ax < mw;
+      if (!(tache || jaw || chin)) continue;
+      if (y > -0.02 && ax > 0.05) continue;
+      const [X, Y] = px(x, y); c.fillRect(X, Y, mm * 1.3, mm * 1.3);
+    }
+  }
+  // the folds every face has, and what years add to them
+  for (const sx of [1, -1]) {
+    line(curve((t) => [sx * (0.0165 + 0.014 * t + 0.004 * Math.sin(t * 3)), 0.009 - 0.034 * t], 10), rgba(150, 105, 100, 0.22 + 0.5 * old), 2.4 + 2 * old, 1.6);
+    if (old > 0.05) {
+      for (let k = 0; k < 4; k++) line(curve((t) => [sx * (m.ex + 0.017 + 0.011 * t), m.ey + 0.001 + (k - 1.5) * 0.0045 * t - 0.002 * t * t], 5), rgba(130, 90, 86, 0.5 * old), 1.3, 0.5);
+      line(curve((t) => [sx * (mw + 0.003 + 0.004 * t), m.yM - 0.004 - 0.018 * t], 6), rgba(140, 100, 96, 0.55 * old), 2, 1);
+      line(curve((t) => [sx * (m.ex - 0.012 + 0.024 * t), m.ey - 0.0125 - 0.004 * Math.sin(t * Math.PI)], 8), rgba(140, 100, 104, 0.6 * old), 1.8, 0.8);
+      for (let k = 0; k < 2; k++) line(curve((t) => [sx * (0.004 + 0.003 * k), m.yBrow - 0.002 + 0.016 * t], 4), rgba(140, 100, 96, 0.5 * old), 1.6, 0.6);
+    }
+  }
+  if (old > 0.05) {
+    for (let k = 0; k < 4; k++) { const y0 = m.yBrow + 0.012 + k * 0.0075, ph = r() * 6; line(curve((t) => [(t - 0.5) * 0.09, y0 + 0.0012 * Math.sin(t * 9 + ph) - 0.004 * (t - 0.5) * (t - 0.5) * 4], 16), rgba(140, 100, 96, 0.55 * old), 1.6, 0.5); }
+    for (let k = 0; k < 3; k++) line(curve((t) => [(t - 0.5) * 0.07, -0.085 - k * 0.012 + 0.002 * Math.sin(t * 5 + k)], 10), rgba(150, 110, 104, 0.5 * old), 2, 1);
+    for (let i = 0; i < 26 * old; i++) blob((r() - 0.5) * 0.13, -0.05 + r() * 0.17, 0.0015 + r() * 0.003, 0.0015 + r() * 0.003, rgba(150, 110, 86, 0.6));
+  }
+  for (let i = 0; i < 2 + r() * 4; i++) blob((r() - 0.5) * 0.12, -0.06 + r() * 0.15, 0.0009, 0.0009, rgba(70, 40, 34, 0.9));
+
+  // under the hair the scalp is in shadow, so no pale skin shows through at the edge
+  const bald = hair.style === 'bald', hc = bald ? [150, 140, 140] : [hair.col[0] * 600 + 24, hair.col[1] * 600 + 20, hair.col[2] * 600 + 20];
+  for (let X = 0; X < S; X += 2) {
+    const th = thetaOfU((X + 1) / S), hl = m.hairline(th) + 0.0012 * Math.sin(X * 0.031 / mm) + 0.0008 * Math.sin(X * 0.11 / mm + 1);
+    let v = 0; for (let k = 0; k < 24; k++) { const mid = v + 1 / (2 << k); if (heightOfV(mid) < hl) v = mid; }
+    const Y = (1 - v) * S, g = c.createLinearGradient(0, Y + 16 * mm, 0, Y - 6 * mm);
+    g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.55, rgba(hc[0] * 0.5 + 128, hc[1] * 0.5 + 118, hc[2] * 0.5 + 114, 0.8)); g.addColorStop(1, rgba(hc[0], hc[1], hc[2], bald ? 0.5 : 1));
+    c.fillStyle = g; c.fillRect(X, 0, 2, Y + 16 * mm);
+  }
+  const tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4; tex.generateMipmaps = true;
+  return tex;
+}

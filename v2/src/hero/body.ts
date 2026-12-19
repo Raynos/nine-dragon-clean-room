@@ -103,7 +103,7 @@ export function makeBody(rig: Rig, p: BodyParams, q: number): Body {
     if (kind === 'arm') {
       const e = ss(0.84, 1.16, t), h = ss(1.92, 2.05, t), tw = ss(1.2, 1.85, t) * (1 - h);
       o.add(id['arm' + side], 1 - e).add(id['fore' + side], e * (1 - tw) * (1 - h)).add(id['twist' + side], e * tw).add(id['hand' + side], h);
-      o.mix(id['clav' + side], 0.45 * (1 - ss(0, 0.24, t)));
+      o.mix(id['clav' + side], 0.6 * (1 - ss(-0.02, 0.3, t)));
     } else {
       const k = ss(0.86, 1.14, t), f = ss(1.9, 2.03, t);
       o.add(id['thigh' + side], 1 - k).add(id['shin' + side], k * (1 - f)).add(id['foot' + side], f);

@@ -82,7 +82,9 @@ export function buildStage(): Stage {
   const top = STAIRS.n * STAIRS.rise;
   box((STAIRS.x0 + STAIRS.x1) / 2, top / 2, STAIRS.z0 + STAIRS.n * STAIRS.run + 1.5, STAIRS.x1 - STAIRS.x0, top, 3);
   // walls that carry the signs
+  const n0 = scene.children.length;
   box(0, 5, -14, 40, 10, 1); box(-16, 5, 2, 1, 10, 40); box(16, 5, 2, 1, 10, 40); box(0, 5, 18, 40, 10, 1);
+  const walls = scene.children.slice(n0);
 
   const signs = new THREE.Group();
   scene.add(signs);
@@ -91,16 +93,16 @@ export function buildStage(): Stage {
   sg(0x19e6d2, 4, -15.4, 3.8, 3, 0.9, 4.2, Math.PI / 2); sg(0xff2a6d, 4, 15.4, 4.4, -3, 3.2, 1, -Math.PI / 2);
   sg(0xff5a36, 4, 15.4, 3.2, 8, 1, 3.6, -Math.PI / 2); sg(0xffb347, 3, -6, 3.4, 17.4, 2.4, 1.2, Math.PI); sg(0x4d7cff, 4, 7, 5, 17.4, 1, 4, Math.PI);
 
-  const hemi = new THREE.HemisphereLight(0x8fa8c8, 0x1a1410, 0.35);
-  const key = new THREE.SpotLight(0xdfe8ff, 260, 30, 0.5, 0.7, 1.6);
+  const hemi = new THREE.HemisphereLight(0x8fa8c8, 0x2a2018, 0.7);
+  const key = new THREE.SpotLight(0xffe9cf, 150, 30, 0.5, 0.8, 1.6);
   key.position.set(3.5, 7.5, 5.5); key.target.position.set(0, 1, 0);
   key.castShadow = true; key.shadow.mapSize.setScalar(2048); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02;
   key.shadow.camera.near = 2; key.shadow.camera.far = 22;
-  const rimA = new THREE.SpotLight(0xff2a6d, 420, 30, 0.6, 0.8, 1.6);
+  const rimA = new THREE.SpotLight(0xff3a78, 120, 30, 0.6, 0.8, 1.6);
   rimA.position.set(-5, 3.8, -6.5); rimA.target.position.set(0, 1.2, 0);
-  const rimB = new THREE.SpotLight(0x19e6d2, 300, 30, 0.6, 0.8, 1.6);
+  const rimB = new THREE.SpotLight(0x35d6cc, 90, 30, 0.6, 0.8, 1.6);
   rimB.position.set(6, 4.5, -5); rimB.target.position.set(0, 1.2, 0);
-  const fill = new THREE.PointLight(0xffa050, 14, 14, 1.8);
+  const fill = new THREE.PointLight(0xffa050, 16, 14, 1.8);
   fill.position.set(-2.6, 1.7, 3.4);
   scene.add(hemi, key, key.target, rimA, rimA.target, rimB, rimB.target, fill);
 
@@ -118,6 +120,7 @@ export function buildStage(): Stage {
       studioLights.visible = on;
       for (const l of neonLights) l.visible = !on;
       signs.visible = !on;
+      for (const w of walls) w.visible = !on;
       scene.background = on ? new THREE.Color(0x8a8f96) : night;
       (scene.fog as THREE.FogExp2).density = on ? 0 : 0.028;
       (scene.fog as THREE.FogExp2).color.set(on ? 0x8a8f96 : 0x070a10);
