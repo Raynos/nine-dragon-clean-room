@@ -556,9 +556,12 @@ Answers so far are in section 2, "Answered 2026-12-18". Still open:
 2. **Voices.** Two local models are installed: VoxCPM2 (Apache-2.0)
    invents a voice, Fish Audio Drama 3 acts with it. Drama 3's licence
    allows commercial use under USD 500,000 a year of revenue and asks
-   for the line "Built with Fish Audio" in the credits. Jake picks six
-   test voices by ear on the listening page (`docs/board/voices.html`).
-   Nobody has checked the Cantonese tones yet.
+   for the line "Built with Fish Audio" in the credits. Jake listened
+   on 2026-12-18 and picked Drama 3 over VoxCPM2 for every spoken
+   line; VoxCPM2 only invents the voice it copies. Jake hears no
+   difference between takes, so ship two or three takes per line as
+   variations and do not ask again. Nobody who speaks Cantonese has
+   checked the tones yet.
 3. **Mockups still to paint** (the Heights by day, the Undercity and
    fort, the restaurant, the monorail tower, the Spire): paint each
    before its stratum's slice, from greybox frames.
