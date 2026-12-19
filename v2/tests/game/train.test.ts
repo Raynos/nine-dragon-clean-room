@@ -64,19 +64,28 @@ describe.each([
   it.each(['one', 'two', 'three'])('is played through, train and all (%s)', async (seed) => {
     await beginSunny(1); // (the city stands before the save is made, as on the page)
     const s = await beginSunny(seed, { save: testSave(quest)! }), g = s.game, log: string[] = [];
-    let rode = 0, downs = 0;
+    let rode = 0, downs = 0, swing = 0, door = -1, yaw = s.cam.yaw;
     g.on((e) => {
       if (e.type === 'step') log.push(`${g.time.toFixed(0)} s ${e.step.text}`);
       if (e.type === 'step_done') log.push(`${g.time.toFixed(0)} s done: ${e.step.text}`);
       if (e.type === 'down') { downs++; log.push(`${g.time.toFixed(0)} s down`); }
     });
-    while (g.time < secs && !g.log.isDone(quest)) { s.tick(); if (g.riding) rode += M.tick; }
+    while (g.time < secs && !g.log.isDone(quest)) {
+      s.tick();
+      // (aboard nobody touches the camera: it looks out over the city, turns without a jerk, and has the way out in sight when the doors open)
+      if (g.riding && g.trainIn === null) { rode += M.tick; swing = Math.max(swing, Math.abs(Math.atan2(Math.sin(s.cam.yaw - yaw), Math.cos(s.cam.yaw - yaw)))); }
+      const r = s.rides.carrying, stop = r && r.at !== null && r.at === r.off ? r.spec.stops[r.at] : null;
+      if (stop && door < 0) { const a = s.rides.get(LINE_ID).cars[r!.aboard ?? 0].pose.yaw, side = stop.doors![0] === 0 ? 1 : -1; door = -Math.sin(s.cam.yaw) * side * Math.cos(a) + Math.cos(s.cam.yaw) * side * Math.sin(a); }
+      yaw = s.cam.yaw;
+    }
     const h = s.hero.pos, all = [...log, `${g.time.toFixed(0)} s at ${h.x.toFixed(0)}, ${h.y.toFixed(0)}, ${h.z.toFixed(0)}; rode ${rode.toFixed(0)} s; lost ${JSON.stringify(s.bot.lost)}`].join('\n');
     console.info(all);
     expect(g.log.isDone(quest), all).toBe(true);
     expect(s.bot.lost, all).toEqual([]);
     expect(rode, all).toBeGreaterThan(rides);
     expect(downs, all).toBeLessThan(2);
+    expect(swing, 'the camera turns at most this much in one tick').toBeLessThan(0.12);
+    expect(door, 'looks to the door it leaves by').toBeGreaterThan(0.2);
   }, 120_000);
 });
 
@@ -95,4 +104,46 @@ describe('the stair below the train', () => {
       expect([...up]).toEqual([]);
     }
   }, 90_000);
+});
+
+describe('a train that came the other way', () => {
+  it('turns at the platform for who waits for it, and is soon there', async () => {
+    await beginSunny(1);
+    for (const ahead of [true, false]) {
+      const s = await beginSunny(3, { save: testSave('the-nineteenth-step')! }), g = s.game, r = s.rides.get(LINE_ID), run = r as unknown as { s: number; at: number | null; to: number | null; dir: number; stopS: number[] };
+      // it comes in from the far end, to go back the way that came before; or it has just left that way
+      run.s = run.stopS[2] + (ahead ? 6 : -6); run.at = null; run.to = ahead ? 2 : 1; run.dir = -1; r.v = 2;
+      const stops: string[] = []; let boarded = 0, waited = 0;
+      while (g.time < 90 && !g.atStop && stops.length < 1) { s.tick(); if (g.trainIn !== null && !g.riding) waited += M.tick; if (g.riding && r.at === null && r.to !== null) { boarded ||= g.time; stops.push(r.spec.stops[r.to].id); expect(g.astray).toBe(false); } }
+      while (g.time < 90 && !stops.length) { s.tick(); if (g.riding && r.at === null && r.to !== null) { boarded ||= g.time; stops.push(r.spec.stops[r.to].id); expect(g.astray).toBe(false); } }
+      console.info(`aboard after ${boarded.toFixed(0)} s, ${waited.toFixed(0)} s of them on the platform, to ${stops}`);
+      expect(stops).toEqual(['Eighteen Steps']); expect(waited).toBeLessThan(20); // (the worst there is: it left as they came)
+    }
+  }, 90_000);
+  it('tells who is aboard one going the wrong way, and turns at the next stop', async () => {
+    await beginSunny(1);
+    const s = await beginSunny(4, { save: testSave('the-nineteenth-step')! }), g = s.game, r = s.rides.get(LINE_ID), run = r as unknown as { dir: number }, seen: string[] = [];
+    while (g.time < 90 && !(g.riding && r.at === null && r.v > 3)) s.tick();
+    // (as if they had got in before they were sent)
+    const back = r as unknown as { to: number }; back.to = 1; run.dir = -1; r.v = 0;
+    let told = false;
+    for (let k = 0; k < 90 / M.tick && !g.log.live().every((l) => l.step.goal.do !== 'ride'); k++) { s.tick(); told ||= g.astray; const at = r.at === null ? null : r.spec.stops[r.at].id; if (at && seen[seen.length - 1] !== at) seen.push(at); }
+    expect(told).toBe(true); expect(seen).toEqual(['Dragon Gate Square', 'West Market', 'Eighteen Steps']);
+  }, 90_000);
+});
+
+describe('the race down the stair', () => {
+  it('has a Visor ahead all the way, close enough to want him, who gets there first unless the hero flies', async () => {
+    await beginSunny(1);
+    const s = await beginSunny(5, { save: testSave('the-nineteenth-step')! }), g = s.game, gaps: number[] = [], racing = (): boolean => !!g.log.tracked()?.step.text.startsWith('Beat the Visors');
+    while (g.time < 120 && !racing()) s.tick();
+    const t = g.time;
+    while (g.time < t + 30 && racing()) {
+      s.tick();
+      const h = s.hero.pos, them = g.fight.foes.filter((f) => f.race || f.first).map((f) => Math.hypot(f.pos.x - h.x, f.pos.z - h.z)); if (them.length) gaps.push(Math.min(...them));
+    }
+    console.info(`race: ${(g.time - t).toFixed(1)} s, nearest ${Math.min(...gaps).toFixed(1)} m, furthest ${Math.max(...gaps).toFixed(1)}, at the end ${gaps[gaps.length - 1].toFixed(1)}`);
+    expect(gaps.length).toBeGreaterThan(60); expect(Math.max(...gaps)).toBeLessThan(24); expect(gaps[gaps.length - 1]).toBeLessThan(9);
+    expect(g.fight.dens.of('eighteen-steps:heart').some((f) => f.first)).toBe(true);
+  }, 60_000);
 });

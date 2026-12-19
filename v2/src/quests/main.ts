@@ -66,7 +66,7 @@ export const MAIN: readonly Quest[] = [
         text: 'Talk to Siu Ling',
         goal: { do: 'talk', to: 'ling', say: ['ling.believe', 'ling.glass', { choose: [{ say: 'courier.snap', then: ['ling.somebody'] }, { say: 'courier.know', then: ['ling.said'] }] }, 'ling.run'] },
       },
-      { text: 'Beat the Visors down to the long landing', goal: { do: 'go', at: 'eighteen-steps:heart', near: 16, brisk: 45 } },
+      { text: 'Beat the Visors down to the long landing', goal: { do: 'go', at: 'eighteen-steps:heart', near: 8, race: 'eighteen-steps:barber' } },
       { text: 'Save the last strip', goal: { do: 'fight', den: 'eighteen-steps:heart', taunt: 'visor.no-crack' } },
       { text: 'Look at the glass', goal: { do: 'use', at: 'eighteen-steps:heart', verb: 'Look at the glass' }, end: ['courier.whole'] },
       { text: 'Tell Old Yeung', cast: { yeung: 'eighteen-steps:heart', ling: 'eighteen-steps:heart' }, goal: { do: 'talk', to: 'yeung', say: ['yeung.tomorrow', 'ling.well', 'yeung.walk'] } },

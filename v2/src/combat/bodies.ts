@@ -13,6 +13,7 @@ import { tellProgress } from '../foes/foe';
 import type { FacePose } from '../hero/anim/face';
 import { GANG, type GangKind, type GangRole } from '../hero/gang';
 import { create, type Hero } from '../hero/hero';
+import { headsUrl } from '../heads/urls';
 import type { HeroActionName, HeroState } from '../hero/state';
 import { Shapes, Shared } from '../town/shared';
 import { headOf, type Made, type Order } from '../town/tailor';
@@ -28,6 +29,14 @@ import { kitOf, tailoring } from '../town/tailoring';
 export const POOL: Readonly<Record<GangKind, number>> = { cleaver_boy: 6, toll_shooter: 3, runner: 2, red_pole: 1 };
 /** look/kit.ts's, by value: what a phone's wet ground does not mirror */
 const LAYER_SMALL = 1;
+const asked: Partial<Record<'phone' | 'desktop', { kind: GangKind; role: GangRole; o: Order; done: Promise<Made> }[]>> = {};
+/** The gang's heads and faces, asked of the street's worker once. Call it early: it works while the city loads. */
+export function gang(tier: 'phone' | 'desktop'): NonNullable<(typeof asked)['phone']> {
+  return (asked[tier] ??= (Object.keys(GANG) as GangKind[]).flatMap((kind) => Array.from({ length: POOL[kind] }, (_, i) => {
+    const role = GANG[kind][i % GANG[kind].length], o: Order = { key: `foe ${kind} ${i}`, seed: role.seed, tier: kitOf(tier), params: role.params as Order['params'], outfit: role.outfit, heads: headsUrl(tier, 'rest') };
+    return { kind, role, o, done: tailoring().make(o) };
+  })));
+}
 /** farther off than these (m) a body moves on every second frame, and on every fourth */
 const HALF = 26, QUARTER = 50;
 /** somebody killed lies this long, then is gone in this (s) */
@@ -145,22 +154,16 @@ export class FoeBodies {
     this.ready = this.make();
   }
 
-  /** Asks the street's worker for their heads and faces, then puts each together in a frame of its own. */
+  /** Puts each together in a frame of its own, as their heads and faces come from the street's worker. */
   private async make(): Promise<void> {
-    const t = tailoring(), jobs: Promise<void>[] = [], from = performance.now();
-    let turn: Promise<void> = Promise.resolve();
-    for (const kind of Object.keys(GANG) as GangKind[]) for (let i = 0; i < POOL[kind]; i++) {
-      const role: GangRole = GANG[kind][i % GANG[kind].length], o: Order = { key: `foe ${kind} ${i}`, seed: role.seed, tier: kitOf(this.tier), params: role.params as Order['params'], outfit: role.outfit };
-      const made = t.make(o);
-      jobs.push((turn = turn.then(async () => {
-        const m = await made;
-        await new Promise<void>((go) => setTimeout(go));
-        const b = this.build(kind, role, o, m);
-        // drawn a few times where nobody sees it (under the ground: nothing of a body is culled), so that its buffers are there
-        await new Promise<void>((go) => { let n = 3; const f = (): void => { if (n-- > 0) requestAnimationFrame(f); else go(); }; f(); });
-        b.hero.group.visible = false; b.hero.group.position.y = 0;
-        this.all.push(b);
-      })));
+    const from = performance.now(), jobs: Promise<void>[] = [], frame = (): Promise<void> => new Promise((go) => requestAnimationFrame(() => go()));
+    let turn: Promise<unknown> = Promise.resolve();
+    for (const { kind, role, o, done } of gang(this.tier)) {
+      const built = turn.then(async () => { const m = await done; await frame(); return this.build(kind, role, o, m); });
+      turn = built;
+      // drawn a few times where nobody sees it (under the ground: nothing of a body is culled), so that its buffers are there.
+      // The next is built meanwhile: a first look round has few frames, and long ones
+      jobs.push(built.then(async (b) => { for (let n = 0; n < 3; n++) await frame(); b.hero.group.visible = false; b.hero.group.position.y = 0; this.all.push(b); }));
     }
     await Promise.all(jobs);
     this.took = performance.now() - from;

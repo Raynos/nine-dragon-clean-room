@@ -17,7 +17,7 @@ export const lanes = [
     next: 'Rebuilt by hand. It opens with quest 5, after Eighteen Steps.' },
   { id: 'plan', title: 'How the whole city fits together', state: 'now', to: 'city', img: 'n/city-open.jpg',
     now: 'The opened city, as plain blocks. The square now gets full sun, and only the undercity is dark.',
-    next: 'West Market and Eighteen Steps are open. Taiping Ward stands in grey, and Dragon Vein is next.' },
+    next: 'West Market and Eighteen Steps are open. Taiping Ward and Dragon Vein stand in grey, waiting for quests 5 and 6.' },
   { id: 'mockups', title: 'Mockups, ten for each District', state: 'now', to: 'city', img: 'c/slice-dragon-vein-05-valve-floor.jpg',
     now: 'Round 1 for the six Districts of levels 1 to 6.',
     next: 'Round 2 is painted over real grey screenshots, one District at a time.' },
@@ -257,6 +257,7 @@ export const decided = [
 
 // Newest first: [day, title, text, pictures]. Append at the top, never rewrite.
 export const diary = [
+  ['19 December', 'Dragon Vein stands in grey', 'The one dark street in this part of the game. You follow a red pipe as thick as a house, from daylight to daylight. All six streets of the first slice are now built by hand.', ['n/dragon-vein-grey.jpg']],
   ['19 December', 'Quest 4 is in: Eighteen Steps', 'A bot plays four quests in a row, and the stutter on the way into West Market is gone. Still wrong: the train to Eighteen Steps carries you back toward the square first, and posts hide much of the view.', ['n/four-quests-run.jpg']],
   ['19 December', 'A cleaner city', 'No more rust by day, open rails, a real clock tower, tea stall and trees. The painting is above, the game below: still about 5 out of 10.', ['n/look-r17-board.jpg']],
   ['19 December', 'Quest 3 is in: the train to West Market', 'You ride an open train from the Station over the square to West Market, find the lantern-maker and face the rent collector. The quest 3 enemies have real bodies now. Bicycles go up the road, and crowds gather at fights. The view stutters for a few seconds on the way into West Market on a slowed-down test.', ['n/three-quests-run.jpg', 'n/red-pole.jpg']],

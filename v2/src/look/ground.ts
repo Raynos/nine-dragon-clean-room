@@ -80,7 +80,7 @@ export function makeWetGround(ctx: LookCtx, y = 0): WetGround {
   const plateRust = smoothstep(0.5, 0.75, nB.r.mul(0.6).add(nA.g.mul(0.3)).add(float(1).sub(smoothstep(0.0, 0.12, seamD)).mul(0.35)));
   const pud = mix(max(dip, inJoint.mul(0.85)), dip.mul(0.5), inPlate).mul(ctx.wet);
   // at night it rains and all of it is wet; by day the shower has passed: water in the dips, damp round them, dry stone between
-  const damp = mix(smoothstep(0.3, 0.6, low).mul(0.4).add(0.6), smoothstep(0.24, 0.5, low).mul(0.8).add(0.2), dayG).mul(ctx.wet);
+  const damp = mix(smoothstep(0.3, 0.6, low).mul(0.4).add(0.6), smoothstep(0.2, 0.46, low).mul(0.65).add(0.35), dayG).mul(ctx.wet);
 
   // every slab its own stone: you can count them
   // by lamp the slabs differ a great deal, dark and wet; in the sun they are one warm pale stone, a slab a shade from the next
@@ -88,7 +88,7 @@ export function makeWetGround(ctx: LookCtx, y = 0): WetGround {
   const lamplit = mix(vec3(0.07, 0.07, 0.072), vec3(0.2, 0.19, 0.18), sh.mul(sh)).mul(nB.g.mul(0.3).add(0.85)).mul(nC.r.mul(0.25).add(0.87));
   const sunlit = mix(vec3(0.086, 0.09, 0.096), vec3(0.132, 0.138, 0.146), sh).mul(nB.g.mul(0.2).add(0.9));
   const stone = mix(lamplit, sunlit, dayG);
-  let alb: N = mix(stone, mix(vec3(0.02, 0.02, 0.02), vec3(0.055, 0.058, 0.06), dayG), max(joint, crack));
+  let alb: N = mix(stone, mix(vec3(0.02, 0.02, 0.02), vec3(0.03, 0.028, 0.026), dayG), max(joint, crack));
   const steel = mix(mix(vec3(0.055, 0.058, 0.062), vec3(0.2, 0.2, 0.2), loz), vec3(0.16, 0.07, 0.03).mul(nC.r.add(0.5)), plateRust.mul(float(1).sub(loz.mul(0.6)))).mul(float(1).sub(seam.mul(0.8)));
   const edge = min(min(p.x.sub(plate.x), plate.z.sub(p.x)), min(p.y.sub(plate.y), plate.w.sub(p.y)));
   const trim = float(1).sub(smoothstep(0.035, 0.05, abs(edge.sub(0.02)))).mul(step(-0.06, edge));
@@ -140,15 +140,21 @@ export function makeWetGround(ctx: LookCtx, y = 0): WetGround {
   const mirror = refl.clamp(0, 24).mul(F).mul(gloss);
 
   // stone seen by day is paler than stone seen by lamp
-  mat.colorNode = alb.mul(mix(vec3(1), vec3(2.5, 2.16, 1.76), dayG));
+  const open = ctx.day.openAt(P, vec3(0, 1, 0));
+  mat.colorNode = alb.mul(mix(vec3(1), vec3(1.8, 1.5, 1.2), dayG)).mul(open.mul(0.3).add(0.7));
+  (mat as N).aoNode = open;
   mat.roughnessNode = clamp(rough, 0.03, 1);
   mat.metalnessNode = inPlate.mul(0.55).mul(float(1).sub(plateRust));
   mat.normalNode = transformNormalToView(Nw);
   // the mirror stands in for the environment on this surface
   (mat as N).envNode = vec3(0);
   const dayP = ctx.day.at(P);
-  const fill = ctx.lamps.fill(P, vec3(0, 1, 0)).mul(ctx.day.lamps(P)).add(ctx.lamps.skyLight(P, vec3(0, 1, 0)).mul(float(1).sub(dayP))).add(ctx.day.streetAt(P, vec3(0, 1, 0)));
-  mat.emissiveNode = alb.mul(fill).add(mirror);
+  const fill = ctx.lamps.fill(P, vec3(0, 1, 0)).mul(ctx.day.lamps(P)).add(ctx.lamps.skyLight(P, vec3(0, 1, 0)).mul(float(1).sub(dayP))).add(ctx.day.streetAt(P, vec3(0, 1, 0)).mul(open.mul(0.6).add(0.4)));
+  // warm glints: the sun caught on the worn wet edge of a slab, in flecks, where the sun reaches
+  const sunUp = ctx.day.farAt(P, vec3(0, 1, 0), false).mul(dayG).mul(open).mul(ctx.wet);
+  const fleck = smoothstep(0.6, 0.82, nC.g).mul(smoothstep(0.42, 0.7, nB.b)).mul(gFade);
+  const glint = vec3(1.0, 0.8, 0.5).mul(lip.mul(float(1).sub(joint)).mul(fleck)).mul(float(1).sub(dip)).mul(sunUp).mul(1.0);
+  mat.emissiveNode = alb.mul(fill).add(mirror.mul(open.mul(0.4).add(0.6))).add(glint.mul(float(1).sub(inPlate)));
   (mat as N).receivedShadowNode = ctx.day.received;
 
   void normalView;

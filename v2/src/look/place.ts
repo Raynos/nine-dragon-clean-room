@@ -131,16 +131,34 @@ export function shadeHex(shade: string): number {
 export function dressPlace(look: Look, input: PlaceInput, o: { seed?: number; setPiece?: (chunk: KitChunk, mark: PlaceMark, parts: readonly PlacePart[]) => boolean } = {}): PlaceDress {
   const chunk = dressInto(look, input, o);
   const group = new THREE.Group(), statics = chunk.chunk.buildStatics(), batch = new KitBatch(look.kit);
-  batch.set([chunk.chunk]);
+  batch.set([chunk.chunk, ...chunk.cells.map((c) => c.chunk)]);
   group.add(statics, batch.group);
   group.name = 'place';
-  return { group, chunk: chunk.chunk, count: { ...chunk.count, triangles: chunk.chunk.triangles, draws: statics.children.length + batch.group.children.length } };
+  return { group, chunk: chunk.chunk, count: { ...chunk.count, triangles: chunk.chunk.triangles + chunk.cells.reduce((n, c) => n + c.chunk.triangles, 0), draws: statics.children.length + batch.group.children.length } };
 }
 
-/** The same, into a chunk that is not built yet: several places then share one batch (see placed.ts). */
-export function dressInto(look: Look, input: PlaceInput, o: { seed?: number; setPiece?: (chunk: KitChunk, mark: PlaceMark, parts: readonly PlacePart[]) => boolean } = {}): { chunk: KitChunk; count: { parts: number; bays: number; marks: number } } {
+/** the homes of a place are kept by the square of ground they stand on, this many metres a side (see `cells` below) */
+export const CELL = 56;
+/** homes on one square of ground: its kit modules, the same as flat stand-ins where `flat` was asked for, and its bounds */
+export interface HomeCell { chunk: KitChunk; flat: KitChunk | null; box: THREE.Box3 }
+
+/**
+ * The same, into chunks that are not built yet: several places then share one batch (see placed.ts). `chunk` holds
+ * the place's fixed parts and its set pieces. Its homes are in `cells`, a chunk a square of ground, so that a page
+ * can draw only the squares in sight. With `flat`, each cell also has every home as its flat stand-in: what a rough
+ * mirror draws in place of the homes themselves.
+ */
+export function dressInto(look: Look, input: PlaceInput, o: { seed?: number; flat?: boolean; setPiece?: (chunk: KitChunk, mark: PlaceMark, parts: readonly PlacePart[]) => boolean } = {}): { chunk: KitChunk; cells: HomeCell[]; count: { parts: number; bays: number; marks: number } } {
   const chunk = look.kit.chunk(), phone = look.tier.name === 'phone';
-  const big = new Geo(), small = new Geo(), bars = new Geo();
+  const cells = new Map<string, HomeCell>();
+  const cellAt = (mat: THREE.Matrix4, top: number): HomeCell => {
+    const x = mat.elements[12], y = mat.elements[13], z = mat.elements[14], i = Math.floor(x / CELL), k = Math.floor(z / CELL), key = `${i},${k}`;
+    let c = cells.get(key);
+    if (!c) cells.set(key, (c = { chunk: look.kit.chunk(), flat: o.flat ? look.kit.chunk() : null, box: new THREE.Box3(new THREE.Vector3(i * CELL - 3, y, k * CELL - 3), new THREE.Vector3((i + 1) * CELL + 3, y, (k + 1) * CELL + 3)) }));
+    c.box.min.y = Math.min(c.box.min.y, y - 1); c.box.max.y = Math.max(c.box.max.y, y + top);
+    return c;
+  };
+  const big = new Geo(), small = new Geo(), bars = new Geo(), veil = new Geo();
   const q = new THREE.Quaternion(), one = new THREE.Vector3(1, 1, 1), m = new THREE.Matrix4(), v = new THREE.Vector3();
   let parts = 0, bays = 0, marks = 0;
 
@@ -170,7 +188,9 @@ export function dressInto(look: Look, input: PlaceInput, o: { seed?: number; set
     // a board with words on it: the board here, the words by the sign atlas
     if (p.shade === 'sign') signOn(look, chunk, p, input.marks?.[p.mark ?? -1]);
     const tiny = p.soft === true && Math.max(p.hx, p.hy, p.hz) < 1.2 && Math.min(p.hx, p.hz) < 0.12;
-    const g = p.shade === 'bars' ? bars : tiny ? small : big;
+    // a wide sheet of cloth overhead is a roof the sun comes through
+    const roof = s === S.cloth && thin === p.hy && p.hx * p.hz > 6 && !INLAY[p.shade + (p.soft && !p.rot && p.hy <= 0.04 ? '' : '!')];
+    const g = p.shade === 'bars' ? bars : tiny ? small : roof ? veil : big;
     g.color(c[0], c[1], c[2]).surf(s);
     if (p.rot) { q.set(p.rot.x, p.rot.y, p.rot.z, p.rot.w); g.push(m.compose(v.set(p.x, p.y, p.z), q, one)); } else g.at(p.x, p.y, p.z);
     if (p.shade === 'bars') {
@@ -192,6 +212,7 @@ export function dressInto(look: Look, input: PlaceInput, o: { seed?: number; set
   }
   chunk.addGeo(big);
   chunk.addGeo(small, undefined, 0, [1, 1, 1], 'kit', true);
+  if (veil.vertexCount) chunk.addGeo(veil, undefined, 0, [1, 1, 1], 'kit', 'veil');
   if (bars.vertexCount) chunk.addGeo(bars, undefined, 0, [1, 1, 1], 'mesh', true);
 
   // ---- homes: a kit bay a letter ----
@@ -217,8 +238,10 @@ export function dressInto(look: Look, input: PlaceInput, o: { seed?: number; set
         if (!L) continue;
         const lx = flip ? span - (i + 0.5) * bw : (i + 0.5) * bw;
         // (on the phone a home from the fourth storey up is its flat stand-in: nobody gets near it, and the whole place is drawn at once)
-        chunk.add(L.bay, at(lx, ly, 0, bw / BAY, h / ST), seed, { tint: [paint[0] * shade, paint[1] * shade, paint[2] * shade], variant: L.variant, lod: phone && w.rows.length - 1 - k >= 3 });
-        for (const [mod, ax, ay, az, chance] of L.add ?? []) if (chance === undefined || wr() < chance) chunk.add(mod, at(lx + ax * Math.min(1, bw / BAY), ly + ay * (h / ST), az), wr(), { lod: phone || w.rows.length - 1 - k >= 3 });
+        const bm = at(lx, ly, 0, bw / BAY, h / ST), cell = cellAt(bm, h + 1), tint: [number, number, number] = [paint[0] * shade, paint[1] * shade, paint[2] * shade];
+        cell.chunk.add(L.bay, bm, seed, { tint, variant: L.variant, lod: phone && w.rows.length - 1 - k >= 3 });
+        cell.flat?.add(L.bay, bm, seed, { tint, lod: true });
+        for (const [mod, ax, ay, az, chance] of L.add ?? []) if (chance === undefined || wr() < chance) cell.chunk.add(mod, at(lx + ax * Math.min(1, bw / BAY), ly + ay * (h / ST), az), wr(), { lod: phone || w.rows.length - 1 - k >= 3 });
         bays++;
       }
     });
@@ -231,7 +254,7 @@ export function dressInto(look: Look, input: PlaceInput, o: { seed?: number; set
   });
   chunk.addGeo(shell);
 
-  return { chunk, count: { parts, bays, marks } };
+  return { chunk, cells: [...cells.values()], count: { parts, bays, marks } };
 }
 
 const SIGN_WIDE = ['wanhinglung', 'congee', 'herbal', 'store', 'goldsmith', 'laundry', 'barber', 'clinic', 'watch', 'hardware', 'incense'];

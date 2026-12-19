@@ -1,4 +1,5 @@
 // The quests as data: nothing in them may name a place, a person, a den or a line that is not there.
+import '../old-plan';
 import { MOMENTS } from '../../src/game/moments';
 import { describe, expect, it } from 'vitest';
 import { PLAN } from '../../src/city/plan';

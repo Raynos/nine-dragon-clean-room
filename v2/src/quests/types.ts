@@ -21,7 +21,7 @@ export type Beat = LineRef | { choose: readonly Choice[] } | { if: string; say: 
 
 export type Goal =
   /** be there. `brisk`: in this many seconds there is something extra in it; late is never a failure */
-  | { do: 'go'; at: Where; near?: number; brisk?: number }
+  | { do: 'go'; at: Where; near?: number; brisk?: number; /** who is sent to that den runs there too, from here: be first and there is something extra */ race?: Where }
   | { do: 'talk'; to: PersonId; say: readonly Beat[] }
   /** look at what they sell (game/shop.ts). Buying is up to them */
   | { do: 'shop'; to: PersonId }
