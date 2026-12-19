@@ -27,7 +27,7 @@ describe('the train', () => {
       }
     }
     expect([...bad.values()]).toEqual([]);
-    expect([...at]).toHaveLength(3);
+    expect([...at]).toHaveLength(4);
     expect(turns).toBe(2);
   }, 90_000);
 });
@@ -56,23 +56,26 @@ describe('a train that goes by', () => {
   }, 60_000);
 });
 
-describe('the third quest', () => {
+describe.each([
+  // (the rent collector is the first fight that is meant to be lost now and then: 4 times in 15 by this player)
+  { quest: 'every-lantern-leans', name: 'the third quest', rides: 8, secs: 420 },
+  { quest: 'the-nineteenth-step', name: 'the fourth quest', rides: 20, secs: 420 },
+])('$name', ({ quest, rides, secs }) => {
   it.each(['one', 'two', 'three'])('is played through, train and all (%s)', async (seed) => {
     await beginSunny(1); // (the city stands before the save is made, as on the page)
-    const s = await beginSunny(seed, { save: testSave('every-lantern-leans')! }), g = s.game, log: string[] = [];
-    let rode = 0, downs = 0, lowest = Infinity;
+    const s = await beginSunny(seed, { save: testSave(quest)! }), g = s.game, log: string[] = [];
+    let rode = 0, downs = 0;
     g.on((e) => {
       if (e.type === 'step') log.push(`${g.time.toFixed(0)} s ${e.step.text}`);
       if (e.type === 'step_done') log.push(`${g.time.toFixed(0)} s done: ${e.step.text}`);
       if (e.type === 'down') { downs++; log.push(`${g.time.toFixed(0)} s down`); }
     });
-    while (g.time < 420 && !g.log.isDone('every-lantern-leans')) { s.tick(); if (g.riding) rode += M.tick; lowest = Math.min(lowest, s.hero.pos.y); }
+    while (g.time < secs && !g.log.isDone(quest)) { s.tick(); if (g.riding) rode += M.tick; }
     const h = s.hero.pos, all = [...log, `${g.time.toFixed(0)} s at ${h.x.toFixed(0)}, ${h.y.toFixed(0)}, ${h.z.toFixed(0)}; rode ${rode.toFixed(0)} s; lost ${JSON.stringify(s.bot.lost)}`].join('\n');
     console.info(all);
-    expect(g.log.isDone('every-lantern-leans'), all).toBe(true);
+    expect(g.log.isDone(quest), all).toBe(true);
     expect(s.bot.lost, all).toEqual([]);
-    expect(rode, all).toBeGreaterThan(8);
-    // (the rent collector is the first fight that is meant to be lost now and then: 4 times in 15 by this player. They get up and go on)
+    expect(rode, all).toBeGreaterThan(rides);
     expect(downs, all).toBeLessThan(2);
   }, 120_000);
 });

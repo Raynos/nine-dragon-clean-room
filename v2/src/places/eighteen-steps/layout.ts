@@ -66,6 +66,9 @@ function station(b: Build): void {
   });
   // the mast with the train's green ring on it: over the arch, and the one thing up there that is not red. The way home, from the Foot
   b.mark({ kind: 'station-mast', at: [-50.4, PLAT, 242.4], yaw: Math.PI, size: [10, 24, 1], id: 'station-mast' }, () => { const [x, y, z] = [-50.4, PLAT + 19, 242.4]; b.box('trim', [x - 0.3, x + 0.3], [PLAT, y - 4.6], [z - 0.3, z + 0.3]); b.beam('plant', [x, y, z - 0.3], [x, y, z + 0.3], 10, 10, { drum: true, soft: true }); for (const s of [-1, 1]) b.beam('sign', [x, y, z + s * 0.3], [x, y, z + s * 0.45], 5, 5, { drum: true, soft: true }); for (const s of [-1, 1]) b.box('plant', [x - 6, x + 6], [y - 0.9, y + 0.9], [z + s * 0.6 - 0.1, z + s * 0.6 + 0.1], { soft: true }); });
+  // tea eggs at the Bay end, and a shrine no higher than a child at the other
+  b.mark({ kind: 'cart', at: [-53.4, PLAT, 240], yaw: Math.PI / 2, size: [1.8, 1.4, 0.8], id: 'tea-eggs' }, () => { b.box('wood', [-53.8, -53], [PLAT, PLAT + 0.95], [239.1, 240.9]); for (const z of [239.5, 240.4]) b.drum('metal', -53.4, [PLAT + 0.95, PLAT + 1.25], z, 0.26, { soft: true }); });
+  b.mark({ kind: 'shrine', at: [-25.5, PLAT, 240.8], yaw: -Math.PI / 2, size: [0.8, 1.4, 0.7], id: 'line-shrine' }, () => { b.box('slab', [-25.8, -25.2], [PLAT, PLAT + 0.6], [240.45, 241.15]); b.box('red', [-25.7, -25.2], [PLAT + 0.6, PLAT + 1.2], [240.5, 241.1], { soft: true }); b.box('gold', [-25.85, -25.15], [PLAT + 1.2, PLAT + 1.3], [240.4, 241.2], { soft: true }); b.box('glow', [-25.74, -25.7], [PLAT + 0.75, PLAT + 1], [240.68, 240.92], { soft: true }); });
   b.box('wood', [-53.6, -51.6], [PLAT, PLAT + 0.46], [237.4, 238]); b.pot(-48.6, PLAT, 237, 1.5); b.pot(-31.4, PLAT, 237, 1.5);
   b.box('wall', [X1, X1 + 0.6], [pit, PLAT + 6.6], [242, BOX.z[1]]); b.homes(Z(X1, -1), [z0, 242], PLAT, ['wLw', 'DTs'], { back: 0.6, h: 3.3, seed: 803, tint: 'amber', shade: 'blush' });
 }
