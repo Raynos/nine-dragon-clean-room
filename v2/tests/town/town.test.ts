@@ -154,6 +154,23 @@ describe('what they do about things', () => {
     for (let i = 0; i < 300; i++) c.tick(DT, w);
     expect(of(c).some((a) => a.look === what)).toBe(false);
   });
+  it('a wonder stops the square: one after the other they stand, turn to it and stare, and go on when it is over', () => {
+    const w = world(busy('dragon-gate-square')), c = crowd('dragon-gate-square', w), what = { x: w.hero.x + 30, y: w.hero.y + 25, z: w.hero.z };
+    const seated = new Map(of(c).filter((a) => a.doing === 'sit').map((a) => [a, { ...a.pos }]));
+    c.notice(what, 45);
+    const stares = (): number => of(c).filter((a) => a.stare).length;
+    for (let i = 0; i < 8; i++) c.tick(DT, w);
+    const first = stares();
+    for (let t = 0; t < 8; t += DT) c.tick(DT, w);
+    const on = of(c).filter((a) => a.who.role !== 'runner' && a.doing === 'stand' && !a.job), then = stares();
+    expect(then).toBeGreaterThan(Math.max(5, first));
+    expect(on.filter((a) => a.stare && a.look === what).length / on.length).toBeGreaterThan(0.8);
+    for (const a of on.filter((x) => x.stare)) expect(Math.abs(Math.sin((a.facing - Math.atan2(what.x - a.pos.x, what.z - a.pos.z)) / 2)), a.who.id).toBeLessThan(0.2);
+    for (const [a, p] of seated) if (a.doing === 'sit') expect(dist(a.pos, p), a.who.id).toBeLessThan(0.3);
+    for (let t = 0; t < 50; t += DT) c.tick(DT, w);
+    expect(stares()).toBe(0);
+    expect(of(c).filter((a) => a.doing === 'walk' && Math.hypot(a.vel.x, a.vel.z) > 0.4).length).toBeGreaterThan(3);
+  });
   it('they run from a fight, get away from it, and come back when it is over', () => {
     for (const role of ['vendor', 'sitter', 'stroller', 'doer']) {
       const d = 'dragon-gate-square', w = world(role === 'doer' ? plans.get(d)!.heart! : busy(d)), p = w.hero, c = crowd(d, w), at = of(c).filter((a) => a.far < 45 && a.who.role === role)[0], danger = [{ ...at.pos, r: 2 }];

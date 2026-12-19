@@ -231,7 +231,7 @@ export class TownView {
     const has = new Set(this.pool.map((b) => b.who));
     for (const a of street) {
       const key = a.who.id, far = gap(a.pos, eye), speaks = talk.speaker === a, s = talk.speaker, f: Figure = {
-        key, pos: a.pos, facing: a.facing, pace: Math.hypot(a.vel.x, a.vel.z), action: a.act, job: a.job, seat: a.seat,
+        key, pos: a.pos, facing: a.facing, pace: Math.hypot(a.vel.x, a.vel.z), action: a.act, job: a.job, seat: a.seat, stare: a.stare,
         look: a.look ?? (s && !speaks && talk.party.includes(a) ? { x: s.pos.x, y: s.pos.y + (s.doing === 'sit' ? 1.15 : 1.5), z: s.pos.z } : null),
         ...(speaks && { face: talk.face, talk: talk.loud, speak: 1 }), ...(s && !speaks && talk.party.includes(a) && { listen: 1 }),
       };
