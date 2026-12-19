@@ -67,7 +67,7 @@ export function makeWetGround(ctx: LookCtx, y = 0): WetGround {
   // (by openness the stone is the day's wherever it lies: half dry, dark, water only in its dips)
   const byOpen = !!ctx.day.field;
   const dayG: N = byOpen ? ctx.day.k : ctx.day.at(P);
-  const dip = byOpen ? smoothstep(0.6, 0.65, low) : smoothstep(mix(float(0.6), float(0.5), dayG), mix(float(0.66), float(0.57), dayG), low);
+  const dip = byOpen ? smoothstep(0.68, 0.72, low) : smoothstep(mix(float(0.6), float(0.5), dayG), mix(float(0.66), float(0.57), dayG), low);
   const inJoint = float(1).sub(smoothstep(0.006, 0.03, jd)).mul(byOpen ? 0.35 : 1);
   // the gangway: steel chequer plate, in sheets 1.2 by 2.4 m
   const inPlate = step(plate.x, p.x).mul(step(p.x, plate.z)).mul(step(plate.y, p.y)).mul(step(p.y, plate.w));
@@ -83,7 +83,7 @@ export function makeWetGround(ctx: LookCtx, y = 0): WetGround {
   const pud = mix(max(dip, inJoint.mul(0.85)), dip.mul(0.5), inPlate).mul(ctx.wet);
   // at night it rains and all of it is wet; by day the shower has passed: water in the dips, damp round them, dry stone between
   // (by openness: dry stone, and damp only in a wide ring round each pool)
-  const damp = mix(smoothstep(0.3, 0.6, low).mul(0.4).add(0.6), byOpen ? smoothstep(0.46, 0.62, low).mul(0.9) : smoothstep(0.2, 0.46, low).mul(0.65).add(0.35), dayG).mul(ctx.wet);
+  const damp = mix(smoothstep(0.3, 0.6, low).mul(0.4).add(0.6), byOpen ? smoothstep(0.54, 0.68, low).mul(0.9) : smoothstep(0.2, 0.46, low).mul(0.65).add(0.35), dayG).mul(ctx.wet);
 
   // every slab its own stone: you can count them
   // by lamp the slabs differ a great deal, dark and wet; in the sun they are one warm pale stone, a slab a shade from the next
@@ -113,7 +113,8 @@ export function makeWetGround(ctx: LookCtx, y = 0): WetGround {
   const nxz = mix(dry2, rings.mul(0.14), dip).add(rings.mul(0.025));
   const Nw = normalize(vec3(nxz.x, 1, nxz.y));
 
-  const roughStone = mix(float(0.34), float(0.12), damp).add(nC.a.mul(0.06)).add(sh2.mul(0.14));
+  // (by openness the dry stone is matt: the low sun must not glare white off the whole street)
+  const roughStone = mix(float(byOpen ? 0.95 : 0.34), float(byOpen ? 0.3 : 0.12), damp).add(nC.a.mul(0.06)).add(sh2.mul(0.14));
   const roughPlate = mix(float(0.42), float(0.2), loz).add(plateRust.mul(0.3));
   const rough = mix(mix(roughStone, roughPlate, inPlate), float(0.02), pud);
 
@@ -146,7 +147,7 @@ export function makeWetGround(ctx: LookCtx, y = 0): WetGround {
 
   // stone seen by day is paler than stone seen by lamp
   const open = ctx.day.openAt(P, vec3(0, 1, 0));
-  mat.colorNode = alb.mul(mix(vec3(1), byOpen ? vec3(1.36, 1.18, 0.98) : vec3(1.8, 1.5, 1.2), dayG)).mul(open.mul(0.3).add(0.7));
+  mat.colorNode = alb.mul(mix(vec3(1), byOpen ? vec3(1.0, 0.86, 0.7) : vec3(1.8, 1.5, 1.2), dayG)).mul(open.mul(0.3).add(0.7));
   (mat as N).aoNode = open;
   mat.roughnessNode = clamp(rough, 0.03, 1);
   mat.metalnessNode = inPlate.mul(0.55).mul(float(1).sub(plateRust));
@@ -154,7 +155,8 @@ export function makeWetGround(ctx: LookCtx, y = 0): WetGround {
   // the mirror stands in for the environment on this surface
   (mat as N).envNode = vec3(0);
   const dayP = ctx.day.at(P);
-  const fill = ctx.lamps.fill(P, vec3(0, 1, 0)).mul(ctx.day.lamps(P)).add(ctx.lamps.skyLight(P, vec3(0, 1, 0)).mul(float(1).sub(dayP))).add(ctx.day.streetAt(P, vec3(0, 1, 0)).mul(mix(vec3(1), vec3(1.8, 1.5, 1.2), dayP)).mul(open.mul(-1.0).add(1.6)));
+  // (by openness the field holds the sun's first bounce, and most of that comes off this very floor: it takes a third)
+  const fill = ctx.lamps.fill(P, vec3(0, 1, 0)).mul(byOpen ? 0.33 : 1).mul(ctx.day.lamps(P)).add(ctx.lamps.skyLight(P, vec3(0, 1, 0)).mul(float(1).sub(dayP))).add(ctx.day.streetAt(P, vec3(0, 1, 0)).mul(mix(vec3(1), vec3(1.8, 1.5, 1.2), dayP)).mul(open.mul(-1.0).add(1.6)));
   // warm glints: the sun caught on the worn wet edge of a slab, in flecks, where the sun reaches
   const sunUp = ctx.day.farAt(P, vec3(0, 1, 0), false).mul(dayG).mul(open).mul(ctx.wet);
   // (long soft runs of it, a slab in six, and only where the eye looks into the sun's own light on the stone)

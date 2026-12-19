@@ -17,11 +17,13 @@ import { makeAir, type Air } from './air';
 import { makePost, type Post, type Grade } from './post';
 import { Kit, KitChunk, LAYER_SMALL } from './kit';
 import { registerModules } from './modules';
+import { defineStack } from './stack';
 import { Day } from './day';
 
 export * from './geo';
 export * from './kit';
 export * from './modules';
+export { dressStack, type StackOpts } from './stack';
 export { SIGNS } from './signs';
 export type { Lamp } from './lamps';
 export type { LookTier } from './tier';
@@ -116,6 +118,7 @@ export class Look {
       anchor: (x, y, z, module) => this.anchors.push({ x, y, z, module }),
     };
     registerModules(this.kit);
+    defineStack(this.kit);
     this.air = makeAir(this.ctx, scene);
     camera.layers.enable(LAYER_SMALL);
   }

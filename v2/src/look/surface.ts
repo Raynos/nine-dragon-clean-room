@@ -92,7 +92,8 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
 
   const base = aCol.rgb.mul(mix(vec3(1), tint, tintable));
   const dirt = mix(vec3(0.3, 0.31, 0.27), vec3(0.62, 0.58, 0.5), clean);
-  const rustCol = mix(RUST_DARK, RUST_LIGHT, nC.r);
+  // (in the stacked city iron is old and brown under soot: no orange)
+  const rustCol = mix(RUST_DARK, RUST_LIGHT, nC.r).mul(ctx.day.field ? vec3(0.46, 0.36, 0.3) : vec3(1));
   const rustSum = nB.r.mul(mix(float(0.45), float(0.3), clean)).add(nC.a.mul(0.25)).add(wear.mul(0.7)).add(drip.mul(0.3)).add(splash.mul(0.2)).add(nA.g.mul(0.2));
 
   // 0 concrete
@@ -103,7 +104,7 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
 
   // 1 painted plaster, peeling to the render under it
   const peel = smoothstep(0.6, 0.66, nB.g.mul(0.55).add(nA.r.mul(0.35)).add(wear.mul(0.5)).add(nC.a.mul(0.15))).mul(float(1).sub(clean));
-  let c1: N = mix(base.mul(nB.r.mul(0.3).add(0.85)), mix(vec3(0.3, 0.29, 0.27), vec3(0.66, 0.63, 0.56), clean).mul(nC.r.mul(0.5).add(0.7)), peel);
+  let c1: N = mix(base.mul(nB.r.mul(0.3).add(0.85)), mix(vec3(0.3, 0.29, 0.27), vec3(0.66, 0.63, 0.56), clean).mul(nC.r.mul(0.5).add(0.7)).mul(ctx.day.field ? 0.45 : 1), peel);
   c1 = mix(c1, c1.mul(dirt), grime);
   const r1 = mix(float(0.7), float(0.9), peel);
   const h1 = peel.mul(-0.003).add(nC.r.mul(0.002));

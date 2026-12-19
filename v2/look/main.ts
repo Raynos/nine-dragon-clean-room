@@ -71,7 +71,7 @@ const tBuild0 = performance.now();
 // (a stand is built open: nothing of it is cut away to let the sun in)
 if (canyonStand) OPEN.on = false;
 look = await createLook(renderer, scene, camera, base, canyonStand
-  ? { fieldMin: CANYON_FIELD.min, fieldMax: CANYON_FIELD.max, fieldCell: 2, groundY: 0, byOpenness: true, salt: q.get('cold') ? Math.floor(Math.random() * 1e6) : 0, grade: (q.get('grade') ?? 'a') as Grade }
+  ? { fieldMin: CANYON_FIELD.min, fieldMax: CANYON_FIELD.max, fieldCell: 2, groundY: 0, byOpenness: true, mirrorLayer: 3, salt: q.get('cold') ? Math.floor(Math.random() * 1e6) : 0, grade: (q.get('grade') ?? 'a') as Grade }
   : { fieldMin: FIELD.min, fieldMax: FIELD.max, groundY: 0, sky: SKY, salt: q.get('cold') ? Math.floor(Math.random() * 1e6) : 0, grade: (q.get('grade') ?? 'a') as Grade });
 const canyon = canyonStand ? buildCanyon(look, { sun: Number(q.get('sun') ?? 1), dress: q.get('dress') !== '0', shadowMap: base.shadowMap }) : null;
 const square = canyon ? { update: (t: number) => canyon.update(t, camera.position) } : buildSquare(look);

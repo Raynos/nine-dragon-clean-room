@@ -115,7 +115,7 @@ export function makeGlassMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial 
   // lit or dark: more dark flats than lit ones, by seed and the bay's own bias
   // whole stairwells sleep while others are awake: the share lit drifts across a wall
   const wp = vec2(positionWorld.x.add(positionWorld.z), positionWorld.y);
-  const awake = texture(ctx.noise, wp.mul(0.011)).g.sub(0.5).mul(0.9);
+  const awake = texture(ctx.noise, wp.mul(0.011)).g.sub(0.5).mul(ctx.day.field ? 0.2 : 0.9);
   // (in a city by openness the deep is lit all day: few rooms are dark)
   const on = step(fract(h1.mul(3.7).add(h3)), data.w.add(ctx.day.field ? 0.8 : 0.62).add(awake));
   const dim = mix(float(ctx.day.field ? 0.1 : 0.03), float(1), on);
@@ -125,7 +125,7 @@ export function makeGlassMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial 
   mat.roughnessNode = mix(float(0.05), float(0.5), max(bars, film.mul(0.6)));
   mat.metalnessNode = float(0);
   // (by openness a lit room must stand against daylight in the street: its lamp is seen as the eye sees it, not as the film does)
-  mat.emissiveNode = inside.mul(2.3).mul(ctx.day.kept(positionWorld, 0.12)).mul(ctx.day.field ? mix(float(1), float(1.8), ctx.day.k) : float(1));
+  mat.emissiveNode = inside.mul(2.3).mul(ctx.day.kept(positionWorld, 0.12)).mul(ctx.day.field ? mix(vec3(1), vec3(3.2, 2.6, 1.9), ctx.day.k).mul(mix(float(1), float(0.4), step(0.45, data.w))) : vec3(1));
   (mat as N).receivedShadowNode = ctx.day.received;
   return mat;
 }

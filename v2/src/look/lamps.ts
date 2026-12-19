@@ -271,7 +271,7 @@ export class LampField {
     if (!d) return 1;
     const t = Math.min(1, Math.max(0, (sky - 0.06) / 0.3));
     // (and under any day a lamp is less than it is at night: the eye is set for the sun)
-    return (1 - (1 - d.left) * d.k * t * t * (3 - 2 * t)) * (1 - 0.7 * d.k);
+    return (1 - (1 - d.left) * d.k * t * t * (3 - 2 * t)) * (1 - 0.5 * d.k);
   }
   /** the sky's share at a point, for whoever sets the exposure (1 outside the field) */
   skyAtPoint(x: number, y: number, z: number): number {
