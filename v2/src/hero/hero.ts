@@ -139,6 +139,8 @@ export class Hero {
     if (this.sim.patches.length && this.clothGPU) {
       const floorY = this.ground ? this.ground(st.pos.x, st.pos.z, st.pos.y) : st.grounded ? st.pos.y : -1e9;
       const jumped = this.lastPos.distanceToSquared(this.group.position) > 4;
+      // seated, a coat's skirt and a scarf's tail lie on the seat behind its edge
+      this.sim.seat = st.mode === 'sit' ? { x: st.pos.x, y: st.pos.y + (st.seat ?? 0.46), z: st.pos.z, fx: Math.sin(st.facing), fz: Math.cos(st.facing), front: 0.13 * s } : null;
       this.lastPos.copy(this.group.position);
       this.sim.update(dt, (bone) => {
         let f = this.frames.get(bone);

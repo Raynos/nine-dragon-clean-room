@@ -21,8 +21,16 @@ export interface Vec3Like { x: number; y: number; z: number }
  * - climb:  hand over hand up a wall straight ahead; holds are every 0.45 m of `pos.y`.
  * - ladder: on rungs every 0.3 m of `pos.y`, straight ahead.
  * - down:   knocked off the feet, onto the back, away from where it faces. `down` says since when, and when it gets up.
+ * - sit:    seated. `pos` is the floor under the hips and `facing` the way the sitter looks; `seat` is how high the seat
+ *           is. Feet flat on the floor in front, hands on the thighs. `lookAt`, `face`, `talk` and one-shot actions work
+ *           as they do standing. It takes 0.45 s to sit down or stand up. Standing, a body's feet are 0.36 m (at 1.75 m
+ *           tall) in front of where it will sit: to sit down from a walk, stop there with the back to the seat and move
+ *           `pos` to the seat over those 0.45 s, and the other way to stand up; the feet stay where they are.
+ * - cower:  down on the heels, back rounded, head between the knees, arms over the head, shaking. `lookAt` is ignored.
+ *           0.45 s down and up, where it stands.
+ *           Seated or cowering, everything that moves by itself (breath, sway, the shake) repeats every 2 s.
  */
-export type HeroMode = 'move' | 'dodge' | 'zip' | 'vault' | 'glide' | 'dive' | 'stun' | 'climb' | 'ladder' | 'down';
+export type HeroMode = 'move' | 'dodge' | 'zip' | 'vault' | 'glide' | 'dive' | 'stun' | 'climb' | 'ladder' | 'down' | 'sit' | 'cower';
 
 /**
  * A one-shot move played over the body's mode. `t` is seconds since it began; the controller owns the
@@ -62,6 +70,8 @@ export interface HeroState {
   vel: Vec3Like;
   grounded: boolean;
   mode: HeroMode;
+  /** With mode 'sit': the seat's height over `pos`, metres. Omit for a chair or a bench: 0.46. */
+  seat?: number;
   /** True while sprinting; only changes the style of the run. */
   sprinting?: boolean;
   /** Where the eyes want to go, in the world (a point). Omit to look where the body is going. */

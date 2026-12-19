@@ -9,10 +9,14 @@ import { ground, RAMP, STAIRS } from './stage';
 export const SCENARIOS = ['idle', 'walk', 'run', 'sprint', 'startstop', 'turn', 'circle', 'jump', 'fall', 'hardland', 'dive', 'glide', 'dodge',
   'climb', 'ladder', 'hook', 'pull', 'draw', 'sword', 'swordrun', 'ramp', 'stairs', 'talk', 'reel',
   // a foe's: what the fight view asks of a body (combat/bodies.ts)
-  'foe', 'chop', 'aim', 'club', 'whistle', 'haymaker', 'backhand', 'slam', 'sweep', 'thrust', 'plunge', 'stagger', 'down', 'dead', 'brawl'] as const;
+  'foe', 'chop', 'aim', 'club', 'whistle', 'haymaker', 'backhand', 'slam', 'sweep', 'thrust', 'plunge', 'stagger', 'down', 'dead', 'brawl',
+  // a townsperson's: seated, sitting down and standing up again, and down on the heels with the arms over the head
+  'sit', 'sitdown', 'cower'] as const;
 export type Scenario = typeof SCENARIOS[number];
 
 const TICK = 1 / 60;
+/** how far in front of a seat somebody stands who is about to sit on it */
+export const SIT_STEP = 0.36;
 const damp = (a: number, b: number, rate: number, dt: number) => a + (b - a) * (1 - Math.exp(-rate * dt));
 
 export class Driver {
@@ -44,6 +48,7 @@ export class Driver {
     if (name === 'circle') s.pos.x = 3;
     if (name === 'reel') s.pos.z = -11;
     if (name === 'brawl') s.pos.z = -5;
+    if (name === 'sitdown') s.pos.z = SIT_STEP;
     this.teleported = true;
   }
 
@@ -65,6 +70,10 @@ export class Driver {
     const loopZ = (to: number, from: number) => { if (s.pos.z > to) { s.pos.z = from; this.teleported = true; } };
     switch (this.name) {
       case 'idle': break;
+      // (the seat is at the origin; standing, the body is SIT_STEP in front of it)
+      case 'sit': s.mode = 'sit'; { const u = t % 6; if (u > 2 && u < 2 + dt * 1.5) this.play('nod'); if (u > 4 && u < 4 + dt * 1.5) this.play('shrug'); } break;
+      case 'sitdown': { const u = t % 4.4, down = u > 0.8 && u < 3; s.mode = down ? 'sit' : 'move'; this.k = Math.min(1, Math.max(0, this.k + (down ? dt : -dt) / 0.45)); s.pos.z = SIT_STEP * (1 - this.k * this.k * (3 - 2 * this.k)); break; }
+      case 'cower': { const u = t % 4.4; s.mode = u > 0.8 && u < 3 ? 'cower' : 'move'; s.face = s.mode === 'cower' ? { shut: 0.9, browSad: 0.8 } : null; break; }
       case 'talk': s.talk = Math.max(0, Math.sin(t * 9) * Math.sin(t * 2.3 + 1)) * (Math.sin(t * 0.8) > -0.3 ? 1 : 0); break;
       case 'walk': targetSpeed = M.walkSpeed; fwd(); loopZ(8, -8); break;
       case 'run': targetSpeed = M.runSpeed; fwd(); loopZ(9, -9); break;
