@@ -6,28 +6,28 @@ export const updated = '19 December 2026';
 
 // What runs side by side. state: now, next or wait.
 export const lanes = [
-  { id: 'first-ten', title: 'The whole story, quests 1 to 8', state: 'now', to: 'play', img: 'n/eight-quests-run.jpg',
-    now: 'All eight quests of levels 1 to 6 are online, over six streets built by hand. A bot plays them from start to the written ending.',
-    next: 'A fresh reviewer gave it 5.0 out of 10. Next: a last boss worth the name, a map, and talks that show faces.' },
-  { id: 'daylight', title: 'How the city looks', state: 'now', to: 'plan-slice', img: 'n/look-r22.jpg',
-    now: 'Every street has one strong thing to look at, with real lanterns and leafy trees. About 6 out of 10 against the painting.',
-    next: 'Sword and level-up effects, and better things close to your hands.' },
+  { id: 'square-one', title: 'The city goes back to square one', state: 'now', to: 'city', img: 'c/slice-west-market-09-delivery-chase.jpg',
+    now: 'The sunny streets lost the walled city, so their layouts are dropped. All 60 views of levels 1 to 6 are painted again by day: the first mockups, with sun cut in.',
+    next: 'A plan of how the six places stack, then one 40 metre street in the game beside its painting.' },
+  { id: 'dead-drop', title: 'A new main story: Dead Drop', state: 'now', to: 'plan-story', img: 'c/slice-taiping-ward-09-blackout.jpg',
+    now: 'Eight serious missions with three bosses, and about half the time spent fighting. It replaces the lantern and errand quests.',
+    next: 'The first fights, on a plain test floor.' },
+  { id: 'fight', title: 'Fights with weight', state: 'now', to: 'game', img: 'n/hawk.jpg',
+    now: 'Being built: hits that stop you for a moment, parries, a stagger bar and finishers, learned from Cratefall.',
+    next: 'Bigger fights in waves, and camps of enemies that come back.' },
+  { id: 'screen', title: 'A new screen, and loot', state: 'now', to: 'game', img: 'n/eight-quests-run.jpg',
+    now: 'Being built: the layout of Signal Dunes, which scored best: action bar, health orb, target, and a small map that is always on.',
+    next: 'Bag, character, gear in four grades, and a board of contracts.' },
   { id: 'people', title: 'People and enemies', state: 'now', to: 'game', img: 'n/painted-faces.jpg',
-    now: 'Every enemy has a real body. Faces have bones and real skin colour. Chief Engineer Ma is in.',
-    next: 'Mouths, and people who sit down and duck when a fight starts.' },
-  { id: 'scene', title: 'The first cutscene', state: 'now', to: 'scenes', img: 'n/scene8.jpg',
-    now: 'It plays in the real square in daylight, and every line shows a face.',
-    next: 'Mouths and brows.' },
-  { id: 'smooth', title: 'Smooth on a phone', state: 'now', to: 'polish', img: 'n/four-quests-run.jpg',
-    now: 'Nine and a half minutes at half speed on a Mac browser: one slow frame. Not yet tried on a real iPhone since your last test.',
-    next: 'A 20 minute run that watches memory.' },
+    now: 'Being built: bodies that react to the side they are hit on, and fall in different ways.',
+    next: 'The cast of the new story, and the case on your arm.' },
 ];
 
 // The six steps every District goes through. 0 to do, 1 now, 2 done. Mockups are counted from the pictures.
 export const steps = ['Mockups', 'Built in grey', 'Walked and passed', 'Painted over the grey', 'Real graphics', 'People and quests'];
 
 export const districts = [
-  { id: 'dragon-gate-square', name: 'Dragon Gate Square', levels: '1 to 2', at: [2, 2, 2, 1, 1],
+  { id: 'dragon-gate-square', name: 'Dragon Gate Square', levels: '1 to 2', at: [0, 0, 0, 0, 0],
     idea: 'The square you arrive in, and the places round it.',
     see: 'play/?place=dragon-gate-square&dress=1',
     cover: 'p/2026-12-18-look-desktop.jpg',
@@ -44,7 +44,7 @@ export const districts = [
       ['09-kite-ledge', 'Kite Village from below', 'The pocket you visit at level 3.'],
       ['10-quiet-hour', 'A quiet hour', 'Slow exercises before the stalls open.'],
     ] },
-  { id: 'through-tower-station', name: 'Through-Tower Station', levels: '1 to 2', at: [2, 2, 0, 1, 1],
+  { id: 'through-tower-station', name: 'Through-Tower Station', levels: '1 to 2', at: [0, 0, 0, 0, 0],
     idea: 'The train runs through the middle of a tower of homes.',
     see: 'play/?place=through-tower-station&dress=1',
     shots: [
@@ -59,7 +59,7 @@ export const districts = [
       ['09-conductors-office', 'Pang’s office', 'The door that sticks.'],
       ['10-roof-stair', 'The shut way up', 'The upper city behind a chained gate.'],
     ] },
-  { id: 'west-market', name: 'West Market', levels: '2 to 3', at: [2, 2, 0, 1, 1],
+  { id: 'west-market', name: 'West Market', levels: '2 to 3', at: [0, 0, 0, 0, 0],
     idea: 'A night market that took over an old car park.',
     see: 'play/?place=west-market&dress=1',
     shots: [
@@ -74,7 +74,7 @@ export const districts = [
       ['09-delivery-chase', 'The chase', 'Down the ramp at full crowd.'],
       ['10-from-the-train-stop', 'From the train stop', 'The whole market across the gap.'],
     ] },
-  { id: 'eighteen-steps', name: 'Eighteen Steps', levels: '2 to 4', at: [2, 2, 0, 1, 1],
+  { id: 'eighteen-steps', name: 'Eighteen Steps', levels: '3 to 4', at: [0, 0, 0, 0, 0],
     idea: 'A stair street made of rooms, with houses built across it again and again.',
     see: 'play/?place=eighteen-steps&dress=1',
     shots: [
@@ -89,7 +89,7 @@ export const districts = [
       ['09-over-the-stair', 'Over the stair', 'Through the upper floors of the houses.'],
       ['10-the-foot', 'The Foot', 'Taiping Ward starts behind the water tank.'],
     ] },
-  { id: 'taiping-ward', name: 'Taiping Ward', levels: '4 to 5', at: [2, 2, 1, 1, 1],
+  { id: 'taiping-ward', name: 'Taiping Ward', levels: '4 to 5', at: [0, 0, 0, 0, 0],
     idea: 'Everyone lives round Mr. Ho’s noodle pot. Streets, flats and washing lines are stacked on every side of one tall court.',
     see: 'play/?place=taiping-ward&dress=1',
     built: { round: 'Round 2: painted over the real grey', text: 'Left is the real model. Right is the same screenshot, painted. All ten show one building, because every wall, window and stair comes from the model. They also show what the grey still lacks: the floors are too wide and empty, the light is too brown, and the view from the bridge is badly framed. Nobody has walked it yet.', from: 'n/taiping-grey-', paint: 'n/taiping-over-' },
@@ -106,7 +106,7 @@ export const districts = [
       ['09-blackout', 'The blackout', 'The fight when the power dies.'],
       ['10-edge-to-the-vein', 'The edge', 'Dragon Vein’s red pipes are right across the gap.'],
     ] },
-  { id: 'dragon-vein', name: 'Dragon Vein', levels: '5 to 6', at: [2, 2, 0, 1, 1],
+  { id: 'dragon-vein', name: 'Dragon Vein', levels: '5 to 6', at: [0, 0, 0, 0, 0],
     idea: 'The city’s great red pipes, and the families who live between them.',
     see: 'play/?place=dragon-vein&dress=1',
     shots: [
@@ -173,8 +173,10 @@ export const scenes = [
 ];
 
 export const quests = [
-  ['The Covered Road', '1', 'Hook'], ['Doors That Stick', '1 to 2', 'Dodge'], ['Every Lantern Leans', '2', 'Double jump'], ['The Nineteenth Step', '3', 'Sprint'],
-  ['Weighing the Kitchen', '4', 'Glide'], ['Rats Go Up', '5', 'Climb'], ['The Plumb Line', '5 to 6', 'Drop'], ['Everyone Looks Up', '6', 'Ride'],
+  ['Dead Drop', '1', 'The noodle house and the roofs'], ['Price on Your Arm', '1 to 2', 'On the moving train'],
+  ['Red Pole', '2 to 3', 'Boss: Iron Han'], ['Eighteen Floors Down', '3 to 4', 'Down the great stair under fire'],
+  ['The Surgeon', '4 to 5', 'Boss: Red Mask'], ['Hawk', '5 to 6', 'Boss: Neon Hawk'],
+  ['The Engineer', '6', 'Hold the gauge yard'], ['Forty Thousand', '6', 'Out through falling streets'],
 ];
 
 export const game = [
@@ -226,16 +228,15 @@ export const checks = [
 
 // Open decisions. Keep each id forever: saved picks are keyed by it. use: the option built meanwhile.
 export const asks = [
-  { id: 'daylight', q: 'Which daylight should the city have?', why: 'All three are painted over the same camera in our real square. Sun after rain is being built now.', use: 'C', opts: [
-    ['A', 'Clear morning', 'Blue sky, dry stone, crisp shadows.', 'n/day-a.jpg'],
-    ['B', 'Golden afternoon', 'Low honey light. Saved for the last quest either way.', 'n/day-b.jpg'],
-    ['C', 'Sun after rain', 'Blue sky mirrored in wet stone, neon in the shade.', 'n/day-c.jpg'],
-  ] },
   { id: 'scene-acting', q: 'Would you act a few lines to your phone camera?', why: 'We have no motion capture, so faces in cutscenes are animated by hand. Filming a real face for the ten or so biggest lines would look more natural. It needs a small free face-tracking model. The film would stay on your machines and never go in the game.', use: 'A', opts: [['A', 'No, animate by hand', 'Nothing needed from you.'], ['B', 'Yes, I’ll do it', 'A few minutes of pulling faces. I send the lines.'], ['C', 'Decide after a few more rounds', 'See how far the hand-made faces get first.']] },
   { id: 'look-mist', q: 'How misty should the city be?', why: 'Same spot, same rain. Thin mist gives darker shadows and sharper signs. Heavy mist hides the far walls.', use: 'A', opts: [['A', 'Thin', 'Crisp and dark, closest to the painting.', 'p/2026-12-18-mist-A.jpg'], ['B', 'Middling', 'Softer, with some glow in the air.', 'p/2026-12-18-mist-B.jpg'], ['C', 'Heavy', 'Pale and quiet. Towers fade away.', 'p/2026-12-18-mist-C.jpg']] },
 ];
 
 export const decided = [
+  ['Look', 'The first mockups, by day. The sun is cut into the walled city; buildings are never cleared away for it.'],
+  ['Main story', 'Dead Drop: serious, voiced, with about half the time fighting.'],
+  ['Size', '31 Districts: 3 at the start, 14 below and 14 above. The upper side may be up to 20% smaller. Nothing below is merged.'],
+  ['An MMO zone', 'A map that is always on, camps to grind, elites, rares, loot and contracts in every District.'],
   ['One progress page', 'Everything about this game goes here, and nowhere else.'],
   ['Polish', 'Nothing counts as done until it passes its checks on phone and desktop.'],
   ['City', 'Never paint the whole city. Design one District at a time: mockups, grey, mockups over the grey, again.'],
@@ -248,6 +249,8 @@ export const decided = [
 
 // Newest first: [day, title, text, pictures]. Append at the top, never rewrite.
 export const diary = [
+  ['19 December', 'Back to square one', 'Jake played it on a phone: nothing in the city was cyberpunk or a walled city any more. True: to let the sun in, the buildings had been cleared away. The target is the first mockups again, and all 60 are now painted by day. The old streets stay online until the new ones replace them.', ['c/slice-dragon-gate-square-02-the-square.jpg', 'c/slice-west-market-09-delivery-chase.jpg', 'c/slice-dragon-vein-06-on-the-pipe.jpg']],
+  ['19 December', 'The main story starts over', 'The old quests were too soft. The new story is Dead Drop: a delivery goes wrong, the case locks on to your arm, and every gang in the city wants you.', ['c/slice-taiping-ward-09-blackout.jpg']],
   ['19 December', 'The first real score: 5.0', 'A fresh reviewer played the slice on the same 56 point sheet as the other rooms. World 5.5, graphics 5.7, characters 5.4, play 4.8, interface 3.7, polish 5.0. Best: the open train, the writing, the glide and the crowded streets. Worst: the last boss can vanish, there is no map or bag, and effects are flat. Every fault now has an owner.', []],
   ['19 December', 'One strong thing in every street', 'A train through a lit hole in the tower, a lion dancing at the temple, a giant fish tank, a lit teahouse in a bridge, a glowing tooth, a huge gauge. Also leafy trees, real lanterns and a second train high over the temple.', ['n/look-r22.jpg', 'n/look-r22-board.jpg']],
   ['19 December', 'Newcomers find their way', 'Three fresh AI viewers looked at 58 spots over the whole story with the marker hidden. They chose right 54, 54 and 55 times, or 94 in 100. At the 30 places where you have to turn, they were right 28, 27 and 28 times. The bar was 9 in 10. Still weak: the top and foot of the red stair.', ['n/strangers-21.jpg']],

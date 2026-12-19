@@ -40,30 +40,77 @@ with the energy of a Cyberpunk 2077 trailer.
 | 150-240 m | The maze    | Shade, with sun falling down courts   |
 | 0-150 m   | Undercity   | Dark: lamps, neon, furnaces, water    |
 
-Eighteen Districts: nine hubs with people and quests, nine set pieces
-with one big idea each.
+**Equal content above and below the start.** Jake, 19 December: "there must
+be equal content above and below the 250m starting point". The maze is
+below the start too, so we count from 250 m. The upper side may be up to
+20% smaller ("a 20% margin of error is fine"). The ground is a target; the
+test of the stack plan checks it.
 
-| District              | Kind | Levels | Part      | Slice |
-|-----------------------|------|--------|-----------|-------|
-| Dragon Gate Square    | hub  | 1-2    | Middle    | 1     |
-| Through-Tower Station | set  | 1-2    | Middle    | 1     |
-| West Market           | hub  | 2-3    | Middle    | 1     |
-| Eighteen Steps        | set  | 2-4    | Middle    | 1     |
-| Taiping Ward          | hub  | 4-5    | Maze      | 1     |
-| Dragon Vein           | set  | 5-6    | Maze      | 1     |
-| Pear Garden           | set  | 6-7    | Maze      | 2     |
-| Temple Street         | hub  | 7-9    | Undercity | 2     |
-| Ghost Station         | hub  | 9-10   | Undercity | 3     |
-| Furnace Ward          | set  | 10-11  | Undercity | 3     |
-| Fort Ward             | hub  | 11-12  | Undercity | 3     |
-| Pump Cathedral        | set  | 13     | Undercity | 4     |
-| Coffin Row            | hub  | 13-14  | Undercity | 4     |
-| Hanging Wall          | set  | 14-15  | Maze, up  | 4     |
-| Kite Village          | hub  | 16-17  | Upper     | 5     |
-| Tea Terraces          | set  | 17-18  | Upper     | 5     |
-| Cloud Terrace         | hub  | 18-19  | Upper     | 5     |
-| Spire Foot            | set  | 19-20  | Upper     | 5     |
+| Part                | Districts | Ground, m2 | Levels |
+|---------------------|-----------|------------|--------|
+| Above               | 14        | 130,000    | 12-20  |
+| The start, at 250 m | 3         | 30,000     | 1-3    |
+| Below               | 14        | 130,000    | 3-12   |
 
+Equal means districts, ground, levels, camps, elites, bosses, shops and
+quests. The story goes down first, so slices 1 to 3 build below and slices
+4 to 6 build as much above.
+
+**Nothing below is cut to get there.** Jake: "If you are cutting content
+below don't do that" and "Unmerge below". The first plan had 24 Districts:
+3 at the start, 14 below, 7 above. A planner merged six of them away and
+Jake was never asked. All 24 are back, and seven new ones above make the
+two sides equal: **31 Districts**. On each side seven are hubs with people
+and quests and seven are set pieces with one big idea each.
+
+| District              | Kind | Levels | Part  | Slice |
+|-----------------------|------|--------|-------|-------|
+| Dragon Gate Square    | hub  | 1-2    | Start | 1     |
+| Through-Tower Station | set  | 1-2    | Start | 1     |
+| West Market           | hub  | 2-3    | Start | 1     |
+| Eighteen Steps        | set  | 3-4    | Below | 1     |
+| Taiping Ward          | hub  | 4-5    | Below | 1     |
+| Dragon Vein           | set  | 5-6    | Below | 1     |
+| Pear Garden           | set  | 6-7    | Below | 2     |
+| Throat's Foot, *back* | set  | 7      | Below | 2     |
+| Temple Street         | hub  | 7-8    | Below | 2     |
+| Sparrow Town, *back*  | hub  | 8      | Below | 2     |
+| Coffin Row            | hub  | 8-9    | Below | 2     |
+| Black Lotus, *back*   | hub  | 9      | Below | 2     |
+| Ghost Station         | hub  | 9-10   | Below | 3     |
+| Furnace Ward          | set  | 10     | Below | 3     |
+| Pump Cathedral        | set  | 10-11  | Below | 3     |
+| Pile Forest, *back*   | set  | 11     | Below | 3     |
+| Fort Ward             | hub  | 11-12  | Below | 3     |
+| Hanging Wall          | set  | 12-13  | Above | 4     |
+| Cable Cross, *new*    | hub  | 13     | Above | 4     |
+| Rooftop Town, *new*   | hub  | 13-14  | Above | 4     |
+| Water Tower V., *back*| hub  | 14     | Above | 4     |
+| Rain Works, *new*     | set  | 14-15  | Above | 4     |
+| Kite Village          | hub  | 15     | Above | 4     |
+| Sky Docks, *new*      | set  | 15-16  | Above | 5     |
+| Tea Terraces          | set  | 16     | Above | 5     |
+| Studio Nine, *new*    | hub  | 16-17  | Above | 5     |
+| Glass Market, *new*   | hub  | 17     | Above | 5     |
+| Visor Barracks, *new* | set  | 17-18  | Above | 5     |
+| The Balance, *back*   | set  | 18     | Above | 6     |
+| Cloud Terrace         | hub  | 18-19  | Above | 6     |
+| Spire Foot            | set  | 19-20  | Above | 6     |
+
+- **Cable Cross:** where all the cable cars meet: hanging platforms,
+  ticket gangs, fights from cabin to cabin.
+- **Rain Works:** the tanks, fans and pipes that make the city's rain.
+  Storms indoors, lightning, water that rises while you fight.
+- **Studio Nine:** where the city's adverts and films are shot. Streets
+  that are sets, actors with real guns, holograms that lie.
+- **Visor Barracks:** the company soldiers' own base. Drill decks, drone
+  racks, a break-in and a fight out.
+- **Rooftop Town:** the walled city's own roofs grown into a second town:
+  shacks, aerials, water tanks, plank streets and rooftop gangs.
+- **Sky Docks:** where the flying traffic lands: cranes, cargo drones and
+  moving decks 350 m up. Smugglers below, company soldiers above.
+- **Glass Market:** a shopping arcade for the rich, hung between two
+  towers with a glass floor. One sees the walled city through it.
 - **The upper city is locked** until the story climbs there. Three side
   quests take you up early to one small piece each: a kite-maker's roof
   at level 3, a teahouse at 7, a garden at 10.
@@ -89,8 +136,8 @@ that everyone calls empty is holding the whole city up.
 | 2   | 6-9    | The opera. The nets are cut. You fall the whole |
 |     |        | height of the city and climb out of the bottom  |
 | 3   | 9-12   | The undercity, and the truth about the fort     |
-| 4   | 13-15  | Climb back up by a new road                     |
-| 5   | 16-20  | Sunlight, money, the Spire, and Ma. You choose  |
+| 4   | 12-15  | Climb back up by a new road                     |
+| 5   | 15-20  | Sunlight, money, the Spire, and Ma. You choose  |
 |     |        | whether she lives. Two endings                  |
 
 It plays on two readings: the first time Ma is kind. The second time you
@@ -112,19 +159,20 @@ that. Three close weapons, three ranged, and the hook. Foes belong to
 their height: Golden Carp thieves and Neon Visors in the middle, Painted
 Faces round the opera, the Abbey of Wires below, the rich upstairs.
 
-## 6. Five slices
+## 6. Six slices
 
 Each slice is a whole small game that could be shown on its own. The next
 one does not start until Jake has played the last one and says go.
 
 | Slice | Levels | Name             | The moment people film        |
 |-------|--------|------------------|-------------------------------|
-| 1     | 1-6    | The Sunny City   | A chase over a moving train   |
+| 1     | 1-6    | Dead Drop        | A fight on a moving train     |
 | 2     | 6-9    | The Fall         | 250 m down the Throat         |
 | 3     | 9-12   | What the Fort    | The fort's jacks take the     |
 |       |        | Holds            | weight of the city            |
-| 4     | 13-15  | The Climb        | The outside wall, in wind     |
-| 5     | 16-20  | The Spire        | Ma, the pendulum, the clouds  |
+| 4     | 12-15  | The Climb        | The outside wall, in wind     |
+| 5     | 15-18  | The Upper City   | A fight between flying cargo  |
+| 6     | 18-20  | The Spire        | Ma, the pendulum, the clouds  |
 
 ## 7. The bar
 
