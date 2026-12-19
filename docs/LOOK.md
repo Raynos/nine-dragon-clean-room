@@ -456,7 +456,7 @@ the canvas: 48 frames, 150 m. The temple and the gate are there from the
 first frame and nothing appears inside the picture.
 
 Own score against `docs/mockups/daylight/c-after-rain.jpg`
-(`r17-board.jpg`), out of ten, form first:
+(that round's board; `r22-board.jpg` has taken its place), out of ten:
 
 | What                                     | Score | Why                    |
 |------------------------------------------|-------|------------------------|
@@ -480,3 +480,102 @@ in materials.
 Not checked: a real iPhone older than WebGPU (the simulator only). The
 time to play was measured on a machine other agents were loading: runs
 of the same build gave 9.0 s and 13.9 s, so read it as about 9 at best.
+
+## A city in the sun (rounds 18 to 22)
+
+The order of work came from the coordinator, who put round 17's board
+beside the painting: depth of light, the homes, the far city, trees and
+flowers, a wet Covered Road, West Market. Then the far viaduct, the two
+new places (Taiping Ward, Dragon Vein) and what three strangers called
+broken in 58 pictures of the eight quests.
+
+- **Light (18):** a tone curve; shade from a picture of the place taken
+  from above (`farAt` in `day.ts`); cloth roofs the sun comes through;
+  dark wet stone on every floor at the Square's level (`ground.ts`).
+- **Homes (19):** three kinds of front, shade under balconies, awnings
+  and eaves, plants, shop boards. On the phone homes beyond 90 m are
+  flat stand-ins, and the mirror draws them flat.
+- **Far city (19, 20):** a far tower is one of three kinds (flats with
+  balconies and washing, framed windows with awnings, a works block),
+  with garden floors, set-back tops, tanks and roof trees; it pales
+  toward the sky with distance. Deck undersides are coffered.
+- **Trees (20):** `Geo.leaves`, sprays of pointed leaves standing out of
+  a ball over a smaller dark heart, so a crown's outline is leaf points.
+  A big `plant` box of a Build is such a crown (22).
+- **West Market (21):** the turning sign is an eight-sided cinnabar drum
+  with its name down four sides, turning once in 40 s; the great lantern
+  is ribbed paper with gilt caps; small hung drums are paper lanterns.
+- **Taiping Ward (21):** every dentist's board has its words; the giant
+  tooth is a molar of ivory enamel; Mr. Ho's great bowl with steam.
+- **The Rim Line (21, 22):** a second line of the same railway on round
+  piers round the rim of the city, where nobody can walk (`rim.ts`): the
+  girder is part of the far city's one mesh, the trains one instanced
+  mesh in the ridden train's livery. The real line cannot rise behind
+  the temple, so the ridden train is not this one. At 390 m it crosses
+  the sky over the temple's roof from the Square's first view.
+- **Dragon Vein (22):** the dark one. Lamps are framed paper lanterns,
+  lit below 246 m, each with a lamp in the lamp field; the way out is
+  painted tin under a hooded lamp with an arrow, beside the Build's
+  board that says Trains; the vent is a grating over a dim glow with
+  steam; the Dial is cream enamel.
+- **Every board its word (22):** a gold or red board the Build left bare
+  is a shop's and says so; a word written downwards is never put on a
+  lying board; a banner has a rod, a gilt hem and the word for fortune.
+- **Shade (22):** a street in shade takes light from the sunlit houses
+  across and above it; roofed paving is drier and paler by day. Train
+  Street's floor under the railway: 32 of 255 before, 61 now.
+
+Two things that broke and how they are held now:
+
+- The sign sheet was full after a merge and the city did not open. It
+  now draws all its words a little smaller until they fit, so a new
+  sign cannot stop the game (`scale` on the atlas, 0.90 at present).
+- A batch's rewrite on the phone took 1.1 to 3.0 ms; a bucket of the
+  kit is now packed into typed arrays once and a rewrite copies them:
+  0.0 to 0.4 ms.
+
+Measured on the phone tier at 402x874, with the street's people:
+
+| Where                          | Triangles | Draws |
+|--------------------------------|-----------|-------|
+| The Square, first view         | 869k      | 155   |
+| The Covered Road               | 642k      | 135   |
+| Train Street                   | 717k      | 138   |
+| West Market, the ground        | 704k      | 119   |
+| West Market, the platform      | 945k      | 140   |
+| Taiping Ward, the court        | 842k      | 128   |
+| Dragon Vein, the pipe gate     | 808k      | 122   |
+
+West Market's platform was 1.12M when Dragon Vein came in under it: on
+the phone a place's fixed parts are now mirrored by where the place
+stands, not by its box. It is the closest to the limit of 1.0M.
+
+Bot run, 60 s at 4x slow, phone tier: two runs on main's
+tip with this branch, on a machine other agents were loading: 2 and 4
+frames over 50 ms, worst 67 ms, 88 pipelines, none built in play. One
+of them falls at 33 s in every run, on main too. The desktop tier in
+the same headless browser ran at 67 ms a frame under that load, so
+whether it holds 60 on this Mac is not known: its mirror now draws
+homes flat as the phone's does (2.58M triangles at the Square, 2.93M
+before, the two pictures alike).
+
+Own score against `docs/mockups/daylight/c-after-rain.jpg`
+(`r22-board.jpg`), out of ten, form first:
+
+| What                              | Score | Why                         |
+|-----------------------------------|-------|-----------------------------|
+| Form of the Square's edge         | 6     | fronts with depth, low roofs|
+| Set pieces                        | 7     | temple, tooth, signs read   |
+| Stone                             | 6     | wet and dark, joints even   |
+| Light and openness                | 7     | sunny, shade has colour     |
+| Colour of walls and accents       | 6     | accents there, walls flat   |
+| Far city                          | 6     | lived in, viaduct in sight  |
+| Plants                            | 5     | leafy trees, boxy bushes    |
+| The dark places (Dragon Vein)     | 5     | lit and signed, still bare  |
+
+Overall 6. What still loses, worst first: counters, crates and benches
+are slatted blocks; Train Street's shops are bare bays beside the
+Covered Road's; the goldfish tanks have no water or fish; the Courier's
+back in shade is near black in its middle; the viaduct and its trains
+are pale beside the painting's; pot plants are a few flat leaves; walls
+of homes are one flat paint between their windows.
