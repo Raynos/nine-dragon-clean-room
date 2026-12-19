@@ -142,8 +142,13 @@ export class Look {
     const dx = c.x - feet.x, dz = c.z - feet.z, d = Math.hypot(dx, dz) || 1, fx = dx / d, fz = dz / d;
     // side is the camera's right, seen from the actor
     const sx = -fz, sz = fx;
-    this.actorLight(0, new THREE.Vector3(feet.x + fx * 1.6 + sx * 1.7, feet.y + h + 0.9, feet.z + fz * 1.6 + sz * 1.7), o.key ?? [1, 0.84, 0.66], p, 8);
-    this.actorLight(1, new THREE.Vector3(feet.x - fx * 1.5 - sx * 1.2, feet.y + h + 0.5, feet.z - fz * 1.5 - sz * 1.2), o.rim ?? [0.45, 0.8, 1], p * 1.5, 7);
+    // both hang above head height and reach no further than the knees: the wet ground under the actor takes
+    // none of them, so no glint of them follows the camera across the floor
+    const up = h + 1.25, reach = up - 0.15;
+    // the key on the camera's side and to its right; the rim to the left and a little behind the actor, so the
+    // edge it draws is seen from where the camera stands, also when that is behind them
+    this.actorLight(0, new THREE.Vector3(feet.x + fx * 0.8 + sx * 1.0, feet.y + up, feet.z + fz * 0.8 + sz * 1.0), o.key ?? [1, 0.84, 0.66], p, reach);
+    this.actorLight(1, new THREE.Vector3(feet.x + fx * 0.15 - sx * 1.25, feet.y + up - 0.2, feet.z + fz * 0.15 - sz * 1.25), o.rim ?? [0.45, 0.8, 1], p * 1.5, reach);
   }
 
   /** Place a sign by id from SIGNS. `m` is position and yaw only; `height` is the board's height in metres. */
