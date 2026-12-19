@@ -14,6 +14,8 @@ export type SignStyle = 'neon' | 'box' | 'paint';
 export interface SignSpec {
   id: string;
   text: string;
+  /** the same in English, under it: on the boards that tell a stranger where they are (lying, painted boards only) */
+  en?: string;
   /** what it says, for the docs and for anyone checking the words */
   gloss: string;
   style: SignStyle;
@@ -59,7 +61,7 @@ export const SIGNS: SignSpec[] = [
   { id: 'inn', text: '旅館', gloss: 'inn', style: 'neon', vertical: true, fg: '#ff8a2a' },
   { id: 'goldsmith', text: '金行', gloss: 'goldsmith', style: 'box', vertical: true, fg: '#f8d560', bg: '#8f120d' },
   { id: 'store', text: '士多', gloss: 'corner store', style: 'box', fg: '#f6f2e2', bg: '#c4281c' },
-  { id: 'teahouse', text: '七姨茶館', gloss: "Auntie Seven's teahouse", style: 'paint', fg: '#f0c95a', bg: '#1c1410', font: 'kai' },
+  { id: 'teahouse', text: '七姨茶館', en: 'Auntie Seven: Tea', gloss: "Auntie Seven's teahouse", style: 'paint', fg: '#f0c95a', bg: '#1c1410', font: 'kai' },
   { id: 'incense', text: '香燭', gloss: 'incense and candles', style: 'paint', vertical: true, fg: '#f3cf62', bg: '#8a1711', font: 'kai' },
   { id: 'seafood', text: '海鮮', gloss: 'seafood', style: 'neon', fg: '#40e8ff' },
   { id: 'clinic', text: '診所', gloss: 'clinic', style: 'box', vertical: true, fg: '#0f6a3a', bg: '#f1f1ea' },
@@ -68,14 +70,20 @@ export const SIGNS: SignSpec[] = [
   { id: 'tolet', text: '招租', gloss: 'to let', style: 'paint', vertical: true, fg: '#b3140f', bg: '#e9e3cf' },
   { id: 'square', text: '龍門廣場', gloss: 'Dragon Gate Square', style: 'paint', fg: '#e9e4d2', bg: '#1b2b3a' },
   { id: 'station', text: '穿樓站', gloss: 'Through-Tower Station (the board over its concourse)', style: 'paint', fg: '#f0c95a', bg: '#12332a', font: 'kai' },
-  { id: 'west-market', text: '西市站', gloss: 'West Market stop (the board on its platform)', style: 'paint', fg: '#f0c95a', bg: '#12332a' },
-  { id: 'steps-stop', text: '十八梯站', gloss: 'Eighteen Steps stop (the boards at its station)', style: 'paint', fg: '#f0c95a', bg: '#12332a' },
-  { id: 'eighteen-steps', text: '十八梯', gloss: 'Eighteen Steps (the board on its arch)', style: 'paint', fg: '#f3ecd2', bg: '#7a160c', font: 'kai' },
+  { id: 'steps-stop', text: '十八梯站', en: 'Eighteen Steps', gloss: 'Eighteen Steps stop (the boards at its station)', style: 'paint', fg: '#f0c95a', bg: '#12332a' },
   { id: 'herbalist', text: '藥材舖', gloss: 'herbalist: a shop of medicinal materials', style: 'paint', fg: '#f3ecd2', bg: '#5a3418', font: 'kai' },
-  { id: 'train-street', text: '火車街', gloss: 'Train Street (the board on its gate)', style: 'paint', fg: '#f3ecd2', bg: '#7a160c', font: 'kai' },
+  { id: 'train-street', text: '火車街', en: 'Train Street', gloss: 'Train Street (the board on its gate)', style: 'paint', fg: '#f3ecd2', bg: '#7a160c', font: 'kai' },
   { id: 'customs', text: '海關', gloss: 'customs', style: 'paint', fg: '#e9e4d2', bg: '#1b2b3a' },
   { id: 'tickets', text: '售票', gloss: 'tickets (a booth)', style: 'paint', fg: '#f0c95a', bg: '#12332a' },
   { id: 'no-way', text: '此路不通', gloss: 'no way through (the board on a shut gate)', style: 'paint', fg: '#f3ecd2', bg: '#a3150f' },
+  // the names a quest sends a stranger to look for: the box says the same words
+  { id: 'west-market', text: '西市', en: 'West Market', gloss: 'West Market (over the train, and on its platform)', style: 'paint', fg: '#f3ecd2', bg: '#12332a', font: 'kai' },
+  { id: 'trains', text: '電車', en: 'Trains', gloss: 'trains (over each place where one gets on)', style: 'paint', fg: '#f3ecd2', bg: '#12332a', font: 'kai' },
+  { id: 'night-market', text: '夜市', en: 'Night Market', gloss: 'night market (at the head of the stair down to it)', style: 'paint', fg: '#f3cf62', bg: '#8a1711', font: 'kai' },
+  { id: 'goldfish-steps', text: '金魚階', en: 'Goldfish Steps', gloss: 'Goldfish Steps (at the foot of them)', style: 'paint', fg: '#fff4d8', bg: '#c2470c', font: 'kai' },
+  { id: 'the-rim', text: '崖邊', en: 'The Rim', gloss: 'the cliff’s edge (at the foot of its stair)', style: 'paint', fg: '#f3cf62', bg: '#7a160c', font: 'kai' },
+  { id: 'tower-yard', text: '樓下場', en: 'Tower Yard', gloss: 'the yard under the tower (on its gate)', style: 'paint', fg: '#f3cf62', bg: '#4a100b', font: 'kai' },
+  { id: 'eighteen-steps', text: '十八梯', en: 'Eighteen Steps', gloss: 'Eighteen Steps (on the arch at its head, and at its station)', style: 'paint', fg: '#f3cf62', bg: '#7a160c', font: 'kai' },
   { id: 'noodle', text: '麵', gloss: 'noodles', style: 'neon', fg: '#ffd23a' },
   { id: 'wine', text: '酒', gloss: 'wine, liquor', style: 'neon', fg: '#ff5a3a' },
   { id: 'peace', text: '出入平安', gloss: 'safe coming and going (a door blessing)', style: 'paint', fg: '#f0c64e', bg: '#a3150f', font: 'kai' },
@@ -87,6 +95,8 @@ export const SIGNS: SignSpec[] = [
 export interface SignRect { u: number; v: number; du: number; dv: number; aspect: number; spec: SignSpec; r: number; g: number; b: number }
 
 const CELL = 94;
+/** the English line under the characters: its letters, its room */
+const EN = 66, EN_ROOM = 74, EN_FONT = `700 ${EN}px Georgia, "Times New Roman", serif`;
 
 export class SignAtlas {
   readonly canvas: HTMLCanvasElement;
@@ -122,8 +132,9 @@ export class SignAtlas {
     for (const s of [...specs].sort((p, q) => tall(q) - tall(p))) {
       const n = [...s.text].length;
       const m = s.style === 'neon' ? 34 : 22; // margin for the glow or the border
-      const w = (s.vertical ? CELL : CELL * n) + m * 2;
-      const h = (s.vertical ? CELL * n : CELL) + m * 2;
+      ctx.font = EN_FONT;
+      const w = (s.vertical ? CELL : Math.max(CELL * n, s.en ? Math.ceil(ctx.measureText(s.en).width) : 0)) + m * 2;
+      const h = (s.vertical ? CELL * n : CELL + (s.en ? EN_ROOM : 0)) + m * 2;
       if (x + w + pad > this.size) { x = 0; y += rowH + pad; rowH = 0; }
       if (y + h > this.size) throw new Error('sign atlas full');
       this.draw(ctx, s, x, y, w, h, m);
@@ -148,8 +159,8 @@ export class SignAtlas {
     ctx.textBaseline = 'middle';
     ctx.lineJoin = 'round';
     const each = (fn: (ch: string, cx: number, cy: number) => void) => chars.forEach((ch, i) => {
-      const cx = s.vertical ? x + w / 2 : x + m + CELL * (i + 0.5);
-      const cy = s.vertical ? y + m + CELL * (i + 0.5) : y + h / 2;
+      const cx = s.vertical ? x + w / 2 : x + w / 2 + CELL * (i + 0.5 - chars.length / 2);
+      const cy = s.vertical ? y + m + CELL * (i + 0.5) : y + (h - (s.en ? EN_ROOM : 0)) / 2;
       fn(ch, cx, cy + CELL * 0.03);
     });
     if (s.style === 'neon') {
@@ -193,6 +204,7 @@ export class SignAtlas {
       ctx.globalAlpha = 1;
       ctx.fillStyle = s.fg;
       each((ch, cx, cy) => ctx.fillText(ch, cx, cy));
+      if (s.en) { ctx.font = EN_FONT; ctx.fillText(s.en, x + w / 2, y + m + CELL + EN_ROOM * 0.45); }
     }
     ctx.restore();
   }

@@ -297,8 +297,9 @@ export function dressInto(look: Look, input: PlaceInput, o: { seed?: number; fla
 const SIGN_WIDE = ['wanhinglung', 'congee', 'herbal', 'store', 'goldsmith', 'laundry', 'barber', 'clinic', 'watch', 'hardware', 'incense'];
 /** whose board says what: by the mark's id, as the Build names it */
 const SIGN_OF: Record<string, string> = {
-  'auntie-seven': 'teahouse', 'bounty-wall': 'bounty', 'fook-tak': 'temple', 'dragon-vein': 'no-way', 'market-platform': 'west-market',
-  barber: 'barber', herbalist: 'herbalist', 'steps-station': 'steps-stop', 'station-mast': 'steps-stop', 'stair-arch': 'eighteen-steps',
+  'auntie-seven': 'teahouse', 'bounty-wall': 'bounty', 'fook-tak': 'temple', 'dragon-vein': 'no-way', barber: 'barber', herbalist: 'herbalist',
+  'west-market-gap': 'west-market', trains: 'trains', 'market-platform': 'west-market', 'night-market': 'night-market', 'goldfish-sign': 'goldfish-steps',
+  'the-rim': 'the-rim', 'tower-yard': 'tower-yard', 'stair-arch': 'eighteen-steps', 'steps-station': 'steps-stop', 'station-mast': 'steps-stop',
 };
 /** The words on a board: by whose it is where the Build says, else one of the street's own, fitted to the board. */
 function signOn(look: Look, chunk: KitChunk, p: PlacePart, mark?: PlaceMark): void {
