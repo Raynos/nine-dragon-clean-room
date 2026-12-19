@@ -7,6 +7,7 @@
 import * as THREE from 'three/webgpu';
 import { SpringCamera } from '../actors/camera';
 import { Mover } from '../actors/mover';
+import { PageSound } from '../audio/page';
 import { Input } from '../core/input';
 import { Physics } from '../core/physics';
 import { Place } from '../core/place';
@@ -109,6 +110,8 @@ export async function bootArena(tier: Tier, q: URLSearchParams): Promise<void> {
     stop = hero.st === 'stun' ? 1 : 0;
   };
 
+  const sound = new PageSound(q, tier.name);
+  sound.fight(fight);
   const governor = new FrameGovernor(tier.fps), clock = new TickClock(), was = { ...hero.pos }, feet = { ...hero.pos }, turned = { x: 0, y: 0 };
   let last = 0;
   // a phone's page has no words where the thumbs are; a desk's has the keys, at the foot of the page
@@ -138,8 +141,9 @@ export async function bootArena(tier: Tier, q: URLSearchParams): Promise<void> {
     hud.title = waves?.title ?? `Level ${level}${arena.dens[0].level !== level ? `, foes ${arena.dens[0].level}` : ''}, the yards`;
     hud.word = waves ? waves.word : f.down ? 'Down' : '';
     hud.draw(dt, cam);
+    sound.draw(dt, cam.eye, cam.look.yaw, !menu.open);
     drawTouch(hero.hook !== null, kit.now());
     live?.(now);
   });
-  (window as any).__arena = { fight, hero, cam, bot, waves, input, view, arena, rules: RULES, turn: TAU };
+  (window as any).__arena = { fight, hero, cam, bot, waves, input, view, arena, rules: RULES, turn: TAU, sound };
 }

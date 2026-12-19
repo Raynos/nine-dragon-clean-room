@@ -182,17 +182,17 @@ before any one is pushed to 8.
 | Levels, saves, small HUD  | to build                               |
 | 8 main quests             | outline and lines done; engine to build|
 | 6 side quests             | outline done                           |
-| Voices                    | main line recorded; not yet in the game|
-| Dragon Gate Square look   | being dressed in the city              |
-| Station look              | to build                               |
-| West Market look          | to build                               |
-| Eighteen Steps look       | to build                               |
-| Taiping Ward look         | to build                               |
-| Dragon Vein look          | to build                               |
-| Courier in the game       | in the scene; not yet in the city      |
+| Voices                    | main line in the build, lips baked     |
+| Dragon Gate Square look   | 6.5 in the city; no people, no clutter |
+| Station look              | 4.5; needs remassing and a train       |
+| West Market look          | 4.5; no market on the ground           |
+| Eighteen Steps look       | 5.5; ramps where stairs should be      |
+| Taiping Ward look         | 5; needs remassing                     |
+| Dragon Vein look          | 4.5; no pipes, needs remassing         |
+| Courier in the game       | in the dressed city                    |
 | Foes' and people's bodies | to build                               |
 | Cutscenes                 | 1 of 4, first pass                     |
-| Sound in the city         | running                                |
+| Sound in the city         | on main; nobody has listened yet       |
 | Real iPhone reading       | owed                                   |
 
 ## 1. The goal and the bar
@@ -663,7 +663,8 @@ Answers so far are in section 2, "Answered 2026-12-18". Still open:
    on 2026-12-18 and picked Drama 3 over VoxCPM2 for every spoken
    line; VoxCPM2 only invents the voice it copies. Jake hears no
    difference between takes, so ship two or three takes per line as
-   variations and do not ask again. A Chinese speaker Jake
+   variations and do not ask again. Casting is the lead's too (Jake:
+   "figure it out yourself"). A Chinese speaker Jake
    knows listened the same day: the Mandarin is good, the Cantonese is
    not accurate.
    **Languages** (Jake, 2026-12-18, replacing his earlier "mix and

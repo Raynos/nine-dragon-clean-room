@@ -3,10 +3,12 @@
 //   ?yaw=90&pitch=20     look that way at the start (degrees; yaw 0 is north, 90 east; pitch up)
 //   ?story=<state>       netsUp, fallen, returned, fortDone, climbedOut (default: netsUp)
 //   (none of these)      the game itself, from a fresh start (game/play.ts); ?walk=1 walks in the empty city instead
+//   ?rain=0..1           how hard it rains, to the ear (default 0.7); ?mute=1 for no sound
 //   ?still=1             no hero and no readings: a picture from eye height at the start
 import * as THREE from 'three/webgpu';
 import { SpringCamera } from '../actors/camera';
 import { Mover } from '../actors/mover';
+import { PageSound } from '../audio/page';
 import { centroid, pathLength } from '../city/geom';
 import { PLAN, STORY } from '../city/plan';
 import { CityQuery } from '../city/query';
@@ -17,7 +19,7 @@ import { Place } from '../core/place';
 import { Rescue } from '../core/rescue';
 import { Rides } from '../core/rides';
 import { damp } from '../core/rng';
-import { CellStream } from '../core/stream';
+import { CellStream, type CellMeshes } from '../core/stream';
 import { livePanel } from '../dev/live';
 import { M } from '../metrics';
 import { FrameGovernor, TickClock } from '../render/frames';
@@ -67,7 +69,10 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   const geo = { solids: [], anchors: [], updrafts: [], labels: [], spawn };
   const place = new Place(phys), source = new CitySource(story), rides = new Rides(phys, rideSpecs(PLAN));
   for (const id of shutRides(PLAN, STORY[story])) rides.get(id).setShut(true);
-  const view = new View(renderer, tier, geo, rides), look = new CityLook(view.scene, source), stream = new CellStream(place, source, look);
+  const view = new View(renderer, tier, geo, rides), look = new CityLook(view.scene, source);
+  // ?dress=1: the look kit (look/city.ts) dresses cells as they stream, beside the grey mesh
+  let dressed: CellMeshes | null = null;
+  const stream = new CellStream(place, source, { add: (id, d) => { look.add(id, d); dressed?.add(id, d); }, remove: (id) => { look.remove(id); dressed?.remove(id); } });
   view.camera.far = 420;
   const sky = new THREE.Color(0xb9c9d4);
   view.scene.background = sky;
@@ -76,18 +81,18 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   cam.yaw = (-Number(q.get('yaw') ?? 0) * Math.PI) / 180;
   cam.pitch = (Number(q.get('pitch') ?? -4) * Math.PI) / 180;
   const drawTouch = touchControls(input, !still && (matchMedia('(pointer: coarse)').matches || q.get('touch') === '1'));
-  const play = begin && new game.Play({ begin, scene: view.scene, camera: view.camera, place, hero, rides, cam, input, tier: tier.name, q });
   if (still) tag.style.display = 'none';
 
   const resize = () => view.resize(innerWidth, innerHeight, Math.min(devicePixelRatio, tier.maxDpr));
   addEventListener('resize', resize);
   resize();
-  // ?dress=1: the look kit dresses the cell the hero starts in and draws the frame in this page's place (look/city.ts)
-  if (q.get('dress') === '1') await (await import('../look/city')).dressCity({ renderer, view, tier, source, at: spawn });
+  if (q.get('dress') === '1') dressed = await (await import('../look/city')).CityDress.create({ renderer, view, tier, source, at: spawn });
   const where = new CityQuery(PLAN), size = () => `${canvas.width}x${canvas.height}`;
   const draws = () => { const r = renderer.info.render; return `${r.drawCalls} draws, ${(r.triangles / 1000).toFixed(0)}k triangles`; };
   const live = q.get('live') === '1' ? livePanel(tier.fps, () => `${tier.name} tier, ${backend}, ${size()}\n${draws()}\ncells in ${stream.loaded}, stood still for one ${stream.heldFor.toFixed(1)} s\nslowest cell ${source.worst.id} ${source.worst.ms.toFixed(0)} ms`) : null;
 
+  const sound = new PageSound(q, tier.name, { where, phys });
+  const play = begin && new game.Play({ begin, scene: view.scene, camera: view.camera, place, hero, rides, cam, input, sound, q });
   const governor = new FrameGovernor(tier.fps), clock = new TickClock();
   const was = { ...hero.pos }, feet = { ...hero.pos }, looked = { x: 0, y: 0 };
   let last = 0, time = 0, tagged = 0, said = 0, news = '', st = hero.st;
@@ -137,6 +142,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
     look.draw(now, cam.eye, hero.zip?.a ?? (still ? null : hero.hook));
     view.draw(hero, feet, cam, k);
     play?.after(dt);
+    sound.draw(dt, cam.eye, cam.look.yaw, !play?.paused && !stream.holds(hero.pos, hero.vel));
     if (arm !== undefined) cam.arm = arm;
     drawTouch(hero.hook !== null, play?.thumbs());
     drawStops(rides);
@@ -149,5 +155,5 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
       tag.textContent = `${d?.name ?? 'In the Mass'}, height ${hero.pos.y.toFixed(0)} m at ${hero.pos.x.toFixed(0)}, ${hero.pos.z.toFixed(0)}\n${stream.holds(hero.pos, { x: 0, y: 0, z: 0 }) ? 'building the city' : `${hero.st}, ${hero.speed.toFixed(1)} m/s`}${time < said ? `\n${news}` : ''}${keys}`;
     }
   });
-  (window as any).__city = { play, hero, rescue, stream, source, cam, place, input, renderer, view, look, spawn };
+  (window as any).__city = { play, hero, rescue, stream, source, cam, place, input, renderer, view, look, spawn, sound };
 }

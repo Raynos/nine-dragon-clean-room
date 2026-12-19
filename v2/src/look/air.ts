@@ -196,8 +196,8 @@ export function makeAir(ctx: LookCtx, scene: THREE.Scene): Air {
       const u = uv();
       const r = length(u.sub(0.5)).mul(2);
       const nz = texture(ctx.noise, u.mul(0.35).add(vec2(h0, h1.add(time.mul(0.03))))).r;
-      const a = smoothstep(1.0, 0.2, r).mul(nz.mul(1.2).add(0.15)).mul(smoothstep(0.0, 0.12, life)).mul(float(1).sub(life)).mul(0.2);
-      const lit = lamps.at(centre).add(lamps.actorAt(centre)).mul(0.34).add(vec3(0.008, 0.009, 0.011));
+      const a = smoothstep(1.0, 0.05, r).mul(smoothstep(0.38, 0.8, nz.add(float(1).sub(r).mul(0.3)))).mul(0.55).mul(smoothstep(0.0, 0.12, life)).mul(float(1).sub(life)).mul(0.2);
+      const lit = lamps.at(centre).add(lamps.actorAt(centre)).mul(0.2).add(vec3(0.008, 0.009, 0.011));
       m.colorNode = lit;
       m.opacityNode = clamp(a, 0, 1);
       const mesh = new THREE.Mesh(geo, m);

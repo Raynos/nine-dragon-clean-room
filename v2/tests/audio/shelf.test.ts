@@ -29,6 +29,49 @@ describe('the voice shelf', () => {
     shelf.want([]);
     expect(shelf.seconds).toBeLessThanOrEqual(20);
   });
+  it('what comes soon is fetched small, two at a time in order, and unpacked only when its turn is near', async () => {
+    const s = source(); let unpacked = 0;
+    const shelf = new Shelf(s.from, async () => { unpacked++; return { duration: 3 } as AudioBuffer; }, 'phone'), quest = Array.from({ length: 20 }, (_, i) => `q${i}`);
+    shelf.near(quest);
+    expect([...s.open.keys()]).toEqual(['q0', 'q1']);
+    await s.come('q0'); await s.come('q1');
+    expect([...s.open.keys()]).toEqual(['q0', 'q1', 'q2', 'q3']);
+    expect([unpacked, shelf.seconds]).toEqual([0, 0]);
+    // its turn: no second fetch
+    shelf.want(['q0', 'q1']);
+    await new Promise((r) => setTimeout(r));
+    expect(shelf.get('q0')!.buf).not.toBeNull();
+    expect([unpacked, s.open.size]).toEqual([2, 4]);
+    // one that is wanted before its file was in line for it jumps the queue
+    shelf.want(['q9']);
+    expect(s.open.has('q9')).toBe(true);
+    await s.come('q9');
+    expect(shelf.ready('q9')).toBe(true);
+    // the next quest: the old one's files go, and what was on its way is stopped
+    shelf.want([]); shelf.near(['r0']);
+    expect(s.stopped.sort()).toEqual(['q2', 'q3']);
+    expect(shelf.packed).toBe(0);
+  });
+  it('a file that is not there holds nothing up, and is tried again at the next step', async () => {
+    const s = source(), shelf = new Shelf(s.from, unpack);
+    shelf.near(['a', 'b', 'c', 'd']);
+    await s.come('a', false); await s.come('b', false);
+    expect([...s.open.keys()]).toEqual(['a', 'b', 'c', 'd']);
+    s.open.clear();
+    shelf.near(['a', 'c', 'd']);
+    expect([...s.open.keys()]).toEqual([]);
+    await Promise.resolve(); shelf.want(['a']);
+    expect([...s.open.keys()]).toEqual(['a']);
+    await s.come('a');
+    expect(shelf.get('a')!.buf).not.toBeNull();
+  });
+  it('two who ask do not take each other\'s clips away', async () => {
+    const s = source(), shelf = new Shelf(s.from, unpack, 'phone');
+    shelf.want(['a'], 'scene'); shelf.want(['b'], 'teller');
+    await s.come('a'); await s.come('b');
+    for (let i = 0; i < 9; i++) { shelf.want([`t${i}`], 'teller'); await s.come(`t${i}`); }
+    expect(shelf.get('a')!.buf).not.toBeNull();
+  });
   it('a clip with no baked track gets its mouth from its sound: open in the voice, shut in the quiet', async () => {
     const s = source(), rate = 22050, pcm = new Float32Array(rate * 2);
     // half a second of nothing, a second of an open vowel, nothing

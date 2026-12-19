@@ -32,6 +32,8 @@ import { groundOf, known, nameOf, pointOf } from './where';
 export type GameEvent =
   | QuestEvent
   | { type: 'line'; words: Words; aloud: boolean }
+  /** lines that may be next */
+  | { type: 'soon'; lines: LineRef[] }
   | { type: 'level'; grown: Grown }
   | { type: 'coins'; n: number }
   | { type: 'xp'; n: number }
@@ -79,6 +81,11 @@ export class Game {
   downs = 0;
   /** set by whoever can play cutscenes: true when it has begun one, and then it calls sceneOver */
   playScene: ((id: SceneId) => boolean) | null = null;
+  /** says a line and gives its length (s); without one, a reader's pace */
+  voice: ((w: Words) => number) | null = null;
+  hush: (() => void) | null = null;
+  /** what is said by the way waits */
+  held = false;
   private sayT = 0;
   private noteT = 0;
   private queue: LineRef[] = [];
@@ -284,12 +291,15 @@ export class Game {
   private next(): void {
     const b = this.box!, beat = b.left.shift();
     b.age = 0; b.choices = null; b.pick = 0;
-    if (!beat) { this.box = null; return b.done(); }
+    if (!beat) { this.box = null; this.hush?.(); return b.done(); }
     if (typeof beat === 'object') { b.choices = beat.choose; return; }
     b.now = words(beat);
     const p = PEOPLE.find((x) => x.id === b.now!.who);
     if (p) b.who = p.id; // the camera turns to whoever speaks
+    this.voice?.(b.now);
     this.emit({ type: 'line', words: b.now, aloud: true });
+    const after = b.left[0];
+    if (after) this.emit({ type: 'soon', lines: typeof after === 'string' ? [after] : after.choose.map((x) => x.say) });
   }
   /** a choice, by its place in the list: the page's buttons call this too */
   choose(i: number): void {
@@ -316,15 +326,16 @@ export class Game {
   /** on with it: a tap on the box */
   press(): void { if (this.box && !this.box.choices && this.box.age > 0.25) this.next(); }
   /** broken off: nothing in it counts, and it can be had again */
-  private shut(): void { if (this.box?.scene) this.log.sceneOff(this.box.scene); this.box = null; }
+  private shut(): void { if (this.box?.scene) this.log.sceneOff(this.box.scene); if (this.box) this.hush?.(); this.box = null; }
 
   private speak(): void {
-    if (this.box) return;
+    if (this.box || this.held) return;
     if (this.saying && (this.sayT -= M.tick) > 0) return;
     const l = this.queue.shift();
     this.saying = l ? words(l) : null;
     if (!this.saying) return;
-    this.sayT = this.saying.secs;
+    this.sayT = this.voice ? Math.max(1.5, this.voice(this.saying) + 0.35) : this.saying.secs;
+    if (this.queue[0]) this.emit({ type: 'soon', lines: [this.queue[0]] });
     this.emit({ type: 'line', words: this.saying, aloud: false });
   }
 

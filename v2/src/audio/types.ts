@@ -29,7 +29,7 @@ export const SFX_IDS = [
 
 export type SfxId = (typeof SFX_IDS)[number];
 
-export const LOOP_IDS = ['wind', 'glide', 'rain', 'monorail', 'zip', 'charge', 'furnace', 'storm', 'crowd', 'water'] as const;
+export const LOOP_IDS = ['wind', 'glide', 'rain', 'monorail', 'zip', 'charge', 'furnace', 'storm', 'crowd', 'water', 'rain_roof', 'rain_far'] as const;
 export type LoopId = (typeof LOOP_IDS)[number];
 
 export const MUSIC_MOODS = ['silence', 'title', 'peace', 'explore', 'tension', 'combat', 'boss', 'final_boss', 'victory'] as const;
@@ -54,7 +54,8 @@ export interface AudioStats {
   ambienceVoices: number;
   loops: number;
   mood: MusicMood;
-  ambience: Stratum | null;
+  /** the bed that is on (ambience.ts, BedId) */
+  ambience: string | null;
   /** lines being spoken */
   speech: number;
 }
