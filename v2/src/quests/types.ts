@@ -23,6 +23,8 @@ export type Goal =
   /** be there. `brisk`: in this many seconds there is something extra in it; late is never a failure */
   | { do: 'go'; at: Where; near?: number; brisk?: number }
   | { do: 'talk'; to: PersonId; say: readonly Beat[] }
+  /** look at what they sell (game/shop.ts). Buying is up to them */
+  | { do: 'shop'; to: PersonId }
   /** stand there and press, or hold for `hold` seconds */
   | { do: 'use'; at: Where; verb: string; hold?: number; read?: string }
   /** clear a den (game/dens.ts). `taunt`: said as they come */
@@ -52,6 +54,8 @@ export interface Step {
   gives?: Item; takes?: Item;
   /** who goes where as it begins; they stay there after */
   cast?: Partial<Record<PersonId, Where>>;
+  /** won as it ends, over what the quest itself gives */
+  xp?: number; coins?: number;
   /** put up for good when it ends: a lantern, a changed greeting */
   flag?: string;
 }

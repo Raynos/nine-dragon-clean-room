@@ -62,7 +62,7 @@ describe('the director', () => {
   it('hands out two places, the longest wait first, and never two blows at one moment', async () => {
     const r = await ring(), fs = r.face(['cleaver_boy', 'toll_shooter', 'runner', 'painted_knife'], 6), d = new Director();
     const a = KINDS.cleaver_boy.attacks[0], began: [number, number][] = [];
-    const go = (now: number) => d.grant(now, 1, (f, at, strikeAt) => {
+    const go = (now: number) => d.grant(now, 4, (f, at, strikeAt) => {
       began.push([fs.indexOf(f), strikeAt]);
       d.tells.push({ id: began.length, foe: f, attack: at, t0: now, strikeAt, at: f.pos, yaw: 0, spot: null, to: null, locked: false, struck: false, cancelled: false, done: false, flying: 0 });
     });
@@ -79,6 +79,17 @@ describe('the director', () => {
     for (const f of fs.slice(2)) d.ask(f, a, a.wind, 6);
     go(6);
     expect(began.length).toBe(3);
+  });
+  it('gives levels 1 to 3 one attacker at a time', async () => {
+    const r = await ring(), fs = r.face(['cleaver_boy', 'toll_shooter', 'runner'], 6), a = KINDS.cleaver_boy.attacks[0];
+    for (const [level, most] of [[1, 1], [3, 1], [4, 2]]) {
+      const d = new Director();
+      for (let t = 0; t < 4; t += M.tick) {
+        for (const f of fs) if (!d.tells.some((x) => x.foe === f)) d.ask(f, a, a.wind, t);
+        d.grant(t, level, (f, at, strikeAt) => { d.tells.push({ id: 1, foe: f, attack: at, t0: t, strikeAt, at: f.pos, yaw: 0, spot: null, to: null, locked: false, struck: false, cancelled: false, done: false, flying: 0 }); });
+      }
+      expect(d.attackers, `level ${level}`).toBe(most);
+    }
   });
 });
 

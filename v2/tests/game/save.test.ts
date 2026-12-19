@@ -47,11 +47,11 @@ describe('a kept game', () => {
   });
   it('drops what is not in the game and caps the rest', () => {
     const l = loaded(edit((f) => {
-      Object.assign(f.state.progress, { level: 99, xp: -5, coins: 1e12, edge: 2.7 });
+      Object.assign(f.state.progress, { level: 99, xp: -5, coins: 1e12, edge: 2.7, lining: 9, buns: -1 });
       f.state.quests.done.push('no-such-quest', 7, 'covered-road'); f.state.quests.on['no-such-quest'] = 3; f.state.quests.on['covered-road'] = 1;
       f.state.quests.flags.push('cheat', null); f.state.quests.carry = ['crowbar', 'crown']; f.state.quests.tracked = 'no-such-quest';
     })).save;
-    expect(l.progress).toEqual({ level: 6, xp: 0, coins: 99999, edge: 2 });
+    expect(l.progress).toEqual({ level: 6, xp: 0, coins: 99999, edge: 2, lining: 3, buns: 0 });
     expect(l.quests.done).toEqual(['covered-road', 'doors-that-stick']);
     expect(Object.keys(l.quests.on)).toEqual(['every-lantern-leans']);
     expect(l.quests.flags).not.toContain('cheat');

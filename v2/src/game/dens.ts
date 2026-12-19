@@ -1,6 +1,6 @@
 // The dens of the first slice, laid over the plan by name: who lives where, and at what level. Where each one
 // stands is found on the city's own ground when the hero comes near (settle), so a street may move. Dragon Gate
-// Square has none, and nobody else's foes can come there: their ground ends at their District's edge.
+// Square has none but its first lesson, and nobody else's foes can come there: their ground ends at their District's edge.
 import type { DistrictId } from '../city/types';
 import type { Vec } from '../core/hook';
 import { hash2, Rng, TAU } from '../core/rng';
@@ -31,6 +31,8 @@ const den = (at: Where, name: string, level: number, foes: readonly KindId[], pe
 const sent = (at: Where, name: string, level: number, foes: readonly KindId[], wide?: number): DenPlan => ({ ...den(at, name, level, foes, undefined, wide), quest: true });
 
 export const DENS: readonly DenPlan[] = [
+  // the very first fight, and the only one the square ever has: two boys, after Auntie Seven's tea money
+  sent('dragon-gate-square:tea-yard', 'Auntie Seven’s stall', 1, ['cleaver_boy', 'cleaver_boy'], 6),
   // Golden Carp Boys, who sell people the way out; a first look at the Visors
   sent('through-tower-station:toll-yard', 'The toll yard', 1, ['cleaver_boy', 'cleaver_boy', 'toll_shooter']),
   den('through-tower-station:back-way', 'Customs alley', 1, ['cleaver_boy', 'toll_shooter'], undefined, 5),

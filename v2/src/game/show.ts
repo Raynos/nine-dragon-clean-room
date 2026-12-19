@@ -30,19 +30,20 @@ function board(text: string, back = '#0b0d10cc', ink = '#f4efe4'): THREE.Sprite 
 }
 
 export class FolkView {
-  private readonly at: { group: THREE.Group; name: THREE.Sprite; wants: THREE.Sprite }[];
+  private readonly at: { group: THREE.Group; trunk: THREE.Group; name: THREE.Sprite; wants: THREE.Sprite }[];
   private readonly thing = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardNodeMaterial({ roughness: 0.7 }));
   private readonly traces: { group: THREE.Group; puffs: THREE.Mesh[]; flag?: string }[];
-  constructor(scene: THREE.Scene, private readonly g: Game) {
+  constructor(scene: THREE.Scene, private readonly g: Game, private readonly drawn: (id: PersonId) => boolean = () => false) {
     const skin = new THREE.MeshStandardNodeMaterial({ color: 0xc99a78, roughness: 0.8 }), dark = new THREE.MeshStandardNodeMaterial({ color: 0x1d1a18, roughness: 0.9 });
     const trunk = new THREE.CapsuleGeometry(0.27, 0.85, 6, 16), head = new THREE.SphereGeometry(0.155, 16, 12), hair = new THREE.SphereGeometry(0.165, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.45);
     this.at = g.folk.bodies.map(({ person }) => {
-      const [color, tall] = COAT[person.id], group = new THREE.Group(), coat = new THREE.MeshStandardNodeMaterial({ color, roughness: 0.75 });
-      const put = (geo: THREE.BufferGeometry, m: THREE.Material, y: number, z = 0): THREE.Mesh => { const o = new THREE.Mesh(geo, m); o.position.set(0, y, z); o.castShadow = true; group.add(o); return o; };
+      const [color, tall] = COAT[person.id], group = new THREE.Group(), figure = new THREE.Group(), coat = new THREE.MeshStandardNodeMaterial({ color, roughness: 0.75 });
+      const put = (geo: THREE.BufferGeometry, m: THREE.Material, y: number, z = 0): THREE.Mesh => { const o = new THREE.Mesh(geo, m); o.position.set(0, y, z); o.castShadow = true; figure.add(o); return o; };
       put(trunk, coat, 0.7); put(head, skin, 1.5); put(hair, dark, 1.52, -0.02).rotation.x = -0.35;
       const nose = put(new THREE.BoxGeometry(0.05, 0.06, 0.07), skin, 1.48, 0.16);
       nose.castShadow = false;
       group.scale.setScalar(tall);
+      group.add(figure);
       const name = board(person.name);
       name.position.y = 2.02;
       group.add(name);
@@ -50,7 +51,7 @@ export class FolkView {
       wants.position.y = 2.36; wants.scale.multiplyScalar(1.5);
       group.add(wants);
       scene.add(group);
-      return { group, name, wants };
+      return { group, trunk: figure, name, wants };
     });
     this.thing.visible = false; this.thing.castShadow = true;
     scene.add(this.thing);
@@ -76,13 +77,39 @@ export class FolkView {
       puffs.forEach((m, i) => { const k = (this.g.time * 0.14 + i / puffs.length) % 1; m.position.set(Math.sin(i * 2.4 + k * 2) * (0.5 + k), 0.4 + k * 3.4, Math.cos(i * 2.4 + k) * (0.5 + k)); m.scale.setScalar((0.5 + k * 1.5) * Math.sin(Math.PI * k)); });
     }
     this.g.folk.bodies.forEach((b, i) => {
-      const { group, name, wants } = this.at[i], off = Math.hypot(b.pos.x - eye.x, b.pos.y - eye.y, b.pos.z - eye.z);
+      const { group, trunk, name, wants } = this.at[i], off = Math.hypot(b.pos.x - eye.x, b.pos.y - eye.y, b.pos.z - eye.z);
       group.visible = off < FAR;
-      name.visible = off < NAME && !this.g.box;
-      wants.visible = off < WANTS && !this.g.box && this.g.wants(b.person.id);
+      // (somebody with a real body is drawn by the scenes: here only what hangs over them)
+      trunk.visible = !this.drawn(b.person.id);
+      name.visible = off < NAME && !this.g.speaking;
+      wants.visible = off < WANTS && !this.g.speaking && this.g.wants(b.person.id);
       // a walk with a little bob in it
       group.position.set(b.pos.x, b.pos.y + (b.walking ? Math.abs(Math.sin(this.g.time * 9)) * 0.05 : 0), b.pos.z);
       group.rotation.y = b.facing;
     });
+  }
+}
+
+/** A level, seen: a ring runs out over the paving from the Courier's feet, and light stands up round them for a moment. */
+export class GrowView {
+  private readonly ring: THREE.Mesh;
+  private readonly beam: THREE.Mesh;
+  private readonly skin = (): THREE.MeshBasicNodeMaterial => new THREE.MeshBasicNodeMaterial({ color: 0xffd98a, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, fog: false });
+  private t = Infinity;
+  constructor(scene: THREE.Scene) {
+    this.ring = new THREE.Mesh(new THREE.RingGeometry(0.82, 1, 64).rotateX(-Math.PI / 2), this.skin());
+    this.beam = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.75, 1, 32, 1, true).translate(0, 0.5, 0), this.skin());
+    this.ring.visible = this.beam.visible = false;
+    scene.add(this.ring, this.beam);
+  }
+  burst(): void { this.t = 0; }
+  draw(dt: number, at: THREE.Vector3Like): void {
+    const on = (this.t += dt) < 1.4, { ring, beam } = this;
+    ring.visible = beam.visible = on;
+    if (!on) return;
+    const k = this.t / 1.4, out = 1 - (1 - k) ** 3;
+    ring.position.set(at.x, at.y + 0.06, at.z); ring.scale.setScalar(0.5 + out * 6);
+    beam.position.set(at.x, at.y, at.z); beam.scale.set(1 + k * 0.4, 0.4 + out * 3.2, 1 + k * 0.4);
+    (ring.material as THREE.Material).opacity = 0.9 * (1 - k); (beam.material as THREE.Material).opacity = 0.4 * (1 - k) ** 2;
   }
 }

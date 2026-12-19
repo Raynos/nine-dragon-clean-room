@@ -40,6 +40,8 @@ export class Stranger {
     hand.now += M.tick;
     hand.release('attack'); hand.release('fire');
     if (game.fight.fighter.drawn === 'ranged' && this.n % 40 === 0) hand.tap('holster');
+    if (game.shop) { if (this.n % 60 === 0 && !game.shop.wares.some((w) => game.buy(w))) hand.tap('interact'); return; }
+    if (game.framed) return;
     if (game.box) { if (game.box.age > 0.9 && this.n % 15 === 0) hand.tap('interact'); return; }
     const t = game.target(), goal = game.log.tracked()?.step.goal;
     if (!t || !goal || game.fight.fighter.down) return;

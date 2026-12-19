@@ -15,6 +15,8 @@ export const MAIN: readonly Quest[] = [
         text: 'Ask Auntie Seven about the engineer',
         goal: { do: 'talk', to: 'seven', say: ['seven.weather', 'seven.cup', { choose: [{ say: 'courier.level', then: ['seven.level'] }, { say: 'courier.maker', then: ['seven.half'] }] }, 'seven.office'] },
       },
+      { text: 'See off the Golden Carp Boys', start: ['seven.company'], goal: { do: 'fight', den: 'dragon-gate-square:tea-yard', taunt: 'boy.tea' }, end: ['seven.first', 'seven.till'], xp: 90, coins: 45 },
+      { text: 'See what Auntie Seven sells', goal: { do: 'shop', to: 'seven' } },
       {
         text: 'Go up to the broken clock yard', cast: { ling: 'dragon-gate-square:clock-yard' },
         goal: { do: 'use', at: 'dragon-gate-square:clock-yard', verb: 'Read the note', read: 'Gone to look at a door. Through-Tower. Back by six. Ma' }, end: ['courier.gone', 'ling.train', 'ling.home'],

@@ -152,6 +152,8 @@ export class QuestLog {
     if (!(q.id in this.save.on) && this.open(q) && q.steps[0] === step) { this.start(q.id); this.track(q.id); }
     if (this.is(q, step) && step.goal.do === 'talk') this.finish(q);
   }
+  /** they looked at what is for sale and went on */
+  shopped(who: PersonId): void { for (const { quest, step, begun } of this.live()) if (begun && step.goal.do === 'shop' && step.goal.to === who) this.finish(quest); }
   used(q: Quest, step: Step): void { if (this.is(q, step) && (step.goal.do === 'use' || step.goal.do === 'carry')) this.finish(q); }
   sceneOver(id: SceneId): void {
     for (const { quest, step, begun } of this.live()) if (begun && step.goal.do === 'scene' && step.goal.id === id) { this.asked.delete(quest.id); this.finish(quest); }

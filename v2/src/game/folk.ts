@@ -27,6 +27,8 @@ export class Folk {
       return { person, pos: this.spot(person.id, at), facing: 0, walking: false };
     });
   }
+  /** where a scene has them, or left them: theirs until the story sends them on */
+  put(id: PersonId, pos: Vec, facing: number): void { const b = this.of(id), t = this.to.get(id)!; b.pos = { ...pos }; b.facing = facing; t.at = this.log.stands(id); t.way = null; }
   of(id: PersonId): Body { return this.bodies.find((b) => b.person.id === id)!; }
 
   /** their own spot at a place: two people there stand beside each other, not in each other */

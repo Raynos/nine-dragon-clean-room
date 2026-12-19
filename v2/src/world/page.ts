@@ -86,13 +86,15 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   const resize = () => view.resize(innerWidth, innerHeight, Math.min(devicePixelRatio, tier.maxDpr));
   addEventListener('resize', resize);
   resize();
-  if (q.get('dress') === '1') dressed = await (await import('../look/city')).CityDress.create({ renderer, view, tier, source, at: spawn });
+  // the game is played in the dressed city; a grey one is ?dress=0. The square is dressed even when the game begins on the road to it
+  const look2 = q.get('dress') === '1' || (begin && q.get('dress') !== '0') ? await (await import('../look/city')).CityDress.create({ renderer, view, tier, source, at: begin ? game.dressAt(begin) : spawn }) : null;
+  dressed = look2;
   const where = new CityQuery(PLAN), size = () => `${canvas.width}x${canvas.height}`;
   const draws = () => { const r = renderer.info.render; return `${r.drawCalls} draws, ${(r.triangles / 1000).toFixed(0)}k triangles`; };
   const live = q.get('live') === '1' ? livePanel(tier.fps, () => `${tier.name} tier, ${backend}, ${size()}\n${draws()}\ncells in ${stream.loaded}, stood still for one ${stream.heldFor.toFixed(1)} s\nslowest cell ${source.worst.id} ${source.worst.ms.toFixed(0)} ms`) : null;
 
   const sound = new PageSound(q, tier.name, { where, phys });
-  const play = begin && new game.Play({ begin, scene: view.scene, camera: view.camera, place, hero, rides, cam, input, sound, q });
+  const play = begin && new game.Play({ begin, scene: view.scene, camera: view.camera, place, hero, rides, cam, input, sound, q, view, dress: look2, phone: tier.name === 'phone' });
   const governor = new FrameGovernor(tier.fps), clock = new TickClock();
   const was = { ...hero.pos }, feet = { ...hero.pos }, looked = { x: 0, y: 0 };
   let last = 0, time = 0, tagged = 0, said = 0, news = '', st = hero.st;
@@ -140,9 +142,10 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
     const arm = play?.lens(feet, innerWidth / innerHeight);
     play?.draw(dt);
     look.draw(now, cam.eye, hero.zip?.a ?? (still ? null : hero.hook));
-    view.draw(hero, feet, cam, k);
+    const lens = play?.eye(dt, innerWidth / innerHeight, k) ?? cam;
+    view.draw(hero, feet, lens, k);
     play?.after(dt);
-    sound.draw(dt, cam.eye, cam.look.yaw, !play?.paused && !stream.holds(hero.pos, hero.vel));
+    sound.draw(dt, lens.eye, lens.look.yaw, !play?.paused && !stream.holds(hero.pos, hero.vel), play?.speaking());
     if (arm !== undefined) cam.arm = arm;
     drawTouch(hero.hook !== null, play?.thumbs());
     drawStops(rides);

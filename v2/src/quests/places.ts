@@ -4,14 +4,15 @@
 // The note beside a role is what its place has to be.
 //   a place of the plan is its middle; 'street@0.2' is a fifth of the way along one; 'monorail/..' is a station's door
 export const PLACES = {
-  'dragon-gate-square:way-in': 'dragon-gate-square/east-road@0.06', // where the Courier walks in from the Covered Road
+  'dragon-gate-square:way-in': 'dragon-gate-square/east-road@0.45', // where the Courier walks in from the Covered Road
   'dragon-gate-square:heart': 'dragon-gate-square/square', // the open square before the temple
-  'dragon-gate-square:first-scene': 'dragon-gate-square/rim-balcony@0.04', // the top of the stairs, where Siu Ling tells them to look up
+  'dragon-gate-square:first-scene': 'dragon-gate-square/rim-balcony@0', // the foot of the rim stairs: Old Yeung’s warning (look/city.ts STAIRS)
   'dragon-gate-square:yeung': 'dragon-gate-square/rim-balcony@0.06', // beside the stairs
   'dragon-gate-square:rail': 'dragon-gate-square/rim-balcony@0.1', // the rail over the rim: the line is hung here, and the last scene plays
   'dragon-gate-square:ling': 'dragon-gate-square/rim-balcony@0.12', // a few steps on from him
   'dragon-gate-square:far-rail': 'dragon-gate-square/rim-balcony@0.9', // the other end of the rim
   'dragon-gate-square:tea-stall': 'dragon-gate-square/rim-terrace', // Auntie Seven; also where friends meet
+  'dragon-gate-square:tea-yard': 'dragon-gate-square/rim-terrace', // level open ground in front of her stall: the very first fight
   'dragon-gate-square:clock-yard': 'dragon-gate-square/court-1', // the broken clock, Ma’s door and her note
   'dragon-gate-square:upper-street': 'dragon-gate-square/rim-row@0.95', // a street of houses well above the square
   'dragon-gate-square:station': 'monorail/dragon-gate-square',

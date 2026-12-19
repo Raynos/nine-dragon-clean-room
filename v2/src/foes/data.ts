@@ -236,7 +236,7 @@ export const KIND_IDS = LIST.map((k) => k.id) as readonly KindId[];
 
 /** the families by District of the first slice (docs/v2/DISTRICTS.md); jiangshi and visors roam */
 export const DISTRICTS: readonly { id: string; level: readonly [number, number]; kinds: readonly KindId[] }[] = [
-  { id: 'dragon-gate-square', level: [1, 2], kinds: [] },
+  { id: 'dragon-gate-square', level: [1, 2], kinds: ['cleaver_boy'] },
   { id: 'through-tower-station', level: [1, 2], kinds: ['cleaver_boy', 'toll_shooter', 'runner', 'visor_blade', 'visor_gunner'] },
   { id: 'west-market', level: [2, 3], kinds: ['cleaver_boy', 'toll_shooter', 'runner', 'red_pole'] },
   { id: 'eighteen-steps', level: [2, 4], kinds: ['cleaver_boy', 'red_pole', 'visor_blade', 'visor_gunner', 'lookout', 'neon_hawk'] },

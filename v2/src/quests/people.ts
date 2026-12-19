@@ -11,7 +11,7 @@ const p = (id: PersonId, at: Where, ...chat: Person['chat']): Person => ({ id, n
 export const PEOPLE: readonly Person[] = [
   p('yeung', 'dragon-gate-square:yeung', { say: ['yeung.mine'] }),
   p('ling', 'dragon-gate-square:ling', { say: ['ling.hook'] }),
-  p('seven', 'dragon-gate-square:tea-stall', { flag: 'cat-home', say: ['seven.regards'] }, { say: ['seven.weather'] }),
+  p('seven', 'dragon-gate-square:tea-stall', { flag: 'cat-home', say: ['seven.regards'] }, { say: ['seven.again'] }),
   p('pang', 'through-tower-station:station', { say: ['pang.mind'] }),
   p('yee', 'west-market:heart', { say: ['yee.hung'] }),
   p('ho', 'taiping-ward:heart', { say: ['ho.eat'] }),

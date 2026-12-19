@@ -68,14 +68,16 @@ describe('the foes\' ground', () => {
 });
 
 describe('the dens', () => {
-  it('stand at places the plan has, in Districts whose foes they are, and none in the square', () => {
+  it('stand at places the plan has, in Districts whose foes they are, and only the first lesson in the square', () => {
     for (const d of DENS) {
       expect(known(d.at), d.at).toBe(true);
       const district = DISTRICTS.find((x) => x.id === districtOf(d.at))!;
       expect(d.level, d.id).toBeGreaterThanOrEqual(district.level[0]); expect(d.level, d.id).toBeLessThanOrEqual(district.level[1]);
       for (const k of [...d.foes, ...(d.perches ?? [])]) expect(district.kinds, `${d.id} ${k}`).toContain(k);
     }
-    for (const d of WILD) expect(DENS.filter((x) => districtOf(x.at) === d.id).length, d.id).toBeGreaterThan(2);
+    const square = DENS.filter((x) => districtOf(x.at) === 'dragon-gate-square');
+    expect(square.map((x) => [x.foes.length, x.quest])).toEqual([[2, true]]);
+    for (const d of WILD) if (d.id !== 'dragon-gate-square') expect(DENS.filter((x) => districtOf(x.at) === d.id).length, d.id).toBeGreaterThan(2);
   });
   it('settle on firm ground of their own, apart, with a perch that sees and a friend to call', () => {
     const rows: string[] = [];

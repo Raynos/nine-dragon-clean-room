@@ -27,11 +27,13 @@ import { Folk } from './folk';
 import { EDGE, Progress, type Grown } from './progress';
 import { freshSave, type GameSave } from './state';
 import { Ways } from './way';
+import { buy, LINING, SELLERS, WARES, type WareId } from './shop';
 import { groundOf, known, nameOf, pointOf } from './where';
 
 export type GameEvent =
   | QuestEvent
   | { type: 'line'; words: Words; aloud: boolean }
+  | { type: 'bought'; ware: WareId; name: string }
   /** lines that may be next */
   | { type: 'soon'; lines: LineRef[] }
   | { type: 'level'; grown: Grown }
@@ -81,6 +83,10 @@ export class Game {
   downs = 0;
   /** set by whoever can play cutscenes: true when it has begun one, and then it calls sceneOver */
   playScene: ((id: SceneId) => boolean) | null = null;
+  /** a cutscene has the hero */
+  framed = false;
+  /** whose counter is open */
+  shop: { who: PersonId | null; name: string; wares: readonly WareId[] } | null = null;
   /** says a line and gives its length (s); without one, a reader's pace */
   voice: ((w: Words) => number) | null = null;
   hush: (() => void) | null = null;
@@ -118,6 +124,7 @@ export class Game {
     this.rescue = new Rescue(s.hero, () => this.camps[this.camps.length - 1].at);
     const { phys } = s.place, ready = (p: Vec): boolean => phys.hasCell(cellOf(p.x, p.y, p.z)) && phys.hasCell(cellOf(p.x, Math.max(0, p.y - 2), p.z));
     this.fight = new Fight({ place: s.place, hero: s.hero, nav: this.nav, level: this.progress.save.level, tier: this.tier(), seed: s.seed ?? 'city', ready, moved: () => this.moved() });
+    this.fight.fighter.grow(this.progress.save.level, this.tier(), this.progress.save.lining * LINING);
     this.dens = new CityDens(this.fight, s.cols);
     this.folk = new Folk(this.log, this.nav);
     this.fight.on((e) => this.fought(e));
@@ -144,7 +151,7 @@ export class Game {
     this.save.seconds += M.tick;
     this.turned = 0;
     const { fighter } = this.fight;
-    if (this.box) { this.talk(c); this.fight.tick(QUIET, look); } else { this.offer(c); this.fight.tick(c, look); }
+    if (this.framed) { this.prompt = null; this.fight.tick(QUIET, look); } else if (this.shop) { this.prompt = null; if (c.consume('interact', 0.2)) this.leave(); this.fight.tick(QUIET, look); if (this.fight.fighting) this.shop = null; } else if (this.box) { this.talk(c); this.fight.tick(QUIET, look); } else { this.offer(c); this.fight.tick(c, look); }
     if (this.box && this.fight.fighting) this.shut();
 
     this.dens.tick();
@@ -154,7 +161,7 @@ export class Game {
 
     if (fighter.down) {
       if (this.downFor === 0) { this.downs++; this.shut(); this.queue = []; this.emit({ type: 'down' }); }
-      if ((this.downFor += M.tick) > DOWN) this.getUp();
+      if ((this.downFor += M.tick) > DOWN) { if (this.progress.save.buns > 0) this.bun(); else this.getUp(); }
       return;
     }
     this.downFor = 0;
@@ -166,9 +173,11 @@ export class Game {
   /** between the hero's own move and the foes': the order core/rides.ts asks for */
   private moved(): void {
     this.turned = this.rides.tick(this.hero);
-    if (this.rescue.tick()) this.say('Back on solid ground');
+    if (this.rescue.tick(this.framed)) this.say('Back on solid ground');
     if (this.rides.news) { this.say(`Open now: ${this.rides.news}`); this.rides.news = null; }
   }
+  /** the story has the floor: a box, a cutscene, a counter, or a line by the way. The street keeps quiet */
+  get speaking(): boolean { return !!this.box || !!this.saying || this.framed || !!this.shop; }
   say(text: string, secs = 3): void { this.note = text; this.noteT = secs; this.emit({ type: 'note', text }); }
 
   private facts(): Facts {
@@ -222,6 +231,14 @@ export class Game {
     const far = (id: string): number => { const p = pointOf(id); return Math.hypot(p.x - h.x, (p.y - h.y) * 2, p.z - h.z); };
     return stops.reduce((a, b) => (far(b.id) < far(a.id) ? b : a));
   }
+  /** up again where they fell, and the fight goes on */
+  private bun(): void {
+    this.progress.save.buns--;
+    this.downFor = 0;
+    this.fight.fighter.revive(0.6);
+    this.say('The bun got you up');
+    this.emit({ type: 'up' });
+  }
   private getUp(): void {
     let i = this.camps.length - 1;
     while (i > 0 && this.fight.dens.inside(this.camps[i].at, CALM)) i--;
@@ -266,25 +283,33 @@ export class Game {
     for (const { quest, step } of live) {
       const g = step.goal;
       if (g.do === 'talk') { const b = this.folk.of(g.to); if (here(b.pos, TALK)) this.prompt ??= { text: `Talk to ${b.person.name}`, hold: 0, held: 0, act: () => this.open(g.to, g.say, () => this.log.talked(quest, step)) }; }
+      if (g.do === 'shop') { const b = this.folk.of(g.to); if (here(b.pos, TALK)) this.prompt ??= { text: `Buy from ${b.person.name}`, hold: 0, held: 0, act: () => this.trade(g.to, b.person.name, SELLERS[g.to] ?? []) }; }
       if ((g.do === 'use' || g.do === 'carry') && here(this.at(g.do === 'use' ? g.at : g.to), USE)) {
         this.prompt ??= { text: g.verb, hold: g.do === 'use' ? g.hold ?? 0 : 0, held: 0, act: () => { if (g.do === 'use' && g.read) this.say(g.read, 6); this.log.used(quest, step); } };
       }
     }
-    const price = this.progress.edgePrice;
-    if (price !== null && here(this.at(STALL), USE)) this.prompt ??= { text: `Hone the blade, ${price} coins`, hold: 0, held: 0, act: () => this.hone() };
-    if (!this.prompt) for (const b of this.folk.bodies) if (here(b.pos, TALK - 0.5)) {
+    if (here(this.at(STALL), USE)) this.prompt ??= { text: 'See what the smith has', hold: 0, held: 0, act: () => this.trade(null, 'The smith', ['edge']) };
+    // (nothing to say while they learn the hook: the one thing on the screen is the hook)
+    if (!this.prompt && this.log.tracked()?.step.goal.do !== 'hook') for (const b of this.folk.bodies) if (here(b.pos, TALK - 0.5)) {
       const say = b.person.chat.find((k) => !k.flag || this.log.flag(k.flag))?.say;
+      const sells = SELLERS[b.person.id];
+      if (sells && this.log.isDone('covered-road')) { this.prompt = { text: `Buy from ${b.person.name}`, hold: 0, held: 0, act: () => this.trade(b.person.id, b.person.name, sells) }; break; }
       if (say) { this.prompt = { text: `Talk to ${b.person.name}`, hold: 0, held: 0, act: () => this.open(b.person.id, say, () => {}) }; break; }
     }
     const p = this.prompt as Prompt | null;
     if (!p) return;
     if (p.hold) { p.held = Math.min(1, c.heldFor('interact') / p.hold); if (p.held >= 1) { c.consume('interact', 99); p.act(); } } else if (c.consume('interact', 0.2)) p.act();
   }
-  private hone(): void {
-    if (!this.progress.hone()) return this.say('Not enough coins');
-    this.fight.fighter.grow(this.progress.save.level, this.tier());
-    this.say('A keener edge');
+  private trade(who: PersonId | null, name: string, wares: readonly WareId[]): void { this.shop = { who, name, wares }; this.saying = null; this.queue = []; this.hush?.(); }
+  /** what the hero hands over the money for; false when it cannot be */
+  buy(id: WareId): boolean {
+    if (!this.shop?.wares.includes(id) || !buy(this.progress.save, id)) return false;
+    this.fight.fighter.grow(this.progress.save.level, this.tier(), this.progress.save.lining * LINING);
+    this.emit({ type: 'bought', ware: id, name: WARES[id].name });
+    return true;
   }
+  /** away from the counter */
+  leave(): void { const who = this.shop?.who; this.shop = null; if (who) this.log.shopped(who); }
 
   /** somebody with something new to ask of the hero */
   wants(id: PersonId): boolean { return this.log.live().some((l) => !l.begun && l.step.goal.do === 'talk' && l.step.goal.to === id); }
@@ -337,7 +362,7 @@ export class Game {
   private shut(): void { if (this.box?.scene) this.log.sceneOff(this.box.scene); if (this.box) this.hush?.(); this.box = null; }
 
   private speak(): void {
-    if (this.box || this.held) return;
+    if (this.box || this.held || this.framed || this.shop) return;
     if (this.saying && (this.sayT -= M.tick) > 0) return;
     const l = this.queue.shift();
     this.saying = l ? words(l) : null;
@@ -353,6 +378,7 @@ export class Game {
     this.emit(e);
     if (e.type === 'step') { this.prepare(e.step); this.queue.push(...(e.step.start ?? [])); }
     if (e.type === 'step_done') {
+      this.win(e.step.coins ?? 0); this.gain(e.step.xp ?? 0);
       this.queue.push(...(e.step.end ?? []));
       if (e.brisk) { this.win(15); this.say('First down the stairs'); }
     }
@@ -382,7 +408,7 @@ export class Game {
     if (e.type === 'kill' && e.credited) { this.gain(e.xp); this.win(Progress.purse(e.foe.level, !!e.foe.kind.elite, this.fight.rng.next())); }
     if (e.type === 'wake') for (const { quest, step } of this.log.live()) {
       const g = step.goal;
-      if (g.do === 'fight' && g.den === e.den && g.taunt && !this.told.has(quest.id + g.den)) { this.told.add(quest.id + g.den); this.queue.unshift(g.taunt); }
+      if (g.do === 'fight' && g.den === e.den && g.taunt && !this.told.has(quest.id + g.den)) { this.told.add(quest.id + g.den); this.queue.push(g.taunt); }
     }
   }
 
@@ -413,7 +439,7 @@ export class Game {
         return up.length ? up.reduce((a, b) => (Math.hypot(b.x - h.x, b.z - h.z) < Math.hypot(a.x - h.x, a.z - h.z) ? b : a)) : null;
       }
       case 'carry': return this.at(g.to);
-      case 'talk': return this.folk.of(g.to).pos;
+      case 'talk': case 'shop': return this.folk.of(g.to).pos;
       case 'fight': { const b = this.fight.dens.box(g.den); return b && { x: (b.min.x + b.max.x) / 2, y: b.min.y + 1.5, z: (b.min.z + b.max.z) / 2 }; }
       case 'scene': return g.at ? this.at(g.at) : null;
       case 'ride': {

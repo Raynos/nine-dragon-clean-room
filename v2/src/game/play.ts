@@ -24,18 +24,25 @@ import type { Place } from '../core/place';
 import type { Rides } from '../core/rides';
 import { angDiff, damp } from '../core/rng';
 import { CityNav } from '../foes/city-nav';
+import { create } from '../hero/hero';
+import type { CityDress } from '../look/city';
 import { M } from '../metrics';
+import type { View } from '../render/view';
+import type { SceneLens } from '../scene/player';
+import type { Speaking } from '../audio/speech';
 import type { ThumbKit } from '../ui/touch';
 import type { Columns } from '../world/columns';
 import { City } from '../world/generate';
+import { CourierBody } from './courier';
 import { Game } from './game';
 import { Hints } from './hints';
 import { GameHud } from './hud';
 import { Keeper, settleIn } from './save';
-import { FolkView } from './show';
+import { CityScenes } from './scenes';
+import { FolkView, GrowView } from './show';
 import { Stranger } from './stranger';
 import { START, testSave, type GameSave } from './state';
-import { groundOf } from './where';
+import { districtOf, groundOf } from './where';
 
 const near = (a: Vec, b: Vec): boolean => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z) < 40;
 /** is this page the game, or only the city? */
@@ -56,7 +63,10 @@ export function begin(q: URLSearchParams): Begin {
   return { cols, save, spawn: { ...spawn, y: spawn.y + 0.1 }, keeper, back: !!old, test: test ? `Test start: ${id}` : id ? `No such quest: ${id}` : '' };
 }
 
-export interface Stage { begin: Begin; scene: THREE.Scene; camera: THREE.PerspectiveCamera; place: Place; hero: Mover; rides: Rides; cam: SpringCamera; input: Input; sound: PageSound; q: URLSearchParams }
+/** what the look dresses: the square for whoever is in it or on the road to it, else where they are */
+export const dressAt = (b: Begin): Vec => { const on = b.save?.spot.on ?? START; return districtOf(on) === districtOf(START) ? groundOf('dragon-gate-square:heart', CityNav.all(b.cols)) : b.spawn; };
+
+export interface Stage { view: View; dress: CityDress | null; phone: boolean; begin: Begin; scene: THREE.Scene; camera: THREE.PerspectiveCamera; place: Place; hero: Mover; rides: Rides; cam: SpringCamera; input: Input; sound: PageSound; q: URLSearchParams }
 
 export class Play {
   readonly game: Game;
@@ -68,6 +78,10 @@ export class Play {
   private readonly fightView: FightView;
   private readonly fightHud: ArenaHud;
   private readonly folk: FolkView;
+  private readonly body: CourierBody;
+  private readonly scenes: CityScenes;
+  private readonly grow: GrowView;
+  private seen: SceneLens | null = null;
   private faced = false;
   private readonly bot: Stranger | null;
 
@@ -78,7 +92,14 @@ export class Play {
     this.framing = new Framing(cam, fight); this.aim = new AimHelp(cam, fight); this.kit = new Kit(fight);
     this.fightView = new FightView(scene, camera, fight, { wet: [] });
     this.fightHud = new ArenaHud(fight, camera, true);
-    this.folk = new FolkView(scene, this.game);
+    // the real Courier, dressed city or grey
+    const { view, dress, phone } = s, body = dress?.body ?? create({}, 1, phone ? 'heroPhone' : 'hero');
+    if (!dress) view.setBody(body.group);
+    this.body = new CourierBody(body, hero, fight);
+    view.onPose = (_, feet) => { const lens = this.seen!, acted = this.scenes.draw(this.dt, this.k, feet, lens); this.body.draw(this.paused ? 0 : this.dt, feet, acted); };
+    this.scenes = new CityScenes({ game: this.game, scene, place: s.place, hero, cam, rides: s.rides, sound: s.sound, dress, phone });
+    this.grow = new GrowView(scene);
+    this.folk = new FolkView(scene, this.game, (id) => this.scenes.draws(id));
     this.bot = s.q.get('bot') === '1' ? new Stranger(this.game, s.rides) : null;
     this.hints = new Hints(this.game);
     this.hud = new GameHud(this.game, this.hints, camera, input, s.begin.test);
@@ -94,8 +115,14 @@ export class Play {
     this.game.on((e) => {
       if (e.type === 'coins') this.hud.coin();
       if (e.type === 'out') console.info(`get me out: from ${[e.from.x, e.from.y, e.from.z].map((v) => v.toFixed(1)).join(', ')} to ${e.street}`);
-      if (e.type === 'level') this.game.say(`Level ${e.grown.level}. ${e.grown.weapon ? `You have a new weapon: ${e.grown.weapon}` : 'You hit harder and stand longer'}`, 4);
-      if (e.type === 'quest_done') this.game.say(`Done: ${e.quest.name}`, 3);
+      const { audio } = s.sound;
+      if (e.type === 'level') {
+        this.grow.burst(); cam.shake(0.25); audio.play('level_up');
+        this.hud.banner(`Level ${e.grown.level}`, `Health +${e.grown.health}. Your cuts land harder.${e.grown.weapon ? `<br>New: ${e.grown.weapon}` : ''}`, 4);
+      }
+      if (e.type === 'quest_done') { audio.play('quest_done'); this.hud.banner(e.quest.name, 'Done'); }
+      if (e.type === 'step_done') audio.play('quest_step');
+      if (e.type === 'bought') { audio.play('cash'); this.game.say(`${e.name}: yours`, 2); }
     });
   }
   private keep(): void {
@@ -129,6 +156,11 @@ export class Play {
     game.on((e) => { if (e.type === 'step') ahead(); if (e.type === 'soon') teller.next(e.lines.filter((l) => l in LINES) as LineId[]); });
     ahead();
   }
+  private dt = 0;
+  private k = 0;
+  /** what the picture is taken through, after everything that moves the play camera */
+  eye(dt: number, aspect: number, k: number): SceneLens { this.dt = dt; this.k = k; return (this.seen = this.scenes.lens(dt, aspect, k)); }
+  speaking(): Speaking[] { return this.scenes.player.speaking(); }
   get paused(): boolean { return this.hud.paused; }
   get fighting(): boolean { return this.game.fight.fighting || this.game.fight.fighter.fp > 0; }
   /** a drag turns the camera less down the sights */
@@ -137,6 +169,7 @@ export class Play {
   /** one tick of everybody. The rides' turn is game.turned */
   tick(): void {
     const { input, cam, hero } = this.s, { game } = this;
+    this.scenes.tick();
     input.rangedMode = game.fight.fighter.drawn === 'ranged';
     game.fight.thumb = input.device !== 'desktop';
     // at the very start, and after a fall, look the way to go
@@ -151,9 +184,10 @@ export class Play {
   /** before the camera follows the hero: the fight's framing, or whoever is talking */
   frame(dt: number, feet: Vec, aspect: number): void {
     const { cam } = this.s, { game } = this;
+    this.scenes.player.paused = this.paused;
     if (!this.paused) this.aim.update(dt);
     this.framing.update(dt, feet, aspect);
-    const who = game.box?.who && game.folk.of(game.box.who).pos;
+    const id = game.box?.who ?? game.shop?.who, who = id && game.folk.of(id).pos;
     if (who) {
       const yaw = Math.atan2(-(who.x - feet.x), -(who.z - feet.z)) + 0.5;
       cam.yaw += angDiff(cam.yaw, yaw) * (1 - Math.exp(-4 * dt));
@@ -170,12 +204,13 @@ export class Play {
     const { cam } = this.s;
     this.fightView.draw(dt, cam);
     this.folk.draw(cam.eye, this.s.hero);
+    this.grow.draw(this.paused ? 0 : dt, this.s.hero.pos);
   }
   /** with the camera where the picture was taken */
   after(dt: number): void {
     const { cam } = this.s;
     this.fightHud.draw(dt, cam);
-    this.hud.draw();
+    this.hud.draw(dt);
   }
   thumbs(): ThumbKit { return this.kit.now(); }
 }
