@@ -1,4 +1,4 @@
-// The game's small pictures, drawn in code. ICONS are lines in one colour, for buttons and tabs: the inside of an
+// The game's small pictures, drawn in code. DEEDS are what can be done in a fight, solid, in steel and one colour of light. ICONS are lines in one colour, for buttons and tabs: the inside of an
 // <svg viewBox="0 0 24 24">. PICTURES are in colour, for things: a ware, a blade, what is carried, 64 by 64.
 
 export const ICONS = {
@@ -15,6 +15,9 @@ export const ICONS = {
   swap: '<path d="M4 9.500A8.500 8.500 0 0 1 19 7l1.500 2M20.500 4v5h-5M20 14.500A8.500 8.500 0 0 1 5 17l-1.500-2M3.500 20v-5h5"/>',
   talk: '<path d="M4 4.500h16v11h-9l-4.500 4v-4H4z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/>',
   // ---- the screens
+  menu: '<path d="M4 6.500h16M4 12h16M4 17.500h16"/>',
+  skills: '<path d="M12 2.500l2.600 6.200 6.900.6-5.200 4.500 1.600 6.700L12 17l-5.900 3.500 1.600-6.700L2.500 9.300l6.900-.6z"/>',
+  map: '<path d="M3 6l6-2.500 6 2.500 6-2.500V18l-6 2.500L9 18l-6 2.500zM9 3.500V18M15 6v14.500"/>',
   character: '<path d="M2.500 9.500 12 3l9.500 6.500z"/><path d="M8.500 9.500v1.500a3.500 3.500 0 0 0 7 0V9.500M4.500 21c.5-4 3.500-6 7.500-6s7 2 7.500 6"/>',
   bag: '<path d="M4 9.500h16l-1 11H5zM8.500 9.500V7a3.500 3.500 0 0 1 7 0v2.500M4.500 14h15"/><path d="M12 13v2.500"/>',
   log: '<path d="M12 6C9.500 4.200 6.500 4 3 4.500v14c3.500-.5 6.500-.3 9 1.500 2.500-1.800 5.500-2 9-1.500v-14C17.500 4 14.500 4.200 12 6zM12 6v14"/><path d="M6 9h3M6 12.500h3M15 9h3"/>',
@@ -22,6 +25,29 @@ export const ICONS = {
 } as const;
 export type IconId = keyof typeof ICONS;
 export const icon = (id: IconId): string => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${ICONS[id]}</svg>`;
+
+// What the hero can do, 48 by 48: `s` is steel, `a` the light in it (both coloured by the sheet, ui/skin.css), `l` and `m` the
+// same as lines. Solid, so that they read at the size of a thumb's button over a street full of signs.
+export const DEEDS = {
+  cut: '<path class="a" d="M4 25C6 12 17 3 32 3 21 7 11 14 4 25z"/><path class="s" d="M43 5l0 5-22 23-5-5z"/><path class="m" d="M40 8 20 29"/><path class="s" d="M11 26l11 11-3 3L8 29zM12.500 35.500l0 0 3 3-7 7-4-4z"/>',
+  heavy: '<path class="s" d="M22 2h4v8h-4zM14 10h20v4H14zM19 14h10v17l-5 8-5-8z"/><path class="m" d="M24 15v20"/><path class="m w" d="M4 33l9 4M44 33l-9 4M9 45l8-5M39 45l-8-5"/>',
+  parry: '<path class="s" d="M4 9l5-1 24 24-4 4L4 12z"/><path class="s" d="M44 9l-5-1-24 24 4 4 25-24z"/><path class="s" d="M26 37l10-10 2.500 2.500-10 10zM36 37l4-3 5 6-4 4zM22 37 12 27l-2.500 2.500 10 10zM12 37l-4-3-5 6 4 4z"/><path class="a" d="M24 1l2.500 8.500L35 12l-8.500 2.500L24 23l-2.500-8.500L13 12l8.500-2.500z"/>',
+  dodge: '<circle class="s" cx="33" cy="8.500" r="5"/><path class="l" d="M28 17 21 28l8 6-3 11M21 28l-6 8-9 0M28 17l7 7 8-3M27 17l-9 0-4 6"/><path class="m w" d="M2 12h10M1 20h7M3 28h6"/>',
+  jump: '<path class="s" d="M24 3 42 21v9L24 12 6 30v-9z"/><path class="a" d="M24 19 42 37v9L24 28 6 46v-9z"/>',
+  grapple: '<path class="m w" d="M3 45c8 0 2-9 9-12"/><path class="l" d="M13 33 30 16M30 16C27 8 20 5 12 9M30 16c8 3 11 10 7 18M30 16c4-6 8-6 12-11"/><path class="s" d="M8 13l2-8 7 5zM34 39l-1-9 8 2zM45 2l-1 9-6-6z"/>',
+  fire: '<path class="l" d="M5 43 31 17"/><path class="s" d="M44 4 40 22l-5-5-4 0 0-4-5-5zM4 33l7-3 7 7-3 7-4-5z"/><path class="a" d="M21 4 11 18h7l-4 11 14-15h-7z"/>',
+  aim: '<circle class="l" cx="24" cy="24" r="14"/><path class="l" d="M24 2v12M24 34v12M2 24h12M34 24h12"/><circle class="a" cx="24" cy="24" r="4"/>',
+  bow: '<path class="s" d="M3 20C10 5 38 5 45 20l-4 3C34 12 14 12 7 23z"/><path class="m" d="M6 21l18 12 18-12"/><path class="s" d="M21 8h6v36h-6zM17 33h14v5H17z"/>',
+  blade: '<path class="s" d="M24 1l4 6v23h-8V7zM13 30h22v4H13zM21.500 34h5v9h-5z"/><path class="m" d="M24 6v22"/><circle class="a" cx="24" cy="45" r="2.500"/>',
+  swap: '<path class="l" d="M8 20A17 17 0 0 1 38 13M40 28A17 17 0 0 1 10 35"/><path class="s" d="M44 6v15H29zM4 42V27h15z"/>',
+  reload: '<path class="l" d="M39 12A19 19 0 1 0 43 27"/><path class="s" d="M44 3v15H29z"/><path class="a" d="M27 14 17 26h6l-3 9 11-13h-6z"/>',
+  gale: '<path class="a" d="M3 20C10 8 27 3 44 9 29 8 14 12 3 20z"/><path class="s" d="M3 31C12 17 30 13 46 21 31 19 15 22 3 31z"/><path class="a" d="M6 42C14 29 30 25 45 33 31 31 17 34 6 42z"/>',
+  swallow: '<path class="s" d="M3 9c10 1 17 5 21 11C29 11 36 6 46 5 41 11 37 18 33 25c1 5-1 8-4 10l2 11-7-8-9 4 4-10C10 27 5 19 3 9z"/><path class="m" d="M8 13c7 2 12 6 16 12M41 9c-6 4-11 9-14 15"/><circle class="a" cx="29" cy="27" r="2"/>',
+  thunder: '<path class="s" d="M10 24V12a2.700 2.700 0 0 1 5.400 0V8a2.700 2.700 0 0 1 5.400 0V6a2.700 2.700 0 0 1 5.400 0v3a2.700 2.700 0 0 1 5.400 0v16l3-5c2-3 7-1 5 3l-7 15c-2 4-5 7-11 7-8 0-11.600-6-11.600-12z"/><path class="a" d="M25 17 15 30h7l-3 11 12-15h-7l4-9z"/>',
+  dragon: '<text class="a" x="24" y="38" text-anchor="middle" font-size="40" font-weight="700">龍</text>',
+} as const;
+export type DeedId = keyof typeof DEEDS;
+export const deed = (id: DeedId): string => `<svg class="deed" viewBox="0 0 48 48" aria-hidden="true">${DEEDS[id]}</svg>`;
 
 // (every colour thing has the same ink round it, so they are one set)
 const INK = 'stroke="#2a1c14" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"';

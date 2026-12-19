@@ -19,7 +19,12 @@ export interface Ahead {
   /** how far over or under the hero the goal is, by stairs (a road's slope is no other level) */
   up(): number;
   floors(): FlatData | null;
+  /** who and what is worth a dot on the small map, near the hero */
+  dots?(): readonly Dot[];
+  /** the place they are in, and for which levels it is */
+  zone?(): { name: string; levels: string } | null;
 }
+export interface Dot { kind: 'foe' | 'elite' | 'ask' | 'shop'; at: Vec; /** it has seen the hero */ awake?: boolean }
 
 export const p3 = (p: Vec): P3 => [p.x, p.y, p.z];
 let sheet: Sheet | null = null;

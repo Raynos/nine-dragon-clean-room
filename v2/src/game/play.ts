@@ -175,6 +175,7 @@ export class Play {
     this.hints = new Hints(this.game);
     this.hud = new GameHud(this.game, this.hints, camera, input, s.begin.test);
     // (one thing at a time: the street's own talk is not written over ours)
+    this.fightHud.written = (f) => this.hud.shows(f);
     this.hud.overheard = () => (!s.town || this.game.box || this.game.prompt || this.game.framed ? null : subtitles(s.town.said(), STREET_ACROSS)[0] ?? null);
     gameScreens(this.game, {
       stand: (pane) => { if (pane) this.portrait.open(pane, hero.pos, hero.facing, hero.grounded, s.view.sunFrom, s.place.phys); else this.portrait.close(); },
@@ -393,5 +394,5 @@ export class Play {
   private readonly warmUp: WarmUp;
   /** the foes that are people have their bodies: the title waits for this as it does for the street's people */
   get peopled(): boolean { return this.fightView.people?.there ?? true; }
-  thumbs(): ThumbKit { const kit = this.kit.now(); document.body.classList.toggle('armed', kit.shown.length > 3); return kit; }
+  thumbs(): ThumbKit { const kit = this.kit.now(); document.body.classList.toggle('armed', kit.shown.length > 5); return kit; }
 }

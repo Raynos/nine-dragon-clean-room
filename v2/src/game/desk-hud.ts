@@ -1,37 +1,52 @@
-// What a player at a desk sees beside the facts every screen has (game/hud.ts): a bar of what can be done now, each with
-// its picture and its key; the screens and theirs; and whoever the fight is with, by name, level and health. A thumb has
-// its buttons instead (ui/touch.ts), and none of this.
+// The readout of the fight and of the hero, which every screen has: the bar of what can be done now, with the health in its
+// middle (at a desk), the same health between the thumbs (on a phone), whoever the fight is with, and what came in lately.
+// Where each stands is ui/skin.css. A thumb has its own buttons (ui/touch.ts), so the bar's slots are a desk's alone.
 import { WEAPONS } from '../combat/data';
 import type { Fight } from '../combat/fight';
 import { keyName, type Deed } from '../core/keys';
 import type { Foe } from '../foes/foe';
 import { M } from '../metrics';
-import { icon, type IconId } from '../ui/icons';
+import { deed, icon, type DeedId, type IconId } from '../ui/icons';
 import { openScreen, type ScreenId } from '../ui/screen';
 import { settings } from '../ui/settings';
 import type { Game } from './game';
 
-/** a thing to do: its picture, its word, the key or the side of the mouse that does it */
-export interface Slot { id: string; icon: IconId; name: string; deed?: Deed; mouse?: 'left' | 'right'; /** can it be done now? */ ready: boolean; /** it is on */ lit?: boolean; count?: string }
+/** What the fight says beside what it always had: the skills, the parry, the broken guard. Any of it may not be there yet */
+export interface Skill { id: string; name: string; deed: string; /** seconds until it can be used again, and of how many */ left: number; cooldown: number }
+export interface Skilled { skills?: readonly Skill[]; ultimate?: { id: string; name: string; deed: string; /** 0 to 1 */ charge: number } | null; /** Cut finishes this one now */ finish?: unknown; /** Cut is a counter now */ counter?: number }
+export interface Read { stagger?: number; broken?: boolean; rank?: 'common' | 'elite' | 'rare' | 'boss' }
+
+/** a thing to do: its picture, its word, the key or the side of the mouse that does it, and which side of the health it is on */
+export interface Slot { id: string; icon: DeedId; name: string; side: 'left' | 'right'; deed?: string; mouse?: 'left' | 'right'; /** can it be done now? */ ready: boolean; /** it is on, or it is the moment for it */ lit?: boolean; count?: string; /** 1 to 0: how much of the wait is left */ wait?: number }
+
+const SKILL: Record<string, DeedId> = { gale: 'gale', swallow: 'swallow', thunder: 'thunder', dragon: 'dragon' };
+/** the buttons' side of it: the same for a thumb and for a key */
+export function skillsOf(f: Skilled): Slot[] {
+  const out = (f.skills ?? []).map((s): Slot => ({ id: s.id, icon: SKILL[s.id] ?? 'heavy', name: s.name, side: 'left', deed: s.deed, ready: s.left <= 0, wait: s.cooldown > 0 ? Math.max(0, s.left / s.cooldown) : 0, count: s.left > 0 ? `${Math.ceil(s.left)}` : undefined }));
+  if (f.ultimate) out.push({ id: f.ultimate.id, icon: SKILL[f.ultimate.id] ?? 'dragon', name: f.ultimate.name, side: 'left', deed: f.ultimate.deed, ready: f.ultimate.charge >= 1, lit: f.ultimate.charge >= 1, wait: 1 - f.ultimate.charge });
+  return out;
+}
 
 /** what the bar shows now. Nothing that cannot be had yet: the bow comes with its level, the second blade with its own */
 export function slots(fight: Fight): Slot[] {
-  const f = fight.fighter, h = fight.hero, up = h.stamina >= M.dodgeCost, bow = f.drawn === 'ranged', out: Slot[] = [];
+  const f = fight.fighter, more = f as unknown as Skilled, h = fight.hero, up = h.stamina >= M.dodgeCost, bow = f.drawn === 'ranged', out: Slot[] = [];
   if (bow) out.push(
-    { id: 'fire', icon: 'fire', name: 'Shoot', mouse: 'left', ready: f.reloading <= 0 && f.ammo > 0, count: `${f.ammo}` },
-    { id: 'aim', icon: 'aim', name: 'Aim', mouse: 'right', ready: true, lit: f.aiming },
-    { id: 'reload', icon: 'swap', name: 'Load', deed: 'reload', ready: f.ammo < WEAPONS.crossbow.mag, lit: f.reloading > 0 },
+    { id: 'fire', icon: 'fire', name: 'Shoot', side: 'left', mouse: 'left', ready: f.reloading <= 0 && f.ammo > 0, count: `${f.ammo}` },
+    { id: 'aim', icon: 'aim', name: 'Aim', side: 'left', mouse: 'right', ready: true, lit: f.aiming },
+    { id: 'reload', icon: 'reload', name: 'Load', side: 'left', deed: 'reload', ready: f.ammo < WEAPONS.crossbow.mag, lit: f.reloading > 0 },
   ); else out.push(
-    { id: 'attack', icon: 'cut', name: 'Cut', mouse: 'left', ready: true },
-    { id: 'heavy', icon: 'heavy', name: 'Heavy', mouse: 'right', ready: up },
+    { id: 'attack', icon: 'cut', name: more.finish ? 'Finish' : 'Cut', side: 'left', mouse: 'left', ready: true, lit: !!more.finish || (more.counter ?? 0) > 0 },
+    { id: 'heavy', icon: 'heavy', name: 'Heavy', side: 'left', mouse: 'right', ready: up },
   );
-  if (f.has('crossbow')) out.push({ id: 'holster', icon: bow ? 'blade' : 'bow', name: bow ? 'Blade' : 'Bow', deed: 'holster', ready: true });
-  if (f.has('butterfly') && !bow) out.push({ id: 'nextMelee', icon: 'swap', name: 'Swap', deed: 'nextMelee', ready: true });
+  if (!bow && more.counter !== undefined) out.push({ id: 'parry', icon: 'parry', name: 'Parry', side: 'left', deed: 'parry', ready: true });
+  out.push(...skillsOf(more));
   out.push(
-    { id: 'grapple', icon: 'grapple', name: 'Hook', deed: 'grapple', ready: h.hook !== null || f.hookFoe !== null, lit: h.hook !== null },
-    { id: 'dodge', icon: 'dodge', name: 'Dodge', deed: 'dodge', ready: up },
-    { id: 'jump', icon: 'jump', name: 'Jump', deed: 'jump', ready: true },
+    { id: 'dodge', icon: 'dodge', name: 'Dodge', side: 'right', deed: 'dodge', ready: up },
+    { id: 'jump', icon: 'jump', name: 'Jump', side: 'right', deed: 'jump', ready: true },
+    { id: 'grapple', icon: 'grapple', name: 'Hook', side: 'right', deed: 'grapple', ready: h.hook !== null || f.hookFoe !== null, lit: h.hook !== null },
   );
+  if (f.has('crossbow')) out.push({ id: 'holster', icon: bow ? 'blade' : 'bow', name: bow ? 'Blade' : 'Bow', side: 'right', deed: 'holster', ready: true });
+  if (f.has('butterfly') && !bow) out.push({ id: 'nextMelee', icon: 'swap', name: 'Swap', side: 'right', deed: 'nextMelee', ready: true });
   return out;
 }
 
@@ -49,56 +64,118 @@ export class Opponent {
   }
 }
 
-const SCREENS: readonly (readonly [ScreenId, IconId | 'map', string, Deed])[] = [['map', 'map', 'Map', 'map'], ['character', 'character', 'Courier', 'character'], ['bag', 'bag', 'Bag', 'bag'], ['log', 'log', 'Log', 'log']];
-const MOUSE = (side: 'left' | 'right'): string => `<svg class="mouse" viewBox="0 0 18 24" role="img" aria-label="${side} mouse button"><rect x="2" y="2" width="14" height="20" rx="7"/><path class="on" d="${side === 'left' ? 'M9 2C4 2 2 5 2 9v1h7z' : 'M9 2c5 0 7 3 7 7v1H9z'}"/><path d="M2 10h14M9 2v8"/></svg>`;
+/** how hard a foe of that level is for a hero of this: the colour of the number beside the name */
+export const threat = (foe: number, hero: number): 'grey' | 'green' | 'yellow' | 'orange' | 'red' => { const d = foe - hero; return d <= -4 ? 'grey' : d <= -2 ? 'green' : d <= 0 ? 'yellow' : d <= 2 ? 'orange' : 'red'; };
+
+/** what came in lately, at the foot of a desk: the newest last, the same kind added up while it is fresh */
+export class Feed {
+  readonly lines: { kind: string; n: number; text: string; at: number }[] = [];
+  constructor(private readonly most = 5, private readonly stays = 9) {}
+  add(kind: string, text: string, now: number, n = 0): void {
+    const last = this.lines[this.lines.length - 1];
+    if (n && last?.kind === kind && now - last.at < 1.5) { last.n += n; last.at = now; last.text = text; } else this.lines.push({ kind, n, text, at: now });
+    if (this.lines.length > this.most) this.lines.shift();
+  }
+  html(now: number): string { return this.lines.filter((l) => now - l.at < this.stays).map((l) => `<li class="${l.kind}">${l.n ? `<b>+${l.n}</b> ` : ''}${l.text}</li>`).join(''); }
+}
+
+const SCREENS: readonly (readonly [ScreenId, IconId, string, Deed])[] = [['bag', 'bag', 'Bag', 'bag'], ['character', 'character', 'Courier', 'character'], ['log', 'log', 'Log', 'log'], ['map', 'map', 'Map', 'map']];
+const MOUSE = (side: 'left' | 'right'): string => `<kbd class="mouse"><svg viewBox="0 0 18 24" role="img" aria-label="${side} mouse button"><path class="whole" d="M9 2C4 2 2 5 2 9v6c0 4 3 7 7 7s7-3 7-7V9c0-4-2-7-7-7z"/><path class="on" d="${side === 'left' ? 'M9 2C4 2 2 5 2 9v1h7z' : 'M9 2c5 0 7 3 7 7v1H9z'}"/><path d="M9 2C4 2 2 5 2 9v6c0 4 3 7 7 7s7-3 7-7V9c0-4-2-7-7-7zM2 10h14M9 2v8"/></svg></kbd>`;
+/** the keys of what the fight adds, until the player's own say (core/keys.ts) */
+const USUAL: Record<string, string> = { parry: 'KeyX', skill1: 'Digit2', skill2: 'Digit3', skill3: 'Digit4', ultimate: 'KeyZ' };
+const keyOf = (deed: string): string => (settings.keys as Record<string, string>)[deed] ?? USUAL[deed] ?? '';
 
 export class DeskHud {
   private readonly bar = document.createElement('div');
+  private readonly life = document.createElement('div');
   private readonly foe = document.createElement('div');
+  private readonly more = document.createElement('div');
+  private readonly log = document.createElement('ul');
   private readonly els = new Map<string, HTMLElement>();
   private drawn = '';
-  private named: Foe | null = null;
+  private said: Record<string, string> = {};
   private readonly opponent: Opponent;
+  readonly feed = new Feed();
 
-  constructor(root: HTMLElement, private readonly g: Game) {
+  /** `under`: where the target stands in the page's own order (on a phone it is one of the column under the goal) */
+  constructor(root: HTMLElement, under: HTMLElement, private readonly g: Game, pause: () => void) {
     this.opponent = new Opponent(g.fight);
     this.bar.className = 'deeds';
+    this.bar.innerHTML = '<div class="wing left"></div><div class="orb"><div class="blood"><i></i></div><div class="wind"></div><b class="lv"></b><p><b></b><span></span></p></div><div class="wing right"></div><div class="xp" role="img"><i></i></div>';
+    this.life.className = 'life';
+    this.life.innerHTML = '<b class="lv"></b><div><div class="hp"><i></i><span></span></div><div class="st"><i></i></div></div>';
     this.foe.className = 'foe';
-    this.foe.innerHTML = '<div><b></b><span></span></div><div class="bar"><i></i></div>';
-    const more = document.createElement('div');
-    more.className = 'more';
-    more.innerHTML = SCREENS.map(([id, pic, name]) => `<button data-screen="${id}" aria-label="${name}">${pic === 'map' ? '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg>' : icon(pic)}<kbd></kbd></button>`).join('');
-    more.addEventListener('click', (e) => { const id = (e.target as Element).closest<HTMLElement>('[data-screen]')?.dataset.screen; if (id) { (document.activeElement as HTMLElement | null)?.blur(); openScreen(id as ScreenId); } });
-    this.more = more;
-    root.append(this.foe, this.bar, more);
+    this.foe.innerHTML = '<header><em></em><b></b></header><div class="bar"><i></i></div><div class="guard"><i></i></div><span></span>';
+    this.more.className = 'more';
+    this.more.innerHTML = `<button data-do="pause" aria-label="Pause">${icon('menu')}<kbd>Esc</kbd></button>${SCREENS.map(([id, pic, name]) => `<button data-screen="${id}" aria-label="${name}">${icon(pic)}<kbd></kbd></button>`).join('')}`;
+    this.more.addEventListener('click', (e) => {
+      const b = (e.target as Element).closest<HTMLElement>('button');
+      if (!b) return;
+      b.blur();
+      if (b.dataset.screen) openScreen(b.dataset.screen as ScreenId); else pause();
+    });
+    this.log.className = 'feed';
+    under.after(this.foe);
+    root.append(this.bar, this.life, this.more, this.log);
   }
-  private readonly more: HTMLElement;
+  private set(el: Element | null, key: string, text: string): void { if (this.said[key] !== text) { this.said[key] = text; el!.textContent = text; } }
 
   draw(): void {
-    if (document.body.classList.contains('touch')) return;
-    const list = slots(this.g.fight), key = (s: Slot): string => (s.mouse ? MOUSE(s.mouse) : `<kbd>${keyName(settings.keys[s.deed!])}</kbd>`);
-    const now = `${list.map((s) => `${s.id}${s.icon}${s.deed ? settings.keys[s.deed] : ''}`).join()}|${SCREENS.map((s) => settings.keys[s[3]]).join()}`;
+    const { g } = this, f = g.fight.fighter, touch = document.body.classList.contains('touch'), share = Math.max(0, f.hp / f.maxHp), breath = g.fight.hero.stamina / M.staminaMax, weak = share < 0.3;
+    const at = touch ? this.life : this.bar;
+    this.set(at.querySelector('.lv'), `lv${touch}`, `${f.level}`);
+    at.classList.toggle('weak', weak);
+    if (touch) {
+      this.life.querySelector<HTMLElement>('.hp i')!.style.width = `${100 * share}%`;
+      this.set(this.life.querySelector('.hp span'), 'hp', `${Math.ceil(Math.max(0, f.hp))} / ${f.maxHp}`);
+      this.life.querySelector<HTMLElement>('.st i')!.style.width = `${100 * breath}%`;
+      this.life.querySelector<HTMLElement>('.st')!.style.opacity = breath < 0.99 ? '1' : '0';
+    } else {
+      this.bar.style.setProperty('--hp', share.toFixed(3)); this.bar.style.setProperty('--st', breath.toFixed(3)); this.bar.style.setProperty('--xp', g.progress.share.toFixed(3));
+      this.set(this.bar.querySelector('.orb p b'), 'orb', `${Math.ceil(Math.max(0, f.hp))}`); this.set(this.bar.querySelector('.orb p span'), 'most', `/ ${f.maxHp}`);
+      this.slots();
+      const now = this.feed.html(g.time);
+      if (this.said.feed !== now) this.log.innerHTML = this.said.feed = now;
+    }
+    this.target(g.box || g.shop || g.framed ? null : this.opponent.now());
+  }
+
+  private slots(): void {
+    const list = slots(this.g.fight), key = (s: Slot): string => (s.mouse ? MOUSE(s.mouse) : `<kbd>${keyName(keyOf(s.deed!))}</kbd>`);
+    const now = `${list.map((s) => `${s.id}${s.icon}${s.name}${s.deed ? keyOf(s.deed) : ''}`).join()}|${SCREENS.map((s) => settings.keys[s[3]]).join()}`;
     if (now !== this.drawn) {
       this.drawn = now;
-      this.bar.innerHTML = list.map((s) => `<div data-slot="${s.id}">${icon(s.icon)}<em></em>${key(s)}<span>${s.name}</span></div>`).join('');
+      for (const side of ['left', 'right'] as const) this.bar.querySelector(`.wing.${side}`)!.innerHTML = list.filter((s) => s.side === side).map((s) => `<div class="slot" data-slot="${s.id}" role="img" aria-label="${s.name}">${deed(s.icon)}<i></i><em></em>${key(s)}</div>`).join('');
       this.els.clear();
-      for (const el of this.bar.children) this.els.set((el as HTMLElement).dataset.slot!, el as HTMLElement);
-      this.more.querySelectorAll('kbd').forEach((k, i) => { k.textContent = keyName(settings.keys[SCREENS[i][3]]); });
+      for (const el of this.bar.querySelectorAll<HTMLElement>('.slot')) this.els.set(el.dataset.slot!, el);
+      this.more.querySelectorAll('[data-screen] kbd').forEach((k, i) => { k.textContent = keyName(settings.keys[SCREENS[i][3]]); });
     }
     for (const s of list) {
       const el = this.els.get(s.id)!, count = el.querySelector('em')!;
       el.classList.toggle('off', !s.ready); el.classList.toggle('lit', !!s.lit);
+      const wait = (s.wait ?? 0).toFixed(2);
+      if (el.dataset.wait !== wait) { el.dataset.wait = wait; el.style.setProperty('--wait', wait); }
       if (count.textContent !== (s.count ?? '')) count.textContent = s.count ?? '';
     }
-    const foe = this.g.box || this.g.shop || this.g.framed ? null : this.opponent.now();
+  }
+
+  /** whose name and health are shown */
+  now: Foe | null = null;
+  private target(foe: Foe | null): void {
+    this.now = foe;
     this.foe.classList.toggle('on', foe !== null);
-    if (!foe) { this.named = null; return; }
-    if (foe !== this.named) {
-      this.named = foe;
-      this.foe.querySelector('b')!.textContent = foe.name;
-      this.foe.querySelector('span')!.textContent = `Level ${foe.level}`;
-      this.foe.classList.toggle('strong', !!foe.kind.elite || foe.rare);
-    }
-    this.foe.querySelector<HTMLElement>('i')!.style.width = `${(100 * Math.max(0, foe.hp)) / foe.maxHp}%`;
+    if (!foe) return;
+    const r = foe as unknown as Read, rank = r.rank ?? (foe.kind.elite ? 'elite' : foe.rare ? 'rare' : 'common'), act = foe.act && !foe.act.tell.struck ? foe.act.tell.attack.name : '';
+    this.set(this.foe.querySelector('header b'), 'foe', foe.name);
+    this.set(this.foe.querySelector('header em'), 'foelv', `${foe.level}`);
+    const says = !foe.alive ? 'Beaten' : r.broken ? 'Broken: strike now' : act || (rank === 'common' ? '' : rank[0].toUpperCase() + rank.slice(1));
+    this.set(this.foe.querySelector('span'), 'foesays', says);
+    const cls = `foe on ${rank} ${threat(foe.level, this.g.fight.fighter.level)}${act ? ' acts' : ''}${r.broken ? ' broken' : ''}`;
+    if (this.foe.className !== cls) this.foe.className = cls;
+    this.foe.querySelector<HTMLElement>('.bar i')!.style.width = `${(100 * Math.max(0, foe.hp)) / foe.maxHp}%`;
+    // (none, until the fight keeps one for this foe)
+    const held = typeof r.stagger === 'number', guard = this.foe.querySelector<HTMLElement>('.guard')!;
+    guard.style.display = held ? '' : 'none';
+    if (held) (guard.firstElementChild as HTMLElement).style.width = `${100 * (r.broken ? 1 : r.stagger!)}%`;
   }
 }

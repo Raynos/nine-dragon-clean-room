@@ -52,19 +52,16 @@ class GlassHand extends Hand implements ThumbSink {
 }
 
 describe('the buttons', () => {
-  it('come when they mean something, at most six, each always in its own place', async () => {
+  it('the cut is always there, the rest come with the level, each always in its own place', async () => {
     const r = await ring({ level: 1 }), kit = new Kit(r.fight);
-    expect(kit.now().shown).toEqual(ALWAYS);
-    const [f] = r.face(['cleaver_boy'], 8);
     expect(kit.now().shown).toEqual([...ALWAYS, 'attack']); // no bow yet at level 1
-    r.fight.remove(f); r.run(2.2);
-    expect(kit.now().shown).toEqual(ALWAYS);
     const s = await ring({ level: 4 }), most = new Kit(s.fight);
-    s.face(['cleaver_boy'], 8);
     expect(most.now().shown).toEqual([...ALWAYS, 'attack', 'holster', 'nextMelee']);
     s.hand.tap('holster'); s.run(0.1);
     expect(most.now().shown).toEqual([...ALWAYS, 'fire', 'aim', 'holster']);
-    expect(most.now().shown.length).toBe(MOST);
+    expect(most.now().shown.length).toBeLessThanOrEqual(MOST);
+    const b = thumbLayout(402, 874, UP).buttons;
+    for (const [a, d] of Object.entries(b)) if (a !== 'attack' && a !== 'fire') expect(d.r, a).toBeLessThan(b.attack.r * 0.7);
   });
   for (const [name, w, h, safe] of PHONES) it(`${name}: every one within a thumb's reach of the corner`, () => {
     for (const b of Object.values(thumbLayout(w, h, safe).buttons)) expect(Math.hypot(w - safe.right - b.x, h - b.y)).toBeLessThan(310);

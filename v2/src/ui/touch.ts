@@ -1,14 +1,15 @@
-// The touch controls on the page: one layer that takes every finger, and discs of lacquer and brass with a picture on
-// each that show where things are. Where they lie and what a finger means is thumbs.ts.
+// The touch controls on the page: one layer that takes every finger, and discs of dark glass in a steel rim with a
+// picture on each that show where things are. Where they lie and what a finger means is thumbs.ts.
 import type { Input } from '../core/input';
-import { icon, type IconId } from './icons';
+import { deed, type DeedId } from './icons';
 import { onSettings, settings } from './settings';
 import { ALWAYS, STICK_R, SPRINT_R, Thumbs, thumbLayout, type Insets, type ThumbAction } from './thumbs';
+import './skin.css';
 
 const NAMES: Record<ThumbAction, string> = {
   jump: 'Jump', dodge: 'Dodge', grapple: 'Hook', attack: 'Cut', fire: 'Fire', aim: 'Sights', holster: 'Bow', nextMelee: 'Swap',
 };
-const PICTURE: Record<string, IconId> = { Jump: 'jump', Dodge: 'dodge', Hook: 'grapple', Cut: 'cut', Fire: 'fire', Sights: 'aim', Bow: 'bow', Blade: 'blade', Swap: 'swap' };
+const PICTURE: Record<string, DeedId> = { Jump: 'jump', Dodge: 'dodge', Hook: 'grapple', Cut: 'cut', Fire: 'fire', Sights: 'aim', Bow: 'bow', Blade: 'blade', Swap: 'swap' };
 
 /** what the buttons are now (combat/kit.ts) */
 export interface ThumbKit { shown: readonly ThumbAction[]; names?: Partial<Record<ThumbAction, string>>; lit?: readonly ThumbAction[] }
@@ -93,7 +94,7 @@ export function touchControls(input: Input, show: boolean): (marked: boolean, ki
       const there = shown.includes(a), name = kit?.names?.[a] ?? NAMES[a];
       el.style.display = there ? '' : 'none';
       if (!there) continue;
-      if (el.dataset.name !== name) { el.dataset.name = name; el.setAttribute('aria-label', name); el.innerHTML = icon(PICTURE[name]); }
+      if (el.dataset.name !== name) { el.dataset.name = name; el.setAttribute('aria-label', name); el.innerHTML = deed(PICTURE[name]); }
       el.classList.toggle('on', thumbs.uses(a) || !!kit?.lit?.includes(a));
       if (a === 'grapple') el.classList.toggle('ready', marked);
     }

@@ -1,19 +1,20 @@
-// The game's words on the screen, plain for now: how you are, what you are doing and which way it is, one thing to
-// press, what people say. The facts are at the top and the talk over the thumbs; what a desk has more is desk-hud.ts. The fight's own signs (numbers,
+// The game's words on the screen: what you are doing and which way it is, one thing to press, what people say, the
+// counter. The bar of deeds, the health, the target and the log are desk-hud.ts, how all of it looks ui/skin.css. The fight's own signs (numbers,
 // arrows, the sights) are combat/hud.ts.
 import * as THREE from 'three/webgpu';
 import type { Input } from '../core/input';
 import { keyName } from '../core/keys';
-import { M } from '../metrics';
 import { words } from '../quests/words';
+import type { Foe } from '../foes/foe';
 import { FlatNav } from '../ground/flat-nav';
 import { DeskHud } from './desk-hud';
-import type { Game } from './game';
+import { STALL, type Game } from './game';
 import type { Hints } from './hints';
-import { WARES } from './shop';
+import { SELLERS, WARES } from './shop';
+import { handCity, known, pointOf } from './where';
 import { arrows } from '../ui/menu';
-import { picture } from '../ui/icons';
-import { mapScreen, type Ahead } from '../ui/map';
+import { icon, picture } from '../ui/icons';
+import { citySheet, mapScreen, type Ahead, type Dot } from '../ui/map';
 import { MiniMap } from '../ui/mini';
 import { addScreen, closeScreen, openScreen, screensOver } from '../ui/screen';
 import { onSettings, settings } from '../ui/settings';
@@ -32,7 +33,7 @@ export class GameHud {
   /** what the street near by says, for who would read it (town/talk.ts): nobody of the quest's is talking then */
   overheard: () => { name: string; text: string } | null = () => null;
   private readonly root = document.createElement('div');
-  private readonly el: Record<'hp' | 'hpFill' | 'st' | 'stFill' | 'lv' | 'goal' | 'mark' | 'markText' | 'hint' | 'bark' | 'press' | 'note' | 'talk' | 'said' | 'picks' | 'test' | 'banner' | 'shop' | 'purse' | 'wares', HTMLElement>;
+  private readonly el: Record<'goal' | 'mark' | 'markText' | 'hint' | 'bark' | 'press' | 'note' | 'talk' | 'said' | 'picks' | 'test' | 'banner' | 'shop' | 'purse' | 'wares', HTMLElement>;
   private readonly coins: HTMLElement;
   private last: Record<string, string> = {};
   private readonly v = new THREE.Vector3();
@@ -44,16 +45,16 @@ export class GameHud {
   constructor(private readonly g: Game, private readonly hints: Hints, private readonly camera: THREE.PerspectiveCamera, private readonly input: Input, test = '') {
     this.root.id = 'game';
     this.root.innerHTML = `<div class="mark"><i></i><span></span></div>
-      <div class="top"><div class="you"><span class="lv"></span><div><div class="hp"><i></i></div><div class="st"><i></i></div></div><span class="coins"></span></div><div class="goal"></div></div>
+      <div class="top"><div class="goal"></div></div><span class="coins"></span>
       <div class="test"></div>
       <div class="low"><div class="words"><div class="banner"></div><div class="note"></div><div class="hint"></div><div class="bark"></div></div><button class="press"></button></div>
       <div class="talk"><div class="said"></div><div class="picks"></div></div>
       <div class="shop"><header><b></b><span></span></header><div class="wares"></div><button class="go"></button></div>
       <div class="end" role="dialog" aria-label="The end, for now"><div><h2>The lift hangs</h2><ul></ul><p class="next">Next: a hand winch, under the opera in Pear Garden.</p><p class="how-far"></p><button data-do="walk" class="main">Go on walking</button><button data-do="again">Start again</button></div></div>
-      <button class="menu" aria-label="Pause"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>`;
+      <button class="menu" aria-label="Menu">${icon('menu')}</button>`;
     document.body.append(this.root);
     const $ = (s: string): HTMLElement => this.root.querySelector<HTMLElement>(s)!;
-    this.el = { hp: $('.hp'), hpFill: $('.hp i'), st: $('.st'), stFill: $('.st i'), lv: $('.lv'), goal: $('.goal'), mark: $('.mark'), markText: $('.mark span'), hint: $('.hint'), bark: $('.bark'), press: $('.press'), note: $('.note'), talk: $('.talk'), said: $('.said'), picks: $('.picks'), test: $('.test'), banner: $('.banner'), shop: $('.shop'), purse: $('.shop header'), wares: $('.wares') };
+    this.el = { goal: $('.goal'), mark: $('.mark'), markText: $('.mark span'), hint: $('.hint'), bark: $('.bark'), press: $('.press'), note: $('.note'), talk: $('.talk'), said: $('.said'), picks: $('.picks'), test: $('.test'), banner: $('.banner'), shop: $('.shop'), purse: $('.shop header'), wares: $('.wares') };
     $('.shop .go').addEventListener('click', () => g.leave());
     this.coins = $('.coins');
     this.el.test.textContent = test;
@@ -63,7 +64,8 @@ export class GameHud {
     for (const ev of ['pointerup', 'pointercancel', 'pointerleave'] as const) this.el.press.addEventListener(ev, press(false));
     this.el.said.addEventListener('click', () => g.press());
     $('.menu').addEventListener('click', (e) => { (e.currentTarget as HTMLElement).blur(); this.pause(!this.paused); });
-    this.desk = new DeskHud(this.root, g);
+    this.desk = new DeskHud(this.root, this.el.goal, g, () => this.pause(true));
+    this.told();
     this.screens();
     onSettings((s) => { this.root.style.setProperty('--words', s.captions === 'large' ? '1.35' : '1'); this.root.classList.toggle('mute', s.captions === 'off'); document.body.classList.toggle('no-mini', !s.mini); });
     addEventListener('keydown', (e) => {
@@ -88,6 +90,11 @@ export class GameHud {
       words: () => { const to = g.target(), what = g.words; return what ? { what, far: to ? this.far(to) : '' } : null; },
       up: () => g.target()?.up ?? 0,
       floors: () => (g.nav instanceof FlatNav ? g.nav.d : null),
+      dots: () => this.dots(),
+      zone: () => {
+        const on = handCity()?.at(g.hero.pos)?.id, w = on && citySheet(ahead)?.atlas.wards.find((x) => x.id === on);
+        return w ? { name: w.name, levels: `Levels ${w.first} to ${w.last}` } : null;
+      },
     };
     this.mini = new MiniMap(this.root, ahead);
     addScreen(mapScreen(ahead));
@@ -101,6 +108,28 @@ export class GameHud {
       },
     });
   }
+  /** who is about, for the small map: whoever wants a fight, whoever has something to say or to sell */
+  private dots(): Dot[] {
+    const { g } = this, out: Dot[] = [], me = g.hero.pos, near = (p: { x: number; z: number }): boolean => Math.abs(p.x - me.x) < 72 && Math.abs(p.z - me.z) < 72;
+    if (known(STALL)) { const at = pointOf(STALL); if (near(at)) out.push({ kind: 'shop', at }); }
+    const wanted = new Set(g.log.live().map(({ step: { goal } }) => (goal.do === 'talk' || goal.do === 'shop' ? goal.to : null)));
+    for (const b of g.folk.bodies) if (near(b.pos)) { if (wanted.has(b.person.id)) out.push({ kind: 'ask', at: b.pos }); else if (SELLERS[b.person.id] && g.log.isDone('covered-road')) out.push({ kind: 'shop', at: b.pos }); }
+    for (const f of g.fight.foes) if (f.open && !f.sparring && near(f.pos)) out.push({ kind: f.kind.elite || f.rare ? 'elite' : 'foe', at: f.pos, awake: f.awake });
+    return out;
+  }
+  /** what is won, for the log at the foot of a desk */
+  private told(): void {
+    const { g } = this, { feed } = this.desk;
+    g.on((e) => {
+      if (e.type === 'xp' && e.n) feed.add('won', 'XP', g.time, e.n);
+      if (e.type === 'coins' && e.n) feed.add('coin', 'coins', g.time, e.n);
+      if (e.type === 'bought') feed.add('got', `Bought: ${e.name}`, g.time);
+      if (e.type === 'level') feed.add('grown', `You are level ${e.grown.level}`, g.time);
+    });
+    g.log.on((e) => { if (e.type === 'quest') feed.add('quest', `New: ${e.quest.name}`, g.time); if (e.type === 'quest_done') feed.add('quest', `Done: ${e.quest.name}`, g.time); });
+  }
+  /** their name, health and blow are on the screen already */
+  shows(f: Foe): boolean { return this.desk.now === f; }
   private far(to: NonNullable<ReturnType<Game['target']>>): string { return `${Math.round(to.left)} m${Math.abs(to.up) > 3 ? `, ${Math.abs(Math.round(to.up))} m ${to.up > 0 ? 'up' : 'down'}` : ''}`; }
   private get playing(): boolean { return document.body.classList.contains('playing'); }
   /** the last quest there is has ended: said once, when its own words are over */
@@ -161,12 +190,6 @@ export class GameHud {
 
   draw(dt = 0): void {
     const { g, el } = this, f = g.fight.fighter, touch = document.body.classList.contains('touch'), box = g.box;
-    this.set('lv', `Level ${f.level}`);
-    el.hpFill.style.width = `${(100 * f.hp) / f.maxHp}%`;
-    el.hp.classList.toggle('weak', f.hp < f.maxHp * 0.3); // (not `low`: that is the block of words at the foot of the screen)
-    const breath = g.fight.hero.stamina / M.staminaMax;
-    el.stFill.style.width = `${100 * breath}%`; el.st.style.opacity = breath < 0.99 ? '1' : '0';
-
     this.coins.classList.toggle('on', g.time < this.coinsTill || !!g.shop);
     const coins = `${g.progress.save.coins} coins`;
     if (this.coins.textContent !== coins) this.coins.textContent = coins;
