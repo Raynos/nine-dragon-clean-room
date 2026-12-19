@@ -33,3 +33,20 @@
   #screen nav button { flex-basis: 84px; font-size: 15px; gap: 5px; } #screen nav svg { width: 30px; height: 30px; }
 }
 @media (prefers-reduced-motion: reduce) { #screen[open] { animation: none; } }
+
+/* ---- the map (map.ts): the drawing fills the sheet, and what is pressed lies over it */
+#screen .body.map { padding: 0; overflow: hidden; touch-action: none; background: #33617c; }
+#screen .map canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; } #screen .map canvas:active { cursor: grabbing; }
+#screen .map button { color: #fff3d8; background: var(--lacquered); border: 1.5px solid var(--brass); }
+#screen .levels { position: absolute; right: calc(var(--safe-right) + 8px); top: 8px; display: grid; border: 1.5px solid var(--brass); border-radius: 6px; overflow: hidden; touch-action: none; box-shadow: 0 2px 8px #0006; }
+#screen .levels button { position: relative; box-sizing: border-box; width: 84px; min-height: 46px; padding: 3px 4px 3px 16px; border: 0; border-top: 1px solid #e2b04a66; text-align: left; font-size: 13px; line-height: 1.15; } #screen .levels button:first-child { border-top: 0; }
+#screen .levels b, #screen .levels small { display: block; pointer-events: none; } #screen .levels small { font-size: 12px; font-weight: 500; opacity: .85; }
+#screen .levels [aria-pressed=true] { color: var(--ink); background: linear-gradient(#f3cd74, var(--brass)); }
+#screen .levels i { position: absolute; left: 4px; top: 8px; width: 9px; height: 9px; box-sizing: border-box; pointer-events: none; } #screen .levels .me { border-radius: 50%; background: #fff3d8; border: 2px solid var(--ink); } #screen .levels .goal { top: auto; bottom: 9px; background: #ffd257; border: 1.5px solid var(--ink); transform: rotate(45deg); }
+#screen .map .foot { position: absolute; left: calc(var(--safe-left) + 8px); right: calc(var(--safe-right) + 8px); bottom: 8px; display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; flex-wrap: wrap; pointer-events: none; }
+#screen .told { box-sizing: border-box; max-width: 440px; padding: 7px 12px; color: #fff3d8; background: #2a1c14e6; border-left: 4px solid #ffd257; border-radius: 4px; font-size: 15px; line-height: 1.3; } #screen .told:empty { display: none; }
+#screen .told b { display: block; font-size: 17px; } #screen .told i { font: 700 18px/1 var(--han); color: var(--brass); margin-left: 4px; } #screen .told span { color: #ffdf8f; }
+#screen .tools { display: flex; gap: 6px; margin-left: auto; pointer-events: auto; } #screen .tools button { min-width: 46px; height: 46px; padding: 0 12px; border-radius: 6px; font-weight: 700; }
+@media (orientation: landscape) { #screen .map .foot { left: 8px; bottom: calc(var(--safe-bottom) + 8px); } #screen .told { max-width: 46%; } #screen .tools { margin-right: 92px; } }
+@media (orientation: landscape) and (max-height: 520px) { #screen .levels { top: 5px; } #screen .levels button { min-height: 44px; } #screen .levels button { padding-top: 1px; padding-bottom: 1px; } }
+@media (min-width: 1100px) and (min-height: 700px) { #screen .levels button { width: 124px; min-height: 62px; padding-left: 24px; font-size: 16px; } #screen .levels small { font-size: 14px; } #screen .levels i { left: 8px; } #screen .tools { margin-right: 136px; } #screen .told { font-size: 17px; } #screen .told b { font-size: 20px; } }

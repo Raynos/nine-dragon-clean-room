@@ -16,11 +16,13 @@ export interface Settings {
   captions: 'off' | 'on' | 'large';
   /** the stick under the right thumb, the buttons under the left */
   left: boolean;
+  /** the small map beside the pause (mini.ts) */
+  mini: boolean;
   keys: Keys;
   /** 'auto': by the device. Read once, at the next start (main.ts) */
   picture: 'auto' | 'phone' | 'desktop';
 }
-export const DEFAULTS: Settings = { master: 1, speech: 1, sfx: 1, ambience: 1, music: 1, turn: 1, invert: false, shake: 1, captions: 'on', left: false, keys: USUAL, picture: 'auto' };
+export const DEFAULTS: Settings = { master: 1, speech: 1, sfx: 1, ambience: 1, music: 1, turn: 1, invert: false, shake: 1, captions: 'on', left: false, mini: true, keys: USUAL, picture: 'auto' };
 const usual = (): Settings => ({ ...DEFAULTS, keys: { ...USUAL } });
 
 type Slide = 'master' | 'speech' | 'sfx' | 'ambience' | 'music' | 'turn' | 'shake';
@@ -39,7 +41,7 @@ export function readSettings(raw: string | null): Settings {
   let kept: Record<string, unknown> = {};
   try { const x = JSON.parse(raw ?? '{}'); if (x && typeof x === 'object') kept = x; } catch { /* as if there were none */ }
   for (const [k, , lo, hi] of [...SOUND, ...CAMERA]) { const v = kept[k]; if (typeof v === 'number' && Number.isFinite(v)) out[k] = Math.min(hi, Math.max(lo, v)); }
-  for (const k of ['invert', 'left'] as const) if (typeof kept[k] === 'boolean') out[k] = kept[k];
+  for (const k of ['invert', 'left', 'mini'] as const) if (typeof kept[k] === 'boolean') out[k] = kept[k];
   if (kept.captions === 'off' || kept.captions === 'large') out.captions = kept.captions;
   if (kept.picture === 'phone' || kept.picture === 'desktop') out.picture = kept.picture;
   out.keys = readKeys(kept.keys);
@@ -73,6 +75,7 @@ export function openSettings(): void {
     root.innerHTML = `<h2>Settings</h2><div class="all">
       <section><h3>Sound</h3>${slides(SOUND)}</section>
       <section><h3>Camera</h3>${slides(CAMERA)}<label><span>Up looks down</span><input type="checkbox" data-k="invert" ${settings.invert ? 'checked' : ''}></label></section>
+      <section><h3>Map</h3><label><span>Small map while you play</span><input type="checkbox" data-k="mini" ${settings.mini ? 'checked' : ''}></label></section>
       <section><h3>Captions</h3>${pick('captions', 'Captions')}<p>Questions you answer are always written.</p></section>
       ${touch ? `<section><h3>Buttons</h3>${pick('left', 'Buttons')}<p>The stick is under the other thumb.</p></section>` : ''}
       <section><h3>Picture</h3>${pick('picture', 'Picture')}<p>It changes the next time you start.</p></section>
@@ -99,8 +102,8 @@ export function openSettings(): void {
   };
   root.addEventListener('cancel', (e) => e.preventDefault());
   root.addEventListener('input', (e) => {
-    const el = e.target as HTMLInputElement, k = el.dataset.k as Slide | 'invert';
-    if (k === 'invert') settings.invert = el.checked; else settings[k] = Number(el.value);
+    const el = e.target as HTMLInputElement, k = el.dataset.k as Slide | 'invert' | 'mini';
+    if (k === 'invert' || k === 'mini') settings[k] = el.checked; else settings[k] = Number(el.value);
     changed();
   });
   root.addEventListener('click', (e) => {
