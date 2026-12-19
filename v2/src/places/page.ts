@@ -24,10 +24,11 @@ import { daylight, SUN } from './light';
 import { Massing } from './massing';
 import type { Shot } from './taiping-ward/cameras';
 
-interface Entry { name: string; build: () => Build; spawn: { x: number; y: number; z: number }; shots: Record<string, Shot>; /** where its sunlight's shadows are drawn, how far each way; where its light is gathered */ sun?: { mid: [number, number, number]; half: number }; within?: readonly Span[] }
+interface Entry { name: string; build: () => Build; spawn: { x: number; y: number; z: number }; shots: Record<string, Shot>; /** where its sunlight's shadows are drawn, how far each way; where its light is gathered */ sun?: { mid: [number, number, number]; half: number }; within?: readonly Span[]; /** start looking north, not west */ north?: boolean }
 const PLACES: Record<string, () => Promise<Entry>> = {
   'taiping-ward': async () => { const [l, c] = await Promise.all([import('./taiping-ward/layout'), import('./taiping-ward/cameras')]); return { name: 'Taiping Ward', build: l.buildTaiping, spawn: l.SPAWN, shots: c.SHOTS }; },
   'dragon-gate-square': async () => { const [l, p, c] = await Promise.all([import('./dragon-gate-square/layout'), import('./dragon-gate-square/plan'), import('./dragon-gate-square/cameras')]), [x, y, z] = l.place.spawn.at; return { name: l.place.name, build: () => l.buildSquare(new URLSearchParams(location.search).get('people') !== '0'), spawn: { x, y: y + 0.1, z }, shots: c.SHOTS, sun: { mid: [112, 264, 0], half: 150 }, within: p.LIGHT }; },
+  'through-tower-station': async () => { const [l, c] = await Promise.all([import('./through-tower-station/layout'), import('./through-tower-station/cameras')]); return { name: l.place.name, build: () => l.buildStation({ train: true }), spawn: l.SPAWN, shots: c.SHOTS, sun: { mid: [16, 275, -142], half: 112 }, north: true }; },
 };
 
 /** in a blackout: the few windows with a candle in them */
@@ -64,7 +65,7 @@ export async function bootPlace(tier: Tier, q: URLSearchParams): Promise<void> {
   // (for a picture: thugs, dark but for their visors)
   for (const [x, y, z] of shot?.foes ?? []) { const c = courier(grey); c.position.set(x, y, z); c.rotation.y = Math.atan2(shot!.hero[0] - x, shot!.hero[2] - z); const visor = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.06, 0.06), new THREE.MeshBasicNodeMaterial({ color: 0x3dff9a })); visor.position.set(0, 1.64, 0.13); c.add(visor); view.scene.add(c); }
   const hero = new Mover(place, spawn), rescue = new Rescue(hero, () => spawn), cam = new SpringCamera(phys), input = new Input(canvas);
-  cam.yaw = Math.PI / 2; hero.facing = -Math.PI / 2;
+  cam.yaw = place0.north ? 0 : Math.PI / 2; hero.facing = place0.north ? Math.PI : -Math.PI / 2;
   const drawTouch = touchControls(input, !shot && (matchMedia('(pointer: coarse)').matches || q.get('touch') === '1'));
   const resize = (): void => view.resize(innerWidth, innerHeight, Math.min(devicePixelRatio, tier.maxDpr));
   addEventListener('resize', resize); resize();

@@ -466,7 +466,8 @@ export class Game {
       case 'height': return this.at(g.as);
       case 'hook': {
         if (this.hero.hook) return this.hero.hook;
-        const h = this.hero.pos, up = this.place.anchors.near({ x: h.x, y: h.y + 6, z: h.z }, 20).filter((a) => a.y > h.y + 3);
+        // (none in reach: to the nearest there is)
+        const h = this.hero.pos, over = (r: number): Vec[] => this.place.anchors.near({ x: h.x, y: h.y + 6, z: h.z }, r).filter((a) => a.y > h.y + 3), near = over(20), up = near.length ? near : over(70);
         return up.length ? up.reduce((a, b) => (Math.hypot(b.x - h.x, b.z - h.z) < Math.hypot(a.x - h.x, a.z - h.z) ? b : a)) : null;
       }
       case 'carry': return this.at(g.to);
