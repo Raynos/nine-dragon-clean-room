@@ -112,7 +112,7 @@ export class View {
     }
 
     for (const u of geo.updrafts) {
-      const air = new THREE.Mesh(new THREE.CylinderGeometry(u.r, u.r, u.y1 - u.y0, 40, 1, true), new THREE.MeshBasicNodeMaterial({ color: 0xbfe6ff, transparent: true, opacity: 0.16, side: THREE.DoubleSide, depthWrite: false }));
+      const air = new THREE.Mesh(new THREE.CylinderGeometry(u.r, u.r, u.y1 - u.y0, 40, 1, true), new THREE.MeshBasicNodeMaterial({ color: 0xbfe6ff, transparent: true, opacity: 0.09, side: THREE.DoubleSide, depthWrite: false }));
       air.position.set(u.x, (u.y0 + u.y1) / 2, u.z);
       s.add(air);
     }
