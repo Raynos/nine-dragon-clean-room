@@ -50,10 +50,10 @@ describe('Dragon Gate Square', () => {
     expect(bad).toEqual([]);
   });
   it('shows the player each next thing with no marker', () => {
-    const see = (what: string, from: P3, to: P3): string[] => { const h = blocked([from[0], from[1] + 1.6, from[2]], to); return h ? [`${what}: ${h}`] : []; }, stall: P3 = [93, 265.95, -38.5], clock: P3 = [44.4, 274.8, 45.1];
+    const see = (what: string, from: P3, to: P3): string[] => { const h = blocked([from[0], from[1] + 1.6, from[2]], to); return h ? [`${what}: ${h}`] : []; }, stall: P3 = [93, 265.95, -34.5], clock: P3 = [44.4, 274.8, 45.1];
     expect([
-      ...see('the foot of the stairs, from the mouth of the road', [106, 262, 0], [78, 262.6, -46.4]), ...see('Yeung, from the mouth of the road', [106, 262, 0], [68.6, 267.5, -48.4]),
-      ...[12, 46, 58, 84, 96].flatMap((x) => see(`the red awning, from the roof at ${x}`, [x, 269, 51.4], stall)),
+      ...see('the foot of the stairs, from the mouth of the road', [106, 262, 0], [41.4, 262.6, -45.9]), ...see('Yeung, from the mouth of the road', [106, 262, 0], [51.4, 267.5, -48.4]),
+      ...see('the red awning, from the roof the first hook lands you on', [66.2, 270, -47.2], stall), ...see('the red awning, from the roof by the South Road', [46, 269, 51.4], stall),
       ...see('the clock, from the tea yard', spots['dragon-gate-square:tea-yard'], clock), ...see('the clock, from the heart', HEART, clock),
       ...see("Train Street's mouth, from the clock", spots['dragon-gate-square:clock-yard'], [31, 264, -51]), ...see('the far end of Train Street, from its mouth', [33, 262, -47], [33, 270, -94]),
     ]).toEqual([]);
