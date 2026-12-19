@@ -4,32 +4,37 @@
 > The master plan and the resume state for V2. A session that arrives
 > cold reads "Where it stands" first, then the milestone it is on.
 
-**Status:** planning. No V2 code exists. Four inputs are being
-written and are not in yet: `docs/v2/AUDIT.md`,
-`docs/v2/SPIKE-WEBGPU.md`, `docs/v2/SIBLINGS-WEBGPU.md` and
-`docs/v2/LESSONS-SHOWCASE.md`.
+**Status:** planning. No V2 code exists, apart from the renderer spike
+on branch `spike/webgpu`. The four M0 reports are in.
 
 ## Where it stands
 
 - 2026-12-18: Jake judged the old shape (nine flat slabs round a 40 m
   hole) "a really bad idea". Twelve games were researched
   (`docs/research/vertical-cities/`), the brief was rewritten with
-  Jake, and section 2 was locked. Codex painted four views
-  (`docs/mockups/`, board at `docs/board/index.html`).
+  Jake, and section 2 was locked. Codex painted four views in three
+  shapes (`docs/mockups/`, board at `docs/board/index.html`); Jake
+  approved them as look targets.
 - `src/` is the wrong way to build the zone. V2 is a new tree on
-  `main`; old modules are ported only where the audit says keep.
-- Pending inputs; do not guess them. Read each when it lands and
-  write its verdict into M0:
-  - `docs/v2/AUDIT.md`: keep, adapt or drop per old module.
-  - `docs/v2/SPIKE-WEBGPU.md`: does `WebGPURenderer` hold the budget
-    on a dense, realistic street.
-  - `docs/v2/SIBLINGS-WEBGPU.md`: which sibling rooms got onto
-    `WebGPURenderer`, how, and their numbers.
-  - `docs/v2/LESSONS-SHOWCASE.md`: the saga's review rubric, every
-    room's scores, cross-room patterns, and what V2 must do to score
-    8 everywhere. It may sharpen section 1's per-category list.
-- Next action: when the four land, finish M0 and start M1's two lanes
-  the same day.
+  `main`; old modules are ported only where the audit says keep or
+  adapt.
+- Verdicts of the M0 reports:
+  - `docs/v2/AUDIT.md`: 17 files keep, 30 adapt, 32 drop. 36 of 79
+    files assume slabs. All of `render/` and the slab generator go.
+    The camera's collision needs a fix and the autopilot a rewrite.
+    Its "Port order" section is the work list for M1.
+  - `docs/v2/SPIKE-WEBGPU.md`: pass on desktop; the phone's counts
+    pass but no phone has run it. The WebGL2 backend has no clustered
+    lights, so it keeps a 12-light pool and a baked lamp map.
+  - `docs/v2/SIBLINGS-WEBGPU.md`: only Brasscap shipped WebGPU, on
+    desktop. Rooms that kept two render paths never finished. V2 has
+    one path: `WebGPURenderer`, whose own WebGL2 backend is the
+    fallback.
+  - `docs/v2/LESSONS-SHOWCASE.md`: the best room scored 7.10, and 29
+    of 56 criteria have never reached 8 in any room. M0 turns its
+    list into a target, an owner and a check per criterion.
+- Next action: Jake's first phone reading, on the spike page. Finish
+  M0, then start M1's two lanes the same day.
 
 ## 1. The goal and the bar
 
@@ -71,7 +76,8 @@ What a player must be able to do for each category to earn an 8:
   that rests; plan a route two strata away from the map alone; shop
   without fighting the screen; see each hint once.
 - **P:** orbit anywhere and find no placeholder or floating prop;
-  never snag; resume after backgrounding; hold 60 fps on the phone.
+  never snag; resume after backgrounding; hold a locked 30 fps on
+  the phone and 60 on desktop.
 
 ## 2. Decisions
 
@@ -142,13 +148,22 @@ Locked; do not reopen. Sources: `ZONE-DESCRIPTION.md` (truth),
   - Signs: a subset of a free CJK font (Noto Serif/Sans CJK, SIL Open
     Font Licence) is the allowed exception; signs are drawn from it in
     code with real words.
-  - Sound: Web Audio synthesis from code, plus music and effects
-    generated with the local models in Jake's localai project (see
-    `docs/v2/AUDIO-LOCALAI.md`, pending).
+  - Sound: Web Audio synthesis from code for anything continuous
+    (rain, hum, wind, UI, steps), plus music and the effects that are
+    hard to synthesise (metal, shots, machines, crowds), generated
+    with Jake's local models.
   - Phone readings: Jake reads the real iPhone every slice or night.
     The lead stages a link and a short checklist each time.
-  - Renderer spike: PASS on desktop, both backends; phone owed to a
-    device. See `docs/v2/SPIKE-WEBGPU.md`.
+  - Routes: the Dragon's Throat is the way down. The way up zigzags
+    through several smaller wells and alleys, with no second big cut.
+  - The Throat starts closed by nets or a grate, and the main quest
+    opens it. The landing is hostile (level 10 to 12 foes): sneak or
+    climb out. The no-traps rule still holds there.
+  - Climbing from the roads into level 16+ ground is allowed, with
+    warnings (nameplates, a red map edge, chalk marks at the stairs)
+    and no invisible walls.
+  - First slice: the arrival square, then the first five Districts on
+    the way down, to full quality. All 24 exist in the greybox.
 - **Staffing:** Opus 5.5 lead; up to two Fable subagents for look work
   (look work is Fable-only, bible §11.3); up to three Opus subagents
   for engine, backend, tests and perf; one Codex CLI worker for
@@ -251,7 +266,7 @@ a side-view plot of each failure.
      reachable."
 - **Edges:** walk (step and slope limits), jump (gap metric), grapple
   (anchor within fire range, line clear), stairs, ladders, lifts,
-  updraft (glide rises), drop (one way down). Monorail and fast travel
+  updraft (glide rises), drop (one way down). Monorail and lifts
   are excluded.
 - **Pass when all hold:**
   1. Every patch reaches every other patch (one strongly connected
@@ -316,15 +331,13 @@ refresh and the phone readings owed. Lanes: **L** lead (Opus 5.5),
 | 9  | Polish and phone                       | all           |
 | 10 | Blind review and fix                   | C, fresh O    |
 
-**M0. Inputs.** Read the four pending `docs/v2/` reports (audit,
-spike, siblings on WebGPU, showcase lessons) and write their verdicts
-here; the spike and siblings reports pick the renderer path (bible
-§11.4: pass, over, or fail to WebGL). Pick the V2 tree's path, its
-own Vite config and port. Draft the metrics file. Declare the
+**M0. Inputs.** The four reports are in; their verdicts are in "Where
+it stands". Left: pick the V2 tree's path, its own Vite config and
+port. Draft the metrics file and the per-criterion table. Declare the
 realistic look atop a new `docs/LOOK.md` (bible §11.2 steps 2 and 3).
-Done when: all four reports are cited here; the V2 tree boots a lit
-frame on desktop and at `?tier=phone` and reports its tier; `pnpm
-test` runs V2 tests. Owed to Jake: none.
+Done when: the V2 tree boots a lit frame on desktop and at
+`?tier=phone` and reports its tier; `pnpm test` runs V2 tests. Owed:
+Jake's phone fps on the spike page.
 
 **M1. Greybox, no-traps test, arrival square (week 1).** Lane A (O x2):
 lock the metrics on a test course; generate the whole cube in grey;
@@ -340,9 +353,9 @@ view inside §1.2's ceilings. Owed: Jake's phone fps on the square,
 portrait and landscape, and his read of the greybox races.
 
 **M2. Strata and Districts.** Place the District list (section 8) and
-give each stratum its kit, light and life. One District per stratum
-reaches the M1 bar first; the rest follow. Streaming covers the whole
-Mass. Done when: reachability passes; a blind critic sorts seven
+give each stratum its kit, light and life. The first five
+Districts on the way down reach the M1 bar first; the rest follow.
+Streaming covers the whole Mass. Done when: reachability passes; a blind critic sorts seven
 unlabelled frames into height order; a Throat dive from the Heights
 to the Undercity shows no frame over 50 ms; every District has its
 shortcut home. Owed: worst-view phone fps.
@@ -358,11 +371,11 @@ soak; the critic plays first-person aim by touch in portrait. Owed:
 Jake's thumb-aim reading.
 
 **M4. Traversal set pieces.** The Throat dive and umbrella catch, the
-monorail ride and roof fight, lifts, cable cars, updraft chains, fast
-travel. Five or more set pieces. Done when: each set piece is a
+monorail ride and roof fight, lifts, cable cars, updraft chains.
+Five or more set pieces. Done when: each set piece is a
 ten-second portrait clip in `docs/media/`; every set piece's landing
-passes the reachability test; no set piece needs the monorail or
-fast travel to leave. Owed: Jake watches the clips.
+passes the reachability test; no set piece needs a lift or the
+monorail to leave. Owed: Jake watches the clips.
 
 **M5. Dungeons.** The fort, the restaurant, the Spire. Done when: a
 real-input bot clears each from a fresh entry; a death resets the
@@ -391,7 +404,8 @@ event. Owed: Jake listens (V1's audio was never heard).
 
 **M9. Polish and phone.** Orbit sweeps, snag bot on every route,
 backgrounding, memory, cold boot. Done when: no severity 2 or 3 open;
-60 fps in the worst view on the phone. Owed: Jake signs (§11.1).
+a locked 30 fps in the worst view on the phone, 60 on desktop. Owed:
+Jake signs (§11.1).
 
 **M10. Review.** A fresh blind review on the 56 criteria. Fix the
 lowest; review again. Stop when every category is 8, or when three
@@ -422,7 +436,7 @@ to `NEXT.md` and Jake decides.
 ## 7. Risks
 
 - **Realism on a phone in a browser.** Wet neon, rain and dense
-  streets may not hold 60 fps in Safari. First mitigation: the spike
+  streets may not hold 30 fps in Safari. First mitigation: the spike
   answers before shading work, and the square gets a phone reading at
   the end of M1, not M9. Then bake lamps (§2.8) and cut draws (law 6).
 - **Streaming a 500 m dense cube.** A dive or glide outruns the cells
@@ -431,7 +445,7 @@ to `NEXT.md` and Jake decides.
   art loads into the cells.
 - **Scope of 20+ Districts.** More than any room has built. First
   mitigation: the generator does the mass, the hand pass the places;
-  one District per stratum reaches the bar before widening.
+  the square and five Districts reach the bar before widening.
 - **Level bands side by side.** The level 1–3 start (250–320) sits
   directly under level 13–15 ground (320–400) in the first cut.
   Mossgate dropped a level-3 player into level 18 and lost polish for
@@ -445,16 +459,13 @@ to `NEXT.md` and Jake decides.
 
 ## 8. Open decisions for Jake
 
-Round 1 answered on 2026-12-18 (see section 2, "Answered 2026-12-18").
-Still open:
+Answers so far are in section 2, "Answered 2026-12-18". Still open:
 
-1. **The District list.** The lead drafts 24 (three or four per
-   stratum), each with a vertical machine and a set piece; Jake
-   prunes on a board before M2.
-2. **Foe families per stratum.** The brief's start (street triads at
-   the roads, scavengers and machine cults below, corporate security
-   and drones above) plus one family per remaining stratum, drafted
-   as a table for Jake before M3.
+1. **Districts and foe families.** `docs/v2/DISTRICTS.md` drafts 24
+   Districts, seven foe families and two roamers. Its last section
+   holds the questions left for Jake.
+2. **Voices.** Barks and Cantonese crowds have no source yet. Needed
+   before M8.
 3. **Mockups still to paint** (the Heights by day, the Undercity and
    fort, the restaurant, the monorail tower, the Spire): paint each
    before its stratum's slice, from greybox frames.
