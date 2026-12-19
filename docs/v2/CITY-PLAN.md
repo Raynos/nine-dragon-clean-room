@@ -39,7 +39,7 @@ striking one.
 | 2  | Through-Tower Station | set  | 1-2   | 250-325 | 91  | 30  |
 | 3  | West Market           | hub  | 2-3   | 248-305 | 100 | 81  |
 | 4  | Eighteen Steps        | set  | 2-4   | 205-290 | 92  | 54  |
-| 5  | Taiping Ward          | hub  | 4-5   | 168-240 | 12  | 6   |
+| 5  | Taiping Ward          | hub  | 4-5   | 168-240 | 59  | 14  |
 | 6  | Dragon Vein           | set  | 5-6   | 182-245 | 13  | 5   |
 | 7  | Pear Garden           | set  | 6-7   | 190-245 | 0   | 1   |
 | 8  | Temple Street         | hub  | 7-9   | 110-180 | 0   | 0   |
@@ -77,13 +77,15 @@ The slice six and the three fixed beats (7, 12, 20) stand as approved.
 - **Four roads make a cross at the Square**, one from each gate. The
   monorail is one line: from its buffers behind the Station, through
   the tower, 6 m over Train Street, then west and south on a viaduct
-  at 285 m. No home stands within 8 m of it. Follow the line.
+  that climbs: 268 m in the Square, 274 m at West Market, 284 m at the
+  Head of Eighteen Steps. No home stands within 8 m of it. Follow the
+  line.
 - **The route is one spiral.** Down on the west side, up on the east.
 - **No big hole with rings.** The Throat is 26 m wide, off centre, and
   only four Districts touch it, each on one side.
 - **Small cues everywhere:** heights painted in metres at every stair
   head (262 is home); a cinnabar gate mark at each junction points the
-  short way home; pumps beat at the bottom, trains rumble at 285 m, wind
+  short way home; pumps beat at the bottom, trains rumble at 270 to 285 m, wind
   and the Spire's chime at the top; water runs down, toward a Well.
 - **One landmark per District**, in the first frame when you arrive.
 
@@ -181,7 +183,7 @@ Covered Road's burst into light, the Balance drawing back under you.
 | West Market     | Spire, north-east, 39 deg up     | home                  |
 | West Market     | Cloud Tower's glass lift, north  | the rich, overhead    |
 | Taiping Ward    | lanterns of the Steps, south     | the way you came      |
-| Taiping Ward    | the Dial, north-west             | the Vein              |
+| Taiping Ward    | the Dial, north, down Chalk St.  | the Vein              |
 | Taiping Ward    | incense coils, down the Shaft    | Temple Street         |
 | Temple Street   | laundry and sky, up the Shaft    | Taiping, and day      |
 | Ghost Station   | furnace glow, west               | deeper                |

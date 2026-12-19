@@ -7,6 +7,7 @@ import { angDiff, hash2, hashStr } from '../core/rng';
 import type { FacePose } from '../hero/anim/face';
 import type { Hero } from '../hero/hero';
 import type { HeroState } from '../hero/state';
+import { NAMED } from '../hero/trades';
 import { kites, Wings } from './air';
 import { Birds } from './birds';
 import { Body } from './body';
@@ -141,10 +142,12 @@ export class TownView {
     if (this.asked.has(f.key)) return;
     this.asked.add(f.key);
     const { seed, dye } = this.is(f, true, null), age = f.age ?? 35, params = Object.fromEntries(Object.entries({ sex: f.sex, age, height: f.height }).filter(([, v]) => v !== undefined));
-    const o: Order = { key: f.key, seed, tier: kitOf(this.tier), params, outfit: cut(seed, age, { hat: false }) }, m = await tailoring().make(o);
+    // (who the story has drawn as themselves comes as drawn, in their own colours: hero/trades.ts)
+    const named = (NAMED as Readonly<Record<string, (typeof NAMED)[keyof typeof NAMED] | undefined>>)[f.key];
+    const o: Order = named ? { key: f.key, seed: named.seed, tier: kitOf(this.tier), params: named.params as Order['params'], outfit: named.outfit } : { key: f.key, seed, tier: kitOf(this.tier), params, outfit: cut(seed, age, { hat: false }) }, m = await tailoring().make(o);
     await this.turn();
     const b = this.body(o, m, null, []);
-    b.dye(dye);
+    if (!named) b.dye(dye);
     this.own.set(f.key, b);
   }
   private body(o: Order, m: Made, look: LookId | null, props: LookSpec['props']): Body {

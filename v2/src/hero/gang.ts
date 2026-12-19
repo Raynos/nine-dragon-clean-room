@@ -204,7 +204,8 @@ export function gangPieces(W: Wardrobe) {
   if (o.carp) carp(W);
   if (o.wraps) wraps(W);
   if (o.cap) cap(W);
-  if (o.held) hold(W, o.held === 'chopper' ? chopperGeo(s * 1.08) : tollGunGeo(s));
+  if (o.held === 'chopper') hold(W, chopperGeo(s * 1.08));
+  if (o.held === 'longgun') hold(W, tollGunGeo(s));
 }
 
 // ---------------------------------------------------------------- who they are
