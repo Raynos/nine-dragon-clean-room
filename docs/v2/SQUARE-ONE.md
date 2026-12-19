@@ -12,6 +12,8 @@
 > but everything about the slice is kind of weak
 >
 > I think the original mockups were better the ones you've just shown me
+>
+> we do want a good slice right lol. We do want a slice of level 1-6 etc
 
 This page overrides `SLICE-1-PLAN.md` and `CITY-PLAN.md` where they differ.
 
@@ -40,8 +42,9 @@ The original paintings: `docs/mockups/walled-city-alley-d.jpg`,
    red gates, no empty plazas, no temple filling the view.
 3. **Read, not solved** stays: one main way, 8 m wide or more, the next
    landmark at its end, and every way down has a way up.
-4. **One zone, one quest, one fight.** The next one starts when Jake says
-   this one is strong.
+4. **The slice is still levels 1 to 6**: its story, quests, people and
+   fights stay, and each weak one is made strong. The first zone is
+   rebuilt first, because it sets the standard for the others.
 
 ## The order
 
@@ -55,8 +58,10 @@ The original paintings: `docs/mockups/walled-city-alley-d.jpg`,
 |      | its painting, until they look alike          | his phone   |
 | 4    | The zone in grey; walked; fresh viewers find | 9 of 10     |
 |      | the way without a marker                     | turns right |
-| 5    | Dressed, peopled, one quest and one fight    | Jake, then  |
-|      |                                              | reviewers   |
+| 5    | Dressed, peopled, its quests and fights made | Jake, then  |
+|      | strong                                       | reviewers   |
+| 6    | The next zones of levels 1 to 6, each by     | Jake, then  |
+|      | steps 2 to 5, in the order of the story      | reviewers   |
 
 ## What stays and what goes
 
