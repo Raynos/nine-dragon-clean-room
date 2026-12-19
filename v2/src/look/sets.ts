@@ -10,7 +10,7 @@ import type { KitChunk } from './kit';
 import type { Look } from './index';
 
 const C = {
-  stone: 0x7d7a72, stoneDark: 0x55534e, cinnabar: 0xa8200f, cinnabarDeep: 0x7a160c, gold: 0xd8a437, jadeTile: 0x2f6b55,
+  stone: 0x7d7a72, stoneDark: 0x55534e, cinnabar: 0xa8200f, cinnabarDeep: 0x7a160c, gold: 0xd8a437, jadeTile: 0x2f7a5c,
   tileRed: 0x8a2a1a, timber: 0x5a3c26, timberDark: 0x2e1f15, bronze: 0x5a4a2a, plasterRed: 0x8c2f22, concrete: 0x8d8a82,
   steel: 0x5c6165, paper: 0xd8cfae, paperOld: 0xb9ab82,
 };
@@ -60,9 +60,9 @@ export function roofTier(g: Geo, a: number, b: number, ridgeHalf: number, rise: 
 }
 
 /** The Fook Tak temple (福德廟): the square's landmark, about 13 m wide and 10 m tall. Front faces +z. */
-export function temple(look: Look, chunk: KitChunk, x: number, y: number, z: number, yaw = 0): void {
+export function temple(look: Look, chunk: KitChunk, x: number, y: number, z: number, yaw = 0, scale = 1): void {
   const g = new Geo();
-  const base = xform(x, y, z, yaw);
+  const base = xform(x, y, z, yaw, scale, scale, scale);
   const W = 5.6, D = 3.6; // half extents of the hall
   // plinth and steps
   g.hex(C.stone).surf(S.stone);
@@ -94,7 +94,7 @@ export function temple(look: Look, chunk: KitChunk, x: number, y: number, z: num
   g.hex(C.cinnabar).surf(S.lacquer);
   for (let i = -8; i <= 8; i++) { g.box(0.2, 0.16, 0.8, i * 0.66, 5.86, D + 0.05); }
   // side and back walls: cinnabar plaster on a stone dado
-  g.hex(C.plasterRed).surf(S.plaster);
+  g.hex(C.cinnabarDeep).surf(S.lacquer);
   g.box(0.3, 4.2, D * 2 - 0.8, -W + 0.3, 3.0, -0.2); g.box(0.3, 4.2, D * 2 - 0.8, W - 0.3, 3.0, -0.2);
   g.box(W * 2 - 0.6, 4.2, 0.3, 0, 3.0, -D + 0.3);
   g.hex(C.stoneDark).surf(S.stone);
@@ -330,25 +330,37 @@ export function monorailTrain(): Geo {
 /** The Spire, far off and far above: a tapering lit tower, drawn as one mesh with its own haze. Base at the origin. */
 export function spireGeo(height = 300): Geo {
   const g = new Geo();
-  const tiers: [number, number, number][] = [[0, 0.3, 26], [0.3, 0.52, 20], [0.52, 0.7, 14], [0.7, 0.82, 9], [0.82, 0.9, 5]];
-  for (const [t0, t1, r] of tiers) {
-    g.hex(0x3a4250).surf(S.bareMetal);
-    g.cyl(r, r * 0.82, (t1 - t0) * height, 10, 0, t0 * height, 0, 'y', false);
-    // lit floors as bands
-    const n = Math.round(((t1 - t0) * height) / 7);
-    for (let i = 0; i < n; i++) {
-      const t = (i + 0.5) / n;
-      const rr = r + (r * 0.82 - r) * t + 0.15;
-      g.color(1.6, 1.25, 0.75).surf(S.emissive);
-      g.cyl(rr, rr, 1.6, 10, 0, t0 * height + t * (t1 - t0) * height, 0, 'y', false);
-    }
-    g.color(2.4, 0.6, 1.6).surf(S.emissive);
-    g.cyl(r * 0.84 + 0.6, r * 0.84 + 0.6, 1.2, 10, 0, t1 * height - 1.2, 0, 'y', false);
+  const H = height;
+  // a waisted lattice shaft: wide feet, a narrow waist, opening again under the pod
+  const prof: [number, number][] = [[15, 0], [9, 0.16], [5.6, 0.36], [4.2, 0.52], [4.4, 0.62], [6.0, 0.68]];
+  // floodlit from its feet: the steel itself glows a dull red
+  g.color(0.22, 0.045, 0.06).surf(S.emissive);
+  g.lathe(prof.map(([r, t]) => [r, t * H] as [number, number]), 12, 0, 0, 0);
+  // lit rings up the shaft, closer together toward the top
+  for (let i = 0; i < 26; i++) {
+    const t = 0.05 + 0.62 * Math.pow(i / 25, 0.85);
+    let r = 15;
+    for (let k = 0; k < prof.length - 1; k++) if (t >= prof[k][1] && t <= prof[k + 1][1]) r = prof[k][0] + (prof[k + 1][0] - prof[k][0]) * ((t - prof[k][1]) / (prof[k + 1][1] - prof[k][1]));
+    g.color(i % 4 === 3 ? 2.2 : 1.5, i % 4 === 3 ? 0.35 : 0.5, i % 4 === 3 ? 0.9 : 0.42).surf(S.emissive);
+    g.cyl(r + 0.2, r + 0.2, 0.35, 12, 0, t * H, 0, 'y', false);
   }
-  g.hex(0x5a6270).surf(S.bareMetal);
-  g.cyl(2.2, 0.2, height * 0.1, 8, 0, height * 0.9, 0, 'y', false);
-  g.color(8, 2, 5).surf(S.emissive);
-  g.sphere(1.6, 0, height, 0, 8, 6);
+  // the pod: two decks of windows under a cap
+  g.hex(0x39424e).surf(S.bareMetal);
+  g.lathe([[6.0, 0.68 * H], [9.5, 0.7 * H], [10.0, 0.725 * H], [8.0, 0.75 * H], [3.2, 0.77 * H]], 14, 0, 0, 0);
+  g.color(2.6, 1.9, 1.1).surf(S.emissive);
+  g.cyl(9.8, 10.1, 0.012 * H, 14, 0, 0.703 * H, 0, 'y', false);
+  g.color(3.2, 0.5, 0.7).surf(S.emissive);
+  g.cyl(10.2, 10.2, 0.9, 14, 0, 0.727 * H, 0, 'y', false);
+  // the mast, stepped, with a red lamp at each step and the beacon on top
+  const steps: [number, number, number][] = [[3.2, 0.77, 0.85], [2.0, 0.85, 0.93], [0.9, 0.93, 1.0]];
+  for (const [r, t0, t1] of steps) {
+    g.hex(0x3a424c).surf(S.bareMetal);
+    g.cyl(r, r * 0.7, (t1 - t0) * H, 8, 0, t0 * H, 0, 'y', false);
+    g.color(5, 0.5, 0.4).surf(S.emissive);
+    g.cyl(r + 0.4, r + 0.4, 0.8, 8, 0, t1 * H - 0.8, 0, 'y', false);
+  }
+  g.color(10, 1.0, 0.8).surf(S.emissive);
+  g.sphere(1.5, 0, H + 0.8, 0, 8, 6);
   return g;
 }
 

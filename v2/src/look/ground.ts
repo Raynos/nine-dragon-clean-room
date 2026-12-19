@@ -4,7 +4,7 @@
 // read through each slab's normal and smeared down the screen by roughness, which
 // is what draws a neon sign into a long streak on a wet street.
 import * as THREE from 'three/webgpu';
-import {
+import { fwidth,
   positionWorld, cameraPosition, cameraViewMatrix, texture, vec2, vec3, vec4, float, floor, fract, abs, step, smoothstep, mix,
   min, max, dot, normalize, hash, sin, clamp, length, reflector, pow, normalView, transformNormalToView,
 } from './tsl';
@@ -63,13 +63,15 @@ export function makeWetGround(ctx: LookCtx, y = 0): WetGround {
   const pud = smoothstep(0.5, 0.58, low.add(joint.mul(0.05))).mul(ctx.wet);
   const damp = smoothstep(0.3, 0.6, low).mul(0.5).add(0.5).mul(ctx.wet);
 
-  const stone = mix(vec3(0.085, 0.083, 0.08), vec3(0.13, 0.122, 0.11), sh).mul(nB.g.mul(0.3).add(0.85)).mul(nC.r.mul(0.25).add(0.87));
+  const stone = mix(vec3(0.1, 0.1, 0.1), vec3(0.16, 0.155, 0.15), sh).mul(nB.g.mul(0.3).add(0.85)).mul(nC.r.mul(0.25).add(0.87));
   let alb: N = mix(stone, vec3(0.045, 0.045, 0.045), max(joint, crack));
   alb = alb.mul(mix(float(1), float(0.5), damp)).mul(mix(float(1), float(0.55), pud));
 
   // normal in world x, z: the slab's own tilt, its grain, its rounded lip; flat under water
   const tilt = vec2(sh.sub(0.5), sh2.sub(0.5)).mul(0.035);
-  const grain = vec2(nC.r.sub(0.5), nC.g.sub(0.5)).mul(0.11).add(vec2(nB.b.sub(0.5), nB.a.sub(0.5)).mul(0.03));
+  // grain fades with distance: past a few metres it only aliases
+  const gFade = float(1).sub(smoothstep(0.02, 0.09, fwidth(p.x).add(fwidth(p.y))));
+  const grain = vec2(nC.r.sub(0.5), nC.g.sub(0.5)).mul(0.05).mul(gFade).add(vec2(nB.r.sub(0.5), nB.g.sub(0.5)).mul(0.035));
   const rings = rainRings(p, ctx.time, 0.42, 1.25, 3).add(rainRings(p.add(vec2(0.19, 0.31)), ctx.time, 0.67, 0.9, 91)).mul(ctx.wet);
   const dry2: N = tilt.add(grain).add(vec2(lip.mul(0.0)));
   const nxz = mix(dry2, rings.mul(0.16), pud).add(rings.mul(0.03));
@@ -95,9 +97,8 @@ export function makeWetGround(ctx: LookCtx, y = 0): WetGround {
   const src = reflection as N;
   taps.forEach((tp, i) => {
     const uvi = baseUV.add(vec2(0, smear.mul(tp)));
-    const s: N = src.clone();
-    s.uvNode = uvi;
-    refl = refl.add(s.level(lod).rgb.mul(wts[i]));
+    // sample() keeps the clone pointed at the live mirror target; a bare clone reads the empty default
+    refl = refl.add(src.sample(uvi).level(lod).rgb.mul(wts[i]));
   });
   const F = float(0.04).add(float(0.96).mul(pow(float(1).sub(nDotV), 4)));
   const gloss = mix(float(0.8), float(1), pud).mul(mix(float(0.35), float(1), ctx.wet));
@@ -109,8 +110,9 @@ export function makeWetGround(ctx: LookCtx, y = 0): WetGround {
   mat.normalNode = transformNormalToView(Nw);
   // the mirror stands in for the environment on this surface
   (mat as N).envNode = vec3(0);
-  const fill = ctx.lamps.fill(P, vec3(0, 1, 0));
+  const fill = ctx.lamps.fill(P, vec3(0, 1, 0)).add(ctx.lamps.sky);
   mat.emissiveNode = alb.mul(fill).add(mirror);
+
   void normalView;
   return { material: mat, target: reflection.target, reflection };
 }

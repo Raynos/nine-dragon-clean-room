@@ -27,7 +27,7 @@ export interface Air {
 }
 
 export function makeAir(ctx: LookCtx, scene: THREE.Scene): Air {
-  const density = uniform(0.006), floorDensity = uniform(0.0012), mistHeight = uniform(34);
+  const density = uniform(0.0075), floorDensity = uniform(0.0016), mistHeight = uniform(34);
   const glow = uniform(0.035), depthGlow = uniform(1);
   const { lamps, time } = ctx;
 
@@ -36,7 +36,7 @@ export function makeAir(ctx: LookCtx, scene: THREE.Scene): Air {
     const up = smoothstep(-0.15, 0.85, d.y);
     const cl = texture(ctx.noise, d.xz.div(d.y.abs().add(0.35)).mul(0.09).add(vec2(time.mul(0.002), 0)));
     const cloud = cl.r.mul(0.6).add(cl.g.mul(0.4));
-    const base = mix(vec3(0.045, 0.05, 0.065), vec3(0.085, 0.105, 0.15), up);
+    const base = mix(vec3(0.04, 0.06, 0.085), vec3(0.075, 0.115, 0.17), up);
     return base.mul(cloud.mul(0.9).add(0.55)).add(vec3(0.05, 0.02, 0.03).mul(smoothstep(0.55, 0.9, cloud)).mul(up));
   };
 
@@ -53,8 +53,8 @@ export function makeAir(ctx: LookCtx, scene: THREE.Scene): Air {
     // the wells glow from far below; the cloud glows above
     const deep = smoothstep(2, -60, P.y).mul(depthGlow);
     const high = smoothstep(30, 160, P.y);
-    const col = vec3(0.035, 0.042, 0.055)
-      .add(vec3(0.015, 0.085, 0.095).mul(deep))
+    const col = vec3(0.036, 0.062, 0.085)
+      .add(vec3(0.012, 0.075, 0.09).mul(deep))
       .add(vec3(0.03, 0.036, 0.055).mul(high))
       .add(g);
     return vec4(col, clamp(f, 0, 0.93));
@@ -164,7 +164,7 @@ export function makeAir(ctx: LookCtx, scene: THREE.Scene): Air {
       const u = uv();
       const r = length(u.sub(0.5)).mul(2);
       const nz = texture(ctx.noise, u.mul(0.35).add(vec2(h0, h1.add(time.mul(0.03))))).r;
-      const a = smoothstep(1.0, 0.2, r).mul(nz.mul(1.2).add(0.15)).mul(smoothstep(0.0, 0.12, life)).mul(float(1).sub(life)).mul(0.34);
+      const a = smoothstep(1.0, 0.2, r).mul(nz.mul(1.2).add(0.15)).mul(smoothstep(0.0, 0.12, life)).mul(float(1).sub(life)).mul(0.2);
       const lit = lamps.at(centre).mul(0.12).add(vec3(0.02, 0.022, 0.026));
       m.colorNode = lit;
       m.opacityNode = clamp(a, 0, 1);

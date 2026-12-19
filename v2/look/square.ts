@@ -120,7 +120,7 @@ export function buildSquare(look: Look): Square {
   look.sign(chunk, 'peace', xform(0, 7.6, SQ.bridgeZ - 0.14, Math.PI), 0.8, { depth: 0.08 });
 
   // ---- the temple, the bounty wall, the market ----
-  temple(look, chunk, -1.5, 0, -35.5, 0);
+  temple(look, chunk, -1.5, 0, -36.0, 0, 1.18);
   bountyWall(look, chunk, 13.4, 0, -22.6, -0.72);
   const stallRow = (x: number, zs: number[], yaw: number, v0: number) => zs.forEach((sz, i) => {
     const seed = (i * 0.37 + 0.11 + v0 * 0.2) % 1;
@@ -175,10 +175,12 @@ export function buildSquare(look: Look): Square {
   chunk.add('railing.lamp', xform(SQ.x1 + 3.0, 1.15, -19.5), 0.9);
 
   // ---- overhead: lantern strings, loose cables, bridges, the monorail ----
-  lanternString(look, chunk, V3(SQ.x0 + 0.3, 7.4, -5), V3(SQ.x1 - 0.3, 8.4, -9), 8, 1.6, 1);
-  lanternString(look, chunk, V3(SQ.x0 + 0.3, 8.0, -15), V3(SQ.x1 - 0.3, 8.6, -21), 8, 1.8, 2);
+  lanternString(look, chunk, V3(SQ.x0 + 0.3, 7.4, -5), V3(SQ.x1 - 0.3, 10.4, -11), 5, 1.4, 1);
+  lanternString(look, chunk, V3(SQ.x0 + 0.3, 8.0, -15), V3(SQ.x1 - 0.3, 8.6, -21), 5, 1.8, 2);
   lanternString(look, chunk, V3(SQ.x0 + 0.3, 7.2, -27), V3(-8.4, 6.3, -31.2), 2, 0.3, 3);
   lanternString(look, chunk, V3(5.4, 6.3, -31.2), V3(SQ.x1 - 0.3, 7.6, -27.5), 4, 0.6, 4);
+  // bare bulbs on a wire across the temple's forecourt: they light its roofs
+  lanternString(look, chunk, V3(SQ.x0 + 0.3, 10.6, -28.2), V3(SQ.x1 - 0.3, 11.0, -28.6), 7, 0.9, 6, 'bulb');
   lanternString(look, chunk, V3(stallX + 1.7, 2.75, -1.8), V3(stallX + 1.7, 2.75, -23.2), 8, 0.2, 5, 'bulb');
   for (let i = 0; i < 9; i++) cableSpan(chunk, V3(SQ.x0, 11 + i * 4.5 + r.range(-1, 1), r.range(-40, -2)), V3(SQ.x1, 10 + i * 4.2 + r.range(-1, 1), r.range(-42, -26)), 40 + i);
   for (let i = 0; i < 5; i++) cableSpan(chunk, V3(-SQ.alleyHalf, 9 + i * 5, SQ.z0 - 4 - i * 6), V3(SQ.alleyHalf, 10 + i * 5, SQ.z0 - 6 - i * 6), 60 + i);

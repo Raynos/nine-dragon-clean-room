@@ -21,8 +21,8 @@ const T = (x: number, y: number, z: number, sx = 1, sy = 1, sz = 1) => new THREE
 const C = {
   concrete: 0x77746d, concreteDark: 0x4c4a46, plaster: 0x99948a, frame: 0x3c4244, frameLight: 0x9aa09c,
   alu: 0xa9aeb0, steel: 0x6f7478, rustRed: 0x7a2c1c, cinnabar: 0xa32014, cinnabarDeep: 0x7c1810, gold: 0xd9a63a,
-  timber: 0x6b4a30, timberDark: 0x3d2a1c, rubber: 0x151515, acCream: 0xbfbcae, tarpBlue: 0x2f5f9a, tarpGreen: 0x2c6b55,
-  tarpRed: 0x9a2a22, galv: 0x8f989b, stone: 0x77746c, leaf: 0x2f5a2a, pot: 0x8a4a2e, bamboo: 0xb59a5a, paper: 0xd9cfae,
+  timber: 0x6b4a30, timberDark: 0x3d2a1c, rubber: 0x151515, acCream: 0xbfbcae, tarpBlue: 0x27466b, tarpGreen: 0x2a5345,
+  tarpRed: 0x6e2019, galv: 0x8f989b, stone: 0x77746c, leaf: 0x2f5a2a, pot: 0x8a4a2e, bamboo: 0xb59a5a, paper: 0xd9cfae,
 };
 
 /** A bay's wall panel with a hole, its reveal, its floor band; returns the builder. */
@@ -132,6 +132,49 @@ export function registerModules(kit: Kit): void {
       return parts;
     },
     lod: () => bayLod(-1.2, 0.16, 1.2, 2.5, 3),
+  });
+
+  kit.define('bay.room', {
+    about: 'A flat with a room built out over the street: a tin and timber box on steel brackets with its own window and roof.',
+    size: [BAY_W, ST, 1.5], variants: 3,
+    full: (_t, v) => {
+      const d = [1.3, 1.05, 1.45][v], w = [2.7, 3.0, 2.3][v], h = [2.75, 2.6, 2.95][v], y0 = 0.3;
+      const g = new Geo();
+      g.hex(C.plaster).surf(S.plaster, true);
+      g.rectZ(-BAY_W / 2, 0, BAY_W / 2, ST, 0);
+      g.hex(C.concrete).surf(S.concrete);
+      g.box(BAY_W, 0.24, 0.07, 0, ST - 0.12, 0.035, PX | NX | NZ);
+      // brackets and the floor
+      g.hex(C.steel).surf(S.bareMetal);
+      for (const sx of [-1, 1]) { g.box(0.06, 0.08, d, sx * (w / 2 - 0.2), y0 - 0.04, d / 2, NZ); g.quad(V3(sx * (w / 2 - 0.2), y0 - 0.08, d * 0.9), V3(sx * (w / 2 - 0.2), y0 - 0.7, 0.02), V3(sx * (w / 2 - 0.2) + 0.05, y0 - 0.7, 0.02), V3(sx * (w / 2 - 0.2) + 0.05, y0 - 0.08, d * 0.9)); }
+      // the box: front with a window hole, two cheeks, the underside
+      const wx0 = -w * 0.3, wx1 = w * 0.3, wy0 = y0 + 1.0, wy1 = y0 + 2.1;
+      const skin = v === 1 ? S.plaster : S.corrugated;
+      g.hex(v === 1 ? C.plaster : C.galv).surf(skin as never, true);
+      g.rectZ(-w / 2, y0, wx0, y0 + h, d, -w / 2, y0, w, h);
+      g.rectZ(wx1, y0, w / 2, y0 + h, d, -w / 2, y0, w, h);
+      g.rectZ(wx0, y0, wx1, wy0, d, -w / 2, y0, w, h);
+      g.rectZ(wx0, wy1, wx1, y0 + h, d, -w / 2, y0, w, h);
+      g.quad(V3(w / 2, y0, d), V3(w / 2, y0, 0), V3(w / 2, y0 + h, 0), V3(w / 2, y0 + h, d));
+      g.quad(V3(-w / 2, y0, 0), V3(-w / 2, y0, d), V3(-w / 2, y0 + h, d), V3(-w / 2, y0 + h, 0));
+      g.hex(C.concreteDark).surf(S.concrete);
+      g.quad(V3(-w / 2, y0, 0), V3(w / 2, y0, 0), V3(w / 2, y0, d), V3(-w / 2, y0, d));
+      g.reveal(wx0, wy0, wx1, wy1, d, d - 0.08);
+      frame(g, wx0, wy0, wx1, wy1, d - 0.05, 1, false, v === 2 ? C.frameLight : C.frame);
+      // its roof: a sheet sloped out, rusting
+      g.hex(C.galv).surf(S.corrugated);
+      g.quad(V3(-w / 2 - 0.12, y0 + h - 0.05, d + 0.25), V3(w / 2 + 0.12, y0 + h - 0.05, d + 0.25), V3(w / 2 + 0.12, y0 + h + 0.3, 0), V3(-w / 2 - 0.12, y0 + h + 0.3, 0));
+      return [{ geo: g }, glassPart(wx0, wy0, wx1, wy1, d - 0.09, 0, 0.15)];
+    },
+    lod: () => {
+      const d = 1.2, w = 2.7, h = 2.75, y0 = 0.3;
+      const g = new Geo();
+      g.hex(C.plaster).surf(S.plaster, true);
+      g.rectZ(-BAY_W / 2, 0, BAY_W / 2, ST, 0);
+      g.hex(C.galv).surf(S.corrugated, true);
+      g.box(w, h, d, 0, y0 + h / 2, d / 2, NZ);
+      return [{ geo: g }, glassPart(-w * 0.3, y0 + 1.0, w * 0.3, y0 + 2.1, d + 0.01, 2, 0.15)];
+    },
   });
 
   kit.define('bay.blank', {
@@ -378,13 +421,13 @@ export function registerModules(kit: Kit): void {
   kit.define('lantern', {
     about: 'A red paper lantern, 0.5 m, gold caps and a tassel. Hangs from its origin. Carries a lamp.',
     size: [0.5, 0.95, 0.5],
-    lamps: [{ x: 0, y: -0.42, z: 0, r: 1, g: 0.3, b: 0.1, power: 9, radius: 8, flicker: 1 }],
+    lamps: [{ x: 0, y: -0.42, z: 0, r: 1, g: 0.2, b: 0.07, power: 7, radius: 7, flicker: 1 }],
     full: () => {
       const g = new Geo();
       g.hex(0x101010).surf(S.rubber);
       g.box(0.01, 0.2, 0.01, 0, -0.1, 0);
-      g.color(3.4, 0.5, 0.16).surf(S.emissive);
-      g.sphere(0.25, 0, -0.42, 0, 12, 8, 0.86);
+      g.color(2.9, 0.2, 0.06).surf(S.emissive);
+      g.sphere(0.21, 0, -0.42, 0, 12, 8, 0.86);
       g.hex(C.gold).surf(S.gold);
       g.cyl(0.11, 0.09, 0.05, 10, 0, -0.23, 0);
       g.cyl(0.09, 0.11, 0.05, 10, 0, -0.66, 0);
@@ -431,7 +474,7 @@ export function registerModules(kit: Kit): void {
     anchors: [[0, 1.15, 0]],
     full: () => {
       const g = new Geo();
-      g.hex(C.cinnabar).surf(S.paintedMetal);
+      g.hex(0x5e130c).surf(S.paintedMetal);
       g.post(0.09, 1.15, 0.09, -1, 0, 0);
       g.box(2, 0.05, 0.05, 0, 0.14, 0, PX | NX);
       g.box(2, 0.05, 0.05, 0, 0.62, 0, PX | NX);
@@ -448,7 +491,7 @@ export function registerModules(kit: Kit): void {
     size: [0.1, 1.15, 0.1],
     full: () => {
       const g = new Geo();
-      g.hex(C.cinnabar).surf(S.paintedMetal);
+      g.hex(0x5e130c).surf(S.paintedMetal);
       g.post(0.09, 1.15, 0.09, 0, 0, 0);
       return [{ geo: g }];
     },
@@ -457,7 +500,7 @@ export function registerModules(kit: Kit): void {
   kit.define('railing.lamp', {
     about: 'A caged lamp that stands on a railing post. Carries a warm lamp.',
     size: [0.3, 0.45, 0.3],
-    lamps: [{ x: 0, y: 0.22, z: 0, r: 1, g: 0.66, b: 0.34, power: 16, radius: 9 }],
+    lamps: [{ x: 0, y: 0.5, z: 0, r: 1, g: 0.62, b: 0.3, power: 8, radius: 8 }],
     full: () => {
       const g = new Geo();
       g.hex(0x4a3a22).surf(S.bareMetal);
@@ -466,7 +509,7 @@ export function registerModules(kit: Kit): void {
       g.cyl(0.1, 0.02, 0.07, 6, 0, 0.42, 0);
       for (const sx of [-1, 1]) for (const sz of [-1, 1]) g.post(0.022, 0.36, 0.022, sx * 0.11, 0.04, sz * 0.11);
       for (const sx of [-1, 1]) { g.box(0.012, 0.36, 0.012, sx * 0.11, 0.22, 0); g.box(0.012, 0.36, 0.012, 0, 0.22, sx * 0.11); }
-      g.color(5.5, 3.3, 1.4).surf(S.emissive);
+      g.color(3.6, 2.0, 0.75).surf(S.emissive);
       g.box(0.17, 0.3, 0.17, 0, 0.21, 0);
       return [{ geo: g }];
     },

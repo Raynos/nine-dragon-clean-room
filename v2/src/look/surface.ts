@@ -44,7 +44,7 @@ export function wallUV(): N {
   return mix(vec2(dot(P, T), P.y), P.xz, flat);
 }
 
-const RUST_DARK = vec3(0.15, 0.052, 0.022), RUST_LIGHT = vec3(0.38, 0.16, 0.055);
+const RUST_DARK = vec3(0.09, 0.035, 0.018), RUST_LIGHT = vec3(0.24, 0.1, 0.04);
 
 export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   const mat = new THREE.MeshStandardNodeMaterial();
@@ -62,13 +62,14 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   const nA = texture(ctx.noise, uvw.mul(0.043));
   const nB = texture(ctx.noise, uvw.mul(0.37).add(seed.mul(7.31)));
   const nC = texture(ctx.noise, uvw.mul(2.9));
-  const dripTex = texture(ctx.noise, uvw.mul(vec2(1.3, 0.085)).add(0.5)).b;
+  // runs of water: wide and soft, a finer set inside them
+  const dripTex = texture(ctx.noise, uvw.mul(vec2(0.31, 0.017)).add(seed)).r.mul(0.7).add(texture(ctx.noise, uvw.mul(vec2(1.9, 0.06)).add(0.5)).g.mul(0.42));
 
   const fu = aFace.x, fv = aFace.y, fw = aFace.z, fh = aFace.w;
   const edge = min(min(fu, fw.sub(fu)), min(fv, fh.sub(fv)));
   const fromTop = fh.sub(fv);
   // causes: water runs down from top edges, dirt splashes up from the bottom, damp sits in patches
-  const drip = wall.mul(smoothstep(0.5, 0.8, dripTex.add(nA.g.mul(0.3)).sub(0.12))).mul(exp(fromTop.mul(-0.35)).mul(0.7).add(0.3));
+  const drip = wall.mul(smoothstep(0.56, 0.8, dripTex.add(nA.g.mul(0.2)))).mul(exp(fromTop.mul(-0.45)).mul(0.8).add(0.2));
   const splash = wall.mul(exp(fv.mul(-2.6))).mul(nB.r.add(0.4));
   const patch = smoothstep(0.5, 0.85, nA.r);
   const grime = clamp(drip.mul(0.8).add(splash.mul(0.5)).add(patch.mul(0.35)), 0, 1);
@@ -106,7 +107,7 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   const h2 = tgap.mul(-0.003);
 
   // 3 painted metal rusting from its edges and drips
-  const rust3 = smoothstep(0.52, 0.72, rustSum);
+  const rust3 = smoothstep(0.62, 0.82, rustSum);
   const c3 = mix(base.mul(nB.g.mul(0.3).add(0.85)), rustCol, rust3).mul(float(1).sub(grime.mul(0.3)));
   const r3 = mix(float(0.32), float(0.85), rust3);
   const h3 = rust3.mul(nC.r).mul(0.002);
@@ -186,7 +187,7 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
     .add(is(S.timber).mul(0.75)).add(is(S.cloth).mul(0.6)).add(is(S.stone).mul(0.6)).add(is(S.roofTile).mul(0.3))
     .add(is(S.emissive).mul(0.4)).add(is(S.rubber).mul(0.55)).add(is(S.corrugated).mul(r11)).add(is(S.foliage).mul(0.5))
     .add(is(S.gold).mul(r13)).add(is(S.lacquer).mul(r14)).add(is(S.paper).mul(0.8));
-  const metal: N = is(S.bareMetal).mul(m4).add(is(S.corrugated).mul(m11)).add(is(S.gold).mul(0.9));
+  const metal: N = is(S.bareMetal).mul(m4).add(is(S.corrugated).mul(m11)).add(is(S.gold).mul(0.45));
   const height: N = is(S.concrete).mul(h0).add(is(S.plaster).mul(h1)).add(is(S.tile).mul(h2)).add(is(S.paintedMetal).mul(h3))
     .add(is(S.timber).mul(h5)).add(is(S.cloth).mul(h6)).add(is(S.stone).mul(h7)).add(is(S.roofTile).mul(h8)).add(is(S.corrugated).mul(h11));
 
@@ -209,7 +210,8 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   const V = normalize(cameraPosition.sub(P));
   const core = dot(Ng, V).abs().mul(0.6).add(0.55);
   const self = is(S.emissive).mul(base).mul(flick).mul(core);
-  mat.emissiveNode = albWet.mul(fill).add(self);
+  const skyL = ctx.lamps.sky.mul(Ng.y.mul(0.5).add(0.6));
+  mat.emissiveNode = albWet.mul(fill.add(skyL)).add(self);
   return mat;
 }
 

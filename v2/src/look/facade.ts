@@ -54,7 +54,8 @@ export function dressFacade(look: Look, chunk: KitChunk, o: FacadeOpts): void {
     const habit = r(); // what this tenement favours
     const pBalcony = habit < 0.25 ? 0.55 : 0.12;
     const pWide = habit > 0.7 ? 0.45 : 0.1;
-    const pCage = r.range(0.2, 0.6), pAC = r.range(0.25, 0.6), pWash = r.range(0.1, 0.4);
+    const pCage = r.range(0.25, 0.65), pAC = r.range(0.3, 0.65), pWash = r.range(0.15, 0.45);
+    const pRoom = habit > 0.4 && habit < 0.75 ? 0.3 : 0.08;
     const pipeTint = r.pick(PIPE_TINTS);
     const hasBig = r.chance(0.35);
     for (let i = b; i < b + tw; i++) {
@@ -74,7 +75,8 @@ export function dressFacade(look: Look, chunk: KitChunk, o: FacadeOpts): void {
         if (o.shops && f === 0) type = r.chance(0.85) ? 'bay.shop' : 'bay.blank';
         else if (k < pBalcony) type = 'bay.balcony';
         else if (k < pBalcony + pWide) type = 'bay.wide';
-        else if (k < pBalcony + pWide + 0.12) type = 'bay.blank';
+        else if (k < pBalcony + pWide + pRoom) type = 'bay.room';
+        else if (k < pBalcony + pWide + pRoom + 0.07) type = 'bay.blank';
         else type = 'bay.window';
         chunk.add(type, m, seed, { tint, lod });
         if (!(det & 2) || type === 'bay.shop') {
@@ -92,6 +94,9 @@ export function dressFacade(look: Look, chunk: KitChunk, o: FacadeOpts): void {
           if (d1 < 0.5) chunk.add('planter', at(lx + (d1 - 0.25) * 3, ly + 0.16, 0.6), seed);
           if (d2 < 0.35) chunk.add('attach.laundry', at(lx + 0.8, ly + 2.3, 0.3), seed);
           if (d3 < 0.3) chunk.add('attach.ac', at(lx - 1.0, ly + 2.6, 0.0), seed);
+        } else if (type === 'bay.room') {
+          if (d2 < 0.5) chunk.add('attach.ac', at(lx + 0.9, ly + 0.5, 1.3), seed);
+          if (d3 < 0.4) chunk.add('attach.laundry', at(lx, ly + 1.2, 1.4), seed);
         } else if (d1 < 0.5) {
           chunk.add('attach.ac', at(lx, ly + 1.2, 0.0), seed);
         }

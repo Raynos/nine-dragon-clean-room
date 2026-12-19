@@ -34,6 +34,8 @@ export class LampField {
   bakeMs = 0;
   /** gain on the field where materials read it (the soft fill and bounce) */
   readonly gain = uniform(0.4);
+  /** the low cloud's own light on anything that faces up or out: cool, the answer to the warm lamps */
+  readonly sky = uniform(new THREE.Color(0.016, 0.027, 0.04));
   private pool: THREE.PointLight[] = [];
   private scored: { l: Lamp; s: number }[] = [];
 

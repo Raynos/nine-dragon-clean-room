@@ -72,7 +72,7 @@ export function makeGlassMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial 
   const dl = length(vec3(ld.x.mul(mix(float(1), float(0.45), tube)), ld.y, ld.z));
   const lampCol = mix(mix(vec3(1.0, 0.56, 0.2), vec3(1.0, 0.72, 0.4), step(0.3, h4)), mix(vec3(0.72, 1.0, 0.86), vec3(0.85, 0.93, 1.0), step(0.8, h4)), tube);
   const lampI = h1.mul(1.3).add(1.0);
-  const lit = lampCol.mul(lampI).div(dl.mul(dl).add(1.3));
+  const lit = lampCol.mul(lampI).div(dl.mul(dl).add(0.9));
   const bulb = exp(dl.mul(dl).mul(-60)).mul(onCeil).mul(5);
   // a television throws a cold flicker in some
   const tvOn = step(0.82, h2);
@@ -99,7 +99,7 @@ export function makeGlassMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial 
   const slat = step(fract(uvn.y.mul(H).mul(14)), 0.62);
   const bCover = blind.mul(slat).mul(step(h3.mul(0.5).add(0.1), uvn.y)); // lowered from the top
   // light through cloth: the room's mean glow, tinted
-  const glow = lampCol.mul(lampI).mul(0.22);
+  const glow = lampCol.mul(lampI).mul(0.3);
   let pane: N = mix(room, cCol.mul(glow).mul(folds), cCover);
   pane = mix(pane, vec3(0.8, 0.78, 0.7).mul(glow).mul(0.7), bCover);
   // mullions drawn in the pane when the bay has no frame geometry (the far LOD)
@@ -112,13 +112,13 @@ export function makeGlassMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial 
   const clear = mix(float(1), float(0.45), film);
 
   // lit or dark: more dark flats than lit ones, by seed and the bay's own bias
-  const on = step(fract(h1.mul(3.7).add(h3)), data.w.add(0.46));
+  const on = step(fract(h1.mul(3.7).add(h3)), data.w.add(0.64));
   const dim = mix(float(0.03), float(1), on);
   const inside = pane.mul(clear).mul(dim).mul(float(1).sub(bars));
 
   mat.colorNode = mix(vec3(0.015, 0.018, 0.02), vec3(0.06, 0.06, 0.055), max(bars, film.mul(0.5)));
   mat.roughnessNode = mix(float(0.05), float(0.5), max(bars, film.mul(0.6)));
   mat.metalnessNode = float(0);
-  mat.emissiveNode = inside.mul(1.15);
+  mat.emissiveNode = inside.mul(2.3);
   return mat;
 }
