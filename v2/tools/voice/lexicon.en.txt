@@ -1,4 +1,4 @@
-# Made by lexicon.mjs; do not edit. How English words sound, in ARPAbet, | between two ways: 647 entries of the
+# Made by lexicon.mjs; do not edit. How English words sound, in ARPAbet, | between two ways: 656 entries of the
 # CMU Pronouncing Dictionary (github.com/cmusphinx/cmudict), without stress marks, AX for an unstressed AH.
 # What it lacks, and weak forms, are in lexicon.own.txt, which wins.
 #
@@ -129,6 +129,7 @@ company K AH M P AX N IY
 conductor K AX N D AH K T ER
 cooked K UH K T
 cool K UW L
+costs K AA S T S | K AO S T S
 could K UH D
 count K AW N T
 counted K AW N T IH D | K AW N IH D | K AW N AX D
@@ -181,6 +182,7 @@ fast F AE S T
 father F AA DH ER
 feet F IY T
 fence F EH N S
+fifteen F IH F T IY N
 fifty F IH F T IY
 fighting F AY T IH NG
 fine F AY N | F IH N AX
@@ -197,6 +199,7 @@ fool F UW L
 for F AO R | F ER | F R ER
 forty F AO R T IY
 four F AO R
+fourteen F AO R T IY N
 frame F R EY M
 free F R IY
 friend F R EH N D
@@ -382,6 +385,7 @@ off AO F
 office AO F IH S
 often AO F AX N | AO F T AX N
 oh OW
+oi OY
 oiled OY L D
 old OW L D
 on AA N | AO N
@@ -391,6 +395,7 @@ only OW N L IY
 open OW P AX N
 opera AA P R AX
 or AO R | ER
+ours AW ER Z | AA R Z | AW R Z
 out AW T
 over OW V ER
 own OW N
@@ -456,6 +461,7 @@ river R IH V ER
 road R OW D
 rod R AA D
 roof R UW F | R UH F
+roofs R UW F S
 rope R OW P
 rose R OW Z
 rosebush R OW Z B UH SH
@@ -547,6 +553,7 @@ straight S T R EY T
 strained S T R EY N D
 stray S T R EY
 street S T R IY T
+striped S T R AY P T
 stuck S T AH K
 stunned S T AH N D
 sugar SH UH G ER
@@ -581,6 +588,7 @@ things TH IH NG Z
 think TH IH NG K
 thinking TH IH NG K IH NG
 third TH ER D
+thirteen TH ER T IY N
 this DH IH S
 three TH R IY
 threw TH R UW
@@ -599,6 +607,7 @@ top T AA P | T AO P
 torn T AO R N
 touch T AH CH
 tower T AW ER
+tracks T R AE K S
 train T R EY N
 trains T R EY N Z
 trash T R AE SH

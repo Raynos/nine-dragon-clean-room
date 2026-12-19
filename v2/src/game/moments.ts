@@ -48,11 +48,11 @@ export type Moment = Chase | Duel;
 export const MOMENTS: readonly Moment[] = [
   {
     // between Auntie Seven's stall and the broken clock, a step off the straight way
-    kind: 'duel', id: 'carp-duel', quest: 'covered-road', step: 'Go to the broken clock', from: [53, 262, -23.5], near: 15,
+    kind: 'duel', id: 'carp-duel', quest: 'covered-road', step: 'Go to the broken clock tower', from: [53, 262, -23.5], near: 15,
     ring: 4.6, watchers: 11, level: 1, says: 'onlooker.noodles', dares: 'boy.private', coins: 12,
   },
   {
-    kind: 'chase', id: 'parcel-road', quest: 'covered-road', step: 'Follow the road into the square', from: [163, 258, 0], near: 8,
+    kind: 'chase', id: 'parcel-road', quest: 'covered-road', step: 'Follow the road to the big gate', from: [163, 258, 0], near: 8,
     // (on the right, clear of the mark, and after Ma's announcement)
     porter: [148, 259.1, -3.4], home: [60, 262, 12], drops: [149, 263.6, -7.4], way: [[147, 259.1, -2.4], [128, 260.5, -3.6], [108, 261.8, -4], [70, 262, 12], [24, 262, 24]],
     pace: 8.3, secs: 40, off: [1, 269, 24], says: 'porter.stop-him', thanks: 'porter.thanks', coins: 15,

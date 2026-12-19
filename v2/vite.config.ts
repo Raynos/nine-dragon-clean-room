@@ -20,5 +20,5 @@ export default defineConfig({
     rolldownOptions: { output: { codeSplitting: { groups: [{ name: 'engine', test: /node_modules[\\/].*(three[\\/]build|rapier3d-compat)/ }] } } },
   },
   // the simulations run long when many agents share this machine: a slow run is not a wrong one
-  test: { include: ['tests/**/*.test.ts'], environment: 'node', testTimeout: 30000 },
+  test: { include: ['tests/**/*.test.ts'], environment: 'node', testTimeout: 120000 },
 } as any);

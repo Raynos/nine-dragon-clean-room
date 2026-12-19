@@ -158,6 +158,49 @@ export function satchel(W: Wardrobe) {
   g.smooth(m0);
 }
 
+/**
+ * An engineer's drawings: a long tube across the back, low at the right hip and high over the left shoulder, on a strap
+ * that crosses the chest; and on the strap, over the heart, a small lamp that is lit.
+ */
+export function plans(W: Wardrobe) {
+  const { B, gear: g } = W, c = W.out.plans, s = B.s, M = B.rig.m;
+  if (!c) return;
+  const yb = beltY(B), sh = M.shY + 0.03 * s, chest = B.rig.id.chest;
+  // the strap: from the left shoulder's top to the right hip, front and back
+  const ax = 0.085 * s, ay = sh, bx = -0.15 * s, by = yb - 0.02 * s, l = Math.hypot(bx - ax, by - ay);
+  decal(W, {
+    faces: () => true, lift: 0.0035 * s,
+    dist: (x, y) => Math.max(Math.abs((x - ax) * (by - ay) - (y - ay) * (bx - ax)) / l - 0.016 * s, by - y - 0.03 * s),
+    col: (_x, _y, o) => { o[0] = c.col[0] * 0.6; o[1] = c.col[1] * 0.6; o[2] = c.col[2] * 0.6; },
+  });
+  // the tube: clear of the coat's back by a finger, a hand longer than the back is, a cap at each end
+  const back = (y: number, out: Vector3) => g.ringPoint(coatRing(B, y), Math.PI, 0, out);
+  const lo = back(yb + 0.05 * s, new Vector3()), hi = back(sh - 0.05 * s, new Vector3()), r = 0.036 * s;
+  const a = new Vector3(-0.15 * s, yb + 0.03 * s, lo.z - r - 0.012 * s), b = new Vector3(0.15 * s, sh + 0.085 * s, hi.z - r - 0.012 * s);
+  const dir = new Vector3().subVectors(b, a), len = dir.length(); dir.normalize();
+  const q = new Quaternion().setFromUnitVectors(UP, dir), m0 = g.mark();
+  // [along it 0..1, radius of r, a cap]
+  const R: [number, number, number][] = [[0, 0.5, 1], [0.004, 1.08, 1], [0.07, 1.08, 1], [0.072, 1, 0], [0.5, 1, 0], [0.928, 1, 0], [0.93, 1.08, 1], [0.996, 1.08, 1], [1, 0.5, 1]];
+  g.tube(R.map(([t, k, cap]) => ({ c: new Vector3().copy(a).addScaledVector(dir, t * len), q, rx: r * k, rz: r * k, v: t * len, s: cap })), Math.max(8, Math.round(14 * B.q)), {
+    mat: MAT.leather, cap0: true, cap1: true, skin: (_r, _i, _a, _p, o) => o.one(chest),
+    col: (ring, _i, _a, o) => { const k = ring.s ? c.cap : c.col; o[0] = k[0]; o[1] = k[1]; o[2] = k[2]; },
+  });
+  g.smooth(m0);
+  // the lamp: a brass drum on the strap over the heart, its glass a piece of its own (a light is never part of what it is set in)
+  const y = lerp(ay, by, 0.36), ring = coatRing(B, y), ang = Math.atan2(lerp(ax, bx, 0.36), 0.1 * s), p = g.ringPoint(ring, ang, 0.006 * s, new Vector3()), px = g.ringPoint(ring, ang + 0.05, 0.006 * s, new Vector3());
+  px.sub(p).normalize(); const n = new Vector3().crossVectors(px, UP).normalize(); if (n.z < 0) n.negate();
+  const lq = new Quaternion().setFromUnitVectors(UP, n), lr = 0.024 * s, m1 = g.mark();
+  g.tube([[0, 0.8], [0.004, 1], [0.03, 1], [0.034, 0.86], [0.034, 0.7]].map(([d, k]) => ({ c: new Vector3().copy(p).addScaledVector(n, d * s), q: lq, rx: lr * k, rz: lr * k, v: d })), 9, {
+    mat: MAT.metal, cap1: true, skin: (_r, _i, _a, _p, o) => o.one(chest), col: (_r, _i, _a, o) => { o[0] = c.cap[0]; o[1] = c.cap[1]; o[2] = c.cap[2]; },
+  });
+  g.smooth(m1);
+  const m2 = g.mark();
+  g.tube([[0.0345, 0.68], [0.039, 0.5], [0.041, 0.2]].map(([d, k]) => ({ c: new Vector3().copy(p).addScaledVector(n, d * s), q: lq, rx: lr * k, rz: lr * k, v: d })), 9, {
+    mat: MAT.glow, cap1: true, skin: (_r, _i, _a, _p, o) => o.one(chest), col: (_r, _i, _a, o) => { o[0] = c.lamp[0]; o[1] = c.lamp[1]; o[2] = c.lamp[2]; },
+  });
+  g.smooth(m2);
+}
+
 /** The peak of a cap (gang.ts makes the cap), and a badge over it. */
 export function peak(W: Wardrobe) {
   const { B, gear: g } = W, M = B.rig.m, hk = M.hk, c = W.out.cap, head = B.rig.id.head;
@@ -245,6 +288,7 @@ export function tradePieces(W: Wardrobe) {
   if (o.apron) apron(W);
   if (o.towel) towel(W);
   if (o.satchel) satchel(W);
+  if (o.plans) plans(W);
   if (o.buttons) buttons(W);
   if (o.cap?.peak) peak(W);
   if (o.held === 'kettle') hold(W, kettleGeo(s));
@@ -254,6 +298,7 @@ export function tradePieces(W: Wardrobe) {
 // ---------------------------------------------------------------- who they are
 
 const TEAL = hex(0x1f7f8c), CREAM = hex(0xf2e8cf), INDIGO = hex(0x2b3f8f), GREY_HAIR: RGB = [0.42, 0.42, 0.44];
+const PAPER = hex(0xbdb49c), SLATE = hex(0x3a4a55);
 const RAIL = hex(0x2a56b0), PIPING = hex(0xd23a2a), BRASS: RGB = [0.82, 0.6, 0.25], HIDE = hex(0x8a5a2e);
 
 /**
@@ -262,8 +307,21 @@ const RAIL = hex(0x2a56b0), PIPING = hex(0xd23a2a), BRASS: RGB = [0.82, 0.6, 0.2
  *   they were complaints. A teal tunic with the sleeves pushed up, a cream apron edged in indigo, the kettle in her hand.
  * - Conductor Pang has the door of the train hall at Through-Tower Station: fifties, round, dignified and easily alarmed.
  *   The line's blue coat with brass buttons down its edge, a peaked cap, the ticket bag, the signal in his hand.
+ * - Chief Engineer Ma keeps the city standing, and is found in the gauge yard of Dragon Vein: mid fifties, tall, spare
+ *   and upright, calm as a good doctor and tired under it. A long coat the colour of drawing paper, big boots, her
+ *   drawings in a tube across her back and a small lamp over her heart. Her hands are free: she reads walls with them.
  */
-export const NAMED: Readonly<Record<'seven' | 'pang', GangRole>> = {
+export const NAMED: Readonly<Record<'seven' | 'pang' | 'ma', GangRole>> = {
+  ma: {
+    seed: 929,
+    params: { sex: 1, age: 54, height: 1.71, build: -0.35, muscle: 0.25, skin: 0.33, legRatio: 0.3, headScale: 1.0,
+      face: { jawWidth: -0.3, chin: 0.2, cheek: 0.65, noseLen: 0.3, noseWidth: -0.35, noseBridge: 0.45, eyeSize: 0.3, eyeTilt: 0.1, eyeSpace: -0.05, lidFold: 0.65, lips: -0.1, mouthWidth: 0.15, brow: -0.45, browTilt: -0.2, fat: -0.25 } },
+    outfit: {
+      coat: { col: PAPER, trim: SLATE, hem: 0.4, flare: 0.035, sleeve: 1.8, sash: null, belt: [0.06, 0.04, 0.028] },
+      trousers: [0.04, 0.042, 0.048], boots: { col: [0.05, 0.034, 0.024], top: 1.05, sole: 0.036 }, bracers: null, scarf: null, hat: null, sword: false, hook: false,
+      hair: { col: [0.2, 0.2, 0.215], style: 'bun' }, buttons: BRASS, plans: { col: HIDE, cap: BRASS, lamp: [1, 0.74, 0.34] },
+    },
+  },
   seven: {
     seed: 707,
     params: { sex: 1, age: 64, height: 1.53, build: 0.55, muscle: 0.1, skin: 0.4, legRatio: -0.35, headScale: 1.04,

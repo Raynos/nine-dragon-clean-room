@@ -8,10 +8,10 @@ export const updated = '19 December 2026';
 export const lanes = [
   { id: 'daylight', title: 'Daylight', state: 'now', to: 'plan-slice', img: 'n/look-sunny-wide.jpg',
     now: 'On the new streets and online. About 5 out of 10 against the painting.',
-    next: 'Deeper light and shade, homes with plants and clutter, better far towers, faster loading.' },
+    next: 'Homes with plants and clutter, better far towers and trees.' },
   { id: 'first-ten', title: 'Your first ten minutes, on new streets', state: 'now', to: 'play', img: 'n/new-streets-play.jpg',
     now: 'The game now runs on new streets built by hand, in daylight: one straight market road, one open square, one street to the tower. It is online. A bot plays quests 1 to 4 from start to end.',
-    next: 'A better train ride, then quest 5 in Taiping Ward.' },
+    next: 'Four spots where newcomers go wrong, then quest 5 in Taiping Ward.' },
   { id: 'taiping', title: 'Taiping Ward in grey', state: 'now', to: 'city-taiping-ward', img: 'n/taiping-day-03.jpg',
     now: 'Round 2 is in: open to the sky, in daylight, and walked both ways by a bot. It waits for its turn as quest 5.',
     next: 'Rebuilt by hand. It opens with quest 5, after Eighteen Steps.' },
@@ -257,6 +257,8 @@ export const decided = [
 
 // Newest first: [day, title, text, pictures]. Append at the top, never rewrite.
 export const diary = [
+  ['19 December', 'Can a newcomer find the way?', 'Three fresh AI viewers, who knew nothing about the game, looked at 28 places with the marker hidden and said which way they would walk. They were right 25, 24 and 25 times, or 88 in 100. The bar is 9 in 10. Most of the misses come from three spots, and those are being fixed.', ['n/strangers-05.jpg']],
+  ['19 December', 'Deeper light, and a first scene with faces', 'The picture is no longer pale: dark wet stone, real shade, warm sun. Every line in the first scene now shows a face. Loading takes about a third less time, and the train now goes where the quest sends you.', ['n/deeper-light-run.jpg', 'n/scene6.jpg']],
   ['19 December', 'Dragon Vein stands in grey', 'The one dark street in this part of the game. You follow a red pipe as thick as a house, from daylight to daylight. All six streets of the first slice are now built by hand.', ['n/dragon-vein-grey.jpg']],
   ['19 December', 'Quest 4 is in: Eighteen Steps', 'A bot plays four quests in a row, and the stutter on the way into West Market is gone. Still wrong: the train to Eighteen Steps carries you back toward the square first, and posts hide much of the view.', ['n/four-quests-run.jpg']],
   ['19 December', 'A cleaner city', 'No more rust by day, open rails, a real clock tower, tea stall and trees. The painting is above, the game below: still about 5 out of 10.', ['n/look-r17-board.jpg']],

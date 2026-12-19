@@ -40,10 +40,13 @@ export const ACTIONS: Record<HeroActionName, { windup: number; strike: number; c
   haymaker: { windup: 1, strike: 1.1, cancel: 2, dur: 2 },
   backhand: { windup: 1, strike: 1.1, cancel: 2, dur: 2 },
   slam: { windup: 1, strike: 1.12, cancel: 2, dur: 2 },
+  sweep: { windup: 1, strike: 1.1, cancel: 2, dur: 2 },
+  thrust: { windup: 1, strike: 1.06, cancel: 2, dur: 2 },
+  plunge: { windup: 1, strike: 1.1, cancel: 2, dur: 2 },
   stagger: { windup: 0.12, strike: 0.2, cancel: 1, dur: 1 },
 };
 /** how long a foe's clip takes to come in and to go out, in its own time: they begin from the carry and end in it */
-const FOE_FADE: Partial<Record<HeroActionName, [number, number]>> = { chop: [0.1, 0.25], aim: [0.12, 0.3], club: [0.1, 0.25], shove: [0.1, 0.25], stagger: [0.06, 0.3], whistle: [0.1, 0.3], haymaker: [0.1, 0.2], backhand: [0.08, 0.3], slam: [0.1, 0.3] };
+const FOE_FADE: Partial<Record<HeroActionName, [number, number]>> = { chop: [0.1, 0.25], aim: [0.12, 0.3], club: [0.1, 0.25], shove: [0.1, 0.25], stagger: [0.06, 0.3], whistle: [0.1, 0.3], haymaker: [0.1, 0.2], backhand: [0.08, 0.3], slam: [0.1, 0.3], sweep: [0.1, 0.25], thrust: [0.1, 0.25], plunge: [0.1, 0.3] };
 
 type V3 = [number, number, number];
 interface Key {
@@ -372,6 +375,47 @@ const SLAM: Key[] = [
   { t: 1.8, hips: [0.18, 0.42, 0, 0.45, 0.1, 0], chest: [0.6, 0.15, 0], head: [-0.1, 0, 0], R: { arm: [0.5, 0.12, 0.3, 0], ...FIST }, L: { arm: [0.3, 0.5, 1.1, 0], ...FIST } },
   { t: 2, e: 1.3 },
 ];
+// ---- a long knife (carry 'blade'): they begin from its guard and end in it
+const GUARD: Key['R'] = { at: [-0.14, -0.2, 0.32], blade: [0.42, 0.62, 0.66], edge: [0.3, -0.6, 0.74] }, OPEN: Key['L'] = { arm: [0.4, 0.34, 1.25, 0.3], curl: 0.2, spread: 0.5 };
+// flat, from far round on the right to far round on the left, at the height of a chest: the body unwinds under it
+const SWEEP: Key[] = [
+  { t: 0, R: GUARD, L: OPEN },
+  { t: 0.3, e: 1.2, hips: [-0.03, 0.03, -0.01, 0, -0.2, 0], chest: [0, -0.4, 0], head: [0, 0.34, 0], R: { at: [-0.46, 0.02, 0.04], blade: [-0.7, 0.18, -0.7], edge: [-0.7, 0, 0.7] }, L: { arm: [0.9, 0.1, 0.5, 0.4], curl: 0.2, spread: 0.6 } },
+  // held: the knife's flat behind the shoulder, the free hand out at you. This is what the player reads
+  { t: 0.8, hips: [-0.06, 0.05, -0.02, -0.03, -0.34, 0], chest: [-0.04, -0.72, 0], head: [0, 0.6, 0], R: { at: [-0.5, 0.05, -0.1], blade: [-0.62, 0.2, -0.76], edge: [-0.76, 0, 0.62] }, L: { arm: [1.15, 0.05, 0.3, 0.4], curl: 0.1, spread: 0.8 } },
+  { t: 1, hips: [-0.07, 0.06, -0.02, -0.04, -0.38, 0], chest: [-0.05, -0.8, 0], head: [0, 0.66, 0], R: { at: [-0.5, 0.06, -0.14], blade: [-0.56, 0.22, -0.8], edge: [-0.8, 0, 0.56] }, L: { arm: [1.2, 0.05, 0.25, 0.4], curl: 0.1, spread: 0.8 } },
+  { t: 1.05, e: 1, hips: [0.06, 0.06, 0, 0.04, 0, 0], chest: [0.06, -0.05, 0], head: [0, 0.05, 0], R: { at: [-0.16, 0, 0.6], blade: [-0.1, 0.04, 1], edge: [1, 0, 0.1] }, L: { arm: [0.3, 0.4, 0.8, 0.2], curl: 0.5 } },
+  { t: 1.1, e: 0.5, hips: [0.12, 0.08, 0.02, 0.1, 0.16, 0], chest: [0.12, 0.34, 0], head: [0, -0.26, 0], R: { at: [0.34, -0.03, 0.44], blade: [0.8, -0.02, 0.6], edge: [0.6, 0, -0.8] }, L: { arm: [-0.5, 0.5, 0.6, 0], curl: 0.6 } },
+  { t: 1.25, e: 0.8, hips: [0.13, 0.09, 0.02, 0.12, 0.2, 0], chest: [0.14, 0.42, 0], head: [0, -0.3, 0], R: { at: [0.44, -0.06, 0.26], blade: [0.97, -0.06, 0.22], edge: [0.22, 0, -0.97] }, L: { arm: [-0.6, 0.55, 0.5, 0], curl: 0.6 } },
+  // wound up the wrong way round, his right side open: the player's turn
+  { t: 1.7, hips: [0.1, 0.07, 0.02, 0.1, 0.16, 0], chest: [0.12, 0.34, 0], head: [0, -0.2, 0], R: { at: [0.4, -0.14, 0.26], blade: [0.9, -0.24, 0.36], edge: [0.36, -0.2, -0.9] }, L: { arm: [-0.3, 0.45, 0.7, 0.1], curl: 0.5 } },
+  { t: 2, e: 1.3, R: GUARD, L: OPEN },
+];
+// the point at you from the hip, the free hand measuring; then the back leg straight and everything behind the point
+const THRUST: Key[] = [
+  { t: 0, R: GUARD, L: OPEN },
+  { t: 0.3, e: 1.2, hips: [-0.06, 0.1, 0, 0.04, -0.3, 0], chest: [0.1, -0.36, 0], head: [-0.06, 0.6, 0], R: { at: [-0.3, -0.3, -0.06], blade: [0.12, 0.06, 0.99], edge: [0, -1, 0.06] }, L: { arm: [1.25, 0.05, 0.25, 0.3], curl: 0.1, spread: 0.3 } },
+  { t: 0.8, hips: [-0.1, 0.16, 0, 0.08, -0.4, 0], chest: [0.16, -0.5, 0], head: [-0.1, 0.84, 0], R: { at: [-0.33, -0.33, -0.16], blade: [0.14, 0.05, 0.99], edge: [0, -1, 0.05] }, L: { arm: [1.35, 0.02, 0.15, 0.3], curl: 0.1, spread: 0.3 } },
+  { t: 1, hips: [-0.12, 0.18, 0, 0.1, -0.44, 0], chest: [0.18, -0.54, 0], head: [-0.12, 0.9, 0], R: { at: [-0.34, -0.34, -0.2], blade: [0.15, 0.05, 0.99], edge: [0, -1, 0.05] }, L: { arm: [1.4, 0.02, 0.12, 0.3], curl: 0.1, spread: 0.3 } },
+  { t: 1.06, e: 0.5, hips: [0.26, 0.2, 0, 0.16, 0.3, 0], chest: [0.14, 0.44, 0], head: [-0.22, -0.6, 0], R: { at: [-0.12, 0.3, 0.68], blade: [0.04, 0.3, 0.95], edge: [0, -0.95, 0.3] }, L: { arm: [-0.9, 0.3, 0.2, 0], curl: 0.4 } },
+  { t: 1.25, e: 0.8, hips: [0.28, 0.22, 0, 0.18, 0.34, 0], chest: [0.16, 0.5, 0], head: [-0.24, -0.64, 0], R: { at: [-0.1, 0.3, 0.7], blade: [0.04, 0.3, 0.95], edge: [0, -0.95, 0.3] }, L: { arm: [-1.0, 0.3, 0.15, 0], curl: 0.4 } },
+  // stretched out over his front knee, a long way from his guard
+  { t: 1.7, hips: [0.22, 0.18, 0, 0.16, 0.28, 0], chest: [0.14, 0.4, 0], head: [-0.18, -0.5, 0], R: { at: [-0.1, 0.12, 0.6], blade: [0.06, 0.05, 1], edge: [0, -1, 0.05] }, L: { arm: [-0.6, 0.35, 0.4, 0], curl: 0.4 } },
+  { t: 2, e: 1.3, R: GUARD, L: OPEN },
+];
+// coming down from above: the knife in both hands over the head; then into the ground before him, on bent knees
+const PLUNGE: Key[] = [
+  { t: 0, R: GUARD, L: OPEN },
+  { t: 0.3, e: 1.2, hips: [-0.02, -0.02, 0, -0.06, 0, 0], chest: [-0.12, 0, 0], head: [0.2, 0, 0], R: { at: [-0.1, 0.5, 0.12], blade: [0, 0.8, -0.6], edge: [0, 0.6, 0.8] }, L: { at: [-0.03, 0.42, 0.13], curl: 1 } },
+  { t: 0.8, hips: [-0.04, -0.03, 0, -0.12, 0, 0], chest: [-0.26, 0, 0], head: [0.36, 0, 0], R: { at: [-0.08, 0.66, -0.02], blade: [0, 0.6, -0.8], edge: [0, 0.8, 0.6] }, L: { at: [-0.01, 0.58, -0.01], curl: 1 } },
+  { t: 1, hips: [-0.05, -0.03, 0, -0.14, 0, 0], chest: [-0.3, 0, 0], head: [0.4, 0, 0], R: { at: [-0.08, 0.7, -0.06], blade: [0, 0.54, -0.84], edge: [0, 0.84, 0.54] }, L: { at: [-0.01, 0.62, -0.05], curl: 1 } },
+  { t: 1.05, e: 1, hips: [0.06, 0.16, 0, 0.16, 0, 0], chest: [0.2, 0, 0], head: [0, 0, 0], R: { at: [-0.06, 0.2, 0.5], blade: [0, 0.2, 0.98], edge: [0, -0.98, 0.2] }, L: { at: [0.01, 0.14, 0.44], curl: 1 } },
+  { t: 1.1, e: 0.5, hips: [0.12, 0.4, 0, 0.4, 0, 0], chest: [0.56, 0, 0], head: [-0.36, 0, 0], R: { at: [-0.05, -0.3, 0.44], blade: [0, -0.56, 0.83], edge: [0, -0.83, -0.56] }, L: { at: [0.02, -0.34, 0.38], curl: 1 } },
+  { t: 1.25, e: 0.8, hips: [0.13, 0.44, 0, 0.44, 0, 0], chest: [0.6, 0, 0], head: [-0.3, 0, 0], R: { at: [-0.05, -0.34, 0.42], blade: [0, -0.62, 0.78], edge: [0, -0.78, -0.62] }, L: { at: [0.02, -0.38, 0.36], curl: 1 } },
+  // bent over it: the player's turn
+  { t: 1.75, hips: [0.1, 0.36, 0, 0.36, 0, 0], chest: [0.48, 0, 0], head: [-0.1, 0, 0], R: { at: [-0.06, -0.3, 0.4], blade: [0, -0.5, 0.87], edge: [0, -0.87, -0.5] }, L: { at: [0.02, -0.34, 0.34], curl: 1 } },
+  { t: 2, e: 1.3, R: GUARD, L: OPEN },
+];
 // knocked back: the head and chest go first, the arms after them; then bent over the hurt, and up
 const STAGGER: Key[] = [
   { t: 0 },
@@ -380,7 +424,7 @@ const STAGGER: Key[] = [
   { t: 0.62, e: 1.1, hips: [-0.1, 0.12, 0, 0.16, 0, 0], chest: [0.36, -0.1, 0], head: [0.3, 0, 0], R: { arm: [0.1, 0.25, 0.5, 0.2] }, L: { arm: [0.5, 0.1, 1.9, 0.9], curl: 0.6 } },
   { t: 1, e: 1.3 },
 ];
-const CLIPS: Record<HeroActionName, Key[]> = { chop: CHOP, aim: AIM, club: CLUB, shove: SHOVE, stagger: STAGGER, whistle: WHISTLE, haymaker: HAYMAKER, backhand: BACKHAND, slam: SLAM, shift: SHIFT, tilt: TILT, wring: WRING, sigh: SIGH, shrug: SHRUG, bounce: BOUNCE, hilt: HILT, lean: LEAN, cough: COUGH, halt: HALT, pointUp: POINT_UP, beckon: BECKON, pat: PAT, nod: NOD, slash1: SLASH1, slash2: SLASH2, slash3: SLASH3, hookFire: HOOK_FIRE, hookPull: HOOK_PULL, draw: DRAW, sheathe: [...DRAW].reverse().map((k, i, l) => ({ ...k, t: 0.46 - (k.t / 0.34) * 0.46, e: l[i - 1]?.e })), hit: HIT };
+const CLIPS: Record<HeroActionName, Key[]> = { chop: CHOP, aim: AIM, club: CLUB, shove: SHOVE, stagger: STAGGER, whistle: WHISTLE, haymaker: HAYMAKER, backhand: BACKHAND, slam: SLAM, sweep: SWEEP, thrust: THRUST, plunge: PLUNGE, shift: SHIFT, tilt: TILT, wring: WRING, sigh: SIGH, shrug: SHRUG, bounce: BOUNCE, hilt: HILT, lean: LEAN, cough: COUGH, halt: HALT, pointUp: POINT_UP, beckon: BECKON, pat: PAT, nod: NOD, slash1: SLASH1, slash2: SLASH2, slash3: SLASH3, hookFire: HOOK_FIRE, hookPull: HOOK_PULL, draw: DRAW, sheathe: [...DRAW].reverse().map((k, i, l) => ({ ...k, t: 0.46 - (k.t / 0.34) * 0.46, e: l[i - 1]?.e })), hit: HIT };
 
 const A = new Pose(), B = new Pose();
 

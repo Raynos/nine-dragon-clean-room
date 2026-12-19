@@ -31,7 +31,7 @@ describe('the first two quests on hand-built ground', () => {
       // the marker never asks for a way that is longer than the one it showed
       if (t.left > least + 4) { jumps.push(`${now}: ${least.toFixed(0)} to ${t.left.toFixed(0)} m at ${s.hero.pos.x.toFixed(0)}, ${s.hero.pos.z.toFixed(0)}`); least = t.left; }
       least = Math.min(least, t.left);
-      if (now === 'Follow the road into the square') high = Math.max(high, Math.abs(t.up));
+      if (now === 'Follow the road to the big gate') high = Math.max(high, Math.abs(t.up));
     }
     const all = log.join('\n');
     console.info(all);

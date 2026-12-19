@@ -50,7 +50,7 @@ export const COT = [-117, LOW, 24] as P3;
 
 /** where each part of the story stands (quests/places.ts) */
 export const spots: Record<string, P3> = {
-  'taiping-ward:heart': [-74, F, 69.6], 'taiping-ward:chalk-first': [-115.6, F, 62], 'taiping-ward:chalk-last': [-114.6, LOW, 24],
+  'taiping-ward:heart': [-74, F, 69.6], 'taiping-ward:plank': [PLANK.x, GATE + 0.2, 92.6], 'taiping-ward:chalk-first': [-115.6, F, 62], 'taiping-ward:chalk-last': [-114.6, LOW, 24],
   'taiping-ward:cut-through': [-98, F, 99], 'taiping-ward:laundry': [-55, F, 52.4], 'taiping-ward:drips': [-52.4, F, 89], 'taiping-ward:kitchen': [-79, F, 99],
   'taiping-ward:dentist': [-112.4, F, 83], 'taiping-ward:hall-lift': [-84, F, 60.4],
 };
@@ -76,13 +76,13 @@ const life: LifeSpot[] = [
   ...[78.6, 79.5, 87].map((z, i): LifeSpot => ({ id: id(`tooth-${i}`), at: [-115.75, F, z], facing: E, doing: 'sit', on: 'bench', group: 'teeth' })),
   ...ring(3, -103, 72, 0.62, 0.4).map((p, i): LifeSpot => ({ id: id(`talk-${i}`), at: [p.x, F, p.z], facing: p.in, doing: 'talk', group: 'talk' })),
   { id: id('shaft-1'), at: [-96, F, 57.4], facing: N, doing: 'lean', group: 'shaft' }, { id: id('shaft-2'), at: [-95, F, 57.4], facing: N, doing: 'lean', group: 'shaft', who: 'child' },
-  { id: id('wash-1'), at: [-59.4, F, 50.2], facing: N, doing: 'stand', group: 'wash', who: 'auntie' }, { id: id('wash-2'), at: [-50, F, 50], facing: N, doing: 'stand', group: 'wash-b', who: 'granny' },
+  { id: id('wash-1'), at: [-59.4, F, 50.2], facing: N, doing: 'stand', group: 'wash', who: 'auntie', always: true }, { id: id('wash-2'), at: [-50, F, 50], facing: N, doing: 'stand', group: 'wash-b', who: 'granny', always: true },
   { id: id('fortune'), at: [-46.9, F, 82], facing: W, doing: 'sit', on: 'bench', group: 'fortune', always: true, who: 'old man' }, { id: id('fortune-ask'), at: [-49.2, F, 82], facing: E, doing: 'stand', group: 'fortune' },
   // up at the Gate
   { id: id('gate-1'), at: [-57.6, GATE, 96.2], facing: N, doing: 'lean', group: 'gate', always: true }, { id: id('gate-2'), at: [-50.6, GATE, 95.6], facing: N, doing: 'lean', group: 'gate-b', who: 'child', always: true },
   ...ring(3, -56, 107, 0.85).map((p, i): LifeSpot => ({ id: id(`cards-${i}`), at: [p.x, GATE, p.z], facing: p.in, doing: 'sit', on: 'bench', seat: 0.5, group: 'cards', always: true })),
   // the chalk street and the tea over the canyon
-  { id: id('door-1'), at: [-109.4, LOW, 37], facing: W, doing: 'talk', group: 'door' }, { id: id('door-2'), at: [-110.5, LOW, 37], facing: E, doing: 'talk', group: 'door' },
+  { id: id('door-1'), at: [-109.4, LOW, 37], facing: W, doing: 'talk', group: 'door', always: true }, { id: id('door-2'), at: [-110.5, LOW, 37], facing: E, doing: 'talk', group: 'door', always: true },
   { id: id('tea-sell'), at: [-98, LOW, 27.8], facing: N, doing: 'sell', group: 'tea', always: true, dry: true }, { id: id('tea-buy'), at: [-97, LOW, 25.6], facing: S, doing: 'buy', group: 'tea' }, { id: id('canyon'), at: [-103, LOW, 18.6], facing: N, doing: 'lean', group: 'canyon', who: 'old man' },
 ];
 /** the same line with a point at least every 7 m */
@@ -90,6 +90,6 @@ const dense = (p: readonly P3[], loop: boolean): P3[] => p.flatMap((a, i): P3[] 
 const ways: LifeWay[] = [
   { id: id('court'), loop: true, who: 'strollers', people: 6, points: [[-57, F, 75.4], [-74, F, 79], [-101, F, 79], [-111.6, F, 73], [-111.6, F, 92], [-100, F, 92], [-76, F, 92], [-57.6, F, 91.6]] },
   { id: id('arcade'), loop: false, who: 'porters', people: 3, points: [[-116, F, 97], [-62, F, 97]] },
-  { id: id('stair'), loop: true, who: 'strollers', people: 4, points: [[-41.4, GATE, 98], [-41.4, GATE, 94.4], [-41.4, STAIR.mid, 77], [-41.4, STAIR.mid, 73], [-40.4, F, 55.6], [-43.8, F, 54.6], [-43.8, STAIR.mid, 73], [-43.8, STAIR.mid, 77], [-43.8, GATE, 94.4], [-43.8, GATE, 98]] },
+  { id: id('stair'), loop: true, who: 'strollers', people: 4, points: [[-41.4, GATE, 98], [-41.4, GATE, 94], [-41.4, STAIR.mid, 77], [-41.4, STAIR.mid, 73], [-41.4, F, 56], [-40.6, F, 54.8], [-43.8, F, 54.6], [-43.8, F, 56], [-43.8, STAIR.mid, 73], [-43.8, STAIR.mid, 77], [-43.8, GATE, 94], [-43.8, GATE, 98]] },
 ];
 export const LIFE: PlaceLife = { place: 'taiping-ward', spots: life, ways: ways.map((w) => ({ ...w, points: dense(w.points as P3[], w.loop) })) };
