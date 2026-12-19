@@ -297,8 +297,9 @@ export class PlaceLook {
     batch.set(chunks);
     me.batch = batch;
     me.group.add(batch.group);
-    // the phone's mirror is rough and small: it draws every home as its flat stand-in, and none of the homes themselves
-    if (phone && mirrored.length) {
+    // the mirror is wet stone with rings on it: it draws every home as its flat stand-in, and none of the homes
+    // themselves. On the desktop too: the Square's two pictures cannot be told apart, and it is 350k triangles a frame.
+    if (mirrored.length) {
       const fb = new KitBatch(look.kit);
       fb.set(mirrored);
       fb.group.name = 'flat';
@@ -338,9 +339,9 @@ export class PlaceLook {
     me.group.traverse((o) => {
       const m = o as THREE.Mesh;
       if (!m.isMesh) return;
-      // (the phone's mirror is rough and small: walls, floors and far blocks are in it, panes, boards and oddments are not)
+      // (walls, floors, set pieces and far blocks are in the mirror; panes, boards and oddments are not)
       const inst = m as THREE.InstancedMesh;
-      if (m.layers.mask === 1 && (!phone || !inst.isInstancedMesh) && !m.userData.low) m.layers.enable(MIRROR);
+      if (m.layers.mask === 1 && !inst.isInstancedMesh && !m.userData.low) m.layers.enable(MIRROR);
       if (m.castShadow) { me.blocks.push(m); if (phone) m.castShadow = false; else m.layers.enable(SHADOW); }
       else if (m.userData.veil) me.veils.push(m);
     });
@@ -461,7 +462,8 @@ export class PlaceLook {
       if (l.statics) {
         l.statics.visible = now - l.seen < 1000;
         // the phone's mirror is rough and small: of a place's fixed parts it shows those of the place one is in or beside
-        const mirror = !this.phone || (l.mid ? Math.hypot(this.heroAt.x - l.mid.x, this.heroAt.z - l.mid.z) < l.mid.r + (l.mirror ? 45 : 32) : d < 85);
+        // (the desktop's is sharp and whole: there the places within a long street's length)
+        const reach = this.phone ? 32 : 120, mirror = l.mid ? Math.hypot(this.heroAt.x - l.mid.x, this.heroAt.z - l.mid.z) < l.mid.r + reach + (l.mirror ? 13 : 0) : d < 85;
         if (mirror !== l.mirror) { l.mirror = mirror; l.statics.traverse((o) => { if (o.layers.mask & 1 && !o.userData.low) { if (mirror) o.layers.enable(MIRROR); else o.layers.disable(MIRROR); } }); }
       }
       if (now - l.seen < 1000) key += i + (l.near ? ',' : 'f,');
