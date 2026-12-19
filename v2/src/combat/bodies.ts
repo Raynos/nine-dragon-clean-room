@@ -22,9 +22,10 @@ import { kitOf, tailoring } from '../town/tailoring';
 /**
  * How many of each there are: all that Through-Tower Station can have about at once, where three yards stand a street apart
  * (toll yard 2 and 1, customs alley 1 and 1, freight lane 2 and 1 up on a roof), and a friend who is called. With fewer,
- * the yards round the corner held the bodies and the one being fought had none.
+ * the yards round the corner held the bodies and the one being fought had none. A Runner for the freight lane and one for
+ * the yard after it; and the one Red Pole there is in the first Districts.
  */
-export const POOL: Readonly<Record<GangKind, number>> = { cleaver_boy: 6, toll_shooter: 3 };
+export const POOL: Readonly<Record<GangKind, number>> = { cleaver_boy: 6, toll_shooter: 3, runner: 2, red_pole: 1 };
 /** look/kit.ts's, by value: what a phone's wet ground does not mirror */
 const LAYER_SMALL = 1;
 /** farther off than these (m) a body moves on every second frame, and on every fourth */
@@ -38,7 +39,7 @@ const FACES = {
   hurt: { shut: 0.8, browSad: 0.7, jaw: 0.5, wide: 0.5 }, down: { shut: 0.6, browSad: 0.6, jaw: 0.4 }, dead: { shut: 1, jaw: 0.35 }, fight: { browDown: 0.55, squint: 0.2 },
 } satisfies Record<string, FacePose>;
 /** which clip a blow is (hero/anim/clips.ts); what is not here is a chop, or from a gun's owner a swing of the gun */
-const CLIP: Record<string, HeroActionName> = { chop: 'chop', run_chop: 'chop', toll: 'aim', whip: 'club', shove: 'shove' };
+const CLIP: Record<string, HeroActionName> = { chop: 'chop', run_chop: 'chop', toll: 'aim', whip: 'club', shove: 'shove', whistle: 'whistle', hook: 'haymaker', backhand: 'backhand', slam: 'slam' };
 
 /** what the fight view tells a body each frame, besides the foe itself */
 export interface Shown { /** fight seconds */ now: number; /** 0..1: struck this long ago, fading */ flash: number; flashColor: THREE.Color; flashStrength: number; hero: Vec; eye: Vec; frame: number; seen: boolean }
@@ -53,10 +54,13 @@ export class FoeBody {
   private readonly shapes: Shapes | null;
   private readonly look: Vec = { x: 0, y: 0, z: 0 };
   private readonly aim: Vec = { x: 0, y: 0, z: 0 };
+  private readonly fights: boolean;
 
   constructor(readonly kind: GangKind, readonly hero: Hero, readonly tall: number) {
     this.shapes = hero.head?.geometry.morphAttributes.position ? new Shapes(hero.head) : null;
-    this.st.carry = kind === 'toll_shooter' ? 'long' : 'chopper';
+    // (what he was made holding says how he carries himself; a Runner has nothing, and no guard)
+    this.fights = !!hero.anim.carry;
+    this.st.carry = hero.anim.carry ?? undefined;
   }
   give(f: Foe): void { this.foe = f; this.lain = -1; this.age = 0; this.due = 0; this.hero.group.scale.setScalar(f.rare ? 1.08 : 1); this.hero.lit.setRGB(0, 0, 0); this.hero.group.visible = false; }
   free(): void { this.foe = null; this.lain = -1; this.hero.group.visible = false; }
@@ -80,14 +84,14 @@ export class FoeBody {
     st.grounded = f.grounded || lying;
     st.mode = lying ? 'down' : 'move';
     st.down = lying ? { t: f.stT, up: f.st === 'down' ? FOES.down - 0.55 : f.st === 'fallen' ? FOES.risesAfter - 0.55 : undefined } : null;
-    st.armed = f.awake && !lying;
+    st.armed = f.awake && !lying && this.fights;
     st.lookAt = f.awake && !lying ? Object.assign(this.look, { x: s.hero.x, y: s.hero.y + 1.5, z: s.hero.z }) : null;
     st.action = null; st.hookTarget = null;
     let face: FacePose | null = f.awake ? FACES.fight : null;
     if (lying) face = f.st === 'dead' ? FACES.dead : FACES.down;
     else if (f.st === 'stagger') { st.action = { name: 'stagger', t: Math.min(0.999, f.stT / FOES.stagger) }; face = FACES.hurt; }
     else if (act) {
-      const a = act.a, name = CLIP[a.id] ?? (a.strike === 'shot' ? 'aim' : this.kind === 'toll_shooter' ? 'club' : 'chop');
+      const a = act.a, name = CLIP[a.id] ?? (a.strike === 'shot' ? 'aim' : this.kind === 'toll_shooter' ? 'club' : this.kind === 'cleaver_boy' ? 'chop' : 'shove');
       // (the clip's clock: hero/state.ts)
       st.action = { name, t: !act.tell.struck ? tell : act.t < 0.25 ? 1 + Math.max(0, act.t) : 1.25 + Math.min(0.999, (act.t - 0.25) / Math.max(0.1, a.recover - 0.15)) * 0.75 };
       const to = act.tell.to;

@@ -36,4 +36,5 @@ export const CAST: Record<string, Role> = {
   ...NAMED,
   // the Golden Carp Boys (src/hero/gang.ts): cleaver, cleaver2 .. and shooter, shooter2
   ...Object.fromEntries(GANG.cleaver_boy.map((r, i) => [`cleaver${i ? i + 1 : ''}`, r])), ...Object.fromEntries(GANG.toll_shooter.map((r, i) => [`shooter${i ? i + 1 : ''}`, r])),
+  ...Object.fromEntries(GANG.runner.map((r, i) => [`runner${i ? i + 1 : ''}`, r])), redpole: GANG.red_pole[0],
 };

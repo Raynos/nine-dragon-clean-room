@@ -36,10 +36,14 @@ export const ACTIONS: Record<HeroActionName, { windup: number; strike: number; c
   aim: { windup: 1, strike: 1.04, cancel: 2, dur: 2 },
   club: { windup: 1, strike: 1.1, cancel: 2, dur: 2 },
   shove: { windup: 1, strike: 1.08, cancel: 2, dur: 2 },
+  whistle: { windup: 1, strike: 1.1, cancel: 2, dur: 2 },
+  haymaker: { windup: 1, strike: 1.1, cancel: 2, dur: 2 },
+  backhand: { windup: 1, strike: 1.1, cancel: 2, dur: 2 },
+  slam: { windup: 1, strike: 1.12, cancel: 2, dur: 2 },
   stagger: { windup: 0.12, strike: 0.2, cancel: 1, dur: 1 },
 };
 /** how long a foe's clip takes to come in and to go out, in its own time: they begin from the carry and end in it */
-const FOE_FADE: Partial<Record<HeroActionName, [number, number]>> = { chop: [0.1, 0.25], aim: [0.12, 0.3], club: [0.1, 0.25], shove: [0.1, 0.25], stagger: [0.06, 0.3] };
+const FOE_FADE: Partial<Record<HeroActionName, [number, number]>> = { chop: [0.1, 0.25], aim: [0.12, 0.3], club: [0.1, 0.25], shove: [0.1, 0.25], stagger: [0.06, 0.3], whistle: [0.1, 0.3], haymaker: [0.1, 0.2], backhand: [0.08, 0.3], slam: [0.1, 0.3] };
 
 type V3 = [number, number, number];
 interface Key {
@@ -320,6 +324,54 @@ const SHOVE: Key[] = [
   { t: 1.5, hips: [0.12, 0.08, 0, 0.18, 0, 0], chest: [0.26, 0, 0], head: [-0.12, 0, 0], R: { arm: [1.1, 0.15, 0.5, 0.2], curl: 0.2 }, L: { arm: [1.1, 0.15, 0.5, 0.2], curl: 0.2 } },
   { t: 2, e: 1.3 },
 ];
+// two fingers to the mouth, leaning back to fill the chest; then the whistle, bent into it, the free arm thrown up: over here
+const TWO: Hand = { curl: 0.2, thumb: 0.7, shape: [0, 0, 0.75, 0.75] };
+const WHISTLE: Key[] = [
+  { t: 0 },
+  { t: 0.25, e: 1.2, chest: [-0.05, 0, 0], R: { arm: [1.3, 0.3, 1.9, 1.0], ...TWO }, L: { arm: [0.1, 0.4, 0.5, 0], spread: 0.5 } },
+  { t: 0.5, chest: [-0.14, 0, 0], head: [-0.1, 0, 0], R: { arm: [1.8, 0.15, 2.3, 1.3], ...TWO }, L: { arm: [0.05, 0.6, 0.5, 0], spread: 0.6 } },
+  { t: 1, hips: [-0.03, 0, 0, -0.05, 0, 0], chest: [-0.22, 0, 0], head: [-0.2, 0, 0], R: { arm: [1.9, 0.15, 2.35, 1.3], ...TWO }, L: { arm: [0, 0.8, 0.4, 0], spread: 0.7 } },
+  { t: 1.1, e: 0.6, hips: [0.04, 0.03, 0, 0.06, 0, 0], chest: [0.14, 0, 0], head: [0.1, 0, 0], R: { arm: [1.8, 0.15, 2.3, 1.3], ...TWO }, L: { arm: [1.5, 0.9, 0.5, 0], spread: 0.8 } },
+  { t: 1.25, hips: [0.05, 0.03, 0, 0.07, 0, 0], chest: [0.16, 0, 0], head: [0.08, 0, 0], R: { arm: [1.75, 0.15, 2.25, 1.3], ...TWO }, L: { arm: [2.3, 0.55, 0.5, 0], spread: 0.9 } },
+  { t: 1.7, chest: [0.05, 0, 0], R: { arm: [0.6, 0.4, 1.5, 0.5], curl: 0.3 }, L: { arm: [2.0, 0.6, 1.1, 0], spread: 0.6 } },
+  { t: 2, e: 1.3 },
+];
+// a big man's right fist: far back and wide, the whole trunk wound round after it; then round at the height of a jaw
+const FIST: Hand = { curl: 1, thumb: 0.9 };
+const HAYMAKER: Key[] = [
+  { t: 0 },
+  { t: 0.35, e: 1.2, hips: [-0.04, 0.03, -0.02, -0.03, -0.3, 0], chest: [-0.05, -0.5, -0.05], head: [0, 0.4, 0], R: { arm: [-0.3, 0.7, 1.4, 0.2], ...FIST }, L: { arm: [0.8, 0.2, 1.6, 0.5], ...FIST } },
+  { t: 1, hips: [-0.08, 0.05, -0.03, -0.05, -0.45, 0], chest: [-0.1, -0.8, -0.08], head: [0, 0.65, 0], R: { arm: [-0.55, 0.95, 1.6, 0.1], ...FIST }, L: { arm: [0.95, 0.2, 1.35, 0.5], ...FIST } },
+  { t: 1.05, e: 1, hips: [0.04, 0.06, 0, 0.03, -0.05, 0], chest: [0, -0.1, 0], head: [0, 0.1, 0], R: { arm: [1.1, 1.05, 1.0, 0.5], ...FIST }, L: { arm: [0.5, 0.3, 1.8, 0.4], ...FIST } },
+  { t: 1.1, e: 0.5, hips: [0.14, 0.09, 0.02, 0.1, 0.45, 0], chest: [0.12, 0.8, 0.05], head: [0, -0.55, 0], R: { arm: [1.4, 0.3, 1.2, 0.9], ...FIST }, L: { arm: [-0.2, 0.4, 1.4, 0.2], ...FIST } },
+  { t: 1.25, e: 0.8, hips: [0.16, 0.1, 0.03, 0.12, 0.5, 0], chest: [0.16, 0.95, 0.05], head: [0, -0.6, 0], R: { arm: [1.35, 0, 1.4, 1.1], ...FIST }, L: { arm: [-0.3, 0.45, 1.3, 0.2], ...FIST } },
+  { t: 1.7, hips: [0.1, 0.07, 0.02, 0.08, 0.3, 0], chest: [0.1, 0.5, 0], head: [0, -0.3, 0], R: { arm: [0.9, 0.15, 1.5, 0.8], ...FIST }, L: { arm: [0.2, 0.3, 1.5, 0.3], ...FIST } },
+  { t: 2, e: 1.3 },
+];
+// and back the other way: the fist across by the left shoulder, then out flat to the right with the back of it
+const BACKHAND: Key[] = [
+  { t: 0 },
+  { t: 0.4, e: 1.1, hips: [0.02, 0.04, 0, 0, 0.3, 0], chest: [0.05, 0.7, 0.05], head: [0, -0.45, 0], R: { arm: [1.25, -0.2, 1.6, 1.2], ...FIST }, L: { arm: [0.2, 0.5, 1.2, 0.2], ...FIST } },
+  { t: 1, hips: [0.02, 0.05, 0, 0, 0.4, 0], chest: [0.08, 0.9, 0.06], head: [0, -0.6, 0], R: { arm: [1.3, -0.25, 1.8, 1.3], ...FIST }, L: { arm: [0, 0.6, 1.0, 0.2], ...FIST } },
+  { t: 1.05, e: 1, hips: [0.06, 0.06, 0, 0.03, 0.05, 0], chest: [0.02, 0.2, 0], head: [0, -0.1, 0], R: { arm: [1.45, 0.25, 0.8, 0.6], ...FIST }, L: { arm: [0.3, 0.4, 1.3, 0.3], ...FIST } },
+  { t: 1.1, e: 0.5, hips: [0.1, 0.07, 0, 0.06, -0.4, 0], chest: [0, -0.7, 0], head: [0, 0.5, 0], R: { arm: [1.45, 1.0, 0.15, 0], ...FIST }, L: { arm: [0.6, 0.2, 1.5, 0.4], ...FIST } },
+  { t: 1.25, e: 0.8, hips: [0.12, 0.08, 0, 0.08, -0.5, 0], chest: [0, -0.9, 0], head: [0, 0.6, 0], R: { arm: [1.3, 1.3, 0.2, 0], ...FIST }, L: { arm: [0.7, 0.2, 1.5, 0.4], ...FIST } },
+  { t: 1.7, hips: [0.06, 0.05, 0, 0.05, -0.3, 0], chest: [0.05, -0.5, 0], head: [0, 0.3, 0], R: { arm: [0.7, 0.8, 0.6, 0], ...FIST }, L: { arm: [0.5, 0.25, 1.5, 0.4], ...FIST } },
+  { t: 2, e: 1.3 },
+];
+// the fist goes up as high as it will go and stays there, the whole man stretched under it; then all of him comes down
+// with it onto one knee, and he is a long time getting up
+const SLAM: Key[] = [
+  { t: 0 },
+  { t: 0.3, e: 1.2, hips: [-0.03, -0.01, 0, -0.05, 0, 0], chest: [-0.1, -0.15, 0], head: [-0.1, 0, 0], R: { arm: [1.8, 0.35, 0.9, 0.2], ...FIST }, L: { arm: [0.5, 0.35, 1.2, 0.3], ...FIST } },
+  { t: 0.8, hips: [-0.06, -0.02, 0, -0.1, -0.1, 0], chest: [-0.25, -0.25, 0], head: [-0.2, 0.1, 0], R: { arm: [2.75, 0.3, 0.35, 0.1], ...FIST }, L: { arm: [0.3, 0.6, 0.8, 0], ...FIST } },
+  { t: 1, hips: [-0.08, -0.03, 0, -0.12, -0.12, 0], chest: [-0.3, -0.3, 0], head: [-0.22, 0.12, 0], R: { arm: [2.9, 0.25, 0.25, 0.1], ...FIST }, L: { arm: [0.25, 0.65, 0.7, 0], ...FIST } },
+  { t: 1.06, e: 1, hips: [0.1, 0.2, 0, 0.25, 0, 0], chest: [0.3, 0, 0], head: [0.1, 0, 0], R: { arm: [1.5, 0.2, 0.3, 0.1], ...FIST }, L: { arm: [0.3, 0.5, 0.9, 0], ...FIST } },
+  { t: 1.12, e: 0.5, hips: [0.2, 0.46, 0, 0.5, 0.1, 0], chest: [0.7, 0.2, 0], head: [-0.3, 0, 0], R: { arm: [0.5, 0.1, 0.15, 0], ...FIST }, L: { arm: [0.2, 0.6, 0.9, 0], ...FIST } },
+  { t: 1.25, e: 0.8, hips: [0.22, 0.5, 0, 0.55, 0.12, 0], chest: [0.75, 0.22, 0], head: [-0.25, 0, 0], R: { arm: [0.45, 0.1, 0.15, 0], ...FIST }, L: { arm: [0.2, 0.6, 1.0, 0], ...FIST } },
+  { t: 1.8, hips: [0.18, 0.42, 0, 0.45, 0.1, 0], chest: [0.6, 0.15, 0], head: [-0.1, 0, 0], R: { arm: [0.5, 0.12, 0.3, 0], ...FIST }, L: { arm: [0.3, 0.5, 1.1, 0], ...FIST } },
+  { t: 2, e: 1.3 },
+];
 // knocked back: the head and chest go first, the arms after them; then bent over the hurt, and up
 const STAGGER: Key[] = [
   { t: 0 },
@@ -328,7 +380,7 @@ const STAGGER: Key[] = [
   { t: 0.62, e: 1.1, hips: [-0.1, 0.12, 0, 0.16, 0, 0], chest: [0.36, -0.1, 0], head: [0.3, 0, 0], R: { arm: [0.1, 0.25, 0.5, 0.2] }, L: { arm: [0.5, 0.1, 1.9, 0.9], curl: 0.6 } },
   { t: 1, e: 1.3 },
 ];
-const CLIPS: Record<HeroActionName, Key[]> = { chop: CHOP, aim: AIM, club: CLUB, shove: SHOVE, stagger: STAGGER, shift: SHIFT, tilt: TILT, wring: WRING, sigh: SIGH, shrug: SHRUG, bounce: BOUNCE, hilt: HILT, lean: LEAN, cough: COUGH, halt: HALT, pointUp: POINT_UP, beckon: BECKON, pat: PAT, nod: NOD, slash1: SLASH1, slash2: SLASH2, slash3: SLASH3, hookFire: HOOK_FIRE, hookPull: HOOK_PULL, draw: DRAW, sheathe: [...DRAW].reverse().map((k, i, l) => ({ ...k, t: 0.46 - (k.t / 0.34) * 0.46, e: l[i - 1]?.e })), hit: HIT };
+const CLIPS: Record<HeroActionName, Key[]> = { chop: CHOP, aim: AIM, club: CLUB, shove: SHOVE, stagger: STAGGER, whistle: WHISTLE, haymaker: HAYMAKER, backhand: BACKHAND, slam: SLAM, shift: SHIFT, tilt: TILT, wring: WRING, sigh: SIGH, shrug: SHRUG, bounce: BOUNCE, hilt: HILT, lean: LEAN, cough: COUGH, halt: HALT, pointUp: POINT_UP, beckon: BECKON, pat: PAT, nod: NOD, slash1: SLASH1, slash2: SLASH2, slash3: SLASH3, hookFire: HOOK_FIRE, hookPull: HOOK_PULL, draw: DRAW, sheathe: [...DRAW].reverse().map((k, i, l) => ({ ...k, t: 0.46 - (k.t / 0.34) * 0.46, e: l[i - 1]?.e })), hit: HIT };
 
 const A = new Pose(), B = new Pose();
 
