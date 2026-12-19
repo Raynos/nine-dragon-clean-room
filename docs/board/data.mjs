@@ -11,7 +11,7 @@ export const lanes = [
     next: 'Less rust and grime, warmer walls, a lighter Train Street, better trees, faster loading.' },
   { id: 'first-ten', title: 'Your first ten minutes, on new streets', state: 'now', to: 'play', img: 'n/new-streets-play.jpg',
     now: 'The game now runs on new streets built by hand, in daylight: one straight market road, one open square, one street to the tower. It is online. A bot plays quests 1 and 2 from start to end.',
-    next: 'Real bodies for the enemies, now yellow capsules, and action on the way.' },
+    next: 'The last enemies that are still capsules, then the train and quest 3.' },
   { id: 'taiping', title: 'Taiping Ward in grey', state: 'next', to: 'city-taiping-ward', img: 'n/taiping-day-03.jpg',
     now: 'Round 2 is in: open to the sky, in daylight, and walked both ways by a bot. It waits for its turn as quest 5.',
     next: 'The places you see first come first.' },
@@ -257,6 +257,7 @@ export const decided = [
 
 // Newest first: [day, title, text, pictures]. Append at the top, never rewrite.
 export const diary = [
+  ['19 December', 'A thief, kites and real enemies', 'A thief takes a porter\'s parcel on the road in, and turns up again on the roofs of Train Street. Kites fly over the square and pigeons go up when you run at them. The Golden Carp Boys have real bodies, but some in the tower yard still show as capsules; that is being fixed.', ['n/thief-kites-run.jpg', 'n/carp-boys.jpg']],
   ['19 December', 'The new streets in sunlight, online', 'Real materials, wet stone, a green-roofed temple and sun through the cloth. At least 30 people in view from the gate. About 5 out of 10 against the painting: still too rusty, and Train Street is too dark.', ['n/look-sunny-wide.jpg', 'n/look-bot-run.jpg']],
   ['19 December', 'West Market stands in grey', 'Straight on from the square through the lantern arcade, with its turning sign in sight from the first step. Not in the game yet.', ['n/west-market-grey.jpg']],
   ['19 December', 'The new streets are online', 'Quests 1 and 2, from the market road to the tower, in plain colours. On the iPhone simulator it held 30 frames a second. No person has played it yet. The old maze is gone from the game.', ['n/first-ten-bot.jpg', 'n/iphone-new-streets.jpg']],
