@@ -141,6 +141,9 @@ export function dressPlace(look: Look, input: PlaceInput, o: { seed?: number; se
   return { group, chunk: chunk.chunk, count: { ...chunk.count, triangles: chunk.chunk.triangles + chunk.cells.reduce((n, c) => n + c.chunk.triangles, 0), draws: statics.children.length + batch.group.children.length } };
 }
 
+/** triangles spent on set pieces so far, by the kind of mark: for the budget's print */
+export const WEIGHT: Record<string, number> = {};
+
 /** the homes of a place are kept by the square of ground they stand on, this many metres a side (see `cells` below) */
 export const CELL = 56;
 /** homes on one square of ground: its kit modules, the same as flat stand-ins where `flat` was asked for, and its bounds */
@@ -170,7 +173,7 @@ export function dressInto(look: Look, input: PlaceInput, o: { seed?: number; fla
   const drawn = new Set<number>();
   const own = new Map<number, PlacePart[]>();
   for (const p of input.parts) if (p.mark !== undefined) { const l = own.get(p.mark); if (l) l.push(p); else own.set(p.mark, [p]); }
-  (input.marks ?? []).forEach((mk, i) => { if (o.setPiece?.(chunk, mk, own.get(i) ?? [])) { drawn.add(i); marks++; } });
+  (input.marks ?? []).forEach((mk, i) => { const t0 = chunk.triangles; if (o.setPiece?.(chunk, mk, own.get(i) ?? [])) { drawn.add(i); marks++; WEIGHT[mk.kind] = (WEIGHT[mk.kind] ?? 0) + chunk.triangles - t0; } });
 
   // ---- parts, by shade ----
   // a colour that is one of several is chosen by where the part stands, so a building is one paint from foot to roof
@@ -264,10 +267,17 @@ export function dressInto(look: Look, input: PlaceInput, o: { seed?: number; fla
         // a shop has its name on a board hung out over the street, on the storey above it
         if (shops && storey === 0 && row[i] === 's' && fr() < 0.7) {
           const id = fr.pick(BLADES), hgt = Math.min(h * 0.8, 2.3 + fr() * 0.8), wide = hgt * look.atlas.rect(id).aspect, edge = lx + (fr() < 0.5 ? -0.5 : 0.5) * bw * 0.86;
-          look.sign(cell.chunk, id, new THREE.Matrix4().multiplyMatrices(at(edge, h + 0.35 + hgt / 2, 0.3 + wide / 2), new THREE.Matrix4().makeRotationY(Math.PI / 2)), hgt, { lamp: false, depth: 0.12 });
+          const sm = new THREE.Matrix4().multiplyMatrices(at(edge, h + 0.35 + hgt / 2, 0.3 + wide / 2), new THREE.Matrix4().makeRotationY(Math.PI / 2));
+          look.sign(cell.chunk, id, sm, hgt, { lamp: false, depth: 0.12 });
+          if (cell.flat) look.sign(cell.flat, id, sm, hgt, { lamp: false, depth: 0.12 });
           cell.chunk.add('sign.bracket', new THREE.Matrix4().multiplyMatrices(at(edge, h + 0.42 + hgt, 0), new THREE.Matrix4().makeRotationY(-Math.PI / 2)), fr());
         }
-        for (const [mod, ax, ay, az] of adds) cell.chunk.add(mod, at(lx + ax * Math.min(1, bw / BAY), ly + ay * (h / ST), az), wr(), { lod: phone || w.rows.length - 1 - k >= 3 });
+        for (const [mod, ax, ay, az] of adds) {
+          const am = at(lx + ax * Math.min(1, bw / BAY), ly + ay * (h / ST), az), as = wr();
+          cell.chunk.add(mod, am, as, { lod: phone || w.rows.length - 1 - k >= 3 });
+          // (an awning is colour a street is known by: the stand-in keeps it)
+          if (mod === 'attach.awning') cell.flat?.add(mod, am, as, { lod: true });
+        }
         bays++;
       }
     });
@@ -285,7 +295,11 @@ export function dressInto(look: Look, input: PlaceInput, o: { seed?: number; fla
 }
 
 const SIGN_WIDE = ['wanhinglung', 'congee', 'herbal', 'store', 'goldsmith', 'laundry', 'barber', 'clinic', 'watch', 'hardware', 'incense'];
-const SIGN_OF: Record<string, string> = { 'auntie-seven': 'teahouse', 'bounty-wall': 'bounty', 'fook-tak': 'temple', 'dragon-vein': 'no-way' };
+/** whose board says what: by the mark's id, as the Build names it */
+const SIGN_OF: Record<string, string> = {
+  'auntie-seven': 'teahouse', 'bounty-wall': 'bounty', 'fook-tak': 'temple', 'dragon-vein': 'no-way', 'market-platform': 'west-market',
+  barber: 'barber', herbalist: 'herbalist', 'steps-station': 'steps-stop', 'station-mast': 'steps-stop', 'stair-arch': 'eighteen-steps',
+};
 /** The words on a board: by whose it is where the Build says, else one of the street's own, fitted to the board. */
 function signOn(look: Look, chunk: KitChunk, p: PlacePart, mark?: PlaceMark): void {
   const alongX = p.hx >= p.hz, wide = (alongX ? p.hx : p.hz) * 2, tall = p.hy * 2, deep = (alongX ? p.hz : p.hx) * 2;

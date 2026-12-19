@@ -405,7 +405,7 @@ export function registerModules(kit: Kit): void {
 
   kit.define('attach.awning', {
     about: 'An awning over a window or shop: corrugated tin or striped tarpaulin on a pipe frame.',
-    size: [2.6, 0.7, 1.3], variants: 3,
+    size: [2.6, 0.7, 1.3], variants: 3, lodVariants: 3,
     full: (_t, v) => {
       const w = 2.6, d = 1.3, drop = 0.55;
       const g = new Geo();
@@ -426,7 +426,7 @@ export function registerModules(kit: Kit): void {
 
   kit.define('attach.laundry', {
     about: 'A bamboo pole out of a window with the washing threaded on it.',
-    size: [0.9, 1.1, 2.3], variants: 4,
+    size: [0.9, 1.1, 2.3], variants: 4, lodVariants: 4,
     full: (_t, v) => {
       const r = rng(71 + v * 13);
       const g = new Geo();
@@ -674,7 +674,7 @@ export function registerModules(kit: Kit): void {
   // ------------------------------------------------------------------ market
   kit.define('stall', {
     about: 'A market stall, 3 by 2.2 m: pipe frame, sagging tarpaulin, counter, pots and crates, two bulbs. Front faces +z. Steam rises from the pot.',
-    size: [3.0, 2.9, 2.6], variants: 3,
+    size: [3.0, 2.9, 2.6], variants: 3, lodVariants: 3,
     lamps: [
       { x: -0.8, y: 2.05, z: 0.75, r: 1, g: 0.68, b: 0.36, power: 7, radius: 7 },
       { x: 0.8, y: 2.05, z: 0.75, r: 1, g: 0.68, b: 0.36, power: 7, radius: 7 },
@@ -747,6 +747,31 @@ export function registerModules(kit: Kit): void {
         g.hex(r.pick([0x2a5f9f, 0xa3352a, 0x3d7a4f, 0xb8962e])).surf(S.paintedMetal);
         g.box(0.56, 0.3, 0.38, -1.0 + i * 0.65, 0.15 + (i === 1 ? 0.3 : 0), 0.2 + r.range(-0.05, 0.1));
       }
+      return [{ geo: g }];
+    },
+    // the phone's stall, and a far one: the same frame, cloth, counter and wares in a tenth of the triangles
+    lod: (_t, v) => {
+      const r = rng(101 + v * 17), g = new Geo();
+      const w = 3.0, d = 2.2, hf = 2.45, hb = 2.85, ov = 0.7;
+      g.hex(C.steel).surf(S.bareMetal);
+      for (const sx of [-1, 1]) { g.box(0.05, hf, 0.05, (sx * w) / 2, hf / 2, d / 2, PY | NY); g.box(0.05, hb, 0.05, (sx * w) / 2, hb / 2, -d / 2, PY | NY); }
+      g.hex([C.tarpBlue, C.tarpRed, C.tarpGreen][v]).surf(S.cloth, true);
+      g.grid(4, 3, (u, t, o) => {
+        const z = -d / 2 - 0.15 + t * (d + 0.15 + ov);
+        const base = hb + (hf - hb) * Math.min(1, (z + d / 2) / d) - Math.max(0, z - d / 2) * 0.45;
+        o.set(-w / 2 - 0.12 + u * (w + 0.24), base - Math.sin(u * Math.PI) * Math.sin(Math.min(1, t * 1.1) * Math.PI) * 0.16 + 0.04, z);
+      }, w + 0.24, d + ov + 0.15, true);
+      g.hex(C.timber).surf(S.timber).box(w - 0.3, 0.05, 0.8, 0, 0.88, 0.55, NY);
+      g.hex(0x5c6062).surf(S.corrugated).rectZ(-w / 2 + 0.2, 0.05, w / 2 - 0.2, 0.84, 0.92);
+      g.hex(C.timberDark).surf(S.timber).box(w - 0.1, 1.5, 0.03, 0, 1.2, -d / 2 + 0.05, NZ);
+      g.box(w - 0.2, 0.04, 0.4, 0, 1.3, -d / 2 + 0.3, NY);
+      g.hex(0x8d9194).surf(S.bareMetal).cyl(0.26, 0.3, 0.3, 6, -0.7, 0.905, 0.45, 'y', true);
+      g.hex(C.bamboo).surf(S.timber).cyl(0.24, 0.24, 0.3, 7, 0.1, 0.905, 0.5, 'y', true);
+      // wares: a heap of fruit, a tray of greens, jars on the shelf
+      g.hex(r.pick([0xe07a16, 0xc8321e, 0xd9b12e])).surf(S.paintedMetal).blob(0.2, -0.1, 0.99, 0.86, 5, 3, 0.6, 0.2, r());
+      g.hex(0x4f8a2c).surf(S.foliage).box(0.56, 0.1, 0.36, 0.85, 0.98, 0.75, NY);
+      for (let i = 0; i < 3; i++) g.hex(r.pick([0x6a4a2a, 0x8a2a1a, 0x4a5a3a])).surf(S.tile).box(0.14, 0.2, 0.14, -0.9 + i * 0.8, 1.42, -d / 2 + 0.3, NY);
+      for (let i = 0; i < 3; i++) g.hex(r.pick([0x2a5f9f, 0xa3352a, 0x3d7a4f, 0xb8962e])).surf(S.paintedMetal).box(0.56, 0.3, 0.38, -1.0 + i * 0.75, 0.15, 0.25, NY);
       return [{ geo: g }];
     },
   });

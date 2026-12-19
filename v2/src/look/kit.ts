@@ -50,6 +50,8 @@ export interface AddOpts {
   variant?: number;
   /** scale the module's lamps (0 = switched off) */
   lampScale?: number;
+  /** with `lod`: the stand-in is all this tier draws of a near thing, so its lamps and steam stay */
+  keep?: boolean;
   /**
    * What hangs over a bay's wall and shades it (surface.ts): 1 the slab of a balcony over the storey, 2 the bay's
    * own awning, 3 the roof's edge. It rides in the whole part of the instance's seed: no attribute of its own.
@@ -152,11 +154,11 @@ export class KitChunk {
     }
     const s = this.kit.sinks;
     const ls = o?.lampScale ?? 1;
-    if (def.lamps && s.lamp && ls > 0 && !o?.lod) for (const l of def.lamps) {
+    if (def.lamps && s.lamp && ls > 0 && (!o?.lod || o.keep)) for (const l of def.lamps) {
       _v.set(l.x, l.y, l.z).applyMatrix4(m);
       s.lamp({ ...l, x: _v.x, y: _v.y, z: _v.z, power: l.power * ls, flicker: l.flicker ? seed + 0.01 : 0 });
     }
-    if (def.steam && s.steam && !o?.lod) for (const e of def.steam) {
+    if (def.steam && s.steam && (!o?.lod || o.keep)) for (const e of def.steam) {
       _v.set(e[0], e[1], e[2]).applyMatrix4(m);
       s.steam(_v.x, _v.y, _v.z, e[3]);
     }

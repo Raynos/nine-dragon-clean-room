@@ -12,7 +12,7 @@ import { Geo, S } from './geo';
 import { KitBatch } from './kit';
 import { OPEN, applyLight } from './day';
 import { farCity, type FarMark, type FarWall } from './far';
-import { dressInto, shadeHex, type HomeCell, type PlaceInput, type PlaceMark, type PlacePart } from './place';
+import { dressInto, shadeHex, WEIGHT, type HomeCell, type PlaceInput, type PlaceMark, type PlacePart } from './place';
 import { bountyWall, lanternString, paifang, temple } from './sets';
 import { bench, booth, clockTower, dragonPost, handCart, portal, postClock, railBeam, railPier, teaStall, tree } from './pieces';
 import { makeShellMaterial } from './shell';
@@ -111,7 +111,7 @@ export function setPiece(look: Look, chunk: KitChunk, m: PlaceMark, parts: reado
     look.sign(chunk, 'station', xform(x, y, z + 0.2, m.yaw), Math.min(s[1] * 0.92, (s[0] * 0.94) / r.aspect), { lamp: false, depth: 0.34 });
     return true;
   }
-  if (m.kind === 'stall') { chunk.add('stall', xform(x, y, z, m.yaw), seed); return true; }
+  if (m.kind === 'stall') { chunk.add('stall', xform(x, y, z, m.yaw), seed, { lod: look.tier.name === 'phone', keep: true }); return true; }
   if (m.kind === 'bounty-wall') { bountyWall(look, chunk, x, y, z, m.yaw); return true; }
   if (m.kind === 'lamp-post') { chunk.add('lamp.post', xform(x, y, z, m.yaw), seed); return true; }
   return false;
@@ -134,7 +134,7 @@ export class PlaceLook {
   private veils: THREE.Mesh[] = [];
   private groundY = 0;
   /** the kit's modules by where they stand: a place's own (its box is the place's) and its homes a square of ground at a time */
-  private lots: { chunk: KitChunk; box: THREE.Box3; seen: number }[] = [];
+  private lots: { chunk: KitChunk; flat: KitChunk | null; near: boolean; box: THREE.Box3; seen: number }[] = [];
   private batch: KitBatch | null = null;
   private shown = '';
   /** the hero's body once it is known: the one walker in the sun's near shadow */
@@ -180,8 +180,8 @@ export class PlaceLook {
       const d = dressInto(look, b, { flat: phone, setPiece: (chunk, mark, parts) => setPiece(look, chunk, mark, parts) });
       const box = new THREE.Box3();
       for (const f of b.parts) if (!f.ghost) { const r = f.rot ? Math.hypot(f.hx, f.hy, f.hz) : 0; box.expandByPoint(new THREE.Vector3(f.x - (r || f.hx), f.y - (r || f.hy), f.z - (r || f.hz))); box.expandByPoint(new THREE.Vector3(f.x + (r || f.hx), f.y + (r || f.hy), f.z + (r || f.hz))); }
-      me.lots.push({ chunk: d.chunk, box, seen: 0 });
-      for (const c of d.cells as HomeCell[]) { me.lots.push({ chunk: c.chunk, box: c.box, seen: 0 }); if (c.flat) flats.push(c.flat); me.count.triangles += c.chunk.triangles; }
+      me.lots.push({ chunk: d.chunk, flat: null, near: true, box, seen: 0 });
+      for (const c of d.cells as HomeCell[]) { me.lots.push({ chunk: c.chunk, flat: c.flat, near: true, box: c.box, seen: 0 }); if (c.flat) flats.push(c.flat); me.count.triangles += c.chunk.triangles; }
       me.group.add(d.chunk.buildStatics());
       me.count.parts += d.count.parts; me.count.bays += d.count.bays; me.count.marks += d.count.marks; me.count.triangles += d.chunk.triangles;
     }
@@ -190,6 +190,8 @@ export class PlaceLook {
     // every module of every place in one batch, all of it to begin with: each part is then made, and its shader built,
     // before play. In play only the lots in sight are written into it (see())
     const batch = new KitBatch(look.kit);
+    // (first with the far stand-ins as well, so that each part has room for whichever of the two a lot shows)
+    if (flats.length) batch.set([...chunks, ...flats]);
     batch.set(chunks);
     me.batch = batch;
     me.group.add(batch.group);
@@ -315,6 +317,7 @@ export class PlaceLook {
     me.count.ms = performance.now() - t0;
     p.done?.(1);
     (window as any).__placed = me;
+    (window as any).__weight = WEIGHT;
     return me;
   }
 
@@ -347,12 +350,15 @@ export class PlaceLook {
     for (let i = 0; i < this.lots.length; i++) {
       const l = this.lots[i];
       under.min.set(l.box.min.x, 2 * y0 - l.box.max.y, l.box.min.z); under.max.set(l.box.max.x, 2 * y0 - l.box.min.y, l.box.max.z);
-      if (f.intersectsBox(l.box) || f.intersectsBox(under) || l.box.distanceToPoint(this.heroAt) < 60) l.seen = now;
-      if (now - l.seen < 1000) key += i + ',';
+      const d = l.box.distanceToPoint(this.heroAt);
+      if (f.intersectsBox(l.box) || f.intersectsBox(under) || d < 60) l.seen = now;
+      // on the phone a square of homes far from the hero is its flat stand-ins
+      if (l.flat) l.near = d < (l.near ? 105 : 90);
+      if (now - l.seen < 1000) key += i + (l.near ? ',' : 'f,');
     }
     if (key === this.shown) return;
     this.shown = key;
-    this.batch.set(this.lots.filter((l) => now - l.seen < 1000).map((l) => l.chunk));
+    this.batch.set(this.lots.filter((l) => now - l.seen < 1000).map((l) => (l.near || !l.flat ? l.chunk : l.flat)));
   }
   private static frustum = new THREE.Frustum();
   private static m4 = new THREE.Matrix4();
