@@ -5,8 +5,9 @@ import { HandCity } from '../../src/ground/city';
 import { FlatNav } from '../../src/ground/flat-nav';
 import { SUNNY } from '../../src/ground/sunny';
 import type { P3 } from '../../src/places/build';
+import { BLIND, say, sight, type Stretch } from '../ground/sight';
 import { place } from '../../src/places/west-market/layout';
-import { rampAt, ROUNDS, spots } from '../../src/places/west-market/plan';
+import { LIFE, rampAt, ROUNDS, spots } from '../../src/places/west-market/plan';
 
 const V = (p: P3): { x: number; y: number; z: number } => ({ x: p[0], y: p[1], z: p[2] });
 let city: HandCity, nav: FlatNav;
@@ -20,6 +21,25 @@ describe('West Market', () => {
   it('is walked to from the Square, and every part of it from its heart and back, with no drop', () => {
     const square = city.pointOf('dragon-gate-square:heart')!, h = spots['west-market:heart'], list = [['the Square', [square.x, square.y, square.z] as P3], ...Object.entries(spots)] as [string, P3][], far = list.map(([n, p]) => `${n} ${way(h, p).toFixed(0)} ${way(p, h).toFixed(0)}`);
     console.log(far.join('\n')); expect(far.filter((l) => l.includes('Inf'))).toEqual([]);
+  });
+  it('shows the player each next thing of quest 3 with the marker hidden', () => {
+    const list: Stretch[] = [
+      { from: 'west-market:station', to: 'west-market:heart', what: 'Yee under her lanterns, from the platform', built: { near: 7, up: [1.5, 8] } },
+      { from: 'west-market:heart', to: 'west-market:rent-street', what: 'the rent collector' },
+      { from: 'west-market:rent-street', to: 'west-market:quiet-height', what: 'the bare arm at the quiet end', built: { near: 4, up: [0.5, 4] } },
+      { from: 'dragon-gate-square:heart', to: 'west-market:heart', what: 'the market, from the Square', built: { near: 24, up: [3, 11] } },
+    ], seen = list.map((s) => sight(city, nav, s));
+    for (const s of seen) console.log(say(s)); expect(seen.filter((s) => !s.walk || !s.atStart || s.blind > BLIND).map(say)).toEqual([]);
+  });
+  it('stands everybody on a floor, and keeps their ways clear', () => {
+    const behind = ['sell', 'cook', 'lean'], bad = LIFE.spots.filter((s) => { const q = nav.nearest(V(s.at as P3), behind.includes(s.doing) ? 2.5 : 0.8); return !q || Math.abs(q.y - s.at[1]) > 0.3; }).map((s) => `${s.id} ${s.at.map((v) => v.toFixed(1))}`);
+    for (const w of LIFE.ways) w.points.forEach((p, i) => { const c = w.points[(i + 1) % w.points.length]; if ((i + 1 < w.points.length || w.loop) && !nav.lineClear(V(p as P3), V(c as P3))) bad.push(`${w.id} ${p.map((v) => v.toFixed(1))} to ${c.map((v) => v.toFixed(1))}`); });
+    expect(bad).toEqual([]);
+  });
+  it('has no bare paving to cross: something within 10 m wherever you can stand', () => {
+    const things = place.build().parts.filter((p) => !p.ghost && p.y + p.hy > 262.4 && p.y - p.hy < 263.5), bad: string[] = [];
+    for (let x = -237; x < -145; x += 2) for (let z = -19; z < 84; z += 2) { const q = nav.nearest({ x, y: 262, z }, 0.5); if (!q || Math.abs(q.y - 262) > 0.2) continue; const d = Math.min(...things.map((p) => { const r = p.rot ? Math.hypot(p.hx, p.hz) : 0; return r ? Math.hypot(p.x - x, p.z - z) - Math.min(p.hx, p.hz) : Math.hypot(Math.max(0, Math.abs(p.x - x) - p.hx), Math.max(0, Math.abs(p.z - z) - p.hz)); })); if (d > 10) bad.push(`${x} ${z}: ${d.toFixed(1)}`); }
+    expect(bad).toEqual([]);
   });
   it('can be driven up the ramp from the street to the terrace', () => {
     const pts: P3[] = [[-180, 262, 57], ...Array.from({ length: 19 }, (_, i) => rampAt((i / 18) * ROUNDS)), [-163, 274, 22], [-157, 274, 18]];
