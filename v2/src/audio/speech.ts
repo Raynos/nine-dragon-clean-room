@@ -1,7 +1,9 @@
 // The spoken lines. The caller says, once a frame, which lines are on and how far into each it is; this makes
 // the sound agree. So a pause, a skip, a jump in time, a death and a phone call all need no case of their own.
 import { quiet } from './voice';
+import { pipe, tailOf, type Pipe } from './through';
 import type { Vec3 } from './types';
+import type { Through } from './voices/lines';
 
 export interface Speaking {
   /** one per utterance: the same key is the same sound going on */
@@ -14,11 +16,15 @@ export interface Speaking {
   at: Vec3 | null;
   /** the story's own line: heard over everything, from any distance. Else street talk: it fades with distance */
   main: boolean;
+  /** a speaker, a helmet, a mask; none: plain air */
+  through?: Through;
+  /** when it goes, it goes at once: a speaker that fails, not somebody who stops */
+  breaks?: boolean;
 }
 /** what distance and side do to a sound */
 export interface Placed { gain: number; pan: number; lp: number }
 
-interface Live { key: string; src: AudioBufferSourceNode; out: GainNode; lp: BiquadFilterNode; pan: StereoPannerNode | null; from: number; offset: number; main: boolean; p: Placed }
+interface Live { key: string; src: AudioBufferSourceNode; out: GainNode; lp: BiquadFilterNode; pan: StereoPannerNode | null; from: number; offset: number; main: boolean; p: Placed; pipe: Pipe | null; s: Speaking }
 
 /** sound and scene may part this far (s) before the sound is started again in the right place */
 export const DRIFT = 0.1;
@@ -43,7 +49,7 @@ export class SpeechDesk {
     want.sort((a, b) => Number(b.s.main) - Number(a.s.main) || b.p.gain - a.p.gain);
     want.length = Math.min(want.length, this.cap);
     const keep = new Set(want.map((x) => x.s.key));
-    for (const [key, l] of this.live) if (!keep.has(key)) this.end(l, now, 0.05);
+    for (const [key, l] of this.live) if (!keep.has(key)) this.end(l, now, l.s.breaks ? 0.0015 : 0.05, running ? tailOf(l.s.through) : 0);
     for (const { s, p } of want) {
       const l = this.live.get(s.key);
       if (l && Math.abs(l.offset + (now - l.from) - s.t) <= DRIFT) {
@@ -65,23 +71,30 @@ export class SpeechDesk {
     src.buffer = s.buf;
     lp.type = 'lowpass'; lp.frequency.value = p.lp || OPEN;
     const pan = typeof ctx.createStereoPanner === 'function' ? ctx.createStereoPanner() : null;
-    src.connect(lp); lp.connect(out);
-    if (pan) { pan.pan.value = p.pan; out.connect(pan); pan.connect(this.bus); } else out.connect(this.bus);
+    const way = s.through ? pipe(ctx, s.through) : null, end = pan ?? this.bus;
+    src.connect(lp);
+    if (way) { lp.connect(way.in); way.out.connect(out); } else lp.connect(out);
+    out.connect(end);
+    if (way?.hall) { out.connect(way.hall.in); way.hall.out.connect(end); }
+    if (pan) { pan.pan.value = p.pan; pan.connect(this.bus); }
     // from its first sample a clip starts as it is; from the middle it needs a moment to come in
     const cut = s.t > 0.02;
     out.gain.value = cut ? 0 : p.gain;
     if (cut) out.gain.setTargetAtTime(p.gain, now, 0.01);
     src.start(now, Math.max(0, s.t));
-    this.live.set(s.key, { key: s.key, src, out, lp, pan, from: now, offset: s.t, main: s.main, p });
+    this.live.set(s.key, { key: s.key, src, out, lp, pan, from: now, offset: s.t, main: s.main, p, pipe: way, s });
   }
-  private end(l: Live, now: number, tc: number): void {
+  /** `tail`: how long its hall may ring on; not while the game stands still */
+  private end(l: Live, now: number, tc: number, tail = 0): void {
     if (this.live.get(l.key) === l) this.live.delete(l.key);
     quiet(() => l.out.gain.setTargetAtTime(0, now, tc));
     quiet(() => l.src.stop(now + tc * 5));
-    this.dying.push({ l, at: now + tc * 5 + 0.05 });
+    const hall = l.pipe?.hall;
+    if (hall && !tail) quiet(() => hall.out.gain.setTargetAtTime(0, now, tc));
+    this.dying.push({ l, at: now + Math.max(tail, tc * 5) + 0.05 });
   }
   private drop(l: Live): void {
-    for (const n of [l.src, l.lp, l.out, l.pan]) if (n) quiet(() => n.disconnect());
+    for (const n of [l.src, l.lp, l.out, l.pan, ...(l.pipe?.nodes ?? [])]) if (n) quiet(() => n.disconnect());
     l.src.buffer = null; // (Safari keeps a buffer alive as long as its source)
   }
 }

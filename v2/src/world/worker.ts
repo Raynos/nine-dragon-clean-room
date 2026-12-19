@@ -8,12 +8,12 @@ export type Ask = { id: CellId; state: keyof typeof STORY; far: boolean };
 export type Answer = { id: CellId; far: false; cell: LiveCell; ms: number } | { id: CellId; far: true; mesh: CellMesh; ms: number };
 
 const scope = globalThis as unknown as { onmessage: (e: MessageEvent<Ask>) => void; postMessage(m: Answer, move: Transferable[]): void };
-let city: City | null = null;
+// (at once: the page is still loading)
+const city = new City(PLAN);
 const buffers = (m: CellMesh): Transferable[] => [m.pos.buffer, m.normal.buffer, m.tint.buffer, m.idx.buffer] as Transferable[];
 
 scope.onmessage = ({ data }) => {
   const from = performance.now();
-  city ??= new City(PLAN);
   if (data.far) {
     const mesh = city.far(data.id);
     scope.postMessage({ id: data.id, far: true, mesh, ms: performance.now() - from }, buffers(mesh));

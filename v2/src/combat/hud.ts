@@ -21,6 +21,7 @@ const CSS = `
 #arena .edge { position: absolute; left: 0; top: 0; width: 0; height: 0; border: 13px solid transparent; border-bottom: 24px solid #ff5a1f; border-top: 0; margin: -12px -13px; }
 #arena .hurt { position: absolute; inset: 0; box-shadow: inset 0 0 110px 20px #c8281a; opacity: 0; }
 #arena .down { position: absolute; left: 8%; right: 8%; top: 30%; text-align: center; font-size: 26px; }
+#arena.bare .bars { display: none; }
 @media (orientation: landscape) { #arena .say { top: calc(var(--safe-top) + 12px); max-width: 34%; } #arena .wave { min-height: 0; } #arena .bars { width: 250px; } }`;
 
 export class ArenaHud {
@@ -36,11 +37,13 @@ export class ArenaHud {
   private hurtT = 0;
   private v = new THREE.Vector3();
 
-  constructor(private fight: Fight, private camera: THREE.PerspectiveCamera) {
+  /** `bare`: only the fight's own signs, with the game's HUD for the rest */
+  constructor(private fight: Fight, private camera: THREE.PerspectiveCamera, bare = false) {
     const style = document.createElement('style');
     style.textContent = CSS;
     document.head.append(style);
     this.root.id = 'arena';
+    this.root.classList.toggle('bare', bare);
     this.root.innerHTML = '<div class="hurt"></div><div class="bars"><div class="wave"></div><div class="bar"><i></i></div><div class="bar st"><i></i></div><div class="arm"></div></div><div class="say"></div><div class="cross"><i></i></div><div class="down"></div>';
     document.body.append(this.root);
     const $ = (s: string) => this.root.querySelector<HTMLElement>(s)!;

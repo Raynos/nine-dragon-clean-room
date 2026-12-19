@@ -10,6 +10,7 @@ import type { SpringCamera } from '../actors/camera';
 import type { Controls, Mover } from '../actors/mover';
 import type { Speaking } from '../audio/speech';
 import type { MusicMood, SfxId } from '../audio/types';
+import { sampleMouth } from '../hero/anim/lipsync';
 import { lengthOf, takesOf, wordsOf } from '../audio/voices/files';
 import { LINES, type LineId } from '../audio/voices/lines';
 import type { Shelf, TakeKey } from '../audio/voices/shelf';
@@ -373,9 +374,9 @@ export class ScenePlayer {
       for (const who of Object.keys(run.data.cast)) {
         const a = { ...run.score.actor(who, t, live), talk: 0 };
         if (a.line) {
-          const track = this.w.shelf?.get(a.line.key)?.track;
-          // no baked track (yet): the jaw goes to the beat of speech (hero/anim/face.ts)
-          if (track) Object.assign(a.face, mouthAt(track, a.line.t - late, mouthPose())); else a.talk = 0.6;
+          const clip = this.w.shelf?.get(a.line.key), at = a.line.t - late;
+          // no baked track: what the sound itself tells. Not even a sound: the jaw goes to the beat of speech (hero/anim/face.ts)
+          if (clip?.track) Object.assign(a.face, mouthAt(clip.track, at, mouthPose())); else if (clip?.heard) sampleMouth(clip.heard, at, a.face); else a.talk = 0.6;
         }
         out.set(run === this.main ? who : `${run.data.id}/${who}`, a);
       }
@@ -387,7 +388,7 @@ export class ScenePlayer {
   speaking(): Speaking[] {
     return this.runs.flatMap((run) => {
       const live = this.live(run);
-      return run.score.lines.filter((l) => l.t <= run.t && run.t < l.end).map((l) => ({ key: `${run.data.id}/${l.id}`, buf: this.w.shelf?.get(l.key)?.buf ?? null, t: run.t - l.t, at: run.score.point(`${l.who}:eyes`, run.t, live), main: l.line.kind === 'story' }));
+      return run.score.lines.filter((l) => l.t <= run.t && run.t < l.end).map((l) => ({ key: `${run.data.id}/${l.id}`, buf: this.w.shelf?.get(l.key)?.buf ?? null, t: run.t - l.t, at: run.score.point(`${l.who}:eyes`, run.t, live), main: l.line.kind === 'story', through: l.line.through, breaks: l.line.breaks }));
     });
   }
   /** the same, for the subtitles */

@@ -28,7 +28,7 @@ const rad = (deg: number) => (deg / 360) * TAU;
 
 export class Fighter {
   hp: number;
-  readonly maxHp: number;
+  maxHp: number;
   melee: 'jian' | 'butterfly' = 'jian';
   /** which hand is up: melee is played in third person, ranged in first */
   drawn: 'melee' | 'ranged' = 'melee';
@@ -66,7 +66,7 @@ export class Fighter {
   private quiet = 0;
   private spread = 0;
 
-  constructor(private readonly fight: Fight, readonly hero: Mover, readonly level: number, readonly tier: number) {
+  constructor(private readonly fight: Fight, readonly hero: Mover, public level: number, public tier: number) {
     this.hp = this.maxHp = heroHp(level);
     hero.moreHooks = (eye) => this.foeHooks(eye);
   }
@@ -471,6 +471,13 @@ export class Fighter {
     const t = 0.34;
     this.shove = { x: (dx / d) * (way / t), z: (dz / d) * (way / t), t };
     this.flinch = Math.max(this.flinch, t);
+  }
+  /** a level gained, or a blade honed: more of everything, and a level closes every wound */
+  grow(level: number, tier: number): void {
+    const up = level > this.level;
+    this.level = level; this.tier = tier; this.maxHp = heroHp(level);
+    if (up && this.alive) this.hp = this.maxHp;
+    this.hp = Math.min(this.hp, this.maxHp);
   }
   revive(): void {
     this.hp = this.maxHp; this.alive = true; this.act = null; this.plunge = null; this.shove = null;

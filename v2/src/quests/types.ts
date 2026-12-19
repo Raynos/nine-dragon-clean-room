@@ -1,0 +1,66 @@
+// What a quest is, as data. Places are names (game/where.ts), never numbers; people are ids; every word anybody
+// says is a line's id. The engine (log.ts) knows the goals below and nothing about any one quest.
+import type { DistrictId } from '../city/types';
+import type { Where } from '../game/where';
+import type { PersonId } from './people';
+import type { QuestLineId } from './lines';
+import type { SideLineId } from './side-lines';
+import type { LineId } from '../audio/voices/lines';
+
+/** a quest's own line, or one a cutscene already has */
+export type LineRef = QuestLineId | SideLineId | LineId;
+/** the things a courier can be given to carry */
+export type Item = 'crowbar' | 'lantern' | 'kitten' | 'dumplings' | 'left shoe' | 'right shoe' | 'letter';
+export type SceneId = 'arrival' | 'dont-go-up-there' | 'plumb-line' | 'lift-sticks';
+export type Move = 'hook' | 'dodge' | 'double jump' | 'sprint' | 'glide' | 'climb' | 'drop' | 'ride';
+
+/** one thing the Courier may answer, and what comes of it */
+export interface Choice { say: LineRef; then?: readonly LineRef[]; flag?: string }
+export type Beat = LineRef | { choose: readonly Choice[] };
+
+export type Goal =
+  /** be there. `brisk`: in this many seconds there is something extra in it; late is never a failure */
+  | { do: 'go'; at: Where; near?: number; brisk?: number }
+  | { do: 'talk'; to: PersonId; say: readonly Beat[] }
+  /** stand there and press, or hold for `hold` seconds */
+  | { do: 'use'; at: Where; verb: string; hold?: number; read?: string }
+  /** clear a den (game/dens.ts). `taunt`: said as they come */
+  | { do: 'fight'; den: string; taunt?: LineRef }
+  /** bring what is in your hands */
+  | { do: 'carry'; to: Where; verb: string }
+  /** by that line to that station; walking there is as good */
+  | { do: 'ride'; line: 'monorail' | 'throat-lift'; to: string }
+  /** throw the hook, anywhere, and land */
+  | { do: 'hook' }
+  /** be as high as that place, somewhere over it or near it */
+  | { do: 'height'; as: Where }
+  /** stay there a while. Nothing else */
+  | { do: 'look'; at: Where; secs: number }
+  /** a cutscene: raised when the hero comes to `at`, waited for. `say`: its lines, for as long as nobody plays it */
+  | { do: 'scene'; id: SceneId; at?: Where; say: readonly LineRef[] };
+
+export interface Step {
+  /** what the player is told, in a few words */
+  text: string;
+  goal: Goal;
+  /** said as the step begins, without stopping anybody */
+  start?: readonly LineRef[];
+  /** and as it ends */
+  end?: readonly LineRef[];
+  /** put into the hero's hands when it ends, or taken out of them */
+  gives?: Item; takes?: Item;
+  /** who goes where as it begins; they stay there after */
+  cast?: Partial<Record<PersonId, Where>>;
+  /** put up for good when it ends: a lantern, a changed greeting */
+  flag?: string;
+}
+export interface Quest {
+  id: string; name: string; main?: boolean;
+  district: DistrictId; level: number;
+  /** quests that come first, by id */
+  after?: readonly string[];
+  /** the way of moving it teaches or stretches */
+  teaches?: Move;
+  steps: readonly Step[];
+  xp: number; coins: number;
+}

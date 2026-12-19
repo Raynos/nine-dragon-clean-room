@@ -83,6 +83,16 @@ describe('audio engine', () => {
     expect(e.stats().ambience).toBe('roofs');
   });
 
+  it('no layer of any sound is absurdly loud: a strength and a pitch are both plain numbers, and swapping them is easy', async () => {
+    const { SFX_IDS } = await import('../../src/audio/engine');
+    const { S } = await import('../../src/audio/synth');
+    const { e, run } = await freshEngine(), real = S.prototype.env, loud: string[] = [];
+    let now = '';
+    S.prototype.env = function (g, t, a, peak, ...rest) { if (!(peak <= 20)) loud.push(`${now} ${peak}`); return real.call(this, g, t, a, peak, ...rest); };
+    try { for (const id of SFX_IDS) { now = id; e.play(id); run(0.05); } } finally { S.prototype.env = real; }
+    expect(loud).toEqual([]);
+  });
+
   it('plays every SfxId with bounded voices', async () => {
     const { SFX_IDS } = await import('../../src/audio/engine');
     const { e, run } = await freshEngine();
@@ -312,6 +322,21 @@ describe('speech', () => {
     e.speech([talk('far', 9), talk('near', 2), talk('mid', 5), talk('farther', 12), talk('story', 30, true)]);
     expect(e.stats().speech).toBe(3);
     expect(ctx.started.slice(n0).map((s) => Math.round((s as FakeBufSrc).buffer!.duration) - 5)).toEqual([30, 2, 5]);
+  });
+
+  it('a speaker, a helmet and a mask come and go without a trace; only a hall rings on, and not into a pause', async () => {
+    const { e, run } = await freshEngine(), base = count.live, buf = clip(1);
+    for (const through of ['speaker', 'helmet', 'mask'] as const) for (const pause of [false, true]) {
+      let t = 0;
+      run(0.5, 1 / 30, () => e.speech([{ key: 'a', buf, t: (t += 1 / 30), at: here, main: true, through, breaks: true }]));
+      expect(count.live).toBeGreaterThan(base + 6);
+      run(0.5, 1 / 30, () => e.speech([], !pause));
+      const ringing = count.live > base;
+      expect(ringing, `${through} ${pause}`).toBe(through === 'speaker' && !pause);
+      run(2, 1 / 30, () => e.speech([]));
+      expect(count.live).toBe(base);
+    }
+    expect(errors).toEqual([]);
   });
 
   it('a line whose file is not there costs nothing', async () => {

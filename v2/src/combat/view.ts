@@ -95,7 +95,7 @@ export class FightView {
   private sparks: { mesh: THREE.Mesh; left: number }[] = [];
   private flash = new Map<Foe, number>();
 
-  constructor(private scene: THREE.Scene, private camera: THREE.PerspectiveCamera, private fight: Fight, arena: Arena) {
+  constructor(private scene: THREE.Scene, private camera: THREE.PerspectiveCamera, private fight: Fight, arena: Pick<Arena, 'wet'>) {
     // stripes 30 cm wide, the same way everywhere
     this.striped.opacityNode = step(float(0.5), fract(positionWorld.x.add(positionWorld.z).mul(1.2))).mul(0.42).add(0.2);
     const wet = new THREE.MeshStandardNodeMaterial({ color: 0x28333e, roughness: 0.12, metalness: 0.1, transparent: true, opacity: 0.72, depthWrite: false });

@@ -124,7 +124,9 @@ reports are in.
   voiced lines, eight shots, both screen shapes; live at
   `/hero/?scene=1` on the phone link. Staging and light hold up;
   bodies, hair and faces do not yet, so that lane loops on people
-  before any new scene.
+  before any new scene. It is a first pass (Jake): scene, background,
+  animation and models all stay in the look loop, scored each round,
+  and it moves into the real square once that is dressed.
 - **Look rounds 7 to 10 merged** (`e3b5c03`): own scores 5.5 to 7 out of
   10 against a bar of 8. One city cell is dressed at
   `/v2/?city=1&dress=1`; next the whole view from the square, with the
@@ -157,6 +159,41 @@ reports are in.
   and a small HUD (Opus, combat); the whole view from the square,
   dressed, with the Courier in it (Fable, look); better people for the
   first cutscene (Fable, Courier).
+
+**Play it:** https://raynos.github.io/nine-dragon-clean-room/ is rebuilt
+on every push to main that touches `v2/` (Jake's go, 2026-12-18: "early
+and often"). So main must always play: a part that is not fit to show
+stays off the start page (`v2/site/index.html`), not off main.
+
+### First slice checklist (levels 1 to 6)
+
+The slice is the priority (Jake, 2026-12-18); the first cutscene is one
+piece of it. Jake likes the square's look ("a great start"), so it sets
+the standard for the other five Districts. All six reach a 6 out of 10
+before any one is pushed to 8.
+
+| Piece                     | State                                  |
+|---------------------------|----------------------------------------|
+| Grey city, streaming      | on main                                |
+| No traps in the six       | running; does not pass yet             |
+| Moving, hook, glide, rides| on main                                |
+| Fights, 13 foes, 3 elites | on main in the arena                   |
+| Foes in the streets       | on main; not yet seen in the city page |
+| Levels, saves, small HUD  | to build                               |
+| 8 main quests             | outline and lines done; engine to build|
+| 6 side quests             | outline done                           |
+| Voices                    | main line in the build, lips baked     |
+| Dragon Gate Square look   | 6.5 in the city; no people, no clutter |
+| Station look              | 4.5; needs remassing and a train       |
+| West Market look          | 4.5; no market on the ground           |
+| Eighteen Steps look       | 5.5; ramps where stairs should be      |
+| Taiping Ward look         | 5; needs remassing                     |
+| Dragon Vein look          | 4.5; no pipes, needs remassing         |
+| Courier in the game       | in the dressed city                    |
+| Foes' and people's bodies | to build                               |
+| Cutscenes                 | 1 of 4, first pass                     |
+| Sound in the city         | on main; nobody has listened yet       |
+| Real iPhone reading       | owed                                   |
 
 ## 1. The goal and the bar
 
@@ -626,7 +663,8 @@ Answers so far are in section 2, "Answered 2026-12-18". Still open:
    on 2026-12-18 and picked Drama 3 over VoxCPM2 for every spoken
    line; VoxCPM2 only invents the voice it copies. Jake hears no
    difference between takes, so ship two or three takes per line as
-   variations and do not ask again. A Chinese speaker Jake
+   variations and do not ask again. Casting is the lead's too (Jake:
+   "figure it out yourself"). A Chinese speaker Jake
    knows listened the same day: the Mandarin is good, the Cantonese is
    not accurate.
    **Languages** (Jake, 2026-12-18, replacing his earlier "mix and
