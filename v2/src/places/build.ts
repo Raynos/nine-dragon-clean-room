@@ -132,7 +132,9 @@ export class Build {
     if (l < 0.05) return;
     for (let i = 0; i <= n; i++) { const t = i / n, x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t, z = a[2] + (b[2] - a[2]) * t; this.box(s, [x - 0.04, x + 0.04], [y, y + h], [z - 0.04, z + 0.04], { soft: true }); }
     this.beam(s, up(a, h), up(b, h), 0.09, 0.09, { soft: true });
-    this.beam(o.solid ? s : 'bars', up(a, h / 2 + 0.03), up(b, h / 2 + 0.03), 0.03, h - 0.06, { soft: true });
+    // (down a stair the sheet of it leans over: it is cut short by what would stick out past the posts at its ends, and no higher than its rail)
+    const dy = b[1] - a[1], flat = l / Math.hypot(l, dy), lap = Math.min(0.45, ((h / 2) * Math.abs(dy) * flat) / (l * l)), on = (t: number): P3 => [a[0] + (b[0] - a[0]) * t, a[1] + dy * t + h / 2 + 0.03, a[2] + (b[2] - a[2]) * t];
+    this.beam(o.solid ? s : 'bars', on(lap), on(1 - lap), 0.03, (h - 0.06) * flat, { soft: true });
     this.beam(s, up(a, h / 2), up(b, h / 2), 0.1, h, { ghost: true });
   }
 

@@ -119,7 +119,7 @@ function west(b: Build): void {
   b.mark({ kind: 'dentist-chair', at: [-114.8, F, 83], yaw: Math.PI / 2, size: [1.9, 1.4, 0.9], id: 'fong-chair' }, () => { b.box('red', [-115.7, -114.2], [F + 0.45, F + 0.65], [82.6, 83.4]); b.beam('red', [-115.6, F + 0.6, 83], [-116.2, F + 1.4, 83], 0.8, 0.14); b.drum('metal', -114.9, [F, F + 0.45], 83, 0.22); b.box('metal', [-115.2, -114.8], [F, F + 2.1], [84.2, 84.4]); b.drum('lamp', -114.8, [F + 2, F + 2.14], 83.8, 0.3, { soft: true }); });
   for (const z of [79, 87.5]) b.box('wood', [-116.7, -115.9], [F, F + 0.46], [z - 1.3, z + 1.3]);
   // the first chalk: a white door at the turn, its number as tall as you are
-  chalked(b, 62, F, true);
+  chalked(b, 62, F, true); { const f = Z(CHALK.x[0], 1); b.awning(f, [59.6, 64.4], F + 5.2, 1.8, 'red', 0.5); for (const z of [60, 64]) b.drum('glow', CHALK.x[0] + 1, [F + 3.2, F + 4.1], z, 0.36, { soft: true }); }
 }
 function south(b: Build): void {
   const [x0, x1] = ARCADE.x, [z0, z1] = ARCADE.z;

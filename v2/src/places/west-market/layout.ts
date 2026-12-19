@@ -89,9 +89,10 @@ function arcade(b: Build): void {
 /** under the line: the car park's own gate, and the sign turning past it */
 function gate(b: Build): void {
   const x = -146.4;
-  b.mark({ kind: 'gate', at: [x, F, 60.4], yaw: Math.PI / 2, size: [1.4, 10.6, 13], id: 'market-gate' }, () => {
-    for (const z of [54.6, 66.4]) { b.box('slab', [x - 0.8, x + 0.8], [F, F + 10.6], [z - 0.8, z + 0.8]); for (let i = 0; i < 4; i++) b.box(i % 2 ? 'pale' : 'red', [x - 0.83, x + 0.83], [F + i * 0.8, F + (i + 1) * 0.8], [z - 0.83, z + 0.83], { soft: true }); }
-    b.box('slab', [x - 0.6, x + 0.6], [F + 9.8, F + 10.6], [54, 67]); for (const [z, c] of [[57.4, 'red'], [60.5, 'gold'], [63.6, 'red']] as const) b.box(c, [x + 0.6, x + 0.7], [F + 9.85, F + 10.55], [z - 1, z + 1], { soft: true });
+  b.mark({ kind: 'gate', at: [x, F, 60.4], yaw: Math.PI / 2, size: [1.4, 9, 13], id: 'market-gate' }, () => {
+    for (const z of [54.6, 66.4]) { b.box('slab', [x - 0.8, x + 0.8], [F, F + 9], [z - 0.8, z + 0.8]); for (let i = 0; i < 4; i++) b.box(i % 2 ? 'pale' : 'red', [x - 0.83, x + 0.83], [F + i * 0.8, F + (i + 1) * 0.8], [z - 0.83, z + 0.83], { soft: true }); }
+    // (its roof's tails turn up by a storey's half: under the terrace's deck, not through it)
+    b.box('slab', [x - 0.6, x + 0.6], [F + 8.2, F + 9], [54, 67]); for (const [z, c] of [[57.4, 'red'], [60.5, 'gold'], [63.6, 'red']] as const) b.box(c, [x + 0.6, x + 0.7], [F + 8.25, F + 8.95], [z - 1, z + 1], { soft: true });
   });
   const { at: [sx, sy, sz], r, high } = SIGN, y0 = sy - high / 2, y1 = sy + high / 2;
   b.mark({ kind: 'turning-sign', at: [sx, y0, sz], yaw: Math.PI / 2, size: [2 * r, high, 2 * r], id: 'gau-lung-sing' }, () => {

@@ -38,10 +38,10 @@ function wall(b: Build, f: Face, u: Span, y: Span, seed: number, o: { flat?: num
   const rows = Array.from({ length: n }, (_, k) => { const y0 = y[0] + (n - 1 - k) * h, set = y0 < (o.flat ?? y[0]) ? FLAT : LIVED, p = k === n - 1 && o.foot ? o.foot : set[(k + seed) % set.length]; return Array.from({ length: bays }, (_, i) => p[(i + k * 2) % p.length]).join(''); });
   b.homes(f, u, y[0], rows, { back: 0.7, to: y[1], seed, shade: o.shade, tint: 'amber', pipes: long > 8 });
 }
-/** a big red pipe between two points, with a collar every `gap` metres */
-function pipe(b: Build, p: P3, q: P3, r: number, gap = 8, how: { soft?: boolean } = {}): void {
+/** a big red pipe between two points, with a collar every `gap` metres. `bare`: an end that goes into another pipe has none: it would stick out of that one's side */
+function pipe(b: Build, p: P3, q: P3, r: number, gap = 8, { bare = [], ...how }: { soft?: boolean; bare?: readonly (0 | 1)[] } = {}): void {
   b.beam('red', p, q, 2 * r, 2 * r, { drum: true, ...how }); const l = Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2]), n = Math.max(1, Math.round(l / gap)), at = (t: number): P3 => [0, 1, 2].map((k) => p[k] + ((q[k] - p[k]) * t) / l) as unknown as P3;
-  for (let i = 0; i <= n; i++) { const t = Math.min(l - 0.35, Math.max(0.35, (i / n) * l)); b.beam('trim', at(t - 0.35), at(t + 0.35), 2 * r + 0.5, 2 * r + 0.5, { drum: true, soft: true }); }
+  for (let i = bare.includes(0) ? 1 : 0; i <= n - (bare.includes(1) ? 1 : 0); i++) { const t = Math.min(l - 0.35, Math.max(0.35, (i / n) * l)); b.beam('trim', at(t - 0.35), at(t + 0.35), 2 * r + 0.5, 2 * r + 0.5, { drum: true, soft: true }); }
 }
 /** a lamp on a red post, beside the way on */
 function post(b: Build, x: number, z: number, y = F): void { b.box('red', [x - 0.12, x + 0.12], [y, y + 3.2], [z - 0.12, z + 0.12]); b.box('gold', [x - 0.28, x + 0.28], [y + 3.2, y + 3.9], [z - 0.28, z + 0.28], soft); b.box('red', [x - 0.42, x + 0.42], [y + 3.9, y + 4.05], [z - 0.42, z + 0.42], soft); }
@@ -150,7 +150,7 @@ function bath(b: Build): void {
 function vein(b: Build): void {
   const { r, y, z, x: [x0, x1], up: [ux, uz], side: [p, q] } = VEIN;
   b.mark({ kind: 'dragon-vein', at: [(x0 + x1) / 2, y - r, z], yaw: 0, size: [x1 - x0, 2 * r, 2 * r], id: 'the-vein' }, () => {
-    pipe(b, [x0 - r * 0.7, y, z], [x1, y, z], r, 9.6); pipe(b, [ux, y, z - r * 0.7], [ux, y, uz + r * 0.7], r, 9); pipe(b, [ux, F, uz], [ux, MARKET - 4, uz], r - 0.4, 12); b.drum('trim', ux, [MARKET - 4, MARKET - 3.4], uz, r, soft);
+    pipe(b, [x0 - r * 0.7, y, z], [x1, y, z], r, 9.6, { bare: [0] }); pipe(b, [ux, y, z - r * 0.7], [ux, y, uz], r, 9, { bare: [0, 1] }); b.beam('trim', [ux, y, uz - r - 0.7], [ux, y, uz - r], 2 * r + 0.5, 2 * r + 0.5, { drum: true, soft: true }); pipe(b, [ux, F, uz], [ux, MARKET - 4, uz], r - 0.4, 12); b.drum('trim', ux, [MARKET - 4, MARKET - 3.4], uz, r, soft);
     // it comes down out of the trunk the Dial is on
     pipe(b, [DIAL.at[0], F, -32], [DIAL.at[0], YARD.lid, -32], 3.4, 9); pipe(b, [x1 - 2.4, y - 2.6, z], [x1 - 2.4, F, z], 1.5, 4);
   });
@@ -200,25 +200,28 @@ function well(b: Build): void {
   for (const z of [-4.6, 4.6]) { b.box('metal', [W1 - 2.6, W1], [F, F + 2.6], [z - 1.8, z + 1.8]); b.drum('ember', W1 - 2.62, [F + 0.4, F + 1], z, 0.5, soft); b.drum('trim', W1 - 1.3, [F + 2.6, F + 4], z, 0.8, soft); }
   for (const x of [-178, -172.4, -166.8]) { b.box('metal', [x - 1.9, x + 1.9], [F, F + 2.2], [WS - 1.7, WS]); b.drum('red', x, [F + 2.2, F + 3.1], WS - 0.9, 0.7, soft); }
 }
-/** One of the signs of the way up to daylight: a board as white as daylight in a dark rim, with a dark arrow on it. They hang at every turn
- *  from the yard to the Market and nowhere else. `face`: the way it looks; the arrow is as its reader sees it */
-function day(b: Build, id: string, [x, y, z]: P3, [nx, nz]: readonly [number, number], w: number, h: number, arrow: 'on' | 'left' | 'right'): void {
-  const rx = nz, rz = -nx, at = (r: number, u: number, out: number): P3 => [x + rx * r + nx * out, y + u, z + rz * r + nz * out], s = h * 0.34, t = h * 0.13;
+/** One of the signs of the way up to daylight: where it goes (the trains) and which way, in a frame of white light. They hang at every turn
+ *  from the yard to the Market and nowhere else. `face`: the way it looks; the arrow is as its reader sees it, on its own side of the words */
+function day(b: Build, id: string, [x, y, z]: P3, [nx, nz]: readonly [number, number], w: number, arrow: 'on' | 'left' | 'right'): void {
+  const h = w / 2.45, side = arrow === 'left' ? -1 : 1, rx = nz, rz = -nx, at = (r: number, u: number, out: number): P3 => [x + rx * r + nx * out, y + u, z + rz * r + nz * out], s = h * 0.3, t = h * 0.12;
+  const a = side * (w / 2 - h / 2), m = -side * (h / 2), half = (w - h) / 2, e = h * 0.06;
   b.mark({ kind: 'day-sign', at: [x, y - h / 2, z], yaw: Math.atan2(nx, nz), size: [w, h, 0.4], id }, () => {
-    b.beam('trim', at(-w / 2 - h * 0.1, 0, -0.1), at(w / 2 + h * 0.1, 0, -0.1), 0.16, h * 1.2, soft); b.beam('tube', at(-w / 2, 0, 0), at(w / 2, 0, 0), 0.12, h, soft); b.beam('red', at(-w / 2, 0, -0.2), at(w / 2, 0, -0.2), 0.08, h * 0.92, soft);
-    const [tip, tail, p, q]: [number, number][] = arrow === 'on' ? [[0, s], [0, -s], [-s * 0.75, s * 0.2], [s * 0.75, s * 0.2]] : ((k): [number, number][] => [[k * s * 1.2, 0], [-k * s * 1.2, 0], [k * s * 0.4, s * 0.8], [k * s * 0.4, -s * 0.8]])(arrow === 'right' ? 1 : -1);
-    for (const from of [tail, p, q]) b.beam('dark', at(from[0], from[1], 0.1), at(tip[0], tip[1], 0.1), t, t, soft);
+    b.beam('trim', at(-w / 2, 0, -0.12), at(w / 2, 0, -0.12), 0.14, h, soft); b.beam('red', at(a - h / 2, 0, 0), at(a + h / 2, 0, 0), 0.12, h, soft);
+    for (const v of [-1, 1]) { b.beam('tube', at(-w / 2 - e, v * (h / 2 + e / 2), 0), at(w / 2 + e, v * (h / 2 + e / 2), 0), 0.16, e, soft); b.beam('tube', at(v * (w / 2 + e / 2), -h / 2, 0), at(v * (w / 2 + e / 2), h / 2, 0), e, 0.16, soft); }
+    const [tip, tail, p, q]: [number, number][] = arrow === 'on' ? [[a, s], [a, -s], [a - s * 0.8, s * 0.1], [a + s * 0.8, s * 0.1]] : [[a + side * s, 0], [a - side * s, 0], [a + side * s * 0.1, s * 0.8], [a + side * s * 0.1, -s * 0.8]];
+    for (const from of [tail, p, q]) b.beam('tube', at(from[0], from[1], 0.09), at(tip[0], tip[1], 0.09), t, t, soft);
   });
+  b.mark({ kind: 'name-board', at: at(m, -h / 2, 0), yaw: Math.atan2(nx, nz), size: [2 * half, h, 0.2], id: `trains@${id}` }, () => b.beam('sign', at(m - half, 0, 0), at(m + half, 0, 0), 0.12, h, soft));
 }
 /** where they hang: beside the street's mouth in the yard, over the tea, at the street's end, at the foot of the stair and at each of its corners */
 function days(b: Build): void {
   const [c0, c1, c2, c3] = CORNERS, x0 = W0, up = 3.5;
-  day(b, 'day-yard', [X0 + 1.5, F + 8.6, M + 3.6], [1, 0], 6, 3, 'right'); day(b, 'day-street', [S0 + 0.4, F + 11, (N + M) / 2], [1, 0], 7, 3, 'on');
-  day(b, 'day-foot', [FOOT_AT[0], F + 5.2, INNER.z[1] + 0.5], [0, 1], 3.6, 1.8, 'on'); day(b, 'day-foot', [W0 + 0.4, F + 3.4, WS - 2.3], [1, 0], 3, 1.5, 'right');
+  day(b, 'day-yard', [X0 + 1.5, F + 6.4, M + 3.6], [1, 0], 6, 'right'); day(b, 'day-street', [S0 + 0.4, F + 11, (N + M) / 2], [1, 0], 7, 'on');
+  day(b, 'day-foot', [FOOT_AT[0], F + 5.2, INNER.z[1] + 0.5], [0, 1], 3.8, 'on'); day(b, 'day-foot', [W0 + 0.4, F + 3.4, WS - 2.3], [1, 0], 3.2, 'right');
   // (a gate out on the Well's floor, clear of the pipe: from the street's end and from the second wheel)
-  day(b, 'day-foot', [-181.4, F + 4.6, 6.9], [1, 0], 3.6, 1.8, 'on'); for (const z of [4.9, 8.9]) b.box('red', [-181.7, -181.4], [F, F + 5.8], [z - 0.15, z + 0.15]);
-  day(b, 'day-1', [c0[0], c0[1] + up + 1, WN + 0.2], [0, 1], 3.6, 1.8, 'right'); day(b, 'day-1', [c0[0], c0[1] + up + 1, WN - 0.2], [0, -1], 3.6, 1.8, 'left');
-  day(b, 'day-2', [W1 - 0.4, c1[1] + up + 1.6, c1[2]], [-1, 0], 3.6, 1.8, 'right'); day(b, 'day-3', [c2[0], c2[1] + up, WS - 0.4], [0, -1], 3.6, 1.8, 'right'); day(b, 'day-4', [x0 + 0.4, c3[1] + up, c3[2]], [1, 0], 3.6, 1.8, 'left');
+  day(b, 'day-foot', [-181.4, F + 4.6, 6.9], [1, 0], 3.8, 'on'); for (const z of [4.9, 8.9]) b.box('red', [-181.7, -181.4], [F, F + 5.8], [z - 0.15, z + 0.15]);
+  day(b, 'day-1', [c0[0], c0[1] + up + 1, WN + 0.2], [0, 1], 3.8, 'right'); day(b, 'day-1', [c0[0], c0[1] + up + 1, WN - 0.2], [0, -1], 3.8, 'left');
+  day(b, 'day-2', [W1 - 0.4, c1[1] + up + 1.6, c1[2]], [-1, 0], 3.8, 'right'); day(b, 'day-3', [c2[0], c2[1] + up, WS - 0.4], [0, -1], 3.8, 'right'); day(b, 'day-4', [x0 + 0.4, c3[1] + up, c3[2]], [1, 0], 3.8, 'left');
 }
 /** Four flights round the Well at one slope, the sky over all of them; the last corner's door is the tunnel. */
 function stair(b: Build): void {

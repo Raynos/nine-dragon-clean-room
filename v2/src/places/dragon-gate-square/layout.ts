@@ -3,7 +3,7 @@
 import { Build, type Face, type P3, type Shade, type Span } from '../build';
 import { LINE } from '../line';
 import type { PlaceDef } from '../types';
-import { BEAM, CLOCK, BOOTHS, CARTS, COOKS, GATES, GROVES, HEART, LIFE, LION, perches, RAILS, RIM, ROAD, roadY, ROOFS, spots, SQUARE, STEPS, STUB, TABLES, TEMPLE, THROAT } from './plan';
+import { BEAM, CLOCK, BOOTHS, CARTS, COOKS, GATES, GROVES, HEART, LIFE, LION, perches, RAILS, RIM, ROAD, roadY, ROOFS, spots, SQUARE, STEPS, STUB, TABLES, TEA_STAIR, TEMPLE, THROAT } from './plan';
 
 const X = (at: number, out: 1 | -1): Face => ({ along: 'x', at, out }), Z = (at: number, out: 1 | -1): Face => ({ along: 'z', at, out });
 const { x: [X0, X1], z: [Z0, Z1], y: F } = SQUARE;
@@ -125,7 +125,7 @@ function rim(b: Build): void {
   b.rail([THROAT.x[0], F, Z0 + 0.1], [THROAT.x[1], F, Z0 + 0.1]); fence(b, [38, F, Z0 - 1.2], [75, F, Z0 - 1.2], 40);
   b.box('floor', [x0, x1], [y - 0.4, y], [z0, z1]); b.box('red', [x0, x1], [y - 0.9, y - 0.4], [z1 - 0.3, z1]);
   for (const x of [x0 + 0.3, 56.5, x1 - 0.3]) { b.box('red', [x - 0.2, x + 0.2], [F, y - 0.4], [z1 - 0.5, z1 - 0.1]); b.drum('glow', x, [y - 1.9, y - 1.1], z1 + 0.15, 0.32, { soft: true }); }
-  b.rail([x0, y, z0 + 0.06], [x1 + 0.02, y, z0 + 0.06], { shade: 'red' }); b.rail([x0, y, z1 - 0.06], [x1, y, z1 - 0.06], { shade: 'red' }); b.rail([x1 - 0.05, y, z0], [x1 - 0.05, y, z1], { shade: 'red' }); b.rail([x0, y, z0], [x0, y, side[0]], { shade: 'red' });
+  b.rail([x0, y, z0 + 0.06], [x1 + 0.02, y, z0 + 0.06], { shade: 'red' }); b.rail([x0, y, z1 - 0.06], [TEA_STAIR.x[0], y, z1 - 0.06], { shade: 'red' }); b.rail([x1 - 0.05, y, z0], [x1 - 0.05, y, z1], { shade: 'red' }); b.rail([x0, y, z0], [x0, y, side[0]], { shade: 'red' });
   b.stair('x', foot, x0, F, y, side, { rails: 'both', railShade: 'red', solid: F });
   // three red banners up it, each higher than the last, and its side painted: from the middle of the Square it is the red stair
   const n = 16, run = (x0 - foot) / n; for (let i = 0; i < n; i++) b.box('red', [foot + run * i, foot + run * (i + 1)], [F, F + ((y - F) * (i + 1)) / n - 0.02], [side[1], side[1] + 0.07], { soft: true });
@@ -134,6 +134,15 @@ function rim(b: Build): void {
   b.mark({ kind: 'name-board', at: [53, y - 0.8, z1 + 0.1], yaw: 0, size: [3.6, 1.8, 0.2], id: 'the-rim' }, () => b.box('sign', [51.2, 54.8], [y - 0.8, y + 1], [z1 + 0.04, z1 + 0.16], { soft: true }));
   // a flower seller's pots under it, against the stair's wall
   b.box('wood', [x0 + 0.02, x0 + 0.5], [F, F + 0.5], [-50.2, -47]); for (const [x, z, k] of [[x0 + 1, -47.3, 1.2], [x0 + 1.1, -48.6, 1.5], [x0 + 1, -49.9, 1.1], [55.4, -50.3, 1.3], [61, -50.2, 1.4]] as const) b.pot(x, F, z, k);
+  // the way down to the tea, at its other end, under a frame that says so; to the Square the same frame says what is up here
+  const [t0, t1] = TEA_STAIR.x; b.stair('z', TEA_STAIR.foot, z1, F, y, TEA_STAIR.x, { rails: 'both', railShade: 'mint', solid: F }); b.rail([t1, y, z1 - 0.06], [x1, y, z1 - 0.06], { shade: 'red' });
+  // (one post: its other end is in the kite house's wall, or a post there would stand between the Rim and the tea stall)
+  b.box('red', [t0 - 0.19, t0 - 0.01], [y, y + 3.9], [z1 - 0.24, z1 - 0.06]); b.box('red', [t0 - 0.4, 64], [y + 3.75, y + 3.95], [z1 - 0.28, z1 - 0.02], { soft: true });
+  b.mark({ kind: 'name-board', at: [(t0 + t1) / 2, y + 2.6, z1 - 0.2], yaw: Math.PI, size: [2.6, 1.1, 0.1], id: 'auntie-seven@stair' }, () => b.box('sign', [t0 + 0.1, t1 - 0.1], [y + 2.6, y + 3.7], [z1 - 0.24, z1 - 0.16], { soft: true }));
+  b.mark({ kind: 'name-board', at: [(t0 + t1) / 2, y + 2.6, z1 - 0.1], yaw: 0, size: [2.6, 1.1, 0.1], id: 'the-rim@stair' }, () => b.box('sign', [t0 + 0.1, t1 - 0.1], [y + 2.6, y + 3.7], [z1 - 0.14, z1 - 0.06], { soft: true }));
+  // and on the shop's blank end wall beside the red stair's foot, where one stands and wonders: this way up
+  b.mark({ kind: 'name-board', at: [39.3, F + 1.7, -49.98], yaw: 0, size: [2.4, 1.3, 0.1], id: 'the-rim@wall' }, () => b.box('sign', [38.1, 40.5], [F + 1.7, F + 3], [-50.04, -49.94], { soft: true }));
+  b.box('red', [40.5, 41.5], [F + 1.7, F + 3], [-50.04, -49.94], { soft: true }); for (const [a, c] of [[[40.65, 2.35], [41.35, 2.35]], [[41.05, 2.7], [41.35, 2.35]], [[41.05, 2], [41.35, 2.35]]] as const) b.beam('gold', [a[0], F + a[1], -49.92], [c[0], F + c[1], -49.92], 0.04, 0.12, { soft: true });
   // the lift's cage below it, shut
   b.mark({ kind: 'lift', at: [58, F, -49.2], yaw: 0, size: [3, 3, 1.4], id: 'throat-lift' }, () => { b.box('metal', [56.5, 59.5], [F, F + 3.2], [-49.8, -48.6]); b.box('glow', [57.6, 58.4], [F + 2.6, F + 2.9], [-48.6, -48.55], { soft: true }); });
 }
@@ -212,7 +221,7 @@ function trainStreet(b: Build): void {
   // (the train that runs on it is world/open-rides.ts)
   // the platform, and the red lift up to it
   b.box('slab', [platform[0], platform[1] - 3], [top - 0.4, top], [-46.6, z - 1.4]); b.box('metal', [platform[0], platform[1] - 3], [top + 4, top + 4.2], [-46.6, z + 1.4]); for (const u of [platform[0] + 0.3, platform[1] - 3.3]) b.box('trim', [u - 0.15, u + 0.15], [F, top + 4], [-46.5, -46.2]);
-  b.mark({ kind: 'lift', at: [10, F, -47.2], yaw: 0, size: [3, 7, 2], id: 'station' }, () => { b.box('metal', [8.5, 11.5], [F, top], [-49.4, -46.4]); b.box('red', [8.9, 11.1], [F, F + 3], [-46.4, -46.3], { soft: true }); b.box('sign', [8.5, 11.5], [F + 3.4, F + 4.6], [-46.4, -46.25], { soft: true }); });
+  b.mark({ kind: 'lift', at: [10, F, -47.2], yaw: 0, size: [3, 7, 2], id: 'station' }, () => { b.box('metal', [8.5, 11.5], [F, top], [-49.4, -46.4]); for (const [p, q] of [[8.9, 9.96], [10.04, 11.1]]) { b.box('red', [p, q], [F, F + 3], [-46.4, -46.3], { soft: true }); b.box('cold', [p + 0.25, q - 0.25], [F + 1.3, F + 2.6], [-46.31, -46.27], { soft: true }); b.box('gold', [p + 0.1, q - 0.1], [F + 0.9, F + 1], [-46.31, -46.25], { soft: true }); } b.box('gold', [8.8, 11.2], [F + 3, F + 3.12], [-46.4, -46.22], { soft: true }); }); b.mark({ kind: 'name-board', at: [10, F + 3.4, -46.3], yaw: 0, size: [3, 1.2, 0.15], id: 'trains@lift' }, () => b.box('sign', [8.5, 11.5], [F + 3.4, F + 4.6], [-46.4, -46.25], { soft: true }));
   // the gate: a portal of steel that the train goes through
   b.mark({ kind: 'gate', at: TRAIN.at, yaw: 0, size: [12, 17, 1], id: 'train-gate' }, () => { for (const u of [x - 5.7, x + 5.7]) { b.box('metal', [u - 0.5, u + 0.5], [F, F + 16.6], [Z0 - 0.3, Z0 + 0.9]); b.box('ochre', [u - 0.6, u + 0.6], [F, F + 1.4], [Z0 - 0.4, Z0 + 1]); b.drum('glow', u + (u < x ? 1 : -1), [F + 4, F + 4.9], Z0 + 0.6, 0.38, { soft: true }); } b.box('metal', [x - 6.2, x + 6.2], [F + 11.2, F + 12.2], [Z0, Z0 + 0.6]); b.box('sign', [x - 4, x + 4], [F + 12.5, F + 15.1], [Z0 + 0.1, Z0 + 0.5], { soft: true }); b.box('metal', [x - 6.2, x + 6.2], [F + 15.6, F + 16.6], [Z0, Z0 + 0.6]); });
 }

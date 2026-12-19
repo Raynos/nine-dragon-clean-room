@@ -27,6 +27,8 @@ export const STUB = 46;
 /** the Dragon's Throat, and the one rise: a stair at its west end, in sight from the mouth of the road, up to a balcony along it */
 export const THROAT = { x: [42, 68], z: [-76, -50] } as const;
 export const RIM = { y: 266, x: [50, 63], z: [-51, -45.6], foot: 42.5 } as const;
+/** and a stair down at its other end, on the side of the tea: up by the red one, down by this */
+export const TEA_STAIR = { x: [59.6, 62.4], foot: -38.1 } as const satisfies { x: Span; foot: number };
 /** the kite-seller's house at the balcony's east end: roofs in steps of 2 m, down to the tea stall. The first hook goes to the top one */
 export const STEPS: readonly (readonly [x0: number, x1: number, y: number])[] = [[64, 72, 270], [72, 77, 268], [77, 82, 266], [82, 86.4, 264]];
 /** the low rows south and west: a roof to hook up to, and drop from */
