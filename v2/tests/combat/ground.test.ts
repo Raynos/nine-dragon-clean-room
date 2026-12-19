@@ -9,6 +9,19 @@ import { arenaRing, ring, type Ring } from './ring';
 
 const at = (x: number, y: number, z: number) => ({ x, y: FLOOR + y, z });
 
+it('a friend who came for a call and goes home again leaves the world in one piece', async () => {
+  const r = await ring({ level: 2, dens: [{ id: 'd', name: 'd', level: 2, box: { min: { x: -5, y: 49, z: -25 }, max: { x: 5, y: 55, z: -15 } }, foes: [{ kind: 'cleaver_boy', at: { x: 0, y: 50, z: -20 } }], callAt: { x: 3, y: 50, z: -20 } }] });
+  r.run(0.1);
+  const [den] = r.fight.dens.of('d');
+  r.fight.call(den);
+  const friend = r.fight.foes.find((f) => f.friend)!;
+  r.run(0.5);
+  r.fighter.alive = false; // nobody left to fight: home
+  expect(r.run(20, () => !r.fight.foes.includes(friend))).toBe(true);
+  r.run(1);
+  expect(r.fight.foes).toEqual([den]);
+});
+
 describe('the nav', () => {
   let nav: Nav;
   let r: Awaited<ReturnType<typeof arenaRing>>;

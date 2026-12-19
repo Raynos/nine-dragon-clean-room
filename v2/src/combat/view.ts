@@ -136,7 +136,7 @@ export class FightView {
     b.fill.position.x = (-w * (1 - share)) / 2;
     const taken = this.fight.fighter.hookFoe === f;
     b.jade.visible = taken;
-    if (b.paper) { b.paper.visible = f.talisman; (b.paper.material as THREE.MeshStandardNodeMaterial).emissiveIntensity = taken ? 1 : 0; }
+    if (b.paper) { b.paper.visible = f.talisman; (b.paper.material as THREE.MeshStandardNodeMaterial).emissiveIntensity = f.loose ? 1 : 0; }
   }
 
   private drawTell(t: Tell): void {

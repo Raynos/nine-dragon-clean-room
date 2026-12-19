@@ -59,6 +59,8 @@ const STRIDE = 0.15;
 const HOLD = 0.4;
 /** a hero in the air stays with the car they jumped in up to this far over its floor */
 const CABIN = 6;
+/** with two or more stops to pick from, a lift gives its rider this long (s) to say which; then it goes on by itself */
+const CHOOSE = 8;
 /** how near a landing's gate a hero calls the lift from */
 const CALL = 2.5;
 /** rides further off than this from the hero only move */
@@ -104,6 +106,8 @@ export class Ride {
   private readonly accel: number;
   private dir: 1 | -1 = 1;
   private wait = 0;
+  /** it goes only because a rider stood in it: if they step off before it does, it stays */
+  private unasked = false;
   /** the hero rode in: give them time to get off before going on */
   private stayed = false;
   /** how the car under the hero moved in the last tick (m/s) */
@@ -146,7 +150,7 @@ export class Ride {
     for (const st of this.spec.stops) { if (!st.street || s.reached.includes(st.id)) this.reached.add(st.id); if (s.shut.includes(st.id)) this.shut.add(st.id); }
     const i = this.spec.stops.findIndex((st) => st.id === s.at);
     if (i < 0) return;
-    this.at = i; this.to = null; this.v = 0; this.s = this.stopS[i]; this.aboard = null; this.wait = this.held = 0; this.stayed = false;
+    this.at = i; this.to = null; this.v = 0; this.s = this.stopS[i]; this.aboard = null; this.wait = this.held = 0; this.stayed = this.unasked = false;
     this.cars.forEach((c, k) => { c.pose = c.prev = this.poseOf(k, this.s); });
     this.put();
   }
@@ -155,7 +159,13 @@ export class Ride {
     const i = this.spec.stops.findIndex((st) => st.id === id);
     if (i < 0 || !this.isOpen(i) || i === this.at || (this.at === null && this.to !== null)) return false;
     this.to = i;
+    this.unasked = false;
     return true;
+  }
+  /** the stops (by index) its rider can send a lift to now: none unless they stand in it at a landing */
+  get choices(): number[] {
+    if (this.spec.kind !== 'lift' || this.aboard === null || this.at === null) return [];
+    return this.spec.stops.map((_, i) => i).filter((i) => i !== this.at && this.isOpen(i));
   }
 
   // ---------------------------------------------------------------- one tick
@@ -175,10 +185,11 @@ export class Ride {
   private think(h: Mover): void {
     if (this.at === null) return;
     const on = this.aboard !== null;
+    if (!on && this.unasked) { this.to = null; this.unasked = false; }
     if (this.to === null) {
       this.wait += DT;
       if (this.spec.kind === 'rail') { if (this.wait >= M.railDwell) this.to = this.next(); }
-      else if (on) { if (this.wait >= (this.stayed ? M.liftStay : M.liftWait)) this.to = this.next(); }
+      else if (on) { if (this.wait >= (this.choices.length > 1 ? CHOOSE : this.stayed ? M.liftStay : M.liftWait)) { this.to = this.next(); this.unasked = this.to !== null; } }
       else {
         this.wait = 0; this.stayed = false;
         if (h.grounded) this.to = this.callFrom(h.pos);

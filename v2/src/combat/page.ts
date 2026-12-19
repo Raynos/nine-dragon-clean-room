@@ -21,6 +21,7 @@ import { buildArena } from './arena';
 import { Bot } from './bot';
 import { RULES, WEAPONS } from './data';
 import { Fight } from './fight';
+import { Framing } from './framing';
 import { ArenaHud } from './hud';
 import { fightLens } from './lens';
 import { FightView } from './view';
@@ -41,7 +42,7 @@ export async function bootArena(tier: Tier, q: URLSearchParams): Promise<void> {
   const start = (den && mid && nav.nearest({ x: mid.x === 0 ? 0 : mid.x < 0 ? den.box.max.x + 2 : den.box.min.x - 2, y: mid.y, z: Math.abs(mid.z) > 40 ? den.box.max.z + 3 : mid.z }, 6)) || arena.geo.spawn;
   const hero = new Mover(place, start);
   const fight = new Fight({ place, hero, nav, level, dens: arena.dens, wet: arena.wetAt, seed: q.get('seed') ?? 'arena' });
-  const cam = new SpringCamera(phys), view = new View(renderer, tier, arena.geo, new Rides(phys, [])), input = new Input(canvas);
+  const cam = new SpringCamera(phys), framing = new Framing(cam, fight), view = new View(renderer, tier, arena.geo, new Rides(phys, [])), input = new Input(canvas);
   const show = new FightView(view.scene, view.camera, fight, arena), hud = new ArenaHud(fight, view.camera);
   const bot = q.get('bot') === '1' ? new Bot(fight, undefined, q.get('seed') ?? 'arena') : null;
   if (q.get('weapon') === 'butterfly' && fight.fighter.has('butterfly')) fight.fighter.melee = 'butterfly';
@@ -99,6 +100,7 @@ export async function bootArena(tier: Tier, q: URLSearchParams): Promise<void> {
     const k = clock.between;
     for (const a of ['x', 'y', 'z'] as const) feet[a] = Math.abs(hero.pos[a] - was[a]) > 2 ? hero.pos[a] : was[a] + (hero.pos[a] - was[a]) * k;
     const aspect = innerWidth / innerHeight;
+    framing.update(dt, feet, aspect);
     cam.update(dt, feet, aspect, fight.fighting || f.fp > 0 ? undefined : { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) });
     const arm = cam.arm;
     cam.arm = fightLens(cam, phys, feet, aspect, f.fp, f.sights);

@@ -1,11 +1,11 @@
-// The Courier in a fight: swings, bolts, the hook on a foe, drop strikes, and being hit. It wraps the Mover
-// and never changes it: each tick it reads the buttons first, hands the Mover what is left of them, and pushes
-// the hero's speed for a lunge. Every number is in data.ts.
+// The Courier in a fight: swings, bolts, the hook on a foe, drop strikes, and being hit. It wraps the Mover:
+// each tick it reads the buttons first, hands the Mover what is left of them, and drives it for a lunge, a
+// shove or a drop. Every number is in data.ts.
 //
 // Responsive first: a press made too early waits (RULES.buffer), a dodge cancels nearly anything, a jump
 // anything after the blow, and a swing turns to a foe near the stick by itself.
 import type { Controls, Look, Mover, MoveAction } from '../actors/mover';
-import { pickAnchor, type Anchor, type Vec } from '../core/hook';
+import type { Anchor, Vec } from '../core/hook';
 import type { Action } from '../core/input';
 import { angDiff, clamp, TAU } from '../core/rng';
 import type { Foe } from '../foes/foe';
@@ -55,26 +55,28 @@ export class Fighter {
 
   private chain = 0;
   private chainT = 0;
+  private held = false;
   private queued: 'attack' | 'heavy' | null = null;
   private landT = 0;
   private flinch = 0;
   private mercy = 0;
-  private dodgeT = -1;
   private cool = 0;
-  private drive: { x: number; z: number; t: number } | null = null;
+  private shove: { x: number; z: number; t: number } | null = null;
   private airSwings = 0;
   private quiet = 0;
-  private lastHook: Anchor | null = null;
   private spread = 0;
 
-  constructor(private readonly fight: Fight, readonly hero: Mover, readonly level: number, readonly tier: number) { this.hp = this.maxHp = heroHp(level); }
+  constructor(private readonly fight: Fight, readonly hero: Mover, readonly level: number, readonly tier: number) {
+    this.hp = this.maxHp = heroHp(level);
+    hero.moreHooks = (eye) => this.foeHooks(eye);
+  }
 
   get weapon(): Melee | Ranged { return WEAPONS[this.drawn === 'melee' ? this.melee : 'crossbow']; }
   has(w: WeaponId): boolean { return this.level >= WEAPONS[w].unlock; }
   get eye(): Vec { const p = this.hero.pos; return { x: p.x, y: p.y + RULES.eyeHeight, z: p.z }; }
   get down(): boolean { return !this.alive; }
   /** nothing can land now */
-  get safe(): boolean { return this.plunge !== null || this.landT > 0 || (this.dodgeT >= 0 && this.dodgeT < RULES.dodgeSafe); }
+  get safe(): boolean { return this.plunge !== null || this.landT > 0 || (this.hero.dodging >= 0 && this.hero.dodging < RULES.dodgeSafe); }
 
   private free(): boolean { return this.flinch <= 0 && !this.plunge && this.landT <= 0 && this.alive; }
 
@@ -82,7 +84,6 @@ export class Fighter {
   before(c: FightControls, look: Look): Controls {
     const h = this.hero;
     this.flinch -= DT; this.mercy -= DT; this.cool -= DT; this.hookCool -= DT; this.edge -= DT; this.landT -= DT; this.chainT += DT; this.quiet += DT;
-    this.dodgeT = h.st === 'dodge' ? Math.max(0, this.dodgeT) + DT : -1;
     if (h.grounded) this.airSwings = 0;
     if (this.quiet > RULES.restAfter && this.alive && !this.fight.fighting) this.hp = Math.min(this.maxHp, this.hp + this.maxHp * RULES.restRate * DT);
     if (h.st === 'dodge' || h.st === 'zip') this.act = null;
@@ -90,7 +91,6 @@ export class Fighter {
     if (!this.alive) return STILL;
 
     this.swap(c);
-    this.aimHook(look);
     const sy = Math.sin(look.yaw), cy = Math.cos(look.yaw), wx = -sy * c.move.y + cy * c.move.x, wz = -cy * c.move.y - sy * c.move.x;
     const stick = Math.hypot(wx, wz) > 0.3 ? Math.atan2(wx, wz) : null;
 
@@ -103,17 +103,17 @@ export class Fighter {
     this.fp = clamp(this.fp + (toward ? DT : -DT) / RULES.drawTime, 0, 1);
 
     this.tickAct(stick !== null);
-    if (this.drive) {
-      this.drive.t -= DT;
-      this.push(this.drive.x, this.drive.z);
-      if (this.drive.t <= 0) this.drive = null;
+    if (this.shove) {
+      this.shove.t -= DT;
+      h.drive(this.shove.x, this.shove.z);
+      if (this.shove.t <= 0) this.shove = null;
     }
     return this.pass(c);
   }
 
   /** the buttons and the stick, less what the fight has taken */
   private pass(c: FightControls): Controls {
-    const held = this.plunge !== null || this.drive !== null || this.flinch > 0 || this.landT > 0 || this.act !== null;
+    const held = this.plunge !== null || this.shove !== null || this.flinch > 0 || this.landT > 0 || this.act !== null;
     const k = held ? 0 : this.aiming ? RULES.aimPace : 1;
     const a = this.act, t = a?.t ?? 0;
     const struck = !a || t >= a.move.wind + a.move.active;
@@ -128,7 +128,6 @@ export class Fighter {
       heldFor: (b) => c.heldFor(b),
       consume: (b, buffer = 0) => {
         if (!may(b)) return false;
-        if (b === 'grapple' && this.hookFoe) { if (c.consume(b)) this.hookIt(this.hookFoe); return false; }
         if (!c.consume(b, Math.max(buffer, b === 'grapple' ? 0.16 : RULES.buffer))) return false;
         if (b !== 'grapple') this.act = null;
         return true;
@@ -141,8 +140,8 @@ export class Fighter {
     const h = this.hero;
     if (this.act) h.facing = this.act.yaw;
     else if (this.drawn === 'ranged' && this.fp > 0.5 && h.st === 'move') h.facing = look.yaw + Math.PI;
-    // the one mark on the screen is the thing the tap takes
-    if (this.hookFoe) h.hook = null;
+    const id = h.hook?.id;
+    this.hookFoe = id?.startsWith('foe-') ? this.fight.foes.find((f) => `foe-${f.id}` === id) ?? null : null;
     if (this.plunge && h.grounded) this.slam();
   }
 
@@ -164,17 +163,20 @@ export class Fighter {
   // ---------------------------------------------------------------- melee
   private tickMelee(c: FightControls, stick: number | null): void {
     const w = WEAPONS[this.melee], a = this.act, h = this.hero;
+    // one hold, one heavy
+    if (!c.isHeld('attack')) this.held = false;
+    const holding = !this.held && c.heldFor('attack') >= RULES.holdHeavy;
     if (a && a.t < a.move.next) {
       // once the blade is live, the next press is kept until its turn, hit-stop and all
       if (a.t >= a.move.wind) for (const b of ['attack', 'heavy'] as const) if (c.consume(b, RULES.buffer)) this.queued = b;
       return;
     }
-    const pressed = (b: 'attack' | 'heavy') => c.consume(b, RULES.buffer) || this.queued === b;
+    const pressed = (b: 'attack' | 'heavy') => c.consume(b, RULES.buffer) || this.queued === b || (b === 'heavy' && holding);
     if (h.st !== 'move' || !h.grounded) {
       if (pressed('attack') && !this.startPlunge() && h.st === 'move' && this.airSwings < w.lights.length) { this.airSwings++; this.swing(w, w.lights[this.nextLight(w)], stick); }
       return;
     }
-    if (h.stamina >= (w.heavy.stamina ?? 0) && pressed('heavy')) { h.stamina -= w.heavy.stamina ?? 0; this.chain = 0; this.swing(w, w.heavy, stick); }
+    if (h.stamina >= (w.heavy.stamina ?? 0) && pressed('heavy')) { h.stamina -= w.heavy.stamina ?? 0; this.chain = 0; this.held = c.isHeld('attack'); this.swing(w, w.heavy, stick); }
     else if (pressed('attack')) this.swing(w, w.lights[this.nextLight(w)], stick);
   }
   private nextLight(w: Melee): number {
@@ -229,8 +231,8 @@ export class Fighter {
     const { move } = a, live = move.wind + move.active;
     // the step in: done as the blade goes live; a cut that goes through keeps on until it is over
     const step = move.through ? live : move.wind;
-    if (a.lunge && a.t < step) this.push(Math.sin(a.yaw) * (a.lunge / step), Math.cos(a.yaw) * (a.lunge / step));
-    else if (a.lunge && a.t < step + DT) this.push(0, 0);
+    if (a.lunge && a.t < step) this.hero.drive(Math.sin(a.yaw) * (a.lunge / step), Math.cos(a.yaw) * (a.lunge / step));
+    else if (a.lunge && a.t < step + DT) this.hero.drive(0, 0);
     if (!this.hero.grounded && a.t < live) this.hero.vel.y = Math.max(this.hero.vel.y, 0); // it hangs for the cut
     a.t += DT;
     if (a.t >= move.wind && a.t < live + DT) {
@@ -294,20 +296,21 @@ export class Fighter {
       bd = d; best = f;
     }
     if (!best && h.st !== 'move') return false;
-    h.st = 'move';
+    h.fold();
     this.act = null;
     this.plunge = { from: h.pos.y, foe: best, t: 0 };
     return true;
   }
   private tickPlunge(): void {
     const p = this.plunge!, h = this.hero;
+    let x = 0, z = 0;
     p.t += DT;
-    h.vel.y = -RULES.dropSpeed + M.gravityDown * DT;
     if (p.foe?.alive) {
       const dx = p.foe.pos.x - h.pos.x, dz = p.foe.pos.z - h.pos.z, d = Math.hypot(dx, dz), t = Math.max(DT, (h.pos.y - p.foe.pos.y) / RULES.dropSpeed);
       const s = Math.min(M.airCarry, Math.max(0, d - 0.5) / t);
-      if (d > 0.1) { this.push((dx / d) * s, (dz / d) * s); h.facing = Math.atan2(dx, dz); }
-    } else this.push(0, 0);
+      if (d > 0.1) { x = (dx / d) * s; z = (dz / d) * s; h.facing = Math.atan2(dx, dz); }
+    }
+    h.drive(x, z, -RULES.dropSpeed);
     if (p.t > 4) this.plunge = null;
   }
   private slam(): void {
@@ -325,21 +328,12 @@ export class Fighter {
   }
 
   // ---------------------------------------------------------------- the hook on a foe
-  /** foes stand among the anchors and the same rule picks (core/hook.ts): heading, camera, distance */
-  private aimHook(look: Look): void {
-    const h = this.hero, f = this.fight;
-    this.hookFoe = null;
-    if (h.st === 'zip' || h.st === 'vault' || h.st === 'stun' || this.hookCool > 0 || !f.foes.length) { this.lastHook = null; return; }
-    const eye = h.eye, cp = Math.cos(look.pitch);
-    const foes = f.foes.filter((x) => x.open && x.hookRest <= 0 && x.st !== 'air' && Math.hypot(x.pos.x - eye.x, x.pos.y - eye.y, x.pos.z - eye.z) < M.grappleRange + 2 && !f.hidden(x))
-      .map((x): Anchor & { foe?: Foe } => ({ ...x.chest, id: `foe-${x.id}`, land: x.pos, foe: x }));
-    if (!foes.length) { this.lastHook = null; return; }
-    const pick: (Anchor & { foe?: Foe }) | null = pickAnchor(
-      { eye, heading: h.facing, view: { x: -Math.sin(look.yaw) * cp, y: Math.sin(look.pitch), z: -Math.cos(look.yaw) * cp } },
-      [...f.place.anchors.near(eye, M.grappleRange), ...foes], (a) => f.clear(eye, a, 0.5), this.lastHook,
-    );
-    this.lastHook = pick;
-    this.hookFoe = pick?.foe ?? null;
+  /** foes stand among the anchors and the Mover's one rule picks: heading, camera, distance */
+  private foeHooks(eye: Vec): Anchor[] {
+    const f = this.fight;
+    if (this.hookCool > 0 || !this.alive) return [];
+    return f.foes.filter((x) => x.open && x.hookRest <= 0 && x.st !== 'air' && Math.hypot(x.pos.x - eye.x, x.pos.y - eye.y, x.pos.z - eye.z) < M.grappleRange + 2 && !f.hidden(x))
+      .map((x) => ({ ...x.chest, id: `foe-${x.id}`, land: x.pos, take: () => this.hookIt(x) }));
   }
   private hookIt(foe: Foe): void {
     const h = this.hero, p = h.pos, f = this.fight, dx = foe.pos.x - p.x, dz = foe.pos.z - p.z, d = Math.hypot(dx, dz) || 1;
@@ -351,8 +345,7 @@ export class Fighter {
       this.hookCool = RULES.hookRest;
       foe.hookRest = RULES.yankRest / 2;
       const by = { x: foe.pos.x - (dx / d) * 1.4, y: foe.pos.y, z: foe.pos.z - (dz / d) * 1.4 };
-      h.zip = { a: { ...foe.chest, id: `foe-${foe.id}`, land: f.nav.nearest(by, 1.5) ?? { ...foe.pos } }, t: 0, speed: M.zipSpeed, stuck: 0 };
-      h.hook = null; h.grounded = false; h.sprinting = false; h.st = 'zip';
+      h.hookTo({ ...foe.chest, id: `foe-${foe.id}`, land: f.nav.nearest(by, 1.5) ?? { ...foe.pos } });
       f.emit({ type: 'reel', foe });
       return;
     }
@@ -452,7 +445,7 @@ export class Fighter {
   hurt(tell: Tell, mul: number, d: Vec, knock: number, heavy: boolean): boolean {
     if (!this.alive) return false;
     if (this.safe) {
-      const slip = this.dodgeT >= 0 && this.dodgeT < RULES.slipWindow;
+      const slip = this.hero.dodging >= 0 && this.hero.dodging < RULES.slipWindow;
       if (slip) { this.edge = RULES.slipTime; this.hero.stamina = Math.min(M.staminaMax, this.hero.stamina + RULES.slipStamina); }
       this.fight.emit({ type: 'evade', tell, slip });
       return false;
@@ -465,10 +458,10 @@ export class Fighter {
     this.flinch = heavy ? RULES.flinchHeavy : RULES.flinch;
     this.act = null; this.chain = 0; this.charge = 0;
     const h = this.hero, l = Math.hypot(d.x, d.z);
-    if (knock && l > 0.1 && h.grounded && (h.st === 'move' || h.st === 'dodge') && this.room(Math.atan2(d.x, d.z), knock * 0.16)) this.drive = { x: (d.x / l) * knock, z: (d.z / l) * knock, t: 0.16 };
+    if (knock && l > 0.1 && h.grounded && (h.st === 'move' || h.st === 'dodge') && this.room(Math.atan2(d.x, d.z), knock * 0.16)) this.shove = { x: (d.x / l) * knock, z: (d.z / l) * knock, t: 0.16 };
     this.fight.freeze(heavy ? 6 : 3);
     this.fight.emit({ type: 'hurt', tell, amount, hp: Math.max(0, this.hp) });
-    if (this.hp <= 0) { this.hp = 0; this.alive = false; this.drive = null; this.fight.emit({ type: 'hero_down', tell }); }
+    if (this.hp <= 0) { this.hp = 0; this.alive = false; this.shove = null; this.fight.emit({ type: 'hero_down', tell }); }
     return true;
   }
   /** the rope dart has them: over the floor to its owner, and never across an edge */
@@ -476,18 +469,12 @@ export class Fighter {
     const h = this.hero, p = h.pos, dx = foe.pos.x - p.x, dz = foe.pos.z - p.z, d = Math.hypot(dx, dz), way = d - 1.7;
     if (way <= 0 || !h.grounded || !this.fight.nav.lineClear(p, foe.pos)) return;
     const t = 0.34;
-    this.drive = { x: (dx / d) * (way / t), z: (dz / d) * (way / t), t };
+    this.shove = { x: (dx / d) * (way / t), z: (dz / d) * (way / t), t };
     this.flinch = Math.max(this.flinch, t);
   }
   revive(): void {
-    this.hp = this.maxHp; this.alive = true; this.act = null; this.plunge = null; this.drive = null;
+    this.hp = this.maxHp; this.alive = true; this.act = null; this.plunge = null; this.shove = null;
     this.flinch = 0; this.mercy = 1; this.ammo = WEAPONS.crossbow.mag; this.reloading = 0; this.aiming = false; this.edge = 0;
-  }
-
-  /** sets the hero's level speed for this tick: the Mover eases it off by this much before it moves */
-  private push(x: number, z: number): void {
-    const k = Math.exp((this.hero.grounded ? M.groundStop : M.airDrift) * DT);
-    this.hero.vel.x = x * k; this.hero.vel.z = z * k;
   }
 }
 

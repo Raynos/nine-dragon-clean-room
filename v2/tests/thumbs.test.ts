@@ -5,7 +5,7 @@ import { Physics } from '../src/core/physics';
 import { Place } from '../src/core/place';
 import { buildCourse, type Course } from '../src/course/course';
 import { M } from '../src/metrics';
-import { SPRINT_R, STICK_R, Thumbs, thumbLayout, type Insets } from '../src/ui/thumbs';
+import { ALWAYS, SPRINT_R, STICK_R, Thumbs, thumbLayout, type Insets, type ThumbAction } from '../src/ui/thumbs';
 import { Bot, Pad, rig, ThumbPad } from './bot';
 import { hookUp, jumpAt, rideUpdraft, walkAt } from './runs';
 
@@ -19,10 +19,13 @@ const SCREENS: [string, number, number, Insets][] = [
   ['the smallest iPhone', 320, 568, none],
 ];
 
+/** what can be on the screen at once (combat/kit.ts) */
+const KITS: readonly (readonly ThumbAction[])[] = [ALWAYS, [...ALWAYS, 'attack', 'holster', 'nextMelee'], [...ALWAYS, 'fire', 'aim', 'holster']];
+
 describe('the layout', () => {
-  for (const [name, w, h, safe] of SCREENS) {
-    it(`${name}: inside the safe area, thumb sized, nothing touching`, () => {
-      const l = thumbLayout(w, h, safe), discs = [...Object.values(l.buttons), { ...l.rest, r: SPRINT_R }];
+  for (const [name, w, h, safe] of SCREENS) for (const kit of KITS) {
+    it(`${name}, ${kit.slice(3).join(' ') || 'no weapon'}: inside the safe area, thumb sized, nothing touching`, () => {
+      const l = thumbLayout(w, h, safe), discs = [...kit.map((a) => l.buttons[a]), { ...l.rest, r: SPRINT_R }];
       for (const d of discs) {
         expect(d.x - d.r).toBeGreaterThanOrEqual(safe.left);
         expect(d.x + d.r).toBeLessThanOrEqual(w - safe.right);
@@ -118,7 +121,7 @@ describe('the course by two thumbs', () => {
   it('both ledges, at the limit and at the fair size', () => {
     for (const l of [course.stations.ledgeJump.inside, course.stations.ledgeJump.design!]) expect(jumpAt(place, l)).toBe(true);
     for (const l of [course.stations.ledgeDoubleJump.inside, course.stations.ledgeDoubleJump.design!]) expect(jumpAt(place, l, { double: true })).toBe(true);
-  });
+  }, 30_000); // a second or two alone; the fights run beside it
   it('all three gaps, at the limit and at the fair size', () => {
     const S = course.stations;
     for (const k of ['inside', 'design'] as const) {
