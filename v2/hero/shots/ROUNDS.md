@@ -420,3 +420,29 @@ Still wrong, worst first:
 3. From square in front the hood is still an even band round the face;
    it reads as cloth in the scene, where it is seen from the side.
 4. Old Yeung's lids droop far enough to hide half of each iris.
+
+## Chief Engineer Ma (2026-12-19)
+
+Pictures in m1/: studio.jpg, face.jpg, and from the game at 1440x900
+and 402x874. Her own yard (Dragon Vein) is not in this build, so for
+the game pictures she is stood by Auntie Seven's stall by hand; the
+body, the light and the lens are the game's.
+
+Who she is: mid fifties, tall, spare, upright; calm, and tired under
+it. A long coat the colour of drawing paper to the shin, big boots, her
+drawings in a leather tube across her back from the right hip to over
+the left shoulder, a small lit lamp on its strap over her heart, grey
+hair in a bun. Her hands are free.
+
+People check: outline (the long pale coat, the tube over the shoulder)
+and colour read at 10 m at both shapes, and she is nobody else's
+colour. Face at 1 m: fails as every face does until the paint.
+
+Also in this commit: the scarf's tail stays behind the Courier's
+shoulders. In the first scene's last shot it had swung round him as he
+turned and its fringe lay on his right hand like red fingers.
+
+Still wrong: her lamp is a brass button with a bright middle until it
+is dark round her; in the tea stall's shade the coat is close to the
+white jacket of a man at the counter, and only its length and the tube
+tell them apart there.

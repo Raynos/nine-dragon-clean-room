@@ -76,6 +76,8 @@ export class Animator {
 
   /** 0 upright .. 1 bent with age. */
   stoop = 0;
+  /** How much further from the body the arms hang at rest, radians: for somebody whose coat's skirt is wider than her shoulders. */
+  armOut = 0;
   constructor(readonly rig: Rig, grips: Record<string, { q: Quaternion; pos?: Vector3 }>, seed = 1, lidClose = 0.8) {
     this.S = new Solver(rig, grips);
     this.r = rng(seed * 31 + 7);
@@ -173,7 +175,7 @@ export class Animator {
     const bend = lerp(0.26, 1.42, run * amp) + sprint * 0.1, tw = lerp(0.35, 0.55, run);
     // standing, the elbows hang in by the ribs and the two arms are not a pair
     const hang = this.stoop * 0.3; // a bent back: the arms still hang by their weight
-    const out = lerp(0.045, 0.11, amp) + 0.07 * run + idle * 0.012 * breath;
+    const out = lerp(0.045, 0.11, amp) + 0.07 * run + idle * 0.012 * breath + this.armOut * (1 - 0.6 * amp);
     S.arm(p, 'L', hang + bias - aA * ph + idle * (0.07 - 0.03 * sh), out + idle * 0.02 * sh, bend + idle * 0.12 + 0.22 * amp * Math.max(0, -ph), tw + idle * 0.25);
     S.arm(p, 'R', hang + bias + aA * ph + idle * (0.01 + 0.03 * sh), out - idle * 0.02 * sh, bend + 0.22 * amp * Math.max(0, ph), tw + idle * 0.15);
     p.handL.curl = p.handR.curl = lerp(0.42, 0.72, run * amp) - sprint * 0.45; p.handL.thumb = p.handR.thumb = 0.4;

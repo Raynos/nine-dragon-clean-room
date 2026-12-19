@@ -49,6 +49,8 @@ export interface Outfit {
   apron?: { col: RGB; edge: RGB } | null;
   /** A cloth over the left shoulder. */
   towel?: { col: RGB; stripe: RGB } | null;
+  /** A tube of drawings slung across the back on a strap from the left shoulder, and a small lamp on that strap, lit (trades.ts). */
+  plans?: { col: RGB; cap: RGB; lamp: RGB } | null;
   /** Round metal buttons down the coat's front edge. */
   buttons?: RGB | null;
   /** A bag on the left hip, its strap over the right shoulder. */
@@ -445,6 +447,8 @@ export function scarf(W: Wardrobe) {
     name: 'scarf', cols, rows, rest, bone: id.chest,
     hold: prof([1, 0.25, 0.07, 0.035, 0.022, 0.017, 0.014, 0.012, 0.012]), reach: prof([0, 0.03, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7]).map((v) => v * s),
     hang: prof([0, 0.5, 1, 1, 1, 1, 1, 1, 1]), skin: 0.012 * s, collide: 2, drag: 3.2,
+    // it hangs down the back and stays behind the shoulders: swung round a turning body, its fringe lay on a hand like red fingers
+    ahead: prof([1, 1, 0.16, 0.1, 0.09, 0.085, 0.08, 0.08, 0.08]).map((v) => v * s),
   };
   const patch = sim.add(spec, B.rig.restPos[spec.bone], B.rig.restQ[spec.bone]);
   const slot = cloth.reserve(cols, rows);

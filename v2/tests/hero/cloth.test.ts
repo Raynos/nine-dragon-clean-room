@@ -98,3 +98,33 @@ describe('the coat skirt', () => {
     });
   }
 });
+
+describe('the scarf\'s tail', () => {
+  for (const tier of ['hero', 'heroPhone'] as Tier[]) it(`hangs behind the Courier whatever he does: its end never comes round to lie on his front (${tier})`, () => {
+    const r = CAST.courier, h = create(r.params, r.seed, tier, { outfit: r.outfit });
+    h.ground = (x, z) => ground(x, z);
+    const p = h.sim.patches.find((q) => q.spec.name === 'scarf')!, { cols, rows } = p.spec;
+    expect(p.spec.ahead).toBeDefined();
+    /** how far in front of the chest's own place the furthest of the tail's lower half is, along the way the chest faces on the ground */
+    const front = (): number => {
+      const fx = Math.sin(p.yaw), fz = Math.cos(p.yaw);
+      let most = -Infinity;
+      for (let row = rows >> 1; row < rows; row++) for (let c = 0; c < cols; c++) { const i = (row * cols + c) * 3; most = Math.max(most, (p.pos[i] - p.at.x) * fx + (p.pos[i + 2] - p.at.z) * fz); }
+      return most;
+    };
+    let worst = -Infinity;
+    for (const sc of ['idle', 'walk', 'run', 'startstop', 'turn', 'circle', 'stairs', 'dodge'] as Scenario[]) {
+      const d = new Driver();
+      d.set(sc);
+      for (let i = 0; i < 4 * 60; i++) { d.step(DT); h.update(DT, d.st); if (i > 20) worst = Math.max(worst, front()); }
+    }
+    // the move that put it there: up a few steps, then round on the heel to look back, and stand
+    const st: HeroState = { ...idleState(), pos: { x: 0, y: 0, z: 0 }, facing: 0, vel: { x: 0, y: 0, z: 1.4 } };
+    for (let i = 0; i < 90; i++) { st.pos.z += 1.4 * DT; h.update(DT, st); }
+    st.vel.z = 0;
+    for (let i = 0; i < 40; i++) { st.facing += Math.PI / 40; h.update(DT, st); worst = Math.max(worst, front()); }
+    for (let i = 0; i < 180; i++) { h.update(DT, st); worst = Math.max(worst, front()); }
+    // behind the middle of the chest: a hand hangs 5 cm in front of it
+    expect(worst).toBeLessThan(-0.02);
+  });
+});

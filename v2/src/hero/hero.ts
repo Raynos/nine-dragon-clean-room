@@ -204,6 +204,8 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
   if (!opts.face && typeof head.marks.uvOf !== 'function') throw new Error('a head built elsewhere has lost the functions the face is painted with: give `face` too');
   const hero = new Hero(rig, body, tier, seed, head.marks);
   hero.anim.stoop = Math.min(1, Math.max(0, (p.age - 58) / 26));
+  // a long coat on a woman's frame: the skirt hangs from hips that are wider than the shoulders the arms hang from
+  { const c = (opts.outfit ?? COURIER_OUTFIT).coat; hero.anim.armOut = c && c.hem < 0.48 ? 0.11 * p.sex : 0; }
   const skin = new Geo(), gear = new Geo(), cloth = new ClothGeo();
   const W: Wardrobe = { B: body, gear, cloth, sim: hero.sim, sheets: hero.sheets, out };
   // (a machine's arm is the same arm in metal: gang.ts)
