@@ -26,3 +26,14 @@ it('the story sends people on without a search across the city', async () => {
   expect(moved).toBeGreaterThan(0);
   expect(Math.max(...asked)).toBeLessThan(90);
 });
+
+it('nobody stands inside the hero or a foe: they step aside, and go back to their place', async () => {
+  const p = await begin('one'), g = p.game, seven = g.folk.of('seven'), home = { ...seven.pos }, far = (): number => Math.hypot(seven.pos.x - home.x, seven.pos.z - home.z);
+  const gone = { x: home.x + 15, y: home.y, z: home.z };
+  for (let n = 0; n < 60; n++) g.folk.tick({ ...home });
+  expect(far()).toBeGreaterThan(0.75);
+  for (let n = 0; n < 60; n++) g.folk.tick({ ...home }, [{ x: home.x + 0.9, y: home.y, z: home.z }]);
+  expect(far()).toBeGreaterThan(0.75);
+  for (let n = 0; n < 240; n++) g.folk.tick(gone);
+  expect(far()).toBeLessThan(0.01);
+});

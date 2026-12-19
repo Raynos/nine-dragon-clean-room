@@ -176,7 +176,7 @@ export class Game {
     if (this.box && this.fight.fighting) this.shut();
 
     this.dens.tick();
-    this.folk.tick(this.hero.pos);
+    this.folk.tick(this.hero.pos, this.fight.foes.filter((f) => f.alive && f.awake).map((f) => f.pos));
     this.moments.tick();
     this.passing.tick();
     this.speak();
