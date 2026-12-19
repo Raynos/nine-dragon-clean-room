@@ -1,0 +1,188 @@
+// Things that happen on the way and are nobody's quest: miss one and nothing is lost. One list; each is a place, when
+// it begins, who is in it and what ends it. They know nothing of the screen: play/… draws whom they name.
+import type { Vec } from '../core/hook';
+import { angDiff } from '../core/rng';
+import { M } from '../metrics';
+import type { LineRef } from '../quests/types';
+import type { Game } from './game';
+
+type At = readonly [number, number, number];
+/** a thief with a porter's parcel: run him down (a touch does it, or a blow, or a bolt), or let him go */
+export interface Chase {
+  kind: 'chase'; id: string;
+  /** only while this is the step of the quest */
+  quest: string; step: string;
+  /** it begins when the hero is this near to a point (m) */
+  from: At; near: number;
+  porter: At;
+  /** where the thief is at first, and his way; from `round` on he goes round and round it until he has had enough */
+  way: readonly At[]; round?: number;
+  /** where he drops from on to the porter, whose parcel it still is; none: he has it already */
+  drops?: At;
+  /** m/s, slower than a hero who sprints */
+  pace: number;
+  /** he is off after this long (s), by a leap to here */
+  secs: number; off: At;
+  says: LineRef; /** to somebody still standing below after a while */ nudge?: LineRef; thanks: LineRef; coins: number;
+}
+export type Moment = Chase;
+
+export const MOMENTS: readonly Moment[] = [
+  {
+    kind: 'chase', id: 'parcel-road', quest: 'covered-road', step: 'Follow the road into the square', from: [163, 258, 0], near: 8,
+    // (on the right, clear of the mark, and after Ma's announcement)
+    porter: [148, 259.1, -3.4], drops: [149, 263.6, -7.4], way: [[147, 259.1, -2.4], [128, 260.5, -3.6], [108, 261.8, -4], [70, 262, 12], [24, 262, 24]],
+    pace: 8.3, secs: 40, off: [1, 269, 24], says: 'porter.stop-him', thanks: 'porter.thanks', coins: 15,
+  },
+  {
+    kind: 'chase', id: 'parcel-roofs', quest: 'doors-that-stick', step: 'Follow Train Street to the tower', from: [34, 262, -52], near: 12,
+    // (at the very edge, far enough up the street to be in an upright picture)
+    porter: [34.6, 262, -65], way: [[38.4, 266.2, -69], [38.4, 266.2, -75], [42, 266.2, -79], [49, 266.2, -79], [49, 266.2, -85], [42, 266.2, -85]], round: 2,
+    pace: 7, secs: 45, off: [45, 262, -100], says: 'porter.up-there', nudge: 'porter.hook', thanks: 'porter.thanks', coins: 25,
+  },
+];
+/** kept in the save beside the quests' own flags: it has been, and he was caught */
+export const wasOn = (id: string): string => `moment:${id}`, wasCaught = (id: string): string => `caught:${id}`;
+export const MOMENT_FLAGS: readonly string[] = MOMENTS.flatMap((m) => [wasOn(m.id), wasCaught(m.id)]);
+
+/** how near a hand has to be (m), and how near the porter has to be to be given it back */
+const REACH = 1.5, GIVE = 4.5;
+/** the porter runs at this (m/s); a leap of his takes this long (s) */
+const PUFF = 4.4, LEAP = 0.9;
+/** they are there from this far off (m), so that nobody sees them come out of nothing */
+const THERE = 75;
+/** ... and how long he lets them stand there before he asks (s) */
+const NUDGE = 5;
+/** over this far off (m) a moment that is done has nobody in it any more */
+const GONE = 55;
+
+export interface Actor { who: 'magpie' | 'porter'; pos: Vec; facing: number; pace: number; grounded: boolean; /** under one arm */ holds: boolean; look: Vec | null }
+const v = (p: At): Vec => ({ x: p[0], y: p[1], z: p[2] }), flat = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.z - b.z);
+
+class ChaseRun {
+  readonly thief: Actor;
+  readonly porter: Actor;
+  /** run: with the parcel or after it; off: away without stopping; done: nobody here */
+  state: 'wait' | 'run' | 'leap' | 'off' | 'done' = 'wait';
+  caught = false;
+  given = false;
+  private k = 1;
+  /** where the leap he is in ends */
+  private to: Vec;
+  private t = 0;
+  private from: Vec = { x: 0, y: 0, z: 0 };
+  private leapT = 0;
+  constructor(readonly m: Chase, private readonly g: Game) {
+    this.thief = { who: 'magpie', pos: v(m.drops ?? m.way[0]), facing: 0, pace: 0, grounded: true, holds: !m.drops, look: null };
+    this.to = v(m.off);
+    this.porter = { who: 'porter', pos: g.nav.nearest(v(m.porter), 2) ?? v(m.porter), facing: 0, pace: 0, grounded: true, holds: !!m.drops, look: null };
+  }
+  private shout(): void { this.g.bark(this.m.says); }
+  private nudged = false;
+  /** over the floor and round what stands on it to a point; true when there. The way is looked for again only for a new point */
+  private readonly ways = new Map<Actor, { to: Vec; left: Vec[] }>();
+  private walk(a: Actor, goal: Vec, pace: number): boolean {
+    let w = this.ways.get(a);
+    if (!w || Math.hypot(w.to.x - goal.x, w.to.y - goal.y, w.to.z - goal.z) > 2.5) this.ways.set(a, (w = { to: goal, left: this.g.nav.path(a.pos, goal) ?? [goal] }));
+    while (w.left.length > 1 && this.step(a, w.left[0], pace)) w.left.shift();
+    return w.left.length <= 1 && this.step(a, goal, pace);
+  }
+  private step(a: Actor, to: Vec, pace: number): boolean {
+    const dx = to.x - a.pos.x, dz = to.z - a.pos.z, d = Math.hypot(dx, dz), s = Math.min(d, pace * M.tick);
+    if (d < 0.15) { a.pace = 0; return true; }
+    const q = { x: a.pos.x + (dx / d) * s, y: a.pos.y, z: a.pos.z + (dz / d) * s };
+    a.pos = { ...q, y: this.g.nav.nearest(q, 1.2)?.y ?? a.pos.y };
+    a.facing += angDiff(a.facing, Math.atan2(dx, dz)) * 0.2;
+    a.pace = pace;
+    return d - s < 0.15;
+  }
+  private begin(): void {
+    const { m, g } = this;
+    g.log.raise(wasOn(m.id)); this.t = 0;
+    if (m.drops) { this.to = v(m.way[0]); this.leap(); } else { this.state = 'run'; this.shout(); }
+  }
+  private leap(): void { this.state = 'leap'; this.leapT = 0; this.from = { ...this.thief.pos }; this.thief.grounded = false; }
+
+  tick(): void {
+    const { m, g, thief, porter } = this, h = g.fight.hero.pos;
+    this.t += M.tick;
+    thief.look = porter.look = null;
+    if (this.state === 'wait') {
+      for (const a of [thief, porter]) { const at = a === thief && m.drops ? porter.pos : h; a.facing = Math.atan2(at.x - a.pos.x, at.z - a.pos.z); a.look = { x: at.x, y: at.y + 1.5, z: at.z }; }
+      if (flat(h, v(m.from)) < m.near && Math.abs(h.y - m.from[1]) < 4) this.begin();
+      return;
+    }
+    if (this.state === 'run') {
+      const last = this.k >= m.way.length, off = Math.hypot(h.x - thief.pos.x, h.y - thief.pos.y, h.z - thief.pos.z);
+      // he plays with whoever cannot reach him: stands at the edge and looks down at them until they come up
+      const waits = !m.drops && this.k === 2 && Math.abs(h.y - thief.pos.y) > 1.5;
+      if (last) this.leap();
+      else if (waits) { thief.pace = 0; thief.look = { x: h.x, y: h.y + 1.5, z: h.z }; thief.facing += angDiff(thief.facing, Math.atan2(h.x - thief.pos.x, h.z - thief.pos.z)) * 0.1; }
+      else if (this.walk(thief, v(m.way[this.k]), m.pace)) { this.k++; if (this.k >= m.way.length && m.round !== undefined) this.k = m.round; }
+      if (this.t > m.secs) this.leap();
+      if (thief.holds && this.reached(off)) { this.caught = true; thief.holds = false; g.log.raise(wasCaught(m.id)); g.say('You have the parcel. Give it back to the porter', 4); this.leap(); }
+    } else if (this.state === 'leap') {
+      const k = Math.min(1, (this.leapT += M.tick) / LEAP), b = this.to, up = Math.max(1.5, b.y - this.from.y + 1.2);
+      thief.pos = { x: this.from.x + (b.x - this.from.x) * k, y: this.from.y + (b.y - this.from.y) * k + up * 4 * k * (1 - k) * 0.5, z: this.from.z + (b.z - this.from.z) * k };
+      thief.facing = Math.atan2(b.x - this.from.x, b.z - this.from.z); thief.pace = m.pace;
+      if (k >= 1) {
+        thief.grounded = true;
+        // (down beside the porter: the parcel is his, and off he goes)
+        if (!thief.holds && porter.holds && !this.given) { thief.holds = true; porter.holds = false; this.state = 'run'; this.to = v(m.off); this.shout(); g.startle(thief.pos); } else this.state = 'off';
+      }
+    }
+    if (m.nudge && !this.nudged && this.state === 'run' && this.t > NUDGE && !g.saying && thief.pos.y - h.y > 2) { this.nudged = true; g.bark(m.nudge); }
+    this.follow(h);
+    if (this.state === 'off' && (this.given || !this.caught || flat(h, porter.pos) > GONE) && (flat(h, thief.pos) > 12)) this.state = 'done';
+  }
+  /** a hand, a blade, or a bolt */
+  private reached(off: number): boolean {
+    const { thief, g } = this, h = g.fight.hero.pos, { fighter, shots } = g.fight;
+    if (flat(h, thief.pos) < REACH && Math.abs(h.y - thief.pos.y) < 1.3) return true;
+    if (fighter.act && off < fighter.act.move.reach + 0.4 && Math.abs(angDiff(g.fight.hero.facing, Math.atan2(thief.pos.x - h.x, thief.pos.z - h.z))) < 0.9) return true;
+    return shots.live.some((s) => s.by === 'hero' && Math.hypot(s.p.x - thief.pos.x, s.p.y - thief.pos.y - 1, s.p.z - thief.pos.z) < 0.9);
+  }
+  /** the porter: after his parcel, along the floor he is on, as well as he can; then to whoever has it */
+  private follow(h: Vec): void {
+    const { porter, thief, g, m } = this;
+    if (porter.holds) { porter.look = null; return; }
+    if (this.given) { porter.pace = 0; return; }
+    const goal = this.caught ? h : thief.pos, to = g.nav.nearest({ x: goal.x, y: porter.pos.y, z: goal.z }, 6);
+    if (this.caught && flat(h, porter.pos) < GIVE && Math.abs(h.y - porter.pos.y) < 1.5) {
+      this.given = true; porter.holds = true; porter.pace = 0;
+      porter.look = { x: h.x, y: h.y + 1.5, z: h.z };
+      g.log.raise(wasOn(m.id)); g.earn(m.coins); g.bark(m.thanks);
+      return;
+    }
+    // (never so near that he is in the way of a camera, nor under the roof the thief is on)
+    if (to && flat(to, porter.pos) > 3) this.walk(porter, to, PUFF); else { porter.pace = 0; porter.look = { x: goal.x, y: goal.y + 1.5, z: goal.z }; porter.facing += angDiff(porter.facing, Math.atan2(goal.x - porter.pos.x, goal.z - porter.pos.z)) * 0.1; }
+  }
+}
+
+export class Moments {
+  now: ChaseRun | null = null;
+  constructor(private readonly g: Game) {}
+  /** who is in it, for whoever draws them */
+  get cast(): readonly Actor[] { return this.now ? [this.now.thief, this.now.porter] : []; }
+  /** ... and of them those the street draws (town/game.ts) */
+  get people() { return this.cast.filter((a) => a.who !== 'magpie').map((a) => ({ person: { id: a.who }, pos: a.pos, facing: a.facing, walking: a.pace > 0, pace: a.pace, holds: a.holds, look: a.look })); }
+  /** the parcel is in the hero's hands */
+  get carrying(): boolean { return !!this.now?.caught && !this.now.given; }
+  tick(): void {
+    const { g } = this;
+    if (this.now) {
+      this.now.tick();
+      const { state, m } = this.now;
+      if (state === 'done' || (state === 'wait' && !this.due(m))) this.now = null;
+      return;
+    }
+    if (g.fight.fighting || g.framed || g.box) return;
+    const m = MOMENTS.find((x) => this.due(x));
+    if (m) this.now = new ChaseRun(m, g);
+  }
+  /** its step is on, it has not been, and the hero is not far */
+  private due(m: Moment): boolean {
+    const { g } = this, t = g.log.tracked();
+    return t?.quest.id === m.quest && t.step.text === m.step && !g.log.flag(wasOn(m.id)) && flat(g.fight.hero.pos, v(m.from)) < THERE;
+  }
+}

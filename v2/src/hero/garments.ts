@@ -12,7 +12,7 @@ import { basis, type Side } from './skeleton';
 export type RGB = [number, number, number];
 
 export interface Outfit {
-  coat: { col: RGB; trim: RGB; hem: number; flare: number; sleeve: number; sash: RGB | null; belt: RGB | null };
+  coat: { col: RGB; trim: RGB; hem: number; flare: number; sleeve: number; /** sleeves of another colour than the coat */ sleeves?: RGB; sash: RGB | null; belt: RGB | null };
   trousers: RGB;
   boots: { col: RGB; top: number; sole: number };
   bracers: RGB | null;
@@ -22,6 +22,15 @@ export interface Outfit {
   hair: { col: RGB; style: 'bun' | 'short' | 'bald' | 'long' };
   /** A hood worn up, in this colour. */
   hood?: RGB | null;
+  // ---- a gang's own (gang.ts)
+  /** A fish across the back of the coat: its colour, and how long it is on somebody 1.75 m tall (m). */
+  carp?: { col: RGB; size: number } | null;
+  /** Cloth wound round the forearms. */
+  wraps?: RGB | null;
+  /** A round flat-topped cap. */
+  cap?: { col: RGB; band: RGB } | null;
+  /** In the right hand for good, part of the body's own mesh. */
+  held?: 'chopper' | 'longgun' | null;
 }
 
 export const COURIER_OUTFIT: Outfit = {
@@ -35,7 +44,7 @@ export const COURIER_OUTFIT: Outfit = {
   hair: { col: [0.012, 0.011, 0.012], style: 'bun' },
 };
 
-export interface Wardrobe { B: Body; gear: Geo; cloth: ClothGeo; sim: ClothSim; sheets: { slot: number; patch: number }[]; out: Outfit }
+export interface Wardrobe { B: Body; gear: Geo; cloth: ClothGeo; sim: ClothSim; sheets: { slot: number; patch: number }[]; out: Outfit; /** where the coat's body is in `gear`, once it is cut: its first vertex, how many go round, how many rings */ coat?: { base: number; nu: number; rows: number } }
 
 const ID_Q = new Quaternion();
 const flat = (c: RGB, a = 1) => (_r: Ring, _i: number, _a: number, o: number[]) => { o[0] = c[0]; o[1] = c[1]; o[2] = c[2]; o[3] = a; };
@@ -44,20 +53,26 @@ const fold = (u: number, v: number, seed: number) => 1 - 2 * Math.pow(Math.min(1
 
 // ---------------------------------------------------------------- legs
 
+/**
+ * How far the trousers stand off the body at the seat and the top of the thigh (m). Little: the coat's skirt hangs a finger's
+ * breadth outside them there, and wherever one of its folds dips inside the trousers a dark notch shows in the coat.
+ */
+const SEAT = 0.005;
+
 export function trousers(W: Wardrobe) {
   const { B, gear: g } = W, M = B.rig.m, c = W.out.trousers;
   const m0 = g.mark();
   const nv = Math.round(8 * B.q), rings: Ring[] = [];
   for (let i = 0; i <= nv; i++) {
     const y = lerp(B.crotchY - 0.01, M.hipY + 0.14 * B.s, i / nv), t = B.torso(y);
-    rings.push({ c: new Vector3(0, y, t.cz), q: ID_Q, rx: t.w + 0.012, rz: t.f + 0.012, rzb: t.b + 0.012, n: t.n, v: y });
+    rings.push({ c: new Vector3(0, y, t.cz), q: ID_Q, rx: t.w + SEAT, rz: t.f + SEAT, rzb: t.b + SEAT, n: t.n, v: y });
   }
   g.tube(rings, Math.round(26 * B.q), { mat: MAT.cloth, skin: (_r, _i, _a, p, o) => B.torsoSkin(p, o), col: flat(c), cap0: true });
   g.smooth(m0);
   const end = Math.min(1.9, W.out.boots.top + 0.12);
   for (const sd of ['L', 'R'] as const) {
     const m1 = g.mark(), seed = sd === 'L' ? 3 : 7;
-    const rs = stations(0.04, end, Math.round(12 * B.q)).map((t) => B.limbRing('leg', sd, t, 0.016 + 0.008 * gauss(t, 1, 0.3)));
+    const rs = stations(0.04, end, Math.round(12 * B.q)).map((t) => B.limbRing('leg', sd, t, SEAT + (0.016 - SEAT) * ss(0.12, 0.5, t) + 0.008 * gauss(t, 1, 0.3)));
     g.tube(rs, Math.round(18 * B.q), {
       mat: MAT.cloth, col: flat(c), skin: (r, _i, _a, _p, o) => B.limbSkin('leg', sd, r.s!, o),
       disp: (r, _i, a) => (0.004 + 0.006 * gauss(r.s!, 1, 0.22)) * fold(a * 1.3, r.s! * 7, seed),
@@ -153,6 +168,7 @@ export function coatUpper(W: Wardrobe) {
   const rings = ys.map((y) => coatRing(B, y));
   // a stand collar with a turned edge
   rings.push(coatRing(B, neckTop + 0.012 * s, 0.004 * s), coatRing(B, neckTop + 0.014 * s, -0.002 * s), coatRing(B, neckTop - 0.01 * s, -0.004 * s));
+  W.coat = { base: g.verts, nu: Math.round(34 * B.q), rows: rings.length };
   g.tube(rings, Math.round(34 * B.q), {
     mat: MAT.cloth, skin: (_r, _i, _a, p, o) => B.torsoSkin(p, o), col: flat(c.col),
     disp: (r, _i, a) => {
@@ -185,7 +201,8 @@ export function sleeves(W: Wardrobe) {
   const { B, gear: g } = W, s = B.s, c = W.out.coat, end = c.sleeve;
   for (const sd of ['L', 'R'] as const) {
     const m0 = g.mark(), seed = sd === 'L' ? 21 : 23;
-    const grow = (t: number) => spl([[-0.1, -0.036], [-0.07, -0.014], [-0.03, 0.004], [0.1, 0.013], [0.4, 0.022], [0.85, 0.027], [1.05, 0.03], [end - 0.22, 0.04], [end - 0.08, 0.034], [end, 0.012]], t) * s;
+    // (sleeves torn off at the shoulder: what is left lies close, and ends in a rolled edge)
+    const grow = (t: number) => spl(end < 0.6 ? [[-0.1, -0.036], [-0.07, -0.014], [-0.03, 0.004], [0.08, 0.011], [end - 0.05, 0.009], [end, 0.013]] : [[-0.1, -0.036], [-0.07, -0.014], [-0.03, 0.004], [0.1, 0.013], [0.4, 0.022], [0.85, 0.027], [1.05, 0.03], [end - 0.22, 0.04], [end - 0.08, 0.034], [end, 0.012]], t) * s;
     // the sleeve starts above the joint as a rounded cap: that is the shoulder
     const sts = [-0.1, -0.07, ...stations(-0.03, end, Math.round(14 * B.q))];
     const rings = sts.map((t) => B.limbRing('arm', sd, t, grow(t)));
@@ -194,10 +211,11 @@ export function sleeves(W: Wardrobe) {
     const last = rings.length - 2;
     g.tube(rings, Math.round(18 * B.q), {
       mat: MAT.cloth, cap0: true, skin: (r, _i, _a, _p, o) => B.limbSkin('arm', sd, Math.max(0, r.s!), o),
-      col: (r, i, _a, o) => { const tr = i >= last - 1 || r.s! > end - 0.035 ? c.trim : c.col; o[0] = tr[0]; o[1] = tr[1]; o[2] = tr[2]; },
+      col: (r, i, _a, o) => { const tr = i >= last - 1 || r.s! > end - 0.035 ? c.trim : c.sleeves ?? c.col; o[0] = tr[0]; o[1] = tr[1]; o[2] = tr[2]; },
       disp: (r, i, a) => {
         if (i >= last) return 0;
         const t = r.s!;
+        if (end < 0.6) return 0.002 * s * fold(a * 1.1, t * 6.5, seed) * ss(0, 0.1, t);
         const elbow = gauss(t, 1, 0.16), bag = gauss(t, end - 0.2, 0.16), arm = ss(0, 0.2, t);
         // at the crook of the arm the cloth stacks in rings; below it, it hangs in a bag off the forearm
         const crook = gauss(t, 1.0, 0.13) * ss(-0.3, 0.7, Math.cos(a)) * Math.sin(t * 52 + 1.5 * Math.sin(a * 2 + seed));
@@ -340,7 +358,9 @@ export function skirt(W: Wardrobe) {
     const t = cu / (cols - 1), d = rv / (rows - 1);
     const A = (0.003 + 0.026 * Math.pow(d, 1.25)) * s;
     const w = 0.62 * Math.sin(t * Math.PI * 2 * 9 + 2.2 * Math.sin(t * 17)) + 0.38 * Math.sin(t * Math.PI * 2 * 17 + 1.3 + d * 1.5);
-    return A * w * ss(0, 0.04, t) * ss(1, 0.96, t);
+    // (under the belt a fold only stands out, never dips in: what is under the coat there is a hair's breadth away)
+    const out = ss(0.5, 0.12, d);
+    return A * (w * (1 - 0.5 * out) + 0.5 * out) * ss(0, 0.04, t) * ss(1, 0.96, t);
   };
   const trimRow = (rows - 1) * (1 - 0.032 * s / (yTop - yHem)), trimCol = 0.028 * s / (Math.hypot(rest[3] - rest[0], rest[4] - rest[1], rest[5] - rest[2]) || 1);
   const o: SheetOpts = {
@@ -478,7 +498,7 @@ export function hat(W: Wardrobe) {
 // ---------------------------------------------------------------- sword
 
 /** A flat-faced prism through sections of k points each (no smoothing across edges). */
-function prism(g: Geo, sections: Vector3[][], sk: Skin, mat: number, col: number[], capEnds = true) {
+export function prism(g: Geo, sections: Vector3[][], sk: Skin, mat: number, col: number[], capEnds = true) {
   const k = sections[0].length;
   for (let f = 0; f < k; f++) {
     const m0 = g.mark(), base = g.verts;

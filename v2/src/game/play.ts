@@ -46,10 +46,12 @@ import { Hints } from './hints';
 import { GameHud } from './hud';
 import { Keeper, settleIn } from './save';
 import { CityScenes } from './scenes';
+import { G_WORLD } from '../core/physics';
+import { MomentView } from './moment-view';
 import { FolkView, GrowView } from './show';
 import { Stranger } from './stranger';
 import { built, START, testSave, type GameSave } from './state';
-import { WarmUp } from './warm';
+import { honestKeys, WarmUp } from './warm';
 import { groundOf, districtOf, openWay } from './where';
 
 const near = (a: Vec, b: Vec): boolean => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z) < 40;
@@ -101,6 +103,7 @@ export class Play {
   private readonly body: CourierBody;
   private readonly scenes: CityScenes;
   private readonly grow: GrowView;
+  private readonly moments: MomentView;
   private seen: SceneLens | null = null;
   private faced = false;
   private readonly bot: Stranger | null;
@@ -111,7 +114,8 @@ export class Play {
     this.game = new Game({ place: s.place, hero, rides: s.rides, cols: s.begin.cols, save: s.begin.save });
     const { fight } = this.game;
     this.framing = new Framing(cam, fight); this.aim = new AimHelp(cam, fight); this.kit = new Kit(fight);
-    this.fightView = new FightView(scene, camera, fight, { wet: [] });
+    this.fightView = new FightView(scene, camera, fight, { wet: [] }, { tier: s.phone ? 'phone' : 'desktop', shared: s.town?.view.shared });
+    honestKeys(s.view.renderer);
     this.warmUp = new WarmUp(scene, () => this.fightView.stock());
     this.fightHud = new ArenaHud(fight, camera, true);
     // the real Courier, dressed city or grey
@@ -119,8 +123,9 @@ export class Play {
     if (!dress) view.setBody(body.group);
     this.body = new CourierBody(body, hero, fight);
     view.onPose = (m, feet) => { dress?.walked(feet, m.grounded); const lens = this.seen!, acted = this.scenes.draw(this.dt, this.k, feet, lens); this.body.draw(this.paused ? 0 : this.dt, feet, acted); };
-    this.scenes = new CityScenes({ game: this.game, scene, place: s.place, hero, cam, rides: s.rides, sound: s.sound, dress, phone, town: s.town });
+    this.scenes = new CityScenes({ game: this.game, scene, place: s.place, hero, cam, rides: s.rides, sound: s.sound, dress, phone, town: s.town, busy: () => !!(this.hints?.now || this.game.saying || this.game.box || this.game.prompt) });
     this.grow = new GrowView(scene);
+    this.moments = new MomentView(scene, this.game, phone, (x, z, y) => { const h = s.place.phys.cast(x, y + 1.2, z, 0, -1, 0, 4, G_WORLD); return h ? y + 1.2 - h.t : y; });
     this.folk = new FolkView(scene, this.game, (id) => this.scenes.crown(id) ?? s.town?.crown(id) ?? null);
     this.bot = s.q.get('bot') === '1' ? new Stranger(this.game, s.rides).holds(cam) : null;
     this.hints = new Hints(this.game);
@@ -136,6 +141,7 @@ export class Play {
     });
     this.game.on((e) => {
       if (e.type === 'coins') this.hud.coin();
+      if (e.type === 'startle') s.town?.notice(e.at);
       if (e.type === 'out') console.info(`get me out: from ${[e.from.x, e.from.y, e.from.z].map((v) => v.toFixed(1)).join(', ')} to ${e.street}`);
       const { audio } = s.sound;
       if (e.type === 'level') {
@@ -165,7 +171,7 @@ export class Play {
     const { game, s: { sound: { teller } } } = this;
     game.voice = (w) => {
       teller.hush();
-      const person = game.folk.bodies.find((b) => b.person.id === w.who), foe = game.fight.foes.find((f) => f.alive && f.awake);
+      const person = [...game.folk.bodies, ...game.moments.people].find((b) => b.person.id === w.who), foe = game.fight.foes.find((f) => f.alive && f.awake);
       const here = w.who === 'courier' || w.who === 'ma' && w.through ? null : person && near(person.pos, this.s.hero.pos) ? () => ({ x: person.pos.x, y: person.pos.y + 1.5, z: person.pos.z }) : !person && foe ? () => foe.chest : null;
       // (a line the voices do not know yet is read at a reader's pace)
       return w.id in LINES ? teller.say(w.id as LineId, here) : w.secs;
@@ -229,6 +235,7 @@ export class Play {
     this.fightView.draw(dt, cam);
     this.folk.draw(cam.eye, this.s.hero);
     this.grow.draw(this.paused ? 0 : dt, this.s.hero.pos);
+    this.moments.draw(this.paused ? 0 : dt, this.s.hero);
   }
   /** with the camera where the picture was taken */
   after(dt: number): void {
@@ -239,5 +246,7 @@ export class Play {
   /** behind the title: draw what play will soon need, the way the lens looks; null when that is done */
   warm(yaw: number | null): void { this.scenes.warm = yaw; if (yaw === null) this.warmUp.done(); else this.warmUp.show(); }
   private readonly warmUp: WarmUp;
+  /** the foes that are people have their bodies: the title waits for this as it does for the street's people */
+  get peopled(): boolean { return this.fightView.people?.there ?? true; }
   thumbs(): ThumbKit { const kit = this.kit.now(); document.body.classList.toggle('armed', kit.shown.length > 3); return kit; }
 }

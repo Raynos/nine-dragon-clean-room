@@ -13,6 +13,7 @@ import { idleState, type GroundProbe, type HeroState } from './state';
 import { umbrellaGeo } from './props';
 import { buildHead, MORPHS, type HeadBuild, type HeadMarks } from './head';
 import { faceTexture } from './facetex';
+import { gangPieces } from './gang';
 import { COURIER_OUTFIT, SWORD, bracers, boots, coatUpper, hat, hood, sashBelt, scabbard, scarf, skirt, sleeves, swordGeo, trousers, type Outfit, type Wardrobe } from './garments';
 
 const _s = new THREE.Vector3(), _q = new THREE.Quaternion();
@@ -44,6 +45,8 @@ export class Hero {
   readonly wind = new THREE.Vector3();
   /** CPU milliseconds the last update took. */
   lastMs = 0;
+  /** A light of its own over all of it (r, g, b, as bright as wanted): a hit's flash, the glow of a blow that is coming. Black is none. */
+  readonly lit = new THREE.Color(0, 0, 0);
   private armedShown: boolean | null = null;
   private rest = idleState();
   private st: HeroState = idleState();
@@ -159,6 +162,7 @@ export class Hero {
     mesh.bind(this.skeleton, new THREE.Matrix4());
     mesh.castShadow = mesh.receiveShadow = true;
     mesh.frustumCulled = false;
+    mesh.userData.lit = this.lit;
     this.group.add(mesh);
     this.meshes.push(mesh);
     this.triangles += geo.tris;
@@ -172,6 +176,8 @@ export interface CreateOptions {
   outfit?: Outfit;
   /** The face already painted (by `faceTexture` with the same params, seed and tier, in a worker say): create() then paints none. */
   face?: THREE.Texture;
+  /** Skin, clothes and what is held as one mesh, not two: a draw less for somebody of whom there are many. */
+  oneBody?: boolean;
   /**
    * The head already built (by `buildHead` on a body of the same params and seed, with the same tier's `normals` and the same
    * hair, in a worker say): create() then builds none. A head that has crossed from a worker has lost the functions in its
@@ -208,6 +214,7 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
     if (out.scarf) scarf(W);
     if (out.hat) hat(W);
     if (out.hood) hood(W);
+    gangPieces(W);
     if (out.sword) {
       const sp = socketSpecs(rig).sheath, hb = rig.id.hips;
       scabbard(W, sp.pos.clone().applyQuaternion(rig.restQ[hb]).add(rig.restPos[hb]), rig.restQ[hb].clone().multiply(sp.q));
@@ -215,6 +222,7 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
   }
   const mats = heroMaterial({});
   hero.uniforms.push(mats.uniforms);
+  if (opts.oneBody && gear.tris) { join(skin, gear); gear.idx.length = 0; }
   hero.addSkinned(skin, mats.material, 'skin');
   // the head is its own mesh: it alone carries the face's morph targets and painted map
   const face = opts.face ?? faceTexture(head.marks, p, out.hair, T.faceTex, seed);
@@ -232,7 +240,7 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
     const cm = heroMaterial({ cloth: hero.clothGPU });
     hero.uniforms.push(cm.uniforms);
     const mesh = new THREE.Mesh(cloth.toGeometry(), cm.material);
-    mesh.name = 'cloth'; mesh.castShadow = mesh.receiveShadow = true; mesh.frustumCulled = false;
+    mesh.name = 'cloth'; mesh.castShadow = mesh.receiveShadow = true; mesh.frustumCulled = false; mesh.userData.lit = hero.lit;
     hero.group.add(mesh); hero.meshes.push(mesh); hero.triangles += cloth.tris;
   }
   if (out.sword && !opts.bare) {
@@ -250,6 +258,13 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
   if (face && !opts.bare && (out.hat || out.hood)) hm.uniforms.skinWet.value = 0.12;
   hero.update(0);
   return hero;
+}
+
+/** all of `b` into `a` */
+function join(a: Geo, b: Geo) {
+  const base = a.verts;
+  for (const k of ['pos', 'nrm', 'uv', 'uv1', 'col', 'si', 'sw', 'mat'] as const) { const to = a[k], from = b[k]; for (let i = 0; i < from.length; i++) to.push(from[i]); }
+  for (const i of b.idx) a.idx.push(base + i);
 }
 
 export { MORPHS };

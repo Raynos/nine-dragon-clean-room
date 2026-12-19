@@ -60,8 +60,8 @@ export class Animator {
   private r: Rng;
   private t = 0; private first = true;
   private pvx = 0; private pvz = 0; private ax = 0; private az = 0; private pFacing = 0; private yawRate = 0;
-  private wAir = 0; private wGlide = 0; private wDive = 0; private wZip = 0; private wDodge = 0; private wStun = 0; private wClimb = 0; private wLadder = 0; private wArmed = 0;
-  private stunT = 0; private airT = 0; private wasGrounded = true; private lastVy = 0;
+  private wAir = 0; private wDown = 0; private wCarry = 0; private wGlide = 0; private wDive = 0; private wZip = 0; private wDodge = 0; private wStun = 0; private wClimb = 0; private wLadder = 0; private wArmed = 0;
+  private stunT = 0; private downT = 9; private downUp = Infinity; private airT = 0; private wasGrounded = true; private lastVy = 0;
   private land = 0; private landV = 0; private drop = 0; private wasMoving = false;
   private support = 1; private supportT = 4; private shift = 0;
   private lookYaw = 0; private lookPitch = 0; private glanceYaw = 0; private glancePitch = 0; private glanceT = 1;
@@ -74,7 +74,7 @@ export class Animator {
 
   /** 0 upright .. 1 bent with age. */
   stoop = 0;
-  constructor(readonly rig: Rig, grips: Record<string, { q: Quaternion }>, seed = 1, lidClose = 0.8) {
+  constructor(readonly rig: Rig, grips: Record<string, { q: Quaternion; pos?: Vector3 }>, seed = 1, lidClose = 0.8) {
     this.S = new Solver(rig, grips);
     this.r = rng(seed * 31 + 7);
     this.face = new Face(rng(seed * 53 + 3), lidClose);
@@ -109,7 +109,7 @@ export class Animator {
     const af = this.ax * sinF + this.az * cosF, as = this.ax * cosF - this.az * sinF;
 
     // ---- which pose owns the body
-    const m = st.mode, onGround = st.grounded && (m === 'move' || m === 'stun' || m === 'dodge');
+    const m = st.mode, onGround = st.grounded && (m === 'move' || m === 'stun' || m === 'dodge' || m === 'down');
     const air = !st.grounded && (m === 'move' || m === 'vault' || m === 'stun');
     this.wAir = damp(this.wAir, air ? 1 : 0, air ? 14 : 22, dt);
     this.wGlide = damp(this.wGlide, m === 'glide' ? 1 : 0, 9, dt);
@@ -119,6 +119,9 @@ export class Animator {
     this.wClimb = damp(this.wClimb, m === 'climb' ? 1 : 0, 10, dt);
     this.wLadder = damp(this.wLadder, m === 'ladder' ? 1 : 0, 10, dt);
     this.wStun = damp(this.wStun, m === 'stun' ? 1 : 0, m === 'stun' ? 30 : 7, dt);
+    this.wDown = damp(this.wDown, m === 'down' ? 1 : 0, m === 'down' ? 30 : 9, dt);
+    // (when it is told no more that it is down, the fall's clock runs on: it finishes getting up, it does not lie down again)
+    if (m === 'down') { this.downT = st.down?.t ?? this.downT + dt; this.downUp = st.down?.up ?? Infinity; } else this.downT += dt;
     this.stunT = m === 'stun' ? this.stunT + dt : 0;
     this.umbrella = damp(this.umbrella, m === 'glide' ? 1 : 0, m === 'glide' ? 14 : 20, dt);
     if (!st.grounded) { this.airT += dt; if (st.vel.y > this.lastVy + 3 && this.airT > 0.12) this.flip = 1; } else this.airT = 0;
@@ -180,6 +183,7 @@ export class Animator {
     if (this.wAir > 0.002) { this.poseAir(this.tmp, st, m === 'vault'); p.lerp(this.tmp, this.wAir); }
     if (this.wDodge > 0.002) { this.poseDodge(this.tmp, vf, vs, speed); p.lerp(this.tmp, this.wDodge); }
     if (this.wStun > 0.002 && st.grounded) { this.poseStun(this.tmp, p); p.lerp(this.tmp, this.wStun); }
+    if (this.wDown > 0.002) { const w = this.poseDown(this.tmp, p, this.downT, this.downUp) * this.wDown; p.lerp(this.tmp, w); }
     if (this.wGlide > 0.002) { this.poseGlide(this.tmp, vf, vs, st); p.lerp(this.tmp, this.wGlide); }
     if (this.wDive > 0.002) { this.poseDive(this.tmp, vs); p.lerp(this.tmp, this.wDive); }
     this.aim(st, sinF, cosF);
@@ -189,8 +193,32 @@ export class Animator {
 
     // ---- the sword in hand, then any one-shot move
     const act = st.action && st.action.t < ACTIONS[st.action.name].dur ? st.action : null;
-    this.wArmed = damp(this.wArmed, st.armed && m !== 'glide' && m !== 'climb' && m !== 'ladder' ? 1 : 0, 12, dt);
-    if (this.wArmed > 0.01) {
+    this.wArmed = damp(this.wArmed, st.armed && m !== 'glide' && m !== 'climb' && m !== 'ladder' ? 1 : 0, st.carry ? 6 : 12, dt);
+    this.wCarry = damp(this.wCarry, st.carry && m !== 'down' ? 1 : 0, 10, dt);
+    if (st.carry === 'long' && this.wCarry > 0.01) {
+      // a long gun in both hands across the body, the muzzle up by the left shoulder; when there is a fight, lower and forward
+      S.trunk(p);
+      const up = this.wArmed, sway = 0.12 * aA * ph;
+      S.dirFromChest(_blade.set(lerp(0.66, 0.42, up), lerp(0.52, 0.2, up) + sway, lerp(0.54, 0.88, up)).normalize());
+      S.dirFromChest(_edge.set(0.5, -0.7, 0.3).normalize());
+      S.grip(this.tmp.copy(p), 'R', S.fromChest(-0.21, lerp(-0.25, -0.15, up) - 0.03 * run * amp, lerp(0.14, 0.2, up), _hp), _blade, _edge);
+      this.tmp.handR.pole.copy(S.dirFromChest(_v.set(-0.7, -0.5, -0.5)));
+      // the left hand under the barrel, palm up
+      S.hold(this.tmp, 'L', _hp.copy(this.tmp.handR.pos).addScaledVector(_blade, 0.46 * s), _blade, S.dirFromChest(_edge.set(0.5, -0.8, 0.2).normalize())); this.tmp.handL.pole.copy(S.dirFromChest(_v.set(0.7, -0.6, -0.2)));
+      this.tmp.handR.curl = this.tmp.handL.curl = 1; this.tmp.handR.thumb = this.tmp.handL.thumb = 0.9;
+      p.handR.lerp(this.tmp.handR, this.wCarry); p.handL.lerp(this.tmp.handL, this.wCarry);
+    } else if (st.carry === 'chopper' && this.wCarry > 0.01) {
+      // a chopper: hanging by the leg when there is nothing to do, blade down; up in front of the right shoulder for a fight
+      S.trunk(p);
+      const up = this.wArmed, back = Math.max(run * amp, this.wAir);
+      S.grip(this.tmp.copy(p), 'R', S.fromChest(lerp(-0.25, -0.3, up), lerp(-0.42, -0.1, up) - 0.1 * back * up + 0.03 * aA * ph, lerp(0.06, 0.24, up) - 0.2 * back * up + 0.1 * aA * ph * (1 - up), _hp),
+        S.dirFromChest(_blade.set(lerp(-0.1, -0.3, up), lerp(-0.8, 0.75, up), lerp(0.6, 0.58, up) - 0.5 * back * up).normalize()), S.dirFromChest(_edge.set(0.3 * up, lerp(-0.6, -0.5, up), lerp(-0.8, 0.8, up)).normalize()));
+      this.tmp.handR.pole.copy(S.dirFromChest(_v.set(-0.6, -0.5, -0.6)));
+      this.tmp.handR.curl = 1; this.tmp.handR.thumb = 0.9;
+      p.handR.lerp(this.tmp.handR, this.wCarry);
+      // the free hand comes up as a guard
+      if (up > 0.01) { S.arm(this.tmp, 'L', 0.55 + 0.2 * aA * ph, 0.2, 1.5, 0.5); this.tmp.handL.curl = 0.75; p.handL.lerp(this.tmp.handL, up * this.wCarry * (1 - 0.6 * back)); }
+    } else if (this.wArmed > 0.01) {
       S.trunk(p);
       const back = Math.max(run * amp, this.wAir, this.wDive);
       const h = S.arm(this.tmp.copy(p), 'R', lerp(0.12, -0.45, back) + 0.25 * aA * ph, 0.2 + 0.1 * back, lerp(0.5, 0.75, back), 0.2);
@@ -206,7 +234,7 @@ export class Animator {
     if (m === 'glide') this.swordInHand = false;
 
     // ---- the pelvis may not sit higher than planted legs can reach
-    if (onGround) {
+    if (onGround && this.wDown < 0.5) {
       S.trunk(p);
       let need = 0;
       for (const sd of SIDES) {
@@ -226,7 +254,7 @@ export class Animator {
 
     // ---- head and eyes: look where it is going, or at what it is told to
     this.look(dt, st, sinF, cosF, vf, vs, moving);
-    const lookW = 1 - Math.max(this.wDive, this.wStun * 0.8, this.wClimb * 0.6, this.wLadder * 0.6);
+    const lookW = 1 - Math.max(this.wDive, this.wDown, this.wStun * 0.8, this.wClimb * 0.6, this.wLadder * 0.6);
     p.neck.y += this.lookYaw * 0.33 * lookW; p.head.y += this.lookYaw * 0.5 * lookW; p.chest.y += this.lookYaw * 0.08 * lookW;
     p.neck.x += this.lookPitch * 0.35 * lookW; p.head.x += this.lookPitch * 0.5 * lookW;
     S.solve(p);
@@ -404,6 +432,39 @@ export class Animator {
     S.arm(this.tmp2.copy(p), 'L', 0.75, 0.2, 0.25, 0.2); p.handL.lerp(this.tmp2.handL, u);
     S.arm(this.tmp2, 'R', -0.5, 0.6, 0.7, 0); p.handR.lerp(this.tmp2.handR, u);
     p.handL.curl = lerp(p.handL.curl, 0.05, u); p.handL.spread = u;
+  }
+
+  /**
+   * Off the feet: the knees give, the body goes over backwards and lies there, one knee up, the arms where they fell. If it
+   * gets up (`up`, s), that is by way of a crouch. Gives how much of this pose there is: the rest is `ground`, standing.
+   */
+  private poseDown(p: Pose, ground: Pose, t: number, up: number): number {
+    const S = this.S, s = this.s, r = this.rig, hipY = r.restPos[r.id.hips].y;
+    // how far over (0 upright .. 1 flat), and, getting up, how far it is still a crouch
+    const rise = ss(up, up + 0.3, t), over = ss(0.05, 0.4, t) * (1 - rise), squat = ss(0, 0.16, t) * (1 - over) * (1 - ss(up + 0.22, up + 0.5, t));
+    const bounce = 0.05 * s * Math.max(0, Math.sin((t - 0.38) * 18)) * ss(0.7, 0.38, t);
+    p.copy(ground);
+    p.hips.set(0, lerp(-0.36 * s * squat, -(hipY - 0.115 * s) + bounce, over), lerp(-0.1 * s * squat, -0.62 * s, over));
+    p.hipsRot.set(lerp(0.35 * squat * rise - 0.3 * squat * (1 - rise), -1.5, over), 0.12 * over, 0.05 * over);
+    p.spine.set(lerp(0.25 * squat * rise, 0.06, over), 0, 0.05 * over); p.chest.set(lerp(0.2 * squat * rise - 0.2 * squat * (1 - rise), 0.1, over), -0.08 * over, 0.04 * over);
+    p.neck.set(lerp(0, -0.12, over), 0.2 * over, 0); p.head.set(lerp(-0.2 * squat * (1 - rise), -0.16, over), 0.3 * over, 0.1 * over);
+    p.shrugL = p.shrugR = 0.12 * over;
+    S.trunk(p);
+    const lie = Math.max(over, squat * 0.999);
+    if (lie > 0) {
+      // (legs and arms are swung from the body, not set on the ground: it has no weight on them)
+      S.leg(this.tmp2.copy(p), 'L', lerp(0.9, 0.78, over), 0.14, lerp(1.7, 1.35, over)); S.leg(this.tmp2, 'R', lerp(0.75, 0.1, over), 0.18 * over + 0.08, lerp(1.6, 0.2, over));
+      this.tmp2.footL.pitch = 0.2 + 0.4 * over; this.tmp2.footR.pitch = 0.7 * over; this.tmp2.footL.yaw = this.tmp2.footR.yaw = 0;
+      // (standing up, the feet stay where they are planted; only the fall takes them off the ground)
+      const k = over > 0 ? Math.max(over, 1 - rise) * ss(0.05, 0.25, t) : 0;
+      p.footL.lerp(this.tmp2.footL, k); p.footR.lerp(this.tmp2.footR, k);
+      S.arm(this.tmp2, 'L', lerp(0.6, -0.05, over), lerp(0.5, 1.25, over), lerp(0.9, 0.55, over), 0); S.arm(this.tmp2, 'R', lerp(-0.4, -0.02, over), lerp(0.6, 0.95, over), lerp(0.7, 1.05, over), 0);
+      // (what is in the hand lies along the ground beside it)
+      S.grip(this.tmp2, 'R', _hp.copy(this.tmp2.handR.pos), _blade.set(-0.45, 0.03, 0.89), _edge.set(0.1, -1, 0), over);
+      p.handL.lerp(this.tmp2.handL, lie); p.handR.lerp(this.tmp2.handR, lie);
+      p.handL.curl = lerp(p.handL.curl, 0.3, over); p.handL.spread = 0.5 * over;
+    }
+    return Math.max(lie, ss(0, 0.1, t) * (1 - ss(up + 0.3, up + 0.55, t)));
   }
 
   private poseGlide(p: Pose, vf: number, vs: number, st: HeroState) {

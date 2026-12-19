@@ -27,10 +27,23 @@ const T = {
   fold:    [1,    0.55, 0.2,  0,    0,    0,    0,    0,    0,    0,    0],
 };
 
-export interface HeroUniforms { wet: { value: number }; glow: { value: number }; glowColor: { value: THREE.Color };
+export interface HeroUniforms { /** the page's one wetness (setWet): the same for everybody */ wet: { value: number }; glow: { value: number }; glowColor: { value: THREE.Color };
   /** 0 young skin .. 1 old: rougher, more mottled. */ age: { value: number };
   /** How much rain reaches skin drawn with this material: 1 bare-headed, near 0 under a hat or hood. */ skinWet: { value: number };
   /** Unused now: each card carries its own fullness. */ hairBody: { value: number } }
+
+/**
+ * How wet everybody is, 0 dry .. 1 soaked: one number for the whole page, since it rains on all or on none. The city is
+ * sunny, so people are dry until somebody says it rains.
+ */
+const WET = uniform(0);
+export const setWet = (v: number): void => { WET.value = Math.min(1, Math.max(0, v)); };
+const DARK = new THREE.Color(0, 0, 0);
+/**
+ * A light of somebody's own, added to all of them: a hit's white flash, the glow of a blow that is coming. Asked for anew for
+ * every mesh drawn (`mesh.userData.lit`, a Color; Hero.lit sets it), so it works for bodies that share one material too.
+ */
+const LIT = uniform(new THREE.Color(0, 0, 0)).onObjectUpdate(({ object }) => (object?.userData.lit as THREE.Color | undefined) ?? DARK);
 
 export interface MaterialOpts { cloth?: ClothGPU; face?: THREE.Texture; detailSize?: number; /** the mesh carries hair cards (head.ts): cut them into strands */ hair?: boolean }
 
@@ -46,7 +59,7 @@ function perturb(N: any, st: any, mapXY: any, strength: any) {
 
 export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysicalNodeMaterial; uniforms: HeroUniforms } {
   const m = new THREE.MeshPhysicalNodeMaterial();
-  const wet = uniform(0.7), glow = uniform(0), glowColor = uniform(new THREE.Color(1, 0.35, 0.12)), age = uniform(0), skinWet = uniform(1), hairBody = uniform(1);
+  const wet = WET, glow = uniform(0), glowColor = uniform(new THREE.Color(1, 0.35, 0.12)), age = uniform(0), skinWet = uniform(1), hairBody = uniform(1);
   const id = int(attribute('mat', 'float').add(0.5));
   // the table rides in three vec4 arrays: one uniform buffer each (a stage may hold only 12)
   const keys = Object.keys(T) as (keyof typeof T)[];
@@ -136,7 +149,7 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
   const sheenCol = mix(base.mul(1.5).add(0.05), base.mul(vec3(2.6, 1.1, 0.8)).add(vec3(0.03, 0.008, 0.004)), isSkin);
   m.sheenNode = sheenCol.mul(tab('sheen')).mul(rain.mul(0.7).oneMinus());
   m.sheenRoughnessNode = mix(float(0.5), float(0.75), isSkin);
-  m.emissiveNode = glowColor.mul(glow).mul(isGlow).mul(8);
+  m.emissiveNode = glowColor.mul(glow).mul(isGlow).mul(8).add(LIT);
   void vec2; void vec3;
   return { material: m, uniforms: { wet, glow, glowColor, age, skinWet, hairBody } as unknown as HeroUniforms };
 }

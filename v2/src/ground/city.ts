@@ -32,7 +32,9 @@ export class HandCity implements CellSource {
   constructor(readonly places: readonly PlaceDef[]) {
     const geo: PlaceGeo = { solids: [], anchors: [], updrafts: [], labels: [], spawn: vec(places[0].spawn.at) };
     for (const p of places) {
-      const b = p.build(), g = b.geo(geo.spawn);
+      const b = p.build();
+      b.openTo(places.map((q) => q.id));
+      const g = b.geo(geo.spawn);
       this.builds.set(p.id, b);
       // (one at a time: a wall of homes is thousands of parts, too many for one call)
       for (const s of g.solids) geo.solids.push(s);
