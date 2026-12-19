@@ -4,8 +4,10 @@ Latest round only is kept here as pictures. Clips and frames live in
 `~/.cache/nine-dragon-hero/`, outside the repo. Real game references are
 judged in words only; none are stored here.
 
-- `r2/`: the fixed cameras and the movement strips, round 2 (2026-12-18).
-- `scene/`: the proof scene "Don't go up there", wide and tall boards.
+- `r2/`: the movement strips, round 2 (2026-12-18). Not reshot since.
+- `r3/`: faces, hands, figures, and the scene's before and after.
+- `scene/`: the proof scene "Don't go up there", wide and tall boards,
+  round 3.
 
 ## Silhouette list (against docs/mockups/arrival-square-d.jpg)
 
@@ -104,3 +106,78 @@ order: arrival, dont-go-up-there, plumb-line, lift-sticks.
   `__dress.lightCourier = false`, then
   `look.actorLight(0 | 1, pos | null, [r, g, b], power, radius)`;
   lantern 7, street lamp 26, key 9 at 2 m.
+
+## Loop round 3 (2026-12-18)
+
+Before is the clip the lead merged (b4692f8); after is commit 5c742cc.
+`r3/before-after.jpg` has four frames of the scene at the same times,
+before above, after below: 6.0 s, 7.9 s, 14.4 s, 19.8 s.
+
+| Thing | Before | After | Why not higher |
+|-------|--------|-------|----------------|
+| People | 3 | 4 | noses and lips are lumps; see below |
+| Animation, acting | 4 | 5 | listeners move, but on cues, not thought |
+| Staging, camera | 5 | 6 | two shots restaged; all eight hold |
+| Light | 5 | 5 | key and rims only; no bounce, no haze |
+| Background | 2 | 2 | boxes; waits for the real square |
+
+Against the Cyberpunk stills, in words. Their people have skin that
+takes light under the surface, hair in many soft layers with a shine
+along the strand, and cloth with stitched seams and wear that sits in
+the folds. Ours are clear, invented characters with one good trick each:
+Old Yeung's hair and lined face, the girl's fringe under a hood, the
+Courier's hat. At two metres ours read as carved figures, theirs as
+people. Their backgrounds are full to the edge of every frame; ours is
+a stage of boxes and is the lowest mark by far.
+
+The lowest mark is the background and I could not fix it this round:
+the real Dragon Gate Square is on the look lane's branch, not yet on
+main. So the round went on the next lowest, people, and on acting.
+
+What changed:
+
+- Hair is cards cut into strands in the shader (about 21 to a card,
+  with gaps, loose ends and an uneven hairline). Brows and lashes are
+  cut the same way. Stubble is still painted.
+- Lids sit over the top of the iris, with lashes, a tear line and a
+  soft shadow from the lid on the eyeball. Ears are their own mesh with
+  a rolled rim.
+- Skin is mottled and pored in colour and roughness, warmer where it is
+  thin, older by a number, and dry under a hat or hood.
+- Hands grow out of the forearm; fingers have knuckles, webs, tendons.
+- Cloth has slow heavy folds, pleats over the belt, rings at the inner
+  elbow, soaks from the shoulders down and wears pale near the hem.
+- Acting: eight small listening moves (shift, tilt, wring, sigh, shrug,
+  bounce, hilt, lean) keyed for whoever is not speaking. "Up there" is
+  now a thumb over the shoulder with the chin lifted, then an open palm
+  and a shake of the head; before, he pointed sideways at nothing.
+- "The look up" is a profile under the hat against a dark wall. The
+  Courier's face fails front on, so the shot goes round it.
+- "Up the stairs" is framed by the solver, not placed by hand: all
+  three stay in frame and the girl is seen to run off.
+- On stairs the steps come shorter and quicker, and the Courier climbs
+  at 1.8 m/s, so the knee no longer comes up to the belt.
+- No mesh holds a number that is not one (tests/hero/nan.test.ts).
+
+Three worst faults now:
+
+1. The set. Every frame has bare boxes behind the people.
+2. Noses, lips and the Courier's whole face front on. The head is a
+   smooth shape cast from its axis, so the underside of the nose, the
+   nostrils and the lip edge are not there to light. This is where
+   code-made people stop improving by shading alone; the next gain is
+   in the sculpt (nose wings, nostrils, lip border, lid crease), by
+   code or by scripted Blender.
+3. Acting is cues on a timeline. Nobody anticipates, and hands never
+   touch anything: the pat stops short of the old man's arm.
+
+Also still wrong: Yeung's hair is a white mop from behind at a
+distance; brows read as dark bands at mid distance; the bracer shows
+cloth through it; no seams or gold thread on the coat yet.
+
+Numbers: Courier 49,650 triangles on the hero tier (budget 60,000),
+Yeung 38,862, the scene about 270,000 triangles in 92 to 144 draws.
+Animator 0.04 to 0.08 ms a person. Tests: 88 pass.
+
+Clips: `~/.cache/nine-dragon-hero/c8/dont-go-up-there-1280x720.mp4` and
+`c8t/dont-go-up-there-720x1280.mp4`, 26 s, with voices, no black frames.
