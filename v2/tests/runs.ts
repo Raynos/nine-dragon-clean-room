@@ -8,7 +8,7 @@ import { Bot } from './bot';
 /** hold jump long enough for its full height, let go before the hold opens the umbrella */
 const HOLD = 0.27;
 
-const there = (b: Bot, l: Lane) => b.hero.grounded && b.hero.pos.y >= l.goal.y && b.hero.pos.z <= l.goal.z;
+const there = (b: Bot, l: Pick<Lane, 'goal'>) => b.hero.grounded && b.hero.pos.y >= l.goal.y && b.hero.pos.z <= l.goal.z;
 
 /** just walk at it */
 export function walkAt(place: Place, l: Lane): boolean {
@@ -20,7 +20,7 @@ export function walkAt(place: Place, l: Lane): boolean {
 }
 
 /** one run: jump `at` metres before the edge (negative: past it), and again `second` s later */
-function jumpRun(place: Place, l: Lane, sprint: boolean, at: number, second: number | null): boolean {
+export function jumpRun(place: Place, l: Pick<Lane, 'start' | 'edge' | 'goal'>, sprint: boolean, at: number, second: number | null): boolean {
   const b = new Bot(place, l.start);
   b.stick(0, -1);
   if (sprint) { b.pad.tap('dodge'); b.run(M.dodgeTime + 0.1); }

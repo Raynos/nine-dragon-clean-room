@@ -112,7 +112,8 @@ export class Physics {
     return worldStamp({ colliders: { forEach(f: (c: StampCollider) => void) { for (let i = 0; i < body.numColliders(); i++) f(body.collider(i)); } } });
   }
 
-  /** Make queries see colliders added since the last step (a zero-length step: nothing moves). */
+  /** Make queries see colliders added since the last step (a zero-length step: nothing moves). Never after
+   *  movePlatform: a step of no length loses a moved platform to every query. A real step() finds it. */
   refreshQueries() {
     this.world.timestep = 0;
     this.world.step();
@@ -177,6 +178,8 @@ export class Physics {
   teleport(c: Capsule, x: number, y: number, z: number) {
     c.body.setTranslation({ x, y, z }, true);
     c.body.setNextKinematicTranslation({ x, y, z });
+    // or the next move would start from the old place: a collider follows its body only when told, or at a step
+    this.world.propagateModifiedBodyPositionsToColliders();
   }
 
   /** ray against world (and optionally other groups). dir must be normalised. */

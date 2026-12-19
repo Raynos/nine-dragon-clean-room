@@ -4,6 +4,7 @@ import type { Vec } from '../src/core/hook';
 import { Physics, type BoxCol } from '../src/core/physics';
 import { Place, type PlaceGeo } from '../src/core/place';
 import { M } from '../src/metrics';
+import { STICK_R, Thumbs, type ThumbLayout, type ThumbSink } from '../src/ui/thumbs';
 
 export class Pad implements Controls {
   move = { x: 0, y: 0 };
@@ -11,6 +12,8 @@ export class Pad implements Controls {
   private down = new Map<MoveAction, number>();
   private pressed = new Map<MoveAction, number>();
 
+  /** the stick: x right, y forward */
+  push(x: number, y: number) { this.move.x = x; this.move.y = y; }
   press(a: MoveAction) { if (!this.down.has(a)) { this.down.set(a, this.now); this.pressed.set(a, this.now); } }
   release(a: MoveAction) { this.down.delete(a); }
   tap(a: MoveAction) { this.press(a); this.release(a); }
@@ -24,8 +27,37 @@ export class Pad implements Controls {
   }
 }
 
+/** The same hand, but on glass: every press and push is a finger on the touch layout, and it has two thumbs. */
+export class ThumbPad extends Pad implements ThumbSink {
+  readonly thumbs: Thumbs;
+  private right: MoveAction | null = null;
+  private left = false;
+  constructor(layout: ThumbLayout) { super(); this.thumbs = new Thumbs(this, layout); }
+
+  override push(x: number, y: number) {
+    const { x: x0, y: y0 } = this.thumbs.layout.rest;
+    if (!this.left) { this.thumbs.down(1, x0, y0); this.left = true; }
+    this.thumbs.move(1, x0 + x * STICK_R * 1.05, y0 - y * STICK_R * 1.05);
+  }
+  override press(a: MoveAction) {
+    if (a === 'sprint') throw new Error('no such button');
+    if (this.right && this.right !== a) throw new Error(`one thumb, two buttons: ${this.right} and ${a}`);
+    const b = this.thumbs.layout.buttons[a];
+    this.right = a;
+    this.thumbs.down(2, b.x + 5, b.y - 6);
+  }
+  override release(a: MoveAction) { if (this.right === a) { this.right = null; this.thumbs.up(2); } }
+
+  setTouchMove(x: number, y: number) { super.push(x, y); }
+  readonly turned = { x: 0, y: 0 };
+  addTouchLook(dx: number, dy: number) { this.turned.x += dx; this.turned.y += dy; }
+  set(a: MoveAction, down: boolean) { if (down) super.press(a); else super.release(a); }
+}
+
 export class Bot {
-  readonly pad = new Pad();
+  /** whose hands the next bots get */
+  static hands: () => Pad = () => new Pad();
+  readonly pad = Bot.hands();
   readonly look = { yaw: 0, pitch: 0 };
   readonly hero: Mover;
   /** ticks run */
@@ -38,8 +70,7 @@ export class Bot {
   /** world stick: x east, z south, whatever the camera does */
   stick(x: number, z: number) {
     const s = Math.sin(this.look.yaw), c = Math.cos(this.look.yaw);
-    this.pad.move.x = c * x - s * z;
-    this.pad.move.y = -s * x - c * z;
+    this.pad.push(c * x - s * z, -s * x - c * z);
   }
   tick() {
     this.hero.tick(this.pad, this.look);

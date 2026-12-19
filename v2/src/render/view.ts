@@ -5,7 +5,9 @@ import { abs, color, fract, fwidth, max, mix, normalWorld, positionWorld, pass, 
 import { SpringCamera, NEAR } from '../actors/camera';
 import type { Mover } from '../actors/mover';
 import type { Anchor, Vec } from '../core/hook';
+import type { BoxCol } from '../core/physics';
 import type { PlaceGeo, Tone } from '../core/place';
+import type { Rides } from '../core/rides';
 import { M } from '../metrics';
 import type { Tier } from './tier';
 
@@ -35,10 +37,12 @@ export class View {
   private umbrella: THREE.Mesh;
   private rope: THREE.Mesh;
   private marks: { a: Anchor; mesh: THREE.Mesh }[];
+  private cars: { g: THREE.Group; doors: THREE.Mesh[] }[][];
+  private gates: THREE.Mesh[][][];
   private far = new THREE.MeshStandardNodeMaterial({ color: 0x777b80, roughness: 0.6 });
   private marked = new THREE.MeshStandardNodeMaterial({ color: JADE, emissive: JADE, emissiveIntensity: 0.9 });
 
-  constructor(private renderer: THREE.WebGPURenderer, tier: Tier, geo: PlaceGeo) {
+  constructor(private renderer: THREE.WebGPURenderer, tier: Tier, geo: PlaceGeo, private rides: Rides) {
     const s = this.scene, haze = new THREE.Color(0x8fa0ae);
     s.background = haze;
     s.fog = new THREE.Fog(haze, 60, 320);
@@ -68,7 +72,7 @@ export class View {
       air.position.set(u.x, (u.y0 + u.y1) / 2, u.z);
       s.add(air);
     }
-    for (const l of geo.labels) s.add(label(l.text, l));
+    for (const l of geo.labels) s.add(label(l.text, l, l.turn));
     const gem = new THREE.OctahedronGeometry(0.28);
     this.marks = geo.anchors.map((a) => {
       const mesh = new THREE.Mesh(gem, this.far);
@@ -76,6 +80,24 @@ export class View {
       s.add(mesh);
       return { a, mesh };
     });
+
+    // the rides: cars that move, doors and gates that come and go
+    const deck = new THREE.MeshStandardNodeMaterial({ color: 0xb08a3e, roughness: 0.7 }), shut = new THREE.MeshStandardNodeMaterial({ color: 0x8c6a2c, roughness: 0.7 });
+    const boxes = (into: THREE.Object3D, list: readonly BoxCol[], m: THREE.Material) => list.map((b) => {
+      const mesh = new THREE.Mesh(unit, m);
+      mesh.position.set(b.x, b.y, b.z); mesh.scale.set(b.hx * 2, b.hy * 2, b.hz * 2);
+      if (b.rot) mesh.quaternion.set(b.rot.x, b.rot.y, b.rot.z, b.rot.w);
+      mesh.castShadow = mesh.receiveShadow = true;
+      into.add(mesh);
+      return mesh;
+    });
+    this.cars = rides.rides.map((r) => r.cars.map(() => {
+      const g = new THREE.Group();
+      s.add(g);
+      boxes(g, r.spec.car.boxes, deck);
+      return { g, doors: boxes(g, r.spec.car.doors, shut) };
+    }));
+    this.gates = rides.rides.map((r) => r.spec.stops.map((st) => boxes(s, st.gates ?? [], shut)));
 
     const cloth = new THREE.MeshStandardNodeMaterial({ color: 0x2c4272, roughness: 0.7 }), red = new THREE.MeshStandardNodeMaterial({ color: 0xc2402c, roughness: 0.6 });
     const body = new THREE.Mesh(new THREE.CapsuleGeometry(M.bodyRadius, 2 * M.bodyHalfHeight, 8, 24), cloth);
@@ -101,8 +123,19 @@ export class View {
     this.camera.aspect = width / height;
   }
 
-  /** draw the hero with their feet at `feet`, through `cam` */
-  draw(hero: Mover, feet: Vec, cam: SpringCamera): void {
+  /** draw the hero with their feet at `feet`, through `cam`, `k` of the way from the last tick to this one */
+  draw(hero: Mover, feet: Vec, cam: SpringCamera, k: number): void {
+    const then = new THREE.Quaternion();
+    this.rides.rides.forEach((r, i) => {
+      r.cars.forEach(({ prev, pose }, c) => {
+        const { g, doors } = this.cars[i][c];
+        g.position.set(prev.x + (pose.x - prev.x) * k, prev.y + (pose.y - prev.y) * k, prev.z + (pose.z - prev.z) * k);
+        g.quaternion.set(prev.rot.x, prev.rot.y, prev.rot.z, prev.rot.w).slerp(then.set(pose.rot.x, pose.rot.y, pose.rot.z, pose.rot.w), k);
+        doors.forEach((m, d) => { m.visible = !r.doorOpen[c][d]; });
+      });
+      r.gateOpen.forEach((open, g) => this.gates[i][g].forEach((m) => { m.visible = !open; }));
+    });
+
     this.hero.position.set(feet.x, feet.y, feet.z);
     this.hero.rotation.y = hero.facing;
     this.hero.visible = cam.heroShown;
@@ -137,7 +170,7 @@ export class View {
 }
 
 /** a board of text facing +z, where the lanes start */
-function label(text: string, at: Vec): THREE.Mesh {
+function label(text: string, at: Vec, turn = 0): THREE.Mesh {
   const c = document.createElement('canvas');
   c.width = 512; c.height = 96;
   const g = c.getContext('2d')!;
@@ -150,5 +183,6 @@ function label(text: string, at: Vec): THREE.Mesh {
   map.anisotropy = 8;
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(4.8, 0.9), new THREE.MeshBasicNodeMaterial({ map, side: THREE.DoubleSide }));
   mesh.position.set(at.x, at.y, at.z);
+  mesh.rotation.y = turn;
   return mesh;
 }
