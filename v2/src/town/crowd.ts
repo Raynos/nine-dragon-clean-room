@@ -26,7 +26,7 @@ const SEEN = 34;
 /** A circle kept free that is this wide (m) is a stage: whoever lives in it walks off, and nobody walks in; they watch from the edge for a while, then turn back */
 const STAGE = 4, WATCH = 9;
 /** Who leans on a rail waves to a hero who comes into sight this near (m), and one in so many on the floor at half of that; for so long, and not again for so long (s). One after the other, so far apart (s) */
-const HAIL = 24, FRIENDLY = 0.8, WAVES = 3.2, SOON = 50, NEXT = 2.5;
+const HAIL = 24, FRIENDLY = 0.8, WAVES = 3.2, SOON = 50, NEXT = 2.5, HELLOS = 3;
 /** nearer than this they think every tick, farther every fourth (m) */
 const FINE = 26;
 
@@ -59,6 +59,8 @@ export interface Live {
   act: { name: HeroActionName; t: number } | null;
   /** what their hands are at: their work here, or what they carry */
   job: Job | null;
+  /** they came here to meet somebody (spots.ts) */
+  readonly greets?: boolean;
 }
 
 class Person implements Live {
@@ -88,7 +90,7 @@ class Person implements Live {
   calm = 0;
   stare = 0;
   /** waving until then, and not again before then */
-  waves = -Infinity; rested = -Infinity;
+  waves = -Infinity; rested = -Infinity; hellos = 0;
   /** when they last saw a fight */
   saw = -Infinity;
   startled: { p: Vec; at: number; for: number } | null = null;
@@ -99,6 +101,7 @@ class Person implements Live {
   /** not the old, and no child */
   get bold(): boolean { const { who } = this; return who.kind !== 'child' && who.voice !== 'granny' && hash2(who.seed, 21) > 0.3; }
   get spot(): Spot { return this.who.stops[this.i].spot; }
+  get greets(): boolean { return !!this.spot.greets && !this.walk; }
   get idle(): boolean { return !this.walk && !this.scared && Math.abs(this.off.x) + Math.abs(this.off.z) < 0.2; }
 
   /** where the clock has them, if nothing happened on the way */
@@ -155,10 +158,12 @@ export class Crowd {
   /** when somebody last began to wave */
   private hailed = -Infinity;
   private hails(a: Person, w: World): boolean {
-    const { who, pos } = a, x = w.hero.x - pos.x, z = w.hero.z - pos.z, d = Math.hypot(x, z), high = who.role === 'watcher';
-    if (this.clock < a.rested || this.clock - this.hailed < NEXT || (!high && (who.role === 'vendor' || who.role === 'runner' || !!who.carries || hash2(who.seed, 23) < FRIENDLY || Math.hypot(w.vel.x, w.vel.z) < 0.5))) return false;
+    const { who, pos } = a, x = w.hero.x - pos.x, z = w.hero.z - pos.z, d = Math.hypot(x, z), { greets } = a, high = greets || who.role === 'watcher';
+    if (this.clock < a.rested || (!greets && this.clock - this.hailed < NEXT) || (!high && (who.role === 'vendor' || who.role === 'runner' || !!who.carries || hash2(who.seed, 23) < FRIENDLY || Math.hypot(w.vel.x, w.vel.z) < 0.5))) return false;
     // (before them, not under their feet and not behind their back)
     if (d < 2.5 || d > (high ? HAIL : HAIL / 2) || Math.abs(w.hero.y - pos.y) > 12 || (Math.sin(a.facing) * x + Math.cos(a.facing) * z) / d < 0.25) return false;
+    // (who came to meet him waves again, until he has seen it)
+    if (greets) { a.waves = this.clock + WAVES + hash2(who.seed, this.n); a.rested = a.waves + (++a.hellos % HELLOS ? 2 : SOON); return true; }
     this.hailed = this.clock; a.waves = this.clock + WAVES; a.rested = this.clock + SOON * (0.8 + 0.6 * hash2(who.seed, this.n));
     return true;
   }

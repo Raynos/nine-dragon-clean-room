@@ -31,6 +31,8 @@ export interface LifeSpot {
   who?: SpotWho;
   /** does the rain stay off it? */
   dry?: boolean;
+  /** They wait here for whoever comes: they wave when the hero does, and call out (on a platform, in view of the doors) */
+  greets?: boolean;
   /** Always somebody here. Else they come and go, and the spot is empty now and then */
   always?: boolean;
 }

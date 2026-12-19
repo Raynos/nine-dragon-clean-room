@@ -55,5 +55,31 @@ export const LIVES: readonly PlaceLife[] = [
     ways: [...station.ways, ride('through-tower-station/bikes', 3, () => 262, [[33.5, -46], [33.5, -58], [34, -62], [34, -114], [34.5, -118], [36, -122], [36, -126], [32, -129.5], [28.5, -127], [26.5, -123], [27.5, -117], [28.5, -111], [28, -99], [28, -55], [28.5, -47], [30, -43]])],
     birds: [{ id: 'through-tower-station/birds-court', at: [41, 262, -138], wide: 2.4, many: 12 }],
   },
-  market,
+  {
+    ...market,
+    spots: [...market.spots, ...homes('west-market', [
+      // over the street, over Cloth Way, over the terrace, and over the Arcade where it runs in
+      [[-216.11, 265.4, 83.33], N, 'auntie'], [[-202.43, 265.4, 83.33], N, 'child'], [[-180.92, 265.4, 83.33], N, 'granny'], [[-168, 265.4, 83.33], N, 'girl'], [[-149.28, 265.4, 83.33], N, 'auntie'],
+      [[-204.04, 265.4, 8.68], S, 'girl'], [[-191.44, 265.4, 8.68], S, 'old man'], [[-158.29, 277.5, 8.68], S, 'granny'], [[-144.07, 277.5, 8.68], S, 'child'],
+      [[-162.68, 265.83, 23.94], W, 'auntie'], [[-162.68, 269.67, 13.71], W, 'man'], [[-147.76, 269.67, 50.67], S, 'granny'],
+    ]),
+    // who has come to the platform to meet somebody, and has a wave for everybody; near enough together for an upright phone
+    ...([[-150.4, 31.5, 'granny'], [-149.7, 30.8, 'child'], [-150.6, 35.2, 'auntie'], [-149.9, 36, 'girl']] as const).map(([x, z, who], i): LifeSpot => ({ id: `west-market/meet-${i}`, at: [x, 274, z], facing: E, doing: 'stand', group: i < 2 ? 'meet-a' : 'meet-b', who, always: true, greets: true }))],
+    // round the ramp, inside the strollers' way
+    ways: [...market.ways, ride('west-market/bikes', 4, () => 262, [
+      [-167, 62.5], [-170, 65], [-174.5, 65.8], [-190, 66], [-193, 67.5], [-210, 67.5], [-214, 65.5], [-216, 60], [-216, 53.5], [-217.5, 47], [-218.3, 39], [-217.5, 32], [-217.5, 25], [-214, 21.6], [-208.5, 19.6], [-205.5, 16.4], [-199, 15], [-188, 14.1],
+      [-183.5, 16], [-180.5, 16.4], [-177, 14.2], [-170, 14], [-166.7, 15.6], [-165.4, 22], [-165.8, 32], [-165.6, 40], [-166, 46], [-166, 59],
+    ])],
+    kites: [
+      { id: 'west-market/kite-swallow', kind: 'swallow', hand: [-206, 270.3, 85.2], up: [-187, 288, 62] },
+      { id: 'west-market/kite-dragon', kind: 'dragon', hand: [-181, 270.3, 85.2], up: [-160, 291, 58], who: 'girl' },
+      { id: 'west-market/kite-blue', kind: 'blue swallow', hand: [-200, 270.3, 5], up: [-181, 287, 17], who: 'auntie' },
+      { id: 'west-market/kite-diamond', kind: 'diamond', hand: [-193.5, 263.3, 38], up: [-186.5, 281, 33], who: 'child' },
+      { id: 'west-market/kite-goldfish', kind: 'goldfish', hand: [-154.6, 275.3, 17.6], up: [-140, 293, 1], who: 'child' },
+    ],
+    birds: [
+      { id: 'west-market/birds-middle', at: [-197, 262, 40.8], wide: 2.3, many: 14 },
+      { id: 'west-market/birds-terrace', at: [-158.4, 274, 14], wide: 1.8, many: 9 },
+    ],
+  },
 ];
