@@ -15,6 +15,8 @@ export const PLACES = {
   'dragon-gate-square:clock-yard': 'dragon-gate-square/court-2', // the broken clock, Ma’s door and her note
   'dragon-gate-square:upper-street': 'dragon-gate-square/rim-row@0.95', // a street of houses well above the square
   'dragon-gate-square:station': 'monorail/dragon-gate-square',
+  'dragon-gate-square:cat-low': 'dragon-gate-square/arcade-court', // a low court off the square: the dropped kitten
+  'dragon-gate-square:cat-high': 'dragon-gate-square/court-3', // as high as a cat would go: the rest of them
 
   'through-tower-station:station': 'monorail/through-tower-station', // the door of the train hall; Conductor Pang
   'through-tower-station:platform': 'through-tower-station/platform', // inside the hall
@@ -31,6 +33,8 @@ export const PLACES = {
   'west-market:old-works': 'west-market/engine-shed', // a big open hall or yard
   'west-market:scrapyard': 'west-market/car-breakers', // with something to stand on above
   'west-market:workshops': 'west-market/tinkers-row', // a street of them, with roofs to stand on
+  'west-market:dumplings': 'west-market/hawkers-lane@0.5', // Ping’s stall
+  'west-market:old-well': 'west-market/court-3', // well above the stall: Mr. Guo’s door
 
   'eighteen-steps:station': 'monorail/eighteen-steps',
   'eighteen-steps:stair-high': 'eighteen-steps/steps-up@0.22', // on the great stair, above its middle: Old Yeung counts here
@@ -40,6 +44,10 @@ export const PLACES = {
   'eighteen-steps:back-stair': 'eighteen-steps/back-steps@0.6', // the other way up
   'eighteen-steps:dye-works': 'eighteen-steps/dye-vats@0.4', // with roofs over it
   'eighteen-steps:road-out': 'eighteen-steps/south-road', // a road that leaves the District
+  'eighteen-steps:cobbler': 'eighteen-steps/cobblers@0.5', // Fei’s bench
+  'eighteen-steps:brother-up': 'eighteen-steps/steps-up@0.45', // Bo, as far up the great stair as Jun is down it
+  'eighteen-steps:brother-down': 'eighteen-steps/steps-down@0.3', // Jun
+  'eighteen-steps:bench': 'eighteen-steps/cobblers@0.75', // a bench for two
 
   'taiping-ward:heart': 'taiping-ward/noodle-court', // Mr. Ho’s noodle court, to be glided down to
   'taiping-ward:chalk-first': 'taiping-ward/noodle-street@0.62', // the first chalk mark, a short walk from the heart
@@ -48,6 +56,8 @@ export const PLACES = {
   'taiping-ward:laundry': 'taiping-ward/laundry-lane@0.6', // washing lines, and something to stand on above
   'taiping-ward:drips': 'taiping-ward/dripping-row@0.45', // where the water comes down
   'taiping-ward:kitchen': 'taiping-ward/shared-kitchen@0.5', // the shared kitchen
+  'taiping-ward:dentist': 'taiping-ward/court-4', // Dr. Fong’s chair, out in the air
+  'taiping-ward:hall-lift': 'taiping-ward/noodle-street@0.9', // the foot of a lift, with a speaker over it
 
   'dragon-vein:way-in': 'dragon-vein/vein-foot', // the foot of the way down; Lineman Chow
   'dragon-vein:wheel-first': 'dragon-vein/trunk-street@0.16', // on the main street: the first red wheel
@@ -59,6 +69,8 @@ export const PLACES = {
   'dragon-vein:heart': 'dragon-vein/gauge-yard', // the gauge yard beside the fresh crack: Chief Engineer Ma
   'dragon-vein:ledge': 'dragon-vein/family-ledge@0.5', // a ledge people live on
   'dragon-vein:condensers': 'dragon-vein/condenser-row@0.5', // hot wet machines
+  'dragon-vein:bath': 'dragon-vein/court-2', // a ledge of homes with a tub on it
+  'dragon-vein:bath-wheel': 'dragon-vein/back-7@0.6', // the wheel on the split pipe, round the corner
 } as const;
 
 export type Where = keyof typeof PLACES;

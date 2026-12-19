@@ -286,6 +286,9 @@ export class Game {
     this.say('A keener edge');
   }
 
+  /** somebody with something new to ask of the hero */
+  wants(id: PersonId): boolean { return this.log.live().some((l) => !l.begun && l.step.goal.do === 'talk' && l.step.goal.to === id); }
+
   // ---------------------------------------------------------------- talk
   private open(who: PersonId | null, beats: readonly Beat[], done: () => void, scene: SceneId | null = null): void {
     this.saying = null; this.queue = [];
@@ -296,6 +299,7 @@ export class Game {
     const b = this.box!, beat = b.left.shift();
     b.age = 0; b.choices = null; b.pick = 0;
     if (!beat) { this.box = null; this.hush?.(); return b.done(); }
+    if (typeof beat === 'object' && 'if' in beat) { b.left.unshift(...(this.log.flag(beat.if) ? beat.say : beat.or ?? [])); return this.next(); }
     if (typeof beat === 'object') { b.choices = beat.choose; return; }
     b.now = words(beat);
     const p = PEOPLE.find((x) => x.id === b.now!.who);
@@ -303,7 +307,7 @@ export class Game {
     this.voice?.(b.now);
     this.emit({ type: 'line', words: b.now, aloud: true });
     const after = b.left[0];
-    if (after) this.emit({ type: 'soon', lines: typeof after === 'string' ? [after] : after.choose.map((x) => x.say) });
+    if (after) this.emit({ type: 'soon', lines: typeof after === 'string' ? [after] : 'if' in after ? [...after.say, ...(after.or ?? [])].slice(0, 2) : after.choose.map((x) => x.say) });
   }
   /** a choice, by its place in the list: the page's buttons call this too */
   choose(i: number): void {

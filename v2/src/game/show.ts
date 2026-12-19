@@ -1,21 +1,27 @@
 // The people of the city in stand-ins: a coloured body, a head, a name over it. The real ones take their places here.
 import * as THREE from 'three/webgpu';
 import type { PersonId } from '../quests/people';
+import { TRACES } from '../quests/sides';
+import type { Item } from '../quests/types';
 import type { Game } from './game';
 
 const COAT: Record<PersonId, [coat: number, tall: number]> = {
   yeung: [0x6b6f5c, 0.92], ling: [0xe0a526, 0.86], seven: [0x8a3f5f, 0.94], pang: [0x27496b, 1], yee: [0xb5532a, 0.96], ho: [0xd8d2c0, 1.02], chow: [0x4d7a4a, 1], ma: [0xd06a1c, 1],
+  lau: [0x58636e, 0.95], mrs: [0x9a5a6e, 0.9], ping: [0xd98c9a, 0.97], guo: [0x4c5547, 0.99], fei: [0x7a5230, 0.95], bo: [0x3c4a6b, 1], jun: [0x5c7fa8, 1],
+  fong: [0xdfe8ea, 0.98], tam: [0x8a7b3c, 1], lan: [0x7d6a9c, 0.96], dou: [0xe86f3a, 0.62],
 };
-const FAR = 110, NAME = 12;
+const FAR = 110, NAME = 12, WANTS = 45;
+/** what is in the Courier's hands: a thing of this colour and size (m) */
+const THING: Record<Item, [color: number, x: number, y: number, z: number]> = { crowbar: [0xb03a2e, 0.05, 0.75, 0.05], lantern: [0xffa94a, 0.28, 0.32, 0.28], kitten: [0xe6c79a, 0.2, 0.16, 0.3], dumplings: [0xd9c08a, 0.36, 0.16, 0.36], shoes: [0x5a3420, 0.26, 0.12, 0.32] };
 
 /** a name on a small board that always faces the screen */
-function board(text: string): THREE.Sprite {
+function board(text: string, back = '#0b0d10cc', ink = '#f4efe4'): THREE.Sprite {
   const c = document.createElement('canvas'), g = c.getContext('2d')!;
   c.width = 512; c.height = 80;
   g.font = '600 46px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
   const w = g.measureText(text).width + 36;
-  g.fillStyle = '#0b0d10cc'; g.fillRect(256 - w / 2, 4, w, 72);
-  g.fillStyle = '#f4efe4'; g.fillText(text, 256, 42);
+  g.fillStyle = back; g.fillRect(256 - w / 2, 4, w, 72);
+  g.fillStyle = ink; g.fillText(text, 256, 42);
   const map = new THREE.CanvasTexture(c);
   map.colorSpace = THREE.SRGBColorSpace;
   const s = new THREE.Sprite(new THREE.SpriteNodeMaterial({ map, transparent: true, depthWrite: false }));
@@ -24,7 +30,9 @@ function board(text: string): THREE.Sprite {
 }
 
 export class FolkView {
-  private readonly at: { group: THREE.Group; name: THREE.Sprite }[];
+  private readonly at: { group: THREE.Group; name: THREE.Sprite; wants: THREE.Sprite }[];
+  private readonly thing = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardNodeMaterial({ roughness: 0.7 }));
+  private readonly traces: { group: THREE.Group; puffs: THREE.Mesh[]; flag?: string }[];
   constructor(scene: THREE.Scene, private readonly g: Game) {
     const skin = new THREE.MeshStandardNodeMaterial({ color: 0xc99a78, roughness: 0.8 }), dark = new THREE.MeshStandardNodeMaterial({ color: 0x1d1a18, roughness: 0.9 });
     const trunk = new THREE.CapsuleGeometry(0.27, 0.85, 6, 16), head = new THREE.SphereGeometry(0.155, 16, 12), hair = new THREE.SphereGeometry(0.165, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.45);
@@ -38,15 +46,40 @@ export class FolkView {
       const name = board(person.name);
       name.position.y = 2.02;
       group.add(name);
+      const wants = board(' ! ', '#ffd257', '#16191d');
+      wants.position.y = 2.36; wants.scale.multiplyScalar(1.5);
+      group.add(wants);
       scene.add(group);
-      return { group, name };
+      return { group, name, wants };
+    });
+    this.thing.visible = false; this.thing.castShadow = true;
+    scene.add(this.thing);
+    const white = new THREE.MeshBasicNodeMaterial({ color: 0xe9eef0, transparent: true, opacity: 0.16, depthWrite: false }), wood = new THREE.MeshStandardNodeMaterial({ color: 0x6b4a2f, roughness: 0.85 });
+    this.traces = TRACES.map((t) => {
+      const group = new THREE.Group(), p = g.at(t.at), puffs: THREE.Mesh[] = [];
+      group.position.set(p.x, p.y, p.z);
+      if (t.what === 'steam') for (let i = 0; i < 7; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.5, 12, 8), white); puffs.push(m); group.add(m); }
+      else for (const [x, y, w, h] of [[0, 0.42, 2.2, 0.08], [-0.9, 0.2, 0.1, 0.4], [0.9, 0.2, 0.1, 0.4]] as const) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.45), wood); m.position.set(x, y, 0); m.castShadow = true; group.add(m); }
+      scene.add(group);
+      return { group, puffs, flag: t.flag };
     });
   }
-  draw(eye: THREE.Vector3Like): void {
+  draw(eye: THREE.Vector3Like, hero: { pos: THREE.Vector3Like; facing: number }): void {
+    const held = this.g.log.save.carry[0], { thing } = this;
+    if ((thing.visible = !!held)) {
+      const [color, x, y, z] = THING[held], s = Math.sin(hero.facing), c = Math.cos(hero.facing);
+      thing.material.color.setHex(color); thing.scale.set(x, y, z); thing.rotation.y = hero.facing;
+      thing.position.set(hero.pos.x + s * 0.42, hero.pos.y + 1.05, hero.pos.z + c * 0.42);
+    }
+    for (const { group, puffs, flag } of this.traces) {
+      group.visible = (!flag || this.g.log.flag(flag)) && Math.hypot(group.position.x - eye.x, group.position.y - eye.y, group.position.z - eye.z) < FAR;
+      puffs.forEach((m, i) => { const k = (this.g.time * 0.14 + i / puffs.length) % 1; m.position.set(Math.sin(i * 2.4 + k * 2) * (0.5 + k), 0.4 + k * 3.4, Math.cos(i * 2.4 + k) * (0.5 + k)); m.scale.setScalar((0.5 + k * 1.5) * Math.sin(Math.PI * k)); });
+    }
     this.g.folk.bodies.forEach((b, i) => {
-      const { group, name } = this.at[i], off = Math.hypot(b.pos.x - eye.x, b.pos.y - eye.y, b.pos.z - eye.z);
+      const { group, name, wants } = this.at[i], off = Math.hypot(b.pos.x - eye.x, b.pos.y - eye.y, b.pos.z - eye.z);
       group.visible = off < FAR;
       name.visible = off < NAME && !this.g.box;
+      wants.visible = off < WANTS && !this.g.box && this.g.wants(b.person.id);
       // a walk with a little bob in it
       group.position.set(b.pos.x, b.pos.y + (b.walking ? Math.abs(Math.sin(this.g.time * 9)) * 0.05 : 0), b.pos.z);
       group.rotation.y = b.facing;

@@ -10,13 +10,14 @@ import type { LineId } from '../audio/voices/lines';
 /** a quest's own line, or one a cutscene already has */
 export type LineRef = QuestLineId | SideLineId | LineId;
 /** the things a courier can be given to carry */
-export type Item = 'crowbar' | 'lantern' | 'kitten' | 'dumplings' | 'left shoe' | 'right shoe' | 'letter';
+export type Item = 'crowbar' | 'lantern' | 'kitten' | 'dumplings' | 'shoes';
 export type SceneId = 'arrival' | 'dont-go-up-there' | 'plumb-line' | 'lift-sticks';
 export type Move = 'hook' | 'dodge' | 'double jump' | 'sprint' | 'glide' | 'climb' | 'drop' | 'ride';
 
 /** one thing the Courier may answer, and what comes of it */
 export interface Choice { say: LineRef; then?: readonly LineRef[]; flag?: string }
-export type Beat = LineRef | { choose: readonly Choice[] };
+/** a line, an answer to give, or what depends on an earlier answer */
+export type Beat = LineRef | { choose: readonly Choice[] } | { if: string; say: readonly LineRef[]; or?: readonly LineRef[] };
 
 export type Goal =
   /** be there. `brisk`: in this many seconds there is something extra in it; late is never a failure */

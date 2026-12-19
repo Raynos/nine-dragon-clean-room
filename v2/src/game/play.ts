@@ -10,7 +10,7 @@ import type { SpringCamera } from '../actors/camera';
 import type { Mover } from '../actors/mover';
 import type { PageSound } from '../audio/page';
 import { linesAhead } from '../audio/voices/ahead';
-import type { LineId } from '../audio/voices/lines';
+import { LINES, type LineId } from '../audio/voices/lines';
 import { PLAN } from '../city/plan';
 import { AimHelp } from '../combat/aim';
 import { Framing } from '../combat/framing';
@@ -92,6 +92,7 @@ export class Play {
       if (e.type === 'fire') { cam.shake(e.charged ? 0.25 : 0.08); cam.turn(0, e.charged ? -0.03 : -0.006); }
     });
     this.game.on((e) => {
+      if (e.type === 'coins') this.hud.coin();
       if (e.type === 'out') console.info(`get me out: from ${[e.from.x, e.from.y, e.from.z].map((v) => v.toFixed(1)).join(', ')} to ${e.street}`);
       if (e.type === 'level') this.game.say(`Level ${e.grown.level}. ${e.grown.weapon ? `You have a new weapon: ${e.grown.weapon}` : 'You hit harder and stand longer'}`, 4);
       if (e.type === 'quest_done') this.game.say(`Done: ${e.quest.name}`, 3);
@@ -117,14 +118,15 @@ export class Play {
       teller.hush();
       const person = game.folk.bodies.find((b) => b.person.id === w.who), foe = game.fight.foes.find((f) => f.alive && f.awake);
       const here = w.who === 'courier' || w.who === 'ma' && w.through ? null : person && near(person.pos, this.s.hero.pos) ? () => ({ x: person.pos.x, y: person.pos.y + 1.5, z: person.pos.z }) : !person && foe ? () => foe.chest : null;
-      return teller.say(w.id as LineId, here);
+      // (a line the voices do not know yet is read at a reader's pace)
+      return w.id in LINES ? teller.say(w.id as LineId, here) : w.secs;
     };
     game.hush = () => teller.hush();
     const ahead = (): void => {
       const { save, quests } = game.log, first = game.log.tracked()?.quest.id;
       teller.ahead(linesAhead(quests, Object.entries(save.on).map(([id, step]) => ({ id, step })).sort((a, b) => Number(b.id === first) - Number(a.id === first)), save.done));
     };
-    game.on((e) => { if (e.type === 'step') ahead(); if (e.type === 'soon') teller.next(e.lines as LineId[]); });
+    game.on((e) => { if (e.type === 'step') ahead(); if (e.type === 'soon') teller.next(e.lines.filter((l) => l in LINES) as LineId[]); });
     ahead();
   }
   get paused(): boolean { return this.hud.paused; }
@@ -167,7 +169,7 @@ export class Play {
   draw(dt: number): void {
     const { cam } = this.s;
     this.fightView.draw(dt, cam);
-    this.folk.draw(cam.eye);
+    this.folk.draw(cam.eye, this.s.hero);
   }
   /** with the camera where the picture was taken */
   after(dt: number): void {

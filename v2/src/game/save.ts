@@ -65,7 +65,7 @@ export function read(raw: string | null): Loaded | 'newer' | null {
       save.quests.on[x.id] = n;
     }
     x.steps.forEach((st, i) => {
-      if (st.goal.do === 'talk') for (const b of st.goal.say) if (typeof b !== 'string') for (const c of b.choose) if (c.flag) real.add(c.flag);
+      if (st.goal.do === 'talk') for (const b of st.goal.say) if (typeof b !== 'string' && 'choose' in b) for (const c of b.choose) if (c.flag) real.add(c.flag);
       if (st.flag) real.add(st.flag);
       if (i >= n) return;
       if (st.flag) flags.add(st.flag);

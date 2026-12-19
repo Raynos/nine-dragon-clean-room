@@ -4,6 +4,7 @@
 import * as THREE from 'three/webgpu';
 import type { Input } from '../core/input';
 import { M } from '../metrics';
+import { TOP_LEVEL } from './progress';
 import { words } from '../quests/words';
 import type { Game } from './game';
 import type { Hints } from './hints';
@@ -27,6 +28,9 @@ const CSS = `
 .touch #game .low { bottom: calc(var(--safe-bottom) + 292px); }
 body.fighting #game .low { bottom: auto; top: calc(var(--safe-top) + 178px); }
 #game .low > :empty { display: none; }
+#game .coins { font-size: 14px; color: #ffd257; opacity: 0; transition: opacity .4s; } #game .coins.on { opacity: 1; }
+#game .sheet .list { display: grid; gap: 8px; } #game .sheet .list button.on { border: 2px solid #ffd257; } #game .sheet .list small { display: block; font-weight: 500; opacity: .75; }
+#game .sheet .how { font-weight: 500; } #game .sheet .how i { display: block; height: 6px; margin-top: 6px; background: #f4efe433; } #game .sheet .how i b { display: block; height: 100%; background: #ffd257; }
 #game .hint { padding: 9px 14px; background: #ffd257; color: #16191d; border-radius: 8px; max-width: 330px; }
 #game .bark { padding: 6px 12px; background: #0b0d10c8; border-radius: 6px; max-width: 400px; font-weight: 500; } #game .bark b, #game .talk b { display: block; font-size: 13px; color: #ffd257; }
 #game .press { min-height: 54px; font-size: 18px; background: #f4efe4; color: #16191d; border: 0; box-shadow: 0 0 0 3px #16191d88; position: relative; overflow: hidden; }
@@ -49,6 +53,7 @@ body.talking #touch, body.talking #game .low, body.talking #game .mark, body.tal
 export class GameHud {
   private readonly root = document.createElement('div');
   private readonly el: Record<'hp' | 'hpFill' | 'st' | 'stFill' | 'lv' | 'goal' | 'mark' | 'markText' | 'hint' | 'bark' | 'press' | 'note' | 'talk' | 'said' | 'picks' | 'sheet' | 'test', HTMLElement>;
+  private readonly coins: HTMLElement;
   private last: Record<string, string> = {};
   private readonly v = new THREE.Vector3();
   paused = false;
@@ -59,15 +64,16 @@ export class GameHud {
     document.head.append(Object.assign(document.createElement('style'), { textContent: CSS }));
     this.root.id = 'game';
     this.root.innerHTML = `<div class="mark"><i></i><span></span></div>
-      <div class="top"><div class="you"><span class="lv"></span><div><div class="hp"><i></i></div><div class="st"><i></i></div></div></div><div class="goal"></div></div>
+      <div class="top"><div class="you"><span class="lv"></span><div><div class="hp"><i></i></div><div class="st"><i></i></div></div><span class="coins"></span></div><div class="goal"></div></div>
       <div class="test"></div><div class="note"></div>
       <div class="low"><div class="hint"></div><div class="bark"></div><button class="press"></button></div>
       <div class="talk"><div class="said"></div><div class="picks"></div></div>
       <button class="menu" aria-label="Pause">II</button>
-      <div class="sheet"><div style="font-size:22px">Paused</div><button data-do="back">Go on</button><button data-do="out">Get me out of here</button><button data-do="again"></button><div class="why" style="font-weight:500"></div></div>`;
+      <div class="sheet"><div style="font-size:22px">Paused</div><div class="how"></div><div class="list"></div><button data-do="back">Go on</button><button data-do="out">Get me out of here</button><button data-do="again"></button><div class="why" style="font-weight:500"></div></div>`;
     document.body.append(this.root);
     const $ = (s: string): HTMLElement => this.root.querySelector<HTMLElement>(s)!;
     this.el = { hp: $('.hp'), hpFill: $('.hp i'), st: $('.st'), stFill: $('.st i'), lv: $('.lv'), goal: $('.goal'), mark: $('.mark'), markText: $('.mark span'), hint: $('.hint'), bark: $('.bark'), press: $('.press'), note: $('.note'), talk: $('.talk'), said: $('.said'), picks: $('.picks'), sheet: $('.sheet'), test: $('.test') };
+    this.coins = $('.coins');
     this.el.test.textContent = test;
     // the one thing to press: held down as long as the finger is on it
     const press = (down: boolean) => (e: Event) => { e.preventDefault(); this.input.set('interact', down); };
@@ -76,7 +82,8 @@ export class GameHud {
     this.el.said.addEventListener('click', () => g.press());
     $('.menu').addEventListener('click', (e) => { (e.currentTarget as HTMLElement).blur(); this.pause(!this.paused); });
     this.el.sheet.addEventListener('click', (e) => {
-      const what = (e.target as HTMLElement).dataset.do;
+      const what = (e.target as HTMLElement).dataset.do, follow = (e.target as HTMLElement).closest<HTMLElement>('[data-quest]')?.dataset.quest;
+      if (follow) { g.log.track(follow); this.pause(false); return; }
       if (what === 'back') this.pause(false);
       // (asked twice: it cannot be taken back)
       if (what === 'again') { if (this.sure) this.again?.(); else this.ask(true); } else this.ask(false);
@@ -92,8 +99,18 @@ export class GameHud {
     b.style.display = this.again ? '' : 'none';
     this.root.querySelector('.why')!.textContent = sure ? 'This forgets your level, coins and quests.' : '';
   }
+  /** won: seen for a moment beside the health */
+  coin(): void { this.coinsTill = this.g.time + 3; }
+  private coinsTill = 0;
+  /** what the pause shows: how far they are, and every quest that is on, to follow one */
+  private facts(): void {
+    const { log, progress } = this.g, p = progress.save, first = log.tracked()?.quest.id, on = log.live().filter((l) => l.begun);
+    this.root.querySelector('.how')!.innerHTML = `Level ${p.level}, ${p.coins} coin${p.coins === 1 ? '' : 's'}${p.level < TOP_LEVEL ? `<i><b style="width:${Math.round(100 * progress.share)}%"></b></i>` : ''}`;
+    this.root.querySelector('.list')!.innerHTML = on.length > 1 ? on.map((l) => `<button data-quest="${l.quest.id}" class="${l.quest.id === first ? 'on' : ''}">${l.quest.name}<small>${l.step.text}</small></button>`).join('') : '';
+  }
   pause(on: boolean): void {
     this.ask(false);
+    if (on) this.facts();
     this.paused = on; this.input.blocked = on;
     this.el.sheet.classList.toggle('on', on);
     this.root.querySelector('.why')!.textContent = '';
@@ -113,6 +130,10 @@ export class GameHud {
     el.hp.classList.toggle('low', f.hp < f.maxHp * 0.3);
     const breath = g.fight.hero.stamina / M.staminaMax;
     el.stFill.style.width = `${100 * breath}%`; el.st.style.opacity = breath < 0.99 ? '1' : '0';
+
+    this.coins.classList.toggle('on', g.time < this.coinsTill);
+    const coins = `${g.progress.save.coins} coins`;
+    if (this.coins.textContent !== coins) this.coins.textContent = coins;
 
     const t = g.log.tracked(), to = g.target(), way = to && to.left > 4 ? `${Math.round(to.left)} m${Math.abs(to.up) > 3 ? `, ${Math.abs(Math.round(to.up))} m ${to.up > 0 ? 'up' : 'down'}` : ''}` : '';
     if (t && this.last.step !== t.step.text) { this.last.step = t.step.text; el.goal.classList.remove('new'); void el.goal.offsetWidth; el.goal.classList.add('new'); }
