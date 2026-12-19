@@ -105,6 +105,8 @@ export class Mover {
     this.setVel(v.x * k, Math.min(v.y, M.jumpSpeed), v.z * k);
     this.endHook('move');
   }
+  /** something light hit them: a step lost, no more */
+  stumble(): void { if (this.st === 'move' && this.grounded) this.enter('stun'); }
   /** out of the umbrella or the dive, into a plain fall */
   fold(): void { if (this.st === 'glide' || this.st === 'dive') this.enter('move'); }
   /** seconds into a dodge, or -1 */

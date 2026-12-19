@@ -192,9 +192,9 @@ export class View {
         g.quaternion.set(prev.rot.x, prev.rot.y, prev.rot.z, prev.rot.w).slerp(then.set(pose.rot.x, pose.rot.y, pose.rot.z, pose.rot.w), k);
         doors.forEach((m, d) => { m.visible = !r.doorOpen[c][d]; });
         // a rider is looked at from outside: the roof goes, and the side the eye is behind
-        if (roof) roof.visible = r.aboard === null;
+        if (roof) roof.visible = r.aboard === null || r.onTop;
         if (walls) {
-          const x = r.aboard === null ? 0 : lens.set(cam.eye.x, cam.eye.y, cam.eye.z).sub(g.position).applyQuaternion(then.copy(g.quaternion).invert()).x;
+          const x = r.aboard === null || r.onTop ? 0 : lens.set(cam.eye.x, cam.eye.y, cam.eye.z).sub(g.position).applyQuaternion(then.copy(g.quaternion).invert()).x;
           walls.forEach((m, w) => { m.visible = (w ? -x : x) < r.spec.car.hx - 0.1; });
           doors.forEach((m, d) => { if (!walls[r.spec.car.doors[d].x > 0 ? 0 : 1].visible) m.visible = false; });
         }

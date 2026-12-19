@@ -13,6 +13,7 @@ import RAPIER from '@dimforge/rapier3d-compat';
 import type { Mover } from '../actors/mover';
 import { BODY_C, M } from '../metrics';
 import type { Vec } from './hook';
+import { angDiff } from './rng';
 import { G_PLATFORM, G_WORLD, groups, turn, type BoxCol, type Physics, type Quat } from './physics';
 import { along, Track } from './track';
 
@@ -28,7 +29,11 @@ export interface RideStop {
   street?: Vec & { r: number };
 }
 /** boxes about the middle of the floor's top; +z is the way the car travels, +x its left */
-export interface CarShape { boxes: BoxCol[]; doors: BoxCol[]; hx: number; hz: number }
+export interface CarShape {
+  boxes: BoxCol[]; doors: BoxCol[]; hx: number; hz: number;
+  /** A roof to stand on. It is there only for a hero who is over it: whoever rides inside has the car as it is without one */
+  lid?: BoxCol;
+}
 export interface RideSpec {
   id: string;
   kind: 'lift' | 'rail';
@@ -65,8 +70,10 @@ const DT = M.tick;
 const STRIDE = 0.15;
 /** after it had to wait for someone, a ride tries again this much later */
 const HOLD = 0.4;
-/** a hero in the air stays with the car they jumped in up to this far over its floor */
+/** a hero in the air stays with the car they jumped in up to this far over its floor, or over its roof */
 const CABIN = 6;
+/** the place of the lid among the doors of a car's boxes */
+const LID = 99;
 /** with two or more stops to pick from, a lift gives its rider this long (s) to say which; then it goes on by itself */
 const CHOOSE = 8;
 /** how near a landing's gate a hero calls the lift from */
@@ -88,6 +95,8 @@ const times = (a: Quat, b: Quat): Quat => ({
   y: a.w * b.y - a.x * b.z + a.y * b.w + a.z * b.x, z: a.w * b.z + a.x * b.y - a.y * b.x + a.z * b.w,
 });
 /** a world point in a car's own frame, and back */
+/** where it is drawn, so far between its last tick and this one */
+export const drawn = ({ prev: a, pose: b }: Car, k: number): Vec & { yaw: number } => ({ x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k, z: a.z + (b.z - a.z) * k, yaw: a.yaw + angDiff(a.yaw, b.yaw) * k });
 export const toCar = (c: Pose, p: Vec): Vec => rotate(inverse(c.rot), p.x - c.x, p.y - c.y, p.z - c.z);
 export const fromCar = (c: Pose, l: Vec): Vec => { const r = rotate(c.rot, l.x, l.y, l.z); return { x: c.x + r.x, y: c.y + r.y, z: c.z + r.z }; };
 const wrap = (a: number) => a - 2 * Math.PI * Math.round(a / (2 * Math.PI));
@@ -107,8 +116,12 @@ export class Ride {
   /** car doors and landing gates, as they are now */
   readonly doorOpen: boolean[][];
   readonly gateOpen: boolean[];
+  /** the lids that are solid now */
+  readonly lidOn: boolean[];
   /** the car the hero rides, or null */
   aboard: number | null = null;
+  /** ... on its roof */
+  get onTop(): boolean { return this.aboard !== null && this.lidOn[this.aboard]; }
   /** The stop the hero is to go to. A train of a line run out and back that has them aboard, or at its platform, goes on that
    *  way from there, whichever way it came; and the camera turns to the door of it in time */
   off: number | null = null;
@@ -139,7 +152,7 @@ export class Ride {
       if (n.off > 0.05) throw new Error(`ride ${spec.id}: stop ${st.id} is ${n.off.toFixed(2)} m off its track`);
       return n.s;
     });
-    this.boxes = [...spec.car.boxes.map((b) => ({ b, door: -1 })), ...spec.car.doors.map((b, door) => ({ b, door }))]
+    this.boxes = [...spec.car.boxes.map((b) => ({ b, door: -1 })), ...spec.car.doors.map((b, door) => ({ b, door })), ...(spec.car.lid ? [{ b: spec.car.lid, door: LID }] : [])]
       .map((x) => ({ ...x, shape: new RAPIER.Cuboid(x.b.hx, x.b.hy, x.b.hz) }));
     this.s = this.stopS[start];
     this.at = start;
@@ -148,6 +161,8 @@ export class Ride {
       this.cars.push({ body: phys.platform(this.boxes.map((x) => x.b)), pose, prev: pose });
     }
     this.doorOpen = this.cars.map(() => spec.car.doors.map(() => false));
+    this.lidOn = this.cars.map(() => false);
+    if (spec.car.lid) for (const c of this.cars) c.body.collider(this.boxes.length - 1).setEnabled(false);
     this.gateBodies = spec.stops.map((st) => phys.addStatic(st.gates ?? []));
     this.gateOpen = spec.stops.map(() => false);
     for (const st of spec.stops) if (!st.street) this.reached.add(st.id);
@@ -185,7 +200,8 @@ export class Ride {
   }
   /** where the camera of a rider who leaves it alone looks (a yaw), and how far over their head it stands (m); null: as they have it */
   get outlook(): { yaw: number; lift: number } | null {
-    if (this.aboard === null || this.spec.kind !== 'rail' || !this.spec.view) return null;
+    // (up on the roof they look where they go)
+    if (this.aboard === null || this.spec.kind !== 'rail' || !this.spec.view || this.onTop) return null;
     const last = this.off !== null && (this.at === this.off || (this.to === this.off && Math.abs(this.stopS[this.off] - this.s) < ARRIVES)), { yaw } = this.cars[this.aboard].pose;
     if (this.to !== null && this.v >= 2) this.sight = this.stopS[this.to] > this.s ? 1 : -1;
     else if (!last) return this.at === null ? null : { yaw: this.over(yaw), lift: LIFT };
@@ -237,6 +253,7 @@ export class Ride {
   tick(h: Mover): number {
     for (const c of this.cars) c.prev = c.pose;
     const near = this.cars.some((c) => Math.hypot(c.pose.x - h.pos.x, c.pose.y - h.pos.y, c.pose.z - h.pos.z) < NEAR);
+    this.lids(h, near);
     this.board(h, near);
     this.meet(h);
     this.think(h);
@@ -246,6 +263,16 @@ export class Ride {
     return turned;
   }
 
+  /** a roof is solid under who is over it, and stays so until they are well down beside it */
+  private lids(h: Mover, near: boolean): void {
+    const { lid } = this.spec.car;
+    if (!lid) return;
+    const top = lid.y + lid.hy;
+    this.cars.forEach((c, i) => {
+      const y = near ? toCar(c.pose, h.pos).y : -1, on = y > (this.lidOn[i] ? top - 0.4 : top - 0.01);
+      if (on !== this.lidOn[i]) { this.lidOn[i] = on; c.body.collider(this.boxes.length - 1).setEnabled(on); }
+    });
+  }
   private think(h: Mover): void {
     if (this.at === null) return;
     const on = this.aboard !== null;
@@ -336,7 +363,7 @@ export class Ride {
       if (h.grounded) now = this.under(h.pos);
       else if (was !== null) {
         const l = toCar(this.cars[was].pose, h.pos), { hx, hz } = this.spec.car;
-        if (Math.abs(l.x) < hx + M.bodyRadius && Math.abs(l.z) < hz + M.bodyRadius && l.y > -0.5 && l.y < CABIN) now = was;
+        if (Math.abs(l.x) < hx + M.bodyRadius && Math.abs(l.z) < hz + M.bodyRadius && l.y > -0.5 && l.y < CABIN + (this.lidOn[was] ? this.spec.car.lid!.y : 0)) now = was;
       }
     }
     this.aboard = now;
@@ -414,7 +441,7 @@ export class Ride {
       cars.forEach((pose, k) => {
         if (Math.hypot(pose.x - p.x, pose.z - p.z) > Math.hypot(this.spec.car.hx, this.spec.car.hz) + 1) return;
         for (const { b, shape, door } of this.boxes) {
-          if (door >= 0 && this.doorOpen[k]?.[door]) continue;
+          if (door === LID ? !this.lidOn[k] : door >= 0 && this.doorOpen[k]?.[door]) continue;
           const hit = whole.contactShape(c, up, shape, fromCar(pose, b), b.rot ? times(pose.rot, b.rot) : pose.rot, M.bodySkin);
           // anything but a floor keeps half a skin off, or the controller wrestles with it
           const least = hit && hit.normal2.y > 0.7 ? under : M.bodySkin / 2;

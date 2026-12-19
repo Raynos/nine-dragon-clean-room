@@ -59,11 +59,13 @@ export interface Figure {
   job?: Job | null;
   /** who they are, when the street may not choose: 0 man to 1 woman, and years */
   sex?: number; age?: number; /** m */ height?: number;
+  /** the pose of what carries them, if something does: they and their feet go along with it */
+  on?: Vec & { yaw: number };
   /** one of many: dressed from the street's own pool, and never given a body made for them */
   plain?: boolean;
 }
 
-interface Shown { pos: Vec; facing: number; vel: Vec; /** how often round its clip a figure has been */ round: number }
+interface Shown { pos: Vec; on?: Figure['on'] | null; facing: number; vel: Vec; /** how often round its clip a figure has been */ round: number }
 interface One { f: Figure; look: LookId; dye: Dye; seed: number; ours: boolean; near: number; far: number }
 const FIGURE = 1.72, STILL: Vec = { x: 0, y: 0, z: 0 };
 /** soft shadows at most: people, and pigeons on the ground */
@@ -282,6 +284,8 @@ export class TownView {
   private place(f: Figure, dt: number): Shown {
     let s = this.shown.get(f.key);
     if (!s || gap(s.pos, f.pos) > 4) this.shown.set(f.key, (s = { pos: { ...f.pos }, facing: f.facing, vel: { x: 0, y: 0, z: 0 }, round: s?.round ?? 0 }));
+    if (f.on && s.on) for (const a of ['x', 'y', 'z'] as const) s.pos[a] += f.on[a] - s.on[a];
+    s.on = f.on ?? null;
     const k = 1 - Math.exp(-11 * dt), x = s.pos.x, z = s.pos.z;
     s.pos.x += Math.sin(f.facing) * f.pace * dt * 0.92; s.pos.z += Math.cos(f.facing) * f.pace * dt * 0.92;
     for (const a of ['x', 'y', 'z'] as const) s.pos[a] += (f.pos[a] - s.pos[a]) * k;
@@ -293,6 +297,8 @@ export class TownView {
     const { st } = b, { group } = b.hero, riding = rides(f.job), walks = f.pace > 0.2 && b.age > 1 && !riding, every = !sight ? 12 : far > THIRD ? 3 : far > HALF ? 2 : 1;
     b.due += dt;
     Object.assign(st.pos, s.pos);
+    if (f.on && b.on) b.hero.anim.carried(b.on, f.on);
+    b.on = f.on ?? null;
     st.facing = s.facing;
     // (a body two frames old has to have been drawn up once: the cloth and the pose come from there)
     if (b.age++ > 1 && (this.frame + b.hero.group.id) % every) { group.position.set(s.pos.x, s.pos.y, s.pos.z); group.rotation.y = s.facing; return; }

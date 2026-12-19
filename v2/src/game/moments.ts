@@ -7,6 +7,8 @@ import type { LineRef } from '../quests/types';
 import type { Foe } from '../foes/foe';
 import type { Passer } from '../town/game';
 import type { Game } from './game';
+import { drawn, type Car, type Rides } from '../core/rides';
+import { RoofRun, type RoofChase } from './roof-run';
 
 type At = readonly [number, number, number];
 /** a thief with a porter's parcel: run him down (a touch does it, or a blow, or a bolt), or let him go */
@@ -43,7 +45,9 @@ export interface Duel {
   /** the ring's word, on whoever comes by; and a fighter's, on whoever steps in */
   says: LineRef; dares: LineRef; coins: number;
 }
-export type Moment = Chase | Duel;
+/** somebody who remembers: they stand there with it and call across to the hero, once */
+export interface Greet { kind: 'greet'; id: string; quest: string; step: string; from: At; near: number; /** only if all of this has been */ if: readonly string[]; says: LineRef }
+export type Moment = Chase | Duel | RoofChase | Greet;
 
 export const MOMENTS: readonly Moment[] = [
   {
@@ -64,6 +68,17 @@ export const MOMENTS: readonly Moment[] = [
     pace: 7.4, secs: 45, off: [45, 262, -100], says: 'porter.up-there', nudge: 'porter.hook', thanks: 'porter.thanks', coins: 25,
     // (all of it on the one roof: the strip along the street, and the yard behind it)
     slips: [{ to: [40, 266.2, -73], then: [[40, 266.2, -53]] }, { to: [40, 266.2, -64], then: [] }],
+  },
+  {
+    // from the houses at the platform's north end on to the train, and all the way down to Eighteen Steps
+    kind: 'roof', id: 'parcel-train', quest: 'the-nineteenth-step', step: 'Take the train to Eighteen Steps', from: [-146, 274, 30], near: 16,
+    stop: 'West Market', to: 'Eighteen Steps', perch: [-144.2, 281.2, 7.6], porter: [-145.4, 274, 24], off: [-40, 270.3, 234.4], home: [-30, 265, 238.6],
+    says: 'porter.magpie', nudge: 'porter.hook', thanks: 'porter.thanks', all: { caught: ['parcel-road', 'parcel-roofs', 'parcel-train'].map((id) => `caught:${id}`), thanks: 'porter.all' }, coins: 40,
+  },
+  {
+    // beside the way to Auntie Seven, on the last day
+    kind: 'greet', id: 'parcel-friend', quest: 'everyone-looks-up', step: 'Say hello to Auntie Seven', from: [70, 262, -20], near: 16,
+    if: ['parcel-road', 'parcel-roofs', 'parcel-train'].map((id) => `caught:${id}`), says: 'porter.remembers',
   },
 ];
 /** kept in the save beside the quests' own flags: it has been, and he was caught */
@@ -94,7 +109,7 @@ const DARE = 1.6;
 /** the ring makes room for whoever comes through it, and for the eye behind them, so far each side (m) */
 const ROOM = 1.5, EYE = 5;
 
-export interface Actor { who: 'magpie' | 'porter' | 'onlooker' | `ring${number}`; pos: Vec; facing: number; pace: number; grounded: boolean; /** under one arm */ holds: boolean; look: Vec | null; /** one of the ring */ age?: number; sex?: number; claps?: boolean }
+export interface Actor { who: 'magpie' | 'porter' | 'onlooker' | `ring${number}`; pos: Vec; facing: number; pace: number; grounded: boolean; /** under one arm */ holds: boolean; /** the car they are carried by: they are drawn where it is drawn */ on?: Car | null; look: Vec | null; /** one of the ring */ age?: number; sex?: number; claps?: boolean }
 const v = (p: At): Vec => ({ x: p[0], y: p[1], z: p[2] }), flat = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.z - b.z);
 
 class ChaseRun {
@@ -287,11 +302,31 @@ class DuelRun {
   }
 }
 
-type Run = ChaseRun | DuelRun;
+class GreetRun {
+  readonly ball = null;
+  readonly cast: readonly Actor[];
+  state: 'wait' | 'said' | 'done' = 'wait';
+  constructor(readonly m: Greet, private readonly g: Game) {
+    this.cast = [{ who: 'porter', pos: g.nav.nearest(v(m.from), 2) ?? v(m.from), facing: 0, pace: 0, grounded: true, holds: true, look: null }];
+  }
+  stale(): boolean { return this.state === 'wait'; }
+  drop(): void {}
+  tick(): void {
+    const { m, g, cast: [a] } = this, h = g.fight.hero.pos, off = flat(h, a.pos);
+    a.look = { x: h.x, y: h.y + 1.5, z: h.z };
+    a.facing += angDiff(a.facing, Math.atan2(h.x - a.pos.x, h.z - a.pos.z)) * 0.1;
+    if (this.state === 'wait' && off < m.near && !g.speaking) { this.state = 'said'; g.log.raise(wasOn(m.id)); g.bark(m.says); }
+    if (this.state === 'said' && off > GONE) this.state = 'done';
+  }
+}
+
+type Run = ChaseRun | DuelRun | RoofRun | GreetRun;
 export class Moments {
   /** what goes on, or waits for the hero to come: near one another, there may be two */
   readonly runs: Run[] = [];
-  constructor(private readonly g: Game) {}
+  constructor(private readonly g: Game, private readonly rides: Rides) {}
+  /** the chase over the train's roof */
+  get roof(): RoofRun | null { return this.runs.find((r): r is RoofRun => r.m.kind === 'roof') ?? null; }
   /** the chase there is, if there is one */
   get now(): ChaseRun | null { return this.runs.find((r): r is ChaseRun => r.m.kind === 'chase') ?? null; }
   get duel(): DuelRun | null { return this.runs.find((r): r is DuelRun => r.m.kind === 'duel') ?? null; }
@@ -300,14 +335,22 @@ export class Moments {
   /** ... and of them those the street draws (town/game.ts) */
   get people(): Passer[] {
     return this.cast.filter((a) => a.who !== 'magpie').map((a) => ({
-      person: { id: a.who }, pos: a.pos, facing: a.facing, walking: a.pace > 0, pace: a.pace, holds: a.holds, look: a.look,
+      person: { id: a.who }, pos: this.seenAt(a), on: a.on && drawn(a.on, this.k), facing: a.facing, walking: a.pace > 0, pace: a.pace, holds: a.holds, look: a.look,
       ...(a.claps && { job: 'watch' as const }), ...(a.who.startsWith('ring') && { plain: true, sex: a.sex, age: a.age }),
     }));
+  }
+  /** how far the picture is from the last tick to this one (game/play.ts says so) */
+  k = 1;
+  /** where they are in the picture: a car goes a third of a metre in a tick, and whoever stands on it may not shake */
+  seenAt(a: Actor): Vec {
+    if (!a.on) return a.pos;
+    const d = drawn(a.on, this.k), { pose } = a.on;
+    return { x: a.pos.x + d.x - pose.x, y: a.pos.y + d.y - pose.y, z: a.pos.z + d.z - pose.z };
   }
   /** ground the street keeps out of */
   get rings() { return this.runs.flatMap((r) => r.ball ?? []); }
   /** the parcel is in the hero's hands */
-  get carrying(): boolean { return !!this.now?.caught && !this.now.given; }
+  get carrying(): boolean { return this.runs.some((r) => 'caught' in r && r.caught && !r.given); }
   tick(): void {
     const { g, runs } = this;
     for (const r of [...runs]) {
@@ -316,11 +359,12 @@ export class Moments {
     }
     if (g.fight.fighting || g.framed || g.box) return;
     const m = MOMENTS.find((x) => !runs.some((r) => r.m === x) && this.due(x));
-    if (m) runs.push(m.kind === 'chase' ? new ChaseRun(m, g) : new DuelRun(m, g));
+    if (m) runs.push(m.kind === 'chase' ? new ChaseRun(m, g) : m.kind === 'duel' ? new DuelRun(m, g) : m.kind === 'greet' ? new GreetRun(m, g) : new RoofRun(m, g, this.rides));
   }
   /** its step is on, it has not been, and the hero is not far */
   private due(m: Moment): boolean {
     const { g } = this, t = g.log.tracked();
+    if (m.kind === 'greet' && !m.if.every((f) => g.log.flag(f))) return false;
     return t?.quest.id === m.quest && t.step.text === m.step && !g.log.flag(wasOn(m.id)) && flat(g.fight.hero.pos, v(m.from)) < THERE;
   }
 }

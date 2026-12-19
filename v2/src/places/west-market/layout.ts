@@ -180,6 +180,8 @@ function terrace(b: Build): void {
   for (const [p, q] of [[z0, 13], [50.5, q1]]) b.rail([edge - 0.3, T, p], [edge - 0.3, T, q], r); // (in from the edge: the train's corner comes by)
   // the platform: a line along its edge, a roof on posts, its name
   b.box('ochre', [edge - 0.5, edge - 0.2], [T, T + 0.02], [13, 50.5], { soft: true }); b.box('metal', [edge - 4, edge + 0.4], [T + 4, T + 4.2], [20, 46]); for (const z of [21, 29, 37, 45]) { b.box('red', [edge - 3.8, edge - 3.5], [T, T + 4], [z - 0.15, z + 0.15]); b.drum('glow', edge - 2, [T + 3.2, T + 3.8], z, 0.24, { soft: true }); }
+  // (and up on to it by the hook: from there it is a step down to the roof of a train)
+  b.hook('market-platform-roof', [edge - 4.4, T + 4.7, 25], [edge - 2.8, T + 4.2, 25]);
   b.mark({ kind: 'sign', at: [edge - 4, T, 33], yaw: -Math.PI / 2, size: [6, 1.1, 0.2], id: 'market-platform' }, () => b.sign(Z(edge - 4, -1), [30, 36], [T + 3, T + 4], [0, 0.16]));
   for (const z of [25, 41]) b.box('wood', [strip + 0.5, strip + 1.1], [T, T + 0.46], [z - 1.4, z + 1.4]);
   // fish for sale between the two heads of the ways up; and at the quiet end a bench, and a bare arm for a lantern
