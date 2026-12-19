@@ -176,10 +176,13 @@ Locked; do not reopen. Sources: `ZONE-DESCRIPTION.md` (truth),
     picks one.
   - Building starts now with M0 and the greybox. The square's final
     look waits for Jake's phone reading on the spike.
-- **Staffing:** Opus 5.5 lead; up to two Fable subagents for look work
-  (look work is Fable-only, bible §11.3); up to three Opus subagents
-  for engine, backend, tests and perf; one Codex CLI worker for
-  targets, blind play and critic rounds (bible §11.10).
+- **Staffing:** Opus 5.5 lead. **All graphics are Fable's**, by up to
+  two Fable subagents: materials, light, shaders, characters, effects,
+  signs and the HUD's design. Opus does everything else, by up to
+  three subagents: engine, backend, generator, AI, quests, saves,
+  tests and glue. One Codex CLI worker for targets, blind play and
+  critic rounds (bible §11.10). (Jake, 2026-12-18: "all graphics
+  fable, and then opus for backend, engine, glue, game logic".)
 
 ## 3. Movement metrics to lock in week 1
 
