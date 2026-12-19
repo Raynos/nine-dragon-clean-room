@@ -36,6 +36,7 @@ import type { ThumbKit } from '../ui/touch';
 import type { HandCity } from '../ground/city';
 import type { Nav } from '../foes/nav';
 import { openSunny } from '../ground/open';
+import type { Shade } from '../ground/shade';
 import type { Columns } from '../world/columns';
 import { Ahead } from '../world/ahead';
 import { groundOfCity } from '../world/generate';
@@ -55,7 +56,7 @@ const near = (a: Vec, b: Vec): boolean => Math.hypot(a.x - b.x, a.y - b.y, a.z -
 export const played = (q: URLSearchParams): boolean => !['still', 'walk', 'at'].some((k) => q.has(k));
 
 /** what is known before the world is there: the ground, and where on it this game begins */
-export interface Begin { /** the hand-built city the game is played in; null: the old one, off the plan */ hand: HandCity | null; cols: Columns | Nav; save: GameSave | undefined; spawn: Vec; test: string; /** null: this game is not kept */ keeper: Keeper | null; back: boolean }
+export interface Begin { /** the hand-built city the game is played in; null: the old one, off the plan */ hand: HandCity | null; shade: Shade | null; cols: Columns | Nav; save: GameSave | undefined; spawn: Vec; test: string; /** null: this game is not kept */ keeper: Keeper | null; back: boolean }
 export async function begin(q: URLSearchParams): Promise<Begin> {
   // (?old=1: the city off the plan, until every District of the slice is built by hand)
   const sunny = q.get('old') === '1' ? null : await openSunny(), hand = sunny?.city ?? null, plan = sunny ? null : groundOfCity(PLAN), cols = sunny?.nav ?? plan!, id = q.get('quest'), test = id ? testSave(id) : null, nav = sunny?.nav ?? CityNav.all(plan!);
@@ -67,7 +68,7 @@ export async function begin(q: URLSearchParams): Promise<Begin> {
   }
   const old = keeper?.load() ?? null, save = test ?? old?.save, spawn = old ? settleIn(old, nav) : groundOf(save?.spot.on ?? START, nav);
   if (save) save.spot.at = { ...spawn };
-  return { hand, cols, save, spawn: { ...spawn, y: spawn.y + 0.1 }, keeper, back: !!old, test: test ? `Test start: ${id}` : id ? `No such quest: ${id}` : '' };
+  return { hand, shade: sunny?.shade ?? null, cols, save, spawn: { ...spawn, y: spawn.y + 0.1 }, keeper, back: !!old, test: test ? `Test start: ${id}` : id ? `No such quest: ${id}` : '' };
 }
 
 /** what the title offers: where they left off first. Nothing at all when a bot plays, or they have just chosen (?go=1) */
