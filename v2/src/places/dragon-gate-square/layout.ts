@@ -2,7 +2,7 @@
 // north, east, south, west, the temple, the four ways out. Walls of homes are text, a letter a window (Build.homes).
 import { Build, type Face, type P3, type Shade, type Span } from '../build';
 import type { PlaceDef } from '../types';
-import { COOKS, GATES, LIFE, perches, RAILS, RIM, ROAD, roadY, ROOFS, spots, SQUARE, STUB, TABLES, TEMPLE, THROAT } from './plan';
+import { BEAM, COOKS, GATES, LIFE, perches, RAILS, RIM, ROAD, roadY, ROOFS, spots, SQUARE, STUB, TABLES, TEMPLE, THROAT } from './plan';
 
 const X = (at: number, out: 1 | -1): Face => ({ along: 'x', at, out }), Z = (at: number, out: 1 | -1): Face => ({ along: 'z', at, out });
 const { x: [X0, X1], z: [Z0, Z1], y: F } = SQUARE;
@@ -79,7 +79,7 @@ function road(b: Build): void {
   for (let x = 241, k = 0; x > 110; x -= 9, k++) for (const s of [1, -1] as const) { stall(b, x, roadY(x), s * 8.9, s > 0 ? -1 : 1, dyes[(k + (s > 0 ? 2 : 0)) % 6], 100 + k * 2 + (s > 0 ? 1 : 0), 3.4); b.clutter(X(s * 11.6, s > 0 ? -1 : 1), [x - 4.2, x - 2.2], roadY(x - 3.2), 1.6, 500 + k * 2 + s, 1.6); }
   // cinnabar frames, and cloth between them in stripes with the sky between
   for (let i = 0; i <= 5; i++) { const x = x0 - 6 - i * 22, y = roadY(x); for (const z of [-8.3, 8.3]) b.box('red', [x - 0.25, x + 0.25], [y - 0.5, y + 10.8], [z - 0.25, z + 0.25], { soft: true }); for (const v of [9.6, 10.6]) b.box('red', [x - 0.2, x + 0.2], [y + v, y + v + 0.35], [-9.4, 9.4], { soft: true }); b.box('gold', [x + 0.21, x + 0.26], [y + 9.95, y + 10.6], [-1.6, 1.6], { soft: true }); for (const z of [-6, -3.6, 3.6, 6]) b.drum('glow', x, [y + 8.4, y + 9.3], z, 0.38, { soft: true }); }
-  (['red', 'ochre', 'pale', 'red', 'mint', 'ochre', 'red', 'pale', 'ochre', 'red'] as Shade[]).forEach((c, i) => { const x = 238 - i * 11; b.mark({ kind: 'canopy', at: [x, roadY(x) + 9.8, 0], yaw: 0, size: [4.6, 0.1, 20], id: `cloth ${i}` }, () => { for (const s of [-1, 1]) b.beam(c, [x, roadY(x) + 10.5, s * 10.4], [x, roadY(x) + 9.5, 0], 4.6, 0.05, { soft: true }); }); });
+  (['red', 'ochre', 'pale', 'red', 'mint', 'ochre', 'red', 'pale', 'ochre', 'red'] as Shade[]).forEach((c, i) => { const x = 238 - i * 11; b.mark({ kind: 'canopy', at: [x, roadY(x) + 9.8, 0], yaw: 0, size: [7.4, 0.1, 20], id: `cloth ${i}` }, () => { for (const s of [-1, 1]) b.beam(c, [x, roadY(x) + 10.5, s * 10.4], [x, roadY(x) + 9.5, 0], 7.4, 0.05, { soft: true }); }); });
   // the East gate behind you: red, shut, bright
   b.box('mass', [x0, x0 + 2], [250, 274], [-w - 1, w + 1]); b.box('sign', [x0 - 0.15, x0], [252, 266], [-6, 6]); for (const z of [-6.6, 0, 6.6]) b.box('red', [x0 - 0.5, x0], [251.5, 267.5], [z - 0.5, z + 0.5]); b.box('red', [x0 - 0.8, x0], [266.4, 268], [-8, 8]); b.box('gold', [x0 - 0.9, x0 - 0.8], [266.7, 267.7], [-3, 3], { soft: true });
   // the Dragon Gate at the top of it
@@ -97,15 +97,15 @@ function floor(b: Build): void {
   for (let x = X0 + 10; x < X1; x += 10) b.box('slab', [x - 0.06, x + 0.06], [F, F + 0.012], [Z0, Z1], { soft: true }); for (let z = Z0 + 10; z < Z1; z += 10) b.box('slab', [X0, X1], [F, F + 0.014], [z - 0.06, z + 0.06], { soft: true });
   // the hero's line from the gate to the temple, and the lion's ring
   for (const z of [-3, 3]) b.box('trim', [37, X1], [F, F + 0.016], [z - 0.14, z + 0.14], { soft: true });
-  for (const [x, z] of [[38, -28], [96, -12], [96, 13], [66, 44], [36, 45], [9, 17.5]]) lampPost(b, x, z);
-  for (const [x, z, s] of [[9, -30, 1.2], [8.4, -44, 1], [8.4, 46, 1.1], [101, 14, 0.9], [100.6, -46, 1], [39, 47, 1]]) tree(b, x, z, s);
+  for (const [x, z] of [[40, -28], [96, -12], [96, 13], [72, 45.6], [9, 17.5]]) lampPost(b, x, z);
+  for (const [x, z, s] of [[9, -30, 1.2], [8.4, 46, 1.1], [101, 14, 0.9], [100.6, -46, 1], [68.4, 47.6, 1.1]]) tree(b, x, z, s);
 }
 
 // ---------------------------------------------------------------- north: the sunny wall, climbing; the Throat in the middle of it
 function north(b: Build): void {
   const f = X(Z0, 1);
   b.homes(f, [X0, 25], F, ['wBwPw', 'PwCwB', 'BwSwP', 'wtwtw', 'TDTsT'], { back: 8, h: 3.6, seed: 401, tint: 'amber', shade: 'ochre' });
-  b.homes(f, [74, X1], F, ['wBwPwtwB', 'PwCwBwSw', 'BwPwXwBw', 'wSwBwPwC', 'CwBwPwBw', 'BwXwSwPw', 'TDTsTDsT'], { back: 3, h: 3.7, seed: 402, tint: 'amber', shade: 'blush' });
+  b.homes(f, [74, X1], F, ['wBwPwtwB', 'PwCwBwSw', 'BwPwXwBw', 'wSwBwPwC', 'CwBwPwBw', 'wwtwwwtw', 'TDTsTDsT'], { back: 3, h: 3.7, seed: 402, tint: 'amber', shade: 'blush' });
   for (const [x, z] of RAILS) if (z < 0) b.balcony(f, [x - 2.2, x + 2.2], F + 3.6, 1.35);
   // the Kite Scaffold: bamboo up the wall, shut for now
   for (const x of [88, 90, 92]) for (const z of [-49.3, -47.6]) b.drum('wood', x, [F, 288], z, 0.06, { soft: true }); for (let y = F + 2.6; y < 288; y += 2.6) { b.beam('wood', [88, y, -47.6], [92, y, -47.6], 0.07, 0.07, { soft: true }); b.beam('wood', [88, y, -48.5], [92, y + 2.4, -48.5], 0.9, 0.06, { soft: true }); } b.box('wood', [87.9, 92.1], [F, F + 2.4], [-49.4, -47.5]);
@@ -133,9 +133,6 @@ function east(b: Build): void {
   b.homes(f, [10, Z1], F, ['BwPwtwBwCw', 'wBwPwSwBwP', 'TDTsTTDTsT'], { back: 6, h: 3.6, seed: 412, tint: 'amber', shade: 'wall' }); b.box('metal', [X1 - 0.3, X1 + 6.2], [F + 10.8, F + 11], [10, Z1 + 0.2]);
   for (const [x, z] of RAILS) if (x > 100 && z > 0) b.balcony(f, [z - 2.4, z + 2.4], F + 3.6, 1.35);
   b.mark({ kind: 'bounty-wall', at: [X1 - 0.2, F, 19.6], yaw: -Math.PI / 2, size: [0.4, 3.4, 7], id: 'bounty-wall' }, () => { b.box('wood', [X1 - 0.4, X1], [F + 0.4, F + 3.2], [16.2, 23]); b.box('red', [X1 - 1.3, X1], [F + 3.3, F + 3.5], [15.9, 23.3]); for (let i = 0; i < 12; i++) b.box(i % 4 ? 'cloth' : 'red', [X1 - 0.44, X1 - 0.4], [F + 0.8 + (i % 2) * 1.1, F + 1.6 + (i % 2) * 1.1], [16.5 + i * 0.54, 16.95 + i * 0.54], { soft: true }); });
-  // the station: a lift from a red door up to a platform on the line
-  b.mark({ kind: 'lift', at: [103.7, F, -24], yaw: -Math.PI / 2, size: [2.6, 23, 5], id: 'station' }, () => { b.box('metal', [102.6, X1], [F, 285], [-26.5, -21.5]); b.box('red', [102.5, 102.6], [F, F + 3], [-25.4, -22.6], { soft: true }); b.box('sign', [102.4, 102.6], [F + 3.4, F + 4.6], [-25.8, -22.2], { soft: true }); });
-  b.box('slab', [95, X1 + 1], [284.2, 285], [-38, -20]); b.box('metal', [95, X1 + 1], [288.4, 288.6], [-37, -21]); for (const z of [-36, -22]) b.box('trim', [96, 96.3], [285, 288.4], [z - 0.15, z + 0.15]);
 }
 
 // ---------------------------------------------------------------- south and west: low, with sky between
@@ -149,7 +146,7 @@ function south(b: Build): void {
 }
 function west(b: Build): void {
   const f = Z(X0, 1), low = (u: Span, rows: readonly string[], seed: number, shade: Shade): void => { b.homes(f, u, F, rows, { back: 6, h: 3.5, seed, tint: 'amber', shade }); b.box('metal', [X0 - 6, X0 + 0.3], [F + rows.length * 3.5, F + rows.length * 3.5 + 0.2], [u[0] - 0.2, u[1] + 0.2]); };
-  low([Z0, -36], ['wBwP', 'PwCw', 'TDTs'], 431, 'mint'); low([-36, -24], ['BwP', 'TsT'], 432, 'wall'); low([14.5, 18.6], ['w', 'D'], 433, 'pale'); low([29.4, Z1], ['BwPwB', 'TDTsT'], 434, 'ochre');
+  low([Z0, -44.5], ['wB', 'Pw', 'TD'], 431, 'mint'); b.box('wall', [X0 - 0.4, X0], [F, F + 2.4], [-44.5, -35.5]); low([-35.5, -24], ['BwP', 'TsT'], 432, 'wall'); low([14.5, 18.6], ['w', 'D'], 433, 'pale'); low([29.4, Z1], ['BwPwB', 'TDTsT'], 434, 'ochre');
   b.box('wall', [X0 - 0.4, X0], [F, F + 2.4], [-24, 14.5]); for (const z of [-21, 13]) tree(b, X0 + 2, z, 1.2); fence(b, [X0 - 0.2, F, Z0], [X0 - 0.2, F, 19.6], 40); fence(b, [X0 - 0.2, F, 28.4], [X0 - 0.2, F, Z1], 40);
 }
 
@@ -177,17 +174,22 @@ function temple(b: Build): void {
 /** a street in steps, along a slanting line: wall pieces either side of a clear width, boxes only */
 function walls(g: { at: P3; to: P3 }, from: number, to: number, n: number, half: number, each: (i: number, z: Span, left: number, right: number) => void): void { for (let i = 0; i < n; i++) { const a = from + ((to - from) * i) / n, c = from + ((to - from) * (i + 1)) / n, p = down(g, a), q = down(g, c); each(i, [Math.min(p[2], q[2]), Math.max(p[2], q[2])], Math.min(p[0], q[0]) - half, Math.max(p[0], q[0]) + half); } }
 function trainStreet(b: Build): void {
-  const end = down(TRAIN, STUB);
-  b.box('floor', [2, 41], [F - 1.6, F], [end[2] - 3, Z0]);
-  walls(TRAIN, 0, STUB + 3, 5, 5, (i, z, l, r) => { b.homes(Z(l, 1), z, F, [['Bw', 'wP', 'Cw', 'wB', 'TD'], ['wP', 'Bw', 'wS', 'Pw', 'sT']][i % 2], { back: 5, h: 3.6, seed: 440 + i, tint: 'amber' }); b.homes(Z(r, -1), z, F, [['wB', 'Pw', 'wC', 'DT'], ['Bw', 'wP', 'Sw', 'Ts']][i % 2], { back: 1.4, h: 3.6, seed: 450 + i, tint: 'amber' }); b.box('wall', [r, r + 4], [F, F + 14.4], [z[1] - 0.3, z[1]]); b.box('wall', [l - 4, l], [F, F + 18], [z[1] - 0.3, z[1]]); });
-  fence(b, [42, F, Z0], [42, F, end[2] - 3], 30); closed(b, end, TRAIN.to, 11);
-  // the line over it, on legs, a gate of steel where it starts; then along the north side to the station, with a train just leaving it
-  const t = (d: number): P3 => { const p = down(TRAIN, d); return [p[0], 285, p[2]]; }, track: P3[] = [t(STUB + 62), t(-4), [40, 285, -40.5], [96, 285, -31]];
-  for (let i = 1; i < track.length; i++) { b.beam('metal', [track[i - 1][0], 283.6, track[i - 1][2]], [track[i][0], 283.6, track[i][2]], 2.4, 1.6, { soft: true }); b.beam('trim', [track[i - 1][0], 284.6, track[i - 1][2]], [track[i][0], 284.6, track[i][2]], 0.8, 0.4, { soft: true }); }
-  for (const [x, z] of [[38.4, -40.8], [72.6, -35]]) b.drum('slab', x, [F, 283], z, 0.8);
-  const q = (u: number): P3 => [40 + 56 * u, 285, -40.5 + 9.5 * u];
-  for (let k = 0; k < 3; k++) { const a = q(0.06 + k * 0.215), c = q(0.06 + k * 0.215 + 0.2); b.beam('red', [a[0], 286, a[2]], [c[0], 286, c[2]], 2.8, 1.4, { soft: true }); b.beam('cold', [a[0], 287.2, a[2]], [c[0], 287.2, c[2]], 2.7, 1, { soft: true }); b.beam('cloth', [a[0], 288, a[2]], [c[0], 288, c[2]], 2.8, 0.7, { soft: true }); }
-  b.mark({ kind: 'gate', at: TRAIN.at, yaw: 0, size: [12, 21, 1], id: 'train-gate' }, () => { for (const x of [25.3, 36.7]) { b.box('metal', [x - 0.5, x + 0.5], [F, 283], [Z0 - 0.3, Z0 + 0.9]); b.box('ochre', [x - 0.6, x + 0.6], [F, F + 1.4], [Z0 - 0.4, Z0 + 1]); } b.box('metal', [25, 37], [F + 8, F + 9], [Z0, Z0 + 0.6]); b.box('sign', [27.5, 34.5], [F + 9.2, F + 11.2], [Z0 + 0.1, Z0 + 0.5], { soft: true }); for (const x of [26.6, 35.4]) b.drum('glow', x, [F + 7, F + 7.8], Z0 + 0.3, 0.35, { soft: true }); for (const s of [-1, 1]) b.beam('metal', [31 + s * 5.6, F + 14, Z0 + 0.3], [31 - s * 5.6, F + 20.6, Z0 + 0.3], 0.3, 0.3, { soft: true }); });
+  const end = down(TRAIN, STUB), [tx, , ] = TRAIN.at, half = TRAIN.wide / 2;
+  // as far as it can be walked until the Station is built: then its own street starts at the gate, and this goes
+  b.box('floor', [tx - half - 5, tx + half + 6], [F - 1.6, F], [end[2] - 3, Z0]);
+  for (let i = 0; i < 5; i++) { const z: Span = [Z0 - ((STUB + 3) * (i + 1)) / 5, Z0 - ((STUB + 3) * i) / 5]; b.homes(Z(tx - half, 1), z, F, [['Bw', 'wP', 'Cw', 'wB', 'TD'], ['wP', 'Bw', 'wS', 'Pw', 'sT']][i % 2], { back: 5, h: 3.6, seed: 440 + i, tint: 'amber' }); b.homes(Z(tx + half, -1), z, F, [['wB', 'Pw', 'wC', 'Bw', 'wP', 'Cw', 'DT'], ['Bw', 'wP', 'Sw', 'wB', 'Pw', 'wX', 'Ts']][i % 2], { back: 1.4, h: 3.6, seed: 450 + i, tint: 'amber' }); }
+  closed(b, end, TRAIN.to, TRAIN.wide + 1);
+  // the line: in over the middle of the mouth, a quarter turn west, along a platform, and out over the low west side
+  const { top, wide, x, z, turn, platform } = BEAM, low = top - 1.2, track: P3[] = [[x, top, end[2] - 4], [x, top, Z0], ...[1, 2, 3, 4, 5, 6].map((k): P3 => { const a = (k / 6) * (Math.PI / 2); return [x - turn + Math.cos(a) * turn, top, Z0 + Math.sin(a) * turn]; }), [-4, top, z], [-60, 271, -24], [-150, 285, 20]];
+  for (let i = 1; i < track.length; i++) { const [p, q] = [track[i - 1], track[i]]; b.beam('metal', [p[0], p[1] - 0.6, p[2]], [q[0], q[1] - 0.6, q[2]], wide, 1.2, { soft: true }); }
+  for (const [px, pz] of [[x, -62], [x, -86], [x - 4, -42.2], [6.4, z]]) b.drum('slab', px, [F, low], pz, 0.55);
+  const car = (p: P3, q: P3): void => { b.beam('red', [p[0], top + 0.75, p[2]], [q[0], top + 0.75, q[2]], 2.5, 1.3, { soft: true }); b.beam('cold', [p[0], top + 1.9, p[2]], [q[0], top + 1.9, q[2]], 2.4, 1, { soft: true }); b.beam('cloth', [p[0], top + 2.7, p[2]], [q[0], top + 2.7, q[2]], 2.5, 0.6, { soft: true }); };
+  car([x, top, -63.4], [x, top, -53.2]); car([8.4, top, z], [19.6, top, z]);
+  // the platform, and the red lift up to it
+  b.box('slab', [platform[0], platform[1] - 3], [top - 0.4, top], [-46.6, z - 1.4]); b.box('metal', [platform[0], platform[1] - 3], [top + 4, top + 4.2], [-46.6, z + 1.4]); for (const u of [platform[0] + 0.3, platform[1] - 3.3]) b.box('trim', [u - 0.15, u + 0.15], [F, top + 4], [-46.5, -46.2]);
+  b.mark({ kind: 'lift', at: [10, F, -47.2], yaw: 0, size: [3, 7, 2], id: 'station' }, () => { b.box('metal', [8.5, 11.5], [F, top], [-49.4, -46.4]); b.box('red', [8.9, 11.1], [F, F + 3], [-46.4, -46.3], { soft: true }); b.box('sign', [8.5, 11.5], [F + 3.4, F + 4.6], [-46.4, -46.25], { soft: true }); });
+  // the gate: a portal of steel that the train goes through
+  b.mark({ kind: 'gate', at: TRAIN.at, yaw: 0, size: [12, 17, 1], id: 'train-gate' }, () => { for (const u of [x - 5.7, x + 5.7]) { b.box('metal', [u - 0.5, u + 0.5], [F, F + 16.6], [Z0 - 0.3, Z0 + 0.9]); b.box('ochre', [u - 0.6, u + 0.6], [F, F + 1.4], [Z0 - 0.4, Z0 + 1]); b.drum('glow', u + (u < x ? 1 : -1), [F + 4, F + 4.9], Z0 + 0.6, 0.38, { soft: true }); } b.box('metal', [x - 6.2, x + 6.2], [F + 11.2, F + 12.2], [Z0, Z0 + 0.6]); b.box('sign', [x - 4, x + 4], [F + 12.5, F + 15.1], [Z0 + 0.1, Z0 + 0.5], { soft: true }); b.box('metal', [x - 6.2, x + 6.2], [F + 15.6, F + 16.6], [Z0, Z0 + 0.6]); });
 }
 function arcade(b: Build): void {
   const a = ARCADE.at, l = Math.hypot(ARCADE.to[0] - a[0], ARCADE.to[2] - a[2]), ux = (ARCADE.to[0] - a[0]) / l, uz = (ARCADE.to[2] - a[2]) / l, p = (d: number, side: number, v = 0): P3 => [a[0] + ux * d - uz * side, F + v, a[2] + uz * d + ux * side];
@@ -227,8 +229,8 @@ function stalls(b: Build): void {
   // Auntie Seven's teahouse stall, in the corner by the sunny wall
   b.mark({ kind: 'tea-stall', at: [94, F, -38.4], yaw: -Math.PI / 2, size: [5, 3.6, 10], id: 'auntie-seven' }, () => { b.box('wood', [92.3, 93], [F, F + 1], [-43, -34]); b.box('wood', [96.6, 97], [F, F + 3], [-43, -34]); b.box('wood', [93, 97], [F, F + 3], [-43.3, -43]); for (const z of [-43, -38.5, -34]) b.box('red', [92, 92.2], [F, F + 3.2], [z - 0.1, z + 0.1]); b.beam('red', [97.2, F + 4, -38.5], [90.6, F + 3.1, -38.5], 10, 0.1); b.sign(Z(90.6, -1), [-41, -36], [F + 3.2, F + 4.3], [0, 0.2]); for (let z = -42; z < -34; z += 1.6) b.drum('metal', 92.7, [F + 1, F + 1.35], z, 0.16, { soft: true }); for (const z of [-41, -38.4, -35.8]) b.drum('glow', 91, [F + 2, F + 2.8], z, 0.3, { soft: true }); });
   b.marks.push({ kind: 'steam', at: [94.4, F + 1.2, -40], yaw: 0, id: 'seven-steam' });
-  // the broken clock, against the sky in the south wall's gap, Ma's note on it: from here the eye goes straight down Train Street
-  b.mark({ kind: 'clock', at: [68, F, 47], yaw: Math.PI, size: [3, 16, 3], id: 'broken-clock' }, () => { b.box('slab', [66, 70], [F, F + 0.5], [45.4, 49]); b.box('ochre', [66.8, 69.2], [F + 0.4, F + 11], [45.9, 48.3]); b.box('slab', [66.3, 69.7], [F + 11, F + 14.6], [45.4, 48.8]); b.box('red', [66, 70], [F + 14.6, F + 15.2], [45.1, 49.1]); b.box('sign', [66.8, 69.2], [F + 11.6, F + 14], [45.3, 45.42], { soft: true }); b.box('dark', [67.95, 68.05], [F + 12.8, F + 13.8], [45.24, 45.3], { soft: true }); b.beam('dark', [68, F + 12.8, 45.27], [68.6, F + 12.2, 45.27], 0.06, 0.1, { soft: true }); b.box('wood', [67.5, 68.5], [F + 1, F + 2.2], [45.8, 45.9], { soft: true }); });
+  // the broken clock, by the South Road, Ma's note on it: from here the eye goes past the temple to Train Street
+  b.mark({ kind: 'clock', at: [44.4, F, 47], yaw: Math.PI, size: [3, 16, 3], id: 'broken-clock' }, () => { b.box('slab', [42.4, 46.4], [F, F + 0.5], [45.4, 49]); b.box('ochre', [43.2, 45.6], [F + 0.4, F + 11], [45.9, 48.3]); b.box('slab', [42.7, 46.1], [F + 11, F + 14.6], [45.4, 48.8]); b.box('red', [42.4, 46.4], [F + 14.6, F + 15.2], [45.1, 49.1]); b.box('sign', [43.2, 45.6], [F + 11.6, F + 14], [45.3, 45.42], { soft: true }); b.box('dark', [44.35, 44.45], [F + 12.8, F + 13.8], [45.24, 45.3], { soft: true }); b.beam('dark', [44.4, F + 12.8, 45.27], [45, F + 12.2, 45.27], 0.06, 0.1, { soft: true }); b.box('wood', [43.9, 44.9], [F + 1, F + 2.2], [45.8, 45.9], { soft: true }); });
   b.box('wood', [9.9, 10.5], [F, F + 0.46], [30.6, 33.2]);
   b.drum('red', 86.8, [F, F + 0.9], 30, 0.5); // the lion's drum
   for (const [x, z] of [[102.6, 47.6], [103.4, 46.4], [96.6, 48.4]]) b.crate(x, F, z, 1, 0.9, 1);

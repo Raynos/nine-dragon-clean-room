@@ -14,8 +14,9 @@ export const SHOTS: Record<string, Shot> = {
   '06-heart-west': heart(268, [5, 267.5, 12]),
   '07-heart-south': heart(200, [38, 265.5, 60]),
   '08-rim': { hero: [64.6, 266, -49.4], heading: 330, eye: [68.6, 268.4, -46.6], look: [56, 264, -62], fov: 60 },
-  '10-train-street': { hero: [33.5, 262, -42], heading: 338, eye: [35.5, 264.6, -37], look: [27, 266, -62], fov: 60 },
+  '10-train-street': { hero: [33, 262, -36], heading: 358, eye: [33.9, 264.5, -30.6], look: [31, 266.5, -60], fov: 60 },
   '11-lantern-arcade': { hero: [14, 262, 22], heading: 257, eye: [19.4, 264.4, 20], look: [0, 264.5, 25.4], fov: 60 },
   '12-south-road': { hero: [30.4, 262, 43], heading: 190, eye: [31.8, 264.7, 37.6], look: [28.6, 261.5, 56], fov: 60 },
+  '13-clock-yard': { hero: [43.4, 262, 40], heading: 350, eye: [41.6, 264.5, 45], look: [38, 267, -50], fov: 60 },
   '09-all-of-it': { hero: [...HEART], heading: 270, eye: [112, 306, 62], look: [44, 260, -8], fov: 62 },
 };
