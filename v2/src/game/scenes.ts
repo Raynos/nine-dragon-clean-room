@@ -83,19 +83,27 @@ export class CityScenes {
   }
   lens(dt: number, aspect: number, k: number): SceneLens { return this.player.lens(dt, aspect, k); }
 
+  /** Behind the title: its people are drawn in front of the lens under a scene's two lights, so their shaders are there
+   *  when the scene begins. The way the lens looks; null puts them back where they belong */
+  warm: number | null = null;
+
   /** Everybody's bodies. Gives what the scene has the Courier do, if it has them. */
   draw(dt: number, k: number, feet: Vec, lens: SceneLens): (ActorPose & { talk: number }) | null {
     const { game, sound, dress, hero } = this.s, now = this.player.actors(k, sound.audio.latency);
     for (const [name, who] of Object.entries(WHO)) {
-      const b = game.folk.of(who), body = this.bodies.get(who)!, far = Math.hypot(b.pos.x - lens.eye.x, b.pos.y - lens.eye.y, b.pos.z - lens.eye.z);
+      const b = game.folk.of(who), body = this.bodies.get(who)!, warm = this.warm, far = warm !== null ? 3 : Math.hypot(b.pos.x - lens.eye.x, b.pos.y - lens.eye.y, b.pos.z - lens.eye.z);
       body.group.visible = far < 90;
       if (!body.group.visible) continue;
       const pace = b.walking ? 3.6 : 0, p = now.get(name);
       const mine: ActorPose = { pos: b.pos, facing: b.facing, vel: { x: Math.sin(b.facing) * pace, y: 0, z: Math.cos(b.facing) * pace }, lookAt: far < 9 ? { x: feet.x, y: feet.y + 1.6, z: feet.z } : null, gaze: null, action: null, face: {}, line: null };
+      if (warm !== null) { const side = who === 'ling' ? 0.5 : -0.5; mine.pos = { x: feet.x - Math.sin(warm + side) * 2.5, y: feet.y, z: feet.z - Math.cos(warm + side) * 2.5 }; }
       this.bodies.act(who, p ?? mine, dt);
     }
     const staged = this.player.staged(k);
-    if (dress) {
+    if (dress && this.warm !== null) {
+      dress.look.actorLight(0, new THREE.Vector3(feet.x, feet.y + 2, feet.z + 1), LIT, 26, 9);
+      dress.look.actorLight(1, new THREE.Vector3(feet.x, feet.y + 2, feet.z - 1), RIM, 34, 8);
+    } else if (dress) {
       dress.lightCourier = !staged;
       if (staged) {
         // a key from the lens's side and a rim from behind, set at the cut so that the shadows hold still

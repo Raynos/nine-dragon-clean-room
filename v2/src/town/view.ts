@@ -34,9 +34,6 @@ const HALF = 9, THIRD = 17;
 /** nobody is drawn beyond this (m) */
 const FAR = 140;
 
-/** View.warm: builds the shaders of the whole scene, or of one thing in it */
-export type Warm = (only?: THREE.Object3D) => Promise<void>;
-
 /** the top of a head, in metres: over the feet, and in front of them (an old back bends) */
 export interface Crown { up: number; out: number }
 const _c = new THREE.Vector3();
@@ -83,7 +80,6 @@ export class TownView {
   private readonly frustum = new THREE.Frustum();
   private readonly ball = new THREE.Sphere();
   private frame = 0;
-  private warm: Warm | null = null;
 
   constructor(scene: THREE.Scene, private readonly tier: 'phone' | 'desktop', private readonly camera: THREE.Camera | null = null) {
     this.shade = new THREE.InstancedMesh(new THREE.CircleGeometry(0.36, 14).rotateX(-Math.PI / 2).translate(0, 0.03, 0), new THREE.MeshBasicNodeMaterial({ color: 0x000000, transparent: true, opacity: 0.3, depthWrite: false }), 200);
@@ -100,11 +96,9 @@ export class TownView {
   // ---------------------------------------------------------------- making them
   /**
    * Asks for everybody, and waits for what the first picture needs: the figures, and the bodies of the quests' people who
-   * are near. Their shaders are all there will ever be, so warm() after this pays for them once. The street's own bodies
-   * come as the worker has them, one a frame, and until then their people are figures.
+   * are near. The street's own bodies come as the worker has them, and until then their people are figures.
    */
-  async make(yours: readonly Figure[], warm: Warm): Promise<void> {
-    this.warm = warm;
+  async make(yours: readonly Figure[]): Promise<void> {
     const pool: Promise<void>[] = [], figures: Promise<void>[] = [], street = orders(this.tier), own = yours.map((f) => this.theirs(f));
     for (const { look, o, done } of street) {
       if (o.figure) figures.push(done.then((m) => { const f = new Figures(m.figure!); this.figures.set(look, f); this.group.add(f.mesh); this.unmirrored(f.mesh); f.begin(); f.add(0, -50, 0, 0, 1, 'idle', 0, dyeOf(1, 'shop')); f.end(); }));
@@ -112,6 +106,15 @@ export class TownView {
     }
     this.shade.count = 1;
     await Promise.all([...own, ...figures, pool[0]]);
+  }
+  /**
+   * Draws each of them once behind the loading screen, one a frame, so that the street's few shaders are built there: they
+   * are all it will ever need, whoever comes later. `drawn`: when the next frame has been (View.drawn).
+   */
+  async rehearse(drawn: () => Promise<void>): Promise<void> {
+    for (const o of this.group.children) o.visible = false;
+    for (const o of [...this.group.children]) { const cull = o.frustumCulled; o.frustumCulled = false; o.visible = true; await drawn(); o.visible = false; o.frustumCulled = cull; }
+    for (const o of this.group.children) o.visible = true;
   }
   ready(): void { for (const b of [...this.pool, ...this.own.values()]) b.hero.group.visible = false; this.playing = true; }
   private playing = false;
@@ -128,7 +131,6 @@ export class TownView {
     await this.turn();
     const b = this.body(o, m, null, []);
     b.dye(dye);
-    if (this.playing && this.warm) { await this.turn(); await this.warm(b.hero.group); await this.turn(); }
     this.own.set(f.key, b);
   }
   private body(o: Order, m: Made, look: LookId | null, props: LookSpec['props']): Body {
@@ -138,7 +140,7 @@ export class TownView {
     // (a phone has one shadow map, for the hero and the near walls)
     if (this.tier === 'phone') b.hero.group.traverse((x) => { x.castShadow = false; });
     this.unmirrored(b.hero.group);
-    b.hero.group.visible = !this.playing;
+    b.hero.group.visible = false;
     this.group.add(b.hero.group);
     this.made = performance.now() - from;
     this.slowest = Math.max(this.slowest, this.made);
@@ -173,6 +175,7 @@ export class TownView {
 
   /** Once a frame. `talk`: the street's speaker, what their face does, and who listens to them; `yoursAt`: the hero */
   draw(dt: number, eye: Vec, street: Iterable<Live>, yours: readonly Figure[], talk: { speaker: Live | null; party: readonly Live[]; face: FacePose | null; loud: number }, yoursAt: Vec | null = null): void {
+    if (!this.playing) return;
     this.frame++;
     if (this.camera) this.frustum.setFromProjectionMatrix(this.m.multiplyMatrices(this.camera.projectionMatrix, this.camera.matrixWorldInverse), this.camera.coordinateSystem);
     const all: One[] = yours.map((f) => { const far = gap(f.pos, eye); return { f, ...this.is(f, true, null), ours: false, near: -1000 + far, far }; });

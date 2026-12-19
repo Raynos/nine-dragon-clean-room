@@ -14,11 +14,10 @@ import { STALL } from './ground';
 import { LIFE, type Activity } from './life';
 import { ARRIVING, STATIONS } from './lines';
 import type { TownPlan } from './plan';
-import { plans } from './plans';
 import { StreetTalk } from './talk';
-import { TownView, type Crown, type Figure, type Warm } from './view';
+import { TownView, type Crown, type Figure } from './view';
 
-export interface TownParts { scene: THREE.Scene; /** who is out of its sight is not drawn */ camera?: THREE.Camera; phys: Physics; tier: { name: 'phone' | 'desktop' }; sound: PageSound; rides?: Rides; /** is the city there, at this point? */ ready(p: Vec): boolean }
+export interface TownParts { scene: THREE.Scene; /** who is out of its sight is not drawn */ camera?: THREE.Camera; phys: Physics; tier: { name: 'phone' | 'desktop' }; sound: PageSound; rides?: Rides; /** who lives where */ plans(): Promise<TownPlan[]>; /** is the city there, at this point? */ ready(p: Vec): boolean }
 export interface TownNow {
   hero: Vec; vel: Vec;
   /** on their feet, or on a ride */
@@ -44,6 +43,8 @@ export class Town {
   /** ms from the start of load() until each was there, and what the last tick took */
   readonly steps = { bodies: 0, plans: 0, shaders: 0 };
   tickMs = 0;
+  /** has load() done all it does? */
+  there = false;
   private readonly hearts: { at: Vec; sound: Activity['sound']; next: number; beat: number }[] = [];
   private readonly rng = new Rng('town');
   private clock = 0;
@@ -57,18 +58,18 @@ export class Town {
     this.view = new TownView(w.scene, w.tier.name, w.camera);
     this.talk = new StreetTalk(w.sound.street);
   }
-  private start(): Promise<void> { return (this.planning ??= plans().then((all) => all.forEach((p) => this.add(p)))); }
+  private start(): Promise<void> { return (this.planning ??= this.w.plans().then((all) => all.forEach((p) => this.add(p)))); }
   private planning: Promise<void> | null = null;
   /**
-   * Awaited by the page before its first frame: everybody is planned, every look there, every shader of the street's
-   * built (`warm`: View.warm; the city's own are not the street's to wait for), so that nobody who comes round a corner costs a frame. `yours`: people who are not the street's.
+   * Behind the loading screen: everybody is planned, every look there, every shader of the street's built (`drawn`:
+   * View.drawn), so that nobody who comes round a corner costs a frame. `yours`: people who are not the street's.
    */
-  async load(warm: Warm, yours: readonly Figure[] = []): Promise<void> {
+  async load(drawn: () => Promise<void>, yours: readonly Figure[] = []): Promise<void> {
     const from = performance.now(), took = (): number => Math.round(performance.now() - from);
-    await this.view.make(yours, warm); this.steps.bodies = took();
+    await this.view.make(yours); this.steps.bodies = took();
     await this.start(); this.steps.plans = took();
-    await warm(this.view.group); this.steps.shaders = took();
-    this.view.ready();
+    await this.view.rehearse(drawn); this.steps.shaders = took();
+    this.view.ready(); this.there = true;
   }
   add(p: TownPlan): void {
     this.crowd.add(p);

@@ -12,6 +12,8 @@ export class Director {
   /** since when each foe has been asking: the longest wait goes first */
   private since = new Map<Foe, number>();
   private last = -Infinity;
+  /** who would strike now, but is not in the picture: the camera goes to find them (combat/framing.ts) */
+  waiting: Foe | null = null;
 
   /** how many may attack at once: a beginner learns one blow at a time (docs/v2/POLISH.md) */
   static slots(level: number): number { return level <= 3 ? 1 : FOES.slots; }
@@ -35,14 +37,17 @@ export class Director {
   }
 
   /** hands out the free places at the end of a tick */
-  grant(now: number, level: number, start: (foe: Foe, attack: Attack, strikeAt: number) => void): void {
+  grant(now: number, level: number, start: (foe: Foe, attack: Attack, strikeAt: number) => void, inView: (foe: Foe) => boolean = () => true): void {
     for (let i = this.tells.length - 1; i >= 0; i--) if (!tellLive(this.tells[i])) this.tells.splice(i, 1);
     const asks = this.asks.sort((a, b) => this.since.get(a.foe)! - this.since.get(b.foe)! || a.foe.id - b.foe.id);
     this.asks = [];
     for (const f of this.since.keys()) if (!asks.some((a) => a.foe === f)) this.since.delete(f);
-    const breath = lerp(FOES.breath[0], FOES.breath[1], Math.min(1, (level - 1) / 5));
+    const high = Math.min(1, (level - 1) / 5), breath = lerp(FOES.breath[0], FOES.breath[1], high), behind = lerp(FOES.behind[0], FOES.behind[1], high);
+    this.waiting = asks.find((a) => !inView(a.foe))?.foe ?? null;
     for (const a of asks) {
       if (this.attackers >= Director.slots(level) || now - this.last < breath) return;
+      // who is not in the picture lets those who are go first, and strikes from there only when it has waited long
+      if (now - this.since.get(a.foe)! < behind && !inView(a.foe)) continue;
       const at = now + a.wind;
       if (this.clearOf(a.foe, a.wind, now) > at + 1e-9) continue;
       this.last = now;
@@ -50,5 +55,5 @@ export class Director {
       start(a.foe, a.attack, at);
     }
   }
-  clear(): void { this.tells.length = 0; this.asks = []; this.since.clear(); this.last = -Infinity; }
+  clear(): void { this.tells.length = 0; this.asks = []; this.since.clear(); this.waiting = null; this.last = -Infinity; }
 }

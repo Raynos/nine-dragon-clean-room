@@ -1,9 +1,11 @@
-// Where a name is, on today's plan. The story asks by role ('west-market:heart', quests/places.ts); the walker's own
+// Where a name is. On the hand-built city the places say it themselves (ground/city.ts); until every District is built
+// by hand, the tests of the later quests still ask the old plan. The story asks by role ('west-market:heart', quests/places.ts); the walker's own
 // streets come with the names of the plan ('west-market/night-market', 'eighteen-steps/steps-down@0.2').
 import { centroid, pathLength } from '../city/geom';
 import { PLAN } from '../city/plan';
 import type { DistrictId, Vec3 } from '../city/types';
 import type { Vec } from '../core/hook';
+import type { HandCity } from '../ground/city';
 import type { Nav } from '../foes/nav';
 import { PLACES, type Where } from '../quests/places';
 
@@ -16,15 +18,21 @@ for (const d of PLAN.districts) {
 }
 for (const r of PLAN.rides) for (const s of r.stations) { spots.set(s.id, s.door); names.set(s.id, s.name); }
 
+let hand: HandCity | null = null;
+/** the game is played on this hand-built city from now on; null: on the old plan */
+export function standOn(city: HandCity | null): void { hand = city; }
+export const handCity = (): HandCity | null => hand;
+
 /** the plan's own name for it */
-export const placeOf = (w: string): string => (PLACES as Record<string, string>)[w] ?? w;
+export const placeOf = (w: string): string => (hand ? w : (PLACES as Record<string, string>)[w] ?? w);
 /** the District it lies in: a station belongs to its line, so there the role says */
-export const districtOf = (w: string): DistrictId => { const d = placeOf(w).split('/')[0]; return (d === 'monorail' ? w.split(':')[0] : d) as DistrictId; };
-export const nameOf = (w: string): string => names.get(placeOf(w).split('@')[0]) ?? w;
-export const known = (w: string): boolean => names.has(placeOf(w).split('@')[0]);
+export const districtOf = (w: string): DistrictId => { if (hand) return w.split(/[:/]/)[0] as DistrictId; const d = placeOf(w).split('/')[0]; return (d === 'monorail' ? w.split(':')[0] : d) as DistrictId; };
+export const nameOf = (w: string): string => (hand ? hand.nameOf(w) : null) ?? names.get(placeOf(w).split('@')[0]) ?? w;
+export const known = (w: string): boolean => (hand ? hand.pointOf(w) !== null : names.has(placeOf(w).split('@')[0]));
 
 /** the point a name stands for, on the plan */
 export function pointOf(w: string): Vec {
+  if (hand) { const p = hand.pointOf(w); if (!p) throw new Error(`no such place in the hand-built city: ${w}`); return p; }
   const [id, part] = placeOf(w).split('@'), spot = spots.get(id), path = paths.get(id);
   if (spot) return { x: spot[0], y: spot[1], z: spot[2] };
   if (!path) throw new Error(`no such place: ${w}`);

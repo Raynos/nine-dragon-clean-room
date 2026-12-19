@@ -36,7 +36,8 @@ export class Hints {
     this.was = { x: h.x, z: h.z };
     if (hero.sprinting) seen.sprinted += M.tick;
     if (g.riding && g.fight.time > 1 && goal(g) !== 'ride' && !g.atStop) seen.carried = true;
-    if (g.box || g.fight.fighter.down) return null;
+    // (one thing at a time: a hint waits for whoever is talking, and its time does not run while it does)
+    if (g.box || g.saying || g.fight.fighter.down) return null;
     for (const t of HINTS) {
       if (this.over.has(t.id)) continue;
       if (t.done(g, seen)) { this.over.add(t.id); continue; }

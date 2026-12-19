@@ -192,6 +192,8 @@ export interface CityPage {
   cam?: { yaw: number };
   hero?: { facing: number };
   yawGiven?: boolean;
+  /** told how much of create() is done, 0 to 1 */
+  done?: (part: number) => void;
 }
 
 interface Dressed { data: DressData | null; chunk: KitChunk | null; own: THREE.Group; count: DressCount | null; stale: boolean }
@@ -268,6 +270,7 @@ export class CityDress {
     // the lamp field is a window 128 m square and 48 m tall that slides with the hero
     const cell = phone ? 2 : 1.6, size = new THREE.Vector3(128, 48, 128), fmin = CityDress.corner(p.at, cell, size);
     const look = await createLook(p.renderer, scene, camera, p.tier, { fieldMin: fmin, fieldMax: fmin.clone().add(size), fieldCell: cell, groundY: p.at.y - 0.8 + 0.03 });
+    p.done?.(0.35);
     // the city is played on a phone in daylight: more of the lamps' light and of the sky's on every surface than the proof corner has
     look.lamps.gain.value = 0.6;
     look.lamps.opening.gain.value = 0.62;
@@ -281,7 +284,8 @@ export class CityDress {
     // the cells round the start are dressed before the first frame, so their shaders are built with it
     const ids = new Set<CellId>();
     for (const dx of [-40, 0, 40]) for (const dz of [-40, 0, 40]) ids.add(cellOf(p.at.x + dx, p.at.y, p.at.z + dz));
-    const loaded = await Promise.all([...ids].map(async (id) => ({ id, cell: await p.source.load(id, new AbortController().signal) })));
+    let got = 0;
+    const loaded = await Promise.all([...ids].map(async (id) => { const cell = await p.source.load(id, new AbortController().signal); p.done?.(0.35 + (0.3 * ++got) / ids.size); return { id, cell }; }));
     for (const { id, cell: c } of loaded) dress.cells.set(id, { data: c.dress, chunk: null, own: new THREE.Group(), count: null, stale: false });
     for (const { id } of loaded) if (dress.near(id, p.at) < 40) dress.dressNow(id);
     dress.settle(p.at);
@@ -312,6 +316,7 @@ export class CityDress {
     p.view.onPose = (m, feet, shown) => dress.pose(m, feet, shown);
     dress.body.update(0, { pos: p.at, facing, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move' });
 
+    p.done?.(0.75);
     await look.finish(new THREE.Vector3(p.at.x, p.at.y + 2.2, p.at.z));
     look.post.exposure.value = phone ? 1.18 : 1.06;
     dress.ready = true;
@@ -479,6 +484,13 @@ export class CityDress {
     }
     this.settle(p);
     if (job !== null) this.work.worst = Math.max(this.work.worst, performance.now() - t0);
+  }
+
+  /** nothing left to do for someone who stands here: every cell near them dressed, the lamps baked, the meshes joined */
+  settled(p: Vec): boolean {
+    if (this.dirty || this.bakes.length) return false;
+    for (const [id, c] of this.cells) if (c.data !== null && this.near(id, p) < 40 && (!c.chunk || c.stale)) return false;
+    return true;
   }
 
   /** take a cell's kit, lamps and wet ground away; the night shell is what is left */

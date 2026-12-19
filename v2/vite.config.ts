@@ -1,5 +1,6 @@
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
+import { ground } from './tools/ground.ts';
 import { load } from './tools/load.ts';
 import { voices } from './tools/voice/ship.ts';
 
@@ -7,7 +8,7 @@ import { voices } from './tools/voice/ship.ts';
 export default defineConfig({
   root: import.meta.dirname,
   base: './',
-  plugins: [load(), voices()],
+  plugins: [load(), voices(), ground()],
   // in the tree, not in node_modules: agents' worktrees share one node_modules
   cacheDir: resolve(import.meta.dirname, '.vite'),
   server: { port: 47329, strictPort: true, host: true },
