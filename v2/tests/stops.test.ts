@@ -17,8 +17,8 @@ const SCREENS: [string, number, number, Insets][] = [
 
 describe('the panel', () => {
   const most = Math.max(...PLAN.rides.filter((r) => r.id === 'throat-lift').map((r) => r.stations.length));
-  for (const [name, w, h, safe] of SCREENS) it(`${name}: every station of the Throat Lift fits, thumb sized, clear of the stick and the buttons`, () => {
-    const rs = panelLayout(w, h, safe, most), l = thumbLayout(w, h, safe), discs = [...Object.values(l.buttons), { ...l.rest, r: SPRINT_R }];
+  for (const left of [false, true]) for (const [name, w, h, safe] of SCREENS) it(`${name}${left ? ', left-handed' : ''}: every station of the Throat Lift fits, thumb sized, clear of the stick and the buttons`, () => {
+    const rs = panelLayout(w, h, safe, most, left), l = thumbLayout(w, h, safe, left), discs = [...Object.values(l.buttons), { ...l.rest, r: SPRINT_R }];
     expect(rs.length).toBe(most);
     rs.forEach((r, i) => {
       expect(r.h).toBeGreaterThanOrEqual(44); expect(r.w).toBeGreaterThanOrEqual(120);

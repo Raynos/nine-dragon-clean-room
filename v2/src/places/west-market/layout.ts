@@ -10,8 +10,9 @@
 //            S  a low row, and the sun over it
 import { Build, type Face, type P3, type Shade, type Span } from '../build';
 import { EDGE, LINE, STOPS } from '../line';
+import { trainGaps } from '../train-gaps';
 import type { PlaceDef } from '../types';
-import { ARCADE, ARCADE_LONG, BAYS, BOOTHS, BOX, CARTS, COOKS, down, F, GROVES, HEART, LIFE, perches, POND, RAMP, rampAt, ROUNDS, SHED, SHOPS, SIGN, SOUTH, spots, STALLS, STEPS, T, TABLES, TAILORS, TERRACE, VEIN_GATE, VEIN_STAIR, WELL, YARD, YEE } from './plan';
+import { ARCADE, ARCADE_LONG, AWNINGS, BAYS, BOOTHS, BOX, CARTS, COOKS, down, F, FISH, GROVES, HEART, LIFE, perches, POND, RAMP, rampAt, ROUNDS, SHED, SHOPS, SIGN, SOUTH, spots, STALLS, STEPS, T, TABLES, TAILORS, TERRACE, VEIN_GATE, VEIN_STAIR, WELL, YARD, YEE } from './plan';
 
 const X = (at: number, out: 1 | -1): Face => ({ along: 'x', at, out }), Z = (at: number, out: 1 | -1): Face => ({ along: 'z', at, out });
 const { x: [X0, X1], z: [Z0, Z1] } = BOX, TRACK = STOPS['west-market'].at[0];
@@ -19,7 +20,7 @@ const { x: [X0, X1], z: [Z0, Z1] } = BOX, TRACK = STOPS['west-market'].at[0];
 /** `train`: one drawn at the platform, for a picture; `people`: grey figures on the places of plan.ts LIFE. The game has real ones */
 export function buildMarket(o: { train?: boolean; people?: boolean } = {}): Build {
   const b = new Build();
-  holds(b); arcade(b); gate(b); floor(b); ramp(b); middle(b); veinGate(b); steps(b); terrace(b); line(b, !!o.train); well(b); north(b); west(b); south(b); yee(b); street(b); fill(b);
+  holds(b); arcade(b); gate(b); floor(b); ramp(b); middle(b); veinGate(b); steps(b); terrace(b); line(b, !!o.train); well(b); fish(b); lanterns(b); north(b); west(b); south(b); yee(b); street(b); fill(b);
   if (o.people) for (const s of LIFE.spots) b.folk(s.at[0], s.at[1], s.at[2], s.doing === 'sit');
   return b;
 }
@@ -160,6 +161,11 @@ function steps(b: Build): void {
     for (const [z0, z1, y0, y1] of [[foot, l0, F, mid], [l1, top, mid, T]]) for (let i = 1; i < 8; i++) { const y = y0 + ((y1 - y0) * i) / 8 - 0.5; if (y > F + 0.2) b.box('wall', side, [F, y], [z1, z0 + ((z1 - z0) * i) / 8], { ghost: true }); }
   });
   b.rail([side[1] - 0.06, mid, 50], [side[1] - 0.06, mid, l0], { shade: 'red' });
+  // red awnings over the sellers: the other way up, a double jump at a time
+  for (const [z, y, long] of AWNINGS) b.mark({ kind: 'red-roof', at: [side[0] - 1.25, y, z], yaw: -Math.PI / 2, size: [long, 0.1, 2.5], id: `red roof ${z}` }, () => {
+    b.beam('red', [side[0] - 0.02, y - 0.04, z], [side[0] - 2.5, y - 0.12, z], long, 0.08); b.box('red', [side[0] - 2.54, side[0] - 2.48], [y - 0.5, y - 0.14], [z - long / 2, z + long / 2], soft);
+    for (const u of [0.1 - long / 2, long / 2 - 0.1]) { b.box('trim', [side[0] - 2.46, side[0] - 2.38], [F, y - 0.16], [z + u - 0.04, z + u + 0.04], soft); if (y > F + 6) b.box('trim', [side[0] - 0.12, side[0] - 0.04], [F, y - 0.1], [z + u - 0.04, z + u + 0.04], soft); }
+  });
   // goldfish sellers up its sunny side: tanks stacked against the steps, bags of fish on a line
   for (let i = 0; i < 5; i++) { const z = 48.6 - i * 4.6; b.mark({ kind: 'fish-tanks', at: [side[0] - 0.5, F, z], yaw: -Math.PI / 2, size: [3.8, 2.4, 1], id: `fish ${i}` }, () => { b.box('wood', [side[0] - 1, side[0]], [F, F + 0.7], [z - 1.9, z + 1.9]); for (const y of [0.75, 1.6]) if (F + y + 0.7 < mid) for (const u of [-1, 1]) { b.box('cold', [side[0] - 0.9, side[0] - 0.05], [F + y, F + y + 0.7], [z + u - 0.85, z + u + 0.85]); b.box('ember', [side[0] - 0.93, side[0] - 0.9], [F + y + 0.25, F + y + 0.4], [z + u - 0.4, z + u - 0.1], { soft: true }); } }); }
 }
@@ -177,16 +183,60 @@ function terrace(b: Build): void {
   // rails: round it all but the two ways up and the platform's edge
   const r = { shade: 'red' } as const;
   b.rail([w + 0.06, T, z0], [w + 0.06, T, 18], r); b.rail([strip + 0.06, T, z1], [strip + 0.06, T, q0], r); b.rail([quietX + 0.06, T, q0], [quietX + 0.06, T, q1], r); b.rail([quietX, T, q0 + 0.06], [strip, T, q0 + 0.06], r); b.rail([quietX, T, q1 - 0.06], [edge, T, q1 - 0.06], r);
+  trainGaps(b, { edge, off: -1, y: T, run: [22.2, 50.5], mid: STOPS['west-market'].at[2], id: 'trains' });
+  b.rail([edge - 0.5, T, 13], [edge - 0.5, T, 22.2], r); // (further in: the cars swing out as they leave the bend)
   for (const [p, q] of [[z0, 13], [50.5, q1]]) b.rail([edge - 0.3, T, p], [edge - 0.3, T, q], r); // (in from the edge: the train's corner comes by)
   // the platform: a line along its edge, a roof on posts, its name
   b.box('ochre', [edge - 0.5, edge - 0.2], [T, T + 0.02], [13, 50.5], { soft: true }); b.box('metal', [edge - 4, edge + 0.4], [T + 4, T + 4.2], [20, 46]); for (const z of [21, 29, 37, 45]) { b.box('red', [edge - 3.8, edge - 3.5], [T, T + 4], [z - 0.15, z + 0.15]); b.drum('glow', edge - 2, [T + 3.2, T + 3.8], z, 0.24, { soft: true }); }
   // (and up on to it by the hook: from there it is a step down to the roof of a train)
   b.hook('market-platform-roof', [edge - 4.4, T + 4.7, 25], [edge - 2.8, T + 4.2, 25]);
-  b.mark({ kind: 'sign', at: [edge - 4, T, 33], yaw: -Math.PI / 2, size: [6, 1.1, 0.2], id: 'market-platform' }, () => b.sign(Z(edge - 4, -1), [30, 36], [T + 3, T + 4], [0, 0.16]));
+  b.mark({ kind: 'sign', at: [edge - 4, T, 33], yaw: -Math.PI / 2, size: [6, 1.1, 0.2], id: 'market-platform' }, () => b.sign(Z(edge - 4, -1), [30.6, 35.4], [T + 2.6, T + 3.95], [0, 0.16]));
   for (const z of [25, 41]) b.box('wood', [strip + 0.5, strip + 1.1], [T, T + 0.46], [z - 1.4, z + 1.4]);
-  // fish for sale between the two heads of the ways up; and at the quiet end a bench, and a bare arm for a lantern
-  for (const x of [-148.4, -152.4]) b.mark({ kind: 'fish-tanks', at: [x, T, 12], yaw: 0, size: [3, 2.2, 1], id: `fish top ${x}` }, () => { b.box('wood', [x - 1.5, x + 1.5], [T, T + 0.7], [11.5, 12.5]); for (const u of [-0.75, 0.75]) b.box('cold', [x + u - 0.68, x + u + 0.68], [T + 0.75, T + 1.5], [11.6, 12.4]); });
+  // flowers for sale before the homes; and at the quiet end a bench, and a bare arm for a lantern
+  for (const x of [-148.4, -152.4]) b.mark({ kind: 'flower-stand', at: [x, T, 12], yaw: 0, size: [3, 1.5, 1], id: `flowers ${x}` }, () => { b.box('wood', [x - 1.5, x + 1.5], [T, T + 0.7], [11.5, 12.5]); for (const u of [-1.05, -0.35, 0.35, 1.05]) b.box('plant', [x + u - 0.3, x + u + 0.3], [T + 0.7, T + 1.35], [11.65, 12.35], { soft: true }); });
   b.box('wood', [-147.6, -145.4], [T, T + 0.46], [q0 + 0.5, q0 + 1]); b.box('wood', [-152.6, -152.4], [T, T + 3.6], [q1 - 0.5, q1 - 0.3]); b.box('wood', [-152.6, -152.4], [T + 3.4, T + 3.6], [q1 - 0.5, q1 + 1.4], { soft: true });
+}
+const soft = { soft: true } as const;
+/** the goldfish: what the steps are named for, and where a lantern is hung. A row of paper ribs, so that it is a fish from every side */
+function fish(b: Build): void {
+  const { at: [x, y, z], long, turn } = FISH, c = Math.cos(turn), s = Math.sin(turn), p = (u: number, v: number, w = 0): P3 => [x + c * u - s * w, y + v, z + s * u + c * w], n = 14;
+  b.mark({ kind: 'big-goldfish', at: [x, T, z], yaw: -turn, size: [long + 2.4, 8, 1.4], id: 'big-goldfish' }, () => {
+    b.box('red', [x - 0.12, x + 0.12], [T, y - 0.9], [z - 0.12, z + 0.12]);
+    // the body: blunt at the head, which looks west, thin at the tail
+    for (let i = 0; i < n; i++) { const t = (i + 0.5) / n, k = Math.sqrt(Math.sin(Math.PI * Math.pow(t, 0.72))), u = (t - 0.5) * long, d = long / n / 2; b.beam('glow', p(u - d, 0), p(u + d, 0), 1.3 * k, 2.5 * k, soft); if (i % 3 === 2) b.beam('gold', p(u + d - 0.04, 0), p(u + d + 0.04, 0), 1.36 * k, 2.58 * k, soft); }
+    // the tail in two sails, a fin on the back and one below
+    for (const v of [1, -1]) for (let i = 0; i < 4; i++) { const u = long / 2 - 0.25 + i * 0.48; b.beam(i === 3 ? 'gold' : 'glow', p(u, v * (0.1 + i * 0.34)), p(u + 0.5, v * (0.1 + i * 0.34 + 0.2)), 0.16, 0.5 + i * 0.24, soft); }
+    for (let i = 0; i < 4; i++) b.beam('gold', p(-0.9 + i * 0.5, 1.35 + (i === 1 || i === 2 ? 0.2 : 0)), p(-0.4 + i * 0.5, 1.35 + (i === 1 ? 0.25 : i === 2 ? 0.1 : 0)), 0.12, 0.8 - i * 0.12, soft);
+    b.beam('gold', p(0.1, -1.4), p(0.8, -1.6), 0.12, 0.6, soft);
+    for (const w of [-1, 1]) { b.beam('tube', p(-1.65, 0.4, w * 0.4), p(-1.65, 0.4, w * 0.62), 0.62, 0.62, { drum: true, soft: true }); b.beam('dark', p(-1.7, 0.4, w * 0.6), p(-1.7, 0.4, w * 0.67), 0.32, 0.32, { drum: true, soft: true }); }
+  });
+}
+/** a board on one post, turned: its name, and beside it an arrow up or down */
+function board(b: Build, id: string, [x, y, z]: P3, [nx, nz]: readonly [number, number], w: number, h: number, arrow: 1 | -1): void {
+  const at = (r: number, v: number, out = 0): P3 => [x + nz * r + nx * out, y + v, z - nx * r + nz * out], a = h * 0.8, r = w / 2 + a / 2, s = h * 0.3, t = h * 0.12;
+  b.mark({ kind: 'name-board', at: [x, y - h / 2, z], yaw: Math.atan2(nx, nz), size: [w, h, 0.2], id }, () => {
+    b.beam('sign', at(-w / 2, 0), at(w / 2, 0), 0.12, h, soft); b.beam('red', at(w / 2, 0), at(w / 2 + a, 0), 0.14, h, soft); b.beam('red', at(-w / 2, 0, -0.14), at(w / 2, 0, -0.14), 0.06, h, soft);
+    for (const [p, q] of [[0, -s], [-s * 0.8, s * 0.1], [s * 0.8, s * 0.1]]) b.beam('gold', at(r + p, q * arrow, 0.1), at(r, s * arrow, 0.1), 0.05, t, soft);
+  });
+}
+/** Red lanterns from the train down to Yee's: along the platform's roof, through a gate just under the head of the steps (at the head itself it would stand before the goldfish), down both sides of them */
+function lanterns(b: Build): void {
+  const { x: [x0, x1], foot, landing: [l0, l1], mid, top } = STEPS, w = x0 + 0.3, e = x1 - 0.2, g = top + 2.9, edge = TERRACE.edge, c: P3 = [x1 + 0.1, T, top + 0.3];
+  const string = (p: P3, q: P3, k: number): void => {
+    const n = Math.max(1, Math.round(Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2]) / 1.5)); b.beam('rail', p, q, 0.04, 0.04, soft);
+    for (let i = 0; i < n; i++) { const t = (i + 0.5) / n, [x, y, z] = [0, 1, 2].map((j) => p[j] + (q[j] - p[j]) * t); b.drum((i + k) % 3 === 2 ? 'gold' : 'red', x, [y - 0.82, y - 0.12], z, 0.3, soft); }
+  };
+  b.mark({ kind: 'night-gate', at: [(x0 + x1) / 2, T - 1.5, g], yaw: 0, size: [10, 6.9, 0.5], id: 'night-market' }, () => {
+    for (const x of [w, e]) b.box('red', [x - 0.12, x + 0.12], [T - 2, T + 4.4], [g - 0.12, g + 0.12]);
+    b.box('red', [x0 - 0.3, x1 + 0.2], [T + 3.9, T + 4.2], [g - 0.18, g + 0.18], soft); b.box('sign', [-159.6, -154.4], [T + 1.9, T + 3.9], [g - 0.08, g + 0.04], soft); b.box('red', [-159.7, -154.3], [T + 1.8, T + 4], [g + 0.1, g + 0.2], soft);
+  });
+  const posts = (x: number): P3[] => [[x, T + 4.2, g], [x, mid + 5, l1], [x, mid + 4.6, l0], [x, F + 6.4, foot]];
+  for (const [i, x] of [w, e].entries()) { const p = posts(x), y = [T, mid, mid, F]; p.forEach((a, k) => { if (k) b.box('red', [x - 0.07, x + 0.07], [y[k], a[1]], [a[2] - 0.07, a[2] + 0.07], soft); if (k < 3) string(a, p[k + 1], k + i); }); string(p[3], [YEE.x + 7, F + 6.4, 60.6], i); }
+  string([edge - 3.65, T + 3.95, 45], [edge - 3.65, T + 3.95, 29], 0); string([edge - 3.65, T + 3.95, 29], [c[0], T + 5.3, c[2]], 1); string([c[0], T + 5.3, c[2]], [e, T + 4.2, g], 2);
+  // at the rail's end, over the corner where the steps begin: to whoever gets off the train
+  board(b, 'night-market', [c[0] - 0.15, T + 3.75, c[2] - 0.15], [Math.SQRT1_2, Math.SQRT1_2], 2.6, 1.3, -1); b.box('red', [c[0] - 0.3, c[0] - 0.16], [T, T + 5.4], [c[2] - 0.3, c[2] - 0.16], soft);
+  // what they are called, at their foot: to whoever comes from the lanterns
+  board(b, 'goldfish-sign', [x0 + 0.5, F + 4.75, 53.2], [-Math.SQRT1_2, Math.SQRT1_2], 3.2, 1.4, 1); b.box('red', [x0 + 0.58, x0 + 0.72], [F, F + 5.5], [52.96, 53.1], soft);
 }
 /** the monorail past the platform, and on over the Arcade's mouth */
 function line(b: Build, train: boolean): void {
@@ -284,7 +334,7 @@ function fill(b: Build): void {
     for (const [u, k] of [[-0.66, 0], [0, 1], [0.66, 2]] as const) b.beam((i % 2 ? ['red', 'ochre', 'plant'] : ['rose', 'plant', 'blush'])[k] as Shade, p(u - 0.3, 0, 0.97 + (k % 2) * 0.08), p(u + 0.3, 0, 0.97 + (k % 2) * 0.08), 0.86, 0.34, { soft: true });
   }));
   BOOTHS.forEach(([x, z, s, c], i) => stall(b, x, F, z, s, c, 60 + i, 'stall', 3.2));
-  b.mark({ kind: 'pond', at: [POND.x, T, POND.z], yaw: 0, size: [4, 0.6, 4], id: 'goldfish-pond' }, () => { b.drum('mint', POND.x, [T, T + 0.55], POND.z, POND.r); b.drum('cold', POND.x, [T + 0.55, T + 0.57], POND.z, POND.r - 0.25, { soft: true }); for (const [u, v] of [[-0.8, 0.4], [0.5, 0.9], [0.9, -0.5], [-0.2, -1]]) b.box('ember', [POND.x + u - 0.22, POND.x + u + 0.22], [T + 0.57, T + 0.6], [POND.z + v - 0.08, POND.z + v + 0.08], { soft: true }); });
+  b.mark({ kind: 'flower-bed', at: [POND.x, T, POND.z], yaw: 0, size: [4, 1.6, 4], id: 'terrace-flowers' }, () => { b.drum('slab', POND.x, [T, T + 0.5], POND.z, POND.r); b.drum('plant', POND.x, [T + 0.4, T + 0.85], POND.z, POND.r - 0.25, { soft: true }); for (const [u, v, h] of [[-0.8, 0.4, 1.3], [0.5, 0.9, 1.1], [0.9, -0.5, 1.4], [-0.2, -1, 1.2], [0, 0, 1.7]]) b.box('plant', [POND.x + u - 0.5, POND.x + u + 0.5], [T + 0.6, T + h], [POND.z + v - 0.5, POND.z + v + 0.5], { soft: true }); });
   // up the ramp: tubs of green hung outside the rail (inside it they are a step up and over), a lantern under each stretch of the turn above
   for (let i = 1; i < 17; i++) { const a = (i / 18) * ROUNDS, o = rampAt(a, RAMP.r + 4.5); if (o[1] > F + 0.7) { b.drum('trim', o[0], [o[1] - 0.1, o[1] + 0.5], o[2], 0.42, { soft: true }); b.drum('plant', o[0], [o[1] + 0.5, o[1] + 1.3], o[2], 0.62, { soft: true }); } if (a + 2 * Math.PI < ROUNDS) { const u = rampAt(a + 2 * Math.PI); b.drum(i % 2 ? 'glow' : 'gold', u[0], [u[1] - 1.5, u[1] - 0.8], u[2], 0.34, { soft: true }); } }
   // and down the Arcade, on alternate sides

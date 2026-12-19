@@ -8,6 +8,7 @@ import * as THREE from 'three/webgpu';
 import { Geo, S, type SurfaceId } from './geo';
 import { KitBatch, type KitChunk } from './kit';
 import { rng } from './rng';
+import { frontRelief, pickFront } from './fronts';
 import type { Look } from './index';
 import { MESH } from './surface';
 
@@ -103,6 +104,9 @@ const SHEET: Record<string, RGB> = { red: [0.62, 0.08, 0.05], ochre: [0.7, 0.5, 
  *   out of the wall:  C a caged window   G a whole balcony in a cage   X a room built on
  */
 type Hang = readonly [module: string, x: number, y: number, z: number, chance?: number];
+/** shop names that hang out over a street as an upright board (signs.ts): all painted or boxed, none of them neon */
+const BLADES = ['wanhinglung', 'herbal', 'goldsmith', 'dentist', 'clinic', 'bonesetter', 'incense', 'watch', 'dentist-yi-green', 'tolet'] as const;
+
 const LETTERS: Record<string, { bay: string; variant?: number; add?: readonly Hang[] }> = {
   '#': { bay: 'bay.blank' },
   w: { bay: 'bay.window', add: [['planter', 0.45, 1.0, 0.16, 0.22], ['attach.ac', -0.2, 0.2, 0, 0.14]] },
@@ -137,6 +141,9 @@ export function dressPlace(look: Look, input: PlaceInput, o: { seed?: number; se
   return { group, chunk: chunk.chunk, count: { ...chunk.count, triangles: chunk.chunk.triangles + chunk.cells.reduce((n, c) => n + c.chunk.triangles, 0), draws: statics.children.length + batch.group.children.length } };
 }
 
+/** triangles spent on set pieces so far, by the kind of mark: for the budget's print */
+export const WEIGHT: Record<string, number> = {};
+
 /** the homes of a place are kept by the square of ground they stand on, this many metres a side (see `cells` below) */
 export const CELL = 56;
 /** homes on one square of ground: its kit modules, the same as flat stand-ins where `flat` was asked for, and its bounds */
@@ -166,7 +173,7 @@ export function dressInto(look: Look, input: PlaceInput, o: { seed?: number; fla
   const drawn = new Set<number>();
   const own = new Map<number, PlacePart[]>();
   for (const p of input.parts) if (p.mark !== undefined) { const l = own.get(p.mark); if (l) l.push(p); else own.set(p.mark, [p]); }
-  (input.marks ?? []).forEach((mk, i) => { if (o.setPiece?.(chunk, mk, own.get(i) ?? [])) { drawn.add(i); marks++; } });
+  (input.marks ?? []).forEach((mk, i) => { const t0 = chunk.triangles; if (o.setPiece?.(chunk, mk, own.get(i) ?? [])) { drawn.add(i); marks++; WEIGHT[mk.kind] = (WEIGHT[mk.kind] ?? 0) + chunk.triangles - t0; } });
 
   // ---- parts, by shade ----
   // a colour that is one of several is chosen by where the part stands, so a building is one paint from foot to roof
@@ -230,6 +237,9 @@ export function dressInto(look: Look, input: PlaceInput, o: { seed?: number; fla
     const base = new THREE.Matrix4().compose(f.along === 'x' ? v.set(flip ? w.u[1] : w.u[0], w.y0, f.at) : v.set(f.at, w.y0, flip ? w.u[1] : w.u[0]), q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), yaw), one);
     const at = (lx: number, ly: number, lz: number, sx = 1, sy = 1) => new THREE.Matrix4().multiplyMatrices(base, m.compose(v.set(lx, ly, lz), q.identity(), new THREE.Vector3(sx, sy, 1)));
     const span = w.u[1] - w.u[0];
+    // the kind of front this wall is (fronts.ts), from dice of its own so that its bays stay as they were
+    const fr = rng((w.seed ?? Math.round(w.face.at * 31 + w.u[0] * 17 + w.y0 * 7)) + 977), front = pickFront(fr, w.rows.length, paint);
+    const shops = /[sD]/.test(w.rows[w.rows.length - 1]) && w.rows.length > 1;
     w.rows.forEach((row, k) => {
       const ly = (w.rows.length - 1 - k) * h, n = row.length, bw = span / n;
       for (let i = 0; i < n; i++) {
@@ -239,12 +249,39 @@ export function dressInto(look: Look, input: PlaceInput, o: { seed?: number; fla
         const lx = flip ? span - (i + 0.5) * bw : (i + 0.5) * bw;
         // (on the phone a home from the fourth storey up is its flat stand-in: nobody gets near it, and the whole place is drawn at once)
         const bm = at(lx, ly, 0, bw / BAY, h / ST), cell = cellAt(bm, h + 1), tint: [number, number, number] = [paint[0] * shade, paint[1] * shade, paint[2] * shade];
-        cell.chunk.add(L.bay, bm, seed, { tint, variant: L.variant, lod: phone && w.rows.length - 1 - k >= 3 });
-        cell.flat?.add(L.bay, bm, seed, { tint, lod: true });
-        for (const [mod, ax, ay, az, chance] of L.add ?? []) if (chance === undefined || wr() < chance) cell.chunk.add(mod, at(lx + ax * Math.min(1, bw / BAY), ly + ay * (h / ST), az), wr(), { lod: phone || w.rows.length - 1 - k >= 3 });
+        const adds = (L.add ?? []).filter(([, , , , chance]) => chance === undefined || wr() < chance);
+        // what hangs over this bay's wall: the balcony of the storey above, its own awning, the roof's edge
+        const up = k > 0 ? LETTERS[w.rows[k - 1][i]] : undefined;
+        const over = up?.bay === 'bay.balcony' ? 1 : adds.some((a) => a[0] === 'attach.awning') ? 2 : k === 0 && back > 0.3 ? 3 : 0;
+        const storey = w.rows.length - 1 - k, far = phone && storey >= 3, balcony = L.bay === 'bay.balcony';
+        // a front has one kind of balcony, with the odd one a tenant changed
+        const variant = balcony ? (fr() < 0.88 ? front.balcony : fr.int(0, 3)) : L.variant;
+        cell.chunk.add(L.bay, bm, seed, { tint, variant, lod: far, shade: over });
+        cell.flat?.add(L.bay, bm, seed, { tint, variant, lod: true });
+        // green over the edge of half the balconies, bougainvillea on half of those
+        if (balcony && fr() < 0.5) cell.chunk.add('spill', at(lx + (fr() - 0.5) * 1.3 * Math.min(1, bw / BAY), ly + 1.13 * (h / ST), 1.05), fr(), { variant: fr() < 0.5 ? 1 : 0, lod: phone || storey >= 3 });
+        if (L.bay === 'bay.window' && row[i] !== 'C') {
+          if (front.kind === 1 && fr() < 0.78) cell.chunk.add('shutters', bm, fr(), { tint: front.shutter });
+          else if (front.kind !== 1 && !adds.some((a) => a[0] === 'planter' || a[0] === 'attach.laundry') && fr() < 0.24) cell.chunk.add('flowerbox', bm, fr(), { lod: phone || storey >= 3 });
+        }
+        // a shop has its name on a board hung out over the street, on the storey above it
+        if (shops && storey === 0 && row[i] === 's' && fr() < 0.7) {
+          const id = fr.pick(BLADES), hgt = Math.min(h * 0.8, 2.3 + fr() * 0.8), wide = hgt * look.atlas.rect(id).aspect, edge = lx + (fr() < 0.5 ? -0.5 : 0.5) * bw * 0.86;
+          const sm = new THREE.Matrix4().multiplyMatrices(at(edge, h + 0.35 + hgt / 2, 0.3 + wide / 2), new THREE.Matrix4().makeRotationY(Math.PI / 2));
+          look.sign(cell.chunk, id, sm, hgt, { lamp: false, depth: 0.12 });
+          if (cell.flat) look.sign(cell.flat, id, sm, hgt, { lamp: false, depth: 0.12 });
+          cell.chunk.add('sign.bracket', new THREE.Matrix4().multiplyMatrices(at(edge, h + 0.42 + hgt, 0), new THREE.Matrix4().makeRotationY(-Math.PI / 2)), fr());
+        }
+        for (const [mod, ax, ay, az] of adds) {
+          const am = at(lx + ax * Math.min(1, bw / BAY), ly + ay * (h / ST), az), as = wr();
+          cell.chunk.add(mod, am, as, { lod: phone || w.rows.length - 1 - k >= 3 });
+          // (an awning is colour a street is known by: the stand-in keeps it)
+          if (mod === 'attach.awning') cell.flat?.add(mod, am, as, { lod: true });
+        }
         bays++;
       }
     });
+    frontRelief(shell, base, front, fr, { span, storeys: w.rows.length, cols: w.rows[0].length, h, back, paint, light: phone });
     // the building behind the bays: its sides and its roof, in the same paint
     if (back > 0.3) {
       const top = w.rows.length * h;
@@ -258,7 +295,12 @@ export function dressInto(look: Look, input: PlaceInput, o: { seed?: number; fla
 }
 
 const SIGN_WIDE = ['wanhinglung', 'congee', 'herbal', 'store', 'goldsmith', 'laundry', 'barber', 'clinic', 'watch', 'hardware', 'incense'];
-const SIGN_OF: Record<string, string> = { 'auntie-seven': 'teahouse', 'bounty-wall': 'bounty', 'fook-tak': 'temple', 'dragon-vein': 'no-way' };
+/** whose board says what: by the mark's id, as the Build names it */
+const SIGN_OF: Record<string, string> = {
+  'auntie-seven': 'teahouse', 'bounty-wall': 'bounty', 'fook-tak': 'temple', 'dragon-vein': 'no-way', barber: 'barber', herbalist: 'herbalist',
+  'west-market-gap': 'west-market', trains: 'trains', 'market-platform': 'west-market', 'night-market': 'night-market', 'goldfish-sign': 'goldfish-steps',
+  'the-rim': 'the-rim', 'tower-yard': 'tower-yard', 'stair-arch': 'eighteen-steps', 'steps-station': 'steps-stop', 'station-mast': 'steps-stop',
+};
 /** The words on a board: by whose it is where the Build says, else one of the street's own, fitted to the board. */
 function signOn(look: Look, chunk: KitChunk, p: PlacePart, mark?: PlaceMark): void {
   const alongX = p.hx >= p.hz, wide = (alongX ? p.hx : p.hz) * 2, tall = p.hy * 2, deep = (alongX ? p.hz : p.hx) * 2;

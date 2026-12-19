@@ -12,6 +12,7 @@ import type { BodyParams, FaceParams } from './params';
 import { clamp, lerp, spl, ss } from './rng';
 import { sockets } from './skeleton';
 import { helmet, neon, NEON, smgGeo, vest, vibroGeo, visor } from './visors';
+import { butterflyGeo, coil, dartGeo, flags, guandaoGeo, lanternGeo, mask, OPERA, plumes, pompoms, wings, yoke } from './opera';
 
 const hex = (h: number): RGB => [h >> 16, (h >> 8) & 255, h & 255].map((v) => (v / 255) ** 2.2) as RGB;
 /** the gang's colours, as the eye sees them in the sun */
@@ -256,6 +257,19 @@ export function gangPieces(W: Wardrobe) {
   if (o.visor) visor(W);
   if (o.held === 'vibro') hold(W, vibroGeo(o.visor?.glow ?? NEON.light, s));
   if (o.held === 'smg') hold(W, smgGeo(o.visor?.glow ?? NEON.light, s));
+  // the Painted Faces' (opera.ts)
+  if (o.yoke) yoke(W);
+  if (o.flags) flags(W);
+  if (o.coil) coil(W);
+  if (o.wings) wings(W);
+  if (o.plumes) plumes(W);
+  if (o.mask) mask(W);
+  if (o.pompoms) pompoms(W);
+  if (o.held === 'butterfly') hold(W, butterflyGeo(o.mask?.paint ?? OPERA.crimson, s));
+  if (o.held === 'dart') hold(W, dartGeo(o.mask?.paint ?? OPERA.rose, o.coil ?? OPERA.hemp, s));
+  if (o.held === 'lantern') hold(W, lanternGeo(o.mask?.glow ?? OPERA.violet, s));
+  // (a man of two metres is not given a longer pole for it)
+  if (o.held === 'guandao') hold(W, guandaoGeo(o.mask?.paint ?? OPERA.scarlet, Math.min(s, 1.06)));
 }
 
 // ---------------------------------------------------------------- who they are
@@ -302,12 +316,40 @@ const gunner = (coat: RGB, glow: RGB): Outfit => ({
   hair: { col: HAIR, style: 'bald' }, visor: { glow, frame: NEON.pitch }, helmet: { col: NEON.pitch, glow }, vest: { col: NEON.pitch, rib: NEON.ash, glow }, neon: glow, held: 'smg',
 });
 
+/** What every Painted Face wears: black silk shut to the neck and the wrist, a sash, boots on thick white soles. */
+const silk = (hem: number, flare: number, sash: RGB, top: number): Pick<Outfit, 'coat' | 'trousers' | 'boots' | 'bracers' | 'scarf' | 'hat' | 'sword' | 'hook'> => ({
+  coat: { col: OPERA.silk, trim: OPERA.white, hem, flare, sleeve: 1.9, sash, belt: null },
+  trousers: OPERA.silk, boots: { col: OPERA.ink, top, sole: 0.045, soleCol: OPERA.white }, bracers: null, scarf: null, hat: null, sword: false, hook: false,
+});
+/** eyes that are lamps: warm on a white mask, so that they are not a Visor's */
+const LAMP: RGB = [1, 0.62, 0.2];
+/** A Painted Knife's: a short jacket, a white mask painted in crimson, two balls of wool over the brow, a butterfly sword. */
+const knife = (style: number, hair: Outfit['hair']['style']): Outfit => ({
+  ...silk(0.88, 0.03, OPERA.crimson, 1.4), hair: { col: HAIR, style: hair },
+  mask: { ground: OPERA.white, paint: OPERA.crimson, style, glow: LAMP }, yoke: { col: OPERA.crimson, edge: OPERA.white }, pompoms: OPERA.crimson, held: 'butterfly',
+});
+/** A Rope Dart's: a coat to the hip, rose on the mask and the shoulders, a rope at the hip and two long feathers. */
+const darter = (style: number): Outfit => ({
+  ...silk(0.78, 0.05, OPERA.rose, 1.4), hair: { col: HAIR, style: 'bun' },
+  mask: { ground: OPERA.white, paint: OPERA.rose, style, glow: LAMP }, yoke: { col: OPERA.rose, edge: OPERA.white }, plumes: OPERA.rose, coil: OPERA.hemp, held: 'dart',
+});
+/** The Lantern Smoker's: a robe to the shin, half his face violet, an official's winged cap, and the lantern. */
+const smoker: Outfit = {
+  ...silk(0.36, 0.1, OPERA.violet, 1.7), hair: { col: HAIR, style: 'bald' },
+  mask: { ground: OPERA.white, paint: OPERA.violet, style: 2, glow: OPERA.violet }, yoke: { col: OPERA.violet, edge: OPERA.white }, wings: { col: OPERA.ink, wing: OPERA.violet }, held: 'lantern',
+};
+/** The Red Mask's: a general's coat to the shin, the whole face scarlet, four flags behind him and the blade on its pole. */
+const general: Outfit = {
+  ...silk(0.4, 0.14, OPERA.scarlet, 1.3), hair: { col: HAIR, style: 'bun' },
+  mask: { ground: OPERA.scarlet, paint: OPERA.scarlet, style: 3, glow: [1, 0.85, 0.4] }, yoke: { col: OPERA.scarlet, edge: OPERA.white }, flags: { col: OPERA.scarlet, edge: OPERA.white }, pompoms: OPERA.white, held: 'guandao',
+};
+
 /**
- * Those the fight has bodies for, by its own names for them (foes/data.ts): the Golden Carp Boys, and the Neon Visors
- * (visors.ts). Several of each, so that two who stand in one yard are two people: their own faces, builds and colours.
+ * Those the fight has bodies for, by its own names for them (foes/data.ts): the Golden Carp Boys, the Neon Visors
+ * (visors.ts) and the Painted Faces (opera.ts). Several of each, so that two who stand in one yard are two people: their own faces, builds and colours.
  * All men, the Runners boys of seventeen; nobody's likeness.
  */
-export const GANG: Record<'cleaver_boy' | 'toll_shooter' | 'runner' | 'red_pole' | 'visor_blade' | 'visor_gunner', readonly GangRole[]> = {
+export const GANG: Record<'cleaver_boy' | 'toll_shooter' | 'runner' | 'red_pole' | 'visor_blade' | 'visor_gunner' | 'painted_knife' | 'rope_dart' | 'lantern_smoker' | 'red_mask', readonly GangRole[]> = {
   cleaver_boy: [
     { seed: 311, params: { sex: 0, age: 22, height: 1.72, build: 0.5, muscle: 0.9, skin: 0.42, legRatio: -0.1, face: { jawWidth: 0.6, chin: 0.2, brow: 0.5, browTilt: 0.6, fat: 0.1, noseWidth: 0.4 } }, outfit: cleaver(CARP.orange, CARP.gold, CARP.gold, CARP.deep, 'bun') },
     { seed: 322, params: { sex: 0, age: 19, height: 1.76, build: 0.15, muscle: 0.8, skin: 0.34, legRatio: 0.1, face: { jawWidth: 0.1, chin: 0.5, cheek: 0.5, brow: 0.2, browTilt: 0.7, fat: -0.4, eyeTilt: 0.5 } }, outfit: cleaver(CARP.red, CARP.gold, CARP.orange, CARP.ink, 'short') },
@@ -332,6 +374,20 @@ export const GANG: Record<'cleaver_boy' | 'toll_shooter' | 'runner' | 'red_pole'
   visor_gunner: [
     { seed: 433, params: { sex: 0, age: 35, height: 1.78, build: 0.45, muscle: 0.7, skin: 0.36, legRatio: -0.1, face: { jawWidth: 0.8, chin: 0.2, brow: 0.4, fat: 0.3, noseWidth: 0.4 } }, outfit: gunner(NEON.steel, NEON.pale) },
     { seed: 444, params: { sex: 0, age: 29, height: 1.82, build: 0.25, muscle: 0.8, skin: 0.44, legRatio: 0, face: { jawWidth: 0.6, chin: 0.4, brow: 0.6, fat: 0, noseLen: 0.2 } }, outfit: gunner(NEON.ash, NEON.pale) },
+  ],
+  // (under a mask nobody's face is seen: their builds, their heights and their masks tell them apart)
+  painted_knife: [
+    { seed: 455, params: { sex: 0, age: 24, height: 1.7, build: -0.5, muscle: 0.7, skin: 0.36, legRatio: 0.3, headScale: 0.98, face: { fat: -0.4 } }, outfit: knife(0, 'bun') },
+    { seed: 466, params: { sex: 0, age: 29, height: 1.76, build: -0.2, muscle: 0.8, skin: 0.42, legRatio: 0.2, headScale: 0.98, face: { fat: -0.2 } }, outfit: knife(4, 'short') },
+  ],
+  rope_dart: [
+    { seed: 477, params: { sex: 0, age: 31, height: 1.82, build: -0.6, muscle: 0.5, skin: 0.38, legRatio: 0.5, headScale: 0.96, face: { fat: -0.5 } }, outfit: darter(1) },
+  ],
+  lantern_smoker: [
+    { seed: 488, params: { sex: 0, age: 46, height: 1.72, build: 0.35, muscle: 0.3, skin: 0.4, legRatio: -0.2, face: { fat: 0.3 } }, outfit: smoker },
+  ],
+  red_mask: [
+    { seed: 499, params: { sex: 0, age: 36, height: 2.0, build: 0.5, muscle: 1, skin: 0.44, legRatio: 0.2, headScale: 0.95, face: { jawWidth: 0.4 } }, outfit: general },
   ],
 };
 export type GangKind = keyof typeof GANG;

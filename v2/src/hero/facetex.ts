@@ -33,17 +33,40 @@ export function faceTexture(m: HeadMarks, p: BodyParams, hair: { col: [number, n
     const x = (r() - 0.5) * 0.16, y = -0.09 + r() * 0.21, k = r();
     blob(x, y, 0.006 + r() * 0.012, 0.006 + r() * 0.012, k < 0.5 ? rgba(255, 228, 220, 0.5) : k < 0.8 ? rgba(240, 232, 205, 0.5) : rgba(226, 214, 208, 0.5));
   }
+  // (pores: close on the nose and the cheeks beside it, few on the brow)
   c.fillStyle = rgba(120, 80, 70, 0.16);
-  for (let i = 0; i < 9000; i++) { const [X, Y] = px((r() - 0.5) * 0.15, -0.075 + r() * 0.2); c.fillRect(X, Y, mm * (0.6 + r()), mm * (0.6 + r())); }
-  // blood under the skin; shadowed sockets
-  for (const sx of [1, -1]) {
-    blob(sx * 0.042, 0.008, 0.024, 0.02, rgba(255, 205, 196, 0.55));
-    blob(sx * m.ex, m.ey - 0.002, 0.022, 0.016, rgba(196, 178, 186, 0.75));
-    blob(sx * (m.ex - 0.004), m.ey - 0.011, 0.014, 0.006, rgba(176, 150, 160, 0.3 + 0.4 * old));
-    blob(sx * 0.0072, 0.0025 - 0.004 * F.noseLen, 0.003, 0.0022, rgba(40, 18, 16, 0.85));
-    blob(sx * 0.0135, 0.01, 0.006, 0.006, rgba(205, 170, 165, 0.5));
+  for (let i = 0; i < 12000; i++) {
+    const x = (r() - 0.5) * 0.15, y = -0.075 + r() * 0.2;
+    if (r() > 0.3 + 0.7 * Math.exp(-(Math.pow(x / 0.036, 2) + Math.pow((y - 0.004) / 0.03, 2)))) continue;
+    const [X, Y] = px(x, y); c.fillRect(X, Y, mm * (0.6 + r()), mm * (0.6 + r()));
   }
-  blob(0, 0.012, 0.012, 0.01, rgba(255, 200, 190, 0.5));
+  // ---- zones: a face is not one colour. Red through the middle (cheeks, nose, ears), pale across the brow because
+  // nothing is laid on it, greyer and darker round the jaw and under the eyes.
+  const young = ss(40, 14, p.age);
+  for (const sx of [1, -1]) {
+    // cheeks: broad and soft, with a warmer heart; more on the young
+    // (an old face has less blood in it, and it lies in broken patches: those are laid on further down)
+    blob(sx * 0.044, 0.012, 0.034, 0.028, rgba(255, 196, 184, (0.5 + 0.1 * young) * (1 - 0.4 * old)));
+    blob(sx * 0.041, 0.01, 0.018, 0.015, rgba(255, 186, 174, (0.32 + 0.1 * young) * (1 - 0.6 * old)));
+    // on toward the ear
+    blob(sx * 0.07, 0.03, 0.014, 0.022, rgba(255, 190, 178, 0.5));
+    // the socket's own shade: in the corner by the nose, and a little under the brow. Not over the lid: a dark lid is a tired eye.
+    blob(sx * (m.ex - 0.013), m.ey + 0.004, 0.009, 0.011, rgba(186, 164, 172, 0.6));
+    blob(sx * (m.ex + 0.004), m.ey + 0.0125, 0.018, 0.005, rgba(214, 196, 196, 0.45));
+    // under the eye: the hollow that runs out from the inner corner
+    blob(sx * (m.ex - 0.005), m.ey - 0.0115, 0.015, 0.0065, rgba(184, 156, 168, 0.4 + 0.15 * old));
+    blob(sx * (m.ex + 0.006), m.ey - 0.014, 0.014, 0.006, rgba(206, 182, 186, 0.3 + 0.1 * old));
+    // nostrils: a dark comma each side of a lit middle, and the crease round the wing
+    blob(sx * 0.0078, 0.0032 - 0.004 * F.noseLen, 0.0042, 0.0032, rgba(34, 14, 12, 0.92));
+    blob(sx * 0.0078, 0.0032 - 0.004 * F.noseLen, 0.0026, 0.002, rgba(20, 8, 8, 0.9));
+    line(curve((t) => [sx * (0.0155 + 0.0028 * F.noseWidth + 0.0035 * Math.sin(t * Math.PI)), 0.0155 - 0.004 * F.noseLen - 0.013 * t], 8), rgba(150, 104, 96, 0.5), 2.2, 1.2);
+    // the jaw: greyer and darker along its edge, from the ear to the chin
+    for (let k = 0; k <= 6; k++) { const t = k / 6; blob(sx * (0.062 - 0.04 * t * t), -0.012 - 0.05 * t, 0.014, 0.012, rgba(206, 192, 186, 0.42)); }
+  }
+  // the nose: its tip and wings redder than its bridge
+  blob(0, 0.012 - 0.004 * F.noseLen, 0.017, 0.012, rgba(255, 190, 178, 0.55));
+  // under the jaw, where no light comes straight
+  for (let k = -4; k <= 4; k++) blob(k * 0.013, -0.074, 0.02, 0.013, rgba(196, 176, 168, 0.45));
   blob(0, m.yM + 0.0125, 0.006, 0.006, rgba(190, 160, 155, 0.5));
   blob(0, m.yM - 0.017, 0.016, 0.005, rgba(180, 150, 145, 0.55));
 
@@ -62,11 +85,17 @@ export function faceTexture(m: HeadMarks, p: BodyParams, hair: { col: [number, n
   const browY = (t: number) => m.yBrow + 0.0042 * Math.sin(Math.PI * Math.pow(t, 0.75)) + F.browTilt * 0.003 * (t - 0.4) - 0.003 * t * t;
   const heavy = 0.75 + 0.3 * F.brow + 0.3 * male - 0.2 * old;
   for (const sx of [1, -1]) {
-    line(Array.from({ length: 9 }, (_v, i) => px(sx * (0.011 + 0.042 * (i / 8)), browY(i / 8))), rgba(120, 92, 84, 0.5 * heavy), 9, 3);
-    for (let i = 0; i < 300 * heavy; i++) {
-      const t = Math.pow(r(), 0.85), th = (0.0052 - 0.0036 * t) * (0.6 + 0.4 * heavy), x = 0.0095 + 0.045 * t, y = browY(t) + (r() - 0.5) * th;
-      const ang = 1.25 - 1.55 * t + (r() - 0.5) * 0.5, len = 0.0032 + r() * 0.003;
-      line([px(sx * x, y), px(sx * (x + Math.cos(ang) * len), y + Math.sin(ang) * len * 0.8)], dark(1, 0.55), 1.15);
+    // a soft shade under the hairs and wider than they are: a brow has no edge
+    line(Array.from({ length: 9 }, (_v, i) => px(sx * (0.012 + 0.04 * (i / 8)), browY(i / 8))), rgba(150, 122, 112, 0.3 * heavy), 12, 5);
+    const n = Math.round(460 * heavy);
+    for (let i = 0; i < n; i++) {
+      // thick with hairs a third of the way along; few at the head by the nose and at the tail
+      const t = Math.pow(r(), 0.9);
+      if (r() > 0.3 + 0.7 * Math.sin(Math.PI * Math.pow(t, 0.6))) continue;
+      const th = (0.0064 - 0.0042 * t) * (0.7 + 0.3 * heavy), x = 0.0085 + 0.047 * t, y = browY(t) + (r() + r() - 1) * 0.5 * th;
+      // by the nose they stand up; further along they lie over toward the temple, the upper ones down and the lower ones up
+      const lie = (browY(t) - y) / th, ang = 1.35 - 1.6 * Math.min(1, t * 1.6) + lie * 0.9 + (r() - 0.5) * 0.6, len = 0.0026 + r() * 0.0038;
+      line([px(sx * x, y), px(sx * (x + Math.cos(ang) * len), y + Math.sin(ang) * len * 0.8)], dark(0.7 + 0.7 * r(), 0.22 + 0.38 * r()), 0.8 + 0.6 * r());
     }
   }
   // lids: lash line above, a faint one below, the fold

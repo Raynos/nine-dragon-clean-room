@@ -14,7 +14,7 @@ export type RGB = [number, number, number];
 export interface Outfit {
   coat: { col: RGB; trim: RGB; hem: number; flare: number; sleeve: number; /** sleeves of another colour than the coat */ sleeves?: RGB; sash: RGB | null; belt: RGB | null };
   trousers: RGB;
-  boots: { col: RGB; top: number; sole: number };
+  boots: { col: RGB; top: number; sole: number; /** the sole's own colour: a player's boots stand on white */ soleCol?: RGB };
   bracers: RGB | null;
   scarf: { col: RGB; tail: number } | null;
   hat: { col: RGB; radius: number; height: number } | null;
@@ -30,7 +30,7 @@ export interface Outfit {
   /** A round flat-topped cap. */
   cap?: { col: RGB; band: RGB; /** a peak over the eyes, and a badge (trades.ts) */ peak?: RGB } | null;
   /** In the right hand for good, part of the body's own mesh; or 'fists': nothing, and the hands are carried as fists. */
-  held?: 'chopper' | 'longgun' | 'kettle' | 'paddle' | 'fists' | 'vibro' | 'smg' | null;
+  held?: 'chopper' | 'longgun' | 'kettle' | 'paddle' | 'fists' | 'vibro' | 'smg' | 'butterfly' | 'dart' | 'lantern' | 'guandao' | null;
   /** A band of cloth tied round the head, its ends hanging behind. */
   band?: RGB | null;
   /** The right arm is a machine's, shoulder to fingertips, in this metal; with plates and rings in the second. */
@@ -44,11 +44,28 @@ export interface Outfit {
   vest?: { col: RGB; rib: RGB; glow: RGB } | null;
   /** Rings of light round both upper arms and both thighs. */
   neon?: RGB | null;
+  // ---- the Painted Faces' own (opera.ts)
+  /** A lacquered mask over the face: its ground, the colour it is painted in, which of the painted faces it is, and its eyes' light. */
+  mask?: { ground: RGB; paint: RGB; style: number; glow: RGB } | null;
+  /** A yoke over the shoulders, front and back. */
+  yoke?: { col: RGB; edge: RGB } | null;
+  /** Two balls of wool on wires over the brow. */
+  pompoms?: RGB | null;
+  /** Two long barred tail feathers from the crown. */
+  plumes?: RGB | null;
+  /** An official's black cap with a wing to each side. */
+  wings?: { col: RGB; wing: RGB } | null;
+  /** Four flags on poles behind the shoulders. */
+  flags?: { col: RGB; edge: RGB } | null;
+  /** A rope coiled at the left hip. */
+  coil?: RGB | null;
   // ---- a trade's own (trades.ts)
   /** An apron over the coat's front, bib and skirt, with an edge in another colour. */
   apron?: { col: RGB; edge: RGB } | null;
   /** A cloth over the left shoulder. */
   towel?: { col: RGB; stripe: RGB } | null;
+  /** A tube of drawings slung across the back on a strap from the left shoulder, and a small lamp on that strap, lit (trades.ts). */
+  plans?: { col: RGB; cap: RGB; lamp: RGB } | null;
   /** Round metal buttons down the coat's front edge. */
   buttons?: RGB | null;
   /** A bag on the left hip, its strap over the right shoulder. */
@@ -152,7 +169,7 @@ export function boots(W: Wardrobe) {
       const h = soleT(z) * s, lift = 0.012 * s * ss(0.15, 0.21, z);
       return { c: at(z, h / 2 + lift / 2), q, rx: (hw(z) + 0.0045) * s, rz: h / 2 - lift / 2, n: 7, v: z * s, s: z };
     });
-    g.tube(soleR, Math.round(14 * B.q), { mat: MAT.sole, skin: (r, _i, _a, _p, sk) => skinFoot(r.s!, sk), col: flat([0.02, 0.018, 0.016]), cap0: true, cap1: true });
+    g.tube(soleR, Math.round(14 * B.q), { mat: MAT.sole, skin: (r, _i, _a, _p, sk) => skinFoot(r.s!, sk), col: flat(o.soleCol ?? [0.02, 0.018, 0.016]), cap0: true, cap1: true });
     g.smooth(m2);
   }
 }
@@ -445,6 +462,8 @@ export function scarf(W: Wardrobe) {
     name: 'scarf', cols, rows, rest, bone: id.chest,
     hold: prof([1, 0.25, 0.07, 0.035, 0.022, 0.017, 0.014, 0.012, 0.012]), reach: prof([0, 0.03, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7]).map((v) => v * s),
     hang: prof([0, 0.5, 1, 1, 1, 1, 1, 1, 1]), skin: 0.012 * s, collide: 2, drag: 3.2,
+    // it hangs down the back and stays behind the shoulders: swung round a turning body, its fringe lay on a hand like red fingers
+    ahead: prof([1, 1, 0.16, 0.1, 0.09, 0.085, 0.08, 0.08, 0.08]).map((v) => v * s),
   };
   const patch = sim.add(spec, B.rig.restPos[spec.bone], B.rig.restQ[spec.bone]);
   const slot = cloth.reserve(cols, rows);

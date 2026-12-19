@@ -56,7 +56,12 @@ export const TABLES: readonly (readonly [x: number, z: number])[] = [[-181, 74.6
 export const GROVES: readonly (readonly [x: number, z: number])[] = [[-177.5, 77.5], [-216, 79], [-154.5, 70.8], [-188.2, 46.6], [-203, 42.4], [-168.4, 24], [-210.2, 6.6], [-222.4, 33], [-222.4, 53]];
 export const CARTS: readonly (readonly [x: number, z: number, turn: number])[] = [[-149.6, 77.6, 1.5], [-168.4, 37.4, 1.3], [-228.6, 9.6, 0.2], [-223, 43.4, 1.5], [-218.4, 64.4, 0.5], [-182, 12.8, 0], [-206.6, 78.4, 0.2], [-222, 62.6, 0.3]];
 export const BOOTHS: readonly (readonly [x: number, z: number, s: 1 | -1, cloth: 'red' | 'ochre' | 'mint'])[] = [[-162.6, 81.6, -1, 'ochre'], [-156.6, 81.6, -1, 'red'], [-150.6, 81.6, -1, 'mint'], [-160, 74.4, 1, 'mint']];
-/** the goldfish pond on the terrace */
+/** The quiet end's mark, and the name of the steps: one goldfish of orange paper on a pole, its middle 7 m over the terrace. It
+ *  lies across both looks at it, from Yee's lanterns and from the head of the steps */
+export const FISH = { at: [-147.8, T + 7, 52.8] as P3, long: 5, turn: 0.35 } as const;
+/** red awnings over the fish-sellers, up the steps' west side: each one double jump over the last, and the last a step under the terrace */
+export const AWNINGS: readonly (readonly [z: number, y: number, long: number])[] = [[48.6, 264.7, 3.6], [44, 267.3, 3.6], [39.4, 269.9, 3.6], [34.8, 272.1, 3.6], [28.9, 273.4, 5.4]];
+/** a round bed of flowers on the terrace, by the homes */
 export const POND = { x: -148.4, z: 19.4, r: 2 } as const;
 /** Yee's bench under her lanterns */
 export const YEE = { x: -170, z: 69.8 } as const;
@@ -101,7 +106,7 @@ const life: LifeSpot[] = [
   { id: id('lantern-1'), at: [-172.4, F, 68.4], facing: S, doing: 'buy', group: 'yee' }, { id: id('lantern-2'), at: [-175, F, 63], facing: E, doing: 'talk', group: 'loft' }, { id: id('lantern-3'), at: [-173.9, F, 63], facing: W, doing: 'talk', group: 'loft', who: 'child' },
   // under the sign, where people say they will meet
   ...ring(3, -158.6, 68.2, 0.62, 0.4).map((p, i): LifeSpot => ({ id: id(`sign-${i}`), at: [p.x, F, p.z], facing: p.in, doing: 'talk', group: 'sign' })),
-  // goldfish: at the tanks beside the steps, and round the pond
+  // goldfish: at the tanks beside the steps; and round the flower bed
   ...[48.6, 39.4, 30.2].map((z, i): LifeSpot => ({ id: id(`fish-${i}`), at: [-163.7, F, z], facing: E, doing: 'buy', group: `fish-${i}`, ...(i === 1 ? { who: 'child' as const } : {}) })),
   { id: id('pond-1'), at: [POND.x - 2.7, T, POND.z], facing: E, doing: 'stand', group: 'pond', who: 'child', always: true }, { id: id('pond-2'), at: [POND.x - 1.9, T, POND.z - 1.9], facing: 0.78, doing: 'stand', group: 'pond', who: 'granny', always: true },
   // the platform; nobody at the quiet end

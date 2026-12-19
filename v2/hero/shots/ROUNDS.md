@@ -420,3 +420,118 @@ Still wrong, worst first:
 3. From square in front the hood is still an even band round the face;
    it reads as cloth in the scene, where it is seen from the side.
 4. Old Yeung's lids droop far enough to hide half of each iris.
+
+## Chief Engineer Ma (2026-12-19)
+
+Pictures in m1/: studio.jpg, face.jpg, and from the game at 1440x900
+and 402x874. Her own yard (Dragon Vein) is not in this build, so for
+the game pictures she is stood by Auntie Seven's stall by hand; the
+body, the light and the lens are the game's.
+
+Who she is: mid fifties, tall, spare, upright; calm, and tired under
+it. A long coat the colour of drawing paper to the shin, big boots, her
+drawings in a leather tube across her back from the right hip to over
+the left shoulder, a small lit lamp on its strap over her heart, grey
+hair in a bun. Her hands are free.
+
+People check: outline (the long pale coat, the tube over the shoulder)
+and colour read at 10 m at both shapes, and she is nobody else's
+colour. Face at 1 m: fails as every face does until the paint.
+
+Also in this commit: the scarf's tail stays behind the Courier's
+shoulders. In the first scene's last shot it had swung round him as he
+turned and its fringe lay on his right hand like red fingers.
+
+Still wrong: her lamp is a brass button with a bright middle until it
+is dark round her; in the tea stall's shade the coat is close to the
+white jacket of a man at the counter, and only its length and the tube
+tell them apart there.
+
+## Loop round 8 (2026-12-19): the paint
+
+Pictures in r8/: faces.jpg (studio, 0.8 m) and six moments of the
+first scene from the game at 402x874 (the shape it was judged at) and
+1440x900. Round 7's sheets are gone.
+
+| Thing                | R7  | R8  |
+|----------------------|-----|-----|
+| People               | 5.5 | 6   |
+| Animation and acting | 5.5 | 5.5 |
+| Staging and camera   | 7   | 7   |
+| Light                | 6   | 6   |
+| Background           | 7.5 | 7.5 |
+
+What changed:
+
+- Skin in zones: red through the middle (cheeks, on toward the ears,
+  the nose's tip and wings), nothing on the brow so it is the palest,
+  greyer and darker along the jaw and under it, a hollow under each
+  eye. An old face has less red, in broken patches.
+- The socket's shade lies in the corner by the nose and under the brow
+  and no longer over the whole lid.
+- Upper lids open a tenth further and their edge is thinner: at rest
+  the Courier's iris is clear but for its top. Nobody looks sleepy.
+- Nostrils are two dark commas with a lit middle, and a soft crease
+  goes round each wing. The shade under the nose is a fifth lighter.
+- Brows are three thin rows of hairs, each thick only in its middle,
+  over a soft shade and painted hairs that vary in weight: they have a
+  head, a body and a tail instead of an outline.
+- Pores are close on the nose and the cheeks beside it, few elsewhere.
+
+Polish, People line: "lids and mouths hold at 1 m": lids pass now,
+mouths do not (no depth at the corners; lips one flat colour).
+
+Still wrong, worst first:
+
+1. Siu Ling's cheeks are two round patches in the studio's flat light;
+   in the square's sun they read as a child out in the cold.
+2. The Courier's brows are still heavy and near black. Hairs now, but
+   a lot of them.
+3. Mouths: no corner depth, no wet inner edge, lips one flat colour.
+4. Skin still has one grain of bump everywhere (the material's, not
+   the paint's), and no light gets under it at the ears and nose.
+
+## The Painted Faces as bodies (2026-12-19)
+
+Pictures in p1/: studio.jpg (the five of them, and two from behind),
+masks.jpg (the five painted faces at 0.8 m), blows.jpg (the rope dart
+thrown, the lantern lifted, the pole brought down), and from the game
+at 1440x900, 402x874 and 874x402 (put by the Courier in the first
+street by hand: their own court is not on this branch's road yet).
+
+The third gang, made to be neither of the other two at any distance.
+Carp Boys are orange, bare-armed and loose; Visors slate, buttoned and
+lit. These are black silk from neck to ankle on thick white soles,
+with a white lacquer mask where a face should be and one strong colour
+each, on the mask, in a yoke over the shoulders and in the sash, so
+that it shows from behind. The masks' eyes are lamps, and flare as a
+blow comes, the way a Visor's lights do.
+
+| Kind           | Colour  | Outline                                  |
+|----------------|---------|------------------------------------------|
+| Painted Knife  | crimson | two balls of wool; a short broad sword   |
+| Rope Dart      | rose    | two tail feathers as long as a leg       |
+| Lantern Smoker | violet  | a winged cap, a robe, a lit lantern      |
+| Red Mask       | scarlet | 2 m tall, four flags, a blade on a pole  |
+
+The colours are the fight's own for the four kinds. The five painted
+faces are invented: none is a part from any opera.
+
+New moves: `cast` (the dart drawn far back, then thrown along the
+line), `cleave` (the pole over the head in both hands, then down), and
+a `lantern` carry that lifts the lantern through any wind-up and
+swings it down with the blow.
+
+People check: outline and colour read at 10 m at all three shapes
+(passed, pictures). Hands hold at 1 m: fails on the Red Mask, whose
+left hand lies open against the pole instead of round it.
+
+Still wrong, worst first:
+
+1. A mask's painted lines have a soft edge and, on a slant, small
+   steps: they are painted by the corner of a 46 by 50 grid. Fine at
+   three metres and more, not at one.
+2. From the side the wearer's own cheek and ear show behind the mask.
+3. The feathers are stiff: they do not sway.
+4. The Red Mask's left hand, as above.
+5. The yoke is a plain band. A scalloped collar would be more theirs.

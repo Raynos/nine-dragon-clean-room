@@ -28,20 +28,27 @@ const walks = (id, from) => `(() => {
     const where = who ?? (l.do === 'fight' ? g.at(l.den) : l.do === 'carry' ? g.at(l.to) : l.do === 'ride' ? null : l.leap ? g.at(l.leap) : l.at ? g.at(l.at) : null);
     said(s.start);
     let goal = where;
-    if (l.do === 'ride') { const r = __city.rides.get(l.line), st = [...r.spec.stops].sort((a, b) => flat(a.at, here) - flat(b.at, here))[0]; goal = nav.nearest({ x: st.at.x, y: st.at.y, z: st.at.z }, 6); }
+    if (l.do === 'ride') { const r = __city.rides.get(l.line), st = [...r.spec.stops].sort((a, b) => flat(a.at, here) - flat(b.at, here))[0]; 
+      // (to the nearest of the train's doors: the middle of each car)
+      const c = r.spec.corners, i = c.findIndex((a, k) => c[k + 1] && Math.abs(flat(a, st.at) + flat(st.at, c[k + 1]) - flat(a, c[k + 1])) < 0.05), y = to(c[i], c[i + 1]), n = (r.spec.cars ?? 1) - 1, near = nav.nearest(here, 4);
+      const doors = Array.from({ length: n + 1 }, (_, k) => (k - n / 2) * (r.spec.pitch ?? 0)).map((d) => nav.nearest({ x: st.at.x + Math.sin(y) * d, y: st.at.y, z: st.at.z + Math.cos(y) * d }, 6)).filter(Boolean);
+      const far = (d) => { const w = nav.path(near, d); return w ? [near, ...w].slice(1).reduce((m, p, k) => m + flat([near, ...w][k], p), 0) : Infinity; };
+      goal = doors.sort((a, b) => far(a) - far(b))[0]; }
     const a = goal && nav.nearest(here, 4), b = goal && nav.nearest(goal, 4), way = a && b && nav.path(a, b);
     if (way) {
-      const pts = [a, ...way], len = pts.slice(1).reduce((m, p, i) => m + flat(pts[i], p), 0);
-      if (len > ${SHORT}) {
+      const SHORT = l.do === 'ride' ? 3 : ${SHORT}, pts = [a, ...way], len = pts.slice(1).reduce((m, p, i) => m + flat(pts[i], p), 0);
+      if (len > SHORT) {
         const on = (from, i) => { let left = ${ON}, at = from; for (let k = i; k < pts.length; k++) { const d = flat(at, pts[k]); if (d >= left) { const t = left / d; return { x: at.x + (pts[k].x - at.x) * t, z: at.z + (pts[k].z - at.z) * t }; } left -= d; at = pts[k]; } return at; };
         const stops = []; let since = Infinity, gone = 0, dir = face;
         for (let i = 0; i + 1 < pts.length; i++) {
           const go = to(pts[i], on(pts[i], i + 1)), l = flat(pts[i], pts[i + 1]);
-          if (i === 0 || (off(go, dir) > ${TURN} && since > ${APART} && len - gone > ${SHORT})) { stops.push({ p: pts[i], face: dir, go }); since = 0; }
+          if (i === 0 || (off(go, dir) > ${TURN} && since > ${APART} && len - gone > SHORT)) { stops.push({ p: pts[i], face: dir, go }); since = 0; }
           dir = to(pts[i], pts[i + 1]);
-          for (let w = ${STRAIGHT} - since; w < l - 8 && len - gone - w > ${SHORT}; w += ${STRAIGHT}) { const t = w / l, p = nav.nearest({ x: pts[i].x + (pts[i + 1].x - pts[i].x) * t, y: pts[i].y + (pts[i + 1].y - pts[i].y) * t, z: pts[i].z + (pts[i + 1].z - pts[i].z) * t }, 4); if (p) { stops.push({ p, face: dir, go: to(p, on(p, i + 1)) }); since = -w; } }
+          for (let w = ${STRAIGHT} - since; w < l - 8 && len - gone - w > SHORT; w += ${STRAIGHT}) { const t = w / l, p = nav.nearest({ x: pts[i].x + (pts[i + 1].x - pts[i].x) * t, y: pts[i].y + (pts[i + 1].y - pts[i].y) * t, z: pts[i].z + (pts[i + 1].z - pts[i].z) * t }, 4); if (p) { stops.push({ p, face: dir, go: to(p, on(p, i + 1)) }); since = -w; } }
           since += l; gone += l;
         }
+        // (and always where the platform is reached: which of its edges is the door?)
+        if (l.do === 'ride' && pts.length > 2) { const k = pts.length - 2, p = pts[k]; if (flat(stops.at(-1).p, p) > 2 && flat(p, pts[k + 1]) > SHORT) stops.push({ p, face: to(pts[k - 1], p), go: to(p, pts[k + 1]) }); }
         // further along: the same walk, the same way ahead as from there
         const walk = (m) => { let left = m; for (let k = 0; k + 1 < pts.length; k++) { const d = flat(pts[k], pts[k + 1]); if (left <= d) { const t = left / d, p = [0, 1, 2].map((j) => { const key = 'xyz'[j]; return pts[k][key] + (pts[k + 1][key] - pts[k][key]) * t; }); return { p: nav.nearest({ x: p[0], y: p[1], z: p[2] }, 4), k }; } left -= d; } return null; };
         const done = (p) => { let m = 0, best = Infinity, at = 0; for (let k = 0; k + 1 < pts.length; k++) { const d = flat(pts[k], pts[k + 1]); for (let u = 0; u <= d; u += 0.5) { const t = d ? u / d : 0, q = { x: pts[k].x + (pts[k + 1].x - pts[k].x) * t, z: pts[k].z + (pts[k + 1].z - pts[k].z) * t }, f = flat(p, q); if (f < best) { best = f; at = m + u; } } m += d; } return at; };

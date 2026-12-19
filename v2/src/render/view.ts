@@ -70,7 +70,27 @@ export class View {
   /** When the next frame has been drawn. */
   drawn(): Promise<void> { return new Promise((go) => { this.waiting.push(go); }); }
   private waiting: (() => void)[] = [];
-  private show(): void { if (this.onRender) this.onRender(); else this.pipeline.render(); for (const go of this.waiting.splice(0)) go(); }
+  private show(): void {
+    this.walked = false;
+    if (this.onRender) this.onRender(); else this.pipeline.render();
+    this.walked = null;
+    for (const go of this.waiting.splice(0)) go();
+  }
+  /** During a frame: whether where everything is has been worked out for it. Null between frames */
+  private walked: boolean | null = null;
+  /**
+   * three.js works out where everything in a scene is for every picture of it, hidden or not: a frame with the mirror in it
+   * did that twice, and for the bones of a dozen hidden foes each time. Once a frame is enough, and for what can be seen.
+   */
+  private walkOnce(): void {
+    const s = this.scene, all = s.updateMatrixWorld;
+    s.updateMatrixWorld = (force?: boolean) => {
+      if (this.walked === null) { all.call(s, force); return; }
+      if (this.walked) return;
+      this.walked = true;
+      for (const o of s.children) if (o.visible) o.updateMatrixWorld(force);
+    };
+  }
   /** Called each frame after the hero is placed: for a body that animates itself. */
   onPose: ((hero: Mover, feet: Vec, shown: boolean, k: number) => void) | null = null;
   private hero = new THREE.Group();
@@ -80,12 +100,14 @@ export class View {
   private marks: { a: Anchor; mesh: THREE.Mesh }[];
   private cars: { g: THREE.Group; doors: THREE.Mesh[]; roof?: THREE.Mesh; walls?: THREE.Mesh[] }[][];
   private gates: THREE.Mesh[][][];
-  private far = new THREE.MeshStandardNodeMaterial({ color: 0x777b80, roughness: 0.6 });
+  // (a hold out of reach has a little light of its own: seen from below against a sunny street it is grey, never a black fleck)
+  private far = new THREE.MeshStandardNodeMaterial({ color: 0x777b80, roughness: 0.6, emissive: 0x777b80, emissiveIntensity: 0.55 });
   private marked = new THREE.MeshStandardNodeMaterial({ color: JADE, emissive: JADE, emissiveIntensity: 0.9 });
 
   constructor(readonly renderer: THREE.WebGPURenderer, tier: Tier, geo: PlaceGeo, private rides: Rides, private bare = false) {
     this.camera.layers.enable(1); // (what the dressed city's mirror leaves out: look/kit.ts, LAYER_SMALL)
     const s = this.scene, haze = new THREE.Color(0x8fa0ae);
+    this.walkOnce();
     s.background = haze;
     s.fog = new THREE.Fog(haze, 60, 320);
     s.add(this.fill);

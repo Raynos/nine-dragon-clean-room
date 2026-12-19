@@ -127,6 +127,11 @@ function rim(b: Build): void {
   for (const x of [x0 + 0.3, 56.5, x1 - 0.3]) { b.box('red', [x - 0.2, x + 0.2], [F, y - 0.4], [z1 - 0.5, z1 - 0.1]); b.drum('glow', x, [y - 1.9, y - 1.1], z1 + 0.15, 0.32, { soft: true }); }
   b.rail([x0, y, z0 + 0.06], [x1 + 0.02, y, z0 + 0.06], { shade: 'red' }); b.rail([x0, y, z1 - 0.06], [x1, y, z1 - 0.06], { shade: 'red' }); b.rail([x1 - 0.05, y, z0], [x1 - 0.05, y, z1], { shade: 'red' }); b.rail([x0, y, z0], [x0, y, side[0]], { shade: 'red' });
   b.stair('x', foot, x0, F, y, side, { rails: 'both', railShade: 'red', solid: F });
+  // three red banners up it, each higher than the last, and its side painted: from the middle of the Square it is the red stair
+  const n = 16, run = (x0 - foot) / n; for (let i = 0; i < n; i++) b.box('red', [foot + run * i, foot + run * (i + 1)], [F, F + ((y - F) * (i + 1)) / n - 0.02], [side[1], side[1] + 0.07], { soft: true });
+  for (const [i, x] of [foot + 0.2, foot + 4, x0 + 0.3].entries()) { const low = F + 3.2 + i * 1.9, z = side[1] + 0.3; b.box('trim', [x - 0.06, x + 0.06], [F, low + 8], [z - 0.06, z + 0.06], { soft: true }); b.box('red', [x + 0.1, x + 2.5], [low, low + 7.8], [z - 0.03, z + 0.03], { soft: true }); b.box('gold', [x - 0.1, x + 2.6], [low + 7.8, low + 7.95], [z - 0.07, z + 0.07], { soft: true }); b.box('gold', [x + 0.9, x + 1.7], [low + 4.4, low + 5.2], [z + 0.03, z + 0.06], { soft: true }); }
+  // and its name, on the balcony's rail (nothing stands at the stair's foot: the first scene is played there)
+  b.mark({ kind: 'name-board', at: [53, y - 0.8, z1 + 0.1], yaw: 0, size: [3.6, 1.8, 0.2], id: 'the-rim' }, () => b.box('sign', [51.2, 54.8], [y - 0.8, y + 1], [z1 + 0.04, z1 + 0.16], { soft: true }));
   // the lift's cage below it, shut
   b.mark({ kind: 'lift', at: [58, F, -49.2], yaw: 0, size: [3, 3, 1.4], id: 'throat-lift' }, () => { b.box('metal', [56.5, 59.5], [F, F + 3.2], [-49.8, -48.6]); b.box('glow', [57.6, 58.4], [F + 2.6, F + 2.9], [-48.6, -48.55], { soft: true }); });
 }

@@ -22,7 +22,7 @@ const CSS = `
 #arena .hurt { position: absolute; inset: 0; box-shadow: inset 0 0 110px 20px #c8281a; opacity: 0; }
 #arena .down { position: absolute; left: 8%; right: 8%; top: 30%; text-align: center; font-size: 26px; }
 #arena.bare .bars { display: none; }
-@media (orientation: landscape) { #arena .say { top: calc(var(--safe-top) + 12px); max-width: 34%; } #arena .wave { min-height: 0; } #arena .bars { width: 250px; } }`;
+@media (orientation: landscape) { #arena .say { top: calc(var(--safe-top) + 12px); max-width: min(34%, max(150px, 100% - 2 * var(--safe-left) - 606px)); } #arena .wave { min-height: 0; } #arena .bars { width: 250px; } }`;
 
 export class ArenaHud {
   private root = document.createElement('div');
@@ -60,6 +60,8 @@ export class ArenaHud {
       if (e.type === 'slipped') this.number('slipped', e.foe.chest, 'weak');
     });
   }
+  /** what is written for the weapon in hand: only when it changes */
+  private armed = '';
   private number(text: string, at: THREE.Vector3Like, kind: string): void {
     const el = document.createElement('div');
     el.className = `num ${kind}`;
@@ -77,7 +79,8 @@ export class ArenaHud {
     const { fighter: f, hero } = this.fight;
     this.hp.style.width = `${(100 * f.hp) / f.maxHp}%`;
     this.st.style.width = `${(100 * hero.stamina) / M.staminaMax}%`;
-    this.arm.innerHTML = `${WEAPONS[f.weapon.id].name} <span lang="zh-Hant">${WEAPONS[f.weapon.id].zh}</span><small>${f.drawn === 'ranged' ? (f.reloading > 0 ? 'reloading' : `${f.ammo} / ${WEAPONS.crossbow.mag}${f.charge > 0 ? `, charge ${Math.round(f.charge * 100)}%` : ''}`) : f.edge > 0 ? 'sharpened' : ''}${this.fight.markedBy ? ' marked: your next line is cut' : ''}</small>`;
+    const arm = `${WEAPONS[f.weapon.id].name} <span lang="zh-Hant">${WEAPONS[f.weapon.id].zh}</span><small>${f.drawn === 'ranged' ? (f.reloading > 0 ? 'reloading' : `${f.ammo} / ${WEAPONS.crossbow.mag}${f.charge > 0 ? `, charge ${Math.round(f.charge * 100)}%` : ''}`) : f.edge > 0 ? 'sharpened' : ''}${this.fight.markedBy ? ' marked: your next line is cut' : ''}</small>`;
+    if (arm !== this.armed) this.arm.innerHTML = this.armed = arm;
     this.cross.style.display = f.fp > 0.6 ? '' : 'none';
     this.cross.style.borderColor = f.aimFoe ? '#ff5a1f' : '#f4efe4cc';
     this.cross.style.transform = `scale(${f.charge >= 1 ? 0.6 : 1 - 0.3 * f.charge})`;

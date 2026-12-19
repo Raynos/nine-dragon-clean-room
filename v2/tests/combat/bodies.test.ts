@@ -3,7 +3,7 @@
 import * as THREE from 'three/webgpu';
 import { expect, it } from 'vitest';
 import { FoeBody, type Shown } from '../../src/combat/bodies';
-import { FOES } from '../../src/foes/data';
+import { FOES, KINDS } from '../../src/foes/data';
 import { GANG, type GangKind } from '../../src/hero/gang';
 import { create } from '../../src/hero/hero';
 import { M } from '../../src/metrics';
@@ -123,5 +123,33 @@ it('a Visor shows his own blows, his lights flare as each comes and are at their
     expect(seen.size, `${kind}: ${[...seen]}`).toBeGreaterThanOrEqual(kind === 'visor_blade' ? 2 : 1);
     expect(most, kind).toBeGreaterThan(0.9);
     expect(rose, kind).toBeGreaterThan(20);
+  }
+});
+
+it('a Painted Face shows his own blows by his own names for them, and his mask\'s eyes flare as each comes', async () => {
+  const names: Record<string, Record<string, string>> = {
+    painted_knife: { stab: 'thrust', stab2: 'thrust', drop: 'plunge' }, rope_dart: { dart: 'cast', reap: 'sweep' },
+    lantern_smoker: { lantern: 'halt', swing: 'shove' }, red_mask: { sweep: 'club', shaft: 'shove', cleave: 'cleave', vault: 'cleave' },
+  };
+  const carry = { painted_knife: 'blade', rope_dart: 'blade', lantern_smoker: 'lantern', red_mask: 'long' } as const;
+  for (const kind of ['painted_knife', 'rope_dart', 'lantern_smoker', 'red_mask'] as const) {
+    // (every blow of his has a clip of his own)
+    for (const a of KINDS[kind].attacks) expect(names[kind][a.id], `${kind} ${a.id}`).toBeDefined();
+    const seen = new Set<string>();
+    let most = 0;
+    for (const gap of [2.2, 6]) {
+      const r = await ring({ level: 9 }), [f] = r.face([kind], gap), b = body(kind);
+      b.give(f);
+      expect(b.st.carry).toBe(carry[kind]);
+      for (let i = 0; i < 14 / M.tick; i++) {
+        r.tick();
+        b.show(f, M.tick, shown(r.fight.time, r.hero.pos));
+        if (f.act && b.st.action && b.st.action.name !== 'stagger') { expect(b.st.action.name, `${kind} ${f.act.a.id}`).toBe(names[kind][f.act.a.id]); seen.add(f.act.a.id); }
+        most = Math.max(most, b.hero.neon.value);
+        if (!f.alive) break;
+      }
+    }
+    expect(seen.size, `${kind}: ${[...seen]}`).toBeGreaterThanOrEqual(1);
+    expect(most, kind).toBeGreaterThan(0.9);
   }
 });

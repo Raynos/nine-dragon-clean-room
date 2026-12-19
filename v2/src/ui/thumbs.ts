@@ -1,5 +1,5 @@
-// What two thumbs on glass mean: a stick on the left, a drag to look, and buttons on the right. Three are always
-// there; a fight brings its own, each in a place of its own, so no button ever moves under a thumb. Plain
+// What two thumbs on glass mean: a stick on the left, a drag to look, and buttons on the right (or all of it the other
+// way round, for a left hand: ui/settings.ts). Three are always there; a fight brings its own, each in a place of its own, so no button ever moves under a thumb. Plain
 // numbers in CSS pixels, no DOM (touch.ts feeds and draws it), so the tests play the course through it.
 
 export type ThumbAction = 'jump' | 'dodge' | 'grapple' | 'attack' | 'fire' | 'aim' | 'holster' | 'nextMelee';
@@ -16,7 +16,9 @@ export interface Insets { top: number; right: number; bottom: number; left: numb
 export interface Disc { x: number; y: number; r: number }
 export interface ThumbLayout {
   /** a thumb that lands in here takes the stick; the stick comes to the thumb */
-  stickZone: { x1: number; y0: number };
+  stickZone: { x0: number; x1: number; y0: number };
+  /** the stick is under the right thumb, the buttons are under the left */
+  left: boolean;
   /** where the stick waits */
   rest: Disc;
   buttons: Record<ThumbAction, Disc>;
@@ -34,12 +36,19 @@ const REACH = 8;
 /** a thumb on a button turns the camera only once it has moved this far: a tap never does */
 const SLOP = 10;
 
-export function thumbLayout(w: number, h: number, safe: Insets): ThumbLayout {
+export function thumbLayout(w: number, h: number, safe: Insets, left = false): ThumbLayout {
+  if (left) {
+    const l = thumbLayout(w, h, { ...safe, left: safe.right, right: safe.left }), over = (d: Disc): Disc => ({ ...d, x: w - d.x });
+    return {
+      stickZone: { x0: w - l.stickZone.x1, x1: w, y0: l.stickZone.y0 }, left, rest: over(l.rest),
+      buttons: Object.fromEntries(Object.entries(l.buttons).map(([a, d]) => [a, over(d)])) as ThumbLayout['buttons'],
+    };
+  }
   const tall = w < h, right = w - safe.right, bottom = h - safe.bottom;
   // a small phone gets small buttons (the least is still over Apple's 44 px)
   const k = Math.min(1, Math.min(w, h) / 380), at = (dx: number, dy: number, r: number): Disc => ({ x: right - dx * k, y: bottom - dy * k, r: r * k });
   return {
-    stickZone: { x1: w * (tall ? 0.5 : 0.42), y0: h * (tall ? 0.42 : 0.25) },
+    stickZone: { x0: 0, x1: w * (tall ? 0.5 : 0.42), y0: h * (tall ? 0.42 : 0.25) }, left,
     rest: { x: safe.left + (tall ? 88 : 96), y: bottom - (tall ? 104 : 92), r: STICK_R },
     buttons: {
       jump: at(64, 68, 42),
@@ -101,7 +110,8 @@ export class Thumbs {
       const b = this.layout.buttons[a];
       if (Math.hypot(x - b.x, y - b.y) <= b.r + REACH) return this.uses(a) ? null : { for: a, x0: x, y0: y, turning: false };
     }
-    if (x < this.layout.stickZone.x1 && y > this.layout.stickZone.y0 && !this.uses('stick')) return { for: 'stick' };
+    const z = this.layout.stickZone;
+    if (x >= z.x0 && x < z.x1 && y > z.y0 && !this.uses('stick')) return { for: 'stick' };
     return this.uses('look') ? null : { for: 'look' };
   }
 

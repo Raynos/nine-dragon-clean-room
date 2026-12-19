@@ -206,7 +206,8 @@ export class Day {
    * or a deck (the lower the cover the darker), low on a wall where it meets a floor, and on paving beside walls.
    */
   openAt(p: N, n: N): N {
-    const at = this.topUV(p.x.add(n.x.mul(0.7)), p.z.add(n.z.mul(0.7)));
+    // (a wall is asked 1.3 m out from itself: past its own roof's edge, which shades it in the kit's own way)
+    const at = this.topUV(p.x.add(n.x.mul(1.3)), p.z.add(n.z.mul(1.3)));
     const top = texture(this.topRT.texture, at).level(0), above = top.r.mul(TOP_RANGE).add(this.topBase).sub(p.y);
     // (under cloth half the sky is still there)
     const cover = smoothstep(0.25, 0.8, above).mul(exp(max(above, 0).div(-7)).mul(0.42).add(0.36)).mul(mix(float(1), float(0.45), top.g));

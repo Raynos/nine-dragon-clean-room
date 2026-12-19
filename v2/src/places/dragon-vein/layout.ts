@@ -10,7 +10,7 @@ const [X0, X1] = YARD.x, [Z0, Z1] = YARD.z, [S0] = STREET.x, [N, M] = STREET.z, 
 /** `people`: grey figures on the places of plan.ts LIFE, for a picture. The game has real ones */
 export function buildVein(o: { people?: boolean } = {}): Build {
   const b = new Build();
-  holds(b); floors(b); canyon(b); yard(b); street(b); well(b); stair(b); tunnel(b); vein(b); stage(b); bath(b); warm(b); lights(b);
+  holds(b); floors(b); canyon(b); yard(b); street(b); well(b); stair(b); tunnel(b); vein(b); stage(b); bath(b); warm(b); lights(b); days(b);
   if (o.people) for (const s of LIFE.spots) b.folk(s.at[0], s.at[1], s.at[2], s.doing === 'sit');
   return b;
 }
@@ -125,12 +125,12 @@ function street(b: Build): void {
   const { lid, roof } = STREET;
   b.box('slab', [S0, X0], [lid, lid + 0.8], [Z0 - 0.5, M + 0.5]); b.beams('x', [S0, X0], [Z0, M], lid, 6, 0.9, 0.6);
   // the houses that carry the Vein: one storey and a roof
-  b.box('mass', [S0, X0], [F, roof - 0.2], [Z0, N - 0.7]); b.homes(X(N, 1), [S0, X0], F, ['TDwTDwT'], { back: 0.7, to: roof - 0.2, seed: 921, tint: 'amber', shade: 'ochre', pipes: false }); b.box('metal', [S0, X0], [roof - 0.2, roof], [Z0, N + 0.3]); b.homes(Z(S0, -1), [Z0, N], F, ['wDw'], { back: 0.2, to: roof - 0.2, seed: 922, shade: 'ochre' });
+  b.box('mass', [S0 + 0.2, X0 - 0.2], [F, roof - 0.2], [Z0, N - 0.7]); b.homes(X(N, 1), [S0, X0], F, ['TDwTDwT'], { back: 0.7, to: roof - 0.2, seed: 921, tint: 'amber', shade: 'ochre', pipes: false }); b.box('metal', [S0, X0], [roof - 0.2, roof], [Z0, N + 0.3]); b.homes(Z(S0, -1), [Z0, N], F, ['wDw'], { back: 0.2, to: roof - 0.2, seed: 922, shade: 'ochre' }); b.homes(Z(X0, 1), [Z0, N], F, ['wDW'], { back: 0.2, to: roof - 0.2, seed: 928, shade: 'ochre' });
   b.rail([S0 + 0.1, roof, N + 0.2], [X0, roof, N + 0.2]); b.rail([S0 + 0.06, roof, N], [S0 + 0.06, roof, N - 2.4]); b.rail([X0 - 0.06, roof, N], [X0 - 0.06, roof, N - 2.4]);
   wall(b, X(Z0, 1), [S0, X0], [roof, lid], 923, { shade: 'wall', flat: lid });
   // the south side, and Warm Row under it
   const [a, c] = WARM.x; wall(b, X(M, -1), [S0, a], [F, lid], 924, { shade: 'blush', foot: 'wTw' }); wall(b, X(M, -1), [c, X0], [F, lid], 925, { shade: 'mint', foot: 'TDw' }); wall(b, X(M, -1), WARM.x, [F + 4.8, lid], 926, { shade: 'pale' });
-  for (const [i, x] of [-157, -150.4, -141].entries()) b.washing([x, F + 8.6 - (i % 2), N - 1], [x + 1, F + 8 + (i % 2), M + 0.2], 5, 927 + i);
+  for (const [i, x] of [-152, -146, -139].entries()) b.washing([x, F + 15.4 - (i % 2), N - 1], [x + 1, F + 14.8 + (i % 2), M + 0.2], 5, 927 + i); // (over the sign at the street's end)
   b.mark({ kind: 'shrine', at: [-158.6, F, M - 0.4], yaw: Math.PI, size: [1.2, 1.9, 0.7], id: 'pipe-shrine' }, () => { b.box('red', [-159.2, -158], [F, F + 0.9], [M - 0.7, M]); b.box('gold', [-159, -158.2], [F + 0.9, F + 1.6], [M - 0.3, M], soft); b.box('red', [-159.3, -157.9], [F + 1.6, F + 1.75], [M - 0.75, M], soft); b.box('ember', [-158.75, -158.45], [F + 0.9, F + 1.05], [M - 0.6, M - 0.4], soft); });
   wheel(b, [-139.6, F + 1.9, N + 0.5], [0, 1], 1.15, 'wheel-first'); pipe(b, [-139.6, F, N + 0.2], [-139.6, F + 5.4, N + 0.2], 0.5, 3); 
 }
@@ -200,6 +200,26 @@ function well(b: Build): void {
   for (const z of [-4.6, 4.6]) { b.box('metal', [W1 - 2.6, W1], [F, F + 2.6], [z - 1.8, z + 1.8]); b.drum('ember', W1 - 2.62, [F + 0.4, F + 1], z, 0.5, soft); b.drum('trim', W1 - 1.3, [F + 2.6, F + 4], z, 0.8, soft); }
   for (const x of [-178, -172.4, -166.8]) { b.box('metal', [x - 1.9, x + 1.9], [F, F + 2.2], [WS - 1.7, WS]); b.drum('red', x, [F + 2.2, F + 3.1], WS - 0.9, 0.7, soft); }
 }
+/** One of the signs of the way up to daylight: a board as white as daylight in a dark rim, with a dark arrow on it. They hang at every turn
+ *  from the yard to the Market and nowhere else. `face`: the way it looks; the arrow is as its reader sees it */
+function day(b: Build, id: string, [x, y, z]: P3, [nx, nz]: readonly [number, number], w: number, h: number, arrow: 'on' | 'left' | 'right'): void {
+  const rx = nz, rz = -nx, at = (r: number, u: number, out: number): P3 => [x + rx * r + nx * out, y + u, z + rz * r + nz * out], s = h * 0.34, t = h * 0.13;
+  b.mark({ kind: 'day-sign', at: [x, y - h / 2, z], yaw: Math.atan2(nx, nz), size: [w, h, 0.4], id }, () => {
+    b.beam('trim', at(-w / 2 - h * 0.1, 0, -0.1), at(w / 2 + h * 0.1, 0, -0.1), 0.16, h * 1.2, soft); b.beam('tube', at(-w / 2, 0, 0), at(w / 2, 0, 0), 0.12, h, soft); b.beam('red', at(-w / 2, 0, -0.2), at(w / 2, 0, -0.2), 0.08, h * 0.92, soft);
+    const [tip, tail, p, q]: [number, number][] = arrow === 'on' ? [[0, s], [0, -s], [-s * 0.75, s * 0.2], [s * 0.75, s * 0.2]] : ((k): [number, number][] => [[k * s * 1.2, 0], [-k * s * 1.2, 0], [k * s * 0.4, s * 0.8], [k * s * 0.4, -s * 0.8]])(arrow === 'right' ? 1 : -1);
+    for (const from of [tail, p, q]) b.beam('dark', at(from[0], from[1], 0.1), at(tip[0], tip[1], 0.1), t, t, soft);
+  });
+}
+/** where they hang: beside the street's mouth in the yard, over the tea, at the street's end, at the foot of the stair and at each of its corners */
+function days(b: Build): void {
+  const [c0, c1, c2, c3] = CORNERS, x0 = W0, up = 3.5;
+  day(b, 'day-yard', [X0 + 1.5, F + 8.6, M + 3.6], [1, 0], 6, 3, 'right'); day(b, 'day-street', [S0 + 0.4, F + 11, (N + M) / 2], [1, 0], 7, 3, 'on');
+  day(b, 'day-foot', [FOOT_AT[0], F + 5.2, INNER.z[1] + 0.5], [0, 1], 3.6, 1.8, 'on'); day(b, 'day-foot', [W0 + 0.4, F + 3.4, WS - 2.3], [1, 0], 3, 1.5, 'right');
+  // (a gate out on the Well's floor, clear of the pipe: from the street's end and from the second wheel)
+  day(b, 'day-foot', [-181.4, F + 4.6, 6.9], [1, 0], 3.6, 1.8, 'on'); for (const z of [4.9, 8.9]) b.box('red', [-181.7, -181.4], [F, F + 5.8], [z - 0.15, z + 0.15]);
+  day(b, 'day-1', [c0[0], c0[1] + up + 1, WN + 0.2], [0, 1], 3.6, 1.8, 'right'); day(b, 'day-1', [c0[0], c0[1] + up + 1, WN - 0.2], [0, -1], 3.6, 1.8, 'left');
+  day(b, 'day-2', [W1 - 0.4, c1[1] + up + 1.6, c1[2]], [-1, 0], 3.6, 1.8, 'right'); day(b, 'day-3', [c2[0], c2[1] + up, WS - 0.4], [0, -1], 3.6, 1.8, 'right'); day(b, 'day-4', [x0 + 0.4, c3[1] + up, c3[2]], [1, 0], 3.6, 1.8, 'left');
+}
 /** Four flights round the Well at one slope, the sky over all of them; the last corner's door is the tunnel. */
 function stair(b: Build): void {
   const { x: [ix0, ix1], z: [iz0, iz1] } = INNER, y = (k: number): number => F + k * RISE, red = { railShade: 'red' } as const;
@@ -210,7 +230,7 @@ function stair(b: Build): void {
   b.beam('red', [ix0, y(0), iz1], [ix0, y(1) - 0.3, iz0], 0.14, 0.5, soft);
   for (const [cx, cy, cz] of CORNERS) { b.plate('floor', [cx - WIDE / 2, cx + WIDE / 2], cy, [cz - WIDE / 2, cz + WIDE / 2], 0.6); b.box('red', [cx - WIDE / 2, cx + WIDE / 2], [cy - 1, cy - 0.6], [cz - WIDE / 2, cz + WIDE / 2], soft); }
   // two posts and a board at its foot: the way up
-  b.mark({ kind: 'stair-gate', at: [FOOT_AT[0], F, iz1 + 0.2], yaw: 0, size: [5, 5, 0.5], id: 'way-up' }, () => { for (const x of [W0 + 0.25, ix0 - 0.05]) b.box('red', [x - 0.2, x + 0.2], [F, F + 4.4], [iz1, iz1 + 0.4]); b.box('sign', [W0 + 0.6, ix0 - 0.4], [F + 4.4, F + 5.5], [iz1, iz1 + 0.3], soft); b.box('sign', [ix0 - 0.1, ix0 + 0.1], [F + 4.2, F + 5.6], [iz1 + 0.5, iz1 + 3.5], soft); b.box('red', [ix0 - 0.16, ix0 - 0.1], [F + 4, F + 5.8], [iz1 + 0.3, iz1 + 3.7], soft); });
+  b.mark({ kind: 'stair-gate', at: [FOOT_AT[0], F, iz1 + 0.2], yaw: 0, size: [5, 5, 0.5], id: 'way-up' }, () => { for (const x of [W0 + 0.25, ix0 - 0.05]) b.box('red', [x - 0.2, x + 0.2], [F, F + 4.4], [iz1, iz1 + 0.4]); });
 }
 /** From the last corner up under the Market's floor, to the middle of its ramp. */
 function tunnel(b: Build): void {

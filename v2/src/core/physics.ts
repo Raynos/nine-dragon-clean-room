@@ -213,6 +213,18 @@ export class Physics {
     return { t: hit.timeOfImpact, nx: hit.normal.x, ny: hit.normal.y, nz: hit.normal.z, collider: hit.collider };
   }
 
+  /**
+   * What is straight under a point, for points that stand on round numbers. Rapier counts in 32 bits: 200 m out, two
+   * boxes that touch can end up a hair apart, and a ray down the line between them falls through the floor. So it looks
+   * a hair to both sides as well: the same, higher floor on both is a seam; on one alone it is the edge of something.
+   */
+  below(x: number, y: number, z: number, max: number): RayHit | null {
+    const h = this.cast(x, y, z, 0, -1, 0, max), a = this.cast(x + 0.003, y, z + 0.002, 0, -1, 0, max);
+    if (!a || (h && a.t > h.t - 0.01)) return h;
+    const b = this.cast(x - 0.003, y, z - 0.002, 0, -1, 0, max);
+    return b && Math.abs(a.t - b.t) < 0.01 ? a : h;
+  }
+
   private ball(r: number): RAPIER.Ball {
     let b = this.balls.get(r);
     if (!b) this.balls.set(r, (b = new RAPIER.Ball(r)));
