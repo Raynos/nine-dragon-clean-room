@@ -486,7 +486,8 @@ export class Game {
     const at = this.aim(t.step), h = this.hero.pos;
     let to: Target | null = null;
     if (at) {
-      const way = t.step.goal.do === 'hook' ? { at, left: Math.hypot(at.x - h.x, at.y - h.y, at.z - h.z), stairs: true } : this.ways.to(h, at, this.nav);
+      // (aboard there is no way on foot, and to look for one is to look through the whole city)
+      const way = t.step.goal.do === 'hook' || this.riding ? { at, left: Math.hypot(at.x - h.x, at.y - h.y, at.z - h.z), stairs: true } : this.ways.to(h, at, this.nav);
       to = { at, go: way.at, left: way.left, dist: Math.hypot(at.x - h.x, at.y - h.y, at.z - h.z), up: way.stairs ? at.y - h.y : 0 };
     }
     this.shown = { key, t: this.time, to };
