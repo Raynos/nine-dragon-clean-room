@@ -2,6 +2,10 @@
 // what the screen shows (game/stranger.ts). The first ten minutes' gate on this ground; docs/v2/FIRST-TEN.md has the beats.
 import { describe, expect, it } from 'vitest';
 import { Ways } from '../../src/game/way';
+import { lengthOf, wordsOf } from '../../src/audio/voices/files';
+import { dontGo } from '../../src/game/scenes';
+import { floorUnder } from '../../src/scene/player';
+import { Score } from '../../src/scene/score';
 import { beginSunny } from './sunny';
 
 describe('the first two quests on hand-built ground', () => {
@@ -39,6 +43,21 @@ describe('the first two quests on hand-built ground', () => {
     const at = (b: string): number => beats.indexOf(b);
     expect([at('level 2') >= 0, at('level 2') < at('bought'), at('bought') < at('done covered-road')], all).toEqual([true, true, true]);
   }, 90_000);
+
+  it('have a first scene whose people walk on the floor, and through nothing', async () => {
+    const s = await beginSunny(1), { phys } = s.game.fight, data = dontGo(), score = new Score(data, { take: () => 1, length: lengthOf, words: wordsOf }), bad: string[] = [];
+    const live = { aspect: 402 / 874, base: data.origin as { x: number; y: number; z: number; yaw: number }, hero: { pos: s.hero.pos, facing: 0, vel: s.hero.vel }, floor: (p: { x: number; y: number; z: number }) => floorUnder(phys, p, data.climbs) };
+    for (const who of Object.keys(data.cast)) {
+      let was: { x: number; y: number; z: number } | null = null;
+      for (let t = 0; t < score.length; t += 0.05) {
+        const p = score.actor(who, t, live).pos, say = (what: string): void => { bad.push(`${who} at ${t.toFixed(2)} s, ${p.x.toFixed(1)} ${p.y.toFixed(1)} ${p.z.toFixed(1)}: ${what}`); };
+        if (was && Math.abs(p.y - was.y) > 0.4) say(`${(p.y - was.y).toFixed(1)} m up in a step`);
+        if (was) { const dx = p.x - was.x, dz = p.z - was.z, l = Math.hypot(dx, dz); if (l > 1e-3 && phys.cast(was.x, was.y + 0.9, was.z, dx / l, 0, dz / l, l + 0.15)) say('into a wall'); }
+        was = { ...p };
+      }
+    }
+    expect(bad).toEqual([]);
+  }, 60_000);
 
   it('have a marker that leads along the floor, and comes nearer with every step towards it', async () => {
     const s = await beginSunny(1), { nav } = s.game, ways = new Ways(), wrong: string[] = [];

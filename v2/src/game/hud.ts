@@ -153,8 +153,10 @@ export class GameHud {
     document.body.classList.toggle('framed', g.framed);
     this.counter(touch);
     const big = this.banners[0];
-    if (big && !box && !g.shop && !g.framed && (big.left -= dt) <= 0) this.banners.shift();
-    this.set('banner', this.banners[0] && !box && !g.shop && !g.framed ? this.banners[0].html : '');
+    // (a note to read goes first: one thing at a time)
+    const free = !box && !g.shop && !g.framed && !g.note;
+    if (big && free && (big.left -= dt) <= 0) this.banners.shift();
+    this.set('banner', this.banners[0] && free ? this.banners[0].html : '');
 
     if (this.finished && !this.banners.length && !box && !g.saying && !g.fight.fighting) { if (g.log.live().some((l) => l.quest.main)) this.finished = false; else this.end(); }
     document.body.classList.toggle('talking', !!box);

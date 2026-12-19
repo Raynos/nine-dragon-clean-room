@@ -53,7 +53,7 @@ export class Foe {
   awake = false;
   home: Vec;
   /** the attack it is in, and when that began */
-  act: { a: Attack; tell: Tell; t: number; hit: boolean; shots: number; dir: Vec; dashed: number; over: boolean } | null = null;
+  act: { a: Attack; tell: Tell; t: number; hit: boolean; shots: number; dir: Vec; dashed: number; over: boolean; /** how long out of the picture (s) */ unseen: number } | null = null;
   /** takes this much more harm (a cracked visor) */
   soft = 1;
   talisman: boolean;
@@ -346,7 +346,7 @@ export class Foe {
       id: f.nextId(), foe: this, attack: a, t0: f.time, strikeAt, at: { ...this.pos }, yaw: this.facing, spot: null, to: null,
       locked: false, struck: false, cancelled: false, done: false, flying: 0,
     };
-    this.act = { a, tell, t: 0, hit: false, shots: 0, dir: { x: 0, y: 0, z: 0 }, dashed: 0, over: false };
+    this.act = { a, tell, t: 0, hit: false, shots: 0, dir: { x: 0, y: 0, z: 0 }, dashed: 0, over: false, unseen: 0 };
     this.cds.set(a.id, a.cd * restScale(this.level) * f.rng.range(0.9, 1.25) + a.wind);
     this.way = null;
     this.enter('attack');
@@ -395,6 +395,10 @@ export class Foe {
 
     if (!tell.struck) {
       const lock = a.strike === 'leap' ? flight(this.pos.y - (tell.spot ?? this.pos).y) : a.strike === 'arc' || a.strike === 'ring' ? FOES.lock : a.strike === 'mark' || a.strike === 'call' ? 0 : FOES.lockShot;
+      if (a.strike === 'shot' && f.fighter.level <= FOES.fairShot && left > lock) {
+        act.unseen = f.inView(this) ? 0 : act.unseen + DT;
+        if (act.unseen > FOES.lowers) return this.cancel('fight');
+      }
       if (left > lock) this.aim();
       else if (!tell.locked) {
         tell.locked = true;
