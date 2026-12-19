@@ -5,12 +5,15 @@
 // the stairs climb toward +z from z = -2, between x = -9 and x = -6.
 import type { FacePose } from '../src/hero/anim/face';
 import type { HeroActionName } from '../src/hero/state';
+import type { LineId } from '../src/audio/voices/lines';
 
 /** A point to look at or to frame: a part of an actor ('girl:eyes') or a place [x, y, z]. */
 export type Target = `${string}:${'eyes' | 'head' | 'top' | 'chest' | 'hips' | 'feet'}` | [number, number, number];
 
 export interface Line {
-  id: string; who: string; file: string; at: number; text: string; note: string;
+  /** The line's id and take in v2/src/audio/voices/lines.ts; its baked mouth track is found by them. */
+  id: LineId; take: number;
+  who: string; file: string; at: number; text: string; note: string;
   /** The subtitle pages: from, to (seconds into the clip) and the words. */
   subs: [number, number, string][];
 }
@@ -20,6 +23,8 @@ export interface Shot {
   frame: Target[];
   /** A camera that stands in one place and turns to follow. Leave out to let the solver place it. */
   from?: [number, number, number];
+  /** Where that camera has travelled to by the end of the shot. */
+  to?: [number, number, number];
   /** Where the camera stands, as a compass bearing from the subject (degrees; 0 is +z, 90 is +x) and a height angle. */
   az: number; el: number;
   /** Lens: vertical field of view on a wide screen. */
@@ -60,25 +65,25 @@ const STAIR_TOP: Target = [-7.4, 3.6, 2.4], STEPS: Target = [-7.3, 0.5, -1.2];
 export const DONT_GO: SceneData = {
   id: 'dont-go-up-there', title: "Don't go up there", length: 26,
   cast: {
-    courier: { role: 'courier', at: [-7.9, -8.7], facing: 0.07, speed: 2.3 },
+    courier: { role: 'courier', at: [-7.2, -8.7], facing: -0.05, speed: 2.3 },
     grandpa: { role: 'grandpa', at: [-6.25, -3.35], facing: -2.5 },
     girl: { role: 'girl', at: [-1.2, -9.4], facing: -0.8 },
   },
   lines: [
-    { id: 'yeung-1', who: 'grandpa', file: 'en_grandpa_acted__t1.wav', at: 1.0, text: "Young one. Up there... don't go up there.", note: 'coughs first; low and serious', subs: [[3.1, 4.2, 'Young one.'], [4.45, 5.9, "Up there... don't go up there."]] },
-    { id: 'ling-1', who: 'girl', file: 'en_girl_acted__t1.wav', at: 9.0, text: "Grandpa, they're new here. It's fine. I've got them. Come on, keep up!", note: 'cheerful, sure of herself, playful', subs: [[0, 1.55, "Grandpa, they're new here."], [1.6, 3.15, "It's fine. I've got them."], [3.3, 4.6, 'Come on, keep up!']] },
-    { id: 'ling-2', who: 'girl', file: 'en_girl_tease__t2.wav', at: 14.4, text: 'He says that to everyone!', note: 'laughing, over her shoulder', subs: [[0.95, 3.2, 'He says that to everyone!']] },
-    { id: 'yeung-2', who: 'grandpa', file: 'en_grandpa_stairs__t1.wav', at: 18.1, text: 'Mind the stairs, child. They moved again last night.', note: 'quiet, to himself, worried', subs: [[0, 1.6, 'Mind the stairs, child.'], [2.1, 3.9, 'They moved again last night.']] },
+    { id: 'yeung.up-there', take: 1, who: 'grandpa', file: 'en_grandpa_acted__t1.wav', at: 1.0, text: "Young one. Up there... don't go up there.", note: 'coughs first; low and serious', subs: [[3.1, 4.2, 'Young one.'], [4.45, 5.9, "Up there... don't go up there."]] },
+    { id: 'ling.new-here', take: 1, who: 'girl', file: 'en_girl_acted__t1.wav', at: 9.0, text: "Grandpa, they're new here. It's fine. I've got them. Come on, keep up!", note: 'cheerful, sure of herself, playful', subs: [[0, 1.55, "Grandpa, they're new here."], [1.6, 3.15, "It's fine. I've got them."], [3.3, 4.6, 'Come on, keep up!']] },
+    { id: 'ling.tease', take: 2, who: 'girl', file: 'en_girl_tease__t2.wav', at: 14.4, text: 'He says that to everyone!', note: 'laughing, over her shoulder', subs: [[0.95, 3.2, 'He says that to everyone!']] },
+    { id: 'yeung.stairs', take: 1, who: 'grandpa', file: 'en_grandpa_stairs__t1.wav', at: 18.1, text: 'Mind the stairs, child. They moved again last night.', note: 'quiet, to himself, worried', subs: [[0, 1.6, 'Mind the stairs, child.'], [2.1, 3.9, 'They moved again last night.']] },
   ],
   moves: {
-    courier: [{ t: 0, to: [-7.6, -4.95], speed: 2.3 }, { t: 13.7, to: [-7.45, 2.5], speed: 2.3 }, { t: 24.0, to: [-7.3, 6.4], speed: 2.3 }],
+    courier: [{ t: 0, to: [-7.4, -4.95], speed: 2.3 }, { t: 13.7, to: [-7.45, 2.5], speed: 2.3 }, { t: 24.0, to: [-7.3, 6.4], speed: 2.3 }],
     grandpa: [{ t: 2.5, to: [-6.6, -3.75], speed: 0.7 }],
     girl: [{ t: 7.7, to: [-6.05, -4.3], speed: 5.2 }, { t: 13.0, to: [-7.0, 2.7], speed: 4.0 }, { t: 17.4, to: [-7.15, 7.6], speed: 4.2 }],
   },
   turns: {
-    courier: [{ t: 2.3, to: 'grandpa:feet' }, { t: 22.3, to: null }],
-    grandpa: [{ t: 0, to: 'courier:feet' }, { t: 13.4, to: STEPS }],
-    girl: [{ t: 9.0, to: 'grandpa:feet' }, { t: 11.2, to: 'courier:feet' }, { t: 15.0, to: 'courier:feet' }, { t: 19, to: 'courier:feet' }],
+    courier: [{ t: 2.3, to: 'grandpa:feet' }, { t: 13.6, to: null }, { t: 22.0, to: [-4.6, 2.1, 1.2] }, { t: 23.8, to: null }],
+    grandpa: [{ t: 0, to: 'courier:feet' }, { t: 9.0, to: 'girl:feet' }, { t: 13.4, to: STEPS }],
+    girl: [{ t: 9.0, to: 'grandpa:feet' }, { t: 15.0, to: 'courier:feet' }, { t: 19, to: 'courier:feet' }],
   },
   looks: {
     courier: [{ t: 0, at: null }, { t: 1.5, at: 'grandpa:eyes' }, { t: 7.0, at: STAIR_TOP }, { t: 8.5, at: 'girl:eyes' }, { t: 9.9, at: 'grandpa:eyes' }, { t: 11.1, at: 'girl:eyes' },
@@ -103,17 +108,19 @@ export const DONT_GO: SceneData = {
   shots: [
     { t: 0, name: 'arrive', frame: ['courier:top', 'courier:chest', 'grandpa:top', 'grandpa:hips'], az: -168, el: 7, fov: 36, fill: 0.7, track: 3, follow: { who: 'courier', from: [0.3, 2.2] }, key: -60,
       tall: { fov: 52, fill: 0.8 } },
-    { t: 2.7, name: 'the warning', frame: ['grandpa:top', 'grandpa:chest'], az: -159, el: 2, fov: 21, fill: 0.74, push: 0.88, lead: [-0.2, 0.06], key: 60,
-      tall: { frame: ['grandpa:top', 'grandpa:hips'], az: -148, fov: 30, fill: 0.7, lead: [0, 0.12] } },
-    { t: 7.1, name: 'the look up', frame: ['courier:top', 'courier:chest'], az: 108, el: -13, fov: 26, fill: 0.74, orbit: -7, lead: [-0.16, 0], key: -70,
+    { t: 2.7, name: 'the warning', frame: ['grandpa:top', 'grandpa:chest'], az: -171, el: 2, fov: 21, fill: 0.74, push: 0.9, lead: [-0.12, 0.06], key: 60,
+      tall: { az: -176, fov: 27, fill: 0.5, lead: [0, 0.14] } },
+    { t: 7.1, name: 'the look up', frame: ['courier:top', 'courier:chest'], az: -16, el: -12, fov: 26, fill: 0.74, orbit: 6, lead: [0.1, 0], key: 60,
       tall: { fov: 34, fill: 0.62, lead: [0, 0.08] } },
-    { t: 8.9, name: 'she drops in', frame: ['girl:top', 'girl:chest'], az: -15, el: 3, fov: 24, fill: 0.68, push: 0.92, track: 3, lead: [0.14, 0.04], key: 55,
-      tall: { frame: ['girl:top', 'girl:hips'], az: -8, fov: 32, fill: 0.7, lead: [0, 0.12] } },
-    { t: 13.3, name: 'up the stairs', frame: ['girl:top', 'courier:top', 'courier:hips'], from: [-8.25, 0.95, -3.4], az: 0, el: 0, fov: 38, track: 2.2, lead: [0, -0.1], key: 70,
-      tall: { from: [-7.9, 0.9, -4.6], fov: 52, frame: ['girl:top', 'courier:top', 'courier:feet'] } },
+    { t: 8.9, name: 'she drops in', frame: ['girl:top', 'girl:chest'], from: [-6.2, 1.85, -1.7], to: [-6.25, 1.8, -1.95], az: 0, el: 0, fov: 17, track: 4, lead: [0.2, 0.04], key: 55,
+      tall: { from: [-6.5, 1.75, -1.6], to: [-6.5, 1.7, -1.8], fov: 30, lead: [0, 0.14] } },
+    { t: 13.3, name: 'up the stairs', frame: ['girl:top', 'courier:top', 'courier:hips'], from: [-8.35, 0.8, -7.2], to: [-8.2, 1.5, -3.2], az: 0, el: 0, fov: 34, track: 2.4, lead: [0, -0.1], key: 70,
+      tall: { from: [-7.9, 0.8, -8.2], to: [-7.8, 1.5, -4.4], fov: 48, frame: ['girl:top', 'courier:top', 'courier:feet'] } },
+    { t: 15.3, name: 'the tease', frame: ['girl:top', 'girl:chest'], az: 163, el: -17, fov: 27, fill: 0.7, track: 3, lead: [-0.12, 0.05], key: 60,
+      tall: { frame: ['girl:top', 'girl:hips'], fov: 34, fill: 0.7, lead: [0, 0.12] } },
     { t: 17.6, name: 'left behind', frame: ['grandpa:top', 'grandpa:chest'], az: -20, el: 9, fov: 19, fill: 0.74, push: 0.86, orbit: 7, lead: [-0.18, 0.06], key: -75,
       tall: { fov: 28, fill: 0.62, lead: [0, 0.12] } },
-    { t: 22.4, name: 'hand back', frame: ['courier:top', 'courier:hips'], az: 162, el: 9, fov: 34, fill: 0.62, track: 3, lead: [-0.2, 0], follow: { who: 'courier', into: [1.0, 3.1] }, key: 60,
-      tall: { fov: 50, fill: 0.6, lead: [0, 0] } },
+    { t: 22.4, name: 'hand back', frame: ['courier:top', 'courier:hips'], az: 168, el: 8, fov: 34, fill: 0.62, track: 3, lead: [-0.2, 0], follow: { who: 'courier', into: [1.2, 3.2] }, key: 60,
+      tall: { fov: 50, fill: 0.6, el: -2, lead: [0, 0] } },
   ],
 };

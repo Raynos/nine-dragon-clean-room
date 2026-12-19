@@ -14,7 +14,7 @@ import type { ClothGPU } from './cloth';
 const T = {
   layer:   [LAYER.cloth, LAYER.wool, LAYER.leather, LAYER.straw, LAYER.metal, LAYER.skin, LAYER.rough, LAYER.hair, LAYER.rough, LAYER.rough, LAYER.skin],
   tiles:   [26,   11,   9,    11.5, 14,   20,   1,    15,   10,   1,    20],
-  rough:   [0.86, 0.96, 0.52, 0.72, 0.3,  0.6,  0.05, 0.62, 0.85, 0.4,  0.5],
+  rough:   [0.86, 0.96, 0.52, 0.72, 0.3,  0.6,  0.16, 0.62, 0.85, 0.4,  0.58],
   roughV:  [0.1,  0.05, 0.3,  0.2,  0.25, 0.14, 0,    0.25, 0.1,  0,    0.14],
   metal:   [0,    0,    0,    0,    1,    0,    0,    0,    0,    0,    0],
   bump:    [0.7,  1.1,  0.8,  1.2,  0.35, 0.3,  0,    0.9,  0.6,  0,    0.3],
@@ -22,7 +22,7 @@ const T = {
   colV:    [0.16, 0.24, 0.3,  0.55, 0.12, 0.05, 0,    0.35, 0.12, 0,    0.05],
   cavity:  [0.3,  0.55, 0.5,  0.6,  0.2,  0.12, 0,    0.5,  0.3,  0,    0.12],
   wetDark: [0.45, 0.4,  0.25, 0.35, 0,    0.03, 0,    0.2,  0.3,  0,    0.03],
-  wetRough:[0.42, 0.6,  0.14, 0.4,  0.12, 0.4,  0.04, 0.2,  0.3,  0.4,  0.3],
+  wetRough:[0.6,  0.7,  0.14, 0.4,  0.12, 0.4,  0.16, 0.2,  0.3,  0.4,  0.46],
 };
 
 export interface HeroUniforms { wet: { value: number }; glow: { value: number }; glowColor: { value: THREE.Color } }

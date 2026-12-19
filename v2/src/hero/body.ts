@@ -28,7 +28,7 @@ const _q = new Quaternion();
 
 /** Skin albedo from the tone number, linear RGB. */
 export function skinColor(tone: number): [number, number, number] {
-  const a = [0.78, 0.55, 0.42], b = [0.5, 0.31, 0.2], c = [0.2, 0.115, 0.075];
+  const a = [0.62, 0.43, 0.32], b = [0.4, 0.245, 0.155], c = [0.17, 0.097, 0.063];
   const t = clamp(tone, 0, 1);
   const m = (i: number) => (t < 0.5 ? lerp(a[i], b[i], t * 2) : lerp(b[i], c[i], t * 2 - 1));
   return [m(0), m(1), m(2)];
@@ -158,7 +158,7 @@ export function buildHand(g: Geo, B: Body, side: Side, mat: number = MAT.skin) {
   const pr = [[-0.014, 0.026, 0.0185, 0.0185, 0], [0.008, 0.029, 0.018, 0.019, 0.001], [0.034, 0.04, 0.0175, 0.022, 0.004],
     [0.062, 0.042, 0.015, 0.019, 0.001], [0.086, 0.0415, 0.0125, 0.015, -0.001], [0.099, 0.039, 0.0105, 0.0115, -0.001], [0.106, 0.031, 0.006, 0.006, -0.001]];
   // the face is this tone under a painted map that darkens it by about a fifth; hands must sit with it
-  const tint = (o: number[], k = 1, red = 0) => { o[0] = tone[0] * 0.8 * k; o[1] = tone[1] * 0.8 * k * (1 - 0.14 * red); o[2] = tone[2] * 0.8 * k * (1 - 0.2 * red); };
+  const tint = (o: number[], k = 1, red = 0) => { o[0] = tone[0] * 0.76 * k; o[1] = tone[1] * 0.76 * k * (1 - 0.14 * red); o[2] = tone[2] * 0.76 * k * (1 - 0.2 * red); };
   const rings: Ring[] = pr.map((r) => ({
     c: new Vector3(r[4] * sx, r[0], 0).multiplyScalar(hs).applyQuaternion(hq).add(hp), q: hq, rx: r[1] * hs, rz: r[2] * hs, rzb: r[3] * hs, n: 3.2, v: r[0] * hs,
   }));

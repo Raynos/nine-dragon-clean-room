@@ -270,8 +270,8 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: { col: [num
   };
   patch(6, 5, (u, v, o) => { const a = (u - 0.5) * 2, b = (v - 0.5) * 2; o.set(a * mw * 1.15, yM + b * 0.024, zL - 0.028 - 0.03 * Math.sqrt(Math.max(0, 1 - 0.5 * (a * a + b * b)))); },
     (u, v) => { const k = 1 - 0.8 * Math.sqrt(Math.max(0, 1 - 2 * ((u - 0.5) * (u - 0.5) + (v - 0.5) * (v - 0.5)))); return [0.1 * k + 0.012, 0.02 * k + 0.004, 0.02 * k + 0.004, 0.3]; }, mouthSkin);
-  const tooth = (u: number) => { const k = (0.8 + 0.2 * Math.pow(Math.abs(Math.sin(u * Math.PI * 6)), 0.35)) * (1 - 0.5 * Math.pow(Math.abs(u - 0.5) * 2, 2)); return [0.27 * k, 0.25 * k, 0.2 * k, 0.5]; };
-  const arcZ = (a: number) => zL - 0.02 - 0.016 * a * a;
+  const tooth = (u: number) => { const k = (0.8 + 0.2 * Math.pow(Math.abs(Math.sin(u * Math.PI * 6)), 0.35)) * (1 - 0.5 * Math.pow(Math.abs(u - 0.5) * 2, 2)); return [0.4 * k, 0.37 * k, 0.3 * k, 0.7]; };
+  const arcZ = (a: number) => zL - 0.0185 - 0.016 * a * a;
   patch(12, 2, (u, v, o) => { const a = (u - 0.5) * 2; o.set(a * mw * 0.86, yM + lerp(0.0005, 0.008, v), arcZ(a) + 0.0008 * (1 - v)); }, tooth, (_y, o) => o.one(id.head));
   patch(12, 2, (u, v, o) => { const a = (u - 0.5) * 2; o.set(a * mw * 0.78, yM + lerp(-0.008, -0.002, v), arcZ(a) - 0.0022); }, tooth, (_y, o) => o.one(id.jaw));
   patch(6, 4, (u, v, o) => { const a = (u - 0.5) * 2; o.set(a * mw * 0.62 * (1 - 0.3 * v * v), yM - 0.0055 - 0.003 * a * a - 0.004 * (1 - v), zL - 0.045 + 0.034 * v - 0.004 * a * a); },
@@ -287,7 +287,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: { col: [num
       if (a <= 0.17) return [0.004, 0.004, 0.005, 1];
       if (a <= 0.5) { const t = (a - 0.2) / 0.3, s = 0.75 + 0.5 * ((k * 7919) % 5) / 5; return [iris[0] * (0.5 + t) * s, iris[1] * (0.5 + t) * s, iris[2] * (0.6 + t), 1]; }
       if (a <= 0.54) return [0.03, 0.02, 0.016, 1];
-      const t = ss(0.6, 2, a); return [0.62 - 0.2 * t, 0.59 - 0.26 * t, 0.56 - 0.26 * t, 1];
+      const t = ss(0.6, 2, a); return [0.34 - 0.12 * t, 0.32 - 0.15 * t, 0.3 - 0.15 * t, 1];
     };
     sk.one(bone);
     const b0 = g.verts;
@@ -307,7 +307,9 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: { col: [num
   const style = opts.hair?.style ?? 'bald';
   const hairline = (theta: number) => {
     const a = Math.abs(theta), rec = 0.012 * ss(40, 70, p.age) * (1 - p.sex);
-    const front = 0.134 + rec - 0.01 * Math.cos(Math.min(a, 0.9) * 1.7) + 0.01 * ss(0.45, 0.85, a) * (1 - p.sex * 0.6);
+    // long hair on a girl or woman falls in a fringe over the brow
+    const fringe = style === 'long' ? 0.03 * p.sex * (1 - 0.35 * ss(0.35, 0.75, a)) : 0;
+    const front = 0.134 + rec - fringe - 0.01 * Math.cos(Math.min(a, 0.9) * 1.7) + 0.01 * ss(0.45, 0.85, a) * (1 - p.sex * 0.6);
     const side = lerp(front, 0.036, ss(0.95, 1.22, a));
     const overEar = lerp(side, 0.074, ss(1.24, 1.4, a));
     return lerp(overEar, style === 'long' ? -0.1 : -0.036, ss(1.75, 2.15, a));

@@ -9,7 +9,9 @@ import type { Tier } from '../src/hero/params';
 import type { HeroState } from '../src/hero/state';
 import type { FacePose } from '../src/hero/anim/face';
 import { ACTIONS } from '../src/hero/anim/clips';
-import { analyseSpeech, decodeWav, sampleMouth, type MouthTrack } from '../src/hero/anim/lipsync';
+import { analyseSpeech, decodeWav, sampleMouth, type MouthTrack as Heard } from '../src/hero/anim/lipsync';
+import { mouthTrack } from '../src/audio/voices/files';
+import { MOUTH, mouthAt, mouthPose, type MouthTrack } from '../src/scene/mouth';
 import { clamp, rng, ss } from '../src/hero/rng';
 import { CAST } from './cast';
 import type { SceneData, Shot, Target } from './scene-data';
@@ -49,7 +51,10 @@ export interface Cue { file: string; at: number; who: string; text: string; leng
 export class ScenePlay {
   t = 0;
   readonly actors: Record<string, Actor> = {};
+  /** Mouth tracks baked from the words (v2/tools/voice), and, where one is missing, measured from the sound alone. */
   readonly tracks: Record<string, MouthTrack> = {};
+  readonly heard: Record<string, Heard> = {};
+  private readonly mouth = mouthPose();
   readonly lengths: Record<string, number> = {};
   readonly rain: THREE.LineSegments;
   private shot = -1; private shotT = 0; private cut = true;
@@ -81,11 +86,12 @@ export class ScenePlay {
   /** Fetch each voice line and measure it for the mouth. */
   async load(base = '/__voice/') {
     await Promise.all(this.data.lines.map(async (l) => {
+      try { this.tracks[l.id] = await mouthTrack(l.id, l.take); this.lengths[l.id] = this.tracks[l.id].length; return; } catch { /* not baked: listen instead */ }
       try {
         const res = await fetch(base + l.file);
         if (!res.ok) return;
         const { pcm, rate } = decodeWav(await res.arrayBuffer());
-        this.tracks[l.id] = analyseSpeech(pcm, rate);
+        this.heard[l.id] = analyseSpeech(pcm, rate);
         this.lengths[l.id] = pcm.length / rate;
       } catch { /* no voice: the scene still plays, mouths shut */ }
     }));
@@ -154,9 +160,11 @@ export class ScenePlay {
       for (const k of Object.keys(a.face) as (keyof FacePose)[]) delete a.face[k];
       Object.assign(a.face, a.feel);
       for (const l of D.lines) {
-        const tr = this.tracks[l.id];
-        if (l.who !== id || !tr || t < l.at - 0.1 || t > l.at + tr.n / tr.fps) continue;
-        const loud = sampleMouth(tr, t - l.at, a.face);
+        const tr = this.tracks[l.id], hd = this.heard[l.id];
+        if (l.who !== id || (!tr && !hd) || t < l.at - 0.1 || t > l.at + (this.lengths[l.id] ?? 0)) continue;
+        let loud = 0;
+        if (tr) { const m = mouthAt(tr, t - l.at, this.mouth); for (const c of MOUTH) a.face[c] = m[c]; loud = clamp(m.jaw * 1.6, 0, 1); }
+        else loud = sampleMouth(hd, t - l.at, a.face);
         // a smile narrows as the mouth works; brows lift a little on the loud beats
         if (a.face.smile) a.face.smile *= 1 - 0.35 * loud;
         a.face.browUp = (a.face.browUp ?? 0) + 0.18 * ss(0.55, 0.95, loud);
@@ -218,7 +226,7 @@ export class ScenePlay {
     this.dist = this.cut ? need : damp(this.dist, need, sh.track === 0 ? 0 : (sh.track ?? 2) * 0.8, dt);
     const D = this.dist * (1 + ((sh.push ?? 1) - 1) * ss(0, 1, u));
     const pos = new THREE.Vector3().copy(this.centre).addScaledVector(dir, D), at = new THREE.Vector3().copy(this.centre);
-    if (sh.from) { pos.set(sh.from[0], sh.from[1], sh.from[2]); dir.copy(pos).sub(at).normalize(); right.crossVectors(up.set(0, 1, 0), dir).normalize(); up.crossVectors(dir, right); }
+    if (sh.from) { pos.set(sh.from[0], sh.from[1], sh.from[2]); if (sh.to) pos.lerp(this._a.set(sh.to[0], sh.to[1], sh.to[2]), ss(0, 1, u)); dir.copy(pos).sub(at).normalize(); right.crossVectors(up.set(0, 1, 0), dir).normalize(); up.crossVectors(dir, right); }
     // look room: aim beside the subject so it sits off centre (positive is right and up on screen)
     if (sh.lead) { const hh = pos.distanceTo(at) * Math.tan((fov * RAD) / 2); at.addScaledVector(right, -sh.lead[0] * hh * aspect).addScaledVector(up, -sh.lead[1] * hh); }
     let f = fov;
@@ -243,7 +251,7 @@ export class ScenePlay {
     const L = this.stage.lights, C = this.centre, put = (l: THREE.SpotLight, a: number, e: number, d: number) => {
       l.position.set(C.x + Math.sin(a) * Math.cos(e) * d, C.y + Math.sin(e) * d, C.z + Math.cos(a) * Math.cos(e) * d); l.target.position.copy(C);
     };
-    put(L.key, this.lightAz.key, 0.8, 8); put(L.rimA, this.lightAz.rimA, 0.42, 7.5); put(L.rimB, this.lightAz.rimB, 0.5, 7.5);
+    put(L.key, this.lightAz.key, 0.6, 8); put(L.rimA, this.lightAz.rimA, 0.42, 7.5); put(L.rimB, this.lightAz.rimB, 0.5, 7.5);
     L.fill.position.set(C.x + Math.sin(this.lightAz.key - 1.6 * Math.sign(sh.key ?? 55)) * 2.6, C.y + 0.1, C.z + Math.cos(this.lightAz.key - 1.6 * Math.sign(sh.key ?? 55)) * 2.6);
 
     // rain round the subject
