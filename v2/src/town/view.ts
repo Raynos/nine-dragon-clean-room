@@ -57,6 +57,8 @@ export interface Figure {
   look?: Vec | null;
   /** HeroState's */
   talk?: number; face?: FacePose | null; action?: HeroState['action'];
+  /** over 0: they are the one speaking, a line with a voice or without; somebody is speaking to them (hero/state.ts) */
+  speak?: number; listen?: number;
   /** what their hands are at */
   job?: Job | null;
   /** what they sit on, over the floor (m) */
@@ -229,7 +231,7 @@ export class TownView {
       const key = a.who.id, far = gap(a.pos, eye), speaks = talk.speaker === a, s = talk.speaker, f: Figure = {
         key, pos: a.pos, facing: a.facing, pace: Math.hypot(a.vel.x, a.vel.z), action: a.act, job: a.job, seat: a.seat,
         look: a.look ?? (s && !speaks && talk.party.includes(a) ? { x: s.pos.x, y: s.pos.y + (s.doing === 'sit' ? 1.15 : 1.5), z: s.pos.z } : null),
-        ...(speaks && { face: talk.face, talk: talk.loud }),
+        ...(speaks && { face: talk.face, talk: talk.loud, speak: 1 }), ...(s && !speaks && talk.party.includes(a) && { listen: 1 }),
       };
       all.push({ f, ...this.is(f, false, a), ours: true, far, near: far - (has.has(key) ? KEEP : 0) - (speaks ? 8 : 0) + (this.inSight(a.pos, 2) ? 0 : 12) });
     }
@@ -313,7 +315,7 @@ export class TownView {
     if (b.age++ > 1 && (this.frame + b.hero.group.id) % every) { group.position.set(s.pos.x, s.pos.y, s.pos.z); group.rotation.y = s.facing; return; }
     st.vel.x = walks ? s.vel.x : 0; st.vel.z = walks ? s.vel.z : 0;
     st.lookAt = f.look ?? null;
-    st.action = f.action ?? null; st.talk = f.talk ?? 0; st.face = f.face ?? null;
+    st.action = f.action ?? null; st.talk = f.talk ?? 0; st.face = f.face ?? null; st.speak = f.speak ?? 0; st.listen = f.listen ?? 0;
     // (sitting still over a moving saddle: only the wind says that they go)
     st.wind = riding ? { x: -s.vel.x, y: 0, z: -s.vel.z } : null;
     b.job = riding ? f.job! : f.pace > 2.6 ? (f.job === 'parcel' ? 'parcel' : null) : f.pace > 0.25 && f.job !== 'carry' && f.job !== 'parcel' ? null : (f.job ?? null);

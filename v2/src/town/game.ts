@@ -21,6 +21,8 @@ export interface Story {
   target(): { at: Vec } | null;
   /** somebody in the story speaks, or a choice is open */
   speaking?: boolean;
+  /** the talk on the screen: with whom, and whose line it is now */
+  box?: { who: string | null; now: { who: string } | null } | null;
 }
 /** somebody in a moment on the way */
 export interface Passer { person: { id: string }; pos: Vec; facing: number; walking: boolean; pace?: number; holds?: boolean; /** the pose of what carries them */ on?: (Vec & { yaw: number }) | null; look?: Vec | null; job?: Job; /** one of a crowd */ plain?: boolean; sex?: number; age?: number }
@@ -62,9 +64,13 @@ export function street(g: Story, hero: Walker, scene: Ball | null = null): TownN
   };
 }
 
-/** The quests' people to draw: `town.draw(dt, eye, cast(game, hero, teller, late))`. Who speaks moves their mouth and hands, and looks at the hero, as the others near do. */
+/**
+ * The quests' people to draw: `town.draw(dt, eye, cast(game, hero, teller, late))`. Who speaks moves their mouth and hands,
+ * and looks at the hero, as the others near do. Whoever the hero is in talk with listens while the line is not theirs: the
+ * body nods and does something with its arms (hero/anim/animator.ts, converse).
+ */
 export function cast(g: Story, hero: Pick<Walker, 'pos'>, teller: Pick<Teller, 'now' | 'mouth'>, late = 0): Figure[] {
-  const { now } = teller, says = now && line(now.id).who, h = hero.pos, out: Figure[] = [];
+  const { now } = teller, says = now && line(now.id).who, h = hero.pos, out: Figure[] = [], box = g.box, said = box?.now?.who ?? null;
   const all: readonly Passer[] = [...g.folk.bodies, ...(g.moments?.people ?? [])];
   for (const { person: { id }, pos, facing, walking, pace, holds, on, look, job, plain, sex, age } of all) {
     if (SCENES.has(id)) continue;
@@ -85,6 +91,8 @@ export function cast(g: Story, hero: Pick<Walker, 'pos'>, teller: Pick<Teller, '
       f.talk = teller.mouth(face, late); f.face = face;
       if (!walking) f.action = { name: HANDS[(n + now.n) % HANDS.length], t: now.t - n * HAND };
     }
+    // (a line of the talk with no voice has no mouth to move, and is spoken with the hands all the same)
+    if (says === id || said === id) f.speak = 1; else if (said && box?.who === id && !walking) f.listen = 1;
     out.push(f);
   }
   return out;

@@ -32,11 +32,11 @@ export const SHAFT = { x: [-107, -86], z: [42, 56], foot: 168 } as const;
 /** the tea stall's corner, by the rail over the canyon */
 export const TEA = { x: [-108, -94], z: [18, 30] } as const satisfies Record<string, Span>;
 /** The join with Dragon Vein: a bridge 6 m wide beside three red pipes, shut until the Vein is built */
-export const VEIN_JOIN = { at: [-113, LOW, 17] as P3, wide: 5, dial: [-125, 205, -30] as P3 } as const;
+export const VEIN_JOIN = { at: [-113, LOW, 17] as P3, wide: 5, dial: [-120.6, 206.4, -29.2] as P3 } as const;
 /** Mr. Ho's stall: the counter, and the awning you see from everywhere */
 export const HO = { x: -74, z: 66, counter: [-79, -69], awning: { x: [-83, -65], z: [60, 70.5], y: 198.6 } } as const;
-/** a giant tooth on a bracket, over a hundred signs */
-export const TOOTH = [-115.4, 203, 76] as P3;
+/** The heart of the court: a giant tooth on a bracket, before two storeys of lit surgeries, a hundred signs over them. The glass: from where to where along the wall, and the foot of each storey of it over the floor */
+export const TOOTH = [-115, 205.6, 76] as P3, SURGERY = { z: [65.6, 88.4], up: [3.9, 7.7], tall: 2.9, n: 7 } as const;
 
 /** tables round the stall: four stools each. The middle of the court stays clear, for the fight */
 export const TABLES: readonly (readonly [x: number, z: number])[] = [[-87.6, 64], [-87.6, 69.4], [-84, 73], [-60.6, 64], [-60.6, 69.4], [-64.4, 73], [-55.4, 66.6]];
