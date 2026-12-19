@@ -217,7 +217,7 @@ const BEDS: Record<BedId, BedDef> = {
     const c = r.noise('p', 'bandpass', 2600, 1.2, 0.015);
     r.lfo(c.g.gain, 0.11, 0.012);
   }, events: [
-    { rate: 0.016, shot: shots.templeBell, gain: 0.8, lp: 1600 },
+    // (the temple's bell is rung by its people: town/life.ts)
     { rate: 0.2, shot: shots.clink, gain: 0.4 },
     { rate: 0.05, shot: shots.windChime, gain: 0.4 },
     { rate: 0.03, shot: shots.vendorCall, gain: 0.3, lp: 1800 },

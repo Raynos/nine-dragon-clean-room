@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nine Dragon City progress</title>
+<meta name="claude:search" content="One progress page for Nine Dragon City, a game set in a dense vertical night city. Tabs hold what is being built now, links to play, each district with its mockups and grey builds, cutscene videos, review scores, decisions to make and a diary. You can like mockups and leave notes. Deep cinnabar red with pale jade and big night pictures; a production tracker, art gallery and build log.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#4b120d;--deep:#360b08;--ink:#f7ece2;--soft:#e0bfb1;--jade:#d5f0e3;--lamp:#ffc65a;--line:#7d2f26;--on:#1d1210}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+img,video{display:block;width:100%;height:auto}
+video{background:#000}
+h1,h2,h3{margin:0;line-height:1.08;font-weight:800;font-stretch:112%;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px)}
+h1 span{font-family:"Noto Serif TC",serif;font-weight:700}
+h2{font-size:clamp(25px,3.2vw,36px)}
+h3{font-size:19px}
+p{margin:0;max-width:66ch}
+a{color:var(--jade)}
+.soft,.lead{color:var(--soft)}
+.lead{font-size:18px;margin-top:10px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,3vw)}
+.band{padding-block:clamp(26px,4vw,52px)}
+.deep{background:var(--deep)}
+button,.btn{font:inherit;font-weight:700;color:var(--ink);background:transparent;border:2px solid var(--soft);border-radius:6px;min-height:44px;padding:8px 18px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button:disabled{opacity:.55;cursor:default}
+button[aria-pressed=true]{background:var(--jade);color:var(--on);border-color:var(--jade)}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;text-decoration:none}
+.btn.main{background:var(--jade);color:var(--on);border-color:var(--jade);font-size:18px;min-height:52px}
+
+#tabs{position:sticky;top:0;z-index:5;background:var(--deep);border-bottom:1px solid var(--line)}
+#tabs div{display:flex;overflow-x:auto;scrollbar-width:none;gap:4px}
+#tabs div::-webkit-scrollbar{display:none}
+#tabs a{flex:none;display:flex;align-items:center;gap:8px;min-height:52px;padding:0 13px;color:var(--soft);text-decoration:none;font-weight:700;border-bottom:4px solid transparent}
+#tabs a[aria-current]{color:var(--ink);border-color:var(--jade)}
+#tabs i{font-style:normal;background:var(--lamp);color:var(--on);border-radius:99px;min-width:22px;text-align:center;font-size:14px;line-height:22px}
+[data-view][hidden]{display:none}
+
+.hero{position:relative;display:grid;align-items:end;min-height:min(56vh,560px);background:var(--deep)}
+.hero>img{position:absolute;inset:0;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#360b08 4%,#360b08b8 38%,#360b0800 78%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-block:90px 26px}
+.hero p{margin-top:8px;font-size:18px}
+
+.st{display:inline-block;font-weight:700;border-radius:4px;padding:2px 9px;font-size:14px;background:var(--line);color:var(--ink)}
+.st.now{background:var(--lamp);color:var(--on)}
+.st.done{background:var(--jade);color:var(--on)}
+
+.track{margin-top:22px}
+.track>div{display:grid;grid-template-columns:minmax(0,1.7fr) repeat(6,minmax(0,1fr));gap:6px;align-items:stretch;padding:7px 0;border-top:1px solid var(--line)}
+.track .head{border:0;font-size:14px;color:var(--soft);align-items:end}
+.track a{display:flex;flex-direction:column;justify-content:center;min-height:48px;font-weight:700;color:var(--ink);text-underline-offset:3px}
+.track small{font-size:14px;font-weight:400;color:var(--soft)}
+.cell{display:grid;place-items:center;border-radius:4px;background:#5f1d16;color:var(--soft);font-size:14px;text-align:center;min-height:40px}
+.cell.now{background:var(--lamp);color:var(--on);font-weight:700}
+.cell.done{background:var(--jade);color:var(--on);font-weight:700}
+.phase{display:none}
+
+.lanes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:30px 22px;margin-top:22px}
+.lanes a{display:block;color:var(--ink);text-decoration:none}
+.lanes img,.cards img{aspect-ratio:16/9;object-fit:cover;background:var(--deep)}
+.lanes a:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:28px}
+.lanes a:first-child img{grid-row:1/-1}
+.lanes a:first-child h3{grid-row:2;font-size:clamp(24px,3vw,34px)}
+.lanes a:first-child p{grid-column:2;grid-row:3}
+.lanes a:first-child p+p{grid-row:4}
+.lanes h3,.cards h3{margin:12px 0 6px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.lanes a:hover h3,.cards a:hover h3{text-decoration-color:var(--jade)}
+.lanes p+p{margin-top:8px;color:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 18px;margin-top:22px}
+.cards a{color:var(--ink);text-decoration:none}
+.cards p{color:var(--soft)}
+.blank{display:grid;place-items:center;aspect-ratio:16/9;background:#5f1d16;color:var(--soft);text-align:center;padding:12px}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 18px;margin-top:20px}
+.grid.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 12px}
+.grid.one{grid-template-columns:minmax(0,980px)}
+figure{margin:0}
+.pic{display:block;width:100%;padding:0;border:0;border-radius:0;background:var(--deep);min-height:0;cursor:zoom-in}
+.grid .pic img{aspect-ratio:16/10;object-fit:cover}
+.grid.one .pic img{aspect-ratio:auto}
+figcaption{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding-top:10px;align-items:start}
+figcaption p{color:var(--soft)}
+label.note{display:block;margin-top:26px;font-weight:700}
+textarea{display:block;width:100%;max-width:760px;margin-top:6px;font:16px/1.4 Archivo,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:6px;padding:10px;min-height:76px;resize:vertical}
+.band:not(.deep) textarea{background:var(--deep)}
+.said{min-height:24px;color:var(--jade);margin-top:6px}
+
+.pair{position:relative;margin-top:20px;background:var(--deep);aspect-ratio:16/10}
+.pair img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pair img+img{clip-path:inset(0 0 0 var(--x,50%))}
+.pair::after{content:"";position:absolute;inset:0 auto 0 var(--x,50%);width:3px;margin-left:-1px;background:var(--jade)}
+.pairs input{width:100%;height:44px;margin:4px 0 0;accent-color:var(--jade)}
+.pairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 18px}
+.pairs.wide{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+.rows{margin:18px 0 0;padding:0;list-style:none}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) auto;gap:4px 20px;padding:13px 0;border-top:1px solid var(--line);align-items:center}
+.rows li>:nth-child(2){color:var(--soft)}
+.rows.two li{grid-template-columns:minmax(0,1fr) minmax(0,2.2fr)}
+.beats{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:20px 0 0;padding:0;list-style:none}
+.beats li{padding:12px 10px;background:var(--lamp);color:var(--on);font-weight:700;border-radius:4px;line-height:1.25}
+
+details{border-top:1px solid var(--line)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;padding:10px 0;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"Show";color:var(--jade);font-weight:700}
+details[open]>summary::after{content:"Hide"}
+details>div{padding-bottom:26px}
+.clips{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px;align-items:flex-start}
+.clips figure:first-child{width:min(100%,270px)}
+.clips figure:last-child{flex:1 1 420px}
+.clips figcaption{display:block;color:var(--soft)}
+
+.scores>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 18px;padding:14px 0;border-top:1px solid var(--line)}
+.bars{display:grid;gap:6px}
+.bars div{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:10px;align-items:center}
+.bars span{display:block;height:20px;border-radius:3px;background:var(--soft);color:var(--on);font-size:14px;line-height:20px;padding-left:8px;white-space:nowrap}
+.bars .p span{background:var(--lamp)}
+.bars b{font-variant-numeric:tabular-nums}
+.scores p{grid-column:2;color:var(--soft)}
+ul.ticks{margin:0;padding-left:20px}
+ul.ticks li{margin-bottom:6px;max-width:66ch}
+
+.ask{padding:24px 0;border-top:1px solid var(--line)}
+.ask>p:not(.said){color:var(--soft);margin:6px 0 14px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opts button{text-align:start;font-weight:400;background:var(--deep);border-color:var(--line);padding:14px;display:flex;flex-direction:column}
+.opts button[aria-pressed=true]{background:var(--jade);border-color:var(--jade)}
+.opts img{border-radius:3px;margin-bottom:10px}
+.opts b{font-size:17px}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.entry{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px 36px;padding:22px 0;border-top:1px solid var(--line)}
+.entry time{display:block;color:var(--jade);font-weight:700;margin-bottom:4px}
+.entry p{color:var(--soft);margin-top:6px}
+.entry .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.entry .pic img{aspect-ratio:16/10;object-fit:cover}
+
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#1a0503;color:var(--ink)}
+dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+dialog img{height:100%;object-fit:contain}
+dialog div{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:10px 16px}
+dialog p{flex:1 1 200px}
+
+@media(max-width:900px){.cards,.pairs{grid-template-columns:repeat(2,minmax(0,1fr))}.beats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){
+html{scroll-padding-top:112px}
+#tabs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:0 8px}
+#tabs a{justify-content:center;min-height:46px;padding:0 4px;gap:5px}
+.lanes a:first-child{display:block}
+.cards,.pairs,.pairs.wide,.grid,.opts,.entry{grid-template-columns:minmax(0,1fr)}
+.grid.four,.beats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.track .head{display:none}
+.track>div{grid-template-columns:repeat(6,minmax(0,1fr));padding:12px 0;row-gap:8px}
+.track a,.phase{grid-column:1/-1}
+.track a{min-height:44px}
+.phase{display:block;color:var(--soft)}
+.cell{min-height:12px;height:12px;font-size:0}
+.rows li,.rows.two li{grid-template-columns:minmax(0,1fr)}
+.rows .st,.rows .btn{justify-self:start}
+.scores>div{grid-template-columns:minmax(0,1fr)}
+.scores p{grid-column:1}
+}
+</style>
+</head>
+<body>
+<nav id="tabs" aria-label="Sections"><div class="wrap"></div></nav>
+<main></main>
+<dialog id="box" aria-label="Picture"><img alt=""><div><p></p><button type="button" data-go="-1">Previous</button><button type="button" data-go="1">Next</button><button type="button" data-go="0">Close</button></div></dialog>
+<script>
+{
+const D=/*DATA*/{};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const words={now:'Building now',next:'Next',done:'Done',wait:'Waiting'};
+const st=k=>`<span class="st ${k}">${words[k]}</span>`;
+const pic=(f,cap)=>`<button type="button" class="pic" data-full="${esc(f)}" data-cap="${esc(cap)}" aria-label="Open ${esc(cap)}"><img loading="lazy" src="${esc(f)}" alt="${esc(cap)}"></button>`;
+const fig=([f,cap])=>`<figure>${pic(f,cap)}<figcaption><p>${esc(cap)}</p></figcaption></figure>`;
+const band=(html,deep)=>`<section class="band${deep?' deep':''}"><div class="wrap">${html}</div></section>`;
+const cls=v=>v===2?'done':v===1?'now':'';
+const tracker=ds=>`<div class="track"><div class="head"><span>District</span>${D.steps.map(s=>`<span>${esc(s)}</span>`).join('')}</div>${ds.map(d=>{const doing=D.steps.filter((s,i)=>d.at[i]===1);return `<div><a href="#city-${d.id}">${esc(d.name)}<small>levels ${esc(d.levels)}</small></a>${d.at.map((v,i)=>`<span class="cell ${cls(v)}" aria-label="${esc(D.steps[i])}: ${v===2?'done':v?'now':'to do'}">${i===0&&d.shots.length?d.shots.length+' of 10':v===2?'Done':v?'Now':''}</span>`).join('')}<p class="phase">${doing.length?'Now: '+esc(doing.join(', ').toLowerCase()):d.at.some(v=>v===2)?'Mockups done. Waiting for its turn in grey':'Not started'}</p></div>`}).join('')}</div>`;
+
+const views={
+now:()=>`<header class="hero"><img src="p/2026-12-18-look-desktop-r10.jpg" alt="The game engine today: a dark rainy square with a red temple, neon signs and long reflections"><div class="wrap"><h1>Nine Dragon City <span lang="zh-Hant">九龍城</span></h1><p>We are building levels 1 to 6. This picture is from the game engine. Updated ${esc(D.updated)}.</p></div></header>`
+ +band(`<h2>Being built right now</h2><div class="lanes">${D.lanes.map(l=>`<a href="#${l.to}"><img loading="lazy" src="${esc(l.img)}" alt=""><h3>${esc(l.title)}</h3><p>${esc(l.now)}</p><p>Next: ${esc(l.next)}</p></a>`).join('')}</div>`)
+ +band(`<h2>The first six Districts</h2><p class="lead">Every District goes through the same six steps, and goes round again until it is good.</p>${tracker(D.districts)}`,1)
+ +band(`<h2>Waiting for you</h2><p class="lead">${D.asks.length?`${D.asks.length} choices, and neither holds anything up.`:'Nothing right now.'}</p><p style="margin-top:16px"><a class="btn" href="#decide">See the choices</a></p>`),
+
+play:()=>band(`<h1>Play it</h1><p class="lead">${esc(D.play.main[2])}</p><p style="margin-top:18px"><a class="btn main" href="${esc(D.play.main[0])}" target="_blank" rel="noopener">${esc(D.play.main[1])}</a></p>`,1)
+ +band(`<h2>The first ten minutes</h2><p class="lead">This is the run being built now, in order. Each part turns jade here when it passes on a phone and on a desktop.</p><ol class="beats">${D.play.beats.map(([t,s])=>`<li${s===2?' style="background:var(--jade)"':''}>${esc(t)}</li>`).join('')}</ol>`)
+ +band(`<h2>Try one part</h2><ul class="rows">${D.play.more.map(([u,t,x])=>`<li><b>${esc(t)}</b><span>${esc(x)}</span><a class="btn" href="${esc(u)}" target="_blank" rel="noopener">Open</a></li>`).join('')}</ul>`,1),
+
+city:()=>band(`<h1>The city</h1><p class="lead">A dense, stacked, roofed-over city with an undercity below and an upper city above. Each District is designed as its own place, then joined to its neighbours.</p>${tracker(D.districts)}`,1)
+ +band(`<h2>The six Districts of levels 1 to 6</h2><div class="cards">${D.districts.map(d=>`<a href="#city-${d.id}">${d.cover||d.shots.length?`<img loading="lazy" src="${esc(d.cover||(d.shots[2]||d.shots[0])[3])}" alt="">`:'<div class="blank">Mockups are coming</div>'}<h3>${esc(d.name)}</h3><p>${esc(d.idea)}</p></a>`).join('')}</div>`)
+ +band(`<h2>Why we paint over the grey</h2><p class="lead">Same camera, same walls. Slide to compare. These tests used the old generated city, and they showed two things: the painter keeps the layout, and paint can make a bad layout look good. So a District has to pass on foot before it is painted.</p><div class="pairs">${D.pairs.map(([f,n],i)=>`<div><div class="pair"><img loading="lazy" src="${f}-grey.jpg" alt="${esc(n)} in grey"><img loading="lazy" src="${f}-paint.jpg" alt="${esc(n)} painted"></div><input type="range" id="pair-${i}" min="0" max="100" value="50" aria-label="Compare grey and painted, ${esc(n)}"><b>${esc(n)}</b></div>`).join('')}</div>`,1)
+ +band(`<h2>How it all fits together</h2><p class="lead">Being worked out now: which Districts stay, how you get from one to the next, which way you face, and what you see far away. It will be a model here that you can turn and cut open. Until then, this is the old plan.</p><div class="grid one">${fig(['p/2026-12-18-section.jpg','The old plan, cut from north to south'])}</div><h3 style="margin-top:34px">The upper city stays locked, except for three small pockets</h3><ul class="rows">${D.upper.map(([a,b,c])=>`<li><b>${esc(a)}</b><span>${esc(b)}</span><span class="soft">${esc(c)}</span></li>`).join('')}</ul>`)
+ +band(`<h2>The pictures every mockup has to live up to</h2><div class="grid four">${D.bar.map(fig).join('')}</div>`,1),
+
+scenes:()=>band(`<h1>Cutscenes</h1><p class="lead">All voiced in English and played by the game itself. The first slice has four.</p>${D.scenes.map((s,i)=>`<article style="margin-top:30px"><p>${st(s.state)} <span class="soft">${esc(s.kind)}</span></p><h2 style="margin:8px 0">${esc(s.title)}</h2><p>${esc(s.text)}</p>${(s.rounds||[]).map((r,j)=>`<details${j?'':' open'} style="margin-top:${j?0:18}px"><summary><h3>${esc(r.name)}</h3></summary><div><p class="soft">${esc(r.text)}</p><div class="clips">${r.clips.map(([f,n])=>`<figure><video controls playsinline preload="none" data-src="${esc(f)}" aria-label="${esc(s.title+', '+r.name+', '+n)}"></video><figcaption>${esc(n)}, with sound</figcaption></figure>`).join('')}</div></div></details>`).join('')}</article>`).join('')}${note('note-scenes','What should change in the scenes?')}`,1)
+ +band(`<h2>The story of levels 1 to 6</h2><p class="lead">Eight quests. Each one teaches a move. Parts of the first two can be played now.</p><ul class="rows">${D.quests.map(([n,l,t])=>`<li><b>${esc(n)}</b><span>Level ${esc(l)}</span><span class="soft">${esc(t)}</span></li>`).join('')}</ul>`),
+
+game:()=>band(`<h1>The game itself</h1><p class="lead">Look, people, fights, moving and menus, with what is still wrong.</p><div style="margin-top:20px">${D.game.map((g,i)=>`<details${i<3?' open':''}><summary><h2>${esc(g.title)}</h2></summary><div><p>${esc(g.text)}</p>${g.clip?`<div class="grid one"><figure><video controls muted loop playsinline preload="none" data-src="${esc(g.clip[0])}" aria-label="${esc(g.clip[1])}"></video><figcaption><p>${esc(g.clip[1])}</p></figcaption></figure></div>`:''}${g.shots.length?`<div class="grid${g.shots.length===1?' one':''}">${g.shots.map(fig).join('')}</div>`:''}</div></details>`).join('')}</div>${note('note-game','What should change in the game?')}`,1),
+
+polish:()=>band(`<h1>Polish is the lowest score in seven of eight rooms</h1><p class="lead">The newest review of every clean room, out of 10. In Pine Hollow, animation is lower still.</p><div class="scores" style="margin-top:22px">${D.rooms.map(r=>`<div><div><h3>${esc(r[0])}</h3><span class="soft">${esc(r[1])}</span></div><div class="bars"><div><span style="width:${r[8]*10}%">Overall</span><b>${r[8].toFixed(2)}</b></div><div class="p"><span style="width:${r[7]*10}%">Polish</span><b>${r[7].toFixed(2)}</b></div></div><p>${esc(r[9])}</p></div>`).join('')}</div>`,1)
+ +band(`<h2>What goes wrong in room after room</h2><ul class="rows two">${D.faults.map(([a,b])=>`<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ul>`)
+ +band(`<h2>What ours has to pass</h2><p class="lead">Tested on a phone held both ways and on a desktop, with a picture as proof. Nothing has passed yet: the first ten minutes get tested first.</p><div style="margin-top:18px">${D.checks.map(([a,l])=>`<details><summary><h3>${esc(a)}</h3></summary><div><ul class="ticks">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></details>`).join('')}</div>`,1),
+
+decide:()=>band(`<h1>Decisions</h1><p class="lead">None of these hold up the build. The marked option is being used until you choose.</p><p class="said" data-db></p>${D.asks.map(a=>`<article class="ask" data-ask="${a.id}"><h2>${esc(a.q)}</h2><p>${esc(a.why)}</p><div class="opts">${a.opts.map(([k,t,d,img])=>`<button type="button" data-k="${k}" aria-pressed="false" disabled>${img?`<img loading="lazy" src="${esc(img)}" alt="">`:''}<b>${k}. ${esc(t)}${k===a.use?' (in use)':''}</b><span>${esc(d)}</span></button>`).join('')}</div><label class="note">Anything to add?<textarea id="ask-${a.id}" disabled></textarea></label><p class="said" role="status"></p></article>`).join('')}`,1)
+ +band(`<h2>Already decided</h2><ul class="rows two">${D.decided.map(([a,b])=>`<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ul>`),
+
+diary:()=>band(`<h1>Diary</h1><p class="lead">Everything that landed, newest first.</p><div style="margin-top:22px">${D.diary.map(([w,t,x,s])=>`<article class="entry"><div><time>${esc(w)}</time><h3>${esc(t)}</h3><p>${esc(x)}</p></div><div class="shots">${s.map(f=>pic(f,t)).join('')}</div></article>`).join('')}</div>`,1),
+};
+function note(id,q){return `<div data-note="${id}"><label class="note">${esc(q)} Anyone with the link can read this.<textarea id="${id}" disabled></textarea></label><p class="said" role="status"></p></div>`}
+const slider=(id,grey,paint,n,x)=>`<div><div class="pair"><img loading="lazy" src="${esc(grey)}" alt="${esc(n)} in grey"><img loading="lazy" src="${esc(paint)}" alt="${esc(n)} painted"></div><input type="range" id="${id}" min="0" max="100" value="50" aria-label="Compare grey and painted, ${esc(n)}"><b>${esc(n)}</b>${x||''}</div>`;
+const built=d=>d.built?band(`<h2>${esc(d.built.round)}</h2><p class="lead">${esc(d.built.text)}</p><div class="pairs wide">${d.shots.map(([k,t,,f])=>slider(`built-${d.id}-${k}`,`${d.built.from}${k.slice(0,2)}.jpg`,f,t)).join('')}</div>`):'';
+const district=(d,i)=>{const n=D.districts[(i+1)%D.districts.length];return band(`<a class="back" href="#city">Back to the city</a><h1>${esc(d.name)}</h1><p class="lead">Levels ${esc(d.levels)}. ${esc(d.idea)}</p>${d.note?`<p class="soft" style="margin-top:8px">${esc(d.note)}</p>`:''}${tracker([d])}<p style="margin-top:18px"><a class="btn" href="${esc('https://raynos.github.io/nine-dragon-clean-room/'+d.see)}" target="_blank" rel="noopener">Walk what is there today</a></p><p class="soft" style="margin-top:8px">${esc(d.seeNote||'This opens the old layout, which will be replaced.')}</p>`,1)
+ +built(d)+(d.grey?band(`<h2>${esc(d.greyTitle||'In the engine')}</h2><div class="grid one">${d.grey.map(fig).join('')}</div>`,d.built?1:0):'')
+ +band(`<h2>Mockups, round 1</h2>${d.shots.length?`<p class="said" data-db></p><div data-likes="slice-${d.id}"><div class="grid">${d.shots.map(([k,t,x,f])=>`<figure>${pic(f,t)}<figcaption><h3>${esc(t)}</h3><button type="button" data-k="${esc(k)}" data-n="${esc(t)}" aria-pressed="false" disabled>Like</button><p>${esc(x)}</p></figcaption></figure>`).join('')}</div><label class="note">What is right or wrong here? Anyone with the link can read this.<textarea id="slice-${d.id}" disabled></textarea></label><p class="said" role="status"></p></div>`:'<p class="lead">Not painted yet. Ten are on the way.</p>'}<p style="margin-top:22px"><a class="btn" href="#city-${n.id}">Next: ${esc(n.name)}</a></p>`,d.grey&&!d.built?1:0)};
+
+const tabs=[['now','Now'],['play','Play'],['city','City'],['scenes','Scenes'],['game','Game'],['polish','Polish'],['decide','Decide'],['diary','Diary']];
+$('#tabs div').innerHTML=tabs.map(([k,t])=>`<a href="#${k}">${t}${k==='decide'&&D.asks.length?`<i>${D.asks.length}</i>`:''}</a>`).join('');
+$('main').innerHTML=Object.entries(views).map(([k,f])=>`<div data-view="${k}" hidden>${f()}</div>`).join('')+D.districts.map((d,i)=>`<div data-view="city-${d.id}" hidden>${district(d,i)}</div>`).join('');
+let first=true;
+// A film loads only once its tab is open and its block unfolded, so films never hold up the pictures.
+const films=v=>$$('video[data-src]',v).forEach(x=>{if(x.closest('details:not([open])'))return;x.preload='metadata';x.src=x.dataset.src;x.removeAttribute('data-src')});
+$$('details').forEach(d=>d.addEventListener('toggle',()=>{const v=d.closest('[data-view]');if(d.open&&!v.hidden)films(v)}));
+const show=()=>{
+ const want=location.hash.slice(1),v=$$('[data-view]').find(e=>e.dataset.view===want)||$('[data-view=now]'),k=v.dataset.view;
+ $$('[data-view]').forEach(e=>{if(e!==v){e.hidden=true;$$('video',e).forEach(x=>x.pause())}});v.hidden=false;
+ films(v);
+ $$('#tabs a').forEach(a=>{const on=k.split('-')[0]===a.hash.slice(1);if(on){a.setAttribute('aria-current','page');const b=a.parentElement;b.scrollLeft=a.offsetLeft-b.clientWidth/2+a.offsetWidth/2}else a.removeAttribute('aria-current')});
+ if(!first)scrollTo(0,0);first=false;
+};
+addEventListener('hashchange',show);show();
+
+$$('.pairs input').forEach(r=>{const p=r.previousElementSibling;r.addEventListener('input',()=>p.style.setProperty('--x',r.value+'%'))});
+
+const box=$('#box');let set=[],at=0;
+const open=i=>{at=(i+set.length)%set.length;const b=set[at],im=$('img',box);im.src=b.dataset.full;im.alt=b.dataset.cap;$('p',box).textContent=b.dataset.cap;$$('[data-go]',box).forEach(x=>{if(x.dataset.go!=='0')x.hidden=set.length<2})};
+$('main').addEventListener('click',e=>{const b=e.target.closest('.pic');if(!b)return;set=$$('.pic',b.closest('[data-view]'));open(set.indexOf(b));box.showModal()});
+box.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)g.dataset.go==='0'?box.close():open(at+Number(g.dataset.go));else if(e.target===$('img',box))box.close()});
+box.addEventListener('keydown',e=>{if(e.key==='ArrowRight')open(at+1);if(e.key==='ArrowLeft')open(at-1)});
+
+// Saved answers. Every block is one document in picks: {pick,note}, {likes,note} or {note}.
+const blocks=[...$$('[data-ask]').map(el=>({id:el.dataset.ask,el,kind:'ask'})),...$$('[data-likes]').map(el=>({id:el.dataset.likes,el,kind:'likes'})),...$$('[data-note]').map(el=>({id:el.dataset.note,el,kind:'note'}))];
+const cur={},busy={},again={},timers={},tell=t=>$$('[data-db]').forEach(e=>{e.textContent=t});
+const paint=b=>{const d=cur[b.id]||{};$$('button[data-k]',b.el).forEach(x=>{const on=b.kind==='likes'?(d.likes||[]).includes(x.dataset.k):d.pick===x.dataset.k;x.setAttribute('aria-pressed',String(on));if(b.kind==='likes'){x.textContent=on?'Liked':'Like';x.setAttribute('aria-label',(on?'Liked: ':'Like ')+x.dataset.n)}});const t=$('textarea',b.el);if(document.activeElement!==t&&!timers[b.id])t.value=d.note||''};
+tell('Loading your saved answers…');
+(async()=>{
+ let db=null;try{db=await window.claude?.use?.('db')}catch{}
+ if(!db){tell('Answers can’t be saved in this view. Tell Claude in chat instead.');return}
+ const save=async b=>{
+  const id=b.id,say=t=>{$$('.said',b.el).pop().textContent=t};
+  if(busy[id]){again[id]=true;return}
+  busy[id]=true;say('Saving…');
+  const d=cur[id]||{},v={note:d.note||'',at:new Date().toISOString()};
+  if(b.kind==='ask')v.pick=d.pick||'';if(b.kind==='likes')v.likes=d.likes||[];
+  try{await db.doc('picks/'+id).set(v);say('Saved')}catch{say('Not saved. Try again, or tell Claude in chat.')}
+  busy[id]=false;if(again[id]){again[id]=false;save(b)}
+ };
+ const slow=setTimeout(()=>tell('Your saved answers are slow to load. Check your connection.'),10000);
+ let ready=false;
+ db.collection('picks').onSnapshot(snap=>{
+  clearTimeout(slow);
+  for(const d of snap.docs){const id=d.id;if(busy[id]||timers[id])continue;const v=d.data();cur[id]={pick:String(v.pick||''),note:String(v.note||''),likes:Array.isArray(v.likes)?v.likes.map(String):[]}}
+  blocks.forEach(paint);
+  if(!ready&&!snap.metadata?.fromCache){ready=true;tell('Saves as you tap.');blocks.forEach(b=>$$('button[data-k],textarea',b.el).forEach(e=>{e.disabled=false}))}
+ },()=>{clearTimeout(slow);tell('Could not load your saved answers. Tell Claude in chat instead.')});
+ blocks.forEach(b=>{
+  const get=()=>cur[b.id]=cur[b.id]?{...cur[b.id]}:{pick:'',note:'',likes:[]};
+  $$('button[data-k]',b.el).forEach(x=>x.addEventListener('click',()=>{const d=get(),k=x.dataset.k;if(b.kind==='likes')d.likes=d.likes.includes(k)?d.likes.filter(v=>v!==k):[...d.likes,k];else d.pick=d.pick===k?'':k;paint(b);save(b)}));
+  $('textarea',b.el).addEventListener('input',e=>{get().note=e.target.value;clearTimeout(timers[b.id]);timers[b.id]=setTimeout(()=>{timers[b.id]=0;save(b)},500)});
+ });
+})();
+}
+</script>
+</body>
+</html>

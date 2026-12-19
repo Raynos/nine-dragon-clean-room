@@ -16,6 +16,8 @@ export class PageSound {
   readonly shelf: Shelf;
   /** lines said outside a scene: teller.say('seven.weather', mouth) */
   readonly teller: Teller;
+  /** what the street says (town/talk.ts keeps its time) */
+  readonly street: Teller;
   /** how hard it rains on the city, 0 to 1: the weather's to say */
   wet: number;
   readonly place: Listener | null;
@@ -26,6 +28,7 @@ export class PageSound {
     listenToPage(this.audio, document, window);
     this.shelf = new Shelf(files, unpack, tier);
     this.teller = new Teller(this.shelf);
+    this.street = new Teller(this.shelf, 0, 'street');
     this.wet = Math.min(1, Math.max(0, Number(q.get('rain') ?? 0.7) || 0));
     this.place = city ? new Listener(city.where, (x, y, z, dx, dy, dz, max) => city.phys.cast(x, y, z, dx, dy, dz, max)?.t ?? null) : null;
   }
@@ -45,7 +48,7 @@ export class PageSound {
     }
     if (running) teller.tick(dt);
     audio.setListener(eye, { x: -Math.sin(yaw), y: 0, z: -Math.cos(yaw) });
-    audio.speech([...also, ...teller.speaking()], running);
+    audio.speech([...also, ...teller.speaking(), ...this.street.speaking()], running);
     audio.update(dt);
   }
 }

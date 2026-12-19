@@ -25,6 +25,11 @@ export interface PatchSpec {
   pinRows?: number;
   /** Weight of air drag, 1/s. */
   drag: number;
+  /**
+   * Limbs under the cloth that it rides on where they push it outward: a thigh under a skirt. `w` is a weight
+   * per particle; `at` is the limb's joint and `end` the height of its far end (the knee), at rest in person space.
+   */
+  ride?: { bone: number; w: Float32Array; at: Vector3; end: number }[];
 }
 
 /** A capsule between two points, moved by its owner every step. */
@@ -38,14 +43,21 @@ const _qy = new Quaternion(), _y = new Vector3(0, 1, 0);
 export class Patch {
   readonly n: number;
   readonly pos: Float32Array; readonly prev: Float32Array; readonly goal: Float32Array; readonly nrm: Float32Array;
+  /** The goal at the last step taken, and the goal of the part-step being taken now (between that one and `goal`). */
+  readonly goal0: Float32Array; readonly gs: Float32Array;
+  /** Where the bone is and which way it faces on the ground, now and at the last step taken. */
+  yaw = 0; readonly at = new Vector3(); yaw0 = 0; readonly at0 = new Vector3();
   /** Rest offsets from the bone, in the bone's rest frame. */
   readonly local: Float32Array;
   readonly lenU: Float32Array; readonly lenV: Float32Array; readonly lenTop: Float32Array;
+  private readonly rest0 = new Vector3();
   constructor(readonly spec: PatchSpec, boneRestPos: Vector3, boneRestQ: Quaternion) {
+    this.rest0.copy(boneRestPos);
     const { cols, rows, rest } = spec;
     this.n = cols * rows;
     this.pos = new Float32Array(this.n * 3); this.prev = new Float32Array(this.n * 3);
     this.goal = new Float32Array(this.n * 3); this.nrm = new Float32Array(this.n * 3);
+    this.goal0 = new Float32Array(this.n * 3); this.gs = new Float32Array(this.n * 3);
     this.local = new Float32Array(this.n * 3);
     this.lenU = new Float32Array(this.n); this.lenV = new Float32Array(this.n); this.lenTop = new Float32Array(this.n);
     const inv = boneRestQ.clone().invert();
@@ -63,11 +75,12 @@ export class Patch {
   }
 
   /** Where the rest shape is now. Lower rows lean on the yaw alone, so they hang. */
-  setGoals(f: Frame) {
+  setGoals(f: Frame, frameOf?: (bone: number) => Frame) {
     const { cols, rows, hang } = this.spec, L = this.local, G = this.goal;
     // yaw of the bone: where its forward lands on the ground plane
     _d.set(0, 0, 1).applyQuaternion(f.q);
-    _qy.setFromAxisAngle(_y, Math.atan2(_d.x, _d.z));
+    this.yaw = Math.atan2(_d.x, _d.z); this.at.copy(f.pos);
+    _qy.setFromAxisAngle(_y, this.yaw);
     for (let r = 0; r < rows; r++) {
       const h = hang[r];
       for (let c = 0; c < cols; c++) {
@@ -78,61 +91,118 @@ export class Patch {
         G[i] = _g.x + f.pos.x; G[i + 1] = _g.y + f.pos.y; G[i + 2] = _g.z + f.pos.z;
       }
     }
+    // A limb under the cloth takes the cut with it, but only outward: a thigh coming forward lifts the front of
+    // a skirt and leaves the back hanging. Below the limb's end the cloth hangs from that end.
+    if (this.spec.ride && frameOf) {
+      const R = this.spec.rest, n = this.n;
+      for (const rd of this.spec.ride) {
+        const fl = frameOf(rd.bone);
+        for (let k = 0; k < n; k++) {
+          const w = rd.w[k];
+          if (w <= 0) continue;
+          const i = k * 3, y = Math.max(R[i + 1], rd.end);
+          _u.set(R[i] - rd.at.x, y - rd.at.y, R[i + 2] - rd.at.z).applyQuaternion(fl.q).add(fl.pos);
+          _v.set(R[i] - this.rest0.x, y - this.rest0.y, R[i + 2] - this.rest0.z).applyQuaternion(f.q).add(f.pos);
+          _u.sub(_v);
+          const d = _u.length();
+          if (d < 1e-4) continue;
+          _n.set(R[i], 0, R[i + 2] + 0.02).normalize().applyQuaternion(f.q);
+          const o = Math.min(1, Math.max(0, (_u.dot(_n) / d + 0.7) / 1.0)), gate = o * o * (3 - 2 * o);
+          G[i] += _u.x * w * gate; G[i + 1] += _u.y * w * gate; G[i + 2] += _u.z * w * gate;
+        }
+      }
+    }
   }
 
-  reset() { this.pos.set(this.goal); this.prev.set(this.goal); }
+  reset() { this.pos.set(this.goal); this.prev.set(this.goal); this.taken(); }
+  /** A step has been taken up to `goal`: the next one starts from here. */
+  taken() { this.goal0.set(this.goal); this.yaw0 = this.yaw; this.at0.copy(this.at); }
 
-  step(dt: number, wind: Vector3, caps: Capsule[], floorY: number) {
-    const { cols, rows, hold, reach, skin, drag } = this.spec, pin = this.spec.pinRows ?? 1;
-    const P = this.pos, O = this.prev, G = this.goal, N = this.nrm;
-    const g = -9.8 * dt * dt, k = Math.min(1, drag * dt);
-    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-      const i = (r * cols + c) * 3;
-      if (r < pin) { O[i] = P[i]; O[i + 1] = P[i + 1]; O[i + 2] = P[i + 2]; P[i] = G[i]; P[i + 1] = G[i + 1]; P[i + 2] = G[i + 2]; continue; }
-      let vx = P[i] - O[i], vy = P[i + 1] - O[i + 1], vz = P[i + 2] - O[i + 2];
-      // air: the cloth is dragged toward the wind, mostly across its face
-      const rx = wind.x * dt - vx, ry = wind.y * dt - vy, rz = wind.z * dt - vz;
-      const dn = rx * N[i] + ry * N[i + 1] + rz * N[i + 2];
-      vx += (rx * 0.25 + N[i] * dn * 0.75) * k; vy += (ry * 0.25 + N[i + 1] * dn * 0.75) * k; vz += (rz * 0.25 + N[i + 2] * dn * 0.75) * k;
-      O[i] = P[i]; O[i + 1] = P[i + 1]; O[i + 2] = P[i + 2];
-      const h = hold[r];
-      P[i] += vx * 0.985 + (G[i] - P[i]) * h; P[i + 1] += vy * 0.985 + g + (G[i + 1] - P[i + 1]) * h; P[i + 2] += vz * 0.985 + (G[i + 2] - P[i + 2]) * h;
+  /**
+   * Take the cloth some of the way with its bone: turned by `dyaw` about the bone and moved by (dx, dy, dz).
+   * A body that spins on its heel or bolts would otherwise leave its coat behind and then drag it through itself.
+   */
+  carry(dyaw: number, dx: number, dy: number, dz: number) {
+    const P = this.pos, O = this.prev, c = Math.cos(dyaw), s = Math.sin(dyaw), ax = this.at.x, az = this.at.z;
+    for (let i = (this.spec.pinRows ?? 1) * this.spec.cols * 3; i < this.n * 3; i += 3) {
+      for (const A of [P, O]) {
+        const x = A[i] - ax, z = A[i + 2] - az;
+        A[i] = ax + x * c + z * s + dx; A[i + 1] += dy; A[i + 2] = az - x * s + z * c + dz;
+      }
     }
-    for (let it = 0; it < 2; it++) {
+  }
+
+  /**
+   * One part-step of dt seconds. `u` says how far this part-step is from the last full step (0) to the frame
+   * being drawn (1): the pinned row and the pull toward the cut are placed there, so nothing jumps.
+   */
+  step(dt: number, wind: Vector3, caps: Capsule[], floorY: number, u = 1, passes = ClothSim.PASSES) {
+    const { cols, rows, hold, reach, skin, drag } = this.spec, pin = this.spec.pinRows ?? 1;
+    const P = this.pos, O = this.prev, G = this.gs, G0 = this.goal0, G1 = this.goal, N = this.nrm;
+    for (let i = 0; i < this.n * 3; i++) G[i] = G0[i] + (G1[i] - G0[i]) * u;
+    const part = dt / ClothSim.STEP, keep = Math.pow(0.985, part), far = 0.25 * part;
+    const g = -9.8 * dt * dt, k = Math.min(1, drag * dt);
+    for (let r = 0; r < rows; r++) {
+      const h = 1 - Math.pow(1 - hold[r], part);
+      for (let c = 0; c < cols; c++) {
+        const i = (r * cols + c) * 3;
+        if (r < pin) { O[i] = P[i]; O[i + 1] = P[i + 1]; O[i + 2] = P[i + 2]; P[i] = G[i]; P[i + 1] = G[i + 1]; P[i + 2] = G[i + 2]; continue; }
+        let vx = P[i] - O[i], vy = P[i + 1] - O[i + 1], vz = P[i + 2] - O[i + 2];
+        // air: the cloth is dragged toward the wind, mostly across its face
+        const rx = wind.x * dt - vx, ry = wind.y * dt - vy, rz = wind.z * dt - vz;
+        const dn = rx * N[i] + ry * N[i + 1] + rz * N[i + 2];
+        vx += (rx * 0.25 + N[i] * dn * 0.75) * k; vy += (ry * 0.25 + N[i + 1] * dn * 0.75) * k; vz += (rz * 0.25 + N[i + 2] * dn * 0.75) * k;
+        O[i] = P[i]; O[i + 1] = P[i + 1]; O[i + 2] = P[i + 2];
+        P[i] += vx * keep + (G[i] - P[i]) * h; P[i + 1] += vy * keep + g + (G[i + 1] - P[i + 1]) * h; P[i + 2] += vz * keep + (G[i + 2] - P[i + 2]) * h;
+        // never further from its cut than the row allows. Done first, so the body and the cloth's own length have the last word.
+        const dx = P[i] - G[i], dy = P[i + 1] - G[i + 1], dz = P[i + 2] - G[i + 2], d = Math.hypot(dx, dy, dz);
+        if (d > reach[r]) { const s = reach[r] / d; P[i] = G[i] + dx * s; P[i + 1] = G[i + 1] + dy * s; P[i + 2] = G[i + 2] + dz * s; }
+      }
+    }
+    this.relax(caps, floorY, passes);
+    for (let i = pin * cols * 3; i < this.n * 3; i += 3) {
+      // a particle that still moved too far this step has lost its speed
+      const dx = P[i] - O[i], dy = P[i + 1] - O[i + 1], dz = P[i + 2] - O[i + 2], d = Math.hypot(dx, dy, dz);
+      if (d > far) { const s = far / d; O[i] = P[i] - dx * s; O[i + 1] = P[i + 1] - dy * s; O[i + 2] = P[i + 2] - dz * s; }
+    }
+    this.normals();
+  }
+
+  /** Length, then the body, a few times over: a knee under the cloth lifts it, and the cloth gives by sliding, not by stretching. */
+  relax(caps: Capsule[], floorY: number, times: number) {
+    const { cols, rows, skin } = this.spec, pin = this.spec.pinRows ?? 1, P = this.pos;
+    // The body has the last word, but only half of it: where a knee comes up to the belt there is no room for
+    // both, and a little of each (a few millimetres in, a little long) shows less than all of either.
+    for (let it = 0; it <= times; it++) {
+      const push = it === times ? ClothSim.LAST : 1;
+      for (let r = pin; r < rows; r++) for (let c = 0; c < cols; c++) {
+        const i = (r * cols + c) * 3;
+        for (const cp of caps) {
+          if (!(cp.group & this.spec.collide)) continue;
+          _d.subVectors(cp.b, cp.a);
+          const ll = _d.lengthSq();
+          let w = ll > 0 ? ((P[i] - cp.a.x) * _d.x + (P[i + 1] - cp.a.y) * _d.y + (P[i + 2] - cp.a.z) * _d.z) / ll : 0;
+          w = w < 0 ? 0 : w > 1 ? 1 : w;
+          const qx = P[i] - (cp.a.x + _d.x * w), qy = P[i + 1] - (cp.a.y + _d.y * w), qz = P[i + 2] - (cp.a.z + _d.z * w);
+          const q2 = qx * qx + qy * qy + qz * qz, rr = cp.r + skin;
+          if (q2 < rr * rr && q2 > 1e-10) { const s = (rr / Math.sqrt(q2) - 1) * push; P[i] += qx * s; P[i + 1] += qy * s; P[i + 2] += qz * s; }
+        }
+        if (P[i + 1] < floorY + skin) P[i + 1] = floorY + skin;
+      }
+      if (it === times) break;
       for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
         const i = r * cols + c;
         if (r + 1 < rows) this.link(i, i + cols, this.lenV[i], r < pin, r + 1 < pin, 1);
-        if (c + 1 < cols) this.link(i, i + 1, this.lenU[i], r < pin, r < pin, 0.6);
+        if (c + 1 < cols) this.link(i, i + 1, this.lenU[i], r < pin, r < pin, 0.8);
+      }
+      for (let r = pin; r < rows; r++) for (let c = 0; c < cols; c++) {
+        const i = (r * cols + c) * 3, t = ((pin - 1) * cols + c) * 3;
+        // never longer than the cloth from its pinned top
+        const dx = P[i] - P[t], dy = P[i + 1] - P[t + 1], dz = P[i + 2] - P[t + 2], d = Math.hypot(dx, dy, dz);
+        const max = (this.lenTop[r * cols + c] - this.lenTop[(pin - 1) * cols + c]) * 1.03;
+        if (d > max) { const s = max / d; P[i] = P[t] + dx * s; P[i + 1] = P[t + 1] + dy * s; P[i + 2] = P[t + 2] + dz * s; }
       }
     }
-    for (let r = pin; r < rows; r++) for (let c = 0; c < cols; c++) {
-      const i = (r * cols + c) * 3, t = ((pin - 1) * cols + c) * 3;
-      // never longer than the cloth from its pinned top
-      let dx = P[i] - P[t], dy = P[i + 1] - P[t + 1], dz = P[i + 2] - P[t + 2];
-      let d = Math.hypot(dx, dy, dz);
-      const max = (this.lenTop[r * cols + c] - this.lenTop[(pin - 1) * cols + c]) * 1.03;
-      if (d > max) { const s = max / d; P[i] = P[t] + dx * s; P[i + 1] = P[t + 1] + dy * s; P[i + 2] = P[t + 2] + dz * s; }
-      // nor further from its cut than the row allows
-      dx = P[i] - G[i]; dy = P[i + 1] - G[i + 1]; dz = P[i + 2] - G[i + 2];
-      d = Math.hypot(dx, dy, dz);
-      if (d > reach[r]) { const s = reach[r] / d; P[i] = G[i] + dx * s; P[i + 1] = G[i + 1] + dy * s; P[i + 2] = G[i + 2] + dz * s; }
-      for (const cp of caps) {
-        if (!(cp.group & this.spec.collide)) continue;
-        _d.subVectors(cp.b, cp.a);
-        const ll = _d.lengthSq();
-        let u = ll > 0 ? ((P[i] - cp.a.x) * _d.x + (P[i + 1] - cp.a.y) * _d.y + (P[i + 2] - cp.a.z) * _d.z) / ll : 0;
-        u = u < 0 ? 0 : u > 1 ? 1 : u;
-        const qx = P[i] - (cp.a.x + _d.x * u), qy = P[i + 1] - (cp.a.y + _d.y * u), qz = P[i + 2] - (cp.a.z + _d.z * u);
-        const q2 = qx * qx + qy * qy + qz * qz, rr = cp.r + skin;
-        if (q2 < rr * rr && q2 > 1e-10) { const s = rr / Math.sqrt(q2) - 1; P[i] += qx * s; P[i + 1] += qy * s; P[i + 2] += qz * s; }
-      }
-      if (P[i + 1] < floorY + skin) P[i + 1] = floorY + skin;
-      // a particle that still moved too far this step has lost its speed
-      dx = P[i] - O[i]; dy = P[i + 1] - O[i + 1]; dz = P[i + 2] - O[i + 2];
-      d = Math.hypot(dx, dy, dz);
-      if (d > 0.25) { const s = 0.25 / d; O[i] = P[i] - dx * s; O[i + 1] = P[i + 1] - dy * s; O[i + 2] = P[i + 2] - dz * s; }
-    }
-    this.normals();
   }
 
   private link(a: number, b: number, rest: number, pa: boolean, pb: boolean, stiff: number) {
@@ -170,6 +240,17 @@ export class ClothSim {
   private acc = 0;
   private started = false;
   static readonly STEP = 1 / 60;
+  /** Parts each step is taken in. */
+  static PARTS = 2;
+  /** How much of the bone's turn and of its travel the cloth is simply given, 0..1. The rest it has to be pulled through. */
+  static CARRY_TURN = 0.85; static CARRY_MOVE = 0.25;
+  /** How far the last pass moves cloth out of the body, 0..1. */
+  static LAST = 0.5;
+  /** Passes of length and body in each part-step. */
+  static PASSES = 4;
+  /** This person's own: fewer for a face in the crowd. */
+  parts = ClothSim.PARTS; passes = ClothSim.PASSES;
+  private capNow = new Float32Array(0); private cap0 = new Float32Array(0);
 
   add(spec: PatchSpec, boneRestPos: Vector3, boneRestQ: Quaternion): Patch {
     const p = new Patch(spec, boneRestPos, boneRestQ);
@@ -182,18 +263,41 @@ export class ClothSim {
    * Returns the number of steps taken.
    */
   update(dt: number, frameOf: (bone: number) => Frame, wind: Vector3, floorY: number, reset = false): number {
-    for (const p of this.patches) p.setGoals(frameOf(p.spec.bone));
+    for (const p of this.patches) p.setGoals(frameOf(p.spec.bone), frameOf);
+    const C = this.caps;
+    if (this.capNow.length !== C.length * 6) { this.capNow = new Float32Array(C.length * 6); this.cap0 = new Float32Array(C.length * 6); reset = true; }
+    const now = this.capNow, was = this.cap0;
+    for (let i = 0; i < C.length; i++) { const c = C[i]; now.set([c.a.x, c.a.y, c.a.z, c.b.x, c.b.y, c.b.z], i * 6); }
     if (!this.started || reset) {
-      for (const p of this.patches) { p.reset(); p.normals(); }
+      // set down in its cut, then let out of whatever the body is doing under it
+      for (const p of this.patches) { p.reset(); p.relax(C, floorY, 8); p.prev.set(p.pos); p.normals(); }
+      was.set(now);
       this.started = true; this.acc = 0;
       return 0;
     }
     this.acc = Math.min(this.acc + dt, ClothSim.STEP * 3);
     let n = 0;
-    while (this.acc >= ClothSim.STEP - 1e-6) {
-      for (const p of this.patches) p.step(ClothSim.STEP, wind, this.caps, floorY);
-      this.acc -= ClothSim.STEP; n++;
+    while (this.acc >= ClothSim.STEP - 1e-6) { this.acc -= ClothSim.STEP; n++; }
+    if (!n) return 0;
+    // Each 1/60 s is taken in parts, with the bones and the body's capsules moved a part of the way each time:
+    // a leg at a sprint crosses its own width in 1/60 s, and would pass through cloth that only looked once.
+    const parts = n * this.parts, h = ClothSim.STEP / this.parts;
+    for (let j = 1; j <= parts; j++) {
+      const u = j / parts;
+      for (let i = 0; i < C.length; i++) {
+        const c = C[i], k = i * 6;
+        c.a.set(was[k] + (now[k] - was[k]) * u, was[k + 1] + (now[k + 1] - was[k + 1]) * u, was[k + 2] + (now[k + 2] - was[k + 2]) * u);
+        c.b.set(was[k + 3] + (now[k + 3] - was[k + 3]) * u, was[k + 4] + (now[k + 4] - was[k + 4]) * u, was[k + 5] + (now[k + 5] - was[k + 5]) * u);
+      }
+      for (const p of this.patches) {
+        let dy = p.yaw - p.yaw0; dy -= Math.round(dy / (2 * Math.PI)) * 2 * Math.PI;
+        const m = ClothSim.CARRY_MOVE / parts;
+        p.carry((dy * ClothSim.CARRY_TURN) / parts, (p.at.x - p.at0.x) * m, (p.at.y - p.at0.y) * m, (p.at.z - p.at0.z) * m);
+        p.step(h, wind, C, floorY, u, this.passes);
+      }
     }
+    for (const p of this.patches) p.taken();
+    was.set(now);
     return n;
   }
 }

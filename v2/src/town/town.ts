@@ -1,0 +1,133 @@
+// The life of the street, in three calls: make it with the page, tick it with the game, draw it with the frame. It plans
+// its people in a worker once the city stands, so nothing waits for it.
+import type * as THREE from 'three/webgpu';
+import type { PageSound } from '../audio/page';
+import type { Vec } from '../core/hook';
+import type { Physics } from '../core/physics';
+import type { Rides } from '../core/rides';
+import { Rng } from '../core/rng';
+import type { FacePose } from '../hero/anim/face';
+import { M } from '../metrics';
+import type { Said } from '../scene/player';
+import { Crowd, type Ball, type Feel } from './crowd';
+import { STALL } from './ground';
+import { LIFE, type Activity } from './life';
+import { ARRIVING, STATIONS } from './lines';
+import type { TownPlan } from './plan';
+import { StreetTalk } from './talk';
+import { TownView, type Figure } from './view';
+
+export interface TownParts { scene: THREE.Scene; phys: Physics; tier: { name: 'phone' | 'desktop' }; sound: PageSound; rides?: Rides; /** is the city there, at this point? */ ready(p: Vec): boolean }
+export interface TownNow {
+  hero: Vec; vel: Vec;
+  /** on their feet, or on a ride */
+  grounded: boolean;
+  /** foes awake: people run from them */
+  danger?: readonly Ball[];
+  /** nobody stops here: quest people, a goal, a shop */
+  keep?: readonly Ball[];
+  /** the story speaks, or a choice is open: the street says nothing */
+  hush?: boolean;
+  /** is this quest finished? What people talk about follows it */
+  done?(quest: string): boolean;
+}
+/** falling faster than this (m/s) and higher than that over people makes them look up */
+const FALLS = 13, OVER = 5;
+/** a station is heard from this far off (m), and says that a train comes when it is this near */
+const STATION = 38, COMES = 70;
+
+export class Town {
+  readonly crowd = new Crowd();
+  readonly view: TownView;
+  readonly talk: StreetTalk;
+  /** what the planner took (ms), and what the last tick did */
+  planned = 0; tickMs = 0;
+  private started = false;
+  private readonly hearts: { at: Vec; sound: Activity['sound']; next: number }[] = [];
+  private readonly rng = new Rng('town');
+  private clock = 0;
+  private stared = -10;
+  private fought = 0;
+  private hero: Vec = { x: 0, y: 0, z: 0 };
+  private came = '';
+
+  constructor(private readonly w: TownParts) {
+    this.view = new TownView(w.scene, w.tier.name);
+    this.talk = new StreetTalk(w.sound.street);
+  }
+  private start(): void {
+    this.started = true;
+    const worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' }), from = performance.now();
+    worker.onmessage = ({ data }: MessageEvent<TownPlan | null>) => { if (data) this.add(data); else { this.planned = performance.now() - from; worker.terminate(); } };
+    // a street with nobody in it is still a street
+    worker.onerror = (e) => { console.warn(`the town has no people: ${e.message}`); worker.terminate(); };
+  }
+  add(p: TownPlan): void {
+    this.crowd.add(p);
+    this.view.stalls(p.stalls);
+    // one block from the back to the counter's front: nowhere behind it to be stuck
+    this.w.phys.addStatic(p.stalls.map((s) => ({ x: s.x + (Math.sin(s.face) * STALL.deep) / 2, y: s.y + STALL.high / 2, z: s.z + (Math.cos(s.face) * STALL.deep) / 2, hx: STALL.long / 2, hy: STALL.high / 2, hz: STALL.deep / 2, rot: { x: 0, y: Math.sin(s.face / 2), z: 0, w: Math.cos(s.face / 2) } })));
+    const life = LIFE[p.district];
+    if (p.heart && life) this.hearts.push({ at: p.heart, sound: life.activity.sound, next: 4 });
+  }
+
+  /** once a tick of the game, after the hero's own */
+  tick(n: TownNow): void {
+    const from = performance.now(), { w, crowd, talk } = this, danger = n.danger ?? [], rain = w.sound.wet;
+    if (!this.started) this.start();
+    this.clock += M.tick;
+    this.hero = n.hero;
+    crowd.tick(M.tick, { hero: n.hero, vel: n.vel, rain, danger, keep: n.keep ?? [], ready: w.ready, feel: this.feel });
+
+    // ---- somebody falls out of the sky
+    if (!n.grounded && n.vel.y < -FALLS && this.clock - this.stared > 5) {
+      const under = [...crowd.awake].some((a) => a.pos.y < n.hero.y - OVER && Math.hypot(a.pos.x - n.hero.x, a.pos.z - n.hero.z) < 25);
+      if (under) { this.stared = this.clock; crowd.notice(n.hero); talk.tell('falling'); }
+    }
+    // ---- a fight begins near by, and is over
+    const near = danger.some((b) => Math.hypot(b.x - n.hero.x, b.y - n.hero.y, b.z - n.hero.z) < 30);
+    if (near && this.fought <= 0) talk.tell('fight');
+    if (near) this.fought = 4; else if (this.fought > 0 && (this.fought -= M.tick) <= 0) talk.tell('after-fight');
+
+    this.trains(n);
+    talk.tick(M.tick, crowd.awake, { hero: n.hero, rain, done: n.done ?? (() => false), hush: !!n.hush });
+    for (const h of this.hearts) if (this.clock > h.next) {
+      h.next = this.clock + h.sound.every * this.rng.range(0.6, 1.4);
+      if (Math.hypot(h.at.x - n.hero.x, h.at.y - n.hero.y, h.at.z - n.hero.z) < h.sound.reach) w.sound.audio.play(h.sound.id, { pos: { ...h.at, y: h.at.y + 2 }, volume: h.sound.volume, pitch: h.sound.pitch, spread: 0.2 });
+    }
+    this.tickMs = performance.now() - from;
+  }
+  /** something else falls, or breaks, or goes up in the air: people near look at it */
+  notice(p: Vec): void { this.crowd.notice(p); this.talk.tell('falling'); }
+
+  /** once a frame. `yours`: people who are not the street's; they get a body before anybody */
+  draw(dt: number, eye: Vec, yours: readonly Figure[] = []): void {
+    const { talk, w } = this, face: FacePose = {}, loud = talk.speaker ? w.sound.street.mouth(face, w.sound.audio.latency) : 0;
+    this.view.draw(dt, eye, this.crowd.awake, yours, { speaker: talk.speaker, party: talk.party, face: talk.speaker ? face : null, loud });
+  }
+  said(): Said[] { return this.talk.said(this.hero); }
+
+  /** the stop nearest the hero says what comes, and what has come */
+  private trains(n: TownNow): void {
+    for (const r of this.w.rides?.rides ?? []) {
+      const i = r.at ?? r.to;
+      if (r.spec.kind !== 'rail' || i === null) continue;
+      const stop = r.spec.stops[i], id = STATIONS[stationOf(r.spec.id, stop.id)];
+      if (!id || Math.hypot(stop.at.x - n.hero.x, stop.at.y - n.hero.y, stop.at.z - n.hero.z) > STATION) continue;
+      const car = r.cars[0].pose, key = `${r.spec.id}/${i}/${r.at === null ? 'comes' : 'here'}`;
+      if (key === this.came || (r.at === null && Math.hypot(car.x - stop.at.x, car.y - stop.at.y, car.z - stop.at.z) > COMES)) continue;
+      // (one that stood there all the time has nothing to say)
+      const news = r.at === null || this.came === key.replace(/here$/, 'comes');
+      this.came = key;
+      if (!n.hush && news) this.talk.announce(r.at === null ? ARRIVING : id, stop.at);
+    }
+  }
+  /** ground to step aside onto: no wall on the way, and no step up or down */
+  private readonly feel: Feel = (a, x, z) => {
+    const { phys } = this.w, dx = x - a.x, dz = z - a.z, l = Math.hypot(dx, dz);
+    if (l > 0.01 && phys.cast(a.x, a.y + 0.9, a.z, dx / l, 0, dz / l, l + 0.3)) return null;
+    const down = phys.cast(x, a.y + 1, z, 0, -1, 0, 1.6);
+    return down && down.ny > 0.7 ? a.y + 1 - down.t : null;
+  };
+}
+const stationOf = (ride: string, name: string): string => `${ride}/${name.toLowerCase().replace(/ /g, '-')}`;
