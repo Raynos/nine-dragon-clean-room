@@ -119,7 +119,26 @@ reports are in.
   and the hook as a weapon, on a grey arena at `/v2/?arena=1` (add
   `&bot=1` to watch). Keyboard and mouse only. No person has judged
   the feel, and the hero often hides the foe in front of him.
-- Running: plan fixes, then the greybox generator (Opus); the voice,
+- **Look kit merged** (`9e9a8ac`): `v2/src/look/`, `docs/LOOK.md`, a
+  proof corner of the arrival square in `v2/look/`, six rounds in. The
+  mockup still wins on layered form, light contrast, carved detail and
+  people. Phone link: the spike's address with `/look/?tier=phone`.
+  Mist is asked on the progress page; thin is built meanwhile.
+- **Courier and cutscene plan merged** (`8cffbee`): `v2/src/hero/`
+  with an acting face rig, and `docs/v2/CUTSCENES.md`, accepted by the
+  lead. Scene 3 (Ma and the plumb line) plays in Dragon Vein: she has
+  come up from the Pump Cathedral to look at a fresh crack. Asked on
+  the progress page: would Jake act lines to a camera. Until he says
+  yes, faces are animated by hand and nothing is downloaded.
+- **Dressing hand-over merged** (`179a433`): `v2/src/world/dress.ts`
+  gives the look kit each cell's solids, sky openings, walls and slots.
+- **Greybox merged** (`1ee0270`): the whole city at `/v2/?city=1`
+  (`&at=<district id>`, `&story=`), built in a worker and streamed by
+  cell. Walked by script on WebGPU and WebGL2 at phone size. No rides
+  or solid story doors yet, and the no-traps test on real colliders is
+  not written, so nothing is called climbable yet.
+- Running: station straights, design gaps, rides in the city and the
+  no-traps test, then first-slice massing (Opus); the voice,
   mouth-timing and scene engine (Opus); fight buttons, melee camera
   and difficulty (Opus); the look kit (Fable); the Courier, the face
   rig and the cutscene plan (Fable). Next: the arrival square inside the greybox.

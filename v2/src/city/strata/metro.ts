@@ -30,7 +30,7 @@ export const METRO: readonly District[] = [
       G.street('signal-lane', 'Signal lane', 3.5, [[84, 92, -156], [110, 88, -148], [140, 86, -130]]),
     ],
     places: [
-      G.place('market-hall', 'Platform market', 84, 14, [[92, -84], [118, -84], [122, -62], [94, -60]]),
+      G.place('market-hall', 'Platform market', 84, 24, [[92, -84], [118, -84], [122, -62], [94, -60]]),
     ],
     landmark: mark('station-clock', 'The station clock, stopped at 9:40', [96, 95, -88], [box(94, 98, -89, -87, 92, 98)]),
     machine: { name: 'Dead escalators; a lift station', at: [57, 80, -32] },
