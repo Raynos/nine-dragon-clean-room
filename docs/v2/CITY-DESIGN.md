@@ -7,10 +7,36 @@ paint the whole city; nobody plays it from outside.
 
 ## What we are making
 
-A dense, stacked, roofed-over city with an undercity and an upper city.
-It is not open to the sky. Each District is a beautiful place of its
-own, with a few mini zones stacked inside it, and the Districts fit
-together.
+A dense, stacked, hyper-vertical city with an undercity and an upper
+city. Each District is a beautiful place of its own, with a few mini
+zones stacked inside it, and the Districts fit together. It is daytime.
+
+## Light by height
+
+Jake, 2026-12-18: "we can't have it be so dark"; "more open and light at
+level 250m, and then even more open and light as you go up"; "only the
+under city should be so dark". This replaces "always night" and "not
+open to the sky" everywhere, in V2-PLAN.md too.
+
+| Height    | Light                              | Ground | Sky in |
+|           |                                    | in sun | view   |
+|-----------|------------------------------------|--------|--------|
+| 300-500 m | Full sun, separate towers, gardens,| 60%    | 50%    |
+|           | sky bridges, cloud below           |        |        |
+| 240-300 m | Open and sunny; the game starts    | 40%    | 30%    |
+|           | here; long views down canyons      |        |        |
+| 150-240 m | Lived-in shade; daylight falls     | some   | always |
+|           | down wide courts and shafts        |        | some   |
+| 0-150 m   | Dark: lamps, neon, wet stone       | under  | under  |
+|           |                                    | 2%     | 2%     |
+
+- Density lives in the walls, the layers and the crowds, not in a lid.
+- Colour: vermilion, jade, cream tile, sky blue, bright washing and
+  awnings, plants on every balcony. Never brown all over.
+- Full of life and action: thirty people in sight in a heart, three
+  things moving far off, and something happening every minute.
+- The bar is Signal Dunes and Pine Hollow for polish, and the Cyberpunk
+  2077 trailers for energy.
 
 ## The loop
 
@@ -37,7 +63,7 @@ Then the Districts are joined. Links between them are fixed forward.
 
 From the audit of 2026-12-18. First its plan and section are drawn, and
 its joins to its neighbours are fixed (place, height, width, view). Its
-mini zones share one big room where they can. Judge it in night light.
+mini zones share one big room where they can. Judge it in daylight.
 
 1. **Stranger:** after three minutes, four of five point to the heart and
    both ways out, within 45 degrees.
@@ -47,7 +73,8 @@ mini zones share one big room where they can. Judge it in night light.
    over 20 degrees.
 4. **Stack:** three walkable levels in sight from the heart, each within
    40 seconds.
-5. **Roof:** sky under 5% of any of 12 fixed frames.
+5. **Light:** the two numbers for its height in the table above, from
+   sun rays cast at the heart and 12 fixed frames.
 6. **Purpose:** each mini zone has its own activity; never 50 m with
    nothing to do; side ways pay off and loop back.
 7. **Difference:** strangers sort 24 plain grey frames by District, 80%
