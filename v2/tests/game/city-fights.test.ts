@@ -130,7 +130,7 @@ describe('a fight in the street', () => {
     expect(won).toBeGreaterThanOrEqual(4);
   }, 120000);
 
-  it.each([['up out of their reach', 'through-tower-station:platform'], ['into the next District', 'dragon-gate-square:upper-street']])('ends when the hero gets away %s: the foes go home, whole', async (_, to) => {
+  it.each([['up out of their reach', 'through-tower-station:platform'], ['into the next District', 'dragon-gate-square:upper-street']])('ends when the hero gets away %s: the foes a quest sent go home, and what was done to them stays done', async (_, to) => {
     const r = await play('through-tower-station:toll-yard', 1);
     r.run(0.5);
     const foes = [...r.fight.dens.of('through-tower-station:toll-yard')], nav = r.dens.nav('through-tower-station');
@@ -142,7 +142,7 @@ describe('a fight in the street', () => {
     let off = 0;
     expect(r.run(40, () => { for (const f of foes) if (f.grounded && !nav.nearest(f.pos, 1)) off++; return foes.every((f) => !f.awake && f.st === 'idle'); })).toBe(true);
     expect(off).toBe(0);
-    for (const f of foes) expect(f.hp).toBe(f.maxHp);
+    for (const f of foes) expect(f.hp).toBe(f.maxHp * 0.5);
     expect(r.fight.fighting).toBe(false);
   });
 

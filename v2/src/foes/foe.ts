@@ -116,6 +116,8 @@ export class Foe {
     this.cap = fight.phys.capsule(at.x, at.y + BODY_C, at.z, M.bodyHalfHeight, M.bodyRadius, G_ENEMY, G_WORLD | G_PLATFORM);
   }
   readonly den: string;
+  /** which of its den it is; none: a friend who came */
+  place = -1;
   /** the ground it knows: its own District's, in the city */
   readonly nav: Nav;
 
@@ -293,13 +295,15 @@ export class Foe {
 
   private tickHome(): void {
     const f = this.fight;
-    this.hp = Math.min(this.maxHp, this.hp + this.maxHp * FOES.homeHeal * DT);
+    // (what was done to them stays done)
+    const keeps = f.dens.keeps(this.den);
+    if (!keeps) this.hp = Math.min(this.maxHp, this.hp + this.maxHp * FOES.homeHeal * DT);
     const there = flat(this.pos, this.home) < 0.8 && Math.abs(this.pos.y - this.home.y) < 1.5;
     const lostWay = !there && !this.follow(this.home, this.kind.speed * FOES.homeSpeed);
     // no way back on foot (it was pulled off a balcony): this is home now
     if (lostWay) this.home = { ...this.pos };
     if (!there && !lostWay && this.stT < 25) return;
-    this.hp = this.maxHp;
+    if (!keeps) this.hp = this.maxHp;
     this.poise = 0; this.soft = 1;
     this.rest = 3;
     this.enter('idle');
@@ -309,24 +313,27 @@ export class Foe {
     this.awake = false;
     this.way = null;
     this.cancel();
-    if (this.perched) { this.hp = this.maxHp; this.rest = 3; return this.enter('perch'); }
+    if (this.perched) { if (!this.fight.dens.keeps(this.den)) this.hp = this.maxHp; this.rest = 3; return this.enter('perch'); }
     this.enter('home');
   }
   /** the hero is gone: up, off, round the block, or somewhere no foot can follow */
   private giveUp(): boolean {
     const h = this.fight.hero.pos;
+    // who was sent for this fight goes after the hero as far as it takes, and waits a while where no foot can follow;
+    // nobody else turns round either while there are blows
+    const sent = this.fight.dens.keeps(this.den), fresh = this.fight.time - this.hurtAt < FOES.hot;
     const gone = h.y - this.pos.y > FOES.loseUp || Math.hypot(h.x - this.pos.x, h.y - this.pos.y, h.z - this.pos.z) > FOES.loseFar;
     // up on a perch it cannot come after anybody: out of its sight is gone, and a lookout with nobody left to tell goes quiet.
     // (Else a fight nobody can finish goes on for ever, and while it does nobody can talk or turn a wheel.)
     const idle = this.perched && (!this.sees() || (this.kind.brain === 'support' && !this.fight.foes.some((x) => x !== this && x.alive && x.awake)));
     this.lost = gone || idle ? this.lost + DT : 0;
-    if (!this.perched && (this.leashT += DT) > 1) {
+    if (!this.perched && !sent && !fresh && (this.leashT += DT) > 1) {
       this.leashT = 0;
       // measured along the ground, so one flight of stairs is one flight, not a wall
       const back = this.nav.path(this.home, this.pos);
       if (back && pathLength(this.home, back) > FOES.leash) this.lost = Infinity;
     }
-    if (this.lost < FOES.loseTime && this.noWay < FOES.loseNoWay) return false;
+    if (this.lost < FOES.loseTime * (sent ? 4 : 1) && (this.noWay < FOES.loseNoWay || (sent && fresh))) return false;
     this.fight.emit({ type: 'give_up', foe: this });
     this.goHome();
     return true;

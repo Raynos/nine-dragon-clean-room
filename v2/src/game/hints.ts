@@ -5,7 +5,7 @@ import { M } from '../metrics';
 import { settings } from '../ui/settings';
 import type { Game } from './game';
 
-interface Hint { id: string; touch: string | (() => string); keys: string | (() => string); when(g: Game, s: Seen): boolean; done(g: Game, s: Seen): boolean; /** shown this long at most (s) */ most?: number }
+interface Hint { id: string; touch: string | ((g: Game) => string); keys: string | ((g: Game) => string); when(g: Game, s: Seen): boolean; done(g: Game, s: Seen): boolean; /** shown this long at most (s) */ most?: number }
 /** what the player has done so far */
 export interface Seen { walked: number; looked: number; sprinted: number; hits: number; dodged: number; carried: boolean; glided: number }
 
@@ -24,7 +24,7 @@ const HINTS: readonly Hint[] = [
   { id: 'cut', touch: 'Tap Cut to strike', keys: 'Click to strike', when: (g) => g.fight.fighting, done: (_, s) => s.hits >= 2, most: 12 },
   { id: 'dodge', touch: 'Red shape on the floor? Tap Dodge', keys: () => `Red shape on the floor? ${K('dodge')} dodges`, when: (g, s) => g.fight.fighting && s.hits >= 2, done: (_, s) => s.dodged >= 2, most: 14 },
   { id: 'aboard', touch: 'Stand still. The train goes by itself', keys: 'Stand still. The train goes by itself', when: (g) => goal(g) === 'ride' && g.riding && !g.atStop && !g.high, done: (_, s) => s.carried, most: 10 },
-  { id: 'out', touch: 'This is your stop. Step out', keys: 'This is your stop. Step out', when: (g) => g.atStop && goal(g) !== 'ride', done: () => false },
+  { id: 'out', touch: (g) => `Your stop. The door is ${g.door}`, keys: (g) => `Your stop. The door is ${g.door}`, when: (g) => g.yourStop && goal(g) !== 'ride' && !!g.door, done: () => false },
   { id: 'doors', touch: 'Wait here. Step in when the doors open', keys: 'Wait here. Step in when the doors open', when: (g) => goal(g) === 'ride' && !g.riding && !g.high && (g.target()?.left ?? 99) < 12, done: (_, s) => s.carried },
   { id: 'walk', touch: () => `${walks()}. Follow the yellow mark`, keys: () => `Click, then ${K('forward', 'left', 'back', 'right')} to walk and the mouse to look. Follow the yellow mark`, when: (g) => g.target() !== null, done: (_, s) => s.walked > 12 },
   { id: 'walk-about', touch: walks, keys: () => `Click, then ${K('forward', 'left', 'back', 'right')} to walk and the mouse to look`, when: (g) => g.over, done: (_, s) => s.walked > 12 },

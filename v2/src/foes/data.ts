@@ -292,6 +292,8 @@ export const FOES = {
   loseUp: 15,
   loseFar: 40,
   loseTime: 3,
+  /** nobody turns round for home within so long of being hurt (s) */
+  hot: 12,
   /** or no way to the hero and nothing to throw, for this long; a bolt from up there brings it this much nearer */
   loseNoWay: 6,
   /** (a hero in the middle of a jump has no way to them either: an arrow only counts for that once there has been none for this long, s) */

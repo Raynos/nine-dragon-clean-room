@@ -60,7 +60,7 @@ export class Passing {
   private there = 0;
   private first(r: Ride, h: Vec): void {
     const { g } = this, t = g.log.tracked();
-    if (this.stood === null || !t || g.riding || !(FIRST.steps as readonly string[]).includes(t.step.text)) return;
+    if (this.stood === null || !t || g.riding || g.fight.fighting || !(FIRST.steps as readonly string[]).includes(t.step.text)) return;
     const name = handCity()?.places.find((p) => p.id === FIRST.stop)?.name, i = r.spec.stops.findIndex((s) => s.id === name);
     if (i < 0) { this.stood = null; return; }
     const at = r.spec.stops[i].at, off = Math.hypot(at.x - h.x, at.z - h.z);
