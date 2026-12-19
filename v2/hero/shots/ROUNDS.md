@@ -233,3 +233,37 @@ Clips of this round, before the hair, eye and hand changes:
 `~/.cache/nine-dragon-hero/q1/dont-go-up-there-square-1280x720.mp4` and
 `q1t/dont-go-up-there-square-720x1280.mp4`.
 
+
+## Loop round 5 (2026-12-19): the first scene in daylight, in the game
+
+Judged in the game itself (`?city=1&new=1`), on the hand-built stairs, at
+1280x720. Not shot at phone shape this round. Pictures in `r5/`.
+
+| Thing | r4 | r5 | Why |
+|---|---|---|---|
+| People | 4.5 | 5 | clothes read in the sun; the Courier's face does not |
+| Animation, acting | 5.5 | 5.5 | unchanged |
+| Staging, camera | 6 | 5 | two shots on the new stairs lose a face |
+| Light | 5 | 6 | daylight is even; faces under a brim are flat |
+| Background | 6 | 6.5 | the sunny square, deep and coloured |
+
+Changed:
+
+- Clothes looked patched because the folds drawn into cloth were deep:
+  under a sun each swell had a lit and a dark side. They are shallower.
+- Old Yeung's charcoal jacket was a black shape in the sun. It is the
+  colour of dry earth now, with a dull green scarf.
+- The Courier's scarf end hung as wide as a cape and stood off the
+  shoulder blade. It is a hand and a half wide and lies on the back.
+- The Courier's eyes open wider; some white shows from the front.
+- No notch showed on the Courier's or Siu Ling's coat in these frames.
+
+Still failing, worst first:
+
+1. The Courier front on (about 7 s): small in frame, in the shade of the
+   hat and the deck above, flat. The sculpt is not started.
+2. Siu Ling's line on the stairs is shot from behind her hood; the last
+   shot looks down on the Courier's hat. Both are the camera on the new
+   stairs, not the people.
+3. The hood is still a hard ring; no wet line at the lids; no shadow
+   under the lower lip.

@@ -79,10 +79,11 @@ export function makeShellMaterial(ctx: LookCtx): Shell {
   const storey = float(1).sub(smoothstep(0.0, 0.04, min(at.y, float(1).sub(at.y)))).mul(float(1).sub(far));
   const dayP = ctx.day.at(p);
   // by day a tower is painted: cream, ochre, jade or coral, a tower at a time, washed and patched but not grimy
-  const cream = vec3(0.68, 0.61, 0.46), ochre = vec3(0.68, 0.5, 0.27), jade = vec3(0.4, 0.57, 0.48), coral = vec3(0.7, 0.42, 0.33);
-  const paint = mix(mix(cream, ochre, step(0.34, t4)), mix(jade, coral, step(0.82, t4)), step(0.62, t4)).mul(t2.mul(0.2).add(0.72));
+  const cream = vec3(0.62, 0.51, 0.31), ochre = vec3(0.64, 0.43, 0.18), jade = vec3(0.34, 0.51, 0.4), coral = vec3(0.66, 0.36, 0.26);
+  const paint = mix(mix(cream, ochre, step(0.34, t4)), mix(jade, coral, step(0.82, t4)), step(0.62, t4)).mul(t2.mul(0.16).add(0.8));
   const concrete = mix(tint.xyz.mul(0.42).mul(block).mul(stain.mul(0.6).add(0.55)), paint.mul(block.mul(0.35).add(0.65)).mul(stain.mul(0.3).add(0.76)), dayP).mul(float(1).sub(storey.mul(0.45)));
-  const wallCol = mix(concrete, mix(vec3(0.018, 0.022, 0.028), vec3(0.05, 0.075, 0.1), dayP), max(pane, sign.mul(float(1).sub(far))));
+  // (far off a pane is a glint of sky in a painted wall, not a hole in it)
+  const wallCol = mix(concrete, mix(vec3(0.018, 0.022, 0.028), mix(vec3(0.05, 0.075, 0.1), vec3(0.3, 0.36, 0.44), far), dayP), max(pane, sign.mul(float(1).sub(far))));
 
   // ---- floors: wet stone in 2 m flags; treads where it slopes ----
   const jd = min(abs(fract(p.x.div(2)).sub(0.5)), abs(fract(p.z.div(2)).sub(0.5)));

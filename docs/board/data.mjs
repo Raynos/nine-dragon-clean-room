@@ -11,13 +11,13 @@ export const lanes = [
     next: 'Less rust and grime, warmer walls, a lighter Train Street, better trees, faster loading.' },
   { id: 'first-ten', title: 'Your first ten minutes, on new streets', state: 'now', to: 'play', img: 'n/new-streets-play.jpg',
     now: 'The game now runs on new streets built by hand, in daylight: one straight market road, one open square, one street to the tower. It is online. A bot plays quests 1 and 2 from start to end.',
-    next: 'The last enemies that are still capsules, then the train and quest 3.' },
-  { id: 'taiping', title: 'Taiping Ward in grey', state: 'next', to: 'city-taiping-ward', img: 'n/taiping-day-03.jpg',
+    next: 'Quest 4 on Eighteen Steps, and a smoother arrival at West Market.' },
+  { id: 'taiping', title: 'Taiping Ward in grey', state: 'now', to: 'city-taiping-ward', img: 'n/taiping-day-03.jpg',
     now: 'Round 2 is in: open to the sky, in daylight, and walked both ways by a bot. It waits for its turn as quest 5.',
-    next: 'The places you see first come first.' },
+    next: 'Rebuilt by hand. It opens with quest 5, after Eighteen Steps.' },
   { id: 'plan', title: 'How the whole city fits together', state: 'now', to: 'city', img: 'n/city-open.jpg',
     now: 'The opened city, as plain blocks. The square now gets full sun, and only the undercity is dark.',
-    next: 'West Market stands in grey. It opens when a bot can play quest 3 through it.' },
+    next: 'West Market is open. Eighteen Steps and Taiping Ward stand in grey, and Dragon Vein is next.' },
   { id: 'mockups', title: 'Mockups, ten for each District', state: 'now', to: 'city', img: 'c/slice-dragon-vein-05-valve-floor.jpg',
     now: 'Round 1 for the six Districts of levels 1 to 6.',
     next: 'Round 2 is painted over real grey screenshots, one District at a time.' },
@@ -257,6 +257,8 @@ export const decided = [
 
 // Newest first: [day, title, text, pictures]. Append at the top, never rewrite.
 export const diary = [
+  ['19 December', 'Quest 3 is in: the train to West Market', 'You ride an open train from the Station over the square to West Market, find the lantern-maker and face the rent collector. The quest 3 enemies have real bodies now. Bicycles go up the road, and crowds gather at fights. The view stutters for a few seconds on the way into West Market on a slowed-down test.', ['n/three-quests-run.jpg', 'n/red-pole.jpg']],
+  ['19 December', 'Eighteen Steps stands in grey', 'One great stair from the train down to the gate, with a green ring at the top that shows the way home. Not in the game yet.', ['n/eighteen-steps-grey.jpg']],
   ['19 December', 'Taiping Ward stands in grey', 'One wide stair down to one open court, with an orange awning in the middle that you see from the gate. Not in the game yet: quests 3 and 4 come first.', ['n/taiping-grey.jpg']],
   ['19 December', 'A thief, kites and real enemies', 'A thief takes a porter\'s parcel on the road in, and turns up again on the roofs of Train Street. Kites fly over the square and pigeons go up when you run at them. The Golden Carp Boys have real bodies, but some in the tower yard still show as capsules; that is being fixed.', ['n/thief-kites-run.jpg', 'n/carp-boys.jpg']],
   ['19 December', 'The new streets in sunlight, online', 'Real materials, wet stone, a green-roofed temple and sun through the cloth. At least 30 people in view from the gate. About 5 out of 10 against the painting: still too rusty, and Train Street is too dark.', ['n/look-sunny-wide.jpg', 'n/look-bot-run.jpg']],

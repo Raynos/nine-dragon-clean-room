@@ -78,7 +78,9 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   const drip = wall.mul(smoothstep(0.56, 0.8, dripTex.add(nA.g.mul(0.2)))).mul(exp(fromTop.mul(-0.45)).mul(0.8).add(0.2));
   const splash = wall.mul(exp(fv.mul(-2.6))).mul(nB.r.add(0.4));
   const patch = smoothstep(0.5, 0.85, nA.r);
-  const grime = clamp(drip.mul(0.8).add(splash.mul(0.5)).add(patch.mul(0.35)), 0, 1).mul(mix(float(1), float(0.22), dayP));
+  // the sunlit city is a kept one: a trace of dirt, a fleck of rust at an edge, no peeling (the undercity keeps it all)
+  const kept = mix(float(1), float(0.06), dayP);
+  const grime = clamp(drip.mul(0.8).add(splash.mul(0.5)).add(patch.mul(0.35)), 0, 1).mul(mix(float(1), float(0.1), dayP));
   const wear = float(1).sub(smoothstep(0.0, 0.022, edge.sub(nC.a.mul(0.04))));
 
   const base = aCol.rgb.mul(mix(vec3(1), tint, tintable));
@@ -87,13 +89,13 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   const rustSum = nB.r.mul(mix(float(0.45), float(0.3), dayP)).add(nC.a.mul(0.25)).add(wear.mul(0.7)).add(drip.mul(0.3)).add(splash.mul(0.2)).add(nA.g.mul(0.2));
 
   // 0 concrete
-  let c0: N = base.mul(nB.r.mul(0.44).add(0.78)).mul(nC.r.mul(0.16).add(0.92));
+  let c0: N = base.mul(mix(nB.r.mul(0.44).add(0.78), nB.r.mul(0.16).add(0.92), dayP)).mul(nC.r.mul(0.16).add(0.92));
   c0 = mix(c0, c0.mul(dirt), grime);
   c0 = mix(c0, base.mul(1.3), wear.mul(0.35));
   const h0 = nC.r.mul(0.003).add(nB.r.mul(0.004)).sub(wear.mul(0.004));
 
   // 1 painted plaster, peeling to the render under it
-  const peel = smoothstep(0.6, 0.66, nB.g.mul(0.55).add(nA.r.mul(0.35)).add(wear.mul(0.5)).add(nC.a.mul(0.15)).sub(dayP.mul(0.3)));
+  const peel = smoothstep(0.6, 0.66, nB.g.mul(0.55).add(nA.r.mul(0.35)).add(wear.mul(0.5)).add(nC.a.mul(0.15))).mul(float(1).sub(dayP));
   let c1: N = mix(base.mul(nB.r.mul(0.3).add(0.85)), mix(vec3(0.3, 0.29, 0.27), vec3(0.66, 0.63, 0.56), dayP).mul(nC.r.mul(0.5).add(0.7)), peel);
   c1 = mix(c1, c1.mul(dirt), grime);
   const r1 = mix(float(0.7), float(0.9), peel);
@@ -113,13 +115,13 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   const h2 = tgap.mul(-0.003);
 
   // 3 painted metal rusting from its edges and drips
-  const rust3 = smoothstep(0.62, 0.82, rustSum);
+  const rust3 = smoothstep(0.62, 0.82, rustSum).mul(kept);
   const c3 = mix(base.mul(nB.g.mul(0.3).add(0.85)), rustCol, rust3).mul(float(1).sub(grime.mul(0.3)));
   const r3 = mix(float(0.32), float(0.85), rust3);
   const h3 = rust3.mul(nC.r).mul(0.002);
 
   // 4 bare metal
-  const rust4 = smoothstep(0.64, 0.82, rustSum);
+  const rust4 = smoothstep(0.64, 0.82, rustSum).mul(kept);
   const c4 = mix(base.mul(nB.r.mul(0.4).add(0.8)), rustCol, rust4);
   const r4 = mix(float(0.36), float(0.8), rust4).add(nC.r.mul(0.1));
   const m4 = float(0.9).mul(float(1).sub(rust4));
@@ -165,7 +167,7 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   const corrFade = float(1).sub(smoothstep(0.6, 1.6, fwidth(fu.div(0.09))));
   const corr = sin(fu.mul(Math.PI * 2 / 0.09)).mul(corrFade);
   const ends = float(1).sub(smoothstep(0.0, 0.3, min(fv, fromTop)));
-  const rust11 = smoothstep(0.5, 0.72, nB.r.mul(0.45).add(nC.a.mul(0.2)).add(drip.mul(0.4)).add(ends.mul(0.35)).add(nA.g.mul(0.25)));
+  const rust11 = smoothstep(0.5, 0.72, nB.r.mul(0.45).add(nC.a.mul(0.2)).add(drip.mul(0.4)).add(ends.mul(0.35)).add(nA.g.mul(0.25))).mul(kept);
   const c11 = mix(base.mul(nB.g.mul(0.3).add(0.8)).mul(corr.mul(0.12).add(0.88)), rustCol, rust11);
   const r11 = mix(float(0.34), float(0.8), rust11);
   const m11 = float(0.6).mul(float(1).sub(rust11)).mul(float(1).sub(tintable));
@@ -175,7 +177,7 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   const c12 = base.mul(nC.r.add(0.5)).mul(nB.r.mul(0.8).add(0.6));
   const c13 = base.mul(nB.r.mul(0.3).add(0.85)).mul(float(1).sub(grime.mul(0.45)));
   const r13 = nC.r.mul(0.25).add(0.26);
-  const chipped = wear.mul(0.6).add(smoothstep(0.7, 0.78, nB.g.add(nC.a.mul(0.2))).mul(0.6));
+  const chipped = wear.mul(0.6).add(smoothstep(0.7, 0.78, nB.g.add(nC.a.mul(0.2))).mul(0.6)).mul(kept);
   const c14 = mix(base.mul(nB.r.mul(0.25).add(0.85)), vec3(0.1, 0.06, 0.04), chipped.min(1)).mul(float(1).sub(grime.mul(0.3)));
   const r14 = mix(float(0.2), float(0.7), chipped.min(1));
   const c15 = base.mul(nC.r.mul(0.25).add(0.8)).mul(float(1).sub(patch.mul(0.3))).mul(float(1).sub(grime.mul(0.3)));
@@ -195,7 +197,7 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   const roughDry: N = is(S.concrete).mul(0.88)
     .add(is(S.plaster).mul(r1)).add(is(S.tile).mul(r2)).add(is(S.paintedMetal).mul(r3)).add(is(S.bareMetal).mul(r4))
     .add(is(S.timber).mul(0.75)).add(is(S.cloth).mul(0.6)).add(is(S.stone).mul(0.6)).add(is(S.roofTile).mul(0.3))
-    .add(is(S.emissive).mul(0.4)).add(is(S.rubber).mul(0.55)).add(is(S.corrugated).mul(r11)).add(is(S.foliage).mul(0.5))
+    .add(is(S.emissive).mul(0.4)).add(is(S.rubber).mul(0.55)).add(is(S.corrugated).mul(r11)).add(is(S.foliage).mul(0.86))
     .add(is(S.gold).mul(r13)).add(is(S.lacquer).mul(r14)).add(is(S.paper).mul(0.8));
   const metal: N = is(S.bareMetal).mul(m4).add(is(S.corrugated).mul(m11)).add(is(S.gold).mul(0.45));
   const height: N = is(S.concrete).mul(h0).add(is(S.plaster).mul(h1)).add(is(S.tile).mul(h2)).add(is(S.paintedMetal).mul(h3))
@@ -205,7 +207,8 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   const porous = any(S.concrete, S.plaster, S.stone, S.timber, S.cloth, S.paper).mul(0.8).add(0.2);
   const wetAmt = ctx.wet.mul(clamp(flatUp.add(wall.mul(drip.mul(0.6).add(nA.g.mul(0.3)).add(0.3))), 0, 1));
   const albWet = alb.mul(mix(float(1), float(0.6), wetAmt.mul(porous)));
-  const rough = mix(roughDry, min(roughDry, nC.r.mul(0.14).add(0.16)), wetAmt.mul(0.85));
+  // (leaves hold the rain in beads: a wet tree is not a glazed one)
+  const rough = mix(roughDry, min(roughDry, nC.r.mul(0.14).add(0.16)), wetAmt.mul(0.85).mul(float(1).sub(is(S.foliage).mul(0.85))));
 
   mat.colorNode = albWet;
   mat.roughnessNode = clamp(rough, 0.05, 1);
@@ -258,15 +261,15 @@ export function makeMeshMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   const ign = fract(float(52.9829189).mul(fract(dot(screenCoordinate.xy.add(ctx.time.mul(60).floor().mul(5.588)), vec2(0.06711056, 0.00583715)))));
   mat.maskNode = cov.greaterThan(ign.mul(0.9).add(0.05));
   const nC = texture(ctx.noise, wallUV().mul(2.9).add(seed));
-  const rust = smoothstep(0.45, 0.7, nC.r.mul(0.6).add(nC.a.mul(0.4)));
-  const base = aCol.rgb.mul(mix(vec3(1), tint, tintable));
+  const dayP = ctx.day.at(P);
+  const rust = smoothstep(0.45, 0.7, nC.r.mul(0.6).add(nC.a.mul(0.4))).mul(mix(float(1), float(0.06), dayP));
+  const base = aCol.rgb.mul(mix(vec3(1), tint, tintable)).mul(mix(float(1), float(1.3), dayP));
   const alb = mix(base, mix(RUST_DARK, RUST_LIGHT, nC.g), rust.mul(0.7));
   mat.colorNode = alb;
   mat.roughnessNode = mix(float(0.35), float(0.8), rust);
   mat.metalnessNode = float(0.5).mul(float(1).sub(rust));
-  mat.emissiveNode = alb.mul(ctx.lamps.at(P).mul(ctx.lamps.gain).mul(1 / Math.PI)).mul(ctx.day.lamps(P));
+  mat.emissiveNode = alb.mul(ctx.lamps.at(P).mul(ctx.lamps.gain).mul(1 / Math.PI).mul(ctx.day.lamps(P)).add(ctx.day.bounceAt(P, Ng)));
   (mat as N).receivedShadowNode = ctx.day.received;
-  void Ng;
   return mat;
 }
 
