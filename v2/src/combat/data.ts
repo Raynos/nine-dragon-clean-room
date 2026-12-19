@@ -90,6 +90,24 @@ export const FRAME = {
   /** and this one on level ground */
   level: -0.26,
   tilt: [0.25, 0.05, -0.12, -0.26, -0.4, -0.55],
+  /** With a wall at the hero's back there is no boom. Then it may go up and over instead: the look point this much
+   *  higher (m), tilted down this far; tried only when the boom is cut under this length (m) */
+  over: [1.3, 2.3],
+  overTilt: [-0.5, -0.7, -0.9],
+  /** up there a short boom does: a long one reaches over the top of the wall and is snatched back */
+  overBoom: 0.5,
+  cramped: 2.6,
+  /** once up it stays this long (s), and until there is this much boom again (m): it must not bob */
+  overStay: 1.6,
+  roomy: 3.8,
+  /** up at once, or the moment is over; down again slowly (1/s) */
+  up: 9,
+  down: 2,
+  /** the hero may fill this share of the picture for nothing; more costs this much a share, and a lens in their coat this */
+  coverFree: 0.08,
+  coverCost: 2.5,
+  insideCost: 0.7,
+  overCost: 0.06,
   /** what a shot is worth: the foe seen, less turning there (a radian), tilting, and a boom cut short */
   turnCost: 0.22,
   tiltCost: 0.18,

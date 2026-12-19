@@ -35,5 +35,25 @@ export function seen(cam: SpringCamera, phys: Physics, aspect: number, hero: Vec
   }
   return ok / n;
 }
+/** the share of the screen the hero's body takes, whether or not it is drawn: a ray through each cell of a grid */
+export function heroCover(cam: SpringCamera, aspect: number, feet: Vec): number {
+  const e = cam.eye, { yaw, pitch } = cam.look, sy = Math.sin(yaw), cy = Math.cos(yaw), sp = Math.sin(pitch), cp = Math.cos(pitch), tv = Math.tan((cam.fov * Math.PI) / 360);
+  const nx = aspect < 1 ? 16 : 32, ny = aspect < 1 ? 32 : 16, r = M.bodyRadius, lo = feet.y + r, hi = lo + 2 * M.bodyHalfHeight;
+  let n = 0;
+  for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) {
+    const u = ((2 * (i + 0.5)) / nx - 1) * tv * aspect, v = ((2 * (j + 0.5)) / ny - 1) * tv;
+    const dx = -sy * cp + cy * u + sy * sp * v, dy = sp + cp * v, dz = -cy * cp - sy * u + cy * sp * v;
+    // nearest the ray comes to the body's axis: a few turns of "nearest on one, then nearest on the other"
+    let y = (lo + hi) / 2, d = Infinity;
+    for (let k = 0; k < 12; k++) {
+      const t = Math.max(0, ((feet.x - e.x) * dx + (y - e.y) * dy + (feet.z - e.z) * dz) / (dx * dx + dy * dy + dz * dz));
+      const py = e.y + dy * t;
+      y = Math.max(lo, Math.min(hi, py));
+      d = Math.hypot(e.x + dx * t - feet.x, py - y, e.z + dz * t - feet.z);
+    }
+    if (d < r) n++;
+  }
+  return n / (nx * ny);
+}
 export const inSolid = (cam: SpringCamera, phys: Physics): boolean =>
   !!phys.world.intersectionWithShape(cam.eye, { x: 0, y: 0, z: 0, w: 1 }, new RAPIER.Ball(M.lensRadius - 0.005), undefined, SOLID);

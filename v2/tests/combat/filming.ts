@@ -7,14 +7,16 @@ import type { Foe } from '../../src/foes/foe';
 import type { KindId } from '../../src/foes/data';
 import { box } from '../bot';
 import { arenaRing, ring, type Ring } from './ring';
-import { inSolid, seen } from './seen';
+import { heroCover, inSolid, seen } from './seen';
 
 export const SCREENS = [['402x874', 402 / 874, 30], ['874x402', 874 / 402, 30], ['1440x900', 1440 / 900, 60]] as const;
 /** mostly visible: this share of the body */
 const MOSTLY = 0.6;
+/** the hero is too big in the picture: over this share of it */
+export const BIG = 0.2;
 /** an attacker this near is the fight in hand */
 const NEAR = 5;
-export interface Film { frames: number; mostly: number; near: number; nearMostly: number; solid: number; all: number }
+export interface Film { frames: number; mostly: number; near: number; nearMostly: number; solid: number; all: number; big: number; ghost: number }
 
 /** whoever's blow comes next */
 function attacker(f: Fight): Foe | null {
@@ -31,6 +33,13 @@ const PLACES: Record<string, (seed: number) => Promise<Ring>> = {
     r.play(ORDINARY, seed, { ranged: false, hook: false, heavy: true });
     return r;
   },
+  // a strip 3.2 m deep along a wall at the hero's back, foes opposite: nobody can fight their way out of it
+  wall: async (seed) => {
+    const r = await ring({ level: 3, seed, boxes: [box(0, 53, 0.8, 8, 3, 0.2), box(0, 50.6, -2.8, 8, 0.6, 0.2), box(-8, 53, -1, 0.2, 3, 2), box(8, 53, -1, 0.2, 3, 2)] });
+    for (const [k, x, z] of [['cleaver_boy', -2.5, -1.8], ['visor_blade', 2.5, -1.8], ['cleaver_boy', 5, -1]] as const) r.fight.spawn(k, 3, { x, y: 50, z }).wake();
+    r.play(ORDINARY, seed, { ranged: false, hook: false, heavy: true });
+    return r;
+  },
   above: async (seed) => {
     const r = await arenaRing(3, { seed, at: { x: seed % 2 ? -21 : 20.5, y: 20.03, z: seed % 2 ? -10 : -8 } });
     const b = r.play(ORDINARY, seed, { ranged: false, hook: false, heavy: true });
@@ -42,7 +51,7 @@ export const PLACE_IDS = Object.keys(PLACES);
 
 /** `framed`: with the fight's own framing, or the plain camera */
 export async function film(place: string, aspect: number, fps: number, seeds: readonly number[], framed: boolean): Promise<Film> {
-  const out: Film = { frames: 0, mostly: 0, near: 0, nearMostly: 0, solid: 0, all: 0 };
+  const out: Film = { frames: 0, mostly: 0, near: 0, nearMostly: 0, solid: 0, all: 0, big: 0, ghost: 0 };
   for (const seed of seeds) {
     const r = await PLACES[place](seed);
     let framing: Framing | null = null;
@@ -52,6 +61,8 @@ export async function film(place: string, aspect: number, fps: number, seeds: re
       const f = attacker(r.fight);
       if (!f) return;
       out.frames++;
+      if (!cam.heroShown) out.ghost++;
+      else if (heroCover(cam, aspect, r.hero.pos) > BIG) out.big++;
       const close = Math.hypot(f.pos.x - r.hero.pos.x, f.pos.y - r.hero.pos.y, f.pos.z - r.hero.pos.z) < NEAR;
       if (close) out.near++;
       if (seen(cam, r.fight.phys, aspect, r.hero.pos, f) >= MOSTLY) { out.mostly++; if (close) out.nearMostly++; }
@@ -67,7 +78,8 @@ export async function compare(screen: number): Promise<void> {
   const sum = { near: [0, 0], nearMostly: [0, 0], all: 0, solid: 0 };
   for (const place of PLACE_IDS) {
     const was = await film(place, aspect, fps, [1, 2, 3, 4, 5, 6], false), now = await film(place, aspect, fps, [1, 2, 3, 4, 5, 6], true);
-    rows.push(`${name.padEnd(9)} ${place.padEnd(6)} near ${pc(was.nearMostly, was.near)} -> ${pc(now.nearMostly, now.near)}   all ${pc(was.mostly, was.frames)} -> ${pc(now.mostly, now.frames)}   in a solid ${now.solid} of ${now.all}`);
+    rows.push(`${name.padEnd(9)} ${place.padEnd(6)} near ${pc(was.nearMostly, was.near)} -> ${pc(now.nearMostly, now.near)}   all ${pc(was.mostly, was.frames)} -> ${pc(now.mostly, now.frames)}   hero too big or not drawn ${pc(was.big + was.ghost, was.frames)} -> ${pc(now.big + now.ghost, now.frames)}   in a solid ${now.solid} of ${now.all}`);
+    expect((now.big + now.ghost) / now.frames, `${place}: the hero fills the picture`).toBeLessThan(0.07);
     sum.near[0] += was.near; sum.near[1] += now.near; sum.nearMostly[0] += was.nearMostly; sum.nearMostly[1] += now.nearMostly; sum.all += now.all; sum.solid += now.solid;
     expect(now.nearMostly / now.near, place).toBeGreaterThan(Math.max(0.5, was.nearMostly / was.near)); // (a lane, while the thumb itself swings round in it, is the worst)
     expect(now.mostly / now.frames, place).toBeGreaterThan(was.mostly / was.frames);
