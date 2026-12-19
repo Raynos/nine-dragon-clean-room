@@ -2,6 +2,7 @@
 // place has to be in the city as well (ground/sunny.ts). Add a place here and it is lived in.
 import { LIFE as square, roadY } from '../places/dragon-gate-square/plan';
 import { LIFE as steps } from '../places/eighteen-steps/plan';
+import { LIFE as vein } from '../places/dragon-vein/plan';
 import { LIFE as ward } from '../places/taiping-ward/plan';
 import { LIFE as station } from '../places/through-tower-station/plan';
 import { LIFE as market } from '../places/west-market/plan';
@@ -96,4 +97,5 @@ export const LIVES: readonly PlaceLife[] = [
     birds: [{ id: 'eighteen-steps/birds-long', at: [-40, 230, 157.6], wide: 1.6, many: 9 }],
   },
   ward,
+  vein,
 ];

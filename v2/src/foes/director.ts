@@ -3,7 +3,7 @@
 // are never planned for the same moment, and level 1 gets more breath between them than level 6.
 import { lerp } from '../core/rng';
 import { tellLive, type Tell } from '../combat/events';
-import { FOES, type Attack } from './data';
+import { FOES, afar, type Attack } from './data';
 import type { Foe } from './foe';
 
 export class Director {
@@ -47,7 +47,7 @@ export class Director {
     for (const a of asks) {
       if (this.attackers >= Director.slots(level) || now - this.last < breath) return;
       // who is not in the picture lets those who are go first, and strikes from there only when it has waited long
-      if (now - this.since.get(a.foe)! < (a.attack.strike !== 'shot' ? behind : level <= FOES.fairShot ? Infinity : behind * FOES.behindShot) && !inView(a.foe)) continue;
+      if (now - this.since.get(a.foe)! < (!afar(a.attack) ? behind : level <= FOES.fairShot ? Infinity : behind * FOES.behindShot) && !inView(a.foe)) continue;
       const at = now + a.wind;
       if (this.clearOf(a.foe, a.wind, now) > at + 1e-9) continue;
       this.last = now;

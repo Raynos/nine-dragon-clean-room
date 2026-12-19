@@ -66,6 +66,9 @@ export const DOES: readonly (readonly [what: string, at: P3])[] = [
 
 // ---------------------------------------------------------------- the life
 const E = Math.PI / 2, W = -Math.PI / 2, S = 0, N = Math.PI, id = (s: string): string => `dragon-vein/${s}`;
+/** n round a middle, all facing it */
+const round = (group: string, n: number, x: number, y: number, z: number, r: number, doing: LifeSpot['doing'], more: Partial<LifeSpot> = {}): LifeSpot[] =>
+  Array.from({ length: n }, (_, i) => { const a = (i / n) * 2 * Math.PI + 0.5; return { id: id(`${group}-${i + 1}`), at: [x + Math.sin(a) * r, y, z + Math.cos(a) * r], facing: a + Math.PI, doing, group, ...more }; });
 const life: LifeSpot[] = [
   { id: id('tea-sell'), at: [-135.1, F, -5], facing: E, doing: 'sell', group: 'tea', always: true, dry: true }, { id: id('tea-buy'), at: [-132.6, F, -5], facing: W, doing: 'buy', group: 'tea' },
   { id: id('nuts'), at: [-121.6, F, 1.4], facing: E, doing: 'sell', group: 'nuts', always: true }, { id: id('oiler'), at: [-189, VEIN.top, -26.6], facing: E, doing: 'sell', group: 'oiler', always: true, dry: true },
@@ -75,6 +78,13 @@ const life: LifeSpot[] = [
   { id: id('soup-sell'), at: [-150.6, F, -0.8], facing: N, doing: 'sell', group: 'soup', always: true, dry: true }, { id: id('soup-buy'), at: [-150.6, F, -3.4], facing: S, doing: 'buy', group: 'soup' },
   { id: id('birds'), at: [-159.7, CORNERS[1][1], -17.6], facing: W, doing: 'stand', group: 'birds', who: 'old man', always: true }, { id: id('bowl'), at: [-158.4, CORNERS[2][1], 7.6], facing: W, doing: 'sell', group: 'bowl', always: true, dry: true },
   { id: id('well-look'), at: [-163.4, VEIN.top, -22.8], facing: S, doing: 'lean', group: 'well' },
+  // who looks on at the dominoes; the gasmen at their boiler; who waits for the bath; who talks under the pipe, in the yard and at the foot of the Well
+  { id: id('dom-3'), at: [-184, F, -25.4], facing: N, doing: 'watch', group: 'dominoes', who: 'old man' }, { id: id('dom-4'), at: [-182.6, F, -25.7], facing: N, doing: 'stand', group: 'dominoes' },
+  ...([[1.5, 0, W], [0, 1.5, N], [0, -1.5, S]] as const).map(([u, v, facing], i): LifeSpot => ({ id: id(`gasmen-${i + 1}`), at: [-131 + u, F, -2.6 + v], facing, doing: 'sit', on: 'bench', group: 'gasmen', who: i ? undefined : 'man' })),
+  ...[0, 1, 2].map((i): LifeSpot => ({ id: id(`queue-${i + 1}`), at: [-107.6, F, -15.8 + i * 1.1], facing: E, doing: 'stand', group: 'queue', who: i === 1 ? 'granny' : undefined })),
+  // a stick of incense for whoever keeps the pipe
+  { id: id('incense'), at: [-158.6, F, -10], facing: S, doing: 'bow', group: 'incense' },
+  ...round('yard', 3, -129.6, F, -10.2, 0.66, 'talk'), ...round('under', 4, -167, F, -25, 0.75, 'talk'), ...round('foot', 3, -180.4, F, -15.6, 0.66, 'talk'),
 ];
 const ways: LifeWay[] = [
   { id: id('main'), loop: false, who: 'porters', people: 4, points: [[-113, F, 12], [-113, F, 1], [-118, F, -9], [-131, F, -15], [-146, F, -15.6], [-160, F, -15.6]] },
