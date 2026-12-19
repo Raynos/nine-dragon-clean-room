@@ -49,6 +49,7 @@ export type GameEvent =
 export interface Box { who: PersonId | null; now: Words | null; choices: readonly Choice[] | null; pick: number; age: number; left: Beat[]; done: () => void; scene: SceneId | null }
 export interface Prompt { text: string; hold: number; /** 0 to 1 */ held: number; act: () => void }
 /** `at`: the thing itself. `go`: where to run now, a little ahead on the way there. `left`: metres of way. `up`: over or under the hero */
+/** `up`: how much higher it is, and 0 while the streets only slope there */
 export interface Target { at: Vec; go: Vec; left: number; dist: number; up: number }
 
 /** press within reach: of a person, of a thing */
@@ -454,8 +455,8 @@ export class Game {
     const at = this.aim(t.step), h = this.hero.pos;
     let to: Target | null = null;
     if (at) {
-      const way = t.step.goal.do === 'hook' ? { at, left: Math.hypot(at.x - h.x, at.y - h.y, at.z - h.z) } : this.ways.to(h, at, this.nav);
-      to = { at, go: way.at, left: way.left, dist: Math.hypot(at.x - h.x, at.y - h.y, at.z - h.z), up: at.y - h.y };
+      const way = t.step.goal.do === 'hook' ? { at, left: Math.hypot(at.x - h.x, at.y - h.y, at.z - h.z), stairs: true } : this.ways.to(h, at, this.nav);
+      to = { at, go: way.at, left: way.left, dist: Math.hypot(at.x - h.x, at.y - h.y, at.z - h.z), up: way.stairs ? at.y - h.y : 0 };
     }
     this.shown = { key, t: this.time, to };
     return to;

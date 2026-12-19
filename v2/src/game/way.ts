@@ -17,8 +17,12 @@ export const BROKEN: readonly string[] = [
   'temple-street/bell-stair', 'coffin-row/back-7', 'black-lotus/theatre-walk', 'black-lotus/back-4', 'ghost-station/track-bed',
   'pile-forest/ossuary-loop',
 ];
+/** steeper than this is a stair or a climb, not a street that slopes */
+const STAIR = 0.2;
 /** the marker stands this far ahead at most, and no nearer than this while there is way left (m) */
 const AHEAD = 24, LEAST = 5;
+/** over an open floor the ground itself is asked, not the roads round it: this near, and while its way there is no longer than this many times the straight line */
+const OPEN = 45, BENT = 1.5;
 
 interface Dot extends Vec { on: string; from: { k: number; l: number }[] }
 const dist = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
@@ -26,6 +30,7 @@ const dist = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - 
 export class Ways {
   readonly dots: Dot[] = [];
   private goal: Vec | null = null;
+  private readonly hand: boolean;
   /** what is left from each dot (metres, a poor street counting for more), the true metres, and the dot after it */
   private left = new Float64Array(0);
   private metres = new Float64Array(0);
@@ -47,6 +52,7 @@ export class Ways {
       return out;
     };
     const hand = handCity();
+    this.hand = !!hand;
     if (hand) { this.byHand(hand, dot, join, line); return; }
     for (const d of PLAN.districts) {
       const all: number[] = [];
@@ -117,10 +123,20 @@ export class Ways {
       for (const e of this.dots[k].from) if (g + e.l < this.left[e.k]) { this.left[e.k] = g + e.l; this.metres[e.k] = this.metres[k] + dist(this.dots[k], this.dots[e.k]); this.next[e.k] = k; heap.push(g + e.l, e.k); }
     }
   }
-  /** how far it still is from `h` to `goal`, and where to run now: always somewhere the hero can simply walk at */
-  to(h: Vec, goal: Vec, nav: Nav): { at: Vec; left: number } {
+  private static steep(a: Vec, b: Vec): boolean { const up = Math.abs(a.y - b.y); return up > 0.8 && up > STAIR * Math.hypot(a.x - b.x, a.z - b.z); }
+  /** from this dot on to the goal: is there a stair to climb, or only streets that slope? */
+  private climbs(k: number): boolean {
+    for (; this.next[k] >= 0; k = this.next[k]) if (Ways.steep(this.dots[k], this.dots[this.next[k]])) return true;
+    return Ways.steep(this.dots[k], this.goal!);
+  }
+  /** how far it still is from `h` to `goal`, and where to run now: always somewhere the hero can simply walk at. `stairs`: one is on the way */
+  to(h: Vec, goal: Vec, nav: Nav): { at: Vec; left: number; stairs: boolean } {
     const far = dist(h, goal);
-    if (far < 14 && Math.abs(h.y - goal.y) < 2.5) return { at: this.round(h, goal, nav) ?? goal, left: far };
+    if (far < 14 && Math.abs(h.y - goal.y) < 2.5) return { at: this.round(h, goal, nav) ?? goal, left: far, stairs: Ways.steep(h, goal) };
+    if (this.hand && far < OPEN && Math.abs(h.y - goal.y) < 2.5) {
+      const way = nav.lineClear(h, goal) ? [] : nav.path(h, goal), l = way ? pathLength(h, [...way, goal]) : Infinity;
+      if (l < far * BENT && !way!.some((w) => w.drop)) return { at: this.round(h, goal, nav, way) ?? goal, left: l, stairs: Ways.steep(h, goal) };
+    }
     if (!this.goal || dist(this.goal, goal) > 1.5) this.plan(goal);
     for (const start of this.around(h)) {
       let at: Vec | null = null, k = start, from = start;
@@ -134,10 +150,10 @@ export class Ways {
         else break;
         if (!at) break;
       }
-      if (at) return { at, left: this.metres[start] + this.walk(h, this.dots[start], nav) };
-      if (k < 0) return { at: goal, left: far };
+      if (at) return { at, left: this.metres[start] + this.walk(h, this.dots[start], nav), stairs: Ways.steep(h, this.dots[start]) || this.climbs(start) };
+      if (k < 0) return { at: goal, left: far, stairs: Ways.steep(h, goal) };
     }
-    return { at: goal, left: far };
+    return { at: goal, left: far, stairs: Ways.steep(h, goal) };
   }
   /** how far it is to a dot: to one on another level by the way there, not through the floor between */
   private walk(h: Vec, d: Vec, nav: Nav): number {
@@ -145,9 +161,7 @@ export class Ways {
     return way ? pathLength(h, way) : dist(h, d);
   }
   /** straight at it, or the first corner on the way round to it; null when there is no way */
-  private round(h: Vec, to: Vec, nav: Nav): Vec | null {
-    if (nav.lineClear(h, to)) return to;
-    const way = nav.path(h, to);
+  private round(h: Vec, to: Vec, nav: Nav, way = nav.lineClear(h, to) ? [] : nav.path(h, to)): Vec | null {
     if (!way) return null;
     // a corner close by is passed over only once the one after it is in the clear: not through the rail it goes round
     let k = 0;

@@ -8,6 +8,9 @@ import { angDiff } from '../core/rng';
 import { M } from '../metrics';
 import type { Game } from './game';
 
+/** (s) */
+const LOST = 12;
+
 export class Stranger {
   readonly hand = new Hand();
   readonly look = { yaw: 0, pitch: -0.1 };
@@ -18,6 +21,7 @@ export class Stranger {
   private side = 1;
   private aside = 0;
   private last: Vec | null = null;
+  private aim = { step: '', left: Infinity, since: 0 };
   /** how often it stood before something and did not know how to go on, and where */
   readonly lost: { at: Vec; step: string }[] = [];
 
@@ -70,7 +74,10 @@ export class Stranger {
     if (!this.last || Math.hypot(this.last.x - t.go.x, this.last.z - t.go.z) > 1 || off < this.best - 0.3) { this.best = off; this.last = { ...t.go }; if (this.still < 1) this.still = 0; else this.still -= 0.5; } else this.still += M.tick;
     if (this.still > 0.8 && this.n % 50 === 0) hand.tap('jump');
     if (this.still > 2.5 && this.aside <= 0) { this.aside = 0.9; this.side = -this.side; this.still = 1.2; }
-    if (this.still > 2 && this.n % 600 === 0) this.lost.push({ at: { ...h }, step: game.log.tracked()!.step.text });
+    // lost: no nearer to what the marker means for this long, however busily it walks about
+    const step = game.log.tracked()!.step.text;
+    if (step !== this.aim.step || t.left < this.aim.left - 2) this.aim = { step, left: t.left, since: game.time };
+    else if (game.time - this.aim.since > LOST) { this.lost.push({ at: { ...h }, step }); this.aim.since = game.time; }
     if ((this.aside -= M.tick) > 0) { hand.move.x = this.side; hand.move.y = 0.2; }
   }
   private face(p: Vec, k = 0.12): void {
