@@ -4,6 +4,7 @@
 //   ?story=<state>       netsUp, fallen, returned, fortDone, climbedOut (default: netsUp)
 //   (none of these)      the game itself, from a fresh start (game/play.ts); ?walk=1 walks in the empty city instead
 //   ?rain=0..1           how hard it rains, to the ear (default 0.7); ?mute=1 for no sound
+//   ?town=0              nobody on the street, to see what its people cost
 //   ?still=1             no hero and no readings: a picture from eye height at the start
 import * as THREE from 'three/webgpu';
 import { SpringCamera } from '../actors/camera';
@@ -33,6 +34,10 @@ import { onSettings, openSettings } from '../ui/settings';
 import { drawStops } from '../ui/stops';
 import { touchControls } from '../ui/touch';
 import { NO_SCENES, scenePage } from '../scene/page';
+import { cast, street } from '../town/game';
+import { orders } from '../town/tailoring';
+import { plans, settlers } from '../town/plans';
+import groundFile from 'virtual:sunny-nav';
 import { Town } from '../town/town';
 import { cellOf } from '../core/space';
 import { CityLook } from './look';
@@ -75,6 +80,10 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
 
   const game = await import('../game/play'), begin = game.played(q) ? await game.begin(q) : null, hand = begin?.hand ?? null;
   cover.step('plan');
+  // (the hand-built city says itself who lives in it: town/spots.ts)
+  const peopled = !still && q.get('town') !== '0';
+  const who = () => (hand ? settlers(groundFile) : plans());
+  if (peopled) { void who(); orders(tier.name); } // the street's people are worked out, and made, while the city loads
   const spawn = begin?.spawn ?? startAt(q.get('at') ?? 'dragon-gate-square'), name = q.get('story') ?? 'netsUp';
   const story = (name in STORY ? name : 'netsUp') as keyof typeof STORY;
   const geo = { solids: [], anchors: [], updrafts: [], labels: [], spawn };
@@ -110,9 +119,12 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   const sound = new PageSound(q, tier.name, { where: hand ? ears(hand) : where, phys });
   // (after the rain: the stones are still wet, the sky is not)
   if (hand && !q.has('rain')) sound.wet = 0;
-  const play = begin && new game.Play({ begin, scene: view.scene, camera: view.camera, place, hero, rides, cam, input, sound, q, view, dress: look2, phone: tier.name === 'phone' });
-  // the street's people: in the empty city for now; the game gives them its own folk, foes and quests first (town/town.ts, TownNow)
-  const town = still || play ? null : new Town({ scene: view.scene, phys, tier, sound, rides, ready: (p) => stream.ready(cellOf(p.x, p.y, p.z)) }), subs = town && scenePage(NO_SCENES, () => town.said());
+  // the street's people. In the game they know its foes, its folk and its quests (town/game.ts)
+  const town = peopled ? new Town({ scene: view.scene, camera: view.camera, phys, tier, sound, rides, plans: who, ready: (p) => stream.ready(cellOf(p.x, p.y, p.z)) }) : null;
+  const play = begin && new game.Play({ begin, town, scene: view.scene, camera: view.camera, place, hero, rides, cam, input, sound, q, view, dress: look2, phone: tier.name === 'phone' });
+  const subs = town && !play ? scenePage(NO_SCENES, () => town.said()) : null, folk = () => (play ? cast(play.game, hero, sound.teller, sound.audio.latency) : []);
+  // (beside the cells and the first frames; the title waits for them too)
+  void town?.load(() => view.drawn(), folk().filter((f) => Math.hypot(f.pos.x - spawn.x, f.pos.y - spawn.y, f.pos.z - spawn.z) < 90));
   const own = { touch: input.touchSens, mouse: input.mouseSens };
   onSettings((s) => { input.touchSens = own.touch * s.turn; input.mouseSens = own.mouse * s.turn; input.invertY = s.invert; cam.shakes = s.shake; sound.audio.setVolumes(s); });
 
@@ -139,7 +151,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
     } else if (stage === 'even') {
       even = gap < 1600 / tier.fps ? even + 1 : 0;
       cover.step('look', (LOOKS + even) / (LOOKS + EVEN));
-      if (even >= EVEN || now - since > 4000) { stage = 'choose'; cover.ready(begin ? game.choices(begin, q, start) : [], openSettings); }
+      if ((even >= EVEN || now - since > 4000) && (!town || town.there)) { stage = 'choose'; cover.ready(begin ? game.choices(begin, q, start) : [], openSettings); }
     }
   };
   // in play: the same picture over anything that has to be fetched, until it is there and dressed
@@ -162,7 +174,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
     turn.was = turn.now;
     stream.tick(hero.pos, hero.vel);
     if (stream.holds(hero.pos, hero.vel) || cover.up) { rides.still(); phys.step(); return; }
-    if (play) { play.tick(); turn.now += play.game.turned; if (Math.hypot(hero.pos.x - was.x, hero.pos.y - was.y, hero.pos.z - was.z) > 3) Object.assign(was, hero.pos); return; }
+    if (play) { play.tick(); town?.tick(street(play.game, hero)); turn.now += play.game.turned; if (Math.hypot(hero.pos.x - was.x, hero.pos.y - was.y, hero.pos.z - was.z) > 3) Object.assign(was, hero.pos); return; }
     hero.tick(input, cam);
     turn.now += rides.tick(hero);
     if (rescue.tick()) { Object.assign(was, hero.pos); said = time + 3; news = 'back on solid ground'; }
@@ -211,7 +223,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
     if (arm !== undefined) cam.arm = arm;
     drawTouch(hero.hook !== null, play?.thumbs());
     drawStops(rides);
-    town?.draw(dt, cam.eye);
+    town?.draw(play?.paused ? 0 : dt, lens.eye, folk());
     subs?.draw(dt);
     live?.(now);
     if (now - tagged > 250 && !still && (!play || dev)) {
