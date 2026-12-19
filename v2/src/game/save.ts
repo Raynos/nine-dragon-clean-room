@@ -83,7 +83,7 @@ export function read(raw: string | null): Loaded | 'newer' | null {
   const name = typeof spot.on === 'string' ? spot.on : START, point = [at.x, at.y, at.z], whole = point.every((v) => typeof v === 'number' && Number.isFinite(v));
   // a street that is gone: the heart of its District, if that still has one
   const heart = `${districtId(name)}:heart`;
-  save.spot.on = known(name) ? name : heart in PLACES ? heart : START;
+  save.spot.on = known(name) ? name : heart in PLACES && known(heart) ? heart : START;
   if (whole) save.spot.at = { x: at.x as number, y: at.y as number, z: at.z as number };
   return { save, sure: whole && save.spot.on === name && file.shape === shapeOf(name) };
 }

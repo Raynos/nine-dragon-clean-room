@@ -5,6 +5,7 @@ import { TRACES } from '../quests/sides';
 import type { Item } from '../quests/types';
 import type { Crown } from '../town/view';
 import type { Game } from './game';
+import { known } from './where';
 
 const COAT: Record<PersonId, [coat: number, tall: number]> = {
   yeung: [0x6b6f5c, 0.92], ling: [0xe0a526, 0.86], seven: [0x8a3f5f, 0.94], pang: [0x27496b, 1], yee: [0xb5532a, 0.96], ho: [0xd8d2c0, 1.02], chow: [0x4d7a4a, 1], ma: [0xd06a1c, 1],
@@ -56,7 +57,7 @@ export class FolkView {
     this.thing.visible = false; this.thing.castShadow = true;
     scene.add(this.thing);
     const white = new THREE.MeshBasicNodeMaterial({ color: 0xe9eef0, transparent: true, opacity: 0.16, depthWrite: false }), wood = new THREE.MeshStandardNodeMaterial({ color: 0x6b4a2f, roughness: 0.85 });
-    this.traces = TRACES.map((t) => {
+    this.traces = TRACES.filter((t) => known(t.at)).map((t) => {
       const group = new THREE.Group(), p = g.at(t.at), puffs: THREE.Mesh[] = [];
       group.position.set(p.x, p.y, p.z);
       if (t.what === 'steam') for (let i = 0; i < 7; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.5, 12, 8), white); puffs.push(m); group.add(m); }
