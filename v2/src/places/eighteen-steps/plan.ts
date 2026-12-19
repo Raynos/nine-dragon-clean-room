@@ -7,9 +7,10 @@
 // what leaves the stair comes back to it in the same place. Going up, red hooks on poles pull you from landing to landing.
 import type { LifeSpot, LifeWay, PlaceLife } from '../../town/spots';
 import type { P3, Span } from '../build';
+import { EDGE, STOPS } from '../line';
 
 /** the platform; the Head; the barber's, the long and the cobbler's landing; the Foot */
-export const PLAT = 265, HEAD = 249, BARBER = 240, LONG = 230, COBBLER = 220.5, FOOT = 211;
+export const PLAT = STOPS['eighteen-steps'].at[1], HEAD = 249, BARBER = 240, LONG = 230, COBBLER = 220.5, FOOT = 211;
 export const BOX = { x: [-55, -25], z: [112, 248] } as const satisfies Record<string, Span>;
 /** the stair, the same width all the way down */
 export const WIDE = { x: [-47, -33], mid: -40 } as const;
@@ -24,8 +25,8 @@ export const stairY = (z: number): number => { for (const { z: [a, b], y: [p, q]
 /** the goods funicular: one straight bed from the Foot to the Head */
 export const BED = { x: [-54, -49.4], z: [119.5, 197], y: [FOOT, 247] } as const;
 export const bedY = (z: number): number => BED.y[0] + ((BED.y[1] - BED.y[0]) * (z - BED.z[0])) / (BED.z[1] - BED.z[0]);
-/** the train's line, across the south end (places/line.ts) */
-export const TRACK = { z: 245, edge: 243.3 } as const;
+/** the train's line, across the south end */
+export const TRACK = { z: STOPS['eighteen-steps'].at[2], edge: STOPS['eighteen-steps'].at[2] - EDGE } as const;
 /** the join with Taiping Ward: both floors level there (taiping-ward/plan.ts STEPS_JOIN) */
 export const GATE_JOIN = { at: [-40, FOOT, 112] as P3, wide: 10 } as const;
 /** the join with South Road, east: shut until it is built */

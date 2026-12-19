@@ -164,7 +164,8 @@ function line(b: Build): void {
   // one beam, 6 m over the road, from the Square through the hole to its buffers in the back court: this is the end of the line
   const end = BACK[0] + 3;
   b.mark({ kind: 'line', at: [MID, G, (end + STREET[1]) / 2], yaw: 0, size: [1.2, LINE - G, STREET[1] - end], id: 'line' }, () => {
-    b.box('metal', [MID - 0.6, MID + 0.6], [LINE - 1.6, LINE], [end, STREET[1]]);
+    // (felt a hand lower than it is seen: whoever stands on the middle line of a car must stand on the car)
+    b.box('metal', [MID - 0.6, MID + 0.6], [LINE - 0.3, LINE], [end, STREET[1]], { soft: true }); b.box('metal', [MID - 0.6, MID + 0.6], [LINE - 1.6, LINE - 0.3], [end, STREET[1]]);
     b.box('trim', [MID - 0.66, MID + 0.66], [LINE - 0.5, LINE - 0.3], [end, STREET[1]], { soft: true });
   });
   b.mark({ kind: 'buffer', at: [MID, LINE, end + 0.6], yaw: 0, size: [2.4, 1.6, 1.2], id: 'buffer' }, () => { b.box('red', [MID - 1.2, MID + 1.2], [LINE - 1.8, LINE + 1.5], [end - 0.4, end + 0.8]); b.box('sign', [MID - 0.9, MID + 0.9], [LINE + 0.3, LINE + 1.1], [end + 0.8, end + 0.84], { soft: true }); });

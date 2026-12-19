@@ -1,5 +1,6 @@
 // Eighteen Steps by hand, in grey: one stair from the train to the Water Gate. plan.ts has the numbers and says why.
 import { Build, type Face, type P3, type Shade, type Span } from '../build';
+import { LINE } from '../line';
 import type { PlaceDef } from '../types';
 import { BARBER, BED, bedY, BOX, BRIDGE, COBBLER, FLIGHTS, FOOT, GATE_JOIN, HEAD, LEVELS, LIFE, LONG, perches, PLAT, SOUTH_ROAD, spots, stairY, TRACK, WIDE } from './plan';
 
@@ -53,16 +54,20 @@ function station(b: Build): void {
   b.plate('floor', [X0, X1], PLAT, [z0, e], 0.8); b.box('mass', [X0, X1], [HEAD, PLAT - 0.8], [z0 + 0.7, BOX.z[1]]); b.box('gold', [X0, X1], [PLAT, PLAT + 0.03], [e - 0.9, e - 0.6], { soft: true });
   b.homes(X(z0, -1), [X0, S0], HEAD + 3, ['wBwP', 'PwLw', 'wBwB'], { back: 0.7, to: PLAT - 0.8, seed: 801, shade: 'mint' }); b.homes(X(z0, -1), [S1, X1], HEAD, ['wBw', 'PwL', 'wCw', 'BwB'], { back: 0.7, to: PLAT - 0.8, seed: 802, shade: 'ochre' });
   b.rail([X0, PLAT, z0 + 0.1], [S0, PLAT, z0 + 0.1], { shade: 'red' }); b.rail([S1, PLAT, z0 + 0.1], [X1, PLAT, z0 + 0.1], { shade: 'red' }); b.rail([X0 + 0.1, PLAT, z0], [X0 + 0.1, PLAT, e], { shade: 'red' }); fence(b, [X0, PLAT, z0], [X0, PLAT, e], 12);
-  // the line, its beam and its buffers: a stand-in, until the real train comes this way
-  b.mark({ kind: 'train-line', at: [MID, PLAT, TRACK.z], yaw: Math.PI / 2, size: [60, 2, 3], id: 'steps-line' }, () => { b.box('slab', [-86, X1], [PLAT - 2, PLAT - 0.9], [TRACK.z - 0.6, TRACK.z + 0.6], { soft: true }); for (const x of [-82, -62]) b.box('slab', [x - 0.7, x + 0.7], [215, PLAT - 2], [TRACK.z - 0.7, TRACK.z + 0.7], { soft: true }); b.box('red', [X1 - 1.4, X1 - 0.6], [PLAT - 0.9, PLAT + 1], [TRACK.z - 1.3, TRACK.z + 1.3]); });
-  fence(b, [X0, PLAT, e + 0.15], [X1, PLAT, e + 0.15], 8);
+  // the line: its beam comes in over the Bay (West Market draws the same beam, so this one goes when the Market is built)
+  const low = 1.2, east = LINE[LINE.length - 1][0], pit = PLAT - 0.45, far = TRACK.z + 2.3;
+  b.mark({ kind: 'closed', at: [MID, PLAT, TRACK.z], yaw: Math.PI / 2, size: [60, 2, 3], id: 'west-market' }, () => { for (let i = LINE.findIndex((p) => p[0] === -100); i + 1 < LINE.length; i++) { const p = LINE[i], q = LINE[i + 1]; b.beam('metal', [p[0], p[1] - low / 2, p[2]], [q[0], q[1] - low / 2, q[2]], 1.2, low, { soft: true }); } });
+  for (const [x, y, z] of [[-100, 270.6, 136], [-90, 268.4, 182], [-80, 266.1, 228], [-60, PLAT, TRACK.z]] as const) b.box('slab', [x - 0.6, x + 0.6], [200, y - low], [z - 0.6, z + 0.6], { soft: true });
+  // (who steps off the edge stands on the deck beside the beam, one step down)
+  b.box('slab', [X0, X1], [pit - 0.4, pit], [e - 0.1, far]); b.box('red', [X0, X0 + 0.2], [pit, PLAT - 0.02], [e - 0.1, far]); b.box('wall', [X0, X1], [pit, PLAT + 1.1], [far, far + 0.3]); fence(b, [X0, PLAT, far + 0.15], [X1, PLAT, far + 0.15], 12);
+  b.mark({ kind: 'buffer', at: [east + 0.2, PLAT, TRACK.z], yaw: -Math.PI / 2, size: [2.4, 1.6, 0.8], id: 'steps-buffer' }, () => { b.box('red', [X1 - 0.5, X1], [pit, PLAT + 1.2], [TRACK.z - 1.2, TRACK.z + 1.2]); b.box('sign', [X1 - 0.54, X1 - 0.5], [PLAT + 0.2, PLAT + 0.9], [TRACK.z - 0.9, TRACK.z + 0.9], { soft: true }); });
   b.mark({ kind: 'station-canopy', at: [MID, PLAT, 240], yaw: Math.PI, size: [30, 6, 7], id: 'steps-station' }, () => {
     for (const x of [-53, -48, -32, -27]) b.box('red', [x - 0.14, x + 0.14], [PLAT, PLAT + 4.8], [241.8, 242.08]); b.beam('mint', [MID, PLAT + 5.2, z0 + 1.6], [MID, PLAT + 4.6, e], 30, 0.16, { soft: true }); b.box('sign', [MID - 4.4, MID + 4.4], [PLAT + 5.2, PLAT + 7], [z0 + 1.7, z0 + 1.95], { soft: true }); b.box('red', [MID - 4.7, MID + 4.7], [PLAT + 5, PLAT + 7.2], [z0 + 1.95, z0 + 2.15], { soft: true });
   });
-  // the mast with the train's red ring on it: over the arch and the lanterns, the way home from the Foot
-  b.mark({ kind: 'station-mast', at: [-50.4, PLAT, 242.4], yaw: Math.PI, size: [7, 24, 1], id: 'station-mast' }, () => { const [x, y, z] = [-50.4, PLAT + 19, 242.4]; b.box('trim', [x - 0.3, x + 0.3], [PLAT, y - 3], [z - 0.3, z + 0.3]); b.beam('red', [x, y, z - 0.3], [x, y, z + 0.3], 7, 7, { drum: true, soft: true }); for (const s of [-1, 1]) b.beam('sign', [x, y, z + s * 0.3], [x, y, z + s * 0.45], 4.8, 4.8, { drum: true, soft: true }); for (const s of [-1, 1]) b.box('red', [x - 4.2, x + 4.2], [y - 0.8, y + 0.8], [z + s * 0.6 - 0.1, z + s * 0.6 + 0.1], { soft: true }); });
+  // the mast with the train's green ring on it: over the arch, and the one thing up there that is not red. The way home, from the Foot
+  b.mark({ kind: 'station-mast', at: [-50.4, PLAT, 242.4], yaw: Math.PI, size: [10, 24, 1], id: 'station-mast' }, () => { const [x, y, z] = [-50.4, PLAT + 19, 242.4]; b.box('trim', [x - 0.3, x + 0.3], [PLAT, y - 4.6], [z - 0.3, z + 0.3]); b.beam('plant', [x, y, z - 0.3], [x, y, z + 0.3], 10, 10, { drum: true, soft: true }); for (const s of [-1, 1]) b.beam('sign', [x, y, z + s * 0.3], [x, y, z + s * 0.45], 5, 5, { drum: true, soft: true }); for (const s of [-1, 1]) b.box('plant', [x - 6, x + 6], [y - 0.9, y + 0.9], [z + s * 0.6 - 0.1, z + s * 0.6 + 0.1], { soft: true }); });
   b.box('wood', [-53.6, -51.6], [PLAT, PLAT + 0.46], [237.4, 238]); b.pot(-48.6, PLAT, 237, 1.5); b.pot(-31.4, PLAT, 237, 1.5);
-  b.homes(Z(X1, -1), [z0, BOX.z[1]], PLAT, ['wBwP', 'PwLw', 'wBwB', 'TDsT'], { back: 0.7, h: 3.3, seed: 803, tint: 'amber', shade: 'blush' });
+  b.box('wall', [X1, X1 + 0.6], [pit, PLAT + 6.6], [242, BOX.z[1]]); b.homes(Z(X1, -1), [z0, 242], PLAT, ['wLw', 'DTs'], { back: 0.6, h: 3.3, seed: 803, tint: 'amber', shade: 'blush' });
 }
 function head(b: Build): void {
   const [z0, z1] = LEVELS.head, [a, c] = SOUTH_ROAD.z;
@@ -173,5 +178,6 @@ function hooks(b: Build): void {
 /** red lanterns down the whole stair: one at each side every few steps, and strings of them across */
 function lanterns(b: Build): void {
   for (const { z: [a, c] } of FLIGHTS) for (let z = a - 2.2; z > c; z -= 4.6) for (const x of [S0 + 0.2, S1 - 0.2]) { const y = stairY(z); b.box('red', [x - 0.06, x + 0.06], [y - 0.4, y + 3.1], [z - 0.06, z + 0.06], { soft: true }); lantern(b, x, y + 3.5, z); }
-  for (const z of [224, 190, 174, 157.6, 145, 135.6, 121]) { const y = stairY(z) + 8, x = (t: number): number => S0 - 0.4 + (S1 - S0 + 0.4) * t, sag = (t: number): number => y - 5 * t * (1 - t); for (let i = 0; i < 8; i++) { const t = (i + 0.5) / 8; b.beam('rail', [x(i / 8), sag(i / 8), z], [x((i + 1) / 8), sag((i + 1) / 8), z], 0.04, 0.04, { soft: true }); lantern(b, x(t), sag(t) - 0.6, z, 0.8); } b.box('red', [S0 - 0.5, S0 - 0.34], [stairY(z) - 1, y + 0.2], [z - 0.08, z + 0.08], { soft: true }); }
+  // (none where they would hang across the station's ring, seen from the Foot)
+  for (const z of [224, 190, 135.6, 121]) { const y = stairY(z) + 8, x = (t: number): number => S0 - 0.4 + (S1 - S0 + 0.4) * t, sag = (t: number): number => y - 5 * t * (1 - t); for (let i = 0; i < 8; i++) { const t = (i + 0.5) / 8; b.beam('rail', [x(i / 8), sag(i / 8), z], [x((i + 1) / 8), sag((i + 1) / 8), z], 0.04, 0.04, { soft: true }); lantern(b, x(t), sag(t) - 0.6, z, 0.8); } b.box('red', [S0 - 0.5, S0 - 0.34], [stairY(z) - 1, y + 0.2], [z - 0.08, z + 0.08], { soft: true }); }
 }

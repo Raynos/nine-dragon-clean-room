@@ -1,15 +1,24 @@
 // Eighteen Steps on its own ground, joined to Taiping Ward: one stair from the train to the Water Gate, its foot seen
 // from its head, nothing beside it to choose, and as easy to go up as down. The hero's own body runs it (body.ts).
+import RAPIER from '@dimforge/rapier3d-compat';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { G_PLATFORM, G_WORLD, groups, Physics } from '../../src/core/physics';
+import { Place } from '../../src/core/place';
+import { fromCar, Rides } from '../../src/core/rides';
 import { bakeGround } from '../../src/ground/bake';
 import { HandCity } from '../../src/ground/city';
 import { FlatNav } from '../../src/ground/flat-nav';
 import { M } from '../../src/metrics';
 import type { P3 } from '../../src/places/build';
+import { place as square } from '../../src/places/dragon-gate-square/layout';
 import { place } from '../../src/places/eighteen-steps/layout';
 import { DOES, FLIGHTS, FOOT, GATE_JOIN, LIFE, spots, stairY, WIDE } from '../../src/places/eighteen-steps/plan';
 import { place as taiping } from '../../src/places/taiping-ward/layout';
 import { GATE, STEPS_JOIN } from '../../src/places/taiping-ward/plan';
+import { place as throughTowerStation } from '../../src/places/through-tower-station/layout';
+import { place as market } from '../../src/places/west-market/layout';
+import { LINE_ID, openRides } from '../../src/world/open-rides';
+import { Bot } from '../bot';
 import { BLIND, say, sight, type Stretch } from '../ground/sight';
 import { noWayDown, runAtWalls, runThrough } from './body';
 
@@ -34,7 +43,7 @@ describe('Eighteen Steps', () => {
       { from: 'eighteen-steps:station', to: 'eighteen-steps:foot', what: 'the Water Gate at the bottom, from the train', mark: 'steps-foot' },
       { from: 'eighteen-steps:heart', to: 'eighteen-steps:foot', what: 'the Water Gate, from the long landing', mark: 'steps-foot' },
       { from: 'eighteen-steps:foot', to: 'eighteen-steps:station', what: 'the hook poles, from the foot', mark: 'pole-41' },
-      { from: 'eighteen-steps:foot', to: 'eighteen-steps:station', what: 'the train’s red ring, from the foot', mark: 'station-mast' },
+      { from: 'eighteen-steps:foot', to: 'eighteen-steps:station', what: 'the train’s green ring, from the foot', mark: 'station-mast' },
       { from: 'taiping-ward:heart', to: 'eighteen-steps:station', what: 'the stair back up, from Mr. Ho', mark: 'gate-stair' },
       { from: 'eighteen-steps:foot', to: 'eighteen-steps:station', what: 'the arch at the top, from the foot', mark: 'stair-arch' },
     ], seen = list.map((s) => sight(city, nav, s));
@@ -75,4 +84,35 @@ describe('Eighteen Steps, under the hero', () => {
   it('holds whoever runs at its rails: nobody falls off, nobody is shut in', async () => { expect(await runAtWalls(city, nav, place, HEART)).toEqual([]); }, 120_000);
   it('lets whoever hooks up come down again', () => { expect(noWayDown(nav, place, HEART)).toEqual([]); });
   it('is a race of well under 45 seconds from Siu Ling to the long landing', () => { expect(way(at('stair-high-2'), HEART) / M.runSpeed).toBeLessThan(20); });
+});
+
+describe('the train to Eighteen Steps', () => {
+  it('runs the whole line with all four places built, touches nothing, and puts a rider down on the platform', async () => {
+    const places = [square, throughTowerStation, market, place], all = new HandCity(places), phys = await Physics.create(), world = new Place(phys, all.geo), rides = new Rides(phys, openRides(places)), ride = rides.get(LINE_ID);
+    const bot = new Bot(world, V(at('station'))), h = bot.hero, bad = new Map<string, string>(), stops = new Set<string>(), shape = new RAPIER.Cuboid(1.55, 1.65, 4.5);
+    const tick = (): void => { h.tick(bot.pad, bot.look); rides.tick(h); phys.step(); bot.pad.now += M.tick; };
+    const meets = (): void => { for (const { pose } of ride.cars) { const c = fromCar(pose, { x: 0, y: 1.8, z: 0 }); phys.world.intersectionsWithShape(c, pose.rot, shape, (hit) => { const t = hit.translation(), k = [t.x, t.y, t.z].map((v) => v.toFixed(1)).join(); if (!bad.has(k)) bad.set(k, `${k} meets a car at ${[c.x, c.y, c.z].map((v) => v.toFixed(1)).join()}`); return bad.size < 50; }, undefined, groups(G_PLATFORM, G_WORLD)); } };
+    // out to the Steps and back to the Market, where the rider gets on; then to the Steps again, standing still
+    const last = ride.spec.stops.length - 1; let n = 0, steps = 0, boarded = false, pushed = 0;
+    for (; n < 60 * 500; n++) {
+      tick(); if (n % 3 === 0) meets();
+      if (ride.at !== null) stops.add(ride.spec.stops[ride.at].id);
+      if (!boarded && stops.size === last + 1 && ride.at === last - 1) { const c = ride.cars[1].pose; h.teleport({ x: c.x, y: c.y + 0.05, z: c.z }); boarded = true; continue; }
+      if (boarded && ride.at !== last) { pushed = Math.max(pushed, Math.abs(h.pos.y - ride.cars[1].pose.y)); steps++; }
+      if (boarded && ride.at === last && steps > 60) break;
+    }
+    for (let i = 0; i < 60; i++) tick();
+    expect([...bad.values()]).toEqual([]); expect(stops.size).toBe(4); expect(boarded).toBe(true); expect(pushed).toBeLessThan(0.6);
+    expect(Math.hypot(h.pos.x + 40, h.pos.z - 245)).toBeLessThan(1.5); bot.stick(0, -1); for (let i = 0; i < 60; i++) tick();
+    expect(h.pos.z).toBeLessThan(242.5); expect(Math.abs(h.pos.y - place.spawn.at[1])).toBeLessThan(0.3);
+  }, 120_000);
+  it('takes along whoever stands on the middle line of a car, at every stop', async () => {
+    const all = new HandCity([square, throughTowerStation, market, place]), phys = await Physics.create(), world = new Place(phys, all.geo), rides = new Rides(phys, openRides([square, throughTowerStation, market, place])), ride = rides.get(LINE_ID), bot = new Bot(world, V(at('station'))), h = bot.hero, left: string[] = [];
+    for (let i = 0; i < ride.spec.stops.length; i++) for (const [c, car] of ride.cars.entries()) {
+      ride.load({ reached: [], shut: [], at: ride.spec.stops[i].id }); rides.tick(h); phys.step(); const p = car.pose; h.teleport({ x: p.x, y: p.y + 0.05, z: p.z });
+      for (let n = 0; n < 30; n++) { h.tick(bot.pad, bot.look); rides.tick(h); phys.step(); bot.pad.now += M.tick; }
+      if (ride.aboard !== c) left.push(`${ride.spec.stops[i].id}, car ${c}: aboard ${ride.aboard}`);
+    }
+    expect(left).toEqual([]);
+  }, 60_000);
 });
