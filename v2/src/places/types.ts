@@ -21,6 +21,8 @@ export interface PlaceDef {
   readonly spots: Readonly<Record<string, P3>>;
   /** roofs and decks over a fight, by the role of its ground: where a shooter stands, 3 to 8 m up, in plain sight */
   readonly perches?: Readonly<Record<string, readonly P3[]>>;
+  /** where a cutscene is played, by the scene: the foot of its stairs, and the bearing they go up on (degrees, 0 north, 90 east) */
+  readonly stages?: Readonly<Record<string, { readonly foot: P3; readonly up: number }>>;
   readonly roads: readonly Road[];
   readonly courts: readonly Court[];
 }

@@ -89,7 +89,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   view.scene.background = sky;
   view.scene.fog = new THREE.Fog(0x8796a1, 50, 260);
   // the Sunny City stands whole from the first frame: nothing of it streams in
-  const day = hand && new PlainDay(view, tier, hand);
+  const day = hand && new PlainDay(view, tier, hand, (p) => { const t = phys.cast(p.x, p.y + 0.5, p.z, 0, -1, 0, 30)?.t; return t === undefined ? null : p.y + 0.5 - t; });
   const hero = new Mover(place, spawn), rescue = new Rescue(hero, () => spawn), cam = new SpringCamera(phys), input = new Input(canvas);
   cam.yaw = (-Number(q.get('yaw') ?? 0) * Math.PI) / 180;
   cam.pitch = (Number(q.get('pitch') ?? -4) * Math.PI) / 180;

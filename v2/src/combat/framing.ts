@@ -41,7 +41,7 @@ export class Framing {
     this.choose(dt);
     const foe = fight.fighter.drawn === 'melee' && fight.hero.st !== 'glide' && fight.hero.st !== 'dive' ? this.foe : null;
     this.on = damp(this.on, foe ? 1 : 0, FRAME.blend, dt);
-    const free = cam.handsOff > FRAME.handsOff;
+    const late = fight.director.tells.some((t) => !t.struck && t.foe.open && !fight.inView(t.foe)), free = cam.handsOff > (late ? FRAME.handsOffLate : FRAME.handsOff);
     if (foe && (this.wait -= dt) <= 0) { this.wait = FRAME.every; this.plan(foe, feet, aspect, free); }
     this.upFor -= dt;
     if (!foe && this.upFor <= 0) this.wantOver = 0;

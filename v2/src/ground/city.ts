@@ -72,6 +72,7 @@ export class HandCity implements CellSource {
   }
   /** changes whenever the shape of a District does, so a saved point is not trusted after it */
   shapeOf(w: string): string { const d = this.places.find((p) => p.id === w.split(/[:/]/)[0]); return d ? JSON.stringify([d.box, d.roads, d.courts, d.spots]) : ''; }
+  stage(scene: string): { foot: P3; up: number } | null { return this.places.map((p) => p.stages?.[scene]).find(Boolean) ?? null; }
   perches(role: string): Vec[] { return this.places.flatMap((p) => p.perches?.[role] ?? []).map(vec); }
   knows(role: string): boolean { return this.spots.has(role); }
   spot(role: string): Vec { const p = this.spots.get(role); if (!p) throw new Error(`no place in the Sunny City for ${role}`); return vec(p); }
