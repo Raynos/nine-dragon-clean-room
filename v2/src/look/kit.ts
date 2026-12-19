@@ -170,29 +170,50 @@ export class KitChunk {
 
   /** Build the chunk's meshes. One draw per part used, plus one per static material. */
   build(): THREE.Group {
+    const group = KitChunk.instanced([this]);
+    for (const m of [...this.buildStatics().children]) group.add(m);
+    return group;
+  }
+
+  /**
+   * The instanced half of many chunks as one group: one draw per part however many chunks use it. A streamed
+   * city keeps a chunk per cell and calls this again when a cell comes or goes.
+   */
+  static instanced(chunks: readonly KitChunk[]): THREE.Group {
     const group = new THREE.Group();
-    for (const b of this.buckets.values()) {
-      const n = b.seed.length;
-      const src = b.part.geo;
+    if (!chunks.length) return group;
+    const kit = chunks[0].kit, all = new Map<Built, Bucket[]>();
+    for (const c of chunks) for (const [part, b] of c.buckets) { const l = all.get(part); if (l) l.push(b); else all.set(part, [b]); }
+    for (const [part, list] of all) {
+      const n = list.reduce((a, b) => a + b.seed.length, 0), src = part.geo;
+      const seed = new Float32Array(n), tint = new Float32Array(n * 3), data = new Float32Array(n * 4), mats = new Float32Array(n * 16);
+      let at = 0;
+      for (const b of list) { seed.set(b.seed, at); tint.set(b.tint, at * 3); data.set(b.data, at * 4); mats.set(b.m, at * 16); at += b.seed.length; }
       // share the vertex buffers, own the per-instance ones
       const geo = new THREE.BufferGeometry();
-      for (const k of Object.keys(src.attributes)) geo.setAttribute(k, src.attributes[k]);
+      for (const key of Object.keys(src.attributes)) geo.setAttribute(key, src.attributes[key]);
       if (src.index) geo.setIndex(src.index);
-      geo.setAttribute('aSeed', new THREE.InstancedBufferAttribute(new Float32Array(b.seed), 1));
-      geo.setAttribute('aTint', new THREE.InstancedBufferAttribute(new Float32Array(b.tint), 3));
-      geo.setAttribute('aData', new THREE.InstancedBufferAttribute(new Float32Array(b.data), 4));
-      const material = this.kit.materials[b.part.mat];
-      if (!material) throw new Error(`look kit: no material "${b.part.mat}"`);
+      geo.setAttribute('aSeed', new THREE.InstancedBufferAttribute(seed, 1));
+      geo.setAttribute('aTint', new THREE.InstancedBufferAttribute(tint, 3));
+      geo.setAttribute('aData', new THREE.InstancedBufferAttribute(data, 4));
+      const material = kit.materials[part.mat];
+      if (!material) throw new Error(`look kit: no material "${part.mat}"`);
       const mesh = new THREE.InstancedMesh(geo, material, n);
-      mesh.instanceMatrix.array.set(b.m);
+      mesh.instanceMatrix.array.set(mats);
       mesh.instanceMatrix.needsUpdate = true;
       mesh.computeBoundingSphere();
       mesh.computeBoundingBox();
       mesh.matrixAutoUpdate = false;
-      if (b.part.small) mesh.layers.set(LAYER_SMALL);
-      mesh.name = `kit:${b.part.mat}`;
+      if (part.small) mesh.layers.set(LAYER_SMALL);
+      mesh.name = `kit:${part.mat}`;
       group.add(mesh);
     }
+    return group;
+  }
+
+  /** The chunk's one-off geometry, a mesh per material: built once, owned by the chunk. */
+  buildStatics(): THREE.Group {
+    const group = new THREE.Group();
     for (const [key, s] of this.statics) {
       const mat = key.split(':')[0];
       const geo = s.geo.build();

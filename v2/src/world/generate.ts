@@ -11,7 +11,7 @@ import { turn, type BoxCol, type CellGeo, type TriCol } from '../core/physics';
 import type { CellData, Updraft } from '../core/place';
 import { M } from '../metrics';
 import { COL, corner, DECK, inCube, isPaved, LAYERS, mid, SIDE, STOREY, type Column, type Floor } from './columns';
-import { openings, walls, type CellDressing } from './dress';
+import { floors, openings, props, walls, type CellDressing } from './dress';
 import { HAND, type Hand } from './hand';
 import { KitMaker, type Kit, type KitAnchor, type Piece } from './kit';
 import { MeshMaker, type CellMesh } from './mesh';
@@ -99,7 +99,7 @@ export class City {
     }
     return {
       solids: c.boxes.filter((b) => !b.rot).map((b) => [b.x - b.hx, b.y - b.hy, b.z - b.hz, b.x + b.hx, b.y + b.hy, b.z + b.hz] as const),
-      openings: openings(this.plan, id), walls: walls(this.plan, this.kit.columns, near, id), props: [],
+      openings: openings(this.plan, id), walls: walls(this.plan, this.kit.columns, near, id), props: props(this.plan, id), floors: floors(c.patches),
     };
   }
   /** The Throat's nets, a strip of box for each row of columns. */

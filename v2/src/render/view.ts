@@ -32,8 +32,15 @@ export class View {
   readonly scene = new THREE.Scene();
   readonly camera = new THREE.PerspectiveCamera(60, 1, NEAR, 600);
   private pipeline: THREE.RenderPipeline;
-  private sun = new THREE.DirectionalLight(0xfff0dd, 3);
+  /** the grey page's day: a sun with a shadow, and the sky's fill. A look that brings its own light turns them down. */
+  readonly sun = new THREE.DirectionalLight(0xfff0dd, 3);
+  readonly fill = new THREE.HemisphereLight(0xbfd4e6, 0x5a5048, 1.6);
+  /** Set to draw the frame through another pipeline (src/look): `draw` still poses everything first. */
+  onRender: (() => void) | null = null;
+  /** Called each frame after the hero is placed: for a body that animates itself. */
+  onPose: ((hero: Mover, feet: Vec, shown: boolean, k: number) => void) | null = null;
   private hero = new THREE.Group();
+  private capsule: THREE.Object3D[] = [];
   private umbrella: THREE.Mesh;
   private rope: THREE.Mesh;
   private marks: { a: Anchor; mesh: THREE.Mesh }[];
@@ -46,7 +53,7 @@ export class View {
     const s = this.scene, haze = new THREE.Color(0x8fa0ae);
     s.background = haze;
     s.fog = new THREE.Fog(haze, 60, 320);
-    s.add(new THREE.HemisphereLight(0xbfd4e6, 0x5a5048, 1.6));
+    s.add(this.fill);
     this.sun.castShadow = true;
     this.sun.shadow.mapSize.setScalar(tier.shadowMap);
     this.sun.shadow.normalBias = 0.05;
@@ -107,6 +114,7 @@ export class View {
     this.umbrella = new THREE.Mesh(new THREE.ConeGeometry(1.1, 0.45, 16, 1, true), new THREE.MeshStandardNodeMaterial({ color: 0xc2402c, side: THREE.DoubleSide }));
     this.umbrella.position.y = 2.3;
     this.hero.add(body, visor, this.umbrella);
+    this.capsule = [body, visor];
     this.hero.traverse((o) => { o.castShadow = true; });
     this.rope = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 1, 6), this.marked);
     s.add(this.hero, this.rope);
@@ -116,6 +124,18 @@ export class View {
     this.pipeline.outputColorTransform = false;
     this.pipeline.outputNode = renderOutput(pass(s, this.camera, { samples: 4 }).getTextureNode('output'), THREE.ACESFilmicToneMapping, THREE.SRGBColorSpace);
   }
+
+  /**
+   * Stand a real body in for the capsule (null puts the capsule back). The body is added to the scene as it
+   * is: whoever owns it places it, from `onPose`.
+   */
+  setBody(body: THREE.Object3D | null): void {
+    for (const o of this.capsule) o.visible = body === null;
+    if (this.body) this.scene.remove(this.body);
+    this.body = body;
+    if (body) this.scene.add(body);
+  }
+  private body: THREE.Object3D | null = null;
 
   resize(width: number, height: number, dpr: number): void {
     this.renderer.setPixelRatio(dpr);
@@ -139,6 +159,8 @@ export class View {
     this.hero.position.set(feet.x, feet.y, feet.z);
     this.hero.rotation.y = hero.facing;
     this.hero.visible = cam.heroShown;
+    if (this.body) this.body.visible = cam.heroShown;
+    this.onPose?.(hero, feet, cam.heroShown, k);
     this.umbrella.visible = hero.st === 'glide';
 
     const eye = hero.eye;
@@ -165,7 +187,7 @@ export class View {
     c.rotation.set(cam.look.pitch, cam.look.yaw, cam.roll, 'YXZ');
     c.fov = cam.fov;
     c.updateProjectionMatrix();
-    this.pipeline.render();
+    if (this.onRender) this.onRender(); else this.pipeline.render();
   }
 }
 

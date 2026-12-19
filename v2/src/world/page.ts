@@ -16,7 +16,7 @@ import { Place } from '../core/place';
 import { Rescue } from '../core/rescue';
 import { Rides } from '../core/rides';
 import { damp } from '../core/rng';
-import { CellStream } from '../core/stream';
+import { CellStream, type CellMeshes } from '../core/stream';
 import { livePanel } from '../dev/live';
 import { M } from '../metrics';
 import { FrameGovernor, TickClock } from '../render/frames';
@@ -65,7 +65,10 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   const geo = { solids: [], anchors: [], updrafts: [], labels: [], spawn };
   const place = new Place(phys), source = new CitySource(story), rides = new Rides(phys, rideSpecs(PLAN));
   for (const id of shutRides(PLAN, STORY[story])) rides.get(id).setShut(true);
-  const view = new View(renderer, tier, geo, rides), look = new CityLook(view.scene, source), stream = new CellStream(place, source, look);
+  const view = new View(renderer, tier, geo, rides), look = new CityLook(view.scene, source);
+  // ?dress=1: the look kit (look/city.ts) dresses cells as they stream, beside the grey mesh
+  let dressed: CellMeshes | null = null;
+  const stream = new CellStream(place, source, { add: (id, d) => { look.add(id, d); dressed?.add(id, d); }, remove: (id) => { look.remove(id); dressed?.remove(id); } });
   view.camera.far = 420;
   const sky = new THREE.Color(0xb9c9d4);
   view.scene.background = sky;
@@ -79,8 +82,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   const resize = () => view.resize(innerWidth, innerHeight, Math.min(devicePixelRatio, tier.maxDpr));
   addEventListener('resize', resize);
   resize();
-  // ?dress=1: the look kit dresses the cell the hero starts in and draws the frame in this page's place (look/city.ts)
-  if (q.get('dress') === '1') await (await import('../look/city')).dressCity({ renderer, view, tier, source, at: spawn });
+  if (q.get('dress') === '1') dressed = await (await import('../look/city')).CityDress.create({ renderer, view, tier, source, at: spawn });
   const where = new CityQuery(PLAN), size = () => `${canvas.width}x${canvas.height}`;
   const draws = () => { const r = renderer.info.render; return `${r.drawCalls} draws, ${(r.triangles / 1000).toFixed(0)}k triangles`; };
   const live = q.get('live') === '1' ? livePanel(tier.fps, () => `${tier.name} tier, ${backend}, ${size()}\n${draws()}\ncells in ${stream.loaded}, stood still for one ${stream.heldFor.toFixed(1)} s\nslowest cell ${source.worst.id} ${source.worst.ms.toFixed(0)} ms`) : null;
