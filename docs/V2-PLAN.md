@@ -109,10 +109,15 @@ reports are in.
   the generator builds on it: no street joined the four Roads
   Districts, and streets were at most 10 m tall, so the city would have
   felt like tunnels and not the approved canyons.
-- Running: plan fixes, then the greybox generator (Opus); touch
-  controls, rescue, rides and cell streaming (Opus); combat and foes
-  for levels 1 to 6 on a grey arena (Opus); the look kit and the
-  Courier (Fable). Next: the arrival square inside the greybox.
+- **Touch, rescue, rides and streaming merged.** The test course plays
+  by thumb. Phone link for builds of main, on Jake's own network only:
+  the spike's address with `/v2/?course=1`. The lead rebuilds it with
+  `vite build --config v2/vite.config.ts` into
+  `~/.cache/nine-dragon-spike/v2`.
+- Running: plan fixes, then the greybox generator (Opus); the voice,
+  mouth-timing and scene engine (Opus); combat and foes for levels 1
+  to 6 on a grey arena (Opus); the look kit (Fable); the Courier, the
+  face rig and the cutscene plan (Fable). Next: the arrival square inside the greybox.
 
 ## 1. The goal and the bar
 
