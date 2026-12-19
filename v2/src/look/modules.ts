@@ -199,6 +199,37 @@ export function registerModules(kit: Kit): void {
     },
   });
 
+  kit.define('bay.door', {
+    about: 'A street door: a painted timber leaf with a fanlight over it, a stone step, a tin hood.',
+    size: [BAY_W, ST, 0.5], variants: 3,
+    full: (_t, v) => {
+      const x0 = -0.55, x1 = 0.55, y0 = 0.0, y1 = 2.75, leaf = [0x1f5a48, 0x8a2218, 0x23466e][v];
+      const g = bayShell(x0, y0, x1, y1, 0.22);
+      // the leaf, set back in its reveal: two panels and a rail, a brass handle
+      g.hex(leaf).surf(S.lacquer);
+      g.box(x1 - x0, 2.1, 0.06, 0, 1.05, -0.17, NZ | PX | NX | NY);
+      g.hex(C.timberDark).surf(S.timber);
+      g.box(x1 - x0, 0.08, 0.08, 0, 2.14, -0.16, NZ | PX | NX);
+      g.box(0.05, 2.1, 0.02, 0, 1.05, -0.135, NZ | NY);
+      g.hex(C.gold).surf(S.gold);
+      g.box(0.04, 0.16, 0.04, 0.12, 1.05, -0.12, NZ);
+      // the step and the hood
+      g.hex(C.stone).surf(S.stone);
+      g.box(x1 - x0 + 0.5, 0.14, 0.42, 0, 0.07, 0.12, NZ | NY);
+      g.hex(C.galv).surf(S.corrugated);
+      g.box(x1 - x0 + 0.7, 0.05, 0.6, 0, y1 + 0.2, 0.28, NZ);
+      return [{ geo: g }, glassPart(x0, 2.18, x1, y1, -0.17)];
+    },
+    lod: (_t, v) => {
+      const g = new Geo();
+      g.hex(C.plaster).surf(S.plaster, true);
+      g.rectZ(-BAY_W / 2, 0, BAY_W / 2, ST, 0);
+      g.hex([0x1f5a48, 0x8a2218, 0x23466e][v]).surf(S.lacquer);
+      g.rectZ(-0.55, 0, 0.55, 2.1, 0.01);
+      return [{ geo: g }, glassPart(-0.55, 2.18, 0.55, 2.75, 0.01, 2)];
+    },
+  });
+
   kit.define('bay.shop', {
     about: 'A ground-floor shopfront: open front with a half-raised shutter, lit inside, a band for its sign.',
     size: [BAY_W, ST, 0.5],
@@ -676,6 +707,16 @@ export function registerModules(kit: Kit): void {
       g.cyl(0.2, 0.26, 0.36, 9, 0, 0, 0, 'y', false);
       g.hex(C.leaf).surf(S.foliage);
       for (let i = 0; i < 4; i++) g.sphere(r.range(0.2, 0.34), r.range(-0.18, 0.18), 0.55 + r.range(0, 0.4), r.range(-0.18, 0.18), 7, 5, r.range(0.8, 1.2));
+      return [{ geo: g, small: true }];
+    },
+    // seen from the street below: the pot and two rough balls of leaf
+    lod: (_t, v) => {
+      const g = new Geo();
+      g.hex(C.pot).surf(S.concrete);
+      g.cyl(0.2, 0.26, 0.36, 5, 0, 0, 0, 'y', false);
+      g.hex(C.leaf).surf(S.foliage);
+      g.sphere(0.34, v ? 0.06 : -0.05, 0.66, 0, 5, 3, 1.1);
+      g.sphere(0.24, v ? -0.14 : 0.15, 0.92, 0.08, 5, 3, 1);
       return [{ geo: g, small: true }];
     },
   });
