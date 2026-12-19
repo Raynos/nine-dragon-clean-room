@@ -5,6 +5,26 @@ import type * as THREE from 'three/webgpu';
 type Held = { o: THREE.Object3D; visible: boolean; culled: boolean };
 const lit = (o: THREE.Object3D): boolean => { let is = false; o.traverse((x) => { is ||= (x as THREE.Light).isLight === true; }); return is; };
 
+/**
+ * The engine (three r187) remembers what a scene's shaders depend on until the next picture begins. The mirror in the wet
+ * paving is a picture inside the picture, of the same scene without its lamps: for the rest of the outer one the engine goes
+ * on with the mirror's answer. So everything had two sets of shaders, one for frames with the mirror and one for frames
+ * without, and worked the second out in play, seven objects in one frame (217 ms on a slow phone). Here the answer is asked
+ * for again whenever the lamps are not those it was given for.
+ */
+export function honestKeys(renderer: THREE.WebGPURenderer): void {
+  type Lights = { getLights(): unknown };
+  type Keys = { getCacheKey(scene: object, lights: Lights): number; callHashCache: { get(k: object[]): { callId: number } | undefined } };
+  const n = (renderer as unknown as { _nodes?: Keys })._nodes;
+  if (!n?.callHashCache) return;
+  const was = n.getCacheKey.bind(n), asked = new WeakMap<Lights, unknown>();
+  n.getCacheKey = (scene, lights) => {
+    const now = lights.getLights();
+    if (asked.get(lights) !== now) { const c = n.callHashCache.get([scene, lights]); if (c) c.callId = -1; asked.set(lights, now); }
+    return was(scene, lights);
+  };
+}
+
 export class WarmUp {
   private readonly held = new Map<THREE.Object3D, Held>();
   private stock: THREE.Object3D | null = null;

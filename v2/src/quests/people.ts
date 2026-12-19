@@ -4,7 +4,7 @@ import type { Where } from './places';
 import { VOICES, type VoiceId } from './lines';
 import type { LineRef } from './types';
 
-export type PersonId = Exclude<VoiceId, 'courier' | 'boy' | 'pole' | 'visor' | 'mask' | 'hawk'>;
+export type PersonId = Exclude<VoiceId, 'porter' | 'onlooker' | 'courier' | 'boy' | 'pole' | 'visor' | 'mask' | 'hawk'>;
 export interface Person { id: PersonId; name: string; at: Where; /** when no quest wants them: the first whose flag is up; the last has none */ chat: readonly { flag?: string; say: readonly LineRef[] }[]; /** where they live from then on: the last whose flag is up */ moves?: readonly { flag: string; at: Where }[] }
 
 const p = (id: PersonId, at: Where, ...chat: Person['chat']): Person => ({ id, name: VOICES[id].name, at, chat });

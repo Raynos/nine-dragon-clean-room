@@ -82,7 +82,7 @@ export class View {
   private far = new THREE.MeshStandardNodeMaterial({ color: 0x777b80, roughness: 0.6 });
   private marked = new THREE.MeshStandardNodeMaterial({ color: JADE, emissive: JADE, emissiveIntensity: 0.9 });
 
-  constructor(private renderer: THREE.WebGPURenderer, tier: Tier, geo: PlaceGeo, private rides: Rides, private bare = false) {
+  constructor(readonly renderer: THREE.WebGPURenderer, tier: Tier, geo: PlaceGeo, private rides: Rides, private bare = false) {
     this.camera.layers.enable(1); // (what the dressed city's mirror leaves out: look/kit.ts, LAYER_SMALL)
     const s = this.scene, haze = new THREE.Color(0x8fa0ae);
     s.background = haze;

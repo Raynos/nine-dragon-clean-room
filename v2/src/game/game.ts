@@ -24,6 +24,7 @@ import { words, type Words } from '../quests/words';
 import type { Columns } from '../world/columns';
 import { CityDens } from './dens';
 import { Folk } from './folk';
+import { Moments } from './moments';
 import { EDGE, Progress, type Grown } from './progress';
 import { built, freshSave, type GameSave } from './state';
 import { Ways } from './way';
@@ -38,6 +39,7 @@ export type GameEvent =
   | { type: 'soon'; lines: LineRef[] }
   | { type: 'level'; grown: Grown }
   | { type: 'coins'; n: number }
+  | { type: 'startle'; at: Vec }
   | { type: 'xp'; n: number }
   | { type: 'note'; text: string }
   | { type: 'down' } | { type: 'up' }
@@ -69,6 +71,7 @@ export class Game {
   readonly fight: Fight;
   readonly dens: CityDens;
   readonly nav: Nav;
+  readonly moments: Moments;
   readonly log: QuestLog;
   readonly progress: Progress;
   readonly rescue: Rescue;
@@ -132,6 +135,7 @@ export class Game {
     this.fight.fighter.grow(this.progress.save.level, this.tier(), this.progress.save.lining * LINING);
     this.dens = new CityDens(this.fight, cols, this.nav);
     this.folk = new Folk(this.log, this.nav);
+    this.moments = new Moments(this);
     this.fight.on((e) => this.fought(e));
     this.log.on((e) => this.quested(e));
     for (const { step } of this.log.live()) this.prepare(step);
@@ -161,6 +165,7 @@ export class Game {
 
     this.dens.tick();
     this.folk.tick(this.hero.pos);
+    this.moments.tick();
     this.speak();
     if ((this.noteT -= M.tick) <= 0) this.note = null;
 
@@ -425,6 +430,12 @@ export class Game {
   /** from the scene player: seen to its end or skipped, or broken off */
   sceneOver(id: SceneId, seen: boolean): void { if (seen) this.log.sceneOver(id); else this.log.sceneOff(id); }
 
+  // ---------------------------------------------------------------- on the way (game/moments.ts)
+  /** said by the way, when whoever is speaking is done */
+  bark(id: LineRef): void { this.queue.push(id); }
+  earn(coins: number): void { this.win(coins); }
+  /** people near look at it (the street sees to that) */
+  startle(at: Vec): void { this.emit({ type: 'startle', at }); }
   private win(coins: number): void { if (coins > 0) { this.progress.save.coins += coins; this.emit({ type: 'coins', n: coins }); } }
   private gain(xp: number): void {
     if (xp <= 0) return;

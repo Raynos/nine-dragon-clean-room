@@ -13,12 +13,16 @@ import type { Figure } from './view';
 export interface Story {
   riding?: unknown;
   fight: { foes: readonly { alive: boolean; awake: boolean; pos: Vec }[] };
+  /** people of something that happens on the way (game/moments.ts) */
+  moments?: { people: readonly Passer[] };
   folk: { bodies: readonly { person: { id: string }; pos: Vec; facing: number; walking: boolean }[] };
   log: { isDone(quest: string): boolean; tracked(): { step: { goal: { do: string } } } | null };
   target(): { at: Vec } | null;
   /** somebody in the story speaks, or a choice is open */
   speaking?: boolean;
 }
+/** somebody in a moment on the way */
+export interface Passer { person: { id: string }; pos: Vec; facing: number; walking: boolean; pace?: number; holds?: boolean; look?: Vec | null }
 /** the part of actors/mover.ts */
 export interface Walker { pos: Vec; vel: Vec; grounded: boolean }
 /** room round a quest person, round the place the quest points at, and round a scene's stage (m) */
@@ -27,6 +31,7 @@ const PERSON = 1.7, GOAL = 2.2, SCENE = 8;
 /** Who they are, where the street may not choose: 0 man to 1 woman, years, and the height of a child. quests/lines.ts says how they sound */
 const WHO: Readonly<Record<string, { sex: number; age: number; height?: number }>> = {
   seven: { sex: 1, age: 64 }, pang: { sex: 0, age: 55 }, yee: { sex: 0, age: 74 }, ho: { sex: 0, age: 54 }, chow: { sex: 0, age: 45 }, ma: { sex: 1, age: 55 },
+  porter: { sex: 0, age: 63 }, onlooker: { sex: 1, age: 56 },
   lau: { sex: 0, age: 78 }, mrs: { sex: 1, age: 74 }, ping: { sex: 1, age: 33 }, guo: { sex: 0, age: 64 }, fei: { sex: 0, age: 65 }, bo: { sex: 0, age: 56 }, jun: { sex: 0, age: 48 },
   fong: { sex: 1, age: 43 }, tam: { sex: 0, age: 44 }, lan: { sex: 1, age: 34 }, dou: { sex: 0, age: 16, height: 1.12 },
 };
@@ -54,9 +59,12 @@ export function street(g: Story, hero: Walker, scene: Ball | null = null): TownN
 /** The quests' people to draw: `town.draw(dt, eye, cast(game, hero, teller, late))`. Who speaks moves their mouth and hands, and looks at the hero, as the others near do. */
 export function cast(g: Story, hero: Pick<Walker, 'pos'>, teller: Pick<Teller, 'now' | 'mouth'>, late = 0): Figure[] {
   const { now } = teller, says = now && line(now.id).who, h = hero.pos, out: Figure[] = [];
-  for (const { person: { id }, pos, facing, walking } of g.folk.bodies) {
+  const all: readonly Passer[] = [...g.folk.bodies, ...(g.moments?.people ?? [])];
+  for (const { person: { id }, pos, facing, walking, pace, holds, look } of all) {
     if (SCENES.has(id)) continue;
-    const f: Figure = { key: id, pos, facing, pace: walking ? WALK : 0, ...WHO[id] };
+    const f: Figure = { key: id, pos, facing, pace: walking ? pace ?? WALK : 0, ...WHO[id] };
+    if (holds) f.job = 'parcel';
+    if (look) f.look = look;
     if (Math.hypot(pos.x - h.x, pos.y - h.y, pos.z - h.z) < EYES) f.look = { x: h.x, y: h.y + 1.6, z: h.z };
     if (now && says === id) {
       const face: FacePose = {}, n = Math.floor(now.t / HAND);
