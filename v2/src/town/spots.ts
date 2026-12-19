@@ -37,14 +37,14 @@ export interface LifeSpot {
 
 /**
  * Where people go. Points on the floor, 1 to 8 m apart, with a straight clear line 1.2 m wide from each to the next;
- * stairs are fine, drops and ladders are not. Strollers and porters may share a way.
+ * stairs are fine, drops and ladders are not. Strollers and porters may share a way. Bicycles need a loop of wide bends, no stairs, and nobody's spot within 0.9 m.
  */
 export interface LifeWay {
   id: string;
   points: readonly At[];
   /** from the last point back to the first. Else they turn round at the end, so end it out of sight: a door, a corner */
   loop: boolean;
-  who: 'strollers' | 'porters' | 'children' | 'thief and guard';
+  who: 'strollers' | 'porters' | 'children' | 'thief and guard' | 'bicycles';
   /** how many at once */
   people: number;
 }

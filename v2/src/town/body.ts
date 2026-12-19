@@ -31,7 +31,7 @@ export class Body {
   private readonly cloths: { a: THREE.BufferAttribute; at: number[]; how: number[] }[] = [];
 
   constructor(o: Order, made: Made, face: THREE.Texture, shared: Shared, readonly look: LookId | null, props: readonly Prop[] = []) {
-    const opts: CreateOptions & { head: unknown } = { outfit: o.outfit as Outfit, face, head: headOf(made) }, hero = (this.hero = create(o.params, o.seed, o.tier, opts));
+    const opts: CreateOptions & { head: unknown } = { outfit: o.outfit as Outfit, face, head: headOf(made), oneBody: true }, hero = (this.hero = create(o.params, o.seed, o.tier, opts));
     shared.dress(hero, face);
     this.shapes = hero.head?.geometry.morphAttributes.position ? new Shapes(hero.head) : null;
     this.doll = new Doll(hero.rig);
@@ -46,7 +46,7 @@ export class Body {
     }
     for (const m of hero.meshes as THREE.Mesh[]) {
       const a = m.geometry.attributes.color as THREE.BufferAttribute | undefined, at: number[] = [], how: number[] = [];
-      if (!a || (m.name !== 'gear' && m.name !== 'cloth')) continue;
+      if (!a || (m.name !== 'skin' && m.name !== 'gear' && m.name !== 'cloth')) continue;
       for (let i = 0; i < a.count; i++) { const d = dyed(a.getX(i), a.getY(i), a.getZ(i)); if (d) { at.push(i); how.push(...d); } }
       this.cloths.push({ a, at, how });
     }
@@ -60,6 +60,8 @@ export class Body {
       a.needsUpdate = true;
     }
   }
+  /** how far into their work they are, where something else moves with it */
+  beat(t: number): void { this.t = t; }
   /** handed to somebody else */
   give(who: string): void { this.who = who; this.age = 0; this.due = 0; this.now = this.job; this.full = 1; }
   update(dt: number, close: boolean): void { this.hero.update(dt, this.st); if (close) this.shapes?.apply(); }
