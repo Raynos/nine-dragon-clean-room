@@ -1,10 +1,12 @@
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
+import { voices } from './tools/voice/ship.ts';
 
 // Nine Dragon City V2. Its own root, port and cache; it never imports the old game in /src.
 export default defineConfig({
   root: import.meta.dirname,
   base: './',
+  plugins: [voices()],
   // in the tree, not in node_modules: agents' worktrees share one node_modules
   cacheDir: resolve(import.meta.dirname, '.vite'),
   server: { port: 47329, strictPort: true, host: true },
