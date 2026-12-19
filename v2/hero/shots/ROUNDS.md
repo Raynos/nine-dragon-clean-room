@@ -535,3 +535,37 @@ Still wrong, worst first:
 3. The feathers are stiff: they do not sway.
 4. The Red Mask's left hand, as above.
 5. The yoke is a plain band. A scalloped collar would be more theirs.
+
+## Sitting and cowering (2026-12-19)
+
+Pictures: `s1/people.jpg` (six people seated, then cowering, front and
+side) and `s1/moves.jpg` (Auntie Seven sits down, stands up, cowers
+and rises: one frame every 1/12 s). All from the viewer: nothing in
+the game sits or cowers yet, that is the town's to wire.
+
+`mode: 'sit'` with `seat` (default 0.46 m): hips a thigh's half
+thickness over the seat, thighs out and near level, feet flat with one
+drawn back, a hand on each thigh, the back a little slack. The skirt
+and coat lie on the seat. A kettle stands on the knee.
+
+`mode: 'cower'`: on the heels, back at about 45 degrees, head over the
+knees, both hands on the crown, a shake that comes and goes.
+
+Both are reached and left in 0.45 s, and both repeat every 2 s to the
+bone (eyes and lids apart), which is what the town bakes.
+
+Tests: `v2/tests/hero/seat.test.ts`, eight, on five people.
+
+People check: readable at 10 m as seated and as cowering (passed,
+pictures). Not judged at 1 m.
+
+Still wrong, worst first:
+
+1. An open long coat (Ma) hangs off the sides of the seat in two
+   stiff tails.
+2. Cowering, a long coat's skirt stands out behind as a shell instead
+   of pooling on the floor.
+3. The Courier's hat goes through his forearms when he cowers. He
+   does not cower in the game.
+4. Standing up, the knees are still bent for a few frames after the
+   0.45 s: the body is up, the legs settle.

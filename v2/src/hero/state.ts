@@ -25,10 +25,13 @@ export interface Vec3Like { x: number; y: number; z: number }
  *           is. Feet flat on the floor in front, hands on the thighs. `lookAt`, `face`, `talk` and one-shot actions work
  *           as they do standing. It takes 0.45 s to sit down or stand up. Standing, a body's feet are 0.36 m (at 1.75 m
  *           tall) in front of where it will sit: to sit down from a walk, stop there with the back to the seat and move
- *           `pos` to the seat over those 0.45 s, and the other way to stand up; the feet stay where they are.
- * - cower:  down on the heels, back rounded, head between the knees, arms over the head, shaking. `lookAt` is ignored.
- *           0.45 s down and up, where it stands.
- *           Seated or cowering, everything that moves by itself (breath, sway, the shake) repeats every 2 s.
+ *           `pos` to the seat over those 0.45 s, and the other way to stand up; the foot drawn back under the seat
+ *           stays where it is and the other comes back under the body in one short step. A kettle carried for work
+ *           stands on the knee with the hand on its handle.
+ * - cower:  down on the heels, back rounded, head over the knees, arms over the head, shaking. `lookAt` is ignored.
+ *           0.45 s down and up, where it stands. A hand that carries something for work keeps hold of it.
+ *           Seated or cowering, everything that moves by itself (breath, sway, the shake) repeats every 2 s, to the
+ *           bone, when no `lookAt` is given. All but the eyes and lids: they dart and blink when they will.
  */
 export type HeroMode = 'move' | 'dodge' | 'zip' | 'vault' | 'glide' | 'dive' | 'stun' | 'climb' | 'ladder' | 'down' | 'sit' | 'cower';
 
