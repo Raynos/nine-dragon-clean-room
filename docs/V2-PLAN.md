@@ -124,6 +124,14 @@ reports are in.
   mockup still wins on layered form, light contrast, carved detail and
   people. Phone link: the spike's address with `/look/?tier=phone`.
   Mist is asked on the progress page; thin is built meanwhile.
+- **Courier and cutscene plan merged** (`8cffbee`): `v2/src/hero/`
+  with an acting face rig, and `docs/v2/CUTSCENES.md`, accepted by the
+  lead. Scene 3 (Ma and the plumb line) plays in Dragon Vein: she has
+  come up from the Pump Cathedral to look at a fresh crack. Asked on
+  the progress page: would Jake act lines to a camera. Until he says
+  yes, faces are animated by hand and nothing is downloaded.
+- **Dressing hand-over merged** (`179a433`): `v2/src/world/dress.ts`
+  gives the look kit each cell's solids, sky openings, walls and slots.
 - **Greybox merged** (`1ee0270`): the whole city at `/v2/?city=1`
   (`&at=<district id>`, `&story=`), built in a worker and streamed by
   cell. Walked by script on WebGPU and WebGL2 at phone size. No rides
