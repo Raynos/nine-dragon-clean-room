@@ -63,7 +63,8 @@ export class QuestLog {
   raise(f: string): void { if (!this.flag(f)) this.save.flags.push(f); }
   /** may it begin? */
   open(q: Quest): boolean { return !this.isDone(q.id) && !(q.id in this.save.on) && (q.after ?? []).every((a) => this.isDone(a)); }
-  step(id: string): Step | null { const n = this.save.on[id]; return n === undefined ? null : this.get(id).steps[n] ?? null; }
+  /** (a quest that is on, but whose District is not built yet, waits: it keeps its place in the save) */
+  step(id: string): Step | null { const n = this.save.on[id]; return n === undefined ? null : this.byId.get(id)?.steps[n] ?? null; }
   /** every step that counts now: the quests that are on, then the first step of a side quest that waits to be found */
   live(): { quest: Quest; step: Step; begun: boolean }[] {
     const out = Object.keys(this.save.on).flatMap((id) => { const step = this.step(id); return step ? [{ quest: this.get(id), step, begun: true }] : []; });
