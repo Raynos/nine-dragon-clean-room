@@ -22,19 +22,30 @@ export const BROKEN: readonly string[] = [
 const STAIR = 0.2;
 /** a drop of more than this is worth saying: the way goes down here (m) */
 const JUMP = 1.5;
+/** who is further than this from a stair's foot is sent to the foot, and not up the stair (m) */
+const FOOT = 3;
 /** the marker stands this far ahead at most, and no nearer than this while there is way left (m) */
 const AHEAD = 24, LEAST = 5;
 
 interface Dot extends Vec { on: string; from: { k: number; l: number }[] }
 const dist = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 
-/** The floor under `to`, felt for a step at a time along a clear line: over a landing and then a stair the line is straight
- * on the plan but not in height, and its middle hangs in the air. */
-function feel(from: Vec, to: Vec, nav: Nav): Vec {
-  const n = Math.ceil(Math.hypot(to.x - from.x, to.z - from.z));
+/** The floor along a clear line, felt for a metre at a time: over a landing and then a stair the line is straight on the
+ * plan but not in height, and its middle would hang in the air. */
+function feel(from: Vec, to: Vec, nav: Nav): Vec[] {
+  const n = Math.max(1, Math.ceil(Math.hypot(to.x - from.x, to.z - from.z))), out: Vec[] = [];
   let on = from;
-  for (let i = 1; i <= n; i++) on = nav.nearest({ x: from.x + ((to.x - from.x) * i) / n, y: on.y, z: from.z + ((to.z - from.z) * i) / n }, 1.2) ?? on;
-  return on;
+  for (let i = 1; i <= n; i++) out.push((on = nav.nearest({ x: from.x + ((to.x - from.x) * i) / n, y: on.y, z: from.z + ((to.z - from.z) * i) / n }, 1.2) ?? on));
+  return out;
+}
+/** the next thing to walk to on a line of such steps: the foot of the stair on it; on a stair, the end of that stair; or the end of the line */
+export function landing(line: readonly Vec[]): number {
+  const last = line.length - 1, steep = (i: number): boolean => { const a = line[i], b = line[Math.min(last, i + 2)]; return Math.abs(b.y - a.y) > 0.25 * Math.hypot(b.x - a.x, b.z - a.z) && Math.abs(b.y - a.y) > 0.3; };
+  let i = 0;
+  while (i < last && !steep(i)) i++;
+  if (i >= FOOT || i >= last) return Math.min(i, last);
+  while (i < last && (steep(i) || steep(Math.min(last, i + 1)))) i++;
+  return i;
 }
 
 export class Ways {
@@ -42,7 +53,7 @@ export class Ways {
   private goal: Vec | null = null;
   private readonly hand: boolean = false;
   /** on ground built by hand: the corners of the way to a goal, what is left from each, and whether a stair is still to come */
-  private trail: { goal: Vec; way: Way[]; left: number[]; stairs: boolean[]; /** the corner they were last sent to: it never sends them back to one before it */ on: number } | null = null;
+  private trail: { goal: Vec; way: Way[]; left: number[]; stairs: boolean[]; /** the floor from each corner to the one after it, for who draws the way */ lines: Vec[][] | null; /** the corner they were last sent to: it never sends them back to one before it */ on: number } | null = null;
   /** what is left from each dot (metres, a poor street counting for more), the true metres, and the dot after it */
   private left = new Float64Array(0);
   private metres = new Float64Array(0);
@@ -162,11 +173,12 @@ export class Ways {
     const eye = nav.lineClear(h, h) ? h : nav.nearest(h, 2.5) ?? h;
     for (let again = 0; again < 2; again++) {
       if (again || !this.trail || dist(this.trail.goal, goal) > 1.5) {
-        const way = nav.path(h, goal);
+        // (through the whole city if it must be: once for a goal, and no foe waits for it)
+        const way = nav.path(h, goal, Infinity);
         if (!way) { this.trail = null; return null; }
         const left = way.map(() => 0), stairs = way.map(() => false);
         for (let k = way.length - 2; k >= 0; k--) { left[k] = left[k + 1] + dist(way[k], way[k + 1]); stairs[k] = stairs[k + 1] || (way[k + 1].drop ? way[k].y - way[k + 1].y > JUMP : this.stairs(way[k], way[k + 1], nav)); }
-        this.trail = { goal: { ...goal }, way, left, stairs, on: 0 };
+        this.trail = { goal: { ...goal }, way, left, stairs, lines: null, on: 0 };
       }
       const { way, left, stairs, on } = this.trail;
       for (let k = way.length - 1; k >= on; k--) {
@@ -176,13 +188,23 @@ export class Ways {
         // (at the corner itself: on to the next, which is in sight from it)
         if (d < 0.8 && k + 1 < way.length) { this.trail.on = k + 1; return { at: way[k + 1], left: d + left[k], stairs: stairs[k] }; }
         this.trail.on = k;
-        const t = edge ? 1 : Math.min(1, AHEAD / (d || 1)), q = { x: h.x + (p.x - h.x) * t, y: h.y + (p.y - h.y) * t, z: h.z + (p.z - h.z) * t };
-        return { at: t < 1 ? feel(eye, q, nav) : k === way.length - 1 ? goal : p, left: d + left[k], stairs: stairs[k] || (!edge && this.stairs(h, p, nav)) };
+        const there = { left: d + left[k], stairs: stairs[k] || (!edge && this.stairs(h, p, nav)) };
+        if (edge) return { at: p, ...there };
+        const line = feel(eye, p, nav), to = Math.min(landing(line), AHEAD - 1);
+        return { at: to < line.length - 1 ? line[to] : k === way.length - 1 ? goal : p, ...there };
       }
     }
     // (a way just found holds, though a line to its first corner grazes something: never the streets' way round instead)
     const { way, left, stairs } = this.trail!, d = dist(h, way[0]);
     return { at: way.length > 1 ? way[0] : goal, left: d + left[0], stairs: stairs[0] };
+  }
+  /** The whole way that `to` follows, on the floor, from `h` to the goal: what the map draws. Null while there is none on foot */
+  line(h: Vec, nav: Nav): Vec[] | null {
+    const t = this.trail;
+    if (!t) return null;
+    t.lines ??= t.way.map((p, k) => { const q = t.way[k + 1]; return !q ? [] : q.drop ? [q] : feel(p, q, nav); });
+    const p = t.way[t.on], d = dist(h, p);
+    return [{ ...h }, ...(p.drop || d < 1 ? [p] : feel(h, p, nav)), ...t.lines.slice(t.on).flat()];
   }
   /** how far it still is from `h` to `goal`, and where to run now: always somewhere the hero can simply walk at. `stairs`: one is on the way */
   to(h: Vec, goal: Vec, nav: Nav): { at: Vec; left: number; stairs: boolean } {

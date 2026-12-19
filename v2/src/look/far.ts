@@ -22,6 +22,26 @@ export const FAR_CODED = 64;
 /** metres to a step of those measures */
 export const FAR_STEP = 2;
 
+/** how far the plain city keeps behind the plane it was planned on: what is built by hand stands on that plane, and two
+ *  faces in one plane flicker, each winning the pixel by turns (0.08 m holds to some 300 m with the lens's near end at 0.1) */
+export const BEHIND = 0.08, STEP_BEHIND = 0.05;
+const thinOf = (w: FarWall): number => w.size.indexOf(Math.min(...w.size));
+/** For each block, how much thinner it is drawn on both its broad sides: BEHIND, and a step more for each other block that
+ *  has a broad side in the same plane and lies over it. Only the thin way, so that pieces of one deck still meet. */
+export function setBack(walls: readonly FarWall[]): number[] {
+  const back: number[] = [], planes = new Map<string, number[]>();
+  walls.forEach((w, i) => {
+    const k = thinOf(w), taken = new Set<number>(), keys = [-1, 1].map((e) => `${k}|${Math.round((w.at[k] + (e * w.size[k]) / 2) * 50)}`);
+    if (!w.basis) for (const key of keys) {
+      for (const j of planes.get(key) ?? []) if ([0, 1, 2].every((a) => a === k || Math.abs(w.at[a] - walls[j].at[a]) < (w.size[a] + walls[j].size[a]) / 2 - 0.05)) taken.add(back[j]);
+      const l = planes.get(key); if (l) l.push(i); else planes.set(key, [i]);
+    }
+    let n = 0; while (taken.has(n)) n++;
+    back.push(n);
+  });
+  return back.map((n, i) => Math.min(BEHIND + n * STEP_BEHIND, walls[i].size[thinOf(walls[i])] * 0.4));
+}
+
 /** One mesh of every block. `material` is the shell material (shell.ts): it reads `tint`, whose fourth byte is the tone. */
 export function farCity(walls: readonly FarWall[], marks: readonly FarMark[], material: THREE.Material): THREE.Mesh {
   const pos: number[] = [], nor: number[] = [], tint: number[] = [], idx: number[] = [];
@@ -105,7 +125,9 @@ export function farCity(walls: readonly FarWall[], marks: readonly FarMark[], ma
   let mirrored = false;
   const axes = (basis?: readonly [V3, V3, V3]): void => { if (basis) { X.set(...basis[0]); Y.set(...basis[1]); Z.set(...basis[2]); } else { X.set(1, 0, 0); Y.set(0, 1, 0); Z.set(0, 0, 1); } mirrored = p.crossVectors(Y, Z).dot(X) < 0; };
   const byte = (c: number): number => Math.round(Math.min(1, Math.max(0, c)) * 255);
-  for (const w of walls) {
+  const back = setBack(walls);
+  for (const [i, planned] of walls.entries()) {
+    const thin = thinOf(planned), w: FarWall = { ...planned, size: planned.size.map((c, a) => (a === thin ? c - 2 * back[i] : c)) as unknown as V3 };
     axes(w.basis);
     // a tall face is a tower's wall: the material paints it and gives it windows. Anything else is deck: pale warm stone
     // by day (the material shows a deck's top at about half its tint)
