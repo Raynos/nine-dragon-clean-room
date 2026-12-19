@@ -574,6 +574,19 @@ Answers so far are in section 2, "Answered 2026-12-18". Still open:
    difference between takes, so ship two or three takes per line as
    variations and do not ask again. Nobody who speaks Cantonese has
    checked the tones yet.
+   **Languages** (Jake, same day: "mix and match Mandarin and Cantonese
+   for fun. Make it cohesive though"). One rule, the lead's: the older
+   and deeper the people, the more Cantonese.
+   - *Mandarin* is the common tongue: the story, shops on the Roads, the
+     upper city, newcomers, young people, the medics.
+   - *Cantonese* belongs to the old families: the triads, the opera at
+     Pear Garden, the Old Streets and their elders, the Abbey of Wires.
+   - Stations announce in Mandarin, then Cantonese.
+   - A character keeps one language for life. Two people may each speak
+     their own and understand each other. A change of language is a
+     story beat, never an accident.
+   - Every line has English subtitles. Nothing the player must know is
+     only spoken. Signs stay in Traditional characters everywhere.
 3. **Mockups still to paint** (the Heights by day, the Undercity and
    fort, the restaurant, the monorail tower, the Spire): paint each
    before its stratum's slice, from greybox frames.
