@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import type { FacePose } from '../../src/hero/anim/face';
+import { sampleMouth } from '../../src/hero/anim/lipsync';
 import { Shelf, type VoiceSource } from '../../src/audio/voices/shelf';
 
 /** clips of ten seconds that arrive when told to */
@@ -26,6 +28,18 @@ describe('the voice shelf', () => {
     expect(shelf.get('a')).toBeNull();
     shelf.want([]);
     expect(shelf.seconds).toBeLessThanOrEqual(20);
+  });
+  it('a clip with no baked track gets its mouth from its sound: open in the voice, shut in the quiet', async () => {
+    const s = source(), rate = 22050, pcm = new Float32Array(rate * 2);
+    // half a second of nothing, a second of an open vowel, nothing
+    for (let i = rate / 2; i < rate * 1.5; i++) for (let h = 1; h < 24; h++) pcm[i] += (0.2 / (1 + Math.abs(h * 130 - 750) / 200)) * Math.sin((2 * Math.PI * h * 130 * i) / rate);
+    const shelf = new Shelf({ ...s.from, track: async () => { throw new Error('no track in this build'); } }, async () => ({ duration: 2, sampleRate: rate, getChannelData: () => pcm }) as unknown as AudioBuffer);
+    shelf.want(['a']);
+    await s.come('a');
+    const { track, heard } = shelf.get('a')!, jaw = (t: number) => { const f: FacePose = {}; sampleMouth(heard!, t, f); return f.jaw!; };
+    expect(track).toBeNull();
+    expect([jaw(0.2), jaw(1.8)]).toEqual([0, 0]);
+    expect(jaw(1)).toBeGreaterThan(0.5);
   });
   it('stops a fetch nobody wants any more, and asks again when they do', async () => {
     const s = source(), shelf = new Shelf(s.from, unpack);
