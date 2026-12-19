@@ -32,6 +32,9 @@ import type { SceneLens } from '../scene/player';
 import type { Speaking } from '../audio/speech';
 import type { Choice } from '../ui/cover';
 import type { ThumbKit } from '../ui/touch';
+import type { HandCity } from '../ground/city';
+import type { Nav } from '../foes/nav';
+import { openSunny } from '../ground/open';
 import type { Columns } from '../world/columns';
 import { Ahead } from '../world/ahead';
 import { groundOfCity } from '../world/generate';
@@ -51,9 +54,10 @@ const near = (a: Vec, b: Vec): boolean => Math.hypot(a.x - b.x, a.y - b.y, a.z -
 export const played = (q: URLSearchParams): boolean => !['still', 'walk', 'at'].some((k) => q.has(k));
 
 /** what is known before the world is there: the ground, and where on it this game begins */
-export interface Begin { cols: Columns; save: GameSave | undefined; spawn: Vec; test: string; /** null: this game is not kept */ keeper: Keeper | null; back: boolean }
-export function begin(q: URLSearchParams): Begin {
-  const cols = groundOfCity(PLAN), id = q.get('quest'), test = id ? testSave(id) : null, nav = CityNav.all(cols);
+export interface Begin { /** the hand-built city the game is played in; null: the old one, off the plan */ hand: HandCity | null; cols: Columns | Nav; save: GameSave | undefined; spawn: Vec; test: string; /** null: this game is not kept */ keeper: Keeper | null; back: boolean }
+export async function begin(q: URLSearchParams): Promise<Begin> {
+  // (?old=1: the city off the plan, until every District of the slice is built by hand)
+  const sunny = q.get('old') === '1' ? null : await openSunny(), hand = sunny?.city ?? null, plan = sunny ? null : groundOfCity(PLAN), cols = sunny?.nav ?? plan!, id = q.get('quest'), test = id ? testSave(id) : null, nav = sunny?.nav ?? CityNav.all(plan!);
   const keeper = id || q.get('bot') === '1' ? null : new Keeper();
   if (q.get('new') === '1') {
     keeper?.forget();
@@ -62,7 +66,7 @@ export function begin(q: URLSearchParams): Begin {
   }
   const old = keeper?.load() ?? null, save = test ?? old?.save, spawn = old ? settleIn(old, nav) : groundOf(save?.spot.on ?? START, nav);
   if (save) save.spot.at = { ...spawn };
-  return { cols, save, spawn: { ...spawn, y: spawn.y + 0.1 }, keeper, back: !!old, test: test ? `Test start: ${id}` : id ? `No such quest: ${id}` : '' };
+  return { hand, cols, save, spawn: { ...spawn, y: spawn.y + 0.1 }, keeper, back: !!old, test: test ? `Test start: ${id}` : id ? `No such quest: ${id}` : '' };
 }
 
 /** what the title offers: where they left off first. Nothing at all when a bot plays, or they have just chosen (?go=1) */
@@ -74,7 +78,7 @@ export function choices(b: Begin, q: URLSearchParams, start: () => void): Choice
     location.replace(url);
   };
   if (!b.back) return [{ name: 'New game', under: b.test, go: start }];
-  const level = b.save!.progress.level, home = PLAN.districts.find((d) => d.id === districtOf(b.save!.spot.on));
+  const level = b.save!.progress.level, home = (b.hand?.places ?? PLAN.districts).find((d) => d.id === districtOf(b.save!.spot.on));
   return [{ name: 'Continue', under: `Level ${level}${home ? `, ${home.name}` : ''}`, go: start }, { name: 'New game', sure: `Yes, forget level ${level}`, go: fresh }];
 }
 
@@ -85,7 +89,7 @@ export class Play {
   readonly hints: Hints;
   readonly hud: GameHud;
   private readonly framing: Framing;
-  private readonly ahead: Ahead;
+  private readonly ahead: Ahead | null;
   private readonly aim: AimHelp;
   private readonly kit: Kit;
   private readonly fightView: FightView;
@@ -100,7 +104,7 @@ export class Play {
 
   constructor(private readonly s: Stage) {
     const { cam, hero, scene, camera, input } = s;
-    this.ahead = new Ahead(s.begin.cols);
+    this.ahead = 'plan' in s.begin.cols ? new Ahead(s.begin.cols) : null;
     this.game = new Game({ place: s.place, hero, rides: s.rides, cols: s.begin.cols, save: s.begin.save });
     const { fight } = this.game;
     this.framing = new Framing(cam, fight); this.aim = new AimHelp(cam, fight); this.kit = new Kit(fight);
@@ -200,7 +204,7 @@ export class Play {
   frame(dt: number, feet: Vec, aspect: number): void {
     const { cam } = this.s, { game } = this;
     this.scenes.player.paused = this.paused;
-    this.ahead.run(feet.x, feet.z, 1.5);
+    this.ahead?.run(feet.x, feet.z, 1.5);
     if (!this.paused) this.aim.update(dt);
     this.framing.update(dt, feet, aspect);
     const id = game.box?.who ?? game.shop?.who, who = id && game.folk.of(id).pos;

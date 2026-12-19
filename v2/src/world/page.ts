@@ -19,7 +19,9 @@ import { Place } from '../core/place';
 import { Rescue } from '../core/rescue';
 import { Rides } from '../core/rides';
 import { damp } from '../core/rng';
-import { CellStream, type CellMeshes } from '../core/stream';
+import { CellStream, type CellMeshes, type CellSource } from '../core/stream';
+import { PlainDay } from '../ground/day';
+import { ears } from '../ground/ears';
 import { livePanel } from '../dev/live';
 import { M } from '../metrics';
 import { FrameGovernor, TickClock } from '../render/frames';
@@ -71,21 +73,23 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   const backend = (renderer.backend as { isWebGLBackend?: boolean }).isWebGLBackend ? 'WebGL2' : 'WebGPU';
   const still = q.get('still') === '1';
 
-  const game = await import('../game/play'), begin = game.played(q) ? game.begin(q) : null;
+  const game = await import('../game/play'), begin = game.played(q) ? await game.begin(q) : null, hand = begin?.hand ?? null;
   cover.step('plan');
   const spawn = begin?.spawn ?? startAt(q.get('at') ?? 'dragon-gate-square'), name = q.get('story') ?? 'netsUp';
   const story = (name in STORY ? name : 'netsUp') as keyof typeof STORY;
   const geo = { solids: [], anchors: [], updrafts: [], labels: [], spawn };
-  const place = new Place(phys), source = new CitySource(story), rides = new Rides(phys, rideSpecs(PLAN));
-  for (const id of shutRides(PLAN, STORY[story])) rides.get(id).setShut(true);
-  const view = new View(renderer, tier, geo, rides), look = new CityLook(view.scene, source);
+  const place = new Place(phys), old = hand ? null : new CitySource(story), source: CellSource = hand ?? old!, rides = new Rides(phys, hand ? [] : rideSpecs(PLAN));
+  if (!hand) for (const id of shutRides(PLAN, STORY[story])) rides.get(id).setShut(true);
+  const view = new View(renderer, tier, geo, rides), look = old && new CityLook(view.scene, old);
   // ?dress=1: the look kit (look/city.ts) dresses cells as they stream, beside the grey mesh
   let dressed: CellMeshes | null = null;
-  const stream = new CellStream(place, source, { add: (id, d) => { look.add(id, d); dressed?.add(id, d); }, remove: (id) => { look.remove(id); dressed?.remove(id); } });
+  const stream = new CellStream(place, source, { add: (id, d) => { look?.add(id, d); dressed?.add(id, d); }, remove: (id) => { look?.remove(id); dressed?.remove(id); } });
   view.camera.far = 420;
   const sky = new THREE.Color(0xb9c9d4);
   view.scene.background = sky;
   view.scene.fog = new THREE.Fog(0x8796a1, 50, 260);
+  // the Sunny City stands whole from the first frame: nothing of it streams in
+  const day = hand && new PlainDay(view, tier, hand);
   const hero = new Mover(place, spawn), rescue = new Rescue(hero, () => spawn), cam = new SpringCamera(phys), input = new Input(canvas);
   cam.yaw = (-Number(q.get('yaw') ?? 0) * Math.PI) / 180;
   cam.pitch = (Number(q.get('pitch') ?? -4) * Math.PI) / 180;
@@ -96,14 +100,16 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   addEventListener('resize', resize);
   resize();
   // the game is played in the dressed city; a grey one is ?dress=0. The dressing follows the hero, so it starts where they stand
-  const look2 = q.get('dress') === '1' || (begin && q.get('dress') !== '0') ? await (await import('../look/city')).CityDress.create({ renderer, view, tier, source, at: spawn, cam, hero, yawGiven: q.has('yaw') || !!begin, done: (part) => cover.step('dress', part) }) : null;
+  const look2 = old && (q.get('dress') === '1' || (begin && q.get('dress') !== '0')) ? await (await import('../look/city')).CityDress.create({ renderer, view, tier, source: old, at: spawn, cam, hero, yawGiven: q.has('yaw') || !!begin, done: (part) => cover.step('dress', part) }) : null;
   dressed = look2;
   cover.step('dress');
   const where = new CityQuery(PLAN), size = () => `${canvas.width}x${canvas.height}`;
   const draws = () => { const r = renderer.info.render; return `${r.drawCalls} draws, ${(r.triangles / 1000).toFixed(0)}k triangles`; };
-  const live = q.get('live') === '1' ? livePanel(tier.fps, () => `${tier.name} tier, ${backend}, ${size()}\n${draws()}\ncells in ${stream.loaded}, stood still for one ${stream.heldFor.toFixed(1)} s\nslowest cell ${source.worst.id} ${source.worst.ms.toFixed(0)} ms`) : null;
+  const live = q.get('live') === '1' ? livePanel(tier.fps, () => `${tier.name} tier, ${backend}, ${size()}\n${draws()}\ncells in ${stream.loaded}, stood still for one ${stream.heldFor.toFixed(1)} s\nslowest cell ${old?.worst.id} ${old?.worst.ms.toFixed(0)} ms`) : null;
 
-  const sound = new PageSound(q, tier.name, { where, phys });
+  const sound = new PageSound(q, tier.name, { where: hand ? ears(hand) : where, phys });
+  // (after the rain: the stones are still wet, the sky is not)
+  if (hand && !q.has('rain')) sound.wet = 0;
   const play = begin && new game.Play({ begin, scene: view.scene, camera: view.camera, place, hero, rides, cam, input, sound, q, view, dress: look2, phone: tier.name === 'phone' });
   // the street's people: in the empty city for now; the game gives them its own folk, foes and quests first (town/town.ts, TownNow)
   const town = still || play ? null : new Town({ scene: view.scene, phys, tier, sound, rides, ready: (p) => stream.ready(cellOf(p.x, p.y, p.z)) }), subs = town && scenePage(NO_SCENES, () => town.said());
@@ -196,7 +202,8 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
     } else cam.update(dt, feet, innerWidth / innerHeight, play?.fighting ? undefined : { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) });
     const arm = play?.lens(feet, innerWidth / innerHeight);
     play?.draw(dt);
-    look.draw(now, cam.eye, hero.zip?.a ?? (still ? null : hero.hook));
+    day?.follow(feet);
+    look?.draw(now, cam.eye, hero.zip?.a ?? (still ? null : hero.hook));
     const lens = play?.eye(dt, innerWidth / innerHeight, k) ?? cam;
     view.draw(hero, feet, lens, k);
     play?.after(dt);
