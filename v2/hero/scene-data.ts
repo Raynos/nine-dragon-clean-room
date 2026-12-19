@@ -114,7 +114,7 @@ export const DONT_GO: SceneData = {
       tall: { fov: 52, fill: 0.8 } },
     { t: 2.7, name: 'the warning', frame: ['grandpa:top', 'grandpa:chest'], az: -171, el: 2, fov: 21, fill: 0.74, push: 0.9, lead: [-0.12, 0.06], key: 60, soft: 1.8,
       tall: { az: -176, fov: 27, fill: 0.5, lead: [0, 0.14] } },
-    { t: 7.1, name: 'the look up', frame: ['courier:top', 'courier:chest'], az: 86, el: -6, fov: 24, fill: 0.72, orbit: -8, lead: [0.16, 0.02], key: 145, soft: 0.6,
+    { t: 7.1, name: 'the look up', frame: ['courier:top', 'courier:chest'], az: 106, el: -6, fov: 24, fill: 0.72, orbit: -6, lead: [0.06, 0.02], key: 140, soft: 0.6,
       tall: { fov: 34, fill: 0.62, lead: [0, 0.08] } },
     { t: 8.9, name: 'she drops in', frame: ['girl:top', 'girl:chest'], from: [-6.2, 1.85, -1.7], to: [-6.25, 1.8, -1.95], az: 0, el: 0, fov: 17, track: 4, lead: [0.2, 0.04], key: 55, soft: 3,
       tall: { from: [-6.5, 1.75, -1.6], to: [-6.5, 1.7, -1.8], fov: 30, lead: [0, 0.14] } },
