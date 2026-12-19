@@ -45,7 +45,7 @@ export const DENS: readonly DenPlan[] = [
   sent('eighteen-steps/mid-landing', 'The long landing', 3, ['visor_blade', 'visor_blade', 'visor_gunner']),
   den('eighteen-steps/back-steps@0.6', 'The back steps', 3, ['cleaver_boy', 'cleaver_boy', 'red_pole']),
   den('eighteen-steps/dye-vats@0.4', 'The dye vats', 3, ['visor_blade', 'visor_blade'], ['visor_gunner', 'lookout']),
-  den('eighteen-steps/steps-up@0.75', 'The top of the stairs', 4, ['visor_blade', 'visor_blade', 'visor_gunner'], ['lookout']),
+  den('eighteen-steps/steps-up@0.72', 'The top of the stairs', 4, ['visor_blade', 'visor_blade', 'visor_gunner'], ['lookout']),
   // Taiping Ward: Painted Faces by day, jiangshi where it drips
   sent('taiping-ward/noodle-court', 'Mr. Ho’s noodle court', 4, ['painted_knife', 'painted_knife', 'rope_dart', 'lantern_smoker']),
   den('taiping-ward/through-alley@0.5', 'The through alley', 4, ['hopper', 'hopper'], undefined, 6),

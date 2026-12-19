@@ -12,7 +12,7 @@ describe('story doors', () => {
     const walk = async (story: keyof typeof STORY): Promise<boolean> => {
       const h = new Walker(await town(story), path[0]);
       h.put(path[0]);
-      for (const p of path.slice(1)) if (h.to(p, 2, 12)) return false;
+      for (const p of path.slice(1)) if (h.to(p, 2, 4 + Math.hypot(p[0] - h.hero.pos.x, p[2] - h.hero.pos.z) / 3)) return false;
       return true;
     };
     expect(await walk(shut), `${id} in ${shut}`).toBe(false);

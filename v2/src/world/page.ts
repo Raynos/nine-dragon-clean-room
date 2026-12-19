@@ -155,5 +155,5 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
       tag.textContent = `${d?.name ?? 'In the Mass'}, height ${hero.pos.y.toFixed(0)} m at ${hero.pos.x.toFixed(0)}, ${hero.pos.z.toFixed(0)}\n${stream.holds(hero.pos, { x: 0, y: 0, z: 0 }) ? 'building the city' : `${hero.st}, ${hero.speed.toFixed(1)} m/s`}${time < said ? `\n${news}` : ''}${keys}`;
     }
   });
-  (window as any).__city = { play, hero, rescue, stream, source, cam, place, input, renderer, view, look, spawn, sound };
+  (window as any).__city = { play, hero, rides, rescue, stream, source, cam, place, input, renderer, view, look, spawn, sound };
 }

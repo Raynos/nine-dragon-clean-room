@@ -3,14 +3,14 @@
  * in any order and always the same. One run makes its colliders (what core/physics.ts addCell takes), the
  * patches you can stand on, anchors, updrafts, and a light mesh.
  */
-import type { CityPlan, CityState, Condition, DistrictId, Link, Vec3 } from '../city/types';
+import type { CityPlan, CityState, Condition, DistrictId, Link, Net, Vec3 } from '../city/types';
 import { inPoly, segDist } from '../city/geom';
 import { hash2 } from '../core/rng';
 import { cellOf, CELLS, type CellId } from '../core/space';
 import { turn, type BoxCol, type CellGeo, type TriCol } from '../core/physics';
 import type { CellData, Updraft } from '../core/place';
 import { M } from '../metrics';
-import { COL, corner, DECK, inCube, isPaved, LAYERS, mid, SIDE, STOREY, type Column, type Floor } from './columns';
+import { COL, corner, DECK, glideOff, inCube, isPaved, LAYERS, mid, SIDE, STOREY, type Column, type Floor } from './columns';
 import { floors, openings, props, walls, type CellDressing } from './dress';
 import { HAND, type Hand } from './hand';
 import { KitMaker, type Kit, type KitAnchor, type Piece } from './kit';
@@ -55,6 +55,7 @@ const N = M.cellSize / COL;
 
 export class City {
   readonly kit: KitMaker;
+  private readonly lifts: readonly (readonly [Vec3, Vec3])[];
   readonly drafts: readonly Draft[];
   readonly stops: readonly BoxCol[];
   /** Doors and hatch lids, solid until the story meets their needs. */
@@ -66,9 +67,10 @@ export class City {
     this.doors = [...plan.links.filter((l) => isPaved(l) && l.needs.length).flatMap(gates), ...this.kit.climbs.hatches.filter((h) => h.needs.length).map((h) => ({
       needs: h.needs, x: h.at[0], y: h.at[1] - 0.16, z: h.at[2], hx: h.r + 1.2, hy: 0.15, hz: h.r + 1.2,
     }))];
+    this.lifts = plan.rides.filter((r) => !isRail(r)).flatMap((r) => r.path.slice(1).map((b, i) => [r.path[i], b] as const));
     this.drafts = plan.links.filter((l) => l.kind === 'updraft').map((l) => {
       const p = l.path[l.path.length - 2], q = l.path[l.path.length - 3] ?? p;
-      return { id: l.id, x: (p[0] + q[0]) / 2, z: (p[2] + q[2]) / 2, r: M.updraftRadius + 0.6, y0: l.a.at[1] - 1, y1: Math.max(p[1], l.b.at[1]) + 5, lift: M.updraftLift, needs: l.needs };
+      return { id: l.id, x: (p[0] + q[0]) / 2, z: (p[2] + q[2]) / 2, r: M.updraftRadius + 0.6, y0: l.a.at[1] - 1, y1: Math.max(p[1] + 5, glideOff(l) + 1.5), lift: M.updraftLift, needs: l.needs };
     });
   }
 
@@ -86,7 +88,7 @@ export class City {
     for (const b of doors) mesh.box(b, 'door');
     return {
       boxes: [...c.boxes, ...nets, ...doors.map(({ x, y, z, hx, hy, hz, rot }) => ({ x, y, z, hx, hy, hz, rot }))], tris: c.tris, updrafts: c.updrafts.filter(open),
-      anchors: c.anchors.filter(open).map((a) => ({ id: a.id, x: a.x, y: a.y, z: a.z, land: { x: a.land[0], y: a.land[1], z: a.land[2] } })),
+      anchors: c.anchors.filter((a) => open(a) && !(a.net && state.netsCut)).map((a) => ({ id: a.id, x: a.x, y: a.y, z: a.z, land: { x: a.land[0], y: a.land[1], z: a.land[2] } })),
       mesh: join(c.mesh, mesh.done()), dress: this.dress(id, c),
     };
   }
@@ -102,16 +104,17 @@ export class City {
       openings: openings(this.plan, id), walls: walls(this.plan, this.kit.columns, near, id), props: props(this.plan, id), floors: floors(c.patches),
     };
   }
+  /** Does the net hang over the column with this middle? (Not where the lift goes by.) */
+  netAt(n: Net, x: number, z: number): boolean { return inPoly(n.poly, x, z) && !this.lifts.some((l) => segDist([x, n.y, z], l[0], l[1]) < 3); }
   /** The Throat's nets, a strip of box for each row of columns. */
   private nets(id: CellId): BoxCol[] {
-    const out: BoxCol[] = [], lift = this.plan.rides.filter((r) => !isRail(r)).flatMap((r) => r.path.slice(1).map((b, i) => [r.path[i], b] as const));
+    const out: BoxCol[] = [];
     for (const n of this.plan.nets) {
       const xs = n.poly.map((p) => p[0]), zs = n.poly.map((p) => p[1]);
       for (let z = Math.floor(Math.min(...zs) / COL) * COL; z < Math.max(...zs); z += COL) {
         let from = NaN;
         for (let x = Math.floor(Math.min(...xs) / COL) * COL; x <= Math.max(...xs) + COL; x += COL) {
-          // (with a gap where the lift goes by)
-          const on = inPoly(n.poly, x + COL / 2, z + COL / 2) && !lift.some((l) => segDist([x + COL / 2, n.y, z + COL / 2], l[0], l[1]) < 3);
+          const on = this.netAt(n, x + COL / 2, z + COL / 2);
           if (on && Number.isNaN(from)) from = x;
           if (!on && !Number.isNaN(from)) { out.push(...cut([from, n.y - 0.3, z], [x, n.y, z + COL], id)); from = NaN; }
         }

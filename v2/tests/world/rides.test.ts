@@ -1,6 +1,7 @@
 // The rides on their own tracks through the generated city.
 import { describe, expect, it } from 'vitest';
 import { PLAN } from '../../src/city/plan';
+import type { Vec3 } from '../../src/city/types';
 import { Track } from '../../src/core/track';
 import { M } from '../../src/metrics';
 import { colOf } from '../../src/world/columns';
@@ -45,12 +46,13 @@ describe('the rides', () => {
   it('carry a hero from the square to the Through-Tower, and down the Throat', async () => {
     const there = await town('climbedOut', true), { rides } = there;
     const h = new Walker(there, [58, 260.2, -4]);
-    const board = (id: string, stop: string, out: string): void => {
+    const enter = (id: string, stop: string): { ride: ReturnType<typeof rides.get>; spec: ReturnType<typeof rideSpecs>[number] } => {
       const line = PLAN.rides.find((r) => r.id === id)!, s = line.stations.find((k) => k.name === stop)!, ride = rides.get(id), spec = rideSpecs(PLAN).find((k) => k.id === id)!;
       h.put(s.door);
       const dx = s.door[0] - s.at[0], dz = s.door[2] - s.at[2], l = Math.hypot(dx, dz);
       // (a lift comes to who stands at its gate)
-      if (!isRail(line)) expect(h.to([s.at[0] + (Math.abs(dx) > Math.abs(dz) ? Math.sign(dx) * 2.9 : 0), s.at[1], s.at[2] + (Math.abs(dz) >= Math.abs(dx) ? Math.sign(dz) * 2.9 : 0)], 0.5, 8), `to the gate at ${stop}`).toBe(null);
+      const gate: Vec3 = [s.at[0] + (Math.abs(dx) > Math.abs(dz) ? Math.sign(dx) * 2.9 : 0), s.at[1], s.at[2] + (Math.abs(dz) >= Math.abs(dx) ? Math.sign(dz) * 2.9 : 0)];
+      if (!isRail(line)) expect(h.to(gate, 0.5, 8), `to the gate at ${stop}`).toBe(null);
       h.pad.push(0, 0);
       const here = spec.stops.findIndex((k) => k.id === stop);
       expect(h.run(240, () => ride.at === here && ride.gateOpen[here]), `${id} comes to ${stop}`).toBe(true);
@@ -60,6 +62,11 @@ describe('the rides', () => {
       if (side) expect(h.to([car.x + Math.cos(yaw) * side * 3.4, car.y, car.z - Math.sin(yaw) * side * 3.4], 0.6, 8), `${stop} platform`).toBe(null);
       expect(h.to([car.x + (side ? 0 : (dx / l) * 0.2), car.y, car.z + (side ? 0 : (dz / l) * 0.2)], 0.5, 6), `into the car at ${stop}`).toBe(null);
       h.pad.push(0, 0);
+      return { ride, spec };
+    };
+    const board = (id: string, stop: string, out: string): void => {
+      const { ride, spec } = enter(id, stop);
+      if (ride.choices.length > 1) expect(ride.send(out), `${id} can be sent to ${out}`).toBe(true);
       const to = spec.stops.findIndex((k) => k.id === out);
       expect(h.run(120, () => ride.at === to), `${id} goes on to ${out}`).toBe(true);
       expect(ride.aboard, `aboard at ${out}, hero at ${at(h.hero.pos)}`).not.toBe(null);
@@ -71,4 +78,7 @@ describe('the rides', () => {
     board('throat-lift', 'Dragon Gate Square', 'Pear Garden');
     expect(M.railSpeed).toBeGreaterThan(0);
   }, 60_000);
+  // Half done. Tried from just inside the door: the doors shut on the bot before it was out, and it fell down the
+  // shaft beside the car, so this says nothing yet about the call. Next: can a rider step off at all after a pick?
+  it.todo('sent on by a rider who steps off, the lift goes empty and comes back to who calls it');
 });
