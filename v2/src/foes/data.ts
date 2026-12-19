@@ -106,7 +106,7 @@ const LIST = [
   {
     id: 'toll_shooter', family: 'carp', name: 'Toll Shooter', zh: '收費槍手', brain: 'shoot',
     asks: 'One heavy shot down a line you can see. Step off the line, then hook up to the balcony or pull him off it.',
-    hp: 0.7, speed: 4.4, keep: 11, poise: 2, radius: 0.4, height: 1.75, tint: 0xe8c66a,
+    hp: 0.8, speed: 4.4, keep: 11, poise: 2, radius: 0.4, height: 1.75, tint: 0xe8c66a,
     attacks: [
       { id: 'toll', name: 'Toll shot', strike: 'shot', from: [4, 26], wind: 0.95, recover: 0.5, cd: 2.6, mul: 1.1, reach: 0.12, speed: 34, far: 34, shots: 1, knock: 3 },
       { id: 'whip', name: 'Pistol whip', strike: 'arc', from: [0, 2], wind: 0.6, recover: 0.8, cd: 2, mul: 0.7, reach: 1.8, arc: 90, knock: 6 },
@@ -136,18 +136,18 @@ const LIST = [
   {
     id: 'painted_knife', family: 'faces', name: 'Painted Knife', zh: '花面刀客', brain: 'brawl',
     asks: 'Look up: a creak and a shadow, then he lands on it. On the ground he slips your first cut: let him stab first, or use a heavy.',
-    hp: 0.85, speed: 6, keep: 2.2, poise: 2.5, radius: 0.36, height: 1.75, evade: 4, tint: FACES,
+    hp: 1.1, speed: 6, keep: 2.2, poise: 2.5, radius: 0.36, height: 1.75, evade: 4, tint: FACES,
     rare: { name: 'Black Mask', zh: '黑面判官', chance: 0.05, hp: 2.4, dmg: 1.25 },
     attacks: [
       { id: 'drop', name: 'Drop', strike: 'leap', from: [0, 7], wind: 1.15, recover: 0.8, cd: 99, mul: 1.5, reach: 1.7, knock: 5, chained: true },
-      { id: 'stab', name: 'Quick stab', strike: 'arc', from: [0, 2.6], wind: 0.5, recover: 0.2, cd: 1.6, mul: 0.7, reach: 1.9, arc: 60, lunge: 1.4, knock: 2, then: 'stab2' },
-      { id: 'stab2', name: 'Second stab', strike: 'arc', from: [0, 3.4], wind: 0.5, recover: 0.8, cd: 2.2, mul: 0.8, reach: 1.9, arc: 60, lunge: 1.8, knock: 3, chained: true },
+      { id: 'stab', name: 'Quick stab', strike: 'arc', from: [0, 2.6], wind: 0.5, recover: 0.2, cd: 1.6, mul: 0.9, reach: 1.9, arc: 60, lunge: 1.4, knock: 2, then: 'stab2' },
+      { id: 'stab2', name: 'Second stab', strike: 'arc', from: [0, 3.4], wind: 0.5, recover: 0.8, cd: 2.2, mul: 1.1, reach: 1.9, arc: 60, lunge: 1.8, knock: 3, chained: true },
     ],
   },
   {
     id: 'rope_dart', family: 'faces', name: 'Rope Dart', zh: '繩鏢手', brain: 'shoot',
     asks: 'The dart drags you into his knife. Sidestep the line, then close in while the rope is out.',
-    hp: 0.8, speed: 4.8, keep: 8, poise: 2.5, radius: 0.36, height: 1.75, tint: 0xd9607a,
+    hp: 1, speed: 4.8, keep: 8, poise: 2.5, radius: 0.36, height: 1.75, tint: 0xd9607a,
     attacks: [
       { id: 'dart', name: 'Rope dart', strike: 'pull', from: [3.5, 11], wind: 0.8, recover: 1.1, cd: 2.6, mul: 0.6, reach: 0.25, speed: 30, far: 12, then: 'reap' },
       { id: 'reap', name: 'Reap', strike: 'arc', from: [0, 2.8], wind: 0.6, recover: 0.9, cd: 2.4, mul: 1.2, reach: 2.1, arc: 100, knock: 5 },
@@ -156,7 +156,7 @@ const LIST = [
   {
     id: 'lantern_smoker', family: 'faces', name: 'Lantern Smoker', zh: '燈籠煙客', brain: 'support',
     asks: 'In his smoke bolts die, your blade stops finding foes and your breath does not come back. Leave it, or get him first.',
-    hp: 0.7, speed: 4.6, keep: 8.5, poise: 1.2, radius: 0.4, height: 1.75, tint: 0x9a7fb0,
+    hp: 0.85, speed: 4.6, keep: 8.5, poise: 1.2, radius: 0.4, height: 1.75, tint: 0x9a7fb0,
     attacks: [
       { id: 'lantern', name: 'Smoke lantern', strike: 'smoke', from: [3, 13], wind: 0.9, recover: 0.7, cd: 8, mul: 0, reach: 3.6 },
       { id: 'swing', name: 'Lantern swing', strike: 'arc', from: [0, 2.2], wind: 0.65, recover: 0.9, cd: 2.4, mul: 0.8, reach: 2, arc: 120, knock: 6 },
@@ -177,7 +177,7 @@ const LIST = [
   {
     id: 'visor_blade', family: 'visors', name: 'Visor Blade', zh: '霓虹刀手', brain: 'brawl',
     asks: 'He parries light cuts from the front. Get behind him, break his guard with a heavy, or land on him.',
-    hp: 0.95, speed: 5.4, keep: 2.2, poise: 3, radius: 0.4, height: 1.8, tint: VISORS,
+    hp: 1.25, speed: 5.4, keep: 2.2, poise: 3, radius: 0.4, height: 1.8, tint: VISORS,
     guard: { arc: 130, through: 0.15 },
     rare: { name: 'Pink-Visor Duelist', zh: '粉鏡決鬥者', chance: 0.05, hp: 2.4, dmg: 1.25 },
     attacks: [
@@ -189,16 +189,16 @@ const LIST = [
   {
     id: 'visor_gunner', family: 'visors', name: 'Visor Gunner', zh: '霓虹槍手', brain: 'shoot',
     asks: 'A burst that sweeps across you. Keep running one way, dodge through it or put a wall between you.',
-    hp: 0.75, speed: 4.8, keep: 9.5, poise: 2.5, radius: 0.4, height: 1.8, tint: 0x62d8e8,
+    hp: 0.95, speed: 4.8, keep: 9.5, poise: 2.5, radius: 0.4, height: 1.8, tint: 0x62d8e8,
     attacks: [
-      { id: 'burst', name: 'SMG burst', strike: 'shot', from: [4, 20], wind: 0.75, recover: 0.7, cd: 2.2, mul: 0.4, reach: 0.1, speed: 30, far: 26, shots: 5, every: 0.09, sweep: 14, knock: 1 },
+      { id: 'burst', name: 'SMG burst', strike: 'shot', from: [4, 20], wind: 0.75, recover: 0.7, cd: 2.2, mul: 0.9, reach: 0.1, speed: 30, far: 26, shots: 5, every: 0.09, sweep: 14, knock: 1 },
       { id: 'butt', name: 'Gun butt', strike: 'arc', from: [0, 2], wind: 0.55, recover: 0.8, cd: 2, mul: 0.7, reach: 1.8, arc: 90, knock: 6 },
     ],
   },
   {
     id: 'lookout', family: 'visors', name: 'Lookout', zh: '把風', brain: 'support',
     asks: 'Her beam marks you, and a marked courier has the next hook line cut. Break her line of sight or take her out.',
-    hp: 0.6, speed: 4.6, keep: 12, poise: 1.2, radius: 0.38, height: 1.75, tint: 0xa6f0f7,
+    hp: 0.75, speed: 4.6, keep: 12, poise: 1.2, radius: 0.38, height: 1.75, tint: 0xa6f0f7,
     attacks: [
       { id: 'mark', name: 'Marks you', strike: 'mark', from: [0, 24], wind: 1.2, recover: 0.5, cd: 9, mul: 0, reach: 0.3 },
       { id: 'kick', name: 'Kick', strike: 'arc', from: [0, 1.9], wind: 0.55, recover: 0.8, cd: 2.2, mul: 0.6, reach: 1.8, arc: 70, knock: 7 },
@@ -221,10 +221,10 @@ const LIST = [
   {
     id: 'hopper', family: 'jiangshi', name: 'Hopper', zh: '殭屍', brain: 'brawl',
     asks: 'It moves on a beat you can hear and it gets up again. Yank the talisman off, or tear it with a heavy when it falls.',
-    hp: 0.9, speed: 4.6, keep: 1.8, poise: 3.5, radius: 0.42, height: 1.85, hops: true, talisman: true, tint: DEAD,
+    hp: 1.25, speed: 4.6, keep: 1.8, poise: 3.5, radius: 0.42, height: 1.85, hops: true, talisman: true, tint: DEAD,
     rare: { name: 'Ascended Jiangshi', zh: '飛殭', chance: 0.05, hp: 2.4, dmg: 1.25 },
     attacks: [
-      { id: 'claw', name: 'Hopping claw', strike: 'arc', from: [0, 4], wind: 0.8, recover: 0.8, cd: 1.6, mul: 1.1, reach: 1.9, arc: 80, lunge: 2.4, knock: 5 },
+      { id: 'claw', name: 'Hopping claw', strike: 'arc', from: [0, 4], wind: 0.8, recover: 0.8, cd: 1.4, mul: 1.2, reach: 1.9, arc: 80, lunge: 2.4, knock: 5 },
     ],
   },
 ] as const satisfies readonly Kind[];

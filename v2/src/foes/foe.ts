@@ -3,7 +3,7 @@
 // No renderer: the arena draws what stands here, and the tests run it as it is.
 import type { Fight } from '../combat/fight';
 import { RULES } from '../combat/data';
-import { foeHp } from '../combat/balance';
+import { foeHp, restScale } from '../combat/balance';
 import type { Cause, Tell } from '../combat/events';
 import type { Vec } from '../core/hook';
 import { G_ENEMY, G_PLATFORM, G_WORLD, groups, type Capsule } from '../core/physics';
@@ -28,8 +28,10 @@ const DT = M.tick;
 const FILTER = groups(G_ENEMY, G_WORLD | G_PLATFORM);
 const flat = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.z - b.z);
 const rad = (deg: number) => (deg / 360) * TAU;
-/** the leap leaves the ground this long before it lands */
+/** a leap's least time in the air; a drop starts with a hop, to clear its own ledge, and takes as long as it takes */
 const FLIGHT = 0.5;
+const HOP = 2.6;
+const flight = (down: number) => Math.max(FLIGHT, (HOP + Math.sqrt(HOP * HOP + 2 * FOES.gravity * Math.max(0, down))) / FOES.gravity);
 /** an arc is live this long */
 const LIVE = 0.1;
 
@@ -57,7 +59,7 @@ export class Foe {
   talisman: boolean;
   risen = false;
   hookRest = 0;
-  /** for the tests: seconds it has wanted to walk and gone nowhere, and times it was put back on the ground */
+  /** for the tests: seconds it has wanted to walk and gone nowhere, and times it had to be put back */
   stuck = 0;
   rescued = 0;
   /** a foe of a call, not of the den's own */
@@ -301,10 +303,10 @@ export class Foe {
   private landing(a: Attack): Vec | null {
     const f = this.fight, s = f.nav.nearest(f.heroGround, 1.5);
     if (!s || flat(s, this.pos) > a.from[1] + 1.5) return null;
-    const v = this.lob(s, FLIGHT), n = 5;
+    const air = flight(this.pos.y - s.y), v = this.lob(s, air), n = 6;
     let p: Vec = { ...this.pos, y: this.pos.y + 1 };
     for (let i = 1; i <= n; i++) {
-      const t = (FLIGHT * i) / n;
+      const t = (air * i) / n;
       const q = { x: this.pos.x + v.x * t, y: this.pos.y + 1 + v.y * t - 0.5 * FOES.gravity * t * t, z: this.pos.z + v.z * t };
       const l = Math.hypot(q.x - p.x, q.y - p.y, q.z - p.z);
       if (l > 1e-3 && f.phys.sweepBall(0.3, p.x, p.y, p.z, (q.x - p.x) / l, (q.y - p.y) / l, (q.z - p.z) / l, l) < l) return null;
@@ -327,7 +329,7 @@ export class Foe {
       locked: false, struck: false, cancelled: false, done: false, flying: 0,
     };
     this.act = { a, tell, t: 0, hit: false, shots: 0, dir: { x: 0, y: 0, z: 0 }, dashed: 0, over: false };
-    this.cds.set(a.id, a.cd * f.rng.range(0.9, 1.25) + a.wind);
+    this.cds.set(a.id, a.cd * restScale(this.level) * f.rng.range(0.9, 1.25) + a.wind);
     this.way = null;
     this.enter('attack');
     this.aim();
@@ -374,7 +376,7 @@ export class Foe {
     const left = tell.strikeAt - f.time;
 
     if (!tell.struck) {
-      const lock = a.strike === 'leap' ? FLIGHT : a.strike === 'arc' || a.strike === 'ring' ? FOES.lock : a.strike === 'mark' || a.strike === 'call' ? 0 : FOES.lockShot;
+      const lock = a.strike === 'leap' ? flight(this.pos.y - (tell.spot ?? this.pos).y) : a.strike === 'arc' || a.strike === 'ring' ? FOES.lock : a.strike === 'mark' || a.strike === 'call' ? 0 : FOES.lockShot;
       if (left > lock) this.aim();
       else if (!tell.locked) {
         tell.locked = true;
@@ -543,7 +545,7 @@ export class Foe {
     this.fight.dens.alarm(this);
     if (this.talisman) {
       this.talisman = false;
-      if (!this.rare) return this.die('talisman');
+      if (!this.rare && this.level - this.fight.fighter.level < 3) return this.die('talisman'); // one far above you only reels
       this.hp = Math.max(1, Math.round(this.hp / 2));
     }
     this.perched = false;
@@ -659,7 +661,9 @@ export class Foe {
       if (d < m && d > 1e-3 && Math.abs(p.y - this.pos.y) < 1.8) { this.vel.x += (dx / d) * (m - d) * k; this.vel.z += (dz / d) * (m - d) * k; }
     };
     for (const o of this.fight.foes) if (o !== this && o.alive && o.st !== 'air') apart(o.pos, o.kind.radius + 0.25, 5);
-    if (this.act?.a.strike !== 'dash') apart(this.fight.hero.pos, M.bodyRadius + 0.1, 6);
+    // a hero in a swing, a dodge or on the rope goes past or through; one just walking is stepped back from
+    const { hero, fighter } = this.fight;
+    if (this.act?.a.strike !== 'dash' && !fighter.act && hero.st === 'move') apart(hero.pos, M.bodyRadius + 0.1, 3);
   }
 
   private land(): void {
@@ -685,7 +689,6 @@ export class Foe {
       if (!back) return this.die('lost');
       Object.assign(this.vel, this.lob(back, 0.4));
       this.grounded = false;
-      this.rescued++;
     }
   }
 

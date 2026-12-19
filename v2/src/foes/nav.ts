@@ -67,6 +67,11 @@ export class GridNav implements Nav {
   private room(x: number, y: number, z: number): boolean {
     return !this.phys.world.intersectionWithShape({ x, y: y + M.stepHeight + 0.62, z }, NO_TURN, this.body, undefined, groups(0xffff, G_WORLD | G_PLATFORM));
   }
+  /** floor all round the feet: the very edge of a deck is no place to send anybody */
+  private footing(x: number, y: number, z: number): boolean {
+    const d = 0.22;
+    return [[d, 0], [-d, 0], [0, d], [0, -d]].every(([a, b]) => !!this.phys.cast(x + a, y + M.stepHeight + 0.1, z + b, 0, -1, 0, 2 * M.stepHeight + 0.2));
+  }
   private feel(i: number, k: number): number[] {
     const x = this.box.min.x + i * PITCH, z = this.box.min.z + k * PITCH, out: number[] = [];
     const flat = Math.cos(((M.slopeClimb - 8) * Math.PI) / 180);
@@ -75,7 +80,7 @@ export class GridNav implements Nav {
       if (!h) break;
       if (h.t > 1e-4) {
         const f = y - h.t;
-        if (h.ny >= flat && this.room(x, f, z)) { out.push(this.pos.length); this.pos.push({ x, y: f, z }); }
+        if (h.ny >= flat && this.room(x, f, z) && this.footing(x, f, z)) { out.push(this.pos.length); this.pos.push({ x, y: f, z }); }
         y = f;
       }
       y -= 0.2; // on down through what was hit

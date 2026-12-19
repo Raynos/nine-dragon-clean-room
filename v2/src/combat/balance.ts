@@ -21,8 +21,12 @@ export const expectedTier = (level: number): number => 1 + ((clamp(level, 1, MAX
 export const heroHp = (level: number): number => Math.round(BASE_HP * levelScale(level));
 /** hp of a plain foe of this level */
 export const foeHp = (level: number): number => HITS_TO_KILL * YARDSTICK * levelScale(level) * tierMul(expectedTier(level));
+/** blows bite a little more each level, up to level 6 and on: seven plain ones fell a level 1, fewer than six a level 6 */
+const bite = (level: number): number => 1 + 0.05 * (clamp(level, 1, 6) - 1);
 /** damage of a plain blow from a foe of this level */
-export const foeDamage = (level: number): number => (BASE_HP * levelScale(level)) / HITS_TO_DIE;
+export const foeDamage = (level: number): number => (BASE_HP * levelScale(level) * bite(level)) / HITS_TO_DIE;
+/** how hard foes press: the length of their rests between attacks, against the table */
+export const restScale = (level: number): number => 1.15 - 0.07 * (clamp(level, 1, 6) - 1);
 
 /** foes three or more levels above the hero hit harder ... */
 export const overLevelHits = (foe: number, hero: number): number => 1 + 0.15 * Math.max(0, foe - hero - 2);

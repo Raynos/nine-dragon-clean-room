@@ -55,6 +55,7 @@ export class Fighter {
 
   private chain = 0;
   private chainT = 0;
+  private queued: 'attack' | 'heavy' | null = null;
   private landT = 0;
   private flinch = 0;
   private mercy = 0;
@@ -85,6 +86,7 @@ export class Fighter {
     if (h.grounded) this.airSwings = 0;
     if (this.quiet > RULES.restAfter && this.alive && !this.fight.fighting) this.hp = Math.min(this.maxHp, this.hp + this.maxHp * RULES.restRate * DT);
     if (h.st === 'dodge' || h.st === 'zip') this.act = null;
+    if (!this.act) this.queued = null;
     if (!this.alive) return STILL;
 
     this.swap(c);
@@ -162,13 +164,18 @@ export class Fighter {
   // ---------------------------------------------------------------- melee
   private tickMelee(c: FightControls, stick: number | null): void {
     const w = WEAPONS[this.melee], a = this.act, h = this.hero;
-    if (a && a.t < a.move.next) return; // the press waits in the buffer
-    if (h.st !== 'move' || !h.grounded) {
-      if (c.consume('attack', RULES.buffer) && !this.startPlunge() && h.st === 'move' && this.airSwings < w.lights.length) { this.airSwings++; this.swing(w, w.lights[this.nextLight(w)], stick); }
+    if (a && a.t < a.move.next) {
+      // once the blade is live, the next press is kept until its turn, hit-stop and all
+      if (a.t >= a.move.wind) for (const b of ['attack', 'heavy'] as const) if (c.consume(b, RULES.buffer)) this.queued = b;
       return;
     }
-    if (h.stamina >= (w.heavy.stamina ?? 0) && c.consume('heavy', RULES.buffer)) { h.stamina -= w.heavy.stamina ?? 0; this.chain = 0; this.swing(w, w.heavy, stick); }
-    else if (c.consume('attack', RULES.buffer)) this.swing(w, w.lights[this.nextLight(w)], stick);
+    const pressed = (b: 'attack' | 'heavy') => c.consume(b, RULES.buffer) || this.queued === b;
+    if (h.st !== 'move' || !h.grounded) {
+      if (pressed('attack') && !this.startPlunge() && h.st === 'move' && this.airSwings < w.lights.length) { this.airSwings++; this.swing(w, w.lights[this.nextLight(w)], stick); }
+      return;
+    }
+    if (h.stamina >= (w.heavy.stamina ?? 0) && pressed('heavy')) { h.stamina -= w.heavy.stamina ?? 0; this.chain = 0; this.swing(w, w.heavy, stick); }
+    else if (pressed('attack')) this.swing(w, w.lights[this.nextLight(w)], stick);
   }
   private nextLight(w: Melee): number {
     if (!this.act && this.chainT > RULES.chainReset) this.chain = 0;
@@ -185,7 +192,7 @@ export class Fighter {
       if (d > reach || Math.abs(f.pos.y - p.y) > 1.8) continue;
       if (d > 1.2 && this.fight.hidden(f)) continue;
       const off = Math.abs(angDiff(yaw, Math.atan2(dx, dz)));
-      if (off > rad(stick === null ? 130 : RULES.turnTo) && d > 1) continue;
+      if (stick !== null && off > rad(RULES.turnTo) && d > 1) continue; // no stick: whoever is there, behind too
       const s = d + off * 1.4 + (f.st === 'down' || f.st === 'fallen' ? 1 : 0);
       if (s < bs) { bs = s; best = f; }
     }
@@ -193,6 +200,7 @@ export class Fighter {
   }
 
   private swing(w: Melee, move: Move, stick: number | null): void {
+    this.queued = null;
     const h = this.hero, p = h.pos;
     const f = this.target(move.reach + move.lunge + RULES.reachOut, stick);
     const yaw = f ? Math.atan2(f.pos.x - p.x, f.pos.z - p.z) : stick ?? h.facing;
