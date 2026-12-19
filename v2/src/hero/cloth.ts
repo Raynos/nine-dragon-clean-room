@@ -1,0 +1,139 @@
+// Draws the simulated cloth. The particles go to the GPU as a small float
+// texture; the mesh is far denser than the grid and is placed by the vertex
+// shader, with thickness, pleats and fringe riding on the simulated sheet.
+import * as THREE from 'three/webgpu';
+import { attribute, floor, int, ivec2, mix, normalize, textureLoad, varying, vec3 } from 'three/tsl';
+import type { Patch } from './clothsim';
+
+export interface SheetOpts {
+  nu: number; nv: number;         // render quads across and down
+  thick: number;                  // metres
+  mat: number;
+  /** Offset along the sheet normal at grid coordinates (pleats, rolls), metres. */
+  off?: (cu: number, rv: number) => number;
+  col: (cu: number, rv: number, out: number[]) => void;
+  /** Tassels hanging from the last row: [count, length, width]. */
+  fringe?: [number, number, number];
+  uvScale?: number;
+}
+
+/** Builds the render mesh of every patch of one person. */
+export class ClothGeo {
+  pos: number[] = []; aCloth: number[] = []; aSlope: number[] = []; uv: number[] = []; col: number[] = []; mat: number[] = []; idx: number[] = [];
+  rows = 0; cols = 0;
+  readonly row0: number[] = [];
+  get tris() { return this.idx.length / 3; }
+
+  /** Reserve texture rows for a patch; returns its index. */
+  reserve(cols: number, rows: number): number {
+    this.row0.push(this.rows);
+    this.rows += rows; this.cols = Math.max(this.cols, cols + 1);
+    return this.row0.length - 1;
+  }
+
+  sheet(p: Patch, slot: number, o: SheetOpts) {
+    const { cols, rows, rest } = p.spec, row0 = this.row0[slot];
+    const maxC = cols - 1 - 1e-3, maxR = rows - 1 - 1e-3;
+    const R = (c: number, r: number, k: number) => rest[(r * cols + c) * 3 + k];
+    const at = (cu: number, rv: number, out: number[]) => {
+      const c0 = Math.min(cols - 2, Math.floor(cu)), r0 = Math.min(rows - 2, Math.floor(rv)), fx = cu - c0, fy = rv - r0;
+      for (let k = 0; k < 3; k++) out[k] = (R(c0, r0, k) * (1 - fx) + R(c0 + 1, r0, k) * fx) * (1 - fy) + (R(c0, r0 + 1, k) * (1 - fx) + R(c0 + 1, r0 + 1, k) * fx) * fy;
+    };
+    const a = [0, 0, 0], b = [0, 0, 0], c4 = [1, 1, 1, 1];
+    const off = o.off ?? (() => 0), us = o.uvScale ?? 1;
+    const push = (cu: number, rv: number, side: number, ext = 0, du = 0) => {
+      cu = Math.min(maxC, Math.max(0, cu)); rv = Math.min(maxR, Math.max(0, rv));
+      at(cu, rv, a);
+      const e = 0.02;
+      at(Math.min(maxC, cu + e), rv, b); const mu = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) / e || 1;
+      at(cu, Math.min(maxR, rv + e), b); const mv = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) / e || 1;
+      const su = (off(cu + e, rv) - off(cu - e, rv)) / (2 * e * mu), sv = (off(cu, rv + e) - off(cu, rv - e)) / (2 * e * mv);
+      at(cu, rv, a);
+      this.pos.push(a[0], a[1], a[2]);
+      this.aCloth.push(cu, rv + row0, off(cu, rv) + side * o.thick * 0.5, ext);
+      this.aSlope.push(su, sv, side);
+      this.uv.push((cu * mu + du) * us, (rv * mv + ext) * us);
+      c4[0] = c4[1] = c4[2] = c4[3] = 1; o.col(cu, rv, c4);
+      this.col.push(c4[0], c4[1], c4[2], c4[3]); this.mat.push(o.mat);
+      return this.pos.length / 3 - 1;
+    };
+    const w = o.nu + 1;
+    for (const side of [1, -1]) {
+      const base = this.pos.length / 3;
+      for (let i = 0; i <= o.nv; i++) for (let j = 0; j <= o.nu; j++) push((j / o.nu) * (cols - 1), (i / o.nv) * (rows - 1), side);
+      for (let i = 0; i < o.nv; i++) for (let j = 0; j < o.nu; j++) {
+        const p0 = base + i * w + j, p1 = p0 + 1, p2 = p0 + w + 1, p3 = p0 + w;
+        if (side > 0) this.idx.push(p0, p3, p2, p0, p2, p1); else this.idx.push(p0, p2, p3, p0, p1, p2);
+      }
+    }
+    // close the three free edges so the cloth has a visible thickness
+    const edge = (n: number, f: (t: number) => [number, number]) => {
+      const base = this.pos.length / 3;
+      for (let i = 0; i <= n; i++) { const [cu, rv] = f(i / n); push(cu, rv, 1); push(cu, rv, -1); }
+      for (let i = 0; i < n; i++) { const p0 = base + i * 2; this.idx.push(p0, p0 + 1, p0 + 3, p0, p0 + 3, p0 + 2, p0, p0 + 3, p0 + 1, p0, p0 + 2, p0 + 3); }
+    };
+    edge(o.nu, (t) => [t * (cols - 1), rows - 1]);
+    edge(o.nv, (t) => [0, t * (rows - 1)]);
+    edge(o.nv, (t) => [cols - 1, t * (rows - 1)]);
+    if (o.fringe) {
+      const [count, len, wd] = o.fringe;
+      for (let k = 0; k < count; k++) {
+        const cu = ((k + 0.5) / count) * (cols - 1), l = len * (0.7 + 0.3 * Math.abs(Math.sin(k * 12.9898)));
+        const dc = (wd / 2) / (Math.hypot(R(1, rows - 1, 0) - R(0, rows - 1, 0), R(1, rows - 1, 1) - R(0, rows - 1, 1), R(1, rows - 1, 2) - R(0, rows - 1, 2)) || 1);
+        const p0 = push(cu - dc, rows - 1, 1), p1 = push(cu + dc, rows - 1, 1), p2 = push(cu + dc * 0.3, rows - 1, 1, l), p3 = push(cu - dc * 0.3, rows - 1, 1, l);
+        this.idx.push(p0, p3, p2, p0, p2, p1, p0, p2, p3, p0, p1, p2);
+      }
+    }
+  }
+
+  toGeometry(): THREE.BufferGeometry {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(this.pos, 3));
+    g.setAttribute('aCloth', new THREE.Float32BufferAttribute(this.aCloth, 4));
+    g.setAttribute('aSlope', new THREE.Float32BufferAttribute(this.aSlope, 3));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(this.uv, 2));
+    g.setAttribute('color', new THREE.Float32BufferAttribute(this.col, 4));
+    g.setAttribute('mat', new THREE.Float32BufferAttribute(this.mat, 1));
+    g.setIndex(this.idx);
+    g.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 1, 0), 3);
+    return g;
+  }
+}
+
+/** The particle texture and the shader nodes that read it. */
+export class ClothGPU {
+  readonly data: Float32Array;
+  readonly tex: THREE.DataTexture;
+  readonly positionNode: any;
+  readonly normalNode: any;
+  constructor(readonly cols: number, readonly rows: number) {
+    this.data = new Float32Array(cols * rows * 2 * 4);
+    this.tex = new THREE.DataTexture(this.data, cols, rows * 2, THREE.RGBAFormat, THREE.FloatType);
+    this.tex.minFilter = this.tex.magFilter = THREE.NearestFilter;
+    this.tex.needsUpdate = true;
+    const a = attribute('aCloth', 'vec4'), s = attribute('aSlope', 'vec3');
+    const c0 = floor(a.x), r0 = floor(a.y), fx = a.x.sub(c0), fy = a.y.sub(r0), ic = int(c0), ir = int(r0);
+    const L = (dc: number, dr: number) => textureLoad(this.tex, ivec2(ic.add(dc), ir.add(dr))).xyz;
+    const p00 = L(0, 0), p10 = L(1, 0), p01 = L(0, 1), p11 = L(1, 1);
+    const n = normalize(mix(mix(L(0, rows), L(1, rows), fx), mix(L(0, rows + 1), L(1, rows + 1), fx), fy));
+    const tu = normalize(mix(p10.sub(p00), p11.sub(p01), fy)), tv = normalize(mix(p01.sub(p00), p11.sub(p10), fx));
+    const pos = mix(mix(p00, p10, fx), mix(p01, p11, fx), fy);
+    this.positionNode = pos.add(n.mul(a.z)).add(tv.mul(a.w));
+    this.normalNode = varying(vec3(normalize(n.sub(tu.mul(s.x)).sub(tv.mul(s.y))).mul(s.z)), 'vClothN');
+  }
+
+  /** Copy a patch into the texture, moved into the person's own space. */
+  write(p: Patch, row0: number, rootPos: THREE.Vector3, rootInvQ: THREE.Quaternion) {
+    const { cols, rows } = p.spec, D = this.data, W = this.cols;
+    const m = _m.makeRotationFromQuaternion(rootInvQ).elements;
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const i = (r * cols + c) * 3, o = ((row0 + r) * W + c) * 4, on = ((row0 + r + this.rows) * W + c) * 4;
+      const x = p.pos[i] - rootPos.x, y = p.pos[i + 1] - rootPos.y, z = p.pos[i + 2] - rootPos.z;
+      D[o] = m[0] * x + m[4] * y + m[8] * z; D[o + 1] = m[1] * x + m[5] * y + m[9] * z; D[o + 2] = m[2] * x + m[6] * y + m[10] * z;
+      const nx = p.nrm[i], ny = p.nrm[i + 1], nz = p.nrm[i + 2];
+      D[on] = m[0] * nx + m[4] * ny + m[8] * nz; D[on + 1] = m[1] * nx + m[5] * ny + m[9] * nz; D[on + 2] = m[2] * nx + m[6] * ny + m[10] * nz;
+    }
+    this.tex.needsUpdate = true;
+  }
+}
+const _m = new THREE.Matrix4();
