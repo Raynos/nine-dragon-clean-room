@@ -50,18 +50,25 @@ export const spots: Record<string, P3> = {
   'dragon-gate-square:far-rail': [61.8, 266, -50.3],
   'dragon-gate-square:tea-stall': [92.6, 262, -28.4],
   'dragon-gate-square:tea-yard': [82, 262, -24],
-  'dragon-gate-square:clock-yard': [43.4, 262, 40],
+  'dragon-gate-square:clock-yard': [30.4, 262, -32],
   'dragon-gate-square:upper-street': [57.5, 266, -47],
   'dragon-gate-square:station': [10, 262, -44.8],
   'dragon-gate-square:cat-low': [98, 262, 45],
   'dragon-gate-square:cat-high': [61.4, 266, -47.2],
 };
 
+/** What stands out on the floor, so that nobody crosses bare paving: all of it low, but for thin trunks, so that the eye still crosses the whole Square.
+ *  A grove is a tree in a round stone seat. A cart is a pedlar's, flowers or fruit. A booth is a small stall; `s` is the way its front looks along z. */
+export const GROVES: readonly (readonly [x: number, z: number])[] = [[91.4, -8.8], [71, -11], [59.5, -20], [75, 9.5], [91, 10.5], [39, 25], [23, 30], [17, -27], [69, 31]];
+export const CARTS: readonly (readonly [x: number, z: number, turn: number])[] = [[62.6, -7, 0.2], [73.6, -5, 0], [54, 21.6, 0.3], [51, -10.5, 0.4], [37.5, -19, 1.2], [74.5, -39, 0.1], [84, -8, -0.5], [98.6, 6.4, 0.2], [43, 37, 0.8], [97.5, -24, 1.4], [14.5, 27, 0.6]];
+export const BOOTHS: readonly (readonly [x: number, z: number, s: 1 | -1, cloth: 'red' | 'ochre' | 'mint'])[] = [[43.6, 44.6, -1, 'ochre'], [22, 45.4, -1, 'mint'], [15.4, 45.4, -1, 'red'], [98.4, 34, -1, 'mint'], [90, 45.4, -1, 'ochre'], [83.4, 45.4, -1, 'red'], [66.4, -40.6, 1, 'mint']];
+/** the broken clock, and Ma's yard under it */
+export const CLOCK: readonly [x: number, z: number] = [24.6, -32];
 /** where the lion dances */
 export const LION = { x: 82, z: 29, r: 6 } as const;
 /** the cooks' stalls, along the south row; a counter 3 m long, its front to the north */
 export const COOKS: readonly (readonly [x: number, z: number, cloth: 'red' | 'ochre' | 'mint'])[] = [[51, 44.6, 'red'], [57.4, 44.6, 'ochre'], [63.8, 44.6, 'mint']];
-export const TABLES: readonly (readonly [x: number, z: number])[] = [[54, 38.4], [61.4, 38.4], [87.4, -31], [87.4, -37]];
+export const TABLES: readonly (readonly [x: number, z: number])[] = [[54, 38.4], [61.4, 38.4], [87.4, -31], [87.4, -37], [47.4, -21], [66, -24], [19, 37], [32.6, 41.4]];
 
 /** first-floor balconies where somebody leans: the person, and the way they look */
 export const RAILS: readonly (readonly [x: number, z: number, facing: number])[] = [[98.2, -49.05, 0], [102.6, -49.05, 0], [104.05, -24, -Math.PI / 2], [104.05, -32, -Math.PI / 2], [104.05, 27, -Math.PI / 2], [104.05, 38, -Math.PI / 2]];
@@ -71,33 +78,43 @@ const life: LifeSpot[] = [
   // the lion, its drum and its ring
   { id: id('lion'), at: [LION.x, y, LION.z], facing: W, doing: 'lion', group: 'lion', always: true },
   { id: id('drum'), at: [LION.x + 5.4, y, LION.z + 1], facing: W, doing: 'drum', group: 'lion', always: true },
-  ...ring(11, LION.x, LION.z, 5.8, 2.1).filter((p) => p.x < LION.x + 4).map((p, i): LifeSpot => ({ id: id(`ring-${i}`), at: [p.x, y, p.z], facing: p.in, doing: 'watch', group: 'lion', ...(i % 4 === 1 ? { who: 'child' as const } : {}) })),
+  ...ring(11, LION.x, LION.z, 5.8, 2.2).filter((p) => p.x < LION.x + 4).map((p, i): LifeSpot => ({ id: id(`ring-${i}`), at: [p.x, y, p.z], facing: p.in, doing: 'watch', group: 'lion', ...(i % 4 === 1 ? { who: 'child' as const } : {}) })),
   // three cooks, who buys, who eats
   ...COOKS.flatMap(([x, z], i): LifeSpot[] => [{ id: id(`cook-${i}`), at: [x, y, z + 0.75], facing: N, doing: 'cook', group: `cook-${i}`, always: true, dry: true }, { id: id(`buy-${i}a`), at: [x - 0.6, y, z - 1.1], facing: S, doing: 'buy', group: `cook-${i}` }, { id: id(`buy-${i}b`), at: [x + 0.7, y, z - 1.2], facing: S, doing: 'buy', group: `cook-${i}` }]),
-  ...TABLES.flatMap(([x, z], t) => ring(4, x, z, 1).slice(0, t % 2 ? 3 : 4).map((p, i): LifeSpot => ({ id: id(`table-${t}${'abcd'[i]}`), at: [p.x, y, p.z], facing: p.in, doing: 'sit', on: 'stool', group: `table-${t}` }))),
+  ...TABLES.flatMap(([x, z], t) => ring(4, x, z, 0.85).slice(0, t % 2 ? 3 : 4).map((p, i): LifeSpot => ({ id: id(`table-${t}${'abcd'[i]}`), at: [p.x, y, p.z], facing: p.in, doing: 'sit', on: 'bench', seat: 0.5, group: `table-${t}` }))),
   // Auntie Seven's neighbours at the tea stall
   { id: id('tea-1'), at: [91.6, y, -36.6], facing: E, doing: 'buy', group: 'tea' }, { id: id('tea-2'), at: [91.6, y, -31.4], facing: E, doing: 'buy', group: 'tea' },
   // at the temple
-  { id: id('bow-1'), at: [37.6, y, -4.5], facing: W, doing: 'bow', group: 'temple' }, { id: id('bow-2'), at: [37.6, y, 0.6], facing: W, doing: 'bow', group: 'temple' }, { id: id('incense'), at: [34.6, y, 9], facing: N, doing: 'sell', group: 'incense', who: 'granny', always: true }, { id: id('incense-b'), at: [34.4, y, 6.8], facing: S, doing: 'buy', group: 'incense' },
+  { id: id('bow-1'), at: [37.6, y, -4.5], facing: W, doing: 'bow', group: 'temple' }, { id: id('bow-2'), at: [37.6, y, 2.8], facing: W, doing: 'bow', group: 'temple' }, { id: id('incense'), at: [34.6, y, 9], facing: N, doing: 'sell', group: 'incense', who: 'granny', always: true }, { id: id('incense-b'), at: [34.4, y, 6.8], facing: S, doing: 'buy', group: 'incense' },
+  // in the first look from the gate: who bows in two rows, who talks in the middle of the floor, and a crowd at the sweet cart (all off the hero's line)
+  ...[[39.4, -5.6], [39.4, -2.8], [39.4, 3.6], [41, -6.8], [41, -4.2], [41, 2.6]].map(([x, z], i): LifeSpot => ({ id: id(`row-${i}`), at: [x, y, z], facing: W, doing: 'bow', group: 'temple', ...(i === 4 ? { who: 'child' as const } : {}) })),
+  ...[[57.4, -5.4], [66.2, -5.6], [88, 3.5]].flatMap(([x, z], g): LifeSpot[] => ring(3, x, z, 0.62, 0.4).map((p, i) => ({ id: id(`mid-${g}${'abc'[i]}`), at: [p.x, y, p.z], facing: p.in, doing: 'talk', group: `mid-${g}`, ...(g === 2 && i === 1 ? { who: 'child' as const } : {}) }))),
+  { id: id('mid-3a'), at: [78.4, y, 3], facing: E, doing: 'talk', group: 'mid-3' }, { id: id('mid-3b'), at: [79.4, y, 3], facing: W, doing: 'talk', group: 'mid-3' },
+  ...[72.8, 73.7, 74.6].map((x, i): LifeSpot => ({ id: id(`sweet-${i}`), at: [x, y, -6.2], facing: S, doing: 'buy', group: 'cart-1', ...(i === 1 ? { who: 'child' as const } : {}) })),
   // the bounty wall
   ...[18, 19.4, 21.2].map((z, i): LifeSpot => ({ id: id(`bounty-${i}`), at: [101.4, y, z], facing: E, doing: 'stand', group: 'bounty' })),
   // talk: under the trees, by the clock, at the station's door
-  { id: id('clock-1'), at: [47, y, 40.4], facing: E, doing: 'talk', group: 'clock', who: 'old man' }, { id: id('clock-2'), at: [48.1, y, 40.4], facing: W, doing: 'talk', group: 'clock', who: 'old man' },
+  { id: id('clock-1'), at: [23.4, y, -26.6], facing: E, doing: 'talk', group: 'clock', who: 'old man' }, { id: id('clock-2'), at: [24.5, y, -26.6], facing: W, doing: 'talk', group: 'clock', who: 'old man' },
   { id: id('bench-1'), at: [10.2, y, 31.4], facing: E, doing: 'sit', on: 'bench', group: 'bench' }, { id: id('bench-2'), at: [10.2, y, 32.4], facing: E, doing: 'sit', on: 'bench', group: 'bench' },
   { id: id('talk-1'), at: [70, y, -38], facing: E, doing: 'talk', group: 'talk-a' }, { id: id('talk-2'), at: [71.1, y, -38], facing: W, doing: 'talk', group: 'talk-a' }, { id: id('talk-3'), at: [70.5, y, -37], facing: N, doing: 'talk', group: 'talk-a' },
   { id: id('wait-1'), at: [17, y, -36], facing: W, doing: 'stand', group: 'station' }, { id: id('wait-2'), at: [18.2, y, -35.4], facing: W, doing: 'stand', group: 'station', who: 'girl' },
   // on the balcony, and at the rails of the homes round the floor
   { id: id('rim-1'), at: [59.6, RIM.y, -50.6], facing: N, doing: 'lean', group: 'rim' }, { id: id('rim-2'), at: [60.7, RIM.y, -50.6], facing: N, doing: 'lean', group: 'rim' },
   ...(RAILS).map(([x, z, f], i): LifeSpot => ({ id: id(`rail-${i}`), at: [x, 265.6, z], facing: f, doing: 'lean', group: `rail-${i >> 1}` })),
+  // out on the floor: pairs on the round seats, and who sells and buys at the booths and the carts
+  ...GROVES.flatMap(([x, z], g): LifeSpot[] => [-0.5, 0.5].slice(0, g % 3 === 2 ? 1 : 2).map((v, i) => { const t = (g % 4) * (Math.PI / 2), sx = Math.sin(t), cz = Math.cos(t); return { id: id(`grove-${g}${'ab'[i]}`), at: [x + sx * 1.55 + cz * v, y, z + cz * 1.55 - sx * v], facing: t, doing: 'sit', on: 'bench', group: `grove-${g}` }; })),
+  ...BOOTHS.flatMap(([x, z, s], i): LifeSpot[] => [{ id: id(`booth-sell-${i}`), at: [x, y, z - s * 0.8], facing: s > 0 ? S : N, doing: 'sell', group: `booth-${i}`, always: true, dry: true }, { id: id(`booth-buy-${i}`), at: [x + 0.4, y, z + s * 1.2], facing: s > 0 ? N : S, doing: 'buy', group: `booth-${i}` }]),
+  ...CARTS.map(([x, z, t], i): LifeSpot => ({ id: id(`cart-${i}`), at: [x + Math.sin(t) * 1.3, y, z + Math.cos(t) * 1.3], facing: t + Math.PI, doing: 'sell', group: `cart-${i}`, always: true, ...(i % 2 ? { who: 'granny' as const } : {}) })),
   // the Covered Road: sellers behind their counters, buyers before them, never on the middle of the street
   ...[232, 214, 196, 178, 160, 142, 124].flatMap((x, i): LifeSpot[] => { const s = i % 2 ? 1 : -1, f = s > 0 ? N : S; return [{ id: id(`road-sell-${i}`), at: [x, roadY(x), s * 9.5], facing: f, doing: 'sell', group: `road-${i}`, always: true, dry: true }, { id: id(`road-buy-${i}`), at: [x + 0.5, roadY(x + 0.5), s * 7.3], facing: f + Math.PI, doing: 'buy', group: `road-${i}` }]; }),
 ];
 /** the same line with a point at least every 7 m */
 const dense = (p: readonly (readonly [number, number, number])[], loop: boolean): P3[] => p.flatMap((a, i): P3[] => { const c = p[(i + 1) % p.length], n = i === p.length - 1 && !loop ? 1 : Math.ceil(Math.hypot(c[0] - a[0], c[2] - a[2]) / 7); return Array.from({ length: n }, (_, k) => [0, 1, 2].map((j) => a[j] + ((c[j] - a[j]) * k) / n) as unknown as P3); });
 const ways: LifeWay[] = [
-  { id: id('children'), loop: true, who: 'children', people: 3, points: [[64, y, 4], [72, y, 10], [71, y, 22], [64, y, 30], [54, y, 31], [46, y, 24], [44, y, 12], [50, y, 5]] },
-  { id: id('chase'), loop: true, who: 'thief and guard', people: 2, points: [[60, y, -10], [72, y, -14], [78, y, -8], [92, y, 8], [92, y, 16], [74, y, 16], [60, y, 22], [42, y, 26], [40, y, 14], [44, y, -2], [46, y, -14]].map((p) => p as unknown as P3) },
-  { id: id('stroll'), loop: true, who: 'strollers', people: 6, points: [[96, y, 6], [80, y, 8], [62, y, 8], [44, y, 18], [34, y, 34], [44, y, 34], [64, y, 33], [72, y, 37.6], [94, y, 40], [98, y, 26]].map((p) => p as unknown as P3) },
+  { id: id('children'), loop: true, who: 'children', people: 3, points: [[62, y, 4.8], [67, y, 11], [66, y, 22], [61, y, 29], [53, y, 29], [46, y, 23], [45, y, 13], [48, y, 4.8]] },
+  { id: id('chase'), loop: true, who: 'thief and guard', people: 2, points: [[60, y, -12], [66, y, -15], [78, y, -13], [80, y, -6], [84, y, 5], [84, y, 15], [74, y, 16], [60, y, 24], [43, y, 28], [40, y, 14], [44, y, -2], [46, y, -14]].map((p) => p as unknown as P3) },
+  { id: id('stroll'), loop: true, who: 'strollers', people: 6, points: [[95, y, 6], [80, y, 6.5], [62, y, 8], [44, y, 20], [34.4, y, 21], [33.4, y, 33], [44, y, 33], [64, y, 34.4], [72, y, 37.6], [92, y, 39.4], [95, y, 26]].map((p) => p as unknown as P3) },
+  { id: id('cross'), loop: true, who: 'strollers', people: 5, points: [[69.6, y, 3.6], [69.6, y, -8], [64, y, -10], [56, y, -9], [49.6, y, -7], [49.4, y, 3.4], [60, y, 3.6]].map((p) => p as unknown as P3) },
   { id: id('porters'), loop: false, who: 'porters', people: 3, points: [[244, roadY(244), -5], [200, roadY(200), -5], [150, roadY(150), -5], [104, y, -5], [80, y, -18], [60, y, -30], [36, y, -35], [28.2, y, -47], [28.2, y, -88]].map((p) => p as unknown as P3) },
 ];
 export const LIFE: PlaceLife = { place: 'dragon-gate-square', spots: life, ways: ways.map((w) => ({ ...w, points: dense(w.points, w.loop) })) };

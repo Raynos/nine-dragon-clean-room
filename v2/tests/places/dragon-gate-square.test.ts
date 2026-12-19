@@ -50,11 +50,11 @@ describe('Dragon Gate Square', () => {
     expect(bad).toEqual([]);
   });
   it('shows the player each next thing with no marker', () => {
-    const see = (what: string, from: P3, to: P3): string[] => { const h = blocked([from[0], from[1] + 1.6, from[2]], to); return h ? [`${what}: ${h}`] : []; }, stall: P3 = [93, 265.95, -34.5], clock: P3 = [44.4, 274.8, 45.1];
+    const see = (what: string, from: P3, to: P3): string[] => { const h = blocked([from[0], from[1] + 1.6, from[2]], to); return h ? [`${what}: ${h}`] : []; }, stall: P3 = [93, 265.95, -34.5], clock: P3 = [26.5, 274.8, -32];
     expect([
       ...see('the foot of the stairs, from the mouth of the road', [106, 262, 0], [41.4, 262.6, -45.9]), ...see('Yeung, from the mouth of the road', [106, 262, 0], [51.4, 267.5, -48.4]),
       ...see('the red awning, from the roof the first hook lands you on', [66.2, 270, -47.2], stall), ...see('the red awning, from the roof by the South Road', [46, 269, 51.4], stall),
-      ...see('the clock, from the tea yard', spots['dragon-gate-square:tea-yard'], clock), ...see('the clock, from the heart', HEART, clock),
+      ...see('the clock, from the tea stall', [91, 262, -28.4], clock), ...see('the clock, from the tea yard', spots['dragon-gate-square:tea-yard'], clock), ...see('the clock, from the mouth of the road', [104, 262, 0], clock), ...see('the clock, from the heart', HEART, clock),
       ...see("Train Street's mouth, from the clock", spots['dragon-gate-square:clock-yard'], [31, 264, -51]), ...see('the far end of Train Street, from its mouth', [33, 262, -47], [33, 270, -94]),
     ]).toEqual([]);
   });
@@ -63,6 +63,20 @@ describe('Dragon Gate Square', () => {
     const floor = (p: P3): boolean => blocked([p[0], p[1] + 0.9, p[2]], [p[0], p[1] - 0.2, p[2]]) !== null && blocked([p[0], p[1] + 1.7, p[2]], [p[0], p[1] + 0.1, p[2]]) === null;
     const bad = LIFE.spots.filter((s) => { if (s.doing === 'lean' || s.doing === 'sell') return !floor(s.at as P3); const q = nav.nearest(V(s.at), 0.8); return !q || Math.abs(q.y - s.at[1]) > 0.3; }).map((s) => `${s.doing} ${s.at}`);
     expect(bad).toEqual([]);
+  });
+  it('has no bare paving to cross: something within 10 m wherever you stand (12 on the ground of the first fight)', () => {
+    const things = place.build().parts.filter((p) => !p.ghost && p.y + p.hy > 262.4 && p.y - p.hy < 263.5), bad: string[] = [];
+    for (let x = 6; x <= 104; x += 2) for (let z = -49; z <= 49; z += 2) { const d = Math.min(...things.map((p) => Math.hypot(Math.max(0, Math.abs(p.x - x) - (p.rot ? Math.max(p.hx, p.hz) : p.hx)), Math.max(0, Math.abs(p.z - z) - (p.rot ? Math.max(p.hx, p.hz) : p.hz))))); if (d > (Math.hypot(x - spots['dragon-gate-square:tea-yard'][0], z - spots['dragon-gate-square:tea-yard'][2]) < 6 ? 12 : 10)) bad.push(`${x} ${z}: ${d.toFixed(1)}`); }
+    expect(bad).toEqual([]);
+  });
+  it('has people in the first look from the gate', () => {
+    const eye: P3 = [103, 263.6, 0], seen = (half: number): number => LIFE.spots.filter(({ at: [x, y, z] }) => x < 100 && y < 263 && Math.abs(z) < half * (103 - x) && blocked(eye, [x, y + 1.5, z]) === null).length;
+    console.log(`first look: ${seen(0.28)} on an upright phone, ${seen(1.16)} on a desktop, and ${LIFE.ways.reduce((n, w) => n + w.people, 0)} on the ways`);
+    expect(seen(0.28)).toBeGreaterThanOrEqual(20); expect(seen(1.16)).toBeGreaterThanOrEqual(40);
+  });
+  it('leaves the first fight its ground', () => {
+    const [x, , z] = spots['dragon-gate-square:tea-yard'], near = place.build().parts.filter((p) => p.y + p.hy > 262.1 && p.y - p.hy < 264 && Math.hypot(Math.max(0, Math.abs(p.x - x) - p.hx), Math.max(0, Math.abs(p.z - z) - p.hz)) < 6);
+    expect(near.map((p) => `${p.shade} ${p.x.toFixed(1)} ${p.z.toFixed(1)}`)).toEqual([]);
   });
   it('keeps the loops clear', () => {
     const bad: string[] = [];
