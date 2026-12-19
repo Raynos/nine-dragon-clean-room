@@ -137,14 +137,24 @@ Three callers in `facade.ts`, each on the one before:
 `/v2/?city=1&dress=1` dresses the city through its stream. `&at=` takes a
 District, a place or a street (`&at=taiping-ward/dentists-alley`).
 
-- `look/city.ts`, `CityDress.create(page)`: finds the place the hero starts
-  on (or 26 m of street each way), makes one `Look` with a lamp field over
-  it, and takes `add(id, data)` / `remove(id)` from the stream beside the
-  grey `CityLook`.
-- A cell that touches the place gets the kit: `dressCell` on its walls, its
-  props as set pieces, wet ground on its floor outlines, lamps baked into
-  the field for that cell's box only (`lamps.bake(region)`), and dropped
-  with the cell (`lamps.drop(id)`).
+- `look/city.ts`, `CityDress.create(page)` makes one `Look`, dresses the
+  cells round the start, and takes `add(id, data)` / `remove(id)` from the
+  stream beside the grey `CityLook`. After that the dressing follows the
+  hero (`follow`, five times a second, nothing decided in the air):
+  - A cell is dressed with the kit within 40 m and stripped beyond 56 m:
+    `dressCell` on its walls, its props as set pieces, wet ground on its
+    level floors, street lamps on its paving.
+  - How much of a wall is built depends on its distance to the focus: the
+    whole place when the hero is on one or within 34 m of it, else 40 m of
+    street each way, moved on every 24 m walked. Cells near a changed
+    focus are built again, one each 200 ms.
+  - The lamp field is a window 128 m square and 48 m tall
+    (`lamps.move`): it slides in steps of 8 cells, keeps what stays
+    inside, and bakes the slab that comes in. A cell's own block is baked
+    a slab a frame.
+  - The mirror plane is moved to the level floor under the hero; only
+    the wet ground at that height is shown. The sky opening is the
+    hero's cell's.
 - Every other cell keeps the city's grey mesh in the night shell
   (`look/shell.ts`): stained concrete, a window to most 2 m bays with a
   quarter lit, wet flags, treads where a floor slopes, panels on bare sides.
@@ -172,61 +182,30 @@ picture built on the landmark's own body from the plan.
 | Taiping Ward | clinic green-white | a hundred 牙醫 signs |
 | Dragon Vein | brass and amber | the Dial, needle in the red |
 
-Phone size (804x1748, phone tier), the Courier in view:
+Phone tier at 804x1748, the Courier in view, round 13. Frame times are
+from a headless browser that runs at about 30 frames a second, so they
+show hitches, not speed.
 
-| Where | Draws | Triangles | GPU ms |
+| Where | Draws | Triangles | Worst frame |
 |---|---|---|---|
-| square, worst of 9 spots x 12 turns | 196 | 0.83M | 2.4 |
-| Through-Tower Station, start | 94 | 0.20M | - |
-| West Market, start | 156 | 0.36M | - |
-| Eighteen Steps, start | 140 | 0.33M | - |
-| Taiping Ward, start | 143 | 0.36M | - |
-| Dragon Vein, start | 153 | 0.38M | - |
+| square, 9 spots x 12 turns | 200 | 0.84M | - |
+| walking the rim row and back | 177 | 0.91M | 125 ms |
+| the same walk, grey city | - | - | 56 ms |
+| covered road, looking in | 174 | 0.75M | - |
 
-Desktop in the square, worst while walking and turning: 208 draws, 1.96M
-triangles, 3.5 ms. The budget is 250 draws and 1.0M triangles on a phone
-with twelve people still to come; the square has 54 draws and 0.17M left.
+GPU time in the square's worst view: 2.3 ms. A step of following costs
+at most 10 ms to dress a cell, 12 ms to rebuild the instances, 17 ms to
+slide the lamp window and 7 ms a slab; about 35 of 650 frames ran over
+50 ms on the walk (grey city: 1 to 10). The budget is 250 draws and 1.0M
+triangles with twelve people to come: the square leaves 50 draws and
+0.16M, which twelve bodies at five draws each would overrun.
 
-### Cutscene lights
-
-`look.actorLight(0 | 1, at, color, power, radius)` sets a key (0) or a rim
-(1); `look.lightActor(feet)` places both from the camera's side. They are
-taken from the pool while set, so no shader is rebuilt, and the rain and
-steam catch them. Pass `null` to give them back.
-
-### Materials
-
-One kit material draws sixteen surfaces, picked per vertex: concrete, painted
-plaster that peels, glazed tile with fallen tiles, painted metal that rusts
-from edges and drips, bare metal, timber, cloth, dressed stone, roof tile,
-emitters, rubber, corrugated sheet, foliage, gilding, cinnabar lacquer, paper.
-Wear follows each face's own edges; drips run from its top; grime splashes up
-from its foot; damp sits in patches. All of it is driven by world position
-and the instance seed, so no two walls match. Rain darkens what faces up.
-
-### Signs
-
-Signs carry real words from `SIGNS` (36 entries, each with an English gloss
-in the file), drawn once into an atlas with Noto Serif TC and LXGW WenKai TC.
-Styles: `neon`, `box` (a lit box) and `paint`.
-
-### Light and air
-
-- Every lantern, bulb, tube and lit sign is a lamp. All lamps are baked once
-  on the CPU into a 3D field with shadows from the solids given to
-  `occlude()`; every material reads it. A fixed pool of real point lights
-  (48 clustered on WebGPU, 12 on the phone tier and on WebGL2) follows the
-  nearest lamps and fades before it is reused.
-- The field keeps where its light comes from, so a face turned from the
-  lamps goes dark (`lamps.shape`), and how open each cell is, so corners,
-  feet of walls and undersides go dark on every tier (`lamps.contact`).
-  This is the phone's contact shadow; it costs no draws.
-- The wet ground has a true planar mirror, dragged into long streaks by
-  roughness. Each slab has its own tilt and tone; water stands in joints
-  and a few dips. `ground.plate` marks a rectangle as steel chequer plate.
-- Mist is thin and takes colour from the lamp field. Up to six big glows
-  (three on phone) are added in closed form along the view ray.
-- Desktop: GTAO, TRAA, bloom. Phone: MSAA 4, bloom, FXAA.
+Since round 13: far windows are grouped by tower (dark, lived in or
+bright; a lit stairwell; whole bright floors; a sign four storeys tall;
+ribbon windows), the actor lights hang above head height and reach no
+further than the knees so the wet ground takes no glint of them, the
+rim sits on the camera's side, and the East road has its roof and the
+Dragon Gate (龍門) at its mouth.
 
 ## Measured
 
@@ -295,11 +274,11 @@ repo). Round 10, a harsh critic's marks out of 10:
 3. Lamps cast no real shadow; the baked field shadows only by its 1 m grid.
 4. Materials have no decals, posters on walls or grime at arm's length.
 5. Far windows still show their grid.
-6. In the city only the place stood on is dressed with the kit. Walk out of
-   it and the walls are night shell; the lamp field does not follow.
-7. The other five Districts are a theme and a landmark piece, not a set:
-   no stalls in West Market, no track or train at the Station, stairs that
-   are ramps with painted treads, no pipes in Dragon Vein.
+6. Following hitches: a frame of about 120 ms now and then while cells
+   are dressed, against 56 ms in the grey city.
+7. The covered road frames the gate and the square, but not the temple:
+   the road points 20 degrees to the temple's right, and the square
+   beyond the gate is dark until the hero is within 34 m of it.
 8. Three landmark pieces are not seen from their District's main place
    (the 九龍城 sign, the Dial, the dentists' wall): the massing hides them.
 

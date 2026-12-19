@@ -57,7 +57,7 @@ export interface SkyOpening {
 /** A set piece or module of the look kit at its true place. The grey city stands a block of `size` there, with a collider. */
 export interface Prop {
   readonly id: string;
-  readonly kind: 'temple' | 'stall' | 'bounty-wall' | 'gangway' | 'stairs' | 'tank' | 'planter' | 'lamp-post' | 'lamp';
+  readonly kind: 'temple' | 'stall' | 'bounty-wall' | 'gangway' | 'stairs' | 'tank' | 'planter' | 'lamp-post' | 'lamp' | 'canopy' | 'gate';
   /** The middle of its foot; its front faces +z turned by `yaw`. */
   readonly at: Vec3; readonly yaw: number;
   /** Width, height, depth, before the turn. */
@@ -231,6 +231,12 @@ export function props(plan: CityPlan, id: CellId): Prop[] {
   // the square's street lamps: a post 0.3 m across at the foot, its arms 5.5 m up
   const posts: [number, number][] = [[40, -22], [72, -24], [34, 6], [78, 8], [56, -38], [58, -4], [28, -8], [88, -12]];
   for (const [x, z] of posts) all.push({ id: `lamp/post-${x}-${z}`, kind: 'lamp-post', at: [x, y, z], yaw: (x * 0.37) % 3, size: [0.4, 5.6, 0.4], seed: (x * 0.13) % 1 });
+  // the East road is covered for its last 32 m: a pitched iron roof on posts, lanterns under its ridge, and the
+  // square and the temple seen out of its mouth. Width across, height to the eaves, length along the road.
+  all.push({ id: 'east-road/canopy-a', kind: 'canopy', at: [104, y, 1], yaw: -1.695, size: [10.4, 5.2, 16.6], seed: 0.2 });
+  all.push({ id: 'east-road/canopy-b', kind: 'canopy', at: [119.5, y - 0.6, 3.35], yaw: -1.749, size: [10.4, 5.8, 15.6], seed: 0.6 });
+  // the Dragon Gate itself, where the covered road opens on the square: two columns 10 m apart, so the road's 11 m pass between
+  all.push({ id: 'east-road/dragon-gate', kind: 'gate', at: [95.2, y, -0.1], yaw: -1.695, size: [11.4, 8, 1.8], seed: 0.5 });
   all.push({ id: 'notice-wall', kind: 'bounty-wall', at: [84, y, -30], yaw: -1.03, size: [5.4, 3.6, 1.2], seed: 0.4 });
   return all.filter((p) => cellOf(p.at[0], p.at[1], p.at[2]) === id);
 }
