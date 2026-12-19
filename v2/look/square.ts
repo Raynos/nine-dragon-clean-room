@@ -37,7 +37,7 @@ export const WALK = {
 
 /** The sky over the square and the Throat beside it: the jagged gap the Spire stands in. */
 export const SKY = { rect: [-11.2, -44.8, 49.6, 14.4] as [number, number, number, number], top: 98, falloff: 95 };
-export const FIELD = { min: new THREE.Vector3(-16, -4, -50), max: new THREE.Vector3(36, 30, 16) };
+export const FIELD = { min: new THREE.Vector3(-16, -4, -50), max: new THREE.Vector3(36, 30, 42) };
 
 export interface Square {
   group: THREE.Group;
@@ -156,7 +156,28 @@ export function buildSquare(look: Look): Square {
   slab(chunk, SQ.bridgeHalf, 0, SQ.bridgeZ, SQ.bridgeHalf + 0.5, 7, SQ.bridgeZ + 26, 0x77746c);
   slab(chunk, -SQ.bridgeHalf, 7, SQ.bridgeZ, SQ.bridgeHalf, 7.5, SQ.bridgeZ + 26, 0x67645c);
   slab(chunk, -SQ.bridgeHalf, 0, SQ.bridgeZ + 26, SQ.bridgeHalf, 7, SQ.bridgeZ + 26.5, 0x4a4844);
-  for (let i = 0; i < 4; i++) chunk.add('tube.light', xform((i % 2 ? 1.6 : -1.6), 6.8, SQ.bridgeZ + 3 + i * 6, Math.PI / 2), i * 0.21, { lampScale: i === 0 ? 1 : 0 });
+  // the covered road is a street of its own: shopfronts both sides, beams and pipes overhead, lanterns down the middle
+  {
+    const z0 = SQ.bridgeZ, bh = SQ.bridgeHalf, n = 8;
+    for (let i = 0; i < n; i++) for (const sx of [-1, 1]) {
+      const m = xform(sx * bh, 0, z0 + (i + 0.5) * BAY_W, sx > 0 ? -Math.PI / 2 : Math.PI / 2);
+      chunk.add(i % 4 === 3 ? 'bay.blank' : 'bay.shop', m, (i * 0.37 + (sx > 0 ? 0.2 : 0.6)) % 1, { tint: [0.8, 0.78, 0.72], lampScale: i % 2 ? 0.7 : 0 });
+      chunk.add('bay.window', xform(sx * bh, ST, z0 + (i + 0.5) * BAY_W, sx > 0 ? -Math.PI / 2 : Math.PI / 2), (i * 0.61 + 0.1) % 1, { tint: [0.7, 0.7, 0.66] });
+      if (i % 3 === 1) chunk.add('attach.awning', xform(sx * bh, 3.0, z0 + (i + 0.5) * BAY_W, sx > 0 ? -Math.PI / 2 : Math.PI / 2), i * 0.3 % 1, { tint: [0.8, 0.8, 0.8] });
+      if (i % 2 === 0) chunk.add('attach.cables', xform(sx * bh, 3.2, z0 + (i + 0.5) * BAY_W, sx > 0 ? -Math.PI / 2 : Math.PI / 2), i * 0.17 % 1);
+    }
+    const tg = new Geo();
+    for (let i = 0; i <= n; i += 2) { tg.hex(0x55524c).surf(S.concrete); tg.box(bh * 2, 0.5, 0.4, 0, 6.75, z0 + i * BAY_W + 0.2); }
+    tg.hex(0x6a2a1c).surf(S.paintedMetal); tg.tube([V3(-2.9, 6.3, z0), V3(-2.9, 6.3, z0 + 26)], 0.16, 7);
+    tg.hex(0x8f989b).surf(S.paintedMetal); tg.tube([V3(3.3, 6.45, z0), V3(3.3, 6.45, z0 + 26)], 0.1, 6); tg.tube([V3(3.0, 6.2, z0), V3(3.0, 6.2, z0 + 26)], 0.07, 6);
+    chunk.addGeo(tg, undefined, 0.44);
+    for (let i = 0; i < 4; i++) chunk.add('tube.light', xform((i % 2 ? 1.6 : -1.6), 6.45, z0 + 3 + i * 6, Math.PI / 2), i * 0.21, { lampScale: 1.8 });
+    lanternString(look, chunk, V3(0, 6.2, z0 + 1), V3(0, 6.2, z0 + 25), 6, 0.5, 9);
+    look.sign(chunk, 'store', xform(-bh + 0.25, 3.15, z0 + 4.8, Math.PI / 2), 0.6, { depth: 0.12 });
+    look.sign(chunk, 'hardware', xform(bh - 0.25, 3.15, z0 + 11.2, -Math.PI / 2), 0.6, { depth: 0.12 });
+    look.sign(chunk, 'barber', xform(-bh + 0.25, 3.15, z0 + 17.6, Math.PI / 2), 0.6, { depth: 0.12 });
+    for (const [cx, cz] of [[-3.6, z0 + 6], [3.4, z0 + 13], [-3.3, z0 + 20]] as [number, number][]) { chunk.add('crate', xform(cx, 0, cz, 0.4), 0.3, { tint: [0.2, 0.4, 0.75] }); chunk.add('crate', xform(cx + 0.1, 0.32, cz, 0.2), 0.5, { tint: [0.7, 0.2, 0.15] }); chunk.add('stool', xform(cx + 0.9, 0, cz + 0.5), 0.4); }
+  }
   look.sign(chunk, 'square', xform(0, 5.6, SQ.bridgeZ - 0.12, Math.PI), 1.0, { depth: 0.08 });
   look.sign(chunk, 'peace', xform(0, 7.6, SQ.bridgeZ - 0.14, Math.PI), 0.8, { depth: 0.08 });
 

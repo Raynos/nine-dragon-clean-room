@@ -203,7 +203,7 @@ export class LampField {
   openAt(p: N): N {
     const u = this.uvw(p);
     const out = max(max(abs(u.x.sub(0.5)), abs(u.y.sub(0.5))), abs(u.z.sub(0.5))).step(0.5); // 1 inside
-    return mix(float(1), smoothstep(0.3, 0.72, texture3D(this.texture, u.clamp(0, 1)).a), out.mul(this.contact));
+    return mix(float(1), smoothstep(0.18, 0.66, texture3D(this.texture, u.clamp(0, 1)).a), out.mul(this.contact));
   }
 
   /**

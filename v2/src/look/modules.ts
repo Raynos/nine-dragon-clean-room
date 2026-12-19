@@ -623,6 +623,17 @@ export function registerModules(kit: Kit): void {
         for (let i = 0; i < 6; i++) { g.hex(r.pick([0xd8d4c8, 0x9a4a3a, 0x3a5f8a])).surf(S.tile); g.cyl(0.07, 0.1, 0.07, 8, 0.6 + (i % 3) * 0.24, 0.905, 0.3 + Math.floor(i / 3) * 0.26, 'y', true); }
         for (let i = 0; i < 5; i++) { g.hex(r.pick([0x6a4a2a, 0x8a2a1a, 0x4a5a3a])).surf(S.tile); g.cyl(0.07, 0.06, 0.2, 7, -1.1 + i * 0.5, 1.32, -d / 2 + 0.3, 'y', true); }
       }
+      // food: dumplings in the top steamer, a tray of greens, a pile of fruit, a wok on its ring of fire
+      g.hex(0xe9e2d0).surf(S.paper);
+      for (let i = 0; i < 7; i++) { const a = (i / 7) * Math.PI * 2; g.sphere(0.05, 0.1 + Math.cos(a) * 0.14, 1.24, 0.5 + Math.sin(a) * 0.14, 5, 4, 0.8); }
+      g.hex(0x8f989b).surf(S.bareMetal);
+      g.box(0.6, 0.04, 0.4, 0.85, 0.925, 0.75);
+      for (let i = 0; i < 10; i++) { g.hex(r.pick([0x3f7a2c, 0x5a8f2e, 0x2f5a2a])).surf(S.foliage); g.sphere(0.07, 0.62 + (i % 5) * 0.115, 0.99, 0.66 + Math.floor(i / 5) * 0.17, 5, 4, 0.7, 1.4); }
+      for (let i = 0; i < 9; i++) { g.hex(r.pick([0xe07a16, 0xc8321e, 0xd9b12e])).surf(S.paintedMetal); g.sphere(0.065, -0.15 + (i % 3) * 0.13 + (i > 5 ? 0.06 : 0), 0.97 + (i > 5 ? 0.1 : 0), 0.82 + Math.floor((i % 6) / 3) * 0.13, 6, 4); }
+      g.hex(0x1a1a1c).surf(S.bareMetal);
+      g.lathe([[0.02, 0.95], [0.2, 0.98], [0.3, 1.08], [0.31, 1.1]], 10, -1.15, 0, 0.5);
+      g.color(4.5, 1.3, 0.25).surf(S.emissive);
+      g.cyl(0.14, 0.14, 0.02, 8, -1.15, 0.93, 0.5);
       // crates under and beside
       for (let i = 0; i < 4; i++) {
         g.hex(r.pick([0x2a5f9f, 0xa3352a, 0x3d7a4f, 0xb8962e])).surf(S.paintedMetal);

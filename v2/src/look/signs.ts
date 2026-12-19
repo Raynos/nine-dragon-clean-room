@@ -27,6 +27,12 @@ export interface SignSpec {
 
 /** The city's sign vocabulary. Traditional characters, as Hong Kong writes them. */
 export const SIGNS: SignSpec[] = [
+  { id: 'couplet-a', text: '風調雨順', gloss: 'fair winds and timely rain (temple couplet, first line)', style: 'paint', vertical: true, fg: '#f3cf62', bg: '#7a140e', font: 'kai' },
+  { id: 'couplet-b', text: '國泰民安', gloss: 'the land at peace, the people safe (temple couplet, second line)', style: 'paint', vertical: true, fg: '#f3cf62', bg: '#7a140e', font: 'kai' },
+  { id: 'poster-reward', text: '懸賞', gloss: 'reward offered (poster heading)', style: 'paint', fg: '#161210', bg: '#d8cfae', font: 'kai' },
+  { id: 'poster-wanted', text: '通緝', gloss: 'wanted (poster heading)', style: 'paint', fg: '#a3150f', bg: '#d8cfae', font: 'kai' },
+  { id: 'poster-silver', text: '賞銀百兩', gloss: 'reward: a hundred taels of silver', style: 'paint', fg: '#161210', bg: '#d8cfae', font: 'kai' },
+  { id: 'poster-missing', text: '尋人', gloss: 'missing person (poster heading)', style: 'paint', fg: '#161210', bg: '#b9ab82', font: 'kai' },
   { id: 'kowloon-cyan', text: '九龍城', gloss: 'Kowloon City', style: 'neon', vertical: true, fg: '#35f0e0' },
   { id: 'kowloon-red', text: '九龍城', gloss: 'Kowloon City', style: 'neon', vertical: true, fg: '#ff3a2a' },
   { id: 'temple', text: '福德廟', gloss: 'Fook Tak temple (the Earth God)', style: 'paint', fg: '#f2c14a', bg: '#3a0d08', font: 'kai' },
@@ -67,7 +73,7 @@ export const SIGNS: SignSpec[] = [
 
 export interface SignRect { u: number; v: number; du: number; dv: number; aspect: number; spec: SignSpec; r: number; g: number; b: number }
 
-const CELL = 112;
+const CELL = 100;
 
 export class SignAtlas {
   readonly canvas: HTMLCanvasElement;
