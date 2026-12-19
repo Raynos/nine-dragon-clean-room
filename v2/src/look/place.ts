@@ -305,7 +305,7 @@ const SIGN_OF: Record<string, string> = {
   'auntie-seven': 'teahouse', 'bounty-wall': 'bounty', 'fook-tak': 'temple', 'dragon-vein': 'no-way', barber: 'barber', herbalist: 'herbalist',
   'west-market-gap': 'west-market', trains: 'trains', 'market-platform': 'west-market', 'night-market': 'night-market', 'goldfish-sign': 'goldfish-steps',
   'the-rim': 'the-rim', 'tower-yard': 'tower-yard', 'stair-arch': 'eighteen-steps', 'steps-station': 'steps-stop', 'station-mast': 'steps-stop',
-  'station-board': 'station', 'kite-house': 'kites',
+  'station-board': 'station', 'kite-house': 'kites', canteen: 'congee', 'steps-foot': 'taiping',
   // the doors counted in chalk, down the street to the child's bed
   'chalk 62': 'chalk-208', 'chalk 53': 'chalk-163', 'chalk 46.4': 'chalk-121', 'chalk 39.4': 'chalk-84', 'chalk 34': 'chalk-52', 'chalk 29.4': 'chalk-31', cot: 'chalk-19',
 };
