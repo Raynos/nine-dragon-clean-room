@@ -140,7 +140,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   // (beside the cells and the first frames; the title waits for them too)
   void town?.load(() => view.drawn(), folk().filter((f) => Math.hypot(f.pos.x - spawn.x, f.pos.y - spawn.y, f.pos.z - spawn.z) < 90));
   const own = { touch: input.touchSens, mouse: input.mouseSens };
-  onSettings((s) => { input.touchSens = own.touch * s.turn; input.mouseSens = own.mouse * s.turn; input.invertY = s.invert; cam.shakes = s.shake; sound.audio.setVolumes(s); });
+  onSettings((s) => { input.touchSens = own.touch * s.turn; input.mouseSens = own.mouse * s.turn; input.invertY = s.invert; input.setKeys(s.keys); cam.shakes = s.shake; sound.audio.setVolumes(s); });
 
   // Before play: the cells round the hero come in and are dressed; then one look all round, so every shader is built
   // behind the title and none in play; then frames until they come evenly. Then cover.ready(): the signal
