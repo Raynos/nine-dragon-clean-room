@@ -741,7 +741,13 @@ export class CityDress {
     this.last = now;
     this.body.update(dt, { pos: feet, facing: m.facing, vel: m.vel, grounded: m.grounded, mode: m.st, sprinting: m.sprinting, hookTarget: m.zip?.a ?? m.hook ?? null });
     if (this.lightCourier) this.look.lightActor(shown ? new THREE.Vector3(feet.x, feet.y, feet.z) : null, { power: 30 });
-    if (this.ready && now - this.followed > 200) { this.followed = now; this.follow({ x: feet.x, y: feet.y + 0.8, z: feet.z }, m.grounded); }
+    this.walked(feet, m.grounded);
+  }
+
+  /** The hero stands here now. Whoever places the body (the game does it itself) says so each frame, or the dressing stays behind. */
+  walked(feet: { x: number; y: number; z: number }, grounded: boolean): void {
+    const now = performance.now();
+    if (this.ready && now - this.followed > 200) { this.followed = now; this.follow({ x: feet.x, y: feet.y + 0.8, z: feet.z }, grounded); }
   }
 
   /** One frame, in place of the grey page's own. */
