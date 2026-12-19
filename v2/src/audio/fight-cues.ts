@@ -1,0 +1,58 @@
+// What a fight sounds like: combat/events.ts in, engine.play out. Placeholder sounds, synthesised. The rule it keeps: every
+// telegraph is heard the moment it is shown, from where it will come, and no two at once are heard as one.
+import type { Fight } from '../combat/fight';
+import type { Strike } from '../foes/data';
+import type { PlayOpts, SfxId, Vec3 } from './types';
+
+/** the warning of each way a blow can land */
+export const WARNING = { arc: 'tell_arc', ring: 'tell_ring', shot: 'tell_shot', pull: 'tell_pull', leap: 'tell_leap', dash: 'tell_dash', smoke: 'tell_smoke', mark: 'tell_mark', call: 'tell_call' } as const satisfies Record<Strike, SfxId>;
+/** and the blow itself */
+const BLOW: Record<Strike, SfxId | null> = { arc: 'enemy_swing', ring: 'boss_slam', shot: 'enemy_shot', pull: 'ropedart_swing', leap: 'land_heavy', dash: 'enemy_swing', smoke: 'lantern_pop', mark: null, call: null };
+/** two of the same warning are this far apart (s); the engine drops a sound asked for twice within 0.03 s */
+const APART = 0.09;
+
+export interface Speaker { play(id: SfxId, opts?: PlayOpts): void }
+
+/** Call once for a fight. All sounds come from its events, so a bot's fight and a replay sound the same. */
+export function fightCues(fight: Fight, out: Speaker): void {
+  const next = new Map<SfxId, number>();
+  const warn = (id: SfxId, pos: Vec3, heavy = false) => {
+    const t = Math.max(fight.time, next.get(id) ?? 0);
+    next.set(id, t + APART);
+    out.play(id, { pos: { ...pos }, delay: t - fight.time, ...(heavy ? { pitch: 0.8, volume: 1.3 } : {}) });
+  };
+  const at = (id: SfxId, pos?: Vec3, o: PlayOpts = {}) => out.play(id, pos ? { ...o, pos: { ...pos } } : o);
+
+  fight.on((e) => {
+    switch (e.type) {
+      // ---- the foes
+      case 'tell': warn(WARNING[e.tell.attack.strike], e.tell.foe.chest, e.tell.attack.heavy); break;
+      case 'strike': { const id = BLOW[e.tell.attack.strike]; if (id) at(id, e.tell.foe.chest, e.tell.attack.heavy ? { pitch: 0.8 } : {}); break; }
+      case 'beat': {
+        // once for all of them, from the nearest: it is one beat
+        const h = fight.hero.pos, far = (p: Vec3) => Math.hypot(p.x - h.x, p.y - h.y, p.z - h.z);
+        const near = fight.foes.filter((f) => f.kind.hops && f.awake && f.alive).sort((a, b) => far(a.pos) - far(b.pos))[0];
+        if (near) at('hop_beat', near.pos);
+        break;
+      }
+      case 'wake': { const f = fight.foes.find((x) => x.den === e.den && x.awake); at('enemy_alert', f?.chest); break; }
+      case 'rise': at('jiangshi_groan', e.foe.pos); break;
+      case 'kill': at('enemy_die', e.foe.pos); break;
+      case 'stagger': at('hit_armor', e.foe.chest); break;
+      case 'hurt': at('hurt'); break;
+      case 'hero_down': at('death'); break;
+      case 'evade': if (e.slip) at('wind_rush', undefined, { volume: 0.5 }); break;
+      // ---- the hero
+      case 'swing': at('jian_swing', undefined, { pitch: e.weapon === 'butterfly' ? 1.35 : e.heavy ? 0.8 : 1 }); break;
+      case 'hit': at(e.hit.blocked ? 'block' : e.hit.crit ? 'crit' : e.hit.move === 'draw cut' ? 'jian_heavy' : 'jian_hit', e.hit.at); break;
+      case 'clang': at('hit_metal'); break;
+      case 'draw': at('weapon_swap'); break;
+      case 'fire': at('crossbow_shot', undefined, e.charged ? { pitch: 0.75, volume: 1.3 } : {}); break;
+      case 'charged': at('crossbow_charge'); break;
+      case 'reload': at('crossbow_reload', undefined, { pitch: e.done ? 1.2 : 1 }); break;
+      case 'arc': at('crossbow_chain', e.to); break;
+      case 'yank': at('grapple_hit', e.foe.chest); break;
+      case 'drop_strike': at('land_heavy', e.at, { volume: 1.3 }); break;
+    }
+  });
+}
