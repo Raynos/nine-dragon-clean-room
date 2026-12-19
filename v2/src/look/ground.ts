@@ -132,14 +132,17 @@ export function makeWetGround(ctx: LookCtx, y = 0): WetGround {
   const gloss = mix(float(0.8), float(1), pud).mul(mix(float(0.35), float(1), ctx.wet));
   const mirror = refl.clamp(0, 24).mul(F).mul(gloss);
 
-  mat.colorNode = alb;
+  // stone seen by day is paler than stone seen by lamp
+  mat.colorNode = alb.mul(mix(vec3(1), vec3(2.5, 2.3, 2.05), ctx.day.at(P)));
   mat.roughnessNode = clamp(rough, 0.03, 1);
   mat.metalnessNode = inPlate.mul(0.55).mul(float(1).sub(plateRust));
   mat.normalNode = transformNormalToView(Nw);
   // the mirror stands in for the environment on this surface
   (mat as N).envNode = vec3(0);
-  const fill = ctx.lamps.fill(P, vec3(0, 1, 0)).add(ctx.lamps.skyLight(P, vec3(0, 1, 0)));
+  const dayP = ctx.day.at(P);
+  const fill = ctx.lamps.fill(P, vec3(0, 1, 0)).mul(ctx.day.lamps(P)).add(ctx.lamps.skyLight(P, vec3(0, 1, 0)).mul(float(1).sub(dayP)));
   mat.emissiveNode = alb.mul(fill).add(mirror);
+  (mat as N).receivedShadowNode = ctx.day.received;
 
   void normalView;
   return { material: mat, target: reflection.target, reflection, plate };

@@ -11,6 +11,7 @@ import {
 import { S } from './geo';
 import type { LampField } from './lamps';
 import type { LookTier } from './tier';
+import type { Day } from './day';
 
 type N = any;
 
@@ -19,6 +20,8 @@ export interface LookCtx {
   tier: LookTier;
   noise: THREE.Texture;
   lamps: LampField;
+  /** the day rig: how much day there is at a height, the sun, the far shadow */
+  day: Day;
   /** seconds; the app sets it, so a clip can step it by hand */
   time: N;
   /** 0 dry .. 1 soaked */
@@ -152,7 +155,8 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   const h8 = rib.mul(0.035).add(course.mul(0.012)).mul(ribFade);
 
   // 9 emitters: the colour is the light, in HDR
-  const c9 = base.min(1).mul(0.25);
+  const dayP = ctx.day.at(P);
+  const c9 = base.min(1).mul(mix(float(0.25), float(0.75), dayP));
 
   // 10 rubber, cable, tyre
   const c10 = base.mul(nC.r.mul(0.3).add(0.8));
@@ -213,7 +217,10 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   const core = dot(Ng, V).abs().mul(0.6).add(0.55);
   const self = is(S.emissive).mul(base).mul(flick).mul(core);
   const skyL = ctx.lamps.skyLight(P, Ng).mul(ctx.lamps.openAt(P.add(Ng.mul(ctx.lamps.cell * 0.75))));
-  mat.emissiveNode = albWet.mul(fill.add(skyL)).add(self);
+  // by day the sun and the sky do the work: the lamps fade to a trace, and corners take less of the sky
+  mat.emissiveNode = albWet.mul(fill.mul(ctx.day.lamps(P)).add(skyL.mul(float(1).sub(dayP)))).add(self.mul(mix(float(1), float(0.35), dayP)));
+  (mat as N).aoNode = mix(float(1), ctx.lamps.openAt(P.add(Ng.mul(ctx.lamps.cell * 0.75))), dayP);
+  (mat as N).receivedShadowNode = ctx.day.received;
   return mat;
 }
 
@@ -252,7 +259,8 @@ export function makeMeshMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   mat.colorNode = alb;
   mat.roughnessNode = mix(float(0.35), float(0.8), rust);
   mat.metalnessNode = float(0.5).mul(float(1).sub(rust));
-  mat.emissiveNode = alb.mul(ctx.lamps.at(P).mul(ctx.lamps.gain).mul(1 / Math.PI));
+  mat.emissiveNode = alb.mul(ctx.lamps.at(P).mul(ctx.lamps.gain).mul(1 / Math.PI)).mul(ctx.day.lamps(P));
+  (mat as N).receivedShadowNode = ctx.day.received;
   void Ng;
   return mat;
 }

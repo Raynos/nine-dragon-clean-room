@@ -206,6 +206,8 @@ export class KitChunk {
       mesh.computeBoundingBox();
       mesh.matrixAutoUpdate = false;
       if (part.small) mesh.layers.set(LAYER_SMALL);
+      mesh.receiveShadow = true;
+      mesh.castShadow = !part.small && kit.tier.name !== 'phone';
       mesh.name = `kit:${part.mat}`;
       group.add(mesh);
     }
@@ -225,6 +227,8 @@ export class KitChunk {
       const mesh = new THREE.Mesh(geo, material);
       mesh.matrixAutoUpdate = false;
       if (s.small) mesh.layers.set(LAYER_SMALL);
+      mesh.receiveShadow = true;
+      mesh.castShadow = !s.small;
       mesh.name = `static:${mat}`;
       group.add(mesh);
     }

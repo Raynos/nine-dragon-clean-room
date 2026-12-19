@@ -77,7 +77,8 @@ export function makeShellMaterial(ctx: LookCtx): Shell {
   const block = hash(floor(p.y.div(14)).mul(13.1).add(floor(u.div(14)).mul(3.7))).mul(0.34).add(0.66);
   const stain = texture(ctx.noise, vec2(u.mul(0.09), p.y.mul(0.011))).r;
   const storey = float(1).sub(smoothstep(0.0, 0.04, min(at.y, float(1).sub(at.y)))).mul(float(1).sub(far));
-  const concrete = tint.xyz.mul(0.42).mul(block).mul(stain.mul(0.6).add(0.55)).mul(float(1).sub(storey.mul(0.45)));
+  const dayP = ctx.day.at(p);
+  const concrete = tint.xyz.mul(mix(float(0.42), float(0.95), dayP)).mul(block).mul(stain.mul(0.6).add(0.55)).mul(float(1).sub(storey.mul(0.45)));
   const wallCol = mix(concrete, vec3(0.018, 0.022, 0.028), max(pane, sign.mul(float(1).sub(far))));
 
   // ---- floors: wet stone in 2 m flags; treads where it slopes ----
@@ -88,21 +89,26 @@ export function makeShellMaterial(ctx: LookCtx): Shell {
   const slope = float(1).sub(step(0.9965, ng.y)), tr = fract(p.y.div(0.175));
   const riser = float(1).sub(smoothstep(0.0, 0.3, tr)).mul(slope), nose = smoothstep(0.82, 0.97, tr).mul(slope);
   const wet = smoothstep(0.38, 0.62, texture(ctx.noise, vec2(p.x.mul(0.031), p.z.mul(0.031))).r);
-  const paved = tint.xyz.mul(mix(float(0.15), float(0.075), wet)).mul(slab).mul(float(1).sub(joint.mul(0.7).mul(float(1).sub(slope)))).mul(float(1).sub(riser.mul(0.75))).mul(nose.mul(0.9).add(1));
+  const paved = tint.xyz.mul(mix(float(0.15), float(0.075), wet)).mul(mix(float(1), float(3.2), dayP)).mul(slab).mul(float(1).sub(joint.mul(0.7).mul(float(1).sub(slope)))).mul(float(1).sub(riser.mul(0.75))).mul(nose.mul(0.9).add(1));
   // a side that is no wall (a deck's edge, a link's flank, a pier): stained panels 2.4 m high, a seam every 4 m
   const sd = min(abs(fract(p.y.div(2.4)).sub(0.5)), abs(fract(u.div(4)).sub(0.5)).mul(1.6));
   const seam = float(1).sub(smoothstep(0.0, 0.012, sd)).mul(float(1).sub(far));
   const streak = texture(ctx.noise, vec2(u.mul(0.35), p.y.mul(0.02))).r;
-  const other = tint.xyz.mul(0.15).mul(stain.mul(0.7).add(0.35)).mul(streak.mul(0.5).add(0.6)).mul(float(1).sub(seam.mul(0.6)));
+  const other = tint.xyz.mul(mix(float(0.15), float(0.6), dayP)).mul(stain.mul(0.7).add(0.35)).mul(streak.mul(0.5).add(0.6)).mul(float(1).sub(seam.mul(0.6)));
   const col = mix(mix(other, paved, flat), wallCol, wall);
   m.colorNode = col;
 
-  const fill = ctx.lamps.fill(p, ng).add(ctx.lamps.skyLight(p, ng));
-  m.emissiveNode = col.mul(fill).add(glow.mul(lit).mul(wall).mul(windows)).add(signCol.mul(signLit).mul(wall).mul(windows).mul(1.3)).add(tint.xyz.mul(is('shop')).mul(0.5));
-  m.roughnessNode = mix(float(0.9), mix(slab.mul(0.3).add(0.3), float(0.05), wet), flat);
+  const night = float(1).sub(dayP);
+  const fill = ctx.lamps.fill(p, ng).mul(ctx.day.lamps(p)).add(ctx.lamps.skyLight(p, ng).mul(night));
+  // by day a window is dark glass that takes the sky; its lamp is a trace
+  const lampOn = mix(float(1), float(0.06), dayP);
+  m.emissiveNode = col.mul(fill).add(glow.mul(lit).mul(wall).mul(windows).mul(lampOn)).add(signCol.mul(signLit).mul(wall).mul(windows).mul(1.3).mul(lampOn)).add(tint.xyz.mul(is('shop')).mul(0.5).mul(lampOn));
+  const glass = max(pane, float(0)).mul(wall).mul(float(1).sub(sign)).mul(dayP);
+  m.roughnessNode = mix(mix(float(0.9), mix(slab.mul(0.3).add(0.3), float(0.05), wet), flat), float(0.08), glass);
+  (m as N).receivedShadowNode = ctx.day.received;
   m.metalnessNode = float(0);
   const inHide = step(hide.x, p.x).mul(step(p.x, hide.z)).mul(step(hide.y, p.z)).mul(step(p.z, hide.w));
-  m.opacityNode = float(1).sub(inHide.mul(step(hideY.x, p.y)).mul(step(p.y, hideY.y)));
+  m.opacityNode = float(1).sub(inHide.mul(step(hideY.x, p.y)).mul(step(p.y, hideY.y))).mul(ctx.day.below(p));
   m.alphaTest = 0.5;
   return { material: m, hide, hideY, windows, warm, cool };
 }

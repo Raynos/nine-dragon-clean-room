@@ -40,6 +40,8 @@ export class View {
   /** the grey page's day: a sun with a shadow, and the sky's fill. A look that brings its own light turns them down. */
   readonly sun = new THREE.DirectionalLight(0xfff0dd, SUN);
   readonly fill = new THREE.HemisphereLight(0xbfd4e6, 0x5a5048, 1.6);
+  /** where the sun stands, from the hero: a look with a sun of its own moves it */
+  readonly sunFrom = new THREE.Vector3(28, 60, 34);
   /** the sun's strength, 0 to 1 */
   get light(): number { return this.sun.intensity / SUN; }
   set light(v: number) { this.sun.intensity = v * SUN; }
@@ -189,7 +191,7 @@ export class View {
     }
 
     this.sun.target.position.set(feet.x, feet.y, feet.z);
-    this.sun.position.set(feet.x + 28, feet.y + 60, feet.z + 34);
+    this.sun.position.set(feet.x + this.sunFrom.x, feet.y + this.sunFrom.y, feet.z + this.sunFrom.z);
 
     const c = this.camera;
     c.position.set(cam.eye.x, cam.eye.y, cam.eye.z);

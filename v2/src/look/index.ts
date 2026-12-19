@@ -17,6 +17,7 @@ import { makeAir, type Air } from './air';
 import { makePost, type Post, type Grade } from './post';
 import { Kit, KitChunk, LAYER_SMALL } from './kit';
 import { registerModules } from './modules';
+import { Day } from './day';
 
 export * from './geo';
 export * from './kit';
@@ -59,6 +60,7 @@ export class Look {
   readonly ctx: LookCtx;
   readonly kit: Kit;
   readonly lamps: LampField;
+  readonly day: Day;
   readonly atlas: SignAtlas;
   readonly air: Air;
   readonly ground: WetGround;
@@ -90,7 +92,8 @@ export class Look {
       if (opts.sky.color) o.color.value.setRGB(...opts.sky.color);
       if (opts.sky.cityGlow) o.cityGlow.value.setRGB(...opts.sky.cityGlow);
     }
-    this.ctx = { tier: this.tier, noise, lamps: this.lamps, time: this.time, wet: this.wet, isGL: this.isGL, salt: opts.salt };
+    this.day = new Day(noise, this.time, this.tier.name === 'phone');
+    this.ctx = { tier: this.tier, noise, lamps: this.lamps, day: this.day, time: this.time, wet: this.wet, isGL: this.isGL, salt: opts.salt };
     this.atlas = new SignAtlas();
     this.ground = makeWetGround(this.ctx, opts.groundY ?? 0);
     scene.add(this.ground.target);

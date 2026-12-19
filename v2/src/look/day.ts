@@ -1,0 +1,272 @@
+// Day: the light of the open city, chosen by height and never by a switch. From DAY.full metres
+// up the city stands in sun: one sun with a real shadow near the hero and a cheap one far off, the
+// sky's own light, a sky with tall white clouds, and haze that pales far towers to blue. Below
+// DAY.dark the night rig (lamps, neon, mist) is all there is; between the two, both.
+//
+// Two measures of "how much day": `k` is the hero's (exposure, sun, sky and haze are one per
+// frame), `at(p)` is a surface's own (a lamp deep in a well still glows while the roofs are in sun).
+import * as THREE from 'three/webgpu';
+import {
+  abs, atan, cameraPosition, clamp, dot, exp, float, length, max, min, mix, normalWorldGeometry, positionWorld, pow, smoothstep, step,
+  texture, uniform, vec2, vec3, vec4,
+} from './tsl';
+
+type N = any;
+
+/** The day, as data. */
+export const DAY = {
+  /** where the sun stands: degrees clockwise from north (north is -z, east is +x), and degrees above the horizon.
+   *  The planner's: south-west and 60 degrees up, the same for the whole city. */
+  sun: { bearing: 225, height: 60 },
+  /** metres: at and below `dark` it is night; at and above `full` it is day */
+  dark: 150,
+  full: 240,
+  sunColor: [1.0, 0.93, 0.82] as const,
+  sunPower: 5.4,
+  /** the sky's light on an upward face and the bounce on a downward one, as radiance */
+  sky: [0.5, 0.68, 1.0] as const,
+  bounce: [0.62, 0.55, 0.46] as const,
+  skyPower: 1.0,
+  zenith: [0.1, 0.26, 0.7] as const,
+  horizon: [0.6, 0.78, 1.0] as const,
+  /** haze: share of light lost per metre at the hero's own height, and the height over which it thins by e */
+  haze: 0.0015,
+  hazeHeight: 150,
+  /** the real shadow reaches this far from the hero; the cheap one this far */
+  near: 36,
+  far: 320,
+};
+
+export function sunDirection(bearing: number, height: number, out = new THREE.Vector3()): THREE.Vector3 {
+  const b = (bearing * Math.PI) / 180, h = (height * Math.PI) / 180;
+  return out.set(Math.sin(b) * Math.cos(h), Math.sin(h), -Math.cos(b) * Math.cos(h));
+}
+
+/** How much day there is at a height, 0 to 1. */
+export function dayAt(y: number): number {
+  const t = Math.min(1, Math.max(0, (y - DAY.dark) / (DAY.full - DAY.dark)));
+  return t * t * (3 - 2 * t);
+}
+
+const FAR_LAYER = 5;
+
+/**
+ * The city cut open to the sun, until the opened plan is built: nothing of the old massing is drawn above
+ * `floor` metres inside `rect` unless it stands in one of the planner's named blocks, which keep their own
+ * tops (docs/v2/city-plan.json `mass`, as of the opened plan). Only what is drawn changes; what is solid does not.
+ */
+export const OPEN = {
+  /** x0, z0, x1, z1: where the cut applies */
+  rect: [-130, -160, 250, 250] as const,
+  /** the fifth floor over Dragon Gate Square's ground at 260 m */
+  floor: 278,
+  /** x0, z0, x1, z1, top */
+  blocks: [
+    [74, -150, 200, -50, 330], [40, -245, 200, -175, 328], [25, -125, 85, -50, 430], [52, -103, 68, -87, 500],
+    [50, 75, 200, 160, 326], [105, -50, 250, -12, 290], [105, 12, 250, 75, 282], [20, 90, 50, 230, 280],
+    [-245, -150, -155, -40, 400], [-130, -130, -30, -70, 284], [-35, -172, 11, -150, 325],
+  ] as const,
+  on: true,
+};
+
+/** The height above which nothing of the old city is drawn at (x, z). */
+export function limitAt(x: number, z: number): number {
+  const r = OPEN.rect;
+  if (!OPEN.on || x < r[0] || x > r[2] || z < r[1] || z > r[3]) return 510;
+  let top: number = OPEN.floor;
+  for (const b of OPEN.blocks) if (x >= b[0] && x <= b[2] && z >= b[1] && z <= b[3]) top = Math.max(top, b[4]);
+  return top;
+}
+
+/** limitAt as a texture: 2 m a texel over the city's 512 m; a byte holds half the height. */
+function limitTexture(): THREE.DataTexture {
+  const n = 256, data = new Uint8Array(n * n * 4);
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    const v = Math.min(255, Math.round(limitAt(-256 + (i + 0.5) * 2, -256 + (j + 0.5) * 2) / 2));
+    data.set([v, v, v, 255], (j * n + i) * 4);
+  }
+  const t = new THREE.DataTexture(data, n, n, THREE.RGBAFormat);
+  t.minFilter = t.magFilter = THREE.NearestFilter;
+  t.needsUpdate = true;
+  return t;
+}
+
+export class Day {
+  /** the hero's day, 0 night to 1 day: set by apply() */
+  readonly k = uniform(0);
+  /** 1: day by height; 0: always night (the proof corner) */
+  readonly on = uniform(1);
+  readonly band = uniform(new THREE.Vector2(DAY.dark, DAY.full));
+  /** towards the sun */
+  readonly sunDir = uniform(sunDirection(DAY.sun.bearing, DAY.sun.height));
+  readonly sunColor = uniform(new THREE.Color(...DAY.sunColor));
+  readonly zenith = uniform(new THREE.Color(...DAY.zenith));
+  readonly horizon = uniform(new THREE.Color(...DAY.horizon));
+  readonly haze = uniform(DAY.haze);
+  /** the height the haze is measured from: the hero's */
+  readonly ref = uniform(260);
+  /** how much of the lamps' light is left in full day */
+  readonly lampsLeft = uniform(0.1);
+
+  // ---- the far shadow: the city's blocks drawn once from the sun, kept until the hero has moved on ----
+  private farRT: THREE.RenderTarget;
+  private farCam: THREE.OrthographicCamera;
+  private farScene = new THREE.Scene();
+  private farMat: THREE.MeshBasicNodeMaterial;
+  private farM = uniform(new THREE.Matrix4());
+  private farOn = uniform(0);
+  private twins = new Map<THREE.Mesh, THREE.Mesh>();
+  private farAtPos = new THREE.Vector3(1e9, 0, 0);
+  private farSig = '';
+  farMs = 0;
+  farCount = 0;
+
+  constructor(private noise: THREE.Texture, private time: N, phone: boolean) {
+    const size = phone ? 1024 : 2048;
+    this.farRT = new THREE.RenderTarget(size, size, { type: THREE.HalfFloatType, depthBuffer: true, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
+    this.farRT.texture.name = 'far-shadow';
+    this.farCam = new THREE.OrthographicCamera(-DAY.far, DAY.far, DAY.far, -DAY.far, 1, 1600);
+    this.farCam.layers.set(FAR_LAYER);
+    this.farMat = new THREE.MeshBasicNodeMaterial({ side: THREE.DoubleSide, fog: false });
+    // what is stored is how far along the sun's ray the surface is, 0 at the sun's end to 1
+    const d = this.farM.mul(vec4(positionWorld, 1)).z;
+    this.farMat.colorNode = vec4(d, d, d, 1);
+    this.farMat.opacityNode = this.below(positionWorld);
+    this.farMat.alphaTest = 0.5;
+  }
+
+  private limit = limitTexture();
+  /** TSL: 1 where the old city is still drawn at `p`, 0 where it is cut away to let the sun in */
+  below(p: N): N { return step(p.y, texture(this.limit, p.xz.add(256).div(512)).level(0).r.mul(510).add(0.02)); }
+
+  /** TSL: how much day there is at `p`, 0 to 1 */
+  at(p: N): N { return smoothstep(this.band.x, this.band.y, p.y).mul(this.on); }
+  /** TSL: what is left of the lamps' light at `p` */
+  lamps(p: N): N { return mix(float(1), this.lampsLeft, this.at(p)); }
+
+  /** TSL: 1 where the sun reaches `p` past the far city, 0 in a tower's shadow */
+  farAt(p: N, n: N): N {
+    const c = this.farM.mul(vec4(p.add(n.mul(0.9)).add(this.sunDir.mul(1.2)), 1));
+    const s = texture(this.farRT.texture, c.xy).r;
+    const range = 1600 - 1;
+    const lit = clamp(s.sub(c.z).mul(range / 2.2).add(1), 0, 1);
+    const inside = step(0.002, c.x).mul(step(c.x, 0.998)).mul(step(0.002, c.y)).mul(step(c.y, 0.998));
+    return mix(float(1), lit, inside.mul(this.farOn));
+  }
+
+  /** for a material's receivedShadowNode: the real shadow times the far one */
+  readonly received = (shadow: N): N => shadow.mul(this.farAt(positionWorld, normalWorldGeometry));
+
+  /** TSL: the day sky in direction `d` */
+  skyAt(d: N): N {
+    const s = this.sunDir, t = this.time, nz = this.noise;
+    const up = max(d.y, 0);
+    const mu = max(dot(d, s), 0);
+    // deep blue overhead, pale at the horizon, a warm veil round the sun
+    let col: N = mix(this.horizon, this.zenith, pow(up, 0.5));
+    col = col.add(this.sunColor.mul(pow(mu, 6).mul(0.1).add(pow(mu, 90).mul(0.5))));
+    col = col.add(this.sunColor.mul(smoothstep(0.99955, 0.9998, mu).mul(40)));
+    // tall cumulus, drawn on a far wall round the city: flat bases, towers that thin as they rise
+    const az = atan(d.x, d.z).mul(1 / (2 * Math.PI));
+    const h = d.y.div(length(d.xz).add(1e-3));
+    const tap = (u: N, v: N): N => {
+      const big = texture(nz, vec2(u.mul(2).add(t.mul(0.0004)), v.mul(0.55).add(0.31))).level(0).g;
+      const mid = texture(nz, vec2(u.mul(5).add(t.mul(0.0007)), v.mul(1.5).add(0.07))).level(0).r;
+      return big.mul(0.62).add(mid.mul(0.38));
+    };
+    const fine = texture(nz, vec2(az.mul(14), h.mul(4.5))).level(0).r.sub(0.5).mul(0.09);
+    const shape = tap(az, h).add(fine);
+    const thr = mix(float(0.47), float(0.76), smoothstep(0.0, 1.0, h));
+    const dens = smoothstep(thr, thr.add(0.05), shape).mul(smoothstep(0.0, 0.035, h));
+    // lit from the sun's side and from above: a second read a step towards the sun says how much cloud is in the way
+    const dAz = az.sub(atan(s.x, s.z).mul(1 / (2 * Math.PI)));
+    const wrap = dAz.sub(dAz.add(0.5).floor());
+    const toward = tap(az.sub(wrap.sign().mul(0.006)), h.add(0.05)).add(fine);
+    const shade = smoothstep(thr.sub(0.02), thr.add(0.16), toward);
+    const body = smoothstep(thr, thr.add(0.3), shape);
+    const white = vec3(1.55, 1.5, 1.42), grey = vec3(0.5, 0.6, 0.8);
+    let cloud: N = mix(white, grey, clamp(shade.mul(0.75).add(body.mul(0.3)), 0, 1));
+    // the base is in its own shade; the far ones sink into the haze
+    cloud = mix(cloud, this.horizon.mul(1.05), exp(h.mul(-9)).mul(0.75));
+    col = mix(col, cloud, dens);
+    // a few combed wisps high up
+    const pl = d.xz.div(up.add(0.2));
+    const wisp = smoothstep(0.5, 0.85, texture(nz, pl.mul(vec2(0.035, 0.09)).add(vec2(t.mul(0.0012), 0))).level(0).g).mul(smoothstep(0.25, 0.7, up)).mul(0.3);
+    col = mix(col, vec3(1.25, 1.25, 1.25), wisp);
+    // below the horizon the city's own haze
+    return mix(col, this.horizon.mul(0.82), smoothstep(0.0, -0.12, d.y));
+  }
+
+  /** TSL: the day's haze between the eye and `p`: colour, and how much of it */
+  hazeAt(p: N): N {
+    const d = p.sub(cameraPosition), dist = length(d), dir = d.div(dist.add(1e-4));
+    const mid = p.y.add(cameraPosition.y).mul(0.5).sub(this.ref);
+    const thick = clamp(exp(mid.negate().div(DAY.hazeHeight)), 0.3, 3);
+    const f = float(1).sub(exp(max(dist.sub(14), 0).mul(this.haze).mul(thick).negate()));
+    const mu = max(dot(dir, this.sunDir), 0);
+    const col = mix(this.horizon.mul(0.9), this.sunColor.mul(1.0), pow(mu, 5).mul(0.3));
+    return vec4(col, min(f, 0.93));
+  }
+
+  /** Mark a mesh as one that throws the far shadow (a city block; not dressing). */
+  private twin(src: THREE.Mesh): void {
+    if (this.twins.has(src)) return;
+    const m = new THREE.Mesh(src.geometry, this.farMat);
+    m.matrixAutoUpdate = false;
+    m.matrix.copy(src.matrixWorld);
+    m.layers.set(FAR_LAYER);
+    m.frustumCulled = false;
+    this.farScene.add(m);
+    this.twins.set(src, m);
+  }
+
+  /**
+   * Draw the far shadow again if the hero has left the middle of it or the blocks have changed.
+   * `blocks` are the city's own meshes (they stay where they are; a copy that shares their geometry is drawn).
+   */
+  far(renderer: THREE.WebGPURenderer, hero: { x: number; y: number; z: number }, blocks: readonly THREE.Mesh[]): boolean {
+    if (this.k.value <= 0.001) { this.farOn.value = 0; return false; }
+    const sig = blocks.length + ':' + (blocks.length ? blocks[0].id + blocks[blocks.length - 1].id : 0);
+    const moved = Math.hypot(hero.x - this.farAtPos.x, hero.z - this.farAtPos.z) > 48 || Math.abs(hero.y - this.farAtPos.y) > 40;
+    if (!moved && sig === this.farSig) return false;
+    const t0 = performance.now();
+    this.farSig = sig;
+    const live = new Set(blocks);
+    for (const [src, m] of this.twins) if (!live.has(src)) { this.farScene.remove(m); this.twins.delete(src); }
+    for (const b of blocks) this.twin(b);
+    // the map's middle sits on a 16 m grid, so it does not creep as the hero walks
+    const cx = Math.round(hero.x / 16) * 16, cy = Math.round(hero.y / 16) * 16, cz = Math.round(hero.z / 16) * 16;
+    this.farAtPos.set(hero.x, hero.y, hero.z);
+    const s = this.sunDir.value as THREE.Vector3, cam = this.farCam;
+    cam.position.set(cx + s.x * 800, cy + s.y * 800, cz + s.z * 800);
+    cam.lookAt(cx, cy, cz);
+    cam.updateMatrixWorld(true);
+    cam.updateProjectionMatrix();
+    const near = cam.near, far = cam.far, half = DAY.far;
+    (this.farM.value as THREE.Matrix4).set(
+      0.5 / half, 0, 0, 0.5,
+      0, -0.5 / half, 0, 0.5,
+      0, 0, -1 / (far - near), -near / (far - near),
+      0, 0, 0, 1,
+    ).multiply(cam.matrixWorldInverse);
+    const r: any = renderer, was = r.getRenderTarget(), col = new THREE.Color(), a = r.getClearAlpha();
+    r.getClearColor(col);
+    r.setClearColor(0xffffff, 1);
+    r.setRenderTarget(this.farRT);
+    r.render(this.farScene, cam);
+    r.setRenderTarget(was);
+    r.setClearColor(col, a);
+    this.farOn.value = 1;
+    this.farMs = performance.now() - t0;
+    this.farCount++;
+    return true;
+  }
+
+  /** Put the sun somewhere else (the planner's, or a quest's): degrees, as in DAY.sun. */
+  setSun(bearing: number, height: number): void {
+    sunDirection(bearing, height, this.sunDir.value as THREE.Vector3);
+    this.farSig = '';
+  }
+}
+
+void abs;
