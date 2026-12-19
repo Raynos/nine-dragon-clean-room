@@ -64,9 +64,8 @@ Plan view, north up, one character to 10 m across and 25 m down:
 ### The small wells
 
 Nine short wells and small canyons, 15–35 m wide. Each crosses one or
-two strata and no two line up in plan. The Mass roofs them all except
-the Crane and Rain Wells, which open into the Heights. You leave one at
-its top, cross a few alleys and find the foot of the next.
+two strata and no two line up in plan. You leave one at its top, cross a
+few alleys and find the foot of the next.
 
 | Well                | Height    | Joins                                |
 |---------------------|-----------|--------------------------------------|
@@ -99,6 +98,24 @@ its top, cross a few alleys and find the foot of the next.
 - **Rain Well:** a stair of waterfalls between tiled roofs. The garden
   funicular climbs it; no updraft.
 
+### Spire or own landmark
+
+The Spire shows from the Throat, the streets of the Roads, Carp Canyon
+and everything above. The five wells the Mass roofs over each have a
+landmark of their own, lit and readable from foot to top.
+
+| Well         | Spire | Landmark to steer by                          |
+|--------------|-------|-----------------------------------------------|
+| Engine Well  | no    | the 30 m flywheel, turning                    |
+| Coffin Well  | no    | a nine-storey paper pagoda, lit inside        |
+| Lotus Cut    | no    | the violet-black lotus neon, turning          |
+| Lantern Well | no    | the giant incense coils, tips glowing         |
+| Vein Well    | no    | the Dial, an 8 m brass pressure gauge         |
+| Carp Canyon  | yes   | the Golden Carp House                         |
+| Tank Well    | yes   | the painted 水 on the biggest tank            |
+| Crane Well   | yes   | the gold balance-beam crown                   |
+| Rain Well    | yes   | the neon teacup (茶)                          |
+
 ### Fixed pieces
 
 - **The Dragon's Throat:** north-east of centre, 20–40 m wide, 0–500 m,
@@ -125,37 +142,85 @@ its top, cross a few alleys and find the foot of the next.
 
 ### The Throat opens with the story
 
-- **Before.** Steel cable nets cross the Throat at 325, 245, 185 and
-  115 m, with a grate at 45 m. They are in plain sight and thin enough
-  to see the Spire and the fires through. A fall lands unhurt in the
-  next net, at most one District down. Each net and the grate meet the
-  Throat's wall stairs, so you walk out. The lift runs in its own slot
-  behind them. The wall stairs go round the nets, but the last run,
-  from Ghost Station to the Floor, is shut by a hatch in the grate.
-- **The beat: "Cut the Nets", level 9,** the end of Ghost Station's
-  chapter. The driver's lamp of the 9:40 fell down the Throat long ago.
-  Chau of the Last Train gives you the winch key. You ride the lift up
-  to the square and pull the winch; the nets drop one after another, all
-  the way down, and you dive after them.
-- **The landing is hostile.** Level 10–12 Abbey of Wires patrols cross
-  the bowl at Throat's Foot, and at level 9 you are under all of them.
-  Find the lamp, then sneak or climb out.
-- **The way out, at any level.** The fallen signs give cover from the
-  landing to a wrecked car against the wall. From its roof, hooks and
-  chain ladders climb ledge by ledge to Ghost Station at 80 m, no step
-  over two hook lengths. Patrols carry lamps, never watch the car all at
-  once, and never climb this wall. The grate's hatch always opens from
-  below. If you fall in a fight, you wake at Ghost Station, not in the
-  bowl.
-- **The lift does not save you.** A station opens when you walk onto its
-  platform from its own street door. Diving in does not count. Throat's
-  Foot's door is on the tunnel side, towards Pile Forest; sneak round
-  to it and it opens like any other.
-- **If someone gets below the nets early** by a bug or a clever glide,
-  the same way out works, hatch included. Nobody can be stuck.
-- **What early Districts lose:** only the dive and any updraft ride that
-  crosses a net. Stairs, scaffolds and lifts beside the Throat work from
-  the start.
+- **Before level 7.** Steel cable nets cross the Throat at 325, 245, 185
+  and 115 m, with a grate at 45 m. They are in plain sight and thin
+  enough to see the Spire and the fires through. A fall lands unhurt in
+  the next net, at most one District down, beside the Throat's wall
+  stairs. The lift runs in its own slot behind them. Below Ghost Station
+  the wall ladders are shut by a hatch in the grate.
+- **The fall, level 7.** Opera of Swords ends on the stage at Pear
+  Garden, 215 m up. Beaten, the Red Mask cuts the winch that holds every
+  net in the Throat. The nets drop one after another, the stage tips and
+  you go with it: seven seconds, umbrella at the last.
+- **The landing.** Throat's Foot, among level 10–12 Abbey of Wires
+  patrols, 3 to 5 levels over you. The fallen nets have smothered the
+  vent fans, so there is no updraft to ride out on. They are also your
+  cover. At your feet a brass train lamp still burns: take it.
+- **The escape.** Sneak under nets and signs to a wrecked car by the
+  wall. From its roof, hooks and chain ladders go up ledge by ledge, no
+  step over two hook lengths. Patrols carry lamps, never watch the car
+  all at once and never climb this wall. No fight is needed.
+- **What you see.** From the grate ledge at 45 m, through a broken wall:
+  the old fort, whole, its lamps lit, the city resting on its roof.
+  Everyone above says it was buried empty. Its lamps beat in time with
+  the Spire's light far overhead (stretch).
+- **Where it comes out.** A door on that ledge opens into Exit C, a dead
+  escalator tunnel with no foes in it. It climbs behind Ghost Station,
+  whose market you glimpse through a grille, and ends behind a temple on
+  Temple Street at 115 m: level 7–8 ground.
+- **The other ways up.** The ladders go on from the ledge to Ghost
+  Station at 80 m (level 9–10). Or the lift: its lit station is in
+  sight, but diving does not open it. Its street door is on the tunnel
+  side, past more patrols. A level 7 who sneaks round there on foot has
+  earned it, and the escape may end with a ride home. The tunnel has its
+  own crack in the wall with the fort behind it. Exit C stays the
+  signed way and never depends on the lift.
+- **If you are caught** you wake in the last cover you reached, patrols
+  reset; after the third time, on the car's roof, out of reach.
+- **After.** The Throat stays open to dive from any rim. Exit C and the
+  hatch open from below and then stay open both ways. The fans stay
+  smothered until the story returns, so until then the ways out are
+  Exit C, the ladders and the tunnels.
+
+### The story's middle, beat by beat
+
+1. **Level 6–7, Pear Garden:** Opera of Swords; the nets are cut; the
+   fall.
+2. **Level 7, Throat's Foot:** the escape, with the lamp. You see the
+   fort. No fight, no quest to clear here yet.
+3. **Level 7–8, Temple Street:** out of Exit C into incense and noise.
+   Priest Shek hears about the fort and teaches the talisman.
+4. **Level 8–9, Sparrow Town:** Bookie Sung sells the name of the one
+   man who knows a way down on foot: Chau.
+5. **Level 9–10, Ghost Station:** Chau of the Last Train knows the lamp.
+   With it the 9:40 runs again.
+6. **Level 10–11, Furnace Ward:** the 9:40 takes you there; the foundry
+   feeds the fort, so you follow the slag down.
+7. **Level 11–12, Pile Forest:** down the piles on foot.
+8. **Level 11–12, Throat's Foot again:** you come in by the tunnel,
+   behind the patrols that hunted you. Clear the bowl, open the lift
+   station and free Keeper Tam (unless you did so at level 7), and cut
+   the nets off the fans. The Throat breathes again: the updraft is back
+   for good.
+9. **Level 12, Fort Ward:** the Old Fort, then its gate and the Climb.
+
+The fall is fast, dark and alone, and you hide. The return is slow, on
+foot and lit by your own lamp, and they run from you.
+
+### Voices
+
+Barks and announcements have real words (a local speech model). Use them
+to steer and to warn; a light or a sign always says the same thing, and
+captions show.
+
+- **Patrols** in the bowl talk as they turn: "Check the nets." "Nothing.
+  Move on." You time the sneak by ear.
+- **The old station speaker** still reads its list in the Throat: "Exit
+  C is closed. Exit C is closed." It points the way out.
+- **The lift and monorail** call each stop, and the lift adds "Doors
+  open on the street side."
+- **Triads at marked edges** warn you off: "Wrong stairs, courier."
+- **Foes** call their big attacks; the Abbey's Cantors chant in words.
 
 ### Level edges
 
@@ -196,9 +261,10 @@ the way down, built to full quality first. All 24 stay in the greybox.
 | 23  | Pile Forest            | 樁林     | Floor       | 11–12 | Ossuary  |
 | 24  | Fort Ward              | 寨城     | Floor       | 12    | Ancient  |
 
-The Descent: 7, 8–10, 12–13, 11, 16, 15, 19, 22 (the dive, in and out),
-20, 23, 24. The Climb: 24, 21, 17–18, 14, the Golden Carp House, 6, 4,
-5, 2, 3, 1. The Throat passes 22, 19, 15, 11, 7, 4 and 1.
+The Descent: 7, 8–10, 12–13, 11, 22 (the fall and escape), 16, 15, 19,
+20, 23, 22 (the return), 24. The Climb: 24, 21, 17–18, 14, the Golden
+Carp House, 6, 4, 5, 2, 3, 1. The Throat passes 22, 19, 15, 11, 7, 4
+and 1.
 
 ### 1. Spire Foot 塔腳 (Heights, 430–500 m, Lv 19–20)
 
@@ -242,7 +308,7 @@ The Descent: 7, 8–10, 12–13, 11, 16, 15, 19, 22 (the dive, in and out),
 - **Character:** shacks and pigeon lofts round the Throat's rim; kids
   fly kites in its warm breath.
 - **Machine:** bamboo scaffold stairs; the Throat's updraft.
-- **Links:** up, Spire Foot (lift, scaffold, updraft); Cloud Terrace
+- **Links:** up, Spire Foot (lift, scaffold, updraft‡); Cloud Terrace
   (rope bridge). Down, Dragon Gate Square (lift, scaffold stair, marked
   edge). Across, Tea Terraces and Water Tower Village (roof bridges).
 - **Set piece:** step off the kite platform; the breath lifts you past
@@ -282,11 +348,11 @@ The Descent: 7, 8–10, 12–13, 11, 16, 15, 19, 22 (the dive, in and out),
 - **Machine:** the Throat Lift's hub station; wide rim stairs.
 - **Links:** up, Kite Village (lift, scaffold stair, marked edge). Down,
   Pear Garden (lift, rim stairs); Hanging Wall (delivery stair off the
-  East road, marked edge); the Throat dive once the nets are cut.
+  East road, marked edge); the Throat dive†.
 - **Set piece:** the first step: the covered road opens, the Throat
   falls away beneath its nets, the Spire stands at its top.
 - **Landmark:** the cinnabar roof of the Fook Tak temple (福德廟).
-- **People:** Auntie Seven's teahouse; the Bounty Clerk; the net winch.
+- **People:** Auntie Seven's teahouse; the Bounty Clerk.
 
 ### 8. Through-Tower Station 穿樓站 (Roads, 255–320 m, Lv 1–2)
 
@@ -328,11 +394,13 @@ The Descent: 7, 8–10, 12–13, 11, 16, 15, 19, 22 (the dive, in and out),
 - **Character:** the opera quarter on the Throat's west wall.
 - **Machine:** zigzag stairs and bridges down the wall; a lift station.
 - **Links:** up, Dragon Gate Square (lift, stairs); Through-Tower
-  Station (fire stairs). Down, Sparrow Town (lift, wall stairs).
+  Station (fire stairs). Down, Sparrow Town (lift, wall stairs); the
+  fall to Throat's Foot†.
 - **Set piece:** Opera of Swords: a duel on the stage slung over the
-  Throat as its cables give and it tilts.
+  Throat. The nets are cut, the stage tips and you fall (level 7).
 - **Landmark:** the gold proscenium hanging in the Throat.
-- **People:** Lady Bai, the leading lady; a costume seller.
+- **People:** Lady Bai, the leading lady; a costume seller; the winch that
+  holds the Throat's nets.
 
 ### 12. Taiping Ward 太平坊 (Maze, 185–240 m, Lv 4–5)
 
@@ -354,7 +422,8 @@ The Descent: 7, 8–10, 12–13, 11, 16, 15, 19, 22 (the dive, in and out),
   Down, Temple Street (trunk ladders).
 - **Set piece:** valves blow in turn down a 60 m pipe shaft; climb
   between the blasts.
-- **Landmark:** the two-metre red pipe trunk, gauges lit.
+- **Landmark:** the Dial, an 8 m brass pressure gauge on the red pipe
+  trunk.
 - **People:** Lineman Chow ("Rats in the Vein"); a repair shop.
 
 ### 14. Hanging Wall 掛壁村 (Maze to Roads, 190–285 m, Lv 14–15)
@@ -391,12 +460,14 @@ The Descent: 7, 8–10, 12–13, 11, 16, 15, 19, 22 (the dive, in and out),
   Lantern Well.
 - **Machine:** the Well's incense updraft, from the temple court up to
   the Maze.
-- **Links:** up, Taiping Ward, Dragon Vein (stairs, ladders, updraft). Down,
-  Ghost Station (Exit B); Furnace Ward (Well ladders).
+- **Links:** up, Taiping Ward, Dragon Vein (stairs, ladders, updraft).
+  Down, Ghost Station (Exit B); Furnace Ward (Well ladders); Throat's
+  Foot (Exit C†, marked edge).
 - **Set piece:** a ghost procession winds through giant incense coils
   hung in the Well.
 - **Landmark:** the coils' glowing tips.
-- **People:** Priest Shek (talismans; the kill-switch quest); a fortune
+- **People:** Priest Shek (talismans; the kill-switch quest), first face
+  after the escape; a fortune
   teller (hints to secrets).
 
 ### 17. Coffin Row 棺材街 (Old Streets, 115–180 m, Lv 13–14)
@@ -407,7 +478,8 @@ The Descent: 7, 8–10, 12–13, 11, 16, 15, 19, 22 (the dive, in and out),
 - **Links:** up, Hanging Wall (hearse ramp, a zigzag alley). Down, Pump
   Cathedral (Coffin Well: hoists, pipe ladders). Across, Black Lotus.
 - **Set piece:** the stacks wake, lids opening two at a time.
-- **Landmark:** a wall of white paper lanterns.
+- **Landmark:** a nine-storey paper pagoda, lit inside, hung in the
+  Well.
 - **People:** the Matron of Coffin Row (story).
 
 ### 18. Black Lotus 黑蓮 (Old Streets, 130–185 m, Lv 14)
@@ -429,14 +501,13 @@ The Descent: 7, 8–10, 12–13, 11, 16, 15, 19, 22 (the dive, in and out),
   platforms; the Throat cuts the hall.
 - **Machine:** dead escalators; a lift station.
 - **Links:** up, Sparrow Town (lift, stairs); Temple Street (Exit B).
-  Down, Throat's Foot (lift; ladders once the nets are cut); Pile
-  Forest (tunnel ramp).
-- **Set piece:** with its lamp back from Throat's Foot, the 9:40 pulls
-  in, lit and driverless; ride it to Furnace Ward (stretch: a third
+  Down, Throat's Foot (lift, ladders†); Pile Forest (tunnel ramp).
+- **Set piece:** with the lamp you found at Throat's Foot, the 9:40
+  pulls in, lit and driverless; ride it to Furnace Ward (stretch: a third
   rail ride).
 - **Landmark:** the station clock, stopped at 9:40, still lit.
-- **People:** Chau of the Last Train, who starts "Cut the Nets"; the best
-  black market.
+- **People:** Chau of the Last Train, who knows your lamp; the best black
+  market.
 
 ### 20. Furnace Ward 洪爐 (Metro, 45–110 m, Lv 10–11)
 
@@ -469,10 +540,12 @@ The Descent: 7, 8–10, 12–13, 11, 16, 15, 19, 22 (the dive, in and out),
   what the city dropped. Hostile: Abbey patrols cross it with lamps.
 - **Machine:** hooks and chain ladders up the Throat wall; the vent fans
   that start the Throat's breath; the lift's bottom station.
-- **Links:** up, Ghost Station (ladders, lift, updraft). Across, Pile
-  Forest (tunnel); the Engine Well (culvert).
-- **Set piece:** the freefall's end: the nets drop away ahead of you; pop
-  the umbrella at the last second and glide down among the lamps.
+- **Links:** up, Temple Street (Exit C†); Ghost Station (ladders, lift,
+  updraft once the fans are cleared). Across, Pile Forest (tunnel); the
+  Engine Well (culvert).
+- **Set piece:** the fall at level 7: the nets drop away ahead of you;
+  pop the umbrella at the last second and glide down among the lamps.
+  You come back at 11–12 to take the bowl.
 - **Landmark:** the heap of fallen signs, still lit.
 - **People:** Keeper Tam, shut in behind the lift's street door on the
   tunnel side.
@@ -506,20 +579,25 @@ The Descent: 7, 8–10, 12–13, 11, 16, 15, 19, 22 (the dive, in and out),
 
 Every link between neighbouring strata, both ways. The plan's test wants
 three up and three down routes per pair, at different places. A † link
-works only after "Cut the Nets". A "rise" is a glide on an updraft. A
-drop or dive goes down only.
+opens when the nets are cut at level 7. A ‡ link needs the Throat's fans:
+it stops at the fall and is back for good after the return (11–12). A
+"rise" is a glide on an updraft. A drop or dive goes down only.
 
 **Floor and Metro (about 40 m)**
 
 | Lower         | Upper          | Up by                | Down by            |
 |---------------|----------------|----------------------|--------------------|
-| Throat's Foot | Ghost Station  | ladders, lift, rise† | lift, ladders†     |
+| Throat's Foot | Ghost Station  | ladders, lift, rise‡ | lift, ladders†     |
+| Throat's Foot | Temple Street  | Exit C†              | Exit C†            |
 | Pile Forest   | Ghost Station  | tunnel ramp          | tunnel ramp        |
 | Pile Forest   | Furnace Ward   | pile ladders         | ladders, chute     |
 | Pile Forest   | Pump Cathedral | culvert, Engine Well | Engine Well stairs |
 | Fort Ward     | Pump Cathedral | pistons, steam       | Engine Well stairs |
 
-Five links. Fixed: an open culvert runs round the fort's outer wall from
+Six links. Exit C passes the Metro without touching it, so a level 7 can
+leave the Floor for level 7–8 ground. With the lift shut and the fans
+dead there are still Exit C, the wall ladders and three ways up from
+Pile Forest. An open culvert runs round the fort's outer wall from
 Throat's Foot and Pile Forest to the Engine Well, so the Floor's way out
 never waits for the fort. Clearing the fort adds its gate as a shorter
 way.
@@ -581,7 +659,7 @@ allowed and warned (see "Level edges").
 
 | Lower          | Upper         | Up by                | Down by          |
 |----------------|---------------|----------------------|------------------|
-| Kite Village   | Spire Foot    | lift, scaffold, rise | lift, scaffold   |
+| Kite Village   | Spire Foot    | lift, scaffold, rise‡| lift, scaffold   |
 | Kite Village   | Cloud Terrace | rope bridge          | rope bridge      |
 | Tea Terraces   | Cloud Terrace | funicular, ladders   | funicular, ladder|
 | Water Tower V. | The Balance   | Crane Well, gondola  | gondola, drop    |
@@ -594,8 +672,9 @@ the Crane Well's maintenance ladders must stay usable.
 
 | Fall              | Lands in                  | Way back up             |
 |-------------------|---------------------------|-------------------------|
-| Throat, before    | the next net, or the grate| Throat wall stairs      |
-| Throat, after     | Throat's Foot, hostile    | car, hooks, ladders     |
+| Throat, before 7  | the next net, or the grate| Throat wall stairs      |
+| Throat, 7 to 11   | Throat's Foot, hostile    | car, ladders, Exit C    |
+| Throat, 11–12 on  | Throat's Foot, cleared    | the same, lift, updraft |
 | Engine Well       | its foot, by the fort     | pistons, steam, stairs  |
 | Coffin Well       | Pump Cathedral's loft     | hoists, pipe ladders    |
 | Lotus Cut         | Black Lotus, lowest ledge | hooks, updraft          |
@@ -750,37 +829,51 @@ veterans at the higher band.
 - **Fair:** the hop keeps a beat you can hear; a talisman in reach glows
   white jade, the grab colour.
 
-## 4. Questions for Jake
+## 4. Working defaults
 
-Answered and built in above: several small wells, not a second big cut;
-level jumps allowed but warned; the Throat closed until the story opens
-it, then a hostile landing; the first slice.
+Jake has settled: several small wells, not a second big cut; level jumps
+allowed but warned; nets on the Throat until level 7, then a hostile
+landing; stations open on foot only; the Spire seen only from wells that
+reach up; the first slice; voices with real words.
 
-1. **Which beat opens the Throat?** Recommend: "Cut the Nets" at level 9,
-   ending Ghost Station. You land a level or so under the patrols: tense,
-   but you can win. The other choice is level 7, after Opera of Swords in
-   Pear Garden: scarier, but it sends a 7 among 10–12s.
-2. **Does diving in open Throat's Foot's lift station?** Recommend: no.
-   If it did, the lift would be the way out and the danger would go.
-3. **Must the Spire show from every well?** The brief says it does, but
-   short roofed wells hide it. Recommend: keep it for the Throat, the
-   Crane Well and the Rain Well; each other well frames the next
-   landmark up, and Carp Canyon gets one slit of Spire (stretch). The
-   plan's 90% sightline test would change to match.
-4. **One express lift line, in the Throat wall, seven stations?**
-   Recommend: yes; the Climb has hoists, pistons and the cable car.
-5. **May a level 12 ride the lift home and go up from the square,
-   skipping the Climb?** Recommend: yes; the story points at the Climb,
-   the open zone does not force it.
-6. **Keep both marked ways from the Roads to Hanging Wall?** Recommend:
-   yes; two links stop it being a dead end.
-7. **The 9:40 as a third rail ride?** Recommend: yes, one short line,
-   Ghost Station to Furnace Ward (stretch).
-8. **Golden Carp: road triads that own the restaurant?** Recommend: yes;
-   it ties level 1 to level 15.
-9. **Dungeons at levels 12, 15 and 20?** Recommend: yes.
-10. **Cult on the Floor, scavengers in the Metro?** Recommend: yes; the
-    cult guards the fort, the rats strip the metro.
-11. **Add the working strata names to the glossary?** Recommend: yes.
-12. **The Spire's tip height?** Recommend: 495 m, inside the cube, the
-    final boss on an open platform with rails.
+Everything below is built in above. Each is a **default, Jake may
+overrule**.
+
+1. **The escape comes out on Temple Street** by Exit C. Default, Jake may
+   overrule.
+2. **The escape may end at the lift,** if a level 7 sneaks round to its
+   street door on foot. Default, Jake may overrule.
+3. **Sneaking stays simple:** lamp cones, cover, and walking is quiet. No
+   new button. Default, Jake may overrule.
+4. **Caught means back to the last cover,** and to the car's roof after
+   three. Default, Jake may overrule.
+5. **The fans stay dead from the fall to the return,** so the Throat's
+   updraft is a reward. Default, Jake may overrule.
+6. **One express lift line,** in the Throat wall, seven stations.
+   Default, Jake may overrule.
+7. **A level 12 may ride the lift home** and go up from the square,
+   skipping the Climb. Default, Jake may overrule.
+8. **Two marked ways from the Roads to Hanging Wall.** Default, Jake may
+   overrule.
+9. **The 9:40 is a third rail ride,** Ghost Station to Furnace Ward
+   (stretch). Default, Jake may overrule.
+10. **The Golden Carp road triads own the restaurant.** Default, Jake may
+    overrule.
+11. **Dungeons at levels 12, 15 and 20.** Default, Jake may overrule.
+12. **The cult holds the Floor, scavengers the Metro.** Default, Jake may
+    overrule.
+13. **The working strata names go in the glossary.** Default, Jake may
+    overrule.
+14. **The Spire's tip is at 495 m,** inside the cube, the final boss on
+    an open platform with rails. Default, Jake may overrule.
+
+## 5. New problems to plan for
+
+- **Sneaking is new.** Nothing in the brief or the plan has foes that
+  lose sight of you. The escape needs sight cones, hearing and a "lost
+  you" state, tested before Pear Garden is dressed.
+- **The fall sits just outside the first slice,** which ends at Dragon
+  Vein (5–6). The best clip needs Pear Garden, Throat's Foot and Exit C
+  built together, so they make a natural second slice.
+- **Early divers.** From level 7 to 11 any dive ends in the hostile bowl
+  with no updraft. The Throat's rims need the marked-edge warning.
