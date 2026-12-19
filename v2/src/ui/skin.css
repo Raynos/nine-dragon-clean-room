@@ -4,7 +4,7 @@
 #game button { font: inherit; color: inherit; background: #0b0d10d8; border: 1px solid #f4efe466; border-radius: 8px; pointer-events: auto; touch-action: manipulation; min-height: 46px; padding: 8px 14px; }
 #game .top { position: absolute; left: calc(var(--safe-left) + 12px); top: calc(var(--safe-top) + 10px); width: min(290px, 100vw - 90px); text-shadow: 0 1px 2px #000, 0 0 6px #000a; }
 #game .you { display: flex; align-items: center; gap: 8px; font-size: 14px; }
-#game .hp { width: 120px; height: 10px; background: #0b0d10b8; border: 1px solid #0b0d10; } #game .hp i { display: block; height: 100%; background: #d8452e; } #game .hp.low i { background: #ff7a5c; }
+#game .hp { width: 120px; height: 10px; background: #0b0d10b8; border: 1px solid #0b0d10; } #game .hp i { display: block; height: 100%; background: #d8452e; } #game .hp.weak { border-color: #ffe3d6; box-shadow: 0 0 8px #ff5a3c; } #game .hp.weak i { background: #ff6a48; }
 #game .st { width: 120px; height: 4px; margin: 2px 0 0 0; background: #0b0d10b8; } #game .st i { display: block; height: 100%; background: #d9b45a; }
 #game .goal { margin-top: 8px; padding: 7px 10px; background: #0b0d10a8; border-left: 4px solid #ffd257; border-radius: 3px; width: fit-content; text-shadow: none; }
 #game .goal b { display: block; font-size: 17px; line-height: 1.2; } #game .goal span { font-size: 14px; color: #ffd257; } #game .goal:empty { display: none; }

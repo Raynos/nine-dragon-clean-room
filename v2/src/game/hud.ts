@@ -158,7 +158,7 @@ export class GameHud {
     const { g, el } = this, f = g.fight.fighter, touch = document.body.classList.contains('touch'), box = g.box;
     this.set('lv', `Level ${f.level}`);
     el.hpFill.style.width = `${(100 * f.hp) / f.maxHp}%`;
-    el.hp.classList.toggle('low', f.hp < f.maxHp * 0.3);
+    el.hp.classList.toggle('weak', f.hp < f.maxHp * 0.3); // (not `low`: that is the block of words at the foot of the screen)
     const breath = g.fight.hero.stamina / M.staminaMax;
     el.stFill.style.width = `${100 * breath}%`; el.st.style.opacity = breath < 0.99 ? '1' : '0';
 
