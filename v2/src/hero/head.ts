@@ -308,7 +308,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: { col: [num
   // it, the inner ridge, the bowl, the flap over the canal and the lobe.
   {
     const G1 = (x: number) => Math.exp(-x * x);
-    const rho = [0, 0.14, 0.27, 0.38, 0.47, 0.55, 0.63, 0.71, 0.79, 0.86, 0.92, 0.97, 1], nphi = Math.max(10, Math.round(22 * q));
+    const rho = q >= 0.6 ? [0, 0.14, 0.27, 0.38, 0.47, 0.55, 0.63, 0.71, 0.79, 0.86, 0.92, 0.97, 1] : [0, 0.27, 0.47, 0.63, 0.79, 0.92, 1], nphi = Math.max(10, Math.round(22 * q));
     const earCol = [tone[0], tone[1] * 0.87, tone[2] * 0.84];
     for (const sgn of [1, -1]) {
       const al = 0.36, C = new Vector3(sgn * 0.0765, 0.039, -0.009), U = new Vector3(0, Math.cos(0.2), -Math.sin(0.2));
@@ -329,7 +329,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: { col: [num
         return h;
       };
       sk.one(id.head);
-      const rows: [number, number][] = [...rho.map((r): [number, number] => [r, 0]), [1.0, -0.0024], [0.93, -0.0042], [0.8, -0.0058], [0.64, -0.0075], [0.5, -1]];
+      const rows: [number, number][] = [...rho.map((r): [number, number] => [r, 0]), ...((q >= 0.6 ? [[1.0, -0.0024], [0.93, -0.0042], [0.8, -0.0058], [0.64, -0.0075], [0.5, -1]] : [[1.0, -0.0024], [0.8, -0.0058], [0.5, -1]]) as [number, number][])];
       g.grid(nphi, rows.length - 1, (i, j) => {
         const [r, dh] = rows[i], phi = (j / nphi) * Math.PI * 2;
         const h = at2(r, phi, dh < -0.5 ? -0.008 : dh, P);
