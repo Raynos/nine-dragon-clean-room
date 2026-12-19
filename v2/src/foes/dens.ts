@@ -16,6 +16,10 @@ export interface Den {
   callAt?: Vec;
   /** the ground its foes keep to, if not the fight's own */
   nav?: Nav;
+  /** once cleared, cleared for good */
+  once?: boolean;
+  /** they come for the hero as soon as they are there, the first time */
+  coming?: boolean;
 }
 
 const outside = (p: Vec, b: Box3) => Math.hypot(
@@ -32,7 +36,7 @@ export class Dens {
     const f = this.fight, h = f.hero.pos;
     for (const d of this.live.values()) {
       const far = outside(h, d.den.box);
-      if (!d.in && far < FOES.spawnFrom && f.time - d.clearedAt > FOES.respawn && d.den.foes.every((x) => f.ready(x.at))) this.fill(d);
+      if (!d.in && far < FOES.spawnFrom && (d.clearedAt === -Infinity || (!d.den.once && f.time - d.clearedAt > FOES.respawn)) && d.den.foes.every((x) => f.ready(x.at))) this.fill(d);
       // the hero is well away, or the ground under one of them has gone with its cell: all of them, till next time
       else if (d.in && ((far > FOES.spawnTo && !d.foes.some((x) => x.awake)) || !d.foes.every((x) => f.ready(x.pos)))) this.empty(d);
       if (!d.in) continue;
@@ -48,6 +52,7 @@ export class Dens {
       const r = KINDS[x.kind].rare;
       d.foes.push(this.fight.spawn(x.kind, d.den.level, x.at, { facing: x.facing, perch: x.perch, den: d.den.id, nav: d.den.nav, rare: x.rare ?? (!!r && this.fight.rng.chance(r.chance)) }));
     }
+    if (d.den.coming) { d.den.coming = false; this.wake(d); }
   }
   private wake(d: { den: Den; foes: Foe[] }): void {
     const asleep = !d.foes.some((x) => x.awake);
@@ -62,10 +67,10 @@ export class Dens {
   /** back home after a chase: the friend of a call goes his own way */
   settle(foe: Foe): void { if (!foe.friend) return; const d = this.live.get(foe.den); if (d) d.foes = d.foes.filter((x) => x !== foe); this.fight.remove(foe); }
   /** the hero fell: everyone back where they were, whole */
-  reset(): void { for (const d of this.live.values()) { this.empty(d); d.clearedAt = -Infinity; } }
-  /** whole again at once, however lately it was cleared: a quest needs it */
-  renew(id: string): void { const d = this.live.get(id); if (d && !d.in) d.clearedAt = -Infinity; }
-  /** the middle of its ground, and who is left: what a marker points at */
+  reset(): void { for (const d of this.live.values()) { this.empty(d); d.clearedAt = d.den.once && d.clearedAt > -Infinity ? d.clearedAt : -Infinity; } }
+  /** inside some den's ground, or within `r` of it, while it is not cleared */
+  inside(p: Vec, r = 0): boolean { for (const d of this.live.values()) if (!this.cleared(d.den.id) && outside(p, d.den.box) <= r) return true; return false; }
+  /** its ground */
   box(id: string): Box3 | null { return this.live.get(id)?.den.box ?? null; }
   cleared(id: string): boolean { const d = this.live.get(id); return !!d && !d.in && d.clearedAt > -Infinity; }
   of(id: string): readonly Foe[] { return this.live.get(id)?.foes ?? []; }
