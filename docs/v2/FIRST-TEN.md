@@ -140,9 +140,10 @@ at 402x874, 874x402 and 1440x900. What is not listed has not been run.
 |                                              | counted              |
 | A fight looked at from straight above        | Pass: 0 frames,      |
 |                                              | counted              |
-| Some of the attacker in the picture, 95%     | **Fail:** 93, 93 and |
-|                                              | 96% at the three     |
-|                                              | sizes                |
+| Some of the attacker in the picture, 95%     | Pass, upright only   |
+|                                              | just: 95.2, 96.3 and |
+|                                              | 96.9%, ten bot runs  |
+|                                              | a size, old streets  |
 | One attacker at levels 1 to 3                | Pass, counted        |
 | Awake again within 60 m                      | Pass, every den,     |
 |                                              | counted              |

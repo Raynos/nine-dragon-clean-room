@@ -2,7 +2,7 @@
 // the sunlit walls throw back, and every lamp and lit window. It costs a phone two texture reads, however many
 // lamps there are. The sun itself, with its sharp shadows, is a real light (page.ts).
 import * as THREE from 'three/webgpu';
-import { LIT, type Part, type Shade } from './build';
+import { LIT, type Part, type Shade, type Span } from './build';
 
 const CELL = 2;
 /** colour, strength, reach (m) */
@@ -19,9 +19,11 @@ export interface Night { light: THREE.Data3DTexture; way: THREE.Data3DTexture; m
 export const SUN = [-Math.SQRT1_2 * Math.cos(Math.PI / 3), Math.sin(Math.PI / 3), Math.SQRT1_2 * Math.cos(Math.PI / 3)] as const;
 const SKY = [0.6, 0.78, 1.04], BOUNCE = [1.2, 1.08, 0.9], DIM = [0.13, 0.14, 0.16], RAYS = 26, FAR = 64;
 
-export function daylight(parts: readonly Part[], dim: (p: Part) => number = () => 1): Night {
+/** `within`: gather only there (a small place in a large one); what lies outside takes the light of the nearest edge */
+export function daylight(parts: readonly Part[], dim: (p: Part) => number = () => 1, within?: readonly Span[]): Night {
   const t0 = performance.now(), min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
   for (const p of parts) if (!p.rot && !p.ghost) [[p.x, p.hx], [p.y, p.hy], [p.z, p.hz]].forEach(([v, h], k) => { min[k] = Math.min(min[k], v - h); max[k] = Math.max(max[k], v + h + (k === 1 ? 6 : 0)); });
+  within?.forEach(([a, b], k) => { min[k] = Math.max(min[k], a); max[k] = Math.min(max[k], b); });
   const n = min.map((v, k) => Math.ceil((max[k] - v) / CELL)), [nx, ny, nz] = n, at = (i: number, j: number, k: number): number => (k * ny + j) * nx + i;
   // what stops light: 1 m voxels under every thing of some size
   const s = n.map((v) => v * CELL), solid = new Uint8Array(s[0] * s[1] * s[2]), sa = (i: number, j: number, k: number): number => (k * s[1] + j) * s[0] + i;

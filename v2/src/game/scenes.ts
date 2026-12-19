@@ -11,20 +11,31 @@ import type { Place } from '../core/place';
 import type { Rides } from '../core/rides';
 import { G_PLATFORM, G_WORLD } from '../core/physics';
 import { create } from '../hero/hero';
+import { handCity } from './where';
 import { STAIRS, type CityDress } from '../look/city';
 import type { PersonId } from '../quests/people';
 import { Bodies } from '../scene/bodies';
 import type { SceneData } from '../scene/data';
 import { scenePage, type ScenePage } from '../scene/page';
-import { ScenePlayer, type SceneLens } from '../scene/player';
+import { floorUnder, ScenePlayer, type SceneLens } from '../scene/player';
 import { DONT_GO_SCENE } from '../scene/proof';
 import { Score, type ActorPose } from '../scene/score';
 import { crownOf, type Crown } from '../town/view';
 import type { Town } from '../town/town';
 import type { Game } from './game';
 
-const at = { x: STAIRS.origin[0], y: STAIRS.origin[1], z: STAIRS.origin[2], yaw: STAIRS.yaw };
-const DONT_GO: SceneData = { ...DONT_GO_SCENE, origin: at };
+const OLD = { x: STAIRS.origin[0], y: STAIRS.origin[1], z: STAIRS.origin[2], yaw: STAIRS.yaw };
+/** the foot of the stairs in the scene's own frame (v2/hero/stage.ts STAIRS): its middle, and up along +z */
+const FOOT = { x: -7.5, z: -2 };
+/** where the place has the scene's stairs: their foot, and the bearing they go up on */
+function stage(id: string): typeof OLD {
+  const hand = handCity();
+  if (!hand) return OLD;
+  const st = hand.stage(id);
+  if (!st) throw new Error(`no stage in the hand-built city for ${id}`);
+  const yaw = Math.PI - (st.up * Math.PI) / 180, s = Math.sin(yaw), k = Math.cos(yaw), [x, y, z] = st.foot;
+  return { x: x - (FOOT.x * k + FOOT.z * s), y, z: z - (-FOOT.x * s + FOOT.z * k), yaw };
+}
 /** the scene's names for the quests' people */
 const WHO: Record<string, PersonId> = { grandpa: 'yeung', girl: 'ling' };
 const LIT: [number, number, number] = [1, 0.84, 0.66], RIM: [number, number, number] = [0.45, 0.8, 1];
@@ -33,7 +44,9 @@ export class CityScenes {
   readonly player: ScenePlayer;
   private readonly page: ScenePage;
   private readonly bodies: Bodies;
-  private readonly score = new Score(DONT_GO, { take: () => 1, length: lengthOf, words: wordsOf });
+  private readonly at = stage('dont-go-up-there');
+  private readonly data: SceneData = { ...DONT_GO_SCENE, origin: this.at, climbs: handCity() ? 4.5 : 0 };
+  private readonly score = new Score(this.data, { take: () => 1, length: lengthOf, words: wordsOf });
   private on = false;
   private shot = -1;
   private bearing = 0;
@@ -53,17 +66,17 @@ export class CityScenes {
     this.bodies = new Bodies(s.scene, floor);
     for (const [name, who] of Object.entries(WHO)) { const r = CAST[name]; this.bodies.add(who, create(r.params, r.seed, s.phone ? 'heroPhone' : 'hero', { outfit: r.outfit })); }
     const asked = game.log.live().some((l) => l.step.goal.do === 'scene' && l.step.goal.id === 'dont-go-up-there') || !game.log.save.done.length;
-    if (asked) { this.player.prime([DONT_GO]); if (game.log.save.on['covered-road'] < 3) this.stand(0); }
+    if (asked) { this.player.prime([this.data]); if (game.log.save.on['covered-road'] < 3) this.stand(0); }
     game.playScene = (id) => {
       if (id !== 'dont-go-up-there') return false;
-      const no = this.player.play(DONT_GO, true);
+      const no = this.player.play(this.data, true);
       if (no) game.sceneOver(id, false); else { this.on = true; game.framed = true; }
       return true;
     };
   }
   /** its people where the scene has them at `t` */
   private stand(t: number): void {
-    const { game, hero } = this.s, live = { aspect: 1, base: at, hero: { pos: hero.pos, facing: 0, vel: hero.vel }, floor: (p: Vec) => p.y };
+    const { game, hero } = this.s, live = { aspect: 1, base: this.at, hero: { pos: hero.pos, facing: 0, vel: hero.vel }, floor: (p: Vec) => floorUnder(this.s.place.phys, p, this.data.climbs) };
     for (const [name, who] of Object.entries(WHO)) { const a = this.score.actor(name, t, live); game.folk.put(who, a.pos, a.facing); }
   }
   /** the top of their head, for those the scenes draw themselves; null for everybody else */

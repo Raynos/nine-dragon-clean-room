@@ -72,6 +72,12 @@ class Run {
   get data(): SceneData { return this.score.data; }
 }
 
+/** The floor a scene's actor stands on. `climbs`: how far up from the written height its stairs may take them; the highest floor within it counts. */
+export function floorUnder(phys: Physics, p: P3, climbs = 0): number {
+  for (let up = climbs + 1.2; up > 0.3; up -= 1.2) { const h = phys.cast(p.x, p.y + up, p.z, 0, -1, 0, up + 2, G_WORLD | G_PLATFORM); if (!h) return p.y; if (h.t > 0) return p.y + up - h.t; }
+  return p.y;
+}
+
 export class ScenePlayer {
   main: Run | null = null;
   barks: Run[] = [];
@@ -271,8 +277,7 @@ export class ScenePlayer {
       const c = rides.get(aboard.ride).cars[aboard.car].pose, s = Math.sin(c.yaw), k = Math.cos(c.yaw);
       base = { x: c.x + o.x * k + o.z * s, y: c.y + o.y, z: c.z - o.x * s + o.z * k, yaw: base.yaw + c.yaw };
     }
-    const floor = (p: P3) => { const h = phys.cast(p.x, p.y + 1.2, p.z, 0, -1, 0, 3.2, G_WORLD | G_PLATFORM); return h && h.t > 0 ? p.y + 1.2 - h.t : p.y; };
-    return { base, floor };
+    return { base, floor: (p) => floorUnder(phys, p, data.climbs) };
   }
   private live(run: Run): Live {
     const { hero } = this.w;

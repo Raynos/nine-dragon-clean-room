@@ -63,7 +63,7 @@ export const QUEST_LINES = {
   'seven.till': { who: 'seven', lang: 'en', kind: 'story', text: '[sliding coins over, gruff] Their tea money. Earned, I think. Spend it here.', takes: two('seven.till') },
   'seven.again': { who: 'seven', lang: 'en', kind: 'story', text: '[without looking up] Back in one piece. Buying?', takes: two('seven.again') },
   'courier.gone': { who: 'courier', lang: 'en', kind: 'story', text: '[reading a note on a door, flat] "Gone to look at a door." Of course.', takes: two('courier.gone') },
-  'ling.train': { who: 'ling', lang: 'en', kind: 'story', text: "[popping up beside you] A door? That's Conductor Pang. Take the train!", takes: two('ling.train') },
+  'ling.train': { who: 'ling', lang: 'en', kind: 'story', text: "[popping up beside you] A door? That's Conductor Pang. Follow the trains, to the tower!", takes: two('ling.train') },
   'ling.home': { who: 'ling', lang: 'en', kind: 'story', text: "[already leaving, kind] I'm walking Grandpa home. Eighteen Steps. Come and see us!", takes: two('ling.home') },
 
   // ---- 2. Doors That Stick
