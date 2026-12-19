@@ -11,6 +11,11 @@ import type { LookTier } from './tier';
 const AO: [number, number, number][] = [];
 for (let x = -1; x <= 1; x++) for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) if (x || y || z) AO.push([x * 0.9, y * 0.9, z * 0.9]);
 for (const a of [[2, 0, 0], [-2, 0, 0], [0, 2, 0], [0, 0, 2], [0, 0, -2], [0, 3, 0]] as [number, number, number][]) AO.push(a);
+// the ways a cell looks for the sky and for sunlit walls: evenly over the sphere
+const RAYS: [number, number, number][] = [];
+for (let i = 0; i < 40; i++) { const y = 1 - (2 * (i + 0.5)) / 40, r = Math.sqrt(1 - y * y), a = i * 2.39996323; RAYS.push([Math.cos(a) * r, y, Math.sin(a) * r]); }
+/** the sun's first bounce, in the field's own unit: a cell that sees sunlit wall all round has this much */
+const BOUNCE = 8;
 
 export interface Lamp {
   x: number; y: number; z: number;
@@ -194,6 +199,93 @@ export class LampField {
   private acc: Float32Array | null = null;
   private dir: Float32Array | null = null;
 
+  // ---- the day in the same field (a deep street lit by shafts): how much of the sky each cell sees, and the sun come
+  // back off whatever it falls on. Both are found by rays through the occupancy the lamps' shadows use.
+  /** towards the sun, its colour times its power, and how much day there is (0 none); null: no day in the field */
+  daylight: { dir: THREE.Vector3; color: [number, number, number]; k: number; left: number } | null = null;
+  /** the share of the sky each cell sees, 0 to 1 */
+  sky: Float32Array | null = null;
+  private sunSeen: Uint8Array | null = null;
+  /** is the open air at this point in the sun? */
+  private sunny(x: number, y: number, z: number): boolean {
+    const h = this.cell / 2, s = this.daylight!.dir, seen = this.sunSeen!;
+    const i = Math.floor((x - this.min.x) / h), j = Math.floor((y - this.min.y) / h), k = Math.floor((z - this.min.z) / h);
+    const at = i < 0 || j < 0 || k < 0 || i >= this.ox || j >= this.oy || k >= this.oz ? -1 : (k * this.oy + j) * this.ox + i;
+    if (at >= 0 && seen[at]) return seen[at] === 1;
+    let lit = true, qx = x, qy = y, qz = z;
+    for (let n = 0; n < 400; n++) {
+      qx += s.x * h; qy += s.y * h; qz += s.z * h;
+      if (qy >= this.max.y || qx < this.min.x || qx >= this.max.x || qz < this.min.z || qz >= this.max.z) break;
+      if (this.solid(qx, qy, qz)) { lit = false; break; }
+    }
+    if (at >= 0) seen[at] = lit ? 1 : 2;
+    return lit;
+  }
+  /** The sky's share of every cell, and the sun's first bounce added to the field. */
+  private bakeDay(acc: Float32Array, dir: Float32Array): void {
+    const { nx, ny, nz, cell, min } = this, d = this.daylight!, h = cell / 2, n = nx * ny * nz;
+    const sky = (this.sky ??= new Float32Array(n));
+    this.sunSeen = new Uint8Array(this.ox * this.oy * this.oz);
+    const far = Math.ceil(36 / h);
+    for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+      const v = (k * ny + j) * nx + i, px = min.x + (i + 0.5) * cell, py = min.y + (j + 0.5) * cell, pz = min.z + (k + 0.5) * cell;
+      if (this.solid(px, py, pz)) { sky[v] = -1; continue; }
+      let up = 0, upW = 0, lit = 0, lx = 0, ly = 0, lz = 0;
+      for (const r of RAYS) {
+        let qx = px, qy = py, qz = pz, hit = false, out = 0;
+        for (let s = 0; s < far; s++) {
+          qx += r[0] * h; qy += r[1] * h; qz += r[2] * h;
+          if (qy >= this.max.y) { out = 1; break; }
+          if (qx < min.x || qx >= this.max.x || qz < min.z || qz >= this.max.z || qy < min.y) { out = 2; break; }
+          if (this.solid(qx, qy, qz)) { hit = true; break; }
+        }
+        // (a ray that leaves by the side goes on into more city: a third of it is sky)
+        if (r[1] > 0) { upW += r[1]; if (!hit) up += r[1] * (out === 2 ? 0.34 : 1); }
+        if (hit && d.k > 0 && this.sunny(qx - r[0] * h * 1.5, qy - r[1] * h * 1.5, qz - r[2] * h * 1.5)) { lit++; lx += r[0]; ly += r[1]; lz += r[2]; }
+      }
+      sky[v] = up / upW;
+      if (lit) {
+        const e = (BOUNCE * d.k * lit) / RAYS.length, o = v * 3, q = v * 4, lum = (d.color[0] * 0.3 + d.color[1] * 0.55 + d.color[2] * 0.15) * e;
+        acc[o] += d.color[0] * e; acc[o + 1] += d.color[1] * e; acc[o + 2] += d.color[2] * e;
+        dir[q] += (lx / lit) * lum; dir[q + 1] += (ly / lit) * lum; dir[q + 2] += (lz / lit) * lum; dir[q + 3] += lum;
+      }
+    }
+    // inside a wall: what the air beside it has, so that a read between the two is the air's
+    for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+      const v = (k * ny + j) * nx + i;
+      if (sky[v] >= 0) continue;
+      let sum = 0, w = 0;
+      for (const [a, b, c] of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) {
+        const x = i + a, y = j + b, z = k + c;
+        if (x < 0 || y < 0 || z < 0 || x >= nx || y >= ny || z >= nz) continue;
+        const s = sky[(z * ny + y) * nx + x];
+        if (s >= 0) { sum += s; w++; }
+      }
+      sky[v] = w ? -2 - sum / w : -1;
+    }
+    for (let v = 0; v < n; v++) if (sky[v] < 0) sky[v] = sky[v] <= -2 ? -2 - sky[v] : 0;
+  }
+  /** how much of a lamp's light is left in a cell that sees this much sky */
+  private lampLeft(sky: number): number {
+    const d = this.daylight;
+    if (!d) return 1;
+    const t = Math.min(1, Math.max(0, (sky - 0.06) / 0.3));
+    return 1 - (1 - d.left) * d.k * t * t * (3 - 2 * t);
+  }
+  /** the sky's share at a point, for whoever sets the exposure (1 outside the field) */
+  skyAtPoint(x: number, y: number, z: number): number {
+    if (!this.sky) return 1;
+    const i = Math.floor((x - this.min.x) / this.cell), j = Math.floor((y - this.min.y) / this.cell), k = Math.floor((z - this.min.z) / this.cell);
+    if (i < 0 || j < 0 || k < 0 || i >= this.nx || j >= this.ny || k >= this.nz) return 1;
+    return this.sky[(k * this.ny + j) * this.nx + i];
+  }
+  /** TSL: the sky's share at `p`, 1 outside the field */
+  skyAt(p: N): N {
+    const u = this.uvw(p);
+    const inside = max(max(abs(u.x.sub(0.5)), abs(u.y.sub(0.5))), abs(u.z.sub(0.5))).step(0.5);
+    return mix(float(1), texture3D(this.dirTexture, u.clamp(0, 1)).a, inside);
+  }
+
   private solid(x: number, y: number, z: number): boolean {
     const h = this.cell / 2;
     const i = Math.floor((x - this.min.x) / h), j = Math.floor((y - this.min.y) / h), k = Math.floor((z - this.min.z) / h);
@@ -219,6 +311,9 @@ export class LampField {
       acc.fill(0, (row + a0) * 3, (row + a1 + 1) * 3); dir.fill(0, (row + a0) * 4, (row + a1 + 1) * 4);
     }
     const step = cell * 0.5;
+    // (the day is baked whole: a region of it is not worth the care)
+    if (this.daylight) this.bakeDay(acc, dir);
+    const sky = this.daylight ? this.sky : null;
     for (const l of this.lamps) {
       const R = l.radius;
       const i0 = Math.max(a0, Math.floor((l.x - R - min.x) / cell)), i1 = Math.min(a1, Math.floor((l.x + R - min.x) / cell));
@@ -231,6 +326,8 @@ export class LampField {
         if (d >= R) continue;
         const w = 1 - Math.pow(d / R, 4);
         let e = (l.power * w * w) / Math.max(d * d, 0.36);
+        // (by day a lamp is seen where the sky is not)
+        if (sky) e *= this.lampLeft(sky[(k * ny + j) * nx + i]);
         // shadow: march to the lamp, skipping the ends so a lamp on a wall still lights it
         if (d > 1.6) {
           const n = Math.floor((d - 1.3) / step);
@@ -266,7 +363,7 @@ export class LampField {
       else for (const a of AO) if (!this.solid(px + a[0] * cell, py + a[1] * cell, pz + a[2] * cell)) open++;
       data[v * 4 + 3] = H(open / AO.length);
       const w = dir[v * 4 + 3];
-      dd[v * 4] = H(w > 1e-5 ? dir[v * 4] / w : 0); dd[v * 4 + 1] = H(w > 1e-5 ? dir[v * 4 + 1] / w : 0); dd[v * 4 + 2] = H(w > 1e-5 ? dir[v * 4 + 2] / w : 0); dd[v * 4 + 3] = H(1);
+      dd[v * 4] = H(w > 1e-5 ? dir[v * 4] / w : 0); dd[v * 4 + 1] = H(w > 1e-5 ? dir[v * 4 + 1] / w : 0); dd[v * 4 + 2] = H(w > 1e-5 ? dir[v * 4 + 2] / w : 0); dd[v * 4 + 3] = H(sky ? sky[v] : 1);
     }
     this.dirTexture.needsUpdate = true;
     this.texture.needsUpdate = true;
@@ -371,7 +468,7 @@ export class LampField {
       p.distance = l.radius;
       const fade = this.scored.length > n ? 1 - THREE.MathUtils.smoothstep(e.s / Math.max(cut, 1e-4), 0.75, 1) : 1;
       const fl = l.flicker ? 0.9 + 0.1 * Math.sin(time * 11 + l.flicker * 40) * Math.sin(time * 23.7 + l.flicker * 13) : 1;
-      p.intensity = this.out ? 0 : l.power * fade * fl;
+      p.intensity = this.out ? 0 : l.power * fade * fl * (this.sky && this.daylight ? this.lampLeft(this.skyAtPoint(l.x, l.y, l.z)) : 1);
     }
   }
 }

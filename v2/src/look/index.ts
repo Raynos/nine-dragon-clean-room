@@ -42,6 +42,8 @@ export interface LookOpts {
   mirrorLayer?: number;
   /** override tier rows for an experiment */
   tweak?: Partial<LookTier>;
+  /** the day by openness: sky and sun's bounce baked into the lamp field (day.ts, Day.field) */
+  byOpenness?: boolean;
 }
 
 export interface SignOpts {
@@ -95,6 +97,7 @@ export class Look {
       if (opts.sky.cityGlow) o.cityGlow.value.setRGB(...opts.sky.cityGlow);
     }
     this.day = new Day(noise, this.time, this.tier.name === 'phone');
+    if (opts.byOpenness) this.day.field = this.lamps;
     this.ctx = { tier: this.tier, noise, lamps: this.lamps, day: this.day, time: this.time, wet: this.wet, isGL: this.isGL, salt: opts.salt };
     this.atlas = new SignAtlas();
     this.ground = makeWetGround(this.ctx, opts.groundY ?? 0);

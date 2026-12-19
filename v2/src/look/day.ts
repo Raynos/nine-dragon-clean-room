@@ -107,6 +107,12 @@ function limitTexture(): THREE.DataTexture {
 }
 
 export class Day {
+  /**
+   * Set before any material is made: the day is then by openness and not by height. How much of the sky a place sees
+   * comes from this field (lamps.ts, bakeDay), the sun's bounce is in the field's own light, and lamps are lit where
+   * the sky is not. For a deep street cut by shafts of sun.
+   */
+  field: { skyAt(p: N): N; cell: number } | null = null;
   /** the hero's day, 0 night to 1 day: set by apply() */
   readonly k = uniform(0);
   /** 1: day by height; 0: always night (the proof corner) */
@@ -216,6 +222,8 @@ export class Day {
    * or a deck (the lower the cover the darker), low on a wall where it meets a floor, and on paving beside walls.
    */
   openAt(p: N, n: N): N {
+    // (the deepest lane still has the light of the walls of the walls: a tenth)
+    if (this.field) return mix(float(1), max(this.field.skyAt(p.add(n.mul(this.field.cell * 0.75))), 0.1), this.k);
     // (a wall is asked 1.3 m out from itself: past its own roof's edge, which shades it in the kit's own way)
     const at = this.topUV(p.x.add(n.x.mul(1.3)), p.z.add(n.z.mul(1.3)));
     const top = texture(this.topRT.texture, at).level(0), above = top.r.mul(TOP_RANGE).add(this.topBase).sub(p.y);
@@ -235,9 +243,12 @@ export class Day {
   below(p: N): N { return step(p.y, texture(this.limit, p.xz.add(256).div(512)).level(0).r.mul(510).add(0.02)); }
 
   /** TSL: how much day there is at `p`, 0 to 1 */
-  at(p: N): N { return smoothstep(this.band.x, this.band.y, p.y).mul(this.on); }
-  /** TSL: what is left of the lamps' light at `p` */
-  lamps(p: N): N { return mix(float(1), this.lampsLeft, this.at(p)); }
+  at(p: N): N {
+    if (this.field) return smoothstep(0.05, 0.32, this.field.skyAt(p)).mul(this.k).mul(this.on);
+    return smoothstep(this.band.x, this.band.y, p.y).mul(this.on);
+  }
+  /** TSL: what is left of the lamps' light at `p` (by openness it is baked into the field) */
+  lamps(p: N): N { return this.field ? float(1) : mix(float(1), this.lampsLeft, this.at(p)); }
 
   /** TSL: 1 where the sun reaches `p` past the far city, 0 in a tower's shadow */
   farAt(p: N, n: N, fine = true): N {
@@ -260,6 +271,7 @@ export class Day {
    * low on walls, none on what faces up, and only where the paving in front of the wall is itself in sun.
    */
   bounceAt(p: N, n: N): N {
+    if (this.field) return vec3(0, 0, 0);
     const face = clamp(float(0.5).sub(n.y.mul(0.6)), 0, 1);
     const fall = exp(max(p.y.sub(this.ground), 0).div(-12)).mul(0.64).add(0.36);
     const before = vec3(p.x.add(n.x.mul(4)), this.ground.add(0.4), p.z.add(n.z.mul(4)));
@@ -272,6 +284,7 @@ export class Day {
    * warm light and not in a hole.
    */
   streetAt(p: N, n: N): N {
+    if (this.field) return vec3(0, 0, 0);
     const over = this.farAt(vec3(p.x.add(n.x.mul(2.5)), p.y.add(7), p.z.add(n.z.mul(2.5))), vec3(0, 1, 0), false);
     // The houses across the street from the sun stand in it when the street does not, and so do the upper storeys
     // of a deep court: a road under a railway or between tall rows has their light, a little less of it.
