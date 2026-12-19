@@ -1,0 +1,144 @@
+// Stands in for the player controller in the viewer: a small script per
+// animation that fills a HeroState every tick, with the Mover's own numbers
+// (v2/src/metrics.ts), so what is judged here is what the game will drive.
+import { M } from '../src/metrics';
+import { ACTIONS } from '../src/hero/anim/clips';
+import type { HeroActionName, HeroState } from '../src/hero/state';
+import { ground, RAMP, STAIRS } from './stage';
+
+export const SCENARIOS = ['idle', 'walk', 'run', 'sprint', 'startstop', 'turn', 'circle', 'jump', 'fall', 'hardland', 'dive', 'glide', 'dodge',
+  'climb', 'ladder', 'hook', 'pull', 'draw', 'sword', 'swordrun', 'ramp', 'stairs', 'talk', 'reel'] as const;
+export type Scenario = typeof SCENARIOS[number];
+
+const TICK = 1 / 60;
+const damp = (a: number, b: number, rate: number, dt: number) => a + (b - a) * (1 - Math.exp(-rate * dt));
+
+export class Driver {
+  readonly st: HeroState = { pos: { x: 0, y: 0, z: 0 }, facing: 0, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', sprinting: false, armed: false, action: null, lookAt: null, hookTarget: null, wind: null, edgeGlow: 0, talk: 0 };
+  name: Scenario = 'idle';
+  t = 0;
+  /** True when the script moved the body somewhere new at once. */
+  teleported = false;
+  private acc = 0;
+  private stun = 0; private k = 0; private act: { name: HeroActionName; t0: number } | null = null;
+  private heading = 0;
+
+  set(name: Scenario) {
+    this.name = name; this.t = 0; this.acc = 0; this.stun = 0; this.k = 0; this.act = null; this.heading = 0;
+    const s = this.st;
+    Object.assign(s, { facing: 0, grounded: true, mode: 'move', sprinting: false, armed: false, action: null, lookAt: null, hookTarget: null, wind: null, edgeGlow: 0, talk: 0 });
+    s.pos = { x: 0, y: 0, z: 0 }; s.vel = { x: 0, y: 0, z: 0 };
+    if (name === 'walk' || name === 'run' || name === 'sprint' || name === 'swordrun' || name === 'dodge') s.pos.z = -6;
+    if (name === 'ramp') { s.pos.x = (RAMP.x0 + RAMP.x1) / 2; s.pos.z = RAMP.z0 - 3; }
+    if (name === 'stairs') { s.pos.x = (STAIRS.x0 + STAIRS.x1) / 2; s.pos.z = STAIRS.z0 - 3; }
+    if (name === 'fall') { s.pos.y = 7; s.grounded = false; }
+    if (name === 'hardland') { s.pos.y = 16; s.grounded = false; }
+    if (name === 'dive' || name === 'glide') { s.pos.y = 30; s.grounded = false; }
+    if (name === 'circle') s.pos.x = 3;
+    if (name === 'reel') s.pos.z = -11;
+    this.teleported = true;
+  }
+
+  /** Advance by dt in fixed ticks; returns how many ticks ran. */
+  step(dt: number): number {
+    this.acc += dt;
+    let n = 0;
+    while (this.acc >= TICK - 1e-9) { this.tick(); this.acc -= TICK; n++; }
+    return n;
+  }
+
+  private play(name: HeroActionName) { this.act = { name, t0: this.t }; }
+
+  private tick() {
+    const s = this.st, dt = TICK, t = (this.t += dt), v = s.vel;
+    let targetSpeed = 0, treadmill = false;
+    const fwd = () => { v.x = damp(v.x, Math.sin(this.heading) * targetSpeed, targetSpeed > Math.hypot(v.x, v.z) ? M.groundAccel : M.groundStop, dt); v.z = damp(v.z, Math.cos(this.heading) * targetSpeed, targetSpeed > Math.hypot(v.x, v.z) ? M.groundAccel : M.groundStop, dt); };
+    const gravity = () => { v.y -= (v.y > 0 ? M.gravityUp : M.gravityDown) * dt; if (v.y < -M.freefallCap) v.y = -M.freefallCap; };
+    const loopZ = (to: number, from: number) => { if (s.pos.z > to) { s.pos.z = from; this.teleported = true; } };
+    switch (this.name) {
+      case 'idle': break;
+      case 'talk': s.talk = Math.max(0, Math.sin(t * 9) * Math.sin(t * 2.3 + 1)) * (Math.sin(t * 0.8) > -0.3 ? 1 : 0); break;
+      case 'walk': targetSpeed = M.walkSpeed; fwd(); loopZ(8, -8); break;
+      case 'run': targetSpeed = M.runSpeed; fwd(); loopZ(9, -9); break;
+      case 'sprint': targetSpeed = M.sprintSpeed; s.sprinting = true; fwd(); loopZ(10, -10); break;
+      case 'ramp': case 'stairs': targetSpeed = this.name === 'ramp' ? M.runSpeed * 0.6 : M.walkSpeed; fwd(); if (s.pos.z > (this.name === 'ramp' ? RAMP.z1 : STAIRS.z0 + STAIRS.n * STAIRS.run) + 1.5) this.set(this.name); break;
+      case 'startstop': targetSpeed = t % 3 < 1.5 ? M.runSpeed : 0; fwd(); if (s.pos.z > 9) { s.pos.z = -9; this.teleported = true; } break;
+      case 'turn': { const want = Math.floor(t / 1.6) * (Math.PI / 2); this.heading = want; break; }
+      case 'circle': { targetSpeed = M.runSpeed; this.heading = t * (M.runSpeed / 3) + Math.PI / 2 - Math.PI / 2; const a = t * (M.runSpeed / 3); v.x = -Math.sin(a) * targetSpeed; v.z = Math.cos(a) * targetSpeed; this.heading = Math.atan2(v.x, v.z); break; }
+      case 'jump': {
+        targetSpeed = 3.5; fwd();
+        if (s.grounded && t - this.k > 1.6) { v.y = M.jumpSpeed; s.grounded = false; this.k = t; }
+        if (s.pos.z > 8) { s.pos.z = -8; this.teleported = true; }
+        break;
+      }
+      case 'fall': case 'hardland': if (s.grounded && t - this.k > 2.2) { this.set(this.name); return; } break;
+      case 'dive': s.mode = 'dive'; v.x = 0; v.z = 6; v.y = -M.freefallCap; treadmill = true; break;
+      case 'glide': s.mode = 'glide'; v.x = Math.sin(t * 0.5) * 2; v.z = M.glideSpeed; v.y = -M.glideSink; treadmill = true; break;
+      case 'dodge': {
+        const u = t % 1.5;
+        if (u < M.dodgeTime) { s.mode = 'dodge'; const k = u / M.dodgeTime, sp = M.dodgeSpeed * (1 - k * k * 0.7); v.x = 0; v.z = sp; } else { s.mode = 'move'; targetSpeed = 0; fwd(); }
+        loopZ(9, -9);
+        break;
+      }
+      case 'climb': case 'ladder': s.mode = this.name; s.grounded = false; v.x = v.z = 0; v.y = (this.name === 'climb' ? 1.0 : 1.5) * (Math.sin(t * 0.5) > -0.7 ? 1 : -1); s.pos.y += v.y * dt; if (s.pos.y > 8 || s.pos.y < 0) { s.pos.y = 0; this.teleported = true; } treadmill = true; break;
+      case 'hook': {
+        const u = t % 3.2, target = { x: 1.5, y: 7.5, z: 9 };
+        s.hookTarget = target;
+        if (u < dt * 1.5) { s.pos = { x: 0, y: 0, z: 0 }; v.x = v.y = v.z = 0; s.grounded = true; s.mode = 'move'; this.teleported = true; this.k = 0; }
+        if (u > 0.5 && this.k === 0) { this.play('hookFire'); this.k = 1; }
+        if (u > 0.5 + M.grappleWindup && this.k === 1) { s.mode = 'zip'; s.grounded = false; this.k = 2; this.stun = M.zipSpeed; }
+        if (this.k === 2) {
+          const dx = target.x - s.pos.x, dy = target.y - 1.5 - s.pos.y, dz = target.z - s.pos.z, d = Math.hypot(dx, dy, dz);
+          this.stun = Math.min(M.topSpeed, this.stun + M.zipAccel * dt * 0.25);
+          v.x = (dx / d) * this.stun; v.y = (dy / d) * this.stun; v.z = (dz / d) * this.stun;
+          if (d < M.hookArrive) { s.mode = 'vault'; v.x *= 0.3; v.z *= 0.3; v.y = 7; this.k = 3; }
+        } else if (this.k === 3) { gravity(); if (s.pos.y < 0.02 && v.y < 0) { s.pos.y = 0; v.x = v.y = v.z = 0; s.grounded = true; s.mode = 'move'; this.k = 4; } }
+        this.heading = Math.atan2(target.x, target.z);
+        break;
+      }
+      case 'pull': { const u = t % 2; s.hookTarget = { x: 0.5, y: 1.2, z: 6 }; if (u < dt * 1.5) this.play('hookFire'); if (u > 0.6 && u < 0.6 + dt * 1.5) this.play('hookPull'); break; }
+      case 'draw': { const u = t % 2.4; if (u < dt * 1.5) { this.play('draw'); } if (u > 1.2 && u < 1.2 + dt * 1.5) this.play('sheathe'); s.armed = u < 1.2 + ACTIONS.sheathe.strike; break; }
+      case 'reel': {
+        // the progress clip: walk, run, stop, draw, three cuts
+        targetSpeed = t < 2.6 ? M.walkSpeed : t < 5.0 ? M.runSpeed : 0; fwd();
+        s.armed = t > 5.3 + ACTIONS.draw.windup;
+        for (const [at, nm] of [[5.3, 'draw'], [5.9, 'slash1'], [5.9 + ACTIONS.slash1.cancel, 'slash2'], [5.9 + ACTIONS.slash1.cancel + ACTIONS.slash2.cancel, 'slash3']] as const) if (t >= at && t < at + dt * 1.5) this.play(nm);
+        break;
+      }
+      case 'sword': case 'swordrun': {
+        s.armed = true;
+        if (this.name === 'swordrun') { targetSpeed = M.runSpeed; fwd(); loopZ(9, -9); }
+        const u = t % 3.2, a1 = 0.5, a2 = a1 + ACTIONS.slash1.cancel, a3 = a2 + ACTIONS.slash2.cancel;
+        for (const [at, nm] of [[a1, 'slash1'], [a2, 'slash2'], [a3, 'slash3']] as const) if (u >= at && u < at + dt * 1.5) this.play(nm);
+        break;
+      }
+    }
+    // the action clock
+    if (this.act) {
+      const at = t - this.act.t0, spec = ACTIONS[this.act.name];
+      if (at > spec.dur) { this.act = null; s.action = null; s.edgeGlow = damp(s.edgeGlow ?? 0, 0, 8, dt); }
+      else { s.action = { name: this.act.name, t: at }; const hot = this.act.name.startsWith('slash') && at > spec.windup * 0.6 && at < spec.cancel; s.edgeGlow = damp(s.edgeGlow ?? 0, hot ? 1 : 0.15, hot ? 30 : 6, dt); }
+    } else s.edgeGlow = damp(s.edgeGlow ?? 0, s.armed ? 0.12 : 0, 6, dt);
+
+    // facing follows the heading as the Mover's does
+    if (this.name !== 'dive' && this.name !== 'glide') {
+      const d = Math.atan2(Math.sin(this.heading - s.facing), Math.cos(this.heading - s.facing));
+      s.facing += d * (1 - Math.exp(-M.turnGround * dt));
+    }
+    // fall, land, stun
+    if (this.name === 'fall' || this.name === 'hardland' || this.name === 'jump') {
+      if (!s.grounded) {
+        gravity();
+        const gy = ground(s.pos.x, s.pos.z);
+        if (s.pos.y + v.y * dt <= gy && v.y < 0) {
+          if (-v.y > M.hardLanding) { s.mode = 'stun'; this.stun = M.hardLandingTime; }
+          s.pos.y = gy; v.y = 0; s.grounded = true; this.k = t;
+        }
+      } else if (s.mode === 'stun') { this.stun -= dt; v.x = damp(v.x, 0, 7, dt); v.z = damp(v.z, 0, 7, dt); if (this.stun <= 0) s.mode = 'move'; }
+    }
+    if (treadmill) { s.wind = { x: -v.x, y: -v.y, z: -v.z }; return; }
+    s.wind = null;
+    s.pos.x += v.x * dt; s.pos.z += v.z * dt;
+    if (s.grounded) s.pos.y = ground(s.pos.x, s.pos.z); else s.pos.y += v.y * dt;
+  }
+}

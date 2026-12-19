@@ -32,7 +32,7 @@ export const OLD_STREETS: readonly District[] = [
       S.street('cage-row', 'Birdcage row', 4, [[128, 152, -42], [156, 149, -34], [190, 144, -42], [196, 150, -70], [166, 154, -82], [132, 146, -72]]),
     ],
     places: [
-      S.place('sparrow-court', 'Sparrow court', 140, 14, [[98, -94], [118, -94], [120, -74], [100, -70]]),
+      S.place('sparrow-court', 'Sparrow court', 140, 26, [[98, -94], [118, -94], [120, -74], [100, -70]]),
     ],
     landmark: mark('sparrow-neon', 'The green 雀 neon across the Throat', [66, 152, -42], [box(64, 68, -43, -41, 148, 156)], '雀'),
     machine: { name: 'A lift station; balconies a grapple apart', at: [62, 145, -36] },
@@ -94,7 +94,7 @@ export const OLD_STREETS: readonly District[] = [
       C.street('urn-lane', 'Urn lane', 3, [[40, 137, 214], [44, 129, 188], [50, 122, 158]]),
     ],
     places: [
-      C.place('matrons-yard', 'The Matron’s yard', 147, 14, [[94, 178], [114, 176], [116, 198], [104, 206], [92, 200]]),
+      C.place('matrons-yard', 'The Matron’s yard', 147, 24, [[94, 178], [114, 176], [116, 198], [104, 206], [92, 200]]),
     ],
     landmark: mark('paper-pagoda', 'A nine-storey paper pagoda, lit inside', [155, 160, 188], [drum(155, 188, 4, 132, 160, 6)]),
     machine: { name: 'Coffin hoists you can ride', at: [142, 121, 186] },

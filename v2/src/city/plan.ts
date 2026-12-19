@@ -9,8 +9,11 @@
 import { M } from '../metrics';
 import { wellAt } from './geom';
 import { box, drum, end } from './make';
+import { overlooks } from './overlooks';
 import { LINKS, CONNECTIONS } from './links';
 import { RIDES } from './rides';
+import { gapFor } from './open';
+import { BACK } from './strata/back-lanes';
 import { FLOOR } from './strata/floor';
 import { HEIGHTS, SPIRE_TIP } from './strata/heights';
 import { MAZE } from './strata/maze';
@@ -18,6 +21,7 @@ import { METRO } from './strata/metro';
 import { OLD_STREETS } from './strata/old-streets';
 import { ROADS } from './strata/roads';
 import { ROOFS } from './strata/roofs';
+import { FACES, SKIES } from './skies';
 import { WELLS } from './wells';
 import type {
   AnchorVolume, ChaseLeg, CityPlan, CityState, Fall, LinkEnd, Net, Stratum, ViewCut,
@@ -123,11 +127,14 @@ const ANCHORS: readonly AnchorVolume[] = [
     }))),
 ];
 
-export const PLAN: CityPlan = {
+/** The plan as drawn by hand, before the back lanes. */
+export const BARE: CityPlan = {
   size: 500,
   strata: STRATA,
   districts: [...HEIGHTS, ...ROOFS, ...ROADS, ...MAZE, ...OLD_STREETS, ...METRO, ...FLOOR],
   wells: WELLS,
+  skies: SKIES,
+  faces: FACES,
   links: LINKS,
   connections: CONNECTIONS,
   rides: RIDES,
@@ -157,6 +164,7 @@ export const PLAN: CityPlan = {
   ],
   anchors: ANCHORS,
   viewCuts: VIEW_CUTS,
+  overlooks: [],
   falls: FALLS,
   chase: CHASE,
   spireTip: SPIRE_TIP,
@@ -173,3 +181,13 @@ export const PLAN: CityPlan = {
     [414, 428, 436, 424, 412, 414, 422, 440, 448, 430],
   ],
 };
+
+const WITH_BACK: CityPlan = {
+  ...BARE,
+  districts: BARE.districts.map((d) => ({
+    ...d,
+    streets: [...d.streets, ...(BACK.lanes[d.id] ?? []).map((l) => ({ ...l, id: `${d.id}/${l.id}`, district: d.id, gap: gapFor(l.open, l.width), back: true }))],
+    places: [...d.places, ...(BACK.courts[d.id] ?? []).map((c) => ({ ...c, id: `${d.id}/${c.id}`, district: d.id, back: true }))],
+  })),
+};
+export const PLAN: CityPlan = { ...WITH_BACK, overlooks: overlooks(WITH_BACK) };

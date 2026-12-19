@@ -1,6 +1,7 @@
 // Nine Dragon City V2: boot and loop.
 //   ?tier=phone|desktop  the tier (else by device)     ?gl=1    WebGPURenderer's WebGL2 backend
 //   ?course=1            the movement test course      ?live=1  frame readings on the page
+//   ?city=1              the whole city in grey (world/page.ts)
 //   ?touch=1             the touch controls from the start (else by device, or at the first finger)
 //   ?mute=1              no sound (always so for a driven browser)
 import * as THREE from 'three/webgpu';
@@ -122,7 +123,7 @@ async function boot() {
   (window as any).__v2 = { tier, backend, hero, rescue, rides, stream, cam, place, input, renderer, view, geo, audio };
 }
 
-(q.get('arena') === '1' ? import('./combat/page').then((m) => m.bootArena(tier, q)) : boot()).catch((e) => {
+(q.get('arena') === '1' ? import('./combat/page').then((m) => m.bootArena(tier, q)) : q.get('city') === '1' ? import('./world/page').then((m) => m.bootCity(tier, q)) : boot()).catch((e) => {
   tag.textContent = `could not start: ${e?.message ?? e}`;
   throw e;
 });

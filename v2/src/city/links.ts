@@ -104,6 +104,24 @@ const WALKS: readonly Link[] = [
   link('throat-dive', 'The Throat dive', 'drop',
     end('throats-foot/bowl', [46, 1, -52]), [[55, 200, -62]], end('dragon-gate-square/square', [44, 260, -42]), { needs: ['netsCut'], marked: true, well: 'throat' }),
 
+  // ---- Round the Roads on foot: the square to each of the others, and round the outside
+  link('rim-gate', 'Rim gate', 'ramp',
+    end('through-tower-station/tower-yard', [-12, 267, -131]), [], end('dragon-gate-square/rim-row', [6, 270, -116]), { width: 6 }),
+  link('arcade-gate', 'Arcade gate', 'ramp',
+    end('west-market/arcade-west', [-58, 264, 5.6]), [], end('dragon-gate-square/arcade-east', [-54, 264, 6.4]), { width: 8 }),
+  link('awning-gap', 'Awning gap', 'bridge',
+    end('west-market/awning-roofs', [-58, 274, 24]), [], end('dragon-gate-square/awning-walk', [-54, 274, 24])),
+  link('dyers-gate', 'Dyers’ gate', 'ramp',
+    end('dragon-gate-square/dyers-row', [30, 285, 82]), [], end('eighteen-steps/dyers-stair', [30, 285.5, 88]), { width: 7 }),
+  link('undercroft-door', 'Undercroft door', 'ramp',
+    end('eighteen-steps/dye-vats', [18, 257, 88]), [], end('dragon-gate-square/undercroft', [18, 257.5, 81]), { width: 5 }),
+  link('viaduct-arch', 'Viaduct arch', 'ramp',
+    end('west-market/viaduct-street', [-135, 268.5, -176]), [], end('through-tower-station/viaduct-lane', [-123, 269, -188]), { width: 7 }),
+  link('tinkers-stair', 'Tinkers’ stair', 'stairs',
+    end('eighteen-steps/tinkers-landing', [-122, 250, 190]), [], end('west-market/tinkers-row', [-146, 259, 172]), { width: 5 }),
+  link('customs-skybridge', 'Skybridge through the customs tower', 'bridge',
+    end('dragon-gate-square/bridge-foot', [154, 274, -98]), [], end('through-tower-station/customs-bridge', [147, 280, -125]), { width: 5 }),
+
   // ---- Roads to Roofs (about 320 m)
   link('kite-scaffold', 'Scaffold stair', 'stairs',
     end('dragon-gate-square/rim-balcony', [7, 269, 4]),

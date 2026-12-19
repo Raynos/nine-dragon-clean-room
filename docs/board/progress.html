@@ -95,6 +95,8 @@ video{display:block;width:100%;height:auto;background:#000}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Newest first. shots: [file, alt]; tall: true for phone-shaped photos.
 const log=[
+ {when:'18 December',title:'Meet the Courier',text:'The first full body, made in code, with a coat and scarf that swing as you move and a face that can talk. The hat, coat, scarf and sword match the painting. Still wrong: pale mannequin hands, a coat that looks too smooth, and a stiff way of standing.',shots:[['p/2026-12-18-courier-back.jpg','The Courier from behind: straw hat, navy coat with red trim, long red scarf and a sword'],['p/2026-12-18-courier-face.jpg','The Courier close up under the hat brim, lit pink on one side and teal on the other']]},
+ {when:'18 December',title:'You can walk the whole city, in grey',text:'All 24 districts stand, loading around you as you go. The first picture looks straight up from the arrival square, the second down the market stairs. Lifts and the monorail are not in the city yet, and some spots may still trap you. The test for that comes next.',shots:[['p/2026-12-18-city-up.jpg','Looking up from the square at grey towers stacked far overhead with a small patch of sky'],['p/2026-12-18-city-steps.jpg','Wide grey stairs running down between tall buildings with lit windows']]},
  {when:'18 December',title:'The arrival square has its first real graphics',text:'Six rounds in: a temple, food stalls, neon in real Chinese, rain, and a floor that mirrors it all. Look up and you can see the sky between the towers. The painted target still wins on layered walls, strong light and shadow, and carved detail, so those come next.',shots:[['p/2026-12-18-look-phone.jpg','The square on a phone: a bounty wall under a red roof, the temple behind it, and neon signs in the rain'],['p/2026-12-18-look-up.jpg','Looking straight up from the square at a patch of cloudy sky between lit towers']]},
  {when:'18 December',title:'You can fight, in grey',text:'Thirteen kinds of foe, three weapons, and a hook that yanks foes towards you. Coloured shapes on the ground show where a hit will land. The hero still blocks the view of the foe too often, and the fight buttons for the phone are being built now.',shots:[['p/2026-12-18-fight-alley.jpg','A grey alley fight: two attacks marked on the ground around a blue capsule hero'],['p/2026-12-18-fight-crossbow.jpg','Aiming the crossbow in first person on the grey arena']]},
  {when:'18 December',title:'You can play the test course with your thumbs',text:'A stick, jump, dodge and one hook button, upright or sideways. There is a lift and a monorail to ride. Still all grey, with a capsule for the Courier.',shots:[['p/2026-12-18-touch-portrait.jpg','The grey test course on a phone held upright, with a stick and three buttons'],['p/2026-12-18-touch-landscape.jpg','The same course with the phone held sideways']]},
@@ -106,7 +108,7 @@ const steps=[
  ['Done','The design: zone brief, 24 districts, story and plan'],
  ['Done','Speed test on the iPhone'],
  ['Building','The city\'s look: materials, signs, rain and light, on a corner of the arrival square'],
- ['Building','The Courier: body, coat, hat, face and movement, all made in code'],
+ ['Building','The Courier: body, coat, face and movement work; hands, cloth and posture next'],
  ['Done','Movement, camera and the hook that picks its own anchor'],
  ['Done','Thumb controls for the phone, a lift and the monorail'],
  ['Done','The 3D plan of all 24 districts'],
@@ -114,12 +116,14 @@ const steps=[
  ['Building','Voiced cutscenes inside the game, starting with one short scene'],
  ['Done','Foes and weapons for levels 1 to 6, on a grey arena'],
  ['Building','Fight buttons for the phone, a better fight camera, and difficulty'],
- ['Building','The whole city in grey, with a test that you can always climb back out'],
+ ['Done','The whole city in grey, walkable'],
+ ['Building','A test that you can always climb back out, then lifts and the monorail'],
  ['Next','The arrival square, finished and playable'],
  ['Next','Through-Tower Station, West Market, Eighteen Steps, Taiping Ward and Dragon Vein']
 ];
 // Open decisions. Keep each id forever: saved picks are keyed by it. use: the option built meanwhile.
 const asks=[
+ {id:'scene-acting',q:'Would you act a few lines to your phone camera?',why:'We have no motion capture, so faces in cutscenes are animated by hand. Filming a real face for the ten or so biggest lines would look more natural. It needs a small free face-tracking model. The film would stay on your machines and never go in the game.',use:'A',opts:[['A','No, animate by hand','Nothing needed from you.'],['B','Yes, I\u2019ll do it','A few minutes of pulling faces. I send the lines.'],['C','Decide after the first scene','See how the hand-made version looks, then choose.']]},
  {id:'look-mist',q:'How misty should the city be?',why:'Same spot, same rain. Thin mist gives darker shadows and sharper signs. Heavy mist hides the far walls.',use:'A',opts:[['A','Thin','Crisp and dark, closest to the painting.','p/2026-12-18-mist-A.jpg'],['B','Middling','Softer, with some glow in the air.','p/2026-12-18-mist-B.jpg'],['C','Heavy','Pale and quiet. Towers fade away.','p/2026-12-18-mist-C.jpg']]},
 ];
 // Answered. Newest first.
