@@ -351,21 +351,49 @@ between. `?day=0` or `?day=1` holds one for a picture.
   is drawn above 278 m round the square but the planner's named blocks
   (`OPEN`; `?open=0` puts it back). Only drawing changes.
 
-`look/place.ts` dresses a hand-built place from a Build: homes written as
-text become kit bays, a module a letter; other parts take the material
-their shade asks for; set pieces go on marks. `?place=test` shows a test
-wall on the square.
+## The hand-built city (round 16)
 
-| Phone, first view by day      | Draws | Triangles |
-|-------------------------------|-------|-----------|
-| 402x874, nine people in sight | 261   | 0.92M     |
-| 874x402, nine people in sight | 266   | 0.96M     |
-| of which the sun's shadow     | 22    | 0.08M     |
+The game is played in the Districts built by hand (`src/places`), and
+`look/placed.ts` dresses them whole before the title lifts. Nothing is
+dressed or stripped as the hero walks, so nothing appears inside the
+picture. `?plain=1` gives the plain shades (`ground/day.ts`); a place on
+its own is `?place=dragon-gate-square&dress=1`.
 
-Over the 250 budget: each body is four draws, drawn again in the mirror.
+- **`look/place.ts`** takes a Build. A wall of homes written as text
+  becomes kit bays, a module a letter (`LETTERS`), in the paint the Build
+  gave the wall (`HOME_PAINT`). Other parts take the material their shade
+  asks for; a sheet is cloth. A `sign` part gets a board with words.
+- **Set pieces** stand on the Build's marks (`setPiece` in `placed.ts`):
+  the temple fitted to its box, a paifang on the red columns of a gate
+  (`sets.ts`), kit stalls, lamp posts, the bounty wall. A mark with no
+  model keeps its grey parts, dressed by shade.
+- **The far city** (`look/far.ts`) is the plan's plain blocks as one mesh
+  in the shell material: painted, windowed, in the sun and the far shadow.
+- **Shadows:** the far shadow is held on the built city and drawn once,
+  with the kit's instanced parts in it; four texels are compared and
+  blended. The sun's near shadow has a layer of its own: the place (not
+  on the phone) and the hero.
+- **The mirror** draws a layer of its own: the place and the far city.
+  People are not in it. On the phone it leaves out panes and oddments.
+- **Phone:** homes from the fourth storey up are their flat stand-in, a
+  planter is its light shape, all glass is one mesh, the lamp pool is off.
+- Before play one frame is drawn from over the paving with nothing
+  culled, so the mirror's shaders are built behind the title.
 
-What still loses, against the painting and Signal Dunes: sky is a tenth
-of the desktop view (the new square's shape settles it); only the hero
-throws a clear shadow far from the camera; clouds are not yet tall; the
-environment capture is taken once, by day; shaders are still built
-during play as streamed pieces first appear.
+| Phone 402x874, hero only   | Draws | Triangles |
+|----------------------------|-------|-----------|
+| First view, foot of road   | 69    | 0.41M     |
+| Mouth of the road          | 103   | 0.63M     |
+| Heart, facing the temple   | 89    | 0.57M     |
+| Heart, facing north        | 106   | 0.66M     |
+
+Bench (`v2/tools/bench.mjs`, 60 s, processor slowed 4 times): the look
+builds no pipeline in play. What is left is the street's own things at
+first sight (a lion, figures, furniture, each person's materials): one
+pipeline and four frames over 50 ms, against none in plain shades, where
+the same shaders are much smaller.
+
+What still loses, against the painting: the paving is pale where the
+painting's is dark and mirror-wet; homes lack depth at the roofline and
+plants in the ground; far towers are mostly pale; two gates, the clock,
+the tea stall and the gate tower are still grey parts in materials.

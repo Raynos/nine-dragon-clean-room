@@ -105,7 +105,7 @@ export class PlaceLook {
     const groundY = tops.size ? [...tops].sort((a, b) => b[1] - a[1])[0][0] / 20 : p.at.y - 0.8;
     // by day the lamps are out: no pool of them in every shader, and a small field that is baked once and left
     const cell = 2, size = new THREE.Vector3(64, 32, 64), fmin = new THREE.Vector3(Math.floor(p.at.x / cell) * cell - 32, Math.floor(p.at.y / cell) * cell - 8, Math.floor(p.at.z / cell) * cell - 32);
-    const look = await createLook(p.renderer, scene, camera, p.tier, { fieldMin: fmin, fieldMax: fmin.clone().add(size), fieldCell: cell, mirrorLayer: MIRROR, tweak: { lights: 2, clustered: false } });
+    const look = await createLook(p.renderer, scene, camera, p.tier, { fieldMin: fmin, fieldMax: fmin.clone().add(size), fieldCell: cell, mirrorLayer: MIRROR, tweak: { lights: 0, clustered: false } });
     look.kit.sinks.lamp = (l) => l;
     const me = new PlaceLook(look, p);
     me.groundY = groundY;
