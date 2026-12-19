@@ -1,4 +1,4 @@
-// Builds the city design page: fills docs/board/city.html with the boards below and copies their pictures beside it.
+// Builds the one progress page: fills docs/board/progress.html with the boards below and copies their pictures beside it.
 //   node docs/board/city.mjs <folder of painted sets> <folder to publish from>
 // A set is <folder>/<id>/<key>/mockup.jpg; pictures not painted yet are left off the page.
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -112,7 +112,7 @@ const full = boards.map((b) => ({ ...b, id: b.id.replaceAll('/', '-'), shots: b.
   copyFileSync(src, join(to, out)); files.push(out);
   return [[k, name, text, out]];
 }) })).filter((b) => b.shots.length);
-const page = readFileSync(join(import.meta.dirname, 'city.html'), 'utf8')
-  .replace("/*LEAD*/''", () => JSON.stringify(lead)).replace('/*BOARDS*/[]', () => JSON.stringify(full).replaceAll('<', '\\u003c'));
+const page = readFileSync(join(import.meta.dirname, 'progress.html'), 'utf8')
+  .replace('/*LEAD*/', () => lead).replace('/*BOARDS*/[]', () => JSON.stringify(full).replaceAll('<', '\\u003c'));
 writeFileSync(join(to, 'index.html'), page);
 console.log(files.length, 'pictures,', full.length, 'boards');
