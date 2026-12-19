@@ -232,7 +232,7 @@ export class Animator {
       p.handR.lerp(this.tmp.handR, this.wArmed);
     }
     this.swordInHand = !!st.armed;
-    const ctx: ActionCtx = { aim: _aim, armed: !!st.armed };
+    const ctx: ActionCtx = { aim: _aim, armed: !!st.armed, left: carry === 'kettle' || carry === 'paddle' };
     if (act) this.swordInHand = applyAction(act.name, act.t, p, S, ctx);
     // what somebody has in hand for their work stays there through whatever else they do: the other hand does the talking
     if ((carry === 'kettle' || carry === 'paddle') && this.wCarry > 0.01) {
