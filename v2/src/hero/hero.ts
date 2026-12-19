@@ -13,7 +13,7 @@ import { idleState, type GroundProbe, type HeroState } from './state';
 import { umbrellaGeo } from './props';
 import { buildHead, MORPHS, type HeadMarks } from './head';
 import { faceTexture } from './facetex';
-import { COURIER_OUTFIT, SWORD, bracers, boots, coatUpper, hat, sashBelt, scabbard, scarf, skirt, sleeves, swordGeo, trousers, type Outfit, type Wardrobe } from './garments';
+import { COURIER_OUTFIT, SWORD, bracers, boots, coatUpper, hat, hood, sashBelt, scabbard, scarf, skirt, sleeves, swordGeo, trousers, type Outfit, type Wardrobe } from './garments';
 
 const _s = new THREE.Vector3(), _q = new THREE.Quaternion();
 
@@ -182,6 +182,7 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
     sashBelt(W); skirt(W);
     if (out.scarf) scarf(W);
     if (out.hat) hat(W);
+    if (out.hood) hood(W);
     if (out.sword) {
       const sp = socketSpecs(rig).sheath, hb = rig.id.hips;
       scabbard(W, sp.pos.clone().applyQuaternion(rig.restQ[hb]).add(rig.restPos[hb]), rig.restQ[hb].clone().multiply(sp.q));

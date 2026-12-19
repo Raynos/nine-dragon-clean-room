@@ -62,6 +62,7 @@ export class ScenePlay {
   private readonly lightAz = { key: 0, rimA: 0, rimB: 0 };
   private readonly _a = new THREE.Vector3(); private readonly _b = new THREE.Vector3(); private readonly _c = new THREE.Vector3(); private readonly _d = new THREE.Vector3();
   private rainBase: Float32Array;
+  private fill0 = 22;
 
   constructor(readonly data: SceneData, readonly stage: Stage, tier: Tier, given: Record<string, Hero> = {}) {
     for (const [id, c] of Object.entries(data.cast)) {
@@ -79,6 +80,7 @@ export class ScenePlay {
     const m = new THREE.LineBasicNodeMaterial({ color: 0x8fa3b8, transparent: true, opacity: 0.22, depthWrite: false });
     this.rain = new THREE.LineSegments(g, m);
     this.rain.frustumCulled = false;
+    this.fill0 = stage.lights.fill.intensity;
     stage.scene.add(this.rain);
     this.reset();
   }
@@ -251,7 +253,8 @@ export class ScenePlay {
     const L = this.stage.lights, C = this.centre, put = (l: THREE.SpotLight, a: number, e: number, d: number) => {
       l.position.set(C.x + Math.sin(a) * Math.cos(e) * d, C.y + Math.sin(e) * d, C.z + Math.cos(a) * Math.cos(e) * d); l.target.position.copy(C);
     };
-    put(L.key, this.lightAz.key, 0.6, 8); put(L.rimA, this.lightAz.rimA, 0.42, 7.5); put(L.rimB, this.lightAz.rimB, 0.5, 7.5);
+    put(L.key, this.lightAz.key, 0.6, 8);
+    L.fill.intensity = this.fill0 * (sh.soft ?? 1); put(L.rimA, this.lightAz.rimA, 0.42, 7.5); put(L.rimB, this.lightAz.rimB, 0.5, 7.5);
     L.fill.position.set(C.x + Math.sin(this.lightAz.key - 1.6 * Math.sign(sh.key ?? 55)) * 2.6, C.y + 0.1, C.z + Math.cos(this.lightAz.key - 1.6 * Math.sign(sh.key ?? 55)) * 2.6);
 
     // rain round the subject

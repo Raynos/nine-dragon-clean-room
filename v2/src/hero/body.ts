@@ -37,7 +37,9 @@ export function skinColor(tone: number): [number, number, number] {
 export function makeBody(rig: Rig, p: BodyParams, q: number): Body {
   const M = rig.m, s = M.H / 1.75, id = rig.id;
   const T = M.shY - M.hipsY;
-  const gb = 1 + 0.14 * p.build, gm = 0.96 + 0.08 * p.muscle;
+  // a child is slight and an old body has lost its chest: build alone does not say that
+  const young = ss(19, 11, p.age), aged = ss(60, 82, p.age);
+  const gb = (1 + 0.2 * p.build) * (1 - 0.1 * young - 0.05 * aged), gm = (0.96 + 0.08 * p.muscle) * (1 - 0.06 * young - 0.07 * aged);
   const belly = Math.max(0, p.build) * 0.05 * s + Math.max(0, p.age - 45) * 0.0004 * s;
   const crotchY = M.hipY - 0.105 * s, waistY = M.hipsY + 0.27 * T, chestY = M.hipsY + 0.72 * T;
   const fem = p.sex;
@@ -77,7 +79,7 @@ export function makeBody(rig: Rig, p: BodyParams, q: number): Body {
   const legR: [number, number][] = [[0, 0.089], [0.3, 0.083], [0.7, 0.064], [0.92, 0.056], [1, 0.054], [1.12, 0.05], [1.35, 0.056], [1.7, 0.041], [1.92, 0.036], [2, 0.037]];
   const armR: [number, number][] = [[0, 0.056], [0.25, 0.052], [0.55, 0.046], [0.9, 0.04], [1, 0.041], [1.2, 0.043], [1.6, 0.034], [1.9, 0.027], [2, 0.027]];
   const limbRadius = (kind: 'arm' | 'leg', t: number) =>
-    spl(kind === 'arm' ? armR : legR, t) * s * (1 + (kind === 'arm' ? 0.11 : 0.13) * p.build * (t < 1.6 ? 1 : 0.5)) * (0.94 + 0.1 * p.muscle);
+    spl(kind === 'arm' ? armR : legR, t) * s * (1 + (kind === 'arm' ? 0.16 : 0.18) * p.build * (t < 1.6 ? 1 : 0.5)) * (0.94 + 0.1 * p.muscle) * (1 - 0.1 * young - 0.08 * aged);
 
   const limbRing = (kind: 'arm' | 'leg', side: Side, t: number, grow = 0): Ring => {
     const [a, b, e] = kind === 'arm' ? [id['arm' + side], id['fore' + side], id['hand' + side]] : [id['thigh' + side], id['shin' + side], id['foot' + side]];
