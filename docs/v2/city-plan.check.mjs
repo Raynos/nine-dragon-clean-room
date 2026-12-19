@@ -70,7 +70,7 @@ function solid(p, air = []) {
   if (anyCarved(p)) return false;
   if (plan.mass.some((m) => m.keep && inBox(p, m.box))) return true;
   for (const d of plan.districts) if (inBox(p, d.box)) return !!d.light?.open && !air.includes(d.id) && !d.light.open.some((b) => inBox(p, b));
-  return plan.mass.some((m) => inBox(p, m.box));
+  return plan.mass.some((m) => inBox(p, m.box)) || (p[1] >= plan.fabric.deck && FABRIC.some((b) => inBox(p, b)));
 }
 const districtAt = (p, skip = []) => plan.districts.find((d) => !skip.includes(d.id) && inBox(p, d.box, -0.5));
 
@@ -106,6 +106,40 @@ for (const p of plan.pockets) {
   const by = L.get(p.by);
   if (!by || by.b.pocket !== p.id || !inBox(by.b.at, p.box, 0.5)) fail(`pocket ${p.id}: its link ${p.by} does not end inside it`);
 }
+
+// ---- 1b. the fabric: the ordinary blocks of homes that fill the open city between the Districts, from one rule
+// (plan.fabric). Their roofline is a tilted plane, low toward the sun and high away from it, so they stack up to
+// the north and east and still let the sun onto the ground. Made here, kept in plan.fabric.blocks as [x, z, width, height].
+function fabric() {
+  const F = plan.fabric, out = [], deck = F.deck, fixed = plan.mass.filter((m) => m.box.min[1] + m.box.size[1] > deck);
+  const hits = (a, b, pad) => [0, 1, 2].every((k) => a.min[k] < b.min[k] + b.size[k] + (k === 1 ? 0 : pad) && a.min[k] + a.size[k] > b.min[k] - (k === 1 ? 0 : pad));
+  const roads = plan.links.filter((l) => !['door', 'well', 'lift', 'drop'].includes(l.kind)).map((l) => ({ l, pts: [...walk(pathOf(l), 2)] }));
+  // (tested from 2 m under the deck, so a block never stands over a cut or a sunk District)
+  const free = (top) => { const b = { min: [top.min[0], deck - 2, top.min[2]], size: [top.size[0], top.size[1] + 2, top.size[2]] }; return ok(b); };
+  const ok = (b) => b.min[0] >= -R.cube / 2 && b.min[2] >= -R.cube / 2 && b.min[0] + b.size[0] <= R.cube / 2 && b.min[2] + b.size[2] <= R.cube / 2 && !plan.districts.some((d) => hits(b, d.box, F.pad)) && !plan.openings.some((o) => hits(b, o.box, F.pad)) && !fixed.some((m) => hits(b, m.box, 0))
+    && !roads.some(({ l, pts }) => pts.some((q) => q[1] > deck - 3 && q[1] < b.min[1] + b.size[1] + 1 && q[0] > b.min[0] - l.w / 2 - F.pad && q[0] < b.min[0] + b.size[0] + l.w / 2 + F.pad && q[2] > b.min[2] - l.w / 2 - F.pad && q[2] < b.min[2] + b.size[2] + l.w / 2 + F.pad));
+  const open = plan.districts.filter((d) => d.part === 'deck').map((d) => d.box);
+  const tall = (x, z) => {
+    const noise = Math.abs(Math.sin(x * 12.9898 + z * 78.233) * 43758.5453) % 1;
+    const h = Math.max(F.min, Math.min(F.max, F.base + F.slope * (x - z))) + (noise < 0.3 ? -F.storey : noise > 0.7 ? F.storey : 0);
+    // terraces step back from every open place: no taller than stepNear at its edge, and stepSlope more for each metre away
+    const away = Math.min(...open.map((b) => Math.hypot(Math.max(b.min[0] - x, 0, x - b.min[0] - b.size[0]), Math.max(b.min[2] - z, 0, z - b.min[2] - b.size[2]))));
+    return Math.max(F.storey * 2, Math.round(Math.min(h, F.stepNear + F.stepSlope * away) / F.storey) * F.storey);
+  };
+  const block = (x0, z0, w) => ({ min: [x0, deck, z0], size: [w, tall(x0 + w / 2, z0 + w / 2), w] });
+  const side = F.pitch - F.street, half = (side - F.alley) / 2;
+  for (let gx = -R.cube / 2; gx < R.cube / 2; gx += F.pitch) for (let gz = -R.cube / 2; gz < R.cube / 2; gz += F.pitch) {
+    const x0 = gx + F.street / 2, z0 = gz + F.street / 2, whole = block(x0, z0, side);
+    const parts = free(whole) ? [whole] : [[0, 0], [1, 0], [0, 1], [1, 1]].map(([i, k]) => block(x0 + i * (half + F.alley), z0 + k * (half + F.alley), half)).filter(free);
+    for (const b of parts) out.push([b.min[0], b.min[2], b.size[0], b.size[1]]);
+  }
+  return out;
+}
+{
+  const made = fabric();
+  if (write) plan.fabric.blocks = made; else if (JSON.stringify(plan.fabric.blocks) !== JSON.stringify(made)) fail('plan.fabric.blocks is stale: run with --write');
+}
+const FABRIC = plan.fabric.blocks.map(([x, z, w, h]) => ({ min: [x, plan.fabric.deck, z], size: [w, h, w] }));
 
 // ---- 2. links meet their boxes, and cross nothing else
 const endDistricts = (e) => e.d ? [e.d] : e.on ? [L.get(e.on).a.d, L.get(e.on).b.d].filter(Boolean) : [];
@@ -313,6 +347,6 @@ if (write && !tryElev) { writeFileSync(file, text); if (existsSync(dirname(pageD
 else if (existsSync(pageData) && readFileSync(pageData, 'utf8') !== page) fail('docs/board/cityplan/plan.js is stale: run with --write');
 
 const sets = plan.districts.length - hubs.length;
-console.log(`${plan.districts.length} Districts (${hubs.length} hubs, ${sets} set pieces), ${plan.links.length} links, ${plan.mass.length} mass blocks, ${plan.openings.length} openings, ${plan.sights.length} sight lines, ${plan.route.length} route stops.`);
+console.log(`${plan.districts.length} Districts (${hubs.length} hubs, ${sets} set pieces), ${plan.links.length} links, ${plan.mass.length} mass blocks and ${plan.fabric.blocks.length} of fabric, ${plan.openings.length} openings, ${plan.sights.length} sight lines, ${plan.route.length} route stops.`);
 if (faults.length) { console.log(`\n${faults.length} fault(s):`); for (const f of faults) console.log(' -', f); process.exit(1); }
 console.log(write ? 'All checks pass. Computed fields written.' : 'All checks pass.');

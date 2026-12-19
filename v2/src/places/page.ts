@@ -1,6 +1,7 @@
 // `?place=taiping-ward`: one District by hand, on its own, to walk through (docs/v2/CITY-DESIGN.md).
 //   &shot=03-noodle-court   one of its fixed pictures: no hero control, nothing written on the screen
 //   &at=x,y,z               start there        &holds=1   show the hook's holds in a picture too
+//   &day=1                  the rest of the city as plain blocks, under a plain day sky
 import * as THREE from 'three/webgpu';
 import { SpringCamera } from '../actors/camera';
 import { Mover } from '../actors/mover';
@@ -19,6 +20,7 @@ import { touchControls } from '../ui/touch';
 import type { Build } from './build';
 import { courier, Grey } from './grey';
 import { night } from './light';
+import { Massing } from './massing';
 import type { Shot } from './taiping-ward/cameras';
 
 const PLACES: Record<string, () => Promise<{ build: () => Build; spawn: { x: number; y: number; z: number }; shots: Record<string, Shot> }>> = {
@@ -37,9 +39,14 @@ export async function bootPlace(tier: Tier, q: URLSearchParams): Promise<void> {
   const dark = shot?.dark ?? false, light = night(built.parts, dark ? (p) => (p.shade === 'glow' ? 0.7 : p.shade === 'warm' && Math.sin(p.x * 91 + p.y * 37 + p.z * 53) > 0.93 ? 0.6 : 0) : undefined);
   const grey = new Grey(dark ? built.parts.map((p) => (p.shade === 'cold' || p.shade === 'sign' || p.shade === 'lamp' || (p.shade === 'warm' && Math.sin(p.x * 91 + p.y * 37 + p.z * 53) <= 0.93) ? { ...p, shade: 'dark' as const } : p)) : built.parts, light);
   view.scene.add(grey.group);
+  // &day=1: the rest of the city past this District's edge, as plain blocks in daylight (places/massing.ts)
+  const massing = q.get('day') === '1' ? new Massing({ built: [id] }) : null;
+  if (massing) view.scene.add(massing.group);
   const sky = new THREE.Color(0x0d131d);
   view.scene.background = sky; view.scene.fog = new THREE.Fog(0x1b2533, 22, 130);
   view.sun.intensity = 0.25; view.sun.castShadow = false; view.fill.intensity = 0.9; view.camera.far = 260;
+  // (and a plain day sky to judge it under, until the real day rig exists)
+  if (q.get('day') === '1') { view.scene.background = new THREE.Color(0x9cc3ea); view.scene.fog = new THREE.Fog(0xc4d6e6, 150, 1400); view.camera.far = 1500; grey.ambient.value = 0.85; }
   const body = courier(grey);
   view.setBody(body); view.onPose = (h, feet) => { body.position.set(feet.x, feet.y, feet.z); body.rotation.y = h.facing; };
   const hero = new Mover(place, spawn), rescue = new Rescue(hero, () => spawn), cam = new SpringCamera(phys), input = new Input(canvas);
@@ -79,5 +86,5 @@ export async function bootPlace(tier: Tier, q: URLSearchParams): Promise<void> {
     grey.see(cam.eye); view.draw(hero, feet, cam, k); drawTouch(hero.hook !== null); live?.(now);
     if (now - tagged > 250) { tagged = now; tag.textContent = `Taiping Ward, height ${hero.pos.y.toFixed(0)} m at ${hero.pos.x.toFixed(0)}, ${hero.pos.z.toFixed(0)}\n${hero.st}, ${hero.speed.toFixed(1)} m/s${document.body.classList.contains('touch') ? '' : '\nclick to look; WASD run, Space jump (hold to glide), Shift dodge, Q hook, R start'}`; }
   });
-  (window as any).__place = { hero, cam, place, view, grey, light, renderer, input, shots: place0.shots, frames: 0, fixed, draws, pose: (s: Shot | string) => { shot = typeof s === 'string' ? place0.shots[s] : s; tag.style.display = 'none'; pose(shot); } };
+  (window as any).__place = { hero, cam, place, view, grey, light, renderer, input, shots: place0.shots, frames: 0, fixed, draws, massing, pose: (s: Shot | string) => { shot = typeof s === 'string' ? place0.shots[s] : s; tag.style.display = 'none'; pose(shot); } };
 }
