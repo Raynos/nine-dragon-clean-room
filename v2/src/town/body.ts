@@ -60,6 +60,8 @@ export class Body {
       a.needsUpdate = true;
     }
   }
+  /** how far into their work they are, where something else moves with it */
+  beat(t: number): void { this.t = t; }
   /** handed to somebody else */
   give(who: string): void { this.who = who; this.age = 0; this.due = 0; this.now = this.job; this.full = 1; }
   update(dt: number, close: boolean): void { this.hero.update(dt, this.st); if (close) this.shapes?.apply(); }

@@ -157,6 +157,11 @@ export const RECIPES: Record<SfxId, Recipe> = {
     }
     whoosh(s, 0, 350, 900, 500, 1.1, 0.16, 0.8);
   } },
+  // a thumb on a bicycle's bell: two quick rings, a small bright cup with a rattle in it
+  bike_bell: { g: 0.5, sp: 0.6, ref: 8, fn: (s) => {
+    const f = rand(2350, 2550);
+    for (const t of [0, 0.2]) for (let i = 0; i < 4; i++) { const u = t + i * 0.032; s.tone({ t: u, f, dur: 0.4, peak: 0.16 }); s.tone({ t: u, f: f * 1.505, dur: 0.22, peak: 0.07 }); click(s, u, f * 1.8, 0.05, 0.008); }
+  } },
   wind_rush: { g: 0.6, sp: 0.6, ref: 12, fn: (s) => {
     whoosh(s, 0, 200, 2200, 700, 1.1, 0.6, 1);
     s.noise({ dur: 1.0, a: 0.3, peak: 0.25, color: 'b', type: 'lowpass', f: 300, q: 0.7 });
