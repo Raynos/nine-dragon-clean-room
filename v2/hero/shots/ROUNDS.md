@@ -339,3 +339,84 @@ Still failing, worst first:
 4. The first shot shows the Courier from the side and then from behind
    as he walks to the stairs: an outline against the gate, not a face.
    Nobody speaks in it.
+
+## The Neon Visors as bodies (2026-12-19)
+
+Pictures in v1/: studio.jpg (Blade above, Gunner below), blows.jpg
+(sweep, thrust, plunge, burst), and the game at three shapes with a
+Cleaver Boy beside them.
+
+What tells them from the Golden Carp Boys at a glance: slate and steel
+where those are orange and red; a band of light over the eyes, rings of
+it round both arms and both legs, which flare as a blow comes and go
+out when the man is dead; no fish on the back. The Blade is lean and
+bare-headed with a long straight knife (a flat cut across, a lunge with
+the point, a drop with both hands); the Gunner is broad, in a helmet
+and a ribbed vest, with a short gun.
+
+People check ("own face, outline and trade tool, readable at 10 m"):
+colour, lights and tool pass in the game pictures at 402x874, 874x402
+and 1440x900. Outline passes for the Gunner (helmet, vest) and only
+half for the Blade: his coat is the Carp Boys' cut in another colour.
+"Hold at 1 m" fails: the visor is a flat slab, and nothing of the face
+above the nose is there to read.
+
+Still wrong, worst first:
+
+1. The Blade's coat is the same tunic the Carp Boys wear, sleeves and
+   all. A short, close jacket would change his outline; this is colour.
+2. The Gunner's left hand rests on top of the gun at ease, not under
+   the fore-end; it finds it when he aims.
+3. After the sweep he ends turned a quarter away for the rest of it.
+4. In shade the Blade's slate is close to the Courier's dark blue; the
+   hat, the scarf and the lights keep them apart.
+
+## Loop round 7 (2026-12-19): the face
+
+Pictures in r7/: faces.jpg (studio, 0.8 m: the Courier three ways, Siu
+Ling twice, Old Yeung), and six moments of the first scene from the
+game at 1440x900, 402x874 and 874x402. Round 6's sheets are gone: the
+staging is the same, and these are the same shots with the new faces.
+
+| Thing                | R6  | R7  |
+|----------------------|-----|-----|
+| People               | 5   | 5.5 |
+| Animation and acting | 5.5 | 5.5 |
+| Staging and camera   | 7   | 7   |
+| Light                | 6   | 6   |
+| Background           | 7.5 | 7.5 |
+
+What changed, for every head (the sculpt is shared):
+
+- The face is widest at the cheekbone's arch by the ear and narrows to
+  the jaw with nothing standing out between. Before, a ball under each
+  eye stood out sideways, and the lower face read as pouches.
+- Planes that a light can catch: a hollow under the cheekbone (deep on
+  a lean face), the temple, the groove under the lower lip, the fold
+  from nose to mouth (faint when young), the corner between nose and
+  eye, a line under the jaw. A narrower bridge and wings to the nose.
+- The lower lid's edge is thin and dark. It was a pale bar 3 mm deep
+  that read as white under the iris. The wet line sits on it.
+- The Courier's hat sits 2 cm higher: his brows are seen from his own
+  eye height at 1.2 m (tested), and so is his frown.
+- The hood's edge is a hem a finger thick that wanders, with folds
+  behind it. It was a smooth roll 3 cm thick.
+
+Polish, People line: "lids and mouths hold at 1 m" is better and still
+fails; "own face readable at 10 m" passes for all three.
+
+Against the Cyberpunk references, in words: theirs have skin that takes
+light under it, pores that change over the face, lashes and a wet eye
+that catch a point of light, and a mouth with depth at its corners.
+Ours now has the bones in the right place and nothing more than that.
+
+Still wrong, worst first:
+
+1. The skin is one even grain everywhere, and the nose's underside is a
+   bar of shade without nostrils that read. This is paint and a finer
+   grid round the nose, not the sculpt.
+2. The Courier's upper lids are heavy: he looks sleepy at rest. The wet
+   line is there and is thinner than a pixel beyond 1 m.
+3. From square in front the hood is still an even band round the face;
+   it reads as cloth in the scene, where it is seen from the side.
+4. Old Yeung's lids droop far enough to hide half of each iris.

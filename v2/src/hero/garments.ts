@@ -30,11 +30,20 @@ export interface Outfit {
   /** A round flat-topped cap. */
   cap?: { col: RGB; band: RGB; /** a peak over the eyes, and a badge (trades.ts) */ peak?: RGB } | null;
   /** In the right hand for good, part of the body's own mesh; or 'fists': nothing, and the hands are carried as fists. */
-  held?: 'chopper' | 'longgun' | 'kettle' | 'paddle' | 'fists' | null;
+  held?: 'chopper' | 'longgun' | 'kettle' | 'paddle' | 'fists' | 'vibro' | 'smg' | null;
   /** A band of cloth tied round the head, its ends hanging behind. */
   band?: RGB | null;
   /** The right arm is a machine's, shoulder to fingertips, in this metal; with plates and rings in the second. */
   chrome?: { col: RGB; plate: RGB } | null;
+  // ---- the Neon Visors' own (visors.ts)
+  /** A band of light across the eyes, round to the ears, on a dark strap. */
+  visor?: { glow: RGB; frame: RGB } | null;
+  /** A hard shell over the skull, down over the ears and the nape, a line of light over its crown. */
+  helmet?: { col: RGB; glow: RGB } | null;
+  /** A padded vest over the coat, belt to armpit, in ribs; a line of light round its foot. */
+  vest?: { col: RGB; rib: RGB; glow: RGB } | null;
+  /** Rings of light round both upper arms and both thighs. */
+  neon?: RGB | null;
   // ---- a trade's own (trades.ts)
   /** An apron over the coat's front, bib and skirt, with an edge in another colour. */
   apron?: { col: RGB; edge: RGB } | null;
@@ -453,23 +462,29 @@ export function scarf(W: Wardrobe) {
 }
 
 /** The conical straw hat: coiled straw outside, ribs inside, a bound rim and a chin cord. */
-/** A hood worn up: a soft sock over the head, open at the face, its rim rolled. Rings run from the face back. */
+/**
+ * A hood worn up: a soft sock over the head, open at the face. Its edge is a hem a finger thick, turned in, and the cloth
+ * behind it hangs in folds from the crown: an opening that is not a hoop. Rings run from the face back.
+ */
 export function hood(W: Wardrobe) {
   const { B, gear: g } = W, M = B.rig.m, hk = M.hk, col = W.out.hood!, head = B.rig.id.head;
   const q = new Quaternion().setFromAxisAngle(new Vector3(1, 0, 0), -Math.PI / 2), m0 = g.mark();
   // [z, up, down, half width] in head units, from the turned-in rim to the back of the skull
-  const R = [[0.072, 0.112, 0.118, 0.086], [0.09, 0.122, 0.128, 0.096], [0.1, 0.136, 0.136, 0.109], [0.085, 0.145, 0.142, 0.117], [0.04, 0.147, 0.15, 0.121], [-0.02, 0.143, 0.16, 0.12], [-0.075, 0.13, 0.168, 0.11], [-0.118, 0.1, 0.16, 0.088], [-0.145, 0.06, 0.13, 0.055], [-0.155, 0.02, 0.05, 0.02]];
+  const R = [[0.07, 0.113, 0.119, 0.087], [0.086, 0.1125, 0.1185, 0.0865], [0.0925, 0.1165, 0.122, 0.09], [0.091, 0.123, 0.127, 0.096], [0.078, 0.133, 0.135, 0.106], [0.04, 0.146, 0.15, 0.12], [-0.02, 0.143, 0.16, 0.12], [-0.075, 0.13, 0.168, 0.11], [-0.118, 0.1, 0.16, 0.088], [-0.145, 0.06, 0.13, 0.055], [-0.155, 0.02, 0.05, 0.02]];
   const rings: Ring[] = R.map(([z, up, dn, w], i) => ({ c: new Vector3(0, M.headY + (0.05 + (i > 5 ? 0.012 * (i - 5) : 0)) * hk, z * hk), q, rx: w * hk, rz: up * hk, rzb: dn * hk, n: 2.2, v: (0.1 - z) * hk, s: i }));
-  g.tube(rings, Math.round(30 * B.q), {
-    mat: MAT.cloth, cap1: true, skin: (_r, _i, _a, _p, o) => o.one(head), col: (r, _i, _a, o) => { const k = r.s! < 1.5 ? 0.6 : 1; o[0] = col[0] * k; o[1] = col[1] * k; o[2] = col[2] * k; },
-    disp: (r, _i, a) => (r.s! > 2 ? 0.004 * hk * fold(a * 2.6, r.s! * 1.7, 31) : 0),
+  g.tube(rings, Math.round(34 * B.q), {
+    mat: MAT.cloth, cap1: true, skin: (_r, _i, _a, _p, o) => o.one(head), // (dark inside; a line of stitching behind the hem)
+    col: (r, _i, _a, o) => { const k = r.s! < 1.5 ? 0.55 : r.s === 3 ? 0.8 : 1; o[0] = col[0] * k; o[1] = col[1] * k; o[2] = col[2] * k; },
+    // the hem itself wanders by a few millimetres, as cloth with a cord in it does; behind it the folds deepen toward the back
+    // (taller than wide at the hem, as a hood pulled by its own weight is)
+    disp: (r, _i, a) => (r.s! < 1 ? 0 : hk * ((0.006 * fold(a * 1.3, 0.4, 47) + 0.0035 * Math.cos(2 * a)) * Math.min(1, r.s! / 2) * (r.s! < 6 ? 1 : 0.3) + (r.s! > 3 ? 0.008 * fold(a * 2.6, r.s! * 1.7, 31) : 0))),
   });
   g.smooth(m0);
 }
 
 export function hat(W: Wardrobe) {
   const { B, gear: g } = W, M = B.rig.m, h = W.out.hat!, head = B.rig.id.head, hk = M.hk;
-  const R = h.radius * hk, Ht = h.height * hk, apexY = M.H + M.sole + 0.05 * hk, cz = 0.004;
+  const R = h.radius * hk, Ht = h.height * hk, apexY = M.H + M.sole + 0.07 * hk, cz = 0.004;
   const nu = Math.round(56 * B.q), nr = Math.round(12 * B.q);
   const yAt = (r: number) => apexY - Ht * Math.pow(r / R, 0.92) - 0.006 * hk * ss(0.8, 1, r / R);
   const sk = new Skin().one(head), p = new Vector3();
