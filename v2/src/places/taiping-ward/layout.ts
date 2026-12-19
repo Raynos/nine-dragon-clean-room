@@ -176,7 +176,7 @@ function chalk(b: Build): void {
   b.homes(Z(x0, 1), [s1, 57], LOW, ['wBw', 'PwL', 'wCw', 'BwB', 'wPw', 'LwB', 'wCw', 'BwP', 'wBw', 'PwB', 'wLw', 'BwL', 'wBw', 'www', '###'], { to: TOP, seed: 752, shade: 'pale' });
   for (const z of CHALKED) chalked(b, z, z > s1 ? LOW + ((z - s1) / (s0 - s1)) * (F - LOW) : LOW);
   // chalk arrows on the paving between them
-  for (const z of [38, 31.4]) { b.beam('cloth', [-113, LOW + 0.02, z + 1], [-113, LOW + 0.02, z - 1], 0.16, 0.03, { soft: true }); for (const s of [-1, 1]) b.beam('cloth', [-113 + s * 0.6, LOW + 0.02, z - 0.3], [-113, LOW + 0.02, z - 1], 0.16, 0.03, { soft: true }); }
+  for (const z of [38, 31.4]) { b.beam('wall', [-113, LOW + 0.02, z + 1], [-113, LOW + 0.02, z - 1], 0.16, 0.03, { soft: true }); for (const s of [-1, 1]) b.beam('wall', [-113 + s * 0.6, LOW + 0.02, z - 0.3], [-113, LOW + 0.02, z - 1], 0.16, 0.03, { soft: true }); }
   // the right side: the shaft's rail, then a house, then tea
   b.homes(Z(x1, -1), [TEA.z[1], SHAFT.z[0]], LOW, ['wBw', 'PwL', 'wCw', 'BwB', 'TDT'], { to: LOW + 17.5, seed: 753, tint: 'amber', shade: 'mint' }); b.homes(X(TEA.z[1], -1), [x1, TEA.x[1]], LOW, ['wBwP', 'PwLw', 'wCwB', 'BwBw', 'TDsT'], { to: LOW + 17.5, seed: 754, tint: 'amber', shade: 'mint' });
   b.box('mass', [x1 + 0.7, TEA.x[1]], [LOW, LOW + 17.3], [TEA.z[1] + 0.7, SHAFT.z[0] - 0.7]); b.box('metal', [x1 - 0.2, TEA.x[1]], [LOW + 17.3, LOW + 17.5], [TEA.z[1] - 0.2, SHAFT.z[0]]); b.tank(-100, LOW + 17.5, 36, 1.3, 2.4);

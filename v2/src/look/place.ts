@@ -300,12 +300,15 @@ const SIGN_OF: Record<string, string> = {
   'auntie-seven': 'teahouse', 'bounty-wall': 'bounty', 'fook-tak': 'temple', 'dragon-vein': 'no-way', barber: 'barber', herbalist: 'herbalist',
   'west-market-gap': 'west-market', trains: 'trains', 'market-platform': 'west-market', 'night-market': 'night-market', 'goldfish-sign': 'goldfish-steps',
   'the-rim': 'the-rim', 'tower-yard': 'tower-yard', 'stair-arch': 'eighteen-steps', 'steps-station': 'steps-stop', 'station-mast': 'steps-stop',
+  'station-board': 'station', 'kite-house': 'kites',
+  // the doors counted in chalk, down the street to the child's bed
+  'chalk 62': 'chalk-208', 'chalk 53': 'chalk-163', 'chalk 46.4': 'chalk-121', 'chalk 39.4': 'chalk-84', 'chalk 34': 'chalk-52', 'chalk 29.4': 'chalk-31', cot: 'chalk-19',
 };
 /** The words on a board: by whose it is where the Build says, else one of the street's own, fitted to the board. */
 function signOn(look: Look, chunk: KitChunk, p: PlacePart, mark?: PlaceMark): void {
   const alongX = p.hx >= p.hz, wide = (alongX ? p.hx : p.hz) * 2, tall = p.hy * 2, deep = (alongX ? p.hz : p.hx) * 2;
   if (wide < tall * 1.4 || tall < 0.4) return;
-  const h = Math.sin(p.x * 12.9898 + p.z * 78.233 + p.y * 37.7) * 43758.5453, pick = SIGN_OF[mark?.id ?? ''] ?? SIGN_WIDE[Math.floor((h - Math.floor(h)) * SIGN_WIDE.length)];
+  const h = Math.sin(p.x * 12.9898 + p.z * 78.233 + p.y * 37.7) * 43758.5453, pick = SIGN_OF[(mark?.id ?? '').split('@')[0]] ?? SIGN_WIDE[Math.floor((h - Math.floor(h)) * SIGN_WIDE.length)];
   const r = look.atlas.rect(pick), height = Math.min(tall * 0.92, (wide * 0.94) / r.aspect);
   const turn = new THREE.Matrix4().makeRotationY(alongX ? 0 : Math.PI / 2);
   // (a board that is turned, a sign on a spindle or a gate's leaf, keeps its words: its own turn first)

@@ -18,7 +18,7 @@ export const LIT: ReadonlySet<Shade> = new Set<Shade>(['warm', 'dim', 'cold', 'j
 /** `home`: which call of homes() made it (Build.walls); `mark`: which set piece it stands in for (Build.marks) */
 export interface Part extends BoxCol { shade: Shade; drum?: boolean; soft?: boolean; ghost?: boolean; home?: number; mark?: number }
 /** one call of homes(), so that a painter can draw it with better windows */
-export interface HomeWall { face: Face; u: Span; y0: number; rows: readonly string[]; h: number; back: number; seed?: number }
+export interface HomeWall { face: Face; u: Span; y0: number; rows: readonly string[]; h: number; back: number; seed?: number; mark?: number }
 /** a thing a painter has a model for: its middle on the floor, and which way its front looks (0 along +z, a quarter turn along +x) */
 export interface Mark { kind: string; at: P3; yaw: number; size?: P3; id?: string }
 export interface How { soft?: boolean; ghost?: boolean; drum?: boolean; rot?: Quat }
@@ -137,10 +137,16 @@ export class Build {
   }
 
   /** Whatever `draw` builds is the grey stand-in, and the collider, of one set piece. */
-  mark(m: Mark, draw: () => void): void { const n = this.parts.length; draw(); const k = this.marks.push(m) - 1; for (let i = n; i < this.parts.length; i++) this.parts[i].mark = k; }
+  mark(m: Mark, draw: () => void): void { const n = this.parts.length, w = this.walls.length; draw(); const k = this.marks.push(m) - 1; for (let i = n; i < this.parts.length; i++) this.parts[i].mark = k; for (let i = w; i < this.walls.length; i++) this.walls[i].mark = k; }
 
   /** Take away what shuts the ways to these Districts (marks of kind 'closed', their id the District's): they are built now. */
-  openTo(ids: Iterable<string>): void { const open = new Set(ids); for (let i = this.parts.length - 1; i >= 0; i--) { const m = this.parts[i].mark; if (m !== undefined && this.marks[m].kind === 'closed' && open.has(this.marks[m].id ?? '')) this.parts.splice(i, 1); } }
+  openTo(ids: Iterable<string>): void {
+    const open = new Set(ids), shut = (m?: number): boolean => m !== undefined && this.marks[m].kind === 'closed' && open.has(this.marks[m].id ?? '');
+    for (let i = this.parts.length - 1; i >= 0; i--) if (shut(this.parts[i].mark)) this.parts.splice(i, 1);
+    // (and its walls of homes: a painter draws those from the list, not from their parts)
+    const now = new Map<number, number>(); this.walls.splice(0).forEach((w, i) => { if (!shut(w.mark)) now.set(i, this.walls.push(w) - 1); });
+    for (const p of this.parts) if (p.home !== undefined) p.home = now.get(p.home);
+  }
 
   /** A shop's canopy you can stand on, half way down from a roof's lip: roof to canopy to street, no fall over 4 m.
    *  `at`: the roof's edge over it; `way`: from the street into the roof, as for lip(); `y`: its top. */

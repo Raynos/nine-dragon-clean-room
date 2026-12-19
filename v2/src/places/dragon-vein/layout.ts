@@ -2,7 +2,7 @@
 // plan.ts has the numbers and says why.
 import { Build, type Face, type P3, type Shade, type Span } from '../build';
 import type { PlaceDef } from '../types';
-import { BATH, BOX, BRIDGE, CANYON, CORNERS, DIAL, F, FOOT_AT, INNER, LIFE, MARKET, OUT, perches, PIPE_JOIN, RISE, SCAFFOLD, spots, STAGE, STEAM, STREET, TUNNEL, UNDER, VEIN, WARM, WELL, WIDE, YARD } from './plan';
+import { BATH, BOX, BRIDGE, CANYON, CORNERS, DIAL, F, FOOT_AT, INNER, LIFE, MARKET, OUT, perches, PIPE_JOIN, RISE, SCAFFOLD, SOUPS, spots, STAGE, STEAM, STREET, TUNNEL, UNDER, VEIN, WARM, WELL, WIDE, YARD } from './plan';
 
 const X = (at: number, out: 1 | -1): Face => ({ along: 'x', at, out }), Z = (at: number, out: 1 | -1): Face => ({ along: 'z', at, out }), soft = { soft: true } as const;
 const [X0, X1] = YARD.x, [Z0, Z1] = YARD.z, [S0] = STREET.x, [N, M] = STREET.z, [W0, W1] = WELL.x, [WN, WS] = WELL.z, TOP = VEIN.top;
@@ -132,12 +132,12 @@ function street(b: Build): void {
   const [a, c] = WARM.x; wall(b, X(M, -1), [S0, a], [F, lid], 924, { shade: 'blush', foot: 'wTw' }); wall(b, X(M, -1), [c, X0], [F, lid], 925, { shade: 'mint', foot: 'TDw' }); wall(b, X(M, -1), WARM.x, [F + 4.8, lid], 926, { shade: 'pale' });
   for (const [i, x] of [-152, -146, -139].entries()) b.washing([x, F + 15.4 - (i % 2), N - 1], [x + 1, F + 14.8 + (i % 2), M + 0.2], 5, 927 + i); // (over the sign at the street's end)
   b.mark({ kind: 'shrine', at: [-158.6, F, M - 0.4], yaw: Math.PI, size: [1.2, 1.9, 0.7], id: 'pipe-shrine' }, () => { b.box('red', [-159.2, -158], [F, F + 0.9], [M - 0.7, M]); b.box('gold', [-159, -158.2], [F + 0.9, F + 1.6], [M - 0.3, M], soft); b.box('red', [-159.3, -157.9], [F + 1.6, F + 1.75], [M - 0.75, M], soft); b.box('ember', [-158.75, -158.45], [F + 0.9, F + 1.05], [M - 0.6, M - 0.4], soft); });
-  wheel(b, [-139.6, F + 1.9, N + 0.5], [0, 1], 1.15, 'wheel-first'); pipe(b, [-139.6, F, N + 0.2], [-139.6, F + 5.4, N + 0.2], 0.5, 3); 
+  wheel(b, [-139.4, F + 1.9, N + 1.1], [0.5, 0.866], 1.15, 'wheel-first'); pipe(b, [-139.6, F, N + 0.2], [-139.6, F + 5.4, N + 0.2], 0.5, 3); 
 }
 function warm(b: Build): void {
   const [x0, x1] = WARM.x, [, z1] = WARM.z; b.plate('floor', WARM.x, F, [M - 0.02, z1], 1.2); b.box('slab', WARM.x, [F + 4.8, F + 5.4], [M - 0.7, z1 + 0.5]);
   wall(b, X(z1, -1), WARM.x, [F, F + 4.8], 931, { shade: 'pale', flat: F + 9, foot: 'wWw' }); wall(b, Z(x0, 1), [M + 0.7, z1], [F, F + 4.8], 932, { shade: 'ochre', flat: F + 9 }); wall(b, Z(x1, -1), [M + 0.7, z1], [F, F + 4.8], 933, { shade: 'ochre', flat: F + 9 });
-  counter(b, X(z1, -1), [-152.6, -148], F, 'warm-soup', 'red', 2.2); b.table(-146, F, -2.4); b.box('wood', [x0, x0 + 1.6], [F, F + 0.5], [-6, -3.6]); b.box('cloth', [x0, x0 + 1.5], [F + 0.5, F + 0.62], [-5.9, -3.7], soft); b.pot(-143.8, F, -6.8, 1.3);
+  counter(b, X(z1, -1), [-152.6, -148], F, 'warm-soup', 'red', 2.2); for (const [x, z] of SOUPS) b.table(x, F, z); b.box('wood', [x0, x0 + 1.6], [F, F + 0.5], [-2.3, 0.1]); b.box('cloth', [x0, x0 + 1.5], [F + 0.5, F + 0.62], [-2.2, 0], soft); b.pot(-143.7, F, 0.2, 1.3);
 }
 function bath(b: Build): void {
   const [, x1] = BATH.x, [z0, z1] = BATH.z; b.plate('floor', [X1 - 0.02, x1], F, BATH.z, 1.2); b.box('slab', [X1 + 0.7, x1 + 0.5], [F + 4.6, F + 5.2], [z0 - 0.5, z1 + 0.5]);

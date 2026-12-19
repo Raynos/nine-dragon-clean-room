@@ -62,7 +62,7 @@ export const spots: Record<string, P3> = {
  *  A grove is a tree in a round stone seat. A cart is a pedlar's, flowers or fruit. A booth is a small stall; `s` is the way its front looks along z. */
 export const GROVES: readonly (readonly [x: number, z: number])[] = [[93.4, -16], [71, -11], [59.5, -20], [75, 9.5], [91, 10.5], [39, 25], [23, 30], [17, -27], [69, 31]];
 export const CARTS: readonly (readonly [x: number, z: number, turn: number])[] = [[62.6, -7, 0.2], [73.6, -5, 0], [54, 21.6, 0.3], [51, -10.5, 0.4], [37.5, -19, 1.2], [74.5, -39, 0.1], [84, -8, -0.5], [98.6, 6.4, 0.2], [43, 37, 0.8], [97.5, -24, 1.4], [14.5, 27, 0.6]];
-export const BOOTHS: readonly (readonly [x: number, z: number, s: 1 | -1, cloth: 'red' | 'ochre' | 'mint'])[] = [[43.6, 44.6, -1, 'ochre'], [22, 45.4, -1, 'mint'], [15.4, 45.4, -1, 'red'], [98.4, 34, -1, 'mint'], [90, 45.4, -1, 'ochre'], [83.4, 45.4, -1, 'red'], [66.4, -40.6, 1, 'mint']];
+export const BOOTHS: readonly (readonly [x: number, z: number, s: 1 | -1, cloth: 'red' | 'ochre' | 'mint'])[] = [[43.6, 44.6, -1, 'ochre'], [22, 45.4, -1, 'mint'], [15.4, 45.4, -1, 'red'], [98.4, 34, -1, 'mint'], [90, 45.4, -1, 'ochre'], [83.4, 45.4, -1, 'red'], [66.4, -43, 1, 'mint']];
 /** the broken clock, and Ma's yard under it */
 export const CLOCK: readonly [x: number, z: number] = [24.6, -32];
 /** where the lion dances */
