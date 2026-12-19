@@ -249,7 +249,7 @@ export class Massing {
     const tint = attribute('tint', 'vec3'), p = positionWorld, n = normalWorld, far = p.sub(cameraPosition).length();
     // the day at this spot: sun where the grid says it reaches and the face looks at it, sky by how open it is above
     const cell = texture3D(day.grid, p.add(n.mul(3)).sub(uniform(day.min)).div(uniform(day.size)), float(0)), facing = max(dot(n, uniform(day.sun)), 0);
-    const lightOn = vec3(1.05, 0.98, 0.86).mul(cell.r.mul(facing)).add(vec3(0.36, 0.42, 0.54).mul(cell.g.mul(n.y.mul(0.35).add(0.65)))).add(vec3(0.1, 0.09, 0.075).mul(cell.r)).add(0.02)
+    const lightOn = vec3(1.05, 0.98, 0.86).mul(cell.r.mul(facing)).add(vec3(0.36, 0.42, 0.54).mul(cell.g.mul(n.y.mul(0.35).add(0.65)))).add(vec3(0.1, 0.09, 0.075).mul(cell.r)).add(vec3(0.1, 0.115, 0.14)) // (never black: across the canyon from a sunny terrace it has to read as a house in shade)
       // (what hangs over the open city is lit from below by the sunny deck: its underside is never a black lid)
       .add(vec3(0.4, 0.38, 0.34).mul(max(n.y.negate(), 0)).add(vec3(0.13, 0.145, 0.17)).mul(step(DECK + 1, p.y)));
     // (only the undercity is dark: over the deck nothing is so far under a roof that its windows are lit by day)

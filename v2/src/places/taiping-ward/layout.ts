@@ -127,7 +127,7 @@ function south(b: Build): void {
   b.box('slab', [x0 - 0.5, x1], [ROOF - 0.5, ROOF], [z0 - 0.35, z1 + 0.5]); b.box('ochre', [x0, x1], [ROOF - 1.1, ROOF - 0.5], [z0, z0 + 0.5]);
   for (let x = x0 + 5.8; x < x1 - 2; x += 9) { b.box('slab', [x - 0.35, x + 0.35], [F, ROOF - 0.5], [z0 + 0.1, z0 + 0.8]); b.box('red', [x - 0.38, x + 0.38], [F, F + 1.2], [z0 + 0.07, z0 + 0.83], { soft: true }); b.bulb(x + 4.5, F + 4.2, z0 + 3, ROOF - 0.5); }
   b.homes(X(z1, -1), [x0, x1], F, ['sWcWsWwWsWcWs', 'TDWTDTWDTWDTD'], { back: 0.7, to: ROOF - 0.5, seed: 721, tint: 'amber', shade: 'blush' });
-  b.homes(Z(x1, -1), [z0, z1], F, ['wsw', 'TDs'], { back: 0.1, to: ROOF - 0.5, seed: 725, tint: 'amber', shade: 'mint' }); b.box('wall', [x0 - 0.7, x0], [F, ROOF - 0.5], [z0, z1]); b.sign(Z(x0, 1), [96, 100.6], [F + 3.4, F + 4.8], [0.05, 0.25]);
+  b.homes(Z(x1, -1), [z0, z1], F, ['wsw', 'TDs'], { back: 0.1, to: ROOF - 0.5, seed: 725, tint: 'amber', shade: 'mint' }); b.homes(Z(x0, 1), [z0, z1], F, ['w#w', 'TDs'], { back: 0.7, to: ROOF - 0.5, seed: 726, tint: 'amber', shade: 'pale' }); b.sign(Z(x0, 1), [96, 100.6], [F + 3.4, F + 4.8], [0.05, 0.25]);
   SHOPS.forEach((x, i) => stall(b, x, F, 100.8, -1, (['red', 'ochre', 'mint', 'red'] as Shade[])[i], 20 + i, 'stall', 3.6));
   // the shared kitchen: stoves down the back wall, pots on all of them
   b.mark({ kind: 'shared-kitchen', at: [-79, F, 102.6], yaw: Math.PI, size: [8, 2.6, 1.8], id: 'shared-kitchen' }, () => { b.box('wall', [-83, -75], [F, F + 0.9], [101.9, 103.6]); for (let i = 0; i < 5; i++) { const x = -82 + i * 1.5; b.drum('ember', x, [F + 0.9, F + 0.96], 102.6, 0.34, { soft: true }); b.drum('metal', x, [F + 0.96, F + 1.5 + (i % 2) * 0.25], 102.6, 0.36, { soft: true }); } b.box('metal', [-83.2, -74.8], [F + 2.7, F + 3.3], [101.7, 103.9], { soft: true }); });
@@ -172,7 +172,7 @@ function chalk(b: Build): void {
   b.stair('z', s0, s1, F, LOW, CHALK.x, { rails: 'none' }); b.plate('floor', [x0 - 1, TEA.x[1] + 0.5], LOW, [end - 1, TEA.z[1]], 1.4); b.plate('floor', [x0 - 1, x1 + 0.5], LOW, [TEA.z[1], s1 + 0.3], 1.4);
   for (let z = end + 4; z < s1; z += 5) b.box('slab', [x0, x1], [LOW, LOW + 0.03], [z - 0.05, z + 0.05], { soft: true });
   // the doors, all the way down the left side
-  b.homes(Z(x0, 1), [end, s1], LOW, ['wBwPwBw', 'PwLwBwC', 'wCwPwLw', 'BwBwCwP', 'wPwLwBw', 'LwBwPwB', 'wCwBwLw', 'BwPwCwB', 'wBwLwPw', 'PwBwBwL', 'wLwPwBw', 'BwLwBwP', 'wBwLwBw', 'PwBwPwB', '#######'], { to: TOP, seed: 751, shade: 'blush' });
+  b.homes(Z(x0, 1), [end, s1], LOW, ['wBwPwBw', 'PwLwBwC', 'wCwPwLw', 'BwBwCwP', 'wPwLwBw', 'LwBwPwB', 'wCwBwLw', 'BwPwCwB', 'wBwLwPw', 'PwBwBwL', 'wLwPwBw', 'BwLwBwP', 'wBwLwBw', 'PwBwPwB', 'A#w##w#'], { to: TOP, seed: 751, shade: 'blush' });
   b.homes(Z(x0, 1), [s1, 57], LOW, ['wBw', 'PwL', 'wCw', 'BwB', 'wPw', 'LwB', 'wCw', 'BwP', 'wBw', 'PwB', 'wLw', 'BwL', 'wBw', 'www', '###'], { to: TOP, seed: 752, shade: 'pale' });
   for (const z of CHALKED) chalked(b, z, z > s1 ? LOW + ((z - s1) / (s0 - s1)) * (F - LOW) : LOW);
   // chalk arrows on the paving between them
