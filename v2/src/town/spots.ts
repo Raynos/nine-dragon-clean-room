@@ -56,4 +56,4 @@ export interface Kite { id: string; kind: 'swallow' | 'blue swallow' | 'dragon' 
 /** Pigeons on open, level floor, so far about its middle (m). They go up when somebody runs at them. Keep it off everybody's spot and 9 m clear above */
 export interface Flock { id: string; at: At; wide: number; many: number }
 
-export interface PlaceLife { place: string; spots: readonly LifeSpot[]; ways: readonly LifeWay[]; kites?: readonly Kite[]; birds?: readonly Flock[] }
+export interface PlaceLife { place: string; spots: readonly LifeSpot[]; ways: readonly LifeWay[]; kites?: readonly Kite[]; birds?: readonly Flock[]; /** what stands in somebody's way there, a post, a bench, a planter, and how far round it they go (m): the way-finder takes a step of half a metre for a stair. tests/town/furniture.test.ts says which are wanted */ round?: readonly { at: At; r: number }[] }
