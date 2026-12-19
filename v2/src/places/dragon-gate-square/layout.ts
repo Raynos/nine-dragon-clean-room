@@ -21,11 +21,10 @@ const down = (g: { at: P3; to: P3 }, d: number): P3 => { const x = g.to[0] - g.a
 const southEnd = (): P3 => { const p = down(SOUTH, STUB); return [p[0], 257.4, p[2]]; };
 export const place: PlaceDef = {
   id: 'dragon-gate-square', name: 'Dragon Gate Square', zh: '龍門廣場',
-  box: { min: [-44, 248, -98], max: [252, 300, 100] }, build: () => buildSquare(),
+  box: { min: [-44, 248, -50], max: [252, 300, 100] }, build: () => buildSquare(),
   spawn: { at: [244, roadY(244), 0], yaw: 270 }, spots, perches, stages: { 'dont-go-up-there': { foot: [79, F, -48], up: 270 } },
   roads: [
     { id: 'covered-road', name: 'The Covered Road', path: line([246, roadY(246), 0], [105, F, 0]), wide: 16 },
-    { id: 'train-street', name: 'Train Street', path: line(TRAIN.at, down(TRAIN, STUB)), wide: 10 },
     { id: 'lantern-arcade', name: 'Lantern Arcade', path: line(ARCADE.at, down(ARCADE, STUB)), wide: 8 },
     { id: 'south-road', name: 'South Road', path: [SOUTH.at, [30, 259.6, 57.5], southEnd()], wide: 8 },
     { id: 'rim', name: 'The Rim', path: [[79, F, -48], [RIM.x[1], RIM.y, -48], [RIM.x[0] + 1, RIM.y, -48]], wide: 4 },
@@ -97,7 +96,7 @@ function floor(b: Build): void {
   for (let x = X0 + 10; x < X1; x += 10) b.box('slab', [x - 0.06, x + 0.06], [F, F + 0.012], [Z0, Z1], { soft: true }); for (let z = Z0 + 10; z < Z1; z += 10) b.box('slab', [X0, X1], [F, F + 0.014], [z - 0.06, z + 0.06], { soft: true });
   // the hero's line from the gate to the temple, and the lion's ring
   for (const z of [-3, 3]) b.box('trim', [37, X1], [F, F + 0.016], [z - 0.14, z + 0.14], { soft: true });
-  for (const [x, z] of [[40, -28], [96, -12], [96, 13], [72, 45.6], [9, 17.5]]) lampPost(b, x, z);
+  for (const [x, z] of [[57.6, -31], [96, -12], [96, 13], [72, 45.6], [9, 17.5]]) lampPost(b, x, z);
   for (const [x, z, s] of [[9, -30, 1.2], [8.4, 46, 1.1], [101, 14, 0.9], [100.6, -46, 1], [68.4, 47.6, 1.1]]) tree(b, x, z, s);
 }
 
@@ -110,14 +109,14 @@ function north(b: Build): void {
   // the Kite Scaffold: bamboo up the wall, shut for now
   for (const x of [88, 90, 92]) for (const z of [-49.3, -47.6]) b.drum('wood', x, [F, 288], z, 0.06, { soft: true }); for (let y = F + 2.6; y < 288; y += 2.6) { b.beam('wood', [88, y, -47.6], [92, y, -47.6], 0.07, 0.07, { soft: true }); b.beam('wood', [88, y, -48.5], [92, y + 2.4, -48.5], 0.9, 0.06, { soft: true }); } b.box('wood', [87.9, 92.1], [F, F + 2.4], [-49.4, -47.5]);
   // the Spire's legs, and the walls of the Throat going down
-  for (const x of [[36.4, 42], [68, 74]] as Span[]) for (const z of [[-56, Z0], [-82, -76]] as Span[]) b.box('slab', x, [246, 300], z);
+  for (const x of [[42, 46], [68, 72]] as Span[]) for (const z of [[-55.4, -51.4], [-76, -72]] as Span[]) b.box('slab', x, [200, 300], z);
   const [t0, t1] = THROAT.x, [n0] = THROAT.z; b.homes(X(n0, 1), [t0, t1], 200, ['wBwPwB', 'PwXwSw', 'BwCwPw', 'wPwBwX', 'SwBwCw', 'wBwPwB', 'PwCwBw', 'BwPwXw', 'wSwBwP', 'CwPwBw', 'BwXwPw', 'wPwSwB', 'PwBwCw', 'wCwBwP', 'BwPwXw', 'wBwSwP'], { back: 1, h: 3.9, seed: 403, tint: 'red' }); for (const [x, out] of [[t0, 1], [t1, -1]] as const) b.homes(Z(x, out), [n0, Z0], 200, ['wBwPwB', 'PwXwSw', 'BwCwPw', 'wPwBwX', 'SwBwCw', 'wBwPwB', 'PwCwBw', 'BwPwXw', 'wSwBwP', 'CwPwBw', 'BwXwPw', 'wPwSwB', 'PwBwCw', 'wCwBwP', 'BwPwXw', 'wBwSwP'], { back: 1, h: 3.85, seed: 404 + out, tint: 'amber' });
   b.box('mass', [t0, t1], [200, F - 1.6], [Z0, Z0 + 1]);
 }
 /** the one rise: a stair, and a balcony along the Throat. Here the story begins */
 function rim(b: Build): void {
   const { y, x: [x0, x1], z: [z0, z1], foot } = RIM, side: Span = [-50, -46.2];
-  b.rail([THROAT.x[0], F, Z0 + 0.1], [THROAT.x[1], F, Z0 + 0.1]); fence(b, [35.6, F, Z0 - 1.2], [75, F, Z0 - 1.2], 40);
+  b.rail([THROAT.x[0], F, Z0 + 0.1], [THROAT.x[1], F, Z0 + 0.1]); fence(b, [38, F, Z0 - 1.2], [75, F, Z0 - 1.2], 40);
   b.box('floor', [x0, x1], [y - 0.4, y], [z0, z1]); b.box('red', [x0, x1], [y - 0.9, y - 0.4], [z1 - 0.3, z1]);
   for (const x of [x0 + 0.3, 50, 60, x1 - 0.3]) { b.box('red', [x - 0.2, x + 0.2], [F, y - 0.4], [z1 - 0.5, z1 - 0.1]); b.drum('glow', x, [y - 1.9, y - 1.1], z1 + 0.15, 0.32, { soft: true }); }
   b.rail([x0, y, z0 + 0.06], [x1 + 0.02, y, z0 + 0.06], { shade: 'red' }); b.rail([x0, y, z1 - 0.06], [x1, y, z1 - 0.06], { shade: 'red' }); b.rail([x0 + 0.05, y, z0], [x0 + 0.05, y, z1], { shade: 'red' }); b.rail([x1, y, z0], [x1, y, side[0]], { shade: 'red' });
@@ -173,18 +172,15 @@ function temple(b: Build): void {
 // ---------------------------------------------------------------- the ways out
 /** a street in steps, along a slanting line: wall pieces either side of a clear width, boxes only */
 function walls(g: { at: P3; to: P3 }, from: number, to: number, n: number, half: number, each: (i: number, z: Span, left: number, right: number) => void): void { for (let i = 0; i < n; i++) { const a = from + ((to - from) * i) / n, c = from + ((to - from) * (i + 1)) / n, p = down(g, a), q = down(g, c); each(i, [Math.min(p[2], q[2]), Math.max(p[2], q[2])], Math.min(p[0], q[0]) - half, Math.max(p[0], q[0]) + half); } }
+/** the Square's side of Train Street: its gate, the last of the line and the platform */
 function trainStreet(b: Build): void {
-  const end = down(TRAIN, STUB), [tx, , ] = TRAIN.at, half = TRAIN.wide / 2;
-  // as far as it can be walked until the Station is built: then its own street starts at the gate, and this goes
-  b.box('floor', [tx - half - 5, tx + half + 6], [F - 1.6, F], [end[2] - 3, Z0]);
-  for (let i = 0; i < 5; i++) { const z: Span = [Z0 - ((STUB + 3) * (i + 1)) / 5, Z0 - ((STUB + 3) * i) / 5]; b.homes(Z(tx - half, 1), z, F, [['Bw', 'wP', 'Cw', 'wB', 'TD'], ['wP', 'Bw', 'wS', 'Pw', 'sT']][i % 2], { back: 5, h: 3.6, seed: 440 + i, tint: 'amber' }); b.homes(Z(tx + half, -1), z, F, [['wB', 'Pw', 'wC', 'Bw', 'wP', 'Cw', 'DT'], ['Bw', 'wP', 'Sw', 'wB', 'Pw', 'wX', 'Ts']][i % 2], { back: 1.4, h: 3.6, seed: 450 + i, tint: 'amber' }); }
-  closed(b, end, TRAIN.to, TRAIN.wide + 1);
+  // (the street itself is the Station's, from here on: places/through-tower-station)
   // the line: in over the middle of the mouth, a quarter turn west, along a platform, and out over the low west side
-  const { top, wide, x, z, turn, platform } = BEAM, low = top - 1.2, track: P3[] = [[x, top, end[2] - 4], [x, top, Z0], ...[1, 2, 3, 4, 5, 6].map((k): P3 => { const a = (k / 6) * (Math.PI / 2); return [x - turn + Math.cos(a) * turn, top, Z0 + Math.sin(a) * turn]; }), [-4, top, z], [-60, 271, -24], [-150, 285, 20]];
+  const { top, wide, x, z, turn, platform } = BEAM, low = top - 1.2, track: P3[] = [[x, top, Z0], ...[1, 2, 3, 4, 5, 6].map((k): P3 => { const a = (k / 6) * (Math.PI / 2); return [x - turn + Math.cos(a) * turn, top, Z0 + Math.sin(a) * turn]; }), [-4, top, z], [-60, 271, -24], [-150, 285, 20]];
   for (let i = 1; i < track.length; i++) { const [p, q] = [track[i - 1], track[i]]; b.beam('metal', [p[0], p[1] - 0.6, p[2]], [q[0], q[1] - 0.6, q[2]], wide, 1.2, { soft: true }); }
-  for (const [px, pz] of [[x, -62], [x, -86], [x - 4, -42.2], [6.4, z]]) b.drum('slab', px, [F, low], pz, 0.55);
+  for (const [px, pz] of [[x - 4, -42.2], [6.4, z]]) b.drum('slab', px, [F, low], pz, 0.55);
   const car = (p: P3, q: P3): void => { b.beam('red', [p[0], top + 0.75, p[2]], [q[0], top + 0.75, q[2]], 2.5, 1.3, { soft: true }); b.beam('cold', [p[0], top + 1.9, p[2]], [q[0], top + 1.9, q[2]], 2.4, 1, { soft: true }); b.beam('cloth', [p[0], top + 2.7, p[2]], [q[0], top + 2.7, q[2]], 2.5, 0.6, { soft: true }); };
-  car([x, top, -63.4], [x, top, -53.2]); car([8.4, top, z], [19.6, top, z]);
+  car([8.4, top, z], [19.6, top, z]);
   // the platform, and the red lift up to it
   b.box('slab', [platform[0], platform[1] - 3], [top - 0.4, top], [-46.6, z - 1.4]); b.box('metal', [platform[0], platform[1] - 3], [top + 4, top + 4.2], [-46.6, z + 1.4]); for (const u of [platform[0] + 0.3, platform[1] - 3.3]) b.box('trim', [u - 0.15, u + 0.15], [F, top + 4], [-46.5, -46.2]);
   b.mark({ kind: 'lift', at: [10, F, -47.2], yaw: 0, size: [3, 7, 2], id: 'station' }, () => { b.box('metal', [8.5, 11.5], [F, top], [-49.4, -46.4]); b.box('red', [8.9, 11.1], [F, F + 3], [-46.4, -46.3], { soft: true }); b.box('sign', [8.5, 11.5], [F + 3.4, F + 4.6], [-46.4, -46.25], { soft: true }); });
