@@ -64,7 +64,7 @@ export class LiftView {
     scene.add(this.cage);
   }
   /** has it stuck, in this game? */
-  private get past(): boolean { const { log } = this.g; return log.isDone('everyone-looks-up') || (log.save.on['everyone-looks-up'] ?? 0) > 3; }
+  private get past(): boolean { const { log } = this.g; return log.isDone('everyone-looks-up') || (log.save.on['everyone-looks-up'] ?? 0) > 4; }
   /** where it is now, for the camera: while it comes down and for as long as they speak of it */
   get seen(): Vec | null { return this.rail && this.g.box?.scene === 'lift-sticks' ? this.cage.position : null; }
 

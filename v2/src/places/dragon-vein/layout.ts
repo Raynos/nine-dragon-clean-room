@@ -44,7 +44,7 @@ function pipe(b: Build, p: P3, q: P3, r: number, gap = 8, how: { soft?: boolean 
   for (let i = 0; i <= n; i++) { const t = Math.min(l - 0.35, Math.max(0.35, (i / n) * l)); b.beam('trim', at(t - 0.35), at(t + 0.35), 2 * r + 0.5, 2 * r + 0.5, { drum: true, soft: true }); }
 }
 /** a lamp on a red post, beside the way on */
-function post(b: Build, x: number, z: number, y = F): void { b.box('red', [x - 0.12, x + 0.12], [y, y + 3.2], [z - 0.12, z + 0.12]); b.box('gold', [x - 0.28, x + 0.28], [y + 3.2, y + 3.9], [z - 0.28, z + 0.28], soft); b.box('red', [x - 0.42, x + 0.42], [y + 3.9, y + 4.05], [z - 0.42, z + 0.42], soft); }
+function post(b: Build, x: number, z: number, y = F): void { b.box('red', [x - 0.12, x + 0.12], [y, y + 3.2], [z - 0.12, z + 0.12]); b.box('gold', [x - 0.28, x + 0.28], [y + 3.2, y + 3.9], [z - 0.28, z + 0.28]); b.box('red', [x - 0.42, x + 0.42], [y + 3.9, y + 4.05], [z - 0.42, z + 0.42], soft); }
 /** a red hand wheel on its stem: the middle of it, which way it looks */
 function wheel(b: Build, at: P3, out: readonly [number, number], r: number, id: string): void {
   const [x, y, z] = at, p = (u: number, v: number, w: number): P3 => [x + out[0] * w - out[1] * u, y + v, z + out[1] * w + out[0] * u];
@@ -193,7 +193,7 @@ function well(b: Build): void {
   wall(b, X(WS, -1), [far.x[0], W1], [F, top], 964, { shade: 'pale', flat: 300, foot: 'wsws' }); wall(b, X(WS, -1), [W0, far.x[0]], [F, s[1]], 965, { shade: 'pale', flat: 300 });
   // the vent, and the steam that lifts a glide
   const [vx, vz] = STEAM.at; b.mark({ kind: 'steam', at: [vx, F, vz], yaw: 0, size: [8, 70, 8], id: 'vein-steam' }, () => { b.drum('trim', vx, [F, F + 0.12], vz, 4.2, soft); b.drum('cold', vx, [F + 0.12, F + 0.15], vz, 3.4, soft); for (const u of [-2, -0.7, 0.7, 2]) b.box('trim', [vx - 3.6, vx + 3.6], [F + 0.15, F + 0.2], [vz + u - 0.1, vz + u + 0.1], soft); });
-  b.updrafts.push({ x: vx, z: vz, r: STEAM.r, y0: STEAM.y[0], y1: STEAM.y[1], lift: 7 });
+  b.updrafts.push({ x: vx, z: vz, r: STEAM.r, y0: STEAM.y[0], y1: STEAM.y[1], lift: 9, keeps: STEAM.keeps });
   // dominoes under the bend, and up on the pipe the man who oils it
   b.table(-184, F, -27); b.bulb(-184, F + 3, -27, F + 5); counter(b, Z(W0, 1), [-28.6, -24.8], TOP, 'oiler', 'ochre', 2);
   // the condensers, along the east and the south side

@@ -95,7 +95,7 @@ describe('the thief on the roof of the train', () => {
     for (const all of [true, false]) {
       await beginSunny(1);
       const s = await beginSunny('friend', { save: testSave('everyone-looks-up')! }), g = s.game, said: string[] = [];
-      g.log.save.on['everyone-looks-up'] = 1;
+      g.log.save.on['everyone-looks-up'] = 2;
       for (const id of ['parcel-road', 'parcel-roofs', ...(all ? ['parcel-train'] : [])]) g.log.raise(`caught:${id}`);
       g.on((e) => { if (e.type === 'line') said.push(e.words.id); });
       s.hero.teleport({ x: 50, y: 262.1, z: -20 });

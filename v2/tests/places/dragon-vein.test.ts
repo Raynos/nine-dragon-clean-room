@@ -109,11 +109,14 @@ describe('Dragon Vein, under the hero', () => {
     };
     pull('vein-top'); h.teleport(V([-147.4, F, -16.6])); bot.run(0.2); pull('vein-roof'); h.teleport(V([-129, F, -16.4])); bot.run(0.2); pull('vein-stage'); expect(bad).toEqual([]);
   });
-  it('lifts a glide on its steam from the floor of the Well, over the Market’s rail and on to its street', async () => {
-    const [x, z] = STEAM.at, bot = new Bot(new Place(await Physics.create(), city.geo), V([x + 3, F, z]), 0), h = bot.hero, secs = (): string => `${(bot.n / 60).toFixed(0)} s, ${[h.pos.x, h.pos.y, h.pos.z].map((v) => v.toFixed(1))}`;
-    // jump, jump again and hold: round and round the middle until over the rail, then south
-    bot.pad.press('jump'); bot.run(0.3); bot.pad.release('jump'); bot.run(0.05); bot.pad.press('jump');
-    const up = bot.run(30, () => { const dx = h.pos.x - x, dz = h.pos.z - z, r = Math.hypot(dx, dz) || 1, k = 2.6 - r, a = -dz / r + (dx / r) * k, c = dx / r + (dz / r) * k, l = Math.hypot(a, c); bot.stick(a / l, c / l); return h.pos.y > MARKET + 7; }); expect(up, secs()).toBe(true);
-    bot.run(6, () => { bot.stick(0, 1); return h.grounded; }); console.log(`up the Well: ${secs()}`); expect(h.pos.y, secs()).toBeGreaterThan(MARKET - 0.3); expect(h.pos.z, secs()).toBeGreaterThan(WELL.z[1]);
+  it('lifts an umbrella from the floor of the Well over the Market’s terrace, hands off or with the stick held any way, and it lands there', async () => {
+    const [x, z] = STEAM.at, phys = await Physics.create(), place = new Place(phys, city.geo), to = [-156, 274, 10];
+    for (const [sx, sy] of [[0, 0], [0, 1], [1, 0], [-1, -1], [0, -1]]) {
+      const bot = new Bot(place, V([x + 3, F, z]), 0), h = bot.hero, l = Math.hypot(sx, sy) || 1, secs = (): string => `stick ${sx} ${sy}: ${(bot.n / 60).toFixed(0)} s, ${[h.pos.x, h.pos.y, h.pos.z].map((v) => v.toFixed(1))}`;
+      bot.pad.press('jump'); bot.run(0.5);
+      const up = bot.run(20, () => { bot.stick(sx / l, sy / l); return h.pos.y > to[1] + 5; }); expect(up, secs()).toBe(true); bot.pad.release('jump'); console.log(`up the Well: ${secs()}`);
+      const down = bot.run(12, () => { const dx = to[0] - h.pos.x, dz = to[2] - h.pos.z, d = Math.hypot(dx, dz) || 1; bot.stick(dx / d, dz / d); if (d < 3 && h.st === 'glide') bot.pad.tap('jump'); return h.grounded; });
+      expect(down, secs()).toBe(true); expect(Math.abs(h.pos.y - to[1]), secs()).toBeLessThan(0.5); expect(Math.hypot(h.pos.x - to[0], h.pos.z - to[2]), secs()).toBeLessThan(9);
+    }
   });
 });

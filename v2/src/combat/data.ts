@@ -102,6 +102,8 @@ export const FRAME = {
   steepOver: -0.9,
   /** up there a short boom does: a long one reaches over the top of the wall and is snatched back */
   overBoom: 0.5,
+  /** and it comes out this much faster than elsewhere */
+  haste: 4,
   cramped: 2.6,
   /** the same with nobody to fight */
   walkOver: [0.35, 0.7],

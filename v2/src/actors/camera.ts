@@ -17,6 +17,8 @@ const NECK = M.bodyRadius + 2 * M.bodyHalfHeight;
 export const CLEAR = 2 * M.bodyRadius + M.lensRadius;
 /** kept off what it touched, so the next leg starts free */
 const GAP = 0.01;
+/** the look point stays this far under a roof or a cloth: hard against a sloping one, every way back from there is shut at once */
+const UNDER = 0.35;
 
 export class SpringCamera {
   yaw = 0;
@@ -37,8 +39,8 @@ export class SpringCamera {
   outlook: { yaw: number; lift: number } | null = null;
   private lift = 0;
   /** A shot someone asks for on top of where the player points it (combat/framing.ts): a tilt (rad), the boom
-   *  let out by this factor, the look point raised (m). The player's own yaw and pitch stay as they are. */
-  readonly shot = { tilt: 0, boom: 1, rise: 0 };
+   *  let out by this factor (and this much faster than it eases out on foot), the look point raised (m). The player's own yaw and pitch stay as they are. */
+  readonly shot = { tilt: 0, boom: 1, rise: 0, haste: 1 };
   /** the corners of the way the arm took: over the feet, then out at the shoulder */
   readonly hub: Vec = { x: 0, y: 0, z: 0 };
   readonly shoulder: Vec = { x: 0, y: 0, z: 0 };
@@ -69,13 +71,13 @@ export class SpringCamera {
   /** the hero is drawn only when the lens is clear of the body */
   get heroShown(): boolean { return this.off(this.eye, this.feet) > CLEAR; }
 
-  private sweep(p: Vec, dx: number, dy: number, dz: number, max: number): number {
+  private sweep(p: Vec, dx: number, dy: number, dz: number, max: number, gap = GAP): number {
     const free = this.phys.sweepBall(M.lensRadius, p.x, p.y, p.z, dx, dy, dz, max, this.riding ? G_WORLD : G_WORLD | G_PLATFORM);
-    const open = free < max ? Math.max(0, free - GAP) : max;
+    const open = free < max ? Math.max(0, free - gap) : max;
     // not behind a cloth or a shutter either (aboard, they go by); one that hangs on the hero's own head counts for nothing
     if (this.riding || open <= 0) return open;
     const veil = this.phys.sweepBall(M.lensRadius, p.x, p.y, p.z, dx, dy, dz, open, G_VEIL);
-    return veil < open && veil > GAP ? veil - GAP : open;
+    return veil < open && veil > GAP ? Math.max(0, veil - gap) : open;
   }
 
   private pivot(tall: boolean, rise = this.shot.rise): number { return (tall ? M.pivotTall : M.pivotWide) + rise + this.lift; }
@@ -86,7 +88,7 @@ export class SpringCamera {
   probe(feet: Vec, aspect: number, yaw: number, pitch: number, out: Vec, rise = this.shot.rise): number {
     const tall = aspect < 1, pivot = this.pivot(tall, rise), cp = Math.cos(pitch), boom = this.boomAt(pitch, tall);
     out.x = feet.x; out.y = feet.y + Math.min(NECK, pivot); out.z = feet.z;
-    out.y += this.sweep(out, 0, 1, 0, pivot - NECK);
+    out.y += this.sweep(out, 0, 1, 0, pivot - NECK, UNDER);
     const rx = Math.cos(yaw), rz = -Math.sin(yaw), side = this.sweep(out, rx, 0, rz, tall ? M.shoulderTall : M.shoulderWide);
     out.x += rx * side; out.z += rz * side;
     const bx = Math.sin(yaw) * cp, by = -Math.sin(pitch), bz = Math.cos(yaw) * cp, free = this.sweep(out, bx, by, bz, boom);
@@ -128,7 +130,7 @@ export class SpringCamera {
     // up to the look point, then out to the shoulder: in at once, out with ease
     const e = this.eye;
     e.x = feet.x; e.y = feet.y + Math.min(NECK, pivot); e.z = feet.z;
-    e.y += this.sweep(e, 0, 1, 0, pivot - NECK);
+    e.y += this.sweep(e, 0, 1, 0, pivot - NECK, UNDER);
     Object.assign(this.hub, e);
     const side = this.sweep(e, rx, 0, rz, tall ? M.shoulderTall : M.shoulderWide);
     this.side = Math.min(side, damp(this.side, side, M.boomOut, dt));
@@ -140,7 +142,7 @@ export class SpringCamera {
     const bx = -fx * boom + n(41) * s * 0.12, by = -fy * boom + n(51) * s * 0.12, bz = -fz * boom;
     const len = Math.hypot(bx, by, bz);
     const free = this.sweep(e, bx / len, by / len, bz / len, len);
-    this.arm = Math.min(free, damp(this.arm, free, M.boomOut, dt));
+    this.arm = Math.min(free, damp(this.arm, free, M.boomOut * this.shot.haste, dt));
     e.x += (bx / len) * this.arm; e.y += (by / len) * this.arm; e.z += (bz / len) * this.arm;
 
     this.look.yaw = this.yaw + n(11) * s * 0.045;

@@ -70,6 +70,8 @@ export const STALL = 'west-market:smith';
 
 /** this near the edge of a glide the marker stops meaning the edge and means where it goes (m) */
 const BRINK = 3;
+/** who rises to a place is over its rail at this height (m) */
+const CLEARS = 5;
 /** so far under the rail a hero who was on the train's roof has fallen off it (m) */
 const FELL = 8;
 
@@ -528,14 +530,14 @@ export class Game {
     const t = this.log.tracked();
     if (!t) return null;
     // (looked up four times a second: the way changes slowly, and the page asks every frame)
-    const key = `${t.quest.id}/${t.step.text}`;
+    const key = `${t.quest.id}/${t.step.text}/${this.rising}`;
     // (in the air there is no floor to start from: it holds still until they land, or have been up there for long)
-    if (this.shown?.key === key && Math.abs(this.time - this.shown.t) < (this.hero.grounded ? 0.25 : 2.5)) return this.shown.to;
+    if (this.shown?.key === key && Math.abs(this.time - this.shown.t) < (this.hero.grounded || this.rising ? 0.25 : 2.5)) return this.shown.to;
     const at = this.aim(t.step), h = this.hero.pos;
     let to: Target | null = null;
     if (at) {
       // (aboard there is no way on foot, and to look for one is to look through the whole city)
-      const way = t.step.goal.do === 'hook' || this.riding || this.leaping ? { at, left: Math.hypot(at.x - h.x, at.y - h.y, at.z - h.z), stairs: true } : this.ways.to(h, at, this.nav);
+      const way = t.step.goal.do === 'hook' || this.riding || this.leaping || (this.rising && !this.hero.grounded) ? { at, left: Math.hypot(at.x - h.x, at.y - h.y, at.z - h.z), stairs: true } : this.ways.to(h, at, this.nav);
       to = { at, go: way.at, left: way.left, dist: Math.hypot(at.x - h.x, at.y - h.y, at.z - h.z), up: way.stairs ? at.y - h.y : 0 };
     }
     this.shown = { key, t: this.time, to };
@@ -564,15 +566,27 @@ export class Game {
   /** on the edge this step is glided down from, or in the air off it: where it goes */
   get leaping(): Vec | null {
     const g = this.log.tracked()?.step.goal;
-    if (g?.do !== 'go' || !g.leap) return null;
+    if (g?.do !== 'go') return null;
+    if (g.up) return this.rising === 'over' ? this.at(g.at) : null;
+    if (!g.leap) return null;
     const to = this.at(g.at), h = this.hero.pos, e = this.at(g.leap);
     const off = this.hero.grounded ? Math.hypot(h.x - e.x, h.y - e.y, h.z - e.z) < BRINK : Math.hypot(h.x - to.x, h.z - to.z) < Math.hypot(e.x - to.x, e.z - to.z) + BRINK;
     return off && h.y > to.y + 1 ? to : null;
   }
+  /** a step that goes up on rising air: still under it on foot, in it, or over its end and off it */
+  get rising(): 'under' | 'in' | 'over' | null {
+    const g = this.log.tracked()?.step.goal;
+    if (g?.do !== 'go' || !g.up) return null;
+    const { pos: h, grounded } = this.hero, u = this.at(g.up), to = this.at(g.at);
+    // (who takes the stair is not sent back down)
+    if (grounded) return h.y < u.y + 10 ? 'under' : null;
+    return h.y > to.y + CLEARS ? 'over' : this.place.rising(h) ? 'in' : h.y < u.y + 10 ? 'under' : null;
+  }
   private aim({ goal: g }: Step): Vec | null {
     switch (g.do) {
       // (who took the stair is past the edge, and is not sent back up to it)
-      case 'go': return this.at(g.leap && !this.leaping && this.hero.pos.y > (this.at(g.at).y + this.at(g.leap).y) / 2 + 4 ? g.leap : g.at);
+      case 'go': if (g.up && this.rising === 'under') return this.at(g.up);
+        return this.at(g.leap && !this.leaping && this.hero.pos.y > (this.at(g.at).y + this.at(g.leap).y) / 2 + 4 ? g.leap : g.at);
       case 'use': case 'look': return this.at(g.at);
       case 'height': return this.at(g.as);
       case 'hook': {
