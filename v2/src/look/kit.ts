@@ -114,7 +114,7 @@ export class Kit {
 }
 
 export class KitChunk {
-  private buckets = new Map<Built, Bucket>();
+  readonly buckets = new Map<Built, Bucket>();
   private statics = new Map<string, { geo: Geo; seed: number[]; tint: number[]; small: boolean }>();
   triangles = 0;
   instances = 0;
@@ -229,5 +229,64 @@ export class KitChunk {
       group.add(mesh);
     }
     return group;
+  }
+}
+
+/**
+ * The instanced half of a streamed city's chunks, kept between changes: one mesh a part for good, with room to
+ * grow. When a cell comes or goes only the parts it uses are written again. Making every mesh anew held the frame
+ * each time a street was dressed, since three.js sets up each new mesh, its buffers and its bindings at first draw.
+ */
+export class KitBatch {
+  readonly group = new THREE.Group();
+  private readonly parts = new Map<Built, { mesh: THREE.InstancedMesh; room: number; from: Bucket[] }>();
+  constructor(private readonly kit: Kit) {}
+
+  /** show exactly these chunks; returns how many parts were written */
+  set(chunks: readonly KitChunk[]): number {
+    const all = new Map<Built, Bucket[]>();
+    for (const c of chunks) for (const [part, b] of c.buckets) { const l = all.get(part); if (l) l.push(b); else all.set(part, [b]); }
+    let wrote = 0;
+    for (const [part, p] of this.parts) if (!all.has(part)) { p.from = []; p.mesh.count = 0; p.mesh.visible = false; }
+    for (const [part, list] of all) {
+      let p = this.parts.get(part);
+      // a chunk's buckets never change once it is dressed, so the same buckets mean the same parts
+      if (p && p.from.length === list.length && list.every((b, i) => b === p!.from[i])) continue;
+      wrote++;
+      const n = list.reduce((a, b) => a + b.seed.length, 0);
+      if (!p || p.room < n) {
+        if (p) { this.group.remove(p.mesh); p.mesh.geometry.dispose(); p.mesh.dispose(); }
+        p = { mesh: this.make(part, Math.ceil(n * 1.5) + 8), room: Math.ceil(n * 1.5) + 8, from: [] };
+        this.parts.set(part, p);
+        this.group.add(p.mesh);
+      }
+      const { mesh } = p, g = mesh.geometry;
+      let at = 0;
+      const seed = g.getAttribute('aSeed') as THREE.InstancedBufferAttribute, tint = g.getAttribute('aTint') as THREE.InstancedBufferAttribute, data = g.getAttribute('aData') as THREE.InstancedBufferAttribute;
+      for (const b of list) { seed.array.set(b.seed, at); tint.array.set(b.tint, at * 3); data.array.set(b.data, at * 4); mesh.instanceMatrix.array.set(b.m, at * 16); at += b.seed.length; }
+      for (const a of [seed, tint, data, mesh.instanceMatrix]) { a.clearUpdateRanges(); a.addUpdateRange(0, n * a.itemSize); a.needsUpdate = true; }
+      mesh.count = n;
+      mesh.visible = true;
+      mesh.computeBoundingSphere();
+      mesh.computeBoundingBox();
+      p.from = list;
+    }
+    return wrote;
+  }
+
+  private make(part: Built, room: number): THREE.InstancedMesh {
+    const geo = new THREE.BufferGeometry(), src = part.geo, material = this.kit.materials[part.mat];
+    if (!material) throw new Error(`look kit: no material "${part.mat}"`);
+    // share the vertex buffers, own the per-instance ones
+    for (const key of Object.keys(src.attributes)) geo.setAttribute(key, src.attributes[key]);
+    if (src.index) geo.setIndex(src.index);
+    geo.setAttribute('aSeed', new THREE.InstancedBufferAttribute(new Float32Array(room), 1));
+    geo.setAttribute('aTint', new THREE.InstancedBufferAttribute(new Float32Array(room * 3), 3));
+    geo.setAttribute('aData', new THREE.InstancedBufferAttribute(new Float32Array(room * 4), 4));
+    const mesh = new THREE.InstancedMesh(geo, material, room);
+    mesh.matrixAutoUpdate = false;
+    if (part.small) mesh.layers.set(LAYER_SMALL);
+    mesh.name = `kit:${part.mat}`;
+    return mesh;
   }
 }
