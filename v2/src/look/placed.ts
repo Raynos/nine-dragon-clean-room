@@ -10,7 +10,7 @@ import { create as createBody, type Hero as Body } from '../hero/hero';
 import { createLook, xform, type KitChunk, type Look } from './index';
 import { Geo, S } from './geo';
 import { KitBatch } from './kit';
-import { OPEN, applyLight, skyLit } from './day';
+import { OPEN, applyLight } from './day';
 import { rimLine, rimPath, rimTrains } from './rim';
 import { farCity, type FarMark, type FarWall } from './far';
 import { dressInto, shadeHex, WEIGHT, type HomeCell, type PlaceInput, type PlaceMark, type PlacePart } from './place';
@@ -446,7 +446,7 @@ export class PlaceLook {
     const now = performance.now(), info = this.page.renderer.info;
     // (the game brings its own Courier after the look is made)
     const body = (this.page.view as unknown as { body?: THREE.Object3D | null }).body;
-    if (body && body !== this.hero) { this.hero = body; body.traverse((o) => o.layers.enable(SHADOW)); skyLit(body, this.look.day); }
+    if (body && body !== this.hero) { this.hero = body; body.traverse((o) => o.layers.enable(SHADOW)); }
     this.light(0.04);
     this.look.day.far(this.page.renderer, this.heroAt, this.blocks, this.veils);
     this.trains?.((now - this.t0) / 1000);

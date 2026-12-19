@@ -7,7 +7,7 @@
 // frame), `at(p)` is a surface's own (a lamp deep in a well still glows while the roofs are in sun).
 import * as THREE from 'three/webgpu';
 import {
-  abs, atan, attribute, cameraPosition, clamp, dot, exp, float, length, max, min, mix, normalView, normalWorld, normalWorldGeometry, positionView, positionWorld, pow, smoothstep, step,
+  abs, atan, attribute, cameraPosition, clamp, dot, exp, float, length, max, min, mix, normalWorldGeometry, positionWorld, pow, smoothstep, step,
   texture, uniform, uv, vec2, vec3, vec4,
   floor, fract,
 } from './tsl';
@@ -549,28 +549,3 @@ export function applyLight(r: LightRig, y: number, ground: number, ease: number,
 }
 
 void abs;
-
-/** how much of the sky's colour a body takes at its edges, and how much of its own colour it keeps in shade */
-const RIM = 0.5, KEPT = 0.1;
-/**
- * Sky light on somebody: where a body turns away from the eye it takes a little of the sky, and it keeps a little of
- * its own colour where no sun is, so a dark coat in shade keeps its shape. Part of each material's shader, so it is
- * set before the body's first frame; a material it has seen is left alone.
- */
-export function skyLit(o: THREE.Object3D, day: Day): void {
-  const sky = mix(day.horizon, day.zenith, 0.55).mul(day.k.mul(0.85).add(0.15));
-  o.traverse((x) => {
-    const mesh = x as THREE.Mesh;
-    if (!mesh.isMesh) return;
-    for (const m of (Array.isArray(mesh.material) ? mesh.material : [mesh.material]) as any[]) {
-      if (!m?.isNodeMaterial || !m.lights || m.userData.skyLit) continue;
-      m.userData.skyLit = true;
-      // (most from above and from the sides: under a chin or a hem there is no sky)
-      const edge = float(1).sub(clamp(dot(normalView, positionView.normalize().negate()), 0, 1)), up = clamp(normalWorld.y.mul(0.5).add(0.75), 0.25, 1);
-      const rim = sky.mul(pow(edge, 3).mul(up).mul(RIM));
-      const own = m.colorNode ? m.colorNode.rgb.mul(sky).mul(KEPT) : sky.mul(0.012);
-      m.emissiveNode = m.emissiveNode ? m.emissiveNode.add(rim).add(own) : rim.add(own);
-      m.needsUpdate = true;
-    }
-  });
-}

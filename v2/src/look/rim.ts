@@ -115,8 +115,9 @@ export function rimTrains(kit: Kit, path: RimPath): { mesh: THREE.InstancedMesh;
   mesh.name = 'rim-trains';
   mesh.matrixAutoUpdate = false;
   mesh.frustumCulled = false;
+  // (as every instanced mesh of the kit is set up, so that it is drawn by a shader that is already built)
   mesh.castShadow = false;
-  mesh.receiveShadow = false;
+  mesh.receiveShadow = true;
   const p = new THREE.Vector3(), d = new THREE.Vector3(), m = new THREE.Matrix4();
   const move = (t: number): void => {
     for (let k = 0; k < RIM.trains; k++) for (let c = 0; c < RIM.cars; c++) {
