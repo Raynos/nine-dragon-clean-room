@@ -11,6 +11,7 @@ import { SIDES } from '../quests/sides';
 import type { Quest } from '../quests/types';
 import { MOMENT_FLAGS, wasCaught } from './moments';
 import { PURSE } from './rats';
+import { readGear } from './items';
 import { EDGE, newProgress, NEXT, TOP_LEVEL } from './progress';
 import { POCKET } from './shop';
 import { freshSave, START, type GameSave } from './state';
@@ -42,6 +43,8 @@ const num = (x: unknown, lo: number, hi: number, or: number): number => (typeof 
 const int = (x: unknown, lo: number, hi: number, or: number): number => Math.floor(num(x, lo, hi, or));
 const strings = (x: unknown): string[] => [...new Set(Array.isArray(x) ? x.filter((s): s is string => typeof s === 'string') : [])];
 
+/** no city reaches so far (m): the search for ground round a point beyond would never end */
+const FAR = 1e5;
 /** 'newer': a later build wrote it, so it is to be left alone. Null: nothing there that can be used. */
 export function read(raw: string | null): Loaded | 'newer' | null {
   if (!raw) return null;
@@ -55,6 +58,8 @@ export function read(raw: string | null): Loaded | 'newer' | null {
 
   const level = int(p.level, 1, TOP_LEVEL, fresh.level);
   save.progress = { level, xp: level >= TOP_LEVEL ? 0 : int(p.xp, 0, NEXT[level - 1] - 1, 0), coins: int(p.coins, 0, 99999, 0), edge: int(p.edge, 0, EDGE.price.length, 0), lining: int(p.lining, 0, 3, 0), buns: int(p.buns, 0, POCKET, 0) };
+
+  save.gear = readGear(s.gear);
 
   save.quests.done = strings(q.done).filter((id) => ALL.some((x) => x.id === id));
   const flags = new Set(strings(q.flags)), real = new Set<string>(), carry = new Set<string>();
@@ -84,7 +89,7 @@ export function read(raw: string | null): Loaded | 'newer' | null {
 
   save.lifts = strings(s.lifts);
   save.seconds = num(s.seconds, 0, 1e9, 0);
-  const name = typeof spot.on === 'string' ? spot.on : START, point = [at.x, at.y, at.z], whole = point.every((v) => typeof v === 'number' && Number.isFinite(v));
+  const name = typeof spot.on === 'string' ? spot.on : START, point = [at.x, at.y, at.z], whole = point.every((v) => typeof v === 'number' && Math.abs(v) < FAR);
   // a street that is gone: the heart of its District, if that still has one
   const heart = `${districtId(name)}:heart`;
   save.spot.on = known(name) ? name : heart in PLACES && known(heart) ? heart : START;

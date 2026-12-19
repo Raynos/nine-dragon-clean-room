@@ -5,11 +5,13 @@ import { RULES, WEAPONS, type WeaponId } from '../combat/data';
 import { keyName } from '../core/keys';
 import type { Item, Quest } from '../quests/types';
 import { deed, ICONS, picture, type DeedId, type PictureId } from '../ui/icons';
-import { addScreen, closeScreen } from '../ui/screen';
+import { addScreen, closeScreen, openScreen } from '../ui/screen';
 import { settings, settingsIn, type SettingsSheet } from '../ui/settings';
 import { skillsOf, type Skilled } from './desk-hud';
 import type { Game } from './game';
+import { byId, card, gridSheet, slotsSheet, sorted } from './bag';
 import type { Pane } from './portrait';
+import { newGear, wornOf, type Gear } from './items';
 import { EDGE, NEXT, TOP_LEVEL, type ProgressSave } from './progress';
 import { LINING, POCKET } from './shop';
 import { STORY, wages } from './story';
@@ -35,24 +37,24 @@ const ARMS: Record<WeaponId, { what: string; keys: () => string; thumb: string }
   butterfly: { what: 'Short and very fast. A heavy strike slips past a foe and cuts from behind.', keys: () => `${keyName(settings.keys.nextMelee)} changes blades`, thumb: 'The swap button changes blades' },
 };
 const ORDER: readonly WeaponId[] = ['jian', 'crossbow', 'butterfly'];
-const tierOf = (p: ProgressSave): number => expectedTier(p.level) + p.edge * EDGE.tier;
+const tierOf = (p: ProgressSave, worn: number): number => expectedTier(p.level) + p.edge * EDGE.tier + worn;
 /** what one plain blow of it takes off a foe, about */
-const blow = (id: WeaponId, p: ProgressSave): number => Math.round(WEAPONS[id].base * tierMul(tierOf(p)) * levelScale(p.level));
+const blow = (id: WeaponId, p: ProgressSave, gear: Gear): number => { const w = wornOf(gear, p.level); return Math.round(WEAPONS[id].base * tierMul(tierOf(p, id === 'crossbow' ? w.bow : w.blade)) * levelScale(p.level)); };
 /** what a level gives, in words */
 export const gives = (level: number): string => {
   const arm = ORDER.find((id) => WEAPONS[id].unlock === level), health = level > 1 ? `+${heroHp(level) - heroHp(level - 1)} health, harder cuts` : '';
   return [arm ? `<b>${WEAPONS[arm].name}</b>` : '', health].filter(Boolean).join('<br>');
 };
 
-export function characterSheet(p: ProgressSave, drawn: WeaponId, thumbs: boolean): string {
+export function characterSheet(p: ProgressSave, drawn: WeaponId, thumbs: boolean, gear: Gear = newGear()): string {
   const need = NEXT[p.level - 1], share = need ? Math.round((100 * p.xp) / need) : 100;
   const levels = Array.from({ length: TOP_LEVEL }, (_, i) => i + 1).map((n) => `<li class="${n <= p.level ? 'got' : n === p.level + 1 ? 'next' : ''}"><i>${n}</i><span>${gives(n)}</span></li>`).join('');
   const arms = ORDER.map((id) => {
     const w = WEAPONS[id], got = w.unlock <= p.level;
-    return `<li class="${got ? '' : 'later'}">${picture(id)}<div><h4>${w.name} <b lang="zh-Hant">${w.zh}</b></h4><p>${ARMS[id].what}</p><small>${got ? `${id === 'crossbow' ? 'A bolt' : 'A cut'} takes ${blow(id, p)}. ${thumbs ? ARMS[id].thumb : ARMS[id].keys()}.` : `Yours at level ${w.unlock}`}</small></div>${id === drawn ? '<em>In hand</em>' : ''}</li>`;
+    return `<li class="${got ? '' : 'later'}">${picture(id)}<div><h4>${w.name} <b lang="zh-Hant">${w.zh}</b></h4><p>${ARMS[id].what}</p><small>${got ? `${id === 'crossbow' ? 'A bolt' : 'A cut'} takes ${blow(id, p, gear)}. ${thumbs ? ARMS[id].thumb : ARMS[id].keys()}.` : `Yours at level ${w.unlock}`}</small></div>${id === drawn ? '<em>In hand</em>' : ''}</li>`;
   }).join('');
   return `<section class="who"><div class="level"><b>Level ${p.level}</b><span>${need ? `${p.xp} of ${need} XP to level ${p.level + 1}` : 'The top, for now'}</span></div><div class="xp"><i style="width:${share}%"></i></div>
-      <dl><div><dt>Health</dt><dd>${heroHp(p.level) + p.lining * LINING}</dd></div><div><dt>Blade</dt><dd>${p.edge ? `Edge ${p.edge}` : 'Plain'}</dd></div><div><dt>Coins</dt><dd>${p.coins}</dd></div></dl></section>
+      <dl><div><dt>Health</dt><dd>${heroHp(p.level) + p.lining * LINING + wornOf(gear, p.level).health}</dd></div><div><dt>A cut</dt><dd>${blow('jian', p, gear)}</dd></div><div><dt>Coins</dt><dd>${p.coins}</dd></div></dl></section>
     <section><h3>Weapons</h3><ul class="arms">${arms}</ul></section>
     <section><h3>What each level gives</h3><ol class="ranks">${levels}</ol></section>`;
 }
@@ -71,8 +73,8 @@ const parcel = (g: Game): PictureId | null => {
   if (!done.includes('the-plumb-line') && (on['the-plumb-line'] ?? 0) < 2) return 'parcel';
   return done.includes('the-plumb-line') && !done.includes('everyone-looks-up') && (on['everyone-looks-up'] ?? 0) < 4 ? 'line' : null;
 };
-export function bagSheet(g: Game): string {
-  const p = g.progress.save, post = parcel(g);
+export function bagSheet(g: Game, picked: number | null = null): string {
+  const p = g.progress.save, { gear } = g.save, post = parcel(g), on = byId(gear, picked);
   const slot = (pic: PictureId, name: string, what: string, count = ''): string => `<li>${picture(pic)}<div><h4>${name}${count ? ` <b>${count}</b>` : ''}</h4><p>${what}</p></div></li>`;
   const carried = [
     ...(post === 'parcel' ? [slot('parcel', 'A parcel', 'For Chief Engineer Ma. By hand.')] : post ? [slot('line', 'Ma’s plumb line', 'Hang it over the rim of the square.')] : []),
@@ -82,9 +84,11 @@ export function bagSheet(g: Game): string {
     p.lining ? slot('lining', 'Quilted lining', `Sewn into your coat: +${p.lining * LINING} health.`) : '',
     p.buns ? slot('bun', 'Hot bun', 'If you fall in a fight, it gets you up where you are.', `${p.buns} of ${POCKET}`) : '',
   ].filter(Boolean);
-  return `<section class="purse">${picture('coins')}<div><b>${coins(p.coins)}</b><span>Auntie Seven sells things at her tea stall in Dragon Gate Square.</span></div></section>
-    <section><h3>To deliver</h3>${carried.length ? `<ul class="things">${carried.join('')}</ul>` : '<p>Nothing. Both hands are free.</p>'}</section>
-    <section><h3>Your own</h3>${own.length ? `<ul class="things">${own.join('')}</ul>` : '<p>Nothing yet but the coat, the hat and the hook.</p>'}</section>`;
+  return `<div class="stand" aria-label="The Courier. Drag to turn them"></div>${slotsSheet(gear, p.level)}
+    <div class="pack"><header class="purse"><span>${picture('coins')}<b>${coins(p.coins)}</b></span>${gear.parts ? `<span>${picture('parts')}<b>${gear.parts} parts</b></span>` : ''}</header>
+      ${gear.bag.length ? gridSheet(gear, p.level, picked) : '<p class="empty">Nothing found yet. What a foe leaves behind goes in here, and what is better than yours has an arrow up.</p>'}
+      ${carried.length ? `<section><h3>To deliver</h3><ul class="things">${carried.join('')}</ul></section>` : ''}${own.length ? `<section><h3>Your own</h3><ul class="things">${own.join('')}</ul></section>` : ''}</div>
+    <div class="side">${on ? card(on, gear, p.level, gear.bag.includes(on) ? '<button class="main" data-do="wear">Wear it</button>' : '<button class="main" disabled>You wear it</button>') : ''}</div>`;
 }
 
 // ---------------------------------------------------------------- what they can do
@@ -125,21 +129,51 @@ export function logSheet(g: Game): string {
 
 // ---------------------------------------------------------------- into the frame
 export function gameScreens(g: Game, desk: Desk): void {
+  /** the thing the bag's card is about */
+  let look: number | null = null;
+  /** the Courier stands in the middle of the page, and a finger or the mouse turns them round */
+  const standing = (body: HTMLElement): void => {
+    const stand = body.querySelector<HTMLElement>('.stand')!;
+    let x: number | null = null;
+    stand.addEventListener('pointerdown', (e) => { x = e.clientX; stand.setPointerCapture?.(e.pointerId); });
+    stand.addEventListener('pointermove', (e) => { if (x !== null) { desk.turn((e.clientX - x) * 0.011); x = e.clientX; } });
+    for (const end of ['pointerup', 'pointercancel'] as const) stand.addEventListener(end, () => { x = null; });
+    desk.stand(() => stand.getBoundingClientRect());
+  };
+  const turned = (e: KeyboardEvent): boolean => { const by = e.code === 'ArrowLeft' ? -1 : e.code === 'ArrowRight' ? 1 : 0; if (by) desk.turn(by * 0.2); return !!by; };
   addScreen({
     id: 'character', name: 'Courier', zh: '信差', icon: ICONS.character, key: 'character',
     open(body) {
-      body.innerHTML = `<div class="stand" aria-label="The Courier. Drag to turn them"></div><div class="facts">${characterSheet(g.progress.save, g.fight.fighter.weapon.id, touch())}</div>`;
-      const stand = body.querySelector<HTMLElement>('.stand')!;
-      let x: number | null = null;
-      stand.addEventListener('pointerdown', (e) => { x = e.clientX; stand.setPointerCapture?.(e.pointerId); });
-      stand.addEventListener('pointermove', (e) => { if (x !== null) { desk.turn((e.clientX - x) * 0.011); x = e.clientX; } });
-      for (const end of ['pointerup', 'pointercancel'] as const) stand.addEventListener(end, () => { x = null; });
-      desk.stand(() => stand.getBoundingClientRect());
+      body.classList.add('world');
+      body.innerHTML = `<div class="stand" aria-label="The Courier. Drag to turn them"></div>${slotsSheet(g.save.gear, g.progress.save.level)}<div class="facts">${characterSheet(g.progress.save, g.fight.fighter.weapon.id, touch(), g.save.gear)}</div>`;
+      body.querySelector('.slots')!.addEventListener('click', (e) => { const b = (e.target as Element).closest<HTMLElement>('[data-thing]'); if (b) { look = Number(b.dataset.thing); openScreen('bag'); } });
+      standing(body);
     },
     close() { desk.stand(null); },
-    press(e) { const by = e.code === 'ArrowLeft' ? -1 : e.code === 'ArrowRight' ? 1 : 0; if (by) desk.turn(by * 0.2); return !!by; },
+    press: turned,
   });
-  addScreen({ id: 'bag', name: 'Bag', zh: '行囊', icon: ICONS.bag, key: 'bag', open(body) { body.innerHTML = bagSheet(g); } });
+  addScreen({
+    id: 'bag', name: 'Bag', zh: '行囊', icon: ICONS.bag, key: 'bag',
+    open(body) {
+      body.classList.add('world');
+      look ??= sorted(g.save.gear, g.progress.save.level)[0]?.id ?? null;
+      const draw = (): void => { const top = body.querySelector('.pack')?.scrollTop ?? 0; body.innerHTML = bagSheet(g, look); body.querySelector('.pack')!.scrollTop = top; standing(body); };
+      const wear = (id: number): void => { if (g.wear(id)) draw(); };
+      draw();
+      // (a second tap on the same thing puts it on, as in every other bag there is)
+      body.addEventListener('click', (e) => {
+        const t = (e.target as Element).closest<HTMLElement>('button');
+        if (t?.dataset.do === 'wear' && look !== null) { wear(look); return; }
+        if (!t?.dataset.thing) return;
+        const id = Number(t.dataset.thing);
+        if (id === look) { wear(id); return; }
+        look = id; draw();
+        if (!touch()) body.querySelector<HTMLElement>(`[data-thing="${id}"]`)?.focus();
+      });
+    },
+    close() { look = null; desk.stand(null); },
+    press: turned,
+  });
   addScreen({
     id: 'log', name: 'Log', zh: '日誌', icon: ICONS.log, key: 'log',
     open(body) {

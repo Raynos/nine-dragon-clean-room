@@ -36,7 +36,7 @@ describe('the first ten minutes', () => {
 
   it('sell nothing that does nothing', async () => {
     const g = (await begin('one')).game, p = g.progress.save, hp = g.fight.fighter.maxHp;
-    g.shop = { who: 'seven', name: 'Auntie Seven', wares: ['edge', 'lining', 'bun'] };
+    g.shop = { who: 'seven', name: 'Auntie Seven', wares: ['edge', 'lining', 'bun'], stock: null };
     expect(g.buy('lining')).toBe(false);
     p.coins = 500;
     for (const id of ['edge', 'lining', 'bun'] as const) { const said = WARES[id].then(p), cost = WARES[id].price(p)!, had = p.coins; expect(g.buy(id)).toBe(true); expect(WARES[id].now(p)).toBe(said); expect(p.coins).toBe(had - cost); }

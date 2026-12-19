@@ -64,6 +64,8 @@ import type { Rat } from './rats';
 import { WayView } from './way-view';
 import { SOUNDS } from '../town/life';
 import { LiftView } from './lift';
+import { LootView } from './loot-view';
+import { better } from './items';
 import { FolkView, GrowView } from './show';
 import { Portrait } from './portrait';
 import { gameScreens } from './screens';
@@ -134,6 +136,7 @@ export class Play {
   private readonly body: CourierBody;
   private readonly scenes: CityScenes;
   private readonly grow: GrowView;
+  private readonly loot: LootView;
   private readonly moments: MomentView;
   private readonly rats: RatView;
   private readonly way: WayView;
@@ -166,6 +169,9 @@ export class Play {
     view.onPose = (m, feet, _shown, k) => { dress?.walked(feet, m.grounded); const lens = this.seen!, acted = this.scenes.draw(this.dt, this.k, feet, lens); this.stands(feet, acted, k); };
     this.scenes = new CityScenes({ game: this.game, scene, place: s.place, hero, cam, rides: s.rides, sound: s.sound, dress, phone });
     this.grow = new GrowView(scene);
+    // (one sound for a handful, not one for each coin)
+    let rang = -1;
+    this.loot = new LootView(scene, () => { if (this.game.time - rang > 0.12) { rang = this.game.time; s.sound.audio.play('cash', { volume: 0.35, pitch: 1.2 }); } });
     this.moments = new MomentView(scene, this.game, phone, (x, z, y) => { const h = s.place.phys.cast(x, y + 1.2, z, 0, -1, 0, 4, G_WORLD); return h ? y + 1.2 - h.t : y; });
     this.rats = new RatView(scene, this.game); this.way = new WayView(scene, this.game, phone);
     this.lift = new LiftView(scene, this.game, (cue, pos) => { s.sound.audio.play(cue as 'lift', { pos, volume: cue === 'lift' ? 1 : 1.3, pitch: cue === 'gong' ? 0.55 : 0.8 }); if (cue === 'hit_metal') s.town?.notice(pos, 45); if (cue !== 'lift') cam.shake(cue === 'gong' ? 0.55 : 0.3); });
@@ -203,6 +209,15 @@ export class Play {
       }
       if (e.type === 'quest_done') { audio.play('quest_done'); this.hud.banner(e.quest.name, 'Done'); if (e.quest.main) this.hud.finished = true; }
       if (e.type === 'step_done') audio.play('quest_step');
+      if (e.type === 'loot') {
+        const h = s.place.phys.cast(e.at.x, e.at.y + 1, e.at.z, 0, -1, 0, 5, G_WORLD);
+        this.loot.fall(e.at, h ? e.at.y + 1 - h.t : e.at.y, e.coins, e.parts, e.item);
+        // (only what is worth stopping for is said: something better than what is on)
+        const { item } = e;
+        if (item && !e.full && better(item, this.game.save.gear, this.game.progress.save.level) > 0) this.hud.found(item);
+      }
+      if (e.type === 'worn') { audio.play('weapon_swap'); this.dirty = true; }
+      if (e.type === 'sold') { audio.play('cash'); this.dirty = true; }
       if (e.type === 'bought') { audio.play('cash'); this.game.say(`${e.name}: yours`, 2); }
     });
   }
@@ -376,7 +391,7 @@ export class Play {
     this.fightView.draw(dt, cam);
     this.lift.draw(this.game.time);
     this.folk.draw(cam.eye, this.s.hero, this.posing);
-    this.grow.draw(this.paused ? 0 : dt, this.s.hero.pos);
+    this.grow.draw(this.paused ? 0 : dt, this.s.hero.pos); this.loot.draw(this.paused ? 0 : dt, this.s.hero.pos);
     this.moments.draw(this.paused ? 0 : dt, this.s.hero);
     this.rats.draw((1 - this.k) * M.tick);
     this.evening(this.paused ? 0 : dt);
@@ -394,5 +409,5 @@ export class Play {
   private readonly warmUp: WarmUp;
   /** the foes that are people have their bodies: the title waits for this as it does for the street's people */
   get peopled(): boolean { return this.fightView.people?.there ?? true; }
-  thumbs(): ThumbKit { const kit = this.kit.now(); document.body.classList.toggle('armed', kit.shown.length > 5); return kit; }
+  thumbs(): ThumbKit { return this.kit.now(); }
 }

@@ -2,7 +2,7 @@
    steel, lines of cinnabar and brass, neon for what is ready (docs/v2/DEAD-DROP.md). The colours and fonts are here for
    the HUD (skin.css), the screens, the settings. */
 :root {
-  --glass: #0d1316d9; --glass-2: #182126f0; --sheet: #11181c; --sheet-2: #1d272c; --steel: #66747a; --steel-2: #36434a; --cinnabar: #e0432c; --gilt: #ffc65c; --neon: #5ef2d6; --text: #f1ece0; --dim: #b3bdbe;
+  --glass: #0d1316d9; --glass-2: #182126f0; --sheet: #11181c; --sheet-2: #1d272c; --steel: #66747a; --steel-2: #36434a; --cinnabar: #e0432c; --gilt: #ffc65c; --neon: #35f0e0; --text: #f1ece0; --dim: #b3bdbe;
   --plate: linear-gradient(#212c31f0, #0d1316f0);
   --face: system-ui, sans-serif; --cond: "Avenir Next Condensed", "DIN Alternate", Bahnschrift, "Roboto Condensed", "Arial Narrow", system-ui, sans-serif; --han: "Noto Serif TC", "Songti TC", STSong, "Noto Serif CJK TC", serif;
   /* a square with its corners cut off */
@@ -32,9 +32,12 @@
   #screen nav { flex-direction: column; justify-content: center; gap: 4px; padding: var(--safe-top) 0 var(--safe-bottom) var(--safe-left); border-top: 0; border-right: 1px solid var(--steel-2); background: linear-gradient(90deg, #1d272c, #0d1316); }
   #screen nav button { flex: 0 1 66px; } #screen .body { padding-left: 16px; padding-bottom: calc(var(--safe-bottom) + 16px); }
 }
+/* a desk: the tabs along the top, over the street */
 @media (min-width: 1100px) and (min-height: 700px) {
-  #screen { --tab: 104px; --bar: 60px; } #screen h2 { font-size: 27px; } #screen h2 b { font-size: 28px; }
-  #screen nav button { flex-basis: 84px; font-size: 15px; gap: 5px; } #screen nav svg { width: 30px; height: 30px; }
+  #screen[open] { grid-template: "tabs" 78px "body" minmax(0, 1fr) / minmax(0, 1fr); } #screen h2 { display: none; }
+  #screen > header { position: absolute; z-index: 2; right: 14px; top: 15px; padding: 0; background: none; border: 0; } #screen .shut { background: var(--plate); border: 1px solid #c99a44; }
+  #screen nav { flex-direction: row; align-items: stretch; justify-content: center; gap: 0; width: fit-content; height: 54px; margin: 14px auto 0; padding: 0; background: var(--plate); border: 1px solid #c99a44; } #screen nav button { flex: 0 0 150px; flex-direction: row; gap: 10px; font-size: 19px; border-left: 1px solid var(--steel-2); } #screen nav button:first-child { border: 0; }
+  #screen nav kbd { position: static; } #screen nav svg { width: 24px; height: 24px; } #screen nav [aria-selected=true] { color: #eafffb; background: linear-gradient(#17424299, #0c2a2ccc); box-shadow: inset 0 0 0 2px var(--neon), 0 0 16px #35f0e066; }
 }
 @media (prefers-reduced-motion: reduce) { #screen[open] { animation: none; } }
 

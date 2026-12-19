@@ -4,6 +4,7 @@
 //
 // Responsive first: a press made too early waits (RULES.buffer), a dodge cancels nearly anything, a jump
 // anything after the blow, and a swing turns to a foe near the stick by itself.
+import { BARE, type Worn } from '../game/items';
 import type { Controls, Look, Mover, MoveAction } from '../actors/mover';
 import type { Anchor, Vec } from '../core/hook';
 import type { Action } from '../core/input';
@@ -270,10 +271,11 @@ export class Fighter {
   /** every blow of the hero's goes through here: damage, hit-stop, the confirmation */
   land(f: Foe, b: { weapon: Hit['weapon']; move: string; base: number; mul: number; poise: number; knock: number; heavy: boolean; stop: number; dx: number; dz: number; at: Vec; drop?: boolean }): Hit {
     const fight = this.fight, front = Math.abs(angDiff(f.facing, Math.atan2(-b.dx, -b.dz)));
-    const behind = front > rad(120) && f.st !== 'down' && f.st !== 'fallen' && !b.drop, crit = fight.rng.chance(RULES.critChance);
-    const amount = heroHit({ heroLevel: this.level, foeLevel: f.level, tier: this.tier, base: b.base, mul: b.mul, behind, crit, roll: fight.rng.next() });
+    const behind = front > rad(120) && f.st !== 'down' && f.st !== 'fallen' && !b.drop, { worn } = this, crit = fight.rng.chance(RULES.critChance + worn.luck);
+    const amount = heroHit({ heroLevel: this.level, foeLevel: f.level, tier: this.tier + (b.weapon === 'crossbow' ? worn.bow : worn.blade), base: b.base, mul: b.mul, behind, crit, roll: fight.rng.next() });
     const r = f.hit({ amount, poise: b.poise, knock: b.knock, heavy: b.heavy, dx: b.dx, dz: b.dz, drop: b.drop, bolt: b.weapon === 'crossbow' });
     const hit: Hit = { foe: f, weapon: b.weapon, move: b.move, amount: r.amount, crit, behind, blocked: r.blocked, killed: r.killed, at: b.at, stop: r.blocked ? 2 : Math.min(RULES.stopMax, b.stop + (r.killed ? RULES.stopKill : 0)) };
+    if (worn.breath && !r.blocked) this.hero.stamina = Math.min(M.staminaMax, this.hero.stamina + worn.breath);
     fight.freeze(hit.stop);
     fight.emit({ type: 'hit', hit });
     this.quiet = 0;
@@ -475,6 +477,8 @@ export class Fighter {
   /** a level gained, or a blade honed: more of everything, and a level closes every wound */
   /** health over what the level gives: what is sewn into the coat */
   extra = 0;
+  /** what they wear is worth (game/items.ts) */
+  worn: Readonly<Worn> = BARE;
   grow(level: number, tier: number, extra = this.extra): void {
     const up = level > this.level || extra > this.extra;
     this.level = level; this.tier = tier; this.extra = extra; this.maxHp = heroHp(level) + extra;

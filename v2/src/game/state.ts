@@ -3,6 +3,7 @@ import type { Vec } from '../core/hook';
 import { noQuests, type QuestSave } from '../quests/log';
 import { MAIN } from '../quests/main';
 import type { Goal } from '../quests/types';
+import { newGear, type Gear } from './items';
 import { newProgress, type ProgressSave } from './progress';
 import { SIDES } from '../quests/sides';
 import type { Quest } from '../quests/types';
@@ -12,6 +13,7 @@ import { handCity, pointOf } from './where';
 export const START = 'dragon-gate-square:way-in';
 export interface GameSave {
   progress: ProgressSave;
+  gear: Gear;
   quests: QuestSave;
   /** the last calm ground, and the street or place it belongs to: the plan may have moved under the numbers */
   spot: { at: Vec; on: string };
@@ -19,7 +21,7 @@ export interface GameSave {
   lifts: string[];
   seconds: number;
 }
-export const freshSave = (): GameSave => ({ progress: newProgress(), quests: noQuests(), spot: { at: pointOf(START), on: START }, lifts: [], seconds: 0 });
+export const freshSave = (): GameSave => ({ progress: newProgress(), gear: newGear(), quests: noQuests(), spot: { at: pointOf(START), on: START }, lifts: [], seconds: 0 });
 
 /** where a goal is, if it is a place and not a person */
 const goalAt = (g: Goal): string | null => (g.do === 'go' || g.do === 'use' || g.do === 'look' ? g.at : g.do === 'carry' || g.do === 'ride' ? g.to : g.do === 'height' ? g.as : g.do === 'fight' ? g.den : g.do === 'scene' ? g.at ?? null : null);

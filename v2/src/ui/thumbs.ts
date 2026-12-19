@@ -46,17 +46,17 @@ export function thumbLayout(w: number, h: number, safe: Insets, left = false): T
   }
   const tall = w < h, right = w - safe.right, bottom = h - safe.bottom;
   // a small phone gets small buttons (the least is still over Apple's 44 px)
-  const k = Math.min(1, Math.min(w, h) / 380), at = (dx: number, dy: number, r: number): Disc => ({ x: right - dx * k, y: bottom - dy * k, r: r * k });
+  const k = Math.min(1, Math.min(w, h) / 380), small = w < 380, at = (dx: number, dy: number, r: number): Disc => ({ x: right - dx * k, y: bottom - dy * k, r: r * k });
   return {
     stickZone: { x0: 0, x1: w * (tall ? 0.5 : 0.42), y0: h * (tall ? 0.42 : 0.25) }, left,
     rest: { x: safe.left + (tall ? Math.min(88, w * 0.228) : 96), y: bottom - (tall ? 104 : 92), r: STICK_R },
     buttons: {
       // a blade's button and a bow's are never out together, so they share a place, and so do the parry and the sights
-      attack: at(60, 62, 46), fire: at(60, 62, 46),
-      // the first ring: what is done without looking
-      dodge: at(150, 62, 30), jump: at(121, 127, 30), grapple: at(58, 154, 30),
-      // the second: what comes with the levels. On its side a phone has no room up there, and more beside
-      aim: at(180, 120, 26.5), holster: at(54, 214, 26.5), nextMelee: tall ? at(54, 270.5, 26.5) : at(226, 172, 26.5),
+      attack: at(64, 92, 46), fire: at(64, 92, 46),
+      // an arc round it, from the hand up: what is done without looking
+      dodge: at(155, 59, 30), aim: at(157, 119.5, 28), jump: at(122.5, 170, 30), grapple: at(63, 189, 30),
+      // and past the arc what is wanted once in a fight. On its side a phone has no room up there, and more beside
+      holster: tall ? at(52, 247, 26.5) : at(214, 133, 26.5), nextMelee: tall && small ? at(52, 306, 26.5) : at(186, 183, 26.5),
     },
   };
 }
