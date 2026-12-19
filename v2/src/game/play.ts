@@ -134,6 +134,7 @@ export class Play {
     // the real Courier, dressed city or grey
     const { view, dress, phone } = s, tier = phone ? 'heroPhone' : 'hero', body = dress?.body ?? create({}, 1, tier, { head: headFor({ params: {}, seed: 1, tier, outfit: COURIER_OUTFIT }) });
     if (!dress) view.setBody(body.group);
+    this.fightView.sword = body.sword;
     const { teller } = s.sound;
     this.body = new CourierBody(body, hero, fight, s.rides, () => this.game.passing.look, () => {
       const b = this.game.box, w = b?.now, p = b?.who && w ? this.game.folk.of(b.who) : null;
@@ -273,7 +274,7 @@ export class Play {
     this.fightView.draw(dt, cam);
     this.lift.draw(this.game.time);
     this.folk.draw(cam.eye, this.s.hero);
-    this.grow.draw(this.paused ? 0 : dt, this.s.hero.pos);
+    this.grow.draw(this.paused ? 0 : dt, this.s.hero.pos, cam.look.yaw);
     this.moments.draw(this.paused ? 0 : dt, this.s.hero);
   }
   /** with the camera where the picture was taken */

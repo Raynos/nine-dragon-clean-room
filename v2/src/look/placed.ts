@@ -210,6 +210,8 @@ export function setPiece(look: Look, chunk: KitChunk, m: PlaceMark, parts: reado
 export class PlaceLook {
   readonly body: Body | null;
   stats = { draws: 0, tris: 0 };
+  /** 0..1, set by whoever shows the Courier close (a character screen): people are lit by the sky as on a day in shade, however deep the place. A number: no shader is built. */
+  portrait = 0;
   count = { parts: 0, bays: 0, marks: 0, triangles: 0, draws: 0, far: 0, ms: 0 };
   /** where the time before play went, in ms, by step */
   times: Record<string, number> = {};
@@ -447,7 +449,7 @@ export class PlaceLook {
 
   private light(ease: number): void {
     const { look, page } = this;
-    applyLight({ day: look.day, sun: page.view.sun, fill: page.view.fill, sunFrom: page.view.sunFrom, scene: page.view.scene, post: look.post, envIntensity: look.envIntensity, phone: page.tier.name === 'phone' }, this.heroAt.y, this.groundY, ease, this.dayHeld);
+    applyLight({ day: look.day, sun: page.view.sun, fill: page.view.fill, sunFrom: page.view.sunFrom, scene: page.view.scene, post: look.post, envIntensity: look.envIntensity, phone: page.tier.name === 'phone', lift: this.portrait }, this.heroAt.y, this.groundY, ease, this.dayHeld);
     look.lamps.out = look.day.k.value > 0.985;
   }
 

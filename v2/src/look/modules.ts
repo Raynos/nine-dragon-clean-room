@@ -466,10 +466,11 @@ export function registerModules(kit: Kit): void {
     },
     lod: (_t, v) => {
       const r = rng(907 + v * 31), g = new Geo();
-      g.hex(LEAVES[0]).surf(S.foliage).blob(0.42, r.range(-0.3, 0.3), 0.1, -0.1, 5, 3, 0.8, 0.2, r());
+      const cx = r.range(-0.3, 0.3);
+      g.hex(LEAVES[0]).surf(S.foliage).blob(0.42, cx, 0.1, -0.1, 5, 3, 0.8, 0.2, r());
       // (what falls is leaves, not a lump: from near, a lump of four sides is a green crystal)
-      g.hex(LEAVES[1]).leaves(0.46, 0, 0.1, -0.04, 4, 0.36, 0.8, 0.3 + v, 2);
-      g.hex(v ? 0xc2186a : LEAVES[2]).leaves(0.4, r.range(-0.2, 0.2), -0.42, 0.14, 4, 0.34, v ? 1.0 : 1.3, 0.6 + v, 2);
+      g.hex(LEAVES[1]).leaves(0.34, cx, 0.1, -0.06, 5, 0.3, 0.8, 0.3 + v, 2);
+      g.hex(v ? 0xc2186a : LEAVES[2]).leaves(0.26, cx + r.range(-0.1, 0.1), -0.3, 0.12, 5, 0.3, v ? 1.2 : 1.6, 0.6 + v, 2);
       return [{ geo: g, small: true }];
     },
   });
@@ -812,8 +813,8 @@ export function registerModules(kit: Kit): void {
       g.hex(C.pot).surf(S.concrete);
       g.cyl(0.2, 0.26, 0.36, 9, 0, 0, 0, 'y', false);
       g.hex(C.leaf).surf(S.foliage);
-      g.hex(0x1a3418).blob(0.3, 0, 0.72, 0, 7, 4, 1.15, 0.2, 0.31 + v);
-      g.hex(C.leaf).leaves(0.36, r.range(-0.04, 0.04), 0.74, 0, 16, 0.3, 1.2, 0.17 + v * 0.4, 3);
+      g.hex(0x1a3418).blob(0.31, 0, 0.72, 0, 8, 5, 1.15, 0.2, 0.31 + v);
+      g.hex(C.leaf).leaves(0.25, r.range(-0.04, 0.04), 0.74, 0, 18, 0.26, 1.2, 0.17 + v * 0.4, 3);
       return [{ geo: g, small: true }];
     },
     // seen from the street below: the pot, a dark heart and a dozen leaves
@@ -822,8 +823,8 @@ export function registerModules(kit: Kit): void {
       g.hex(C.pot).surf(S.concrete);
       g.cyl(0.2, 0.26, 0.36, 5, 0, 0, 0, 'y', false);
       g.hex(C.leaf).surf(S.foliage);
-      g.hex(0x1a3418).blob(0.28, 0, 0.72, 0, 5, 3, 1.15, 0.2, 0.31 + v);
-      g.hex(C.leaf).leaves(0.34, v ? 0.04 : -0.04, 0.74, 0, 6, 0.32, 1.2, 0.17 + v * 0.4, 2);
+      g.hex(0x1a3418).blob(0.3, 0, 0.72, 0, 5, 3, 1.15, 0.2, 0.31 + v);
+      g.hex(C.leaf).leaves(0.24, v ? 0.04 : -0.04, 0.74, 0, 9, 0.26, 1.2, 0.17 + v * 0.4, 2);
       return [{ geo: g, small: true }];
     },
   });

@@ -205,9 +205,9 @@ export function dressInto(look: Look, input: PlaceInput, o: { seed?: number; fla
   const ware = (p: PlacePart): 'counter' | 'crate' | 'bench' | 'goods' | 'packed' | null => {
     if (p.rot || p.drum) return null;
     if (p.shade === 'wood') return woodKind(...dims(p));
-    if (!p.soft || p.hy < 0.07 || p.hy > 0.36 || Math.max(p.hx, p.hz) > 0.62 || Math.min(p.hx, p.hz) < 0.1) return null;
+    if (!p.soft || p.hy < 0.07 || p.hy > 0.36 || Math.max(p.hx, p.hz) > 0.95 || Math.min(p.hx, p.hz) < 0.1) return null;
     const foot = p.y - p.hy;
-    if (tops.some((c) => Math.abs(foot - c.y - c.hy) < 0.08 && Math.abs(p.x - c.x) < c.hx + 0.05 && Math.abs(p.z - c.z) < c.hz + 0.05)) return 'goods';
+    if (Math.max(p.hx, p.hz) <= 0.62 && tops.some((c) => Math.abs(foot - c.y - c.hy) < 0.08 && Math.abs(p.x - c.x) < c.hx + 0.05 && Math.abs(p.z - c.z) < c.hz + 0.05)) return 'goods';
     if (heaps.some((c) => Math.abs(p.x - c.x) < c.hx + 0.06 && Math.abs(p.z - c.z) < c.hz + 0.06 && foot > c.y - c.hy - 0.06 && p.y + p.hy < c.y + c.hy + 0.6)) return 'packed';
     return null;
   };
@@ -263,24 +263,29 @@ export function dressInto(look: Look, input: PlaceInput, o: { seed?: number; fla
       const lo = Math.max(0.08, Math.min(p.hx, p.hz)), n = Math.max(1, Math.min(6, Math.round(Math.max(p.hx, p.hz) / lo / 1.3))), sy = Math.min(1.5, p.hy / lo), sd = each(p), ax = p.hx >= p.hz;
       for (let i = 0; i < n; i++) {
         const u = n > 1 ? ((i + 0.5) / n * 2 - 1) * (Math.max(p.hx, p.hz) - lo * 0.4) : 0, x = ax ? u : 0, z = ax ? 0 : u;
-        g.color(c[0] * 0.5, c[1] * 0.5, c[2] * 0.5).blob(lo * 0.8, x, 0, z, phone ? 5 : 7, phone ? 3 : 4, sy, 0.18, sd + i);
-        g.color(c[0], c[1], c[2]).leaves(lo * 0.92, x, 0, z, phone ? 7 : 14, Math.min(0.42, Math.max(0.12, lo * 0.7)), sy, sd + i * 0.37, phone ? 2 : 3);
+        g.color(c[0] * 0.5, c[1] * 0.5, c[2] * 0.5).blob(lo * 0.86, x, 0, z, phone ? 5 : 7, phone ? 3 : 4, sy, 0.18, sd + i);
+        g.color(c[0], c[1], c[2]).leaves(lo * 0.7, x, 0, z, phone ? 9 : 16, Math.min(0.36, Math.max(0.1, lo * 0.6)), sy, sd + i * 0.37, phone ? 2 : 3);
       }
     } else if (boxLamp(p, mk)) {
-      const lit = BOX_LAMP[p.shade], t = Math.max(0.025, Math.min(p.hx, p.hz) * 0.13), dark = p.y < LAMP_LIT;
+      const lit = BOX_LAMP[p.shade], t = Math.max(0.035, Math.min(p.hx, p.hz) * 0.16), dark = p.y < LAMP_LIT;
       // the paper: lit where the Build drew a light, and where the city is dark; else yellow or red paper in the sun
       if (lit && (dark || p.shade !== 'gold')) g.color(lit[0], lit[1], lit[2]).surf(S.emissive);
       else if (p.shade === 'gold') g.color(0.78, 0.56, 0.16).surf(S.paper);
       else g.color(0.62, 0.09, 0.05).surf(S.paper);
-      g.box(p.hx * 2 - t * 1.3, p.hy * 2 - t * 2, p.hz * 2 - t * 1.3);
+      g.box(p.hx * 2 - t * 1.6, p.hy * 2 - t * 2, p.hz * 2 - t * 1.6);
       // the frame: a post at each corner, a rim at head and foot, a bar across each pane
       if (p.shade === 'red') g.color(0.5, 0.36, 0.1).surf(S.gold); else g.color(0.2, 0.05, 0.035).surf(S.lacquer);
       for (const sx of [-1, 1]) for (const sz of [-1, 1]) g.box(t, p.hy * 2, t, sx * (p.hx - t / 2), 0, sz * (p.hz - t / 2), PY | NY);
       g.box(p.hx * 2 + t, t, p.hz * 2 + t, 0, p.hy - t / 2, 0).box(p.hx * 2 + t, t, p.hz * 2 + t, 0, -p.hy + t / 2, 0);
-      if (!phone) for (const s of [-1, 1]) g.box(p.hx * 2, t * 0.7, t * 0.7, 0, 0, s * (p.hz - t * 0.35), PX | NX).box(t * 0.7, t * 0.7, p.hz * 2, s * (p.hx - t * 0.35), 0, 0, PZ | NZ);
-      // its little roof and the hook it hangs by
-      g.box(p.hx * 2.5, t * 1.4, p.hz * 2.5, 0, p.hy + t * 0.7, 0).box(p.hx * 1.3, t * 1.6, p.hz * 1.3, 0, p.hy + t * 2.2, 0);
-      g.color(0.07, 0.07, 0.07).surf(S.bareMetal).box(0.03, 0.2, 0.03, 0, p.hy + t * 3 + 0.1, 0, PY | NY);
+      for (const s of [-1, 1]) g.box(p.hx * 2, t * 0.7, t * 0.7, 0, p.hy * 0.3, s * (p.hz - t * 0.35), PX | NX | (s > 0 ? NZ : PZ)).box(t * 0.7, t * 0.7, p.hz * 2, s * (p.hx - t * 0.35), p.hy * 0.3, 0, PZ | NZ | (s > 0 ? NX : PX));
+      // its roof: an eave wider than it and four slopes up to a knob, so that from across a street it is a lantern and
+      // not a box; a foot under it with a drop; the hook it hangs by
+      const wide = Math.max(p.hx, p.hz), rise = Math.max(0.12, p.hy * 0.55);
+      g.box(p.hx * 2.7, t * 0.8, p.hz * 2.7, 0, p.hy + t * 0.4, 0);
+      g.at(0, p.hy + t * 0.8, 0, Math.PI / 4).cyl(wide * 1.25 * Math.SQRT2, t * 0.9, rise, 4, 0, 0, 0, 'y', false).pop();
+      g.box(t * 1.5, t * 1.5, t * 1.5, 0, p.hy + t * 0.8 + rise + t * 0.5, 0, NY);
+      g.box(p.hx * 1.5, t, p.hz * 1.5, 0, -p.hy - t * 0.5, 0, PY).box(t * 1.2, t * 2.2, t * 1.2, 0, -p.hy - t * 2, 0, PY);
+      g.color(0.07, 0.07, 0.07).surf(S.bareMetal).box(0.03, 0.2, 0.03, 0, p.hy + t * 1.8 + rise + 0.1, 0, PY | NY);
       if (lit && dark) look.lamp({ x: p.x, y: p.y, z: p.z, r: 1, g: lit[1] / lit[0] + 0.25, b: lit[2] / lit[0] + 0.12, power: 7, radius: 7 });
     } else if (p.drum && p.soft && !p.rot && p.shade === 'cold' && p.hy <= 0.05 && p.hx > 0.5 && mk?.kind === 'bath') {
       // a flat round of cold light is water standing in a tub: dark, and it shines

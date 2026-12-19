@@ -516,6 +516,8 @@ export interface LightRig {
   post?: { exposure: N; depth?: N; vignette: N; bloomNode: N } | null;
   envIntensity: number;
   phone: boolean;
+  /** 0..1: somebody is being looked at closely (a character screen): the sky's fill on people is at least this much of a day's */
+  lift?: number;
 }
 
 /**
@@ -546,7 +548,7 @@ export function applyLight(r: LightRig, y: number, ground: number, ease: number,
   r.sun.shadow.needsUpdate = k > 0.001;
   r.fill.color.setRGB(lerp(0.5, to(DAY.sky, G.sky, 0)), lerp(0.66, to(DAY.sky, G.sky, 1)), lerp(1.0, to(DAY.sky, G.sky, 2)));
   r.fill.groundColor.setRGB(lerp(0.5, to(DAY.bounce, G.bounce, 0)), lerp(0.33, to(DAY.bounce, G.bounce, 1)), lerp(0.26, to(DAY.bounce, G.bounce, 2)));
-  r.fill.intensity = lerp(r.phone ? 0.16 : 0.1, DAY.skyPower);
+  r.fill.intensity = Math.max(lerp(r.phone ? 0.16 : 0.1, DAY.skyPower), (r.lift ?? 0) * DAY.skyPower * 0.85);
   r.scene.environmentIntensity = lerp(r.envIntensity, 0.5);
   // no rain by day: the stone is wet from the shower that has passed
   const rain = r.scene.getObjectByName('rain'), splashes = r.scene.getObjectByName('splashes');

@@ -88,15 +88,17 @@ export function longBench(g: Geo, hx: number, hy: number, hz: number): void {
 export function packed(g: Geo, shade: string, hx: number, hy: number, hz: number, seed: number, light: boolean): boolean {
   const r = rng(Math.floor(seed * 9973) + 37);
   if (shade === 'red') {
-    g.color(0.46, 0.055, 0.035).surf(S.lacquer).box(hx * 2 - 0.02, hy * 2 - 0.01, hz * 2 - 0.02);
+    g.color(0.36, 0.045, 0.03).surf(S.lacquer).box(hx * 2 - 0.02, hy * 2 - 0.01, hz * 2 - 0.02);
     g.color(0.55, 0.4, 0.12).surf(S.gold).box(hx * 2, 0.045, hz * 2, 0, hy * 0.42, 0, PY | NY);
     if (!light) g.color(0.1, 0.03, 0.02).surf(S.lacquer).box(hx * 2 + 0.01, 0.02, hz * 2 + 0.01, 0, hy * 0.62, 0, PY | NY);
     return true;
   }
   if (shade === 'cloth') {
     // a sack, full and tied: its belly sags over what it lies on
-    const c = r.chance(0.7) ? HESSIAN : r.pick(BOLTS);
-    col(g, c, r.range(0.85, 1.1)).surf(S.cloth).sphere(1, 0, -hy * 0.06, 0, light ? 6 : 8, light ? 4 : 5, hy * 1.06, hx * 1.04, hz * 1.04);
+    // (of hemp, or of flour-sack cotton, or old and grey: never a colour, which at this size would be a jewel)
+    const c = r.pick([HESSIAN, HESSIAN, [0.5, 0.47, 0.4], [0.34, 0.33, 0.31]] as RGB[]);
+    col(g, c, r.range(0.85, 1.1)).surf(S.cloth).sphere(1, 0, -hy * 0.06, 0, 8, 5, hy * 1.06, hx * 1.04, hz * 1.04);
+    if (!light) g.color(0.2, 0.15, 0.09).box(0.03, hy * 2.1, hz * 2.1, hx * 0.55, -hy * 0.06, 0);
     return true;
   }
   if (shade === 'metal') {

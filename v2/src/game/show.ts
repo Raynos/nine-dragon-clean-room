@@ -1,4 +1,6 @@
 // The people of the city in stand-ins: a coloured body, a head, a name over it. The real ones take their places here.
+import { LevelSeal } from '../look/fx';
+import { carried, hungLantern } from '../look/props';
 import * as THREE from 'three/webgpu';
 import type { PersonId } from '../quests/people';
 import { TRACES } from '../quests/sides';
@@ -13,8 +15,10 @@ const COAT: Record<PersonId, [coat: number, tall: number]> = {
   fong: [0xdfe8ea, 0.98], tam: [0x8a7b3c, 1], lan: [0x7d6a9c, 0.96], dou: [0xe86f3a, 0.62],
 };
 const FAR = 110, NAME = 12, CLOSE = 2.4, WANTS = 45;
-/** what is in the Courier's hands: a thing of this colour and size (m) */
-const THING: Record<Item, [color: number, x: number, y: number, z: number]> = { crowbar: [0xb03a2e, 0.05, 0.75, 0.05], lantern: [0xffa94a, 0.28, 0.32, 0.28], kitten: [0xe6c79a, 0.2, 0.16, 0.3], dumplings: [0xd9c08a, 0.36, 0.16, 0.36], shoes: [0x5a3420, 0.26, 0.12, 0.32] };
+/** what is in the Courier's hands is held this far before them and this high (m): the thing itself is look/props.ts */
+const HELD: Record<Item, [out: number, up: number]> = { crowbar: [0.36, 1.0], lantern: [0.44, 1.0], kitten: [0.36, 1.08], dumplings: [0.42, 1.05], shoes: [0.4, 1.05] };
+/** where Yee's lantern hangs once it is hung: a pole in the corner of the quiet height, off from where one stands to hang it */
+const HUNG = { at: 'west-market:quiet-height', flag: 'lantern-hung', off: [-3.55, 0, 1.15] } as const;
 
 /** a name on a small board that always faces the screen */
 function board(text: string, back = '#0b0d10cc', ink = '#f4efe4'): THREE.Sprite {
@@ -33,7 +37,8 @@ function board(text: string, back = '#0b0d10cc', ink = '#f4efe4'): THREE.Sprite 
 
 export class FolkView {
   private readonly at: { group: THREE.Group; trunk: THREE.Group; name: THREE.Sprite; wants: THREE.Sprite }[];
-  private readonly thing = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardNodeMaterial({ roughness: 0.7 }));
+  private readonly things = carried();
+  private readonly hung = hungLantern();
   private readonly traces: { group: THREE.Group; puffs: THREE.Mesh[]; flag?: string }[];
   constructor(scene: THREE.Scene, private readonly g: Game, private readonly crown: (id: PersonId) => Crown | null = () => null) {
     const skin = new THREE.MeshStandardNodeMaterial({ color: 0xc99a78, roughness: 0.8 }), dark = new THREE.MeshStandardNodeMaterial({ color: 0x1d1a18, roughness: 0.9 });
@@ -54,8 +59,9 @@ export class FolkView {
       scene.add(group);
       return { group, trunk: figure, name, wants };
     });
-    this.thing.visible = false; this.thing.castShadow = true;
-    scene.add(this.thing);
+    for (const m of Object.values(this.things)) { m.visible = false; scene.add(m); }
+    this.hung.visible = false;
+    if (known(HUNG.at)) { const p = g.at(HUNG.at); this.hung.position.set(p.x + HUNG.off[0], p.y + HUNG.off[1], p.z + HUNG.off[2]); scene.add(this.hung); }
     const white = new THREE.MeshBasicNodeMaterial({ color: 0xe9eef0, transparent: true, opacity: 0.16, depthWrite: false }), wood = new THREE.MeshStandardNodeMaterial({ color: 0x6b4a2f, roughness: 0.85 });
     this.traces = TRACES.filter((t) => known(t.at)).map((t) => {
       const group = new THREE.Group(), p = g.at(t.at), puffs: THREE.Mesh[] = [];
@@ -67,12 +73,14 @@ export class FolkView {
     });
   }
   draw(eye: THREE.Vector3Like, hero: { pos: THREE.Vector3Like; facing: number }): void {
-    const held = this.g.log.save.carry[0], { thing } = this;
-    if ((thing.visible = !!held)) {
-      const [color, x, y, z] = THING[held], s = Math.sin(hero.facing), c = Math.cos(hero.facing);
-      thing.material.color.setHex(color); thing.scale.set(x, y, z); thing.rotation.y = hero.facing;
-      thing.position.set(hero.pos.x + s * 0.42, hero.pos.y + 1.05, hero.pos.z + c * 0.42);
+    const held = this.g.log.save.carry[0];
+    for (const [id, m] of Object.entries(this.things) as [Item, THREE.Mesh][]) {
+      if (!(m.visible = id === held)) continue;
+      const [out, up] = HELD[id], s = Math.sin(hero.facing), c = Math.cos(hero.facing);
+      m.rotation.y = hero.facing;
+      m.position.set(hero.pos.x + s * out, hero.pos.y + up, hero.pos.z + c * out);
     }
+    this.hung.visible = !!this.hung.parent && this.g.log.flag(HUNG.flag) && Math.hypot(this.hung.position.x - eye.x, this.hung.position.z - eye.z) < FAR;
     for (const { group, puffs, flag } of this.traces) {
       group.visible = (!flag || this.g.log.flag(flag)) && Math.hypot(group.position.x - eye.x, group.position.y - eye.y, group.position.z - eye.z) < FAR;
       puffs.forEach((m, i) => { const k = (this.g.time * 0.14 + i / puffs.length) % 1; m.position.set(Math.sin(i * 2.4 + k * 2) * (0.5 + k), 0.4 + k * 3.4, Math.cos(i * 2.4 + k) * (0.5 + k)); m.scale.setScalar((0.5 + k * 1.5) * Math.sin(Math.PI * k)); });
@@ -95,26 +103,11 @@ export class FolkView {
   }
 }
 
-/** A level, seen: a ring runs out over the paving from the Courier's feet, and light stands up round them for a moment. */
+/** A level, seen: a cinnabar seal pressed on the paving under the Courier, a ring of gold run out, gold paper going up (look/fx.ts). */
 export class GrowView {
-  private readonly ring: THREE.Mesh;
-  private readonly beam: THREE.Mesh;
-  private readonly skin = (): THREE.MeshBasicNodeMaterial => new THREE.MeshBasicNodeMaterial({ color: 0xffd98a, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, fog: false });
-  private t = Infinity;
-  constructor(scene: THREE.Scene) {
-    this.ring = new THREE.Mesh(new THREE.RingGeometry(0.82, 1, 64).rotateX(-Math.PI / 2), this.skin());
-    this.beam = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.75, 1, 32, 1, true).translate(0, 0.5, 0), this.skin());
-    this.ring.visible = this.beam.visible = false;
-    scene.add(this.ring, this.beam);
-  }
-  burst(): void { this.t = 0; }
-  draw(dt: number, at: THREE.Vector3Like): void {
-    const on = (this.t += dt) < 1.4, { ring, beam } = this;
-    ring.visible = beam.visible = on;
-    if (!on) return;
-    const k = this.t / 1.4, out = 1 - (1 - k) ** 3;
-    ring.position.set(at.x, at.y + 0.06, at.z); ring.scale.setScalar(0.5 + out * 6);
-    beam.position.set(at.x, at.y, at.z); beam.scale.set(1 + k * 0.4, 0.4 + out * 3.2, 1 + k * 0.4);
-    (ring.material as THREE.Material).opacity = 0.9 * (1 - k); (beam.material as THREE.Material).opacity = 0.4 * (1 - k) ** 2;
-  }
+  private readonly fx = new LevelSeal();
+  constructor(scene: THREE.Scene) { scene.add(this.fx.group); }
+  burst(): void { this.fx.burst(); }
+  /** `yaw`: the lens's, so that the seal's word is upright in the picture */
+  draw(dt: number, at: THREE.Vector3Like, yaw = 0): void { this.fx.draw(dt, at, yaw); }
 }
