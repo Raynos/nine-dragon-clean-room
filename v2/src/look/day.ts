@@ -7,7 +7,7 @@
 // frame), `at(p)` is a surface's own (a lamp deep in a well still glows while the roofs are in sun).
 import * as THREE from 'three/webgpu';
 import {
-  abs, atan, attribute, cameraPosition, clamp, dot, exp, float, length, max, min, mix, normalWorldGeometry, positionWorld, pow, smoothstep, step,
+  abs, atan, attribute, cameraPosition, clamp, dot, exp, float, length, max, min, mix, normalWorldGeometry, normalize, positionWorld, pow, smoothstep, step,
   texture, uniform, uv, vec2, vec3, vec4,
   floor, fract,
 } from './tsl';
@@ -273,9 +273,22 @@ export class Day {
    */
   streetAt(p: N, n: N): N {
     const over = this.farAt(vec3(p.x.add(n.x.mul(2.5)), p.y.add(7), p.z.add(n.z.mul(2.5))), vec3(0, 1, 0), false);
+    // The houses across the street from the sun stand in it when the street does not, and so do the upper storeys
+    // of a deep court: a road under a railway or between tall rows has their light, a little less of it.
+    const from = normalize(this.sunDir.xz);
+    const across = this.sunAt(vec3(p.x.sub(from.x.mul(8)), p.y.add(6), p.z.sub(from.y.mul(8))));
+    const high = this.sunAt(vec3(p.x.sub(from.x.mul(7)), p.y.add(24), p.z.sub(from.y.mul(7))));
+    const lit = max(over, max(across.mul(0.85), high.mul(0.62)));
     const face = clamp(n.y.mul(0.3).add(0.7), 0, 1);
     // (and a street under a deck has the light of its two open ends)
-    return vec3(DAY.ground[0], DAY.ground[1], DAY.ground[2]).mul(DAY.streetPower).mul(face).mul(over.mul(0.68).add(0.32)).mul(this.at(p));
+    return vec3(DAY.ground[0], DAY.ground[1], DAY.ground[2]).mul(DAY.streetPower).mul(face).mul(lit.mul(0.68).add(0.32)).mul(this.at(p));
+  }
+  /** TSL: 1 where the sun reaches the open air at `p` past the far city, by one read: no cloth, no blend */
+  sunAt(p: N): N {
+    const c = this.farM.mul(vec4(p.add(this.sunDir.mul(this.farBias.y)), 1));
+    const lit = clamp(texture(this.farRT.texture, c.xy).level(0).r.sub(c.z).mul(this.farRange.div(this.farBias.z)).add(1), 0, 1);
+    const inside = step(0.002, c.x).mul(step(c.x, 0.998)).mul(step(0.002, c.y)).mul(step(c.y, 0.998));
+    return mix(float(1), lit, inside.mul(this.farOn));
   }
   /**
    * TSL: the cloth roof that a ray from `p` going up along `d` meets, as its colour and (in a) how much of the ray

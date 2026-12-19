@@ -15,7 +15,7 @@ import { rimLine, rimPath, rimTrains } from './rim';
 import { farCity, type FarMark, type FarWall } from './far';
 import { dressInto, shadeHex, WEIGHT, type HomeCell, type PlaceInput, type PlaceMark, type PlacePart } from './place';
 import { bountyWall, lanternString, paifang, temple } from './sets';
-import { bench, booth, clockTower, dragonPost, giantTooth, greatLantern, handCart, noodleBowl, portal, postClock, railBeam, railPier, teaStall, tree, turningSign } from './pieces';
+import { bench, booth, clockTower, daySign, dragonPost, giantTooth, greatLantern, handCart, noodleBowl, portal, postClock, railBeam, railPier, teaStall, tree, turningSign } from './pieces';
 import { makeShellMaterial } from './shell';
 
 /** what the mirror in the wet paving draws: the place and the far city, and nobody who walks in them */
@@ -124,6 +124,34 @@ export function setPiece(look: Look, chunk: KitChunk, m: PlaceMark, parts: reado
     }
     return false;
   }
+  if (m.kind === 'steam') {
+    // a vent in the floor over the main: an iron curb, a grating of flat bars on three ties, the glow of the
+    // works far below it, warm and dim, and the steam coming up through the bars
+    const pit = parts.find((p) => p.drum && p.shade === 'cold'), r = pit ? pit.hx : s[0] * 0.42, g = new Geo();
+    g.at(x, y, z);
+    g.hex(0x2b2d2c).surf(S.bareMetal).lathe([[r + 0.8, 0], [r + 0.8, 0.12], [r + 0.16, 0.2], [r, 0.1]], 22);
+    // (dark at its rim and hot in the middle: three rounds of it, the hotter the smaller)
+    g.color(0.06, 0.02, 0.008).surf(S.emissive).cyl(r, r, 0.02, 22, 0, 0.02, 0);
+    g.color(0.16, 0.05, 0.014).cyl(r * 0.66, r * 0.66, 0.02, 18, 0, 0.03, 0);
+    g.color(0.34, 0.12, 0.03).cyl(r * 0.34, r * 0.34, 0.02, 14, 0, 0.04, 0);
+    g.hex(0x1d1f1f).surf(S.bareMetal);
+    for (let u = -r + 0.26; u < r; u += 0.4) g.box(Math.sqrt(r * r - u * u) * 2, 0.07, 0.11, 0, 0.165, u);
+    for (const u of [-r * 0.55, 0, r * 0.55]) g.box(0.14, 0.05, Math.sqrt(r * r - u * u) * 2, u, 0.11, 0);
+    g.pop();
+    chunk.addGeo(g);
+    look.lamp({ x, y: y + 1.2, z, r: 1, g: 0.5, b: 0.2, power: 9, radius: 8 });
+    look.air.addSteam(x - r * 0.3, y + 0.4, z, r * 0.7);
+    look.air.addSteam(x + r * 0.35, y + 0.6, z + r * 0.2, r * 0.8);
+    look.air.addSteam(x, y + 3.5, z - r * 0.2, r);
+    return true;
+  }
+  if (m.kind === 'day-sign') {
+    // which way its arrow goes, read back from the three strokes the Build drew it with: they meet at its tip
+    const dark = parts.filter((p) => p.shade === 'dark'), n = Math.max(1, dark.length);
+    const up = dark.reduce((t, p) => t + p.y, 0) / n - (y + s[1] / 2), right = dark.reduce((t, p) => t + across(p), 0) / n;
+    daySign(look, chunk, x, y + s[1] / 2, z, m.yaw, s[0], s[1], Math.abs(up) > Math.abs(right) ? 'on' : right > 0 ? 'right' : 'left');
+    return true;
+  }
   if (m.kind === 'stone-dragon') { dragonPost(chunk, x, y, z, m.yaw, s[0]); return true; }
   if (m.kind === 'cart' && parts.some((p) => p.shade === 'wood' && p.rot)) { handCart(chunk, x, y, z, m.yaw, seed); return true; }
   if (m.kind === 'clock') { if (s[1] > 10) clockTower(chunk, x, y, z, m.yaw, s); else postClock(chunk, x, y, z, m.yaw, s[1]); return true; }
@@ -181,7 +209,7 @@ export class PlaceLook {
   private turning: THREE.Group[] = [];
   /** puts the Rim Line's trains where they are at a time in seconds */
   private trains: ((t: number) => void) | null = null;
-  private lots: { chunk: KitChunk; flat: KitChunk | null; near: boolean; box: THREE.Box3; seen: number; /** a place's fixed parts: out of the picture when its box is */ statics?: THREE.Object3D; mirror?: boolean }[] = [];
+  private lots: { chunk: KitChunk; flat: KitChunk | null; near: boolean; box: THREE.Box3; seen: number; /** a place's fixed parts: out of the picture when its box is */ statics?: THREE.Object3D; mirror?: boolean; /** where most of the place stands, and how far out from there: what the phone's mirror goes by */ mid?: { x: number; z: number; r: number } }[] = [];
   private phone = false;
   /** how far off a square of homes becomes its flat stand-ins (m) */
   private flatFrom = 90;
@@ -232,9 +260,14 @@ export class PlaceLook {
       const box = new THREE.Box3();
       for (const f of b.parts) if (!f.ghost) { const r = f.rot ? Math.hypot(f.hx, f.hy, f.hz) : 0; box.expandByPoint(new THREE.Vector3(f.x - (r || f.hx), f.y - (r || f.hy), f.z - (r || f.hz))); box.expandByPoint(new THREE.Vector3(f.x + (r || f.hx), f.y + (r || f.hy), f.z + (r || f.hz))); }
       const statics = d.chunk.buildStatics();
-      // (what lies wholly under the wet paving is never in its mirror)
-      if (box.max.y < groundY + 1) statics.traverse((o) => { o.userData.low = true; });
-      me.lots.push({ chunk: d.chunk, flat: null, near: true, box, seen: 0, statics, mirror: true });
+      // (what lies under the wet paving is never in its mirror: a place whose middle is well below it is such a place,
+      // whatever stair or gate of it comes up to the paving)
+      if ((box.min.y + box.max.y) / 2 < groundY - 8) statics.traverse((o) => { o.userData.low = true; });
+      // a place's box takes in every rail and road that leaves it: where most of it stands is a better measure of
+      // being in it. The middle of its parts, and the distance that four in five of them lie within.
+      const real = b.parts.filter((f) => !f.ghost), mx = real.reduce((t, f) => t + f.x, 0) / Math.max(1, real.length), mz = real.reduce((t, f) => t + f.z, 0) / Math.max(1, real.length);
+      const out = real.map((f) => Math.hypot(f.x - mx, f.z - mz)).sort((p, q) => p - q);
+      me.lots.push({ chunk: d.chunk, flat: null, near: true, box, seen: 0, statics, mirror: true, mid: { x: mx, z: mz, r: out[Math.floor(out.length * 0.8)] ?? 60 } });
       for (const c of d.cells as HomeCell[]) { me.lots.push({ chunk: c.chunk, flat: c.flat, near: true, box: c.box, seen: 0 }); if (c.flat) { flats.push(c.flat); if (c.box.max.y > groundY + 1) mirrored.push(c.flat); } me.count.triangles += c.chunk.triangles; }
       me.group.add(statics);
       me.count.parts += d.count.parts; me.count.bays += d.count.bays; me.count.marks += d.count.marks; me.count.triangles += d.chunk.triangles;
@@ -428,7 +461,7 @@ export class PlaceLook {
       if (l.statics) {
         l.statics.visible = now - l.seen < 1000;
         // the phone's mirror is rough and small: of a place's fixed parts it shows those of the place one is in or beside
-        const mirror = !this.phone || d < (l.mirror ? 100 : 85);
+        const mirror = !this.phone || (l.mid ? Math.hypot(this.heroAt.x - l.mid.x, this.heroAt.z - l.mid.z) < l.mid.r + (l.mirror ? 45 : 32) : d < 85);
         if (mirror !== l.mirror) { l.mirror = mirror; l.statics.traverse((o) => { if (o.layers.mask & 1 && !o.userData.low) { if (mirror) o.layers.enable(MIRROR); else o.layers.disable(MIRROR); } }); }
       }
       if (now - l.seen < 1000) key += i + (l.near ? ',' : 'f,');

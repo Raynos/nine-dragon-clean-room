@@ -57,7 +57,7 @@ export const SIGNS: SignSpec[] = [
   { id: 'dentist-blue', text: '牙醫', gloss: 'dentist', style: 'box', fg: '#f4f4f0', bg: '#2a5aa8' },
   { id: 'dentist-tooth', text: '牙', gloss: 'tooth (on the giant tooth of Taiping Ward)', style: 'paint', fg: '#c2140e', bg: '#f1ecdc', font: 'kai' },
   { id: 'ho-noodles', text: '何記麵家', gloss: "Ho's noodle house (Mr. Ho's stall in Taiping Ward)", style: 'paint', fg: '#f3cf62', bg: '#7a140e', font: 'kai' },
-  { id: 'fortune', text: '算命', gloss: 'fortunes told', style: 'paint', vertical: true, fg: '#f3cf62', bg: '#3a1458', font: 'kai' },
+  { id: 'fortunes-told', text: '算命', gloss: 'fortunes told', style: 'paint', vertical: true, fg: '#f3cf62', bg: '#3a1458', font: 'kai' },
   { id: 'dentist', text: '牙科', gloss: 'dentist', style: 'box', vertical: true, fg: '#c2140e', bg: '#f4f2ea' },
   { id: 'bonesetter', text: '跌打', gloss: 'bone-setter', style: 'paint', vertical: true, fg: '#101010', bg: '#d9c98f', font: 'kai' },
   { id: 'mahjong', text: '麻雀館', gloss: 'mahjong parlour', style: 'neon', vertical: true, fg: '#ff4fd0' },
@@ -70,6 +70,16 @@ export const SIGNS: SignSpec[] = [
   { id: 'store', text: '士多', gloss: 'corner store', style: 'box', fg: '#f6f2e2', bg: '#c4281c' },
   { id: 'teahouse', text: '七姨茶館', en: 'Auntie Seven: Tea', gloss: "Auntie Seven's teahouse", style: 'paint', fg: '#f0c95a', bg: '#1c1410', font: 'kai' },
   { id: 'kowloon-plaque', text: '九龍城', gloss: 'Kowloon City (the turning sign of West Market, by day)', style: 'paint', vertical: true, fg: '#f3cf62', bg: '#8a1711', font: 'kai' },
+  { id: 'dragon-vein', text: '龍脈', en: 'Dragon Vein', gloss: 'Dragon Vein (on its pipe gate, and at the head of the stair down to it)', style: 'paint', fg: '#f3cf62', bg: '#4a100b', font: 'kai' },
+  { id: 'gas', text: '煤氣', gloss: 'gas (the gasmen\'s board)', style: 'paint', vertical: true, fg: '#f3ecd2', bg: '#263a52' },
+  { id: 'oil', text: '機油', gloss: 'machine oil (the oiler\'s board)', style: 'paint', vertical: true, fg: '#2a1a10', bg: '#e2b53c' },
+  { id: 'hot-soup', text: '熱湯', gloss: 'hot soup', style: 'paint', fg: '#f3cf62', bg: '#7a160c', font: 'kai' },
+  { id: 'way-out', text: '出口', en: 'Way out', gloss: 'exit (the painted tin boards of the way up out of Dragon Vein)', style: 'paint', fg: '#8a1711', bg: '#e6dcbc' },
+  { id: 'cobbler', text: '補鞋', gloss: 'shoes mended', style: 'paint', vertical: true, fg: '#f3ecd2', bg: '#7a160c', font: 'kai' },
+  { id: 'soup', text: '老火湯', gloss: 'slow-boiled soup', style: 'paint', vertical: true, fg: '#f3cf62', bg: '#7a160c', font: 'kai' },
+  { id: 'rice', text: '米舖', gloss: 'rice shop', style: 'paint', fg: '#2a1a10', bg: '#e2b53c', font: 'kai' },
+  { id: 'tailor', text: '洋服', gloss: 'tailor', style: 'paint', fg: '#7a160c', bg: '#e2b53c', font: 'kai' },
+  { id: 'cakes', text: '餅家', gloss: 'cake shop', style: 'paint', fg: '#2a1a10', bg: '#e2b53c', font: 'kai' },
   { id: 'incense', text: '香燭', gloss: 'incense and candles', style: 'paint', vertical: true, fg: '#f3cf62', bg: '#8a1711', font: 'kai' },
   { id: 'seafood', text: '海鮮', gloss: 'seafood', style: 'neon', fg: '#40e8ff' },
   { id: 'clinic', text: '診所', gloss: 'clinic', style: 'box', vertical: true, fg: '#0f6a3a', bg: '#f1f1ea' },
@@ -111,6 +121,8 @@ export class SignAtlas {
   readonly texture: THREE.CanvasTexture;
   readonly rects = new Map<string, SignRect>();
   loadMs = 0;
+  /** how large the words are drawn: 1 while they all fit the sheet */
+  scale = 1;
 
   constructor(readonly size = 2048) {
     this.canvas = document.createElement('canvas');
@@ -133,24 +145,40 @@ export class SignAtlas {
     const ctx = this.canvas.getContext('2d')!;
     ctx.fillStyle = '#000';
     ctx.fillRect(0, 0, this.size, this.size);
-    let x = 0, y = 0, rowH = 0;
     const pad = 6;
-    // (tallest first: a shelf of standing boards, then the lying ones, wastes least)
-    const tall = (s: SignSpec): number => (s.vertical ? [...s.text].length : 1);
-    for (const s of [...specs].sort((p, q) => tall(q) - tall(p))) {
+    // (by height, tallest first: each shelf then holds boards of one height and wastes least)
+    const boxes = specs.map(s => {
       const n = [...s.text].length;
       const m = s.style === 'neon' ? 34 : 22; // margin for the glow or the border
       ctx.font = EN_FONT;
       const w = (s.vertical ? CELL : Math.max(CELL * n, s.en ? Math.ceil(ctx.measureText(s.en).width) : 0)) + m * 2;
       const h = (s.vertical ? CELL * n : CELL + (s.en ? EN_ROOM : 0)) + m * 2;
-      if (x + w + pad > this.size) { x = 0; y += rowH + pad; rowH = 0; }
-      if (y + h > this.size) throw new Error('sign atlas full');
-      this.draw(ctx, s, x, y, w, h, m);
-      const rgb = new THREE.Color(s.style === 'box' ? (s.bg ?? '#fff') : s.fg);
-      this.rects.set(s.id, { u: x / this.size, v: 1 - (y + h) / this.size, du: w / this.size, dv: h / this.size, aspect: w / h, spec: s, r: rgb.r, g: rgb.g, b: rgb.b });
-      x += w + pad;
-      rowH = Math.max(rowH, h);
+      return { s, m, w, h, x: 0, y: 0 };
+    }).sort((p, q) => q.h - p.h || q.w - p.w);
+    // The sheet is drawn at full size while the words fit it. When there are more words than
+    // that, all of them are drawn a little smaller: a new sign must never stop the city opening.
+    let k = 1, side = this.size;
+    for (; ; k *= 0.96) {
+      side = this.size / k;
+      let x = 0, y = 0, rowH = 0;
+      for (const b of boxes) {
+        if (x + b.w + pad > side) { x = 0; y += rowH + pad; rowH = 0; }
+        b.x = x; b.y = y;
+        x += b.w + pad;
+        rowH = Math.max(rowH, b.h);
+      }
+      if (y + rowH <= side || k < 0.4) break;
     }
+    this.scale = k;
+    ctx.save();
+    ctx.scale(k, k);
+    for (const b of boxes) {
+      const { s, x, y, w, h } = b;
+      this.draw(ctx, s, x, y, w, h, b.m);
+      const rgb = new THREE.Color(s.style === 'box' ? (s.bg ?? '#fff') : s.fg);
+      this.rects.set(s.id, { u: x / side, v: 1 - (y + h) / side, du: w / side, dv: h / side, aspect: w / h, spec: s, r: rgb.r, g: rgb.g, b: rgb.b });
+    }
+    ctx.restore();
     this.texture.needsUpdate = true;
     this.loadMs = performance.now() - t0;
   }
