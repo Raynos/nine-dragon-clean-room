@@ -76,7 +76,7 @@ export const LIVES: readonly PlaceLife[] = [
       { id: 'west-market/kite-dragon', kind: 'dragon', hand: [-181, 270.3, 85.2], up: [-160, 291, 58], who: 'girl' },
       { id: 'west-market/kite-blue', kind: 'blue swallow', hand: [-200, 270.3, 5], up: [-181, 287, 17], who: 'auntie' },
       { id: 'west-market/kite-diamond', kind: 'diamond', hand: [-193.5, 263.3, 38], up: [-186.5, 281, 33], who: 'child' },
-      { id: 'west-market/kite-goldfish', kind: 'goldfish', hand: [-154.6, 275.3, 17.6], up: [-140, 293, 1], who: 'child' },
+      { id: 'west-market/kite-terrace', kind: 'swallow', hand: [-154.6, 275.3, 17.6], up: [-140, 293, 1], who: 'child' },
     ],
     birds: [
       { id: 'west-market/birds-middle', at: [-197, 262, 40.8], wide: 2.3, many: 14 },

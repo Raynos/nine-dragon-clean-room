@@ -6,7 +6,7 @@ import { BEND, LINE, STOPS } from '../places/line';
 
 /** its name in the quests and the save */
 export const LINE_ID = 'monorail';
-/** three cars, 28 m in all: the shortest platform has 22 m of edge, and every door of the train is at it */
+/** three cars (places/line.ts DOORS says where their doors stand), 28 m in all: the shortest platform has 22 m of edge, and every door of the train is at it */
 const CARS = 3, PITCH = 2 * TRAM.hz + 0.6;
 
 /** the leg of the line a stop lies on */
@@ -21,15 +21,15 @@ function leg(at: readonly number[]): number {
 /** `built`: the Districts there are. With fewer than two stops there is nowhere to go, and no train. */
 export function openRides(built: readonly { id: string; name: string }[]): RideSpec[] {
   // (a stop is called what its District is called: the quests, the save and the loudspeakers know it by that)
-  const stops = Object.entries(STOPS).flatMap(([id, s]) => built.filter((p) => p.id === id).map((p) => ({ id: p.name, ...s, leg: leg(s.at) }))).sort((a, b) => a.leg - b.leg);
+  const stops = Object.entries(STOPS).flatMap(([id, s]) => built.filter((p) => p.id === id).map((p) => ({ id: p.name, ...s, both: 'both' in s, leg: leg(s.at) }))).sort((a, b) => a.leg - b.leg);
   if (stops.length < 2) return [];
   return [{
     id: LINE_ID, kind: 'rail', loop: false, radius: BEND, car: TRAM, cars: CARS, pitch: PITCH, skin: 'train', view: 1, // (the city's side, the whole way: the other is the Bay)
     corners: LINE.slice(0, stops[stops.length - 1].leg + 2).map(([x, y, z]) => ({ x, y, z })),
-    stops: stops.map(({ id, at, out, leg: i }) => {
+    stops: stops.map(({ id, at, out, both, leg: i }) => {
       // door 0 is on the car's left as it goes, 1 on its right (course/cars.ts)
-      const dx = LINE[i + 1][0] - LINE[i][0], dz = LINE[i + 1][2] - LINE[i][2];
-      return { id, at: { x: at[0], y: at[1], z: at[2] }, doors: [out[0] * dz - out[1] * dx > 0 ? 0 : 1] };
+      const dx = LINE[i + 1][0] - LINE[i][0], dz = LINE[i + 1][2] - LINE[i][2], door = out[0] * dz - out[1] * dx > 0 ? 0 : 1;
+      return { id, at: { x: at[0], y: at[1], z: at[2] }, doors: both ? [door, 1 - door] : [door] };
     }),
   }];
 }
