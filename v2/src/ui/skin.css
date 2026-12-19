@@ -148,3 +148,6 @@ body:not(.no-mini) #game .more [data-screen=map] { display: none; }
 @media (min-width: 900px) { body:not(.touch).fighting:not(.no-mini) #game .low { top: calc(var(--safe-top) + 212px); } }
 /* (a boss has a bar of its own: game/boss*.ts) */
 body.boss #game .foe { display: none !important; }
+/* (upright, what is won stands beside the small map and not over its rim) */
+@media (orientation: portrait) and (max-width: 899px) { body:not(.touch) #game .low { bottom: calc(var(--safe-bottom) + 176px); } body:not(.touch) #game .banner { top: calc(var(--safe-top) + 178px); }
+  body.touch:not(.no-mini) #game .banner { left: calc(var(--safe-left) + 12px); right: calc(var(--safe-right) + 118px); transform: none; width: auto; max-width: none; padding-inline: 12px; } }
