@@ -147,7 +147,7 @@ export function makeWetGround(ctx: LookCtx, y = 0): WetGround {
   // the mirror stands in for the environment on this surface
   (mat as N).envNode = vec3(0);
   const dayP = ctx.day.at(P);
-  const fill = ctx.lamps.fill(P, vec3(0, 1, 0)).mul(ctx.day.lamps(P)).add(ctx.lamps.skyLight(P, vec3(0, 1, 0)).mul(float(1).sub(dayP)));
+  const fill = ctx.lamps.fill(P, vec3(0, 1, 0)).mul(ctx.day.lamps(P)).add(ctx.lamps.skyLight(P, vec3(0, 1, 0)).mul(float(1).sub(dayP))).add(ctx.day.streetAt(P, vec3(0, 1, 0)));
   mat.emissiveNode = alb.mul(fill).add(mirror);
   (mat as N).receivedShadowNode = ctx.day.received;
 

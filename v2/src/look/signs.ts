@@ -67,6 +67,7 @@ export const SIGNS: SignSpec[] = [
   { id: 'laundry', text: '洗衣', gloss: 'laundry', style: 'box', fg: '#f4f4f0', bg: '#2a66b8' },
   { id: 'tolet', text: '招租', gloss: 'to let', style: 'paint', vertical: true, fg: '#b3140f', bg: '#e9e3cf' },
   { id: 'square', text: '龍門廣場', gloss: 'Dragon Gate Square', style: 'paint', fg: '#e9e4d2', bg: '#1b2b3a' },
+  { id: 'no-way', text: '此路不通', gloss: 'no way through (the board on a shut gate)', style: 'paint', fg: '#f3ecd2', bg: '#a3150f' },
   { id: 'noodle', text: '麵', gloss: 'noodles', style: 'neon', fg: '#ffd23a' },
   { id: 'wine', text: '酒', gloss: 'wine, liquor', style: 'neon', fg: '#ff5a3a' },
   { id: 'peace', text: '出入平安', gloss: 'safe coming and going (a door blessing)', style: 'paint', fg: '#f0c64e', bg: '#a3150f', font: 'kai' },

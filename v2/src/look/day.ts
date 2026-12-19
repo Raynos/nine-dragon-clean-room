@@ -25,12 +25,14 @@ export const DAY = {
   sunColor: [1.0, 0.93, 0.82] as const,
   sunPower: 5.4,
   /** the sky's light on an upward face and the bounce on a downward one, as radiance */
-  sky: [0.44, 0.64, 1.0] as const,
+  sky: [0.58, 0.7, 1.0] as const,
   bounce: [0.42, 0.36, 0.29] as const,
-  skyPower: 1.75,
+  skyPower: 2.05,
   /** what the sunlit paving throws back up at walls and the undersides of things */
   ground: [1.0, 0.84, 0.62] as const,
   groundPower: 0.62,
+  /** what sunlit walls throw into a street that lies in shadow under them, onto its floor most */
+  streetPower: 0.34,
   zenith: [0.06, 0.2, 0.7] as const,
   horizon: [0.5, 0.72, 1.0] as const,
   /** haze: share of light lost per metre at the hero's own height, and the height over which it thins by e */
@@ -175,10 +177,20 @@ export class Day {
    */
   bounceAt(p: N, n: N): N {
     const face = clamp(float(0.5).sub(n.y.mul(0.6)), 0, 1);
-    const fall = exp(max(p.y.sub(this.ground), 0).div(-12)).mul(0.82).add(0.18);
+    const fall = exp(max(p.y.sub(this.ground), 0).div(-12)).mul(0.64).add(0.36);
     const before = vec3(p.x.add(n.x.mul(4)), this.ground.add(0.4), p.z.add(n.z.mul(4)));
     const sun = this.farAt(before, vec3(0, 1, 0), false).mul(0.8).add(0.2);
-    return vec3(DAY.ground[0], DAY.ground[1], DAY.ground[2]).mul(DAY.groundPower).mul(face).mul(fall).mul(sun).mul(this.at(p));
+    return vec3(DAY.ground[0], DAY.ground[1], DAY.ground[2]).mul(DAY.groundPower).mul(face).mul(fall).mul(sun).mul(this.at(p)).add(this.streetAt(p, n));
+  }
+  /**
+   * TSL: the light a shaded street has from the sunlit walls over it. Where the air two storeys up is in the sun,
+   * so are the walls there, and they light the floor below: a street under a beam or a row of houses is in soft
+   * warm light and not in a hole.
+   */
+  streetAt(p: N, n: N): N {
+    const over = this.farAt(vec3(p.x.add(n.x.mul(2.5)), p.y.add(7), p.z.add(n.z.mul(2.5))), vec3(0, 1, 0), false);
+    const face = clamp(n.y.mul(0.45).add(0.55), 0, 1);
+    return vec3(DAY.ground[0], DAY.ground[1], DAY.ground[2]).mul(DAY.streetPower).mul(face).mul(over).mul(this.at(p));
   }
   /** TSL: the sun through something thin (cloth, a leaf, paper) seen from its shaded side */
   throughAt(p: N, n: N): N {
@@ -236,7 +248,8 @@ export class Day {
     const thick = clamp(exp(mid.negate().div(DAY.hazeHeight)), 0.3, 3);
     const f = float(1).sub(exp(max(dist.sub(14), 0).mul(this.haze).mul(thick).negate()));
     const mu = max(dot(dir, this.sunDir), 0);
-    const col = mix(this.horizon.mul(0.9), this.sunColor.mul(1.0), pow(mu, 5).mul(0.3));
+    // a warm milk, bluer away from the sun: far towers pale into sunlit air
+    const col = mix(this.horizon.mul(0.95), vec3(1.0, 0.95, 0.86), pow(mu, 5).mul(0.3).add(0.38));
     return vec4(col, min(f, 0.93));
   }
 
