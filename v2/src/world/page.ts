@@ -23,6 +23,7 @@ import { CellStream, type CellMeshes } from '../core/stream';
 import { livePanel } from '../dev/live';
 import { M } from '../metrics';
 import { FrameGovernor, TickClock } from '../render/frames';
+import { keepShaders } from '../render/keep';
 import type { Tier } from '../render/tier';
 import { View } from '../render/view';
 import { cover, PLAY } from '../ui/cover';
@@ -65,6 +66,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   const renderer = new THREE.WebGPURenderer({ canvas, antialias: false, forceWebGL: q.get('gl') === '1' });
   renderer.shadowMap.enabled = true;
   const [phys] = await Promise.all([Physics.create(), renderer.init()]);
+  keepShaders(renderer);
   cover.step('engines');
   const backend = (renderer.backend as { isWebGLBackend?: boolean }).isWebGLBackend ? 'WebGL2' : 'WebGPU';
   const still = q.get('still') === '1';
