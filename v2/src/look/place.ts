@@ -193,7 +193,8 @@ export function dressInto(look: Look, input: PlaceInput, o: { seed?: number; fla
     // iron as a block and not a sheet is a wall somebody built and painted: plaster in that paint
     else if (p.shade === 'metal' && thin > 0.15 && !p.drum) s = S.plaster;
     // a board with words on it: the board here, the words by the sign atlas
-    if (p.shade === 'sign') signOn(look, chunk, p, input.marks?.[p.mark ?? -1]);
+    // (and the board is painted the colour its words stand on, so that it reads as one board out to its edges)
+    if (p.shade === 'sign') c = signOn(look, chunk, p, input.marks?.[p.mark ?? -1]) ?? c;
     const tiny = p.soft === true && Math.max(p.hx, p.hy, p.hz) < 1.2 && Math.min(p.hx, p.hz) < 0.12;
     // a wide sheet of cloth overhead is a roof the sun comes through
     const roof = s === S.cloth && thin === p.hy && p.hx * p.hz > 6 && !INLAY[p.shade + (p.soft && !p.rot && p.hy <= 0.04 ? '' : '!')];
@@ -227,6 +228,9 @@ export function dressInto(look: Look, input: PlaceInput, o: { seed?: number; fla
   const painted = new Map<number, string>();
   for (const p of input.parts) if (p.home !== undefined && HOME_PAINT[p.shade] && !painted.has(p.home)) painted.set(p.home, p.shade);
   const shell = new Geo();
+  // (no board, awning or washing where a stair or a floor goes by it at that height: nobody hangs one across a step)
+  const treads = input.parts.filter((p) => p.shade === 'floor' && !p.ghost && !p.rot), wp = new THREE.Vector3();
+  const clear = (at: THREE.Matrix4, under: number, over: number, reach: number): boolean => { wp.setFromMatrixPosition(at); return !treads.some((p) => { const top = p.y + p.hy; return top > wp.y - under && p.y - p.hy < wp.y + over && Math.abs(p.x - wp.x) < p.hx + reach && Math.abs(p.z - wp.z) < p.hz + reach; }); };
   (input.walls ?? []).forEach((w, wi) => {
     const wr = rng((w.seed ?? Math.round(w.face.at * 31 + w.u[0] * 17 + w.y0 * 7)) + 11);
     const h = w.h ?? ST, back = w.back ?? 3, f = w.face;
@@ -267,13 +271,14 @@ export function dressInto(look: Look, input: PlaceInput, o: { seed?: number; fla
         // a shop has its name on a board hung out over the street, on the storey above it
         if (shops && storey === 0 && row[i] === 's' && fr() < 0.7) {
           const id = fr.pick(BLADES), hgt = Math.min(h * 0.8, 2.3 + fr() * 0.8), wide = hgt * look.atlas.rect(id).aspect, edge = lx + (fr() < 0.5 ? -0.5 : 0.5) * bw * 0.86;
-          const sm = new THREE.Matrix4().multiplyMatrices(at(edge, h + 0.35 + hgt / 2, 0.3 + wide / 2), new THREE.Matrix4().makeRotationY(Math.PI / 2));
-          look.sign(cell.chunk, id, sm, hgt, { lamp: false, depth: 0.12 });
-          if (cell.flat) look.sign(cell.flat, id, sm, hgt, { lamp: false, depth: 0.12 });
-          cell.chunk.add('sign.bracket', new THREE.Matrix4().multiplyMatrices(at(edge, h + 0.42 + hgt, 0), new THREE.Matrix4().makeRotationY(-Math.PI / 2)), fr());
+          const sm = new THREE.Matrix4().multiplyMatrices(at(edge, h + 0.35 + hgt / 2, 0.3 + wide / 2), new THREE.Matrix4().makeRotationY(Math.PI / 2)), free = clear(sm, hgt / 2 + 2.1, hgt / 2, 0.2);
+          if (free) look.sign(cell.chunk, id, sm, hgt, { lamp: false, depth: 0.12 });
+          if (free && cell.flat) look.sign(cell.flat, id, sm, hgt, { lamp: false, depth: 0.12 });
+          if (free) cell.chunk.add('sign.bracket', new THREE.Matrix4().multiplyMatrices(at(edge, h + 0.42 + hgt, 0), new THREE.Matrix4().makeRotationY(-Math.PI / 2)), fr());
         }
         for (const [mod, ax, ay, az] of adds) {
           const am = at(lx + ax * Math.min(1, bw / BAY), ly + ay * (h / ST), az), as = wr();
+          if ((mod === 'attach.awning' && !clear(am, 2, 0.3, 0.3)) || (mod === 'attach.laundry' && !clear(am, 0.95, 0.6, 0.5))) continue;
           cell.chunk.add(mod, am, as, { lod: phone || w.rows.length - 1 - k >= 3 });
           // (an awning is colour a street is known by: the stand-in keeps it)
           if (mod === 'attach.awning') cell.flat?.add(mod, am, as, { lod: true });
@@ -300,17 +305,23 @@ const SIGN_OF: Record<string, string> = {
   'auntie-seven': 'teahouse', 'bounty-wall': 'bounty', 'fook-tak': 'temple', 'dragon-vein': 'no-way', barber: 'barber', herbalist: 'herbalist',
   'west-market-gap': 'west-market', trains: 'trains', 'market-platform': 'west-market', 'night-market': 'night-market', 'goldfish-sign': 'goldfish-steps',
   'the-rim': 'the-rim', 'tower-yard': 'tower-yard', 'stair-arch': 'eighteen-steps', 'steps-station': 'steps-stop', 'station-mast': 'steps-stop',
+  'station-board': 'station', 'kite-house': 'kites',
+  // the doors counted in chalk, down the street to the child's bed
+  'chalk 62': 'chalk-208', 'chalk 53': 'chalk-163', 'chalk 46.4': 'chalk-121', 'chalk 39.4': 'chalk-84', 'chalk 34': 'chalk-52', 'chalk 29.4': 'chalk-31', cot: 'chalk-19',
 };
 /** The words on a board: by whose it is where the Build says, else one of the street's own, fitted to the board. */
-function signOn(look: Look, chunk: KitChunk, p: PlacePart, mark?: PlaceMark): void {
+function signOn(look: Look, chunk: KitChunk, p: PlacePart, mark?: PlaceMark): RGB | null {
   const alongX = p.hx >= p.hz, wide = (alongX ? p.hx : p.hz) * 2, tall = p.hy * 2, deep = (alongX ? p.hz : p.hx) * 2;
-  if (wide < tall * 1.4 || tall < 0.4) return;
-  const h = Math.sin(p.x * 12.9898 + p.z * 78.233 + p.y * 37.7) * 43758.5453, pick = SIGN_OF[mark?.id ?? ''] ?? SIGN_WIDE[Math.floor((h - Math.floor(h)) * SIGN_WIDE.length)];
+  if (wide < tall * 1.4 || tall < 0.4) return null;
+  const h = Math.sin(p.x * 12.9898 + p.z * 78.233 + p.y * 37.7) * 43758.5453, pick = SIGN_OF[(mark?.id ?? '').split('@')[0]] ?? SIGN_WIDE[Math.floor((h - Math.floor(h)) * SIGN_WIDE.length)];
   const r = look.atlas.rect(pick), height = Math.min(tall * 0.92, (wide * 0.94) / r.aspect);
   const turn = new THREE.Matrix4().makeRotationY(alongX ? 0 : Math.PI / 2);
   // (a board that is turned, a sign on a spindle or a gate's leaf, keeps its words: its own turn first)
   const at = p.rot ? new THREE.Matrix4().compose(new THREE.Vector3(p.x, p.y, p.z), new THREE.Quaternion(p.rot.x, p.rot.y, p.rot.z, p.rot.w), new THREE.Vector3(1, 1, 1)).multiply(turn) : turn.setPosition(p.x, p.y, p.z);
   look.sign(chunk, pick, at, height, { depth: deep + 0.06, lamp: false });
+  if (!r.spec.bg) return null;
+  const g = new THREE.Color(r.spec.bg);
+  return [g.r, g.g, g.b];
 }
 
 /** A small place for trying the dressing on: a paved yard and two walls of homes, written as a Build would give them. */

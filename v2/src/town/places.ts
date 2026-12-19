@@ -140,6 +140,6 @@ export const LIVES: readonly PlaceLife[] = [
     // round and round the steam
     ways: [...vein.ways, { id: 'dragon-vein/round-steam', loop: true, who: 'children', people: 3, points: [[-169, 187, -4], [-168.6, 187, 1], [-172, 187, 4.4], [-177, 187, 4.4], [-180.6, 187, 0.5], [-180, 187, -4.5], [-175, 187, -6.6]] }],
     birds: [{ id: 'dragon-vein/birds-yard', at: [-119.4, 187, -5], wide: 1.6, many: 9 }],
-    round: [{ at: [-164, 187, -21.4], r: 0.9 }],
+    round: [{ at: [-164, 187, -21.4], r: 0.9 }, { at: [-154.6, 187, -9], r: 0.9 }],
   },
 ];

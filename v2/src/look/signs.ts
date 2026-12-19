@@ -69,7 +69,7 @@ export const SIGNS: SignSpec[] = [
   { id: 'laundry', text: '洗衣', gloss: 'laundry', style: 'box', fg: '#f4f4f0', bg: '#2a66b8' },
   { id: 'tolet', text: '招租', gloss: 'to let', style: 'paint', vertical: true, fg: '#b3140f', bg: '#e9e3cf' },
   { id: 'square', text: '龍門廣場', gloss: 'Dragon Gate Square', style: 'paint', fg: '#e9e4d2', bg: '#1b2b3a' },
-  { id: 'station', text: '穿樓站', gloss: 'Through-Tower Station (the board over its concourse)', style: 'paint', fg: '#f0c95a', bg: '#12332a', font: 'kai' },
+  { id: 'station', text: '穿樓站', en: 'Through-Tower Station', gloss: 'Through-Tower Station (over its hole, and under its platform)', style: 'paint', fg: '#f0c95a', bg: '#12332a', font: 'kai' },
   { id: 'steps-stop', text: '十八梯站', en: 'Eighteen Steps', gloss: 'Eighteen Steps stop (the boards at its station)', style: 'paint', fg: '#f0c95a', bg: '#12332a' },
   { id: 'herbalist', text: '藥材舖', gloss: 'herbalist: a shop of medicinal materials', style: 'paint', fg: '#f3ecd2', bg: '#5a3418', font: 'kai' },
   { id: 'train-street', text: '火車街', en: 'Train Street', gloss: 'Train Street (the board on its gate)', style: 'paint', fg: '#f3ecd2', bg: '#7a160c', font: 'kai' },
@@ -81,6 +81,14 @@ export const SIGNS: SignSpec[] = [
   { id: 'trains', text: '電車', en: 'Trains', gloss: 'trains (over each place where one gets on)', style: 'paint', fg: '#f3ecd2', bg: '#12332a', font: 'kai' },
   { id: 'night-market', text: '夜市', en: 'Night Market', gloss: 'night market (at the head of the stair down to it)', style: 'paint', fg: '#f3cf62', bg: '#8a1711', font: 'kai' },
   { id: 'goldfish-steps', text: '金魚階', en: 'Goldfish Steps', gloss: 'Goldfish Steps (at the foot of them)', style: 'paint', fg: '#fff4d8', bg: '#c2470c', font: 'kai' },
+  { id: 'kites', text: '紙鳶', en: 'Kites', gloss: 'paper kites (on the kite-seller’s wall)', style: 'paint', fg: '#f3ecd2', bg: '#1f4a6b', font: 'kai' },
+  { id: 'chalk-208', text: '208', gloss: 'a number in chalk on a door that has been counted', style: 'paint', fg: '#f4f2ea', bg: '#2b2422' },
+  { id: 'chalk-163', text: '163', gloss: 'a number in chalk on a door that has been counted', style: 'paint', fg: '#f4f2ea', bg: '#2b2422' },
+  { id: 'chalk-121', text: '121', gloss: 'a number in chalk on a door that has been counted', style: 'paint', fg: '#f4f2ea', bg: '#2b2422' },
+  { id: 'chalk-84', text: '84', gloss: 'a number in chalk on a door that has been counted', style: 'paint', fg: '#f4f2ea', bg: '#2b2422' },
+  { id: 'chalk-52', text: '52', gloss: 'a number in chalk on a door that has been counted', style: 'paint', fg: '#f4f2ea', bg: '#2b2422' },
+  { id: 'chalk-31', text: '31', gloss: 'a number in chalk on a door that has been counted', style: 'paint', fg: '#f4f2ea', bg: '#2b2422' },
+  { id: 'chalk-19', text: '19', gloss: 'a number in chalk on a door that has been counted', style: 'paint', fg: '#f4f2ea', bg: '#2b2422' },
   { id: 'the-rim', text: '崖邊', en: 'The Rim', gloss: 'the cliff’s edge (at the foot of its stair)', style: 'paint', fg: '#f3cf62', bg: '#7a160c', font: 'kai' },
   { id: 'tower-yard', text: '樓下場', en: 'Tower Yard', gloss: 'the yard under the tower (on its gate)', style: 'paint', fg: '#f3cf62', bg: '#4a100b', font: 'kai' },
   { id: 'eighteen-steps', text: '十八梯', en: 'Eighteen Steps', gloss: 'Eighteen Steps (on the arch at its head, and at its station)', style: 'paint', fg: '#f3cf62', bg: '#7a160c', font: 'kai' },
@@ -95,6 +103,8 @@ export const SIGNS: SignSpec[] = [
 export interface SignRect { u: number; v: number; du: number; dv: number; aspect: number; spec: SignSpec; r: number; g: number; b: number }
 
 const CELL = 94;
+/** how wide a character stands: a number's are narrow */
+const advance = (s: SignSpec): number => (/^\d+$/.test(s.text) ? CELL * 0.6 : CELL);
 /** the English line under the characters: its letters, its room */
 const EN = 66, EN_ROOM = 74, EN_FONT = `700 ${EN}px Georgia, "Times New Roman", serif`;
 
@@ -125,23 +135,23 @@ export class SignAtlas {
     const ctx = this.canvas.getContext('2d')!;
     ctx.fillStyle = '#000';
     ctx.fillRect(0, 0, this.size, this.size);
-    let x = 0, y = 0, rowH = 0;
-    const pad = 6;
-    // (tallest first: a shelf of standing boards, then the lying ones, wastes least)
-    const tall = (s: SignSpec): number => (s.vertical ? [...s.text].length : 1);
-    for (const s of [...specs].sort((p, q) => tall(q) - tall(p))) {
-      const n = [...s.text].length;
-      const m = s.style === 'neon' ? 34 : 22; // margin for the glow or the border
-      ctx.font = EN_FONT;
-      const w = (s.vertical ? CELL : Math.max(CELL * n, s.en ? Math.ceil(ctx.measureText(s.en).width) : 0)) + m * 2;
-      const h = (s.vertical ? CELL * n : CELL + (s.en ? EN_ROOM : 0)) + m * 2;
-      if (x + w + pad > this.size) { x = 0; y += rowH + pad; rowH = 0; }
-      if (y + h > this.size) throw new Error('sign atlas full');
+    // each board goes on the first shelf with room for it
+    const pad = 6, shelves: { x: number; y: number; h: number }[] = [];
+    let floor = 0;
+    ctx.font = EN_FONT;
+    const sized = specs.map((s) => {
+      const n = [...s.text].length, m = s.style === 'neon' ? 34 : 22; // margin for the glow or the border
+      return { s, m, w: (s.vertical ? CELL : Math.max(advance(s) * n, s.en ? Math.ceil(ctx.measureText(s.en).width) : 0)) + m * 2, h: (s.vertical ? CELL * n : CELL + (s.en ? EN_ROOM : 0)) + m * 2 };
+    });
+    // (the tallest first, and of those the widest: shelves of boards of one height waste least)
+    for (const { s, m, w, h } of sized.sort((p, q) => q.h - p.h || q.w - p.w)) {
+      let on = shelves.find((q) => q.h >= h && q.x + w <= this.size);
+      if (!on) { if (floor + h > this.size) throw new Error('sign atlas full'); shelves.push((on = { x: 0, y: floor, h })); floor += h + pad; }
+      const { x, y } = on;
       this.draw(ctx, s, x, y, w, h, m);
       const rgb = new THREE.Color(s.style === 'box' ? (s.bg ?? '#fff') : s.fg);
       this.rects.set(s.id, { u: x / this.size, v: 1 - (y + h) / this.size, du: w / this.size, dv: h / this.size, aspect: w / h, spec: s, r: rgb.r, g: rgb.g, b: rgb.b });
-      x += w + pad;
-      rowH = Math.max(rowH, h);
+      on.x += w + pad;
     }
     this.texture.needsUpdate = true;
     this.loadMs = performance.now() - t0;
@@ -159,7 +169,7 @@ export class SignAtlas {
     ctx.textBaseline = 'middle';
     ctx.lineJoin = 'round';
     const each = (fn: (ch: string, cx: number, cy: number) => void) => chars.forEach((ch, i) => {
-      const cx = s.vertical ? x + w / 2 : x + w / 2 + CELL * (i + 0.5 - chars.length / 2);
+      const cx = s.vertical ? x + w / 2 : x + w / 2 + advance(s) * (i + 0.5 - chars.length / 2);
       const cy = s.vertical ? y + m + CELL * (i + 0.5) : y + (h - (s.en ? EN_ROOM : 0)) / 2;
       fn(ch, cx, cy + CELL * 0.03);
     });

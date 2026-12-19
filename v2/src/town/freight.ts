@@ -10,6 +10,38 @@ const LARGE = 1.7, ROTOR = 0.24, OUT = 0.4;
 const COATS = [0xe0301e, 0x1f9d8a, 0xf2a51d, 0xe8558a].map((c) => new THREE.Color(c));
 const GOLD = 0xe9b23a, DARK = 0x23232a, BAMBOO = 0xd9a860, PAPER = 0xb98a56, CORD = 0x8a2a1c, LIT = 0xff7a3a, PALE = 0xf4ead2;
 
+/** one drone with all three loads, made once for every place */
+let model: Record<string, THREE.BufferAttribute> | null = null;
+function drone(): Record<string, THREE.BufferAttribute> {
+  const pos: number[] = [], nor: number[] = [], col: number[] = [], part: number[] = [], hub: number[] = [], c = new THREE.Color(), m = new THREE.Matrix4();
+  // `load`: -1 always there, else only under who carries that; `coat`: in the drone's own colour; `lit`: it shines
+  const put = (g: THREE.BufferGeometry, hex: number, o: { at?: readonly number[]; turn?: number; load?: number; coat?: number; lit?: number; hub?: readonly [number, number] } = {}): void => {
+    const n = g.index ? g.toNonIndexed() : g;
+    n.applyMatrix4(m.makeRotationY(o.turn ?? 0).setPosition(...((o.at ?? [0, 0, 0]) as [number, number, number])));
+    pos.push(...n.attributes.position.array); nor.push(...n.attributes.normal.array); c.set(hex);
+    for (let i = 0; i < n.attributes.position.count; i++) { col.push(c.r, c.g, c.b); part.push(o.load ?? -1, o.coat ?? 0, o.lit ?? 0, o.hub ? 1 : 0); hub.push(o.hub?.[0] ?? 0, o.hub?.[1] ?? 0); }
+  };
+  const drum = (r0: number, r1: number, h: number, n = 8): THREE.BufferGeometry => new THREE.CylinderGeometry(r0, r1, h, n), box = (x: number, y: number, z: number): THREE.BufferGeometry => new THREE.BoxGeometry(x, y, z);
+  // ---- the body, its band, its nose lamp and its tail lamp
+  put(drum(0.11, 0.2, 0.08), 0xffffff, { at: [0, 0.07, 0], coat: 1 }); put(drum(0.215, 0.215, 0.04), GOLD, { at: [0, 0.01, 0] }); put(drum(0.2, 0.12, 0.07), 0xffffff, { at: [0, -0.045, 0], coat: 1 });
+  put(box(0.1, 0.05, 0.04), PALE, { at: [0, 0.02, 0.215], lit: 1 }); put(box(0.06, 0.04, 0.03), LIT, { at: [0, 0.02, -0.215], lit: 1 });
+  for (const a of [0.785, 2.356, 3.927, 5.498]) {
+    const x = Math.sin(a) * OUT, z = Math.cos(a) * OUT;
+    put(box(0.035, 0.03, OUT), DARK, { at: [x / 2, 0.03, z / 2], turn: a }); put(drum(0.03, 0.03, 0.09, 6), DARK, { at: [x, 0.06, z] });
+    // (a ring round each rotor, in the drone's colour: what makes it round from below)
+    for (let i = 0; i < 9; i++) { const b = ((i + 0.5) / 9) * 6.2832; put(box(0.2, 0.045, 0.016), 0xffffff, { at: [x + Math.sin(b) * (ROTOR + 0.03), 0.075, z + Math.cos(b) * (ROTOR + 0.03)], turn: b, coat: 1 }); }
+    put(box(ROTOR * 2, 0.008, 0.045), PALE, { at: [0, 0.11, 0], hub: [x, z] }); put(box(0.045, 0.008, ROTOR * 2), PALE, { at: [0, 0.11, 0], hub: [x, z] });
+  }
+  // ---- what hangs under it
+  for (const [load, x] of [[0, 0.17], [1, 0.12], [2, 0.02]] as const) for (const s of [-1, 1]) put(box(0.012, 0.24, 0.012), CORD, { at: [s * x, -0.19, 0], load });
+  for (let i = 0; i < 2; i++) { put(drum(0.21, 0.21, 0.1), BAMBOO, { at: [0, -0.46 + i * 0.115, 0], load: 0 }); put(drum(0.22, 0.22, 0.02), PAPER, { at: [0, -0.405 + i * 0.115, 0], load: 0 }); }
+  put(drum(0.05, 0.2, 0.05), BAMBOO, { at: [0, -0.255, 0], load: 0 });
+  put(box(0.36, 0.24, 0.28), PAPER, { at: [0, -0.43, 0], load: 1 }); put(box(0.37, 0.245, 0.045), 0xd0392b, { at: [0, -0.43, 0], load: 1 }); put(box(0.045, 0.245, 0.29), 0xd0392b, { at: [0, -0.43, 0], load: 1 });
+  put(drum(0.1, 0.19, 0.09), LIT, { at: [0, -0.35, 0], load: 2, lit: 0.8 }); put(drum(0.19, 0.19, 0.11), LIT, { at: [0, -0.45, 0], load: 2, lit: 0.8 }); put(drum(0.19, 0.1, 0.09), LIT, { at: [0, -0.55, 0], load: 2, lit: 0.8 });
+  put(drum(0.1, 0.1, 0.03), GOLD, { at: [0, -0.3, 0], load: 2 }); put(drum(0.1, 0.1, 0.03), GOLD, { at: [0, -0.605, 0], load: 2 }); put(box(0.03, 0.16, 0.03), GOLD, { at: [0, -0.69, 0], load: 2 });
+  return Object.fromEntries(([['position', pos, 3], ['normal', nor, 3], ['color', col, 3], ['aPart', part, 4], ['aHub', hub, 2]] as const).map(([k, a, n]) => [k, new THREE.Float32BufferAttribute(a, n)]));
+}
+
 export class Freight {
   readonly mesh: THREE.Mesh;
   private readonly data: Float32Array;
@@ -17,35 +49,8 @@ export class Freight {
   private readonly time: any = uniform(0);
 
   constructor(readonly drones: Drones) {
-    const pos: number[] = [], nor: number[] = [], col: number[] = [], part: number[] = [], hub: number[] = [], c = new THREE.Color(), m = new THREE.Matrix4();
-    // `load`: -1 always there, else only under who carries that; `coat`: in the drone's own colour; `lit`: it shines
-    const put = (g: THREE.BufferGeometry, hex: number, o: { at?: readonly number[]; turn?: number; load?: number; coat?: number; lit?: number; hub?: readonly [number, number] } = {}): void => {
-      const n = g.index ? g.toNonIndexed() : g;
-      n.applyMatrix4(m.makeRotationY(o.turn ?? 0).setPosition(...((o.at ?? [0, 0, 0]) as [number, number, number])));
-      pos.push(...n.attributes.position.array); nor.push(...n.attributes.normal.array); c.set(hex);
-      for (let i = 0; i < n.attributes.position.count; i++) { col.push(c.r, c.g, c.b); part.push(o.load ?? -1, o.coat ?? 0, o.lit ?? 0, o.hub ? 1 : 0); hub.push(o.hub?.[0] ?? 0, o.hub?.[1] ?? 0); }
-    };
-    const drum = (r0: number, r1: number, h: number, n = 8): THREE.BufferGeometry => new THREE.CylinderGeometry(r0, r1, h, n), box = (x: number, y: number, z: number): THREE.BufferGeometry => new THREE.BoxGeometry(x, y, z);
-    // ---- the body, its band, its nose lamp and its tail lamp
-    put(drum(0.11, 0.2, 0.08), 0xffffff, { at: [0, 0.07, 0], coat: 1 }); put(drum(0.215, 0.215, 0.04), GOLD, { at: [0, 0.01, 0] }); put(drum(0.2, 0.12, 0.07), 0xffffff, { at: [0, -0.045, 0], coat: 1 });
-    put(box(0.1, 0.05, 0.04), PALE, { at: [0, 0.02, 0.215], lit: 1 }); put(box(0.06, 0.04, 0.03), LIT, { at: [0, 0.02, -0.215], lit: 1 });
-    for (const a of [0.785, 2.356, 3.927, 5.498]) {
-      const x = Math.sin(a) * OUT, z = Math.cos(a) * OUT;
-      put(box(0.035, 0.03, OUT), DARK, { at: [x / 2, 0.03, z / 2], turn: a }); put(drum(0.03, 0.03, 0.09, 6), DARK, { at: [x, 0.06, z] });
-      // (a ring round each rotor, in the drone's colour: what makes it round from below)
-      for (let i = 0; i < 9; i++) { const b = ((i + 0.5) / 9) * 6.2832; put(box(0.2, 0.045, 0.016), 0xffffff, { at: [x + Math.sin(b) * (ROTOR + 0.03), 0.075, z + Math.cos(b) * (ROTOR + 0.03)], turn: b, coat: 1 }); }
-      put(box(ROTOR * 2, 0.008, 0.045), PALE, { at: [0, 0.11, 0], hub: [x, z] }); put(box(0.045, 0.008, ROTOR * 2), PALE, { at: [0, 0.11, 0], hub: [x, z] });
-    }
-    // ---- what hangs under it
-    for (const [load, x] of [[0, 0.17], [1, 0.12], [2, 0.02]] as const) for (const s of [-1, 1]) put(box(0.012, 0.24, 0.012), CORD, { at: [s * x, -0.19, 0], load });
-    for (let i = 0; i < 2; i++) { put(drum(0.21, 0.21, 0.1), BAMBOO, { at: [0, -0.46 + i * 0.115, 0], load: 0 }); put(drum(0.22, 0.22, 0.02), PAPER, { at: [0, -0.405 + i * 0.115, 0], load: 0 }); }
-    put(drum(0.05, 0.2, 0.05), BAMBOO, { at: [0, -0.255, 0], load: 0 });
-    put(box(0.36, 0.24, 0.28), PAPER, { at: [0, -0.43, 0], load: 1 }); put(box(0.37, 0.245, 0.045), 0xd0392b, { at: [0, -0.43, 0], load: 1 }); put(box(0.045, 0.245, 0.29), 0xd0392b, { at: [0, -0.43, 0], load: 1 });
-    put(drum(0.1, 0.19, 0.09), LIT, { at: [0, -0.35, 0], load: 2, lit: 0.8 }); put(drum(0.19, 0.19, 0.11), LIT, { at: [0, -0.45, 0], load: 2, lit: 0.8 }); put(drum(0.19, 0.1, 0.09), LIT, { at: [0, -0.55, 0], load: 2, lit: 0.8 });
-    put(drum(0.1, 0.1, 0.03), GOLD, { at: [0, -0.3, 0], load: 2 }); put(drum(0.1, 0.1, 0.03), GOLD, { at: [0, -0.605, 0], load: 2 }); put(box(0.03, 0.16, 0.03), GOLD, { at: [0, -0.69, 0], load: 2 });
-
     const geo = new THREE.InstancedBufferGeometry(), many = drones.all.length;
-    for (const [k, a, n] of [['position', pos, 3], ['normal', nor, 3], ['color', col, 3], ['aPart', part, 4], ['aHub', hub, 2]] as const) geo.setAttribute(k, new THREE.Float32BufferAttribute(a, n));
+    for (const [k, a] of Object.entries((model ??= drone()))) geo.setAttribute(k, a);
     this.data = new Float32Array(many * 12); this.buf = new THREE.InstancedInterleavedBuffer(this.data, 12, 1); this.buf.setUsage(THREE.DynamicDrawUsage);
     geo.setAttribute('iAt', new THREE.InterleavedBufferAttribute(this.buf, 4, 0)); geo.setAttribute('iHow', new THREE.InterleavedBufferAttribute(this.buf, 4, 4)); geo.setAttribute('iCoat', new THREE.InterleavedBufferAttribute(this.buf, 4, 8));
     geo.instanceCount = many;
