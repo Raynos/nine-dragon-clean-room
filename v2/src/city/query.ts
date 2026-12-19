@@ -3,15 +3,16 @@
  * street is nearest, what Level is this ground, which Districts are next door.
  */
 import {
-  clamp01, inPoly, inPrism, lerp3, polyDist, triDist, wellAt,
+  clamp01, inPoly, inPrism, lerp3, polyDist, segDist, triDist, wellAt,
 } from './geom';
+import { SHOP } from './open';
 import type {
-  CityPlan, District, DistrictId, Link, Place, Prism, Stratum, Street, Vec3, Well, WellId,
+  CityPlan, District, DistrictId, Link, Overlook, Place, Prism, Stratum, Street, Vec3, Well, WellId,
 } from './types';
 
 /** What fills a point. 'building' is inside a District, 'mass' is filler. */
 export type Fill =
-  | 'outside' | 'landmark' | 'street' | 'place' | 'link' | 'well' | 'view-cut' | 'building' | 'mass' | 'sky';
+  | 'outside' | 'landmark' | 'street' | 'place' | 'link' | 'well' | 'view-cut' | 'overlook' | 'building' | 'mass' | 'sky';
 
 export interface Spot {
   readonly stratum: Stratum | null;
@@ -29,11 +30,10 @@ export interface NearStreet {
   readonly dist: number;
 }
 
-/** Open height over a street: wider streets stand taller. */
-export const streetClear = (width: number): number => Math.min(10, 4 + width * 0.6);
-
 interface Segment {
   a: Vec3; b: Vec3; half: number; clear: number;
+  /** Half the width above the shop fronts. */
+  wide: number;
   street?: Street; link?: Link;
 }
 
@@ -47,6 +47,7 @@ export class CityQuery {
   private readonly prisms: { prism: Prism; district: District }[][] = Array.from({ length: N * N }, () => []);
   private readonly allPrisms: { prism: Prism; district: District }[] = [];
   private readonly solids: { prism: Prism; id: string }[][] = Array.from({ length: N * N }, () => []);
+  private readonly holes: Overlook[][] = Array.from({ length: N * N }, () => []);
   private readonly wells: { well: Well; box: [number, number, number, number] }[];
   private readonly next = new Map<DistrictId, readonly DistrictId[]>();
   private readonly byId: Map<DistrictId, District>;
@@ -63,14 +64,15 @@ export class CityQuery {
       }
       for (const place of district.places) this.eachColumn(place.poly, 0, (c) => this.places[c].push(place));
       for (const street of district.streets) {
-        this.addPath(street.path, { half: street.width / 2, clear: streetClear(street.width), street });
+        this.addPath(street.path, { half: street.width / 2, wide: street.gap / 2, clear: street.open, street });
       }
     }
     for (const link of plan.links) {
       if (link.kind === 'stairs' || link.kind === 'ramp' || link.kind === 'bridge' || link.kind === 'ladder') {
-        this.addPath(link.path, { half: link.width / 2, clear: link.kind === 'ladder' ? 2.5 : 4, link });
+        this.addPath(link.path, { half: link.width / 2, wide: link.width / 2, clear: link.kind === 'ladder' ? 2.5 : 4, link });
       }
     }
+    for (const o of plan.overlooks) this.eachColumn([[o.a[0], o.a[2]], [o.b[0], o.b[2]]], o.half, (c) => this.holes[c].push(o));
     this.wells = plan.wells.map((well) => {
       const pts = well.sections.flatMap((s) => s.poly);
       return {
@@ -151,6 +153,7 @@ export class CityQuery {
     for (const c of this.plan.viewCuts) {
       if (triDist([x, y, z], c.a, c.b, c.target) <= c.half) return spot('view-cut', null, district, well);
     }
+    for (const o of this.holes[col]) if (segDist([x, y, z], o.a, o.b) <= o.half) return spot('overlook', o.to, district, well);
     if (district) return spot('building', null, district, well);
     return spot(y > this.skylineAt(x, z) ? 'sky' : 'mass', null, null, null);
   }
@@ -222,8 +225,8 @@ export class CityQuery {
   private addPath(path: readonly Vec3[], seg: Omit<Segment, 'a' | 'b'>): void {
     for (let i = 0; i + 1 < path.length; i++) {
       const s: Segment = { ...seg, a: path[i], b: path[i + 1] };
-      const lo = (k: 0 | 2): number => cellOf(Math.min(s.a[k], s.b[k]) - s.half + 250);
-      const hi = (k: 0 | 2): number => cellOf(Math.max(s.a[k], s.b[k]) + s.half + 250);
+      const lo = (k: 0 | 2): number => cellOf(Math.min(s.a[k], s.b[k]) - s.wide + 250);
+      const hi = (k: 0 | 2): number => cellOf(Math.max(s.a[k], s.b[k]) + s.wide + 250);
       const y0 = cellOf(Math.min(s.a[1], s.b[1]) - 1), y1 = cellOf(Math.max(s.a[1], s.b[1]) + s.clear);
       for (let x = lo(0); x <= hi(0); x++) {
         for (let y = y0; y <= y1; y++) for (let z = lo(2); z <= hi(2); z++) this.segs[(x * N + y) * N + z].push(s);
@@ -254,7 +257,8 @@ function heightOver(s: Segment, x: number, y: number, z: number): number | null 
   const l2 = dx * dx + dz * dz;
   const t = l2 ? clamp01(((x - s.a[0]) * dx + (z - s.a[2]) * dz) / l2) : 0;
   const p = lerp3(s.a, s.b, t);
-  if (Math.hypot(x - p[0], z - p[2]) > s.half) return null;
+  const off = Math.hypot(x - p[0], z - p[2]);
+  if (off > (y - p[1] >= SHOP ? s.wide : s.half)) return null;
   if (s.link?.kind === 'ladder') {
     // A ladder shaft is open over its whole climb.
     const top = Math.max(s.a[1], s.b[1]), low = Math.min(s.a[1], s.b[1]);

@@ -9,6 +9,7 @@
 import { M } from '../metrics';
 import { wellAt } from './geom';
 import { box, drum, end } from './make';
+import { overlooks } from './overlooks';
 import { LINKS, CONNECTIONS } from './links';
 import { RIDES } from './rides';
 import { FLOOR } from './strata/floor';
@@ -123,7 +124,7 @@ const ANCHORS: readonly AnchorVolume[] = [
     }))),
 ];
 
-export const PLAN: CityPlan = {
+const BASE: CityPlan = {
   size: 500,
   strata: STRATA,
   districts: [...HEIGHTS, ...ROOFS, ...ROADS, ...MAZE, ...OLD_STREETS, ...METRO, ...FLOOR],
@@ -157,6 +158,7 @@ export const PLAN: CityPlan = {
   ],
   anchors: ANCHORS,
   viewCuts: VIEW_CUTS,
+  overlooks: [],
   falls: FALLS,
   chase: CHASE,
   spireTip: SPIRE_TIP,
@@ -173,3 +175,5 @@ export const PLAN: CityPlan = {
     [414, 428, 436, 424, 412, 414, 422, 440, 448, 430],
   ],
 };
+
+export const PLAN: CityPlan = { ...BASE, overlooks: overlooks(BASE) };

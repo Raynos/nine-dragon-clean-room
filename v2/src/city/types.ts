@@ -45,6 +45,10 @@ export interface Street {
   /** Full width in metres, 3 to 12. */
   readonly width: number;
   readonly path: readonly Vec3[];
+  /** Open height over the paving, metres: city/open.ts. */
+  readonly open: number;
+  /** Wall to wall above the shop fronts, metres. */
+  readonly gap: number;
   /** Crosses a Well on a deck of its own. */
   readonly bridge?: boolean;
   /** Under a roof of its own: no view of the sky or the Spire. */
@@ -262,6 +266,16 @@ export interface ViewCut {
   readonly half: number;
 }
 
+/** A hole knocked through the Mass from a canyon to another street, so each shows the other. */
+export interface Overlook {
+  readonly from: string;
+  readonly to: string;
+  /** Eye on the canyon's paving, and just over the other street's. */
+  readonly a: Vec3;
+  readonly b: Vec3;
+  readonly half: number;
+}
+
 export interface Fall {
   readonly id: string;
   readonly well: WellId;
@@ -295,6 +309,7 @@ export interface CityPlan {
   readonly dungeons: readonly Dungeon[];
   readonly anchors: readonly AnchorVolume[];
   readonly viewCuts: readonly ViewCut[];
+  readonly overlooks: readonly Overlook[];
   readonly falls: readonly Fall[];
   readonly chase: readonly ChaseLeg[];
   /** The Spire's beacon. */

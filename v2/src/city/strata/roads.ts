@@ -43,7 +43,7 @@ export const ROADS: readonly District[] = [
       S.street('bridge-foot', 'Bridge foot', 5, [[160, 271, -84], [154, 274, -98]]),
     ],
     places: [
-      S.place('square', 'Dragon Gate Square', 260, 26, [[14, -20], [28, -41], [50, -47.5], [60, -44], [90, -38], [100, -10], [96, 26], [60, 38], [20, 32]]),
+      S.place('square', 'Dragon Gate Square', 260, 62, [[14, -20], [28, -41], [50, -47.5], [60, -44], [90, -38], [100, -10], [96, 26], [60, 38], [20, 32]]),
       S.place('rim-terrace', 'Rim terrace', 268, 40, [[20, -90], [35, -86], [36, -66], [34, -54], [14, -62], [17, -78]], 'throat'),
       S.place('arcade-court', 'Arcade court', 267, 30, [[-44, 14], [-26, 12.4], [-24, 20], [-24, 41], [-46, 38]]),
     ],
@@ -77,7 +77,7 @@ export const ROADS: readonly District[] = [
     ],
     places: [
       N.place('platform', 'Monorail platform', 286, 7, [[-24, -206], [-8, -206], [-8, -158], [-24, -158]]),
-      N.place('tower-yard', 'Tower yard', 267, 12, [[-38, -146], [-12, -146], [-10, -129], [-36, -130]]),
+      N.place('tower-yard', 'Tower yard', 267, 30, [[-38, -146], [-12, -146], [-10, -129], [-36, -130]]),
     ],
     landmark: mark('through-tower', 'The tower with a lit hole through its middle', [-16, 328, -182], [
       box(-38, 6, -202, -162, 227, 284), box(-38, -25, -202, -162, 284, 294), box(-7, 6, -202, -162, 284, 294), box(-38, 0, -202, -162, 294, 331),
@@ -113,8 +113,8 @@ export const ROADS: readonly District[] = [
       M.street('tinkers-row', 'Tinkers’ Row', 6, [[-162, 262, 160], [-146, 259, 172]]),
     ],
     places: [
-      M.place('night-market', 'Night market', 260, 14, [[-160, -18], [-138, -22], [-134, 4], [-156, 8]]),
-      M.place('engine-shed', 'Engine shed under the viaduct', 266.5, 16, [[-170, -156], [-140.5, -161], [-135, -136], [-166, -130]]),
+      M.place('night-market', 'Night market', 260, 40, [[-160, -18], [-138, -22], [-134, 4], [-156, 8]]),
+      M.place('engine-shed', 'Engine shed under the viaduct', 266.5, 18, [[-170, -156], [-140.5, -161], [-135, -136], [-166, -130]]),
     ],
     landmark: mark('kowloon-sign', 'The 15 m rotating 九龍城 sign', [-236, 278, 12], [box(-239, -233, 11, 13, 263, 278)], '九龍城'),
     machine: { name: 'The six-turn spiral ramp and a car lift', at: [-190, 254, 11] },
@@ -144,7 +144,7 @@ export const ROADS: readonly District[] = [
       E.street('tinkers-landing', 'Tinkers’ landing', 5, [[-122, 250, 190], [-115, 249, 214], [-92, 246, 220]]),
     ],
     places: [
-      E.place('mid-landing', 'The long landing', 222, 14, [[-54, 150], [-34, 150], [-32, 168], [-52, 170]]),
+      E.place('mid-landing', 'The long landing', 222, 45, [[-54, 150], [-34, 150], [-32, 168], [-52, 170]]),
     ],
     landmark: mark('red-lanterns', 'Red lanterns down the whole stair', [8, 278, 206], [drum(8, 206, 1.5, 251, 278, 6)]),
     machine: { name: 'The stair; a goods funicular beside it', at: [48, 270, 226] },

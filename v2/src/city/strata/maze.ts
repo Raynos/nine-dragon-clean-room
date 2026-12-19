@@ -30,7 +30,7 @@ export const MAZE: readonly District[] = [
     ],
     places: [
       G.place('stage', 'The stage, slung over the Throat', 215, 16, [[33, -72], [47, -73], [47, -57], [34, -56]], 'throat'),
-      G.place('pear-court', 'Pear court', 206, 14, [[-64, -74], [-40, -76], [-36, -50], [-62, -46]]),
+      G.place('pear-court', 'Pear court', 206, 34, [[-64, -74], [-40, -76], [-36, -50], [-62, -46]]),
     ],
     landmark: mark('proscenium', 'The gold proscenium hanging in the Throat', [40, 229, -74], [box(34, 46, -75, -73.5, 215, 229)]),
     machine: { name: 'Zigzag stairs down the wall; a lift station', at: [64, 215, -40] },
@@ -59,7 +59,7 @@ export const MAZE: readonly District[] = [
       T.street('shared-kitchen', 'Shared-kitchen cut', 3, [[-176, 207, 122], [-166, 217, 150], [-150, 226, 180]]),
     ],
     places: [
-      T.place('noodle-court', 'Mr. Ho’s noodle court', 194, 12, [[-48, 42], [-28, 42], [-26, 60], [-46, 62]]),
+      T.place('noodle-court', 'Mr. Ho’s noodle court', 194, 30, [[-48, 42], [-28, 42], [-26, 60], [-46, 62]]),
     ],
     landmark: mark('hundred-signs', 'A wall of a hundred dentist signs (牙醫)', [-60, 215, 84], [box(-64, -57, 82, 86, 203, 215)], '牙醫'),
     machine: { name: 'Stair shafts through buildings', at: [-110, 224, 142] },

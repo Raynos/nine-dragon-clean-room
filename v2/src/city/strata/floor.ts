@@ -56,7 +56,7 @@ export const FLOOR: readonly District[] = [
       P.street('seep-lane', 'Seep lane', 4, [[-85, 26, -84], [-92, 22, -116], [-112, 16, -144], [-84, 10, -172], [-44, 6, -164], [-26, 9, -126], [-50, 16, -66]]),
     ],
     places: [
-      P.place('ossuary', 'The ossuary', 10, 14, [[-190, -12], [-166, -16], [-158, 6], [-172, 18], [-190, 10]]),
+      P.place('ossuary', 'The ossuary', 10, 22, [[-190, -12], [-166, -16], [-158, 6], [-172, 18], [-190, 10]]),
     ],
     landmark: mark('ossuary-lamps', 'Ossuary lamps hung on the piles', [-178, 22, 2], [drum(-178, 2, 2.5, 10, 26, 6)]),
     machine: { name: 'Rungs and grapple rings up the piles', at: [-135, 36, -30] },
