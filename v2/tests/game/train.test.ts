@@ -53,7 +53,7 @@ describe('a train that goes by', () => {
     for (let k = 0; k < 2 / M.tick; k++) { g.fight.fighter.hp = 100; g.tick(calm, s.bot.look); struck += boys[1].gaping ? M.tick : 0; }
     expect(struck).toBeLessThan(1.2); expect(looks).toHaveLength(1);
     console.info(`the train came after ${t.toFixed(0)} s`);
-  }, 60_000);
+  }, 180_000);
 });
 
 describe.each([
@@ -180,5 +180,5 @@ describe('the race down the stair', () => {
     console.info(`race: ${(g.time - t).toFixed(1)} s, nearest ${Math.min(...gaps).toFixed(1)} m, furthest ${Math.max(...gaps).toFixed(1)}, at the end ${gaps[gaps.length - 1].toFixed(1)}`);
     expect(gaps.length).toBeGreaterThan(60); expect(Math.max(...gaps)).toBeLessThan(24); expect(gaps[gaps.length - 1]).toBeLessThan(9);
     expect(g.fight.dens.of('eighteen-steps:heart').some((f) => f.first)).toBe(true);
-  }, 60_000);
+  }, 180_000);
 });

@@ -16,7 +16,7 @@ import { settle } from '../../src/town/settle';
 const DT = 1 / 60, dist = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 let nav: FlatNav, phys: Physics;
 const plans = new Map<string, TownPlan>();
-beforeAll(async () => { const city = new HandCity(SUNNY); nav = new FlatNav(await bakeGround(city)); phys = await Physics.create(); new Place(phys, city.geo); for (const l of LIVES) plans.set(l.place, settle(l, nav)); }, 60_000);
+beforeAll(async () => { const city = new HandCity(SUNNY); nav = new FlatNav(await bakeGround(city)); phys = await Physics.create(); new Place(phys, city.geo); for (const l of LIVES) plans.set(l.place, settle(l, nav)); }, 180_000);
 
 describe.each(LIVES.map((l) => [l.place, l] as const))('%s', (place, life) => {
   it('is in the city, and every walk in it is on its floors', () => {

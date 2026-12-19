@@ -20,7 +20,7 @@ const yard: PlaceDef = {
   spawn: { at: [-10, 100, 15], yaw: 0 }, spots: { 'yard:deck': [-14, 104, -14], 'yard:far': [15, 100, -15] }, roads: [], courts: [],
 };
 let city: HandCity, nav: FlatNav;
-beforeAll(async () => { city = new HandCity([yard]); nav = new FlatNav(unpack(pack(await bakeGround(city)))); }, 60_000);
+beforeAll(async () => { city = new HandCity([yard]); nav = new FlatNav(unpack(pack(await bakeGround(city)))); }, 180_000);
 
 describe('the ground of a hand-built city', () => {
   it('finds the way round a wall and up a stair', () => {

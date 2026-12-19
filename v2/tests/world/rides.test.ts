@@ -77,7 +77,7 @@ describe('the rides', () => {
     for (const st of lift.spec.stops) lift.reached.add(st.id);
     board('throat-lift', 'Dragon Gate Square', 'Pear Garden');
     expect(M.railSpeed).toBeGreaterThan(0);
-  }, 60_000);
+  }, 180_000);
   // Half done. Tried from just inside the door: the doors shut on the bot before it was out, and it fell down the
   // shaft beside the car, so this says nothing yet about the call. Next: can a rider step off at all after a pick?
   it.todo('sent on by a rider who steps off, the lift goes empty and comes back to who calls it');

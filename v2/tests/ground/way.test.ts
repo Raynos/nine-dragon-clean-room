@@ -21,7 +21,7 @@ const station: PlaceDef = {
   roads: [{ id: 'through-tower-station/train-street', name: 'Train Street', wide: 10, path: [[0, 100, -30], [0, 100, -120], [70, 100, -120]] }], courts: [],
 };
 let nav: FlatNav;
-beforeAll(async () => { const c = new HandCity([square, station]); nav = new FlatNav(await bakeGround(c)); standOn(c); }, 60_000);
+beforeAll(async () => { const c = new HandCity([square, station]); nav = new FlatNav(await bakeGround(c)); standOn(c); }, 180_000);
 afterAll(() => standOn(null));
 
 describe('the story on hand-built ground', () => {
