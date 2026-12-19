@@ -1,13 +1,13 @@
-// Where a name is. Quests, dens and people stand at places of the city plan and never at numbers, so the plan may
-// move under them: 'west-market/night-market' is a place's middle, 'eighteen-steps/steps-down@0.2' a fifth of the
-// way along a street. A station's name is its door.
+// Where a name is, on today's plan. The story asks by role ('west-market:heart', quests/places.ts); the walker's own
+// streets come with the names of the plan ('west-market/night-market', 'eighteen-steps/steps-down@0.2').
 import { centroid, pathLength } from '../city/geom';
 import { PLAN } from '../city/plan';
 import type { DistrictId, Vec3 } from '../city/types';
 import type { Vec } from '../core/hook';
 import type { Nav } from '../foes/nav';
+import { PLACES, type Where } from '../quests/places';
 
-export type Where = `${DistrictId}/${string}` | `monorail/${string}`;
+export type { Where };
 
 const paths = new Map<string, readonly Vec3[]>(), spots = new Map<string, Vec3>(), names = new Map<string, string>();
 for (const d of PLAN.districts) {
@@ -16,13 +16,16 @@ for (const d of PLAN.districts) {
 }
 for (const r of PLAN.rides) for (const s of r.stations) { spots.set(s.id, s.door); names.set(s.id, s.name); }
 
-export const districtOf = (w: string): DistrictId => w.split('/')[0] as DistrictId;
-export const nameOf = (w: string): string => names.get(w.split('@')[0]) ?? w;
-export const known = (w: string): boolean => names.has(w.split('@')[0]);
+/** the plan's own name for it */
+export const placeOf = (w: string): string => (PLACES as Record<string, string>)[w] ?? w;
+/** the District it lies in: a station belongs to its line, so there the role says */
+export const districtOf = (w: string): DistrictId => { const d = placeOf(w).split('/')[0]; return (d === 'monorail' ? w.split(':')[0] : d) as DistrictId; };
+export const nameOf = (w: string): string => names.get(placeOf(w).split('@')[0]) ?? w;
+export const known = (w: string): boolean => names.has(placeOf(w).split('@')[0]);
 
 /** the point a name stands for, on the plan */
 export function pointOf(w: string): Vec {
-  const [id, part] = w.split('@'), spot = spots.get(id), path = paths.get(id);
+  const [id, part] = placeOf(w).split('@'), spot = spots.get(id), path = paths.get(id);
   if (spot) return { x: spot[0], y: spot[1], z: spot[2] };
   if (!path) throw new Error(`no such place: ${w}`);
   let run = pathLength(path) * Math.min(1, Math.max(0, Number(part ?? 0.5)));

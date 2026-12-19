@@ -1,0 +1,129 @@
+// The game kept between visits: one save, in the browser, written as they play. Nothing read back is believed until
+// it is checked, because three things change under a save: people's browsers, the quests, and the shape of the city.
+// So a step is kept with its words (steps may be put in before it), what is carried is worked out again from the
+// quests, and where they stood is a point only while that District is as it was, and a name after that.
+import { PLAN } from '../city/plan';
+import type { Vec } from '../core/hook';
+import type { Nav } from '../foes/nav';
+import { MAIN } from '../quests/main';
+import { PLACES } from '../quests/places';
+import { SIDES } from '../quests/sides';
+import type { Quest } from '../quests/types';
+import { EDGE, newProgress, NEXT, TOP_LEVEL } from './progress';
+import { POCKET } from './shop';
+import { freshSave, START, type GameSave } from './state';
+import { groundOf, known, placeOf } from './where';
+
+export const KEY = 'nine-dragon.v2.save', VERSION = 1;
+interface File { v: number; at: number; state: unknown; /** the words of each step in state.quests.on */ steps: Record<string, string>; /** the shape of the District they stood in */ shape: string }
+export interface Loaded { save: GameSave; /** the point they stood at still means what it did */ sure: boolean }
+
+const ALL: readonly Quest[] = [...MAIN, ...SIDES];
+const districtId = (on: string): string => placeOf(on).split('/')[0];
+/** changes whenever a street or a place of that District does */
+export function shapeOf(on: string): string {
+  const id = districtId(on), d = PLAN.districts.find((x) => x.id === id), s = d ? JSON.stringify([d.streets.map((x) => [x.id, x.path]), d.places.map((x) => [x.id, x.y, x.poly])]) : '';
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+  return (h >>> 0).toString(36);
+}
+
+export function write(s: GameSave, now = Date.now()): string {
+  const steps: Record<string, string> = {};
+  for (const [id, n] of Object.entries(s.quests.on)) { const step = ALL.find((q) => q.id === id)?.steps[n]; if (step) steps[id] = step.text; }
+  return JSON.stringify({ v: VERSION, at: now, state: s, steps, shape: shapeOf(s.spot.on) } satisfies File);
+}
+
+type Bag = Record<string, unknown>;
+const bag = (x: unknown): Bag => (x && typeof x === 'object' && !Array.isArray(x) ? (x as Bag) : {});
+const num = (x: unknown, lo: number, hi: number, or: number): number => (typeof x === 'number' && Number.isFinite(x) ? Math.min(hi, Math.max(lo, x)) : or);
+const int = (x: unknown, lo: number, hi: number, or: number): number => Math.floor(num(x, lo, hi, or));
+const strings = (x: unknown): string[] => [...new Set(Array.isArray(x) ? x.filter((s): s is string => typeof s === 'string') : [])];
+
+/** 'newer': a later build wrote it, so it is to be left alone. Null: nothing there that can be used. */
+export function read(raw: string | null): Loaded | 'newer' | null {
+  if (!raw) return null;
+  let file: Bag;
+  try { file = bag(JSON.parse(raw)); } catch { return null; }
+  if (typeof file.v !== 'number') return null;
+  if (file.v > VERSION) return 'newer';
+  if (file.v !== VERSION || !file.state || typeof file.state !== 'object') return null;
+  const s = bag(file.state), p = bag(s.progress), q = bag(s.quests), on = bag(q.on), steps = bag(file.steps), spot = bag(s.spot), at = bag(spot.at);
+  const save = freshSave(), fresh = newProgress();
+
+  const level = int(p.level, 1, TOP_LEVEL, fresh.level);
+  save.progress = { level, xp: level >= TOP_LEVEL ? 0 : int(p.xp, 0, NEXT[level - 1] - 1, 0), coins: int(p.coins, 0, 99999, 0), edge: int(p.edge, 0, EDGE.price.length, 0), lining: int(p.lining, 0, 3, 0), buns: int(p.buns, 0, POCKET, 0) };
+
+  save.quests.done = strings(q.done).filter((id) => ALL.some((x) => x.id === id));
+  const flags = new Set(strings(q.flags)), real = new Set<string>(), carry = new Set<string>();
+  for (const x of ALL) {
+    const done = save.quests.done.includes(x.id), saved = on[x.id];
+    let n = done ? x.steps.length : 0;
+    if (!done && typeof saved === 'number') {
+      const named = x.steps.map((st, i) => (st.text === steps[x.id] ? i : -1)).filter((i) => i >= 0);
+      // the step with those words, the nearest one when two have them; else the quest from its beginning
+      n = named.length ? named.reduce((a, b) => (Math.abs(b - saved) < Math.abs(a - saved) ? b : a)) : 0;
+      save.quests.on[x.id] = n;
+    }
+    x.steps.forEach((st, i) => {
+      if (st.goal.do === 'talk') for (const b of st.goal.say) if (typeof b !== 'string' && 'choose' in b) for (const c of b.choose) if (c.flag) real.add(c.flag);
+      if (st.flag) real.add(st.flag);
+      if (i >= n) return;
+      if (st.flag) flags.add(st.flag);
+      if (st.takes) carry.delete(st.takes);
+      if (st.gives) carry.add(st.gives);
+    });
+  }
+  save.quests.flags = [...flags].filter((f) => real.has(f));
+  save.quests.carry = [...carry] as GameSave['quests']['carry'];
+  save.quests.tracked = typeof q.tracked === 'string' && q.tracked in save.quests.on ? q.tracked : null;
+
+  save.lifts = strings(s.lifts);
+  save.seconds = num(s.seconds, 0, 1e9, 0);
+  const name = typeof spot.on === 'string' ? spot.on : START, point = [at.x, at.y, at.z], whole = point.every((v) => typeof v === 'number' && Number.isFinite(v));
+  // a street that is gone: the heart of its District, if that still has one
+  const heart = `${districtId(name)}:heart`;
+  save.spot.on = known(name) ? name : heart in PLACES ? heart : START;
+  if (whole) save.spot.at = { x: at.x as number, y: at.y as number, z: at.z as number };
+  return { save, sure: whole && save.spot.on === name && file.shape === shapeOf(name) };
+}
+
+/** solid ground for them to stand on: where they were, or the name of it */
+export function settleIn({ save, sure }: Loaded, nav: Nav): Vec {
+  const was = save.spot.at, there = sure ? nav.nearest(was, 1.5) : null;
+  return there && Math.abs(there.y - was.y) < 1 ? there : groundOf(save.spot.on, nav);
+}
+
+type Shelf = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
+const browsers = (): Shelf | null => { try { return globalThis.localStorage ?? null; } catch { return null; } };
+/** at least this long between two writes nobody asked for (s) */
+const EVERY = 20;
+
+/** The one save. Storage may be missing, full or forbidden, and the game goes on without it. */
+export class Keeper {
+  private t = 0;
+  /** nothing more is written: a newer build's save, or a game that was just thrown away */
+  private shut = false;
+  constructor(private readonly shelf: Shelf | null = browsers()) {}
+  load(): Loaded | null {
+    let raw: string | null = null;
+    try { raw = this.shelf?.getItem(KEY) ?? null; } catch { /* as if there were none */ }
+    const got = read(raw);
+    if (got === 'newer') { this.shut = true; return null; }
+    // (what cannot be read is kept beside it, for whoever looks into it)
+    if (raw && !got) try { this.shelf!.setItem(`${KEY}.bad`, raw); } catch { /* then not */ }
+    return got;
+  }
+  /** Writes it. False when it could not be. */
+  keep(s: GameSave): boolean {
+    this.t = 0;
+    if (this.shut || !this.shelf) return false;
+    try { this.shelf.setItem(KEY, write(s)); return true; } catch { return false; }
+  }
+  tick(dt: number, s: () => GameSave): void { if ((this.t += dt) >= EVERY) this.keep(s()); }
+  /** for a new game. `last`: this page writes no more, it is about to go */
+  forget(last = false): void {
+    if (last) this.shut = true;
+    try { this.shelf?.removeItem(KEY); } catch { /* nothing to forget */ }
+  }
+}

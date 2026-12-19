@@ -27,6 +27,9 @@ import type { Tier } from '../render/tier';
 import { View } from '../render/view';
 import { drawStops } from '../ui/stops';
 import { touchControls } from '../ui/touch';
+import { NO_SCENES, scenePage } from '../scene/page';
+import { Town } from '../town/town';
+import { cellOf } from '../core/space';
 import { CityLook } from './look';
 import { rideSpecs, shutRides } from './rides';
 import { CitySource } from './source';
@@ -86,13 +89,17 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   const resize = () => view.resize(innerWidth, innerHeight, Math.min(devicePixelRatio, tier.maxDpr));
   addEventListener('resize', resize);
   resize();
-  if (q.get('dress') === '1') dressed = await (await import('../look/city')).CityDress.create({ renderer, view, tier, source, at: spawn });
+  // the game is played in the dressed city; a grey one is ?dress=0. The dressing follows the hero, so it starts where they stand
+  const look2 = q.get('dress') === '1' || (begin && q.get('dress') !== '0') ? await (await import('../look/city')).CityDress.create({ renderer, view, tier, source, at: spawn, cam, hero, yawGiven: q.has('yaw') || !!begin }) : null;
+  dressed = look2;
   const where = new CityQuery(PLAN), size = () => `${canvas.width}x${canvas.height}`;
   const draws = () => { const r = renderer.info.render; return `${r.drawCalls} draws, ${(r.triangles / 1000).toFixed(0)}k triangles`; };
   const live = q.get('live') === '1' ? livePanel(tier.fps, () => `${tier.name} tier, ${backend}, ${size()}\n${draws()}\ncells in ${stream.loaded}, stood still for one ${stream.heldFor.toFixed(1)} s\nslowest cell ${source.worst.id} ${source.worst.ms.toFixed(0)} ms`) : null;
 
   const sound = new PageSound(q, tier.name, { where, phys });
-  const play = begin && new game.Play({ begin, scene: view.scene, camera: view.camera, place, hero, rides, cam, input, sound, q });
+  const play = begin && new game.Play({ begin, scene: view.scene, camera: view.camera, place, hero, rides, cam, input, sound, q, view, dress: look2, phone: tier.name === 'phone' });
+  // the street's people: in the empty city for now; the game gives them its own folk, foes and quests first (town/town.ts, TownNow)
+  const town = still || play ? null : new Town({ scene: view.scene, phys, tier, sound, rides, ready: (p) => stream.ready(cellOf(p.x, p.y, p.z)) }), subs = town && scenePage(NO_SCENES, () => town.said());
   const governor = new FrameGovernor(tier.fps), clock = new TickClock();
   const was = { ...hero.pos }, feet = { ...hero.pos }, looked = { x: 0, y: 0 };
   let last = 0, time = 0, tagged = 0, said = 0, news = '', st = hero.st;
@@ -110,6 +117,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
     if (rescue.tick()) { Object.assign(was, hero.pos); said = time + 3; news = 'back on solid ground'; }
     if (rides.news) { said = time + 3; news = `open: ${rides.news}`; rides.news = null; }
     phys.step();
+    town?.tick({ hero: hero.pos, vel: hero.vel, grounded: hero.grounded || rides.carrying !== null });
     if (hero.st === 'stun' && st !== 'stun') cam.shake(0.5);
     st = hero.st;
     if (input.consume('reload')) { hero.teleport(spawn, Math.PI); rescue.placed(); Object.assign(was, hero.pos); }
@@ -140,12 +148,15 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
     const arm = play?.lens(feet, innerWidth / innerHeight);
     play?.draw(dt);
     look.draw(now, cam.eye, hero.zip?.a ?? (still ? null : hero.hook));
-    view.draw(hero, feet, cam, k);
+    const lens = play?.eye(dt, innerWidth / innerHeight, k) ?? cam;
+    view.draw(hero, feet, lens, k);
     play?.after(dt);
-    sound.draw(dt, cam.eye, cam.look.yaw, !play?.paused && !stream.holds(hero.pos, hero.vel));
+    sound.draw(dt, lens.eye, lens.look.yaw, !play?.paused && !stream.holds(hero.pos, hero.vel), play?.speaking());
     if (arm !== undefined) cam.arm = arm;
     drawTouch(hero.hook !== null, play?.thumbs());
     drawStops(rides);
+    town?.draw(dt, cam.eye);
+    subs?.draw(dt);
     live?.(now);
     if (play) tag.style.display = stream.holds(hero.pos, { x: 0, y: 0, z: 0 }) ? '' : 'none';
     else if (now - tagged > 250 && !still) {
@@ -155,5 +166,5 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
       tag.textContent = `${d?.name ?? 'In the Mass'}, height ${hero.pos.y.toFixed(0)} m at ${hero.pos.x.toFixed(0)}, ${hero.pos.z.toFixed(0)}\n${stream.holds(hero.pos, { x: 0, y: 0, z: 0 }) ? 'building the city' : `${hero.st}, ${hero.speed.toFixed(1)} m/s`}${time < said ? `\n${news}` : ''}${keys}`;
     }
   });
-  (window as any).__city = { play, hero, rides, rescue, stream, source, cam, place, input, renderer, view, look, spawn, sound };
+  (window as any).__city = { play, hero, rides, rescue, stream, source, cam, place, input, renderer, view, look, spawn, sound, town };
 }
