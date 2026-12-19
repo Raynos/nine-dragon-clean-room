@@ -122,6 +122,11 @@ export class Day {
   private farOn = uniform(0);
   private twins = new Map<THREE.Mesh, THREE.Mesh>();
   private farAtPos = new THREE.Vector3(1e9, 0, 0);
+  /** set by hold(): the far shadow covers one place and is drawn once */
+  private held: THREE.Vector3 | null = null;
+  private reach = DAY.far;
+  /** the far shadow's offsets and softness, in metres: they shrink with its reach */
+  private farBias = uniform(new THREE.Vector3(0.9, 1.2, 2.2));
   private farSig = '';
   farMs = 0;
   farCount = 0;
@@ -151,10 +156,10 @@ export class Day {
 
   /** TSL: 1 where the sun reaches `p` past the far city, 0 in a tower's shadow */
   farAt(p: N, n: N): N {
-    const c = this.farM.mul(vec4(p.add(n.mul(0.9)).add(this.sunDir.mul(1.2)), 1));
+    const c = this.farM.mul(vec4(p.add(n.mul(this.farBias.x)).add(this.sunDir.mul(this.farBias.y)), 1));
     const s = texture(this.farRT.texture, c.xy).r;
     const range = 1600 - 1;
-    const lit = clamp(s.sub(c.z).mul(range / 2.2).add(1), 0, 1);
+    const lit = clamp(s.sub(c.z).mul(float(range).div(this.farBias.z)).add(1), 0, 1);
     const inside = step(0.002, c.x).mul(step(c.x, 0.998)).mul(step(0.002, c.y)).mul(step(c.y, 0.998));
     return mix(float(1), lit, inside.mul(this.farOn));
   }
@@ -249,7 +254,7 @@ export class Day {
   far(renderer: THREE.WebGPURenderer, hero: { x: number; y: number; z: number }, blocks: readonly THREE.Mesh[]): boolean {
     if (this.k.value <= 0.001) { this.farOn.value = 0; return false; }
     const sig = blocks.length + ':' + (blocks.length ? blocks[0].id + blocks[blocks.length - 1].id : 0);
-    const moved = Math.hypot(hero.x - this.farAtPos.x, hero.z - this.farAtPos.z) > 48 || Math.abs(hero.y - this.farAtPos.y) > 40;
+    const moved = !this.held && (Math.hypot(hero.x - this.farAtPos.x, hero.z - this.farAtPos.z) > 48 || Math.abs(hero.y - this.farAtPos.y) > 40);
     if (!moved && sig === this.farSig) return false;
     const t0 = performance.now();
     this.farSig = sig;
@@ -257,14 +262,15 @@ export class Day {
     for (const [src, m] of this.twins) if (!live.has(src)) { this.farScene.remove(m); this.twins.delete(src); }
     for (const b of blocks) this.twin(b);
     // the map's middle sits on a 16 m grid, so it does not creep as the hero walks
-    const cx = Math.round(hero.x / 16) * 16, cy = Math.round(hero.y / 16) * 16, cz = Math.round(hero.z / 16) * 16;
+    const cx = this.held ? this.held.x : Math.round(hero.x / 16) * 16, cy = this.held ? this.held.y : Math.round(hero.y / 16) * 16, cz = this.held ? this.held.z : Math.round(hero.z / 16) * 16;
     this.farAtPos.set(hero.x, hero.y, hero.z);
     const s = this.sunDir.value as THREE.Vector3, cam = this.farCam;
     cam.position.set(cx + s.x * 800, cy + s.y * 800, cz + s.z * 800);
     cam.lookAt(cx, cy, cz);
     cam.updateMatrixWorld(true);
+    const near = cam.near, far = cam.far, half = this.reach;
+    cam.left = -half; cam.right = half; cam.top = half; cam.bottom = -half;
     cam.updateProjectionMatrix();
-    const near = cam.near, far = cam.far, half = DAY.far;
     (this.farM.value as THREE.Matrix4).set(
       0.5 / half, 0, 0, 0.5,
       0, -0.5 / half, 0, 0.5,
@@ -284,11 +290,64 @@ export class Day {
     return true;
   }
 
+  /**
+   * A hand-built place: the far shadow covers `reach` metres each way from `mid`, is drawn once, and is as sharp
+   * as its map allows (a tenth of a metre at 100 m on the desktop).
+   */
+  hold(mid: THREE.Vector3, reach: number): void {
+    this.held = mid.clone(); this.reach = reach; this.farSig = '';
+    const k = reach / DAY.far;
+    (this.farBias.value as THREE.Vector3).set(Math.max(0.12, 0.9 * k), Math.max(0.2, 1.2 * k), Math.max(0.35, 2.2 * k));
+  }
+
   /** Put the sun somewhere else (the planner's, or a quest's): degrees, as in DAY.sun. */
   setSun(bearing: number, height: number): void {
     sunDirection(bearing, height, this.sunDir.value as THREE.Vector3);
     this.farSig = '';
   }
+}
+
+/** what the light of a height is set on: the page's sun and fill, the scene, and the look's post chain once it exists */
+export interface LightRig {
+  day: Day;
+  sun: THREE.DirectionalLight; fill: THREE.HemisphereLight; sunFrom: THREE.Vector3; scene: THREE.Scene;
+  post?: { exposure: N; vignette: N; bloomNode: N } | null;
+  envIntensity: number;
+  phone: boolean;
+}
+
+/**
+ * The light for the height `y` the hero stands at, eased in: the sun, the sky's fill, the exposure and the weather.
+ * `held` holds the day at one value whatever the height. Nothing here builds a shader: the sun's shadow is always
+ * on, and at night the sun is just dark.
+ */
+export function applyLight(r: LightRig, y: number, ground: number, ease: number, held: number | null = null): number {
+  const day = r.day, want = held ?? dayAt(y);
+  const k0 = (day.k.value as number) + (want - (day.k.value as number)) * ease, k = Math.abs(want - k0) < 0.002 ? want : k0;
+  day.k.value = k;
+  if (held !== null) (day.band.value as THREE.Vector2).set(held > 0.5 ? -1e5 : 1e6, held > 0.5 ? -1e5 + 1 : 1e6 + 1);
+  day.ref.value = y;
+  day.ground.value = ground;
+  const lerp = (a: number, b: number) => a + (b - a) * k;
+  const s = day.sunDir.value as THREE.Vector3;
+  r.sunFrom.set(s.x * 170, s.y * 170, s.z * 170);
+  r.sun.color.setRGB(DAY.sunColor[0], DAY.sunColor[1], DAY.sunColor[2]);
+  r.sun.intensity = DAY.sunPower * k;
+  r.sun.shadow.autoUpdate = k > 0.001;
+  r.fill.color.setRGB(lerp(0.5, DAY.sky[0]), lerp(0.66, DAY.sky[1]), lerp(1.0, DAY.sky[2]));
+  r.fill.groundColor.setRGB(lerp(0.5, DAY.bounce[0]), lerp(0.33, DAY.bounce[1]), lerp(0.26, DAY.bounce[2]));
+  r.fill.intensity = lerp(r.phone ? 0.16 : 0.1, DAY.skyPower);
+  r.scene.environmentIntensity = lerp(r.envIntensity, 0.5);
+  // no rain by day: the stone is wet from the shower that has passed
+  const rain = r.scene.getObjectByName('rain'), splashes = r.scene.getObjectByName('splashes');
+  if (rain) rain.visible = k < 0.5;
+  if (splashes) splashes.visible = k < 0.5;
+  if (r.post) {
+    r.post.exposure.value = lerp(r.phone ? 1.18 : 1.06, 0.82);
+    r.post.bloomNode.threshold.value = lerp(1.1, 1.9);
+    r.post.vignette.value = lerp(0.32, 0.14);
+  }
+  return k;
 }
 
 void abs;

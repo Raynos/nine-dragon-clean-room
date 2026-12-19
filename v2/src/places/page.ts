@@ -63,6 +63,8 @@ export async function bootPlace(tier: Tier, q: URLSearchParams): Promise<void> {
   view.setBody(body); view.onPose = (h, feet) => { body.position.set(feet.x, feet.y, feet.z); body.rotation.y = h.facing; };
   // (for a picture: thugs, dark but for their visors)
   for (const [x, y, z] of shot?.foes ?? []) { const c = courier(grey); c.position.set(x, y, z); c.rotation.y = Math.atan2(shot!.hero[0] - x, shot!.hero[2] - z); const visor = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.06, 0.06), new THREE.MeshBasicNodeMaterial({ color: 0x3dff9a })); visor.position.set(0, 1.64, 0.13); c.add(visor); view.scene.add(c); }
+  // &dress=1: the look lane's materials, light and sky in place of the grey (look/placed.ts)
+  if (q.get('dress') === '1') await (await import('../look/placed')).PlaceLook.create({ renderer, view, tier, build: built, at: spawn, mid: place0.sun?.mid ?? [-92, 214, 60], half: place0.sun?.half ?? 78, hide: [grey.group, sun, sun.target] });
   const hero = new Mover(place, spawn), rescue = new Rescue(hero, () => spawn), cam = new SpringCamera(phys), input = new Input(canvas);
   cam.yaw = Math.PI / 2; hero.facing = -Math.PI / 2;
   const drawTouch = touchControls(input, !shot && (matchMedia('(pointer: coarse)').matches || q.get('touch') === '1'));

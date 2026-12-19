@@ -17,7 +17,7 @@ import { dressWall, type WallSpec } from './facade';
 import { bountyWall, slab, temple } from './sets';
 import { Geo, S, V3 } from './geo';
 import { makeShellMaterial, type Shell } from './shell';
-import { DAY, OPEN, dayAt, limitAt } from './day';
+import { DAY, OPEN, applyLight, limitAt } from './day';
 import { dressPlace, testPlace } from './place';
 
 type Box6 = readonly [number, number, number, number, number, number];
@@ -277,7 +277,7 @@ export class CityDress {
     for (const o of scene.children) if (!(o as any).isLight) o.traverse((x) => x.layers.set(LAYER_SMALL));
     // the lamp field is a window 128 m square and 48 m tall that slides with the hero
     if (new URLSearchParams(location.search).get('open') === '0') OPEN.on = false;
-    const tryPlace = new URLSearchParams(location.search).get('place') === 'test';
+    const tryPlace = new URLSearchParams(location.search).get('placetest') === '1';
     const cell = phone ? 2 : 1.6, size = new THREE.Vector3(128, 48, 128), fmin = CityDress.corner(p.at, cell, size);
     const look = await createLook(p.renderer, scene, camera, p.tier, { fieldMin: fmin, fieldMax: fmin.clone().add(size), fieldCell: cell, groundY: p.at.y - 0.8 + 0.03 });
     p.done?.(0.35);
@@ -785,39 +785,14 @@ export class CityDress {
    * weather. Nothing here builds a shader: the sun's shadow is always on, and at night the sun is just dark.
    */
   light(y: number, ease: number): void {
-    const { look, page } = this, day = look.day, phone = page.tier.name === 'phone';
-    const want = this.dayHeld ?? dayAt(y);
-    const k = (day.k.value as number) + (want - (day.k.value as number)) * ease;
-    day.k.value = Math.abs(want - k) < 0.002 ? want : k;
-    if (this.dayHeld !== null) day.band.value.set(this.dayHeld > 0.5 ? -1e5 : 1e6, this.dayHeld > 0.5 ? -1e5 + 1 : 1e6 + 1);
-    day.ref.value = y;
-    day.ground.value = this.mirrorY;
-    // in full day the lamps are out, and the bake that follows the hero writes only the openness;
-    // going down again they are lit and the window is baked afresh, a slab a frame
+    const { look, page } = this, day = look.day;
+    applyLight({ day, sun: page.view.sun, fill: page.view.fill, sunFrom: page.view.sunFrom, scene: page.view.scene, post: look.post, envIntensity: look.envIntensity, phone: page.tier.name === 'phone' }, y, this.mirrorY, ease, this.dayHeld);
+    // in full day the lamps are out and their field is not read; going down again they are lit:
+    // the window is brought to the hero and baked whole, once
     const out = day.k.value > 0.985;
     if (out !== look.lamps.out) {
       look.lamps.out = out;
-      // going down out of the day: the window is brought to the hero and baked whole, once
       if (!out && this.ready) { const L = look.lamps; L.move(CityDress.corner(this.heroAt, L.cell, new THREE.Vector3().subVectors(L.max, L.min))); L.bake(); }
-    }
-    const lerp = (a: number, b: number) => a + (b - a) * k;
-    const s = day.sunDir.value as THREE.Vector3, sun = page.view.sun, fill = page.view.fill;
-    page.view.sunFrom.set(s.x * 170, s.y * 170, s.z * 170);
-    sun.color.setRGB(DAY.sunColor[0], DAY.sunColor[1], DAY.sunColor[2]);
-    sun.intensity = DAY.sunPower * k;
-    sun.shadow.autoUpdate = k > 0.001;
-    fill.color.setRGB(lerp(0.5, DAY.sky[0]), lerp(0.66, DAY.sky[1]), lerp(1.0, DAY.sky[2]));
-    fill.groundColor.setRGB(lerp(0.5, DAY.bounce[0]), lerp(0.33, DAY.bounce[1]), lerp(0.26, DAY.bounce[2]));
-    fill.intensity = lerp(phone ? 0.16 : 0.1, DAY.skyPower);
-    page.view.scene.environmentIntensity = lerp(look.envIntensity, 0.5);
-    // no rain by day: the stone is wet from the shower that has passed
-    const rain = page.view.scene.getObjectByName('rain'), splashes = page.view.scene.getObjectByName('splashes');
-    if (rain) rain.visible = k < 0.5;
-    if (splashes) splashes.visible = k < 0.5;
-    if (look.post) {
-      look.post.exposure.value = lerp(phone ? 1.18 : 1.06, 0.82);
-      look.post.bloomNode.threshold.value = lerp(1.1, 1.9);
-      look.post.vignette.value = lerp(0.32, 0.14);
     }
   }
 
