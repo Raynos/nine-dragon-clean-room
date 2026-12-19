@@ -6,7 +6,7 @@ export const LINE: readonly P3[] = [
   [31, 268, -228], [31, 268, -40], // through the tower and down Train Street, and a quarter turn in the Square
   [-4, 268, -40], [-60, 271, -24], [-97, 272.6, -6], // out over the low west side
   [-141, 274, 3], [-141, 274, 78], // down the east side of West Market, along its platform, over the Arcade's mouth
-  [-100, 278, 136], [-40, 284, 225], // on to the head of Eighteen Steps
+  [-100, 270.6, 136], [-80, 266.1, 228], [-66, 265, 245], [-24.8, 265, 245], // down over Sun Bay, round in two easy turns, and along the platform at the top of Eighteen Steps
 ];
 export const BEND = 10;
 /** the middle of the train at each stop, and the way out of it on to the platform (along x or z) */
@@ -14,6 +14,7 @@ export const STOPS = {
   'through-tower-station': { at: [31, 268, -171], out: [1, 0] },
   'dragon-gate-square': { at: [13, 268, -40], out: [0, -1] },
   'west-market': { at: [-141, 274, 33], out: [-1, 0] },
+  'eighteen-steps': { at: [-40, 265, 245], out: [0, -1] },
 } as const satisfies Record<string, { at: P3; out: readonly [number, number] }>;
 /** from the middle of the line to a platform's edge */
 export const EDGE = 1.7;

@@ -42,6 +42,8 @@ export const place: PlaceDef = {
 
 // ---------------------------------------------------------------- small things
 /** a wall for the body only: the edge of what is built */
+/** how high the Arcade's fences may be: the train crosses its mouth at 274 m */
+const UNDER = 11;
 const fence = (b: Build, p: P3, q: P3, high = 16): void => b.beam('mass', [p[0], p[1] + high / 2, p[2]], [q[0], q[1] + high / 2, q[2]], 0.3, high, { ghost: true });
 /** a counter under a cloth. `s`: which way its front looks along z */
 function stall(b: Build, x: number, y: number, z: number, s: 1 | -1, cloth: Shade, k: number, kind = 'stall', long = 4): void {
@@ -70,9 +72,9 @@ function arcade(b: Build): void {
   lie(from, to, 0, 9, -1.6, 0, 'floor');
   for (let d = from + 2; d < to - 4; d += 8) lie(d, d + 0.14, 0, 8.4, 0, 0.02, 'slab', { soft: true });
   // north side: one rail. South side: open at each bay
-  b.rail(down(ARCADE.built + 2, -half), down(ARCADE_LONG - 1, -half)); fence(b, down(ARCADE.built + 3, -half), down(ARCADE_LONG - 0.4, -half));
+  b.rail(down(ARCADE.built + 2, -half), down(ARCADE_LONG - 1, -half)); fence(b, down(ARCADE.built + 3, -half), down(ARCADE_LONG - 0.4, -half), UNDER);
   let at = ARCADE.built + 2;
-  for (const [p, q] of [...BAYS, [ARCADE_LONG - 1, ARCADE_LONG - 1] as Span]) { b.rail(down(at, half), down(p, half)); fence(b, down(at, half), down(p, half)); at = q; }
+  for (const [p, q] of [...BAYS, [ARCADE_LONG - 1, ARCADE_LONG - 1] as Span]) { b.rail(down(at, half), down(p, half)); fence(b, down(at, half), down(p, half), UNDER); at = q; }
   BAYS.forEach(([p, q], i) => {
     lie(p, q, half + 2.2, 4.6, -1.2, 0, 'floor'); for (const [u, v] of [[[p, half], [p, 8.6]], [[p, 8.6], [q, 8.6]], [[q, 8.6], [q, half]]] as const) { b.rail(down(u[0], u[1]), down(v[0], v[1])); fence(b, down(u[0], u[1]), down(v[0], v[1])); }
     // a lantern seller against the sky
@@ -186,7 +188,8 @@ function terrace(b: Build): void {
 function line(b: Build, train: boolean): void {
   const low = 1.2, from = LINE.findIndex((p) => p[0] === -97);
   for (let i = from; i + 1 < LINE.length; i++) { const p = LINE[i], q = LINE[i + 1]; b.beam('metal', [p[0], p[1] - low / 2, p[2]], [q[0], q[1] - low / 2, q[2]], 1.2, low, { soft: true }); }
-  b.box('metal', [TRACK - 0.6, TRACK + 0.6], [T - low, T], [10, 54], { ghost: true });
+  // (felt a hand lower than it is seen: whoever stands on the middle line of a car must stand on the car)
+  b.box('metal', [TRACK - 0.6, TRACK + 0.6], [T - low, T - 0.3], [10, 54], { ghost: true });
   // (who steps off the edge stands on the maintenance deck beside the beam, and hops out)
   b.box('slab', [TRACK - EDGE - 0.1, TRACK + 2.3], [T - low - 0.3, T - low], [8, 55.6]); fence(b, [TRACK + 2.3, T - low, 11], [TRACK + 2.3, T - low, 55.6], 12);
   for (const z of [-2, 8, 51, 76]) b.box('slab', [TRACK + (z > 50 ? 1.6 : -0.6), TRACK + (z > 50 ? 2.8 : 0.6)], [246, T - low], [z - 0.6, z + 0.6], { soft: true });
