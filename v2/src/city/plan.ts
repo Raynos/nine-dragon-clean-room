@@ -1,0 +1,170 @@
+/**
+ * The plan of Nine Dragon City: docs/v2/DISTRICTS.md as exact geometry.
+ *
+ * NORTH IS -Z, east is +X, up is +Y, in metres, in a 500 m cube: x and z from
+ * -250 to 250, y from 0 to 500. Data lives beside this file: strata/*.ts (the
+ * 24 Districts), wells.ts, links.ts, rides.ts. Anything inside the cube that
+ * is not a Well, a street, a view cut or open sky is solid Mass.
+ */
+import { wellAt } from './geom';
+import { box, drum, end } from './make';
+import { LINKS, CONNECTIONS } from './links';
+import { RIDES } from './rides';
+import { FLOOR } from './strata/floor';
+import { HEIGHTS, SPIRE_TIP } from './strata/heights';
+import { MAZE } from './strata/maze';
+import { METRO } from './strata/metro';
+import { OLD_STREETS } from './strata/old-streets';
+import { ROADS } from './strata/roads';
+import { ROOFS } from './strata/roofs';
+import { WELLS } from './wells';
+import type {
+  AnchorVolume, ChaseLeg, CityPlan, CityState, Fall, LinkEnd, Net, Stratum, ViewCut,
+} from './types';
+
+export const STRATA: readonly Stratum[] = [
+  { id: 'floor', name: 'Floor', y0: 0, y1: 40, undercity: true },
+  { id: 'metro', name: 'Metro', y0: 40, y1: 110, undercity: true },
+  { id: 'old-streets', name: 'Old Streets', y0: 110, y1: 180, undercity: false },
+  { id: 'maze', name: 'Maze', y0: 180, y1: 250, undercity: false },
+  { id: 'roads', name: 'Roads', y0: 250, y1: 320, undercity: false },
+  { id: 'roofs', name: 'Roofs', y0: 320, y1: 400, undercity: false },
+  { id: 'heights', name: 'Heights', y0: 400, y1: 500, undercity: false },
+];
+
+/** The story's five states of the Throat, in order. Weather is calm in all. */
+export const STORY = {
+  /** To level 7: the nets are up. */
+  netsUp: { netsCut: false, fansOn: true, fortCleared: false, liftRuns: true, trainRuns: false, lanternUpdraft: true, craneGlide: true },
+  /** Level 7 to 11: the nets have fallen on the fans. */
+  fallen: { netsCut: true, fansOn: false, fortCleared: false, liftRuns: true, trainRuns: false, lanternUpdraft: true, craneGlide: true },
+  /** Level 11 to 12: the bowl is cleared, the 9:40 runs. */
+  returned: { netsCut: true, fansOn: true, fortCleared: false, liftRuns: true, trainRuns: true, lanternUpdraft: true, craneGlide: true },
+  /** The fort is done: lift and fans are dead until the hero walks up to the square. */
+  fortDone: { netsCut: true, fansOn: false, fortCleared: true, liftRuns: false, trainRuns: true, lanternUpdraft: true, craneGlide: true },
+  /** Dragon Gate Square reached on foot: everything runs, for good. */
+  climbedOut: { netsCut: true, fansOn: true, fortCleared: true, liftRuns: true, trainRuns: true, lanternUpdraft: true, craneGlide: true },
+} as const satisfies Record<string, CityState>;
+
+const THROAT = WELLS[0];
+const net = (y: number, exit: LinkEnd): Net => ({ id: `net-${y}`, y, poly: wellAt(THROAT, y)!, exit });
+
+const NETS: readonly Net[] = [
+  net(325, end('kite-village/kite-ring', [34, 334, -44])),
+  net(245, end('dragon-gate-square/square', [44, 260, -42])),
+  net(185, end('pear-garden/costume-lane', [22, 192, -90])),
+  net(115, end('sparrow-town/tile-helix', [32, 126, -28])),
+  net(45, end('throats-foot/ledge', [26, 45, -60])),
+];
+
+/** Eye height above the paving. */
+const EYE = 1.7;
+const cut = (id: string, from: string, a: ViewCut['a'], b: ViewCut['b'], half = 5): ViewCut => ({
+  id, from, half, target: SPIRE_TIP, a: [a[0], a[1] + EYE, a[2]], b: [b[0], b[1] + EYE, b[2]],
+});
+
+const VIEW_CUTS: readonly ViewCut[] = [
+  cut('square-west', 'dragon-gate-square/square', [30, 260, -8], [30, 260, 14]),
+  cut('square-middle', 'dragon-gate-square/square', [46, 260, -10], [46, 260, 12]),
+  cut('square-south', 'dragon-gate-square/square', [26, 260, 12], [92, 260, 12]),
+  cut('north-road', 'through-tower-station/north-road', [0, 250, -249], [2.4, 250.8, -242]),
+  cut('west-road', 'west-market/gate-road', [-249, 250, 0], [-206, 254, -12]),
+  cut('south-road', 'eighteen-steps/south-road', [0, 250, 249], [0, 251, 237]),
+  cut('canyon-floor', 'hanging-wall/low-lanes', [73, 201, 113], [98, 201, 111.4]),
+  cut('canyon-rim-west', 'hanging-wall/rim-walk', [74, 247, 130], [98, 254, 128]),
+  cut('canyon-rim-east', 'hanging-wall/rim-walk', [158, 262, 128], [184, 265.7, 131.7]),
+];
+
+const CHASE: readonly ChaseLeg[] = [
+  { id: 'bowl', name: 'The bowl', uses: 'sprint', path: [[34, 1, -40], [50, 1, -56], [66, 1, -64]], jade: [1] },
+  { id: 'car', name: 'The car', uses: 'hooks', path: [[66, 1, -64], [72, 6, -70], [80, 15, -78], [82, 15, -92]], jade: [2] },
+  { id: 'gallery', name: 'Pipe gallery', uses: 'street', path: [[82, 15, -92], [58, 20, -98], [32, 25, -92]], jade: [1] },
+  { id: 'shutter', name: 'The shutter', uses: 'street', path: [[32, 25, -92], [16, 25, -78]], jade: [0] },
+  { id: 'wall', name: 'The wall', uses: 'hooks', path: [[16, 25, -78], [22, 36, -72], [26, 45, -60]], jade: [0, 1] },
+];
+
+const landsIn = end;
+const FALLS: readonly Fall[] = [
+  { id: 'throat-nets-325', well: 'throat', when: { netsCut: false }, fromY: 438, lands: NETS[0].exit, waysUp: ['kite-village/kite-ring'] },
+  { id: 'throat-nets-245', well: 'throat', when: { netsCut: false }, fromY: 300, lands: NETS[1].exit, waysUp: ['dragon-gate-square/rim-balcony'] },
+  { id: 'throat-nets-185', well: 'throat', when: { netsCut: false }, fromY: 240, lands: NETS[2].exit, waysUp: ['pear-garden/costume-lane'] },
+  { id: 'throat-nets-115', well: 'throat', when: { netsCut: false }, fromY: 180, lands: NETS[3].exit, waysUp: ['sparrow-town/tile-helix'] },
+  { id: 'throat-grate-45', well: 'throat', when: { netsCut: false }, fromY: 110, lands: NETS[4].exit, waysUp: ['foot-ghost-ladders'] },
+  { id: 'throat-hostile', well: 'throat', when: STORY.fallen, fromY: 438, lands: landsIn('throats-foot/bowl', [46, 1, -52]), waysUp: ['foot-chain-ladders', 'foot-ghost-ladders', 'exit-c'] },
+  { id: 'throat-returned', well: 'throat', when: STORY.returned, fromY: 438, lands: landsIn('throats-foot/bowl', [46, 1, -52]), waysUp: ['foot-chain-ladders', 'foot-ghost-ladders', 'exit-c', 'foot-ghost-rise', 'throat-lift:throats-foot:ghost-station'] },
+  { id: 'throat-fort-done', well: 'throat', when: STORY.fortDone, fromY: 438, lands: landsIn('throats-foot/bowl', [46, 1, -52]), waysUp: ['foot-chain-ladders', 'foot-ghost-ladders', 'exit-c'] },
+  { id: 'throat-open', well: 'throat', when: STORY.climbedOut, fromY: 438, lands: landsIn('throats-foot/bowl', [46, 1, -52]), waysUp: ['foot-chain-ladders', 'foot-ghost-ladders', 'exit-c', 'foot-ghost-rise', 'throat-lift:throats-foot:ghost-station'] },
+  { id: 'engine', well: 'engine-well', when: {}, fromY: 75, lands: landsIn('fort-ward/engine-foot', [55, 5, 137]), waysUp: ['engine-pistons', 'engine-steam', 'engine-stairs'] },
+  { id: 'coffin', well: 'coffin-well', when: {}, fromY: 170, lands: landsIn('pump-cathedral/loft', [155, 85, 187]), waysUp: ['coffin-hoists', 'coffin-ladders'] },
+  { id: 'lotus', well: 'lotus-cut', when: {}, fromY: 214, lands: landsIn('black-lotus/lowest-ledge', [209, 131, 88]), waysUp: ['lotus-hooks', 'lotus-rise'] },
+  { id: 'carp', well: 'carp-canyon', when: {}, fromY: 285, lands: landsIn('hanging-wall/low-lanes', [86, 201, 112]), waysUp: ['hanging-wall/scaffold-street', 'carp-heat'] },
+  { id: 'tank', well: 'tank-well', when: {}, fromY: 384, lands: landsIn('hanging-wall/cable-station', [102, 285, 190]), waysUp: ['cable-car:hanging-wall:water-tower-village', 'tank-scaffold'] },
+  { id: 'crane', well: 'crane-well', when: {}, fromY: 449, lands: landsIn('water-tower-village/crane-yard', [155, 375, 162]), waysUp: ['crane-ladders', 'crane-wind'] },
+  { id: 'lantern', well: 'lantern-well', when: {}, fromY: 187, lands: landsIn('furnace-ward/furnace-court', [-95, 60, 25]), waysUp: ['lantern-rise', 'lantern-ladders'] },
+  { id: 'vein', well: 'vein-well', when: {}, fromY: 284, lands: landsIn('dragon-vein/vein-foot', [-154, 181, -38]), waysUp: ['vein-steam', 'vein-ladders'] },
+  { id: 'rain', well: 'rain-well', when: {}, fromY: 419, lands: landsIn('tea-terraces/low-roofs', [-76, 330.5, -113]), waysUp: ['garden-funicular', 'rain-chains'] },
+];
+
+/** A hook point needs an anchor within reach of it: one volume at each. */
+const ANCHORS: readonly AnchorVolume[] = [
+  ...LINKS.filter((l) => l.kind === 'hooks').flatMap((l) =>
+    l.path.slice(1).map((p, i): AnchorVolume => ({
+      id: `${l.id}/${i + 1}`, district: i + 2 === l.path.length ? l.b.district : l.a.district,
+      centre: [p[0], p[1] + 2, p[2]], radius: 2.5, serves: l.id,
+    }))),
+  ...CHASE.filter((c) => c.uses === 'hooks').flatMap((c) =>
+    c.path.slice(1).map((p, i): AnchorVolume => ({
+      id: `chase/${c.id}/${i + 1}`, district: 'throats-foot', centre: [p[0], p[1] + 2, p[2]], radius: 2.5, serves: `chase/${c.id}`,
+    }))),
+];
+
+export const PLAN: CityPlan = {
+  size: 500,
+  strata: STRATA,
+  districts: [...HEIGHTS, ...ROOFS, ...ROADS, ...MAZE, ...OLD_STREETS, ...METRO, ...FLOOR],
+  wells: WELLS,
+  links: LINKS,
+  connections: CONNECTIONS,
+  rides: RIDES,
+  gates: [
+    { id: 'north', district: 'through-tower-station', street: 'through-tower-station/north-road', at: [0, 250, -250], width: 10 },
+    { id: 'east', district: 'dragon-gate-square', street: 'dragon-gate-square/east-road', at: [250, 250, 0], width: 11 },
+    { id: 'south', district: 'eighteen-steps', street: 'eighteen-steps/south-road', at: [0, 250, 250], width: 10 },
+    { id: 'west', district: 'west-market', street: 'west-market/gate-road', at: [-250, 250, 0], width: 10 },
+  ],
+  nets: NETS,
+  dungeons: [
+    {
+      id: 'old-fort', name: 'The Old Fort', district: 'fort-ward', level: 12,
+      body: [{ y0: 0, y1: 40, poly: [[-95, 46], [-40, 38], [16, 44], [22, 100], [18, 166], [-50, 174], [-93, 162]] }],
+      entrance: end('fort-ward/breach-hall', [-90, 8, 80]), exit: end('fort-ward/engine-court', [30, 5, 135]),
+    },
+    {
+      id: 'golden-carp-house', name: 'The Golden Carp House', district: 'hanging-wall', level: 15,
+      body: [box(104, 142, 103, 119, 238, 285), box(112, 134, 105, 117, 230, 238)],
+      entrance: end('hanging-wall/rim-walk', [126, 258, 130]), exit: end('hanging-wall/rim-walk', [126, 258, 130]),
+    },
+    {
+      id: 'the-spire', name: 'The Spire', district: 'spire-foot', level: 20,
+      body: [drum(82, -104, 13, 440, 452), drum(82, -104, 11, 452, 466), drum(82, -104, 9, 466, 480)],
+      entrance: end('spire-foot/plaza', [96, 440, -98]), exit: end('spire-foot/plaza', [96, 440, -98]),
+    },
+  ],
+  anchors: ANCHORS,
+  viewCuts: VIEW_CUTS,
+  falls: FALLS,
+  chase: CHASE,
+  spireTip: SPIRE_TIP,
+  skyline: [
+    [418, 432, 426, 410, 420, 412, 436, 444, 430, 416],
+    [430, 446, 440, 428, 416, 430, 452, 458, 440, 424],
+    [424, 438, 432, 420, 412, 424, 438, 446, 452, 434],
+    [412, 426, 422, 408, 404, 410, 420, 434, 446, 438],
+    [406, 416, 424, 412, 402, 404, 408, 422, 436, 428],
+    [410, 424, 434, 420, 408, 402, 406, 426, 444, 432],
+    [420, 436, 446, 432, 416, 406, 412, 438, 456, 440],
+    [428, 448, 456, 440, 422, 414, 426, 452, 466, 448],
+    [422, 440, 450, 434, 420, 418, 430, 456, 462, 444],
+    [414, 428, 436, 424, 412, 414, 422, 440, 448, 430],
+  ],
+};
