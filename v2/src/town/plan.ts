@@ -20,12 +20,10 @@ export interface Resident {
   id: string; role: Role; voice: StreetVoiceId; seed: number;
   /** m/s on an ordinary day */
   pace: number;
-  /** where they stop, in turn, and for how long (s). One stop alone: they stay there */
+  /** Where they stop, in turn, and for how long (s): three places or more. The first is their own: a stall, a bench, a place before the temple. */
   stops: { spot: Spot; secs: number }[];
-  /** from each stop to the next, and from the last to the first */
+  /** from each stop to the next, and from the last to the first. None, if no way round was found: they stay where they are */
   walks: Walk[];
-  /** for who stays: somewhere else to be when there is trouble */
-  refuge: Walk | null;
 }
 export interface TownPlan { district: string; stalls: Stall[]; residents: Resident[]; /** where the District's own thing goes on */ heart: Vec | null }
 
@@ -40,7 +38,7 @@ export function planTown(district: string, marks: readonly Mark[], life: Life, n
     return g && { x: g.x, y: g.y, z: g.z, face: m.face + turn, kind, dry: m.dry || m.kind === 'stall', ...(act && { act }) };
   };
   const live = (role: Role, voice: StreetVoiceId, stops: Resident['stops'], pace = 1.15): Resident => {
-    const r: Resident = { id: `${district}/${role}-${residents.length}`, role, voice, seed: 1 + Math.floor(rng.next() * 1e6), pace: pace * rng.range(0.9, 1.12), stops, walks: [], refuge: null };
+    const r: Resident = { id: `${district}/${role}-${residents.length}`, role, voice, seed: 1 + Math.floor(rng.next() * 1e6), pace: pace * rng.range(0.9, 1.12), stops, walks: [] };
     residents.push(r);
     return r;
   };
@@ -70,33 +68,48 @@ export function planTown(district: string, marks: readonly Mark[], life: Life, n
     if (s.length === who.length) who.forEach((v, k) => live('sitter', v, [{ spot: s[k], secs: Infinity }]));
   }
 
-  // ---- and who walks between it all
+  // ---- and where they go from there. Each spot is on three rounds: whoever finds somebody there walks on (crowd.ts)
   for (const m of of('shelter', 'street').slice(0, 60)) { const s = spot(m, 0, 0, rng.range(-0.5, 0.5), 'stand'); if (s) visits.push(s); }
-  rng.shuffle(visits);
-  const round = (porter: boolean): void => {
-    const n = porter ? 2 : rng.int(3, 4), far = porter ? 30 : 12, walks: Walk[] = [], first = joins.length ? joins.pop()! : visits.splice(Math.max(0, visits.findIndex((s) => s.dry)), 1)[0];
-    if (!first) return;
-    const stops = [first];
-    for (let miss = 0; stops.length < n && miss < 6;) {
-      const last = stops[stops.length - 1], i = visits.findIndex((s) => away(s, last) > far && away(s, last) < far + 34 && away(s, first) < 46);
+  const free = rng.shuffle([1, 2, 3].flatMap(() => [...visits, ...joins]));
+  /** a round from `first` over so many places more, each `far` m or a little more from the last */
+  const round = (first: Spot, more: number, far: number): { stops: Spot[]; walks: Walk[] } | null => {
+    const stops = [first], walks: Walk[] = [], used: Spot[] = [];
+    for (let miss = 0; stops.length <= more && miss < 6;) {
+      const last = stops[stops.length - 1], fits = (s: Spot): boolean => away(s, last) > far && away(s, last) < far + 34 && away(s, first) < 46 && !stops.includes(s);
+      // home by another way than they left, so whatever happens on one side of them, there is the other to run to
+      const other = (s: Spot): boolean => (s.x - first.x) * (stops[1].x - first.x) + (s.z - first.z) * (stops[1].z - first.z) < 0;
+      let i = stops.length === more ? free.findIndex((s) => fits(s) && other(s)) : -1;
+      if (i < 0) i = free.findIndex(fits);
       if (i < 0) break;
-      const next = visits.splice(i, 1)[0], way = walk(nav, last, next, stalls);
-      if (way) { walks.push(way); stops.push(next); } else { visits.push(next); miss++; }
+      const next = free.splice(i, 1)[0], way = walk(nav, last, next, stalls);
+      used.push(next);
+      if (way) { walks.push(way); stops.push(next); } else miss++;
     }
     // (nobody is out in the rain with nowhere to go)
-    const home = stops.length > 1 && stops.some((s) => s.dry) ? walk(nav, stops[stops.length - 1], first, stalls) : null;
-    if (!home) { visits.push(...stops); return; }
-    live(porter ? 'porter' : 'stroller', porter ? 'porter' : rng.pick(life.walkers), stops.map((s) => ({ spot: s, secs: porter ? rng.range(6, 14) : rng.range(12, 45) })), porter ? 1.5 : 1.15).walks = [...walks, home];
+    const last = stops[stops.length - 1], back = stops.length > 2 && stops.some((s) => s.dry);
+    const home = !back ? null : first.kind === 'vendor' ? turned(walk(nav, first, last, stalls)) : walk(nav, last, first, stalls);
+    free.push(...used.filter((s) => !home || !stops.includes(s)));
+    return home && { stops, walks: [...walks, home] };
   };
-  const count = (r: Role): number => residents.filter((x) => x.role === r).length;
-  for (let k = 0; k < 60 && count('stroller') < life.strollers; k++) round(false);
-  for (let k = 0; k < 30 && count('porter') < life.porters; k++) round(true);
-  // those who stay have somewhere to run to
-  const ends = residents.flatMap((r) => (r.walks.length ? r.stops.map((s) => s.spot) : []));
-  for (const r of residents) if (!r.walks.length) {
-    const from = r.stops[0].spot;
-    for (const to of ends.filter((s) => away(s, from) > 18 && away(s, from) < 45).sort((a, b) => Math.abs(away(a, from) - 30) - Math.abs(away(b, from) - 30)).slice(0, 8)) if ((r.refuge = walk(nav, from, to, stalls))) break;
+  // who has a place of their own is mostly there, and sees to two things elsewhere
+  for (const r of residents) {
+    const w = round(r.stops[0].spot, 2, 8);
+    if (!w) continue;
+    r.stops = w.stops.map((spot, i) => ({ spot, secs: i ? rng.range(12, 30) : rng.range(170, 320) }));
+    r.walks = w.walks;
   }
+  const out = (role: Role, n: number): void => {
+    for (let tries = 0, made = 0; made < n && tries < n * 3; tries++) {
+      const i = Math.max(0, free.findIndex((s) => s.dry)), [first] = free.splice(i, 1);
+      if (!first) return;
+      const porter = role === 'porter', w = round(first, porter ? 2 : rng.int(2, 3), porter ? 24 : 12);
+      if (!w) { free.push(first); continue; }
+      live(role, porter ? 'porter' : rng.pick(life.walkers), w.stops.map((spot) => ({ spot, secs: porter ? rng.range(6, 14) : rng.range(12, 45) })), porter ? 1.5 : 1.15).walks = w.walks;
+      made++;
+    }
+  };
+  out('stroller', life.strollers);
+  out('porter', life.porters);
   return { district, stalls, residents, heart: heart && { x: heart.x, y: heart.y, z: heart.z } };
 }
 
@@ -104,6 +117,13 @@ export function planTown(district: string, marks: readonly Mark[], life: Life, n
 export function within(s: Stall, x: number, z: number, body = 0.35): number {
   const dx = x - s.x, dz = z - s.z, sin = Math.sin(s.face), cos = Math.cos(s.face), out = dx * sin + dz * cos, side = Math.abs(dx * cos - dz * sin);
   return side > STALL.long / 2 + body || out < -body || out > STALL.deep + body ? 0 : STALL.deep + body - out;
+}
+/** the same way, the other way: how a seller gets back in behind the counter */
+function turned(w: Walk | null): Walk | null {
+  if (!w) return null;
+  const n = w.pts.length / 4, pts = new Float32Array(n * 4);
+  for (let i = 0; i < n; i++) { const k = (n - 1 - i) * 4; pts.set([w.pts[k], w.pts[k + 1], w.pts[k + 2], w.length - w.pts[k + 3]], i * 4); }
+  return { pts, length: w.length };
 }
 /**
  * A whole walk, a point a metre, on the ground all the way and a little to the right, so two who meet pass each other;

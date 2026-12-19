@@ -1,0 +1,68 @@
+// What the street needs from the game, and the quests' own people as the street's view draws them. The game gives itself
+// and nothing more; only what is read here is asked for, so neither has to know the other.
+import { line } from '../audio/voices/lines';
+import type { Teller } from '../audio/voices/teller';
+import type { Vec } from '../core/hook';
+import type { FacePose } from '../hero/anim/face';
+import type { HeroActionName } from '../hero/state';
+import type { Ball } from './crowd';
+import type { TownNow } from './town';
+import type { Figure } from './view';
+
+/** the part of game/game.ts that the street reads */
+export interface Story {
+  hero: { pos: Vec; vel: Vec; grounded: boolean };
+  riding?: unknown;
+  fight: { foes: readonly { alive: boolean; awake: boolean; pos: Vec }[] };
+  folk: { bodies: readonly { person: { id: string }; pos: Vec; facing: number; walking: boolean }[] };
+  log: { isDone(quest: string): boolean; tracked(): { step: { goal: { do: string } } } | null };
+  target(): { at: Vec } | null;
+  /** somebody in the story speaks, or a choice is open */
+  speaking?: boolean;
+}
+/** room round a quest person, round the place the quest points at, and round a scene's stage (m) */
+const PERSON = 1.7, GOAL = 2.2, SCENE = 8;
+
+/** Who they are, where the street may not choose: 0 man to 1 woman, years, and the height of a child. quests/lines.ts says how they sound */
+const WHO: Readonly<Record<string, { sex: number; age: number; height?: number }>> = {
+  seven: { sex: 1, age: 64 }, pang: { sex: 0, age: 55 }, yee: { sex: 0, age: 74 }, ho: { sex: 0, age: 54 }, chow: { sex: 0, age: 45 }, ma: { sex: 1, age: 55 },
+  lau: { sex: 0, age: 78 }, mrs: { sex: 1, age: 74 }, ping: { sex: 1, age: 33 }, guo: { sex: 0, age: 64 }, fei: { sex: 0, age: 65 }, bo: { sex: 0, age: 56 }, jun: { sex: 0, age: 48 },
+  fong: { sex: 1, age: 43 }, tam: { sex: 0, age: 44 }, lan: { sex: 1, age: 34 }, dou: { sex: 0, age: 16, height: 1.12 },
+};
+/** the scenes draw these two themselves (game/scenes.ts) */
+const SCENES: ReadonlySet<string> = new Set(['yeung', 'ling']);
+/** m/s they walk at (game/folk.ts), and how near the hero is looked at (m) */
+const WALK = 3.6, EYES = 9;
+/** what the hands do while they talk, one after the other, about every so many seconds */
+const HANDS: readonly HeroActionName[] = ['nod', 'shrug', 'tilt', 'beckon', 'shift', 'lean'], HAND = 1.9;
+
+/** the street's side of a tick: `town.tick(street(game))`, after the game's own */
+export function street(g: Story, scene: Ball | null = null): TownNow {
+  const h = g.hero.pos, near = (p: Vec): boolean => Math.hypot(p.x - h.x, p.y - h.y, p.z - h.z) < 80, keep: Ball[] = [];
+  for (const b of g.folk.bodies) if (near(b.pos)) keep.push({ ...b.pos, r: PERSON });
+  const at = g.target()?.at;
+  if (at && near(at)) keep.push({ ...at, r: g.log.tracked()?.step.goal.do === 'scene' ? SCENE : GOAL });
+  if (scene) keep.push(scene);
+  return {
+    hero: h, vel: g.hero.vel, grounded: g.hero.grounded || !!g.riding, keep,
+    danger: g.fight.foes.filter((f) => f.alive && f.awake).map((f) => ({ ...f.pos, r: 1 })),
+    hush: !!g.speaking, done: (q) => g.log.isDone(q),
+  };
+}
+
+/** The quests' people to draw: `town.draw(dt, eye, cast(game, teller, late))`. Who speaks moves their mouth and hands, and looks at the hero, as the others near do. */
+export function cast(g: Story, teller: Pick<Teller, 'now' | 'mouth'>, late = 0): Figure[] {
+  const { now } = teller, says = now && line(now.id).who, h = g.hero.pos, out: Figure[] = [];
+  for (const { person: { id }, pos, facing, walking } of g.folk.bodies) {
+    if (SCENES.has(id)) continue;
+    const f: Figure = { key: id, pos, facing, pace: walking ? WALK : 0, ...WHO[id] };
+    if (Math.hypot(pos.x - h.x, pos.y - h.y, pos.z - h.z) < EYES) f.look = { x: h.x, y: h.y + 1.6, z: h.z };
+    if (now && says === id) {
+      const face: FacePose = {}, n = Math.floor(now.t / HAND);
+      f.talk = teller.mouth(face, late); f.face = face;
+      if (!walking) f.action = { name: HANDS[(n + now.n) % HANDS.length], t: now.t - n * HAND };
+    }
+    out.push(f);
+  }
+  return out;
+}

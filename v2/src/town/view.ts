@@ -34,7 +34,7 @@ export interface Figure {
   /** HeroState's */
   talk?: number; face?: FacePose | null; action?: HeroState['action'];
   /** who they are, when the street may not choose: 0 man to 1 woman, and years */
-  sex?: number; age?: number;
+  sex?: number; age?: number; /** m */ height?: number;
 }
 
 /** the people behind the voices (lines.ts, STREET_VOICES) */
@@ -79,6 +79,12 @@ export class TownView {
     this.coats = BODY.map((v, i) => new THREE.Color(...townOutfit(seedOf(i), CAST[v].age).coat.col).multiplyScalar(1.6));
     scene.add(this.group);
   }
+  /** metres from somebody's feet to just over their head, for a name to hang there: their own body's, or the plain figure's */
+  top(key: string): number {
+    const b = this.own.get(key) ?? this.pool.find((x) => x.who === key), m = b?.hero.body.rig.m;
+    return (m ? m.H + m.sole : this.tall.get(key) ?? 1.7) + 0.14;
+  }
+  private readonly tall = new Map<string, number>();
   get bodies(): number { return this.pool.length + this.own.size; }
 
   stalls(list: readonly Stall[]): void {
@@ -132,9 +138,10 @@ export class TownView {
       else {
         if (b) this.move(b, s, f, dt);
         if (n >= MOST || near > 140) continue;
-        const tall = (voice === 'granny' ? 0.92 : 0.96) + 0.09 * hash2(seed, 5), sway = f.pace > 0.3 ? Math.abs(Math.sin((s.pos.x + s.pos.z) * 2.1)) * 0.03 : 0;
+        const tall = f.height ? f.height / FIGURE : (voice === 'granny' ? 0.92 : 0.96) + 0.09 * hash2(seed, 5), sway = f.pace > 0.3 ? Math.abs(Math.sin((s.pos.x + s.pos.z) * 2.1)) * 0.03 : 0;
         this.m.compose(this.p.set(s.pos.x, s.pos.y + sway, s.pos.z), this.q.setFromAxisAngle(UP, s.facing), this.s.set(tall, tall, tall));
         for (const x of [this.robe, this.head, this.foot]) x.setMatrixAt(n, this.m);
+        this.tall.set(f.key, tall * FIGURE);
         this.robe.setColorAt(n, look >= 0 ? this.coats[look] : GREY);
         n++;
       }
@@ -166,7 +173,7 @@ export class TownView {
     b.hero.update(dt, st);
   }
   private make(f: Figure, voice: StreetVoiceId | null): Body {
-    const from = performance.now(), i = this.pool.length, who = voice ? BODY[i % BODY.length] : null, seed = voice ? seedOf(i) : 1 + (hashStr(f.key) % 100000), is = who ? CAST[who] : { sex: f.sex, age: f.age };
+    const from = performance.now(), i = this.pool.length, who = voice ? BODY[i % BODY.length] : null, seed = voice ? seedOf(i) : 1 + (hashStr(f.key) % 100000), is = who ? CAST[who] : { sex: f.sex, age: f.age, height: f.height };
     const params = Object.fromEntries(Object.entries(is).filter(([, v]) => v !== undefined)), hero = create(params, seed, this.tier === 'phone' ? 'npcPhone' : 'npc', { outfit: townOutfit(seed, is.age ?? 35) });
     const b: Body = { hero, who: null, voice: who, age: 0, st: { pos: { ...f.pos }, facing: f.facing, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move' } };
     // (a phone has one shadow map, for the hero and the near walls)
@@ -182,6 +189,8 @@ export class TownView {
   }
 }
 
+/** how tall the plain figure is made (m) */
+const FIGURE = 1.72;
 const UP = new THREE.Vector3(0, 1, 0), GREY = new THREE.Color(0x4a4d52);
 const CANVAS = [0x8c2f24, 0x2f5d62, 0x9a6a24, 0x3f4f3a, 0x5b3a57];
 const gap = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);

@@ -11,7 +11,7 @@ import { StreetTalk, type Street } from '../../src/town/talk';
 const DT = 1 / 60, hero = { x: 0, y: 0, z: 0 };
 const gone = async () => { throw new Error('404'); };
 function person(voice: StreetVoiceId, role: Role, x: number, doing: Doing = 'stand'): Live {
-  return { who: { id: `dragon-gate-square/${role}-${voice}`, role, voice, seed: 1, pace: 1, stops: [], walks: [], refuge: null }, pos: { x, y: 0, z: 0 }, vel: { ...hero }, facing: 0, doing, look: null, far: Math.abs(x), idle: doing !== 'walk', act: null };
+  return { who: { id: `dragon-gate-square/${role}-${voice}`, role, voice, seed: 1, pace: 1, stops: [], walks: [] }, pos: { x, y: 0, z: 0 }, vel: { ...hero }, facing: 0, doing, look: null, far: Math.abs(x), idle: doing !== 'walk', act: null };
 }
 async function listen(all: Live[], secs: number, over: Partial<Street> = {}, t = new StreetTalk(new Teller(new Shelf({ clip: gone, track: gone }, gone))), each?: (s: number) => void) {
   const said: { id: StreetLineId; by: Live | null; at: number }[] = [], w: Street = { hero, rain: 0, done: () => false, hush: false, ...over };

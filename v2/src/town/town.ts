@@ -48,6 +48,7 @@ export class Town {
   private clock = 0;
   private stared = -10;
   private fought = 0;
+  private readonly ring: Vec = { x: 0, y: 0, z: 0 };
   private hero: Vec = { x: 0, y: 0, z: 0 };
   private came = '';
 
@@ -87,7 +88,8 @@ export class Town {
     // ---- a fight begins near by, and is over
     const near = danger.some((b) => Math.hypot(b.x - n.hero.x, b.y - n.hero.y, b.z - n.hero.z) < 30);
     if (near && this.fought <= 0) talk.tell('fight');
-    if (near) this.fought = 4; else if (this.fought > 0 && (this.fought -= M.tick) <= 0) talk.tell('after-fight');
+    if (near) { this.fought = 4; const b = danger.reduce((p, q) => (Math.hypot(q.x - n.hero.x, q.z - n.hero.z) < Math.hypot(p.x - n.hero.x, p.z - n.hero.z) ? q : p)); Object.assign(this.ring, { x: b.x, y: b.y, z: b.z }); }
+    else if (this.fought > 0 && (this.fought -= M.tick) <= 0) { talk.tell('after-fight'); crowd.aftermath({ ...this.ring }); }
 
     this.trains(n);
     talk.tick(M.tick, crowd.awake, { hero: n.hero, rain, done: n.done ?? (() => false), hush: !!n.hush });
@@ -105,6 +107,8 @@ export class Town {
     const { talk, w } = this, face: FacePose = {}, loud = talk.speaker ? w.sound.street.mouth(face, w.sound.audio.latency) : 0;
     this.view.draw(dt, eye, this.crowd.awake, yours, { speaker: talk.speaker, party: talk.party, face: talk.speaker ? face : null, loud });
   }
+  /** metres from somebody's feet to just over their head: where their name hangs */
+  top(key: string): number { return this.view.top(key); }
   said(): Said[] { return this.talk.said(this.hero); }
 
   /** the stop nearest the hero says what comes, and what has come */

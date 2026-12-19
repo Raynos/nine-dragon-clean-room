@@ -51,7 +51,7 @@ describe('who lives where', () => {
     }
   });
   it('every walk is on the ground all the way, with no drop in it', () => {
-    for (const r of everybody()) for (const w of [...r.walks, ...(r.refuge ? [r.refuge] : [])]) for (let i = 4; i < w.pts.length; i += 4) {
+    for (const r of everybody()) for (const w of r.walks) for (let i = 4; i < w.pts.length; i += 4) {
       const [x, y, z] = w.pts.subarray(i, i + 3), [a, b, c] = w.pts.subarray(i - 4, i - 1);
       expect(Math.hypot(x - a, z - c), r.id).toBeLessThan(2.4);
       expect(Math.abs(y - b), r.id).toBeLessThan(1.6);
@@ -61,7 +61,7 @@ describe('who lives where', () => {
 
 describe('stalls', () => {
   it('nobody walks through one, and one stands out on the square', () => {
-    for (const p of plans.values()) for (const r of p.residents) for (const w of [...r.walks, ...(r.refuge ? [r.refuge] : [])]) for (let i = 16; i < w.pts.length - 4; i += 4) {
+    for (const p of plans.values()) for (const r of p.residents) for (const w of r.walks) for (let i = 16; i < w.pts.length - 4; i += 4) {
       const [x, y, z] = w.pts.subarray(i, i + 3);
       for (const s of p.stalls) if (Math.abs(y - s.y) < 1.5) expect(within(s, x, z, 0), `${r.id} at ${x}, ${z}`).toBe(0);
     }
@@ -108,12 +108,14 @@ describe('their day', () => {
 describe('what they do about things', () => {
   it('whoever is in the hero’s way steps aside, at a walk and at a sprint', () => {
     let met = 0, hit = 0;
-    for (const [d, p] of places()) for (const speed of [4, 9]) {
-      const c = crowd(d, world(p));
-      for (const a of of(c).filter((x) => x.who.role !== 'vendor').slice(0, 8)) {
-        // straight at them, from in front, where there is room to come from
-        const f = a.facing, from = { x: a.pos.x + Math.sin(f) * 7, y: a.pos.y, z: a.pos.z + Math.cos(f) * 7 };
-        if (!nav.lineClear(from, a.pos)) continue;
+    // before five of the stalls and before the temple, so that the streets can change and people are still met
+    const p = plans.get('dragon-gate-square')!, before = p.stalls.slice(0, 5).map((s) => ({ x: s.x + Math.sin(s.face) * 4, y: s.y, z: s.z + Math.cos(s.face) * 4 }));
+    for (const at of [...before, p.heart!]) for (const speed of [4, 9]) {
+      const c = crowd(p.district, world(at));
+      for (const a of of(c).filter((x) => x.who.role !== 'vendor').sort((x, y) => x.far - y.far).slice(0, 8)) {
+        // straight at them, from the first side there is room to come from: in front, or a little more and more to the side
+        const from = [0, 1, -1, 2, -2, 3, -3, 4].map((k) => a.facing + (k * Math.PI) / 4).map((f) => ({ x: a.pos.x + Math.sin(f) * 7, y: a.pos.y, z: a.pos.z + Math.cos(f) * 7 })).find((q) => nav.lineClear(q, a.pos));
+        if (!from) continue;
         const aim = { x: a.pos.x - from.x, z: a.pos.z - from.z }, l = Math.hypot(aim.x, aim.z), vel = { x: (aim.x / l) * speed, y: 0, z: (aim.z / l) * speed }, h = { ...from };
         let close = Infinity;
         for (let t = 0; t < 8 / speed; t += DT) { c.tick(DT, world(h, { vel })); h.x += vel.x * DT; h.z += vel.z * DT; close = Math.min(close, Math.hypot(a.pos.x - h.x, a.pos.z - h.z)); }
@@ -163,6 +165,27 @@ describe('what they do about things', () => {
     for (let t = 0; t < 6; t += DT) c.tick(DT, world(p, { keep }));
     expect(Math.hypot(a.pos.x - keep[0].x, a.pos.z - keep[0].z)).toBeGreaterThan(1.9);
   });
+  it('a scene’s stage empties, nobody walks onto it, and afterwards they come back', () => {
+    const p = plans.get('dragon-gate-square')!, at = p.heart!, stage = { ...at, r: 8 }, w = world(at), c = crowd(p.district, w, 4), on = (r: number) => of(c).filter((a) => dist(a.pos, at) < r);
+    const before = on(8).length;
+    expect(before).toBeGreaterThanOrEqual(4);
+    for (let t = 0; t < 14; t += DT) c.tick(DT, { ...w, keep: [stage] });
+    for (let t = 0; t < 120; t += DT) { c.tick(DT, { ...w, keep: [stage] }); expect(on(7).map((a) => a.who.id)).toEqual([]); }
+    let back = 0;
+    for (let t = 0; t < 300 && back < 4; t += DT) { c.tick(DT, w); back = Math.max(back, on(8).length); }
+    expect(back).toBeGreaterThanOrEqual(4);
+  });
+  it('whoever comes by after a fight slows down and looks at the place', () => {
+    const p = plans.get('dragon-gate-square')!, at = p.heart!, w = world(at), looks = (fight: boolean): number => {
+      const c = crowd(p.district, w);
+      if (fight) c.aftermath(at);
+      let n = 0;
+      for (let t = 0; t < 30; t += DT) { c.tick(DT, w); n += of(c).filter((a) => a.doing === 'walk' && a.look && dist(a.look, at) < 0.1).length; }
+      return n;
+    };
+    expect(looks(false)).toBe(0);
+    expect(looks(true)).toBeGreaterThan(60);
+  });
   it('a point along a walk is on it, from end to end', () => {
     const w = everybody().find((r) => r.walks.length)!.walks[0], o = { x: 0, y: 0, z: 0 };
     expect(along(w, 0, o).x).toBeCloseTo(w.pts[0], 3);
@@ -201,7 +224,7 @@ describe('a District that does not exist yet', () => {
     const n = (role: string) => p.residents.filter((r) => r.role === role).length;
     expect([p.stalls.length, n('vendor'), n('sitter'), n('doer')]).toEqual([3, 3, 6, 5]);
     expect(n('stroller')).toBeGreaterThanOrEqual(3);
-    expect(p.residents.filter((r) => !r.walks.length).every((r) => r.refuge)).toBe(true);
+    expect(p.residents.filter((r) => r.stops.length >= 3).length / p.residents.length).toBeGreaterThan(0.6);
     const c = new Crowd();
     c.add(p);
     for (let i = 0; i < 600; i++) c.tick(DT, world({ x: 0, y: 5, z: 0 }, { feel: () => 5 }));
