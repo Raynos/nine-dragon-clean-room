@@ -4,7 +4,8 @@
 // cell (no step over 1 m), looked through (from the eye to each landmark) and lit (a ray from every metre of floor to the sun).
 // Faults: two places in one space; a place nobody can walk to; a camp with one way in; a landmark or a view that is hidden; a
 // sun's cut that goes through somebody's floor and is not named a grating; a slope over 32 degrees; a train's leg over 15 s.
-import { AIR, CITY, FRAME, JOINS, LEAPS, LEGS, LOOK_UP, MARGIN, MISSIONS, PLACES, RAIL, ROOMS, SHOTS, SPOTS, START, VIEWS, WAYS, WELL } from './stack-plan.data.mjs';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { AIR, CITY, FRAME, JOINS, LEAPS, LEGS, LOOK_UP, MARGIN, MISSIONS, PLACES, POCKETS, RAIL, ROOMS, SHOTS, SPOTS, START, VIEWS, WAYS, WELL } from './stack-plan.data.mjs';
 
 const rad = Math.PI / 180, { box } = FRAME;
 export const SUN = (() => { const a = (FRAME.sunBearing - FRAME.xBearing) * rad, c = Math.cos(FRAME.sunUp * rad); return [Math.cos(a) * c, Math.sin(FRAME.sunUp * rad), Math.sin(a) * c]; })();
@@ -140,16 +141,32 @@ const wanted = process.argv.find((a) => a.startsWith('--sun='))?.slice(6).split(
 for (const id of wanted) { const v = byId.get(id), got = []; for (let cx = v.rect.x0 + 2; cx <= v.rect.x1 - 2; cx++) for (let cz = v.rect.z0 + 2; cz <= v.rect.z1 - 2; cz++) { const thr = new Set(); for (const ox of [-2, 0, 2]) for (const oz of [-1.5, 0, 1.5]) beam(cx + ox, v.floor(cx, cz) + 0.3, cz + oz, (bx, by, bz) => { if (isSolid(bx, by, bz)) for (const o of overAt(Math.floor(bx) + 0.5, Math.floor(bz) + 0.5)) if (o.v !== v && by < o.y && by > o.y - 1.5) thr.add(o.v.id); }); got.push([thr.size, cx, cz, [...thr].join('+')]); } got.sort((a, b) => a[0] - b[0]); console.log(id, got.slice(0, 400).filter((g, i) => i % Math.ceil(Math.max(1, got.filter((h) => h[0] === got[0][0]).length / 14)) === 0).slice(0, 18).map((g) => g.slice(1).join(' ')).join(' | ')); }
 
 // ---------------------------------------------------------------- missions, laps and minutes
-const RUN = 5.2; // m/s: a run of 6.3 with its corners and looks
+export const RUN = 5.2; // m/s: a run of 6.3 with its corners and looks
 export const WALKS = MISSIONS.map(([name, place, path, o]) => {
   const measure = (p) => p.slice(1).reduce((n, id, i) => { const l = LEAPS.some(([, a, b]) => a === p[i] && b === id); return n + (l && o.leap ? 12 : walkTo(p[i], id)); }, 0);
   const d = measure(path), walk = d / RUN, fight = o.fights.reduce((a, b) => a + b, 0);
   return { name, place, path, d, walk, fight, talk: o.talk, total: walk + fight + o.talk };
 });
-function walkTo(a, b) { const m = (walkTo.map ??= new Map()), A = byId.get(a), B = byId.get(b); if (!A || !B) throw new Error(`no such place: ${a} or ${b}`); if (!m.has(a)) m.set(a, reach(A)); let best = Infinity, q = null; for (const c of cells) if (c.v === B) { const d = Math.hypot(c.x - B.mid[0], c.z - B.mid[2]); if (d < best && m.get(a).has(c)) { best = d; q = c; } } if (!q) { fault(`no way on foot from ${a} to ${b}`); return 0; } return m.get(a).get(q); }
+export function walkTo(a, b) { const m = (walkTo.map ??= new Map()), A = byId.get(a), B = byId.get(b); if (!A || !B) throw new Error(`no such place: ${a} or ${b}`); if (!m.has(a)) m.set(a, reach(A)); let best = Infinity, q = null; for (const c of cells) if (c.v === B) { const d = Math.hypot(c.x - B.mid[0], c.z - B.mid[2]); if (d < best && m.get(a).has(c)) { best = d; q = c; } } if (!q) { fault(`no way on foot from ${a} to ${b}`); return 0; } return m.get(a).get(q); }
 export const LAPS = Object.keys(PLACES).filter((p) => p !== 'roofs').map((place) => {
   const c = ROOMS.filter((r) => r.place === place && r.kind === 'camp').map((r) => r.id), e = ROOMS.find((r) => r.place === place && r.kind === 'elite').id, d = walkTo(c[0], c[1]) + walkTo(c[1], c[2]) + walkTo(c[2], c[0]);
   return { place, d, lap: d / RUN + 3 * 40, elite: walkTo(c[0], e) };
+});
+
+// ---- the purse of triangles, in thousands: the most that may be drawn on a phone from any spot of a leg
+// People are measured (a fight with the Courier, two story people, ten passers-by near and thirty far: 200). The street's rates are a purse to build
+// to, not a measure: for each 10 m of one side 9 for the lowest 8 m with its shops, stalls and signs, and 3 for each 8 m over that.
+const RATE = { people: 200, low: 9, high: 3, bridge: 12, mark: 25, well: 110, train: 60, rooms: 25, mirror: 0.25 }, ALONG = { S1: 'S2', S2: 'S4', S3: 'S2', S4: 'T1', S5: 'S3', T1: 'T2', T2: 'T3', T3: 'T4', T4: 'S4', K1: 'K2', K2: 'K3', K3: 'K4', K4: 'K3', K5: 'E1', E1: 'E2', E2: 'E3', E3: 'E4', E4: 'E5', E5: 'W1', W1: 'W2', W2: 'W3', W3: 'V1', V1: 'V2', V2: 'V3', V3: 'V5', V4: 'V5', V5: 'V4' };
+const TRAIN = new Set(['S2', 'S3', 'S4', 'T1', 'T4', 'K1', 'E1']), WELLSIDE = new Set(['S2', 'S4', 'T1', 'K2', 'K3', 'E5', 'W1', 'W3', 'V1', 'V3', 'V4', 'V5']);
+const street = (v) => ((v.long * 2) / 10) * (RATE.low + RATE.high * Math.ceil(Math.max(0, (v.sky || v.roof ? 24 : v.h) - 8) / 8)) + RATE.bridge * (v.over?.length ?? 0) + RATE.mark;
+export const PURSE = LEGS.map((v) => { const own = street(v), next = street(byId.get(ALONG[v.id])), far = (WELLSIDE.has(v.id) ? RATE.well : v.sky || v.roof ? 60 : 0) + (TRAIN.has(v.id) ? RATE.train : 0) + RATE.rooms, mirror = RATE.mirror * (own + RATE.people); return { id: v.id, name: v.name, people: RATE.people, street: own, next, far, mirror, all: own + next + far + mirror + RATE.people }; });
+for (const t of PURSE) if (t.all > 1000) fault(`${t.id} may draw ${t.all.toFixed(0)} thousand triangles`);
+
+// ---- minutes of play in each place: the story once, what lies beside it once, and an evening of it
+export const PLAY = LAPS.map((l) => {
+  const own = LEGS.filter((v) => v.place === l.place), long = own.reduce((n, v) => n + v.long, 0), story = WALKS.filter((w) => w.place === l.place).reduce((n, w) => n + w.total, 0), rares = SPOTS.filter((q) => q[0] === l.place && q[1] === 'rare').length;
+  const elite = 120 + l.elite / RUN, once = l.lap + elite + 75 + long / 2.5 + 90, board = l.lap + elite + (l.d / RUN + 100) + (long / 2 + 90); // clear, hunt, collect, escort
+  return { place: l.place, story, once, board, rares, lap: l.lap, evening: story + once + board + 6 * l.lap + 3 * elite + 3 * 120 + 5 * 60 }; // and: six laps more, the elite three times, three events in the street, the shop and the bag
 });
 
 // ---------------------------------------------------------------- the whole city
@@ -172,10 +189,14 @@ LINKS.push({ a: 'square', b: 'station', how: 'street', long: 0 }, { a: 'square',
 { const seen = new Set(['square']), todo = ['square'], foot = LINKS.filter((l) => !/fall|cable car|lift|hoist/.test(l.how)); while (todo.length) { const at = todo.pop(); for (const l of foot) for (const [p, q] of [[l.a, l.b], [l.b, l.a]]) if (p === at && !seen.has(q)) { seen.add(q); todo.push(q); } } for (const c of CITY) if (!seen.has(c.id)) fault(`${c.name} cannot be walked to from the Square`); }
 for (const c of CITY) { const to = LINKS.filter((l) => l.a === c.id || l.b === c.id).map((l) => city.get(l.a === c.id ? l.b : l.a)); const step = c.side === 'start' ? 1 : 5; if (c.id !== 'spire-foot' && c.id !== 'station' && !to.some((o) => o.middle > c.middle + step)) fault(`${c.name} has no way up`); if (!['throats-foot', 'pile-forest', 'fort-ward', 'station'].includes(c.id) && !to.some((o) => o.middle < c.middle - step)) fault(`${c.name} has no way down`); }
 
+for (const [name, , of, b] of POCKETS) { const o = city.get(of)?.box; if (!o || b[0] < o[0] || b[1] > o[1] || b[2] < o[2] || b[3] > o[3] || b[4] < o[4] || b[5] > o[5]) fault(`${name} is not inside ${of}`); }
+
 // ---- the sun goes on through the upper city: the slots it needs, at each place's underside, in 2 m squares
 export const SLOTS = []; const open = new Map(others.map((c) => [c.id, new Set()]));
 for (const v of [...LEGS, ...ROOMS]) if (v.id !== 'P1') each(v.rect, (x, z) => { const y = v.floor(x, z) + 1.1; if (!LIT(x, y, z)) return; for (const c of others) if (c.side === 'above') for (const at of [c.box[2], (c.box[2] + c.box[3]) / 2, c.box[3]]) { const t = (at - START - y) / SUN[1], px = x + t * SUN[0], pz = z + t * SUN[2]; if (px > c.box[0] && px < c.box[1] && pz > c.box[4] && pz < c.box[5]) open.get(c.id).add(`${Math.floor(px / 2)},${Math.floor(pz / 2)}`); } });
 for (const c of others) { const left = new Set(open.get(c.id)), all = left.size; while (left.size) { const first = left.values().next().value, todo = [first], got = []; left.delete(first); while (todo.length) { const [i, k] = todo.pop().split(',').map(Number); got.push([i, k]); for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) { const n = `${i + a},${k + b}`; if (left.delete(n)) todo.push(n); } } if (got.length < 5) continue; const xs = got.map((g) => g[0] * 2), zs = got.map((g) => g[1] * 2); SLOTS.push({ place: c.id, x: [Math.min(...xs), Math.max(...xs) + 2], z: [Math.min(...zs), Math.max(...zs) + 2], y: c.box[2], m2: got.length * 4 }); } c.slots = (all * 4) / c.ground; if (c.slots > 0.4) fault(`the sun's slots take ${(c.slots * 100).toFixed(0)}% of ${c.name}`); }
+/** each patch of sun in the slice, and the undersides its shaft comes through on its way: [cut, [[place, x, z at its underside]]] */
+export const SHAFTS = CUTS.map((c) => ({ c, through: others.filter((o) => o.side === 'above').map((o) => { const t = (o.box[2] - START - c.y) / SUN[1], x = c.cx + t * SUN[0], z = c.cz + t * SUN[2]; return { o, x, z }; }).filter((h) => h.x > h.o.box[0] - 2 && h.x < h.o.box[1] + 2 && h.z > h.o.box[4] - 2 && h.z < h.o.box[5] + 2).sort((a, b) => a.o.box[2] - b.o.box[2]) }));
 // ---- and what one sees overhead: of the sky that the street leaves open, how much is upper city
 export const UP = LOOK_UP.map(([id, x, y, z]) => { let sky = 0; const hit = {}; const n = 4000; for (let i = 0; i < n; i++) { const up = (i + 0.5) / n, flat = Math.sqrt(1 - up * up), a = i * 2.399963229728653, d = [Math.cos(a) * flat, up, Math.sin(a) * flat]; if (up < 0.35) continue; let free = true; for (let t = 1; y + 1.6 + d[1] * t < Y1; t += 0.6) if (isSolid(x + d[0] * t, y + 1.6 + d[1] * t, z + d[2] * t)) { free = false; break; } if (!free) continue; sky++; let best = null, bt = Infinity; for (const c of others) if (c.side === 'above') { const t = (c.box[2] - START - y - 1.6) / d[1], px = x + d[0] * t, pz = z + d[2] * t; if (t > 0 && t < bt && px > c.box[0] && px < c.box[1] && pz > c.box[4] && pz < c.box[5] && !open.get(c.id).has(`${Math.floor(px / 2)},${Math.floor(pz / 2)}`)) { best = c; bt = t; } } if (best) hit[best.name] = (hit[best.name] ?? 0) + 1; } const all = Object.values(hit).reduce((a, b) => a + b, 0); if (!sky || !all) fault(`from ${id} one sees nothing of the upper city`); return { id, sky: sky / (n * 0.65), city: all / (sky || 1), names: Object.entries(hit).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k]) => k) }; });
 
@@ -199,5 +220,12 @@ if (process.argv[1]?.endsWith('stack-plan.check.mjs')) {
   console.log('\nthe sun\'s slots through the upper city'); for (const s of SLOTS) console.log('  ' + pad(city.get(s.place).name, 22) + pad(`${s.x[1] - s.x[0]} x ${s.z[1] - s.z[0]} m`, 12) + pad(`x ${s.x[0]} to ${s.x[1]}, z ${s.z[0]} to ${s.z[1]}`, 34) + `at ${s.y} m, ${s.m2} m2`);
   for (const c of others) if (c.slots) console.log(`  ${c.name} gives up ${f0(c.slots * 100)}%`);
   console.log('\nlooking up: share of the sky (over 20 degrees) that is open, and how much of that is upper city'); for (const u of UP) console.log('  ' + pad(byId.get(u.id).name, 22) + pad(f0(u.sky * 100) + '%', 6) + pad(f0(u.city * 100) + '%', 6) + u.names.join(', '));
+  console.log('\npurse of triangles, thousands: people, street, the next leg, far, mirror, all'); for (const t of PURSE) console.log('  ' + pad(`${t.id} ${t.name}`, 28) + [t.people, t.street, t.next, t.far, t.mirror, t.all].map((n) => pad(f0(n), 6)).join(''));
+  console.log('\nminutes: the story, the rest once, a board of four contracts, an evening'); for (const t of PLAY) console.log('  ' + pad(t.place, 10) + [t.story, t.once, t.board, t.evening].map((n) => pad((n / 60).toFixed(0), 6)).join(''));
+  // the same numbers in city-plan.json, under `stack`: the 31 places, for whoever reads that file (the present game reads the rest of it)
+  const file = new URL('./city-plan.json', import.meta.url), plan = JSON.parse(readFileSync(file, 'utf8')), r1 = (n) => Math.round(n * 10) / 10;
+  const stack = { readme: 'The whole city as 31 places, made from stack-plan.data.mjs by `node docs/v2/stack-plan.check.mjs --write`. Never edit here. Boxes are in the frame of the stack: x points to bearing 65, z to bearing 155, y 250 is the floor of Dragon Gate Square. `districts` above is the old layout, which the game stands on until the new one is picked.', start: START, margin: MARGIN, frame: { xBearing: FRAME.xBearing, zBearing: FRAME.zBearing }, throat: { min: [WELL.x[0], 0, WELL.z[0]], size: [WELL.x[1] - WELL.x[0], 500, WELL.z[1] - WELL.z[0]] }, sum: SIDES, places: CITY.map((c) => ({ id: c.id, name: c.name, zh: c.zh, kind: c.kind, part: c.side, levels: c.levels, box: { min: [r1(c.box[0]), r1(c.box[2]), r1(c.box[4])], size: [r1(c.box[1] - c.box[0]), r1(c.box[3] - c.box[2]), r1(c.box[5] - c.box[4])] }, middle: r1(c.middle), camps: c.camps, landmark: c.landmark })), pockets: POCKETS.map(([name, level, place, b, way]) => ({ name, level, place, box: { min: [b[0], b[2], b[4]], size: [b[1] - b[0], b[3] - b[2], b[5] - b[4]] }, way })), links: LINKS.map((l) => ({ a: l.a, b: l.b, how: l.how, len: Math.round(l.long) })), slots: SLOTS.map((q) => ({ place: q.place, x: q.x, y: q.y, z: q.z })) };
+  if (process.argv.includes('--write')) { plan.stack = stack; plan.gone = []; const show = (v, pad = '') => { const flat = JSON.stringify(v, null, 1).replace(/\n\s*/g, ' ').replace(/\[ /g, '[').replace(/ \]/g, ']'); if (typeof v !== 'object' || v === null || flat.length + pad.length <= 180) return flat; const inner = pad + '  '; return Array.isArray(v) ? `[\n${v.map((x) => inner + show(x, inner)).join(',\n')}\n${pad}]` : `{\n${Object.entries(v).map(([k, x]) => `${inner}${JSON.stringify(k)}: ${show(x, inner)}`).join(',\n')}\n${pad}}`; }; writeFileSync(file, show(plan) + '\n'); console.log('\ncity-plan.json: stack written'); }
+  else if (JSON.stringify(plan.stack) !== JSON.stringify(stack)) { console.log('\ncity-plan.json: its stack is stale; run with --write'); faults.push('stale'); }
   process.exitCode = faults.length ? 1 : 0;
 }
