@@ -7,8 +7,11 @@
     "dev": "vite --host",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "typecheck": "tsc --noEmit && tsc --noEmit -p v2/tsconfig.json",
+    "test": "vitest run && pnpm v2:test",
+    "v2": "vite --config v2/vite.config.ts",
+    "v2:build": "tsc --noEmit -p v2/tsconfig.json && vite build --config v2/vite.config.ts",
+    "v2:test": "vitest run --config v2/vite.config.ts"
   },
   "dependencies": {
     "@dimforge/rapier3d-compat": "^0.21.0",
