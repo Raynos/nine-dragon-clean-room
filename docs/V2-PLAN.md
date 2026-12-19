@@ -88,8 +88,8 @@ Locked; do not reopen. Sources: `ZONE-DESCRIPTION.md` (truth),
 - **Name:** Nine Dragon City (九龍城).
 - **Shape:** one Mass in a 500 m cube; ground is local; strata of
   character; 20+ small Districts; Wells and canyons the only gaps; sky
-  only in the Heights; a dry Undercity; one lit Spire seen through
-  every Well. The Dragon's Throat is narrow, off-centre, full height.
+  only in the Heights; a dry Undercity; one lit Spire seen from
+  the Throat and from the roads up. The Dragon's Throat is narrow, off-centre, full height.
 - **First-cut strata:** 0–40 Undercity; 40–110 metro, pumps,
   foundries, black markets; 110–180 old streets and temples; 180–250
   walled-city maze; 250–320 roads in and the monorail (heroes start);
@@ -156,9 +156,12 @@ Locked; do not reopen. Sources: `ZONE-DESCRIPTION.md` (truth),
     The lead stages a link and a short checklist each time.
   - Routes: the Dragon's Throat is the way down. The way up zigzags
     through several smaller wells and alleys, with no second big cut.
-  - The Throat starts closed by nets or a grate, and the main quest
-    opens it. The landing is hostile (level 10 to 12 foes): sneak or
+  - The Throat starts closed by nets. The main quest cuts them at
+    level 7, after the opera at Pear Garden (about 215 m). The landing
+    is hostile (level 10 to 12 foes), so it is an escape: sneak or
     climb out. The no-traps rule still holds there.
+  - Diving does not open the bottom lift station; stations open only
+    when reached on foot.
   - Climbing from the roads into level 16+ ground is allowed, with
     warnings (nameplates, a red map edge, chalk marks at the stairs)
     and no invisible walls.
@@ -285,9 +288,10 @@ a side-view plot of each failure.
 
 ### Landmarks and sightlines
 
-- The Spire's tip is visible from most Well and canyon floors. Test:
-  sample those floors in every stratum and ray-cast to the tip; pass
-  at 90% or more (start value, inference).
+- The Spire's tip is visible from the Throat, the roads, Carp Canyon
+  and the Wells above them. Test: sample those floors and ray-cast to
+  the tip; pass at 90% or more (start value, inference). Small roofed
+  Wells are exempt; each has its own landmark instead.
 - Every rest ledge, lift exit and monorail stop frames the next
   landmark upward (ghostrunner lesson 3).
 - One or two silhouettes per stratum seen across Wells: the fort's
@@ -464,8 +468,9 @@ Answers so far are in section 2, "Answered 2026-12-18". Still open:
 1. **Districts and foe families.** `docs/v2/DISTRICTS.md` drafts 24
    Districts, seven foe families and two roamers. Its last section
    holds the questions left for Jake.
-2. **Voices.** Barks and Cantonese crowds have no source yet. Needed
-   before M8.
+2. **Voices.** Decided: a local speech model (Cantonese, Mandarin,
+   English) whose licence lets its output ship. Being chosen; Jake
+   picks the voices by ear before M8.
 3. **Mockups still to paint** (the Heights by day, the Undercity and
    fort, the restaurant, the monorail tower, the Spire): paint each
    before its stratum's slice, from greybox frames.

@@ -49,8 +49,9 @@ the city gets harder going up and going down from there.
   the sky; neon and fire are its only light.
 - **The Heights** are the top, and the only open sky: rich towers, sky
   bridges and roof gardens above a lid of smog and cloud, crowned by
-  one lit spire whose tip you glimpse through every well and canyon
-  below.
+  one lit spire whose tip you glimpse from the Dragon's Throat, the
+  roads and everywhere above them. Deeper in, losing sight of it is
+  part of going down, and seeing it again means you have climbed.
 - **Every way across:** stairs and alleys, bridges over the wells,
   the wrist grapple, lifts, cable cars, the monorail and an umbrella
   glide, with rooftop runs as an extra. No climb is bigger than one or
@@ -95,8 +96,7 @@ that you can start with:
   across a canyon between towers, fought deck by deck from its
   banquet halls down to its swaying keel with the drop under every
   window; and the Spire, the lit tower atop the Heights that you have
-  glimpsed through every well all game, fought floor by floor up to
-  its tip.
+  glimpsed from afar all game, fought floor by floor up to its tip.
 
 ## Features
 

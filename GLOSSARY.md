@@ -30,8 +30,9 @@ The top of the **Mass** and the only open sky, above a lid of smog and cloud.
 _Avoid_: Crown, roof, top level
 
 **Spire**:
-The one lit tower at the top of the **Heights**, seen from below through every
-**Well** and canyon.
+The one lit tower at the top of the **Heights**, seen from below through the
+**Dragon's Throat** and from the roads up, but not from the small roofed
+**Wells**.
 _Avoid_: Antenna crown, beacon
 
 **Well**:
