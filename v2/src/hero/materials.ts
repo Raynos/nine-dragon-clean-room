@@ -4,8 +4,8 @@
 // texture made in textures.ts; rain wets what faces the sky.
 import * as THREE from 'three/webgpu';
 import {
-  attribute, cross, dFdx, dFdy, dot, float, frontFacing, int, inverseSqrt, max, mix, mx_noise_float, normalize, normalView, normalWorld,
-  positionView, positionWorld, smoothstep, texture, transformNormalToView, uniform, uniformArray, uv, vec2, vec3, vec4, vertexColor, positionLocal, modelWorldMatrix,
+  attribute, cross, dFdx, dFdy, dot, float, frontFacing, fwidth, int, inverseSqrt, max, mix, mx_noise_float, normalize, normalView, normalWorld,
+  positionGeometry, positionView, positionWorld, smoothstep, texture, transformNormalToView, uniform, uniformArray, uv, vec2, vec3, vec4, vertexColor, positionLocal, modelWorldMatrix,
 } from 'three/tsl';
 import { LAYER, detailTextures } from './textures';
 import type { ClothGPU } from './cloth';
@@ -17,17 +17,20 @@ const T = {
   rough:   [0.86, 0.96, 0.52, 0.72, 0.3,  0.6,  0.16, 0.62, 0.85, 0.4,  0.58],
   roughV:  [0.1,  0.05, 0.3,  0.2,  0.25, 0.14, 0,    0.25, 0.1,  0,    0.14],
   metal:   [0,    0,    0,    0,    1,    0,    0,    0,    0,    0,    0],
-  bump:    [0.7,  1.1,  0.8,  1.2,  0.35, 0.3,  0,    0.9,  0.6,  0,    0.3],
-  sheen:   [0.2,  0.3,  0,    0.12, 0,    0,    0,    0.15, 0,    0,    0],
+  bump:    [0.7,  1.1,  0.8,  1.2,  0.35, 0.5,  0,    0.9,  0.6,  0,    0.55],
+  sheen:   [0.2,  0.3,  0,    0.12, 0,    0.22, 0,    0.15, 0,    0,    0.22],
   colV:    [0.16, 0.24, 0.3,  0.55, 0.12, 0.05, 0,    0.35, 0.12, 0,    0.05],
   cavity:  [0.3,  0.55, 0.5,  0.6,  0.2,  0.12, 0,    0.5,  0.3,  0,    0.12],
   wetDark: [0.45, 0.4,  0.25, 0.35, 0,    0.03, 0,    0.2,  0.3,  0,    0.03],
   wetRough:[0.6,  0.7,  0.14, 0.4,  0.12, 0.4,  0.16, 0.2,  0.3,  0.4,  0.46],
 };
 
-export interface HeroUniforms { wet: { value: number }; glow: { value: number }; glowColor: { value: THREE.Color } }
+export interface HeroUniforms { wet: { value: number }; glow: { value: number }; glowColor: { value: THREE.Color };
+  /** 0 young skin .. 1 old: rougher, more mottled. */ age: { value: number };
+  /** How much rain reaches skin drawn with this material: 1 bare-headed, near 0 under a hat or hood. */ skinWet: { value: number };
+  /** Unused now: each card carries its own fullness. */ hairBody: { value: number } }
 
-export interface MaterialOpts { cloth?: ClothGPU; face?: THREE.Texture; detailSize?: number }
+export interface MaterialOpts { cloth?: ClothGPU; face?: THREE.Texture; detailSize?: number; /** the mesh carries hair cards (head.ts): cut them into strands */ hair?: boolean }
 
 /** Normal bent by a tangent-space map, with the frame taken from screen derivatives (no tangents needed). */
 function perturb(N: any, st: any, mapXY: any, strength: any) {
@@ -41,7 +44,7 @@ function perturb(N: any, st: any, mapXY: any, strength: any) {
 
 export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysicalNodeMaterial; uniforms: HeroUniforms } {
   const m = new THREE.MeshPhysicalNodeMaterial();
-  const wet = uniform(0.7), glow = uniform(0), glowColor = uniform(new THREE.Color(1, 0.35, 0.12));
+  const wet = uniform(0.7), glow = uniform(0), glowColor = uniform(new THREE.Color(1, 0.35, 0.12)), age = uniform(0), skinWet = uniform(1), hairBody = uniform(1);
   const id = int(attribute('mat', 'float').add(0.5));
   // the table rides in three vec4 arrays: one uniform buffer each (a stage may hold only 12)
   const keys = Object.keys(T) as (keyof typeof T)[];
@@ -52,6 +55,9 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
   const d = texture(detailTextures(o.detailSize ?? 256), st).depth(int(tab('layer')));
   const isFace = smoothstep(9.5, 9.9, attribute('mat', 'float'));
   const isGlow = smoothstep(8.5, 8.9, attribute('mat', 'float')).mul(isFace.oneMinus());
+  const matF = attribute('mat', 'float');
+  /** skin of the body and of the face */
+  const isSkin: any = smoothstep(4.5, 4.9, matF).mul(smoothstep(5.5, 5.1, matF)).add(isFace).min(1);
 
   let N: any = normalView, Nw: any = normalWorld; // the world normal says what the rain reaches
   if (o.cloth) {
@@ -59,23 +65,66 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
     N = normalize(transformNormalToView(o.cloth.normalNode));
     Nw = normalize(modelWorldMatrix.mul(vec4(o.cloth.normalNode, 0)).xyz);
   }
-  const blotch = mx_noise_float(positionLocal.mul(9)).mul(0.5).add(0.5);
-  const rain = wet.mul(smoothstep(-0.35, 0.75, Nw.y)).mul(blotch.mul(0.5).add(0.5));
+  // Noise rides the body as it was built, so it does not swim when a limb bends.
+  const P0: any = o.cloth ? positionLocal : positionGeometry;
+  const blotch = mx_noise_float(P0.mul(9)).mul(0.5).add(0.5);
+  // Skin is wet in beads and runs, and only where the sky can see it: a brim or a hood keeps a face dry.
+  const bead = smoothstep(0.1, 0.45, mx_noise_float(P0.mul(vec3(260, 90, 260))));
+  const reach = mix(float(1), skinWet.mul(bead.mul(0.75).add(0.25)), isSkin);
+  const rain = wet.mul(smoothstep(-0.35, 0.75, Nw.y)).mul(blotch.mul(0.5).add(0.5)).mul(reach);
+  // Living skin is not one colour: red and sallow patches a centimetre or two across, finer mottle inside them, more with age.
+  const patch: any = mx_noise_float(P0.mul(46)), mottle: any = mx_noise_float(P0.mul(210)), fine: any = mx_noise_float(P0.mul(900));
+  const skinVar = patch.mul(0.6).add(mottle.mul(0.4)).mul(age.mul(0.7).add(0.75));
+  const skinTint = vec3(1, 1, 1).add(vec3(0.1, -0.035, -0.075).mul(skinVar)).mul(fine.mul(0.035).add(1));
 
   let base: any = vc.rgb;
   if (o.face) base = mix(base, base.mul(texture(o.face, attribute('uv1', 'vec2')).rgb), isFace);
+  base = mix(base, base.mul(skinTint), isSkin);
   const variation = d.a.sub(0.5).mul(2).mul(tab('colV')).add(1);
   const cavity = mix(float(1), d.b.mul(0.9).add(0.25).min(1), tab('cavity'));
   // seen through an open mouth, the inside of the skull must be dark, not a lit wall
-  const inside: any = o.face ? float(frontFacing.select(1, 0.02)) : float(1);
-  m.colorNode = base.mul(variation).mul(cavity).mul(vc.a.mul(0.6).add(0.4)).mul(rain.mul(tab('wetDark')).oneMinus()).mul(inside);
-  const r0 = tab('rough').add(d.a.sub(0.5).mul(tab('roughV'))).add(d.b.oneMinus().mul(0.12));
+  const isHair: any = smoothstep(6.5, 6.9, matF).mul(smoothstep(7.5, 7.1, matF));
+  /** a hair card keeps its strands' fullness in the colour's alpha, where other things keep how hollow they are */
+  const isCardAll: any = o.hair ? isHair.mul(smoothstep(0.4, 0.6, attribute('uv1', 'vec2').x)) : float(0);
+  const inside: any = o.face ? mix(float(frontFacing.select(1, 0.02)), float(1), isHair) : float(1);
+  if (o.hair) {
+    // A card is cut into strands: each has its own width, starts a little way in and stops where it likes, sooner at the
+    // card's edges. Far off, where a strand is thinner than a pixel, the card is one soft-edged lock.
+    const c1: any = attribute('uv1', 'vec2'), isCard = isHair.mul(smoothstep(0.4, 0.6, c1.x));
+    const v: any = c1.y, card = c1.x.floor();
+    // strands wander a little across the card as they go, so no two cards comb alike
+    const s: any = c1.x.fract().mul(21).add(v.mul(7).add(card.mul(1.7)).sin().mul(0.5).mul(v)).add(card.mul(21)), si = s.floor(), f = s.fract().sub(0.5).abs().mul(2);
+    const h = (k: number): any => si.add(k).mul(12.9898).sin().mul(43758.5453).fract();
+    const edge = c1.x.fract().sub(0.5).abs().mul(2);
+    const end = h(0).mul(0.5).add(0.5).mul(edge.mul(edge).mul(0.4).oneMinus()), start = h(5.1).mul(h(2.3)).mul(0.3);
+    // one strand in six is missing
+    const wide = h(9.7).mul(0.6).add(0.45).mul(smoothstep(0.14, 0.2, h(3.9))).mul(vc.a).mul(smoothstep(start, start.add(0.14), v).mul(0.55).add(0.45)).mul(smoothstep(end, end.sub(0.35), v));
+    const aa = fwidth(s).mul(1.2).add(0.02);
+    const fine = smoothstep(wide.add(aa), wide.sub(aa), f).mul(smoothstep(start.sub(0.01), start.add(0.01), v));
+    const lump = smoothstep(float(0.98).sub(edge.mul(edge).mul(0.3)), float(0.7).sub(edge.mul(edge).mul(0.3)), v).mul(vc.a.mul(0.5).add(0.5));
+    m.opacityNode = mix(float(1), mix(fine, lump, smoothstep(0.3, 1.1, fwidth(s))), isCard);
+    m.alphaTest = 0.4; m.alphaToCoverage = true; m.side = THREE.DoubleSide;
+  }
+  m.colorNode = base.mul(variation).mul(cavity).mul(mix(vc.a.mul(0.6).add(0.4), float(1), isCardAll)).mul(rain.mul(tab('wetDark')).oneMinus()).mul(inside);
+  // pores and patches break the shine up; a hollow is duller than a ridge; old skin is drier
+  const skinR = mottle.mul(0.09).add(fine.mul(0.07)).add(age.mul(0.1)).add(vc.a.oneMinus().mul(0.25));
+  const r0 = tab('rough').add(d.a.sub(0.5).mul(tab('roughV'))).add(d.b.oneMinus().mul(0.12)).add(skinR.mul(isSkin));
   m.roughnessNode = mix(float(1), mix(r0, tab('wetRough'), rain).clamp(0.03, 1), inside);
   m.metalnessNode = tab('metal');
   m.normalNode = perturb(N, st, d.xy.mul(2).sub(1), tab('bump'));
-  m.sheenNode = base.mul(1.5).add(0.05).mul(tab('sheen')).mul(rain.mul(0.7).oneMinus());
-  m.sheenRoughnessNode = float(0.5);
+  // on skin the sheen stands in for light that gets under it: warm, and widest where the light only grazes
+  const sheenCol = mix(base.mul(1.5).add(0.05), base.mul(vec3(2.6, 1.1, 0.8)).add(vec3(0.03, 0.008, 0.004)), isSkin);
+  m.sheenNode = sheenCol.mul(tab('sheen')).mul(rain.mul(0.7).oneMinus());
+  m.sheenRoughnessNode = mix(float(0.5), float(0.75), isSkin);
   m.emissiveNode = glowColor.mul(glow).mul(isGlow).mul(8);
   void vec2; void vec3;
-  return { material: m, uniforms: { wet, glow, glowColor } as unknown as HeroUniforms };
+  return { material: m, uniforms: { wet, glow, glowColor, age, skinWet, hairBody } as unknown as HeroUniforms };
+}
+
+/** The lids' shade on the eyes (head.ts): black, see-through by the vertex colour's alpha. */
+export function shadeMaterial(): THREE.MeshBasicNodeMaterial {
+  const m = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide });
+  const vc = vertexColor();
+  m.colorNode = vc.rgb; m.opacityNode = vc.a;
+  return m;
 }

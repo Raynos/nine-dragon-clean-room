@@ -61,7 +61,8 @@ export class Face {
     if (this.blinkT < -this.blinkLen) { this.dbl = !this.dbl && this.r() < 0.18; this.blinkT = this.dbl ? 0.12 : 1.4 + this.r() * 4.2; this.blinkLen = 0.11 + this.r() * 0.05; }
     const blink = this.blinkT < 0 ? Math.pow(Math.sin((-this.blinkT / this.blinkLen) * Math.PI), 0.7) : 0;
     const shut = Math.max(blink, c.shut, 0.3 * c.squint);
-    this.lid = this.lidClose * shut + Math.max(-0.2, this.eyePitch) * 0.55 - 0.1 * c.wideEyes * (1 - shut) + 0.05 * c.browDown;
+    // at rest the upper lid sits on the iris, not clear of it
+    this.lid = this.lidClose * Math.max(shut, 0.15 * (1 - c.wideEyes)) + Math.max(-0.2, this.eyePitch) * 0.55 - 0.1 * c.wideEyes * (1 - shut) + 0.05 * c.browDown;
 
     this.swallowT -= dt;
     if (this.swallowT < -0.6) this.swallowT = 9 + this.r() * 16;

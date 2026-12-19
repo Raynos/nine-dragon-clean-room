@@ -87,7 +87,7 @@ function sim(dt: number) {
 function advance(seconds: number) { for (let i = 0, n = Math.round(seconds * 60); i < n; i++) sim(1 / 60); }
 
 // ---- fixed cameras, the same every round, placed from the hero's feet. The hero faces +Z.
-export interface ViewSpec { pos: [number, number, number]; at: [number, number, number]; fov: number; w: number; h: number }
+export interface ViewSpec { pos: [number, number, number]; at: [number, number, number]; fov: number; w: number; h: number; /** placed from the head bone, not the feet */ head?: boolean }
 const followWide = (): ViewSpec => { const p = -0.1, b = 4.3 * 1.028; return { pos: [-0.62, 1.5 - Math.sin(p) * b, -Math.cos(p) * b], at: [-0.62, 1.5 + Math.sin(p) * 10, Math.cos(p) * 10], fov: 52, w: 1440, h: 900 }; };
 const followTall = (): ViewSpec => { const p = -0.1, b = 5.1 * 1.028; return { pos: [0, 1.72 - Math.sin(p) * b, -Math.cos(p) * b], at: [0, 1.72 + Math.sin(p) * 10, Math.cos(p) * 10], fov: 74, w: 402 * 2, h: 874 * 2 }; };
 export const VIEWS: Record<string, ViewSpec> = {
@@ -100,6 +100,10 @@ export const VIEWS: Record<string, ViewSpec> = {
   face: { pos: [0.1, 1.6, 0.8], at: [0, 1.625, 0.06], fov: 22, w: 1000, h: 1000 },
   faceSide: { pos: [0.8, 1.62, 0.1], at: [0, 1.625, 0.03], fov: 22, w: 1000, h: 1000 },
   face34: { pos: [0.5, 1.64, 0.64], at: [0, 1.625, 0.04], fov: 22, w: 1000, h: 1000 },
+  // from the head bone, wherever a short or stooped person carries it
+  ear: { pos: [0.6, 0.05, -0.1], at: [0, 0.04, -0.01], fov: 22, w: 1000, h: 1000, head: true },
+  earBack: { pos: [0.38, 0.08, -0.5], at: [0, 0.04, -0.01], fov: 22, w: 1000, h: 1000, head: true },
+  headTop: { pos: [0.25, 0.55, 0.35], at: [0, 0.08, 0], fov: 22, w: 1000, h: 1000, head: true },
   gear: { pos: [-0.75, 1.12, 0.85], at: [-0.12, 0.98, 0.02], fov: 30, w: 1000, h: 1000 },
   bust: { pos: [1.1, 1.52, 2.0], at: [0, 1.4, 0], fov: 28, w: 900, h: 900 },
   backq: { pos: [-2.4, 1.5, -4.2], at: [0, 1.02, 0], fov: 28, w: 800, h: 1100 },
@@ -124,6 +128,14 @@ function setOrigin(snap = false) {
 function applyView(v0: ViewSpec, keepAspect = false) {
   // close views are written for a 1.75 m person: move them with this one's head
   const dy = v0.at[1] > 1.3 && v0.fov < 29 && Math.abs(v0.pos[2]) < 2.5 ? hero.rig.m.headY - 1.608 : 0;
+  if (v0.head) {
+    hero.group.updateMatrixWorld(true);
+    const hp = new THREE.Vector3().setFromMatrixPosition(hero.bones[hero.rig.id.head].matrixWorld);
+    camera.fov = v0.fov; if (!keepAspect) camera.aspect = v0.w / v0.h;
+    camera.position.set(hp.x + v0.pos[0], hp.y + v0.pos[1], hp.z + v0.pos[2]); camera.up.set(0, 1, 0); camera.lookAt(hp.x + v0.at[0], hp.y + v0.at[1], hp.z + v0.at[2]);
+    camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+    return;
+  }
   const v = dy ? { ...v0, pos: [v0.pos[0], v0.pos[1] + dy, v0.pos[2]] as [number, number, number], at: [v0.at[0], v0.at[1] + dy, v0.at[2]] as [number, number, number] } : v0;
   camera.fov = v.fov; if (!keepAspect) camera.aspect = v.w / v.h;
   camera.position.set(v.pos[0] + origin.x, v.pos[1] + origin.y, v.pos[2] + origin.z); camera.up.set(0, 1, 0);
