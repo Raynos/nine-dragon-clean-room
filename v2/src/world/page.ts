@@ -22,6 +22,7 @@ import { Rides } from '../core/rides';
 import { damp } from '../core/rng';
 import { CellStream, type CellMeshes, type CellSource } from '../core/stream';
 import { PlainDay } from '../ground/day';
+import { massing } from '../places/massing';
 import { ears } from '../ground/ears';
 import { livePanel } from '../dev/live';
 import { M } from '../metrics';
@@ -98,7 +99,8 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   view.scene.background = sky;
   view.scene.fog = new THREE.Fog(0x8796a1, 50, 260);
   // the Sunny City stands whole from the first frame: nothing of it streams in
-  const day = hand && new PlainDay(view, tier, hand, begin!.shade!, (p) => { const t = phys.cast(p.x, p.y + 0.5, p.z, 0, -1, 0, 30)?.t; return t === undefined ? null : p.y + 0.5 - t; });
+  // (?plain=1: in plain shades, ground/day.ts; else in the look's materials and light, look/placed.ts, further down)
+  const plain = hand && q.get('plain') === '1' ? new PlainDay(view, tier, hand, begin!.shade!, (p) => { const t = phys.cast(p.x, p.y + 0.5, p.z, 0, -1, 0, 30)?.t; return t === undefined ? null : p.y + 0.5 - t; }) : null;
   const hero = new Mover(place, spawn), rescue = new Rescue(hero, () => spawn), cam = new SpringCamera(phys), input = new Input(canvas);
   cam.yaw = (-Number(q.get('yaw') ?? 0) * Math.PI) / 180;
   cam.pitch = (Number(q.get('pitch') ?? -4) * Math.PI) / 180;
@@ -111,6 +113,8 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   // the game is played in the dressed city; a grey one is ?dress=0. The dressing follows the hero, so it starts where they stand
   const look2 = old && (q.get('dress') === '1' || (begin && q.get('dress') !== '0')) ? await (await import('../look/city')).CityDress.create({ renderer, view, tier, source: old, at: spawn, cam, hero, yawGiven: q.has('yaw') || !!begin, done: (part) => cover.step('dress', part) }) : null;
   dressed = look2;
+  // the Sunny City dressed whole, before the title lifts: every District built by hand, and the blocks of the rest round them
+  const day = plain ?? (hand ? await (await import('../look/placed')).PlaceLook.create({ renderer, view, tier, builds: [...hand.builds.values()], far: massing(new Set(hand.places.map((p) => p.id))), at: spawn, done: (part) => cover.step('dress', part) }) : null);
   cover.step('dress');
   const where = new CityQuery(PLAN), size = () => `${canvas.width}x${canvas.height}`;
   const draws = () => { const r = renderer.info.render; return `${r.drawCalls} draws, ${(r.triangles / 1000).toFixed(0)}k triangles`; };

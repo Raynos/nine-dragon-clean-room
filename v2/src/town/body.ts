@@ -51,6 +51,8 @@ export class Body {
       this.cloths.push({ a, at, how });
     }
   }
+  /** everything they could have in their hands, or nothing: to have it all drawn once before it is needed */
+  laden(on: boolean): void { for (const h of this.held) h.mesh.visible = on; }
   /** what they wear, in somebody's colours */
   dye(d: Dye): void {
     for (const { a, at, how } of this.cloths) {

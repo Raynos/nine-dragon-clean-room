@@ -11,6 +11,7 @@ import {
 import { S } from './geo';
 import type { LampField } from './lamps';
 import type { LookTier } from './tier';
+import type { Day } from './day';
 
 type N = any;
 
@@ -19,6 +20,8 @@ export interface LookCtx {
   tier: LookTier;
   noise: THREE.Texture;
   lamps: LampField;
+  /** the day rig: how much day there is at a height, the sun, the far shadow */
+  day: Day;
   /** seconds; the app sets it, so a clip can step it by hand */
   time: N;
   /** 0 dry .. 1 soaked */
@@ -58,6 +61,7 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   const any = (...ids: number[]) => ids.map(is).reduce((a, b) => a.add(b));
 
   const P = positionWorld, Ng = normalWorldGeometry;
+  const dayP = ctx.day.at(P);
   const flatUp = step(0.6, Ng.y);
   const wall = step(abs(Ng.y), 0.6);
   const uvw = wallUV();
@@ -74,13 +78,13 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   const drip = wall.mul(smoothstep(0.56, 0.8, dripTex.add(nA.g.mul(0.2)))).mul(exp(fromTop.mul(-0.45)).mul(0.8).add(0.2));
   const splash = wall.mul(exp(fv.mul(-2.6))).mul(nB.r.add(0.4));
   const patch = smoothstep(0.5, 0.85, nA.r);
-  const grime = clamp(drip.mul(0.8).add(splash.mul(0.5)).add(patch.mul(0.35)), 0, 1);
+  const grime = clamp(drip.mul(0.8).add(splash.mul(0.5)).add(patch.mul(0.35)), 0, 1).mul(mix(float(1), float(0.22), dayP));
   const wear = float(1).sub(smoothstep(0.0, 0.022, edge.sub(nC.a.mul(0.04))));
 
   const base = aCol.rgb.mul(mix(vec3(1), tint, tintable));
-  const dirt = vec3(0.3, 0.31, 0.27);
+  const dirt = mix(vec3(0.3, 0.31, 0.27), vec3(0.62, 0.58, 0.5), dayP);
   const rustCol = mix(RUST_DARK, RUST_LIGHT, nC.r);
-  const rustSum = nB.r.mul(0.45).add(nC.a.mul(0.25)).add(wear.mul(0.7)).add(drip.mul(0.3)).add(splash.mul(0.2)).add(nA.g.mul(0.2));
+  const rustSum = nB.r.mul(mix(float(0.45), float(0.3), dayP)).add(nC.a.mul(0.25)).add(wear.mul(0.7)).add(drip.mul(0.3)).add(splash.mul(0.2)).add(nA.g.mul(0.2));
 
   // 0 concrete
   let c0: N = base.mul(nB.r.mul(0.44).add(0.78)).mul(nC.r.mul(0.16).add(0.92));
@@ -89,8 +93,8 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   const h0 = nC.r.mul(0.003).add(nB.r.mul(0.004)).sub(wear.mul(0.004));
 
   // 1 painted plaster, peeling to the render under it
-  const peel = smoothstep(0.6, 0.66, nB.g.mul(0.55).add(nA.r.mul(0.35)).add(wear.mul(0.5)).add(nC.a.mul(0.15)));
-  let c1: N = mix(base.mul(nB.r.mul(0.3).add(0.85)), vec3(0.3, 0.29, 0.27).mul(nC.r.mul(0.5).add(0.7)), peel);
+  const peel = smoothstep(0.6, 0.66, nB.g.mul(0.55).add(nA.r.mul(0.35)).add(wear.mul(0.5)).add(nC.a.mul(0.15)).sub(dayP.mul(0.3)));
+  let c1: N = mix(base.mul(nB.r.mul(0.3).add(0.85)), mix(vec3(0.3, 0.29, 0.27), vec3(0.66, 0.63, 0.56), dayP).mul(nC.r.mul(0.5).add(0.7)), peel);
   c1 = mix(c1, c1.mul(dirt), grime);
   const r1 = mix(float(0.7), float(0.9), peel);
   const h1 = peel.mul(-0.003).add(nC.r.mul(0.002));
@@ -152,7 +156,7 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   const h8 = rib.mul(0.035).add(course.mul(0.012)).mul(ribFade);
 
   // 9 emitters: the colour is the light, in HDR
-  const c9 = base.min(1).mul(0.25);
+  const c9 = base.min(1).mul(mix(float(0.25), float(0.75), dayP));
 
   // 10 rubber, cable, tyre
   const c10 = base.mul(nC.r.mul(0.3).add(0.8));
@@ -183,6 +187,10 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   ];
   let alb: N = vec3(0);
   for (const [id, c] of pairs) alb = alb.add(c.mul(is(id)));
+  // the kit's paints were mixed to be seen by lamp: in sun they are lifted, walls most, and their colour kept
+  const lift = any(S.concrete, S.plaster, S.tile, S.stone).mul(0.62).add(any(S.lacquer, S.roofTile, S.cloth, S.paper).mul(0.45)).add(any(S.timber, S.paintedMetal, S.corrugated).mul(0.3)).add(is(S.foliage).mul(0.7));
+  const lum = dot(alb, vec3(0.3, 0.55, 0.15));
+  alb = mix(alb, mix(vec3(lum), alb, 1.18).mul(lift.add(1)).min(0.9), dayP);
 
   const roughDry: N = is(S.concrete).mul(0.88)
     .add(is(S.plaster).mul(r1)).add(is(S.tile).mul(r2)).add(is(S.paintedMetal).mul(r3)).add(is(S.bareMetal).mul(r4))
@@ -213,7 +221,11 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   const core = dot(Ng, V).abs().mul(0.6).add(0.55);
   const self = is(S.emissive).mul(base).mul(flick).mul(core);
   const skyL = ctx.lamps.skyLight(P, Ng).mul(ctx.lamps.openAt(P.add(Ng.mul(ctx.lamps.cell * 0.75))));
-  mat.emissiveNode = albWet.mul(fill.add(skyL)).add(self);
+  // by day the sun and the sky do the work: the lamps fade to a trace, and corners take less of the sky
+  const thin = any(S.cloth, S.foliage, S.paper);
+  const dayFill = ctx.day.bounceAt(P, Ng).add(ctx.day.throughAt(P, Ng).mul(thin));
+  mat.emissiveNode = albWet.mul(fill.mul(ctx.day.lamps(P)).add(skyL.mul(float(1).sub(dayP))).add(dayFill)).add(self.mul(mix(float(1), float(0.12), dayP)));
+  (mat as N).receivedShadowNode = ctx.day.received;
   return mat;
 }
 
@@ -252,7 +264,8 @@ export function makeMeshMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   mat.colorNode = alb;
   mat.roughnessNode = mix(float(0.35), float(0.8), rust);
   mat.metalnessNode = float(0.5).mul(float(1).sub(rust));
-  mat.emissiveNode = alb.mul(ctx.lamps.at(P).mul(ctx.lamps.gain).mul(1 / Math.PI));
+  mat.emissiveNode = alb.mul(ctx.lamps.at(P).mul(ctx.lamps.gain).mul(1 / Math.PI)).mul(ctx.day.lamps(P));
+  (mat as N).receivedShadowNode = ctx.day.received;
   void Ng;
   return mat;
 }

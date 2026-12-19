@@ -147,7 +147,7 @@ export class GameHud {
     const train = g.trainIn === null ? '' : g.trainIn > 1 ? `Train in ${Math.ceil(g.trainIn)} s` : 'The train is in';
     const goal = t?.step.goal, foes = goal?.do === 'fight' && g.fight.fighting ? g.fight.dens.of(goal.den).filter((x) => x.alive).length : 0;
     const under = foes ? `${foes} left` : g.stopName ? `${g.atStop ? 'This is' : 'Next stop:'} ${g.stopName}` : train || way || t?.quest.name;
-    this.set('goal', t ? `<b>${t.step.text}</b><span>${under}</span>` : '');
+    this.set('goal', t ? `<b>${t.step.text}</b><span>${under}</span>` : g.over ? '<b>The next street is being built</b><span>Walk where you like</span>' : '');
     this.mark(to);
 
     document.body.classList.toggle('framed', g.framed);

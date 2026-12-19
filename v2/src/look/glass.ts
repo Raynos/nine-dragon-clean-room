@@ -122,6 +122,7 @@ export function makeGlassMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial 
   mat.colorNode = mix(vec3(0.015, 0.018, 0.02), vec3(0.06, 0.06, 0.055), max(bars, film.mul(0.5)));
   mat.roughnessNode = mix(float(0.05), float(0.5), max(bars, film.mul(0.6)));
   mat.metalnessNode = float(0);
-  mat.emissiveNode = inside.mul(2.3);
+  mat.emissiveNode = inside.mul(2.3).mul(mix(float(1), float(0.12), ctx.day.at(positionWorld)));
+  (mat as N).receivedShadowNode = ctx.day.received;
   return mat;
 }

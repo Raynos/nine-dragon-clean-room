@@ -41,6 +41,8 @@ export class LampField {
   texture: THREE.Data3DTexture;
   dirTexture: THREE.Data3DTexture;
   bakeMs = 0;
+  /** in full day the lamps are out and the field is not read: nothing is baked until they are lit again */
+  out = false;
   /** gain on the field where materials read it (the soft fill and bounce) */
   readonly gain = uniform(0.44);
   /** 0..1: how much the lamp light keeps its direction (0 is the old even fill) */
@@ -201,6 +203,8 @@ export class LampField {
 
   /** Bake every lamp into the field. About 0.1 s for 200 lamps in a 64 x 32 x 80 m box. */
   bake(region?: THREE.Box3): void {
+    // (the first bake always runs: the textures must be filled once)
+    if (this.out && this.acc) { this.bakeMs = 0; return; }
     const t0 = performance.now();
     const { nx, ny, nz, cell, min } = this;
     // a region bakes only its own block of the field: a streamed cell and the reach of its lamps
@@ -367,7 +371,7 @@ export class LampField {
       p.distance = l.radius;
       const fade = this.scored.length > n ? 1 - THREE.MathUtils.smoothstep(e.s / Math.max(cut, 1e-4), 0.75, 1) : 1;
       const fl = l.flicker ? 0.9 + 0.1 * Math.sin(time * 11 + l.flicker * 40) * Math.sin(time * 23.7 + l.flicker * 13) : 1;
-      p.intensity = l.power * fade * fl;
+      p.intensity = this.out ? 0 : l.power * fade * fl;
     }
   }
 }

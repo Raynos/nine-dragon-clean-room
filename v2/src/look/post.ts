@@ -21,6 +21,8 @@ export type Grade = 'a' | 'b' | 'c';
 export interface Post {
   pipeline: THREE.RenderPipeline;
   exposure: N;
+  /** how far the corners of the picture fall off, 0 to 1 */
+  vignette: N;
   bloomNode: N;
   /** give a see-through material (rain, steam, glow) zeros in the extra targets, so it cannot stamp on normals */
   transparent(mat: THREE.Material): void;
@@ -33,7 +35,7 @@ export function makePost(renderer: THREE.WebGPURenderer, scene: THREE.Scene, cam
   const tier = ctx.tier;
   const pipeline = new THREE.RenderPipeline(renderer);
   pipeline.outputColorTransform = false;
-  const exposure = uniform(1.0);
+  const exposure = uniform(1.0), vignette = uniform(0.32);
   // tight and high (bible 10.5): neon and lamps glow, lit walls do not
   const B = { strength: 0.3, radius: 0.62, threshold: 1.1 };
   let bloomNode: N;
@@ -86,7 +88,7 @@ export function makePost(renderer: THREE.WebGPURenderer, scene: THREE.Scene, cam
   const curve = grade === 'b' ? THREE.AgXToneMapping : grade === 'c' ? THREE.NeutralToneMapping : THREE.ACESFilmicToneMapping;
   let ldr: N = renderOutput(exposed, curve, THREE.SRGBColorSpace);
   const r = length(screenUV.sub(0.5).mul(vec3(1.0, 1.0, 0).xy));
-  const vig = float(1).sub(smoothstep(0.35, 0.95, r).mul(0.32));
+  const vig = float(1).sub(smoothstep(0.35, 0.95, r).mul(vignette));
   if (grade === 'b') {
     // AgX is flat by design: put back contrast and colour by luma
     const l = dot(ldr.rgb, vec3(0.2126, 0.7152, 0.0722));
@@ -108,7 +110,7 @@ export function makePost(renderer: THREE.WebGPURenderer, scene: THREE.Scene, cam
   void hash;
 
   return {
-    pipeline, exposure, bloomNode,
+    pipeline, exposure, vignette, bloomNode,
     transparent(mat) { if (zero) (mat as N).mrtNode = zero; },
     render() { pipeline.render(); },
     async compile() { if (mainPass?.compileAsync) await mainPass.compileAsync(renderer); },

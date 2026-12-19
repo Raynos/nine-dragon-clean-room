@@ -46,7 +46,7 @@ export function makeAir(ctx: LookCtx, scene: THREE.Scene): Air {
     // thin places show the night behind; thick ones carry the city's glow on their undersides
     const gap = o.color.mul(0.3);
     const lit = o.color.mul(c2.g.mul(1.5).add(0.55)).add(o.cityGlow.mul(smoothstep(0.4, 0.8, c1.r).mul(1.1).add(0.1)));
-    return mix(gap, lit, thick).mul(up.mul(0.5).add(0.5));
+    return mix(mix(gap, lit, thick).mul(up.mul(0.5).add(0.5)), ctx.day.skyAt(d), ctx.day.k);
   };
 
   // lights the air carries: in-scatter along the view ray, in closed form (no march)
@@ -61,7 +61,7 @@ export function makeAir(ctx: LookCtx, scene: THREE.Scene): Air {
       const h = sqrt(max(dot(q, q).add(gl.pos.w.mul(gl.pos.w)).sub(b.mul(b)), 0.05));
       sum = sum.add(gl.col.mul(atan(dist.add(b).div(h)).sub(atan(b.div(h))).div(h)));
     }
-    return sum.mul(scatter);
+    return sum.mul(scatter).mul(mix(float(1), float(0.08), ctx.day.k));
   };
 
   const fogAt = (P: N): N => {
@@ -81,7 +81,7 @@ export function makeAir(ctx: LookCtx, scene: THREE.Scene): Air {
       .add(vec3(0.012, 0.075, 0.09).mul(deep))
       .add(vec3(0.03, 0.036, 0.055).mul(high))
       .add(g);
-    return vec4(col, clamp(f, 0, 0.93));
+    return mix(vec4(col, clamp(f, 0, 0.93)), ctx.day.hazeAt(P), ctx.day.k);
   };
 
   scene.fogNode = Fn(() => {
