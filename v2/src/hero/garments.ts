@@ -421,13 +421,14 @@ export function scarf(W: Wardrobe) {
   const cols = 5, rows = hero ? 10 : 6, rest = new Float32Array(cols * rows * 3);
   for (let r = 0; r < rows; r++) {
     const t = r / (rows - 1), y = M.neckY + 0.04 * s - sc.tail * s * t, tor = B.torso(Math.max(y, B.waistY - 0.1));
-    const back = -(tor.b - tor.cz) - (0.03 + 0.035 * ss(0, 0.2, t) * ss(0.55, 0.2, t)) * s - Math.max(0, B.waistY + 0.02 - y) * 0.4;
-    const wd = lerp(0.07, 0.25, ss(0, 0.5, t)) * s, cx = lerp(0.045, 0.14, Math.pow(t, 1.2)) * s, turn = 0.5 * t;
+    const back = -(tor.b - tor.cz) - (0.026 + 0.012 * ss(0, 0.2, t) * ss(0.55, 0.2, t)) * s - Math.max(0, B.waistY + 0.02 - y) * 0.4;
+    // (a scarf's end, not a cape: a hand and a half wide where it hangs free)
+    const wd = lerp(0.06, 0.17, ss(0, 0.6, t)) * s, cx = lerp(0.045, 0.13, Math.pow(t, 1.2)) * s, turn = 0.5 * t;
     for (let cI = 0; cI < cols; cI++) {
       const u = cI / (cols - 1) - 0.5;
       // gathered into an arc at the top, a slow quarter twist on the way down
-      const arc = 0.05 * s * (1 - ss(0, 0.4, t)) * (1 - 4 * u * u);
-      rest.set([cx + u * wd * Math.cos(turn), y - 0.02 * s * Math.abs(u) * (1 - t), back - arc - u * wd * Math.sin(turn) * 0.5 + (r === 0 ? 0.035 * s : 0)], (r * cols + cI) * 3);
+      const arc = 0.026 * s * (1 - ss(0, 0.4, t)) * (1 - 4 * u * u);
+      rest.set([cx + u * wd * Math.cos(turn), y - 0.02 * s * Math.abs(u) * (1 - t), back - arc - u * wd * Math.sin(turn) * 0.5 + (r === 0 ? 0.03 * s : 0)], (r * cols + cI) * 3);
     }
   }
   const prof = (k: number[]) => Array.from({ length: rows }, (_v, r) => spl(k.map((v, i) => [i / (k.length - 1), v] as const), r / (rows - 1)));

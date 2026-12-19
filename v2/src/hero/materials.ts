@@ -96,7 +96,8 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
   const foldH: any = swell(mx_noise_float(fq)).mul(0.7).add(swell(mx_noise_float(fq.mul(2.1).add(vec3(7.1, 3.3, 1.7)))).mul(0.3));
   const foldK: any = tab('fold');
   {
-    const h: any = foldH.mul(foldK).mul(0.014), sx = dFdx(positionView), sy = dFdy(positionView);
+    // (shallow: under a sun every swell has a lit side and a dark one, and deep ones make a plain coat look patched)
+    const h: any = foldH.mul(foldK).mul(0.008), sx = dFdx(positionView), sy = dFdy(positionView);
     const r1 = cross(sy, N), r2 = cross(N, sx), det: any = dot(sx, r1);
     const grad = r1.mul(dFdx(h)).add(r2.mul(dFdy(h))).mul(det.sign());
     N = normalize(N.mul(det.abs()).sub(grad));
@@ -112,7 +113,7 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
   if (o.face) base = mix(base, base.mul(texture(o.face, attribute('uv1', 'vec2')).rgb), isFace);
   base = mix(base, base.mul(skinTint), isSkin);
   base = mix(base, base.mul(1.25).add(vec3(0.016, 0.014, 0.011)), wear.mul(0.55));
-  base = base.mul(foldH.oneMinus().mul(foldK).mul(0.22).oneMinus());
+  base = base.mul(foldH.oneMinus().mul(foldK).mul(0.1).oneMinus());
   const variation = d.a.sub(0.5).mul(2).mul(tab('colV')).add(1);
   const cavity = mix(float(1), d.b.mul(0.9).add(0.25).min(1), tab('cavity'));
   // seen through an open mouth, the inside of the skull must be dark, not a lit wall

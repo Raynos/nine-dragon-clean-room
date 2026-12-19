@@ -95,6 +95,6 @@ export function resolveParams(p: Partial<Omit<BodyParams, 'face'>> & { face?: Pa
 /** The Courier: a lean, strong young adult. */
 export const COURIER: BodyParams = {
   height: 1.75, build: -0.15, muscle: 0.6, sex: 0, age: 29, skin: 0.34, legRatio: 0.25, headScale: 0.985,
-  face: { jawWidth: 0.25, chin: 0.3, cheek: 0.55, noseLen: 0.05, noseWidth: -0.1, noseBridge: 0.1, eyeSize: -0.05,
+  face: { jawWidth: 0.25, chin: 0.3, cheek: 0.55, noseLen: 0.05, noseWidth: -0.1, noseBridge: 0.1, eyeSize: 0.5,
     eyeTilt: 0.45, eyeSpace: 0, lidFold: 0.3, lips: 0.05, mouthWidth: 0.05, brow: 0.2, browTilt: 0.35, fat: -0.45 },
 };
