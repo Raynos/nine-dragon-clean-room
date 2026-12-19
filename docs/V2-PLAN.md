@@ -264,8 +264,8 @@ Locked; do not reopen. Sources: `ZONE-DESCRIPTION.md` (truth),
 - **Dungeons:** the old fort, the restaurant over a canyon, the Spire.
 - **Weapons:** three melee (third person), three ranged (first
   person); grapple fights, drop strikes, cut-loose objects.
-- **Look:** AAA realistic at the Cyberpunk 2077 bar; day and night in
-  the Heights, permanent neon night below; rain, Chinese signs,
+- **Look:** AAA realistic at the Cyberpunk 2077 bar; sunlit
+  from 240 m up, dark only in the undercity (2026-12-18); rain, Chinese signs,
   cinnabar and gold.
 - **Content:** all old quests, story, boss and places are open.
 - **Strategy:** a new tree on `main`; `WebGPURenderer`, node and TSL
@@ -489,9 +489,10 @@ a side-view plot of each failure.
 
 ### Light by depth
 
-- Real sky in the Heights and through about eight openings below it
-  (Jake, 2026-12-18), with a real day and night there and down
-  the Wells. Below the cloud lid, permanent neon night.
+- **Changed by Jake, 2026-12-18:** daytime, open and sunlit from 240 m
+  up, more so with height; lived-in shade with falling daylight at 150
+  to 240 m; only the undercity is dark. The table is in
+  docs/v2/CITY-DESIGN.md, "Light by height". No cloud lid over 240 m.
 - Darker and mistier going down; lit windows thicken going up
   (cloudpunk). Neon and fire are the Undercity's only light.
 - One atmosphere function keyed by height for fog, sky and far blocks
