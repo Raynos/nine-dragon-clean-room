@@ -40,8 +40,21 @@ with the energy of a Cyberpunk 2077 trailer.
 | 150-240 m | The maze    | Shade, with sun falling down courts   |
 | 0-150 m   | Undercity   | Dark: lamps, neon, furnaces, water    |
 
-Eighteen Districts: nine hubs with people and quests, nine set pieces
-with one big idea each.
+**The upper city is as large as the undercity** (Jake, 19 December:
+"Remember you must build an upper city as large as the under city"). Six
+Districts each, about 70,000 m2 of ground each, and as many camps, elites,
+bosses, shops and quests. Until then the plan had six below and four above,
+70,000 m2 against 40,000. The two new ones are marked *new*.
+
+| Part      | Districts | Ground, m2 | Levels |
+|-----------|-----------|------------|--------|
+| Upper     | 6         | 70,000     | 15-20  |
+| Middle    | 4         | 34,000     | 1-4    |
+| Maze      | 4         | 33,000     | 4-7, 14|
+| Undercity | 6         | 70,000     | 7-14   |
+
+Twenty Districts: ten hubs with people and quests, ten set pieces with one
+big idea each.
 
 | District              | Kind | Levels | Part      | Slice |
 |-----------------------|------|--------|-----------|-------|
@@ -59,11 +72,17 @@ with one big idea each.
 | Pump Cathedral        | set  | 13     | Undercity | 4     |
 | Coffin Row            | hub  | 13-14  | Undercity | 4     |
 | Hanging Wall          | set  | 14-15  | Maze, up  | 4     |
-| Kite Village          | hub  | 16-17  | Upper     | 5     |
-| Tea Terraces          | set  | 17-18  | Upper     | 5     |
-| Cloud Terrace         | hub  | 18-19  | Upper     | 5     |
-| Spire Foot            | set  | 19-20  | Upper     | 5     |
+| Kite Village          | hub  | 15-16  | Upper     | 5     |
+| Sky Docks, *new*      | set  | 16-17  | Upper     | 5     |
+| Tea Terraces          | set  | 17     | Upper     | 5     |
+| Glass Market, *new*   | hub  | 17-18  | Upper     | 6     |
+| Cloud Terrace         | hub  | 18-19  | Upper     | 6     |
+| Spire Foot            | set  | 19-20  | Upper     | 6     |
 
+- **Sky Docks:** where the flying traffic lands: cranes, cargo drones and
+  moving decks 350 m up. Smugglers below, company soldiers above.
+- **Glass Market:** a shopping arcade for the rich, hung between two
+  towers with a glass floor. One sees the walled city through it.
 - **The upper city is locked** until the story climbs there. Three side
   quests take you up early to one small piece each: a kite-maker's roof
   at level 3, a teahouse at 7, a garden at 10.
@@ -112,19 +131,20 @@ that. Three close weapons, three ranged, and the hook. Foes belong to
 their height: Golden Carp thieves and Neon Visors in the middle, Painted
 Faces round the opera, the Abbey of Wires below, the rich upstairs.
 
-## 6. Five slices
+## 6. Six slices
 
 Each slice is a whole small game that could be shown on its own. The next
 one does not start until Jake has played the last one and says go.
 
 | Slice | Levels | Name             | The moment people film        |
 |-------|--------|------------------|-------------------------------|
-| 1     | 1-6    | The Sunny City   | A chase over a moving train   |
+| 1     | 1-6    | Dead Drop        | A fight on a moving train     |
 | 2     | 6-9    | The Fall         | 250 m down the Throat         |
 | 3     | 9-12   | What the Fort    | The fort's jacks take the     |
 |       |        | Holds            | weight of the city            |
 | 4     | 13-15  | The Climb        | The outside wall, in wind     |
-| 5     | 16-20  | The Spire        | Ma, the pendulum, the clouds  |
+| 5     | 15-17  | The Upper City   | A fight between flying cargo  |
+| 6     | 17-20  | The Spire        | Ma, the pendulum, the clouds  |
 
 ## 7. The bar
 
