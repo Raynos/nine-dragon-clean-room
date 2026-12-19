@@ -131,3 +131,19 @@ describe('a train that came the other way', () => {
     expect(told).toBe(true); expect(seen).toEqual(['Dragon Gate Square', 'West Market', 'Eighteen Steps']);
   }, 90_000);
 });
+
+describe('the race down the stair', () => {
+  it('has a Visor ahead all the way, close enough to want him, who gets there first unless the hero flies', async () => {
+    await beginSunny(1);
+    const s = await beginSunny(5, { save: testSave('the-nineteenth-step')! }), g = s.game, gaps: number[] = [], racing = (): boolean => !!g.log.tracked()?.step.text.startsWith('Beat the Visors');
+    while (g.time < 120 && !racing()) s.tick();
+    const t = g.time;
+    while (g.time < t + 30 && racing()) {
+      s.tick();
+      const h = s.hero.pos, them = g.fight.foes.filter((f) => f.race || f.first).map((f) => Math.hypot(f.pos.x - h.x, f.pos.z - h.z)); if (them.length) gaps.push(Math.min(...them));
+    }
+    console.info(`race: ${(g.time - t).toFixed(1)} s, nearest ${Math.min(...gaps).toFixed(1)} m, furthest ${Math.max(...gaps).toFixed(1)}, at the end ${gaps[gaps.length - 1].toFixed(1)}`);
+    expect(gaps.length).toBeGreaterThan(60); expect(Math.max(...gaps)).toBeLessThan(24); expect(gaps[gaps.length - 1]).toBeLessThan(9);
+    expect(g.fight.dens.of('eighteen-steps:heart').some((f) => f.first)).toBe(true);
+  }, 60_000);
+});

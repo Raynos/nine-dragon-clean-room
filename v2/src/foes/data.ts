@@ -281,6 +281,9 @@ export const FOES = {
   poiseBack: 0.6,
   guardBreak: 1.3,
   down: 1.7,
+  /** One who runs a race with the hero for his place: so far ahead he lets them be (m), as slow as this when they dawdle, a
+   *  little slower than a sprint, and faster than one when a hand is all but on him (m, m/s) */
+  race: { lead: 7, least: 3.6, most: 9.2, close: 2.5, dash: 10.6 },
 
   /** gives up: the hero this far above, or this far off, for this long (DISTRICTS.md section 4, item 3) */
   loseUp: 15,

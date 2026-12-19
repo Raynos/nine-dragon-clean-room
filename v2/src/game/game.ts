@@ -428,14 +428,18 @@ export class Game {
   }
 
   // ---------------------------------------------------------------- what happened
-  private prepare(step: Step): void { if (step.goal.do === 'fight') this.dens.need(step.goal.den); }
+  private prepare(step: Step): void {
+    if (step.goal.do === 'go' && step.goal.race) this.dens.race(step.goal.at, step.goal.race);
+    if (step.goal.do === 'fight') this.dens.need(step.goal.den);
+  }
   private quested(e: QuestEvent): void {
     this.emit(e);
     if (e.type === 'step') { this.prepare(e.step); this.queue.push(...(e.step.start ?? [])); }
     if (e.type === 'step_done') {
       this.win(e.step.coins ?? 0); this.gain(e.step.xp ?? 0);
       this.queue.push(...(e.step.end ?? []));
-      if (e.brisk) { this.win(15); this.say('First down the stairs'); }
+      const g = e.step.goal, won = g.do === 'go' && !!g.race && !this.fight.dens.of(g.at).some((f) => f.first);
+      if (e.brisk || won) { this.win(15); this.say('First down the stairs'); }
     }
     if (e.type === 'quest_done') { this.win(e.quest.coins); this.gain(e.quest.xp); }
     if (e.type === 'scene') this.scene(e.id, e.quest, e.step);

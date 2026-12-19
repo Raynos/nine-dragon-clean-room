@@ -44,6 +44,7 @@ export class SpringCamera {
   readonly shoulder: Vec = { x: 0, y: 0, z: 0 };
   private readonly feet: Vec = { x: 0, y: 0, z: 0 };
   private side = 0;
+  private slope = 0;
   private trauma = 0;
   private idle = 0;
   private t = 0;
@@ -96,11 +97,14 @@ export class SpringCamera {
   update(dt: number, feet: Vec, aspect: number, follow?: { facing: number; speed: number }): void {
     this.t += dt;
     this.idle += dt;
+    // how steep the ground is they run on (a fall or a jump is not ground): down a stair the lens looks down it, not out over it
+    const run = Math.hypot(feet.x - this.feet.x, feet.z - this.feet.z), up = feet.y - this.feet.y;
+    this.slope = damp(this.slope, run > 1e-3 && run < 1 && Math.abs(up) < run ? up / run : 0, 2.5, dt);
     Object.assign(this.feet, feet);
     if (follow && this.idle > 1.6 && follow.speed > 3) {
       const d = angDiff(this.yaw, follow.facing + Math.PI);
       if (Math.abs(d) < 0.76 * Math.PI) this.yaw += d * Math.min(1, dt * 0.9);
-      this.pitch = damp(this.pitch, -0.1, 0.5, dt);
+      this.pitch = damp(this.pitch, -0.1 + clamp(this.slope, -0.7, 0.4) * 0.55, Math.abs(this.slope) > 0.15 ? 1.6 : 0.5, dt);
     }
     const o = this.outlook;
     this.lift = damp(this.lift, (o?.lift ?? 0) * (aspect < 1 ? 1 : 0.5), 1.2, dt); // (a wide picture has less room below)
