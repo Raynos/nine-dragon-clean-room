@@ -44,7 +44,9 @@ function trough(g: Geo, r: Rng, x: number, y: number, z: number, w: number, ligh
   const n = Math.max(2, Math.round(w / 0.8)), fl = BLOOM[Math.floor(r() * BLOOM.length)];
   for (let i = 0; i < n; i++) {
     const c = r() < bloom ? fl : LEAF[Math.floor(r() * LEAF.length)], rad = 0.3 + r() * 0.22;
-    g.color(c[0], c[1], c[2]).surf(S.foliage).blob(rad, x + ((i + 0.5) / n) * w + (r() - 0.5) * 0.2, y + 0.34 + rad * 0.62, z + (r() - 0.5) * 0.16, light ? 5 : 7, light ? 3 : 4, 0.8 + r() * 0.3, 0.2, r());
+    const bx = x + ((i + 0.5) / n) * w + (r() - 0.5) * 0.2, by = y + 0.34 + rad * 0.62, bz = z + (r() - 0.5) * 0.16, sy = 0.8 + r() * 0.3, sd = r();
+    g.color(c[0] * 0.6, c[1] * 0.6, c[2] * 0.6).surf(S.foliage).blob(rad * 0.82, bx, by, bz, light ? 5 : 6, 3, sy, 0.18, sd);
+    g.color(c[0], c[1], c[2]).leaves(rad, bx, by, bz, light ? 6 : 12, rad * 0.7, sy, sd, 2);
   }
 }
 
@@ -55,7 +57,9 @@ function tubTree(g: Geo, r: Rng, x: number, y: number, z: number, h: number, lig
   const flower = r() < 0.3, fl = BLOOM[Math.floor(r() * BLOOM.length)];
   for (let i = 0, n = light ? 3 : 4; i < n; i++) {
     const a = r() * 6.28, out = i === 0 ? 0 : h * 0.22, c = flower && i === n - 1 ? fl : LEAF[Math.floor(r() * LEAF.length)], rad = h * (i === 0 ? 0.3 : 0.2 + r() * 0.06);
-    g.color(c[0], c[1], c[2]).surf(S.foliage).blob(rad, x + Math.cos(a) * out, y + h * (i === 0 ? 0.78 : 0.62 + r() * 0.16), z + Math.sin(a) * out, light ? 6 : 8, light ? 4 : 5, 0.82, 0.2, r());
+    const lx = x + Math.cos(a) * out, ly = y + h * (i === 0 ? 0.78 : 0.62 + r() * 0.16), lz = z + Math.sin(a) * out, sd = r();
+    g.color(c[0] * 0.55, c[1] * 0.55, c[2] * 0.55).surf(S.foliage).blob(rad * 0.84, lx, ly, lz, light ? 5 : 7, light ? 3 : 4, 0.82, 0.18, sd);
+    g.color(c[0], c[1], c[2]).leaves(rad, lx, ly, lz, light ? 12 : 22, rad * 0.62, 0.82, sd, 2);
   }
 }
 

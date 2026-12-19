@@ -60,7 +60,7 @@ export interface AddOpts {
 }
 
 interface Built { geo: THREE.BufferGeometry; mat: string; local: THREE.Matrix4 | null; data: [number, number, number, number]; small: boolean; tris: number }
-interface Bucket { part: Built; m: number[]; seed: number[]; tint: number[]; data: number[] }
+interface Bucket { part: Built; m: number[]; seed: number[]; tint: number[]; data: number[]; /** set when it is packed (KitBatch) */ box?: THREE.Box3 }
 
 /** Layer 0 draws everywhere; layer 1 is skipped by the reflection camera. */
 export const LAYER_SMALL = 1;
@@ -252,6 +252,27 @@ export class KitChunk {
 }
 
 /**
+ * A dressed bucket's lists as typed arrays, in place, and the box all of it stands in: nothing is added to a chunk
+ * once it is shown. A bucket is shown many times over; packed once, it is copied and not converted a number at a time,
+ * and a mesh's bounds are a few boxes put together and not every instance gone through again.
+ */
+function pack(b: Bucket): void {
+  const o = b as unknown as Record<'m' | 'seed' | 'tint' | 'data', ArrayLike<number>>, m = new Float32Array(b.m), box = new THREE.Box3();
+  const geo = b.part.geo;
+  if (!geo.boundingSphere) geo.computeBoundingSphere();
+  const c = geo.boundingSphere!.center, r = geo.boundingSphere!.radius;
+  for (let i = 0; i < m.length; i += 16) {
+    // (the part's own sphere, moved and scaled by this instance)
+    const x = m[i] * c.x + m[i + 4] * c.y + m[i + 8] * c.z + m[i + 12], y = m[i + 1] * c.x + m[i + 5] * c.y + m[i + 9] * c.z + m[i + 13], z = m[i + 2] * c.x + m[i + 6] * c.y + m[i + 10] * c.z + m[i + 14];
+    const k = r * Math.sqrt(Math.max(m[i] * m[i] + m[i + 1] * m[i + 1] + m[i + 2] * m[i + 2], m[i + 4] * m[i + 4] + m[i + 5] * m[i + 5] + m[i + 6] * m[i + 6], m[i + 8] * m[i + 8] + m[i + 9] * m[i + 9] + m[i + 10] * m[i + 10]));
+    if (x - k < box.min.x) box.min.x = x - k; if (y - k < box.min.y) box.min.y = y - k; if (z - k < box.min.z) box.min.z = z - k;
+    if (x + k > box.max.x) box.max.x = x + k; if (y + k > box.max.y) box.max.y = y + k; if (z + k > box.max.z) box.max.z = z + k;
+  }
+  o.m = m; o.seed = new Float32Array(b.seed); o.tint = new Float32Array(b.tint); o.data = new Float32Array(b.data);
+  b.box = box;
+}
+
+/**
  * The instanced half of a streamed city's chunks, kept between changes: one mesh a part for good, with room to
  * grow. When a cell comes or goes only the parts it uses are written again. Making every mesh anew held the frame
  * each time a street was dressed, since three.js sets up each new mesh, its buffers and its bindings at first draw.
@@ -285,12 +306,16 @@ export class KitBatch {
       const { mesh } = p, g = mesh.geometry;
       let at = 0;
       const seed = g.getAttribute('aSeed') as THREE.InstancedBufferAttribute, tint = g.getAttribute('aTint') as THREE.InstancedBufferAttribute, data = g.getAttribute('aData') as THREE.InstancedBufferAttribute;
-      for (const b of list) { seed.array.set(b.seed, at); tint.array.set(b.tint, at * 3); data.array.set(b.data, at * 4); mesh.instanceMatrix.array.set(b.m, at * 16); at += b.seed.length; }
+      const box = (mesh.boundingBox ??= new THREE.Box3()).makeEmpty();
+      for (const b of list) {
+        if (!b.box) pack(b);
+        seed.array.set(b.seed, at); tint.array.set(b.tint, at * 3); data.array.set(b.data, at * 4); mesh.instanceMatrix.array.set(b.m, at * 16); at += b.seed.length;
+        box.union(b.box!);
+      }
       for (const a of [seed, tint, data, mesh.instanceMatrix]) { a.clearUpdateRanges(); a.addUpdateRange(0, n * a.itemSize); a.needsUpdate = true; }
       mesh.count = n;
       mesh.visible = true;
-      mesh.computeBoundingSphere();
-      mesh.computeBoundingBox();
+      box.getBoundingSphere((mesh.boundingSphere ??= new THREE.Sphere()));
       p.from = list;
     }
     return wrote;
