@@ -91,10 +91,9 @@ export class Play {
     this.fightHud = new ArenaHud(fight, camera, true);
     // the real Courier, dressed city or grey
     const { view, dress, phone } = s, body = dress?.body ?? create({}, 1, phone ? 'heroPhone' : 'hero');
+    if (!dress) view.setBody(body.group);
     this.body = new CourierBody(body, hero, fight);
-    const pose = (_: unknown, feet: Vec): void => { const lens = this.seen!, acted = this.scenes.draw(this.dt, this.k, feet, lens); this.body.draw(this.paused ? 0 : this.dt, feet, acted); };
-    // (the dressing follows the hero from its own onPose: it asks for the body, it is not replaced)
-    if (dress) dress.acts = (_, feet) => pose(null, feet); else { view.setBody(body.group); view.onPose = pose; }
+    view.onPose = (m, feet) => { dress?.walked(feet, m.grounded); const lens = this.seen!, acted = this.scenes.draw(this.dt, this.k, feet, lens); this.body.draw(this.paused ? 0 : this.dt, feet, acted); };
     this.scenes = new CityScenes({ game: this.game, scene, place: s.place, hero, cam, rides: s.rides, sound: s.sound, dress, phone });
     this.grow = new GrowView(scene);
     this.folk = new FolkView(scene, this.game, (id) => this.scenes.draws(id));

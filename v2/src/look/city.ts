@@ -229,8 +229,6 @@ export class CityDress {
   private spin: THREE.Group | null = null;
   /** false hands the key and the rim to a scene, which aims them itself with `look.actorLight` */
   lightCourier = true;
-  /** the game's own say in what the Courier's body does (game/courier.ts); without it, the walk */
-  acts: ((dt: number, feet: { x: number; y: number; z: number }) => void) | null = null;
   /** draws and triangles of the last frame, every pass counted */
   stats = { draws: 0, tris: 0 };
   /** the box whose nearness decides how much of a wall is built: the place stood on, or 40 m of street each way */
@@ -741,9 +739,15 @@ export class CityDress {
   private pose(m: Mover, feet: { x: number; y: number; z: number }, shown: boolean): void {
     const now = performance.now(), dt = this.last ? Math.min((now - this.last) / 1000, 0.1) : 0;
     this.last = now;
-    if (this.acts) this.acts(dt, feet); else this.body.update(dt, { pos: feet, facing: m.facing, vel: m.vel, grounded: m.grounded, mode: m.st, sprinting: m.sprinting, hookTarget: m.zip?.a ?? m.hook ?? null });
+    this.body.update(dt, { pos: feet, facing: m.facing, vel: m.vel, grounded: m.grounded, mode: m.st, sprinting: m.sprinting, hookTarget: m.zip?.a ?? m.hook ?? null });
     if (this.lightCourier) this.look.lightActor(shown ? new THREE.Vector3(feet.x, feet.y, feet.z) : null, { power: 30 });
-    if (this.ready && now - this.followed > 200) { this.followed = now; this.follow({ x: feet.x, y: feet.y + 0.8, z: feet.z }, m.grounded); }
+    this.walked(feet, m.grounded);
+  }
+
+  /** The hero stands here now. Whoever places the body (the game does it itself) says so each frame, or the dressing stays behind. */
+  walked(feet: { x: number; y: number; z: number }, grounded: boolean): void {
+    const now = performance.now();
+    if (this.ready && now - this.followed > 200) { this.followed = now; this.follow({ x: feet.x, y: feet.y + 0.8, z: feet.z }, grounded); }
   }
 
   /** One frame, in place of the grey page's own. */
