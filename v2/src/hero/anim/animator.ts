@@ -32,10 +32,12 @@ class Foot {
 }
 
 /** Cadence, in strides a second, and the share of a stride a foot is down, for a ground speed. */
-export function gait(speed: number, sprint: boolean) {
+export function gait(speed: number, sprint: boolean, slope = 0) {
   const run = ss(2.6, 5.6, speed);
-  const hz = 0.86 + 0.13 * Math.min(speed, 7.5) + (sprint ? 0.12 : 0);
-  const reach = 0.86 - 0.07 * run;
+  // on stairs and steep ground the steps come shorter and quicker, or one stride spans three treads and the knee meets the chest
+  const steep = ss(0.12, 0.5, Math.abs(slope));
+  const hz = (0.86 + 0.13 * Math.min(speed, 7.5) + (sprint ? 0.12 : 0)) * (1 + 0.5 * steep);
+  const reach = (0.86 - 0.07 * run) * (1 - 0.3 * steep);
   const duty = speed > 0.05 ? clamp((reach * hz) / speed, 0.2, 0.62) : 0.62;
   return { hz, duty, run, stride: speed / hz };
 }
@@ -47,6 +49,8 @@ export class Animator {
   readonly pose = new Pose();
   readonly feet: Record<Side, Foot> = { L: new Foot('L', 1), R: new Foot('R', -1) };
   phase = 0; speed = 0;
+  /** Rise over run of the ground along the way it is going, smoothed. */
+  slope = 0;
   /** True while the sword belongs in the hand; 0..1 how far the umbrella is open. */
   swordInHand = false; umbrella = 0;
   /** The face: morph weights and the jaw, eye and lid angles. */
@@ -130,7 +134,10 @@ export class Animator {
     this.landV += (-k * this.land - c * this.landV) * dt; this.land = clamp(this.land + this.landV * dt, -0.42, 0.06);
 
     // ---- on foot
-    const g = gait(speed, !!st.sprinting);
+    let rise = 0;
+    if (onGround && speed > 0.3) { const ax = (vx / speed) * 0.45, az = (vz / speed) * 0.45; rise = (gnd(st.pos.x + ax, st.pos.z + az) - gnd(st.pos.x - ax, st.pos.z - az)) / 0.9; }
+    this.slope = damp(this.slope, rise, 6, dt);
+    const g = gait(speed, !!st.sprinting, this.slope);
     this.runBlend = damp(this.runBlend, g.run, 8, dt);
     const run = this.runBlend, sprint = st.sprinting ? ss(7, 9.4, speed) : 0;
     const moving = speed > 0.3;

@@ -95,24 +95,32 @@ export function faceTexture(m: HeadMarks, p: BodyParams, hair: { col: [number, n
       for (let k = 0; k < 4; k++) line(curve((t) => [sx * (m.ex + 0.017 + 0.011 * t), m.ey + 0.001 + (k - 1.5) * 0.0045 * t - 0.002 * t * t], 5), rgba(130, 90, 86, 0.5 * old), 1.3, 0.5);
       line(curve((t) => [sx * (mw + 0.003 + 0.004 * t), m.yM - 0.004 - 0.018 * t], 6), rgba(140, 100, 96, 0.55 * old), 2, 1);
       line(curve((t) => [sx * (m.ex - 0.012 + 0.024 * t), m.ey - 0.0125 - 0.004 * Math.sin(t * Math.PI)], 8), rgba(140, 100, 104, 0.6 * old), 1.8, 0.8);
-      for (let k = 0; k < 2; k++) line(curve((t) => [sx * (0.004 + 0.003 * k), m.yBrow - 0.002 + 0.016 * t], 4), rgba(140, 100, 96, 0.5 * old), 1.6, 0.6);
+      line(curve((t) => [sx * (0.0045 + 0.0012 * Math.sin(t * 4 + sx)), m.yBrow - 0.002 + 0.013 * t], 5), rgba(150, 108, 100, 0.35 * old), 2.2, 1.4);
     }
   }
   if (old > 0.05) {
-    for (let k = 0; k < 4; k++) { const y0 = m.yBrow + 0.012 + k * 0.0075, ph = r() * 6; line(curve((t) => [(t - 0.5) * 0.09, y0 + 0.0012 * Math.sin(t * 9 + ph) - 0.004 * (t - 0.5) * (t - 0.5) * 4], 16), rgba(140, 100, 96, 0.55 * old), 1.6, 0.5); }
+    // forehead lines: each in broken lengths that fade in and out, none ruled
+    for (let k = 0; k < 4; k++) {
+      const y0 = m.yBrow + 0.012 + k * 0.0075 + (r() - 0.5) * 0.002, ph = r() * 6, f = (t: number): [number, number] => [(t - 0.5) * 0.09, y0 + 0.0014 * Math.sin(t * 9 + ph) + 0.0006 * Math.sin(t * 31 + ph * 3) - 0.004 * (t - 0.5) * (t - 0.5) * 4];
+      for (let n = 0; n < 5; n++) { const a = r() * 0.8, b = a + 0.15 + r() * 0.3; line(curve((t) => f(a + (Math.min(1, b) - a) * t), 8), rgba(150, 108, 100, (0.2 + 0.25 * r()) * old), 1.4 + 2 * r(), 1.2 + r()); }
+    }
     for (let k = 0; k < 3; k++) line(curve((t) => [(t - 0.5) * 0.07, -0.085 - k * 0.012 + 0.002 * Math.sin(t * 5 + k)], 10), rgba(150, 110, 104, 0.5 * old), 2, 1);
     for (let i = 0; i < 26 * old; i++) blob((r() - 0.5) * 0.13, -0.05 + r() * 0.17, 0.0015 + r() * 0.003, 0.0015 + r() * 0.003, rgba(150, 110, 86, 0.6));
   }
   for (let i = 0; i < 2 + r() * 4; i++) blob((r() - 0.5) * 0.12, -0.06 + r() * 0.15, 0.0009, 0.0009, rgba(70, 40, 34, 0.9));
 
   // under the hair the scalp is in shadow, so no pale skin shows through at the edge
-  const bald = hair.style === 'bald', hc = bald ? [150, 140, 140] : [hair.col[0] * 600 + 24, hair.col[1] * 600 + 20, hair.col[2] * 600 + 20];
+  // Thin with age, the scalp is skin with a grey cast and not a painted cap.
+  const bald = hair.style === 'bald', thin = m.thin, hc = bald ? [150, 140, 140] : [hair.col[0] * 600 + 24, hair.col[1] * 600 + 20, hair.col[2] * 600 + 20];
+  const full = bald ? 0.5 : 1 - 0.75 * thin;
+  // Column by column, each with its own edge: the hairline is a fringe of roots, some low, some high, never a ruled line.
   for (let X = 0; X < S; X += 2) {
-    const th = thetaOfU((X + 1) / S), hl = m.hairline(th) + 0.0012 * Math.sin(X * 0.031 / mm) + 0.0008 * Math.sin(X * 0.11 / mm + 1);
+    const th = thetaOfU((X + 1) / S), rag = r() * r();
+    const hl = m.hairline(th) + 0.0012 * Math.sin(X * 0.031 / mm) + 0.0008 * Math.sin(X * 0.11 / mm + 1) - 0.007 * rag + 0.002;
     let v = 0; for (let k = 0; k < 24; k++) { const mid = v + 1 / (2 << k); if (heightOfV(mid) < hl) v = mid; }
-    const Y = (1 - v) * S, g = c.createLinearGradient(0, Y + 16 * mm, 0, Y - 6 * mm);
-    g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.55, rgba(hc[0] * 0.5 + 128, hc[1] * 0.5 + 118, hc[2] * 0.5 + 114, 0.8)); g.addColorStop(1, rgba(hc[0], hc[1], hc[2], bald ? 0.5 : 1));
-    c.fillStyle = g; c.fillRect(X, 0, 2, Y + 16 * mm);
+    const Y = (1 - v) * S, soft = (10 + 30 * r()) * mm, g = c.createLinearGradient(0, Y + 4 * mm, 0, Y - soft);
+    g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, rgba(hc[0] * 0.5 + 128, hc[1] * 0.5 + 118, hc[2] * 0.5 + 114, 0.7 * full)); g.addColorStop(1, rgba(hc[0], hc[1], hc[2], full));
+    c.fillStyle = g; c.fillRect(X, 0, 2, Y + 4 * mm);
   }
   const tex = new THREE.CanvasTexture(cv);
   tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4; tex.generateMipmaps = true;
