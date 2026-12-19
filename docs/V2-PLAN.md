@@ -115,10 +115,14 @@ reports are in.
   the spike's address with `/v2/?course=1`. The lead rebuilds it with
   `vite build --config v2/vite.config.ts` into
   `~/.cache/nine-dragon-spike/v2`.
-- **Combat and foes merged** (`cf027ce`): thirteen foes, three weapons
-  and the hook as a weapon, on a grey arena at `/v2/?arena=1` (add
-  `&bot=1` to watch). Keyboard and mouse only. No person has judged
-  the feel, and the hero often hides the foe in front of him.
+- **Combat and foes merged** (`cf027ce`, thumbs in `9a884e0`): thirteen
+  foes, three weapons and the hook as a weapon. `/v2/?arena=1` plays by
+  thumb from level 1; add `&bot=1` to watch. Played by scripted fingers
+  in both shapes and on both backends, never by a person. Open: the
+  camera squeezes in against walls; HUD names need English first.
+- **Sound and mouth timing merged** (`0d0836d`): one audio graph, voice
+  lines as data, and mouth tracks timed to the words for every voiced
+  line. The Courier's sound-only measurer is the fallback for barks.
 - **Look kit merged** (`9e9a8ac`): `v2/src/look/`, `docs/LOOK.md`, a
   proof corner of the arrival square in `v2/look/`, six rounds in. The
   mockup still wins on layered form, light contrast, carved detail and
