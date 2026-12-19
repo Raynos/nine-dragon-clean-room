@@ -15,6 +15,10 @@ const of = (o: THREE.Object3D): Mine => o.userData.mine as Mine;
 export class Shared {
   private readonly worn = new Map<string, THREE.Material>();
   get size(): number { return this.worn.size; }
+  /** how wet everybody's clothes and skin are, 0 to 1 */
+  wet(k: number): void { if (k === this.soaked) return; this.soaked = k; for (const u of this.soaks) u.value = k; }
+  private soaked = 0;
+  private readonly soaks: { value: number }[] = [];
 
   /** `face`: the texture create() was given */
   dress(h: Hero, face: THREE.Texture): void {
@@ -31,6 +35,7 @@ export class Shared {
       const m = o.material as THREE.Material;
       this.worn.set(key, m);
       if (key === 'shade') continue;
+      this.soaks.push(u.wet as unknown as { value: number }); u.wet.value = this.soaked;
       const own = u as unknown as Record<'age' | 'skinWet', Asked>;
       own.age.onObjectUpdate(({ object }) => of(object).age);
       own.skinWet.onObjectUpdate(({ object }) => of(object).skinWet);

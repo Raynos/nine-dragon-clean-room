@@ -17,7 +17,7 @@ export const TEMPLE = { x: 19, z: -2 } as const;
 export const GATES = {
   'covered-road': { at: [105, 262, 0], wide: 16, side: 'east', to: [250, 252, 0], mark: [249, 259.8, -5], sees: 'the bright East gate under the cloth' },
   'train-street': { at: [31, 262, -50], wide: 10, side: 'north', to: [31, 262, -150], mark: [42, 312, -159.5], sees: 'the top of the tower over the end of the street, and the train coming in' },
-  'lantern-arcade': { at: [5, 262, 24], wide: 8, side: 'west', to: [-145, 262, 60], mark: [-150, 266.4, 61], sees: 'the turning sign of the West Market' },
+  'lantern-arcade': { at: [5, 262, 24], wide: 8, side: 'west', to: [-145, 262, 60], mark: [-147.8, 268.2, 60.7], sees: 'the turning sign of the West Market' },
   'south-road': { at: [30, 262, 50], wide: 8, side: 'south', to: [-25, 253, 222], mark: [19, 279, 82], sees: 'red lanterns going down, and a red gate tower over the low roofs' },
 } as const satisfies Record<string, { at: P3; wide: number; side: string; to: P3; mark: P3; sees: string }>;
 /** the monorail (agreed with the Station): one beam 1.2 m wide, its top at 268, in over the middle of Train Street's mouth, then west to a platform in the corner */

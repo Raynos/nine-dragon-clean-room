@@ -8,6 +8,7 @@ import { GATES, HEART, LIFE, roadY, spots } from '../../src/places/dragon-gate-s
 import { place } from '../../src/places/dragon-gate-square/layout';
 import type { P3 } from '../../src/places/build';
 import { SUNNY } from '../../src/ground/sunny';
+import { noWayDown, runAtWalls, runThrough } from './body';
 import { massing } from '../../src/places/massing';
 
 const V = (p: P3): { x: number; y: number; z: number } => ({ x: p[0], y: p[1], z: p[2] });
@@ -89,4 +90,12 @@ describe('Dragon Gate Square', () => {
       .filter((w) => rooms.some((r) => r.every(([a, b], k) => w.at[k] - w.size[k] / 2 < b && w.at[k] + w.size[k] / 2 > a))).map((w) => `${w.at.map((n) => n.toFixed(1))} size ${w.size.map((n) => n.toFixed(1))}`);
     expect(bad).toEqual([]);
   });
+});
+
+describe('the Square, under the hero', () => {
+  it('is run from place to place with no stop over half a second, and the camera stays out of the walls', async () => {
+    expect(await runThrough(city, nav, ['way-in', 'heart', 'first-scene', 'yeung', 'far-rail', 'upper-street', 'tea-stall', 'tea-yard', 'cat-low', 'clock-yard', 'station', 'heart', 'way-in'].map((n) => spots[`dragon-gate-square:${n}`]))).toEqual([]);
+  }, 120_000);
+  it('holds whoever runs at its walls and rails: nobody falls off, nobody is shut in', async () => { expect(await runAtWalls(city, nav, place, HEART)).toEqual([]); }, 120_000);
+  it('lets whoever hooks up to a roof down again', () => { expect(noWayDown(nav, place, HEART)).toEqual([]); });
 });

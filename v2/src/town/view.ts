@@ -2,7 +2,6 @@
 // colours; everybody else is a figure made from the same body (figures.ts), one draw for each of the street's few looks. The
 // quests' own people come first and keep a body of their own. What a body is made of comes from a worker (tailoring.ts).
 import * as THREE from 'three/webgpu';
-import { color, smoothstep, uv } from 'three/tsl';
 import type { Vec } from '../core/hook';
 import { angDiff, hash2, hashStr } from '../core/rng';
 import type { FacePose } from '../hero/anim/face';
@@ -13,6 +12,7 @@ import { cut, dyeOf, type Dye } from './clothes';
 import type { Live } from './crowd';
 import { Figures, clipOf } from './figures';
 import { LOOP, type Job } from './jobs';
+import { inLight, shadows, type Sunlight } from './light';
 import { Lion } from './lion';
 import { LOOKS, like, likest, lookOf, type LookId, type LookSpec } from './looks';
 import { furniture, type Piece } from './props';
@@ -84,13 +84,9 @@ export class TownView {
   private readonly ball = new THREE.Sphere();
   private frame = 0;
 
-  constructor(scene: THREE.Scene, private readonly tier: 'phone' | 'desktop', private readonly camera: THREE.Camera | null = null) {
-    // a soft one under everybody, as the hero has (ground/day.ts)
-    const soft = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
-    soft.colorNode = color(0x2a2a33); soft.opacityNode = smoothstep(1, 0.2, uv().sub(0.5).length().mul(2)).mul(0.5);
-    this.shade = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.25, 1.25).rotateX(-Math.PI / 2).translate(0, 0.025, 0), soft, 200);
-    this.shade.count = 0; this.shade.frustumCulled = false;
-    this.group.add(this.shade); this.unmirrored(this.shade);
+  constructor(scene: THREE.Scene, private readonly tier: 'phone' | 'desktop', private readonly camera: THREE.Camera | null = null, private readonly sun: Sunlight | null = null) {
+    this.shade = shadows(200, sun);
+    this.group.add(this.shade); this.fit(this.shade);
     scene.add(this.group);
   }
   /** where the top of somebody's head is, for a name to hang over: their own body's, or the figure's */
@@ -107,7 +103,7 @@ export class TownView {
   async make(yours: readonly Figure[]): Promise<void> {
     const pool: Promise<void>[] = [], figures: Promise<void>[] = [], street = orders(this.tier), own = yours.map((f) => this.theirs(f));
     for (const { look, o, done } of street) {
-      if (o.figure) figures.push(done.then((m) => { const f = new Figures(m.figure!); this.figures.set(look, f); this.group.add(f.mesh); this.unmirrored(f.mesh); f.begin(); f.add(0, -50, 0, 0, 1, 'idle', 0, dyeOf(1, 'shop')); f.end(); }));
+      if (o.figure) figures.push(done.then((m) => { const f = new Figures(m.figure!); this.figures.set(look, f); this.group.add(f.mesh); this.fit(f.mesh); f.begin(); f.add(0, -50, 0, 0, 1, 'idle', 0, dyeOf(1, 'shop')); f.end(); }));
       pool.push(done.then(async (m) => { await this.turn(); const b = this.body(o, m, look, LOOKS[look].props); this.pool.push(b); }));
     }
     this.shade.count = 1;
@@ -147,26 +143,29 @@ export class TownView {
     const b = new Body(o, m, face, this.shared, look, props);
     // (a phone has one shadow map, for the hero and the near walls)
     if (this.tier === 'phone') b.hero.group.traverse((x) => { x.castShadow = false; });
-    this.unmirrored(b.hero.group);
+    this.fit(b.hero.group);
     b.hero.group.visible = false;
     this.group.add(b.hero.group);
     this.made = performance.now() - from;
     this.slowest = Math.max(this.slowest, this.made);
     return b;
   }
-  /** A phone's wet ground does not mirror people: it would draw each of them twice, and build their shaders twice */
-  private unmirrored(o: THREE.Object3D): void { if (this.tier === 'phone') o.traverse((x) => x.layers.set(LAYER_SMALL)); }
+  /** Puts something of the street's into the look's light. A phone's wet ground does not mirror people: it would draw each of them twice, and build their shaders twice */
+  private fit(o: THREE.Object3D): void { if (this.sun) inLight(o, this.sun); if (this.tier === 'phone') o.traverse((x) => x.layers.set(LAYER_SMALL)); }
+
+  /** how wet they are, 0 to 1 */
+  wet(k: number): void { this.shared.wet(k); }
 
   /** what stands about: stalls, stools, the drum */
   furnish(list: readonly Piece[]): void {
     if (!list.length) return;
     const m = new THREE.Mesh(furniture(list), new THREE.MeshStandardNodeMaterial({ roughness: 0.85, vertexColors: true }));
     m.castShadow = this.tier === 'desktop'; m.receiveShadow = true; m.name = 'furniture';
-    this.group.add(m); this.unmirrored(m);
+    this.group.add(m); this.fit(m);
   }
 
   /** a lion dances here, in a ring so wide (m) */
-  dance(at: Vec, wide: number): void { const l = new Lion(at, wide); if (this.tier === 'phone') l.mesh.castShadow = false; this.group.add(l.mesh); this.unmirrored(l.mesh); this.lions.push(l); }
+  dance(at: Vec, wide: number): void { const l = new Lion(at, wide); if (this.tier === 'phone') l.mesh.castShadow = false; this.group.add(l.mesh); this.fit(l.mesh); this.lions.push(l); }
   private readonly lions: Lion[] = [];
 
   // ---------------------------------------------------------------- drawing them

@@ -1,6 +1,6 @@
 // Checks docs/v2/city-plan.json, the plan of the whole cube, and fills in what can be computed from it.
 //   node docs/v2/city-plan.check.mjs           check only; exit 1 on any fault
-//   node docs/v2/city-plan.check.mjs --write   also refill the computed fields and docs/board/cityplan/plan.js
+//   node docs/v2/city-plan.check.mjs --write   also refill the computed fields
 // What it proves: boxes do not overlap; every link meets its boxes and crosses no third District; every sight
 // line runs through its own two Districts and declared openings only; no hub is more than one turn from an exit;
 // every District has a way up and a way down; you can walk from anywhere to anywhere without a ride; and the
@@ -8,13 +8,12 @@
 // And the light: it casts rays at the one fixed sun from each District's ground and over the sky from its heart,
 // and holds each to its part's target (open city 40% lit and 30% sky, heights 60% and 50%, undercity under 2%).
 //   node docs/v2/city-plan.check.mjs --light   also print the light table
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const file = join(here, 'city-plan.json');
-const pageData = join(here, '..', 'board', 'cityplan', 'plan.js');
 const write = process.argv.includes('--write');
 const plan = JSON.parse(readFileSync(file, 'utf8'));
 // --elev=50 tries another sun height and prints the light table; it writes nothing
@@ -364,9 +363,7 @@ const show = (v, pad = '') => {
   return `{\n${Object.entries(v).map(([k, x]) => `${inner}${JSON.stringify(k)}: ${show(x, inner)}`).join(',\n')}\n${pad}}`;
 };
 const text = show(plan) + '\n';
-const page = `// Made by docs/v2/city-plan.check.mjs --write from docs/v2/city-plan.json. Do not edit.\nwindow.CITY_PLAN = ${JSON.stringify(plan)};\n`;
-if (write && !tryElev) { writeFileSync(file, text); if (existsSync(dirname(pageData))) writeFileSync(pageData, page); }
-else if (existsSync(pageData) && readFileSync(pageData, 'utf8') !== page) fail('docs/board/cityplan/plan.js is stale: run with --write');
+if (write && !tryElev) writeFileSync(file, text);
 
 const sets = plan.districts.length - hubs.length;
 console.log(`${plan.districts.length} Districts (${hubs.length} hubs, ${sets} set pieces), ${plan.links.length} links, ${plan.mass.length} mass blocks and ${plan.fabric.blocks.length} of fabric, ${plan.openings.length} openings, ${plan.sights.length} sight lines, ${plan.route.length} route stops.`);
