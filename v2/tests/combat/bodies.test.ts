@@ -126,13 +126,15 @@ it('a Visor shows his own blows, his lights flare as each comes and are at their
   }
 });
 
-it('a Painted Face shows his own blows by his own names for them, and his mask\'s eyes flare as each comes', async () => {
+it('a Painted Face, the Lookout and the Hawk show their own blows by their own names for them, and their lights flare as each comes', async () => {
   const names: Record<string, Record<string, string>> = {
     painted_knife: { stab: 'thrust', stab2: 'thrust', drop: 'plunge' }, rope_dart: { dart: 'cast', reap: 'sweep' },
     lantern_smoker: { lantern: 'halt', swing: 'shove' }, red_mask: { sweep: 'club', shaft: 'shove', cleave: 'cleave', vault: 'cleave' },
+    // (and the two Visors of quest 6: the Lookout aims her lamp as a gun is aimed, the Hawk's three cuts are three)
+    lookout: { mark: 'aim', kick: 'club' }, neon_hawk: { dash: 'thrust', dash2: 'sweep', dash3: 'chop', slash: 'sweep' },
   };
-  const carry = { painted_knife: 'blade', rope_dart: 'blade', lantern_smoker: 'lantern', red_mask: 'long' } as const;
-  for (const kind of ['painted_knife', 'rope_dart', 'lantern_smoker', 'red_mask'] as const) {
+  const carry = { painted_knife: 'blade', rope_dart: 'blade', lantern_smoker: 'lantern', red_mask: 'long', lookout: 'long', neon_hawk: 'blade' } as const;
+  for (const kind of ['painted_knife', 'rope_dart', 'lantern_smoker', 'red_mask', 'lookout', 'neon_hawk'] as const) {
     // (every blow of his has a clip of his own)
     for (const a of KINDS[kind].attacks) expect(names[kind][a.id], `${kind} ${a.id}`).toBeDefined();
     const seen = new Set<string>();
