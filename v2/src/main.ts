@@ -2,9 +2,11 @@
 //   ?tier=phone|desktop  the tier (else by device)     ?gl=1    WebGPURenderer's WebGL2 backend
 //   ?course=1            the movement test course      ?live=1  frame readings on the page
 //   ?touch=1             the touch controls from the start (else by device, or at the first finger)
+//   ?mute=1              no sound (always so for a driven browser)
 import * as THREE from 'three/webgpu';
 import { SpringCamera } from './actors/camera';
 import { Mover } from './actors/mover';
+import { AudioEngine, listenToPage, wantsSilence } from './audio/engine';
 import { Input } from './core/input';
 import { Physics } from './core/physics';
 import { cutPlace, Place } from './core/place';
@@ -47,6 +49,11 @@ async function boot() {
   const input = new Input(canvas);
   const coarse = matchMedia('(pointer: coarse)').matches;
   const drawTouch = touchControls(input, coarse || q.get('touch') === '1');
+
+  const audio = new AudioEngine(tier.name);
+  audio.setMuted(wantsSilence(q, navigator.webdriver));
+  audio.setAmbience('roofs'); // (the city will say which stratum this is)
+  listenToPage(audio, document, window);
 
   const resize = () => view.resize(innerWidth, innerHeight, Math.min(devicePixelRatio, tier.maxDpr));
   addEventListener('resize', resize);
@@ -101,6 +108,8 @@ async function boot() {
     cam.speedFov = damp(cam.speedFov, rush * 12, 5, dt);
     cam.update(dt, feet, innerWidth / innerHeight, { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) });
     view.draw(hero, feet, cam, k);
+    audio.setListener(cam.eye, { x: -Math.sin(cam.look.yaw), y: 0, z: -Math.cos(cam.look.yaw) });
+    audio.update(dt);
     drawTouch(hero.hook !== null);
 
     live?.(now);
@@ -110,7 +119,7 @@ async function boot() {
       tag.textContent = `${name()}\n${hero.st}, ${pace.toFixed(1)} m/s, height ${hero.pos.y.toFixed(1)} m, stamina ${hero.stamina.toFixed(0)}${time < said ? `\n${news}` : ''}${keys()}`;
     }
   });
-  (window as any).__v2 = { tier, backend, hero, rescue, rides, stream, cam, place, input, renderer, view, geo };
+  (window as any).__v2 = { tier, backend, hero, rescue, rides, stream, cam, place, input, renderer, view, geo, audio };
 }
 
 (q.get('arena') === '1' ? import('./combat/page').then((m) => m.bootArena(tier, q)) : boot()).catch((e) => {
