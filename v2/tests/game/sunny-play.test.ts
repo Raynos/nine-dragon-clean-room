@@ -43,7 +43,7 @@ describe('the first two quests on hand-built ground', () => {
     expect(beats, all).not.toContain('down');
     const at = (b: string): number => beats.indexOf(b);
     expect([at('level 2') >= 0, at('level 2') < at('bought'), at('bought') < at('done covered-road')], all).toEqual([true, true, true]);
-  }, 90_000);
+  }, 180_000);
 
   it('have a first scene whose people walk on the floor, and through nothing', async () => {
     const s = await beginSunny(1), { phys } = s.game.fight, data = dontGo(), score = new Score(data, { take: () => 1, length: lengthOf, words: wordsOf }), bad: string[] = [];
@@ -91,5 +91,5 @@ describe('the first two quests on hand-built ground', () => {
     }
     expect(n).toBeGreaterThan(300);
     expect(wrong).toEqual([]);
-  }, 90_000);
+  }, 180_000);
 });

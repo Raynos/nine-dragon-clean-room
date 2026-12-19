@@ -17,12 +17,13 @@ export type Shade =
 export const LIT: ReadonlySet<Shade> = new Set<Shade>(['warm', 'dim', 'cold', 'jade', 'rose', 'glow', 'gold', 'lamp', 'tube', 'ember', 'sign']);
 const SEEN_PAST: ReadonlySet<Shade> = new Set<Shade>(['bars', 'rail', 'folk']);
 /** `home`: which call of homes() made it (Build.walls); `mark`: which set piece it stands in for (Build.marks) */
-export interface Part extends BoxCol { shade: Shade; drum?: boolean; soft?: boolean; ghost?: boolean; home?: number; mark?: number }
+export interface Part extends BoxCol { shade: Shade; drum?: boolean; veil?: boolean; soft?: boolean; ghost?: boolean; home?: number; mark?: number }
 /** one call of homes(), so that a painter can draw it with better windows */
 export interface HomeWall { face: Face; u: Span; y0: number; rows: readonly string[]; h: number; back: number; seed?: number; mark?: number }
 /** a thing a painter has a model for: its middle on the floor, and which way its front looks (0 along +z, a quarter turn along +x) */
 export interface Mark { kind: string; at: P3; yaw: number; size?: P3; id?: string }
-export interface How { soft?: boolean; ghost?: boolean; drum?: boolean; rot?: Quat }
+/** `veil`: small, but the lens stops at it all the same, as at a large cloth: a lamp on a post that stops it already */
+export interface How { veil?: boolean; soft?: boolean; ghost?: boolean; drum?: boolean; rot?: Quat }
 
 /** what colour the windows of a wall are, mostly: how far up to each */
 export type Tint = 'amber' | 'white' | 'red' | 'green' | 'mixed';
@@ -322,7 +323,7 @@ export class Build {
   geo(spawn: Vec): PlaceGeo {
     const solids: Solid[] = this.parts.filter((p) => !p.soft).map(({ x, y, z, hx, hy, hz, rot }) => ({ x, y, z, hx, hy, hz, rot, tone: 'wall' }));
     // (a sheet of a metre and more each way; bars and people are seen past)
-    const veils = this.parts.filter((p) => p.soft && !SEEN_PAST.has(p.shade) && [p.hx, p.hy, p.hz].sort((a, b) => b - a)[1] >= 0.5).map(({ x, y, z, hx, hy, hz, rot }) => ({ x, y, z, hx, hy, hz, rot }));
+    const veils = this.parts.filter((p) => p.soft && (p.veil || (!SEEN_PAST.has(p.shade) && [p.hx, p.hy, p.hz].sort((a, b) => b - a)[1] >= 0.5))).map(({ x, y, z, hx, hy, hz, rot }) => ({ x, y, z, hx, hy, hz, rot }));
     return { solids, veils, anchors: this.anchors, updrafts: this.updrafts, labels: [], spawn };
   }
   get chance(): Rng { return this.rng; }

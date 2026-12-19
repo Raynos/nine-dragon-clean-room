@@ -20,6 +20,8 @@ export interface Controls {
 /** where the camera looks: forward is (-sin yaw, sin pitch, -cos yaw) */
 export interface Look { yaw: number; pitch: number }
 
+/** in steam that keeps an umbrella: how hard a thumb sways it (m/s), and how hard it is drawn back (1/s) */
+const KEPT = { sway: 4, pull: 1.4 } as const;
 export type MoveState = 'move' | 'dodge' | 'zip' | 'vault' | 'glide' | 'dive' | 'stun';
 
 const DT = M.tick;
@@ -328,8 +330,12 @@ export class Mover {
   private tickGlide(c: Controls, look: Look, wx: number, wz: number, wl: number): void {
     // toward the stick, or drifting where the camera looks
     if (wl > 0.1) this.face(wx, wz, M.glideTurn); else this.face(-Math.sin(look.yaw), -Math.cos(look.yaw), M.glideTurn);
-    this.steer(Math.sin(this.facing), Math.cos(this.facing), M.glideSpeed, M.glideSteer);
-    const lift = this.place.updraft(this.pos);
+    const air = this.place.rising(this.pos), lift = air?.lift ?? 0;
+    if (air?.keeps !== undefined && this.pos.y < air.y1 - air.keeps) {
+      // (held: the thumb sways it, and the steam brings it back; nor does it tire anybody)
+      const x = wx * wl * KEPT.sway + (air.x - this.pos.x) * KEPT.pull, z = wz * wl * KEPT.sway + (air.z - this.pos.z) * KEPT.pull, v = Math.hypot(x, z);
+      this.steer(x / (v || 1), z / (v || 1), Math.min(v, M.glideSpeed), M.glideSteer); this.stamina += DT * M.glideCost;
+    } else this.steer(Math.sin(this.facing), Math.cos(this.facing), M.glideSpeed, M.glideSteer);
     this.vel.y = lift > 0 ? damp(this.vel.y, lift, M.updraftSettle, DT) : damp(this.vel.y, -M.glideSink, M.glideSettle, DT);
     this.stamina -= DT * M.glideCost;
     // it stays open on its own (a thumb has a camera to mind): another tap of jump folds it

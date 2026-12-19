@@ -115,7 +115,8 @@ export const MAIN: readonly Quest[] = [
   {
     id: 'everyone-looks-up', name: 'Everyone Looks Up', main: true, alone: true, district: 'dragon-gate-square', level: 6, teaches: 'ride', after: ['the-plumb-line'], xp: 400, coins: 100,
     steps: [
-      { text: 'Take the train home to the square', cast: { yeung: 'dragon-gate-square:tea-stall', ling: 'dragon-gate-square:tea-stall', pang: 'dragon-gate-square:far-rail' }, goal: { do: 'ride', line: 'monorail', to: 'dragon-gate-square:station' }, end: ['pang.door'] },
+      { text: 'Ride the steam up out of the Well', cast: { yeung: 'dragon-gate-square:tea-stall', ling: 'dragon-gate-square:tea-stall', pang: 'dragon-gate-square:far-rail' }, goal: { do: 'go', at: 'west-market:old-well', near: 9, up: 'dragon-vein:steam' } },
+      { text: 'Take the train home to the square', goal: { do: 'ride', line: 'monorail', to: 'dragon-gate-square:station' }, end: ['pang.door'] },
       { text: 'Say hello to Auntie Seven', goal: { do: 'talk', to: 'seven', say: ['seven.less'] } },
       { text: 'Hang the line over the rim', goal: { do: 'use', at: 'dragon-gate-square:rail', verb: 'Hang the line' }, end: ['courier.throat'] },
       { text: 'Look up', goal: { do: 'scene', id: 'lift-sticks', at: 'dragon-gate-square:rail', say: ['seven.doesnt-stop', 'ma.please', 'pang.people'] } },

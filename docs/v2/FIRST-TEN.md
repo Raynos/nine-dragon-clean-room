@@ -45,7 +45,7 @@ person: twice that, and the cutscene's 26 s. Nobody has timed a person yet.
 ## Five moments
 
 None stops the story: miss one and nothing is lost. One attacker at a time
-still holds. 1, 2 and 4 are one list, `v2/src/game/moments.ts`; 3 is
+still holds. 1, 2, 4 and 5 are one list, `v2/src/game/moments.ts`; 3 is
 `v2/src/game/passing.ts`.
 
 | # | Where                | What moves             | State               |
@@ -58,9 +58,43 @@ still holds. 1, 2 and 4 are one list, `v2/src/game/moments.ts`; 3 is
 |   |                      | everybody looks up     | drop their guard    |
 | 4 | Train Street         | The thief again, along | Built               |
 |   |                      | the roofs              |                     |
-| 5 | Between stations     | The thief a third time | To do: riders       |
-|   |                      | on the moving train    | cannot walk on its  |
-|   |                      |                        | roof yet            |
+| 5 | Between stations,    | The thief a third time | Built. The hook     |
+|   | quest 4              | on the train's roof    | takes you up to him |
+
+## The pace of all eight quests
+
+The bot's times are measured: two runs from a new game. A person's are a
+guess: twice the bot's walking and fighting, the train as long as it is, and
+the spoken words heard out. Nobody has timed a person yet.
+
+| # | Quest                 | Bot   | Person | Moments and fights      |
+|---|-----------------------|-------|--------|-------------------------|
+| 1 | The Covered Road      | 1:20  | 3:50   | Moments 1, 2, 3; a fight|
+| 2 | Doors That Stick      | 0:55  | 2:20   | Moment 4; a fight       |
+| 3 | Every Lantern Leans   | 2:05  | 4:25   | The ride; a fight       |
+| 4 | The Nineteenth Step   | 1:30  | 3:15   | Moment 5; race; a fight |
+| 5 | Weighing the Kitchen  | 1:05  | 2:50   | The leap; a fight       |
+| 6 | Rats Go Up            | 1:25  | 3:30   | Two fights, one the Hawk|
+| 7 | The Plumb Line        | 0:25  | 1:30   | None: it is a quiet one |
+| 8 | Everyone Looks Up     | 1:40  | 3:30   | The steam; the lift     |
+|   | All                   | 10:25 | 25:10  |                         |
+
+Where there was nothing new to see or do for long (the bot's seconds):
+
+| Where                        | Secs | Now                             |
+|------------------------------|------|---------------------------------|
+| Quest 8, from Ma up to the   | 51   | Fixed. The steam in the Well    |
+| train on foot, about 100 s   |      | lifts you out on the umbrella:  |
+| for a person                 |      | 11 s up, 23 s to the platform,  |
+|                              |      | then 12 s for the train         |
+| Quest 3, the first train     | 38   | Left: the first look at the     |
+|                              |      | city from outside               |
+| Quest 6, the Hawk            | 23   | A fight                         |
+| Quest 4, the second train    | 23   | Moment 5 is on its roof         |
+| Quest 8, the train home      | 20   | Left                            |
+
+All five moments come in the first half. From quest 5 on there are the
+leap, the Hawk, the steam and the lift, and nothing that happens by itself.
 
 ## The strangers' test
 
@@ -68,11 +102,12 @@ Can somebody who has never been here tell which way to go, with no marker?
 `node v2/tools/strangers.mjs <page> <folder>` stops at the start of every
 walk of quests 1 to 4, at each turn and every 40 m, and takes four pictures
 at head height that go once round. The viewers get the folder; the answers
-are in `<folder>-key`. Right at 9 of 10. Not yet run on viewers.
+are in `<folder>-key`. The bar is 9 of 10. Over all eight quests three
+fresh viewers were right 94 times in 100.
 
 ## Still a stand-in
 
-- The Visors are capsules; their bodies are being made.
+- The steam in the Well is not drawn: only its vent is, white on the floor.
 - The new lines are written and spoken, and nobody has listened to the
   last two takes.
 
@@ -110,6 +145,13 @@ at 402x874, 874x402 and 1440x900. What is not listed has not been run.
 |                                              | just: 95.2, 96.3 and |
 |                                              | 96.9%, ten bot runs  |
 |                                              | a size, old streets  |
+| The hero in the picture, the Neon Hawk's     | Pass, counted: 99.8% |
+| fight: 97%, never out for over 0.5 s         | or more, longest     |
+|                                              | 0.27 s, three sizes  |
+| A speaker's face clear of the hero, 51 talks | Pass, counted, three |
+|                                              | sizes                |
+| A warning over a foe at most 34 px, and off  | Pass at 402x874, by  |
+| the buttons                                  | eye                  |
 | One attacker at levels 1 to 3                | Pass, counted        |
 | Awake again within 60 m                      | Pass, every den,     |
 |                                              | counted              |

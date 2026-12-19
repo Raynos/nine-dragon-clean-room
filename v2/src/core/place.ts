@@ -8,8 +8,8 @@ import { boxesByCell, cellOf, cellsNear, type CellId } from './space';
 
 export type Tone = 'floor' | 'wall' | 'pass' | 'fail';
 export interface Solid extends BoxCol { tone: Tone }
-/** an upright column of rising air */
-export interface Updraft { x: number; z: number; r: number; y0: number; y1: number; lift: number }
+/** an upright column of rising air. `keeps`: so thick that it holds an open umbrella near its middle until this far (m) under its top: nobody has to circle in it */
+export interface Updraft { x: number; z: number; r: number; y0: number; y1: number; lift: number; keeps?: number }
 /** `turn`: about y; without it a label reads from +z */
 export interface Label extends Vec { text: string; turn?: number }
 export interface PlaceGeo { solids: Solid[]; /** drawn and not solid, and large enough to hide somebody (core/physics.ts, G_VEIL) */ veils?: BoxCol[]; anchors: Anchor[]; updrafts: Updraft[]; labels: Label[]; spawn: Vec; rides?: RideSpec[] }
@@ -55,8 +55,9 @@ export class Place {
   }
 
   /** how fast the air rises here (m/s), 0 in still air */
-  updraft(p: Vec): number {
-    for (const u of this.updrafts.get(cellOf(p.x, p.y, p.z)) ?? []) if (p.y >= u.y0 && p.y <= u.y1 && Math.hypot(p.x - u.x, p.z - u.z) <= u.r) return u.lift;
-    return 0;
+  updraft(p: Vec): number { return this.rising(p)?.lift ?? 0; }
+  rising(p: Vec): Updraft | null {
+    for (const u of this.updrafts.get(cellOf(p.x, p.y, p.z)) ?? []) if (p.y >= u.y0 && p.y <= u.y1 && Math.hypot(p.x - u.x, p.z - u.z) <= u.r) return u;
+    return null;
   }
 }

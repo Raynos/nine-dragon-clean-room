@@ -68,6 +68,7 @@ export const PLACES = {
   'dragon-vein:main-street': 'dragon-vein/trunk-street@0.33', // the middle of it
   'dragon-vein:wheel-second': 'dragon-vein/trunk-street@0.7', // further down the main street: the second red wheel
   'dragon-vein:pipe-foot': 'dragon-vein/gas-main@0.1', // where the climb along the gas main begins
+  'dragon-vein:steam': 'dragon-vein/gas-main@0.1', // the vent on the floor of the Well: its steam carries an umbrella up to the Market
   'dragon-vein:pipe-way': 'dragon-vein/gas-main@0.3', // a little way along it
   'dragon-vein:pipe-top': 'dragon-vein/gas-main@0.5', // up on the gas main: the Neon Hawk
   'dragon-vein:heart': 'dragon-vein/gauge-yard', // the gauge yard beside the fresh crack: Chief Engineer Ma

@@ -70,8 +70,8 @@ Read once, Ma is kind and tired. Read twice, you wince.
    trunks, beat the Neon Hawk.
 7. The gauge yard. Ma tests the line beside a fresh crack. She asks you
    to hang it once more, at the rim.
-8. Home by train. The line points down the Throat. The lift jams with
-   people in it. Next: the hand winch in Pear Garden. Old Yeung's last
+8. Up the Well on its steam, under the umbrella, and home by train. The
+   line points down the Throat. The lift jams with people in it. Next: the hand winch in Pear Garden. Old Yeung's last
    words turn his first ones over.
 
 ## Side quests

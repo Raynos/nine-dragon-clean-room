@@ -50,6 +50,8 @@ export class Framing {
     const over = this.wantOver, going = over > this.over;
     this.over = damp(this.over, over, going ? FRAME.up : FRAME.down, dt);
     shot.rise = FRAME.rise * this.on + this.over;
+    // (up there with the arm still short, as when the bow is put away, it would look straight down on a hat)
+    shot.haste = this.over > 0.3 ? FRAME.haste : 1;
     const long = 1 + (FRAME.boom - 1) * this.on;
     shot.boom = long + (foe ? (FRAME.overBoom - long) * clamp(this.over / FRAME.over[0], 0, 1) : 0);
     // (the look down comes with the climb, or it looks at the sky on the way)
@@ -147,7 +149,7 @@ export class Framing {
   private lost(feet: Vec, aspect: number, yaw: number, pitch: number): number {
     const e = this.eye, dx = feet.x - e.x, dz = feet.z - e.z, sy = Math.sin(yaw), cy = Math.cos(yaw), sp = Math.sin(pitch), cp = Math.cos(pitch), tv = Math.tan((this.cam.fov * Math.PI) / 360);
     let out = 0;
-    for (const up of [0.9, 1.3, 1.7]) {
+    for (const up of [0.45, 1.1, 1.7]) {
       const dy = feet.y + up - e.y, ahead = -sy * cp * dx + sp * dy - cy * cp * dz;
       if (ahead < 0.1 || Math.abs(cy * dx - sy * dz) > ahead * tv * aspect || Math.abs(sy * sp * dx + cp * dy + cy * sp * dz) > ahead * tv) out++;
     }
