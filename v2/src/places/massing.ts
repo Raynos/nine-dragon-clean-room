@@ -184,9 +184,12 @@ const LANDMARKS: Record<string, Mark[]> = {
 
 /** How much sun and how much open sky reach each 5 m cell of the city: the plan's one sun swept down through what is solid. */
 export interface Day { grid: THREE.Data3DTexture; min: THREE.Vector3; size: THREE.Vector3; sun: THREE.Vector3; ms: number }
-export function daylight(cell = 5, drop: readonly string[] = []): Day {
-  const t0 = performance.now(), n = Math.round(CUBE / cell), at = (i: number, j: number, k: number): number => (k * n + j) * n + i;
-  const rad = Math.PI / 180, { bearing, elev } = PLAN.sun, sun = new THREE.Vector3(Math.sin(bearing * rad) * Math.cos(elev * rad), Math.sin(elev * rad), -Math.cos(bearing * rad) * Math.cos(elev * rad));
+/** the same as plain numbers, for the site's build to ship: sun and open sky of each cell, `n` cells a side */
+export interface DayCells { n: number; data: Uint8Array }
+const sunOf = (): THREE.Vector3 => { const rad = Math.PI / 180, { bearing, elev } = PLAN.sun; return new THREE.Vector3(Math.sin(bearing * rad) * Math.cos(elev * rad), Math.sin(elev * rad), -Math.cos(bearing * rad) * Math.cos(elev * rad)); };
+export function dayCells(built: Iterable<string> = [], cell = 5): DayCells {
+  const drop = takenBy(built).drop, n = Math.round(CUBE / cell), at = (i: number, j: number, k: number): number => (k * n + j) * n + i;
+  const sun = sunOf();
   const sunlit = new Float32Array(n * n * n), open = new Float32Array(n * n * n), air = new Uint8Array(n * n * n);
   // (column by column: only the few boxes that stand over a column are asked about each cell in it)
   const overCol = (b: Box3, x: number, z: number): boolean => x >= lo(b, 0) && x <= hi(b, 0) && z >= lo(b, 2) && z <= hi(b, 2), up = (b: Box3, y: number): boolean => y >= lo(b, 1) && y <= hi(b, 1);
@@ -214,9 +217,12 @@ export function daylight(cell = 5, drop: readonly string[] = []): Day {
   }
   const data = new Uint8Array(n * n * n * 2);
   for (let c = 0; c < n * n * n; c++) { data[c * 2] = Math.round(sunlit[c] * 255); data[c * 2 + 1] = Math.round(Math.min(1, open[c]) * 255); }
-  const grid = new THREE.Data3DTexture(data, n, n, n);
+  return { n, data };
+}
+export function dayOf({ n, data }: DayCells, t0 = performance.now()): Day {
+  const grid = new THREE.Data3DTexture(data as Uint8Array<ArrayBuffer>, n, n, n);
   grid.format = THREE.RGFormat; grid.type = THREE.UnsignedByteType; grid.minFilter = grid.magFilter = THREE.LinearFilter; grid.unpackAlignment = 1; grid.needsUpdate = true;
-  return { grid, min: new THREE.Vector3(-HALF, 0, -HALF), size: new THREE.Vector3(CUBE, CUBE, CUBE), sun, ms: performance.now() - t0 };
+  return { grid, min: new THREE.Vector3(-HALF, 0, -HALF), size: new THREE.Vector3(CUBE, CUBE, CUBE), sun: sunOf(), ms: performance.now() - t0 };
 }
 
 export class Massing {
@@ -226,8 +232,9 @@ export class Massing {
   /** what far things fade to: the page's sky near the horizon */
   readonly haze = uniform(new THREE.Color(0xc4d6e6));
 
-  constructor(o: { built?: Iterable<string> } = {}) {
-    const { walls, marks } = massing(new Set(o.built ?? [])), day = (this.day = daylight(5, takenBy(o.built ?? []).drop));
+  /** `cells`: the day, worked out before; without it, it is worked out here */
+  constructor(o: { built?: Iterable<string>; cells?: DayCells } = {}) {
+    const { walls, marks } = massing(new Set(o.built ?? [])), day = (this.day = dayOf(o.cells ?? dayCells(o.built)));
     const unit = new THREE.BoxGeometry(1, 1, 1), round = new THREE.CylinderGeometry(0.5, 0.5, 1, 20), mat = new THREE.Matrix4(), col = new THREE.Color(), one = new THREE.Vector3();
     const tint = attribute('tint', 'vec3'), p = positionWorld, n = normalWorld, far = p.sub(cameraPosition).length();
     // the day at this spot: sun where the grid says it reaches and the face looks at it, sky by how open it is above

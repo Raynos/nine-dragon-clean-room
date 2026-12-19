@@ -19,8 +19,10 @@ export interface Night { light: THREE.Data3DTexture; way: THREE.Data3DTexture; m
 export const SUN = [-Math.SQRT1_2 * Math.cos(Math.PI / 3), Math.sin(Math.PI / 3), Math.SQRT1_2 * Math.cos(Math.PI / 3)] as const;
 const SKY = [0.6, 0.78, 1.04], BOUNCE = [1.2, 1.08, 0.9], DIM = [0.13, 0.14, 0.16], RAYS = 26, FAR = 64;
 
+/** the light as plain numbers: what the site's build works out and ships (ground/shade.ts) */
+export interface Gathered { a: Uint16Array; b: Uint8Array; n: readonly [number, number, number]; min: readonly [number, number, number]; lamps: number; ms: number }
 /** `within`: gather only there (a small place in a large one); what lies outside takes the light of the nearest edge */
-export function daylight(parts: readonly Part[], dim: (p: Part) => number = () => 1, within?: readonly Span[]): Night {
+export function gather(parts: readonly Part[], dim: (p: Part) => number = () => 1, within?: readonly Span[]): Gathered {
   const t0 = performance.now(), min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
   for (const p of parts) if (!p.rot && !p.ghost) [[p.x, p.hx], [p.y, p.hy], [p.z, p.hz]].forEach(([v, h], k) => { min[k] = Math.min(min[k], v - h); max[k] = Math.max(max[k], v + h + (k === 1 ? 6 : 0)); });
   within?.forEach(([a, b], k) => { min[k] = Math.max(min[k], a); max[k] = Math.min(max[k], b); });
@@ -89,6 +91,11 @@ export function daylight(parts: readonly Part[], dim: (p: Part) => number = () =
     for (let q = 0; q < 3; q++) { A[o * 4 + q] = h(Math.min(60, r[q])); B[o * 4 + q] = Math.round((d[q] / l) * 127 + 128); }
     A[o * 4 + 3] = h(1); B[o * 4 + 3] = 255;
   }
-  const tex = (data: Uint16Array | Uint8Array, type: THREE.TextureDataType): THREE.Data3DTexture => { const t = new THREE.Data3DTexture(data as any, nx, ny, nz); t.format = THREE.RGBAFormat; t.type = type; t.minFilter = t.magFilter = THREE.LinearFilter; t.unpackAlignment = 4; t.needsUpdate = true; return t; };
-  return { light: tex(A, THREE.HalfFloatType), way: tex(B, THREE.UnsignedByteType), min: new THREE.Vector3(...(min as [number, number, number])), size: new THREE.Vector3(nx * CELL, ny * CELL, nz * CELL), ms: performance.now() - t0, lamps };
+  return { a: A, b: B, n: [nx, ny, nz], min: min as [number, number, number], lamps, ms: performance.now() - t0 };
 }
+export function nightOf(g: Gathered): Night {
+  const [nx, ny, nz] = g.n;
+  const tex = (data: Uint16Array | Uint8Array, type: THREE.TextureDataType): THREE.Data3DTexture => { const t = new THREE.Data3DTexture(data as any, nx, ny, nz); t.format = THREE.RGBAFormat; t.type = type; t.minFilter = t.magFilter = THREE.LinearFilter; t.unpackAlignment = 4; t.needsUpdate = true; return t; };
+  return { light: tex(g.a, THREE.HalfFloatType), way: tex(g.b, THREE.UnsignedByteType), min: new THREE.Vector3(...g.min), size: new THREE.Vector3(nx * CELL, ny * CELL, nz * CELL), ms: g.ms, lamps: g.lamps };
+}
+export const daylight = (parts: readonly Part[], dim?: (p: Part) => number, within?: readonly Span[]): Night => nightOf(gather(parts, dim, within));

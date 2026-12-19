@@ -2,22 +2,22 @@
 // Picture paths are inside the published page; build.mjs lists where the new ones come from.
 const SITE = 'https://raynos.github.io/nine-dragon-clean-room/';
 
-export const updated = '18 December 2026';
+export const updated = '19 December 2026';
 
 // What runs side by side. state: now, next or wait.
 export const lanes = [
   { id: 'daylight', title: 'Daylight', state: 'now', to: 'plan-slice', img: 'n/day-rough.jpg',
-    now: 'The first rough daylight in the game. About 3 out of 10 against the painting: the sun is right, the walls are still grey and grimy.',
-    next: 'Bright plaster, plants and gaps of sky, on the new hand-built square.' },
-  { id: 'first-ten', title: 'Your first ten minutes, on new streets', state: 'now', to: 'play', img: 'n/square-north-grey.jpg',
-    now: 'What you can play today still runs on the old city we rejected, so it is a maze. The game is moving to a new one built by hand: one straight market road, one open square, one street to the train.',
-    next: 'A first version in plain grey that you can walk. Then the graphics go on top.' },
+    now: 'About 5 out of 10 against the painting: bright plaster, warm stone, sun through cloth. Still on the old square.',
+    next: 'Put on the new hand-built square.' },
+  { id: 'first-ten', title: 'Your first ten minutes, on new streets', state: 'now', to: 'play', img: 'n/new-streets-play.jpg',
+    now: 'The game now runs on new streets built by hand, in plain colours: one straight market road, one open square, one street to the tower. A bot walks the road, sees the first scene and talks to Siu Ling. Not online yet.',
+    next: 'A roof to hook up to, then both fights, then the end of quest 2. It goes online when a bot can finish it.' },
   { id: 'taiping', title: 'Taiping Ward in grey', state: 'next', to: 'city-taiping-ward', img: 'n/taiping-day-03.jpg',
     now: 'Round 2 is in: open to the sky, in daylight, and walked both ways by a bot. It waits for its turn as quest 5.',
     next: 'The places you see first come first.' },
   { id: 'plan', title: 'How the whole city fits together', state: 'now', to: 'city', img: 'n/city-open.jpg',
     now: 'The opened city, as plain blocks. The square now gets full sun, and only the undercity is dark.',
-    next: 'Train Street and the Station built by hand.' },
+    next: 'West Market, once the first two quests play well.' },
   { id: 'mockups', title: 'Mockups, ten for each District', state: 'now', to: 'city', img: 'c/slice-dragon-vein-05-valve-floor.jpg',
     now: 'Round 1 for the six Districts of levels 1 to 6.',
     next: 'Round 2 is painted over real grey screenshots, one District at a time.' },
@@ -257,6 +257,8 @@ export const decided = [
 
 // Newest first: [day, title, text, pictures]. Append at the top, never rewrite.
 export const diary = [
+  ['19 December', 'The game runs on the new streets', 'You can see where to go: the gate, then the temple, then the stairs. 68 people live in the square and the road. In a minute of play on a Mac at phone size, no frame was slow. Still in plain colours, and not online yet.', ['n/new-streets-play.jpg', 'n/new-streets-scene.jpg']],
+  ['19 December', 'Train Street and the Station stand in grey', 'One wide street with the train line over it, and the tower the train goes through at its end.', ['n/train-street-grey.jpg', 'n/square-above-grey.jpg']],
   ['18 December', 'Jake: the first ten minutes are still the old maze', 'True. The game still ran on the old generated city while the new one was being drawn. New order: the covered road, the square, Train Street and the station are built by hand first, with one rule: you can read the way by looking.', ['n/square-north-grey.jpg', 'n/city-open.jpg']],
   ['18 December', 'First test on a real iPhone: it failed', 'A black screen, buttons showing too early, and heavy stutter. The worst stutter came from building the same graphics programs again and again; that is fixed. A proper title and loading screen is being checked.', []],
   ['18 December', 'First rough daylight in the game', 'The sun and shadows match the painting. The walls do not yet.', ['n/day-rough.jpg']],
