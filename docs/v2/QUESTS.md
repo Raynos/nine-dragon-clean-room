@@ -29,7 +29,8 @@ Read once, Ma is kind and tired. Read twice, you wince.
 - Everything is voiced: 12 words a line where we can. The main line
   stays under 120 lines, the sides under 100.
 - Each main quest teaches or stretches one way of moving, and its data
-  says which. No two in a row have the same shape.
+  says which. No two in a row have the same shape. Cutting a hanging
+  load loose is not in the game yet, so no quest here teaches it.
 - The two brothers of "One Pair of Shoes" are written with dignity: the
   joke is the quarrel, never the legs.
 - A choice shows afterwards: a changed greeting, steam on the ledge,
@@ -64,7 +65,7 @@ Read once, Ma is kind and tired. Read twice, you wince.
    the long landing and save the last strip.
 5. Taiping Ward. "412" on Mr. Ho's door, "96" on his stove. Clear the
    noodle court. Follow the fresh chalk: the last number, "19", is on a
-   child's cot.
+   child's bed.
 6. Dragon Vein. Every rat is climbing. Shut two valves, climb the
    trunks, beat the Neon Hawk.
 7. The gauge yard. Ma tests the line beside a fresh crack. She asks you

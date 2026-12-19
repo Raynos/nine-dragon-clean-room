@@ -1,0 +1,140 @@
+// The dens of the first slice, laid over the plan by name: who lives where, and at what level. Where each one
+// stands is found on the city's own ground when the hero comes near (settle), so a street may move. Dragon Gate
+// Square has none, and nobody else's foes can come there: their ground ends at their District's edge.
+import type { DistrictId } from '../city/types';
+import type { Vec } from '../core/hook';
+import { hash2, Rng, TAU } from '../core/rng';
+import type { Fight } from '../combat/fight';
+import { CityNav } from '../foes/city-nav';
+import type { KindId } from '../foes/data';
+import type { Den, DenFoe } from '../foes/dens';
+import { pathLength, type Nav } from '../foes/nav';
+import { colOf, mid, type Columns } from '../world/columns';
+import { districtOf, groundOf, pointOf, type Where } from './where';
+
+export interface DenPlan {
+  id: string; name: string; level: number;
+  /** the middle of it */
+  at: Where;
+  /** on foot */
+  foes: readonly KindId[];
+  /** up on something over it, if the city has something there */
+  perches?: readonly KindId[];
+  /** how far they stand apart from the middle (m) */
+  wide?: number;
+}
+
+const den = (at: Where, name: string, level: number, foes: readonly KindId[], perches?: readonly KindId[], wide?: number): DenPlan =>
+  ({ id: at.replace('@', ':'), at, name, level, foes, perches, wide });
+
+export const DENS: readonly DenPlan[] = [
+  // Golden Carp Boys, who sell people the way out; a first look at the Visors
+  den('through-tower-station/tower-yard', 'The toll yard', 1, ['cleaver_boy', 'cleaver_boy', 'toll_shooter']),
+  den('through-tower-station/customs-alley', 'Customs alley', 1, ['cleaver_boy', 'toll_shooter'], undefined, 5),
+  den('through-tower-station/freight-lane@0.45', 'The freight lane', 2, ['cleaver_boy', 'cleaver_boy', 'runner'], ['toll_shooter']),
+  den('through-tower-station/viaduct-lane', 'Under the viaduct', 2, ['visor_blade', 'visor_gunner']),
+  // West Market: rent day
+  den('west-market/engine-shed', 'The engine shed', 2, ['cleaver_boy', 'cleaver_boy', 'toll_shooter', 'runner']),
+  den('west-market/back-3@0.35', 'The rent collector', 2, ['red_pole'], undefined, 5),
+  den('west-market/car-breakers', 'The car breakers', 3, ['cleaver_boy', 'cleaver_boy', 'runner'], ['toll_shooter']),
+  den('west-market/tinkers-row', 'Tinkers’ Row', 3, ['cleaver_boy', 'cleaver_boy', 'cleaver_boy'], ['toll_shooter']),
+  // Eighteen Steps: the Visors and their hammers
+  den('eighteen-steps/mid-landing', 'The long landing', 3, ['visor_blade', 'visor_blade', 'visor_gunner']),
+  den('eighteen-steps/back-steps@0.6', 'The back steps', 3, ['cleaver_boy', 'cleaver_boy', 'red_pole']),
+  den('eighteen-steps/dye-vats@0.4', 'The dye vats', 3, ['visor_blade', 'visor_blade'], ['visor_gunner', 'lookout']),
+  den('eighteen-steps/steps-up@0.75', 'The top of the stairs', 4, ['visor_blade', 'visor_blade', 'visor_gunner'], ['lookout']),
+  // Taiping Ward: Painted Faces by day, jiangshi where it drips
+  den('taiping-ward/noodle-court', 'Mr. Ho’s noodle court', 4, ['painted_knife', 'painted_knife', 'rope_dart', 'lantern_smoker']),
+  den('taiping-ward/through-alley@0.5', 'The through alley', 4, ['hopper', 'hopper'], undefined, 6),
+  den('taiping-ward/laundry-lane@0.6', 'The laundry lane', 4, ['painted_knife', 'painted_knife'], ['rope_dart'], 6),
+  den('taiping-ward/dripping-row@0.45', 'Dripping Row', 5, ['hopper', 'hopper', 'hopper'], undefined, 7),
+  den('taiping-ward/pipe-mouth@0.5', 'The pipe mouth', 5, ['red_mask'], undefined, 6),
+  // Dragon Vein: everybody who wants nobody to look
+  den('dragon-vein/trunk-street@0.45', 'Trunk Street', 5, ['visor_blade', 'visor_blade', 'visor_gunner'], ['lookout']),
+  den('dragon-vein/gas-main@0.5', 'The gas main', 5, ['neon_hawk'], undefined, 6),
+  den('dragon-vein/family-ledge@0.5', 'The ledge', 5, ['painted_knife', 'painted_knife', 'lantern_smoker'], undefined, 6),
+  den('dragon-vein/condenser-row@0.5', 'The condensers', 6, ['hopper', 'hopper', 'hopper', 'lantern_smoker']),
+];
+
+/** perches: this far over the ground, and this far to the side (m) */
+const UP = [2.8, 8] as const, OUT = 15;
+/** the friend of a call comes from this far off on foot */
+const CALL = [16, 34] as const;
+
+/** Puts a den on the ground: everybody apart from each other, all on floor that joins up, the same each time. */
+export function settle(d: DenPlan, nav: Nav, cols: Columns): Den {
+  const rng = new Rng(d.id), c = groundOf(d.at, nav), wide = d.wide ?? 8, foes: DenFoe[] = [], stood: Vec[] = [];
+  const far = (p: Vec): boolean => stood.every((q) => Math.hypot(p.x - q.x, p.z - q.z) > 2.2);
+  const toward = (p: Vec): number => Math.atan2(c.x - p.x, c.z - p.z);
+  const onFoot = (kind: KindId): void => {
+    let at: Vec = c;
+    for (let n = 0; n < 60; n++) {
+      const a = rng.range(0, TAU), r = rng.range(1, wide * (0.5 + n / 60)), p = nav.nearest({ x: c.x + Math.sin(a) * r, y: c.y, z: c.z + Math.cos(a) * r }, 2.5);
+      if (!p || !far(p)) continue;
+      const way = nav.path(c, p);
+      if (way && pathLength(c, way) < wide * 2.5 && nav.path(p, c)) { at = p; break; }
+    }
+    stood.push(at);
+    foes.push({ kind, at, facing: toward(at) + rng.range(-0.6, 0.6) });
+  };
+  for (const kind of d.foes) onFoot(kind);
+  for (const kind of d.perches ?? []) {
+    const at = perch(c, cols, far, (d.id.length + foes.length) | 0);
+    if (at) { stood.push(at); foes.push({ kind, at, perch: true, facing: toward(at) }); } else onFoot(kind);
+  }
+  const floor = [c, ...foes.filter((f) => !f.perch).map((f) => f.at)], lo = (k: keyof Vec): number => Math.min(...floor.map((p) => p[k])), hi = (k: keyof Vec): number => Math.max(...floor.map((p) => p[k]));
+  return {
+    id: d.id, name: d.name, level: d.level, foes, nav, callAt: callAt(c, nav, rng),
+    box: { min: { x: lo('x') - 5, y: lo('y') - 1.5, z: lo('z') - 5 }, max: { x: hi('x') + 5, y: hi('y') + 4.5, z: hi('z') + 5 } },
+  };
+}
+
+/** a roof or a deck that looks down on the den */
+function perch(c: Vec, cols: Columns, far: (p: Vec) => boolean, seed: number): Vec | null {
+  let best: Vec | null = null, bs = -Infinity;
+  for (let i = colOf(c.x - OUT); i <= colOf(c.x + OUT); i++) for (let j = colOf(c.z - OUT); j <= colOf(c.z + OUT); j++) {
+    const x = mid(i), z = mid(j), d = Math.hypot(x - c.x, z - c.z);
+    if (d < 4 || d > OUT) continue;
+    for (const f of cols.at(i, j).floors) {
+      const up = f.y - c.y, p = { x, y: f.y, z };
+      if (up < UP[0] || up > UP[1] || Math.max(...f.corners) - Math.min(...f.corners) > 0.5 || !far(p)) continue;
+      if (![0.4, 1, 1.6, 2.2].every((h) => cols.clear(x, f.y + h, z))) continue;
+      let open = true;
+      for (let t = 0; t <= 1 && open; t += 0.08) open = cols.clear(x + (c.x - x) * t, f.y + 1.5 + (c.y + 1.2 - f.y - 1.5) * t, z + (c.z - z) * t);
+      // not the same roof each time, and rather ten metres off than five
+      const s = hash2(i, j, seed) * 4 - Math.abs(d - 9);
+      if (open && s > bs) { bs = s; best = p; }
+    }
+  }
+  return best;
+}
+/** round a corner, a short run off */
+function callAt(c: Vec, nav: Nav, rng: Rng): Vec | undefined {
+  for (let n = 0; n < 40; n++) {
+    const a = rng.range(0, TAU), r = rng.range(14, 26), p = nav.nearest({ x: c.x + Math.sin(a) * r, y: c.y + rng.range(-3, 3), z: c.z + Math.cos(a) * r }, 3), way = p && nav.path(p, c);
+    if (p && way && pathLength(p, way) > CALL[0] && pathLength(p, way) < CALL[1]) return p;
+  }
+  return undefined;
+}
+
+/** a den is put on its ground when the hero is this near: before its foes come in (FOES.spawnFrom), one a tick */
+const NEAR = 110;
+
+/** The city's dens, put on the ground as the hero comes near. Each keeps to its own District's nav. */
+export class CityDens {
+  private readonly navs = new Map<DistrictId, CityNav>();
+  private todo = DENS.map((d) => ({ d, at: pointOf(d.at) }));
+  constructor(private readonly fight: Fight, private readonly cols: Columns) {}
+  nav(id: DistrictId): CityNav {
+    let n = this.navs.get(id);
+    if (!n) this.navs.set(id, (n = CityNav.of(this.cols, id)));
+    return n;
+  }
+  tick(): void {
+    const h = this.fight.hero.pos, i = this.todo.findIndex(({ at }) => Math.hypot(at.x - h.x, at.y - h.y, at.z - h.z) < NEAR);
+    if (i >= 0) this.put(i);
+  }
+  private put(i: number): void { const [{ d }] = this.todo.splice(i, 1); this.fight.dens.add(settle(d, this.nav(districtOf(d.at)), this.cols)); }
+  /** now, wherever the hero is: a quest points at it */
+  need(id: string): void { const i = this.todo.findIndex(({ d }) => d.id === id); if (i >= 0) this.put(i); }
+}

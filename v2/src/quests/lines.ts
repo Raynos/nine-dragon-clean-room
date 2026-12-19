@@ -1,12 +1,13 @@
 // Every spoken line of the first slice's quests, in the form of audio/voices/lines.ts: [notes for the actor] are
-// not spoken. English, short, said by somebody to somebody. Who says what when is in main.ts and sides.ts beside this.
+// not spoken. They are recorded: a changed word or id makes its recording stale. English, short, said by somebody
+// to somebody. Who says what when is in main.ts and sides.ts beside this.
 // The Courier is "they" in every text. Nobody says aloud that two of the clues belong together (docs/v2/QUESTS.md).
 
 /** `voice`: for whoever invents or casts it */
 export const VOICES = {
   courier: { name: 'Courier', voice: 'Early twenties, could be anyone; low, dry and unhurried. Speaks little, means it. Light city accent.' },
-  yeung: { name: 'Old Yeung', voice: 'Late seventies, thin and gravelly, a cough in it. Slow, proud, precise about stairs. Cantonese-flavoured English.' },
-  ling: { name: 'Siu Ling', voice: 'A girl of ten, bright and quick, always half out of breath. Runs sentences together; very sure of herself.' },
+  yeung: { name: 'Old Yeung', voice: 'Late seventies, thin and gravelly, a cough in it. Slow, proud, precise about stairs. Hong Kong accented English.' },
+  ling: { name: 'Siu Ling', voice: 'A girl of about fourteen, bright, quick and cheeky, always half out of breath. Very sure of herself.' },
   ma: { name: 'Chief Engineer Ma', voice: 'Mid fifties, warm alto, calm as a good doctor. Tired underneath. Never raises her voice; pauses before hard things.' },
   seven: { name: 'Auntie Seven', voice: 'Sixties, smoky, flat and quick. Gruff on top, soft below. Says kind things as if they were complaints.' },
   pang: { name: 'Conductor Pang', voice: 'Fifties, round tenor, station-announcement diction that cracks when he is nervous. Dignified and easily alarmed.' },
@@ -21,15 +22,19 @@ export const VOICES = {
 } as const;
 export type VoiceId = keyof typeof VOICES;
 
-export interface QuestLine { who: VoiceId; lang: 'en'; kind: 'story'; text: string; takes: readonly string[] }
+export interface QuestLine {
+  who: VoiceId; lang: 'en'; kind: 'story'; text: string; takes: readonly string[];
+  /** what it is heard through. The game adds that sound; the recording is clean. Left out: nothing */
+  through?: 'speaker' | 'helmet' | 'mask';
+}
 
 /** the recordings, beside the others under ~/.cache/nine-dragon-voices */
 const two = (id: string) => [`quests/${id}__t1`, `quests/${id}__t2`] as const;
 
 export const QUEST_LINES = {
   // ---- 1. The Covered Road
-  'ma.morning': { who: 'ma', lang: 'en', kind: 'story', text: '[over a station speaker; warm, practised, a little tired] This is Chief Engineer Ma. Good morning, Dragon Gate.', takes: two('ma.morning') },
-  'ma.walk': { who: 'ma', lang: 'en', kind: 'story', text: '[over a station speaker; the same calm she always uses] The stairs are quite safe. Please walk.', takes: two('ma.walk') },
+  'ma.morning': { who: 'ma', lang: 'en', kind: 'story', text: '[over a station speaker; warm, practised, a little tired] This is Chief Engineer Ma. Good morning, Dragon Gate.', takes: two('ma.morning'), through: 'speaker' },
+  'ma.walk': { who: 'ma', lang: 'en', kind: 'story', text: '[over a station speaker; the same calm she always uses] The stairs are quite safe. Please walk.', takes: two('ma.walk'), through: 'speaker' },
   'ling.who-for': { who: 'ling', lang: 'en', kind: 'story', text: "[walking backwards, nosy] You're a courier! Who's it for?", takes: two('ling.who-for') },
   'courier.by-hand': { who: 'courier', lang: 'en', kind: 'story', text: '[plain, a job is a job] Chief Engineer Ma. By hand.', takes: two('courier.by-hand') },
   'ling.everyone': { who: 'ling', lang: 'en', kind: 'story', text: '[rolling her eyes] Everyone wants her. Auntie Seven will know.', takes: two('ling.everyone') },
@@ -90,7 +95,7 @@ export const QUEST_LINES = {
   'courier.know': { who: 'courier', lang: 'en', kind: 'story', text: "[working it out] Then we'd know.", takes: two('courier.know') },
   'ling.said': { who: 'ling', lang: 'en', kind: 'story', text: "[vindicated] That's what I said! So why are they smashing them?", takes: two('ling.said') },
   'ling.run': { who: 'ling', lang: 'en', kind: 'story', text: "[shouting, pointing down the stairs] There! Visors! They're going for the long landing. Run!", takes: two('ling.run') },
-  'visor.no-crack': { who: 'visor', lang: 'en', kind: 'story', text: '[bored, through a helmet] No glass, no crack. No crack, no problem.', takes: two('visor.no-crack') },
+  'visor.no-crack': { who: 'visor', lang: 'en', kind: 'story', text: '[bored, through a helmet] No glass, no crack. No crack, no problem.', takes: two('visor.no-crack'), through: 'helmet' },
   'courier.whole': { who: 'courier', lang: 'en', kind: 'story', text: '[out of breath, relieved] Last one. Still whole.', takes: two('courier.whole') },
   'yeung.tomorrow': { who: 'yeung', lang: 'en', kind: 'story', text: '[dignified] Good. Then tomorrow I count again.', takes: two('yeung.tomorrow') },
   'ling.well': { who: 'ling', lang: 'en', kind: 'story', text: "[hopeful] She's down in Taiping Ward. You could open your umbrella and... go?", takes: two('ling.well') },
@@ -106,11 +111,11 @@ export const QUEST_LINES = {
   'ho.pot': { who: 'ho', lang: 'en', kind: 'story', text: '[simple pride] My father lit that pot. No.', takes: two('ho.pot') },
   'courier.where': { who: 'courier', lang: 'en', kind: 'story', text: '[practical] Where would you go?', takes: two('courier.where') },
   'ho.up': { who: 'ho', lang: 'en', kind: 'story', text: '[a short laugh] They said, up. With what money?', takes: two('ho.up') },
-  'mask.closed': { who: 'mask', lang: 'en', kind: 'story', text: '[soft, theatrical, behind a mask] This kitchen is closed. So is this street.', takes: two('mask.closed') },
+  'mask.closed': { who: 'mask', lang: 'en', kind: 'story', text: '[soft, theatrical, behind a mask] This kitchen is closed. So is this street.', takes: two('mask.closed'), through: 'mask' },
   'ho.eat': { who: 'ho', lang: 'en', kind: 'story', text: '[putting a bowl in your hands] Eat. No, eat. Fighting is not food.', takes: two('ho.eat') },
   'ho.boots': { who: 'ho', lang: 'en', kind: 'story', text: '[pointing with the ladle] Engineer Ma? Went down the Vein. Big boots, small lamp.', takes: two('ho.boots') },
   'ho.heavy': { who: 'ho', lang: 'en', kind: 'story', text: '[joking, not quite joking] If you meet whoever did my door... ask them. Am I heavy?', takes: two('ho.heavy') },
-  'courier.cot': { who: 'courier', lang: 'en', kind: 'story', text: "[reading chalk off a wall, slowly] Nineteen. [a beat] That's a cot.", takes: two('courier.cot') },
+  'courier.cot': { who: 'courier', lang: 'en', kind: 'story', text: "[reading chalk off a wall, slowly] Nineteen. [a beat, quieter] That's a child's bed.", takes: two('courier.cot') },
 
   // ---- 6. Rats Go Up
   'chow.rats': { who: 'chow', lang: 'en', kind: 'story', text: '[staring upward, cap pushed back] See that? Every rat in the Vein. Going up.', takes: two('chow.rats') },
@@ -124,7 +129,7 @@ export const QUEST_LINES = {
   'chow.two': { who: 'chow', lang: 'en', kind: 'story', text: "[shouting, relieved] That's two! She's holding!", takes: two('chow.two') },
   'chow.man': { who: 'chow', lang: 'en', kind: 'story', text: "[sharp] Hey. Somebody's up on the gas main, breaking her glass.", takes: two('chow.man') },
   'chow.climb': { who: 'chow', lang: 'en', kind: 'story', text: '[urgent] Climb the trunks! The rats do!', takes: two('chow.climb') },
-  'hawk.nothing': { who: 'hawk', lang: 'en', kind: 'story', text: '[cool, amplified] Nothing is wrong up here. Walk away.', takes: two('hawk.nothing') },
+  'hawk.nothing': { who: 'hawk', lang: 'en', kind: 'story', text: '[cool, amplified] Nothing is wrong up here. Walk away.', takes: two('hawk.nothing'), through: 'helmet' },
   'hawk.paid': { who: 'hawk', lang: 'en', kind: 'story', text: "[helmet cracked, winded, younger than you thought] I'm paid by the crack. Nobody said what they were.", takes: two('hawk.paid') },
   'chow.rat': { who: 'chow', lang: 'en', kind: 'story', text: "[grinning] You climb like a rat. Today that's praise.", takes: two('chow.rat') },
 
@@ -150,7 +155,7 @@ export const QUEST_LINES = {
   'seven.less': { who: 'seven', lang: 'en', kind: 'story', text: '[gruff, pleased] You again. Sit. You look less like weather.', takes: two('seven.less') },
   'courier.throat': { who: 'courier', lang: 'en', kind: 'story', text: '[very quiet, following the line down] It points down the Throat.', takes: two('courier.throat') },
   'seven.doesnt-stop': { who: 'seven', lang: 'en', kind: 'story', text: "[cups sliding all at once; afraid for the first time] It isn't stopping.", takes: two('seven.doesnt-stop') },
-  'ma.please': { who: 'ma', lang: 'en', kind: 'story', text: '[over a station speaker, the old recording; it cuts off mid-word] The stairs are quite safe. Please w...', takes: two('ma.please') },
+  'ma.please': { who: 'ma', lang: 'en', kind: 'story', text: '[over a station speaker, the old recording; it cuts off mid-word] The stairs are quite safe. Please w...', takes: two('ma.please'), through: 'speaker' },
   'pang.people': { who: 'pang', lang: 'en', kind: 'story', text: '[cap off, hoarse] There are people in that lift. [louder] There are people in that lift!', takes: two('pang.people') },
   'ling.right': { who: 'ling', lang: 'en', kind: 'story', text: "[not joking for once] Grandpa's stairs. He was right, wasn't he?", takes: two('ling.right') },
   'yeung.wrong': { who: 'yeung', lang: 'en', kind: 'story', text: '[tired] I would have liked to be wrong.', takes: two('yeung.wrong') },
