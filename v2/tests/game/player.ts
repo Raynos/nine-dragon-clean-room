@@ -94,6 +94,7 @@ export class Player {
   private still = 0;
   private best = Infinity;
   private air = 0;
+  private stray = 0;
   private n = 0;
 
   constructor(readonly game: Game, readonly city: Town, seed: string | number = 1) {
@@ -209,7 +210,8 @@ export class Player {
       const a = GROUND.under(h.x, h.y + 0.3, h.z), b = GROUND.under(to.x, to.y + 0.4, to.z);
       if (a === b) { const d = Math.hypot(to.x - h.x, to.z - h.z) || 1; return this.stick((to.x - h.x) / d, (to.z - h.z) / d, 0.6); }
       const legs = a === null || b === null ? null : this.guide.path(a, b);
-      if (!legs) { if (this.n % 60 === 0) this.lost(`no way to ${at(to)}`); return; }
+      // between two squares of the graph: a few steps some way or other, and look again
+      if (!legs) { if (this.n % 60 === 0) { this.lost(`no way to ${at(to)}`); this.stray = this.rng.next() * Math.PI * 2; } return this.stick(Math.sin(this.stray), Math.cos(this.stray), 0.4); }
       this.legs = legs; this.goal = { ...to }; this.from = a!; this.y0 = h.y; this.still = 0; this.best = Infinity;
     }
     const l = this.legs[0];
