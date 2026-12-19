@@ -10,8 +10,8 @@ export const lanes = [
     now: 'About 5 out of 10 against the painting: bright plaster, warm stone, sun through cloth. Still on the old square.',
     next: 'Put on the new hand-built square.' },
   { id: 'first-ten', title: 'Your first ten minutes, on new streets', state: 'now', to: 'play', img: 'n/new-streets-play.jpg',
-    now: 'The game now runs on new streets built by hand, in plain colours: one straight market road, one open square, one street to the tower. A bot walks the road, sees the first scene and talks to Siu Ling. Not online yet.',
-    next: 'A roof to hook up to, then both fights, then the end of quest 2. It goes online when a bot can finish it.' },
+    now: 'The game now runs on new streets built by hand, in plain colours: one straight market road, one open square, one street to the tower. It is online. A bot plays quests 1 and 2 from start to end.',
+    next: 'Real materials and daylight on these streets, a fuller square, and action on the way.' },
   { id: 'taiping', title: 'Taiping Ward in grey', state: 'next', to: 'city-taiping-ward', img: 'n/taiping-day-03.jpg',
     now: 'Round 2 is in: open to the sky, in daylight, and walked both ways by a bot. It waits for its turn as quest 5.',
     next: 'The places you see first come first.' },
@@ -153,10 +153,10 @@ export const upper = [
 ];
 
 export const play = {
-  main: [SITE + 'play/?city=1&new=1', 'Play the first ten minutes', 'Still the old dark city, which is being replaced. Wait for the new streets unless you want to see the change. Enemies and shopkeepers are plain capsules.'],
+  main: [SITE + 'play/?city=1&new=1', 'Play the first ten minutes', 'The new streets, in plain colours: market road, square, Train Street, tower. Quests 1 and 2, then it stops and says so. Enemies are still plain capsules.'],
   more: [
     [SITE + 'play/?city=1', 'Go on where you stopped', 'It saves by itself.'],
-    [SITE + 'play/?city=1&dress=1&at=dragon-gate-square&yaw=180', 'Walk the square with graphics', 'The Courier, rain, neon and the temple.'],
+    [SITE + 'play/?city=1&dress=1&at=dragon-gate-square&yaw=180', 'Walk the old dark square with graphics', 'The look before daylight. It will be replaced.'],
     [SITE + 'play/?scene=dont-go', 'Watch the first scene in the game', 'Turn the sound on.'],
     [SITE + 'play/?arena=1', 'Fight in the grey arena', 'Thirteen kinds of foe and three weapons.'],
     [SITE + 'play/?course=1', 'Try the movement course', 'Run, double jump, glide and hook.'],
@@ -257,6 +257,7 @@ export const decided = [
 
 // Newest first: [day, title, text, pictures]. Append at the top, never rewrite.
 export const diary = [
+  ['19 December', 'The new streets are online', 'Quests 1 and 2, from the market road to the tower, in plain colours. On the iPhone simulator it held 30 frames a second. No person has played it yet. The old maze is gone from the game.', ['n/first-ten-bot.jpg', 'n/iphone-new-streets.jpg']],
   ['19 December', 'The game runs on the new streets', 'You can see where to go: the gate, then the temple, then the stairs. 68 people live in the square and the road. In a minute of play on a Mac at phone size, no frame was slow. Still in plain colours, and not online yet.', ['n/new-streets-play.jpg', 'n/new-streets-scene.jpg']],
   ['19 December', 'Train Street and the Station stand in grey', 'One wide street with the train line over it, and the tower the train goes through at its end.', ['n/train-street-grey.jpg', 'n/square-above-grey.jpg']],
   ['18 December', 'Jake: the first ten minutes are still the old maze', 'True. The game still ran on the old generated city while the new one was being drawn. New order: the covered road, the square, Train Street and the station are built by hand first, with one rule: you can read the way by looking.', ['n/square-north-grey.jpg', 'n/city-open.jpg']],
