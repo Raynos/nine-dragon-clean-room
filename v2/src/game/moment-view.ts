@@ -77,10 +77,12 @@ export class MomentView {
     b.updateMatrixWorld(true);
   }
   draw(dt: number, hero: { pos: THREE.Vector3Like; facing: number }): void {
-    const { g, body, parcel } = this, him = g.moments.cast.find((a) => a.who === 'magpie'), hers = g.moments.carrying;
+    const { g, body, parcel } = this, him = g.moments.cast.find((a) => a.who === 'magpie'), hers = g.moments.carrying, porter = g.moments.cast.find((a) => a.who === 'porter' && a.holds);
     this.t += dt;
     this.all.visible = !!him;
-    parcel.visible = hers || !!him?.holds;
+    parcel.visible = hers || !!him?.holds || !!porter;
+    // (in both his arms: town/jobs.ts holds them out for it)
+    if (porter) { const { pos: p, facing } = porter, s = Math.sin(facing), c = Math.cos(facing); parcel.position.set(p.x + s * 0.38, p.y + 1.08, p.z + c * 0.38); parcel.rotation.y = facing + Math.PI / 2; }
     if (him) {
       const { pos: p, facing, pace } = him, s = Math.sin(facing), c = Math.cos(facing), rise = dt > 0 ? clamp((p.y - this.was) / dt, -12, 12) : 0;
       this.was = p.y;
