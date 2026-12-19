@@ -15,7 +15,8 @@ const HINTS: readonly Hint[] = [
   { id: 'aboard', touch: 'Stand still. The train goes by itself', keys: 'Stand still. The train goes by itself', when: (g) => goal(g) === 'ride' && g.riding && !g.atStop, done: (_, s) => s.carried, most: 10 },
   { id: 'out', touch: 'This is your stop. Step out', keys: 'This is your stop. Step out', when: (g) => g.atStop && goal(g) !== 'ride', done: () => false },
   { id: 'doors', touch: 'Wait here. Step in when the doors open', keys: 'Wait here. Step in when the doors open', when: (g) => goal(g) === 'ride' && !g.riding && (g.target()?.left ?? 99) < 12, done: (_, s) => s.carried },
-  { id: 'walk', touch: 'Left thumb walks, right thumb looks. Follow the yellow mark', keys: 'Click, then W A S D to walk and the mouse to look. Follow the yellow mark', when: () => true, done: (_, s) => s.walked > 12 },
+  { id: 'walk', touch: 'Left thumb walks, right thumb looks. Follow the yellow mark', keys: 'Click, then W A S D to walk and the mouse to look. Follow the yellow mark', when: (g) => g.target() !== null, done: (_, s) => s.walked > 12 },
+  { id: 'walk-about', touch: 'Left thumb walks, right thumb looks', keys: 'Click, then W A S D to walk and the mouse to look', when: (g) => g.over, done: (_, s) => s.walked > 12 },
   { id: 'run', touch: 'Push the left thumb right out to run', keys: 'Tap and hold Shift to run', when: (g, s) => s.walked > 25 && !g.fight.fighting, done: (_, s) => s.sprinted > 1, most: 9 },
 ];
 

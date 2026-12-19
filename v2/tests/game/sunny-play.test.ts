@@ -1,9 +1,10 @@
 // Quests 1 and 2 on the hand-built ground, from a fresh start to the last quest there is, by somebody who knows only
 // what the screen shows (game/stranger.ts). The first ten minutes' gate on this ground; docs/v2/FIRST-TEN.md has the beats.
 import { describe, expect, it } from 'vitest';
-import { Ways } from '../../src/game/way';
 import { lengthOf, wordsOf } from '../../src/audio/voices/files';
+import { pathLength } from '../../src/foes/nav';
 import { dontGo } from '../../src/game/scenes';
+import { Ways } from '../../src/game/way';
 import { floorUnder } from '../../src/scene/player';
 import { Score } from '../../src/scene/score';
 import { beginSunny } from './sunny';
@@ -56,6 +57,20 @@ describe('the first two quests on hand-built ground', () => {
         was = { ...p };
       }
     }
+    expect(bad).toEqual([]);
+  }, 60_000);
+
+  it('have a marker that shows the near way down from the roofs the hook leads to', async () => {
+    const s = await beginSunny(1), { phys } = s.game.fight, { nav } = s.game, goal = s.game.folk.of('seven').pos, bad: string[] = [];
+    let asked = 0;
+    for (let x = 61; x <= 81; x += 2) for (let z = -52; z <= -45; z += 1) {
+      const y = 290 - (phys.cast(x, 290, z, 0, -1, 0, 40)?.t ?? 40);
+      if (y < 265.5 || y > 271 || !nav.nearest({ x, y, z }, 1.5)) continue;
+      asked++;
+      const p = { x, y, z }, to = new Ways().to(p, goal, nav), way = nav.path(p, goal)!, off = Math.hypot(to.at.x - x, to.at.z - z);
+      if (to.left > pathLength(p, way) + 4 || to.at.y > y + 1 || off > 25 || (y > 269 && !to.stairs)) bad.push(`${x} ${y.toFixed(1)} ${z}: ${to.left.toFixed(0)} m by ${to.at.x.toFixed(0)} ${to.at.y.toFixed(0)} ${to.at.z.toFixed(0)}, the way is ${pathLength(p, way).toFixed(0)} m`);
+    }
+    expect(asked).toBeGreaterThan(30);
     expect(bad).toEqual([]);
   }, 60_000);
 

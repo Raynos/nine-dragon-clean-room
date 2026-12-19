@@ -4,6 +4,7 @@ import * as THREE from 'three/webgpu';
 import { float, fract, positionWorld, step } from 'three/tsl';
 import type { SpringCamera } from '../actors/camera';
 import { clamp, TAU } from '../core/rng';
+import { KIND_IDS, KINDS } from '../foes/data';
 import type { Foe } from '../foes/foe';
 import { tellProgress } from '../foes/foe';
 import type { Arena } from './arena';
@@ -138,7 +139,7 @@ export class FightView {
     this.sparks.push({ mesh, left: secs });
   }
 
-  private body(f: Foe): Body {
+  private body(f: Pick<Foe, 'kind' | 'rare'>): Body {
     const k = f.kind, group = new THREE.Group(), lean = new THREE.Group();
     const skin = new THREE.MeshStandardNodeMaterial({ color: k.tint, roughness: 0.65, emissive: WARN, emissiveIntensity: 0 });
     const dark = new THREE.MeshStandardNodeMaterial({ color: 0x1b1d22, roughness: 0.5 });
@@ -162,6 +163,18 @@ export class FightView {
     group.add(lean, bar, jade, mark);
     this.scene.add(group);
     return { group, lean, skin, arm, bar, fill, paper, jade, bang: mark };
+  }
+
+  /** one of everything a fight may draw, for the warm-up behind the title (game/warm.ts) */
+  stock(): THREE.Group {
+    const all = new THREE.Group(), put = (g: THREE.BufferGeometry, ...ms: THREE.Material[]): void => { for (const m of ms) all.add(new THREE.Mesh(g, m)); };
+    for (const kind of KIND_IDS.map((id) => KINDS[id])) { const b = this.body({ kind, rare: false }); this.scene.remove(b.group); all.add(b.group); }
+    const rim = edge([[0, 0], [1, 0], [1, 1], [0, 1]], 0.1);
+    put(this.unit, this.faint, this.full, this.striped, this.filled, this.bolt, this.foeShot, glow(BOLT, 0.95));
+    put(this.shape(0, 1, 360), this.striped, this.filled, this.bladeSkin);
+    put(rim, this.dark, this.light); put(rim.toNonIndexed(), this.dark, this.light);
+    put(new THREE.SphereGeometry(1, 24, 16), this.smoke);
+    return all;
   }
 
   private drawFoe(f: Foe, b: Body, dt: number): void {
