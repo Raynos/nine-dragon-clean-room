@@ -2,10 +2,11 @@
 //   node docs/v2/stack-plan.check.mjs          faults, then the tables of STACK-PLAN.md
 // How: the city is a solid block of 1 m cells, and every street, room and stair is cut out of it. Then it is walked cell by
 // cell (no step over 1 m), looked through (from the eye to each landmark) and lit (a ray from every metre of floor to the sun).
-// Faults: two places in one space; a place nobody can walk to; a camp with one way in; a landmark or a view that is hidden; a
+// Faults: an open drop of more than 25 m, or one that lands where no way up is in sight; a canyon whose two ends are seen at once;
+// two places in one space; a place nobody can walk to; a camp with one way in; a landmark or a view that is hidden; a
 // sun's cut that goes through somebody's floor and is not named a grating; a slope over 32 degrees; a train's leg over 15 s.
 import { readFileSync, writeFileSync } from 'node:fs';
-import { AIR, CITY, FRAME, JOINS, LEAPS, LEGS, LOOK_UP, MARGIN, MISSIONS, PLACES, POCKETS, RAIL, ROOMS, SHOTS, SPOTS, START, VIEWS, WAYS, WELL } from './stack-plan.data.mjs';
+import { AIR, CANYON, CITY, COURTS, FRAME, HOMES, JOINS, LEAPS, LEGS, LOOK_UP, MARGIN, MISSIONS, PLACES, POCKETS, RAIL, ROOMS, SHOTS, SPOTS, START, VIEWS, WAYS } from './stack-plan.data.mjs';
 
 const rad = Math.PI / 180, { box } = FRAME;
 export const SUN = (() => { const a = (FRAME.sunBearing - FRAME.xBearing) * rad, c = Math.cos(FRAME.sunUp * rad); return [Math.cos(a) * c, Math.sin(FRAME.sunUp * rad), Math.sin(a) * c]; })();
@@ -35,13 +36,17 @@ const SKY = 56;
 export const isSolid = (x, y, z) => { if (y >= Y1) return 0; const i = at(x, y, z); return i < 0 ? (y >= SKY ? 0 : 1) : solid[i]; };
 const each = ({ x0, x1, z0, z1 }, f) => { for (let x = Math.floor(x0) + 0.5; x < x1; x++) for (let z = Math.floor(z0) + 0.5; z < z1; z++) if (x > x0 && z > z0) f(x, z); };
 for (let x = X0 + 0.5; x < X1; x++) for (let z = Z0 + 0.5; z < Z1; z++) { const n = Math.sin(Math.floor(x / 9) * 12.99 + Math.floor(z / 9) * 78.2) * 43758.5, top = FRAME.city[0] + (n - Math.floor(n)) * (FRAME.city[1] - FRAME.city[0]); for (let y = Math.ceil(top); y < Y1; y++) set(x, y, z, 0); }
-each({ x0: WELL.x[0], x1: WELL.x[1], z0: WELL.z[0], z1: WELL.z[1] }, (x, z) => { for (let y = WELL.y; y < Y1; y++) set(x, y + 0.5, z, 0); });
+const inCanyon = (x, z) => CANYON.reaches.some(([, x0, x1, z0, z1]) => x > x0 && x < x1 && z > z0 && z < z1);
+for (const [, x0, x1, z0, z1] of CANYON.reaches) each({ x0, x1, z0, z1 }, (x, z) => { for (let y = CANYON.floor; y < Y1; y++) set(x, y + 0.5, z, 0); });
+for (const [, x0, x1, y0, y1, z0, z1] of HOMES) each({ x0, x1, z0, z1 }, (x, z) => { for (let y = y0; y < y1; y++) set(x, y + 0.5, z, 1); });
 const cells = []; // { v, x, z, y }
 for (const v of ALL) each(v.rect, (x, z) => {
   const y = v.floor(x, z); cells.push({ v, x, z, y });
   for (let k = Math.round(y); k < y + v.h; k++) set(x, k + 0.5, z, 0);
 });
 for (const [, x0, x1, y0, y1, z0, z1] of AIR) each({ x0, x1, z0, z1 }, (x, z) => { for (let y = y0; y < y1; y++) set(x, y + 0.5, z, 0); });
+// (what crosses the canyon is a slab a metre thick)
+for (const c of cells) if (inCanyon(c.x, c.z)) set(c.x, Math.round(c.y) - 0.5, c.z, 1);
 const skies = ALL.filter((v) => v.sky || v.roof);
 for (const v of skies) {
   const [mx, , mz] = v.mid, wide = v.roof || v.sky === 1 ? 999 : v.sky / 2;
@@ -90,6 +95,20 @@ for (const r of CAMPS) {
   if (r.kind === 'hall' && Math.max(r.rect.x1 - r.rect.x0, r.rect.z1 - r.rect.z0) < 25) fault(`${r.id} ${r.name} is under 25 m`);
 }
 
+// ---------------------------------------------------------------- the canyon: its width, its bends, and how far one can fall
+for (const [name, x0, x1, z0, z1] of CANYON.reaches) { const w = Math.min(x1 - x0, z1 - z0); if (w < 14 || w > 22) fault(`the ${name} is ${w} m wide`); }
+/** the falls: from every floor over an edge, up to 4 m out, straight down to the next thing */
+export const FALLS = new Map(); export let DEEPEST = { d: 0 };
+for (const c of cells) for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) for (let k = 1; k <= 4; k++) {
+  const x = c.x + dx * k, z = c.z + dz * k, y = Math.round(c.y), here = overAt.map.get(key(x, z)) ?? [];
+  if (here.some((n) => Math.abs(n.y - c.y) <= 1.01) || isSolid(x, y + 0.5, z) || isSolid(x, y + 1.5, z)) break;
+  let d = 0; while (y - d - 1 >= Y0 && !isSolid(x, y - d - 0.5, z)) d++;
+  if (/^[pqP]\d/.test(c.v.id)) break; // (the kite scaffold is netted on both sides)
+  if (d > DEEPEST.d) DEEPEST = { d, from: c.v.id, x, z, y };
+  if (d > CANYON.fall) fault(`off ${c.v.id} ${c.v.name} one falls ${d} m at ${x}, ${z}`);
+  if (d > 3) { const on = here.filter((n) => Math.abs(n.y - (y - d)) < 1.6).sort((a, b) => b.y - a.y)[0]; if (on) { const l = FALLS.get(on.v) ?? FALLS.set(on.v, []).get(on.v); l.push([c.v.id, d, on]); } else fault(`off ${c.v.id} ${c.v.name} one falls ${d} m at ${x}, ${z} on to nothing one can walk on`); }
+}
+
 // ---------------------------------------------------------------- the train
 const length = RAIL.line.slice(1).map((p, i) => Math.hypot(p[0] - RAIL.line[i][0], p[1] - RAIL.line[i][1], p[2] - RAIL.line[i][2]));
 const alongRail = (x, z) => { let s = 0; for (let i = 0; i < length.length; i++) { const [a, b] = [RAIL.line[i], RAIL.line[i + 1]], l = Math.hypot(b[0] - a[0], b[2] - a[2]), t = ((x - a[0]) * (b[0] - a[0]) + (z - a[2]) * (b[2] - a[2])) / l; if (t >= -0.1 && t <= l + 0.1 && Math.hypot(a[0] + ((b[0] - a[0]) * t) / l - x, a[2] + ((b[2] - a[2]) * t) / l - z) < 0.2) return s + (t / l) * length[i]; s += length[i]; } throw new Error(`no such stop ${x}, ${z}`); };
@@ -119,6 +138,9 @@ for (const v of [...LEGS, ...ROOMS]) for (const c of v.cuts ?? []) {
 export const LIT = (x, y, z) => beam(x, y, z, (a, b, c) => !isSolid(a, b, c));
 for (const v of [...LEGS, ...ROOMS]) { let n = 0, lit = 0; each(v.rect, (x, z) => { n++; if (LIT(x, v.floor(x, z) + 1.1, z)) lit++; }); v.lit = lit / n; }
 
+/** the slots as numbers for the look kit and the light check */
+export const SUNS = CUTS.map((c) => { const r1 = (n) => Math.round(n * 10) / 10, at = (y) => [r1(c.cx + ((y - c.y) / SUN[1]) * SUN[0]), r1(y), r1(c.cz + ((y - c.y) / SUN[1]) * SUN[2])]; if (Math.min(c.lx, c.lz) < 4) fault(`the sun's slot for ${c.v.id} is ${Math.min(c.lx, c.lz)} m wide`); return { for: c.v.id, name: c.v.name, width: Math.min(c.lx, c.lz), size: [c.lx, c.lz], patch: [r1(c.cx), r1(c.y), r1(c.cz)], mouth: at(Math.min(45, c.y + c.v.h)), sky: at(45), grating: c.grate }; });
+
 // ---------------------------------------------------------------- looking
 const sees = (p, q) => { const d = Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2]), n = Math.ceil(d / 0.3); for (let i = 1; i < n; i++) { const k = i / n, x = p[0] + (q[0] - p[0]) * k, y = p[1] + (q[1] - p[1]) * k, z = p[2] + (q[2] - p[2]) * k; if (d * (1 - k) > 2.5 && isSolid(x, y, z)) return `${x.toFixed(0)}, ${y.toFixed(0)}, ${z.toFixed(0)}`; } return null; };
 for (const v of LEGS) {
@@ -127,6 +149,16 @@ for (const v of LEGS) {
   if (hid) fault(`${v.id} ${v.name}: ${v.mark[0]} is hidden at ${hid}`);
 }
 for (const [id, what, p, q] of VIEWS) { const hid = sees([p[0], p[1] + 1.6, p[2]], q); if (hid) fault(`from ${id} one does not see ${what}: hidden at ${hid}`); }
+
+// ---- one never sees both ends of the canyon, and wherever one lands a way up is in sight
+{ const l = CANYON.line, end = [l[0], l[l.length - 1]]; for (let y = CANYON.floor + 3; y < 20; y += 4) for (let i = 1; i < l.length; i++) for (let k = 0; k <= 1; k += 0.05) { const p = [l[i - 1][0] + (l[i][0] - l[i - 1][0]) * k, y, l[i - 1][1] + (l[i][1] - l[i - 1][1]) * k]; if (end.every(([x, z]) => !sees(p, [x, y, z]))) fault(`from ${p.map((n) => n.toFixed(0))} one sees both ends of the canyon`); } }
+const climbs = ALL.filter((v) => v.steep > 5).map((v) => { const up = v.b[1] > v.a[1], [lo, hi] = up ? [v.a, v.b] : [v.b, v.a]; return { v, lo, hi }; });
+export const LANDINGS = [...FALLS].map(([v, l]) => {
+  const p = l.sort((a, b) => b[1] - a[1])[0][2], eye = [p.x, p.y + 1.7, p.z];
+  const got = climbs.filter((c) => c.hi[1] > p.y + 2 && c.lo[1] < p.y + 6).map((c) => ({ c, d: Math.hypot(c.lo[0] - p.x, c.lo[2] - p.z) })).filter((g) => g.d < 60 && (g.c.v === v || [0, 0.3, 0.6, 0.9].some((k) => !sees(eye, g.c.lo.map((n, i) => n + (g.c.hi[i] - n) * k + (i === 1 ? 1.5 : 0)))))).sort((a, b) => a.d - b.d)[0];
+  if (!got) fault(`one can fall on ${v.id} ${v.name} at ${p.x}, ${p.z} and sees no way up`);
+  return { v, deep: l[0][1], from: [...new Set(l.map((q) => q[0]))], up: got?.c.v, d: got?.d };
+});
 
 // ---- the paintings: the hero stands on that floor, sees what it shows, and there is room for the camera behind him
 for (const [paint, id, p, q] of SHOTS) {
@@ -148,18 +180,19 @@ export const WALKS = MISSIONS.map(([name, place, path, o]) => {
   return { name, place, path, d, walk, fight, talk: o.talk, total: walk + fight + o.talk };
 });
 export function walkTo(a, b) { const m = (walkTo.map ??= new Map()), A = byId.get(a), B = byId.get(b); if (!A || !B) throw new Error(`no such place: ${a} or ${b}`); if (!m.has(a)) m.set(a, reach(A)); let best = Infinity, q = null; for (const c of cells) if (c.v === B) { const d = Math.hypot(c.x - B.mid[0], c.z - B.mid[2]); if (d < best && m.get(a).has(c)) { best = d; q = c; } } if (!q) { fault(`no way on foot from ${a} to ${b}`); return 0; } return m.get(a).get(q); }
-export const LAPS = Object.keys(PLACES).filter((p) => p !== 'roofs').map((place) => {
+export const LAPS = Object.keys(PLACES).filter((p) => p !== 'roofs' && p !== 'bridges').map((place) => {
   const c = ROOMS.filter((r) => r.place === place && r.kind === 'camp').map((r) => r.id), e = ROOMS.find((r) => r.place === place && r.kind === 'elite').id, d = walkTo(c[0], c[1]) + walkTo(c[1], c[2]) + walkTo(c[2], c[0]);
   return { place, d, lap: d / RUN + 3 * 40, elite: walkTo(c[0], e) };
 });
 
 // ---- the purse of triangles, in thousands: the most that may be drawn on a phone from any spot of a leg
-// People are measured (a fight with the Courier, two story people, ten passers-by near and thirty far: 200). The street's rates are a purse to build
-// to, not a measure: for each 10 m of one side 9 for the lowest 8 m with its shops, stalls and signs, and 3 for each 8 m over that.
-const RATE = { people: 200, low: 9, high: 3, bridge: 12, mark: 25, well: 110, train: 60, rooms: 25, mirror: 0.25 }, ALONG = { S1: 'S2', S2: 'S4', S3: 'S2', S4: 'T1', S5: 'S3', T1: 'T2', T2: 'T3', T3: 'T4', T4: 'S4', K1: 'K2', K2: 'K3', K3: 'K4', K4: 'K3', K5: 'E1', E1: 'E2', E2: 'E3', E3: 'E4', E4: 'E5', E5: 'W1', W1: 'W2', W2: 'W3', W3: 'V1', V1: 'V2', V2: 'V3', V3: 'V5', V4: 'V5', V5: 'V4' };
-const TRAIN = new Set(['S2', 'S3', 'S4', 'T1', 'T4', 'K1', 'E1']), WELLSIDE = new Set(['S2', 'S4', 'T1', 'K2', 'K3', 'E5', 'W1', 'W3', 'V1', 'V3', 'V4', 'V5']);
-const street = (v) => ((v.long * 2) / 10) * (RATE.low + RATE.high * Math.ceil(Math.max(0, (v.sky || v.roof ? 24 : v.h) - 8) / 8)) + RATE.bridge * (v.over?.length ?? 0) + RATE.mark;
-export const PURSE = LEGS.map((v) => { const own = street(v), next = street(byId.get(ALONG[v.id])), far = (WELLSIDE.has(v.id) ? RATE.well : v.sky || v.roof ? 60 : 0) + (TRAIN.has(v.id) ? RATE.train : 0) + RATE.rooms, mirror = RATE.mirror * (own + RATE.people); return { id: v.id, name: v.name, people: RATE.people, street: own, next, far, mirror, all: own + next + far + mirror + RATE.people }; });
+// People are measured (a fight with the Courier, two story people, ten passers-by near and thirty far: 200), and so is the street, on the canyon stand
+// in the game at a phone's size: 15 for each 10 m of one wall with its first 30 m, the wet floor's mirror counted in, and 1 for each 10 m over that. The
+// lowest 8 m alone are 7 of it. A bridge with homes is 3. `canyon`: 80 m of both walls seen from a rail, without the shops' rooms.
+const RATE = { people: 200, low: 7, high: 8, over: 1, bridge: 3, mark: 12, canyon: 120, train: 60, rooms: 25, mirror: 0.25 }, ALONG = { S1: 'S2', S2: 'S4', S3: 'S2', S4: 'T1', S5: 'S3', T1: 'T2', T2: 'T3', T3: 'T4', T4: 'S4', K1: 'K2', K2: 'K3', K3: 'K4', K4: 'K3', K5: 'E1', E1: 'E2', E2: 'E3', E3: 'E4', E4: 'E5', E5: 'W1', W1: 'W2', W2: 'W3', W3: 'V1', V1: 'V2', V2: 'V3', V3: 'V5', V4: 'V5', V5: 'V4' };
+const TRAIN = new Set(['S2', 'S3', 'S4', 'T1', 'T4', 'K1', 'E1']), BESIDE = new Set(['S2', 'S4', 'T1', 'T2', 'K2', 'K3', 'E3', 'E5', 'W1', 'W3', 'V1', 'V3', 'V4', 'V5']);
+const street = (v) => { const h = v.sky || v.roof ? 45 : v.h; return ((v.long * 2) / 10) * (RATE.low + RATE.high * Math.min(1, Math.max(0, h - 8) / 22) + RATE.over * Math.max(0, (h - 30) / 10)) + RATE.bridge * (v.over?.length ?? 0) + RATE.mark; };
+export const PURSE = LEGS.map((v) => { const own = street(v), next = street(byId.get(ALONG[v.id])), far = (BESIDE.has(v.id) ? RATE.canyon : v.sky || v.roof ? 60 : 0) + (TRAIN.has(v.id) ? RATE.train : 0) + RATE.rooms, mirror = RATE.mirror * RATE.people; return { id: v.id, name: v.name, people: RATE.people, street: own, next, far, mirror, all: own + next + far + mirror + RATE.people }; });
 for (const t of PURSE) if (t.all > 1000) fault(`${t.id} may draw ${t.all.toFixed(0)} thousand triangles`);
 
 // ---- minutes of play in each place: the story once, what lies beside it once, and an evening of it
@@ -170,11 +203,15 @@ export const PLAY = LAPS.map((l) => {
 });
 
 // ---------------------------------------------------------------- the whole city
+// (worked in the slice's own axes: the city's boxes are moved by FRAME.offset, and moved back where they are written down)
+export const OFF = FRAME.offset, inSlice = ([a, b, c, d, e, f]) => [a - OFF[0], b - OFF[0], c, d, e - OFF[1], f - OFF[1]], inCity = ([a, b, c, d, e, f]) => [a + OFF[0], b + OFF[0], c, d, e + OFF[1], f + OFF[1]];
+for (const c of CITY) if (c.box) c.box = inSlice(c.box);
+for (const p of POCKETS) p[3] = inSlice(p[3]);
 for (const c of CITY) if (!c.box) { const v = ALL.filter((k) => k.place === c.id), lo = (f) => Math.min(...v.map(f)), hi = (f) => Math.max(...v.map(f)), ys = cells.filter((k) => k.v.place === c.id).map((k) => k.y).sort((a, b) => a - b); c.box = [lo((k) => k.rect.x0), hi((k) => k.rect.x1), START + ys[0], START + ys[ys.length - 1] + 8, lo((k) => k.rect.z0), hi((k) => k.rect.z1)]; c.middle = START + ys[ys.length >> 1]; c.walk = ys.length; c.slice = true; } else c.middle = (c.box[2] * 2 + c.box[3]) / 3;
 for (const c of CITY) { const [x0, x1, , , z0, z1] = c.box; c.ground = (x1 - x0) * (z1 - z0); c.camps = c.slice ? ROOMS.filter((r) => r.place === c.id && r.kind === 'camp').length : 3; }
 const city = new Map(CITY.map((c) => [c.id, c])), others = CITY.filter((c) => !c.slice), hull = [box.x[0], box.x[1], START + box.y[0], START + 52, box.z[0], box.z[1]];
 const across = (a, b) => a[0] < b[1] && b[0] < a[1] && a[2] < b[3] && b[2] < a[3] && a[4] < b[5] && b[4] < a[5];
-others.forEach((a, i) => { if (a.box[0] < -250 || a.box[1] > 250 || a.box[2] < 0 || a.box[3] > 500 || a.box[4] < -250 || a.box[5] > 250) fault(`${a.name} leaves the city`); if (across(a.box, hull)) { if (!ALL.every((v) => !across(a.box, [v.rect.x0 - 1, v.rect.x1 + 1, START + v.mid[1] - 12, START + v.mid[1] + v.h, v.rect.z0 - 1, v.rect.z1 + 1]) || v.id === 'P1' || /^[pq]/.test(v.id))) fault(`${a.name} stands in the slice`); } for (const b of others.slice(i + 1)) if (across(a.box, b.box)) fault(`${a.name} and ${b.name} overlap`); });
+others.forEach((a, i) => { const w = inCity(a.box); if (w[0] < -250 || w[1] > 250 || w[2] < 0 || w[3] > 500 || w[4] < -250 || w[5] > 250) fault(`${a.name} leaves the city`); if (across(a.box, hull)) { if (!ALL.every((v) => !across(a.box, [v.rect.x0 - 1, v.rect.x1 + 1, START + v.mid[1] - 12, START + v.mid[1] + v.h, v.rect.z0 - 1, v.rect.z1 + 1]) || v.id === 'P1' || /^[pq]/.test(v.id))) fault(`${a.name} stands in the slice`); } for (const b of others.slice(i + 1)) if (across(a.box, b.box)) fault(`${a.name} and ${b.name} overlap`); });
 for (const c of CITY) { const is = c.side === 'start' ? Math.abs(c.middle - START) <= 8 : c.side === 'above' ? c.middle > START : c.middle < START; if (!is) fault(`${c.name} is said to be ${c.side} and has its middle at ${c.middle.toFixed(0)} m`); }
 export const SIDES = ['above', 'start', 'below'].map((side) => { const l = CITY.filter((c) => c.side === side), sum = (f) => l.reduce((n, c) => n + f(c), 0); return { side, places: l.length, hubs: l.filter((c) => c.kind === 'hub').length, ground: sum((c) => c.ground), camps: sum((c) => c.camps), high: sum((c) => c.box[3] - c.box[2]) }; });
 for (const k of ['places', 'ground', 'camps']) if (SIDES[0][k] < MARGIN * SIDES[2][k]) fault(`above has ${SIDES[0][k]} ${k} and below ${SIDES[2][k]}: under ${MARGIN * 100}%`);
@@ -189,6 +226,10 @@ LINKS.push({ a: 'square', b: 'station', how: 'street', long: 0 }, { a: 'square',
 { const seen = new Set(['square']), todo = ['square'], foot = LINKS.filter((l) => !/fall|cable car|lift|hoist/.test(l.how)); while (todo.length) { const at = todo.pop(); for (const l of foot) for (const [p, q] of [[l.a, l.b], [l.b, l.a]]) if (p === at && !seen.has(q)) { seen.add(q); todo.push(q); } } for (const c of CITY) if (!seen.has(c.id)) fault(`${c.name} cannot be walked to from the Square`); }
 for (const c of CITY) { const to = LINKS.filter((l) => l.a === c.id || l.b === c.id).map((l) => city.get(l.a === c.id ? l.b : l.a)); const step = c.side === 'start' ? 1 : 5; if (c.id !== 'spire-foot' && c.id !== 'station' && !to.some((o) => o.middle > c.middle + step)) fault(`${c.name} has no way up`); if (!['throats-foot', 'pile-forest', 'fort-ward', 'station'].includes(c.id) && !to.some((o) => o.middle < c.middle - step)) fault(`${c.name} has no way down`); }
 
+// ---- nothing is open from top to bottom: every part has its own canyons and courts, and no two stand over each other
+{ const own = [...COURTS, ...CANYON.reaches.map(([name, x0, x1, z0, z1]) => [`the canyon’s ${name}`, null, x0 + OFF[0], x1 + OFF[0], START + CANYON.floor, START + FRAME.city[1], z0 + OFF[1], z1 + OFF[1]])];
+  own.forEach((a, i) => { if (a[1]) { const b = inCity(city.get(a[1]).box), low = a[1] === 'pear-garden' ? 45 : b[2]; if (a[2] < b[0] || a[3] > b[1] || a[6] < b[4] || a[7] > b[5] || a[4] < low || a[5] > b[3]) fault(`${a[0]} is not inside ${a[1]}`); } for (const b of own.slice(i + 1)) if ((a[1] || b[1]) && a[2] < b[3] + 4 && b[2] < a[3] + 4 && a[6] < b[7] + 4 && b[6] < a[7] + 4) fault(`${a[0]} and ${b[0]} line up`); });
+  for (const c of CITY) if (!c.slice && c.id !== 'pear-garden' && c.id !== 'throats-foot') { const w = inCity(c.box), f = COURTS[0]; if (f[2] < w[1] && w[0] < f[3] && f[6] < w[5] && w[4] < f[7] && f[4] < w[3] && w[2] < f[5]) fault(`the fall goes through ${c.name}`); } }
 for (const [name, , of, b] of POCKETS) { const o = city.get(of)?.box; if (!o || b[0] < o[0] || b[1] > o[1] || b[2] < o[2] || b[3] > o[3] || b[4] < o[4] || b[5] > o[5]) fault(`${name} is not inside ${of}`); }
 
 // ---- the sun goes on through the upper city: the slots it needs, at each place's underside, in 2 m squares
@@ -211,6 +252,7 @@ if (process.argv[1]?.endsWith('stack-plan.check.mjs')) {
   for (const r of ROOMS) console.log(pad(r.id, 8) + pad(r.kind, 7) + pad(r.name, 20) + pad(`${f0(r.rect.x1 - r.rect.x0)} x ${f0(r.rect.z1 - r.rect.z0)}, ${r.y}`, 14) + pad(f0(r.lit * 100) + '%', 6) + (r.ways ?? []).join('; '));
   console.log('\ncuts: patch, where it opens at 45 m, and whose floor it goes through');
   for (const c of CUTS) console.log(pad(c.v.id, 7) + pad(`${c.lx} x ${c.lz} at ${f0(c.cx)}, ${f0(c.y)}, ${f0(c.cz)}`, 30) + pad(`${f0(c.from[0])}, ${f0(c.from[1])}`, 12) + pad(c.dug + ' m3', 10) + c.through.join(', '));
+  console.log(`\nthe deepest open drop: ${DEEPEST.d} m, off ${DEEPEST.from} at ${DEEPEST.x}, ${DEEPEST.z}. Where one lands, how deep, and the way up in sight`); for (const l of LANDINGS) console.log('  ' + pad(`${l.v.id} ${l.v.name}`, 28) + pad(f0(l.deep) + ' m', 6) + pad(l.up ? `${l.up.id} ${l.up.name}, ${f0(l.d)} m` : 'NONE', 34) + 'from ' + l.from.join(' '));
   console.log('\ntrain'); for (const r of RIDES) console.log(`  ${r.from} to ${r.to}: ${f0(r.d)} m, ${f0(r.t)} s`);
   console.log('\nmissions: metres, seconds walked, fought, talked, all'); for (const w of WALKS) console.log('  ' + pad(w.name, 22) + pad(f0(w.d) + ' m', 8) + pad(f0(w.walk), 5) + pad(f0(w.fight), 5) + pad(f0(w.talk), 5) + (w.total / 60).toFixed(1) + ' min');
   console.log('\na lap of three camps'); for (const l of LAPS) console.log('  ' + pad(l.place, 10) + pad(f0(l.d) + ' m', 8) + f0(l.lap) + ' s; to the elite ' + f0(l.elite) + ' m');
@@ -224,7 +266,7 @@ if (process.argv[1]?.endsWith('stack-plan.check.mjs')) {
   console.log('\nminutes: the story, the rest once, a board of four contracts, an evening'); for (const t of PLAY) console.log('  ' + pad(t.place, 10) + [t.story, t.once, t.board, t.evening].map((n) => pad((n / 60).toFixed(0), 6)).join(''));
   // the same numbers in city-plan.json, under `stack`: the 31 places, for whoever reads that file (the present game reads the rest of it)
   const file = new URL('./city-plan.json', import.meta.url), plan = JSON.parse(readFileSync(file, 'utf8')), r1 = (n) => Math.round(n * 10) / 10;
-  const stack = { readme: 'The whole city as 31 places, made from stack-plan.data.mjs by `node docs/v2/stack-plan.check.mjs --write`. Never edit here. Boxes are in the frame of the stack: x points to bearing 65, z to bearing 155, y 250 is the floor of Dragon Gate Square. `districts` above is the old layout, which the game stands on until the new one is picked.', start: START, margin: MARGIN, frame: { xBearing: FRAME.xBearing, zBearing: FRAME.zBearing }, throat: { min: [WELL.x[0], 0, WELL.z[0]], size: [WELL.x[1] - WELL.x[0], 500, WELL.z[1] - WELL.z[0]] }, sum: SIDES, places: CITY.map((c) => ({ id: c.id, name: c.name, zh: c.zh, kind: c.kind, part: c.side, levels: c.levels, box: { min: [r1(c.box[0]), r1(c.box[2]), r1(c.box[4])], size: [r1(c.box[1] - c.box[0]), r1(c.box[3] - c.box[2]), r1(c.box[5] - c.box[4])] }, middle: r1(c.middle), camps: c.camps, landmark: c.landmark })), pockets: POCKETS.map(([name, level, place, b, way]) => ({ name, level, place, box: { min: [b[0], b[2], b[4]], size: [b[1] - b[0], b[3] - b[2], b[5] - b[4]] }, way })), links: LINKS.map((l) => ({ a: l.a, b: l.b, how: l.how, len: Math.round(l.long) })), slots: SLOTS.map((q) => ({ place: q.place, x: q.x, y: q.y, z: q.z })) };
+  const stack = { readme: 'The whole city as 31 places, made from stack-plan.data.mjs by `node docs/v2/stack-plan.check.mjs --write`. Never edit here. Boxes are in the frame of the stack: x points to bearing 65, z to bearing 155, y 250 is the floor of Dragon Gate Square. `districts` above is the old layout, which the game stands on until the new one is picked.', start: START, margin: MARGIN, frame: { xBearing: FRAME.xBearing, zBearing: FRAME.zBearing }, offset: OFF, sum: SIDES, places: CITY.map((c) => ({ ...c, at: inCity(c.box) })).map((c) => ({ id: c.id, name: c.name, zh: c.zh, kind: c.kind, part: c.side, levels: c.levels, box: { min: [r1(c.at[0]), r1(c.at[2]), r1(c.at[4])], size: [r1(c.box[1] - c.box[0]), r1(c.box[3] - c.box[2]), r1(c.box[5] - c.box[4])] }, middle: r1(c.middle), camps: c.camps, landmark: c.landmark })), pockets: POCKETS.map(([name, level, place, b, way]) => [name, level, place, inCity(b), way]).map(([name, level, place, b, way]) => ({ name, level, place, box: { min: [b[0], b[2], b[4]], size: [b[1] - b[0], b[3] - b[2], b[5] - b[4]] }, way })), links: LINKS.map((l) => ({ a: l.a, b: l.b, how: l.how, len: Math.round(l.long) })), courts: COURTS.map(([name, place, x0, x1, y0, y1, z0, z1]) => ({ name, place, box: { min: [x0, y0, z0], size: [x1 - x0, y1 - y0, z1 - z0] } })), sun: { readme: 'One slot for each patch of sun in the slice, in the slice’s own axes (y 0 is the Square’s floor): a straight shaft on the line of the sun. `patch` is its middle on the floor and `size` its size there in x and z; `mouth` is where it leaves the street into the mass, `sky` where it comes out of the city’s roofs at y 45. The walls one sees stay whole.', toSun: SUN.map((n) => Math.round(n * 1000) / 1000), bearing: FRAME.sunBearing, up: FRAME.sunUp, slots: SUNS }, slots: SLOTS.map((q) => ({ place: q.place, x: q.x.map((n) => n + OFF[0]), y: q.y, z: q.z.map((n) => n + OFF[1]) })) };
   if (process.argv.includes('--write')) { plan.stack = stack; plan.gone = []; const show = (v, pad = '') => { const flat = JSON.stringify(v, null, 1).replace(/\n\s*/g, ' ').replace(/\[ /g, '[').replace(/ \]/g, ']'); if (typeof v !== 'object' || v === null || flat.length + pad.length <= 180) return flat; const inner = pad + '  '; return Array.isArray(v) ? `[\n${v.map((x) => inner + show(x, inner)).join(',\n')}\n${pad}]` : `{\n${Object.entries(v).map(([k, x]) => `${inner}${JSON.stringify(k)}: ${show(x, inner)}`).join(',\n')}\n${pad}}`; }; writeFileSync(file, show(plan) + '\n'); console.log('\ncity-plan.json: stack written'); }
   else if (JSON.stringify(plan.stack) !== JSON.stringify(stack)) { console.log('\ncity-plan.json: its stack is stale; run with --write'); faults.push('stale'); }
   process.exitCode = faults.length ? 1 : 0;
