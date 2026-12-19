@@ -21,9 +21,9 @@ const JOB: Partial<Record<SpotDoing, Job>> = { cook: 'cook', sell: 'sell', watch
 const STAYS: ReadonlySet<SpotDoing> = new Set<SpotDoing>(['cook', 'sell', 'drum', 'lean']);
 /** nobody lives at these: whoever comes by stops there for a while */
 const VISITED: ReadonlySet<SpotDoing> = new Set<SpotDoing>(['buy', 'bow']);
-/** the seat the sitting pose is made for (m), how far a lion's ground is kept free, and how wide it dances */
+/** how far a lion's ground is kept free, and how wide it dances */
 export const HAND = 1.3;
-const SEAT = 0.46, FREE = 4, DANCE = 5;
+const FREE = 4, DANCE = 5;
 const RUNS: Record<'children' | 'thief and guard' | 'bicycles', { pace: number; apart: number; who: readonly { kind?: Kind; voice?: StreetVoiceId; carries?: Job }[] }> = {
   children: { pace: 3.1, apart: 0.75, who: [{ kind: 'child' }] },
   'thief and guard': { pace: 4.5, apart: 1.5, who: [{ kind: 'thief', carries: 'parcel' }, { kind: 'guard' }] },
@@ -45,7 +45,7 @@ export function settle(life: PlaceLife, nav: Nav): TownPlan {
     return r;
   };
   const spotOf = (s: LifeSpot): Spot => ({
-    ...vec(s.at), y: s.at[1] + (s.doing === 'sit' ? (s.seat ?? SEAT) - SEAT : 0), face: s.facing, dry: !!s.dry,
+    ...vec(s.at), face: s.facing, ...(s.doing === 'sit' && s.seat && { seat: s.seat }), dry: !!s.dry,
     kind: s.doing === 'sit' ? 'sit' : s.doing === 'buy' ? 'customer' : s.doing === 'cook' || s.doing === 'sell' ? 'vendor' : 'stand',
     ...(s.greets && { greets: true }), ...(s.doing === 'bow' && { act: { name: 'nod' as const, every: 7 } }), ...(JOB[s.doing] && { job: JOB[s.doing] }),
   });

@@ -16,7 +16,7 @@ import { Body } from './body';
 import { cut, dyeOf, type Dye, type RGB } from './clothes';
 import type { Live } from './crowd';
 import { Figures, clipOf } from './figures';
-import { GEAR, LOOP, rides, ROUNDS, type Job } from './jobs';
+import { GEAR, LOOP, SEAT, rides, ROUNDS, type Job } from './jobs';
 import { inLight, shadows, type Sunlight } from './light';
 import { Lion } from './lion';
 import { LOOKS, like, likest, lookOf, type LookId, type LookSpec } from './looks';
@@ -57,6 +57,8 @@ export interface Figure {
   talk?: number; face?: FacePose | null; action?: HeroState['action'];
   /** what their hands are at */
   job?: Job | null;
+  /** what they sit on, over the floor (m) */
+  seat?: number;
   /** who they are, when the street may not choose: 0 man to 1 woman, and years */
   sex?: number; age?: number; /** m */ height?: number;
   /** one of many: dressed from the street's own pool, and never given a body made for them */
@@ -217,8 +219,8 @@ export class TownView {
     const has = new Set(this.pool.map((b) => b.who));
     for (const a of street) {
       const key = a.who.id, far = gap(a.pos, eye), speaks = talk.speaker === a, s = talk.speaker, f: Figure = {
-        key, pos: a.pos, facing: a.facing, pace: Math.hypot(a.vel.x, a.vel.z), action: a.act, job: a.job,
-        look: a.look ?? (s && !speaks && talk.party.includes(a) ? { x: s.pos.x, y: s.pos.y + 1.5, z: s.pos.z } : null),
+        key, pos: a.pos, facing: a.facing, pace: Math.hypot(a.vel.x, a.vel.z), action: a.act, job: a.job, seat: a.seat,
+        look: a.look ?? (s && !speaks && talk.party.includes(a) ? { x: s.pos.x, y: s.pos.y + (s.doing === 'sit' ? 1.15 : 1.5), z: s.pos.z } : null),
         ...(speaks && { face: talk.face, talk: talk.loud }),
       };
       all.push({ f, ...this.is(f, false, a), ours: true, far, near: far - (has.has(key) ? KEEP : 0) - (speaks ? 8 : 0) + (this.inSight(a.pos, 2) ? 0 : 12) });
@@ -255,7 +257,7 @@ export class TownView {
       if (b && b.age > 1) this.show(b, sight);
       if (!sight) continue;
       if (b && b.age > 1) bodies++;
-      else if (kit) { kit.add(s.pos.x, s.pos.y, s.pos.z, s.facing, tall, clip, s.round + hash2(x.seed, 8), x.dye); figures++; }
+      else if (kit) { kit.add(s.pos.x, s.pos.y + (clip === 'sit' && f.seat ? f.seat - SEAT : 0), s.pos.z, s.facing, tall, clip, s.round + hash2(x.seed, 8), x.dye); figures++; }
       if (riding) {
         const sin = Math.sin(s.facing), cos = Math.cos(s.facing), turns = (s.round + hash2(x.seed, 8)) * ROUNDS;
         this.bikes.add(s.pos.x, s.pos.y, s.pos.z, s.facing, turns * GEAR, turns, hash2(x.seed, 31) < 0.55, FRAMES[x.seed % FRAMES.length]);
@@ -302,6 +304,7 @@ export class TownView {
     // (sitting still over a moving saddle: only the wind says that they go)
     st.wind = riding ? { x: -s.vel.x, y: 0, z: -s.vel.z } : null;
     b.job = riding ? f.job! : f.pace > 2.6 ? (f.job === 'parcel' ? 'parcel' : null) : f.pace > 0.25 && f.job !== 'carry' && f.job !== 'parcel' ? null : (f.job ?? null);
+    st.seat = f.seat;
     b.update(Math.min(0.1, b.due), far < 14);
     b.due = 0;
   }

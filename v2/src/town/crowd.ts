@@ -12,8 +12,12 @@ import type { Resident, Spot, TownPlan, Walk } from './plan';
 export const WAKE = 62, SLEEP = 74;
 /** they run from a danger nearer than this, and stop this far off (m); it is over after this long (s) */
 const SCARED = 13, SAFE = 24, CALM = 7;
+/** who is about to sit stands so far in front of the seat (m; a child nearer), and it takes so long to get there from it and back (s) */
+const FRONT = 0.36, RISE = 0.45;
 /** the bold stop running here already, and everybody who is no nearer than that stands and watches, out to here (m) */
 const BOLD = 16, CROWD = 32;
+/** the thick of it (m) */
+const THICK = 5;
 /** s that they clap when it is over */
 const CLAPS = 5;
 const RUN = 4.3;
@@ -61,6 +65,8 @@ export interface Live {
   act: { name: HeroActionName; t: number } | null;
   /** what their hands are at: their work here, or what they carry */
   job: Job | null;
+  /** what they sit on here, over the floor (m) */
+  readonly seat?: number;
   /** they came here to meet somebody (spots.ts) */
   readonly greets?: boolean;
 }
@@ -88,7 +94,11 @@ class Person implements Live {
   /** the shift off their round, and where it is going */
   off = { x: 0, z: 0 };
   want = { x: 0, z: 0 };
+  /** how far in front of their seat they are, and which way that is */
+  fore = { m: 0, x: 0, z: 0 };
   scared: 0 | 1 | -1 = 0;
+  /** down on their heels until then, before they dare to run */
+  frozen = -Infinity;
   calm = 0;
   stare = 0;
   /** waving until then, and not again before then */
@@ -100,9 +110,12 @@ class Person implements Live {
   readonly day: number;
   constructor(readonly who: Resident) { this.day = who.walks.length ? who.stops.reduce((n, s, i) => n + s.secs + who.walks[i].length / who.pace, 0) : Infinity; }
   get begun(): number { return this.who.from ?? hash2(this.who.seed, 3) * this.day; }
+  /** whose legs go first when a fight breaks out: one in three, and of the old and the small two */
+  get freezes(): boolean { const { who } = this; return who.role !== 'runner' && !who.carries && hash2(who.seed, 33) < (who.kind === 'child' || who.voice === 'granny' ? 0.66 : 0.36); }
   /** not the old, and no child */
   get bold(): boolean { const { who } = this; return who.kind !== 'child' && who.voice !== 'granny' && hash2(who.seed, 21) > 0.3; }
   get spot(): Spot { return this.who.stops[this.i].spot; }
+  get seat(): number | undefined { return this.spot.seat; }
   get greets(): boolean { return !!this.spot.greets && !this.walk; }
   get idle(): boolean { return !this.walk && !this.scared && Math.abs(this.off.x) + Math.abs(this.off.z) < 0.2; }
 
@@ -205,7 +218,7 @@ export class Crowd {
       a.by(this.clock);
       this.place(a, p);
       if (Math.hypot(p.x - w.hero.x, p.y - w.hero.y, p.z - w.hero.z) > WAKE || !w.ready(p)) continue;
-      Object.assign(a, { awake: true, scared: 0, calm: 0, startled: null, look: null, off: { x: 0, z: 0 }, want: { x: 0, z: 0 }, vel: { x: 0, y: 0, z: 0 }, pos: { ...p }, facing: a.walk ? a.facing : a.spot.face });
+      Object.assign(a, { awake: true, scared: 0, calm: 0, startled: null, look: null, off: { x: 0, z: 0 }, want: { x: 0, z: 0 }, fore: { m: 0, x: 0, z: 0 }, vel: { x: 0, y: 0, z: 0 }, pos: { ...p }, facing: a.walk ? a.facing : a.spot.face });
       this.up.add(a);
     }
   }
@@ -230,13 +243,19 @@ export class Crowd {
 
     // (from a balcony it is only something to see)
     const over = !who.walks.length && !!near && a.pos.y - near.y > 2.5, safe = a.bold ? BOLD : SAFE;
-    if (near && off < SCARED && !a.scared && !over) this.bolt(a, w);
+    if (near && off < SCARED && !a.scared && !over) {
+      this.bolt(a, w);
+      // (right beside it nobody stops to think)
+      if (a.walk && off > THICK && a.freezes) a.frozen = this.clock + 2.5 + 4 * hash2(who.seed, 34);
+    }
+    if (a.frozen > this.clock && off < THICK - 1) a.frozen = -Infinity;
+    const down = a.frozen > this.clock;
     let pace = 0;
     a.look = null;
     if (a.scared) {
       // (nobody goes back to their day while it goes on)
       a.calm = off < CROWD ? 0 : a.calm + dt;
-      if (off < safe && a.walk) {
+      if (off < safe && a.walk && !down) {
         // the one way was wrong, or somebody cut it off
         if (Math.floor(a.t) !== Math.floor((a.t += dt)) && off < SCARED) this.turnRound(a, w);
         pace = rides ? RACE : RUN;
@@ -258,6 +277,8 @@ export class Crowd {
         const on = worst(ahead(8), w.danger);
         if (on < SAFE && on < off) { pace = 0; a.look = near; }
       }
+      // (up first, then off)
+      if (a.spot.kind === 'sit' && !a.back && a.s < 0.01 && a.fore.m < this.front(a) - 0.02) pace = 0;
       if (rides && pace) for (const b of this.up) if (b !== a && b.walk === a.walk && b.s > a.s && b.s - a.s < QUEUE && Math.hypot(b.vel.x, b.vel.z) < 1) pace = 0;
       const { after } = this;
       if (pace && after && this.clock < after.until && Math.hypot(after.p.x - a.pos.x, after.p.z - a.pos.z) < 9 && Math.abs(after.p.y - a.pos.y) < 3) { pace *= 0.55; a.look = after.p; }
@@ -285,11 +306,14 @@ export class Crowd {
     const quick = Math.hypot(w.vel.x, w.vel.z) > 5 || a.scared ? 4.2 : 2, gx = a.want.x - a.off.x, gz = a.want.z - a.off.z, g = Math.hypot(gx, gz), k = g > 1e-4 ? Math.min(1, (quick * dt) / g) : 0;
     a.off.x += gx * k; a.off.z += gz * k;
 
-    const x = on.x + a.off.x, z = on.z + a.off.z, moved = Math.abs(a.off.x) + Math.abs(a.off.z) > 0.15;
+    const fx = a.fore.x * a.fore.m, fz = a.fore.z * a.fore.m;
+    this.rise(a, dt);
+    const gox = a.fore.x * a.fore.m - fx, goz = a.fore.z * a.fore.m - fz, x = on.x + a.off.x + fx + gox, z = on.z + a.off.z + fz + goz, moved = Math.abs(a.off.x) + Math.abs(a.off.z) > 0.15;
     // (from where they are, a foot on; else all the way from their round. With no ground there they come back to it)
     const ground = moved ? (w.feel(a.pos, x, z) ?? w.feel(on, x, z)) : on.y, y = ground ?? on.y;
     if (ground === null) { a.off.x *= 1 - 4 * dt; a.off.z *= 1 - 4 * dt; }
-    const vx = (x - a.pos.x) / dt, vz = (z - a.pos.z) / dt, e = 1 - Math.exp(-12 * dt);
+    // (the sitting down and the getting up are no steps)
+    const vx = (x - a.pos.x - (a.walk ? 0 : gox)) / dt, vz = (z - a.pos.z - (a.walk ? 0 : goz)) / dt, e = 1 - Math.exp(-12 * dt);
     a.vel.x += (vx - a.vel.x) * e; a.vel.z += (vz - a.vel.z) * e;
     a.pos.x = x; a.pos.y = y; a.pos.z = z;
 
@@ -297,7 +321,7 @@ export class Crowd {
     // whoever is far enough off, or high enough up, watches; a runner only looks back
     const watches = near && still && who.role !== 'runner' && (over || off >= SCARED) && off < CROWD ? near : null;
     if (watches) { a.saw = this.clock; a.look = { x: watches.x, y: watches.y + 1.2, z: watches.z }; }
-    a.doing = a.scared && still && off < SCARED ? 'hide' : speed > 2.6 ? 'run' : !still ? 'walk' : !a.walk && a.spot.kind === 'sit' && !moved ? 'sit' : 'stand';
+    a.doing = a.scared && still && (off < SCARED || down) ? 'hide' : speed > 2.6 ? 'run' : !still ? 'walk' : !a.walk && a.spot.kind === 'sit' && !moved && !a.scared && (a.doing === 'sit' || Math.abs(angDiff(a.facing, a.spot.face)) < 0.45) ? 'sit' : 'stand';
     // (nobody turns a bicycle on the spot)
     const face = rides && still ? a.facing : !still && speed > 0.25 ? (pace > 0 && !a.scared ? Math.atan2(way.x, way.z) : Math.atan2(a.vel.x, a.vel.z)) : near && !over && (a.scared || (watches && a.doing !== 'sit')) ? Math.atan2(near.x - x, near.z - z) : a.walk || moved ? a.facing : a.spot.face;
     a.facing += angDiff(a.facing, face) * (1 - Math.exp(-(rides ? 5 : a.scared ? 12 : 7) * dt));
@@ -322,6 +346,18 @@ export class Crowd {
       a.stare += dt;
       if (a.stare < 1.6 + hash2(who.seed, 9) * 2) a.look = { x: w.hero.x, y: w.hero.y + 1.5, z: w.hero.z };
     } else if (a.far > 9) a.stare = 0;
+  }
+  private front(a: Person): number { return a.who.kind === 'child' ? FRONT * 0.75 : FRONT; }
+  /** how far in front of a seat they are by now: there as they come to it and as they leave, over it while they sit */
+  private rise(a: Person, dt: number): void {
+    const { stops } = a.who, { walk, fore } = a, to = stops[(a.i + 1) % stops.length].spot;
+    let seat: Spot | null = null, want = 0;
+    if (!walk) { if (a.spot.kind === 'sit') { seat = a.spot; want = a.doing === 'sit' && !a.scared ? 0 : 1; } }
+    else if (a.spot.kind === 'sit' && a.s < 1.2) { seat = a.spot; want = 1 - a.s / 1.2; }
+    else if (to.kind === 'sit' && walk.length - a.s < 1.2) { seat = to; want = 1 - (walk.length - a.s) / 1.2; }
+    if (seat) { fore.x = Math.sin(seat.face); fore.z = Math.cos(seat.face); }
+    const go = want * this.front(a) - fore.m, most = (FRONT / RISE) * dt;
+    fore.m += clamp(go, -most, most);
   }
   /** is somebody at their place already? */
   private taken(a: Person): boolean { for (const b of this.up) if (b !== a && !b.walk && b.far < SLEEP && Math.hypot(b.spot.x - a.spot.x, b.spot.z - a.spot.z) < 0.6 && Math.abs(b.spot.y - a.spot.y) < 1 && b.t >= a.t && (b.t > a.t || b.who.seed > a.who.seed)) return true; return false; }
