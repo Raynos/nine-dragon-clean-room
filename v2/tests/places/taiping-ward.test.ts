@@ -1,177 +1,68 @@
-// Taiping Ward on foot: the checks of its brief, of docs/v2/POLISH.md that count for a grey, and of the audit.
+// Taiping Ward on its own ground: one court, one stair down to it, one street out of it. Everything quest 5 asks for is
+// stood on, walked to and seen from the place before; the hero's own body runs it (body.ts).
 import { beforeAll, describe, expect, it } from 'vitest';
-import { SpringCamera } from '../../src/actors/camera';
-import { Rng } from '../../src/core/rng';
+import { bakeGround } from '../../src/ground/bake';
+import { HandCity } from '../../src/ground/city';
+import { FlatNav } from '../../src/ground/flat-nav';
 import { M } from '../../src/metrics';
-import type { Build, P3 } from '../../src/places/build';
-import { SHOTS } from '../../src/places/taiping-ward/cameras';
-import { buildTaiping, SPAWN } from '../../src/places/taiping-ward/layout';
-import { DOES, HEART, HULL, JOINS, LIFE, WAYS } from '../../src/places/taiping-ward/plan';
-import { SUN } from '../../src/places/light';
+import type { P3 } from '../../src/places/build';
+import { place } from '../../src/places/taiping-ward/layout';
+import { COURT, DOES, F, GATE, LIFE, PLANK, spots } from '../../src/places/taiping-ward/plan';
 import { Bot } from '../bot';
-import { bare, Eyes, yawTo } from './eyes';
-import { lumps, Survey, type Spot } from './survey';
+import { BLIND, say, sight, type Stretch } from '../ground/sight';
+import { Physics } from '../../src/core/physics';
+import { Place } from '../../src/core/place';
+import { noWayDown, runAtWalls, runThrough } from './body';
 
-let b: Build, s: Survey, eyes: Eyes, lost: Spot[];
-const HOME: P3 = [-72, 194, 85], at = (p: { x: number; y: number; z: number }): string => `${p.x.toFixed(1)}, ${p.y.toFixed(1)}, ${p.z.toFixed(1)}`, v3 = (p: P3): { x: number; y: number; z: number } => ({ x: p[0], y: p[1], z: p[2] });
-const WALKED = WAYS.filter((w) => w.wide > 0);
-beforeAll(async () => {
-  b = buildTaiping(); s = await Survey.of(b, HULL.map((h) => h[0]) as unknown as P3, HULL.map((h) => h[1]) as unknown as P3); eyes = new Eyes(b);
-  s.fill(HOME); s.link(); for (const w of WALKED) s.road(w.path); lost = s.homeward(HOME);
-}, 60000);
+const V = (p: P3): { x: number; y: number; z: number } => ({ x: p[0], y: p[1], z: p[2] }), HEART = spots['taiping-ward:heart'], IN = place.spawn.at;
+let city: HandCity, nav: FlatNav;
+beforeAll(async () => { city = new HandCity([{ ...place, spots: { ...spots, 'taiping-ward:way-in': IN } }]); nav = new FlatNav(await bakeGround(city)); }, 120_000);
+const way = (a: P3, b: P3): number => { const p = nav.path(nav.nearest(V(a), 1.5)!, nav.nearest(V(b), 1.5)!); if (!p || p.some((w) => w.drop)) return Infinity; let l = 0; for (let i = 1; i < p.length; i++) l += Math.hypot(p[i].x - p[i - 1].x, p[i].y - p[i - 1].y, p[i].z - p[i - 1].z); return l; };
 
-interface Walk { ok: boolean; stop: number; secs: number; turns: number; note: string; tight: number }
-function walk(path: readonly P3[], watch?: (bot: Bot) => void): Walk {
-  const bot = new Bot(s.place, v3(path[0])); let stop = 0, note = '', head = 0, turns = 0;
-  bot.hero.teleport({ x: path[0][0], y: path[0][1] + 0.05, z: path[0][2] }); bot.run(0.2);
-  const from = bot.n;
-  for (const [i, p] of path.slice(1).entries()) {
-    const h0 = Math.atan2(p[0] - path[i][0], p[2] - path[i][2]); if (i && Math.abs(Math.atan2(Math.sin(h0 - head), Math.cos(h0 - head))) > 0.9) turns++; head = h0;
-    let still = 0, was = { ...bot.hero.pos }, there = false;
-    for (let n = 0; n < 60 * 30; n++) {
-      const h = bot.hero.pos, dx = p[0] - h.x, dz = p[2] - h.z, d = Math.hypot(dx, dz);
-      if (d < 0.8 && Math.abs(h.y - p[1]) < 0.9) { there = true; break; }
-      bot.stick(dx / d, dz / d); bot.tick(); watch?.(bot);
-      still = Math.hypot(h.x - was.x, h.z - was.z) < (0.5 * M.runSpeed) / 60 ? still + 1 : 0; was = { ...bot.hero.pos }; stop = Math.max(stop, still);
-      if (still > 90) break;
-    }
-    if (!there) { note = `stuck at ${at(bot.hero.pos)} on the way to ${p.join(', ')}`; break; }
-  }
-  const out = { ok: !note, stop: stop / 60, secs: (bot.n - from) / 60, turns, note, tight: 0 };
-  bot.remove(); return out;
-}
-
-describe('Taiping Ward on foot', () => {
-  it('every way between zones is walked both ways, without a stop over half a second', () => {
-    const bad: string[] = [];
-    for (const w of WALKED) for (const back of [false, true]) { const r = walk(back ? [...w.path].reverse() : w.path); if (!r.ok || r.stop > 0.5) bad.push(`${w.from} ${back ? '<' : '>'} ${w.to}: ${r.note} stop ${r.stop.toFixed(2)} s`); }
-    expect(bad).toEqual([]);
-  }, 60000);
-
-  it('from everywhere a body can stand there is a way back to the pot', () => {
-    // (a spot or two in the corner of a balcony: ask the hero)
-    const stuck = lost.filter((p) => {
-      for (let k = 0; k < 8; k++) {
-        const bot = new Bot(s.place, p), a = (k * Math.PI) / 4; bot.hero.teleport({ x: p.x, y: p.y + 0.05, z: p.z }); bot.run(0.2); bot.stick(Math.sin(a), Math.cos(a));
-        bot.pad.press('jump'); bot.run(0.32); bot.pad.release('jump'); bot.run(0.05); bot.pad.press('jump'); bot.run(0.25); bot.pad.release('jump'); bot.run(2.2);
-        const q = { ...bot.hero.pos }; bot.remove(); const n = s.near([q.x, q.y, q.z]); if (q.y > 165 && n !== null && s.spots[n].home) return false;
-      }
-      return true;
-    });
-    expect(lumps(stuck)).toEqual([]);
-  }, 60000);
-
-  it('every hold can be thrown at from somewhere, and the hero lands where it says', () => {
-    const bad: string[] = [];
-    for (const a of b.anchors) {
-      const from = s.spots.filter((q) => { const d = Math.hypot(a.x - q.x, a.y - q.y - M.grappleFrom, a.z - q.z); return d > M.grappleMin + 0.5 && d < M.grappleRange - 0.7 && a.y > q.y + 2 && Math.hypot(a.x - q.x, a.z - q.z) > 1.2 && eyes.clear([q.x, q.y + M.grappleFrom, q.z], [a.x, a.y, a.z]); });
-      let hits = 0, tries = 0; const r = new Rng(a.id);
-      for (let n = 0; n < Math.min(24, from.length) && tries < 8; n++) {
-        const q = from[r.int(0, from.length - 1)], bot = new Bot(s.place, q); bot.look.yaw = Math.atan2(q.x - a.x, q.z - a.z); bot.look.pitch = Math.atan2(a.y - q.y - 1.5, Math.hypot(a.x - q.x, a.z - q.z)); bot.hero.teleport({ x: q.x, y: q.y + 0.05, z: q.z }, bot.look.yaw + Math.PI); bot.run(0.3);
-        if (bot.hero.hook?.id === a.id) { tries++; bot.pad.tap('grapple'); if (bot.run(4, () => bot.hero.grounded && Math.hypot(bot.hero.pos.x - a.land.x, bot.hero.pos.z - a.land.z) < 1.6 && Math.abs(bot.hero.pos.y - a.land.y) < 0.6)) hits++; }
-        bot.remove();
-      }
-      if (hits < 1 || hits < tries * 0.7) bad.push(`${a.id}: ${hits} of ${tries}, from ${from.length} spots`);
-    }
-    expect(bad).toEqual([]);
-  }, 90000);
-
-  it('the glide from the Gate comes down by the pot, and a dive down the Light Shaft ends on its floor', () => {
-    const fly = (from: P3, to: P3, glide: boolean): string => {
-      const bot = new Bot(s.place, v3(from)); bot.hero.teleport({ x: from[0], y: from[1] + 0.05, z: from[2] }); bot.run(0.2); bot.pad.tap('jump'); let d = 0;
-      for (let n = 0; n < 60 * 14; n++) { const h = bot.hero.pos, dx = to[0] - h.x, dz = to[2] - h.z; d = Math.hypot(dx, dz); bot.stick(d > 0.5 ? dx / d : 0, d > 0.5 ? dz / d : 0); if (glide && n === 30) bot.pad.press('jump'); bot.tick(); if (n > 50 && bot.hero.grounded) break; }
-      const h = { ...bot.hero.pos }; bot.remove(); return d < 5 && Math.abs(h.y - to[1]) < 1.5 ? 'there' : `down at ${at(h)}`;
-    };
-    expect(fly([-56, 211, 90.9], [-68, 194, 82], true)).toBe('there'); expect(fly([-91, 187, 47.5], [-98, 168, 47.5], false)).toBe('there');
+describe('Taiping Ward', () => {
+  it('stands everything the story asks for on a floor, and walks to it from the Gate and back, with no drop', () => {
+    expect(Object.entries(spots).filter(([, p]) => { const q = nav.nearest(V(p), 0.8); return !q || Math.abs(q.y - p[1]) > 0.3; })).toEqual([]);
+    const far = Object.entries(spots).map(([n, p]) => `${n} ${way(IN, p).toFixed(0)} ${way(p, IN).toFixed(0)}`); console.log(far.join('\n')); expect(far.filter((l) => l.includes('Inf'))).toEqual([]);
   });
-
-  it('no fall over 2.5 m lies open beside a main way', () => {
-    const bad = new Set<string>(), phys = s.place.phys;
-    for (const w of WALKED) for (let i = 1; i < w.path.length; i++) {
-      const a = w.path[i - 1], c = w.path[i], l = Math.hypot(c[0] - a[0], c[1] - a[1], c[2] - a[2]), nx = (c[2] - a[2]) / l, nz = -(c[0] - a[0]) / l;
-      for (let t = 0.5; t < l; t += 1) for (const side of [1, -1]) {
-        const x = a[0] + ((c[0] - a[0]) * t) / l, z = a[2] + ((c[2] - a[2]) * t) / l, g = phys.cast(x, a[1] + ((c[1] - a[1]) * t) / l + 1.2, z, 0, -1, 0, 2.6); if (!g) continue;
-        const y = a[1] + ((c[1] - a[1]) * t) / l + 1.2 - g.t; let far = 0;
-        for (; far < w.wide / 2 + 1.2; far += 0.3) { const q = phys.cast(x + nx * side * far, y + 1, z + nz * side * far, 0, -1, 0, 3.5); if (!q) break; }
-        if (far >= w.wide / 2 + 1.2) continue;
-        // something to stop you: a rail, a wall, a lip of 0.12 and more (0.4 m up, 0.8 m up)
-        if ([0.12, 0.45, 0.85].some((h) => phys.cast(x, y + h, z, nx * side, 0, nz * side, far + 0.9))) continue;
-        bad.add(`${w.from}-${w.to} near ${(x + nx * side * far).toFixed(0)}, ${y.toFixed(0)}, ${(z + nz * side * far).toFixed(0)}`);
-      }
-    }
-    expect([...bad]).toEqual([]);
+  it('shows the player each next thing of quest 5 with the marker hidden', () => {
+    const list: Stretch[] = [
+      { from: 'taiping-ward:way-in', to: 'taiping-ward:heart', what: 'Mr. Ho’s red awning, from the Gate', mark: 'mr-ho' },
+      { from: 'taiping-ward:heart', to: 'taiping-ward:chalk-first', what: 'the first chalk, from the pot', mark: 'chalk 62' },
+      { from: 'taiping-ward:chalk-first', to: 'taiping-ward:chalk-last', what: 'the last number, down the street', mark: 'cot' },
+      { from: 'taiping-ward:heart', to: 'taiping-ward:dentist', what: 'the giant tooth, from the pot', mark: 'giant-tooth' },
+      { from: 'taiping-ward:heart', to: 'taiping-ward:way-in', what: 'the stair home, from the pot', mark: 'gate-stair' },
+    ], seen = list.map((s) => sight(city, nav, s));
+    for (const s of seen) console.log(say(s)); expect(seen.filter((s) => !s.walk || !s.atStart || s.blind > BLIND).map(say)).toEqual([]);
   });
-
-  it('the camera has room behind the hero on every way: never in a wall, and seldom pressed close', () => {
-    const phys = s.place.phys, bad: string[] = [];
-    for (const w of WALKED) for (const back of [false, true]) {
-      const cam = new SpringCamera(phys); let near = 0, run = 0, worst = 0, n = 0, inside = 0, first = true, where = '';
-      walk(back ? [...w.path].reverse() : w.path, (bot) => {
-        const h = bot.hero; if (first) { cam.yaw = h.facing + Math.PI; first = false; }
-        cam.update(M.tick, h.pos, 1.6, { facing: h.facing, speed: Math.hypot(h.vel.x, h.vel.z) }); n++;
-        if (n < 60) return; if (phys.sweepBall(0.06, cam.eye.x, cam.eye.y, cam.eye.z, 0, 1, 0, 0.02) < 0.01) inside++;
-        if (cam.arm < 1.7) { near++; run++; if (run > worst) { worst = run; where = at(h.pos); } } else run = 0;
-      });
-      if (inside > 0 || worst > 120) bad.push(`${w.from} ${back ? '<' : '>'} ${w.to}: in a wall ${inside} ticks, close for ${(worst / 60).toFixed(1)} s by ${where}, ${((100 * near) / n).toFixed(0)}% of the way`);
+  it('is one court at one height: at least two thirds of the ground you can walk to is on it', () => {
+    let on = 0, all = 0; for (let x = -119.5; x < -34; x += 1) for (let z = 17.5; z < 112; z += 1) for (const y of [F, GATE, 187, 202, 206, 198, 190]) { const q = nav.nearest({ x, y, z }, 0.4); if (!q || Math.abs(q.y - y) > 1.9) continue; all++; if (Math.abs(q.y - F) < 0.3) on++; }
+    expect(on / all).toBeGreaterThan(0.66);
+  });
+  it('nobody walks 50 m without something to do, and nothing is bare to cross', () => {
+    const things = place.build().parts.filter((p) => !p.ghost && p.y + p.hy > F + 0.4 && p.y - p.hy < F + 1.5), bad: string[] = [];
+    for (let x = -119; x < -34; x += 3) for (let z = 18; z < 112; z += 3) for (const y of [F, GATE, 187, 201]) {
+      const q = nav.nearest({ x, y, z }, 0.6); if (!q || Math.abs(q.y - y) > 0.4) continue;
+      if (!DOES.some(([, p]) => Math.hypot(p[0] - x, p[2] - z) < 25 && Math.abs(p[1] - y) < 9 && (() => { const w = nav.path(q, nav.nearest(V(p), 1.5) ?? q); let l = 0; if (!w) return false; for (let i = 1; i < w.length; i++) l += Math.hypot(w[i].x - w[i - 1].x, w[i].z - w[i - 1].z); return l < 25; })())) bad.push(`${x} ${y} ${z}: nothing to do`);
+      if (y === F) { const d = Math.min(...things.map((p) => Math.hypot(Math.max(0, Math.abs(p.x - x) - p.hx), Math.max(0, Math.abs(p.z - z) - p.hz)))); if (d > 10) bad.push(`${x} ${z}: bare for ${d.toFixed(1)} m`); }
     }
+    expect(DOES.filter(([, p]) => !nav.nearest(V(p), 1.5)).map(([n]) => n)).toEqual([]); expect(bad).toEqual([]);
+  });
+  it('stands everybody on a floor, and keeps their ways clear', () => {
+    const behind = ['sell', 'cook', 'lean'], bad = LIFE.spots.filter((s) => { const q = nav.nearest(V(s.at as P3), behind.includes(s.doing) ? 2.5 : 0.8); return !q || Math.abs(q.y - s.at[1]) > 0.3; }).map((s) => `${s.id} ${s.at.map((v) => v.toFixed(1))}`);
+    for (const w of LIFE.ways) w.points.forEach((p, i) => { const c = w.points[(i + 1) % w.points.length]; if ((i + 1 < w.points.length || w.loop) && !nav.lineClear(V(p as P3), V(c as P3))) bad.push(`${w.id} ${p.map((v) => v.toFixed(1))} to ${c.map((v) => v.toFixed(1))}`); });
     expect(bad).toEqual([]);
-  }, 60000);
-
-  it('turn all the way round: no bare wall along any way, and in under 5% of all other spots', () => {
-    const r = new Rng('spots'), cam = new SpringCamera(s.place.phys), eye = { x: 0, y: 0, z: 0 };
-    const blank = (q: { x: number; y: number; z: number }): string => {
-      for (let k = 0; k < 8; k++) {
-        const yaw = (k * Math.PI) / 4 + 0.2; cam.probe(q, 1.6, yaw, -0.08, eye);
-        const view = eyes.view([eye.x, eye.y, eye.z], yaw, -0.08, 52, 16, 10), part = bare(view);
-        if (part > 0.5 && new Set(view.map((c) => c?.part.shade)).size < 5) return `${at(q)} facing ${((-yaw * 180) / Math.PI).toFixed(0)}: ${(100 * part).toFixed(0)}% one wall`;
-      }
-      return '';
-    };
-    const way: string[] = [];
-    for (const w of WALKED) for (let i = 1; i < w.path.length; i++) {
-      const a = w.path[i - 1], c = w.path[i], l = Math.hypot(c[0] - a[0], c[2] - a[2]);
-      for (let t = 0; t < l; t += 3) { const n = blank({ x: a[0] + ((c[0] - a[0]) * t) / l, y: a[1] + ((c[1] - a[1]) * t) / l, z: a[2] + ((c[2] - a[2]) * t) / l }); if (n) way.push(`${w.from}-${w.to} ${n}`); }
-    }
-    expect(way).toEqual([]);
-    const home = s.spots.filter((q) => q.home && q.y < 243 && q.z > 28 && q.z < 112), bad = Array.from({ length: 250 }, () => blank(home[r.int(0, home.length - 1)])).filter(Boolean);
-    expect(bad.length / 250, bad.join(' | ')).toBeLessThan(0.05);
-  }, 60000);
+  });
 });
 
-describe('Taiping Ward as a design', () => {
-  it('from the pot one sees three floors to walk on over or under it, each within 40 s', () => {
-    const d = s.walks(HOME), spot = (p: P3): number => d[s.near(p)!] / M.runSpeed, eye: P3 = [-67, 195.7, 80];
-    for (const [name, floor, seen] of [['Dentist Row', [-89.5, 201, 70], [-88.3, 202.2, 71]], ['Laundry Deck', [-90, 218, 79], [-87.9, 219, 81]], ['the terrace', [-57.8, 201, 84], [-58.8, 201.7, 83]], ['the walk', [-70, 211, 91], [-70, 211.6, 90]]] as [string, P3, P3][]) { expect(spot(floor), name).toBeLessThan(40); expect(eyes.clear(eye, seen, 1.2), `${name} in sight`).toBe(true); }
+describe('Taiping Ward, under the hero', () => {
+  it('is run from place to place with no stop over half a second, and the camera stays out of the walls', async () => {
+    expect(await runThrough(city, nav, [IN, ...['heart', 'dentist', 'chalk-first', 'chalk-last', 'cut-through', 'kitchen', 'drips', 'laundry', 'hall-lift', 'heart'].map((n) => spots[`taiping-ward:${n}`]), IN])).toEqual([]);
+  }, 120_000);
+  it('holds whoever runs at its walls and rails: nobody falls off, nobody is shut in', async () => { expect(await runAtWalls(city, nav, place, HEART)).toEqual([]); }, 120_000);
+  it('lets whoever hooks up to a roof down again', () => { expect(noWayDown(nav, place, HEART)).toEqual([]); });
+  it('can be glided into: off the plank and down beside the pot', async () => {
+    const at: P3 = [PLANK.x, GATE + 0.2, 92], bot = new Bot(new Place(await Physics.create(), city.geo), V(at)), h = bot.hero, to = [-72, 76]; h.teleport(V(at)); bot.run(0.2); bot.pad.tap('jump');
+    for (let n = 0; n < 60 * 14; n++) { const dx = to[0] - h.pos.x, dz = to[1] - h.pos.z, d = Math.hypot(dx, dz); bot.stick(d > 0.5 ? dx / d : 0, d > 0.5 ? dz / d : 0); if (n === 30) bot.pad.press('jump'); bot.tick(); if (n > 50 && h.grounded) break; }
+    expect(Math.abs(h.pos.y - F), `down at ${h.pos.x.toFixed(1)} ${h.pos.y.toFixed(1)} ${h.pos.z.toFixed(1)}`).toBeLessThan(0.5); expect(Math.hypot(h.pos.x - HEART[0], h.pos.z - HEART[2])).toBeLessThan(14); expect(h.pos.x).toBeGreaterThan(COURT.x[0]); expect(M.runSpeed).toBeGreaterThan(0);
   });
-  it('the first look from the Gate has the pot in it', () => {
-    const { eye } = SHOTS['01-water-gate'], [x, z] = [HEART.counter.x, HEART.counter.z]; let n = 0;
-    for (let i = 0; i <= 8; i++) for (let k = 0; k <= 5; k++) if (eyes.clear(eye, [x[0] + i, 198, z[0] + k], 1.6)) n++;
-    expect(n).toBeGreaterThan(20);
-  });
-  it('the neighbours are seen through their joins: the Dial from the gallery, the Arcade from the bottom of the Shaft, gold from its rail', () => {
-    const V = JOINS['dragon-vein'].dial; expect(eyes.clear([-100, 188.6, 29], [V[0], V[1], V[2]], 2.5), 'the Dial').toBe(true);
-    const up = eyes.look([-103, 169.6, 50], [0, 1, 0], 120); expect(up?.part.shade ?? 'sky', 'straight up').not.toBe('sky'); expect(up!.t, 'up to the Arcade').toBeGreaterThan(88);
-    expect(eyes.view(SHOTS['07-light-shaft-down'].eye, ...yawTo(SHOTS['07-light-shaft-down'].eye, SHOTS['07-light-shaft-down'].look), 60, 48, 30).filter((q) => q?.part.shade === 'gold').length).toBeGreaterThan(10);
-    for (const z of [130, 150]) expect(eyes.clear([-40, 212.6, 100], [-40, 211 + (z - 120) * 0.39 + 3, z], 1), 'the great stair').toBe(true);
-  });
-  it('nobody walks 50 m without something to do', () => {
-    const bad: string[] = [], ours = (q: Spot): boolean => q.x > -120 && q.z > 17 && q.z < 112 && (q.y < 232 || (q.y > 239.8 && q.z > 56)), does = DOES.map(([, x, y, z]) => s.walks([x, y, z])), home = s.walks(HOME);
-    s.spots.forEach((q, i) => { if (ours(q) && Number.isFinite(home[i]) && !does.some((d) => d[i] < 25)) bad.push(at(q)); });
-    expect(bad.length / s.spots.filter(ours).length, `${bad.slice(0, 5).join(' | ')}`).toBeLessThan(0.02);
-  });
-  it('people have places: each on a floor, with air round them, away from the next', () => {
-    expect(LIFE.length).toBeGreaterThan(20); const bad: string[] = [];
-    for (const [does, x, y, z] of LIFE) { const g = s.place.phys.cast(x, y + 1.2, z, 0, -1, 0, 1.8); if (!g || Math.abs(1.2 - g.t) > 0.55) bad.push(`${does}: floor at ${g ? (y + 1.2 - g.t).toFixed(2) : 'nowhere'}`); if (LIFE.some((q) => q[0] !== does && Math.hypot(q[1] - x, q[2] - y, q[3] - z) < 0.9)) bad.push(`${does}: too near another`); }
-    expect(bad).toEqual([]);
-  });
-  it('it is day: the sun is on the court floor, the Deck and the top of the Shaft, and the Flats are in shade', () => {
-    const sun = (x0: number, x1: number, z0: number, z1: number, y: number): number => { let n = 0, all = 0; for (let x = x0 + 0.5; x < x1; x += 1) for (let z = z0 + 0.5; z < z1; z += 1) { const f = eyes.look([x, y + 1.4, z], [0, -1, 0], 3); if (!f) continue; all++; if (!eyes.look([x, y + 1.45 - f.t, z], [...SUN] as unknown as P3, 130)) n++; } return n / all; };
-    expect(sun(-88, -59, 60, 90, 194), 'court').toBeGreaterThan(0.12); expect(sun(-99, -88, 57, 90, 218), 'Deck').toBeGreaterThan(0.4); expect(sun(-118, -111, 58, 110, 240), 'Sun terrace').toBeGreaterThan(0.6); expect(sun(-92, -88, 60, 76, 187), 'Flats').toBeLessThan(0.1);
-    for (const p of [[-66, 195.7, 79], [-74, 195.7, 80], [-74, 195.7, 67.6], [-67.2, 195.7, 74]] as P3[]) { let sky = 0; for (let a = 0; a < 6.28; a += 0.3) if (!eyes.look(p, [Math.cos(a) * 0.5, 0.86, Math.sin(a) * 0.5], 130)) sky++; expect(sky, `blue over ${p.join(', ')}`).toBeGreaterThan(4); }
-  });
-  it('a stranger who leans on the stick and jumps for four minutes never leaves the world', () => {
-    const bot = new Bot(s.place, SPAWN), r = new Rng('stranger'); let low = Infinity;
-    for (let n = 0; n < 60 * 240; n++) { if (n % 50 === 0) { const a = r.range(0, 6.28); bot.look.yaw = a; bot.stick(Math.sin(a), Math.cos(a)); if (r.chance(0.5)) bot.pad.tap('jump'); if (r.chance(0.25)) bot.pad.tap('grapple'); if (r.chance(0.2)) bot.pad.tap('dodge'); } bot.tick(); low = Math.min(low, bot.hero.pos.y); }
-    bot.remove(); expect(low).toBeGreaterThan(165);
-  }, 60000);
 });
