@@ -76,7 +76,7 @@ export const DONT_GO: SceneData = {
   lines: [
     { id: 'yeung.up-there', take: 1, who: 'grandpa', file: 'en_grandpa_acted__t1.wav', at: 1.0, text: "Young one. Up there... don't go up there.", note: 'coughs first; low and serious', subs: [[3.1, 4.2, 'Young one.'], [4.45, 5.9, "Up there... don't go up there."]] },
     { id: 'ling.new-here', take: 1, who: 'girl', file: 'en_girl_acted__t1.wav', at: 9.0, text: "Grandpa, they're new here. It's fine. I've got them. Come on, keep up!", note: 'cheerful, sure of herself, playful', subs: [[0, 1.55, "Grandpa, they're new here."], [1.6, 3.15, "It's fine. I've got them."], [3.3, 4.6, 'Come on, keep up!']] },
-    { id: 'ling.tease', take: 2, who: 'girl', file: 'en_girl_tease__t2.wav', at: 14.4, text: 'He says that to everyone!', note: 'laughing, over her shoulder', subs: [[0.95, 3.2, 'He says that to everyone!']] },
+    { id: 'ling.tease', take: 2, who: 'girl', file: 'en_girl_tease__t2.wav', at: 14.4, text: 'He says that to everyone!', note: 'laughing, over her shoulder', subs: [[1.3, 3.2, 'He says that to everyone!']] },
     { id: 'yeung.stairs', take: 1, who: 'grandpa', file: 'en_grandpa_stairs__t1.wav', at: 18.1, text: 'Mind the stairs, child. They moved again last night.', note: 'quiet, to himself, worried', subs: [[0, 1.6, 'Mind the stairs, child.'], [2.1, 3.9, 'They moved again last night.']] },
   ],
   moves: {

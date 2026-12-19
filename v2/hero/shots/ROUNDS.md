@@ -237,7 +237,7 @@ Clips of this round, before the hair, eye and hand changes:
 ## Loop round 5 (2026-12-19): the first scene in daylight, in the game
 
 Judged in the game itself (`?city=1&new=1`), on the hand-built stairs, at
-1280x720. Not shot at phone shape this round. Pictures in `r5/`.
+1280x720. Not shot at phone shape this round. (Its pictures gave way to round 6's.)
 
 | Thing | r4 | r5 | Why |
 |---|---|---|---|
@@ -267,3 +267,75 @@ Still failing, worst first:
    stairs, not the people.
 3. The hood is still a hard ring; no wet line at the lids; no shadow
    under the lower lip.
+
+## Loop round 6 (2026-12-19): the first scene re-staged for its square
+
+Judged in the game itself (`?city=1&new=1&bot=1`) at 402x874, 874x402
+and 1440x900: eighteen moments at each, in `r6/`. The scene was written
+for a flat set and had been dropped on the real stairs as it was: its
+people stood a metre from the square's north wall and most lenses
+looked at that wall, at a gate pier or at the clock tower's shaft.
+
+| Thing | r5 | r6 | Why |
+|---|---|---|---|
+| People | 5 | 5 | unchanged: the Courier's face is next |
+| Animation, acting | 5.5 | 5.5 | unchanged |
+| Staging, camera | 5 | 7 | a face on every line, three shapes |
+| Light | 6 | 6 | sun behind; faces in open shade, flat |
+| Background | 6.5 | 7.5 | the Dragon Gate, lanterns, the crowd |
+
+Changed (the game's staging only, `v2/src/game/scenes.ts`; the studio
+set in `scene-data.ts` keeps its own):
+
+- Whoever speaks stands out in the square and looks north, at whoever
+  listens by the wall; the lens is on the wall's side of them. South of
+  the stairs nothing stands for 90 m, so behind every speaker are the
+  Dragon Gate, the market and the sky, and the sun is behind them.
+- The Courier walks in from the square to the foot of the stairs. Old
+  Yeung calls from the stones on his left. Siu Ling runs out of Train
+  Street to the old man's far side, then between the two and up.
+- "Come on, keep up!" is on her face until its subtitle has gone; then
+  from low on the first steps the Courier turns after her and walks up
+  to the lens. It was the Courier's back.
+- "He says that to everyone!" is on her face from the foot of the
+  stairs, with sky behind. It was the back of her hood.
+- The ending is two shots. From the square, as the old man sees it: the
+  Courier on the steps looks back and nods. Then from behind him as he
+  goes up to where she waits, where the player's own camera is, so the
+  hand back is short. It was one shot that looked down on his hat.
+- A subtitle stays a quarter second after its words; cuts and her run
+  wait for it. The tease's subtitle starts with its words, not before.
+
+Checked by `tests/game/scene-faces.test.ts`, on the real ground: for each
+subtitle, at its start, middle and end and at the three shapes, somebody
+who says it or hears it has their eyes in frame, is turned to the lens
+(within 69 degrees), has no wall or body between, and has 6 m clear
+behind and 12 m clear a little above that. 60 moments and more.
+
+Polish checks (docs/v2/POLISH.md):
+
+- Camera, "in a talk the speaker's face is clear of the hero, the box
+  and signs": passes for this scene, by the test and the pictures.
+- People, "eyes on you": passes; "four gestures a talk": passes (the
+  girl six, the old man eight, the Courier three). "Lids and mouths
+  hold at 1 m": fails, as before.
+
+Against the Cyberpunk references, in words: their talks hold a face
+with a long lens and a soft, layered street behind, lit from one side
+with a rim. Ours now has the layered street and the rim from the sun,
+and the right faces; it has no soft focus, and the faces themselves are
+simple next to theirs. That is the people's score, and the next round.
+
+Still failing, worst first:
+
+1. Faces at this distance: flat skin, a hard hood ring, no wet line at
+   the lids. Under the brim the Courier's eyes are two dark marks when
+   he nods on the steps; his face reads in his other three shots.
+2. Behind the Courier's own shots (looking up; coming to the steps) are
+   the clock tower's shaft and the rusty walkway: the only lens room is
+   to the north-east of him. The square's, not the scene's.
+3. No soft focus behind a face; at 1440x900 the crowd is as sharp as
+   the speaker.
+4. The first shot shows the Courier from the side and then from behind
+   as he walks to the stairs: an outline against the gate, not a face.
+   Nobody speaks in it.

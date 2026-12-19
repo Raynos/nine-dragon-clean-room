@@ -286,7 +286,7 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   // them, dark where damp, and the sky sharp in the water (a sloping road and a stair's treads as well)
   const paved = flatUp.mul(any(S.concrete, S.stone)).mul(dayP).mul(ctx.wet);
   const lowP = nA.g.mul(0.62).add(nB.r.mul(0.3)).add(nA.r.mul(0.2));
-  const dipP = smoothstep(0.47, 0.6, lowP).mul(paved), dampP = smoothstep(0.2, 0.46, lowP).mul(0.3).add(0.7).mul(paved);
+  const dipP = smoothstep(0.43, 0.66, lowP).mul(paved), dampP = smoothstep(0.2, 0.46, lowP).mul(0.3).add(0.7).mul(paved);
   const albWet = alb.mul(mix(float(1), float(0.6), wetAmt.mul(porous))).mul(mix(float(1), float(0.62), dampP)).mul(mix(float(1), float(0.82), dipP));
   // (leaves hold the rain in beads: a wet tree is not a glazed one)
   const roughWet = mix(roughDry, min(roughDry, nC.r.mul(0.14).add(0.16)), wetAmt.mul(0.85).mul(float(1).sub(is(S.foliage).mul(0.85))));
@@ -307,7 +307,11 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   // how much sky it sees (day.ts openAt): the sky's fill and the room's reflection by all of it, the sun by a part
   const open = ctx.day.openAt(P, Ng).mul(overOcc);
   mat.colorNode = albWet.mul(open.mul(0.3).add(0.7)).mul(overAll);
-  (mat as N).aoNode = open;
+  // (a pool has the sky by its own term below: the room's pale picture is kept out of it)
+  // (and at a low angle that picture is the pale of the horizon, which a street's own walls hide: a wet road seen
+  // far off is dark stone with the sky in its water, never a pale sheet)
+  const lowP2 = float(1).sub(normalize(cameraPosition.sub(P)).y.clamp(0, 1)).pow(3);
+  (mat as N).aoNode = open.mul(float(1).sub(dipP.mul(0.7))).mul(float(1).sub(paved.mul(lowP2).mul(0.72)));
   mat.roughnessNode = clamp(rough, 0.05, 1);
   mat.metalnessNode = metal;
   if (ctx.tier.bump) mat.normalNode = bumpNormal(height);
@@ -325,8 +329,13 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   const thin = any(S.cloth, S.foliage, S.paper);
   const dayFill = ctx.day.bounceAt(P, Ng).mul(open.mul(0.6).add(0.4)).mul(overAll).add(ctx.day.throughAt(P, Ng).mul(thin));
   // the sky in the standing water of a paved floor, which has no mirror of its own: the half of it the room's picture leaves out
-  const Rv = V.negate().add(vec3(0, 2, 0).mul(V.y.max(0))), Fp = float(1).sub(V.y.clamp(0, 1)).pow(4).mul(0.92).add(0.08);
-  const pool = mix(vec3(DAY.horizon[0], DAY.horizon[1], DAY.horizon[2]), vec3(DAY.zenith[0], DAY.zenith[1], DAY.zenith[2]), normalize(Rv).y.clamp(0, 1).pow(0.6)).mul(Fp).mul(dipP.add(dampP.mul(0.18))).mul(open).mul(1.1);
+  // It is the sky over the road, deep and blue and never the pale of the horizon, or the cloth roofs' own colours
+  // where one hangs in the way; less of it than a mirror's at a low angle, and broken by the stone's joints.
+  const Rv = normalize(V.negate().add(vec3(0, 2, 0).mul(V.y.max(0)))), Fp = float(1).sub(V.y.clamp(0, 1)).pow(4).mul(0.6).add(0.06);
+  const cloth = ctx.day.clothOver(P, Rv);
+  const skyP = mix(vec3(0.13, 0.27, 0.6), vec3(DAY.zenith[0], DAY.zenith[1], DAY.zenith[2]), Rv.y.clamp(0, 1).pow(0.6));
+  const inStone = is(S.stone), slabP = mix(float(1), shs.mul(0.5).add(0.5), inStone).mul(float(1).sub(joint.mul(inStone).mul(0.9)));
+  const pool = mix(skyP, cloth.rgb.mul(1.5), cloth.a).mul(Fp).mul(dipP.add(dampP.mul(0.12))).mul(slabP).mul(open);
   mat.emissiveNode = albWet.mul(fill.mul(ctx.day.lamps(P)).add(skyL.mul(float(1).sub(dayP))).add(dayFill)).add(self.mul(mix(float(1), float(0.12), dayP))).add(pool);
   (mat as N).receivedShadowNode = (shadow: N): N => ctx.day.received(shadow).mul(overLit);
   return mat;

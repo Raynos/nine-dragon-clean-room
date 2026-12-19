@@ -8,6 +8,8 @@ import * as THREE from 'three/webgpu';
 import type { Tier } from '../render/tier';
 import type { Mover } from '../actors/mover';
 import { PLAN } from '../city/plan';
+import { STAIRS } from './stairs';
+export { STAIRS };
 import { cellMid, cellOf, type CellId } from '../core/space';
 import { M as METRICS } from '../metrics';
 import { create as createBody, type Hero as Body } from '../hero/hero';
@@ -209,12 +211,6 @@ const PLACES = PLAN.districts.flatMap((d) => d.places.map((pl) => {
 /** paving whose street lamps are placed by hand, as props */
 const HAND_LIT = ['dragon-gate-square/square'];
 
-/**
- * The foot of the rim stairs, where the first scene is played. The scene's own set (v2/hero/scene-data.ts) has
- * its stairs climb toward +z from z = -2 between x = -9 and x = -6: put that set's origin at `origin` and turn it
- * by `yaw` about +y, and its stairs lie on these.
- */
-export const STAIRS = { foot: [24, -34] as [number, number], yaw: -0.927, origin: [26.9, 260, -26.8] as [number, number, number] };
 /** a layer no camera looks at */
 const UNSEEN = 30;
 

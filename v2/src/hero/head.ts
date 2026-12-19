@@ -58,11 +58,13 @@ export interface HeadBuild { geo: Geo; morphs: Float32Array[]; morphNormals: Flo
 
 const ZC = -0.004, YC = 0.08, CAP = 0.1;
 const UVK = 3, Y0 = -0.142, Y1 = YC + CAP * Math.PI / 2 + 0.004;
-const uvU = (theta: number) => { const a = Math.abs(theta) / Math.PI; return 0.5 + 0.5 * Math.sign(theta) * (UVK * a) / (1 + (UVK - 1) * a); };
+export const uvU = (theta: number) => { const a = Math.abs(theta) / Math.PI; return 0.5 + 0.5 * Math.sign(theta) * (UVK * a) / (1 + (UVK - 1) * a); };
 const uvV = (Y: number) => (Y - Y0) / (Y1 - Y0);
 /** The angle round the head a face-texture column shows, and the height a row shows (rows above the crown line are arc). */
 export const thetaOfU = (u: number) => { const w = Math.abs(2 * u - 1), a = w / (UVK - (UVK - 1) * w); return Math.sign(2 * u - 1) * a * Math.PI; };
 export const heightOfV = (v: number) => Y0 + v * (Y1 - Y0);
+/** The face texture coordinate of a point already on the skin: the same for every head. */
+export const uvAtSkin = (x: number, y: number, z: number): [number, number] => [uvU(Math.atan2(x, z - ZC)), uvV(y)];
 
 /** The sculpt, from the face numbers. */
 function sculpt(p: BodyParams, ex: number, ey: number, ez: number, R: number, yM: number, zL: number, mw: number) {
@@ -627,7 +629,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: { col: [num
     lidUp: edge(eyeRow + 1, jIn, jOut), lidLow: edge(eyeRow, jIn, jOut), lipLine: edge(mouthRow, nu - jM, jM),
     sdf,
     uvOf: (x, y) => { let z = 0.16; for (let i = 0; i < 40; i++) { const d = sdf(x, y, z); if (d < 5e-5) break; z -= d * 0.9; } return [uvU(Math.atan2(x, z - ZC)), uvV(y)]; },
-    uvAt: (x, y, z) => [uvU(Math.atan2(x, z - ZC)), uvV(y)],
+    uvAt: uvAtSkin,
     hairline, thin,
   };
   void jawPivot;

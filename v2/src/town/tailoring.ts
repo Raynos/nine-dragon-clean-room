@@ -1,5 +1,6 @@
 // Asks the worker for people's parts. Where there is no worker, or it fails, they are made here: slower, and still right.
 import { cut } from './clothes';
+import { fetchHeads } from '../heads/heads';
 import { BODIES, LOOKS, type LookId, type LookSpec } from './looks';
 import type { Made, Order } from './tailor';
 
@@ -40,5 +41,5 @@ class Tailoring {
     if (!worker) return this.here(o);
     return new Promise((done) => { this.waiting.set(o.key, { o, done }); worker.postMessage(o); });
   }
-  private async here(o: Order): Promise<Made> { return (await import('./tailor')).tailor(o); }
+  private async here(o: Order): Promise<Made> { if (o.heads) await fetchHeads(o.heads); return (await import('./tailor')).tailor(o); }
 }

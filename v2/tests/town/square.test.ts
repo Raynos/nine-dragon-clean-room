@@ -97,7 +97,9 @@ describe.each(LIVES.map((l) => [l.place, l] as const))('%s', (place, life) => {
   });
   it.runIf(life.spots.some((s) => s.id.includes('home-')))('who leans on a rail waves to a hero who comes by below, one after the other, and not again at once', () => {
     const high = plans.get(place)!.residents.filter((r) => r.role === 'watcher'), began = new Map<string, number[]>(), on = new Set<string>();
-    const a = high.find((r) => r.id.includes('home-'))!, s = a.stops[0].spot, below = nav.nearest({ x: s.x + Math.sin(s.face) * 9, y: life.ways[0].points[0][1], z: s.z + Math.cos(s.face) * 9 }, 4)!;
+    const a = high.find((r) => r.id.includes('home-'))!, s = a.stops[0].spot, out = (y: number): Vec => ({ x: s.x + Math.sin(s.face) * 9, y, z: s.z + Math.cos(s.face) * 9 });
+    // (the street under them, however far down it lies: on a stair every landing has its own)
+    const below = [2.5, 4, 6, 8, 10, 12, 14].map((d) => nav.nearest(out(s.y - d), 4)).find((q) => q && q.y < s.y - 2)!;
     const w = world(below), c = new Crowd(); c.add(plans.get(place)!);
     for (let t = 0; t < 30; t += DT) {
       c.tick(DT, w);
@@ -113,6 +115,39 @@ describe.each(LIVES.map((l) => [l.place, l] as const))('%s', (place, life) => {
     // nobody waves at a fight
     for (let t = 0; t < 60; t += DT) c.tick(DT, w);
     for (let t = 0; t < 10; t += DT) { c.tick(DT, world(below, { danger: [{ ...below, r: 1 }] })); if (t > 4) expect(of(c).filter((x) => x.job === 'wave').map((x) => x.who.id)).toEqual([]); }
+  });
+  it.runIf(life.spots.some((s) => s.greets))('who waits on the platform waves as the train comes in, all of them, and again when he steps off', () => {
+    const mine = life.spots.filter((s) => s.greets), [x, y] = mine[0].at, c = new Crowd(); c.add(plans.get(place)!);
+    const seen = (from: number, to: number, secs: number): Set<string> => { const on = new Set<string>(); for (let t = 0; t < secs; t += DT) { c.tick(DT, world({ x: x + 6, y, z: from + ((to - from) * t) / secs }, { vel: { x: 0, y: 0, z: (to - from) / secs } })); for (const a of of(c)) if (a.job === 'wave') on.add(a.who.id); } return on; };
+    const coming = [...seen(8, 33, 5)], off = [...seen(33, 32, 6)];
+    for (const s of mine) { expect(coming, 'as it comes in').toContain(s.id); expect(off, 'as he steps off').toContain(s.id); }
+  });
+  it('who walks goes round a hero who stands in the way', () => {
+    const through: string[] = [];
+    let met = 0;
+    for (const w of life.ways.filter((x) => x.who !== 'bicycles')) {
+      const r = plans.get(place)!.residents.find((x) => x.id.startsWith(`${w.id}-`))!, { pts } = r.walks[0], i = Math.floor(pts.length / 8) * 4, on: Vec = { x: pts[i], y: pts[i + 1], z: pts[i + 2] }, c = crowd(world(on), 4), near = new Map<string, number>();
+      for (let t = 0; t < 90; t += DT) { c.tick(DT, world(on)); for (const a of of(c)) if (a.doing !== 'stand' && a.doing !== 'sit' && a.far < 2) near.set(a.who.id, Math.min(near.get(a.who.id) ?? 9, a.far)); }
+      for (const [id, d] of near) { met++; if (d < 0.5) through.push(`${id} ${d.toFixed(2)}`); }
+    }
+    expect(met).toBeGreaterThan(2);
+    expect(through).toEqual([]);
+  });
+  it.runIf(life.ways.some((w) => w.who === 'bicycles'))('who rides keeps clear of a fight with a foot down and room between them, goes round the hero, and goes on when it is over', () => {
+    const ride = plans.get(place)!.residents.find((r) => r.carries === 'ride')!, { pts } = ride.walks[0], i = Math.floor(pts.length / 12) * 4, on: Vec = { x: pts[i], y: pts[i + 1], z: pts[i + 2] }, c = crowd(world(on)), riders = (): Live[] => of(c).filter((a) => a.who.carries === 'ride');
+    let met = 0;
+    for (let t = 0; t < 60; t += DT) { c.tick(DT, world(on)); for (const a of riders()) if (a.far < 3) { met++; expect(a.far, `${a.who.id}, the hero in the way`).toBeGreaterThan(0.7); } }
+    expect(met).toBeGreaterThan(0);
+    const danger = [{ ...on, r: 1 }];
+    for (let t = 0; t < 60; t += DT) c.tick(DT, world(on, { danger }));
+    for (const a of riders()) {
+      expect(a.far, a.who.id).toBeGreaterThan(8);
+      if (Math.hypot(a.vel.x, a.vel.z) < 0.1) expect(a.job, a.who.id).toBe('astride');
+      for (const b of riders()) if (a !== b) expect(dist(a.pos, b.pos), `${a.who.id} and ${b.who.id}`).toBeGreaterThan(1.6);
+    }
+    expect(riders().some((a) => a.job === 'astride'), 'somebody waits').toBe(true);
+    for (let t = 0; t < 15; t += DT) c.tick(DT, world(on));
+    for (const a of riders()) expect(a.job, a.who.id).toBe('ride');
   });
   it.runIf(life.ways.some((w) => w.who === 'bicycles'))('bicycles go round on wide bends, keep clear of everybody who stands or sits, and one comes by at least every 40 s', () => {
     const on = plans.get(place)!.residents.filter((r) => r.carries === 'ride');

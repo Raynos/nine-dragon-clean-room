@@ -1,5 +1,6 @@
 // What the city's own plan makes of a few places: the rule is docs' "rain pours down the wells and canyons and drips through
 // every gap below; the Undercity only hears it".
+import '../old-plan';
 import { describe, expect, it } from 'vitest';
 import { BED_IDS } from '../../src/audio/ambience';
 import { Listener, type Ray } from '../../src/audio/place';

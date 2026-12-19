@@ -2,7 +2,7 @@
 // it is checked, because three things change under a save: people's browsers, the quests, and the shape of the city.
 // So a step is kept with its words (steps may be put in before it), what is carried is worked out again from the
 // quests, and where they stood is a point only while that District is as it was, and a name after that.
-import { PLAN } from '../city/plan';
+import { heldPlan } from '../city/held';
 import type { Vec } from '../core/hook';
 import type { Nav } from '../foes/nav';
 import { MAIN } from '../quests/main';
@@ -23,7 +23,7 @@ const ALL: readonly Quest[] = [...MAIN, ...SIDES];
 const districtId = (on: string): string => placeOf(on).split('/')[0];
 /** changes whenever a street or a place of that District does */
 export function shapeOf(on: string): string {
-  const id = districtId(on), d = PLAN.districts.find((x) => x.id === id), s = handCity()?.shapeOf(on) ?? (d ? JSON.stringify([d.streets.map((x) => [x.id, x.path]), d.places.map((x) => [x.id, x.y, x.poly])]) : '');
+  const id = districtId(on), d = heldPlan()?.PLAN.districts.find((x) => x.id === id), s = handCity()?.shapeOf(on) ?? (d ? JSON.stringify([d.streets.map((x) => [x.id, x.path]), d.places.map((x) => [x.id, x.y, x.poly])]) : '');
   let h = 2166136261;
   for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
   return (h >>> 0).toString(36);

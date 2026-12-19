@@ -151,6 +151,14 @@ export class CityDens {
     const h = this.fight.hero.pos, i = this.todo.findIndex(({ d, at }) => Math.hypot(at.x - h.x, at.y - h.y, at.z - h.z) < NEAR && (!d.after || this.done(d.after)));
     if (i >= 0) this.put(this.todo.splice(i, 1)[0].d);
   }
+  /** two of them run there with the hero, from a place out of their sight */
+  race(id: string, from: Where): void {
+    const d = DENS.find((x) => x.id === id);
+    if (!d || this.fight.dens.has(id)) return;
+    const den = settle(d, this.nav(districtOf(d.at)), this.cols), c = groundOf(from, this.all);
+    den.foes.slice(0, 2).forEach((f, i) => { f.from = this.all.nearest({ x: c.x + i * 1.6, y: c.y, z: c.z + i * 0.8 }, 1) ?? c; });
+    this.fight.dens.add(den);
+  }
   private put(d: DenPlan, near = false): void { this.fight.dens.add(settle(d, this.nav(districtOf(d.at)), this.cols, near)); }
   /** a quest sends them: they stand there when the hero comes, or come when the hero stands there */
   need(id: string): void {

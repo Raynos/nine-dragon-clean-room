@@ -10,7 +10,8 @@ export type RGB = [number, number, number];
 export interface Dye { coat: RGB; trim: RGB; legs: RGB }
 
 const hex = (h: number): RGB => [h >> 16, (h >> 8) & 255, h & 255].map((v) => (v / 255) ** 2.2) as RGB;
-const SHIRT = [0xf3efe4, 0xe9e4d4, 0x3f8fc4, 0x2f6fa8, 0xd9483b, 0xe8b13a, 0x3f9b7a, 0xe58aa0, 0x86b8d8, 0xc9653a, 0x6f9f4a, 0xf0d9a8, 0x8a5fa8, 0x2aa3a0].map(hex);
+// (no deep blue coat: that is the railway's, and only its people wear it)
+const SHIRT = [0xf3efe4, 0xe9e4d4, 0x7cc4e4, 0xf08c6a, 0xd9483b, 0xe8b13a, 0x3f9b7a, 0xe58aa0, 0x86b8d8, 0xc9653a, 0x6f9f4a, 0xf0d9a8, 0x8a5fa8, 0x2aa3a0].map(hex);
 const LEGS = [0x44587c, 0x6a6c74, 0x8f7658, 0x3f6f96, 0xa89a7c, 0xa8474a, 0x6a8ca8, 0xd8ccb0, 0x4f7f6c].map(hex);
 const TRIM = [0xd9483b, 0xf0c24a, 0xf3efe4, 0x2f6fa8, 0x3f9b7a, 0x22262c].map(hex);
 /** who wears what their work asks for */

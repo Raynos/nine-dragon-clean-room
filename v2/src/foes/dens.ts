@@ -6,7 +6,7 @@ import { FOES, KINDS, type KindId } from './data';
 import type { Foe } from './foe';
 import type { Box3, Nav } from './nav';
 
-export interface DenFoe { kind: KindId; at: Vec; facing?: number; /** stays up here: a sniper, or one who drops */ perch?: boolean; rare?: boolean }
+export interface DenFoe { kind: KindId; at: Vec; facing?: number; /** stays up here: a sniper, or one who drops */ perch?: boolean; rare?: boolean; /** the first time it comes running to its place from here */ from?: Vec }
 export interface Den {
   id: string; name: string; level: number;
   /** step into this and they come */
@@ -48,9 +48,12 @@ export class Dens {
   private empty(d: { foes: Foe[]; in: boolean }): void { for (const x of d.foes) this.fight.remove(x); d.foes = []; d.in = false; }
   private fill(d: { den: Den; foes: Foe[]; in: boolean }): void {
     d.in = true;
+    let lead = FOES.race.lead;
     for (const x of d.den.foes) {
-      const r = KINDS[x.kind].rare;
-      d.foes.push(this.fight.spawn(x.kind, d.den.level, x.at, { facing: x.facing, perch: x.perch, den: d.den.id, nav: d.den.nav, rare: x.rare ?? (!!r && this.fight.rng.chance(r.chance)) }));
+      const r = KINDS[x.kind].rare, { from } = x;
+      x.from = undefined;
+      d.foes.push(this.fight.spawn(x.kind, d.den.level, from ?? x.at, { facing: x.facing, perch: x.perch, den: d.den.id, nav: d.den.nav, rare: x.rare ?? (!!r && this.fight.rng.chance(r.chance)) }));
+      if (from) { const f = d.foes[d.foes.length - 1]; f.home = { ...x.at }; f.race = { to: x.at, lead }; lead += 3; }
     }
     if (d.den.coming) { d.den.coming = false; this.wake(d); }
   }
