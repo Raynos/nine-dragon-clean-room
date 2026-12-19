@@ -46,8 +46,10 @@ export function faceTexture(m: HeadMarks, p: BodyParams, hair: { col: [number, n
   for (const sx of [1, -1]) {
     // cheeks: broad and soft, with a warmer heart; more on the young
     // (an old face has less blood in it, and it lies in broken patches: those are laid on further down)
-    blob(sx * 0.044, 0.012, 0.034, 0.028, rgba(255, 196, 184, (0.5 + 0.1 * young) * (1 - 0.4 * old)));
-    blob(sx * 0.041, 0.01, 0.018, 0.015, rgba(255, 186, 174, (0.32 + 0.1 * young) * (1 - 0.6 * old)));
+    // (on the cheekbone, not down beside the mouth, and with no heart to it that the eye can find the edge of: a round red
+    // patch low on the cheek is rouge)
+    blob(sx * 0.05, 0.021, 0.038, 0.027, rgba(255, 202, 192, (0.36 + 0.08 * young) * (1 - 0.4 * old)));
+    blob(sx * 0.049, 0.02, 0.024, 0.016, rgba(255, 196, 186, (0.13 + 0.07 * young) * (1 - 0.6 * old)));
     // on toward the ear
     blob(sx * 0.07, 0.03, 0.014, 0.022, rgba(255, 190, 178, 0.5));
     // the socket's own shade: in the corner by the nose, and a little under the brow. Not over the lid: a dark lid is a tired eye.
@@ -57,8 +59,9 @@ export function faceTexture(m: HeadMarks, p: BodyParams, hair: { col: [number, n
     blob(sx * (m.ex - 0.005), m.ey - 0.0115, 0.015, 0.0065, rgba(184, 156, 168, 0.4 + 0.15 * old));
     blob(sx * (m.ex + 0.006), m.ey - 0.014, 0.014, 0.006, rgba(206, 182, 186, 0.3 + 0.1 * old));
     // nostrils: a dark comma each side of a lit middle, and the crease round the wing
-    blob(sx * 0.0078, 0.0032 - 0.004 * F.noseLen, 0.0042, 0.0032, rgba(34, 14, 12, 0.92));
-    blob(sx * 0.0078, 0.0032 - 0.004 * F.noseLen, 0.0026, 0.002, rgba(20, 8, 8, 0.9));
+    // (wide, low and soft-edged: from the front a nostril is a slot under the wing, not a hole)
+    blob(sx * 0.0082, 0.0032 - 0.004 * F.noseLen, 0.0056, 0.0029, rgba(84, 46, 40, 0.8));
+    blob(sx * 0.0078, 0.003 - 0.004 * F.noseLen, 0.0032, 0.0016, rgba(30, 12, 12, 0.85));
     line(curve((t) => [sx * (0.0155 + 0.0028 * F.noseWidth + 0.0035 * Math.sin(t * Math.PI)), 0.0155 - 0.004 * F.noseLen - 0.013 * t], 8), rgba(150, 104, 96, 0.5), 2.2, 1.2);
     // the jaw: greyer and darker along its edge, from the ear to the chin
     for (let k = 0; k <= 6; k++) { const t = k / 6; blob(sx * (0.062 - 0.04 * t * t), -0.012 - 0.05 * t, 0.014, 0.012, rgba(206, 192, 186, 0.42)); }
@@ -74,11 +77,33 @@ export function faceTexture(m: HeadMarks, p: BodyParams, hair: { col: [number, n
   const lt = (1 + 0.28 * F.lips) * (1 - 0.3 * old), mw = m.mw;
   const up = (t: number): [number, number] => { const x = (t * 2 - 1) * mw, k = 1 - (x / mw) * (x / mw); return [x, m.yM + 0.0086 * lt * Math.pow(Math.max(0, k), 0.62) * (1 - 0.16 * Math.exp(-(x * x) / 0.000014))]; };
   const lo = (t: number): [number, number] => { const x = (t * 2 - 1) * mw, k = 1 - (x / mw) * (x / mw); return [x, m.yM - 0.0108 * lt * Math.pow(Math.max(0, k), 0.72)]; };
-  c.filter = `blur(${1.6 * mm}px)`; c.fillStyle = rgba(236, 190, 184, 1 - 0.35 * old);
-  c.beginPath(); curve(up, 22).forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]))); curve(lo, 22).reverse().forEach((q) => c.lineTo(q[0], q[1])); c.fill(); c.filter = 'none';
-  line(m.lipLine.map((q) => p3(q)), rgba(70, 24, 26, 0.9), 2.2, 0.7);
-  for (let i = 0; i < 46; i++) { const t = 0.08 + r() * 0.84, a = r() < 0.5 ? up(t) : lo(t), k = 0.25 + r() * 0.6; line([px(a[0], m.yM + (a[1] - m.yM) * 0.12), px(a[0] + (r() - 0.5) * 0.0012, m.yM + (a[1] - m.yM) * k)], rgba(150, 70, 70, 0.35), 1); }
-  blob(0, m.yM - 0.0065 * lt, 0.008, 0.003, rgba(255, 236, 232, 0.01));
+  // Two lips, not one bar of colour. The upper faces down and is the darker and browner; the lower takes the light and is
+  // paler and rosier, darkest where it turns in to meet the upper and along its foot. Their edges are soft: a mouth with an
+  // outline is a painted one.
+  const seam = m.lipLine.map((q) => p3(q)).sort((a, b) => a[0] - b[0]), strong = (1 - 0.35 * old) * (1 - 0.14 * male);
+  const fill = (edge: (t: number) => [number, number], col: string, blur: number) => {
+    c.filter = `blur(${blur * mm}px)`; c.fillStyle = col;
+    c.beginPath(); curve(edge, 22).forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]))); [...seam].reverse().forEach((q) => c.lineTo(q[0], q[1])); c.fill(); c.filter = 'none';
+  };
+  // (the head's own colour is already a lip's there, vertex by vertex: this lays the two tones over it and gives it its edge)
+  fill(lo, rgba(250, 218, 214, strong), 2.4);
+  fill(up, rgba(226, 182, 178, strong), 1.8);
+  // the lower lip's roll: shade under the seam and along its foot, the middle left to the light
+  line(seam.map((q) => [q[0], q[1] + 2.2 * mm] as [number, number]), rgba(176, 104, 102, 0.5 * strong), 4.5, 2.2);
+  line(curve((t) => { const q = lo(0.14 + 0.72 * t); return [q[0], q[1] + 0.0012]; }, 14), rgba(206, 150, 146, 0.45 * strong), 2.6, 2);
+  // the upper lip's bow: darker toward the seam, and under its two peaks
+  line(seam.map((q) => [q[0], q[1] - 1.6 * mm] as [number, number]), rgba(170, 100, 98, 0.4 * strong), 3.2, 1.8);
+  // where they meet: a soft shadow, and in it a thin dark line that is strongest in the middle and gives out before the corners
+  line(seam, rgba(120, 56, 56, 0.5), 3.6, 1.6);
+  const core = seam.filter((_q, i) => i > 0 && i < seam.length - 1);
+  line(core, rgba(60, 22, 22, 0.62), 1.25, 0.6);
+  // the corners go in: a dimple of shade at each, deepest at its heart, drawn on out and a little down
+  for (const sx of [1, -1]) {
+    blob(sx * (mw + 0.0008), m.yM - 0.0004, 0.0052, 0.004, rgba(168, 120, 114, 0.6));
+    blob(sx * (mw - 0.0004), m.yM - 0.0002, 0.0026, 0.0019, rgba(70, 30, 30, 0.75));
+    line(curve((t) => [sx * (mw + 0.0006 + 0.0034 * t), m.yM - 0.0006 - 0.0042 * t * t], 5), rgba(150, 104, 98, 0.36), 2.2, 1.4);
+  }
+  for (let i = 0; i < 46; i++) { const t = 0.08 + r() * 0.84, a = r() < 0.5 ? up(t) : lo(t), k = 0.25 + r() * 0.6; line([px(a[0], m.yM + (a[1] - m.yM) * 0.12), px(a[0] + (r() - 0.5) * 0.0012, m.yM + (a[1] - m.yM) * k)], rgba(150, 70, 70, 0.3), 1); }
 
   // brows: single hairs, thick and upright by the nose, thin and lying over toward the temple
   const dark = (k: number, a: number) => rgba(hair.col[0] * 255 * 3 * k + 14, hair.col[1] * 255 * 3 * k + 11, hair.col[2] * 255 * 3 * k + 10, a);
@@ -95,7 +120,7 @@ export function faceTexture(m: HeadMarks, p: BodyParams, hair: { col: [number, n
       const th = (0.0064 - 0.0042 * t) * (0.7 + 0.3 * heavy), x = 0.0085 + 0.047 * t, y = browY(t) + (r() + r() - 1) * 0.5 * th;
       // by the nose they stand up; further along they lie over toward the temple, the upper ones down and the lower ones up
       const lie = (browY(t) - y) / th, ang = 1.35 - 1.6 * Math.min(1, t * 1.6) + lie * 0.9 + (r() - 0.5) * 0.6, len = 0.0026 + r() * 0.0038;
-      line([px(sx * x, y), px(sx * (x + Math.cos(ang) * len), y + Math.sin(ang) * len * 0.8)], dark(0.7 + 0.7 * r(), 0.22 + 0.38 * r()), 0.8 + 0.6 * r());
+      line([px(sx * x, y), px(sx * (x + Math.cos(ang) * len), y + Math.sin(ang) * len * 0.8)], dark(0.7 + 0.7 * r(), 0.3 + 0.4 * r()), 0.8 + 0.6 * r());
     }
   }
   // lids: lash line above, a faint one below, the fold

@@ -113,7 +113,8 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
   const wear = smoothstep(0.75, 0.3, P0.y).mul(mx_noise_float(P0.mul(vec3(17, 9, 17))).mul(0.5).add(0.6)).add(foldH.mul(0.18)).mul(foldK.min(1)).clamp(0, 1);
   // Living skin is not one colour: red and sallow patches a centimetre or two across, finer mottle inside them, more with age.
   const patch: any = mx_noise_float(P0.mul(46)), mottle: any = mx_noise_float(P0.mul(210)), fine: any = mx_noise_float(P0.mul(900));
-  const skinVar = patch.mul(0.6).add(mottle.mul(0.4)).mul(age.mul(0.7).add(0.75));
+  // (the big patches come with years: on a young face one of them on a cheek is a dab of rouge)
+  const skinVar = patch.mul(0.6).mul(age.mul(0.75).add(0.25)).add(mottle.mul(0.4)).mul(age.mul(0.7).add(0.75));
   const skinTint = vec3(1, 1, 1).add(vec3(0.1, -0.035, -0.075).mul(skinVar)).mul(fine.mul(0.035).add(1));
 
   let base: any = vc.rgb;

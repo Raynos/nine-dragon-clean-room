@@ -642,3 +642,45 @@ Still wrong, worst first:
 3. In the shade of the first road the dark robe loses its shape on
    the phone, as the Courier's back does.
 4. Knocked down it lies with its knees up, as a living man does.
+
+## Loop round 9 (2026-12-19): mouths, brows and cheeks
+
+Pictures in r9/: faces.jpg (studio, 0.8 m: the Courier, Siu Ling, Old
+Yeung, Auntie Seven) and five moments of the first scene from the game
+at 402x874, the shape it was judged at. Not shot at 1440x900 this
+round. Round 8's pictures are gone.
+
+| Thing                | R8  | R9  |
+|----------------------|-----|-----|
+| People               | 6   | 6.5 |
+| Animation and acting | 5.5 | 5.5 |
+| Staging and camera   | 7   | 7   |
+| Light                | 6   | 6   |
+| Background           | 7.5 | 7.5 |
+
+Against the references, in words: their mouths have a wet inner
+edge, teeth that catch light, and corners that sit in a fold of the
+cheek. Ours now have two tones and corners that go in, which is the
+difference between a sticker and a mouth at a metre, and no more than
+that. Their brows are hairs with skin between; ours are now brown and
+thin where they were a stroke of ink, but still more line than hair.
+
+What changed:
+
+- Lips: the upper darker and browner, the lower paler with shade
+  under the seam and along its foot; soft edges; the line where they
+  meet is a soft shadow with a thin core that stops short of the
+  corners; a dimple of shade at each corner.
+- Brows: the cards over the painted hairs were near black and solid.
+  Now about half as dense and a little of the skin's colour in them.
+- Cheeks: the red moved up to the cheekbone and lost its heart. The
+  round patch on Siu Ling's cheek was not paint: it was the skin
+  shader's big blotches, which now come with years and are faint on
+  the young.
+- Nostrils: a wide low slot, soft-edged, where there were two dots.
+
+Polish, People line: "mouths hold at 1 m" is nearer and still fails:
+no depth between the lips, no wet edge. Brows hold at 1 m on Siu Ling,
+not on the Courier, whose are thin for a man now.
+
+Lowest is still animation and acting, 5.5.
