@@ -7,7 +7,8 @@ import type { Place } from '../core/place';
 import { angDiff, clamp, damp } from '../core/rng';
 import { BODY_C, M } from '../metrics';
 
-export type MoveAction = 'jump' | 'dodge' | 'grapple';
+/** sprint: the stick pushed past its rim (touch). Keys and pads sprint out of a dodge; so can a thumb. */
+export type MoveAction = 'jump' | 'dodge' | 'grapple' | 'sprint';
 /** what the hero reads of the sticks and buttons (core/input.ts, or a bot) */
 export interface Controls {
   /** x right, y forward, as the camera sees it */
@@ -159,6 +160,7 @@ export class Mover {
   private tickMove(c: Controls, wx: number, wz: number, wl: number): void {
     const v = this.vel;
     if (wl < 0.6) this.sprinting = false;
+    else if (this.grounded && c.isHeld('sprint')) this.sprinting = true;
     const speed = this.sprinting ? M.sprintSpeed : wl < 0.45 ? M.walkSpeed / Math.max(wl, 0.2) : M.runSpeed;
     if (this.grounded) {
       this.steer(wx * wl, wz * wl, speed, wl > 0.01 ? M.groundAccel : M.groundStop);

@@ -1,6 +1,7 @@
 // Nine Dragon City V2: boot and loop.
 //   ?tier=phone|desktop  the tier (else by device)     ?gl=1    WebGPURenderer's WebGL2 backend
 //   ?course=1            the movement test course      ?live=1  frame readings on the page
+//   ?touch=1             the touch controls from the start (else by device, or at the first finger)
 import * as THREE from 'three/webgpu';
 import { SpringCamera } from './actors/camera';
 import { Mover } from './actors/mover';
@@ -16,6 +17,7 @@ import { M } from './metrics';
 import { FrameGovernor, TickClock } from './render/frames';
 import { pickTier } from './render/tier';
 import { View } from './render/view';
+import { touchControls } from './ui/touch';
 
 const q = new URLSearchParams(location.search);
 // before anything is built: everything after this may depend on it
@@ -37,6 +39,8 @@ async function boot() {
   const cam = new SpringCamera(phys);
   const view = new View(renderer, tier, geo);
   const input = new Input(canvas);
+  const coarse = matchMedia('(pointer: coarse)').matches;
+  const drawTouch = touchControls(input, coarse || q.get('touch') === '1');
 
   const resize = () => view.resize(innerWidth, innerHeight, Math.min(devicePixelRatio, tier.maxDpr));
   addEventListener('resize', resize);
@@ -45,8 +49,8 @@ async function boot() {
   const size = () => `${canvas.width}x${canvas.height}`;
   const name = () => `${tier.name} tier, ${backend}, ${size()}, held to ${tier.fps} fps`;
   const live = q.get('live') === '1' ? livePanel(tier.fps, () => `${tier.name} tier, ${backend}, ${size()}`) : null;
-  const keys = course && tier.name === 'desktop'
-    ? '\nclick to look; WASD run, Space jump (again in the air; hold to glide), Shift dodge, then sprint (dive when high), Q hook, R start' : '';
+  const keys = () => (course && !document.body.classList.contains('touch')
+    ? '\nclick to look; WASD run, Space jump (again in the air; hold to glide), Shift dodge, then sprint (dive when high), Q hook, R start' : '');
 
   const governor = new FrameGovernor(tier.fps), clock = new TickClock();
   const was = { ...hero.pos }, feet = { ...hero.pos }, turned = { x: 0, y: 0 };
@@ -78,12 +82,13 @@ async function boot() {
     cam.speedFov = damp(cam.speedFov, rush * 12, 5, dt);
     cam.update(dt, feet, innerWidth / innerHeight, { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) });
     view.draw(hero, feet, cam);
+    drawTouch(hero.hook !== null);
 
     live?.(now);
     if (now - tagged > 200) {
       tagged = now;
       const pace = hero.grounded ? Math.hypot(hero.vel.x, hero.vel.z) : hero.speed;
-      tag.textContent = `${name()}\n${hero.st}, ${pace.toFixed(1)} m/s, height ${hero.pos.y.toFixed(1)} m, stamina ${hero.stamina.toFixed(0)}${keys}`;
+      tag.textContent = `${name()}\n${hero.st}, ${pace.toFixed(1)} m/s, height ${hero.pos.y.toFixed(1)} m, stamina ${hero.stamina.toFixed(0)}${keys()}`;
     }
   });
   (window as any).__v2 = { tier, backend, hero, cam, place, input, renderer, view, geo };
