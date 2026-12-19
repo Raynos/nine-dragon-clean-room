@@ -9,6 +9,7 @@ import type { Tier } from '../render/tier';
 import type { Mover } from '../actors/mover';
 import { PLAN } from '../city/plan';
 import { STAIRS } from './stairs';
+export { STAIRS };
 import { cellMid, cellOf, type CellId } from '../core/space';
 import { M as METRICS } from '../metrics';
 import { create as createBody, type Hero as Body } from '../hero/hero';
