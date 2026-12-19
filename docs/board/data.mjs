@@ -6,39 +6,30 @@ export const updated = '19 December 2026';
 
 // What runs side by side. state: now, next or wait.
 export const lanes = [
-  { id: 'daylight', title: 'Daylight', state: 'now', to: 'plan-slice', img: 'n/look-sunny-wide.jpg',
-    now: 'On the new streets and online. About 5 out of 10 against the painting.',
-    next: 'Homes with plants and clutter, better far towers and trees.' },
-  { id: 'first-ten', title: 'Your first ten minutes, on new streets', state: 'now', to: 'play', img: 'n/new-streets-play.jpg',
-    now: 'The game now runs on new streets built by hand, in daylight: one straight market road, one open square, one street to the tower. It is online. A bot plays quests 1 to 4 from start to end.',
-    next: 'Four spots where newcomers go wrong, then quest 5 in Taiping Ward.' },
-  { id: 'taiping', title: 'Taiping Ward in grey', state: 'now', to: 'city-taiping-ward', img: 'n/taiping-day-03.jpg',
-    now: 'Round 2 is in: open to the sky, in daylight, and walked both ways by a bot. It waits for its turn as quest 5.',
-    next: 'Rebuilt by hand. It opens with quest 5, after Eighteen Steps.' },
-  { id: 'plan', title: 'How the whole city fits together', state: 'now', to: 'city', img: 'n/city-open.jpg',
-    now: 'The opened city, as plain blocks. The square now gets full sun, and only the undercity is dark.',
-    next: 'West Market and Eighteen Steps are open. Taiping Ward and Dragon Vein stand in grey, waiting for quests 5 and 6.' },
-  { id: 'mockups', title: 'Mockups, ten for each District', state: 'now', to: 'city', img: 'c/slice-dragon-vein-05-valve-floor.jpg',
-    now: 'Round 1 for the six Districts of levels 1 to 6.',
-    next: 'Round 2 is painted over real grey screenshots, one District at a time.' },
-  { id: 'scene', title: 'The first cutscene', state: 'now', to: 'scenes', img: 'n/scene3.jpg',
-    now: 'Moving out of its bare black set and into the real square.',
-    next: 'Better hair, faces and hands. Then the arrival scene.' },
-  { id: 'look', title: 'How the square looks', state: 'now', to: 'game', img: 'p/2026-12-18-look-desktop.jpg',
-    now: 'Less glare, clearer light on the Courier, and a square you can read on a phone.',
-    next: 'Title, loading, menus, shop and fight screens, designed for phone and desktop.' },
-  { id: 'people', title: 'People who live there', state: 'now', to: 'game', img: 'n/people.jpg',
-    now: '57 people in the square. They step aside, shelter from rain and run from fights. Going into the playable game.',
-    next: 'Sitting, cowering, and three places to be each day.' },
+  { id: 'first-ten', title: 'The whole story, quests 1 to 8', state: 'now', to: 'play', img: 'n/eight-quests-run.jpg',
+    now: 'All eight quests of levels 1 to 6 are online, over six streets built by hand. A bot plays them from start to the written ending.',
+    next: 'A fresh test of whether newcomers find the way, then pace: no dull stretch longer than 40 seconds.' },
+  { id: 'daylight', title: 'How the city looks', state: 'now', to: 'plan-slice', img: 'n/look-r19.jpg',
+    now: 'House fronts with balconies, plants and shutters, and far towers that look lived in. About 6 out of 10 against the painting.',
+    next: 'Trees, haze, West Market’s lanterns, then Taiping Ward and Dragon Vein.' },
+  { id: 'people', title: 'People and enemies', state: 'now', to: 'game', img: 'n/painted-faces.jpg',
+    now: 'All three gangs have real bodies. Faces have bones and real skin colour. Chief Engineer Ma is in.',
+    next: 'Two enemies in Dragon Vein, mouths, and people who sit down and duck when a fight starts.' },
+  { id: 'scene', title: 'The first cutscene', state: 'now', to: 'scenes', img: 'n/scene8.jpg',
+    now: 'It plays in the real square in daylight, and every line shows a face.',
+    next: 'Mouths and brows.' },
+  { id: 'smooth', title: 'Smooth on a phone', state: 'now', to: 'polish', img: 'n/four-quests-run.jpg',
+    now: 'Nine and a half minutes at half speed on a Mac browser: one slow frame. Not yet tried on a real iPhone since your last test.',
+    next: 'A 20 minute run that watches memory.' },
 ];
 
 // The six steps every District goes through. 0 to do, 1 now, 2 done. Mockups are counted from the pictures.
 export const steps = ['Mockups', 'Built in grey', 'Walked and passed', 'Painted over the grey', 'Real graphics', 'People and quests'];
 
 export const districts = [
-  { id: 'dragon-gate-square', name: 'Dragon Gate Square', levels: '1 to 2', at: [0, 0, 0, 1, 1],
-    idea: 'The square you arrive in, and the places round it.', note: 'This one was started before the new way of working, so its graphics are ahead of its layout.',
-    see: 'play/?city=1&dress=1&at=dragon-gate-square&yaw=180',
+  { id: 'dragon-gate-square', name: 'Dragon Gate Square', levels: '1 to 2', at: [2, 2, 2, 1, 1],
+    idea: 'The square you arrive in, and the places round it.',
+    see: 'play/?place=dragon-gate-square&dress=1',
     cover: 'p/2026-12-18-look-desktop.jpg',
     grey: [['p/2026-12-18-city-square.jpg', 'The square today, in the engine']],
     shots: [
@@ -53,9 +44,9 @@ export const districts = [
       ['09-kite-ledge', 'Kite Village from below', 'The pocket you visit at level 3.'],
       ['10-quiet-hour', 'A quiet hour', 'Slow exercises before the stalls open.'],
     ] },
-  { id: 'through-tower-station', name: 'Through-Tower Station', levels: '1 to 2', at: [0, 0, 0, 0, 0],
+  { id: 'through-tower-station', name: 'Through-Tower Station', levels: '1 to 2', at: [2, 2, 0, 1, 1],
     idea: 'The train runs through the middle of a tower of homes.',
-    see: 'play/?city=1&dress=1&at=through-tower-station',
+    see: 'play/?place=through-tower-station&dress=1',
     shots: [
       ['01-platform', 'The Platform', 'Inside the tower.'],
       ['02-train-arrives', 'The train comes in', 'Out of the rain, through the wall.'],
@@ -68,9 +59,9 @@ export const districts = [
       ['09-conductors-office', 'Pang’s office', 'The door that sticks.'],
       ['10-roof-stair', 'The shut way up', 'The upper city behind a chained gate.'],
     ] },
-  { id: 'west-market', name: 'West Market', levels: '2 to 3', at: [0, 0, 0, 0, 0],
+  { id: 'west-market', name: 'West Market', levels: '2 to 3', at: [2, 2, 0, 1, 1],
     idea: 'A night market that took over an old car park.',
-    see: 'play/?city=1&dress=1&at=west-market',
+    see: 'play/?place=west-market&dress=1',
     shots: [
       ['01-gate-hall', 'The Gate Hall', 'The way in, under the turning sign.'],
       ['02-the-ramp', 'The Ramp', 'Stalls all the way up.'],
@@ -83,9 +74,9 @@ export const districts = [
       ['09-delivery-chase', 'The chase', 'Down the ramp at full crowd.'],
       ['10-from-the-train-stop', 'From the train stop', 'The whole market across the gap.'],
     ] },
-  { id: 'eighteen-steps', name: 'Eighteen Steps', levels: '2 to 4', at: [0, 0, 0, 0, 0],
+  { id: 'eighteen-steps', name: 'Eighteen Steps', levels: '2 to 4', at: [2, 2, 0, 1, 1],
     idea: 'A stair street made of rooms, with houses built across it again and again.',
-    see: 'play/?city=1&dress=1&at=eighteen-steps',
+    see: 'play/?place=eighteen-steps&dress=1',
     shots: [
       ['01-head-of-stairs', 'The Head of the Stairs', 'Looking down the whole street.'],
       ['02-barbers-landing', 'The Barber’s Landing', 'Shaves, chess, and the stair going on.'],
@@ -98,9 +89,9 @@ export const districts = [
       ['09-over-the-stair', 'Over the stair', 'Through the upper floors of the houses.'],
       ['10-the-foot', 'The Foot', 'Taiping Ward starts behind the water tank.'],
     ] },
-  { id: 'taiping-ward', name: 'Taiping Ward', levels: '4 to 5', at: [1, 0, 1, 0, 0],
+  { id: 'taiping-ward', name: 'Taiping Ward', levels: '4 to 5', at: [2, 2, 1, 1, 1],
     idea: 'Everyone lives round Mr. Ho’s noodle pot. Streets, flats and washing lines are stacked on every side of one tall court.',
-    see: 'play/?city=1&dress=1&at=taiping-ward', seeNote: 'The link shows the old, generated version. The new one is below and not online yet.',
+    see: 'play/?place=taiping-ward&dress=1',
     built: { round: 'Round 2: painted over the real grey', text: 'Left is the real model. Right is the same screenshot, painted. All ten show one building, because every wall, window and stair comes from the model. They also show what the grey still lacks: the floors are too wide and empty, the light is too brown, and the view from the bridge is badly framed. Nobody has walked it yet.', from: 'n/taiping-grey-', paint: 'n/taiping-over-' },
     greyTitle: 'The plan it is being built from', grey: [['n/taiping-section.jpg', 'The builder’s drawing: the plan from above, two cuts through it, and what each room is for']],
     shots: [
@@ -115,9 +106,9 @@ export const districts = [
       ['09-blackout', 'The blackout', 'The fight when the power dies.'],
       ['10-edge-to-the-vein', 'The edge', 'Dragon Vein’s red pipes are right across the gap.'],
     ] },
-  { id: 'dragon-vein', name: 'Dragon Vein', levels: '5 to 6', at: [0, 0, 0, 0, 0],
+  { id: 'dragon-vein', name: 'Dragon Vein', levels: '5 to 6', at: [2, 2, 0, 1, 1],
     idea: 'The city’s great red pipes, and the families who live between them.',
-    see: 'play/?city=1&dress=1&at=dragon-vein',
+    see: 'play/?place=dragon-vein&dress=1',
     shots: [
       ['01-pipe-gate', 'The Pipe Gate', 'The way in from the market.'],
       ['02-trunk-shaft-up', 'The Trunk Shaft, up', 'Three pipes and the walkways round them.'],
@@ -153,10 +144,10 @@ export const upper = [
 ];
 
 export const play = {
-  main: [SITE + 'play/?city=1&new=1', 'Play the first ten minutes', 'The new streets in daylight: market road, square, Train Street, tower. Quests 1 and 2, then it stops and says so. Enemies are still plain capsules.'],
+  main: [SITE + 'play/?city=1&new=1', 'Play the game', 'Levels 1 to 6: eight quests over six streets, from the market road to the lift over the Throat. This link starts a new game and wipes the old save.'],
   more: [
     [SITE + 'play/?city=1', 'Go on where you stopped', 'It saves by itself.'],
-    [SITE + 'play/?city=1&dress=1&at=dragon-gate-square&yaw=180', 'Walk the old dark square with graphics', 'The look before daylight. It will be replaced.'],
+    [SITE + 'play/?place=dragon-gate-square&dress=1', 'Walk the square on your own', 'Just the street: no people, no quests.'],
     [SITE + 'play/?scene=dont-go', 'Watch the first scene in the game', 'Turn the sound on.'],
     [SITE + 'play/?arena=1', 'Fight in the grey arena', 'Thirteen kinds of foe and three weapons.'],
     [SITE + 'play/?course=1', 'Try the movement course', 'Run, double jump, glide and hook.'],
@@ -177,8 +168,8 @@ export const scenes = [
       { name: 'Round 1', text: 'First voices, first staging. The kid looks like an adult and the hair sits like a helmet.', clips: [['p/2026-12-18-scene-tall.mp4', 'Upright'], ['p/2026-12-18-scene-wide.mp4', 'Sideways']] },
     ] },
   { id: 'arrival', title: 'Arrival', kind: 'Around you, 45 seconds', state: 'next', text: 'The covered road opens on the square. A calm voice reads a notice over the lift speaker.' },
-  { id: 'plumb-line', title: 'The plumb line', kind: 'Framed, 70 seconds', state: 'next', text: 'You hand Chief Engineer Ma her parcel. It does not hang straight.' },
-  { id: 'lift-sticks', title: 'The lift sticks', kind: 'Around you, 40 seconds', state: 'next', text: 'Cups slide, a crack runs across the paving, and everyone looks up.' },
+  { id: 'plumb-line', title: 'The plumb line', kind: 'Framed, 70 seconds', state: 'now', text: 'You hand Chief Engineer Ma her parcel. It does not hang straight.' },
+  { id: 'lift-sticks', title: 'The lift sticks', kind: 'Around you, 40 seconds', state: 'now', text: 'Cups slide, a crack runs across the paving, and everyone looks up.' },
 ];
 
 export const quests = [
@@ -257,6 +248,8 @@ export const decided = [
 
 // Newest first: [day, title, text, pictures]. Append at the top, never rewrite.
 export const diary = [
+  ['19 December', 'All eight quests are in', 'The story of levels 1 to 6 now plays to its written ending, through Taiping Ward and Dragon Vein. A bot played nine and a half minutes from a new game, into quest 7, with one slow frame. House fronts and far towers are new too.', ['n/eight-quests-run.jpg']],
+  ['19 December', 'The third gang, and settings', 'The Painted Faces have bodies: black silk, white masks, one strong colour each. New settings: left-handed touch, your own keys, captions, five sound levels, camera and shake. If the picture is lost, the game says so and opens again.', ['n/painted-faces.jpg', 'n/scene8.jpg']],
   ['19 December', 'Can a newcomer find the way?', 'Three fresh AI viewers, who knew nothing about the game, looked at 28 places with the marker hidden and said which way they would walk. They were right 25, 24 and 25 times, or 88 in 100. The bar is 9 in 10. Most of the misses come from three spots, and those are being fixed.', ['n/strangers-05.jpg']],
   ['19 December', 'Deeper light, and a first scene with faces', 'The picture is no longer pale: dark wet stone, real shade, warm sun. Every line in the first scene now shows a face. Loading takes about a third less time, and the train now goes where the quest sends you.', ['n/deeper-light-run.jpg', 'n/scene6.jpg']],
   ['19 December', 'Dragon Vein stands in grey', 'The one dark street in this part of the game. You follow a red pipe as thick as a house, from daylight to daylight. All six streets of the first slice are now built by hand.', ['n/dragon-vein-grey.jpg']],
