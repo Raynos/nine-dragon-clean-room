@@ -11,6 +11,30 @@ import { rng } from '../src/look/rng';
 
 // the plan, on the 3.2 m bay grid
 export const SQ = { x0: -11.2, x1: 17.6, z0: -44.8, z1: 0, bridgeHalf: 4.8, bridgeZ: 14.4, alleyHalf: 4.8, alleyZ: -92.8, canyonX: 49.6 };
+/**
+ * Where a body may stand, for the proof page's walk and for whoever places people: floors and
+ * solids as [x0, z0, x1, z1]. `marks` are the spots the mockup puts people, each with a facing
+ * (radians, 0 looks north): the Courier lane stands its crowd there, 1.7 m tall, to check scale.
+ */
+export const WALK = {
+  start: [0, 6] as [number, number],
+  floors: [[-11.2, -44.8, 17.6, 0], [-4.8, 0, 4.8, 38], [-4.8, -92.8, 4.8, -44.8]] as [number, number, number, number][],
+  solids: [
+    [-10.4, -41.4, 7.4, -30.6],   // the temple's plinth and steps
+    [-2.4, -27.2, -0.6, -25.4],   // the incense burner
+    [-11.2, -23.6, -6.7, -1.2],   // the west stall row
+    [6.6, -15.3, 10.5, -6.4],     // the two stalls on the paving
+    [10.9, -25.2, 15.9, -20.0],   // the bounty wall
+  ] as [number, number, number, number][],
+  marks: [
+    [-6.2, -5.0, 1.57], [-6.2, -14.0, 1.57], [-6.0, -19.0, 1.57],   // at the stalls, buying
+    [-9.3, -7.9, -1.57], [-9.3, -16.9, -1.57],                      // behind the counters, cooking
+    [-1.5, -29.4, 0], [1.2, -28.6, 0.3], [-4.0, -27.5, -0.2],       // before the temple steps
+    [12.4, -19.4, 0.72], [14.0, -19.0, 0.6],                        // reading the bounty wall
+    [3.0, -10.0, 3.0], [0.5, -16.0, 0.4], [9.0, -3.0, 2.0],         // crossing the square under umbrellas
+  ] as [number, number, number][],
+};
+
 /** The sky over the square and the Throat beside it: the jagged gap the Spire stands in. */
 export const SKY = { rect: [-11.2, -44.8, 49.6, 14.4] as [number, number, number, number], top: 98, falloff: 95 };
 export const FIELD = { min: new THREE.Vector3(-16, -4, -50), max: new THREE.Vector3(36, 30, 16) };

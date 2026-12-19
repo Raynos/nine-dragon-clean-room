@@ -5,13 +5,16 @@
 //   ?grade=a|b|c          tone curve variants for a taste board
 //   ?cam=<id>             start on a camera from cameras.json
 //   ?still=1              no loop: frames are drawn only when a script asks
+//   ?walk=0|1             fly (desktop default) or walk at eye height with collision (touch default)
+// Touch: the left thumb walks, the right thumb looks. The first line on the frame is the frame rate:
+// now, the mean of the last 4 s, and the worst frame in them.
 // window.__look is the script surface: pose(), shot(), shootSet(), clip(), measure().
 import * as THREE from 'three/webgpu';
 import { pickTier } from '../src/render/tier';
 import { FrameGovernor } from '../src/render/frames';
 import { createLook, type Look } from '../src/look/index';
 import type { Grade } from '../src/look/post';
-import { buildSquare, FIELD, SKY } from './square';
+import { buildSquare, FIELD, SKY, WALK } from './square';
 import camerasJson from './cameras.json';
 
 const T0 = performance.now();
@@ -64,6 +67,7 @@ if (mist) { look.air.scatter.value = { a: 0.05, b: 0.24, c: 0.5 }[mist] ?? 0.24;
 if (neon) look.lamps.gain.value = { a: 0.18, b: 0.34, c: 0.6 }[neon] ?? 0.34;
 const tBuilt = performance.now();
 pose(q.get('cam') ?? 'hero');
+if (!q.get('cam') && (q.get('walk') ? q.get('walk') === '1' : matchMedia('(pointer: coarse)').matches)) { camera.position.set(WALK.start[0], 1.7, WALK.start[1]); yaw = 0; pitch = 0.08; }
 await look.finish(new THREE.Vector3(0, 2.2, -14));
 const tReady = performance.now();
 
@@ -193,10 +197,11 @@ async function clip(name: string, keys: Cam[], seconds = 8, fps = 30): Promise<n
     camera.position.copy(p); camera.lookAt(l);
     camera.fov = camera.aspect < 1 ? 74 : 58; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
     frame(100 + fi / fps);
-    if (i < 24) continue;
-    await gpuDone();
+    if (i < 24) { if (i % 8 === 7) await gpuDone(); continue; }
+    // copy in the same task as the draw: once the task ends a WebGPU canvas is presented and cleared
     pad.width = renderer.domElement.width; pad.height = renderer.domElement.height;
     pad.getContext('2d')!.drawImage(renderer.domElement, 0, 0);
+    await gpuDone();
     const blob: Blob = await new Promise(res => pad.toBlob(b => res(b!), 'image/jpeg', 0.93));
     await fetch(`/__shot?name=${name}-${String(fi).padStart(4, '0')}.jpg&dir=frames`, { method: 'POST', body: blob });
   }
@@ -204,30 +209,86 @@ async function clip(name: string, keys: Cam[], seconds = 8, fps = 30): Promise<n
   return n;
 }
 
-// ---- a plain fly camera for looking round by hand: drag to look, WASD / arrows to move, Q E down and up ----
+// ---- looking round by hand ----
+// Mouse and keys: drag to look, WASD / arrows to move, Q E down and up (fly), Shift to hurry.
+// Touch: a thumb on the left half walks, a thumb on the right half looks.
+const coarse = matchMedia('(pointer: coarse)').matches;
+const walking = q.get('walk') ? q.get('walk') === '1' : coarse;
+const EYE = 1.7, BODY = 0.4;
 const keys = new Set<string>();
 addEventListener('keydown', e => keys.add(e.code));
 addEventListener('keyup', e => keys.delete(e.code));
-let drag: { x: number; y: number } | null = null;
-canvas.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY }; canvas.setPointerCapture(e.pointerId); });
-canvas.addEventListener('pointerup', () => { drag = null; });
-canvas.addEventListener('pointermove', e => {
-  if (!drag) return;
-  yaw -= (e.clientX - drag.x) * 0.004; pitch = Math.max(-1.4, Math.min(1.4, pitch - (e.clientY - drag.y) * 0.004));
-  drag = { x: e.clientX, y: e.clientY };
+const sticks = new Map<number, { side: 'walk' | 'look'; x0: number; y0: number; x: number; y: number }>();
+const walkStick = { x: 0, y: 0 };
+canvas.addEventListener('pointerdown', e => {
+  const touch = e.pointerType === 'touch';
+  sticks.set(e.pointerId, { side: touch && e.clientX < innerWidth / 2 ? 'walk' : 'look', x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY });
+  canvas.setPointerCapture(e.pointerId);
 });
+const lift = (e: PointerEvent) => { if (sticks.get(e.pointerId)?.side === 'walk') { walkStick.x = 0; walkStick.y = 0; } sticks.delete(e.pointerId); };
+canvas.addEventListener('pointerup', lift);
+canvas.addEventListener('pointercancel', lift);
+canvas.addEventListener('pointermove', e => {
+  const s = sticks.get(e.pointerId);
+  if (!s) return;
+  if (s.side === 'look') {
+    const k = e.pointerType === 'touch' ? 0.006 : 0.004;
+    yaw -= (e.clientX - s.x) * k; pitch = Math.max(-1.4, Math.min(1.4, pitch - (e.clientY - s.y) * k));
+  } else {
+    // a stick 60 px long, centred where the thumb came down
+    walkStick.x = Math.max(-1, Math.min(1, (e.clientX - s.x0) / 60));
+    walkStick.y = Math.max(-1, Math.min(1, (e.clientY - s.y0) / 60));
+  }
+  s.x = e.clientX; s.y = e.clientY;
+});
+/** May a body stand at x, z? Inside a walkable rect and clear of every solid. */
+function standable(x: number, z: number): boolean {
+  // the body's four sides must each be over some floor, so floors that touch join without a seam
+  const over = (px: number, pz: number) => WALK.floors.some(([x0, z0, x1, z1]) => px >= x0 && px <= x1 && pz >= z0 && pz <= z1);
+  if (!over(x - BODY, z) || !over(x + BODY, z) || !over(x, z - BODY) || !over(x, z + BODY)) return false;
+  for (const [x0, z0, x1, z1] of WALK.solids) if (x > x0 - BODY && x < x1 + BODY && z > z0 - BODY && z < z1 + BODY) return false;
+  return true;
+}
 function fly(dt: number): void {
   const f = new THREE.Vector3(-Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch));
   const rgt = new THREE.Vector3(Math.cos(yaw), 0, -Math.sin(yaw));
-  const sp = (keys.has('ShiftLeft') ? 14 : 4) * dt;
-  if (keys.has('KeyW') || keys.has('ArrowUp')) camera.position.addScaledVector(f, sp);
-  if (keys.has('KeyS') || keys.has('ArrowDown')) camera.position.addScaledVector(f, -sp);
-  if (keys.has('KeyA') || keys.has('ArrowLeft')) camera.position.addScaledVector(rgt, -sp);
-  if (keys.has('KeyD') || keys.has('ArrowRight')) camera.position.addScaledVector(rgt, sp);
-  if (keys.has('KeyE')) camera.position.y += sp;
-  if (keys.has('KeyQ')) camera.position.y -= sp;
+  let mx = walkStick.x, mz = -walkStick.y;
+  if (keys.has('KeyW') || keys.has('ArrowUp')) mz += 1;
+  if (keys.has('KeyS') || keys.has('ArrowDown')) mz -= 1;
+  if (keys.has('KeyA') || keys.has('ArrowLeft')) mx -= 1;
+  if (keys.has('KeyD') || keys.has('ArrowRight')) mx += 1;
+  if (walking) {
+    const sp = (keys.has('ShiftLeft') ? 6 : 3.2) * dt;
+    const fx = -Math.sin(yaw), fz = -Math.cos(yaw);
+    const dx = (fx * mz + rgt.x * mx) * sp, dz = (fz * mz + rgt.z * mx) * sp;
+    const p = camera.position;
+    if (!standable(p.x, p.z)) { p.x = WALK.start[0]; p.z = WALK.start[1]; }
+    // one axis at a time, so a wall is slid along and never entered
+    if (standable(p.x + dx, p.z)) p.x += dx;
+    if (standable(p.x, p.z + dz)) p.z += dz;
+    p.y = EYE;
+  } else {
+    const sp = (keys.has('ShiftLeft') ? 14 : 4) * dt;
+    camera.position.addScaledVector(f, sp * mz).addScaledVector(rgt, sp * mx);
+    if (keys.has('KeyE')) camera.position.y += sp;
+    if (keys.has('KeyQ')) camera.position.y -= sp;
+  }
   camera.lookAt(camera.position.clone().add(f));
   camera.updateMatrixWorld();
+}
+
+// ---- the frame rate, readable on a phone: now, the mean of the last 4 s, the worst frame in them ----
+const beats: { t: number; dt: number }[] = [];
+const fpsEl = document.getElementById('fps')!;
+function beat(now: number, dtMs: number): void {
+  beats.push({ t: now, dt: dtMs });
+  while (beats.length && now - beats[0].t > 4000) beats.shift();
+}
+function fpsLine(): string {
+  if (beats.length < 3) return 'fps ...';
+  const recent = beats.slice(-8), mean = (a: { dt: number }[]) => a.reduce((s, b) => s + b.dt, 0) / a.length;
+  const worst = Math.max(...beats.map(b => b.dt));
+  return `${(1000 / mean(recent)).toFixed(0)} fps now   ${(1000 / mean(beats)).toFixed(1)} avg 4 s   worst ${worst.toFixed(0)} ms`;
 }
 
 addEventListener('resize', () => {
@@ -247,10 +308,11 @@ document.getElementById('load')?.remove();
 tag.textContent = label();
 renderer.setAnimationLoop((now: number) => {
   if (!running || !gov.due(now)) return;
+  beat(now, now - last);
   const dt = Math.min(0.1, (now - last) / 1000); last = now;
   fly(dt);
   frame(simTime + dt, true);
-  if (now - hudAt > 500) { hudAt = now; tag.textContent = label(); }
+  if (now - hudAt > 500) { hudAt = now; tag.textContent = label(); fpsEl.textContent = fpsLine(); }
 });
 
 (window as any).__look = {
