@@ -110,13 +110,26 @@ for (const p of plan.pockets) {
 // ---- 1b. the fabric: the ordinary blocks of homes that fill the open city between the Districts, from one rule
 // (plan.fabric). Their roofline is a tilted plane, low toward the sun and high away from it, so they stack up to
 // the north and east and still let the sun onto the ground. Made here, kept in plan.fabric.blocks as [x, z, width, height].
+/** Every 2 m along each ride that runs on a viaduct: stop to stop by its bends, and round again if it is a loop. */
+function trackPoints() {
+  const out = [];
+  for (const r of plan.rides) if (r.viaduct) r.stops.forEach((s, i) => {
+    if (!r.loop && i + 1 === r.stops.length) return;
+    const pts = [s.at, ...(s.via ?? []), r.stops[(i + 1) % r.stops.length].at];
+    for (let k = 0; k + 1 < pts.length; k++) { const a = pts[k], b = pts[k + 1], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) / 2)); for (let j = 0; j <= n; j++) out.push([0, 1, 2].map((c) => a[c] + ((b[c] - a[c]) * j) / n)); }
+  });
+  return out;
+}
 function fabric() {
   const F = plan.fabric, out = [], deck = F.deck, fixed = plan.mass.filter((m) => m.box.min[1] + m.box.size[1] > deck);
   const hits = (a, b, pad) => [0, 1, 2].every((k) => a.min[k] < b.min[k] + b.size[k] + (k === 1 ? 0 : pad) && a.min[k] + a.size[k] > b.min[k] - (k === 1 ? 0 : pad));
   const roads = plan.links.filter((l) => !['door', 'well', 'lift', 'drop'].includes(l.kind)).map((l) => ({ l, pts: [...walk(pathOf(l), 2)] }));
+  // (a line on a viaduct has no homes in its way: none within rules.trackClear of it to the side, unless their roof is that far under it)
+  const tracks = trackPoints();
   // (tested from 2 m under the deck, so a block never stands over a cut or a sunk District)
   const free = (top) => { const b = { min: [top.min[0], deck - 2, top.min[2]], size: [top.size[0], top.size[1] + 2, top.size[2]] }; return ok(b); };
   const ok = (b) => b.min[0] >= -R.cube / 2 && b.min[2] >= -R.cube / 2 && b.min[0] + b.size[0] <= R.cube / 2 && b.min[2] + b.size[2] <= R.cube / 2 && !plan.districts.some((d) => hits(b, d.box, F.pad)) && !plan.openings.some((o) => hits(b, o.box, F.pad)) && !fixed.some((m) => hits(b, m.box, 0))
+    && !tracks.some((q) => b.min[1] + b.size[1] > q[1] - R.trackClear && q[0] > b.min[0] - R.trackClear && q[0] < b.min[0] + b.size[0] + R.trackClear && q[2] > b.min[2] - R.trackClear && q[2] < b.min[2] + b.size[2] + R.trackClear)
     && !roads.some(({ l, pts }) => pts.some((q) => q[1] > deck - 3 && q[1] < b.min[1] + b.size[1] + 1 && q[0] > b.min[0] - (l.build ?? l.w) / 2 - F.pad && q[0] < b.min[0] + b.size[0] + (l.build ?? l.w) / 2 + F.pad && q[2] > b.min[2] - (l.build ?? l.w) / 2 - F.pad && q[2] < b.min[2] + b.size[2] + (l.build ?? l.w) / 2 + F.pad));
   const open = plan.districts.filter((d) => d.part === 'deck').map((d) => d.box);
   const tall = (x, z) => {
@@ -248,6 +261,13 @@ for (const l of plan.links) {
   for (const a of as) for (const b of bs) if (a !== b) { edges.push([a, b, l, onFoot]); if (l.ways !== 'down') edges.push([b, a, l, onFoot]); }
 }
 for (const r of plan.rides) for (const s of r.stops) if (!D.has(s.d) || !inBox(s.at, D.get(s.d).box, 1)) fail(`${r.id}: stop ${s.at} is not in ${s.d}`);
+// a line never runs through a house: nothing solid within 3.5 m of it to the side, from 3 m under its top to 4 m over
+{
+  const near = (q, b) => q[0] > b.min[0] - 3.5 && q[0] < b.min[0] + b.size[0] + 3.5 && q[2] > b.min[2] - 3.5 && q[2] < b.min[2] + b.size[2] + 3.5 && q[1] + 4 > b.min[1] && q[1] - 3 < b.min[1] + b.size[1];
+  const hit = new Set();
+  for (const q of trackPoints()) { for (const m of plan.mass) if (near(q, m.box)) hit.add(m.id); FABRIC.forEach((b, i) => { if (near(q, b)) hit.add(`fabric ${i}`); }); }
+  if (hit.size) fail(`a line on a viaduct runs through ${[...hit].join(', ')}`);
+}
 const reach = (start) => { const seen = new Set([start]), todo = [start]; while (todo.length) { const at = todo.pop(); for (const [a, b, , foot] of edges) if (a === at && foot && !seen.has(b)) { seen.add(b); todo.push(b); } } return seen; };
 for (const d of plan.districts) { const seen = reach(d.id); for (const o of plan.districts) if (!seen.has(o.id)) fail(`no walk from ${d.id} to ${o.id} without a ride`); }
 const lowest = Math.min(...plan.districts.map((d) => d.heart[1])), highest = Math.max(...plan.districts.map((d) => d.heart[1]));

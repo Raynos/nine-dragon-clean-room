@@ -20,12 +20,8 @@ import type { Vec } from '../../core/hook';
 import { Rng } from '../../core/rng';
 import { Build, type Face, type P3, type Span } from '../build';
 import type { PlaceDef } from '../types';
+import { BACK, BENCH, CHESS, CLOCK, COURT, G, HOLE, LINE, MID, PASS, ROAD, SHOP, SHOPS, shopOf, STREET, TEA, TOP, TOWER, YARD } from './plan';
 
-/** the deck, the top of the line's beam and the platforms, the line itself */
-const G = 262, LINE = 268, MID = 31;
-const ROAD: Span = [24, 38], STREET: Span = [-120, -50], COURT: Span = [-160, -120], TOWER: Span = [-182, -160], BACK: Span = [-232, -182];
-const YARD = { x: [-16, 12], z: [-156, -120] } as const, PASS = { x: [2, 12], z: [-182, -156] } as const;
-const TOP = 318, HOLE = 282, SHOP = 4.2;
 const X = (at: number, out: 1 | -1): Face => ({ along: 'x', at, out }), Z = (at: number, out: 1 | -1): Face => ({ along: 'z', at, out });
 
 export const SPAWN: Vec = { x: MID - 3, y: G + 0.1, z: -56 };
@@ -44,19 +40,22 @@ function rows(n: number, bays: number, seed: number, flat = 0, foot = false): st
 }
 
 /** A row of open shops in the foot of a wall: a room behind each counter, an awning and a sign over it; solid behind. */
-function shops(b: Build, f: Face, u: Span, n: number, o: { back: number; seed: number; room?: number }): void {
-  const room = o.room ?? 3.2, w = (u[1] - u[0]) / n, r = new Rng(`shops${o.seed}`), top = G + SHOP;
+function shops(b: Build, f: Face, row: { u: Span; n: number }, o: { back: number; seed: number; room?: number }): void {
+  const room = o.room ?? 3.2, { u, n } = row, w = (u[1] - u[0]) / n, r = new Rng(`shops${o.seed}`), top = G + SHOP;
   if (o.back > room + 0.2) b.on(f, 'mass', u, [G, top], [-o.back, -room - 0.2]);
   b.on(f, 'room', u, [G, top - 0.6], [-room - 0.2, -room]);
   b.on(f, 'slab', u, [top - 0.6, top], [-room - 0.2, 0.25]);
   for (let i = 0; i <= n; i++) { const x = Math.min(u[1] - 0.25, Math.max(u[0] + 0.25, u[0] + w * i)); b.on(f, 'wall', [x - 0.25, x + 0.25], [G, top - 0.6], [-room, 0]); }
   for (let i = 0; i < n; i++) {
-    const a = u[0] + w * i + 0.25, c = a + w - 0.5, m = (a + c) / 2;
-    b.on(f, r.pick(['warm', 'warm', 'cold', 'jade', 'rose'] as const), [a + 0.3, c - 0.3], [G + 2.7, G + 3.1], [-room + 0.02, -room + 0.08], { soft: true });
-    b.on(f, 'wood', [a + 0.4, c - 1.5], [G, G + 0.95], [-1.3, -0.8]);
-    b.awning(f, [a, c], G + 3.4, r.range(1.5, 2.3), r.pick(['red', 'cloth', 'red', 'metal'] as const), 0.6);
-    b.sign(f, [m - 1.1, m + 1.1], [top - 0.45, top + 0.35], [0.26, 0.4], r.chance(0.3) ? 'gold' : 'sign');
-    if (r.chance(0.6)) b.clutter(f, [c - 1.3, c - 0.2], G, 0.8, o.seed * 20 + i, 1.3);
+    const { a, c, counter } = shopOf(row, i), m = (a + c) / 2;
+    b.mark({ kind: 'shop', at: f.along === 'z' ? [f.at, G, m] : [m, G, f.at], yaw: f.along === 'z' ? (f.out * Math.PI) / 2 : f.out > 0 ? 0 : Math.PI, size: [c - a, SHOP, room], id: `shop ${o.seed}-${i}` }, () => {
+      b.on(f, r.pick(['warm', 'warm', 'cold', 'jade', 'rose'] as const), [a + 0.3, c - 0.3], [G + 2.7, G + 3.1], [-room + 0.02, -room + 0.08], { soft: true });
+      b.on(f, 'wood', counter, [G, G + 0.95], [-1.3, -0.8]);
+      b.awning(f, [a, c], G + 3.4, r.range(1.5, 2.3), r.pick(['red', 'cloth', 'red', 'metal'] as const), 0.6);
+      b.sign(f, [m - 1.1, m + 1.1], [top - 0.45, top + 0.35], [0.26, 0.4], r.chance(0.3) ? 'gold' : 'sign');
+      // (the way in is past the counter's far end: what is left out stands before its near end)
+      if (r.chance(0.6)) b.clutter(f, [a + 0.1, a + 1.2], G, 0.8, o.seed * 20 + i, 1.3);
+    });
   }
 }
 
@@ -72,25 +71,32 @@ function ground(b: Build): void {
 
 // -------------------------------------------------------------------- the line: follow it and you are there
 function line(b: Build): void {
-  // one beam, 6 m over the road, from the Square to the city's north wall, through the hole
-  b.box('metal', [MID - 0.6, MID + 0.6], [LINE - 1.6, LINE], [-235, -50]);
-  b.box('trim', [MID - 0.66, MID + 0.66], [LINE - 0.5, LINE - 0.3], [-235, -50], { soft: true });
+  // one beam, 6 m over the road, from the Square through the hole to its buffers in the back court: this is the end of the line
+  const end = BACK[0] + 3;
+  b.mark({ kind: 'line', at: [MID, G, (end + STREET[1]) / 2], yaw: 0, size: [1.2, LINE - G, STREET[1] - end], id: 'line' }, () => {
+    b.box('metal', [MID - 0.6, MID + 0.6], [LINE - 1.6, LINE], [end, STREET[1]]);
+    b.box('trim', [MID - 0.66, MID + 0.66], [LINE - 0.5, LINE - 0.3], [end, STREET[1]], { soft: true });
+  });
+  b.mark({ kind: 'buffer', at: [MID, LINE, end + 0.6], yaw: 0, size: [2.4, 1.6, 1.2], id: 'buffer' }, () => { b.box('red', [MID - 1.2, MID + 1.2], [LINE - 1.8, LINE + 1.5], [end - 0.4, end + 0.8]); b.box('sign', [MID - 0.9, MID + 0.9], [LINE + 0.3, LINE + 1.1], [end + 0.8, end + 0.84], { soft: true }); });
   // carried on single cinnabar piers down the middle of the road, 20 m apart: nothing crosses the view to the hole
-  for (const z of [-60, -80, -100, -120, -140, -200, -220]) {
+  for (const z of [-60, -80, -100, -120, -140, -200, -220, end + 0.2]) b.mark({ kind: 'pier', at: [MID, G, z], yaw: 0, size: [0.9, LINE - 1.6 - G, 0.9], id: `pier ${z}` }, () => {
     b.box('red', [MID - 0.45, MID + 0.45], [G, LINE - 2.1], [z - 0.45, z + 0.45]);
     b.box('red', [MID - 1.1, MID + 1.1], [LINE - 2.1, LINE - 1.6], [z - 0.6, z + 0.6], { soft: true });
     b.box('trim', [MID - 0.6, MID + 0.6], [G, G + 0.5], [z - 0.6, z + 0.6]);
-  }
+  });
   // lanterns on lines across the street, over the trains
-  for (const z of [-65, -79, -93, -107]) {
+  for (const z of [-65, -79, -93, -107]) b.mark({ kind: 'lantern-line', at: [MID, G + 10.6, z], yaw: 0, size: [14, 0.8, 0.6], id: `lanterns ${z}` }, () => {
     b.beam('rail', [ROAD[0], G + 10.6, z], [ROAD[1], G + 10.6, z], 0.03, 0.03, { soft: true });
     for (const x of [26, 28.4, 33.6, 36]) b.drum('red', x, [G + 9.9, G + 10.5], z, 0.28, { soft: true });
-  }
+  });
   for (const z of [-58, -86, -114]) b.washing([ROAD[0], G + 12.4, z - 3], [ROAD[1], G + 13, z + 2], 9, Math.round(-z));
 }
 
 /** Four cars standing half out of the hole. */
 function train(b: Build): void {
+  b.mark({ kind: 'train', at: [MID, LINE, -180.3], yaw: 0, size: [3, 3.5, 51.4], id: 'train' }, () => trainCars(b));
+}
+function trainCars(b: Build): void {
   for (const z of [-206, -193, -180, -167]) {
     b.box('red', [MID - 1.5, MID + 1.5], [LINE + 0.05, LINE + 3.3], [z, z + 12.4]); b.box('trim', [MID - 1.3, MID + 1.3], [LINE + 3.3, LINE + 3.5], [z + 0.4, z + 12], { soft: true });
     b.box('trim', [MID - 1.1, MID + 1.1], [LINE - 1.1, LINE + 0.05], [z + 0.3, z + 12.1], { soft: true });
@@ -102,7 +108,7 @@ function train(b: Build): void {
 // -------------------------------------------------------------------- Train Street, west side: the low side, towards the sun
 function westRow(b: Build): void {
   const f = Z(ROAD[0], 1);
-  shops(b, f, STREET, 13, { back: 10, seed: 1 });
+  shops(b, f, SHOPS.west, { back: 10, seed: 1 });
   b.homes(f, STREET, G + SHOP, rows(4, 22, 1), { back: 10, seed: 101 });
   // its end on the forecourt: a blank gable with the Station's name down it
   b.sign(X(COURT[1], -1), [17.5, 20.5], [G + 5, G + 13], [0, 0.16], 'gold');
@@ -112,7 +118,7 @@ function westRow(b: Build): void {
 function eastRow(b: Build): void {
   const f = Z(ROAD[1], -1), roof = G + SHOP;
   // beside the Throat: one storey of stalls, their roof a terrace with the drop behind it and the Spire's legs over it
-  shops(b, f, [-76, -50], 5, { back: 4, seed: 2, room: 3 });
+  shops(b, f, SHOPS.rim, { back: 4, seed: 2, room: 3 });
   b.rail([41.92, roof, -76], [41.92, roof, -50.1]); b.rail([38, roof, -50.08], [41.92, roof, -50.08]);
   // the corner north of the Throat: the stair down to the road, and the deck over the rim
   b.box('mass', [41, 50], [G, roof - 0.6], [-86, -76]); b.box('slab', [40.7, 50], [roof - 0.6, roof], [-86, -76]);
@@ -121,7 +127,7 @@ function eastRow(b: Build): void {
   // (the hook's way up, half way along the street: the view is the Throat, the Spire and the whole street; the stair is the way down)
   b.hook('rim-roof', [37.9, roof, -63], [39.6, roof, -63]);
   // north of that, six storeys of homes over shops: the high side, away from the sun
-  shops(b, f, [-120, -86], 6, { back: 12, seed: 3 });
+  shops(b, f, SHOPS.east, { back: 12, seed: 3 });
   b.homes(f, [-120, -86], roof, rows(6, 11, 3), { back: 12, seed: 103 });
 }
 
@@ -132,15 +138,20 @@ function forecourt(b: Build): void {
   // west: the toll line. A low wall you see the yard over, and the Carp Boys' arch where the gate was
   const x = YARD.x[1], gate: Span = [-144, -132];
   b.box('wall', [x - 0.3, x + 0.3], [G, G + 1.2], [TOWER[1], gate[0]]); b.box('wall', [x - 0.3, x + 0.3], [G, G + 1.2], [gate[1], COURT[1]]);
-  for (const z of gate) b.box('red', [x - 0.4, x + 0.4], [G, G + 5.2], [z - 0.4, z + 0.4]);
-  b.box('red', [x - 0.4, x + 0.4], [G + 4.6, G + 5.2], [gate[0] - 0.4, gate[1] + 0.4]);
-  b.sign(Z(x + 0.4, 1), [gate[0] + 2, gate[1] - 2], [G + 5.3, G + 6.6], [0, 0.16], 'glow');
+  b.mark({ kind: 'gate', at: [x, G, (gate[0] + gate[1]) / 2], yaw: Math.PI / 2, size: [12.8, 6.6, 0.8], id: 'toll-gate' }, () => {
+    for (const z of gate) b.box('red', [x - 0.4, x + 0.4], [G, G + 5.2], [z - 0.4, z + 0.4]);
+    b.box('red', [x - 0.4, x + 0.4], [G + 4.6, G + 5.2], [gate[0] - 0.4, gate[1] + 0.4]);
+    b.sign(Z(x + 0.4, 1), [gate[0] + 2, gate[1] - 2], [G + 5.3, G + 6.6], [0, 0.16], 'glow');
+  });
   // the toll booth beside it
-  b.box('wood', [x + 0.3, x + 2.6], [G, G + 2.6], [-131, -128]); b.box('metal', [x + 0.1, x + 2.9], [G + 2.6, G + 2.72], [-131.3, -127.7]); b.box('warm', [x + 2.6, x + 2.63], [G + 1.1, G + 2], [-130.6, -128.4], { soft: true });
+  b.mark({ kind: 'booth', at: [x + 1.45, G, -129.5], yaw: Math.PI / 2, size: [3, 2.7, 2.3], id: 'toll-booth' }, () => { b.box('wood', [x + 0.3, x + 2.6], [G, G + 2.6], [-131, -128]); b.box('metal', [x + 0.1, x + 2.9], [G + 2.6, G + 2.72], [-131.3, -127.7]); b.box('warm', [x + 2.6, x + 2.63], [G + 1.1, G + 2], [-130.6, -128.4], { soft: true }); });
   // the clock: where people meet
-  b.box('trim', [19.85, 20.15], [G, G + 4.4], [-138.15, -137.85]); b.box('sign', [19.4, 20.6], [G + 4.4, G + 5.6], [-138.2, -137.8], { soft: true });
+  b.mark({ kind: 'clock', at: [CLOCK[0], G, CLOCK[1]], yaw: 0, size: [1.2, 5.6, 0.4], id: 'station-clock' }, () => { b.box('trim', [CLOCK[0] - 0.15, CLOCK[0] + 0.15], [G, G + 4.4], [CLOCK[1] - 0.15, CLOCK[1] + 0.15]); b.box('sign', [CLOCK[0] - 0.6, CLOCK[0] + 0.6], [G + 4.4, G + 5.6], [CLOCK[1] - 0.2, CLOCK[1] + 0.2], { soft: true }); });
   // benches along the east wall
-  for (const z of [-152, -144, -136, -128]) b.box('wood', [48.2, 48.9], [G, G + 0.46], [z - 1.1, z + 1.1]);
+  for (const z of BENCH.z) b.mark({ kind: 'bench', at: [BENCH.x, G, z], yaw: -Math.PI / 2, size: [2.2, 0.46, 0.7], id: `bench ${z}` }, () => b.box('wood', [BENCH.x - 0.35, BENCH.x + 0.35], [G, G + 0.46], [z - 1.1, z + 1.1]));
+  // the chess board on its crate, and the noodle shop's table: the street's people bring their own stools
+  b.mark({ kind: 'chess-board', at: [CHESS[0], G, CHESS[1]], yaw: 0, size: [0.7, 0.65, 0.7], id: 'chess' }, () => { b.crate(CHESS[0], G, CHESS[1], 0.7, 0.62, 0.7); b.box('pale', [CHESS[0] - 0.28, CHESS[0] + 0.28], [G + 0.62, G + 0.65], [CHESS[1] - 0.28, CHESS[1] + 0.28], { soft: true }); });
+  b.mark({ kind: 'table', at: [TEA[0], G, TEA[1]], yaw: 0, size: [1.1, 0.76, 1.1], id: 'tea-table' }, () => { b.drum('wood', TEA[0], [G + 0.7, G + 0.76], TEA[1], 0.55); b.box('trim', [TEA[0] - 0.06, TEA[0] + 0.06], [G, G + 0.7], [TEA[1] - 0.06, TEA[1] + 0.06]); });
 }
 
 // -------------------------------------------------------------------- the tower: a house with a train through it
@@ -150,7 +161,7 @@ function tower(b: Build): void {
   b.box('mass', [12.7, ROAD[0]], [G, TOP], [z0 + 0.7, z1 - 0.7]); b.box('mass', [ROAD[1], 49.3], [G, TOP], [z0 + 0.7, z1 - 0.7]); b.box('mass', ROAD, [HOLE, TOP], [z0 + 0.7, z1 - 0.7]);
   b.box('slab', [12, 50], [TOP, TOP + 0.5], [z0, z1]);
   for (const [f, k] of [[X(z1, 1), 0], [X(z0, -1), 1]] as const) {
-    for (const [i, u] of legs.entries()) { b.on(f, 'wall', u, [G, LINE], [-0.7, 0]); b.homes(f, u, LINE, rows(4, 4, 10 + k * 2 + i), { back: 0.7, to: HOLE, seed: 110 + k * 2 + i }); }
+    for (const [i, u] of legs.entries()) { b.on(f, 'wall', u, [G, LINE], [-0.7, 0]); b.homes(f, u, LINE, rows(4, 4, 10 + k * 2 + i, 4), { back: 0.7, to: HOLE, seed: 110 + k * 2 + i }); }
     b.homes(f, [12, 50], HOLE, rows(10, 12, 14 + k, 1), { back: 0.7, to: TOP, seed: 114 + k });
     // the frame of the hole, lit
     b.on(f, 'tube', ROAD, [HOLE - 0.5, HOLE], [0, 0.12], { soft: true }); for (const x of ROAD) b.on(f, 'tube', [x - 0.25, x + 0.25], [G, HOLE], [0, 0.12], { soft: true });
@@ -158,7 +169,7 @@ function tower(b: Build): void {
   b.homes(Z(12, -1), TOWER, G, rows(16, 6, 16, 2, true), { back: 0.7, to: TOP, seed: 116 });
   b.homes(Z(50, 1), TOWER, G, rows(16, 6, 17, 2, true), { back: 0.7, to: TOP, seed: 117 });
   // its name over the hole, towards the street
-  b.sign(X(z1, 1), [MID - 5.5, MID + 5.5], [HOLE + 0.8, HOLE + 3.6], [0.05, 0.4], 'gold');
+  b.mark({ kind: 'sign', at: [MID, HOLE + 2.2, z1], yaw: 0, size: [11, 2.8, 0.4], id: 'station-name' }, () => b.sign(X(z1, 1), [MID - 5.5, MID + 5.5], [HOLE + 0.8, HOLE + 3.6], [0.05, 0.4], 'gold'));
 
   // the platform hall: a platform each side of the line, 6 m up; the road goes on under them to the back court
   for (const [x, edge] of [[[ROAD[0], MID - 1.7], MID - 1.7], [[MID + 1.7, ROAD[1]], MID + 1.7]] as const) {
@@ -170,11 +181,12 @@ function tower(b: Build): void {
   // four stairs along its faces, from the corners up to the landings
   for (const side of [[z1 + 0.1, z1 + 2.7], [z0 - 2.7, z0 - 0.1]] as const) {
     const rails = side[0] > z1 ? 'high' : 'low';
-    b.stair('x', 12.6, ROAD[0], G, LINE, side, { rails, solid: G }); b.stair('x', 49.3, ROAD[1], G, LINE, side, { rails, solid: G });
+    // (their feet stand 3 m clear of the corners, so that you walk on at the end)
+    for (const [from, to, name] of [[15, ROAD[0], 'west'], [47, ROAD[1], 'east']] as const) b.mark({ kind: 'stair', at: [(from + to) / 2, G, (side[0] + side[1]) / 2], yaw: rails === 'high' ? 0 : Math.PI, size: [Math.abs(to - from), LINE - G, 2.6], id: `${name} stair ${rails === 'high' ? 'front' : 'rear'}` }, () => b.stair('x', from, to, G, LINE, side, { rails, solid: G }));
   }
   // light under the roof of the hall, and Conductor Pang's booth by its west jamb
   for (const z of [-165, -171, -177]) for (const x of [26.6, 35.4]) b.box('tube', [x - 0.6, x + 0.6], [HOLE - 0.25, HOLE - 0.15], [z - 0.08, z + 0.08], { soft: true });
-  b.box('wood', [ROAD[0], ROAD[0] + 1.6], [G, G + 2.5], [-164.5, -161.5]); b.box('warm', [ROAD[0] + 1.6, ROAD[0] + 1.63], [G + 1.05, G + 2], [-164.1, -161.9], { soft: true }); b.sign(Z(ROAD[0] + 1.6, 1), [-164.3, -161.7], [G + 2.55, G + 3.2], [0, 0.14]);
+  b.mark({ kind: 'booth', at: [ROAD[0] + 0.8, G, -163], yaw: Math.PI / 2, size: [3, 3.2, 1.6], id: 'conductor' }, () => { b.box('wood', [ROAD[0], ROAD[0] + 1.6], [G, G + 2.5], [-164.5, -161.5]); b.box('warm', [ROAD[0] + 1.6, ROAD[0] + 1.63], [G + 1.05, G + 2], [-164.1, -161.9], { soft: true }); b.sign(Z(ROAD[0] + 1.6, 1), [-164.3, -161.7], [G + 2.55, G + 3.2], [0, 0.14]); });
   for (const x of [ROAD[0] + 0.1, ROAD[1] - 0.8]) for (const z of [-176, -170]) if (x > MID || z < -168) b.box('wood', [x, x + 0.7], [G, G + 0.46], [z - 1.1, z + 1.1]);
 }
 
@@ -183,15 +195,17 @@ function yard(b: Build): void {
   const [x0, x1] = YARD.x, [z0, z1] = YARD.z;
   // south: a wall, and in it the gate of the Fire Stairs down to Pear Garden, shut for now
   b.box('wall', [-18, 14], [G, G + 5], [z1, z1 + 1.4]);
-  b.box('metal', [-9.6, -6.4], [G, G + 2.8], [z1 - 0.12, z1]); b.sign(X(z1 - 0.12, -1), [-9.4, -6.6], [G + 2.9, G + 3.6], [0, 0.14], 'jade');
+  b.mark({ kind: 'door', at: [-8, G, z1], yaw: Math.PI, size: [3.2, 3.6, 0.2], id: 'fire-stairs' }, () => { b.box('metal', [-9.6, -6.4], [G, G + 2.8], [z1 - 0.12, z1]); b.sign(X(z1 - 0.12, -1), [-9.4, -6.6], [G + 2.9, G + 3.6], [0, 0.14], 'jade'); });
   // west and north: homes; the lowest two storeys flat, for the deck that hangs on the west wall
   b.homes(Z(x0, 1), [z0, z1], G, rows(4, 11, 5, 2, true), { back: 2, seed: 105 });
   b.homes(X(z0, 1), [x0, PASS.x[0]], G, rows(5, 6, 6, 1, true), { back: 3, seed: 106 });
   // a deck 4.5 m up on the west wall: where a shooter stands, and where the hook takes you; its stair is the way down
   const d = G + 4.5;
-  b.box('metal', [x0, x0 + 3], [d - 0.2, d], [-150, -132]);
-  for (const z of [-149, -141, -133]) b.beam('trim', [x0, d - 2.2, z], [x0 + 2.8, d - 0.2, z], 0.12, 0.12, { soft: true });
-  b.stair('z', -132, -122.6, d, G, [x0 + 0.1, x0 + 2.4], { rails: 'high', solid: G });
+  b.mark({ kind: 'deck', at: [x0 + 1.5, d, -141], yaw: Math.PI / 2, size: [18, 0.2, 3], id: 'yard-deck' }, () => {
+    b.box('metal', [x0, x0 + 3], [d - 0.2, d], [-150, -132]);
+    for (const z of [-149, -141, -133]) b.beam('trim', [x0, d - 2.2, z], [x0 + 2.8, d - 0.2, z], 0.12, 0.12, { soft: true });
+    b.stair('z', -132, -122.6, d, G, [x0 + 0.1, x0 + 2.4], { rails: 'high', solid: G });
+  });
   b.hook('yard-deck', [x0 + 3.05, d, -141], [x0 + 1.6, d, -141]);
   // the Carp Boys' table, and things to fight round: nothing higher than a chest but the stacks at the walls
   b.table(-3, G, -150, 0.7);
@@ -208,8 +222,10 @@ function passage(b: Build): void {
   b.box('mass', [-18, x0 - 0.7], [G, G + 17.5], [-235, YARD.z[0] - 0.7]);
   b.homes(Z(x0, 1), [BACK[0], z1], G, rows(5, 24, 7, 2, true), { back: 0.7, seed: 107 });
   // the customs gate half way: two posts and a bar that has been up for years
-  for (const x of [x0 + 0.2, x1 - 0.8]) b.box('trim', [x, x + 0.6], [G, G + 4.4], [-169.3, -168.7]);
-  b.box('trim', [x0 + 0.2, x1 - 0.2], [G + 3.8, G + 4.4], [-169.3, -168.7]); b.sign(X(-168.7, 1), [x0 + 2.5, x1 - 2.5], [G + 4.5, G + 5.4], [0, 0.14]);
+  b.mark({ kind: 'gate', at: [(x0 + x1) / 2, G, -169], yaw: 0, size: [9.6, 5.4, 0.6], id: 'customs-gate' }, () => {
+    for (const x of [x0 + 0.2, x1 - 0.8]) b.box('trim', [x, x + 0.6], [G, G + 4.4], [-169.3, -168.7]);
+    b.box('trim', [x0 + 0.2, x1 - 0.2], [G + 3.8, G + 4.4], [-169.3, -168.7]); b.sign(X(-168.7, 1), [x0 + 2.5, x1 - 2.5], [G + 4.5, G + 5.4], [0, 0.14]);
+  });
   b.clutter(Z(x0 + 0.02, 1), [z0 + 2, z0 + 8], G, 1.2, 73, 1.7); b.clutter(Z(x1 - 0.02, -1), [z1 - 12, z1 - 6], G, 1, 74, 1.5);
   b.crate(x0 + 3.2, G, -176, 1.6, 1.1, 1.2); b.crate(x1 - 3, G, -162, 1.4, 0.9, 1.6);
 }
@@ -217,18 +233,20 @@ function passage(b: Build): void {
 // -------------------------------------------------------------------- the back court: goods in on the west, the line overhead
 function back(b: Build): void {
   const [z0, z1] = BACK, x0 = PASS.x[0];
-  // north: a low wall with the sky over it, so the hole in the tower is bright from the street; the line runs on over it
+  // north: a low wall with the sky over it, so the hole in the tower is bright from the street; the line ends before it
   b.box('wall', [x0, 50], [G, G + 4], [z0 - 1, z0]);
   // east: homes, in front of the Tea Block
   b.homes(Z(49.8, -1), [z0, z1], G, rows(5, 15, 8, 1, true), { back: 0.7, seed: 108 });
   // the goods dock along the west wall, and its tin roof: something to stand on above
   const roof = G + 5;
-  b.box('slab', [x0, x0 + 6], [G, G + 1.1], [-226, -190]); b.stair('z', -187.6, -190, G, G + 1.1, [x0 + 1, x0 + 5], { rails: 'none', solid: G });
-  b.box('metal', [x0, x0 + 7], [roof - 0.2, roof], [z0, -190]);
-  for (const z of [-229, -216, -203, -190.4]) b.box('trim', [x0 + 6.5, x0 + 6.9], [G, roof - 0.2], [z - 0.2, z + 0.2]);
-  b.stair('x', x0 + 7, x0 + 17, roof, G, [z0 + 0.1, z0 + 2.4], { rails: 'high', solid: G });
+  b.mark({ kind: 'dock', at: [x0 + 3.5, G, -211], yaw: Math.PI / 2, size: [42, 5, 7], id: 'goods-dock' }, () => {
+    b.box('slab', [x0, x0 + 6], [G, G + 1.1], [-226, -190]); b.stair('z', -187.6, -190, G, G + 1.1, [x0 + 1, x0 + 5], { rails: 'none', solid: G });
+    b.box('metal', [x0, x0 + 7], [roof - 0.2, roof], [z0, -190]);
+    for (const z of [-229, -216, -203, -190.4]) b.box('trim', [x0 + 6.5, x0 + 6.9], [G, roof - 0.2], [z - 0.2, z + 0.2]);
+    b.stair('x', x0 + 7, x0 + 17, roof, G, [z0 + 0.1, z0 + 2.4], { rails: 'high', solid: G });
+  });
   b.hook('dock-roof', [x0 + 7.05, roof, -208], [x0 + 5.5, roof, -208]);
-  for (const [x, z, w, h, d] of [[4.4, -196, 1.6, 1, 1.2], [5.2, -210, 2, 1.2, 1.6], [4, -220, 1.4, 0.8, 1.4]]) b.crate(x, G + 1.1, z, w, h, d);
+  for (const [x, z, w, h, d] of [[3.1, -196, 1.6, 1, 1.2], [3.3, -210, 2, 1.2, 1.6], [3, -220, 1.4, 0.8, 1.4]]) b.crate(x, G + 1.1, z, w, h, d);
   // goods on the ground, and cover under the line
   for (const [x, z, w, h, d] of [[13, -200, 2.4, 1.2, 1.6], [18, -214, 1.6, 1, 2.2], [27, -203, 1.8, 1.1, 1.4], [35, -219, 2.2, 1.2, 1.4], [42, -206, 1.6, 0.9, 2], [29, -226, 2.6, 1.3, 1.4]]) b.crate(x, G, z, w, h, d);
   b.clutter(Z(49.78, -1), [-228, -220], G, 1.3, 75, 1.9); b.clutter(X(z0, 1), [22, 28], G, 1.1, 76, 1.6);

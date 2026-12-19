@@ -7,9 +7,10 @@
 // Daylight comes from the plan's one sun, swept once through a 5 m grid of what is solid (`day`): a hand-built
 // place can read the same grid. Three draws for the whole city and a few thousand triangles.
 import * as THREE from 'three/webgpu';
-import { abs, attribute, cameraPosition, dot, float, floor, fract, max, mix, normalWorld, positionWorld, sin, smoothstep, step, texture3D, uniform, vec2, vec3 } from 'three/tsl';
+import { abs, attribute, cameraPosition, dot, float, floor, fract, max, min, mix, normalWorld, positionWorld, sin, smoothstep, step, texture3D, uniform, vec2, vec3 } from 'three/tsl';
 import PLAN from '../../../docs/v2/city-plan.json';
 import { TAKEN as SQUARE } from './dragon-gate-square/plan';
+import { TAKEN as STATION } from './through-tower-station/plan';
 
 type V3 = readonly [number, number, number];
 interface Box3 { min: number[]; size: number[] }
@@ -17,7 +18,7 @@ interface End { d?: string; on?: string; gate?: string; at: number[] }
 interface PlanLink { id: string; kind: string; w: number; h: number; a: End; b: End; via?: number[][]; /** built by hand together with this District, `build` metres wide from wall to wall */ by?: string; build?: number }
 interface Ground { y: number; x: number[]; z: number[] }
 interface PlanDistrict { id: string; band: string; part: string; box: Box3; heart: number[]; landmark: { at: number[] }; light?: { ground?: Ground[]; open?: Box3[] } }
-interface Block { id: string; box: Box3; keep?: boolean; cut?: boolean }
+interface Block { id: string; box: Box3; keep?: boolean; cut?: boolean; /** its own colour, as '#rrggbb': the Spire is pale, not stone */ tint?: string }
 const DISTRICTS = PLAN.districts as unknown as PlanDistrict[], LINKS = PLAN.links as unknown as PlanLink[];
 const OPENINGS = PLAN.openings as unknown as Block[];
 // the named blocks, and the fabric of ordinary homes between the Districts ([x, z, width, height] on the deck)
@@ -84,7 +85,7 @@ const STONE_TINT = 0x8a93a0;
  *  no block, a road cut into the deck say. `drop`: blocks and links by name. `cover`: boxes cut out of the faces of
  *  plain blocks, where its own walls of homes stand. Every page gets them with the id: a new place adds its own here. */
 export interface Taken { clear?: readonly (readonly [number, number, number, number])[]; drop?: readonly string[]; cover?: readonly Box3[] }
-const HAND: Record<string, Taken> = { 'dragon-gate-square': SQUARE };
+const HAND: Record<string, Taken> = { 'dragon-gate-square': SQUARE, 'through-tower-station': STATION };
 const takenBy = (built: Iterable<string>): Required<Taken> => { const all = [...built].map((id) => HAND[id] ?? {}); return { clear: all.flatMap((t) => t.clear ?? []), drop: all.flatMap((t) => t.drop ?? []), cover: all.flatMap((t) => t.cover ?? []) }; };
 
 /** Every block of the city that is not built by hand. Pure data, so a test can count it. */
@@ -129,12 +130,17 @@ export function massing(built: ReadonlySet<string> = new Set()): { walls: Wall[]
   const into = (self: Box3) => (axis: number, plane: number, u: number, v: number): Rect[] =>
     [...OPENINGS.map((o) => o.box), ...DISTRICTS.map((d) => d.box)].filter((b) => spans(b, axis, plane) && [0, 1, 2].every((k) => lo(b, k) < hi(self, k) - 0.01 && hi(b, k) > lo(self, k) + 0.01)).map((b) => over(b, u, v));
   const taken = (b: Block): boolean => drop.includes(b.id) || clear.some(([x0, x1, z0, z1]) => lo(b.box, 0) < x1 - 0.01 && hi(b.box, 0) > x0 + 0.01 && lo(b.box, 2) < z1 - 0.01 && hi(b.box, 2) > z0 + 0.01);
-  for (const m of MASS) if (!m.keep && lo(m.box, 1) >= DECK - 0.5 && !taken(m)) walls.push(...shell(m.box, STONE_TINT, (axis, plane, u, v) => [...into(m.box)(axis, plane, u, v), ...cover.filter((b) => spans(b, axis, plane)).map((b) => over(b, u, v))], ALL.filter(([a, far]) => a !== 1 || far)));
+  // (one that hangs over the deck, as the Spire's shaft does on its legs, has an underside too)
+  const tintOf = (b: Block): number => (b.tint ? parseInt(b.tint.slice(1), 16) : STONE_TINT);
+  for (const m of MASS) if (!m.keep && lo(m.box, 1) >= DECK - 0.5 && !taken(m)) walls.push(...shell(m.box, tintOf(m), (axis, plane, u, v) => [...into(m.box)(axis, plane, u, v), ...cover.filter((b) => spans(b, axis, plane)).map((b) => over(b, u, v))], ALL.filter(([a, far]) => a !== 1 || far || lo(m.box, 1) > DECK + 1)));
   // what is cut out of the Podium: a floor and walls for each cut, walls alone for a Well
-  // (a Well has walls only where it is sunk in the Podium: over the deck it is open air, and you look into it from the rim)
+  // (a Well has walls only where it runs through something solid: the Podium, and any block that stands over it. Between
+  // them it is open air, and you look into it from the rim)
   for (const o of OPENINGS) {
-    const box = o.cut || hi(o.box, 1) <= DECK ? o.box : { min: o.box.min, size: [o.box.size[0], Math.max(0, DECK - lo(o.box, 1)), o.box.size[2]] };
-    if (box.size[1] > 0) walls.push(...shell(box, STONE_TINT, air(o.box), ALL.filter(([a, far]) => (a !== 1 || (o.cut && !far)))));
+    if (o.cut || hi(o.box, 1) <= DECK) { walls.push(...shell(o.box, STONE_TINT, air(o.box), ALL.filter(([a, far]) => (a !== 1 || (o.cut && !far))))); continue; }
+    const within = (b: Box3): boolean => [0, 2].every((k) => lo(b, k) <= lo(o.box, k) + 0.01 && hi(b, k) >= hi(o.box, k) - 0.01);
+    const runs: [number, number][] = [[lo(o.box, 1), DECK], ...MASS.filter((b) => !b.keep && lo(b.box, 1) >= DECK - 0.5 && within(b.box)).map((b): [number, number] => [Math.max(lo(b.box, 1), lo(o.box, 1)), Math.min(hi(b.box, 1), hi(o.box, 1))])];
+    for (const [y0, y1] of runs) if (y1 > y0) walls.push(...shell({ min: [o.box.min[0], y0, o.box.min[2]], size: [o.box.size[0], y1 - y0, o.box.size[2]] }, STONE_TINT, air(o.box), ALL.filter(([a]) => a !== 1)));
   }
   // links: a bare deck, enough to read a bridge, a stair or a road against the sky
   for (const l of LINKS) {
@@ -143,10 +149,10 @@ export function massing(built: ReadonlySet<string> = new Set()): { walls: Wall[]
     for (let i = 0; i + 1 < pts.length; i++) deck(walls, pts[i], pts[i + 1], l.w, 0.8, 0x9a8f80);
   }
   // the monorail's viaduct, stop to stop by way of its bends
-  // (a District built by hand draws the two lengths that meet its own station)
-  for (const r of PLAN.rides as unknown as { loop: boolean; stops: { d: string; at: number[]; via?: number[][] }[] }[]) if (r.loop) r.stops.forEach((s, i) => {
+  // (a District built by hand draws the lengths that meet its own station)
+  for (const r of PLAN.rides as unknown as { viaduct?: boolean; loop: boolean; stops: { d: string; at: number[]; via?: number[][] }[] }[]) if (r.viaduct) r.stops.forEach((s, i) => {
     const next = r.stops[(i + 1) % r.stops.length], pts = [s.at, ...(s.via ?? []), next.at];
-    if (!built.has(s.d) && !built.has(next.d)) for (let k = 0; k + 1 < pts.length; k++) deck(walls, pts[k], pts[k + 1], 5, 2.5, 0x6f7a86);
+    if ((r.loop || i + 1 < r.stops.length) && !built.has(s.d) && !built.has(next.d)) for (let k = 0; k + 1 < pts.length; k++) deck(walls, pts[k], pts[k + 1], 5, 2.5, 0x6f7a86);
   });
   return { walls, marks };
 }
@@ -179,7 +185,8 @@ const LANDMARKS: Record<string, Mark[]> = {
   'kite-village': [...[[-14, 6, 3], [9, 12, -2], [-4, 18, 6], [16, 4, 4], [2, 9, -4], [-19, 14, -1], [12, 20, 4], [-8, 3, 6], [24, 15, 2], [-24, 8, 5]].map((p) => m(p as unknown as V3, [2.6, 2.6, 0.3], RED)), m([45, 4, -45], [14, 12, 14], 0x8fa0b0, { drum: true })],
   'tea-terraces': [m([0, 6, 0], [10, 6, 10], 0xffd060, { drum: true }), ...[0, 1, 2, 3, 4].map((i) => m([14 + i * 30, -3 - i * 8, 0], [28, 8, 66], 0x6f8f78))],
   'cloud-terrace': [m([0, 0, 0], [30, 18, 30], 0xbff5e0, { drum: true }), m([0, 11, 0], [18, 6, 18], 0xbff5e0, { drum: true }), ...[[-30, -8, 35], [28, -8, -38], [30, -8, 30]].map((p) => m(p as unknown as V3, [14, 14, 14], 0x4f8a58, { drum: true }))],
-  'spire-foot': [m([0, -30, 0], [10, 60, 10], 0xf4f7fa), m([0, 2, 0], [3, 8, 3], 0xfff0a0), m([0, -50, 0], [16, 8, 16], 0xcfe6f2)],
+  // (and its four legs, from the corners of the Throat's mouth at the deck up to the foot of its shaft)
+  'spire-foot': [m([0, -30, 0], [10, 60, 10], 0xf4f7fa), m([0, 2, 0], [3, 8, 3], 0xfff0a0), m([0, -50, 0], [16, 8, 16], 0xcfe6f2), ...[[-16.5, 20.5], [6.5, 20.5], [-16.5, 43.5], [6.5, 43.5]].map(([x, z]) => m([x, -214, z], [3, 38, 3], 0xe6edf2))],
 };
 
 /** How much sun and how much open sky reach each 5 m cell of the city: the plan's one sun swept down through what is solid. */
@@ -232,15 +239,22 @@ export class Massing {
     const tint = attribute('tint', 'vec3'), p = positionWorld, n = normalWorld, far = p.sub(cameraPosition).length();
     // the day at this spot: sun where the grid says it reaches and the face looks at it, sky by how open it is above
     const cell = texture3D(day.grid, p.add(n.mul(3)).sub(uniform(day.min)).div(uniform(day.size)), float(0)), facing = max(dot(n, uniform(day.sun)), 0);
-    const lightOn = vec3(1.05, 0.98, 0.86).mul(cell.r.mul(facing)).add(vec3(0.26, 0.32, 0.44).mul(cell.g.mul(n.y.mul(0.35).add(0.65)))).add(vec3(0.1, 0.09, 0.075).mul(cell.r)).add(0.02);
-    const dim = float(1).sub(smoothstep(0.02, 0.35, cell.g.add(cell.r)));
+    const lightOn = vec3(1.05, 0.98, 0.86).mul(cell.r.mul(facing)).add(vec3(0.36, 0.42, 0.54).mul(cell.g.mul(n.y.mul(0.35).add(0.65)))).add(vec3(0.1, 0.09, 0.075).mul(cell.r)).add(0.02)
+      // (what hangs over the open city is lit from below by the sunny deck: its underside is never a black lid)
+      .add(vec3(0.4, 0.38, 0.34).mul(max(n.y.negate(), 0)).add(vec3(0.13, 0.145, 0.17)).mul(step(DECK + 1, p.y)));
+    // (only the undercity is dark: over the deck nothing is so far under a roof that its windows are lit by day)
+    const dim = float(1).sub(smoothstep(0.02, 0.35, cell.g.add(cell.r))).mul(float(1).sub(step(DECK + 1, p.y)));
     const fade = (c: any, reach: number, most: number): any => mix(c, this.haze, smoothstep(120, reach, far).mul(most));
     // concrete with a grid of dark windows; where it is dark, some of them are lit in the District's own light
     const wall = new THREE.MeshBasicNodeMaterial(), u = mix(p.x, p.z, step(0.5, abs(n.x))), pane0 = vec2(floor(u.div(3.2)), floor(p.y.div(3.5))), f = vec2(fract(u.div(3.2)), fract(p.y.div(3.5)));
     const chance = fract(sin(dot(pane0, vec2(12.9898, 78.233))).mul(43758.5453));
     const pane = step(0.22, f.x).mul(step(f.x, 0.78)).mul(step(0.3, f.y)).mul(step(f.y, 0.74)).mul(float(1).sub(abs(n.y)));
-    const body = mix(mix(vec3(0.56, 0.54, 0.5), tint, 0.12), vec3(0.1, 0.12, 0.15), pane.mul(0.8)).mul(chance.mul(0.12).add(0.94));
-    wall.colorNode = fade(body.mul(lightOn).add(tint.mul(pane).mul(step(0.62, chance)).mul(dim).mul(0.9)), 1500, 0.6); wall.fog = false;
+    // (a pale block keeps its own colour and has glass for windows: the Spire is white in the sun, never a stone block)
+    const own = smoothstep(0.6, 0.75, min(tint.r, min(tint.g, tint.b)));
+    const body = mix(mix(vec3(0.56, 0.54, 0.5), tint, own.mul(0.8).add(0.12)), mix(vec3(0.1, 0.12, 0.15), vec3(0.5, 0.66, 0.8), own), pane.mul(0.8)).mul(chance.mul(0.12).add(0.94));
+    // (and it stands in the open sky whatever hangs over it: it is never dark enough for lit windows)
+    const shown = mix(lightOn, max(lightOn, vec3(0.6, 0.64, 0.7)), own);
+    wall.colorNode = fade(body.mul(shown).add(tint.mul(pane).mul(step(0.62, chance)).mul(dim).mul(0.9).mul(float(1).sub(own))), 1500, 0.6); wall.fog = false;
     const lit = new THREE.MeshBasicNodeMaterial();
     lit.colorNode = fade(tint.mul(lightOn.mul(0.75).add(dim.mul(0.8)).add(0.12)), 1800, 0.4); lit.fog = false;
     const add = (shape: THREE.BufferGeometry, material: THREE.Material, count: number, each: (i: number) => void): void => {
