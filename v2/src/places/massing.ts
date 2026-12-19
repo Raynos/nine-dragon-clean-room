@@ -9,6 +9,7 @@
 import * as THREE from 'three/webgpu';
 import { abs, attribute, cameraPosition, dot, float, floor, fract, max, mix, normalWorld, positionWorld, sin, smoothstep, step, texture3D, uniform, vec2, vec3 } from 'three/tsl';
 import PLAN from '../../../docs/v2/city-plan.json';
+import { TAKEN as SQUARE } from './dragon-gate-square/plan';
 
 type V3 = readonly [number, number, number];
 interface Box3 { min: number[]; size: number[] }
@@ -77,12 +78,16 @@ const over = (b: Box3, u: number, v: number): Rect => [lo(b, u), hi(b, u), lo(b,
 const groundsOf = (d: PlanDistrict): Ground[] => d.light?.ground ?? [{ y: d.heart[1], x: [lo(d.box, 0), hi(d.box, 0)], z: [lo(d.box, 2), hi(d.box, 2)] }];
 const STONE_TINT = 0x8a93a0;
 
-/** Every block of the city that is not built by hand. Pure data, so a test can count it. */
-/** `clear`: footprints [x0, x1, z0, z1] a hand-built place has taken outside its box, a road cut into the deck say: no deck and no block there. `drop`: named blocks and links it
- *  has built its own way. `cover`: thin boxes over the faces of plain blocks where its own walls of homes stand. */
+/** What a hand-built place has built its own way outside its box. `clear`: footprints [x0, x1, z0, z1] with no deck and
+ *  no block, a road cut into the deck say. `drop`: blocks and links by name. `cover`: boxes cut out of the faces of
+ *  plain blocks, where its own walls of homes stand. Every page gets them with the id: a new place adds its own here. */
 export interface Taken { clear?: readonly (readonly [number, number, number, number])[]; drop?: readonly string[]; cover?: readonly Box3[] }
-export function massing(built: ReadonlySet<string> = new Set(), { clear = [], drop = [], cover = [] }: Taken = {}): { walls: Wall[]; marks: Mark[] } {
-  const walls: Wall[] = [], marks: Mark[] = [];
+const HAND: Record<string, Taken> = { 'dragon-gate-square': SQUARE };
+const takenBy = (built: Iterable<string>): Required<Taken> => { const all = [...built].map((id) => HAND[id] ?? {}); return { clear: all.flatMap((t) => t.clear ?? []), drop: all.flatMap((t) => t.drop ?? []), cover: all.flatMap((t) => t.cover ?? []) }; };
+
+/** Every block of the city that is not built by hand. Pure data, so a test can count it. */
+export function massing(built: ReadonlySet<string> = new Set()): { walls: Wall[]; marks: Mark[] } {
+  const walls: Wall[] = [], marks: Mark[] = [], { clear, drop, cover } = takenBy(built);
   /** the air that meets a face: every opening and every other District that touches its plane */
   const air = (self: Box3) => (axis: number, plane: number, u: number, v: number): Rect[] =>
     [...OPENINGS.map((o) => o.box), ...DISTRICTS.map((d) => d.box)].filter((b) => b !== self && spans(b, axis, plane)).map((b) => over(b, u, v));
@@ -210,8 +215,8 @@ export class Massing {
   /** what far things fade to: the page's sky near the horizon */
   readonly haze = uniform(new THREE.Color(0xc4d6e6));
 
-  constructor(o: { built?: Iterable<string> } & Taken = {}) {
-    const { walls, marks } = massing(new Set(o.built ?? []), o), day = (this.day = daylight(5, o.drop));
+  constructor(o: { built?: Iterable<string> } = {}) {
+    const { walls, marks } = massing(new Set(o.built ?? [])), day = (this.day = daylight(5, takenBy(o.built ?? []).drop));
     const unit = new THREE.BoxGeometry(1, 1, 1), round = new THREE.CylinderGeometry(0.5, 0.5, 1, 20), mat = new THREE.Matrix4(), col = new THREE.Color(), one = new THREE.Vector3();
     const tint = attribute('tint', 'vec3'), p = positionWorld, n = normalWorld, far = p.sub(cameraPosition).length();
     // the day at this spot: sun where the grid says it reaches and the face looks at it, sky by how open it is above
@@ -249,5 +254,7 @@ export class Massing {
       mat.copy(turn).multiply(new THREE.Matrix4().makeScale(k.size[0], k.size[1], k.size[2])).setPosition(...k.at); col.set(k.hex);
     });
     this.counts.walls = walls.length; this.counts.marks = marks.length; this.group.name = 'massing';
+    // (a hair low, so that no hand-built floor lies in the plane of the plain deck)
+    this.group.position.y = -0.06;
   }
 }

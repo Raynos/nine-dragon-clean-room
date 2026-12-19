@@ -16,11 +16,13 @@ export const TEMPLE = { x: 19, z: -2 } as const;
 /** the ways out: the middle of each, how wide, where it goes on to, and the landmark behind it */
 export const GATES = {
   'covered-road': { at: [105, 262, 0], wide: 16, side: 'east', to: [250, 252, 0], mark: [249, 259.8, -5], sees: 'the bright East gate under the cloth' },
-  'train-street': { at: [31, 262, -50], wide: 10, side: 'north', to: [-9, 262, -150], mark: [-12, 272, -158], sees: 'the tower with the lit hole, a train in it' },
+  'train-street': { at: [31, 262, -50], wide: 10, side: 'north', to: [31, 262, -150], mark: [31, 270, -48], sees: 'the train coming in over the gate; from under it, the tower straight ahead' },
   'lantern-arcade': { at: [5, 262, 24], wide: 8, side: 'west', to: [-145, 262, 60], mark: [-150, 266.4, 61], sees: 'the turning sign of the West Market' },
   'south-road': { at: [30, 262, 50], wide: 8, side: 'south', to: [-25, 253, 222], mark: [19, 279, 82], sees: 'red lanterns going down, and a red gate tower over the low roofs' },
 } as const satisfies Record<string, { at: P3; wide: number; side: string; to: P3; mark: P3; sees: string }>;
 /** how far down each way one can walk until its District is built */
+/** the monorail (agreed with the Station): one beam 1.2 m wide, its top at 268, in over the middle of Train Street's mouth, then west to a platform in the corner */
+export const BEAM = { top: 268, wide: 1.2, x: 31, z: -40, turn: 10, platform: [8, 24] } as const;
 export const STUB = 46;
 /** the Dragon's Throat, and the one rise: a stair at its east end up to a balcony along it */
 export const THROAT = { x: [42, 68], z: [-76, -50] } as const;
@@ -28,8 +30,8 @@ export const RIM = { y: 266, x: [40, 70], z: [-51, -45.6], foot: 77.5 } as const
 /** the low rows south and west: a roof to hook up to, and drop from */
 export const ROOFS = { y: 269, south: [50, 56] as Span, west: [-1, 5] as Span } as const;
 /** what of the plain city (places/massing.ts) this place has built its own way: the street cut into the deck, the South Road's cut, the street's south side */
-export const TAKEN = { clear: [[105, 250, -12, 12], [8, 40, 50, 102]] as [number, number, number, number][], drop: ['east-row-south', 'east-terrace-south', 'covered-road', 'south-road', 'delivery-stair'],
-  cover: [{ min: [74, 250, -50.5], size: [31, 38, 1] }, { min: [104.5, 250, -50], size: [1, 38, 40] }, { min: [105, 240, -12.5], size: [145, 76, 1] }] as { min: [number, number, number]; size: [number, number, number] }[] };
+export const TAKEN = { clear: [[105, 250, -12, 12], [8, 40, 50, 102]] as [number, number, number, number][], drop: ['east-row-south', 'east-terrace-south', 'covered-road', 'south-road', 'delivery-stair', 'train-street'],
+  cover: [{ min: [24, 262, -82.5], size: [13, 79, 1] }, { min: [24, 262, -150.5], size: [13, 79, 1] }, { min: [24, 339, -150], size: [13, 2, 68] }, { min: [74, 250, -50.5], size: [31, 38, 1] }, { min: [104.5, 250, -50], size: [1, 38, 40] }, { min: [105, 240, -12.5], size: [145, 76, 1] }] as { min: [number, number, number]; size: [number, number, number] }[] };
 /** where its light is gathered, and the box it is checked in */
 export const LIGHT: readonly Span[] = [[-44, 254], [248, 300], [-100, 104]];
 export const HULL = [[-44, 254], [246, 300], [-100, 104]] as const satisfies readonly Span[];
@@ -47,9 +49,9 @@ export const spots: Record<string, P3> = {
   'dragon-gate-square:far-rail': [42, 266, -50.3],
   'dragon-gate-square:tea-stall': [92.6, 262, -32.4],
   'dragon-gate-square:tea-yard': [84, 262, -26],
-  'dragon-gate-square:clock-yard': [67.4, 262, 42],
+  'dragon-gate-square:clock-yard': [43.4, 262, 40],
   'dragon-gate-square:upper-street': [44.5, 266, -47.4],
-  'dragon-gate-square:station': [101.6, 262, -24],
+  'dragon-gate-square:station': [10, 262, -44.8],
   'dragon-gate-square:cat-low': [98, 262, 45],
   'dragon-gate-square:cat-high': [52, 266, -47.4],
 };
@@ -57,11 +59,11 @@ export const spots: Record<string, P3> = {
 /** where the lion dances */
 export const LION = { x: 82, z: 29, r: 6 } as const;
 /** the cooks' stalls, along the south row; a counter 3 m long, its front to the north */
-export const COOKS: readonly (readonly [x: number, z: number, cloth: 'red' | 'ochre' | 'mint'])[] = [[46, 44.6, 'red'], [53, 44.6, 'ochre'], [60, 44.6, 'mint']];
-export const TABLES: readonly (readonly [x: number, z: number])[] = [[49, 38.4], [58, 38.4], [87.6, -36], [87.6, -42]];
+export const COOKS: readonly (readonly [x: number, z: number, cloth: 'red' | 'ochre' | 'mint'])[] = [[51, 44.6, 'red'], [57.4, 44.6, 'ochre'], [63.8, 44.6, 'mint']];
+export const TABLES: readonly (readonly [x: number, z: number])[] = [[54, 38.4], [61.4, 38.4], [87.6, -36], [87.6, -42]];
 
 /** first-floor balconies where somebody leans: the person, and the way they look */
-export const RAILS: readonly (readonly [x: number, z: number, facing: number])[] = [[10.8, -49.05, 0], [17, -49.05, 0], [80.4, -49.05, 0], [98.2, -49.05, 0], [104.05, 27, -Math.PI / 2], [104.05, 38, -Math.PI / 2]];
+export const RAILS: readonly (readonly [x: number, z: number, facing: number])[] = [[84.8, -49.05, 0], [102.5, -49.05, 0], [80.4, -49.05, 0], [98.2, -49.05, 0], [104.05, 27, -Math.PI / 2], [104.05, 38, -Math.PI / 2]];
 const E = Math.PI / 2, W = -Math.PI / 2, S = 0, N = Math.PI, id = (s: string): string => `dragon-gate-square/${s}`, y = SQUARE.y;
 const ring = (n: number, cx: number, cz: number, r: number, from = 0): { x: number; z: number; in: number }[] => Array.from({ length: n }, (_, i) => { const a = from + (i / n) * Math.PI * 2; return { x: cx + Math.sin(a) * r, z: cz + Math.cos(a) * r, in: a + Math.PI }; });
 const life: LifeSpot[] = [
@@ -79,10 +81,10 @@ const life: LifeSpot[] = [
   // the bounty wall
   ...[18, 19.4, 21.2].map((z, i): LifeSpot => ({ id: id(`bounty-${i}`), at: [101.4, y, z], facing: E, doing: 'stand', group: 'bounty' })),
   // talk: under the trees, by the clock, at the station's door
-  { id: id('clock-1'), at: [70.8, y, 42.6], facing: E, doing: 'talk', group: 'clock', who: 'old man' }, { id: id('clock-2'), at: [71.9, y, 42.6], facing: W, doing: 'talk', group: 'clock', who: 'old man' },
+  { id: id('clock-1'), at: [47, y, 40.4], facing: E, doing: 'talk', group: 'clock', who: 'old man' }, { id: id('clock-2'), at: [48.1, y, 40.4], facing: W, doing: 'talk', group: 'clock', who: 'old man' },
   { id: id('bench-1'), at: [10.2, y, 31.4], facing: E, doing: 'sit', on: 'bench', group: 'bench' }, { id: id('bench-2'), at: [10.2, y, 32.4], facing: E, doing: 'sit', on: 'bench', group: 'bench' },
   { id: id('talk-1'), at: [70, y, -38], facing: E, doing: 'talk', group: 'talk-a' }, { id: id('talk-2'), at: [71.1, y, -38], facing: W, doing: 'talk', group: 'talk-a' }, { id: id('talk-3'), at: [70.5, y, -37], facing: N, doing: 'talk', group: 'talk-a' },
-  { id: id('wait-1'), at: [99, y, -14], facing: W, doing: 'stand', group: 'station' }, { id: id('wait-2'), at: [99.2, y, -15.4], facing: W, doing: 'stand', group: 'station', who: 'girl' },
+  { id: id('wait-1'), at: [17, y, -36], facing: W, doing: 'stand', group: 'station' }, { id: id('wait-2'), at: [18.2, y, -35.4], facing: W, doing: 'stand', group: 'station', who: 'girl' },
   // on the balcony, and at the rails of the homes round the floor
   { id: id('rim-1'), at: [47, RIM.y, -50.6], facing: N, doing: 'lean', group: 'rim' }, { id: id('rim-2'), at: [48.2, RIM.y, -50.6], facing: N, doing: 'lean', group: 'rim' },
   ...(RAILS).map(([x, z, f], i): LifeSpot => ({ id: id(`rail-${i}`), at: [x, 265.6, z], facing: f, doing: 'lean', group: `rail-${i >> 1}` })),
@@ -95,6 +97,6 @@ const ways: LifeWay[] = [
   { id: id('children'), loop: true, who: 'children', people: 3, points: [[64, y, 4], [72, y, 10], [71, y, 22], [64, y, 30], [54, y, 31], [46, y, 24], [44, y, 12], [50, y, 5]] },
   { id: id('chase'), loop: true, who: 'thief and guard', people: 2, points: [[60, y, -10], [72, y, -14], [78, y, -8], [92, y, 8], [92, y, 16], [74, y, 16], [60, y, 22], [42, y, 26], [40, y, 14], [44, y, -2], [46, y, -14]].map((p) => p as unknown as P3) },
   { id: id('stroll'), loop: true, who: 'strollers', people: 6, points: [[96, y, 6], [80, y, 8], [62, y, 8], [44, y, 18], [34, y, 34], [44, y, 34], [64, y, 33], [72, y, 37.6], [94, y, 40], [98, y, 26]].map((p) => p as unknown as P3) },
-  { id: id('porters'), loop: false, who: 'porters', people: 3, points: [[244, roadY(244), -5], [200, roadY(200), -5], [150, roadY(150), -5], [104, y, -5], [80, y, -18], [60, y, -30], [34, y, -35], [30, y, -50], [16, y, -88]].map((p) => p as unknown as P3) },
+  { id: id('porters'), loop: false, who: 'porters', people: 3, points: [[244, roadY(244), -5], [200, roadY(200), -5], [150, roadY(150), -5], [104, y, -5], [80, y, -18], [60, y, -30], [36, y, -35], [28.2, y, -47], [28.2, y, -88]].map((p) => p as unknown as P3) },
 ];
 export const LIFE: PlaceLife = { place: 'dragon-gate-square', spots: life, ways: ways.map((w) => ({ ...w, points: dense(w.points, w.loop) })) };

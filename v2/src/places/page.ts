@@ -21,13 +21,13 @@ import { touchControls } from '../ui/touch';
 import { LIT, type Build, type Part, type Span } from './build';
 import { courier, Grey } from './grey';
 import { daylight, SUN } from './light';
-import { Massing, type Taken } from './massing';
+import { Massing } from './massing';
 import type { Shot } from './taiping-ward/cameras';
 
-interface Entry { name: string; build: () => Build; spawn: { x: number; y: number; z: number }; shots: Record<string, Shot>; /** where its sunlight's shadows are drawn, how far each way; where its light is gathered; what it takes from the plain city */ sun?: { mid: [number, number, number]; half: number }; within?: readonly Span[]; taken?: Taken }
+interface Entry { name: string; build: () => Build; spawn: { x: number; y: number; z: number }; shots: Record<string, Shot>; /** where its sunlight's shadows are drawn, how far each way; where its light is gathered */ sun?: { mid: [number, number, number]; half: number }; within?: readonly Span[] }
 const PLACES: Record<string, () => Promise<Entry>> = {
   'taiping-ward': async () => { const [l, c] = await Promise.all([import('./taiping-ward/layout'), import('./taiping-ward/cameras')]); return { name: 'Taiping Ward', build: l.buildTaiping, spawn: l.SPAWN, shots: c.SHOTS }; },
-  'dragon-gate-square': async () => { const [l, p, c] = await Promise.all([import('./dragon-gate-square/layout'), import('./dragon-gate-square/plan'), import('./dragon-gate-square/cameras')]), [x, y, z] = l.place.spawn.at; return { name: l.place.name, build: () => l.buildSquare(new URLSearchParams(location.search).get('people') !== '0'), spawn: { x, y: y + 0.1, z }, shots: c.SHOTS, sun: { mid: [112, 264, 0], half: 150 }, within: p.LIGHT, taken: p.TAKEN }; },
+  'dragon-gate-square': async () => { const [l, p, c] = await Promise.all([import('./dragon-gate-square/layout'), import('./dragon-gate-square/plan'), import('./dragon-gate-square/cameras')]), [x, y, z] = l.place.spawn.at; return { name: l.place.name, build: () => l.buildSquare(new URLSearchParams(location.search).get('people') !== '0'), spawn: { x, y: y + 0.1, z }, shots: c.SHOTS, sun: { mid: [112, 264, 0], half: 150 }, within: p.LIGHT }; },
 };
 
 /** in a blackout: the few windows with a candle in them */
@@ -47,9 +47,8 @@ export async function bootPlace(tier: Tier, q: URLSearchParams): Promise<void> {
   const grey = new Grey(dark ? built.parts.map((p) => (LIT.has(p.shade) && p.shade !== 'glow' && !candle(p) ? { ...p, shade: 'dark' as const } : p)) : built.parts, light);
   view.scene.add(grey.group);
   // the rest of the city past this District's edge, as plain blocks (places/massing.ts); &alone=1 leaves them out
-  const massing = q.get('alone') === '1' ? null : new Massing({ built: [id], ...place0.taken });
-  // (a hair lower, so that no floor of ours lies in the plane of the plain deck)
-  if (massing) { massing.group.position.y = -0.06; view.scene.add(massing.group); }
+  const massing = q.get('alone') === '1' ? null : new Massing({ built: [id] });
+  if (massing) view.scene.add(massing.group);
   // the sky: pale at the edges, blue overhead; a little of it in the distance
   const high = new THREE.Color(0x5f9fd8), low = new THREE.Color(0xcfe0ea);
   (view.scene as any).backgroundNode = mix(color(low), color(high), smoothstep(-0.05, 0.75, positionWorldDirection.y));

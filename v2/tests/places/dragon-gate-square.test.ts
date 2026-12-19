@@ -4,7 +4,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { bakeGround } from '../../src/ground/bake';
 import { HandCity } from '../../src/ground/city';
 import { FlatNav, pack, unpack } from '../../src/ground/flat-nav';
-import { GATES, HEART, LIFE, roadY, spots, TAKEN } from '../../src/places/dragon-gate-square/plan';
+import { GATES, HEART, LIFE, roadY, spots } from '../../src/places/dragon-gate-square/plan';
 import { place } from '../../src/places/dragon-gate-square/layout';
 import type { P3 } from '../../src/places/build';
 import { massing } from '../../src/places/massing';
@@ -47,12 +47,12 @@ describe('Dragon Gate Square', () => {
     expect(bad).toEqual([]);
   });
   it('shows the player each next thing with no marker', () => {
-    const see = (what: string, from: P3, to: P3): string[] => { const h = blocked([from[0], from[1] + 1.6, from[2]], to); return h ? [`${what}: ${h}`] : []; }, stall: P3 = [93, 265.95, -38.5], clock: P3 = [68, 274.8, 45.1];
+    const see = (what: string, from: P3, to: P3): string[] => { const h = blocked([from[0], from[1] + 1.6, from[2]], to); return h ? [`${what}: ${h}`] : []; }, stall: P3 = [93, 265.95, -38.5], clock: P3 = [44.4, 274.8, 45.1];
     expect([
       ...see('the foot of the stairs, from the mouth of the road', [106, 262, 0], [78, 262.6, -46.4]), ...see('Yeung, from the mouth of the road', [106, 262, 0], [68.6, 267.5, -48.4]),
       ...[12, 46, 58, 84, 96].flatMap((x) => see(`the red awning, from the roof at ${x}`, [x, 269, 51.4], stall)),
       ...see('the clock, from the tea yard', spots['dragon-gate-square:tea-yard'], clock), ...see('the clock, from the heart', HEART, clock),
-      ...see("Train Street's mouth, from the clock", spots['dragon-gate-square:clock-yard'], [31, 264, -51]), ...see("the tower at its end, from the clock", spots['dragon-gate-square:clock-yard'], [-12, 272, -158]),
+      ...see("Train Street's mouth, from the clock", spots['dragon-gate-square:clock-yard'], [31, 264, -51]), ...see('the far end of Train Street, from its mouth', [33, 262, -47], [33, 270, -94]),
     ]).toEqual([]);
   });
   it('stands everybody on a floor with room for a body', () => {
@@ -67,7 +67,7 @@ describe('Dragon Gate Square', () => {
     expect(bad).toEqual([]);
   });
   it('has none of the plain city standing in its road or its floor', () => {
-    const { walls } = massing(new Set([place.id]), TAKEN), rooms = [[[105, 250], [248, 285], [-11.9, 11.9]], [[5, 105], [262.1, 281], [-47, 49]]] as const;
+    const { walls } = massing(new Set([place.id])), rooms = [[[105, 250], [248, 285], [-11.9, 11.9]], [[5, 105], [262.1, 281], [-47, 49]]] as const;
     const bad = walls.map((w): { at: readonly number[]; size: readonly number[] } => { if (w.basis) { const at = [0, 1, 2].map((k) => Math.abs(w.basis![0][k] * w.size[0]) + Math.abs(w.basis![1][k] * w.size[1]) + Math.abs(w.basis![2][k] * w.size[2])); return { at: w.at, size: at }; } return w; })
       .filter((w) => rooms.some((r) => r.every(([a, b], k) => w.at[k] - w.size[k] / 2 < b && w.at[k] + w.size[k] / 2 > a))).map((w) => `${w.at.map((n) => n.toFixed(1))} size ${w.size.map((n) => n.toFixed(1))}`);
     expect(bad).toEqual([]);
