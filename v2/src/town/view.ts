@@ -2,6 +2,7 @@
 // colours; everybody else is a figure made from the same body (figures.ts), one draw for each of the street's few looks. The
 // quests' own people come first and keep a body of their own. What a body is made of comes from a worker (tailoring.ts).
 import * as THREE from 'three/webgpu';
+import { color, smoothstep, uv } from 'three/tsl';
 import type { Vec } from '../core/hook';
 import { angDiff, hash2, hashStr } from '../core/rng';
 import type { FacePose } from '../hero/anim/face';
@@ -82,7 +83,10 @@ export class TownView {
   private frame = 0;
 
   constructor(scene: THREE.Scene, private readonly tier: 'phone' | 'desktop', private readonly camera: THREE.Camera | null = null) {
-    this.shade = new THREE.InstancedMesh(new THREE.CircleGeometry(0.36, 14).rotateX(-Math.PI / 2).translate(0, 0.03, 0), new THREE.MeshBasicNodeMaterial({ color: 0x000000, transparent: true, opacity: 0.3, depthWrite: false }), 200);
+    // a soft one under everybody, as the hero has (ground/day.ts)
+    const soft = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+    soft.colorNode = color(0x2a2a33); soft.opacityNode = smoothstep(1, 0.2, uv().sub(0.5).length().mul(2)).mul(0.5);
+    this.shade = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.25, 1.25).rotateX(-Math.PI / 2).translate(0, 0.025, 0), soft, 200);
     this.shade.count = 0; this.shade.frustumCulled = false;
     this.group.add(this.shade); this.unmirrored(this.shade);
     scene.add(this.group);

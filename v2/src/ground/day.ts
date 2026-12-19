@@ -60,7 +60,7 @@ export class PlainDay {
     t.set(p.x, p.y + 10, p.z);
     sun.position.copy(t).addScaledVector(new THREE.Vector3(...SUN), 130);
     sun.target.updateMatrixWorld();
-    this.view.scene.traverse((o) => { if (o.castShadow && !this.city.has(o)) o.castShadow = false; });
+    this.view.scene.traverse((o) => { if (o.castShadow && (o as THREE.Mesh).isMesh && !this.city.has(o)) o.castShadow = false; });
     sun.shadow.needsUpdate = true;
   }
 }

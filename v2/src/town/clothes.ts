@@ -29,8 +29,9 @@ const COAT: RGB = [1, 0, 0], TRIMMED: RGB = [0, 1, 0], LEG: RGB = [0, 0, 1];
 export function cut(seed: number, age: number, o: { hat?: boolean; long?: boolean; hair?: Outfit['hair']['style'] } = {}): Outfit {
   const w = townOutfit(seed, age), long = o.long ?? hash2(seed, 64) < 0.25;
   return {
-    ...w, coat: { ...w.coat, col: COAT, trim: hash2(seed, 65) < 0.5 ? TRIMMED : COAT, hem: long ? 0.5 : 0.82, flare: long ? 0.1 : 0.03, sleeve: hash2(seed, 66) < 0.55 ? 0.9 : 1.7, sash: hash2(seed, 67) < 0.35 ? TRIMMED : null },
-    trousers: LEG, boots: { col: hash2(seed, 69) < 0.5 ? hex(0x5a4030) : hex(0x2e3036), top: 0.18, sole: 0.018 }, scarf: null, ...(o.hair && { hair: { ...w.hair, style: o.hair } }), hat: o.hat ?? hash2(seed, 68) < 0.2 ? { col: hex(0xd9b978), radius: 0.24, height: 0.12 } : null,
+    ...w, coat: { ...w.coat, col: COAT, trim: hash2(seed, 65) < 0.5 ? TRIMMED : COAT, hem: long ? 0.5 : 0.82, flare: long ? 0.1 : 0.075, sleeve: hash2(seed, 66) < 0.55 ? 0.9 : 1.7, sash: hash2(seed, 67) < 0.35 ? TRIMMED : null },
+    // (`top` is how far down the leg a boot begins, 2 the ankle: shoes, so that the trousers show)
+    trousers: LEG, boots: { col: hash2(seed, 69) < 0.5 ? hex(0x5a4030) : hex(0x2e3036), top: 1.66, sole: 0.018 }, scarf: null, ...(o.hair && { hair: { ...w.hair, style: o.hair } }), hat: o.hat ?? hash2(seed, 68) < 0.2 ? { col: hex(0xd9b978), radius: 0.24, height: 0.12 } : null,
   };
 }
 /** Of a vertex's colour: how much of each dye it takes, or null for a colour of its own (skin, hair, leather, straw). */
