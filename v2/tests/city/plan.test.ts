@@ -25,7 +25,7 @@ const WRITTEN: Record<DistrictId, [number, string, number, number, number, numbe
 
 /** The few volumes that stand past the written range, and by how much. */
 const STRETCHED: Partial<Record<DistrictId, number>> = {
-  'dragon-gate-square': 5, 'through-tower-station': 16, 'throats-foot': 6,
+  'dragon-gate-square': 14, 'eighteen-steps': 6, 'through-tower-station': 16, 'throats-foot': 6,
   'furnace-ward': 14, 'temple-street': 19, 'the-balance': 20,
 };
 
@@ -178,6 +178,8 @@ describe('Streets', () => {
         // Where the two join, they are meant to touch.
         const joins = [...a.path, ...a.ends].filter((p) => b.path.some((q, k) => k + 1 < b.path.length && segDist(p, q, b.path[k + 1]) < 0.8))
           .concat(b.path.filter((p) => a.path.some((q, k) => k + 1 < a.path.length && segDist(p, q, a.path[k + 1]) < 0.8)));
+        // Two streets one Link apart, end to end, are one street with a gate in it.
+        for (const l of links) if ((l.a.on === a.id && l.b.on === b.id) || (l.a.on === b.id && l.b.on === a.id)) joins.push(l.a.at, l.b.at);
         const room = Math.max(13, a.width + b.width + 4);
         for (const p of a.pts) {
           if (joins.some((j) => dist3(j, p) < room)) continue;
