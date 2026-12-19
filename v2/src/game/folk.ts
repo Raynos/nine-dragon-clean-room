@@ -14,6 +14,8 @@ const PACE = 3.6;
 const UNSEEN = 28;
 /** ... and does not wait longer than this for the hero to leave the place they are going to (s) */
 const PATIENT = 6;
+/** nobody walks further than this (m): a way across the city is not even looked for, it is a third of a second's work on a phone */
+const FAR = 90;
 
 export interface Body { person: Person; pos: Vec; facing: number; walking: boolean }
 
@@ -45,9 +47,9 @@ export class Folk {
     for (const b of this.bodies) {
       const id = b.person.id, at = this.log.stands(id), t = this.to.get(id)!, off = Math.hypot(b.pos.x - h.x, b.pos.y - h.y, b.pos.z - h.z);
       if (t.at !== at) {
-        const goal = this.spot(id, at), way = off < UNSEEN ? this.nav.path(b.pos, goal) : null;
+        const goal = this.spot(id, at), way = off < UNSEEN && Math.hypot(goal.x - b.pos.x, goal.y - b.pos.y, goal.z - b.pos.z) < FAR ? this.nav.path(b.pos, goal) : null;
         t.at = at; t.waited = 0;
-        t.way = way && pathLength(b.pos, way) < 90 && !way.some((w) => w.drop) ? way : null;
+        t.way = way && pathLength(b.pos, way) < FAR && !way.some((w) => w.drop) ? way : null;
         if (!t.way) t.way = [];
       }
       b.walking = false;
