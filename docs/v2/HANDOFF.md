@@ -26,8 +26,8 @@ was a clean old town. So the city starts again. Much of the rest stays.
 |                           | the last 20                                |
 | Story, Dead Drop          | Written as a plan. No lines, no voices,    |
 |                           | nothing in the game                        |
-| Fight                     | New feel is live. New bodies, the Hawk and |
-|                           | the new screens wait on branches           |
+| Fight                     | New feel and new bodies are live. The Hawk |
+|                           | and the new screens wait on branches       |
 | New city, layout          | Half done, its own check fails             |
 | New city, look            | One 40 m street, about 4 out of 10         |
 | New city, in the game     | Nothing. The live game is the old city     |
@@ -38,12 +38,12 @@ puts it online. Streets, quests, HUD and train there are the rejected ones.
 
 ## 2. The work in flight
 
-Five branches, all pushed. None is merged; main is at the new fight.
+Five branches, all pushed. The first is merged; the other four are not.
 
 | Branch           | What is in it                  | State             |
 |------------------|--------------------------------|-------------------|
-| `wip/bodies`     | Foes flinch, fly, fall and     | See section 3,    |
-| 4b7c11d          | break; finishers; parry clips  | step 1            |
+| `wip/bodies`     | Foes flinch, fly, fall and     | Merged, live      |
+| 4b7c11d          | break; finishers; parry clips  |                   |
 | `wip/fight`      | Hit star, closer camera on a   | Compiles, suite   |
 | cba2822          | phone, the Hawk as a boss      | not run           |
 | `wip/hud`        | HUD, bag, map, gear, loot, a   | Compiles, suite   |
@@ -95,9 +95,9 @@ cost needs a look too. Jake sees it when it is an honest 7.
 
 ## 3. What to do next, in this order
 
-1. **Merge `wip/bodies`.** It already contains main. Its full suite was
-   still running when this was written. If it is green, let the bot play,
-   look, push.
+1. **Done: `wip/bodies` is merged.** 1,466 tests passed before the old
+   city's were taken out, and a bot played 200 s with no error. Nobody has
+   looked closely at the new falls and finishers in the live game yet.
 2. **Merge `wip/fight`, then `wip/look`, then `wip/hud`.** Run the suite
    and let the bot play before each push. Expect a conflict in
    `v2/src/combat/view.ts`: keep the fight's events and hit star, and the
