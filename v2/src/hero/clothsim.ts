@@ -37,6 +37,12 @@ export interface PatchSpec {
   ride?: { bone: number; w: Float32Array; at: Vector3; end: number }[];
 }
 
+/**
+ * What somebody sits on: a flat top at height y, from `front` ahead of (x, z) along (fx, fz) back as far as the cloth goes.
+ * Cloth behind its front edge lies on it; cloth ahead of the edge hangs past it.
+ */
+export interface Seat { x: number; y: number; z: number; fx: number; fz: number; front: number }
+
 /** A capsule between two points, moved by its owner every step. */
 export interface Capsule { a: Vector3; b: Vector3; r: number; group: number }
 
@@ -141,6 +147,8 @@ export class Patch {
    * One part-step of dt seconds. `u` says how far this part-step is from the last full step (0) to the frame
    * being drawn (1): the pinned row and the pull toward the cut are placed there, so nothing jumps.
    */
+  /** what its wearer sits on, if anything (ClothSim.seat) */
+  seat: Seat | null = null;
   step(dt: number, wind: Vector3, caps: Capsule[], floorY: number, u = 1, passes = ClothSim.PASSES) {
     const { cols, rows, hold, reach, skin, drag } = this.spec, pin = this.spec.pinRows ?? 1;
     const P = this.pos, O = this.prev, G = this.gs, G0 = this.goal0, G1 = this.goal, N = this.nrm;
@@ -177,7 +185,7 @@ export class Patch {
 
   /** Length, then the body, a few times over: a knee under the cloth lifts it, and the cloth gives by sliding, not by stretching. */
   relax(caps: Capsule[], floorY: number, times: number) {
-    const { cols, rows, skin } = this.spec, pin = this.spec.pinRows ?? 1, P = this.pos;
+    const { cols, rows, skin } = this.spec, pin = this.spec.pinRows ?? 1, P = this.pos, seat = this.seat;
     // The body has the last word, but only half of it: where a knee comes up to the belt there is no room for
     // both, and a little of each (a few millimetres in, a little long) shows less than all of either.
     for (let it = 0; it <= times; it++) {
@@ -195,6 +203,7 @@ export class Patch {
           if (q2 < rr * rr && q2 > 1e-10) { const s = (rr / Math.sqrt(q2) - 1) * push; P[i] += qx * s; P[i + 1] += qy * s; P[i + 2] += qz * s; }
         }
         if (P[i + 1] < floorY + skin) P[i + 1] = floorY + skin;
+        if (seat && P[i + 1] < seat.y + skin && (P[i] - seat.x) * seat.fx + (P[i + 2] - seat.z) * seat.fz < seat.front) P[i + 1] = seat.y + skin;
       }
       if (it === times) break;
       for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
@@ -258,6 +267,8 @@ export class ClothSim {
   /** This person's own: fewer for a face in the crowd. */
   parts = ClothSim.PARTS; passes = ClothSim.PASSES;
   private capNow = new Float32Array(0); private cap0 = new Float32Array(0);
+  /** What this person sits on now, in the world; null when on their feet. */
+  seat: Seat | null = null;
 
   add(spec: PatchSpec, boneRestPos: Vector3, boneRestQ: Quaternion): Patch {
     const p = new Patch(spec, boneRestPos, boneRestQ);
@@ -270,7 +281,7 @@ export class ClothSim {
    * Returns the number of steps taken.
    */
   update(dt: number, frameOf: (bone: number) => Frame, wind: Vector3, floorY: number, reset = false): number {
-    for (const p of this.patches) p.setGoals(frameOf(p.spec.bone), frameOf);
+    for (const p of this.patches) { p.setGoals(frameOf(p.spec.bone), frameOf); p.seat = this.seat; }
     const C = this.caps;
     if (this.capNow.length !== C.length * 6) { this.capNow = new Float32Array(C.length * 6); this.cap0 = new Float32Array(C.length * 6); reset = true; }
     const now = this.capNow, was = this.cap0;
