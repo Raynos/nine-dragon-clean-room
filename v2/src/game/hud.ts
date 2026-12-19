@@ -146,7 +146,7 @@ export class GameHud {
     if (t && this.last.step !== t.step.text) { this.last.step = t.step.text; el.goal.classList.remove('new'); void el.goal.offsetWidth; el.goal.classList.add('new'); }
     const train = g.trainIn === null ? '' : g.trainIn > 1 ? `Train in ${Math.ceil(g.trainIn)} s` : 'The train is in';
     const goal = t?.step.goal, foes = goal?.do === 'fight' && g.fight.fighting ? g.fight.dens.of(goal.den).filter((x) => x.alive).length : 0;
-    const under = foes ? `${foes} left` : g.stopName ? `${g.atStop ? 'This is' : 'Next stop:'} ${g.stopName}` : train || way || t?.quest.name;
+    const under = foes ? `${foes} left` : g.astray ? `This train goes the other way. Stay on: it turns round at ${g.stopName}` : g.stopName ? `${g.atStop ? 'This is' : 'Next stop:'} ${g.stopName}` : train || way || t?.quest.name;
     this.set('goal', t ? `<b>${t.step.text}</b><span>${under}</span>` : g.over ? '<b>The next street is being built</b><span>Walk where you like</span>' : '');
     this.mark(to);
 

@@ -105,3 +105,29 @@ describe('the stair below the train', () => {
     }
   }, 90_000);
 });
+
+describe('a train that came the other way', () => {
+  it('turns at the platform for who waits for it, and is soon there', async () => {
+    await beginSunny(1);
+    for (const ahead of [true, false]) {
+      const s = await beginSunny(3, { save: testSave('the-nineteenth-step')! }), g = s.game, r = s.rides.get(LINE_ID), run = r as unknown as { s: number; at: number | null; to: number | null; dir: number; stopS: number[] };
+      // it comes in from the far end, to go back the way that came before; or it has just left that way
+      run.s = run.stopS[2] + (ahead ? 6 : -6); run.at = null; run.to = ahead ? 2 : 1; run.dir = -1; r.v = 2;
+      const stops: string[] = []; let boarded = 0, waited = 0;
+      while (g.time < 90 && !g.atStop && stops.length < 1) { s.tick(); if (g.trainIn !== null && !g.riding) waited += M.tick; if (g.riding && r.at === null && r.to !== null) { boarded ||= g.time; stops.push(r.spec.stops[r.to].id); expect(g.astray).toBe(false); } }
+      while (g.time < 90 && !stops.length) { s.tick(); if (g.riding && r.at === null && r.to !== null) { boarded ||= g.time; stops.push(r.spec.stops[r.to].id); expect(g.astray).toBe(false); } }
+      console.info(`aboard after ${boarded.toFixed(0)} s, ${waited.toFixed(0)} s of them on the platform, to ${stops}`);
+      expect(stops).toEqual(['Eighteen Steps']); expect(waited).toBeLessThan(20); // (the worst there is: it left as they came)
+    }
+  }, 90_000);
+  it('tells who is aboard one going the wrong way, and turns at the next stop', async () => {
+    await beginSunny(1);
+    const s = await beginSunny(4, { save: testSave('the-nineteenth-step')! }), g = s.game, r = s.rides.get(LINE_ID), run = r as unknown as { dir: number }, seen: string[] = [];
+    while (g.time < 90 && !(g.riding && r.at === null && r.v > 3)) s.tick();
+    // (as if they had got in before they were sent)
+    const back = r as unknown as { to: number }; back.to = 1; run.dir = -1; r.v = 0;
+    let told = false;
+    for (let k = 0; k < 90 / M.tick && !g.log.live().every((l) => l.step.goal.do !== 'ride'); k++) { s.tick(); told ||= g.astray; const at = r.at === null ? null : r.spec.stops[r.at].id; if (at && seen[seen.length - 1] !== at) seen.push(at); }
+    expect(told).toBe(true); expect(seen).toEqual(['Dragon Gate Square', 'West Market', 'Eighteen Steps']);
+  }, 90_000);
+});

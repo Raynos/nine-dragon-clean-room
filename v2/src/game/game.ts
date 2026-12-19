@@ -248,7 +248,7 @@ export class Game {
     // ... and for who is on the way to it, he does
     if (r.at === i && to.left < 120) r.dwell({ least: 3 });
     if (to.left > 45) return;
-    for (let before = 220; r.eta(i) > 18 && before < 420; before += 50) if (r.bring(i, before, this.hero.pos)) break;
+    for (let before = 115; r.eta(i) > 14 && before < 420; before += 30) if (r.bring(i, before, this.hero.pos)) break;
     if (to.left < 14) this.trainIn = r.eta(i);
   }
   /** the nearest platform of a ride's line */
@@ -296,6 +296,8 @@ export class Game {
     const r = this.rides.carrying, i = r ? r.at ?? r.to : null;
     return r && i !== null ? r.spec.stops[i].id : null;
   }
+  /** they got in going the other way */
+  get astray(): boolean { return !!this.rides.carrying?.astray; }
   /** ... that stands at a stop with its doors open */
   get atStop(): boolean { const r = this.rides.carrying; return !!r && r.at !== null && r.doorOpen.some((c) => c.some(Boolean)); }
   /** a few seconds after the last blow, and never while somebody is after the hero */

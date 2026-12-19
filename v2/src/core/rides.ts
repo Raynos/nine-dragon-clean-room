@@ -52,6 +52,8 @@ export interface RideSpec {
 }
 /** a rider's camera: this far round from straight ahead (rad), this much higher than on foot (m: over the car's waist, down on the streets); and this far before their stop it turns to the door (m) */
 const OUTWARD = 0.8, LIFT = 1.5, ARRIVES = 22;
+/** who stands this near to a train at its stop waits for it (m) */
+const PLATFORM = 30;
 /** what a save keeps of a ride */
 export interface RideState { reached: string[]; shut: string[]; at: string | null }
 
@@ -107,7 +109,8 @@ export class Ride {
   readonly gateOpen: boolean[];
   /** the car the hero rides, or null */
   aboard: number | null = null;
-  /** the stop the rider is to get off at: the camera turns to its door in time */
+  /** The stop the hero is to go to. A train of a line run out and back that has them aboard, or at its platform, goes on that
+   *  way from there, whichever way it came; and the camera turns to the door of it in time */
   off: number | null = null;
   private sight = 1;
   /** it waits: someone is in its way */
@@ -247,6 +250,7 @@ export class Ride {
     if (this.at === null) return;
     const on = this.aboard !== null;
     if (!on && this.unasked) { this.to = null; this.unasked = false; }
+    if (this.off !== null && this.off !== this.at && !this.track.loop && this.spec.kind === 'rail' && (on || this.waits(h.pos))) { this.dir = this.off > this.at ? 1 : -1; this.sight = this.dir; }
     if (this.to === null) {
       this.wait += DT;
       if (this.spec.kind === 'rail') { if (this.wait >= M.railDwell) this.to = this.next(); }
@@ -259,6 +263,10 @@ export class Ride {
     // a lift goes with its doors shut; a train keeps time, and a door that someone stands in shuts later
     if (this.to !== null && (this.spec.kind === 'rail' || this.allShut())) { this.at = null; this.v = 0; }
   }
+  /** is the hero on the platform it stands at? */
+  private waits(p: Vec): boolean { const { at } = this.spec.stops[this.at!]; return Math.abs(p.y - at.y) < 2 && Math.hypot(p.x - at.x, p.z - at.z) < PLATFORM; }
+  /** does it take its rider away from where they are to go? */
+  get astray(): boolean { return this.aboard !== null && this.at === null && this.to !== null && this.off !== null && !this.track.loop && (this.stopS[this.to] > this.s) !== (this.stopS[this.off] > this.s); }
   /** the next open stop this way, then the other */
   private next(): number | null {
     const n = this.spec.stops.length, i = this.at!;
