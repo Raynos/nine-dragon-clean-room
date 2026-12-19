@@ -9,7 +9,7 @@ import { ground, RAMP, STAIRS } from './stage';
 export const SCENARIOS = ['idle', 'walk', 'run', 'sprint', 'startstop', 'turn', 'circle', 'cut', 'jump', 'fall', 'hardland', 'dive', 'glide', 'dodge',
   'climb', 'ladder', 'hook', 'pull', 'draw', 'sword', 'swordrun', 'ramp', 'stairs', 'talk', 'listen', 'stare', 'reel',
   // a foe's: what the fight view asks of a body (combat/bodies.ts)
-  'foe', 'chop', 'aim', 'club', 'whistle', 'haymaker', 'backhand', 'slam', 'sweep', 'thrust', 'plunge', 'cast', 'cleave', 'claw', 'hop', 'halt', 'shove', 'stagger', 'down', 'dead', 'brawl',
+  'foe', 'chop', 'aim', 'club', 'whistle', 'haymaker', 'backhand', 'slam', 'sweep', 'thrust', 'plunge', 'cast', 'cleave', 'claw', 'hop', 'halt', 'shove', 'stagger', 'down', 'dead', 'gone', 'defeat', 'brawl',
   // a townsperson's: seated, sitting down and standing up again, and down on the heels with the arms over the head
   'sit', 'sitdown', 'cower'] as const;
 export type Scenario = typeof SCENARIOS[number];
@@ -26,6 +26,8 @@ export class Driver {
   carry: HeroState['carry'];
   /** 0..1: a foe's blow is coming (what Hero.neon is for) */
   flare = 0;
+  /** 0..1: how far it has faded out of the picture (what Hero.fade is for) */
+  gone = 0;
   t = 0;
   /** True when the script moved the body somewhere new at once. */
   teleported = false;
@@ -36,7 +38,7 @@ export class Driver {
   set(name: Scenario) {
     this.name = name; this.t = 0; this.acc = 0; this.stun = 0; this.k = 0; this.act = null; this.heading = 0;
     const s = this.st;
-    this.flare = 0;
+    this.flare = 0; this.gone = 0;
     Object.assign(s, { facing: 0, grounded: true, mode: 'move', sprinting: false, armed: false, action: null, lookAt: null, hookTarget: null, wind: null, edgeGlow: 0, talk: 0, listen: 0, speak: 0, stare: 0, gaze: null, carry: this.carry, down: null, face: null });
     s.pos = { x: 0, y: 0, z: 0 }; s.vel = { x: 0, y: 0, z: 0 };
     if (name === 'walk' || name === 'run' || name === 'sprint' || name === 'swordrun' || name === 'dodge') s.pos.z = -6;
@@ -154,6 +156,10 @@ export class Driver {
       }
       case 'stagger': { const u = t % 2; s.armed = true; s.action = u < 0.55 ? { name: 'stagger', t: u / 0.55 } : null; s.face = u < 0.55 ? { shut: 0.8, browSad: 0.7, jaw: 0.5, wide: 0.5 } : { browDown: 0.5 }; return; }
       case 'down': { const u = t % 3.2; s.armed = true; s.mode = u > 0.6 && u < 1.9 ? 'down' : 'move'; s.down = { t: u - 0.6, up: 0.85 }; s.face = s.mode === 'down' ? { shut: 0.6, browSad: 0.6, jaw: 0.4 } : null; return; }
+      // (falls, lies, and is gone where he lies: 2 s of going, so a strip shows it step by step)
+      case 'gone': { const u = t % 5; s.armed = false; s.mode = u > 0.3 ? 'down' : 'move'; s.down = { t: u - 0.3 }; s.face = s.mode === 'down' ? { shut: 1, jaw: 0.35 } : null; this.gone = Math.min(1, Math.max(0, (u - 2.4) / 2)); return; }
+      // (beaten: the knee, then over onto his side; told to get up at 3.2 s)
+      case 'defeat': { const u = t % 6; s.armed = true; s.mode = u > 0.4 && u < 4.9 ? 'down' : 'move'; s.down = { t: u - 0.4, up: 3.2, knee: true }; s.face = s.mode === 'down' ? { shut: 0.5, browSad: 0.7, jaw: 0.3 } : null; return; }
       case 'dead': { const u = t % 4; s.armed = u < 0.6; s.mode = u > 0.6 ? 'down' : 'move'; s.down = { t: u - 0.6 }; s.face = s.mode === 'down' ? { shut: 1, jaw: 0.35 } : null; return; }
       case 'brawl': {
         // the whole of it, for a clip: stands about, sees you, comes, winds up, strikes, is hit, strikes again, is knocked down, gets up, is killed

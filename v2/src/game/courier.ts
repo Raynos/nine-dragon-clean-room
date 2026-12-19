@@ -13,6 +13,8 @@ import { speakingFace } from '../scene/bodies';
 import type { ActorPose } from '../scene/score';
 import { drawn, type Ride, type Rides } from '../core/rides';
 
+/** let up after a beating, he is on his feet in this (s; hero/anim/animator.ts, KNEE.rise) */
+const RISES = 1.2;
 /** the blade stays out this long after a fight (s) */
 const OUT = 4;
 /** which of the body's three swings a move is */
@@ -34,6 +36,8 @@ const PLAIN = { lookAt: null, gaze: null, face: null, talk: 0, speak: 0, listen:
 export class CourierBody {
   private since = Infinity;
   private hurt = Infinity;
+  /** beaten: for how long, and when he was let up again (s; -1: he is not, and was not) */
+  private lain = -1; private up = Infinity;
   /** the car they were drawn in last, and where it was */
   private car: { r: Ride; i: number; x: number; y: number; z: number; yaw: number } | null = null;
   constructor(
@@ -50,8 +54,11 @@ export class CourierBody {
     if (acted) action = acted.action && acted.action.name in ACTIONS ? { name: acted.action.name as HeroActionName, t: acted.action.t } : null;
     else if (a) { const name = SWING[a.move.id] ?? 'slash1'; action = { name, t: onClip(name, a.t, a.move.wind, a.move.active, a.move.end) }; } else if (this.hurt < ACTIONS.hit.dur) action = { name: 'hit', t: this.hurt };
     else if (h.zip && h.zip.t < M.grappleWindup) action = { name: 'hookFire', t: h.zip.t };
+    // (beaten, he goes down on a knee and over; let up, he is on his feet again in RISES)
+    const beaten = this.lain >= 0 && !acted && h.grounded;
     return {
-      pos: feet, facing: h.facing, vel: h.vel, grounded: h.grounded, mode: h.st, sprinting: h.sprinting, hookTarget: h.zip?.a ?? h.hook ?? null,
+      pos: feet, facing: h.facing, vel: h.vel, grounded: h.grounded, mode: beaten ? 'down' : h.st, sprinting: h.sprinting, hookTarget: h.zip?.a ?? h.hook ?? null,
+      down: beaten ? { t: this.lain, up: this.up, knee: true } : null,
       armed: !acted && fighter.drawn === 'melee' && this.since < OUT, action,
       ...PLAIN,
       ...(acted ? { lookAt: acted.lookAt, gaze: acted.gaze, face: speakingFace(acted.face, acted.line !== null), talk: acted.talk ?? 0 } : talk ? this.talks(talk) : over && !a ? { lookAt: over, gaze: over } : {}),
@@ -72,6 +79,12 @@ export class CourierBody {
       if (was?.r === r && was.i === r.aboard) this.body.anim.carried(was, this.car);
     }
     this.hurt += dt;
+    const down = this.fight.fighter.down;
+    if (down && this.lain < 0) { this.lain = 0; this.up = Infinity; } else if (this.lain >= 0) {
+      this.lain += dt;
+      if (!down && this.up === Infinity) this.up = this.lain;
+      if (this.lain > this.up + RISES) this.lain = -1;
+    }
     this.since = this.fight.fighting || this.fight.fighter.act ? 0 : this.since + dt;
     this.body.update(dt, this.state(feet, acted));
   }

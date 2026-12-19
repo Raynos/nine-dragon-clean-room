@@ -50,6 +50,8 @@ export class Hero {
   readonly lit = new THREE.Color(0, 0, 0);
   /** How hard the lights it wears flare, 0 (their steady glow) to 1: a visor, the moment before a blow. */
   readonly neon = { value: 0 };
+  /** how far it has gone out of the picture (fade) */
+  readonly gone = { value: 0 };
   private armedShown: boolean | null = null;
   private rest = idleState();
   private st: HeroState = idleState();
@@ -95,6 +97,20 @@ export class Hero {
     this.caps.push({ cap, a: this.bones[ia], b: this.bones[ib], offA: local(atA, ia), offB: local(atB, ib) }); this.sim.caps.push(cap);
   }
 
+  /**
+   * Out of the picture and back, 0 (here) to 1 (gone): the body goes dark and thins out where it lies or stands, at its own
+   * size. Past the half of it it throws no shadow. Hide the group yourself at 1.
+   */
+  fade(k: number) {
+    const was = this.gone.value;
+    if (k === was) return;
+    this.gone.value = k;
+    if ((k > 0.02) !== (was > 0.02) || (k > 0.5) !== (was > 0.5)) for (const m of this.meshes) {
+      if (m.name === 'eyeShade') m.visible = k <= 0.02; else if (this.shadows) m.castShadow = k <= 0.5;
+    }
+  }
+  /** it throws shadows at all (set false by whoever takes them away for good) */
+  shadows = true;
   /**
    * Advance one frame: place the body where `state` says, animate it, move its cloth.
    * Call once a frame with the frame's dt. With no state it idles where it stands.
@@ -170,7 +186,7 @@ export class Hero {
     mesh.bind(this.skeleton, new THREE.Matrix4());
     mesh.castShadow = mesh.receiveShadow = true;
     mesh.frustumCulled = false;
-    mesh.userData.lit = this.lit; mesh.userData.neon = this.neon;
+    mesh.userData.lit = this.lit; mesh.userData.neon = this.neon; mesh.userData.gone = this.gone;
     this.group.add(mesh);
     this.meshes.push(mesh);
     this.triangles += geo.tris;
@@ -258,7 +274,7 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
     const cm = heroMaterial({ cloth: hero.clothGPU });
     hero.uniforms.push(cm.uniforms);
     const mesh = new THREE.Mesh(cloth.toGeometry(), cm.material);
-    mesh.name = 'cloth'; mesh.castShadow = mesh.receiveShadow = true; mesh.frustumCulled = false; mesh.userData.lit = hero.lit; mesh.userData.neon = hero.neon;
+    mesh.name = 'cloth'; mesh.castShadow = mesh.receiveShadow = true; mesh.frustumCulled = false; mesh.userData.lit = hero.lit; mesh.userData.neon = hero.neon; mesh.userData.gone = hero.gone;
     hero.group.add(mesh); hero.meshes.push(mesh); hero.triangles += cloth.tris;
   }
   if (out.sword && !opts.bare) {

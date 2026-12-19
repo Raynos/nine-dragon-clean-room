@@ -97,8 +97,12 @@ export interface HeroState {
    * Courier's sword.
    */
   carry?: 'chopper' | 'long' | 'kettle' | 'paddle' | 'fists' | 'blade' | 'lantern' | 'claws';
-  /** With mode 'down': seconds since it fell; `up`, the second at which it starts to get up again (omit: it stays down). */
-  down?: { t: number; up?: number } | null;
+  /**
+   * With mode 'down': seconds since it fell; `up`, the second at which it starts to get up again (omit: it stays down).
+   * `knee`: beaten, and not thrown: down on a knee first, held up by what is in the hand, and then over onto the side,
+   * propped on a forearm with the head hanging. Getting up goes back the same way.
+   */
+  down?: { t: number; up?: number; knee?: boolean } | null;
   /** Wind at the body, world metres a second. */
   wind?: Vec3Like | null;
   /** 0..1 how hot the vibro-edge glows. */

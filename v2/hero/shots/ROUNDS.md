@@ -949,3 +949,57 @@ What still looks wrong, most important first:
 - On a phone Pang is out of the frame.
 - The Courier keeps his hat and does not shade his eyes or point: he
   only looks.
+
+## Loop round 10, part 4: beaten foes and the beaten hero (2026-12-19)
+
+Two faults of the first fresh review (fault 12, and "no fall on
+death"). Pictures in r10/: game-beaten-foe (the teashop fight, 402x874
+phone tier, every 0.4 s, cut out round the fallen boy), side-gone (the
+viewer), game-fall (the hero beaten in the game by script, every
+0.3 s), side-fall and side-fall-front (the viewer). Clips in the cache
+folder: gd1.mp4, gdf.mp4.
+
+Before: a beaten foe lay 3.2 s and then shrank to a doll in half a
+second. The hero, beaten, stood where he was for 2.4 s.
+
+Now:
+
+- A body can go out of the picture at its own size (Hero.fade, 0 to
+  1): it goes dark and thins out grain by grain where it lies. The
+  eyes' shade goes with it and past the half of it it throws no
+  shadow. A beaten foe lies 3.2 s as before and is gone in 1.3 s this
+  way. The town can use it too, for people who leave far off.
+- The hero, beaten (HeroState `down` with `knee`): his legs go and he
+  is on his right knee in a third of a second, the left foot still
+  under him, a hand on his thigh, hanging on the sword; after a second
+  he goes over onto his left side, on the hip and forearm, head down.
+  He does not lie flat, so the hat stays clear of the floor. Let up,
+  he is back on the knee in half a second and on his feet in 1.15 s.
+- The Courier's body does this when the fight says he is down, and
+  gets up when the game lets him up (courier.ts).
+
+Cost: the fade is one more line in every person's shader (a test on a
+fixed grain); no new shaders, textures or draws.
+
+Checked in the game: the foe lies at full size and thins out without
+shrinking, seen in three recordings, in the best of them half behind
+the tea counter. The hero's fall was seen once, on the open road, by
+setting him beaten: not in a real fight, and not with a bun's revival
+or the walk back from a shrine.
+
+Polish: "Landings take weight" is not about this; no check names a
+defeat. Scores unchanged, animation and acting still 7: the fall
+fills a hole, it does not raise the rest.
+
+What still looks wrong:
+
+- The foe's fall itself is the old one for everybody: backwards onto
+  the back, knees up. No kind falls its own way.
+- A faded body's grain is fixed to the screen: it is a screen-door,
+  and at 402 px wide the last third of it reads as noise.
+- On the knee the hero's right shin lies a little off the floor at
+  the toes, and the hand on the thigh is nearer the hip than the knee.
+- Going over, the coat's skirt is not laid out by anything: it falls
+  as the cloth solver leaves it, and lies through the floor's plane
+  at the hem for a moment.
+- Nothing is dropped: the sword stays in his hand on the ground.

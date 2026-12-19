@@ -47,8 +47,8 @@ export function gang(tier: 'phone' | 'desktop'): NonNullable<(typeof asked)['pho
 }
 /** farther off than these (m) a body moves on every second frame, and on every fourth */
 const HALF = 26, QUARTER = 50;
-/** somebody killed lies this long, then is gone in this (s) */
-const LIES = 3.2, GOES = 0.5;
+/** somebody killed lies this long, then is gone in this (s): dark, and thinner grain by grain, where he lies and as big as he was */
+const LIES = 3.2, GOES = 1.3;
 /** the glow of a blow that is coming (the fight view's WARN), and how a face takes each thing */
 const WARN = new THREE.Color(0xff5a1f);
 const FACES = {
@@ -90,7 +90,7 @@ export class FoeBody {
     this.fights = !!hero.anim.carry;
     this.st.carry = hero.anim.carry ?? undefined;
   }
-  give(f: Foe): void { this.foe = f; this.lain = -1; this.age = 0; this.due = 0; this.hero.group.scale.setScalar(f.rare ? 1.08 : 1); this.hero.lit.setRGB(0, 0, 0); this.hero.neon.value = 0; this.hero.group.visible = false; }
+  give(f: Foe): void { this.foe = f; this.lain = -1; this.age = 0; this.due = 0; this.hero.group.scale.setScalar(f.rare ? 1.08 : 1); this.hero.lit.setRGB(0, 0, 0); this.hero.neon.value = 0; this.hero.fade(0); this.hero.group.visible = false; }
   free(): void { this.foe = null; this.lain = -1; this.hero.group.visible = false; }
 
   /** once a frame, for a foe the fight still has */
@@ -142,7 +142,7 @@ export class FoeBody {
     if (this.lain > LIES + GOES) return false;
     st.mode = 'down'; st.down = { t: 1.2 + this.lain }; st.action = null; st.face = FACES.dead; st.armed = false; st.lookAt = null; st.vel.x = st.vel.y = st.vel.z = 0;
     hero.lit.setRGB(0, 0, 0); hero.neon.value = OUT;
-    hero.group.scale.setScalar(Math.max(0.01, Math.min(1, (LIES + GOES - this.lain) / GOES)));
+    hero.fade(Math.max(0, Math.min(1, (this.lain - LIES) / GOES)));
     hero.update(dt, st);
     return true;
   }
@@ -204,6 +204,7 @@ export class FoeBodies {
     this.shared.dress(hero, face);
     const b = new FoeBody(kind, hero, hero.rig.m.H + hero.rig.m.sole);
     hero.group.traverse((x) => { if (this.tier === 'phone') { x.castShadow = false; x.layers.set(LAYER_SMALL); } });
+    if (this.tier === 'phone') hero.shadows = false;
     hero.group.position.y = -400; hero.group.visible = true;
     b.hero.update(1 / 60, b.st);
     this.scene.add(hero.group);

@@ -5,7 +5,7 @@
 import * as THREE from 'three/webgpu';
 import {
   attribute, cross, dFdx, dFdy, dot, float, frontFacing, fwidth, int, inverseSqrt, max, mix, mx_noise_float, normalize, normalView, normalWorld,
-  positionGeometry, positionView, positionViewDirection, positionWorld, smoothstep, texture, transformNormalToView, uniform, uniformArray, uv, vec2, vec3, vec4, vertexColor, positionLocal, modelWorldMatrix,
+  positionGeometry, positionView, positionViewDirection, positionWorld, smoothstep, texture, transformNormalToView, uniform, uniformArray, uv, vec2, vec3, vec4, vertexColor, positionLocal, modelWorldMatrix, screenCoordinate,
 } from 'three/tsl';
 import { LAYER, detailTextures } from './textures';
 import type { ClothGPU } from './cloth';
@@ -49,6 +49,11 @@ const LIT = uniform(new THREE.Color(0, 0, 0)).onObjectUpdate(({ object }) => (ob
  * and this much harder when it flares, 0 to 1 (`mesh.userData.neon`, { value }; Hero.neon). Asked for per mesh, as LIT is.
  */
 const NEON = uniform(0).onObjectUpdate(({ object }) => (object?.userData.neon as { value: number } | undefined)?.value ?? 0);
+/**
+ * How far somebody has gone out of the picture, 0 (here) to 1 (gone): they go dark and thin out grain by grain, as they are,
+ * where they are, and never get smaller (`mesh.userData.gone`, { value }; Hero.fade). Asked for per mesh, as LIT is.
+ */
+const GONE = uniform(0).onObjectUpdate(({ object }) => (object?.userData.gone as { value: number } | undefined)?.value ?? 0);
 /** how bright such a thing is beside a sunlit wall (1), steady and at full flare */
 const SHINE = 1.6, FLARE = 6;
 
@@ -173,7 +178,11 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
   const napK: any = float(CLOTH_FLOOR).div(dot(base, vec3(0.2126, 0.7152, 0.0722)).max(CLOTH_FLOOR));
   base = base.add(base.mul(napK.mul(NAP[0])).add(NAP[1]).mul(turn.pow(NAP[2])).mul(isCloth).mul(rain.mul(0.8).oneMinus()));
   // (a light is its own colour by what it gives out: lit by the sun as well it would be white)
-  m.colorNode = base.mul(variation).mul(cavity).mul(mix(vc.a.mul(0.6).add(0.4), float(1), isCardAll)).mul(rain.mul(tab('wetDark')).oneMinus()).mul(inside).mul(isGlow.mul(0.85).oneMinus());
+  const here: any = GONE.mul(0.85).oneMinus();
+  m.colorNode = base.mul(variation).mul(cavity).mul(mix(vc.a.mul(0.6).add(0.4), float(1), isCardAll)).mul(rain.mul(tab('wetDark')).oneMinus()).mul(inside).mul(isGlow.mul(0.85).oneMinus()).mul(here);
+  // (a grain that stays where it is on the screen: the body thins out, it does not boil)
+  const grain: any = float(52.9829189).mul(dot(screenCoordinate.xy, vec2(0.06711056, 0.00583715)).fract()).fract();
+  m.maskNode = grain.mul(0.98).add(0.01).greaterThan(GONE);
   // pores and patches break the shine up; a hollow is duller than a ridge; old skin is drier
   const skinR = mottle.mul(0.09).add(fine.mul(0.07)).add(age.mul(0.1)).add(vc.a.oneMinus().mul(0.25));
   const r0 = tab('rough').add(d.a.sub(0.5).mul(tab('roughV'))).add(d.b.oneMinus().mul(0.12)).add(skinR.mul(isSkin));
@@ -184,7 +193,7 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
   const sheenCol = mix(base.mul(1.5).add(0.05), base.mul(vec3(2.6, 1.1, 0.8)).add(vec3(0.03, 0.008, 0.004)), isSkin);
   m.sheenNode = sheenCol.mul(tab('sheen')).mul(rain.mul(0.7).oneMinus());
   m.sheenRoughnessNode = mix(float(0.5), float(0.75), isSkin);
-  m.emissiveNode = glowColor.mul(glow).mul(isGlow).mul(8).add(vc.rgb.mul(isGlow).mul(NEON.mul(FLARE - SHINE).add(SHINE))).add(LIT);
+  m.emissiveNode = glowColor.mul(glow).mul(isGlow).mul(8).add(vc.rgb.mul(isGlow).mul(NEON.mul(FLARE - SHINE).add(SHINE))).add(LIT).mul(here);
   void vec2; void vec3;
   return { material: m, uniforms: { wet, glow, glowColor, age, skinWet, hairBody } as unknown as HeroUniforms };
 }

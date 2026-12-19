@@ -83,7 +83,7 @@ function sim(dt: number) {
   seatBox.visible = driver.name === 'sit' || driver.name === 'sitdown';
   if (play) { play.step(dt); return; }
   driver.step(dt);
-  hero.neon.value = driver.flare;
+  hero.neon.value = driver.flare; hero.fade(driver.gone);
   hero.update(dt, driver.st);
   crowd.update(dt);
   // the key light and its shadow follow the figure, as the game's will
@@ -404,7 +404,7 @@ if (job) {
     ['sweep', 'frontq', 10, 8, 0.02], ['thrust', 'frontq', 10, 8, 0.02], ['thrust', 'side', 10, 8, 0.02], ['plunge', 'frontq', 10, 10, 0.02],
     // the Painted Faces' (who=pdart, psmoker, redmask)
     ['cast', 'frontq', 10, 8, 0.02], ['cleave', 'frontq', 10, 8, 0.02], ['claw', 'frontq', 10, 8, 0.02, 'claw'], ['claw', 'side', 10, 8, 0.02, 'claw-side'], ['hop', 'side', 10, 4, 0.02, 'hop'], ['halt', 'frontq', 10, 8, 0.02], ['shove', 'frontq', 10, 8, 0.02],
-    ['stagger', 'frontq', 10, 4, 0.02], ['down', 'side', 10, 12, 0.5], ['dead', 'frontq', 10, 8, 0.45],
+    ['stagger', 'frontq', 10, 4, 0.02], ['down', 'side', 10, 12, 0.5], ['dead', 'frontq', 10, 8, 0.45], ['gone', 'frontq', 10, 15, 2.2], ['defeat', 'frontq', 20, 15, 0.35], ['defeat', 'side', 20, 15, 0.35, 'defeat-side'],
     // weight (pass only=startstop,jump,hardland and so on): a stop and a start frame by frame, a landing
     ['startstop', 'side', 10, 3, 1.42, 'stop'], ['startstop', 'backq', 10, 3, 1.42, 'stop-backq'], ['startstop', 'side', 10, 3, 2.95, 'start'], ['cut', 'behind', 20, 3, 1.15, 'cut'], ['cut', 'side', 20, 3, 1.15, 'cut-side'], ['cut', 'behind', 20, 3, 2.25, 'about'], ['cut', 'side', 20, 3, 2.25, 'about-side'],
     // a townsperson's (pass only=sitdown,cower)
