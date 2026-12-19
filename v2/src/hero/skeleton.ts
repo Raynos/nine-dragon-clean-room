@@ -8,6 +8,7 @@
 // (elbow back, knee front, back of the hand, top of the foot).
 import { Quaternion, Vector3, Matrix4 } from 'three/webgpu';
 import type { BodyParams } from './params';
+import { ss } from './rng';
 
 export type Side = 'L' | 'R';
 const FINGERS = ['th', 'ix', 'mi', 'ri', 'pi'] as const;
@@ -61,7 +62,9 @@ export function buildRig(p: BodyParams, sole = 0, fullFingers = true): Rig {
   const ankleY = 0.04 * H + sole, kneeY = ankleY + 0.246 * H * k, hipY = kneeY + 0.245 * H * k;
   const hipsY = hipY + 0.035 * H, shY = 0.8 * H + sole, T = shY - hipsY;
   const neckY = 0.847 * H + sole, headY = H + sole - 0.166 * hk;
-  const sw = H * (0.106 + 0.008 * p.muscle - 0.009 * p.sex + 0.004 * p.build);
+  // shoulders: narrower on women, on the young and on the old; build and muscle widen them
+  const young = ss(19, 11, p.age), aged = ss(60, 82, p.age);
+  const sw = H * (0.106 + 0.008 * p.muscle - 0.009 * p.sex + 0.007 * p.build - 0.008 * young - 0.005 * aged);
   const hw = H * (0.05 + 0.004 * p.sex);
   const upper = 0.186 * H, fore = 0.146 * H, hand = 0.108 * H;
   const m: Measures = { H, sole, hk, hand, ankleY, kneeY, hipY, hipsY, shY, neckY, headY, sw, hw, upper, fore,

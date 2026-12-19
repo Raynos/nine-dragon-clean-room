@@ -41,6 +41,8 @@ export interface Shot {
   follow?: { who: string; from?: [number, number]; into?: [number, number] };
   /** Where the key light stands, in degrees round from the camera. */
   key?: number;
+  /** Lift the soft light by the lens: 1 is the stage's own. */
+  soft?: number;
   /** What changes on a tall phone screen. */
   tall?: Partial<Omit<Shot, 't' | 'name' | 'tall'>>;
 }
@@ -90,7 +92,7 @@ export const DONT_GO: SceneData = {
       { t: 13.7, at: null, eyes: 'girl:eyes' }, { t: 22.2, at: 'grandpa:eyes' }, { t: 23.7, at: 'girl:eyes' }, { t: 24.6, at: null }],
     grandpa: [{ t: 0, at: 'courier:eyes' }, { t: 1.1, at: [-6.9, 0.9, -4.3] }, { t: 2.7, at: 'courier:eyes' }, { t: 5.3, at: STAIR_TOP, eyes: STAIR_TOP }, { t: 6.5, at: 'courier:eyes' },
       { t: 8.6, at: 'girl:eyes' }, { t: 11.3, at: 'courier:eyes' }, { t: 12.2, at: 'girl:eyes' }, { t: 18.0, at: 'courier:head' }, { t: 19.5, at: STEPS }, { t: 21.6, at: 'courier:head' }],
-    girl: [{ t: 7.7, at: 'grandpa:eyes' }, { t: 11.1, at: 'courier:eyes' }, { t: 13.0, at: null }, { t: 15.0, at: 'courier:eyes' }, { t: 17.4, at: null }, { t: 19, at: 'courier:eyes' }],
+    girl: [{ t: 7.7, at: 'grandpa:eyes' }, { t: 11.1, at: 'grandpa:eyes', eyes: 'courier:eyes' }, { t: 12.0, at: 'grandpa:eyes' }, { t: 13.0, at: null }, { t: 15.0, at: 'courier:eyes' }, { t: 17.4, at: null }, { t: 19, at: 'courier:eyes' }],
   },
   gestures: {
     courier: [{ t: 23.3, name: 'nod' }],
@@ -108,11 +110,11 @@ export const DONT_GO: SceneData = {
   shots: [
     { t: 0, name: 'arrive', frame: ['courier:top', 'courier:chest', 'grandpa:top', 'grandpa:hips'], az: -168, el: 7, fov: 36, fill: 0.7, track: 3, follow: { who: 'courier', from: [0.3, 2.2] }, key: -60,
       tall: { fov: 52, fill: 0.8 } },
-    { t: 2.7, name: 'the warning', frame: ['grandpa:top', 'grandpa:chest'], az: -171, el: 2, fov: 21, fill: 0.74, push: 0.9, lead: [-0.12, 0.06], key: 60,
+    { t: 2.7, name: 'the warning', frame: ['grandpa:top', 'grandpa:chest'], az: -171, el: 2, fov: 21, fill: 0.74, push: 0.9, lead: [-0.12, 0.06], key: 60, soft: 1.8,
       tall: { az: -176, fov: 27, fill: 0.5, lead: [0, 0.14] } },
     { t: 7.1, name: 'the look up', frame: ['courier:top', 'courier:chest'], az: -16, el: -12, fov: 26, fill: 0.74, orbit: 6, lead: [0.1, 0], key: 60,
       tall: { fov: 34, fill: 0.62, lead: [0, 0.08] } },
-    { t: 8.9, name: 'she drops in', frame: ['girl:top', 'girl:chest'], from: [-6.2, 1.85, -1.7], to: [-6.25, 1.8, -1.95], az: 0, el: 0, fov: 17, track: 4, lead: [0.2, 0.04], key: 55,
+    { t: 8.9, name: 'she drops in', frame: ['girl:top', 'girl:chest'], from: [-6.2, 1.85, -1.7], to: [-6.25, 1.8, -1.95], az: 0, el: 0, fov: 17, track: 4, lead: [0.2, 0.04], key: 55, soft: 3,
       tall: { from: [-6.5, 1.75, -1.6], to: [-6.5, 1.7, -1.8], fov: 30, lead: [0, 0.14] } },
     { t: 13.3, name: 'up the stairs', frame: ['girl:top', 'courier:top', 'courier:hips'], from: [-8.35, 0.8, -7.2], to: [-8.2, 1.5, -3.2], az: 0, el: 0, fov: 34, track: 2.4, lead: [0, -0.1], key: 70,
       tall: { from: [-7.9, 0.8, -8.2], to: [-7.8, 1.5, -4.4], fov: 48, frame: ['girl:top', 'courier:top', 'courier:feet'] } },

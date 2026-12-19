@@ -15,9 +15,9 @@ const { fps, length, cues } = JSON.parse(readFileSync(resolve(dir, 'cues.json'),
 const args = ['-y', '-hide_banner', '-loglevel', 'error', '-framerate', String(fps), '-i', resolve(dir, 'f-%04d.jpg')];
 for (const c of cues) args.push('-i', resolve(voices, c.file));
 args.push('-f', 'lavfi', '-t', String(length), '-i', 'anoisesrc=color=pink:amplitude=0.5:sample_rate=44100:seed=7');
-const mix = cues.map((c, i) => `[${i + 1}:a]adelay=${Math.round(c.at * 1000)}:all=1,volume=1.6[v${i}]`);
+const mix = cues.map((c, i) => `[${i + 1}:a]adelay=${Math.round(c.at * 1000)}:all=1,volume=1.5[v${i}]`);
 mix.push(`[${cues.length + 1}:a]highpass=f=500,lowpass=f=5000,volume=0.05[rain]`);
-mix.push(`${cues.map((_c, i) => `[v${i}]`).join('')}[rain]amix=inputs=${cues.length + 1}:normalize=0:duration=longest,alimiter=limit=0.9[a]`);
+mix.push(`${cues.map((_c, i) => `[v${i}]`).join('')}[rain]amix=inputs=${cues.length + 1}:normalize=0:duration=longest,alimiter=limit=0.8:level=false[a]`);
 const out = resolve(dir, `dont-go-up-there-${w}x${h}.mp4`);
 args.push('-filter_complex', mix.join(';'), '-map', '0:v', '-map', '[a]', '-t', String(length), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '24', '-preset', 'slow', '-c:a', 'aac', '-b:a', '112k', '-movflags', '+faststart', out);
 execFileSync('ffmpeg', args, { stdio: 'inherit' });
