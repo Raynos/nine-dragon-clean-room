@@ -71,6 +71,10 @@ one lit landmark at its end.
    get there by cutting or merging below ("Unmerge below"). The plan of the
    stack leaves that room from the start, and one sees it overhead from
    every open place.
+6. **No hole in the middle.** Never one well or shaft with the places
+   standing round it, and none that runs through all heights. The city hangs
+   on crooked canyons with bridges and decks across them. No open drop over
+   25 m, and a way up in sight of wherever one lands.
 
 ## The order
 

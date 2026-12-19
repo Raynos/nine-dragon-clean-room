@@ -167,7 +167,7 @@ one does not start until Jake has played the last one and says go.
 | Slice | Levels | Name             | The moment people film        |
 |-------|--------|------------------|-------------------------------|
 | 1     | 1-6    | Dead Drop        | A fight on a moving train     |
-| 2     | 6-9    | The Fall         | 250 m down the Throat         |
+| 2     | 6-9    | The Fall         | The long drop, and the way up |
 | 3     | 9-12   | What the Fort    | The fort's jacks take the     |
 |       |        | Holds            | weight of the city            |
 | 4     | 12-15  | The Climb        | The outside wall, in wind     |
