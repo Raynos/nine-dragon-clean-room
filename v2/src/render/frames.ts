@@ -30,7 +30,7 @@ export class PixelGovernor {
   /** parts of the full pixel ratio (the eye sees one step of these in a still picture only with the two side by side) */
   static readonly STEPS = [1, 0.9, 0.8, 0.71, 0.63, 0.56] as const;
   /** (ms) what is looked at to go down; how long nothing is judged after a change; before going up, at first and at most */
-  static readonly LOOK = 700; static readonly SETTLE = 300; static readonly WAIT = 6000; static readonly LONGEST = 240_000;
+  static readonly LOOK = 700; static readonly SETTLE = 300; static readonly WAIT = 15_000; static readonly LONGEST = 240_000;
   step = 0;
   private readonly gap: number;
   private seen: { gap: number; late: boolean }[] = [];
