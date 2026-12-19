@@ -7,6 +7,8 @@ import { Rides } from '../../src/core/rides';
 import { M } from '../../src/metrics';
 import { City } from '../../src/world/generate';
 import { Ground } from '../../src/world/graph';
+import type { KitAnchor } from '../../src/world/kit';
+import { STOREY } from '../../src/world/columns';
 import type { LiveCell } from '../../src/world/generate';
 import { cellMid, cellsNear, type CellId } from '../../src/core/space';
 import { rideSpecs, shutRides } from '../../src/world/rides';
@@ -72,4 +74,111 @@ export class Walker extends Bot {
   }
   /** Stand still until on the ground; false when that never comes. */
   land(secs = 25): boolean { this.pad.push(0, 0); return this.run(secs, () => this.hero.grounded && this.hero.st !== 'stun'); }
+  /** Let go of the stick and come to rest: on the ground and no lower for half a second. (Held against a flat wall the controller calls itself grounded.) */
+  settle(secs = 25): boolean {
+    this.pad.push(0, 0);
+    let low = Infinity, n = 0;
+    return this.run(secs, () => {
+      const y = this.hero.pos.y;
+      if (this.hero.grounded && this.hero.st !== 'stun' && y > low - 0.02) n++; else { n = 0; low = y; }
+      low = Math.min(low, y);
+      return n * M.tick >= 0.5;
+    });
+  }
+
+  private aim(p: { x: number; y: number; z: number }): void {
+    const e = this.hero.eye, dx = p.x - e.x, dy = p.y - e.y, dz = p.z - e.z;
+    this.look.yaw = Math.atan2(-dx, -dz);
+    this.look.pitch = Math.atan2(dy, Math.hypot(dx, dz));
+  }
+  /** Look at an anchor, tap the hook, and land where it says. Null when it did, else what went wrong. */
+  hook(a: KitAnchor): string | null {
+    const h = this.hero, free = (): boolean => { this.aim(a); this.tick(); return h.hook?.id === a.id; };
+    this.pad.push(0, 0);
+    // a player turns to it, then shuffles a step for a clear line
+    const turn = (): void => {
+      const dx = a.x - h.pos.x, dz = a.z - h.pos.z, d = Math.hypot(dx, dz);
+      for (let n = 0; n < 30 && d > 0.2 && Math.cos(h.facing - Math.atan2(dx, dz)) < 0.94; n++) { this.stick((dx / d) * 0.12, (dz / d) * 0.12); this.tick(); }
+      this.pad.push(0, 0);
+    };
+    const stand = { ...h.pos };
+    turn();
+    let got = this.run(0.35, free);
+    for (let k = 0; !got && k < 8; k++) {
+      const t = (k * Math.PI) / 4;
+      this.to([stand.x + Math.sin(t) * 0.8, stand.y, stand.z + Math.cos(t) * 0.8], 0.25, 0.4);
+      turn();
+      got = this.run(0.15, free);
+    }
+    if (!got) return `never offered from ${at(stand)} (${Math.hypot(a.x - h.eye.x, a.y - h.eye.y, a.z - h.eye.z).toFixed(1)} m; offers ${h.hook?.id ?? 'none'})`;
+    this.pad.tap('grapple');
+    this.run(0.1);
+    this.run(3.5, () => h.grounded && h.st === 'move');
+    this.look.pitch = 0;
+    const off = Math.hypot(h.pos.x - a.land[0], h.pos.z - a.land[2]);
+    return off < 2 && Math.abs(h.pos.y - a.land[1]) < 0.8 ? null : `landed at ${at(h.pos)}, not ${at(vec(a.land))}`;
+  }
+  /** Up onto a ledge right before us: jump, and jump again when it is over one jump. */
+  private leap(p: Vec3): void {
+    const h = this.hero, up = p[1] - h.pos.y, t0 = this.pad.now;
+    let again = up <= M.designLedgeJump;
+    this.pad.press('jump');
+    this.run(1.6, () => {
+      const dx = p[0] - h.pos.x, dz = p[2] - h.pos.z, d = Math.hypot(dx, dz) || 1, t = this.pad.now - t0;
+      this.stick(dx / d, dz / d);
+      if (t > 0.2 && t < 0.35 && this.pad.isHeld('jump')) this.pad.release('jump');
+      if (!again && t > 0.4) { again = true; this.pad.tap('jump'); }
+      return t > 0.3 && h.grounded;
+    });
+    this.pad.release('jump');
+  }
+  /** Follow a way through the walk graph by its nodes, with a player's moves only. Null when there, else the step that failed and why. */
+  follow(way: readonly number[]): { step: number; why: string } | null {
+    const g = GROUND, h = this.hero;
+    for (let i = 1; i < way.length; i++) {
+      const p = g.nodes[way[i]].at, a = g.hooked(way[i - 1], way[i]), fail = (why: string): { step: number; why: string } => ({ step: i, why });
+      if (a) {
+        this.to([a.from[0], a.from[1], a.from[2]], 0.5, 3);
+        const bad = this.hook(a) && this.hook(a);
+        if (bad) return fail(`hook ${a.id}: ${bad}`);
+        continue;
+      }
+      const up = p[1] - h.pos.y;
+      if (up > STOREY + 0.6) { const bad = this.rise(p); if (bad) return fail(bad); continue; }
+      if (up > 0.6 && g.nodes[way[i]].kind !== 'street' && g.nodes[way[i]].kind !== 'link') this.leap(p);
+      // (no need to touch each tile's middle on the way past)
+      for (let tries = 0; ; tries++) {
+        const stuck = this.to(p, i + 1 < way.length && !g.hooked(way[i], way[i + 1]) ? 1.4 : 0.7, 4);
+        if (!stuck) break;
+        if (tries > 2) return fail(`stuck at ${at(h.pos)} from ${at(vec(g.nodes[way[i - 1]].at))} to ${at(vec(p))} (${g.nodes[way[i]].id})`);
+        this.leap(p);
+      }
+    }
+    return null;
+  }
+  /** Up an updraft under the umbrella, and off it onto `p`. */
+  private rise(p: Vec3): string | null {
+    const h = this.hero, d = CITY.drafts.find((k) => Math.hypot(k.x - h.pos.x, k.z - h.pos.z) < k.r + 3 && p[1] > k.y0 && p[1] < k.y1);
+    if (!d) return `no updraft at ${at(h.pos)} for ${at(vec(p))}`;
+    this.to([d.x, h.pos.y, d.z], 1, 3);
+    this.pad.press('jump');
+    let off = false;
+    const there = this.run(60, () => {
+      const q = h.pos;
+      if (h.st === 'glide') this.pad.release('jump');
+      else if (h.grounded && !off) { this.pad.release('jump'); this.tick(); this.pad.press('jump'); }
+      // high enough to glide there, or as high as it goes
+      off ||= q.y > Math.min(d.y1 - 1.5, p[1] + 2 + Math.hypot(p[0] - q.x, p[2] - q.z) * (M.glideSink / M.glideSpeed) * 1.3);
+      const dx = (off ? p[0] : d.x) - q.x, dz = (off ? p[2] : d.z) - q.z, l = Math.hypot(dx, dz) || 1;
+      if (off) { this.stick(dx / l, dz / l); if (h.st === 'glide' && l < 2) this.pad.tap('jump'); }
+      // steer for the middle, looking a little ahead, and spin on the spot once there
+      else if (h.st === 'glide') {
+        const ax = dx - h.vel.x * 0.35, az = dz - h.vel.z * 0.35;
+        if (Math.hypot(ax, az) > 1.5) { const n = Math.hypot(ax, az); this.stick(ax / n, az / n); } else this.stick(Math.sin(h.facing + 2), Math.cos(h.facing + 2));
+      }
+      return off && h.grounded;
+    });
+    this.pad.release('jump'); this.pad.push(0, 0);
+    return there && Math.abs(h.pos.y - p[1]) < 3 ? null : `the updraft ${d.id} left us at ${at(h.pos)}, not ${at(vec(p))}`;
+  }
 }

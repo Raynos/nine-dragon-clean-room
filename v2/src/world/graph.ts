@@ -11,6 +11,8 @@ import { JUMP, type KitAnchor, type Piece } from './kit';
 
 export interface GroundNode { readonly at: Vec3; readonly id: string; readonly kind: Floor['kind'] | 'piece' | 'net' }
 const HEADROOM = 1.8;
+/** A body stands this far over an edge. */
+const LEAN = 0.4;
 
 export class Ground {
   readonly nodes: GroundNode[] = [];
@@ -19,7 +21,8 @@ export class Ground {
   private readonly pieceAt = new Map<string, number>();
   readonly anchors: KitAnchor[] = [];
   readonly pieces: Piece[] = [];
-  private readonly piecesBy = new Map<number, number[]>();
+  /** pieces by the columns they lie over */
+  private readonly piecesBy = new Map<number, { node: number; p: Piece }[]>();
 
   constructor(readonly city: City, ids: Iterable<import('../core/space').CellId>) {
     const cols = city.kit.columns;
@@ -37,8 +40,11 @@ export class Ground {
     for (const p of this.pieces) {
       if (p.kind === 'pipe') continue;
       this.pieceAt.set(p.id, this.nodes.length);
-      const key = colOf(p.x) * SIDE + colOf(p.z);
-      this.piecesBy.set(key, [...(this.piecesBy.get(key) ?? []), this.nodes.length]);
+      const r = (p.length + p.width) / 2 + LEAN;
+      for (let i = colOf(p.x - r); i <= colOf(p.x + r); i++) for (let j = colOf(p.z - r); j <= colOf(p.z + r); j++) {
+        const key = i * SIDE + j, list = this.piecesBy.get(key), one = { node: this.nodes.length, p };
+        if (list) list.push(one); else this.piecesBy.set(key, [one]);
+      }
       this.nodes.push({ at: [p.x, p.y, p.z], id: p.id, kind: 'piece' });
     }
     for (const n of city.plan.nets) {
@@ -53,14 +59,42 @@ export class Ground {
   under(x: number, y: number, z: number): number | null {
     const i = colOf(x), j = colOf(z);
     if (i < 0 || j < 0 || i >= SIDE || j >= SIDE) return null;
-    const fs = this.city.kit.columns.at(i, j).floors;
+    const cols = this.city.kit.columns;
     let best: number | null = null, top = -Infinity;
-    fs.forEach((f, n) => { if (f.y <= y + 0.9 && f.y > top) { top = f.y; best = this.node(i, j, n); } });
-    for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) for (const k of this.piecesBy.get((i + a) * SIDE + j + b) ?? []) {
-      const p = this.nodes[k].at;
-      if (p[1] <= y + 0.9 && p[1] > top && Math.hypot(p[0] - x, p[2] - z) < 2.6) { top = p[1]; best = k; }
+    cols.at(i, j).floors.forEach((f, n) => { if (f.y <= y + 0.9 && f.y > top) { top = f.y; best = this.node(i, j, n); } });
+    // (leaning out over an edge: the tile beside is what holds them)
+    for (let a = colOf(x - LEAN); a <= colOf(x + LEAN); a++) for (let b = colOf(z - LEAN); b <= colOf(z + LEAN); b++) {
+      if ((a !== i || b !== j) && a >= 0 && b >= 0 && a < SIDE && b < SIDE) cols.at(a, b).floors.forEach((f, n) => { if (f.y <= y + 0.5 && f.y > top + 0.5 && y - f.y < 1) { top = f.y; best = this.node(a, b, n); } });
+    }
+    for (const { node, p } of this.piecesBy.get(i * SIDE + j) ?? []) {
+      const dx = x - p.x, dz = z - p.z, along = Math.abs(dx * p.ax + dz * p.az), side = Math.abs(dz * p.ax - dx * p.az);
+      if (p.y <= y + 0.9 && p.y > top && along < p.length / 2 + LEAN && side < p.width / 2 + LEAN) { top = p.y; best = node; }
     }
     return best;
+  }
+
+  private hooks: Map<string, KitAnchor> | null = null;
+  /** The anchor that takes you from one node to the other, if that is how. */
+  hooked(a: number, b: number): KitAnchor | undefined {
+    if (!this.hooks) {
+      this.hooks = new Map();
+      for (const k of this.anchors) { const [p, q] = this.ends(k); if (p !== null && q !== null) this.hooks.set(`${p} ${q}`, k); }
+    }
+    return this.hooks.get(`${a} ${b}`);
+  }
+  /** The nodes an anchor is thrown from and lands on. */
+  ends(a: KitAnchor): [number | null, number | null] {
+    return [a.off ? this.pieceAt.get(a.off) ?? null : this.under(...a.from), a.on ? this.pieceAt.get(a.on) ?? null : this.under(...a.land)];
+  }
+  /** Fewest steps from one node to another, or null. `not` holds steps to leave out, as "a b". */
+  static way(out: readonly number[][], from: number, to: number, not?: ReadonlySet<string>): number[] | null {
+    const prev = new Int32Array(out.length).fill(-1), queue = [from];
+    prev[from] = from;
+    for (const k of queue) {
+      if (k === to) { const way = [to]; while (way[0] !== from) way.unshift(prev[way[0]]); return way; }
+      for (const n of out[k]) if (prev[n] < 0 && !not?.has(`${k} ${n}`)) { prev[n] = k; queue.push(n); }
+    }
+    return null;
   }
 
   /** All edges in a state of the story, as two lists: to[k] and from[k]. */
@@ -115,8 +149,8 @@ export class Ground {
     // hooks, and off a piece by its edge
     for (const a of this.anchors) {
       if (a.needs.some((n) => !state[n])) continue;
-      const from = a.off ? this.pieceAt.get(a.off) : this.under(...a.from), to = a.on ? this.pieceAt.get(a.on) : this.under(...a.land);
-      if (from !== undefined && from !== null && to !== undefined && to !== null) add(from, to);
+      const [from, to] = this.ends(a);
+      if (from !== null && to !== null) add(from, to);
     }
     for (const p of this.pieces) {
       const me = this.pieceAt.get(p.id);

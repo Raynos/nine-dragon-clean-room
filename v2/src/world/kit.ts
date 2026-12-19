@@ -9,6 +9,7 @@ import type { CityPlan, Condition, Vec3 } from '../city/types';
 import { hash2 } from '../core/rng';
 import { cellOf, type CellId } from '../core/space';
 import { M } from '../metrics';
+import { clash, fits, spoils, type Climb } from './climb';
 import { COL, Columns, colOf, mid, STOREY, type Floor } from './columns';
 import type { Hand } from './hand';
 import { climbs, type Climbs } from './rungs';
@@ -44,6 +45,8 @@ export const JUMP = M.designLedgeDoubleJump;
 const STEP = 10;
 /** One way up to a ledge in every so many columns of its edge. */
 const REACH = 4;
+/** Where to stand for the first throw: this far out from the wall, left or right of the step. Tried in turn. */
+const STANDS = [[1.2, 1], [1.2, -1], [2.9, 1], [2.9, -1]] as const;
 /** Ledges with more air than this below them are left to glide and drop from. */
 const TALLEST = 90;
 
@@ -53,15 +56,16 @@ export class KitMaker {
   private readonly fixed = new Map<CellId, Kit>();
   private readonly edges = new Map<number, Edge[]>();
   private readonly dropped: ReadonlySet<string>;
+  /** the crossings and ladders, each with its throw, by 16 m squares */
+  private readonly set = new Map<string, Climb[]>();
 
   constructor(readonly plan: CityPlan, readonly hand: Hand) {
     this.climbs = climbs(plan);
     this.columns = new Columns(plan, hand, this.climbs);
     this.dropped = new Set(hand.drop);
-    const put = (p: Piece | null, a: KitAnchor | null): void => {
-      if (p && !this.dropped.has(p.id)) this.cell(p.x, p.y, p.z).pieces.push(p);
-      if (a && !this.dropped.has(a.id)) this.cell(a.x, a.y, a.z).anchors.push(a);
-    };
+    const own: { p: Piece | null; a: KitAnchor | null; must: boolean }[] = [];
+    let must = false;
+    const put = (p: Piece | null, a: KitAnchor | null): void => { own.push({ p: p && !this.dropped.has(p.id) ? p : null, a: a && !this.dropped.has(a.id) ? a : null, must }); };
     // ---- over the canyons
     const stood = new Map<string, string>();
     for (const c of crossings(new CityQuery(plan))) {
@@ -81,6 +85,7 @@ export class KitMaker {
       stood.set(c.at.join(), c.id);
     }
     // ---- ladders and hook climbs
+    must = true;
     const rests = new Map<string, string>();
     for (const r of this.climbs.rungs) {
       const [ox, oz] = r.out, off = rests.get(`${r.link} ${r.from.join()}`);
@@ -100,8 +105,30 @@ export class KitMaker {
       }
     }
     for (const a of hand.anchors) put(null, { id: a.id, x: a.at[0], y: a.at[1], z: a.at[2], land: a.land, from: a.from, needs: [] });
+    // a crossing whose throw cannot be played keeps its bridge and loses its hook
+    for (const o of own) if (o.p) this.near({ pieces: [o.p], anchors: [] }, true);
+    for (const o of [...own].sort((x, y) => Number(y.must) - Number(x.must))) {
+      if (!o.a) continue;
+      const c: Climb = { pieces: [], anchors: [o.a] };
+      if (!o.must && (!fits(c, this.columns) || this.near(c).some((n) => clash(n, c)))) { o.a = null; continue; }
+      this.near(c, true);
+    }
+    for (const { p, a } of own) {
+      if (p) this.cell(p.x, p.y, p.z).pieces.push(p);
+      if (a) this.cell(a.x, a.y, a.z).anchors.push(a);
+    }
   }
 
+  /** The crossings and ladders round a climb; `keep` puts it among them. */
+  private near(c: Climb, keep = false): Climb[] {
+    const at = [...c.pieces, ...c.anchors], xs = at.map((p) => p.x), ys = at.map((p) => p.y), zs = at.map((p) => p.z), out = new Set<Climb>();
+    const r = keep ? Math.max(0, ...c.pieces.map((p) => p.length / 2)) : 15, sq = (v: number): number => Math.floor(v / 16);
+    for (let i = sq(Math.min(...xs) - r); i <= sq(Math.max(...xs) + r); i++) for (let k = sq(Math.min(...zs) - r); k <= sq(Math.max(...zs) + r); k++) for (let j = sq(Math.min(...ys) - (keep ? 0 : 15)); j <= sq(Math.max(...ys) + (keep ? 0 : 15)); j++) {
+      const key = `${i},${j},${k}`, list = this.set.get(key);
+      if (keep) { if (list) list.push(c); else this.set.set(key, [c]); } else for (const o of list ?? []) out.add(o);
+    }
+    return [...out];
+  }
   private cell(x: number, y: number, z: number): Kit {
     const id = cellOf(x, y, z);
     let k = this.fixed.get(id);
@@ -112,11 +139,14 @@ export class KitMaker {
     return this.columns.at(colOf(x), colOf(z)).floors.some((f) => Math.abs(f.y - y) < 1.6);
   }
 
-  /** The kit of one cell, and the ledge steps whose ledge stands in column range i0..i1, j0..j1, k0..k1. */
+  /** The kit of one cell: all that hangs in it, though the ledge a climb leads to may be a cell or two further up. */
   of(id: CellId, i0: number, j0: number, y0: number, y1: number, n: number): Kit {
     const own = this.fixed.get(id), out: Kit = { pieces: [...(own?.pieces ?? [])], anchors: [...(own?.anchors ?? [])] };
-    for (let i = i0; i < i0 + n; i++) for (let j = j0; j < j0 + n; j++) {
-      for (const e of this.edgesOf(i, j)) if (e.y >= y0 && e.y < y1 && this.first(i, j, e)) this.steps(i, j, e, out);
+    const inside = (p: { x: number; y: number; z: number }): boolean => cellOf(p.x, p.y, p.z) === id;
+    // (a step hangs up to three columns out from its ledge)
+    for (let i = i0 - 3; i < i0 + n + 3; i++) for (let j = j0 - 3; j < j0 + n + 3; j++) for (const e of this.edgesOf(i, j)) {
+      if (e.y < y0 - 1 || e.y - e.h >= y1 || !this.kept(i, j, e)) continue;
+      out.pieces.push(...e.climb.pieces.filter(inside)); out.anchors.push(...e.climb.anchors.filter(inside));
     }
     return out;
   }
@@ -130,14 +160,17 @@ export class KitMaker {
     list = [];
     for (const f of this.columns.at(i, j).floors) {
       if (f.kind !== 'ledge') continue;
-      let best: Edge | null = null;
+      const ways: Omit<Edge, 'climb'>[] = [];
       for (const [di, dj] of [[1, 0], [0, 1], [-1, 0], [0, -1]] as const) {
         const under = this.drop(i, j, di, dj, f);
         if (under === null) continue;
         const h = f.y - under;
-        if (h > JUMP + 0.05 && h <= TALLEST && (!best || h < best.h)) best = { y: f.y, di, dj, h, hash: hash2(i, j, Math.round(f.y * 4)) };
+        if (h > JUMP + 0.05 && h <= TALLEST) ways.push({ y: f.y, di, dj, h, hash: hash2(i, j, Math.round(f.y * 4)) });
       }
-      if (best) list.push(best);
+      for (const e of ways.sort((p, q) => p.h - q.h)) {
+        const climb = STANDS.map(([out, hand]) => this.steps(i, j, e, out, hand)).find((c) => c && !spoils(c, c) && fits(c, this.columns) && !this.near(c).some((o) => clash(o, c)));
+        if (climb) { list.push({ ...e, climb }); break; }
+      }
     }
     this.edges.set(key, list);
     return list;
@@ -162,27 +195,43 @@ export class KitMaker {
     }
     return true;
   }
-  private steps(i: number, j: number, e: Edge, out: Kit): void {
+  private readonly keeps = new Map<Edge, boolean>();
+  /** The first of its ledge hereabouts, and no climb that counts before it is in its way. */
+  private kept(i: number, j: number, e: Edge): boolean {
+    let k = this.keeps.get(e);
+    if (k !== undefined) return k;
+    k = this.first(i, j, e);
+    for (let a = -REACH; k && a <= REACH; a++) for (let b = -REACH; k && b <= REACH; b++) for (const o of this.edgesOf(i + a, j + b)) {
+      if (o === e || o.hash > e.hash || (o.hash === e.hash && o.y >= e.y) || o.y - o.h > e.y + 16 || e.y - e.h > o.y + 16) continue;
+      if (clash(o.climb, e.climb) && this.kept(i + a, j + b, o)) { k = false; break; }
+    }
+    this.keeps.set(e, k);
+    return k;
+  }
+  private steps(i: number, j: number, e: Omit<Edge, 'climb'>, stand: number, hand: 1 | -1): Climb | null {
     const id = `ledge ${i},${j},${Math.round(e.y)}`;
-    if (this.dropped.has(id)) return;
+    if (this.dropped.has(id)) return null;
+    const out: Kit = { pieces: [], anchors: [] };
     const n = Math.max(0, Math.ceil((e.h - STEP - 0.6) / STEP));
     // the wall's face, at the edge between the two columns
     const fx = mid(i) + (e.di * COL) / 2, fz = mid(j) + (e.dj * COL) / 2, tx = -e.dj, tz = e.di;
     const base = e.y - e.h;
-    let from: Vec3 = [fx + e.di * 1.2 + tx * (n % 2 ? -1 : 1) * 1.1, base, fz + e.dj * 1.2 + tz * (n % 2 ? -1 : 1) * 1.1], off: string | undefined;
+    const first = (n % 2 ? -1 : 1) * 1.1 * hand;
+    let from: Vec3 = [fx + e.di * stand + tx * first, base, fz + e.dj * stand + tz * first], off: string | undefined;
     const under = this.columns.floorUnder(colOf(from[0]), colOf(from[2]), base + 1.5);
     from = [from[0], under ? under.y : base, from[2]];
     if (!under || Math.abs(under.y - base) > 2) from = [mid(i + e.di), base, mid(j + e.dj)];
     for (let s = n; s >= 1; s--) {
-      const side = s % 2 ? 1.5 : -1.5, y = e.y - (s * (e.h - 0)) / (n + 1);
+      const side = (s % 2 ? 1.5 : -1.5) * hand, y = e.y - (s * (e.h - 0)) / (n + 1);
       const at: Vec3 = [fx + e.di * 0.9 + tx * side, y, fz + e.dj * 0.9 + tz * side], pid = `${id}/step-${s}`;
       out.pieces.push({ id: pid, kind: 'step', x: at[0], y, z: at[2], ax: e.di, az: e.dj, length: 2.2, width: 2.6, thick: 0.3 });
       out.anchors.push({ id: `${pid}/hook`, x: at[0] + e.di * (1.1 + ARM), y: y + OVER, z: at[2] + e.dj * (1.1 + ARM), land: at, from, on: pid, off, needs: [] });
       from = at; off = pid;
     }
     out.anchors.push({ id: `${id}/hook`, x: fx + e.di * ARM, y: e.y + OVER, z: fz + e.dj * ARM, land: [mid(i), e.y, mid(j)], from, off, needs: [] });
+    return out;
   }
 }
-interface Edge { y: number; di: number; dj: number; h: number; hash: number }
+interface Edge { y: number; di: number; dj: number; h: number; hash: number; climb: Climb }
 
 export const eyeOf = (p: Vec3): Vec3 => [p[0], p[1] + M.grappleFrom, p[2]];
