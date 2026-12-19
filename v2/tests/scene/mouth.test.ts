@@ -1,6 +1,6 @@
 // The baked mouth tracks, read through the Courier's own face rig: what matters is where the lips end up.
 import { describe, expect, it } from 'vitest';
-import { LINES, spoken, type LineId } from '../../src/audio/voices/lines';
+import { line, LINES, spoken, type LineId } from '../../src/audio/voices/lines';
 import { lengthOf, mouthTrack, takesOf } from '../../src/audio/voices/files';
 import { Face } from '../../src/hero/anim/face';
 import { MORPHS } from '../../src/hero/head';
@@ -19,13 +19,13 @@ function play(track: MouthTrack, fps: number) {
 
 describe('mouth tracks', () => {
   it.each(all)('$id take $take is in order, whole and small', ({ id, take, track }) => {
-    expect(track.length).toBeCloseTo(lengthOf(id, take), 3);
+    if (line(id).breaks) expect(lengthOf(id, take)).toBeLessThan(track.length); else expect(track.length).toBeCloseTo(lengthOf(id, take), 3);
     track.keys.forEach((k, i) => {
       expect(k.length).toBe(MOUTH.length + 1);
       expect(k[0]).toBeGreaterThanOrEqual(i ? track.keys[i - 1][0] : 0);
       for (const v of k.slice(1)) { expect(v).toBeGreaterThanOrEqual(0); expect(v).toBeLessThanOrEqual(100); }
     });
-    expect(track.words).toHaveLength(spoken(LINES[id].text).match(/[A-Za-z][A-Za-z']*/g)!.length);
+    expect(track.words).toHaveLength(spoken(line(id).text).match(/[A-Za-z][A-Za-z']*/g)!.length);
     expect([...track.words]).toEqual([...track.words].sort((a, b) => a - b));
     expect(JSON.stringify(track).length).toBeLessThan(2048);
   });

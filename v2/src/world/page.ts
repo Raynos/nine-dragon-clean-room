@@ -2,10 +2,12 @@
 //   ?at=<district id>    start there; also a street or place id, or x,y,z (default: Dragon Gate Square)
 //   ?yaw=90&pitch=20     look that way at the start (degrees; yaw 0 is north, 90 east; pitch up)
 //   ?story=<state>       netsUp, fallen, returned, fortDone, climbedOut (default: netsUp)
+//   ?rain=0..1           how hard it rains, to the ear (default 0.7); ?mute=1 for no sound
 //   ?still=1             no hero and no readings: a picture from eye height at the start
 import * as THREE from 'three/webgpu';
 import { SpringCamera } from '../actors/camera';
 import { Mover } from '../actors/mover';
+import { PageSound } from '../audio/page';
 import { centroid, pathLength } from '../city/geom';
 import { PLAN, STORY } from '../city/plan';
 import { CityQuery } from '../city/query';
@@ -85,6 +87,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   const draws = () => { const r = renderer.info.render; return `${r.drawCalls} draws, ${(r.triangles / 1000).toFixed(0)}k triangles`; };
   const live = q.get('live') === '1' ? livePanel(tier.fps, () => `${tier.name} tier, ${backend}, ${size()}\n${draws()}\ncells in ${stream.loaded}, stood still for one ${stream.heldFor.toFixed(1)} s\nslowest cell ${source.worst.id} ${source.worst.ms.toFixed(0)} ms`) : null;
 
+  const sound = new PageSound(q, tier.name, { where, phys }); // (a fight in the city: sound.fight(fight))
   const governor = new FrameGovernor(tier.fps), clock = new TickClock();
   const was = { ...hero.pos }, feet = { ...hero.pos }, looked = { x: 0, y: 0 };
   let last = 0, time = 0, tagged = 0, said = 0, news = '', st = hero.st;
@@ -129,6 +132,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
     } else cam.update(dt, feet, innerWidth / innerHeight, { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) });
     look.draw(now, cam.eye, hero.zip?.a ?? (still ? null : hero.hook));
     view.draw(hero, feet, cam, k);
+    sound.draw(dt, cam.eye, cam.look.yaw, !stream.holds(hero.pos, hero.vel));
     drawTouch(hero.hook !== null);
     drawStops(rides);
     live?.(now);
@@ -139,5 +143,5 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
       tag.textContent = `${d?.name ?? 'In the Mass'}, height ${hero.pos.y.toFixed(0)} m at ${hero.pos.x.toFixed(0)}, ${hero.pos.z.toFixed(0)}\n${stream.holds(hero.pos, { x: 0, y: 0, z: 0 }) ? 'building the city' : `${hero.st}, ${hero.speed.toFixed(1)} m/s`}${time < said ? `\n${news}` : ''}${keys}`;
     }
   });
-  (window as any).__city = { hero, rescue, stream, source, cam, place, input, renderer, view, look, spawn };
+  (window as any).__city = { hero, rescue, stream, source, cam, place, input, renderer, view, look, spawn, sound };
 }

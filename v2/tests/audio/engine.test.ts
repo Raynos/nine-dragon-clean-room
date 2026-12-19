@@ -324,6 +324,21 @@ describe('speech', () => {
     expect(ctx.started.slice(n0).map((s) => Math.round((s as FakeBufSrc).buffer!.duration) - 5)).toEqual([30, 2, 5]);
   });
 
+  it('a speaker, a helmet and a mask come and go without a trace; only a hall rings on, and not into a pause', async () => {
+    const { e, run } = await freshEngine(), base = count.live, buf = clip(1);
+    for (const through of ['speaker', 'helmet', 'mask'] as const) for (const pause of [false, true]) {
+      let t = 0;
+      run(0.5, 1 / 30, () => e.speech([{ key: 'a', buf, t: (t += 1 / 30), at: here, main: true, through, breaks: true }]));
+      expect(count.live).toBeGreaterThan(base + 6);
+      run(0.5, 1 / 30, () => e.speech([], !pause));
+      const ringing = count.live > base;
+      expect(ringing, `${through} ${pause}`).toBe(through === 'speaker' && !pause);
+      run(2, 1 / 30, () => e.speech([]));
+      expect(count.live).toBe(base);
+    }
+    expect(errors).toEqual([]);
+  });
+
   it('a line whose file is not there costs nothing', async () => {
     const { e } = await freshEngine();
     e.speech([{ key: 'a', buf: null, t: 1, at: here, main: true }]);
