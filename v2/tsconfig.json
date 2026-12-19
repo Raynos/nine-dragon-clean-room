@@ -1,5 +1,5 @@
 {
   "extends": "../tsconfig.json",
-  "compilerOptions": { "moduleResolution": "bundler" },
+  "compilerOptions": { "moduleResolution": "bundler", "allowImportingTsExtensions": true },
   "include": ["src", "tests"]
 }

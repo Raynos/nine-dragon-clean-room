@@ -19,11 +19,14 @@ let lexicon = null;
 function english() {
   if (lexicon) return lexicon;
   lexicon = new Map();
-  for (const l of readFileSync(join(HERE, 'lexicon.en.txt'), 'utf8').split('\n')) { if (!l || l.startsWith('#')) continue; const i = l.indexOf(' '); lexicon.set(l.slice(0, i), l.slice(i + 1).split('|').map((w) => w.trim().split(/\s+/))); }
+  // (ours last: it wins)
+  for (const l of ['lexicon.en.txt', 'lexicon.own.txt'].flatMap((f) => readFileSync(join(HERE, f), 'utf8').split('\n'))) { if (!l || l.startsWith('#')) continue; const i = l.indexOf(' '); lexicon.set(l.slice(0, i), l.slice(i + 1).split('|').map((w) => w.trim().split(/\s+/))); }
   return lexicon;
 }
 /** what is spoken: acting notes in square brackets are not */
 export const spoken = (text) => text.replace(/\[[^\]]*\]/g, ' ').replace(/[‘’]/g, "'").replace(/\s+/g, ' ').trim();
+/** the English words of a line, as written */
+export const englishWords = (text) => (spoken(text).match(/[A-Za-z']+/g) ?? []).map((w) => w.replace(/^'+|'+$/g, '')).filter(Boolean);
 const STOP = /[.,!?;:…—，。！？；：、]/;
 
 /**
