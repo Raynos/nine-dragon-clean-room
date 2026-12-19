@@ -19,7 +19,8 @@ export const BRIDGE = { x: [-116, -110], z: [4, 18] } as const satisfies Record<
 export const CANYON = { x: [-128, -70], floor: 168, top: 240, pipes: [[-107, 1.5], [-103.4, 1.2], [-99.6, 1.5]] as const } as const;
 /** the gauge yard, open on the canyon side from x[0] on */
 export const YARD = { x: [-136, -106], z: [-30, 4], lid: 222, open: [-128, 206] } as const;
-export const DIAL = { at: [-125, 205, -28.1] as P3, r: 4 } as const;
+/** The heart of the place: seen whole between the posts of the Pipe Gate from the bridge; a ring of bulbs round it, and a vent of steam on each side of the yard before it */
+export const DIAL = { at: [-120.6, 206.4, -28.1] as P3, r: 5.2 } as const, VENTS: readonly (readonly [x: number, z: number])[] = [[-133.4, -22.6], [-113.4, -16.4]];
 /** Trunk Street: straight from the yard to the Well; the houses on its north side carry the pipe */
 export const STREET = { x: [-160, -136], z: [-20, -8], lid: 208, roof: 191.8, mid: -14 } as const;
 /** The Vein: the one great pipe. Its middle as it runs west, where it turns south, where it goes up; the flat on its top */

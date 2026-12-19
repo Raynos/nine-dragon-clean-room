@@ -21,8 +21,9 @@ export const down = (d: number, side = 0, v = 0): P3 => [5 - (150 / L) * d + (36
 export const BAYS: readonly Span[] = [[62, 72], [96, 108], [130, 140]];
 
 export const HEART: P3 = [-170, F, 66.6];
-/** the turning sign: its middle, over the street */
-export const SIGN = { at: [-152.9, 268.9, 61.9] as P3, r: 4, high: 5.6 } as const;
+/** The heart of it: the turning sign, its middle. It is on a mast in the middle of the market, higher than the terrace, so that the platform, the
+ *  head of Goldfish Steps, the Arcade and the street all see it; round the mast's foot is the goldfish sellers' great tank */
+export const SIGN = { at: [-177, 275.4, 59.8] as P3, r: 4.2, high: 7.2 } as const, TANK = { r: 2.5, high: 2.5 } as const;
 /** The ramp: one and a half turns of a road 8 m wide. It starts at the south, going west, climbs 1 in 16, and leaves at the north, going east, straight to the terrace. */
 export const RAMP = { x: -195, z: 39, r: 17, wide: 8, turns: 1.5, to: -162 } as const;
 const ROUND = RAMP.turns * 2 * Math.PI, LONG = ROUND * RAMP.r + (RAMP.to - RAMP.x);
@@ -119,6 +120,8 @@ const life: LifeSpot[] = [
   // the Arcade: a lantern seller in each bay, somebody looking down
   ...BAYS.flatMap(([p, q], i): LifeSpot[] => { const m = (p + q) / 2, s = i % 2 ? 2 : -2; return [{ id: id(`bay-sell-${i}`), at: down(m + s, 8), facing: N, doing: 'sell', group: `bay-${i}`, always: true }, { id: id(`bay-buy-${i}`), at: down(m + s, 5.9), facing: S, doing: 'buy', group: `bay-${i}` }, { id: id(`bay-sit-${i}`), at: down(m - s * 1.3, 7), facing: OVER, doing: 'sit', on: 'bench', group: `bay-sit-${i}` }]; }),
   { id: id('arcade-1'), at: down(84, -2.6), facing: WEST, doing: 'talk', group: 'arcade' }, { id: id('arcade-2'), at: down(85.1, -2.6), facing: SQUARE, doing: 'talk', group: 'arcade' }, { id: id('arcade-3'), at: down(118, 2.7), facing: WEST, doing: 'talk', group: 'arcade-b' }, { id: id('arcade-4'), at: down(119.1, 2.7), facing: SQUARE, doing: 'talk', group: 'arcade-b' },
+  // round the great tank, under the turning sign
+  ...[0.5, 1.5, 2.2, -0.9].map((a, i): LifeSpot => ({ id: id(`tank-${i}`), at: [SIGN.at[0] + Math.sin(a) * (TANK.r + 0.55), F, SIGN.at[2] + Math.cos(a) * (TANK.r + 0.55)], facing: a + Math.PI, doing: 'stand', group: 'tank', ...(i % 2 ? { who: 'child' as const } : {}) })),
 ];
 /** the same line with a point at least every 7 m */
 const dense = (p: readonly P3[], loop: boolean): P3[] => p.flatMap((a, i): P3[] => { const c = p[(i + 1) % p.length], n = i === p.length - 1 && !loop ? 1 : Math.ceil(Math.hypot(c[0] - a[0], c[2] - a[2]) / 7); return Array.from({ length: n }, (_, k) => [0, 1, 2].map((j) => a[j] + ((c[j] - a[j]) * k) / n) as unknown as P3); });

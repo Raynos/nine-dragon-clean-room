@@ -3,7 +3,7 @@
 import { Build, type Face, type P3, type Shade, type Span } from '../build';
 import { LINE } from '../line';
 import type { PlaceDef } from '../types';
-import { BEAM, CLOCK, BOOTHS, CARTS, COOKS, GATES, GROVES, HEART, LIFE, LION, perches, RAILS, RIM, ROAD, roadY, ROOFS, spots, SQUARE, STEPS, STUB, TABLES, TEA_STAIR, TEMPLE, THROAT } from './plan';
+import { BEAM, BURNER, CLOCK, BOOTHS, CARTS, COOKS, GATES, GROVES, HEART, LIFE, LION, perches, RAILS, RIM, ROAD, roadY, ROOFS, SEATS, spots, SQUARE, STEPS, STUB, TABLES, TEA_STAIR, TEMPLE, THROAT } from './plan';
 
 const X = (at: number, out: 1 | -1): Face => ({ along: 'x', at, out }), Z = (at: number, out: 1 | -1): Face => ({ along: 'z', at, out });
 const { x: [X0, X1], z: [Z0, Z1], y: F } = SQUARE;
@@ -204,8 +204,17 @@ function temple(b: Build): void {
     roof(F + 9.6, [13, 16], [6.6, 10.6], 4.4); b.box('gold', [x - 6, x + 6], [F + 13.6, F + 16.2], [z - 10, z + 10]); for (let d = -9; d <= 9; d += 3) b.box('red', [x - 6.1, x + 6.1], [F + 13.6, F + 16.2], [z + d - 0.3, z + d + 0.3]);
     roof(F + 16.2, [9.6, 13.4], [0.4, 11], 5.4); b.box('gold', [x - 0.4, x + 0.4], [F + 21.4, F + 22.4], [z - 11.4, z + 11.4], { soft: true }); for (const s of [-1, 1]) b.beam('gold', [x, F + 22, z + s * 10.6], [x, F + 24, z + s * 12.4], 0.6, 0.6, { soft: true });
   });
-  // the incense burner, and two stone lions
-  b.drum('trim', front + 6.8, [F, F + 1.3], z, 1); b.drum('ember', front + 6.8, [F + 1.3, F + 1.4], z, 0.8, { soft: true }); for (const s of [-1, 1]) { b.box('slab', [front + 3.6, front + 5], [F, F + 1.1], [z + s * 8 - 0.7, z + s * 8 + 0.7]); b.box('slab', [front + 3.8, front + 4.8], [F + 1.1, F + 2.6], [z + s * 8 - 0.5, z + s * 8 + 0.5]); }
+  // the great incense burner: a bronze bowl of embers on four legs under its own little roof, as high as two people; its smoke goes up before the temple
+  const { x: ux, z: uz } = BURNER;
+  b.mark({ kind: 'incense-burner', at: [ux, F, uz], yaw: Math.PI / 2, size: [2.6, 4.3, 2.6], id: 'incense-burner' }, () => {
+    b.box('slab', [ux - 1.3, ux + 1.3], [F, F + 0.35], [uz - 1.3, uz + 1.3]); for (const s of [-1, 1]) for (const t of [-1, 1]) { b.box('gold', [ux + s * 0.65 - 0.12, ux + s * 0.65 + 0.12], [F + 0.35, F + 0.9], [uz + t * 0.65 - 0.12, uz + t * 0.65 + 0.12], { soft: true }); b.box('red', [ux + s * 0.8 - 0.07, ux + s * 0.8 + 0.07], [F + 1.6, F + 3.2], [uz + t * 0.8 - 0.07, uz + t * 0.8 + 0.07], { soft: true }); }
+    b.drum('gold', ux, [F + 0.8, F + 1.6], uz, 1.05); b.drum('trim', ux, [F + 1.1, F + 1.25], uz, 1.09, { soft: true }); b.drum('ember', ux, [F + 1.6, F + 1.68], uz, 0.9, { soft: true });
+    b.drum('red', ux, [F + 3.2, F + 3.42], uz, 1.35, { soft: true }); b.drum('gold', ux, [F + 3.42, F + 3.75], uz, 0.8, { soft: true }); b.drum('red', ux, [F + 3.75, F + 3.9], uz, 0.95, { soft: true }); b.drum('gold', ux, [F + 3.9, F + 4.3], uz, 0.22, { soft: true });
+  });
+  b.marks.push({ kind: 'steam', at: [ux, F + 1.7, uz], yaw: 0, size: [1.8, 6, 1.8], id: 'incense-burner@smoke' });
+  for (const s of SEATS.z) b.box('slab', [SEATS.x - 0.35, SEATS.x + 0.35], [F, F + 0.46], [s - 1.8, s + 1.8]);
+  // two stone lions
+  for (const s of [-1, 1]) { b.box('slab', [front + 3.6, front + 5], [F, F + 1.1], [z + s * 8 - 0.7, z + s * 8 + 0.7]); b.box('slab', [front + 3.8, front + 4.8], [F + 1.1, F + 2.6], [z + s * 8 - 0.5, z + s * 8 + 0.5]); }
 }
 
 // ---------------------------------------------------------------- the ways out
@@ -272,11 +281,11 @@ function fill(b: Build): void {
   BOOTHS.forEach(([x, z, s, c], i) => stall(b, x, F, z, s, c, 40 + i));
   // four stone dragons round the ring where the ways meet, low enough to look over
   for (const [u, v] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const x = HEART[0] + u * 4.6, z = HEART[2] + v * 4.6; b.mark({ kind: 'stone-dragon', at: [x, F, z], yaw: Math.atan2(u, v), size: [0.9, 1.3, 0.9], id: `dragon ${u} ${v}` }, () => { b.box('trim', [x - 0.45, x + 0.45], [F, F + 0.5], [z - 0.45, z + 0.45]); b.box('gold', [x - 0.28, x + 0.28], [F + 0.5, F + 1.3], [z - 0.28, z + 0.28]); }); }
-  // the lion's ground: a red ring, and flags on four poles round it
-  const { x, z, r } = LION, pole: P3[] = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([u, v]) => [x + u * (r + 1.2), F + 5, z + v * (r + 1.2)]);
-  b.mark({ kind: 'lion-ground', at: [x, F, z], yaw: -Math.PI / 2, size: [2 * r + 2.4, 5, 2 * r + 2.4], id: 'lion-ground' }, () => {
-    b.drum('red', x, [F, F + 0.044], z, r + 0.5, { soft: true }); b.drum('floor', x, [F, F + 0.054], z, r, { soft: true });
-    pole.forEach((p, i) => { const q = pole[(i + 1) % 4]; b.box('red', [p[0] - 0.08, p[0] + 0.08], [F, F + 5.2], [p[2] - 0.08, p[2] + 0.08]); b.washing([p[0], F + 4.9, p[2]], [q[0], F + 4.9, q[2]], 9, 520 + i); });
+  // the lion's stage: one step up, red with a gold edge, a tall banner at each corner; nothing hangs between them, so the temple is seen over it
+  const { x, z, stage: r, high } = LION;
+  b.mark({ kind: 'lion-ground', at: [x, F, z], yaw: Math.PI / 2, size: [2 * r, 5.4, 2 * r], id: 'lion-ground' }, () => {
+    b.box('red', [x - r, x + r], [F, F + high], [z - r, z + r]); b.box('gold', [x - r - 0.03, x + r + 0.03], [F + high - 0.1, F + high - 0.03], [z - r - 0.03, z + r + 0.03], { soft: true });
+    for (const u of [-1, 1]) for (const v of [-1, 1]) { const px = x + u * (r - 0.2), pz = z + v * (r - 0.2); b.box('gold', [px - 0.07, px + 0.07], [F + high, F + 5.4], [pz - 0.07, pz + 0.07]); b.box(v * u > 0 ? 'red' : 'ochre', [px - 0.02, px + 0.02], [F + 1.9, F + 5.2], [Math.min(pz, pz + v * 1), Math.max(pz, pz + v * 1)], { soft: true }); }
   });
 }
 function stalls(b: Build): void {
@@ -295,6 +304,6 @@ function stalls(b: Build): void {
     b.box('wood', [cx + 1.2, cx + 1.3], [F + 1, F + 2.2], [cz - 0.5, cz + 0.5], { soft: true });
   });
   b.box('wood', [9.9, 10.5], [F, F + 0.46], [30.6, 33.2]);
-  b.drum('red', 86.8, [F, F + 0.9], 30, 0.5); // the lion's drum
+  b.drum('red', LION.x - 4.75, [F, F + 0.9], LION.z + 1, 0.5); // the lion's drum
   for (const [x, z] of [[102.6, 47.6], [103.4, 46.4], [96.6, 48.4]]) b.crate(x, F, z, 1, 0.9, 1);
 }
