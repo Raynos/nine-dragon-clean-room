@@ -36,6 +36,8 @@ export class Stranger {
     const { game, hand, look, fighter } = this, h = game.fight.hero.pos;
     this.n++;
     hand.move.x = hand.move.y = 0;
+    // (somebody who fights, trades or listens is not lost)
+    if (game.fight.fighting || game.box || game.shop || game.framed || game.riding) this.aim.since = game.time;
     if (!game.box && game.fight.fighting) {
       if (!this.cam) Object.assign(fighter.look, look);
       hand.release('interact');

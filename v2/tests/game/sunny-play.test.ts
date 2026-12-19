@@ -1,0 +1,61 @@
+// Quests 1 and 2 on the hand-built ground, from a fresh start to the last quest there is, by somebody who knows only
+// what the screen shows (game/stranger.ts). The first ten minutes' gate on this ground; docs/v2/FIRST-TEN.md has the beats.
+import { describe, expect, it } from 'vitest';
+import { Ways } from '../../src/game/way';
+import { beginSunny } from './sunny';
+
+describe('the first two quests on hand-built ground', () => {
+  it.each(['one', 'two', 'three', 'four', 'five', 'six'])('are played through (%s)', async (seed) => {
+    const s = await beginSunny(seed), g = s.game, log: string[] = [], beats: string[] = [], jumps: string[] = [];
+    const beat = (b: string): void => { beats.push(b); log.push(`${g.time.toFixed(0)} s ${b}, ${g.progress.save.coins} coins, health ${g.fight.fighter.hp}`); };
+    g.on((e) => {
+      if (e.type === 'step') log.push(`${g.time.toFixed(0)} s ${e.step.text}`);
+      if (e.type === 'step_done' && e.step.goal.do === 'fight') beat('fight won');
+      if (e.type === 'level') beat(`level ${e.grown.level}`);
+      if (e.type === 'bought') beat('bought');
+      if (e.type === 'quest_done') beat(`done ${e.quest.id}`);
+      if (e.type === 'down') beat('down');
+    });
+    let most = 0, step = '', least = Infinity, high = 0;
+    while (g.time < 330 && !g.log.isDone('doors-that-stick')) {
+      s.tick();
+      most = Math.max(most, g.fight.director.attackers);
+      const t = g.target(), now = g.log.tracked()?.step.text ?? '';
+      if (!t) continue;
+      if (now !== step || g.fight.fighting) { step = now; least = t.left; }
+      // the marker never asks for a way that is longer than the one it showed
+      if (t.left > least + 4) { jumps.push(`${now}: ${least.toFixed(0)} to ${t.left.toFixed(0)} m at ${s.hero.pos.x.toFixed(0)}, ${s.hero.pos.z.toFixed(0)}`); least = t.left; }
+      least = Math.min(least, t.left);
+      if (now === 'Follow the road into the square') high = Math.max(high, Math.abs(t.up));
+    }
+    const all = log.join('\n');
+    console.info(all);
+    expect(g.log.save.done, all).toEqual(['covered-road', 'doors-that-stick']);
+    expect(s.bot.lost, all).toEqual([]);
+    expect(jumps, all).toEqual([]);
+    expect(high, 'a road that slopes has no height on it').toBe(0);
+    expect(most, 'attackers at once').toBe(1);
+    expect(beats, all).not.toContain('down');
+    const at = (b: string): number => beats.indexOf(b);
+    expect([at('level 2') >= 0, at('level 2') < at('bought'), at('bought') < at('done covered-road')], all).toEqual([true, true, true]);
+  }, 90_000);
+
+  it('have a marker that leads along the floor, and comes nearer with every step towards it', async () => {
+    const s = await beginSunny(1), { nav } = s.game, ways = new Ways(), wrong: string[] = [];
+    let n = 0;
+    for (const role of ['tea-stall', 'clock-yard', 'first-scene', 'heart']) {
+      const goal = nav.nearest(s.city.spot(`dragon-gate-square:${role}`), 2)!;
+      for (let x = 8; x < 104; x += 8) for (let z = -48; z < 50; z += 8) {
+        const h = nav.nearest({ x, y: 262, z }, 0.6);
+        if (!h || !nav.path(h, goal)) continue;
+        let at = h, left = ways.to(h, goal, nav).left;
+        const first = left;
+        for (let k = 0; k < 60 && left > 3; k++) { const t = ways.to(at, goal, nav), d = Math.hypot(t.at.x - at.x, t.at.z - at.z) || 1, q = nav.nearest({ x: at.x + ((t.at.x - at.x) * Math.min(3, d)) / d, y: at.y, z: at.z + ((t.at.z - at.z) * Math.min(3, d)) / d }, 1.5); if (!q) break; at = q; left = ways.to(at, goal, nav).left; }
+        n++;
+        if (left > 3) wrong.push(`${role} from ${x}, ${z}: ${first.toFixed(0)} m, still ${left.toFixed(0)}`);
+      }
+    }
+    expect(n).toBeGreaterThan(300);
+    expect(wrong).toEqual([]);
+  }, 90_000);
+});
