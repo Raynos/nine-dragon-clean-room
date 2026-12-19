@@ -15,7 +15,7 @@ import { handCity } from './where';
 import { STAIRS, type CityDress } from '../look/city';
 import type { PersonId } from '../quests/people';
 import { Bodies } from '../scene/bodies';
-import type { SceneData } from '../scene/data';
+import type { SceneData, Target } from '../scene/data';
 import { scenePage, type ScenePage } from '../scene/page';
 import { floorUnder, ScenePlayer, type SceneLens } from '../scene/player';
 import { DONT_GO_SCENE } from '../scene/proof';
@@ -40,14 +40,85 @@ function stage(id: string): typeof OLD {
 const WHO: Record<string, PersonId> = { grandpa: 'yeung', girl: 'ling' };
 const LIT: [number, number, number] = [1, 0.84, 0.66], RIM: [number, number, number] = [0.45, 0.8, 1];
 
-/** Siu Ling comes out of Train Street, whose gate stands close by the stairs: round its pier, and past the Courier's shoulder */
-const ROUND = [{ t: 6.7, to: [-7, -7.6], speed: 5.2 }, { t: 8.05, to: [-6.9, -5.6], speed: 5.2 }, { t: 8.6, to: [-6.05, -4.3], speed: 5.2 }] as const;
+/**
+ * "Don't go up there" as Dragon Gate Square has it. In the scene's own frame the stairs climb toward +z from z = -0.6,
+ * between x = -9.4 and -5.6; the square's north wall is at x = -5.5, the gate of Train Street opens in it from z = -17 to
+ * -7, and the square lies to -x and -z. South of the stairs (-x) nothing stands for 90 m: that is the open side, the far
+ * city and the sky; to the south-west are the clock tower (some 18 m off, and as wide as a wall in a long lens) and the
+ * red hall. The sun is over the south-west, at a bearing of -135 degrees, 60 up.
+ *
+ * So whoever speaks stands out in the square and looks north, at whoever listens by the wall, and the lens is on the wall's
+ * side of them: the Courier walks in to the foot of the stairs, the old man calls from the square on his left, Siu Ling
+ * runs out of Train Street to the old man's side. Every line shows who says it or whom it is said to, on a tall screen and
+ * on a wide one (tests/game/scene-faces.test.ts).
+ */
+const TOP: Target = [-7.4, 4.9, 9], STEPS: Target = [-7.6, 0.3, -0.4], AT = { courier: [-8.0, -3.0], yeung: [-11.7, -3.2], ling: [-12.9, -4.0], perch: [-8.6, 1.4], foot: [-6.6, -0.2] } as const;
+const SQUARE: Pick<SceneData, 'moves' | 'turns' | 'looks' | 'gestures' | 'shots'> & { at: Record<string, { at: [number, number]; facing: number }> } = {
+  at: { courier: { at: [-10.9, -7.0], facing: 0.63 }, grandpa: { at: [-12.2, -3.5], facing: 0.4 }, girl: { at: [-1.2, -9.4], facing: -1.5 } },
+  moves: {
+    // (while the old man is on the screen he goes a few steps up, out from under the wall: so that his look back has the stairs behind it)
+    courier: [{ t: 0, to: [...AT.courier], speed: 2.3 }, { t: 14.05, to: [...AT.foot], speed: 1.8 }, { t: 18.6, to: [-8.0, 1.6], speed: 1.4 }, { t: 24.0, to: [-7.4, 6.4], speed: 2.3 }],
+    grandpa: [{ t: 2.5, to: [...AT.yeung], speed: 0.7 }],
+    // out of the gate and across the stones to the old man's far side; then between the two of them, and four steps up
+    // (a walk takes a moment to get going and to stop, and whoever stops turns to face only then: so she is there early;
+    // a subtitle stays a quarter second after its words, so she does not run until hers has gone;
+    // and she takes a corner by setting off for the next mark before she has reached this one)
+    girl: [{ t: 5.6, to: [-6.6, -9.2], speed: 5.2 }, { t: 6.64, to: [...AT.ling], speed: 5.2 },
+      { t: 13.55, to: [-10.2, -4.4], speed: 6.6 }, { t: 13.93, to: [-8.2, -1.7], speed: 6.6 }, { t: 14.35, to: [...AT.perch], speed: 6.6 }, { t: 17.95, to: [-8.2, 7.6], speed: 4.2 }],
+  },
+  turns: {
+    // he turns to the cough on his left, back to the stairs he was told of, round to whoever comes running; and from the foot of the stairs, back to the old man
+    courier: [{ t: 1.8, to: 'grandpa:feet' }, { t: 6.7, to: TOP }, { t: 8.4, to: 'girl:feet' }, { t: 13.6, to: 'girl:feet' }, { t: 22.0, to: 'grandpa:feet' }, { t: 23.8, to: null }],
+    grandpa: [{ t: 0, to: 'courier:feet' }, { t: 13.4, to: STEPS }],
+    // she stands square to the stranger, and turns only her head to the old man
+    girl: [{ t: 7.0, to: 'courier:feet' }, { t: 13.2, to: 'courier:feet' }, { t: 19.3, to: 'courier:feet' }],
+  },
+  looks: {
+    courier: [{ t: 0, at: null }, { t: 1.5, at: 'grandpa:eyes' }, { t: 6.9, at: TOP }, { t: 8.4, at: 'girl:eyes' }, { t: 9.9, at: 'grandpa:eyes' }, { t: 11.1, at: 'girl:eyes' },
+      { t: 13.9, at: 'girl:eyes' }, { t: 22.2, at: 'grandpa:eyes' }, { t: 23.7, at: 'girl:eyes' }, { t: 24.6, at: null }],
+    grandpa: [{ t: 0, at: 'courier:eyes' }, { t: 1.1, at: [-7.6, 1.5, 1.0] }, { t: 2.7, at: 'courier:eyes' }, { t: 5.25, at: TOP, eyes: TOP }, { t: 6.2, at: 'courier:eyes' },
+      { t: 8.6, at: 'girl:eyes' }, { t: 11.3, at: 'courier:eyes' }, { t: 12.2, at: 'girl:eyes' }, { t: 18.0, at: 'courier:head' }, { t: 19.5, at: STEPS }, { t: 21.6, at: 'courier:head' }],
+    girl: [{ t: 7.7, at: 'courier:eyes' }, { t: 8.9, at: 'grandpa:eyes' }, { t: 9.75, at: 'courier:eyes' }, { t: 10.6, at: 'grandpa:eyes' }, { t: 11.35, at: 'courier:eyes' }, { t: 13.75, at: null },
+      { t: 15.3, at: 'courier:eyes' }, { t: 17.95, at: null }, { t: 19.3, at: 'courier:eyes' }],
+  },
+  gestures: {
+    ...DONT_GO_SCENE.gestures,
+    // (she is not by the Courier's arm to pat it now)
+    girl: [{ t: 9.25, name: 'bounce' }, { t: 10.35, name: 'tilt' }, { t: 11.35, name: 'shrug' }, { t: 12.4, name: 'beckon' }, { t: 15.9, name: 'shrug' }, { t: 22.9, name: 'beckon' }],
+  },
+  shots: [
+    // from the mouth of Train Street: he crosses toward the stairs, the old man out on the stones beyond him, the far city behind
+    { t: 0, name: 'arrive', frame: ['courier:top', 'courier:hips', 'grandpa:top', 'grandpa:hips'], from: [-7.6, 1.6, -9.7], to: [-7.6, 1.6, -9.2], az: 0, el: 0, fov: 40, track: 3, lead: [0, 0.02], key: -60,
+      tall: { frame: ['courier:top', 'courier:hips'], fov: 50 } },
+    { t: 2.7, name: 'the warning', frame: ['grandpa:top', 'grandpa:chest'], az: 78, el: -2, fov: 21, fill: 0.8, push: 0.9, lead: [0.1, 0.06], key: -50,
+      tall: { fov: 27, fill: 0.5, lead: [0, 0.14] } },
+    // the Courier turns from him to the stairs and looks up them: low enough to see under the brim
+    { t: 7.2, name: 'the look up', frame: ['courier:top', 'courier:chest'], az: 28, el: -9, fov: 26, fill: 0.7, orbit: -5, lead: [-0.1, 0.02], key: -35,
+      tall: { fov: 34, fill: 0.6, lead: [0, 0.08] } },
+    { t: 8.9, name: 'she drops in', frame: ['girl:top', 'girl:chest'], az: 95, el: -2, fov: 22, fill: 0.8, track: 7, lead: [0.1, 0.05], key: -55,
+      tall: { fov: 30, fill: 0.5, lead: [0, 0.14] } },
+    // she is gone out of that frame: from low on the first steps, the Courier turns after her as she goes by, and comes up to the lens
+    { t: 13.87, name: 'keep up', frame: ['courier:top', 'courier:chest'], from: [-6.3, 1.25, 0.7], to: [-6.2, 1.3, 0.9], az: 0, el: 0, fov: 30, track: 4, lead: [0.08, 0.04], key: -50,
+      tall: { fov: 38, lead: [0, 0.12] } },
+    // from the foot, up at her
+    { t: 15.45, name: 'the tease', frame: ['girl:top', 'girl:chest'], az: 160, el: -17, fov: 27, fill: 0.85, track: 3, lead: [-0.12, 0.05], key: 60,
+      tall: { frame: ['girl:top', 'girl:hips'], fov: 34, fill: 0.7, lead: [0, 0.12] } },
+    { t: 17.9, name: 'left behind', frame: ['grandpa:top', 'grandpa:chest'], az: 84, el: -1, fov: 19, fill: 0.8, push: 0.86, orbit: 5, lead: [0.14, 0.06], key: -60,
+      tall: { fov: 28, fill: 0.62, lead: [0, 0.12] } },
+    // from the square, as the old man sees it: the Courier on the steps looks back at him, nods, and goes on up to where she waits
+    { t: 22.4, name: 'the look back', frame: ['courier:top', 'courier:hips'], az: -160, el: -14, fov: 34, fill: 0.66, track: 3, lead: [0.1, 0], key: 60,
+      tall: { fov: 50, fill: 0.6, lead: [0, 0] } },
+    // and from behind him as he sets off, where the player's own camera is: it has little way to go to take over
+    { t: 24.05, name: 'hand back', frame: ['courier:top', 'courier:hips'], az: 172, el: 10, fov: 40, fill: 0.6, track: 3, follow: { who: 'courier', into: [0.5, 1.9] }, key: 60,
+      tall: { fov: 55 } },
+  ],
+};
 /** the first scene as the city it is played in has it */
 export function dontGo(): SceneData {
   const origin = stage('dont-go-up-there');
   if (!handCity()) return { ...DONT_GO_SCENE, origin, climbs: 0 };
-  const m = DONT_GO_SCENE.moves!;
-  return { ...DONT_GO_SCENE, origin, climbs: 4.5, moves: { ...m, girl: [...ROUND.map((r) => ({ ...r, to: [...r.to] as [number, number] })), ...m.girl.slice(1)] } };
+  const { at, ...staged } = SQUARE;
+  return { ...DONT_GO_SCENE, origin, climbs: 4.5, ...staged, cast: Object.fromEntries(Object.entries(DONT_GO_SCENE.cast).map(([who, c]) => [who, { ...c, ...at[who] }])) };
 }
 
 export class CityScenes {
