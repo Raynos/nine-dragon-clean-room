@@ -29,6 +29,8 @@ export const VOICES = {
   pole: { name: 'Red Pole', voice: 'Forties, very deep, slow and polite. Never needs to hurry.' },
   visor: { name: 'Neon Visor', voice: 'Twenties, flat and bored, through a cheap helmet speaker.' },
   mask: { name: 'Painted Face', voice: 'Thirties, silky stage voice, muffled by a mask. Relishes each word.' },
+  porter: { name: 'Porter', voice: 'Man, sixties. High, cracked and breathless, a street seller\'s carry gone thin; a wheeze between words. Everything is a catastrophe, then suddenly tender.' },
+  onlooker: { name: 'Onlooker', voice: 'Woman, fifties. Broad, lazy drawl with a toothpick in it; enjoys other people\'s trouble.' },
   hawk: { name: 'Neon Hawk', voice: 'Mid twenties woman, cold through the helmet; without it, suddenly young and tired.' },
 } as const;
 export type VoiceId = keyof typeof VOICES;
@@ -165,6 +167,14 @@ export const QUEST_LINES = {
   'ma.once-more': { who: 'ma', lang: 'en', kind: 'story', text: '[giving the line back] Hang it once more. At the rim, in the square.', takes: two('ma.once-more') },
   'courier.leans': { who: 'courier', lang: 'en', kind: 'story', text: '[taking it] And if it leans?', takes: two('courier.leans') },
   'ma.tell-me': { who: 'ma', lang: 'en', kind: 'story', text: "[smiles; it doesn't reach her eyes] Then come and tell me it doesn't.", takes: two('ma.tell-me') },
+
+  // ---- on the way (game/moments.ts): nobody's quest
+  'porter.stop-him': { who: 'porter', lang: 'en', kind: 'story', text: '[shouting after a thief, already running, outraged] My parcel! Stop him! Somebody stop him!', takes: two('porter.stop-him') },
+  'porter.up-there': { who: 'porter', lang: 'en', kind: 'story', text: "[shouting, pointing up at a roof] That's him! Up there, with my parcel!", takes: two('porter.up-there') },
+  'porter.hook': { who: 'porter', lang: 'en', kind: 'story', text: "[out of breath, then a sly hope] I can't climb. You've got a hook, haven't you?", takes: two('porter.hook') },
+  'porter.thanks': { who: 'porter', lang: 'en', kind: 'story', text: '[holding it; quiet, moved] Forty years and nobody ever brought one back.', takes: two('porter.thanks') },
+  'onlooker.noodles': { who: 'onlooker', lang: 'en', kind: 'story', text: '[to a friend, over a street fight, delighted] Two bowls of noodles on the tall one.', takes: two('onlooker.noodles') },
+  'boy.private': { who: 'boy', lang: 'en', kind: 'story', text: "[turning round, put out] This is private. [a grin] Now it's about you.", takes: two('boy.private') },
 
   // ---- 8. Everyone Looks Up
   'pang.door': { who: 'pang', lang: 'en', kind: 'story', text: "[beaming] Conductor's friend rides free! Do not touch the door.", takes: two('pang.door') },

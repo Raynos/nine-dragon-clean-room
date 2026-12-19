@@ -12,12 +12,13 @@ import type { Said } from '../scene/player';
 import { Crowd, type Ball, type Feel } from './crowd';
 import { STALL } from './ground';
 import type { Sound } from './life';
+import type { Sunlight } from './light';
 import { ARRIVING, STATIONS } from './lines';
 import type { TownPlan } from './plan';
 import { StreetTalk } from './talk';
 import { TownView, type Crown, type Figure } from './view';
 
-export interface TownParts { scene: THREE.Scene; /** who is out of its sight is not drawn */ camera?: THREE.Camera; phys: Physics; tier: { name: 'phone' | 'desktop' }; sound: PageSound; rides?: Rides; /** who lives where */ plans(): Promise<TownPlan[]>; /** is the city there, at this point? */ ready(p: Vec): boolean }
+export interface TownParts { scene: THREE.Scene; /** who is out of its sight is not drawn */ camera?: THREE.Camera; /** the look's day, where there is one */ sun?: Sunlight | null; phys: Physics; tier: { name: 'phone' | 'desktop' }; sound: PageSound; rides?: Rides; /** who lives where */ plans(): Promise<TownPlan[]>; /** is the city there, at this point? */ ready(p: Vec): boolean }
 export interface TownNow {
   hero: Vec; vel: Vec;
   /** on their feet, or on a ride */
@@ -52,10 +53,12 @@ export class Town {
   private fought = 0;
   private readonly ring: Vec = { x: 0, y: 0, z: 0 };
   private hero: Vec = { x: 0, y: 0, z: 0 };
+  private vel: Vec = { x: 0, y: 0, z: 0 };
+  private danger: readonly Ball[] = [];
   private came = '';
 
   constructor(private readonly w: TownParts) {
-    this.view = new TownView(w.scene, w.tier.name, w.camera);
+    this.view = new TownView(w.scene, w.tier.name, w.camera, w.sun);
     this.talk = new StreetTalk(w.sound.street);
   }
   private start(): Promise<void> { return (this.planning ??= this.w.plans().then((all) => all.forEach((p) => this.add(p)))); }
@@ -76,6 +79,7 @@ export class Town {
     this.view.furnish([...p.stalls.map((s) => ({ kind: 'stall' as const, ...s })), ...p.things]);
     // one block from the back to the counter's front: nowhere behind it to be stuck
     this.w.phys.addStatic(p.stalls.map((s) => ({ x: s.x + (Math.sin(s.face) * STALL.deep) / 2, y: s.y + STALL.high / 2, z: s.z + (Math.cos(s.face) * STALL.deep) / 2, hx: STALL.long / 2, hy: STALL.high / 2, hz: STALL.deep / 2, rot: { x: 0, y: Math.sin(s.face / 2), z: 0, w: Math.cos(s.face / 2) } })));
+    this.view.fly(p.kites ?? [], p.birds ?? []);
     if (p.lion) this.view.dance(p.lion, p.lion.wide);
     for (const s of p.sounds) this.hearts.push({ ...s, next: 4, beat: 0 });
   }
@@ -85,7 +89,8 @@ export class Town {
     const from = performance.now(), { w, crowd, talk } = this, danger = n.danger ?? [], rain = w.sound.wet;
     void this.start();
     this.clock += M.tick;
-    this.hero = n.hero;
+    this.hero = n.hero; this.vel = n.vel; this.danger = danger;
+    this.view.wet(Math.min(1, rain) * 0.7);
     crowd.tick(M.tick, { hero: n.hero, vel: n.vel, rain, danger, keep: n.keep ?? [], ready: w.ready, feel: this.feel });
 
     // ---- somebody falls out of the sky
@@ -114,7 +119,7 @@ export class Town {
   /** once a frame. `yours`: people who are not the street's; they get a body before anybody */
   draw(dt: number, eye: Vec, yours: readonly Figure[] = []): void {
     const { talk, w } = this, face: FacePose = {}, loud = talk.speaker ? w.sound.street.mouth(face, w.sound.audio.latency) : 0;
-    this.view.draw(dt, eye, this.crowd.awake, yours, { speaker: talk.speaker, party: talk.party, face: talk.speaker ? face : null, loud }, this.hero);
+    this.view.draw(dt, eye, this.crowd.awake, yours, { speaker: talk.speaker, party: talk.party, face: talk.speaker ? face : null, loud }, this.hero, this.vel, this.danger);
   }
   /** where the top of somebody's head is: a name hangs over it */
   crown(key: string): Crown { return this.view.crown(key); }

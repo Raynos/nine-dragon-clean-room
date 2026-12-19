@@ -12,7 +12,7 @@ import { basis, type Side } from './skeleton';
 export type RGB = [number, number, number];
 
 export interface Outfit {
-  coat: { col: RGB; trim: RGB; hem: number; flare: number; sleeve: number; sash: RGB | null; belt: RGB | null };
+  coat: { col: RGB; trim: RGB; hem: number; flare: number; sleeve: number; /** sleeves of another colour than the coat */ sleeves?: RGB; sash: RGB | null; belt: RGB | null };
   trousers: RGB;
   boots: { col: RGB; top: number; sole: number };
   bracers: RGB | null;
@@ -222,7 +222,7 @@ export function sleeves(W: Wardrobe) {
     const last = rings.length - 2;
     g.tube(rings, Math.round(18 * B.q), {
       mat: MAT.cloth, cap0: true, skin: (r, _i, _a, _p, o) => B.limbSkin('arm', sd, Math.max(0, r.s!), o),
-      col: (r, i, _a, o) => { const tr = i >= last - 1 || r.s! > end - 0.035 ? c.trim : c.col; o[0] = tr[0]; o[1] = tr[1]; o[2] = tr[2]; },
+      col: (r, i, _a, o) => { const tr = i >= last - 1 || r.s! > end - 0.035 ? c.trim : c.sleeves ?? c.col; o[0] = tr[0]; o[1] = tr[1]; o[2] = tr[2]; },
       disp: (r, i, a) => {
         if (i >= last) return 0;
         const t = r.s!;
