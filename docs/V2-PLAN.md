@@ -83,10 +83,16 @@ reports are in.
   `http://localhost:47329/?course=1` (keyboard only so far). Still
   owed from M0: `docs/LOOK.md` (with the look kit) and the
   per-criterion table.
-- Running: touch controls, rescue, rides and cell streaming (Opus); the
-  3D city plan (Opus); combat and foes for levels 1 to 6 on a grey
-  arena (Opus); the look kit and the Courier (Fable). Next: the greybox generator from the city plan, then
-  the arrival square inside it.
+- **3D city plan merged** (`288c581`): 24 Districts, 192 streets, 76
+  Links in `v2/src/city/`, drawings beside it, no-traps tests in every
+  story state. The lead's check found two faults, being fixed before
+  the generator builds on it: no street joined the four Roads
+  Districts, and streets were at most 10 m tall, so the city would have
+  felt like tunnels and not the approved canyons.
+- Running: plan fixes, then the greybox generator (Opus); touch
+  controls, rescue, rides and cell streaming (Opus); combat and foes
+  for levels 1 to 6 on a grey arena (Opus); the look kit and the
+  Courier (Fable). Next: the arrival square inside the greybox.
 
 ## 1. The goal and the bar
 
