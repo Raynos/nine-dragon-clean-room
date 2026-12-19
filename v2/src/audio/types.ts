@@ -7,7 +7,7 @@ export const SFX_IDS = [
   // player movement
   'step_stone', 'step_wet', 'step_wood', 'step_metal', 'jump', 'land', 'land_heavy', 'dodge', 'slide',
   // traversal
-  'grapple_fire', 'grapple_hit', 'grapple_zip', 'grapple_release', 'umbrella_open', 'umbrella_close', 'glide_loop_start', 'wind_rush', 'wings', 'bike_bell',
+  'grapple_fire', 'grapple_hit', 'grapple_zip', 'grapple_release', 'umbrella_open', 'umbrella_close', 'glide_loop_start', 'wind_rush', 'wings', 'bike_bell', 'rats', 'squeal',
   // melee
   'jian_swing', 'jian_hit', 'jian_heavy', 'guandao_swing', 'guandao_hit', 'guandao_hook', 'ropedart_swing', 'ropedart_hit',
   'parry', 'block', 'hit_armor', 'hit_metal', 'crit',

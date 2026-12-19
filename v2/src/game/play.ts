@@ -55,6 +55,8 @@ import { Keeper, settleIn } from './save';
 import { CityScenes } from './scenes';
 import { G_WORLD } from '../core/physics';
 import { MomentView } from './moment-view';
+import { RatView } from './rat-view';
+import type { Rat } from './rats';
 import { LiftView } from './lift';
 import { FolkView, GrowView } from './show';
 import { Stranger } from './stranger';
@@ -117,6 +119,7 @@ export class Play {
   private readonly scenes: CityScenes;
   private readonly grow: GrowView;
   private readonly moments: MomentView;
+  private readonly rats: RatView;
   private seen: SceneLens | null = null;
   private faced = false;
   private readonly bot: Stranger | null;
@@ -139,6 +142,7 @@ export class Play {
     this.scenes = new CityScenes({ game: this.game, scene, place: s.place, hero, cam, rides: s.rides, sound: s.sound, dress, phone });
     this.grow = new GrowView(scene);
     this.moments = new MomentView(scene, this.game, phone, (x, z, y) => { const h = s.place.phys.cast(x, y + 1.2, z, 0, -1, 0, 4, G_WORLD); return h ? y + 1.2 - h.t : y; });
+    this.rats = new RatView(scene, this.game);
     this.lift = new LiftView(scene, this.game, (cue, pos) => { s.sound.audio.play(cue as 'lift', { pos, volume: cue === 'lift' ? 1 : 1.3, pitch: cue === 'gong' ? 0.55 : 0.8 }); if (cue === 'hit_metal') s.town?.notice(pos, 45); if (cue !== 'lift') cam.shake(cue === 'gong' ? 0.55 : 0.3); });
     this.folk = new FolkView(scene, this.game, (id) => this.scenes.crown(id) ?? s.town?.crown(id) ?? null);
     this.bot = s.q.get('bot') === '1' ? new Stranger(this.game, s.rides).holds(cam) : null;
@@ -253,6 +257,19 @@ export class Play {
     cam.arm = fightLens(cam, this.s.place.phys, feet, aspect, f.fp, f.sights);
     return arm;
   }
+  /** the rats are heard from where one of the near ones is */
+  private clawT = 0;
+  private claws(dt: number): void {
+    const { rats, time } = this.game, h = this.s.hero.pos, { audio } = this.s.sound;
+    if (rats.caught) audio.play('squeal', { pos: { ...h } });
+    if (!rats.shown || (this.clawT -= dt) > 0) return;
+    this.clawT = 0.3;
+    for (let n = 0; n < 24; n++) {
+      const { pos, size } = rats.rat(Math.floor(Math.random() * rats.count), time, this.one);
+      if (size > 0.3 && Math.hypot(pos.x - h.x, pos.y - h.y, pos.z - h.z) < 12) { audio.play('rats', { pos: { ...pos }, volume: 0.8 }); return; }
+    }
+  }
+  private readonly one: Rat = { pos: { x: 0, y: 0, z: 0 }, nose: { x: 0, y: 0, z: 0 }, up: { x: 0, y: 0, z: 0 }, size: 0, step: 0 };
   /** the train's own noise: under the feet, or going by */
   private rumble(): void {
     const h = this.s.hero.pos;
@@ -271,6 +288,8 @@ export class Play {
     this.folk.draw(cam.eye, this.s.hero);
     this.grow.draw(this.paused ? 0 : dt, this.s.hero.pos);
     this.moments.draw(this.paused ? 0 : dt, this.s.hero);
+    this.rats.draw((1 - this.k) * M.tick);
+    if (!this.paused) this.claws(dt);
   }
   /** with the camera where the picture was taken */
   after(dt: number): void {

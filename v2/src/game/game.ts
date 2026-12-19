@@ -25,6 +25,7 @@ import type { Columns } from '../world/columns';
 import { CityDens } from './dens';
 import { Folk } from './folk';
 import { Passing } from './passing';
+import { Rats } from './rats';
 import { Moments } from './moments';
 import { EDGE, Progress, type Grown } from './progress';
 import { built, freshSave, type GameSave } from './state';
@@ -83,6 +84,7 @@ export class Game {
   readonly nav: Nav;
   readonly moments: Moments;
   readonly passing: Passing;
+  readonly rats = new Rats(this);
   readonly log: QuestLog;
   readonly progress: Progress;
   readonly rescue: Rescue;
@@ -178,7 +180,7 @@ export class Game {
     this.dens.tick();
     this.folk.tick(this.hero.pos);
     this.moments.tick();
-    this.passing.tick();
+    this.passing.tick(); this.rats.tick();
     this.speak();
     if ((this.noteT -= M.tick) <= 0) this.note = null;
 

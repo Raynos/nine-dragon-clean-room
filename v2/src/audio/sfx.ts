@@ -158,6 +158,14 @@ export const RECIPES: Record<SfxId, Recipe> = {
     whoosh(s, 0, 350, 900, 500, 1.1, 0.16, 0.8);
   } },
   // a thumb on a bicycle's bell: two quick rings, a small bright cup with a rattle in it
+  /** many small claws going by, and one of them has something to say */
+  rats: { g: 0.9, sp: 1.5, ref: 6, fn: (s) => {
+    for (let i = 0; i < 16; i++) click(s, rand(0, 0.55), rand(2600, 5200), rand(0.06, 0.2), 0.006);
+    if (Math.random() < 0.6) { const t = rand(0, 0.4), f = rand(3300, 4600); s.tone({ t, f, f2: f * rand(0.75, 1.25), dur: rand(0.05, 0.1), a: 0.008, peak: 0.07 }); }
+  } },
+  squeal: { g: 1, sp: 0.8, ref: 10, fn: (s) => {
+    for (const [t, f] of [[0, 3600], [0.11, 4300], [0.2, 3100]] as const) s.tone({ t, f, f2: f * 0.72, dur: 0.1, a: 0.01, peak: 0.14, w: 'triangle' });
+  } },
   bike_bell: { g: 0.5, sp: 0.6, ref: 8, fn: (s) => {
     const f = rand(2350, 2550);
     for (const t of [0, 0.2]) for (let i = 0; i < 4; i++) { const u = t + i * 0.032; s.tone({ t: u, f, dur: 0.4, peak: 0.16 }); s.tone({ t: u, f: f * 1.505, dur: 0.22, peak: 0.07 }); click(s, u, f * 1.8, 0.05, 0.008); }
