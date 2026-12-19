@@ -33,8 +33,9 @@ export class SpringCamera {
   speedFov = 0;
   /** aboard a ride: its own rails and walls do not stop the lens (a closed car must be drawn cut away) */
   riding = false;
-  /** ... and the way it goes (a yaw): a rider who leaves the camera alone looks along the line */
-  along: number | null = null;
+  /** ... and where a rider who leaves the camera alone looks, from how high over where it is on foot (core/rides.ts) */
+  outlook: { yaw: number; lift: number } | null = null;
+  private lift = 0;
   /** A shot someone asks for on top of where the player points it (combat/framing.ts): a tilt (rad), the boom
    *  let out by this factor, the look point raised (m). The player's own yaw and pitch stay as they are. */
   readonly shot = { tilt: 0, boom: 1, rise: 0 };
@@ -72,7 +73,7 @@ export class SpringCamera {
     return free < max ? Math.max(0, free - GAP) : max;
   }
 
-  private pivot(tall: boolean, rise = this.shot.rise): number { return (tall ? M.pivotTall : M.pivotWide) + rise; }
+  private pivot(tall: boolean, rise = this.shot.rise): number { return (tall ? M.pivotTall : M.pivotWide) + rise + this.lift; }
   private boomAt(pitch: number, tall: boolean): number { return (tall ? M.boomTall : M.boomWide) * (1 + clamp(-pitch, -0.9, 1) * 0.28) * this.shot.boom; }
   /** the whole boom at this window shape, as the player has it pitched */
   boom(aspect: number): number { return this.boomAt(clamp(this.pitch + this.shot.tilt, -1.35, 1.3), aspect < 1); }
@@ -101,9 +102,11 @@ export class SpringCamera {
       if (Math.abs(d) < 0.76 * Math.PI) this.yaw += d * Math.min(1, dt * 0.9);
       this.pitch = damp(this.pitch, -0.1, 0.5, dt);
     }
-    if (this.along !== null && this.idle > 1.6) {
-      this.yaw += angDiff(this.yaw, this.along) * Math.min(1, dt * 1.1);
-      this.pitch = damp(this.pitch, -0.12, 0.8, dt);
+    const o = this.outlook;
+    this.lift = damp(this.lift, (o?.lift ?? 0) * (aspect < 1 ? 1 : 0.5), 1.2, dt); // (a wide picture has less room below)
+    if (o && this.idle > 1.6) {
+      this.yaw += angDiff(this.yaw, o.yaw) * Math.min(1, dt * 1.1);
+      this.pitch = damp(this.pitch, -0.15 * o.lift, 0.8, dt);
     }
     const tall = aspect < 1;
     this.trauma = Math.max(0, this.trauma - dt * 1.9);

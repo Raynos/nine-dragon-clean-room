@@ -64,19 +64,28 @@ describe.each([
   it.each(['one', 'two', 'three'])('is played through, train and all (%s)', async (seed) => {
     await beginSunny(1); // (the city stands before the save is made, as on the page)
     const s = await beginSunny(seed, { save: testSave(quest)! }), g = s.game, log: string[] = [];
-    let rode = 0, downs = 0;
+    let rode = 0, downs = 0, swing = 0, door = -1, yaw = s.cam.yaw;
     g.on((e) => {
       if (e.type === 'step') log.push(`${g.time.toFixed(0)} s ${e.step.text}`);
       if (e.type === 'step_done') log.push(`${g.time.toFixed(0)} s done: ${e.step.text}`);
       if (e.type === 'down') { downs++; log.push(`${g.time.toFixed(0)} s down`); }
     });
-    while (g.time < secs && !g.log.isDone(quest)) { s.tick(); if (g.riding) rode += M.tick; }
+    while (g.time < secs && !g.log.isDone(quest)) {
+      s.tick();
+      // (aboard nobody touches the camera: it looks out over the city, turns without a jerk, and has the way out in sight when the doors open)
+      if (g.riding && g.trainIn === null) { rode += M.tick; swing = Math.max(swing, Math.abs(Math.atan2(Math.sin(s.cam.yaw - yaw), Math.cos(s.cam.yaw - yaw)))); }
+      const r = s.rides.carrying, stop = r && r.at !== null && r.at === r.off ? r.spec.stops[r.at] : null;
+      if (stop && door < 0) { const a = s.rides.get(LINE_ID).cars[r!.aboard ?? 0].pose.yaw, side = stop.doors![0] === 0 ? 1 : -1; door = -Math.sin(s.cam.yaw) * side * Math.cos(a) + Math.cos(s.cam.yaw) * side * Math.sin(a); }
+      yaw = s.cam.yaw;
+    }
     const h = s.hero.pos, all = [...log, `${g.time.toFixed(0)} s at ${h.x.toFixed(0)}, ${h.y.toFixed(0)}, ${h.z.toFixed(0)}; rode ${rode.toFixed(0)} s; lost ${JSON.stringify(s.bot.lost)}`].join('\n');
     console.info(all);
     expect(g.log.isDone(quest), all).toBe(true);
     expect(s.bot.lost, all).toEqual([]);
     expect(rode, all).toBeGreaterThan(rides);
     expect(downs, all).toBeLessThan(2);
+    expect(swing, 'the camera turns at most this much in one tick').toBeLessThan(0.12);
+    expect(door, 'looks to the door it leaves by').toBeGreaterThan(0.2);
   }, 120_000);
 });
 

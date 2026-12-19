@@ -11,7 +11,7 @@ import type { FightControls } from '../combat/fighter';
 import type { Vec } from '../core/hook';
 import type { Place } from '../core/place';
 import { Rescue } from '../core/rescue';
-import type { Rides } from '../core/rides';
+import type { Ride, Rides } from '../core/rides';
 import { cellOf } from '../core/space';
 import { CityNav } from '../foes/city-nav';
 import { angDiff } from '../core/rng';
@@ -231,11 +231,17 @@ export class Game {
   /** seconds until the train the hero waits for is in, when they wait for one */
   trainIn: number | null = null;
   /** who comes to a platform for a quest's train sees it come, and does not wait out a whole round */
+  private ridden: Ride | null = null;
   private meetTrain(): void {
     const g = this.log.tracked()?.step.goal, to = g?.do === 'ride' && !this.riding ? this.target() : null;
     this.trainIn = null;
     // aboard, the driver does not wait for anybody else
     if (g?.do === 'ride' && this.rides.carrying?.spec.id === g.line && this.atStop) this.rides.carrying.dwell({ most: 2.5 });
+    // where they get off, for the camera: it holds until they are out, though the step is done as the doors open
+    if (g?.do === 'ride') {
+      const r = this.rides.get(g.line), there = handCity()?.places.find((p) => g.to.startsWith(`${p.id}:`))?.name, i = r.spec.stops.findIndex((s) => s.id === there);
+      r.off = i < 0 ? null : i; this.ridden = r;
+    } else if (this.ridden && !this.riding) { this.ridden.off = null; this.ridden = null; }
     if (g?.do !== 'ride' || !to) return;
     const r = this.rides.get(g.line), name = this.stationFor(g).name, i = r.spec.stops.findIndex((s) => s.id === name);
     if (i < 0) return;
