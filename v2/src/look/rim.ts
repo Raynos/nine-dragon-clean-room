@@ -11,11 +11,12 @@ type V3 = [number, number, number];
 
 /** the rim it runs round (the far city ends at about 250 m from its middle), how high, and how it is built */
 export const RIM = {
-  x: [-275, 264], z: [-292, 300], y: 346, bend: 70,
+  // (so high that from the Square's first view it crosses the sky over the temple's roof, as in the painting)
+  x: [-275, 264], z: [-292, 300], y: 390, bend: 70,
   /** the girder, across and deep; a pier every `span`, down to `foot` (below anything the eye reaches) */
-  wide: 5, deep: 2.6, span: 48, foot: 150,
+  wide: 5.6, deep: 3.8, span: 48, foot: 150,
   /** trains on it, cars to a train, metres a second */
-  trains: 4, cars: 4, speed: 17,
+  trains: 6, cars: 5, speed: 17,
 } as const;
 /** a car's length with the gap to the next (render/train.ts: 9 m long, 3 m wide) */
 const CAR = 9.6;
@@ -63,7 +64,7 @@ export function rimLine(path: RimPath, stands: (x: number, z: number) => boolean
     const a = path.pts[i], b = path.pts[(i + 1) % n], len = a.distanceTo(b), dx = (b.x - a.x) / len, dz = (b.z - a.z) / len;
     const basis: [V3, V3, V3] = [[dz, 0, -dx], [0, 1, 0], [dx, 0, dz]], mx = (a.x + b.x) / 2, mz = (a.z + b.z) / 2;
     walls.push({ at: [mx, y - deep / 2, mz], size: [wide, deep, len + 0.4], tint: STONE, basis });
-    for (const s of [-1, 1]) walls.push({ at: [mx + dz * s * (wide / 2 + 0.06), y - 0.45, mz - dx * s * (wide / 2 + 0.06)], size: [0.14, 1.1, len + 0.4], tint: RED, basis });
+    for (const s of [-1, 1]) walls.push({ at: [mx + dz * s * (wide / 2 + 0.06), y - 0.6, mz - dx * s * (wide / 2 + 0.06)], size: [0.14, 1.5, len + 0.4], tint: RED, basis });
     walls.push({ at: [mx, y + 0.5, mz], size: [1.2, 1, len + 0.4], tint: BEAM, basis });
     since += len;
     if (since < span - 1) continue;

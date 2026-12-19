@@ -215,7 +215,10 @@ export function dressInto(look: Look, input: PlaceInput, o: { seed?: number; fla
     else if (p.shade === 'metal' && thin > 0.15 && !p.drum) s = S.plaster;
     // a board with words on it: the board here, the words by the sign atlas
     const mk = input.marks?.[p.mark ?? -1], upright = thin !== p.hy && !p.drum, face = Math.max(p.hx, p.hz);
-    if (p.shade === 'sign' || (BOARDS[mk?.id ?? ''] && p.soft && thin <= 0.2 && thin >= 0.08)) signOn(look, chunk, p, mk);
+    // a round face with no room for a word is a dial's: cream enamel, and the Build's own strokes and needle on it
+    const dial = p.shade === 'sign' && p.drum === true && p.hy <= 0.2 && p.hx >= 0.5;
+    if (dial) { s = S.paintedMetal; c = [0.6, 0.55, 0.42]; }
+    else if (p.shade === 'sign' || (BOARDS[mk?.id ?? ''] && p.soft && thin <= 0.2 && thin >= 0.08)) signOn(look, chunk, p, mk);
     // every board wants its word: a gold or red board on a wall that the Build left bare is a shop's, and says so
     else if ((p.shade === 'gold' || p.shade === 'red') && p.soft && !p.rot && upright && thin >= 0.065 && thin <= 0.2 && face >= 0.35 && face <= 6 && p.hy >= 0.3 && !(p.mark !== undefined && worded.has(p.mark)) && !NOT_LAMP[mk?.kind ?? '']) signOn(look, chunk, p, mk, p.shade === 'gold' ? SIGN_GOLD : undefined);
     // a gold square sewn on a banner is the word for good fortune
