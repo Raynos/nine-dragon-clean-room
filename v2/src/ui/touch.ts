@@ -37,6 +37,8 @@ export function touchControls(input: Input, show: boolean): (marked: boolean, ki
   };
   const ring = disc('ring'), far = disc('ring far'), knob = disc('knob');
   const buttons = (Object.keys(NAMES) as ThumbAction[]).map((a) => ({ a, el: disc(`button ${a}`, NAMES[a]) }));
+  // (what is there is the draw's to say: until then, nothing)
+  for (const b of buttons) b.el.style.display = 'none';
   document.body.append(layer);
 
   const layout = () => thumbLayout(innerWidth, innerHeight, safeArea());

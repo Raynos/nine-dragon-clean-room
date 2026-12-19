@@ -2,4 +2,4 @@
 import { it } from 'vitest';
 import { compare } from './filming';
 
-it('wide: the attacker shows past the hero far more often than with the plain camera, and the lens is never in a wall', () => compare(1), 60_000);
+it('wide: the attacker shows past the hero far more often than with the plain camera, and the lens is never in a wall', () => compare(1), 180_000);

@@ -14,6 +14,8 @@ import { Rescue } from '../core/rescue';
 import type { Rides } from '../core/rides';
 import { cellOf } from '../core/space';
 import { CityNav } from '../foes/city-nav';
+import { angDiff } from '../core/rng';
+import type { Nav } from '../foes/nav';
 import { M } from '../metrics';
 import { QuestLog, type Facts, type QuestEvent } from '../quests/log';
 import { MAIN } from '../quests/main';
@@ -28,7 +30,7 @@ import { EDGE, Progress, type Grown } from './progress';
 import { freshSave, type GameSave } from './state';
 import { Ways } from './way';
 import { buy, LINING, SELLERS, WARES, type WareId } from './shop';
-import { groundOf, known, nameOf, pointOf } from './where';
+import { groundOf, handCity, known, nameOf, pointOf } from './where';
 
 export type GameEvent =
   | QuestEvent
@@ -51,21 +53,23 @@ export interface Target { at: Vec; go: Vec; left: number; dist: number; up: numb
 
 /** press within reach: of a person, of a thing */
 const TALK = 2.9, USE = 2.6;
+/** after a talk or a counter this long (s) nothing is offered */
+const REST = 0.6;
 const STREET = 0.5;
 /** down this long (s), then up again where it was last safe */
 const DOWN = 2.4;
-/** an honest place to get up: this far from any den (m) */
-const CALM = 8;
+/** an honest place to get up: this far from any den (m), and no further than this from where they fell */
+const CALM = 8, WAKE = 60;
 const QUIET: FightControls = { move: { x: 0, y: 0 }, isHeld: () => false, heldFor: () => 0, consume: () => false };
 /** where the blade is honed */
 export const STALL = 'west-market:smith';
 
-export interface GameSetup { place: Place; hero: Mover; rides: Rides; cols: Columns; save?: GameSave; seed?: number | string }
+export interface GameSetup { place: Place; hero: Mover; rides: Rides; /** the old plan's floor map, or the way-finder of the hand-built city */ cols: Columns | Nav; save?: GameSave; seed?: number | string }
 
 export class Game {
   readonly fight: Fight;
   readonly dens: CityDens;
-  readonly nav: CityNav;
+  readonly nav: Nav;
   readonly log: QuestLog;
   readonly progress: Progress;
   readonly rescue: Rescue;
@@ -96,6 +100,7 @@ export class Game {
   private noteT = 0;
   private queue: LineRef[] = [];
   private downFor = 0;
+  private closedAt = -Infinity;
   private streetT = 0;
   private readonly rides: Rides;
   private readonly place: Place;
@@ -116,16 +121,17 @@ export class Game {
   constructor(s: GameSetup) {
     this.rides = s.rides; this.hero = s.hero; this.place = s.place;
     this.save = s.save ?? freshSave();
-    this.nav = CityNav.all(s.cols);
+    const cols = 'plan' in s.cols ? s.cols : null;
+    this.nav = cols ? CityNav.all(cols) : (s.cols as Nav);
     this.progress = new Progress(this.save.progress);
-    this.log = new QuestLog([...MAIN, ...SIDES], this.save.quests);
+    this.log = new QuestLog([...MAIN, ...SIDES].filter((q) => handCity()?.places.some((p) => p.id === q.district) ?? true), this.save.quests);
     this.camps = [{ ...this.save.spot, at: { ...this.save.spot.at } }];
     this.street = this.save.spot.on;
     this.rescue = new Rescue(s.hero, () => this.camps[this.camps.length - 1].at);
     const { phys } = s.place, ready = (p: Vec): boolean => phys.hasCell(cellOf(p.x, p.y, p.z)) && phys.hasCell(cellOf(p.x, Math.max(0, p.y - 2), p.z));
     this.fight = new Fight({ place: s.place, hero: s.hero, nav: this.nav, level: this.progress.save.level, tier: this.tier(), seed: s.seed ?? 'city', ready, moved: () => this.moved() });
     this.fight.fighter.grow(this.progress.save.level, this.tier(), this.progress.save.lining * LINING);
-    this.dens = new CityDens(this.fight, s.cols);
+    this.dens = new CityDens(this.fight, cols, this.nav);
     this.folk = new Folk(this.log, this.nav);
     this.fight.on((e) => this.fought(e));
     this.log.on((e) => this.quested(e));
@@ -151,7 +157,7 @@ export class Game {
     this.save.seconds += M.tick;
     this.turned = 0;
     const { fighter } = this.fight;
-    if (this.framed) { this.prompt = null; this.fight.tick(QUIET, look); } else if (this.shop) { this.prompt = null; if (c.consume('interact', 0.2)) this.leave(); this.fight.tick(QUIET, look); if (this.fight.fighting) this.shop = null; } else if (this.box) { this.talk(c); this.fight.tick(QUIET, look); } else { this.offer(c); this.fight.tick(c, look); }
+    if (this.framed) { this.prompt = null; this.fight.tick(QUIET, look); } else if (this.shop) { this.prompt = null; if (c.consume('interact', 0.2)) this.leave(); this.fight.tick(QUIET, look); if (this.fight.fighting) this.shop = null; } else if (this.box) { this.talk(c); this.fight.tick(QUIET, look); } else { this.offer(c, look); this.fight.tick(c, look); }
     if (this.box && this.fight.fighting) this.shut();
 
     this.dens.tick();
@@ -202,7 +208,7 @@ export class Game {
   private walked(): void {
     const h = this.hero.pos;
     if (!this.hero.grounded || this.rides.carrying) return;
-    const on = this.where.at(h.x, h.y + 0.6, h.z).on;
+    const hand = handCity(), on = hand ? hand.streetAt(h) : this.where.at(h.x, h.y + 0.6, h.z).on;
     if (!on || !known(on)) return;
     this.street = on;
     const safe = this.rescue.lastSafe;
@@ -239,12 +245,25 @@ export class Game {
     this.say('The bun got you up');
     this.emit({ type: 'up' });
   }
+  /**
+   * Where to get up after falling at `p`: the nearest calm ground they stood on, if that is near. Else any ground near
+   * enough that is off every den and from which they can walk back.
+   */
+  wakeAt(p: Vec): Vec {
+    const off = (q: Vec): number => Math.hypot(q.x - p.x, q.y - p.y, q.z - p.z), calm = (q: Vec): boolean => !this.fight.dens.inside(q, CALM);
+    const camps = this.camps.map((c) => c.at).filter(calm).sort((a, b) => off(a) - off(b));
+    if (camps[0] && off(camps[0]) <= WAKE) return camps[0];
+    const from = this.nav.nearest(p, 6);
+    // (round about first, then up and down: a stair's street is a ribbon)
+    for (const r of [18, 28, 38, 48]) for (const up of [0, -7, 7, -14, 14]) for (let k = 0; k < 16; k++) {
+      const a = (k * Math.PI) / 8, q = this.nav.nearest({ x: p.x + Math.sin(a) * r, y: p.y + up, z: p.z + Math.cos(a) * r }, 5);
+      if (q && off(q) <= WAKE && calm(q) && (!from || this.nav.path(q, from))) return q;
+    }
+    return camps[0] ?? this.camps[0].at;
+  }
   private getUp(): void {
-    let i = this.camps.length - 1;
-    while (i > 0 && this.fight.dens.inside(this.camps[i].at, CALM)) i--;
-    this.camps.length = i + 1;
     this.downFor = 0;
-    this.fight.revive(this.camps[i].at);
+    this.fight.revive(this.wakeAt(this.hero.pos));
     this.rescue.placed();
     this.emit({ type: 'up' });
   }
@@ -262,7 +281,7 @@ export class Game {
   /** "Get me out of here": the middle of the last named street, or its far end when that is where they stand */
   getOut(): boolean {
     if (!this.mayLeave) return false;
-    const h = this.hero.pos, street = PLAN.districts.flatMap((d) => d.streets).find((s) => s.id === this.street), from = { ...h };
+    const h = this.hero.pos, street = (handCity()?.roads ?? PLAN.districts.flatMap((d) => d.streets)).find((s) => s.id === this.street), from = { ...h };
     const spots = street ? [0.5, 0.15, 0.85].map((t) => `${street.id}@${t}`) : [this.street];
     const to = spots.map((s) => this.at(s)).find((p) => Math.hypot(p.x - h.x, p.y - h.y, p.z - h.z) > 8) ?? this.at(spots[0]);
     this.shut();
@@ -274,28 +293,40 @@ export class Game {
 
   // ---------------------------------------------------------------- what the hero may do here
   /** the first thing in reach: somebody a quest needs, a thing to use, anybody at all */
-  private offer(c: FightControls): void {
+  private offer(c: FightControls, look: Look): void {
     this.prompt = null;
     const h = this.hero.pos;
     if (this.fight.fighting || this.fight.fighter.down || !this.hero.grounded || this.hero.st !== 'move' || this.rides.carrying) return;
-    const here = (p: Vec, r: number): boolean => Math.hypot(p.x - h.x, p.z - h.z) < r && Math.abs(p.y - h.y) < 1.8;
+    // One prompt: for the nearest thing in front of the hero. (In front of the body, or of the picture.) What their quest wants goes
+    // before small talk with the same person, or with one a step nearer, and is there behind them too if nothing is in front:
+    // nobody has to learn to face Conductor Pang.
+    const ahead = (a: number): boolean => Math.abs(angDiff(this.hero.facing, a)) < Math.PI / 2 || Math.abs(angDiff(look.yaw + Math.PI, a)) < 1;
+    const found: { far: number; text: string; hold?: number; act: () => void }[] = [];
+    const offer = (p: Vec, reach: number, text: string, act: () => void, o: { hold?: number; small?: boolean } = {}): void => {
+      const dx = p.x - h.x, dz = p.z - h.z, d = Math.hypot(dx, dz);
+      if (d > reach || Math.abs(p.y - h.y) > 1.8) return;
+      const back = d > 0.6 && !ahead(Math.atan2(dx, dz));
+      if (back && o.small) return;
+      found.push({ far: d + (o.small ? 1 : 0) + (back ? 10 : 0), text, hold: o.hold, act });
+    };
     const tracked = this.log.tracked()?.quest, live = this.log.live().sort((a, b) => Number(b.quest === tracked) - Number(a.quest === tracked) || Number(b.begun) - Number(a.begun));
     for (const { quest, step } of live) {
       const g = step.goal;
-      if (g.do === 'talk') { const b = this.folk.of(g.to); if (here(b.pos, TALK)) this.prompt ??= { text: `Talk to ${b.person.name}`, hold: 0, held: 0, act: () => this.open(g.to, g.say, () => this.log.talked(quest, step)) }; }
-      if (g.do === 'shop') { const b = this.folk.of(g.to); if (here(b.pos, TALK)) this.prompt ??= { text: `Buy from ${b.person.name}`, hold: 0, held: 0, act: () => this.trade(g.to, b.person.name, SELLERS[g.to] ?? []) }; }
-      if ((g.do === 'use' || g.do === 'carry') && here(this.at(g.do === 'use' ? g.at : g.to), USE)) {
-        this.prompt ??= { text: g.verb, hold: g.do === 'use' ? g.hold ?? 0 : 0, held: 0, act: () => { if (g.do === 'use' && g.read) this.say(g.read, 6); this.log.used(quest, step); } };
-      }
+      if (g.do === 'talk') { const b = this.folk.of(g.to); offer(b.pos, TALK, `Talk to ${b.person.name}`, () => this.open(g.to, g.say, () => this.log.talked(quest, step))); }
+      if (g.do === 'shop') { const b = this.folk.of(g.to); offer(b.pos, TALK, `Buy from ${b.person.name}`, () => this.trade(g.to, b.person.name, SELLERS[g.to] ?? [])); }
+      if (g.do === 'use' || g.do === 'carry') offer(this.at(g.do === 'use' ? g.at : g.to), USE, g.verb, () => { if (g.do === 'use' && g.read) this.say(g.read, 6); this.log.used(quest, step); }, { hold: g.do === 'use' ? g.hold : 0 });
     }
-    if (here(this.at(STALL), USE)) this.prompt ??= { text: 'See what the smith has', hold: 0, held: 0, act: () => this.trade(null, 'The smith', ['edge']) };
+    if (known(STALL)) offer(this.at(STALL), USE, 'See what the smith has', () => this.trade(null, 'The smith', ['edge']), { small: true });
     // (nothing to say while they learn the hook: the one thing on the screen is the hook)
-    if (!this.prompt && this.log.tracked()?.step.goal.do !== 'hook') for (const b of this.folk.bodies) if (here(b.pos, TALK - 0.5)) {
-      const say = b.person.chat.find((k) => !k.flag || this.log.flag(k.flag))?.say;
-      const sells = SELLERS[b.person.id];
-      if (sells && this.log.isDone('covered-road')) { this.prompt = { text: `Buy from ${b.person.name}`, hold: 0, held: 0, act: () => this.trade(b.person.id, b.person.name, sells) }; break; }
-      if (say) { this.prompt = { text: `Talk to ${b.person.name}`, hold: 0, held: 0, act: () => this.open(b.person.id, say, () => {}) }; break; }
+    if (this.log.tracked()?.step.goal.do !== 'hook') for (const { pos, person } of this.folk.bodies) {
+      const sells = this.log.isDone('covered-road') ? SELLERS[person.id] : undefined, say = person.chat.find((k) => !k.flag || this.log.flag(k.flag))?.say;
+      if (sells) offer(pos, TALK - 0.5, `Buy from ${person.name}`, () => this.trade(person.id, person.name, sells), { small: true });
+      else if (say) offer(pos, TALK - 0.5, `Talk to ${person.name}`, () => this.open(person.id, say, () => {}), { small: true });
     }
+    // (a press that was meant for the last words of a talk does not begin the next one)
+    if (!found.length || this.time - this.closedAt < REST) return;
+    const { text, hold = 0, act } = found.reduce((a, b) => (b.far < a.far ? b : a));
+    this.prompt = { text, hold, held: 0, act };
     const p = this.prompt as Prompt | null;
     if (!p) return;
     if (p.hold) { p.held = Math.min(1, c.heldFor('interact') / p.hold); if (p.held >= 1) { c.consume('interact', 99); p.act(); } } else if (c.consume('interact', 0.2)) p.act();
@@ -309,7 +340,7 @@ export class Game {
     return true;
   }
   /** away from the counter */
-  leave(): void { const who = this.shop?.who; this.shop = null; if (who) this.log.shopped(who); }
+  leave(): void { const who = this.shop?.who; this.shop = null; this.closedAt = this.time; if (who) this.log.shopped(who); }
 
   /** somebody with something new to ask of the hero */
   wants(id: PersonId): boolean { return this.log.live().some((l) => !l.begun && l.step.goal.do === 'talk' && l.step.goal.to === id); }
@@ -323,7 +354,7 @@ export class Game {
   private next(): void {
     const b = this.box!, beat = b.left.shift();
     b.age = 0; b.choices = null; b.pick = 0;
-    if (!beat) { this.box = null; this.hush?.(); return b.done(); }
+    if (!beat) { this.box = null; this.closedAt = this.time; this.hush?.(); return b.done(); }
     if (typeof beat === 'object' && 'if' in beat) { b.left.unshift(...(this.log.flag(beat.if) ? beat.say : beat.or ?? [])); return this.next(); }
     if (typeof beat === 'object') { b.choices = beat.choose; return; }
     b.now = words(beat);

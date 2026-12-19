@@ -27,7 +27,7 @@ async function play(at: string, level: number) {
   const t = await town('netsUp'), p = groundOf(at, all);
   t.near(p);
   const ready = (q: { x: number; y: number; z: number }) => t.place.phys.hasCell(cellOf(q.x, q.y, q.z)) && t.place.phys.hasCell(cellOf(q.x, q.y - 2, q.z));
-  const fight = new Fight({ place: t.place, hero: new Mover(t.place, p), nav: all, level, ready, seed: at }), dens = new CityDens(fight, cols), r = new Ring(fight);
+  const fight = new Fight({ place: t.place, hero: new Mover(t.place, p), nav: all, level, ready, seed: at }), dens = new CityDens(fight, cols, all), r = new Ring(fight);
   // (a quest's own den waits to be asked for)
   if (DENS.find((d) => d.id === at.replace('@', ':'))?.quest) dens.need(at.replace('@', ':'));
   const tick = r.tick.bind(r);
