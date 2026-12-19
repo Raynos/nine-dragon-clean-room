@@ -1,9 +1,14 @@
 // The touch controls on the page: one layer that takes every finger, and plain discs that show where things
 // are. Greybox only; the real HUD replaces the drawing and keeps thumbs.ts.
 import type { Input } from '../core/input';
-import { STICK_R, SPRINT_R, Thumbs, thumbLayout, type Insets, type ThumbAction } from './thumbs';
+import { ALWAYS, STICK_R, SPRINT_R, Thumbs, thumbLayout, type Insets, type ThumbAction } from './thumbs';
 
-const NAMES: Record<ThumbAction, string> = { jump: 'Jump', dodge: 'Dodge', grapple: 'Hook' };
+const NAMES: Record<ThumbAction, string> = {
+  jump: 'Jump', dodge: 'Dodge', grapple: 'Hook', attack: 'Cut', fire: 'Fire', aim: 'Sights', holster: 'Bow', nextMelee: 'Swap',
+};
+
+/** what the buttons are now (combat/kit.ts) */
+export interface ThumbKit { shown: readonly ThumbAction[]; names?: Partial<Record<ThumbAction, string>>; lit?: readonly ThumbAction[] }
 
 /** the safe area as the style sheet has it (--safe-*: the phone's own insets) */
 function safeArea(): Insets {
@@ -18,9 +23,10 @@ function safeArea(): Insets {
 
 /**
  * Builds the layer. `show`: from the start (a touch screen); else the first finger brings it up.
- * Returns the draw: call it once a frame with whether an anchor is marked.
+ * Returns the draw: call it once a frame with whether an anchor is marked, and in a fight which buttons are
+ * there (else the three), what they are called now, and which of them are lit.
  */
-export function touchControls(input: Input, show: boolean): (marked: boolean) => void {
+export function touchControls(input: Input, show: boolean): (marked: boolean, kit?: ThumbKit) => void {
   const layer = document.createElement('div');
   layer.id = 'touch';
   const disc = (cls: string, text = '') => {
@@ -41,7 +47,7 @@ export function touchControls(input: Input, show: boolean): (marked: boolean) =>
   };
   const place = () => {
     thumbs.resize(layout());
-    for (const { a, el } of buttons) { const b = thumbs.layout.buttons[a]; put(el, b.x, b.y, b.r); }
+    for (const { a, el } of buttons) { const b = thumbs.layout.buttons[a]; put(el, b.x, b.y, b.r); el.style.fontSize = b.r < 30 ? '13px' : ''; }
   };
   place();
   addEventListener('resize', place);
@@ -68,14 +74,20 @@ export function touchControls(input: Input, show: boolean): (marked: boolean) =>
   for (const ev of ['touchstart', 'touchmove', 'contextmenu'] as const) layer.addEventListener(ev, (e) => e.preventDefault(), { passive: false });
   for (const ev of ['gesturestart', 'dblclick']) document.addEventListener(ev, (e) => e.preventDefault(), { passive: false });
 
-  return (marked) => {
+  return (marked, kit) => {
+    const shown = kit?.shown ?? ALWAYS;
+    if (shown !== thumbs.shown) thumbs.show(shown);
     if (!document.body.classList.contains('touch')) return;
     put(ring, thumbs.base.x, thumbs.base.y, STICK_R);
     put(far, thumbs.base.x, thumbs.base.y, SPRINT_R);
     put(knob, thumbs.base.x + thumbs.knob.x, thumbs.base.y + thumbs.knob.y, 24);
     far.classList.toggle('on', thumbs.sprint);
     for (const { a, el } of buttons) {
-      el.classList.toggle('on', thumbs.uses(a));
+      const there = shown.includes(a), name = kit?.names?.[a] ?? NAMES[a];
+      el.style.display = there ? '' : 'none';
+      if (!there) continue;
+      if (el.textContent !== name) el.textContent = name;
+      el.classList.toggle('on', thumbs.uses(a) || !!kit?.lit?.includes(a));
       if (a === 'grapple') el.classList.toggle('ready', marked);
     }
   };

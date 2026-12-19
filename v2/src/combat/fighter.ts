@@ -55,6 +55,7 @@ export class Fighter {
 
   private chain = 0;
   private chainT = 0;
+  private held = false;
   private queued: 'attack' | 'heavy' | null = null;
   private landT = 0;
   private flinch = 0;
@@ -162,17 +163,20 @@ export class Fighter {
   // ---------------------------------------------------------------- melee
   private tickMelee(c: FightControls, stick: number | null): void {
     const w = WEAPONS[this.melee], a = this.act, h = this.hero;
+    // one hold, one heavy
+    if (!c.isHeld('attack')) this.held = false;
+    const holding = !this.held && c.heldFor('attack') >= RULES.holdHeavy;
     if (a && a.t < a.move.next) {
       // once the blade is live, the next press is kept until its turn, hit-stop and all
       if (a.t >= a.move.wind) for (const b of ['attack', 'heavy'] as const) if (c.consume(b, RULES.buffer)) this.queued = b;
       return;
     }
-    const pressed = (b: 'attack' | 'heavy') => c.consume(b, RULES.buffer) || this.queued === b;
+    const pressed = (b: 'attack' | 'heavy') => c.consume(b, RULES.buffer) || this.queued === b || (b === 'heavy' && holding);
     if (h.st !== 'move' || !h.grounded) {
       if (pressed('attack') && !this.startPlunge() && h.st === 'move' && this.airSwings < w.lights.length) { this.airSwings++; this.swing(w, w.lights[this.nextLight(w)], stick); }
       return;
     }
-    if (h.stamina >= (w.heavy.stamina ?? 0) && pressed('heavy')) { h.stamina -= w.heavy.stamina ?? 0; this.chain = 0; this.swing(w, w.heavy, stick); }
+    if (h.stamina >= (w.heavy.stamina ?? 0) && pressed('heavy')) { h.stamina -= w.heavy.stamina ?? 0; this.chain = 0; this.held = c.isHeld('attack'); this.swing(w, w.heavy, stick); }
     else if (pressed('attack')) this.swing(w, w.lights[this.nextLight(w)], stick);
   }
   private nextLight(w: Melee): number {

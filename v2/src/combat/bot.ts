@@ -50,7 +50,6 @@ export const ORDINARY: Skill = { react: 0.25, heed: 0.8, early: 0.16, jitter: 0.
 export const CARELESS: Skill = { react: 9, heed: 0, early: 0, jitter: 0, aim: 0.04 };
 
 export class Bot {
-  readonly hand = new Hand();
   look: Look = { yaw: 0, pitch: 0 };
   /** a real camera in its hands: it plays by this one, and turns it as a thumb busy with buttons does */
   private cam: SpringCamera | null = null;
@@ -65,7 +64,7 @@ export class Bot {
   private hookT = 0;
   private dodgeDir: { x: number; z: number } | null = null;
 
-  constructor(readonly fight: Fight, readonly skill: Skill = ORDINARY, seed: number | string = 'bot', readonly use: { ranged?: boolean; hook?: boolean; heavy?: boolean } = { ranged: true, hook: true, heavy: true }) { this.rng = new Rng(seed); }
+  constructor(readonly fight: Fight, readonly skill: Skill = ORDINARY, seed: number | string = 'bot', readonly use: { ranged?: boolean; hook?: boolean; heavy?: boolean } = { ranged: true, hook: true, heavy: true }, readonly hand = new Hand()) { this.rng = new Rng(seed); }
 
   holds(cam: SpringCamera): this { this.cam = cam; this.look = cam; return this; }
 

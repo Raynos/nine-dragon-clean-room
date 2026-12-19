@@ -113,6 +113,8 @@ export const FRAME = {
 export const RULES = {
   /** an attack pressed early waits this long for its turn; so do a dodge and a jump */
   buffer: 0.3,
+  /** the attack button held this long is a heavy: the light it began with comes first, so a press is never late */
+  holdHeavy: 0.22,
   /** the light chain starts over after this long without a swing */
   chainReset: 0.45,
   /** a melee swing turns to a foe this far past its reach and lunge, this far off the stick (degrees) */
@@ -173,6 +175,11 @@ export const RULES = {
   assistTouch: 0.05,
   assistMouse: 0.012,
   assistLook: 0.16,
+  /** a thumb only: a drag over a foe turns this much less; the view goes along with a foe near the crosshair by
+   *  this share of his movement; and drawing the bow turns to a foe this near the middle of the view (rad) */
+  assistSlow: 0.4,
+  assistFollow: 0.6,
+  assistDraw: 0.45,
 
   /** a thrown foe's fall: share of its health a metre, and the fall that kills outright */
   fallFrom: 1.5,
