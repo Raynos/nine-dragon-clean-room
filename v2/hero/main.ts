@@ -71,7 +71,7 @@ let play: ScenePlay | null = null;
 if (q.get('scene') === '1') { buildSet(scene); stage.setStudio((studio = false)); setWet(0.7); play = new ScenePlay(DONT_GO, stage, tier, { courier: hero }); await play.load(); }
 
 const driver = new Driver();
-driver.carry = outfit.held === 'chopper' ? 'chopper' : outfit.held === 'longgun' ? 'long' : undefined;
+driver.carry = outfit.held === 'longgun' ? 'long' : outfit.held ?? undefined;
 driver.set((q.get('anim') as Scenario) ?? 'idle');
 const crowd = makeCrowd(scene, tier.endsWith('Phone') ? 'npcPhone' : 'npc');
 

@@ -28,9 +28,18 @@ export interface Outfit {
   /** Cloth wound round the forearms. */
   wraps?: RGB | null;
   /** A round flat-topped cap. */
-  cap?: { col: RGB; band: RGB } | null;
+  cap?: { col: RGB; band: RGB; /** a peak over the eyes, and a badge (trades.ts) */ peak?: RGB } | null;
   /** In the right hand for good, part of the body's own mesh. */
-  held?: 'chopper' | 'longgun' | null;
+  held?: 'chopper' | 'longgun' | 'kettle' | 'paddle' | null;
+  // ---- a trade's own (trades.ts)
+  /** An apron over the coat's front, bib and skirt, with an edge in another colour. */
+  apron?: { col: RGB; edge: RGB } | null;
+  /** A cloth over the left shoulder. */
+  towel?: { col: RGB; stripe: RGB } | null;
+  /** Round metal buttons down the coat's front edge. */
+  buttons?: RGB | null;
+  /** A bag on the left hip, its strap over the right shoulder. */
+  satchel?: RGB | null;
 }
 
 export const COURIER_OUTFIT: Outfit = {
@@ -141,7 +150,7 @@ export function boots(W: Wardrobe) {
 export const beltY = (B: Body) => B.waistY - 0.02 * B.s;
 
 /** The coat body's cut at height y: trunk plus ease, squared off at the shoulder. */
-function coatRing(B: Body, y: number, extra = 0): Ring {
+export function coatRing(B: Body, y: number, extra = 0): Ring {
   const M = B.rig.m, s = B.s, yb = beltY(B);
   const armpit = M.hipsY + 0.9 * (M.shY - M.hipsY), shTop = M.shY + 0.03 * s, neckTop = M.neckY + 0.03 * s;
   const yy = Math.min(y, shTop), t = B.torso(yy);
@@ -169,26 +178,28 @@ export function coatUpper(W: Wardrobe) {
   // a stand collar with a turned edge
   rings.push(coatRing(B, neckTop + 0.012 * s, 0.004 * s), coatRing(B, neckTop + 0.014 * s, -0.002 * s), coatRing(B, neckTop - 0.01 * s, -0.004 * s));
   W.coat = { base: g.verts, nu: Math.round(34 * B.q), rows: rings.length };
-  g.tube(rings, Math.round(34 * B.q), {
-    mat: MAT.cloth, skin: (_r, _i, _a, p, o) => B.torsoSkin(p, o), col: flat(c.col),
-    disp: (r, _i, a) => {
-      const y = r.s!;
-      const blouse = gauss(y, yb + 0.07 * s, 0.05 * s);
-      // over the belt the cloth blouses out in pleats; down the back it hangs in two or three long folds
-      const pleat = blouse * (0.5 + 0.5 * Math.sin(a * 9 + 2 * Math.sin(y * 31)));
-      const drape = ss(yb + 0.1 * s, yb + 0.25 * s, y) * ss(-0.2, -0.9, Math.cos(a)) * Math.sin(a * 5 + 1.2 * Math.sin(y * 9));
-      return ((0.003 + 0.007 * blouse) * s * fold(a * 2.2, y * 9, 5) + 0.009 * s * pleat + 0.005 * s * drape) * ss(shTop + 0.01, shTop - 0.06, y);
-    },
-  });
+  // how far the cloth stands off its cut: over the belt it blouses out in pleats; down the back it hangs in two or three long folds
+  const puff = (y: number, a: number): number => {
+    const blouse = gauss(y, yb + 0.07 * s, 0.05 * s);
+    const pleat = blouse * (0.5 + 0.5 * Math.sin(a * 9 + 2 * Math.sin(y * 31)));
+    const drape = ss(yb + 0.1 * s, yb + 0.25 * s, y) * ss(-0.2, -0.9, Math.cos(a)) * Math.sin(a * 5 + 1.2 * Math.sin(y * 9));
+    return ((0.003 + 0.007 * blouse) * s * fold(a * 2.2, y * 9, 5) + 0.009 * s * pleat + 0.005 * s * drape) * ss(shTop + 0.01, shTop - 0.06, y);
+  };
+  g.tube(rings, Math.round(34 * B.q), { mat: MAT.cloth, skin: (_r, _i, _a, p, o) => B.torsoSkin(p, o), col: flat(c.col), disp: (r, _i, a) => puff(r.s!, a) });
   g.smooth(m0);
-  // the front edge: left side laps over the right, trimmed in red
+  // (an apron's bib lies where the front edge would show)
+  if (W.out.apron) return;
+  // the front edge: left side laps over the right, trimmed in red. It lies on the cloth, pleats and all: on the highest
+  // of what is under it, so that no fold comes through it
   const m1 = g.mark(), nt = Math.round(18 * B.q), wd = 0.02 * s, p = new Vector3(), sk = new Skin();
   const base = g.verts;
   for (let i = 0; i <= nt; i++) {
     const t = i / nt, y = lerp(neckTop - 0.012 * s, yb - 0.02 * s, t), a0 = lerp(0.62, -0.5, Math.pow(t, 0.75));
     const ring = coatRing(B, y), r = Math.hypot(ring.rx, ring.rz), da = wd / r;
+    let under = 0;
+    for (let k = -1.5; k <= 1.5; k += 0.5) for (const dy of [-0.012, 0, 0.012]) under = Math.max(under, puff(y + dy * s, a0 + k * da));
     for (const [k, lift] of [[-1.25, 0.0005], [-1, 0.0035], [1, 0.0035], [1.25, 0.0005]] as const) {
-      g.ringPoint(ring, a0 + k * da, lift * s, p);
+      g.ringPoint(ring, a0 + k * da, lift * s + (Math.abs(k) > 1 ? Math.max(0, puff(y, a0 + k * da)) : under), p);
       sk.clear(); B.torsoSkin(p, sk);
       g.vert(p, sk, k * wd, y, MAT.cloth, [c.trim[0], c.trim[1], c.trim[2], 1]);
     }
@@ -333,7 +344,7 @@ export function skirt(W: Wardrobe) {
     for (let cI = 0; cI < cols; cI++) {
       const t = cI / (cols - 1), a = lerp(a0, a1, t);
       // the under edge tucks in behind the over edge
-      const tuck = -0.014 * s * ss(0.9, 1, t) + 0.006 * s * ss(0.1, 0, t);
+      const tuck = -0.016 * s * ss(0.86, 0.97, t) + 0.008 * s * ss(0.14, 0.02, t);
       g.ringPoint(ring, a, tuck, p);
       rest.set([p.x, p.y, p.z], (r * cols + cI) * 3);
     }
@@ -360,12 +371,19 @@ export function skirt(W: Wardrobe) {
     const w = 0.62 * Math.sin(t * Math.PI * 2 * 9 + 2.2 * Math.sin(t * 17)) + 0.38 * Math.sin(t * Math.PI * 2 * 17 + 1.3 + d * 1.5);
     // (under the belt a fold only stands out, never dips in: what is under the coat there is a hair's breadth away)
     const out = ss(0.5, 0.12, d);
-    return A * (w * (1 - 0.5 * out) + 0.5 * out) * ss(0, 0.04, t) * ss(1, 0.96, t);
+    // (and where one edge lies over the other there are no folds at all: one would come through the other)
+    return A * (w * (1 - 0.5 * out) + 0.5 * out) * ss(0.06, 0.13, t) * ss(0.94, 0.87, t);
   };
+  const ap = W.out.apron;
   const trimRow = (rows - 1) * (1 - 0.032 * s / (yTop - yHem)), trimCol = 0.028 * s / (Math.hypot(rest[3] - rest[0], rest[4] - rest[1], rest[5] - rest[2]) || 1);
   const o: SheetOpts = {
     nu: hero ? 88 : 36, nv: hero ? 26 : 12, thick: 0.0045 * s, mat: MAT.cloth, off: pleat,
-    col: (cu, rv, out) => { const tr = rv > trimRow || cu < trimCol ? c.trim : c.col; out[0] = tr[0]; out[1] = tr[1]; out[2] = tr[2]; },
+    col: (cu, rv, out) => {
+      let tr = rv > trimRow || cu < trimCol ? c.trim : c.col;
+      // an apron's skirt is the front of this one, to a hand above the hem
+      if (ap) { const f = Math.cos(lerp(a0, a1, cu / (cols - 1))), d = rv / (rows - 1); if (f > 0.42 && d < 0.9) tr = f < 0.52 || d > 0.84 ? ap.edge : ap.col; }
+      out[0] = tr[0]; out[1] = tr[1]; out[2] = tr[2];
+    },
   };
   cloth.sheet(patch, slot, o);
   W.sheets.push({ slot, patch: sim.patches.length - 1 });

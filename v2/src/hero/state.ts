@@ -68,9 +68,11 @@ export interface HeroState {
   armed?: boolean;
   /**
    * What the right hand has in it for good, and so how it is carried: 'chopper' low at the side, up and ready when `armed`;
-   * 'long' a long gun across the body in both hands, lower and forward when `armed`. Omit for the Courier's sword.
+   * 'long' a long gun across the body in both hands, lower and forward when `armed`; 'kettle' hanging at the side and
+   * 'paddle' upright before the shoulder, which stay so through whatever else the body does. Omit for what the body was
+   * made holding (its outfit's `held`), or for the Courier's sword.
    */
-  carry?: 'chopper' | 'long';
+  carry?: 'chopper' | 'long' | 'kettle' | 'paddle';
   /** With mode 'down': seconds since it fell; `up`, the second at which it starts to get up again (omit: it stays down). */
   down?: { t: number; up?: number } | null;
   /** Wind at the body, world metres a second. */
