@@ -95,6 +95,7 @@ video{display:block;width:100%;height:auto;background:#000}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Newest first. shots: [file, alt]; tall: true for phone-shaped photos.
 const log=[
+ {when:'18 December',title:'The hero can run, jump, glide and hook',text:'A plain grey test course, with a capsule standing in for the Courier. Green blocks are just within reach and red ones just out of it. It showed that a sprinting double jump clears 15 metres, so the gaps in the city now start at 18.',shots:[['p/2026-12-18-course.jpg','Grey test course with ramps, labelled gaps, and a blue capsule as the hero']]},
  {when:'18 December',title:'The test street holds 60 fps on the iPhone',text:'WebGPU ran at 60 frames a second, twice the 30 the phone needs. The older WebGL2 path ran at 35, so it stays as a backup. The real city will be much heavier than this street.',shots:[['p/2026-12-18-spike-phone.jpg','The test street in portrait, looking up between tall walls in the rain']],tall:true}
 ];
 const steps=[
@@ -102,7 +103,8 @@ const steps=[
  ['Done','Speed test on the iPhone'],
  ['Building','The city\'s look: materials, signs, rain and light, on a corner of the arrival square'],
  ['Building','The Courier: body, coat, hat, face and movement, all made in code'],
- ['Building','Movement, camera and the hook that picks its own anchor'],
+ ['Done','Movement, camera and the hook that picks its own anchor'],
+ ['Building','Thumb controls for the phone, lifts and the monorail'],
  ['Building','The exact 3D plan of all 24 districts'],
  ['Building','Voices: a local speech model and the first test clips'],
  ['Next','The whole city in grey, with a test that you can always climb back out'],
