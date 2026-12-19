@@ -1,0 +1,52 @@
+// Who may attack. Every attack of every kind, melee, shots, smoke, marks, calls, elites and all, asks here
+// and holds one of two places from the first sign of its telegraph until its last bullet is gone. Two blows
+// are never planned for the same moment, and level 1 gets more breath between them than level 6.
+import { lerp } from '../core/rng';
+import { tellLive, type Tell } from '../combat/events';
+import { FOES, type Attack } from './data';
+import type { Foe } from './foe';
+
+export class Director {
+  readonly tells: Tell[] = [];
+  private asks: { foe: Foe; attack: Attack; wind: number }[] = [];
+  /** since when each foe has been asking: the longest wait goes first */
+  private since = new Map<Foe, number>();
+  private last = -Infinity;
+
+  /** foes attacking now */
+  get attackers(): number { return new Set(this.tells.filter(tellLive).map((t) => t.foe)).size; }
+
+  ask(foe: Foe, attack: Attack, wind: number, now: number): void {
+    this.asks.push({ foe, attack, wind });
+    if (!this.since.has(foe)) this.since.set(foe, now);
+  }
+
+  /** the first moment, no sooner than `wind` from now, that is clear of every other foe's blow */
+  clearOf(foe: Foe, wind: number, now: number): number {
+    let at = now + wind;
+    for (const t of [...this.tells].sort((a, b) => a.strikeAt - b.strikeAt)) {
+      if (t.foe === foe || t.struck || !tellLive(t)) continue;
+      const until = t.strikeAt + ((t.attack.shots ?? 1) - 1) * (t.attack.every ?? 0);
+      if (at > t.strikeAt - FOES.apart && at < until + FOES.apart) at = until + FOES.apart;
+    }
+    return at;
+  }
+
+  /** hands out the free places at the end of a tick */
+  grant(now: number, level: number, start: (foe: Foe, attack: Attack, strikeAt: number) => void): void {
+    for (let i = this.tells.length - 1; i >= 0; i--) if (!tellLive(this.tells[i])) this.tells.splice(i, 1);
+    const asks = this.asks.sort((a, b) => this.since.get(a.foe)! - this.since.get(b.foe)! || a.foe.id - b.foe.id);
+    this.asks = [];
+    for (const f of this.since.keys()) if (!asks.some((a) => a.foe === f)) this.since.delete(f);
+    const breath = lerp(FOES.breath[0], FOES.breath[1], Math.min(1, (level - 1) / 5));
+    for (const a of asks) {
+      if (this.attackers >= FOES.slots || now - this.last < breath) return;
+      const at = now + a.wind;
+      if (this.clearOf(a.foe, a.wind, now) > at + 1e-9) continue;
+      this.last = now;
+      this.since.delete(a.foe);
+      start(a.foe, a.attack, at);
+    }
+  }
+  clear(): void { this.tells.length = 0; this.asks = []; this.since.clear(); this.last = -Infinity; }
+}
