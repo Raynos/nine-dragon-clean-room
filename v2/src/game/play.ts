@@ -49,6 +49,7 @@ import { CityScenes } from './scenes';
 import { FolkView, GrowView } from './show';
 import { Stranger } from './stranger';
 import { built, START, testSave, type GameSave } from './state';
+import { WarmUp } from './warm';
 import { groundOf, districtOf, openWay } from './where';
 
 const near = (a: Vec, b: Vec): boolean => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z) < 40;
@@ -111,6 +112,7 @@ export class Play {
     const { fight } = this.game;
     this.framing = new Framing(cam, fight); this.aim = new AimHelp(cam, fight); this.kit = new Kit(fight);
     this.fightView = new FightView(scene, camera, fight, { wet: [] });
+    this.warmUp = new WarmUp(scene, () => this.fightView.stock());
     this.fightHud = new ArenaHud(fight, camera, true);
     // the real Courier, dressed city or grey
     const { view, dress, phone } = s, body = dress?.body ?? create({}, 1, phone ? 'heroPhone' : 'hero');
@@ -235,6 +237,7 @@ export class Play {
     this.hud.draw(dt);
   }
   /** behind the title: draw what play will soon need, the way the lens looks; null when that is done */
-  warm(yaw: number | null): void { this.scenes.warm = yaw; }
+  warm(yaw: number | null): void { this.scenes.warm = yaw; if (yaw === null) this.warmUp.done(); else this.warmUp.show(); }
+  private readonly warmUp: WarmUp;
   thumbs(): ThumbKit { const kit = this.kit.now(); document.body.classList.toggle('armed', kit.shown.length > 3); return kit; }
 }
