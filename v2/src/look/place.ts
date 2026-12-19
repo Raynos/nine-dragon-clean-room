@@ -259,7 +259,7 @@ export function dressInto(look: Look, input: PlaceInput, o: { seed?: number; fla
 
 const SIGN_WIDE = ['wanhinglung', 'congee', 'herbal', 'store', 'goldsmith', 'laundry', 'barber', 'clinic', 'watch', 'hardware', 'incense'];
 const SIGN_OF: Record<string, string> = { 'auntie-seven': 'teahouse', 'bounty-wall': 'bounty', 'fook-tak': 'temple', 'dragon-vein': 'no-way',
-  'west-market-gap': 'west-market', 'market-platform': 'west-market', 'night-market': 'night-market', 'goldfish-sign': 'goldfish-steps', 'the-rim': 'the-rim', 'tower-yard': 'tower-yard', 'stair-arch': 'eighteen-steps', 'steps-station': 'eighteen-steps' };
+  'west-market-gap': 'west-market', trains: 'trains', 'market-platform': 'west-market', 'night-market': 'night-market', 'goldfish-sign': 'goldfish-steps', 'the-rim': 'the-rim', 'tower-yard': 'tower-yard', 'stair-arch': 'eighteen-steps', 'steps-station': 'eighteen-steps' };
 /** The words on a board: by whose it is where the Build says, else one of the street's own, fitted to the board. */
 function signOn(look: Look, chunk: KitChunk, p: PlacePart, mark?: PlaceMark): void {
   const alongX = p.hx >= p.hz, wide = (alongX ? p.hx : p.hz) * 2, tall = p.hy * 2, deep = (alongX ? p.hz : p.hx) * 2;

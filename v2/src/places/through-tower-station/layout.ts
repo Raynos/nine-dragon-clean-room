@@ -19,7 +19,8 @@
 import type { Vec } from '../../core/hook';
 import { Rng } from '../../core/rng';
 import { Build, type Face, type P3, type Span } from '../build';
-import { DOORS, STOPS } from '../line';
+import { STOPS } from '../line';
+import { trainGaps } from '../train-gaps';
 import type { PlaceDef } from '../types';
 import { BACK, BENCH, CHESS, CLOCK, COURT, EGGS, G, HOLE, LIFE, LINE, MID, NEWS, PASS, ROAD, SHOP, SHOPS, shopOf, STREET, TEA, TOP, TOWER, YARD } from './plan';
 
@@ -254,8 +255,6 @@ function forecourt(b: Build): void {
 }
 
 // -------------------------------------------------------------------- the tower: a house with a train through it
-/** half an opening in the platform's rail, a hand wider than the door behind it */
-const GAP = 1.1;
 function tower(b: Build): void {
   const [z0, z1] = TOWER, legs: Span[] = [[12, ROAD[0]], [ROAD[1], 50]];
   // the two legs and what stands over the hole; their outer 0.7 m is the wall of homes
@@ -285,14 +284,7 @@ function tower(b: Build): void {
     const off = Math.sign(edge - MID), back = edge + off * 0.14;
     b.box('ochre', [Math.min(edge, edge + off * 0.3), Math.max(edge, edge + off * 0.3)], [LINE, LINE + 0.02], [z0, z1], { soft: true });
     for (const z of [z1 + 2.64, z0 - 2.64]) b.rail([off > 0 ? back : x[0], LINE, z], [off > 0 ? x[1] : back, LINE, z], { shade: 'red' });
-    // the edge is railed, and open where the train's doors stand: a yellow field, two red posts, and where it goes over them
-    const gaps = DOORS.map((d) => STOPS['through-tower-station'].at[2] + d);
-    [...gaps, z1 + 2.64 + GAP].forEach((g, i) => b.rail([back, LINE, i ? gaps[i - 1] + GAP : z0 - 2.64], [back, LINE, g - GAP], { shade: 'red' }));
-    for (const g of gaps) b.mark({ kind: 'train-gap', at: [back, LINE, g], yaw: off > 0 ? Math.PI / 2 : -Math.PI / 2, size: [2 * GAP, 3.9, 0.3], id: 'west-market-gap' }, () => {
-      const post = back + off * 0.06; b.box('ochre', [Math.min(edge, edge + off * 2), Math.max(edge, edge + off * 2)], [LINE, LINE + 0.022], [g - GAP, g + GAP], { soft: true });
-      for (const s of [-1, 1]) b.box('red', [post - 0.1, post + 0.1], [LINE, LINE + 3.9], [g + s * (GAP + 0.1) - 0.1, g + s * (GAP + 0.1) + 0.1]);
-      b.box('sign', [post - 0.06, post + 0.06], [LINE + 2.6, LINE + 3.85], [g - GAP, g + GAP], { soft: true });
-    });
+    trainGaps(b, { edge, off: off as 1 | -1, y: LINE, run: [z0 - 2.64, z1 + 2.64], mid: STOPS['through-tower-station'].at[2], id: 'west-market-gap' });
   }
   // four stairs along its faces, from the corners up to the landings
   for (const side of [[z1 + 0.1, z1 + 2.7], [z0 - 2.7, z0 - 0.1]] as const) {

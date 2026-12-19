@@ -76,6 +76,7 @@ export const SIGNS: SignSpec[] = [
   { id: 'no-way', text: '此路不通', gloss: 'no way through (the board on a shut gate)', style: 'paint', fg: '#f3ecd2', bg: '#a3150f' },
   // the names a quest sends a stranger to look for: the box says the same words
   { id: 'west-market', text: '西市', en: 'West Market', gloss: 'West Market (over the train, and on its platform)', style: 'paint', fg: '#f3ecd2', bg: '#12332a', font: 'kai' },
+  { id: 'trains', text: '電車', en: 'Trains', gloss: 'trains (over each place where one gets on)', style: 'paint', fg: '#f3ecd2', bg: '#12332a', font: 'kai' },
   { id: 'night-market', text: '夜市', en: 'Night Market', gloss: 'night market (at the head of the stair down to it)', style: 'paint', fg: '#f3cf62', bg: '#8a1711', font: 'kai' },
   { id: 'goldfish-steps', text: '金魚階', en: 'Goldfish Steps', gloss: 'Goldfish Steps (at the foot of them)', style: 'paint', fg: '#fff4d8', bg: '#c2470c', font: 'kai' },
   { id: 'the-rim', text: '崖邊', en: 'The Rim', gloss: 'the cliff’s edge (at the foot of its stair)', style: 'paint', fg: '#f3cf62', bg: '#7a160c', font: 'kai' },

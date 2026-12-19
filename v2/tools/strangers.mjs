@@ -47,7 +47,7 @@ const walks = (id, from) => `(() => {
           since += l; gone += l;
         }
         // (and always where the platform is reached: which of its edges is the door?)
-        if (l.do === 'ride' && pts.length > 2) { const k = pts.length - 2, p = pts[k]; if (flat(stops.at(-1).p, p) > 2) stops.push({ p, face: to(pts[k - 1], p), go: to(p, pts[k + 1]) }); }
+        if (l.do === 'ride' && pts.length > 2) { const k = pts.length - 2, p = pts[k]; if (flat(stops.at(-1).p, p) > 2 && flat(p, pts[k + 1]) > SHORT) stops.push({ p, face: to(pts[k - 1], p), go: to(p, pts[k + 1]) }); }
         out.push({ n, text: s.text, heard, len, stops }); face = dir;
       }
     }

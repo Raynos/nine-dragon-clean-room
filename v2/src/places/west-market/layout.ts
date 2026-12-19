@@ -10,6 +10,7 @@
 //            S  a low row, and the sun over it
 import { Build, type Face, type P3, type Shade, type Span } from '../build';
 import { EDGE, LINE, STOPS } from '../line';
+import { trainGaps } from '../train-gaps';
 import type { PlaceDef } from '../types';
 import { ARCADE, ARCADE_LONG, AWNINGS, BAYS, BOOTHS, BOX, CARTS, COOKS, down, F, FISH, GROVES, HEART, LIFE, perches, POND, RAMP, rampAt, ROUNDS, SHED, SHOPS, SIGN, SOUTH, spots, STALLS, STEPS, T, TABLES, TAILORS, TERRACE, VEIN_GATE, VEIN_STAIR, WELL, YARD, YEE } from './plan';
 
@@ -182,6 +183,8 @@ function terrace(b: Build): void {
   // rails: round it all but the two ways up and the platform's edge
   const r = { shade: 'red' } as const;
   b.rail([w + 0.06, T, z0], [w + 0.06, T, 18], r); b.rail([strip + 0.06, T, z1], [strip + 0.06, T, q0], r); b.rail([quietX + 0.06, T, q0], [quietX + 0.06, T, q1], r); b.rail([quietX, T, q0 + 0.06], [strip, T, q0 + 0.06], r); b.rail([quietX, T, q1 - 0.06], [edge, T, q1 - 0.06], r);
+  trainGaps(b, { edge, off: -1, y: T, run: [22.2, 50.5], mid: STOPS['west-market'].at[2], id: 'trains' });
+  b.rail([edge - 0.5, T, 13], [edge - 0.5, T, 22.2], r); // (further in: the cars swing out as they leave the bend)
   for (const [p, q] of [[z0, 13], [50.5, q1]]) b.rail([edge - 0.3, T, p], [edge - 0.3, T, q], r); // (in from the edge: the train's corner comes by)
   // the platform: a line along its edge, a roof on posts, its name
   b.box('ochre', [edge - 0.5, edge - 0.2], [T, T + 0.02], [13, 50.5], { soft: true }); b.box('metal', [edge - 4, edge + 0.4], [T + 4, T + 4.2], [20, 46]); for (const z of [21, 29, 37, 45]) { b.box('red', [edge - 3.8, edge - 3.5], [T, T + 4], [z - 0.15, z + 0.15]); b.drum('glow', edge - 2, [T + 3.2, T + 3.8], z, 0.24, { soft: true }); }
