@@ -275,9 +275,11 @@ function tower(b: Build): void {
   // the platform hall: a platform each side of the line, 6 m up; the road goes on under them to the back court
   for (const [x, edge] of [[[ROAD[0], MID - 1.7], MID - 1.7], [[MID + 1.7, ROAD[1]], MID + 1.7]] as const) {
     b.box('slab', x, [LINE - 0.5, LINE], [z0 - 2.7, z1 + 2.7]);
-    b.box('ochre', [edge - 0.15, edge + 0.15], [LINE, LINE + 0.02], [z0, z1], { soft: true });
+    // (the train is 3 m wide: nothing of the platform is nearer than 1.7 m to the middle of the line, and its rails stand 1.8 m off)
+    const off = Math.sign(edge - MID), back = edge + off * 0.14;
+    b.box('ochre', [Math.min(edge, edge + off * 0.3), Math.max(edge, edge + off * 0.3)], [LINE, LINE + 0.02], [z0, z1], { soft: true });
     // (the landings before and behind the tower have a rail; the platform's own edge has none)
-    for (const [z, out] of [[z1 + 2.64, z1], [z0 - 2.64, z0]] as const) { b.rail([x[0], LINE, z], [x[1], LINE, z]); b.rail([edge - Math.sign(edge - MID) * 0.06, LINE, z], [edge - Math.sign(edge - MID) * 0.06, LINE, out]); }
+    for (const [z, out] of [[z1 + 2.64, z1], [z0 - 2.64, z0]] as const) { b.rail([off > 0 ? back : x[0], LINE, z], [off > 0 ? x[1] : back, LINE, z]); b.rail([back, LINE, z], [back, LINE, out]); }
   }
   // four stairs along its faces, from the corners up to the landings
   for (const side of [[z1 + 0.1, z1 + 2.7], [z0 - 2.7, z0 - 0.1]] as const) {
