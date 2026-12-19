@@ -56,4 +56,13 @@ describe('the street in the game', () => {
     expect(of({}).some((f) => f.listen || f.speak)).toBe(false);
     expect(of({ box: { who: her, now: null } }).some((f) => f.listen || f.speak)).toBe(false);
   });
+  it('something overhead that has stopped everybody: whoever stands still within sight turns to it and stares, and who walks walks on', () => {
+    const sight = { x: 200, y: 40, z: 30 }, all = cast(story(), hero, teller, 0, sight), not = all.filter((f) => !f.stare).map((f) => f.key);
+    // (one is 197 m off, one walks)
+    expect(not).toEqual([PEOPLE[2].id, PEOPLE[3].id]);
+    const one = all.find((f) => f.key === PEOPLE[4].id)!;
+    expect(one.look).toEqual(sight);
+    expect(one.facing).toBeCloseTo(Math.atan2(-4, 30), 5);
+    expect(cast(story(), hero, teller).some((f) => f.stare)).toBe(false);
+  });
 });

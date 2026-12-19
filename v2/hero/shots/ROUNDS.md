@@ -873,3 +873,79 @@ What still looks wrong:
   head and chest go.
 - Siu Ling's open mouth in the first scene shows the yellow of her
   hood through it at 9.5 s: the mouth has no inside. Next.
+
+## Loop round 10, part 3: the last two scenes (2026-12-19)
+
+Both shot in the game for the first time, 402x874 phone tier, from a
+test save (`?quest=`), the hero put beside Ma and at the rail by
+script. Pictures in r10/: game-ma (the talk with Ma and "Hold the
+line", every 1.3 s), game-lift-phone and game-lift-wide (the lift
+sticking, phone and 1280x720), side-stare (the viewer). Clips in the
+cache folder: q7b.mp4, q8b.mp4, q8w.mp4. No sound in them.
+
+What they are: neither is a played scene. Both are the quest's lines
+in the talk box under the game's own camera ("nobody plays it yet", in
+game.ts). So what the first scene has, shots, marks, acting written to
+the lines, they have not.
+
+"Hold the line" (Ma), before this round: two people standing 1.8 m
+apart in the dark of the gauge yard. Ma cycled the six small clip
+gestures; the Courier did not look at her and did not move. Her lines
+say he holds the top of a plumb line, she watches the brass swing, and
+lays a hand flat on the crack. None of that is seen: no line, no bob,
+no wall.
+
+"Look up" (the lift), before: the camera looks past the Courier's back
+at the lift 25 m off and about 15 degrees up. Auntie Seven speaks from
+40 m away, out of the picture; Ma is a loudspeaker; Pang stands 3 m to
+the side, out of the phone's frame, facing along the rail. One man of
+the street stops at the rail with his head turned, another walks
+through the picture. No face is seen at any time: everybody has their
+back to the camera.
+
+What changed:
+
+- A body can stare up at something: `stare` in HeroState, with
+  `lookAt`. Head and chest go back until they see it (the neck alone
+  gives 26 degrees), the mouth falls open and the brows go up, and by
+  chance a hand shades the eyes, points at it, covers the mouth, both
+  hands go to the head, or they only stand. A new way each time.
+- The town's cast takes a `sight`: the quest's people who stand within
+  160 m of it turn to it (slower than other turns) and stare. The
+  page hands it the lift while the scene is on. Pang now turns to the
+  lift and shades his eyes: seen at 1280x720, out of frame on a phone.
+- The Courier looks at the lift in that scene (he looked straight
+  ahead), and in a scene told in the box he looks at whoever speaks
+  near him and listens: with Ma he nods, puts a hand on a hip, his
+  hands behind his back.
+- Hands behind the back were two forearms sticking out past the hip,
+  seen in this talk: they now lie on the small of the back.
+
+Asked of the town lane (a673e95b), and agreed: for a long notice (the
+lift's is 45 s) the street's people stop one after the other, turn to
+it and get `stare`. Until that is in, the reviewer's fault 11 stands:
+the two people of the street still walk through the picture.
+
+Polish checks: none passes for these two scenes yet. "In a talk the
+speaker's face is clear" fails in the lift scene (no speaker is in the
+picture). "Four gestures a talk, eyes on you" passes for Ma's talk,
+not for the lift.
+
+Scores for these two scenes alone: people 6, animation and acting 4
+(was 3), staging and camera 3, light 5 (the gauge yard is the
+undercity, dark on purpose; Ma's pale coat carries it), background 7.
+
+What still looks wrong, most important first:
+
+- Neither scene is staged. Ma's needs the line in the Courier's hand,
+  the bob swinging and settling, her eyes on it and then on the wall,
+  her hand on the crack: a played scene of four or five shots, with a
+  prop. The lift's needs one shot of faces: Seven, Pang and a few of
+  the street from in front, looking up, before the camera goes to the
+  lift. Both are written in docs/v2/CUTSCENES.md as scenes 3 and 4.
+- Seven speaks the scene's first line from 40 m off.
+- After the last line everybody turns back to what they were doing,
+  though the lift still hangs there.
+- On a phone Pang is out of the frame.
+- The Courier keeps his hat and does not shade his eyes or point: he
+  only looks.
