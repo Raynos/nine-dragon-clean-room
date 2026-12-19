@@ -26,8 +26,8 @@ export const STREET = { x: [-160, -136], z: [-20, -8], lid: 208, roof: 191.8, mi
 export const VEIN = { r: 3.6, y: 196, z: -26, x: [-175, -117], up: [-175, -11], top: 199.9, side: [-29.8, -22] } as const;
 /** the stage under the Dial */
 export const STAGE = { x: [-133, -117], z: [-29.8, -20.6] } as const satisfies Record<string, Span>;
-/** Ma's scaffold: three planks, a jump from each to the next, from the stage down to the yard */
-export const SCAFFOLD = { z: [-27.6, -22.4], x: [-117, -113.8, -110.6, -107.4], step: 3.22 } as const;
+/** Ma's scaffold: three planks, a jump from each to the next, from the stage down to the yard, and 3 m of floor to land on before the wall */
+export const SCAFFOLD = { z: [-27.6, -22.4], x: [-117, -114.4, -111.8, -109.2], step: 3.22 } as const;
 /** the Well: its shaft is the Market's (west-market/plan.ts WELL); under 206 m it is wider to the north, where the Vein comes in */
 export const WELL = { x: [-190, -160], z: [-20, 10], north: -30, hall: 206 } as const;
 /** the stair round it: four flights and a tunnel, all one slope */

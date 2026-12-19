@@ -8,7 +8,7 @@ import { Physics } from '../../src/core/physics';
 import { Place } from '../../src/core/place';
 import type { P3 } from '../../src/places/build';
 import { place } from '../../src/places/dragon-vein/layout';
-import { CORNERS, DOES, F, FOOT_AT, INNER, LIFE, MARKET, OUT, PIPE_JOIN, spots, STEAM, STREET, TUNNEL, VEIN, WELL, YARD } from '../../src/places/dragon-vein/plan';
+import { CORNERS, DOES, F, FOOT_AT, INNER, LIFE, MARKET, OUT, PIPE_JOIN, spots, SCAFFOLD, STAGE, STEAM, STREET, TUNNEL, VEIN, WELL, YARD } from '../../src/places/dragon-vein/plan';
 import { place as taiping } from '../../src/places/taiping-ward/layout';
 import { VEIN_JOIN } from '../../src/places/taiping-ward/plan';
 import { place as market } from '../../src/places/west-market/layout';
@@ -77,8 +77,16 @@ describe('Dragon Vein, under the hero', () => {
   it('holds whoever runs at its rails: nobody falls off, nobody is shut in', async () => { expect(await runAtWalls(city, nav, place, HEART)).toEqual([]); }, 120_000);
   it('lets whoever hooks up come down again', () => { expect(noWayDown(nav, place, HEART)).toEqual([]); });
   it('drops from the Dial to the yard by three planks, each a jump back up', async () => {
-    const bot = new Bot(new Place(await Physics.create(), city.geo), V([-119, VEIN.top, -25])), h = bot.hero; bot.stick(1, 0); let least = h.pos.y; for (let i = 0; i < 60 * 4; i++) { bot.tick(); least = Math.min(least, h.pos.y); }
-    bot.stick(0, 0); bot.run(0.5); expect(h.pos.y).toBeLessThan(F + 1.5); expect(nav.path(nav.nearest(h.pos, 1.5)!, nav.nearest(V(HEART), 1.5)!)).toBeTruthy();
+    const bot = new Bot(new Place(await Physics.create(), city.geo), V([-119, VEIN.top, -25])), h = bot.hero, was = (): string => [h.pos.x, h.pos.y, h.pos.z].map((v) => v.toFixed(1)).join(' ');
+    bot.stick(1, 0); const x = SCAFFOLD.x[3] + 0.4, off = bot.run(4, () => h.pos.x > x); bot.stick(0, 0); bot.run(1.5);
+    expect(off, was()).toBe(true); expect(Math.abs(h.pos.y - F), was()).toBeLessThan(0.3); expect(nav.path(nav.nearest(h.pos, 1.5)!, nav.nearest(V(HEART), 1.5)!)).toBeTruthy();
+    // and back up: under each plank's open side, two jumps and a push, as a player does it
+    for (const k of [2, 1, 0, -1]) {
+      const y = VEIN.top - SCAFFOLD.step * (k + 1), to = k < 0 ? STAGE.x[1] - 1 : (SCAFFOLD.x[k] + SCAFFOLD.x[k + 1]) / 2;
+      const edge = k < 0 ? STAGE.x[1] : SCAFFOLD.x[k + 1]!; bot.stick(-0.4, 0); bot.run(2, () => h.pos.x < edge + 1); bot.stick(0, 0); bot.run(0.2);
+      bot.pad.press('jump'); bot.run(0.3); bot.pad.release('jump'); bot.run(0.05); bot.pad.press('jump'); bot.run(0.2); bot.stick(-1, 0); bot.run(0.1); bot.pad.release('jump'); bot.run(1.2, () => h.pos.x < to); bot.stick(0, 0); bot.run(1);
+      expect(Math.abs(h.pos.y - y), `plank ${k}: ${was()}`).toBeLessThan(0.3);
+    }
   });
   it('is climbed with the hook: from Chow to the top of the pipe, from the street to the houses’ roof, and from the yard back up to the Dial', async () => {
     const bot = new Bot(new Place(await Physics.create(), city.geo), V(at('pipe-foot'))), h = bot.hero, rings = place.build().anchors, bad: string[] = [];
