@@ -24,6 +24,8 @@ export interface DenPlan {
   wide?: number;
   /** nobody is there until a quest sends them (CityDens.need), and cleared once it stays so */
   quest?: boolean;
+  /** nobody is there before this quest is done: they stand on the road to it, and came with what it tells */
+  after?: string;
   /** people live here, and the foes only come by: the street keeps its places (town/ground.ts) */
   passing?: boolean;
 }
@@ -48,8 +50,8 @@ export const DENS: readonly DenPlan[] = [
   // Eighteen Steps: the Visors and their hammers
   sent('eighteen-steps:heart', 'The long landing', 3, ['visor_blade', 'visor_blade', 'visor_gunner']),
   den('eighteen-steps:back-stair', 'The back steps', 3, ['cleaver_boy', 'cleaver_boy', 'red_pole']),
-  den('eighteen-steps:dye-works', 'The dye vats', 3, ['visor_blade', 'visor_blade'], ['visor_gunner', 'lookout']),
-  den('eighteen-steps:stair-top', 'The top of the stairs', 4, ['visor_blade', 'visor_blade', 'visor_gunner'], ['lookout']),
+  { ...den('eighteen-steps:dye-works', 'The dye vats', 3, ['visor_blade', 'visor_blade'], ['visor_gunner', 'lookout']), after: 'the-nineteenth-step' },
+  { ...den('eighteen-steps:stair-top', 'The top of the stairs', 4, ['visor_blade', 'visor_blade', 'visor_gunner'], ['lookout']), after: 'the-nineteenth-step' },
   // Taiping Ward: Painted Faces by day, jiangshi where it drips
   sent('taiping-ward:heart', 'Mr. Ho’s noodle court', 4, ['painted_knife', 'painted_knife', 'rope_dart', 'lantern_smoker']),
   den('taiping-ward:cut-through', 'The through alley', 4, ['hopper', 'hopper'], undefined, 6),
@@ -138,7 +140,7 @@ export class CityDens {
   private readonly navs = new Map<DistrictId, CityNav>();
   private todo = DENS.filter((d) => !d.quest && known(d.at)).map((d) => ({ d, at: pointOf(d.at) }));
   /** `all`: the nav of a hand-built city, which has no Columns */
-  constructor(private readonly fight: Fight, private readonly cols: Columns | null, private readonly all: Nav) {}
+  constructor(private readonly fight: Fight, private readonly cols: Columns | null, private readonly all: Nav, /** is this quest done? */ private readonly done: (quest: string) => boolean = () => true) {}
   nav(id: DistrictId): Nav {
     if (!this.cols) return this.all;
     let n = this.navs.get(id);
@@ -146,7 +148,7 @@ export class CityDens {
     return n;
   }
   tick(): void {
-    const h = this.fight.hero.pos, i = this.todo.findIndex(({ at }) => Math.hypot(at.x - h.x, at.y - h.y, at.z - h.z) < NEAR);
+    const h = this.fight.hero.pos, i = this.todo.findIndex(({ d, at }) => Math.hypot(at.x - h.x, at.y - h.y, at.z - h.z) < NEAR && (!d.after || this.done(d.after)));
     if (i >= 0) this.put(this.todo.splice(i, 1)[0].d);
   }
   private put(d: DenPlan, near = false): void { this.fight.dens.add(settle(d, this.nav(districtOf(d.at)), this.cols, near)); }

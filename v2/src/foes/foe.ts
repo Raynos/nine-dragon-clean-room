@@ -214,7 +214,8 @@ export class Foe {
     if (!this.awake || f.fighter.down) return;
     this.turn(h, FOES.turn);
     const dy = this.pos.y - h.y, d = flat(this.pos, h);
-    if (d < 3 && Math.abs(dy) < 1.5) { this.perched = false; return this.enter('fight'); }
+    // (beside the hero but with a wall or a gap between: down there it could only stand and look)
+    if (d < 3 && Math.abs(dy) < 1.5 && this.nav.lineClear(this.pos, f.heroGround)) { this.perched = false; return this.enter('fight'); }
     if (this.giveUp()) return;
     if (this.drop()) {
       const a = this.kind.attacks.find((x) => x.id === 'drop')!;

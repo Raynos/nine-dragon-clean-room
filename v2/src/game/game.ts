@@ -137,7 +137,7 @@ export class Game {
     const { phys } = s.place, ready = (p: Vec): boolean => phys.hasCell(cellOf(p.x, p.y, p.z)) && phys.hasCell(cellOf(p.x, Math.max(0, p.y - 2), p.z));
     this.fight = new Fight({ place: s.place, hero: s.hero, nav: this.nav, level: this.progress.save.level, tier: this.tier(), seed: s.seed ?? 'city', ready, moved: () => this.moved() });
     this.fight.fighter.grow(this.progress.save.level, this.tier(), this.progress.save.lining * LINING);
-    this.dens = new CityDens(this.fight, cols, this.nav);
+    this.dens = new CityDens(this.fight, cols, this.nav, (q) => this.log.isDone(q));
     this.folk = new Folk(this.log, this.nav);
     this.moments = new Moments(this); this.passing = new Passing(this, this.rides);
     this.fight.on((e) => this.fought(e));

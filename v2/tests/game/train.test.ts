@@ -79,3 +79,20 @@ describe.each([
     expect(downs, all).toBeLessThan(2);
   }, 120_000);
 });
+
+describe('the stair below the train', () => {
+  it('is free of Visors until the quest has brought them; then nobody up in the garden comes down where he can only stand and look', async () => {
+    await beginSunny(1);
+    for (const [quest, there] of [['the-nineteenth-step', false], ['weighing-the-kitchen', true]] as const) {
+      const s = await beginSunny(1, { save: testSave(quest)! }), g = s.game, calm = { move: { x: 0, y: 0 }, isHeld: () => false, heldFor: () => 0, consume: () => false, peek: () => false } as never;
+      s.hero.teleport({ x: -42, y: 251.8, z: 214 });
+      const up = new Set<string>();
+      for (let k = 0; k < 25 / M.tick; k++) {
+        g.fight.fighter.hp = 100; g.tick(calm, s.bot.look);
+        for (const f of g.fight.foes) if (f.alive && f.pos.y > 251.5 && f.pos.x < -47 && !f.perched && f.grounded) up.add(`${f.kind.id} ${f.st}`);
+      }
+      expect(g.fight.foes.some((f) => f.den?.startsWith('eighteen-steps:')), quest).toBe(there);
+      expect([...up]).toEqual([]);
+    }
+  }, 90_000);
+});
