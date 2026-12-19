@@ -52,7 +52,7 @@ export const WARM = { x: [-155, -143], z: [-8, 1] } as const satisfies Record<st
 
 /** where each part of the story stands (quests/places.ts) */
 export const spots: Record<string, P3> = {
-  'dragon-vein:way-in': [-115.4, F, -0.6], 'dragon-vein:wheel-first': [-139.6, F, -18.4], 'dragon-vein:main-street': [-148, F, -14], 'dragon-vein:wheel-second': [-170, F, -11],
+  'dragon-vein:way-in': [-115.4, F, -0.6], 'dragon-vein:wheel-first': [-139.6, F, -18.4], 'dragon-vein:main-street': [-148, F, -14], 'dragon-vein:wheel-second': [-169.4, F, -10.4],
   'dragon-vein:pipe-foot': [-157, F, -17.6], 'dragon-vein:pipe-way': [-150, VEIN.top, -26], 'dragon-vein:pipe-top': [-125, VEIN.top, -24.4], 'dragon-vein:heart': [-125, F, -18.4],
   'dragon-vein:ledge': [-149, F, -3.6], 'dragon-vein:condensers': [-166.6, F, 1.4], 'dragon-vein:bath': [-102, F, -13], 'dragon-vein:bath-wheel': [-133, F, -0.4],
 };
