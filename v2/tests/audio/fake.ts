@@ -113,6 +113,10 @@ class FakeConvolver extends FakeNode {
   buffer: FakeBuffer | null = null;
   normalize = true;
 }
+class FakeShaper extends FakeNode {
+  curve: Float32Array | null = null;
+  oversample = 'none';
+}
 class FakeComp extends FakeNode {
   threshold = new FakeParam(-24);
   knee = new FakeParam(30);
@@ -177,6 +181,9 @@ export class FakeCtx {
   }
   createConvolver() {
     return new FakeConvolver(this);
+  }
+  createWaveShaper() {
+    return new FakeShaper(this);
   }
   createDynamicsCompressor() {
     return new FakeComp(this);

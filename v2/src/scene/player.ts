@@ -388,7 +388,7 @@ export class ScenePlayer {
   speaking(): Speaking[] {
     return this.runs.flatMap((run) => {
       const live = this.live(run);
-      return run.score.lines.filter((l) => l.t <= run.t && run.t < l.end).map((l) => ({ key: `${run.data.id}/${l.id}`, buf: this.w.shelf?.get(l.key)?.buf ?? null, t: run.t - l.t, at: run.score.point(`${l.who}:eyes`, run.t, live), main: l.line.kind === 'story' }));
+      return run.score.lines.filter((l) => l.t <= run.t && run.t < l.end).map((l) => ({ key: `${run.data.id}/${l.id}`, buf: this.w.shelf?.get(l.key)?.buf ?? null, t: run.t - l.t, at: run.score.point(`${l.who}:eyes`, run.t, live), main: l.line.kind === 'story', through: l.line.through, breaks: l.line.breaks }));
     });
   }
   /** the same, for the subtitles */
