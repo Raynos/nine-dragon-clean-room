@@ -14,7 +14,9 @@ import type { FacePose } from '../hero/anim/face';
 import { GANG, type GangKind, type GangRole } from '../hero/gang';
 import { create, type Hero } from '../hero/hero';
 import { headsUrl } from '../heads/urls';
-import type { HeroActionName, HeroState } from '../hero/state';
+import { BLOW } from '../hero/anim/animator';
+import { finisherOf, setPiece } from '../hero/anim/clips';
+import type { FallWay, HeroActionName, HeroState } from '../hero/state';
 import { Shapes, Shared } from '../town/shared';
 import { headOf, type Made, type Order } from '../town/tailor';
 import { Lending } from './lend';
@@ -66,11 +68,23 @@ const CLIP_OF: Partial<Record<GangKind, Record<string, HeroActionName>>> = {
   // (his lantern is lifted and swung by the carry itself, whatever the other hand does: hero/state.ts, `carry`)
   lantern_smoker: { lantern: 'halt', swing: 'shove' }, red_mask: { sweep: 'club', shaft: 'shove', cleave: 'cleave', vault: 'cleave' },
 };
-const AXIS = new THREE.Vector3();
 /** what somebody's own lights do when he is dead (Hero.neon: under 0 they go out) */
 const OUT = -0.3;
 
 /** what the fight view tells a body each frame, besides the foe itself */
+/**
+ * Where each of the hero's blows comes from and lands, as his body plays them (game/courier.ts, SWING): `side`, round from
+ * his right (1) or his left (-1) or straight in; `high`, the head (1), the body, the legs (-1); `down`, it drives whoever
+ * it kills to his knees. Anything not here is straight in, at the body.
+ */
+const CUTS: Record<string, { side: number; high: number; down?: boolean }> = {
+  cut: { side: 0.9, high: 0.6 }, 'back cut': { side: -0.9, high: 0 }, thrust: { side: 0, high: 1, down: true }, 'draw cut': { side: 0, high: 1, down: true },
+  left: { side: 0.9, high: 0.6 }, right: { side: -0.9, high: 0 }, 'left again': { side: 0.9, high: 0.6 }, scissor: { side: 0, high: 1, down: true }, 'slip cut': { side: 0, high: -0.8 },
+  counter: { side: -0.9, high: 0.7 },
+}, PLAIN = { side: 0, high: 0.2 };
+/** how long a finished foe keeps the last of that clip on him as he begins to fall (s): the fall takes him from it, not from standing */
+const KEEPS = 0.18;
+
 export interface Shown { /** fight seconds */ now: number; /** 0..1: struck this long ago, fading */ flash: number; flashColor: THREE.Color; flashStrength: number; hero: Vec; eye: Vec; frame: number; seen: boolean }
 
 export class FoeBody {
@@ -80,6 +94,12 @@ export class FoeBody {
   lain = -1;
   /** frames since it was handed over, and seconds since it last moved */
   private age = 0; private due = 0;
+  /** the last blow that landed on him (the foe's own record of it, and what the body is given); how he falls if it fells him */
+  private last: Foe['struck'] = null;
+  private readonly blow = { from: 0, t: 9, power: 1, high: 0 };
+  private way: FallWay = 'back';
+  /** the fight's clock last frame; a finisher was being done to him last frame, and how long he had been dead when it let go; how long he has been down */
+  private was = -1; private held = false; private rose = 0; private fell = 1.2;
   private readonly shapes: Shapes | null;
   private readonly look: Vec = { x: 0, y: 0, z: 0 };
   private readonly aim: Vec = { x: 0, y: 0, z: 0 };
@@ -91,12 +111,31 @@ export class FoeBody {
     this.fights = !!hero.anim.carry;
     this.st.carry = hero.anim.carry ?? undefined;
   }
-  give(f: Foe): void { this.foe = f; this.lain = -1; this.age = 0; this.due = 0; this.hero.group.scale.setScalar(f.rare ? 1.08 : 1); this.hero.lit.setRGB(0, 0, 0); this.hero.neon.value = 0; this.hero.fade(0); this.hero.group.visible = false; }
+  give(f: Foe): void { this.foe = f; this.lain = -1; this.age = 0; this.due = 0; this.last = f.struck; this.blow.t = 9; this.way = 'back'; this.held = false; this.rose = 0; this.fell = 1.2; this.hero.group.scale.setScalar(f.rare ? 1.08 : 1); this.hero.lit.setRGB(0, 0, 0); this.hero.neon.value = 0; this.hero.fade(0); this.hero.group.visible = false; }
   free(): void { this.foe = null; this.lain = -1; this.hero.group.visible = false; }
 
+  /** a blow of the hero's has landed on him (the foe's `struck`): which of his moves it was says the side it came round from and how high */
+  private hitBy(f: Foe, move: string): void {
+    const b = this.blow, c = CUTS[move] ?? PLAIN, { x, z, hard } = f.struck!;
+    // (it went (x, z); a cut comes round from the striker's right or left, and his right is (-z, x) seen from here)
+    const sx = -x - c.side * z, sz = -z + c.side * x, cf = Math.cos(f.facing), sf = Math.sin(f.facing);
+    b.from = Math.atan2(sx, sz); b.t = 0; b.high = c.high; b.power = hard ? 1.15 : 0.8;
+    // in his own frame: from in front of him, from his left
+    const l = Math.hypot(sx, sz) || 1, front = (sx * sf + sz * cf) / l, left = (sx * cf - sz * sf) / l;
+    this.way = c.down ? 'knee' : front > 0.55 ? 'back' : front < -0.55 ? 'front' : left > 0 ? 'right' : 'left';
+  }
   /** once a frame, for a foe the fight still has */
   show(f: Foe, dt: number, s: Shown): void {
-    const { st, hero } = this, act = f.act, lying = f.st === 'down' || f.st === 'fallen' || f.st === 'dead', hit = f.struck && f.st !== 'down' && f.st !== 'fallen' ? Math.max(0, 1 - (s.now - f.struck.at) / FOES.flinch) : 0, busy = f.st === 'attack' || f.st === 'stagger' || f.st === 'broken' || hit > 0;
+    const { st, hero } = this, act = f.act, mine = f.fight.fighter.act, fin = mine?.kill === f ? mine : null, dead = f.st === 'dead', thrown = f.st === 'air';
+    // (a finisher holds him up while it is done; he falls when it lets go of him)
+    if (this.held && !fin) this.rose = dead ? f.stT : 0;
+    this.held = !!fin;
+    const lying = (f.st === 'down' || f.st === 'fallen' || dead) && !fin;
+    // a blow has landed: he goes with it, and if it fells him he falls away from it. Its clock is the picture's own: while the
+    // fight holds its breath on a hit he is held at the furthest of it
+    if (f.struck !== this.last) { this.last = f.struck; if (f.struck && !fin) this.hitBy(f, mine?.move.id ?? ''); }
+    this.blow.t = s.now === this.was ? Math.min(this.blow.t + dt, Math.max(this.blow.t, BLOW.peak + BLOW.hold * 0.5)) : this.blow.t + dt; this.was = s.now;
+    const hit = this.blow.t < BLOW.dur && f.st !== 'down' && f.st !== 'fallen' && !fin, busy = f.st === 'attack' || f.st === 'stagger' || f.st === 'broken' || hit || thrown || !!fin;
     const far = Math.hypot(f.pos.x - s.eye.x, f.pos.y - s.eye.y, f.pos.z - s.eye.z), every = !s.seen ? 8 : busy || lying || far < HALF ? 1 : far < QUARTER ? 2 : 4;
     hero.group.visible = s.seen && this.age > 1;
     // the light is the fight's, and is never a frame late
@@ -114,17 +153,31 @@ export class FoeBody {
     // (a blow's step in is the clip's own; a body that is hit or lies does not walk)
     const walks = !lying && !busy;
     st.vel.x = walks ? f.vel.x : 0; st.vel.z = walks ? f.vel.z : 0; st.vel.y = f.grounded ? 0 : f.vel.y;
-    st.grounded = f.grounded || lying;
-    st.mode = lying ? 'down' : 'move';
-    st.down = lying ? { t: f.stT, up: f.st === 'down' ? FOES.down - 0.55 : f.st === 'fallen' ? FOES.risesAfter - 0.55 : undefined } : null;
+    st.grounded = (f.grounded && !thrown) || lying;
+    // (thrown, he flies as he is thrown, and lands the way he flew: on his face if it was forward)
+    if (thrown) this.way = f.vel.x * Math.sin(f.facing) + f.vel.z * Math.cos(f.facing) > 0 ? 'front' : 'back';
+    st.mode = lying || thrown ? 'down' : 'move';
+    // (somebody who gets up again does not go by the knee: that is for the dead)
+    const way: FallWay = this.way === 'knee' && !dead ? 'back' : this.way, downT = dead ? f.stT - this.rose : f.stT;
+    st.down = thrown ? { t: 0, way } : lying ? { t: downT, up: f.st === 'down' ? FOES.down - 0.55 : f.st === 'fallen' ? FOES.risesAfter - 0.55 : undefined, way } : null;
+    if (dead) this.fell = downT;
+    st.blow = hit ? this.blow : null;
     st.armed = f.awake && !lying && !f.broken && this.fights;
     st.lookAt = f.gaping ? Object.assign(this.look, f.gaping.at) : f.awake && !lying ? Object.assign(this.look, { x: s.hero.x, y: s.hero.y + 1.5, z: s.hero.z }) : null;
     st.action = null; st.hookTarget = null;
     let face: FacePose | null = f.awake ? FACES.fight : null;
-    if (lying) face = f.st === 'dead' ? FACES.dead : FACES.down;
+    if (fin) {
+      // a finisher is done to him: his half of it, on the hero's clip's clock
+      const k = finisherOf(f.id);
+      st.action = { name: k.foe, t: setPiece(k.hero, fin.t, fin.move.wind, fin.move.end) }; st.lookAt = null; this.way = k.way; face = fin.t < fin.move.wind ? FACES.hurt : FACES.dead;
+    } else if (lying) {
+      face = dead ? FACES.dead : FACES.down;
+      // (finished, he begins to fall with the last of that clip still on him)
+      if (dead && this.rose > 0 && downT < KEEPS) { const k = finisherOf(f.id); st.action = { name: k.foe, t: setPiece(k.hero, 9, 1, 2) }; }
+    }
     else if (f.st === 'stagger') { st.action = { name: 'stagger', t: Math.min(0.999, f.stT / FOES.stagger) }; face = FACES.hurt; }
-    // (broken: bent over, and swaying there)
-    else if (f.broken) { st.action = { name: 'stagger', t: 0.42 + 0.1 * Math.sin(f.stT * 3.1) }; st.lookAt = null; face = FACES.hurt; }
+    // (broken: thrown open, and it stays open, for as long as the fight has him so)
+    else if (f.broken) { st.action = { name: 'broken', t: Math.min(0.88, f.stT / FOES.broken[f.rank]) }; st.lookAt = null; face = FACES.hurt; }
     else if (act) {
       const a = act.a, name = CLIP_OF[this.kind]?.[a.id] ?? CLIP[a.id] ?? (a.strike === 'shot' ? 'aim' : this.kind === 'toll_shooter' || this.kind === 'visor_gunner' ? 'club' : this.kind === 'cleaver_boy' ? 'chop' : this.kind === 'visor_blade' ? 'sweep' : 'shove');
       // (the clip's clock: hero/state.ts)
@@ -133,11 +186,9 @@ export class FoeBody {
       st.hookTarget = to ? Object.assign(this.aim, to) : Object.assign(this.aim, { x: s.hero.x, y: s.hero.y + 1.2, z: s.hero.z });
       face = !act.tell.struck ? FACES.wind : act.t < 0.3 ? FACES.blow : FACES.spent;
     }
-    if (hit > 0 && !act) face = FACES.hurt;
+    if (hit && !act && !lying) face = FACES.hurt;
     st.face = face;
     hero.update(Math.min(0.1, this.due), st);
-    // the blow goes through the whole body, the way the blade went, and it comes back
-    if (hit > 0) { const { x, z, hard } = f.struck!, k = hit * hit * (hard ? 1.7 : 1); hero.group.rotateOnWorldAxis(AXIS.set(z, 0, -x), 0.2 * k); hero.group.position.x += x * 0.07 * k; hero.group.position.z += z * 0.07 * k; }
     if (far < 16) this.shapes?.apply();
     this.due = 0;
   }
@@ -146,7 +197,7 @@ export class FoeBody {
     const { st, hero } = this;
     this.lain += dt;
     if (this.lain > LIES + GOES) return false;
-    st.mode = 'down'; st.down = { t: 1.2 + this.lain }; st.action = null; st.face = FACES.dead; st.armed = false; st.lookAt = null; st.vel.x = st.vel.y = st.vel.z = 0;
+    st.mode = 'down'; st.down = { t: this.fell + this.lain, way: this.way }; st.blow = null; st.action = null; st.face = FACES.dead; st.armed = false; st.lookAt = null; st.vel.x = st.vel.y = st.vel.z = 0;
     hero.lit.setRGB(0, 0, 0); hero.neon.value = OUT;
     hero.fade(Math.max(0, Math.min(1, (this.lain - LIES) / GOES)));
     hero.update(dt, st);

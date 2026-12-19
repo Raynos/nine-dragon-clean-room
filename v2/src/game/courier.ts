@@ -4,7 +4,8 @@ import type { Mover } from '../actors/mover';
 import type { Fight } from '../combat/fight';
 import type { Vec } from '../core/hook';
 import { angDiff } from '../core/rng';
-import { ACTIONS } from '../hero/anim/clips';
+import { BLOW } from '../hero/anim/animator';
+import { ACTIONS, finisherOf, setPiece } from '../hero/anim/clips';
 import type { Hero } from '../hero/hero';
 import type { FacePose } from '../hero/anim/face';
 import type { HeroActionName, HeroState } from '../hero/state';
@@ -41,6 +42,8 @@ const PLAIN = { lookAt: null, gaze: null, face: null, talk: 0, speak: 0, listen:
 export class CourierBody {
   private since = Infinity;
   private hurt = Infinity;
+  /** where the blow that hurt him came from (rad, as `facing`); and how long he has held a parry */
+  private from = 0; private wards = 0;
   /** beaten: for how long, and when he was let up again (s; -1: he is not, and was not) */
   private lain = -1; private up = Infinity;
   /** the car they were drawn in last, and where it was */
@@ -50,16 +53,19 @@ export class CourierBody {
     /** the talk on the screen, if there is one */ private readonly talking: () => Talking | null = () => null,
     /** his mouth on his own line: fills the face's shapes, gives how loud (audio/voices/teller.ts, mouth) */ private readonly mouth: (face: FacePose) => number = () => 0,
   ) {
-    fight.on((e) => { if (e.type === 'hurt') this.hurt = 0; });
+    fight.on((e) => { if (e.type === 'hurt') { this.hurt = 0; const p = e.tell.foe.pos, at = fight.hero.pos; this.from = Math.atan2(p.x - at.x, p.z - at.z); } });
   }
   state(feet: Vec, acted: (ActorPose & { talk?: number }) | null): HeroState {
     const { hero: h, fight } = this, { fighter } = fight, a = fighter.act;
     const over = this.over(), talk = acted || a ? null : this.talking();
     let action: HeroState['action'] = null;
     if (acted) action = acted.action && acted.action.name in ACTIONS ? { name: acted.action.name as HeroActionName, t: acted.action.t } : null;
-    else if (a) { const name = SWING[a.move.id] ?? 'slash1'; action = { name, t: onClip(name, Math.max(0, a.t), a.move.wind, a.move.active, a.move.end) }; } else if (this.hurt < ACTIONS.hit.dur) action = { name: 'hit', t: this.hurt };
-    // (the blade up before him: the second cut's wind-up, held)
-    else if (fighter.parrying > 0) action = { name: 'slash2', t: 0.16 };
+    // (a finisher is one of two, the same one the foe's body plays its half of; it and the counter say themselves when they land)
+    else if (a?.kill) { const name = finisherOf(a.kill.id).hero; action = { name, t: setPiece(name, a.t, a.move.wind, a.move.end) }; }
+    else if (a?.move.id === 'counter') action = { name: 'counter', t: setPiece('counter', a.t, a.move.wind, a.move.end) };
+    else if (a) { const name = SWING[a.move.id] ?? 'slash1'; action = { name, t: onClip(name, Math.max(0, a.t), a.move.wind, a.move.active, a.move.end) }; }
+    // (the blade up across his face, for as long as he holds it there)
+    else if (fighter.parrying > 0) action = { name: 'parry', t: Math.min(0.28, this.wards) };
     else if (h.zip && h.zip.t < M.grappleWindup) action = { name: 'hookFire', t: h.zip.t };
     // (beaten, he goes down on a knee and over; let up, he is on his feet again in RISES)
     const beaten = this.lain >= 0 && !acted && h.grounded;
@@ -67,6 +73,8 @@ export class CourierBody {
       pos: feet, facing: h.facing, vel: h.vel, grounded: h.grounded, mode: beaten ? 'down' : h.st, sprinting: h.sprinting, hookTarget: h.zip?.a ?? h.hook ?? null,
       down: beaten ? { t: this.lain, up: this.up, knee: true } : null,
       armed: !acted && fighter.drawn === 'melee' && this.since < OUT, action,
+      // (struck, he goes with the blow, away from whoever struck it)
+      blow: !acted && this.hurt < BLOW.dur ? { from: this.from, t: this.hurt, power: 0.75 } : null,
       ...PLAIN,
       ...(acted ? { lookAt: acted.lookAt, gaze: acted.gaze, face: speakingFace(acted.face, acted.line !== null), talk: acted.talk ?? 0 } : talk ? this.talks(talk) : over && !a ? { lookAt: over, gaze: over } : {}),
     };
@@ -85,7 +93,7 @@ export class CourierBody {
       this.car = { r, i: r.aboard!, ...drawn(r.cars[r.aboard!], k) };
       if (was?.r === r && was.i === r.aboard) this.body.anim.carried(was, this.car);
     }
-    this.hurt += dt;
+    this.hurt += dt; this.wards = this.fight.fighter.parrying > 0 ? this.wards + dt : 0;
     const down = this.fight.fighter.down;
     if (down && this.lain < 0) { this.lain = 0; this.up = Infinity; } else if (this.lain >= 0) {
       this.lain += dt;

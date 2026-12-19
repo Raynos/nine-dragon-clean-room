@@ -4,6 +4,7 @@ import * as THREE from 'three/webgpu';
 import { expect, it } from 'vitest';
 import { FoeBody, type Shown } from '../../src/combat/bodies';
 import { FOES, KINDS } from '../../src/foes/data';
+import type { Foe } from '../../src/foes/foe';
 import { GANG, type GangKind } from '../../src/hero/gang';
 import { create } from '../../src/hero/hero';
 import { M } from '../../src/metrics';
@@ -156,4 +157,34 @@ it('a Painted Face, the Lookout, the Hawk and a Hopper show their own blows by t
     expect(seen.size, `${kind}: ${[...seen]}`).toBeGreaterThanOrEqual(1);
     expect(most, kind).toBeGreaterThan(0.9);
   }
+});
+
+it('a foe goes with the blow that lands on him, falls away from it, stands open when he is broken, and flies when he is thrown', async () => {
+  const r = await ring({ level: 1 }), [f] = r.face(['cleaver_boy'], 2.2), b = body('cleaver_boy');
+  const o = f as unknown as { st: string; stT: number; facing: number; struck: Foe['struck'] };
+  const show = () => b.show(f, 1 / 60, shown(r.fight.time, r.hero.pos));
+  const dx = f.pos.x - r.hero.pos.x, dz = f.pos.z - r.hero.pos.z, l = Math.hypot(dx, dz);
+  b.give(f);
+  o.facing = Math.atan2(-dx, -dz);
+  for (let i = 0; i < 4; i++) show();
+  expect(b.st.blow ?? null).toBeNull();
+  // struck from in front: the fight's clock stands still, and he is held at the furthest of it; no hand is laid on the whole body
+  o.struck = { at: r.fight.time, x: dx / l, z: dz / l, hard: false };
+  for (let i = 0; i < 12; i++) show();
+  expect(b.st.blow).not.toBeNull();
+  expect(b.st.blow!.t).toBeLessThan(0.07);
+  expect(Math.abs(Math.atan2(Math.sin(b.st.blow!.from - o.facing), Math.cos(b.st.blow!.from - o.facing)))).toBeLessThan(0.2);
+  expect(b.hero.group.rotation.x).toBe(0); expect(b.hero.group.rotation.z).toBe(0);
+  // felled by it: onto his back. By one from behind: onto his face
+  const way = (st: string) => { o.st = st; o.stT = 0.2; show(); return b.st.down!.way; };
+  expect(way('dead')).toBe('back');
+  o.st = 'fight'; o.struck = { at: r.fight.time, x: -dx / l, z: -dz / l, hard: true }; show();
+  expect(b.st.blow!.power).toBeGreaterThan(1);
+  expect(way('dead')).toBe('front');
+  // broken is its own clip, on the clock of how long he is broken
+  o.st = 'broken'; o.stT = 1.5; show();
+  expect(b.st.action!.name).toBe('broken'); expect(b.st.action!.t).toBeCloseTo(1.5 / FOES.broken.common, 5); expect(b.st.armed).toBe(false);
+  // thrown through the air, he is not standing in it
+  o.st = 'air'; show();
+  expect(b.st.mode).toBe('down'); expect(b.st.grounded).toBe(false);
 });

@@ -4,7 +4,7 @@
 // doing, so a slash on the run keeps the legs running.
 import { Vector3 } from 'three/webgpu';
 import { Pose, type Solver } from './pose';
-import type { HeroActionName } from '../state';
+import type { FallWay, HeroActionName } from '../state';
 import { clamp, ss } from '../rng';
 
 /** Timing of each move, seconds: the wind-up ends, the strike lands, the next move may start, the move ends. */
@@ -55,6 +55,18 @@ export const ACTIONS: Record<HeroActionName, { windup: number; strike: number; c
   finished1: { windup: 0.22, strike: 0.24, cancel: 1.3, dur: 1.3 },
   finished2: { windup: 0.3, strike: 0.34, cancel: 1.2, dur: 1.2 },
 };
+/** Which finisher is done to whom: both bodies ask with the same number (the foe's) and get the two halves of one, and the way he falls after it. */
+export function finisherOf(n: number): { hero: 'finish1' | 'finish2'; foe: 'finished1' | 'finished2'; way: FallWay } {
+  return n % 2 ? { hero: 'finish2', foe: 'finished2', way: 'right' } : { hero: 'finish1', foe: 'finished1', way: 'knee' };
+}
+/**
+ * A set piece's clock from the fight's: its blow lands (the clip's `strike`) when the move's does (`wind`), and its last
+ * pose is reached as the move ends. For both bodies of a finisher, with the hero's clip's name.
+ */
+export function setPiece(name: HeroActionName, t: number, wind: number, end: number): number {
+  const c = ACTIONS[name];
+  return t < wind ? (Math.max(0, t) / wind) * c.strike : c.strike + Math.min(1, (t - wind) / Math.max(0.01, end - wind)) * (c.dur - c.strike - 0.03);
+}
 /** how long a foe's clip takes to come in and to go out, in its own time: they begin from the carry and end in it */
 const FOE_FADE: Partial<Record<HeroActionName, [number, number]>> = { claw: [0.1, 0.25], chop: [0.1, 0.25], aim: [0.12, 0.3], club: [0.1, 0.25], shove: [0.1, 0.25], stagger: [0.06, 0.3], broken: [0.012, 0.08], parry: [0.03, 0.14], counter: [0, 0.2], finish1: [0.05, 0.3], finish2: [0.05, 0.3], finished1: [0.04, 0.02], finished2: [0.04, 0.02], whistle: [0.1, 0.3], haymaker: [0.1, 0.2], backhand: [0.08, 0.3], slam: [0.1, 0.3], sweep: [0.1, 0.25], thrust: [0.1, 0.25], plunge: [0.1, 0.3], cast: [0.1, 0.3], cleave: [0.1, 0.25] };
 
@@ -532,8 +544,9 @@ const FINISH2: Key[] = [
 ];
 // run through: folded round it, a hand to it, up on the toes while it is held, and drawn forward as it comes out
 const FINISHED1: Key[] = [
-  { t: 0 },
-  { t: 0.2, hips: [-0.03, 0, 0, -0.04, 0, 0], chest: [-0.08, 0, 0], head: [-0.06, 0, 0] },
+  // (he is broken when it comes: the chest bare, the head back)
+  { t: 0, hips: [-0.15, 0.19, 0.06, -0.14, 0.12, 0.1], chest: [-0.3, 0.16, 0.08], head: [-0.38, 0.1, 0.14], R: { arm: [-0.24, 0.3, 0.12, 0] }, L: { arm: [-0.25, 0.9, 0.5, 0], curl: 0.1, spread: 0.8 } },
+  { t: 0.2, hips: [-0.15, 0.19, 0.06, -0.14, 0.12, 0.1], chest: [-0.3, 0.16, 0.08], head: [-0.38, 0.1, 0.14], R: { arm: [-0.24, 0.3, 0.12, 0] }, L: { arm: [-0.25, 0.9, 0.5, 0], curl: 0.1, spread: 0.8 } },
   { t: 0.25, e: 0.4, hips: [-0.12, 0.06, 0, 0.22, 0, 0], chest: [0.5, 0, 0], head: [-0.3, 0, 0], R: { arm: [0.5, 0.6, 0.8, 0.2] }, L: { arm: [0.7, 0.1, 1.6, 0.8], curl: 0.6 } },
   { t: 0.7, hips: [-0.1, -0.03, 0, 0.16, 0, 0], chest: [0.42, 0, 0.04], head: [0.1, 0.1, 0.1], R: { arm: [0.25, 0.3, 0.4, 0] }, L: { arm: [0.7, 0.1, 1.6, 0.8], curl: 0.6 } },
   { t: 0.9, e: 0.5, hips: [-0.14, 0.06, 0, 0.2, 0, 0], chest: [0.4, 0.1, 0], head: [0.3, 0, 0], R: { arm: [0.3, 0.25, 0.3, 0] }, L: { arm: [0.6, 0.1, 1.5, 0.8], curl: 0.5 } },
@@ -541,8 +554,8 @@ const FINISHED1: Key[] = [
 ];
 // cut down: an arm up against it, too late; then turned half round by it and sinking where he stands
 const FINISHED2: Key[] = [
-  { t: 0 },
-  { t: 0.27, e: 0.7, hips: [-0.06, 0.02, 0, -0.08, 0, 0], chest: [-0.16, 0.1, 0], head: [-0.2, 0, 0], L: { arm: [1.7, 0.25, 1.2, 0.3], curl: 0.1, spread: 0.8 } },
+  { t: 0, hips: [-0.15, 0.19, 0.06, -0.14, 0.12, 0.1], chest: [-0.3, 0.16, 0.08], head: [-0.38, 0.1, 0.14], R: { arm: [-0.24, 0.3, 0.12, 0] }, L: { arm: [-0.25, 0.9, 0.5, 0], curl: 0.1, spread: 0.8 } },
+  { t: 0.27, e: 0.7, hips: [-0.1, 0.12, 0.03, -0.1, 0.06, 0.05], chest: [-0.2, 0.12, 0.04], head: [-0.26, 0.05, 0.08], R: { arm: [-0.24, 0.3, 0.12, 0] }, L: { arm: [1.7, 0.25, 1.2, 0.3], curl: 0.1, spread: 0.8 } },
   { t: 0.31, e: 0.4, hips: [-0.05, 0.08, -0.03, 0.04, -0.2, -0.08], chest: [0.12, -0.25, -0.16], head: [0.2, -0.2, -0.16], R: { arm: [-0.2, 0.7, 0.4, 0] }, L: { arm: [0.8, 0.5, 0.9, 0.2], curl: 0.2, spread: 0.7 } },
   { t: 0.35, hips: [-0.05, 0.09, -0.03, 0.05, -0.22, -0.09], chest: [0.14, -0.27, -0.17], head: [0.22, -0.2, -0.17], R: { arm: [-0.2, 0.7, 0.4, 0] }, L: { arm: [0.7, 0.5, 0.9, 0.2], curl: 0.2, spread: 0.7 } },
   { t: 0.45, e: 0.5, hips: [-0.06, 0.16, -0.06, 0.1, -0.5, -0.15], chest: [0.3, -0.6, -0.3], head: [0.3, -0.4, -0.2], R: { arm: [-0.3, 0.9, 0.4, 0] }, L: { arm: [0.2, 0.6, 0.6, 0], curl: 0.2, spread: 0.6 } },
