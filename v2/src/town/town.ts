@@ -12,12 +12,13 @@ import type { Said } from '../scene/player';
 import { Crowd, type Ball, type Feel } from './crowd';
 import { STALL } from './ground';
 import type { Sound } from './life';
+import type { Sunlight } from './light';
 import { ARRIVING, STATIONS } from './lines';
 import type { TownPlan } from './plan';
 import { StreetTalk } from './talk';
 import { TownView, type Crown, type Figure } from './view';
 
-export interface TownParts { scene: THREE.Scene; /** who is out of its sight is not drawn */ camera?: THREE.Camera; phys: Physics; tier: { name: 'phone' | 'desktop' }; sound: PageSound; rides?: Rides; /** who lives where */ plans(): Promise<TownPlan[]>; /** is the city there, at this point? */ ready(p: Vec): boolean }
+export interface TownParts { scene: THREE.Scene; /** who is out of its sight is not drawn */ camera?: THREE.Camera; /** the look's day, where there is one */ sun?: Sunlight | null; phys: Physics; tier: { name: 'phone' | 'desktop' }; sound: PageSound; rides?: Rides; /** who lives where */ plans(): Promise<TownPlan[]>; /** is the city there, at this point? */ ready(p: Vec): boolean }
 export interface TownNow {
   hero: Vec; vel: Vec;
   /** on their feet, or on a ride */
@@ -55,7 +56,7 @@ export class Town {
   private came = '';
 
   constructor(private readonly w: TownParts) {
-    this.view = new TownView(w.scene, w.tier.name, w.camera);
+    this.view = new TownView(w.scene, w.tier.name, w.camera, w.sun);
     this.talk = new StreetTalk(w.sound.street);
   }
   private start(): Promise<void> { return (this.planning ??= this.w.plans().then((all) => all.forEach((p) => this.add(p)))); }
@@ -86,6 +87,7 @@ export class Town {
     void this.start();
     this.clock += M.tick;
     this.hero = n.hero;
+    this.view.wet(Math.min(1, rain) * 0.7);
     crowd.tick(M.tick, { hero: n.hero, vel: n.vel, rain, danger, keep: n.keep ?? [], ready: w.ready, feel: this.feel });
 
     // ---- somebody falls out of the sky
