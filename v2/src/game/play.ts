@@ -138,7 +138,7 @@ export class Play {
         this.grow.burst(); cam.shake(0.25); audio.play('level_up');
         this.hud.banner(`Level ${e.grown.level}`, `Health +${e.grown.health}. Your cuts land harder.${e.grown.weapon ? `<br>New: ${e.grown.weapon}` : ''}`, 4);
       }
-      if (e.type === 'quest_done') { audio.play('quest_done'); this.hud.banner(e.quest.name, 'Done'); }
+      if (e.type === 'quest_done') { audio.play('quest_done'); this.hud.banner(e.quest.name, 'Done'); if (e.quest.main) this.hud.finished = true; }
       if (e.type === 'step_done') audio.play('quest_step');
       if (e.type === 'bought') { audio.play('cash'); this.game.say(`${e.name}: yours`, 2); }
     });
