@@ -177,6 +177,8 @@ for (const l of plan.links) {
     const hit = districtAt(p, own);
     if (hit && !anyCarved(p)) { fail(`${l.id}: runs through ${hit.id} at ${p.map((v) => round(v))}`); break; }
   }
+  // the open city is read, not solved: a road is 8 m wide or more and has one bend at most
+  if (l.kind === 'road' && (l.w < R.roadWidth || (l.via?.length ?? 0) > 1)) fail(`${l.id}: a road must be ${R.roadWidth} m wide or more, with one bend at most`);
   if (l.kind === 'road') {
     const pts = pathOf(l);
     for (let i = 0; i + 1 < pts.length; i++) if (Math.abs(pitch(sub(pts[i + 1], pts[i]))) > R.roadSlopeDeg) fail(`${l.id}: a road steeper than ${R.roadSlopeDeg} degrees`);

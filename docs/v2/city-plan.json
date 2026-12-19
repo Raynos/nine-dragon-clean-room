@@ -1,7 +1,7 @@
 {
   "name": "Nine Dragon City: the plan of the whole cube",
   "date": "2026-12-18",
-  "readme": "Doc: docs/v2/CITY-PLAN.md. Check: node docs/v2/city-plan.check.mjs (add --write to refill the computed fields and docs/board/cityplan/plan.js). Model: docs/board/cityplan/index.html.",
+  "readme": "Doc: docs/v2/CITY-PLAN.md. Check: node docs/v2/city-plan.check.mjs (--light prints the light table; --write refills the computed fields and docs/board/cityplan/plan.js). Model: docs/board/cityplan/index.html. In the engine: v2/src/places/massing.ts.",
   "axes": "Metres. x runs west to east (-250 to 250), z runs north to south (-250 to 250, so north is -z), y is height (0 to 500). The same axes as v2/src/city. A box is min [x, y, z] and size [dx, dy, dz]. A bearing is degrees clockwise from north.",
   "computed": "Filled by the check script, never by hand: link len, secs, secsBack (from the kind and the path, unless time gives both by hand), arrive, arriveBack; sight bearing, compass, elev, dist; fabric.blocks; district above, below, beside, lit, sky.",
   "rules": {
@@ -15,7 +15,9 @@
     "upDownStep": 10,
     "levelsAhead": 2,
     "hubs": 9,
-    "minSightsPerHub": 2
+    "minSightsPerHub": 2,
+    "roadWidth": 8,
+    "read": "The open city must be read, not solved. One level, 262 m, for the Square, the Station and West Market. Every road straight or with one bend, 8 m wide or more, with the next landmark standing at its end. Nothing walkable that leads nowhere. Height is for the eye and for the hook, and every hook climb ends at a view and a way back down to the same road."
   },
   "sun": {
     "bearing": 225,
@@ -495,7 +497,7 @@
       "box": { "min": [74, 330, -150], "size": [126, 60, 100] },
       "heart": [135, 350, -100],
       "landmark": { "name": "hundreds of red kites over the south parapet, and the painted 水 tank", "at": [100, 352, -58] },
-      "idea": "The first daylight: a roof village of shacks, pigeon lofts and steel water tanks.",
+      "idea": "A roof village of shacks, pigeon lofts and steel water tanks on top of Kite Tower, under the Spire.",
       "do": "Upgrade the umbrella with Kite-maker Siu, settle the water rights, fight the Kite Gang in the air.",
       "shape": "Low tin roofs on top of Kite Tower, north-east of the Square, with the Spire standing over its west end.",
       "zones": ["Siu's Roof", "the Kite Platform", "the Tank Field", "Pigeon Row"],
@@ -924,7 +926,7 @@
       "a": { "d": "temple-street", "at": [-119, 168, 49], "turns": 1, "via": [-135, 118, 49] },
       "b": { "d": "taiping-ward", "at": [-119, 168, 49], "turns": 1, "via": [-92, 187, 60] },
       "what": "You come out among Temple Street's gold roofs at the foot of the Light Shaft. Stairs, or the incense updraft. As built.",
-      "first": "The Light Shaft: 72 m of laundry and lamps overhead, the Cut Flats' rooms to the right.",
+      "first": "The Light Shaft: 72 m of laundry and lamps overhead and a bar of sky at the top, the Cut Flats' rooms to the right.",
       "back": "Gold roofs falling away to the court, the coils glowing.",
       "len": 0,
       "secs": 0,
@@ -942,7 +944,7 @@
       "opens": "From below at level 5: a hatch in the Arcade's floor. The first shortcut home.",
       "a": { "d": "taiping-ward", "at": [-103, 240, 50], "turns": 1, "via": [-91, 218, 88] },
       "b": { "on": "lantern-arcade", "at": [-103, 262, 50] },
-      "what": "A ladder up the chimney from the top of the Light Shaft to the Arcade.",
+      "what": "A ladder up a pier of the Arcade's bridge, from the top of the Light Shaft.",
       "first": "The Lantern Arcade, half way between the Square and West Market.",
       "back": "The Laundry Deck, from above.",
       "len": 22,
@@ -1150,7 +1152,7 @@
       "a": { "d": "dragon-gate-square", "at": [90, 262, -48], "turns": 0 },
       "b": { "d": "kite-village", "at": [90, 332, -52], "turns": 0, "pocket": "siu-roof" },
       "what": "A bamboo scaffold stair up Kite Tower's sunny south face, 70 m, kites all round you.",
-      "first": "Siu's Roof: daylight, kites, the Spire standing over you to the north.",
+      "first": "Siu's Roof: kites, the Square far below, the Spire's shaft close on your left.",
       "back": "The square, small, straight down.",
       "len": 70,
       "secs": 47,
@@ -1189,7 +1191,7 @@
       "locked": "upper",
       "a": { "d": "kite-village", "at": [150, 345, -150], "turns": 0 },
       "b": { "d": "tea-terraces", "at": [150, 335, -175] },
-      "what": "A catwalk over forty steel water tanks, open to the wind.",
+      "what": "A catwalk over the steel water tanks that stand in the gap between Kite Tower and the Tea Block, open to the wind.",
       "first": "A hillside of tiled roofs climbing to the left, water running down them, the neon teacup at the top.",
       "back": "Kites, and the Spire to the left.",
       "len": 27,
@@ -1208,8 +1210,8 @@
       "opens": "Level 7, as far as Lu's Teahouse.",
       "a": { "d": "through-tower-station", "at": [28, 322, -190] },
       "b": { "d": "tea-terraces", "at": [42, 330, -190], "pocket": "lu-teahouse" },
-      "what": "The last flight of the tower's stairwell, out through a roof hatch.",
-      "first": "Lu's Teahouse on the tower's own roof; the terraces rising behind it.",
+      "what": "Out through the tower's roof hatch and over a plank bridge to the lowest tea terrace.",
+      "first": "Lu's Teahouse on the lowest terrace; the others rising behind it to the teacup sign.",
       "back": "The stairwell, thirty storeys.",
       "len": 16,
       "secs": 5,
@@ -1267,7 +1269,7 @@
       "opens": "Level 19.",
       "a": { "d": "cloud-terrace", "at": [-155, 440, -95], "turns": 0 },
       "b": { "d": "spire-foot", "at": [15, 440, -95] },
-      "what": "The company's sky bridge, 140 m of glass. It draws back under you in the middle of a fight.",
+      "what": "The company's sky bridge, 170 m of glass over the open city. It draws back under you in the middle of a fight.",
       "first": "The Spire, dead ahead, the whole of it.",
       "back": "The gardens, and all the city's roofs below them.",
       "len": 170,
@@ -1322,7 +1324,7 @@
       "level": 7,
       "by": "tower-roof-stair",
       "box": { "min": [40, 328, -215], "size": [40, 17, 35] },
-      "say": "One teahouse on the tower's roof. A waterfall with no stair closes the rest."
+      "say": "One teahouse on the lowest terrace, a plank bridge from the Station tower's roof. A waterfall with no stair closes the rest."
     },
     {
       "id": "valet-garden",
@@ -1980,7 +1982,7 @@
       "side": true,
       "by": ["lantern-arcade", "kite-scaffold"],
       "back": "dragon-gate-square",
-      "say": "Level 3, a side quest. Up the scaffold to one roof of the locked upper city: daylight."
+      "say": "Level 3, a side quest. Up the scaffold to one roof of the locked upper city: the first look down on the Square."
     },
     {
       "level": 3,
@@ -2010,7 +2012,7 @@
       "side": true,
       "by": ["roof-door", "water-gate", "south-road", "train-street", "tower-roof-stair"],
       "back": "taiping-ward",
-      "say": "Level 7, a side quest. Up through Taiping and the Square you know, to a teahouse on the tower's roof."
+      "say": "Level 7, a side quest. Up through Taiping and the Square you know, to a teahouse beside the tower's roof."
     },
     {
       "level": 9,
@@ -2058,7 +2060,11 @@
   ],
   "build": [
     { "step": 1, "what": "Freeze the sockets", "say": "This file. No District is built before its doorways have a place, a size and a facing." },
-    { "step": 2, "what": "Grey shell of all 18", "say": "Each box as rough grey with its openings cut and its landmark as a lit block, in its true place. Walk every link." },
+    {
+      "step": 2,
+      "what": "Massing of all 18",
+      "say": "Every District, tower, cut and link as plain blocks in its true place, straight from this file: v2/src/places/massing.ts. A hand-built District switches its own blocks off."
+    },
     { "step": 3, "what": "Taiping Ward, then Eighteen Steps and Dragon Vein", "say": "The loop of CITY-DESIGN.md, one District at a time, its neighbours as grey bodies round it." },
     { "step": 4, "what": "Dragon Gate Square, West Market, Through-Tower Station", "say": "The cross of four roads, and the monorail loop. The first slice is whole." },
     { "step": 5, "what": "Pear Garden, the fall, Fort Ward's Bowl, Exit C, Temple Street", "say": "The second slice." },
