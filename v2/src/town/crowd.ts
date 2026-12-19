@@ -262,7 +262,8 @@ export class Crowd {
     a.doing = a.scared && still ? 'hide' : speed > 2.6 ? 'run' : !still ? 'walk' : !a.walk && a.spot.kind === 'sit' && !moved ? 'sit' : 'stand';
     const face = !still && speed > 0.25 ? (pace > 0 && !a.scared ? Math.atan2(way.x, way.z) : Math.atan2(a.vel.x, a.vel.z)) : a.scared && near ? Math.atan2(near.x - x, near.z - z) : a.walk || moved ? a.facing : a.spot.face;
     a.facing += angDiff(a.facing, face) * (1 - Math.exp(-(a.scared ? 12 : 7) * dt));
-    a.job = a.doing === 'sit' ? 'sit' : a.walk ? (a.scared ? null : who.carries ?? null) : still && !moved && !a.scared ? a.spot.job ?? null : null;
+    // (who carries something has it with them all day: it goes nowhere when they stop)
+    a.job = a.doing === 'sit' ? 'sit' : (!a.walk && still && !moved && !a.scared && a.spot.job) || (who.carries ?? null);
     // what is done here, each in their own time
     const does = a.idle && still ? a.spot.act : undefined;
     if (!does || (a.act && (a.act.t += dt) > 3)) a.act = null;
@@ -277,7 +278,12 @@ export class Crowd {
   }
   /** is somebody at their place already? */
   private taken(a: Person): boolean { for (const b of this.up) if (b !== a && !b.walk && b.far < SLEEP && Math.hypot(b.spot.x - a.spot.x, b.spot.z - a.spot.z) < 0.6 && Math.abs(b.spot.y - a.spot.y) < 1 && b.t >= a.t && (b.t > a.t || b.who.seed > a.who.seed)) return true; return false; }
-  private arrive(a: Person): void { a.walk = null; a.back = false; a.s = 0; a.t = 0; a.i = (a.i + 1) % a.who.stops.length; }
+  private arrive(a: Person): void {
+    const over = Math.max(0, a.s - a.walk!.length), { stops, walks } = a.who;
+    a.walk = null; a.back = false; a.s = 0; a.t = 0; a.i = (a.i + 1) % stops.length;
+    // who does not stop there goes straight on
+    if (!stops[a.i].secs) { a.walk = walks[a.i]; a.s = over; }
+  }
 
   /** off, by whichever of the two ways leads farther from it all; with none, down where they are */
   private bolt(a: Person, w: World): void {

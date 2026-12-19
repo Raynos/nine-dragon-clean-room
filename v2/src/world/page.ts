@@ -36,7 +36,8 @@ import { touchControls } from '../ui/touch';
 import { NO_SCENES, scenePage } from '../scene/page';
 import { cast, street } from '../town/game';
 import { orders } from '../town/tailoring';
-import { plans } from '../town/plans';
+import { plans, settlers } from '../town/plans';
+import groundFile from 'virtual:sunny-nav';
 import { Town } from '../town/town';
 import { cellOf } from '../core/space';
 import { CityLook } from './look';
@@ -81,7 +82,8 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   cover.step('plan');
   // (the hand-built city says itself who lives in it: town/spots.ts)
   const peopled = !still && q.get('town') !== '0';
-  if (peopled) { if (!hand) void plans(); orders(tier.name); } // the street's people are worked out, and made, while the city loads
+  const who = () => (hand ? settlers(groundFile) : plans());
+  if (peopled) { void who(); orders(tier.name); } // the street's people are worked out, and made, while the city loads
   const spawn = begin?.spawn ?? startAt(q.get('at') ?? 'dragon-gate-square'), name = q.get('story') ?? 'netsUp';
   const story = (name in STORY ? name : 'netsUp') as keyof typeof STORY;
   const geo = { solids: [], anchors: [], updrafts: [], labels: [], spawn };
@@ -118,7 +120,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   // (after the rain: the stones are still wet, the sky is not)
   if (hand && !q.has('rain')) sound.wet = 0;
   // the street's people. In the game they know its foes, its folk and its quests (town/game.ts)
-  const town = peopled ? new Town({ scene: view.scene, camera: view.camera, phys, tier, sound, rides, plans: hand ? async () => [] : plans, ready: (p) => stream.ready(cellOf(p.x, p.y, p.z)) }) : null;
+  const town = peopled ? new Town({ scene: view.scene, camera: view.camera, phys, tier, sound, rides, plans: who, ready: (p) => stream.ready(cellOf(p.x, p.y, p.z)) }) : null;
   const play = begin && new game.Play({ begin, town, scene: view.scene, camera: view.camera, place, hero, rides, cam, input, sound, q, view, dress: look2, phone: tier.name === 'phone' });
   const subs = town && !play ? scenePage(NO_SCENES, () => town.said()) : null, folk = () => (play ? cast(play.game, hero, sound.teller, sound.audio.latency) : []);
   // (beside the cells and the first frames; the title waits for them too)

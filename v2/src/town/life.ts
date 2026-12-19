@@ -7,6 +7,13 @@ import type { Job } from './jobs';
 import type { Kind } from './looks';
 import type { StreetVoiceId } from './lines';
 
+export interface Sound { id: SfxId; every: number; volume: number; pitch?: number; reach: number; /** struck so many times in a row, s apart */ beat?: readonly number[] }
+/** `land_heavy` struck low stands in for the drum */
+export const SOUNDS = {
+  drum: { id: 'land_heavy', every: 2, volume: 0.6, pitch: 0.7, reach: 60, beat: [0, 0.5, 1, 1.25, 1.5] },
+  bell: { id: 'bell', every: 16, volume: 0.5, pitch: 0.4, reach: 70 },
+} as const satisfies Record<string, Sound>;
+
 /** The one thing its people do. They are the first to get bodies, so it is never a crowd of stand-ins up close. */
 export interface Activity {
   /** what you would say is going on, from the edge */
@@ -29,7 +36,7 @@ export interface Activity {
     joins: number;
   };
   /** heard from its place, about every so many seconds. `reach` (m): how far off somebody still hears it */
-  sound: { id: SfxId; every: number; volume: number; pitch?: number; reach: number; /** struck so many times in a row, s apart */ beat?: readonly number[] };
+  sound: Sound;
   /** a lion dances in the middle, and its ring is kept free */
   lion?: boolean;
   /** what is in the air there: how you see a smell. For whoever draws the place */
@@ -62,14 +69,14 @@ export const LIFE: Readonly<Record<string, Life>> = {
       what: 'A lion dances to a drum, and whoever comes by stops and claps',
       at: 'open',
       people: { who: ['shop', 'tiles', 'granny', 'porter', 'shop', 'skewer', 'granny', 'porter'], lead: { voice: 'porter', job: 'drum' }, form: 'ring', wide: 5.4, pose: 'stand', job: 'watch', every: 9, joins: 5 },
-      sound: { id: 'land_heavy', every: 2, volume: 0.6, pitch: 0.7, reach: 60, beat: [0, 0.5, 1, 1.25, 1.5] },
+      sound: SOUNDS.drum,
       lion: true, air: 'none',
     },
     also: [{
       what: 'Nobody leaves the square without a bow to the temple, and one in three rings its bell',
       at: 'landmark',
       people: { who: ['granny', 'shop', 'tiles'], form: 'rows', pose: 'stand', act: 'nod', every: 7, joins: 4 },
-      sound: { id: 'bell', every: 16, volume: 0.5, pitch: 0.4, reach: 70 },
+      sound: SOUNDS.bell,
       air: 'incense',
     }],
     chases: [

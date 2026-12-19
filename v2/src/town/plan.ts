@@ -7,7 +7,7 @@ import { Rng } from '../core/rng';
 import type { Nav } from '../foes/nav';
 import type { HeroActionName } from '../hero/state';
 import { STALL, type Mark } from './ground';
-import type { Life } from './life';
+import type { Life, Sound } from './life';
 import type { Job } from './jobs';
 import type { StreetVoiceId } from './lines';
 import type { Kind } from './looks';
@@ -33,7 +33,7 @@ export interface Resident {
   /** from each stop to the next, and from the last to the first. None, if no way round was found: they stay where they are */
   walks: Walk[];
 }
-export interface TownPlan { district: string; stalls: Stall[]; residents: Resident[]; /** where the District's own thing goes on */ heart: Vec | null; /** where its other things go on, as in Life.also */ also: (Vec | null)[]; /** what else stands about */ things: Piece[] }
+export interface TownPlan { /** where a lion dances, and how wide */ lion: (Vec & { wide: number }) | null; /** what is heard from where */ sounds: { at: Vec; sound: Sound }[]; district: string; stalls: Stall[]; residents: Resident[]; /** where the District's own thing goes on */ heart: Vec | null; /** where its other things go on, as in Life.also */ also: (Vec | null)[]; /** what else stands about */ things: Piece[] }
 
 /** paving that nobody's way goes through (m) */
 interface Ring extends Vec { r: number }
@@ -107,9 +107,9 @@ export function planTown(district: string, marks: readonly Mark[], life: Life, n
     }
     // (nobody is out in the rain with nowhere to go)
     const last = stops[stops.length - 1], back = stops.length > 2 && stops.some((s) => s.dry);
-    const home = !back ? null : first.kind === 'vendor' ? turned(walk(nav, first, last, stalls, rings)) : walk(nav, last, first, stalls, rings);
+    const home = !back ? null : first.kind === 'vendor' ? walk(nav, first, last, stalls, rings) : walk(nav, last, first, stalls, rings);
     free.push(...used.filter((s) => !home || !stops.includes(s)));
-    return home && { stops, walks: [...walks, home] };
+    return home && { stops, walks: [...walks, first.kind === 'vendor' ? turned(home) : home] };
   };
   // who has a place of their own is mostly there, and sees to two things elsewhere
   for (const r of residents) {
@@ -147,7 +147,8 @@ export function planTown(district: string, marks: readonly Mark[], life: Life, n
     const s = spot(m, 0, side, 0, 'stand', undefined, 'lean');
     if (s) live('watcher', rng.pick(life.walkers), [{ spot: s, secs: Infinity }]);
   }
-  return { district, stalls, residents, heart: pointAt(hearts[0]), also: hearts.slice(1).map(pointAt), things };
+  const at = hearts.map(pointAt), sounds = [life.activity, ...life.also].flatMap(({ sound }, i) => (at[i] ? [{ at: at[i], sound }] : []));
+  return { district, stalls, residents, heart: at[0], also: at.slice(1), lion: life.activity.lion && at[0] ? { ...at[0], wide: life.activity.people.wide ?? 5 } : null, sounds, things };
 }
 const pointAt = (m: Mark | null): Vec | null => m && { x: m.x, y: m.y, z: m.z };
 
@@ -157,17 +158,16 @@ export function within(s: Stall, x: number, z: number, body = 0.35): number {
   return side > STALL.long / 2 + body || out < -body || out > STALL.deep + body ? 0 : STALL.deep + body - out;
 }
 /** the same way, the other way: how a seller gets back in behind the counter */
-function turned(w: Walk | null): Walk | null {
-  if (!w) return null;
+export function turned(w: Walk): Walk {
   const n = w.pts.length / 4, pts = new Float32Array(n * 4);
   for (let i = 0; i < n; i++) { const k = (n - 1 - i) * 4; pts.set([w.pts[k], w.pts[k + 1], w.pts[k + 2], w.length - w.pts[k + 3]], i * 4); }
   return { pts, length: w.length };
 }
 /**
  * A whole walk, a point a metre, on the ground all the way and a little to the right, so two who meet pass each other;
- * round the stalls, and with no corners in it. Null: there is none without a drop, or none that keeps out of a stall and out of a ring.
+ * round the stalls, with `detour` round the rings too, and with no corners in it. Null: there is none without a drop, or none that keeps out of a stall and out of a ring.
  */
-function walk(nav: Nav, from: Vec, to: Vec, stalls: readonly Stall[], rings: readonly Ring[]): Walk | null {
+export function walk(nav: Nav, from: Vec, to: Vec, stalls: readonly Stall[], rings: readonly Ring[], detour = false): Walk | null {
   // who stands behind a counter comes out past its end
   const own = stalls.find((s) => Math.abs(s.y - from.y) < 1 && within(s, from.x, from.z, 0) > 0), pts: Vec[] = [{ ...from }];
   if (own) {
@@ -197,6 +197,10 @@ function walk(nav: Nav, from: Vec, to: Vec, stalls: readonly Stall[], rings: rea
     for (const s of near) {
       const d = Math.abs(y - s.y) < 2 ? within(s, x, z) : 0;
       if (d > 0) { x += Math.sin(s.face) * (d + 0.1); z += Math.cos(s.face) * (d + 0.1); }
+    }
+    if (detour) for (const k of rings) {
+      const d = Math.abs(y - k.y) < 2 ? Math.hypot(x - k.x, z - k.z) : Infinity, r = k.r + 0.3;
+      if (d < r && d > 0.01) { x = k.x + ((x - k.x) * r) / d; z = k.z + ((z - k.z) * r) / d; }
     }
     pts[i] = nav.nearest({ x, y, z }, 0.9) ?? pts[i];
   }

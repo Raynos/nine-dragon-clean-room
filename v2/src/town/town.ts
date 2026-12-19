@@ -11,7 +11,7 @@ import { M } from '../metrics';
 import type { Said } from '../scene/player';
 import { Crowd, type Ball, type Feel } from './crowd';
 import { STALL } from './ground';
-import { LIFE, type Activity } from './life';
+import type { Sound } from './life';
 import { ARRIVING, STATIONS } from './lines';
 import type { TownPlan } from './plan';
 import { StreetTalk } from './talk';
@@ -45,7 +45,7 @@ export class Town {
   tickMs = 0;
   /** has load() done all it does? */
   there = false;
-  private readonly hearts: { at: Vec; sound: Activity['sound']; next: number; beat: number }[] = [];
+  private readonly hearts: { at: Vec; sound: Sound; next: number; beat: number }[] = [];
   private readonly rng = new Rng('town');
   private clock = 0;
   private stared = -10;
@@ -76,9 +76,8 @@ export class Town {
     this.view.furnish([...p.stalls.map((s) => ({ kind: 'stall' as const, ...s })), ...p.things]);
     // one block from the back to the counter's front: nowhere behind it to be stuck
     this.w.phys.addStatic(p.stalls.map((s) => ({ x: s.x + (Math.sin(s.face) * STALL.deep) / 2, y: s.y + STALL.high / 2, z: s.z + (Math.cos(s.face) * STALL.deep) / 2, hx: STALL.long / 2, hy: STALL.high / 2, hz: STALL.deep / 2, rot: { x: 0, y: Math.sin(s.face / 2), z: 0, w: Math.cos(s.face / 2) } })));
-    const life = LIFE[p.district];
-    if (life?.activity.lion && p.heart) this.view.dance(p.heart, life.activity.people.wide ?? 5);
-    if (life) [life.activity, ...life.also].forEach((a, i) => { const at = i ? p.also[i - 1] : p.heart; if (at) this.hearts.push({ at, sound: a.sound, next: 4, beat: 0 }); });
+    if (p.lion) this.view.dance(p.lion, p.lion.wide);
+    for (const s of p.sounds) this.hearts.push({ ...s, next: 4, beat: 0 });
   }
 
   /** once a tick of the game, after the hero's own */
