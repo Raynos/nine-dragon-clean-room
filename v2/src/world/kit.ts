@@ -148,6 +148,7 @@ export class KitMaker {
     if (!c.openAt(oi, oj, k)) return null;
     const under = c.floorUnder(oi, oj, f.y + 0.3);
     if (!under || under.kind === 'slot') return null;
+    for (let y = f.y; y > under.y; y -= 4) if (c.ridden(mid(oi), y, mid(oj), 4.5)) return null;
     for (let s = 1; s * STEP < f.y - under.y - 3; s++) {
       const ks = Math.floor((f.y - s * STEP) / STOREY);
       if (c.openAt(i, j, ks) || !c.openAt(oi + di, oj + dj, ks)) return null;

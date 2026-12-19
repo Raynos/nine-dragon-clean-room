@@ -24,6 +24,7 @@ import type { Tier } from '../render/tier';
 import { View } from '../render/view';
 import { touchControls } from '../ui/touch';
 import { CityLook } from './look';
+import { rideSpecs, shutRides } from './rides';
 import { CitySource } from './source';
 
 /** where `at` names, a little over the paving */
@@ -32,7 +33,16 @@ export function startAt(at: string): Vec {
   if (n.length === 3 && n.every(Number.isFinite)) return { x: n[0], y: n[1], z: n[2] };
   const d = PLAN.districts.find((k) => k.id === at.split('/')[0]) ?? PLAN.districts.find((k) => k.id === 'dragon-gate-square')!;
   const place = d.places.find((p) => p.id === at), street = d.streets.find((s) => s.id === at);
-  if (place || (!street && d.places.length)) { const p = place ?? d.places[0], c = centroid(p.poly); return { x: c[0], y: p.y + 0.8, z: c[1] }; }
+  if (place || (!street && d.places.length)) { 
+    // the open paving nearest the middle: a landmark may stand there
+    const p = place ?? d.places[0], c = centroid(p.poly), q = new CityQuery(PLAN);
+    const free = (x: number, z: number) => [[0, 0], [2, 0], [-2, 0], [0, 2], [0, -2]].every(([a, b]) => q.at(x + a, p.y + 1, z + b).fill === 'place');
+    for (let r = 0; r < 60; r += 2) for (let a = 0; a < 16; a++) {
+      const x = c[0] + Math.sin((a * Math.PI) / 8) * r, z = c[1] + Math.cos((a * Math.PI) / 8) * r;
+      if (free(x, z)) return { x, y: p.y + 0.8, z };
+    }
+    return { x: c[0], y: p.y + 0.8, z: c[1] };
+  }
   const path = (street ?? d.streets[0]).path;
   let run = pathLength(path) / 2, i = 0;
   const leg = (k: number) => Math.hypot(path[k + 1][0] - path[k][0], path[k + 1][1] - path[k][1], path[k + 1][2] - path[k][2]);
@@ -52,7 +62,8 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   const spawn = startAt(q.get('at') ?? 'dragon-gate-square'), name = q.get('story') ?? 'netsUp';
   const story = (name in STORY ? name : 'netsUp') as keyof typeof STORY;
   const geo = { solids: [], anchors: [], updrafts: [], labels: [], spawn };
-  const place = new Place(phys), source = new CitySource(story), rides = new Rides(phys, []);
+  const place = new Place(phys), source = new CitySource(story), rides = new Rides(phys, rideSpecs(PLAN));
+  for (const id of shutRides(PLAN, STORY[story])) rides.get(id).setShut(true);
   const view = new View(renderer, tier, geo, rides), look = new CityLook(view.scene, source), stream = new CellStream(place, source, look);
   view.camera.far = 420;
   const sky = new THREE.Color(0xb9c9d4);
@@ -85,6 +96,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
     hero.tick(input, cam);
     turn.now += rides.tick(hero);
     if (rescue.tick()) { Object.assign(was, hero.pos); said = time + 3; news = 'back on solid ground'; }
+    if (rides.news) { said = time + 3; news = `open: ${rides.news}`; rides.news = null; }
     phys.step();
     if (hero.st === 'stun' && st !== 'stun') cam.shake(0.5);
     st = hero.st;

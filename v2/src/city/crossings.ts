@@ -4,7 +4,7 @@
  */
 import { M } from '../metrics';
 import { hash2 } from '../core/rng';
-import { dist3, inPoly, lerp3, pathLength, triDist } from './geom';
+import { dist3, inPoly, lerp3, pathLength, segDist, triDist } from './geom';
 import { CANYON } from './open';
 import type { CityQuery } from './query';
 import type { Street, Vec3 } from './types';
@@ -65,15 +65,24 @@ function site(q: CityQuery, s: Street, along: number, rnd: (salt: number) => num
     const half = length / 2;
     const ends = [-half, 0, half].map((t): Vec3 => [at[0] + across[0] * t, at[1], at[2] + across[1] * t]);
     // Another street close over or under it, or a line of sight through it: the chain ends here.
-    if (ends.some((p) => !free(q, p, kind === 'bridge' && s.gap > 0))) return;
+    if (ends.some((p) => !free(q, p, kind === 'bridge' && s.gap > 0)) || rides(q, at, across, half)) return;
     out.push({ id: `${s.id}/over-${k}-${j}`, street: s.id, kind, at, across, length, width: DECK[kind], over, from });
     const pipe: Vec3 = [foot[0] + (b[0] - a[0]) / flat * 5, foot[1] + over + 3.2, foot[2] + (b[2] - a[2]) / flat * 5];
-    if (rnd(40 + j) < 0.6 && over + 5 < s.open && [-half, 0, half].every((t) => free(q, [pipe[0] + across[0] * t, pipe[1], pipe[2] + across[1] * t], true))) {
+    if (rnd(40 + j) < 0.6 && over + 5 < s.open && !rides(q, pipe, across, half) && [-half, 0, half].every((t) => free(q, [pipe[0] + across[0] * t, pipe[1], pipe[2] + across[1] * t], true))) {
       out.push({ id: `${s.id}/pipe-${k}-${j}`, street: s.id, kind: 'pipe', at: pipe, across, length: s.gap + 5, width: DECK.pipe, over: over + 3.2 });
     }
     from = at;
     side = -side;
   }
+}
+
+/** Does a ride pass where this one would hang? */
+function rides(q: CityQuery, at: Vec3, across: readonly [number, number], half: number): boolean {
+  for (let t = -half; t <= half + 1; t += 2) for (const r of q.plan.rides) {
+    const p: Vec3 = [at[0] + across[0] * t, at[1] - 1.5, at[2] + across[1] * t], n = r.path.length;
+    for (let i = 0; i + (r.loop ? 0 : 1) < n; i++) if (segDist(p, r.path[i], r.path[(i + 1) % n]) < 8) return true;
+  }
+  return false;
 }
 
 function free(q: CityQuery, p: Vec3, wide: boolean): boolean {

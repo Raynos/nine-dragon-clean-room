@@ -28,7 +28,7 @@ const OPEN: Readonly<Record<string, Readonly<Record<string, number>>>> = {
     'east-road': 10, 'rim-balcony': 40, 'toll-lane': 30, 'rim-row': 45, 'arcade-east': 28, 'awning-walk': 28, 'dyers-row': 30, 'bridge-foot': 20,
   },
   'through-tower-station': {
-    'north-road': 55, 'tower-stair': 30, 'freight-lane': 30, 'viaduct-lane': 42, 'roof-stair': 12, 'customs-bridge': 20,
+    'north-road': 55, 'tower-stair': 30, 'freight-lane': 30, 'viaduct-lane': 34, 'roof-stair': 12, 'customs-bridge': 20,
   },
   'west-market': {
     'gate-road': 60, 'hawkers-lane': 25, roofs: 35, 'wholesale-row': 30, 'arcade-west': 28, 'awning-roofs': 28, 'viaduct-street': 48, 'station-way': 12,
