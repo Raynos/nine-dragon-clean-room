@@ -18,7 +18,7 @@ export const MAIN: readonly Quest[] = [
       { text: 'See off the Golden Carp Boys', start: ['seven.company'], goal: { do: 'fight', den: 'dragon-gate-square:tea-yard', taunt: 'boy.tea' }, end: ['seven.first', 'seven.till'], xp: 90, coins: 45 },
       { text: 'See what Auntie Seven sells', goal: { do: 'shop', to: 'seven' } },
       {
-        text: 'Go up to the broken clock yard', cast: { ling: 'dragon-gate-square:clock-yard' },
+        text: 'Go to the broken clock', cast: { ling: 'dragon-gate-square:clock-yard' },
         goal: { do: 'use', at: 'dragon-gate-square:clock-yard', verb: 'Read the note', read: 'Gone to look at a door. Through-Tower. Back by six. Ma' }, end: ['courier.gone', 'ling.train', 'ling.home'],
       },
     ],
@@ -26,7 +26,8 @@ export const MAIN: readonly Quest[] = [
   {
     id: 'doors-that-stick', name: 'Doors That Stick', main: true, district: 'through-tower-station', level: 1, teaches: 'dodge', after: ['covered-road'], xp: 100, coins: 25,
     steps: [
-      { text: 'Take the train one stop', cast: { yeung: 'eighteen-steps:stair-high', ling: 'eighteen-steps:stair-high-2' }, goal: { do: 'ride', line: 'monorail', to: 'through-tower-station:station' } },
+      // on foot, under the running trains, with the tower in sight all the way: the first ride is quest 3's
+      { text: 'Follow Train Street to the tower', cast: { yeung: 'eighteen-steps:stair-high', ling: 'eighteen-steps:stair-high-2' }, goal: { do: 'go', at: 'through-tower-station:station', near: 14 } },
       {
         text: 'Talk to the conductor',
         goal: {

@@ -1,28 +1,44 @@
-// Draws the people. The nearest few are real bodies from the hero kit, handed from one passer-by to the next while nobody
-// looks closely; everybody else is a plain figure in the same colours, all of them in three draws. The quests' own people
-// come first and keep a body of their own. Stalls are stand-ins until the look lane builds them.
+// Draws the people. The nearest few are real bodies from the hero kit, handed from one passer-by to the next and dyed in their
+// colours; everybody else is a figure made from the same body (figures.ts), one draw for each of the street's few looks. The
+// quests' own people come first and keep a body of their own. What a body is made of comes from a worker (tailoring.ts).
 import * as THREE from 'three/webgpu';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { color, smoothstep, uv } from 'three/tsl';
 import type { Vec } from '../core/hook';
 import { angDiff, hash2, hashStr } from '../core/rng';
 import type { FacePose } from '../hero/anim/face';
-import { create, type Hero } from '../hero/hero';
-import { townOutfit } from '../hero/outfits';
+import type { Hero } from '../hero/hero';
 import type { HeroState } from '../hero/state';
+import { Body } from './body';
+import { cut, dyeOf, type Dye } from './clothes';
 import type { Live } from './crowd';
-import { STALL } from './ground';
-import type { StreetVoiceId } from './lines';
-import type { Stall } from './plan';
+import { Figures, clipOf } from './figures';
+import { LOOP, type Job } from './jobs';
+import { Lion } from './lion';
+import { LOOKS, like, likest, lookOf, type LookId, type LookSpec } from './looks';
+import { furniture, type Piece } from './props';
+import { Shared } from './shared';
+import type { Made, Order } from './tailor';
+import { kitOf, orders, tailoring } from './tailoring';
 
-/** bodies at once, theirs included; and a body goes no farther off than this (m) */
-export const BODIES = { phone: 12, desktop: 16 } as const;
-const REACH = 34;
+/** a body goes no farther off than this (m) */
+const REACH = { phone: 22, desktop: 34 } as const;
+/** a quest person's own body is begun when they are this near, long before it is seen (m) */
+const AHEAD = 90;
+/** the layer that mirrors skip: look/kit.ts's, by value, so that the street does not bring the look's code with it */
+export const LAYER_SMALL = 1;
 /** who has a body keeps it until somebody else is this much nearer (m) */
 const KEEP = 4;
-/** s between two bodies made: while the eye is still, and while it moves. Each costs a few frames on a phone */
-const PACE = { still: 0.4, moving: 2.5 } as const;
-/** plain figures at most */
-const MOST = 160;
+/** with every body like them taken, somebody this near gets one that is nearly right (m) */
+const ANY = 9;
+/** bodies farther off than these move on every second frame, and on every third (m) */
+const HALF = 9, THIRD = 17;
+/** nobody is drawn beyond this (m) */
+const FAR = 140;
+
+/** the top of a head, in metres: over the feet, and in front of them (an old back bends) */
+export interface Crown { up: number; out: number }
+const _c = new THREE.Vector3();
+export function crownOf(h: Hero): Crown { const p = h.sockets.head.getWorldPosition(_c).sub(h.group.position), a = h.group.rotation.y; return { up: p.y, out: p.x * Math.sin(a) + p.z * Math.cos(a) }; }
 
 /** Somebody to draw. `key` is who they are: the same body every time. */
 export interface Figure {
@@ -33,122 +49,195 @@ export interface Figure {
   look?: Vec | null;
   /** HeroState's */
   talk?: number; face?: FacePose | null; action?: HeroState['action'];
+  /** what their hands are at */
+  job?: Job | null;
   /** who they are, when the street may not choose: 0 man to 1 woman, and years */
-  sex?: number; age?: number;
+  sex?: number; age?: number; /** m */ height?: number;
 }
 
-/** the people behind the voices (lines.ts, STREET_VOICES) */
-const CAST: Record<StreetVoiceId, { sex: number; age: number }> = {
-  bun: { sex: 0, age: 52 }, skewer: { sex: 1, age: 34 }, tout: { sex: 0, age: 45 }, granny: { sex: 1, age: 78 }, tiles: { sex: 0, age: 66 }, shop: { sex: 1, age: 22 }, porter: { sex: 0, age: 28 }, station: { sex: 1, age: 30 },
-};
-/** the street's bodies, in the order they are made */
-const BODY: readonly StreetVoiceId[] = ['shop', 'granny', 'porter', 'bun', 'tiles', 'skewer', 'shop', 'granny', 'porter', 'tiles', 'skewer', 'bun', 'shop', 'porter', 'granny', 'tiles'];
-const seedOf = (i: number): number => 211 + i * 37;
-
-interface Shown { pos: Vec; facing: number; vel: Vec }
-interface Body { hero: Hero; st: HeroState; who: string | null; voice: StreetVoiceId | null; /** frames since it was handed over: hidden for the first, so the cloth is at rest */ age: number }
+interface Shown { pos: Vec; facing: number; vel: Vec; /** how often round its clip a figure has been */ round: number }
+interface One { f: Figure; look: LookId; dye: Dye; seed: number; ours: boolean; near: number; far: number }
+const FIGURE = 1.72;
 
 export class TownView {
   readonly group = new THREE.Group();
-  /** ms the last body took to make, and how many there are */
+  /** ms the last body held the frame while it was put together, and the most any did */
   made = 0; slowest = 0;
+  /** how many bodies there are, and how many figures and bodies were drawn last */
+  get bodies(): number { return this.pool.length + this.own.size; }
+  readonly seen = { bodies: 0, figures: 0 };
   private readonly pool: Body[] = [];
   private readonly own = new Map<string, Body>();
+  private readonly figures = new Map<LookId, Figures>();
+  private readonly shared = new Shared();
   private readonly shown = new Map<string, Shown>();
-  private readonly robe: THREE.InstancedMesh;
-  private readonly head: THREE.InstancedMesh;
-  private readonly foot: THREE.InstancedMesh;
-  private readonly coats: THREE.Color[];
-  private since = 0;
-  private readonly eye: Vec = { x: 0, y: 0, z: 0 };
+  private readonly who = new Map<string, Pick<One, 'look' | 'dye' | 'seed'>>();
+  private readonly tall = new Map<string, number>();
+  private readonly shade: THREE.InstancedMesh;
   private readonly m = new THREE.Matrix4();
   private readonly q = new THREE.Quaternion();
   private readonly p = new THREE.Vector3();
   private readonly s = new THREE.Vector3();
+  private readonly frustum = new THREE.Frustum();
+  private readonly ball = new THREE.Sphere();
+  private frame = 0;
 
-  constructor(scene: THREE.Scene, private readonly tier: 'phone' | 'desktop') {
-    const cloth = new THREE.MeshStandardNodeMaterial({ roughness: 0.95 }), skin = new THREE.MeshStandardNodeMaterial({ roughness: 0.8, vertexColors: true });
-    const dark = new THREE.MeshBasicNodeMaterial({ color: 0x000000, transparent: true, opacity: 0.28, depthWrite: false });
-    this.robe = new THREE.InstancedMesh(robe(), cloth, MOST);
-    this.head = new THREE.InstancedMesh(head(), skin, MOST);
-    this.foot = new THREE.InstancedMesh(new THREE.CircleGeometry(0.36, 14).rotateX(-Math.PI / 2).translate(0, 0.03, 0), dark, MOST);
-    for (const x of [this.robe, this.head, this.foot]) { x.count = 0; x.frustumCulled = false; this.group.add(x); }
-    this.robe.castShadow = this.head.castShadow = tier === 'desktop';
-    // (there before the first draw, or the material is made without it)
-    this.robe.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(MOST * 3), 3);
-    this.coats = BODY.map((v, i) => new THREE.Color(...townOutfit(seedOf(i), CAST[v].age).coat.col).multiplyScalar(1.6));
+  constructor(scene: THREE.Scene, private readonly tier: 'phone' | 'desktop', private readonly camera: THREE.Camera | null = null) {
+    // a soft one under everybody, as the hero has (ground/day.ts)
+    const soft = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+    soft.colorNode = color(0x2a2a33); soft.opacityNode = smoothstep(1, 0.2, uv().sub(0.5).length().mul(2)).mul(0.5);
+    this.shade = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.25, 1.25).rotateX(-Math.PI / 2).translate(0, 0.025, 0), soft, 200);
+    this.shade.count = 0; this.shade.frustumCulled = false;
+    this.group.add(this.shade); this.unmirrored(this.shade);
     scene.add(this.group);
   }
-  get bodies(): number { return this.pool.length + this.own.size; }
-
-  stalls(list: readonly Stall[]): void {
-    if (!list.length) return;
-    const wood = new THREE.InstancedMesh(stall(), new THREE.MeshStandardNodeMaterial({ roughness: 0.85, vertexColors: true }), list.length);
-    const roof = new THREE.InstancedMesh(canopy(), new THREE.MeshStandardNodeMaterial({ roughness: 0.9, side: THREE.DoubleSide }), list.length);
-    list.forEach((s, i) => {
-      this.m.compose(this.p.set(s.x, s.y, s.z), this.q.setFromAxisAngle(UP, s.face), this.s.set(1, 1, 1));
-      wood.setMatrixAt(i, this.m); roof.setMatrixAt(i, this.m);
-      roof.setColorAt(i, new THREE.Color(CANVAS[Math.floor(s.seed * CANVAS.length)]));
-    });
-    for (const x of [wood, roof]) { x.castShadow = this.tier === 'desktop'; x.receiveShadow = true; x.computeBoundingSphere(); this.group.add(x); }
+  /** where the top of somebody's head is, for a name to hang over: their own body's, or the figure's */
+  crown(key: string): Crown {
+    const b = this.own.get(key) ?? this.pool.find((x) => x.who === key);
+    return b && b.hero.group.visible ? crownOf(b.hero) : { up: this.tall.get(key) ?? FIGURE, out: 0 };
   }
 
-  /** Once a frame. `talk`: the street's speaker, what their face does, and who listens to them */
-  draw(dt: number, eye: Vec, street: Iterable<Live>, yours: readonly Figure[], talk: { speaker: Live | null; party: readonly Live[]; face: FacePose | null; loud: number }): void {
-    const all: { f: Figure; voice: StreetVoiceId | null; near: number }[] = yours.map((f) => ({ f, voice: null, near: -1000 + gap(f.pos, eye) }));
+  // ---------------------------------------------------------------- making them
+  /**
+   * Asks for everybody, and waits for what the first picture needs: the figures, and the bodies of the quests' people who
+   * are near. The street's own bodies come as the worker has them, and until then their people are figures.
+   */
+  async make(yours: readonly Figure[]): Promise<void> {
+    const pool: Promise<void>[] = [], figures: Promise<void>[] = [], street = orders(this.tier), own = yours.map((f) => this.theirs(f));
+    for (const { look, o, done } of street) {
+      if (o.figure) figures.push(done.then((m) => { const f = new Figures(m.figure!); this.figures.set(look, f); this.group.add(f.mesh); this.unmirrored(f.mesh); f.begin(); f.add(0, -50, 0, 0, 1, 'idle', 0, dyeOf(1, 'shop')); f.end(); }));
+      pool.push(done.then(async (m) => { await this.turn(); const b = this.body(o, m, look, LOOKS[look].props); this.pool.push(b); }));
+    }
+    this.shade.count = 1;
+    await Promise.all([...own, ...figures, pool[0]]);
+  }
+  /**
+   * Draws each of them once behind the loading screen, one a frame, so that the street's few shaders are built there: they
+   * are all it will ever need, whoever comes later. `drawn`: when the next frame has been (View.drawn).
+   */
+  async rehearse(drawn: () => Promise<void>): Promise<void> {
+    for (const o of this.group.children) o.visible = false;
+    for (const o of [...this.group.children]) { const cull = o.frustumCulled; o.frustumCulled = false; o.visible = true; await drawn(); o.visible = false; o.frustumCulled = cull; }
+    for (const o of this.group.children) o.visible = true;
+  }
+  ready(): void { for (const b of [...this.pool, ...this.own.values()]) b.hero.group.visible = false; this.playing = true; }
+  private playing = false;
+  /** one at a time, each in a frame of its own: what is left to do here takes a few ms */
+  private queue: Promise<void> = Promise.resolve();
+  private turn(): Promise<void> { return (this.queue = this.queue.then(() => new Promise((go) => { if (this.playing) requestAnimationFrame(() => requestAnimationFrame(() => go())); else setTimeout(go); }))); }
+  private readonly asked = new Set<string>();
+  /** somebody of the quests' gets a body of their own */
+  private async theirs(f: Figure): Promise<void> {
+    if (this.asked.has(f.key)) return;
+    this.asked.add(f.key);
+    const { seed, dye } = this.is(f, true, null), age = f.age ?? 35, params = Object.fromEntries(Object.entries({ sex: f.sex, age, height: f.height }).filter(([, v]) => v !== undefined));
+    const o: Order = { key: f.key, seed, tier: kitOf(this.tier), params, outfit: cut(seed, age, { hat: false }) }, m = await tailoring().make(o);
+    await this.turn();
+    const b = this.body(o, m, null, []);
+    b.dye(dye);
+    this.own.set(f.key, b);
+  }
+  private body(o: Order, m: Made, look: LookId | null, props: LookSpec['props']): Body {
+    const from = performance.now(), face = new THREE.Texture(m.face as unknown as HTMLImageElement);
+    face.colorSpace = THREE.SRGBColorSpace; face.anisotropy = 4; face.generateMipmaps = true; face.needsUpdate = !!m.face;
+    const b = new Body(o, m, face, this.shared, look, props);
+    // (a phone has one shadow map, for the hero and the near walls)
+    if (this.tier === 'phone') b.hero.group.traverse((x) => { x.castShadow = false; });
+    this.unmirrored(b.hero.group);
+    b.hero.group.visible = false;
+    this.group.add(b.hero.group);
+    this.made = performance.now() - from;
+    this.slowest = Math.max(this.slowest, this.made);
+    return b;
+  }
+  /** A phone's wet ground does not mirror people: it would draw each of them twice, and build their shaders twice */
+  private unmirrored(o: THREE.Object3D): void { if (this.tier === 'phone') o.traverse((x) => x.layers.set(LAYER_SMALL)); }
+
+  /** what stands about: stalls, stools, the drum */
+  furnish(list: readonly Piece[]): void {
+    if (!list.length) return;
+    const m = new THREE.Mesh(furniture(list), new THREE.MeshStandardNodeMaterial({ roughness: 0.85, vertexColors: true }));
+    m.castShadow = this.tier === 'desktop'; m.receiveShadow = true; m.name = 'furniture';
+    this.group.add(m); this.unmirrored(m);
+  }
+
+  /** a lion dances here, in a ring so wide (m) */
+  dance(at: Vec, wide: number): void { const l = new Lion(at, wide); if (this.tier === 'phone') l.mesh.castShadow = false; this.group.add(l.mesh); this.unmirrored(l.mesh); this.lions.push(l); }
+  private readonly lions: Lion[] = [];
+
+  // ---------------------------------------------------------------- drawing them
+  /** how somebody looks, the same every time they come by */
+  private is(f: Figure, theirs: boolean, a: Live | null): Pick<One, 'look' | 'dye' | 'seed'> {
+    let w = this.who.get(f.key);
+    if (!w) {
+      const seed = theirs ? 1 + (hashStr(f.key) % 100000) : a!.who.seed, kind = a?.who.kind;
+      this.who.set(f.key, (w = { look: theirs ? likest(f.sex, f.age, f.height) : lookOf(a!.who.voice, kind), dye: dyeOf(seed, kind ?? a?.who.voice ?? 'shop'), seed }));
+    }
+    return w;
+  }
+  private inSight(p: Vec, r: number): boolean { return !this.camera || this.frustum.intersectsSphere((this.ball.center.set(p.x, p.y + 0.9, p.z), (this.ball.radius = r), this.ball)); }
+
+  /** Once a frame. `talk`: the street's speaker, what their face does, and who listens to them; `yoursAt`: the hero */
+  draw(dt: number, eye: Vec, street: Iterable<Live>, yours: readonly Figure[], talk: { speaker: Live | null; party: readonly Live[]; face: FacePose | null; loud: number }, yoursAt: Vec | null = null): void {
+    if (!this.playing) return;
+    this.frame++;
+    if (this.camera) this.frustum.setFromProjectionMatrix(this.m.multiplyMatrices(this.camera.projectionMatrix, this.camera.matrixWorldInverse), this.camera.coordinateSystem);
+    const all: One[] = yours.map((f) => { const far = gap(f.pos, eye); return { f, ...this.is(f, true, null), ours: false, near: -1000 + far, far }; });
     const has = new Set(this.pool.map((b) => b.who));
     for (const a of street) {
-      const key = a.who.id, d = gap(a.pos, eye), speaks = talk.speaker === a, s = talk.speaker;
-      all.push({ voice: a.who.voice, near: d - (has.has(key) ? KEEP : 0) - (speaks ? 8 : 0), f: {
-        key, pos: a.pos, facing: a.facing, pace: Math.hypot(a.vel.x, a.vel.z), action: a.act,
+      const key = a.who.id, far = gap(a.pos, eye), speaks = talk.speaker === a, s = talk.speaker, f: Figure = {
+        key, pos: a.pos, facing: a.facing, pace: Math.hypot(a.vel.x, a.vel.z), action: a.act, job: a.job,
         look: a.look ?? (s && !speaks && talk.party.includes(a) ? { x: s.pos.x, y: s.pos.y + 1.5, z: s.pos.z } : null),
         ...(speaks && { face: talk.face, talk: talk.loud }),
-      } });
+      };
+      all.push({ f, ...this.is(f, false, a), ours: true, far, near: far - (has.has(key) ? KEEP : 0) - (speaks ? 8 : 0) + (this.inSight(a.pos, 2) ? 0 : 12) });
     }
     all.sort((a, b) => a.near - b.near);
     const seen = new Set(all.map((x) => x.f.key));
     for (const k of this.shown.keys()) if (!seen.has(k)) this.shown.delete(k);
 
     // ---- who gets a body: the nearest, theirs before ours
-    const most = BODIES[this.tier], want = all.filter((x) => x.f.key && gap(x.f.pos, eye) < REACH).slice(0, most), bodied = new Set(want.map((x) => x.f.key));
-    for (const b of this.pool) if (b.who && !bodied.has(b.who)) b.who = null;
-    this.since += dt;
-    const still = gap(this.eye, eye) < 1.5 * dt, pace = still ? PACE.still : PACE.moving;
-    Object.assign(this.eye, eye);
-    const got = new Map<string, Body>();
+    const reach = REACH[this.tier], got = new Map<string, Body>(), free = new Set(this.pool);
+    for (const f of yours) if (this.playing && !this.asked.has(f.key) && gap(f.pos, eye) < AHEAD) void this.theirs(f);
+    const want = all.filter((x) => x.far < reach);
+    for (const x of want) if (x.ours) { const b = this.pool.find((k) => k.who === x.f.key); if (b) { got.set(x.f.key, b); free.delete(b); } } else { const b = this.own.get(x.f.key); if (b) got.set(x.f.key, b); }
     for (const x of want) {
-      const { key } = x.f;
-      let b = x.voice ? this.pool.find((k) => k.who === key) : this.own.get(key);
-      if (!b && x.voice) { b = this.pool.find((k) => !k.who && k.voice === x.voice) ?? (this.full(most) ? this.pool.find((k) => !k.who) : undefined); if (b) { b.who = key; b.age = 0; } }
-      if (!b && this.since > pace && !this.full(most + (x.voice ? 0 : 4))) b = this.make(x.f, x.voice);
-      if (b) got.set(key, b);
+      if (!x.ours || got.has(x.f.key)) continue;
+      // a body nobody has, or that of somebody farther off than this one
+      let b = [...free].find((k) => k.look === x.look) ?? (x.far < ANY ? [...free].find((k) => k.look && like(k.look, x.look)) : undefined);
+      if (!b) { const y = [...want].reverse().find((k) => k.ours && k.near > x.near && got.get(k.f.key)?.look === x.look); if (y) { b = got.get(y.f.key)!; got.delete(y.f.key); } }
+      if (b) { free.delete(b); b.job = x.f.job ?? null; b.give(x.f.key); b.dye(x.dye); got.set(x.f.key, b); }
     }
+    for (const b of free) b.who = null;
 
     // ---- everybody, where they are now
-    let n = 0;
-    for (const { f, voice, near } of all) {
-      const s = this.place(f, dt), b = got.get(f.key), seed = hashStr(f.key), look = voice ? lookOf(voice, seed) : -1;
-      if (b && b.age++ > 0) { this.move(b, s, f, dt); b.hero.group.visible = true; }
-      else {
-        if (b) this.move(b, s, f, dt);
-        if (n >= MOST || near > 140) continue;
-        const tall = (voice === 'granny' ? 0.92 : 0.96) + 0.09 * hash2(seed, 5), sway = f.pace > 0.3 ? Math.abs(Math.sin((s.pos.x + s.pos.z) * 2.1)) * 0.03 : 0;
-        this.m.compose(this.p.set(s.pos.x, s.pos.y + sway, s.pos.z), this.q.setFromAxisAngle(UP, s.facing), this.s.set(tall, tall, tall));
-        for (const x of [this.robe, this.head, this.foot]) x.setMatrixAt(n, this.m);
-        this.robe.setColorAt(n, look >= 0 ? this.coats[look] : GREY);
-        n++;
-      }
+    for (const f of this.figures.values()) f.begin();
+    let n = 0, bodies = 0, figures = 0;
+    for (const x of all) {
+      const { f, far } = x, s = this.place(f, dt), b = got.get(f.key), look = x.look, kit = this.figures.get(look) ?? this.figures.values().next().value;
+      const clip = clipOf({ pace: f.pace, job: f.job, nod: f.action?.name === 'nod' }), tall = x.ours ? 0.97 + 0.06 * hash2(x.seed, 5) : (f.height ?? LOOKS[look as 'child'].height ?? 1.7) / (kit?.tall ?? FIGURE);
+      s.round += f.pace > 0.25 ? (f.pace * dt) / ((kit?.stride(clip) ?? 1) * tall) : dt / (clip === 'nod' ? 0.7 : LOOP);
+      const sight = far < FAR && this.inSight(s.pos, this.tier === 'phone' ? 1.4 : 4);
+      if (b) this.move(b, s, f, dt, far, sight);
+      if (b && b.age > 1) b.hero.group.visible = sight;
+      if (!sight) continue;
+      if (b && b.age > 1) bodies++;
+      else if (kit) { kit.add(s.pos.x, s.pos.y, s.pos.z, s.facing, tall, clip, s.round + hash2(x.seed, 8), x.dye); figures++; }
+      this.tall.set(f.key, tall * (kit?.tall ?? FIGURE));
+      if (n < 200) this.shade.setMatrixAt(n++, this.m.compose(this.p.set(s.pos.x, s.pos.y, s.pos.z), this.q.identity(), this.s.setScalar(tall)));
     }
-    for (const b of [...this.pool, ...this.own.values()]) if (![...got.values()].includes(b)) b.hero.group.visible = false;
-    for (const x of [this.robe, this.head, this.foot]) { x.count = n; x.instanceMatrix.needsUpdate = true; }
-    this.robe.instanceColor!.needsUpdate = true;
+    for (const l of this.lions) if ((l.mesh.visible = gap(l.where, eye) < FAR && this.inSight(l.where, 2.5))) l.draw(dt, yoursAt ?? eye, 0.6);
+    for (const f of this.figures.values()) f.end();
+    const used = new Set(got.values());
+    for (const b of [...this.pool, ...this.own.values()]) if (!used.has(b)) b.hero.group.visible = false;
+    this.shade.count = n; this.shade.instanceMatrix.needsUpdate = true;
+    this.seen.bodies = bodies; this.seen.figures = figures;
   }
-  private full(most: number): boolean { return this.pool.length + this.own.size >= most; }
 
   /** between ticks they go on as they were going; the far ones are thought about only now and then */
   private place(f: Figure, dt: number): Shown {
     let s = this.shown.get(f.key);
-    if (!s || gap(s.pos, f.pos) > 4) this.shown.set(f.key, (s = { pos: { ...f.pos }, facing: f.facing, vel: { x: 0, y: 0, z: 0 } }));
+    if (!s || gap(s.pos, f.pos) > 4) this.shown.set(f.key, (s = { pos: { ...f.pos }, facing: f.facing, vel: { x: 0, y: 0, z: 0 }, round: s?.round ?? 0 }));
     const k = 1 - Math.exp(-11 * dt), x = s.pos.x, z = s.pos.z;
     s.pos.x += Math.sin(f.facing) * f.pace * dt * 0.92; s.pos.z += Math.cos(f.facing) * f.pace * dt * 0.92;
     for (const a of ['x', 'y', 'z'] as const) s.pos[a] += (f.pos[a] - s.pos[a]) * k;
@@ -156,61 +245,20 @@ export class TownView {
     if (dt > 0) { const e = 1 - Math.exp(-14 * dt); s.vel.x += ((s.pos.x - x) / dt - s.vel.x) * e; s.vel.z += ((s.pos.z - z) / dt - s.vel.z) * e; }
     return s;
   }
-  private move(b: Body, s: Shown, f: Figure, dt: number): void {
-    const { st } = b, walks = f.pace > 0.2 && b.age > 1;
+  private move(b: Body, s: Shown, f: Figure, dt: number, far: number, sight: boolean): void {
+    const { st } = b, { group } = b.hero, walks = f.pace > 0.2 && b.age > 1, every = !sight ? 12 : far > THIRD ? 3 : far > HALF ? 2 : 1;
+    b.due += dt;
     Object.assign(st.pos, s.pos);
     st.facing = s.facing;
+    // (a body two frames old has to have been drawn up once: the cloth and the pose come from there)
+    if (b.age++ > 1 && (this.frame + b.hero.group.id) % every) { group.position.set(s.pos.x, s.pos.y, s.pos.z); group.rotation.y = s.facing; return; }
     st.vel.x = walks ? s.vel.x : 0; st.vel.z = walks ? s.vel.z : 0;
     st.lookAt = f.look ?? null;
     st.action = f.action ?? null; st.talk = f.talk ?? 0; st.face = f.face ?? null;
-    b.hero.update(dt, st);
-  }
-  private make(f: Figure, voice: StreetVoiceId | null): Body {
-    const from = performance.now(), i = this.pool.length, who = voice ? BODY[i % BODY.length] : null, seed = voice ? seedOf(i) : 1 + (hashStr(f.key) % 100000), is = who ? CAST[who] : { sex: f.sex, age: f.age };
-    const params = Object.fromEntries(Object.entries(is).filter(([, v]) => v !== undefined)), hero = create(params, seed, this.tier === 'phone' ? 'npcPhone' : 'npc', { outfit: townOutfit(seed, is.age ?? 35) });
-    const b: Body = { hero, who: null, voice: who, age: 0, st: { pos: { ...f.pos }, facing: f.facing, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move' } };
-    // (a phone has one shadow map, for the hero and the near walls)
-    if (this.tier === 'phone') hero.group.traverse((o) => { o.castShadow = false; });
-    hero.group.visible = false;
-    this.group.add(hero.group);
-    // a body made for one voice may not be the one that asked: it is theirs the next time round
-    if (voice) { if (who === voice) b.who = f.key; this.pool.push(b); } else { b.who = f.key; this.own.set(f.key, b); }
-    this.since = 0;
-    this.made = performance.now() - from;
-    this.slowest = Math.max(this.slowest, this.made);
-    return b;
+    b.job = f.pace > 2.6 ? (f.job === 'parcel' ? 'parcel' : null) : f.pace > 0.25 && f.job !== 'carry' && f.job !== 'parcel' ? null : (f.job ?? null);
+    b.update(Math.min(0.1, b.due), far < 14);
+    b.due = 0;
   }
 }
 
-const UP = new THREE.Vector3(0, 1, 0), GREY = new THREE.Color(0x4a4d52);
-const CANVAS = [0x8c2f24, 0x2f5d62, 0x9a6a24, 0x3f4f3a, 0x5b3a57];
 const gap = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
-/** the body somebody would have, so that the plain figure wears its coat */
-const lookOf = (voice: StreetVoiceId, seed: number): number => { const l = BODY.flatMap((v, i) => (v === voice ? [i] : [])); return l.length ? l[seed % l.length] : seed % BODY.length; };
-
-function tint(g: THREE.BufferGeometry, c: number): THREE.BufferGeometry {
-  const out = g.index ? g.toNonIndexed() : g, k = new THREE.Color(c), full = new Float32Array(out.attributes.position.count * 3);
-  for (let i = 0; i < full.length; i += 3) k.toArray(full, i);
-  out.setAttribute('color', new THREE.BufferAttribute(full, 3));
-  return out;
-}
-/** a coat with somebody in it: 1.45 m to the shoulders' top */
-function robe(): THREE.BufferGeometry {
-  const at = (pts: [number, number][], sides: number): THREE.BufferGeometry => new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), sides);
-  const trunk = at([[0.17, 0.02], [0.2, 0.5], [0.17, 0.95], [0.21, 1.28], [0.17, 1.4], [0.06, 1.46]], 10).scale(1.15, 1, 0.8);
-  const arm = (k: 1 | -1) => new THREE.CapsuleGeometry(0.055, 0.5, 2, 6).rotateZ(k * 0.1).translate(k * 0.27, 1.06, 0.02);
-  return mergeGeometries([trunk, arm(1), arm(-1)].map((g) => g.toNonIndexed()))!;
-}
-function head(): THREE.BufferGeometry {
-  return mergeGeometries([tint(new THREE.SphereGeometry(0.105, 10, 8).scale(0.9, 1.12, 1).translate(0, 1.58, 0.015), 0xa9795a), tint(new THREE.SphereGeometry(0.118, 10, 6, 0, Math.PI * 2, 0, 1.75).rotateX(-0.35).translate(0, 1.595, -0.005), 0x17130f)])!;
-}
-/** counter, two posts and a few things on it, from the back (z 0) out */
-function stall(): THREE.BufferGeometry {
-  const box = (w: number, h: number, d: number, x: number, y: number, z: number, c: number): THREE.BufferGeometry => tint(new THREE.BoxGeometry(w, h, d).translate(x, y, z), c);
-  const { long, high, deep, canopy: top } = STALL, pot = (x: number): THREE.BufferGeometry => tint(new THREE.CylinderGeometry(0.2, 0.18, 0.2, 10).translate(x, high + 0.1, deep - 0.28), 0xb08a55);
-  return mergeGeometries([box(long, high - 0.06, 0.5, 0, (high - 0.06) / 2, deep - 0.27, 0x4d3a2a), box(long + 0.1, 0.06, 0.6, 0, high - 0.03, deep - 0.28, 0x7a5c3d), ...[-1, 1].map((k) => box(0.06, top, 0.06, (k * long) / 2, top / 2, deep - 0.02, 0x3a2d22)), pot(-0.5), pot(0), box(0.5, 0.12, 0.32, 0.52, high + 0.06, deep - 0.28, 0x8a3b2a)])!;
-}
-function canopy(): THREE.BufferGeometry {
-  const { long, canopy: top, reach } = STALL;
-  return new THREE.PlaneGeometry(long + 0.5, reach + 0.1, 1, 1).rotateX(-Math.PI / 2 + 0.14).translate(0, top + 0.05, reach / 2);
-}

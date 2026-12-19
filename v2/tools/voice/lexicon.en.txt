@@ -1,4 +1,4 @@
-# Made by lexicon.mjs; do not edit. How English words sound, in ARPAbet, | between two ways: 629 entries of the
+# Made by lexicon.mjs; do not edit. How English words sound, in ARPAbet, | between two ways: 638 entries of the
 # CMU Pronouncing Dictionary (github.com/cmusphinx/cmudict), without stress marks, AX for an unstressed AH.
 # What it lacks, and weak forms, are in lexicon.own.txt, which wins.
 #
@@ -97,6 +97,7 @@ bridge B R IH JH
 broke B R OW K
 broken B R OW K AX N
 button B AH T AX N
+buying B AY IH NG
 by B AY
 came K EY M
 canoe K AX N UW
@@ -122,6 +123,7 @@ coat K OW T
 coins K OY N Z
 colt K OW L T
 come K AH M
+company K AH M P AX N IY
 conductor K AX N D AH K T ER
 cooked K UH K T
 cool K UW L
@@ -137,6 +139,7 @@ cracks K R AE K S
 crooked K R UH K AX D
 crowbar K R OW B AA R
 cup K AH P
+cups K AH P S
 cushion K UH SH AX N
 dark D AA R K
 days D EY Z
@@ -156,6 +159,7 @@ dragon D R AE G AX N
 drinks D R IH NG K S
 drug D R AH G
 early ER L IY
+earned ER N D
 easy IY Z IY
 eat IY T
 edge EH JH
@@ -258,6 +262,7 @@ hook HH UH K
 hop HH AA P
 hot HH AA T
 hours AW ER Z | AW R Z
+house HH AW S
 how HH AW
 huge HH Y UW JH | Y UW JH
 hundred HH AH N D R AX D | HH AH N D R IH D | HH AH N ER D | HH AH N D ER D
@@ -399,6 +404,7 @@ pays P EY Z
 pear P EH R
 people P IY P AX L
 perfect P ER F EH K T | P ER F IH K T
+piece P IY S
 pink P IH NG K
 place P L EY S
 planks P L AE NG K S
@@ -508,6 +514,7 @@ somebody's S AH M B AA D IY Z
 something S AH M TH IH NG
 sound S AW N D
 source S AO R S
+spend S P EH N D
 spill S P IH L
 split S P L IH T
 spring S P R IH NG | S P ER IH NG
@@ -563,6 +570,7 @@ these DH IY Z
 they DH EY
 they're DH EH R
 things TH IH NG Z
+think TH IH NG K
 thinking TH IH NG K IH NG
 third TH ER D
 this DH IH S
@@ -584,6 +592,7 @@ torn T AO R N
 touch T AH CH
 tower T AW ER
 train T R EY N
+trains T R EY N Z
 trash T R AE SH
 truck T R AH K
 trunk T R AH NG K

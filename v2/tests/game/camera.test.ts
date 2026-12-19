@@ -1,0 +1,35 @@
+// The camera through the first ten minutes, as the page moves it, on the hand-built ground: never in a wall, never
+// looking at the floor, and whoever is about to strike in the picture.
+import { expect, it } from 'vitest';
+import type { Foe } from '../../src/foes/foe';
+import { angDiff } from '../../src/core/rng';
+import { inSolid, seen } from '../combat/seen';
+import { beginSunny } from './sunny';
+
+it.each([['402x874', 402 / 874], ['874x402', 874 / 402], ['1440x900', 1440 / 900]] as const)('at %s', async (name, aspect) => {
+  const sum = { frames: 0, solid: 0, fight: 0, steep: 0, blows: 0, shown: 0, any: 0 }, low: string[] = [], miss = new Map<string, number>();
+  // (three runs say nothing: one fight gone wrong is three points)
+  for (const seed of ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']) {
+    const p = await beginSunny(seed, { aspect }), { game: g, hero: h, cam, framing, bot: s } = p;
+    while (g.time < 420 && !g.log.isDone('doors-that-stick')) {
+      if (!p.tick()) continue;
+      const fighting = g.fight.fighting;
+      sum.frames++;
+      if (!cam.riding && inSolid(cam, g.fight.phys)) sum.solid++;
+      if (!fighting) continue;
+      sum.fight++;
+      if (cam.look.pitch < -0.95) { sum.steep++; if (low.length < 5) low.push(`${g.time.toFixed(1)} s ${h.pos.x.toFixed(0)} ${h.pos.z.toFixed(0)} pitch ${cam.look.pitch.toFixed(2)} own ${cam.pitch.toFixed(2)}`); }
+      const f = g.fight.director.tells.filter((t) => !t.done && t.foe.alive).map((t) => t.foe)[0] as Foe | undefined;
+      if (!f) continue;
+      sum.blows++;
+      const k = seen(cam, g.fight.phys, aspect, h.pos, f);
+      if (k >= 0.5) sum.shown++;
+      if (k > 0) sum.any++; else { const why = { off: 0, wall: 0, hero: 0 }; seen(cam, g.fight.phys, aspect, h.pos, f, why); const d = Math.hypot(f.pos.x - h.pos.x, f.pos.z - h.pos.z), hit = g.fight.director.tells.find((x) => x.foe === f)!, key = `${hit.struck ? 'after' : hit.locked ? 'set' : 'before'} ${f.kind.id} ${why.wall > 7 ? 'wall' : why.hero > 7 ? 'hero' : 'off'} ${d < 3 ? 'near' : d < 8 ? 'mid' : 'far'} ${f === framing.foe ? 'framed' : framing.foe ? 'other' : 'none'}`; miss.set(key, (miss.get(key) ?? 0) + 1); if (sum.frames % 10 === 0) { const t = g.fight.director.tells.find((x) => x.foe === f)!; low.push(`${seed} ${g.time.toFixed(1)} ${f.kind.id} ${t.attack.id} began ${(g.time - t.t0).toFixed(1)} d ${d.toFixed(1)} up ${(f.pos.y - h.pos.y).toFixed(1)} off ${angDiff(cam.yaw, Math.atan2(h.pos.x - f.pos.x, h.pos.z - f.pos.z)).toFixed(2)} half ${g.fight.halfView.toFixed(2)} pitch ${cam.look.pitch.toFixed(2)} idle ${cam.handsOff.toFixed(1)}`); } }
+    }
+  }
+  const pc = (a: number, b: number): string => `${((100 * a) / b).toFixed(1)}%`;
+  console.info(`${name}: ${sum.frames} frames, in a wall ${sum.solid}; ${sum.fight} of a fight, too steep ${sum.steep}; attacker half shown ${pc(sum.shown, sum.blows)}, some of him ${pc(sum.any, sum.blows)} of ${sum.blows}`, low, [...miss].sort((a, b) => b[1] - a[1]).slice(0, 12));
+  expect(sum.solid).toBe(0);
+  expect(sum.steep).toBe(0);
+  expect(sum.any / sum.blows).toBeGreaterThan(0.95); // the bar (docs/v2/POLISH.md)
+}, 300000);

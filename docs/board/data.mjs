@@ -2,19 +2,22 @@
 // Picture paths are inside the published page; build.mjs lists where the new ones come from.
 const SITE = 'https://raynos.github.io/nine-dragon-clean-room/';
 
-export const updated = '18 December 2026';
+export const updated = '19 December 2026';
 
 // What runs side by side. state: now, next or wait.
 export const lanes = [
-  { id: 'first-ten', title: 'Your first ten minutes', state: 'now', to: 'play', img: 'n/play-start.jpg',
-    now: 'Arrival, first quest, first scene, first fight, first level up and first shop, joined into one run you can play on a phone.',
-    next: 'A link for you to play, with a list of what still fails.' },
-  { id: 'taiping', title: 'Taiping Ward in grey', state: 'now', to: 'city-taiping-ward', img: 'n/taiping-over-03.jpg',
-    now: 'The first rough version stands: streets, flats and a washing deck stacked round one noodle court. Now it gets walked, and the weak views fixed.',
-    next: 'Once it passes on foot, the mockups are painted again on top of it.' },
-  { id: 'plan', title: 'How the whole city fits together', state: 'now', to: 'city', img: 'p/2026-12-18-section.jpg',
-    now: 'Which Districts stay, how you get from one to the next, which way you face and what you see in the distance.',
-    next: 'A 3D model here that you can turn, cut open and walk through.' },
+  { id: 'daylight', title: 'Daylight', state: 'now', to: 'plan-slice', img: 'n/day-rough.jpg',
+    now: 'About 5 out of 10 against the painting: bright plaster, warm stone, sun through cloth. Still on the old square.',
+    next: 'Put on the new hand-built square.' },
+  { id: 'first-ten', title: 'Your first ten minutes, on new streets', state: 'now', to: 'play', img: 'n/new-streets-play.jpg',
+    now: 'The game now runs on new streets built by hand, in plain colours: one straight market road, one open square, one street to the tower. It is online. A bot plays quests 1 and 2 from start to end.',
+    next: 'Real materials and daylight on these streets, a fuller square, and action on the way.' },
+  { id: 'taiping', title: 'Taiping Ward in grey', state: 'next', to: 'city-taiping-ward', img: 'n/taiping-day-03.jpg',
+    now: 'Round 2 is in: open to the sky, in daylight, and walked both ways by a bot. It waits for its turn as quest 5.',
+    next: 'The places you see first come first.' },
+  { id: 'plan', title: 'How the whole city fits together', state: 'now', to: 'city', img: 'n/city-open.jpg',
+    now: 'The opened city, as plain blocks. The square now gets full sun, and only the undercity is dark.',
+    next: 'West Market, once the first two quests play well.' },
   { id: 'mockups', title: 'Mockups, ten for each District', state: 'now', to: 'city', img: 'c/slice-dragon-vein-05-valve-floor.jpg',
     now: 'Round 1 for the six Districts of levels 1 to 6.',
     next: 'Round 2 is painted over real grey screenshots, one District at a time.' },
@@ -150,10 +153,10 @@ export const upper = [
 ];
 
 export const play = {
-  main: [SITE + 'play/?city=1&new=1', 'Play the first ten minutes', 'Rough but whole: the square, the first scene, the hook, a fight, a level up, the shop, the train and quest 2. Enemies and shopkeepers are still plain capsules, and some places are dark. Turn the sound on.'],
+  main: [SITE + 'play/?city=1&new=1', 'Play the first ten minutes', 'The new streets, in plain colours: market road, square, Train Street, tower. Quests 1 and 2, then it stops and says so. Enemies are still plain capsules.'],
   more: [
     [SITE + 'play/?city=1', 'Go on where you stopped', 'It saves by itself.'],
-    [SITE + 'play/?city=1&dress=1&at=dragon-gate-square&yaw=180', 'Walk the square with graphics', 'The Courier, rain, neon and the temple.'],
+    [SITE + 'play/?city=1&dress=1&at=dragon-gate-square&yaw=180', 'Walk the old dark square with graphics', 'The look before daylight. It will be replaced.'],
     [SITE + 'play/?scene=dont-go', 'Watch the first scene in the game', 'Turn the sound on.'],
     [SITE + 'play/?arena=1', 'Fight in the grey arena', 'Thirteen kinds of foe and three weapons.'],
     [SITE + 'play/?course=1', 'Try the movement course', 'Run, double jump, glide and hook.'],
@@ -232,6 +235,11 @@ export const checks = [
 
 // Open decisions. Keep each id forever: saved picks are keyed by it. use: the option built meanwhile.
 export const asks = [
+  { id: 'daylight', q: 'Which daylight should the city have?', why: 'All three are painted over the same camera in our real square. Sun after rain is being built now.', use: 'C', opts: [
+    ['A', 'Clear morning', 'Blue sky, dry stone, crisp shadows.', 'n/day-a.jpg'],
+    ['B', 'Golden afternoon', 'Low honey light. Saved for the last quest either way.', 'n/day-b.jpg'],
+    ['C', 'Sun after rain', 'Blue sky mirrored in wet stone, neon in the shade.', 'n/day-c.jpg'],
+  ] },
   { id: 'scene-acting', q: 'Would you act a few lines to your phone camera?', why: 'We have no motion capture, so faces in cutscenes are animated by hand. Filming a real face for the ten or so biggest lines would look more natural. It needs a small free face-tracking model. The film would stay on your machines and never go in the game.', use: 'A', opts: [['A', 'No, animate by hand', 'Nothing needed from you.'], ['B', 'Yes, I’ll do it', 'A few minutes of pulling faces. I send the lines.'], ['C', 'Decide after a few more rounds', 'See how far the hand-made faces get first.']] },
   { id: 'look-mist', q: 'How misty should the city be?', why: 'Same spot, same rain. Thin mist gives darker shadows and sharper signs. Heavy mist hides the far walls.', use: 'A', opts: [['A', 'Thin', 'Crisp and dark, closest to the painting.', 'p/2026-12-18-mist-A.jpg'], ['B', 'Middling', 'Softer, with some glow in the air.', 'p/2026-12-18-mist-B.jpg'], ['C', 'Heavy', 'Pale and quiet. Towers fade away.', 'p/2026-12-18-mist-C.jpg']] },
 ];
@@ -249,6 +257,14 @@ export const decided = [
 
 // Newest first: [day, title, text, pictures]. Append at the top, never rewrite.
 export const diary = [
+  ['19 December', 'The new streets are online', 'Quests 1 and 2, from the market road to the tower, in plain colours. On the iPhone simulator it held 30 frames a second. No person has played it yet. The old maze is gone from the game.', ['n/first-ten-bot.jpg', 'n/iphone-new-streets.jpg']],
+  ['19 December', 'The game runs on the new streets', 'You can see where to go: the gate, then the temple, then the stairs. 68 people live in the square and the road. In a minute of play on a Mac at phone size, no frame was slow. Still in plain colours, and not online yet.', ['n/new-streets-play.jpg', 'n/new-streets-scene.jpg']],
+  ['19 December', 'Train Street and the Station stand in grey', 'One wide street with the train line over it, and the tower the train goes through at its end.', ['n/train-street-grey.jpg', 'n/square-above-grey.jpg']],
+  ['18 December', 'Jake: the first ten minutes are still the old maze', 'True. The game still ran on the old generated city while the new one was being drawn. New order: the covered road, the square, Train Street and the station are built by hand first, with one rule: you can read the way by looking.', ['n/square-north-grey.jpg', 'n/city-open.jpg']],
+  ['18 December', 'First test on a real iPhone: it failed', 'A black screen, buttons showing too early, and heavy stutter. The worst stutter came from building the same graphics programs again and again; that is fixed. A proper title and loading screen is being checked.', []],
+  ['18 December', 'First rough daylight in the game', 'The sun and shadows match the painting. The walls do not yet.', ['n/day-rough.jpg']],
+  ['18 December', 'Two plans: the whole game, and levels 1 to 6 at nine out of ten', 'They are in the Plan tab. They put the sunny square first and say what nine means, area by area.', ['n/day-c.jpg']],
+  ['18 December', 'The city turns to daylight', 'Jake: it was far too dark. Now it is open and sunny where you start and brighter going up. Only the undercity stays dark. All the earlier mockups here are still night ones.', ['n/day-night.jpg', 'n/day-c.jpg']],
   ['18 December', 'The first ten minutes run from start to end', 'Arrive, meet Siu Ling, get the hook, fight, level up, buy something, ride the train, finish quest 2. Only a bot has played it so far.', ['n/ten-square.jpg', 'n/ten-scene.jpg']],
   ['18 December', 'All sixty first mockups are in', 'Ten views for each of the first six Districts.', ['c/slice-through-tower-station-07-hole-from-below.jpg']],
   ['18 December', 'The first mockups painted over the real model', 'Ten views of Taiping Ward, each painted on top of a screenshot from the game. For the first time the backgrounds agree with each other.', ['n/taiping-over-03.jpg', 'n/taiping-over-02.jpg', 'n/taiping-over-08.jpg']],

@@ -10,7 +10,7 @@ import type { KindId } from '../foes/data';
 import type { Den, DenFoe } from '../foes/dens';
 import { pathLength, type Nav } from '../foes/nav';
 import { colOf, mid, type Columns } from '../world/columns';
-import { districtOf, groundOf, pointOf, type Where } from './where';
+import { districtOf, groundOf, handCity, known, pointOf, type Where } from './where';
 
 export interface DenPlan {
   id: string; name: string; level: number;
@@ -72,7 +72,7 @@ const CALL = [16, 34] as const;
  * Puts a den on the ground: everybody apart from each other, all on floor that joins up, the same each time.
  * `near`: the hero is already there, so they are put round a corner and come.
  */
-export function settle(d: DenPlan, nav: Nav, cols: Columns, near = false): Den {
+export function settle(d: DenPlan, nav: Nav, cols: Columns | null, near = false): Den {
   const rng = new Rng(d.id), c = groundOf(d.at, nav), wide = d.wide ?? 8, foes: DenFoe[] = [], stood: Vec[] = [];
   const far = (p: Vec): boolean => stood.every((q) => Math.hypot(p.x - q.x, p.z - q.z) > 2.2);
   const toward = (p: Vec): number => Math.atan2(c.x - p.x, c.z - p.z);
@@ -89,7 +89,8 @@ export function settle(d: DenPlan, nav: Nav, cols: Columns, near = false): Den {
   };
   for (const kind of d.foes) onFoot(kind);
   for (const kind of d.perches ?? []) {
-    const at = perch(c, cols, far, (d.id.length + foes.length) | 0);
+    // on ground built by hand the builder says where a shooter stands
+    const at = cols ? perch(c, cols, far, (d.id.length + foes.length) | 0) : handCity()?.perches(d.at).find(far);
     if (at) { stood.push(at); foes.push({ kind, at, perch: true, facing: toward(at) }); } else onFoot(kind);
   }
   const back = near ? callAt(c, nav, rng) : undefined;
@@ -135,9 +136,11 @@ const NEAR = 110;
 /** The city's dens, put on the ground as the hero comes near. Each keeps to its own District's nav. */
 export class CityDens {
   private readonly navs = new Map<DistrictId, CityNav>();
-  private todo = DENS.filter((d) => !d.quest).map((d) => ({ d, at: pointOf(d.at) }));
-  constructor(private readonly fight: Fight, private readonly cols: Columns) {}
-  nav(id: DistrictId): CityNav {
+  private todo = DENS.filter((d) => !d.quest && known(d.at)).map((d) => ({ d, at: pointOf(d.at) }));
+  /** `all`: the nav of a hand-built city, which has no Columns */
+  constructor(private readonly fight: Fight, private readonly cols: Columns | null, private readonly all: Nav) {}
+  nav(id: DistrictId): Nav {
+    if (!this.cols) return this.all;
     let n = this.navs.get(id);
     if (!n) this.navs.set(id, (n = CityNav.of(this.cols, id)));
     return n;

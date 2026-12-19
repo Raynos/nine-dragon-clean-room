@@ -9,6 +9,7 @@ import { words } from '../quests/words';
 import type { Game } from './game';
 import type { Hints } from './hints';
 import { WARES } from './shop';
+import { onSettings, openSettings } from '../ui/settings';
 import '../ui/skin.css';
 
 export class GameHud {
@@ -30,8 +31,9 @@ export class GameHud {
       <div class="talk"><div class="said"></div><div class="picks"></div></div>
       <div class="shop"><header><b></b><span></span></header><div class="wares"></div><button class="go"></button></div>
       <div class="banner"></div>
+      <div class="end" role="dialog" aria-label="The end, for now"><div><h2>That is the city so far</h2><p></p><p>The next street is still being built. You can stay as long as you like.</p><button data-do="walk" class="main">Go on walking</button><button data-do="again">Start again</button></div></div>
       <button class="menu" aria-label="Pause">II</button>
-      <div class="sheet"><div style="font-size:22px">Paused</div><div class="how"></div><div class="list"></div><button data-do="back">Go on</button><button data-do="out">Get me out of here</button><button data-do="again"></button><div class="why" style="font-weight:500"></div></div>`;
+      <div class="sheet"><div style="font-size:22px">Paused</div><div class="how"></div><div class="list"></div><button data-do="back">Go on</button><button data-do="settings">Settings</button><button data-do="out">Get me out of here</button><button data-do="again"></button><div class="why" style="font-weight:500"></div></div>`;
     document.body.append(this.root);
     const $ = (s: string): HTMLElement => this.root.querySelector<HTMLElement>(s)!;
     this.el = { hp: $('.hp'), hpFill: $('.hp i'), st: $('.st'), stFill: $('.st i'), lv: $('.lv'), goal: $('.goal'), mark: $('.mark'), markText: $('.mark span'), hint: $('.hint'), bark: $('.bark'), press: $('.press'), note: $('.note'), talk: $('.talk'), said: $('.said'), picks: $('.picks'), sheet: $('.sheet'), test: $('.test'), banner: $('.banner'), shop: $('.shop'), purse: $('.shop header'), wares: $('.wares') };
@@ -48,16 +50,34 @@ export class GameHud {
       const what = (e.target as HTMLElement).dataset.do, follow = (e.target as HTMLElement).closest<HTMLElement>('[data-quest]')?.dataset.quest;
       if (follow) { g.log.track(follow); this.pause(false); return; }
       if (what === 'back') this.pause(false);
+      if (what === 'settings') openSettings();
       // (asked twice: it cannot be taken back)
       if (what === 'again') { if (this.sure) this.again?.(); else this.ask(true); } else this.ask(false);
       if (what === 'out') { if (g.getOut()) this.pause(false); else $('.why').textContent = 'Not in the middle of a fight. Wait a few seconds.'; }
     });
+    onSettings((s) => this.root.style.setProperty('--words', String(s.words)));
     addEventListener('keydown', (e) => {
-      if (e.repeat) return;
+      if (e.repeat || !document.body.classList.contains('playing')) return;
       if (e.code === 'KeyP') this.pause(!this.paused);
       const ware = g.shop?.wares[Number(e.code.replace('Digit', '')) - 1];
       if (ware && !this.paused) g.buy(ware);
     });
+  }
+  /** the last quest there is has ended: said once, when its own words are over */
+  finished = false;
+  private end(): void {
+    const { g } = this, card = this.root.querySelector<HTMLElement>('.end')!, [walk, again] = card.querySelectorAll('button'), p = g.progress.save;
+    this.finished = false;
+    card.querySelector('p')!.textContent = `Level ${p.level}, ${p.coins} coins, ${g.log.save.done.length} quests done. Thank you for playing.`;
+    card.classList.add('on');
+    document.body.classList.add('ended');
+    this.paused = this.input.blocked = true;
+    document.exitPointerLock?.();
+    walk.onclick = () => { card.classList.remove('on'); document.body.classList.remove('ended'); this.paused = this.input.blocked = false; };
+    again.style.display = this.again ? '' : 'none';
+    // (asked twice: it cannot be taken back)
+    let sure = false;
+    again.onclick = () => { if (sure) this.again?.(); sure = true; again.textContent = 'Yes, forget this game'; };
   }
   private sure = false;
   private ask(sure: boolean): void {
@@ -80,6 +100,7 @@ export class GameHud {
     this.root.querySelector('.list')!.innerHTML = on.length > 1 ? on.map((l) => `<button data-quest="${l.quest.id}" class="${l.quest.id === first ? 'on' : ''}">${l.quest.name}<small>${l.step.text}</small></button>`).join('') : '';
   }
   pause(on: boolean): void {
+    if (this.root.querySelector('.end.on')) return;
     this.ask(false);
     if (on) this.facts();
     this.paused = on; this.input.blocked = on;
@@ -132,9 +153,12 @@ export class GameHud {
     document.body.classList.toggle('framed', g.framed);
     this.counter(touch);
     const big = this.banners[0];
-    if (big && !box && !g.shop && !g.framed && (big.left -= dt) <= 0) this.banners.shift();
-    this.set('banner', this.banners[0] && !box && !g.shop && !g.framed ? this.banners[0].html : '');
+    // (a note to read goes first: one thing at a time)
+    const free = !box && !g.shop && !g.framed && !g.note;
+    if (big && free && (big.left -= dt) <= 0) this.banners.shift();
+    this.set('banner', this.banners[0] && free ? this.banners[0].html : '');
 
+    if (this.finished && !this.banners.length && !box && !g.saying && !g.fight.fighting) { if (g.log.live().some((l) => l.quest.main)) this.finished = false; else this.end(); }
     document.body.classList.toggle('talking', !!box);
     document.body.classList.toggle('fighting', g.fight.fighting && !box);
     el.talk.classList.toggle('on', !!box);

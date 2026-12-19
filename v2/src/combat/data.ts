@@ -94,6 +94,10 @@ export const FRAME = {
    *  higher (m), tilted down this far; tried only when the boom is cut under this length (m) */
   over: [1.3, 2.3],
   overTilt: [-0.5, -0.7, -0.9],
+  /** However the player left it, a fight is never looked at from steeper than this, nor from steeper than this up and over
+   *  a wall: past it there is only floor in the picture. */
+  steep: -0.55,
+  steepOver: -0.9,
   /** up there a short boom does: a long one reaches over the top of the wall and is snatched back */
   overBoom: 0.5,
   cramped: 2.6,
@@ -117,9 +121,13 @@ export const FRAME = {
   every: 0.1,
   /** it never turns until the player's hand has been off the camera this long, and then no faster than this (rad/s) */
   handsOff: 0.6,
+  /** ... or this long, when whoever is about to strike is out of the picture */
+  handsOffLate: 0.25,
   turnRate: 1.6,
   /** ... unless the foe is off the screen: up to this, the more the further round he is */
   turnFar: 3.4,
+  /** ... and this much faster on an upright phone, which sees half as far to the side */
+  tallFar: 1.5,
   ease: 3.6,
   /** the other one who matters (a second attacker, or the one being fought while another attacks) counts this much */
   second: 0.55,

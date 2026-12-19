@@ -1,11 +1,15 @@
 // Somebody who has never played: runs at the yellow mark, presses what the screen offers, reads the box and taps it.
 // It knows nothing of the city, so where it gets lost, a player does. `?city=1&bot=1` watches it; the tests play it.
 import { Bot as Fighter, Hand } from '../combat/bot';
+import type { SpringCamera } from '../actors/camera';
 import type { Vec } from '../core/hook';
 import type { Ride, Rides } from '../core/rides';
 import { angDiff } from '../core/rng';
 import { M } from '../metrics';
 import type { Game } from './game';
+
+/** (s) */
+const LOST = 12;
 
 export class Stranger {
   readonly hand = new Hand();
@@ -17,19 +21,25 @@ export class Stranger {
   private side = 1;
   private aside = 0;
   private last: Vec | null = null;
+  private aim = { step: '', left: Infinity, since: 0 };
   /** how often it stood before something and did not know how to go on, and where */
   readonly lost: { at: Vec; step: string }[] = [];
 
   constructor(private readonly game: Game, private readonly rides: Rides, seed: number | string = 1) {
     this.fighter = new Fighter(game.fight, undefined, seed, undefined, this.hand);
   }
+  /** with a real camera: in a fight it turns that one as a thumb busy with buttons does, and the framing does the rest */
+  holds(cam: SpringCamera): this { this.fighter.holds(cam); this.cam = cam; return this; }
+  private cam: SpringCamera | null = null;
   /** once a tick, before the game's own */
   think(): void {
     const { game, hand, look, fighter } = this, h = game.fight.hero.pos;
     this.n++;
     hand.move.x = hand.move.y = 0;
+    // (somebody who fights, trades or listens is not lost)
+    if (game.fight.fighting || game.box || game.shop || game.framed || game.riding) this.aim.since = game.time;
     if (!game.box && game.fight.fighting) {
-      Object.assign(fighter.look, look);
+      if (!this.cam) Object.assign(fighter.look, look);
       hand.release('interact');
       fighter.goal = null;
       fighter.think();
@@ -66,7 +76,10 @@ export class Stranger {
     if (!this.last || Math.hypot(this.last.x - t.go.x, this.last.z - t.go.z) > 1 || off < this.best - 0.3) { this.best = off; this.last = { ...t.go }; if (this.still < 1) this.still = 0; else this.still -= 0.5; } else this.still += M.tick;
     if (this.still > 0.8 && this.n % 50 === 0) hand.tap('jump');
     if (this.still > 2.5 && this.aside <= 0) { this.aside = 0.9; this.side = -this.side; this.still = 1.2; }
-    if (this.still > 2 && this.n % 600 === 0) this.lost.push({ at: { ...h }, step: game.log.tracked()!.step.text });
+    // lost: no nearer to what the marker means for this long, however busily it walks about
+    const step = game.log.tracked()!.step.text;
+    if (step !== this.aim.step || t.left < this.aim.left - 2) this.aim = { step, left: t.left, since: game.time };
+    else if (game.time - this.aim.since > LOST) { this.lost.push({ at: { ...h }, step }); this.aim.since = game.time; }
     if ((this.aside -= M.tick) > 0) { hand.move.x = this.side; hand.move.y = 0.2; }
   }
   private face(p: Vec, k = 0.12): void {

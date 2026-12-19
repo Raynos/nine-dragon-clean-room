@@ -4,8 +4,14 @@ import type { CityQuery } from '../city/query';
 import type { DistrictId } from '../city/types';
 import type { BedId } from './ambience';
 import { bedOf } from './ambience';
-import type { Vec3 } from './types';
+import type { Stratum, Vec3 } from './types';
 
+/** what it asks of the city: the plan's own answer (city/query.ts), or a hand-built city's (ground/ears.ts) */
+export interface Whereabouts {
+  readonly plan: { readonly districts: readonly { readonly id: string; readonly streets: readonly { readonly id: string; readonly covered?: boolean }[] }[] };
+  at(x: number, y: number, z: number): { solid: boolean; on: string | null; fill: string; district: DistrictId | null; stratum: { id: Stratum } | null };
+  deckAt: CityQuery['deckAt'] | ((x: number, y: number, z: number, up: number) => boolean);
+}
 /** metres to the first solid thing that way, at most `max`; null for none */
 export type Ray = (x: number, y: number, z: number, dx: number, dy: number, dz: number, max: number) => number | null;
 export interface Air {
@@ -27,7 +33,7 @@ const WALLS = [0, 1, 2, 3, 4, 5].map((i) => [Math.sin((i * Math.PI) / 3 + 0.2), 
 
 
 /** metres of open air from here, that way; Infinity: the sky. The plan knows the whole Mass; the solid world only what is loaded. */
-export function above(q: CityQuery, p: Vec3, [dx, dy, dz]: readonly [number, number, number] = UP[0]): number {
+export function above(q: Whereabouts, p: Vec3, [dx, dy, dz]: readonly [number, number, number] = UP[0]): number {
   for (let t = STEP; ; t += STEP) {
     const x = p.x + dx * t, y = p.y + dy * t, z = p.z + dz * t;
     if (y > 500 || Math.abs(x) > 250 || Math.abs(z) > 250) return Infinity;
@@ -38,7 +44,7 @@ export function above(q: CityQuery, p: Vec3, [dx, dy, dz]: readonly [number, num
  * How much falls at a point, 0 to 1. Under the sky, all of it. Down a Well, nearly all. In a street inside the Mass, what
  * runs off everything above: the taller the canyon, the more of it. Under a street's own roof, none.
  */
-export function falls(q: CityQuery, p: Vec3, dir = UP[0]): number {
+export function falls(q: Whereabouts, p: Vec3, dir = UP[0]): number {
   const s = q.at(p.x, p.y, p.z);
   if (s.solid) return 0;
   const h = above(q, p, dir);
@@ -46,8 +52,8 @@ export function falls(q: CityQuery, p: Vec3, dir = UP[0]): number {
   if (s.fill === 'well') return 0.8;
   return s.on && roofed(q).has(s.on) ? 0 : 0.5 * clamp((h - 3) / 22);
 }
-const roofs = new WeakMap<CityQuery, ReadonlySet<string>>();
-function roofed(q: CityQuery): ReadonlySet<string> {
+const roofs = new WeakMap<Whereabouts, ReadonlySet<string>>();
+function roofed(q: Whereabouts): ReadonlySet<string> {
   let r = roofs.get(q);
   if (!r) roofs.set(q, (r = new Set(q.plan.districts.flatMap((d) => d.streets.filter((x) => x.covered).map((x) => x.id)))));
   return r;
@@ -67,7 +73,7 @@ export class Listener {
   private overRoof = 0;
   private lost = 0;
   private at: Vec3 | null = null;
-  constructor(private q: CityQuery, private ray: Ray) {}
+  constructor(private q: Whereabouts, private ray: Ray) {}
 
   /** `wet`: how hard it rains on the city, 0 to 1 */
   tick(p: Vec3, wet: number): Air {
