@@ -365,15 +365,16 @@ export class Crowd {
       const t = v2 > 0.01 ? clamp(-(rx * vx + rz * vz) / v2, 0, pace > 2.5 ? 2 : 1) : 0, cx = rx + vx * t, cz = rz + vz * t, d = Math.hypot(cx, cz);
       if (d < ASIDE) {
         // to the side they have begun on, or are already on; dead ahead, to the side they always take
-        let nx = cx / (d || 1), nz = cz / (d || 1);
+        let nx = cx / (d || 1), nz = cz / (d || 1), go = ASIDE - d + 0.15;
         // (across the way the hero goes; round one who stands, across their own)
         if (speed > 0.8 || pace) {
           const hx = speed > 0.8 ? -w.vel.z / speed : -way.z, hz = speed > 0.8 ? w.vel.x / speed : way.x, side = cx * hx + cz * hz, gone = a.off.x * hx + a.off.z * hz, s = Math.abs(gone) > 0.2 ? Math.sign(gone) : Math.abs(side) > 0.15 ? Math.sign(side) : a.who.seed % 2 ? 1 : -1;
-          nx = hx * s; nz = hz * s;
+          // (from the side they would pass on to the side they are to pass on: past him, and not onto him)
+          nx = hx * s; nz = hz * s; go = ASIDE + 0.15 - side * s; most = Math.max(most, Math.min(1.9, go));
           // (and if there is no room on that side: past him on the other)
           const far = Math.min(1.9, ASIDE + 0.15 + side * s); round = [-nx * far, -nz * far];
         }
-        x += nx * (ASIDE - d + 0.15); z += nz * (ASIDE - d + 0.15);
+        x += nx * go; z += nz * go;
       }
     }
     if (pace > 0) for (const b of this.up) {

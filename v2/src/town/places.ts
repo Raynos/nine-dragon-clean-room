@@ -83,5 +83,15 @@ export const LIVES: readonly PlaceLife[] = [
       { id: 'west-market/birds-terrace', at: [-158.4, 274, 14], wide: 1.8, many: 9 },
     ],
   },
-  steps,
+  {
+    ...steps,
+    // at the head, over each landing's bay, at the foot, and two on the stair itself
+    spots: [...steps.spots, ...homes('eighteen-steps', [
+      [[-31.81, 253.16, 209.32], N, 'auntie'], [[-31.63, 244.76, 182.82], N, 'granny'], [[-31.8, 243.95, 178.68], S, 'man'], [[-25.68, 236.4, 159.2], W, 'girl'], [[-31.82, 235.16, 162.32], N, 'old man'],
+      [[-31.59, 225.56, 137.82], N, 'auntie'], [[-31.83, 216.16, 118.83], N, 'granny'], [[-33.67, 236.31, 147.63], W, 'man'], [[-33.67, 248.43, 170.99], W, 'girl'],
+    ])],
+    // between who goes up and who goes down
+    kites: [{ id: 'eighteen-steps/kite-swallow', kind: 'swallow', hand: [-46.2, 250.3, 207.4], up: [-38, 274, 186], who: 'child' }],
+    birds: [{ id: 'eighteen-steps/birds-long', at: [-40, 230, 157.6], wide: 1.6, many: 9 }],
+  },
 ];
