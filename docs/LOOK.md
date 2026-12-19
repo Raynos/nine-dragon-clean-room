@@ -184,8 +184,8 @@ writes boards, sheets, numbers and the clip to `v2/look/shots/`.
 | Round | Biggest gap named | What changed |
 |---|---|---|
 | 1 | wet ground read as matte | first full frame; layout to the mockup |
-| 2 | mirror taps read an empty target | live mirror; sky light; built-out rooms |
-| 3 | dark windows, fat Spire, dark temple | brighter rooms; needle Spire; bulbs |
+| 2 | mirror taps read an empty target | live mirror; sky light; jutting rooms |
+| 3 | dark windows, fat Spire, dark temple | lit rooms; needle Spire; bulbs |
 | 4 | flat light, no depth in the air | mist glows; floods; the sky opening |
 | 5 | bare walls, flat sky | wall lamps; more signs; cloud; anchors |
 | 6 | milky market, soft ground | less haze; sharper mirror; thin Spire |
