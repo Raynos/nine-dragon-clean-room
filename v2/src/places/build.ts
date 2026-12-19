@@ -15,7 +15,12 @@ export type Shade =
   | 'warm' | 'dim' | 'cold' | 'jade' | 'rose' | 'glow' | 'gold' | 'lamp' | 'tube' | 'ember' | 'sign';
 /** these give light */
 export const LIT: ReadonlySet<Shade> = new Set<Shade>(['warm', 'dim', 'cold', 'jade', 'rose', 'glow', 'gold', 'lamp', 'tube', 'ember', 'sign']);
-export interface Part extends BoxCol { shade: Shade; drum?: boolean; soft?: boolean; ghost?: boolean }
+/** `home`: which call of homes() made it (Build.walls); `mark`: which set piece it stands in for (Build.marks) */
+export interface Part extends BoxCol { shade: Shade; drum?: boolean; soft?: boolean; ghost?: boolean; home?: number; mark?: number }
+/** one call of homes(), so that a painter can draw it with better windows */
+export interface HomeWall { face: Face; u: Span; y0: number; rows: readonly string[]; h: number; back: number; seed?: number }
+/** a thing a painter has a model for: its middle on the floor, and which way its front looks (0 along +z, a quarter turn along +x) */
+export interface Mark { kind: string; at: P3; yaw: number; size?: P3; id?: string }
 export interface How { soft?: boolean; ghost?: boolean; drum?: boolean; rot?: Quat }
 
 /** what colour the windows of a wall are, mostly: how far up to each */
@@ -47,6 +52,8 @@ export class Build {
   readonly parts: Part[] = [];
   readonly anchors: Anchor[] = [];
   readonly updrafts: Updraft[] = [];
+  readonly walls: HomeWall[] = [];
+  readonly marks: Mark[] = [];
   private readonly rng = new Rng('grey');
 
   // ---------------------------------------------------------------- boxes
@@ -129,6 +136,9 @@ export class Build {
     this.beam(s, up(a, h / 2), up(b, h / 2), 0.1, h, { ghost: true });
   }
 
+  /** Whatever `draw` builds is the grey stand-in, and the collider, of one set piece. */
+  mark(m: Mark, draw: () => void): void { const n = this.parts.length; draw(); const k = this.marks.push(m) - 1; for (let i = n; i < this.parts.length; i++) this.parts[i].mark = k; }
+
   // ---------------------------------------------------------------- things
   /** washing on a line between two points */
   washing(a: P3, b: P3, n: number, seed = 1): void {
@@ -197,6 +207,7 @@ export class Build {
    * `lit`: how many of them have somebody home. `to`: stretch the storeys to end at this height.
    */
   homes(f: Face, u: Span, y0: number, rows: readonly string[], o: { back?: number; h?: number; to?: number; shade?: Shade; seed?: number; lit?: number; tint?: Tint; pipes?: boolean } = {}): void {
+    const first = this.parts.length; this.walls.push({ face: f, u, y0, rows, h: o.to !== undefined ? (o.to - y0) / rows.length : o.h ?? STOREY, back: o.back ?? 3, seed: o.seed });
     this.tint = o.tint ?? 'amber';
     const h = o.to !== undefined ? (o.to - y0) / rows.length : o.h ?? STOREY, back = o.back ?? 3, deep = Math.min(0.7, back), r = new Rng(`homes${o.seed ?? `${f.at}${u[0]}${y0}`}`), wall = o.shade ?? r.pick(PAINT), lit = o.lit ?? 0.5, all = u[1] - u[0];
     if (back > deep) for (const [a, b, n, m] of solids(rows)) this.on(f, 'mass', [u[0] + (all * a) / rows[0].length, u[0] + (all * b) / rows[0].length], [y0 + (rows.length - m) * h, y0 + (rows.length - n) * h], [-back, -deep]);
@@ -227,6 +238,7 @@ export class Build {
     });
     // what runs up it between the homes
     if (o.pipes !== false) for (let x = u[0] + r.range(1, 4); x < u[1] - 0.5; x += r.range(4.5, 9)) { const i = Math.floor(((x - u[0]) / all) * rows[0].length), top = rows.findIndex((w) => w[Math.min(w.length - 1, i)] === '.'); if (top < 0) { const a = r.range(0.06, 0.15); this.on(f, r.chance(0.3) ? 'rail' : 'metal', [x - a, x + a], [y0, y0 + rows.length * h], [0.06, 0.06 + a * 2], { drum: true, soft: true }); } }
+    for (let i = first; i < this.parts.length; i++) this.parts[i].home = this.walls.length - 1;
   }
   private tint: Tint = 'amber';
   private glass(r: Rng, lit: number): Shade { const k = r.next() / lit; return k >= 1 ? 'dark' : TINTS[this.tint].find((t) => k < t[0])![1]; }

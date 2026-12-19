@@ -18,14 +18,16 @@ import { FrameGovernor, TickClock } from '../render/frames';
 import type { Tier } from '../render/tier';
 import { View, type Lens } from '../render/view';
 import { touchControls } from '../ui/touch';
-import { LIT, type Build, type Part } from './build';
+import { LIT, type Build, type Part, type Span } from './build';
 import { courier, Grey } from './grey';
 import { daylight, SUN } from './light';
 import { Massing } from './massing';
 import type { Shot } from './taiping-ward/cameras';
 
-const PLACES: Record<string, () => Promise<{ build: () => Build; spawn: { x: number; y: number; z: number }; shots: Record<string, Shot> }>> = {
-  'taiping-ward': async () => { const [l, c] = await Promise.all([import('./taiping-ward/layout'), import('./taiping-ward/cameras')]); return { build: l.buildTaiping, spawn: l.SPAWN, shots: c.SHOTS }; },
+interface Entry { name: string; build: () => Build; spawn: { x: number; y: number; z: number }; shots: Record<string, Shot>; /** where its sunlight's shadows are drawn, how far each way; where its light is gathered */ sun?: { mid: [number, number, number]; half: number }; within?: readonly Span[] }
+const PLACES: Record<string, () => Promise<Entry>> = {
+  'taiping-ward': async () => { const [l, c] = await Promise.all([import('./taiping-ward/layout'), import('./taiping-ward/cameras')]); return { name: 'Taiping Ward', build: l.buildTaiping, spawn: l.SPAWN, shots: c.SHOTS }; },
+  'dragon-gate-square': async () => { const [l, p, c] = await Promise.all([import('./dragon-gate-square/layout'), import('./dragon-gate-square/plan'), import('./dragon-gate-square/cameras')]), [x, y, z] = l.place.spawn.at; return { name: l.place.name, build: () => l.buildSquare(new URLSearchParams(location.search).get('people') !== '0'), spawn: { x, y: y + 0.1, z }, shots: c.SHOTS, sun: { mid: [112, 264, 0], half: 150 }, within: p.LIGHT }; },
 };
 
 /** in a blackout: the few windows with a candle in them */
@@ -41,7 +43,7 @@ export async function bootPlace(tier: Tier, q: URLSearchParams): Promise<void> {
   const geo = built.geo(spawn), place = new Place(phys, geo), rides = new Rides(phys, []);
   let shot: Shot | undefined = place0.shots[q.get('shot') ?? ''];
   const view = new View(renderer, tier, { ...geo, solids: [], anchors: shot && q.get('holds') !== '1' ? [] : geo.anchors }, rides);
-  const dark = shot?.dark ?? false, light = daylight(built.parts, dark ? (p) => (p.shade === 'glow' ? 0.8 : candle(p) ? 1 : 0) : undefined);
+  const dark = shot?.dark ?? false, light = daylight(built.parts, dark ? (p) => (p.shade === 'glow' ? 0.8 : candle(p) ? 1 : 0) : undefined, place0.within);
   const grey = new Grey(dark ? built.parts.map((p) => (LIT.has(p.shade) && p.shade !== 'glow' && !candle(p) ? { ...p, shade: 'dark' as const } : p)) : built.parts, light);
   view.scene.add(grey.group);
   // the rest of the city past this District's edge, as plain blocks (places/massing.ts); &alone=1 leaves them out
@@ -53,9 +55,9 @@ export async function bootPlace(tier: Tier, q: URLSearchParams): Promise<void> {
   view.scene.fog = new THREE.Fog(0xc4d6e2, 150, 1400); view.camera.far = 1500;
   view.sun.visible = view.fill.visible = false;
   // one sun that stands still, and one shadow picture of everything, drawn once
-  const sun = new THREE.DirectionalLight(0xffeccc, 4.6), mid = new THREE.Vector3(-92, 214, 60);
-  sun.target.position.copy(mid); sun.position.copy(mid).addScaledVector(new THREE.Vector3(...SUN), 130); sun.castShadow = true;
-  sun.shadow.mapSize.setScalar(tier.shadowMap * 2); sun.shadow.normalBias = 0.12; sun.shadow.bias = -0.0004; Object.assign(sun.shadow.camera, { left: -78, right: 78, top: 78, bottom: -78, near: 1, far: 270 }); sun.shadow.autoUpdate = false; sun.shadow.needsUpdate = true;
+  const sun = new THREE.DirectionalLight(0xffeccc, 4.6), half = place0.sun?.half ?? 78, mid = new THREE.Vector3(...(place0.sun?.mid ?? [-92, 214, 60]));
+  sun.target.position.copy(mid); sun.position.copy(mid).addScaledVector(new THREE.Vector3(...SUN), half + 52); sun.castShadow = true;
+  sun.shadow.mapSize.setScalar(tier.shadowMap * 2); sun.shadow.normalBias = 0.12; sun.shadow.bias = -0.0004; Object.assign(sun.shadow.camera, { left: -half, right: half, top: half, bottom: -half, near: 1, far: 2 * half + 114 }); sun.shadow.autoUpdate = false; sun.shadow.needsUpdate = true;
   view.scene.add(sun, sun.target);
   const body = courier(grey);
   view.setBody(body); view.onPose = (h, feet) => { body.position.set(feet.x, feet.y, feet.z); body.rotation.y = h.facing; };
@@ -96,7 +98,7 @@ export async function bootPlace(tier: Tier, q: URLSearchParams): Promise<void> {
     cam.speedFov = damp(cam.speedFov, Math.max(0, (hero.speed - M.sprintSpeed) / (M.topSpeed - M.sprintSpeed)) * 12, 5, dt);
     cam.update(dt, feet, innerWidth / innerHeight, { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) });
     view.draw(hero, feet, cam, k); drawTouch(hero.hook !== null); live?.(now);
-    if (now - tagged > 250) { tagged = now; tag.textContent = `Taiping Ward, height ${hero.pos.y.toFixed(0)} m at ${hero.pos.x.toFixed(0)}, ${hero.pos.z.toFixed(0)}\n${hero.st}, ${hero.speed.toFixed(1)} m/s${document.body.classList.contains('touch') ? '' : '\nclick to look; WASD run, Space jump (hold to glide), Shift dodge, Q hook, R start'}`; }
+    if (now - tagged > 250) { tagged = now; tag.textContent = `${place0.name}, height ${hero.pos.y.toFixed(0)} m at ${hero.pos.x.toFixed(0)}, ${hero.pos.z.toFixed(0)}\n${hero.st}, ${hero.speed.toFixed(1)} m/s${document.body.classList.contains('touch') ? '' : '\nclick to look; WASD run, Space jump (hold to glide), Shift dodge, Q hook, R start'}`; }
   });
   (window as any).__place = { hero, cam, place, view, grey, light, renderer, input, shots: place0.shots, frames: 0, fixed, draws, massing, pose: (s: Shot | string) => { shot = typeof s === 'string' ? place0.shots[s] : s; tag.style.display = 'none'; pose(shot); } };
 }
