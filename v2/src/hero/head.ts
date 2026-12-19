@@ -66,15 +66,15 @@ function sculpt(p: BodyParams, ex: number, ey: number, ez: number, R: number, yM
   const lipT = (1 + 0.28 * F.lips) * (1 - 0.3 * old);
   return (x: number, y: number, z: number): number => {
     const ax = Math.abs(x);
-    let d = ell(x, y, z, 0, 0.078, -0.006, 0.0765, 0.09, 0.0985);                                   // cranium
-    d = smin(d, ell(x, y, z, 0, 0.024, 0.03, 0.059 + 0.004 * fat, 0.06, 0.066), 0.026);                 // mid face
+    let d = ell(x, y, z, 0, 0.076, -0.006, 0.079, 0.088, 0.0985);                                   // cranium
+    d = smin(d, ell(x, y, z, 0, 0.024, 0.03, 0.0625 + 0.004 * fat, 0.06, 0.066), 0.026);                 // mid face
     d = smin(d, ell(x, y, z, 0, -0.03, 0.036, (0.039 + 0.004 * Math.max(0, fat)) * jw, 0.04, 0.054), 0.02);                      // jaw
     d = smin(d, sph(x, y, z, 0, -0.05 - 0.004 * F.chin, 0.073 + 0.004 * F.chin, 0.0175 + 0.002 * F.chin), 0.018); // chin
     d = smin(d, sph(ax, y, z, 0.037 * jw, -0.03, 0.01, 0.011), 0.02);                               // jaw angle
     const nk = 0.0555 - 0.006 * p.sex + 0.004 * p.build + 0.003 * p.muscle;
     d = smin(d, cone(x, y, z, 0, -0.24, -0.036, 0, -0.022, -0.018, nk + 0.004, nk - 0.002), 0.022);             // neck
     d = smin(d, sph(x, y, z, 0, -0.092, 0.026, 0.006 + 0.007 * sexM), 0.016);                         // larynx
-    d = smin(d, sph(ax, y, z, 0.043 + 0.002 * F.cheek, 0.026, 0.052, 0.0185 + 0.003 * F.cheek), 0.022);   // cheekbone
+    d = smin(d, sph(ax, y, z, 0.0455 + 0.002 * F.cheek, 0.026, 0.051, 0.0185 + 0.003 * F.cheek), 0.022);   // cheekbone
     d = smin(d, sph(ax, y, z, 0.034, -0.012 - 0.008 * old, 0.05, 0.013 + 0.009 * Math.max(-0.6, fat) + 0.005 * old), 0.024); // cheek, jowl
     d = smin(d, cone(ax, y, z, 0.006, 0.0755, 0.083 - 0.003 * p.sex, 0.047, 0.0725, 0.068, 0.0125 + 0.0025 * F.brow - 0.002 * p.sex, 0.011 + 0.002 * F.brow), 0.014); // brow ridge
     d = smin(d, ell(x, y, z, 0, yM + 0.002, 0.066, 0.033, 0.03, 0.031), 0.02);                            // muzzle
@@ -92,8 +92,9 @@ function sculpt(p: BodyParams, ex: number, ey: number, ez: number, R: number, yM
     d = smin(d, ell(x, y, z, 0, yM - 0.0058 * lipT, zL - 0.0105, mw * 0.82, 0.0058 * lipT, 0.009), 0.005);
     d = smax(d, -sph(x, y, z, 0, yM + 0.0125, zL + 0.004, 0.0048), 0.006);                             // philtrum
     // ears
-    d = smin(d, ell(ax, y, z, 0.0765, 0.043, -0.006, 0.0055, 0.028, 0.0155), 0.008);
-    d = smax(d, -ell(ax, y, z, 0.0835, 0.041, -0.002, 0.0055, 0.014, 0.0075), 0.005);
+    { const ex2 = ax - 0.005 * ss(0.012, -0.03, z); // the ear stands off the skull toward its back edge
+      d = smin(d, ell(ex2, y, z, 0.0775, 0.04, -0.008, 0.0055, 0.029, 0.0155), 0.007);
+      d = smax(d, -ell(ex2, y, z, 0.084, 0.039, -0.004, 0.005, 0.015, 0.0075), 0.005); }
     return d;
   };
 }
@@ -269,8 +270,8 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: { col: [num
   };
   patch(6, 5, (u, v, o) => { const a = (u - 0.5) * 2, b = (v - 0.5) * 2; o.set(a * mw * 1.15, yM + b * 0.024, zL - 0.028 - 0.03 * Math.sqrt(Math.max(0, 1 - 0.5 * (a * a + b * b)))); },
     (u, v) => { const k = 1 - 0.8 * Math.sqrt(Math.max(0, 1 - 2 * ((u - 0.5) * (u - 0.5) + (v - 0.5) * (v - 0.5)))); return [0.1 * k + 0.012, 0.02 * k + 0.004, 0.02 * k + 0.004, 0.3]; }, mouthSkin);
-  const tooth = (u: number) => { const k = (0.8 + 0.2 * Math.pow(Math.abs(Math.sin(u * Math.PI * 6)), 0.35)) * (1 - 0.5 * Math.pow(Math.abs(u - 0.5) * 2, 2)); return [0.27 * k, 0.25 * k, 0.2 * k, 0.5]; };
-  const arcZ = (a: number) => zL - 0.02 - 0.016 * a * a;
+  const tooth = (u: number) => { const k = (0.8 + 0.2 * Math.pow(Math.abs(Math.sin(u * Math.PI * 6)), 0.35)) * (1 - 0.5 * Math.pow(Math.abs(u - 0.5) * 2, 2)); return [0.4 * k, 0.37 * k, 0.3 * k, 0.7]; };
+  const arcZ = (a: number) => zL - 0.0185 - 0.016 * a * a;
   patch(12, 2, (u, v, o) => { const a = (u - 0.5) * 2; o.set(a * mw * 0.86, yM + lerp(0.0005, 0.008, v), arcZ(a) + 0.0008 * (1 - v)); }, tooth, (_y, o) => o.one(id.head));
   patch(12, 2, (u, v, o) => { const a = (u - 0.5) * 2; o.set(a * mw * 0.78, yM + lerp(-0.008, -0.002, v), arcZ(a) - 0.0022); }, tooth, (_y, o) => o.one(id.jaw));
   patch(6, 4, (u, v, o) => { const a = (u - 0.5) * 2; o.set(a * mw * 0.62 * (1 - 0.3 * v * v), yM - 0.0055 - 0.003 * a * a - 0.004 * (1 - v), zL - 0.045 + 0.034 * v - 0.004 * a * a); },
@@ -286,7 +287,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: { col: [num
       if (a <= 0.17) return [0.004, 0.004, 0.005, 1];
       if (a <= 0.5) { const t = (a - 0.2) / 0.3, s = 0.75 + 0.5 * ((k * 7919) % 5) / 5; return [iris[0] * (0.5 + t) * s, iris[1] * (0.5 + t) * s, iris[2] * (0.6 + t), 1]; }
       if (a <= 0.54) return [0.03, 0.02, 0.016, 1];
-      const t = ss(0.6, 2, a); return [0.62 - 0.2 * t, 0.59 - 0.26 * t, 0.56 - 0.26 * t, 1];
+      const t = ss(0.6, 2, a); return [0.34 - 0.12 * t, 0.32 - 0.15 * t, 0.3 - 0.15 * t, 1];
     };
     sk.one(bone);
     const b0 = g.verts;
@@ -306,7 +307,9 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: { col: [num
   const style = opts.hair?.style ?? 'bald';
   const hairline = (theta: number) => {
     const a = Math.abs(theta), rec = 0.012 * ss(40, 70, p.age) * (1 - p.sex);
-    const front = 0.134 + rec - 0.01 * Math.cos(Math.min(a, 0.9) * 1.7) + 0.01 * ss(0.45, 0.85, a) * (1 - p.sex * 0.6);
+    // long hair on a girl or woman falls in a fringe over the brow
+    const fringe = style === 'long' ? 0.03 * p.sex * (1 - 0.35 * ss(0.35, 0.75, a)) : 0;
+    const front = 0.134 + rec - fringe - 0.01 * Math.cos(Math.min(a, 0.9) * 1.7) + 0.01 * ss(0.45, 0.85, a) * (1 - p.sex * 0.6);
     const side = lerp(front, 0.036, ss(0.95, 1.22, a));
     const overEar = lerp(side, 0.074, ss(1.24, 1.4, a));
     return lerp(overEar, style === 'long' ? -0.1 : -0.036, ss(1.75, 2.15, a));

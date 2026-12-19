@@ -1,12 +1,15 @@
 // The Courier's viewer: turntable, every animation by button, fixed cameras,
 // and a capture mode that shoots the round's stills, strips and clips.
 //   ?tier=hero|heroPhone|npc|npcPhone   ?gl=1 (WebGL2 backend)   ?studio=1   ?anim=<scenario>
-//   ?cap=<job>&tag=<round>   (jobs: stills, strips, clip, round; see capture.mjs)
+//   ?scene=1   the proof scene, with voices (click the page once for sound)
+//   ?cap=<job>&tag=<round>   (jobs: stills, strips, clip, round, scene, scenesheet; see capture.mjs)
 import * as THREE from 'three/webgpu';
 import { pass, renderOutput } from 'three/tsl';
 import { bloom } from 'three/addons/tsl/display/BloomNode.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { buildStage, ground } from './stage';
+import { buildSet, buildStage, ground } from './stage';
+import { ScenePlay } from './scene';
+import { DONT_GO } from './scene-data';
 import { Driver, SCENARIOS, type Scenario } from './driver';
 import { create, type Hero } from '../src/hero/hero';
 import type { Tier } from '../src/hero/params';
@@ -60,12 +63,17 @@ hero.ground = (x, z) => ground(x, z);
 let studio = q.get('studio') === '1';
 stage.setStudio(studio);
 
+// the proof scene takes over the stage: its own cast, cameras and lights
+let play: ScenePlay | null = null;
+if (q.get('scene') === '1') { buildSet(scene); stage.setStudio((studio = false)); play = new ScenePlay(DONT_GO, stage, tier, { courier: hero }); await play.load(); }
+
 const driver = new Driver();
 driver.set((q.get('anim') as Scenario) ?? 'idle');
 const crowd = makeCrowd(scene, tier.endsWith('Phone') ? 'npcPhone' : 'npc');
 
 /** Advance the world by dt, in the fixed steps the game uses. */
 function sim(dt: number) {
+  if (play) { play.step(dt); return; }
   driver.step(dt);
   hero.update(dt, driver.st);
   crowd.update(dt);
@@ -143,9 +151,19 @@ function size(w: number, h: number) {
   renderer.setPixelRatio(1); renderer.setSize(w, h, false);
   canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
 }
-async function post(name: string, c: OffscreenCanvas, quality = 0.9) {
+async function post(name: string, c: OffscreenCanvas, quality = 0.9, route = '/__shot/') {
   const blob = await c.convertToBlob({ type: 'image/jpeg', quality });
-  await fetch('/__shot/' + name, { method: 'POST', body: blob });
+  await fetch(route + name, { method: 'POST', body: blob });
+}
+/** A subtitle, drawn into a captured frame the way the page shows it. */
+function caption(c: OffscreenCanvas, x: number, y: number, w: number, h: number, text: string) {
+  const g = c.getContext('2d')!, tall = h > w, px = Math.round(tall ? w * 0.047 : h * 0.04), max = w * (tall ? 0.86 : 0.7);
+  g.font = `500 ${px}px system-ui, -apple-system, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+  const lines: string[] = []; let cur = '';
+  for (const word of text.split(' ')) { const t = cur ? cur + ' ' + word : word; if (g.measureText(t).width > max && cur) { lines.push(cur); cur = word; } else cur = t; }
+  lines.push(cur);
+  const y0 = y + h * (tall ? 0.74 : 0.9) - (lines.length - 1) * px * 1.25;
+  lines.forEach((l, i) => { g.lineWidth = px * 0.22; g.strokeStyle = 'rgba(0,0,0,0.75)'; g.lineJoin = 'round'; g.strokeText(l, x + w / 2, y0 + i * px * 1.25); g.fillStyle = '#f4efe6'; g.fillText(l, x + w / 2, y0 + i * px * 1.25); });
 }
 /**
  * Draw the frame into a texture and read that back: what is saved is the frame just drawn, whatever the
@@ -183,7 +201,39 @@ function bench() {
 }
 
 const api = {
-  hero, stage, renderer, scene, camera, VIEWS, shoot, frameStats, driver, bench, advance,
+  hero, stage, renderer, scene, camera, VIEWS, shoot, frameStats, driver, bench, advance, play,
+  /** The proof scene frame by frame at a fixed step: frames and the sound cues land in the cache folder for ffmpeg. */
+  async sceneClip(tag: string, w = 1280, h = 720, fps = 30) {
+    if (!play) throw new Error('open with ?scene=1');
+    play.reset(); size(w, h); grab.width = w; grab.height = h;
+    await fetch(`/__cache/${tag}/cues.json`, { method: 'POST', body: JSON.stringify({ fps, w, h, length: play.data.length, cues: play.cues }) });
+    for (let i = 0; i < play.data.length * fps; i++) {
+      play.frame(camera, w / h, 1 / fps);
+      await draw(grab);
+      const sub = play.subtitle(); if (sub) caption(grab, 0, 0, w, h, sub);
+      await post(`${tag}/f-${String(i).padStart(4, '0')}.jpg`, grab, 0.92, '/__cache/');
+      for (let k = 0; k < 60 / fps; k++) play.step(1 / 60);
+    }
+  },
+  /** Moments of the scene on one sheet, for judging shots quickly. */
+  async sceneSheet(tag: string, times: number[], w = 640, h = 360, name = 'sheet') {
+    if (!play) throw new Error('open with ?scene=1');
+    play.reset(); size(w, h);
+    const cols = Math.min(times.length, h > w ? 7 : 4), sheet = new OffscreenCanvas(w * cols, h * Math.ceil(times.length / cols));
+    let n = 0;
+    for (let i = 0; n < times.length && i < play.data.length * 60 + 2; i++) {
+      if (i % 2 === 0) play.frame(camera, w / h, 1 / 30);
+      if (play.t >= times[n] - 1e-6) {
+        play.frame(camera, w / h, 0);
+        const x = (n % cols) * w, y = Math.floor(n / cols) * h;
+        await draw(sheet, x, y);
+        const sub = play.subtitle(); if (sub) caption(sheet, x, y, w, h, sub);
+        n++;
+      }
+      play.step(1 / 60);
+    }
+    await post(`${tag}/${name}.jpg`, sheet, 0.9, '/__cache/');
+  },
   /** Faces: the same close-up under a row of expressions and mouth shapes. */
   async faces(tag: string, view = 'face') {
     const v = VIEWS[view], poses: [string, any][] = [['rest', {}], ['aa', { jaw: 0.8 }], ['ee', { jaw: 0.25, wide: 1 }], ['oo', { jaw: 0.3, round: 1 }], ['mbp', { press: 1 }], ['fv', { fv: 1, jaw: 0.1 }], ['smile', { smile: 1 }], ['angry', { browDown: 1, frown: 0.6, squint: 0.5 }], ['worry', { browSad: 1, frown: 0.4 }], ['surprise', { browUp: 1, wideEyes: 1, jaw: 0.4 }]];
@@ -259,6 +309,7 @@ const button = (label: string, fn: (b: HTMLButtonElement) => void, group?: strin
 };
 const label = (t: string) => { const s = document.createElement('span'); s.textContent = t; ui.appendChild(s); };
 const pick = (b: HTMLButtonElement) => { ui.querySelectorAll(`button[data-group="${b.dataset.group}"]`).forEach((o) => o.classList.remove('on')); b.classList.add('on'); };
+if (play) ui.style.display = 'none';
 label('move');
 for (const name of SCENARIOS) { const b = button(name, (b) => { driver.set(name); pick(b); }, 'anim'); if (name === driver.name) b.classList.add('on'); }
 label('camera');
@@ -274,9 +325,22 @@ if (q.get('crowd') === '1') crowd.show(true);
 let last = performance.now(), msAvg = 0;
 const prevOrigin = new THREE.Vector3();
 setOrigin(true); prevOrigin.copy(origin);
+const subEl = document.getElementById('sub');
+const spoken = new Set<string>();
+let sound = false;
+addEventListener('pointerdown', () => { if (play && !sound) { sound = true; play.reset(); spoken.clear(); } });
 renderer.setAnimationLoop(() => {
   if (paused) return;
   const now = performance.now(), dt = Math.min(0.05, (now - last) / 1000) * slow; last = now;
+  if (play) {
+    if (play.done) { play.reset(); spoken.clear(); }
+    play.step(dt); play.frame(camera, innerWidth / innerHeight, dt);
+    if (sound) for (const c of play.cues) if (play.t >= c.at && !spoken.has(c.file + c.at)) { spoken.add(c.file + c.at); void new Audio('/__voice/' + c.file).play(); }
+    if (subEl) subEl.textContent = play.subtitle();
+    renderer.info.reset(); pipeline.render();
+    hud.textContent = `${play.data.title}  ${play.t.toFixed(1)} s  shot: ${play.shotName}${sound ? '' : '   (click for sound)'}`;
+    return;
+  }
   sim(dt);
   msAvg += (hero.lastMs - msAvg) * 0.05;
   setOrigin(driver.teleported); driver.teleported = false;
@@ -312,6 +376,11 @@ if (job) {
     }
     if (job === 'faces') { await api.faces(tag, 'face'); await api.faces(tag, 'face34'); }
     if (job === 'clip') await api.clip(tag, (q.get('anim') as Scenario) ?? 'reel', +(q.get('secs') ?? 9), +(q.get('w') ?? 1280), +(q.get('h') ?? 720));
+    if (job === 'scene') await api.sceneClip(tag, +(q.get('w') ?? 1280), +(q.get('h') ?? 720));
+    if (job === 'scenesheet') {
+      const ts = q.get('times')?.split(',').map(Number) ?? [0.4, 1.8, 3.0, 4.3, 5.9, 6.8, 7.6, 8.6, 9.3, 10.9, 11.7, 12.8, 13.8, 15.2, 16.4, 17.2, 18.4, 19.8, 21.0, 22.6, 23.4, 24.2, 25.0, 25.9];
+      await api.sceneSheet(tag, ts, +(q.get('w') ?? 640), +(q.get('h') ?? 360), q.get('name') ?? 'sheet');
+    }
     if (job === 'bench' || job === 'round') api.stats = { ...api.stats, ...bench() };
     api.end();
     api.done = true;
