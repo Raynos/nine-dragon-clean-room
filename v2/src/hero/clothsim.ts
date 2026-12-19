@@ -19,6 +19,11 @@ export interface PatchSpec {
   hang: number[];
   /** Cloth half thickness kept clear of bodies. */
   skin: number;
+  /**
+   * How far forward of its rest place a particle may come, metres, a value per row: forward as the bone faces on the
+   * ground. For what hangs down a back and must not come round a turning body to lie on its front.
+   */
+  ahead?: number[];
   /** Which collider groups touch it. */
   collide: number;
   /** Rows pinned to the bone; 1 unless a patch is held along more. */
@@ -142,6 +147,7 @@ export class Patch {
     for (let i = 0; i < this.n * 3; i++) G[i] = G0[i] + (G1[i] - G0[i]) * u;
     const part = dt / ClothSim.STEP, keep = Math.pow(0.985, part), far = 0.25 * part;
     const g = -9.8 * dt * dt, k = Math.min(1, drag * dt);
+    const ahead = this.spec.ahead, fx = Math.sin(this.yaw), fz = Math.cos(this.yaw);
     for (let r = 0; r < rows; r++) {
       const h = 1 - Math.pow(1 - hold[r], part);
       for (let c = 0; c < cols; c++) {
@@ -157,6 +163,7 @@ export class Patch {
         // never further from its cut than the row allows. Done first, so the body and the cloth's own length have the last word.
         const dx = P[i] - G[i], dy = P[i + 1] - G[i + 1], dz = P[i + 2] - G[i + 2], d = Math.hypot(dx, dy, dz);
         if (d > reach[r]) { const s = reach[r] / d; P[i] = G[i] + dx * s; P[i + 1] = G[i + 1] + dy * s; P[i + 2] = G[i + 2] + dz * s; }
+        if (ahead) { const f = (P[i] - G[i]) * fx + (P[i + 2] - G[i + 2]) * fz - ahead[r]; if (f > 0) { P[i] -= fx * f; P[i + 2] -= fz * f; } }
       }
     }
     this.relax(caps, floorY, passes);
