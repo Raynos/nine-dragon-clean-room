@@ -20,7 +20,7 @@ describe('with nothing left on offer', () => {
       expect(save.quests.done, q.id).toEqual(MAIN.slice(0, i).map((x) => x.id));
       expect(known(save.spot.on), save.spot.on).toBe(true);
     });
-  }, 60_000);
+  });
   it('the game says so, shows no mark, and no hint speaks of one', async () => {
     const fresh = await beginSunny(1);
     expect(fresh.game.over).toBe(false);
@@ -30,7 +30,7 @@ describe('with nothing left on offer', () => {
     expect(s.game.over).toBe(true);
     expect(s.game.target()).toBeNull();
     expect([...said].filter((x) => /mark/i.test(x))).toEqual([]);
-  }, 60_000);
+  });
   it('no errand begins while the last quest is on, and they are there again after it', async () => {
     await beginSunny(1);
     const s = await beginSunny(1, { save: testSave(LAST)! });
@@ -38,7 +38,7 @@ describe('with nothing left on offer', () => {
     expect(s.game.log.live().map((l) => l.quest.id)).toEqual([LAST]);
     const after = await beginSunny(1, { save: finished() });
     expect(after.game.log.live().length).toBeGreaterThan(0);
-  }, 60_000);
+  });
   it('wherever they come back to, they look along open ground', async () => {
     const s = await beginSunny(1), { phys } = s.game.fight, bad: string[] = [];
     for (const w of s.city.places.flatMap((p) => Object.keys(p.spots))) {
@@ -46,7 +46,7 @@ describe('with nothing left on offer', () => {
       if (room < 10) bad.push(`${w}: ${room.toFixed(1)} m to a wall`);
     }
     expect(bad).toEqual([]);
-  }, 60_000);
+  });
 });
 
 describe('the lift in the Throat', () => {
