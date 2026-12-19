@@ -268,6 +268,7 @@ export class Crowd {
     const does = a.idle && still ? a.spot.act : undefined;
     if (!does || (a.act && (a.act.t += dt) > 3)) a.act = null;
     if (does && !a.act && this.clock > a.next) { if (a.next) a.act = { name: does.name, t: 0 }; a.next = this.clock + does.every * (0.6 + 0.8 * hash2(who.seed, this.n)); }
+    if (!a.look && a.idle && a.spot.see) a.look = a.spot.see;
     // heads turn after whoever runs by
     if (!a.look && !pace && who.role !== 'runner') for (const b of this.up) if (b.who.kind === 'thief' && Math.hypot(b.pos.x - x, b.pos.y - y, b.pos.z - z) < 8) { a.look = { x: b.pos.x, y: b.pos.y + 1.3, z: b.pos.z }; break; }
     // a glance at whoever comes by

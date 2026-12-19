@@ -22,6 +22,7 @@ const STAYS: ReadonlySet<SpotDoing> = new Set<SpotDoing>(['cook', 'sell', 'drum'
 /** nobody lives at these: whoever comes by stops there for a while */
 const VISITED: ReadonlySet<SpotDoing> = new Set<SpotDoing>(['buy', 'bow']);
 /** the seat the sitting pose is made for (m), how far a lion's ground is kept free, and how wide it dances */
+export const HAND = 1.3;
 const SEAT = 0.46, FREE = 4, DANCE = 5;
 const RUNS: Record<'children' | 'thief and guard', { pace: number; apart: number; who: readonly { kind: Kind; carries?: Job }[] }> = {
   children: { pace: 3.1, apart: 0.75, who: [{ kind: 'child' }] },
@@ -79,6 +80,13 @@ export function settle(life: PlaceLife, nav: Nav): TownPlan {
     r.walks = [...walks, back];
   }
 
+  // ---- who flies a kite
+  for (const k of life.kites ?? []) {
+    const [x, y, z] = k.hand, face = Math.atan2(k.up[0] - x, k.up[2] - z), voice = k.who === 'child' ? null : VOICE[k.who ?? 'old man'];
+    const r = live(`${k.id}-flyer`, 'doer', voice, [{ spot: { x: x - Math.sin(face) * 0.4, y: y - HAND, z: z - Math.cos(face) * 0.4, face, kind: 'stand', dry: false, job: 'kite', see: vec(k.up) }, secs: Infinity }], 1.15);
+    if (k.who === 'child') r.kind = 'child';
+  }
+
   // ---- who is on the way
   const sights = [...new Set(life.spots.map((s) => s.group).filter((g) => g))].map((g) => { const of = life.spots.filter((s) => s.group === g), n = of.length; return { x: of.reduce((a, s) => a + s.at[0], 0) / n, y: of[0].at[1], z: of.reduce((a, s) => a + s.at[2], 0) / n }; });
   for (const w of life.ways) {
@@ -107,7 +115,7 @@ export function settle(life: PlaceLife, nav: Nav): TownPlan {
 
   const bows = life.spots.find((s) => s.doing === 'bow');
   return {
-    district: life.place, stalls: [], residents, things, heart, also: [], lion: heart && { ...heart, wide: DANCE },
+    district: life.place, kites: life.kites, birds: life.birds, stalls: [], residents, things, heart, also: [], lion: heart && { ...heart, wide: DANCE },
     sounds: [...(life.spots.some((s) => s.doing === 'drum') && heart ? [{ at: heart, sound: SOUNDS.drum }] : []), ...(bows ? [{ at: vec(bows.at), sound: SOUNDS.bell }] : [])],
   };
 }
