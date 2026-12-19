@@ -1,33 +1,33 @@
 // Builds the city design page: fills docs/board/city.html with the boards below and copies their pictures beside it.
 //   node docs/board/city.mjs <folder of painted sets> <folder to publish from>
-// A set is <folder>/<set>/<key>/mockup.jpg; pictures not painted yet are left off the page.
+// A set is <folder>/<id>/<key>/mockup.jpg; pictures not painted yet are left off the page.
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const [from, to] = process.argv.slice(2);
-const lead = 'You were right, and we measured it. In today\u2019s city you see 25 metres ahead on average, and getting to the next District takes four or five turns. So the city is being designed first, place by place, from pictures. No more streets get built until its shape is right.';
+const lead = 'Ten mockups for each District, then the District built in grey, then the mockups again, painted over real screenshots of that grey. Round and round until each place is good. The first slice comes first.';
 const boards = [
   {
-    id: 'shape', title: 'What shape is the whole city?',
-    text: 'Ten different answers, each cut open so you can see inside. I would build The crossroads: your square is the heart, and four routes leave it that you could never mix up. Like the ones that feel right, and parts of several can be joined.',
+    id: 'slice/taiping-ward', title: 'Taiping Ward, levels 4 to 5',
+    text: 'Round 1, painted before any grey exists. One District with six mini zones stacked inside it. Like the ones that feel like the game you want.',
     shots: [
-      ['10-the-crossroads', 'The crossroads', 'One great square halfway up. A grand stair goes up to gardens, a gallery runs out to the markets, a ramp drops to the old temples, and lifts fall to the foundries. Each way loops back.'],
-      ['03-river-gorge', 'The river gorge', 'Two cliffs of homes face each other across dark water, joined by a few big bridges. You always see the other side.'],
-      ['09-three-giants', 'Three giants', 'An old brick town, a tower of homes and a steel works, joined by bridges that are streets.'],
-      ['02-great-stair', 'The great stair', 'One huge stair cuts through everything. Every District opens off a landing.'],
-      ['01-winding-road', 'The winding road', 'One road winds down like a mountain pass, with a square hanging over every bend.'],
-      ['06-the-train', 'The train', 'The train line is the thread. Every big place is a station.'],
-      ['04-the-hill', 'The hill', 'Built over a steep hidden hill, like Chongqing. Streets curve round it and a funicular climbs straight up.'],
-      ['07-canyon-street', 'The canyon street', 'One wide sloping street with galleries of shops on both walls and market bridges across.'],
-      ['05-open-courts', 'Open courts', 'A chain of big open courtyards, each a different shape, joined by gateways.'],
-      ['08-the-bowl', 'The bowl', 'Terraces round a giant open bowl with a floating market at the bottom.'],
+      ['01-water-gate', 'The Water Gate', 'The way in from Eighteen Steps above.'],
+      ['02-dentist-row', 'Dentist Row', 'The main street, roofed over by homes.'],
+      ['03-noodle-court', 'The Noodle Court', 'The heart. Ten storeys of homes round one noodle counter.'],
+      ['04-court-from-above', 'The court from a bridge', 'The same room, four floors up.'],
+      ['05-cut-flats', 'The Cut Flats', 'The street runs through people\u2019s front rooms.'],
+      ['06-laundry-deck', 'The Laundry Deck', 'A roof under the belly of the next block.'],
+      ['07-light-shaft-down', 'The Light Shaft, down', 'Temple Street glows at the bottom.'],
+      ['08-light-shaft-up', 'The Light Shaft, up', 'Eighteen Steps shows at the top.'],
+      ['09-blackout', 'The blackout', 'The fight when the power dies.'],
+      ['10-edge-to-the-vein', 'The edge', 'Dragon Vein\u2019s red pipes are right across the gap.'],
     ],
   },
 ];
 mkdirSync(join(to, 'c'), { recursive: true });
 const files = [];
-const full = boards.map((b) => ({ ...b, shots: b.shots.flatMap(([k, name, text]) => {
-  const src = join(from, b.id, k, 'mockup.jpg'), out = `c/${b.id}-${k}.jpg`;
+const full = boards.map((b) => ({ ...b, id: b.id.replaceAll('/', '-'), shots: b.shots.flatMap(([k, name, text]) => {
+  const src = join(from, b.id, k, 'mockup.jpg'), out = `c/${b.id.replaceAll('/', '-')}-${k}.jpg`;
   if (!existsSync(src)) { console.log('not painted yet:', b.id, k); return []; }
   copyFileSync(src, join(to, out)); files.push(out);
   return [[k, name, text, out]];

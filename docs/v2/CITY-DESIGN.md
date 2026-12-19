@@ -1,71 +1,79 @@
-# The city, designed
+# The city, designed one District at a time
 
-Jake walked the grey city on 2026-12-18: "an absolutely chaotic mess",
-"a horizontal and vertical maze", "a maze of alleyways". "It needs to be
-designed, it needs to have life breathed into it." He asked for about
-ten mockups for each of the 24 Districts.
+Jake, 2026-12-18, on the generated city: "an absolutely chaotic mess",
+"a maze of alleyways", "the wrong side of the coin". On ten paintings of
+the whole city: "there's no way we can build something like that". Never
+paint the whole city; nobody plays it from outside.
 
-## What went wrong
+## What we are making
 
-The Districts were good ideas in words (`DISTRICTS.md`). The generator
-then stacked boxes and threaded streets between them until everything
-connected. It tested that you can get anywhere. Nothing tested that you
-know where you are. Streets turn for no reason, look alike, and lead to
-more streets.
+A dense, stacked, roofed-over city with an undercity and an upper city.
+It is not open to the sky. Each District is a beautiful place of its
+own, with a few mini zones stacked inside it, and the Districts fit
+together.
 
-Measured on the old plan (`CITY-LESSONS.md`): you see 25 m of street
-ahead on average. The next District is 200 m, 4.4 turns and 3.2 junctions
-away, and 15 turns at worst. 14 of 322 streets are 8 m or wider. It was
-not only the generator: the streets planned by hand, without its lanes,
-score about the same (28 m, 4.5 turns). The new design has to beat these
-numbers by a wide margin: at least 60 m of sight on the main route, and
-no more than one turn to a neighbour.
+## The loop
 
-## Rules for the new design (draft, to be tested on mockups)
+For each District, round and round until it is good:
 
-1. **One spine.** One wide, bright, unbroken main route runs from the
-   top of the city to the bottom. If you are lost, find it. It is never
-   more than one turn away.
-2. **A District is one place, not a net of streets.** It has one big
-   shape you could draw in five seconds, one heart, one landmark, one
-   main street, and at most two or three side loops.
-3. **No alley without a reason.** Every side way ends in something (a
-   shop, a view, a fight, a secret, a person) and comes back to the main
-   street by another way. Buildings are solid between places.
-4. **See the next place.** From the heart of each District you see the
-   landmark of every District it leads to.
-5. **Every link is an event.** Two Districts join by one or two ways you
-   remember: a cable car, a stair, a bridge, a train through a tower.
-   Never by an alley.
-6. **Height is a view.** You can look down on where you came from and up
-   at where you are going. Terraces and drops, not floors.
-7. **Wide, then narrow.** Squares and main streets of 12 to 40 m; tight
-   places are short, chosen, and open onto something big.
-8. **Something is going on.** Each District has one thing its people do,
-   which you see, hear and smell from the edge.
-9. **One look each.** One light colour, one material, one shape of roof
-   or sign. Tell it from one unlabelled frame.
+1. **Ten mockups** from the player's eye, one per mini zone or look
+   between zones. The brief is the one behind the mockups Jake likes
+   (`tools/mockup/brief.txt`), with a finished one attached as the bar.
+2. **Grey, standalone.** The District is built by hand to match them, in
+   its real place and height, with rough grey bodies of its neighbours
+   round it.
+3. **Walk it.** Controller-true climbs and falls, and a stranger's eye.
+4. **Ten in-engine screenshots of the grey**, from the mockups' cameras.
+5. **Ten mockups again, painted over those screenshots.** Tested on four
+   frames: the painter keeps every wall, stair and window where it is.
+   So the background is the real city, and a dull layout shows as a dull
+   picture.
+6. **Correct the grey** where the painting is dull or wanted something
+   that is not there. Back to 3.
 
-## How it gets designed
+Then the Districts are joined. Links between them are fixed forward.
 
-1. **The whole city's shape:** ten mockups of ten different answers.
-   Pick one, or parts of two.
-2. **The map:** place the 24 Districts on that shape, with the spine and
-   every link drawn. Merge or cut Districts that have no reason to be.
-3. **Each District:** five ideas, each painted twice, once from above
-   (the layout) and once at eye level (how it feels). Ten pictures. The
-   first slice's six come first, then the second slice, then the rest.
-4. **Grey again, by hand:** the chosen layout built as plain shapes,
-   walked by a stranger who is asked "where are you, and which way is
-   the market?" before any of it is dressed.
+## The first slice, levels 1 to 6
 
-The controller-true climb and fall tests stay. New ones join them: turns
-from each District's heart to its neighbours, how far you see along a
-street, dead ends that end in nothing, and landmarks seen from each
-heart.
+| District              | Levels | Mini zones                      |
+|-----------------------|--------|---------------------------------|
+| Dragon Gate Square    | 1-2    | Covered Road, Temple Court,     |
+|                       |        | teahouse, Rim, Lift Hall,       |
+|                       |        | Underdeck                       |
+| Through-Tower Station | 1-2    | Platform, Concourse, Yard,      |
+|                       |        | Inner Balconies, Track Edge     |
+| West Market           | 2-3    | Gate Hall, Ramp, Food Deck,     |
+|                       |        | lantern loft, Chop Shop,        |
+|                       |        | Goldfish Steps                  |
+| Eighteen Steps        | 2-4    | Head, Barber's Landing, Bridge  |
+|                       |        | House, Long Landing, Herbalist, |
+|                       |        | Foot                            |
+| Taiping Ward          | 4-5    | Water Gate, Dentist Row, Noodle |
+|                       |        | Court, Cut Flats, Laundry Deck, |
+|                       |        | Light Shaft                     |
+| Dragon Vein           | 5-6    | Pipe Gate, Trunk Shaft, Warm    |
+|                       |        | Row, Valve Floor, Gauge Yard    |
+| Kite Village (pocket) | 3      | one roof, one side quest        |
 
-## What stays
+Taiping Ward goes first, to prove the loop. Then Eighteen Steps and
+Dragon Vein, its neighbours, so the join is tested early.
 
-Dragon Gate Square's look (Jake likes it), the quests and their people,
-moving, fights, sound, the graphics kit, streaming. Quests name places,
-so they move with them.
+## The upper city is locked
+
+- The Roofs and the Heights are in sight from below: cleaner, lighter,
+  other colours. Shutters, guards and chained gates close the ways up.
+- The main quest opens them when the story climbs.
+- **Pockets.** Three side quests each take you up to one small closed
+  piece: Kite Village at level 3, Tea Terraces at level 7, Cloud Terrace
+  at level 10. Each goes up by its own way and comes back by it.
+- Finishing all three earns a pass that opens the upper city early. The
+  foes there keep their levels.
+- Pockets need the no-traps test as much as streets do: a hook, a glide
+  or a dive never ends behind a locked gate.
+
+## The old plan in numbers, to be beaten
+
+From `CITY-LESSONS.md`: 25 m of street in sight on average, 4.4 turns
+and 3.2 junctions to the next District, 14 of 322 streets 8 m or wider.
+Hand-planned streets scored about the same as generated ones. The
+generator now only fills solid building behind a designed place.
