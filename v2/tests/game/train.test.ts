@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { G_PLATFORM, G_WORLD, groups } from '../../src/core/physics';
 import { fromCar } from '../../src/core/rides';
 import { M } from '../../src/metrics';
+import { MAIN } from '../../src/quests/main';
 import { testSave } from '../../src/game/state';
 import { LINE_ID } from '../../src/world/open-rides';
 import { beginSunny } from './sunny';
@@ -184,3 +185,20 @@ describe('the race down the stair', () => {
     expect(g.fight.dens.of('eighteen-steps:heart').some((f) => f.first)).toBe(true);
   }, 180_000);
 });
+
+it.each([0, 1, 2, 3])('stands in the tower\'s hole when the hero first comes into Train Street, and then goes over them (it was at stop %i)', async (stop) => {
+  await beginSunny(1);
+  const save = testSave('covered-road')!, at = (text: string): number => MAIN[0].steps.findIndex((x) => x.text === text);
+  save.quests.on['covered-road'] = at('See what Auntie Seven sells'); save.spot.at = { x: 88, y: 262, z: -27 };
+  const s = await beginSunny(`first ${stop}`, { save }), g = s.game, r = s.rides.get(LINE_ID);
+  // (wherever it is when they are done with the fight)
+  (r as unknown as { s: number }).s = (r as unknown as { stopS: number[] }).stopS[stop]; r.at = stop; r.to = null;
+  let first: number | null = null, over = Infinity, stood = -1;
+  for (let i = 0; i < 60 * 60 && over > 12; i++) {
+    s.bot.hand.now += M.tick; s.bot.think(); g.tick(s.bot.hand, s.bot.look);
+    if (g.street !== 'train-street') continue;
+    first ??= g.time; if (g.time === first) stood = Math.hypot(r.cars[1].pose.x - 31, r.cars[1].pose.z + 171);
+    over = Math.min(over, ...r.cars.map((c) => Math.hypot(c.pose.x - s.hero.pos.x, c.pose.z - s.hero.pos.z)));
+  }
+  expect([stood < 1, over < 12], `${stood.toFixed(0)} m from its stop, ${over.toFixed(0)} m from the hero at the nearest`).toEqual([true, true]);
+}, 120000);

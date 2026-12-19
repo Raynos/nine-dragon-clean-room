@@ -99,7 +99,10 @@ export function choices(b: Begin, q: URLSearchParams, start: () => void): Choice
   return [{ name: 'Continue', under: `Level ${level}${home ? `, ${home.name}` : ''}`, go: start }, { name: 'New game', sure: `Yes, forget level ${level}`, go: fresh }];
 }
 
-export interface Stage { view: View; /** the street's people, who draw the quests' own as well */ town: Town | null; dress: CityDress | null; phone: boolean; begin: Begin; scene: THREE.Scene; camera: THREE.PerspectiveCamera; place: Place; hero: Mover; rides: Rides; cam: SpringCamera; input: Input; sound: PageSound; q: URLSearchParams }
+/** how gold the sky is at each step of the last quest, and how long it would take to turn the whole way (s) */
+const LAST = 'everyone-looks-up', GOLD = [0.4, 0.55, 0.7, 0.85, 1] as const, TURNS = 60;
+
+export interface Stage { /** the day over the hand-built city: it may be told how late it is */ sky?: { gold(k: number): void } | null; view: View; /** the street's people, who draw the quests' own as well */ town: Town | null; dress: CityDress | null; phone: boolean; begin: Begin; scene: THREE.Scene; camera: THREE.PerspectiveCamera; place: Place; hero: Mover; rides: Rides; cam: SpringCamera; input: Input; sound: PageSound; q: URLSearchParams }
 
 /** letters to a line of the street's talk, two lines at once (ui/skin.css, .bark) */
 const STREET_ACROSS = 42;
@@ -123,6 +126,7 @@ export class Play {
   private readonly moments: MomentView;
   private readonly rats: RatView;
   private readonly way: WayView;
+  private late: number | null = null;
   private seen: SceneLens | null = null;
   private faced = false;
   private readonly bot: Stranger | null;
@@ -260,6 +264,13 @@ export class Play {
     cam.arm = fightLens(cam, this.s.place.phys, feet, aspect, f.fp, f.sights);
     return arm;
   }
+  /** the last quest is told late in the day: every step of it a little more gold (look/day.ts), and after it the light stays */
+  private evening(dt: number): void {
+    const { log } = this.game, to = log.isDone(LAST) ? 1 : LAST in log.save.on ? GOLD[Math.min(GOLD.length - 1, log.save.on[LAST])] : 0;
+    // (a kept game begins in the light it was left in)
+    this.late = this.late === null ? to : this.late + clamp(to - this.late, -dt / TURNS, dt / TURNS);
+    this.s.sky?.gold(this.late);
+  }
   /** what is heard of the moments on the way */
   private cues(): void {
     const { audio } = this.s.sound;
@@ -300,6 +311,7 @@ export class Play {
     this.grow.draw(this.paused ? 0 : dt, this.s.hero.pos);
     this.moments.draw(this.paused ? 0 : dt, this.s.hero);
     this.rats.draw((1 - this.k) * M.tick);
+    this.evening(this.paused ? 0 : dt);
     this.way.draw(this.paused ? 0 : dt, this.s.hero.pos); this.cues();
     if (!this.paused) this.claws(dt);
   }
