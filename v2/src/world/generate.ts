@@ -10,12 +10,13 @@ import { cellOf, CELLS, type CellId } from '../core/space';
 import { turn, type BoxCol, type CellGeo, type TriCol } from '../core/physics';
 import type { CellData, Updraft } from '../core/place';
 import { M } from '../metrics';
-import { COL, corner, DECK, glideOff, inCube, isPaved, LAYERS, mid, SIDE, STOREY, type Column, type Floor } from './columns';
+import { COL, Columns, corner, DECK, glideOff, inCube, isPaved, LAYERS, mid, SIDE, STOREY, type Column, type Floor } from './columns';
 import { floors, openings, props, walls, type CellDressing } from './dress';
 import { HAND, type Hand } from './hand';
 import { KitMaker, type Kit, type KitAnchor, type Piece } from './kit';
 import { MeshMaker, type CellMesh } from './mesh';
 import { isRail, platforms } from './rides';
+import { climbs } from './rungs';
 
 /** Ground of one street, place, Link or ledge within a cell. */
 export interface Patch {
@@ -49,6 +50,9 @@ function gates(l: Link): StoryDoor[] {
     return { needs: l.needs, x: p[0][0] + dx * t, y: p[0][1] + dy * t + 2.5, z: p[0][2] + dz * t, hx: 0.3, hy: 4, hz: l.width / 2 + 2.6, rot: turn('y', -Math.atan2(dz, dx)) };
   });
 }
+
+/** Only the city's floor map, for who walks on it: a whole City also plays through every hook climb, seconds on a phone. */
+export const groundOfCity = (plan: CityPlan, hand: Hand = HAND): Columns => new Columns(plan, hand, climbs(plan));
 
 /** columns a side of a cell */
 const N = M.cellSize / COL;

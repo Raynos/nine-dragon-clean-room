@@ -42,6 +42,9 @@ export class Physics {
     const p = new Physics();
     p.world = new RAPIER.World({ x: 0, y: -30, z: 0 });
     p.world.timestep = M.tick;
+    // Rapier's own step ends by walking every collider in the world to look for pieces of soft bodies. There are none
+    // here, the city has thousands of colliders, and what we add and remove ourselves is already on its lists.
+    (p.world as unknown as { mapNewSoftBodies: () => void }).mapNewSoftBodies = () => {};
     p.cc = p.world.createCharacterController(M.bodySkin);
     p.cc.enableAutostep(M.stepHeight, M.stepDepth, false);
     p.cc.enableSnapToGround(M.groundSnap);

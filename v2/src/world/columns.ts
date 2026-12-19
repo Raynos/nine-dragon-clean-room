@@ -155,6 +155,7 @@ export class Columns {
     if (!c) this.memo.set(key, (c = this.level(i, j)));
     return c;
   }
+  has(i: number, j: number): boolean { return this.memo.has(i * 1024 + j); }
   /** before its pits are filled */
   private raw(i: number, j: number): Column {
     const key = i * 1024 + j;

@@ -12,7 +12,7 @@ import { cellMid, cellOf, type CellId } from '../core/space';
 import { M as METRICS } from '../metrics';
 import { create as createBody, type Hero as Body } from '../hero/hero';
 import { createLook, LAYER_SMALL, xform, type Look, type KitChunk } from './index';
-import { KitChunk as Chunk } from './kit';
+import { KitBatch } from './kit';
 import { dressWall, type WallSpec } from './facade';
 import { bountyWall, slab, temple } from './sets';
 import { Geo, S, V3 } from './geo';
@@ -217,7 +217,7 @@ const UNSEEN = 30;
 export class CityDress {
   readonly cells = new Map<CellId, Dressed>();
   readonly body: Body;
-  private instanced: THREE.Group | null = null;
+  private batch: KitBatch | null = null;
   theme: Theme = THEMES['dragon-gate-square'];
   district = '';
   beacon: { at: THREE.Vector3; yaw: number } | null = null;
@@ -676,14 +676,8 @@ export class CityDress {
 
   /** every part across the dressed cells as one draw each */
   private rebuild(): void {
-    const scene = this.page.view.scene;
-    if (this.instanced) {
-      scene.remove(this.instanced);
-      for (const m of this.instanced.children) { (m as THREE.InstancedMesh).geometry.dispose(); (m as THREE.InstancedMesh).dispose(); }
-    }
-    const chunks = [...this.cells.values()].map((c) => c.chunk).filter((c): c is KitChunk => c !== null);
-    this.instanced = Chunk.instanced(chunks);
-    scene.add(this.instanced);
+    if (!this.batch) { this.batch = new KitBatch(this.look.kit); this.page.view.scene.add(this.batch.group); }
+    this.batch.set([...this.cells.values()].map((c) => c.chunk).filter((c): c is KitChunk => c !== null));
     this.dirty = false;
   }
 
