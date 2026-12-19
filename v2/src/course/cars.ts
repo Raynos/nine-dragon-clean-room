@@ -24,4 +24,6 @@ export const TRAM: CarShape = {
     ...[-1, 1].flatMap((s) => [-1, 1].map((e) => box(s * 1.45, R, e * 2.75, T, R, 1.75))),
   ],
   doors: [box(1.45, R, 0, T, R, 1), box(-1.45, R, 0, T, R, 1)],
+  // (as long as the train is, car for car: nobody's foot finds the gap between two)
+  lid: box(0, 2.97, 0, 1.55, 0.08, 4.8),
 };

@@ -23,7 +23,7 @@ export interface Story {
   speaking?: boolean;
 }
 /** somebody in a moment on the way */
-export interface Passer { person: { id: string }; pos: Vec; facing: number; walking: boolean; pace?: number; holds?: boolean; look?: Vec | null; job?: Job; /** one of a crowd */ plain?: boolean; sex?: number; age?: number }
+export interface Passer { person: { id: string }; pos: Vec; facing: number; walking: boolean; pace?: number; holds?: boolean; /** the pose of what carries them */ on?: (Vec & { yaw: number }) | null; look?: Vec | null; job?: Job; /** one of a crowd */ plain?: boolean; sex?: number; age?: number }
 /** the part of actors/mover.ts */
 export interface Walker { pos: Vec; vel: Vec; grounded: boolean }
 /** room round a quest person, round the place the quest points at, and round a scene's stage (m) */
@@ -64,10 +64,11 @@ export function street(g: Story, hero: Walker, scene: Ball | null = null): TownN
 export function cast(g: Story, hero: Pick<Walker, 'pos'>, teller: Pick<Teller, 'now' | 'mouth'>, late = 0): Figure[] {
   const { now } = teller, says = now && line(now.id).who, h = hero.pos, out: Figure[] = [];
   const all: readonly Passer[] = [...g.folk.bodies, ...(g.moments?.people ?? [])];
-  for (const { person: { id }, pos, facing, walking, pace, holds, look, job, plain, sex, age } of all) {
+  for (const { person: { id }, pos, facing, walking, pace, holds, on, look, job, plain, sex, age } of all) {
     if (SCENES.has(id)) continue;
     const f: Figure = { key: id, pos, facing, pace: walking ? pace ?? WALK : 0, ...WHO[id] };
     if (plain) Object.assign(f, { plain, sex, age });
+    if (on) f.on = on;
     if (job) f.job = job;
     if (holds) f.job = 'parcel';
     if (look) f.look = look;

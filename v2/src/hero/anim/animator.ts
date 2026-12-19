@@ -71,6 +71,7 @@ export class Animator {
   /** what this body was made holding: how it is carried when the state does not say (state.ts, `carry`) */
   carry: HeroState['carry'] | null = null;
   private wSit = 0; private wCower = 0; private seat = 0.46;
+  private wStiff = 0; private sinceLand = 9;
   private wAir = 0; private wDown = 0; private wCarry = 0; private wGlide = 0; private wDive = 0; private wZip = 0; private wDodge = 0; private wStun = 0; private wClimb = 0; private wLadder = 0; private wArmed = 0;
   private stunT = 0; private downT = 9; private downUp = Infinity; private airT = 0; private wasGrounded = true; private lastVy = 0;
   private land = 0; private landV = 0; private drop = 0; private wasMoving = false;
@@ -128,7 +129,12 @@ export class Animator {
     const m = st.mode, onGround = seated || (st.grounded && (m === 'move' || m === 'stun' || m === 'dodge' || m === 'down'));
     this.wSit = clamp(this.wSit + (m === 'sit' ? dt : -dt) / SEAT_TIME, 0, 1); this.wCower = clamp(this.wCower + (m === 'cower' ? dt : -dt) / SEAT_TIME, 0, 1);
     if (m === 'sit') this.seat = st.seat ?? 0.46;
-    const air = !st.grounded && (m === 'move' || m === 'vault' || m === 'stun');
+    // (a jiangshi: carry 'claws'. Standing or in the air it is a plank; knocked down it lies as anybody does)
+    const stiff = (st.carry ?? this.carry) === 'claws' && m === 'move';
+    if (this.first && stiff) this.wStiff = 1;
+    this.wStiff = damp(this.wStiff, stiff ? 1 : 0, 9, dt);
+    this.sinceLand = st.grounded ? this.sinceLand + dt : 0;
+    const air = !stiff && !st.grounded && (m === 'move' || m === 'vault' || m === 'stun');
     this.wAir = damp(this.wAir, air ? 1 : 0, air ? 14 : 22, dt);
     this.wGlide = damp(this.wGlide, m === 'glide' ? 1 : 0, 9, dt);
     this.wDive = damp(this.wDive, m === 'dive' ? 1 : 0, 7, dt);
@@ -163,7 +169,7 @@ export class Animator {
     const run = this.runBlend, sprint = st.sprinting ? ss(7, 9.4, speed) : 0;
     const moving = speed > 0.3 && !seated;
     // (seated, the feet are put where a sitter's are, further down; cowering, they stay where they stand)
-    if (seated) { /* held */ } else if (onGround) this.stepFeet(dt, st, g, moving, gnd); else { this.feet.L.planted = this.feet.R.planted = false; this.feet.L.slid = this.feet.R.slid = 0; }
+    if (seated || stiff) { /* held */ } else if (onGround) this.stepFeet(dt, st, g, moving, gnd); else { this.feet.L.planted = this.feet.R.planted = false; this.feet.L.slid = this.feet.R.slid = 0; }
     const amp = ss(0.25, 1.4, speed), th = this.phase * TAU;
 
     // idle: weight settles on one leg, then the other
@@ -202,6 +208,7 @@ export class Animator {
     if (this.wAir > 0.002) { this.poseAir(this.tmp, st, m === 'vault'); p.lerp(this.tmp, this.wAir); }
     if (this.wDodge > 0.002) { this.poseDodge(this.tmp, vf, vs, speed); p.lerp(this.tmp, this.wDodge); }
     if (this.wStun > 0.002 && st.grounded) { this.poseStun(this.tmp, p); p.lerp(this.tmp, this.wStun); }
+    if (this.wStiff > 0.002) { this.poseStiff(this.tmp, p, st, sinF, cosF, stiff); p.lerp(this.tmp, this.wStiff); }
     if (this.wDown > 0.002) { const w = this.poseDown(this.tmp, p, this.downT, this.downUp) * this.wDown; p.lerp(this.tmp, w); }
     if (this.wSit > 0.002) { this.poseSit(this.tmp, p, st, sinF, cosF, dt); p.lerp(this.tmp, ease(this.wSit)); }
     if (this.wCower > 0.002) { this.poseCower(this.tmp, p); p.lerp(this.tmp, ease(this.wCower)); }
@@ -261,6 +268,8 @@ export class Animator {
         this.tmp.handR.curl = this.tmp.handL.curl = 1; this.tmp.handR.thumb = this.tmp.handL.thumb = 0.9;
         p.handR.lerp(this.tmp.handR, w); p.handL.lerp(this.tmp.handL, w);
       }
+    } else if (carry === 'claws') {
+      // (its arms are its pose's own: poseStiff)
     } else if (this.wArmed > 0.01) {
       S.trunk(p);
       const back = Math.max(run * amp, this.wAir, this.wDive);
@@ -585,6 +594,35 @@ export class Animator {
       _hp.copy(h).addScaledVector(_edge, at * S.thigh); _hp.y += 0.098 * s; _hp.x += sx * 0.012 * s;
       S.grip(p, sd, _hp, _blade.set(-sx, 0.12, 0).normalize(), _edge.clone().setY(_edge.y - 0.12).normalize(), 0.9);
       hd.pole.set(sx * 0.75, -0.25, -1); hd.curl = sd === 'L' ? 0.16 : 0.24; hd.thumb = 0.3; hd.spread = 0.1;
+    }
+  }
+  /**
+   * A jiangshi: the dead do not bend. Feet together, legs straight, the trunk a plank tipped a little forward, both arms
+   * straight out in front at the height of the shoulders, the hands hooked. It goes by hops: the fight throws it (`grounded`
+   * false, `pos` in the air), the toes hang, and it lands on legs that give a hand's width for a fifth of a second.
+   */
+  private poseStiff(p: Pose, ground: Pose, st: HeroState, sinF: number, cosF: number, own: boolean) {
+    const S = this.S, s = this.s, r = this.rig, id = r.id;
+    const air = st.grounded ? 0 : 1, land = st.grounded ? Math.max(0, 1 - this.sinceLand / 0.22) : 0, up = clamp(st.vel.y / 4, -1, 1) * air, rock = Math.sin(this.t * 1.1) * 0.01;
+    p.copy(ground);
+    p.hipsRot.set(0.05 + 0.05 * air + 0.1 * land + rock, 0, 0);
+    p.spine.set(0.02, 0, 0); p.chest.set(0.02 - 0.03 * land, 0, 0); p.neck.set(-0.04, 0, 0); p.head.set(-0.05 + 0.12 * land, 0, rock);
+    p.shrugL = p.shrugR = 0.1;
+    p.hips.set(0, -0.06 * s * land, 0.01 * s);
+    S.trunk(p);
+    const ankleY = r.restPos[id.footL].y;
+    for (const sd of SIDES) {
+      const sx = sd === 'L' ? 1 : -1, f = this.feet[sd], ft = p.foot(sd), rv = this.restVec[sd], yaw = sx * 0.07;
+      ft.pos.set(sx * 0.07 * s, ankleY + 0.012 * s * air, r.restPos[id['foot' + sd]].z);
+      ft.pole.set(sx * 0.06, 0, 1); ft.pitch = 0.42 * air; ft.yaw = yaw; ft.roll = 0; ft.spread = 1;
+      // where its feet are is where it stands when it is knocked down, and gets up from
+      if (own) {
+        const cy = Math.cos(yaw), sy = Math.sin(yaw), bx = ft.pos.x + rv.x * cy + rv.z * sy, bz = ft.pos.z - rv.x * sy + rv.z * cy;
+        f.x = f.fx = st.pos.x + cosF * bx + sinF * bz; f.z = f.fz = st.pos.z - sinF * bx + cosF * bz;
+        f.y = f.fy = st.pos.y + ft.pos.y + rv.y; f.yaw = st.facing + yaw - sx * 0.13; f.planted = st.grounded; f.u = 1; f.pitch = 0; f.slope = 0; f.slid = 0;
+      }
+      S.arm(p, sd, 1.5 + 0.12 * up - 0.14 * land, 0.03, 0.06, 0.1);
+      const hd = p.hand(sd); hd.curl = 0.42; hd.spread = 0.7; hd.thumb = 0.4;
     }
   }
   /** Down on the heels and as small as it can be made: back rounded, head between the knees, both arms over the head. It shakes. */

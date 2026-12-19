@@ -45,10 +45,11 @@ export const ACTIONS: Record<HeroActionName, { windup: number; strike: number; c
   plunge: { windup: 1, strike: 1.1, cancel: 2, dur: 2 },
   cast: { windup: 1, strike: 1.05, cancel: 2, dur: 2 },
   cleave: { windup: 1, strike: 1.1, cancel: 2, dur: 2 },
+  claw: { windup: 1, strike: 1.1, cancel: 2, dur: 2 },
   stagger: { windup: 0.12, strike: 0.2, cancel: 1, dur: 1 },
 };
 /** how long a foe's clip takes to come in and to go out, in its own time: they begin from the carry and end in it */
-const FOE_FADE: Partial<Record<HeroActionName, [number, number]>> = { chop: [0.1, 0.25], aim: [0.12, 0.3], club: [0.1, 0.25], shove: [0.1, 0.25], stagger: [0.06, 0.3], whistle: [0.1, 0.3], haymaker: [0.1, 0.2], backhand: [0.08, 0.3], slam: [0.1, 0.3], sweep: [0.1, 0.25], thrust: [0.1, 0.25], plunge: [0.1, 0.3], cast: [0.1, 0.3], cleave: [0.1, 0.25] };
+const FOE_FADE: Partial<Record<HeroActionName, [number, number]>> = { claw: [0.1, 0.25], chop: [0.1, 0.25], aim: [0.12, 0.3], club: [0.1, 0.25], shove: [0.1, 0.25], stagger: [0.06, 0.3], whistle: [0.1, 0.3], haymaker: [0.1, 0.2], backhand: [0.08, 0.3], slam: [0.1, 0.3], sweep: [0.1, 0.25], thrust: [0.1, 0.25], plunge: [0.1, 0.3], cast: [0.1, 0.3], cleave: [0.1, 0.25] };
 
 type V3 = [number, number, number];
 interface Key {
@@ -453,7 +454,18 @@ const CLEAVE: Key[] = [
   { t: 1.75, hips: [0.12, 0.2, 0, 0.28, 0.06, 0], chest: [0.4, 0.1, 0], head: [-0.06, 0, 0], R: { at: [-0.08, -0.24, 0.36], blade: [0.1, -0.16, 0.98], edge: [0, -0.98, -0.16] }, twoHand: 0.36 },
   { t: 2, e: 1.3, R: PORT, twoHand: 0.46 },
 ];
-const CLIPS: Record<HeroActionName, Key[]> = { chop: CHOP, aim: AIM, club: CLUB, shove: SHOVE, stagger: STAGGER, whistle: WHISTLE, haymaker: HAYMAKER, backhand: BACKHAND, slam: SLAM, sweep: SWEEP, thrust: THRUST, plunge: PLUNGE, cast: CAST, cleave: CLEAVE, shift: SHIFT, tilt: TILT, wring: WRING, sigh: SIGH, shrug: SHRUG, bounce: BOUNCE, hilt: HILT, lean: LEAN, cough: COUGH, halt: HALT, pointUp: POINT_UP, beckon: BECKON, pat: PAT, nod: NOD, slash1: SLASH1, slash2: SLASH2, slash3: SLASH3, hookFire: HOOK_FIRE, hookPull: HOOK_PULL, draw: DRAW, sheathe: [...DRAW].reverse().map((k, i, l) => ({ ...k, t: 0.46 - (k.t / 0.34) * 0.46, e: l[i - 1]?.e })), hit: HIT };
+// A jiangshi's: from arms held straight out, both thrown up and back with the hands hooked, the plank of it tipped back;
+// then raked down in front as it tips forward, and held low a moment (when its paper is loose).
+const HOOKED: Hand = { curl: 0.5, spread: 0.9, thumb: 0.5 };
+const CLAW: Key[] = [
+  { t: 0 },
+  { t: 0.5, e: 1.2, hips: [-0.03, 0, 0, -0.1, 0, 0], chest: [-0.14, 0, 0], head: [0.06, 0, 0], R: { arm: [2.3, 0.32, 0.7, 0.2], ...HOOKED }, L: { arm: [2.3, 0.32, 0.7, 0.2], ...HOOKED } },
+  { t: 1, hips: [-0.05, 0, 0, -0.16, 0, 0], chest: [-0.22, 0, 0], head: [0.1, 0, 0], R: { arm: [2.7, 0.4, 0.55, 0.2], ...HOOKED }, L: { arm: [2.7, 0.4, 0.55, 0.2], ...HOOKED } },
+  { t: 1.1, e: 0.5, hips: [0.12, 0.03, 0, 0.26, 0, 0], chest: [0.36, 0, 0], head: [-0.2, 0, 0], R: { arm: [1.0, 0.02, 0.3, 0.2], ...HOOKED }, L: { arm: [1.0, 0.02, 0.3, 0.2], ...HOOKED } },
+  { t: 1.5, hips: [0.1, 0.03, 0, 0.22, 0, 0], chest: [0.3, 0, 0], head: [-0.12, 0, 0], R: { arm: [0.8, 0.06, 0.4, 0.2], ...HOOKED }, L: { arm: [0.8, 0.06, 0.4, 0.2], ...HOOKED } },
+  { t: 2, e: 1.3 },
+];
+const CLIPS: Record<HeroActionName, Key[]> = { claw: CLAW, chop: CHOP, aim: AIM, club: CLUB, shove: SHOVE, stagger: STAGGER, whistle: WHISTLE, haymaker: HAYMAKER, backhand: BACKHAND, slam: SLAM, sweep: SWEEP, thrust: THRUST, plunge: PLUNGE, cast: CAST, cleave: CLEAVE, shift: SHIFT, tilt: TILT, wring: WRING, sigh: SIGH, shrug: SHRUG, bounce: BOUNCE, hilt: HILT, lean: LEAN, cough: COUGH, halt: HALT, pointUp: POINT_UP, beckon: BECKON, pat: PAT, nod: NOD, slash1: SLASH1, slash2: SLASH2, slash3: SLASH3, hookFire: HOOK_FIRE, hookPull: HOOK_PULL, draw: DRAW, sheathe: [...DRAW].reverse().map((k, i, l) => ({ ...k, t: 0.46 - (k.t / 0.34) * 0.46, e: l[i - 1]?.e })), hit: HIT };
 
 const A = new Pose(), B = new Pose();
 

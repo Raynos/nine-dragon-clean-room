@@ -71,7 +71,7 @@ let play: ScenePlay | null = null;
 if (q.get('scene') === '1') { buildSet(scene); stage.setStudio((studio = false)); setWet(0.7); play = new ScenePlay(DONT_GO, stage, tier, { courier: hero }); await play.load(); }
 
 const driver = new Driver();
-driver.carry = outfit.held === 'longgun' || outfit.held === 'smg' || outfit.held === 'guandao' ? 'long' : outfit.held === 'vibro' || outfit.held === 'butterfly' || outfit.held === 'dart' ? 'blade' : outfit.held ?? undefined;
+driver.carry = outfit.held === 'longgun' || outfit.held === 'smg' || outfit.held === 'guandao' || outfit.held === 'beam' ? 'long' : outfit.held === 'vibro' || outfit.held === 'butterfly' || outfit.held === 'dart' || outfit.held === 'sabre' ? 'blade' : outfit.held ?? undefined;
 driver.set((q.get('anim') as Scenario) ?? 'idle');
 // something to sit on, for the seated scenarios
 const seatBox = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.46, 0.4), new THREE.MeshStandardNodeMaterial({ color: 0x5a4632, roughness: 0.85 }));
@@ -402,7 +402,7 @@ if (job) {
     ['whistle', 'frontq', 10, 14, 0.02], ['haymaker', 'frontq', 10, 8, 0.02], ['backhand', 'frontq', 10, 8, 0.02], ['slam', 'frontq', 10, 14, 0.02], ['slam', 'side', 10, 14, 0.02],
     ['sweep', 'frontq', 10, 8, 0.02], ['thrust', 'frontq', 10, 8, 0.02], ['thrust', 'side', 10, 8, 0.02], ['plunge', 'frontq', 10, 10, 0.02],
     // the Painted Faces' (who=pdart, psmoker, redmask)
-    ['cast', 'frontq', 10, 8, 0.02], ['cleave', 'frontq', 10, 8, 0.02], ['halt', 'frontq', 10, 8, 0.02], ['shove', 'frontq', 10, 8, 0.02],
+    ['cast', 'frontq', 10, 8, 0.02], ['cleave', 'frontq', 10, 8, 0.02], ['claw', 'frontq', 10, 8, 0.02, 'claw'], ['claw', 'side', 10, 8, 0.02, 'claw-side'], ['hop', 'side', 10, 4, 0.02, 'hop'], ['halt', 'frontq', 10, 8, 0.02], ['shove', 'frontq', 10, 8, 0.02],
     ['stagger', 'frontq', 10, 4, 0.02], ['down', 'side', 10, 12, 0.5], ['dead', 'frontq', 10, 8, 0.45],
     // a townsperson's (pass only=sitdown,cower)
     ['sitdown', 'side', 10, 5, 0.7, 'sitdown'], ['sitdown', 'side', 10, 5, 2.9, 'standup'], ['sitdown', 'frontq', 10, 5, 2.9, 'standup-frontq'], ['cower', 'side', 10, 5, 0.7, 'cower'], ['cower', 'frontq', 10, 5, 0.7, 'cower-frontq'], ['cower', 'side', 10, 5, 2.9, 'uncower'],

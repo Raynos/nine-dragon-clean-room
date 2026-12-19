@@ -21,6 +21,8 @@ export class Body {
   who: string | null = null;
   /** frames since it was handed over: hidden for the first, so the cloth is at rest; and seconds since it was last moved */
   age = 0; due = 0;
+  /** the pose of what carried them in the last picture */
+  on: { x: number; y: number; z: number; yaw: number } | null = null;
   job: Job | null = null;
   private now: Job | null = null;
   private fresh = false;
@@ -66,7 +68,7 @@ export class Body {
   /** how far into their work they are, where something else moves with it */
   beat(t: number): void { this.t = t; }
   /** handed to somebody else */
-  give(who: string): void { this.who = who; this.age = 0; this.due = 0; this.now = this.job; this.full = 1; this.fresh = true; }
+  give(who: string): void { this.who = who; this.age = 0; this.due = 0; this.on = null; this.now = this.job; this.full = 1; this.fresh = true; }
   update(dt: number, close: boolean): void {
     const { st } = this, was = st.mode;
     st.mode = modeOf(this.job);
