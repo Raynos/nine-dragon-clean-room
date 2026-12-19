@@ -245,6 +245,8 @@ function fill(b: Build): void {
     b.beam('wood', p(-1, 0.6), p(1, 0.6), 1, 0.4); b.beam('wood', p(-1, 0.2), p(1, 0.2), 0.7, 0.4);
     for (const [u, k] of [[-0.66, 0], [0, 1], [0.66, 2]] as const) b.beam((i % 2 ? ['red', 'ochre', 'plant'] : ['rose', 'plant', 'blush'])[k] as Shade, p(u - 0.3, 0.97), p(u + 0.3, 0.97), 0.86, 0.34, { soft: true });
   }));
+  // the fortune teller, against the stair
+  b.mark({ kind: 'fortune-teller', at: [-47.6, F, 82], yaw: -Math.PI / 2, size: [2.6, 3, 2], id: 'fortune-teller' }, () => { b.box('red', [-48.3, -47.5], [F, F + 0.8], [81.1, 82.9]); b.box('gold', [-48.1, -47.7], [F + 0.8, F + 1.1], [81.3, 81.6], { soft: true }); b.beam('rose', [-46.1, F + 3, 82], [-48.8, F + 2.6, 82], 2.8, 0.07, { soft: true }); b.box('sign', [-48.7, -48.5], [F + 1.7, F + 2.5], [80.7, 81.1], { soft: true }); b.box('wood', [-47.1, -46.6], [F, F + 0.46], [81.6, 82.4]); });
   // the shrine under the terrace, and the water that gives the corner its name
   b.mark({ kind: 'shrine', at: [-57, F, 93], yaw: Math.PI, size: [2.4, 2.8, 1], id: 'court-shrine' }, () => { b.box('red', [-58.2, -55.8], [F, F + 0.9], [92.8, 93.9]); b.box('ember', [-57.7, -56.3], [F + 0.9, F + 2], [93.5, 93.8], { soft: true }); b.box('red', [-58.5, -55.5], [F + 2.3, F + 2.6], [92.6, 93.9], { soft: true }); b.drum('gold', -57, [F + 0.9, F + 1.2], 93.1, 0.2, { soft: true }); });
   for (let i = 0; i < 9; i++) b.box('cold', [-53.6 + i * 0.7, -53.57 + i * 0.7], [F + 0.1, F + 7 + (i % 3)], [91.5 + (i % 2) * 0.5, 91.53 + (i % 2) * 0.5], { soft: true }); b.box('cold', [-54, -47.6], [F, F + 0.035], [90.6, 93], { soft: true });
