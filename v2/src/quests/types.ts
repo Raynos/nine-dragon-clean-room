@@ -65,6 +65,8 @@ export interface Step {
 }
 export interface Quest {
   id: string; name: string; main?: boolean;
+  /** while it is on nothing else begins: no errand comes between the player and the end of the story */
+  alone?: boolean;
   district: DistrictId; level: number;
   /** quests that come first, by id */
   after?: readonly string[];

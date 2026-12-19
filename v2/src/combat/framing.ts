@@ -87,7 +87,7 @@ export class Framing {
       for (const t of up ? FRAME.overTilt : FRAME.tilt) {
         const pitch = clamp(Math.max(cam.pitch + t, this.floor(up)), -1.35, 1.3), arm = cam.probe(feet, aspect, y, pitch, this.eye, FRAME.rise + up), whole = cam.boom(aspect);
         if (!up) longest = Math.max(longest, arm * whole);
-        const score = this.shows(foe, feet, aspect, y, pitch) + (also ? FRAME.second * this.shows(also, feet, aspect, y, pitch) : 0) - FRAME.turnCost * Math.abs(angDiff(cam.yaw, y)) - FRAME.tiltCost * Math.abs(t - FRAME.level) - FRAME.shortCost * (up ? 0.5 : 1 - arm) - this.crowds(feet, aspect, pitch) - FRAME.overCost * up
+        const score = this.shows(foe, feet, aspect, y, pitch) - FRAME.lostCost * this.lost(feet, aspect, y, pitch) + (also ? FRAME.second * this.shows(also, feet, aspect, y, pitch) : 0) - FRAME.turnCost * Math.abs(angDiff(cam.yaw, y)) - FRAME.tiltCost * Math.abs(t - FRAME.level) - FRAME.shortCost * (up ? 0.5 : 1 - arm) - this.crowds(feet, aspect, pitch) - FRAME.overCost * up
           + (s !== 0 && s === this.side ? FRAME.hold : 0) + (t === this.wantTilt ? FRAME.hold / 2 : 0) + (up && up === this.wantOver ? FRAME.hold : 0);
         if (score > best) { best = score; yaw = y; tilt = t; side = s; over = up; }
       }
@@ -97,6 +97,7 @@ export class Framing {
     if (longest < (this.wantOver ? FRAME.roomy : FRAME.cramped) || this.upFor > 0) {
       if (this.upFor > 0) best = -Infinity;
       for (const up of FRAME.over) { look(cam.yaw, 0, up); if (free && near > 0.6) look(to, 0, up); }
+      if (free) for (const o of FRAME.round) for (const s of [1, -1]) look(to + o * s, s);
     }
     // (nose to nose there is no line to step off)
     if (free && near > 0.6) for (const o of FRAME.off) for (const s of o ? [1, -1] : [0]) look(to + o * s, s);
@@ -119,6 +120,16 @@ export class Framing {
     const tv = Math.tan((this.cam.fov * Math.PI) / 360), steep = Math.abs(up) / d, half = (TOP * Math.sqrt(1 - steep * steep) + 2 * M.bodyRadius * steep) / (2 * d * tv), mid = Math.tan(clamp(-Math.atan2(up, flat) - pitch, -1.5, 1.5)) / tv;
     const high = Math.max(0, Math.min(1, mid + half) - Math.max(-1, mid - half)) / 2, wide = Math.min(1, M.bodyRadius / (d * tv * aspect));
     return FRAME.coverCost * Math.max(0, high * wide - FRAME.coverFree);
+  }
+  /** the share of the hero that is out of the picture from this.eye: hips, chest and head */
+  private lost(feet: Vec, aspect: number, yaw: number, pitch: number): number {
+    const e = this.eye, dx = feet.x - e.x, dz = feet.z - e.z, sy = Math.sin(yaw), cy = Math.cos(yaw), sp = Math.sin(pitch), cp = Math.cos(pitch), tv = Math.tan((this.cam.fov * Math.PI) / 360);
+    let out = 0;
+    for (const up of [0.9, 1.3, 1.7]) {
+      const dy = feet.y + up - e.y, ahead = -sy * cp * dx + sp * dy - cy * cp * dz;
+      if (ahead < 0.1 || Math.abs(cy * dx - sy * dz) > ahead * tv * aspect || Math.abs(sy * sp * dx + cp * dy + cy * sp * dz) > ahead * tv) out++;
+    }
+    return out / 3;
   }
   /** the share of the foe seen from this.eye */
   private shows(foe: Foe, feet: Vec, aspect: number, yaw: number, pitch: number): number {

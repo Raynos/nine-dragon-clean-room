@@ -18,7 +18,7 @@ export { spots, UNDER };
 export const place: PlaceDef = {
   id: 'dragon-vein', name: 'Dragon Vein', zh: '龍脈',
   box: { min: [BOX.x[0], 182, BOX.z[0]], max: [BOX.x[1], 245, BOX.z[1]] }, build: () => buildVein(),
-  spawn: { at: [PIPE_JOIN.at[0], F, 14], yaw: 0 }, spots, perches, under: UNDER,
+  spawn: { at: [PIPE_JOIN.at[0], F, 14], yaw: 0 }, spots, perches, under: UNDER, stages: { 'plumb-line': { foot: [-121, F, -19.6], up: 0 } },
   roads: [
     { id: 'pipe-bridge', name: 'The Pipe Bridge', path: [[-113, F, 16], [-113, F, 1]], wide: 6 },
     { id: 'trunk-street', name: 'Trunk Street', path: [[-113, F, 1], [-125, F, STREET.mid], [-160, F, STREET.mid], [-170, F, STREET.mid]], wide: 12 },
@@ -131,6 +131,7 @@ function street(b: Build): void {
   // the south side, and Warm Row under it
   const [a, c] = WARM.x; wall(b, X(M, -1), [S0, a], [F, lid], 924, { shade: 'blush', foot: 'wTw' }); wall(b, X(M, -1), [c, X0], [F, lid], 925, { shade: 'mint', foot: 'TDw' }); wall(b, X(M, -1), WARM.x, [F + 4.8, lid], 926, { shade: 'pale' });
   for (const [i, x] of [-152, -146, -139].entries()) b.washing([x, F + 15.4 - (i % 2), N - 1], [x + 1, F + 14.8 + (i % 2), M + 0.2], 5, 927 + i); // (over the sign at the street's end)
+  b.mark({ kind: 'shrine', at: [-158.6, F, M - 0.4], yaw: Math.PI, size: [1.2, 1.9, 0.7], id: 'pipe-shrine' }, () => { b.box('red', [-159.2, -158], [F, F + 0.9], [M - 0.7, M]); b.box('gold', [-159, -158.2], [F + 0.9, F + 1.6], [M - 0.3, M], soft); b.box('red', [-159.3, -157.9], [F + 1.6, F + 1.75], [M - 0.75, M], soft); b.box('ember', [-158.75, -158.45], [F + 0.9, F + 1.05], [M - 0.6, M - 0.4], soft); });
   wheel(b, [-139.6, F + 1.9, N + 0.5], [0, 1], 1.15, 'wheel-first'); pipe(b, [-139.6, F, N + 0.2], [-139.6, F + 5.4, N + 0.2], 0.5, 3); 
 }
 function warm(b: Build): void {

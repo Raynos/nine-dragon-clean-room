@@ -10,7 +10,7 @@ import { G_ENEMY, G_PLATFORM, G_WORLD, groups, type Capsule } from '../core/phys
 import { angDiff, clamp, TAU } from '../core/rng';
 import { KILL_Y } from '../core/safe-ground';
 import { BODY_C, M } from '../metrics';
-import { FOES, KINDS, type Attack, type Kind, type KindId } from './data';
+import { afar, FOES, KINDS, type Attack, type Kind, type KindId } from './data';
 import { pathLength, type Nav, type Way } from './nav';
 
 export type FoeState = 'perch' | 'idle' | 'fight' | 'attack' | 'stagger' | 'down' | 'air' | 'home' | 'fallen' | 'dead';
@@ -447,7 +447,7 @@ export class Foe {
 
     if (!tell.struck) {
       const lock = a.strike === 'leap' ? flight(this.pos.y - (tell.spot ?? this.pos).y) : a.strike === 'arc' || a.strike === 'ring' ? FOES.lock : a.strike === 'mark' || a.strike === 'call' ? 0 : FOES.lockShot;
-      if (a.strike === 'shot' && f.fighter.level <= FOES.fairShot && left > lock) {
+      if (afar(a) && f.fighter.level <= FOES.fairShot && left > lock) {
         act.unseen = f.inView(this) ? 0 : act.unseen + DT;
         if (act.unseen > FOES.lowers) return this.cancel('fight');
       }
@@ -594,7 +594,7 @@ export class Foe {
     }
     // nobody is picked off from where they cannot answer: up there they duck, down here they give it up
     if (b.bolt && this.perched && !this.drop() && !this.throws(f.hero.pos, FOES.duck)) return { amount: 0, blocked: true, killed: false };
-    if (b.bolt && this.noWay > 0) this.noWay += FOES.loseShot;
+    if (b.bolt && this.noWay > FOES.loseSure) this.noWay += FOES.loseShot;
     let amount = b.amount * this.soft, blocked = false, broke = false;
     const g = this.kind.guard;
     if (g && this.guarding && !b.drop && Math.abs(angDiff(this.facing, Math.atan2(-b.dx, -b.dz))) < rad(g.arc) / 2) {
