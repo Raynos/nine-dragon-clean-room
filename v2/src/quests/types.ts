@@ -1,7 +1,7 @@
 // What a quest is, as data. Places are names (game/where.ts), never numbers; people are ids; every word anybody
 // says is a line's id. The engine (log.ts) knows the goals below and nothing about any one quest.
 import type { DistrictId } from '../city/types';
-import type { Where } from '../game/where';
+import type { Where } from './places';
 import type { PersonId } from './people';
 import type { QuestLineId } from './lines';
 import type { SideLineId } from './side-lines';
@@ -10,22 +10,25 @@ import type { LineId } from '../audio/voices/lines';
 /** a quest's own line, or one a cutscene already has */
 export type LineRef = QuestLineId | SideLineId | LineId;
 /** the things a courier can be given to carry */
-export type Item = 'crowbar' | 'lantern' | 'kitten' | 'dumplings' | 'left shoe' | 'right shoe' | 'letter';
+export type Item = 'crowbar' | 'lantern' | 'kitten' | 'dumplings' | 'shoes';
 export type SceneId = 'arrival' | 'dont-go-up-there' | 'plumb-line' | 'lift-sticks';
 export type Move = 'hook' | 'dodge' | 'double jump' | 'sprint' | 'glide' | 'climb' | 'drop' | 'ride';
 
 /** one thing the Courier may answer, and what comes of it */
 export interface Choice { say: LineRef; then?: readonly LineRef[]; flag?: string }
-export type Beat = LineRef | { choose: readonly Choice[] };
+/** a line, an answer to give, or what depends on an earlier answer */
+export type Beat = LineRef | { choose: readonly Choice[] } | { if: string; say: readonly LineRef[]; or?: readonly LineRef[] };
 
 export type Goal =
   /** be there. `brisk`: in this many seconds there is something extra in it; late is never a failure */
   | { do: 'go'; at: Where; near?: number; brisk?: number }
   | { do: 'talk'; to: PersonId; say: readonly Beat[] }
+  /** look at what they sell (game/shop.ts). Buying is up to them */
+  | { do: 'shop'; to: PersonId }
   /** stand there and press, or hold for `hold` seconds */
   | { do: 'use'; at: Where; verb: string; hold?: number; read?: string }
   /** clear a den (game/dens.ts). `taunt`: said as they come */
-  | { do: 'fight'; den: string; taunt?: LineRef }
+  | { do: 'fight'; den: Where; taunt?: LineRef }
   /** bring what is in your hands */
   | { do: 'carry'; to: Where; verb: string }
   /** by that line to that station; walking there is as good */
@@ -51,6 +54,8 @@ export interface Step {
   gives?: Item; takes?: Item;
   /** who goes where as it begins; they stay there after */
   cast?: Partial<Record<PersonId, Where>>;
+  /** won as it ends, over what the quest itself gives */
+  xp?: number; coins?: number;
   /** put up for good when it ends: a lantern, a changed greeting */
   flag?: string;
 }

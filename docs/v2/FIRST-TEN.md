@@ -1,0 +1,60 @@
+# The first ten minutes
+
+What a new player goes through, beat by beat, from the covered road to the
+end of quest 2. Open it with `?city=1&new=1` (a fresh start); plain
+`?city=1` goes on where you left off. `&bot=1` plays it by itself.
+
+The first time is a machine that never stops to look: it reads each line
+for a second and never gets lost. The second is a guess at a person, about
+twice that. Nobody has timed a person yet.
+
+| Bot   | Person | What happens           | What it teaches       |
+|-------|--------|------------------------|-----------------------|
+| 0:00  | 0:00   | The road in. Ma on the | Walk, look, run       |
+|       |        | speakers: "Please walk"|                       |
+| 0:18  | 0:40   | The square opens       | Follow the mark       |
+| 0:28  | 1:00   | Cutscene: "Don't go up | Who matters here      |
+|       |        | there" (26 s, skips)   |                       |
+| 0:57  | 1:30   | Siu Ling shows the way | Talk                  |
+| 1:00  | 2:00   | Up to the roofs        | The hook              |
+| 1:08  | 2:30   | Auntie Seven, the cup  | A choice              |
+| 1:13  | 3:00   | Two boys want her tea  | Cut, then dodge. One  |
+|       |        | money                  | attacks at a time     |
+| 1:22  | 3:45   | Level 2. Crossbow      | Levels are felt       |
+| 1:25  | 4:00   | Her counter, 51 coins  | Coins buy something   |
+| 1:30  | 4:30   | Up to the clock yard   | Stairs, height        |
+| 2:08  | 6:00   | The note. Quest 1 done | Reading a clue        |
+| 2:15  | 6:15   | The monorail, one stop | Riding                |
+| 3:00  | 7:15   | Conductor Pang         | What a quest is       |
+| 3:10  | 7:45   | The toll yard: a real  | A shooter; dodging    |
+|       |        | den                    | a line                |
+| 3:50  | 9:15   | The crowbar, the door  | Carry and bring back  |
+| 4:00  | 10:00  | Quest 2 done. Level 3  |                       |
+
+## Still a stand-in
+
+- Auntie Seven, Conductor Pang and every foe are capsules.
+- Past the square nothing is dressed: the road in, the rim terrace where
+  the first fight is, and the station are bare walls in the dark.
+- The train is a box.
+- Five new lines are written and not recorded: `seven.company`,
+  `boy.tea`, `seven.first`, `seven.till`, `seven.again`.
+- The second half of the cutscene's acting is the scene lane's, in rounds.
+- All menus and the HUD are plain. The skin is `v2/src/ui/skin.css`.
+
+## The dullest minute
+
+The climb to the clock yard: 278 m after the shop with nobody to talk to
+and nothing to do but run. Next to fix.
+
+## Too dark, too heavy?
+
+- **Dark.** The square and the stairs read well at phone size. The road
+  in, the rim terrace and the clock yard do not: you see windows, the
+  Courier and black. It needs lamps on those three, not more exposure.
+- **Heavy.** Not measured on a phone.
+
+## Checks
+
+Not run yet. Each check of docs/v2/POLISH.md goes here with pass or fail
+and a picture, at 402x874, 874x402 and 1440x900.
