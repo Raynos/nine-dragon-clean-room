@@ -64,6 +64,20 @@ describe('Dragon Gate Square', () => {
     const bad = LIFE.spots.filter((s) => { if (s.doing === 'lean' || s.doing === 'sell') return !floor(s.at as P3); const q = nav.nearest(V(s.at), 0.8); return !q || Math.abs(q.y - s.at[1]) > 0.3; }).map((s) => `${s.doing} ${s.at}`);
     expect(bad).toEqual([]);
   });
+  it('has no bare paving to cross: something within 10 m wherever you stand (12 on the ground of the first fight)', () => {
+    const things = place.build().parts.filter((p) => !p.ghost && p.y + p.hy > 262.4 && p.y - p.hy < 263.5), bad: string[] = [];
+    for (let x = 6; x <= 104; x += 2) for (let z = -49; z <= 49; z += 2) { const d = Math.min(...things.map((p) => Math.hypot(Math.max(0, Math.abs(p.x - x) - (p.rot ? Math.max(p.hx, p.hz) : p.hx)), Math.max(0, Math.abs(p.z - z) - (p.rot ? Math.max(p.hx, p.hz) : p.hz))))); if (d > (Math.hypot(x - spots['dragon-gate-square:tea-yard'][0], z - spots['dragon-gate-square:tea-yard'][2]) < 6 ? 12 : 10)) bad.push(`${x} ${z}: ${d.toFixed(1)}`); }
+    expect(bad).toEqual([]);
+  });
+  it('has people in the first look from the gate', () => {
+    const eye: P3 = [103, 263.6, 0], seen = (half: number): number => LIFE.spots.filter(({ at: [x, y, z] }) => x < 100 && y < 263 && Math.abs(z) < half * (103 - x) && blocked(eye, [x, y + 1.5, z]) === null).length;
+    console.log(`first look: ${seen(0.28)} on an upright phone, ${seen(1.16)} on a desktop, and ${LIFE.ways.reduce((n, w) => n + w.people, 0)} on the ways`);
+    expect(seen(0.28)).toBeGreaterThanOrEqual(20); expect(seen(1.16)).toBeGreaterThanOrEqual(40);
+  });
+  it('leaves the first fight its ground', () => {
+    const [x, , z] = spots['dragon-gate-square:tea-yard'], near = place.build().parts.filter((p) => p.y + p.hy > 262.1 && p.y - p.hy < 264 && Math.hypot(Math.max(0, Math.abs(p.x - x) - p.hx), Math.max(0, Math.abs(p.z - z) - p.hz)) < 6);
+    expect(near.map((p) => `${p.shade} ${p.x.toFixed(1)} ${p.z.toFixed(1)}`)).toEqual([]);
+  });
   it('keeps the loops clear', () => {
     const bad: string[] = [];
     for (const w of LIFE.ways) for (let i = w.loop ? 0 : 1; i < w.points.length; i++) { const a = w.points.at(i - 1)!, c = w.points[i]; if (!nav.lineClear(V(a), V(c))) bad.push(`${w.id} ${a} to ${c}`); }

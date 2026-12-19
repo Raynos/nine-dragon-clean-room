@@ -2,7 +2,7 @@
 // north, east, south, west, the temple, the four ways out. Walls of homes are text, a letter a window (Build.homes).
 import { Build, type Face, type P3, type Shade, type Span } from '../build';
 import type { PlaceDef } from '../types';
-import { BEAM, CLOCK, COOKS, GATES, LIFE, perches, RAILS, RIM, ROAD, roadY, ROOFS, spots, SQUARE, STEPS, STUB, TABLES, TEMPLE, THROAT } from './plan';
+import { BEAM, CLOCK, BOOTHS, CARTS, COOKS, GATES, GROVES, HEART, LIFE, LION, perches, RAILS, RIM, ROAD, roadY, ROOFS, spots, SQUARE, STEPS, STUB, TABLES, TEMPLE, THROAT } from './plan';
 
 const X = (at: number, out: 1 | -1): Face => ({ along: 'x', at, out }), Z = (at: number, out: 1 | -1): Face => ({ along: 'z', at, out });
 const { x: [X0, X1], z: [Z0, Z1], y: F } = SQUARE;
@@ -10,7 +10,7 @@ const { x: [X0, X1], z: [Z0, Z1], y: F } = SQUARE;
 /** `people`: grey figures on the places of plan.ts LIFE; the game has real ones */
 export function buildSquare(people = false): Build {
   const b = new Build();
-  holds(b); road(b); floor(b); north(b); rim(b); kiteHouse(b); east(b); south(b); west(b); temple(b); trainStreet(b); arcade(b); southRoad(b); stalls(b);
+  holds(b); road(b); floor(b); north(b); rim(b); kiteHouse(b); east(b); south(b); west(b); temple(b); trainStreet(b); arcade(b); southRoad(b); stalls(b); fill(b);
   if (people) for (const s of LIFE.spots) b.folk(s.at[0], s.at[1], s.at[2], s.doing === 'sit');
   return b;
 }
@@ -95,9 +95,12 @@ function road(b: Build): void {
 // ---------------------------------------------------------------- the floor: level, whole, 100 by 100
 function floor(b: Build): void {
   b.plate('floor', [X0 - 2, X1 + 0.4], F, [Z0 - 0.6, Z1 + 0.4], 1.6);
-  for (let x = X0 + 10; x < X1; x += 10) b.box('slab', [x - 0.06, x + 0.06], [F, F + 0.012], [Z0, Z1], { soft: true }); for (let z = Z0 + 10; z < Z1; z += 10) b.box('slab', [X0, X1], [F, F + 0.014], [z - 0.06, z + 0.06], { soft: true });
-  // the hero's line from the gate to the temple, and the lion's ring
-  for (const z of [-3, 3]) b.box('trim', [37, X1], [F, F + 0.016], [z - 0.14, z + 0.14], { soft: true });
+  for (let x = X0 + 10; x < X1; x += 10) b.box('slab', [x - 0.06, x + 0.06], [F, F + 0.032], [Z0, Z1], { soft: true }); for (let z = Z0 + 10; z < Z1; z += 10) b.box('slab', [X0, X1], [F, F + 0.034], [z - 0.06, z + 0.06], { soft: true });
+  // paving in two greys, and the dragon's ring in the middle where the ways meet
+  for (let i = 0; i < 10; i++) for (let k = 0; k < 10; k++) if ((i + k) % 2) b.box('wall', [X0 + i * 10, X0 + i * 10 + 10], [F, F + 0.02], [Z0 + k * 10, Z0 + k * 10 + 10], { soft: true });
+  [['trim', 8], ['slab', 7.6], ['ochre', 5], ['slab', 4.7], ['trim', 1.2]].forEach(([s, r], i) => b.drum(s as Shade, HEART[0], [F, F + 0.04 + i * 0.008], HEART[2], r as number, { soft: true }));
+  // the hero's line from the gate to the temple
+  for (const z of [-3, 3]) b.box('trim', [37, X1], [F, F + 0.036], [z - 0.14, z + 0.14], { soft: true });
   for (const [x, z] of [[57.6, -31], [101, -13], [101, 11.4], [72, 45.6], [9, 17.5]]) lampPost(b, x, z);
   for (const [x, z, s] of [[9, -30, 1.2], [8.4, 46, 1.1], [101, 14, 0.9], [100.6, -46, 1], [68.4, 47.6, 1.1]]) tree(b, x, z, s);
 }
@@ -236,6 +239,28 @@ function southRoad(b: Build): void {
 }
 
 // ---------------------------------------------------------------- what stands on the floor: all of it at the edges
+/** out on the floor: plan.ts GROVES, CARTS, BOOTHS, and the lion's ground */
+function fill(b: Build): void {
+  GROVES.forEach(([x, z], i) => b.mark({ kind: 'grove', at: [x, F, z], yaw: 0, size: [3.4, 5, 3.4], id: `grove ${i}` }, () => {
+    b.drum('slab', x, [F, F + 0.46], z, 1.46); b.drum('trim', x, [F + 0.46, F + 0.84], z, 1.2); b.drum('plant', x, [F + 0.84, F + 0.96], z, 1.05, { soft: true }); b.drum('wood', x, [F + 0.46, F + 3], z, 0.17);
+    const s = 0.95 + (i % 3) * 0.1; b.box('plant', [x - 1.7 * s, x + 1.6 * s], [F + 2.7, F + 4.2], [z - 1.6 * s, z + 1.7 * s], { soft: true }); b.box('plant', [x - 1 * s, x + 1.1 * s], [F + 4.1, F + 5.2], [z - 1.1 * s, z + 0.9 * s], { soft: true });
+    if (i % 2) for (const d of [-1.1, 1.1]) b.drum('glow', x + d, [F + 2.1, F + 2.6], z + d, 0.24, { soft: true });
+  }));
+  CARTS.forEach(([x, z, t], i) => b.mark({ kind: 'cart', at: [x, F, z], yaw: t, size: [2, 1.3, 1], id: `cart ${i}` }, () => {
+    const dx = Math.cos(t), dz = -Math.sin(t), p = (u: number, v: number, y: number): P3 => [x + dx * u + dz * -v, F + y, z + dz * u + dx * v];
+    b.beam('wood', p(-1, 0, 0.6), p(1, 0, 0.6), 1, 0.4); for (const v of [-0.55, 0.55]) { const q = p(0, v, 0.36); b.drum('trim', q[0], [F, F + 0.72], q[2], 0.1, { soft: true }); b.beam('wood', p(1, v * 0.7, 0.7), p(1.8, v * 0.7, 0.85), 0.07, 0.07, { soft: true }); }
+    for (const [u, k] of [[-0.66, 0], [0, 1], [0.66, 2]] as const) b.beam((i % 2 ? ['red', 'ochre', 'plant'] : ['rose', 'plant', 'blush'])[k] as Shade, p(u - 0.3, 0, 0.97 + (k % 2) * 0.08), p(u + 0.3, 0, 0.97 + (k % 2) * 0.08), 0.86, 0.34, { soft: true });
+  }));
+  BOOTHS.forEach(([x, z, s, c], i) => stall(b, x, F, z, s, c, 40 + i));
+  // four stone dragons round the ring where the ways meet, low enough to look over
+  for (const [u, v] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const x = HEART[0] + u * 4.6, z = HEART[2] + v * 4.6; b.mark({ kind: 'stone-dragon', at: [x, F, z], yaw: Math.atan2(u, v), size: [0.9, 1.3, 0.9], id: `dragon ${u} ${v}` }, () => { b.box('trim', [x - 0.45, x + 0.45], [F, F + 0.5], [z - 0.45, z + 0.45]); b.box('gold', [x - 0.28, x + 0.28], [F + 0.5, F + 1.3], [z - 0.28, z + 0.28]); }); }
+  // the lion's ground: a red ring, and flags on four poles round it
+  const { x, z, r } = LION, pole: P3[] = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([u, v]) => [x + u * (r + 1.2), F + 5, z + v * (r + 1.2)]);
+  b.mark({ kind: 'lion-ground', at: [x, F, z], yaw: -Math.PI / 2, size: [2 * r + 2.4, 5, 2 * r + 2.4], id: 'lion-ground' }, () => {
+    b.drum('red', x, [F, F + 0.044], z, r + 0.5, { soft: true }); b.drum('floor', x, [F, F + 0.054], z, r, { soft: true });
+    pole.forEach((p, i) => { const q = pole[(i + 1) % 4]; b.box('red', [p[0] - 0.08, p[0] + 0.08], [F, F + 5.2], [p[2] - 0.08, p[2] + 0.08]); b.washing([p[0], F + 4.9, p[2]], [q[0], F + 4.9, q[2]], 9, 520 + i); });
+  });
+}
 function stalls(b: Build): void {
   COOKS.forEach(([x, z, c], i) => { stall(b, x, F, z, -1, c, i); b.drum('metal', x + 0.5, [F + 0.95, F + 1.2], z, 0.36); b.drum('ember', x + 0.5, [F + 1.2, F + 1.24], z, 0.3, { soft: true }); b.clutter(X(z + 3, -1), [x - 1.4, x + 1.4], F, 0.8, 470 + i, 1.2); });
   for (const [x, z] of TABLES) b.table(x, F, z);
