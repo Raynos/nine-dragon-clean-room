@@ -2,6 +2,7 @@ import { resolve } from 'node:path';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { defineConfig, type Plugin } from 'vite';
+import { voices as gameVoices } from '../tools/voice/ship.ts';
 
 // The hero viewer: a standalone page for the Courier and the crowd. It never imports the game.
 // POST /__shot/<name>.jpg saves a frame under shots/, so the page can shoot its own boards and clips.
@@ -36,6 +37,7 @@ export default defineConfig({
   root: import.meta.dirname,
   base: './',
   cacheDir: resolve(import.meta.dirname, '.vite'),
-  plugins: [saveShots],
+  // square.html is the game's own scene player in the real square: it fetches the game's voices
+  plugins: [saveShots, gameVoices()],
   server: { port: 47342, strictPort: true, host: '127.0.0.1', fs: { allow: [resolve(import.meta.dirname, '../..')] } },
 });
