@@ -451,7 +451,8 @@ export class Game {
     if (!t) return null;
     // (looked up four times a second: the way changes slowly, and the page asks every frame)
     const key = `${t.quest.id}/${t.step.text}`;
-    if (this.shown?.key === key && Math.abs(this.time - this.shown.t) < 0.25) return this.shown.to;
+    // (in the air there is no floor to start from: it holds still until they land, or have been up there for long)
+    if (this.shown?.key === key && Math.abs(this.time - this.shown.t) < (this.hero.grounded ? 0.25 : 2.5)) return this.shown.to;
     const at = this.aim(t.step), h = this.hero.pos;
     let to: Target | null = null;
     if (at) {
