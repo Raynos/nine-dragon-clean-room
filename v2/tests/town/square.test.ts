@@ -4,10 +4,13 @@ import { bakeGround } from '../../src/ground/bake';
 import { HandCity } from '../../src/ground/city';
 import { FlatNav } from '../../src/ground/flat-nav';
 import { SUNNY } from '../../src/ground/sunny';
+import type { Vec } from '../../src/core/hook';
+import { Crowd, type Live, type World } from '../../src/town/crowd';
 import { LIVES } from '../../src/town/places';
 import type { TownPlan } from '../../src/town/plan';
 import { settle } from '../../src/town/settle';
 
+const DT = 1 / 60, dist = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 let nav: FlatNav;
 const plans = new Map<string, TownPlan>();
 beforeAll(async () => { nav = new FlatNav(await bakeGround(new HandCity(SUNNY))); for (const l of LIVES) plans.set(l.place, settle(l, nav)); }, 60_000);
@@ -24,5 +27,53 @@ describe.each(LIVES.map((l) => [l.place, l] as const))('%s', (place, life) => {
     const stays = life.spots.filter((s) => s.always || s.doing === 'lean').map((s) => s.id), { residents } = plans.get(place)!, ways = life.ways.map((w) => w.id);
     for (const r of residents) if (!stays.includes(r.id) && !ways.some((w) => r.id.startsWith(w))) expect(r.stops.length, r.id).toBe(3);
     for (const r of residents) if (r.role === 'stroller' && ways.some((w) => r.id.startsWith(w))) expect(r.stops.length, r.id).toBe(3);
+  });
+
+  // ---- what they do about things, on this ground
+  const still: Vec = { x: 0, y: 0, z: 0 };
+  const feel: World['feel'] = (a, x, z) => { const g = nav.nearest({ x, y: a.y, z }, 0.35); return g && nav.lineClear(a, g) ? g.y : null; };
+  const world = (hero: Vec, over: Partial<World> = {}): World => ({ hero, vel: still, rain: 0, danger: [], keep: [], ready: () => true, feel, ...over });
+  const crowd = (w: World, secs = 2): Crowd => { const c = new Crowd(); c.add(plans.get(place)!); for (let t = 0; t < secs; t += DT) c.tick(DT, w); return c; };
+  const of = (c: Crowd): Live[] => [...c.awake];
+  /** the middle of every group of three or more: where people are */
+  const busy = (): Vec[] => [...new Set(life.spots.map((s) => s.group))].flatMap((g) => { const l = life.spots.filter((s) => g && s.group === g && s.doing !== 'lion'); return l.length < 3 ? [] : [{ x: l.reduce((a, s) => a + s.at[0], 0) / l.length, y: l[0].at[1], z: l.reduce((a, s) => a + s.at[2], 0) / l.length }]; });
+
+  it('whoever is in the hero’s way steps aside, at a walk and at a sprint', () => {
+    let met = 0;
+    const hit: string[] = [];
+    for (const at of busy().slice(0, 8)) for (const speed of [4, 9]) {
+      const c = crowd(world(at)), free = of(c).filter((a) => a.far < 25 && a.who.role !== 'vendor' && a.who.role !== 'watcher').sort((x, y) => x.far - y.far).slice(0, 6);
+      for (const a of free) {
+        const from = [0, 1, -1, 2, -2, 3, -3, 4].map((k) => a.facing + (k * Math.PI) / 4).map((f) => ({ x: a.pos.x + Math.sin(f) * 7, y: a.pos.y, z: a.pos.z + Math.cos(f) * 7 })).find((q) => nav.lineClear(q, a.pos));
+        if (!from) continue;
+        const x = a.pos.x - from.x, z = a.pos.z - from.z, l = Math.hypot(x, z), vel = { x: (x / l) * speed, y: 0, z: (z / l) * speed }, h = { ...from };
+        let close = Infinity;
+        for (let t = 0; t < 8 / speed; t += DT) { c.tick(DT, world(h, { vel })); h.x += vel.x * DT; h.z += vel.z * DT; close = Math.min(close, Math.hypot(a.pos.x - h.x, a.pos.z - h.z)); }
+        met++;
+        if (close < 0.5) hit.push(`${a.who.id} ${a.doing} at ${speed} m/s: ${close.toFixed(2)} m`);
+      }
+    }
+    expect(met).toBeGreaterThan(12);
+    expect(hit.length / met, `${met} met; ${hit.join('; ')}`).toBeLessThan(0.15);
+  });
+  it('they look up at what falls, run from a fight and come back, and look at the place afterwards', () => {
+    for (const at of busy().slice(0, 4)) {
+      const w = world(at), c = crowd(w), what = { ...at, y: at.y + 12 };
+      c.notice(what);
+      for (let t = 0; t < 1.3; t += DT) c.tick(DT, w);
+      const near = of(c).filter((a) => dist(a.pos, what) < 25 && a.who.role !== 'runner');
+      expect(near.filter((a) => a.look === what).length / near.length, 'look up').toBeGreaterThan(0.7);
+      for (let t = 0; t < 6; t += DT) c.tick(DT, w);
+
+      const danger = [{ ...at, r: 2 }], close = of(c).filter((a) => dist(a.pos, at) < 12);
+      for (let t = 0; t < 20; t += DT) c.tick(DT, world(at, { danger }));
+      const stays = close.filter((a) => dist(a.pos, at) < 12 && a.doing !== 'hide' && a.who.role !== 'watcher').map((a) => `${a.who.id} ${a.doing}`);
+      expect(stays, 'still in the fight').toEqual([]);
+      c.aftermath(at);
+      let looks = 0;
+      for (let t = 0; t < 60; t += DT) { c.tick(DT, w); looks += of(c).filter((a) => a.look && dist(a.look, at) < 0.1).length; }
+      expect(looks, 'look at the place').toBeGreaterThan(30);
+      for (const a of close.filter((x) => !x.who.walks.length)) expect(dist(a.pos, a.who.stops[0].spot), a.who.id).toBeLessThan(0.6);
+    }
   });
 });
