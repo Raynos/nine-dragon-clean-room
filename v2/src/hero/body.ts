@@ -1,0 +1,205 @@
+// The parametric body: trunk, limbs and hands as lofted rings measured from
+// the skeleton, plus the shape and weight functions clothes are cut from.
+import { Quaternion, Vector3 } from 'three/webgpu';
+import { Geo, MAT, Skin, type Ring } from './geo';
+import { ss, spl, lerp, clamp } from './rng';
+import { HAND, type Rig, type Side } from './skeleton';
+import type { BodyParams } from './params';
+
+export interface TorsoSection { cz: number; w: number; f: number; b: number; n: number }
+
+export interface Body {
+  rig: Rig; p: BodyParams; q: number; s: number;
+  skinTone: [number, number, number];
+  /** Trunk section at height y in the rest pose. */
+  torso(y: number): TorsoSection;
+  /** Bone weights for a point on or near the trunk. */
+  torsoSkin(p: Vector3, out: Skin): void;
+  /** Ring on a limb at station st: 0 root joint, 1 middle joint, 2 end joint. grow adds to the radius. */
+  limbRing(kind: 'arm' | 'leg', side: Side, st: number, grow?: number): Ring;
+  limbSkin(kind: 'arm' | 'leg', side: Side, st: number, out: Skin): void;
+  /** Bare limb radius at a station. */
+  limbRadius(kind: 'arm' | 'leg', st: number): number;
+  crotchY: number; waistY: number; chestY: number;
+}
+
+const SX = { L: 1, R: -1 } as const;
+const _q = new Quaternion();
+
+/** Skin albedo from the tone number, linear RGB. */
+export function skinColor(tone: number): [number, number, number] {
+  const a = [0.78, 0.55, 0.42], b = [0.5, 0.31, 0.2], c = [0.2, 0.115, 0.075];
+  const t = clamp(tone, 0, 1);
+  const m = (i: number) => (t < 0.5 ? lerp(a[i], b[i], t * 2) : lerp(b[i], c[i], t * 2 - 1));
+  return [m(0), m(1), m(2)];
+}
+
+export function makeBody(rig: Rig, p: BodyParams, q: number): Body {
+  const M = rig.m, s = M.H / 1.75, id = rig.id;
+  const T = M.shY - M.hipsY;
+  const gb = 1 + 0.14 * p.build, gm = 0.96 + 0.08 * p.muscle;
+  const belly = Math.max(0, p.build) * 0.05 * s + Math.max(0, p.age - 45) * 0.0004 * s;
+  const crotchY = M.hipY - 0.105 * s, waistY = M.hipsY + 0.27 * T, chestY = M.hipsY + 0.72 * T;
+  const fem = p.sex;
+  // [y, halfWidth, front, back, centreZ, power]
+  const st: number[][] = [
+    [crotchY, 0.05, 0.05, 0.06, 0, 2],
+    [M.hipY - 0.02 * s, (0.17 + 0.012 * fem) * gb, 0.095 * gb, 0.122 * gb, -0.004, 2.3],
+    [M.hipY + 0.11 * s, (0.156 + 0.008 * fem) * gb, 0.104 * gb + belly * 0.6, 0.1 * gb, 0, 2.3],
+    [waistY, (0.138 - 0.012 * fem) * (1 + 0.3 * p.build), 0.1 * gb + belly, 0.086 * gb, 0.006, 2.2],
+    [M.hipsY + 0.5 * T, 0.152 * gb * gm, 0.108 * gb + belly * 0.5, 0.098 * gb, 0.002, 2.3],
+    [chestY, 0.168 * gb * gm, (0.116 + 0.016 * fem) * gb * gm, 0.108 * gb, -0.004, 2.5],
+    [M.hipsY + 0.9 * T, 0.168 * gb * gm, 0.11 * gb * gm, 0.112 * gb, -0.008, 2.5],
+    [M.shY + 0.03 * s, 0.125 * gm, 0.082 * gb, 0.096 * gb, -0.014, 2.3],
+    [M.neckY, 0.066 * gm, 0.06, 0.06, -0.018, 2],
+  ];
+  for (const r of st) { r[1] *= s; r[2] *= s; r[3] *= s; r[4] *= s; }
+  const col = (k: number) => st.map((r) => [r[0], r[k]] as const);
+  const kw = col(1), kf = col(2), kb = col(3), kc = col(4), kn = col(5);
+  const torso = (y: number): TorsoSection => ({ w: spl(kw, y), f: spl(kf, y), b: spl(kb, y), cz: spl(kc, y), n: spl(kn, y) });
+
+  const spineY = rig.restPos[id.spine].y, chestJ = rig.restPos[id.chest].y;
+  const torsoSkin = (v: Vector3, o: Skin) => {
+    const y = v.y, ax = Math.abs(v.x), sd: Side = v.x >= 0 ? 'L' : 'R';
+    const a = ss(spineY - 0.07 * s, spineY + 0.07 * s, y), b = ss(chestJ - 0.08 * s, chestJ + 0.08 * s, y);
+    const c = ss(M.neckY - 0.035 * s, M.neckY + 0.04 * s, y), d = ss(M.headY - 0.05 * s, M.headY + 0.012 * s, y);
+    o.add(id.hips, 1 - a).add(id.spine, a * (1 - b)).add(id.chest, b * (1 - c)).add(id.neck, c * (1 - d)).add(id.head, d);
+    const up = ss(M.shY - 0.1 * s, M.shY - 0.02 * s, y) * (1 - c);
+    o.mix(id['clav' + sd], 0.65 * up * ss(0.05 * s, M.sw * 0.85, ax));
+    o.mix(id['arm' + sd], 0.55 * ss(M.shY - 0.14 * s, M.shY - 0.05 * s, y) * ss(M.sw - 0.05 * s, M.sw + 0.03 * s, ax) * (1 - c));
+    const low = ss(M.hipY + 0.05 * s, M.hipY - 0.09 * s, y);
+    if (low > 0) {
+      const l = ss(-0.035 * s, 0.05 * s, v.x);
+      o.mix(id.thighL, 0.75 * low * l); o.mix(id.thighR, 0.75 * low * (1 - l));
+    }
+  };
+
+  const legR: [number, number][] = [[0, 0.089], [0.3, 0.083], [0.7, 0.064], [0.92, 0.056], [1, 0.054], [1.12, 0.05], [1.35, 0.056], [1.7, 0.041], [1.92, 0.036], [2, 0.037]];
+  const armR: [number, number][] = [[0, 0.056], [0.25, 0.052], [0.55, 0.046], [0.9, 0.04], [1, 0.041], [1.2, 0.043], [1.6, 0.034], [1.9, 0.027], [2, 0.027]];
+  const limbRadius = (kind: 'arm' | 'leg', t: number) =>
+    spl(kind === 'arm' ? armR : legR, t) * s * (1 + (kind === 'arm' ? 0.11 : 0.13) * p.build * (t < 1.6 ? 1 : 0.5)) * (0.94 + 0.1 * p.muscle);
+
+  const limbRing = (kind: 'arm' | 'leg', side: Side, t: number, grow = 0): Ring => {
+    const [a, b, e] = kind === 'arm' ? [id['arm' + side], id['fore' + side], id['hand' + side]] : [id['thigh' + side], id['shin' + side], id['foot' + side]];
+    const P = rig.restPos, Q = rig.restQ;
+    const c = t <= 1 ? P[a].clone().lerp(P[b], t) : P[b].clone().lerp(P[e], t - 1);
+    const q2 = Q[a].clone().slerp(Q[b], ss(0.8, 1.2, t));
+    const r = limbRadius(kind, t);
+    let rx = r, rz = r;
+    if (kind === 'arm') {
+      const f = ss(1.5, 1.95, t);
+      q2.slerp(_q.copy(Q[e]), f);
+      rx = r * (1 + 0.12 * f); rz = r * (1 - 0.2 * f);
+    } else {
+      const calf = Math.exp(-((t - 1.33) * (t - 1.33)) / 0.05);
+      c.addScaledVector(new Vector3(0, 0, -1), 0.012 * s * calf);
+      rx = r * (1 - 0.05 * calf);
+    }
+    const len = kind === 'arm' ? (t <= 1 ? t * M.upper : M.upper + (t - 1) * M.fore) : (t <= 1 ? t * M.thigh : M.thigh + (t - 1) * M.shin);
+    return { c, q: q2, rx: rx + grow, rz: rz + grow, v: len, s: t };
+  };
+
+  const limbSkin = (kind: 'arm' | 'leg', side: Side, t: number, o: Skin) => {
+    if (kind === 'arm') {
+      const e = ss(0.84, 1.16, t), h = ss(1.92, 2.05, t), tw = ss(1.2, 1.85, t) * (1 - h);
+      o.add(id['arm' + side], 1 - e).add(id['fore' + side], e * (1 - tw) * (1 - h)).add(id['twist' + side], e * tw).add(id['hand' + side], h);
+      o.mix(id['clav' + side], 0.45 * (1 - ss(0, 0.24, t)));
+    } else {
+      const k = ss(0.86, 1.14, t), f = ss(1.9, 2.03, t);
+      o.add(id['thigh' + side], 1 - k).add(id['shin' + side], k * (1 - f)).add(id['foot' + side], f);
+      o.mix(id.hips, 0.6 * (1 - ss(-0.05, 0.26, t)));
+    }
+  };
+
+  return { rig, p, q, s, skinTone: skinColor(p.skin), torso, torsoSkin, limbRing, limbSkin, limbRadius, crotchY, waistY, chestY };
+}
+
+/** Stations along a limb with extra rings at the middle joint. */
+export function stations(a: number, b: number, n: number, joint = 1): number[] {
+  const out: number[] = [];
+  for (let i = 0; i <= n; i++) out.push(lerp(a, b, i / n));
+  if (a < joint - 0.12 && b > joint + 0.12) out.push(joint - 0.1, joint - 0.04, joint, joint + 0.04, joint + 0.1);
+  return [...new Set(out.map((x) => Math.round(x * 1000) / 1000))].sort((x, y) => x - y)
+    .filter((x, i, l) => i === 0 || x - l[i - 1] > 0.025);
+}
+
+const ID_Q = new Quaternion();
+
+/** Bare trunk from crotch to neck base. */
+export function buildTorso(g: Geo, B: Body, mat: number = MAT.skin, colour?: [number, number, number]) {
+  const m0 = g.mark(), M = B.rig.m, nv = Math.round(22 * B.q), nu = Math.max(12, Math.round(28 * B.q));
+  const rings: Ring[] = [];
+  for (let i = 0; i <= nv; i++) {
+    const y = lerp(B.crotchY, M.neckY, i / nv), t = B.torso(y);
+    rings.push({ c: new Vector3(0, y, t.cz), q: ID_Q, rx: t.w, rz: t.f, rzb: t.b, n: t.n, v: y });
+  }
+  const c = colour ?? B.skinTone;
+  g.tube(rings, nu, { mat, skin: (_r, _i, _a, p, o) => B.torsoSkin(p, o), col: (_r, _i, _a, o) => { o[0] = c[0]; o[1] = c[1]; o[2] = c[2]; }, cap0: true });
+  g.smooth(m0);
+}
+
+/** A bare limb between two stations. */
+export function buildLimb(g: Geo, B: Body, kind: 'arm' | 'leg', side: Side, a: number, b: number, mat: number = MAT.skin, colour?: [number, number, number]) {
+  const m0 = g.mark(), nu = Math.max(8, Math.round((kind === 'arm' ? 14 : 16) * B.q));
+  const sts = stations(a, b, Math.max(3, Math.round((b - a) * 7 * B.q)));
+  const rings = sts.map((t) => B.limbRing(kind, side, t));
+  const c = colour ?? B.skinTone;
+  g.tube(rings, nu, { mat, skin: (r, _i, _a, _p, o) => B.limbSkin(kind, side, r.s!, o), col: (_r, _i, _a, o) => { o[0] = c[0]; o[1] = c[1]; o[2] = c[2]; }, cap0: true, cap1: true });
+  g.smooth(m0);
+}
+
+/** A hand: boxed palm and five jointed fingers. */
+export function buildHand(g: Geo, B: Body, side: Side, mat: number = MAT.skin) {
+  const rig = B.rig, sx = SX[side], hb = rig.id['hand' + side], hq = rig.restQ[hb], hp = rig.restPos[hb];
+  const hs = rig.m.hand / 0.189, tone = B.skinTone;
+  const m0 = g.mark();
+  const nuP = Math.max(8, Math.round(14 * B.q)), nuF = B.q > 0.8 ? 8 : 6;
+  // palm rings: [y, halfWidth, back, palm, centreX]
+  const pr = [[-0.014, 0.026, 0.0185, 0.0185, 0], [0.008, 0.029, 0.018, 0.019, 0.001], [0.034, 0.04, 0.0175, 0.022, 0.004],
+    [0.062, 0.042, 0.015, 0.019, 0.001], [0.086, 0.0415, 0.0125, 0.015, -0.001], [0.099, 0.039, 0.0105, 0.0115, -0.001], [0.106, 0.031, 0.006, 0.006, -0.001]];
+  const tint = (o: number[], k = 1) => { o[0] = tone[0] * k; o[1] = tone[1] * k; o[2] = tone[2] * k; };
+  const rings: Ring[] = pr.map((r) => ({
+    c: new Vector3(r[4] * sx, r[0], 0).multiplyScalar(hs).applyQuaternion(hq).add(hp), q: hq, rx: r[1] * hs, rz: r[2] * hs, rzb: r[3] * hs, n: 3.2, v: r[0] * hs,
+  }));
+  g.tube(rings, nuP, { mat, skin: (_r, _i, _a, _p, o) => o.add(hb, 1), col: (_r, _i, _a, o) => tint(o), cap1: true, uScale: 1 });
+  g.smooth(m0);
+  for (let f = 0; f < 5; f++) {
+    const mf = g.mark();
+    const b0 = rig.finger(side, f, 0), q = rig.restQ[b0], base = rig.restPos[b0];
+    const L = HAND.len[f].map((l) => l * hs), r0 = HAND.rad[f] * hs;
+    const total = L[0] + L[1] + L[2];
+    const ts: number[] = [-0.013 * hs, -0.004 * hs];
+    let acc = 0;
+    for (let k = 0; k < 3; k++) {
+      const n = B.q > 0.8 ? [0.12, 0.5, 0.88] : [0.5];
+      for (const u of n) ts.push(acc + u * L[k]);
+      acc += L[k];
+      if (k < 2) ts.push(acc);
+    }
+    ts.push(total - r0 * 0.25);
+    const dir = new Vector3(0, 1, 0).applyQuaternion(q);
+    const fr: Ring[] = ts.map((t) => {
+      const u = clamp(t / total, 0, 1);
+      const tip = t > total - r0 * 1.2 ? Math.sqrt(Math.max(0.05, 1 - Math.pow((t - (total - r0 * 1.2)) / (r0 * 1.25), 2))) : 1;
+      const knob = 1 + 0.07 * (Math.exp(-Math.pow((t - L[0]) / (0.004 * hs), 2)) + Math.exp(-Math.pow((t - L[0] - L[1]) / (0.004 * hs), 2)));
+      const r = r0 * lerp(1.04, 0.8, u) * tip * knob;
+      return { c: base.clone().addScaledVector(dir, t), q, rx: r, rz: r * 0.9, v: t, s: t };
+    });
+    g.tube(fr, nuF, {
+      mat,
+      skin: (r, _i, _a, _p, o) => {
+        const t = r.s!, w = 0.005 * hs;
+        const a = ss(L[0] - w, L[0] + w, t), b = ss(L[0] + L[1] - w, L[0] + L[1] + w, t);
+        o.add(b0, 1 - a).add(rig.finger(side, f, 1), a * (1 - b)).add(rig.finger(side, f, 2), b);
+        o.mix(hb, 1 - ss(-0.012 * hs, 0.004 * hs, t));
+      },
+      col: (r, _i, a, o) => {
+        // nail: a paler, glossier patch on the back of the last joint
+        const nail = ss(total - L[2] * 0.62, total - L[2] * 0.5, r.s!) * ss(0.55, 0.8, Math.cos(a));
+        tint(o, 1 + 0.25 * nail); o[3] = 1 - 0.6 * nail;
+      },
+      cap1: true,
+    });
+    g.smooth(mf);
+  }
+}
