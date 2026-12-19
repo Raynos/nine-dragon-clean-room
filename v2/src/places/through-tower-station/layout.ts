@@ -93,7 +93,7 @@ const HOMES = {
     'w#Aw#tt#wA#w',
   ],
   /** its legs beside the hole, over the stairs: flat, for people walk along them. West and east, towards the street and away */
-  legs: [[['wLWw', 'cWwL', 'wLWc', 'AwW#'], ['wWLw', 'LwWc', 'cWLw', '#WwA']], [['LwwA', 'wWLw', 'AwwL', '#tw#'], ['AwwL', 'wLWw', 'LwwA', '#wt#']]],
+  legs: [[['wLW#', 'cWw#', 'wLW#', 'AwW#'], ['#WLw', '#wWc', '#WLw', '#WwA']], [['LwwA', 'wWLw', 'AwwL', '#tw#'], ['AwwL', 'wLWw', 'LwwA', '#wt#']]],
   /** the tower's west end, over the Customs Passage: bars and concrete up its corners, doors at its foot */
   towerWest: ['wXwwXw', 'BwLwwB', 'BwCwLB', 'PLwwwP', 'PwLCwP', 'SwwLwS', 'BLCwwB', 'BwwLwB', 'PwLwCP', 'PLwwwP', 'SwCLwS', 'BwwwLB', 'BLwCwB', 'PwwLwP', 'AwtwLw', '#DsTD#'],
   /** its east end: nobody walks there, and it is seen only from far off */
@@ -185,12 +185,12 @@ function line(b: Build): void {
     b.box('red', [MID - 1.1, MID + 1.1], [LINE - 2.1, LINE - 1.6], [z - 0.6, z + 0.6], { soft: true });
     b.box('trim', [MID - 0.6, MID + 0.6], [G, G + 0.5], [z - 0.6, z + 0.6]);
   });
-  // lanterns on lines across the street, over the trains
-  for (const z of [-65, -79, -93, -107]) b.mark({ kind: 'lantern-line', at: [MID, G + 10.6, z], yaw: 0, size: [14, 0.8, 0.6], id: `lanterns ${z}` }, () => {
+  // lanterns on lines across the street, over the trains: at its near end only, for past it everything is the mouth of the tunnel
+  for (const z of [-65, -79]) b.mark({ kind: 'lantern-line', at: [MID, G + 10.6, z], yaw: 0, size: [14, 0.8, 0.6], id: `lanterns ${z}` }, () => {
     b.beam('rail', [ROAD[0], G + 10.6, z], [ROAD[1], G + 10.6, z], 0.03, 0.03, { soft: true });
     for (const x of [26, 28.4, 33.6, 36]) b.drum('red', x, [G + 9.9, G + 10.5], z, 0.28, { soft: true });
   });
-  for (const z of [-58, -86, -114]) b.washing([ROAD[0], G + 12.4, z - 3], [ROAD[1], G + 13, z + 2], 9, Math.round(-z));
+  for (const z of [-58]) b.washing([ROAD[0], G + 12.4, z - 3], [ROAD[1], G + 13, z + 2], 9, Math.round(-z));
 }
 
 /** Four cars standing half out of the hole. */
@@ -271,8 +271,8 @@ function tower(b: Build): void {
   for (const [f, k] of [[X(z1, 1), 0], [X(z0, -1), 1]] as const) {
     for (const [i, u] of legs.entries()) { b.on(f, 'wall', u, [G, LINE], [-0.7, 0]); b.homes(f, u, LINE, HOMES.legs[k][i], { back: 0.7, to: HOLE, seed: 110 + k * 2 + i, shade: 'ochre', tint: 'amber' }); }
     b.homes(f, [12, 50], HOLE, k ? HOMES.rear : HOMES.front, { back: 0.7, to: TOP, seed: 114 + k, shade: 'ochre', tint: 'amber' });
-    // the frame of the hole, lit
-    b.on(f, 'tube', ROAD, [HOLE - 0.5, HOLE], [0, 0.12], { soft: true }); for (const x of ROAD) b.on(f, 'tube', [x - 0.25, x + 0.25], [G, HOLE], [0, 0.12], { soft: true });
+    // the frame of the hole, lit, on the side nobody comes from (the street's side has the mouth)
+    if (k) { b.on(f, 'tube', ROAD, [HOLE - 0.5, HOLE], [0, 0.12], { soft: true }); for (const x of ROAD) b.on(f, 'tube', [x - 0.25, x + 0.25], [G, HOLE], [0, 0.12], { soft: true }); }
   }
   b.homes(Z(12, -1), TOWER, G, HOMES.towerWest, { back: 0.7, to: TOP, seed: 116, shade: 'ochre', tint: 'amber' });
   b.homes(Z(50, 1), TOWER, G, HOMES.towerEast, { back: 0.7, to: TOP, seed: 117, shade: 'ochre', tint: 'amber' });
@@ -283,7 +283,8 @@ function tower(b: Build): void {
     for (const u of [-1, -0.3, 0.4, 1.1]) b.box(u > 0 ? 'pale' : 'red', [ROAD[0] + 1.35, ROAD[0] + 1.75], [G + 0.95, G + 1.05], [NEWS + u - 0.25, NEWS + u + 0.25], { soft: true });
   });
   // its name over the hole, towards the street
-  b.mark({ kind: 'sign', at: [MID, HOLE + 2.2, z1], yaw: 0, size: [11, 2.8, 0.4], id: 'station-name' }, () => b.sign(X(z1, 1), [MID - 5.5, MID + 5.5], [HOLE + 0.8, HOLE + 3.6], [0.05, 0.4], 'gold'));
+  b.mark({ kind: 'sign', at: [MID, HOLE + 3.2, z1 + 0.1], yaw: 0, size: [13, 3.3, 0.4], id: 'station-name' }, () => b.sign(X(z1 + 0.1, 1), [MID - 6.5, MID + 6.5], [HOLE + 1.55, HOLE + 4.85], [0.05, 0.4], 'gold'));
+  mouth(b);
 
   // and again under the platform's edge, at the height of the eyes: the beam hides the great one from whoever walks under it
   b.mark({ kind: 'name-board', at: [26.6, LINE - 2.5, z1 + 2.8], yaw: 0, size: [4.6, 1.9, 0.2], id: 'station-board' }, () => { b.box('sign', [24.3, 28.9], [LINE - 2.5, LINE - 0.6], [z1 + 2.72, z1 + 2.88], { soft: true }); });
@@ -307,6 +308,54 @@ function tower(b: Build): void {
   for (const z of [-165, -171, -177]) for (const x of [26.6, 35.4]) b.box('tube', [x - 0.6, x + 0.6], [HOLE - 0.25, HOLE - 0.15], [z - 0.08, z + 0.08], { soft: true });
   b.mark({ kind: 'booth', at: [ROAD[0] + 0.8, G, -163], yaw: Math.PI / 2, size: [3, 3.2, 1.6], id: 'conductor' }, () => { b.box('wood', [ROAD[0], ROAD[0] + 1.6], [G, G + 2.5], [-164.5, -161.5]); b.box('warm', [ROAD[0] + 1.6, ROAD[0] + 1.63], [G + 1.05, G + 2], [-164.1, -161.9], { soft: true }); b.sign(Z(ROAD[0] + 1.6, 1), [-164.3, -161.7], [G + 2.55, G + 3.2], [0, 0.14]); });
   for (const x of [ROAD[0] + 0.1, ROAD[1] - 0.8]) for (const z of [-176, -170]) if (x > MID || z < -168) b.box('wood', [x, x + 0.7], [G, G + 0.46], [z - 1.1, z + 1.1]);
+}
+
+/**
+ * The heart of the place: the mouth the train goes into. A red frame with rows of bulbs round the hole, and behind it
+ * rib after rib of light through the whole tower, each a little smaller, so that from the first step on to Train Street
+ * it is one tunnel of light with the train in it. Nothing of it is in anybody's way: under 2.5 m over the platforms it is flat on the wall.
+ */
+function mouth(b: Build): void {
+  const [z0, z1] = TOWER, [x0, x1] = ROAD, wide = 1.5, free = LINE + 2.5;
+  b.mark({ kind: 'station-mouth', at: [MID, LINE, z1], yaw: 0, size: [x1 - x0 + 2 * wide, HOLE - LINE + wide, 0.4], id: 'station-mouth' }, () => {
+    const f = X(z1, 1), jambs: [Span, number][] = [[[x0 - wide, x0], -1], [[x1, x1 + wide], 1]];
+    for (const [u, s] of jambs) {
+      b.on(f, 'red', u, [LINE, free], [0, 0.07], { soft: true }); b.on(f, 'red', u, [free, HOLE], [0, 0.3], { soft: true });
+      const edge = s < 0 ? x0 : x1; b.on(f, 'gold', [edge - 0.08, edge + 0.08], [free, HOLE], [0.3, 0.42], { soft: true });
+    }
+    b.on(f, 'red', [x0 - wide, x1 + wide], [HOLE, HOLE + 1.3], [0, 0.3], { soft: true }); b.on(f, 'gold', [x0 - 0.08, x1 + 0.08], [HOLE - 0.08, HOLE + 0.08], [0.3, 0.42], { soft: true });
+  });
+  // the bulbs: two rows, all the way round
+  b.mark({ kind: 'bulbs', at: [MID, LINE, z1 + 0.3], yaw: 0, size: [x1 - x0 + 2 * wide, HOLE - LINE + wide, 0.2], id: 'station-mouth@bulbs' }, () => {
+    const bulb = (x: number, y: number): void => b.box('lamp', [x - 0.15, x + 0.15], [y - 0.15, y + 0.15], [z1 + 0.3, z1 + 0.44], { soft: true });
+    for (const d of [0.45, 1.05]) {
+      for (let y = free + 0.3; y < HOLE - 0.1; y += 0.9) { bulb(x0 - d, y); bulb(x1 + d, y); }
+      for (let i = 0, n = 17; i <= n; i++) bulb(x0 - d + ((x1 - x0 + 2 * d) * i) / n, HOLE + d);
+    }
+  });
+  // and round the way in under the platforms, where the beam hides nothing of it from whoever is on the road
+  const z = z1 + 2.7;
+  b.mark({ kind: 'bulbs', at: [MID, G, z], yaw: 0, size: [x1 - x0 + 1.4, LINE - G, 0.2], id: 'station-mouth@road' }, () => {
+    for (const [a, c] of [[x0 - 0.7, x0], [x1, x1 + 0.7]] as const) {
+      b.box('red', [a, c], [G, LINE - 0.5], [z, z + 0.06], { soft: true });
+      for (let y = G + 0.5; y < LINE - 0.7; y += 0.8) b.box('lamp', [(a + c) / 2 - 0.14, (a + c) / 2 + 0.14], [y - 0.14, y + 0.14], [z + 0.06, z + 0.16], { soft: true });
+    }
+    for (const [a, c] of [[x0 - 0.7, MID - 1.75], [MID + 1.75, x1 + 0.7]] as const) {
+      b.box('red', [a, c], [LINE - 0.5, LINE - 0.02], [z, z + 0.06], { soft: true });
+      const n = Math.round((c - a) / 0.8); for (let i = 0; i <= n; i++) { const x = a + 0.2 + ((c - a - 0.4) * i) / n; b.box('lamp', [x - 0.12, x + 0.12], [LINE - 0.38, LINE - 0.14], [z + 0.06, z + 0.16], { soft: true }); }
+    }
+  });
+  // the ribs, and the light on each of them
+  for (let i = 0; i < 5; i++) {
+    const z = z1 - 2.6 - i * 4.2, d = 0.4 + i * 0.16, top = HOLE - 0.25 - i * 0.3, u: Span = [x0 + d, x1 - d];
+    if (z < z0 + 1) break;
+    b.mark({ kind: 'light-rib', at: [MID, LINE, z], yaw: 0, size: [x1 - x0, HOLE - LINE, 0.5], id: `station-rib ${i}` }, () => {
+      for (const [a, c] of [[x0, u[0]], [u[1], x1]] as const) { b.box('red', [a, c], [free, HOLE], [z - 0.25, z + 0.2], { soft: true }); }
+      b.box('red', [x0, x1], [top - 0.4, HOLE], [z - 0.25, z + 0.2], { soft: true });
+      b.box('lamp', [u[0] - 0.3, u[0]], [free + 0.1, top - 0.4], [z + 0.2, z + 0.27], { soft: true }); b.box('lamp', [u[1], u[1] + 0.3], [free + 0.1, top - 0.4], [z + 0.2, z + 0.27], { soft: true });
+      b.box('lamp', [u[0] - 0.3, u[1] + 0.3], [top - 0.4, top - 0.1], [z + 0.2, z + 0.27], { soft: true });
+    });
+  }
 }
 
 // -------------------------------------------------------------------- the toll yard: open, level, with cover; the first real fight
