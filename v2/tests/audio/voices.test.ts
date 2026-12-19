@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { AudioEngine } from '../../src/audio/engine';
 import { linesAhead, linesIn } from '../../src/audio/voices/ahead';
-import { lengthOf, wordsOf } from '../../src/audio/voices/files';
+import { lengthOf, recorded, wordsOf } from '../../src/audio/voices/files';
 import { guessLength, line, LINES, spoken, SPEAKERS, subtitleOf, type LineId } from '../../src/audio/voices/lines';
 import { Shelf } from '../../src/audio/voices/shelf';
 import stamps from '../../src/audio/voices/stamps.json';
@@ -15,8 +15,7 @@ describe('the lines', () => {
       const l = line(id);
       expect(SPEAKERS[l.who], id).toBeDefined();
       expect(l.takes.length, id).toBe(2);
-      // (the street's come later: silent until then, and written as long as they would take)
-      if (l.kind === 'street' && !(`${id}.1` in stamps)) { expect(guessLength(l), id).toBeGreaterThan(1); continue; }
+      if (!recorded(id)) { expect(guessLength(l), id).toBeGreaterThan(1); continue; }
       for (const take of [1, 2]) {
         const secs = lengthOf(id, take), words = l.lang === 'en' ? spoken(l.text).match(/[A-Za-z][A-Za-z']*/g)!.length : wordsOf(`${id}.${take}`).length;
         expect(secs, `${id}.${take}`).toBeGreaterThan(0.5);
@@ -25,6 +24,12 @@ describe('the lines', () => {
         expect(stamps, `${id}.${take}`).toHaveProperty([`${id}.${take}`]);
       }
     }
+  });
+  it('lines may wait for their recording, and this says how many do', () => {
+    const silent = ids.filter((id) => !recorded(id));
+    // (not console: vitest keeps that back when all is well)
+    process.stderr.write(`${silent.length ? `${silent.length} of ${ids.length} lines have no recording yet: ${silent.slice(0, 6).join(' ')}${silent.length > 6 ? ' ...' : ''}` : `all ${ids.length} lines are recorded`}\n`);
+    expect(ids.length - silent.length).toBeGreaterThan(100);
   });
   it('the failing announcement is the old one, and stops inside its last word', () => {
     expect(line('ma.please').takes).toEqual(line('ma.walk').takes);

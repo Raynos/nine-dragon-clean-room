@@ -29,6 +29,8 @@ export const files: VoiceSource = {
 /** the mouth track of a take: `await mouthTrack('yeung.up-there', 1)`. Takes count from 1. */
 export const mouthTrack = (id: LineId, take: number): Promise<MouthTrack> => files.track(`${id}.${take}`);
 
+/** has anybody said it yet? A line may be in the game before its recording: silent, and written for as long as it would take */
+export const recorded = (id: LineId): boolean => `${id}.1` in stamps;
 export const takesOf = (id: LineId): number => LINES[id].takes.length;
 const timed = lengths as Record<string, readonly number[]>;
 /** a line that breaks off does so this far (s) into its last word */
