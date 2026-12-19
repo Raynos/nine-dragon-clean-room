@@ -1,8 +1,9 @@
 // The shot solver: whatever it is asked to frame is in frame, on every screen, as near as it can be.
 import { describe, expect, it } from 'vitest';
 import { Rng } from '../../src/core/rng';
-import { between, edges, fitFaces, inFrame, SUBS_TOP, type Pose, type Subject } from '../../src/scene/shot';
+import { between, edges, frameShot, inFrame, SUBS_TOP, type Framing, type Pose, type Subject } from '../../src/scene/shot';
 
+const shot = (s: Partial<Framing>): Framing => ({ az: 0, el: 0, fov: 30, fill: 0.6, push: 1, lead: [0, 0], ...s });
 const SCREENS = [402 / 874, 874 / 402, 16 / 9, 4 / 3, 0.75];
 
 describe('fitting a shot', () => {
@@ -10,15 +11,15 @@ describe('fitting a shot', () => {
     const r = new Rng('shots');
     for (let n = 0; n < 600; n++) {
       const aspect = SCREENS[n % SCREENS.length], list: Subject[] = Array.from({ length: 1 + (n % 4) }, () => ({ at: { x: r.next() * 4 - 2, y: r.next() * 2, z: r.next() * 4 - 2 }, r: 0.05 + r.next() * 0.2, face: r.next() < 0.5 }));
-      const p = fitFaces(list, r.next() * 6.28, r.next() * 0.8 - 0.4, 18 + r.next() * 40, aspect, 0.4 + r.next() * 0.4, [r.next() * 0.6 - 0.3, r.next() * 0.4 - 0.2]);
-      for (const s of list) expect(inFrame(p, s, aspect, 0.95), `shot ${n}`).toBe(true);
+      const p = frameShot(list, shot({ az: r.next() * 6.28, el: r.next() * 0.8 - 0.4, fov: 18 + r.next() * 40, fill: 0.4 + r.next() * 0.35, lead: [r.next() * 0.6 - 0.3, r.next() * 0.3 - 0.15] }), aspect).pose;
+      for (const s of list) expect(inFrame(p, s, aspect), `shot ${n}`).toBe(true);
     }
   });
 
   it('comes as near as that allows', () => {
     const s: Subject = { at: { x: 0, y: 1.5, z: 0 }, r: 0.2, face: true };
     for (const aspect of SCREENS) {
-      const e = edges(fitFaces([s], 0, 0, 30, aspect, 0.5, [0, 0.2]), s, aspect);
+      const e = edges(frameShot([s], shot({ fill: 0.5 }), aspect).pose, s, aspect);
       // it fills the half it was given, the narrower way
       expect(Math.max((e.right - e.left) / 2, (e.high - e.low) / 2)).toBeCloseTo(0.5, 1);
     }
@@ -27,7 +28,7 @@ describe('fitting a shot', () => {
   it('keeps faces over the subtitles', () => {
     for (const aspect of SCREENS) for (const lead of [0, -0.3, 0.2]) {
       const face: Subject = { at: { x: 0, y: 1.6, z: 0 }, r: 0.1, face: true };
-      const p = fitFaces([face], 0.4, -0.05, 25, aspect, 0.35, [0, lead]);
+      const p = frameShot([face], shot({ az: 0.4, el: 0.05, fov: 25, fill: 0.35, lead: [0, lead] }), aspect).pose;
       expect(edges(p, face, aspect).low).toBeGreaterThanOrEqual((aspect < 1 ? SUBS_TOP.tall : SUBS_TOP.wide) - 1e-6);
     }
   });

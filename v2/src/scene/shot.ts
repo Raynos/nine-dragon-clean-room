@@ -1,21 +1,19 @@
-// Fits a shot to the screen. A shot says what must be in frame, where the lens stands round it and how long the lens is; this
-// finds how far back it must go so that all of it is in, on a wide screen and on a tall one, with the faces clear of the
-// subtitles. Plain numbers, no three.js.
+// Fits a shot to the screen: the proof scene's own solver (v2/hero/scene.ts, frame), made a plain function so the game and the
+// tests can ask it about any moment. A shot says what must be in frame, where the lens stands round it and how long it is; the
+// lens backs off until all of that fits, on a wide screen and on a tall one. New here: faces stay clear of the subtitles, and
+// look room never pushes anyone out of the picture. No three.js.
 import type { P3 } from './data';
 
 /** something that must be in frame: a ball */
 export interface Subject { at: P3; r: number; /** it must not be under the subtitles */ face: boolean }
 /** forward is (-sin yaw, sin pitch, -cos yaw), as the play camera; fov is vertical, in degrees */
 export interface Pose { eye: P3; yaw: number; pitch: number; roll: number; fov: number }
-/** the part of the screen to fill, -1 to 1 each way */
-export interface Room { left: number; right: number; low: number; high: number }
-
-/** no subject nearer the edge than this */
-const EDGE = 0.94;
+/** no subject nearer the edge than this, -1 to 1 */
+const EDGE = 0.97;
 /** The subtitles reach up to here on an iPhone, and faces stay over it. The page knows better for its own screen and type size (ScenePlayer.subsTop). */
 export const SUBS_TOP = { wide: -0.46, tall: -0.09 } as const;
 export const isTall = (aspect: number): boolean => aspect < 1;
-/** a face nearer than this is bent by any lens (m) */
+/** a subject nearer than this is bent by any lens (m) */
 const NEAREST = 0.6;
 const RAD = Math.PI / 180;
 
@@ -24,42 +22,48 @@ export function axes(yaw: number, pitch: number) {
   return { f: { x: -sy * cp, y: sp, z: -cy * cp }, r: { x: cy, y: 0, z: -sy }, u: { x: sy * sp, y: cp, z: cy * sp } };
 }
 export const dot = (a: P3, b: P3) => a.x * b.x + a.y * b.y + a.z * b.z;
-
-/** a subject that fills this much, so far off centre; pushed back in where that would cut it */
-export function roomOf(fill: number, lead: readonly [number, number]): Room {
-  const span = (c: number) => { const m = Math.max(-EDGE + fill, Math.min(EDGE - fill, c)); return [m - fill, m + fill]; };
-  const [left, right] = span(lead[0]), [low, high] = span(lead[1]);
-  return { left, right, low, high };
+export function aim(from: P3, to: P3): { yaw: number; pitch: number } {
+  const dx = to.x - from.x, dy = to.y - from.y, dz = to.z - from.z;
+  return { yaw: Math.atan2(-dx, -dz), pitch: Math.atan2(dy, Math.hypot(dx, dz)) };
 }
 
-/** The nearest place, looking this way through this lens, from which every subject is inside the room; with slack to spare one way, they sit in the middle of it. */
-export function fit(subjects: readonly Subject[], yaw: number, pitch: number, fov: number, aspect: number, room: Room): Pose {
-  const { f, r, u } = axes(yaw, pitch), tv = Math.tan((fov * RAD) / 2), th = tv * aspect;
-  const left = room.left * th, right = room.right * th, low = room.low * tv, high = room.high * tv;
-  // Seen along f, a subject at (x, y, d) is inside when left <= (x - r - ex) / (d - ed) and (x + r - ex) / (d - ed) <= right,
-  // and so up and down. Each bounds the eye (ex, ey, ed) by a straight line, and the greatest ed is where the tightest two cross.
-  let aL = Infinity, aR = -Infinity, bL = Infinity, bH = -Infinity, front = Infinity;
-  for (const s of subjects) {
-    const x = dot(s.at, r), y = dot(s.at, u), d = dot(s.at, f);
-    aL = Math.min(aL, x - s.r - left * d); aR = Math.max(aR, x + s.r - right * d);
-    bL = Math.min(bL, y - s.r - low * d); bH = Math.max(bH, y + s.r - high * d);
-    front = Math.min(front, d - s.r);
-  }
-  const ed = Math.min((aL - aR) / (right - left), (bL - bH) / (high - low), front - NEAREST);
-  const ex = (aL + left * ed + aR + right * ed) / 2, ey = (bL + low * ed + bH + high * ed) / 2;
-  return { eye: { x: r.x * ex + u.x * ey + f.x * ed, y: r.y * ex + u.y * ey + f.y * ed, z: r.z * ex + u.z * ey + f.z * ed }, yaw, pitch, roll: 0, fov };
-}
+/** a shot at one moment, in the world: angles in radians, `push` the distance's scale now */
+export interface Framing { az: number; el: number; fov: number; fill: number; push: number; lead: readonly [number, number]; /** the lens stands here */ from?: P3 }
 
-/** The same, with the faces over the subtitles: the frame sinks until they are, or they reach the top. */
-export function fitFaces(subjects: readonly Subject[], yaw: number, pitch: number, fov: number, aspect: number, fill: number, lead: readonly [number, number], over: number = isTall(aspect) ? SUBS_TOP.tall : SUBS_TOP.wide): Pose {
-  for (let up = lead[1]; ; up += 0.05) {
-    const p = fit(subjects, yaw, pitch, fov, aspect, roomOf(fill, [lead[0], up]));
-    if (up >= EDGE - fill || subjects.every((s) => !s.face || edges(p, s, aspect).low >= over)) return p;
+export function frameShot(subjects: readonly Subject[], s: Framing, aspect: number, over: number = isTall(aspect) ? SUBS_TOP.tall : SUBS_TOP.wide): { pose: Pose; centre: P3 } {
+  const side = (a: 'x' | 'y' | 'z') => { const v = subjects.map((q) => q.at[a]); return (Math.min(...v) + Math.max(...v)) / 2; };
+  const c = { x: side('x'), y: side('y'), z: side('z') }, tv = Math.tan((s.fov * RAD) / 2);
+  let eye = s.from;
+  if (!eye) {
+    // back off until every point fits both ways
+    const { f, r, u } = axes(s.az, -s.el), v = tv * s.fill, h = v * aspect;
+    let need = NEAREST;
+    for (const q of subjects) {
+      const o = { x: q.at.x - c.x, y: q.at.y - c.y, z: q.at.z - c.z }, along = -dot(o, f);
+      need = Math.max(need, along + (Math.abs(dot(o, u)) + q.r) / v, along + (Math.abs(dot(o, r)) + q.r) / h);
+    }
+    const d = Math.max(NEAREST, need * s.push);
+    eye = { x: c.x - f.x * d, y: c.y - f.y * d, z: c.z - f.z * d };
   }
+  // look room: aim beside the subject so it sits off centre (positive is right and up on the screen)
+  const a = aim(eye, c), { r, u } = axes(a.yaw, a.pitch), half = Math.hypot(eye.x - c.x, eye.y - c.y, eye.z - c.z) * tv;
+  const look = (x: number, y: number): Pose => {
+    const dx = -x * half * aspect, dy = -y * half;
+    return { eye: eye!, ...aim(eye!, { x: c.x + r.x * dx + u.x * dy, y: c.y + r.y * dx + u.y * dy, z: c.z + r.z * dx + u.z * dy }), roll: 0, fov: s.fov };
+  };
+  let [x, y] = s.lead, pose = look(x, y);
+  const all = (p: Pose) => {
+    const e = subjects.map((q) => edges(p, q, aspect));
+    return { right: Math.max(...e.map((q) => q.right)), left: Math.min(...e.map((q) => q.left)), high: Math.max(...e.map((q) => q.high)), face: Math.min(1, ...e.filter((_, i) => subjects[i].face).map((q) => q.low)) };
+  };
+  // less of it when it would cut someone off. (Where the lens was put by hand, so was the picture.)
+  if (!s.from) for (let n = 0; n < 20 && x; n++) { const e = all(pose); if (x > 0 ? e.right <= EDGE : e.left >= -EDGE) break; x = Math.abs(x) < 0.03 ? 0 : x * 0.85; pose = look(x, y); }
+  for (let n = 0; n < 40; n++) { const e = all(pose); if (e.face >= over || e.high > EDGE - 0.04) break; pose = look(x, (y += 0.03)); }
+  return { pose, centre: c };
 }
 
 /** where a ball lands on the screen, -1 to 1 each way, and how far in front it is */
-export function edges(p: Pose, s: { at: P3; r: number }, aspect: number): Room & { d: number } {
+export function edges(p: Pose, s: { at: P3; r: number }, aspect: number): { left: number; right: number; low: number; high: number; d: number } {
   const { f, r, u } = axes(p.yaw, p.pitch), v = { x: s.at.x - p.eye.x, y: s.at.y - p.eye.y, z: s.at.z - p.eye.z }, d = dot(v, f), t = Math.tan((p.fov * RAD) / 2) * d;
   return { left: (dot(v, r) - s.r) / t / aspect, right: (dot(v, r) + s.r) / t / aspect, low: (dot(v, u) - s.r) / t, high: (dot(v, u) + s.r) / t, d };
 }

@@ -16,11 +16,11 @@ import type { Shelf, TakeKey } from '../audio/voices/shelf';
 import { G_PLATFORM, G_WORLD, type Physics } from '../core/physics';
 import { clamp, hashStr } from '../core/rng';
 import type { Rides } from '../core/rides';
-import { findOpenGround, isOpenGround } from '../core/safe-ground';
+import { findOpenGround } from '../core/safe-ground';
 import { M } from '../metrics';
-import type { P3, SceneData, SceneKind } from './data';
+import type { P3, SceneData, SceneKind, Shot } from './data';
 import { mouthAt, mouthPose } from './mouth';
-import { clearWay, swings } from './safe';
+import { clearWay, footing, onGround, swings } from './safe';
 import { type ActorPose, ease, type Live, Score, type Spoken } from './score';
 import { between, isTall, type Pose, wrap } from './shot';
 
@@ -113,7 +113,7 @@ export class ScenePlayer {
   private want(): void {
     const keys = new Set<string>();
     for (const r of this.runs) for (const l of r.score.lines) if (l.end > r.t) keys.add(l.key);
-    for (const d of this.primed) for (const l of d.lines ?? []) keys.add(`${l.line}.${l.take ?? this.take(l.line)}`);
+    for (const d of this.primed) for (const l of d.lines ?? []) keys.add(`${l.id}.${l.take ?? this.take(l.id)}`);
     this.w.shelf?.want(keys);
   }
   private get runs(): Run[] { return this.main ? [this.main, ...this.barks] : this.barks; }
@@ -146,14 +146,16 @@ export class ScenePlayer {
       this.barks = [];
       hero.fold();
       // too far to walk there unseen
-      if (run.score.moves('hero') && this.gap(run) > 4) { this.put(run, 0); this.dip = 1; }
+      if (run.score.moves(run.score.hero) && this.gap(run) > 4) { this.put(run, 0); this.dip = 1; }
     }
     if (stage.mood && run.score.music.length) run.mood = stage.mood();
     this.want();
     return null;
   }
   private start(data: SceneData): Run {
-    const run = new Run(new Score(data, { take: (l) => this.take(l), length: lengthOf, words: wordsOf }));
+    const { base, floor } = this.place(data), s = Math.sin(base.yaw), c = Math.cos(base.yaw);
+    const ground = (p: P3) => floor({ x: base.x + p.x * c + p.z * s, y: base.y + p.y, z: base.z - p.x * s + p.z * c }) - base.y;
+    const run = new Run(new Score(onGround(data, ground), { take: (l) => this.take(l), length: lengthOf, words: wordsOf }));
     for (const l of run.score.lines) { const id = l.key.slice(0, l.key.lastIndexOf('.')) as LineId; this.plays[id] = (this.plays[id] ?? 0) + 1; }
     for (const s of data.sets ?? []) {
       // (one still on its way back from the scene before: where it is going, not where it is)
@@ -186,7 +188,7 @@ export class ScenePlayer {
     if (run.data.kind === 'framed' && ride && ride !== run.data.aboard?.ride) return this.stop('ride');
     if (run.data.kind !== 'framed' && this.near(run) > (run.data.leash ?? LEASH[run.data.kind])) return this.stop(ride ? 'ride' : 'left');
     if (!this.step(run)) { this.still = true; if (this.framed) this.w.hero.drive(0, 0); return; }
-    if (run.data.kind === 'framed' && run.score.moves('hero')) this.lead(run);
+    if (run.data.kind === 'framed' && run.score.moves(run.score.hero)) this.lead(run);
     if (run.t >= run.score.length) this.stop('end');
   }
   /** false: it waits for a clip */
@@ -220,7 +222,7 @@ export class ScenePlayer {
       this.happen(run, Infinity);
       this.seen.add(run.data.id);
     }
-    if (why === 'skip' && framed && run.score.moves('hero')) this.put(run, run.score.length);
+    if (why === 'skip' && framed && run.score.moves(run.score.hero)) this.put(run, run.score.length);
     // the place's numbers: those that stay are there now, the rest go home
     const stay = done ? run.score.staying() : new Map<string, number>();
     for (const [set, was] of run.was) {
@@ -256,19 +258,24 @@ export class ScenePlayer {
     run.t = Math.max(0, Math.min(t, run.score.length - M.tick));
     this.happen(run, run.t);
     for (const [name, v] of new Map([...run.was, ...run.score.sets(run.t, (n) => run.was.get(n)!)])) this.w.stage.set(name, v);
-    if (this.framed && run.score.moves('hero')) this.put(run, run.t);
+    if (this.framed && run.score.moves(run.score.hero)) this.put(run, run.t);
   }
 
   // ---------------------------------------------------------------- the hero
-  private live(run: Run, feet?: P3): Live {
-    const { hero, rides, phys } = this.w, { origin, aboard } = run.data, o = origin ?? { x: 0, y: 0, z: 0 };
+  /** the scene's floor in the world, now */
+  private place(data: SceneData): { base: Live['base']; floor(p: P3): number } {
+    const { rides, phys } = this.w, { origin, aboard } = data, o = origin ?? { x: 0, y: 0, z: 0 };
     let base = { x: o.x, y: o.y, z: o.z, yaw: origin?.yaw ?? 0 };
     if (aboard) {
       const c = rides.get(aboard.ride).cars[aboard.car].pose, s = Math.sin(c.yaw), k = Math.cos(c.yaw);
       base = { x: c.x + o.x * k + o.z * s, y: c.y + o.y, z: c.z - o.x * s + o.z * k, yaw: base.yaw + c.yaw };
     }
     const floor = (p: P3) => { const h = phys.cast(p.x, p.y + 1.2, p.z, 0, -1, 0, 3.2, G_WORLD | G_PLATFORM); return h && h.t > 0 ? p.y + 1.2 - h.t : p.y; };
-    return { aspect: this.aspect, base, hero: { pos: feet ?? hero.pos, facing: hero.facing, vel: hero.vel }, floor, subs: this.subsTop, swing: run.swing?.by };
+    return { base, floor };
+  }
+  private live(run: Run): Live {
+    const { hero } = this.w;
+    return { ...this.place(run.data), aspect: this.aspect, hero: { pos: hero.pos, facing: hero.facing, vel: hero.vel }, subs: this.subsTop, swing: run.swing?.by };
   }
   /** m from the hero to whoever of the scene is nearest */
   private near(run: Run): number {
@@ -276,12 +283,12 @@ export class ScenePlayer {
     return run.score.others.length ? Math.min(...run.score.others.map((who) => { const a = run.score.actor(who, run.t, live).pos; return Math.hypot(a.x - p.x, a.y - p.y, a.z - p.z); })) : 0;
   }
   private gap(run: Run): number {
-    const a = run.score.actor('hero', run.t, this.live(run)).pos, p = this.w.hero.pos;
+    const a = run.score.actor(run.score.hero, run.t, this.live(run)).pos, p = this.w.hero.pos;
     return Math.hypot(a.x - p.x, a.y - p.y, a.z - p.z);
   }
   /** walks the hero where the scene has them, by their own controller: it cannot take them through a wall */
   private lead(run: Run): void {
-    const { hero } = this.w, live = this.live(run), a = run.score.actor('hero', run.t, live), dx = a.pos.x - hero.pos.x, dz = a.pos.z - hero.pos.z, d = Math.hypot(dx, dz);
+    const { hero } = this.w, live = this.live(run), a = run.score.actor(run.score.hero, run.t, live), dx = a.pos.x - hero.pos.x, dz = a.pos.z - hero.pos.z, d = Math.hypot(dx, dz);
     const k = d > 0 ? Math.min(d * 5, 2.6) / d : 0, vx = a.vel.x + dx * k, vz = a.vel.z + dz * k;
     hero.drive(vx, vz);
     // catching up, they look where they go
@@ -292,8 +299,8 @@ export class ScenePlayer {
   }
   /** Puts the hero where the scene has them at `t`, as fast as they go there, on ground that is clear. */
   private put(run: Run, t: number): void {
-    const { hero, phys } = this.w, a = run.score.actor('hero', t, this.live(run)), up = { x: a.pos.x, y: a.pos.y + 0.02, z: a.pos.z };
-    const at = run.data.aboard || isOpenGround(phys, up.x, up.y, up.z) ? up : findOpenGround(phys, up.x, up.y, up.z);
+    const { hero, phys } = this.w, a = run.score.actor(run.score.hero, t, this.live(run)), { x, y, z } = a.pos;
+    const at = run.data.aboard ? { x, y: y + 0.02, z } : (footing(phys, a.pos) ?? findOpenGround(phys, x, y, z));
     if (!at) return; // (nowhere: they stay where they are, which is somewhere)
     hero.teleport(at, a.facing);
     hero.vel.x = a.vel.x; hero.vel.z = a.vel.z;
@@ -336,6 +343,13 @@ export class ScenePlayer {
     }
     this.lastPose = pose;
     return out(pose, w < 1 || cam.heroShown);
+  }
+  /** the shot on now and the middle of what it frames, for whoever lights it; null while the player has the camera */
+  staged(k = 0): { i: number; shot: Shot; centre: P3 } | null {
+    const run = this.main;
+    if (!run || !this.framed) return null;
+    const t = this.drawn(run, k), i = run.score.shotAt(t);
+    return { i, shot: run.score.shot(i, this.aspect) as unknown as Shot, centre: run.score.lens(t, this.live(run)).centre };
   }
   private lean(run: Run, play: Pose, dt: number): Pose {
     const l = run.score.lean(run.t, this.live(run)), { cam, hero } = this.w;

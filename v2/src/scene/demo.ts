@@ -3,6 +3,7 @@
 import * as THREE from 'three/webgpu';
 import type { SceneData } from './data';
 import type { ScenePlayer } from './player';
+import type { Show } from './proof';
 import type { ActorPose } from './score';
 
 /** on the open floor in front of the course's start */
@@ -13,8 +14,8 @@ export const DEMO: SceneData = {
   marks: { hero: { x: 0.2, y: 0, z: 1.5, yaw: Math.PI }, old: { x: -0.7, y: 0, z: -0.4, yaw: 0.3 }, girl: { x: 1, y: 0, z: -0.5, yaw: -0.6 } },
   cast: { hero: { at: [0, 0, 6.6], facing: Math.PI }, yeung: { at: 'old', height: 1.62 }, ling: { at: [5.5, 0, -3.5], facing: -1.2, height: 1.58 } },
   lines: [
-    { id: 'warn', at: 1.2, who: 'yeung', line: 'yeung.up-there', take: 1 },
-    { id: 'answer', at: 'warn$+0.5', who: 'ling', line: 'ling.new-here', take: 1 },
+    { id: 'yeung.up-there', cue: 'warn', at: 1.2, who: 'yeung', take: 1 },
+    { id: 'ling.new-here', cue: 'answer', at: 'warn$+0.5', who: 'ling', take: 1 },
   ],
   moves: { hero: [{ t: 0, to: 'hero', speed: 2.1 }], ling: [{ t: 'warn$-2.2', to: 'girl', speed: 3 }, { t: 'answer$-0.4', to: [4.5, 0, -6], speed: 2.4 }] },
   turns: { yeung: [{ t: 0, to: 'hero:feet' }, { t: 'answer', to: 'ling:feet' }], ling: [{ t: 'answer#5', to: 'hero:feet' }], hero: [{ t: 'answer', to: 'ling:feet' }] },
@@ -39,7 +40,7 @@ export const DEMO: SceneData = {
 export const WALK: SceneData = {
   id: 'demo-walk', kind: 'around', origin,
   cast: { ling: { at: [4.5, 0, -6], facing: 2.4, height: 1.58 }, yeung: { at: [-0.7, 0, -0.4], facing: 0.3, height: 1.62 } },
-  lines: [{ id: 'on', at: 1.5, who: 'ling', line: 'ling.new-here', take: 2 }],
+  lines: [{ id: 'ling.new-here', cue: 'on', at: 1.5, who: 'ling', take: 1 }],
   moves: { ling: [{ t: 0, to: [12, 0, -3], speed: 1.5 }] },
   turns: { ling: [{ t: 'on', to: 'hero:feet' }] },
   looks: { ling: [{ t: 'on', at: 'hero:eyes' }], yeung: [{ t: 0, at: 'ling:eyes' }] },
@@ -90,14 +91,12 @@ class Puppet {
   }
 }
 
-export function bootDemo(scenes: ScenePlayer, into: THREE.Scene): { tick(): void; draw(now: Map<string, ActorPose>): void } {
+export function bootDemo(scenes: ScenePlayer, into: THREE.Scene): Show {
   const puppets = new Map<string, Puppet>(), height = { ...DEMO.cast, ...WALK.cast };
   scenes.prime([DEMO, WALK]);
-  // (a stand-in for the game's pause)
-  addEventListener('keydown', (e) => { if (e.code === 'KeyP' && !e.repeat) scenes.paused = !scenes.paused; });
   return {
     tick() { if (!scenes.main && scenes.play(DEMO) === 'seen') scenes.play(WALK); },
-    draw(now) {
+    draw(_dt, now) {
       for (const [who, a] of now) {
         if (who === 'hero') continue;
         let p = puppets.get(who);

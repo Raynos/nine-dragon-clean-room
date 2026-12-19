@@ -1,6 +1,6 @@
 // A scene, as data: who stands where, who says what, and what the camera, the faces and the place do meanwhile.
 // Nothing here is code, so a scene can be written, checked, jumped about in and saved without running it. The shape is the
-// proof scene's own (v2/hero/scene-data.ts): its walks, turns, looks, gestures, faces and shots are taken as they are.
+// proof scene's own (v2/hero/scene-data.ts) with more allowed in it: that scene, spread into one of these, plays as it is.
 import type { LineId, SpeakerId } from '../audio/voices/lines';
 import type { MusicMood, SfxId } from '../audio/types';
 import type { FacePose } from '../hero/anim/face';
@@ -13,19 +13,27 @@ export type Where = string | readonly [number, number] | readonly [number, numbe
 
 /**
  * A moment: seconds from the start of the scene, or hung on a line. Takes differ in length, so hang what belongs to a line on
- * that line: 'warn' is its start, 'warn+1.2' later in it, 'warn$' its end, 'warn$+0.4' after it, 'warn#3' its third word.
+ * that line: 'warn' is its start, 'warn+1.2' later in it, 'warn$' its end, 'warn$+0.4' after it, 'warn#3' its third word. (The line's id, or its `cue` name when it has one.)
  */
 export type At = number | string;
 
-/** how high each part of a body is, for one 1.75 m tall, and how much room it takes in a frame (m) */
+/** How high each part of a body is, for one 1.75 m tall, as the rig has it standing; and how much room it takes in a frame (m). */
 export const PARTS = {
-  eyes: { up: 1.62, r: 0.05 }, head: { up: 1.6, r: 0.15 }, top: { up: 1.8, r: 0.06 }, chest: { up: 1.3, r: 0.24 }, hips: { up: 0.95, r: 0.2 }, feet: { up: 0, r: 0.12 },
+  eyes: { up: 1.67, r: 0.03 }, head: { up: 1.67, r: 0.1 }, top: { up: 1.86, r: 0.02 }, chest: { up: 1.23, r: 0.1 }, hips: { up: 1, r: 0.1 }, feet: { up: 0, r: 0.06 },
 } as const;
 export type Part = keyof typeof PARTS;
-/** something to look at or to frame: part of an actor ('ling:eyes'; the player's own character is 'hero'), or a place */
+/** Something to look at or to frame: part of an actor ('ling:eyes'), or a place. The player's character is whoever has the role 'courier', and always 'hero' too. */
 export type Target = `${string}:${Part}` | readonly [number, number, number];
 
-export interface LineCue { id: string; at: At; who: string; line: LineId; /** this take, not the next in turn */ take?: number }
+export interface LineCue {
+  id: LineId; at: At; who: string;
+  /** this take, not the next in turn */
+  take?: number;
+  /** what other cues call it; needed when one line is said twice */
+  cue?: string;
+  /** subtitle pages made by hand: from, to (seconds into the clip) and the words. Left out, the words' own times make them. */
+  subs?: readonly (readonly [number, number, string])[];
+}
 export interface Follow {
   who: string;
   /** seconds into the shot between which the player's own camera gives way to it, or takes over from it */
@@ -35,6 +43,8 @@ export interface Shot {
   t: At; name: string;
   /** all of this is in frame, on every screen: the lens backs off until it is */
   frame: readonly Target[];
+  /** The lens stands here instead and turns to follow, and has gone to `to` by the end. Nothing backs off then: what must be in frame is up to these and `fov`. */
+  from?: readonly [number, number, number]; to?: readonly [number, number, number];
   /** where the lens stands, as a bearing from the subject (degrees; 0 is the scene's +z, 90 its +x), and a height angle */
   az: number; el: number;
   /** vertical field of view, degrees */
@@ -73,7 +83,7 @@ export interface SceneData {
   /** aboard a ride: the origin is in this car, and goes with it */
   aboard?: { ride: string; car: number };
   marks?: Readonly<Record<string, Mark>>;
-  /** Who is in it and where they start. 'hero' is in it when the scene moves them (framed only). `speed`: already walking. */
+  /** Who is in it and where they start. The player's character is in it when the scene moves them (framed only). `speed`: already walking. */
   cast: Readonly<Record<string, { role?: string; as?: SpeakerId; at: Where; facing?: number; speed?: number; /** m */ height?: number }>>;
   lines?: readonly LineCue[];
   moves?: Keys<{ to: Where; speed?: number }>;

@@ -1,11 +1,49 @@
 // Keeps a shot out of the walls, and finds what is wrong with a scene before anyone plays it. A lens must be in clear air
 // and see every subject; when the place, or someone else's back, is in the way the whole shot swings round a little, the same way every time.
 import type { Physics } from '../core/physics';
-import { isOpenGround } from '../core/safe-ground';
+import { bodyBlocked, groundUnder, insideSolidMesh } from '../core/safe-ground';
 import { M } from '../metrics';
-import type { P3 } from './data';
+import type { P3, SceneData, Where } from './data';
 import type { Live, Score } from './score';
 import { inFrame } from './shot';
+
+/** Where a body sent to `p` can be: there, or lifted clear of the stair it stands on by a step at most; null when it is in something. */
+export function footing(phys: Physics, p: P3): P3 | null {
+  if (!groundUnder(phys, p.x, p.y, p.z) || insideSolidMesh(phys, p.x, p.y, p.z)) return null;
+  for (let up = 0.02; up <= M.stepHeight + 0.02; up += 0.06) if (!bodyBlocked(phys, p.x, p.y + up, p.z)) return { x: p.x, y: p.y + up, z: p.z };
+  return null;
+}
+
+/**
+ * A scene whose places are all [x, y, z]. Where only [x, z] was given the height is the ground's, found by walking each way step
+ * by step from where it starts, as a foot would: up a stair, and not onto a roof over it. `ground`: the height under a point
+ * near it, both in the scene's own frame.
+ */
+export function onGround(data: SceneData, ground: (p: P3) => number): SceneData {
+  const tell = (w: Where): P3 & { flat: boolean } => {
+    if (typeof w === 'string') { const m = data.marks?.[w]; return { x: m?.x ?? 0, y: m?.y ?? 0, z: m?.z ?? 0, flat: false }; }
+    return w.length === 2 ? { x: w[0], y: 0, z: w[1], flat: true } : { x: w[0], y: w[1], z: w[2], flat: false };
+  };
+  const cast: Record<string, SceneData['cast'][string]> = {}, moves: Record<string, NonNullable<SceneData['moves']>[string]> = {};
+  for (const [who, c] of Object.entries(data.cast)) {
+    const at = tell(c.at);
+    if (at.flat) at.y = ground(at);
+    cast[who] = { ...c, at: typeof c.at === 'string' ? c.at : [at.x, at.y, at.z] };
+    let p: P3 = at;
+    if (data.moves?.[who]) moves[who] = data.moves[who].map((m) => {
+      const to = tell(m.to);
+      if (to.flat) {
+        const n = Math.ceil(Math.hypot(to.x - p.x, to.z - p.z) / 0.15);
+        let y = p.y;
+        for (let i = 1; i <= n; i++) y = ground({ x: p.x + ((to.x - p.x) * i) / n, y, z: p.z + ((to.z - p.z) * i) / n });
+        to.y = y;
+      }
+      p = to;
+      return { ...m, to: typeof m.to === 'string' ? m.to : ([to.x, to.y, to.z] as const) };
+    });
+  }
+  return { ...data, cast, moves };
+}
 
 /** tried in turn (degrees) */
 const SWINGS = [0, 8, -8, 16, -16, 26, -26, 38, -38, 52, -52];
@@ -36,7 +74,7 @@ function hidden(phys: Physics, score: Score, i: number, live: Live, swing: numbe
   const out = new Set<string>(), l = { ...live, swing: at };
   for (const t of [s.t, (s.t + s.end) / 2, s.end - 0.02]) {
     const eye = score.lens(t, l).eye;
-    const bodies = [...new Set(['hero', ...score.others])].map((who) => ({ who, feet: score.point(`${who}:feet`, t, l), tall: score.data.cast[who]?.height ?? 1.75 }));
+    const bodies = [...new Set([score.hero, ...score.others])].map((who) => ({ who, feet: score.point(`${who}:feet`, t, l), tall: score.data.cast[who]?.height ?? 1.75 }));
     score.subjects(i, t, l).forEach((q, n) => {
       const name = s.frame[n];
       // (a shoulder over the rest of someone is good staging; over their face it is not)
@@ -52,6 +90,7 @@ function hidden(phys: Physics, score: Score, i: number, live: Live, swing: numbe
 /** how far each shot swings, on this screen */
 export function swings(phys: Physics, score: Score, live: Live): number[] {
   return score.shots.map((_, i) => {
+    if (score.shot(i, live.aspect).from) return 0; // (put there by hand)
     let best = 0, least = Infinity;
     for (const s of SWINGS) {
       const n = hidden(phys, score, i, live, s).length;
@@ -77,7 +116,7 @@ export function faults(phys: Physics, score: Score, live: Live): string[] {
   for (const who of Object.keys(score.data.cast)) {
     for (let t = 0; t <= score.length; t += 0.25) {
       const { pos } = score.actor(who, t, live);
-      if (!score.data.aboard && !isOpenGround(phys, pos.x, pos.y + 0.02, pos.z)) { out.push(`${who} has no clear ground to stand on at ${t.toFixed(2)} s`); break; }
+      if (!score.data.aboard && !footing(phys, pos)) { out.push(`${who} has no clear ground to stand on at ${t.toFixed(2)} s`); break; }
     }
   }
   return out;

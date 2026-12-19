@@ -4,7 +4,9 @@
 //   ?city=1              the whole city in grey (world/page.ts)
 //   ?touch=1             the touch controls from the start (else by device, or at the first finger)
 //   ?mute=1              no sound (always so for a driven browser)
-//   ?scene=demo          a cutscene in stand-ins, then people talking as you walk (scene/demo.ts); on the course unless ?course=0
+//   ?scene=dont-go       the first cutscene, "Don't go up there", with its own people and place (scene/proof.ts)
+//   ?scene=demo          a cutscene in stand-ins on the course, then people talking as you walk (scene/demo.ts)
+//                        P pauses, hold Enter or the button skips
 import * as THREE from 'three/webgpu';
 import { SpringCamera } from './actors/camera';
 import { Mover } from './actors/mover';
@@ -43,8 +45,9 @@ async function boot() {
   const [phys] = await Promise.all([Physics.create(), renderer.init()]);
   const backend = (renderer.backend as { isWebGLBackend?: boolean }).isWebGLBackend ? 'WebGL2' : 'WebGPU';
 
-  const course = q.get('course') === '1' || (q.has('scene') && q.get('course') !== '0');
-  const geo = course ? buildCourse() : buildYard();
+  const proof = q.get('scene') === 'dont-go' ? await import('./scene/proof') : null;
+  const course = q.get('course') === '1' || q.get('scene') === 'demo';
+  const geo = proof ? proof.proofGeo() : course ? buildCourse() : buildYard();
   const place = new Place(phys), cut = cutPlace(geo);
   // these two scenes are built whole, so a load is a lookup; the city's generator will be a slower source
   const stream = new CellStream(place, { has: (id) => cut.has(id), load: async (id) => cut.get(id)! });
@@ -52,7 +55,7 @@ async function boot() {
   const hero = new Mover(place, geo.spawn);
   const rescue = new Rescue(hero, () => geo.spawn);
   const cam = new SpringCamera(phys);
-  const view = new View(renderer, tier, geo, rides);
+  const view = new View(renderer, tier, geo, rides, proof !== null);
   const input = new Input(canvas);
   const coarse = matchMedia('(pointer: coarse)').matches;
   const drawTouch = touchControls(input, coarse || q.get('touch') === '1');
@@ -74,7 +77,10 @@ async function boot() {
     },
   });
   const page = scenePage(scenes);
-  const demo = q.has('scene') ? (await import('./scene/demo')).bootDemo(scenes, view.scene) : null;
+  const show = proof ? proof.bootProof(scenes, view.scene, renderer, hero, tier.name) : q.get('scene') === 'demo' ? (await import('./scene/demo')).bootDemo(scenes, view.scene) : null;
+  if (proof) { hero.facing = 0; cam.yaw = Math.PI; }
+  // (until the game has its own pause)
+  if (show) addEventListener('keydown', (e) => { if (e.code === 'KeyP' && !e.repeat) scenes.paused = !scenes.paused; });
 
   const resize = () => view.resize(innerWidth, innerHeight, Math.min(devicePixelRatio, tier.maxDpr));
   addEventListener('resize', resize);
@@ -102,7 +108,7 @@ async function boot() {
     // a cell the hero could touch is not in yet: time stands still for everyone
     held = stream.holds(hero.pos, hero.vel);
     if (held) { rides.still(); phys.step(); return; }
-    demo?.tick();
+    show?.tick();
     scenes.tick();
     hero.tick(scenes.controls(input), cam);
     turn.now += rides.tick(hero);
@@ -134,7 +140,7 @@ async function boot() {
     cam.speedFov = damp(cam.speedFov, rush * 12, 5, dt);
     cam.update(dt, feet, innerWidth / innerHeight, { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) });
     const lens = scenes.lens(dt, innerWidth / innerHeight, k);
-    demo?.draw(scenes.actors(k, audio.latency));
+    if (!scenes.paused && dt > 0) show?.draw(dt, scenes.actors(k, audio.latency), feet, lens, k);
     view.draw(hero, feet, lens, k);
     page.draw(dt);
     audio.setListener(lens.eye, { x: -Math.sin(lens.look.yaw), y: 0, z: -Math.cos(lens.look.yaw) });

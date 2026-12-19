@@ -71,11 +71,14 @@ export function written(said: readonly Said[]): Said[] {
 
 /** and the page of each that is being said */
 export function subtitles(said: readonly Said[], across: number): Shown[] {
-  return written(said).map(({ id, s, t, words }) => {
+  return written(said).flatMap(({ id, s, t, words }) => {
+    const street = s.line.kind === 'street';
+    if (s.subs) return s.subs.filter(([a, b]) => t >= a - 0.08 && t < b + 0.25).slice(-1).map(([, , text]) => ({ id, name: s.name, text, street }));
+    if (t >= s.end - s.t + 0.25) return [];
     const text = subtitleOf(s.line), list = pages(text, across), n = text.split(/\s+/).length, length = s.end - s.t;
     // its own words give the moment of each page; a translation has others, so there by their share of it
     const at = (w: number) => (text === spoken(s.line.text) && words.length === n ? words[w] : (w / n) * length);
     const now = list.filter((p, i) => i === 0 || at(p.from) <= t + 0.1).at(-1)!;
-    return { id, name: s.name, text: now.text, street: s.line.kind === 'street' };
+    return { id, name: s.name, text: now.text, street };
   });
 }

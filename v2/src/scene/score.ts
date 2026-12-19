@@ -4,16 +4,16 @@
 import { SPEAKERS, line, spoken, type Line, type LineId } from '../audio/voices/lines';
 import type { TakeKey } from '../audio/voices/shelf';
 import type { FacePose } from '../hero/anim/face';
-import { type At, type EventCue, PARTS, type P3, type Part, type SceneData, type Shot, type Target, type Where } from './data';
-import { fitFaces, isTall, type Pose, type Subject, wrap } from './shot';
+import { type At, type EventCue, type LineCue, PARTS, type P3, type Part, type SceneData, type Shot, type Target, type Where } from './data';
+import { frameShot, isTall, type Pose, type Subject, wrap } from './shot';
 
-export interface Spoken { id: string; who: string; name: string; line: Line; key: TakeKey; t: number; end: number }
+export interface Spoken { id: string; who: string; name: string; line: Line; key: TakeKey; t: number; end: number; subs?: LineCue['subs'] }
 type Timed<C> = Omit<C, 't'> & { t: number };
 type Item<K extends keyof SceneData> = NonNullable<SceneData[K]> extends readonly (infer C)[] ? C : never;
 type KeyOf<K extends keyof SceneData> = NonNullable<SceneData[K]> extends Readonly<Record<string, readonly (infer C)[]>> ? C : never;
 
 /** one walk, straight: off at `v0` m/s, up to `top`, and down to a stop */
-interface Leg { t: number; end: number; a: P3; b: P3; len: number; v0: number; top: number }
+interface Leg { t: number; end: number; a: P3; b: P3; len: number; v0: number; top: number; /** m/s² off the mark */ up: number }
 interface Facing { t: number; over: number; to: number | Target }
 interface Way { start: P3; legs: Leg[]; facings: Facing[]; height: number }
 
@@ -41,10 +41,13 @@ export interface Live {
   swing?: readonly number[];
 }
 
-const PACE = 1.35, SPEEDUP = 3.5, TRACK = 2;
+const PACE = 1.35, TRACK = 2;
+/** a walker is at their pace in this long (s), and brakes this hard (m/s²): the proof scene's own walk */
+const OFF = 0.22, BRAKE = 6.5;
 const RAD = Math.PI / 180;
 export const ease = (x: number) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
-const AT = /^([A-Za-z][\w-]*)(\$)?(?:#(\d+))?([+-]\d*\.?\d+)?$/;
+/** after a line's name */
+const AT = /^(\$)?(?:#(\d+))?([+-]\d*\.?\d+)?$/;
 const wordsIn = (l: Line) => spoken(l.text).split(' ').length;
 
 export interface Takes {
@@ -63,7 +66,9 @@ export class Score {
   readonly sounds: Timed<Item<'sounds'>>[];
   readonly music: Timed<Item<'music'>>[];
   readonly shots: (Timed<Shot> & { end: number })[];
-  /** everyone in it but the hero */
+  /** what this scene calls the player's character */
+  readonly hero: string;
+  /** everyone in it but them */
   readonly others: string[];
   private readonly starts = new Map<string, Spoken>();
   private readonly ways = new Map<string, Way>();
@@ -72,15 +77,16 @@ export class Score {
   private readonly keyed: { [K in 'looks' | 'gestures' | 'faces']: Map<string, Timed<KeyOf<K>>[]> };
 
   constructor(readonly data: SceneData, private takes: Takes) {
+    this.hero = Object.entries(data.cast).find(([, c]) => c.role === 'courier')?.[0] ?? 'hero';
     // the lines first, each when the one it hangs on is known
     const todo = [...(data.lines ?? [])];
     while (todo.length) {
-      const i = todo.findIndex((l) => typeof l.at === 'number' || this.starts.has(AT.exec(l.at)?.[1] ?? ''));
-      if (i < 0) this.bad(`line ${todo[0].id} hangs on ${JSON.stringify(todo[0].at)}, which never comes`);
-      const [l] = todo.splice(i, 1), said = line(l.line), take = l.take ?? takes.take(l.line), t = this.time(l.at);
-      if (this.starts.has(l.id)) this.bad(`two lines are called ${l.id}`);
+      const i = todo.findIndex((l) => typeof l.at === 'number' || this.anchor(l.at));
+      if (i < 0) this.bad(`line ${todo[0].cue ?? todo[0].id} hangs on ${JSON.stringify(todo[0].at)}, which never comes`);
+      const [l] = todo.splice(i, 1), said = line(l.id), id = l.cue ?? l.id, take = l.take ?? takes.take(l.id), t = this.time(l.at);
+      if (this.starts.has(id)) this.bad(`two lines are called ${id}: give one a cue`);
       if (!(l.who in data.cast)) this.bad(`${l.who} speaks and is not in the cast`);
-      this.starts.set(l.id, { id: l.id, who: l.who, name: SPEAKERS[said.who].name, line: said, key: `${l.line}.${take}`, t, end: t + (takes.length(l.line, take) || 0.6 + wordsIn(said) / 2.6) });
+      this.starts.set(id, { id, who: l.who, name: SPEAKERS[said.who].name, line: said, key: `${l.id}.${take}`, t, end: t + (takes.length(l.id, take) || 0.6 + wordsIn(said) / 2.6), subs: l.subs });
     }
     this.lines = [...this.starts.values()].sort((a, b) => a.t - b.t);
     const when = <C extends { t: At }>(list: readonly C[] | undefined): Timed<C>[] => (list ?? []).map((c) => ({ ...c, t: this.time(c.t) })).sort((a, b) => a.t - b.t);
@@ -93,10 +99,10 @@ export class Score {
     this.events = when(data.events).map((e) => ({ ...e, id: e.id ?? e.do }));
     if (new Set(this.events.map((e) => e.id)).size < this.events.length) this.bad('two events have one id');
 
-    this.others = Object.keys(data.cast).filter((w) => w !== 'hero');
+    this.others = Object.keys(data.cast).filter((w) => w !== this.hero);
     const moves = each(data.moves), turns = each(data.turns);
     for (const [who, c] of Object.entries(data.cast)) this.ways.set(who, this.way(c, moves.get(who) ?? [], turns.get(who) ?? []));
-    if ('hero' in data.cast && data.kind !== 'framed' && moves.has('hero')) this.bad('only a framed scene moves the hero');
+    if (data.kind !== 'framed' && moves.has(this.hero)) this.bad('only a framed scene moves the hero');
     const aims = [...Object.values(data.turns ?? {}).flat().map((x) => x.to), ...Object.values(data.looks ?? {}).flat().flatMap((x) => [x.at, x.eyes]), ...(data.leans ?? []).map((x) => x.to), ...(data.sounds ?? []).map((x) => x.at), ...(data.shots ?? []).flatMap((s) => [...s.frame, ...(s.tall?.frame ?? [])])];
     for (const a of aims) if (typeof a === 'string') { const [who, part] = a.split(':'); if ((who !== 'hero' && !(who in data.cast)) || !(part in PARTS)) this.bad(`nothing is called ${a}`); }
 
@@ -111,13 +117,17 @@ export class Score {
 
   private bad(what: string): never { throw new Error(`scene ${this.data.id}: ${what}`); }
 
+  /** the line a moment hangs on, and the rest of it (names have dashes and dots: the longest that fits) */
+  private anchor(at: string): { l: Spoken; m: RegExpExecArray } | null {
+    for (const id of [...this.starts.keys()].sort((a, b) => b.length - a.length)) { const m = at.startsWith(id) ? AT.exec(at.slice(id.length)) : null; if (m) return { l: this.starts.get(id)!, m }; }
+    return null;
+  }
   private time(at: At): number {
     if (typeof at === 'number') return at;
-    const m = AT.exec(at), l = m && this.starts.get(m[1]);
-    if (!m || !l) return this.bad(`no moment ${JSON.stringify(at)}`);
-    const plus = m[4] ? Number(m[4]) : 0;
-    if (!m[3]) return (m[2] ? l.end : l.t) + plus;
-    const i = Number(m[3]) - 1;
+    const { l, m } = this.anchor(at) ?? this.bad(`no moment ${JSON.stringify(at)}`);
+    const plus = m[3] ? Number(m[3]) : 0;
+    if (!m[2]) return (m[1] ? l.end : l.t) + plus;
+    const i = Number(m[2]) - 1;
     // (before its track is loaded, as if every word were as long)
     return l.t + (this.takes.words?.(l.key)?.[i] ?? ((l.end - l.t) * i) / wordsIn(l.line)) + plus;
   }
@@ -132,10 +142,10 @@ export class Score {
     moves.forEach((m) => {
       const now = onWay(way, m.t), b = this.where(m.to), len = Math.hypot(b.x - now.at.x, b.z - now.at.z);
       if (len < 0.01) return;
-      const v0 = Math.min(way.legs.length ? now.v : (c.speed ?? 0), Math.sqrt(2 * SPEEDUP * len));
-      const top = Math.max(v0, Math.min(m.speed ?? PACE, Math.sqrt(SPEEDUP * len + (v0 * v0) / 2)));
-      const up = (top * top - v0 * v0) / (2 * SPEEDUP), down = (top * top) / (2 * SPEEDUP);
-      way.legs.push({ t: m.t, end: m.t + (2 * top - v0) / SPEEDUP + (len - up - down) / top, a: now.at, b, len, v0, top });
+      const v = m.speed ?? PACE, up = v / OFF, v0 = Math.min(way.legs.length ? now.v : (c.speed ?? 0), v, Math.sqrt(2 * BRAKE * len));
+      const top = Math.max(v0, Math.min(v, Math.sqrt((2 * len + (v0 * v0) / up) / (1 / up + 1 / BRAKE))));
+      const there = len - (top * top - v0 * v0) / (2 * up) - (top * top) / (2 * BRAKE);
+      way.legs.push({ t: m.t, end: m.t + (top - v0) / up + top / BRAKE + there / top, a: now.at, b, len, v0, top, up });
     });
     // facing: the way they walk; standing, what they were told to face last, or the mark's own way
     const walks = (t: number) => way.legs.find((l, i) => t >= l.t && t < Math.min(l.end, way.legs[i + 1]?.t ?? Infinity));
@@ -167,7 +177,7 @@ export class Score {
 
   point(tg: Target, t: number, live: Live): P3 {
     if (typeof tg !== 'string') return this.world({ x: tg[0], y: tg[1], z: tg[2] }, live);
-    const [who, part] = tg.split(':') as [string, Part], { pos } = this.stand(who, t, live);
+    const [name, part] = tg.split(':') as [string, Part], who = name === 'hero' ? this.hero : name, { pos } = this.stand(who, t, live);
     return { x: pos.x, y: pos.y + (PARTS[part].up * (this.ways.get(who)?.height ?? 1.75)) / 1.75, z: pos.z };
   }
   facing(who: string, t: number, live: Live): number {
@@ -212,24 +222,21 @@ export class Score {
       return { at: this.point(tg, t, live), r: part ? PARTS[part].r : 0.1, face: part === 'eyes' || part === 'head' || part === 'top' };
     });
   }
-  /** the lens, and how much of the player's own camera is in it (0 to 1) */
-  lens(t: number, live: Live): Pose & { play: number } {
-    const i = this.shotAt(t), s = this.shot(i, live.aspect), u = Math.max(0, t - s.t), k = ease(u / Math.max(0.1, s.end - s.t));
+  /** The lens, how much of the player's own camera is in it (0 to 1), and the middle of what it frames. */
+  lens(t: number, live: Live): Pose & { play: number; centre: P3 } {
+    const i = this.shotAt(t), s = this.shot(i, live.aspect), u = Math.max(0, t - s.t), part = Math.min(1, u / Math.max(0.1, s.end - s.t)), k = ease(part);
     // what a lens that closes on a walker at this rate would see: where they were a moment ago
     const rate = s.track ?? TRACK, seen = rate > 0 ? t - (1 - Math.exp(-rate * u)) / rate : s.t;
-    const subjects = this.subjects(i, seen, live), yaw = live.base.yaw + (s.az + (live.swing?.[i] ?? 0) + (s.orbit ?? 0) * k) * RAD;
-    const pose = fitFaces(subjects, yaw, -s.el * RAD, s.fov, live.aspect, s.fill ?? 0.6, s.lead ?? [0, 0], live.subs);
-    if (s.push) {
-      const m = { x: 0, y: 0, z: 0 }, n = subjects.length;
-      for (const q of subjects) { m.x += q.at.x / n; m.y += q.at.y / n; m.z += q.at.z / n; }
-      const by = 1 + (s.push - 1) * k;
-      pose.eye = { x: m.x + (pose.eye.x - m.x) * by, y: m.y + (pose.eye.y - m.y) * by, z: m.z + (pose.eye.z - m.z) * by };
-    }
+    const at = (p: readonly [number, number, number]) => this.world({ x: p[0], y: p[1], z: p[2] }, live), a = s.from && at(s.from), b = s.to && at(s.to);
+    const { pose, centre } = frameShot(this.subjects(i, seen, live), {
+      az: live.base.yaw + (s.az + (live.swing?.[i] ?? 0) + (s.orbit ?? 0) * part) * RAD, el: s.el * RAD, fov: s.fov, fill: s.fill ?? 0.6, push: 1 + ((s.push ?? 1) - 1) * k, lead: s.lead ?? [0, 0],
+      from: a && b ? { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k, z: a.z + (b.z - a.z) * k } : a,
+    }, live.aspect, live.subs);
     // held by a person: it breathes
     const h = 0.0035;
     pose.pitch += h * (Math.sin(t * 1.3) + 0.5 * Math.sin(t * 2.9 + 1)); pose.yaw += h * (Math.sin(t * 1.1 + 2) + 0.5 * Math.sin(t * 2.3));
-    const { from, into } = s.follow ?? {}, over = ([a, b]: readonly [number, number]) => ease((u - a) / Math.max(1e-3, b - a));
-    return { ...pose, play: from ? 1 - over(from) : into ? over(into) : 0 };
+    const { from, into } = s.follow ?? {}, over = ([x, y]: readonly [number, number]) => ease((u - x) / Math.max(1e-3, y - x));
+    return { ...pose, centre, play: from ? 1 - over(from) : into ? over(into) : 0 };
   }
 
   /** how the player's own camera leans now */
@@ -257,9 +264,9 @@ function onWay(w: Way, t: number): { at: P3; v: number } {
 }
 /** metres gone, and the speed there */
 function along(l: Leg, t: number): { s: number; v: number } {
-  const u = t - l.t, left = l.end - t, up = (l.top - l.v0) / SPEEDUP;
+  const u = t - l.t, left = l.end - t, up = (l.top - l.v0) / l.up;
   if (left <= 0) return { s: l.len, v: 0 };
-  if (u < up) return { s: l.v0 * u + (SPEEDUP * u * u) / 2, v: l.v0 + SPEEDUP * u };
-  if (left < l.top / SPEEDUP) return { s: l.len - (SPEEDUP * left * left) / 2, v: SPEEDUP * left };
+  if (u < up) return { s: l.v0 * u + (l.up * u * u) / 2, v: l.v0 + l.up * u };
+  if (left < l.top / BRAKE) return { s: l.len - (BRAKE * left * left) / 2, v: BRAKE * left };
   return { s: ((l.top + l.v0) / 2) * up + l.top * (u - up), v: l.top };
 }

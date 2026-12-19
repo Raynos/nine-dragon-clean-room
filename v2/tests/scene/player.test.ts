@@ -1,53 +1,18 @@
 // The scene player with the real hero, camera and rides on the test course: every rule at the top of scene/player.ts.
 import { beforeEach, describe, expect, it } from 'vitest';
-import { SpringCamera } from '../../src/actors/camera';
-import { Mover } from '../../src/actors/mover';
 import type { TakeKey, Shelf } from '../../src/audio/voices/shelf';
 import { lengthOf, wordsOf } from '../../src/audio/voices/files';
-import { G_WORLD, Physics } from '../../src/core/physics';
-import { Place } from '../../src/core/place';
+import { Physics } from '../../src/core/physics';
 import { bodyBlocked } from '../../src/core/safe-ground';
-import { Rides } from '../../src/core/rides';
-import { buildCourse } from '../../src/course/course';
 import { M } from '../../src/metrics';
 import type { SceneData } from '../../src/scene/data';
 import { DEMO, WALK } from '../../src/scene/demo';
-import { ScenePlayer, SKIP_HOLD, type Now } from '../../src/scene/player';
+import { SKIP_HOLD } from '../../src/scene/player';
 import { faults } from '../../src/scene/safe';
 import { Score, type Live } from '../../src/scene/score';
-import { Pad } from '../bot';
+import { COURSE, Rig, TALL, WIDE } from './rig';
 
-const geo = buildCourse(), WIDE = 874 / 402, TALL = 402 / 874;
-class Rig {
-  readonly told: string[] = [];
-  readonly nums: Record<string, number> = { sun: 1 };
-  readonly music: string[] = ['explore'];
-  readonly pad = new Pad();
-  readonly place: Place; readonly hero: Mover; readonly cam: SpringCamera; readonly rides: Rides; readonly scenes: ScenePlayer;
-  constructor(readonly phys: Physics, readonly aspect = WIDE, shelf: Shelf | null = null, at = geo.spawn) {
-    this.place = new Place(phys, geo);
-    this.rides = new Rides(phys, geo.rides);
-    this.hero = new Mover(this.place, at);
-    this.cam = new SpringCamera(phys);
-    this.scenes = new ScenePlayer({ hero: this.hero, cam: this.cam, phys, rides: this.rides, shelf, stage: {
-      do: (e, v) => { this.told.push(v === undefined ? e : `${e} ${v}`); }, get: (n) => this.nums[n], set: (n, v) => { this.nums[n] = v; },
-      mood: () => this.music.at(-1) as 'explore', music: (m) => { this.music.push(m); },
-    } });
-    this.run(0.2);
-  }
-  lens = { eye: { x: 0, y: 0, z: 0 }, look: { yaw: 0, pitch: 0 }, roll: 0, fov: 0, heroShown: true };
-  tick(now: Now = {}) {
-    this.scenes.tick(now);
-    if (!this.scenes.paused) { this.hero.tick(this.scenes.controls(this.pad), this.cam); this.cam.yaw += this.rides.tick(this.hero); this.phys.step(); this.pad.now += M.tick; }
-    this.cam.update(M.tick, this.hero.pos, this.aspect, { facing: this.hero.facing, speed: Math.hypot(this.hero.vel.x, this.hero.vel.z) });
-    this.lens = this.scenes.lens(M.tick, this.aspect);
-  }
-  run(s: number, now: Now = {}, each?: () => void) { for (let i = 0; i < Math.round(s / M.tick); i++) { this.tick(now); each?.(); } }
-  finish(each?: () => void) { for (let i = 0; this.scenes.main && i < 60 * 60; i++) { this.tick(); each?.(); } }
-  /** what the game is left with */
-  get state() { const { x, z } = this.hero.pos; return { told: this.told, sun: this.nums.sun, saved: this.scenes.save(), x: Math.round(x * 4) / 4, z: Math.round(z * 4) / 4, way: Math.round(Math.cos(this.hero.facing) * 4) / 4 }; }
-  blocked() { return !!this.phys.cast(this.lens.eye.x, this.lens.eye.y + 0.1, this.lens.eye.z, 0, -1, 0, 0.1, G_WORLD) || bodyBlocked(this.phys, this.hero.pos.x, this.hero.pos.y, this.hero.pos.z); }
-}
+const geo = COURSE;
 let phys: Physics;
 beforeEach(async () => { phys = await Physics.create(); });
 
@@ -111,7 +76,7 @@ describe('a scene is a function of its time', () => {
   });
   it('refuses data that cannot be played, and says why', () => {
     const bad = (d: Partial<SceneData>) => () => plain({ ...DEMO, ...d });
-    expect(bad({ lines: [{ id: 'a', at: 'b$', who: 'ling', line: 'ling.tease' }, { id: 'b', at: 'a$', who: 'ling', line: 'ling.tease' }] })).toThrow(/never comes/);
+    expect(bad({ lines: [{ id: 'ling.tease', cue: 'a', at: 'b$', who: 'ling' }, { id: 'ling.tease', cue: 'b', at: 'a$', who: 'ling' }] })).toThrow(/never comes/);
     expect(bad({ looks: { ling: [{ t: 0, at: 'nobody:eyes' }] } })).toThrow(/nothing is called nobody:eyes/);
     expect(bad({ moves: { ling: [{ t: 0, to: 'moon' }] } })).toThrow(/no mark called moon/);
     expect(bad({ shots: [] })).toThrow(/needs a shot/);
@@ -212,7 +177,7 @@ describe('what the world may do meanwhile', () => {
 
   it('a ride that leaves with the hero ends a scene on the ground, and carries on one in its car', () => {
     const r = new Rig(phys), ride = r.rides.rides.find((x) => x.spec.kind === 'lift')!, car = ride.cars[0].pose;
-    const aboard: SceneData = { id: 'ride', kind: 'around', origin: { x: 0, y: 0, z: 0 }, aboard: { ride: ride.spec.id, car: 0 }, cast: { ling: { at: [0.6, 0.02, 0] } }, lines: [{ id: 'a', at: 0.5, who: 'ling', line: 'ling.new-here' }], leash: 6, length: 30 };
+    const aboard: SceneData = { id: 'ride', kind: 'around', origin: { x: 0, y: 0, z: 0 }, aboard: { ride: ride.spec.id, car: 0 }, cast: { ling: { at: [0.6, 0.02, 0] } }, lines: [{ id: 'ling.new-here', at: 0.5, who: 'ling' }], leash: 6, length: 30 };
     const off: SceneData = { id: 'ground', kind: 'around', origin: { x: car.x, y: car.y, z: car.z - 4 }, cast: { ling: { at: [0, 0, 0] } }, lines: aboard.lines, leash: 9, length: 30 };
     expect(r.scenes.play(aboard)).toBe('not now');
     for (const s of ride.spec.stops) ride.reached.add(s.id);
@@ -261,7 +226,7 @@ describe('loading and saving', () => {
   });
   it('two takes go round', () => {
     const r = new Rig(phys), said: string[] = [];
-    const bark: SceneData = { id: 'bark', kind: 'bark', origin: DEMO.origin, cast: { ling: { at: [0, 0, 0] } }, lines: [{ id: 'a', at: 0, who: 'ling', line: 'ling.tease' }] };
+    const bark: SceneData = { id: 'bark', kind: 'bark', origin: DEMO.origin, cast: { ling: { at: [0, 0, 0] } }, lines: [{ id: 'ling.tease', at: 0, who: 'ling' }] };
     for (let i = 0; i < 4; i++) { expect(r.scenes.play(bark)).toBe(null); expect(r.scenes.play(bark)).toBe('busy'); r.run(0.1); said.push(r.scenes.barks[0].score.lines[0].key.slice(-1)); r.run(5); }
     expect(new Set(said).size).toBe(2); expect(said[0]).toBe(said[2]); expect(said[1]).toBe(said[3]);
   });
