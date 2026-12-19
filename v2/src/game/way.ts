@@ -6,6 +6,8 @@ import { PLAN, STORY } from '../city/plan';
 import type { Vec3 } from '../city/types';
 import type { Vec } from '../core/hook';
 import { Heap, pathLength, type Nav } from '../foes/nav';
+import type { HandCity } from '../ground/city';
+import { handCity } from './where';
 
 /** a point of the way every so many metres */
 const EVERY = 5;
@@ -44,6 +46,8 @@ export class Ways {
       }
       return out;
     };
+    const hand = handCity();
+    if (hand) { this.byHand(hand, dot, join, line); return; }
     for (const d of PLAN.districts) {
       const all: number[] = [];
       for (const s of d.streets) { const l = line(s.path, s.id, BROKEN.includes(s.id) ? 6 : 1); first.set(s.id, l); all.push(...l); }
@@ -66,6 +70,20 @@ export class Ways {
         if (list?.length) join(list.reduce((a, b) => (dist(this.dots[b], this.dots[k]) < dist(this.dots[a], this.dots[k]) ? b : a)), k);
       };
       end(l.a, own[0]); end(l.b, own[own.length - 1]);
+    }
+  }
+
+  /** the roads of a hand-built city: joined where they come within 4 m, at their ends within 8 m, and through any court they touch */
+  private byHand(city: HandCity, dot: (p: Vec3, on: string) => number, join: (a: number, b: number) => void, line: (path: readonly Vec3[], on: string, k: number) => number[]): void {
+    const roads = city.roads.map((r) => line(r.path, r.id, 1)), flat = (a: Dot, b: Dot): number => (Math.abs(a.y - b.y) < 2 ? Math.hypot(a.x - b.x, a.z - b.z) : Infinity);
+    roads.forEach((a, i) => roads.slice(i + 1).forEach((b) => {
+      for (const p of a) for (const q of b) if (flat(this.dots[p], this.dots[q]) < 4) join(p, q);
+      for (const p of [a[0], a[a.length - 1]]) { const q = b.reduce((m, k) => (flat(this.dots[p], this.dots[k]) < flat(this.dots[p], this.dots[m]) ? k : m)); const d = flat(this.dots[p], this.dots[q]); if (d >= 4 && d < 8) join(p, q); }
+      for (const p of [b[0], b[b.length - 1]]) { const q = a.reduce((m, k) => (flat(this.dots[p], this.dots[k]) < flat(this.dots[p], this.dots[m]) ? k : m)); const d = flat(this.dots[p], this.dots[q]); if (d >= 4 && d < 8) join(p, q); }
+    }));
+    for (const c of city.courts) {
+      const m = dot([c.poly.reduce((a, v) => a + v[0], 0) / c.poly.length, c.y, c.poly.reduce((a, v) => a + v[1], 0) / c.poly.length], c.id);
+      for (const road of roads) for (const k of road) { const q = this.dots[k]; if (Math.abs(q.y - c.y) < 1.5 && polyDist(c.poly, q.x, q.z) < 1.5) join(k, m); }
     }
   }
 

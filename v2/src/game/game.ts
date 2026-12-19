@@ -14,6 +14,7 @@ import { Rescue } from '../core/rescue';
 import type { Rides } from '../core/rides';
 import { cellOf } from '../core/space';
 import { CityNav } from '../foes/city-nav';
+import type { Nav } from '../foes/nav';
 import { M } from '../metrics';
 import { QuestLog, type Facts, type QuestEvent } from '../quests/log';
 import { MAIN } from '../quests/main';
@@ -28,7 +29,7 @@ import { EDGE, Progress, type Grown } from './progress';
 import { freshSave, type GameSave } from './state';
 import { Ways } from './way';
 import { buy, LINING, SELLERS, WARES, type WareId } from './shop';
-import { groundOf, known, nameOf, pointOf } from './where';
+import { groundOf, handCity, known, nameOf, pointOf } from './where';
 
 export type GameEvent =
   | QuestEvent
@@ -60,12 +61,12 @@ const QUIET: FightControls = { move: { x: 0, y: 0 }, isHeld: () => false, heldFo
 /** where the blade is honed */
 export const STALL = 'west-market:smith';
 
-export interface GameSetup { place: Place; hero: Mover; rides: Rides; cols: Columns; save?: GameSave; seed?: number | string }
+export interface GameSetup { place: Place; hero: Mover; rides: Rides; /** the old plan's floor map, or the way-finder of the hand-built city */ cols: Columns | Nav; save?: GameSave; seed?: number | string }
 
 export class Game {
   readonly fight: Fight;
   readonly dens: CityDens;
-  readonly nav: CityNav;
+  readonly nav: Nav;
   readonly log: QuestLog;
   readonly progress: Progress;
   readonly rescue: Rescue;
@@ -116,16 +117,17 @@ export class Game {
   constructor(s: GameSetup) {
     this.rides = s.rides; this.hero = s.hero; this.place = s.place;
     this.save = s.save ?? freshSave();
-    this.nav = CityNav.all(s.cols);
+    const cols = 'plan' in s.cols ? s.cols : null;
+    this.nav = cols ? CityNav.all(cols) : (s.cols as Nav);
     this.progress = new Progress(this.save.progress);
-    this.log = new QuestLog([...MAIN, ...SIDES], this.save.quests);
+    this.log = new QuestLog([...MAIN, ...SIDES].filter((q) => handCity()?.places.some((p) => p.id === q.district) ?? true), this.save.quests);
     this.camps = [{ ...this.save.spot, at: { ...this.save.spot.at } }];
     this.street = this.save.spot.on;
     this.rescue = new Rescue(s.hero, () => this.camps[this.camps.length - 1].at);
     const { phys } = s.place, ready = (p: Vec): boolean => phys.hasCell(cellOf(p.x, p.y, p.z)) && phys.hasCell(cellOf(p.x, Math.max(0, p.y - 2), p.z));
     this.fight = new Fight({ place: s.place, hero: s.hero, nav: this.nav, level: this.progress.save.level, tier: this.tier(), seed: s.seed ?? 'city', ready, moved: () => this.moved() });
     this.fight.fighter.grow(this.progress.save.level, this.tier(), this.progress.save.lining * LINING);
-    this.dens = new CityDens(this.fight, s.cols);
+    this.dens = new CityDens(this.fight, cols, this.nav);
     this.folk = new Folk(this.log, this.nav);
     this.fight.on((e) => this.fought(e));
     this.log.on((e) => this.quested(e));
@@ -202,7 +204,7 @@ export class Game {
   private walked(): void {
     const h = this.hero.pos;
     if (!this.hero.grounded || this.rides.carrying) return;
-    const on = this.where.at(h.x, h.y + 0.6, h.z).on;
+    const hand = handCity(), on = hand ? hand.streetAt(h) : this.where.at(h.x, h.y + 0.6, h.z).on;
     if (!on || !known(on)) return;
     this.street = on;
     const safe = this.rescue.lastSafe;
@@ -262,7 +264,7 @@ export class Game {
   /** "Get me out of here": the middle of the last named street, or its far end when that is where they stand */
   getOut(): boolean {
     if (!this.mayLeave) return false;
-    const h = this.hero.pos, street = PLAN.districts.flatMap((d) => d.streets).find((s) => s.id === this.street), from = { ...h };
+    const h = this.hero.pos, street = (handCity()?.roads ?? PLAN.districts.flatMap((d) => d.streets)).find((s) => s.id === this.street), from = { ...h };
     const spots = street ? [0.5, 0.15, 0.85].map((t) => `${street.id}@${t}`) : [this.street];
     const to = spots.map((s) => this.at(s)).find((p) => Math.hypot(p.x - h.x, p.y - h.y, p.z - h.z) > 8) ?? this.at(spots[0]);
     this.shut();
@@ -288,7 +290,7 @@ export class Game {
         this.prompt ??= { text: g.verb, hold: g.do === 'use' ? g.hold ?? 0 : 0, held: 0, act: () => { if (g.do === 'use' && g.read) this.say(g.read, 6); this.log.used(quest, step); } };
       }
     }
-    if (here(this.at(STALL), USE)) this.prompt ??= { text: 'See what the smith has', hold: 0, held: 0, act: () => this.trade(null, 'The smith', ['edge']) };
+    if (known(STALL) && here(this.at(STALL), USE)) this.prompt ??= { text: 'See what the smith has', hold: 0, held: 0, act: () => this.trade(null, 'The smith', ['edge']) };
     // (nothing to say while they learn the hook: the one thing on the screen is the hook)
     if (!this.prompt && this.log.tracked()?.step.goal.do !== 'hook') for (const b of this.folk.bodies) if (here(b.pos, TALK - 0.5)) {
       const say = b.person.chat.find((k) => !k.flag || this.log.flag(k.flag))?.say;
