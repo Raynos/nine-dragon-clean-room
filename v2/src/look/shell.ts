@@ -11,15 +11,16 @@ type N = any;
 
 export interface Shell {
   material: THREE.MeshStandardNodeMaterial;
-  /** x0, z0, x1, z1: a landmark's grey block inside this rectangle is not drawn (a set piece stands there) */
+  /** x0, z0, x1, z1 and, in hideY, from and to: the grey block inside this box is not drawn (a set piece stands there) */
   hide: N;
+  hideY: N;
   /** how bright lit windows are */
   windows: N;
 }
 
 export function makeShellMaterial(ctx: LookCtx): Shell {
   const m = new THREE.MeshStandardNodeMaterial();
-  const hide = uniform(new THREE.Vector4(1e6, 1e6, 1e6, 1e6)), windows = uniform(1.5);
+  const hide = uniform(new THREE.Vector4(1e6, 1e6, 1e6, 1e6)), hideY = uniform(new THREE.Vector2(0, 0)), windows = uniform(1.5);
   const tint: N = attribute('tint', 'vec4'), p: N = positionWorld, ng: N = normalWorldGeometry, n: N = abs(ng);
   const tone = tint.w.mul(255);
   const is = (t: (typeof TONES)[number]): N => float(1).sub(step(0.5, abs(tone.sub(TONES.indexOf(t)))));
@@ -61,7 +62,7 @@ export function makeShellMaterial(ctx: LookCtx): Shell {
   m.roughnessNode = mix(float(0.9), slab.mul(0.3).add(0.05), flat);
   m.metalnessNode = float(0);
   const inHide = step(hide.x, p.x).mul(step(p.x, hide.z)).mul(step(hide.y, p.z)).mul(step(p.z, hide.w));
-  m.opacityNode = float(1).sub(is('landmark').mul(inHide));
+  m.opacityNode = float(1).sub(inHide.mul(step(hideY.x, p.y)).mul(step(p.y, hideY.y)));
   m.alphaTest = 0.5;
-  return { material: m, hide, windows };
+  return { material: m, hide, hideY, windows };
 }

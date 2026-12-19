@@ -125,7 +125,8 @@ export class KitChunk {
     const def = this.kit.defs.get(name);
     if (!def) throw new Error(`look kit: no module "${name}"`);
     const nv = def.variants ?? 1;
-    const variant = o?.variant ?? Math.min(nv - 1, Math.floor(((seed * 7.31) % 1) * nv));
+    // far off, one variant stands for all: fewer parts, so fewer draws
+    const variant = o?.lod ? 0 : o?.variant ?? Math.min(nv - 1, Math.floor(((seed * 7.31) % 1) * nv));
     const parts = this.kit._parts(name, !!o?.lod, variant);
     const t = o?.tint;
     this.kit.counts.set(name, (this.kit.counts.get(name) ?? 0) + 1);
