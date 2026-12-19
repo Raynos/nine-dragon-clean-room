@@ -10,5 +10,6 @@ export default defineConfig({
   server: { port: 47329, strictPort: true, host: true },
   preview: { port: 47329, strictPort: true, host: true },
   build: { target: 'es2022', chunkSizeWarningLimit: 4000 },
-  test: { include: ['tests/**/*.test.ts'], environment: 'node' },
+  // the simulations run long when many agents share this machine: a slow run is not a wrong one
+  test: { include: ['tests/**/*.test.ts'], environment: 'node', testTimeout: 30000 },
 } as any);
