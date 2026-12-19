@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nine Dragon City progress</title>
+<meta name="claude:search" content="A build diary with progress photos for Nine Dragon City, a hyper-vertical cyberpunk browser game being rebuilt. It shows the painted target beside what the engine draws today, dated photos and videos with the newest first, a decision board where the owner picks A, B or C and leaves a note, and what is done, being built and next. Deep cinnabar red with pale jade.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#4b120d;--deep:#360b08;--ink:#f7ece2;--soft:#e0bfb1;--jade:#d5f0e3;--line:#7d2f26}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+img{display:block;width:100%;height:auto}
+h1,h2,h3{margin:0;line-height:1.05;font-weight:800;font-stretch:112%;text-wrap:balance}
+h1{font-size:clamp(32px,5.4vw,52px)}
+h1 span{font-family:"Noto Serif TC",serif;font-weight:700}
+h2{font-size:clamp(25px,3.4vw,36px);margin-bottom:18px}
+h3{font-size:20px;margin-bottom:6px}
+p{margin:0;max-width:66ch}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(28px,4.5vw,56px) max(16px,4vw)}
+.deep{background:var(--deep)}
+.top{padding-bottom:clamp(20px,3vw,32px)}
+.top p{margin-top:12px;font-size:18px;color:var(--soft)}
+figure{margin:0}
+figcaption{padding-top:10px;color:var(--soft)}
+figcaption b{color:var(--ink)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:var(--deep)}
+.duo figcaption{padding:12px max(16px,2vw) 16px}
+.entry{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(16px,3vw,40px);align-items:start;padding:28px 0;border-top:1px solid var(--line)}
+.entry:last-child{padding-bottom:0}
+.entry time{display:block;color:var(--jade);font-weight:700;margin-bottom:8px}
+.entry.tall .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;padding:13px 0;border-top:1px solid var(--line)}
+.steps b{font-weight:700}
+.steps .now b{color:var(--jade)}
+.steps .next{color:var(--soft)}
+ul.plain{margin:0;padding-left:20px}
+ul.plain li{margin-bottom:8px;max-width:66ch}
+a{color:var(--jade)}
+.ask{padding:26px 0;border-top:1px solid var(--line)}
+.ask:last-child{padding-bottom:0}
+.ask>p{color:var(--soft);margin-bottom:14px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opts button{font:inherit;color:var(--ink);text-align:start;background:var(--deep);border:2px solid var(--line);border-radius:6px;padding:14px;min-height:44px;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start}
+.opts button:hover{border-color:var(--soft)}
+.opts button:focus-visible,textarea:focus-visible{outline:3px solid var(--jade);outline-offset:2px}
+.opts button[aria-pressed=true]{background:var(--jade);color:#1d1210;border-color:var(--jade)}
+.opts button:disabled{cursor:default}
+.opts b{display:block;font-size:17px}
+.opts span{display:block;margin-top:4px}
+.opts img{border-radius:3px;margin-bottom:10px}
+.ask label{display:block;margin-top:12px;color:var(--soft)}
+textarea{display:block;width:100%;margin-top:4px;font:16px/1.4 Archivo,system-ui,sans-serif;color:var(--ink);background:var(--deep);border:1px solid var(--line);border-radius:6px;padding:10px;min-height:48px;resize:vertical}
+.state{min-height:24px;color:var(--jade);margin-top:6px}
+video{display:block;width:100%;height:auto;background:#000}
+@media(max-width:700px){.opts{grid-template-columns:minmax(0,1fr)}.duo,.entry{grid-template-columns:minmax(0,1fr)}.steps li{grid-template-columns:84px minmax(0,1fr);gap:12px}}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <h1>Nine Dragon City <span lang="zh-Hant">九龍城</span> progress</h1>
+  <p>The target is approved, the phone test passed, and the first real graphics are being made. Newest photos come first, and your picks are below them. Updated 18 December 2026.</p>
+</header>
+
+<section class="duo" aria-label="Target beside today">
+  <figure><img src="m/arrival-square-d.jpg" alt="Painted target: the arrival square in the rain, with a temple, food stalls, a bounty wall and the lit Spire above"><figcaption><b>The target.</b> The arrival square, painted as a mockup. This is a goal, not a screenshot.</figcaption></figure>
+  <figure><img src="p/2026-12-18-spike-desktop.jpg" alt="Engine today: a plain canyon street with blocky glowing signs, rain and a wet floor"><figcaption><b>The engine today.</b> A speed test with placeholder walls and signs. No graphics work has landed yet.</figcaption></figure>
+</section>
+
+<section class="wrap" id="photos">
+  <h2>Photos and videos</h2>
+  <div id="log"></div>
+</section>
+
+<section class="wrap" id="picks">
+  <h2>Your picks</h2>
+  <p id="askintro">None of these hold up the build. Each is being built with the marked option until you choose.</p>
+  <p class="state" id="dbstate" role="status" style="margin-bottom:20px">Loading your saved picks…</p>
+  <div id="asks"></div>
+  <h3 style="margin:28px 0 10px">Decided</h3>
+  <ul class="steps" id="decided"></ul>
+</section>
+
+<section class="deep"><div class="wrap" id="build">
+  <h2>The first slice: levels 1 to 6</h2>
+  <ul class="steps" id="steps"></ul>
+</div></section>
+
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Newest first. shots: [file, alt]; tall: true for phone-shaped photos.
+const log=[
+ {when:'18 December',title:'The hero can run, jump, glide and hook',text:'A plain grey test course, with a capsule standing in for the Courier. Green blocks are just within reach and red ones just out of it. It showed that a sprinting double jump clears 15 metres, so the gaps in the city now start at 18.',shots:[['p/2026-12-18-course.jpg','Grey test course with ramps, labelled gaps, and a blue capsule as the hero']]},
+ {when:'18 December',title:'The test street holds 60 fps on the iPhone',text:'WebGPU ran at 60 frames a second, twice the 30 the phone needs. The older WebGL2 path ran at 35, so it stays as a backup. The real city will be much heavier than this street.',shots:[['p/2026-12-18-spike-phone.jpg','The test street in portrait, looking up between tall walls in the rain']],tall:true}
+];
+const steps=[
+ ['Done','The design: zone brief, 24 districts, story and plan'],
+ ['Done','Speed test on the iPhone'],
+ ['Building','The city\'s look: materials, signs, rain and light, on a corner of the arrival square'],
+ ['Building','The Courier: body, coat, hat, face and movement, all made in code'],
+ ['Done','Movement, camera and the hook that picks its own anchor'],
+ ['Building','Thumb controls for the phone, lifts and the monorail'],
+ ['Building','The exact 3D plan of all 24 districts'],
+ ['Building','Voices: a local speech model and the first test clips'],
+ ['Next','The whole city in grey, with a test that you can always climb back out'],
+ ['Next','The arrival square, finished and playable'],
+ ['Next','Through-Tower Station, West Market, Eighteen Steps, Taiping Ward and Dragon Vein']
+];
+// Open decisions. Keep each id forever: saved picks are keyed by it. use: the option built meanwhile.
+const asks=[
+];
+// Answered. Newest first.
+const decided=[
+ ['Lift home','Broken after the old fort until you have climbed out once.'],
+ ['The 9:40','A ride you keep. Once fixed, it runs for good.'],
+ ['Chief Engineer Ma','You choose whether to spare her, so there are two endings.']
+];
+document.getElementById('log').innerHTML=log.map(e=>`<article class="entry${e.tall?' tall':''}"><div><time>${esc(e.when)}</time><h3>${esc(e.title)}</h3><p>${esc(e.text)}</p></div><div class="shots">${e.shots.map(([f,a])=>/\.mp4$/.test(f)?`<video controls muted loop playsinline preload="metadata" src="${esc(f)}" aria-label="${esc(a)}"></video>`:`<img loading="lazy" src="${esc(f)}" alt="${esc(a)}">`).join('')}</div></article>`).join('');
+document.getElementById('steps').innerHTML=steps.map(([s,t])=>`<li class="${s==='Building'?'now':s==='Next'?'next':''}"><b>${esc(s)}</b><span>${esc(t)}</span></li>`).join('');
+document.getElementById('asks').innerHTML=asks.map(a=>`<article class="ask" data-id="${esc(a.id)}"><h3>${esc(a.q)}</h3><p>${esc(a.why)}</p><div class="opts">${a.opts.map(([k,t,d,img])=>`<button type="button" data-k="${k}" aria-pressed="false" disabled>${img?`<img loading="lazy" src="${esc(img)}" alt="">`:''}<b>${k}. ${esc(t)}${k===a.use?' (building this)':''}</b><span>${esc(d)}</span></button>`).join('')}</div><label>Note<textarea id="note-${esc(a.id)}" rows="1" disabled></textarea></label><p class="state" role="status"></p></article>`).join('');
+
+document.getElementById('decided').innerHTML=decided.map(([s,t])=>`<li><b>${esc(s)}</b><span>${esc(t)}</span></li>`).join('');
+const top=document.getElementById('dbstate');
+if(!asks.length){document.getElementById('askintro').textContent='Nothing is waiting on you right now. The first choices about the look come with the first real photos.';top.hidden=true}
+const cur={},busy={},again={},timers={};
+const row=id=>document.querySelector(`.ask[data-id="${id}"]`);
+const paint=id=>{const el=row(id),d=cur[id]||{};el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===d.pick)));const t=el.querySelector('textarea');if(document.activeElement!==t&&!timers[id])t.value=d.note||''};
+(async()=>{
+ let db=null;
+ try{db=await window.claude?.use?.('db')}catch{}
+ if(!db){top.textContent='Picks can\u2019t be saved in this view. Tell Claude in chat instead, for example "9:40: B".';return}
+ const say=(id,t)=>{row(id).querySelector('.state').textContent=t};
+ const save=async id=>{
+  if(busy[id]){again[id]=true;return}
+  busy[id]=true;say(id,'Saving…');
+  try{const d=cur[id]||{};await db.doc('picks/'+id).set({pick:d.pick||'',note:d.note||'',at:new Date().toISOString()});say(id,'Saved')}
+  catch{say(id,'Not saved. Try again, or tell Claude in chat.')}
+  busy[id]=false;
+  if(again[id]){again[id]=false;save(id)}
+ };
+ const slow=setTimeout(()=>{top.textContent='Your saved picks are slow to load. Check your connection.'},10000);
+ let ready=false;
+ db.collection('picks').onSnapshot(snap=>{
+  clearTimeout(slow);
+  for(const d of snap.docs){if(row(d.id)&&!busy[d.id]&&!timers[d.id]){const v=d.data();cur[d.id]={pick:String(v.pick||''),note:String(v.note||'')}}}
+  asks.forEach(a=>paint(a.id));
+  if(!ready&&!snap.metadata?.fromCache){ready=true;top.textContent='Picks save as you tap. Claude reads them before each step.';document.querySelectorAll('.ask button,.ask textarea').forEach(e=>{e.disabled=false})}
+ },()=>{clearTimeout(slow);top.textContent='Could not load your picks. Tell Claude in chat instead.'});
+ asks.forEach(a=>{
+  const el=row(a.id);
+  el.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const was=cur[a.id]||{};cur[a.id]={...was,pick:was.pick===b.dataset.k?'':b.dataset.k};paint(a.id);save(a.id)}));
+  el.querySelector('textarea').addEventListener('input',e=>{cur[a.id]={...(cur[a.id]||{}),note:e.target.value};clearTimeout(timers[a.id]);timers[a.id]=setTimeout(()=>{timers[a.id]=0;save(a.id)},500)});
+ });
+})();
+}
+</script>
+</body>
+</html>
