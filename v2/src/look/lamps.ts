@@ -28,8 +28,11 @@ type N = any;
 
 export class LampField {
   readonly lamps: Lamp[] = [];
-  readonly min: THREE.Vector3;
-  readonly max: THREE.Vector3;
+  /** the field's box. It is a window: `move` slides it, in whole cells, to follow whoever walks. */
+  min: THREE.Vector3;
+  max: THREE.Vector3;
+  /** `min`, for the shaders */
+  readonly origin = uniform(new THREE.Vector3());
   readonly cell: number;
   readonly nx: number; readonly ny: number; readonly nz: number;
   /** occupancy at half the cell size */
@@ -81,6 +84,7 @@ export class LampField {
 
   constructor(min: THREE.Vector3, max: THREE.Vector3, cell = 1) {
     this.min = min.clone(); this.max = max.clone(); this.cell = cell;
+    (this.origin.value as THREE.Vector3).copy(min);
     this.nx = Math.ceil((max.x - min.x) / cell);
     this.ny = Math.ceil((max.y - min.y) / cell);
     this.nz = Math.ceil((max.z - min.z) / cell);
@@ -119,6 +123,10 @@ export class LampField {
     this.boxes = this.boxes.filter(x => x.owner !== owner);
     if (this.boxes.length === before) return;
     // solids overlap, so the grid is drawn again from what is left
+    this.redraw();
+  }
+
+  private redraw(): void {
     this.occ.fill(0);
     const keep = this.boxes, was = this.owner;
     this.boxes = []; this.owner = null;
@@ -126,10 +134,51 @@ export class LampField {
     this.owner = was;
   }
 
+  /**
+   * Slide the window so its low corner is at `to` (rounded to whole cells). What stays inside is kept as it
+   * was; the slabs that come in are baked from the lamps there now. False when it did not need to move.
+   */
+  move(to: THREE.Vector3): boolean {
+    const c = this.cell, { nx, ny, nz } = this;
+    const sx = Math.round((to.x - this.min.x) / c), sy = Math.round((to.y - this.min.y) / c), sz = Math.round((to.z - this.min.z) / c);
+    if (!sx && !sy && !sz) return false;
+    if (!this.acc) { this.acc = new Float32Array(nx * ny * nz * 3); this.dir = new Float32Array(nx * ny * nz * 4); }
+    const slide = (a: Float32Array | Uint16Array, ch: number) => {
+      const was = a.slice(), x0 = Math.max(0, -sx), x1 = Math.min(nx, nx - sx);
+      a.fill(0);
+      if (x1 <= x0) return;
+      for (let k = 0; k < nz; k++) {
+        const ks = k + sz;
+        if (ks < 0 || ks >= nz) continue;
+        for (let j = 0; j < ny; j++) {
+          const js = j + sy;
+          if (js < 0 || js >= ny) continue;
+          const from = ((ks * ny + js) * nx + x0 + sx) * ch;
+          a.set(was.subarray(from, from + (x1 - x0) * ch), ((k * ny + j) * nx + x0) * ch);
+        }
+      }
+    };
+    slide(this.acc, 3); slide(this.dir!, 4);
+    slide(this.texture.image.data as Uint16Array, 4); slide(this.dirTexture.image.data as Uint16Array, 4);
+    this.min.x += sx * c; this.min.y += sy * c; this.min.z += sz * c;
+    this.max.x += sx * c; this.max.y += sy * c; this.max.z += sz * c;
+    (this.origin.value as THREE.Vector3).copy(this.min);
+    this.redraw();
+    const { min, max } = this, e = 0.01;
+    if (Math.abs(sx) >= nx || Math.abs(sy) >= ny || Math.abs(sz) >= nz) { this.bake(); return true; }
+    const slab = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number) => this.bake(new THREE.Box3(new THREE.Vector3(x0 + e, y0 + e, z0 + e), new THREE.Vector3(x1 - e, y1 - e, z1 - e)));
+    if (sx > 0) slab(max.x - sx * c, min.y, min.z, max.x, max.y, max.z); else if (sx < 0) slab(min.x, min.y, min.z, min.x - sx * c, max.y, max.z);
+    if (sy > 0) slab(min.x, max.y - sy * c, min.z, max.x, max.y, max.z); else if (sy < 0) slab(min.x, min.y, min.z, max.x, min.y - sy * c, max.z);
+    if (sz > 0) slab(min.x, min.y, max.z - sz * c, max.x, max.y, max.z); else if (sz < 0) slab(min.x, min.y, min.z, max.x, max.y, min.z - sz * c);
+    this.texture.needsUpdate = true; this.dirTexture.needsUpdate = true;
+    return true;
+  }
+
   /** A solid the bake treats as a wall. Thin things still fill one half-cell. */
   occlude(x0: number, y0: number, z0: number, x1: number, y1: number, z1: number): void {
     const h = this.cell / 2;
     if (this.owner !== null) this.boxes.push({ b: [x0, y0, z0, x1, y1, z1], owner: this.owner });
+    if (Math.max(x0, x1) <= this.min.x || Math.min(x0, x1) >= this.max.x || Math.max(y0, y1) <= this.min.y || Math.min(y0, y1) >= this.max.y || Math.max(z0, z1) <= this.min.z || Math.min(z0, z1) >= this.max.z) return;
     const i0 = Math.max(0, Math.floor((Math.min(x0, x1) - this.min.x) / h)), i1 = Math.min(this.ox - 1, Math.ceil((Math.max(x0, x1) - this.min.x) / h) - 1);
     const j0 = Math.max(0, Math.floor((Math.min(y0, y1) - this.min.y) / h)), j1 = Math.min(this.oy - 1, Math.ceil((Math.max(y0, y1) - this.min.y) / h) - 1);
     const k0 = Math.max(0, Math.floor((Math.min(z0, z1) - this.min.z) / h)), k1 = Math.min(this.oz - 1, Math.ceil((Math.max(z0, z1) - this.min.z) / h) - 1);
@@ -223,7 +272,7 @@ export class LampField {
   /** TSL: irradiance at a world point, zero outside the field. */
   at(p: N): N {
     const size = vec3(this.max.x - this.min.x, this.max.y - this.min.y, this.max.z - this.min.z);
-    const u = p.sub(vec3(this.min.x, this.min.y, this.min.z)).div(size);
+    const u = p.sub(this.origin).div(size);
     const edge = float(2 * this.cell);
     const d = u.min(u.oneMinus()).mul(size); // metres inside the box
     const inside = smoothstep(0, edge, d.x).mul(smoothstep(0, edge, d.y)).mul(smoothstep(0, edge, d.z));
@@ -232,7 +281,7 @@ export class LampField {
 
   private uvw(p: N): N {
     const size = vec3(this.max.x - this.min.x, this.max.y - this.min.y, this.max.z - this.min.z);
-    return p.sub(vec3(this.min.x, this.min.y, this.min.z)).div(size);
+    return p.sub(this.origin).div(size);
   }
 
   /** TSL: openness at a point, 0 in a tight corner to 1 in the open; 1 outside the field. */

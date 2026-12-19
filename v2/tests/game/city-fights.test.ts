@@ -68,14 +68,16 @@ describe('the foes\' ground', () => {
 });
 
 describe('the dens', () => {
-  it('stand at places the plan has, in Districts whose foes they are, and none in the square', () => {
+  it('stand at places the plan has, in Districts whose foes they are, and only the first lesson in the square', () => {
     for (const d of DENS) {
       expect(known(d.at), d.at).toBe(true);
       const district = DISTRICTS.find((x) => x.id === districtOf(d.at))!;
       expect(d.level, d.id).toBeGreaterThanOrEqual(district.level[0]); expect(d.level, d.id).toBeLessThanOrEqual(district.level[1]);
       for (const k of [...d.foes, ...(d.perches ?? [])]) expect(district.kinds, `${d.id} ${k}`).toContain(k);
     }
-    for (const d of WILD) expect(DENS.filter((x) => districtOf(x.at) === d.id).length, d.id).toBeGreaterThan(2);
+    const square = DENS.filter((x) => districtOf(x.at) === 'dragon-gate-square');
+    expect(square.map((x) => [x.foes.length, x.quest])).toEqual([[2, true]]);
+    for (const d of WILD) if (d.id !== 'dragon-gate-square') expect(DENS.filter((x) => districtOf(x.at) === d.id).length, d.id).toBeGreaterThan(2);
   });
   it('settle on firm ground of their own, apart, with a perch that sees and a friend to call', () => {
     const rows: string[] = [];
@@ -112,7 +114,7 @@ describe('where people stand', () => {
 describe('a fight in the street', () => {
   it('is won by an ordinary player, and nobody in it leaves their own ground', async () => {
     let won = 0;
-    for (const [at, level] of [['through-tower-station/tower-yard', 1], ['west-market/engine-shed', 2], ['eighteen-steps/mid-landing', 3], ['taiping-ward/noodle-court', 4], ['dragon-vein/trunk-street@0.33', 5]] as const) {
+    for (const [at, level] of [['through-tower-station:toll-yard', 1], ['west-market:old-works', 2], ['eighteen-steps:heart', 3], ['taiping-ward:heart', 4], ['dragon-vein:main-street', 5]] as const) {
       const r = await play(at, level), bot = r.play(undefined, at), id = at.replace('@', ':');
       bot.goal = groundOf(at, all);
       const nav = r.dens.nav(districtOf(at));
@@ -128,10 +130,10 @@ describe('a fight in the street', () => {
     expect(won).toBeGreaterThanOrEqual(4);
   }, 120000);
 
-  it.each([['up out of their reach', 'through-tower-station/platform'], ['into the next District', 'dragon-gate-square/rim-row@0.95']])('ends when the hero gets away %s: the foes go home, whole', async (_, to) => {
-    const r = await play('through-tower-station/tower-yard', 1);
+  it.each([['up out of their reach', 'through-tower-station:platform'], ['into the next District', 'dragon-gate-square:upper-street']])('ends when the hero gets away %s: the foes go home, whole', async (_, to) => {
+    const r = await play('through-tower-station:toll-yard', 1);
     r.run(0.5);
-    const foes = [...r.fight.dens.of('through-tower-station/tower-yard')], nav = r.dens.nav('through-tower-station');
+    const foes = [...r.fight.dens.of('through-tower-station:toll-yard')], nav = r.dens.nav('through-tower-station');
     expect(foes.length).toBe(3);
     foes.forEach((f) => { f.wake(); f.hp *= 0.5; });
     const there = groundOf(to, all);
@@ -145,17 +147,17 @@ describe('a fight in the street', () => {
   });
 
   it('sleeps with its cells and wakes with them', async () => {
-    const r = await play('west-market/engine-shed', 2);
+    const r = await play('west-market:old-works', 2);
     r.run(0.5);
-    expect(r.fight.dens.of('west-market/engine-shed').length).toBe(4);
-    const away = groundOf('eighteen-steps/south-road', all);
+    expect(r.fight.dens.of('west-market:old-works').length).toBe(4);
+    const away = groundOf('eighteen-steps:road-out', all);
     r.hero.teleport(away); r.t.near(away);
     r.run(0.5);
-    expect(r.fight.dens.of('west-market/engine-shed').length).toBe(0);
-    const back = groundOf('west-market/engine-shed', all);
+    expect(r.fight.dens.of('west-market:old-works').length).toBe(0);
+    const back = groundOf('west-market:old-works', all);
     r.hero.teleport(back); r.t.near(back);
     r.run(0.5);
-    expect(r.fight.dens.of('west-market/engine-shed').length).toBe(4);
+    expect(r.fight.dens.of('west-market:old-works').length).toBe(4);
     expect(FOES.spawnFrom).toBeLessThan(M.streamKeep);
   });
 

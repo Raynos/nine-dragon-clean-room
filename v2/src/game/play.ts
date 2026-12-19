@@ -1,7 +1,8 @@
 // The game on the page: what world/page.ts calls when ?city=1 is played and not only walked. It owns the Game and
 // everything of it that is seen and heard; the page keeps the loop, the streaming and the city's look.
-//   ?city=1                       a fresh start, always
-//   ?city=1&quest=<quest id>      a TEST start at that quest, at its level; it says so on the screen
+//   ?city=1                       the game: where they left off, or from its beginning
+//   ?city=1&new=1                 a fresh start: the game that was kept is forgotten
+//   ?city=1&quest=<quest id>      a TEST start at that quest, at its level; it says so on the screen. It keeps nothing
 //   ?city=1&bot=1                 somebody who has never played holds the pad (stranger.ts)
 //   ?city=1&walk=1 (or ?at=...)   the empty city to walk in, as before
 import * as THREE from 'three/webgpu';
@@ -9,7 +10,7 @@ import type { SpringCamera } from '../actors/camera';
 import type { Mover } from '../actors/mover';
 import type { PageSound } from '../audio/page';
 import { linesAhead } from '../audio/voices/ahead';
-import type { LineId } from '../audio/voices/lines';
+import { LINES, type LineId } from '../audio/voices/lines';
 import { PLAN } from '../city/plan';
 import { AimHelp } from '../combat/aim';
 import { Framing } from '../combat/framing';
@@ -23,56 +24,89 @@ import type { Place } from '../core/place';
 import type { Rides } from '../core/rides';
 import { angDiff, damp } from '../core/rng';
 import { CityNav } from '../foes/city-nav';
+import { create } from '../hero/hero';
+import type { CityDress } from '../look/city';
+import { M } from '../metrics';
+import type { View } from '../render/view';
+import type { SceneLens } from '../scene/player';
+import type { Speaking } from '../audio/speech';
 import type { ThumbKit } from '../ui/touch';
 import type { Columns } from '../world/columns';
-import { City } from '../world/generate';
+import { Ahead } from '../world/ahead';
+import { groundOfCity } from '../world/generate';
+import { CourierBody } from './courier';
 import { Game } from './game';
 import { Hints } from './hints';
 import { GameHud } from './hud';
-import { FolkView } from './show';
+import { Keeper, settleIn } from './save';
+import { CityScenes } from './scenes';
+import { FolkView, GrowView } from './show';
 import { Stranger } from './stranger';
 import { START, testSave, type GameSave } from './state';
-import { groundOf } from './where';
+import { districtOf, groundOf } from './where';
 
 const near = (a: Vec, b: Vec): boolean => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z) < 40;
 /** is this page the game, or only the city? */
 export const played = (q: URLSearchParams): boolean => !['still', 'walk', 'at'].some((k) => q.has(k));
 
 /** what is known before the world is there: the ground, and where on it this game begins */
-export interface Begin { cols: Columns; save: GameSave | undefined; spawn: Vec; test: string }
+export interface Begin { cols: Columns; save: GameSave | undefined; spawn: Vec; test: string; /** null: this game is not kept */ keeper: Keeper | null; back: boolean }
 export function begin(q: URLSearchParams): Begin {
-  const cols = new City(PLAN).kit.columns, id = q.get('quest'), test = id ? testSave(id) : null, save = test ?? undefined;
-  const spawn = groundOf(save?.spot.on ?? START, CityNav.all(cols));
+  const cols = groundOfCity(PLAN), id = q.get('quest'), test = id ? testSave(id) : null, nav = CityNav.all(cols);
+  const keeper = id || q.get('bot') === '1' ? null : new Keeper();
+  if (q.get('new') === '1') {
+    keeper?.forget();
+    // (so that coming back to this page goes on with the game, and does not throw it away again)
+    const url = new URL(location.href); url.searchParams.delete('new'); history.replaceState(null, '', url);
+  }
+  const old = keeper?.load() ?? null, save = test ?? old?.save, spawn = old ? settleIn(old, nav) : groundOf(save?.spot.on ?? START, nav);
   if (save) save.spot.at = { ...spawn };
-  return { cols, save, spawn: { ...spawn, y: spawn.y + 0.1 }, test: test ? `Test start: ${id}` : id ? `No such quest: ${id}` : '' };
+  return { cols, save, spawn: { ...spawn, y: spawn.y + 0.1 }, keeper, back: !!old, test: test ? `Test start: ${id}` : id ? `No such quest: ${id}` : '' };
 }
 
-export interface Stage { begin: Begin; scene: THREE.Scene; camera: THREE.PerspectiveCamera; place: Place; hero: Mover; rides: Rides; cam: SpringCamera; input: Input; sound: PageSound; q: URLSearchParams }
+/** what the look dresses: the square for whoever is in it or on the road to it, else where they are */
+export const dressAt = (b: Begin): Vec => { const on = b.save?.spot.on ?? START; return districtOf(on) === districtOf(START) ? groundOf('dragon-gate-square:heart', CityNav.all(b.cols)) : b.spawn; };
+
+export interface Stage { view: View; dress: CityDress | null; phone: boolean; begin: Begin; scene: THREE.Scene; camera: THREE.PerspectiveCamera; place: Place; hero: Mover; rides: Rides; cam: SpringCamera; input: Input; sound: PageSound; q: URLSearchParams }
 
 export class Play {
   readonly game: Game;
   readonly hints: Hints;
   readonly hud: GameHud;
   private readonly framing: Framing;
+  private readonly ahead: Ahead;
   private readonly aim: AimHelp;
   private readonly kit: Kit;
   private readonly fightView: FightView;
   private readonly fightHud: ArenaHud;
   private readonly folk: FolkView;
+  private readonly body: CourierBody;
+  private readonly scenes: CityScenes;
+  private readonly grow: GrowView;
+  private seen: SceneLens | null = null;
   private faced = false;
   private readonly bot: Stranger | null;
 
   constructor(private readonly s: Stage) {
     const { cam, hero, scene, camera, input } = s;
+    this.ahead = new Ahead(s.begin.cols);
     this.game = new Game({ place: s.place, hero, rides: s.rides, cols: s.begin.cols, save: s.begin.save });
     const { fight } = this.game;
     this.framing = new Framing(cam, fight); this.aim = new AimHelp(cam, fight); this.kit = new Kit(fight);
     this.fightView = new FightView(scene, camera, fight, { wet: [] });
     this.fightHud = new ArenaHud(fight, camera, true);
-    this.folk = new FolkView(scene, this.game);
+    // the real Courier, dressed city or grey
+    const { view, dress, phone } = s, body = dress?.body ?? create({}, 1, phone ? 'heroPhone' : 'hero');
+    if (!dress) view.setBody(body.group);
+    this.body = new CourierBody(body, hero, fight);
+    view.onPose = (m, feet) => { dress?.walked(feet, m.grounded); const lens = this.seen!, acted = this.scenes.draw(this.dt, this.k, feet, lens); this.body.draw(this.paused ? 0 : this.dt, feet, acted); };
+    this.scenes = new CityScenes({ game: this.game, scene, place: s.place, hero, cam, rides: s.rides, sound: s.sound, dress, phone });
+    this.grow = new GrowView(scene);
+    this.folk = new FolkView(scene, this.game, (id) => this.scenes.draws(id));
     this.bot = s.q.get('bot') === '1' ? new Stranger(this.game, s.rides) : null;
     this.hints = new Hints(this.game);
     this.hud = new GameHud(this.game, this.hints, camera, input, s.begin.test);
+    this.keep();
     s.sound.fight(fight);
     this.voices();
     fight.on((e) => {
@@ -82,11 +116,31 @@ export class Play {
       if (e.type === 'fire') { cam.shake(e.charged ? 0.25 : 0.08); cam.turn(0, e.charged ? -0.03 : -0.006); }
     });
     this.game.on((e) => {
+      if (e.type === 'coins') this.hud.coin();
       if (e.type === 'out') console.info(`get me out: from ${[e.from.x, e.from.y, e.from.z].map((v) => v.toFixed(1)).join(', ')} to ${e.street}`);
-      if (e.type === 'level') this.game.say(`Level ${e.grown.level}. ${e.grown.weapon ? `You have a new weapon: ${e.grown.weapon}` : 'You hit harder and stand longer'}`, 4);
-      if (e.type === 'quest_done') this.game.say(`Done: ${e.quest.name}`, 3);
+      const { audio } = s.sound;
+      if (e.type === 'level') {
+        this.grow.burst(); cam.shake(0.25); audio.play('level_up');
+        this.hud.banner(`Level ${e.grown.level}`, `Health +${e.grown.health}. Your cuts land harder.${e.grown.weapon ? `<br>New: ${e.grown.weapon}` : ''}`, 4);
+      }
+      if (e.type === 'quest_done') { audio.play('quest_done'); this.hud.banner(e.quest.name, 'Done'); }
+      if (e.type === 'step_done') audio.play('quest_step');
+      if (e.type === 'bought') { audio.play('cash'); this.game.say(`${e.name}: yours`, 2); }
     });
   }
+  private keep(): void {
+    const { keeper, back } = this.s.begin, { game } = this;
+    if (back && game.save.seconds > 20) game.say('Welcome back', 3);
+    if (!keeper) return;
+    const now = (): void => void keeper.keep(game.kept());
+    game.on((e) => { if (e.type === 'step' || e.type === 'quest_done' || e.type === 'level') this.dirty = true; });
+    // a phone tells a page that it is hidden, and often nothing after that
+    document.addEventListener('visibilitychange', () => { if (document.hidden) now(); });
+    addEventListener('pagehide', now);
+    this.hud.again = () => { keeper.forget(true); location.reload(); };
+  }
+  /** something was won since the last write: not kept in the middle of the tick that won it */
+  private dirty = false;
   /** who says it is where it is heard from; what may be said soon is fetched a quest ahead */
   private voices(): void {
     const { game, s: { sound: { teller } } } = this;
@@ -94,16 +148,22 @@ export class Play {
       teller.hush();
       const person = game.folk.bodies.find((b) => b.person.id === w.who), foe = game.fight.foes.find((f) => f.alive && f.awake);
       const here = w.who === 'courier' || w.who === 'ma' && w.through ? null : person && near(person.pos, this.s.hero.pos) ? () => ({ x: person.pos.x, y: person.pos.y + 1.5, z: person.pos.z }) : !person && foe ? () => foe.chest : null;
-      return teller.say(w.id as LineId, here);
+      // (a line the voices do not know yet is read at a reader's pace)
+      return w.id in LINES ? teller.say(w.id as LineId, here) : w.secs;
     };
     game.hush = () => teller.hush();
     const ahead = (): void => {
       const { save, quests } = game.log, first = game.log.tracked()?.quest.id;
       teller.ahead(linesAhead(quests, Object.entries(save.on).map(([id, step]) => ({ id, step })).sort((a, b) => Number(b.id === first) - Number(a.id === first)), save.done));
     };
-    game.on((e) => { if (e.type === 'step') ahead(); if (e.type === 'soon') teller.next(e.lines as LineId[]); });
+    game.on((e) => { if (e.type === 'step') ahead(); if (e.type === 'soon') teller.next(e.lines.filter((l) => l in LINES) as LineId[]); });
     ahead();
   }
+  private dt = 0;
+  private k = 0;
+  /** what the picture is taken through, after everything that moves the play camera */
+  eye(dt: number, aspect: number, k: number): SceneLens { this.dt = dt; this.k = k; return (this.seen = this.scenes.lens(dt, aspect, k)); }
+  speaking(): Speaking[] { return this.scenes.player.speaking(); }
   get paused(): boolean { return this.hud.paused; }
   get fighting(): boolean { return this.game.fight.fighting || this.game.fight.fighter.fp > 0; }
   /** a drag turns the camera less down the sights */
@@ -112,6 +172,7 @@ export class Play {
   /** one tick of everybody. The rides' turn is game.turned */
   tick(): void {
     const { input, cam, hero } = this.s, { game } = this;
+    this.scenes.tick();
     input.rangedMode = game.fight.fighter.drawn === 'ranged';
     game.fight.thumb = input.device !== 'desktop';
     // at the very start, and after a fall, look the way to go
@@ -120,13 +181,17 @@ export class Play {
     // a page may not sound before the first touch: the first words wait for it, but not for ever
     game.held = !this.s.sound.audio.unlocked && game.time < 8 && !navigator.webdriver;
     this.hints.tick();
+    const { keeper } = this.s.begin;
+    if (this.dirty) { this.dirty = false; keeper?.keep(game.kept()); } else keeper?.tick(M.tick, () => game.kept());
   }
   /** before the camera follows the hero: the fight's framing, or whoever is talking */
   frame(dt: number, feet: Vec, aspect: number): void {
     const { cam } = this.s, { game } = this;
+    this.scenes.player.paused = this.paused;
+    this.ahead.run(feet.x, feet.z, 1.5);
     if (!this.paused) this.aim.update(dt);
     this.framing.update(dt, feet, aspect);
-    const who = game.box?.who && game.folk.of(game.box.who).pos;
+    const id = game.box?.who ?? game.shop?.who, who = id && game.folk.of(id).pos;
     if (who) {
       const yaw = Math.atan2(-(who.x - feet.x), -(who.z - feet.z)) + 0.5;
       cam.yaw += angDiff(cam.yaw, yaw) * (1 - Math.exp(-4 * dt));
@@ -142,13 +207,14 @@ export class Play {
   draw(dt: number): void {
     const { cam } = this.s;
     this.fightView.draw(dt, cam);
-    this.folk.draw(cam.eye);
+    this.folk.draw(cam.eye, this.s.hero);
+    this.grow.draw(this.paused ? 0 : dt, this.s.hero.pos);
   }
   /** with the camera where the picture was taken */
   after(dt: number): void {
     const { cam } = this.s;
     this.fightHud.draw(dt, cam);
-    this.hud.draw();
+    this.hud.draw(dt);
   }
   thumbs(): ThumbKit { return this.kit.now(); }
 }

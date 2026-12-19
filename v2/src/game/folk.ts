@@ -12,12 +12,14 @@ import { groundOf } from './where';
 const PACE = 3.6;
 /** somebody who has to be elsewhere and has no way there goes when the hero is this far off (m) */
 const UNSEEN = 28;
+/** ... and does not wait longer than this for the hero to leave the place they are going to (s) */
+const PATIENT = 6;
 
 export interface Body { person: Person; pos: Vec; facing: number; walking: boolean }
 
 export class Folk {
   readonly bodies: Body[];
-  private readonly to = new Map<PersonId, { at: string; way: Way[] | null }>();
+  private readonly to = new Map<PersonId, { at: string; way: Way[] | null; waited?: number }>();
   constructor(private readonly log: QuestLog, private readonly nav: Nav) {
     this.bodies = PEOPLE.map((person) => {
       const at = log.stands(person.id);
@@ -25,6 +27,8 @@ export class Folk {
       return { person, pos: this.spot(person.id, at), facing: 0, walking: false };
     });
   }
+  /** where a scene has them, or left them: theirs until the story sends them on */
+  put(id: PersonId, pos: Vec, facing: number): void { const b = this.of(id), t = this.to.get(id)!; b.pos = { ...pos }; b.facing = facing; t.at = this.log.stands(id); t.way = null; }
   of(id: PersonId): Body { return this.bodies.find((b) => b.person.id === id)!; }
 
   /** their own spot at a place: two people there stand beside each other, not in each other */
@@ -41,7 +45,7 @@ export class Folk {
       const id = b.person.id, at = this.log.stands(id), t = this.to.get(id)!, off = Math.hypot(b.pos.x - h.x, b.pos.y - h.y, b.pos.z - h.z);
       if (t.at !== at) {
         const goal = this.spot(id, at), way = off < UNSEEN ? this.nav.path(b.pos, goal) : null;
-        t.at = at;
+        t.at = at; t.waited = 0;
         t.way = way && pathLength(b.pos, way) < 90 && !way.some((w) => w.drop) ? way : null;
         if (!t.way) t.way = [];
       }
@@ -55,7 +59,7 @@ export class Folk {
         b.walking = true;
       } else {
         // no way there on foot: gone when nobody looks
-        if (t.way) { const goal = this.spot(id, at); if (off > UNSEEN && Math.hypot(goal.x - h.x, goal.y - h.y, goal.z - h.z) > 8) { b.pos = goal; t.way = null; } }
+        if (t.way) { const goal = this.spot(id, at); if (off > UNSEEN && (Math.hypot(goal.x - h.x, goal.y - h.y, goal.z - h.z) > 8 || (t.waited = (t.waited ?? 0) + M.tick) > PATIENT)) { b.pos = goal; t.way = null; } }
         if (off < 9) b.facing += angDiff(b.facing, Math.atan2(h.x - b.pos.x, h.z - b.pos.z)) * 0.08;
       }
     }

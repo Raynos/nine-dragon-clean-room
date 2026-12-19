@@ -170,6 +170,8 @@ export interface CreateOptions {
   /** The body alone, no clothes: the base every person shares. */
   bare?: boolean;
   outfit?: Outfit;
+  /** The face already painted (by `faceTexture` with the same params, seed and tier, in a worker say): create() then paints none. */
+  face?: THREE.Texture;
 }
 
 /**
@@ -207,7 +209,7 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
   hero.uniforms.push(mats.uniforms);
   hero.addSkinned(skin, mats.material, 'skin');
   // the head is its own mesh: it alone carries the face's morph targets and painted map
-  const face = faceTexture(head.marks, p, out.hair, T.faceTex, seed);
+  const face = opts.face ?? faceTexture(head.marks, p, out.hair, T.faceTex, seed);
   const hm = face ? heroMaterial({ face, hair: true }) : mats;
   hm.uniforms.hairBody.value = 1 - 0.45 * head.marks.thin;
   if (face) hero.uniforms.push(hm.uniforms);

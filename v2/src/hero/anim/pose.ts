@@ -21,12 +21,15 @@ export class Limb {
   pitch = 0; yaw = 0; roll = 0;
   /** Fingers: 0 flat .. 1 fist; thumb apart. Toes: bend. */
   curl = 0.25; thumb = 0.3; spread = 0;
-  copy(o: Limb) { this.pos.copy(o.pos); this.pole.copy(o.pole); this.rot.copy(o.rot); this.rotW = o.rotW; this.pitch = o.pitch; this.yaw = o.yaw; this.roll = o.roll; this.curl = o.curl; this.thumb = o.thumb; this.spread = o.spread; return this; }
+  /** Fingers: what each adds to the hand's curl, index to little. A hand at rest is not a paddle: the little finger is the most bent. */
+  readonly shape = [-0.07, 0, 0.07, 0.15];
+  copy(o: Limb) { this.pos.copy(o.pos); this.pole.copy(o.pole); this.rot.copy(o.rot); this.rotW = o.rotW; this.pitch = o.pitch; this.yaw = o.yaw; this.roll = o.roll; this.curl = o.curl; this.thumb = o.thumb; this.spread = o.spread; for (let i = 0; i < 4; i++) this.shape[i] = o.shape[i]; return this; }
   lerp(o: Limb, t: number) {
     this.pos.lerp(o.pos, t); this.pole.lerp(o.pole, t);
     if (o.rotW > 0 && this.rotW <= 0) this.rot.copy(o.rot); else if (o.rotW > 0) this.rot.slerp(o.rot, t);
     this.rotW += (o.rotW - this.rotW) * t; this.pitch += (o.pitch - this.pitch) * t; this.yaw += (o.yaw - this.yaw) * t; this.roll += (o.roll - this.roll) * t;
     this.curl += (o.curl - this.curl) * t; this.thumb += (o.thumb - this.thumb) * t; this.spread += (o.spread - this.spread) * t;
+    for (let i = 0; i < 4; i++) this.shape[i] += (o.shape[i] - this.shape[i]) * t;
     return this;
   }
 }
@@ -248,7 +251,7 @@ export class Solver {
         const b = rig.finger(s, f, k);
         let ang: number;
         if (f === 0) ang = (k === 0 ? 0.5 : k === 1 ? 0.55 : 0.8) * h.thumb;
-        else ang = (k === 0 ? 1.35 : k === 1 ? 1.6 : 1.05) * clamp(h.curl * (0.86 + 0.1 * (f - 1)), 0, 1.05);
+        else ang = (k === 0 ? 1.35 : k === 1 ? 1.6 : 1.05) * clamp((h.curl + h.shape[f - 1] * (1 - 0.5 * h.curl)) * (0.86 + 0.1 * (f - 1)), 0, 1.05);
         _q.setFromAxisAngle(_d.set(1, 0, 0), -ang);
         if (k === 0 && f > 0 && h.spread) _q.multiply(_q2.setFromAxisAngle(_d.set(0, 0, 1), (f - 2.5) * -0.14 * h.spread * SX[s]));
         localQ[b].copy(rig.localQ[b]).multiply(_q);

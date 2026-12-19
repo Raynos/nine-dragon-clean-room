@@ -5,7 +5,7 @@
 import * as THREE from 'three/webgpu';
 import { TONES } from '../world/mesh';
 import type { LookCtx } from './surface';
-import { abs, attribute, float, floor, fract, fwidth, hash, max, min, mix, normalWorldGeometry, positionWorld, smoothstep, step, texture, uniform, vec2, vec3 } from './tsl';
+import { abs, attribute, float, floor, fract, fwidth, hash, max, min, mix, mod, normalWorldGeometry, positionWorld, smoothstep, step, texture, uniform, vec2, vec3 } from './tsl';
 
 type N = any;
 
@@ -23,7 +23,7 @@ export interface Shell {
 
 export function makeShellMaterial(ctx: LookCtx): Shell {
   const m = new THREE.MeshStandardNodeMaterial();
-  const hide = uniform(new THREE.Vector4(1e6, 1e6, 1e6, 1e6)), hideY = uniform(new THREE.Vector2(0, 0)), windows = uniform(1.5);
+  const hide = uniform(new THREE.Vector4(1e6, 1e6, 1e6, 1e6)), hideY = uniform(new THREE.Vector2(0, 0)), windows = uniform(1.15);
   const tint: N = attribute('tint', 'vec4'), p: N = positionWorld, ng: N = normalWorldGeometry, n: N = abs(ng);
   const tone = tint.w.mul(255);
   const is = (t: (typeof TONES)[number]): N => float(1).sub(step(0.5, abs(tone.sub(TONES.indexOf(t)))));
@@ -35,21 +35,50 @@ export function makeShellMaterial(ctx: LookCtx): Shell {
   const bay = vec2(u.div(2), p.y.div(3.5)), cell = floor(bay), at = fract(bay);
   const fw = max(fwidth(bay.x), fwidth(bay.y));
   const h1 = hash(cell.x.mul(17.13).add(cell.y.mul(311.7)).add(floor(p.x.add(p.z).div(16)).mul(7.7)));
-  const h2 = fract(h1.mul(91.7)), h3 = fract(h1.mul(37.3));
-  const frame = step(0.16, at.x).mul(step(at.x, 0.84)).mul(step(0.26, at.y)).mul(step(at.y, 0.74)).mul(step(0.3, h1));
-  // a curtain or a blind part of the way down, a bar up the middle
+  const h2 = fract(h1.mul(91.7)), h3 = fract(h1.mul(37.3)), h4 = fract(h1.mul(53.1));
+  // windows are grouped, so a tower reads as a building and not as scattered dots. A tower is 18 m of wall
+  // (9 bays): it is dark, lived in or bright as a whole; it has one lit stairwell; some of its floors are lit
+  // from end to end and some are dark; some carry a sign four storeys tall; some have ribbon windows.
+  const perp = mix(p.z, p.x, step(0.5, n.x));
+  const tw = floor(u.div(18)), tk = tw.mul(31.7).add(floor(perp.div(18)).mul(57.3));
+  const t1 = hash(tk), t2 = hash(tk.add(11.3)), t3 = hash(tk.add(23.9)), t4 = hash(tk.add(41.1));
+  const dens = mix(mix(float(0.04), float(0.2), step(0.28, t1)), float(0.44), step(0.78, t1));
+  const fl = hash(tk.add(cell.y.mul(7.31)));
+  const brightFloor = step(0.9, fl).mul(step(0.28, t1)), darkFloor = float(1).sub(step(0.16, fl));
+  const col9 = cell.x.sub(tw.mul(9));
+  const stair = float(1).sub(step(0.5, abs(col9.sub(floor(t2.mul(9))))));
+  const signBay = float(1).sub(step(0.5, abs(col9.sub(floor(t3.mul(9)))))).mul(step(0.6, t4)).mul(float(1).sub(stair));
+  const sign = signBay.mul(float(1).sub(step(3.5, mod(cell.y.add(floor(t3.mul(12))), 12))));
+  const ribbon = step(0.62, t2);
+  const x0 = mix(float(0.16), float(0.03), ribbon);
+  const room = step(x0, at.x).mul(step(at.x, float(1).sub(x0))).mul(step(0.26, at.y)).mul(step(at.y, 0.74)).mul(max(step(0.3, h1), ribbon));
+  const slit = step(0.36, at.x).mul(step(at.x, 0.64)).mul(step(0.05, at.y)).mul(step(at.y, 0.95));
+  const frame = mix(room, slit, stair).mul(float(1).sub(sign));
+  // a curtain or a blind part of the way down, a bar up the middle, the lamp near the ceiling
   const blind = step(at.y, h3.mul(0.3).add(0.5));
   const bar = float(1).sub(step(abs(at.x.sub(0.5)), 0.018));
   const far = smoothstep(0.25, 0.8, fw);
+  const seenY = float(1).sub(smoothstep(0.5, 1.6, fwidth(bay.y))), seenX = float(1).sub(smoothstep(0.5, 1.6, fwidth(bay.x)));
   const pane = mix(frame, float(0.23), far);
-  const lit = mix(frame.mul(step(0.74, h1)).mul(blind.mul(0.6).add(0.4)).mul(bar), float(0.05), far);
+  const on = max(max(step(float(1).sub(dens), h4).mul(float(1).sub(darkFloor)), brightFloor), stair);
+  const near = frame.mul(on).mul(mix(blind.mul(0.6).add(0.4).mul(bar), float(1), stair)).mul(mix(float(0.5), float(1), at.y));
+  // far off the panes merge, but the tower keeps its own brightness, its bright floors and its stairwell
+  const mean = dens.mul(0.26).mul(float(1).sub(darkFloor.mul(seenY))).add(brightFloor.mul(0.3).mul(seenY)).add(stair.mul(0.14).mul(seenX));
+  const lit = mix(near, mean, far);
   const warm = uniform(new THREE.Color(1.0, 0.6, 0.26)), cool = uniform(new THREE.Color(0.5, 0.82, 1.0)), red = vec3(1.0, 0.3, 0.24);
-  const glow = mix(mix(mix(warm, cool, step(0.7, h2)), red, step(0.94, h2)).mul(h2.mul(0.9).add(0.45)), mix(warm, cool, 0.3).mul(0.9), far);
+  const mine = mix(warm, cool, step(0.6, t3)), theirs = mix(cool, warm, step(0.6, t3));
+  const room1 = mix(mix(mine, theirs, step(0.82, h2)), red, step(0.96, h2)).mul(h2.mul(0.5).add(0.6));
+  const glowNear = mix(mix(room1, mix(cool, vec3(1.0, 0.95, 0.85), 0.5), brightFloor), vec3(0.72, 1.0, 0.84), stair);
+  const glow = mix(glowNear, mix(mine, vec3(0.72, 1.0, 0.84), stair.mul(seenX).mul(0.6)).mul(0.9), far);
+  // the sign: a lit board down four storeys, broken where its characters would be
+  const board = step(0.14, at.x).mul(step(at.x, 0.86)).mul(mix(step(0.1, at.y).mul(step(at.y, 0.9)).mul(h2.mul(0.5).add(0.5)), float(0.6), far));
+  const signLit = sign.mul(mix(board, float(0.6).mul(seenX), far));
+  const signCol = mix(mix(vec3(1.0, 0.16, 0.12), vec3(0.15, 0.9, 1.0), step(0.3, t1)), mix(vec3(1.0, 0.22, 0.7), vec3(1.0, 0.68, 0.18), step(0.8, t1)), step(0.55, t1));
   const block = hash(floor(p.y.div(14)).mul(13.1).add(floor(u.div(14)).mul(3.7))).mul(0.34).add(0.66);
   const stain = texture(ctx.noise, vec2(u.mul(0.09), p.y.mul(0.011))).r;
   const storey = float(1).sub(smoothstep(0.0, 0.04, min(at.y, float(1).sub(at.y)))).mul(float(1).sub(far));
   const concrete = tint.xyz.mul(0.42).mul(block).mul(stain.mul(0.6).add(0.55)).mul(float(1).sub(storey.mul(0.45)));
-  const wallCol = mix(concrete, vec3(0.018, 0.022, 0.028), pane);
+  const wallCol = mix(concrete, vec3(0.018, 0.022, 0.028), max(pane, sign.mul(float(1).sub(far))));
 
   // ---- floors: wet stone in 2 m flags; treads where it slopes ----
   const jd = min(abs(fract(p.x.div(2)).sub(0.5)), abs(fract(p.z.div(2)).sub(0.5)));
@@ -69,7 +98,7 @@ export function makeShellMaterial(ctx: LookCtx): Shell {
   m.colorNode = col;
 
   const fill = ctx.lamps.fill(p, ng).add(ctx.lamps.skyLight(p, ng));
-  m.emissiveNode = col.mul(fill).add(glow.mul(lit).mul(wall).mul(windows)).add(tint.xyz.mul(is('shop')).mul(0.5));
+  m.emissiveNode = col.mul(fill).add(glow.mul(lit).mul(wall).mul(windows)).add(signCol.mul(signLit).mul(wall).mul(windows).mul(1.3)).add(tint.xyz.mul(is('shop')).mul(0.5));
   m.roughnessNode = mix(float(0.9), mix(slab.mul(0.3).add(0.3), float(0.05), wet), flat);
   m.metalnessNode = float(0);
   const inHide = step(hide.x, p.x).mul(step(p.x, hide.z)).mul(step(hide.y, p.z)).mul(step(p.z, hide.w));

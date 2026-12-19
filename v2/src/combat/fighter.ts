@@ -473,14 +473,16 @@ export class Fighter {
     this.flinch = Math.max(this.flinch, t);
   }
   /** a level gained, or a blade honed: more of everything, and a level closes every wound */
-  grow(level: number, tier: number): void {
-    const up = level > this.level;
-    this.level = level; this.tier = tier; this.maxHp = heroHp(level);
+  /** health over what the level gives: what is sewn into the coat */
+  extra = 0;
+  grow(level: number, tier: number, extra = this.extra): void {
+    const up = level > this.level || extra > this.extra;
+    this.level = level; this.tier = tier; this.extra = extra; this.maxHp = heroHp(level) + extra;
     if (up && this.alive) this.hp = this.maxHp;
     this.hp = Math.min(this.hp, this.maxHp);
   }
-  revive(): void {
-    this.hp = this.maxHp; this.alive = true; this.act = null; this.plunge = null; this.shove = null;
+  revive(share = 1): void {
+    this.hp = Math.ceil(this.maxHp * share); this.alive = true; this.act = null; this.plunge = null; this.shove = null;
     this.flinch = 0; this.mercy = 1; this.ammo = WEAPONS.crossbow.mag; this.reloading = 0; this.aiming = false; this.edge = 0;
   }
 }

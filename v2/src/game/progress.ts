@@ -9,8 +9,8 @@ export const NEXT = [100, 210, 320, 440, 560] as const;
 /** a stall in West Market hones the blade: each edge is this much weapon tier over what the level gives */
 export const EDGE = { tier: 0.15, price: [40, 90, 160] as const };
 
-export interface ProgressSave { level: number; xp: number; coins: number; edge: number }
-export const newProgress = (): ProgressSave => ({ level: 1, xp: 0, coins: 0, edge: 0 });
+export interface ProgressSave { level: number; xp: number; coins: number; edge: number; /** what they bought: game/shop.ts */ lining: number; buns: number }
+export const newProgress = (): ProgressSave => ({ level: 1, xp: 0, coins: 0, edge: 0, lining: 0, buns: 0 });
 export interface Grown { level: number; health: number; weapon: string | null }
 
 export class Progress {
@@ -31,11 +31,4 @@ export class Progress {
   }
   /** coins in a fallen foe's pockets: a few, and an elite's purse */
   static purse(level: number, elite: boolean, roll: number): number { return Math.round((elite ? 12 : 2) + level * (elite ? 3 : 1) * (0.6 + roll * 0.8)); }
-  get edgePrice(): number | null { return EDGE.price[this.save.edge] ?? null; }
-  hone(): boolean {
-    const p = this.edgePrice;
-    if (p === null || this.save.coins < p) return false;
-    this.save.coins -= p; this.save.edge++;
-    return true;
-  }
 }
