@@ -17,10 +17,13 @@ export const LOOKS = {
 export type LookId = keyof typeof LOOKS;
 export const LOOK_IDS = Object.keys(LOOKS) as LookId[];
 
-/** the bodies there are, in the order they are made: as many as the street has of each kind */
+/**
+ * The bodies there are, in the order they are made: as many as the street has of each kind. The loading screen waits for
+ * the first alone, so that is one who carries something: what is in people's hands has a shader of its own.
+ */
 export const BODIES: Readonly<Record<'phone' | 'desktop', readonly LookId[]>> = {
-  phone: ['shop', 'porter', 'granny', 'tiles', 'bun', 'skewer', 'child', 'shop', 'porter', 'child'],
-  desktop: ['shop', 'porter', 'granny', 'tiles', 'bun', 'skewer', 'child', 'shop', 'porter', 'child', 'granny', 'tiles', 'shop', 'porter', 'child', 'skewer'],
+  phone: ['porter', 'shop', 'granny', 'tiles', 'bun', 'skewer', 'child', 'shop', 'porter', 'child'],
+  desktop: ['porter', 'shop', 'granny', 'tiles', 'bun', 'skewer', 'child', 'shop', 'porter', 'child', 'granny', 'tiles', 'shop', 'porter', 'child', 'skewer'],
 };
 
 const VOICE = Object.fromEntries(LOOK_IDS.flatMap((id) => LOOKS[id].voices.map((v) => [v, id]))) as Record<StreetVoiceId, LookId>;

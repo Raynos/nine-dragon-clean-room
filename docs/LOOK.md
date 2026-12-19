@@ -324,3 +324,76 @@ The kit carries on with A for grade and B for mist and neon.
   placed by hand there, only from the plan and `cell.dress`.
 - Several openings in view need a small array in `lamps.opening`.
 - A crowd and the hero, to judge scale and light on skin and cloth.
+
+## Daylight (rounds 14 and 15)
+
+The city above 240 m stands in sun; only the undercity keeps the night
+rig. Which one a place gets is decided by height, never by a switch
+(`look/day.ts`): night at and below 150 m, day at and above 240 m, both
+between. `?day=0` or `?day=1` holds one for a picture.
+
+- **Sun:** bearing 225, 60 degrees up, the planner's, as data (`DAY.sun`).
+- **Shadows:** the real one reaches 36 m from the hero. Beyond that a far
+  shadow is drawn once from the city's blocks into one map 640 m across
+  and kept until the hero has moved 48 m (about 2 ms a redraw).
+- **Sky fill and bounce:** a blue fill from above, and the sun come back
+  up off the paving onto walls and the undersides of things, only where
+  the paving in front of them is itself in sun. Cloth, leaves and paper
+  let the sun through from behind.
+- **Sky and haze:** blue to pale at the horizon, cumulus on a far wall
+  round the city, haze that thickens with distance and with depth.
+- **Materials by day:** grime, peeling and rust drop to a trace; paints
+  are lifted (cream, ochre, jade, coral, faded red); far towers are
+  painted a tower at a time; paving is warm stone, wet in the dips and
+  dry between; windows are dark glass. Lamps, neon and lit windows are
+  out, and the lamp field is neither baked nor read.
+- **The cut:** until the opened plan is built, nothing of the old massing
+  is drawn above 278 m round the square but the planner's named blocks
+  (`OPEN`; `?open=0` puts it back). Only drawing changes.
+
+## The hand-built city (round 16)
+
+The game is played in the Districts built by hand (`src/places`), and
+`look/placed.ts` dresses them whole before the title lifts. Nothing is
+dressed or stripped as the hero walks, so nothing appears inside the
+picture. `?plain=1` gives the plain shades (`ground/day.ts`); a place on
+its own is `?place=dragon-gate-square&dress=1`.
+
+- **`look/place.ts`** takes a Build. A wall of homes written as text
+  becomes kit bays, a module a letter (`LETTERS`), in the paint the Build
+  gave the wall (`HOME_PAINT`). Other parts take the material their shade
+  asks for; a sheet is cloth. A `sign` part gets a board with words.
+- **Set pieces** stand on the Build's marks (`setPiece` in `placed.ts`):
+  the temple fitted to its box, a paifang on the red columns of a gate
+  (`sets.ts`), kit stalls, lamp posts, the bounty wall. A mark with no
+  model keeps its grey parts, dressed by shade.
+- **The far city** (`look/far.ts`) is the plan's plain blocks as one mesh
+  in the shell material: painted, windowed, in the sun and the far shadow.
+- **Shadows:** the far shadow is held on the built city and drawn once,
+  with the kit's instanced parts in it; four texels are compared and
+  blended. The sun's near shadow has a layer of its own: the place (not
+  on the phone) and the hero.
+- **The mirror** draws a layer of its own: the place and the far city.
+  People are not in it. On the phone it leaves out panes and oddments.
+- **Phone:** homes from the fourth storey up are their flat stand-in, a
+  planter is its light shape, all glass is one mesh, the lamp pool is off.
+- Before play one frame is drawn from over the paving with nothing
+  culled, so the mirror's shaders are built behind the title.
+
+| Phone 402x874, hero only   | Draws | Triangles |
+|----------------------------|-------|-----------|
+| First view, foot of road   | 69    | 0.41M     |
+| Mouth of the road          | 103   | 0.63M     |
+| Heart, facing the temple   | 89    | 0.57M     |
+| Heart, facing north        | 106   | 0.66M     |
+
+Bench (`v2/tools/bench.mjs`, 60 s, processor slowed 4 times): the look
+builds no pipeline in play. What is left is the street's own things at
+first sight (a lion, figures, furniture, each person's materials): one
+pipeline and four frames over 50 ms, against none in plain shades, where
+the same shaders are much smaller.
+
+What still loses, against the painting: the paving is pale where the
+painting's is dark and mirror-wet; homes lack depth at the roofline and
+plants in the ground; far towers are mostly pale; two gates, the clock,
+the tea stall and the gate tower are still grey parts in materials.

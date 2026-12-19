@@ -34,9 +34,9 @@ export interface FacadeOpts {
   out?: number;
 }
 
-const PAINTS: [number, number, number][] = [
-  [1, 1, 1], [0.72, 0.86, 0.8], [1.0, 0.84, 0.74], [0.78, 0.87, 1.0], [0.6, 0.6, 0.6], [1.05, 0.93, 0.68], [0.5, 0.48, 0.45],
-  [0.9, 0.74, 0.62], [0.66, 0.78, 0.7],
+export const PAINTS: [number, number, number][] = [
+  [1, 0.97, 0.88], [0.72, 0.86, 0.8], [1.0, 0.84, 0.74], [0.78, 0.87, 1.0], [1.0, 0.66, 0.56], [1.05, 0.93, 0.68], [1.02, 0.8, 0.46],
+  [0.9, 0.52, 0.44], [0.6, 0.82, 0.7],
 ];
 const PIPE_TINTS: [number, number, number][] = [[0.42, 0.13, 0.08], [0.55, 0.56, 0.56], [0.85, 0.85, 0.82], [0.3, 0.33, 0.3]];
 const BLADE_SIGNS = ['wonton', 'pharmacy', 'mahjong', 'restaurant', 'inn', 'electric', 'dentist', 'goldsmith', 'clinic', 'herbal', 'watch', 'bonesetter', 'incense', 'tolet', 'kowloon-red'];

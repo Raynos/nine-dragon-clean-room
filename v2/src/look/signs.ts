@@ -216,7 +216,9 @@ export function makeSignMaterial(ctx: LookCtx, atlas: SignAtlas): THREE.MeshStan
   const dirt = mix(float(1), float(0.45), n.mul(n2.mul(0.6).add(0.4)));
   const frame: N = vec3(0.05, 0.05, 0.055);
   const painted = tex.mul(dirt);
-  const col: N = mix(frame, mix(tex.mul(0.08), painted, par.y), face);
+  const dayP = ctx.day.at(P);
+  // a tube or a light box that is off shows its own colours in daylight
+  const col: N = mix(frame, mix(tex.mul(mix(float(0.08), float(0.5), dayP)), painted, par.y), face);
   mat.colorNode = col;
   mat.roughnessNode = mix(float(0.5), mix(float(0.18), n2.mul(0.4).add(0.35), par.y), face);
   mat.metalnessNode = mix(float(0.6), float(0), face);
@@ -226,6 +228,7 @@ export function makeSignMaterial(ctx: LookCtx, atlas: SignAtlas): THREE.MeshStan
   const drop = step(0.985, hash(t.mul(8).floor().add(seed.mul(977)))).mul(par.z);
   const fl = mix(buzz, float(0.25), drop);
   const fill = ctx.lamps.fill(P, normalWorldGeometry);
-  mat.emissiveNode = tex.mul(tex.mul(0.5).add(0.5)).mul(par.x).mul(signGain).mul(fl).mul(face).add(col.mul(fill));
+  mat.emissiveNode = tex.mul(tex.mul(0.5).add(0.5)).mul(par.x).mul(signGain).mul(fl).mul(face).mul(mix(float(1), float(0.3), dayP)).add(col.mul(fill).mul(ctx.day.lamps(P)));
+  (mat as N).receivedShadowNode = ctx.day.received;
   return mat;
 }
