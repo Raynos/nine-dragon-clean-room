@@ -1,8 +1,8 @@
 // Draws Taiping Ward's plan and two sections from plan.ts on one sheet:  node v2/src/places/taiping-ward/sheet.mjs
 import { writeFileSync } from 'node:fs';
-import { HEART, JOINS, ROOMS, SLIT, WAYS } from './plan.ts';
+import { HEART, JOINS, ROOMS, SLOT, WAYS } from './plan.ts';
 
-const S = 6.2, FILL = { court: '#e9a23b', row: '#8fd0de', flats: '#c98f5a', deck: '#d98aa0', gate: '#9aa7b4', gateStreet: '#c7a25c', shaft: '#5d6f8a', gallery: '#7fae7a', canyon: '#45566c' };
+const S = 6.2, FILL = { court: '#e9a23b', row: '#8fd0de', flats: '#c98f5a', deck: '#d98aa0', gate: '#9aa7b4', gateStreet: '#c7a25c', shaft: '#5d6f8a', gallery: '#7fae7a', canyon: '#45566c', roof: '#f3d98b', terrace: '#d8b27a' };
 const out = [], t = (x, y, s, size = 13, o = '') => out.push(`<text x="${x}" y="${y}" font-size="${size}" ${o}>${s}</text>`);
 const HOW = { stair: '#111', ramp: '#111', bridge: '#111', hook: '#0a8a5f', glide: '#2457c5' };
 function panel(title, ox, oy, h, v, flip, rooms, ways, span, ticks) {
@@ -22,16 +22,16 @@ function panel(title, ox, oy, h, v, flip, rooms, ways, span, ticks) {
   for (let n = ticks.from; n <= ticks.to; n += ticks.every) { const y = Y(n); out.push(`<line x1="${ox - 8}" x2="${ox}" y1="${y}" y2="${y}" stroke="#555"/>`); t(ox - 12, y + 4, n, 11, 'text-anchor="end" fill="#555"'); }
   return { X, Y };
 }
-const plan = panel('Plan, seen from above (north is up; x across, z down)', 70, 90, 'x', 'z', false, [['canyon'], ['gallery'], ['shaft'], ['court'], ['deck', 'Laundry Deck over Dentist Row over Cut Flats'], ['gateStreet'], ['gate']], (w) => true, { h: [-130, -30], v: [12, 122] }, { from: 20, to: 120, every: 10 });
-out.push(`<rect x="${plan.X(SLIT.x[0])}" y="${plan.Y(SLIT.z[0])}" width="${4 * S}" height="${10 * S}" fill="none" stroke="#2457c5" stroke-width="2"/>`);
+const plan = panel('Plan, seen from above (north is up; x across, z down)', 70, 90, 'x', 'z', false, [['roof', ''], ['canyon'], ['gallery'], ['shaft'], ['court'], ['deck', 'Laundry Deck over Dentist Row over Cut Flats'], ['gateStreet'], ['terrace'], ['gate']], (w) => true, { h: [-130, -30], v: [12, 122] }, { from: 20, to: 120, every: 10 });
+for (const z of [SLOT.stair, SLOT.light]) out.push(`<rect x="${plan.X(SLOT.x[0])}" y="${plan.Y(z[0])}" width="${(SLOT.x[1] - SLOT.x[0]) * S}" height="${(z[1] - z[0]) * S}" fill="none" stroke="#2457c5" stroke-width="2"/>`);
 out.push(`<rect x="${plan.X(HEART.counter.x[0])}" y="${plan.Y(HEART.counter.z[0])}" width="${8 * S}" height="${5 * S}" fill="#b3261e"/>`);
 out.push(`<rect x="${plan.X(ROOMS.row.x[0])}" y="${plan.Y(ROOMS.row.z[0])}" width="${8 * S}" height="${48 * S}" fill="none" stroke="#0b6b80" stroke-width="3"/>`);
 for (const [id, j] of Object.entries(JOINS)) { const x = plan.X(j.at[0]), y = plan.Y(j.at[2]); out.push(`<circle cx="${x}" cy="${y}" r="9" fill="#fff" stroke="#b3261e" stroke-width="4"/>`); t(Math.max(x, 190), id === 'temple-street' ? y - 22 : y + 26, `${id} ${j.at[1]} m, ${j.wide} m wide`, 12, 'text-anchor="middle" fill="#fff" font-weight="700"'); }
-const v = { from: 170, to: 240, every: 10 };
-panel('Section west to east through the court (looking north)', 800, 90, 'x', 'y', true, [['court'], ['flats'], ['row'], ['deck'], ['gate']], (w) => !['gallery'].includes(w.to) && w.to !== 'dragon-vein' && w.to !== 'temple-street', { h: [-130, -30], v: [165, 243] }, v);
-panel('Section north to south through the stacked zones (looking west)', 800, 660, 'z', 'y', true, [['canyon'], ['shaft'], ['gallery'], ['flats'], ['row'], ['deck']], (w) => ['flats', 'gallery'].includes(w.from) || (w.from === 'row' && w.how === 'hook'), { h: [12, 122], v: [165, 243] }, v);
+const v = { from: 170, to: 260, every: 10 };
+panel('Section west to east through the court (looking north)', 800, 90, 'x', 'y', true, [['court'], ['flats'], ['row'], ['deck'], ['roof'], ['terrace'], ['gate']], (w) => !['gallery'].includes(w.to) && w.to !== 'dragon-vein' && w.to !== 'temple-street', { h: [-130, -30], v: [165, 265] }, v);
+panel('Section north to south through the stacked zones (looking west)', 800, 660, 'z', 'y', true, [['canyon'], ['shaft'], ['gallery'], ['flats'], ['row'], ['deck']], (w) => ['flats', 'gallery'].includes(w.from) || (w.from === 'row' && w.how === 'hook'), { h: [12, 122], v: [165, 265] }, v);
 let y = 830; t(70, y, 'What each room is for', 17, 'font-weight="700"');
 for (const r of Object.values(ROOMS)) t(70, (y += 21), `${r.name}: ${r.x[1] - r.x[0]} x ${r.z[1] - r.z[0]} m, floor ${r.y[0]}, ${(r.y[1] - r.y[0]).toFixed(0)} m high. ${r.does}`);
-t(70, (y += 34), 'Black: walked. Green: hook. Blue dashes: glide. Blue box: the one slit for rain. Red: Mr. Ho’s counter.');
+t(70, (y += 34), 'Black: walked. Green: hook. Blue dashes: glide. Blue boxes: the two holes in the court’s floor. Red: Mr. Ho’s counter.');
 t(70, (y += 21), 'Red rings: the joins. Dragon Vein and Temple Street get real links here for the first time.');
 writeFileSync(new URL('../../../../docs/v2/taiping-ward.svg', import.meta.url), `<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="1190" font-family="Helvetica, Arial, sans-serif"><rect width="100%" height="100%" fill="#f3efe6"/>${out.join('\n')}</svg>\n`);

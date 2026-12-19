@@ -11,13 +11,30 @@ export type Span = readonly [from: number, to: number];
 /** what a part is, so a painter and a player can tell it from its neighbour */
 export type Shade =
   | 'floor' | 'wall' | 'mass' | 'slab' | 'trim' | 'room' | 'dark' | 'metal' | 'rail' | 'wood' | 'cloth' | 'red' | 'plant' | 'far' | 'folk'
-  | 'warm' | 'cold' | 'glow' | 'lamp' | 'sign';
+  | 'bars' | 'mint' | 'blush' | 'pale' | 'ochre'
+  | 'warm' | 'dim' | 'cold' | 'jade' | 'rose' | 'glow' | 'gold' | 'lamp' | 'tube' | 'ember' | 'sign';
 /** these give light */
-export const LIT: ReadonlySet<Shade> = new Set<Shade>(['warm', 'cold', 'glow', 'lamp', 'sign']);
+export const LIT: ReadonlySet<Shade> = new Set<Shade>(['warm', 'dim', 'cold', 'jade', 'rose', 'glow', 'gold', 'lamp', 'tube', 'ember', 'sign']);
 export interface Part extends BoxCol { shade: Shade; drum?: boolean; soft?: boolean; ghost?: boolean }
 export interface How { soft?: boolean; ghost?: boolean; drum?: boolean; rot?: Quat }
 
+/** what colour the windows of a wall are, mostly: how far up to each */
+export type Tint = 'amber' | 'white' | 'red' | 'green' | 'mixed';
+const TINTS: Record<Tint, readonly (readonly [number, Shade])[]> = {
+  amber: [[0.5, 'warm'], [0.84, 'dim'], [0.94, 'cold'], [1, 'jade']], white: [[0.5, 'cold'], [0.7, 'jade'], [0.85, 'dim'], [1, 'warm']], red: [[0.45, 'rose'], [0.8, 'dim'], [1, 'warm']],
+  green: [[0.42, 'jade'], [0.62, 'cold'], [0.86, 'dim'], [1, 'warm']], mixed: [[0.3, 'warm'], [0.55, 'dim'], [0.76, 'cold'], [0.92, 'jade'], [1, 'rose']],
+};
+/** what people paint a house with */
+const PAINT: readonly Shade[] = ['wall', 'wall', 'mint', 'blush', 'pale', 'ochre'];
 const STOREY = 3.5;
+/** the hole in the wall each kind of home has: from, to, over its floor */
+const HOLE = (c: string, sill: number): readonly [number, number] | null => ('wLCcTsA'.replace('A', '').includes(c) ? [sill, sill + 1.45] : c === 'W' ? [sill, sill + 1.6] : c === 't' ? [0.55, 2.75] : 'BPSD'.includes(c) ? [0, 2.4] : c === 'G' ? [0.1, 2.6] : null);
+/** the blocks of letters that are wall, as few as will do: bay from, bay to, row from, row to */
+function solids(rows: readonly string[]): [number, number, number, number][] {
+  const out: [number, number, number, number][] = [];
+  rows.forEach((row, k) => { for (let i = 0; i < row.length;) { if (row[i] === '.') { i++; continue; } let j = i; while (j < row.length && row[j] !== '.') j++; const n = rows[0].length / row.length, a = i * n, b = j * n, up = out.find((o) => o[0] === a && o[1] === b && o[3] === k); if (up) up[3] = k + 1; else out.push([a, b, k, k + 1]); i = j; } });
+  return out;
+}
 const mul = (a: Quat, b: Quat): Quat => ({
   w: a.w * b.w - a.x * b.x - a.y * b.y - a.z * b.z, x: a.w * b.x + a.x * b.w + a.y * b.z - a.z * b.y,
   y: a.w * b.y - a.x * b.z + a.y * b.w + a.z * b.x, z: a.w * b.z + a.x * b.y - a.y * b.x + a.z * b.w,
@@ -79,6 +96,9 @@ export class Build {
     // through the nosings at the top and level with the paving at the foot
     const m = (side[0] + side[1]) / 2, l = Math.hypot(to - from, y1 - y0), c = 0.2 * (Math.abs(to - from) / l), p = (t: number, y: number): P3 => (along === 'x' ? [t, y - c, m] : [m, y - c, t]);
     this.parts.push({ ...this.slope(p(from, y0), p(to, y1), side[1] - side[0], 0.4), shade: 'floor', ghost: true });
+    // (and a lid over the crack where it meets the floor above: a body can slip into a seam)
+    const high = up ? to : from, away = Math.sign(up ? to - from : from - to) * 0.5, lid: Span = [Math.min(high, high + away), Math.max(high, high + away)], lv: Span = [Math.max(y0, y1) - 0.35, Math.max(y0, y1)];
+    if (along === 'x') this.box('floor', lid, lv, side, { ghost: true }); else this.box('floor', side, lv, lid, { ghost: true });
     const rails = o.rails ?? 'both', q = (t: number, y: number, s: number): P3 => (along === 'x' ? [t, y, s] : [s, y, t]);
     for (const s of rails === 'both' ? [side[0] + 0.06, side[1] - 0.06] : rails === 'low' ? [side[0] + 0.06] : rails === 'high' ? [side[1] - 0.06] : []) this.rail(q(from, y0, s), q(to, y1, s), { shade: o.railShade });
   }
@@ -89,13 +109,23 @@ export class Build {
     if (this.parts.length !== n) throw new Error('a slope is one part');
     return { x, y, z, hx, hy, hz, rot };
   }
-  /** Posts, a top rail and a low one; the body meets one thin wall. */
+  private readonly lips: P3[] = [];
+  /** A hold for the hook, an arm's length out from the lip of a floor. Say it before the rails are built: they open there. */
+  lip(id: string, at: P3, way: readonly [x: number, z: number], far: number): void { const [x, y, z] = at; this.lips.push(at); this.hook(id, [x - way[0] * 0.6, y + 0.2, z - way[1] * 0.6], [x + way[0] * far, y, z + way[1] * far]); }
+  /** Posts, a top rail, and a sheet of bars between; the body meets one thin wall. Open at a hold, over a kerb. */
   rail(a: P3, b: P3, o: { high?: number; gap?: number; shade?: Shade; solid?: boolean } = {}): void {
-    const h = o.high ?? 1.05, l = Math.hypot(b[0] - a[0], b[2] - a[2]), n = Math.max(1, Math.round(l / (o.gap ?? 1.6))), up = (p: P3, y: number): P3 => [p[0], p[1] + y, p[2]], s = o.shade ?? 'rail';
+    const ll = Math.hypot(b[0] - a[0], b[2] - a[2]);
+    if (ll > 0.05 && Math.abs(a[1] - b[1]) < 0.1) for (const [x, y, z] of this.lips) {
+      const t = ((x - a[0]) * (b[0] - a[0]) + (z - a[2]) * (b[2] - a[2])) / ll, off = Math.abs((x - a[0]) * (b[2] - a[2]) - (z - a[2]) * (b[0] - a[0])) / ll;
+      if (Math.abs(y - a[1]) > 0.3 || off > 0.5 || t < 0.01 || t > ll - 0.01) continue;
+      const p = (d: number): P3 => { const k = Math.min(1, Math.max(0, d / ll)); return [a[0] + (b[0] - a[0]) * k, a[1], a[2] + (b[2] - a[2]) * k]; }, u = p(t - 0.8), v = p(t + 0.8);
+      this.beam('trim', [u[0], a[1] + 0.12, u[2]], [v[0], a[1] + 0.12, v[2]], 0.12, 0.24); this.rail(a, u, o); this.rail(v, b, o); return;
+    }
+    const h = o.high ?? 1.05, l = Math.hypot(b[0] - a[0], b[2] - a[2]), n = Math.max(1, Math.round(l / (o.gap ?? 2.4))), up = (p: P3, y: number): P3 => [p[0], p[1] + y, p[2]], s = o.shade ?? 'rail';
+    if (l < 0.05) return;
     for (let i = 0; i <= n; i++) { const t = i / n, x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t, z = a[2] + (b[2] - a[2]) * t; this.box(s, [x - 0.04, x + 0.04], [y, y + h], [z - 0.04, z + 0.04], { soft: true }); }
     this.beam(s, up(a, h), up(b, h), 0.09, 0.09, { soft: true });
-    if (o.solid) this.beam(s, up(a, h / 2), up(b, h / 2), 0.05, h - 0.1, { soft: true });
-    else for (const k of [0.36, 0.68]) this.beam(s, up(a, h * k), up(b, h * k), 0.04, 0.04, { soft: true });
+    this.beam(o.solid ? s : 'bars', up(a, h / 2 + 0.03), up(b, h / 2 + 0.03), 0.03, h - 0.06, { soft: true });
     this.beam(s, up(a, h / 2), up(b, h / 2), 0.1, h, { ghost: true });
   }
 
@@ -128,76 +158,112 @@ export class Build {
     this.drum('folk', x, [y + 1.48 - d / 1.2, y + 1.74 - d / 1.2], z, 0.12, { soft: true });
   }
   /** a bulb with a shade, hanging from `top` */
-  bulb(x: number, y: number, z: number, top = y + 1): void { this.box('rail', [x - 0.015, x + 0.015], [y, top], [z - 0.015, z + 0.015], { soft: true }); this.drum('lamp', x, [y - 0.16, y + 0.06], z, 0.11, { soft: true }); this.drum('trim', x, [y + 0.06, y + 0.14], z, 0.24, { soft: true }); }
+  bulb(x: number, y: number, z: number, top = y + 1, shade: Shade = 'lamp'): void { this.box('rail', [x - 0.015, x + 0.015], [y, top], [z - 0.015, z + 0.015], { soft: true }); this.drum(shade, x, [y - 0.16, y + 0.06], z, 0.11, { soft: true }); this.drum('trim', x, [y + 0.06, y + 0.14], z, 0.24, { soft: true }); }
   tank(x: number, y: number, z: number, r: number, h: number): void { this.drum('metal', x, [y, y + h], z, r); this.drum('trim', x, [y + h, y + h + 0.12], z, r * 0.6, { soft: true }); for (const k of [0.25, 0.6]) this.drum('trim', x, [y + h * k, y + h * k + 0.07], z, r + 0.03, { soft: true }); }
   /** rungs up a wall: a hook climbs it, so it is only seen */
-  ladder(f: Face, u: number, v: Span, w = 0.3): void { for (const s of [-0.28, 0.28]) this.on(f, 'rail', [u + s - 0.03, u + s + 0.03], v, [w - 0.03, w + 0.03], { soft: true }); for (let y = v[0] + 0.3; y < v[1]; y += 0.35) this.on(f, 'rail', [u - 0.28, u + 0.28], [y, y + 0.04], [w - 0.02, w + 0.02], { soft: true }); }
+  ladder(f: Face, u: number, v: Span, w = 0.3): void { for (const s of [-0.28, 0.28]) this.on(f, 'rail', [u + s - 0.03, u + s + 0.03], v, [w - 0.03, w + 0.03], { soft: true }); for (let y = v[0] + 0.3; y < v[1]; y += 0.5) this.on(f, 'rail', [u - 0.28, u + 0.28], [y, y + 0.05], [w - 0.02, w + 0.02], { soft: true }); }
   /** a lit sign box: across the wall, or sticking out of it */
   sign(f: Face, u: Span, v: Span, w: Span, shade: Shade = 'sign'): void { this.on(f, 'trim', [u[0] - 0.08, u[1] + 0.08], [v[0] - 0.08, v[1] + 0.08], [w[0], w[1] - 0.05]); this.on(f, shade, u, v, [w[0] - (u[1] - u[0] < 0.6 ? 0.02 : 0), w[1]], { soft: true }); }
+  /** Things people leave along an edge, stacked deep: crates, tins, baskets, gas, tubs. One smooth block for the body. */
+  clutter(f: Face, u: Span, y: number, deep: number, seed: number, high = 1.5): void {
+    const r = new Rng(`clutter${seed}`), p = (x: number, w: number): [number, number] => (f.along === 'x' ? [x, f.at + f.out * w] : [f.at + f.out * w, x]);
+    let top = 0.7;
+    for (let x = u[0]; x < u[1] - 0.25;) {
+      const w = Math.min(u[1] - x, r.range(0.5, 1.15)), d = deep * r.range(0.7, 1), m = x + w / 2, k = r.int(0, 6), h = r.range(0.45, high), [cx, cz] = p(m, d / 2), soft = { soft: true };
+      if (k < 3) { let v = y; while (v < y + h) { const s = r.range(0.28, 0.5), i = r.range(0, 0.1); this.on(f, r.chance(0.25) ? 'red' : r.chance(0.3) ? 'cloth' : r.chance(0.4) ? 'metal' : 'wood', [x + i, x + w - 0.04 - i / 2], [v, v + s - 0.03], [i, d - i], soft); v += s; } top = Math.max(top, v - y); }
+      else if (k === 3) { this.drum('metal', cx, [y, y + h * 0.9], cz, Math.min(w, d) / 2 - 0.02, soft); this.drum('trim', cx, [y + h * 0.5, y + h * 0.5 + 0.06], cz, Math.min(w, d) / 2, soft); top = Math.max(top, h * 0.9); }
+      else if (k === 4) { this.on(f, 'wood', [x, x + w - 0.05], [y, y + 0.5], [0, d], soft); this.on(f, 'plant', [x + 0.05, x + w - 0.1], [y + 0.5, y + 0.6 + h * 0.6], [0.05, d - 0.05], soft); }
+      else if (k === 5) { for (const s of [0.3, 0.72]) { const [a, c] = p(x + w * s, d * 0.55); this.drum(s < 0.5 ? 'red' : 'metal', a, [y, y + 1.05], c, w * 0.19, soft); this.drum('trim', a, [y + 1.05, y + 1.15], c, w * 0.08, soft); } top = Math.max(top, 1.05); }
+      else { this.on(f, 'metal', [x, x + w - 0.05], [y, y + 0.95], [0, d], soft); this.on(f, 'trim', [x - 0.04, x + w], [y + 0.95, y + 1.02], [0, d + 0.04], soft); this.on(f, 'cloth', [x + 0.1, x + w - 0.2], [y + 1.02, y + 1.3], [0.1, d - 0.15], soft); top = Math.max(top, 1.1); }
+      x += w;
+    }
+    this.on(f, 'wood', u, [y, y + top], [0, deep], { ghost: true });
+  }
+  /** an iron drain in the paving, for the eye */
+  drain(along: 'x' | 'z', run: Span, at: number, y: number, wide = 0.34): void {
+    const n = Math.round((run[1] - run[0]) / 1.6), l = (run[1] - run[0]) / n;
+    for (let i = 0; i < n; i++) { const a: Span = [run[0] + i * l + 0.04, run[0] + (i + 1) * l - 0.04], c: Span = [at - wide / 2, at + wide / 2]; if (along === 'x') this.box('trim', a, [y, y + 0.015], c, { soft: true }); else this.box('trim', c, [y, y + 0.015], a, { soft: true }); }
+  }
   /** a hold for the hook at a lip, and where it puts you down */
   hook(id: string, at: P3, land: P3): void { const v = (p: P3): Vec => ({ x: p[0], y: p[1], z: p[2] }); this.anchors.push({ id, ...v(at), land: v(land) }); }
 
   // ---------------------------------------------------------------- walls of homes
   /**
    * A wall of homes, drawn by hand as text: one string a storey, the top one first, one letter a bay.
-   *   # blank   w lit window   d dark window   c cold white window   r red window   s shutter
-   *   B balcony, lit door   b balcony, dark door   C cage, lit   k cage, dark   L lit window with washing out
-   *   A blank with a cooler   a dark window with a cooler   T lit window under an awning   D door
-   *   . left open: no wall at all
-   * `back` metres of solid building stand behind it.
+   *   flat:       w small window   W wide window   t two tall slits   L small window, washing out   c cold white window
+   *               T window under an awning   D door   s shutter   A blank with a cooler   # blank   . no wall at all
+   *   balconies:  B bars   P concrete parapet   S sheet iron, washing over it
+   *   out of the wall, 1 to 2 m:  C a caged window   G a whole balcony in a cage   X a room built on, glass all round
+   * `lit`: how many of them have somebody home. `to`: stretch the storeys to end at this height.
    */
-  homes(f: Face, u: Span, y0: number, rows: readonly string[], o: { back?: number; h?: number; shade?: Shade; seed?: number } = {}): void {
-    const h = o.h ?? STOREY, back = o.back ?? 3, deep = 0.7, wall = o.shade ?? 'wall', r = new Rng(`homes${o.seed ?? `${f.at}${u[0]}${y0}`}`);
+  homes(f: Face, u: Span, y0: number, rows: readonly string[], o: { back?: number; h?: number; to?: number; shade?: Shade; seed?: number; lit?: number; tint?: Tint; pipes?: boolean } = {}): void {
+    this.tint = o.tint ?? 'amber';
+    const h = o.to !== undefined ? (o.to - y0) / rows.length : o.h ?? STOREY, back = o.back ?? 3, deep = Math.min(0.7, back), r = new Rng(`homes${o.seed ?? `${f.at}${u[0]}${y0}`}`), wall = o.shade ?? r.pick(PAINT), lit = o.lit ?? 0.5, all = u[1] - u[0];
+    if (back > deep) for (const [a, b, n, m] of solids(rows)) this.on(f, 'mass', [u[0] + (all * a) / rows[0].length, u[0] + (all * b) / rows[0].length], [y0 + (rows.length - m) * h, y0 + (rows.length - n) * h], [-back, -deep]);
     rows.forEach((row, k) => {
-      const y = y0 + (rows.length - 1 - k) * h, n = row.length, bw = (u[1] - u[0]) / n, at = (i: number): number => u[0] + bw * i;
-      const open = (c: string): readonly [number, number] | null => ('wdcrLTakCs'.includes(c) ? [0.95, 2.65] : 'BbD'.includes(c) ? [0, 2.45] : null);
+      const y = y0 + (rows.length - 1 - k) * h, n = row.length, bw = all / n, cut = row.includes('.') || n === 1;
+      // (no storey lines up with the next: each is somebody else's work)
+      const at = Array.from({ length: n + 1 }, (_, i) => u[0] + bw * i + (cut || i === 0 || i === n ? 0 : r.range(-0.16, 0.16) * bw)), sill = r.range(0.8, 1.1);
       for (let i = 0; i < n;) {
-        const c = row[i], hole = open(c);
+        const c = row[i], hole = HOLE(c, sill);
         let j = i + 1;
-        while (j < n && row[j] !== '.' && c !== '.' && String(open(row[j])) === String(hole)) j++;
+        while (j < n && row[j] !== '.' && c !== '.' && String(HOLE(row[j], sill)) === String(hole)) j++;
         if (c !== '.') {
-          const run: Span = [at(i), at(j)];
-          if (back > deep) this.on(f, 'mass', run, [y, y + h], [-back, -deep]);
+          const run: Span = [at[i], at[j]];
           if (!hole) this.on(f, wall, run, [y, y + h], [-deep, 0]);
           else {
+            const top = Math.min(hole[1], h - 0.4), holes: Span[] = [];
+            for (let m = i; m < j; m++) { const w = at[m + 1] - at[m], half = Math.max(0.42, 'WG'.includes(row[m]) ? w / 2 - 0.3 : row[m] === 't' ? 0.75 : 'BPSD'.includes(row[m]) ? 0.6 : Math.min(w / 2 - 0.3, 0.62 + (m % 2) * 0.14)), mid = (at[m] + at[m + 1]) / 2 + r.range(-1, 1) * Math.max(0, w / 2 - half - 0.35) * 0.6; holes.push([mid - half, mid + half]); }
             if (hole[0] > 0) this.on(f, wall, run, [y, y + hole[0]], [-deep, 0]);
-            this.on(f, wall, run, [y + hole[1], y + h], [-deep, 0]);
-            const pier = Math.max(0.35, bw * 0.2);
-            for (let m = i; m <= j; m++) this.on(f, wall, [Math.max(run[0], at(m) - pier), Math.min(run[1], at(m) + pier)], [y + hole[0], y + hole[1]], [-deep, 0]);
-            for (let m = i; m < j; m++) this.bay(f, row[m], [at(m) + pier, at(m + 1) - pier], y, hole, r);
+            this.on(f, wall, run, [y + top, y + h], [-deep, 0]);
+            let from = run[0];
+            for (const [a, b] of [...holes, [run[1], run[1]] as Span]) { this.on(f, wall, [from, a], [y + hole[0], y + top], [-deep, 0]); from = b; }
+            for (let m = i; m < j; m++) this.bay(f, row[m], holes[m - i], [at[m], at[m + 1]], y, [hole[0], top], h, r, lit);
           }
-          for (let m = i; m < j; m++) if (row[m] === 'A') this.unit(f, (at(m) + at(m + 1)) / 2 + r.range(-0.4, 0.4), y + r.range(0.6, 1.9));
+          for (let m = i; m < j; m++) { if (row[m] === 'A') this.unit(f, (at[m] + at[m + 1]) / 2 + r.range(-0.4, 0.4), y + r.range(0.6, 1.9)); if (row[m] === 'X') this.built(f, [at[m] + 0.15, at[m + 1] - 0.15], y, h, r, lit); }
         }
         i = j;
       }
     });
+    // what runs up it between the homes
+    if (o.pipes !== false) for (let x = u[0] + r.range(1, 4); x < u[1] - 0.5; x += r.range(4.5, 9)) { const i = Math.floor(((x - u[0]) / all) * rows[0].length), top = rows.findIndex((w) => w[Math.min(w.length - 1, i)] === '.'); if (top < 0) { const a = r.range(0.06, 0.15); this.on(f, r.chance(0.3) ? 'rail' : 'metal', [x - a, x + a], [y0, y0 + rows.length * h], [0.06, 0.06 + a * 2], { drum: true, soft: true }); } }
   }
-  private bay(f: Face, c: string, u: Span, y: number, hole: readonly [number, number], r: Rng): void {
-    const m = (u[0] + u[1]) / 2, w = u[1] - u[0], v: Span = [y + hole[0], y + hole[1]];
-    const lit: Shade = 'wBCLT'.includes(c) ? 'warm' : c === 'c' ? 'cold' : c === 'r' ? 'glow' : c === 's' ? 'metal' : c === 'D' ? 'wood' : 'dark';
-    this.on(f, lit, u, v, [-0.7, c === 's' || c === 'D' ? -0.15 : -0.42]);
-    // the bars of the window, dark against the light
-    if (c !== 's' && c !== 'D') { for (let k = 1; k < Math.max(2, Math.round(w / 0.7)); k++) { const x = u[0] + (w * k) / Math.max(2, Math.round(w / 0.7)); this.on(f, 'trim', [x - 0.03, x + 0.03], v, [-0.42, -0.34], { soft: true }); } this.on(f, 'trim', u, [y + 1.95, y + 2.02], [-0.42, -0.34], { soft: true }); }
-    if (c === 'a') this.unit(f, m, y + 0.15);
-    if (c === 'T') this.awning(f, [u[0] - 0.25, u[1] + 0.25], y + 3, 0.95, r.chance(0.5) ? 'red' : 'metal', 0.35);
-    if (c === 'L') { const a = y + 1.1, o = 0.9, p = (x: number): P3 => (f.along === 'x' ? [x, a, f.at + f.out * o] : [f.at + f.out * o, a, x]); for (const x of [u[0], u[1]]) this.on(f, 'rail', [x - 0.02, x + 0.02], [a - 0.02, a + 0.02], [0, o], { soft: true }); this.washing(p(u[0] - 0.2), p(u[1] + 0.2), 3, Math.round(m * 7 + y)); }
-    if (c === 'C' || c === 'k') {
-      const o = 0.85, a: Span = [u[0] - 0.2, u[1] + 0.2], b: Span = [y + 0.75, y + 2.85];
-      this.on(f, 'slab', a, [b[0] - 0.1, b[0]], [0, o]);
-      this.on(f, 'metal', [a[0] - 0.1, a[1] + 0.1], [b[1], b[1] + 0.07], [0, o + 0.2]);
-      for (const k of [0, 0.25, 0.5, 0.75, 1]) { const x = a[0] + (a[1] - a[0]) * k; this.on(f, 'rail', [x - 0.02, x + 0.02], b, [o - 0.04, o], { soft: true }); }
-      for (const k of [0.33, 0.66]) this.on(f, 'rail', a, [b[0] + 2.1 * k, b[0] + 2.1 * k + 0.04], [o - 0.04, o], { soft: true });
-      this.on(f, 'rail', a, b, [0, o], { ghost: true });
-      if (r.chance(0.5)) this.on(f, 'plant', [m - 0.4, m + 0.3], [b[0], b[0] + 0.5], [o - 0.4, o - 0.06], { soft: true });
+  private tint: Tint = 'amber';
+  private glass(r: Rng, lit: number): Shade { const k = r.next() / lit; return k >= 1 ? 'dark' : TINTS[this.tint].find((t) => k < t[0])![1]; }
+  private bay(f: Face, c: string, u: Span, all: Span, y: number, hole: readonly [number, number], h: number, r: Rng, lit: number): void {
+    const m = (u[0] + u[1]) / 2, v: Span = [y + hole[0], y + hole[1]], pane: Shade = c === 'c' ? 'cold' : c === 's' ? 'metal' : c === 'D' ? 'wood' : 'TL'.includes(c) ? 'warm' : this.glass(r, 'BPSG'.includes(c) ? lit * 1.25 : lit);
+    if (c === 't') { this.on(f, pane, [u[0], m - 0.2], v, [-0.7, -0.42]); this.on(f, pane, [m + 0.2, u[1]], v, [-0.7, -0.42]); this.on(f, 'slab', [m - 0.2, m + 0.2], v, [-0.7, 0]); } else this.on(f, pane, u, v, [-0.7, c === 's' || c === 'D' ? -0.15 : -0.42]);
+    const p = (x: number, w: number, yy = y): P3 => (f.along === 'x' ? [x, yy, f.at + f.out * w] : [f.at + f.out * w, yy, x]);
+    if (c === 'W' && r.chance(0.45)) this.on(f, 'metal', [u[0] - 0.15, u[1] + 0.15], [v[1] + 0.08, v[1] + 0.14], [0, 0.5], { soft: true });
+    if ('wWt'.includes(c) && r.chance(0.28)) this.unit(f, m, v[0] - 0.85);
+    if (c === 'T') this.awning(f, [u[0] - 0.35, u[1] + 0.35], y + 3, 0.95, r.chance(0.5) ? 'red' : 'metal', 0.35);
+    if (c === 'L') { for (const x of [u[0], u[1]]) this.on(f, 'rail', [x - 0.02, x + 0.02], [y + 1.1, y + 1.14], [0, 0.9], { soft: true }); this.washing(p(u[0] - 0.5, 0.9, y + 1.1), p(u[1] + 0.5, 0.9, y + 1.1), 3, Math.round(m * 7 + y)); }
+    if (c === 'C') {
+      const a: Span = [u[0] - 0.25, u[1] + 0.25], b: Span = [y + 0.7, y + 2.8], o = 0.9;
+      this.on(f, 'slab', a, [b[0] - 0.1, b[0]], [0, o]); this.on(f, 'metal', [a[0] - 0.1, a[1] + 0.1], [b[1], b[1] + 0.07], [0, o + 0.2]); this.cage(f, a, b, o);
+      if (r.chance(0.6)) this.on(f, 'plant', [m - 0.5, m + 0.3], [b[0], b[0] + 0.5], [o - 0.4, o - 0.06], { soft: true });
     }
-    if (c === 'B' || c === 'b') this.balcony(f, [u[0] - 0.45, u[1] + 0.45], y, 1.35, r.chance(0.5));
+    if (c === 'G') {
+      const a: Span = [all[0] + 0.12, all[1] - 0.12], o = 1.4;
+      this.on(f, 'slab', a, [y - 0.2, y], [0, o]); this.on(f, 'wall', a, [y, y + 0.55], [o - 0.1, o]); this.on(f, 'metal', a, [y + h - 0.45, y + h - 0.37], [0, o + 0.12]); this.cage(f, a, [y + 0.55, y + h - 0.45], o); this.on(f, 'wall', a, [y, y + 0.55], [0, o], { ghost: true });
+      this.washing(p(a[0] + 0.2, o - 0.3, y + h - 0.7), p(a[1] - 0.2, o - 0.3, y + h - 0.7), 3, Math.round(m * 3 + y));
+    }
+    if ('BPS'.includes(c)) this.balcony(f, [Math.max(all[0] + 0.1, u[0] - 0.8), Math.min(all[1] - 0.1, u[1] + 0.8)], y, 1.35, c === 'S' || r.chance(0.35), c === 'P' ? 'wall' : c === 'S' ? 'metal' : undefined);
   }
-  /** a balcony with rails; you can stand on it */
-  balcony(f: Face, u: Span, y: number, out: number, washing = false): void {
+  private cage(f: Face, a: Span, b: Span, o: number): void { this.on(f, 'bars', a, b, [o - 0.03, o], { soft: true }); for (const x of a) this.on(f, 'bars', [x - 0.015, x + 0.015], b, [0, o], { soft: true }); for (const x of a) this.on(f, 'rail', [x - 0.04, x + 0.04], b, [o - 0.06, o + 0.02], { soft: true }); this.on(f, 'rail', a, b, [0, o], { ghost: true }); }
+  /** a room built on to the wall: tin, boards and a band of glass, on two struts */
+  private built(f: Face, u: Span, y: number, h: number, r: Rng, lit: number): void {
+    const o = r.range(1.3, 2), skin: Shade = r.chance(0.4) ? 'metal' : r.chance(0.5) ? 'wood' : 'wall', pane = this.glass(r, lit * 1.4), top = y + h - 0.45;
+    this.on(f, 'slab', u, [y - 0.15, y + 0.02], [0, o]); this.on(f, skin, u, [y + 0.02, y + 1.05], [0, o]); this.on(f, pane, [u[0] + 0.05, u[1] - 0.05], [y + 1.05, y + 2.2], [0, o - 0.06]); this.on(f, skin, u, [y + 2.2, top], [0, o]); this.on(f, 'metal', [u[0] - 0.15, u[1] + 0.15], [top, top + 0.08], [0, o + 0.25]);
+    for (const x of [u[0] + 0.07, (u[0] + u[1]) / 2, u[1] - 0.07]) this.on(f, skin, [x - 0.07, x + 0.07], [y + 1.05, y + 2.2], [o - 0.08, o], { soft: true });
+    const p = (x: number, w: number, v: number): P3 => (f.along === 'x' ? [x, v, f.at + f.out * w] : [f.at + f.out * w, v, x]); for (const x of [u[0] + 0.2, u[1] - 0.2]) this.beam('trim', p(x, 0, y - 1), p(x, o * 0.8, y - 0.15), 0.08, 0.08, { soft: true });
+  }
+  /** a balcony; you can stand on it. `skin`: a solid front in place of bars */
+  balcony(f: Face, u: Span, y: number, out: number, washing = false, skin?: Shade): void {
     this.on(f, 'slab', u, [y - 0.22, y], [0, out]);
     const p = (x: number, w: number): P3 => (f.along === 'x' ? [x, y, f.at + f.out * w] : [f.at + f.out * w, y, x]);
-    this.rail(p(u[0] + 0.05, out - 0.06), p(u[1] - 0.05, out - 0.06), { gap: 0.9 });
-    for (const x of [u[0] + 0.05, u[1] - 0.05]) this.rail(p(x, 0), p(x, out - 0.06), { gap: 1.5 });
+    if (skin) { this.on(f, skin, u, [y, y + 1], [out - 0.12, out]); for (const x of [u[0] + 0.06, u[1] - 0.06]) this.on(f, skin, [x - 0.06, x + 0.06], [y, y + 1], [0, out - 0.12]); }
+    else { this.rail(p(u[0] + 0.05, out - 0.06), p(u[1] - 0.05, out - 0.06), { gap: 4 }); for (const x of [u[0] + 0.05, u[1] - 0.05]) this.rail(p(x, 0), p(x, out - 0.06), { gap: 4 }); }
     if (washing) { const a = p(u[0], out), b = p(u[1], out); this.washing([a[0], y + 2.2, a[2]], [b[0], y + 2.2, b[2]], 4, Math.round(u[0] * 3 + y)); }
   }
   /** beams across under a ceiling whose belly is at `y` */
@@ -205,6 +271,22 @@ export class Build {
     for (let t = run[0] + every / 2; t < run[1]; t += every) if (along === 'x') this.box('slab', [t - wide / 2, t + wide / 2], [y - deep, y], across); else this.box('slab', across, [y - deep, y], [t - wide / 2, t + wide / 2]);
   }
 
+  /** Solid building everywhere but in `air` (grown by `skin`, the depth of a wall with its windows), in as few blocks as will do. */
+  fill(hull: readonly Span[], air: readonly (readonly [Span, Span, Span])[], skin = 0.78, sole = 0.35): void {
+    const grown = air.map((b) => b.map((s, a) => { const g = a === 1 ? sole : skin; return [Math.max(hull[a][0], s[0] - g), Math.min(hull[a][1], s[1] + g)] as Span; }));
+    const cuts = [0, 1, 2].map((a) => [...new Set([...hull[a], ...grown.flatMap((b) => [...b[a]])])].sort((p, q) => p - q)), [nx, ny, nz] = cuts.map((c) => c.length - 1), full = new Uint8Array(nx * ny * nz).fill(1), at = (i: number, j: number, k: number): number => (k * ny + j) * nx + i;
+    for (const b of grown) { const r = b.map((s, a) => [cuts[a].indexOf(s[0]), cuts[a].indexOf(s[1])]); for (let k = r[2][0]; k < r[2][1]; k++) for (let j = r[1][0]; j < r[1][1]; j++) for (let i = r[0][0]; i < r[0][1]; i++) full[at(i, j, k)] = 0; }
+    const all = (i0: number, i1: number, j0: number, j1: number, k0: number, k1: number): boolean => { for (let k = k0; k < k1; k++) for (let j = j0; j < j1; j++) for (let i = i0; i < i1; i++) if (!full[at(i, j, k)]) return false; return true; };
+    for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+      if (!full[at(i, j, k)]) continue;
+      let i1 = i + 1, j1 = j + 1, k1 = k + 1;
+      while (j1 < ny && all(i, i1, j1, j1 + 1, k, k1)) j1++;
+      while (i1 < nx && all(i1, i1 + 1, j, j1, k, k1)) i1++;
+      while (k1 < nz && all(i, i1, j, j1, k1, k1 + 1)) k1++;
+      for (let c = k; c < k1; c++) for (let b = j; b < j1; b++) for (let a = i; a < i1; a++) full[at(a, b, c)] = 0;
+      this.box('mass', [cuts[0][i], cuts[0][i1]], [cuts[1][j], cuts[1][j1]], [cuts[2][k], cuts[2][k1]]);
+    }
+  }
   /** what the hero meets */
   geo(spawn: Vec): PlaceGeo {
     const solids: Solid[] = this.parts.filter((p) => !p.soft).map(({ x, y, z, hx, hy, hz, rot }) => ({ x, y, z, hx, hy, hz, rot, tone: 'wall' }));
