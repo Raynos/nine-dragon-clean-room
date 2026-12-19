@@ -1,0 +1,118 @@
+// Wet paving (bible 4.6): stone slabs laid in courses, each slab tilted a hair so
+// it breaks the reflection its own way, puddles lying in the low places, rain
+// rings in the puddles. The reflection is real: a planar mirror pass of the scene,
+// read through each slab's normal and smeared down the screen by roughness, which
+// is what draws a neon sign into a long streak on a wet street.
+import * as THREE from 'three/webgpu';
+import { fwidth,
+  positionWorld, cameraPosition, cameraViewMatrix, texture, vec2, vec3, vec4, float, floor, fract, abs, step, smoothstep, mix,
+  min, max, dot, normalize, hash, sin, clamp, length, reflector, pow, normalView, transformNormalToView,
+} from './tsl';
+import type { LookCtx } from './surface';
+
+type N = any;
+
+export interface WetGround {
+  material: THREE.MeshStandardNodeMaterial;
+  /** add to the scene; its y is the mirror plane */
+  target: THREE.Object3D;
+  reflection: N;
+}
+
+/** Rings from rain drops, as a normal offset (x, z). One drop per cell, each on its own clock. */
+export function rainRings(p: N, time: N, cell: number, rate: number, salt: number): N {
+  const g = p.div(cell);
+  const id = floor(g);
+  const h = hash(id.x.add(id.y.mul(113.0)).add(salt));
+  const h2 = hash(id.x.mul(57.0).add(id.y).add(salt + 31));
+  const ph = fract(time.mul(rate).add(h.mul(7.0)));
+  const c = vec2(h2.mul(0.5).add(0.25), fract(h2.mul(13.7)).mul(0.5).add(0.25));
+  const d = fract(g).sub(c).mul(cell);
+  const r = length(d);
+  const R = ph.mul(cell * 0.42);
+  const w = r.sub(R);
+  const ring = sin(w.mul(70)).mul(smoothstep(0.045, 0.0, abs(w))).mul(float(1).sub(ph)).mul(float(1).sub(ph));
+  return d.div(r.add(1e-4)).mul(ring);
+}
+
+export function makeWetGround(ctx: LookCtx, y = 0): WetGround {
+  const mat = new THREE.MeshStandardNodeMaterial();
+  const P = positionWorld;
+  const p = P.xz;
+  const nA = texture(ctx.noise, p.mul(0.031));
+  const nB = texture(ctx.noise, p.mul(0.23));
+  const nC = texture(ctx.noise, p.mul(2.3));
+
+  // slabs: 0.9 x 0.6 m in running bond
+  const sg = p.mul(vec2(1 / 0.9, 1 / 0.6));
+  const row = floor(sg.y);
+  const sx = sg.x.add(row.mul(0.5)).add(hash(row.add(77)).mul(0.3));
+  const cid = floor(sx).add(row.mul(131.0));
+  const sh = hash(cid.add(11)), sh2 = hash(cid.add(23)), sh3 = hash(cid.add(37));
+  const jx = min(fract(sx), fract(sx).oneMinus()).mul(0.9);
+  const jy = min(fract(sg.y), fract(sg.y).oneMinus()).mul(0.6);
+  const jd = min(jx, jy);
+  const joint = float(1).sub(smoothstep(0.004, 0.016, jd));
+  const lip = float(1).sub(smoothstep(0.012, 0.05, jd)); // worn, rounded slab edge
+  // a few slabs cracked or replaced
+  const cracked = step(0.9, sh3);
+  const crack = cracked.mul(float(1).sub(smoothstep(0.0, 0.012, abs(fract(sx).sub(0.5).add(fract(sg.y).sub(0.5).mul(sh.sub(0.5).mul(1.6))).mul(0.6)))));
+
+  // where water lies: low patches, and it follows the joints
+  const low = nA.g.mul(0.62).add(nB.r.mul(0.3)).add(nA.r.mul(0.2));
+  const pud = smoothstep(0.5, 0.58, low.add(joint.mul(0.05))).mul(ctx.wet);
+  const damp = smoothstep(0.3, 0.6, low).mul(0.5).add(0.5).mul(ctx.wet);
+
+  const stone = mix(vec3(0.1, 0.1, 0.1), vec3(0.16, 0.155, 0.15), sh).mul(nB.g.mul(0.3).add(0.85)).mul(nC.r.mul(0.25).add(0.87));
+  let alb: N = mix(stone, vec3(0.025, 0.025, 0.025), max(joint, crack));
+  alb = alb.mul(mix(float(1), float(0.5), damp)).mul(mix(float(1), float(0.55), pud));
+
+  // normal in world x, z: the slab's own tilt, its grain, its rounded lip; flat under water
+  const tilt = vec2(sh.sub(0.5), sh2.sub(0.5)).mul(0.05);
+  // grain fades with distance: past a few metres it only aliases
+  const gFade = float(1).sub(smoothstep(0.02, 0.09, fwidth(p.x).add(fwidth(p.y))));
+  const grain = vec2(nC.r.sub(0.5), nC.g.sub(0.5)).mul(0.05).mul(gFade).add(vec2(nB.r.sub(0.5), nB.g.sub(0.5)).mul(0.035));
+  const rings = rainRings(p, ctx.time, 0.42, 1.25, 3).add(rainRings(p.add(vec2(0.19, 0.31)), ctx.time, 0.67, 0.9, 91)).mul(ctx.wet);
+  const dry2: N = tilt.add(grain).add(vec2(lip.mul(0.0)));
+  const nxz = mix(dry2, rings.mul(0.16), pud).add(rings.mul(0.03));
+  const Nw = normalize(vec3(nxz.x, 1, nxz.y));
+
+  const rough = mix(mix(float(0.36), float(0.1), damp).add(nC.a.mul(0.08)).add(sh2.mul(0.08)), float(0.02), pud);
+
+  // the mirror
+  const reflection: N = reflector({ resolutionScale: ctx.tier.reflScale, generateMipmaps: true, bounces: false });
+  reflection.target.rotateX(-Math.PI / 2);
+  reflection.target.position.y = y;
+  // a tilted normal moves the mirrored ray by twice its angle: shift the read in view axes
+  const nv = cameraViewMatrix.mul(vec4(nxz.x, 0, nxz.y, 0)).xy;
+  const V = normalize(cameraPosition.sub(P));
+  const nDotV = clamp(dot(Nw, V), 0.001, 1);
+  const baseUV = reflection.uvNode.add(vec2(nv.x, nv.y.negate()).mul(1.1));
+  // rougher stone smears the mirror down the screen; water keeps it sharp
+  const smear = rough.mul(0.3).add(0.012).mul(float(1).sub(nDotV));
+  const taps = ctx.tier.name === 'phone' ? [-0.6, 0.0, 0.7] : [-1.0, -0.45, 0.0, 0.5, 1.0];
+  const wts = ctx.tier.name === 'phone' ? [0.3, 0.4, 0.3] : [0.12, 0.24, 0.28, 0.24, 0.12];
+  const lod = rough.mul(5.0);
+  let refl: N = vec3(0);
+  const src = reflection as N;
+  taps.forEach((tp, i) => {
+    const uvi = baseUV.add(vec2(0, smear.mul(tp)));
+    // sample() keeps the clone pointed at the live mirror target; a bare clone reads the empty default
+    refl = refl.add(src.sample(uvi).level(lod).rgb.mul(wts[i]));
+  });
+  const F = float(0.04).add(float(0.96).mul(pow(float(1).sub(nDotV), 4)));
+  const gloss = mix(float(0.8), float(1), pud).mul(mix(float(0.35), float(1), ctx.wet));
+  const mirror = refl.clamp(0, 24).mul(F).mul(gloss);
+
+  mat.colorNode = alb;
+  mat.roughnessNode = clamp(rough, 0.03, 1);
+  mat.metalnessNode = float(0);
+  mat.normalNode = transformNormalToView(Nw);
+  // the mirror stands in for the environment on this surface
+  (mat as N).envNode = vec3(0);
+  const fill = ctx.lamps.fill(P, vec3(0, 1, 0)).add(ctx.lamps.skyLight(P, vec3(0, 1, 0)));
+  mat.emissiveNode = alb.mul(fill).add(mirror);
+
+  void normalView;
+  return { material: mat, target: reflection.target, reflection };
+}

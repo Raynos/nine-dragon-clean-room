@@ -88,7 +88,8 @@ reports are in.
   have everything fully voice acted? Can we have in-game cutscenes?
   ... Definitely a Fable plan. Definitely need to see it in the slice.
   Definitely need to iterate on it"). Every line in the game is voiced
-  by Drama 3 with English subtitles. Scenes play in the engine, in the
+  by Drama 3. Scenes and quests are in English (section 8, "Voices").
+  Scenes play in the engine, in the
   real place, with the same characters; no video files. The Courier's
   lane (Fable) gives every face a rig that can act, writes
   `docs/v2/CUTSCENES.md`, then builds one 20 to 30 second two-person
@@ -114,10 +115,25 @@ reports are in.
   the spike's address with `/v2/?course=1`. The lead rebuilds it with
   `vite build --config v2/vite.config.ts` into
   `~/.cache/nine-dragon-spike/v2`.
-- Running: plan fixes, then the greybox generator (Opus); the voice,
-  mouth-timing and scene engine (Opus); combat and foes for levels 1
-  to 6 on a grey arena (Opus); the look kit (Fable); the Courier, the
-  face rig and the cutscene plan (Fable). Next: the arrival square inside the greybox.
+- **Combat and foes merged** (`cf027ce`): thirteen foes, three weapons
+  and the hook as a weapon, on a grey arena at `/v2/?arena=1` (add
+  `&bot=1` to watch). Keyboard and mouse only. No person has judged
+  the feel, and the hero often hides the foe in front of him.
+- **Look kit merged** (`9e9a8ac`): `v2/src/look/`, `docs/LOOK.md`, a
+  proof corner of the arrival square in `v2/look/`, six rounds in. The
+  mockup still wins on layered form, light contrast, carved detail and
+  people. Phone link: the spike's address with `/look/?tier=phone`.
+  Mist is asked on the progress page; thin is built meanwhile.
+- **Greybox merged** (`1ee0270`): the whole city at `/v2/?city=1`
+  (`&at=<district id>`, `&story=`), built in a worker and streamed by
+  cell. Walked by script on WebGPU and WebGL2 at phone size. No rides
+  or solid story doors yet, and the no-traps test on real colliders is
+  not written, so nothing is called climbable yet.
+- Running: station straights, design gaps, rides in the city and the
+  no-traps test, then first-slice massing (Opus); the voice,
+  mouth-timing and scene engine (Opus); fight buttons, melee camera
+  and difficulty (Opus); the look kit (Fable); the Courier, the face
+  rig and the cutscene plan (Fable). Next: the arrival square inside the greybox.
 
 ## 1. The goal and the bar
 
@@ -589,19 +605,23 @@ Answers so far are in section 2, "Answered 2026-12-18". Still open:
    difference between takes, so ship two or three takes per line as
    variations and do not ask again. Nobody who speaks Cantonese has
    checked the tones yet.
-   **Languages** (Jake, same day: "mix and match Mandarin and Cantonese
-   for fun. Make it cohesive though"). One rule, the lead's: the older
-   and deeper the people, the more Cantonese.
-   - *Mandarin* is the common tongue: the story, shops on the Roads, the
-     upper city, newcomers, young people, the medics.
-   - *Cantonese* belongs to the old families: the triads, the opera at
-     Pear Garden, the Old Streets and their elders, the Abbey of Wires.
-   - Stations announce in Mandarin, then Cantonese.
-   - A character keeps one language for life. Two people may each speak
-     their own and understand each other. A change of language is a
-     story beat, never an accident.
-   - Every line has English subtitles. Nothing the player must know is
-     only spoken. Signs stay in Traditional characters everywhere.
+   **Languages** (Jake, 2026-12-18, replacing his earlier "mix and
+   match": "all in game cutscenes should be in english, main quest &
+   side quests english too, all the chinese is just flavor text and
+   combat for fun lol").
+   - *English:* every cutscene, main quest and side quest line. It is
+     voiced, with English subtitles.
+   - *Chinese, for flavour:* hawkers, crowd talk, station
+     announcements, fight shouts, signs. A character with a quest
+     speaks English to you and may still shout in Chinese in a fight.
+   - Within the flavour, the lead's rule holds so it stays cohesive:
+     the triads, the opera at Pear Garden, the Old Streets elders and
+     the Abbey of Wires use Cantonese, everyone else Mandarin. Stations
+     announce in Mandarin, then Cantonese. Signs stay in Traditional
+     characters.
+   - Flavour lines get a small translated subtitle only when the
+     speaker is near or it matters. Nothing the player must know is
+     only in Chinese.
 3. **Mockups still to paint** (the Heights by day, the Undercity and
    fort, the restaurant, the monorail tower, the Spire): paint each
    before its stratum's slice, from greybox frames.
