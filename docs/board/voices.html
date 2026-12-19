@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Nine Dragon City voices</title>
-<meta name="claude:search" content="A listening board for the Mandarin and Cantonese game voices of Nine Dragon City, made on a local speech model. Three short scenes where the two languages meet, then seven character voices with an acted line and a talking line. You play clips, keep a voice or ask for a new one, and leave a note. Deep cinnabar red with pale jade.">
+<meta name="claude:search" content="A listening board for the game voices of Nine Dragon City, made on a local speech model. English story voices for the old man, the street kid, the gang boss and Chief Engineer Ma come first, then Mandarin and Cantonese street voices. You play clips, keep a voice or ask for a new one, and leave a note. Deep cinnabar red with pale jade.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet">
@@ -26,6 +26,8 @@ p{margin:0;max-width:66ch}
 .cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px;margin-top:22px}
 .card{background:var(--deep);border-radius:8px;padding:18px}
 .zh{font:700 20px/1.5 "Noto Serif TC",serif;margin-top:12px}
+.say{font-size:19px;margin-top:12px}
+.line .say:first-child{margin-top:0}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 button{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border-radius:6px;cursor:pointer;color:var(--ink);background:none;border:2px solid var(--line)}
 button:hover{border-color:var(--soft)}
@@ -47,18 +49,29 @@ textarea{display:block;width:100%;margin-top:4px;font:16px/1.4 Archivo,system-ui
 <body>
 <header class="wrap top">
   <h1>Nine Dragon City voices <span lang="zh-Hant">人聲</span></h1>
-  <p>Two languages, one rule: the older and deeper the people, the more Cantonese. Everyone else speaks Mandarin. Each person keeps one language, and every line gets English subtitles.</p>
+  <p>Cutscenes, main quests and side quests are in English. Mandarin and Cantonese are for the street: hawkers, announcements and fights.</p>
   <p class="state" id="db" role="status">Loading your saved picks…</p>
 </header>
 
 <section class="deep"><div class="wrap">
-  <h2>Where they meet</h2>
+  <h2>The story, in English</h2>
+  <div id="story"></div>
+</div></section>
+
+<section class="wrap">
+  <h2>Story voices</h2>
+  <p class="soft">The same line acted twice by each person. All of them are invented. Keep them, or ask for a new one.</p>
+  <div class="cast" id="lead"></div>
+</section>
+
+<section class="deep"><div class="wrap">
+  <h2>The street, in Chinese</h2>
   <div id="scenes"></div>
 </div></section>
 
 <section class="wrap">
-  <h2>Seven voices</h2>
-  <p class="soft">One acted line, then the same person just talking. All seven are invented. Keep them, or ask for a new one.</p>
+  <h2>Street voices</h2>
+  <p class="soft">One acted line, then the same person just talking.</p>
   <div class="cast" id="cast"></div>
   <p class="soft" style="margin-top:28px">Built with Fish Audio.</p>
 </section>
@@ -68,22 +81,29 @@ textarea{display:block;width:100%;margin-top:4px;font:16px/1.4 Archivo,system-ui
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Keep each id forever: saved picks are keyed by it.
 const C='Cantonese',M='Mandarin';
+const story=[
+ ['stairs-en','On the stairs','An old man warns you. The street kid takes you up anyway.',[['The old man','“Young one. Up there… don’t go up there.”'],['The street kid','“Grandpa, they’re new here. It’s fine. I’ve got them. Come on, keep up!”']]]
+];
+const lead=[
+ ['en-grandpa','The old man','In his late seventies, frail and kind.','“Young one. Up there… don’t go up there.”','grandpa'],
+ ['en-girl','The street kid','A quick, cheeky teenager who knows every stair.','“Grandpa, they’re new here. It’s fine. I’ve got them. Come on, keep up!”','girl'],
+ ['en-boss','The gang boss','In his fifties. Calm, which is worse.','“You carried that parcel all this way… and you never asked who pays for it?”','boss'],
+ ['en-ma','Chief Engineer Ma','In her late fifties, tired and exact. The parcel is for her.','“Every floor they add, the bottom carries. I only asked how long it can hold.”','ma']
+];
 const scenes=[
  ['station','The station','One announcer, both languages.',[[M,'下一站，龍門廣場。請小心站台間隙，先下後上，謝謝合作。','“Next stop, Dragon Gate Square. Mind the gap, let others off first, thank you.”'],[C,'下一站，龍門廣場。請小心月台空隙，先落後上，多謝合作。','The same, in Cantonese.']]],
- ['stairs','On the stairs','An old man warns you. The kid answers in Mandarin, and they understand each other.',[[C,'咳咳……後生仔，上面嗰度，唔好去呀。','“Cough… Young one, up there… don’t go.”'],[M,'爺爺，他是新來的。沒事，我帶他走！','“Grandpa, he’s new here. It’s fine, I’ll take him!”']]],
  ['chase','The chase starts','An old boss gives the order, a young thug obeys.',[[C,'你當我冇到？同我打斷佢隻腳！','“You think I’m not here? Break his leg for me!”'],[M,'是，大哥！喂！你給我站住！','“Yes, boss! Hey! You, stop right there!”']]]
 ];
 const cast=[
- ['boss','The gang boss',C,'A man in his fifties, low and hoarse.','你當我冇到？同我打斷佢隻腳！','“You think I’m not here? Break his leg for me!”','boss-c','boss-ct'],
- ['grandpa','The old man',C,'Past seventy, slow and worn.','咳咳……後生仔，上面嗰度，唔好去呀。','“Cough… Young one, up there… don’t go.”','grandpa-c','grandpa-ct'],
  ['thug','The street thug',M,'A loud, rough man in his twenties.','喂！站住！再跑我就砍死你！','“Hey! Stop! Run again and I’ll cut you down!”','thug-m','thug-mt'],
  ['hawker','The market hawker',M,'A big-voiced woman of fifty.','新鮮的菜嘞！五塊一斤！想撿便宜的快來啊！','“Fresh greens! Five a catty! Come quick for a bargain!”','hawker-m','hawker-mt'],
- ['girl','The street kid',M,'A quick, cheeky girl in her teens.','噓，別出聲。他們來了，快跑！','“Shh, not a sound. They’re coming, run!”','girl-m','girl-mt'],
  ['medic','The medic',M,'A cool, brisk doctor in her thirties.','他流了好多血！快把止血棉拿過來！','“He’s losing a lot of blood! Bring the gauze, quick!”','medic-m','medic-mt'],
  ['metro','The announcer','Both','Clear, warm and even.','下一站，龍門廣場。','“Next stop, Dragon Gate Square.”','metro-m','metro-c']
 ];
 const play=(f,t,n)=>`<button type="button" class="play" data-f="${f}" aria-label="Play ${esc(n)}">${t}</button>`;
 const ask=(id,opts)=>`<div class="pick" data-id="${id}"><div class="row">${opts.map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="false" disabled>${esc(t)}</button>`).join('')}</div><label for="n-${id}">Note<textarea id="n-${id}" rows="1" disabled></textarea></label><p class="state" role="status"></p></div>`;
+document.getElementById('story').innerHTML=story.map(([id,n,d,ls])=>`<div class="line"><div><h3>${esc(n)}</h3><p class="soft">${esc(d)}</p><div class="row">${play(`a/scene-${id}.mp3`,'Play scene',n)}</div></div><div>${ls.map(([w,en])=>`<p class="say"><b class="lang">${esc(w)}.</b> ${esc(en)}</p>`).join('')}</div></div>`).join('');
+document.getElementById('lead').innerHTML=lead.map(([id,n,d,en,f])=>`<article class="card"><h3>${esc(n)}</h3><p class="soft">${esc(d)}</p><p class="say">${esc(en)}</p><div class="row">${play(`a/${f}-e1.mp3`,'First take',n+', first take')}${play(`a/${f}-e2.mp3`,'Second take',n+', second take')}</div>${ask('voice-'+id,[['keep','Keep'],['new','New voice']])}</article>`).join('');
 document.getElementById('scenes').innerHTML=scenes.map(([id,n,d,ls])=>`<div class="line"><div><h3>${esc(n)}</h3><p class="soft">${esc(d)}</p><div class="row">${play(`a/scene-${id}.mp3`,'Play scene',n)}</div></div><div>${ls.map(([l,zh,en])=>`<p class="zh" lang="zh-Hant">${esc(zh)}</p><p><b class="lang">${esc(l)}.</b> ${esc(en)}</p>`).join('')}</div></div>`).join('');
 document.getElementById('cast').innerHTML=cast.map(([id,n,l,d,zh,en,a,t])=>`<article class="card"><h3>${esc(n)}</h3><p class="soft"><b class="lang">${esc(l==='Both'?'Mandarin and Cantonese':l)}.</b> ${esc(d)}</p><p class="zh" lang="zh-Hant">${esc(zh)}</p><p>${esc(en)}</p><div class="row">${play(`a/${a}.mp3`,id==='metro'?'Mandarin':'Acting',n+', acting')}${play(`a/${t}.mp3`,id==='metro'?'Cantonese':'Talking',n+', talking')}</div>${ask('voice-'+id,[['keep','Keep'],['new','New voice']])}</article>`).join('');
 
