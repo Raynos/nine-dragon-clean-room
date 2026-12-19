@@ -1,4 +1,5 @@
 /** Short constructors that keep the plan data readable. */
+import { openOver } from './open';
 import type {
   Condition, DistrictId, Landmark, Link, LinkEnd, LinkKind, Place, Prism, Street, Vec2, Vec3, WellId,
 } from './types';
@@ -28,7 +29,7 @@ export function at(district: DistrictId) {
     street: (
       id: string, name: string, width: number, path: readonly Vec3[],
       opts: { bridge?: boolean; covered?: boolean } = {},
-    ): Street => ({ id: `${district}/${id}`, name, district, width, path, ...opts }),
+    ): Street => ({ id: `${district}/${id}`, name, district, width, path, ...openOver(`${district}/${id}`, width), ...opts }),
     place: (
       id: string, name: string, y: number, clear: number, poly: readonly Vec2[], well?: WellId,
     ): Place => ({ id: `${district}/${id}`, name, district, y, clear, poly, well }),

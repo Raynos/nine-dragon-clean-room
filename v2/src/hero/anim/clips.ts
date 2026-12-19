@@ -1,0 +1,164 @@
+// Keyed one-shot moves: the sword chain, the hook, draw and sheathe. A key is
+// a few numbers (trunk turn, where the hand is in chest space, where the blade
+// points); the solver does the rest. Keys are laid over whatever the body is
+// doing, so a slash on the run keeps the legs running.
+import { Vector3 } from 'three/webgpu';
+import { Pose, type Solver } from './pose';
+import type { HeroActionName } from '../state';
+import { clamp, ss } from '../rng';
+
+/** Timing of each move, seconds: the wind-up ends, the strike lands, the next move may start, the move ends. */
+export const ACTIONS: Record<HeroActionName, { windup: number; strike: number; cancel: number; dur: number }> = {
+  slash1: { windup: 0.17, strike: 0.27, cancel: 0.4, dur: 0.66 },
+  slash2: { windup: 0.17, strike: 0.28, cancel: 0.42, dur: 0.7 },
+  slash3: { windup: 0.32, strike: 0.44, cancel: 0.7, dur: 1.0 },
+  hookFire: { windup: 0.06, strike: 0.12, cancel: 0.12, dur: 0.34 },
+  hookPull: { windup: 0.1, strike: 0.24, cancel: 0.3, dur: 0.5 },
+  draw: { windup: 0.12, strike: 0.2, cancel: 0.24, dur: 0.34 },
+  sheathe: { windup: 0.2, strike: 0.3, cancel: 0.34, dur: 0.46 },
+  hit: { windup: 0.04, strike: 0.08, cancel: 0.18, dur: 0.32 },
+};
+
+type V3 = [number, number, number];
+interface Key {
+  t: number;
+  /** Ease into this key: 1 linear, above 1 starts slow (a wind-up settling), below 1 starts fast (a strike). */
+  e?: number;
+  /** Pelvis: forward, down and side shift in metres; pitch, yaw, roll in radians. Added to the body's own. */
+  hips?: [number, number, number, number, number, number];
+  /** Chest against the pelvis: pitch, yaw, roll (shared with the spine). */
+  chest?: V3;
+  head?: V3;
+  /** Right hand on the sword: place in chest space, blade direction, edge direction. */
+  R?: { at: V3; blade: V3; edge: V3 } | { arm: [number, number, number, number] };
+  L?: { at: V3; curl?: number } | { arm: [number, number, number, number]; curl?: number } | { reach: number; curl?: number };
+  /** Both hands on the grip. */
+  twoHand?: boolean;
+}
+
+export interface ActionCtx { /** Unit direction to the hook's anchor, person space. */ aim: Vector3; armed: boolean }
+
+const _p = new Vector3(), _b = new Vector3(), _e = new Vector3(), _pole = new Vector3();
+
+function setKey(k: Key, base: Pose, p: Pose, S: Solver, c: ActionCtx) {
+  p.copy(base);
+  if (k.hips) {
+    p.hips.z += k.hips[0]; p.hips.y -= k.hips[1]; p.hips.x += k.hips[2];
+    p.hipsRot.x += k.hips[3]; p.hipsRot.y += k.hips[4]; p.hipsRot.z += k.hips[5];
+  }
+  if (k.chest) {
+    p.spine.set(base.spine.x * 0.4 + k.chest[0] * 0.4, k.chest[1] * 0.4, k.chest[2] * 0.4);
+    p.chest.set(base.chest.x * 0.4 + k.chest[0] * 0.6, k.chest[1] * 0.6, k.chest[2] * 0.6);
+  }
+  if (k.head) { p.neck.set(k.head[0] * 0.4, k.head[1] * 0.4, k.head[2] * 0.4); p.head.set(k.head[0] * 0.6, k.head[1] * 0.6, k.head[2] * 0.6); }
+  S.trunk(p);
+  if (k.R) {
+    if ('arm' in k.R) S.arm(p, 'R', ...k.R.arm);
+    else {
+      S.fromChest(...k.R.at, _p); S.dirFromChest(_b.set(...k.R.blade)); S.dirFromChest(_e.set(...k.R.edge));
+      S.grip(p, 'R', _p, _b, _e);
+      p.handR.pole.copy(S.dirFromChest(_pole.set(-0.55, -0.55, -0.6)));
+      p.handR.curl = 1; p.handR.thumb = 0.9;
+    }
+  }
+  if (k.L) {
+    if ('arm' in k.L) S.arm(p, 'L', ...k.L.arm);
+    else if ('reach' in k.L) {
+      // along the hook's line, from the shoulder
+      const sh = S.wp[S.rig.id.armL];
+      p.handL.pos.copy(sh).addScaledVector(c.aim, (S.upper + S.fore) * k.L.reach);
+      p.handL.pole.set(0.5, -0.7, -0.3);
+      p.handL.rotW = 0;
+    } else {
+      S.fromChest(...k.L.at, p.handL.pos);
+      p.handL.pole.copy(S.dirFromChest(_pole.set(0.55, -0.55, -0.6)));
+      p.handL.rotW = 0;
+    }
+    if (k.L.curl !== undefined) p.handL.curl = k.L.curl;
+  }
+  if (k.twoHand) {
+    // the left hand takes the grip just under the right
+    p.handL.pos.copy(p.handR.pos).addScaledVector(_b, -0.075);
+    p.handL.pole.copy(S.dirFromChest(_pole.set(0.6, -0.6, -0.4)));
+    p.handL.curl = 1; p.handL.thumb = 0.9; p.handL.rotW = 0;
+  }
+}
+
+const SLASH1: Key[] = [
+  { t: 0, R: { at: [-0.24, -0.04, 0.26], blade: [0.1, 0.55, 0.8], edge: [0, -0.8, 0.55] }, L: { arm: [0.1, 0.2, 0.5, 0.2] } },
+  // wind up: blade back over the right shoulder, weight on the back foot
+  { t: 0.17, e: 1.6, hips: [-0.06, 0.03, -0.03, -0.04, -0.3, 0], chest: [-0.1, -0.6, -0.08], head: [0.05, 0.5, 0], R: { at: [-0.36, 0.4, -0.1], blade: [-0.25, 0.55, -0.8], edge: [0.2, 0.8, 0.5] }, L: { arm: [0.7, 0.25, 0.9, 0.5], curl: 0.5 } },
+  // strike: down across the body to the left hip
+  { t: 0.27, e: 0.55, hips: [0.14, 0.1, 0.03, 0.14, 0.34, 0], chest: [0.3, 0.7, 0.1], head: [-0.1, -0.45, 0], R: { at: [0.24, -0.16, 0.36], blade: [0.62, -0.38, 0.7], edge: [0.5, -0.6, -0.6] }, L: { arm: [-0.6, 0.5, 0.5, 0], curl: 0.6 } },
+  { t: 0.38, e: 0.8, hips: [0.15, 0.11, 0.04, 0.15, 0.4, 0], chest: [0.32, 0.82, 0.1], head: [-0.1, -0.5, 0], R: { at: [0.33, -0.2, 0.2], blade: [0.86, -0.34, 0.36], edge: [0.3, -0.5, -0.8] }, L: { arm: [-0.7, 0.55, 0.45, 0], curl: 0.6 } },
+  { t: 0.66, e: 1.4, R: { at: [-0.24, -0.04, 0.26], blade: [0.1, 0.55, 0.8], edge: [0, -0.8, 0.55] }, L: { arm: [0.1, 0.2, 0.5, 0.2] } },
+];
+const SLASH2: Key[] = [
+  { t: 0, hips: [0.1, 0.08, 0.03, 0.1, 0.3, 0], chest: [0.25, 0.7, 0.08], R: { at: [0.3, -0.18, 0.24], blade: [0.8, -0.3, 0.45], edge: [0.3, -0.5, -0.8] }, L: { arm: [-0.6, 0.5, 0.5, 0] } },
+  // wind up: coil further left, blade back past the left shoulder
+  { t: 0.17, e: 1.6, hips: [0.02, 0.05, 0.05, 0.02, 0.45, 0], chest: [0.08, 0.95, -0.05], head: [0, -0.7, 0], R: { at: [0.26, 0.22, 0.02], blade: [0.72, 0.3, -0.62], edge: [-0.6, 0, -0.8] }, L: { arm: [-0.3, 0.7, 0.9, -0.3], curl: 0.5 } },
+  // strike: level, left to right, arm opening out
+  { t: 0.28, e: 0.55, hips: [0.16, 0.09, -0.04, 0.1, -0.35, 0], chest: [0.12, -0.75, 0.04], head: [0, 0.5, 0], R: { at: [-0.5, 0.14, 0.3], blade: [-0.72, 0.04, 0.7], edge: [-0.7, 0, -0.7] }, L: { arm: [0.5, 0.35, 1.2, 0.6], curl: 0.6 } },
+  { t: 0.4, e: 0.8, hips: [0.17, 0.1, -0.05, 0.1, -0.42, 0], chest: [0.1, -0.9, 0.04], head: [0, 0.6, 0], R: { at: [-0.6, 0.12, 0.04], blade: [-0.96, 0.02, -0.2], edge: [0.2, 0, -1] }, L: { arm: [0.55, 0.35, 1.25, 0.6], curl: 0.6 } },
+  { t: 0.7, e: 1.4, R: { at: [-0.24, -0.04, 0.26], blade: [0.1, 0.55, 0.8], edge: [0, -0.8, 0.55] }, L: { arm: [0.1, 0.2, 0.5, 0.2] } },
+];
+const SLASH3: Key[] = [
+  { t: 0, hips: [0.1, 0.08, -0.03, 0.08, -0.3, 0], chest: [0.1, -0.6, 0], R: { at: [-0.5, 0.1, 0.1], blade: [-0.9, 0.05, 0], edge: [0, 0, -1] }, L: { arm: [0.5, 0.35, 1.2, 0.6] } },
+  // wind up: both hands lift the blade overhead, the body rises and arches; held long enough to read
+  { t: 0.2, e: 1.3, hips: [-0.05, -0.03, 0, -0.14, 0, 0], chest: [-0.24, 0, 0], head: [0.12, 0, 0], R: { at: [-0.06, 0.6, 0.0], blade: [0, 0.5, -0.86], edge: [0, 0.86, 0.5] }, twoHand: true },
+  { t: 0.32, e: 1, hips: [-0.07, -0.04, 0, -0.18, 0, 0], chest: [-0.3, 0, 0], head: [0.14, 0, 0], R: { at: [-0.06, 0.64, -0.06], blade: [0, 0.36, -0.93], edge: [0, 0.93, 0.36] }, twoHand: true },
+  // strike: straight down, the whole body drops behind it
+  { t: 0.44, e: 0.5, hips: [0.2, 0.24, 0, 0.3, 0, 0], chest: [0.55, 0, 0], head: [-0.3, 0, 0], R: { at: [-0.04, -0.14, 0.5], blade: [0, -0.3, 0.95], edge: [0, -0.95, -0.3] }, twoHand: true },
+  { t: 0.62, e: 0.8, hips: [0.21, 0.27, 0, 0.32, 0, 0], chest: [0.58, 0, 0], head: [-0.3, 0, 0], R: { at: [-0.04, -0.2, 0.48], blade: [0, -0.42, 0.9], edge: [0, -0.9, -0.42] }, twoHand: true },
+  { t: 1.0, e: 1.5, R: { at: [-0.24, -0.04, 0.26], blade: [0.1, 0.55, 0.8], edge: [0, -0.8, 0.55] }, L: { arm: [0.1, 0.2, 0.5, 0.2] } },
+];
+const HOOK_FIRE: Key[] = [
+  { t: 0, L: { arm: [0.2, 0.15, 0.6, 0.2], curl: 0.6 } },
+  { t: 0.06, e: 1.2, chest: [0, 0.35, 0], L: { at: [0.26, 0.12, 0.02], curl: 0.9 } },
+  { t: 0.12, e: 0.5, chest: [0, -0.3, 0], L: { reach: 0.97, curl: 0.05 } },
+  { t: 0.24, chest: [0, -0.3, 0], L: { reach: 0.97, curl: 0.05 } },
+  { t: 0.34, e: 1.3, L: { reach: 0.8, curl: 0.3 } },
+];
+const HOOK_PULL: Key[] = [
+  { t: 0, L: { reach: 0.95, curl: 0.1 } },
+  { t: 0.1, e: 1.3, hips: [0.06, 0.03, 0, 0.1, -0.15, 0], chest: [0.15, -0.3, 0], L: { reach: 0.99, curl: 1 } },
+  { t: 0.24, e: 0.5, hips: [-0.1, 0.1, 0, -0.12, 0.4, 0], chest: [-0.15, 0.7, 0], L: { at: [0.2, -0.1, 0.05], curl: 1 } },
+  { t: 0.5, e: 1.3, L: { arm: [0.1, 0.15, 0.4, 0.2], curl: 0.5 } },
+];
+const DRAW: Key[] = [
+  { t: 0, R: { arm: [0.1, 0.15, 0.5, 0.3] } },
+  { t: 0.12, e: 1.2, chest: [0.05, -0.2, 0], R: { at: [-0.3, -0.3, 0.14], blade: [-0.1, -0.86, -0.5], edge: [-1, 0, 0] } },
+  { t: 0.2, e: 0.6, chest: [0, 0.2, 0], R: { at: [-0.34, 0.1, 0.34], blade: [0.1, -0.3, 0.95], edge: [0, -0.95, -0.3] } },
+  { t: 0.34, e: 1.2, R: { at: [-0.24, -0.04, 0.26], blade: [0.1, 0.55, 0.8], edge: [0, -0.8, 0.55] } },
+];
+const HIT: Key[] = [
+  { t: 0 }, { t: 0.08, e: 0.5, hips: [-0.08, 0.06, 0, -0.12, 0, 0.05], chest: [-0.25, 0.2, 0.1], head: [-0.2, 0.2, 0.1] }, { t: 0.32, e: 1.4 },
+];
+const CLIPS: Record<HeroActionName, Key[]> = { slash1: SLASH1, slash2: SLASH2, slash3: SLASH3, hookFire: HOOK_FIRE, hookPull: HOOK_PULL, draw: DRAW, sheathe: [...DRAW].reverse().map((k, i, l) => ({ ...k, t: 0.46 - (k.t / 0.34) * 0.46, e: l[i - 1]?.e })), hit: HIT };
+
+const A = new Pose(), B = new Pose();
+
+/**
+ * Lay an action over `pose` (the body's own pose, already built). Returns true while the sword should be in the hand.
+ */
+export function applyAction(name: HeroActionName, t: number, pose: Pose, S: Solver, c: ActionCtx): boolean {
+  const keys = CLIPS[name], spec = ACTIONS[name];
+  const tt = clamp(t, 0, spec.dur);
+  let i = 0;
+  while (i < keys.length - 2 && tt > keys[i + 1].t) i++;
+  const k0 = keys[i], k1 = keys[i + 1];
+  setKey(k0, pose, A, S, c); setKey(k1, pose, B, S, c);
+  let u = clamp((tt - k0.t) / Math.max(1e-4, k1.t - k0.t), 0, 1);
+  u = Math.pow(u * u * (3 - 2 * u), k1.e ?? 1);
+  A.lerp(B, u, u);
+  // fade in at once, fade out over the recovery
+  const w = Math.min(ss(0, 0.05, tt), ss(spec.dur, spec.dur - 0.16, tt));
+  // the arms and trunk take the move whole; the pelvis only leans into it
+  const hx = pose.hips.x + (A.hips.x - pose.hips.x) * w, hy = pose.hips.y + (A.hips.y - pose.hips.y) * w, hz = pose.hips.z + (A.hips.z - pose.hips.z) * w;
+  const rx = pose.hipsRot.x + (A.hipsRot.x - pose.hipsRot.x) * w, ry = pose.hipsRot.y + (A.hipsRot.y - pose.hipsRot.y) * w, rz = pose.hipsRot.z + (A.hipsRot.z - pose.hipsRot.z) * w;
+  pose.lerp(A, w, 0);
+  pose.hips.set(hx, hy, hz); pose.hipsRot.set(rx, ry, rz);
+  if (name === 'draw') return tt > spec.windup;
+  if (name === 'sheathe') return tt < spec.strike;
+  return name === 'slash1' || name === 'slash2' || name === 'slash3' ? true : c.armed;
+}

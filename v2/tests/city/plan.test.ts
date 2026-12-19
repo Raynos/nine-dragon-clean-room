@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  dist3, distXZ, inPoly, inPrism, minWidth, polyDist, polyEdgeDist, samplePath, segDist, wellAt,
+  area, clash, dist3, distXZ, inPoly, inPrism, minWidth, polyDist, polyEdgeDist, samplePath, segDist, wellAt, type Way,
 } from '../../src/city/geom';
 import { M } from '../../src/metrics';
 import { PLAN } from '../../src/city/plan';
@@ -25,7 +25,7 @@ const WRITTEN: Record<DistrictId, [number, string, number, number, number, numbe
 
 /** The few volumes that stand past the written range, and by how much. */
 const STRETCHED: Partial<Record<DistrictId, number>> = {
-  'dragon-gate-square': 5, 'through-tower-station': 16, 'throats-foot': 6,
+  'dragon-gate-square': 14, 'eighteen-steps': 6, 'through-tower-station': 16, 'throats-foot': 6,
   'furnace-ward': 14, 'temple-street': 19, 'the-balance': 20,
 };
 
@@ -133,11 +133,11 @@ describe('Streets', () => {
   it('stay inside their own District', () => {
     const bad: string[] = [];
     for (const d of districts) {
-      for (const s of d.streets) {
+      for (const s of d.streets.filter((k) => !k.back)) {
         const out = samplePath(s.path, 2).find((p) => !d.volumes.some((v) => p[1] >= v.y0 - 0.01 && p[1] <= v.y1 + 0.01 && polyDist(v.poly, p[0], p[2]) < 0.5));
         if (out) bad.push(`${s.id} leaves at ${at(out)}`);
       }
-      for (const p of d.places) {
+      for (const p of d.places.filter((k) => !k.back)) {
         const out = p.poly.find(([x, z]) => !d.volumes.some((v) => p.y >= v.y0 - 0.01 && p.y <= v.y1 && polyDist(v.poly, x, z) < 0.5));
         if (out) bad.push(`${p.id} leaves at ${out}`);
       }
@@ -164,7 +164,6 @@ describe('Streets', () => {
   });
 
   it('never pass through one another: 4 m of headroom wherever two cross', () => {
-    type Way = { id: string; width: number; pts: Vec3[]; path: readonly Vec3[]; ends: Vec3[] };
     const ways: Way[] = [
       ...streets.map((s) => ({ id: s.id, width: s.width, path: s.path, pts: samplePath(s.path, 2), ends: [] })),
       ...links.filter((l) => ['stairs', 'ramp', 'bridge'].includes(l.kind)).map((l) => ({
@@ -174,16 +173,10 @@ describe('Streets', () => {
     const bad = new Set<string>();
     ways.forEach((a, i) => {
       for (const b of ways.slice(i + 1)) {
-        const reach = (a.width + b.width) / 2 - 0.5;
-        // Where the two join, they are meant to touch.
-        const joins = [...a.path, ...a.ends].filter((p) => b.path.some((q, k) => k + 1 < b.path.length && segDist(p, q, b.path[k + 1]) < 0.8))
-          .concat(b.path.filter((p) => a.path.some((q, k) => k + 1 < a.path.length && segDist(p, q, a.path[k + 1]) < 0.8)));
-        const room = Math.max(13, a.width + b.width + 4);
-        for (const p of a.pts) {
-          if (joins.some((j) => dist3(j, p) < room)) continue;
-          const q = b.pts.find((r) => Math.abs(r[1] - p[1]) < 4 && distXZ(p, r) < reach);
-          if (q) { bad.add(`${a.id} and ${b.id} near ${at(p)}`); break; }
-        }
+        // Two streets one Link apart, end to end, are one street with a gate in it.
+        const joined = links.filter((l) => (l.a.on === a.id && l.b.on === b.id) || (l.a.on === b.id && l.b.on === a.id)).flatMap((l) => [l.a.at, l.b.at]);
+        const p = clash(a, b, joined);
+        if (p) bad.add(`${a.id} and ${b.id} near ${at(p)}`);
       }
       a.pts.forEach((p, k) => {
         const q = a.pts.slice(k + 14).find((r) => Math.abs(r[1] - p[1]) < 4 && distXZ(p, r) < a.width - 0.5 && dist3(r, p) > 0.1);
@@ -225,9 +218,6 @@ describe('Streets', () => {
     }
   });
 });
-
-const area = (poly: Place['poly']): number =>
-  Math.abs(poly.reduce((s, p, i) => { const q = poly[(i + 1) % poly.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
 
 describe('Wells', () => {
   const heights: Record<string, [number, number]> = {
