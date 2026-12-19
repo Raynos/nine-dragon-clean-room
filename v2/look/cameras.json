@@ -1,0 +1,644 @@
+{
+ "about": "The look loop's fixed cameras for the arrival square proof. P is where the hero stands as the covered road opens onto the square (the gangway, 6 m short of the paving), facing the temple. Dome A (stand) is nine cameras on P; dome B (focus) is nine on the paving in front of the temple steps, 28 m on, its back view looking at P. Aerial distances are shortened to fit between walls 40 m apart (top 30/26, diagonals 10 up and 7.5 out, 11 up and 12 out). The orbit is twelve eye-level steps round the middle of the square. Never moved between rounds. hero is the desktop mockup's camera (behind the hero on the gangway); hero-p is the portrait mockup's, by the east rail. up looks straight up from the middle of the square at the gap overhead, north at the top of the frame.",
+ "P": {
+  "x": 0,
+  "z": 6
+ },
+ "faceTo": {
+  "x": -1.5,
+  "z": -35.5
+ },
+ "focus": {
+  "x": -1.5,
+  "z": -22
+ },
+ "viewports": {
+  "desktop": [
+   1440,
+   900,
+   1
+  ],
+  "phone": [
+   402,
+   874,
+   2
+  ],
+  "clip": [
+   1280,
+   720,
+   1
+  ]
+ },
+ "cameras": [
+  {
+   "id": "hero",
+   "group": "hero",
+   "pos": [
+    0.7,
+    2.3,
+    10.0
+   ],
+   "look": [
+    -1.0,
+    6.2,
+    -36
+   ],
+   "fov": 54,
+   "fovTall": 74
+  },
+  {
+   "id": "hero-p",
+   "group": "hero",
+   "pos": [
+    15.3,
+    2.3,
+    -1.2
+   ],
+   "look": [
+    8.6,
+    6.0,
+    -33
+   ],
+   "fov": 54,
+   "fovTall": 74
+  },
+  {
+   "id": "up",
+   "group": "sky",
+   "pos": [
+    0,
+    1.7,
+    -14
+   ],
+   "look": [
+    0,
+    60,
+    -14.01
+   ],
+   "fov": 82,
+   "fovTall": 96,
+   "up": [
+    0,
+    0,
+    -1
+   ]
+  },
+  {
+   "id": "a1-front",
+   "group": "stand",
+   "pos": [
+    0,
+    1.7,
+    6.0
+   ],
+   "look": [
+    0,
+    2.9,
+    -14.0
+   ],
+   "fov": 64,
+   "fovTall": 78
+  },
+  {
+   "id": "a2-left",
+   "group": "stand",
+   "pos": [
+    0,
+    1.7,
+    6.0
+   ],
+   "look": [
+    -20,
+    2.9,
+    6.0
+   ],
+   "fov": 64,
+   "fovTall": 78
+  },
+  {
+   "id": "a3-right",
+   "group": "stand",
+   "pos": [
+    0,
+    1.7,
+    6.0
+   ],
+   "look": [
+    20,
+    2.9,
+    6.0
+   ],
+   "fov": 64,
+   "fovTall": 78
+  },
+  {
+   "id": "a4-back",
+   "group": "stand",
+   "pos": [
+    0,
+    1.7,
+    6.0
+   ],
+   "look": [
+    0,
+    2.9,
+    26.0
+   ],
+   "fov": 64,
+   "fovTall": 78
+  },
+  {
+   "id": "a5-top",
+   "group": "stand",
+   "pos": [
+    0,
+    30,
+    6.0
+   ],
+   "look": [
+    0,
+    0,
+    6.0
+   ],
+   "fov": 72,
+   "fovTall": 72,
+   "up": [
+    0,
+    0,
+    -1
+   ]
+  },
+  {
+   "id": "a6-diag-front",
+   "group": "stand",
+   "pos": [
+    0.0,
+    10,
+    13.5
+   ],
+   "look": [
+    0,
+    0,
+    -4.0
+   ],
+   "fov": 72,
+   "fovTall": 72
+  },
+  {
+   "id": "a7-diag-left",
+   "group": "stand",
+   "pos": [
+    -7.5,
+    10,
+    6.0
+   ],
+   "look": [
+    0,
+    0,
+    6.0
+   ],
+   "fov": 72,
+   "fovTall": 72
+  },
+  {
+   "id": "a8-diag-right",
+   "group": "stand",
+   "pos": [
+    7.5,
+    10,
+    6.0
+   ],
+   "look": [
+    0,
+    0,
+    6.0
+   ],
+   "fov": 72,
+   "fovTall": 72
+  },
+  {
+   "id": "a9-diag-back",
+   "group": "stand",
+   "pos": [
+    0.0,
+    10,
+    -1.5
+   ],
+   "look": [
+    0,
+    0,
+    6.0
+   ],
+   "fov": 72,
+   "fovTall": 72
+  },
+  {
+   "id": "b1-front",
+   "group": "focus",
+   "pos": [
+    -1.5,
+    1.7,
+    -22.0
+   ],
+   "look": [
+    -1.5,
+    2.9,
+    -42.0
+   ],
+   "fov": 64,
+   "fovTall": 78
+  },
+  {
+   "id": "b2-left",
+   "group": "focus",
+   "pos": [
+    -1.5,
+    1.7,
+    -22.0
+   ],
+   "look": [
+    -21.5,
+    2.9,
+    -22.0
+   ],
+   "fov": 64,
+   "fovTall": 78
+  },
+  {
+   "id": "b3-right",
+   "group": "focus",
+   "pos": [
+    -1.5,
+    1.7,
+    -22.0
+   ],
+   "look": [
+    18.5,
+    2.9,
+    -22.0
+   ],
+   "fov": 64,
+   "fovTall": 78
+  },
+  {
+   "id": "b4-back",
+   "group": "focus",
+   "pos": [
+    -1.5,
+    1.7,
+    -22.0
+   ],
+   "look": [
+    -1.5,
+    2.9,
+    -2.0
+   ],
+   "fov": 64,
+   "fovTall": 78
+  },
+  {
+   "id": "b5-top",
+   "group": "focus",
+   "pos": [
+    -1.5,
+    26,
+    -22.0
+   ],
+   "look": [
+    -1.5,
+    0,
+    -22.0
+   ],
+   "fov": 72,
+   "fovTall": 72,
+   "up": [
+    0,
+    0,
+    -1
+   ]
+  },
+  {
+   "id": "b6-diag-front",
+   "group": "focus",
+   "pos": [
+    -1.5,
+    11,
+    -10.0
+   ],
+   "look": [
+    -1.5,
+    0,
+    -28.0
+   ],
+   "fov": 72,
+   "fovTall": 72
+  },
+  {
+   "id": "b7-diag-left",
+   "group": "focus",
+   "pos": [
+    -13.5,
+    11,
+    -22.0
+   ],
+   "look": [
+    -1.5,
+    0,
+    -22.0
+   ],
+   "fov": 72,
+   "fovTall": 72
+  },
+  {
+   "id": "b8-diag-right",
+   "group": "focus",
+   "pos": [
+    10.5,
+    11,
+    -22.0
+   ],
+   "look": [
+    -1.5,
+    0,
+    -22.0
+   ],
+   "fov": 72,
+   "fovTall": 72
+  },
+  {
+   "id": "b9-diag-back",
+   "group": "focus",
+   "pos": [
+    -1.5,
+    11,
+    -34.0
+   ],
+   "look": [
+    -1.5,
+    0,
+    -22.0
+   ],
+   "fov": 72,
+   "fovTall": 72
+  },
+  {
+   "id": "o00",
+   "group": "orbit",
+   "pos": [
+    -3.0,
+    1.7,
+    -5.5
+   ],
+   "look": [
+    -3.0,
+    3.2,
+    -23.0
+   ],
+   "fov": 64,
+   "fovTall": 78
+  },
+  {
+   "id": "o01",
+   "group": "orbit",
+   "pos": [
+    2.75,
+    1.7,
+    -7.04
+   ],
+   "look": [
+    -6.0,
+    3.2,
+    -22.2
+   ],
+   "fov": 64,
+   "fovTall": 78
+  },
+  {
+   "id": "o02",
+   "group": "orbit",
+   "pos": [
+    6.96,
+    1.7,
+    -11.25
+   ],
+   "look": [
+    -8.2,
+    3.2,
+    -20.0
+   ],
+   "fov": 64,
+   "fovTall": 78
+  },
+  {
+   "id": "o03",
+   "group": "orbit",
+   "pos": [
+    8.5,
+    1.7,
+    -17.0
+   ],
+   "look": [
+    -9.0,
+    3.2,
+    -17.0
+   ],
+   "fov": 64,
+   "fovTall": 78
+  },
+  {
+   "id": "o04",
+   "group": "orbit",
+   "pos": [
+    6.96,
+    1.7,
+    -22.75
+   ],
+   "look": [
+    -8.2,
+    3.2,
+    -14.0
+   ],
+   "fov": 64,
+   "fovTall": 78
+  },
+  {
+   "id": "o05",
+   "group": "orbit",
+   "pos": [
+    2.75,
+    1.7,
+    -26.96
+   ],
+   "look": [
+    -6.0,
+    3.2,
+    -11.8
+   ],
+   "fov": 64,
+   "fovTall": 78
+  },
+  {
+   "id": "o06",
+   "group": "orbit",
+   "pos": [
+    -3.0,
+    1.7,
+    -28.5
+   ],
+   "look": [
+    -3.0,
+    3.2,
+    -11.0
+   ],
+   "fov": 64,
+   "fovTall": 78
+  },
+  {
+   "id": "o07",
+   "group": "orbit",
+   "pos": [
+    -8.75,
+    1.7,
+    -26.96
+   ],
+   "look": [
+    0.0,
+    3.2,
+    -11.8
+   ],
+   "fov": 64,
+   "fovTall": 78
+  },
+  {
+   "id": "o08",
+   "group": "orbit",
+   "pos": [
+    -12.96,
+    1.7,
+    -22.75
+   ],
+   "look": [
+    2.2,
+    3.2,
+    -14.0
+   ],
+   "fov": 64,
+   "fovTall": 78
+  },
+  {
+   "id": "o09",
+   "group": "orbit",
+   "pos": [
+    -14.5,
+    1.7,
+    -17.0
+   ],
+   "look": [
+    3.0,
+    3.2,
+    -17.0
+   ],
+   "fov": 64,
+   "fovTall": 78
+  },
+  {
+   "id": "o10",
+   "group": "orbit",
+   "pos": [
+    -12.96,
+    1.7,
+    -11.25
+   ],
+   "look": [
+    2.2,
+    3.2,
+    -20.0
+   ],
+   "fov": 64,
+   "fovTall": 78
+  },
+  {
+   "id": "o11",
+   "group": "orbit",
+   "pos": [
+    -8.75,
+    1.7,
+    -7.04
+   ],
+   "look": [
+    0.0,
+    3.2,
+    -22.2
+   ],
+   "fov": 64,
+   "fovTall": 78
+  }
+ ],
+ "clip": [
+  {
+   "id": "k0",
+   "pos": [
+    1.6,
+    2.2,
+    12.5
+   ],
+   "look": [
+    -1.0,
+    5.5,
+    -30
+   ]
+  },
+  {
+   "id": "k1",
+   "pos": [
+    0.6,
+    1.9,
+    4.0
+   ],
+   "look": [
+    -2.5,
+    5.0,
+    -32
+   ]
+  },
+  {
+   "id": "k2",
+   "pos": [
+    -3.2,
+    1.8,
+    -6.0
+   ],
+   "look": [
+    -3.0,
+    4.6,
+    -34
+   ]
+  },
+  {
+   "id": "k3",
+   "pos": [
+    -2.0,
+    1.8,
+    -15.0
+   ],
+   "look": [
+    2.0,
+    4.4,
+    -36
+   ]
+  },
+  {
+   "id": "k4",
+   "pos": [
+    2.6,
+    1.9,
+    -21.0
+   ],
+   "look": [
+    10.0,
+    5.2,
+    -38
+   ]
+  }
+ ]
+}
