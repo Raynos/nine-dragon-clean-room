@@ -109,6 +109,7 @@ export interface WellSection {
   readonly poly: readonly Vec2[];
 }
 
+/** A vertical cut through the Mass. Its foot is paved floor, not a pit. */
 export interface Well {
   readonly id: WellId;
   readonly name: string;
@@ -248,8 +249,9 @@ export interface AnchorVolume {
 }
 
 /**
- * A slot the Mass keeps clear so a street can see the Spire's tip: every point
- * within `half` metres of the triangle from segment a-b to the tip.
+ * A slot the Mass keeps clear so a street can see a landmark, nearly always the
+ * Spire's tip: every point within `half` metres of the triangle from segment
+ * a-b (eye height) to the target.
  */
 export interface ViewCut {
   readonly id: string;
@@ -264,8 +266,8 @@ export interface Fall {
   readonly id: string;
   readonly well: WellId;
   readonly when: Partial<CityState>;
-  /** Height the fall starts from. */
-  readonly fromY: number;
+  /** Where the fall starts. It runs straight down, pushed in by the walls. */
+  readonly from: Vec3;
   readonly lands: LinkEnd;
   /** Links, or street ids, that lead up from the landing. */
   readonly waysUp: readonly string[];

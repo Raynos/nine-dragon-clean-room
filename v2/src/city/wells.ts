@@ -67,7 +67,7 @@ export const WELLS: readonly Well[] = [
   {
     id: 'crane-well', name: 'Crane Well', zh: '鶴井', spire: true,
     landmark: { name: 'the gold balance-beam crown', at: [184, 490, 196] }, updraft: 'wind',
-    sections: [ring(375, 155, 162, 14, 11, ROUND), ring(412, 153, 163, 13, 13, ROUGH_B), ring(450, 152, 165, 14, 12, ROUND)],
+    sections: [ring(375, 155, 162, 14, 11, ROUND), ring(412, 153, 160, 13, 12, ROUGH_B), ring(450, 152, 159, 14, 12, ROUND)],
   },
   {
     id: 'lantern-well', name: 'Lantern Well', zh: '燈井', spire: false,

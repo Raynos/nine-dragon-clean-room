@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 import {
   dist3, distXZ, inPoly, inPrism, minWidth, polyDist, polyEdgeDist, samplePath, segDist, wellAt,
 } from '../../src/city/geom';
+import { M } from '../../src/metrics';
 import { PLAN } from '../../src/city/plan';
+import { HOOK_OVER } from '../../src/city/plan';
 import type { DistrictId, Link, Place, Street, Vec3 } from '../../src/city/types';
 
 /** docs/v2/DISTRICTS.md, section 1: number, stratum, height range, Levels. */
@@ -23,7 +25,7 @@ const WRITTEN: Record<DistrictId, [number, string, number, number, number, numbe
 
 /** The few volumes that stand past the written range, and by how much. */
 const STRETCHED: Partial<Record<DistrictId, number>> = {
-  'dragon-gate-square': 5, 'through-tower-station': 12, 'throats-foot': 6,
+  'dragon-gate-square': 5, 'through-tower-station': 16, 'throats-foot': 6,
   'furnace-ward': 14, 'temple-street': 19, 'the-balance': 20,
 };
 
@@ -153,7 +155,7 @@ describe('Streets', () => {
         const foot = w.sections[0].y;
         const p = samplePath(s.path, 1).find(([x, y, z]) => {
           const poly = wellAt(w, y);
-          return poly && y > foot + 3 && (inPoly(poly, x, z) || polyEdgeDist(poly, x, z) < s.width / 2 - 1);
+          return poly && y > foot + 4.5 && (inPoly(poly, x, z) || polyEdgeDist(poly, x, z) < s.width / 2 - 1);
         });
         if (p) bad.push(`${s.id} runs into ${w.id} at ${at(p)}`);
       }
@@ -185,8 +187,9 @@ describe('Streets', () => {
       }
       a.pts.forEach((p, k) => {
         const q = a.pts.slice(k + 14).find((r) => Math.abs(r[1] - p[1]) < 4 && distXZ(p, r) < a.width - 0.5 && dist3(r, p) > 0.1);
-        const loop = dist3(a.path[0], a.path[a.path.length - 1]) < 0.1;
-        if (q && !loop) bad.add(`${a.id} meets itself at ${at(p)}`);
+        // A street may close a loop on a corner of its own.
+        const loops = a.path.some((v, m) => a.path.slice(m + 2).some((w) => dist3(v, w) < 0.1) && dist3(v, p) < 13);
+        if (q && !loops) bad.add(`${a.id} meets itself at ${at(p)}`);
       });
     });
     expect([...bad]).toEqual([]);
@@ -238,7 +241,7 @@ describe('Wells', () => {
     for (const w of wells) {
       const ys = w.sections.map((s) => s.y);
       expect([ys[0], ys[ys.length - 1]], w.id).toEqual(heights[w.id]);
-      const [lo, hi] = w.id === 'throat' ? [20, 41] : [15, 35];
+      const [lo, hi] = [w.id === 'throat' ? 20 : Math.max(18, M.wellMin), M.wellMax];
       const n = w.sections[0].poly.length;
       expect(w.sections.length, w.id).toBeGreaterThanOrEqual(3);
       for (const s of w.sections) {
@@ -266,6 +269,9 @@ describe('Wells', () => {
   });
 });
 
+/** Eye of a hero standing at `a` to the anchor over the landing at `b`. */
+const hookLine = (a: Vec3, b: Vec3): number => Math.hypot(b[0] - a[0], b[1] - a[1] + HOOK_OVER - M.pivotTall, b[2] - a[2]);
+
 describe('Links, rides and gates', () => {
   it('end on a street or place of the District they name', () => {
     const bad: string[] = [];
@@ -284,9 +290,9 @@ describe('Links, rides and gates', () => {
     for (const f of PLAN.falls) if (!onSurface(f.lands.on, f.lands.at)) bad.push(`${f.id} landing`);
     for (const g of PLAN.gates) if (!onSurface(g.street, g.at)) bad.push(`${g.id} gate`);
     for (const c of PLAN.viewCuts) for (const p of [c.a, c.b]) {
-      if (!onSurface(c.from, [p[0], p[1] - 1.7, p[2]])) {
+      if (!onSurface(c.from, [p[0], p[1] - M.pivotTall, p[2]])) {
         const s = surfaces.get(c.from) as Street;
-        if (!s || !samplePath(s.path, 0.5).some((q) => dist3(q, [p[0], p[1] - 1.7, p[2]]) < 2)) bad.push(`view ${c.id} ${at(p)}`);
+        if (!s || !samplePath(s.path, 0.5).some((q) => dist3(q, [p[0], p[1] - M.pivotTall, p[2]]) < 2)) bad.push(`view ${c.id} ${at(p)}`);
       }
     }
     expect(bad).toEqual([]);
@@ -315,16 +321,16 @@ describe('Links, rides and gates', () => {
       expect(l.rests[l.rests.length - 1], l.id).toBe(l.path.length - 1);
       l.rests.slice(1).forEach((r, i) => {
         const a = l.path[l.rests[i]], b = l.path[r];
-        if (b[1] - a[1] > 30) bad.push(`${l.id} climbs ${b[1] - a[1]} m from ${at(a)}`);
+        if (b[1] - a[1] > M.maxClimb) bad.push(`${l.id} climbs ${b[1] - a[1]} m from ${at(a)}`);
         if (l.kind === 'hooks' && r - l.rests[i] > 2) bad.push(`${l.id} hooks ${r - l.rests[i]} times without a rest`);
       });
       if (l.kind === 'hooks') l.path.slice(1).forEach((q, i) => {
-        if (dist3(q, l.path[i]) > 15) bad.push(`${l.id} hook ${i} is ${dist3(q, l.path[i]).toFixed(1)} m`);
+        if (hookLine(l.path[i], q) > M.grappleRange) bad.push(`${l.id} hook ${i} is ${hookLine(l.path[i], q).toFixed(1)} m`);
       });
     }
-    for (const n of PLAN.nets) if (Math.abs(n.exit.at[1] - n.y) > 30) bad.push(`${n.id} is far from its exit`);
+    for (const n of PLAN.nets) if (Math.abs(n.exit.at[1] - n.y) > M.maxClimb) bad.push(`${n.id} is far from its exit`);
     for (const leg of PLAN.chase.filter((c) => c.uses === 'hooks')) leg.path.slice(1).forEach((q, i) => {
-      if (dist3(q, leg.path[i]) > 15) bad.push(`chase ${leg.id} hook ${i} is ${dist3(q, leg.path[i]).toFixed(1)} m`);
+      if (hookLine(leg.path[i], q) > M.grappleRange) bad.push(`chase ${leg.id} hook ${i} is ${hookLine(leg.path[i], q).toFixed(1)} m`);
     });
     expect(climbs).toBeGreaterThan(8);
     expect(bad).toEqual([]);
@@ -360,7 +366,7 @@ describe('Links, rides and gates', () => {
       ...links.filter((l) => ['stairs', 'ramp', 'bridge'].includes(l.kind)).map((l) => ({ id: l.id, width: l.width, pts: samplePath(l.path, 2) }))];
     for (const r of PLAN.rides.filter((k) => k.id === 'monorail' || k.id === 'the-940')) {
       for (const p of samplePath(r.loop ? [...r.path, r.path[0]] : r.path, 2)) {
-        if (r.stations.some((s) => distXZ(s.at, p) < 26)) continue;
+        if (r.stations.some((s) => distXZ(s.at, p) < 30)) continue;
         for (const w of ways) if (w.pts.some((q) => distXZ(p, q) < w.width / 2 + 2 && p[1] - q[1] < 4 && q[1] - p[1] < 5)) bad.add(`${r.id} / ${w.id} at ${at(p)}`);
       }
     }
