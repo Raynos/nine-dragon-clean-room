@@ -446,3 +446,47 @@ Still wrong: her lamp is a brass button with a bright middle until it
 is dark round her; in the tea stall's shade the coat is close to the
 white jacket of a man at the counter, and only its length and the tube
 tell them apart there.
+
+## Loop round 8 (2026-12-19): the paint
+
+Pictures in r8/: faces.jpg (studio, 0.8 m) and six moments of the
+first scene from the game at 402x874 (the shape it was judged at) and
+1440x900. Round 7's sheets are gone.
+
+| Thing                | R7  | R8  |
+|----------------------|-----|-----|
+| People               | 5.5 | 6   |
+| Animation and acting | 5.5 | 5.5 |
+| Staging and camera   | 7   | 7   |
+| Light                | 6   | 6   |
+| Background           | 7.5 | 7.5 |
+
+What changed:
+
+- Skin in zones: red through the middle (cheeks, on toward the ears,
+  the nose's tip and wings), nothing on the brow so it is the palest,
+  greyer and darker along the jaw and under it, a hollow under each
+  eye. An old face has less red, in broken patches.
+- The socket's shade lies in the corner by the nose and under the brow
+  and no longer over the whole lid.
+- Upper lids open a tenth further and their edge is thinner: at rest
+  the Courier's iris is clear but for its top. Nobody looks sleepy.
+- Nostrils are two dark commas with a lit middle, and a soft crease
+  goes round each wing. The shade under the nose is a fifth lighter.
+- Brows are three thin rows of hairs, each thick only in its middle,
+  over a soft shade and painted hairs that vary in weight: they have a
+  head, a body and a tail instead of an outline.
+- Pores are close on the nose and the cheeks beside it, few elsewhere.
+
+Polish, People line: "lids and mouths hold at 1 m": lids pass now,
+mouths do not (no depth at the corners; lips one flat colour).
+
+Still wrong, worst first:
+
+1. Siu Ling's cheeks are two round patches in the studio's flat light;
+   in the square's sun they read as a child out in the cold.
+2. The Courier's brows are still heavy and near black. Hairs now, but
+   a lot of them.
+3. Mouths: no corner depth, no wet inner edge, lips one flat colour.
+4. Skin still has one grain of bump everywhere (the material's, not
+   the paint's), and no light gets under it at the ears and nose.
