@@ -290,6 +290,8 @@ export class KitBatch {
     const mesh = new THREE.InstancedMesh(geo, material, room);
     mesh.matrixAutoUpdate = false;
     if (part.small) mesh.layers.set(LAYER_SMALL);
+    mesh.receiveShadow = true;
+    mesh.castShadow = !part.small && this.kit.tier.name !== 'phone';
     mesh.name = `kit:${part.mat}`;
     return mesh;
   }

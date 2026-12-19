@@ -24,11 +24,14 @@ export const DAY = {
   sunColor: [1.0, 0.93, 0.82] as const,
   sunPower: 5.4,
   /** the sky's light on an upward face and the bounce on a downward one, as radiance */
-  sky: [0.5, 0.68, 1.0] as const,
-  bounce: [0.62, 0.55, 0.46] as const,
-  skyPower: 1.0,
-  zenith: [0.1, 0.26, 0.7] as const,
-  horizon: [0.6, 0.78, 1.0] as const,
+  sky: [0.44, 0.64, 1.0] as const,
+  bounce: [0.42, 0.36, 0.29] as const,
+  skyPower: 1.75,
+  /** what the sunlit paving throws back up at walls and the undersides of things */
+  ground: [1.0, 0.84, 0.62] as const,
+  groundPower: 0.62,
+  zenith: [0.06, 0.2, 0.7] as const,
+  horizon: [0.5, 0.72, 1.0] as const,
   /** haze: share of light lost per metre at the hero's own height, and the height over which it thins by e */
   haze: 0.0015,
   hazeHeight: 150,
@@ -105,6 +108,8 @@ export class Day {
   readonly haze = uniform(DAY.haze);
   /** the height the haze is measured from: the hero's */
   readonly ref = uniform(260);
+  /** the height of the paving the hero stands on: what the sun bounces off */
+  readonly ground = uniform(260);
   /** how much of the lamps' light is left in full day */
   readonly lampsLeft = uniform(0.1);
 
@@ -154,6 +159,23 @@ export class Day {
     return mix(float(1), lit, inside.mul(this.farOn));
   }
 
+  /**
+   * TSL: the sun come back up off the paving, on a surface at `p` facing `n`: most on the undersides of things and
+   * low on walls, none on what faces up, and only where the paving in front of the wall is itself in sun.
+   */
+  bounceAt(p: N, n: N): N {
+    const face = clamp(float(0.5).sub(n.y.mul(0.6)), 0, 1);
+    const fall = exp(max(p.y.sub(this.ground), 0).div(-12)).mul(0.82).add(0.18);
+    const before = vec3(p.x.add(n.x.mul(4)), this.ground.add(0.4), p.z.add(n.z.mul(4)));
+    const sun = this.farAt(before, vec3(0, 1, 0)).mul(0.8).add(0.2);
+    return vec3(DAY.ground[0], DAY.ground[1], DAY.ground[2]).mul(DAY.groundPower).mul(face).mul(fall).mul(sun).mul(this.at(p));
+  }
+  /** TSL: the sun through something thin (cloth, a leaf, paper) seen from its shaded side */
+  throughAt(p: N, n: N): N {
+    const back = max(dot(n.negate(), this.sunDir), 0);
+    return this.sunColor.mul((DAY.sunPower / Math.PI) * 0.6).mul(back).mul(this.farAt(p, n.negate())).mul(this.at(p));
+  }
+
   /** for a material's receivedShadowNode: the real shadow times the far one */
   readonly received = (shadow: N): N => shadow.mul(this.farAt(positionWorld, normalWorldGeometry));
 
@@ -170,13 +192,13 @@ export class Day {
     const az = atan(d.x, d.z).mul(1 / (2 * Math.PI));
     const h = d.y.div(length(d.xz).add(1e-3));
     const tap = (u: N, v: N): N => {
-      const big = texture(nz, vec2(u.mul(2).add(t.mul(0.0004)), v.mul(0.55).add(0.31))).level(0).g;
-      const mid = texture(nz, vec2(u.mul(5).add(t.mul(0.0007)), v.mul(1.5).add(0.07))).level(0).r;
+      const big = texture(nz, vec2(u.mul(2).add(t.mul(0.0004)), v.mul(0.36).add(0.31))).level(0).g;
+      const mid = texture(nz, vec2(u.mul(5).add(t.mul(0.0007)), v.mul(1.1).add(0.07))).level(0).r;
       return big.mul(0.62).add(mid.mul(0.38));
     };
     const fine = texture(nz, vec2(az.mul(14), h.mul(4.5))).level(0).r.sub(0.5).mul(0.09);
     const shape = tap(az, h).add(fine);
-    const thr = mix(float(0.47), float(0.76), smoothstep(0.0, 1.0, h));
+    const thr = mix(float(0.45), float(0.74), smoothstep(0.0, 1.5, h));
     const dens = smoothstep(thr, thr.add(0.05), shape).mul(smoothstep(0.0, 0.035, h));
     // lit from the sun's side and from above: a second read a step towards the sun says how much cloud is in the way
     const dAz = az.sub(atan(s.x, s.z).mul(1 / (2 * Math.PI)));
@@ -184,7 +206,7 @@ export class Day {
     const toward = tap(az.sub(wrap.sign().mul(0.006)), h.add(0.05)).add(fine);
     const shade = smoothstep(thr.sub(0.02), thr.add(0.16), toward);
     const body = smoothstep(thr, thr.add(0.3), shape);
-    const white = vec3(1.55, 1.5, 1.42), grey = vec3(0.5, 0.6, 0.8);
+    const white = vec3(1.7, 1.64, 1.54), grey = vec3(0.42, 0.52, 0.76);
     let cloud: N = mix(white, grey, clamp(shade.mul(0.75).add(body.mul(0.3)), 0, 1));
     // the base is in its own shade; the far ones sink into the haze
     cloud = mix(cloud, this.horizon.mul(1.05), exp(h.mul(-9)).mul(0.75));

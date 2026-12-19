@@ -77,7 +77,9 @@ export function makeWetGround(ctx: LookCtx, y = 0): WetGround {
   const seam = float(1).sub(smoothstep(0.004, 0.014, seamD));
   const plateRust = smoothstep(0.5, 0.75, nB.r.mul(0.6).add(nA.g.mul(0.3)).add(float(1).sub(smoothstep(0.0, 0.12, seamD)).mul(0.35)));
   const pud = mix(max(dip, inJoint.mul(0.85)), dip.mul(0.5), inPlate).mul(ctx.wet);
-  const damp = smoothstep(0.3, 0.6, low).mul(0.4).add(0.6).mul(ctx.wet);
+  // at night it rains and all of it is wet; by day the shower has passed: water in the dips, damp round them, dry stone between
+  const dayG = ctx.day.at(P);
+  const damp = mix(smoothstep(0.3, 0.6, low).mul(0.4).add(0.6), smoothstep(0.46, 0.6, low).mul(0.85), dayG).mul(ctx.wet);
 
   // every slab its own stone: you can count them
   const stone = mix(vec3(0.07, 0.07, 0.072), vec3(0.2, 0.19, 0.18), sh.mul(sh)).mul(nB.g.mul(0.3).add(0.85)).mul(nC.r.mul(0.25).add(0.87));
@@ -129,11 +131,11 @@ export function makeWetGround(ctx: LookCtx, y = 0): WetGround {
     refl = refl.add(src.sample(uvi).level(lod).rgb.mul(wts[i]));
   });
   const F = float(0.04).add(float(0.96).mul(pow(float(1).sub(nDotV), 4)));
-  const gloss = mix(float(0.8), float(1), pud).mul(mix(float(0.35), float(1), ctx.wet));
+  const gloss = mix(float(0.8), float(1), pud).mul(mix(float(0.35), float(1), ctx.wet)).mul(mix(float(1), damp.mul(0.75).add(0.25), dayG));
   const mirror = refl.clamp(0, 24).mul(F).mul(gloss);
 
   // stone seen by day is paler than stone seen by lamp
-  mat.colorNode = alb.mul(mix(vec3(1), vec3(2.5, 2.3, 2.05), ctx.day.at(P)));
+  mat.colorNode = alb.mul(mix(vec3(1), vec3(2.9, 2.5, 2.0), dayG));
   mat.roughnessNode = clamp(rough, 0.03, 1);
   mat.metalnessNode = inPlate.mul(0.55).mul(float(1).sub(plateRust));
   mat.normalNode = transformNormalToView(Nw);

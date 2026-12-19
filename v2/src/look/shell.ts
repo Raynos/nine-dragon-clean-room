@@ -78,8 +78,11 @@ export function makeShellMaterial(ctx: LookCtx): Shell {
   const stain = texture(ctx.noise, vec2(u.mul(0.09), p.y.mul(0.011))).r;
   const storey = float(1).sub(smoothstep(0.0, 0.04, min(at.y, float(1).sub(at.y)))).mul(float(1).sub(far));
   const dayP = ctx.day.at(p);
-  const concrete = tint.xyz.mul(mix(float(0.42), float(0.95), dayP)).mul(block).mul(stain.mul(0.6).add(0.55)).mul(float(1).sub(storey.mul(0.45)));
-  const wallCol = mix(concrete, vec3(0.018, 0.022, 0.028), max(pane, sign.mul(float(1).sub(far))));
+  // by day a tower is painted: cream, ochre, jade or coral, a tower at a time, washed and patched but not grimy
+  const cream = vec3(0.93, 0.86, 0.7), ochre = vec3(0.9, 0.72, 0.45), jade = vec3(0.6, 0.8, 0.7), coral = vec3(0.94, 0.62, 0.52);
+  const paint = mix(mix(cream, ochre, step(0.34, t4)), mix(jade, coral, step(0.82, t4)), step(0.62, t4)).mul(t2.mul(0.2).add(0.72));
+  const concrete = mix(tint.xyz.mul(0.42).mul(block).mul(stain.mul(0.6).add(0.55)), paint.mul(block.mul(0.35).add(0.65)).mul(stain.mul(0.3).add(0.76)), dayP).mul(float(1).sub(storey.mul(0.45)));
+  const wallCol = mix(concrete, mix(vec3(0.018, 0.022, 0.028), vec3(0.05, 0.075, 0.1), dayP), max(pane, sign.mul(float(1).sub(far))));
 
   // ---- floors: wet stone in 2 m flags; treads where it slopes ----
   const jd = min(abs(fract(p.x.div(2)).sub(0.5)), abs(fract(p.z.div(2)).sub(0.5)));
@@ -99,7 +102,7 @@ export function makeShellMaterial(ctx: LookCtx): Shell {
   m.colorNode = col;
 
   const night = float(1).sub(dayP);
-  const fill = ctx.lamps.fill(p, ng).mul(ctx.day.lamps(p)).add(ctx.lamps.skyLight(p, ng).mul(night));
+  const fill = ctx.lamps.fill(p, ng).mul(ctx.day.lamps(p)).add(ctx.lamps.skyLight(p, ng).mul(night)).add(ctx.day.bounceAt(p, ng));
   // by day a window is dark glass that takes the sky; its lamp is a trace
   const lampOn = mix(float(1), float(0.06), dayP);
   m.emissiveNode = col.mul(fill).add(glow.mul(lit).mul(wall).mul(windows).mul(lampOn)).add(signCol.mul(signLit).mul(wall).mul(windows).mul(1.3).mul(lampOn)).add(tint.xyz.mul(is('shop')).mul(0.5).mul(lampOn));

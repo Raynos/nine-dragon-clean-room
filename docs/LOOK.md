@@ -324,3 +324,48 @@ The kit carries on with A for grade and B for mist and neon.
   placed by hand there, only from the plan and `cell.dress`.
 - Several openings in view need a small array in `lamps.opening`.
 - A crowd and the hero, to judge scale and light on skin and cloth.
+
+## Daylight (rounds 14 and 15)
+
+The city above 240 m stands in sun; only the undercity keeps the night
+rig. Which one a place gets is decided by height, never by a switch
+(`look/day.ts`): night at and below 150 m, day at and above 240 m, both
+between. `?day=0` or `?day=1` holds one for a picture.
+
+- **Sun:** bearing 225, 60 degrees up, the planner's, as data (`DAY.sun`).
+- **Shadows:** the real one reaches 36 m from the hero. Beyond that a far
+  shadow is drawn once from the city's blocks into one map 640 m across
+  and kept until the hero has moved 48 m (about 2 ms a redraw).
+- **Sky fill and bounce:** a blue fill from above, and the sun come back
+  up off the paving onto walls and the undersides of things, only where
+  the paving in front of them is itself in sun. Cloth, leaves and paper
+  let the sun through from behind.
+- **Sky and haze:** blue to pale at the horizon, cumulus on a far wall
+  round the city, haze that thickens with distance and with depth.
+- **Materials by day:** grime, peeling and rust drop to a trace; paints
+  are lifted (cream, ochre, jade, coral, faded red); far towers are
+  painted a tower at a time; paving is warm stone, wet in the dips and
+  dry between; windows are dark glass. Lamps, neon and lit windows are
+  out, and the lamp field is neither baked nor read.
+- **The cut:** until the opened plan is built, nothing of the old massing
+  is drawn above 278 m round the square but the planner's named blocks
+  (`OPEN`; `?open=0` puts it back). Only drawing changes.
+
+`look/place.ts` dresses a hand-built place from a Build: homes written as
+text become kit bays, a module a letter; other parts take the material
+their shade asks for; set pieces go on marks. `?place=test` shows a test
+wall on the square.
+
+| Phone, first view by day      | Draws | Triangles |
+|-------------------------------|-------|-----------|
+| 402x874, nine people in sight | 261   | 0.92M     |
+| 874x402, nine people in sight | 266   | 0.96M     |
+| of which the sun's shadow     | 22    | 0.08M     |
+
+Over the 250 budget: each body is four draws, drawn again in the mirror.
+
+What still loses, against the painting and Signal Dunes: sky is a tenth
+of the desktop view (the new square's shape settles it); only the hero
+throws a clear shadow far from the camera; clouds are not yet tall; the
+environment capture is taken once, by day; shaders are still built
+during play as streamed pieces first appear.
