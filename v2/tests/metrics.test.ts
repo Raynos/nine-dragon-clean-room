@@ -19,7 +19,15 @@ describe('the metrics file', () => {
     expect(M.maxClimb).toBe(2 * M.grappleRange);
     expect(M.freefallCap).toBeLessThanOrEqual(M.topSpeed);
     expect(M.updraftLift).toBeGreaterThan(M.glideSink);
+    expect(M.railSpeed + M.sprintSpeed).toBeLessThanOrEqual(M.topSpeed); // streaming is built for topSpeed
     expect(M.ledgeJump).toBeLessThan(M.storeyHeight); // a storey is never one jump
+    // what is built to is under what can be done, and what must not be jumped is over it
+    for (const k of ['GapRun', 'GapSprint', 'GapDouble', 'LedgeJump', 'LedgeDoubleJump'] as const) {
+      const limit = M[(k[0].toLowerCase() + k.slice(1)) as keyof typeof M];
+      expect(M[`design${k}`], k).toBeLessThan(limit * 0.9);
+    }
+    expect(M.wellMin).toBeGreaterThan(M.gapDouble + 2);
+    expect(M.headroomMin).toBeGreaterThan(2 * (M.bodyRadius + M.bodyHalfHeight + M.bodySkin) - 1e-9);
   });
 
   it('is the only place in the moving code that spells a movement number out', () => {

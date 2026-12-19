@@ -1,0 +1,215 @@
+// Somebody to fight: a player made of ordinary input. It sees what a player sees (where foes are, which
+// telegraphs are up), a human moment late, and it has the stick, the camera and the buttons, nothing else.
+// The tests measure fights with it and `?arena=1&bot=1` watches it play.
+import type { Look } from '../actors/mover';
+import type { Vec } from '../core/hook';
+import type { Action } from '../core/input';
+import { angDiff, clamp, Rng } from '../core/rng';
+import type { Foe } from '../foes/foe';
+import { pathLength, type Way } from '../foes/nav';
+import { M } from '../metrics';
+import { RULES, WEAPONS } from './data';
+import { tellLive, type Tell } from './events';
+import type { FightControls } from './fighter';
+import type { Fight } from './fight';
+
+/** a hand on the pad: the same questions core/input.ts answers, on the fight's clock */
+export class Hand implements FightControls {
+  move = { x: 0, y: 0 };
+  now = 0;
+  private down = new Map<Action, number>();
+  private pressed = new Map<Action, number>();
+  press(a: Action) { if (!this.down.has(a)) { this.down.set(a, this.now); this.pressed.set(a, this.now); } }
+  release(a: Action) { this.down.delete(a); }
+  tap(a: Action) { this.press(a); this.release(a); }
+  isHeld(a: Action) { return this.down.has(a); }
+  heldFor(a: Action) { return this.down.has(a) ? this.now - this.down.get(a)! : 0; }
+  consume(a: Action, buffer = 0.16) {
+    const t = this.pressed.get(a);
+    if (t === undefined || this.now - t > buffer + 1e-9) return false;
+    this.pressed.delete(a);
+    return true;
+  }
+}
+
+export interface Skill {
+  /** seconds from a telegraph showing to knowing it is there */
+  react: number;
+  /** how often it sees a blow coming at all */
+  heed: number;
+  /** presses dodge this long before the blow, give or take */
+  early: number;
+  jitter: number;
+  /** aim error (rad) */
+  aim: number;
+}
+/** an ordinary player: reads most wind-ups, misses some, and presses a bit early or late */
+export const ORDINARY: Skill = { react: 0.25, heed: 0.8, early: 0.16, jitter: 0.07, aim: 0.02 };
+/** holds attack and walks at them */
+export const CARELESS: Skill = { react: 9, heed: 0, early: 0, jitter: 0, aim: 0.04 };
+
+export class Bot {
+  readonly hand = new Hand();
+  readonly look: Look = { yaw: 0, pitch: 0 };
+  foe: Foe | null = null;
+  /** where it goes when there is nobody to fight */
+  goal: Vec | null = null;
+  private plans = new Map<Tell, { off: number; heed: boolean }>();
+  private rng: Rng;
+  private way: Way[] | null = null;
+  private wayT = 0;
+  private hookT = 0;
+  private dodgeDir: { x: number; z: number } | null = null;
+
+  constructor(readonly fight: Fight, readonly skill: Skill = ORDINARY, seed: number | string = 'bot', readonly use: { ranged?: boolean; hook?: boolean; heavy?: boolean } = { ranged: true, hook: true, heavy: true }) { this.rng = new Rng(seed); }
+
+  /** world stick */
+  private stick(x: number, z: number, k = 1): void {
+    const s = Math.sin(this.look.yaw), c = Math.cos(this.look.yaw), m = this.hand.move;
+    m.x = (c * x - s * z) * k; m.y = (-s * x - c * z) * k;
+  }
+
+  /** reads the fight and sets the hand for this tick */
+  think(): void {
+    const { fight: f, hand, skill } = this, p = f.hero.pos;
+    hand.now += M.tick;
+    this.hookT -= M.tick; this.wayT -= M.tick;
+    hand.move.x = hand.move.y = 0;
+    if (!f.fighter.alive) { hand.release('fire'); return; }
+    this.choose();
+    const t = this.foe;
+    if (t) this.lookAt(t);
+    if (this.dodge()) return;
+    if (!t) {
+      hand.release('fire');
+      if (this.goal) {
+        const x = this.goal.x - p.x, z = this.goal.z - p.z;
+        this.look.yaw += angDiff(this.look.yaw, Math.atan2(-x, -z)) * 0.08; this.look.pitch *= 0.95;
+        this.walkTo(this.goal, Math.hypot(x, z));
+      }
+      return;
+    }
+
+    const dx = t.pos.x - p.x, dz = t.pos.z - p.z, d = Math.hypot(dx, dz) || 1e-3, up = t.pos.y - p.y;
+    const reachable = Math.abs(up) < 1.5;
+    if (f.fighter.drawn === 'ranged') {
+      if (!this.wantsBow(t, d)) { hand.tap('holster'); return; }
+      return this.shoot(t, d);
+    }
+    if (this.use.ranged && this.wantsBow(t, d) && f.fighter.has('crossbow') && f.hero.grounded) { hand.tap('holster'); return; }
+    // the hook: a runner, a man on a balcony, a jiangshi's talisman
+    if (this.use.hook && f.fighter.hookFoe === t && this.hookT <= 0 && (!reachable || t.kind.brain === 'fetch' || t.kind.talisman) && !t.kind.heavy) { this.hookT = 1; hand.tap('grapple'); return; }
+    const anchor = f.hero.hook;
+    if (this.use.hook && !reachable && up > 1.5 && anchor && this.hookT <= 0 && f.hero.grounded && Math.abs(anchor.land.y - t.pos.y) < 2) { this.hookT = 1.5; hand.tap('grapple'); return; }
+
+    const w = WEAPONS[f.fighter.melee], near = d - t.kind.radius;
+    // hold off at the edge of its reach while a blow it has seen is on the way
+    const threat = this.coming(t);
+    if (reachable && near < w.lights[0].reach + 0.8 && !(threat && threat.left < 0.35 && this.plans.get(threat.tell)?.heed)) {
+      this.stick(dx / d, dz / d, near > 1 ? 1 : 0.35);
+      const rest = t.st === 'stagger' || t.st === 'down' || t.st === 'fallen' || (t.st === 'attack' && !!t.act?.tell.struck);
+      const heavy = this.use.heavy && f.hero.stamina > 60 && ((t.guarding && !rest) || t.st === 'fallen' || (rest && t.kind.elite));
+      if (heavy) hand.tap('heavy');
+      else if (!t.guarding || rest || !this.use.heavy) hand.tap('attack');
+      else this.stick(dz / d, -dx / d); // a guard up: round it until the stamina is back
+      return;
+    }
+    this.walkTo(reachable ? t.pos : this.vantage(t) ?? t.pos, d);
+  }
+  /** out from under a balcony: the nearest spot that can see who is up there */
+  private spot: { for: Foe; at: Vec | null; t: number } | null = null;
+  private vantage(t: Foe): Vec | null {
+    const f = this.fight, p = f.hero.pos;
+    if (this.spot?.for === t && f.time - this.spot.t < 2) return this.spot.at;
+    let best: Vec | null = null, bd = Infinity;
+    for (let r = 4; r <= 12; r += 2) for (let i = 0; i < 16; i++) {
+      const a = (i / 16) * 2 * Math.PI, q = f.nav.nearest({ x: t.pos.x + Math.sin(a) * r, y: p.y, z: t.pos.z + Math.cos(a) * r }, 1);
+      if (!q || !f.clear({ ...q, y: q.y + 1.5 }, t.chest)) continue;
+      const d = Math.hypot(q.x - p.x, q.z - p.z);
+      if (d < bd) { bd = d; best = q; }
+    }
+    this.spot = { for: t, at: best, t: f.time };
+    return best;
+  }
+
+  private choose(): void {
+    const f = this.fight, p = f.hero.pos;
+    let best: Foe | null = null, bs = Infinity;
+    for (const x of f.foes) {
+      if (!x.open || !x.awake) continue;
+      const s = Math.hypot(x.pos.x - p.x, (x.pos.y - p.y) * 2, x.pos.z - p.z) * (x.kind.brain === 'fetch' ? 0.6 : 1) + (x.kind.elite ? 4 : 0) + (x.st === 'fallen' ? 3 : 0) - (x === this.foe ? 1.5 : 0);
+      if (s < bs) { bs = s; best = x; }
+    }
+    this.foe = best;
+  }
+  private lookAt(t: Foe): void {
+    const f = this.fight, e = f.fighter.eye, c = t.chest, dx = c.x - e.x, dy = c.y - e.y, dz = c.z - e.z, k = 1 - Math.exp(-9 * M.tick), wob = this.skill.aim;
+    const yaw = Math.atan2(-dx, -dz) + Math.sin(f.time * 2.3) * wob, pitch = Math.atan2(dy, Math.hypot(dx, dz)) + Math.sin(f.time * 3.1) * wob;
+    this.look.yaw += angDiff(this.look.yaw, yaw) * k;
+    this.look.pitch += (clamp(pitch, -1.2, 1.2) - this.look.pitch) * k;
+  }
+
+  // ---------------------------------------------------------------- not being hit
+  private coming(t: Foe): { tell: Tell; left: number } | null {
+    const tell = t.act?.tell;
+    return tell && !tell.struck && t.act!.a.mul > 0 ? { tell, left: tell.strikeAt - this.fight.time } : null;
+  }
+  /** would it land where the hero stands? */
+  private lands(t: Tell): boolean {
+    const p = this.fight.hero.pos, a = t.attack;
+    if (a.strike === 'arc' || a.strike === 'ring') return Math.hypot(p.x - t.foe.pos.x, p.z - t.foe.pos.z) < a.reach + (a.lunge ?? 0) + 0.8 && Math.abs(p.y - t.foe.pos.y) < 2.5;
+    if (a.strike === 'leap') return !!t.spot && Math.hypot(p.x - t.spot.x, p.z - t.spot.z) < a.reach + 0.8;
+    if (a.strike === 'shot' || a.strike === 'pull') return true;
+    return a.strike === 'dash';
+  }
+  private dodge(): boolean {
+    const { fight: f, hand, skill } = this, p = f.hero.pos;
+    for (const t of this.plans.keys()) if (!tellLive(t)) this.plans.delete(t);
+    if (this.dodgeDir && f.hero.st === 'dodge') { this.stick(this.dodgeDir.x, this.dodgeDir.z); return true; }
+    this.dodgeDir = null;
+    for (const t of f.director.tells) {
+      if ((t.struck && t.attack.strike !== 'dash') || t.attack.mul === 0) continue;
+      let plan = this.plans.get(t);
+      if (!plan) this.plans.set(t, plan = { off: this.rng.range(-1, 1) * skill.jitter, heed: this.rng.chance(skill.heed) });
+      // a bullet, or a man coming down a line, takes a moment to arrive
+      const fly = t.attack.speed ? Math.hypot(p.x - t.foe.pos.x, p.z - t.foe.pos.z) / t.attack.speed : 0;
+      const at = Math.max(t.t0 + skill.react, t.strikeAt + fly * 0.8 - skill.early + plan.off);
+      if (!plan.heed || f.time < at || !this.lands(t) || f.hero.stamina < M.dodgeCost || f.hero.st !== 'move') continue;
+      // across a line, or round the side of a swing
+      const dx = p.x - t.foe.pos.x, dz = p.z - t.foe.pos.z, d = Math.hypot(dx, dz) || 1, s = this.rng.sign();
+      const ways = [[(-dz / d) * s, (dx / d) * s], [(dz / d) * s, (-dx / d) * s], [dx / d, dz / d]];
+      const go = ways.find(([x, z]) => f.nav.lineClear(p, { x: p.x + x * 3, y: p.y, z: p.z + z * 3 })) ?? ways[2];
+      this.dodgeDir = { x: go[0], z: go[1] };
+      this.stick(go[0], go[1]);
+      hand.tap('dodge');
+      this.plans.set(t, { ...plan, heed: false });
+      return true;
+    }
+    return false;
+  }
+
+  // ---------------------------------------------------------------- getting there
+  private walkTo(to: Vec, d: number): void {
+    const f = this.fight, p = f.hero.pos;
+    if (this.wayT <= 0) { this.wayT = 0.4; this.way = f.nav.lineClear(p, to) ? [{ ...to }] : f.nav.path(p, f.nav.nearest(to, 4) ?? to); }
+    while (this.way && this.way.length > 1 && Math.hypot(this.way[0].x - p.x, this.way[0].z - p.z) < 0.5) this.way.shift();
+    const w = this.way?.[0] ?? to, x = w.x - p.x, z = w.z - p.z, l = Math.hypot(x, z);
+    if (l > 0.1 && (this.way || d > 2)) this.stick(x / l, z / l);
+  }
+  /** how far it is on foot; the tests use it */
+  walk(to: Vec): number { const w = this.fight.nav.path(this.fight.hero.pos, to); return w ? pathLength(this.fight.hero.pos, w) : Infinity; }
+
+  private wantsBow(t: Foe, d: number): boolean {
+    if (!this.use.ranged) return false;
+    const f = this.fight, out = Math.abs(t.pos.y - f.hero.pos.y) > 1.5 || d > 9;
+    return out && d > 5 && d < 24 && f.clear(f.fighter.eye, t.chest) && !f.hidden(t) && !t.guarding;
+  }
+  private shoot(t: Foe, d: number): void {
+    const f = this.fight, e = f.fighter.eye, c = t.chest, hand = this.hand;
+    const yaw = Math.atan2(-(c.x - e.x), -(c.z - e.z)), pitch = Math.atan2(c.y - e.y, d);
+    const on = Math.hypot(angDiff(this.look.yaw, yaw), this.look.pitch - pitch) < Math.atan2(t.kind.radius, d) + RULES.assistTouch;
+    if (on) hand.press('fire'); else hand.release('fire');
+    const s = Math.sin(f.time * 0.9) > 0 ? 1 : -1, x = (c.x - e.x) / d, z = (c.z - e.z) / d;
+    if (f.nav.lineClear(f.hero.pos, { x: f.hero.pos.x - z * s, y: f.hero.pos.y, z: f.hero.pos.z + x * s })) this.stick(-z * s, x * s, 0.8);
+  }
+}
