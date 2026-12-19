@@ -11,7 +11,7 @@ import { pickTier } from '../src/render/tier';
 import { FrameGovernor } from '../src/render/frames';
 import { createLook, type Look } from '../src/look/index';
 import type { Grade } from '../src/look/post';
-import { buildSquare, FIELD } from './square';
+import { buildSquare, FIELD, SKY } from './square';
 import camerasJson from './cameras.json';
 
 const T0 = performance.now();
@@ -56,8 +56,12 @@ let yaw = 0, pitch = 0;
 // ---- build ----
 let look: Look;
 const tBuild0 = performance.now();
-look = await createLook(renderer, scene, camera, base, { fieldMin: FIELD.min, fieldMax: FIELD.max, groundY: 0, grade: (q.get('grade') ?? 'a') as Grade });
+look = await createLook(renderer, scene, camera, base, { fieldMin: FIELD.min, fieldMax: FIELD.max, groundY: 0, sky: SKY, grade: (q.get('grade') ?? 'a') as Grade });
 const square = buildSquare(look);
+// taste dials for an A/B/C board: ?mist=a|b|c, ?neon=a|b|c
+const mist = q.get('mist'), neon = q.get('neon');
+if (mist) { look.air.scatter.value = { a: 0.05, b: 0.24, c: 0.5 }[mist] ?? 0.24; look.air.density.value = { a: 0.003, b: 0.0075, c: 0.016 }[mist] ?? 0.0075; }
+if (neon) look.lamps.gain.value = { a: 0.18, b: 0.34, c: 0.6 }[neon] ?? 0.34;
 const tBuilt = performance.now();
 pose(q.get('cam') ?? 'hero');
 await look.finish(new THREE.Vector3(0, 2.2, -14));

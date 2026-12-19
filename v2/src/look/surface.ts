@@ -204,13 +204,13 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
 
   // light: the baked lamp field as soft fill; cloth takes it from both sides
   const off = float(1).sub(is(S.cloth));
-  const fill = ctx.lamps.at(P.add(Ng.mul(off.mul(ctx.lamps.cell * 0.75)))).mul(ctx.lamps.gain).mul(1 / Math.PI);
+  const fill = ctx.lamps.at(P.add(Ng.mul(off.mul(ctx.lamps.cell * 0.75)))).mul(ctx.lamps.gain).mul(1 / Math.PI).mul(off.mul(0.55).add(0.45));
   const flick = sin(ctx.time.mul(9).add(seed.mul(80))).mul(sin(ctx.time.mul(23.7).add(seed.mul(31)))).mul(0.05).add(0.97);
   // a paper lantern is brighter where you look through to the flame
   const V = normalize(cameraPosition.sub(P));
   const core = dot(Ng, V).abs().mul(0.6).add(0.55);
   const self = is(S.emissive).mul(base).mul(flick).mul(core);
-  const skyL = ctx.lamps.sky.mul(Ng.y.mul(0.5).add(0.6));
+  const skyL = ctx.lamps.skyLight(P, Ng);
   mat.emissiveNode = albWet.mul(fill.add(skyL)).add(self);
   return mat;
 }

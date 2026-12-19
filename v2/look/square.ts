@@ -11,7 +11,9 @@ import { rng } from '../src/look/rng';
 
 // the plan, on the 3.2 m bay grid
 export const SQ = { x0: -11.2, x1: 17.6, z0: -44.8, z1: 0, bridgeHalf: 4.8, bridgeZ: 14.4, alleyHalf: 4.8, alleyZ: -92.8, canyonX: 49.6 };
-export const FIELD = { min: new THREE.Vector3(-16, -4, -50), max: new THREE.Vector3(22, 28, 16) };
+/** The sky over the square and the Throat beside it: the jagged gap the Spire stands in. */
+export const SKY = { rect: [-11.2, -44.8, 49.6, 14.4] as [number, number, number, number], top: 98, falloff: 95 };
+export const FIELD = { min: new THREE.Vector3(-16, -4, -50), max: new THREE.Vector3(36, 30, 16) };
 
 export interface Square {
   group: THREE.Group;
@@ -64,14 +66,14 @@ export function buildSquare(look: Look): Square {
   // ---- the blocks: west (L), north-west (BL), north-east (BR), the east tower (RT) ----
   const fl = (h: number) => Math.round(h / ST);
   // west wall, facing +x, from the gangway's gap to the north corner
-  dressFacade(look, chunk, { x: SQ.x0, y: 0, z: 16, yaw: Math.PI / 2, bays: 19, floors: fl(112), seed: 1, shops: true, detail, signs: 9 });
+  dressFacade(look, chunk, { x: SQ.x0, y: 0, z: 16, yaw: Math.PI / 2, bays: 19, floors: fl(112), seed: 1, shops: true, detail, signs: 15 });
   dressFacade(look, chunk, { x: SQ.x0, y: -ST * 12, z: 16, yaw: Math.PI / 2, bays: 5, floors: 12, seed: 11, detail });
   look.lamps.occlude(SQ.x0 - 30, -5, -60, SQ.x0, 200, 20);
   // north-west block, facing +z
   dressFacade(look, chunk, { x: SQ.x0, y: 0, z: SQ.z0, yaw: 0, bays: 2, floors: fl(126), seed: 2, shops: true, detail, signs: 2 });
   look.lamps.occlude(SQ.x0, -5, SQ.z0 - 40, -SQ.alleyHalf, 200, SQ.z0);
   // north-east block, facing +z
-  dressFacade(look, chunk, { x: SQ.alleyHalf, y: 0, z: SQ.z0, yaw: 0, bays: 4, floors: fl(98), seed: 3, shops: true, detail, signs: 3 });
+  dressFacade(look, chunk, { x: SQ.alleyHalf, y: 0, z: SQ.z0, yaw: 0, bays: 4, floors: fl(98), seed: 3, shops: true, detail, signs: 6 });
   look.lamps.occlude(SQ.alleyHalf, -5, SQ.z0 - 40, 40, 200, SQ.z0);
   // the alley's two walls, running north
   const alleyBays = Math.round((SQ.z0 - SQ.alleyZ) / BAY_W);
@@ -79,8 +81,8 @@ export function buildSquare(look: Look): Square {
   dressFacade(look, chunk, { x: SQ.alleyHalf, y: 0, z: SQ.alleyZ, yaw: -Math.PI / 2, bays: alleyBays, floors: fl(98), seed: 5, shops: true, detail, signs: 6 });
   // the east tower: its west face on the square, its south face on the Throat
   const rtZ = -25.6, rtX1 = SQ.x1 + 16;
-  dressFacade(look, chunk, { x: SQ.x1, y: 0, z: SQ.z0, yaw: -Math.PI / 2, bays: 6, floors: fl(105), seed: 6, shops: true, detail, signs: 5 });
-  dressFacade(look, chunk, { x: SQ.x1, y: 0, z: rtZ, yaw: 0, bays: 5, floors: fl(105), seed: 7, detail, signs: 3 });
+  dressFacade(look, chunk, { x: SQ.x1, y: 0, z: SQ.z0, yaw: -Math.PI / 2, bays: 6, floors: fl(105), seed: 6, shops: true, detail, signs: 10 });
+  dressFacade(look, chunk, { x: SQ.x1, y: 0, z: rtZ, yaw: 0, bays: 5, floors: fl(105), seed: 7, detail, signs: 6 });
   dressFacade(look, chunk, { x: SQ.x1, y: -ST * 30, z: rtZ, yaw: 0, bays: 5, floors: 30, seed: 17, detail });
   look.lamps.occlude(SQ.x1, -5, SQ.z0, rtX1, 200, rtZ);
 
@@ -99,6 +101,21 @@ export function buildSquare(look: Look): Square {
   look.lamps.occlude(-60, -5, SQ.bridgeZ, -SQ.bridgeHalf, 200, SQ.bridgeZ + 30);
   look.lamps.occlude(SQ.bridgeHalf, -5, SQ.bridgeZ, 60, 200, SQ.bridgeZ + 30);
   look.lamps.occlude(-SQ.bridgeHalf, 7, SQ.bridgeZ, SQ.bridgeHalf, 200, SQ.bridgeZ + 30);
+
+  // ---- the gap overhead is jagged: upper storeys built out over the square at different heights ----
+  const lean = (x0: number, z0: number, x1: number, z1: number, f0: number, f1: number, face: { x: number; z: number; yaw: number; bays: number }, seed: number) => {
+    slab(chunk, x0, f0 * ST - 0.5, z0, x1, f1 * ST + 0.6, z1, 0x5a5852);
+    dressFacade(look, chunk, { x: face.x, y: f0 * ST, z: face.z, yaw: face.yaw, bays: face.bays, floors: f1 - f0, seed, detail: far });
+  };
+  lean(SQ.x0, -35.2, SQ.x0 + 4.75, -12.8, 15, 25, { x: SQ.x0 + 4.8, z: -12.8, yaw: Math.PI / 2, bays: 7 }, 31);
+  lean(SQ.x0, -12.8, SQ.x0 + 2.35, 0, 21, 30, { x: SQ.x0 + 2.4, z: 0, yaw: Math.PI / 2, bays: 4 }, 32);
+  lean(SQ.alleyHalf, SQ.z0, SQ.x1, SQ.z0 + 3.95, 11, 19, { x: SQ.alleyHalf, z: SQ.z0 + 4, yaw: 0, bays: 4 }, 33);
+  lean(SQ.x1 - 5.55, SQ.z0, SQ.x1, rtZ, 19, 27, { x: SQ.x1 - 5.6, z: SQ.z0, yaw: -Math.PI / 2, bays: 6 }, 34);
+  lean(-9.6, SQ.bridgeZ - 4.75, 6.4, SQ.bridgeZ, 9, 16, { x: 6.4, z: SQ.bridgeZ - 4.8, yaw: Math.PI, bays: 5 }, 35);
+  lean(SQ.x0, SQ.z0, -SQ.alleyHalf, SQ.z0 + 2.75, 24, 33, { x: SQ.x0, z: SQ.z0 + 2.8, yaw: 0, bays: 2 }, 36);
+  // and bridges thrown across it high up
+  skyBridge(look, chunk, SQ.x0, 52, -22, 0, SQ.x1 - SQ.x0, 8);
+  skyBridge(look, chunk, SQ.x0 + 4.8, 74, -30, 0, SQ.x1 - 5.6 - (SQ.x0 + 4.8), 9);
 
   // roofs and soffits the bays leave open
   slab(chunk, SQ.x0 - 20, fl(112) * ST, -60, SQ.x0, fl(112) * ST + 1, 16);
@@ -181,7 +198,7 @@ export function buildSquare(look: Look): Square {
   lanternString(look, chunk, V3(5.4, 6.3, -31.2), V3(SQ.x1 - 0.3, 7.6, -27.5), 4, 0.6, 4);
   // bare bulbs on a wire across the temple's forecourt: they light its roofs
   lanternString(look, chunk, V3(SQ.x0 + 0.3, 10.6, -28.2), V3(SQ.x1 - 0.3, 11.0, -28.6), 7, 0.9, 6, 'bulb');
-  lanternString(look, chunk, V3(stallX + 1.7, 2.75, -1.8), V3(stallX + 1.7, 2.75, -23.2), 8, 0.2, 5, 'bulb');
+  lanternString(look, chunk, V3(stallX + 1.7, 2.75, -1.8), V3(stallX + 1.7, 2.75, -23.2), 4, 0.2, 5, 'bulb');
   for (let i = 0; i < 9; i++) cableSpan(chunk, V3(SQ.x0, 11 + i * 4.5 + r.range(-1, 1), r.range(-40, -2)), V3(SQ.x1, 10 + i * 4.2 + r.range(-1, 1), r.range(-42, -26)), 40 + i);
   for (let i = 0; i < 5; i++) cableSpan(chunk, V3(-SQ.alleyHalf, 9 + i * 5, SQ.z0 - 4 - i * 6), V3(SQ.alleyHalf, 10 + i * 5, SQ.z0 - 6 - i * 6), 60 + i);
   // bridges: one low across the alley mouth, one high and deep in it, one from the east tower over the Throat
@@ -197,12 +214,31 @@ export function buildSquare(look: Look): Square {
   chunk.add('tank', xform(6, 28 + 3.5, -33.0, 0.3, 0.8), 0.2, { variant: 0 });
   chunk.add('tank', xform(12, 28 + 3.5, -33.2, 1.1, 0.7), 0.7, { variant: 1 });
 
-  // the three balconies the first quest sends you to: white-jade marks, the only ones
-  for (const a of [V3(SQ.x0 + 1.15, 8.3, -17.6), V3(SQ.x1 - 1.15, 11.8, -33.6), V3(-8.0, 11.8, SQ.z0 + 1.15)].slice(0, 0)) chunk.add('anchor.mark', xform(a.x, a.y, a.z, a.x < -20 ? Math.PI / 2 : a.x > 15 ? -Math.PI / 2 : 0), 0.5);
+  // the three balconies the first quest sends you to: white-jade marks on their rails, the only jade there is
+  for (const want of [V3(SQ.x0, 9, -18), V3(SQ.x1, 12.5, -34), V3(9, 9, SQ.z0)]) {
+    let best: { x: number; y: number; z: number } | null = null, bd = 1e9;
+    for (const a of look.anchors) {
+      if (a.module !== 'bay.balcony' || a.y < 5) continue;
+      const d = Math.hypot(a.x - want.x, a.y - want.y, a.z - want.z);
+      if (d < bd) { bd = d; best = a; }
+    }
+    if (best) chunk.add('anchor.mark', xform(best.x, best.y + 0.2, best.z, best.x < SQ.x0 + 2 ? Math.PI / 2 : best.x > SQ.x1 - 2 ? -Math.PI / 2 : 0), 0.5);
+  }
+
+  // ---- what the mist carries: the Throat's glow from below, the street behind the temple, the market ----
+  look.air.addGlow(34, -26, -18, 0.05, 0.42, 0.5, 14);
+  look.air.addGlow(0, 9, SQ.z0 - 26, 0.75, 0.26, 0.1, 7);
+  look.air.addGlow(stallX + 2, 3.2, -12, 0.2, 0.12, 0.05, 5);
+  look.air.addGlow(SQ.x0 + 2.2, 13.5, -5.6, 0.03, 0.2, 0.17, 4);
+  look.air.addGlow(-1.5, 7, -33, 0.1, 0.035, 0.012, 6);
+  // floods on the forecourt wire, turned on the temple's roofs
+  look.lamp({ x: -6.5, y: 9.6, z: -29.5, r: 1, g: 0.74, b: 0.45, power: 46, radius: 15 });
+  look.lamp({ x: 3.5, y: 9.6, z: -29.5, r: 1, g: 0.74, b: 0.45, power: 46, radius: 15 });
+  look.lamp({ x: -1.5, y: 3.0, z: -29.2, r: 1, g: 0.6, b: 0.3, power: 12, radius: 12 });
 
   // ---- the Spire, far above up the alley ----
   const spire = new Geo().add(spireGeo(250));
-  chunk.addGeo(spire, xform(0, -60, -330), 0.9);
+  chunk.addGeo(spire, xform(0, -60, -330, 0, 0.55, 1, 0.55), 0.9);
 
   group.add(chunk.build());
 

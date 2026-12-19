@@ -4,7 +4,7 @@
 //  - A fixed pool of real point lights (clustered on WebGPU) follows the nearest
 //    lamps for crisp diffuse and specular. The pool never grows or shrinks.
 import * as THREE from 'three/webgpu';
-import { texture3D, vec3, float, smoothstep, uniform } from './tsl';
+import { texture3D, vec2, vec3, float, smoothstep, uniform, exp, max, abs, length, mix } from './tsl';
 import type { LookTier } from './tier';
 
 export interface Lamp {
@@ -33,9 +33,39 @@ export class LampField {
   texture: THREE.Data3DTexture;
   bakeMs = 0;
   /** gain on the field where materials read it (the soft fill and bounce) */
-  readonly gain = uniform(0.4);
-  /** the low cloud's own light on anything that faces up or out: cool, the answer to the warm lamps */
-  readonly sky = uniform(new THREE.Color(0.016, 0.027, 0.04));
+  readonly gain = uniform(0.34);
+  /**
+   * The opening overhead: where the sky shows and its light and rain come in. Every opening in
+   * the city reuses these (a ribbon over a canyon, a rain well, a crack over a market): give the
+   * footprint, the height of its lip, the sky's colour and how fast its light dies going down.
+   */
+  readonly opening = {
+    /** the sky's own radiance: cloud lit by the city, cool */
+    color: uniform(new THREE.Color(0.062, 0.1, 0.15)),
+    /** the city's glow on the underside of the cloud, warm */
+    cityGlow: uniform(new THREE.Color(0.085, 0.04, 0.045)),
+    /** footprint: centre x, centre z, half width, half depth, metres */
+    rect: uniform(new THREE.Vector4(0, 0, 30, 30)),
+    /** height of the opening's lip */
+    top: uniform(100),
+    /** metres of depth below the lip for the sky's light to fall to 1/e */
+    falloff: uniform(95),
+    /** how much the shaft of light widens per metre of depth */
+    spread: uniform(0.3),
+    /** share of the sky's light that reaches places outside the shaft, by bounce */
+    bounce: uniform(0.18),
+    /** gain from sky radiance to light on a surface */
+    gain: uniform(0.42),
+  };
+
+  /** TSL: the sky's light on a surface at `p` with normal `n`: strongest under the opening, weaker with depth. */
+  skyLight(p: N, n: N): N {
+    const o = this.opening;
+    const depth = max(o.top.sub(p.y), 0);
+    const out = length(vec2(max(abs(p.x.sub(o.rect.x)).sub(o.rect.z), 0), max(abs(p.z.sub(o.rect.y)).sub(o.rect.w), 0)));
+    const shaft = float(1).sub(smoothstep(0, depth.mul(o.spread).add(3), out));
+    return o.color.mul(o.gain).mul(exp(depth.div(o.falloff).negate())).mul(mix(o.bounce, float(1), shaft)).mul(n.y.mul(0.5).add(0.6));
+  }
   private pool: THREE.PointLight[] = [];
   private scored: { l: Lamp; s: number }[] = [];
 

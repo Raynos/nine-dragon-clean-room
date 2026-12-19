@@ -64,11 +64,11 @@ export function makeWetGround(ctx: LookCtx, y = 0): WetGround {
   const damp = smoothstep(0.3, 0.6, low).mul(0.5).add(0.5).mul(ctx.wet);
 
   const stone = mix(vec3(0.1, 0.1, 0.1), vec3(0.16, 0.155, 0.15), sh).mul(nB.g.mul(0.3).add(0.85)).mul(nC.r.mul(0.25).add(0.87));
-  let alb: N = mix(stone, vec3(0.045, 0.045, 0.045), max(joint, crack));
+  let alb: N = mix(stone, vec3(0.025, 0.025, 0.025), max(joint, crack));
   alb = alb.mul(mix(float(1), float(0.5), damp)).mul(mix(float(1), float(0.55), pud));
 
   // normal in world x, z: the slab's own tilt, its grain, its rounded lip; flat under water
-  const tilt = vec2(sh.sub(0.5), sh2.sub(0.5)).mul(0.035);
+  const tilt = vec2(sh.sub(0.5), sh2.sub(0.5)).mul(0.05);
   // grain fades with distance: past a few metres it only aliases
   const gFade = float(1).sub(smoothstep(0.02, 0.09, fwidth(p.x).add(fwidth(p.y))));
   const grain = vec2(nC.r.sub(0.5), nC.g.sub(0.5)).mul(0.05).mul(gFade).add(vec2(nB.r.sub(0.5), nB.g.sub(0.5)).mul(0.035));
@@ -92,7 +92,7 @@ export function makeWetGround(ctx: LookCtx, y = 0): WetGround {
   const smear = rough.mul(0.3).add(0.012).mul(float(1).sub(nDotV));
   const taps = ctx.tier.name === 'phone' ? [-0.6, 0.0, 0.7] : [-1.0, -0.45, 0.0, 0.5, 1.0];
   const wts = ctx.tier.name === 'phone' ? [0.3, 0.4, 0.3] : [0.12, 0.24, 0.28, 0.24, 0.12];
-  const lod = rough.mul(7.0);
+  const lod = rough.mul(5.0);
   let refl: N = vec3(0);
   const src = reflection as N;
   taps.forEach((tp, i) => {
@@ -110,7 +110,7 @@ export function makeWetGround(ctx: LookCtx, y = 0): WetGround {
   mat.normalNode = transformNormalToView(Nw);
   // the mirror stands in for the environment on this surface
   (mat as N).envNode = vec3(0);
-  const fill = ctx.lamps.fill(P, vec3(0, 1, 0)).add(ctx.lamps.sky);
+  const fill = ctx.lamps.fill(P, vec3(0, 1, 0)).add(ctx.lamps.skyLight(P, vec3(0, 1, 0)));
   mat.emissiveNode = alb.mul(fill).add(mirror);
 
   void normalView;

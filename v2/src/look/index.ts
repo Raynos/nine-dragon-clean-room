@@ -33,6 +33,8 @@ export interface LookOpts {
   /** height of the wet ground's mirror plane */
   groundY?: number;
   grade?: Grade;
+  /** the sky opening over this place: footprint [x0, z0, x1, z1], lip height, and optionally colour and fall-off */
+  sky?: { rect: [number, number, number, number]; top: number; falloff?: number; color?: [number, number, number]; cityGlow?: [number, number, number] };
   /** override tier rows for an experiment */
   tweak?: Partial<LookTier>;
 }
@@ -72,11 +74,20 @@ export class Look {
     const t0 = performance.now();
     this.isGL = (renderer.backend as any).isWebGLBackend === true;
     this.tier = { ...lookTier(base), ...(opts.tweak ?? {}) };
-    if (this.isGL) this.tier.clustered = false;
+    // no compute on WebGL2, so no clusters: a small pool, and the baked field carries the rest
+    if (this.isGL) { this.tier.clustered = false; this.tier.lights = Math.min(this.tier.lights, 12); }
     if (this.tier.clustered) (renderer as any).lighting = new ClusteredLighting(256, 32, 24, 32);
     const noise = bakeNoise();
     this.timings.noise = performance.now() - t0;
     this.lamps = new LampField(opts.fieldMin, opts.fieldMax, opts.fieldCell ?? 1);
+    if (opts.sky) {
+      const o = this.lamps.opening, [x0, z0, x1, z1] = opts.sky.rect;
+      o.rect.value.set((x0 + x1) / 2, (z0 + z1) / 2, (x1 - x0) / 2, (z1 - z0) / 2);
+      o.top.value = opts.sky.top;
+      if (opts.sky.falloff) o.falloff.value = opts.sky.falloff;
+      if (opts.sky.color) o.color.value.setRGB(...opts.sky.color);
+      if (opts.sky.cityGlow) o.cityGlow.value.setRGB(...opts.sky.cityGlow);
+    }
     this.ctx = { tier: this.tier, noise, lamps: this.lamps, time: this.time, wet: this.wet, isGL: this.isGL };
     this.atlas = new SignAtlas();
     this.ground = makeWetGround(this.ctx, opts.groundY ?? 0);

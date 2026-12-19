@@ -160,9 +160,9 @@ export function temple(look: Look, chunk: KitChunk, x: number, y: number, z: num
   for (const lx of [-4.6, -1.7, 1.7, 4.6]) chunk.add('lantern', P(lx, 5.05, D + 0.75), Math.abs(lx) * 0.13 % 1);
   for (const lx of [-5.9, 5.9]) chunk.add('lantern', P(lx, 5.6, D + 1.2), 0.61);
   const a = world(0, 3.6, -D + 2.0), b = world(-3, 3.9, 0), c = world(3, 3.9, 0);
-  look.lamp({ x: a.x, y: a.y, z: a.z, r: 1, g: 0.62, b: 0.25, power: 30, radius: 12 });
-  look.lamp({ x: b.x, y: b.y, z: b.z, r: 1, g: 0.5, b: 0.2, power: 16, radius: 10 });
-  look.lamp({ x: c.x, y: c.y, z: c.z, r: 1, g: 0.5, b: 0.2, power: 16, radius: 10 });
+  look.lamp({ x: a.x, y: a.y, z: a.z, r: 1, g: 0.62, b: 0.25, power: 13, radius: 12 });
+  look.lamp({ x: b.x, y: b.y, z: b.z, r: 1, g: 0.5, b: 0.2, power: 7, radius: 10 });
+  look.lamp({ x: c.x, y: c.y, z: c.z, r: 1, g: 0.5, b: 0.2, power: 7, radius: 10 });
   const s = world(0, 1.45, D + 4.6);
   look.air.addSteam(s.x, s.y, s.z, 0.8);
   look.lamp({ x: s.x, y: s.y + 0.2, z: s.z, r: 1, g: 0.35, b: 0.1, power: 3, radius: 4 });

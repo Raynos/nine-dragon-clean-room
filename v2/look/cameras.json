@@ -1,5 +1,5 @@
 {
- "about": "The look loop's fixed cameras for the arrival square proof. P is where the hero stands as the covered road opens onto the square (the gangway, 6 m short of the paving), facing the temple. Dome A (stand) is nine cameras on P; dome B (focus) is nine on the paving in front of the temple steps, 28 m on, its back view looking at P. Aerial distances are shortened to fit between walls 40 m apart (top 30/26, diagonals 10 up and 7.5 out, 11 up and 12 out). The orbit is twelve eye-level steps round the middle of the square. Never moved between rounds. hero is the desktop mockup's camera (behind the hero on the gangway); hero-p is the portrait mockup's, by the east rail.",
+ "about": "The look loop's fixed cameras for the arrival square proof. P is where the hero stands as the covered road opens onto the square (the gangway, 6 m short of the paving), facing the temple. Dome A (stand) is nine cameras on P; dome B (focus) is nine on the paving in front of the temple steps, 28 m on, its back view looking at P. Aerial distances are shortened to fit between walls 40 m apart (top 30/26, diagonals 10 up and 7.5 out, 11 up and 12 out). The orbit is twelve eye-level steps round the middle of the square. Never moved between rounds. hero is the desktop mockup's camera (behind the hero on the gangway); hero-p is the portrait mockup's, by the east rail. up looks straight up from the middle of the square at the gap overhead, north at the top of the frame.",
  "P": {
   "x": 0,
   "z": 6
@@ -61,6 +61,27 @@
    ],
    "fov": 54,
    "fovTall": 74
+  },
+  {
+   "id": "up",
+   "group": "sky",
+   "pos": [
+    0,
+    1.7,
+    -14
+   ],
+   "look": [
+    0,
+    60,
+    -14.01
+   ],
+   "fov": 82,
+   "fovTall": 96,
+   "up": [
+    0,
+    0,
+    -1
+   ]
   },
   {
    "id": "a1-front",

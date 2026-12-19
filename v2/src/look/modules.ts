@@ -568,8 +568,8 @@ export function registerModules(kit: Kit): void {
     about: 'A market stall, 3 by 2.2 m: pipe frame, sagging tarpaulin, counter, pots and crates, two bulbs. Front faces +z. Steam rises from the pot.',
     size: [3.0, 2.9, 2.6], variants: 3,
     lamps: [
-      { x: -0.8, y: 2.05, z: 0.75, r: 1, g: 0.72, b: 0.42, power: 12, radius: 7.5 },
-      { x: 0.8, y: 2.05, z: 0.75, r: 1, g: 0.72, b: 0.42, power: 12, radius: 7.5 },
+      { x: -0.8, y: 2.05, z: 0.75, r: 1, g: 0.68, b: 0.36, power: 7, radius: 7 },
+      { x: 0.8, y: 2.05, z: 0.75, r: 1, g: 0.68, b: 0.36, power: 7, radius: 7 },
     ],
     steam: [[-0.7, 1.15, 0.45, 0.9]],
     full: (_t, v) => {

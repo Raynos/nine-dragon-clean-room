@@ -4,7 +4,7 @@
 // camera; splash crowns on the open ground; steam off the stalls.
 import * as THREE from 'three/webgpu';
 import {
-  Fn, positionWorld, cameraPosition, positionWorldDirection, positionGeometry, output, uniform, vec2, vec3, vec4, float, exp,
+  Fn, atan, dot, sqrt, positionWorld, cameraPosition, positionWorldDirection, positionGeometry, output, uniform, vec2, vec3, vec4, float, exp,
   length, max, mix, smoothstep, clamp, instanceIndex, attribute, hash, mod, normalize, uv, texture, fract, sin, step, abs, floor,
 } from './tsl';
 import type { LookCtx } from './surface';
@@ -14,7 +14,7 @@ type N = any;
 
 export interface Air {
   /** dials, live */
-  density: N; floorDensity: N; mistHeight: N; glow: N; depthGlow: N;
+  density: N; floorDensity: N; mistHeight: N; glow: N; depthGlow: N; scatter: N;
   rain: THREE.Mesh;
   splashes: THREE.Mesh;
   steam: THREE.Mesh | null;
@@ -22,22 +22,46 @@ export interface Air {
   fogAt: (p: N) => N;
   /** open ground where splashes may land: min x, max x, min z, max z */
   setOpenGround(x0: number, x1: number, z0: number, z1: number, y: number): void;
+  /** A big light the mist carries: a glowing well, a neon street behind a block. `size` is its core in metres. Up to 6 (3 on phone); later ones are dropped. */
+  addGlow(x: number, y: number, z: number, r: number, g: number, b: number, size?: number): boolean;
   addSteam(x: number, y: number, z: number, size?: number): void;
   buildSteam(scene: THREE.Scene): void;
 }
 
 export function makeAir(ctx: LookCtx, scene: THREE.Scene): Air {
   const density = uniform(0.0075), floorDensity = uniform(0.0016), mistHeight = uniform(34);
-  const glow = uniform(0.035), depthGlow = uniform(1);
+  const glow = uniform(0.016), depthGlow = uniform(1), scatter = uniform(0.24);
   const { lamps, time } = ctx;
 
   // the sky: low cloud lit from below by the city, brighter than the walls that cut it
   const skyAt = (d: N): N => {
-    const up = smoothstep(-0.15, 0.85, d.y);
-    const cl = texture(ctx.noise, d.xz.div(d.y.abs().add(0.35)).mul(0.09).add(vec2(time.mul(0.002), 0)));
-    const cloud = cl.r.mul(0.6).add(cl.g.mul(0.4));
-    const base = mix(vec3(0.04, 0.06, 0.085), vec3(0.075, 0.115, 0.17), up);
-    return base.mul(cloud.mul(0.9).add(0.55)).add(vec3(0.05, 0.02, 0.03).mul(smoothstep(0.55, 0.9, cloud)).mul(up));
+    const o = lamps.opening;
+    // the cloud deck: the ray carried to a plane overhead, two layers drifting across each other
+    const pl = d.xz.div(d.y.abs().add(0.22));
+    const c1 = texture(ctx.noise, pl.mul(0.06).add(vec2(time.mul(0.005), time.mul(0.002))));
+    const c2 = texture(ctx.noise, pl.mul(0.17).add(vec2(time.mul(-0.008), time.mul(0.0035))));
+    const cloud = c1.g.mul(0.62).add(c2.r.mul(0.38));
+    const thick = smoothstep(0.42, 0.6, cloud);
+    const up = smoothstep(-0.1, 0.9, d.y);
+    // thin places show the night behind; thick ones carry the city's glow on their undersides
+    const gap = o.color.mul(0.3);
+    const lit = o.color.mul(c2.g.mul(1.5).add(0.55)).add(o.cityGlow.mul(smoothstep(0.4, 0.8, c1.r).mul(1.1).add(0.1)));
+    return mix(gap, lit, thick).mul(up.mul(0.5).add(0.5));
+  };
+
+  // lights the air carries: in-scatter along the view ray, in closed form (no march)
+  const nGlow = ctx.tier.name === 'phone' ? 3 : 6;
+  const glows = Array.from({ length: nGlow }, () => ({ pos: uniform(new THREE.Vector4(0, 0, 0, 6)), col: uniform(new THREE.Color(0, 0, 0)) }));
+  let glowUsed = 0;
+  const scatterAt = (dir: N, dist: N): N => {
+    let sum: N = vec3(0);
+    for (const gl of glows) {
+      const q = cameraPosition.sub(gl.pos.xyz);
+      const b = dot(dir, q);
+      const h = sqrt(max(dot(q, q).add(gl.pos.w.mul(gl.pos.w)).sub(b.mul(b)), 0.05));
+      sum = sum.add(gl.col.mul(atan(dist.add(b).div(h)).sub(atan(b.div(h))).div(h)));
+    }
+    return sum.mul(scatter);
   };
 
   const fogAt = (P: N): N => {
@@ -62,9 +86,11 @@ export function makeAir(ctx: LookCtx, scene: THREE.Scene): Air {
 
   scene.fogNode = Fn(() => {
     const f = fogAt(positionWorld);
-    return vec4(mix(output.rgb, f.rgb, f.a), output.a);
+    const d = positionWorld.sub(cameraPosition);
+    const dist = length(d);
+    return vec4(mix(output.rgb, f.rgb, f.a).add(scatterAt(d.div(dist), dist)), output.a);
   })();
-  scene.backgroundNode = Fn(() => skyAt(positionWorldDirection))();
+  scene.backgroundNode = Fn(() => skyAt(positionWorldDirection).add(scatterAt(normalize(positionWorldDirection), float(500))))();
 
   // ---- rain: streak quads wrapped round the camera, one draw ----
   const rainGeo = new THREE.InstancedBufferGeometry().copy(new THREE.PlaneGeometry(1, 1) as any);
@@ -137,9 +163,15 @@ export function makeAir(ctx: LookCtx, scene: THREE.Scene): Air {
   const emitters: number[] = [];
   const PUFFS = 7;
   const air: Air = {
-    density, floorDensity, mistHeight, glow, depthGlow, rain, splashes, steam: null, fogAt,
+    density, floorDensity, mistHeight, glow, depthGlow, scatter, rain, splashes, steam: null, fogAt,
     setOpenGround(x0, x1, z0, z1, y) { open.value.set(x0, x1, z0, z1); openY.value = y; },
     addSteam(x, y, z, size = 1) { emitters.push(x, y, z, size); },
+    addGlow(x, y, z, r, g, b, size = 6) {
+      if (glowUsed >= nGlow) return false;
+      const gl = glows[glowUsed++];
+      gl.pos.value.set(x, y, z, size); gl.col.value.setRGB(r, g, b);
+      return true;
+    },
     buildSteam(sc) {
       const n = emitters.length / 4;
       if (!n) return;

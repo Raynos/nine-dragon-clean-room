@@ -101,6 +101,11 @@ export function dressFacade(look: Look, chunk: KitChunk, o: FacadeOpts): void {
           chunk.add('attach.ac', at(lx, ly + 1.2, 0.0), seed);
         }
         if (d4 < 0.3) chunk.add('attach.cables', at(lx, ly + ST - 0.35, 0.02), seed);
+        // a light left on outside: a tube over the window, or a bulb under the balcony above
+        if (d4 > 0.87 && f >= 1 && f <= 8) {
+          if (type === 'bay.balcony') chunk.add('bulb', at(lx + 0.6, ly + ST - 0.14, 0.55), seed, { lampScale: 0.55 });
+          else if (type !== 'bay.room') chunk.add('tube.light', at(lx, ly + 2.95, 0.09), seed, { lampScale: 0.5 });
+        }
       }
       // a downpipe on the seam between flats
       {

@@ -68,9 +68,9 @@ export function makeGlassMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial 
   // the room's own lamp: a tube or a bulb under the ceiling
   const lampP = vec3(W.mul(h2.mul(0.8).add(0.1)), H.add(head).sub(0.12), D.mul(h1.mul(0.4).add(0.3)));
   const ld = hit.sub(lampP);
-  const tube = step(0.68, h3); // fluorescent tubes are long across the room
+  const tube = step(0.76, h3); // fluorescent tubes are long across the room
   const dl = length(vec3(ld.x.mul(mix(float(1), float(0.45), tube)), ld.y, ld.z));
-  const lampCol = mix(mix(vec3(1.0, 0.56, 0.2), vec3(1.0, 0.72, 0.4), step(0.3, h4)), mix(vec3(0.72, 1.0, 0.86), vec3(0.85, 0.93, 1.0), step(0.8, h4)), tube);
+  const lampCol = mix(mix(vec3(1.0, 0.56, 0.2), vec3(1.0, 0.72, 0.4), step(0.3, h4)), mix(vec3(0.72, 1.0, 0.86), vec3(0.85, 0.93, 1.0), step(0.8, h4)).mul(0.75), tube);
   const lampI = h1.mul(1.3).add(1.0);
   const lit = lampCol.mul(lampI).div(dl.mul(dl).add(0.9));
   const bulb = exp(dl.mul(dl).mul(-60)).mul(onCeil).mul(5);
@@ -112,7 +112,10 @@ export function makeGlassMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial 
   const clear = mix(float(1), float(0.45), film);
 
   // lit or dark: more dark flats than lit ones, by seed and the bay's own bias
-  const on = step(fract(h1.mul(3.7).add(h3)), data.w.add(0.64));
+  // whole stairwells sleep while others are awake: the share lit drifts across a wall
+  const wp = vec2(positionWorld.x.add(positionWorld.z), positionWorld.y);
+  const awake = texture(ctx.noise, wp.mul(0.011)).g.sub(0.5).mul(0.9);
+  const on = step(fract(h1.mul(3.7).add(h3)), data.w.add(0.62).add(awake));
   const dim = mix(float(0.03), float(1), on);
   const inside = pane.mul(clear).mul(dim).mul(float(1).sub(bars));
 

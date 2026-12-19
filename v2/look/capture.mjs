@@ -8,6 +8,7 @@
 // session, nine-dragon-look. Frames are the page's own canvas pixels with tier, backend, draws
 // and triangles printed on them; nothing is retouched. Writes into v2/look/shots/:
 //   <tag>-hero-d.jpg, <tag>-hero-p.jpg     the two mockup cameras, desktop and phone tier
+//   <tag>-up.jpg                           straight up from the square at the gap overhead
 //   <tag>-board.jpg                        target over capture for both
 //   <tag>-stand.jpg, <tag>-focus.jpg       the two domes, nine cameras each
 //   <tag>-orbit.jpg                        the twelve-step walk round the square
@@ -50,7 +51,7 @@ const want = (g) => !only || only.includes(g);
 // ---- desktop tier: hero, both domes, the orbit ----
 await load('desktop', 1440, 900, 1);
 numbers.desktop = ev(`(async()=>{ __look.pose('hero'); return JSON.stringify(await __look.measure(60)); })()`);
-if (want('hero')) ev(`(async()=>{ __look.pose('hero'); await __look.shot('${TAG}-hero-d.jpg'); return '1'; })()`);
+if (want('hero')) ev(`(async()=>{ __look.pose('hero'); await __look.shot('${TAG}-hero-d.jpg'); __look.pose('up'); await __look.shot('${TAG}-up.jpg'); return '1'; })()`);
 for (const g of ['stand', 'focus', 'orbit']) if (want(g)) ev(`(async()=>JSON.stringify(await __look.shootSet('${TAG}', '${g}')))()`);
 if (args.clip) {
   ab('set', 'viewport', '1280', '720', '1');
