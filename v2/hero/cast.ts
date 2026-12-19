@@ -13,9 +13,10 @@ const grandpa: Role = {
   params: { height: 1.6, build: -0.95, muscle: -0.3, sex: 0, age: 78, skin: 0.42, legRatio: -0.2, headScale: 1.03,
     face: { jawWidth: -0.1, chin: -0.1, cheek: 0.5, noseLen: 0.35, noseWidth: 0.35, noseBridge: -0.1, eyeSize: -0.35, eyeTilt: -0.25, eyeSpace: 0, lidFold: 0.6, lips: -0.5, mouthWidth: 0.2, brow: 0.1, browTilt: -0.5, fat: -0.7 } },
   outfit: {
-    coat: { col: [0.07, 0.066, 0.058], trim: [0.07, 0.066, 0.058], hem: 0.56, flare: 0.09, sleeve: 1.8, sash: null, belt: null },
-    trousers: [0.03, 0.03, 0.034], boots: { col: [0.035, 0.03, 0.026], top: 1.75, sole: 0.014 }, bracers: null,
-    scarf: { col: [0.1, 0.085, 0.06], tail: 0.28 }, hat: null, sword: false, hook: false, hair: { col: [0.33, 0.335, 0.35], style: 'short' },
+    // (a padded jacket the colour of dry earth, gone pale at the seams: in the square's sun a charcoal one was a black shape)
+    coat: { col: [0.2, 0.145, 0.09], trim: [0.13, 0.09, 0.055], hem: 0.56, flare: 0.09, sleeve: 1.8, sash: null, belt: null },
+    trousers: [0.05, 0.055, 0.07], boots: { col: [0.035, 0.03, 0.026], top: 1.75, sole: 0.014 }, bracers: null,
+    scarf: { col: [0.085, 0.13, 0.1], tail: 0.28 }, hat: null, sword: false, hook: false, hair: { col: [0.33, 0.335, 0.35], style: 'short' },
   },
 };
 /** Siu Ling: fourteen, small, quick and cheeky. Knows every stair in the ward. A rain jacket too big for her, hood up. */
