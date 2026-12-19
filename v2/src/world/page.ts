@@ -92,6 +92,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   const peopled = !still && q.get('town') !== '0';
   const who = () => (hand ? settlers(groundFile) : plans());
   if (peopled) { void who(); orders(tier.name); } // the street's people are worked out, and made, while the city loads
+  if (begin) game.gang(tier.name); // (and the gang's, after them)
   const was0 = hand ? null : await fetchPlan(), PLAN = was0?.PLAN;
   const spawn = begin?.spawn ?? startAt(q.get('at') ?? 'dragon-gate-square', PLAN!), name = q.get('story') ?? 'netsUp';
   const story = (was0 && name in was0.STORY ? name : 'netsUp') as keyof typeof STORY;

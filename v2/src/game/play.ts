@@ -18,6 +18,7 @@ import { ArenaHud } from '../combat/hud';
 import { Kit } from '../combat/kit';
 import { fightLens } from '../combat/lens';
 import { FightView } from '../combat/view';
+export { gang } from '../combat/bodies';
 import type { Vec } from '../core/hook';
 import type { Input } from '../core/input';
 import type { Place } from '../core/place';
