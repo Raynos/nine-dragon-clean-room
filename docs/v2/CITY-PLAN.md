@@ -39,7 +39,7 @@ striking one.
 | 2  | Through-Tower Station | set  | 1-2   | 250-325 | 91  | 30  |
 | 3  | West Market           | hub  | 2-3   | 248-305 | 100 | 81  |
 | 4  | Eighteen Steps        | set  | 2-4   | 205-290 | 92  | 54  |
-| 5  | Taiping Ward          | hub  | 4-5   | 168-240 | 12  | 6   |
+| 5  | Taiping Ward          | hub  | 4-5   | 168-240 | 59  | 14  |
 | 6  | Dragon Vein           | set  | 5-6   | 182-245 | 13  | 5   |
 | 7  | Pear Garden           | set  | 6-7   | 190-245 | 0   | 1   |
 | 8  | Temple Street         | hub  | 7-9   | 110-180 | 0   | 0   |
@@ -183,7 +183,7 @@ Covered Road's burst into light, the Balance drawing back under you.
 | West Market     | Spire, north-east, 39 deg up     | home                  |
 | West Market     | Cloud Tower's glass lift, north  | the rich, overhead    |
 | Taiping Ward    | lanterns of the Steps, south     | the way you came      |
-| Taiping Ward    | the Dial, north-west             | the Vein              |
+| Taiping Ward    | the Dial, north, down Chalk St.  | the Vein              |
 | Taiping Ward    | incense coils, down the Shaft    | Temple Street         |
 | Temple Street   | laundry and sky, up the Shaft    | Taiping, and day      |
 | Ghost Station   | furnace glow, west               | deeper                |
