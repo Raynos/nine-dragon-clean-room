@@ -14,8 +14,8 @@ export type SpeakerId = keyof typeof SPEAKERS;
 
 export interface Line {
   who: SpeakerId;
-  /** the story and the quests are spoken in English; the street also in Mandarin and Cantonese */
-  lang: 'en' | 'cmn' | 'yue';
+  /** English: the story, the quests, the cutscenes. Mandarin: hawkers, the crowd, fight shouts and stations, which say a thing once. No other */
+  lang: 'en' | 'cmn';
   /** what is said. [Notes for the actor] are not spoken */
   text: string;
   /** the subtitle, in English. Left out: the text itself */
