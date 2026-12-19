@@ -5,14 +5,15 @@ import { centroid, polyDist } from '../city/geom';
 import { PLAN, STORY } from '../city/plan';
 import type { Vec3 } from '../city/types';
 import type { Vec } from '../core/hook';
-import { Heap, type Nav } from '../foes/nav';
+import { Heap, pathLength, type Nav } from '../foes/nav';
 
 /** a point of the way every so many metres */
 const EVERY = 5;
-/** streets a walker still falls off: gone round while there is another way. Take one out when it is mended. */
+/** streets a walker still falls off: gone round while there is another way. Take one out when it is mended.
+ *  (The list of v2/tests/world/known-bad.ts: none in the first slice.) */
 export const BROKEN: readonly string[] = [
-  'through-tower-station/laundry-lane', 'through-tower-station/fare-dodgers', 'west-market/spiral', 'eighteen-steps/dyers-stair',
-  'eighteen-steps/back-5', 'taiping-ward/dentists-alley', 'dragon-vein/valve-lane',
+  'temple-street/bell-stair', 'coffin-row/back-7', 'black-lotus/theatre-walk', 'black-lotus/back-4', 'ghost-station/track-bed',
+  'pile-forest/ossuary-loop',
 ];
 /** the marker stands this far ahead at most, and no nearer than this while there is way left (m) */
 const AHEAD = 24, LEAST = 5;
@@ -115,10 +116,15 @@ export class Ways {
         else break;
         if (!at) break;
       }
-      if (at) return { at, left: this.metres[start] + dist(h, this.dots[start]) };
+      if (at) return { at, left: this.metres[start] + this.walk(h, this.dots[start], nav) };
       if (k < 0) return { at: goal, left: far };
     }
     return { at: goal, left: far };
+  }
+  /** how far it is to a dot: to one on another level by the way there, not through the floor between */
+  private walk(h: Vec, d: Vec, nav: Nav): number {
+    const way = Math.abs(h.y - d.y) < 2.5 ? null : nav.path(h, nav.nearest(d, 2) ?? d);
+    return way ? pathLength(h, way) : dist(h, d);
   }
   /** straight at it, or the first corner on the way round to it; null when there is no way */
   private round(h: Vec, to: Vec, nav: Nav): Vec | null {

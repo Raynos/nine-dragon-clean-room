@@ -20,6 +20,7 @@ export const FLOOR: readonly District[] = [
       F.street('tunnel', 'Keeper’s tunnel', 5, [[66, 1, -50], [92, 5, -48], [97, 10, -24], [76, 14, -12], [55, 15, -22]], { covered: true }),
       F.street('gallery', 'Pipe gallery', 4, [[66, 1, -72], [90, 8, -76], [82, 15, -92], [58, 20, -98], [32, 25, -92], [16, 25, -78]]),
       F.street('ledge', 'Grate ledge', 4, [[18, 45, -72], [26, 45, -60], [20, 45, -46]]),
+      F.street('grate-walk', 'Grate walk', 4, [[25, 45, -60], [35, 45, -59]], { bridge: true }),
       F.street('west-tunnel', 'West tunnel', 5, [[28, 1, -54], [12, 3, -58], [1, 4, -48]], { covered: true }),
       F.street('drain', 'Drain mouth', 4, [[46, 1, -30], [41, 1, -18], [40, 1, -8]], { covered: true }),
       F.street('spoil-lane', 'Spoil lane', 5, [[90, 8, -76], [118, 8, -84], [152, 12, -96], [186, 16, -78], [184, 10, -44], [148, 5, -32], [118, 6, -36], [92, 5, -48]]),
