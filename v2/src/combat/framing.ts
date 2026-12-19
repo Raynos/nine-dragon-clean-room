@@ -75,9 +75,11 @@ export class Framing {
     this.wait = 0;
   }
 
+  /** where a foe who runs will be in a moment: one who comes past with his blow is followed as he passes, not once he is gone */
+  private soon(foe: Foe): Vec { const t = foe.act ? FRAME.ahead : 0; return { x: foe.pos.x + foe.vel.x * t, y: foe.pos.y, z: foe.pos.z + foe.vel.z * t }; }
   private floor(over: number): number { return over > 0.3 ? FRAME.steepOver : FRAME.steep; }
   private plan(foe: Foe, feet: Vec, aspect: number, free: boolean): void {
-    const { cam, also } = this, to = Math.atan2(feet.x - foe.pos.x, feet.z - foe.pos.z), near = Math.hypot(feet.x - foe.pos.x, feet.z - foe.pos.z);
+    const { cam, also } = this, will = this.soon(foe), to = Math.atan2(feet.x - will.x, feet.z - will.z), near = Math.hypot(feet.x - foe.pos.x, feet.z - foe.pos.z);
     let best = -Infinity, yaw = cam.yaw, tilt = this.wantTilt, side = 0, over = 0, longest = 0;
     const now = cam.shot.boom;
     const look = (y: number, s: number, up = 0) => {
@@ -120,7 +122,7 @@ export class Framing {
   }
   /** the share of the foe seen from this.eye */
   private shows(foe: Foe, feet: Vec, aspect: number, yaw: number, pitch: number): number {
-    const e = this.eye, p = foe.pos, dx = p.x - e.x, dz = p.z - e.z, l = Math.hypot(dx, dz) || 1, hidden = Math.hypot(e.x - feet.x, e.y - clamp(e.y, feet.y + M.bodyRadius, feet.y + TOP - M.bodyRadius), e.z - feet.z) <= CLEAR;
+    const e = this.eye, p = this.soon(foe), dx = p.x - e.x, dz = p.z - e.z, l = Math.hypot(dx, dz) || 1, hidden = Math.hypot(e.x - feet.x, e.y - clamp(e.y, feet.y + M.bodyRadius, feet.y + TOP - M.bodyRadius), e.z - feet.z) <= CLEAR;
     const sy = Math.sin(yaw), cy = Math.cos(yaw), sp = Math.sin(pitch), cp = Math.cos(pitch), tv = Math.tan((this.cam.fov * Math.PI) / 360) * 0.94, th = tv * aspect;
     let ok = 0;
     for (const [up, off] of POINTS) {
