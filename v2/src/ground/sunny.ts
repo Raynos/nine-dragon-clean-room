@@ -2,5 +2,6 @@
 import { place as square } from '../places/dragon-gate-square/layout';
 import type { PlaceDef } from '../places/types';
 import { place as throughTowerStation } from '../places/through-tower-station/layout';
+import { place as westMarket } from '../places/west-market/layout';
 
-export const SUNNY: readonly PlaceDef[] = [square, throughTowerStation];
+export const SUNNY: readonly PlaceDef[] = [square, throughTowerStation, westMarket];

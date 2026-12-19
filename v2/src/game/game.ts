@@ -231,13 +231,15 @@ export class Game {
     this.trainIn = null;
     if (g?.do !== 'ride' || !to || to.left > 45) return;
     const r = this.rides.get(g.line), name = this.stationFor(g).name, i = r.spec.stops.findIndex((s) => s.id === name);
-    if (!r.track.loop || i < 0) return;
+    if (i < 0) return;
     for (let before = 220; r.eta(i) > 18 && before < 420; before += 50) if (r.bring(i, before, this.hero.pos)) break;
     if (to.left < 14) this.trainIn = r.eta(i);
   }
   /** the nearest platform of a ride's line */
-  private stationFor(g: { line: string; to: string }): Station {
-    const h = this.hero.pos, stops = PLAN.rides.filter((r) => r.id === g.line).flatMap((r) => r.stations).filter((s) => s.id !== g.to);
+  private stationFor(g: { line: string; to: string }): { id: string; name: string } {
+    const h = this.hero.pos, hand = handCity();
+    // (on the platform itself, where a place says where that is)
+    const stops = hand ? this.rides.get(g.line).spec.stops.flatMap((s) => hand.places.filter((p) => p.name === s.id && !g.to.startsWith(p.id)).map((p) => ({ id: known(`${p.id}:platform`) ? `${p.id}:platform` : `${p.id}:station`, name: p.name }))) : PLAN.rides.filter((r) => r.id === g.line).flatMap((r) => r.stations).filter((s) => s.id !== g.to);
     const far = (id: string): number => { const p = pointOf(id); return Math.hypot(p.x - h.x, (p.y - h.y) * 2, p.z - h.z); };
     return stops.reduce((a, b) => (far(b.id) < far(a.id) ? b : a));
   }

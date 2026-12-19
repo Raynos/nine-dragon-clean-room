@@ -8,6 +8,7 @@ import type { Anchor, Vec } from '../core/hook';
 import type { BoxCol } from '../core/physics';
 import type { PlaceGeo, Tone } from '../core/place';
 import type { Rides } from '../core/rides';
+import { trainCar } from './train';
 import { M } from '../metrics';
 import type { Tier } from './tier';
 
@@ -77,7 +78,7 @@ export class View {
   private umbrella: THREE.Mesh;
   private rope: THREE.Mesh;
   private marks: { a: Anchor; mesh: THREE.Mesh }[];
-  private cars: { g: THREE.Group; doors: THREE.Mesh[] }[][];
+  private cars: { g: THREE.Group; doors: THREE.Mesh[]; roof?: THREE.Mesh }[][];
   private gates: THREE.Mesh[][][];
   private far = new THREE.MeshStandardNodeMaterial({ color: 0x777b80, roughness: 0.6 });
   private marked = new THREE.MeshStandardNodeMaterial({ color: JADE, emissive: JADE, emissiveIntensity: 0.9 });
@@ -135,6 +136,7 @@ export class View {
       return mesh;
     });
     this.cars = rides.rides.map((r) => r.cars.map(() => {
+      if (r.spec.skin) { const c = trainCar(); s.add(c.group); return { g: c.group, doors: c.doors, roof: c.roof }; }
       const g = new THREE.Group();
       s.add(g);
       boxes(g, r.spec.car.boxes, deck);
@@ -185,7 +187,8 @@ export class View {
     const then = new THREE.Quaternion();
     this.rides.rides.forEach((r, i) => {
       r.cars.forEach(({ prev, pose }, c) => {
-        const { g, doors } = this.cars[i][c];
+        const { g, doors, roof } = this.cars[i][c];
+        if (roof) roof.visible = r.aboard === null;
         g.position.set(prev.x + (pose.x - prev.x) * k, prev.y + (pose.y - prev.y) * k, prev.z + (pose.z - prev.z) * k);
         g.quaternion.set(prev.rot.x, prev.rot.y, prev.rot.z, prev.rot.w).slerp(then.set(pose.rot.x, pose.rot.y, pose.rot.z, pose.rot.w), k);
         doors.forEach((m, d) => { m.visible = !r.doorOpen[c][d]; });

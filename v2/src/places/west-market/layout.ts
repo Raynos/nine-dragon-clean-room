@@ -173,7 +173,7 @@ function terrace(b: Build): void {
   // rails: round it all but the two ways up and the platform's edge
   const r = { shade: 'red' } as const;
   b.rail([w + 0.06, T, z0], [w + 0.06, T, 18], r); b.rail([strip + 0.06, T, z1], [strip + 0.06, T, q0], r); b.rail([quietX + 0.06, T, q0], [quietX + 0.06, T, q1], r); b.rail([quietX, T, q0 + 0.06], [strip, T, q0 + 0.06], r); b.rail([quietX, T, q1 - 0.06], [edge, T, q1 - 0.06], r);
-  for (const [p, q] of [[z0, 13], [50.5, q1]]) b.rail([edge - 0.06, T, p], [edge - 0.06, T, q], r);
+  for (const [p, q] of [[z0, 13], [50.5, q1]]) b.rail([edge - 0.3, T, p], [edge - 0.3, T, q], r); // (in from the edge: the train's corner comes by)
   // the platform: a line along its edge, a roof on posts, its name
   b.box('ochre', [edge - 0.5, edge - 0.2], [T, T + 0.02], [13, 50.5], { soft: true }); b.box('metal', [edge - 4, edge + 0.4], [T + 4, T + 4.2], [20, 46]); for (const z of [21, 29, 37, 45]) { b.box('red', [edge - 3.8, edge - 3.5], [T, T + 4], [z - 0.15, z + 0.15]); b.drum('glow', edge - 2, [T + 3.2, T + 3.8], z, 0.24, { soft: true }); }
   b.mark({ kind: 'sign', at: [edge - 4, T, 33], yaw: -Math.PI / 2, size: [6, 1.1, 0.2], id: 'market-platform' }, () => b.sign(Z(edge - 4, -1), [30, 36], [T + 3, T + 4], [0, 0.16]));
@@ -188,7 +188,7 @@ function line(b: Build, train: boolean): void {
   for (let i = from; i + 1 < LINE.length; i++) { const p = LINE[i], q = LINE[i + 1]; b.beam('metal', [p[0], p[1] - low / 2, p[2]], [q[0], q[1] - low / 2, q[2]], 1.2, low, { soft: true }); }
   b.box('metal', [TRACK - 0.6, TRACK + 0.6], [T - low, T], [10, 54], { ghost: true });
   // (who steps off the edge stands on the maintenance deck beside the beam, and hops out)
-  b.box('slab', [TRACK - EDGE - 0.1, TRACK + 1.9], [T - low - 0.3, T - low], [8, 55.6]); fence(b, [TRACK + 1.9, T - low, 8], [TRACK + 1.9, T - low, 55.6], 12);
+  b.box('slab', [TRACK - EDGE - 0.1, TRACK + 2.3], [T - low - 0.3, T - low], [8, 55.6]); fence(b, [TRACK + 2.3, T - low, 11], [TRACK + 2.3, T - low, 55.6], 12);
   for (const z of [-2, 8, 51, 76]) b.box('slab', [TRACK + (z > 50 ? 1.6 : -0.6), TRACK + (z > 50 ? 2.8 : 0.6)], [246, T - low], [z - 0.6, z + 0.6], { soft: true });
   const car = (z: number): void => { b.box('red', [TRACK - 1.25, TRACK + 1.25], [T + 0.1, T + 1.4], [z - 4.4, z + 4.4], { soft: true }); b.box('cold', [TRACK - 1.2, TRACK + 1.2], [T + 1.4, T + 2.4], [z - 4.3, z + 4.3], { soft: true }); b.box('cloth', [TRACK - 1.25, TRACK + 1.25], [T + 2.4, T + 2.9], [z - 4.4, z + 4.4], { soft: true }); };
   if (train) { car(28.3); car(37.7); }

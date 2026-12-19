@@ -58,7 +58,7 @@ export const QUEST_LINES = {
   'seven.level': { who: 'seven', lang: 'en', kind: 'story', text: '[offended, then less sure] I bought it level.', takes: two('seven.level') },
   'courier.maker': { who: 'courier', lang: 'en', kind: 'story', text: '[getting on with it] I need Engineer Ma.', takes: two('courier.maker') },
   'seven.half': { who: 'seven', lang: 'en', kind: 'story', text: '[fond, a bit worried] Pays for two teas. Drinks half of one.', takes: two('seven.half') },
-  'seven.office': { who: 'seven', lang: 'en', kind: 'story', text: '[a nod at the ceiling] Her office is up in the broken clock yard.', takes: two('seven.office') },
+  'seven.office': { who: 'seven', lang: 'en', kind: 'story', text: '[a nod across the square] Her office is at the broken clock, at the mouth of Train Street.', takes: two('seven.office') },
   'seven.company': { who: 'seven', lang: 'en', kind: 'story', text: '[not turning round, drying a cup] Company. Mind my cups.', takes: two('seven.company') },
   'boy.tea': { who: 'boy', lang: 'en', kind: 'story', text: '[swaggering, very pleased with himself] Tea money, Auntie. Now. And you, sit down.', takes: two('boy.tea') },
   'seven.first': { who: 'seven', lang: 'en', kind: 'story', text: '[pouring, as if nothing happened] Sit. That one is on the house.', takes: two('seven.first') },
@@ -172,7 +172,7 @@ export const QUEST_LINES = {
   'porter.stop-him': { who: 'porter', lang: 'en', kind: 'story', text: '[shouting after a thief, already running, outraged] My parcel! Stop him! Somebody stop him!', takes: two('porter.stop-him') },
   'porter.up-there': { who: 'porter', lang: 'en', kind: 'story', text: "[shouting, pointing up at a roof] That's him! Up there, with my parcel!", takes: two('porter.up-there') },
   'porter.hook': { who: 'porter', lang: 'en', kind: 'story', text: "[out of breath, then a sly hope] I can't climb. You've got a hook, haven't you?", takes: two('porter.hook') },
-  'porter.thanks': { who: 'porter', lang: 'en', kind: 'story', text: '[holding it; quiet, moved] Forty years and nobody ever brought one back.', takes: two('porter.thanks') },
+  'porter.thanks': { who: 'porter', lang: 'en', kind: 'story', text: '[laughing out loud, amazed, still out of breath, to the whole street] Forty years and nobody ever brought one back.', takes: two('porter.thanks') },
   'onlooker.noodles': { who: 'onlooker', lang: 'en', kind: 'story', text: '[to a friend, over a street fight, delighted] Two bowls of noodles on the tall one.', takes: two('onlooker.noodles') },
   'boy.private': { who: 'boy', lang: 'en', kind: 'story', text: "[turning round, put out] This is private. [a grin] Now it's about you.", takes: two('boy.private') },
 
