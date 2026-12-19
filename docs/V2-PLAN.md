@@ -182,7 +182,7 @@ before any one is pushed to 8.
 | Levels, saves, small HUD  | to build                               |
 | 8 main quests             | outline and lines done; engine to build|
 | 6 side quests             | outline done                           |
-| Voices                    | main line recorded; not yet in the game|
+| Voices                    | main line in the build, lips baked     |
 | Dragon Gate Square look   | being dressed in the city              |
 | Station look              | to build                               |
 | West Market look          | to build                               |
@@ -192,7 +192,7 @@ before any one is pushed to 8.
 | Courier in the game       | in the scene; not yet in the city      |
 | Foes' and people's bodies | to build                               |
 | Cutscenes                 | 1 of 4, first pass                     |
-| Sound in the city         | running                                |
+| Sound in the city         | on main; nobody has listened yet       |
 | Real iPhone reading       | owed                                   |
 
 ## 1. The goal and the bar
