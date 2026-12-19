@@ -50,13 +50,15 @@ export const spots: Record<string, P3> = {
   'dragon-gate-square:far-rail': [61.8, 266, -50.3],
   'dragon-gate-square:tea-stall': [92.6, 262, -28.4],
   'dragon-gate-square:tea-yard': [82, 262, -24],
-  'dragon-gate-square:clock-yard': [43.4, 262, 40],
+  'dragon-gate-square:clock-yard': [30.4, 262, -32],
   'dragon-gate-square:upper-street': [57.5, 266, -47],
   'dragon-gate-square:station': [10, 262, -44.8],
   'dragon-gate-square:cat-low': [98, 262, 45],
   'dragon-gate-square:cat-high': [61.4, 266, -47.2],
 };
 
+/** the broken clock, and Ma's yard under it */
+export const CLOCK: readonly [x: number, z: number] = [24.6, -32];
 /** where the lion dances */
 export const LION = { x: 82, z: 29, r: 6 } as const;
 /** the cooks' stalls, along the south row; a counter 3 m long, its front to the north */
@@ -82,7 +84,7 @@ const life: LifeSpot[] = [
   // the bounty wall
   ...[18, 19.4, 21.2].map((z, i): LifeSpot => ({ id: id(`bounty-${i}`), at: [101.4, y, z], facing: E, doing: 'stand', group: 'bounty' })),
   // talk: under the trees, by the clock, at the station's door
-  { id: id('clock-1'), at: [47, y, 40.4], facing: E, doing: 'talk', group: 'clock', who: 'old man' }, { id: id('clock-2'), at: [48.1, y, 40.4], facing: W, doing: 'talk', group: 'clock', who: 'old man' },
+  { id: id('clock-1'), at: [23.4, y, -26.6], facing: E, doing: 'talk', group: 'clock', who: 'old man' }, { id: id('clock-2'), at: [24.5, y, -26.6], facing: W, doing: 'talk', group: 'clock', who: 'old man' },
   { id: id('bench-1'), at: [10.2, y, 31.4], facing: E, doing: 'sit', on: 'bench', group: 'bench' }, { id: id('bench-2'), at: [10.2, y, 32.4], facing: E, doing: 'sit', on: 'bench', group: 'bench' },
   { id: id('talk-1'), at: [70, y, -38], facing: E, doing: 'talk', group: 'talk-a' }, { id: id('talk-2'), at: [71.1, y, -38], facing: W, doing: 'talk', group: 'talk-a' }, { id: id('talk-3'), at: [70.5, y, -37], facing: N, doing: 'talk', group: 'talk-a' },
   { id: id('wait-1'), at: [17, y, -36], facing: W, doing: 'stand', group: 'station' }, { id: id('wait-2'), at: [18.2, y, -35.4], facing: W, doing: 'stand', group: 'station', who: 'girl' },

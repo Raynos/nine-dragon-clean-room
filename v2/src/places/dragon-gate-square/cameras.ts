@@ -17,7 +17,8 @@ export const SHOTS: Record<string, Shot> = {
   '10-train-street': { hero: [33, 262, -36], heading: 358, eye: [33.9, 264.5, -30.6], look: [31, 266.5, -60], fov: 60 },
   '11-lantern-arcade': { hero: [14, 262, 22], heading: 257, eye: [19.4, 264.4, 20], look: [0, 264.5, 25.4], fov: 60 },
   '12-south-road': { hero: [30.4, 262, 43], heading: 190, eye: [31.8, 264.7, 37.6], look: [28.6, 261.5, 56], fov: 60 },
-  '13-clock-yard': { hero: [43.4, 262, 40], heading: 350, eye: [41.6, 264.5, 45], look: [38, 267, -50], fov: 60 },
+  '13-clock-yard': { hero: [31.6, 262, -27], heading: 355, eye: [33.4, 264.5, -21.6], look: [30, 268, -46], fov: 60 },
   '14-hook-roof': { hero: [66.2, 270, -47.2], heading: 110, eye: [61.6, 272.6, -48.6], look: [84, 265, -42], fov: 60 },
+  '15-tea-stall': { hero: [89, 262, -27], heading: 268, eye: [94.6, 264.4, -25.8], look: [60, 266.5, -30], fov: 60 },
   '09-all-of-it': { hero: [...HEART], heading: 270, eye: [112, 306, 62], look: [44, 260, -8], fov: 62 },
 };

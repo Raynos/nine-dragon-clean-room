@@ -2,7 +2,7 @@
 // north, east, south, west, the temple, the four ways out. Walls of homes are text, a letter a window (Build.homes).
 import { Build, type Face, type P3, type Shade, type Span } from '../build';
 import type { PlaceDef } from '../types';
-import { BEAM, COOKS, GATES, LIFE, perches, RAILS, RIM, ROAD, roadY, ROOFS, spots, SQUARE, STEPS, STUB, TABLES, TEMPLE, THROAT } from './plan';
+import { BEAM, CLOCK, COOKS, GATES, LIFE, perches, RAILS, RIM, ROAD, roadY, ROOFS, spots, SQUARE, STEPS, STUB, TABLES, TEMPLE, THROAT } from './plan';
 
 const X = (at: number, out: 1 | -1): Face => ({ along: 'x', at, out }), Z = (at: number, out: 1 | -1): Face => ({ along: 'z', at, out });
 const { x: [X0, X1], z: [Z0, Z1], y: F } = SQUARE;
@@ -242,8 +242,15 @@ function stalls(b: Build): void {
   // Auntie Seven's teahouse stall, in the corner by the sunny wall
   b.mark({ kind: 'tea-stall', at: [94, F, -34.4], yaw: -Math.PI / 2, size: [5, 3.6, 10], id: 'auntie-seven' }, () => { b.box('wood', [92.3, 93], [F, F + 1], [-39, -30]); b.box('wood', [96.6, 97], [F, F + 3], [-39, -30]); b.box('wood', [93, 97], [F, F + 3], [-39.3, -39]); for (const z of [-39, -34.5, -30]) b.box('red', [92, 92.2], [F, F + 3.2], [z - 0.1, z + 0.1]); b.beam('red', [97.2, F + 4, -34.5], [90.6, F + 3.1, -34.5], 10, 0.1); b.sign(Z(90.6, -1), [-37, -32], [F + 3.2, F + 4.3], [0, 0.2]); for (let z = -38; z < -30; z += 1.6) b.drum('metal', 92.7, [F + 1, F + 1.35], z, 0.16, { soft: true }); for (const z of [-37, -34.4, -31.8]) b.drum('glow', 91, [F + 2, F + 2.8], z, 0.3, { soft: true }); });
   b.marks.push({ kind: 'steam', at: [94.4, F + 1.2, -36], yaw: 0, id: 'seven-steam' });
-  // the broken clock, by the South Road, Ma's note on it: from here the eye goes past the temple to Train Street
-  b.mark({ kind: 'clock', at: [44.4, F, 47], yaw: Math.PI, size: [3, 16, 3], id: 'broken-clock' }, () => { b.box('slab', [42.4, 46.4], [F, F + 0.5], [45.4, 49]); b.box('ochre', [43.2, 45.6], [F + 0.4, F + 11], [45.9, 48.3]); b.box('slab', [42.7, 46.1], [F + 11, F + 14.6], [45.4, 48.8]); b.box('red', [42.4, 46.4], [F + 14.6, F + 15.2], [45.1, 49.1]); b.box('sign', [43.2, 45.6], [F + 11.6, F + 14], [45.3, 45.42], { soft: true }); b.box('dark', [44.35, 44.45], [F + 12.8, F + 13.8], [45.24, 45.3], { soft: true }); b.beam('dark', [44.4, F + 12.8, 45.27], [45, F + 12.2, 45.27], 0.06, 0.1, { soft: true }); b.box('wood', [43.9, 44.9], [F + 1, F + 2.2], [45.8, 45.9], { soft: true }); });
+  // the broken clock at the mouth of Train Street: from the tea stall the eye goes to its face, and past it up the street to the tower
+  const [cx, cz] = CLOCK;
+  b.mark({ kind: 'clock', at: [cx, F, cz], yaw: Math.PI / 2, size: [3.4, 16, 3.4], id: 'broken-clock' }, () => {
+    b.box('slab', [cx - 2, cx + 2], [F, F + 0.5], [cz - 2, cz + 2]); b.box('ochre', [cx - 1.2, cx + 1.2], [F + 0.4, F + 11], [cz - 1.2, cz + 1.2]); b.box('slab', [cx - 1.7, cx + 1.7], [F + 11, F + 14.6], [cz - 1.7, cz + 1.7]); b.box('red', [cx - 2, cx + 2], [F + 14.6, F + 15.2], [cz - 2, cz + 2]);
+    // a face to the stall and the road (east) and one to the floor (south), stopped at five past seven
+    b.box('sign', [cx + 1.7, cx + 1.8], [F + 11.6, F + 14], [cz - 1.2, cz + 1.2], { soft: true }); b.box('dark', [cx + 1.8, cx + 1.86], [F + 12.8, F + 13.8], [cz - 0.05, cz + 0.05], { soft: true }); b.beam('dark', [cx + 1.83, F + 12.8, cz], [cx + 1.83, F + 12.2, cz + 0.5], 0.1, 0.06, { soft: true });
+    b.box('sign', [cx - 1.2, cx + 1.2], [F + 11.6, F + 14], [cz + 1.7, cz + 1.8], { soft: true }); b.box('dark', [cx - 0.05, cx + 0.05], [F + 12.8, F + 13.8], [cz + 1.8, cz + 1.86], { soft: true }); b.beam('dark', [cx, F + 12.8, cz + 1.83], [cx - 0.5, F + 12.2, cz + 1.83], 0.06, 0.1, { soft: true });
+    b.box('wood', [cx + 1.2, cx + 1.3], [F + 1, F + 2.2], [cz - 0.5, cz + 0.5], { soft: true });
+  });
   b.box('wood', [9.9, 10.5], [F, F + 0.46], [30.6, 33.2]);
   b.drum('red', 86.8, [F, F + 0.9], 30, 0.5); // the lion's drum
   for (const [x, z] of [[102.6, 47.6], [103.4, 46.4], [96.6, 48.4]]) b.crate(x, F, z, 1, 0.9, 1);
