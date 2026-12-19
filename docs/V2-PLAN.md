@@ -55,6 +55,25 @@ reports are in.
   criterion and names what the winner does better. Fable fixes the
   biggest gaps; shoot and rank again. Borrow technique, never content.
   Publish the comparison as a board.
+- **How the look loops run** (Jake, same day: use the look loop, the
+  nine-camera dome and the gauntlet loop). Every look lane does this:
+  - *Look loop and domes:* the method is Wildshard's
+    `engine/docs/look-loop.md`. Nine fixed cameras round a standing
+    point, re-shot exactly each round; a second nine round the focal
+    point when a hero view looks 30 to 50 m out. Target over capture
+    on one board, gap list with form first, a TOP-10 by frame area,
+    then a 12-frame orbit walk. No fitted LUT, no moved cameras.
+  - *Gauntlet loop:* put real Cyberpunk 2077 screenshots beside ours
+    at the same kind of shot. A fresh harsh critic ranks them blind
+    and names the biggest gap; fix that one; shoot again. Always the
+    biggest lever, never five rounds on one detail. Two flat rounds
+    mean a new approach.
+  - The real screenshots live outside the repo, in
+    `~/.cache/nine-dragon-refs/cp2077/`, and are never committed or
+    published. They set the quality bar; the designs stay our own.
+- **Picks in** (Jake, same day): the lift home is broken until you have
+  climbed out once; the 9:40 is a ride you keep; you choose whether to
+  spare Ma, so there are two endings.
 - **Boards for Jake:** progress photos and videos on one page
   (`docs/board/progress.html`), with A/B/C picks wherever taste
   decides. Build on with the recommended option until he picks.

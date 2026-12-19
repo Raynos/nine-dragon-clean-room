@@ -231,9 +231,12 @@ you out-climb or outrun them. None follows you out of its District.
 8. **Level 11–12, Throat's Foot again:** you come in by the tunnel,
    behind the crews that chased you. Clear the bowl, open the lift
    station and free Keeper Tam (unless you did so at level 7), and cut
-   the nets off the fans. The Throat breathes again: the updraft is back
-   for good.
+   the nets off the fans. The Throat breathes again and the updraft is
+   back.
 9. **Level 12, Fort Ward:** the Old Fort, then its gate and the Climb.
+   The fight in the fort breaks the Throat Lift and stops the fans, so
+   nothing carries you home. Reach Dragon Gate Square on foot once, by
+   any route, and both run again for good.
 
 The fall is fast, dark and alone, and you run. The return is slow, on
 foot and lit by your own lamp, and they run from you.
@@ -536,8 +539,8 @@ and 1.
 - **Links:** up, Sparrow Town (lift, stairs); Temple Street (Exit B).
   Down, Throat's Foot (lift, ladders†); Pile Forest (tunnel ramp).
 - **Set piece:** with the lamp you found at Throat's Foot, the 9:40
-  pulls in, lit and driverless; ride it to Furnace Ward (stretch: a third
-  rail ride).
+  pulls in, lit and driverless; ride it to Furnace Ward. From then on it
+  is a ride you can always use.
 - **Landmark:** the station clock, stopped at 9:40, still lit.
 - **People:** Chau of the Last Train, who knows your lamp; the best black
   market.
@@ -613,7 +616,8 @@ and 1.
 Every link between neighbouring strata, both ways. The plan's test wants
 three up and three down routes per pair, at different places. A † link
 opens when the nets are cut at level 7. A ‡ link needs the Throat's fans:
-it stops at the fall and is back for good after the return (11–12). A
+it stops at the fall, is back after the return (11–12), and stops once
+more with the lift from the Old Fort until you reach the square. A
 "rise" is a glide on an updraft. A drop or dive goes down only.
 
 **Floor and Metro (about 40 m)**
@@ -708,6 +712,7 @@ the Crane Well's maintenance ladders must stay usable.
 | Throat, before 7  | the next net, or the grate| Throat wall stairs      |
 | Throat, 7 to 11   | Throat's Foot, hostile    | car, ladders, Exit C    |
 | Throat, 11–12 on  | Throat's Foot, cleared    | the same, lift, updraft |
+| Throat, fort done | Throat's Foot, cleared    | car, ladders, Exit C    |
 | Engine Well       | its foot, by the fort     | pistons, steam, stairs  |
 | Coffin Well       | Pump Cathedral's loft     | hoists, pipe ladders    |
 | Lotus Cut         | Black Lotus, lowest ledge | hooks, updraft          |
@@ -886,12 +891,13 @@ overrule**.
    updraft is a reward. Default, Jake may overrule.
 6. **One express lift line,** in the Throat wall, seven stations.
    Default, Jake may overrule.
-7. **A level 12 may ride the lift home** and go up from the square,
-   skipping the Climb. Default, Jake may overrule.
+7. **The lift home is broken after the Old Fort** until you have climbed
+   out once (Jake, 2026-12-18). The fans stop with it, or the updraft
+   would skip the same climb; that half is a default, Jake may overrule.
 8. **Two marked ways from the Roads to Hanging Wall.** Default, Jake may
    overrule.
-9. **The 9:40 is a third rail ride,** Ghost Station to Furnace Ward
-   (stretch). Default, Jake may overrule.
+9. **The 9:40 is a third rail ride you keep,** Ghost Station to Furnace
+   Ward. Once fixed it runs for good (Jake, 2026-12-18).
 10. **The Golden Carp road triads own the restaurant.** Default, Jake may
     overrule.
 11. **Dungeons at levels 12, 15 and 20.** Default, Jake may overrule.

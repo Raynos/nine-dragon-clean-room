@@ -77,9 +77,11 @@ video{display:block;width:100%;height:auto;background:#000}
 
 <section class="wrap" id="picks">
   <h2>Your picks</h2>
-  <p>None of these hold up the build. Each is being built with the marked option until you choose.</p>
+  <p id="askintro">None of these hold up the build. Each is being built with the marked option until you choose.</p>
   <p class="state" id="dbstate" role="status" style="margin-bottom:20px">Loading your saved picks…</p>
   <div id="asks"></div>
+  <h3>Decided</h3>
+  <ul class="steps" id="decided"></ul>
 </section>
 
 <section class="deep"><div class="wrap" id="build">
@@ -109,15 +111,20 @@ const steps=[
 ];
 // Open decisions. Keep each id forever: saved picks are keyed by it. use: the option built meanwhile.
 const asks=[
- {id:'lift-skips-climb',q:'After the old fort at level 12, can you ride the lift home and skip the climb?',why:'The lift stations you reached on the way down still work.',use:'A',opts:[['A','Yes','Your call whether to climb. The story still waits on the way up.'],['B','Only after one climb','The lift is broken until you have climbed out once.'],['C','Yes, at a price','Madam Xu charges for the ride, more the deeper you are.']]},
- {id:'rail-ride-940',q:'What happens to the 9:40, the dead metro train?',why:'You can find the part that restarts it at level 7.',use:'A',opts:[['A','A ride you can keep using','It runs between the old metro stops once you fix it.'],['B','One big scene','It runs once, in a fight on its roof, then crashes.'],['C','Stays dead','A place to explore, not a ride.']]},
- {id:'spare-ma',q:'Can you spare Chief Engineer Ma at the end?',why:'She is right about the numbers and wrong about the answer.',use:'A',opts:[['A','You choose','Spare her and she goes down to help hold up the fort.'],['B','She always lives','One ending, where she sees she was wrong.'],['C','She always dies','One ending, on the pendulum.']]}
+];
+// Answered by Jake. Newest first.
+const decided=[
+ ['Lift home','Broken after the old fort until you have climbed out once.'],
+ ['The 9:40','A ride you keep. Once fixed, it runs for good.'],
+ ['Chief Engineer Ma','You choose whether to spare her, so there are two endings.']
 ];
 document.getElementById('log').innerHTML=log.map(e=>`<article class="entry${e.tall?' tall':''}"><div><time>${esc(e.when)}</time><h3>${esc(e.title)}</h3><p>${esc(e.text)}</p></div><div class="shots">${e.shots.map(([f,a])=>/\.mp4$/.test(f)?`<video controls muted loop playsinline preload="metadata" src="${esc(f)}" aria-label="${esc(a)}"></video>`:`<img loading="lazy" src="${esc(f)}" alt="${esc(a)}">`).join('')}</div></article>`).join('');
 document.getElementById('steps').innerHTML=steps.map(([s,t])=>`<li class="${s==='Building'?'now':s==='Next'?'next':''}"><b>${esc(s)}</b><span>${esc(t)}</span></li>`).join('');
 document.getElementById('asks').innerHTML=asks.map(a=>`<article class="ask" data-id="${esc(a.id)}"><h3>${esc(a.q)}</h3><p>${esc(a.why)}</p><div class="opts">${a.opts.map(([k,t,d,img])=>`<button type="button" data-k="${k}" aria-pressed="false" disabled>${img?`<img loading="lazy" src="${esc(img)}" alt="">`:''}<b>${k}. ${esc(t)}${k===a.use?' (building this)':''}</b><span>${esc(d)}</span></button>`).join('')}</div><label>Note<textarea id="note-${esc(a.id)}" rows="1" disabled></textarea></label><p class="state" role="status"></p></article>`).join('');
 
+document.getElementById('decided').innerHTML=decided.map(([s,t])=>`<li><b>${esc(s)}</b><span>${esc(t)}</span></li>`).join('');
 const top=document.getElementById('dbstate');
+if(!asks.length){document.getElementById('askintro').textContent='Nothing is waiting on you right now. The first choices about the look come with the first real photos.';top.hidden=true}
 const cur={},busy={},again={},timers={};
 const row=id=>document.querySelector(`.ask[data-id="${id}"]`);
 const paint=id=>{const el=row(id),d=cur[id]||{};el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===d.pick)));const t=el.querySelector('textarea');if(document.activeElement!==t&&!timers[id])t.value=d.note||''};
