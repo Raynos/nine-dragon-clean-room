@@ -129,6 +129,8 @@ export const FRAME = {
   /** ... and this much faster on an upright phone, which sees half as far to the side */
   tallFar: 1.5,
   ease: 3.6,
+  /** it looks where a foe in the middle of his blow will be this much later (s) */
+  ahead: 0.25,
   /** the other one who matters (a second attacker, or the one being fought while another attacks) counts this much */
   second: 0.55,
   /** in and out of a fight's framing (1/s) */
