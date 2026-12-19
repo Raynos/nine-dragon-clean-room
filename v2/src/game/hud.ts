@@ -11,6 +11,7 @@ import type { Game } from './game';
 import type { Hints } from './hints';
 import { WARES } from './shop';
 import { arrows } from '../ui/menu';
+import { screensOver } from '../ui/screen';
 import { onSettings, openSettings, settings } from '../ui/settings';
 import '../ui/skin.css';
 
@@ -65,6 +66,7 @@ export class GameHud {
       if (what === 'again') { if (this.sure) this.again?.(); else this.ask(true); } else this.ask(false);
       if (what === 'out') { if (g.getOut()) this.pause(false); else $('.why').textContent = 'Not in the middle of a fight. Wait a few seconds.'; }
     });
+    this.screens();
     onSettings((s) => { this.root.style.setProperty('--words', s.captions === 'large' ? '1.35' : '1'); this.root.classList.toggle('mute', s.captions === 'off'); });
     addEventListener('keydown', (e) => {
       if (!document.body.classList.contains('playing')) return;
@@ -79,6 +81,18 @@ export class GameHud {
     // the mouse is let go, or the page is gone from the screen: the game waits
     document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement && !this.paused && this.playing) { this.freed = performance.now(); this.pause(true); } });
     document.addEventListener('visibilitychange', () => { if (document.hidden && !this.paused && this.playing) this.pause(true); });
+  }
+  // ---- the full screens (ui/screen.ts): when they may come, and how the game waits behind them
+  private screens(): void {
+    screensOver({
+      may: () => this.playing && !this.g.box && !this.g.shop && !this.g.framed && !document.body.classList.contains('ended'),
+      hold: (on) => {
+        if (this.el.sheet.classList.contains('on')) this.pause(false);
+        this.paused = this.input.blocked = on;
+        this.input.letGo();
+        if (on) document.exitPointerLock?.(); else if (this.input.device === 'desktop' && !document.body.classList.contains('touch')) this.input.lock();
+      },
+    });
   }
   private freed = -Infinity;
   private get playing(): boolean { return document.body.classList.contains('playing'); }

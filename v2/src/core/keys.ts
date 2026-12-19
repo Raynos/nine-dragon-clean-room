@@ -1,7 +1,7 @@
 // Which key does what. A key is kept by its place on the board (KeyboardEvent.code), so W A S D lies under the same
 // fingers on every board; what is written on it is asked of the browser where it can say. The player may change them
 // (ui/settings.ts); the arrows always walk too, and Escape always pauses.
-export type Deed = 'forward' | 'back' | 'left' | 'right' | 'jump' | 'dodge' | 'attack' | 'aim' | 'grapple' | 'interact' | 'holster' | 'nextMelee' | 'reload' | 'pause';
+export type Deed = 'forward' | 'back' | 'left' | 'right' | 'jump' | 'dodge' | 'attack' | 'aim' | 'grapple' | 'interact' | 'holster' | 'nextMelee' | 'reload' | 'map' | 'character' | 'bag' | 'log' | 'pause';
 export type Keys = Record<Deed, string>;
 
 /** in the order they are listed */
@@ -9,6 +9,7 @@ export const DEEDS: Record<Deed, readonly [name: string, usual: string]> = {
   forward: ['Walk forward', 'KeyW'], back: ['Walk back', 'KeyS'], left: ['Walk left', 'KeyA'], right: ['Walk right', 'KeyD'],
   jump: ['Jump, hold to glide', 'Space'], dodge: ['Dodge, hold to run', 'ShiftLeft'], grapple: ['Throw the hook', 'KeyQ'], interact: ['Talk and use', 'KeyE'],
   attack: ['Strike or shoot', 'KeyC'], aim: ['Sights, or a heavy strike', 'KeyV'], holster: ['Blade or bow', 'KeyF'], nextMelee: ['The other blade', 'Digit1'], reload: ['Load the bow', 'KeyR'],
+  map: ['Map', 'KeyM'], character: ['Character', 'KeyK'], bag: ['Bag', 'KeyI'], log: ['Quest log', 'KeyJ'],
   pause: ['Pause', 'KeyP'],
 };
 const ALL = Object.keys(DEEDS) as Deed[];
@@ -25,10 +26,15 @@ export function rebind(keys: Keys, deed: Deed, code: string): Deed | null {
   return had;
 }
 
-/** what was kept, as far as it can be believed: one key each, and no key twice */
+/** these came later than the others: keys kept before them say nothing of them */
+const NEWER: readonly Deed[] = ['map', 'character', 'bag', 'log'];
+/** letters and numbers that no deed has from the start: more than there are deeds */
+const SPARE = [...[...'GHLNTUXYZBO'].map((k) => `Key${k}`), ...[...'234567890'].map((k) => `Digit${k}`)];
+/** What was kept, as far as it can be believed: one key each, and no key twice. A newer deed has its usual key, or a free one when the player has given that away */
 export function readKeys(raw: unknown): Keys {
-  const kept = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : {}, out = { ...USUAL };
-  for (const d of ALL) { const c = kept[d]; if (typeof c === 'string' && !taken(c)) out[d] = c; }
+  const kept = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : {}, out = { ...USUAL }, has = (d: Deed): boolean => typeof kept[d] === 'string' && !taken(kept[d] as string);
+  for (const d of ALL) if (has(d)) out[d] = kept[d] as string;
+  for (const d of NEWER) if (!has(d) && ALL.some((o) => o !== d && out[o] === out[d])) out[d] = SPARE.find((k) => !Object.values(out).includes(k))!;
   return new Set(Object.values(out)).size === ALL.length ? out : { ...USUAL };
 }
 
