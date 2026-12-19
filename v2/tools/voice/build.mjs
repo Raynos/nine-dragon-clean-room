@@ -34,7 +34,8 @@ for (const id of Object.keys(LINES)) line(id).takes.forEach((take, i) => {
   if (!existsSync(src)) { missing.push(key); return; }
   const wav = readFileSync(src), forMouth = hash(wav, l.text, l.lang, maker), forClip = hash(wav, clipper), was = made[key];
   let stamp = was?.stamp, said = '';
-  if (was?.mouth !== forMouth || !existsSync(trackFile)) {
+  // (the list is shared by every checkout, the track is not: after a merge it may be an older one)
+  if (was?.mouth !== forMouth || !existsSync(trackFile) || was.track !== hash(readFileSync(trackFile))) {
     let r;
     try { r = mouthTrack(src, l.text, l.lang, guessed); } catch (e) { bad.push(`${key}: ${e.message}`); return; }
     writeFileSync(trackFile, JSON.stringify(r.track) + '\n');
@@ -48,7 +49,7 @@ for (const id of Object.keys(LINES)) line(id).takes.forEach((take, i) => {
     said += ` clip ${gain > 0 ? '+' : ''}${gain.toFixed(0)} dB${gated ? ', hiss held down' : ''}${limited ? ', peaks held' : ''}`;
   }
   if (said) { fresh++; console.log(`${key}:${said}`); }
-  made[key] = { mouth: forMouth, clip: forClip, stamp };
+  made[key] = { mouth: forMouth, track: hash(readFileSync(trackFile)), clip: forClip, stamp };
   // (kept as it goes: a stopped run is not lost)
   if (fresh % 10 === 9) writeFileSync(join(STORE, 'made.json'), JSON.stringify(made));
   const clip = join(STORE, `${key}.${stamp}.m4a`);
