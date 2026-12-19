@@ -642,3 +642,84 @@ Still wrong, worst first:
 3. In the shade of the first road the dark robe loses its shape on
    the phone, as the Courier's back does.
 4. Knocked down it lies with its knees up, as a living man does.
+
+## Loop round 9 (2026-12-19): mouths, brows and cheeks
+
+Pictures in r9/: faces.jpg (studio, 0.8 m: the Courier, Siu Ling, Old
+Yeung, Auntie Seven) and five moments of the first scene from the game
+at 402x874, the shape it was judged at. Not shot at 1440x900 this
+round. Round 8's pictures are gone.
+
+| Thing                | R8  | R9  |
+|----------------------|-----|-----|
+| People               | 6   | 6.5 |
+| Animation and acting | 5.5 | 5.5 |
+| Staging and camera   | 7   | 7   |
+| Light                | 6   | 6   |
+| Background           | 7.5 | 7.5 |
+
+Against the references, in words: their mouths have a wet inner
+edge, teeth that catch light, and corners that sit in a fold of the
+cheek. Ours now have two tones and corners that go in, which is the
+difference between a sticker and a mouth at a metre, and no more than
+that. Their brows are hairs with skin between; ours are now brown and
+thin where they were a stroke of ink, but still more line than hair.
+
+What changed:
+
+- Lips: the upper darker and browner, the lower paler with shade
+  under the seam and along its foot; soft edges; the line where they
+  meet is a soft shadow with a thin core that stops short of the
+  corners; a dimple of shade at each corner.
+- Brows: the cards over the painted hairs were near black and solid.
+  Now about half as dense and a little of the skin's colour in them.
+- Cheeks: the red moved up to the cheekbone and lost its heart. The
+  round patch on Siu Ling's cheek was not paint: it was the skin
+  shader's big blotches, which now come with years and are faint on
+  the young.
+- Nostrils: a wide low slot, soft-edged, where there were two dots.
+
+Polish, People line: "mouths hold at 1 m" is nearer and still fails:
+no depth between the lips, no wet edge. Brows hold at 1 m on Siu Ling,
+not on the Courier, whose are thin for a man now.
+
+Lowest is still animation and acting, 5.5.
+
+## People in shade (2026-12-19)
+
+The fault: on the phone, in the shade of the first road, the Courier's
+back was near black and had no shape. Pictures in r9/:
+shade-402x874.jpg (the game, phone tier, 8 m and 26 m down the road,
+before and after side by side) and shade-close.jpg (the same four,
+closer).
+
+Measured on the navy of the coat's back in four game pictures (2, 8,
+16 and 26 m from the start), brightness of 255:
+
+| Coat's back      | Before      | After        |
+|------------------|-------------|--------------|
+| Mean             | 8.3 to 9.8  | 14.8 to 21.0 |
+| Darkest tenth    | 5           | 8            |
+| Brightest tenth  | 13 to 20    | 27 to 42     |
+| Ground beside it | 113 to 133  | 88 to 131    |
+
+Two changes, both in the material, for everybody's cloth and wool:
+
+- A floor (CLOTH_FLOOR, 0.04 of the light): darker cloth is raised to
+  it, hue kept, by no more than twice. The navy was 0.027.
+- A nap (NAP): cloth is paler where it turns from the eye. It is
+  colour, not light, so it is as dark as the rest in the dark. On
+  bright cloth it is nearly nothing.
+
+Agreed with the look lane: the edge and the floor are the material's;
+their sky rim on the Courier (not on main) is to be dropped; fill and
+exposure stay theirs and did not change.
+
+What still looks wrong: the middle of the back is at 8 of 255, navy
+but dim. The rest of that is the tone curve's toe under fill alone:
+light, not colour. The Neon Hawk's pitch coat is charcoal in strong
+light now, not black. Fights in shade were not shot this round.
+
+A fault found on the way: raised without a cap, the floor made single
+pixels on the rim of the coat's red hem burn and bloom (a colour read
+from beyond its triangle). Capped at twice; gone in the same shots.
