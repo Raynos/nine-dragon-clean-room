@@ -44,7 +44,7 @@ function pipe(b: Build, p: P3, q: P3, r: number, gap = 8, { bare = [], ...how }:
   for (let i = bare.includes(0) ? 1 : 0; i <= n - (bare.includes(1) ? 1 : 0); i++) { const t = Math.min(l - 0.35, Math.max(0.35, (i / n) * l)); b.beam('trim', at(t - 0.35), at(t + 0.35), 2 * r + 0.5, 2 * r + 0.5, { drum: true, soft: true }); }
 }
 /** a lamp on a red post, beside the way on */
-function post(b: Build, x: number, z: number, y = F): void { b.box('red', [x - 0.12, x + 0.12], [y, y + 3.2], [z - 0.12, z + 0.12]); b.box('gold', [x - 0.28, x + 0.28], [y + 3.2, y + 3.9], [z - 0.28, z + 0.28]); b.box('red', [x - 0.42, x + 0.42], [y + 3.9, y + 4.05], [z - 0.42, z + 0.42], soft); }
+function post(b: Build, x: number, z: number, y = F): void { b.box('red', [x - 0.12, x + 0.12], [y, y + 3.2], [z - 0.12, z + 0.12]); b.box('gold', [x - 0.28, x + 0.28], [y + 3.2, y + 3.9], [z - 0.28, z + 0.28], { soft: true, veil: true }); b.box('red', [x - 0.42, x + 0.42], [y + 3.9, y + 4.05], [z - 0.42, z + 0.42], soft); }
 /** a red hand wheel on its stem: the middle of it, which way it looks */
 function wheel(b: Build, at: P3, out: readonly [number, number], r: number, id: string): void {
   const [x, y, z] = at, p = (u: number, v: number, w: number): P3 => [x + out[0] * w - out[1] * u, y + v, z + out[1] * w + out[0] * u];
