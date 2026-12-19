@@ -90,7 +90,7 @@ export const DONT_GO: SceneData = {
   looks: {
     courier: [{ t: 0, at: null }, { t: 1.5, at: 'grandpa:eyes' }, { t: 5.0, at: STAIR_TOP }, { t: 6.1, at: 'grandpa:eyes' }, { t: 7.0, at: STAIR_TOP }, { t: 8.5, at: 'girl:eyes' }, { t: 9.9, at: 'grandpa:eyes' }, { t: 11.1, at: 'girl:eyes' },
       { t: 13.7, at: null, eyes: 'girl:eyes' }, { t: 22.2, at: 'grandpa:eyes' }, { t: 23.7, at: 'girl:eyes' }, { t: 24.6, at: null }],
-    grandpa: [{ t: 0, at: 'courier:eyes' }, { t: 1.1, at: [-6.9, 0.9, -4.3] }, { t: 2.7, at: 'courier:eyes' }, { t: 5.3, at: STAIR_TOP, eyes: STAIR_TOP }, { t: 6.5, at: 'courier:eyes' },
+    grandpa: [{ t: 0, at: 'courier:eyes' }, { t: 1.1, at: [-6.9, 0.9, -4.3] }, { t: 2.7, at: 'courier:eyes' }, { t: 5.25, at: STAIR_TOP, eyes: STAIR_TOP }, { t: 6.2, at: 'courier:eyes' },
       { t: 8.6, at: 'girl:eyes' }, { t: 11.3, at: 'courier:eyes' }, { t: 12.2, at: 'girl:eyes' }, { t: 18.0, at: 'courier:head' }, { t: 19.5, at: STEPS }, { t: 21.6, at: 'courier:head' }],
     girl: [{ t: 7.7, at: 'grandpa:eyes' }, { t: 11.1, at: 'grandpa:eyes', eyes: 'courier:eyes' }, { t: 12.0, at: 'grandpa:eyes' }, { t: 13.0, at: null }, { t: 15.0, at: 'courier:eyes' }, { t: 17.4, at: null }, { t: 19, at: 'courier:eyes' }],
   },
@@ -98,7 +98,7 @@ export const DONT_GO: SceneData = {
     // Whoever is not speaking is still in the scene: the Courier hears the warning with a tilt of the head and a shift of the
     // weight, the old man worries at his hands, the girl cannot keep still.
     courier: [{ t: 3.3, name: 'tilt' }, { t: 9.3, name: 'hilt' }, { t: 23.3, name: 'nod' }],
-    grandpa: [{ t: 0.85, name: 'cough' }, { t: 3.4, name: 'halt' }, { t: 5.1, name: 'pointUp' }, { t: 7.5, name: 'sigh' }, { t: 12.6, name: 'nod' }, { t: 14.2, name: 'lean' }, { t: 18.0, name: 'wring' }, { t: 21.3, name: 'sigh' }],
+    grandpa: [{ t: 0.85, name: 'cough' }, { t: 3.4, name: 'halt' }, { t: 5.0, name: 'pointUp' }, { t: 7.7, name: 'sigh' }, { t: 12.6, name: 'nod' }, { t: 14.2, name: 'lean' }, { t: 18.0, name: 'wring' }, { t: 21.3, name: 'sigh' }],
     girl: [{ t: 9.25, name: 'bounce' }, { t: 10.35, name: 'pat' }, { t: 11.35, name: 'shrug' }, { t: 12.4, name: 'beckon' }, { t: 15.9, name: 'shrug' }, { t: 22.9, name: 'beckon' }],
   },
   faces: {
