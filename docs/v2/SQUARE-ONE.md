@@ -32,6 +32,25 @@ The original paintings: `docs/mockups/walled-city-alley-d.jpg`,
 
 `docs/mockups/daylight/` is dead.
 
+**The light is picked.** The same places by day are in `docs/mockups/day/`.
+On the canyon with a little sun and with full midday Jake said "Either is
+fine": deep streets take a little sun, high and open spots take more. Then:
+"Let's go and redo those 60 mockups with sunlight and day time".
+
+Never too dark again, as numbers (mean grey of the frame; share of pixels
+under 15%). A game picture must lie within the day paintings' range:
+
+| Pictures            | Mean     | Nearly black |
+|---------------------|----------|--------------|
+| Originals, by night | 22 - 26% | 20 - 32%     |
+| The same, by day    | 32 - 39% | 5 - 12%      |
+
+And never too empty: light is won by slots and bounce, not by clearing.
+
+**Dense to the eye, simple to the feet.** A bare wet floor 8 to 12 m wide,
+all clutter within 2.5 m of a wall or over 5 m up; each leg straight, with
+one lit landmark at its end.
+
 ## Rules
 
 1. **The walled city comes first; the sun is cut into it.** To light a
@@ -50,8 +69,8 @@ The original paintings: `docs/mockups/walled-city-alley-d.jpg`,
 
 | Step | What                                         | Who decides |
 |------|----------------------------------------------|-------------|
-| 1    | The originals repainted with three amounts   | Jake picks  |
-|      | of sun                                       |             |
+| 1    | The originals repainted by day, then all 60  | Done: light |
+|      | places of the slice                          | picked      |
 | 2    | The zone as a plan one can read at a glance, | Jake        |
 |      | and a painting of each stop along the walk   |             |
 | 3    | A 40 m piece of street in the engine beside  | Jake, on    |
