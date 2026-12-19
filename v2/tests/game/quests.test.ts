@@ -21,7 +21,7 @@ import { CITY } from '../world/town';
 const ALL = [...MAIN, ...SIDES], steps = ALL.flatMap((q) => q.steps.map((s) => ({ q, s })));
 const flat = (b: Beat): LineRef[] => (typeof b === 'string' ? [b] : 'if' in b ? [...b.say, ...(b.or ?? [])] : b.choose.flatMap((c) => [c.say, ...(c.then ?? [])]));
 const lines = [
-  ...steps.flatMap(({ s }) => [...(s.start ?? []), ...(s.end ?? []), ...(s.goal.do === 'talk' ? s.goal.say.flatMap(flat) : s.goal.do === 'scene' ? s.goal.say : s.goal.do === 'fight' && s.goal.taunt ? [s.goal.taunt] : [])]),
+  ...steps.flatMap(({ s }) => [...(s.start ?? []), ...(s.end ?? []), ...(s.call ? [s.call.say] : []), ...(s.goal.do === 'talk' ? s.goal.say.flatMap(flat) : s.goal.do === 'scene' ? s.goal.say : s.goal.do === 'fight' && s.goal.taunt ? [s.goal.taunt] : [])]),
   ...PEOPLE.flatMap((p) => p.chat.flatMap((c) => c.say)),
 ];
 const places = (g: Goal): string[] => (g.do === 'go' || g.do === 'use' || g.do === 'look' ? [g.at] : g.do === 'carry' || g.do === 'ride' ? [g.to] : g.do === 'height' ? [g.as] : g.do === 'scene' && g.at ? [g.at] : []);

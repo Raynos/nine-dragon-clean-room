@@ -5,6 +5,7 @@
 //   a place of the plan is its middle; 'street@0.2' is a fifth of the way along one; 'monorail/..' is a station's door
 export const PLACES = {
   'dragon-gate-square:way-in': 'dragon-gate-square/east-road@0.45', // where the Courier walks in from the Covered Road
+  'dragon-gate-square:gate': 'dragon-gate-square/square', // the big gate at the end of the road in
   'dragon-gate-square:heart': 'dragon-gate-square/square', // the open square before the temple
   'dragon-gate-square:first-scene': 'dragon-gate-square/rim-balcony@0', // the foot of the rim stairs: Old Yeung’s warning (look/city.ts STAIRS)
   'dragon-gate-square:yeung': 'dragon-gate-square/rim-balcony@0.06', // beside the stairs

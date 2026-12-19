@@ -152,7 +152,7 @@ describe('a train that came the other way', () => {
 describe('the race down the stair', () => {
   it('has a Visor ahead all the way, close enough to want him, who gets there first unless the hero flies', async () => {
     await beginSunny(1);
-    const s = await beginSunny(5, { save: testSave('the-nineteenth-step')! }), g = s.game, gaps: number[] = [], racing = (): boolean => !!g.log.tracked()?.step.text.startsWith('Beat the Visors');
+    const s = await beginSunny(5, { save: testSave('the-nineteenth-step')! }), g = s.game, gaps: number[] = [], racing = (): boolean => !!g.log.tracked()?.step.text.startsWith('Race the Visors');
     while (g.time < 120 && !racing()) s.tick();
     const t = g.time;
     while (g.time < t + 30 && racing()) {

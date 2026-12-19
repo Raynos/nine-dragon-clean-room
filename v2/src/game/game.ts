@@ -422,6 +422,7 @@ export class Game {
 
   private speak(): void {
     if (this.box || this.held || this.framed || this.shop) return;
+    this.calls();
     if (this.saying && (this.sayT -= M.tick) > 0) return;
     const l = this.queue.shift();
     this.saying = l ? words(l) : null;
@@ -508,6 +509,23 @@ export class Game {
     }
     this.shown = { key, t: this.time, to };
     return to;
+  }
+  /** what the box says: the step, or what is left of it here. Kept until they are well away again */
+  get words(): string | null {
+    const t = this.log.tracked(), c = t?.step.close;
+    if (!t || !c) return t?.step.text ?? null;
+    const h = this.hero.pos, p = this.at(c.at), far = Math.hypot(h.x - p.x, (h.y - p.y) * 2, h.z - p.z), key = `${t.quest.id}/${t.step.text}`;
+    if (far < c.m) this.closeTo = key; else if (far > c.m * 4) this.closeTo = null;
+    return this.closeTo === key ? c.text : t.step.text;
+  }
+  private closeTo: string | null = null;
+  /** whoever waits at the end of the step calls out, once (not over somebody's talk, and not in a fight) */
+  private calls(): void {
+    const t = this.log.tracked(), c = t?.step.call;
+    if (!t || !c || this.box || this.saying || this.queue.length || this.fight.fighting || this.told.has(`${t.quest.id} ${c.say}`)) return;
+    const to = this.aim(t.step), h = this.hero.pos;
+    if (!to || Math.hypot(to.x - h.x, (to.y - h.y) * 1.5, to.z - h.z) > c.m) return;
+    this.told.add(`${t.quest.id} ${c.say}`); this.queue.push(c.say);
   }
   /** on the edge this step is glided down from, or in the air off it: where it goes */
   get leaping(): Vec | null {

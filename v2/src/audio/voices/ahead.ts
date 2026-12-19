@@ -18,8 +18,8 @@ export function linesIn(x: unknown, out: LineId[] = []): LineId[] {
  */
 export function linesAhead(quests: readonly Planned[], live: readonly { id: string; step: number }[], done: readonly string[] = []): LineId[] {
   const byId = new Map(quests.map((q) => [q.id, q])), out: LineId[] = [];
-  // a step's own lines come in the order a step is lived: what starts it, its goal, what ends it
-  const step = (s: object) => { const { start, goal, end, ...rest } = s as Record<string, unknown>; linesIn([start, goal, end, rest], out); };
+  // a step's own lines come in the order a step is lived: what starts it, who calls out, its goal, what ends it
+  const step = (s: object) => { const { start, call, goal, end, ...rest } = s as Record<string, unknown>; linesIn([start, call, goal, end, rest], out); };
   for (const l of live) { const s = byId.get(l.id)?.steps[l.step]; if (s) step(s); }
   for (const l of live) byId.get(l.id)?.steps.slice(l.step + 1).forEach(step);
   const on = new Set(live.map((l) => l.id)), over = new Set([...done, ...on]);

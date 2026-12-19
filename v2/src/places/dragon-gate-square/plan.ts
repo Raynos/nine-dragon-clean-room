@@ -42,6 +42,7 @@ export const perches: Record<string, readonly P3[]> = { 'dragon-gate-square:tea-
 /** the places the story asks for, by the parts in quests/places.ts */
 export const spots: Record<string, P3> = {
   'dragon-gate-square:way-in': [238, roadY(238), 0],
+  'dragon-gate-square:gate': [102, 262, 0],
   'dragon-gate-square:heart': HEART,
   'dragon-gate-square:first-scene': [40.6, 262, -48],
   'dragon-gate-square:yeung': [51.4, 266, -48.4],

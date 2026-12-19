@@ -45,7 +45,11 @@ export type Goal =
 export interface Step {
   /** what the player is told, in a few words */
   text: string;
+  /** and from here on, when what they were sent to find is behind them: within `m` of that place */
+  close?: { at: Where; m: number; text: string };
   goal: Goal;
+  /** called out once by whoever waits there, as the hero comes this near (m): heard before they are seen */
+  call?: { say: LineRef; m: number };
   /** said as the step begins, without stopping anybody */
   start?: readonly LineRef[];
   /** and as it ends */
