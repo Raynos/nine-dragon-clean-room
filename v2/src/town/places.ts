@@ -25,7 +25,7 @@ export const LIVES: readonly PlaceLife[] = [
     ...square,
     spots: [...square.spots, ...homes('dragon-gate-square', [
       [[91.2, 269.4, -49.33], S, 'granny'], [[16.3, 269.2, -49.33], S, 'girl'], [[14.5, 265.4, 49.33], N, 'auntie'], [[49.6, 265.4, 49.33], N, 'granny'], [[81.6, 265.4, 49.33], N, 'girl'],
-      [[104.33, 265.7, -12.4], W, 'child'], [[104.33, 265.6, 15.3], W, 'auntie'], [[5.67, 265.5, 30.6], E, 'old man'],
+      [[104.33, 265.7, -13.3], W, 'child'], [[104.33, 265.6, 15.3], W, 'auntie'], [[5.67, 265.5, 30.6], E, 'old man'],
     ])],
     // up the Covered Road and round the square, on the right; all of it found clear of everybody's spot (tests/town/square.test.ts)
     ways: [...square.ways, ride('dragon-gate-square/bikes', 4, (x) => (x > 105 ? roadY(x) : 262), [
@@ -50,7 +50,7 @@ export const LIVES: readonly PlaceLife[] = [
     ...station,
     // Train Street, both sides, the first and second floors over the shops; and one over the forecourt
     spots: [...station.spots, ...homes('through-tower-station', [
-      [[24.68, 266.2, -58.35], E, 'granny'], [[24.68, 269.7, -70.4], E, 'man'], [[24.68, 266.2, -83], E, 'girl'], [[24.68, 269.7, -99.8], E, 'auntie'], [[24.68, 266.2, -111.4], E, 'child'],
+      [[24.68, 266.2, -58.35], E, 'granny'], [[24.68, 269.7, -70.4], E, 'man'], [[24.68, 266.2, -83], E, 'girl'], [[24.68, 269.7, -99.8], E, 'auntie'], [[24.68, 266.2, -111.4], E, 'man'],
       [[37.33, 266.2, -99.4], W, 'granny'], [[37.33, 269.7, -112.7], W, 'girl'], [[49.13, 269, -138.4], W, 'auntie'],
     ])],
     // down Train Street and round its forecourt
@@ -84,6 +84,16 @@ export const LIVES: readonly PlaceLife[] = [
       { id: 'west-market/birds-terrace', at: [-158.4, 274, 14], wide: 1.8, many: 9 },
     ],
   },
-  steps,
+  {
+    ...steps,
+    // at the head, over each landing's bay, at the foot, and two on the stair itself
+    spots: [...steps.spots, ...homes('eighteen-steps', [
+      [[-31.81, 253.16, 209.32], N, 'auntie'], [[-31.63, 244.76, 182.82], N, 'granny'], [[-31.8, 243.95, 178.68], S, 'man'], [[-25.68, 236.4, 159.2], W, 'girl'], [[-31.82, 235.16, 162.32], N, 'old man'],
+      [[-31.59, 225.56, 137.82], N, 'auntie'], [[-31.83, 216.16, 118.83], N, 'granny'], [[-33.67, 236.31, 147.63], W, 'man'], [[-33.67, 248.43, 170.99], W, 'girl'],
+    ])],
+    // between who goes up and who goes down
+    kites: [{ id: 'eighteen-steps/kite-swallow', kind: 'swallow', hand: [-46.2, 250.3, 207.4], up: [-38, 274, 186], who: 'child' }],
+    birds: [{ id: 'eighteen-steps/birds-long', at: [-40, 230, 157.6], wide: 1.6, many: 9 }],
+  },
   ward,
 ];

@@ -97,7 +97,9 @@ describe.each(LIVES.map((l) => [l.place, l] as const))('%s', (place, life) => {
   });
   it.runIf(life.spots.some((s) => s.id.includes('home-')))('who leans on a rail waves to a hero who comes by below, one after the other, and not again at once', () => {
     const high = plans.get(place)!.residents.filter((r) => r.role === 'watcher'), began = new Map<string, number[]>(), on = new Set<string>();
-    const a = high.find((r) => r.id.includes('home-'))!, s = a.stops[0].spot, below = nav.nearest({ x: s.x + Math.sin(s.face) * 9, y: life.ways[0].points[0][1], z: s.z + Math.cos(s.face) * 9 }, 4)!;
+    const a = high.find((r) => r.id.includes('home-'))!, s = a.stops[0].spot, out = (y: number): Vec => ({ x: s.x + Math.sin(s.face) * 9, y, z: s.z + Math.cos(s.face) * 9 });
+    // (the street under them, however far down it lies: on a stair every landing has its own)
+    const below = [2.5, 4, 6, 8, 10, 12, 14].map((d) => nav.nearest(out(s.y - d), 4)).find((q) => q && q.y < s.y - 2)!;
     const w = world(below), c = new Crowd(); c.add(plans.get(place)!);
     for (let t = 0; t < 30; t += DT) {
       c.tick(DT, w);
