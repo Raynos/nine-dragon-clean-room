@@ -115,7 +115,7 @@ export const QUEST_LINES = {
   'ho.eat': { who: 'ho', lang: 'en', kind: 'story', text: '[putting a bowl in your hands] Eat. No, eat. Fighting is not food.', takes: two('ho.eat') },
   'ho.boots': { who: 'ho', lang: 'en', kind: 'story', text: '[pointing with the ladle] Engineer Ma? Went down the Vein. Big boots, small lamp.', takes: two('ho.boots') },
   'ho.heavy': { who: 'ho', lang: 'en', kind: 'story', text: '[joking, not quite joking] If you meet whoever did my door... ask them. Am I heavy?', takes: two('ho.heavy') },
-  'courier.cot': { who: 'courier', lang: 'en', kind: 'story', text: "[reading chalk off a wall, slowly] Nineteen. [a beat] That's a cot.", takes: two('courier.cot') },
+  'courier.cot': { who: 'courier', lang: 'en', kind: 'story', text: "[reading chalk off a wall, slowly] Nineteen. [a beat, quieter] That's a child's bed.", takes: two('courier.cot') },
 
   // ---- 6. Rats Go Up
   'chow.rats': { who: 'chow', lang: 'en', kind: 'story', text: '[staring upward, cap pushed back] See that? Every rat in the Vein. Going up.', takes: two('chow.rats') },

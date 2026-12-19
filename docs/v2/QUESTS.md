@@ -65,7 +65,7 @@ Read once, Ma is kind and tired. Read twice, you wince.
    the long landing and save the last strip.
 5. Taiping Ward. "412" on Mr. Ho's door, "96" on his stove. Clear the
    noodle court. Follow the fresh chalk: the last number, "19", is on a
-   child's cot.
+   child's bed.
 6. Dragon Vein. Every rat is climbing. Shut two valves, climb the
    trunks, beat the Neon Hawk.
 7. The gauge yard. Ma tests the line beside a fresh crack. She asks you
