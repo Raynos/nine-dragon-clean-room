@@ -16,8 +16,8 @@ export const MAIN: readonly Quest[] = [
         goal: { do: 'talk', to: 'seven', say: ['seven.weather', 'seven.cup', { choose: [{ say: 'courier.level', then: ['seven.level'] }, { say: 'courier.maker', then: ['seven.half'] }] }, 'seven.office'] },
       },
       {
-        text: 'Go up to the broken clock yard', cast: { ling: 'dragon-gate-square/court-2' },
-        goal: { do: 'use', at: 'dragon-gate-square/court-2', verb: 'Read the note', read: 'Gone to look at a door. Through-Tower. Back by six. Ma' }, end: ['courier.gone', 'ling.train', 'ling.home'],
+        text: 'Go up to the broken clock yard', cast: { ling: 'dragon-gate-square/court-1' },
+        goal: { do: 'use', at: 'dragon-gate-square/court-1', verb: 'Read the note', read: 'Gone to look at a door. Through-Tower. Back by six. Ma' }, end: ['courier.gone', 'ling.train', 'ling.home'],
       },
     ],
   },
@@ -49,9 +49,9 @@ export const MAIN: readonly Quest[] = [
         },
       },
       { text: 'Somebody wants the lantern. Keep it', goal: { do: 'fight', den: 'west-market/lantern-lane:0.3', taunt: 'pole.rent' } },
-      { text: 'Carry the lantern up to Goldfish Steps', goal: { do: 'carry', to: 'west-market/court-2', verb: 'Hang the lantern' }, takes: 'lantern', end: ['courier.more'], flag: 'lantern-hung' },
-      { text: 'Stay a minute', goal: { do: 'look', at: 'west-market/court-2', secs: 12 } },
-      { text: 'Talk to Yee', cast: { yee: 'west-market/court-2' }, goal: { do: 'talk', to: 'yee', say: ['yee.not-old', 'yee.leave', 'yee.counting'] } },
+      { text: 'Carry the lantern up to Goldfish Steps', goal: { do: 'carry', to: 'west-market/court-1', verb: 'Hang the lantern' }, takes: 'lantern', end: ['courier.more'], flag: 'lantern-hung' },
+      { text: 'Stay a minute', goal: { do: 'look', at: 'west-market/court-1', secs: 12 } },
+      { text: 'Talk to Yee', cast: { yee: 'west-market/court-1' }, goal: { do: 'talk', to: 'yee', say: ['yee.not-old', 'yee.leave', 'yee.counting'] } },
     ],
   },
   {

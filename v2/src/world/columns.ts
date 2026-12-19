@@ -3,12 +3,13 @@
  * exact sloped floors for streets, places and Links. Any column can be asked for alone and in any order, so
  * any cell can be built alone. Streets, Wells and view cuts are carved first; what is left is the Mass.
  */
-import { inPoly, polyDist, triDist, segDist, wellAt } from '../city/geom';
+import { distXZ, inPoly, polyDist, triDist, segDist, wellAt } from '../city/geom';
 import { SHOP } from '../city/open';
 import type { CityPlan, Link, Prism, Vec3 } from '../city/types';
 import { CELLS } from '../core/space';
 import { M } from '../metrics';
 import { isRail, platformLine, TRAIN, trackOf } from './rides';
+import { forks } from './forks';
 import type { Hand, HandBox } from './hand';
 import type { Climbs, Hatch } from './rungs';
 
@@ -61,6 +62,12 @@ const PIT = 24;
 const BUCKET = 16;
 const B = (SIDE * COL) / BUCKET;
 
+/** How high in an updraft a glide to its exit starts, with some to spare. */
+export const glideOff = (l: Link): number => {
+  const a = l.path[l.path.length - 2], b = l.b.at;
+  return b[1] + 5 + distXZ(a, b) * (M.glideSink / M.glideSpeed) * 1.3;
+};
+
 export class Columns {
   private readonly rough = new Map<number, Column>();
   private readonly memo = new Map<number, Column>();
@@ -80,14 +87,22 @@ export class Columns {
       const xs = poly.map((p) => p[0]), zs = poly.map((p) => p[1]);
       this.each(Math.min(...xs) - 3, Math.max(...xs) + 3, Math.min(...zs) - 3, Math.max(...zs) + 3, put);
     };
+    const paths = forks(plan);
     for (const d of plan.districts) {
-      for (const s of d.streets) way(s.path, { half: s.width / 2, wide: s.gap / 2, open: s.open, id: s.id, kind: 'street' });
+      for (const s of d.streets) way(paths.get(s.id)!, { half: s.width / 2, wide: s.gap / 2, open: s.open, id: s.id, kind: 'street' });
       for (const p of d.places) over(p.poly, (k) => k.pads.push({ poly: p.poly, y: p.y, clear: p.clear, id: p.id, well: p.well !== undefined }));
       for (const b of d.landmark.body) over(b.poly, (k) => k.bodies.push(b));
     }
     for (const l of plan.links) {
-      if (isPaved(l)) way(l.path, { half: l.width / 2, wide: l.width / 2, open: 4.6, id: l.id, kind: 'link' });
-      else if (l.kind === 'updraft') l.path.slice(1).forEach((b, i) => tube(l.path[i], b, i + 2 === l.path.length ? 3.2 : M.updraftRadius + 0.8, 0));
+      if (isPaved(l)) way(paths.get(l.id)!, { half: l.width / 2, wide: l.width / 2, open: 4.6, id: l.id, kind: 'link' });
+      else if (l.kind === 'updraft') {
+        // up the shaft, then out along the line an umbrella glides
+        const end = l.b.at, top = l.path[l.path.length - 2], leave: Vec3 = [top[0], glideOff(l), top[2]];
+        l.path.slice(1, -1).forEach((b, i) => tube(l.path[i], b, M.updraftRadius + 0.8, 0));
+        if (leave[1] > top[1]) tube(top, leave, M.updraftRadius + 0.8, 0);
+        // (a tall slot: who turns out of the draft late comes out high or low)
+        for (const low of [-6, 0, 5]) tube([leave[0], leave[1] - low, leave[2]], [end[0], end[1] + 1.5, end[2]], 4.2, 0);
+      }
     }
     for (const [a, b] of climbs.shafts) tube(a, b, 2.8, 0);
     for (const h of climbs.hatches) this.each(h.at[0] - 3, h.at[0] + 3, h.at[2] - 3, h.at[2] + 3, (k) => k.hatches.push(h));
@@ -175,7 +190,8 @@ export class Columns {
       for (let n = c.floors.length - 1; n >= 0; n--) {
         const f = c.floors[n];
         // too high, or no air over us to rise through: the pit's edge, and solid ground hides what is below it
-        if (f.y > h + M.designLedgeDoubleJump + 0.05 || (f.y > h + 0.45 && !airOver(own, h, f.y + M.headroomMin))) {
+        // (a hand less than the jump: a tile's edge may stand higher than its middle)
+        if (f.y > h + M.designLedgeDoubleJump - 0.2 || (f.y > h + 0.45 && !airOver(own, h, f.y + M.headroomMin))) {
           rim = Math.min(rim, f.y);
           if (f.ground && Math.floor(f.y / STOREY) * STOREY <= h + 0.5) break;
           continue;
@@ -205,6 +221,13 @@ export class Columns {
   /** Does a ride pass within `r` of here? */
   ridden(x: number, y: number, z: number, r: number): boolean {
     return this.bucket(x, z).passes.some((s) => segDist([x, y, z], s.a, s.b) < r);
+  }
+  /** The spot on the floor under a point, if a hero can stand still there: paving no steeper than they hold, and near the point's height. */
+  footing(p: Vec3): Vec3 | null {
+    const i = colOf(p[0]), j = colOf(p[2]), f = this.floorUnder(i, j, p[1] + 1.2);
+    if (!f || f.y < p[1] - 2 || Math.max(...f.corners) - Math.min(...f.corners) > 1.4) return null;
+    const u = (p[0] - corner(i)) / COL, v = (p[2] - corner(j)) / COL, [a, b, c, d] = f.corners;
+    return [p[0], (a * (1 - u) + b * u) * (1 - v) + (d * (1 - u) + c * u) * v, p[2]];
   }
   /** The floor a faller from (x, y, z) meets. */
   floorUnder(i: number, j: number, y: number): Floor | null {
@@ -298,10 +321,15 @@ export class Columns {
       // no paving under its walls, nor a crawl space
       for (let n = floors.length - 1; n >= 0; n--) if (floors[n].y > b.y0 - 2 && floors[n].y < b.y1 - 0.8) { open[Math.floor(floors[n].y / STOREY)] = 0; floors.splice(n, 1); }
       tops.push(b.y1);
+      // nor a slit between it and what it stands on
+      const k = Math.floor(b.y0 / STOREY);
+      if (k * STOREY < b.y0 && b.y0 - k * STOREY < M.headroomMin) open[k] = 0;
     }
 
     for (let n = floors.length - 1; n >= 0; n--) if (!open[Math.floor(Math.max(0, floors[n].y) / STOREY)]) floors.splice(n, 1);
-    for (const y of tops) if (open[Math.min(LAYERS - 1, Math.floor(y / STOREY))] && !floors.some((f) => Math.abs(f.y - y) < HEAD)) floors.push(flat(y, 'ledge'));
+    // (nor is a roof one, where the next body stands on it)
+    const roofed = (y: number): boolean => bk.bodies.some((b) => b.y0 < y + M.headroomMin && b.y1 > y + 0.1 && inPoly(b.poly, x, z));
+    for (const y of tops) if (!roofed(y) && open[Math.min(LAYERS - 1, Math.floor(y / STOREY))] && open[Math.min(LAYERS - 1, Math.floor((y + M.headroomMin) / STOREY))] && !floors.some((f) => Math.abs(f.y - y) < HEAD)) floors.push(flat(y, 'ledge'));
     for (let k = 0; k < LAYERS; k++) {
       if (!open[k] || (k > 0 && open[k - 1])) continue;
       const own = floors.filter((f) => Math.floor(f.y / STOREY) === k).sort((a, b) => a.y - b.y)[0];
@@ -321,8 +349,11 @@ export class Columns {
       sum += h * w; all += w;
       if (d < best) { best = d; near = h; }
     };
-    for (const s of bk.ways) {
-      const [d, h] = beside(s, x, z);
+    // (each way counts once, by its nearest piece)
+    for (let n = 0; n < bk.ways.length;) {
+      const s = bk.ways[n];
+      let d = Infinity, h = 0;
+      for (; n < bk.ways.length && bk.ways[n].id === s.id; n++) { const [e, g] = beside(bk.ways[n], x, z); if (e < d && Math.abs(g - y) <= SAME) { d = e; h = g; } }
       if (d < s.half + 2.6) add(h, (1 - d / (s.half + 2.6)) ** 2 * (s.kind === 'street' ? 1 : 0.5), d);
     }
     for (const p of bk.pads) if (Math.abs(p.y - y) <= SAME) { const d = polyDist(p.poly, x, z); if (d < 2.4) add(p.y, 0.04 * (1 - d / 2.4), d); }
