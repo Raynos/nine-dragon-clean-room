@@ -152,8 +152,10 @@ export function makeWetGround(ctx: LookCtx, y = 0): WetGround {
   const fill = ctx.lamps.fill(P, vec3(0, 1, 0)).mul(ctx.day.lamps(P)).add(ctx.lamps.skyLight(P, vec3(0, 1, 0)).mul(float(1).sub(dayP))).add(ctx.day.streetAt(P, vec3(0, 1, 0)).mul(open.mul(0.6).add(0.4)));
   // warm glints: the sun caught on the worn wet edge of a slab, in flecks, where the sun reaches
   const sunUp = ctx.day.farAt(P, vec3(0, 1, 0), false).mul(dayG).mul(open).mul(ctx.wet);
-  const fleck = smoothstep(0.6, 0.82, nC.g).mul(smoothstep(0.42, 0.7, nB.b)).mul(gFade);
-  const glint = vec3(1.0, 0.8, 0.5).mul(lip.mul(float(1).sub(joint)).mul(fleck)).mul(float(1).sub(dip)).mul(sunUp).mul(1.0);
+  // (long soft runs of it, a slab in six, and only where the eye looks into the sun's own light on the stone)
+  const fleck = smoothstep(0.5, 0.8, nB.g).mul(step(0.84, sh2)).mul(gFade);
+  const toSun = pow(clamp(dot(normalize(V.negate().add(vec3(0, 2, 0).mul(V.y))), ctx.day.sunDir), 0, 1), 6);
+  const glint = vec3(1.0, 0.8, 0.5).mul(float(1).sub(smoothstep(0.01, 0.07, jd)).mul(float(1).sub(joint)).mul(fleck)).mul(float(1).sub(dip)).mul(sunUp).mul(toSun).mul(2.2);
   mat.emissiveNode = alb.mul(fill).add(mirror.mul(open.mul(0.4).add(0.6))).add(glint.mul(float(1).sub(inPlate)));
   (mat as N).receivedShadowNode = ctx.day.received;
 
