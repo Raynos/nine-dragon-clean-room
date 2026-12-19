@@ -153,13 +153,11 @@ landmark of their own, lit and readable from foot to top.
   net in the Throat. The nets drop one after another, the stage tips and
   you go with it: seven seconds, umbrella at the last.
 - **The landing.** Throat's Foot, among level 10–12 Abbey of Wires
-  patrols, 3 to 5 levels over you. The fallen nets have smothered the
-  vent fans, so there is no updraft to ride out on. They are also your
-  cover. At your feet a brass train lamp still burns: take it.
-- **The escape.** Sneak under nets and signs to a wrecked car by the
-  wall. From its roof, hooks and chain ladders go up ledge by ledge, no
-  step over two hook lengths. Patrols carry lamps, never watch the car
-  all at once and never climb this wall. No fight is needed.
+  foes, 3 to 5 levels over you. The fallen nets have smothered the vent
+  fans, so there is no updraft to ride out on. At your feet a brass
+  train lamp still burns: you take it as you run.
+- **The escape is a chase,** about a minute and a half. You grapple,
+  climb and run. You never have to fight or hide.
 - **What you see.** From the grate ledge at 45 m, through a broken wall:
   the old fort, whole, its lamps lit, the city resting on its roof.
   Everyone above says it was buried empty. Its lamps beat in time with
@@ -170,23 +168,56 @@ landmark of their own, lit and readable from foot to top.
   Temple Street at 115 m: level 7–8 ground.
 - **The other ways up.** The ladders go on from the ledge to Ghost
   Station at 80 m (level 9–10). Or the lift: its lit station is in
-  sight, but diving does not open it. Its street door is on the tunnel
-  side, past more patrols. A level 7 who sneaks round there on foot has
-  earned it, and the escape may end with a ride home. The tunnel has its
-  own crack in the wall with the fort behind it. Exit C stays the
-  signed way and never depends on the lift.
-- **If you are caught** you wake in the last cover you reached, patrols
-  reset; after the third time, on the car's roof, out of reach.
+  sight, but diving does not open it. Its street door is round the back,
+  90 m down the tunnel: a longer, flatter run with more foes on it and
+  two shutters to drop behind you. A level 7 who makes it on foot has
+  earned it; Keeper Tam slams the cage and the escape ends with a ride
+  home. The tunnel has its own crack in the wall with the fort behind
+  it. Exit C stays the signed way and never depends on the lift.
 - **After.** The Throat stays open to dive from any rim. Exit C and the
   hatch open from below and then stay open both ways. The fans stay
   smothered until the story returns, so until then the ways out are
   Exit C, the ladders and the tunnels.
 
+### The chase at Throat's Foot
+
+| Leg              | Height  | What the runner uses                     |
+|------------------|---------|------------------------------------------|
+| 1. The bowl      | 0–5 m   | a 40 m sprint; hook over the fallen nets |
+| 2. The car       | 5–15 m  | car roof, then a hook to a crane arm     |
+| 3. Pipe gallery  | 15–25 m | pipes to run; a sign load to cut loose   |
+| 4. The shutter   | 25 m    | hit the switch, it drops behind you      |
+| 5. The wall      | 25–45 m | hooks and chain ladders to the ledge     |
+
+- **The way reads at speed.** Every hook, switch and cut point on the
+  route glows white jade. Each needs one press of a button you already
+  use: hook, strike or use. No step is over two hook lengths.
+- **How they warn you.** Level numbers show red. Lamps turn from amber to
+  red when a foe starts after you, and it shouts. No foe can reach you in
+  the first 3 s. Every swing has a 0.8 s wind-up with a shout; a Pile
+  Crawler's spark draws its line on the ground for 1 s first.
+- **What keeps it fair.** Two at most may strike, ranged included; the
+  rest only run. They run slower than your sprint. No single hit takes
+  more than a third of a level 7's health, and no second hit lands within
+  1.5 s.
+- **What slows them.** The net heaps: they go round, you hook over. The
+  sign load blocks the gallery ramp. The shutter stops the crawlers, the
+  only foes that can climb after you.
+- **When they give up.** When you are 15 m above them or 40 m ahead for
+  3 s, and always at the shutter, the tunnel's second shutter and the
+  door of Exit C. Lamps go back to amber, one calls "Let it go", and they
+  walk home and heal.
+- **If you go down,** you get up at the start of that leg with the chase
+  reset. After three tries on a leg they start 10 m further back.
+
+This is also the rule for the whole zone: foes chase, and lose you when
+you out-climb or outrun them. None follows you out of its District.
+
 ### The story's middle, beat by beat
 
 1. **Level 6–7, Pear Garden:** Opera of Swords; the nets are cut; the
    fall.
-2. **Level 7, Throat's Foot:** the escape, with the lamp. You see the
+2. **Level 7, Throat's Foot:** the chase, with the lamp. You see the
    fort. No fight, no quest to clear here yet.
 3. **Level 7–8, Temple Street:** out of Exit C into incense and noise.
    Priest Shek hears about the fort and teaches the talisman.
@@ -198,13 +229,13 @@ landmark of their own, lit and readable from foot to top.
    feeds the fort, so you follow the slag down.
 7. **Level 11–12, Pile Forest:** down the piles on foot.
 8. **Level 11–12, Throat's Foot again:** you come in by the tunnel,
-   behind the patrols that hunted you. Clear the bowl, open the lift
+   behind the crews that chased you. Clear the bowl, open the lift
    station and free Keeper Tam (unless you did so at level 7), and cut
    the nets off the fans. The Throat breathes again: the updraft is back
    for good.
 9. **Level 12, Fort Ward:** the Old Fort, then its gate and the Climb.
 
-The fall is fast, dark and alone, and you hide. The return is slow, on
+The fall is fast, dark and alone, and you run. The return is slow, on
 foot and lit by your own lamp, and they run from you.
 
 ### Voices
@@ -213,8 +244,8 @@ Barks and announcements have real words (a local speech model). Use them
 to steer and to warn; a light or a sign always says the same thing, and
 captions show.
 
-- **Patrols** in the bowl talk as they turn: "Check the nets." "Nothing.
-  Move on." You time the sneak by ear.
+- **The Abbey** calls the chase in the bowl: "Runner! On the nets!" when
+  it starts, "Let it go" when it ends. You know by ear when you are safe.
 - **The old station speaker** still reads its list in the Throat: "Exit
   C is closed. Exit C is closed." It points the way out.
 - **The lift and monorail** call each stop, and the lift adds "Doors
@@ -232,7 +263,9 @@ stairs. No invisible walls. Blocks below call these "marked edges".
 ## 1. Districts
 
 A star marks the first slice: the square and the first five Districts on
-the way down, built to full quality first. All 24 stay in the greybox.
+the way down, built to full quality first. A plus marks the second, the
+fall: the opera at Pear Garden, the dive, the chase at Throat's Foot and
+Exit C out to Temple Street. All 24 stay in the greybox.
 
 | #   | District               | 中文     | Stratum     | Lv    | Word     |
 |-----|------------------------|----------|-------------|-------|----------|
@@ -246,18 +279,18 @@ the way down, built to full quality first. All 24 stay in the greybox.
 | 8*  | Through-Tower Station  | 穿樓站   | Roads       | 1–2   | Transit  |
 | 9*  | West Market            | 西市     | Roads       | 2–3   | Hawkers  |
 | 10* | Eighteen Steps         | 十八梯   | Roads       | 2–4   | Stairs   |
-| 11  | Pear Garden            | 梨園     | Maze        | 6–7   | Opera    |
+| 11+ | Pear Garden            | 梨園     | Maze        | 6–7   | Opera    |
 | 12* | Taiping Ward           | 太平坊   | Maze        | 4–5   | Alleys   |
 | 13* | Dragon Vein            | 龍脈     | Maze        | 5–6   | Pipes    |
 | 14  | Hanging Wall           | 掛壁村   | Maze        | 14–15 | Cliffside|
 | 15  | Sparrow Town           | 雀城     | Old Streets | 8–9   | Gambling |
-| 16  | Temple Street          | 廟街     | Old Streets | 7–8   | Incense  |
+| 16+ | Temple Street          | 廟街     | Old Streets | 7–8   | Incense  |
 | 17  | Coffin Row             | 棺材街   | Old Streets | 13–14 | Funeral  |
 | 18  | Black Lotus            | 黑蓮     | Old Streets | 14    | Clinics  |
 | 19  | Ghost Station          | 鬼站     | Metro       | 9–10  | Smuggling|
 | 20  | Furnace Ward           | 洪爐     | Metro       | 10–11 | Molten   |
 | 21  | Pump Cathedral         | 泵殿     | Metro       | 13    | Engines  |
-| 22  | Throat's Foot          | 龍喉底   | Floor       | 10–12 | Landing  |
+| 22+ | Throat's Foot          | 龍喉底   | Floor       | 10–12 | Landing  |
 | 23  | Pile Forest            | 樁林     | Floor       | 11–12 | Ossuary  |
 | 24  | Fort Ward              | 寨城     | Floor       | 12    | Ancient  |
 
@@ -399,7 +432,7 @@ and 1.
 - **Set piece:** Opera of Swords: a duel on the stage slung over the
   Throat. The nets are cut, the stage tips and you fall (level 7).
 - **Landmark:** the gold proscenium hanging in the Throat.
-- **People:** Lady Bai, the leading lady; a costume seller; the winch that
+- **People:** Madam Plum, the leading lady; a costume seller; the winch that
   holds the Throat's nets.
 
 ### 12. Taiping Ward 太平坊 (Maze, 185–240 m, Lv 4–5)
@@ -537,7 +570,7 @@ and 1.
 ### 22. Throat's Foot 龍喉底 (Floor, 0–40 m, Lv 10–12)
 
 - **Character:** the dry stone bowl at the Throat's bottom, heaped with
-  what the city dropped. Hostile: Abbey patrols cross it with lamps.
+  what the city dropped. Hostile: Abbey crews work it by lamplight.
 - **Machine:** hooks and chain ladders up the Throat wall; the vent fans
   that start the Throat's breath; the lift's bottom station.
 - **Links:** up, Temple Street (Exit C†); Ghost Station (ladders, lift,
@@ -799,7 +832,7 @@ veterans at the higher band.
   Cantor first. The dry Floor blunts the arc crossbow.
 - **Rare:** the Bone-Wired Acolyte, from the ossuary.
 - **Fair:** the chant rises before a buff; a crawler flashes before it
-  spits; bowl patrols carry lamps, so you can time a sneak past them.
+  spits; lamps go red when a chase starts and amber when it ends.
 
 ### Neon Visors 霓虹眼 (roam, Lv of the District)
 
@@ -834,19 +867,21 @@ veterans at the higher band.
 Jake has settled: several small wells, not a second big cut; level jumps
 allowed but warned; nets on the Throat until level 7, then a hostile
 landing; stations open on foot only; the Spire seen only from wells that
-reach up; the first slice; voices with real words.
+reach up; the first slice; the second slice; voices with real words; no
+stealth, the escape is a chase.
 
 Everything below is built in above. Each is a **default, Jake may
 overrule**.
 
 1. **The escape comes out on Temple Street** by Exit C. Default, Jake may
    overrule.
-2. **The escape may end at the lift,** if a level 7 sneaks round to its
-   street door on foot. Default, Jake may overrule.
-3. **Sneaking stays simple:** lamp cones, cover, and walking is quiet. No
-   new button. Default, Jake may overrule.
-4. **Caught means back to the last cover,** and to the car's roof after
-   three. Default, Jake may overrule.
+2. **The escape may end at the lift,** if a level 7 outruns the tunnel
+   to its street door on foot. Default, Jake may overrule.
+3. **Foes lose you at 15 m up or 40 m ahead for 3 s,** and run slower
+   than your sprint. First numbers, to tune in play. Default, Jake may
+   overrule.
+4. **Going down restarts that leg of the chase,** not the whole
+   fall. Default, Jake may overrule.
 5. **The fans stay dead from the fall to the return,** so the Throat's
    updraft is a reward. Default, Jake may overrule.
 6. **One express lift line,** in the Throat wall, seven stations.
@@ -869,11 +904,13 @@ overrule**.
 
 ## 5. New problems to plan for
 
-- **Sneaking is new.** Nothing in the brief or the plan has foes that
-  lose sight of you. The escape needs sight cones, hearing and a "lost
-  you" state, tested before Pear Garden is dressed.
-- **The fall sits just outside the first slice,** which ends at Dragon
-  Vein (5–6). The best clip needs Pear Garden, Throat's Foot and Exit C
-  built together, so they make a natural second slice.
+- **Chasing on a phone.** The hero must sprint, steer and hook at once
+  with two thumbs. The hook has to pick the next anchor ahead by itself,
+  and the camera must look where you run, not at who is behind.
+- **Shooting down from a safe ledge.** A level 7 could stand on the wall
+  and pick off level 10–12 foes for a lot of XP. Foes that cannot reach
+  you must go home and heal, and take no harm on the way.
+- **The second slice needs the Abbey early.** Its crews must run, climb
+  and shout well before the rest of the Floor is built.
 - **Early divers.** From level 7 to 11 any dive ends in the hostile bowl
   with no updraft. The Throat's rims need the marked-edge warning.
