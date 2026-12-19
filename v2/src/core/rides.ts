@@ -146,7 +146,7 @@ export class Ride {
     for (const st of this.spec.stops) { if (!st.street || s.reached.includes(st.id)) this.reached.add(st.id); if (s.shut.includes(st.id)) this.shut.add(st.id); }
     const i = this.spec.stops.findIndex((st) => st.id === s.at);
     if (i < 0) return;
-    this.at = i; this.to = null; this.v = 0; this.s = this.stopS[i]; this.aboard = null;
+    this.at = i; this.to = null; this.v = 0; this.s = this.stopS[i]; this.aboard = null; this.wait = this.held = 0; this.stayed = false;
     this.cars.forEach((c, k) => { c.pose = c.prev = this.poseOf(k, this.s); });
     this.put();
   }
@@ -386,6 +386,8 @@ export class Rides {
     if (this.rides.length) phys.step(); // (not refreshQueries: see there)
   }
   get(id: string): Ride { return this.rides.find((r) => r.spec.id === id)!; }
+  /** no time passes this tick: nothing is drawn on the move */
+  still(): void { for (const r of this.rides) for (const c of r.cars) c.prev = c.pose; }
   get carrying(): Ride | null { return this.rides.find((r) => r.aboard !== null) ?? null; }
 
   /** One tick: after the hero's own, before the world's step. Returns how far they were turned, so the camera can turn along. */

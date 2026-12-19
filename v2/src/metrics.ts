@@ -134,6 +134,9 @@ export const METRICS = {
   // ---- the world the moves are for
   cubeSize: start(500, 'm', 'brief'),
   cellSize: start(64, 'm', 'spider-man: streaming cube'),
+  streamNear: start(64, 'm', 'inference: every cell this near is in, whichever way they turn; 2 s at topSpeed'),
+  streamAhead: start(5, 's', 'this far ahead along the way they go: 160 m at topSpeed. tests/stream.test.ts measures what load times it stands'),
+  streamKeep: start(112, 'm', 'inference: a cell goes once this far behind, so a step back never loads it again'),
   storeyHeight: start(3.5, 'm', 'README synthesis'),
   wellMin: start(18, 'm', 'narrowest Well or canyon: 2.9 m over gapDouble, so none is ever jumped; an air dodge adds nothing to that jump'),
   wellMax: start(40, 'm', 'spider-man'),

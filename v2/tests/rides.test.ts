@@ -170,6 +170,7 @@ describe('the lift', () => {
       b.run(0.2); b.hero.teleport({ x: 0, y: G + 0.2, z }); b.run(0.3);
       b.ride.send('top'); b.run(4);
       expect(b.ride.at, `standing at ${z}`).toBe(0);
+      expect([b.ride.doorOpen[0][0], b.ride.gateOpen[0]], `standing at ${z}`).toEqual([true, true]);
       b.stick(0, 1); b.run(1); b.stick(0, 0);
       expect(b.hero.pos.z, `standing at ${z}`).toBeGreaterThan(4);
       expect(b.run(1, () => b.ride.at === null)).toBe(true);
@@ -313,6 +314,12 @@ describe('the monorail', () => {
     c.run(20, () => c.ride.at === null);
     c.run(20, () => { if (c.hero.pos.x > 22 && c.hero.grounded) c.pad.tap('jump'); expect(c.inWall).toBe(false); expect(c.inCar()).toBeLessThan(0.01); return c.hero.pos.x > 45; });
     expect(c.cures).toEqual([]);
+  });
+  it('loaded at a stop, it waits its full time there', async () => {
+    const b = await rail(ON_PLATFORM);
+    b.run(M.railDwell - 0.5); b.ride.load(b.ride.save());
+    b.run(M.railDwell - 0.5); expect(b.ride.at).toBe(0);
+    b.run(1); expect(b.ride.at).toBeNull();
   });
   it('keeps time, however often someone hops on and off', async () => {
     const b = await rail(ON_PLATFORM);

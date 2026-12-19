@@ -7,10 +7,11 @@ import { SpringCamera } from './actors/camera';
 import { Mover } from './actors/mover';
 import { Input } from './core/input';
 import { Physics } from './core/physics';
-import { Place } from './core/place';
+import { cutPlace, Place } from './core/place';
 import { damp } from './core/rng';
 import { Rescue } from './core/rescue';
 import { Rides } from './core/rides';
+import { CellStream } from './core/stream';
 import { buildCourse } from './course/course';
 import { buildYard } from './course/yard';
 import { livePanel } from './dev/live';
@@ -35,7 +36,9 @@ async function boot() {
 
   const course = q.get('course') === '1';
   const geo = course ? buildCourse() : buildYard();
-  const place = new Place(phys, geo);
+  const place = new Place(phys), cut = cutPlace(geo);
+  // these two scenes are built whole, so a load is a lookup; the city's generator will be a slower source
+  const stream = new CellStream(place, { has: (id) => cut.has(id), load: async (id) => cut.get(id)! });
   const rides = new Rides(phys, geo.rides ?? []);
   const hero = new Mover(place, geo.spawn);
   const rescue = new Rescue(hero, () => geo.spawn);
@@ -51,7 +54,7 @@ async function boot() {
 
   const size = () => `${canvas.width}x${canvas.height}`;
   const name = () => `${tier.name} tier, ${backend}, ${size()}, held to ${tier.fps} fps`;
-  const live = q.get('live') === '1' ? livePanel(tier.fps, () => `${tier.name} tier, ${backend}, ${size()}`) : null;
+  const live = q.get('live') === '1' ? livePanel(tier.fps, () => `${tier.name} tier, ${backend}, ${size()}\ncells in ${stream.loaded}, stood still for one ${stream.heldFor.toFixed(1)} s`) : null;
   const keys = () => (course && !document.body.classList.contains('touch')
     ? '\nclick to look; WASD run, Space jump (again in the air; hold to glide), Shift dodge, then sprint (dive when high), Q hook, R start' : '');
 
@@ -65,8 +68,11 @@ async function boot() {
     time += M.tick;
     input.update(time);
     Object.assign(was, hero.pos);
-    hero.tick(input, cam);
     turn.was = turn.now;
+    stream.tick(hero.pos, hero.vel);
+    // a cell the hero could touch is not in yet: time stands still for everyone
+    if (stream.holds(hero.pos, hero.vel)) { rides.still(); phys.step(); return; }
+    hero.tick(input, cam);
     turn.now += rides.tick(hero);
     if (rescue.tick()) { Object.assign(was, hero.pos); said = time + 3; news = 'back on solid ground'; }
     if (rides.news) { said = time + 3; news = `open: ${rides.news}`; rides.news = null; }
@@ -104,7 +110,7 @@ async function boot() {
       tag.textContent = `${name()}\n${hero.st}, ${pace.toFixed(1)} m/s, height ${hero.pos.y.toFixed(1)} m, stamina ${hero.stamina.toFixed(0)}${time < said ? `\n${news}` : ''}${keys()}`;
     }
   });
-  (window as any).__v2 = { tier, backend, hero, rescue, rides, cam, place, input, renderer, view, geo };
+  (window as any).__v2 = { tier, backend, hero, rescue, rides, stream, cam, place, input, renderer, view, geo };
 }
 
 boot().catch((e) => {
