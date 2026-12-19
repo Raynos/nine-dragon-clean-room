@@ -1,5 +1,6 @@
 // The voice clips in memory: only the ones asked for, and few of the last. The caller says which takes it may need
 // soon; the rest are let go. A clip that will not load leaves its line silent and everything else as it was.
+import { analyseSpeech, type MouthTrack as Heard } from '../../hero/anim/lipsync';
 import type { MouthTrack } from '../../scene/mouth';
 import type { LineId } from './lines';
 
@@ -10,7 +11,12 @@ export interface VoiceSource {
   clip(key: string, stop: AbortSignal): Promise<ArrayBuffer>;
   track(key: string): Promise<MouthTrack>;
 }
-export interface Voiced { buf: AudioBuffer | null; track: MouthTrack | null }
+export interface Voiced {
+  buf: AudioBuffer | null;
+  track: MouthTrack | null;
+  /** only for a clip with no baked track: the mouth worked out from its sound, rougher */
+  heard: Heard | null;
+}
 interface Slot extends Voiced { key: string; stop: AbortController; done: boolean; used: number }
 
 /** seconds of sound kept after use, in case it is said again: a minute is 10 MB once unpacked */
@@ -39,14 +45,14 @@ export class Shelf {
   get seconds(): number { let n = 0; for (const s of this.slots.values()) n += s.buf?.duration ?? 0; return n; }
 
   private fetch(key: string): void {
-    const s: Slot = { key, buf: null, track: null, stop: new AbortController(), done: false, used: this.clock };
+    const s: Slot = { key, buf: null, track: null, heard: null, stop: new AbortController(), done: false, used: this.clock };
     this.slots.set(key, s);
     const failed = (what: string) => (e: unknown) => { if (!s.stop.signal.aborted) this.failures.push(`${key} ${what}: ${(e as Error)?.message ?? e}`); return null; };
     // apart: a mouth without its sound still moves, and a sound without its mouth is still heard
     const clip = this.from.clip(key, s.stop.signal).then((b) => (s.stop.signal.aborted ? null : this.unpack(b))).catch(failed('clip'));
     void Promise.all([clip, this.from.track(key).catch(failed('track'))]).then(([buf, track]) => {
       if (this.slots.get(key) !== s) return; // let go meanwhile
-      s.buf = buf; s.track = track; s.done = true;
+      s.buf = buf; s.track = track; s.heard = buf && !track ? analyseSpeech(buf.getChannelData(0), buf.sampleRate) : null; s.done = true;
       this.trim();
     });
   }

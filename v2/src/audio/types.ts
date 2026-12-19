@@ -17,6 +17,8 @@ export const SFX_IDS = [
   // enemies
   'enemy_alert', 'enemy_swing', 'enemy_shot', 'enemy_die', 'jiangshi_hop', 'jiangshi_groan', 'drone_hum', 'drone_zap', 'flame_burst',
   'lightning_strike', 'boss_roar', 'boss_slam', 'dragon_roar',
+  // a foe is about to: one for each way a blow lands (foes/data.ts, Strike), and the jiangshi's beat
+  'tell_arc', 'tell_ring', 'tell_shot', 'tell_pull', 'tell_leap', 'tell_dash', 'tell_smoke', 'tell_mark', 'tell_call', 'hop_beat',
   // player state
   'hurt', 'death', 'heal', 'level_up', 'xp_tick', 'low_hp_beat',
   // world + ui

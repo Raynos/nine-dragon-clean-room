@@ -42,9 +42,13 @@ describe('pages', () => {
   });
 });
 
+describe('which language', () => {
+  it('the story in English, the street in Mandarin, and no other', () => { for (const [id, l] of Object.entries(LINES) as [string, Line][]) expect(l.lang, id).toBe(l.kind === 'story' ? 'en' : 'cmn'); });
+});
+
 describe('who is written', () => {
   const said = (id: string, kind: Line['kind'], far: number, matters = false, sub?: string): Said => {
-    const line: Line = { who: 'hawker', lang: kind === 'street' ? 'yue' : 'en', kind, text: 'Yu daan, yu daan! Leng jeng!', sub, matters, takes: [] };
+    const line: Line = { who: 'hawker', lang: kind === 'street' ? 'cmn' : 'en', kind, text: '魚蛋！新鮮熱辣的魚蛋！', sub, matters, takes: [] };
     return { id, far, t: 0.2, words: [], s: { id, who: 'a', name: 'Hawker', line, key: 'yeung.stairs.1', t: 0, end: 2 } };
   };
   const ids = (l: Said[]) => written(l).map((x) => x.id);

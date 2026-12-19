@@ -45,18 +45,9 @@ export function model(name) {
 /** the sounds of a clip: [{ p, a, b, word }], times in seconds; word -1 for what the text does not have */
 export function sounds(clip, text, lang, guessed) {
   const x = decode(clip), spec = spectra(x), loud = loudness(x), length = x.length / 16000;
-  let words = [], g, m;
-  if (lang === 'yue') {
-    // no Cantonese readings are installed: Mandarin's sounds, in any order, are near enough for a mouth in the street
-    m = model('zh');
-    g = loop(Object.keys(ZH));
-  } else {
-    m = model(lang === 'en' ? 'en' : 'zh');
-    words = wordsOf(text, lang, guessed);
-    const gaps = [QUIET, ANY];
-    const list = words.map((w, i) => ({ ways: NOISE.test(w.word) ? [...w.ways, [ANY]] : w.ways, gap: words[i - 1]?.pause ? gaps : [QUIET] }));
-    g = graph(list, { start: gaps, end: gaps, costs: { [ANY]: 25 } });
-  }
+  const words = wordsOf(text, lang, guessed), m = model(lang === 'en' ? 'en' : 'zh'), gaps = [QUIET, ANY];
+  const list = words.map((w, i) => ({ ways: NOISE.test(w.word) ? [...w.ways, [ANY]] : w.ways, gap: words[i - 1]?.pause ? gaps : [QUIET] }));
+  const g = graph(list, { start: gaps, end: gaps, costs: { [ANY]: 25 } });
   // the throat that fits this voice best
   let a = null, f = null;
   for (const warp of THROATS) { const x = features(spec, warp), b = align(m, g, x); if (b && (!a || b.score > a.score)) { a = { ...b, warp }; f = x; } }
@@ -64,12 +55,12 @@ export function sounds(clip, text, lang, guessed) {
   for (let again = 0; a && again < 3; again++) { f = nearer(m, g, a.path, f); a = { ...a, ...align(m, g, f) }; }
   if (!a) throw new Error(`the text does not fit the clip ${clip}`);
   const out = [];
-  let was = null, before = -1;
+  let was = null;
   a.path.forEach((n, t) => {
-    const { p, w, i, s } = g.nodes[n], id = `${p}/${w}/${i ?? ''}`;
-    if (was === id && !(lang === 'yue' && s === 0 && n !== before)) out.at(-1).b = (t + 1) * STEP;
+    const { p, w, i } = g.nodes[n], id = `${p}/${w}/${i ?? ''}`;
+    if (was === id) out.at(-1).b = (t + 1) * STEP;
     else out.push({ p, a: t * STEP, b: (t + 1) * STEP, word: w });
-    was = id; before = n;
+    was = id;
   });
   return { list: out, words, loud, spec, length, score: a.score, warp: a.warp };
 }
@@ -82,13 +73,6 @@ function nearer(m, g, path, x) {
     for (let i = 0; i < D; i++) { up[i] += (c.m[i] - x[t][i]) / c.v[i]; down[i] += 1 / c.v[i]; }
   });
   return x.map((v) => v.map((y, i) => y + up[i] / down[i]));
-}
-/** any sound after any other */
-function loop(ps) {
-  const nodes = [{ p: QUIET, s: 0, key: QUIET, w: -1, from: [[-1, 0]] }], lasts = [0];
-  for (const p of ps) for (let s = 0; s < 3; s++) { nodes.push({ p, s, key: p + s, w: 0, i: p, from: s ? [[nodes.length - 1, 0]] : [[-1, 4]] }); if (s === 2) lasts.push(nodes.length - 1); }
-  for (const n of nodes) if (n.s === 0) for (const l of lasts) if (nodes[l] !== n) n.from.push([l, 6]);
-  return { nodes, ends: new Map(lasts.map((l) => [l, 0])) };
 }
 
 /** the track of a clip (src/scene/mouth.ts), and what it was made from */
@@ -134,7 +118,7 @@ export function mouthTrack(clip, text, lang, guessed) {
     if (after && b > 0) { after.a += b; k.b += b; }
   });
   const starts = [];
-  if (lang !== 'yue') for (const x of s.list) if (x.word >= 0) starts[x.word] ??= +x.a.toFixed(2);
+  for (const x of s.list) if (x.word >= 0) starts[x.word] ??= +x.a.toFixed(2);
   const channels = (k, i) => {
     const v = MOUTH.map((c) => (SHAPES[k.shape][c] ?? 0) * k.k);
     // what the tongue leaves free, the vowels next to it fill

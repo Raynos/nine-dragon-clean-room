@@ -83,6 +83,16 @@ describe('audio engine', () => {
     expect(e.stats().ambience).toBe('roofs');
   });
 
+  it('no layer of any sound is absurdly loud: a strength and a pitch are both plain numbers, and swapping them is easy', async () => {
+    const { SFX_IDS } = await import('../../src/audio/engine');
+    const { S } = await import('../../src/audio/synth');
+    const { e, run } = await freshEngine(), real = S.prototype.env, loud: string[] = [];
+    let now = '';
+    S.prototype.env = function (g, t, a, peak, ...rest) { if (!(peak <= 20)) loud.push(`${now} ${peak}`); return real.call(this, g, t, a, peak, ...rest); };
+    try { for (const id of SFX_IDS) { now = id; e.play(id); run(0.05); } } finally { S.prototype.env = real; }
+    expect(loud).toEqual([]);
+  });
+
   it('plays every SfxId with bounded voices', async () => {
     const { SFX_IDS } = await import('../../src/audio/engine');
     const { e, run } = await freshEngine();

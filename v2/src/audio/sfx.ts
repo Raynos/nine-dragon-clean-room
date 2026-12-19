@@ -317,6 +317,45 @@ export const RECIPES: Record<SfxId, Recipe> = {
     s.noise({ t: 0.08, dur: 0.28, peak: 0.3, color: 'b', type: 'lowpass', f: 700 });
     s.fm({ f: 620, f2: 75, ratio: 1.5, idx: 4, dur: 0.55, peak: 0.06, w: 'sawtooth' }); // cyber death warble
   } },
+  // ---- warnings. Placeholders. Each is known by its shape and not only its pitch, starts at once, and is over
+  // inside the shortest wind-up (0.5 s) so the blow itself is heard apart.
+  tell_arc: { g: 1.5, sp: 0.4, ref: 9, fn: (s) => { // a blade drawn back: one rising scrape
+    s.noise({ dur: 0.34, a: 0.2, peak: 0.5, type: 'bandpass', f: 1500, f2: 4600, q: 5 });
+    s.tone({ f: 420, f2: 840, dur: 0.32, a: 0.16, peak: 0.09, w: 'triangle' });
+  } },
+  tell_ring: { g: 0.5, sp: 0.3, ref: 12, fn: (s) => { // a weight lifted: low, climbing, shaking
+    const o = s.tone({ f: 58, f2: 150, dur: 0.48, a: 0.3, peak: 0.6, w: 'sawtooth', to: s.filter('lowpass', 520, 2) });
+    s.lfo(o.frequency, 18, 10, 0, 0.48);
+  } },
+  tell_shot: { g: 2, sp: 0.2, ref: 14, fn: (s) => { // two clicks of the action, then the sight's whine
+    click(s, 0, 2400, 0.7, 0.03); click(s, 0.09, 3300, 0.8, 0.03);
+    s.tone({ t: 0.13, f: 1250, f2: 1900, dur: 0.3, a: 0.04, peak: 0.07, w: 'square' });
+  } },
+  tell_pull: { g: 3, sp: 0.4, ref: 11, fn: (s) => { // a rope whirled: three turns, faster
+    for (const [t, d] of [[0, 0.17], [0.17, 0.14], [0.31, 0.12]]) whoosh(s, t, 500, 1300, 600, d, 0.6, 3);
+  } },
+  tell_leap: { g: 2.8, sp: 0.4, ref: 12, fn: (s) => { // a creak overhead
+    const o = s.tone({ f: 250, f2: 390, dur: 0.4, a: 0.05, peak: 0.45, w: 'sawtooth', to: s.filter('bandpass', 980, 6) });
+    s.lfo(o.frequency, 31, 45, 0, 0.4);
+    click(s, 0.36, 1500, 0.35, 0.03);
+  } },
+  tell_dash: { g: 1.5, sp: 0.2, ref: 13, fn: (s) => { // a charge whining up, then cut off
+    s.fm({ f: 300, f2: 1500, ratio: 2, idx: 2, dur: 0.42, a: 0.3, peak: 0.14, w: 'sawtooth' });
+  } },
+  tell_smoke: { g: 1.2, sp: 0.6, ref: 9, fn: (s) => { // a fuse
+    crackle(s, 0, 0.42, 0.5, 4200);
+    s.noise({ dur: 0.42, a: 0.1, peak: 0.16, type: 'highpass', f: 5200 });
+  } },
+  tell_mark: { g: 2.2, sp: 0, ref: 14, fn: (s) => { // a lock: three even beeps
+    for (let i = 0; i < 3; i++) s.tone({ t: i * 0.14, f: 1568, dur: 0.07, peak: 0.12, w: 'square' });
+  } },
+  tell_call: { g: 1.4, sp: 0.4, ref: 16, fn: (s) => { // two fingers in the mouth: up, and down again
+    s.tone({ f: 1500, f2: 2700, dur: 0.22, a: 0.03, peak: 0.2 }); s.tone({ t: 0.22, f: 2700, f2: 1900, dur: 0.24, a: 0.01, peak: 0.2 });
+  } },
+  hop_beat: { g: 0.75, sp: 0, ref: 12, fn: (s) => { // the same every time, so it can be counted: a knock, a small bell
+    woodblock(s, 0, 1.6, 620); thump(s, 0, 190, 120, 0.09, 0.35);
+    s.ring({ f: 2637, r: [1, 2.76], dur: 0.22, peak: 0.07 });
+  } },
   jiangshi_hop: { g: 0.4, sp: 1.2, fn: (s) => {
     s.tone({ f: 320, f2: 640, dur: 0.09, peak: 0.05, w: 'sawtooth' }); // servo
     thump(s, 0.1, 105, 48, 0.14, 0.6);
