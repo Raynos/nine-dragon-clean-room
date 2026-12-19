@@ -18,7 +18,7 @@ export const CAB = { from: 3.4, to: 4.5, seat: [0, 3.85], nose: 4.95 } as const;
 /** the window posts, along the side */
 export const POSTS_AT = [1.05, 2.75, 4.45] as const;
 /** a bench along the side: from its inner edge to its back, the seat's height, the back's, and the draught board at its door end with the post on it */
-export const BENCH = { in: 1, out: 1.4, from: 1.45, to: 4.2, beforeCab: 3.2, seat: 0.45, back: 0.95, board: [1.3, 1.36], boardOut: 1.45, pitch: 0.55, first: 1.75 } as const;
+export const BENCH = { in: 1, out: 1.4, from: 1.45, to: 4.2, beforeCab: CAB.from - 0.2, seat: 0.45, back: 0.95, board: [1.3, 1.36], boardOut: 1.45, pitch: 0.55, first: 1.75 } as const;
 export const POST = { x: 1, z: 1.33, thick: 0.06 } as const;
 /** straps hang from a rail over each row of knees: the rail, where along it, and the middle of a hanging ring */
 export const STRAPS = { x: 0.62, y: 2, from: 1.3, to: 4.3, beforeCab: 3.3, at: [1.7, 2.4, 3.1, 3.8], ring: 1.66, r: 0.07 } as const;

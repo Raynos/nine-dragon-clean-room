@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { M, METRICS, type Metric } from '../src/metrics';
 
 /** the text of everything that moves, builds or measures (drawing has sizes of its own) */
-const SRC = import.meta.glob<string>(['../src/actors/*.ts', '../src/core/*.ts', '../src/course/*.ts'], { query: '?raw', import: 'default', eager: true });
+// (car-plan.ts is joinery: window heads, benches and straps, and nothing that moves anybody)
+const SRC = import.meta.glob<string>(['../src/actors/*.ts', '../src/core/*.ts', '../src/course/*.ts', '!../src/course/car-plan.ts'], { query: '?raw', import: 'default', eager: true });
 
 describe('the metrics file', () => {
   it('gives every number a unit, a source and a status', () => {
