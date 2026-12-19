@@ -40,45 +40,48 @@ with the energy of a Cyberpunk 2077 trailer.
 | 150-240 m | The maze    | Shade, with sun falling down courts   |
 | 0-150 m   | Undercity   | Dark: lamps, neon, furnaces, water    |
 
-**The upper city is as large as the undercity** (Jake, 19 December:
-"Remember you must build an upper city as large as the under city"). Six
-Districts each, about 70,000 m2 of ground each, and as many camps, elites,
-bosses, shops and quests. Until then the plan had six below and four above,
-70,000 m2 against 40,000. The two new ones are marked *new*.
+**Equal content above and below the start.** Jake, 19 December: "there must
+be equal content above and below the 250m starting point". The maze is
+below the start too, so we count from 250 m. The ground is a target; the
+test of the stack plan checks it to within 5%.
 
-| Part      | Districts | Ground, m2 | Levels |
-|-----------|-----------|------------|--------|
-| Upper     | 6         | 70,000     | 15-20  |
-| Middle    | 4         | 34,000     | 1-4    |
-| Maze      | 4         | 33,000     | 4-7, 14|
-| Undercity | 6         | 70,000     | 7-14   |
+| Part                | Districts | Ground, m2 | Levels |
+|---------------------|-----------|------------|--------|
+| Above               | 8         | 99,000     | 12-20  |
+| The start, at 250 m | 3         | 30,000     | 1-3    |
+| Below               | 8         | 99,000     | 3-12   |
 
-Twenty Districts: ten hubs with people and quests, ten set pieces with one
-big idea each.
+Equal means districts, ground, levels, camps, elites, bosses, shops and
+quests. The story goes down first, so slices 1 to 3 build below and slices
+4 to 6 build as much above. Nineteen Districts: ten hubs with people and
+quests, nine set pieces with one big idea each.
 
-| District              | Kind | Levels | Part      | Slice |
-|-----------------------|------|--------|-----------|-------|
-| Dragon Gate Square    | hub  | 1-2    | Middle    | 1     |
-| Through-Tower Station | set  | 1-2    | Middle    | 1     |
-| West Market           | hub  | 2-3    | Middle    | 1     |
-| Eighteen Steps        | set  | 2-4    | Middle    | 1     |
-| Taiping Ward          | hub  | 4-5    | Maze      | 1     |
-| Dragon Vein           | set  | 5-6    | Maze      | 1     |
-| Pear Garden           | set  | 6-7    | Maze      | 2     |
-| Temple Street         | hub  | 7-9    | Undercity | 2     |
-| Ghost Station         | hub  | 9-10   | Undercity | 3     |
-| Furnace Ward          | set  | 10-11  | Undercity | 3     |
-| Fort Ward             | hub  | 11-12  | Undercity | 3     |
-| Pump Cathedral        | set  | 13     | Undercity | 4     |
-| Coffin Row            | hub  | 13-14  | Undercity | 4     |
-| Hanging Wall          | set  | 14-15  | Maze, up  | 4     |
-| Kite Village          | hub  | 15-16  | Upper     | 5     |
-| Sky Docks, *new*      | set  | 16-17  | Upper     | 5     |
-| Tea Terraces          | set  | 17     | Upper     | 5     |
-| Glass Market, *new*   | hub  | 17-18  | Upper     | 6     |
-| Cloud Terrace         | hub  | 18-19  | Upper     | 6     |
-| Spire Foot            | set  | 19-20  | Upper     | 6     |
+| District              | Kind | Levels | Part  | Slice |
+|-----------------------|------|--------|-------|-------|
+| Dragon Gate Square    | hub  | 1-2    | Start | 1     |
+| Through-Tower Station | set  | 1-2    | Start | 1     |
+| West Market           | hub  | 2-3    | Start | 1     |
+| Eighteen Steps        | set  | 3-4    | Below | 1     |
+| Taiping Ward          | hub  | 4-5    | Below | 1     |
+| Dragon Vein           | set  | 5-6    | Below | 1     |
+| Pear Garden           | set  | 6-7    | Below | 2     |
+| Temple Street         | hub  | 7-9    | Below | 2     |
+| Ghost Station         | hub  | 9-10   | Below | 3     |
+| Furnace Ward          | set  | 10-11  | Below | 3     |
+| Fort Ward             | hub  | 11-12  | Below | 3     |
+| Hanging Wall          | set  | 12-13  | Above | 4     |
+| Rooftop Town, *new*   | hub  | 13-14  | Above | 4     |
+| Kite Village          | hub  | 14-15  | Above | 4     |
+| Sky Docks, *new*      | set  | 15-16  | Above | 5     |
+| Tea Terraces          | set  | 16-17  | Above | 5     |
+| Glass Market, *new*   | hub  | 17-18  | Above | 5     |
+| Cloud Terrace         | hub  | 18-19  | Above | 6     |
+| Spire Foot            | set  | 19-20  | Above | 6     |
 
+- **Two merges below:** Coffin Row is now a part of Temple Street, and the
+  Pump Cathedral a part of Furnace Ward.
+- **Rooftop Town:** the walled city's own roofs grown into a second town:
+  shacks, aerials, water tanks, plank streets and rooftop gangs.
 - **Sky Docks:** where the flying traffic lands: cranes, cargo drones and
   moving decks 350 m up. Smugglers below, company soldiers above.
 - **Glass Market:** a shopping arcade for the rich, hung between two
@@ -108,8 +111,8 @@ that everyone calls empty is holding the whole city up.
 | 2   | 6-9    | The opera. The nets are cut. You fall the whole |
 |     |        | height of the city and climb out of the bottom  |
 | 3   | 9-12   | The undercity, and the truth about the fort     |
-| 4   | 13-15  | Climb back up by a new road                     |
-| 5   | 16-20  | Sunlight, money, the Spire, and Ma. You choose  |
+| 4   | 12-15  | Climb back up by a new road                     |
+| 5   | 15-20  | Sunlight, money, the Spire, and Ma. You choose  |
 |     |        | whether she lives. Two endings                  |
 
 It plays on two readings: the first time Ma is kind. The second time you
@@ -142,9 +145,9 @@ one does not start until Jake has played the last one and says go.
 | 2     | 6-9    | The Fall         | 250 m down the Throat         |
 | 3     | 9-12   | What the Fort    | The fort's jacks take the     |
 |       |        | Holds            | weight of the city            |
-| 4     | 13-15  | The Climb        | The outside wall, in wind     |
-| 5     | 15-17  | The Upper City   | A fight between flying cargo  |
-| 6     | 17-20  | The Spire        | Ma, the pendulum, the clouds  |
+| 4     | 12-15  | The Climb        | The outside wall, in wind     |
+| 5     | 15-18  | The Upper City   | A fight between flying cargo  |
+| 6     | 18-20  | The Spire        | Ma, the pendulum, the clouds  |
 
 ## 7. The bar
 

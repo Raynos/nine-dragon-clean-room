@@ -65,10 +65,11 @@ one lit landmark at its end.
    fights stay, and each weak one is made strong. The first zone is
    rebuilt first, because it sets the standard for the others.
 
-5. **The upper city is as large as the undercity.** Jake: "Remember you must
-   build an upper city as large as the under city". Six zones each, about
-   70,000 m2 each; the plan of the stack leaves that room from the start,
-   and one sees it overhead from every open place.
+5. **Equal content above and below 250 m.** Jake: "there must be equal
+   content above and below the 250m starting point". Three zones at the
+   start, eight below and eight above, about 99,000 m2 each way. The plan
+   of the stack leaves that room from the start, and one sees it overhead
+   from every open place.
 
 ## The order
 
