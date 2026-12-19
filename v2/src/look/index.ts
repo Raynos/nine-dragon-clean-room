@@ -175,8 +175,12 @@ export class Look {
     }
   }
 
-  /** After everything is placed: bake lamps, capture the environment, build the post chain, warm the shaders. */
-  async finish(envAt: THREE.Vector3): Promise<void> {
+  /**
+   * After everything is placed: bake lamps, capture the environment, build the post chain, warm the shaders.
+   * `only`: what the environment is taken of, the sky apart. Every material in that picture is built once more for
+   * it alone, so a page with a plain stand-in for its place hands that over and saves the building.
+   */
+  async finish(envAt: THREE.Vector3, only?: readonly THREE.Object3D[]): Promise<void> {
     const { scene, renderer, camera } = this;
     let t = performance.now();
     this.lamps.bake();
@@ -195,12 +199,15 @@ export class Look {
     // first the capture's, then the mirror's and the scene pass's
     // the wet ground sits the capture out: its mirror would be drawn, and compiled, six more times
     const wetMeshes: THREE.Object3D[] = [];
-    scene.traverse(o => { if ((o as THREE.Mesh).material === this.ground.material && o.visible) wetMeshes.push(o); });
+    scene.traverse(o => { if (o.visible && ((o as THREE.Mesh).material === this.ground.material || (only && (o as THREE.Mesh).material && !only.includes(o)))) wetMeshes.push(o); });
     for (const o of wetMeshes) o.visible = false;
+    const shown = (only ?? []).filter((o) => !o.visible);
+    for (const o of shown) o.visible = true;
     try { rr.setRenderTarget(this.cubeRT, 0); await rr.compileAsync(scene, cubeCam.children[0]); } catch { /* falls back to compiling at first draw */ }
     rr.setRenderTarget(null);
     cubeCam.update(renderer as any, scene);
     for (const o of wetMeshes) o.visible = true;
+    for (const o of shown) o.visible = false;
     this.timings.envJs = performance.now() - t;
     await (renderer.backend as any).device?.queue?.onSubmittedWorkDone?.();
     scene.environment = this.cubeRT.texture;
