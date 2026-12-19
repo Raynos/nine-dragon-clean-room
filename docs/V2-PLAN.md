@@ -160,6 +160,11 @@ reports are in.
   dressed, with the Courier in it (Fable, look); better people for the
   first cutscene (Fable, Courier).
 
+**Play it:** https://raynos.github.io/nine-dragon-clean-room/ is rebuilt
+on every push to main that touches `v2/` (Jake's go, 2026-12-18: "early
+and often"). So main must always play: a part that is not fit to show
+stays off the start page (`v2/site/index.html`), not off main.
+
 ### First slice checklist (levels 1 to 6)
 
 The slice is the priority (Jake, 2026-12-18); the first cutscene is one
