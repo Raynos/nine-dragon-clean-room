@@ -40,7 +40,7 @@ striking one.
 | 3  | West Market           | hub  | 2-3   | 248-305 | 100 | 81  |
 | 4  | Eighteen Steps        | set  | 2-4   | 205-290 | 95  | 52  |
 | 5  | Taiping Ward          | hub  | 4-5   | 168-240 | 59  | 14  |
-| 6  | Dragon Vein           | set  | 5-6   | 182-245 | 13  | 5   |
+| 6  | Dragon Vein           | set  | 5-6   | 182-245 | 9   | 1   |
 | 7  | Pear Garden           | set  | 6-7   | 190-245 | 0   | 1   |
 | 8  | Temple Street         | hub  | 7-9   | 110-180 | 0   | 0   |
 | 9  | Ghost Station         | hub  | 9-10  | 60-108  | 0   | 0   |
@@ -133,10 +133,11 @@ Time is at a run. "Face" is the way you look as you step out.
 - **South Road** (Square > head of the Steps, 29 s, south): the dyers'
   street, cloth dripping colour the whole way.
 - **Water Gate** (Steps > Taiping, a door): in behind a curtain of drips.
-- **Pipe Bridge** (Taiping > Vein, a door): 3 m wide beside red pipes.
+- **Pipe Bridge** (Taiping > Vein, a door): 6 m wide beside red pipes.
 - **Vein Well** (Vein > West Market, 13 s up, a dive down): ride the steam
   up into the market you know.
-- **Ramp foot** (West Market > Vein, 25 s): the car park keeps spiralling.
+- **Well Stair** (West Market > Vein, 25 s): from the middle of the ramp
+  down under the market, then round the Well, the sky over it.
 - **Rim Stair** (Square > Pear Garden, 13 s): down the Throat's wall.
 - **Fire Stairs** (Station > Pear Garden, 10 s): opera posters.
 - **The fall** (Pear Garden > Fort Ward, 7 s, down only): 213 m.

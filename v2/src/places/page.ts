@@ -20,16 +20,17 @@ import { View, type Lens } from '../render/view';
 import { touchControls } from '../ui/touch';
 import { LIT, type Build, type Part, type Span } from './build';
 import { courier, Grey } from './grey';
-import { daylight, SUN } from './light';
+import { daylight, SUN, type Under } from './light';
 import { Massing, massing as plainBlocks } from './massing';
 import type { Shot } from './taiping-ward/cameras';
 
-interface Entry { name: string; build: () => Build; spawn: { x: number; y: number; z: number }; shots: Record<string, Shot>; /** where its sunlight's shadows are drawn, how far each way; where its light is gathered */ sun?: { mid: [number, number, number]; half: number }; within?: readonly Span[]; /** start looking north, not west */ north?: boolean; /** Districts next door that are drawn with it */ beside?: string[] }
+interface Entry { name: string; build: () => Build; spawn: { x: number; y: number; z: number }; shots: Record<string, Shot>; /** where its sunlight's shadows are drawn, how far each way; where its light is gathered */ sun?: { mid: [number, number, number]; half: number }; within?: readonly Span[]; /** a place in the dark */ under?: Under; /** start looking north, not west */ north?: boolean; /** Districts next door that are drawn with it */ beside?: string[] }
 const PLACES: Record<string, () => Promise<Entry>> = {
   'taiping-ward': async () => { const [l, c] = await Promise.all([import('./taiping-ward/layout'), import('./taiping-ward/cameras')]); const [x, y, z] = l.place.spawn.at; return { name: 'Taiping Ward', north: true, build: () => l.buildTaiping({ people: new URLSearchParams(location.search).get('people') !== '0' }), spawn: { x, y, z }, shots: c.SHOTS, sun: { mid: [-80, 208, 70], half: 78 } }; },
   'dragon-gate-square': async () => { const [l, p, c, t] = await Promise.all([import('./dragon-gate-square/layout'), import('./dragon-gate-square/plan'), import('./dragon-gate-square/cameras'), import('./through-tower-station/layout')]), [x, y, z] = l.place.spawn.at; return { name: l.place.name, beside: ['through-tower-station'], build: () => { const people = new URLSearchParams(location.search).get('people') !== '0', b = l.buildSquare(people); for (const q of t.buildStation({ train: true, people }).parts) b.parts.push(q); return b; }, spawn: { x, y: y + 0.1, z }, shots: c.SHOTS, sun: { mid: [112, 264, 0], half: 150 }, within: p.LIGHT }; },
   'through-tower-station': async () => { const [l, c] = await Promise.all([import('./through-tower-station/layout'), import('./through-tower-station/cameras')]); return { name: l.place.name, build: () => l.buildStation({ train: true, people: new URLSearchParams(location.search).get('people') !== '0' }), spawn: l.SPAWN, shots: c.SHOTS, sun: { mid: [16, 275, -142], half: 112 }, north: true }; },
   'eighteen-steps': async () => { const [l, c] = await Promise.all([import('./eighteen-steps/layout'), import('./eighteen-steps/cameras')]), [x, y, z] = l.place.spawn.at; return { name: l.place.name, north: true, build: () => l.buildSteps({ people: new URLSearchParams(location.search).get('people') !== '0' }), spawn: { x, y: y + 0.1, z }, shots: c.SHOTS, sun: { mid: [-40, 236, 178], half: 84 } }; },
+  'dragon-vein': async () => { const [l, c, t, m] = await Promise.all([import('./dragon-vein/layout'), import('./dragon-vein/cameras'), import('./taiping-ward/layout'), import('./west-market/layout')]), [x, y, z] = l.place.spawn.at; return { name: l.place.name, north: true, beside: ['taiping-ward', 'west-market'], build: () => { const people = new URLSearchParams(location.search).get('people') !== '0', b = l.buildVein({ people }); for (const o of [t.buildTaiping({ people }), m.buildMarket({ train: true, people })]) { o.openTo(['dragon-vein', 'taiping-ward', 'west-market']); for (const p of o.parts) b.parts.push(p); } return b; }, spawn: { x, y: y + 0.1, z }, shots: c.SHOTS, sun: { mid: [-145, 222, 0], half: 80 }, within: [[-202, -68], [180, 268], [-34, 46]], under: l.UNDER }; },
   'west-market': async () => { const [l, c, q] = await Promise.all([import('./west-market/layout'), import('./west-market/cameras'), import('./dragon-gate-square/layout')]), [x, y, z] = l.place.spawn.at; return { name: l.place.name, beside: ['dragon-gate-square', 'through-tower-station'], build: () => { const people = new URLSearchParams(location.search).get('people') !== '0', b = l.buildMarket({ train: true, people }), s = q.buildSquare(people); s.openTo(['west-market']); for (const p of s.parts) b.parts.push(p); return b; }, spawn: { x, y: y + 0.1, z }, shots: c.SHOTS, sun: { mid: [-150, 268, 36], half: 130 } }; },
 };
 
@@ -46,7 +47,7 @@ export async function bootPlace(tier: Tier, q: URLSearchParams): Promise<void> {
   const geo = built.geo(spawn), place = new Place(phys, geo), rides = new Rides(phys, []);
   let shot: Shot | undefined = place0.shots[q.get('shot') ?? ''];
   const view = new View(renderer, tier, { ...geo, solids: [], anchors: shot && q.get('holds') !== '1' ? [] : geo.anchors }, rides);
-  const dark = shot?.dark ?? false, light = daylight(built.parts, dark ? (p) => (p.shade === 'glow' ? 0.8 : candle(p) ? 1 : 0) : undefined, place0.within);
+  const dark = shot?.dark ?? false, light = daylight(built.parts, dark ? (p) => (p.shade === 'glow' ? 0.8 : candle(p) ? 1 : 0) : undefined, place0.within, place0.under);
   const grey = new Grey(dark ? built.parts.map((p) => (LIT.has(p.shade) && p.shade !== 'glow' && !candle(p) ? { ...p, shade: 'dark' as const } : p)) : built.parts, light);
   view.scene.add(grey.group);
   // the rest of the city past this District's edge, as plain blocks (places/massing.ts); &alone=1 leaves them out
