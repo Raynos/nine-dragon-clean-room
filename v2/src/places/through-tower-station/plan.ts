@@ -49,7 +49,7 @@ const life: LifeSpot[] = [
   ...ring(3, CLOCK[0], CLOCK[1], 1.1, 1).map((p, i): LifeSpot => ({ id: id(`clock-${i}`), at: [p.x, G, p.z], facing: p.in, doing: i ? 'talk' : 'stand', group: 'clock' })),
   // the one thing they do together: two old men at a chess board, and whoever has an opinion
   { id: id('chess-red'), at: [CHESS[0] - 0.85, G, CHESS[1]], facing: E, doing: 'sit', on: 'stool', group: 'chess', who: 'old man', always: true }, { id: id('chess-black'), at: [CHESS[0] + 0.85, G, CHESS[1]], facing: W, doing: 'sit', on: 'stool', group: 'chess', who: 'old man', always: true },
-  ...ring(5, CHESS[0], CHESS[1], 1.7, 0).filter((_, i) => i !== 1 && i !== 4).map((p, i): LifeSpot => ({ id: id(`chess-watch-${i}`), at: [p.x, G, p.z], facing: p.in, doing: 'watch', group: 'chess' })),
+  ...ring(5, CHESS[0], CHESS[1], 1.7, 0).filter((_, i) => i !== 1 && i !== 4).map((p, i): LifeSpot => ({ id: id(`chess-watch-${i}`), at: [p.x, G, p.z], facing: p.in, doing: 'stand', group: 'chess' })),
   // on the benches along the east wall
   ...[[0, 0.5], [1, -0.5], [1, 0.5], [3, 0]].map(([b, d], i): LifeSpot => ({ id: id(`bench-${i}`), at: [BENCH.x, G, BENCH.z[b] + d], facing: W, doing: 'sit', on: 'bench', group: `bench-${b}` })),
   // waiting for the train: by the foot of the east stair, and up on the east platform, against the wall (it is 5.3 m wide)
