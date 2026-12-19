@@ -51,7 +51,7 @@ import { MomentView } from './moment-view';
 import { FolkView, GrowView } from './show';
 import { Stranger } from './stranger';
 import { built, START, testSave, type GameSave } from './state';
-import { WarmUp } from './warm';
+import { honestKeys, WarmUp } from './warm';
 import { groundOf, districtOf, openWay } from './where';
 
 const near = (a: Vec, b: Vec): boolean => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z) < 40;
@@ -115,6 +115,7 @@ export class Play {
     const { fight } = this.game;
     this.framing = new Framing(cam, fight); this.aim = new AimHelp(cam, fight); this.kit = new Kit(fight);
     this.fightView = new FightView(scene, camera, fight, { wet: [] });
+    honestKeys(s.view.renderer);
     this.warmUp = new WarmUp(scene, () => this.fightView.stock());
     this.fightHud = new ArenaHud(fight, camera, true);
     // the real Courier, dressed city or grey
