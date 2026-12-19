@@ -1,8 +1,9 @@
 // `?place=taiping-ward`: one District by hand, on its own, to walk through (docs/v2/CITY-DESIGN.md).
 //   &shot=03-noodle-court   one of its fixed pictures: no hero control, nothing written on the screen
 //   &at=x,y,z               start there        &holds=1   show the hook's holds in a picture too
-//   &day=1                  the rest of the city as plain blocks, under a plain day sky
+//   &alone=1                without the plain blocks of the rest of the city
 import * as THREE from 'three/webgpu';
+import { color, mix, positionWorldDirection, smoothstep } from 'three/tsl';
 import { SpringCamera } from '../actors/camera';
 import { Mover } from '../actors/mover';
 import { Input } from '../core/input';
@@ -17,9 +18,9 @@ import { FrameGovernor, TickClock } from '../render/frames';
 import type { Tier } from '../render/tier';
 import { View, type Lens } from '../render/view';
 import { touchControls } from '../ui/touch';
-import type { Build } from './build';
+import { LIT, type Build, type Part } from './build';
 import { courier, Grey } from './grey';
-import { night } from './light';
+import { daylight, SUN } from './light';
 import { Massing } from './massing';
 import type { Shot } from './taiping-ward/cameras';
 
@@ -27,28 +28,39 @@ const PLACES: Record<string, () => Promise<{ build: () => Build; spawn: { x: num
   'taiping-ward': async () => { const [l, c] = await Promise.all([import('./taiping-ward/layout'), import('./taiping-ward/cameras')]); return { build: l.buildTaiping, spawn: l.SPAWN, shots: c.SHOTS }; },
 };
 
+/** in a blackout: the few windows with a candle in them */
+const candle = (p: Part): boolean => p.shade === 'warm' && Math.sin(p.x * 91 + p.y * 37 + p.z * 53) > 0.9;
+
 export async function bootPlace(tier: Tier, q: URLSearchParams): Promise<void> {
   const id = q.get('place')!, load = PLACES[id], tag = document.getElementById('tag')!, canvas = document.getElementById('gl') as HTMLCanvasElement;
   if (!load) throw new Error(`no place ${id}; there is ${Object.keys(PLACES).join(', ')}`);
   const renderer = new THREE.WebGPURenderer({ canvas, antialias: false, forceWebGL: q.get('gl') === '1' });
+  renderer.shadowMap.enabled = true;
   const [phys, place0] = await Promise.all([Physics.create(), load(), renderer.init()]);
   const built = place0.build(), from = q.get('at')?.split(',').map(Number), spawn = from?.length === 3 && from.every(Number.isFinite) ? { x: from[0], y: from[1], z: from[2] } : place0.spawn;
   const geo = built.geo(spawn), place = new Place(phys, geo), rides = new Rides(phys, []);
   let shot: Shot | undefined = place0.shots[q.get('shot') ?? ''];
   const view = new View(renderer, tier, { ...geo, solids: [], anchors: shot && q.get('holds') !== '1' ? [] : geo.anchors }, rides);
-  const dark = shot?.dark ?? false, light = night(built.parts, dark ? (p) => (p.shade === 'glow' ? 0.7 : p.shade === 'warm' && Math.sin(p.x * 91 + p.y * 37 + p.z * 53) > 0.93 ? 0.6 : 0) : undefined);
-  const grey = new Grey(dark ? built.parts.map((p) => (p.shade === 'cold' || p.shade === 'sign' || p.shade === 'lamp' || (p.shade === 'warm' && Math.sin(p.x * 91 + p.y * 37 + p.z * 53) <= 0.93) ? { ...p, shade: 'dark' as const } : p)) : built.parts, light);
+  const dark = shot?.dark ?? false, light = daylight(built.parts, dark ? (p) => (p.shade === 'glow' ? 0.8 : candle(p) ? 1 : 0) : undefined);
+  const grey = new Grey(dark ? built.parts.map((p) => (LIT.has(p.shade) && p.shade !== 'glow' && !candle(p) ? { ...p, shade: 'dark' as const } : p)) : built.parts, light);
   view.scene.add(grey.group);
-  // &day=1: the rest of the city past this District's edge, as plain blocks in daylight (places/massing.ts)
-  const massing = q.get('day') === '1' ? new Massing({ built: [id] }) : null;
+  // the rest of the city past this District's edge, as plain blocks (places/massing.ts); &alone=1 leaves them out
+  const massing = q.get('alone') === '1' ? null : new Massing({ built: [id] });
   if (massing) view.scene.add(massing.group);
-  const sky = new THREE.Color(0x0d131d);
-  view.scene.background = sky; view.scene.fog = new THREE.Fog(0x1b2533, 22, 130);
-  view.sun.intensity = 0.25; view.sun.castShadow = false; view.fill.intensity = 0.9; view.camera.far = 260;
-  // (and a plain day sky to judge it under, until the real day rig exists)
-  if (q.get('day') === '1') { view.scene.background = new THREE.Color(0x9cc3ea); view.scene.fog = new THREE.Fog(0xc4d6e6, 150, 1400); view.camera.far = 1500; grey.ambient.value = 0.85; }
+  // the sky: pale at the edges, blue overhead; a little of it in the distance
+  const high = new THREE.Color(0x5f9fd8), low = new THREE.Color(0xcfe0ea);
+  (view.scene as any).backgroundNode = mix(color(low), color(high), smoothstep(-0.05, 0.75, positionWorldDirection.y));
+  view.scene.fog = new THREE.Fog(0xc4d6e2, 150, 1400); view.camera.far = 1500;
+  view.sun.visible = view.fill.visible = false;
+  // one sun that stands still, and one shadow picture of everything, drawn once
+  const sun = new THREE.DirectionalLight(0xffeccc, 4.6), mid = new THREE.Vector3(-92, 214, 60);
+  sun.target.position.copy(mid); sun.position.copy(mid).addScaledVector(new THREE.Vector3(...SUN), 130); sun.castShadow = true;
+  sun.shadow.mapSize.setScalar(tier.shadowMap * 2); sun.shadow.normalBias = 0.12; sun.shadow.bias = -0.0004; Object.assign(sun.shadow.camera, { left: -78, right: 78, top: 78, bottom: -78, near: 1, far: 270 }); sun.shadow.autoUpdate = false; sun.shadow.needsUpdate = true;
+  view.scene.add(sun, sun.target);
   const body = courier(grey);
   view.setBody(body); view.onPose = (h, feet) => { body.position.set(feet.x, feet.y, feet.z); body.rotation.y = h.facing; };
+  // (for a picture: thugs, dark but for their visors)
+  for (const [x, y, z] of shot?.foes ?? []) { const c = courier(grey); c.position.set(x, y, z); c.rotation.y = Math.atan2(shot!.hero[0] - x, shot!.hero[2] - z); const visor = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.06, 0.06), new THREE.MeshBasicNodeMaterial({ color: 0x3dff9a })); visor.position.set(0, 1.64, 0.13); c.add(visor); view.scene.add(c); }
   const hero = new Mover(place, spawn), rescue = new Rescue(hero, () => spawn), cam = new SpringCamera(phys), input = new Input(canvas);
   cam.yaw = Math.PI / 2; hero.facing = -Math.PI / 2;
   const drawTouch = touchControls(input, !shot && (matchMedia('(pointer: coarse)').matches || q.get('touch') === '1'));
@@ -76,14 +88,14 @@ export async function bootPlace(tier: Tier, q: URLSearchParams): Promise<void> {
     if (!governor.due(now)) return;
     const dt = last ? Math.min((now - last) / 1000, 0.1) : 0;
     last = now; frames++;
-    if (shot) { grey.see(fixed.eye); view.draw(hero, feet, fixed, 1); (window as any).__place.frames = frames; return; }
+    if (shot) { view.draw(hero, feet, fixed, 1); (window as any).__place.frames = frames; return; }
     input.consumeLook(looked); cam.turn(looked.x, looked.y);
     for (let n = clock.advance(dt); n > 0; n--) tick();
     const k = clock.between;
     for (const a of ['x', 'y', 'z'] as const) feet[a] = was[a] + (hero.pos[a] - was[a]) * k;
     cam.speedFov = damp(cam.speedFov, Math.max(0, (hero.speed - M.sprintSpeed) / (M.topSpeed - M.sprintSpeed)) * 12, 5, dt);
     cam.update(dt, feet, innerWidth / innerHeight, { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) });
-    grey.see(cam.eye); view.draw(hero, feet, cam, k); drawTouch(hero.hook !== null); live?.(now);
+    view.draw(hero, feet, cam, k); drawTouch(hero.hook !== null); live?.(now);
     if (now - tagged > 250) { tagged = now; tag.textContent = `Taiping Ward, height ${hero.pos.y.toFixed(0)} m at ${hero.pos.x.toFixed(0)}, ${hero.pos.z.toFixed(0)}\n${hero.st}, ${hero.speed.toFixed(1)} m/s${document.body.classList.contains('touch') ? '' : '\nclick to look; WASD run, Space jump (hold to glide), Shift dodge, Q hook, R start'}`; }
   });
   (window as any).__place = { hero, cam, place, view, grey, light, renderer, input, shots: place0.shots, frames: 0, fixed, draws, massing, pose: (s: Shot | string) => { shot = typeof s === 'string' ? place0.shots[s] : s; tag.style.display = 'none'; pose(shot); } };
