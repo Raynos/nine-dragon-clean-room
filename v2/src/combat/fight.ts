@@ -129,7 +129,9 @@ export class Fight {
     if (!by.alive || !by.awake || this.time > this.markedTo) { this.markedBy = null; return; }
     if (!z || z.t < M.grappleWindup + FOES.cutAfter || z.a.id.startsWith('foe-')) return;
     this.markedBy = null;
-    z.stuck = 1; // the Mover lets go of a line that is caught
+    this.hero.cutLine();
+    const v = this.hero.vel, k = FOES.cutKeeps;
+    v.x *= k; v.y *= k; v.z *= k;
     this.emit({ type: 'line_cut' });
   }
   call(by: Foe): void {

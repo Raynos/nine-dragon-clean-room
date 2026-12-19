@@ -131,10 +131,12 @@ export class Foe {
     this.lost = this.noWay = this.leashT = 0;
     if (this.st === 'idle') this.enter('fight');
   }
-  dispose(): void { this.fight.phys.removeCapsule(this.cap); }
+  private gone = false;
+  dispose(): void { this.gone = true; this.fight.phys.removeCapsule(this.cap); }
 
   // ---------------------------------------------------------------- one tick
   tick(): void {
+    if (this.gone) return; // taken away by another foe's tick
     this.stT += DT;
     for (const [k, v] of this.cds) this.cds.set(k, v - DT);
     this.poise = Math.max(0, this.poise - DT * FOES.poiseBack);
@@ -154,6 +156,7 @@ export class Foe {
       case 'fallen': if (this.stT >= FOES.risesAfter) this.rise(); break;
       case 'dead': break;
     }
+    if (this.gone) return; // it went its own way this very tick: there is no body left to move
     this.move();
   }
 
@@ -443,7 +446,8 @@ export class Foe {
         break;
       }
       case 'dash': {
-        const left = flat(this.pos, tell.to!), step = a.speed! * DT;
+        // along the line, not to its end: one bumped aside on the way must not run on past it
+        const left = (tell.to!.x - this.pos.x) * dir.x + (tell.to!.z - this.pos.z) * dir.z, step = a.speed! * DT;
         if (left > step && t < a.far! / a.speed! + 0.1) {
           this.push(dir.x * a.speed!, dir.z * a.speed!);
           if (!act.hit) act.hit = this.sweep({ ...a, arc: 360 }, tell, this.pos, a.reach);
@@ -467,6 +471,11 @@ export class Foe {
       const ox = h.x - tell.at.x, oz = h.z - tell.at.z, o = Math.hypot(ox, oz);
       if (o > a.reach + (a.lunge ?? 0) + M.bodyRadius) return false;
       if (a.arc && o > 0.5 && Math.abs(angDiff(tell.yaw, Math.atan2(ox, oz))) > rad(a.arc) / 2) return false;
+    }
+    if (a.strike === 'dash') {
+      const lx = tell.to!.x - tell.at.x, lz = tell.to!.z - tell.at.z, l = Math.hypot(lx, lz) || 1, ox = h.x - tell.at.x, oz = h.z - tell.at.z;
+      const s = Math.max(0, Math.min(l, (ox * lx + oz * lz) / l));
+      if (Math.hypot(ox - (lx / l) * s, oz - (lz / l) * s) > a.reach + M.bodyRadius) return false;
     }
     if (a.low && (dy > 0.45 || !f.hero.grounded)) return false;
     if (dy > 2 || dy < -1.6) return false;

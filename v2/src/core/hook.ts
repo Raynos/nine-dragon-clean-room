@@ -7,7 +7,11 @@ import { cellOf, cellsNear, type CellId } from './space';
 
 export interface Vec { x: number; y: number; z: number }
 /** a marked hold, and the spot it puts the hero down on: the kit lays both */
-export interface Anchor extends Vec { id: string; land: Vec }
+export interface Anchor extends Vec {
+  id: string; land: Vec;
+  /** what a tap does here in place of carrying the hero over (a foe is pulled in) */
+  take?: () => void;
+}
 
 export interface HookAim {
   /** where the rope leaves the hero: range is measured from here */

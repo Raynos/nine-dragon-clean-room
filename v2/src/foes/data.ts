@@ -297,8 +297,9 @@ export const FOES = {
   smoke: 7,
   smokeSight: 2.2,
   marked: 8,
-  /** a marked hero's line is cut this far into the pull */
-  cutAfter: 0.3,
+  /** a marked hero's line is cut this far into the pull, and this share of their speed is all they keep */
+  cutAfter: 0.2,
+  cutKeeps: 0.35,
 
   /** a den wakes its foes into the world from here, and lets them go from here */
   spawnFrom: 60,
