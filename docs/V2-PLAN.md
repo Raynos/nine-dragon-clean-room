@@ -4,8 +4,9 @@
 > The master plan and the resume state for V2. A session that arrives
 > cold reads "Where it stands" first, then the milestone it is on.
 
-**Status:** planning. No V2 code exists, apart from the renderer spike
-on branch `spike/webgpu`. The four M0 reports are in.
+**Status:** M0 started on 2026-12-18 with Jake's go. The V2 tree is
+`v2/`. The renderer spike is on branch `spike/webgpu`. The four M0
+reports are in.
 
 ## Where it stands
 
@@ -158,8 +159,10 @@ Locked; do not reopen. Sources: `ZONE-DESCRIPTION.md` (truth),
     through several smaller wells and alleys, with no second big cut.
   - The Throat starts closed by nets. The main quest cuts them at
     level 7, after the opera at Pear Garden (about 215 m). The landing
-    is hostile (level 10 to 12 foes), so it is an escape: sneak or
-    climb out. The no-traps rule still holds there.
+    is hostile (level 10 to 12 foes), so it is a chase: run, grapple
+    and climb out. The no-traps rule still holds there.
+  - No stealth: no sight cones, crouch or takedowns. Foes give chase,
+    and lose you when you out-climb or outrun them.
   - Diving does not open the bottom lift station; stations open only
     when reached on foot.
   - Climbing from the roads into level 16+ ground is allowed, with
@@ -167,6 +170,12 @@ Locked; do not reopen. Sources: `ZONE-DESCRIPTION.md` (truth),
     and no invisible walls.
   - First slice: the arrival square, then the first five Districts on
     the way down, to full quality. All 24 exist in the greybox.
+  - Second slice: the fall. The opera at Pear Garden, the dive, the
+    chase at Throat's Foot and the tunnel out to Temple Street.
+  - Story: three one-page pitches, each with its own villain; Jake
+    picks one.
+  - Building starts now with M0 and the greybox. The square's final
+    look waits for Jake's phone reading on the spike.
 - **Staffing:** Opus 5.5 lead; up to two Fable subagents for look work
   (look work is Fable-only, bible §11.3); up to three Opus subagents
   for engine, backend, tests and perf; one Codex CLI worker for
@@ -336,8 +345,9 @@ refresh and the phone readings owed. Lanes: **L** lead (Opus 5.5),
 | 10 | Blind review and fix                   | C, fresh O    |
 
 **M0. Inputs.** The four reports are in; their verdicts are in "Where
-it stands". Left: pick the V2 tree's path, its own Vite config and
-port. Draft the metrics file and the per-criterion table. Declare the
+it stands". The tree is `v2/`, with its own Vite config on port
+47329. Left: boot it, write the metrics file, the headless physics
+base and the per-criterion table. Declare the
 realistic look atop a new `docs/LOOK.md` (bible §11.2 steps 2 and 3).
 Done when: the V2 tree boots a lit frame on desktop and at
 `?tier=phone` and reports its tier; `pnpm test` runs V2 tests. Owed:
