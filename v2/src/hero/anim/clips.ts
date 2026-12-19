@@ -17,6 +17,12 @@ export const ACTIONS: Record<HeroActionName, { windup: number; strike: number; c
   draw: { windup: 0.12, strike: 0.2, cancel: 0.24, dur: 0.34 },
   sheathe: { windup: 0.2, strike: 0.3, cancel: 0.34, dur: 0.46 },
   hit: { windup: 0.04, strike: 0.08, cancel: 0.18, dur: 0.32 },
+  cough: { windup: 0.3, strike: 0.45, cancel: 1.2, dur: 1.9 },
+  halt: { windup: 0.4, strike: 0.5, cancel: 1.2, dur: 1.7 },
+  pointUp: { windup: 0.45, strike: 0.6, cancel: 1.6, dur: 2.3 },
+  beckon: { windup: 0.25, strike: 0.5, cancel: 1.1, dur: 1.5 },
+  pat: { windup: 0.3, strike: 0.45, cancel: 0.9, dur: 1.3 },
+  nod: { windup: 0.15, strike: 0.3, cancel: 0.5, dur: 0.7 },
 };
 
 type V3 = [number, number, number];
@@ -30,7 +36,7 @@ interface Key {
   chest?: V3;
   head?: V3;
   /** Right hand on the sword: place in chest space, blade direction, edge direction. */
-  R?: { at: V3; blade: V3; edge: V3 } | { arm: [number, number, number, number] };
+  R?: { at: V3; blade: V3; edge: V3 } | { arm: [number, number, number, number]; curl?: number; spread?: number };
   L?: { at: V3; curl?: number } | { arm: [number, number, number, number]; curl?: number } | { reach: number; curl?: number };
   /** Both hands on the grip. */
   twoHand?: boolean;
@@ -53,7 +59,7 @@ function setKey(k: Key, base: Pose, p: Pose, S: Solver, c: ActionCtx) {
   if (k.head) { p.neck.set(k.head[0] * 0.4, k.head[1] * 0.4, k.head[2] * 0.4); p.head.set(k.head[0] * 0.6, k.head[1] * 0.6, k.head[2] * 0.6); }
   S.trunk(p);
   if (k.R) {
-    if ('arm' in k.R) S.arm(p, 'R', ...k.R.arm);
+    if ('arm' in k.R) { S.arm(p, 'R', ...k.R.arm); if (k.R.curl !== undefined) p.handR.curl = k.R.curl; if (k.R.spread !== undefined) p.handR.spread = k.R.spread; }
     else {
       S.fromChest(...k.R.at, _p); S.dirFromChest(_b.set(...k.R.blade)); S.dirFromChest(_e.set(...k.R.edge));
       S.grip(p, 'R', _p, _b, _e);
@@ -134,7 +140,48 @@ const DRAW: Key[] = [
 const HIT: Key[] = [
   { t: 0 }, { t: 0.08, e: 0.5, hips: [-0.08, 0.06, 0, -0.12, 0, 0.05], chest: [-0.25, 0.2, 0.1], head: [-0.2, 0.2, 0.1] }, { t: 0.32, e: 1.4 },
 ];
-const CLIPS: Record<HeroActionName, Key[]> = { slash1: SLASH1, slash2: SLASH2, slash3: SLASH3, hookFire: HOOK_FIRE, hookPull: HOOK_PULL, draw: DRAW, sheathe: [...DRAW].reverse().map((k, i, l) => ({ ...k, t: 0.46 - (k.t / 0.34) * 0.46, e: l[i - 1]?.e })), hit: HIT };
+// ---- acting. Arms are [forward, out, elbow, twist in], radians.
+const COUGH: Key[] = [
+  { t: 0 },
+  { t: 0.3, e: 1.2, chest: [0.2, 0.08, 0], head: [0.22, 0, 0], R: { arm: [1.0, 0.02, 2.3, 1.0], curl: 0.85 } },
+  { t: 0.45, e: 0.5, hips: [0, 0.02, 0, 0.06, 0, 0], chest: [0.4, 0.1, 0], head: [0.34, 0, 0], R: { arm: [1.05, 0.02, 2.35, 1.0], curl: 0.9 } },
+  { t: 0.62, chest: [0.24, 0.08, 0], head: [0.24, 0, 0], R: { arm: [1.0, 0.02, 2.3, 1.0], curl: 0.9 } },
+  { t: 0.78, e: 0.5, hips: [0, 0.02, 0, 0.05, 0, 0], chest: [0.38, 0.1, 0], head: [0.32, 0, 0], R: { arm: [1.05, 0.02, 2.35, 1.0], curl: 0.9 } },
+  { t: 1.2, e: 1.2, chest: [0.16, 0.05, 0], head: [0.12, 0, 0], R: { arm: [0.9, 0.05, 2.1, 0.9], curl: 0.7 } },
+  { t: 1.9, e: 1.3 },
+];
+const HALT: Key[] = [
+  { t: 0 },
+  { t: 0.4, e: 1.1, chest: [0.04, -0.1, 0], R: { arm: [1.05, 0.22, 1.45, 0.25], curl: 0.05, spread: 0.8 } },
+  { t: 0.6, e: 0.7, chest: [0.06, -0.12, 0], R: { arm: [1.15, 0.24, 1.3, 0.25], curl: 0.02, spread: 1 } },
+  { t: 1.2, chest: [0.05, -0.1, 0], R: { arm: [1.1, 0.24, 1.36, 0.25], curl: 0.05, spread: 1 } },
+  { t: 1.7, e: 1.3 },
+];
+const POINT_UP: Key[] = [
+  { t: 0 },
+  { t: 0.45, e: 1.1, chest: [-0.02, 0.2, 0], L: { arm: [1.1, 0.7, 0.9, 0.1], curl: 0.3 } },
+  { t: 0.7, e: 0.7, chest: [-0.04, 0.3, 0], L: { arm: [1.45, 1.0, 0.3, 0.05], curl: 0.2 } },
+  { t: 1.6, chest: [-0.03, 0.27, 0], L: { arm: [1.38, 0.98, 0.4, 0.05], curl: 0.25 } },
+  { t: 2.3, e: 1.3 },
+];
+const BECKON: Key[] = [
+  { t: 0 },
+  { t: 0.25, e: 1.1, chest: [0, 0.2, 0], R: { arm: [1.15, 0.45, 1.1, 0.2], curl: 0.2, spread: 0.3 } },
+  { t: 0.5, e: 0.6, chest: [0, 0.25, 0], R: { arm: [1.25, 0.4, 2.0, 0.4], curl: 0.5 } },
+  { t: 0.75, chest: [0, 0.2, 0], R: { arm: [1.15, 0.45, 1.1, 0.2], curl: 0.2 } },
+  { t: 1.0, e: 0.6, chest: [0, 0.25, 0], R: { arm: [1.25, 0.4, 2.0, 0.4], curl: 0.5 } },
+  { t: 1.5, e: 1.3 },
+];
+const PAT: Key[] = [
+  { t: 0 },
+  { t: 0.3, e: 1.1, chest: [0.04, -0.1, 0], L: { arm: [1.0, 0.2, 0.9, 0.2], curl: 0.15 } },
+  { t: 0.45, e: 0.6, chest: [0.06, -0.14, 0], L: { arm: [1.05, 0.22, 0.55, 0.2], curl: 0.1 } },
+  { t: 0.65, chest: [0.04, -0.1, 0], L: { arm: [1.0, 0.2, 0.85, 0.2], curl: 0.15 } },
+  { t: 0.85, e: 0.6, chest: [0.06, -0.14, 0], L: { arm: [1.05, 0.22, 0.55, 0.2], curl: 0.1 } },
+  { t: 1.3, e: 1.3 },
+];
+const NOD: Key[] = [{ t: 0 }, { t: 0.2, e: 0.8, head: [0.26, 0, 0] }, { t: 0.4, head: [-0.04, 0, 0] }, { t: 0.7, e: 1.2 }];
+const CLIPS: Record<HeroActionName, Key[]> = { cough: COUGH, halt: HALT, pointUp: POINT_UP, beckon: BECKON, pat: PAT, nod: NOD, slash1: SLASH1, slash2: SLASH2, slash3: SLASH3, hookFire: HOOK_FIRE, hookPull: HOOK_PULL, draw: DRAW, sheathe: [...DRAW].reverse().map((k, i, l) => ({ ...k, t: 0.46 - (k.t / 0.34) * 0.46, e: l[i - 1]?.e })), hit: HIT };
 
 const A = new Pose(), B = new Pose();
 

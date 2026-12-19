@@ -66,15 +66,15 @@ function sculpt(p: BodyParams, ex: number, ey: number, ez: number, R: number, yM
   const lipT = (1 + 0.28 * F.lips) * (1 - 0.3 * old);
   return (x: number, y: number, z: number): number => {
     const ax = Math.abs(x);
-    let d = ell(x, y, z, 0, 0.078, -0.006, 0.0765, 0.09, 0.0985);                                   // cranium
-    d = smin(d, ell(x, y, z, 0, 0.024, 0.03, 0.059 + 0.004 * fat, 0.06, 0.066), 0.026);                 // mid face
+    let d = ell(x, y, z, 0, 0.076, -0.006, 0.079, 0.088, 0.0985);                                   // cranium
+    d = smin(d, ell(x, y, z, 0, 0.024, 0.03, 0.0625 + 0.004 * fat, 0.06, 0.066), 0.026);                 // mid face
     d = smin(d, ell(x, y, z, 0, -0.03, 0.036, (0.039 + 0.004 * Math.max(0, fat)) * jw, 0.04, 0.054), 0.02);                      // jaw
     d = smin(d, sph(x, y, z, 0, -0.05 - 0.004 * F.chin, 0.073 + 0.004 * F.chin, 0.0175 + 0.002 * F.chin), 0.018); // chin
     d = smin(d, sph(ax, y, z, 0.037 * jw, -0.03, 0.01, 0.011), 0.02);                               // jaw angle
     const nk = 0.0555 - 0.006 * p.sex + 0.004 * p.build + 0.003 * p.muscle;
     d = smin(d, cone(x, y, z, 0, -0.24, -0.036, 0, -0.022, -0.018, nk + 0.004, nk - 0.002), 0.022);             // neck
     d = smin(d, sph(x, y, z, 0, -0.092, 0.026, 0.006 + 0.007 * sexM), 0.016);                         // larynx
-    d = smin(d, sph(ax, y, z, 0.043 + 0.002 * F.cheek, 0.026, 0.052, 0.0185 + 0.003 * F.cheek), 0.022);   // cheekbone
+    d = smin(d, sph(ax, y, z, 0.0455 + 0.002 * F.cheek, 0.026, 0.051, 0.0185 + 0.003 * F.cheek), 0.022);   // cheekbone
     d = smin(d, sph(ax, y, z, 0.034, -0.012 - 0.008 * old, 0.05, 0.013 + 0.009 * Math.max(-0.6, fat) + 0.005 * old), 0.024); // cheek, jowl
     d = smin(d, cone(ax, y, z, 0.006, 0.0755, 0.083 - 0.003 * p.sex, 0.047, 0.0725, 0.068, 0.0125 + 0.0025 * F.brow - 0.002 * p.sex, 0.011 + 0.002 * F.brow), 0.014); // brow ridge
     d = smin(d, ell(x, y, z, 0, yM + 0.002, 0.066, 0.033, 0.03, 0.031), 0.02);                            // muzzle
@@ -92,8 +92,9 @@ function sculpt(p: BodyParams, ex: number, ey: number, ez: number, R: number, yM
     d = smin(d, ell(x, y, z, 0, yM - 0.0058 * lipT, zL - 0.0105, mw * 0.82, 0.0058 * lipT, 0.009), 0.005);
     d = smax(d, -sph(x, y, z, 0, yM + 0.0125, zL + 0.004, 0.0048), 0.006);                             // philtrum
     // ears
-    d = smin(d, ell(ax, y, z, 0.0765, 0.043, -0.006, 0.0055, 0.028, 0.0155), 0.008);
-    d = smax(d, -ell(ax, y, z, 0.0835, 0.041, -0.002, 0.0055, 0.014, 0.0075), 0.005);
+    { const ex2 = ax - 0.005 * ss(0.012, -0.03, z); // the ear stands off the skull toward its back edge
+      d = smin(d, ell(ex2, y, z, 0.0775, 0.04, -0.008, 0.0055, 0.029, 0.0155), 0.007);
+      d = smax(d, -ell(ex2, y, z, 0.084, 0.039, -0.004, 0.005, 0.015, 0.0075), 0.005); }
     return d;
   };
 }

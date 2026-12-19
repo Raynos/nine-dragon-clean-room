@@ -16,6 +16,8 @@ export interface Stage {
 export const RAMP = { x0: 6, x1: 9, z0: -2, z1: 6, rise: 2.2 };
 export const STAIRS = { x0: -9, x1: -6, z0: -2, n: 12, rise: 0.175, run: 0.3 };
 
+const LANDING = 9;
+
 export function ground(x: number, z: number): number {
   if (x >= RAMP.x0 && x <= RAMP.x1 && z >= RAMP.z0) {
     if (z <= RAMP.z1) return ((z - RAMP.z0) / (RAMP.z1 - RAMP.z0)) * RAMP.rise;
@@ -24,7 +26,7 @@ export function ground(x: number, z: number): number {
   if (x >= STAIRS.x0 && x <= STAIRS.x1 && z >= STAIRS.z0) {
     const i = Math.floor((z - STAIRS.z0) / STAIRS.run) + 1;
     if (i <= STAIRS.n) return i * STAIRS.rise;
-    if (z <= STAIRS.z0 + STAIRS.n * STAIRS.run + 3) return STAIRS.n * STAIRS.rise;
+    if (z <= STAIRS.z0 + STAIRS.n * STAIRS.run + LANDING) return STAIRS.n * STAIRS.rise;
   }
   return 0;
 }
@@ -51,6 +53,36 @@ function neon(scene: THREE.Scene, hex: number, power: number, x: number, y: numb
   mesh.position.set(x, y, z); mesh.rotation.y = ry;
   scene.add(mesh);
   return mesh;
+}
+
+/** Dressing for the proof scene: a wall beside the stairs, a rail, a gate on the landing, Old Yeung's stall and its lamp. */
+export function buildSet(scene: THREE.Scene) {
+  const stone = wetStone(0x2a2d31), wood = wetStone(0x3a2a1c), cloth = wetStone(0x4a1a16);
+  const box = (m: THREE.Material, x: number, y: number, z: number, w: number, h: number, d: number, rx = 0, rz = 0) => {
+    const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
+    b.position.set(x, y, z); b.rotation.set(rx, 0, rz); b.castShadow = b.receiveShadow = true; scene.add(b); return b;
+  };
+  const top = STAIRS.n * STAIRS.rise, zt = STAIRS.z0 + STAIRS.n * STAIRS.run, slope = Math.atan2(top, zt - STAIRS.z0);
+  // the wall the stairs run along, with pipes and a sign
+  box(stone, -9.6, 5, 1, 1.2, 10, 30);
+  for (const [y, r] of [[2.9, 0.05], [3.15, 0.035], [6.2, 0.07]]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 30, 8).rotateX(Math.PI / 2), wood); p.position.set(-8.95, y, 1); scene.add(p); }
+  scene.add(neon(scene, 0x19e6d2, 5, -8.98, 4.3, -0.6, 0.7, 2.6, Math.PI / 2), neon(scene, 0xff2a6d, 4, -8.98, 4.9, 5.2, 2.2, 0.6, Math.PI / 2));
+  // a rail on the open side
+  const rl = Math.hypot(top, zt - STAIRS.z0);
+  box(wood, -6.05, top / 2 + 0.95, (STAIRS.z0 + zt) / 2, 0.06, 0.06, rl, -slope);
+  for (let i = 0; i <= 4; i++) { const u = i / 4; box(wood, -6.05, u * top + 0.475, STAIRS.z0 + u * (zt - STAIRS.z0), 0.05, 0.95, 0.05); }
+  box(wood, -6.05, top + 0.95, zt + 4.5, 0.06, 0.06, 9); for (let i = 1; i <= 4; i++) box(wood, -6.05, top + 0.475, zt + i * 2.25, 0.05, 0.95, 0.05);
+  // a gate on the landing
+  box(stone, -8.6, top + 1.7, zt + 6.2, 0.5, 3.4, 0.5); box(stone, -6.4, top + 1.7, zt + 6.2, 0.5, 3.4, 0.5); box(wood, -7.5, top + 3.5, zt + 6.2, 3.4, 0.35, 0.7);
+  scene.add(neon(scene, 0xffb347, 4, -7.5, top + 4.15, zt + 6.0, 1.5, 0.5, Math.PI));
+  // the stall: a counter, a cabinet behind, an awning on posts, a lamp
+  box(wood, -4.7, 0.42, -3.1, 1.7, 0.84, 0.75); box(wood, -4.1, 0.9, -2.3, 0.6, 1.8, 0.7);
+  for (const [x, z] of [[-5.6, -3.7], [-3.7, -3.7], [-5.6, -2.3], [-3.7, -2.3]]) box(wood, x, 1.15, z, 0.06, 2.3, 0.06);
+  box(cloth, -4.65, 2.34, -3.05, 2.3, 0.05, 1.9, 0.16);
+  for (let i = 0; i < 4; i++) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.09, 14), wood); c.position.set(-4.5, 0.89 + i * 0.095, -3.1); c.castShadow = true; scene.add(c); }
+  const lampM = new THREE.MeshBasicNodeMaterial(); lampM.colorNode = color(0xffa24a).mul(6);
+  const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 10).scale(1, 1.25, 1), lampM); lamp.position.set(-5.5, 1.98, -3.75); scene.add(lamp);
+  const glow = new THREE.PointLight(0xffa050, 14, 9, 1.8); glow.position.set(-5.55, 1.9, -3.95); scene.add(glow);
 }
 
 export function buildStage(): Stage {
@@ -80,7 +112,7 @@ export function buildStage(): Stage {
     box((STAIRS.x0 + STAIRS.x1) / 2, h / 2, STAIRS.z0 + (i - 0.5) * STAIRS.run, STAIRS.x1 - STAIRS.x0, h, STAIRS.run);
   }
   const top = STAIRS.n * STAIRS.rise;
-  box((STAIRS.x0 + STAIRS.x1) / 2, top / 2, STAIRS.z0 + STAIRS.n * STAIRS.run + 1.5, STAIRS.x1 - STAIRS.x0, top, 3);
+  box((STAIRS.x0 + STAIRS.x1) / 2, top / 2, STAIRS.z0 + STAIRS.n * STAIRS.run + LANDING / 2, STAIRS.x1 - STAIRS.x0, top, LANDING);
   // walls that carry the signs
   const n0 = scene.children.length;
   box(0, 5, -14, 40, 10, 1); box(-16, 5, 2, 1, 10, 40); box(16, 5, 2, 1, 10, 40); box(0, 5, 18, 40, 10, 1);

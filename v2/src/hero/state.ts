@@ -32,8 +32,10 @@ export type HeroMode = 'move' | 'dodge' | 'zip' | 'vault' | 'glide' | 'dive' | '
  * - hookPull: the left arm hauls something toward the body (yanking a foe).
  * - draw, sheathe: the sword leaves or returns to the scabbard.
  * - hit: a flinch.
+ * - cough, halt, pointUp, beckon, pat, nod: acting, for scenes. A fist to the mouth; a palm held up; a hand
+ *   raised toward what is ahead and above; a come-on wave; a touch to the side; a nod.
  */
-export type HeroActionName = 'slash1' | 'slash2' | 'slash3' | 'hookFire' | 'hookPull' | 'draw' | 'sheathe' | 'hit';
+export type HeroActionName = 'slash1' | 'slash2' | 'slash3' | 'hookFire' | 'hookPull' | 'draw' | 'sheathe' | 'hit' | 'cough' | 'halt' | 'pointUp' | 'beckon' | 'pat' | 'nod';
 
 export interface HeroState {
   /** The feet, in the world. */

@@ -157,11 +157,13 @@ export function buildHand(g: Geo, B: Body, side: Side, mat: number = MAT.skin) {
   // palm rings: [y, halfWidth, back, palm, centreX]
   const pr = [[-0.014, 0.026, 0.0185, 0.0185, 0], [0.008, 0.029, 0.018, 0.019, 0.001], [0.034, 0.04, 0.0175, 0.022, 0.004],
     [0.062, 0.042, 0.015, 0.019, 0.001], [0.086, 0.0415, 0.0125, 0.015, -0.001], [0.099, 0.039, 0.0105, 0.0115, -0.001], [0.106, 0.031, 0.006, 0.006, -0.001]];
-  const tint = (o: number[], k = 1) => { o[0] = tone[0] * k; o[1] = tone[1] * k; o[2] = tone[2] * k; };
+  // the face is this tone under a painted map that darkens it by about a fifth; hands must sit with it
+  const tint = (o: number[], k = 1, red = 0) => { o[0] = tone[0] * 0.8 * k; o[1] = tone[1] * 0.8 * k * (1 - 0.14 * red); o[2] = tone[2] * 0.8 * k * (1 - 0.2 * red); };
   const rings: Ring[] = pr.map((r) => ({
     c: new Vector3(r[4] * sx, r[0], 0).multiplyScalar(hs).applyQuaternion(hq).add(hp), q: hq, rx: r[1] * hs, rz: r[2] * hs, rzb: r[3] * hs, n: 3.2, v: r[0] * hs,
   }));
-  g.tube(rings, nuP, { mat, skin: (_r, _i, _a, _p, o) => o.add(hb, 1), col: (_r, _i, _a, o) => tint(o), cap1: true, uScale: 1 });
+  // back of the hand darker with tendons and red knuckles, palm paler
+  g.tube(rings, nuP, { mat, skin: (_r, _i, _a, _p, o) => o.add(hb, 1), col: (r, _i, a, o) => { const back = ss(-0.2, 0.5, -Math.cos(a)), kn = Math.exp(-Math.pow((r.v! / hs - 0.092) / 0.012, 2)) * back, tendon = back * ss(0.03, 0.08, r.v! / hs) * Math.pow(Math.abs(Math.sin(a * 4.5)), 3); tint(o, lerp(1.12, 0.9, back) * (1 - 0.1 * tendon), 0.9 * kn + 0.2 * back); o[3] = 1 - 0.35 * tendon - 0.25 * kn; }, cap1: true, uScale: 1 });
   g.smooth(m0);
   for (let f = 0; f < 5; f++) {
     const mf = g.mark();
@@ -181,7 +183,7 @@ export function buildHand(g: Geo, B: Body, side: Side, mat: number = MAT.skin) {
     const fr: Ring[] = ts.map((t) => {
       const u = clamp(t / total, 0, 1);
       const tip = t > total - r0 * 1.2 ? Math.sqrt(Math.max(0.05, 1 - Math.pow((t - (total - r0 * 1.2)) / (r0 * 1.25), 2))) : 1;
-      const knob = 1 + 0.07 * (Math.exp(-Math.pow((t - L[0]) / (0.004 * hs), 2)) + Math.exp(-Math.pow((t - L[0] - L[1]) / (0.004 * hs), 2)));
+      const knob = 1 + 0.11 * (Math.exp(-Math.pow((t - L[0]) / (0.004 * hs), 2)) + Math.exp(-Math.pow((t - L[0] - L[1]) / (0.004 * hs), 2)));
       const r = r0 * lerp(1.04, 0.8, u) * tip * knob;
       return { c: base.clone().addScaledVector(dir, t), q, rx: r, rz: r * 0.9, v: t, s: t };
     });
@@ -196,7 +198,9 @@ export function buildHand(g: Geo, B: Body, side: Side, mat: number = MAT.skin) {
       col: (r, _i, a, o) => {
         // nail: a paler, glossier patch on the back of the last joint
         const nail = ss(total - L[2] * 0.62, total - L[2] * 0.5, r.s!) * ss(0.55, 0.8, Math.cos(a));
-        tint(o, 1 + 0.25 * nail); o[3] = 1 - 0.6 * nail;
+        const kn = (Math.exp(-Math.pow((r.s! - L[0]) / (0.005 * hs), 2)) + Math.exp(-Math.pow((r.s! - L[0] - L[1]) / (0.004 * hs), 2)) + Math.exp(-Math.pow(r.s! / (0.006 * hs), 2))) * ss(0.2, 0.8, Math.cos(a));
+        const crease = (Math.exp(-Math.pow((r.s! - L[0]) / (0.0022 * hs), 2)) + Math.exp(-Math.pow((r.s! - L[0] - L[1]) / (0.002 * hs), 2))) * ss(0.3, -0.5, Math.cos(a));
+        tint(o, (1 + 0.3 * nail) * (1 - 0.1 * kn) * (1 - 0.3 * crease) * lerp(1.1, 0.93, ss(-0.3, 0.4, Math.cos(a))), 0.8 * kn * (1 - nail) + 0.35 * nail); o[3] = 1 - 0.3 * nail - 0.3 * kn - 0.5 * crease;
       },
       cap1: true,
     });
