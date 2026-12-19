@@ -134,10 +134,10 @@ function rim(b: Build): void {
   b.mark({ kind: 'name-board', at: [53, y - 0.8, z1 + 0.1], yaw: 0, size: [3.6, 1.8, 0.2], id: 'the-rim' }, () => b.box('sign', [51.2, 54.8], [y - 0.8, y + 1], [z1 + 0.04, z1 + 0.16], { soft: true }));
   // a flower seller's pots under it, against the stair's wall
   b.box('wood', [x0 + 0.02, x0 + 0.5], [F, F + 0.5], [-50.2, -47]); for (const [x, z, k] of [[x0 + 1, -47.3, 1.2], [x0 + 1.1, -48.6, 1.5], [x0 + 1, -49.9, 1.1], [55.4, -50.3, 1.3], [61, -50.2, 1.4]] as const) b.pot(x, F, z, k);
-  // the way down to the tea, at its other end, under a frame that says so; to the Square the same frame says what is up here
+  // the way down to the tea, from its middle, under a frame that says so; to the Square the same frame says what is up here
   const [t0, t1] = TEA_STAIR.x; b.stair('z', TEA_STAIR.foot, z1, F, y, TEA_STAIR.x, { rails: 'both', railShade: 'mint', solid: F }); b.rail([t1, y, z1 - 0.06], [x1, y, z1 - 0.06], { shade: 'red' });
-  // (one post: its other end is in the kite house's wall, or a post there would stand between the Rim and the tea stall)
-  b.box('red', [t0 - 0.19, t0 - 0.01], [y, y + 3.9], [z1 - 0.24, z1 - 0.06]); b.box('red', [t0 - 0.4, 64], [y + 3.75, y + 3.95], [z1 - 0.28, z1 - 0.02], { soft: true });
+  // (in the middle of the Rim, not at its end: from where Siu Ling stands it is plainly one way, and nothing of it stands before the tea stall)
+  for (const x of [t0 - 0.1, t1 + 0.1]) b.box('red', [x - 0.09, x + 0.09], [y, y + 3.9], [z1 - 0.24, z1 - 0.06]); b.box('red', [t0 - 0.4, t1 + 0.4], [y + 3.75, y + 3.95], [z1 - 0.28, z1 - 0.02], { soft: true });
   b.mark({ kind: 'name-board', at: [(t0 + t1) / 2, y + 2.6, z1 - 0.2], yaw: Math.PI, size: [2.6, 1.1, 0.1], id: 'auntie-seven@stair' }, () => b.box('sign', [t0 + 0.1, t1 - 0.1], [y + 2.6, y + 3.7], [z1 - 0.24, z1 - 0.16], { soft: true }));
   b.mark({ kind: 'name-board', at: [(t0 + t1) / 2, y + 2.6, z1 - 0.1], yaw: 0, size: [2.6, 1.1, 0.1], id: 'the-rim@stair' }, () => b.box('sign', [t0 + 0.1, t1 - 0.1], [y + 2.6, y + 3.7], [z1 - 0.14, z1 - 0.06], { soft: true }));
   // and on the shop's blank end wall beside the red stair's foot, where one stands and wonders: this way up
