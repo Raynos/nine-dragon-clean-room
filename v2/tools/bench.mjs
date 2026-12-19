@@ -67,12 +67,20 @@ try {
   const label = (n) => { const c = n.callFrame; return `${c.functionName || '(anonymous)'} ${c.url.split('/').pop().replace(/-[\w-]{8}\.js/, '')}:${c.lineNumber + 1}`; };
   let t = profile.startTime;
   const self = new Map(), total = new Map();
+  // the five longest holds one by one, and the wait before play, each with its own list
+  const apart = [...bad].sort((x, y) => y[1] - x[1]).slice(0, 5).sort((x, y) => x[0] - y[0]).map(([s, g]) => ({ name: `held ${g.toFixed(0)} ms at ${((s - started) / 1000).toFixed(1)} s`, from: s, to: s + g, m: new Map() }));
+  apart.unshift({ name: 'before play', from: 0, to: started, m: new Map() });
   // the profiler's clock and the page's run at the same rate: line them up at the end of the run
   const endPage = b.gaps.at(-1)[0] + b.gaps.at(-1)[1], off = profile.endTime / 1000 - endPage;
-  let k = 0, all = 0;
+  let k = 0, all = 0, busy = 0;
   for (let i = 0; i < profile.samples.length; i++) {
     t += profile.timeDeltas[i];
     const ms = t / 1000 - off, d = profile.timeDeltas[i] / 1000;
+    for (const a of apart) if (ms >= a.from && ms < a.to) {
+      const seen = new Set();
+      for (let q = profile.samples[i]; q !== undefined; q = up.get(q)) { const l = label(nodes.get(q)); if (!seen.has(l)) { seen.add(l); a.m.set(l, (a.m.get(l) ?? 0) + d); } }
+    }
+    if (ms > started && nodes.get(profile.samples[i]).callFrame.functionName !== '(idle)') busy += d;
     while (k < bad.length && bad[k][0] + bad[k][1] < ms) k++;
     if (k >= bad.length || ms < bad[k][0]) continue;
     all += d;
@@ -87,9 +95,11 @@ try {
   console.log(`${url}\n${b.size}, processor slowed ${slow} times`);
   console.log(`playing after ${(started / 1000).toFixed(1)} s. Then ${play.length} frames in ${secs} s: middle ${pct(0.5)} ms, 95% under ${pct(0.95)}, 99% under ${pct(0.99)}, worst ${sorted.at(-1)?.toFixed(0)}`);
   console.log(`frames over 50 ms: ${bad.length}; over 100: ${bad.filter(([, g]) => g > 100).length}; time lost in them ${(bad.reduce((s, [, g]) => s + g, 0) / 1000).toFixed(1)} s`);
+  console.log(`our own work on the processor: ${(busy / secs / 10).toFixed(0)}% of the time`);
   console.log(`shader pipelines: ${b.pipes.length}, of them built during play ${late(b.pipes).length} (${late(b.pipes).filter((x) => x[1] === 'sync').length} holding the frame); modules during play ${late(b.mods).length}`);
   console.log(`the worst: ${[...bad].sort((x, y) => y[1] - x[1]).slice(0, 12).map(([s, g]) => `${((s - started) / 1000).toFixed(1)}s ${g.toFixed(0)}ms`).join(', ')}`);
   console.log(`errors: ${b.errors.length ? [...new Set(b.errors)].slice(0, 5).join(' | ') : 'none'}; dressing ${JSON.stringify(b.work)}; ${JSON.stringify(b.stats)}`);
   console.log(`\ninside the slow frames (${all.toFixed(0)} ms sampled), by function and all it calls:\n${top(total, 45)}\n\nby function alone:\n${top(self, 22)}`);
+  for (const a of apart) console.log(`\n${a.name}:\n${top(a.m, a.from ? 26 : 60)}`);
   if (out) writeFileSync(out, JSON.stringify({ started, play, pipes: b.pipes, mods: b.mods.length, long: b.long }));
 } finally { ws?.close(); chrome.kill(); await wait(400); rmSync(dir, { recursive: true, force: true }); }
