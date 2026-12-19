@@ -78,8 +78,10 @@ export function makeBody(rig: Rig, p: BodyParams, q: number): Body {
 
   const legR: [number, number][] = [[0, 0.089], [0.3, 0.083], [0.7, 0.064], [0.92, 0.056], [1, 0.054], [1.12, 0.05], [1.35, 0.056], [1.7, 0.041], [1.92, 0.036], [2, 0.037]];
   const armR: [number, number][] = [[0, 0.056], [0.25, 0.052], [0.55, 0.046], [0.9, 0.04], [1, 0.041], [1.2, 0.043], [1.6, 0.034], [1.9, 0.027], [2, 0.027]];
+  // somebody who lifts for a living: the upper arm and the forearm swell, the thigh a little (nobody under 0.75 has any of it)
+  const brawn = ss(0.75, 1, p.muscle), bulk = (kind: 'arm' | 'leg', t: number) => 1 + brawn * (kind === 'arm' ? 0.5 * Math.exp(-((t - 0.38) * (t - 0.38)) / 0.14) + 0.36 * Math.exp(-((t - 1.26) * (t - 1.26)) / 0.07) : 0.1 * Math.exp(-((t - 0.4) * (t - 0.4)) / 0.2));
   const limbRadius = (kind: 'arm' | 'leg', t: number) =>
-    spl(kind === 'arm' ? armR : legR, t) * s * (1 + (kind === 'arm' ? 0.16 : 0.18) * p.build * (t < 1.6 ? 1 : 0.5)) * (0.94 + 0.1 * p.muscle) * (1 - 0.1 * young - 0.08 * aged);
+    bulk(kind, t) * spl(kind === 'arm' ? armR : legR, t) * s * (1 + (kind === 'arm' ? 0.16 : 0.18) * p.build * (t < 1.6 ? 1 : 0.5)) * (0.94 + 0.1 * p.muscle) * (1 - 0.1 * young - 0.08 * aged);
 
   const limbRing = (kind: 'arm' | 'leg', side: Side, t: number, grow = 0): Ring => {
     const [a, b, e] = kind === 'arm' ? [id['arm' + side], id['fore' + side], id['hand' + side]] : [id['thigh' + side], id['shin' + side], id['foot' + side]];

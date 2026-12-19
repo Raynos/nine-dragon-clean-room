@@ -96,10 +96,11 @@ export class Solver {
   private id: Record<string, number>;
   private relHand: Record<Side, Quaternion>;
   private gripLocal: Record<Side, Quaternion> = { L: new Quaternion(), R: new Quaternion() };
+  private gripAt: Record<Side, Vector3> = { L: new Vector3(), R: new Vector3() };
   /** Elbow and knee bends of the last solve, radians (0 straight), for the tests. */
   readonly bend = { armL: 0, armR: 0, legL: 0, legR: 0 };
 
-  constructor(readonly rig: Rig, grips?: Record<string, { q: Quaternion }>) {
+  constructor(readonly rig: Rig, grips?: Record<string, { q: Quaternion; pos?: Vector3 }>) {
     const n = rig.names.length, id = (this.id = rig.id);
     this.localQ = rig.localQ.map((q) => q.clone());
     this.wq = Array.from({ length: n }, () => new Quaternion());
@@ -111,7 +112,7 @@ export class Solver {
     for (const s of SIDES) {
       const f = _d.set(0, 1, 0).applyQuaternion(rig.restQ[id['toe' + s]]);
       this.restYaw[s] = Math.atan2(f.x, f.z);
-      if (grips) this.gripLocal[s].copy(grips['grip' + s].q);
+      if (grips) { this.gripLocal[s].copy(grips['grip' + s].q); const at = grips['grip' + s].pos; if (at) this.gripAt[s].copy(at); }
     }
     const yaw = this.restYaw.L, d = P[id.toeL].clone().sub(P[id.footL]);
     this.ballOff.set(0, d.y, d.x * Math.sin(yaw) + d.z * Math.cos(yaw));
@@ -175,6 +176,13 @@ export class Solver {
     h.pos.copy(pos);
     frame(blade, edge, _q);
     h.rot.copy(_q).multiply(_q2.copy(this.gripLocal[s]).invert()); h.rotW = w;
+    return h;
+  }
+
+  /** As grip(), but it is the palm that is put at `pos`, not the wrist: for a hand laid on something another hand holds. */
+  hold(p: Pose, s: Side, pos: Vector3, blade: Vector3, edge: Vector3) {
+    const h = this.grip(p, s, pos, blade, edge);
+    h.pos.sub(_d.copy(this.gripAt[s]).applyQuaternion(h.rot));
     return h;
   }
 

@@ -1,0 +1,207 @@
+// The foes that are people: real bodies on the Courier's rig (hero/gang.ts) for the fight view, in place of its stand-ins.
+// They are made once, before play, with the street's own worker and the street's own shaders (town/shared.ts), then lent to
+// whoever of their kind is in the fight: so nothing is built while anybody plays, and a body near costs four draws (skin and
+// clothes and what it holds, the head, the lids' shade, the coat's skirt). A kind with no body here, or more of one kind
+// than there are bodies, is drawn as before. A body reads the fight and keeps nothing the fight does not know, but one
+// thing: somebody killed lies where he fell a little longer than the fight remembers him.
+import * as THREE from 'three/webgpu';
+import { color, smoothstep, uv } from 'three/tsl';
+import type { Vec } from '../core/hook';
+import { FOES } from '../foes/data';
+import type { Foe } from '../foes/foe';
+import { tellProgress } from '../foes/foe';
+import type { FacePose } from '../hero/anim/face';
+import { GANG, type GangKind, type GangRole } from '../hero/gang';
+import { create, type Hero } from '../hero/hero';
+import type { HeroActionName, HeroState } from '../hero/state';
+import { Shapes, Shared } from '../town/shared';
+import { headOf, type Made, type Order } from '../town/tailor';
+import { kitOf, tailoring } from '../town/tailoring';
+
+/** how many of each there are: the most that one yard of the first Districts has at once, and a friend who is called */
+const POOL: Record<'phone' | 'desktop', Record<GangKind, number>> = { phone: { cleaver_boy: 3, toll_shooter: 1 }, desktop: { cleaver_boy: 4, toll_shooter: 2 } };
+/** look/kit.ts's, by value: what a phone's wet ground does not mirror */
+const LAYER_SMALL = 1;
+/** farther off than these (m) a body moves on every second frame, and on every fourth */
+const HALF = 26, QUARTER = 50;
+/** somebody killed lies this long, then is gone in this (s) */
+const LIES = 3.2, GOES = 0.5;
+/** the glow of a blow that is coming (the fight view's WARN), and how a face takes each thing */
+const WARN = new THREE.Color(0xff5a1f);
+const FACES = {
+  wind: { browDown: 0.9, squint: 0.4, upper: 0.5, jaw: 0.2 }, blow: { browDown: 1, jaw: 0.7, wide: 0.6, upper: 0.6, lower: 0.5 }, spent: { browDown: 0.3, jaw: 0.3, funnel: 0.3 },
+  hurt: { shut: 0.8, browSad: 0.7, jaw: 0.5, wide: 0.5 }, down: { shut: 0.6, browSad: 0.6, jaw: 0.4 }, dead: { shut: 1, jaw: 0.35 }, fight: { browDown: 0.55, squint: 0.2 },
+} satisfies Record<string, FacePose>;
+/** which clip a blow is (hero/anim/clips.ts); what is not here is a chop, or from a gun's owner a swing of the gun */
+const CLIP: Record<string, HeroActionName> = { chop: 'chop', run_chop: 'chop', toll: 'aim', whip: 'club', shove: 'shove' };
+
+/** what the fight view tells a body each frame, besides the foe itself */
+export interface Shown { /** fight seconds */ now: number; /** 0..1: struck this long ago, fading */ flash: number; flashColor: THREE.Color; flashStrength: number; hero: Vec; eye: Vec; frame: number; seen: boolean }
+
+export class FoeBody {
+  readonly st: HeroState = { pos: { x: 0, y: 0, z: 0 }, facing: 0, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move' };
+  /** whose it is now; and, of somebody killed, how long he has lain */
+  foe: Foe | null = null;
+  lain = -1;
+  /** frames since it was handed over, and seconds since it last moved */
+  private age = 0; private due = 0;
+  private readonly shapes: Shapes | null;
+  private readonly look: Vec = { x: 0, y: 0, z: 0 };
+  private readonly aim: Vec = { x: 0, y: 0, z: 0 };
+
+  constructor(readonly kind: GangKind, readonly hero: Hero, readonly tall: number) {
+    this.shapes = hero.head?.geometry.morphAttributes.position ? new Shapes(hero.head) : null;
+    this.st.carry = kind === 'toll_shooter' ? 'long' : 'chopper';
+  }
+  give(f: Foe): void { this.foe = f; this.lain = -1; this.age = 0; this.due = 0; this.hero.group.scale.setScalar(f.rare ? 1.08 : 1); this.hero.lit.setRGB(0, 0, 0); }
+  free(): void { this.foe = null; this.lain = -1; this.hero.group.visible = false; }
+
+  /** once a frame, for a foe the fight still has */
+  show(f: Foe, dt: number, s: Shown): void {
+    const { st, hero } = this, act = f.act, lying = f.st === 'down' || f.st === 'fallen' || f.st === 'dead', busy = f.st === 'attack' || f.st === 'stagger';
+    const far = Math.hypot(f.pos.x - s.eye.x, f.pos.y - s.eye.y, f.pos.z - s.eye.z), every = !s.seen ? 8 : busy || lying || far < HALF ? 1 : far < QUARTER ? 2 : 4;
+    hero.group.visible = s.seen && this.age > 1;
+    // the light is the fight's, and is never a frame late
+    const tell = act && !act.tell.struck ? tellProgress(act.tell, s.now) : 0;
+    // (half of what a capsule is given: in daylight a body lit white all over is lost against pale ground)
+    if (s.flash > 0) hero.lit.copy(s.flashColor).multiplyScalar(s.flashStrength * 0.5); else hero.lit.copy(WARN).multiplyScalar(tell * tell * 0.55);
+    this.due += dt;
+    if (this.age++ > 1 && (s.frame + hero.group.id) % every) return;
+    Object.assign(st.pos, f.pos);
+    st.facing = f.facing;
+    // (a blow's step in is the clip's own; a body that is hit or lies does not walk)
+    const walks = !lying && !busy;
+    st.vel.x = walks ? f.vel.x : 0; st.vel.z = walks ? f.vel.z : 0; st.vel.y = f.grounded ? 0 : f.vel.y;
+    st.grounded = f.grounded || lying;
+    st.mode = lying ? 'down' : 'move';
+    st.down = lying ? { t: f.stT, up: f.st === 'down' ? FOES.down - 0.55 : f.st === 'fallen' ? FOES.risesAfter - 0.55 : undefined } : null;
+    st.armed = f.awake && !lying;
+    st.lookAt = f.awake && !lying ? Object.assign(this.look, { x: s.hero.x, y: s.hero.y + 1.5, z: s.hero.z }) : null;
+    st.action = null; st.hookTarget = null;
+    let face: FacePose | null = f.awake ? FACES.fight : null;
+    if (lying) face = f.st === 'dead' ? FACES.dead : FACES.down;
+    else if (f.st === 'stagger') { st.action = { name: 'stagger', t: Math.min(0.999, f.stT / FOES.stagger) }; face = FACES.hurt; }
+    else if (act) {
+      const a = act.a, name = CLIP[a.id] ?? (a.strike === 'shot' ? 'aim' : this.kind === 'toll_shooter' ? 'club' : 'chop');
+      // (the clip's clock: hero/state.ts)
+      st.action = { name, t: !act.tell.struck ? tell : act.t < 0.25 ? 1 + Math.max(0, act.t) : 1.25 + Math.min(0.999, (act.t - 0.25) / Math.max(0.1, a.recover - 0.15)) * 0.75 };
+      const to = act.tell.to;
+      st.hookTarget = to ? Object.assign(this.aim, to) : Object.assign(this.aim, { x: s.hero.x, y: s.hero.y + 1.2, z: s.hero.z });
+      face = !act.tell.struck ? FACES.wind : act.t < 0.3 ? FACES.blow : FACES.spent;
+    }
+    st.face = face;
+    hero.update(Math.min(0.1, this.due), st);
+    if (far < 16) this.shapes?.apply();
+    this.due = 0;
+  }
+  /** once a frame, for somebody killed whom the fight has let go; false when he is gone */
+  lie(dt: number): boolean {
+    const { st, hero } = this;
+    this.lain += dt;
+    if (this.lain > LIES + GOES) return false;
+    st.mode = 'down'; st.down = { t: 1.2 + this.lain }; st.action = null; st.face = FACES.dead; st.armed = false; st.lookAt = null; st.vel.x = st.vel.y = st.vel.z = 0;
+    hero.lit.setRGB(0, 0, 0);
+    hero.group.scale.setScalar(Math.max(0.01, Math.min(1, (LIES + GOES - this.lain) / GOES)));
+    hero.update(dt, st);
+    return true;
+  }
+}
+
+export class FoeBodies {
+  /** all of them are made, and have been drawn once: nothing of theirs is left to build */
+  there = false;
+  /** ms the slowest of them held a frame while it was put together */
+  slowest = 0;
+  private readonly all: FoeBody[] = [];
+  private readonly lent = new Map<Foe, FoeBody>();
+  private readonly shade: THREE.InstancedMesh;
+  private readonly m = new THREE.Matrix4();
+  private readonly frustum = new THREE.Frustum();
+  private readonly ball = new THREE.Sphere();
+  private readonly s: Shown = { now: 0, flash: 0, flashColor: new THREE.Color(1, 1, 1), flashStrength: 0.9, hero: { x: 0, y: 0, z: 0 }, eye: { x: 0, y: 0, z: 0 }, frame: 0, seen: true };
+  readonly ready: Promise<void>;
+
+  /** `shared`: the street's shaders, if there is a street: then a foe's body needs none of its own */
+  constructor(private readonly scene: THREE.Scene, private readonly camera: THREE.Camera, private readonly tier: 'phone' | 'desktop', private readonly shared: Shared = new Shared()) {
+    // a soft shade under each, as the street's people have: a phone gives them no other shadow
+    const soft = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+    soft.colorNode = color(0x2a2a33); soft.opacityNode = smoothstep(1, 0.2, uv().sub(0.5).length().mul(2)).mul(0.5);
+    const most = Object.values(POOL[tier]).reduce((a, b) => a + b, 0);
+    this.shade = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.3, 1.3).rotateX(-Math.PI / 2).translate(0, 0.03, 0), soft, most);
+    this.shade.count = 0; this.shade.frustumCulled = false; this.shade.name = 'foe shade';
+    if (tier === 'phone') this.shade.layers.set(LAYER_SMALL);
+    scene.add(this.shade);
+    this.ready = this.make();
+  }
+
+  /** Asks the street's worker for their heads and faces, then puts each together in a frame of its own. */
+  private async make(): Promise<void> {
+    const t = tailoring(), jobs: Promise<void>[] = [];
+    let turn: Promise<void> = Promise.resolve();
+    for (const kind of Object.keys(GANG) as GangKind[]) for (let i = 0; i < POOL[this.tier][kind]; i++) {
+      const role: GangRole = GANG[kind][i % GANG[kind].length], o: Order = { key: `foe ${kind} ${i}`, seed: role.seed, tier: kitOf(this.tier), params: role.params as Order['params'], outfit: role.outfit };
+      const made = t.make(o);
+      jobs.push((turn = turn.then(async () => {
+        const m = await made;
+        await new Promise<void>((go) => setTimeout(go));
+        const b = this.build(kind, role, o, m);
+        // drawn a few times where nobody sees it (under the ground: nothing of a body is culled), so that its buffers are there
+        await new Promise<void>((go) => { let n = 3; const f = (): void => { if (n-- > 0) requestAnimationFrame(f); else go(); }; f(); });
+        b.hero.group.visible = false; b.hero.group.position.y = 0;
+        this.all.push(b);
+      })));
+    }
+    await Promise.all(jobs);
+    this.there = true;
+  }
+  private build(kind: GangKind, role: GangRole, o: Order, m: Made): FoeBody {
+    const from = performance.now(), face = new THREE.Texture(m.face as unknown as HTMLImageElement);
+    face.colorSpace = THREE.SRGBColorSpace; face.anisotropy = 4; face.generateMipmaps = true; face.needsUpdate = !!m.face;
+    const hero = create(role.params, role.seed, o.tier, { outfit: role.outfit, face, head: headOf(m), oneBody: true });
+    this.shared.dress(hero, face);
+    const b = new FoeBody(kind, hero, hero.rig.m.H + hero.rig.m.sole);
+    hero.group.traverse((x) => { if (this.tier === 'phone') { x.castShadow = false; x.layers.set(LAYER_SMALL); } });
+    hero.group.position.y = -400; hero.group.visible = true;
+    b.hero.update(1 / 60, b.st);
+    this.scene.add(hero.group);
+    this.slowest = Math.max(this.slowest, performance.now() - from);
+    return b;
+  }
+
+  /** a body for this foe, if its kind has bodies and one is free; a dead man gives his up to the living */
+  take(f: Foe): FoeBody | null {
+    const had = this.lent.get(f);
+    if (had) return had;
+    const mine = this.all.filter((b) => b.kind === f.kind.id);
+    const b = mine.find((x) => !x.foe) ?? mine.filter((x) => x.lain >= 0).sort((x, y) => y.lain - x.lain)[0];
+    if (!b) return null;
+    if (b.foe) this.lent.delete(b.foe);
+    b.give(f); this.lent.set(f, b);
+    return b;
+  }
+  /** the fight has let this foe go */
+  release(f: Foe): void {
+    const b = this.lent.get(f);
+    if (!b) return;
+    if (f.st === 'dead') b.lain = 0; else { b.free(); this.lent.delete(f); }
+  }
+
+  /** before the foes are drawn: where the lens and the hero are */
+  begin(now: number, hero: Vec, eye: Vec): Shown {
+    const s = this.s;
+    s.now = now; s.frame++; Object.assign(s.hero, hero); Object.assign(s.eye, eye);
+    this.frustum.setFromProjectionMatrix(this.m.multiplyMatrices(this.camera.projectionMatrix, this.camera.matrixWorldInverse), this.camera.coordinateSystem);
+    return s;
+  }
+  inSight(p: Vec): boolean { return this.frustum.intersectsSphere((this.ball.center.set(p.x, p.y + 0.9, p.z), (this.ball.radius = 2.2), this.ball)); }
+  /** after them: the dead, the shades, and whoever has just been made */
+  end(dt: number): void {
+    for (const [f, b] of this.lent) if (b.lain >= 0 && !b.lie(dt)) { b.free(); this.lent.delete(f); }
+    let n = 0;
+    for (const b of this.lent.values()) {
+      const g = b.hero.group;
+      if (g.visible) this.shade.setMatrixAt(n++, this.m.makeScale(g.scale.x, 1, g.scale.x).setPosition(b.st.pos.x, b.st.pos.y, b.st.pos.z));
+    }
+    this.shade.count = n; this.shade.instanceMatrix.needsUpdate = true;
+  }
+}

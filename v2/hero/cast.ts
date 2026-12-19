@@ -2,6 +2,7 @@
 import type { BodyParams, FaceParams } from '../src/hero/params';
 import { COURIER } from '../src/hero/params';
 import { COURIER_OUTFIT, type Outfit } from '../src/hero/garments';
+import { GANG } from '../src/hero/gang';
 
 export interface Role { params: Partial<Omit<BodyParams, 'face'>> & { face?: Partial<FaceParams> }; seed: number; outfit: Outfit }
 
@@ -28,4 +29,8 @@ const girl: Role = {
     hood: [0.36, 0.24, 0.035],
   },
 };
-export const CAST: Record<string, Role> = { courier: { params: COURIER, seed: 1, outfit: COURIER_OUTFIT }, grandpa, girl };
+export const CAST: Record<string, Role> = {
+  courier: { params: COURIER, seed: 1, outfit: COURIER_OUTFIT }, grandpa, girl,
+  // the Golden Carp Boys (src/hero/gang.ts): cleaver, cleaver2 .. and shooter, shooter2
+  ...Object.fromEntries(GANG.cleaver_boy.map((r, i) => [`cleaver${i ? i + 1 : ''}`, r])), ...Object.fromEntries(GANG.toll_shooter.map((r, i) => [`shooter${i ? i + 1 : ''}`, r])),
+};

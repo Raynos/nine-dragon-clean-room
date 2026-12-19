@@ -4,8 +4,8 @@
 import { Quaternion, Vector3 } from 'three/webgpu';
 import type { Rig } from '../hero/skeleton';
 
-export type Job = 'sit' | 'carry' | 'cook' | 'sell' | 'watch' | 'drum' | 'parcel' | 'lean';
-export const JOBS: readonly Job[] = ['sit', 'carry', 'cook', 'sell', 'watch', 'drum', 'parcel', 'lean'];
+export type Job = 'sit' | 'carry' | 'cook' | 'sell' | 'watch' | 'drum' | 'parcel' | 'lean' | 'kite';
+export const JOBS: readonly Job[] = ['sit', 'carry', 'cook', 'sell', 'watch', 'drum', 'parcel', 'lean', 'kite'];
 /** s */
 export const LOOP = 2;
 
@@ -70,6 +70,8 @@ export function work(d: Doll, job: Job, t: number): void {
     case 'watch': { const c = 0.14 * Math.abs(s(w * 3)); for (const side of ['L', 'R'] as const) d.arm(side, [0.18, -0.8, 0.42], [-0.42 + c * 2, 0.42, 0.8]); return; }
     case 'drum': for (const [side, k] of [['L', 0], ['R', Math.PI]] as const) { const h = Math.max(0, s(w * 4 + k)); d.arm(side, [0.3, -0.75 + 0.35 * h, 0.5], [-0.12, -0.15 + 0.85 * h, 1]); } return;
     case 'parcel': d.arm('L', [0.1, -0.75, 0.5], [-0.45, 0.05, 0.9]); d.arm('R', [0.1, -0.75, 0.5], [-0.45, 0.1, 0.9]); return;
+    // a cord in both hands, and a pull on it now and then
+    case 'kite': { const p = Math.max(0, s(w)) ** 3; d.arm('L', [0.12, -0.7, 0.6], [-0.2, 0.55, 0.8]); d.arm('R', [0.2, -0.45 - 0.35 * p, 0.7 - 0.5 * p], [-0.12, 0.75, 0.65]); return; }
     // on a rail, looking down at it all
     case 'lean': for (const side of ['L', 'R'] as const) d.arm(side, [0.22, -0.72, 0.62], [-0.55, -0.08 + 0.03 * s(w), 0.8]); return;
   }

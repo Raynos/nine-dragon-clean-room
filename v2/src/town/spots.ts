@@ -49,4 +49,9 @@ export interface LifeWay {
   people: number;
 }
 
-export interface PlaceLife { place: string; spots: readonly LifeSpot[]; ways: readonly LifeWay[] }
+/** A kite on its cord: from the hand that holds it (the street puts somebody there, so there must be floor 1.3 m under it), to where it stands in the wind. It wanders 3 m about that */
+export interface Kite { id: string; kind: 'swallow' | 'blue swallow' | 'dragon' | 'goldfish' | 'diamond'; hand: At; up: At; who?: SpotWho }
+/** Pigeons on open, level floor, so far about its middle (m). They go up when somebody runs at them. Keep it off everybody's spot and 9 m clear above */
+export interface Flock { id: string; at: At; wide: number; many: number }
+
+export interface PlaceLife { place: string; spots: readonly LifeSpot[]; ways: readonly LifeWay[]; kites?: readonly Kite[]; birds?: readonly Flock[] }

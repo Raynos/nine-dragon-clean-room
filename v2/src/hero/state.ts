@@ -20,8 +20,9 @@ export interface Vec3Like { x: number; y: number; z: number }
  * - stun:   the hard landing; the body crouches and gets up over the stun time.
  * - climb:  hand over hand up a wall straight ahead; holds are every 0.45 m of `pos.y`.
  * - ladder: on rungs every 0.3 m of `pos.y`, straight ahead.
+ * - down:   knocked off the feet, onto the back, away from where it faces. `down` says since when, and when it gets up.
  */
-export type HeroMode = 'move' | 'dodge' | 'zip' | 'vault' | 'glide' | 'dive' | 'stun' | 'climb' | 'ladder';
+export type HeroMode = 'move' | 'dodge' | 'zip' | 'vault' | 'glide' | 'dive' | 'stun' | 'climb' | 'ladder' | 'down';
 
 /**
  * A one-shot move played over the body's mode. `t` is seconds since it began; the controller owns the
@@ -37,7 +38,15 @@ export type HeroMode = 'move' | 'dodge' | 'zip' | 'vault' | 'glide' | 'dive' | '
  */
 export type HeroActionName = 'slash1' | 'slash2' | 'slash3' | 'hookFire' | 'hookPull' | 'draw' | 'sheathe' | 'hit' | 'cough' | 'halt' | 'pointUp' | 'beckon' | 'pat' | 'nod'
   /* what a listener does: shift the weight, tilt the head, wring the hands, sigh, shrug, come up on the toes, rest a hand on the hilt, lean in */
-  | 'shift' | 'tilt' | 'wring' | 'sigh' | 'shrug' | 'bounce' | 'hilt' | 'lean';
+  | 'shift' | 'tilt' | 'wring' | 'sigh' | 'shrug' | 'bounce' | 'hilt' | 'lean'
+  /*
+   * A foe's blows. Their clocks are not seconds: 0 to 1 is the wind-up, however long the foe takes over it (the telegraph's
+   * progress), 1 to 1.25 the blow itself in seconds, and from there to 2 the rest after it, however long that is.
+   * chop: a chopper raised high over the right shoulder, then down. aim: a long gun brought to the shoulder and fired along
+   * `hookTarget`. club: the long gun swung flat, from the right. shove: both hands, from the chest. stagger: knocked back,
+   * 0 to 1 over the whole of it.
+   */
+  | 'chop' | 'aim' | 'club' | 'shove' | 'stagger';
 
 export interface HeroState {
   /** The feet, in the world. */
@@ -57,6 +66,13 @@ export interface HeroState {
   action?: { name: HeroActionName; t: number } | null;
   /** True to carry the sword in the right hand; false to leave it in the scabbard. */
   armed?: boolean;
+  /**
+   * What the right hand has in it for good, and so how it is carried: 'chopper' low at the side, up and ready when `armed`;
+   * 'long' a long gun across the body in both hands, lower and forward when `armed`. Omit for the Courier's sword.
+   */
+  carry?: 'chopper' | 'long';
+  /** With mode 'down': seconds since it fell; `up`, the second at which it starts to get up again (omit: it stays down). */
+  down?: { t: number; up?: number } | null;
   /** Wind at the body, world metres a second. */
   wind?: Vec3Like | null;
   /** 0..1 how hot the vibro-edge glows. */
