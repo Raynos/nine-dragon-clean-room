@@ -76,6 +76,10 @@ driver.set((q.get('anim') as Scenario) ?? 'idle');
 // something to sit on, for the seated scenarios
 const seatBox = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.46, 0.4), new THREE.MeshStandardNodeMaterial({ color: 0x5a4632, roughness: 0.85 }));
 seatBox.position.set(0, 0.23, -0.06); seatBox.visible = false; seatBox.castShadow = seatBox.receiveShadow = true; scene.add(seatBox);
+// somebody to fight: `vs=<cast key>` stands 1.25 m in front, face to face, and plays `vsanim`
+const VS = 1.25, vsRole = q.get('vs') ? CAST[q.get('vs')!] : null;
+const foe: Hero | null = vsRole ? create(vsRole.params, vsRole.seed, tier, { outfit: structuredClone(vsRole.outfit) }) : null, foeDriver = new Driver();
+if (foe) { scene.add(foe.group); foe.ground = (x, z) => ground(x, z); foeDriver.carry = 'blade'; foeDriver.set((q.get('vsanim') as Scenario) ?? 'foe'); }
 const crowd = makeCrowd(scene, tier.endsWith('Phone') ? 'npcPhone' : 'npc');
 
 /** Advance the world by dt, in the fixed steps the game uses. */
@@ -85,6 +89,7 @@ function sim(dt: number) {
   driver.step(dt);
   hero.neon.value = driver.flare; hero.fade(driver.gone);
   hero.update(dt, driver.st);
+  if (foe) { foeDriver.step(dt); const f = foeDriver.st; foe.update(dt, { ...f, pos: { x: -f.pos.x, y: f.pos.y, z: VS - f.pos.z }, vel: { x: -f.vel.x, y: f.vel.y, z: -f.vel.z }, facing: f.facing + Math.PI }); }
   crowd.update(dt);
   // the key light and its shadow follow the figure, as the game's will
   const p = hero.group.position, L = stage.lights;
@@ -283,7 +288,7 @@ const api = {
   end() { paused = false; canvas.style.width = canvas.style.height = ''; resize(); },
   /** The fixed cameras on the idle stance. */
   async stills(tag: string, views = ['front', 'back', 'left', 'right', 'threeq', 'backq', 'top', 'face', 'bust', 'gear', 'followWide', 'followTall'], scenario: Scenario = 'idle', warm = 3) {
-    driver.set(scenario); advance(warm); setOrigin(true);
+    driver.set(scenario); if (foe) foeDriver.set((q.get('vsanim') as Scenario) ?? 'foe'); advance(warm); setOrigin(true);
     for (const v of views) {
       // close on the face the eyes and head find the lens
       const close = v.startsWith('face') || v === 'bust', c = VIEWS[v].pos;
@@ -298,7 +303,7 @@ const api = {
   /** One movement as a row of frames, the camera travelling with the body. */
   async strip(tag: string, scenario: Scenario, view = 'side', n = 10, every = 4, warm = 1.5, name = scenario as string) {
     const v = VIEWS[view];
-    driver.set(scenario); advance(warm); setOrigin(true);
+    driver.set(scenario); if (foe) foeDriver.set((q.get('vsanim') as Scenario) ?? 'foe'); advance(warm); setOrigin(true);
     size(v.w, v.h);
     const sheet = new OffscreenCanvas(v.w * Math.min(n, 5), v.h * Math.ceil(n / 5));
     for (let i = 0; i < n; i++) {
@@ -404,7 +409,8 @@ if (job) {
     ['sweep', 'frontq', 10, 8, 0.02], ['thrust', 'frontq', 10, 8, 0.02], ['thrust', 'side', 10, 8, 0.02], ['plunge', 'frontq', 10, 10, 0.02],
     // the Painted Faces' (who=pdart, psmoker, redmask)
     ['cast', 'frontq', 10, 8, 0.02], ['cleave', 'frontq', 10, 8, 0.02], ['claw', 'frontq', 10, 8, 0.02, 'claw'], ['claw', 'side', 10, 8, 0.02, 'claw-side'], ['hop', 'side', 10, 4, 0.02, 'hop'], ['halt', 'frontq', 10, 8, 0.02], ['shove', 'frontq', 10, 8, 0.02],
-    ['stagger', 'frontq', 10, 4, 0.02], ['down', 'side', 10, 12, 0.5], ['dead', 'frontq', 10, 8, 0.45], ['gone', 'frontq', 10, 15, 2.2], ['defeat', 'frontq', 20, 15, 0.35], ['defeat', 'side', 20, 15, 0.35, 'defeat-side'],
+    ['stagger', 'frontq', 10, 4, 0.02], ['down', 'side', 10, 12, 0.5], ['dead', 'frontq', 10, 8, 0.45], ['gone', 'frontq', 10, 15, 2.2], ['struck', 'frontq', 12, 54, 0.085], ['struck', 'side', 12, 54, 0.085, 'struck-side'], ['struck', 'frontq', 12, 2, 0.001, 'struck-run'], ['fallfront', 'side', 10, 12, 0.3], ['fallleft', 'frontq', 10, 12, 0.3], ['fallright', 'frontq', 10, 12, 0.3], ['fallknee', 'frontq', 10, 16, 0.3], ['broken', 'frontq', 10, 20, 0.05],
+    ['parry', 'frontq', 12, 3, 0.001], ['parry', 'side', 12, 3, 0.001, 'parry-side'], ['finish1', 'side', 15, 6, 0.36], ['finish2', 'side', 15, 6, 0.36], ['finish1', 'frontq', 15, 6, 0.36, 'finish1-front'], ['finish2', 'frontq', 15, 6, 0.36, 'finish2-front'], ['thrown', 'side', 15, 8, 0.02], ['thrown', 'side', 15, 8, 3.62, 'thrown-back'], ['defeat', 'frontq', 20, 15, 0.35], ['defeat', 'side', 20, 15, 0.35, 'defeat-side'],
     // weight (pass only=startstop,jump,hardland and so on): a stop and a start frame by frame, a landing
     ['startstop', 'side', 10, 3, 1.42, 'stop'], ['startstop', 'backq', 10, 3, 1.42, 'stop-backq'], ['startstop', 'side', 10, 3, 2.95, 'start'], ['cut', 'behind', 20, 3, 1.15, 'cut'], ['cut', 'side', 20, 3, 1.15, 'cut-side'], ['cut', 'behind', 20, 3, 2.25, 'about'], ['cut', 'side', 20, 3, 2.25, 'about-side'],
     // a townsperson's (pass only=sitdown,cower)

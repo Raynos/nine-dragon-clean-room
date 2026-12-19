@@ -1003,3 +1003,78 @@ What still looks wrong:
   as the cloth solver leaves it, and lies through the floor's plane
   at the hem for a moment.
 - Nothing is dropped: the sword stays in his hand on the ground.
+
+## Loop round 10, part 5: what a fight asks of a body (2026-12-19)
+
+The new story is a serious one with more fighting (docs/v2/DEAD-DROP.md),
+and the first fresh review gave combat animation 5. This part is the
+bodies' half of "hits with weight"; the fight's half is a8b16f42's.
+All of it is on the stand: nothing here is wired into the game yet,
+because the fight's own files are being rewritten at the same time.
+
+Pictures in r10/, all from the viewer: side-struck (a blow from each
+of four sides, to the body, the head and the legs, at its furthest;
+bottom row: every 1/30 s from the blow), side-thrown, side-falls (onto
+the face, the left, the right, and by the knee), side-broken,
+side-parry (parry and counter, every 1/20 s), side-finish (two
+finishers with somebody to do them to, from the side and the front).
+
+New, in v2/src/hero:
+
+- Struck (HeroState `blow`: from, t, power, high). The hips go with
+  the blow, spine and chest over them, the head stays behind for a
+  moment and follows. From the side it leans and turns him; to the
+  legs it takes them from under him; to the head it is mostly neck.
+  At its furthest 0.034 s after the blow: the second frame. It lies
+  on top of anything, a blow of his own too.
+- Thrown (mode 'down', not grounded): forward, chest first with the
+  limbs trailing; backward, folded round the blow. `down.turn` turns
+  him head over heels for a rail.
+- Four ways down (`down.way`): onto the back (as before), onto the
+  face with it turned aside, onto either side, and by the knee. He
+  gets up from each.
+- Broken: the guard thrown wide for a quarter of a second, then bent
+  over with the arms hanging clear of the chest, swaying. A clip on a
+  0 to 1 clock, so it lasts as long as the fight says.
+- Parry: the blade across in front of the face from the right hand up
+  to the left, the left palm behind its flat. Up in 0.05 s. Counter:
+  out of the parry without a frame between, flat across, lands at
+  0.13 s.
+- Two finishers, each with the clip of whoever it is done to on the
+  same clock, 1.25 m apart: run through, held and wrenched out, and he
+  goes to his knees; cut down with both hands to one knee, and he is
+  turned half round and sinks onto his side.
+
+Cost: nothing new is loaded or drawn. The struck layer is some forty
+multiplications a body a frame, only while a blow is fresh.
+
+Tests: tests/hero/fight.test.ts (the chest moves 4 cm or more away
+from a blow within two frames, from each of four sides; each fall
+lies its own way and he gets up from it; thrown flies head first the
+way it goes; the parry's hand has moved 20 cm in three frames).
+
+Scores for this alone (the stand, not the game): animation and acting
+7 for the falls and the parry, 6 for the finishers, 6 for the flinch.
+
+What still looks wrong:
+
+- The flinch is small: at 8 m on a phone a body blow is a lean of a
+  hand's width. The head blow reads best. Not seen in the game.
+- Thrown, he flies in one held shape with the limbs beating a little:
+  no turning over in the air unless the fight gives `turn`. The
+  landings (forward onto the face, backward onto the back) were seen
+  every 0.13 s only.
+- Onto the face, the hips stand a little proud of the floor and the
+  weapon lies under him through it.
+- Broken reads as dazed more than as open: the arms hang, they are
+  not held wide. From 8 m the bowed head is what tells it.
+- The run-through: the blade comes out behind him at the height of a
+  hip, and the two bodies are 1.25 m apart by rule, so with a taller
+  or shorter foe it will miss the belly. Nothing marks the wound: no
+  gore by order, but also no cut cloth, no light.
+- The cut-down's blow itself is between two pictures: it is there for
+  one frame at 60. The counter the same.
+- Finishers leave the hero's feet where they were: he lunges from the
+  hips, he does not step in.
+- The counter ends with the arm far out to his right, open, for a
+  quarter of a second.

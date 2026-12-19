@@ -47,7 +47,17 @@ export type HeroMode = 'move' | 'dodge' | 'zip' | 'vault' | 'glide' | 'dive' | '
  * - cough, halt, pointUp, beckon, pat, nod: acting, for scenes. A fist to the mouth; a palm held up; a hand
  *   raised toward what is ahead and above; a come-on wave; a touch to the side; a nod.
  */
-export type HeroActionName = 'slash1' | 'slash2' | 'slash3' | 'hookFire' | 'hookPull' | 'draw' | 'sheathe' | 'hit' | 'cough' | 'halt' | 'pointUp' | 'beckon' | 'pat' | 'nod'
+/** How somebody goes down: onto the back, onto the face, onto the left or right side, or to a knee first and then over. */
+export type FallWay = 'back' | 'front' | 'left' | 'right' | 'knee';
+export type HeroActionName = 'slash1' | 'slash2' | 'slash3'
+  /*
+   * A fight's set pieces, in seconds. parry: the blade snapped across in front of the face, the flat of the free hand behind
+   * it; there in two frames. counter: from the parry, flat across from left to right. finish1: run through, held, and
+   * wrenched out; finish2: both hands, down from over the right shoulder to one knee. finished1, finished2: whoever that is
+   * done to, on the same clock, standing 1.25 m off and face to face; the fall comes after (`down.way`: 'knee', 'right').
+   * broken: the guard knocked wide open, then reeling with the head down; 0 to 1 over the whole of it, like `stagger`.
+   */
+  | 'parry' | 'counter' | 'finish1' | 'finish2' | 'finished1' | 'finished2' | 'broken' | 'hookFire' | 'hookPull' | 'draw' | 'sheathe' | 'hit' | 'cough' | 'halt' | 'pointUp' | 'beckon' | 'pat' | 'nod'
   /* what a listener does: shift the weight, tilt the head, wring the hands, sigh, shrug, come up on the toes, rest a hand on the hilt, lean in */
   | 'shift' | 'tilt' | 'wring' | 'sigh' | 'shrug' | 'bounce' | 'hilt' | 'lean'
   /*
@@ -99,10 +109,18 @@ export interface HeroState {
   carry?: 'chopper' | 'long' | 'kettle' | 'paddle' | 'fists' | 'blade' | 'lantern' | 'claws';
   /**
    * With mode 'down': seconds since it fell; `up`, the second at which it starts to get up again (omit: it stays down).
+   * Not `grounded`: it is thrown, and tumbles the way it flies until it lands; `turn` (rad) is how far it has gone head over
+   * heels by now (going over a rail). `way`: how it falls and lies ('knee' is `knee`); omit: onto the back.
    * `knee`: beaten, and not thrown: down on a knee first, held up by what is in the hand, and then over onto the side,
    * propped on a forearm with the head hanging. Getting up goes back the same way.
    */
-  down?: { t: number; up?: number; knee?: boolean } | null;
+  down?: { t: number; up?: number; knee?: boolean; way?: FallWay; turn?: number } | null;
+  /**
+   * Struck: `from`, the way the blow came from (rad, as `facing`: atan2 of the striker's x and z from here), `t` seconds
+   * since, `power` 0 to 1 (omit: 1), `high` where it landed, -1 the legs, 0 the body, 1 the head (omit: the body). The body
+   * goes with the blow, away from where it came from, and comes back: it lies on top of whatever else it is doing.
+   */
+  blow?: { from: number; t: number; power?: number; high?: number } | null;
   /** Wind at the body, world metres a second. */
   wind?: Vec3Like | null;
   /** 0..1 how hot the vibro-edge glows. */

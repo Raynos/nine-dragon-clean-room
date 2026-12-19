@@ -6,7 +6,7 @@ import { Quaternion, Vector3 } from 'three/webgpu';
 import { Pose, Solver } from './pose';
 import { ACTIONS, applyAction, type ActionCtx } from './clips';
 import { Face } from './face';
-import type { GroundProbe, HeroState } from '../state';
+import type { FallWay, GroundProbe, HeroState } from '../state';
 import type { Rig, Side } from '../skeleton';
 import { clamp, lerp, rng, ss, type Rng } from '../rng';
 
@@ -86,6 +86,12 @@ export const STARE = {
  * his side. Getting up, from the second he is told to: back on the knee from `rise[0]` to `rise[1]`, on his feet by `rise[2]`.
  */
 export const KNEE = { knee: 0.34, over: [1.15, 1.75], rise: [0, 0.5, 1.15] } as const;
+/**
+ * Struck (Animator.struck): the body is at its furthest `peak` s after the blow and back in `dur`. How far, for a blow of
+ * full power: the hips (m), the spine and chest (rad) with it, the head against it first; `side`: the lean and the twist of
+ * one from the side; `low`: how far the hips drop when it is the legs that are hit.
+ */
+export const BLOW = { peak: 0.034, dur: 0.62, hips: 0.09, spine: 0.2, chest: 0.34, head: 0.42, side: [0.3, 0.26], low: 0.13 } as const;
 const TRUNK_ONLY: ReadonlySet<string> = new Set(['nod', 'shift', 'tilt', 'lean', 'bounce', 'sigh']);
 export const LAND = { k: 75, damp: 0.75, take: 0.48, most: 3.4 };
 /** seconds to sit down, to stand up, to drop into a cower or to come out of one */
@@ -117,7 +123,8 @@ export class Animator {
   private wSit = 0; private wCower = 0; private seat = 0.46;
   private wStiff = 0; private sinceLand = 9;
   private wAir = 0; private wDown = 0; private wCarry = 0; private wGlide = 0; private wDive = 0; private wZip = 0; private wDodge = 0; private wStun = 0; private wClimb = 0; private wLadder = 0; private wArmed = 0;
-  private stunT = 0; private downT = 9; private downUp = Infinity; private downKnee = false; private airT = 0; private wasGrounded = true; private lastVy = 0;
+  private wThrown = 0; private thrownT = 0;
+  private stunT = 0; private downT = 9; private downUp = Infinity; private downKnee = false; private downWay: FallWay = 'back'; private downTurn = 0; private airT = 0; private wasGrounded = true; private lastVy = 0;
   private tailOn = false; private readonly tail: NonNullable<HeroState['action']> = { name: 'slash1', t: 0 };
   private land = 0; private landV = 0; private drop = 0; private wasMoving = false;
   private support = 1; private supportT = 4; private shift = 0;
@@ -218,8 +225,10 @@ export class Animator {
     this.wLadder = damp(this.wLadder, m === 'ladder' ? 1 : 0, 10, dt);
     this.wStun = damp(this.wStun, m === 'stun' ? 1 : 0, m === 'stun' ? 30 : 7, dt);
     this.wDown = damp(this.wDown, m === 'down' ? 1 : 0, m === 'down' ? 30 : 9, dt);
+    const thrown = m === 'down' && !st.grounded;
+    this.wThrown = damp(this.wThrown, thrown ? 1 : 0, thrown ? 16 : 22, dt); this.thrownT = thrown ? this.thrownT + dt : 0;
     // (when it is told no more that it is down, the fall's clock runs on: it finishes getting up, it does not lie down again)
-    if (m === 'down') { this.downT = st.down?.t ?? this.downT + dt; this.downUp = st.down?.up ?? Infinity; this.downKnee = !!st.down?.knee; } else this.downT += dt;
+    if (m === 'down') { this.downT = st.down?.t ?? this.downT + dt; this.downUp = st.down?.up ?? Infinity; this.downKnee = !!st.down?.knee || st.down?.way === 'knee'; this.downWay = st.down?.way ?? 'back'; this.downTurn = st.down?.turn ?? 0; } else this.downT += dt;
     this.stunT = m === 'stun' ? this.stunT + dt : 0;
     this.umbrella = damp(this.umbrella, m === 'glide' ? 1 : 0, m === 'glide' ? 14 : 20, dt);
     if (!st.grounded) { this.airT += dt; if (st.vel.y > this.lastVy + 3 && this.airT > 0.12) this.flip = 1; } else this.airT = 0;
@@ -288,7 +297,8 @@ export class Animator {
     if (this.wDodge > 0.002) { this.poseDodge(this.tmp, vf, vs, speed); p.lerp(this.tmp, this.wDodge); }
     if (this.wStun > 0.002 && st.grounded) { this.poseStun(this.tmp, p); p.lerp(this.tmp, this.wStun); }
     if (this.wStiff > 0.002) { this.poseStiff(this.tmp, p, st, sinF, cosF, stiff); p.lerp(this.tmp, this.wStiff); }
-    if (this.wDown > 0.002) { const w = (this.downKnee ? this.poseKnee(this.tmp, p, this.downT, this.downUp, !!st.armed) : this.poseDown(this.tmp, p, this.downT, this.downUp)) * this.wDown; p.lerp(this.tmp, w); }
+    if (this.wDown > 0.002) { const w = (this.downKnee ? this.poseKnee(this.tmp, p, this.downT, this.downUp, !!st.armed) : this.downWay === 'back' ? this.poseDown(this.tmp, p, this.downT, this.downUp) : this.poseFall(this.tmp, p, this.downT, this.downUp, this.downWay)) * this.wDown; p.lerp(this.tmp, w); }
+    if (this.wThrown > 0.002) { this.poseThrown(this.tmp, p, vf); p.lerp(this.tmp, this.wThrown); }
     if (this.wSit > 0.002) { this.poseSit(this.tmp, p, st, sinF, cosF, dt); p.lerp(this.tmp, ease(this.wSit)); }
     if (this.wCower > 0.002) { this.poseCower(this.tmp, p); p.lerp(this.tmp, ease(this.wCower)); }
     if (this.wGlide > 0.002) { this.poseGlide(this.tmp, vf, vs, st); p.lerp(this.tmp, this.wGlide); }
@@ -428,6 +438,7 @@ export class Animator {
     p.neck.y += this.lookYaw * 0.33 * lookW; p.head.y += this.lookYaw * 0.5 * lookW; p.chest.y += this.lookYaw * 0.08 * lookW;
     p.neck.x += this.lookPitch * 0.35 * lookW; p.head.x += this.lookPitch * 0.5 * lookW;
     this.stare(dt, st, p, m === 'move' && st.grounded && !moving);
+    this.struck(st, p, sinF, cosF);
     S.solve(p);
     // the eyes: aimed on their own at `gaze`, else they lead the head a little
     const id = this.rig.id;
@@ -747,6 +758,53 @@ export class Animator {
    * gets up (`up`, s), that is by way of a crouch. Gives how much of this pose there is: the rest is `ground`, standing.
    */
   /**
+   * Thrown: no weight on anything. Pulled or knocked forward it goes chest first, back arched, arms and legs trailing; knocked
+   * backward it folds round the blow, arms and legs left behind in front of it. `vf`: its speed the way it faces.
+   */
+  private poseThrown(p: Pose, ground: Pose, vf: number) {
+    const S = this.S, s = this.s, t = this.thrownT, b = clamp(vf / 2.5, -1, 1), f = b >= 0 ? 1 : -1, a = Math.max(0.35, Math.abs(b)), roll = Math.sin(t * 2.6 + 0.4);
+    p.copy(ground);
+    p.hips.set(0, 0.08 * s, 0);
+    p.hipsRot.set(f * a * (0.75 + 0.2 * Math.min(1, t * 1.5)) + this.downTurn, 0.12 * roll, 0.22 * roll);
+    p.spine.set(-0.2 * f * a, 0, 0.06 * roll); p.chest.set(-0.18 * f * a, 0.1 * roll, 0.05 * roll);
+    p.neck.set(-0.12 * f * a, 0, 0); p.head.set(-0.2 * f * a, 0.15 * roll, 0);
+    p.shrugL = p.shrugR = 0.2;
+    S.trunk(p);
+    const q = this.tmp2.copy(p), k1 = Math.sin(t * 7.3), k2 = Math.sin(t * 6.1 + 1.7);
+    S.leg(q, 'L', 0.25 - 0.45 * f * a + 0.22 * k1, 0.16, 0.55 + 0.3 * k2); S.leg(q, 'R', 0.1 - 0.4 * f * a - 0.22 * k1, 0.2, 0.75 - 0.3 * k2);
+    q.footL.pitch = 0.5; q.footR.pitch = 0.6; q.footL.yaw = q.footR.yaw = 0;
+    S.arm(q, 'L', lerp(1.5, -0.7, (f * a + 1) / 2) + 0.25 * k2, 0.75, 0.55 + 0.2 * k1); S.arm(q, 'R', lerp(1.7, -0.6, (f * a + 1) / 2) - 0.25 * k2, 0.6, 0.45 - 0.2 * k1);
+    p.footL.copy(q.footL); p.footR.copy(q.footR); p.handL.copy(q.handL); p.handR.copy(q.handR);
+    p.handL.curl = p.handR.curl = 0.25; p.handL.spread = p.handR.spread = 0.5;
+  }
+
+  /**
+   * Struck: the hips go with the blow, the spine and chest over them, and the head, which is heavy, stays behind for a moment
+   * and then follows. A blow from the side leans and turns him; one to the legs takes them from under him; one to the head
+   * is all neck. On top of whatever the body does, standing or in a move. Before the solve.
+   */
+  private struck(st: HeroState, p: Pose, sinF: number, cosF: number) {
+    const b = st.blow, B = BLOW;
+    if (!b || b.t < 0 || b.t >= B.dur) return;
+    const s = this.s, P = clamp(b.power ?? 1, 0, 1.3), hi = clamp(b.high ?? 0, -1, 1), up = Math.max(0, hi), low = Math.max(0, -hi);
+    // out fast, back slow, and once a little past where it was
+    const u = b.t / B.dur, k = (b.t < B.peak ? ss(0, B.peak, b.t) : Math.exp(-(b.t - B.peak) * 6.5) * Math.cos((b.t - B.peak) * 7)) * (1 - ss(0.8, 1, u)) * P;
+    const lag = (b.t < B.peak * 2 ? -ss(0, B.peak * 2, b.t) * (1 - ss(B.peak, B.peak * 2.6, b.t)) : 0) * P;
+    // the way it is pushed, in its own frame: x to its left, z forward
+    const wx = -Math.sin(b.from), wz = -Math.cos(b.from), px = wx * cosF - wz * sinF, pz = wx * sinF + wz * cosF;
+    const body = 1 - 0.6 * up - 0.3 * low;
+    p.hips.x += px * B.hips * k * s * (body + 0.6 * low); p.hips.z += pz * B.hips * k * s * (body + 0.6 * low); p.hips.y -= B.low * low * Math.abs(k) * s;
+    p.hipsRot.x += pz * 0.1 * k * body - 0.2 * low * k; p.hipsRot.y += px * 0.12 * k * body;
+    p.spine.x += pz * B.spine * k * body + 0.25 * low * k; p.spine.z -= px * B.side[0] * 0.4 * k * body;
+    p.chest.x += pz * B.chest * k * body + 0.2 * low * k; p.chest.z -= px * B.side[0] * 0.6 * k * body; p.chest.y += px * B.side[1] * k * body;
+    const neck = 0.45 + 0.75 * up;
+    p.neck.x += (pz * B.head * 0.4 * k - pz * B.head * 0.5 * lag) * neck; p.neck.z -= px * 0.2 * k * neck;
+    p.head.x += (pz * B.head * 0.6 * k - pz * B.head * 0.8 * lag) * neck; p.head.z -= px * 0.3 * k * neck; p.head.y += px * 0.3 * k * neck;
+    // (the arms are left where they were for a moment: the hands lag the body)
+    for (const h of [p.handL, p.handR]) { h.pos.x -= px * 0.1 * k * s; h.pos.z -= pz * 0.1 * k * s; h.pos.y += 0.05 * Math.abs(k) * s * (1 - low); }
+  }
+
+  /**
    * Beaten: the legs go, and he is on his right knee with the left foot still under him, hanging on what he holds; then
    * over onto his left side, on the hip and the forearm, the head down. He does not lie flat: he is not dead, and his hat
    * stays clear of the floor. `KNEE` has the seconds.
@@ -784,6 +842,54 @@ export class Animator {
     p.handL.curl = lerp(p.handL.curl, lerp(0.45, 0.2, lie), kneel); p.handL.spread = 0.3 * lie * kneel;
     if (!armed) p.handR.curl = lerp(p.handR.curl, lerp(0.9, 0.3, lie), kneel);
     return kneel;
+  }
+
+  /**
+   * Down another way than onto the back. 'front': the knees go and the chest follows them, onto the face, which is turned
+   * aside, one arm bent by the head and one down by the hip. 'left', 'right': over sideways onto that hip and shoulder, the
+   * legs drawn up a little, the arm underneath out in front. Clocks as poseDown's.
+   */
+  private poseFall(p: Pose, ground: Pose, t: number, up: number, way: FallWay): number {
+    const S = this.S, s = this.s, r = this.rig, id = r.id, hipY = r.restPos[id.hips].y;
+    const rise = ss(up, up + 0.3, t), over = ss(0.04, 0.42, t) * (1 - rise), squat = ss(0, 0.16, t) * (1 - over) * (1 - ss(up + 0.22, up + 0.5, t));
+    const bounce = 0.04 * s * Math.max(0, Math.sin((t - 0.4) * 18)) * ss(0.72, 0.4, t), lie = Math.max(over, squat * 0.999);
+    p.copy(ground);
+    const q = this.tmp2;
+    if (way === 'front') {
+      p.hips.set(0, lerp(-0.3 * s * squat, -(hipY - 0.13 * s) + bounce, over), lerp(0.08 * s * squat, 0.62 * s, over));
+      p.hipsRot.set(lerp(0.4 * squat, 1.5, over), -0.1 * over, 0.06 * over);
+      p.spine.set(lerp(0.2 * squat, 0.02, over), 0, 0); p.chest.set(lerp(0.2 * squat, 0.03, over), 0.1 * over, 0);
+      p.neck.set(-0.12 * over, 0.5 * over, 0); p.head.set(lerp(0.2 * squat, -0.1, over), 0.8 * over, 0.1 * over);
+      p.shrugL = 0.3 * over; p.shrugR = 0.1 * over;
+      S.trunk(p);
+      q.copy(p);
+      const H = S.wp[id.hips], leg = (S.thigh + S.shin) * 0.97;
+      q.footL.pos.set(H.x + 0.12 * s, 0.07 * s, H.z - leg); q.footL.pole.set(0.2, -1, 0.1).normalize(); q.footL.pitch = 1.3; q.footL.yaw = 0.25;
+      q.footR.pos.set(H.x - 0.24 * s, 0.07 * s, H.z - leg * 0.93); q.footR.pole.set(-0.5, -1, 0.1).normalize(); q.footR.pitch = 1.3; q.footR.yaw = -0.5;
+      const aL = S.wp[id.armL], aR = S.wp[id.armR];
+      q.handL.pos.set(aL.x + 0.16 * s, 0.05 * s, aL.z + 0.3 * s); q.handL.pole.set(1, 0.25, -0.2).normalize();
+      q.handR.pos.set(aR.x - 0.14 * s, 0.05 * s, aR.z - 0.46 * s); q.handR.pole.set(-1, 0.4, -0.2).normalize();
+    } else {
+      const m = way === 'left' ? 1 : -1, under = way === 'left' ? 'L' : 'R', top = way === 'left' ? 'R' : 'L';
+      p.hips.set(lerp(0, 0.45 * m * s, over), lerp(-0.3 * s * squat, -(hipY - 0.17 * s) + bounce, over), lerp(-0.04 * s * squat, -0.05 * s, over));
+      p.hipsRot.set(lerp(0.2 * squat, 0.14, over), 0.28 * m * over, -1.36 * m * over);
+      p.spine.set(lerp(0.2 * squat, 0.12, over), 0, 0.06 * m * over); p.chest.set(lerp(0.2 * squat, 0.18, over), 0, 0.1 * m * over);
+      p.neck.set(0.16 * over, 0, 0.3 * m * over); p.head.set(lerp(0.2 * squat, 0.24, over), -0.12 * m * over, 0.34 * m * over);
+      p.shrugL = p.shrugR = 0.1; if (m > 0) p.shrugL = 0.1 + 0.25 * over; else p.shrugR = 0.1 + 0.25 * over;
+      S.trunk(p);
+      q.copy(p);
+      S.leg(q, under, lerp(0.9, 0.22, over), 0, lerp(1.6, 0.5, over)); S.leg(q, top, lerp(0.8, 0.72, over), -0.08 * over, lerp(1.6, 1.0, over));
+      q.footL.pitch = q.footR.pitch = 0.5 * over; q.footL.yaw = q.footR.yaw = 0;
+      S.arm(q, under, lerp(0.5, 0.9, over), lerp(0.4, 0.5, over), lerp(0.9, 0.5, over), 0); S.arm(q, top, lerp(0.4, 0.75, over), lerp(0.4, -0.1, over), 0.9, 0.6);
+    }
+    if (lie > 0) {
+      const k = over > 0 ? Math.max(over, 1 - rise) * ss(0.05, 0.25, t) : 0;
+      p.footL.lerp(q.footL, k); p.footR.lerp(q.footR, k);
+      S.grip(q, 'R', _hp.copy(q.handR.pos), _blade.set(-0.3, 0.03, 0.95).normalize(), _edge.set(0.1, -1, 0), over);
+      p.handL.lerp(q.handL, lie); p.handR.lerp(q.handR, lie);
+      p.handL.curl = lerp(p.handL.curl, 0.3, over); p.handL.spread = 0.4 * over;
+    }
+    return Math.max(lie, ss(0, 0.1, t) * (1 - ss(up + 0.3, up + 0.55, t)));
   }
 
   private poseDown(p: Pose, ground: Pose, t: number, up: number): number {

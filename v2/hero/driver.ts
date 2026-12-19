@@ -9,7 +9,7 @@ import { ground, RAMP, STAIRS } from './stage';
 export const SCENARIOS = ['idle', 'walk', 'run', 'sprint', 'startstop', 'turn', 'circle', 'cut', 'jump', 'fall', 'hardland', 'dive', 'glide', 'dodge',
   'climb', 'ladder', 'hook', 'pull', 'draw', 'sword', 'swordrun', 'ramp', 'stairs', 'talk', 'listen', 'stare', 'reel',
   // a foe's: what the fight view asks of a body (combat/bodies.ts)
-  'foe', 'chop', 'aim', 'club', 'whistle', 'haymaker', 'backhand', 'slam', 'sweep', 'thrust', 'plunge', 'cast', 'cleave', 'claw', 'hop', 'halt', 'shove', 'stagger', 'down', 'dead', 'gone', 'defeat', 'brawl',
+  'foe', 'chop', 'aim', 'club', 'whistle', 'haymaker', 'backhand', 'slam', 'sweep', 'thrust', 'plunge', 'cast', 'cleave', 'claw', 'hop', 'halt', 'shove', 'stagger', 'down', 'dead', 'gone', 'defeat', 'struck', 'thrown', 'fallfront', 'fallleft', 'fallright', 'fallknee', 'broken', 'parry', 'finish1', 'finish2', 'finished1', 'finished2', 'brawl',
   // a townsperson's: seated, sitting down and standing up again, and down on the heels with the arms over the head
   'sit', 'sitdown', 'cower'] as const;
 export type Scenario = typeof SCENARIOS[number];
@@ -39,7 +39,7 @@ export class Driver {
     this.name = name; this.t = 0; this.acc = 0; this.stun = 0; this.k = 0; this.act = null; this.heading = 0;
     const s = this.st;
     this.flare = 0; this.gone = 0;
-    Object.assign(s, { facing: 0, grounded: true, mode: 'move', sprinting: false, armed: false, action: null, lookAt: null, hookTarget: null, wind: null, edgeGlow: 0, talk: 0, listen: 0, speak: 0, stare: 0, gaze: null, carry: this.carry, down: null, face: null });
+    Object.assign(s, { facing: 0, grounded: true, mode: 'move', sprinting: false, armed: false, action: null, lookAt: null, hookTarget: null, wind: null, edgeGlow: 0, talk: 0, listen: 0, speak: 0, stare: 0, gaze: null, blow: null, carry: this.carry, down: null, face: null });
     s.pos = { x: 0, y: 0, z: 0 }; s.vel = { x: 0, y: 0, z: 0 };
     if (name === 'walk' || name === 'run' || name === 'sprint' || name === 'swordrun' || name === 'dodge') s.pos.z = -6;
     if (name === 'ramp') { s.pos.x = (RAMP.x0 + RAMP.x1) / 2; s.pos.z = RAMP.z0 - 3; }
@@ -160,6 +160,33 @@ export class Driver {
       case 'gone': { const u = t % 5; s.armed = false; s.mode = u > 0.3 ? 'down' : 'move'; s.down = { t: u - 0.3 }; s.face = s.mode === 'down' ? { shut: 1, jaw: 0.35 } : null; this.gone = Math.min(1, Math.max(0, (u - 2.4) / 2)); return; }
       // (beaten: the knee, then over onto his side; told to get up at 3.2 s)
       case 'defeat': { const u = t % 6; s.armed = true; s.mode = u > 0.4 && u < 4.9 ? 'down' : 'move'; s.down = { t: u - 0.4, up: 3.2, knee: true }; s.face = s.mode === 'down' ? { shut: 0.5, browSad: 0.7, jaw: 0.3 } : null; return; }
+      // (a blow every 0.9 s: from in front, from the left, from behind, from the right; to the body, the head, the legs in turn)
+      case 'struck': { const n = Math.floor(t / 0.9), u = t - n * 0.9; s.armed = true; s.blow = { from: s.facing + [0, Math.PI / 2, Math.PI, -Math.PI / 2][n % 4], t: u, high: [0, 1, -1][Math.floor(n / 4) % 3] }; s.face = u < 0.4 ? { shut: 0.7, browSad: 0.5, jaw: 0.4, wide: 0.4 } : { browDown: 0.5 }; return; }
+      // (thrown 4 m, forward and then backward by turns: 0.9 s in the air, down, and up again)
+      case 'thrown': {
+        const n = Math.floor(t / 3.6), u = t - n * 3.6, dir = n % 2 ? -1 : 1, fly = 0.9, a = Math.min(u, fly);
+        s.pos.x = 0; s.pos.z = dir * (4.4 * a - 2); s.pos.y = Math.max(0, 4.4 * a - 4.9 * a * a);
+        s.grounded = u >= fly; s.vel.x = 0; s.vel.z = s.grounded ? 0 : dir * 4.4; s.vel.y = s.grounded ? 0 : 4.4 - 9.8 * a;
+        s.mode = u < 2.9 ? 'down' : 'move'; s.down = { t: s.grounded ? 0.45 + u - fly : 0, up: 0.45 + 1.1, way: dir > 0 ? 'front' : 'back' };
+        s.face = u < 2 ? { shut: 0.8, jaw: 0.4, browSad: 0.6 } : null; s.armed = false;
+        if (u < dt * 1.5) this.teleported = true;
+        return;
+      }
+      // (each way of going down: stands 0.4 s, falls, lies, and is up again from 2.4 s)
+      case 'fallfront': case 'fallleft': case 'fallright': case 'fallknee': {
+        const u = t % 4.2, knee = this.name === 'fallknee', lies = knee ? 3.0 : 2.4; s.armed = true; s.mode = u > 0.4 && u < lies + 1.3 ? 'down' : 'move';
+        s.down = { t: u - 0.4, up: lies - 0.4, way: this.name === 'fallfront' ? 'front' : this.name === 'fallleft' ? 'left' : this.name === 'fallright' ? 'right' : 'knee' };
+        s.face = s.mode === 'down' ? { shut: 0.8, browSad: 0.5, jaw: 0.35 } : null; return;
+      }
+      case 'broken': { const u = t % 4.2; s.armed = true; s.action = u < 3.2 ? { name: 'broken', t: u / 3.2 } : null; s.face = u < 3.2 ? { shut: 0.5, browSad: 0.7, jaw: 0.5, wide: 0.3 } : { browDown: 0.5 }; return; }
+      // (the blade across, held, and the counter out of it)
+      case 'parry': { const u = t % 1.8; s.armed = true; s.action = u < 0.3 ? { name: 'parry', t: u } : u < 0.8 ? { name: 'counter', t: u - 0.3 } : null; s.face = { browDown: 0.6 }; return; }
+      case 'finish1': case 'finish2': { const u = (t % 3.4) - 0.4, n = this.name; s.armed = true; s.action = u >= 0 && u < ACTIONS[n].dur ? { name: n, t: u } : null; s.face = { browDown: 0.7 }; return; }
+      case 'finished1': case 'finished2': {
+        const u = (t % 3.4) - 0.4, n = this.name, d = ACTIONS[n].dur; s.armed = true;
+        s.action = u >= 0 && u < d ? { name: n, t: u } : null; s.mode = u >= d - 0.12 ? 'down' : 'move'; s.down = { t: u - d + 0.12, way: n === 'finished1' ? 'knee' : 'right' };
+        s.face = u >= ACTIONS[n].windup ? { shut: u > 0.8 ? 0.9 : 0, wide: u > 0.8 ? 0 : 0.9, jaw: 0.5, browSad: 0.6 } : { browDown: 0.5 }; return;
+      }
       case 'dead': { const u = t % 4; s.armed = u < 0.6; s.mode = u > 0.6 ? 'down' : 'move'; s.down = { t: u - 0.6 }; s.face = s.mode === 'down' ? { shut: 1, jaw: 0.35 } : null; return; }
       case 'brawl': {
         // the whole of it, for a clip: stands about, sees you, comes, winds up, strikes, is hit, strikes again, is knocked down, gets up, is killed
