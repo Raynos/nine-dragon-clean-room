@@ -25,6 +25,8 @@ import { M } from '../metrics';
 import { FrameGovernor, TickClock } from '../render/frames';
 import type { Tier } from '../render/tier';
 import { View } from '../render/view';
+import { cover, PLAY } from '../ui/cover';
+import { onSettings, openSettings } from '../ui/settings';
 import { drawStops } from '../ui/stops';
 import { touchControls } from '../ui/touch';
 import { NO_SCENES, scenePage } from '../scene/page';
@@ -63,10 +65,12 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   const renderer = new THREE.WebGPURenderer({ canvas, antialias: false, forceWebGL: q.get('gl') === '1' });
   renderer.shadowMap.enabled = true;
   const [phys] = await Promise.all([Physics.create(), renderer.init()]);
+  cover.step('engines');
   const backend = (renderer.backend as { isWebGLBackend?: boolean }).isWebGLBackend ? 'WebGL2' : 'WebGPU';
   const still = q.get('still') === '1';
 
   const game = await import('../game/play'), begin = game.played(q) ? game.begin(q) : null;
+  cover.step('plan');
   const spawn = begin?.spawn ?? startAt(q.get('at') ?? 'dragon-gate-square'), name = q.get('story') ?? 'netsUp';
   const story = (name in STORY ? name : 'netsUp') as keyof typeof STORY;
   const geo = { solids: [], anchors: [], updrafts: [], labels: [], spawn };
@@ -90,8 +94,9 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   addEventListener('resize', resize);
   resize();
   // the game is played in the dressed city; a grey one is ?dress=0. The dressing follows the hero, so it starts where they stand
-  const look2 = q.get('dress') === '1' || (begin && q.get('dress') !== '0') ? await (await import('../look/city')).CityDress.create({ renderer, view, tier, source, at: spawn, cam, hero, yawGiven: q.has('yaw') || !!begin }) : null;
+  const look2 = q.get('dress') === '1' || (begin && q.get('dress') !== '0') ? await (await import('../look/city')).CityDress.create({ renderer, view, tier, source, at: spawn, cam, hero, yawGiven: q.has('yaw') || !!begin, done: (part) => cover.step('dress', part) }) : null;
   dressed = look2;
+  cover.step('dress');
   const where = new CityQuery(PLAN), size = () => `${canvas.width}x${canvas.height}`;
   const draws = () => { const r = renderer.info.render; return `${r.drawCalls} draws, ${(r.triangles / 1000).toFixed(0)}k triangles`; };
   const live = q.get('live') === '1' ? livePanel(tier.fps, () => `${tier.name} tier, ${backend}, ${size()}\n${draws()}\ncells in ${stream.loaded}, stood still for one ${stream.heldFor.toFixed(1)} s\nslowest cell ${source.worst.id} ${source.worst.ms.toFixed(0)} ms`) : null;
@@ -100,6 +105,43 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   const play = begin && new game.Play({ begin, scene: view.scene, camera: view.camera, place, hero, rides, cam, input, sound, q, view, dress: look2, phone: tier.name === 'phone' });
   // the street's people: in the empty city for now; the game gives them its own folk, foes and quests first (town/town.ts, TownNow)
   const town = still || play ? null : new Town({ scene: view.scene, phys, tier, sound, rides, ready: (p) => stream.ready(cellOf(p.x, p.y, p.z)) }), subs = town && scenePage(NO_SCENES, () => town.said());
+  const own = { touch: input.touchSens, mouse: input.mouseSens };
+  onSettings((s) => { input.touchSens = own.touch * s.turn; input.mouseSens = own.mouse * s.turn; input.invertY = s.invert; cam.shakes = s.shake; sound.audio.setVolumes(s); });
+
+  // Before play: the cells round the hero come in and are dressed; then one look all round, so every shader is built
+  // behind the title and none in play; then frames until they come evenly. Then cover.ready(): the signal
+  const STILL = { x: 0, y: 0, z: 0 }, LOOKS = 10, EVEN = 12, dev = q.get('dev') === '1';
+  let stage: 'cells' | 'look' | 'even' | 'choose' | 'play' = still ? 'play' : 'cells', looks = 0, even = 0, since = 0, asked = 0, faced = cam.yaw, wide = cam.pitch;
+  if (play) input.blocked = true;
+  document.addEventListener(PLAY, () => { stage = 'play'; input.blocked = false; last = 0; looked.x = looked.y = 0; });
+  const start = (): void => { if (input.device === 'desktop' && !document.body.classList.contains('touch')) try { void (canvas.requestPointerLock?.() as unknown as Promise<void> | undefined)?.catch?.(() => {}); } catch { /* then at the first click */ } cover.begin(); };
+  const prepare = (now: number, gap: number): void => {
+    since ||= now;
+    for (let i = 0; i < 3; i++) stream.tick(hero.pos, STILL);
+    rides.still(); phys.step();
+    if (stage === 'cells') {
+      const [got, all] = stream.around(hero.pos);
+      cover.step('cells', got / Math.max(1, all));
+      if (got === all && !stream.holds(hero.pos, STILL) && (!look2 || look2.settled(hero.pos)) || (now - since > 45000 && !stream.holds(hero.pos, STILL))) { stage = 'look'; faced = cam.yaw; wide = cam.pitch; }
+    } else if (stage === 'look') {
+      cam.yaw = faced + (++looks * 2 * Math.PI) / (LOOKS - 2); cam.pitch = looks === LOOKS - 1 ? 0.7 : looks === LOOKS ? -0.9 : wide;
+      cover.step('look', looks / (LOOKS + EVEN));
+      if (looks > LOOKS) { stage = 'even'; cam.yaw = faced; cam.pitch = wide; since = now; }
+    } else if (stage === 'even') {
+      even = gap < 1600 / tier.fps ? even + 1 : 0;
+      cover.step('look', (LOOKS + even) / (LOOKS + EVEN));
+      if (even >= EVEN || now - since > 4000) { stage = 'choose'; cover.ready(begin ? game.choices(begin, q, start) : [], openSettings); }
+    }
+  };
+  // in play: the same picture over anything that has to be fetched, until it is there and dressed
+  let gone = 0, upFor = 0;
+  const fetching = (dt: number): void => {
+    const held = stream.holds(hero.pos, STILL);
+    gone = held ? gone + dt : 0;
+    if (!cover.up) { if (gone > 0.12) { upFor = 0; cover.wait(true); } return; }
+    upFor += dt;
+    if (!held && upFor > 0.35 && (upFor > 6 || !look2 || look2.settled(hero.pos))) cover.wait(false);
+  };
   const governor = new FrameGovernor(tier.fps), clock = new TickClock();
   const was = { ...hero.pos }, feet = { ...hero.pos }, looked = { x: 0, y: 0 };
   let last = 0, time = 0, tagged = 0, said = 0, news = '', st = hero.st;
@@ -110,7 +152,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
     Object.assign(was, hero.pos);
     turn.was = turn.now;
     stream.tick(hero.pos, hero.vel);
-    if (stream.holds(hero.pos, hero.vel)) { rides.still(); phys.step(); return; }
+    if (stream.holds(hero.pos, hero.vel) || cover.up) { rides.still(); phys.step(); return; }
     if (play) { play.tick(); turn.now += play.game.turned; if (Math.hypot(hero.pos.x - was.x, hero.pos.y - was.y, hero.pos.z - was.z) > 3) Object.assign(was, hero.pos); return; }
     hero.tick(input, cam);
     turn.now += rides.tick(hero);
@@ -125,11 +167,15 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
 
   renderer.setAnimationLoop((now: number) => {
     if (!governor.due(now)) return;
+    // (a title somebody is reading needs no thirty pictures a second behind it)
+    if (stage === 'choose') { if (now - asked < 500) return; asked = now; }
     const dt = last ? Math.min((now - last) / 1000, 0.1) : 0;
+    const gap = last ? now - last : Infinity;
     last = now;
+    if (stage !== 'play') prepare(now, gap); else fetching(dt);
     input.consumeLook(looked);
     if (!still) cam.turn(looked.x * (play?.slow ?? 1), looked.y * (play?.slow ?? 1));
-    for (let n = clock.advance(play?.paused ? 0 : dt); n > 0; n--) tick();
+    for (let n = clock.advance(play?.paused || stage !== 'play' ? 0 : dt); n > 0; n--) tick();
     const k = clock.between;
     for (const a of ['x', 'y', 'z'] as const) feet[a] = was[a] + (hero.pos[a] - was[a]) * k;
     const turned = turn.was + (turn.now - turn.was) * k;
@@ -151,15 +197,14 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
     const lens = play?.eye(dt, innerWidth / innerHeight, k) ?? cam;
     view.draw(hero, feet, lens, k);
     play?.after(dt);
-    sound.draw(dt, lens.eye, lens.look.yaw, !play?.paused && !stream.holds(hero.pos, hero.vel), play?.speaking());
+    sound.draw(dt, lens.eye, lens.look.yaw, stage === 'play' && !cover.up && !play?.paused && !stream.holds(hero.pos, hero.vel), play?.speaking());
     if (arm !== undefined) cam.arm = arm;
     drawTouch(hero.hook !== null, play?.thumbs());
     drawStops(rides);
     town?.draw(dt, cam.eye);
     subs?.draw(dt);
     live?.(now);
-    if (play) tag.style.display = stream.holds(hero.pos, { x: 0, y: 0, z: 0 }) ? '' : 'none';
-    else if (now - tagged > 250 && !still) {
+    if (now - tagged > 250 && !still && (!play || dev)) {
       tagged = now;
       const at = where.at(hero.pos.x, hero.pos.y + 1, hero.pos.z), d = at.district ? PLAN.districts.find((x) => x.id === at.district) : null;
       const keys = document.body.classList.contains('touch') ? '' : '\nclick to look; WASD run, Space jump (again in the air; hold to glide), Shift dodge, then sprint (dive when high), Q hook, R start';

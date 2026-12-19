@@ -110,5 +110,35 @@ and nothing to do but run. Next to fix.
 
 ## Checks
 
-Not run yet. Each check of docs/v2/POLISH.md goes here with pass or fail
-and a picture, at 402x874, 874x402 and 1440x900.
+Each check of docs/v2/POLISH.md goes here with pass or fail and a picture,
+at 402x874, 874x402 and 1440x900. What is not listed has not been run.
+"Counted" means the test suite keeps it so.
+
+| Check                                        | Now                  |
+|----------------------------------------------|----------------------|
+| The title is there before any script         | Pass: 0.1 s, its     |
+|                                              | picture by 0.9 s at  |
+|                                              | 1.2 MB/s             |
+| Nothing of the game on screen before play    | Pass                 |
+| No two thumb buttons touch, 44 px or more    | Pass, five sizes,    |
+|                                              | counted              |
+| Play begins only when built and dressed      | Pass in a desktop    |
+|                                              | browser; a phone has |
+|                                              | not been tried       |
+| A far place is fetched behind the cover      | Pass: up in 0.13 s   |
+| Settings used and kept at once               | Pass, but no left    |
+|                                              | hand, keys, or       |
+|                                              | captions off yet     |
+| Lens in a wall, first two quests             | Pass: 0 frames,      |
+|                                              | counted              |
+| A fight looked at from straight above        | Pass: 0 frames,      |
+|                                              | counted              |
+| Some of the attacker in the picture, 95%     | **Fail:** 93, 93 and |
+|                                              | 96% at the three     |
+|                                              | sizes                |
+| One attacker at levels 1 to 3                | Pass, counted        |
+| Awake again within 60 m                      | Pass, every den,     |
+|                                              | counted              |
+
+Pictures of the start, at 0.5 to 2 s, ready, and in play:
+`v2/combat/shots/start-tall.jpg`, `start-wide.jpg`, `start-desk.jpg`.

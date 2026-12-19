@@ -213,7 +213,7 @@ export class Foe {
 
   /** round the hero, by choice toward where the camera can see it; out of the picture, that way and at a walk that gets there */
   private circle(g: Vec, d: number): void {
-    const f = this.fight, out = !f.inView(this);
+    const f = this.fight, out = this.kind.brain !== 'support' && !f.inView(this);
     this.strafeT -= DT;
     if (out && !this.wasOut) this.strafeT = 0;
     this.wasOut = out;

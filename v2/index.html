@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
-<meta name="theme-color" content="#16191d" />
+<meta name="theme-color" content="#24445c" />
 <title>Nine Dragon City 九龍城</title>
 <link rel="icon" href="data:," />
 <style>
@@ -33,13 +33,76 @@
   #touch .grapple { opacity: 0.5; }
   #touch .grapple.ready { opacity: 1; color: #0d2a22; background: #9cf5d6; border-color: #9cf5d6; }
   #touch .button.on { background: #f1ede2; color: #16191d; }
+  /* the title (src/ui/cover.ts): there before any script, and up until the world is */
+  #title { position: fixed; inset: 0; z-index: 50; display: none; overflow: hidden; color: #fff; font: 600 17px/1.35 system-ui, sans-serif; transition: opacity .45s, visibility .45s;
+    background: #24445c url(data:image/webp;base64,UklGRnYBAABXRUJQVlA4IGoBAAAwCACdASooABkAPu1mpk+ppSMiKqwBMB2JZACdMscCnSIDgVwEq2b6i07O742imd9IQacPw7Ii/VOpG/6JYjqM96M3jqMZtIQigAD+Jr4AbZDV9CKUEH/VAG+YU08ojbBUX74uM4vVNfTXLi9fh6Uyq+Y+CmhGdWizwA608rZcFMdXhu71VDQ7/GZcbtRnOnCOmVMh+RMsqar7+/QZ/5pD1Q0hvVUPR6KLpDWH8fIOpc1qUho0ZRQDP+vxx3zP+yJ39j1au5jiA3y2togegRj2YTUfg1hacT3j7YsXMCvn0jLRWdMVJd8yJl3Yqxtuy66jXBgk+pgcv1nrHahzGi7Y91pORINLLWbcLfduFJhAUKut5A7XvGaA2KE6O0/AdjDDK3nCgf2+3CSBwl6qt4frPZzQ7Uee00W4YIBRXDy9QiGGWO3ttNJLP8OIs1j8R/vnkCes6eacJx+NN/t4az3KZtg2muZXgAAAAA==) 46% 50% / cover; }
+  .city #title { display: block; }
+  #title.gone { opacity: 0; visibility: hidden; pointer-events: none; }
+  #title.wait { transition-duration: .12s; }
+  #title img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 46% 50%; }
+  #title::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#0b1a2699, #0b1a2600 34%, #0b141b00 52%, #0b141be0); }
+  #title > div { position: absolute; z-index: 1; left: calc(var(--safe-left) + 24px); right: calc(var(--safe-right) + 24px); }
+  #title .name { top: calc(var(--safe-top) + 7vh); text-align: center; text-shadow: 0 2px 14px #0b1a26cc; }
+  #title h1 { margin: 0; font: 700 clamp(22px, 6.4vw, 34px)/1.15 system-ui, sans-serif; }
+  #title h1 b { display: block; font: 700 clamp(72px, 23vw, 132px)/1 "Songti TC", "STSong", "Noto Serif CJK TC", serif; letter-spacing: .02em; }
+  #title .foot { bottom: calc(var(--safe-bottom) + 28px); max-width: 420px; margin: auto; }
+  #title .say { margin: 0 0 8px; text-align: center; text-shadow: 0 1px 6px #000; }
+  #title .bar { height: 8px; overflow: hidden; background: #ffffff40; border-radius: 4px; }
+  #title .bar i { display: block; height: 100%; background: #ffd257; transform: scaleX(.03); transform-origin: 0 0; transition: transform .5s; }
+  #title .choices { display: none; gap: 10px; }
+  #title.ready .choices { display: grid; }
+  #title.ready:not(.failed) .say, #title.ready .bar { display: none; }
+  #title.wait .name, #title.wait .choices { display: none; } #title.wait .say { display: block; } #title.wait .bar { display: block; }
+  #title.wait .bar i { transform: scaleX(.3); transition: none; animation: along 1s linear infinite alternate; } @keyframes along { to { transform: translateX(70%) scaleX(.3); } }
+  #title button, #settings button { min-height: 54px; padding: 8px 18px; font: inherit; font-size: 19px; color: #fff; background: #0b141bcc; border: 1px solid #ffffff66; border-radius: 10px; touch-action: manipulation; }
+  #title button small { display: block; font-size: 15px; font-weight: 500; opacity: .8; }
+  #title button.main, #settings button.main, #settings button.on { color: #14100a; background: #ffd257; border-color: #ffd257; }
+  #title button.sure { background: #8e2a1c; }
+  #title button:focus-visible, #settings :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  #settings { position: fixed; inset: 0; z-index: 60; overflow: auto; touch-action: pan-y; background: #0b141bfc; color: #fff; font: 500 17px/1.35 system-ui, sans-serif; }
+  #settings > div { display: grid; gap: 8px; max-width: 420px; margin: auto; padding: calc(var(--safe-top) + 20px) 24px calc(var(--safe-bottom) + 24px); }
+  #settings h2 { margin: 0; font-size: 26px; } #settings h3 { margin: 12px 0 0; font-size: 17px; color: #ffd257; } #settings p { margin: 0; font-size: 15px; opacity: .8; }
+  #settings label { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; }
+  #settings input { accent-color: #ffd257; touch-action: pan-x; } #settings input[type=range] { width: 46%; height: 32px; } #settings input[type=checkbox] { width: 28px; height: 28px; }
+  #settings .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } #settings .three button { font-size: 16px; padding: 8px 4px; }
+  #settings .main { margin-top: 12px; }
+  /* nothing of the game's own is on the screen before play begins, nor while a place is fetched */
+  .city body:not(.playing) :is(#touch, #game, #arena, #stops, #scene, #live) { display: none; }
+  .city #tag { display: none; } .city.dev #tag { display: block; }
+  @media (orientation: landscape) {
+    #title .name { top: calc(var(--safe-top) + 5vh); } #title h1 b { font-size: clamp(64px, 20vh, 150px); }
+    #title .foot { max-width: 640px; } #title.ready .choices { grid-auto-flow: column; grid-auto-columns: 1fr; }
+    #title img, #title { object-position: 50% 42%; background-position: 50% 42%; }
+  }
+  @media (prefers-reduced-motion: reduce) { #title, #title * { transition: none !important; animation: none !important; } }
   /* the readings leave the bottom to the thumbs */
   .touch #live { bottom: auto; top: calc(var(--safe-top) + 92px); }
   @media (orientation: landscape) { .touch #live { top: calc(var(--safe-top) + 10px); left: auto; right: calc(var(--safe-right) + 10px); margin: 0; max-width: 330px; padding: 8px; font-size: 12px; } }
 </style>
+<script>
+  // which page this is, before anything is drawn: the city has a title over it, the test pages have not. A driven browser that only walks the city gets no cover
+  (function (q, c) {
+    if (q.get('city') !== '1' || q.get('arena') === '1' || q.has('still') || (navigator.webdriver && (q.has('at') || q.has('walk')) && !q.has('cover'))) return;
+    c.add('city');
+    if (q.get('dev') === '1') c.add('dev');
+    // a script that never comes (a new build took its place, or the line dropped): say so, and offer another try
+    addEventListener('error', function (e) {
+      var t = document.getElementById('title');
+      if (!t || !e.target || e.target.tagName !== 'SCRIPT' || t.classList.contains('ready')) return;
+      t.querySelector('.say').textContent = 'The city did not arrive. Check your connection.';
+      t.querySelector('.choices').innerHTML = '<button class="main" onclick="location.reload()">Try again</button>';
+      t.classList.add('ready', 'failed');
+    }, true);
+  })(new URLSearchParams(location.search), document.documentElement.classList);
+</script>
 </head>
 <body>
 <canvas id="gl"></canvas>
+<div id="title">
+  <img src="./src/ui/title.webp" alt="" fetchpriority="high" onerror="this.remove()" />
+  <div class="name"><h1><b lang="zh-Hant">九龍城</b>Nine Dragon City</h1></div>
+  <div class="foot"><p class="say" role="status">Fetching the city</p><div class="bar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"><i></i></div><div class="choices"></div></div>
+</div>
 <div id="tag">loading</div>
 <script type="module" src="./src/main.ts"></script>
 </body>
