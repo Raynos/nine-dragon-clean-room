@@ -1,114 +1,80 @@
 # The first ten minutes
 
 What a new player goes through, beat by beat, from the covered road to the
-end of quest 2. Open it with `?city=1&new=1` (a fresh start); plain
-`?city=1` goes on where you left off. `&bot=1` plays it by itself.
+end of quest 4, on the sunny ground. Open it with `?city=1&new=1` (a fresh
+start); plain `?city=1` goes on where you left off. `&bot=1` plays it by
+itself, and `&quest=<id>` begins at a quest.
 
-The first time is a machine that never stops to look: it reads each line
-for a second and never gets lost. The second is a guess at a person, about
-twice that. Nobody has timed a person yet.
+The first time is a machine in the test suite (one run, seed 3). It never
+gets lost, and the cutscenes cost it nothing. The second is a guess at a
+person: twice that, and the cutscene's 26 s. Nobody has timed a person yet.
 
 | Bot   | Person | What happens           | What it teaches       |
 |-------|--------|------------------------|-----------------------|
-| 0:00  | 0:00   | The road in. Ma on the | Walk, look, run       |
-|       |        | speakers: "Please walk"|                       |
-| 0:18  | 0:40   | The square opens       | Follow the mark       |
-| 0:28  | 1:00   | Cutscene: "Don't go up | Who matters here      |
-|       |        | there" (26 s, skips)   |                       |
-| 0:57  | 1:30   | Siu Ling shows the way | Talk                  |
-| 1:00  | 2:00   | Up to the roofs        | The hook              |
-| 1:08  | 2:30   | Auntie Seven, the cup  | A choice              |
-| 1:13  | 3:00   | Two boys want her tea  | Cut, then dodge. One  |
+| 0:00  | 0:00   | The road in. A thief   | Walk, look, run       |
+|       |        | with a porter's parcel |                       |
+| 0:27  | 0:55   | The square opens       | Follow the mark       |
+| 0:41  | 1:20   | Cutscene: "Don't go up | Who matters here      |
+|       |        | there" (skips)         |                       |
+| 0:48  | 2:00   | Siu Ling: throw a hook | The hook              |
+| 0:49  | 2:05   | Auntie Seven, the cup  | A choice              |
+| 1:01  | 2:30   | The boys want her tea  | Cut, then dodge. One  |
 |       |        | money                  | attacks at a time     |
-| 1:22  | 3:45   | Level 2. Crossbow      | Levels are felt       |
-| 1:25  | 4:00   | Her counter, 51 coins  | Coins buy something   |
-| 1:30  | 4:30   | Up to the clock yard   | Stairs, height        |
-| 2:08  | 6:00   | The note. Quest 1 done | Reading a clue        |
-| 2:15  | 6:15   | Train Street on foot,  | Finding the way by    |
-|       |        | trains overhead        | looking               |
-| 3:00  | 7:15   | Conductor Pang         | What a quest is       |
-| 3:10  | 7:45   | The toll yard: a real  | A shooter; dodging    |
-|       |        | den                    | a line                |
-| 3:50  | 9:15   | The crowbar, the door  | Carry and bring back  |
-| 4:00  | 10:00  | Quest 2 done. Level 3. | (until quest 3 has    |
-|       |        | The end card           | its ground)           |
+| 1:09  | 2:45   | Level 2. Her counter   | Coins buy something   |
+| 1:11  | 2:50   | To the broken clock;   | A fight one may walk  |
+|       |        | two boys in a ring     | past                  |
+| 1:21  | 3:10   | Quest 2. Train Street  | Finding the way by    |
+|       |        | on foot; the thief on  | looking; the hook for |
+|       |        | the roofs              | a short cut           |
+| 1:38  | 3:40   | Conductor Pang         | What a quest is       |
+| 1:49  | 4:05   | The tower yard         | A shooter; dodging    |
+|       |        |                        | a line                |
+| 2:05  | 4:35   | The crowbar, the door  | Carry and bring back  |
+| 2:15  | 4:55   | Quest 3. The train     | The ride, its view    |
+| 3:05  | 6:35   | West Market, Yee       | Asking for somebody   |
+| 3:26  | 7:20   | A fight for a lantern  | A long arm (the pole) |
+| 3:46  | 8:00   | Over the awnings with  | Jumps, and care       |
+|       |        | it, and a quiet minute |                       |
+| 4:22  | 9:10   | Quest 4. The train     |                       |
+| 4:57  | 10:20  | Old Yeung, Siu Ling    |                       |
+| 5:15  | 10:55  | The race down the      | Dash                  |
+|       |        | stair; two Visors      |                       |
+| 5:45  | 11:55  | The glass. The end     |                       |
+|       |        | card                   |                       |
 
-## Five moments (proposed, not built)
+## Five moments
 
-Jake: the slice must be full of life and action, like a trailer. Each uses
-only foes, people and rides that exist. None stops the story: miss one and
-nothing is lost. One attacker at a time still holds.
+None stops the story: miss one and nothing is lost. One attacker at a time
+still holds. 1, 2 and 4 are one list, `v2/src/game/moments.ts`; 3 is
+`v2/src/game/passing.ts`.
 
-| # | When, where          | What moves             | What you can do     |
+| # | Where                | What moves             | State               |
 |---|----------------------|------------------------|---------------------|
-| 1 | 0:15, the road in    | A Runner bursts past   | Run him down, or    |
-|   |                      | with a porter's parcel.| let him go: you     |
-|   |                      | The porter runs after, | meet him again in 4 |
-|   |                      | people jump aside      |                     |
-| 2 | 0:50, the square,    | Two Carp Boys fight    | Watch; or step in,  |
-|   | beside the way to    | each other. Eight      | and the winner      |
-|   | the stairs           | people in a ring, more | takes you on, alone.|
-|   |                      | turn to look           | Coins from the ring |
-| 3 | 3:15, Auntie Seven's | The monorail passes    | Cut while the boys  |
-|   | terrace, in the      | 17 m over the stall.   | look up: they drop  |
-|   | first fight          | Everybody looks up     | their guard for 1 s |
-| 4 | 4:45, the climb to   | The thief again, along | Follow by the       |
-|   | the clock yard       | the roofs beside the   | stairs, or hook up  |
-|   |                      | stairs. The porter     | and cut him off.    |
-|   |                      | calls for help         | Parcel back: coins  |
-| 5 | 6:40, from the train | Two Visors chase a     | Shoot from the open |
-|   |                      | Runner over the roofs  | car: one hit and he |
-|   |                      | beside the line, the   | gets away. Or watch |
-|   |                      | same way as the train  |                     |
+| 1 | The road in          | The thief runs past    | Built               |
+|   |                      | with a porter's parcel |                     |
+| 2 | The square, on the   | Two Carp Boys fight in | Built. Step in, or  |
+|   | way to the clock     | a ring of people       | walk past           |
+| 3 | The first fight      | The train passes over, | Built. The boys     |
+|   |                      | everybody looks up     | drop their guard    |
+| 4 | Train Street         | The thief again, along | Built               |
+|   |                      | the roofs              |                     |
+| 5 | Between stations     | The thief a third time | To do: riders       |
+|   |                      | on the moving train    | cannot walk on its  |
+|   |                      |                        | roof yet            |
 
-Where they land: one in the first minute, one in each dull stretch. Number
-4 is the climb's person and its hook choice, so it replaces both. In order
-of worth: 4, 3, 1, 2, 5.
+## The strangers' test
 
-**There already:** the Runner flees on his own feet; the rail runs over the
-terrace (6.5 m to the side, 17 m up); people bolt from a fight and look up
-at a fall; every stretch of the climb has hook points over it.
-
-**New, small:** a thief who is never an attacker and drops what he holds
-when hit; foes who may swing at each other and do no harm; a train told to
-come now; people who gather in a ring. One list of moments as data (place,
-when, who, what ends it), so later Districts only add lines.
-
-**Not sure of:** whether the hook saves much on the climb. No single hook
-there shortens the walk by 25 m today, so the thief's path has to be laid
-where one does. Two Visors at level 3 are never fought in number 5.
-
-Lines, all new, to be approved before they are recorded:
-
-- Porter, 1: "My parcel! Stop him! Somebody stop him!"
-- Porter, 4: "That's him! Up there, with my parcel!"
-- Porter, 4: "I can't climb. You've got a hook, haven't you?"
-- Porter, thanks: "Forty years and nobody ever brought one back."
-- Onlooker, 2: "Two bowls of noodles on the tall one."
-- Carp Boy, 2, when you step in: "This is private. Now it's about you."
+Can somebody who has never been here tell which way to go, with no marker?
+`node v2/tools/strangers.mjs <page> <folder>` stops at the start of every
+walk of quests 1 to 4, at each turn and every 40 m, and takes four pictures
+at head height that go once round. The viewers get the folder; the answers
+are in `<folder>-key`. Right at 9 of 10. Not yet run on viewers.
 
 ## Still a stand-in
 
-- Auntie Seven, Conductor Pang and every foe are capsules.
-- Past the square nothing is dressed: the road in, the rim terrace where
-  the first fight is, and the station are bare walls in the dark.
-- The train is a box.
-- Five new lines are written and not recorded: `seven.company`,
-  `boy.tea`, `seven.first`, `seven.till`, `seven.again`.
-- The second half of the cutscene's acting is the scene lane's, in rounds.
-- All menus and the HUD are plain. The skin is `v2/src/ui/skin.css`.
-
-## The dullest minute
-
-The climb to the clock yard: 278 m after the shop with nobody to talk to
-and nothing to do but run. Next to fix.
-
-## Too dark, too heavy?
-
-- **Dark.** The square and the stairs read well at phone size. The road
-  in, the rim terrace and the clock yard do not: you see windows, the
-  Courier and black. It needs lamps on those three, not more exposure.
-- **Heavy.** Not measured on a phone.
+- The Visors are capsules; their bodies are being made.
+- The new lines are written and spoken, and nobody has listened to the
+  last two takes.
 
 ## Checks
 
