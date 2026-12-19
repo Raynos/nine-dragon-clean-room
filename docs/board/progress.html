@@ -56,20 +56,50 @@ a{color:var(--jade)}
 textarea{display:block;width:100%;margin-top:4px;font:16px/1.4 Archivo,system-ui,sans-serif;color:var(--ink);background:var(--deep);border:1px solid var(--line);border-radius:6px;padding:10px;min-height:48px;resize:vertical}
 .state{min-height:24px;color:var(--jade);margin-top:6px}
 video{display:block;width:100%;height:auto;background:#000}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:10px}
+nav a{display:flex;align-items:center;min-height:44px;font-weight:700}
+#city>p{color:var(--soft);font-size:18px;margin-bottom:8px}
+.board{border-top:1px solid var(--line)}
+.board summary{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 0;min-height:44px;cursor:pointer;list-style:none}
+.board summary::-webkit-details-marker{display:none}
+.board summary h3{margin:0;font-size:22px}
+.board summary span{color:var(--jade);font-weight:700;white-space:nowrap}
+.board summary:focus-visible,.board button:focus-visible,nav a:focus-visible{outline:3px solid var(--jade);outline-offset:2px}
+.board>p{color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 18px;margin-top:20px}
+.grid a{display:block;aspect-ratio:16/10;background:var(--bg)}
+.grid img{height:100%;object-fit:cover}
+.grid figcaption{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:start}
+.grid h3{margin:0;color:var(--ink)}
+.like{font:inherit;font-weight:700;color:var(--ink);background:transparent;border:2px solid var(--soft);border-radius:6px;min-height:44px;padding:8px 18px;cursor:pointer}
+.like[aria-pressed=true]{background:var(--jade);color:#1d1210;border-color:var(--jade)}
+.like:disabled{opacity:.55;cursor:default}
+.board label{display:block;margin-top:24px;font-weight:700}
+.board textarea{background:var(--bg);border-color:var(--soft);max-width:760px}
+.board .said{padding-bottom:20px}
+@media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.opts{grid-template-columns:minmax(0,1fr)}.duo,.entry{grid-template-columns:minmax(0,1fr)}.steps li{grid-template-columns:84px minmax(0,1fr);gap:12px}}
 </style>
 </head>
 <body>
 <header class="wrap top">
   <h1>Nine Dragon City <span lang="zh-Hant">九龍城</span> progress</h1>
-  <p>The target is approved, the phone test passed, and the first real graphics are in. Newest photos come first, and your picks are below them. Updated 18 December 2026.</p>
+  <p>Everything about this game is on this one page: the mockups for each District, photos and videos of the real game, what is being built, and anything you need to decide. Updated 18 December 2026.</p>
   <p><a href="https://raynos.github.io/nine-dragon-clean-room/" target="_blank" rel="noopener" style="color:var(--jade);font-weight:700">Play the latest build</a></p>
+  <nav aria-label="On this page"><a href="#city">Mockups</a><a href="#photos">Photos and videos</a><a href="#build">What is being built</a><a href="#picks">Decisions</a></nav>
 </header>
 
 <section class="duo" aria-label="Target beside today">
   <figure><img src="m/arrival-square-d.jpg" alt="Painted target: the arrival square in the rain, with a temple, food stalls, a bounty wall and the lit Spire above"><figcaption><b>The target.</b> The arrival square, painted as a mockup. This is a goal, not a screenshot.</figcaption></figure>
   <figure><img src="p/2026-12-18-look-desktop-r10.jpg" alt="Engine today: a dark rainy square with a red temple, bright neon signs, lanterns, food stalls and long reflections on the floor"><figcaption><b>The engine today.</b> A real picture from the game engine, made entirely in code. Still missing: people, clutter, and grime you can see up close.</figcaption></figure>
 </section>
+
+<section class="deep"><div class="wrap" id="city">
+  <h2>The city, District by District</h2>
+  <p>/*LEAD*/</p>
+  <p class="state" id="likes" role="status">Loading your likes…</p>
+  <div id="boards"></div>
+</div></section>
 
 <section class="wrap" id="photos">
   <h2>Photos and videos</h2>
@@ -110,21 +140,17 @@ const log=[
  {when:'18 December',title:'The test street holds 60 fps on the iPhone',text:'WebGPU ran at 60 frames a second, twice the 30 the phone needs. The older WebGL2 path ran at 35, so it stays as a backup. The real city will be much heavier than this street.',shots:[['p/2026-12-18-spike-phone.jpg','The test street in portrait, looking up between tall walls in the rain']],tall:true}
 ];
 const steps=[
- ['Done','The design: zone brief, 24 districts, story and plan'],
- ['Done','Speed test on the iPhone'],
- ['Building','The city\'s look: materials, signs, rain and light, on a corner of the arrival square'],
- ['Building','The Courier: body, coat, face and movement work; hands, cloth and posture next'],
- ['Done','Movement, camera and the hook that picks its own anchor'],
- ['Done','Thumb controls for the phone, a lift and the monorail'],
- ['Done','The 3D plan of all 24 districts'],
- ['Done','Voices: a speech model chosen. The story is in English, the street in Chinese'],
- ['Building','Cutscenes: the first one plays with voices; better people come next'],
- ['Done','Foes and weapons for levels 1 to 6, on a grey arena'],
- ['Building','Fights: playable by thumb; the camera near walls is being fixed'],
- ['Done','The whole city in grey, walkable'],
- ['Building','A test that you can always climb back out'],
- ['Next','The arrival square, finished and playable'],
- ['Next','Through-Tower Station, West Market, Eighteen Steps, Taiping Ward and Dragon Vein']
+ ['Building','Your first ten minutes: arrival, first quest, first scene, first fight, first level up, first shop'],
+ ['Building','Taiping Ward in grey, built by hand to walk round'],
+ ['Building','The plan of the whole city: how Districts join, and what you see of one from another'],
+ ['Building','The first scene, moved into the real square, with better hair, faces and hands'],
+ ['Building','The square: look, light, and 57 people who live there'],
+ ['Next','The other Districts of levels 1 to 6, one at a time: Eighteen Steps, Dragon Vein, West Market, Through-Tower Station'],
+ ['Next','Kite Village, the small piece of the upper city you reach at level 3'],
+ ['Next','Title, loading, menus, settings and shop, designed for phone and desktop'],
+ ['Done','Moving, gliding and the hook, by thumb or keyboard'],
+ ['Done','Voices: the story in English, the street in Mandarin'],
+ ['Done','First speed test on the iPhone. The real city has not been tested on it yet']
 ];
 // Open decisions. Keep each id forever: saved picks are keyed by it. use: the option built meanwhile.
 const asks=[
@@ -173,6 +199,44 @@ const paint=id=>{const el=row(id),d=cur[id]||{};el.querySelectorAll('button').fo
   const el=row(a.id);
   el.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const was=cur[a.id]||{};cur[a.id]={...was,pick:was.pick===b.dataset.k?'':b.dataset.k};paint(a.id);save(a.id)}));
   el.querySelector('textarea').addEventListener('input',e=>{cur[a.id]={...(cur[a.id]||{}),note:e.target.value};clearTimeout(timers[a.id]);timers[a.id]=setTimeout(()=>{timers[a.id]=0;save(a.id)},500)});
+ });
+})();
+}
+</script>
+<script>
+{
+// Painted Districts. docs/board/city.mjs fills the list and copies the pictures to c/.
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const boards=/*BOARDS*/[];
+document.getElementById('boards').innerHTML=boards.map((b,i)=>`<details class="board" data-b="${esc(b.id)}"${i?'':' open'}><summary><h3>${esc(b.title)}</h3><span>${b.shots.length} pictures</span></summary><p>${esc(b.text)}</p><div class="grid">${b.shots.map(([k,name,text,img])=>`<figure><a href="${esc(img)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(img)}" alt="${esc(name)}"></a><figcaption><h3>${esc(name)}</h3><button class="like" type="button" data-k="${esc(k)}" aria-pressed="false" aria-label="Like ${esc(name)}" disabled>Like</button><p>${esc(text)}</p></figcaption></figure>`).join('')}</div><label>What is right or wrong here? Anyone with the link can read this.<textarea disabled></textarea></label><p class="state said" role="status"></p></details>`).join('');
+const state=document.getElementById('likes'),cur={},busy={},again={},timers={};
+const sec=id=>document.querySelector(`[data-b="${id}"]`);
+const paint=id=>{const el=sec(id),d=cur[id]||{likes:[],note:''};el.querySelectorAll('.like').forEach(b=>{const on=d.likes.includes(b.dataset.k);b.setAttribute('aria-pressed',String(on));b.textContent=on?'Liked':'Like'});const t=el.querySelector('textarea');if(document.activeElement!==t&&!timers[id])t.value=d.note};
+(async()=>{
+ let db=null;
+ try{db=await window.claude?.use?.('db')}catch{}
+ if(!db){state.textContent='Likes can’t be saved in this view. Tell Claude in chat which ones you like.';return}
+ const say=(id,t)=>{sec(id).querySelector('.said').textContent=t};
+ const save=async id=>{
+  if(busy[id]){again[id]=true;return}
+  busy[id]=true;say(id,'Saving…');
+  try{await db.doc('picks/'+id).set({likes:cur[id].likes,note:cur[id].note,at:new Date().toISOString()});say(id,'Saved')}
+  catch{say(id,'Not saved. Try again, or tell Claude in chat.')}
+  busy[id]=false;
+  if(again[id]){again[id]=false;save(id)}
+ };
+ const slow=setTimeout(()=>{state.textContent='Your likes are slow to load. Check your connection.'},10000);
+ let ready=false;
+ db.collection('picks').onSnapshot(snap=>{
+  clearTimeout(slow);
+  for(const d of snap.docs){if(sec(d.id)&&!busy[d.id]&&!timers[d.id]){const v=d.data();cur[d.id]={likes:Array.isArray(v.likes)?v.likes.map(String):[],note:String(v.note||'')}}}
+  boards.forEach(b=>paint(b.id));
+  if(!ready&&!snap.metadata?.fromCache){ready=true;state.textContent='Like as many as you want. It saves as you tap.';document.querySelectorAll('[data-b] button,[data-b] textarea').forEach(e=>{e.disabled=false})}
+ },()=>{clearTimeout(slow);state.textContent='Could not load your likes. Tell Claude in chat instead.'});
+ boards.forEach(b=>{
+  const el=sec(b.id),get=()=>cur[b.id]||(cur[b.id]={likes:[],note:''});
+  el.querySelectorAll('.like').forEach(x=>x.addEventListener('click',()=>{const d=get(),k=x.dataset.k;d.likes=d.likes.includes(k)?d.likes.filter(v=>v!==k):[...d.likes,k];paint(b.id);save(b.id)}));
+  el.querySelector('textarea').addEventListener('input',e=>{get().note=e.target.value;clearTimeout(timers[b.id]);timers[b.id]=setTimeout(()=>{timers[b.id]=0;save(b.id)},500)});
  });
 })();
 }
