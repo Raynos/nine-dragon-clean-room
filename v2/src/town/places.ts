@@ -32,8 +32,8 @@ export const LIVES: readonly PlaceLife[] = [
     round: [{ at: [100.8, 262, 14], r: 1.4 }, { at: [92.1, 262, -30], r: 0.45 }],
     // up the Covered Road and round the square, on the right; all of it found clear of everybody's spot (tests/town/square.test.ts)
     ways: [...square.ways, ride('dragon-gate-square/bikes', 4, (x) => (x > 105 ? roadY(x) : 262), [
-      [100, 3.5], [140, 3.5], [184, 3.5], [188, 2], [188, -1.5], [184, -3.5], [140, -3.5], [112, -4.5], [100, -4.5], [97, -9], [93, -12.5], [89, -12.5], [85, -13.5], [81, -15.5], [73, -16], [65, -15.5], [57, -14], [49, -13], [46.5, -9], [48.5, -5],
-      [49.5, -1], [49, 3], [47.5, 7], [50, 11], [52.5, 9], [56.5, 5.5], [60.5, 4.5], [68.5, 7], [72.5, 4.5], [76.5, 0.5], [84.5, -1.5], [88.5, 0], [92.5, 2.5], [96.5, 4],
+      [100, 3.5], [140, 3.5], [184, 3.5], [188, 2], [188, -1.5], [184, -3.5], [140, -3.5], [112, -4.5], [100, -4.5], [97, -9], [93, -12.5], [89, -12.5], [85, -13.5], [81, -15.5], [73, -16], [65, -15.5], [59, -14.5], [55.4, -11], [54, -6.5],
+      [53.6, -2], [54.4, 2.4], [57, 4.8], [60.5, 4.5], [68.5, 7], [72.5, 4.5], [76.5, 0.5], [84.5, -1.5], [88.5, 0], [92.5, 2.5], [96.5, 4],
     ])],
     // the wind is from the west and a little from the south: they stand over the square, and who comes up the road sees them over the temple
     kites: [
@@ -46,7 +46,7 @@ export const LIVES: readonly PlaceLife[] = [
     birds: [
       { id: 'dragon-gate-square/birds-gate', at: [97.5, 262, -0.6], wide: 2.3, many: 14 },
       { id: 'dragon-gate-square/birds-middle', at: [55.5, 262, 14], wide: 3, many: 16 },
-      { id: 'dragon-gate-square/birds-temple', at: [45.4, 262, 0.4], wide: 1.7, many: 8 },
+      { id: 'dragon-gate-square/birds-temple', at: [46, 262, 17.6], wide: 1.7, many: 8 },
     ],
   },
   {

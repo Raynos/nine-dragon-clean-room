@@ -12,7 +12,7 @@ import { Build, type Face, type P3, type Shade, type Span } from '../build';
 import { EDGE, LINE, STOPS } from '../line';
 import { trainGaps } from '../train-gaps';
 import type { PlaceDef } from '../types';
-import { ARCADE, ARCADE_LONG, AWNINGS, BAYS, BOOTHS, BOX, CARTS, COOKS, down, F, FISH, GROVES, HEART, LIFE, perches, POND, RAMP, rampAt, ROUNDS, SHED, SHOPS, SIGN, SOUTH, spots, STALLS, STEPS, T, TABLES, TAILORS, TERRACE, VEIN_GATE, VEIN_STAIR, WELL, YARD, YEE } from './plan';
+import { ARCADE, ARCADE_LONG, AWNINGS, BAYS, BOOTHS, BOX, CARTS, COOKS, down, F, FISH, GROVES, HEART, LIFE, perches, POND, RAMP, rampAt, ROUNDS, SHED, SHOPS, SIGN, SOUTH, spots, STALLS, STEPS, T, TABLES, TANK, TAILORS, TERRACE, VEIN_GATE, VEIN_STAIR, WELL, YARD, YEE } from './plan';
 
 const X = (at: number, out: 1 | -1): Face => ({ along: 'x', at, out }), Z = (at: number, out: 1 | -1): Face => ({ along: 'z', at, out });
 const { x: [X0, X1], z: [Z0, Z1] } = BOX, TRACK = STOPS['west-market'].at[0];
@@ -20,7 +20,7 @@ const { x: [X0, X1], z: [Z0, Z1] } = BOX, TRACK = STOPS['west-market'].at[0];
 /** `train`: one drawn at the platform, for a picture; `people`: grey figures on the places of plan.ts LIFE. The game has real ones */
 export function buildMarket(o: { train?: boolean; people?: boolean } = {}): Build {
   const b = new Build();
-  holds(b); arcade(b); gate(b); floor(b); ramp(b); middle(b); veinGate(b); steps(b); terrace(b); line(b, !!o.train); well(b); fish(b); lanterns(b); north(b); west(b); south(b); yee(b); street(b); fill(b);
+  holds(b); arcade(b); gate(b); heart(b); floor(b); ramp(b); middle(b); veinGate(b); steps(b); terrace(b); line(b, !!o.train); well(b); fish(b); lanterns(b); north(b); west(b); south(b); yee(b); street(b); fill(b);
   if (o.people) for (const s of LIFE.spots) b.folk(s.at[0], s.at[1], s.at[2], s.doing === 'sit');
   return b;
 }
@@ -94,14 +94,26 @@ function gate(b: Build): void {
     // (its roof's tails turn up by a storey's half: under the terrace's deck, not through it)
     b.box('slab', [x - 0.6, x + 0.6], [F + 8.2, F + 9], [54, 67]); for (const [z, c] of [[57.4, 'red'], [60.5, 'gold'], [63.6, 'red']] as const) b.box(c, [x + 0.6, x + 0.7], [F + 8.25, F + 8.95], [z - 1, z + 1], { soft: true });
   });
+}
+/** the heart of the market (plan.ts SIGN): the turning sign on its mast, and the great round tank of goldfish at its foot */
+function heart(b: Build): void {
   const { at: [sx, sy, sz], r, high } = SIGN, y0 = sy - high / 2, y1 = sy + high / 2;
   b.mark({ kind: 'turning-sign', at: [sx, y0, sz], yaw: Math.PI / 2, size: [2 * r, high, 2 * r], id: 'gau-lung-sing' }, () => {
-    b.drum('plant', sx, [y0 + 0.3, y1 - 0.3], sz, r, { soft: true }); for (const [a, c] of [[y0, y0 + 0.3], [y1 - 0.3, y1]]) b.drum('gold', sx, [a, c], sz, r + 0.2, { soft: true });
-    for (const u of [-2, 0, 2]) for (const s of [-1, 1]) { b.box('sign', [sx + s * (r + 0.02) - 0.06, sx + s * (r + 0.02) + 0.06], [y0 + 1, y1 - 1], [sz + u - 0.75, sz + u + 0.75], { soft: true }); b.box('sign', [sx + u - 0.75, sx + u + 0.75], [y0 + 1, y1 - 1], [sz + s * (r + 0.02) - 0.06, sz + s * (r + 0.02) + 0.06], { soft: true }); }
-    b.drum('trim', sx, [y1, 272.4], sz, 0.3, { soft: true });
+    b.drum('trim', sx, [y0 + 0.3, y1 - 0.3], sz, r, { soft: true }); for (const [a, c] of [[y0, y0 + 0.3], [y1 - 0.3, y1]]) b.drum('jade', sx, [a, c], sz, r + 0.2, { soft: true });
+    for (const s of [-1, 1]) { b.box('jade', [sx + s * (r + 0.02) - 0.06, sx + s * (r + 0.02) + 0.06], [y0 + 1.2, y1 - 1.2], [sz - 1.7, sz + 1.7], { soft: true }); b.box('jade', [sx - 1.7, sx + 1.7], [y0 + 1.2, y1 - 1.2], [sz + s * (r + 0.02) - 0.06, sz + s * (r + 0.02) + 0.06], { soft: true }); }
+    b.drum('trim', sx, [y1, y1 + 1.4], sz, 0.3, { soft: true });
   });
-  // the arm it hangs from: out of the terrace, over the street, to a post
-  b.box('metal', [sx - 0.3, sx + 0.3], [272.4, 273.1], [50, 70.6], { soft: true }); column(b, sx, 70.4, 272.4, 0.35);
+  b.drum('red', sx, [F, y0], sz, 0.34); for (let i = 1; i < 4; i++) b.drum('gold', sx, [F + i * 2.6, F + i * 2.6 + 0.18], sz, 0.42, { soft: true });
+  b.drum('red', sx, [y0 - 0.5, y0], sz, 1.3, { soft: true });
+  const t = TANK.r, top = F + TANK.high, k = t / Math.SQRT2;
+  b.mark({ kind: 'great-tank', at: [sx, F, sz], yaw: Math.PI / 2, size: [2 * t, TANK.high, 2 * t], id: 'great-tank' }, () => {
+    b.drum('slab', sx, [F, F + 0.6], sz, t, soft); b.drum('cold', sx, [F + 0.6, top - 0.14], sz, t - 0.16, soft); b.drum('gold', sx, [top - 0.14, top], sz, t - 0.04, soft);
+    for (let i = 0; i < 8; i++) { const a = (i / 8) * 2 * Math.PI; b.drum('gold', sx + Math.sin(a) * (t - 0.12), [F + 0.6, top - 0.14], sz + Math.cos(a) * (t - 0.12), 0.05, soft); }
+    // the fish, as big as a hand and bigger, round and round
+    for (let i = 0; i < 18; i++) { const a = i * 2.4, y = F + 0.95 + ((i * 7) % 11) * 0.11, c: P3 = [sx + Math.sin(a) * (t - 0.14), y, sz + Math.cos(a) * (t - 0.14)], w = 0.16 + (i % 3) * 0.05, u: P3 = [Math.cos(a) * w, 0, -Math.sin(a) * w]; b.beam(i % 4 ? 'ember' : 'gold', [c[0] - u[0], c[1], c[2] - u[2]], [c[0] + u[0], c[1] + 0.03, c[2] + u[2]], 0.05, w * 0.9, soft); }
+    // (what the body meets: two squares that a round of this size holds)
+    b.box('slab', [sx - k, sx + k], [F, top], [sz - k, sz + k], { ghost: true }); b.box('slab', [sx - k, sx + k], [F, top], [sz - k, sz + k], { ghost: true, rot: { x: 0, y: Math.sin(Math.PI / 8), z: 0, w: Math.cos(Math.PI / 8) } });
+  });
 }
 
 // ---------------------------------------------------------------- the floor: one level, whole but for the well
@@ -325,7 +337,7 @@ function street(b: Build): void {
   COOKS.forEach((x, i) => { stall(b, x, F, 82, -1, dyes[(i + 1) % 5], 20 + i, 'cook'); b.drum('metal', x + 0.8, [F + 0.95, F + 1.35], 82, 0.42); });
   for (const [x, z] of TABLES) b.table(x, F, z);
   // lamps down the middle, strings of bulbs from them to the ramp and the south row
-  for (const x of [-184, -194, -204, -214]) { b.box('red', [x - 0.08, x + 0.08], [F, F + 4.6], [76.7, 76.86]); b.drum('glow', x, [F + 3.8, F + 4.5], 76.8, 0.3, { soft: true }); b.beam('rail', [x, F + 4.6, 76.8], [x, F + 6, SOUTH.z - 0.4], 0.04, 0.04, { soft: true }); b.washing([x, F + 4.6, 76.8], [x + 10, F + 4.6, 76.8], 0, 1); }
+  for (const x of [-184, -194, -204, -214]) { b.box('red', [x - 0.08, x + 0.08], [F, F + 4.6], [76.7, 76.86]); b.box('slab', [x - 0.26, x + 0.26], [F, F + 0.7], [76.5, 77.06]); b.drum('glow', x, [F + 3.8, F + 4.5], 76.8, 0.3, { soft: true }); b.beam('rail', [x, F + 4.6, 76.8], [x, F + 6, SOUTH.z - 0.4], 0.04, 0.04, { soft: true }); b.washing([x, F + 4.6, 76.8], [x + 10, F + 4.6, 76.8], 0, 1); }
   for (let x = -219; x < -184; x += 10.6) b.washing([x, F + 6.4, 62.4], [x + 5, F + 5.4, 78], 9, 660 + Math.round(-x));
   b.washing([-231, F + 6, 33], [-216.5, F + 6.6, 33], 8, 651); b.washing([-231, F + 6, 52], [-214, F + 6.6, 52], 8, 652);
 }
