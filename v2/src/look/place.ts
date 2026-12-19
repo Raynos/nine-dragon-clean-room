@@ -62,12 +62,12 @@ const paintList = Object.values(HOME_PAINT);
  * lifts its colours in sunlight (surface.ts), so these are written under the albedo they end at.
  */
 const SHADES: Record<string, { s: SurfaceId; c: RGB; pick?: readonly RGB[] }> = {
-  floor: { s: S.stone, c: [0.34, 0.31, 0.27] },
+  floor: { s: S.stone, c: [0.33, 0.29, 0.235] },
   wall: { s: S.plaster, c: [0.38, 0.33, 0.25] },
   ochre: { s: S.plaster, c: [0.41, 0.29, 0.13] }, blush: { s: S.plaster, c: [0.42, 0.25, 0.19] },
   mint: { s: S.plaster, c: [0.24, 0.32, 0.22] }, pale: { s: S.plaster, c: [0.25, 0.3, 0.33] },
-  mass: { s: S.concrete, c: [0.42, 0.38, 0.31] },
-  slab: { s: S.concrete, c: [0.45, 0.41, 0.34] },
+  mass: { s: S.concrete, c: [0.38, 0.325, 0.24] },
+  slab: { s: S.concrete, c: [0.41, 0.36, 0.28] },
   trim: { s: S.paintedMetal, c: [0.1, 0.12, 0.12] },
   bars: { s: S.paintedMetal, c: [0.12, 0.3, 0.25] },
   room: { s: S.plaster, c: [0.1, 0.1, 0.11] },
