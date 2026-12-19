@@ -89,7 +89,7 @@ function figure(rig: Rig, p: BodyParams, out: wear.Outfit, bones: number[], prop
     sk.clear(); sk.add(bone, 1);
     g.grid(nu, nv, (i, j) => { const b = Math.asin(y0) + ((Math.PI / 2 - Math.asin(y0)) * i) / nv, a = (j / nu) * Math.PI * 2; return g.vert(v.set(cx + Math.sin(a) * Math.cos(b) * rx, cy + Math.sin(b) * ry, cz + Math.cos(a) * Math.cos(b) * rz), sk, 0, 0, 0, col); });
   };
-  const k = rig.m.hk, top = rig.m.H + rig.m.sole, z = rig.restPos[id.head].z + 0.01, hair = out.hair.col.map((c) => c * 1.6);
+  const k = rig.m.hk, top = rig.m.H + rig.m.sole, z = rig.restPos[id.head].z + 0.01, hair = out.hair.col.map((c) => c * 0.7);
   blob(id.head, 0, top - 0.115 * k, z + 0.012, 0.072 * k, 0.112 * k, 0.086 * k, tone, 8, 6);
   blob(id.head, 0, top - 0.155 * k, z + 0.1 * k, 0.012 * k, 0.02 * k, 0.016 * k, tone, 4, 2);
   blob(id.neck, 0, (rig.restPos[id.neck].y + rig.restPos[id.head].y) / 2, rig.restPos[id.neck].z, 0.052 * k, 0.1 * k, 0.052 * k, tone, 6, 3);
