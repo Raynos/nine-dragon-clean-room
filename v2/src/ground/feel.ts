@@ -1,0 +1,61 @@
+// Feels the floors out of a hand-built city's colliders, for flat-nav.ts. It runs when the site is built and in tests,
+// never on the page. Only ground somebody can get to is kept: from where the hero starts, by walking, stepping off
+// edges and throwing the hook. The rest is the roofs of buildings nobody stands on.
+import RAPIER from '@dimforge/rapier3d-compat';
+import type { Anchor, Vec } from '../core/hook';
+import { G_PLATFORM, G_WORLD, groups, type Physics } from '../core/physics';
+import { M } from '../metrics';
+import { DIRS, floorAt, MAX_FALL, PITCH, sides, STEP, type FlatData } from './flat-nav';
+
+const NO_TURN = { x: 0, y: 0, z: 0, w: 1 };
+
+export function feel(phys: Physics, box: { min: Vec; max: Vec }, starts: readonly Vec[], anchors: readonly Anchor[]): FlatData {
+  const { min, max } = box, nx = Math.floor((max.x - min.x) / PITCH) + 1, nz = Math.floor((max.z - min.z) / PITCH) + 1;
+  const body = new RAPIER.Capsule(0.32, M.bodyRadius - 0.02), solid = groups(0xffff, G_WORLD | G_PLATFORM), flat = Math.cos(((M.slopeClimb - 8) * Math.PI) / 180);
+  // room to stand: from a step's height up, so the next stair is not a wall
+  const room = (x: number, y: number, z: number): boolean => !phys.world.intersectionWithShape({ x, y: y + M.stepHeight + 0.62, z }, NO_TURN, body, undefined, solid);
+  // floor all round the feet: the very edge of a deck is no place to send anybody
+  const footing = (x: number, y: number, z: number): boolean => [[0.22, 0], [-0.22, 0], [0, 0.22], [0, -0.22]].every(([a, b]) => !!phys.cast(x + a, y + M.stepHeight + 0.1, z + b, 0, -1, 0, 2 * M.stepHeight + 0.2));
+  const first = new Uint32Array(nx * nz + 1), ys: number[] = [], col: number[] = [];
+  for (let c = 0; c < nx * nz; c++) {
+    const x = min.x + (c % nx) * PITCH, z = min.z + Math.floor(c / nx) * PITCH;
+    for (let y = max.y; y > min.y;) {
+      const h = phys.cast(x, y, z, 0, -1, 0, y - min.y);
+      if (!h) break;
+      if (h.t > 1e-4) { y -= h.t; if (h.ny >= flat && room(x, y, z) && footing(x, y, z)) { ys.push(y); col.push(c); } }
+      y -= 0.2; // on down through what was hit
+    }
+    first[c + 1] = ys.length;
+  }
+  const all: FlatData = { min, nx, nz, first, y: Float32Array.from(ys), drops: new Uint32Array(0) }, n = ys.length, side = sides(all, Uint32Array.from(col));
+  const drops: number[] = [];
+  for (let a = 0; a < n; a++) for (let s = 0; s < 4; s++) {
+    if (side[a * 8 + s] >= 0) continue;
+    // off the edge: clear air beside it, and a floor not too far down
+    const [dx, dz] = DIRS[s], x = min.x + (col[a] % nx) * PITCH, z = min.z + Math.floor(col[a] / nx) * PITCH, y = ys[a];
+    const far = [2, 3].find((k) => room(x + dx * k * PITCH, y, z + dz * k * PITCH));
+    if (!far || !room(x + dx * PITCH, y, z + dz * PITCH)) continue;
+    const i = (col[a] % nx) + dx * far, k = Math.floor(col[a] / nx) + dz * far;
+    if (i < 0 || k < 0 || i >= nx || k >= nz) continue;
+    for (let b = first[k * nx + i]; b < first[k * nx + i + 1]; b++) if (ys[b] < y - STEP) { if (y - ys[b] <= MAX_FALL) drops.push(a, b); break; }
+  }
+  // ---- what can be got to
+  const near = (p: Vec, r = 2.5): number => {
+    const i0 = Math.round((p.x - min.x) / PITCH), k0 = Math.round((p.z - min.z) / PITCH), w = Math.ceil(r / PITCH);
+    let best = -1, bd = r;
+    for (let k = k0 - w; k <= k0 + w; k++) for (let i = i0 - w; i <= i0 + w; i++) { const f = floorAt(all, i, k, p.y, r); if (f < 0) continue; const e = Math.hypot(min.x + i * PITCH - p.x, ys[f] - p.y, min.z + k * PITCH - p.z); if (e < bd) { bd = e; best = f; } }
+    return best;
+  };
+  const down = new Map<number, number[]>();
+  for (let i = 0; i < drops.length; i += 2) { const l = down.get(drops[i]); if (l) l.push(drops[i + 1]); else down.set(drops[i], [drops[i + 1]]); }
+  const keep = new Uint8Array(n), queue: number[] = [];
+  const take = (f: number): void => { if (f >= 0 && !keep[f]) { keep[f] = 1; queue.push(f); } };
+  for (const s of starts) { const f = near(s, 0.8); if (f < 0) throw new Error(`nobody can stand at ${s.x}, ${s.y}, ${s.z}`); take(f); }
+  for (const a of anchors) take(near(a.land));
+  for (const a of queue) { for (let s = 0; s < 8; s++) take(side[a * 8 + s]); for (const b of down.get(a) ?? []) take(b); }
+  const id = new Int32Array(n).fill(-1), y: number[] = [], start = new Uint32Array(nx * nz + 1);
+  for (let c = 0; c < nx * nz; c++) { for (let a = first[c]; a < first[c + 1]; a++) if (keep[a]) { id[a] = y.length; y.push(ys[a]); } start[c + 1] = y.length; }
+  const kept: number[] = [];
+  for (let i = 0; i < drops.length; i += 2) if (keep[drops[i]]) kept.push(id[drops[i]], id[drops[i + 1]]);
+  return { min, nx, nz, first: start, y: Float32Array.from(y), drops: Uint32Array.from(kept) };
+}

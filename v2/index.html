@@ -82,7 +82,7 @@
 <script>
   // which page this is, before anything is drawn: the city has a title over it, the test pages have not. A driven browser that only walks the city gets no cover
   (function (q, c) {
-    if (q.get('city') !== '1' || q.get('arena') === '1' || q.has('still') || (navigator.webdriver && (q.has('at') || q.has('walk')) && !q.has('cover'))) return;
+    if (q.get('city') !== '1' || q.get('arena') === '1' || q.has('place') || q.has('still') || (navigator.webdriver && (q.has('at') || q.has('walk')) && !q.has('cover'))) return;
     c.add('city');
     if (q.get('dev') === '1') c.add('dev');
     // a script that never comes (a new build took its place, or the line dropped): say so, and offer another try
