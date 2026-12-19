@@ -24,7 +24,9 @@ import { daylight, SUN } from './light';
 import { Massing } from './massing';
 import type { Shot } from './taiping-ward/cameras';
 
-const PLACES: Record<string, () => Promise<{ build: () => Build; spawn: { x: number; y: number; z: number }; shots: Record<string, Shot> }>> = {
+/** `sun`: the middle of what the one shadow picture has to hold, and how far it reaches from there. `north`: start looking north, not west */
+const PLACES: Record<string, () => Promise<{ build: () => Build; spawn: { x: number; y: number; z: number }; shots: Record<string, Shot>; name?: string; sun?: { mid: readonly [number, number, number]; half: number }; north?: boolean }>> = {
+  'through-tower-station': async () => { const [l, c] = await Promise.all([import('./through-tower-station/layout'), import('./through-tower-station/cameras')]); return { build: () => l.buildStation({ train: true }), spawn: l.SPAWN, shots: c.SHOTS, name: 'Through-Tower Station', sun: { mid: [16, 275, -142], half: 112 }, north: true }; },
   'taiping-ward': async () => { const [l, c] = await Promise.all([import('./taiping-ward/layout'), import('./taiping-ward/cameras')]); return { build: l.buildTaiping, spawn: l.SPAWN, shots: c.SHOTS }; },
 };
 
@@ -53,16 +55,16 @@ export async function bootPlace(tier: Tier, q: URLSearchParams): Promise<void> {
   view.scene.fog = new THREE.Fog(0xc4d6e2, 150, 1400); view.camera.far = 1500;
   view.sun.visible = view.fill.visible = false;
   // one sun that stands still, and one shadow picture of everything, drawn once
-  const sun = new THREE.DirectionalLight(0xffeccc, 4.6), mid = new THREE.Vector3(-92, 214, 60);
-  sun.target.position.copy(mid); sun.position.copy(mid).addScaledVector(new THREE.Vector3(...SUN), 130); sun.castShadow = true;
-  sun.shadow.mapSize.setScalar(tier.shadowMap * 2); sun.shadow.normalBias = 0.12; sun.shadow.bias = -0.0004; Object.assign(sun.shadow.camera, { left: -78, right: 78, top: 78, bottom: -78, near: 1, far: 270 }); sun.shadow.autoUpdate = false; sun.shadow.needsUpdate = true;
+  const sun = new THREE.DirectionalLight(0xffeccc, 4.6), mid = new THREE.Vector3(...(place0.sun?.mid ?? [-92, 214, 60])), half = place0.sun?.half ?? 78;
+  sun.target.position.copy(mid); sun.position.copy(mid).addScaledVector(new THREE.Vector3(...SUN), half * 1.67); sun.castShadow = true;
+  sun.shadow.mapSize.setScalar(tier.shadowMap * 2); sun.shadow.normalBias = 0.12; sun.shadow.bias = -0.0004; Object.assign(sun.shadow.camera, { left: -half, right: half, top: half, bottom: -half, near: 1, far: half * 3.46 }); sun.shadow.autoUpdate = false; sun.shadow.needsUpdate = true;
   view.scene.add(sun, sun.target);
   const body = courier(grey);
   view.setBody(body); view.onPose = (h, feet) => { body.position.set(feet.x, feet.y, feet.z); body.rotation.y = h.facing; };
   // (for a picture: thugs, dark but for their visors)
   for (const [x, y, z] of shot?.foes ?? []) { const c = courier(grey); c.position.set(x, y, z); c.rotation.y = Math.atan2(shot!.hero[0] - x, shot!.hero[2] - z); const visor = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.06, 0.06), new THREE.MeshBasicNodeMaterial({ color: 0x3dff9a })); visor.position.set(0, 1.64, 0.13); c.add(visor); view.scene.add(c); }
   const hero = new Mover(place, spawn), rescue = new Rescue(hero, () => spawn), cam = new SpringCamera(phys), input = new Input(canvas);
-  cam.yaw = Math.PI / 2; hero.facing = -Math.PI / 2;
+  cam.yaw = place0.north ? 0 : Math.PI / 2; hero.facing = place0.north ? Math.PI : -Math.PI / 2;
   const drawTouch = touchControls(input, !shot && (matchMedia('(pointer: coarse)').matches || q.get('touch') === '1'));
   const resize = (): void => view.resize(innerWidth, innerHeight, Math.min(devicePixelRatio, tier.maxDpr));
   addEventListener('resize', resize); resize();
@@ -96,7 +98,7 @@ export async function bootPlace(tier: Tier, q: URLSearchParams): Promise<void> {
     cam.speedFov = damp(cam.speedFov, Math.max(0, (hero.speed - M.sprintSpeed) / (M.topSpeed - M.sprintSpeed)) * 12, 5, dt);
     cam.update(dt, feet, innerWidth / innerHeight, { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) });
     view.draw(hero, feet, cam, k); drawTouch(hero.hook !== null); live?.(now);
-    if (now - tagged > 250) { tagged = now; tag.textContent = `Taiping Ward, height ${hero.pos.y.toFixed(0)} m at ${hero.pos.x.toFixed(0)}, ${hero.pos.z.toFixed(0)}\n${hero.st}, ${hero.speed.toFixed(1)} m/s${document.body.classList.contains('touch') ? '' : '\nclick to look; WASD run, Space jump (hold to glide), Shift dodge, Q hook, R start'}`; }
+    if (now - tagged > 250) { tagged = now; tag.textContent = `${place0.name ?? 'Taiping Ward'}, height ${hero.pos.y.toFixed(0)} m at ${hero.pos.x.toFixed(0)}, ${hero.pos.z.toFixed(0)}\n${hero.st}, ${hero.speed.toFixed(1)} m/s${document.body.classList.contains('touch') ? '' : '\nclick to look; WASD run, Space jump (hold to glide), Shift dodge, Q hook, R start'}`; }
   });
   (window as any).__place = { hero, cam, place, view, grey, light, renderer, input, shots: place0.shots, frames: 0, fixed, draws, massing, pose: (s: Shot | string) => { shot = typeof s === 'string' ? place0.shots[s] : s; tag.style.display = 'none'; pose(shot); } };
 }

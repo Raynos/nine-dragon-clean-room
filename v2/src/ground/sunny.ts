@@ -1,4 +1,5 @@
 // What the Sunny City is made of, in the order the story opens it. A District is in the game once it is in this list.
 import type { PlaceDef } from '../places/types';
+import { place as throughTowerStation } from '../places/through-tower-station/layout';
 
-export const SUNNY: readonly PlaceDef[] = [];
+export const SUNNY: readonly PlaceDef[] = [throughTowerStation];

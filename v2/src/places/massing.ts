@@ -122,7 +122,11 @@ export function massing(built: ReadonlySet<string> = new Set()): { walls: Wall[]
     [...OPENINGS.map((o) => o.box), ...DISTRICTS.map((d) => d.box)].filter((b) => spans(b, axis, plane) && [0, 1, 2].every((k) => lo(b, k) < hi(self, k) - 0.01 && hi(b, k) > lo(self, k) + 0.01)).map((b) => over(b, u, v));
   for (const m of MASS) if (!m.keep && lo(m.box, 1) >= DECK - 0.5) walls.push(...shell(m.box, STONE_TINT, into(m.box), ALL.filter(([a, far]) => a !== 1 || far)));
   // what is cut out of the Podium: a floor and walls for each cut, walls alone for a Well
-  for (const o of OPENINGS) walls.push(...shell(o.box, STONE_TINT, air(o.box), ALL.filter(([a, far]) => (a !== 1 || (o.cut && !far)))));
+  // (a Well has walls only where it is sunk in the Podium: over the deck it is open air, and you look into it from the rim)
+  for (const o of OPENINGS) {
+    const box = o.cut || hi(o.box, 1) <= DECK ? o.box : { min: o.box.min, size: [o.box.size[0], Math.max(0, DECK - lo(o.box, 1)), o.box.size[2]] };
+    if (box.size[1] > 0) walls.push(...shell(box, STONE_TINT, air(o.box), ALL.filter(([a, far]) => (a !== 1 || (o.cut && !far)))));
+  }
   // links: a bare deck, enough to read a bridge, a stair or a road against the sky
   for (const l of LINKS) {
     const pts = [l.a.at, ...(l.via ?? []), l.b.at];
