@@ -44,16 +44,11 @@ const FIRST = {
 export const LINES = { ...FIRST, ...QUEST_LINES } as const;
 export type LineId = keyof typeof LINES;
 
-/** (until quests/lines.ts says so itself) */
-const THROUGH: Partial<Record<LineId, Through>> = { 'ma.morning': 'speaker', 'ma.walk': 'speaker', 'ma.please': 'speaker', 'visor.no-crack': 'helmet', 'hawk.nothing': 'helmet', 'mask.closed': 'mask' };
 const MORE: Partial<Record<LineId, Partial<Line>>> = {
   // the old announcement itself, failing: so it is that very recording, and it stops inside its last word
-  'ma.please': { text: QUEST_LINES['ma.walk'].text, sub: 'The stairs are quite safe. Please w...', takes: QUEST_LINES['ma.walk'].takes, breaks: true },
+  'ma.please': { text: QUEST_LINES['ma.walk'].text, sub: 'The stairs are quite safe. Please w...', takes: QUEST_LINES['ma.walk'].takes, through: 'speaker', breaks: true },
 };
-export const line = (id: LineId): Line => {
-  const l: Line = LINES[id], through = l.through ?? THROUGH[id];
-  return { ...l, ...(through ? { through } : {}), ...MORE[id] };
-};
+export const line = (id: LineId): Line => ({ ...LINES[id], ...MORE[id] });
 
 /** the words without the notes */
 export const spoken = (text: string): string => text.replace(/\[[^\]]*\]/g, ' ').replace(/\s+/g, ' ').trim();

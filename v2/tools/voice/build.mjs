@@ -4,6 +4,8 @@
 // any named here are added. A take whose recording, text and tools are as they were is left as it is.
 // So: put a new recording in its place, run this, done.
 //   node v2/tools/voice/build.mjs [line.take ...]        (take counts from 1; train.mjs must have run once)
+//   node v2/tools/voice/build.mjs --repo                 also put every clip in v2/voices/, to be committed: a build made
+//                                                        elsewhere then has them. Once that folder is there it is kept up
 import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
@@ -15,6 +17,7 @@ import { CACHE } from './words.mjs';
 
 const FROM = process.env.VOICES ?? join(homedir(), '.cache', 'nine-dragon-voices');
 const STORE = process.env.VOICE_STORE ?? join(homedir(), '.cache', 'nine-dragon-voices', 'built');
+const REPO = join(import.meta.dirname, '../../voices');
 const TO = join(import.meta.dirname, '../../src/audio/voices');
 for (const d of [join(TO, 'tracks'), join(TO, 'clips'), STORE]) mkdirSync(d, { recursive: true });
 const hash = (...parts) => { const h = createHash('sha256'); for (const p of parts) h.update(p); return h.digest('hex').slice(0, 8); };
@@ -58,6 +61,13 @@ for (const id of Object.keys(LINES)) line(id).takes.forEach((take, i) => {
 const known = new Set(Object.keys(LINES).flatMap((id) => line(id).takes.map((_, i) => `${id}.${i + 1}`)));
 for (const f of readdirSync(join(TO, 'tracks'))) if (!known.has(f.replace(/\.json$/, ''))) rmSync(join(TO, 'tracks', f));
 for (const key of Object.keys(made)) if (!known.has(key)) { rmSync(join(STORE, `${key}.${made[key].stamp}.m4a`), { force: true }); delete made[key]; }
+if (process.argv.includes('--repo') || existsSync(REPO)) {
+  const want = new Set(Object.entries(stamps).map(([k, s]) => `${k}.${s}.m4a`));
+  mkdirSync(REPO, { recursive: true });
+  for (const f of readdirSync(REPO)) if (f.endsWith('.m4a') && !want.has(f)) rmSync(join(REPO, f));
+  for (const f of want) if (!existsSync(join(REPO, f))) copyFileSync(join(STORE, f), join(REPO, f));
+  console.log(`${want.size} clips in ${REPO}`);
+}
 const list = (o) => `{\n${Object.entries(o).map(([k, v]) => ` ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n')}\n}\n`;
 writeFileSync(join(STORE, 'made.json'), list(made));
 writeFileSync(join(TO, 'lengths.json'), list(lengths)); writeFileSync(join(TO, 'stamps.json'), list(stamps));
