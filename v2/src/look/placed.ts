@@ -12,6 +12,7 @@ import { Geo, S } from './geo';
 import { KitBatch } from './kit';
 import { OPEN, applyLight } from './day';
 import { rimLine, rimPath, rimTrains } from './rim';
+import { STEAM } from '../places/dragon-vein/plan';
 import { farCity, type FarMark, type FarWall } from './far';
 import { dressInto, shadeHex, WEIGHT, type HomeCell, type PlaceInput, type PlaceMark, type PlacePart } from './place';
 import { bountyWall, lanternString, paifang, temple } from './sets';
@@ -143,6 +144,8 @@ export function setPiece(look: Look, chunk: KitChunk, m: PlaceMark, parts: reado
     look.air.addSteam(x - r * 0.3, y + 0.4, z, r * 0.7);
     look.air.addSteam(x + r * 0.35, y + 0.6, z + r * 0.2, r * 0.8);
     look.air.addSteam(x, y + 3.5, z - r * 0.2, r);
+    // the Well's vent is the one that lifts an umbrella: a column to where the ride ends
+    if (m.id === 'vein-steam') look.air.addColumn(STEAM.at[0], y + 0.5, STEAM.at[1], STEAM.r, STEAM.y[1]);
     return true;
   }
   if (m.kind === 'day-sign') {
