@@ -2,7 +2,7 @@
 // (ui/touch.ts), reads where the thumbs are and stays out of their way.
 import type { Insets } from '../ui/thumbs';
 import { SPRINT_R, thumbLayout } from '../ui/thumbs';
-import type { ScenePlayer } from './player';
+import type { Said, ScenePlayer } from './player';
 import { subtitleBox, subtitles, SIZES, type SubBox, type SubSize } from './subtitles';
 
 const KEY = 'nine-dragon-subtitles';
@@ -29,7 +29,12 @@ function saved(): SubSize {
 
 export interface ScenePage { draw(dt: number): void; size: SubSize; readonly box: SubBox }
 
-export function scenePage(scenes: ScenePlayer): ScenePage {
+/** what this layer needs of the scenes; NO_SCENES for a page that has none, only a street that talks */
+export type Scenes = Pick<ScenePlayer, 'said' | 'hold' | 'main' | 'framed' | 'dip' | 'subsTop'>;
+export const NO_SCENES: Scenes = { said: () => [], hold: () => 0, main: null, framed: false, dip: 0, subsTop: 0 };
+
+/** `also`: what is said outside the scenes (Town.said) */
+export function scenePage(scenes: Scenes, also: () => readonly Said[] = () => []): ScenePage {
   const style = document.createElement('style'), layer = document.createElement('div');
   style.textContent = CSS;
   layer.id = 'scene';
@@ -80,7 +85,7 @@ export function scenePage(scenes: ScenePlayer): ScenePage {
       if (say.textContent !== label) say.textContent = label;
       if (held !== ring) done.style.strokeDashoffset = String(RING * (1 - (ring = held)));
       if (scenes.dip !== black) dip.style.opacity = String((black = scenes.dip));
-      const now = subtitles(scenes.said(), box.across)[0], id = now ? `${now.id}|${now.text}` : '';
+      const now = subtitles([...scenes.said(), ...also()], box.across)[0], id = now ? `${now.id}|${now.text}` : '';
       if (id === was) return;
       was = id;
       sub.style.visibility = now ? 'visible' : 'hidden';

@@ -18,8 +18,6 @@ export interface Walk { pts: Float32Array; length: number }
 export type Role = 'vendor' | 'doer' | 'sitter' | 'stroller' | 'porter';
 export interface Resident {
   id: string; role: Role; voice: StreetVoiceId; seed: number;
-  /** who sits or stands together talks together: the same number */
-  circle: number;
   /** m/s on an ordinary day */
   pace: number;
   /** where they stop, in turn, and for how long (s). One stop alone: they stay there */
@@ -41,9 +39,8 @@ export function planTown(district: string, marks: readonly Mark[], life: Life, n
     const sin = Math.sin(m.face), cos = Math.cos(m.face), g = nav.nearest({ x: m.x + sin * out + cos * side, y: m.y, z: m.z + cos * out - sin * side }, 0.5);
     return g && { x: g.x, y: g.y, z: g.z, face: m.face + turn, kind, dry: m.dry || m.kind === 'stall', ...(act && { act }) };
   };
-  let circles = 0;
-  const live = (role: Role, voice: StreetVoiceId, stops: Resident['stops'], pace = 1.15, circle = ++circles): Resident => {
-    const r: Resident = { id: `${district}/${role}-${residents.length}`, role, voice, seed: 1 + Math.floor(rng.next() * 1e6), circle, pace: pace * rng.range(0.9, 1.12), stops, walks: [], refuge: null };
+  const live = (role: Role, voice: StreetVoiceId, stops: Resident['stops'], pace = 1.15): Resident => {
+    const r: Resident = { id: `${district}/${role}-${residents.length}`, role, voice, seed: 1 + Math.floor(rng.next() * 1e6), pace: pace * rng.range(0.9, 1.12), stops, walks: [], refuge: null };
     residents.push(r);
     return r;
   };
@@ -64,14 +61,13 @@ export function planTown(district: string, marks: readonly Mark[], life: Life, n
       const a = (i * 2 * Math.PI) / n, row = Math.floor(i / 4), s = form === 'rows' ? spot(heart, 1.2 - row * 1.7, ((i % 4) - 1.5 + (row % 2 ? 0.4 : 0)) * 1.7, 0, pose, { name: act, every }) : spot(heart, Math.cos(a) * ring, Math.sin(a) * ring, Math.PI + a, pose, { name: act, every });
       if (s) all.push(s);
     }
-    const c = ++circles;
-    who.forEach((v, i) => { if (all[i]) live('doer', v, [{ spot: all[i], secs: Infinity }], 1.15, c); });
+    who.forEach((v, i) => { if (all[i]) live('doer', v, [{ spot: all[i], secs: Infinity }]); });
     joins.push(...all.slice(who.length));
   }
   // ---- people who sit together, a little turned to each other
   for (const [i, m] of of('bench').slice(0, life.benches).entries()) {
-    const who = life.circles[i % life.circles.length], half = (who.length - 1) / 2, s = who.flatMap((_, k) => spot(m, (k - half) ** 2 * 0.12, (k - half) * 0.95, -(k - half) * 0.75, 'sit') ?? []), c = ++circles;
-    if (s.length === who.length) who.forEach((v, k) => live('sitter', v, [{ spot: s[k], secs: Infinity }], 1.15, c));
+    const who = life.circles[i % life.circles.length], half = (who.length - 1) / 2, s = who.flatMap((_, k) => spot(m, (k - half) ** 2 * 0.12, (k - half) * 0.95, -(k - half) * 0.75, 'sit') ?? []);
+    if (s.length === who.length) who.forEach((v, k) => live('sitter', v, [{ spot: s[k], secs: Infinity }]));
   }
 
   // ---- and who walks between it all

@@ -47,7 +47,7 @@ export const LIFE: Readonly<Record<string, Life>> = {
       what: 'Nobody leaves the square without a bow to the temple, and one in three rings its bell',
       at: 'landmark',
       people: { who: ['granny', 'porter', 'shop', 'granny', 'tiles'], form: 'rows', pose: 'stand', act: 'nod', every: 7, joins: 5 },
-      sound: { id: 'bell', every: 16, volume: 0.5, pitch: 0.75, reach: 70 },
+      sound: { id: 'bell', every: 16, volume: 0.5, pitch: 0.4, reach: 70 },
       air: 'incense',
     },
     stalls: 14, sellers: ['bun', 'skewer', 'shop'],
