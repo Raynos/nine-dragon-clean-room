@@ -22,6 +22,7 @@ import { M } from '../metrics';
 import { FrameGovernor, TickClock } from '../render/frames';
 import type { Tier } from '../render/tier';
 import { View } from '../render/view';
+import { drawStops } from '../ui/stops';
 import { touchControls } from '../ui/touch';
 import { CityLook } from './look';
 import { rideSpecs, shutRides } from './rides';
@@ -127,6 +128,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
     look.draw(now, cam.eye, hero.zip?.a ?? (still ? null : hero.hook));
     view.draw(hero, feet, cam, k);
     drawTouch(hero.hook !== null);
+    drawStops(rides);
     live?.(now);
     if (now - tagged > 250 && !still) {
       tagged = now;
