@@ -23,6 +23,8 @@ export interface LookCtx {
   time: N;
   /** 0 dry .. 1 soaked */
   wet: N;
+  /** a number written into every shader's text: change it to defeat the browser's pipeline cache and time a cold load */
+  salt?: number;
   /** true on the WebGL2 backend */
   isGL: boolean;
 }
@@ -204,13 +206,13 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
 
   // light: the baked lamp field as soft fill; cloth takes it from both sides
   const off = float(1).sub(is(S.cloth));
-  const fill = ctx.lamps.at(P.add(Ng.mul(off.mul(ctx.lamps.cell * 0.75)))).mul(ctx.lamps.gain).mul(1 / Math.PI).mul(off.mul(0.55).add(0.45));
+  const fill = ctx.lamps.fill(P, Ng, off).mul(off.mul(0.55).add(0.45));
   const flick = sin(ctx.time.mul(9).add(seed.mul(80))).mul(sin(ctx.time.mul(23.7).add(seed.mul(31)))).mul(0.05).add(0.97);
   // a paper lantern is brighter where you look through to the flame
   const V = normalize(cameraPosition.sub(P));
   const core = dot(Ng, V).abs().mul(0.6).add(0.55);
   const self = is(S.emissive).mul(base).mul(flick).mul(core);
-  const skyL = ctx.lamps.skyLight(P, Ng);
+  const skyL = ctx.lamps.skyLight(P, Ng).mul(ctx.lamps.openAt(P.add(Ng.mul(ctx.lamps.cell * 0.75))));
   mat.emissiveNode = albWet.mul(fill.add(skyL)).add(self);
   return mat;
 }

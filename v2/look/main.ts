@@ -4,6 +4,7 @@
 //   ?dpr=2                override the pixel ratio (shots of the phone tier use 2)
 //   ?grade=a|b|c          tone curve variants for a taste board
 //   ?cam=<id>             start on a camera from cameras.json
+//   ?cold=1               defeat the pipeline cache, to time a cold load
 //   ?still=1              no loop: frames are drawn only when a script asks
 //   ?walk=0|1             fly (desktop default) or walk at eye height with collision (touch default)
 // Touch: the left thumb walks, the right thumb looks. The first line on the frame is the frame rate:
@@ -59,11 +60,11 @@ let yaw = 0, pitch = 0;
 // ---- build ----
 let look: Look;
 const tBuild0 = performance.now();
-look = await createLook(renderer, scene, camera, base, { fieldMin: FIELD.min, fieldMax: FIELD.max, groundY: 0, sky: SKY, grade: (q.get('grade') ?? 'a') as Grade });
+look = await createLook(renderer, scene, camera, base, { fieldMin: FIELD.min, fieldMax: FIELD.max, groundY: 0, sky: SKY, salt: q.get('cold') ? Math.floor(Math.random() * 1e6) : 0, grade: (q.get('grade') ?? 'a') as Grade });
 const square = buildSquare(look);
 // taste dials for an A/B/C board: ?mist=a|b|c, ?neon=a|b|c
 const mist = q.get('mist'), neon = q.get('neon');
-if (mist) { look.air.scatter.value = { a: 0.05, b: 0.24, c: 0.5 }[mist] ?? 0.24; look.air.density.value = { a: 0.003, b: 0.0075, c: 0.016 }[mist] ?? 0.0075; }
+if (mist) { look.air.scatter.value = { a: 0.04, b: 0.16, c: 0.45 }[mist] ?? 0.16; look.air.density.value = { a: 0.002, b: 0.005, c: 0.014 }[mist] ?? 0.005; }
 if (neon) look.lamps.gain.value = { a: 0.18, b: 0.34, c: 0.6 }[neon] ?? 0.34;
 const tBuilt = performance.now();
 pose(q.get('cam') ?? 'hero');

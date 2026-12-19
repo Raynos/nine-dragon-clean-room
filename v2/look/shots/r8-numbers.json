@@ -3,19 +3,19 @@
   "tier": "desktop",
   "backend": "WebGPU",
   "canvas": "1440x900",
-  "draws": 178,
-  "tris": 2022634,
-  "scene": 100,
-  "mirror": 62,
+  "draws": 180,
+  "tris": 2023934,
+  "scene": 101,
+  "mirror": 63,
   "post": 16,
   "passes": {
    "mirror": {
-    "draws": 62,
-    "tris": 460314
+    "draws": 63,
+    "tris": 460964
    },
    "scene": {
-    "draws": 100,
-    "tris": 1562304
+    "draws": 101,
+    "tris": 1562954
    },
    "post": {
     "draws": 16,
@@ -23,20 +23,20 @@
    }
   },
   "programs": 141,
-  "gpuMs": 3.35,
-  "cpuMs": 2.8,
-  "lamps": 485,
+  "gpuMs": 3.38,
+  "cpuMs": 2.4,
+  "lamps": 490,
   "timings": {
-   "noise": 17.5,
-   "signs": 16.69999998807907,
-   "lampBake": 41.19999998807907,
-   "envJs": 131.9000000357628,
-   "env": 205.30000001192093,
-   "warmJs": 401.39999997615814,
-   "warm": 4034.5
+   "noise": 19,
+   "signs": 17.100000023841858,
+   "lampBake": 65.69999998807907,
+   "envJs": 138.39999997615814,
+   "env": 2844.300000011921,
+   "warmJs": 427,
+   "warm": 8452.5
   },
-  "buildMs": 86,
-  "loadS": 4.37,
+  "buildMs": 87,
+  "loadS": 11.46,
   "kit": {
    "bay.shop": 46,
    "bay.room": 1026,
@@ -71,26 +71,27 @@
    "railing.lamp": 14,
    "railing.post": 6,
    "stairs": 2,
-   "anchor.mark": 3
+   "anchor.mark": 3,
+   "lamp.post": 5
   }
  },
  "phone": {
   "tier": "phone",
   "backend": "WebGPU",
   "canvas": "804x1748",
-  "draws": 175,
-  "tris": 760248,
-  "scene": 99,
-  "mirror": 62,
+  "draws": 177,
+  "tris": 761548,
+  "scene": 100,
+  "mirror": 63,
   "post": 14,
   "passes": {
    "mirror": {
-    "draws": 62,
-    "tris": 199500
+    "draws": 63,
+    "tris": 200150
    },
    "scene": {
-    "draws": 99,
-    "tris": 560734
+    "draws": 100,
+    "tris": 561384
    },
    "post": {
     "draws": 14,
@@ -98,20 +99,20 @@
    }
   },
   "programs": 50,
-  "gpuMs": 1.86,
-  "cpuMs": 1.6,
-  "lamps": 276,
+  "gpuMs": 1.92,
+  "cpuMs": 1.2,
+  "lamps": 281,
   "timings": {
-   "noise": 21.5,
-   "signs": 8.699999988079071,
-   "lampBake": 58.60000002384186,
-   "envJs": 121.69999998807907,
-   "env": 207.19999998807907,
-   "warmJs": 136.19999998807907,
-   "warm": 240.39999997615814
+   "noise": 20.600000023841858,
+   "signs": 7.399999976158142,
+   "lampBake": 74.60000002384186,
+   "envJs": 108.79999995231628,
+   "env": 1818,
+   "warmJs": 108.5,
+   "warm": 2108.699999988079
   },
-  "buildMs": 74,
-  "loadS": 0.62,
+  "buildMs": 68,
+  "loadS": 4.1,
   "kit": {
    "bay.shop": 47,
    "bay.room": 960,
@@ -146,7 +147,8 @@
    "railing.lamp": 14,
    "railing.post": 6,
    "stairs": 2,
-   "anchor.mark": 3
+   "anchor.mark": 3,
+   "lamp.post": 5
   }
  }
 }

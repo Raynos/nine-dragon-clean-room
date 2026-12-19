@@ -35,6 +35,8 @@ export interface LookOpts {
   grade?: Grade;
   /** the sky opening over this place: footprint [x0, z0, x1, z1], lip height, and optionally colour and fall-off */
   sky?: { rect: [number, number, number, number]; top: number; falloff?: number; color?: [number, number, number]; cityGlow?: [number, number, number] };
+  /** see LookCtx.salt */
+  salt?: number;
   /** override tier rows for an experiment */
   tweak?: Partial<LookTier>;
 }
@@ -66,7 +68,7 @@ export class Look {
   readonly isGL: boolean;
   readonly time = uniform(0);
   readonly wet = uniform(1);
-  envIntensity = 0.55;
+  envIntensity = 0.4;
   timings: Record<string, number> = {};
   private cubeRT: THREE.CubeRenderTarget | null = null;
 
@@ -88,7 +90,7 @@ export class Look {
       if (opts.sky.color) o.color.value.setRGB(...opts.sky.color);
       if (opts.sky.cityGlow) o.cityGlow.value.setRGB(...opts.sky.cityGlow);
     }
-    this.ctx = { tier: this.tier, noise, lamps: this.lamps, time: this.time, wet: this.wet, isGL: this.isGL };
+    this.ctx = { tier: this.tier, noise, lamps: this.lamps, time: this.time, wet: this.wet, isGL: this.isGL, salt: opts.salt };
     this.atlas = new SignAtlas();
     this.ground = makeWetGround(this.ctx, opts.groundY ?? 0);
     scene.add(this.ground.target);
@@ -151,7 +153,17 @@ export class Look {
     this.cubeRT = new THREE.CubeRenderTarget(128, { type: THREE.HalfFloatType });
     const cubeCam = new THREE.CubeCamera(0.5, 700, this.cubeRT);
     cubeCam.position.copy(envAt);
+    const rr: any = renderer;
+    // pipelines are compiled off the main thread and all at once, never one by one at first draw:
+    // first the capture's, then the mirror's and the scene pass's
+    // the wet ground sits the capture out: its mirror would be drawn, and compiled, six more times
+    const wetMeshes: THREE.Object3D[] = [];
+    scene.traverse(o => { if ((o as THREE.Mesh).material === this.ground.material && o.visible) wetMeshes.push(o); });
+    for (const o of wetMeshes) o.visible = false;
+    try { rr.setRenderTarget(this.cubeRT, 0); await rr.compileAsync(scene, cubeCam.children[0]); } catch { /* falls back to compiling at first draw */ }
+    rr.setRenderTarget(null);
     cubeCam.update(renderer as any, scene);
+    for (const o of wetMeshes) o.visible = true;
     this.timings.envJs = performance.now() - t;
     await (renderer.backend as any).device?.queue?.onSubmittedWorkDone?.();
     scene.environment = this.cubeRT.texture;
@@ -168,6 +180,14 @@ export class Look {
     const refl: any = this.ground.reflection;
     const base = refl.reflector ?? refl._reflectorBaseNode;
     if (base?.getVirtualCamera) base.getVirtualCamera(camera).layers.set(0);
+    try {
+      if (base?.getRenderTarget) {
+        const vc = base.getVirtualCamera(camera);
+        rr.setRenderTarget(base.getRenderTarget(vc)); await rr.compileAsync(scene, vc); rr.setRenderTarget(null);
+      }
+      await this.post.compile();
+    } catch { rr.setRenderTarget(null); }
+    this.timings.compile = performance.now() - t;
     // warm-up through the real pipeline (bible 1.5): compile what the frame uses, before it is shown
     this.frame(0);
     this.timings.warmJs = performance.now() - t;

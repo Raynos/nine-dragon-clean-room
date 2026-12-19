@@ -24,6 +24,8 @@ export interface Post {
   bloomNode: N;
   /** give a see-through material (rain, steam, glow) zeros in the extra targets, so it cannot stamp on normals */
   transparent(mat: THREE.Material): void;
+  /** compile the scene pass's pipelines off the main thread, all at once, before the first frame */
+  compile(): Promise<void>;
   render(): void;
 }
 
@@ -35,11 +37,13 @@ export function makePost(renderer: THREE.WebGPURenderer, scene: THREE.Scene, cam
   // tight and high (bible 10.5): neon and lamps glow, lit walls do not
   const B = { strength: 0.3, radius: 0.62, threshold: 1.1 };
   let bloomNode: N;
+  let mainPass: N = null;
   let hdr: N;
   let zero: N = null;
 
   if (tier.traa) {
     const scenePass = pass(scene, camera);
+    mainPass = scenePass;
     const outs: Record<string, N> = { output, velocity };
     if (tier.gtao) outs.normal = packNormalToRGB(normalView);
     const targets = mrt(outs);
@@ -71,6 +75,7 @@ export function makePost(renderer: THREE.WebGPURenderer, scene: THREE.Scene, cam
     hdr = aa.add(bloomNode);
   } else {
     const scenePass = pass(scene, camera, { samples: tier.msaa });
+    mainPass = scenePass;
     const beauty = scenePass.getTextureNode('output');
     bloomNode = bloom(beauty, B.strength, B.radius, B.threshold);
     hdr = beauty.add(bloomNode);
@@ -97,5 +102,6 @@ export function makePost(renderer: THREE.WebGPURenderer, scene: THREE.Scene, cam
     pipeline, exposure, bloomNode,
     transparent(mat) { if (zero) (mat as N).mrtNode = zero; },
     render() { pipeline.render(); },
+    async compile() { if (mainPass?.compileAsync) await mainPass.compileAsync(renderer); },
   };
 }

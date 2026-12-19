@@ -256,11 +256,12 @@ export function buildSquare(look: Look): Square {
   }
 
   // ---- what the mist carries: the Throat's glow from below, the street behind the temple, the market ----
-  look.air.addGlow(34, -26, -18, 0.05, 0.42, 0.5, 14);
-  look.air.addGlow(0, 9, SQ.z0 - 26, 0.75, 0.26, 0.1, 7);
-  look.air.addGlow(stallX + 2, 3.2, -12, 0.2, 0.12, 0.05, 5);
-  look.air.addGlow(SQ.x0 + 2.2, 13.5, -5.6, 0.03, 0.2, 0.17, 4);
-  look.air.addGlow(-1.5, 7, -33, 0.1, 0.035, 0.012, 6);
+  look.air.addGlow(36, -40, -18, 0.03, 0.22, 0.27, 16);
+  look.air.addGlow(0, 9, SQ.z0 - 26, 0.6, 0.2, 0.08, 7);
+  look.air.addGlow(SQ.x0 + 2.2, 13.5, -5.6, 0.02, 0.14, 0.12, 4);
+  // street lamps: pools on the paving, dark between
+  for (const [lx, lz] of [[-5.3, -9.6], [5.6, -20.6], [-5.4, -26.0], [12.2, -3.4], [4.9, -4.2]] as [number, number][]) chunk.add('lamp.post', xform(lx, 0, lz, r() * 3), r());
+  look.ground.plate.value.set(-SQ.bridgeHalf, 0, SQ.bridgeHalf, SQ.bridgeZ + 26);
   // floods on the forecourt wire, turned on the temple's roofs
   look.lamp({ x: -6.5, y: 9.6, z: -29.5, r: 1, g: 0.74, b: 0.45, power: 46, radius: 15 });
   look.lamp({ x: 3.5, y: 9.6, z: -29.5, r: 1, g: 0.74, b: 0.45, power: 46, radius: 15 });

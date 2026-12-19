@@ -4,7 +4,7 @@
 // read through each slab's normal and smeared down the screen by roughness, which
 // is what draws a neon sign into a long streak on a wet street.
 import * as THREE from 'three/webgpu';
-import { fwidth,
+import { fwidth, mod, uniform, screenCoordinate,
   positionWorld, cameraPosition, cameraViewMatrix, texture, vec2, vec3, vec4, float, floor, fract, abs, step, smoothstep, mix,
   min, max, dot, normalize, hash, sin, clamp, length, reflector, pow, normalView, transformNormalToView,
 } from './tsl';
@@ -14,6 +14,8 @@ type N = any;
 
 export interface WetGround {
   material: THREE.MeshStandardNodeMaterial;
+  /** where the floor is steel chequer plate, not paving: x0, z0, x1, z1 (a uniform; set .value) */
+  plate: any;
   /** add to the scene; its y is the mirror plane */
   target: THREE.Object3D;
   reflection: N;
@@ -37,6 +39,7 @@ export function rainRings(p: N, time: N, cell: number, rate: number, salt: numbe
 
 export function makeWetGround(ctx: LookCtx, y = 0): WetGround {
   const mat = new THREE.MeshStandardNodeMaterial();
+  const plate = uniform(new THREE.Vector4(1e6, 1e6, 1e6, 1e6));
   const P = positionWorld;
   const p = P.xz;
   const nA = texture(ctx.noise, p.mul(0.031));
@@ -58,26 +61,45 @@ export function makeWetGround(ctx: LookCtx, y = 0): WetGround {
   const cracked = step(0.9, sh3);
   const crack = cracked.mul(float(1).sub(smoothstep(0.0, 0.012, abs(fract(sx).sub(0.5).add(fract(sg.y).sub(0.5).mul(sh.sub(0.5).mul(1.6))).mul(0.6)))));
 
-  // where water lies: low patches, and it follows the joints
+  // where water lies: in the joints and in a few dips, nowhere else
   const low = nA.g.mul(0.62).add(nB.r.mul(0.3)).add(nA.r.mul(0.2));
-  const pud = smoothstep(0.5, 0.58, low.add(joint.mul(0.05))).mul(ctx.wet);
-  const damp = smoothstep(0.3, 0.6, low).mul(0.5).add(0.5).mul(ctx.wet);
+  const dip = smoothstep(0.6, 0.66, low);
+  const inJoint = float(1).sub(smoothstep(0.006, 0.03, jd));
+  // the gangway: steel chequer plate, in sheets 1.2 by 2.4 m
+  const inPlate = step(plate.x, p.x).mul(step(p.x, plate.z)).mul(step(plate.y, p.y)).mul(step(p.y, plate.w));
+  const pu = p.mul(11.0);
+  const pc = floor(pu), pf = fract(pu).sub(0.5);
+  const par = mod(pc.x.add(pc.y), 2);
+  const la = mix(pf.x.add(pf.y), pf.x.sub(pf.y), par), lb = mix(pf.x.sub(pf.y), pf.x.add(pf.y), par);
+  const lozFade = float(1).sub(smoothstep(0.3, 0.9, fwidth(pu.x).add(fwidth(pu.y))));
+  const loz = step(abs(la).mul(1.15).add(abs(lb).mul(4.2)), 0.5).mul(lozFade);
+  const seamD = min(abs(fract(p.x.div(1.2)).sub(0.5)).mul(1.2), abs(fract(p.y.div(2.4)).sub(0.5)).mul(2.4));
+  const seam = float(1).sub(smoothstep(0.004, 0.014, seamD));
+  const plateRust = smoothstep(0.5, 0.75, nB.r.mul(0.6).add(nA.g.mul(0.3)).add(float(1).sub(smoothstep(0.0, 0.12, seamD)).mul(0.35)));
+  const pud = mix(max(dip, inJoint.mul(0.85)), dip.mul(0.5), inPlate).mul(ctx.wet);
+  const damp = smoothstep(0.3, 0.6, low).mul(0.4).add(0.6).mul(ctx.wet);
 
-  const stone = mix(vec3(0.1, 0.1, 0.1), vec3(0.16, 0.155, 0.15), sh).mul(nB.g.mul(0.3).add(0.85)).mul(nC.r.mul(0.25).add(0.87));
-  let alb: N = mix(stone, vec3(0.025, 0.025, 0.025), max(joint, crack));
-  alb = alb.mul(mix(float(1), float(0.5), damp)).mul(mix(float(1), float(0.55), pud));
+  // every slab its own stone: you can count them
+  const stone = mix(vec3(0.07, 0.07, 0.072), vec3(0.2, 0.19, 0.18), sh.mul(sh)).mul(nB.g.mul(0.3).add(0.85)).mul(nC.r.mul(0.25).add(0.87));
+  let alb: N = mix(stone, vec3(0.02, 0.02, 0.02), max(joint, crack));
+  const steel = mix(mix(vec3(0.055, 0.058, 0.062), vec3(0.2, 0.2, 0.2), loz), vec3(0.16, 0.07, 0.03).mul(nC.r.add(0.5)), plateRust.mul(float(1).sub(loz.mul(0.6)))).mul(float(1).sub(seam.mul(0.8)));
+  alb = mix(alb, steel, inPlate);
+  alb = alb.mul(mix(float(1), float(0.55), damp)).mul(mix(float(1), float(0.6), dip));
 
-  // normal in world x, z: the slab's own tilt, its grain, its rounded lip; flat under water
-  const tilt = vec2(sh.sub(0.5), sh2.sub(0.5)).mul(0.05);
-  // grain fades with distance: past a few metres it only aliases
+  // normal in world x, z: each slab lies at its own small tilt, so each throws the mirror its own way;
+  // nothing swirls. Fine grain only close to; rings where water stands.
+  const tilt = vec2(sh.sub(0.5), sh2.sub(0.5)).mul(0.045);
   const gFade = float(1).sub(smoothstep(0.02, 0.09, fwidth(p.x).add(fwidth(p.y))));
-  const grain = vec2(nC.r.sub(0.5), nC.g.sub(0.5)).mul(0.05).mul(gFade).add(vec2(nB.r.sub(0.5), nB.g.sub(0.5)).mul(0.035));
+  const grain = vec2(nC.r.sub(0.5), nC.g.sub(0.5)).mul(0.03).mul(gFade);
   const rings = rainRings(p, ctx.time, 0.42, 1.25, 3).add(rainRings(p.add(vec2(0.19, 0.31)), ctx.time, 0.67, 0.9, 91)).mul(ctx.wet);
-  const dry2: N = tilt.add(grain).add(vec2(lip.mul(0.0)));
-  const nxz = mix(dry2, rings.mul(0.16), pud).add(rings.mul(0.03));
+  const lozN = vec2(la, la.mul(mix(float(1), float(-1), par))).mul(loz).mul(0.25);
+  const dry2: N = mix(tilt.add(grain), lozN.add(grain.mul(0.5)), inPlate);
+  const nxz = mix(dry2, rings.mul(0.14), dip).add(rings.mul(0.025));
   const Nw = normalize(vec3(nxz.x, 1, nxz.y));
 
-  const rough = mix(mix(float(0.36), float(0.1), damp).add(nC.a.mul(0.08)).add(sh2.mul(0.08)), float(0.02), pud);
+  const roughStone = mix(float(0.34), float(0.12), damp).add(nC.a.mul(0.06)).add(sh2.mul(0.14));
+  const roughPlate = mix(float(0.42), float(0.2), loz).add(plateRust.mul(0.3));
+  const rough = mix(mix(roughStone, roughPlate, inPlate), float(0.02), pud);
 
   // the mirror
   const reflection: N = reflector({ resolutionScale: ctx.tier.reflScale, generateMipmaps: true, bounces: false });
@@ -88,15 +110,17 @@ export function makeWetGround(ctx: LookCtx, y = 0): WetGround {
   const V = normalize(cameraPosition.sub(P));
   const nDotV = clamp(dot(Nw, V), 0.001, 1);
   const baseUV = reflection.uvNode.add(vec2(nv.x, nv.y.negate()).mul(1.1));
-  // rougher stone smears the mirror down the screen; water keeps it sharp
-  const smear = rough.mul(0.3).add(0.012).mul(float(1).sub(nDotV));
-  const taps = ctx.tier.name === 'phone' ? [-0.6, 0.0, 0.7] : [-1.0, -0.45, 0.0, 0.5, 1.0];
-  const wts = ctx.tier.name === 'phone' ? [0.3, 0.4, 0.3] : [0.12, 0.24, 0.28, 0.24, 0.12];
-  const lod = rough.mul(5.0);
+  // rough stone drags the mirror into long streaks down the screen; standing water keeps it sharp
+  const smear = rough.mul(1.05).add(0.006).mul(float(1).sub(nDotV));
+  const phone = ctx.tier.name === 'phone';
+  const taps = phone ? [-1.0, -0.4, 0.15, 0.75] : [-1.0, -0.66, -0.33, 0.0, 0.33, 0.66, 1.0];
+  const wts = phone ? [0.2, 0.3, 0.3, 0.2] : [0.07, 0.13, 0.19, 0.22, 0.19, 0.13, 0.07];
+  const jit = fract(float(52.9829189).mul(fract(dot(screenCoordinate.xy, vec2(0.06711056, 0.00583715))))).sub(0.5).mul(phone ? 0.5 : 0.3);
+  const lod = rough.mul(3.2);
   let refl: N = vec3(0);
   const src = reflection as N;
   taps.forEach((tp, i) => {
-    const uvi = baseUV.add(vec2(0, smear.mul(tp)));
+    const uvi = baseUV.add(vec2(0, smear.mul(jit.add(tp))));
     // sample() keeps the clone pointed at the live mirror target; a bare clone reads the empty default
     refl = refl.add(src.sample(uvi).level(lod).rgb.mul(wts[i]));
   });
@@ -106,7 +130,7 @@ export function makeWetGround(ctx: LookCtx, y = 0): WetGround {
 
   mat.colorNode = alb;
   mat.roughnessNode = clamp(rough, 0.03, 1);
-  mat.metalnessNode = float(0);
+  mat.metalnessNode = inPlate.mul(0.55).mul(float(1).sub(plateRust));
   mat.normalNode = transformNormalToView(Nw);
   // the mirror stands in for the environment on this surface
   (mat as N).envNode = vec3(0);
@@ -114,5 +138,5 @@ export function makeWetGround(ctx: LookCtx, y = 0): WetGround {
   mat.emissiveNode = alb.mul(fill).add(mirror);
 
   void normalView;
-  return { material: mat, target: reflection.target, reflection };
+  return { material: mat, target: reflection.target, reflection, plate };
 }

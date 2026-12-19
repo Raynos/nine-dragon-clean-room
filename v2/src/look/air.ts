@@ -29,8 +29,8 @@ export interface Air {
 }
 
 export function makeAir(ctx: LookCtx, scene: THREE.Scene): Air {
-  const density = uniform(0.0075), floorDensity = uniform(0.0016), mistHeight = uniform(34);
-  const glow = uniform(0.016), depthGlow = uniform(1), scatter = uniform(0.24);
+  const density = uniform(0.005), floorDensity = uniform(0.0012), mistHeight = uniform(34);
+  const glow = uniform(0.007), depthGlow = uniform(1), scatter = uniform(0.16);
   const { lamps, time } = ctx;
 
   // the sky: low cloud lit from below by the city, brighter than the walls that cut it
@@ -77,7 +77,7 @@ export function makeAir(ctx: LookCtx, scene: THREE.Scene): Air {
     // the wells glow from far below; the cloud glows above
     const deep = smoothstep(2, -60, P.y).mul(depthGlow);
     const high = smoothstep(30, 160, P.y);
-    const col = vec3(0.036, 0.062, 0.085)
+    const col = vec3(0.018, 0.03, 0.042 + (ctx.salt ?? 0) * 1e-7)
       .add(vec3(0.012, 0.075, 0.09).mul(deep))
       .add(vec3(0.03, 0.036, 0.055).mul(high))
       .add(g);
@@ -197,7 +197,7 @@ export function makeAir(ctx: LookCtx, scene: THREE.Scene): Air {
       const r = length(u.sub(0.5)).mul(2);
       const nz = texture(ctx.noise, u.mul(0.35).add(vec2(h0, h1.add(time.mul(0.03))))).r;
       const a = smoothstep(1.0, 0.2, r).mul(nz.mul(1.2).add(0.15)).mul(smoothstep(0.0, 0.12, life)).mul(float(1).sub(life)).mul(0.2);
-      const lit = lamps.at(centre).mul(0.12).add(vec3(0.02, 0.022, 0.026));
+      const lit = lamps.at(centre).mul(0.34).add(vec3(0.008, 0.009, 0.011));
       m.colorNode = lit;
       m.opacityNode = clamp(a, 0, 1);
       const mesh = new THREE.Mesh(geo, m);
