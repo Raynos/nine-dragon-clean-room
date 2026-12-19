@@ -32,11 +32,11 @@ const G = (x: number, w: number) => Math.exp(-(x * x) / (w * w));
 // ---------------------------------------------------------------- the mask
 
 /** A mask's cut, in the head's units over the head bone, chin to crown: [height, half width, how far forward, how far round it goes (rad)]. */
-const CUT: [number, number, number, number][] = [
+export const CUT: [number, number, number, number][] = [
   [-0.118, 0.03, 0.098, 0.6], [-0.106, 0.045, 0.106, 0.8], [-0.08, 0.062, 0.113, 1.02], [-0.045, 0.074, 0.118, 1.18], [-0.005, 0.08, 0.12, 1.26],
   [0.04, 0.083, 0.12, 1.3], [0.08, 0.083, 0.117, 1.26], [0.115, 0.08, 0.111, 1.14], [0.14, 0.072, 0.102, 0.94], [0.154, 0.06, 0.09, 0.7],
 ];
-const CZ = -0.006;
+export const CZ = -0.006;
 /** How far the mask's face stands out of its own egg, at angle a (rad from the front) and height y: a nose, a brow, sockets, lips, a chin. */
 function relief(a: number, y: number): number {
   const aa = Math.abs(a);

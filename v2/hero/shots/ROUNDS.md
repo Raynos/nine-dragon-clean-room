@@ -569,3 +569,41 @@ Still wrong, worst first:
    does not cower in the game.
 4. Standing up, the knees are still bent for a few frames after the
    0.45 s: the body is up, the legs settle.
+
+## The Lookout and the Neon Hawk (2026-12-19)
+
+Pictures: `q6/studio.jpg`, `q6/blows.jpg`, and from the game
+`q6/game-1440x900.jpg`, `q6/game-402x874.jpg`, `q6/game-874x402.jpg`
+(put by the Courier in the first street by hand, with a Blade beside
+them: not on their own ground in Dragon Vein).
+
+The two Visors that quest 6 meets and that had no bodies.
+
+| Kind      | Light  | Outline                                       |
+|-----------|--------|-----------------------------------------------|
+| Lookout   | frost  | pale hooded coat, two masts, a lamp with lens |
+| Neon Hawk | cyan   | 1.95 m, no face, a fin a shoulder, long sword |
+
+The Lookout is the only pale Visor: a coat to the knee with its hood
+up, the band of light in the hood, a pack with two masts and a light
+over her head, a lamp with a lens 0.16 m across in both hands. She
+aims it as a gun is aimed (`mark`).
+
+The Hawk has black glass for a face, drawn out to a keel, two lines of
+light frowning across it; a helmet down to the jaw; a fin behind each
+shoulder; a coat to the calf; a sword 0.98 m long. His three cuts are
+a thrust, a sweep and a chop.
+
+Each is 12.2k to 12.4k triangles in three draws on the town tier,
+9.5k to 9.6k on the phone's. Both are made after the title.
+
+People check: outline and colour read at 10 m at all three shapes
+(passed, pictures). Not judged at 1 m.
+
+Still wrong, worst first:
+
+1. The Lookout's `Kick` is shown as a swing of the lamp: a clip
+   cannot move a foot yet.
+2. Her hair pokes out past the hood at the temples.
+3. The Hawk's neck is bare skin between helmet and collar.
+4. His fins are rigid, and go through a wall he backs into.

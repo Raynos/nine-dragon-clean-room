@@ -71,7 +71,7 @@ let play: ScenePlay | null = null;
 if (q.get('scene') === '1') { buildSet(scene); stage.setStudio((studio = false)); setWet(0.7); play = new ScenePlay(DONT_GO, stage, tier, { courier: hero }); await play.load(); }
 
 const driver = new Driver();
-driver.carry = outfit.held === 'longgun' || outfit.held === 'smg' || outfit.held === 'guandao' ? 'long' : outfit.held === 'vibro' || outfit.held === 'butterfly' || outfit.held === 'dart' ? 'blade' : outfit.held ?? undefined;
+driver.carry = outfit.held === 'longgun' || outfit.held === 'smg' || outfit.held === 'guandao' || outfit.held === 'beam' ? 'long' : outfit.held === 'vibro' || outfit.held === 'butterfly' || outfit.held === 'dart' || outfit.held === 'sabre' ? 'blade' : outfit.held ?? undefined;
 driver.set((q.get('anim') as Scenario) ?? 'idle');
 // something to sit on, for the seated scenarios
 const seatBox = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.46, 0.4), new THREE.MeshStandardNodeMaterial({ color: 0x5a4632, roughness: 0.85 }));
