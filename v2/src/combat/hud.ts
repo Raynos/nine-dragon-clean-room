@@ -13,7 +13,7 @@ const CSS = `
 #arena .bars { position: absolute; left: calc(var(--safe-left) + 14px); top: calc(var(--safe-top) + 10px); width: min(190px, 100vw - 200px); } #arena .wave { min-height: 34px; }
 #arena .bar { height: 10px; background: #0b0d10b8; margin-top: 6px; } #arena .bar i { display: block; height: 100%; background: #d8452e; } #arena .bar.st { height: 5px; } #arena .bar.st i { background: #d9b45a; }
 #arena .arm { margin-top: 8px; font-size: 17px; }
-#arena .arm small { display: block; font-size: 13px; opacity: .8; }
+#arena .arm span { font-size: 12px; font-weight: 500; opacity: .75; } #arena .arm small { display: block; font-size: 13px; opacity: .8; }
 #arena .say { position: absolute; left: 0; right: 0; top: calc(var(--safe-top) + 150px); width: fit-content; max-width: 90%; margin: 0 auto; padding: 4px 10px; background: #0b0d10b8; text-align: center; font-size: 17px; }
 #arena .cross { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px; border: 2px solid #f4efe4cc; border-radius: 50%; box-sizing: border-box; }
 #arena .cross i { position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px; background: #f4efe4; border-radius: 50%; }
@@ -21,7 +21,7 @@ const CSS = `
 #arena .edge { position: absolute; left: 0; top: 0; width: 0; height: 0; border: 13px solid transparent; border-bottom: 24px solid #ff5a1f; border-top: 0; margin: -12px -13px; }
 #arena .hurt { position: absolute; inset: 0; box-shadow: inset 0 0 110px 20px #c8281a; opacity: 0; }
 #arena .down { position: absolute; left: 8%; right: 8%; top: 30%; text-align: center; font-size: 26px; }
-@media (orientation: landscape) { #arena .say { top: calc(var(--safe-top) + 64px); } #arena .wave { min-height: 0; } #arena .bars { width: 250px; } }`;
+@media (orientation: landscape) { #arena .say { top: calc(var(--safe-top) + 12px); max-width: 34%; } #arena .wave { min-height: 0; } #arena .bars { width: 250px; } }`;
 
 export class ArenaHud {
   private root = document.createElement('div');
@@ -74,7 +74,7 @@ export class ArenaHud {
     const { fighter: f, hero } = this.fight;
     this.hp.style.width = `${(100 * f.hp) / f.maxHp}%`;
     this.st.style.width = `${(100 * hero.stamina) / M.staminaMax}%`;
-    this.arm.innerHTML = `${WEAPONS[f.weapon.id].zh}<small>${f.drawn === 'ranged' ? (f.reloading > 0 ? 'reloading' : `${f.ammo} / ${WEAPONS.crossbow.mag}${f.charge > 0 ? `, charge ${Math.round(f.charge * 100)}%` : ''}`) : f.edge > 0 ? 'sharpened' : ''}${this.fight.markedBy ? ' marked: your next line is cut' : ''}</small>`;
+    this.arm.innerHTML = `${WEAPONS[f.weapon.id].name} <span lang="zh-Hant">${WEAPONS[f.weapon.id].zh}</span><small>${f.drawn === 'ranged' ? (f.reloading > 0 ? 'reloading' : `${f.ammo} / ${WEAPONS.crossbow.mag}${f.charge > 0 ? `, charge ${Math.round(f.charge * 100)}%` : ''}`) : f.edge > 0 ? 'sharpened' : ''}${this.fight.markedBy ? ' marked: your next line is cut' : ''}</small>`;
     this.cross.style.display = f.fp > 0.6 ? '' : 'none';
     this.cross.style.borderColor = f.aimFoe ? '#ff5a1f' : '#f4efe4cc';
     this.cross.style.transform = `scale(${f.charge >= 1 ? 0.6 : 1 - 0.3 * f.charge})`;

@@ -13,6 +13,8 @@ export const FOV_WIDE = 52;
 export const FOV_TALL = 74;
 /** highest point of the hero's capsule axis: a lens ball here is always inside the body */
 const NECK = M.bodyRadius + 2 * M.bodyHalfHeight;
+/** nearer the body's middle than this, and there is nothing to see but the inside of a coat */
+export const CLEAR = 2 * M.bodyRadius + M.lensRadius;
 /** kept off what it touched, so the next leg starts free */
 const GAP = 0.01;
 
@@ -37,6 +39,7 @@ export class SpringCamera {
   /** the corners of the way the arm took: over the feet, then out at the shoulder */
   readonly hub: Vec = { x: 0, y: 0, z: 0 };
   readonly shoulder: Vec = { x: 0, y: 0, z: 0 };
+  private readonly feet: Vec = { x: 0, y: 0, z: 0 };
   private side = 0;
   private trauma = 0;
   private idle = 0;
@@ -55,21 +58,23 @@ export class SpringCamera {
   get handsOff(): number { return this.idle; }
   shake(amount: number): void { this.trauma = Math.min(1, this.trauma + amount); }
 
+  /** how far a point is from the upright line through a body standing at `feet`: the lens may be short of boom and still well over their head */
+  private off(p: Vec, feet: Vec): number { return Math.hypot(p.x - feet.x, p.y - clamp(p.y, feet.y + M.bodyRadius, feet.y + NECK), p.z - feet.z); }
   /** the hero is drawn only when the lens is clear of the body */
-  get heroShown(): boolean { return this.arm > 2 * M.bodyRadius + M.lensRadius; }
+  get heroShown(): boolean { return this.off(this.eye, this.feet) > CLEAR; }
 
   private sweep(p: Vec, dx: number, dy: number, dz: number, max: number): number {
     const free = this.phys.sweepBall(M.lensRadius, p.x, p.y, p.z, dx, dy, dz, max, this.riding ? G_WORLD : G_WORLD | G_PLATFORM);
     return free < max ? Math.max(0, free - GAP) : max;
   }
 
-  private pivot(tall: boolean): number { return (tall ? M.pivotTall : M.pivotWide) + this.shot.rise; }
+  private pivot(tall: boolean, rise = this.shot.rise): number { return (tall ? M.pivotTall : M.pivotWide) + rise; }
   private boomAt(pitch: number, tall: boolean): number { return (tall ? M.boomTall : M.boomWide) * (1 + clamp(-pitch, -0.9, 1) * 0.28) * this.shot.boom; }
   /** the whole boom at this window shape, as the player has it pitched */
   boom(aspect: number): number { return this.boomAt(clamp(this.pitch + this.shot.tilt, -1.35, 1.3), aspect < 1); }
   /** Where the lens would come to rest, turned this way: the same legs as update(), with no easing and no shake. */
-  probe(feet: Vec, aspect: number, yaw: number, pitch: number, out: Vec): number {
-    const tall = aspect < 1, pivot = this.pivot(tall), cp = Math.cos(pitch), boom = this.boomAt(pitch, tall);
+  probe(feet: Vec, aspect: number, yaw: number, pitch: number, out: Vec, rise = this.shot.rise): number {
+    const tall = aspect < 1, pivot = this.pivot(tall, rise), cp = Math.cos(pitch), boom = this.boomAt(pitch, tall);
     out.x = feet.x; out.y = feet.y + Math.min(NECK, pivot); out.z = feet.z;
     out.y += this.sweep(out, 0, 1, 0, pivot - NECK);
     const rx = Math.cos(yaw), rz = -Math.sin(yaw), side = this.sweep(out, rx, 0, rz, tall ? M.shoulderTall : M.shoulderWide);
@@ -86,6 +91,7 @@ export class SpringCamera {
   update(dt: number, feet: Vec, aspect: number, follow?: { facing: number; speed: number }): void {
     this.t += dt;
     this.idle += dt;
+    Object.assign(this.feet, feet);
     if (follow && this.idle > 1.6 && follow.speed > 3) {
       const d = angDiff(this.yaw, follow.facing + Math.PI);
       if (Math.abs(d) < 0.76 * Math.PI) this.yaw += d * Math.min(1, dt * 0.9);
