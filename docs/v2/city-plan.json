@@ -1,7 +1,7 @@
 {
   "name": "Nine Dragon City: the plan of the whole cube",
   "date": "2026-12-18",
-  "readme": "Doc: docs/v2/CITY-PLAN.md. Check: node docs/v2/city-plan.check.mjs (--light prints the light table; --write refills the computed fields and docs/board/cityplan/plan.js). Model: docs/board/cityplan/index.html. In the engine: v2/src/places/massing.ts.",
+  "readme": "Doc: docs/v2/CITY-PLAN.md. Check: node docs/v2/city-plan.check.mjs (--light prints the light table; --write refills the computed fields). In the engine: v2/src/places/massing.ts.",
   "axes": "Metres. x runs west to east (-250 to 250), z runs north to south (-250 to 250, so north is -z), y is height (0 to 500). The same axes as v2/src/city. A box is min [x, y, z] and size [dx, dy, dz]. A bearing is degrees clockwise from north.",
   "computed": "Filled by the check script, never by hand: link len, secs, secsBack (from the kind and the path, unless time gives both by hand), arrive, arriveBack; sight bearing, compass, elev, dist; fabric.blocks; district above, below, beside, lit, sky.",
   "rules": {
