@@ -77,13 +77,15 @@ The slice six and the three fixed beats (7, 12, 20) stand as approved.
 - **Four roads make a cross at the Square**, one from each gate. The
   monorail is one line: from its buffers behind the Station, through
   the tower, 6 m over Train Street, then west and south on a viaduct
-  at 285 m. No home stands within 8 m of it. Follow the line.
+  that climbs: 268 m in the Square, 274 m at West Market, 284 m at the
+  Head of Eighteen Steps. No home stands within 8 m of it. Follow the
+  line.
 - **The route is one spiral.** Down on the west side, up on the east.
 - **No big hole with rings.** The Throat is 26 m wide, off centre, and
   only four Districts touch it, each on one side.
 - **Small cues everywhere:** heights painted in metres at every stair
   head (262 is home); a cinnabar gate mark at each junction points the
-  short way home; pumps beat at the bottom, trains rumble at 285 m, wind
+  short way home; pumps beat at the bottom, trains rumble at 270 to 285 m, wind
   and the Spire's chime at the top; water runs down, toward a Well.
 - **One landmark per District**, in the first frame when you arrive.
 

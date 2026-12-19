@@ -152,7 +152,7 @@
     { "id": "spire", "say": "The Spire stands north of the Square and is sunlit on the sides the open city sees. From any open place it tells you where home is." },
     {
       "id": "three-sounds",
-      "say": "Three sounds at three heights. The pumps beat at the bottom, once every two seconds. The monorail rumbles at 285 m. The wind and the Spire's chime are at the top."
+      "say": "Three sounds at three heights. The pumps beat at the bottom, once every two seconds. The monorail rumbles at 270 to 285 m. The wind and the Spire's chime are at the top."
     },
     { "id": "metres", "say": "Every stair head, lift door and pipe collar carries its height in metres, painted in white. 262 is home." },
     { "id": "home-mark", "say": "A small cinnabar gate mark at every junction points the short way back to Dragon Gate Square." },
@@ -1291,7 +1291,7 @@
       "id": "monorail",
       "name": "The monorail",
       "loop": false,
-      "y": 285,
+      "y": 274,
       "say": "One line, in the open air. It starts at its buffers in the Station's back court, runs through the hole in the tower and low down Train Street, 6 m over the road, turns west in the Square, and climbs to its viaduct for West Market and the Head of Eighteen Steps. A ride that takes real time, never a jump.",
       "stops": [
         { "d": "through-tower-station", "at": [31, 268, -171], "via": [[31, 268, -50], [21, 268, -40]] },
