@@ -13,7 +13,7 @@ const grandpa: Role = {
   outfit: {
     coat: { col: [0.07, 0.066, 0.058], trim: [0.07, 0.066, 0.058], hem: 0.56, flare: 0.09, sleeve: 1.8, sash: null, belt: null },
     trousers: [0.03, 0.03, 0.034], boots: { col: [0.035, 0.03, 0.026], top: 1.75, sole: 0.014 }, bracers: null,
-    scarf: { col: [0.1, 0.085, 0.06], tail: 0.28 }, hat: null, sword: false, hook: false, hair: { col: [0.34, 0.33, 0.32], style: 'short' },
+    scarf: { col: [0.1, 0.085, 0.06], tail: 0.28 }, hat: null, sword: false, hook: false, hair: { col: [0.33, 0.335, 0.35], style: 'short' },
   },
 };
 /** Siu Ling: fourteen, small, quick and cheeky. Knows every stair in the ward. A rain jacket too big for her, hood up. */

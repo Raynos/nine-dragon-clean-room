@@ -1,8 +1,9 @@
 // The proof scene, "Don't go up there", as plain data: who stands where, who
 // says what and when, what the faces and hands do, and the shot list. Nothing
 // here runs; scene.ts plays it, and the game's scene player can take it over.
-// Times are seconds from the start. Places are [x, z] on the viewer's stage:
-// the stairs climb toward +z from z = -2, between x = -9 and x = -6.
+// Times are seconds from the start. Places are [x, z] in the scene's own frame:
+// the stairs climb toward +z from z = -2, about x = -7.5. The game stands that
+// frame at the foot of the rim stairs (v2/src/look/city.ts STAIRS).
 import type { FacePose } from '../src/hero/anim/face';
 import type { HeroActionName } from '../src/hero/state';
 import type { LineId } from '../src/audio/voices/lines';
@@ -62,7 +63,8 @@ export interface SceneData {
   shots: Shot[];
 }
 
-const STAIR_TOP: Target = [-7.4, 3.6, 2.4], STEPS: Target = [-7.3, 0.5, -1.2];
+// Heights are the real rim stairs' (Dragon Gate Square: 5 m wide, 4 m up over 20), where the game plays this.
+const STAIR_TOP: Target = [-7.4, 3.4, 9], STEPS: Target = [-7.3, 0.3, -1.2];
 
 export const DONT_GO: SceneData = {
   id: 'dont-go-up-there', title: "Don't go up there", length: 26,

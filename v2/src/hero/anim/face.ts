@@ -54,7 +54,7 @@ export class Face {
     this.gy = gazeYaw; this.gp = gazePitch;
     this.dartT -= dt;
     if (this.dartT < 0) { this.dartT = 0.35 + this.r() * 1.6; this.dartX = (this.r() - 0.5) * 0.07; this.dartY = (this.r() - 0.5) * 0.04; }
-    this.eyeYaw = damp(this.eyeYaw, clamp(gazeYaw + this.dartX, -0.62, 0.62), 38, dt);
+    this.eyeYaw = damp(this.eyeYaw, clamp(gazeYaw + this.dartX, -0.5, 0.5), 38, dt);
     this.eyePitch = damp(this.eyePitch, clamp(gazePitch + this.dartY, -0.42, 0.45), 38, dt);
     this.blinkT -= dt;
     if (jump > 0.35 && this.blinkT > 0.25) this.blinkT = 0.02;
@@ -78,7 +78,9 @@ export class Face {
     w[M('browUpL')] = clamp(c.browUp + c.browUpL + lift, 0, 1); w[M('browUpR')] = clamp(c.browUp + c.browUpR + lift, 0, 1);
     w[M('browDownL')] = w[M('browDownR')] = c.browDown;
     w[M('browInnerUp')] = c.browSad;
-    w[M('squintL')] = clamp(c.squint + 0.45 * (c.smile + c.smileL) + 0.5 * blink, 0, 1); w[M('squintR')] = clamp(c.squint + 0.45 * (c.smile + c.smileR) + 0.5 * blink, 0, 1);
+    // (a smile narrows the eyes, but not to slits: with the eyes turned hard to one side, the far one then read as shut)
+    const sm = (v: number) => 0.3 * Math.min(1, v);
+    w[M('squintL')] = clamp(c.squint + sm(c.smile + c.smileL) + 0.5 * blink, 0, 1); w[M('squintR')] = clamp(c.squint + sm(c.smile + c.smileR) + 0.5 * blink, 0, 1);
     w[M('cheekPuff')] = c.puff; w[M('swallow')] = swallow;
   }
 }

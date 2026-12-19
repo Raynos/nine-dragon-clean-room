@@ -44,10 +44,19 @@ interface Key {
   chest?: V3;
   head?: V3;
   /** Right hand on the sword: place in chest space, blade direction, edge direction. */
-  R?: { at: V3; blade: V3; edge: V3 } | { arm: [number, number, number, number]; curl?: number; spread?: number };
-  L?: { at: V3; curl?: number } | { arm: [number, number, number, number]; curl?: number } | { reach: number; curl?: number };
+  R?: { at: V3; blade: V3; edge: V3 } | ({ arm: [number, number, number, number] } & Hand);
+  L?: { at: V3; curl?: number } | ({ arm: [number, number, number, number] } & Hand) | { reach: number; curl?: number };
   /** Both hands on the grip. */
   twoHand?: boolean;
+}
+
+/** A hand's own shape in a key: the fist, the thumb, the fan, and what each finger adds to the fist, index to little. */
+interface Hand { curl?: number; spread?: number; thumb?: number; shape?: [number, number, number, number] }
+function setHand(h: Pose['handR'], k: Hand) {
+  if (k.curl !== undefined) h.curl = k.curl;
+  if (k.spread !== undefined) h.spread = k.spread;
+  if (k.thumb !== undefined) h.thumb = k.thumb;
+  if (k.shape) for (let i = 0; i < 4; i++) h.shape[i] = k.shape[i];
 }
 
 export interface ActionCtx { /** Unit direction to the hook's anchor, person space. */ aim: Vector3; armed: boolean }
@@ -67,7 +76,7 @@ function setKey(k: Key, base: Pose, p: Pose, S: Solver, c: ActionCtx) {
   if (k.head) { p.neck.set(k.head[0] * 0.4, k.head[1] * 0.4, k.head[2] * 0.4); p.head.set(k.head[0] * 0.6, k.head[1] * 0.6, k.head[2] * 0.6); }
   S.trunk(p);
   if (k.R) {
-    if ('arm' in k.R) { S.arm(p, 'R', ...k.R.arm); if (k.R.curl !== undefined) p.handR.curl = k.R.curl; if (k.R.spread !== undefined) p.handR.spread = k.R.spread; }
+    if ('arm' in k.R) { S.arm(p, 'R', ...k.R.arm); setHand(p.handR, k.R); }
     else {
       S.fromChest(...k.R.at, _p); S.dirFromChest(_b.set(...k.R.blade)); S.dirFromChest(_e.set(...k.R.edge));
       S.grip(p, 'R', _p, _b, _e);
@@ -76,7 +85,7 @@ function setKey(k: Key, base: Pose, p: Pose, S: Solver, c: ActionCtx) {
     }
   }
   if (k.L) {
-    if ('arm' in k.L) S.arm(p, 'L', ...k.L.arm);
+    if ('arm' in k.L) { S.arm(p, 'L', ...k.L.arm); setHand(p.handL, k.L); }
     else if ('reach' in k.L) {
       // along the hook's line, from the shoulder
       const sh = S.wp[S.rig.id.armL];
@@ -151,47 +160,47 @@ const HIT: Key[] = [
 // ---- acting. Arms are [forward, out, elbow, twist in], radians.
 const COUGH: Key[] = [
   { t: 0 },
-  { t: 0.3, e: 1.2, chest: [0.2, 0.08, 0], head: [0.22, 0, 0], R: { arm: [1.0, 0.02, 2.3, 1.0], curl: 0.85 } },
-  { t: 0.45, e: 0.5, hips: [0, 0.02, 0, 0.06, 0, 0], chest: [0.4, 0.1, 0], head: [0.34, 0, 0], R: { arm: [1.05, 0.02, 2.35, 1.0], curl: 0.9 } },
-  { t: 0.62, chest: [0.24, 0.08, 0], head: [0.24, 0, 0], R: { arm: [1.0, 0.02, 2.3, 1.0], curl: 0.9 } },
-  { t: 0.78, e: 0.5, hips: [0, 0.02, 0, 0.05, 0, 0], chest: [0.38, 0.1, 0], head: [0.32, 0, 0], R: { arm: [1.05, 0.02, 2.35, 1.0], curl: 0.9 } },
-  { t: 1.2, e: 1.2, chest: [0.16, 0.05, 0], head: [0.12, 0, 0], R: { arm: [0.9, 0.05, 2.1, 0.9], curl: 0.7 } },
+  { t: 0.3, e: 1.2, chest: [0.2, 0.08, 0], head: [0.22, 0, 0], R: { arm: [1.0, 0.02, 2.3, 1.0], curl: 0.85, thumb: 0.75, shape: [-0.12, 0, 0.04, 0.08] } },
+  { t: 0.45, e: 0.5, hips: [0, 0.02, 0, 0.06, 0, 0], chest: [0.4, 0.1, 0], head: [0.34, 0, 0], R: { arm: [1.05, 0.02, 2.35, 1.0], curl: 0.9, thumb: 0.75, shape: [-0.12, 0, 0.04, 0.08] } },
+  { t: 0.62, chest: [0.24, 0.08, 0], head: [0.24, 0, 0], R: { arm: [1.0, 0.02, 2.3, 1.0], curl: 0.9, thumb: 0.75, shape: [-0.12, 0, 0.04, 0.08] } },
+  { t: 0.78, e: 0.5, hips: [0, 0.02, 0, 0.05, 0, 0], chest: [0.38, 0.1, 0], head: [0.32, 0, 0], R: { arm: [1.05, 0.02, 2.35, 1.0], curl: 0.9, thumb: 0.75, shape: [-0.12, 0, 0.04, 0.08] } },
+  { t: 1.2, e: 1.2, chest: [0.16, 0.05, 0], head: [0.12, 0, 0], R: { arm: [0.9, 0.05, 2.1, 0.9], curl: 0.7, thumb: 0.75, shape: [-0.12, 0, 0.04, 0.08] } },
   { t: 1.9, e: 1.3 },
 ];
 const HALT: Key[] = [
   { t: 0 },
-  { t: 0.4, e: 1.1, chest: [0.04, -0.1, 0], R: { arm: [1.05, 0.22, 1.45, 0.25], curl: 0.05, spread: 0.8 } },
-  { t: 0.6, e: 0.7, chest: [0.06, -0.12, 0], R: { arm: [1.15, 0.24, 1.3, 0.25], curl: 0.02, spread: 1 } },
-  { t: 1.2, chest: [0.05, -0.1, 0], R: { arm: [1.1, 0.24, 1.36, 0.25], curl: 0.05, spread: 1 } },
+  { t: 0.4, e: 1.1, chest: [0.04, -0.1, 0], R: { arm: [1.05, 0.22, 1.45, 0.25], curl: 0.05, spread: 0.08, thumb: 0.12, shape: [0, 0, 0.03, 0.09] } },
+  { t: 0.6, e: 0.7, chest: [0.06, -0.12, 0], R: { arm: [1.15, 0.24, 1.3, 0.25], curl: 0.02, spread: 0.08, thumb: 0.12, shape: [0, 0, 0.03, 0.09] } },
+  { t: 1.2, chest: [0.05, -0.1, 0], R: { arm: [1.1, 0.24, 1.36, 0.25], curl: 0.05, spread: 0.08, thumb: 0.12, shape: [0, 0, 0.03, 0.09] } },
   { t: 1.7, e: 1.3 },
 ];
 // "Up there": what he means is behind him, so the hand goes back over the shoulder and the head follows it; then
 // the hand comes forward, palm out, and the head says no.
 const POINT_UP: Key[] = [
   { t: 0 },
-  { t: 0.4, e: 1.1, chest: [-0.03, 0.25, 0], L: { arm: [1.1, 0.5, 2.1, -0.3], curl: 0.5 } },
-  { t: 0.65, e: 0.7, chest: [-0.06, 0.38, 0], L: { arm: [1.45, 0.6, 2.25, -0.3], curl: 0.55 } },
-  { t: 1.1, chest: [-0.05, 0.32, 0], L: { arm: [1.35, 0.6, 2.15, -0.3], curl: 0.5 } },
-  { t: 1.45, e: 1.0, chest: [0.04, 0, 0], head: [0.05, 0.2, 0], L: { arm: [0.9, 0.3, 1.5, 0.2], curl: 0.15 } },
-  { t: 1.7, chest: [0.04, 0, 0], head: [0.05, -0.2, 0], L: { arm: [0.9, 0.3, 1.5, 0.2], curl: 0.15 } },
-  { t: 1.95, chest: [0.04, 0, 0], head: [0.05, 0.15, 0], L: { arm: [0.8, 0.3, 1.4, 0.2], curl: 0.2 } },
-  { t: 2.2, chest: [0.03, 0, 0], head: [0.05, -0.1, 0], L: { arm: [0.7, 0.25, 1.2, 0.2], curl: 0.25 } },
+  { t: 0.4, e: 1.1, chest: [-0.03, 0.25, 0], L: { arm: [1.1, 0.5, 2.1, -0.3], curl: 0.95, thumb: 0, shape: [0.05, 0.05, 0.05, 0.05] } },
+  { t: 0.65, e: 0.7, chest: [-0.06, 0.38, 0], L: { arm: [1.45, 0.6, 2.25, -0.3], curl: 0.95, thumb: 0, shape: [0.05, 0.05, 0.05, 0.05] } },
+  { t: 1.1, chest: [-0.05, 0.32, 0], L: { arm: [1.35, 0.6, 2.15, -0.3], curl: 0.95, thumb: 0, shape: [0.05, 0.05, 0.05, 0.05] } },
+  { t: 1.45, e: 1.0, chest: [0.04, 0, 0], head: [0.05, 0.2, 0], L: { arm: [0.9, 0.3, 1.5, 0.2], curl: 0.15, spread: 0.2, thumb: 0.35, shape: [-0.08, 0, 0.12, 0.26] } },
+  { t: 1.7, chest: [0.04, 0, 0], head: [0.05, -0.2, 0], L: { arm: [0.9, 0.3, 1.5, 0.2], curl: 0.15, spread: 0.2, thumb: 0.35, shape: [-0.08, 0, 0.12, 0.26] } },
+  { t: 1.95, chest: [0.04, 0, 0], head: [0.05, 0.15, 0], L: { arm: [0.8, 0.3, 1.4, 0.2], curl: 0.2, spread: 0.2, thumb: 0.35, shape: [-0.08, 0, 0.12, 0.26] } },
+  { t: 2.2, chest: [0.03, 0, 0], head: [0.05, -0.1, 0], L: { arm: [0.7, 0.25, 1.2, 0.2], curl: 0.25, spread: 0.2, thumb: 0.35, shape: [-0.08, 0, 0.12, 0.26] } },
   { t: 2.6, e: 1.3 },
 ];
 const BECKON: Key[] = [
   { t: 0 },
-  { t: 0.25, e: 1.1, chest: [0, 0.2, 0], R: { arm: [1.15, 0.45, 1.1, 0.2], curl: 0.2, spread: 0.3 } },
-  { t: 0.5, e: 0.6, chest: [0, 0.25, 0], R: { arm: [1.25, 0.4, 2.0, 0.4], curl: 0.5 } },
-  { t: 0.75, chest: [0, 0.2, 0], R: { arm: [1.15, 0.45, 1.1, 0.2], curl: 0.2 } },
-  { t: 1.0, e: 0.6, chest: [0, 0.25, 0], R: { arm: [1.25, 0.4, 2.0, 0.4], curl: 0.5 } },
+  { t: 0.25, e: 1.1, chest: [0, 0.2, 0], R: { arm: [1.15, 0.45, 1.1, 0.2], curl: 0.12, spread: 0.1, thumb: 0.3, shape: [-0.1, 0, 0.08, 0.16] } },
+  { t: 0.5, e: 0.6, chest: [0, 0.25, 0], R: { arm: [1.25, 0.4, 2.0, 0.4], curl: 0.7, thumb: 0.25, shape: [0.22, 0.08, -0.1, -0.3] } },
+  { t: 0.75, chest: [0, 0.2, 0], R: { arm: [1.15, 0.45, 1.1, 0.2], curl: 0.12, spread: 0.1, thumb: 0.3, shape: [-0.1, 0, 0.08, 0.16] } },
+  { t: 1.0, e: 0.6, chest: [0, 0.25, 0], R: { arm: [1.25, 0.4, 2.0, 0.4], curl: 0.7, thumb: 0.25, shape: [0.22, 0.08, -0.1, -0.3] } },
   { t: 1.5, e: 1.3 },
 ];
 const PAT: Key[] = [
   { t: 0 },
-  { t: 0.3, e: 1.1, chest: [0.04, -0.1, 0], L: { arm: [1.0, 0.2, 0.9, 0.2], curl: 0.15 } },
-  { t: 0.45, e: 0.6, chest: [0.06, -0.14, 0], L: { arm: [1.05, 0.22, 0.55, 0.2], curl: 0.1 } },
-  { t: 0.65, chest: [0.04, -0.1, 0], L: { arm: [1.0, 0.2, 0.85, 0.2], curl: 0.15 } },
-  { t: 0.85, e: 0.6, chest: [0.06, -0.14, 0], L: { arm: [1.05, 0.22, 0.55, 0.2], curl: 0.1 } },
+  { t: 0.3, e: 1.1, chest: [0.04, -0.1, 0], L: { arm: [1.0, 0.2, 0.9, 0.2], curl: 0.15, spread: 0.05, thumb: 0.5, shape: [0, 0.03, 0.08, 0.16] } },
+  { t: 0.45, e: 0.6, chest: [0.06, -0.14, 0], L: { arm: [1.05, 0.22, 0.55, 0.2], curl: 0.1, spread: 0.05, thumb: 0.5, shape: [0, 0.03, 0.08, 0.16] } },
+  { t: 0.65, chest: [0.04, -0.1, 0], L: { arm: [1.0, 0.2, 0.85, 0.2], curl: 0.15, spread: 0.05, thumb: 0.5, shape: [0, 0.03, 0.08, 0.16] } },
+  { t: 0.85, e: 0.6, chest: [0.06, -0.14, 0], L: { arm: [1.05, 0.22, 0.55, 0.2], curl: 0.1, spread: 0.05, thumb: 0.5, shape: [0, 0.03, 0.08, 0.16] } },
   { t: 1.3, e: 1.3 },
 ];
 const NOD: Key[] = [{ t: 0 }, { t: 0.2, e: 0.8, head: [0.26, 0, 0] }, { t: 0.4, head: [-0.04, 0, 0] }, { t: 0.7, e: 1.2 }];
@@ -211,10 +220,10 @@ const TILT: Key[] = [
 // both hands meet over the chest and work at each other: worry, in an old man
 const WRING: Key[] = [
   { t: 0 },
-  { t: 0.7, e: 1.1, chest: [0.08, 0, 0], head: [0.1, 0, 0], R: { arm: [0.72, 0.02, 2.05, 0.92], curl: 0.55 }, L: { arm: [0.7, 0.02, 2.0, 0.88], curl: 0.6 } },
-  { t: 1.2, chest: [0.09, 0.03, 0], head: [0.11, 0, 0], R: { arm: [0.76, 0.02, 2.12, 0.98], curl: 0.7 }, L: { arm: [0.68, 0.02, 1.94, 0.82], curl: 0.5 } },
-  { t: 1.7, chest: [0.08, -0.03, 0], head: [0.1, 0, 0], R: { arm: [0.7, 0.02, 2.0, 0.85], curl: 0.5 }, L: { arm: [0.74, 0.02, 2.08, 0.96], curl: 0.7 } },
-  { t: 2.4, chest: [0.09, 0.02, 0], head: [0.12, 0, 0], R: { arm: [0.75, 0.02, 2.1, 0.97], curl: 0.65 }, L: { arm: [0.69, 0.02, 1.96, 0.84], curl: 0.55 } },
+  { t: 0.7, e: 1.1, chest: [0.08, 0, 0], head: [0.1, 0, 0], R: { arm: [0.72, 0.02, 2.05, 0.92], curl: 0.55, thumb: 0.8, shape: [0.12, 0.04, -0.04, -0.1] }, L: { arm: [0.7, 0.02, 2.0, 0.88], curl: 0.6, thumb: 0.55, shape: [-0.14, -0.04, 0.08, 0.2] } },
+  { t: 1.2, chest: [0.09, 0.03, 0], head: [0.11, 0, 0], R: { arm: [0.76, 0.02, 2.12, 0.98], curl: 0.7, thumb: 0.8, shape: [0.12, 0.04, -0.04, -0.1] }, L: { arm: [0.68, 0.02, 1.94, 0.82], curl: 0.5, thumb: 0.55, shape: [-0.14, -0.04, 0.08, 0.2] } },
+  { t: 1.7, chest: [0.08, -0.03, 0], head: [0.1, 0, 0], R: { arm: [0.7, 0.02, 2.0, 0.85], curl: 0.5, thumb: 0.8, shape: [0.12, 0.04, -0.04, -0.1] }, L: { arm: [0.74, 0.02, 2.08, 0.96], curl: 0.7, thumb: 0.55, shape: [-0.14, -0.04, 0.08, 0.2] } },
+  { t: 2.4, chest: [0.09, 0.02, 0], head: [0.12, 0, 0], R: { arm: [0.75, 0.02, 2.1, 0.97], curl: 0.65, thumb: 0.8, shape: [0.12, 0.04, -0.04, -0.1] }, L: { arm: [0.69, 0.02, 1.96, 0.84], curl: 0.55, thumb: 0.55, shape: [-0.14, -0.04, 0.08, 0.2] } },
   { t: 3.2, e: 1.3 },
 ];
 const SIGH: Key[] = [
@@ -226,8 +235,8 @@ const SIGH: Key[] = [
 ];
 const SHRUG: Key[] = [
   { t: 0 },
-  { t: 0.3, e: 0.8, chest: [-0.05, 0, 0], head: [0, 0, 0.12], R: { arm: [0.2, 0.3, 1.35, -0.25], curl: 0.1, spread: 0.7 }, L: { arm: [0.2, 0.3, 1.35, -0.25], curl: 0.1 } },
-  { t: 0.7, chest: [-0.04, 0, 0], head: [0, 0, 0.1], R: { arm: [0.18, 0.28, 1.25, -0.25], curl: 0.15, spread: 0.6 }, L: { arm: [0.18, 0.28, 1.25, -0.25], curl: 0.15 } },
+  { t: 0.3, e: 0.8, chest: [-0.05, 0, 0], head: [0, 0, 0.12], R: { arm: [0.2, 0.3, 1.35, -0.25], curl: 0.18, spread: 0.22, thumb: 0.15, shape: [-0.14, 0, 0.14, 0.3] }, L: { arm: [0.2, 0.3, 1.35, -0.25], curl: 0.18, spread: 0.22, thumb: 0.15, shape: [-0.14, 0, 0.14, 0.3] } },
+  { t: 0.7, chest: [-0.04, 0, 0], head: [0, 0, 0.1], R: { arm: [0.18, 0.28, 1.25, -0.25], curl: 0.23, spread: 0.22, thumb: 0.15, shape: [-0.14, 0, 0.14, 0.3] }, L: { arm: [0.18, 0.28, 1.25, -0.25], curl: 0.23, spread: 0.22, thumb: 0.15, shape: [-0.14, 0, 0.14, 0.3] } },
   { t: 1.2, e: 1.3 },
 ];
 const BOUNCE: Key[] = [
@@ -237,8 +246,8 @@ const BOUNCE: Key[] = [
 // the left hand finds the sword's hilt and rests there
 const HILT: Key[] = [
   { t: 0 },
-  { t: 0.7, e: 1.1, hips: [0, 0.008, -0.04, 0, 0.05, -0.04], chest: [0, -0.05, 0.03], L: { arm: [0.32, 0.12, 1.25, 0.75], curl: 0.75 } },
-  { t: 2.6, hips: [0, 0.008, -0.045, 0, 0.05, -0.045], chest: [0, -0.04, 0.03], L: { arm: [0.3, 0.12, 1.22, 0.75], curl: 0.8 } },
+  { t: 0.7, e: 1.1, hips: [0, 0.008, -0.04, 0, 0.05, -0.04], chest: [0, -0.05, 0.03], L: { arm: [0.32, 0.12, 1.25, 0.75], curl: 0.75, thumb: 0.9, shape: [-0.22, 0, 0.08, 0.12] } },
+  { t: 2.6, hips: [0, 0.008, -0.045, 0, 0.05, -0.045], chest: [0, -0.04, 0.03], L: { arm: [0.3, 0.12, 1.22, 0.75], curl: 0.8, thumb: 0.9, shape: [-0.22, 0, 0.08, 0.12] } },
   { t: 3.4, e: 1.3 },
 ];
 const LEAN: Key[] = [

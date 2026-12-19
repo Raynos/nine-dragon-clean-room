@@ -32,25 +32,12 @@ import { CityLook } from '../src/world/look';
 import { rideSpecs, shutRides } from '../src/world/rides';
 import { CitySource, wake } from '../src/world/source';
 import { CAST } from './cast';
-import { ground as setGround } from './stage';
 
 const [OX, OY, OZ] = STAIRS.origin, YAW = STAIRS.yaw, COS = Math.cos(YAW), SIN = Math.sin(YAW), RAD = Math.PI / 180;
 /** the set's [x, z] in the city */
 const world = (x: number, z: number, y = 0): P3 => ({ x: OX + x * COS + z * SIN, y: OY + y, z: OZ - x * SIN + z * COS });
-/** The real stairs are 5 m wide and rise 4 m over 20: gentler than the set's. Heights the set wrote down by hand follow. */
-const realGround = (x: number, z: number) => (x > -10 && x < -5 ? Math.min(4, Math.max(0, (z + 2) * 0.2)) : 0);
-type V3 = readonly [number, number, number];
-const lift = <T,>(p: T): T => (Array.isArray(p) && p.length === 3 ? [p[0], p[1] - setGround(p[0], p[2]) + realGround(p[0], p[2]), p[2]] as unknown as T : p);
-const lifted = <T extends object>(list: readonly T[], ...keys: string[]): T[] => list.map((e) => { const o = { ...e } as Record<string, unknown>; for (const k of keys) if (o[k] !== undefined) o[k] = lift(o[k]); return o as T; });
-const each = <T extends object>(rec: Readonly<Record<string, readonly T[]>> | undefined, ...keys: string[]) => rec && Object.fromEntries(Object.entries(rec).map(([k, v]) => [k, lifted(v, ...keys)]));
-
-/** The scene as the square has it: turned onto the real stairs, its hand-set heights moved to the real steps. */
-export const DONT_GO_SQUARE: SceneData = {
-  ...DONT_GO_SCENE, origin: { x: OX, y: OY, z: OZ, yaw: YAW },
-  turns: each(DONT_GO_SCENE.turns, 'to'),
-  looks: each(DONT_GO_SCENE.looks, 'at', 'eyes'),
-  shots: DONT_GO_SCENE.shots?.map((s) => ({ ...s, from: lift(s.from as V3 | undefined), to: lift(s.to as V3 | undefined), ...(s.tall ? { tall: { ...s.tall, from: lift(s.tall.from as V3 | undefined), to: lift(s.tall.to as V3 | undefined) } } : {}) })),
-};
+/** The scene, stood at the foot of the real stairs: as the game has it (v2/src/game/scenes.ts). */
+export const DONT_GO_SQUARE: SceneData = { ...DONT_GO_SCENE, origin: { x: OX, y: OY, z: OZ, yaw: YAW } };
 
 const around = (c: P3, a: number, e: number, d: number) => new THREE.Vector3(c.x + Math.sin(a) * Math.cos(e) * d, c.y + Math.sin(e) * d, c.z + Math.cos(a) * Math.cos(e) * d);
 

@@ -6,8 +6,8 @@ judged in words only; none are stored here.
 
 - `r2/`: the movement strips, round 2 (2026-12-18). Not reshot since.
 - `r3/`: faces, hands, figures, and the scene's before and after.
-- `scene/`: the proof scene "Don't go up there", wide and tall boards,
-  round 3.
+- `scene/dont-go-square.jpg`: "Don't go up there" in the real Dragon Gate
+  Square, twelve moments, round 4.
 
 ## Silhouette list (against docs/mockups/arrival-square-d.jpg)
 
@@ -181,3 +181,55 @@ Animator 0.04 to 0.08 ms a person. Tests: 88 pass.
 
 Clips: `~/.cache/nine-dragon-hero/c8/dont-go-up-there-1280x720.mp4` and
 `c8t/dont-go-up-there-720x1280.mp4`, 26 s, with voices, no black frames.
+
+## Loop round 4 (2026-12-18): the real square, then a stop
+
+The scene now plays where the game plays it: on the game's scene player,
+at the foot of the rim stairs in the dressed Dragon Gate Square
+(`v2/hero/square.ts`, `square.html`; `node v2/hero/square-clip.mjs`).
+The night lighting was not tuned further: the square is going to
+daylight, and the scene will be lit again then.
+
+| Thing | r3 | r4 | Why |
+|-------|---:|---:|-----|
+| People | 4 | 4.5 | Yeung's hair whole from behind; hands differ |
+| Animation, acting | 5 | 5.5 | each gesture its own hand; jacket whole |
+| Staging, camera | 6 | 6 | reaction shot restaged; hat edges two shots |
+| Light | 5 | 5 | the square's lamps; faces still a little flat |
+| Background | 2 | 6 | a real, deep, wet, lit place |
+
+What changed:
+
+- The jacket: a coat's skirt rides the thighs, has a seat under it and
+  goes with a turn. Test: `v2/tests/hero/cloth.test.ts`.
+- Old Yeung's hair: longer locks over the crown, more of them, and the
+  scalp under thin hair takes the hair's colour. No bare patch from
+  behind or above; the strands are silver, not straw.
+- Eyes: a smile no longer narrows them to slits, and the eyes turn less
+  far in the head, so the far eye of a sideways look stays open. Blinks
+  always closed both lids; what read as a wink was this.
+- Hands: each finger adds its own curl. A resting hand is no longer a
+  paddle, and stop, thumb over the shoulder, open palm, pat, beckon,
+  shrug, wring and the hand on the hilt each have their own shape.
+- "The look up" is now the Courier from the old man's side with the
+  square behind, not a dark profile on a dark wall.
+- The scene's hand-set heights are the real stairs'.
+
+Still failing, worst first:
+
+1. Siu Ling's jacket shows two or three small dark notches low on the
+   front and at the left hip while she stands after her run (10 to 13 s).
+2. The Courier's face front on (7 to 9 s) is the weakest face: flat,
+   small-eyed under the brim. The sculpt is not started.
+3. The hood is still a hard ring; no wet line at the lids; no shadow
+   under the lower lip; Siu Ling's lips are skin coloured.
+4. The scarf end sits as a lump on the shoulder blade.
+5. Rain near the lens catches the actor lights as long white bars; the
+   stairs behind Old Yeung are one dark mass (both the look lane's).
+6. The Courier's hat edges into frame in "up the stairs" and the last
+   frames of "the tease".
+
+Clips of this round, before the hair, eye and hand changes:
+`~/.cache/nine-dragon-hero/q1/dont-go-up-there-square-1280x720.mp4` and
+`q1t/dont-go-up-there-square-720x1280.mp4`.
+
