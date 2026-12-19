@@ -13,9 +13,9 @@ import { STREET_LINES, TALK, type StreetLineId, type Talk } from './lines';
 
 type When = Talk['when'];
 /** m from the hero to who begins, at most */
-const REACH: Record<When, number> = { call: 14, chat: 9, pass: 7, rain: 10, hero: 4.5, falling: 16, fight: 18, 'after-fight': 14 };
+const REACH: Record<When, number> = { call: 14, chat: 9, pass: 7, rain: 10, hero: 4.5, wave: 18, falling: 16, fight: 18, 'after-fight': 14 };
 /** what is said first when several things could be */
-const FIRST: readonly (readonly When[])[] = [['hero'], ['pass', 'rain'], ['chat', 'call', 'chat']];
+const FIRST: readonly (readonly When[])[] = [['wave'], ['hero'], ['pass', 'rain'], ['chat', 'call', 'chat']];
 /** s before the same thing is said again, and of quiet between two things */
 const AGAIN = { call: 45, other: 200 }, QUIET = [4, 10] as const;
 /** people in one conversation stand this near each other (m); it is over when the hero is this far off */
@@ -115,6 +115,7 @@ function cast(talk: Talk, near: readonly Live[]): Live[] | null {
     if (a.who.voice !== voice) return false;
     switch (talk.when) {
       case 'call': return a.who.role === 'vendor' && a.idle;
+      case 'wave': return a.job === 'wave' && a.who.role === 'watcher';
       case 'pass': return a.doing === 'walk';
       case 'fight': return true;
       case 'falling': case 'after-fight': return a.doing !== 'run';

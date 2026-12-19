@@ -94,4 +94,23 @@ describe.each(LIVES.map((l) => [l.place, l] as const))('%s', (place, life) => {
     for (let t = 0; t < 30; t += DT) c.tick(DT, w);
     expect(of(c).filter((a) => a.job === 'cheer' || a.job === 'duck').length, 'still at it').toBe(0);
   });
+  it('who leans on a rail waves to a hero who comes by below, one after the other, and not again at once', () => {
+    const high = plans.get(place)!.residents.filter((r) => r.role === 'watcher'), began = new Map<string, number[]>(), on = new Set<string>();
+    const a = high.find((r) => r.id.includes('home-'))!, s = a.stops[0].spot, below = nav.nearest({ x: s.x + Math.sin(s.face) * 9, y: life.ways[0].points[0][1], z: s.z + Math.cos(s.face) * 9 }, 4)!;
+    const w = world(below), c = new Crowd(); c.add(plans.get(place)!);
+    for (let t = 0; t < 30; t += DT) {
+      c.tick(DT, w);
+      for (const x of of(c)) if (x.job !== 'wave') on.delete(x.who.id); else if (!on.has(x.who.id)) {
+        on.add(x.who.id); began.set(x.who.id, [...(began.get(x.who.id) ?? []), t]);
+        expect(x.look, x.who.id).toMatchObject({ x: below.x, z: below.z }); expect(dist(x.pos, below), x.who.id).toBeLessThan(26);
+      }
+    }
+    expect([...began.keys()]).toContain(a.id);
+    const times = [...began.values()].flat().sort((p, q) => p - q);
+    for (let i = 1; i < times.length; i++) expect(times[i] - times[i - 1]).toBeGreaterThan(2.4);
+    for (const [id, l] of began) expect(l.length, id).toBe(1);
+    // nobody waves at a fight
+    for (let t = 0; t < 60; t += DT) c.tick(DT, w);
+    for (let t = 0; t < 10; t += DT) { c.tick(DT, world(below, { danger: [{ ...below, r: 1 }] })); if (t > 4) expect(of(c).filter((x) => x.job === 'wave').map((x) => x.who.id)).toEqual([]); }
+  });
 });
