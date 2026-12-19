@@ -7,7 +7,7 @@ import * as data from './data.mjs';
 
 const to = process.argv[2];
 if (!to) throw new Error('usage: node docs/board/build.mjs <folder to publish from>');
-const mock = join(import.meta.dirname, '../mockups/slice');
+const mock = join(import.meta.dirname, '../mockups/day');
 mkdirSync(join(to, 'c'), { recursive: true });
 
 const districts = data.districts.map((d) => {
@@ -48,10 +48,11 @@ const blocks = (md) => md.trim().split(/\n{2,}/).map((b) => {
   return `<p>${inline(ls.join(' '))}</p>`;
 }).join('');
 const plan = (id, file) => {
-  const [top, ...parts] = readFileSync(join(import.meta.dirname, '../v2', file), 'utf8').split(/^## /m);
+  // quotes of what was said stay in the document
+  const [top, ...parts] = readFileSync(join(import.meta.dirname, '../v2', file), 'utf8').replace(/^(>.*|19 December 2026\. Jake.*:)\n/gm, '').split(/^## /m);
   return { id, title: /^# (.+)/.exec(top)[1], lead: blocks(top.replace(/^# .+\n/, '')), parts: parts.map((p) => { const n = p.indexOf('\n'); return [inline(p.slice(0, n).replace(/^\d+\. /, '')), blocks(p.slice(n))]; }) };
 };
-const plans = [plan('slice', 'SLICE-1-PLAN.md'), plan('master', 'MASTER-PLAN.md')];
+const plans = [plan('square', 'SQUARE-ONE.md'), plan('story', 'DEAD-DROP.md'), plan('master', 'MASTER-PLAN.md')];
 const all = { ...data, districts, plans };
 const json = JSON.stringify(all).replaceAll('<', '\\u003c');
 const named = [...new Set([...json.matchAll(/"([pnmc]\/[\w.-]+\.(?:jpg|mp4))"/g)].map((m) => m[1]).concat(data.pairs.flatMap(([f]) => [`${f}-grey.jpg`, `${f}-paint.jpg`])))];

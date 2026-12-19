@@ -65,6 +65,17 @@ one lit landmark at its end.
    fights stay, and each weak one is made strong. The first zone is
    rebuilt first, because it sets the standard for the others.
 
+5. **Equal content above and below 250 m.** Jake: "there must be equal
+   content above and below the 250m starting point". Three zones at the
+   start, fourteen below, fourteen above, about 130,000 m2 each way. Never
+   get there by cutting or merging below ("Unmerge below"). The plan of the
+   stack leaves that room from the start, and one sees it overhead from
+   every open place.
+6. **No hole in the middle.** Never one well or shaft with the places
+   standing round it, and none that runs through all heights. The city hangs
+   on crooked canyons with bridges and decks across them. No open drop over
+   25 m, and a way up in sight of wherever one lands.
+
 ## The order
 
 | Step | What                                         | Who decides |
