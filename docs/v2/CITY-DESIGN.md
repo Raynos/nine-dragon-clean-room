@@ -13,6 +13,14 @@ connected. It tested that you can get anywhere. Nothing tested that you
 know where you are. Streets turn for no reason, look alike, and lead to
 more streets.
 
+Measured on the old plan (`CITY-LESSONS.md`): you see 25 m of street
+ahead on average. The next District is 200 m, 4.4 turns and 3.2 junctions
+away, and 15 turns at worst. 14 of 322 streets are 8 m or wider. It was
+not only the generator: the streets planned by hand, without its lanes,
+score about the same (28 m, 4.5 turns). The new design has to beat these
+numbers by a wide margin: at least 60 m of sight on the main route, and
+no more than one turn to a neighbour.
+
 ## Rules for the new design (draft, to be tested on mockups)
 
 1. **One spine.** One wide, bright, unbroken main route runs from the

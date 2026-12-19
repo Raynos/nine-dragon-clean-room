@@ -63,6 +63,8 @@ const CABIN = 6;
 const CHOOSE = 8;
 /** how near a landing's gate a hero calls the lift from */
 const CALL = 2.5;
+/** closing doors move a rider in their way this fast (m/s) */
+const EASE = 1.2;
 /** rides further off than this from the hero only move */
 const NEAR = 40;
 
@@ -160,6 +162,24 @@ export class Ride {
     if (i < 0 || !this.isOpen(i) || i === this.at || (this.at === null && this.to !== null)) return false;
     this.to = i;
     this.unasked = false;
+    return true;
+  }
+  /** seconds until a train on a loop opens its doors at stop `i`, about; 0 when it stands there */
+  eta(i: number): number {
+    if (this.at === i) return 0;
+    const L = this.track.length, ahead = (a: number, b: number): number => (((b - a) % L) + L) % L, d = ahead(this.s, this.stopS[i]);
+    const between = this.stopS.filter((s, k) => k !== i && k !== this.at && this.isOpen(k) && ahead(this.s, s) < d).length;
+    return d / this.vmax + (this.vmax - this.v / 2) / this.accel / 2 + between * (M.railDwell + this.vmax / this.accel) + (this.at === null ? 0 : Math.max(0, M.railDwell - this.wait));
+  }
+  /** An empty train that the hero cannot see comes to stop `i` from `before` metres down the line: nobody should wait a
+   *  whole round of a loop for it. False, and nothing done, when it is near them now or would be then (m). */
+  bring(i: number, before: number, h: Vec, unseen = 100): boolean {
+    if (!this.track.loop || this.aboard !== null || !this.isOpen(i) || (this.to === i && this.at === null)) return false;
+    const L = this.track.length, s = (((this.stopS[i] - before) % L) + L) % L, to = this.cars.map((_, k) => this.poseOf(k, s));
+    if ([...this.cars.map((c) => c.pose), ...to].some((p) => Math.hypot(p.x - h.x, p.y - h.y, p.z - h.z) < unseen)) return false;
+    this.s = s; this.at = null; this.to = i; this.v = this.vmax; this.held = 0;
+    this.cars.forEach((c, k) => { c.pose = c.prev = to[k]; });
+    this.put();
     return true;
   }
   /** the stops (by index) its rider can send a lift to now: none unless they stand in it at a landing */
@@ -379,7 +399,15 @@ export class Ride {
     const open = here === null ? undefined : this.spec.stops[here].doors, first = this.spec.car.boxes.length;
     this.cars.forEach((car, c) => this.spec.car.doors.forEach((b, d) => {
       const want = welcome && (!open || open.includes(d));
-      if (want === this.doorOpen[c][d] || (!want && this.touches(h, b, car.pose))) return;
+      if (want === this.doorOpen[c][d]) return;
+      if (!want && this.touches(h, b, car.pose)) {
+        // whoever rides in a train's doorway is eased inside, or that door would stand open on the wrong side at the next stop
+        if (this.spec.kind === 'rail' && this.aboard === c) {
+          const l = toCar(car.pose, h.pos), dx = b.hx < b.hz ? -Math.sign(b.x) * EASE * DT : 0, dz = b.hx < b.hz ? 0 : -Math.sign(b.z) * EASE * DT;
+          h.carry(this.slide(h.pos, fromCar(car.pose, { x: l.x + dx, y: l.y, z: l.z + dz })), 0);
+        }
+        return;
+      }
       this.doorOpen[c][d] = want;
       car.body.collider(first + d).setEnabled(!want);
     }));

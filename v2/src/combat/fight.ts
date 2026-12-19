@@ -26,6 +26,8 @@ export interface FightSetup {
   wet?: (p: Vec) => boolean;
   /** is the ground here in? In the city, dens wake and sleep with the streaming cells */
   ready?: (p: Vec) => boolean;
+  /** once the hero has moved and before anybody else does: rides, rescue */
+  moved?: () => void;
 }
 
 export class Fight {
@@ -51,6 +53,7 @@ export class Fight {
   thumb = false;
   readonly wet: (p: Vec) => boolean;
   readonly ready: (p: Vec) => boolean;
+  private readonly moved?: () => void;
   /** the jiangshi's beat falls on this tick */
   beatNow = false;
   private beats = 0;
@@ -63,6 +66,7 @@ export class Fight {
     this.rng = new Rng(s.seed ?? 1);
     this.wet = s.wet ?? (() => false);
     this.ready = s.ready ?? (() => true);
+    this.moved = s.moved;
     this.heroGround = { ...s.hero.pos };
     this.fighter = new Fighter(this, s.hero, s.level, s.tier ?? expectedTier(s.level));
     this.shots = new Shots(this.phys, () => this.hero.pos, () => this.foes, (p) => this.inSmoke(p));
@@ -86,6 +90,7 @@ export class Fight {
 
     this.hero.tick(this.fighter.before(c, look), look);
     this.fighter.after(look);
+    this.moved?.();
     if (this.hero.grounded) Object.assign(this.heroGround, this.hero.pos);
     this.cutLine();
 

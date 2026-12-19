@@ -12,6 +12,9 @@ import { pathLength } from '../../src/foes/nav';
 import { CityDens, DENS, settle } from '../../src/game/dens';
 import { districtOf, groundOf, known } from '../../src/game/where';
 import { M } from '../../src/metrics';
+import { MAIN } from '../../src/quests/main';
+import { PEOPLE } from '../../src/quests/people';
+import { SIDES } from '../../src/quests/sides';
 import { CITY, GROUND, town, vec, type Town } from '../world/town';
 import { Ring } from '../combat/ring';
 
@@ -25,6 +28,8 @@ async function play(at: string, level: number) {
   t.near(p);
   const ready = (q: { x: number; y: number; z: number }) => t.place.phys.hasCell(cellOf(q.x, q.y, q.z)) && t.place.phys.hasCell(cellOf(q.x, q.y - 2, q.z));
   const fight = new Fight({ place: t.place, hero: new Mover(t.place, p), nav: all, level, ready, seed: at }), dens = new CityDens(fight, cols), r = new Ring(fight);
+  // (a quest's own den waits to be asked for)
+  if (DENS.find((d) => d.id === at.replace('@', ':'))?.quest) dens.need(at.replace('@', ':'));
   const tick = r.tick.bind(r);
   let n = 0;
   r.tick = () => { if (n++ % 8 === 0) t.near(fight.hero.pos); dens.tick(); tick(); };
@@ -92,10 +97,22 @@ describe('the dens', () => {
   });
 });
 
+describe('where people stand', () => {
+  it('no den but a quest\'s own is near enough to spoil a talk', () => {
+    const calm = new Set<string>(PEOPLE.map((p) => p.at));
+    for (const q of [...MAIN, ...SIDES]) for (const s of q.steps) { for (const at of Object.values(s.cast ?? {})) calm.add(at); if (s.goal.do === 'use' || s.goal.do === 'look') calm.add(s.goal.at); }
+    for (const d of DENS) {
+      if (d.quest) continue;
+      const { min, max } = settle(d, CityNav.of(cols, districtOf(d.at)), cols).box;
+      for (const c of calm) { const p = groundOf(c, all), off = Math.hypot(Math.max(min.x - p.x, 0, p.x - max.x), Math.max(min.y - p.y, 0, p.y - max.y), Math.max(min.z - p.z, 0, p.z - max.z)); expect(off, `${d.id} and ${c}`).toBeGreaterThan(14); }
+    }
+  });
+});
+
 describe('a fight in the street', () => {
   it('is won by an ordinary player, and nobody in it leaves their own ground', async () => {
     let won = 0;
-    for (const [at, level] of [['through-tower-station/tower-yard', 1], ['west-market/engine-shed', 2], ['eighteen-steps/mid-landing', 3], ['taiping-ward/noodle-court', 4], ['dragon-vein/trunk-street@0.45', 5]] as const) {
+    for (const [at, level] of [['through-tower-station/tower-yard', 1], ['west-market/engine-shed', 2], ['eighteen-steps/mid-landing', 3], ['taiping-ward/noodle-court', 4], ['dragon-vein/trunk-street@0.33', 5]] as const) {
       const r = await play(at, level), bot = r.play(undefined, at), id = at.replace('@', ':');
       bot.goal = groundOf(at, all);
       const nav = r.dens.nav(districtOf(at));

@@ -1,0 +1,154 @@
+// The game on the page: what world/page.ts calls when ?city=1 is played and not only walked. It owns the Game and
+// everything of it that is seen and heard; the page keeps the loop, the streaming and the city's look.
+//   ?city=1                       a fresh start, always
+//   ?city=1&quest=<quest id>      a TEST start at that quest, at its level; it says so on the screen
+//   ?city=1&bot=1                 somebody who has never played holds the pad (stranger.ts)
+//   ?city=1&walk=1 (or ?at=...)   the empty city to walk in, as before
+import * as THREE from 'three/webgpu';
+import type { SpringCamera } from '../actors/camera';
+import type { Mover } from '../actors/mover';
+import type { PageSound } from '../audio/page';
+import { linesAhead } from '../audio/voices/ahead';
+import type { LineId } from '../audio/voices/lines';
+import { PLAN } from '../city/plan';
+import { AimHelp } from '../combat/aim';
+import { Framing } from '../combat/framing';
+import { ArenaHud } from '../combat/hud';
+import { Kit } from '../combat/kit';
+import { fightLens } from '../combat/lens';
+import { FightView } from '../combat/view';
+import type { Vec } from '../core/hook';
+import type { Input } from '../core/input';
+import type { Place } from '../core/place';
+import type { Rides } from '../core/rides';
+import { angDiff, damp } from '../core/rng';
+import { CityNav } from '../foes/city-nav';
+import type { ThumbKit } from '../ui/touch';
+import type { Columns } from '../world/columns';
+import { City } from '../world/generate';
+import { Game } from './game';
+import { Hints } from './hints';
+import { GameHud } from './hud';
+import { FolkView } from './show';
+import { Stranger } from './stranger';
+import { START, testSave, type GameSave } from './state';
+import { groundOf } from './where';
+
+const near = (a: Vec, b: Vec): boolean => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z) < 40;
+/** is this page the game, or only the city? */
+export const played = (q: URLSearchParams): boolean => !['still', 'walk', 'at'].some((k) => q.has(k));
+
+/** what is known before the world is there: the ground, and where on it this game begins */
+export interface Begin { cols: Columns; save: GameSave | undefined; spawn: Vec; test: string }
+export function begin(q: URLSearchParams): Begin {
+  const cols = new City(PLAN).kit.columns, id = q.get('quest'), test = id ? testSave(id) : null, save = test ?? undefined;
+  const spawn = groundOf(save?.spot.on ?? START, CityNav.all(cols));
+  if (save) save.spot.at = { ...spawn };
+  return { cols, save, spawn: { ...spawn, y: spawn.y + 0.1 }, test: test ? `Test start: ${id}` : id ? `No such quest: ${id}` : '' };
+}
+
+export interface Stage { begin: Begin; scene: THREE.Scene; camera: THREE.PerspectiveCamera; place: Place; hero: Mover; rides: Rides; cam: SpringCamera; input: Input; sound: PageSound; q: URLSearchParams }
+
+export class Play {
+  readonly game: Game;
+  readonly hints: Hints;
+  readonly hud: GameHud;
+  private readonly framing: Framing;
+  private readonly aim: AimHelp;
+  private readonly kit: Kit;
+  private readonly fightView: FightView;
+  private readonly fightHud: ArenaHud;
+  private readonly folk: FolkView;
+  private faced = false;
+  private readonly bot: Stranger | null;
+
+  constructor(private readonly s: Stage) {
+    const { cam, hero, scene, camera, input } = s;
+    this.game = new Game({ place: s.place, hero, rides: s.rides, cols: s.begin.cols, save: s.begin.save });
+    const { fight } = this.game;
+    this.framing = new Framing(cam, fight); this.aim = new AimHelp(cam, fight); this.kit = new Kit(fight);
+    this.fightView = new FightView(scene, camera, fight, { wet: [] });
+    this.fightHud = new ArenaHud(fight, camera, true);
+    this.folk = new FolkView(scene, this.game);
+    this.bot = s.q.get('bot') === '1' ? new Stranger(this.game, s.rides) : null;
+    this.hints = new Hints(this.game);
+    this.hud = new GameHud(this.game, this.hints, camera, input, s.begin.test);
+    s.sound.fight(fight);
+    this.voices();
+    fight.on((e) => {
+      if (e.type === 'hurt') cam.shake(e.tell.attack.heavy ? 0.55 : 0.3);
+      if (e.type === 'drop_strike') cam.shake(0.6);
+      if (e.type === 'hit' && e.hit.stop >= 5) cam.shake(0.22);
+      if (e.type === 'fire') { cam.shake(e.charged ? 0.25 : 0.08); cam.turn(0, e.charged ? -0.03 : -0.006); }
+    });
+    this.game.on((e) => {
+      if (e.type === 'out') console.info(`get me out: from ${[e.from.x, e.from.y, e.from.z].map((v) => v.toFixed(1)).join(', ')} to ${e.street}`);
+      if (e.type === 'level') this.game.say(`Level ${e.grown.level}. ${e.grown.weapon ? `You have a new weapon: ${e.grown.weapon}` : 'You hit harder and stand longer'}`, 4);
+      if (e.type === 'quest_done') this.game.say(`Done: ${e.quest.name}`, 3);
+    });
+  }
+  /** who says it is where it is heard from; what may be said soon is fetched a quest ahead */
+  private voices(): void {
+    const { game, s: { sound: { teller } } } = this;
+    game.voice = (w) => {
+      teller.hush();
+      const person = game.folk.bodies.find((b) => b.person.id === w.who), foe = game.fight.foes.find((f) => f.alive && f.awake);
+      const here = w.who === 'courier' || w.who === 'ma' && w.through ? null : person && near(person.pos, this.s.hero.pos) ? () => ({ x: person.pos.x, y: person.pos.y + 1.5, z: person.pos.z }) : !person && foe ? () => foe.chest : null;
+      return teller.say(w.id as LineId, here);
+    };
+    game.hush = () => teller.hush();
+    const ahead = (): void => {
+      const { save, quests } = game.log, first = game.log.tracked()?.quest.id;
+      teller.ahead(linesAhead(quests, Object.entries(save.on).map(([id, step]) => ({ id, step })).sort((a, b) => Number(b.id === first) - Number(a.id === first)), save.done));
+    };
+    game.on((e) => { if (e.type === 'step') ahead(); if (e.type === 'soon') teller.next(e.lines as LineId[]); });
+    ahead();
+  }
+  get paused(): boolean { return this.hud.paused; }
+  get fighting(): boolean { return this.game.fight.fighting || this.game.fight.fighter.fp > 0; }
+  /** a drag turns the camera less down the sights */
+  get slow(): number { return this.aim.slow; }
+
+  /** one tick of everybody. The rides' turn is game.turned */
+  tick(): void {
+    const { input, cam, hero } = this.s, { game } = this;
+    input.rangedMode = game.fight.fighter.drawn === 'ranged';
+    game.fight.thumb = input.device !== 'desktop';
+    // at the very start, and after a fall, look the way to go
+    if (!this.faced) { const t = game.target(); if (t) { this.faced = true; cam.yaw = Math.atan2(-(t.go.x - hero.pos.x), -(t.go.z - hero.pos.z)); hero.facing = cam.yaw + Math.PI; } }
+    if (this.bot) { this.bot.look.yaw = cam.yaw; this.bot.look.pitch = cam.pitch; this.bot.think(); game.tick(this.bot.hand, this.bot.look); cam.yaw = this.bot.look.yaw; cam.pitch = this.bot.look.pitch; } else game.tick(input, cam);
+    // a page may not sound before the first touch: the first words wait for it, but not for ever
+    game.held = !this.s.sound.audio.unlocked && game.time < 8 && !navigator.webdriver;
+    this.hints.tick();
+  }
+  /** before the camera follows the hero: the fight's framing, or whoever is talking */
+  frame(dt: number, feet: Vec, aspect: number): void {
+    const { cam } = this.s, { game } = this;
+    if (!this.paused) this.aim.update(dt);
+    this.framing.update(dt, feet, aspect);
+    const who = game.box?.who && game.folk.of(game.box.who).pos;
+    if (who) {
+      const yaw = Math.atan2(-(who.x - feet.x), -(who.z - feet.z)) + 0.5;
+      cam.yaw += angDiff(cam.yaw, yaw) * (1 - Math.exp(-4 * dt));
+      cam.pitch = damp(cam.pitch, -0.1, 4, dt);
+    }
+  }
+  /** after it: down the sights. Gives the arm to put back when the picture is drawn */
+  lens(feet: Vec, aspect: number): number {
+    const { cam } = this.s, f = this.game.fight.fighter, arm = cam.arm;
+    cam.arm = fightLens(cam, this.s.place.phys, feet, aspect, f.fp, f.sights);
+    return arm;
+  }
+  draw(dt: number): void {
+    const { cam } = this.s;
+    this.fightView.draw(dt, cam);
+    this.folk.draw(cam.eye);
+  }
+  /** with the camera where the picture was taken */
+  after(dt: number): void {
+    const { cam } = this.s;
+    this.fightHud.draw(dt, cam);
+    this.hud.draw();
+  }
+  thumbs(): ThumbKit { return this.kit.now(); }
+}
