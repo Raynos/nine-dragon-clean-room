@@ -95,6 +95,9 @@ video{display:block;width:100%;height:auto;background:#000}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Newest first. shots: [file, alt]; tall: true for phone-shaped photos.
 const log=[
+ {when:'18 December',title:'You can fight, in grey',text:'Thirteen kinds of foe, three weapons, and a hook that yanks foes towards you. Coloured shapes on the ground show where a hit will land. The hero still blocks the view of the foe too often, and the fight buttons for the phone are being built now.',shots:[['p/2026-12-18-fight-alley.jpg','A grey alley fight: two attacks marked on the ground around a blue capsule hero'],['p/2026-12-18-fight-crossbow.jpg','Aiming the crossbow in first person on the grey arena']]},
+ {when:'18 December',title:'You can play the test course with your thumbs',text:'A stick, jump, dodge and one hook button, upright or sideways. There is a lift and a monorail to ride. Still all grey, with a capsule for the Courier.',shots:[['p/2026-12-18-touch-portrait.jpg','The grey test course on a phone held upright, with a stick and three buttons'],['p/2026-12-18-touch-landscape.jpg','The same course with the phone held sideways']]},
+ {when:'18 December',title:'The whole city has a 3D plan',text:'A slice through the city from north to south. The dark shaft is Dragon\u2019s Throat, and the yellow dashes show where you can see the Spire from. Two problems turned up and are being fixed: the road districts were not joined by streets, and the streets were too low to feel like canyons.',shots:[['p/2026-12-18-section.jpg','Side view of the city plan, with districts stacked from the fort at the floor to the Spire at 500 metres, and the Throat running down through them']]},
  {when:'18 December',title:'The hero can run, jump, glide and hook',text:'A plain grey test course, with a capsule standing in for the Courier. Green blocks are just within reach and red ones just out of it. It showed that a sprinting double jump clears 15 metres, so the gaps in the city now start at 18.',shots:[['p/2026-12-18-course.jpg','Grey test course with ramps, labelled gaps, and a blue capsule as the hero']]},
  {when:'18 December',title:'The test street holds 60 fps on the iPhone',text:'WebGPU ran at 60 frames a second, twice the 30 the phone needs. The older WebGL2 path ran at 35, so it stays as a backup. The real city will be much heavier than this street.',shots:[['p/2026-12-18-spike-phone.jpg','The test street in portrait, looking up between tall walls in the rain']],tall:true}
 ];
@@ -104,10 +107,13 @@ const steps=[
  ['Building','The city\'s look: materials, signs, rain and light, on a corner of the arrival square'],
  ['Building','The Courier: body, coat, hat, face and movement, all made in code'],
  ['Done','Movement, camera and the hook that picks its own anchor'],
- ['Building','Thumb controls for the phone, lifts and the monorail'],
- ['Building','The exact 3D plan of all 24 districts'],
- ['Building','Voices: a local speech model and the first test clips'],
- ['Next','The whole city in grey, with a test that you can always climb back out'],
+ ['Done','Thumb controls for the phone, a lift and the monorail'],
+ ['Done','The 3D plan of all 24 districts'],
+ ['Done','Voices: a speech model chosen. The story is in English, the street in Chinese'],
+ ['Building','Voiced cutscenes inside the game, starting with one short scene'],
+ ['Done','Foes and weapons for levels 1 to 6, on a grey arena'],
+ ['Building','Fight buttons for the phone, a better fight camera, and difficulty'],
+ ['Building','The whole city in grey, with a test that you can always climb back out'],
  ['Next','The arrival square, finished and playable'],
  ['Next','Through-Tower Station, West Market, Eighteen Steps, Taiping Ward and Dragon Vein']
 ];
@@ -116,6 +122,7 @@ const asks=[
 ];
 // Answered. Newest first.
 const decided=[
+ ['Languages','Cutscenes and quests are in English. Chinese is for the street and fights.'],
  ['Lift home','Broken after the old fort until you have climbed out once.'],
  ['The 9:40','A ride you keep. Once fixed, it runs for good.'],
  ['Chief Engineer Ma','You choose whether to spare her, so there are two endings.']

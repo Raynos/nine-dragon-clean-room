@@ -3,7 +3,7 @@
 // boom with the shake already in it. So it cannot end in a solid or behind a wall, however tight the alley,
 // and there is no least distance to break that. Plain numbers, no three.js: the tests run it headless.
 import type { Vec } from '../core/hook';
-import type { Physics } from '../core/physics';
+import { G_PLATFORM, G_WORLD, type Physics } from '../core/physics';
 import { angDiff, clamp, damp, lerp, vnoise } from '../core/rng';
 import { M } from '../metrics';
 
@@ -29,6 +29,8 @@ export class SpringCamera {
   arm = 0;
   /** extra field of view from speed (degrees) */
   speedFov = 0;
+  /** aboard a ride: its own rails and walls do not stop the lens (a closed car must be drawn cut away) */
+  riding = false;
   private side = 0;
   private trauma = 0;
   private idle = 0;
@@ -47,7 +49,7 @@ export class SpringCamera {
   get heroShown(): boolean { return this.arm > 2 * M.bodyRadius + M.lensRadius; }
 
   private sweep(p: Vec, dx: number, dy: number, dz: number, max: number): number {
-    const free = this.phys.sweepBall(M.lensRadius, p.x, p.y, p.z, dx, dy, dz, max);
+    const free = this.phys.sweepBall(M.lensRadius, p.x, p.y, p.z, dx, dy, dz, max, this.riding ? G_WORLD : G_WORLD | G_PLATFORM);
     return free < max ? Math.max(0, free - GAP) : max;
   }
 

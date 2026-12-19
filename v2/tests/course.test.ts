@@ -33,6 +33,17 @@ describe('just inside works, just outside fails', () => {
   proves('updraft', (l) => rideUpdraft(place, l).ok);
 });
 
+describe('the fair lanes, at the sizes the generator builds to', () => {
+  const D = { ledgeJump: {}, ledgeDoubleJump: { double: true }, gapRun: {}, gapSprint: { sprint: true }, gapDouble: { sprint: true, double: true } };
+  for (const [id, how] of Object.entries(D) as [keyof typeof D, { sprint?: boolean; double?: boolean }][]) {
+    it(id, () => {
+      const l = course.stations[id].design!;
+      expect(l.value).toBeLessThan(course.stations[id].inside.value);
+      expect(jumpAt(place, l, how)).toBe(true);
+    });
+  }
+});
+
 describe('speeds and heights', () => {
   /** the greatest of something over a run */
   const most = (b: Bot, secs: number, f: () => number) => { let m = -Infinity; b.run(secs, () => { m = Math.max(m, f()); return false; }); return m; };

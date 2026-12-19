@@ -1,0 +1,73 @@
+// What a fight tells the rest of the game: sound, captions, screen shake, quests and the tests listen here.
+import type { Vec } from '../core/hook';
+import type { Foe } from '../foes/foe';
+import type { Attack } from '../foes/data';
+import type { Move, WeaponId } from './data';
+
+/**
+ * A telegraph: the promise of one blow. No foe can harm the hero without one (Fighter.hurt asks for it),
+ * and it holds one of the attackers' places until the blow and everything it threw are over.
+ */
+export interface Tell {
+  readonly id: number;
+  readonly foe: Foe;
+  readonly attack: Attack;
+  /** when it was first shown, when the blow lands (fight seconds) */
+  readonly t0: number;
+  readonly strikeAt: number;
+  /** where it is drawn: from here, this way; the marked spot of a leap or a lantern; the end of a line */
+  at: Vec;
+  yaw: number;
+  spot: Vec | null;
+  to: Vec | null;
+  /** the aim is fixed now */
+  locked: boolean;
+  struck: boolean;
+  cancelled: boolean;
+  /** the blow itself is done */
+  done: boolean;
+  /** bullets still in the air */
+  flying: number;
+}
+/** does it still hold an attacker's place? */
+export const tellLive = (t: Tell): boolean => !t.done || t.flying > 0;
+
+export type Cause = 'hero' | 'fall' | 'talisman' | 'lost';
+export interface Hit {
+  foe: Foe; weapon: WeaponId | 'drop' | 'hook'; move: Move['id']; amount: number;
+  crit: boolean; behind: boolean; blocked: boolean; killed: boolean;
+  /** where it landed, and ticks of hit-stop */
+  at: Vec; stop: number;
+}
+
+export type FightEvent =
+  // the foes' side
+  | { type: 'tell'; tell: Tell }
+  | { type: 'tell_off'; tell: Tell }
+  | { type: 'strike'; tell: Tell }
+  | { type: 'evade'; tell: Tell; slip: boolean }
+  | { type: 'hurt'; tell: Tell; amount: number; hp: number }
+  | { type: 'hero_down'; tell: Tell }
+  | { type: 'wake'; den: string }
+  | { type: 'give_up'; foe: Foe }
+  | { type: 'called'; foe: Foe; friend: Foe }
+  | { type: 'marked'; foe: Foe }
+  | { type: 'line_cut' }
+  | { type: 'smoke'; at: Vec; r: number }
+  | { type: 'beat' }
+  | { type: 'rise'; foe: Foe }
+  | { type: 'slipped'; foe: Foe }
+  // the hero's side
+  | { type: 'swing'; weapon: WeaponId; move: Move['id']; heavy: boolean }
+  | { type: 'hit'; hit: Hit }
+  | { type: 'clang' }
+  | { type: 'stagger'; foe: Foe; guard: boolean }
+  | { type: 'kill'; foe: Foe; cause: Cause; credited: boolean; xp: number }
+  | { type: 'draw'; weapon: WeaponId }
+  | { type: 'fire'; charged: boolean; from: Vec; to: Vec }
+  | { type: 'charged' }
+  | { type: 'reload'; done: boolean }
+  | { type: 'arc'; from: Vec; to: Vec }
+  | { type: 'yank'; foe: Foe }
+  | { type: 'reel'; foe: Foe }
+  | { type: 'drop_strike'; at: Vec; height: number; hits: number };

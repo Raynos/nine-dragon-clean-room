@@ -1,0 +1,722 @@
+// One foe: senses, the way to the hero, its telegraphed attacks, and how it takes a beating. What it is
+// comes from data.ts; where it may walk comes from a Nav; whether it may attack comes from the Director.
+// No renderer: the arena draws what stands here, and the tests run it as it is.
+import type { Fight } from '../combat/fight';
+import { RULES } from '../combat/data';
+import { foeHp, restScale } from '../combat/balance';
+import type { Cause, Tell } from '../combat/events';
+import type { Vec } from '../core/hook';
+import { G_ENEMY, G_PLATFORM, G_WORLD, groups, type Capsule } from '../core/physics';
+import { angDiff, clamp, TAU } from '../core/rng';
+import { KILL_Y } from '../core/safe-ground';
+import { BODY_C, M } from '../metrics';
+import { FOES, KINDS, type Attack, type Kind, type KindId } from './data';
+import { pathLength, type Way } from './nav';
+
+export type FoeState = 'perch' | 'idle' | 'fight' | 'attack' | 'stagger' | 'down' | 'air' | 'home' | 'fallen' | 'dead';
+export interface Blow {
+  amount: number; poise: number; knock: number; heavy: boolean;
+  /** unit, level: from the hero to the foe */
+  dx: number; dz: number;
+  /** a drop strike */
+  drop?: boolean;
+  /** from the crossbow */
+  bolt?: boolean;
+}
+
+const DT = M.tick;
+const FILTER = groups(G_ENEMY, G_WORLD | G_PLATFORM);
+const flat = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.z - b.z);
+const rad = (deg: number) => (deg / 360) * TAU;
+/** a leap's least time in the air; a drop starts with a hop, to clear its own ledge, and takes as long as it takes */
+const FLIGHT = 0.5;
+const HOP = 2.6;
+const flight = (down: number) => Math.max(FLIGHT, (HOP + Math.sqrt(HOP * HOP + 2 * FOES.gravity * Math.max(0, down))) / FOES.gravity);
+/** an arc is live this long */
+const LIVE = 0.1;
+
+export class Foe {
+  readonly kind: Kind & { id: KindId };
+  readonly name: string;
+  readonly rare: boolean;
+  readonly maxHp: number;
+  hp: number;
+  readonly pos: Vec;
+  readonly vel: Vec = { x: 0, y: 0, z: 0 };
+  facing: number;
+  grounded = false;
+  st: FoeState = 'idle';
+  stT = 0;
+  /** keeps to its perch until it drops, is thrown off or has the hero beside it */
+  perched: boolean;
+  /** it is in the fight */
+  awake = false;
+  home: Vec;
+  /** the attack it is in, and when that began */
+  act: { a: Attack; tell: Tell; t: number; hit: boolean; shots: number; dir: Vec; dashed: number; over: boolean } | null = null;
+  /** takes this much more harm (a cracked visor) */
+  soft = 1;
+  talisman: boolean;
+  risen = false;
+  hookRest = 0;
+  /** for the tests: seconds it has wanted to walk and gone nowhere, and times it had to be put back */
+  stuck = 0;
+  rescued = 0;
+  /** for the tests: times it was thrown or dropped onto a spot no way leads to, and hopped back by itself */
+  hops = 0;
+  /** a foe of a call, not of the den's own */
+  friend = false;
+  readonly cap: Capsule;
+
+  private readonly dmg: number;
+  private cds = new Map<string, number>();
+  private poise = 0;
+  private steady = 0;
+  private slipT = 0;
+  private slipRest = 0;
+  private stunFor = 0;
+  /** when the hero last did it harm */
+  private hurtAt = -Infinity;
+  private way: Way[] | null = null;
+  private wayT = 0;
+  private wayTo: Vec | null = null;
+  private lost = 0;
+  private noWay = 0;
+  private leashT = 0;
+  private rest = 0;
+  private strafe = 1;
+  private strafeT = 0;
+  private side = 0;
+  private peak = 0;
+  private fetched = false;
+  private fleeT = 0;
+  private hopped = false;
+  private mark = { x: 0, y: 0, z: 0, t: 0 };
+  private want = { x: 0, z: 0, speed: 0 };
+  private readonly out: Vec = { x: 0, y: 0, z: 0 };
+
+  constructor(readonly fight: Fight, readonly id: number, kind: KindId, readonly level: number, at: Vec, o: { facing?: number; perch?: boolean; rare?: boolean; den?: string } = {}) {
+    this.kind = KINDS[kind];
+    const r = o.rare ? this.kind.rare : undefined;
+    this.rare = !!r;
+    this.name = r?.name ?? this.kind.name;
+    this.maxHp = this.hp = Math.round(foeHp(level) * (r?.hp ?? 1) * this.kind.hp);
+    this.dmg = r?.dmg ?? 1;
+    this.pos = { ...at };
+    this.home = { ...at };
+    this.facing = o.facing ?? 0;
+    this.perched = !!o.perch;
+    this.den = o.den ?? '';
+    this.talisman = !!this.kind.talisman;
+    this.st = this.perched ? 'perch' : 'idle';
+    this.strafe = fight.rng.sign();
+    this.cap = fight.phys.capsule(at.x, at.y + BODY_C, at.z, M.bodyHalfHeight, M.bodyRadius, G_ENEMY, G_WORLD | G_PLATFORM);
+  }
+  readonly den: string;
+
+  get alive(): boolean { return this.st !== 'dead'; }
+  /** the hero can hurt it, hook it, aim at it */
+  get open(): boolean { return this.st !== 'dead' && this.st !== 'home'; }
+  get chest(): Vec { return { x: this.pos.x, y: this.pos.y + this.kind.height * 0.65, z: this.pos.z }; }
+  get guarding(): boolean { return !!this.kind.guard && (this.st === 'fight' || this.st === 'idle' || this.st === 'perch'); }
+
+  private enter(st: FoeState): void { this.st = st; this.stT = 0; }
+  /** done with what it was doing */
+  private back(): void { this.enter(this.perched ? 'perch' : this.awake ? 'fight' : 'idle'); }
+  private drop(): boolean { return this.perched && this.kind.attacks.some((a) => a.id === 'drop'); }
+
+  wake(): void {
+    if (this.awake || !this.open || this.rest > 0) return;
+    this.awake = true;
+    this.lost = this.noWay = this.leashT = 0;
+    if (this.st === 'idle') this.enter('fight');
+  }
+  dispose(): void { this.fight.phys.removeCapsule(this.cap); }
+
+  // ---------------------------------------------------------------- one tick
+  tick(): void {
+    this.stT += DT;
+    for (const [k, v] of this.cds) this.cds.set(k, v - DT);
+    this.poise = Math.max(0, this.poise - DT * FOES.poiseBack);
+    this.steady -= DT; this.rest -= DT; this.hookRest -= DT; this.slipT -= DT; this.slipRest -= DT;
+    this.want.speed = 0;
+
+    if (this.slipT > 0) return this.move();
+    switch (this.st) {
+      case 'perch': this.tickPerch(); break;
+      case 'idle': break;
+      case 'fight': this.tickFight(); break;
+      case 'attack': this.tickAttack(); break;
+      case 'stagger': if (this.stT >= this.stunFor) this.back(); break;
+      case 'down': if (this.stT >= FOES.down) this.back(); break;
+      case 'air': break;
+      case 'home': this.tickHome(); break;
+      case 'fallen': if (this.stT >= FOES.risesAfter) this.rise(); break;
+      case 'dead': break;
+    }
+    this.move();
+  }
+
+  // ---------------------------------------------------------------- the fight
+  private tickPerch(): void {
+    const f = this.fight, h = f.hero.pos;
+    if (!this.awake || f.fighter.down) return;
+    this.turn(h, FOES.turn);
+    const dy = this.pos.y - h.y, d = flat(this.pos, h);
+    if (d < 3 && Math.abs(dy) < 1.5) { this.perched = false; return this.enter('fight'); }
+    if (this.giveUp()) return;
+    if (this.drop()) {
+      const a = this.kind.attacks.find((x) => x.id === 'drop')!;
+      if (d <= a.from[1] && dy > 2 && dy < 10 && this.landing(a)) f.director.ask(this, a, this.windOf(a), f.time);
+      // found out, or nobody coming: down on his own feet
+      else if (f.time - this.hurtAt < 1 || this.stT > 14) { this.perched = false; this.enter('fight'); }
+      return;
+    }
+    this.pickAttack(true);
+  }
+
+  private tickFight(): void {
+    const f = this.fight, hero = f.hero, g = f.heroGround;
+    if (f.fighter.down) { this.awake = false; return this.goHome(); }
+    if (this.giveUp()) return;
+    this.turn(hero.pos, this.kind.guard ? FOES.turnGuard : FOES.turn);
+    if (this.kind.brain === 'fetch' && !this.fetched) return this.fetch();
+
+    const d = flat(this.pos, g), level = Math.abs(this.pos.y - g.y) < 1.4;
+    const sees = this.sees();
+    const asked = this.pickAttack(false);
+
+    // where it wants to stand: at its own distance; while two others attack, a step further back
+    const ranged = this.kind.brain !== 'brawl';
+    const keep = this.kind.keep + (asked || ranged ? 0 : this.fight.director.attackers >= FOES.slots ? 2 : 0.7);
+    const inPlace = level || ranged ? sees : false;
+    if (!inPlace || d > keep + 0.5) {
+      const found = this.follow(g, this.kind.speed * (d > keep + 2 || !inPlace ? 1 : 0.7));
+      if (!found && sees && this.throws(g)) this.noWay = 0; // it can fight from here
+    }
+    else {
+      this.way = null; this.noWay = 0;
+      if (d < keep - 1 && d > 0.01) this.steer((this.pos.x - g.x) / d, (this.pos.z - g.z) / d, this.kind.speed * 0.6);
+      else this.circle(g, d);
+    }
+  }
+
+  /** round the hero, by choice toward where the camera can see it */
+  private circle(g: Vec, d: number): void {
+    this.strafeT -= DT;
+    if (this.strafeT <= 0) {
+      const f = this.fight;
+      this.strafeT = f.rng.range(1.2, 2.8);
+      const off = angDiff(Math.atan2(-Math.sin(f.look.yaw), -Math.cos(f.look.yaw)), Math.atan2(this.pos.x - g.x, this.pos.z - g.z));
+      this.strafe = f.rng.chance(0.7) ? (off > 0 ? 1 : -1) : f.rng.sign();
+    }
+    if (d < 0.01) return;
+    const x = (g.x - this.pos.x) / d, z = (g.z - this.pos.z) / d;
+    if (!this.steer(-z * this.strafe, x * this.strafe, this.kind.speed * 0.35)) this.strafe = -this.strafe;
+  }
+
+  /** off for a friend: to the den's back door, or the far end of wherever this is */
+  private fetch(): void {
+    const f = this.fight, to = f.dens.callAt(this) ?? this.home;
+    this.fleeT += DT;
+    const near = flat(this.pos, to) < 1.2 && Math.abs(this.pos.y - to.y) < 1.5;
+    if (near || this.fleeT > 7) {
+      const a = this.kind.attacks.find((x) => x.strike === 'call')!;
+      f.director.ask(this, a, this.windOf(a), f.time);
+    } else if (!this.follow(to, this.kind.speed)) this.fleeT = 99;
+  }
+
+  private tickHome(): void {
+    const f = this.fight;
+    this.hp = Math.min(this.maxHp, this.hp + this.maxHp * FOES.homeHeal * DT);
+    const there = flat(this.pos, this.home) < 0.8 && Math.abs(this.pos.y - this.home.y) < 1.5;
+    const lostWay = !there && !this.follow(this.home, this.kind.speed * FOES.homeSpeed);
+    // no way back on foot (it was pulled off a balcony): this is home now
+    if (lostWay) this.home = { ...this.pos };
+    if (!there && !lostWay && this.stT < 25) return;
+    this.hp = this.maxHp;
+    this.poise = 0; this.soft = 1;
+    this.rest = 3;
+    this.enter('idle');
+    f.dens.settle(this);
+  }
+  private goHome(): void {
+    this.awake = false;
+    this.way = null;
+    this.cancel();
+    if (this.perched) { this.hp = this.maxHp; this.rest = 3; return this.enter('perch'); }
+    this.enter('home');
+  }
+  /** the hero is gone: up, off, round the block, or somewhere no foot can follow */
+  private giveUp(): boolean {
+    const h = this.fight.hero.pos;
+    const gone = h.y - this.pos.y > FOES.loseUp || Math.hypot(h.x - this.pos.x, h.y - this.pos.y, h.z - this.pos.z) > FOES.loseFar;
+    this.lost = gone ? this.lost + DT : 0;
+    if (!this.perched && (this.leashT += DT) > 1) {
+      this.leashT = 0;
+      // measured along the ground, so one flight of stairs is one flight, not a wall
+      const back = this.fight.nav.path(this.home, this.pos);
+      if (back && pathLength(this.home, back) > FOES.leash) this.lost = Infinity;
+    }
+    if (this.lost < FOES.loseTime && this.noWay < FOES.loseNoWay) return false;
+    this.fight.emit({ type: 'give_up', foe: this });
+    this.goHome();
+    return true;
+  }
+
+  // ---------------------------------------------------------------- choosing an attack
+  private sees(): boolean {
+    const a = this.chest, h = this.fight.hero.pos;
+    return this.fight.clear(a, { x: h.x, y: h.y + 1.2, z: h.z });
+  }
+  /** is the hero within a throw or a shot, whatever lies between on foot? */
+  private throws(h: Vec, more = 0): boolean {
+    const d = Math.hypot(h.x - this.pos.x, h.y - this.pos.y, h.z - this.pos.z);
+    return this.kind.attacks.some((a) => a.speed && a.strike !== 'dash' && d <= a.from[1] + more);
+  }
+  private windOf(a: Attack): number { return a.wind + (this.fight.inView(this) ? 0 : FOES.unseen); }
+  private ready(a: Attack): boolean { return (this.cds.get(a.id) ?? 0) <= 0; }
+
+  /** asks for the first attack that fits; true when one does */
+  private pickAttack(perched: boolean): boolean {
+    const f = this.fight, h = f.hero.pos, d = flat(this.pos, h), d3 = Math.hypot(d, h.y - this.pos.y);
+    const level = Math.abs(f.heroGround.y - this.pos.y) < 1.3 && Math.abs(h.y - this.pos.y) < 3.5;
+    if (this.stT < 0.25) return false;
+    for (const a of this.kind.attacks) {
+      if (a.chained || a.strike === 'call' || !this.ready(a)) continue;
+      const far = a.strike === 'shot' || a.strike === 'pull' || a.strike === 'mark' || a.strike === 'smoke';
+      const dist = far ? d3 : d;
+      if (dist < a.from[0] || dist > a.from[1]) continue;
+      if (perched && !far) continue;
+      if (!far && !level) continue;
+      if (!this.sees()) continue;
+      // nothing is dragged or cut across a gap, and nobody leaps at a spot they cannot reach
+      if ((a.strike === 'pull' || a.strike === 'dash' || (a.lunge ?? 0) > 1) && !f.nav.lineClear(this.pos, f.heroGround)) continue;
+      if (a.strike === 'leap' && !this.landing(a)) continue;
+      if (a.strike === 'mark' && f.markedBy) continue;
+      if (a.strike === 'smoke' && f.inSmoke(f.heroGround)) continue;
+      f.director.ask(this, a, this.windOf(a), f.time);
+      return true;
+    }
+    return false;
+  }
+
+  /** the spot a leap comes down on: the ground under the hero, if the way through the air is open */
+  private landing(a: Attack): Vec | null {
+    const f = this.fight, s = f.nav.nearest(f.heroGround, 1.5);
+    if (!s || flat(s, this.pos) > a.from[1] + 1.5) return null;
+    const air = flight(this.pos.y - s.y), v = this.lob(s, air), n = 6;
+    let p: Vec = { ...this.pos, y: this.pos.y + 1 };
+    for (let i = 1; i <= n; i++) {
+      const t = (air * i) / n;
+      const q = { x: this.pos.x + v.x * t, y: this.pos.y + 1 + v.y * t - 0.5 * FOES.gravity * t * t, z: this.pos.z + v.z * t };
+      const l = Math.hypot(q.x - p.x, q.y - p.y, q.z - p.z);
+      if (l > 1e-3 && f.phys.sweepBall(0.3, p.x, p.y, p.z, (q.x - p.x) / l, (q.y - p.y) / l, (q.z - p.z) / l, l) < l) return null;
+      p = q;
+    }
+    return s;
+  }
+  /** the throw that lands on `to` after `t` seconds */
+  private lob(to: Vec, t: number): Vec {
+    return { x: (to.x - this.pos.x) / t, y: (to.y - this.pos.y) / t + 0.5 * FOES.gravity * t, z: (to.z - this.pos.z) / t };
+  }
+
+  // ---------------------------------------------------------------- an attack
+  /** the director's go: the telegraph starts now */
+  begin(a: Attack, strikeAt: number): void {
+    const f = this.fight;
+    this.perched &&= a.strike !== 'leap';
+    const tell: Tell = {
+      id: f.nextId(), foe: this, attack: a, t0: f.time, strikeAt, at: { ...this.pos }, yaw: this.facing, spot: null, to: null,
+      locked: false, struck: false, cancelled: false, done: false, flying: 0,
+    };
+    this.act = { a, tell, t: 0, hit: false, shots: 0, dir: { x: 0, y: 0, z: 0 }, dashed: 0, over: false };
+    this.cds.set(a.id, a.cd * restScale(this.level) * f.rng.range(0.9, 1.25) + a.wind);
+    this.way = null;
+    this.enter('attack');
+    this.aim();
+    f.director.tells.push(tell);
+    f.emit({ type: 'tell', tell });
+  }
+
+  /** point the telegraph at where the blow would go if it fell now */
+  private aim(): void {
+    const { a, tell, dir } = this.act!, f = this.fight, h = f.hero.pos;
+    this.turn(h, 12);
+    tell.yaw = this.facing;
+    tell.at = { ...this.pos };
+    const from = this.muzzle(), dx = h.x - from.x, dy = h.y + 1 - from.y, dz = h.z - from.z, l = Math.hypot(dx, dy, dz) || 1;
+    if (a.strike === 'shot' || a.strike === 'pull' || a.strike === 'mark') {
+      dir.x = dx / l; dir.y = dy / l; dir.z = dz / l;
+      const far = a.strike === 'mark' ? l : a.far!, hit = f.phys.cast(from.x, from.y, from.z, dir.x, dir.y, dir.z, far);
+      const e = hit ? hit.t : far;
+      tell.at = from;
+      tell.to = { x: from.x + dir.x * e, y: from.y + dir.y * e, z: from.z + dir.z * e };
+    } else if (a.strike === 'leap' || a.strike === 'smoke') {
+      tell.spot = (a.strike === 'leap' ? this.landing(a) : f.nav.nearest(f.heroGround, 2)) ?? tell.spot;
+    } else if (a.strike === 'dash') {
+      dir.x = Math.sin(this.facing); dir.z = Math.cos(this.facing);
+      tell.to = this.run(dir, a.far!);
+    }
+  }
+  private muzzle(): Vec { return { x: this.pos.x + Math.sin(this.facing) * 0.45, y: this.pos.y + 1.35, z: this.pos.z + Math.cos(this.facing) * 0.45 }; }
+  /** as far as the floor goes that way, at most `far` */
+  private run(dir: Vec, far: number): Vec {
+    let end = { ...this.pos };
+    for (let s = 0.5; s <= far; s += 0.5) {
+      const p = { x: this.pos.x + dir.x * s, y: end.y, z: this.pos.z + dir.z * s }, n = this.fight.nav.nearest(p, 0.5);
+      if (!n || Math.abs(n.y - end.y) > M.stepHeight) break;
+      end = { x: p.x, y: n.y, z: p.z };
+    }
+    return end;
+  }
+
+  private tickAttack(): void {
+    const act = this.act;
+    if (!act) return this.enter('fight');
+    const { a, tell } = act, f = this.fight;
+    const left = tell.strikeAt - f.time;
+
+    if (!tell.struck) {
+      const lock = a.strike === 'leap' ? flight(this.pos.y - (tell.spot ?? this.pos).y) : a.strike === 'arc' || a.strike === 'ring' ? FOES.lock : a.strike === 'mark' || a.strike === 'call' ? 0 : FOES.lockShot;
+      if (left > lock) this.aim();
+      else if (!tell.locked) {
+        tell.locked = true;
+        if (a.strike === 'leap') {
+          if (!tell.spot || !this.landing(a)) return this.cancel('fight');
+          // off it goes: it lands when the telegraph said
+          const v = this.lob(tell.spot, Math.max(left, DT));
+          Object.assign(this.vel, v);
+          this.grounded = false;
+          if (this.st === 'attack' && a.chained) this.home = { ...tell.spot }; // down off its perch for good
+        }
+      }
+      if (a.strike === 'mark' && !this.sees()) return this.cancel('fight');
+      // the step in, inside what the telegraph drew
+      if (a.lunge && left <= 0.14 && left > 0) this.push(Math.sin(this.facing) * (a.lunge / 0.14), Math.cos(this.facing) * (a.lunge / 0.14));
+      if (left > 1e-6) return;
+      tell.struck = true;
+      f.emit({ type: 'strike', tell });
+      act.t = -DT;
+    }
+    act.t += DT;
+    if (!act.over) this.strike(act);
+    if (!act.over) return;
+    // the rest after it, which is the player's turn; with another blow to follow it keeps its attacker's place
+    const next = a.then && (a.strike !== 'pull' || act.hit) ? this.kind.attacks.find((x) => x.id === a.then) : undefined;
+    if (!next) tell.done = true;
+    if (act.t < act.dashed + a.recover) return;
+    tell.done = true;
+    if (next && this.sees() && f.fighter.alive) this.begin(next, f.director.clearOf(this, this.windOf(next), f.time));
+    else { this.act = null; this.back(); }
+  }
+  private strike(act: NonNullable<Foe['act']>): void {
+    const { a, tell, t, dir } = act, f = this.fight;
+    switch (a.strike) {
+      case 'arc': {
+        if (!act.hit) act.hit = this.sweep(a, tell, this.pos, a.reach);
+        if (t >= LIVE) act.over = true;
+        break;
+      }
+      case 'ring':
+        this.sweep(a, tell, this.pos, a.reach);
+        act.over = true;
+        break;
+      case 'leap':
+        this.sweep(a, tell, tell.spot!, a.reach);
+        this.perched = false;
+        act.over = true;
+        break;
+      case 'shot': case 'pull': {
+        const n = a.shots ?? 1;
+        while (act.shots < n && t >= act.shots * (a.every ?? 0) - 1e-6) {
+          const turn = rad(a.sweep ?? 0) * (n > 1 ? act.shots / (n - 1) - 0.5 : 0) * this.strafe, c = Math.cos(turn), s = Math.sin(turn);
+          const d = { x: dir.x * c + dir.z * s, y: dir.y, z: dir.z * c - dir.x * s };
+          act.shots++;
+          tell.flying++;
+          f.shots.fire({
+            by: this, tell, p: this.muzzle(), d, speed: a.speed!, far: a.far!, r: a.reach,
+            onHero: () => { if (f.fighter.hurt(tell, this.harm(a), d, a.knock ?? 0, !!a.heavy) && a.strike === 'pull' && this.act === act) { act.hit = true; f.fighter.drag(this); } },
+          });
+        }
+        if (act.shots >= n && (a.strike !== 'pull' || tell.flying === 0)) act.over = true;
+        break;
+      }
+      case 'dash': {
+        const left = flat(this.pos, tell.to!), step = a.speed! * DT;
+        if (left > step && t < a.far! / a.speed! + 0.1) {
+          this.push(dir.x * a.speed!, dir.z * a.speed!);
+          if (!act.hit) act.hit = this.sweep({ ...a, arc: 360 }, tell, this.pos, a.reach);
+          act.dashed = t;
+        } else { this.vel.x *= 0.3; this.vel.z *= 0.3; act.over = true; }
+        break;
+      }
+      case 'smoke': if (tell.spot) f.smoke(tell.spot, a.reach); act.over = true; break;
+      case 'mark': f.mark(this); act.over = true; break;
+      case 'call': this.fetched = true; f.call(this); act.over = true; break;
+    }
+  }
+  private harm(a: Attack): number { return a.mul * this.dmg; }
+
+  /** does the blow find the hero? true once it has, hurt or slipped */
+  private sweep(a: Attack, tell: Tell, at: Vec, reach: number): boolean {
+    const f = this.fight, h = f.hero.pos, dx = h.x - at.x, dz = h.z - at.z, d = Math.hypot(dx, dz), dy = h.y - at.y;
+    if (d > reach + M.bodyRadius || d < (a.inside ?? 0) - M.bodyRadius) return false;
+    // shoved aside by a friend since its aim was fixed, a blow still only lands inside what was drawn
+    if (a.strike === 'arc' || a.strike === 'ring') {
+      const ox = h.x - tell.at.x, oz = h.z - tell.at.z, o = Math.hypot(ox, oz);
+      if (o > a.reach + (a.lunge ?? 0) + M.bodyRadius) return false;
+      if (a.arc && o > 0.5 && Math.abs(angDiff(tell.yaw, Math.atan2(ox, oz))) > rad(a.arc) / 2) return false;
+    }
+    if (a.low && (dy > 0.45 || !f.hero.grounded)) return false;
+    if (dy > 2 || dy < -1.6) return false;
+    if (a.arc && d > 0.5 && Math.abs(angDiff(tell.yaw, Math.atan2(dx, dz))) > rad(a.arc) / 2) return false;
+    if (!f.clear({ x: at.x, y: at.y + 1.2, z: at.z }, { x: h.x, y: h.y + 1.2, z: h.z })) return false;
+    const l = d || 1;
+    f.fighter.hurt(tell, this.harm(a), d > 0.2 ? { x: dx / l, y: 0, z: dz / l } : { x: Math.sin(this.facing), y: 0, z: Math.cos(this.facing) }, a.knock ?? 0, !!a.heavy);
+    return true;
+  }
+
+  /** whatever it was doing, it is not doing it now */
+  private cancel(to?: FoeState): void {
+    const act = this.act;
+    this.act = null;
+    if (act && !act.tell.done) {
+      act.tell.done = true;
+      if (!act.tell.struck) { act.tell.cancelled = true; this.fight.emit({ type: 'tell_off', tell: act.tell }); }
+    }
+    if (to) this.enter(to);
+  }
+
+  // ---------------------------------------------------------------- taking a beating
+  /** a light cut is on its way: does it step out of it? */
+  slips(): boolean {
+    if (this.slipT > 0) return true;
+    if (!this.kind.evade || this.slipRest > 0 || this.st !== 'fight' || !this.grounded) return false;
+    this.slipRest = this.kind.evade;
+    this.slipT = FOES.slip;
+    const h = this.fight.hero.pos, d = flat(this.pos, h) || 1, x = (this.pos.x - h.x) / d, z = (this.pos.z - h.z) / d, s = this.strafe;
+    this.push((x * 0.6 - z * s) * FOES.slipSpeed, (z * 0.6 + x * s) * FOES.slipSpeed);
+    this.fight.emit({ type: 'slipped', foe: this });
+    return true;
+  }
+  /** the hero's blow; says what got through */
+  hit(b: Blow): { amount: number; blocked: boolean; killed: boolean } {
+    const f = this.fight;
+    this.hurtAt = f.time;
+    this.rest = 0;
+    f.dens.alarm(this);
+    if (this.st === 'fallen') {
+      if (!b.heavy && !b.drop) return { amount: 0, blocked: true, killed: false };
+      this.talisman = false;
+      this.die('talisman');
+      return { amount: b.amount, blocked: false, killed: true };
+    }
+    // nobody is picked off from where they cannot answer: up there they duck, down here they give it up
+    if (b.bolt && this.perched && !this.drop() && !this.throws(f.hero.pos, FOES.duck)) return { amount: 0, blocked: true, killed: false };
+    if (b.bolt && this.noWay > 0) this.noWay += FOES.loseShot;
+    let amount = b.amount * this.soft, blocked = false, broke = false;
+    const g = this.kind.guard;
+    if (g && this.guarding && !b.drop && Math.abs(angDiff(this.facing, Math.atan2(-b.dx, -b.dz))) < rad(g.arc) / 2) {
+      if (b.heavy) broke = true;
+      else { amount *= g.through; blocked = true; }
+    }
+    amount = Math.max(1, Math.round(amount));
+    this.hp -= amount;
+    if (this.hp <= 0) {
+      if (this.talisman && !this.risen) { this.hp = 1; this.cancel('fallen'); return { amount, blocked, killed: false }; }
+      this.die('hero');
+      return { amount, blocked, killed: true };
+    }
+    if (blocked) return { amount, blocked, killed: false };
+    // a drop strike cracks what nothing else does
+    if (b.drop && this.kind.cracks && this.soft === 1) { this.soft = this.kind.cracks.takes; this.stagger(this.kind.cracks.stun, true); }
+    else if (broke) this.stagger(FOES.guardBreak, true);
+    else if (this.steady <= 0 && this.st !== 'air' && (this.poise += b.poise) >= this.kind.poise) this.stagger(FOES.stagger, false);
+    if (b.knock && this.st !== 'air' && !this.kind.elite) this.push(b.dx * b.knock, b.dz * b.knock);
+    return { amount, blocked, killed: false };
+  }
+  stagger(secs: number, guard: boolean): void {
+    if (!this.alive || this.st === 'fallen') return;
+    this.poise = 0;
+    this.steady = secs + FOES.steady;
+    this.stunFor = secs;
+    this.perched &&= this.kind.brain !== 'brawl';
+    this.cancel('stagger');
+    this.fight.emit({ type: 'stagger', foe: this, guard });
+  }
+
+  /** the hook has it: it flies to `to`; a fall on the way is its own trouble */
+  yank(to: Vec): void {
+    this.hookRest = RULES.yankRest;
+    this.hurtAt = this.fight.time;
+    this.fight.dens.alarm(this);
+    if (this.talisman) {
+      this.talisman = false;
+      if (!this.rare && this.level - this.fight.fighter.level < 3) return this.die('talisman'); // one far above you only reels
+      this.hp = Math.max(1, Math.round(this.hp / 2));
+    }
+    this.perched = false;
+    this.cancel('air');
+    this.stunFor = RULES.yankStun;
+    Object.assign(this.vel, this.lob({ ...to, y: Math.max(to.y, this.pos.y - 1) }, RULES.yankTime));
+    this.grounded = false;
+    this.peak = this.pos.y;
+  }
+  private rise(): void {
+    this.risen = true;
+    this.hp = Math.round(this.maxHp * FOES.risesWith);
+    this.enter('fight');
+    this.fight.emit({ type: 'rise', foe: this });
+  }
+  private die(cause: Cause): void {
+    this.cancel('dead');
+    this.hp = 0;
+    this.fight.died(this, cause, cause === 'hero' || cause === 'talisman' || this.fight.time - this.hurtAt < 8);
+  }
+
+  // ---------------------------------------------------------------- getting about
+  private turn(to: Vec, rate: number): void {
+    const dx = to.x - this.pos.x, dz = to.z - this.pos.z;
+    if (Math.hypot(dx, dz) > 0.05) this.facing += angDiff(this.facing, Math.atan2(dx, dz)) * (1 - Math.exp(-rate * DT));
+  }
+  private push(x: number, z: number): void { this.vel.x = x; this.vel.z = z; }
+  /** is there floor that way? A foe never walks, lunges or is shoved off an edge it did not choose. */
+  private floor(x: number, z: number): boolean {
+    const n = this.fight.nav.nearest({ x: this.pos.x + x, y: this.pos.y, z: this.pos.z + z }, 0.6);
+    return !!n && Math.abs(n.y - this.pos.y) <= M.stepHeight + 0.1;
+  }
+  private steer(x: number, z: number, speed: number): boolean {
+    if (!this.floor(x * 0.4, z * 0.4)) return false;
+    this.want = { x, z, speed };
+    return true;
+  }
+
+  /** on along the way to `to`; false when there is none */
+  private follow(to: Vec, speed: number): boolean {
+    const nav = this.fight.nav;
+    this.wayT -= DT;
+    if (this.grounded && (this.wayT <= 0 || !this.wayTo || flat(to, this.wayTo) > 2)) {
+      this.wayT = 0.5 + (this.id % 5) * 0.05;
+      this.wayTo = { ...to };
+      this.way = nav.lineClear(this.pos, to) ? [{ ...to }] : nav.path(this.pos, to);
+    }
+    if (!this.way) { this.noWay += DT; return false; }
+    this.noWay = 0;
+    while (this.way.length > 1 && flat(this.pos, this.way[0]) < 0.35 && Math.abs(this.way[0].y - this.pos.y) < 1) this.way.shift();
+    const w = this.way[0], dx = w.x - this.pos.x, dz = w.z - this.pos.z, d = Math.hypot(dx, dz);
+    if (d < 0.05) return true;
+    let x = dx / d, z = dz / d;
+    if (this.side) { const s = this.side; [x, z] = [x * 0.4 - z * s, z * 0.4 + x * s]; } // round whatever it was
+    if (w.drop || this.way[1]?.drop || this.floor(x * 0.4, z * 0.4)) this.want = { x, z, speed: Math.min(speed, Math.max(1, d / DT / 4)) };
+    if (this.st === 'home') this.facing += angDiff(this.facing, Math.atan2(x, z)) * (1 - Math.exp(-FOES.turn * DT));
+    return true;
+  }
+
+  private move(): void {
+    const v = this.vel, f = this.fight, w = this.want, o = this.out;
+    const lunging = this.st === 'attack' && this.act && (this.act.a.strike === 'dash' || this.act.a.lunge);
+    const flying = this.st === 'air' || (this.st === 'attack' && this.act?.a.strike === 'leap' && this.act.tell.locked);
+    if (this.grounded && !flying) {
+      if (this.kind.hops && w.speed > 0) this.hop(w);
+      else if (!this.kind.hops || !w.speed) {
+        const k = 1 - Math.exp(-(this.slipT > 0 ? 3 : w.speed ? FOES.accel : lunging ? 4 : 10) * DT);
+        v.x += (w.x * w.speed - v.x) * k; v.z += (w.z * w.speed - v.z) * k;
+      }
+      this.crowd();
+      // the edge guard: along the edge if that has floor, else not at all
+      const drops = !!(this.way?.[0]?.drop || this.way?.[1]?.drop) && w.speed > 0;
+      const l = Math.hypot(v.x, v.z);
+      if (l > 0.05 && !drops && this.grounded) {
+        const s = Math.max(0.25, l * 0.06) / l;
+        if (!this.floor(v.x * s, v.z * s)) {
+          if (this.floor(v.x * s, 0)) v.z = 0; else if (this.floor(0, v.z * s)) v.x = 0; else v.x = v.z = 0;
+        }
+      }
+    }
+    if (!this.grounded) v.y = Math.max(v.y - FOES.gravity * DT, -M.freefallCap);
+
+    const was = this.grounded, dy = was && v.y <= 0 ? 0 : v.y * DT, dx = v.x * DT, dz = v.z * DT, want = Math.hypot(dx, dz);
+    const touch = f.phys.move(this.cap, dx, dy, dz, o, FILTER);
+    if (was && dy === 0 && want > 1e-4 && Math.hypot(o.x, o.z) < want * 0.5) f.phys.stepUp(this.cap, dx / want, dz / want, o);
+    this.pos.x += o.x; this.pos.y += o.y; this.pos.z += o.z;
+    if (v.y > 0 && o.y < dy * 0.5 - 1e-4) v.y = 0;
+    this.grounded = touch && v.y <= 0.5;
+    if (this.grounded) { if (!was) this.land(); v.y = -2; } else this.peak = Math.max(was ? this.pos.y : this.peak, this.pos.y);
+    if (this.pos.y < KILL_Y && this.alive) this.die('lost');
+    this.watch(w);
+  }
+
+  private hop(w: Foe['want']): void {
+    const v = this.vel, f = this.fight;
+    if (f.beatNow && !this.hopped) {
+      this.hopped = true;
+      // no further than the corner it is making for, and only onto floor
+      const air = FOES.beat / 2, next = this.way?.[0];
+      let s = Math.min(w.speed * 1.7, next ? (flat(this.pos, next) + 0.2) / air : Infinity);
+      if (!this.way?.some((p) => p.drop)) while (s > 0.5 && !this.floor(w.x * s * air, w.z * s * air)) s *= 0.6;
+      v.y = (FOES.gravity * air) / 2;
+      this.push(w.x * s, w.z * s);
+      this.grounded = false;
+      this.peak = this.pos.y;
+    } else { if (!f.beatNow) this.hopped = false; v.x *= 0.75; v.z *= 0.75; }
+  }
+
+  /** elbow room from the others and from the hero */
+  private crowd(): void {
+    const apart = (p: Vec, r: number, k: number) => {
+      const dx = this.pos.x - p.x, dz = this.pos.z - p.z, d = Math.hypot(dx, dz), m = this.kind.radius + r;
+      if (d < m && d > 1e-3 && Math.abs(p.y - this.pos.y) < 1.8) { this.vel.x += (dx / d) * (m - d) * k; this.vel.z += (dz / d) * (m - d) * k; }
+    };
+    for (const o of this.fight.foes) if (o !== this && o.alive && o.st !== 'air') apart(o.pos, o.kind.radius + 0.25, 5);
+    // a hero in a swing, a dodge or on the rope goes past or through; one just walking is stepped back from
+    const { hero, fighter } = this.fight;
+    if (this.act?.a.strike !== 'dash' && !fighter.act && hero.st === 'move') apart(hero.pos, M.bodyRadius + 0.1, 3);
+  }
+
+  private land(): void {
+    const f = this.fight, fall = this.peak - this.pos.y;
+    if (this.st === 'air') {
+      this.vel.x *= 0.3; this.vel.z *= 0.3;
+      if (fall > RULES.fallKill) return this.die('fall');
+      if (fall > RULES.fallFrom) {
+        this.hp -= this.maxHp * RULES.fallPerMetre * fall;
+        if (this.hp <= 0) return this.die('fall');
+        this.enter('down');
+      } else {
+        this.enter('stagger');
+        f.emit({ type: 'stagger', foe: this, guard: false });
+      }
+      this.poise = 0; this.steady = FOES.steady;
+    }
+    this.way = null;
+    this.peak = this.pos.y;
+    // come down somewhere no foot goes: back onto the floor beside it, or it is gone
+    if (this.alive && !f.nav.nearest(this.pos, 0.9)) {
+      const back = f.nav.nearest(this.pos, 4);
+      if (!back) return this.die('lost');
+      Object.assign(this.vel, this.lob(back, 0.4));
+      this.grounded = false;
+      this.hops++;
+    }
+  }
+
+  /** wanting to walk and going nowhere: sidestep, look for another way, and in the end be put back */
+  private watch(w: Foe['want']): void {
+    const m = this.mark;
+    if (!w.speed || !this.alive) { m.t = 0; this.side = 0; this.stuck = 0; Object.assign(m, this.pos); return; }
+    m.t += DT;
+    if (m.t < 0.8) return;
+    const went = Math.hypot(this.pos.x - m.x, this.pos.y - m.y, this.pos.z - m.z);
+    if (went > 0.25) { this.side = 0; this.stuck = 0; }
+    else { this.stuck += m.t; this.side = this.side ? -this.side : this.fight.rng.sign(); this.wayT = 0; }
+    Object.assign(m, this.pos);
+    m.t = 0;
+    if (this.stuck < 4) return;
+    const n = this.fight.nav.nearest(this.pos, 4);
+    if (n) { Object.assign(this.pos, n); this.fight.phys.teleport(this.cap, n.x, n.y + BODY_C, n.z); this.rescued++; this.stuck = 0; }
+  }
+}
+
+/** how far into its telegraph a blow is, 0 to 1 */
+export const tellProgress = (t: Tell, now: number): number => clamp((now - t.t0) / Math.max(1e-3, t.strikeAt - t.t0), 0, 1);

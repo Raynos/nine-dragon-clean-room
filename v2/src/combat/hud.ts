@@ -1,0 +1,100 @@
+// The arena's own plain readout, in DOM: health, breath, bolts, what is coming and from where, and what each
+// blow was worth. A stand-in for the game's HUD: it shows which facts a fight needs on the screen.
+import * as THREE from 'three/webgpu';
+import type { SpringCamera } from '../actors/camera';
+import { M } from '../metrics';
+import { WEAPONS } from './data';
+import type { Tell } from './events';
+import type { Fight } from './fight';
+
+const CSS = `
+#arena { position: fixed; inset: 0; pointer-events: none; font: 600 14px/1.2 system-ui, sans-serif; color: #f4efe4; text-shadow: 0 1px 2px #000a; overflow: hidden; }
+#arena .bars { position: absolute; left: calc(env(safe-area-inset-left) + 16px); bottom: calc(env(safe-area-inset-bottom) + 18px); width: 210px; }
+#arena .bar { height: 10px; background: #0b0d10b8; margin-top: 6px; } #arena .bar i { display: block; height: 100%; background: #d8452e; } #arena .bar.st { height: 5px; } #arena .bar.st i { background: #d9b45a; }
+#arena .arm { position: absolute; right: calc(env(safe-area-inset-right) + 18px); bottom: calc(env(safe-area-inset-bottom) + 18px); text-align: right; font-size: 20px; }
+#arena .arm small { display: block; font-size: 13px; opacity: .8; }
+#arena .say { position: absolute; left: 0; right: 0; bottom: 11%; width: fit-content; max-width: 90%; margin: 0 auto; padding: 4px 10px; background: #0b0d10b8; text-align: center; font-size: 17px; }
+#arena .cross { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px; border: 2px solid #f4efe4cc; border-radius: 50%; box-sizing: border-box; }
+#arena .cross i { position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px; background: #f4efe4; border-radius: 50%; }
+#arena .num { position: absolute; left: 0; top: 0; font-size: 18px; white-space: nowrap; } #arena .num.crit { font-size: 25px; color: #ffd27a; } #arena .num.weak { font-size: 14px; color: #b9c0c8; }
+#arena .edge { position: absolute; left: 0; top: 0; width: 0; height: 0; border: 13px solid transparent; border-bottom: 24px solid #ff5a1f; border-top: 0; margin: -12px -13px; }
+#arena .hurt { position: absolute; inset: 0; box-shadow: inset 0 0 110px 20px #c8281a; opacity: 0; }
+#arena .down { position: absolute; left: 0; right: 0; top: 40%; text-align: center; font-size: 30px; }`;
+
+export class ArenaHud {
+  private root = document.createElement('div');
+  private hp: HTMLElement; private st: HTMLElement; private arm: HTMLElement; private say: HTMLElement; private cross: HTMLElement; private red: HTMLElement; private down: HTMLElement;
+  private nums: { el: HTMLElement; at: THREE.Vector3; t: number }[] = [];
+  private edges: HTMLElement[] = [];
+  private sayT = 0;
+  private hurtT = 0;
+  private v = new THREE.Vector3();
+
+  constructor(private fight: Fight, private camera: THREE.PerspectiveCamera) {
+    const style = document.createElement('style');
+    style.textContent = CSS;
+    document.head.append(style);
+    this.root.id = 'arena';
+    this.root.innerHTML = '<div class="hurt"></div><div class="bars"><div class="bar"><i></i></div><div class="bar st"><i></i></div></div><div class="arm"></div><div class="say"></div><div class="cross"><i></i></div><div class="down"></div>';
+    document.body.append(this.root);
+    const $ = (s: string) => this.root.querySelector<HTMLElement>(s)!;
+    this.hp = $('.bar i'); this.st = $('.bar.st i'); this.arm = $('.arm'); this.say = $('.say'); this.cross = $('.cross'); this.red = $('.hurt'); this.down = $('.down');
+    const word = (text: string, secs = 1.4) => { this.say.textContent = text; this.sayT = secs; };
+    fight.on((e) => {
+      if (e.type === 'tell') word(`${e.tell.foe.name}: ${e.tell.attack.name}`, 1.2);
+      if (e.type === 'evade' && e.slip) word('Slipped');
+      if (e.type === 'line_cut') word('Your line is cut');
+      if (e.type === 'called') word('A friend comes');
+      if (e.type === 'rise') word(`${e.foe.name} gets up`);
+      if (e.type === 'hurt') this.hurtT = 0.4;
+      if (e.type === 'hit') this.number(e.hit.blocked && e.hit.amount === 0 ? 'ducked' : e.hit.blocked ? `${e.hit.amount} parried` : `${e.hit.amount}`, e.hit.at, e.hit.crit || e.hit.behind || e.hit.weapon === 'drop' ? 'crit' : e.hit.blocked ? 'weak' : '');
+      if (e.type === 'slipped') this.number('slipped', e.foe.chest, 'weak');
+    });
+  }
+  private number(text: string, at: THREE.Vector3Like, kind: string): void {
+    const el = document.createElement('div');
+    el.className = `num ${kind}`;
+    el.textContent = text;
+    this.root.append(el);
+    this.nums.push({ el, at: new THREE.Vector3(at.x + (Math.random() - 0.5) * 0.5, at.y + 0.5, at.z), t: 0 });
+  }
+  /** where a point is on the screen, and whether it is on it */
+  private screen(p: THREE.Vector3Like): { x: number; y: number; on: boolean } {
+    const v = this.v.copy(p).project(this.camera), back = v.z > 1;
+    return { x: ((back ? -v.x : v.x) + 1) / 2 * innerWidth, y: (1 - (back ? -v.y : v.y)) / 2 * innerHeight, on: !back && Math.abs(v.x) < 0.96 && Math.abs(v.y) < 0.96 };
+  }
+
+  draw(dt: number, cam: SpringCamera): void {
+    const { fighter: f, hero } = this.fight;
+    this.hp.style.width = `${(100 * f.hp) / f.maxHp}%`;
+    this.st.style.width = `${(100 * hero.stamina) / M.staminaMax}%`;
+    this.arm.innerHTML = `${WEAPONS[f.weapon.id].zh}<small>${f.drawn === 'ranged' ? (f.reloading > 0 ? 'reloading' : `${f.ammo} / ${WEAPONS.crossbow.mag}${f.charge > 0 ? `, charge ${Math.round(f.charge * 100)}%` : ''}`) : f.edge > 0 ? 'sharpened' : ''}${this.fight.markedBy ? ' marked: your next line is cut' : ''}</small>`;
+    this.cross.style.display = f.fp > 0.6 ? '' : 'none';
+    this.cross.style.borderColor = f.aimFoe ? '#ff5a1f' : '#f4efe4cc';
+    this.cross.style.transform = `scale(${f.charge >= 1 ? 0.6 : 1 - 0.3 * f.charge})`;
+    this.sayT -= dt; this.hurtT -= dt;
+    this.say.style.opacity = this.sayT > 0 ? '1' : '0';
+    this.red.style.opacity = `${Math.max(0, this.hurtT / 0.4) * 0.7}`;
+    this.down.textContent = f.down ? 'Down' : '';
+
+    for (let i = this.nums.length - 1; i >= 0; i--) {
+      const n = this.nums[i];
+      n.t += dt; n.at.y += dt * 1.1;
+      if (n.t > 0.8) { n.el.remove(); this.nums.splice(i, 1); continue; }
+      const s = this.screen(n.at);
+      n.el.style.opacity = s.on ? `${Math.min(1, (0.8 - n.t) * 4)}` : '0';
+      n.el.style.transform = `translate(${s.x.toFixed(0)}px, ${s.y.toFixed(0)}px) translate(-50%, -50%)`;
+    }
+    // whoever aims at you from off the screen is an arrow on its edge
+    const out: Tell[] = this.fight.foes.flatMap((x) => (x.act && !x.act.tell.struck ? [x.act.tell] : [])).filter((t) => !this.screen(t.foe.chest).on);
+    out.forEach((t, i) => {
+      const el = (this.edges[i] ??= this.root.appendChild(Object.assign(document.createElement('div'), { className: 'edge' })));
+      const p = t.foe.pos, dx = p.x - hero.pos.x, dz = p.z - hero.pos.z, s = Math.sin(cam.yaw), c = Math.cos(cam.yaw);
+      const a = Math.atan2(c * dx - s * dz, -s * dx - c * dz); // round from straight ahead, to the right
+      const x = innerWidth / 2 + Math.sin(a) * innerWidth * 0.42, y = innerHeight / 2 - Math.cos(a) * innerHeight * 0.34;
+      el.style.display = '';
+      el.style.transform = `translate(${x.toFixed(0)}px, ${y.toFixed(0)}px) rotate(${a.toFixed(2)}rad)`;
+    });
+    for (let i = out.length; i < this.edges.length; i++) this.edges[i].style.display = 'none';
+  }
+}

@@ -1,0 +1,82 @@
+// The touch controls on the page: one layer that takes every finger, and plain discs that show where things
+// are. Greybox only; the real HUD replaces the drawing and keeps thumbs.ts.
+import type { Input } from '../core/input';
+import { STICK_R, SPRINT_R, Thumbs, thumbLayout, type Insets, type ThumbAction } from './thumbs';
+
+const NAMES: Record<ThumbAction, string> = { jump: 'Jump', dodge: 'Dodge', grapple: 'Hook' };
+
+/** the safe area as the style sheet has it (--safe-*: the phone's own insets) */
+function safeArea(): Insets {
+  const probe = document.createElement('div');
+  probe.style.cssText = 'position:fixed;visibility:hidden;padding:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left)';
+  document.body.append(probe);
+  const s = getComputedStyle(probe), px = (v: string) => parseFloat(v) || 0;
+  const out = { top: px(s.paddingTop), right: px(s.paddingRight), bottom: px(s.paddingBottom), left: px(s.paddingLeft) };
+  probe.remove();
+  return out;
+}
+
+/**
+ * Builds the layer. `show`: from the start (a touch screen); else the first finger brings it up.
+ * Returns the draw: call it once a frame with whether an anchor is marked.
+ */
+export function touchControls(input: Input, show: boolean): (marked: boolean) => void {
+  const layer = document.createElement('div');
+  layer.id = 'touch';
+  const disc = (cls: string, text = '') => {
+    const el = document.createElement('div');
+    el.className = cls; el.textContent = text;
+    layer.append(el);
+    return el;
+  };
+  const ring = disc('ring'), far = disc('ring far'), knob = disc('knob');
+  const buttons = (Object.keys(NAMES) as ThumbAction[]).map((a) => ({ a, el: disc(`button ${a}`, NAMES[a]) }));
+  document.body.append(layer);
+
+  const layout = () => thumbLayout(innerWidth, innerHeight, safeArea());
+  const thumbs = new Thumbs(input, layout());
+  const put = (el: HTMLElement, x: number, y: number, r: number) => {
+    el.style.width = el.style.height = `${2 * r}px`;
+    el.style.transform = `translate(${x - r}px, ${y - r}px)`;
+  };
+  const place = () => {
+    thumbs.resize(layout());
+    for (const { a, el } of buttons) { const b = thumbs.layout.buttons[a]; put(el, b.x, b.y, b.r); }
+  };
+  place();
+  addEventListener('resize', place);
+  // (iOS names the new insets a moment after it turns)
+  addEventListener('orientationchange', () => setTimeout(place, 300));
+
+  const on = () => document.body.classList.add('touch');
+  if (show) on();
+  addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') { input.device = 'touch'; on(); } }, true);
+
+  // A finger belongs to the element it landed on until it lifts, so the layer hears all of it. No explicit
+  // capture: touch has its own, and iOS throws when asked for a finger that has just gone.
+  layer.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse') return;
+    e.preventDefault();
+    thumbs.down(e.pointerId, e.clientX, e.clientY);
+  });
+  layer.addEventListener('pointermove', (e) => thumbs.move(e.pointerId, e.clientX, e.clientY));
+  for (const end of ['pointerup', 'pointercancel'] as const) addEventListener(end, (e) => thumbs.up(e.pointerId));
+  // a finger the page never sees lift (a call, the app switcher) must not stay down
+  addEventListener('blur', () => thumbs.releaseAll());
+  document.addEventListener('visibilitychange', () => thumbs.releaseAll());
+  // Safari's own ideas for fingers: back from the edge, zoom, the long-press menu, text marks
+  for (const ev of ['touchstart', 'touchmove', 'contextmenu'] as const) layer.addEventListener(ev, (e) => e.preventDefault(), { passive: false });
+  for (const ev of ['gesturestart', 'dblclick']) document.addEventListener(ev, (e) => e.preventDefault(), { passive: false });
+
+  return (marked) => {
+    if (!document.body.classList.contains('touch')) return;
+    put(ring, thumbs.base.x, thumbs.base.y, STICK_R);
+    put(far, thumbs.base.x, thumbs.base.y, SPRINT_R);
+    put(knob, thumbs.base.x + thumbs.knob.x, thumbs.base.y + thumbs.knob.y, 24);
+    far.classList.toggle('on', thumbs.sprint);
+    for (const { a, el } of buttons) {
+      el.classList.toggle('on', thumbs.uses(a));
+      if (a === 'grapple') el.classList.toggle('ready', marked);
+    }
+  };
+}

@@ -1,5 +1,5 @@
 // How the Courier moves: run, jump, dodge, umbrella, dive and hook, through the real character controller.
-// Ported from V1's player.ts without its drawing, fighting or riding. Every number is in metrics.ts. No
+// Ported from V1's player.ts without its drawing or fighting; what carries them is core/rides.ts. Every number is in metrics.ts. No
 // renderer: the tests, the reachability bot and the game drive the same class, one fixed tick at a time.
 import { pickAnchor, type Anchor, type Vec } from '../core/hook';
 import { G_PLATFORM, G_PLAYER, G_WORLD, type Capsule } from '../core/physics';
@@ -7,7 +7,8 @@ import type { Place } from '../core/place';
 import { angDiff, clamp, damp } from '../core/rng';
 import { BODY_C, M } from '../metrics';
 
-export type MoveAction = 'jump' | 'dodge' | 'grapple';
+/** sprint: the stick pushed past its rim (touch). Keys and pads sprint out of a dodge; so can a thumb. */
+export type MoveAction = 'jump' | 'dodge' | 'grapple' | 'sprint';
 /** what the hero reads of the sticks and buttons (core/input.ts, or a bot) */
 export interface Controls {
   /** x right, y forward, as the camera sees it */
@@ -35,6 +36,8 @@ export class Mover {
   st: MoveState = 'move';
   sprinting = false;
   stamina: number = M.staminaMax;
+  /** the stick in the world, 0 to 1 long (the rescue watches what the player wants) */
+  readonly push = { x: 0, z: 0 };
   /** jumps made so far (the no-progress watch sees a dead jump by it) */
   jumps = 0;
   /** the anchor the next tap of the hook takes */
@@ -69,6 +72,13 @@ export class Mover {
     this.place.phys.teleport(this.cap, p.x, p.y + BODY_C, p.z);
   }
 
+  /** a ride moves them: the place and the turn, nothing of what they were doing */
+  carry(to: Vec, turned: number): void {
+    Object.assign(this.pos, { x: to.x, y: to.y, z: to.z });
+    this.facing += turned;
+    this.place.phys.teleport(this.cap, to.x, to.y + BODY_C, to.z);
+  }
+
   /** where the rope leaves the hero */
   get eye(): Vec { return { x: this.pos.x, y: this.pos.y + M.grappleFrom, z: this.pos.z }; }
   get speed(): number { return Math.hypot(this.vel.x, this.vel.y, this.vel.z); }
@@ -87,6 +97,7 @@ export class Mover {
     let wx = -sy * c.move.y + cy * c.move.x, wz = -cy * c.move.y - sy * c.move.x;
     const l = Math.hypot(wx, wz), wl = Math.min(1, l);
     if (l > 1e-3) { wx /= l; wz /= l; }
+    this.push.x = wx * wl; this.push.z = wz * wl;
 
     this.aimHook(look);
     switch (this.st) {
@@ -159,6 +170,7 @@ export class Mover {
   private tickMove(c: Controls, wx: number, wz: number, wl: number): void {
     const v = this.vel;
     if (wl < 0.6) this.sprinting = false;
+    else if (this.grounded && c.isHeld('sprint')) this.sprinting = true;
     const speed = this.sprinting ? M.sprintSpeed : wl < 0.45 ? M.walkSpeed / Math.max(wl, 0.2) : M.runSpeed;
     if (this.grounded) {
       this.steer(wx * wl, wz * wl, speed, wl > 0.01 ? M.groundAccel : M.groundStop);

@@ -16,7 +16,13 @@ export function cellOf(x: number, y: number, z: number): CellId {
   return `${index(x - ORIGIN_XZ)},${index(y)},${index(z - ORIGIN_XZ)}`;
 }
 
-/** every cell a ball of radius r touches */
+/** the middle of a cell */
+export function cellMid(id: CellId): { x: number; y: number; z: number } {
+  const [i, j, k] = id.split(',').map(Number), s = M.cellSize;
+  return { x: ORIGIN_XZ + (i + 0.5) * s, y: (j + 0.5) * s, z: ORIGIN_XZ + (k + 0.5) * s };
+}
+
+/** every cell the box round a ball of radius r touches */
 export function cellsNear(x: number, y: number, z: number, r: number): CellId[] {
   const out: CellId[] = [];
   const x1 = index(x + r - ORIGIN_XZ), y1 = index(y + r), z1 = index(z + r - ORIGIN_XZ);

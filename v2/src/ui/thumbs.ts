@@ -1,0 +1,128 @@
+// What two thumbs on glass mean: a stick on the left, a drag to look, and three buttons on the right. Plain
+// numbers in CSS pixels, no DOM (touch.ts feeds and draws it), so the tests play the course through it.
+
+export type ThumbAction = 'jump' | 'dodge' | 'grapple';
+/** where the thumbs' wishes go (core/input.ts) */
+export interface ThumbSink {
+  setTouchMove(x: number, y: number, active: boolean): void;
+  addTouchLook(dx: number, dy: number): void;
+  set(a: ThumbAction | 'sprint', down: boolean): void;
+}
+export interface Insets { top: number; right: number; bottom: number; left: number }
+export interface Disc { x: number; y: number; r: number }
+export interface ThumbLayout {
+  /** a thumb that lands in here takes the stick; the stick comes to the thumb */
+  stickZone: { x1: number; y0: number };
+  /** where the stick waits */
+  rest: Disc;
+  buttons: Record<ThumbAction, Disc>;
+}
+
+/** thumb travel (px) for a full run */
+export const STICK_R = 50;
+/** pushed this far past it, the run becomes a sprint */
+export const SPRINT_R = STICK_R * 1.45;
+/** further, and the stick's base comes along */
+const TRAIL_R = STICK_R * 1.7;
+const DEAD = 0.14;
+/** a button takes a thumb this far outside its rim */
+const REACH = 8;
+/** a thumb on a button turns the camera only once it has moved this far: a tap never does */
+const SLOP = 10;
+
+export function thumbLayout(w: number, h: number, safe: Insets): ThumbLayout {
+  const tall = w < h, right = w - safe.right, bottom = h - safe.bottom;
+  // a small phone gets small buttons (the least is still over Apple's 44 px)
+  const k = Math.min(1, Math.min(w, h) / 380), at = (dx: number, dy: number, r: number): Disc => ({ x: right - dx * k, y: bottom - dy * k, r: r * k });
+  return {
+    stickZone: { x1: w * (tall ? 0.5 : 0.42), y0: h * (tall ? 0.42 : 0.25) },
+    rest: { x: safe.left + (tall ? 88 : 96), y: bottom - (tall ? 104 : 92), r: STICK_R },
+    buttons: {
+      jump: at(64, 68, 42),
+      dodge: at(154, 48, 32),
+      grapple: at(58, 168, 36),
+    },
+  };
+}
+
+type Use = { for: 'stick' } | { for: 'look' } | { for: ThumbAction; x0: number; y0: number; turning: boolean };
+
+export class Thumbs {
+  layout: ThumbLayout;
+  /** the stick's base, and the knob's way from it (px) */
+  readonly base = { x: 0, y: 0 };
+  readonly knob = { x: 0, y: 0 };
+  sprint = false;
+  private fingers = new Map<number, { x: number; y: number; use: Use }>();
+
+  constructor(private to: ThumbSink, layout: ThumbLayout) {
+    this.layout = layout;
+    this.rest();
+  }
+
+  /** the window turned or changed size: every thumb starts over */
+  resize(layout: ThumbLayout): void {
+    this.releaseAll();
+    this.layout = layout;
+    this.rest();
+  }
+  uses(a: Use['for']): boolean { return [...this.fingers.values()].some((f) => f.use.for === a); }
+
+  down(id: number, x: number, y: number): void {
+    if (this.fingers.has(id)) this.up(id);
+    const use = this.useAt(x, y);
+    if (!use) return;
+    this.fingers.set(id, { x, y, use });
+    if (use.for === 'stick') { this.base.x = x; this.base.y = y; this.push(x, y); }
+    else if (use.for !== 'look') this.to.set(use.for, true);
+  }
+  private useAt(x: number, y: number): Use | null {
+    for (const a of ['jump', 'dodge', 'grapple'] as const) {
+      const b = this.layout.buttons[a];
+      if (Math.hypot(x - b.x, y - b.y) <= b.r + REACH) return this.uses(a) ? null : { for: a, x0: x, y0: y, turning: false };
+    }
+    if (x < this.layout.stickZone.x1 && y > this.layout.stickZone.y0 && !this.uses('stick')) return { for: 'stick' };
+    return this.uses('look') ? null : { for: 'look' };
+  }
+
+  move(id: number, x: number, y: number): void {
+    const f = this.fingers.get(id);
+    if (!f) return;
+    const u = f.use, dx = x - f.x, dy = y - f.y;
+    f.x = x; f.y = y;
+    if (u.for === 'stick') return this.push(x, y);
+    // a thumb that stays on a button (jump, held for the umbrella) still turns the camera
+    if (u.for !== 'look' && !u.turning) { u.turning = Math.hypot(x - u.x0, y - u.y0) > SLOP; return; }
+    this.to.addTouchLook(dx, dy);
+  }
+  private push(x: number, y: number): void {
+    let dx = x - this.base.x, dy = y - this.base.y, l = Math.hypot(dx, dy);
+    if (l > TRAIL_R) {
+      const k = (l - TRAIL_R) / l;
+      this.base.x += dx * k; this.base.y += dy * k;
+      dx = x - this.base.x; dy = y - this.base.y; l = TRAIL_R;
+    }
+    const m = Math.min(1, l / STICK_R), nx = l > 0 ? dx / l : 0, ny = l > 0 ? dy / l : 0;
+    this.knob.x = nx * Math.min(l, SPRINT_R); this.knob.y = ny * Math.min(l, SPRINT_R);
+    const g = m < DEAD ? 0 : (m - DEAD) / (1 - DEAD);
+    this.to.setTouchMove(nx * g, 0 - ny * g, true);
+    this.setSprint(l >= SPRINT_R);
+  }
+  private setSprint(on: boolean): void {
+    if (on !== this.sprint) this.to.set('sprint', on);
+    this.sprint = on;
+  }
+
+  up(id: number): void {
+    const f = this.fingers.get(id);
+    if (!f) return;
+    this.fingers.delete(id);
+    if (f.use.for === 'stick') { this.to.setTouchMove(0, 0, false); this.setSprint(false); this.rest(); }
+    else if (f.use.for !== 'look') this.to.set(f.use.for, false);
+  }
+  releaseAll(): void { for (const id of [...this.fingers.keys()]) this.up(id); }
+  private rest(): void {
+    this.base.x = this.layout.rest.x; this.base.y = this.layout.rest.y;
+    this.knob.x = this.knob.y = 0;
+  }
+}
