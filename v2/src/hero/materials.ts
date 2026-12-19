@@ -44,6 +44,13 @@ const DARK = new THREE.Color(0, 0, 0);
  * every mesh drawn (`mesh.userData.lit`, a Color; Hero.lit sets it), so it works for bodies that share one material too.
  */
 const LIT = uniform(new THREE.Color(0, 0, 0)).onObjectUpdate(({ object }) => (object?.userData.lit as THREE.Color | undefined) ?? DARK);
+/**
+ * What somebody wears that shines by itself (material `glow`: a visor, a band of light) shines in its own colour, steadily;
+ * and this much harder when it flares, 0 to 1 (`mesh.userData.neon`, { value }; Hero.neon). Asked for per mesh, as LIT is.
+ */
+const NEON = uniform(0).onObjectUpdate(({ object }) => (object?.userData.neon as { value: number } | undefined)?.value ?? 0);
+/** how bright such a thing is beside a sunlit wall (1), steady and at full flare */
+const SHINE = 1.6, FLARE = 6;
 
 export interface MaterialOpts { cloth?: ClothGPU; face?: THREE.Texture; detailSize?: number; /** the mesh carries hair cards (head.ts): cut them into strands */ hair?: boolean }
 
@@ -139,7 +146,8 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
     m.opacityNode = mix(float(1), mix(fine, lump, smoothstep(0.3, 1.1, fwidth(s))), isCard);
     m.alphaTest = 0.4; m.alphaToCoverage = true; m.side = THREE.DoubleSide;
   }
-  m.colorNode = base.mul(variation).mul(cavity).mul(mix(vc.a.mul(0.6).add(0.4), float(1), isCardAll)).mul(rain.mul(tab('wetDark')).oneMinus()).mul(inside);
+  // (a light is its own colour by what it gives out: lit by the sun as well it would be white)
+  m.colorNode = base.mul(variation).mul(cavity).mul(mix(vc.a.mul(0.6).add(0.4), float(1), isCardAll)).mul(rain.mul(tab('wetDark')).oneMinus()).mul(inside).mul(isGlow.mul(0.85).oneMinus());
   // pores and patches break the shine up; a hollow is duller than a ridge; old skin is drier
   const skinR = mottle.mul(0.09).add(fine.mul(0.07)).add(age.mul(0.1)).add(vc.a.oneMinus().mul(0.25));
   const r0 = tab('rough').add(d.a.sub(0.5).mul(tab('roughV'))).add(d.b.oneMinus().mul(0.12)).add(skinR.mul(isSkin));
@@ -150,7 +158,7 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
   const sheenCol = mix(base.mul(1.5).add(0.05), base.mul(vec3(2.6, 1.1, 0.8)).add(vec3(0.03, 0.008, 0.004)), isSkin);
   m.sheenNode = sheenCol.mul(tab('sheen')).mul(rain.mul(0.7).oneMinus());
   m.sheenRoughnessNode = mix(float(0.5), float(0.75), isSkin);
-  m.emissiveNode = glowColor.mul(glow).mul(isGlow).mul(8).add(LIT);
+  m.emissiveNode = glowColor.mul(glow).mul(isGlow).mul(8).add(vc.rgb.mul(isGlow).mul(NEON.mul(FLARE - SHINE).add(SHINE))).add(LIT);
   void vec2; void vec3;
   return { material: m, uniforms: { wet, glow, glowColor, age, skinWet, hairBody } as unknown as HeroUniforms };
 }

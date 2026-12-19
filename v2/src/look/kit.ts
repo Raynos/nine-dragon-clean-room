@@ -32,6 +32,8 @@ export interface ModuleDef {
   lod?: (tier: LookTier, variant: number) => Part[];
   /** how many geometry variants; the seed picks one */
   variants?: number;
+  /** how many of them the flat stand-in keeps apart (it is one for all when this is not given) */
+  lodVariants?: number;
   /** lamps the module carries, in its own space; baked and pooled when placed */
   lamps?: Omit<Lamp, never>[];
   /** grapple anchor points, in its own space, for the engine to read */
@@ -48,6 +50,13 @@ export interface AddOpts {
   variant?: number;
   /** scale the module's lamps (0 = switched off) */
   lampScale?: number;
+  /** with `lod`: the stand-in is all this tier draws of a near thing, so its lamps and steam stay */
+  keep?: boolean;
+  /**
+   * What hangs over a bay's wall and shades it (surface.ts): 1 the slab of a balcony over the storey, 2 the bay's
+   * own awning, 3 the roof's edge. It rides in the whole part of the instance's seed: no attribute of its own.
+   */
+  shade?: 0 | 1 | 2 | 3;
 }
 
 interface Built { geo: THREE.BufferGeometry; mat: string; local: THREE.Matrix4 | null; data: [number, number, number, number]; small: boolean; tris: number }
@@ -126,7 +135,8 @@ export class KitChunk {
     if (!def) throw new Error(`look kit: no module "${name}"`);
     const nv = def.variants ?? 1;
     // far off, one variant stands for all: fewer parts, so fewer draws
-    const variant = o?.lod ? 0 : o?.variant ?? Math.min(nv - 1, Math.floor(((seed * 7.31) % 1) * nv));
+    const picked = o?.variant ?? Math.min(nv - 1, Math.floor(((seed * 7.31) % 1) * nv));
+    const variant = o?.lod ? (def.lodVariants ? picked % def.lodVariants : 0) : picked;
     const parts = this.kit._parts(name, !!o?.lod, variant);
     const t = o?.tint;
     this.kit.counts.set(name, (this.kit.counts.get(name) ?? 0) + 1);
@@ -135,7 +145,7 @@ export class KitChunk {
       if (!b) { b = { part: p, m: [], seed: [], tint: [], data: [] }; this.buckets.set(p, b); }
       if (p.local) { _m.multiplyMatrices(m, p.local); for (let i = 0; i < 16; i++) b.m.push(_m.elements[i]); }
       else for (let i = 0; i < 16; i++) b.m.push(m.elements[i]);
-      b.seed.push(seed);
+      b.seed.push(o?.shade && p.mat === 'kit' ? seed - Math.floor(seed) + 2 * o.shade : seed);
       if (t) b.tint.push(t[0], t[1], t[2]); else b.tint.push(1, 1, 1);
       const d = o?.data ?? p.data;
       b.data.push(d[0], d[1], d[2], d[3]);
@@ -144,11 +154,11 @@ export class KitChunk {
     }
     const s = this.kit.sinks;
     const ls = o?.lampScale ?? 1;
-    if (def.lamps && s.lamp && ls > 0 && !o?.lod) for (const l of def.lamps) {
+    if (def.lamps && s.lamp && ls > 0 && (!o?.lod || o.keep)) for (const l of def.lamps) {
       _v.set(l.x, l.y, l.z).applyMatrix4(m);
       s.lamp({ ...l, x: _v.x, y: _v.y, z: _v.z, power: l.power * ls, flicker: l.flicker ? seed + 0.01 : 0 });
     }
-    if (def.steam && s.steam && !o?.lod) for (const e of def.steam) {
+    if (def.steam && s.steam && (!o?.lod || o.keep)) for (const e of def.steam) {
       _v.set(e[0], e[1], e[2]).applyMatrix4(m);
       s.steam(_v.x, _v.y, _v.z, e[3]);
     }

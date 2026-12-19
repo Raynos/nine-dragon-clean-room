@@ -1,5 +1,6 @@
 // The strangers' test, its pictures: can somebody who has never been here tell which way to go, with no marker on the screen?
-//   node v2/tools/strangers.mjs <page> <out> [quest ...]     page: a dev server's address; out: a folder
+//   node v2/tools/strangers.mjs <page> <out> [+m] [quest ...]     page: a dev server's address; out: a folder
+// +7: every spot 7 m further along its walk than it would be, for viewers who are to see other pictures than the last.
 // For each walk of a quest it stops where the walk begins, at every turn of it and every 40 m between, hides the marker, the box
 // and the hero, and takes four square pictures at head height that go once round: A to D, each to the right of the last. Which
 // one is ahead is different each time, so a picture never says where to go by where it points.
@@ -7,7 +8,7 @@
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 
-const [page, out, ...only] = process.argv.slice(2), quests = only.length ? only : ['covered-road', 'doors-that-stick', 'every-lantern-leans', 'the-nineteenth-step'];
+const [page, out, ...rest] = process.argv.slice(2), only = rest.filter((a) => !a.startsWith('+')), ALONG = Number(rest.find((a) => a.startsWith('+')) ?? 0), quests = only.length ? only : ['covered-road', 'doors-that-stick', 'every-lantern-leans', 'the-nineteenth-step', 'weighing-the-kitchen'];
 if (!page || !out) { console.error('node v2/tools/strangers.mjs <page> <out> [quest ...]'); process.exit(1); }
 const ab = (...a) => execFileSync('agent-browser', a, { encoding: 'utf8', maxBuffer: 1 << 26, env: { ...process.env, AGENT_BROWSER_SESSION: process.env.AGENT_BROWSER_SESSION ?? 'v2-strangers' } }).trim();
 const run = (js) => { const r = ab('eval', js); try { return JSON.parse(JSON.parse(r)); } catch { try { return JSON.parse(r); } catch { throw new Error(r.slice(0, 600)); } } };
@@ -24,7 +25,7 @@ const walks = (id, from) => `(() => {
     g.log.save.on[q.id] = n;
     const l = s.goal;
     const who = l.do === 'talk' || l.do === 'shop' ? g.folk.spot(l.to, g.log.stands(l.to)) : null;
-    const where = who ?? (l.do === 'fight' ? g.at(l.den) : l.do === 'carry' ? g.at(l.to) : l.do === 'ride' ? null : l.at ? g.at(l.at) : null);
+    const where = who ?? (l.do === 'fight' ? g.at(l.den) : l.do === 'carry' ? g.at(l.to) : l.do === 'ride' ? null : l.leap ? g.at(l.leap) : l.at ? g.at(l.at) : null);
     said(s.start);
     let goal = where;
     if (l.do === 'ride') { const r = __city.rides.get(l.line), st = [...r.spec.stops].sort((a, b) => flat(a.at, here) - flat(b.at, here))[0]; goal = nav.nearest({ x: st.at.x, y: st.at.y, z: st.at.z }, 6); }
@@ -41,10 +42,20 @@ const walks = (id, from) => `(() => {
           for (let w = ${STRAIGHT} - since; w < l - 8 && len - gone - w > ${SHORT}; w += ${STRAIGHT}) { const t = w / l, p = nav.nearest({ x: pts[i].x + (pts[i + 1].x - pts[i].x) * t, y: pts[i].y + (pts[i + 1].y - pts[i].y) * t, z: pts[i].z + (pts[i + 1].z - pts[i].z) * t }, 4); if (p) { stops.push({ p, face: dir, go: to(p, on(p, i + 1)) }); since = -w; } }
           since += l; gone += l;
         }
-        out.push({ n, text: s.text, heard, len, stops }); face = dir;
+        // further along: the same walk, the same way ahead as from there
+        const walk = (m) => { let left = m; for (let k = 0; k + 1 < pts.length; k++) { const d = flat(pts[k], pts[k + 1]); if (left <= d) { const t = left / d, p = [0, 1, 2].map((j) => { const key = 'xyz'[j]; return pts[k][key] + (pts[k + 1][key] - pts[k][key]) * t; }); return { p: nav.nearest({ x: p[0], y: p[1], z: p[2] }, 4), k }; } left -= d; } return null; };
+        const done = (p) => { let m = 0, best = Infinity, at = 0; for (let k = 0; k + 1 < pts.length; k++) { const d = flat(pts[k], pts[k + 1]); for (let u = 0; u <= d; u += 0.5) { const t = d ? u / d : 0, q = { x: pts[k].x + (pts[k + 1].x - pts[k].x) * t, z: pts[k].z + (pts[k + 1].z - pts[k].z) * t }, f = flat(p, q); if (f < best) { best = f; at = m + u; } } m += d; } return at; };
+        for (const st of stops) {
+          const m = done(st.p) + ${ALONG}, to2 = ${ALONG} && m < len - ${SHORT} ? walk(m) : null;
+          if (to2?.p) { st.p = to2.p; st.face = to(pts[to2.k], pts[to2.k + 1]); st.go = to(st.p, on(st.p, to2.k + 1)); }
+          // what the box says here, and whether somebody has called out by now
+          const c = s.close && g.at(s.close.at), near = c && Math.hypot(st.p.x - c.x, (st.p.y - c.y) * 2, st.p.z - c.z) < s.close.m;
+          st.text = near ? s.close.text : s.text; st.heard = s.call && Math.hypot(st.p.x - b.x, (st.p.y - b.y) * 1.5, st.p.z - b.z) < s.call.m ? s.call.say : heard;
+        }
+        out.push({ n, len, stops }); face = dir;
       }
     }
-    if (l.do === 'ride') { here = g.at(l.to); } else if (b) here = b;
+    if (l.do === 'ride') here = g.at(l.to); else if (l.leap) here = g.at(l.at); else if (b) here = b;
     if (l.do === 'talk') said(l.say); if (l.do === 'scene') said(l.say); said(s.end);
   });
   return JSON.stringify({ out, end: { here, face, heard } });
@@ -89,9 +100,9 @@ for (const id of quests) {
     execFileSync('magick', ['montage', ...shots.flatMap((f, i) => ['-label', 'ABCD'[i], f]), '-tile', '4x1', '-geometry', '+6+4', '-font', process.env.FONT ?? '/System/Library/Fonts/Supplemental/Arial.ttf', '-pointsize', '34', '-quality', '86', `${out}/${nn}.jpg`]);
     for (const f of shots) rmSync(f);
     const right = ((((s.face - s.go) % (2 * Math.PI)) + 2 * Math.PI) / (Math.PI / 2)) % 4, at = (right + k) % 4, best = Math.round(at) % 4, near = at - Math.round(at), also = Math.abs(near) > 0.5 - EDGE / (Math.PI / 2) ? (best + (near > 0 ? 1 : 3)) % 4 : null;
-    questions.push({ picture: `${nn}.jpg`, box: w.text, heard: w.heard, cameFrom: 'ABCD'[(k + 2) % 4] });
-    key.push({ picture: `${nn}.jpg`, quest: id, step: w.n, box: w.text, right: ['ABCD'[best], ...(also === null ? [] : ['ABCD'[also]])], at: [s.p.x, s.p.y, s.p.z].map((v) => +v.toFixed(1)), left: Math.round(w.len) });
-    console.log(nn, id, w.text, '->', key.at(-1).right.join(' or '), key.at(-1).at.join());
+    questions.push({ picture: `${nn}.jpg`, box: s.text, heard: s.heard, cameFrom: 'ABCD'[(k + 2) % 4] });
+    key.push({ picture: `${nn}.jpg`, quest: id, step: w.n, box: s.text, right: ['ABCD'[best], ...(also === null ? [] : ['ABCD'[also]])], at: [s.p.x, s.p.y, s.p.z].map((v) => +v.toFixed(1)), left: Math.round(w.len) });
+    console.log(nn, id, s.text, '->', key.at(-1).right.join(' or '), key.at(-1).at.join());
   }
 }
 const said = JSON.parse(JSON.parse(ab('eval', "JSON.stringify(Object.fromEntries(Object.values(window.__lines).filter((v) => v && typeof v === 'object').flatMap((v) => Object.entries(v)).filter(([, v]) => v && v.text).map(([k, v]) => [k, [v.who, v.text.replace(/\\[[^\\]]*\\]\\s*/g, '')]])))")));

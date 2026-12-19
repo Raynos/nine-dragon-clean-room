@@ -48,6 +48,8 @@ export class Hero {
   lastMs = 0;
   /** A light of its own over all of it (r, g, b, as bright as wanted): a hit's flash, the glow of a blow that is coming. Black is none. */
   readonly lit = new THREE.Color(0, 0, 0);
+  /** How hard the lights it wears flare, 0 (their steady glow) to 1: a visor, the moment before a blow. */
+  readonly neon = { value: 0 };
   private armedShown: boolean | null = null;
   private rest = idleState();
   private st: HeroState = idleState();
@@ -164,7 +166,7 @@ export class Hero {
     mesh.bind(this.skeleton, new THREE.Matrix4());
     mesh.castShadow = mesh.receiveShadow = true;
     mesh.frustumCulled = false;
-    mesh.userData.lit = this.lit;
+    mesh.userData.lit = this.lit; mesh.userData.neon = this.neon;
     this.group.add(mesh);
     this.meshes.push(mesh);
     this.triangles += geo.tris;
@@ -202,6 +204,8 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
   if (!opts.face && typeof head.marks.uvOf !== 'function') throw new Error('a head built elsewhere has lost the functions the face is painted with: give `face` too');
   const hero = new Hero(rig, body, tier, seed, head.marks);
   hero.anim.stoop = Math.min(1, Math.max(0, (p.age - 58) / 26));
+  // a long coat on a woman's frame: the skirt hangs from hips that are wider than the shoulders the arms hang from
+  { const c = (opts.outfit ?? COURIER_OUTFIT).coat; hero.anim.armOut = c && c.hem < 0.48 ? 0.11 * p.sex : 0; }
   const skin = new Geo(), gear = new Geo(), cloth = new ClothGeo();
   const W: Wardrobe = { B: body, gear, cloth, sim: hero.sim, sheets: hero.sheets, out };
   // (a machine's arm is the same arm in metal: gang.ts)
@@ -224,7 +228,7 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
     if (out.hood) hood(W);
     gangPieces(W);
     tradePieces(W);
-    hero.anim.carry = out.held === 'longgun' ? 'long' : out.held ?? null;
+    hero.anim.carry = out.held === 'longgun' || out.held === 'smg' ? 'long' : out.held === 'vibro' ? 'blade' : out.held ?? null;
     if (out.sword) {
       const sp = socketSpecs(rig).sheath, hb = rig.id.hips;
       scabbard(W, sp.pos.clone().applyQuaternion(rig.restQ[hb]).add(rig.restPos[hb]), rig.restQ[hb].clone().multiply(sp.q));
@@ -250,7 +254,7 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
     const cm = heroMaterial({ cloth: hero.clothGPU });
     hero.uniforms.push(cm.uniforms);
     const mesh = new THREE.Mesh(cloth.toGeometry(), cm.material);
-    mesh.name = 'cloth'; mesh.castShadow = mesh.receiveShadow = true; mesh.frustumCulled = false; mesh.userData.lit = hero.lit;
+    mesh.name = 'cloth'; mesh.castShadow = mesh.receiveShadow = true; mesh.frustumCulled = false; mesh.userData.lit = hero.lit; mesh.userData.neon = hero.neon;
     hero.group.add(mesh); hero.meshes.push(mesh); hero.triangles += cloth.tris;
   }
   if (out.sword && !opts.bare) {

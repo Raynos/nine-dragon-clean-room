@@ -31,7 +31,7 @@ describe.each(['phone', 'desktop'] as const)('the heads made for a %s', (screen)
       expect(hair, name).toBeLessThan(2e-4);
     }
     if (process.env.SAY) process.stderr.write(`${report.join('\n')}\n`);
-  });
+  }, 180_000); // (every head of the gang: half a minute on a busy machine)
 });
 
 it('a new face is another head: nothing old is given for it', () => {

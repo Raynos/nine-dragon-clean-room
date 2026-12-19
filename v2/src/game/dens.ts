@@ -49,15 +49,16 @@ export const DENS: readonly DenPlan[] = [
   den('west-market:workshops', 'Tinkers’ Row', 3, ['cleaver_boy', 'cleaver_boy', 'cleaver_boy'], ['toll_shooter']),
   // Eighteen Steps: the Visors and their hammers
   sent('eighteen-steps:heart', 'The long landing', 3, ['visor_blade', 'visor_blade', 'visor_gunner']),
-  den('eighteen-steps:back-stair', 'The back steps', 3, ['cleaver_boy', 'cleaver_boy', 'red_pole']),
+  { ...den('eighteen-steps:back-stair', 'The back steps', 3, ['cleaver_boy', 'cleaver_boy', 'red_pole']), after: 'weighing-the-kitchen' },
   { ...den('eighteen-steps:dye-works', 'The dye vats', 3, ['visor_blade', 'visor_blade'], ['visor_gunner', 'lookout']), after: 'the-nineteenth-step' },
   { ...den('eighteen-steps:stair-top', 'The top of the stairs', 4, ['visor_blade', 'visor_blade', 'visor_gunner'], ['lookout']), after: 'the-nineteenth-step' },
+  // (the way down to Mr. Ho, and his court, are free until the quest's own fight there: one at a time)
   // Taiping Ward: Painted Faces by day, jiangshi where it drips
   sent('taiping-ward:heart', 'Mr. Ho’s noodle court', 4, ['painted_knife', 'painted_knife', 'rope_dart', 'lantern_smoker']),
   den('taiping-ward:cut-through', 'The through alley', 4, ['hopper', 'hopper'], undefined, 6),
-  den('taiping-ward:laundry', 'The laundry lane', 4, ['painted_knife', 'painted_knife'], ['rope_dart'], 6),
-  den('taiping-ward:drips', 'Dripping Row', 5, ['hopper', 'hopper', 'hopper'], undefined, 7),
-  den('taiping-ward:kitchen', 'The shared kitchen', 5, ['red_mask'], undefined, 6),
+  { ...den('taiping-ward:laundry', 'The laundry lane', 4, ['painted_knife', 'painted_knife'], ['rope_dart'], 6), after: 'weighing-the-kitchen' },
+  { ...den('taiping-ward:drips', 'Dripping Row', 5, ['hopper', 'hopper', 'hopper'], undefined, 7), after: 'weighing-the-kitchen' },
+  { ...den('taiping-ward:kitchen', 'The shared kitchen', 5, ['red_mask'], undefined, 6), after: 'weighing-the-kitchen' },
   // Dragon Vein: everybody who wants nobody to look
   den('dragon-vein:main-street', 'Trunk Street', 5, ['visor_blade', 'visor_blade', 'visor_gunner'], ['lookout']),
   sent('dragon-vein:pipe-top', 'The gas main', 5, ['neon_hawk'], 6),

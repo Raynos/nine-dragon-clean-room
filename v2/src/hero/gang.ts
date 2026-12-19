@@ -11,6 +11,7 @@ import { beltY, prism, type Outfit, type RGB, type Wardrobe } from './garments';
 import type { BodyParams, FaceParams } from './params';
 import { clamp, lerp, spl, ss } from './rng';
 import { sockets } from './skeleton';
+import { helmet, neon, NEON, smgGeo, vest, vibroGeo, visor } from './visors';
 
 const hex = (h: number): RGB => [h >> 16, (h >> 8) & 255, h & 255].map((v) => (v / 255) ** 2.2) as RGB;
 /** the gang's colours, as the eye sees them in the sun */
@@ -248,6 +249,13 @@ export function gangPieces(W: Wardrobe) {
   if (o.chrome) chromeArm(W);
   if (o.held === 'chopper') hold(W, chopperGeo(s * 1.08));
   if (o.held === 'longgun') hold(W, tollGunGeo(s));
+  // the Neon Visors' (visors.ts)
+  if (o.vest) vest(W);
+  if (o.neon) neon(W);
+  if (o.helmet) helmet(W);
+  if (o.visor) visor(W);
+  if (o.held === 'vibro') hold(W, vibroGeo(o.visor?.glow ?? NEON.light, s));
+  if (o.held === 'smg') hold(W, smgGeo(o.visor?.glow ?? NEON.light, s));
 }
 
 // ---------------------------------------------------------------- who they are
@@ -281,11 +289,25 @@ const pole: Outfit = {
   hair: { col: HAIR, style: 'bald' }, carp: { col: CARP.gold, size: 0.46 }, chrome: { col: [0.82, 0.84, 0.88], plate: [0.78, 0.56, 0.24] }, held: 'fists',
 };
 
+/** A Visor Blade's: a short dark jacket shut to the neck and the wrist, high boots, a band of light for eyes, a long knife. */
+const blade = (coat: RGB, legs: RGB, glow: RGB, hair: Outfit['hair']['style']): Outfit => ({
+  coat: { col: coat, trim: NEON.pitch, hem: 0.9, flare: 0.02, sleeve: 1.9, sash: null, belt: NEON.pitch },
+  trousers: legs, boots: { col: NEON.pitch, top: 1.22, sole: 0.03 }, bracers: null, scarf: null, hat: null, sword: false, hook: false,
+  hair: { col: HAIR, style: hair }, visor: { glow, frame: NEON.pitch }, neon: glow, held: 'vibro',
+});
+/** A Visor Gunner's: a paler coat to the hip under a black ribbed vest, a helmet, the same eyes, a short gun. */
+const gunner = (coat: RGB, glow: RGB): Outfit => ({
+  coat: { col: coat, trim: NEON.pitch, hem: 0.8, flare: 0.04, sleeve: 1.9, sash: null, belt: NEON.pitch },
+  trousers: NEON.slate, boots: { col: NEON.pitch, top: 1.5, sole: 0.03 }, bracers: null, scarf: null, hat: null, sword: false, hook: false,
+  hair: { col: HAIR, style: 'bald' }, visor: { glow, frame: NEON.pitch }, helmet: { col: NEON.pitch, glow }, vest: { col: NEON.pitch, rib: NEON.ash, glow }, neon: glow, held: 'smg',
+});
+
 /**
- * The Golden Carp Boys, by the fight's own names for them (foes/data.ts). Several of each, so that two who stand in one yard
- * are two people: their own faces, builds and colours. All men, the Runners boys of seventeen; nobody's likeness.
+ * Those the fight has bodies for, by its own names for them (foes/data.ts): the Golden Carp Boys, and the Neon Visors
+ * (visors.ts). Several of each, so that two who stand in one yard are two people: their own faces, builds and colours.
+ * All men, the Runners boys of seventeen; nobody's likeness.
  */
-export const GANG: Record<'cleaver_boy' | 'toll_shooter' | 'runner' | 'red_pole', readonly GangRole[]> = {
+export const GANG: Record<'cleaver_boy' | 'toll_shooter' | 'runner' | 'red_pole' | 'visor_blade' | 'visor_gunner', readonly GangRole[]> = {
   cleaver_boy: [
     { seed: 311, params: { sex: 0, age: 22, height: 1.72, build: 0.5, muscle: 0.9, skin: 0.42, legRatio: -0.1, face: { jawWidth: 0.6, chin: 0.2, brow: 0.5, browTilt: 0.6, fat: 0.1, noseWidth: 0.4 } }, outfit: cleaver(CARP.orange, CARP.gold, CARP.gold, CARP.deep, 'bun') },
     { seed: 322, params: { sex: 0, age: 19, height: 1.76, build: 0.15, muscle: 0.8, skin: 0.34, legRatio: 0.1, face: { jawWidth: 0.1, chin: 0.5, cheek: 0.5, brow: 0.2, browTilt: 0.7, fat: -0.4, eyeTilt: 0.5 } }, outfit: cleaver(CARP.red, CARP.gold, CARP.orange, CARP.ink, 'short') },
@@ -302,6 +324,14 @@ export const GANG: Record<'cleaver_boy' | 'toll_shooter' | 'runner' | 'red_pole'
   ],
   red_pole: [
     { seed: 399, params: { sex: 0, age: 38, height: 2.0, build: 0.9, muscle: 1, skin: 0.5, legRatio: 0, headScale: 0.95, face: { jawWidth: 1, chin: 0.3, brow: 0.9, browTilt: 0.8, fat: 0.2, noseWidth: 0.6, lips: -0.2 } }, outfit: pole },
+  ],
+  visor_blade: [
+    { seed: 411, params: { sex: 0, age: 27, height: 1.8, build: -0.35, muscle: 0.6, skin: 0.3, legRatio: 0.4, headScale: 0.98, face: { jawWidth: 0.1, chin: 0.4, cheek: 0.5, brow: 0.2, fat: -0.5, noseLen: 0.3, lips: -0.3 } }, outfit: blade(NEON.slate, NEON.ash, NEON.light, 'short') },
+    { seed: 422, params: { sex: 0, age: 33, height: 1.76, build: -0.1, muscle: 0.7, skin: 0.4, legRatio: 0.3, headScale: 0.98, face: { jawWidth: 0.5, chin: 0.1, cheek: 0.2, brow: 0.5, fat: -0.2, noseWidth: 0.3, lips: -0.1 } }, outfit: blade(NEON.pitch, NEON.slate, NEON.light, 'bald') },
+  ],
+  visor_gunner: [
+    { seed: 433, params: { sex: 0, age: 35, height: 1.78, build: 0.45, muscle: 0.7, skin: 0.36, legRatio: -0.1, face: { jawWidth: 0.8, chin: 0.2, brow: 0.4, fat: 0.3, noseWidth: 0.4 } }, outfit: gunner(NEON.steel, NEON.pale) },
+    { seed: 444, params: { sex: 0, age: 29, height: 1.82, build: 0.25, muscle: 0.8, skin: 0.44, legRatio: 0, face: { jawWidth: 0.6, chin: 0.4, brow: 0.6, fat: 0, noseLen: 0.2 } }, outfit: gunner(NEON.ash, NEON.pale) },
   ],
 };
 export type GangKind = keyof typeof GANG;

@@ -24,9 +24,15 @@ import { kitOf, tailoring } from '../town/tailoring';
  * How many of each there are: all that Through-Tower Station can have about at once, where three yards stand a street apart
  * (toll yard 2 and 1, customs alley 1 and 1, freight lane 2 and 1 up on a roof), and a friend who is called. With fewer,
  * the yards round the corner held the bodies and the one being fought had none. A Runner for the freight lane and one for
- * the yard after it; and the one Red Pole there is in the first Districts.
+ * the yard after it; and the one Red Pole there is in the first Districts. Of the Neon Visors, what two of their dens within
+ * sight of each other hold (game/dens.ts: two Blades and a Gunner each at most, and the Blades come first).
  */
-export const POOL: Readonly<Record<GangKind, number>> = { cleaver_boy: 6, toll_shooter: 3, runner: 2, red_pole: 1 };
+export const POOL: Readonly<Record<GangKind, number>> = { cleaver_boy: 6, toll_shooter: 3, runner: 2, red_pole: 1, visor_blade: 3, visor_gunner: 2 };
+/**
+ * Those nobody meets in the first minutes: made after all the others are there, one a frame's turn at a time, so that the
+ * title does not wait for them (`ready`). Until one is made its foe is what a kind without bodies is: the fight view's own shape.
+ */
+export const LATER: readonly GangKind[] = ['visor_blade', 'visor_gunner'];
 /** look/kit.ts's, by value: what a phone's wet ground does not mirror */
 const LAYER_SMALL = 1;
 const asked: Partial<Record<'phone' | 'desktop', { kind: GangKind; role: GangRole; o: Order; done: Promise<Made> }[]>> = {};
@@ -48,7 +54,9 @@ const FACES = {
   hurt: { shut: 0.8, browSad: 0.7, jaw: 0.5, wide: 0.5 }, down: { shut: 0.6, browSad: 0.6, jaw: 0.4 }, dead: { shut: 1, jaw: 0.35 }, fight: { browDown: 0.55, squint: 0.2 },
 } satisfies Record<string, FacePose>;
 /** which clip a blow is (hero/anim/clips.ts); what is not here is a chop, or from a gun's owner a swing of the gun */
-const CLIP: Record<string, HeroActionName> = { chop: 'chop', run_chop: 'chop', toll: 'aim', whip: 'club', shove: 'shove', whistle: 'whistle', hook: 'haymaker', backhand: 'backhand', slam: 'slam' };
+const CLIP: Record<string, HeroActionName> = { chop: 'chop', run_chop: 'chop', toll: 'aim', whip: 'club', shove: 'shove', whistle: 'whistle', hook: 'haymaker', backhand: 'backhand', slam: 'slam', slash: 'sweep', lunge: 'thrust', drop: 'plunge', burst: 'aim', butt: 'club' };
+/** what somebody's own lights do when he is dead (Hero.neon: under 0 they go out) */
+const OUT = -0.3;
 
 /** what the fight view tells a body each frame, besides the foe itself */
 export interface Shown { /** fight seconds */ now: number; /** 0..1: struck this long ago, fading */ flash: number; flashColor: THREE.Color; flashStrength: number; hero: Vec; eye: Vec; frame: number; seen: boolean }
@@ -71,7 +79,7 @@ export class FoeBody {
     this.fights = !!hero.anim.carry;
     this.st.carry = hero.anim.carry ?? undefined;
   }
-  give(f: Foe): void { this.foe = f; this.lain = -1; this.age = 0; this.due = 0; this.hero.group.scale.setScalar(f.rare ? 1.08 : 1); this.hero.lit.setRGB(0, 0, 0); this.hero.group.visible = false; }
+  give(f: Foe): void { this.foe = f; this.lain = -1; this.age = 0; this.due = 0; this.hero.group.scale.setScalar(f.rare ? 1.08 : 1); this.hero.lit.setRGB(0, 0, 0); this.hero.neon.value = 0; this.hero.group.visible = false; }
   free(): void { this.foe = null; this.lain = -1; this.hero.group.visible = false; }
 
   /** once a frame, for a foe the fight still has */
@@ -83,6 +91,8 @@ export class FoeBody {
     const tell = act && !act.tell.struck ? tellProgress(act.tell, s.now) : 0;
     // (half of what a capsule is given: in daylight a body lit white all over is lost against pale ground)
     if (s.flash > 0) hero.lit.copy(s.flashColor).multiplyScalar(s.flashStrength * 0.5); else hero.lit.copy(WARN).multiplyScalar(f.awake ? tell * tell * 0.55 : 0);
+    // what he wears that is lit flares as the blow comes, is brightest as it lands, and goes out with him
+    hero.neon.value = f.st === 'dead' ? OUT : act ? (!act.tell.struck ? tell * tell : Math.max(0, 1 - act.t / 0.3)) : 0;
     this.due += dt;
     if (this.age++ > 1 && (s.frame + hero.group.id) % every) return;
     Object.assign(st.pos, f.pos);
@@ -100,7 +110,7 @@ export class FoeBody {
     if (lying) face = f.st === 'dead' ? FACES.dead : FACES.down;
     else if (f.st === 'stagger') { st.action = { name: 'stagger', t: Math.min(0.999, f.stT / FOES.stagger) }; face = FACES.hurt; }
     else if (act) {
-      const a = act.a, name = CLIP[a.id] ?? (a.strike === 'shot' ? 'aim' : this.kind === 'toll_shooter' ? 'club' : this.kind === 'cleaver_boy' ? 'chop' : 'shove');
+      const a = act.a, name = CLIP[a.id] ?? (a.strike === 'shot' ? 'aim' : this.kind === 'toll_shooter' || this.kind === 'visor_gunner' ? 'club' : this.kind === 'cleaver_boy' ? 'chop' : this.kind === 'visor_blade' ? 'sweep' : 'shove');
       // (the clip's clock: hero/state.ts)
       st.action = { name, t: !act.tell.struck ? tell : act.t < 0.25 ? 1 + Math.max(0, act.t) : 1.25 + Math.min(0.999, (act.t - 0.25) / Math.max(0.1, a.recover - 0.15)) * 0.75 };
       const to = act.tell.to;
@@ -118,7 +128,7 @@ export class FoeBody {
     this.lain += dt;
     if (this.lain > LIES + GOES) return false;
     st.mode = 'down'; st.down = { t: 1.2 + this.lain }; st.action = null; st.face = FACES.dead; st.armed = false; st.lookAt = null; st.vel.x = st.vel.y = st.vel.z = 0;
-    hero.lit.setRGB(0, 0, 0);
+    hero.lit.setRGB(0, 0, 0); hero.neon.value = OUT;
     hero.group.scale.setScalar(Math.max(0.01, Math.min(1, (LIES + GOES - this.lain) / GOES)));
     hero.update(dt, st);
     return true;
@@ -130,6 +140,8 @@ export class FoeBodies {
   there = false;
   /** ms the slowest of them held a frame while it was put together; ms from the first asked for to the last drawn; and the bytes they hold on the graphics card, points and pictures */
   slowest = 0; took = 0; bytes = 0;
+  /** the same once those made later (LATER) are there too: ms from the first asked for, and when */
+  tookAll = 0; everybody: Promise<void> = Promise.resolve();
   private readonly all: FoeBody[] = [];
   private readonly lend = new Lending<Foe, FoeBody>(() => this.all);
   private readonly hands = { give: (b: FoeBody, f: Foe): void => b.give(f), free: (b: FoeBody): void => b.free(), lie: (b: FoeBody): void => { b.lain = 0; } };
@@ -157,15 +169,18 @@ export class FoeBodies {
   /** Puts each together in a frame of its own, as their heads and faces come from the street's worker. */
   private async make(): Promise<void> {
     const from = performance.now(), jobs: Promise<void>[] = [], frame = (): Promise<void> => new Promise((go) => requestAnimationFrame(() => go()));
-    let turn: Promise<unknown> = Promise.resolve();
+    let turn: Promise<unknown> = Promise.resolve(), first = 0;
     for (const { kind, role, o, done } of gang(this.tier)) {
       const built = turn.then(async () => { const m = await done; await frame(); return this.build(kind, role, o, m); });
       turn = built;
       // drawn a few times where nobody sees it (under the ground: nothing of a body is culled), so that its buffers are there.
       // The next is built meanwhile: a first look round has few frames, and long ones
       jobs.push(built.then(async (b) => { for (let n = 0; n < 3; n++) await frame(); b.hero.group.visible = false; b.hero.group.position.y = 0; this.all.push(b); }));
+      // (GANG has those of LATER last: the last of the others is who the title waits for)
+      if (!LATER.includes(kind)) first = jobs.length;
     }
-    await Promise.all(jobs);
+    this.everybody = Promise.all(jobs).then(() => { this.tookAll = performance.now() - from; });
+    await Promise.all(jobs.slice(0, first));
     this.took = performance.now() - from;
     this.there = true;
   }

@@ -68,6 +68,18 @@ function bayLod(x0: number, y0: number, x1: number, y1: number, panes: number, b
   return [{ geo: g }, glassPart(x0, y0, x1, y1, 0.01, panes, bias)];
 }
 
+/** A balcony's solid parapet: 0 plaster in the wall's paint, 2 green glazed tile under a stone cap, 3 cinnabar boards with a gilt rail. */
+function parapet(g: Geo, v: number): void {
+  if (v === 2) g.hex(0x1f8a72).surf(S.tile); else if (v === 3) g.hex(C.cinnabar).surf(S.lacquer); else g.hex(C.plaster).surf(S.plaster, true);
+  g.box(BAY_W - 0.1, 0.95, 0.1, 0, 0.16 + 0.475, 1.0, NY);
+  g.box(0.1, 0.95, 0.95, -BAY_W / 2 + 0.1, 0.16 + 0.475, 0.5, NY | PZ | NZ);
+  g.box(0.1, 0.95, 0.95, BAY_W / 2 - 0.1, 0.16 + 0.475, 0.5, NY | PZ | NZ);
+  if (v === 2) { g.hex(0xb9b29c).surf(S.concrete); g.box(BAY_W, 0.08, 0.2, 0, 1.15, 1.0); }
+  if (v === 3) { g.hex(C.gold).surf(S.gold); g.box(BAY_W - 0.04, 0.06, 0.14, 0, 1.14, 1.0); g.box(BAY_W - 0.2, 0.04, 0.02, 0, 0.42, 1.06); }
+}
+
+const LEAVES = [0x2f5a2a, 0x3d6a2c, 0x274a26, 0x4a7430];
+
 export function registerModules(kit: Kit): void {
   // ------------------------------------------------------------------ facade bays
   kit.define('bay.window', {
@@ -101,7 +113,7 @@ export function registerModules(kit: Kit): void {
 
   kit.define('bay.balcony', {
     about: 'A balcony: slab, parapet and a glazed door behind. Its rail is a grapple anchor.',
-    size: [BAY_W, ST, 1.1], variants: 2,
+    size: [BAY_W, ST, 1.1], variants: 4, lodVariants: 4,
     anchors: [[0, 1.15, 1.05]],
     full: (_t, v) => {
       const x0 = -1.2, x1 = 1.2, y0 = 0.16, y1 = 2.5;
@@ -110,12 +122,8 @@ export function registerModules(kit: Kit): void {
       // slab and parapet
       g.hex(C.concrete).surf(S.concrete);
       g.box(BAY_W - 0.1, 0.16, 1.05, 0, 0.08, 0.525, NZ);
-      if (v === 0) {
-        g.hex(C.plaster).surf(S.plaster, true);
-        g.box(BAY_W - 0.1, 0.95, 0.1, 0, 0.16 + 0.475, 1.0, NY);
-        g.box(0.1, 0.95, 0.95, -BAY_W / 2 + 0.1, 0.16 + 0.475, 0.5, NY | PZ | NZ);
-        g.box(0.1, 0.95, 0.95, BAY_W / 2 - 0.1, 0.16 + 0.475, 0.5, NY | PZ | NZ);
-      } else {
+      if (v !== 1) parapet(g, v);
+      else {
         g.hex(C.cinnabarDeep).surf(S.paintedMetal);
         for (const px of [-BAY_W / 2 + 0.1, 0, BAY_W / 2 - 0.1]) g.post(0.05, 1.0, 0.05, px, 0.16, 1.0);
         g.box(BAY_W - 0.1, 0.05, 0.06, 0, 1.16, 1.0);
@@ -131,7 +139,20 @@ export function registerModules(kit: Kit): void {
       }
       return parts;
     },
-    lod: () => bayLod(-1.2, 0.16, 1.2, 2.5, 3),
+    // (far off it keeps its slab and its parapet: a wall of flats is known by the shelves on it)
+    lod: (_t, v) => {
+      const p = bayLod(-1.2, 0.16, 1.2, 2.5, 3), g = p[0].geo as Geo;
+      g.hex(C.concrete).surf(S.concrete);
+      g.box(BAY_W - 0.1, 0.16, 1.05, 0, 0.08, 0.525, NZ);
+      if (v !== 1) parapet(g, v);
+      else {
+        // the iron rail, far off: its top bar, its posts and a dark sheet for the bars
+        g.hex(C.cinnabarDeep).surf(S.paintedMetal);
+        g.box(BAY_W - 0.1, 0.06, 0.06, 0, 1.16, 1.0);
+        for (const px of [-BAY_W / 2 + 0.1, BAY_W / 2 - 0.1]) g.box(0.06, 1.0, 0.06, px, 0.66, 1.0, NY | PY);
+      }
+      return p;
+    },
   });
 
   kit.define('bay.room', {
@@ -384,7 +405,7 @@ export function registerModules(kit: Kit): void {
 
   kit.define('attach.awning', {
     about: 'An awning over a window or shop: corrugated tin or striped tarpaulin on a pipe frame.',
-    size: [2.6, 0.7, 1.3], variants: 3,
+    size: [2.6, 0.7, 1.3], variants: 3, lodVariants: 3,
     full: (_t, v) => {
       const w = 2.6, d = 1.3, drop = 0.55;
       const g = new Geo();
@@ -405,7 +426,7 @@ export function registerModules(kit: Kit): void {
 
   kit.define('attach.laundry', {
     about: 'A bamboo pole out of a window with the washing threaded on it.',
-    size: [0.9, 1.1, 2.3], variants: 4,
+    size: [0.9, 1.1, 2.3], variants: 4, lodVariants: 4,
     full: (_t, v) => {
       const r = rng(71 + v * 13);
       const g = new Geo();
@@ -424,6 +445,62 @@ export function registerModules(kit: Kit): void {
         g.grid(2, 3, (u, t, o) => o.set((u - 0.5) * w * (kind === 1 ? 1 - t * 0.25 : 1), 0.04 - t * h, zc + sway * t * t + Math.sin(u * 3.14) * 0.03 * t), w, h, true);
         z += r.range(0.22, 0.45);
       }
+      return [{ geo: g, small: true }];
+    },
+  });
+
+  kit.define('spill', {
+    about: 'Green over a balcony\'s edge, or bougainvillea: a clump on the parapet and a fall of it down the front. Origin on the parapet top, at its outer face.',
+    size: [1.6, 1.4, 0.6], variants: 2, lodVariants: 2,
+    full: (_t, v) => {
+      const r = rng(907 + v * 31), g = new Geo();
+      for (let i = 0; i < 3; i++) g.hex(r.pick(LEAVES)).surf(S.foliage).blob(r.range(0.26, 0.38), r.range(-0.6, 0.6), r.range(0.02, 0.2), r.range(-0.2, 0.0), 6, 4, 0.8, 0.22, r());
+      // what falls: leaf, or the flower itself in its paper colours
+      for (let i = 0; i < (v ? 4 : 3); i++) {
+        g.hex(v ? r.pick([0xc2186a, 0xd0307e, 0xb01060]) : r.pick(LEAVES)).surf(S.foliage);
+        g.blob(r.range(0.22, 0.34), r.range(-0.7, 0.7), r.range(-0.75, -0.15), r.range(0.06, 0.2), 6, 4, v ? 1.0 : 1.5, 0.25, r());
+      }
+      return [{ geo: g, small: true }];
+    },
+    lod: (_t, v) => {
+      const r = rng(907 + v * 31), g = new Geo();
+      g.hex(LEAVES[0]).surf(S.foliage).blob(0.42, r.range(-0.3, 0.3), 0.1, -0.1, 5, 3, 0.8, 0.2, r());
+      for (let i = 0; i < 2; i++) g.hex(v ? 0xc2186a : LEAVES[1 + i]).surf(S.foliage).blob(0.38, r.range(-0.6, 0.6), r.range(-0.6, -0.2), 0.14, 4, 3, v ? 1.0 : 1.4, 0.22, r());
+      return [{ geo: g, small: true }];
+    },
+  });
+
+  kit.define('shutters', {
+    about: 'A pair of louvred shutters folded back beside a window, in the paint its tint gives. Origin as a bay\'s.',
+    size: [BAY_W, ST, 0.1],
+    full: () => {
+      const g = new Geo();
+      g.hex(0xd8d6cc).surf(S.timber, true);
+      for (const sx of [-1, 1]) {
+        g.box(0.44, 1.55, 0.05, sx * 1.14, 1.775, 0.035, NZ);
+        // the rail across each leaf
+        g.box(0.46, 0.07, 0.07, sx * 1.14, 1.775, 0.04, NZ);
+      }
+      return [{ geo: g, small: true }];
+    },
+  });
+
+  kit.define('flowerbox', {
+    about: 'A window box in flower under a sill. Origin as a bay\'s.',
+    size: [1.6, 0.6, 0.3], variants: 2, lodVariants: 2,
+    full: (_t, v) => {
+      const r = rng(1201 + v * 7), g = new Geo();
+      g.hex(C.pot).surf(S.concrete).box(1.5, 0.2, 0.24, 0, 0.86, 0.2, NY | NZ);
+      for (let i = 0; i < 5; i++) {
+        g.hex(i % 2 ? r.pick(LEAVES) : v ? r.pick([0xd9861a, 0xe0b020]) : r.pick([0xc2222a, 0xd04a6a])).surf(S.foliage);
+        g.blob(r.range(0.13, 0.2), -0.6 + i * 0.3 + r.range(-0.05, 0.05), 1.0 + r.range(0, 0.08), 0.22, 5, 3, 0.85, 0.2, r());
+      }
+      return [{ geo: g, small: true }];
+    },
+    lod: (_t, v) => {
+      const g = new Geo();
+      g.hex(C.pot).surf(S.concrete).box(1.5, 0.2, 0.24, 0, 0.86, 0.2, NY | NZ);
+      g.hex(v ? 0xd9861a : 0xc2222a).surf(S.foliage).box(1.4, 0.2, 0.22, 0, 1.06, 0.2, NY | NZ);
       return [{ geo: g, small: true }];
     },
   });
@@ -597,7 +674,7 @@ export function registerModules(kit: Kit): void {
   // ------------------------------------------------------------------ market
   kit.define('stall', {
     about: 'A market stall, 3 by 2.2 m: pipe frame, sagging tarpaulin, counter, pots and crates, two bulbs. Front faces +z. Steam rises from the pot.',
-    size: [3.0, 2.9, 2.6], variants: 3,
+    size: [3.0, 2.9, 2.6], variants: 3, lodVariants: 3,
     lamps: [
       { x: -0.8, y: 2.05, z: 0.75, r: 1, g: 0.68, b: 0.36, power: 7, radius: 7 },
       { x: 0.8, y: 2.05, z: 0.75, r: 1, g: 0.68, b: 0.36, power: 7, radius: 7 },
@@ -670,6 +747,31 @@ export function registerModules(kit: Kit): void {
         g.hex(r.pick([0x2a5f9f, 0xa3352a, 0x3d7a4f, 0xb8962e])).surf(S.paintedMetal);
         g.box(0.56, 0.3, 0.38, -1.0 + i * 0.65, 0.15 + (i === 1 ? 0.3 : 0), 0.2 + r.range(-0.05, 0.1));
       }
+      return [{ geo: g }];
+    },
+    // the phone's stall, and a far one: the same frame, cloth, counter and wares in a tenth of the triangles
+    lod: (_t, v) => {
+      const r = rng(101 + v * 17), g = new Geo();
+      const w = 3.0, d = 2.2, hf = 2.45, hb = 2.85, ov = 0.7;
+      g.hex(C.steel).surf(S.bareMetal);
+      for (const sx of [-1, 1]) { g.box(0.05, hf, 0.05, (sx * w) / 2, hf / 2, d / 2, PY | NY); g.box(0.05, hb, 0.05, (sx * w) / 2, hb / 2, -d / 2, PY | NY); }
+      g.hex([C.tarpBlue, C.tarpRed, C.tarpGreen][v]).surf(S.cloth, true);
+      g.grid(4, 3, (u, t, o) => {
+        const z = -d / 2 - 0.15 + t * (d + 0.15 + ov);
+        const base = hb + (hf - hb) * Math.min(1, (z + d / 2) / d) - Math.max(0, z - d / 2) * 0.45;
+        o.set(-w / 2 - 0.12 + u * (w + 0.24), base - Math.sin(u * Math.PI) * Math.sin(Math.min(1, t * 1.1) * Math.PI) * 0.16 + 0.04, z);
+      }, w + 0.24, d + ov + 0.15, true);
+      g.hex(C.timber).surf(S.timber).box(w - 0.3, 0.05, 0.8, 0, 0.88, 0.55, NY);
+      g.hex(0x5c6062).surf(S.corrugated).rectZ(-w / 2 + 0.2, 0.05, w / 2 - 0.2, 0.84, 0.92);
+      g.hex(C.timberDark).surf(S.timber).box(w - 0.1, 1.5, 0.03, 0, 1.2, -d / 2 + 0.05, NZ);
+      g.box(w - 0.2, 0.04, 0.4, 0, 1.3, -d / 2 + 0.3, NY);
+      g.hex(0x8d9194).surf(S.bareMetal).cyl(0.26, 0.3, 0.3, 6, -0.7, 0.905, 0.45, 'y', true);
+      g.hex(C.bamboo).surf(S.timber).cyl(0.24, 0.24, 0.3, 7, 0.1, 0.905, 0.5, 'y', true);
+      // wares: a heap of fruit, a tray of greens, jars on the shelf
+      g.hex(r.pick([0xe07a16, 0xc8321e, 0xd9b12e])).surf(S.paintedMetal).blob(0.2, -0.1, 0.99, 0.86, 5, 3, 0.6, 0.2, r());
+      g.hex(0x4f8a2c).surf(S.foliage).box(0.56, 0.1, 0.36, 0.85, 0.98, 0.75, NY);
+      for (let i = 0; i < 3; i++) g.hex(r.pick([0x6a4a2a, 0x8a2a1a, 0x4a5a3a])).surf(S.tile).box(0.14, 0.2, 0.14, -0.9 + i * 0.8, 1.42, -d / 2 + 0.3, NY);
+      for (let i = 0; i < 3; i++) g.hex(r.pick([0x2a5f9f, 0xa3352a, 0x3d7a4f, 0xb8962e])).surf(S.paintedMetal).box(0.56, 0.3, 0.38, -1.0 + i * 0.75, 0.15, 0.25, NY);
       return [{ geo: g }];
     },
   });

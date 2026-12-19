@@ -71,7 +71,7 @@ let play: ScenePlay | null = null;
 if (q.get('scene') === '1') { buildSet(scene); stage.setStudio((studio = false)); setWet(0.7); play = new ScenePlay(DONT_GO, stage, tier, { courier: hero }); await play.load(); }
 
 const driver = new Driver();
-driver.carry = outfit.held === 'longgun' ? 'long' : outfit.held ?? undefined;
+driver.carry = outfit.held === 'longgun' || outfit.held === 'smg' ? 'long' : outfit.held === 'vibro' ? 'blade' : outfit.held ?? undefined;
 driver.set((q.get('anim') as Scenario) ?? 'idle');
 const crowd = makeCrowd(scene, tier.endsWith('Phone') ? 'npcPhone' : 'npc');
 
@@ -79,6 +79,7 @@ const crowd = makeCrowd(scene, tier.endsWith('Phone') ? 'npcPhone' : 'npc');
 function sim(dt: number) {
   if (play) { play.step(dt); return; }
   driver.step(dt);
+  hero.neon.value = driver.flare;
   hero.update(dt, driver.st);
   crowd.update(dt);
   // the key light and its shadow follow the figure, as the game's will
@@ -395,6 +396,7 @@ if (job) {
     // a foe's (pass only=chop,aim.. and who=cleaver or shooter)
     ['foe', 'frontq', 10, 40, 0.5], ['chop', 'frontq', 10, 8, 0.02], ['chop', 'side', 10, 8, 0.02], ['aim', 'frontq', 10, 9, 0.02], ['aim', 'side', 10, 9, 0.02], ['club', 'frontq', 10, 8, 0.02],
     ['whistle', 'frontq', 10, 14, 0.02], ['haymaker', 'frontq', 10, 8, 0.02], ['backhand', 'frontq', 10, 8, 0.02], ['slam', 'frontq', 10, 14, 0.02], ['slam', 'side', 10, 14, 0.02],
+    ['sweep', 'frontq', 10, 8, 0.02], ['thrust', 'frontq', 10, 8, 0.02], ['thrust', 'side', 10, 8, 0.02], ['plunge', 'frontq', 10, 10, 0.02],
     ['stagger', 'frontq', 10, 4, 0.02], ['down', 'side', 10, 12, 0.5], ['dead', 'frontq', 10, 8, 0.45],
   ];
   try {

@@ -7,7 +7,7 @@
 // frame), `at(p)` is a surface's own (a lamp deep in a well still glows while the roofs are in sun).
 import * as THREE from 'three/webgpu';
 import {
-  abs, atan, cameraPosition, clamp, dot, exp, float, length, max, min, mix, normalWorldGeometry, positionWorld, pow, smoothstep, step,
+  abs, atan, attribute, cameraPosition, clamp, dot, exp, float, length, max, min, mix, normalWorldGeometry, positionWorld, pow, smoothstep, step,
   texture, uniform, uv, vec2, vec3, vec4,
   floor, fract,
 } from './tsl';
@@ -150,6 +150,8 @@ export class Day {
   private topMat: THREE.MeshBasicNodeMaterial;
   /** the same for cloth roofs, written below zero: what lies under one keeps half its sky */
   private topVeil: THREE.MeshBasicNodeMaterial;
+  private clothRT: THREE.RenderTarget;
+  private clothMat: THREE.MeshBasicNodeMaterial;
   // ---- cloth roofs in the far shadow: a picture of their own from the sun, since part of the sun comes through ----
   private veilRT: THREE.RenderTarget;
   private veilScene = new THREE.Scene();
@@ -174,19 +176,25 @@ export class Day {
     this.farMat.colorNode = vec4(d, d, d, 1);
     this.farMat.opacityNode = this.below(positionWorld);
     this.farMat.alphaTest = 0.5;
-    this.topRT = new THREE.RenderTarget(2048, 2048, { type: THREE.HalfFloatType, format: THREE.RedFormat, depthBuffer: true, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
+    // (red is the height; green is 1 where the highest thing is a cloth roof. Two numbers that each blend from one
+    // texel to the next: a height with its sign turned for cloth did not, and drew a wavy line round every cloth)
+    this.topRT = new THREE.RenderTarget(2048, 2048, { type: THREE.HalfFloatType, format: THREE.RGFormat, depthBuffer: true, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
     this.topRT.texture.name = 'top-height';
     this.airRT = new THREE.RenderTarget(1024, 1024, { depthBuffer: false, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
     this.airRT.texture.name = 'top-air';
     this.topCam.layers.set(FAR_LAYER);
     this.topMat = new THREE.MeshBasicNodeMaterial({ side: THREE.DoubleSide, fog: false });
     const hgt = clamp(positionWorld.y.sub(this.topBase).div(TOP_RANGE), 0, 1);
-    this.topMat.colorNode = vec4(hgt, hgt, hgt, 1);
+    this.topMat.colorNode = vec4(hgt, 0, 0, 1);
     this.topMat.opacityNode = this.below(positionWorld);
     this.topMat.alphaTest = 0.5;
     this.topVeil = new THREE.MeshBasicNodeMaterial({ side: THREE.DoubleSide, fog: false });
-    const signed = hgt.max(0.002).negate();
-    this.topVeil.colorNode = vec4(signed, signed, signed, 1);
+    this.topVeil.colorNode = vec4(hgt, 1, 0, 1);
+    // the cloth roofs' own colours from above: what a pool under them has in it
+    this.clothRT = new THREE.RenderTarget(1024, 1024, { depthBuffer: true, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
+    this.clothRT.texture.name = 'top-cloth';
+    this.clothMat = new THREE.MeshBasicNodeMaterial({ side: THREE.DoubleSide, fog: false });
+    this.clothMat.colorNode = vec4(attribute('aCol', 'vec4').rgb, 1);
     this.veilRT = new THREE.RenderTarget(size, size, { type: THREE.HalfFloatType, format: THREE.RedFormat, depthBuffer: true, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
     this.veilRT.texture.name = 'far-veil';
   }
@@ -198,10 +206,11 @@ export class Day {
    * or a deck (the lower the cover the darker), low on a wall where it meets a floor, and on paving beside walls.
    */
   openAt(p: N, n: N): N {
-    const at = this.topUV(p.x.add(n.x.mul(0.7)), p.z.add(n.z.mul(0.7)));
-    const top = texture(this.topRT.texture, at).level(0).r, above = abs(top).mul(TOP_RANGE).add(this.topBase).sub(p.y);
+    // (a wall is asked 1.3 m out from itself: past its own roof's edge, which shades it in the kit's own way)
+    const at = this.topUV(p.x.add(n.x.mul(1.3)), p.z.add(n.z.mul(1.3)));
+    const top = texture(this.topRT.texture, at).level(0), above = top.r.mul(TOP_RANGE).add(this.topBase).sub(p.y);
     // (under cloth half the sky is still there)
-    const cover = smoothstep(0.25, 0.8, above).mul(exp(max(above, 0).div(-7)).mul(0.42).add(0.36)).mul(mix(float(1), float(0.45), step(top, -0.001)));
+    const cover = smoothstep(0.25, 0.8, above).mul(exp(max(above, 0).div(-7)).mul(0.42).add(0.36)).mul(mix(float(1), float(0.45), top.g));
     const wall = clamp(float(1).sub(abs(n.y).mul(1.5)), 0, 1);
     const foot = wall.mul(float(1).sub(smoothstep(0.0, 1.1, above.negate()))).mul(step(above, 0.25)).mul(0.42);
     // (0.7 m before a wall half the ways round are the wall itself: what is left over says how narrow the lane is)
@@ -230,7 +239,9 @@ export class Day {
     const lit = fine ? mix(mix(tap(0, 0), tap(1, 0), f.x), mix(tap(0, 1), tap(1, 1), f.x), f.y) : one(c.xy);
     const inside = step(0.002, c.x).mul(step(c.x, 0.998)).mul(step(0.002, c.y)).mul(step(c.y, 0.998));
     // under a cloth roof part of the sun is still there
-    const veil = clamp(texture(this.veilRT.texture, c.xy).level(0).r.sub(c.z).mul(this.farRange.div(this.farBias.z)).add(1), 0, 1);
+    const oneV = (uv: N): N => clamp(texture(this.veilRT.texture, uv).level(0).r.sub(c.z).mul(this.farRange.div(this.farBias.z)).add(1), 0, 1);
+    const tapV = (i: number, j: number): N => oneV(at.add(vec2(i + 0.5, j + 0.5)).div(size));
+    const veil = fine ? mix(mix(tapV(0, 0), tapV(1, 0), f.x), mix(tapV(0, 1), tapV(1, 1), f.x), f.y) : oneV(at.add(0.5).div(size));
     return mix(float(1), lit.mul(mix(float(DAY.veil), float(1), veil)), inside.mul(this.farOn));
   }
 
@@ -255,6 +266,19 @@ export class Day {
     const face = clamp(n.y.mul(0.3).add(0.7), 0, 1);
     // (and a street under a deck has the light of its two open ends)
     return vec3(DAY.ground[0], DAY.ground[1], DAY.ground[2]).mul(DAY.streetPower).mul(face).mul(over.mul(0.68).add(0.32)).mul(this.at(p));
+  }
+  /**
+   * TSL: the cloth roof that a ray from `p` going up along `d` meets, as its colour and (in a) how much of the ray
+   * meets cloth at all. The cloths hang some 8 m over a road: the ray is taken to that height, then to the height
+   * the picture from above has there.
+   */
+  clothOver(p: N, d: N): N {
+    const run = d.xz.div(max(d.y, 0.14));
+    const first = texture(this.topRT.texture, this.topUV(p.x.add(run.x.mul(8)), p.z.add(run.y.mul(8)))).level(0);
+    const up = clamp(first.r.mul(TOP_RANGE).add(this.topBase).sub(p.y), 3, 16);
+    const hit = this.topUV(p.x.add(run.x.mul(up)), p.z.add(run.y.mul(up)));
+    const c = texture(this.clothRT.texture, hit).level(0);
+    return vec4(c.rgb.div(max(c.a, 0.05)), c.a.mul(this.topOn));
   }
   /** TSL: the sun through something thin (cloth, a leaf, paper) seen from its shaded side */
   throughAt(p: N, n: N): N {
@@ -413,6 +437,12 @@ export class Day {
     r.render(this.veilScene, cam);
     r.autoClear = auto;
     for (const m of this.twins.values()) m.material = this.farMat;
+    // (and their colours, on a clear ground)
+    for (const m of this.veilTwins.values()) m.material = this.clothMat;
+    r.setClearColor(0x000000, 0);
+    r.setRenderTarget(this.clothRT);
+    r.render(this.veilScene, cam);
+    r.setClearColor(0x000000, 1);
     for (const m of this.veilTwins.values()) m.material = this.farMat;
     // the sky over open ground: eight ways round, four reaches, the steepest thing in each way
     if (!this.airQuad) {

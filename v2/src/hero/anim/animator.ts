@@ -76,6 +76,8 @@ export class Animator {
 
   /** 0 upright .. 1 bent with age. */
   stoop = 0;
+  /** How much further from the body the arms hang at rest, radians: for somebody whose coat's skirt is wider than her shoulders. */
+  armOut = 0;
   constructor(readonly rig: Rig, grips: Record<string, { q: Quaternion; pos?: Vector3 }>, seed = 1, lidClose = 0.8) {
     this.S = new Solver(rig, grips);
     this.r = rng(seed * 31 + 7);
@@ -173,7 +175,7 @@ export class Animator {
     const bend = lerp(0.26, 1.42, run * amp) + sprint * 0.1, tw = lerp(0.35, 0.55, run);
     // standing, the elbows hang in by the ribs and the two arms are not a pair
     const hang = this.stoop * 0.3; // a bent back: the arms still hang by their weight
-    const out = lerp(0.045, 0.11, amp) + 0.07 * run + idle * 0.012 * breath;
+    const out = lerp(0.045, 0.11, amp) + 0.07 * run + idle * 0.012 * breath + this.armOut * (1 - 0.6 * amp);
     S.arm(p, 'L', hang + bias - aA * ph + idle * (0.07 - 0.03 * sh), out + idle * 0.02 * sh, bend + idle * 0.12 + 0.22 * amp * Math.max(0, -ph), tw + idle * 0.25);
     S.arm(p, 'R', hang + bias + aA * ph + idle * (0.01 + 0.03 * sh), out - idle * 0.02 * sh, bend + 0.22 * amp * Math.max(0, ph), tw + idle * 0.15);
     p.handL.curl = p.handR.curl = lerp(0.42, 0.72, run * amp) - sprint * 0.45; p.handL.thumb = p.handR.thumb = 0.4;
@@ -221,6 +223,17 @@ export class Animator {
       p.handR.lerp(this.tmp.handR, this.wCarry);
       // the free hand comes up as a guard
       if (up > 0.01) { S.arm(this.tmp, 'L', 0.55 + 0.2 * aA * ph, 0.2, 1.5, 0.5); this.tmp.handL.curl = 0.75; p.handL.lerp(this.tmp.handL, up * this.wCarry * (1 - 0.6 * back)); }
+    } else if (carry === 'blade' && this.wCarry > 0.01) {
+      // a long knife: point down by the leg when there is nothing to do; across the body for a fight, its point at the height of
+      // your eyes and the open hand out beside it (clips.ts, GUARD: the blows begin here)
+      S.trunk(p);
+      const up = this.wArmed, back = Math.max(run * amp, this.wAir);
+      S.grip(this.tmp.copy(p), 'R', S.fromChest(lerp(-0.27, -0.14, up), lerp(-0.44, -0.2, up) - 0.08 * back * up + 0.02 * aA * ph, lerp(0.04, 0.32, up) - 0.22 * back * up + 0.1 * aA * ph * (1 - up), _hp),
+        S.dirFromChest(_blade.set(lerp(-0.04, 0.42, up) - 0.3 * back * up, lerp(-0.8, 0.62, up), lerp(0.6, 0.66, up) - 0.4 * back * up).normalize()), S.dirFromChest(_edge.set(0.3 * up, lerp(-0.6, -0.6, up), lerp(-0.8, 0.74, up)).normalize()));
+      this.tmp.handR.pole.copy(S.dirFromChest(_v.set(-0.6, -0.5, -0.6)));
+      this.tmp.handR.curl = 1; this.tmp.handR.thumb = 0.9;
+      p.handR.lerp(this.tmp.handR, this.wCarry);
+      if (up > 0.01) { S.arm(this.tmp, 'L', 0.4 + 0.12 * aA * ph, 0.34, 1.25, 0.3); this.tmp.handL.curl = 0.2; p.handL.lerp(this.tmp.handL, up * this.wCarry * (1 - 0.6 * back)); }
     } else if (carry === 'fists') {
       // nothing in the hands: both fists up before the chest when there is a fight, the left one leading; they drop as he runs
       if (this.wArmed > 0.01) {

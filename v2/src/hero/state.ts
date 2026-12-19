@@ -47,8 +47,11 @@ export type HeroActionName = 'slash1' | 'slash2' | 'slash3' | 'hookFire' | 'hook
    * 0 to 1 over the whole of it. whistle: two fingers to the mouth, the other arm thrown up to call somebody over.
    * haymaker: the right fist from far behind, round and across. backhand: the same fist back the other way, flat, at the
    * height of a head. slam: the right fist held high, then into the ground on one knee.
+   * sweep: a long knife drawn back flat past the right shoulder, then across at the height of a chest. thrust: the knife
+   * back at the hip, its point at you, then the whole body behind it. plunge: the knife in both hands over the head, then
+   * down into a deep crouch (he is coming down from above).
    */
-  | 'chop' | 'aim' | 'club' | 'shove' | 'stagger' | 'whistle' | 'haymaker' | 'backhand' | 'slam';
+  | 'chop' | 'aim' | 'club' | 'shove' | 'stagger' | 'whistle' | 'haymaker' | 'backhand' | 'slam' | 'sweep' | 'thrust' | 'plunge';
 
 export interface HeroState {
   /** The feet, in the world. */
@@ -75,7 +78,7 @@ export interface HeroState {
    * fists up before the chest when `armed`. Omit for what the body was made holding (its outfit's `held`), or for the
    * Courier's sword.
    */
-  carry?: 'chopper' | 'long' | 'kettle' | 'paddle' | 'fists';
+  carry?: 'chopper' | 'long' | 'kettle' | 'paddle' | 'fists' | 'blade';
   /** With mode 'down': seconds since it fell; `up`, the second at which it starts to get up again (omit: it stays down). */
   down?: { t: number; up?: number } | null;
   /** Wind at the body, world metres a second. */

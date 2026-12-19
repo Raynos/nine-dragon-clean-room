@@ -12,6 +12,10 @@ import { S } from './geo';
 import type { LampField } from './lamps';
 import type { LookTier } from './tier';
 import { DAY, type Day } from './day';
+import { M } from '../metrics';
+
+/** a bay's width in its own units (modules.ts BAY_W) */
+const BAY = 3.2;
 
 type N = any;
 
@@ -54,7 +58,8 @@ const RUST_DARK = vec3(0.09, 0.035, 0.018), RUST_LIGHT = vec3(0.24, 0.1, 0.04);
 export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   const mat = new THREE.MeshStandardNodeMaterial();
   const aCol = attribute('aCol', 'vec4'), aFace = attribute('aFace', 'vec4');
-  const seed = attribute('aSeed', 'float'), tint = attribute('aTint', 'vec3');
+  // (the whole part of a bay's seed says what hangs over its wall: kit.ts AddOpts.shade)
+  const seedAll = attribute('aSeed', 'float'), over = floor(seedAll.mul(0.5).add(0.001)), seed = seedAll.sub(over.mul(2)), tint = attribute('aTint', 'vec3');
   const sid = floor(aCol.a.add(0.02));
   const tintable = step(0.25, fract(aCol.a.add(0.02)));
   const is = (id: number) => step(abs(sid.sub(id)), 0.25);
@@ -194,6 +199,84 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   const lum = dot(alb, vec3(0.3, 0.55, 0.15));
   alb = mix(alb, mix(vec3(lum), alb, 1.3).max(0).mul(lift.add(1)).min(0.9), dayP);
 
+  // ---- by day a great blank wall is not left blank ----
+  // A plain upright face of concrete or plaster more than 5 m each way is somebody's wall: it has a painted dado and
+  // its storeys' courses; a tall one has windows, or a mural of the sun over hills and water; bills are pasted on it
+  // at head height, a rain pipe runs down it, green hangs over its top. Which of these, a face at a time, from where
+  // its plane lies. All of it is paint: no triangle, no draw. Far off it settles to its mean.
+  const big = wall.mul(any(S.concrete, S.plaster)).mul(float(1).sub(tintable)).mul(step(4.6, fh)).mul(step(5, fw)).mul(dayP);
+  const key = hash(abs(floor(dot(P, Ng).mul(2).add(0.25))).add(floor(fw.mul(3.1)).mul(7)).add(floor(fh.mul(1.7)).mul(131)));
+  const k2 = fract(key.mul(57.3)), k3 = fract(key.mul(113.1)), k4 = fract(key.mul(7.71)), k5 = fract(key.mul(31.7));
+  const seenW = float(1).sub(smoothstep(0.12, 0.45, fwidth(fu).add(fwidth(fv))));
+  let dec: N = alb, glassW: N = float(0);
+  // storeys' courses and the dado with its line
+  const courseW = float(1).sub(smoothstep(0.0, 0.04, abs(fract(fv.div(3.5).add(0.5)).sub(0.5)).mul(3.5))).mul(step(1.5, fv)).mul(seenW);
+  dec = dec.mul(float(1).sub(courseW.mul(0.35)));
+  const dadoCol = mix(mix(vec3(0.27, 0.07, 0.05), vec3(0.06, 0.19, 0.15), step(0.4, k2)), vec3(0.13, 0.16, 0.21), step(0.75, k2)).mul(nB.r.mul(0.3).add(0.85));
+  dec = mix(dec, dadoCol, step(fv, 1.1));
+  dec = mix(dec, vec3(0.6, 0.54, 0.4), step(abs(fv.sub(1.14)), 0.035).mul(seenW));
+  // windows: a grid of flats above the ground storey
+  const gx = fu.sub(fract(fw.div(3.2)).mul(1.6)).div(3.2), gy = fv.div(3.5), wx = fract(gx), wy = fract(gy), cxw = floor(gx), cyw = floor(gy);
+  const whash = hash(cxw.mul(17.3).add(cyw.mul(131.7)).add(key.mul(977))), wh2 = fract(whash.mul(43.7));
+  const flats = step(key, 0.56).mul(step(7.4, fh)).mul(step(1, cyw)).mul(step(cyw.add(1.12), fh.div(3.5))).mul(step(0, gx)).mul(step(gx, floor(fw.div(3.2)))).mul(step(0.16, whash));
+  const inWin = step(0.24, wx).mul(step(wx, 0.76)).mul(step(0.3, wy)).mul(step(wy, 0.74));
+  const inFrame = step(0.21, wx).mul(step(wx, 0.79)).mul(step(0.27, wy)).mul(step(wy, 0.77));
+  const bar = step(abs(wx.sub(0.5)), 0.012).add(step(abs(wy.sub(0.6)), 0.012)).min(1);
+  const shut = step(0.84, wh2), blind = step(wy, 0.74).mul(step(float(0.74).sub(fract(wh2.mul(9.1)).mul(0.24)), wy));
+  const shutCol = mix(vec3(0.07, 0.3, 0.27), vec3(0.42, 0.1, 0.07), step(0.5, k3)).mul(sin(wy.mul(180)).mul(0.12).add(0.88));
+  const paneCol = mix(mix(vec3(0.02, 0.03, 0.04), vec3(0.5, 0.46, 0.36), blind.mul(0.8)), shutCol, shut);
+  let winCol: N = mix(vec3(0.52, 0.5, 0.44), mix(paneCol, vec3(0.5, 0.48, 0.42), bar.mul(float(1).sub(shut))), inWin);
+  const sill = step(0.225, wy).mul(step(wy, 0.27)).mul(step(0.19, wx)).mul(step(wx, 0.81));
+  const meanW = mix(dec, vec3(0.1, 0.11, 0.12), 0.22);
+  dec = mix(dec, mix(meanW, mix(mix(dec, dec.mul(0.55), sill), winCol, inFrame), seenW), flats);
+  glassW = flats.mul(inWin).mul(float(1).sub(shut)).mul(float(1).sub(blind)).mul(seenW);
+  // or a mural: the sun over hills and water, in the city's own colours, inside a gilt line
+  const mTop = min(fh.sub(0.5), 6.6), mH = mTop.sub(1.5), mu = fu.sub(fw.mul(0.5)), mv = fv.sub(1.5);
+  const inMural = step(0.56, key).mul(step(key, 0.76)).mul(step(8, fw)).mul(step(0.8, fu)).mul(step(fu, fw.sub(0.8))).mul(step(0, mv)).mul(step(mv, mH));
+  const sunAt = vec2(mu.add(fw.mul(0.16)), mv.sub(mH.mul(0.64))), sunR = mH.mul(0.24);
+  const disc = step(dot(sunAt, sunAt), sunR.mul(sunR)), ring = step(dot(sunAt, sunAt), sunR.mul(sunR).mul(1.7)).mul(float(1).sub(step(dot(sunAt, sunAt), sunR.mul(sunR).mul(1.35))));
+  const hills = step(mv, mH.mul(0.56).sub(abs(fract(mu.div(7).add(0.3)).sub(0.5)).mul(mH.mul(0.9))));
+  const hills2 = step(mv, mH.mul(0.44).sub(abs(fract(mu.div(4.6).add(0.7)).sub(0.5)).mul(mH.mul(0.7))));
+  const sea = step(mv, mH.mul(0.2).add(sin(mu.mul(2.1)).mul(0.13))), sea2 = step(mv, mH.mul(0.11).add(sin(mu.mul(3.0).add(1.3)).mul(0.1)));
+  let mural: N = vec3(0.62, 0.53, 0.36);
+  mural = mix(mural, vec3(0.62, 0.42, 0.1), ring);
+  mural = mix(mural, vec3(0.55, 0.08, 0.05), disc);
+  mural = mix(mural, vec3(0.2, 0.4, 0.3), hills);
+  mural = mix(mural, vec3(0.1, 0.27, 0.22), hills2);
+  mural = mix(mural, vec3(0.08, 0.3, 0.34), sea);
+  mural = mix(mural, vec3(0.05, 0.16, 0.24), sea2);
+  const mEdge = min(min(mv, mH.sub(mv)), min(fu.sub(0.8), fw.sub(0.8).sub(fu)));
+  mural = mix(mural, vec3(0.6, 0.42, 0.12), step(mEdge, 0.07)).mul(nB.r.mul(0.24).add(0.86));
+  dec = mix(dec, mural, inMural);
+  // bills at head height, in runs
+  const px = fu.div(0.62), pcl = floor(px), pa = fract(px), ph = hash(pcl.mul(3.7).add(key.mul(311))), ph2 = fract(ph.mul(23.3));
+  const run = step(0.5, hash(floor(px.div(5)).add(key.mul(71)))).mul(step(0.3, k4));
+  const billV = fv.sub(1.34).sub(ph2.mul(0.16)).div(0.78);
+  const bill = step(0.08, pa).mul(step(pa, 0.92)).mul(step(0, billV)).mul(step(billV, 1)).mul(step(0.4, ph)).mul(run).mul(float(1).sub(inMural)).mul(seenW);
+  const paper = mix(mix(vec3(0.6, 0.55, 0.42), vec3(0.62, 0.48, 0.12), step(0.6, ph2)), mix(vec3(0.5, 0.1, 0.07), vec3(0.3, 0.42, 0.5), step(0.5, ph)), step(0.8, ph2));
+  dec = mix(dec, mix(paper, paper.mul(0.25), step(0.78, billV).add(step(abs(billV.sub(0.4)), 0.03)).add(step(abs(billV.sub(0.26)), 0.02)).min(1)), bill);
+  // a rain pipe, round in the light, with its brackets
+  const pipeX = fw.mul(k2.mul(0.7).add(0.15)), pd = abs(fu.sub(pipeX));
+  const pipe = step(pd, 0.07).mul(step(0.5, k5)).mul(float(1).sub(inMural)).mul(seenW);
+  const strap = step(pd, 0.11).mul(step(fract(fv.div(1.9)), 0.035)).mul(step(0.5, k5)).mul(float(1).sub(inMural)).mul(seenW);
+  dec = mix(dec, vec3(0.1, 0.14, 0.13).mul(float(1.25).sub(pd.div(0.07).mul(pd.div(0.07)).mul(0.9))), pipe);
+  dec = mix(dec, vec3(0.07, 0.08, 0.08), strap);
+  dec = mix(dec, dec.mul(0.6), step(pd.sub(0.1), 0.06).mul(step(0.07, pd)).mul(step(0.5, k5)).mul(float(1).sub(inMural)).mul(seenW).mul(step(pipeX, fu)));
+  // green hanging over the top, in falls of its own length
+  const fallN = texture(ctx.noise, vec2(fu.mul(0.045).add(key.mul(5.1)), key.mul(3.3))).g;
+  const fall = smoothstep(0.42, 0.78, fallN).mul(min(fh.mul(0.55), 5.5)).add(nC.g.sub(0.5).mul(0.7)).add(nB.b.sub(0.5).mul(0.5));
+  const vineOn = step(0.5, k3).mul(step(fromTop, fall)).mul(step(0.02, fall));
+  const leafCol = mix(vec3(0.04, 0.12, 0.03), vec3(0.12, 0.27, 0.05), smoothstep(0.3, 0.7, nC.r)).mul(nB.g.mul(0.5).add(0.75));
+  dec = mix(dec, leafCol, vineOn);
+  alb = mix(alb, dec, big);
+  // and the underside of a broad deck is grey concrete in coffers between beams 4 m apart, with a run of pipes
+  const soffit = step(Ng.y, -0.5).mul(any(S.concrete, S.plaster, S.stone)).mul(float(1).sub(tintable)).mul(step(1.4, min(fw, fh))).mul(step(5, max(fw, fh))).mul(dayP);
+  const bu = abs(fract(fu.div(4)).sub(0.5)), bv = abs(fract(fv.div(4)).sub(0.5));
+  const beamS = max(step(0.44, bu), step(0.44, bv)), lipS = max(step(0.4, bu), step(0.4, bv)).mul(float(1).sub(beamS));
+  const runS = fract(mix(fu, fv, step(fw, fh)).div(9)), pipeS = max(step(abs(runS.sub(0.3)), 0.012), step(abs(runS.sub(0.36)), 0.02)).mul(seenW);
+  const grey = dot(alb, vec3(0.3, 0.5, 0.2));
+  alb = mix(alb, mix(mix(alb, vec3(grey), 0.6).mul(beamS.mul(0.3).add(0.62)).mul(float(1).sub(lipS.mul(0.4))), vec3(0.22, 0.1, 0.05), pipeS), soffit);
+
   const roughDry: N = is(S.concrete).mul(0.88)
     .add(is(S.plaster).mul(r1)).add(is(S.tile).mul(r2)).add(is(S.paintedMetal).mul(r3)).add(is(S.bareMetal).mul(r4))
     .add(is(S.timber).mul(0.75)).add(is(S.cloth).mul(0.6)).add(is(S.stone).mul(0.6)).add(is(S.roofTile).mul(0.3))
@@ -210,16 +293,32 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   // them, dark where damp, and the sky sharp in the water (a sloping road and a stair's treads as well)
   const paved = flatUp.mul(any(S.concrete, S.stone)).mul(dayP).mul(ctx.wet);
   const lowP = nA.g.mul(0.62).add(nB.r.mul(0.3)).add(nA.r.mul(0.2));
-  const dipP = smoothstep(0.47, 0.6, lowP).mul(paved), dampP = smoothstep(0.2, 0.46, lowP).mul(0.3).add(0.7).mul(paved);
+  const dipP = smoothstep(0.43, 0.66, lowP).mul(paved), dampP = smoothstep(0.2, 0.46, lowP).mul(0.3).add(0.7).mul(paved);
   const albWet = alb.mul(mix(float(1), float(0.6), wetAmt.mul(porous))).mul(mix(float(1), float(0.62), dampP)).mul(mix(float(1), float(0.82), dipP));
   // (leaves hold the rain in beads: a wet tree is not a glazed one)
   const roughWet = mix(roughDry, min(roughDry, nC.r.mul(0.14).add(0.16)), wetAmt.mul(0.85).mul(float(1).sub(is(S.foliage).mul(0.85))));
-  const rough = mix(mix(roughWet, mix(float(0.36), float(0.12), dampP).add(nC.a.mul(0.06)), paved), float(0.03), dipP);
+  const rough = mix(mix(mix(roughWet, mix(float(0.36), float(0.12), dampP).add(nC.a.mul(0.06)), paved), float(0.03), dipP), float(0.1), glassW.mul(big));
 
+  // a bay's wall under what hangs over it: in its shadow as far down as the sun's height and the wall's turn to the
+  // sun say, and short of sky close under it. Every storey has the line of shade under its slab's edge as well.
+  const panel = wall.mul(step(abs(fh.sub(M.storeyHeight)), 0.02)).mul(step(abs(fw.sub(BAY)), 0.02)).mul(dayP);
+  const o1 = step(abs(over.sub(1)), 0.25), o2 = step(abs(over.sub(2)), 0.25), o3 = step(abs(over.sub(3)), 0.25);
+  const reach = o1.mul(1.05).add(o2.mul(1.3)).add(o3.mul(0.5));
+  const drop = mix(fromTop, float(2.5).sub(fv), o2);
+  const limit = reach.mul(ctx.day.sunDir.y).div(max(dot(Ng, ctx.day.sunDir), 0.04));
+  const under = o2.mul(step(fv, 3.05)).mul(step(abs(fu.sub(BAY / 2)), 1.3)).add(o1).add(o3).min(1).mul(panel);
+  const overLit = mix(float(1), smoothstep(limit.sub(0.07), limit.add(0.07), drop), under);
+  const overOcc = float(1).sub(under.mul(exp(max(drop, 0).div(-0.7))).mul(0.42)).mul(float(1).sub(panel.mul(exp(fromTop.div(-0.12))).mul(0.2)));
+  // (and all its light is less there, the sun's or not: under a balcony is the deepest shade a wall has)
+  const overAll = float(1).sub(under.mul(exp(max(drop, 0).div(-1.1))).mul(0.5)).mul(float(1).sub(panel.mul(exp(fromTop.div(-0.1))).mul(0.3)));
   // how much sky it sees (day.ts openAt): the sky's fill and the room's reflection by all of it, the sun by a part
-  const open = ctx.day.openAt(P, Ng);
-  mat.colorNode = albWet.mul(open.mul(0.3).add(0.7));
-  (mat as N).aoNode = open;
+  const open = ctx.day.openAt(P, Ng).mul(overOcc);
+  mat.colorNode = albWet.mul(open.mul(0.3).add(0.7)).mul(overAll);
+  // (a pool has the sky by its own term below: the room's pale picture is kept out of it)
+  // (and at a low angle that picture is the pale of the horizon, which a street's own walls hide: a wet road seen
+  // far off is dark stone with the sky in its water, never a pale sheet)
+  const lowP2 = float(1).sub(normalize(cameraPosition.sub(P)).y.clamp(0, 1)).pow(3);
+  (mat as N).aoNode = open.mul(float(1).sub(dipP.mul(0.7))).mul(float(1).sub(paved.mul(lowP2).mul(0.72)));
   mat.roughnessNode = clamp(rough, 0.05, 1);
   mat.metalnessNode = metal;
   if (ctx.tier.bump) mat.normalNode = bumpNormal(height);
@@ -235,12 +334,17 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   const skyL = ctx.lamps.skyLight(P, Ng).mul(ctx.lamps.openAt(P.add(Ng.mul(ctx.lamps.cell * 0.75))));
   // by day the sun and the sky do the work: the lamps fade to a trace, and corners take less of the sky
   const thin = any(S.cloth, S.foliage, S.paper);
-  const dayFill = ctx.day.bounceAt(P, Ng).mul(open.mul(0.6).add(0.4)).add(ctx.day.throughAt(P, Ng).mul(thin));
+  const dayFill = ctx.day.bounceAt(P, Ng).mul(open.mul(0.6).add(0.4)).mul(overAll).add(ctx.day.throughAt(P, Ng).mul(thin));
   // the sky in the standing water of a paved floor, which has no mirror of its own: the half of it the room's picture leaves out
-  const Rv = V.negate().add(vec3(0, 2, 0).mul(V.y.max(0))), Fp = float(1).sub(V.y.clamp(0, 1)).pow(4).mul(0.92).add(0.08);
-  const pool = mix(vec3(DAY.horizon[0], DAY.horizon[1], DAY.horizon[2]), vec3(DAY.zenith[0], DAY.zenith[1], DAY.zenith[2]), normalize(Rv).y.clamp(0, 1).pow(0.6)).mul(Fp).mul(dipP.add(dampP.mul(0.18))).mul(open).mul(1.1);
+  // It is the sky over the road, deep and blue and never the pale of the horizon, or the cloth roofs' own colours
+  // where one hangs in the way; less of it than a mirror's at a low angle, and broken by the stone's joints.
+  const Rv = normalize(V.negate().add(vec3(0, 2, 0).mul(V.y.max(0)))), Fp = float(1).sub(V.y.clamp(0, 1)).pow(4).mul(0.6).add(0.06);
+  const cloth = ctx.day.clothOver(P, Rv);
+  const skyP = mix(vec3(0.13, 0.27, 0.6), vec3(DAY.zenith[0], DAY.zenith[1], DAY.zenith[2]), Rv.y.clamp(0, 1).pow(0.6));
+  const inStone = is(S.stone), slabP = mix(float(1), shs.mul(0.5).add(0.5), inStone).mul(float(1).sub(joint.mul(inStone).mul(0.9)));
+  const pool = mix(skyP, cloth.rgb.mul(1.5), cloth.a).mul(Fp).mul(dipP.add(dampP.mul(0.12))).mul(slabP).mul(open);
   mat.emissiveNode = albWet.mul(fill.mul(ctx.day.lamps(P)).add(skyL.mul(float(1).sub(dayP))).add(dayFill)).add(self.mul(mix(float(1), float(0.12), dayP))).add(pool);
-  (mat as N).receivedShadowNode = ctx.day.received;
+  (mat as N).receivedShadowNode = (shadow: N): N => ctx.day.received(shadow).mul(overLit);
   return mat;
 }
 
