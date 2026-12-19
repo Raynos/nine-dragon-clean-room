@@ -8,11 +8,7 @@ import type { Foe } from '../foes/foe';
 import type { Passer } from '../town/game';
 import type { Game } from './game';
 import { drawn, type Car, type Rides } from '../core/rides';
-import type { SfxId } from '../audio/types';
-import type { Anchor } from '../core/hook';
 import type { Job } from '../town/jobs';
-import { CartRun, type Runaway } from './cart-run';
-import { LionRun, type LionDance } from './lion-run';
 import { RoofRun, type RoofChase } from './roof-run';
 
 type At = readonly [number, number, number];
@@ -52,9 +48,7 @@ export interface Duel {
 }
 /** somebody who remembers: they stand there with it and call across to the hero, once */
 export interface Greet { kind: 'greet'; id: string; quest: string; step: string; from: At; near: number; /** only if all of this has been */ if: readonly string[]; says: LineRef }
-export type Moment = Chase | Duel | RoofChase | Greet | Runaway | LionDance;
-/** something is heard, from there */
-export type Cue = readonly [SfxId | 'drum' | 'cart', Vec];
+export type Moment = Chase | Duel | RoofChase | Greet;
 
 export const MOMENTS: readonly Moment[] = [
   {
@@ -81,19 +75,6 @@ export const MOMENTS: readonly Moment[] = [
     kind: 'roof', id: 'parcel-train', quest: 'the-nineteenth-step', step: 'Take the train to Eighteen Steps', from: [-146, 274, 30], near: 16,
     stop: 'West Market', to: 'Eighteen Steps', perch: [-144.2, 281.2, 7.6], porter: [-145.4, 274, 24], off: [-40, 270.3, 234.4], home: [-30, 265, 238.6],
     says: 'porter.magpie', nudge: 'porter.hook', thanks: 'porter.thanks', all: { caught: ['parcel-road', 'parcel-roofs', 'parcel-train'].map((id) => `caught:${id}`), thanks: 'porter.all' }, coins: 40,
-  },
-  {
-    // "208. Two beds, one stove": down Chalk Street ahead of whoever has read it
-    kind: 'cart', id: 'runaway-stove', quest: 'weighing-the-kitchen', step: 'Follow the chalk numbers down the street', from: [-113, 194, 56.6], near: 4.8,
-    way: [[-110, 194, 66.5], [-110.6, 194, 56], [-112, 187, 42], [-113, 187, 33], [-110, 187, 19.6]], room: [-1.6, 4.6],
-    wheel: [[-110, 187, 19.4], [-112.6, 187, 16.4], [-113, 187, 4], [-112.4, 187, -6]], home: [-119, 187, -20],
-    says: 'porter.stove', thanks: 'porter.stove-held', gone: 'porter.stove-gone', coins: 30,
-  },
-  {
-    // between the station and the tea stall, under the rail the line is hung from
-    kind: 'lion', id: 'lion-cabbage', quest: 'everyone-looks-up', step: 'Say hello to Auntie Seven', also: ['Take the train home to the square', 'Hang the line over the rim'],
-    from: [47, 262, -29.4], near: 17, ring: 4.4, watchers: 13, pole: [47, 262, -23.4], high: 5.6, ends: 'lift-sticks', up: [56.5, 273, -62.8],
-    says: 'onlooker.reach', after: 'onlooker.helped', coins: 30,
   },
   {
     // beside the way to Auntie Seven, on the last day
@@ -310,7 +291,8 @@ class DuelRun {
       this.state = 'dare'; this.t = 0; this.said = true;
       g.log.raise(wasOn(m.id)); g.bark(m.dares, true);
       tall.sparWith(null);
-      if (!other.awake) other.leave(this.spot(1.5));
+      // (behind the people, where no sweep of a blade finds him)
+      if (!other.awake) { const e = this.spot(1.5), k = (this.wide + BACK + 2.5) / (flat(e, at) || 1); other.leave(g.nav.nearest({ x: at.x + (e.x - at.x) * k, y: at.y, z: at.z + (e.z - at.z) * k }, 2) ?? e); }
       this.wide += BACK;
     } else if (this.state === 'dare' && (this.t > DARE || tall.awake)) { this.state = 'fight'; tall.wake(); }
     else if (this.state === 'fight') {
@@ -347,7 +329,7 @@ class GreetRun {
   }
 }
 
-type Run = ChaseRun | DuelRun | RoofRun | GreetRun | CartRun | LionRun;
+type Run = ChaseRun | DuelRun | RoofRun | GreetRun;
 export class Moments {
   /** what goes on, or waits for the hero to come: near one another, there may be two */
   readonly runs: Run[] = [];
@@ -357,10 +339,6 @@ export class Moments {
   /** the chase there is, if there is one */
   get now(): ChaseRun | null { return this.runs.find((r): r is ChaseRun => r.m.kind === 'chase') ?? null; }
   get duel(): DuelRun | null { return this.runs.find((r): r is DuelRun => r.m.kind === 'duel') ?? null; }
-  get cart(): CartRun | null { return this.runs.find((r): r is CartRun => r.m.kind === 'cart') ?? null; }
-  get lion(): LionRun | null { return this.runs.find((r): r is LionRun => r.m.kind === 'lion') ?? null; }
-  /** what the hook may take hold of in them */
-  holds(): Anchor[] { return this.runs.flatMap((r) => ('hold' in r && r.hold()) || []); }
   /** who is in them, for whoever draws them */
   get cast(): readonly Actor[] { return this.runs.flatMap((r) => r.cast); }
   /** ... and of them those the street draws (town/game.ts) */
@@ -390,12 +368,12 @@ export class Moments {
     }
     if (g.fight.fighting || g.framed || g.box) return;
     const m = MOMENTS.find((x) => !runs.some((r) => r.m === x) && this.due(x));
-    if (m) runs.push(m.kind === 'chase' ? new ChaseRun(m, g) : m.kind === 'duel' ? new DuelRun(m, g) : m.kind === 'greet' ? new GreetRun(m, g) : m.kind === 'cart' ? new CartRun(m, g) : m.kind === 'lion' ? new LionRun(m, g) : new RoofRun(m, g, this.rides));
+    if (m) runs.push(m.kind === 'chase' ? new ChaseRun(m, g) : m.kind === 'duel' ? new DuelRun(m, g) : m.kind === 'greet' ? new GreetRun(m, g) : new RoofRun(m, g, this.rides));
   }
   /** its step is on, it has not been, and the hero is not far */
   private due(m: Moment): boolean {
     const { g } = this, t = g.log.tracked();
     if (m.kind === 'greet' && !m.if.every((f) => g.log.flag(f))) return false;
-    return t?.quest.id === m.quest && (t.step.text === m.step || (m.kind === 'lion' && m.also.includes(t.step.text))) && !g.log.flag(wasOn(m.id)) && flat(g.fight.hero.pos, v(m.from)) < THERE;
+    return t?.quest.id === m.quest && t.step.text === m.step && !g.log.flag(wasOn(m.id)) && flat(g.fight.hero.pos, v(m.from)) < THERE;
   }
 }

@@ -1,0 +1,29 @@
+// What a blow does to the picture: the world holds (Fight.freeze), the lens is knocked the way the blade went, the picture
+// closes in, and time drags for a moment when something has been won. One place for it, so the arena and the city feel alike.
+import type { SpringCamera } from '../actors/camera';
+import { RULES } from './data';
+import type { Fight } from './fight';
+
+export function feel(fight: Fight, cam: SpringCamera): void {
+  /** along the blow: to the side it turns the lens, away from it that is a nod */
+  const knock = (dx: number, dz: number, by: number): void => { const c = Math.cos(cam.yaw), s = Math.sin(cam.yaw); cam.kick(-(c * dx - s * dz) * by, (-s * dx - c * dz) * by * 0.6); };
+  fight.on((e) => {
+    switch (e.type) {
+      case 'hit': {
+        const { hit: h } = e, bow = h.weapon === 'crossbow', k = h.blocked ? 0.35 : h.heavy ? 1.7 : h.crit || h.killed ? 1.3 : 1;
+        cam.shake((bow ? 0.08 : 0.15) * k);
+        if (!bow) knock(h.dx, h.dz, 0.011 * k);
+        if (h.heavy && !h.blocked && !bow) cam.punch(-2.4);
+        // the last of them
+        if (h.killed && !bow && !fight.foes.some((f) => f !== h.foe && f.alive && f.awake)) fight.slow(...RULES.slow.last);
+        break;
+      }
+      case 'hurt': cam.shake(e.tell.attack.heavy ? 0.6 : 0.34); cam.punch(e.tell.attack.heavy ? -3 : -1.2); break;
+      case 'parry': cam.shake(0.3); if (e.near) { cam.punch(3); fight.slow(...RULES.slow.parry); } break;
+      case 'broken': cam.shake(0.3); cam.punch(-2); if (e.foe.rank !== 'common') fight.slow(...RULES.slow.broken); break;
+      case 'finish': cam.shake(0.75); cam.punch(-6); fight.slow(...RULES.slow.finish); break;
+      case 'drop_strike': cam.shake(0.6); cam.punch(-4); break;
+      case 'fire': cam.shake(e.charged ? 0.25 : 0.08); cam.turn(0, e.charged ? -0.03 : -0.006); break;
+    }
+  });
+}

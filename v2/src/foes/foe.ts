@@ -13,7 +13,8 @@ import { BODY_C, M } from '../metrics';
 import { afar, FOES, KINDS, type Attack, type Kind, type KindId } from './data';
 import { pathLength, type Nav, type Way } from './nav';
 
-export type FoeState = 'perch' | 'idle' | 'fight' | 'attack' | 'stagger' | 'down' | 'air' | 'home' | 'fallen' | 'dead';
+export type Rank = 'common' | 'rare' | 'elite' | 'boss';
+export type FoeState = 'perch' | 'idle' | 'fight' | 'attack' | 'stagger' | 'broken' | 'down' | 'air' | 'home' | 'fallen' | 'dead';
 export interface Blow {
   amount: number; poise: number; knock: number; heavy: boolean;
   /** unit, level: from the hero to the foe */
@@ -22,6 +23,8 @@ export interface Blow {
   drop?: boolean;
   /** from the crossbow */
   bolt?: boolean;
+  /** the one that ends a broken one */
+  finish?: boolean;
 }
 
 const DT = M.tick;
@@ -75,6 +78,38 @@ export class Foe {
   private slipT = 0;
   private slipRest = 0;
   private stunFor = 0;
+  // ---- the bar under its health
+  private strain = 0;
+  private calm = 0;
+  private sound = 0;
+  private thrown = false;
+  /** the last blow it took: when, which way it went, and whether it was a hard one. The body tips with it */
+  struck: { at: number; x: number; z: number; hard: boolean } | null = null;
+  get rank(): Rank { return this.rare ? 'rare' : this.kind.elite ? 'elite' : 'common'; }
+  private get most(): number { return this.kind.poise * FOES.strain[this.rank]; }
+  /** that bar, 0 to 1; while it is broken, what is left of that */
+  get stagger(): number { return this.st === 'broken' ? Math.max(0, 1 - this.stT / this.stunFor) : this.sound > 0 ? 0 : Math.min(1, this.strain / this.most); }
+  /** open for a finisher */
+  get broken(): boolean { return this.st === 'broken'; }
+  /** true when that was too much for it */
+  private strained(by: number): boolean {
+    if (this.sound > 0 || this.st === 'broken' || this.st === 'fallen' || !this.alive) return false;
+    this.calm = 0;
+    if ((this.strain += by) < this.most) return false;
+    this.strain = 0; this.poise = 0; this.perched = false;
+    this.stunFor = FOES.broken[this.rank];
+    this.cancel('broken');
+    this.fight.emit({ type: 'broken', foe: this });
+    return true;
+  }
+  /** held where it is for the blow that ends it */
+  pin(secs: number): void { if (this.st === 'broken') this.stunFor = Math.max(this.stunFor, this.stT + secs); }
+  /** its own blow met a blade */
+  turnedAside(near: boolean): void {
+    const [share, secs] = FOES.parried[this.rank];
+    if (!this.strained(this.most * share * (near ? 1 : 0.4)) && near && this.st !== 'broken') this.reel(secs, true);
+  }
+  private mend(): void { this.sound = FOES.sound[this.rank]; this.strain = 0; this.back(); }
   /** when the hero last did it harm */
   hurtAt = -Infinity;
   private way: Way[] | null = null;
@@ -128,7 +163,7 @@ export class Foe {
   get guarding(): boolean { return !!this.kind.guard && !this.gaping && (this.st === 'fight' || this.st === 'idle' || this.st === 'perch'); }
 
   /** a talisman that can be torn off now: it has just struck, it reels, or it lies there. The paper glows. */
-  get loose(): boolean { return this.talisman && (this.st === 'stagger' || this.st === 'down' || this.st === 'fallen' || (this.st === 'attack' && !!this.act?.tell.struck)); }
+  get loose(): boolean { return this.talisman && (this.st === 'stagger' || this.st === 'broken' || this.st === 'down' || this.st === 'fallen' || (this.st === 'attack' && !!this.act?.tell.struck)); }
 
   private enter(st: FoeState): void { this.st = st; this.stT = 0; }
 
@@ -179,6 +214,8 @@ export class Foe {
     this.enter('attack');
   }
   /** done with what it was doing */
+  /** the hero could walk straight up to it */
+  get walkable(): boolean { const h = this.fight.heroGround; return Math.abs(h.y - this.pos.y) < 1.5 && this.nav.lineClear(this.pos, h); }
   private back(): void { this.enter(this.perched ? 'perch' : this.awake ? 'fight' : 'idle'); }
   private drop(): boolean { return this.perched && this.kind.attacks.some((a) => a.id === 'drop'); }
 
@@ -200,6 +237,8 @@ export class Foe {
     this.poise = Math.max(0, this.poise - DT * FOES.poiseBack);
     this.steady -= DT; this.rest -= DT; this.hookRest -= DT; this.slipT -= DT; this.slipRest -= DT;
     this.want.speed = 0;
+    this.sound -= DT;
+    if ((this.calm += DT) > FOES.calm && this.strain > 0) this.strain = Math.max(0, this.strain - this.most * FOES.calms * DT);
 
     if (this.slipT > 0) return this.move();
     if (this.gaping && ((this.gaping.left -= DT) <= 0 || this.st !== 'fight')) this.gaping = null;
@@ -211,6 +250,7 @@ export class Foe {
       case 'fight': this.tickFight(); break;
       case 'attack': this.tickAttack(); break;
       case 'stagger': if (this.stT >= this.stunFor) this.back(); break;
+      case 'broken': if (this.stT >= this.stunFor) this.mend(); break;
       case 'down': if (this.stT >= FOES.down) this.back(); break;
       case 'air': break;
       case 'home': this.tickHome(); break;
@@ -507,14 +547,15 @@ export class Foe {
         act.over = true;
         break;
       case 'shot': case 'pull': {
-        const n = a.shots ?? 1;
+        // (no further than the line that was drawn, and a step: one that sweeps past the corner it ended at harms nobody)
+        const n = a.shots ?? 1, far = tell.to ? Math.min(a.far!, Math.hypot(tell.to.x - tell.at.x, tell.to.y - tell.at.y, tell.to.z - tell.at.z) + 1) : a.far!;
         while (act.shots < n && t >= act.shots * (a.every ?? 0) - 1e-6) {
           const turn = rad(a.sweep ?? 0) * (n > 1 ? act.shots / (n - 1) - 0.5 : 0) * this.strafe, c = Math.cos(turn), s = Math.sin(turn);
           const d = { x: dir.x * c + dir.z * s, y: dir.y, z: dir.z * c - dir.x * s };
           act.shots++;
           tell.flying++;
           f.shots.fire({
-            by: this, tell, p: this.muzzle(), d, speed: a.speed!, far: a.far!, r: a.reach,
+            by: this, tell, p: this.muzzle(), d, speed: a.speed!, far, r: a.reach,
             onHero: () => { if (f.fighter.hurt(tell, this.harm(a), d, a.knock ?? 0, !!a.heavy) && a.strike === 'pull' && this.act === act) { act.hit = true; f.fighter.drag(this); } },
           });
         }
@@ -599,10 +640,12 @@ export class Foe {
       this.die('talisman');
       return { amount: b.amount, blocked: false, killed: true };
     }
+    // a post on the hero's own floor with nothing between them is no perch: shot at, it comes
+    if (this.perched && this.walkable) { this.perched = false; if (this.st === 'perch') this.enter('fight'); }
     // nobody is picked off from where they cannot answer: up there they duck, down here they give it up
     if (b.bolt && this.perched && !this.drop() && !this.throws(f.hero.pos, FOES.duck)) return { amount: 0, blocked: true, killed: false };
     if (b.bolt && this.noWay > FOES.loseSure) this.noWay += FOES.loseShot;
-    let amount = b.amount * this.soft, blocked = false, broke = false;
+    let amount = b.amount * this.soft * (this.st === 'broken' ? FOES.brokenTakes : 1), blocked = false, broke = false;
     const g = this.kind.guard;
     if (g && this.guarding && !b.drop && Math.abs(angDiff(this.facing, Math.atan2(-b.dx, -b.dz))) < rad(g.arc) / 2) {
       if (b.heavy) broke = true;
@@ -610,22 +653,38 @@ export class Foe {
     }
     amount = Math.max(1, Math.round(amount));
     this.hp -= amount;
+    if (!blocked) this.struck = { at: f.time, x: b.dx, z: b.dz, hard: b.heavy || broke };
     if (this.hp <= 0) {
       if (this.talisman && !this.risen) { this.hp = 1; this.cancel('fallen'); return { amount, blocked, killed: false }; }
       this.die('hero');
+      // off its feet with the last of them
+      const k = this.kind.elite ? 0.5 : 1;
+      if (b.knock) { this.push(b.dx * b.knock * k, b.dz * b.knock * k); this.vel.y = (b.heavy ? FOES.thrown : 2.2) * k; this.grounded = false; }
       return { amount, blocked, killed: true };
     }
-    if (blocked) return { amount, blocked, killed: false };
+    if (blocked) { this.strained(b.poise * 0.5); return { amount, blocked, killed: false }; }
+    if (b.finish) { this.mend(); this.reel(FOES.parried[this.rank][1], true); return { amount, blocked, killed: false }; }
+    if (this.st === 'broken' || this.strained(b.poise * (broke ? 2 : 1))) return { amount, blocked, killed: false };
     // a drop strike cracks what nothing else does
-    if (b.drop && this.kind.cracks && this.soft === 1) { this.soft = this.kind.cracks.takes; this.stagger(this.kind.cracks.stun, true); }
-    else if (broke || (looking && !this.kind.elite)) this.stagger(FOES.guardBreak, true);
+    if (b.drop && this.kind.cracks && this.soft === 1) { this.soft = this.kind.cracks.takes; this.reel(this.kind.cracks.stun, true); }
+    else if (broke || (looking && !this.kind.elite)) this.reel(FOES.guardBreak, true);
     // an elite in its swing is not to be traded with: light cuts count, but only a heavy stops the blow
     else if (this.kind.elite && !b.heavy && this.st === 'attack' && !this.act?.tell.struck) this.poise = Math.min(this.kind.poise - 0.5, this.poise + b.poise);
-    else if (this.steady <= 0 && this.st !== 'air' && (this.poise += b.poise) >= this.kind.poise) this.stagger(FOES.stagger, false);
+    else if (b.heavy && !b.bolt && b.knock && !this.kind.elite && this.steady <= 0 && this.st !== 'air' && !this.perched) { this.fling(b.dx * b.knock, b.dz * b.knock); return { amount, blocked, killed: false }; }
+    else if (this.steady <= 0 && this.st !== 'air' && (this.poise += b.poise) >= this.kind.poise) this.reel(FOES.stagger, false);
     if (b.knock && this.st !== 'air' && !this.kind.elite) this.push(b.dx * b.knock, b.dz * b.knock);
     return { amount, blocked, killed: false };
   }
-  stagger(secs: number, guard: boolean): void {
+  /** off its feet, and on its back where it comes down */
+  private fling(x: number, z: number): void {
+    this.poise = 0; this.steady = FOES.down + FOES.steady;
+    this.cancel('air');
+    this.thrown = true;
+    this.push(x, z); this.vel.y = FOES.thrown;
+    this.grounded = false; this.peak = this.pos.y;
+    this.fight.emit({ type: 'thrown', foe: this });
+  }
+  reel(secs: number, guard: boolean): void {
     if (!this.alive || this.st === 'fallen') return;
     this.poise = 0;
     this.steady = secs + FOES.steady;
@@ -645,7 +704,7 @@ export class Foe {
       if (!this.rare && this.level - this.fight.fighter.level < 3) return this.die('talisman'); // one far above you only reels
       this.hp = Math.max(1, Math.round(this.hp / 2));
     }
-    this.perched = false;
+    this.perched = false; this.thrown = false;
     this.cancel('air');
     this.stunFor = RULES.yankStun;
     Object.assign(this.vel, this.lob({ ...to, y: Math.max(to.y, this.pos.y - 1) }, RULES.yankTime));
@@ -772,11 +831,12 @@ export class Foe {
         this.hp -= this.maxHp * RULES.fallPerMetre * fall;
         if (this.hp <= 0) return this.die('fall');
         this.enter('down');
-      } else {
+      } else if (this.thrown) this.enter('down');
+      else {
         this.enter('stagger');
         f.emit({ type: 'stagger', foe: this, guard: false });
       }
-      this.poise = 0; this.steady = FOES.steady;
+      this.poise = 0; this.steady = FOES.steady + (this.thrown ? FOES.down : 0); this.thrown = false;
     }
     this.way = null;
     this.peak = this.pos.y;

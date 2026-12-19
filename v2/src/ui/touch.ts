@@ -5,7 +5,7 @@ import { onSettings, settings } from './settings';
 import { ALWAYS, STICK_R, SPRINT_R, Thumbs, thumbLayout, type Insets, type ThumbAction } from './thumbs';
 
 const NAMES: Record<ThumbAction, string> = {
-  jump: 'Jump', dodge: 'Dodge', grapple: 'Hook', attack: 'Cut', fire: 'Fire', aim: 'Sights', holster: 'Bow', nextMelee: 'Swap',
+  jump: 'Jump', dodge: 'Dodge', parry: 'Parry', grapple: 'Hook', attack: 'Cut', fire: 'Fire', aim: 'Sights', holster: 'Bow', nextMelee: 'Swap',
 };
 
 /** what the buttons are now (combat/kit.ts) */

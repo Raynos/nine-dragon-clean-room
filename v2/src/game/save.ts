@@ -9,8 +9,7 @@ import { MAIN } from '../quests/main';
 import { PLACES } from '../quests/places';
 import { SIDES } from '../quests/sides';
 import type { Quest } from '../quests/types';
-import { MOMENT_FLAGS, wasCaught } from './moments';
-import { PURSE } from './rats';
+import { MOMENT_FLAGS } from './moments';
 import { EDGE, newProgress, NEXT, TOP_LEVEL } from './progress';
 import { POCKET } from './shop';
 import { freshSave, START, type GameSave } from './state';
@@ -77,7 +76,7 @@ export function read(raw: string | null): Loaded | 'newer' | null {
     });
   }
   // (and what happened on the way, which is nobody's quest)
-  for (const f of [...MOMENT_FLAGS, wasCaught(PURSE)]) real.add(f);
+  for (const f of MOMENT_FLAGS) real.add(f);
   save.quests.flags = [...flags].filter((f) => real.has(f));
   save.quests.carry = [...carry] as GameSave['quests']['carry'];
   save.quests.tracked = typeof q.tracked === 'string' && q.tracked in save.quests.on ? q.tracked : null;

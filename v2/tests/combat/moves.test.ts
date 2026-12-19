@@ -220,7 +220,7 @@ describe('the hook on a foe', () => {
   it('tears a jiangshi\'s talisman off while it is loose, and the body drops; else it only comes flying', async () => {
     for (const loose of [true, false]) {
       const r = await ring({ level: 5 }), f = dummy(r, 9, 'hopper', 5);
-      if (loose) f.stagger(2, false);
+      if (loose) f.reel(2, false);
       expect(f.loose).toBe(loose);
       r.run(0.05); r.hand.tap('grapple'); r.run(0.6);
       expect(r.of('yank').length).toBe(1);

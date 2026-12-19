@@ -66,6 +66,7 @@ const CLIP_OF: Partial<Record<GangKind, Record<string, HeroActionName>>> = {
   // (his lantern is lifted and swung by the carry itself, whatever the other hand does: hero/state.ts, `carry`)
   lantern_smoker: { lantern: 'halt', swing: 'shove' }, red_mask: { sweep: 'club', shaft: 'shove', cleave: 'cleave', vault: 'cleave' },
 };
+const AXIS = new THREE.Vector3();
 /** what somebody's own lights do when he is dead (Hero.neon: under 0 they go out) */
 const OUT = -0.3;
 
@@ -95,7 +96,7 @@ export class FoeBody {
 
   /** once a frame, for a foe the fight still has */
   show(f: Foe, dt: number, s: Shown): void {
-    const { st, hero } = this, act = f.act, lying = f.st === 'down' || f.st === 'fallen' || f.st === 'dead', busy = f.st === 'attack' || f.st === 'stagger';
+    const { st, hero } = this, act = f.act, lying = f.st === 'down' || f.st === 'fallen' || f.st === 'dead', hit = f.struck && f.st !== 'down' && f.st !== 'fallen' ? Math.max(0, 1 - (s.now - f.struck.at) / FOES.flinch) : 0, busy = f.st === 'attack' || f.st === 'stagger' || f.st === 'broken' || hit > 0;
     const far = Math.hypot(f.pos.x - s.eye.x, f.pos.y - s.eye.y, f.pos.z - s.eye.z), every = !s.seen ? 8 : busy || lying || far < HALF ? 1 : far < QUARTER ? 2 : 4;
     hero.group.visible = s.seen && this.age > 1;
     // the light is the fight's, and is never a frame late
@@ -116,12 +117,14 @@ export class FoeBody {
     st.grounded = f.grounded || lying;
     st.mode = lying ? 'down' : 'move';
     st.down = lying ? { t: f.stT, up: f.st === 'down' ? FOES.down - 0.55 : f.st === 'fallen' ? FOES.risesAfter - 0.55 : undefined } : null;
-    st.armed = f.awake && !lying && this.fights;
+    st.armed = f.awake && !lying && !f.broken && this.fights;
     st.lookAt = f.gaping ? Object.assign(this.look, f.gaping.at) : f.awake && !lying ? Object.assign(this.look, { x: s.hero.x, y: s.hero.y + 1.5, z: s.hero.z }) : null;
     st.action = null; st.hookTarget = null;
     let face: FacePose | null = f.awake ? FACES.fight : null;
     if (lying) face = f.st === 'dead' ? FACES.dead : FACES.down;
     else if (f.st === 'stagger') { st.action = { name: 'stagger', t: Math.min(0.999, f.stT / FOES.stagger) }; face = FACES.hurt; }
+    // (broken: bent over, and swaying there)
+    else if (f.broken) { st.action = { name: 'stagger', t: 0.42 + 0.1 * Math.sin(f.stT * 3.1) }; st.lookAt = null; face = FACES.hurt; }
     else if (act) {
       const a = act.a, name = CLIP_OF[this.kind]?.[a.id] ?? CLIP[a.id] ?? (a.strike === 'shot' ? 'aim' : this.kind === 'toll_shooter' || this.kind === 'visor_gunner' ? 'club' : this.kind === 'cleaver_boy' ? 'chop' : this.kind === 'visor_blade' ? 'sweep' : 'shove');
       // (the clip's clock: hero/state.ts)
@@ -130,8 +133,11 @@ export class FoeBody {
       st.hookTarget = to ? Object.assign(this.aim, to) : Object.assign(this.aim, { x: s.hero.x, y: s.hero.y + 1.2, z: s.hero.z });
       face = !act.tell.struck ? FACES.wind : act.t < 0.3 ? FACES.blow : FACES.spent;
     }
+    if (hit > 0 && !act) face = FACES.hurt;
     st.face = face;
     hero.update(Math.min(0.1, this.due), st);
+    // the blow goes through the whole body, the way the blade went, and it comes back
+    if (hit > 0) { const { x, z, hard } = f.struck!, k = hit * hit * (hard ? 1.7 : 1); hero.group.rotateOnWorldAxis(AXIS.set(z, 0, -x), 0.2 * k); hero.group.position.x += x * 0.07 * k; hero.group.position.z += z * 0.07 * k; }
     if (far < 16) this.shapes?.apply();
     this.due = 0;
   }

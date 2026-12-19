@@ -16,13 +16,18 @@ import { drawn, type Ride, type Rides } from '../core/rides';
 /** the blade stays out this long after a fight (s) */
 const OUT = 4;
 /** which of the body's three swings a move is */
-const SWING: Record<string, HeroActionName> = { cut: 'slash1', 'back cut': 'slash2', thrust: 'slash3', 'draw cut': 'slash3', left: 'slash1', right: 'slash2', 'left again': 'slash1', scissor: 'slash3', 'slip cut': 'slash3' };
+const SWING: Record<string, HeroActionName> = { cut: 'slash1', 'back cut': 'slash2', thrust: 'slash3', 'draw cut': 'slash3', left: 'slash1', right: 'slash2', 'left again': 'slash1', scissor: 'slash3', 'slip cut': 'slash3', counter: 'slash2', finisher: 'slash3' };
 
-/** a swing's time on the body's clip: wind-up on wind-up, blade on blade */
+/** how much of the blade's way is behind it when the blow counts: that moment is the one the hit-stop holds, and there the
+ *  blade is in the body it hits, not over the shoulder */
+const MET = 0.62;
+/** a swing's time on the body's clip: the wind-up, and the blade down to where it meets somebody just as the blow counts */
 export function onClip(name: HeroActionName, t: number, wind: number, active: number, end: number): number {
   const c = ACTIONS[name], live = wind + active;
-  if (t < wind) return (t / wind) * c.windup;
-  if (t < live) return c.windup + ((t - wind) / active) * (c.strike - c.windup);
+  const met = c.windup + MET * (c.strike - c.windup), down = Math.min(wind * 0.5, 0.06);
+  if (t < wind - down) return (t / (wind - down)) * c.windup;
+  if (t < wind) return c.windup + ((t - wind + down) / down) * (met - c.windup);
+  if (t < live) return met + ((t - wind) / active) * (c.strike - met);
   return c.strike + ((t - live) / Math.max(0.01, end - live)) * (c.cancel - c.strike);
 }
 
@@ -48,7 +53,9 @@ export class CourierBody {
     const over = this.over(), talk = acted || a ? null : this.talking();
     let action: HeroState['action'] = null;
     if (acted) action = acted.action && acted.action.name in ACTIONS ? { name: acted.action.name as HeroActionName, t: acted.action.t } : null;
-    else if (a) { const name = SWING[a.move.id] ?? 'slash1'; action = { name, t: onClip(name, a.t, a.move.wind, a.move.active, a.move.end) }; } else if (this.hurt < ACTIONS.hit.dur) action = { name: 'hit', t: this.hurt };
+    else if (a) { const name = SWING[a.move.id] ?? 'slash1'; action = { name, t: onClip(name, Math.max(0, a.t), a.move.wind, a.move.active, a.move.end) }; } else if (this.hurt < ACTIONS.hit.dur) action = { name: 'hit', t: this.hurt };
+    // (the blade up before him: the second cut's wind-up, held)
+    else if (fighter.parrying > 0) action = { name: 'slash2', t: 0.16 };
     else if (h.zip && h.zip.t < M.grappleWindup) action = { name: 'hookFire', t: h.zip.t };
     return {
       pos: feet, facing: h.facing, vel: h.vel, grounded: h.grounded, mode: h.st, sprinting: h.sprinting, hookTarget: h.zip?.a ?? h.hook ?? null,

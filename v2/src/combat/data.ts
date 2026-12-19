@@ -44,25 +44,30 @@ export interface Ranged {
   head: number;
 }
 
+/** out of a parry: the next press, whatever blade is in the hand (`mul` is of the sword's) */
+export const COUNTER: Move = { id: 'counter', wind: 0.12, active: 0.09, next: 0.42, end: 0.56, reach: 3, arc: 130, mul: 2, poise: 4, lunge: 3, knock: 7, stop: 9, heavy: true };
+/** on somebody broken: nothing stops it */
+export const FINISHER: Move = { id: 'finisher', wind: 0.46, active: 0.1, next: 0.95, end: 1, commit: [0, 1], reach: 3.4, arc: 360, mul: 0, poise: 0, lunge: 3, knock: 8, stop: 9, heavy: true };
+
 export const WEAPONS = {
   /** from the start: even-handed, longest blade of the two, wants room */
   jian: {
     kind: 'melee', id: 'jian', name: 'Vibro-jian', zh: '顫刃劍', unlock: 1, base: 10,
     lights: [
-      { id: 'cut', wind: 0.1, active: 0.07, next: 0.33, end: 0.44, reach: 2.4, arc: 120, mul: 1, poise: 1, lunge: 1.6, knock: 1.5, stop: 3, wide: true },
-      { id: 'back cut', wind: 0.1, active: 0.07, next: 0.33, end: 0.44, reach: 2.4, arc: 120, mul: 1, poise: 1, lunge: 1.6, knock: 1.5, stop: 3, wide: true },
-      { id: 'thrust', wind: 0.17, active: 0.08, next: 0.5, end: 0.6, reach: 3, arc: 60, mul: 1.6, poise: 2, lunge: 2.2, knock: 5, stop: 5 },
+      { id: 'cut', wind: 0.1, active: 0.07, next: 0.33, end: 0.44, reach: 2.4, arc: 120, mul: 1, poise: 1, lunge: 1.6, knock: 2.6, stop: 4, wide: true },
+      { id: 'back cut', wind: 0.1, active: 0.07, next: 0.33, end: 0.44, reach: 2.4, arc: 120, mul: 1, poise: 1, lunge: 1.6, knock: 2.6, stop: 4, wide: true },
+      { id: 'thrust', wind: 0.17, active: 0.08, next: 0.5, end: 0.6, reach: 3, arc: 60, mul: 1.6, poise: 2, lunge: 2.2, knock: 6, stop: 6 },
     ],
-    heavy: { id: 'draw cut', wind: 0.36, active: 0.1, next: 0.7, end: 0.8, commit: [0.26, 0.46], reach: 3.2, arc: 170, mul: 2.4, poise: 4, lunge: 2, knock: 7, stop: 7, heavy: true, stamina: 26, wide: true },
+    heavy: { id: 'draw cut', wind: 0.36, active: 0.1, next: 0.7, end: 0.8, commit: [0.26, 0.46], reach: 3.2, arc: 170, mul: 2.4, poise: 4, lunge: 2, knock: 8, stop: 9, heavy: true, stamina: 26, wide: true },
   },
   /** for the Maze's alleys: fast, short, at its best behind a foe, and its heavy puts you there */
   butterfly: {
     kind: 'melee', id: 'butterfly', name: 'Butterfly swords', zh: '蝴蝶雙刀', unlock: 4, base: 5.6,
     lights: [
-      { id: 'left', wind: 0.06, active: 0.05, next: 0.18, end: 0.3, reach: 1.7, arc: 110, mul: 1, poise: 0.6, lunge: 1.6, knock: 0.6, stop: 2 },
-      { id: 'right', wind: 0.06, active: 0.05, next: 0.18, end: 0.3, reach: 1.7, arc: 110, mul: 1, poise: 0.6, lunge: 1.2, knock: 0.6, stop: 2 },
-      { id: 'left again', wind: 0.06, active: 0.05, next: 0.18, end: 0.3, reach: 1.7, arc: 110, mul: 1, poise: 0.6, lunge: 1.2, knock: 0.6, stop: 2 },
-      { id: 'scissor', wind: 0.12, active: 0.06, next: 0.36, end: 0.46, reach: 1.9, arc: 120, mul: 1.9, poise: 1.4, lunge: 1.4, knock: 3, stop: 4 },
+      { id: 'left', wind: 0.06, active: 0.05, next: 0.18, end: 0.3, reach: 1.7, arc: 110, mul: 1, poise: 0.6, lunge: 1.6, knock: 1, stop: 3 },
+      { id: 'right', wind: 0.06, active: 0.05, next: 0.18, end: 0.3, reach: 1.7, arc: 110, mul: 1, poise: 0.6, lunge: 1.2, knock: 1, stop: 3 },
+      { id: 'left again', wind: 0.06, active: 0.05, next: 0.18, end: 0.3, reach: 1.7, arc: 110, mul: 1, poise: 0.6, lunge: 1.2, knock: 1, stop: 3 },
+      { id: 'scissor', wind: 0.12, active: 0.06, next: 0.36, end: 0.46, reach: 1.9, arc: 120, mul: 1.9, poise: 1.4, lunge: 1.4, knock: 4, stop: 6 },
     ],
     heavy: { id: 'slip cut', wind: 0.16, active: 0.16, next: 0.4, end: 0.5, commit: [0.1, 0.32], reach: 1.6, arc: 140, mul: 1.9, poise: 2, lunge: 2.6, knock: 0, stop: 4, heavy: true, stamina: 20, through: 1.7 },
   },
@@ -154,8 +159,11 @@ export const RULES = {
   holdHeavy: 0.22,
   /** the light chain starts over after this long without a swing */
   chainReset: 0.45,
-  /** a melee swing turns to a foe this far past its reach and lunge, this far off the stick (degrees) */
-  reachOut: 0.8,
+  /** A melee swing turns to a foe this far past its reach and lunge, this far off the stick (degrees), and steps in to it:
+   *  so far at most (m), so fast (m/s); the cut waits for the step. */
+  reachOut: 1.5,
+  stepMost: 3,
+  stepSpeed: 17,
   turnTo: 75,
 
   /** nothing lands on the hero this long into a dodge, or this long after a hit: two foes are never one blow */
@@ -173,8 +181,29 @@ export const RULES = {
   /** out of a fight this long, health comes back, this share a second */
   restAfter: 5,
   restRate: 0.12,
-  stopMax: 8,
+  stopMax: 10,
   stopKill: 3,
+  stopBlock: 3,
+  /** time drags: this share of it, for so long (s): a blow turned aside, somebody strong broken, a finisher, the last of them */
+  slow: { parry: [0.35, 0.22], broken: [0.35, 0.2], finish: [0.3, 0.42], last: [0.35, 0.5] },
+
+  /** The parry: a blow that arrives this soon after the press is turned aside, and this one's bullet goes back where it
+   *  came from; pressed too early, and this long nothing else may follow. Then, this long, the next press is a counter. */
+  parry: 0.24,
+  parryMiss: 0.42,
+  parryStamina: 22,
+  counter: 0.9,
+  parryStop: 7,
+  /** bullets of one burst follow each other: the blade stays up */
+  parryShots: 0.35,
+
+  /** a broken foe within this reach is finished: an ordinary one altogether, a strong one when it has no more than this
+   *  share of its health left, else this much of it goes; and the hero gets this share of theirs back */
+  finishReach: 2.6,
+  finishUnder: 0.3,
+  finishTakes: 0.2,
+  finishHeals: 0.04,
+  finishStop: 9,
 
   /** a side wall nearer than this spoils a wide cut, down to this arc */
   elbow: 1.15,
