@@ -103,6 +103,15 @@ export const METRICS = {
   hookClear: start(0.4, 'm', 'inference: feet pass the landing lip by this'),
   maxClimb: start(2 * GRAPPLE, 'm', 'brief: no climb over two grapple lengths'),
 
+  // ---- rides: real travel time, never a jump cut
+  liftSpeed: start(8, 'm/s', 'a fast city lift; the whole Throat Lift, 425 m, in about a minute'),
+  liftAccel: start(3, 'm/s2', 'inference: twice a real one, for a game'),
+  liftWait: start(1.5, 's', 'inference: stand in the cage this long and it goes'),
+  liftStay: start(6, 's', 'inference: time to get off before it goes on'),
+  railSpeed: start(20, 'm/s', 'V1 had 23; with a sprint down the train this stays under topSpeed'),
+  railAccel: start(2.5, 'm/s2', 'V1 braked at 4.2; a hero stands in it'),
+  railDwell: start(9, 's', 'V1'),
+
   // ---- what those add up to: the numbers the kit and the reachability graph build gaps from
   jumpApex: measured(2.1, 'm', 'one jump, flat ground'),
   doubleJumpApex: measured(4, 'm', 'both jumps, second at the top of the first'),

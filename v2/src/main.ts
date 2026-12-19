@@ -10,6 +10,7 @@ import { Physics } from './core/physics';
 import { Place } from './core/place';
 import { damp } from './core/rng';
 import { Rescue } from './core/rescue';
+import { Rides } from './core/rides';
 import { buildCourse } from './course/course';
 import { buildYard } from './course/yard';
 import { livePanel } from './dev/live';
@@ -35,10 +36,11 @@ async function boot() {
   const course = q.get('course') === '1';
   const geo = course ? buildCourse() : buildYard();
   const place = new Place(phys, geo);
+  const rides = new Rides(phys, geo.rides ?? []);
   const hero = new Mover(place, geo.spawn);
   const rescue = new Rescue(hero, () => geo.spawn);
   const cam = new SpringCamera(phys);
-  const view = new View(renderer, tier, geo);
+  const view = new View(renderer, tier, geo, rides);
   const input = new Input(canvas);
   const coarse = matchMedia('(pointer: coarse)').matches;
   const drawTouch = touchControls(input, coarse || q.get('touch') === '1');
@@ -54,15 +56,20 @@ async function boot() {
     ? '\nclick to look; WASD run, Space jump (again in the air; hold to glide), Shift dodge, then sprint (dive when high), Q hook, R start' : '');
 
   const governor = new FrameGovernor(tier.fps), clock = new TickClock();
-  const was = { ...hero.pos }, feet = { ...hero.pos }, turned = { x: 0, y: 0 };
-  let last = 0, time = 0, tagged = 0, st = hero.st, said = 0;
+  const was = { ...hero.pos }, feet = { ...hero.pos }, looked = { x: 0, y: 0 };
+  let last = 0, time = 0, tagged = 0, st = hero.st, said = 0, news = '';
+  // a ride turns the hero, and the camera with them, between ticks as smoothly as it moves them
+  const turn = { was: 0, now: 0, shown: 0 };
 
   const tick = () => {
     time += M.tick;
     input.update(time);
     Object.assign(was, hero.pos);
     hero.tick(input, cam);
-    if (rescue.tick()) { Object.assign(was, hero.pos); said = time + 3; }
+    turn.was = turn.now;
+    turn.now += rides.tick(hero);
+    if (rescue.tick()) { Object.assign(was, hero.pos); said = time + 3; news = 'back on solid ground'; }
+    if (rides.news) { said = time + 3; news = `open: ${rides.news}`; rides.news = null; }
     phys.step();
     if (hero.st === 'stun' && st !== 'stun') cam.shake(0.5);
     st = hero.st;
@@ -74,26 +81,30 @@ async function boot() {
     if (!governor.due(now)) return;
     const dt = last ? Math.min((now - last) / 1000, 0.1) : 0;
     last = now;
-    input.consumeLook(turned);
-    cam.turn(turned.x, turned.y);
+    input.consumeLook(looked);
+    cam.turn(looked.x, looked.y);
     for (let n = clock.advance(dt); n > 0; n--) tick();
     // between two ticks: smooth on a display that beats off the simulation
     const k = clock.between;
     for (const a of ['x', 'y', 'z'] as const) feet[a] = was[a] + (hero.pos[a] - was[a]) * k;
+    const turned = turn.was + (turn.now - turn.was) * k;
+    cam.yaw += turned - turn.shown;
+    turn.shown = turned;
+    cam.riding = rides.carrying !== null;
     const rush = Math.max(0, (hero.speed - M.sprintSpeed) / (M.topSpeed - M.sprintSpeed));
     cam.speedFov = damp(cam.speedFov, rush * 12, 5, dt);
     cam.update(dt, feet, innerWidth / innerHeight, { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) });
-    view.draw(hero, feet, cam);
+    view.draw(hero, feet, cam, k);
     drawTouch(hero.hook !== null);
 
     live?.(now);
     if (now - tagged > 200) {
       tagged = now;
       const pace = hero.grounded ? Math.hypot(hero.vel.x, hero.vel.z) : hero.speed;
-      tag.textContent = `${name()}\n${hero.st}, ${pace.toFixed(1)} m/s, height ${hero.pos.y.toFixed(1)} m, stamina ${hero.stamina.toFixed(0)}${time < said ? '\nback on solid ground' : ''}${keys()}`;
+      tag.textContent = `${name()}\n${hero.st}, ${pace.toFixed(1)} m/s, height ${hero.pos.y.toFixed(1)} m, stamina ${hero.stamina.toFixed(0)}${time < said ? `\n${news}` : ''}${keys()}`;
     }
   });
-  (window as any).__v2 = { tier, backend, hero, rescue, cam, place, input, renderer, view, geo };
+  (window as any).__v2 = { tier, backend, hero, rescue, rides, cam, place, input, renderer, view, geo };
 }
 
 boot().catch((e) => {

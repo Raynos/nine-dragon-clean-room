@@ -7,7 +7,10 @@
 import { turn } from '../core/physics';
 import type { Vec } from '../core/hook';
 import type { PlaceGeo, Solid, Tone } from '../core/place';
+import type { RideSpec } from '../core/rides';
+import { along, Track } from '../core/track';
 import { M } from '../metrics';
+import { CAGE, GAP, TRAM } from './cars';
 
 /** the course floor's height; away from y 0 so a fall has somewhere to go */
 export const FLOOR = 20;
@@ -32,7 +35,7 @@ export type StationId =
   | 'step' | 'slope' | 'ledgeJump' | 'ledgeDoubleJump' | 'gapRun' | 'gapSprint' | 'gapDouble'
   | 'hook' | 'climb' | 'updraft' | 'alley';
 export interface Station { id: StationId; inside: Lane; outside: Lane; design?: Lane }
-export interface Course extends PlaceGeo { stations: Record<Exclude<StationId, 'alley'>, Station>; alleys: { width: number; from: Vec; to: Vec }[] }
+export interface Course extends PlaceGeo { stations: Record<Exclude<StationId, 'alley'>, Station>; alleys: { width: number; from: Vec; to: Vec }[]; rides: RideSpec[] }
 
 /** how far past the metric the red lane is: small enough that the pair pins the number down */
 export const MARGIN = { step: 0.06, slope: 3, ledge: 0.15, gap: 0.25, hook: 0.1, climb: 3 } as const;
@@ -148,5 +151,50 @@ export function buildCourse(): Course {
   }
   const x0 = -80, x1 = x + 20;
   block('floor', x0, x1, FLOOR - 2, FLOOR, -70, 60);
-  return { ...geo, stations, alleys };
+
+  // ---- the rides, behind the start: a monorail round the whole course, and a lift from the floor to its platform
+  // and on up a tower. Every station has its way up on foot, and opens at the green pad there.
+  const rides: RideSpec[] = [];
+  const pad = (px: number, y: number, pz: number) => { block('pass', px - 1, px + 1, y - 0.1, y + 0.02, pz - 1, pz + 1); return { x: px, y, z: pz, r: 1.2 }; };
+  const near = FLOOR + 8, far = FLOOR + 14, zNear = 48, zFar = -55, side = TRAM.hx + GAP;
+  const corners = [{ x: x0 + 14, y: near, z: zNear }, { x: x1 - 14, y: near, z: zNear }, { x: x1 - 14, y: far, z: zFar }, { x: x0 + 14, y: far, z: zFar }];
+  const platform = { x0: -14, x1: 13.4, z0: 42 }, back = { x0: -40, x1: -12, z1: -49 };
+  block('wall', platform.x0, platform.x1, FLOOR, near, platform.z0, zNear - side);
+  ramp('floor', -11, near, platform.z0, 30, -1);
+  block('wall', back.x0, back.x1, FLOOR, far, zFar + side, back.z1);
+  ramp('floor', -26, far, back.z1, 30);
+  rides.push({
+    id: 'monorail', kind: 'rail', corners, radius: 22, car: TRAM, cars: 2, pitch: 2 * TRAM.hz + 0.6,
+    stops: [{ id: 'near platform', at: { x: 0, y: near, z: zNear }, doors: [0] }, { id: 'far platform', at: { x: -26, y: far, z: zFar }, doors: [0] }],
+  });
+  const track = new Track(corners, true, 22);
+  for (let s = 0, piece = 4; s < track.length; s += piece) {
+    const p = track.at(s + piece / 2);
+    solids.push({ tone: 'floor', x: p.x, y: p.y - 0.8, z: p.z, hx: 0.5, hy: 0.3, hz: piece / 2 + 0.1, rot: along(p) });
+    if (Math.round(s / piece) % 7 === 0) block('floor', p.x - 0.35, p.x + 0.35, FLOOR, p.y - 1.2, p.z - 0.35, p.z + 0.35);
+  }
+
+  const cx = platform.x1 + GAP + CAGE.hx, cz = 44.2, step = FLOOR + 12, top = FLOOR + 24, edge = CAGE.hx + GAP, tx0 = cx + edge, tx1 = tx0 + 8;
+  block('wall', tx0, tx1, FLOOR, top, 38, zNear - side);
+  block('wall', tx0, tx1, FLOOR, step, 33, 38);
+  block('wall', platform.x1, tx0, FLOOR, FLOOR + 3, cz + edge, cz + edge + 0.2);
+  const up = (id: string, lip: number, face: number) => geo.anchors.push({ id, x: (tx0 + tx1) / 2, y: lip + 0.2, z: face - ARM, land: { x: (tx0 + tx1) / 2, y: lip, z: face + 1.5 } });
+  up('tower-1', step, 33); up('tower-2', top, 38);
+  const gateW = 1.4, foot = FLOOR + 0.14; // (the cage floor lies on the ground here)
+  rides.push({
+    id: 'lift', kind: 'lift', car: CAGE, corners: [{ x: cx, y: foot, z: cz }, { x: cx, y: top, z: cz }],
+    stops: [
+      { id: 'lift, ground', at: { x: cx, y: foot, z: cz }, doors: [0], street: pad(tx1 + 2.5, FLOOR, 41),
+        gates: [{ x: cx, y: FLOOR + gateW, z: cz - edge - 0.1, hx: edge, hy: gateW, hz: 0.1 }] },
+      { id: 'lift, platform', at: { x: cx, y: near, z: cz }, doors: [1], street: pad(-11, near, 44.2),
+        gates: [{ x: cx - edge - 0.1, y: near + gateW, z: cz, hx: 0.1, hy: gateW, hz: CAGE.hz }] },
+      { id: 'lift, tower', at: { x: cx, y: top, z: cz }, doors: [2], street: pad(tx1 - 2, top, 41),
+        gates: [{ x: cx + edge + 0.1, y: top + gateW, z: cz, hx: 0.1, hy: gateW, hz: CAGE.hz }] },
+    ],
+  });
+  const sign = (text: string, lx: number, y: number, z: number, t = Math.PI) => geo.labels.push({ text, x: lx, y, z, turn: t });
+  sign('lift: each gate opens once you', cx - 5, FLOOR + 3.6, platform.z0 - 0.05);
+  sign('stand on its green pad, on foot', cx - 5, FLOOR + 2.7, platform.z0 - 0.05);
+  sign('monorail: wait on the platform', -11, FLOOR + 2.5, 27);
+  return { ...geo, stations, alleys, rides };
 }

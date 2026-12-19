@@ -1,5 +1,5 @@
 // How the Courier moves: run, jump, dodge, umbrella, dive and hook, through the real character controller.
-// Ported from V1's player.ts without its drawing, fighting or riding. Every number is in metrics.ts. No
+// Ported from V1's player.ts without its drawing or fighting; what carries them is core/rides.ts. Every number is in metrics.ts. No
 // renderer: the tests, the reachability bot and the game drive the same class, one fixed tick at a time.
 import { pickAnchor, type Anchor, type Vec } from '../core/hook';
 import { G_PLATFORM, G_PLAYER, G_WORLD, type Capsule } from '../core/physics';
@@ -70,6 +70,13 @@ export class Mover {
     this.enter('move');
     this.sprinting = false;
     this.place.phys.teleport(this.cap, p.x, p.y + BODY_C, p.z);
+  }
+
+  /** a ride moves them: the place and the turn, nothing of what they were doing */
+  carry(to: Vec, turned: number): void {
+    Object.assign(this.pos, { x: to.x, y: to.y, z: to.z });
+    this.facing += turned;
+    this.place.phys.teleport(this.cap, to.x, to.y + BODY_C, to.z);
   }
 
   /** where the rope leaves the hero */
