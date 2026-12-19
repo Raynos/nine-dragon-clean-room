@@ -1,6 +1,7 @@
 // Somebody to fight: a player made of ordinary input. It sees what a player sees (where foes are, which
 // telegraphs are up), a human moment late, and it has the stick, the camera and the buttons, nothing else.
 // The tests measure fights with it and `?arena=1&bot=1` watches it play.
+import type { SpringCamera } from '../actors/camera';
 import type { Look } from '../actors/mover';
 import type { Vec } from '../core/hook';
 import type { Action } from '../core/input';
@@ -50,7 +51,10 @@ export const CARELESS: Skill = { react: 9, heed: 0, early: 0, jitter: 0, aim: 0.
 
 export class Bot {
   readonly hand = new Hand();
-  readonly look: Look = { yaw: 0, pitch: 0 };
+  look: Look = { yaw: 0, pitch: 0 };
+  /** a real camera in its hands: it plays by this one, and turns it as a thumb busy with buttons does */
+  private cam: SpringCamera | null = null;
+  private swipe = 0;
   foe: Foe | null = null;
   /** where it goes when there is nobody to fight */
   goal: Vec | null = null;
@@ -62,6 +66,8 @@ export class Bot {
   private dodgeDir: { x: number; z: number } | null = null;
 
   constructor(readonly fight: Fight, readonly skill: Skill = ORDINARY, seed: number | string = 'bot', readonly use: { ranged?: boolean; hook?: boolean; heavy?: boolean } = { ranged: true, hook: true, heavy: true }) { this.rng = new Rng(seed); }
+
+  holds(cam: SpringCamera): this { this.cam = cam; this.look = cam; return this; }
 
   /** world stick */
   private stick(x: number, z: number, k = 1): void {
@@ -84,7 +90,7 @@ export class Bot {
       hand.release('fire');
       if (this.goal) {
         const x = this.goal.x - p.x, z = this.goal.z - p.z;
-        this.look.yaw += angDiff(this.look.yaw, Math.atan2(-x, -z)) * 0.08; this.look.pitch *= 0.95;
+        this.turn(angDiff(this.look.yaw, Math.atan2(-x, -z)) * 0.08, -0.05 * (this.look.pitch + 0.08));
         this.walkTo(this.goal, Math.hypot(x, z));
       }
       return;
@@ -142,11 +148,21 @@ export class Bot {
     }
     this.foe = best;
   }
+  private turn(yaw: number, pitch: number): void {
+    if (this.cam) this.cam.turn(-yaw, -pitch); else { this.look.yaw += yaw; this.look.pitch += pitch; }
+  }
   private lookAt(t: Foe): void {
+    if (this.cam && this.fight.fighter.drawn === 'melee') return this.glance(this.cam, t);
     const f = this.fight, e = f.fighter.eye, c = t.chest, dx = c.x - e.x, dy = c.y - e.y, dz = c.z - e.z, k = 1 - Math.exp(-9 * M.tick), wob = this.skill.aim;
     const yaw = Math.atan2(-dx, -dz) + Math.sin(f.time * 2.3) * wob, pitch = Math.atan2(dy, Math.hypot(dx, dz)) + Math.sin(f.time * 3.1) * wob;
-    this.look.yaw += angDiff(this.look.yaw, yaw) * k;
-    this.look.pitch += (clamp(pitch, -1.2, 1.2) - this.look.pitch) * k;
+    this.turn(angDiff(this.look.yaw, yaw) * k, (clamp(pitch, -1.2, 1.2) - this.look.pitch) * k);
+  }
+
+  /** in a melee the right thumb is on the buttons: it swipes only when whoever it fights has left the screen */
+  private glance(cam: SpringCamera, t: Foe): void {
+    const p = this.fight.hero.pos, d = angDiff(cam.yaw, Math.atan2(p.x - t.pos.x, p.z - t.pos.z));
+    if (Math.abs(d) > 0.6) this.swipe += M.tick; else if (Math.abs(d) < 0.25) this.swipe = 0;
+    if (this.swipe > 0.35) cam.turn(-clamp(d, -3.5 * M.tick, 3.5 * M.tick), 0);
   }
 
   // ---------------------------------------------------------------- not being hit

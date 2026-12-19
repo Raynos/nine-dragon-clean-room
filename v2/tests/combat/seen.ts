@@ -1,0 +1,39 @@
+// What a camera shows of a foe, worked out apart from the camera's own code: points all over the body, each one
+// on the screen or not, behind a wall or not, behind the hero or not.
+import RAPIER from '@dimforge/rapier3d-compat';
+import type { SpringCamera } from '../../src/actors/camera';
+import type { Vec } from '../../src/core/hook';
+import { G_PLATFORM, G_WORLD, groups, type Physics } from '../../src/core/physics';
+import type { Foe } from '../../src/foes/foe';
+import { M } from '../../src/metrics';
+
+const SOLID = groups(0xffff, G_WORLD | G_PLATFORM);
+/** nearest the line a-b comes to the upright axis of a body standing at `feet`: closer than its radius hides b */
+function covered(a: Vec, b: Vec, feet: Vec, r: number, h: number): boolean {
+  for (let i = 1; i < 60; i++) {
+    const t = i / 60, x = a.x + (b.x - a.x) * t, y = a.y + (b.y - a.y) * t, z = a.z + (b.z - a.z) * t;
+    const ay = Math.max(feet.y + r, Math.min(feet.y + h - r, y));
+    if (Math.hypot(x - feet.x, y - ay, z - feet.z) < r) return true;
+  }
+  return false;
+}
+/** the share of the foe that can be seen: 0 to 1 */
+export function seen(cam: SpringCamera, phys: Physics, aspect: number, hero: Vec, f: Foe, why?: { off: number; wall: number; hero: number }): number {
+  const e = cam.eye, { yaw, pitch } = cam.look, sy = Math.sin(yaw), cy = Math.cos(yaw), sp = Math.sin(pitch), cp = Math.cos(pitch);
+  const tv = Math.tan((cam.fov * Math.PI) / 360), dx = f.pos.x - e.x, dz = f.pos.z - e.z, l = Math.hypot(dx, dz) || 1, sx = -dz / l, sz = dx / l;
+  let n = 0, ok = 0;
+  for (const up of [0.1, 0.3, 0.5, 0.7, 0.9]) for (const side of [-0.7, 0, 0.7]) {
+    n++;
+    const p = { x: f.pos.x + sx * side * f.kind.radius, y: f.pos.y + up * f.kind.height, z: f.pos.z + sz * side * f.kind.radius };
+    const x = p.x - e.x, y = p.y - e.y, z = p.z - e.z;
+    const ahead = -sy * cp * x + sp * y - cy * cp * z, right = cy * x - sy * z, above = sy * sp * x + cp * y + cy * sp * z;
+    if (ahead < 0.1 || Math.abs(right) > ahead * tv * aspect || Math.abs(above) > ahead * tv) { if (why) why.off++; continue; }
+    const d = Math.hypot(x, y, z);
+    if (phys.cast(e.x, e.y, e.z, x / d, y / d, z / d, d - 0.02)) { if (why) why.wall++; continue; }
+    if (cam.heroShown && covered(e, p, hero, M.bodyRadius, 2 * (M.bodyRadius + M.bodyHalfHeight))) { if (why) why.hero++; continue; }
+    ok++;
+  }
+  return ok / n;
+}
+export const inSolid = (cam: SpringCamera, phys: Physics): boolean =>
+  !!phys.world.intersectionWithShape(cam.eye, { x: 0, y: 0, z: 0, w: 1 }, new RAPIER.Ball(M.lensRadius - 0.005), undefined, SOLID);

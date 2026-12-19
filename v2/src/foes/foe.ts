@@ -76,7 +76,7 @@ export class Foe {
   private slipRest = 0;
   private stunFor = 0;
   /** when the hero last did it harm */
-  private hurtAt = -Infinity;
+  hurtAt = -Infinity;
   private way: Way[] | null = null;
   private wayT = 0;
   private wayTo: Vec | null = null;

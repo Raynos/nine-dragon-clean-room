@@ -75,6 +75,40 @@ export const WEAPONS = {
   },
 } as const satisfies Record<WeaponId, Melee | Ranged>;
 
+/** how the camera frames a melee (combat/framing.ts): angles in radians, lengths in metres */
+export const FRAME = {
+  /** whom it frames: an attacker this near, else whoever is this near */
+  attacker: 12,
+  near: 7,
+  /** a new foe must have the better claim this long before the camera changes its mind */
+  settle: 0.35,
+  /** the boom let out by this factor, and the look point raised */
+  boom: 1.12,
+  rise: 0.2,
+  /** ways it may stand: off the line to the foe, to either side; and tilts down from where the player points it */
+  off: [0, 0.18, 0.34, 0.52],
+  /** and this one on level ground */
+  level: -0.26,
+  tilt: [0.25, 0.05, -0.12, -0.26, -0.4, -0.55],
+  /** what a shot is worth: the foe seen, less turning there (a radian), tilting, and a boom cut short */
+  turnCost: 0.22,
+  tiltCost: 0.18,
+  shortCost: 0.5,
+  hold: 0.08,
+  /** looks for a better one this often (s) */
+  every: 0.1,
+  /** it never turns until the player's hand has been off the camera this long, and then no faster than this (rad/s) */
+  handsOff: 0.6,
+  turnRate: 1.6,
+  /** ... unless the foe is off the screen: up to this, the more the further round he is */
+  turnFar: 3.4,
+  ease: 3.6,
+  /** the other one who matters (a second attacker, or the one being fought while another attacks) counts this much */
+  second: 0.55,
+  /** in and out of a fight's framing (1/s) */
+  blend: 3,
+} as const;
+
 /** the rules of a fight */
 export const RULES = {
   /** an attack pressed early waits this long for its turn; so do a dodge and a jump */

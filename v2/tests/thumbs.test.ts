@@ -118,7 +118,7 @@ describe('the course by two thumbs', () => {
   it('both ledges, at the limit and at the fair size', () => {
     for (const l of [course.stations.ledgeJump.inside, course.stations.ledgeJump.design!]) expect(jumpAt(place, l)).toBe(true);
     for (const l of [course.stations.ledgeDoubleJump.inside, course.stations.ledgeDoubleJump.design!]) expect(jumpAt(place, l, { double: true })).toBe(true);
-  });
+  }, 30_000); // a second or two alone; the fights run beside it
   it('all three gaps, at the limit and at the fair size', () => {
     const S = course.stations;
     for (const k of ['inside', 'design'] as const) {
