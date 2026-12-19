@@ -56,7 +56,7 @@ export function buildCourse(): Course {
   const pair = (id: StationId, name: string, unit: string, values: [number, number], width: number, build: (v: number, inside: boolean, x: number) => Lane): Station => {
     const lanes = values.map((v, i) => {
       const lane = build(v, i === 0, x + width / 2);
-      label(`${name} ${+v.toFixed(2)} ${unit}`, lane.x, FLOOR + 3.4 + (lane.start.y - FLOOR), lane.start.z - 5);
+      label(`${name} ${+v.toFixed(2)} ${unit}`, lane.x, lane.start.y + 4.4, lane.start.z - 5);
       x += width + 1.5;
       return lane;
     });

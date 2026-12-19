@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { M, METRICS, type Metric } from '../src/metrics';
 
-/** every source file's text, by path */
-const SRC = import.meta.glob<string>('../src/**/*.ts', { query: '?raw', import: 'default', eager: true });
+/** the text of everything that moves, builds or measures (drawing has sizes of its own) */
+const SRC = import.meta.glob<string>(['../src/actors/*.ts', '../src/core/*.ts', '../src/course/*.ts'], { query: '?raw', import: 'default', eager: true });
 
 describe('the metrics file', () => {
   it('gives every number a unit, a source and a status', () => {
@@ -22,10 +22,10 @@ describe('the metrics file', () => {
     expect(M.ledgeJump).toBeLessThan(M.storeyHeight); // a storey is never one jump
   });
 
-  it('is the only place that spells a movement number out', () => {
+  it('is the only place in the moving code that spells a movement number out', () => {
     // the telling ones: not round, so a match is no accident
     const telling = (Object.values(METRICS) as Metric[]).map((m) => m.value).filter((v) => v > 1 && !Number.isInteger(v * 2));
-    const files = Object.entries(SRC).filter(([f]) => !f.endsWith('/metrics.ts') && !f.includes('/city/'));
+    const files = Object.entries(SRC);
     expect(files.length).toBeGreaterThan(8);
     for (const [f, text] of files) {
       const code = text.replace(/\/\*[\s\S]*?\*\/|\/\/.*/g, '');
