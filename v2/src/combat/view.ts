@@ -5,6 +5,7 @@ import * as THREE from 'three/webgpu';
 import { float, fract, positionWorld, step } from 'three/tsl';
 import type { SpringCamera } from '../actors/camera';
 import { clamp, TAU } from '../core/rng';
+import { KIND_IDS, KINDS } from '../foes/data';
 import type { Foe } from '../foes/foe';
 import { tellProgress } from '../foes/foe';
 import type { Shared } from '../town/shared';
@@ -147,12 +148,13 @@ export class FightView {
     this.sparks.push({ mesh, left: secs });
   }
 
-  private body(f: Foe): Body {
+  private body(f: Pick<Foe, 'kind' | 'rare'>): Body {
     const k = f.kind, group = new THREE.Group(), lean = new THREE.Group();
     const skin = new THREE.MeshStandardNodeMaterial({ color: k.tint, roughness: 0.65, emissive: WARN, emissiveIntensity: 0 });
     const dark = new THREE.MeshStandardNodeMaterial({ color: 0x1b1d22, roughness: 0.5 });
     const add = (g: THREE.BufferGeometry, m: THREE.Material, x: number, y: number, z: number) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = true; lean.add(o); return o; };
-    const real = this.people?.take(f) ?? null;
+    // (the warm-up's one of each is a stand-in: it is no foe, and takes nobody's body)
+    const real = 'pos' in f ? this.people?.take(f as Foe) ?? null : null;
     let arm: THREE.Mesh | null = null;
     if (!real) {
       add(new THREE.CapsuleGeometry(k.radius, k.height - 2 * k.radius, 8, 20), skin, 0, k.height / 2, 0);
@@ -175,6 +177,18 @@ export class FightView {
     group.add(lean, bar, jade, mark);
     this.scene.add(group);
     return { group, lean, skin, arm, bar, fill, paper, jade, bang: mark, real };
+  }
+
+  /** one of everything a fight may draw, for the warm-up behind the title (game/warm.ts) */
+  stock(): THREE.Group {
+    const all = new THREE.Group(), put = (g: THREE.BufferGeometry, ...ms: THREE.Material[]): void => { for (const m of ms) all.add(new THREE.Mesh(g, m)); };
+    for (const kind of KIND_IDS.map((id) => KINDS[id])) { const b = this.body({ kind, rare: false }); this.scene.remove(b.group); all.add(b.group); }
+    const rim = edge([[0, 0], [1, 0], [1, 1], [0, 1]], 0.1);
+    put(this.unit, this.faint, this.full, this.striped, this.filled, this.bolt, this.foeShot, glow(BOLT, 0.95));
+    put(this.shape(0, 1, 360), this.striped, this.filled, this.bladeSkin);
+    put(rim, this.dark, this.light); put(rim.toNonIndexed(), this.dark, this.light);
+    put(new THREE.SphereGeometry(1, 24, 16), this.smoke);
+    return all;
   }
 
   private drawFoe(f: Foe, b: Body, dt: number): void {

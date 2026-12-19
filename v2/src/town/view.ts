@@ -118,8 +118,10 @@ export class TownView {
    */
   async rehearse(drawn: () => Promise<void>): Promise<void> {
     for (const o of this.group.children) o.visible = false;
+    for (const b of this.pool) b.laden(true);
     for (const o of [...this.group.children]) { const cull = o.frustumCulled; o.frustumCulled = false; o.visible = true; await drawn(); o.visible = false; o.frustumCulled = cull; }
     for (const o of this.group.children) o.visible = true;
+    for (const b of this.pool) b.laden(false);
   }
   ready(): void { for (const b of [...this.pool, ...this.own.values()]) b.hero.group.visible = false; this.playing = true; }
   private playing = false;

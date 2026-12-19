@@ -5,6 +5,7 @@ import { centroid, pathLength } from '../city/geom';
 import { PLAN } from '../city/plan';
 import type { DistrictId, Vec3 } from '../city/types';
 import type { Vec } from '../core/hook';
+import { G_WORLD, type Physics } from '../core/physics';
 import type { HandCity } from '../ground/city';
 import type { Nav } from '../foes/nav';
 import { PLACES, type Where } from '../quests/places';
@@ -49,4 +50,18 @@ export function groundOf(w: string, nav: Nav): Vec {
   const p = pointOf(w);
   for (const r of [2, 6, 14]) { const n = nav.nearest(p, r); if (n) return n; }
   return p;
+}
+
+/** With nowhere to be: a point the open way, along the road they stand on, else wherever there is most room. Never a wall. */
+export function openWay(p: Vec, phys: Physics): Vec {
+  let on: { off: number; way: number } | null = null;
+  for (const r of hand?.roads ?? []) for (let i = 0; i + 1 < r.path.length; i++) {
+    const [a, b] = [r.path[i], r.path[i + 1]], dx = b[0] - a[0], dz = b[2] - a[2], l2 = dx * dx + dz * dz || 1, t = Math.max(0, Math.min(1, ((p.x - a[0]) * dx + (p.z - a[2]) * dz) / l2));
+    const off = Math.hypot(p.x - a[0] - dx * t, p.z - a[2] - dz * t) + Math.abs(p.y - a[1] - (b[1] - a[1]) * t) * 3;
+    if (off < 12 && (!on || off < on.off)) on = { off, way: Math.atan2(dx, dz) };
+  }
+  // (a road runs both ways; off one, all round)
+  const ways = on ? [on.way, on.way + Math.PI] : Array.from({ length: 16 }, (_, k) => (k * Math.PI) / 8);
+  const room = (w: number): number => phys.cast(p.x, p.y + 1.6, p.z, Math.sin(w), 0, Math.cos(w), 80, G_WORLD)?.t ?? 80, way = ways.reduce((a, b) => (room(b) > room(a) + 0.5 ? b : a));
+  return { x: p.x + Math.sin(way) * 10, y: p.y, z: p.z + Math.cos(way) * 10 };
 }

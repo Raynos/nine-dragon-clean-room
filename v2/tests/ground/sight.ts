@@ -13,10 +13,12 @@ export interface Stretch {
   built?: { near: number; up: readonly [number, number] };
   /** or one landmark of the place, by its name there */
   mark?: string;
+  /** or the one thing on it that says what it is: the piece at this point */
+  piece?: P3;
 }
 /** in the order they are walked */
 export const STRETCHES: readonly Stretch[] = [
-  { from: 'dragon-gate-square:way-in', to: 'dragon-gate-square:heart', what: 'the temple over the end of the road', mark: 'fook-tak' },
+  { from: 'dragon-gate-square:way-in', to: 'dragon-gate-square:heart', what: 'the gold board of the temple, over the end of the road', piece: [28.6, 270.6, -2] },
   { from: 'dragon-gate-square:heart', to: 'dragon-gate-square:first-scene', what: 'the stairs, and Old Yeung at them' },
   { from: 'dragon-gate-square:ling', to: 'dragon-gate-square:tea-stall', what: 'the tea stall', built: { near: 5, up: [1.2, 5] } },
   { from: 'dragon-gate-square:tea-stall', to: 'dragon-gate-square:clock-yard', what: 'the broken clock', mark: 'broken-clock' },
@@ -34,10 +36,10 @@ const p3 = (v: Vec, up: number): P3 => [v.x, v.y + up, v.z];
 export function sight(city: HandCity, nav: FlatNav, s: Stretch): Sight {
   // (a thing of the next District is seen past everything in this one)
   const all = { parts: [...city.builds.values()].flatMap((b) => b.parts) } as unknown as Build, eyes = eyesOf(city, all), to = city.spot(s.to), from = city.spot(s.from);
-  const things: Part[] = s.mark ? [...city.builds.values()].flatMap((b) => b.parts.filter((p) => p.mark !== undefined && b.marks[p.mark].id === s.mark)) : s.built ? all.parts.filter((p) => !p.ghost && Math.hypot(p.x - to.x, p.z - to.z) < s.built!.near && p.y - to.y > s.built!.up[0] && p.y - to.y < s.built!.up[1]) : [];
+  const things: Part[] = s.piece ? all.parts.filter((p) => Math.hypot(p.x - s.piece![0], p.y - s.piece![1], p.z - s.piece![2]) < 0.6) : s.mark ? [...city.builds.values()].flatMap((b) => b.parts.filter((p) => p.mark !== undefined && b.marks[p.mark].id === s.mark)) : s.built ? all.parts.filter((p) => !p.ghost && Math.hypot(p.x - to.x, p.z - to.z) < s.built!.near && p.y - to.y > s.built!.up[0] && p.y - to.y < s.built!.up[1]) : [];
   const sees = (at: Vec): boolean => {
     const e = p3(at, EYE);
-    if (!s.built && !s.mark) return eyes.clear(e, p3(to, 1.5), 0.6);
+    if (!s.built && !s.mark && !s.piece) return eyes.clear(e, p3(to, 1.5), 0.6);
     return things.some((p) => { const d = [p.x - e[0], p.y - e[1], p.z - e[2]], l = Math.hypot(d[0], d[1], d[2]); return eyes.look(e, [d[0] / l, d[1] / l, d[2] / l], l + 1)?.part === p; });
   };
   const way = nav.path(from, to), out: Sight = { what: s.what, atStart: sees(from), far: 0, blind: 0, blindAt: null, walk: !!way };

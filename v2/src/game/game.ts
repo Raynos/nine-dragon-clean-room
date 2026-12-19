@@ -18,16 +18,14 @@ import { angDiff } from '../core/rng';
 import type { Nav } from '../foes/nav';
 import { M } from '../metrics';
 import { QuestLog, type Facts, type QuestEvent } from '../quests/log';
-import { MAIN } from '../quests/main';
 import { PEOPLE, type PersonId } from '../quests/people';
-import { SIDES } from '../quests/sides';
 import type { Beat, Choice, LineRef, Quest, SceneId, Step } from '../quests/types';
 import { words, type Words } from '../quests/words';
 import type { Columns } from '../world/columns';
 import { CityDens } from './dens';
 import { Folk } from './folk';
 import { EDGE, Progress, type Grown } from './progress';
-import { freshSave, type GameSave } from './state';
+import { built, freshSave, type GameSave } from './state';
 import { Ways } from './way';
 import { buy, LINING, SELLERS, WARES, type WareId } from './shop';
 import { groundOf, handCity, known, nameOf, pointOf } from './where';
@@ -125,7 +123,7 @@ export class Game {
     const cols = 'plan' in s.cols ? s.cols : null;
     this.nav = cols ? CityNav.all(cols) : (s.cols as Nav);
     this.progress = new Progress(this.save.progress);
-    this.log = new QuestLog([...MAIN, ...SIDES].filter((q) => handCity()?.places.some((p) => p.id === q.district) ?? true), this.save.quests);
+    this.log = new QuestLog(built(), this.save.quests);
     this.camps = [{ ...this.save.spot, at: { ...this.save.spot.at } }];
     this.street = this.save.spot.on;
     this.rescue = new Rescue(s.hero, () => this.camps[this.camps.length - 1].at);
@@ -446,6 +444,8 @@ export class Game {
 
   // ---------------------------------------------------------------- where to
   /** where the tracked step points */
+  /** nothing left of the main line that is built: what is left is to walk about */
+  get over(): boolean { const { log } = this; return !log.quests.some((q) => q.main && (log.open(q) || log.step(q.id))); }
   target(): Target | null {
     const t = this.log.tracked();
     if (!t) return null;

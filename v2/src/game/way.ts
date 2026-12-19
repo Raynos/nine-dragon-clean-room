@@ -19,6 +19,8 @@ export const BROKEN: readonly string[] = [
 ];
 /** steeper than this is a stair or a climb, not a street that slopes */
 const STAIR = 0.2;
+/** a drop of more than this is worth saying: the way goes down here (m) */
+const JUMP = 1.5;
 /** the marker stands this far ahead at most, and no nearer than this while there is way left (m) */
 const AHEAD = 24, LEAST = 5;
 
@@ -145,19 +147,21 @@ export class Ways {
    * no corner of it: so the marker holds still, and never leads up the balcony that happens to be overhead.
    */
   private follow(h: Vec, goal: Vec, nav: Nav): { at: Vec; left: number; stairs: boolean } | null {
+    // (a body at a roof's edge or against a wall stands off the walked floor: it looks from the nearest spot that is on it)
+    const eye = nav.lineClear(h, h) ? h : nav.nearest(h, 2.5) ?? h;
     for (let again = 0; again < 2; again++) {
       if (again || !this.trail || dist(this.trail.goal, goal) > 1.5) {
         const way = nav.path(h, goal);
         if (!way) { this.trail = null; return null; }
         const left = way.map(() => 0), stairs = way.map(() => false);
-        for (let k = way.length - 2; k >= 0; k--) { left[k] = left[k + 1] + dist(way[k], way[k + 1]); stairs[k] = stairs[k + 1] || (!way[k + 1].drop && this.stairs(way[k], way[k + 1], nav)); }
+        for (let k = way.length - 2; k >= 0; k--) { left[k] = left[k + 1] + dist(way[k], way[k + 1]); stairs[k] = stairs[k + 1] || (way[k + 1].drop ? way[k].y - way[k + 1].y > JUMP : this.stairs(way[k], way[k + 1], nav)); }
         this.trail = { goal: { ...goal }, way, left, stairs, on: 0 };
       }
       const { way, left, stairs, on } = this.trail;
       for (let k = way.length - 1; k >= on; k--) {
         // (an edge to step off: the foot of it, once they are at the edge)
         const p = way[k], d = dist(h, p), edge = p.drop && k > 0 && Math.hypot(h.x - way[k - 1].x, h.z - way[k - 1].z) < 1;
-        if (!edge && !nav.lineClear(h, p)) continue;
+        if (!edge && !nav.lineClear(eye, p)) continue;
         // (at the corner itself: on to the next, which is in sight from it)
         if (d < 0.8 && k + 1 < way.length) { this.trail.on = k + 1; return { at: way[k + 1], left: d + left[k], stairs: stairs[k] }; }
         this.trail.on = k;
@@ -165,7 +169,9 @@ export class Ways {
         return { at: t < 1 ? nav.nearest(q, 2) ?? q : k === way.length - 1 ? goal : p, left: d + left[k], stairs: stairs[k] || (!edge && this.stairs(h, p, nav)) };
       }
     }
-    return null;
+    // (a way just found holds, though a line to its first corner grazes something: never the streets' way round instead)
+    const { way, left, stairs } = this.trail!, d = dist(h, way[0]);
+    return { at: way.length > 1 ? way[0] : goal, left: d + left[0], stairs: stairs[0] };
   }
   /** how far it still is from `h` to `goal`, and where to run now: always somewhere the hero can simply walk at. `stairs`: one is on the way */
   to(h: Vec, goal: Vec, nav: Nav): { at: Vec; left: number; stairs: boolean } {

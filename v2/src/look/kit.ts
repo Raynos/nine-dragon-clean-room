@@ -206,6 +206,8 @@ export class KitChunk {
       mesh.computeBoundingBox();
       mesh.matrixAutoUpdate = false;
       if (part.small) mesh.layers.set(LAYER_SMALL);
+      mesh.receiveShadow = true;
+      mesh.castShadow = !part.small && kit.tier.name !== 'phone';
       mesh.name = `kit:${part.mat}`;
       group.add(mesh);
     }
@@ -225,6 +227,8 @@ export class KitChunk {
       const mesh = new THREE.Mesh(geo, material);
       mesh.matrixAutoUpdate = false;
       if (s.small) mesh.layers.set(LAYER_SMALL);
+      mesh.receiveShadow = true;
+      mesh.castShadow = !s.small;
       mesh.name = `static:${mat}`;
       group.add(mesh);
     }
@@ -240,12 +244,15 @@ export class KitChunk {
 export class KitBatch {
   readonly group = new THREE.Group();
   private readonly parts = new Map<Built, { mesh: THREE.InstancedMesh; room: number; from: Bucket[] }>();
+  /** parts that are the same shape in the same material are one mesh: every pane of glass in the city is one draw */
+  private readonly same = new Map<string, Built>();
   constructor(private readonly kit: Kit) {}
 
   /** show exactly these chunks; returns how many parts were written */
   set(chunks: readonly KitChunk[]): number {
     const all = new Map<Built, Bucket[]>();
-    for (const c of chunks) for (const [part, b] of c.buckets) { const l = all.get(part); if (l) l.push(b); else all.set(part, [b]); }
+    const one = (part: Built): Built => { const k = `${part.geo.id}|${part.mat}|${part.small ? 1 : 0}`; let c = this.same.get(k); if (!c) this.same.set(k, (c = part)); return c; };
+    for (const c of chunks) for (const [part, b] of c.buckets) { const key = one(part), l = all.get(key); if (l) l.push(b); else all.set(key, [b]); }
     let wrote = 0;
     for (const [part, p] of this.parts) if (!all.has(part)) { p.from = []; p.mesh.count = 0; p.mesh.visible = false; }
     for (const [part, list] of all) {
@@ -286,6 +293,8 @@ export class KitBatch {
     const mesh = new THREE.InstancedMesh(geo, material, room);
     mesh.matrixAutoUpdate = false;
     if (part.small) mesh.layers.set(LAYER_SMALL);
+    mesh.receiveShadow = true;
+    mesh.castShadow = !part.small && this.kit.tier.name !== 'phone';
     mesh.name = `kit:${part.mat}`;
     return mesh;
   }

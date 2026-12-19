@@ -1,0 +1,239 @@
+// A hand-built place, dressed. The input is a Build (src/places/build.ts): parts, each a box or a drum with a
+// shade that says what it is, walls of homes written as text (one letter a bay), and marks where a set piece
+// stands. Homes are drawn by the kit's own bays, a module a letter; every other part by the material its shade
+// asks for; all of it lands in one chunk, so a whole District is a few dozen draws and is dressed before it is seen.
+//
+// The shapes below are the Build's own, written out here so the look does not import the places lane.
+import * as THREE from 'three/webgpu';
+import { Geo, S, type SurfaceId } from './geo';
+import { KitBatch, type KitChunk } from './kit';
+import { rng } from './rng';
+import type { Look } from './index';
+
+export interface PlacePart {
+  shade: string;
+  x: number; y: number; z: number; hx: number; hy: number; hz: number;
+  rot?: { x: number; y: number; z: number; w: number };
+  drum?: boolean; soft?: boolean; ghost?: boolean;
+  /** set on what homes() made itself: the kit draws that wall, so the part is left out */
+  home?: number;
+  /** set on what stands in for a set piece: the look's own model is drawn instead */
+  mark?: number;
+  /** which paint, where the builder cares: an index into PAINTS, or a colour */
+  paint?: number | readonly [number, number, number];
+}
+export interface PlaceFace { along: 'x' | 'z'; at: number; out: 1 | -1 }
+export interface HomeWall {
+  face: PlaceFace;
+  u: readonly [number, number];
+  y0: number;
+  /** one string a storey, the top one first, one letter a bay (see LETTERS) */
+  rows: readonly string[];
+  h?: number;
+  back?: number;
+  seed?: number;
+  paint?: number | readonly [number, number, number];
+}
+export interface PlaceMark { kind: string; at: readonly [number, number, number]; yaw: number; size?: readonly [number, number, number]; id?: string }
+export interface PlaceInput { parts: readonly PlacePart[]; walls?: readonly HomeWall[]; marks?: readonly PlaceMark[] }
+export interface PlaceDress {
+  group: THREE.Group;
+  chunk: KitChunk;
+  count: { parts: number; bays: number; marks: number; triangles: number; draws: number };
+}
+
+type RGB = readonly [number, number, number];
+const ST = 3.5, BAY = 3.2;
+/** the kit's own plaster, linear: what a bay's tint multiplies. A loose wall in the same paint is this times the tint. */
+const PLASTER: RGB = [0.318, 0.296, 0.253];
+
+/**
+ * What people paint a house with, by the Build's shade for it: the tint a kit bay takes. The colours are chosen
+ * for sunlight: with the plaster under them and the day's lift they land near 0.65 at their brightest.
+ */
+export const HOME_PAINT: Record<string, RGB> = {
+  wall: [1.2, 1.13, 0.98], ochre: [1.3, 0.97, 0.5], blush: [1.32, 0.85, 0.74], mint: [0.74, 1.08, 0.88], pale: [0.8, 1.0, 1.32],
+};
+const paintList = Object.values(HOME_PAINT);
+
+/**
+ * What a shade is made of by day: surface, colour, and whether its colour is one of several by place. The kit
+ * lifts its colours in sunlight (surface.ts), so these are written under the albedo they end at.
+ */
+const SHADES: Record<string, { s: SurfaceId; c: RGB; pick?: readonly RGB[] }> = {
+  floor: { s: S.stone, c: [0.34, 0.31, 0.27] },
+  wall: { s: S.plaster, c: [0.38, 0.33, 0.25] },
+  ochre: { s: S.plaster, c: [0.41, 0.29, 0.13] }, blush: { s: S.plaster, c: [0.42, 0.25, 0.19] },
+  mint: { s: S.plaster, c: [0.24, 0.32, 0.22] }, pale: { s: S.plaster, c: [0.25, 0.3, 0.33] },
+  mass: { s: S.concrete, c: [0.36, 0.35, 0.32] },
+  slab: { s: S.concrete, c: [0.4, 0.38, 0.35] },
+  trim: { s: S.paintedMetal, c: [0.1, 0.12, 0.12] },
+  bars: { s: S.paintedMetal, c: [0.12, 0.3, 0.25] },
+  room: { s: S.plaster, c: [0.1, 0.1, 0.11] },
+  dark: { s: S.plaster, c: [0.05, 0.06, 0.07] },
+  metal: { s: S.corrugated, c: [0.42, 0.45, 0.46], pick: [[0.42, 0.45, 0.46], [0.2, 0.4, 0.36], [0.5, 0.3, 0.22], [0.25, 0.36, 0.5], [0.46, 0.46, 0.43]] },
+  rail: { s: S.paintedMetal, c: [0.16, 0.4, 0.33], pick: [[0.16, 0.4, 0.33], [0.5, 0.15, 0.1], [0.22, 0.24, 0.26]] },
+  wood: { s: S.timber, c: [0.36, 0.24, 0.14] },
+  cloth: { s: S.cloth, c: [0.62, 0.62, 0.58], pick: [[0.62, 0.62, 0.58], [0.3, 0.48, 0.66], [0.68, 0.55, 0.16], [0.66, 0.36, 0.45], [0.26, 0.55, 0.42], [0.64, 0.64, 0.64]] },
+  red: { s: S.cloth, c: [0.6, 0.08, 0.05] },
+  gold: { s: S.gold, c: [0.85, 0.62, 0.2] },
+  plant: { s: S.foliage, c: [0.05, 0.13, 0.035], pick: [[0.05, 0.13, 0.035], [0.065, 0.15, 0.04], [0.04, 0.11, 0.045]] },
+  far: { s: S.concrete, c: [0.38, 0.41, 0.46] },
+  warm: { s: S.emissive, c: [2.2, 1.5, 0.7] }, dim: { s: S.emissive, c: [1.2, 0.8, 0.4] },
+  cold: { s: S.emissive, c: [1.2, 1.7, 2.0] }, jade: { s: S.emissive, c: [0.5, 1.8, 1.3] }, rose: { s: S.emissive, c: [2.2, 0.6, 0.9] },
+  glow: { s: S.emissive, c: [2.6, 0.3, 0.12] },
+  lamp: { s: S.emissive, c: [3.0, 2.2, 1.2] }, tube: { s: S.emissive, c: [2.2, 2.4, 2.6] }, ember: { s: S.emissive, c: [2.6, 0.9, 0.2] },
+  sign: { s: S.paintedMetal, c: [0.05, 0.05, 0.055] },
+};
+/** a sheet of one of the house paints, or of red, is cloth: an awning, a canopy over a road, a banner */
+const SHEET: Record<string, RGB> = { red: [0.62, 0.08, 0.05], ochre: [0.7, 0.5, 0.13], pale: [0.56, 0.64, 0.7], mint: [0.28, 0.58, 0.44], blush: [0.7, 0.4, 0.42], wall: [0.64, 0.62, 0.56], cloth: [0.62, 0.62, 0.58] };
+
+/**
+ * A letter of a homes wall (places/build.ts homes()), as the kit builds it: the bay, which of its shapes, and what
+ * hangs on it.
+ *   flat:       w small window   W wide window   t two tall slits   L small window, washing out   c cold white window
+ *               T window under an awning   D door   s shutter   A blank with a cooler   # blank   . no wall at all
+ *   balconies:  B bars   P concrete parapet   S sheet iron, washing over it
+ *   out of the wall:  C a caged window   G a whole balcony in a cage   X a room built on
+ */
+type Hang = readonly [module: string, x: number, y: number, z: number, chance?: number];
+const LETTERS: Record<string, { bay: string; variant?: number; add?: readonly Hang[] }> = {
+  '#': { bay: 'bay.blank' },
+  w: { bay: 'bay.window', add: [['planter', 0.45, 1.0, 0.16, 0.22], ['attach.ac', -0.2, 0.2, 0, 0.14]] },
+  W: { bay: 'bay.wide' }, c: { bay: 'bay.wide' },
+  t: { bay: 'bay.window', variant: 1 },
+  L: { bay: 'bay.window', add: [['attach.laundry', 0, 1.15, 0.05]] },
+  T: { bay: 'bay.window', add: [['attach.awning', 0, 3.05, 0]] },
+  D: { bay: 'bay.door' },
+  s: { bay: 'bay.shop', add: [['attach.awning', 0, 3.0, 0.1, 0.5]] },
+  A: { bay: 'bay.blank', add: [['attach.ac', 0, 1.2, 0]] },
+  B: { bay: 'bay.balcony', variant: 1, add: [['planter', -0.8, 0.16, 0.6, 0.7], ['planter', 0.7, 0.16, 0.55, 0.35]] },
+  P: { bay: 'bay.balcony', variant: 0, add: [['planter', 0.6, 1.11, 0.98, 0.6], ['planter', -0.5, 1.11, 0.98, 0.3]] },
+  S: { bay: 'bay.balcony', variant: 0, add: [['attach.laundry', 0, 1.3, 1.0]] },
+  C: { bay: 'bay.window', add: [['attach.cage', 0, 0.85, 0], ['planter', 0.3, 0.9, 0.35, 0.6]] },
+  G: { bay: 'bay.balcony', variant: 1, add: [['attach.cage', 0, 1.2, 1.0]] },
+  X: { bay: 'bay.room' },
+};
+
+/** Dress a Build. Nothing is added to the scene: add `group` when the place should be seen. */
+export function dressPlace(look: Look, input: PlaceInput, o: { seed?: number; setPiece?: (chunk: KitChunk, mark: PlaceMark, parts: readonly PlacePart[]) => boolean } = {}): PlaceDress {
+  const chunk = dressInto(look, input, o);
+  const group = new THREE.Group(), statics = chunk.chunk.buildStatics(), batch = new KitBatch(look.kit);
+  batch.set([chunk.chunk]);
+  group.add(statics, batch.group);
+  group.name = 'place';
+  return { group, chunk: chunk.chunk, count: { ...chunk.count, triangles: chunk.chunk.triangles, draws: statics.children.length + batch.group.children.length } };
+}
+
+/** The same, into a chunk that is not built yet: several places then share one batch (see placed.ts). */
+export function dressInto(look: Look, input: PlaceInput, o: { seed?: number; setPiece?: (chunk: KitChunk, mark: PlaceMark, parts: readonly PlacePart[]) => boolean } = {}): { chunk: KitChunk; count: { parts: number; bays: number; marks: number } } {
+  const chunk = look.kit.chunk(), phone = look.tier.name === 'phone';
+  const big = new Geo(), small = new Geo();
+  const q = new THREE.Quaternion(), one = new THREE.Vector3(1, 1, 1), m = new THREE.Matrix4(), v = new THREE.Vector3();
+  let parts = 0, bays = 0, marks = 0;
+
+  // ---- set pieces: the look's own models on the marked spots ----
+  const drawn = new Set<number>();
+  const own = new Map<number, PlacePart[]>();
+  for (const p of input.parts) if (p.mark !== undefined) { const l = own.get(p.mark); if (l) l.push(p); else own.set(p.mark, [p]); }
+  (input.marks ?? []).forEach((mk, i) => { if (o.setPiece?.(chunk, mk, own.get(i) ?? [])) { drawn.add(i); marks++; } });
+
+  // ---- parts, by shade ----
+  // a colour that is one of several is chosen by where the part stands, so a building is one paint from foot to roof
+  const here = (p: PlacePart, n: number) => { const h = Math.sin(Math.floor(p.x / 9) * 12.9898 + Math.floor(p.z / 9) * 78.233 + n * 3.7) * 43758.5453; return h - Math.floor(h); };
+  for (const p of input.parts) {
+    if (p.ghost || p.shade === 'folk' || p.home !== undefined || (p.mark !== undefined && drawn.has(p.mark))) continue;
+    const sh = SHADES[p.shade] ?? SHADES.mass, thin = Math.min(p.hx, p.hy, p.hz);
+    let c: RGB = sh.pick ? sh.pick[Math.floor(here(p, sh.pick.length) * sh.pick.length)] : sh.c;
+    let s: SurfaceId = sh.s;
+    // a sheet is cloth, whatever paint it is in; a big red thing is lacquer (a post, a door, a hoarding)
+    if (thin <= 0.06 && SHEET[p.shade]) { s = S.cloth; c = SHEET[p.shade]; }
+    else if (p.shade === 'red') { s = S.lacquer; c = [0.55, 0.07, 0.04]; }
+    // a board with words on it: the board here, the words by the sign atlas
+    if (p.shade === 'sign' && !p.rot) signOn(look, chunk, p, input.marks?.[p.mark ?? -1]);
+    const tiny = p.soft === true && Math.max(p.hx, p.hy, p.hz) < 1.2 && Math.min(p.hx, p.hz) < 0.12;
+    const g = tiny ? small : big;
+    g.color(c[0], c[1], c[2]).surf(s);
+    if (p.rot) { q.set(p.rot.x, p.rot.y, p.rot.z, p.rot.w); g.push(m.compose(v.set(p.x, p.y, p.z), q, one)); } else g.at(p.x, p.y, p.z);
+    if (p.shade === 'plant') {
+      // a clump of leaves in place of a box: two rough balls that fill it
+      g.sphere(1, -p.hx * 0.2, -p.hy * 0.1, 0, 7, 5, p.hy * 0.95, p.hx * 0.85, p.hz * 0.95);
+      g.sphere(1, p.hx * 0.3, p.hy * 0.2, p.hz * 0.1, 6, 4, p.hy * 0.7, p.hx * 0.7, p.hz * 0.75);
+    } else if (p.drum) g.cyl(p.hx, p.hx, p.hy * 2, p.hx > 0.5 ? 16 : 8, 0, -p.hy, 0);
+    else g.box(p.hx * 2, p.hy * 2, p.hz * 2);
+    g.pop();
+    parts++;
+  }
+  chunk.addGeo(big);
+  chunk.addGeo(small, undefined, 0, [1, 1, 1], 'kit', true);
+
+  // ---- homes: a kit bay a letter ----
+  // (the Build keeps a wall's paint only in the shade of the parts it made: read it back from them)
+  const painted = new Map<number, string>();
+  for (const p of input.parts) if (p.home !== undefined && HOME_PAINT[p.shade] && !painted.has(p.home)) painted.set(p.home, p.shade);
+  const shell = new Geo();
+  (input.walls ?? []).forEach((w, wi) => {
+    const wr = rng((w.seed ?? Math.round(w.face.at * 31 + w.u[0] * 17 + w.y0 * 7)) + 11);
+    const h = w.h ?? ST, back = w.back ?? 3, f = w.face;
+    const paint: RGB = typeof w.paint === 'object' ? w.paint : HOME_PAINT[painted.get(wi) ?? ''] ?? paintList[typeof w.paint === 'number' ? Math.abs(w.paint) % paintList.length : wr.int(0, paintList.length - 1)];
+    // the kit's wall faces +z turned by yaw, and runs to its own right from its left end seen from outside
+    const yaw = f.along === 'x' ? (f.out === 1 ? 0 : Math.PI) : f.out === 1 ? Math.PI / 2 : -Math.PI / 2;
+    const flip = (f.along === 'x') === (f.out === -1);
+    const base = new THREE.Matrix4().compose(f.along === 'x' ? v.set(flip ? w.u[1] : w.u[0], w.y0, f.at) : v.set(f.at, w.y0, flip ? w.u[1] : w.u[0]), q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), yaw), one);
+    const at = (lx: number, ly: number, lz: number, sx = 1, sy = 1) => new THREE.Matrix4().multiplyMatrices(base, m.compose(v.set(lx, ly, lz), q.identity(), new THREE.Vector3(sx, sy, 1)));
+    const span = w.u[1] - w.u[0];
+    w.rows.forEach((row, k) => {
+      const ly = (w.rows.length - 1 - k) * h, n = row.length, bw = span / n;
+      for (let i = 0; i < n; i++) {
+        const L = LETTERS[row[i]] ?? (row[i] === '.' ? null : LETTERS['#']);
+        const seed = wr(), shade = wr.range(0.93, 1.05);
+        if (!L) continue;
+        const lx = flip ? span - (i + 0.5) * bw : (i + 0.5) * bw;
+        // (on the phone a home from the fourth storey up is its flat stand-in: nobody gets near it, and the whole place is drawn at once)
+        chunk.add(L.bay, at(lx, ly, 0, bw / BAY, h / ST), seed, { tint: [paint[0] * shade, paint[1] * shade, paint[2] * shade], variant: L.variant, lod: phone && w.rows.length - 1 - k >= 3 });
+        for (const [mod, ax, ay, az, chance] of L.add ?? []) if (chance === undefined || wr() < chance) chunk.add(mod, at(lx + ax * Math.min(1, bw / BAY), ly + ay * (h / ST), az), wr(), { lod: phone || w.rows.length - 1 - k >= 3 });
+        bays++;
+      }
+    });
+    // the building behind the bays: its sides and its roof, in the same paint
+    if (back > 0.3) {
+      const top = w.rows.length * h;
+      shell.color(paint[0] * PLASTER[0] * 0.94, paint[1] * PLASTER[1] * 0.94, paint[2] * PLASTER[2] * 0.94).surf(S.plaster).push(base).box(span, top, back - 0.25, span / 2, top / 2, -(back + 0.25) / 2).pop();
+      shell.color(0.36, 0.34, 0.31).surf(S.concrete).push(base).box(span + 0.3, 0.3, back + 0.5, span / 2, top + 0.15, -back / 2 + 0.2).pop();
+    }
+  });
+  chunk.addGeo(shell);
+
+  return { chunk, count: { parts, bays, marks } };
+}
+
+const SIGN_WIDE = ['wanhinglung', 'congee', 'herbal', 'store', 'goldsmith', 'laundry', 'barber', 'clinic', 'watch', 'hardware', 'incense'];
+const SIGN_OF: Record<string, string> = { 'auntie-seven': 'teahouse', 'bounty-wall': 'bounty', 'fook-tak': 'temple' };
+/** The words on a board: by whose it is where the Build says, else one of the street's own, fitted to the board. */
+function signOn(look: Look, chunk: KitChunk, p: PlacePart, mark?: PlaceMark): void {
+  const alongX = p.hx >= p.hz, wide = (alongX ? p.hx : p.hz) * 2, tall = p.hy * 2, deep = (alongX ? p.hz : p.hx) * 2;
+  if (wide < tall * 1.4 || tall < 0.4) return;
+  const h = Math.sin(p.x * 12.9898 + p.z * 78.233 + p.y * 37.7) * 43758.5453, pick = SIGN_OF[mark?.id ?? ''] ?? SIGN_WIDE[Math.floor((h - Math.floor(h)) * SIGN_WIDE.length)];
+  const r = look.atlas.rect(pick), height = Math.min(tall * 0.92, (wide * 0.94) / r.aspect);
+  look.sign(chunk, pick, new THREE.Matrix4().makeRotationY(alongX ? 0 : Math.PI / 2).setPosition(p.x, p.y, p.z), height, { depth: deep + 0.06, lamp: false });
+}
+
+/** A small place for trying the dressing on: a paved yard and two walls of homes, written as a Build would give them. */
+export function testPlace(x: number, y: number, z: number): PlaceInput {
+  const parts: PlacePart[] = [], box = (shade: string, a: number, b: number, c: number, hx: number, hy: number, hz: number, more: Partial<PlacePart> = {}) => { parts.push({ shade, x: x + a, y: y + b, z: z + c, hx, hy, hz, ...more }); };
+  box('floor', 0, -0.25, 3, 14, 0.25, 6);
+  // a shop awning in red cloth, a line of washing, pots, crates, a rail, a sign
+  const tilt = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), 0.35);
+  box('red', -6, 3.0, 0.9, 2.6, 0.035, 0.9, { rot: { x: tilt.x, y: tilt.y, z: tilt.z, w: tilt.w } });
+  for (let i = 0; i < 5; i++) box(i % 3 === 0 ? 'red' : 'cloth', 2 + i * 0.9, 5.2, 1.1, 0.35, 0.5 + (i % 2) * 0.2, 0.03, { soft: true });
+  box('rail', 4, 5.75, 1.1, 2.4, 0.015, 0.015, { soft: true });
+  for (const px of [-10, -2.5, 5.5]) { box('trim', px, 0.22, 1.2, 0.26, 0.22, 0.26, { drum: true }); box('plant', px, 0.85, 1.2, 0.4, 0.4, 0.4, { soft: true }); }
+  box('wood', 8.5, 0.25, 1.0, 0.35, 0.25, 0.25); box('wood', 9.1, 0.25, 1.3, 0.35, 0.25, 0.25); box('wood', 8.8, 0.75, 1.1, 0.35, 0.25, 0.25);
+  box('sign', 1.2, 4.2, 0.5, 0.35, 1.3, 0.08);
+  box('slab', 0, 14.15, -1.3, 14.2, 0.15, 1.9);
+  const walls: HomeWall[] = [
+    { face: { along: 'x', at: z, out: 1 }, u: [x - 12.8, x + 0], y0: y, rows: ['wLdB#wCw', 'BwCwaLwd', 'wkwTwBAw', 'DsDwsDDs'], back: 3, seed: 5 },
+    { face: { along: 'x', at: z, out: 1 }, u: [x + 0, x + 12.8], y0: y, rows: ['XwLw', 'wBwC', 'CwXw', 'TwBw', 'DssD'].map((s) => s + s.split('').reverse().join('')), back: 3, seed: 9 },
+  ];
+  return { parts, walls, marks: [] };
+}

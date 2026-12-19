@@ -17,6 +17,8 @@ import { dressWall, type WallSpec } from './facade';
 import { bountyWall, slab, temple } from './sets';
 import { Geo, S, V3 } from './geo';
 import { makeShellMaterial, type Shell } from './shell';
+import { DAY, OPEN, applyLight, limitAt } from './day';
+import { dressPlace, testPlace } from './place';
 
 type Box6 = readonly [number, number, number, number, number, number];
 /** A cell's dressing as world/dress.ts `CellDressing` gives it. */
@@ -180,7 +182,7 @@ export const THEMES: Record<string, Theme> = {
 export interface CityPage {
   renderer: THREE.WebGPURenderer;
   view: {
-    scene: THREE.Scene; camera: THREE.PerspectiveCamera; sun: THREE.DirectionalLight; fill: THREE.HemisphereLight;
+    scene: THREE.Scene; camera: THREE.PerspectiveCamera; sun: THREE.DirectionalLight; fill: THREE.HemisphereLight; sunFrom: THREE.Vector3;
     onRender: (() => void) | null;
     onPose: ((hero: Mover, feet: { x: number; y: number; z: number }, shown: boolean, k: number) => void) | null;
     setBody(body: THREE.Object3D | null): void;
@@ -238,7 +240,7 @@ export class CityDress {
   /** the height of the floor stood on, where the mirror plane is */
   mirrorY = 0;
   /** following the hero: cells dressed or stripped, the longest such step in ms, and slides of the lamp window */
-  work = { jobs: 0, worst: 0, moves: 0, move: 0, rebuild: 0, slab: 0, reskin: 0 };
+  work = { jobs: 0, worst: 0, moves: 0, move: 0, rebuild: 0, slab: 0, reskin: 0, far: 0 };
   private streetAt = new THREE.Vector3(1e9, 0, 0);
   private entered = new Set<string>();
   private bakes: THREE.Box3[] = [];
@@ -249,9 +251,15 @@ export class CityDress {
   private ready = false;
   private checked = 0;
   private last = 0;
+  private heroY = 0;
+  private heroAt = new THREE.Vector3();
   private readonly t0 = performance.now();
   private readonly skinned = new WeakSet<THREE.Object3D>();
   private shells: THREE.Mesh[] = [];
+  /** the city's own near cells, as drawn: with the far shells they throw the far shadow */
+  private blocks: THREE.Mesh[] = [];
+  /** set to hold the day at one value whatever the height (a picture, a test): 0 night, 1 day */
+  dayHeld: number | null = null;
   private far: THREE.Mesh[] = [];
   private shellSig = '';
 
@@ -268,6 +276,8 @@ export class CityDress {
     // the grey page's own things (ride cars, gates, the rope) are drawn once, not again in the mirror
     for (const o of scene.children) if (!(o as any).isLight) o.traverse((x) => x.layers.set(LAYER_SMALL));
     // the lamp field is a window 128 m square and 48 m tall that slides with the hero
+    if (new URLSearchParams(location.search).get('open') === '0') OPEN.on = false;
+    const tryPlace = new URLSearchParams(location.search).get('placetest') === '1';
     const cell = phone ? 2 : 1.6, size = new THREE.Vector3(128, 48, 128), fmin = CityDress.corner(p.at, cell, size);
     const look = await createLook(p.renderer, scene, camera, p.tier, { fieldMin: fmin, fieldMax: fmin.clone().add(size), fieldCell: cell, groundY: p.at.y - 0.8 + 0.03 });
     p.done?.(0.35);
@@ -277,6 +287,8 @@ export class CityDress {
     const shell = makeShellMaterial(look.ctx);
     const dress = new CityDress(look, p, shell);
     dress.mirrorY = p.at.y - 0.8;
+    dress.heroY = p.at.y;
+    dress.heroAt.set(p.at.x, p.at.y, p.at.z);
     const f = dress.focusFor(p.at);
     dress.focus.copy(f.box);
     dress.onPlace = f.place;
@@ -292,17 +304,25 @@ export class CityDress {
     const g: any = look.materials.ground;
     g.polygonOffset = true; g.polygonOffsetFactor = -2; g.polygonOffsetUnits = -2;
 
-    // night: the grey page's sun and its shadow pass go; the look's lamps, sky and mist take over
+    // the look's own sky and air in place of the grey page's; its sun and fill are kept and driven by height:
+    // day from DAY.full up, the night rig (lamps, neon, mist) from DAY.dark down
     scene.fog = null;
     scene.background = null;
-    p.view.sun.intensity = 0;
-    p.view.sun.castShadow = false;
-    // a little of the sky on everything and a touch more exposure, so the square reads on a phone in daylight
-    p.view.fill.color.setRGB(0.5, 0.66, 1.0);
-    p.view.fill.groundColor.setRGB(0.5, 0.33, 0.26);
-    p.view.fill.intensity = phone ? 0.16 : 0.1;
+    const sh = p.view.sun.shadow;
+    Object.assign(sh.camera, { left: -DAY.near, right: DAY.near, top: DAY.near, bottom: -DAY.near, near: 1, far: 330 });
+    sh.camera.updateProjectionMatrix();
+    sh.bias = -0.0003;
+    sh.normalBias = 0.06;
+    const q = new URLSearchParams(location.search).get('day');
+    if (q !== null && q !== '') dress.dayHeld = Math.min(1, Math.max(0, Number(q)));
+    dress.light(p.at.y, 1);
     dress.reskin();
     dress.rebuild();
+    // the Courier is another lane's, with its own materials: they take the far shadow too
+    dress.body.group.traverse((o) => { const m: any = (o as THREE.Mesh).material; for (const x of Array.isArray(m) ? m : m ? [m] : []) if (x.isNodeMaterial && !x.receivedShadowNode) x.receivedShadowNode = look.day.received; });
+    look.day.far(p.renderer, p.at, dress.farBlocks());
+    // a place dressed from a Build (look/place.ts), tried out on the square's paving
+    if (tryPlace) { const pl = dressPlace(look, testPlace(p.at.x + 4, p.at.y - 0.8, p.at.z + 14)); scene.add(pl.group); (window as any).__place = pl; }
 
     // the first view: hero and camera face the District's landmark, unless the link asks for a turn of its own
     const tgt = dress.face?.at ?? dress.beacon?.at;
@@ -318,7 +338,7 @@ export class CityDress {
 
     p.done?.(0.75);
     await look.finish(new THREE.Vector3(p.at.x, p.at.y + 2.2, p.at.z));
-    look.post.exposure.value = phone ? 1.18 : 1.06;
+    dress.light(p.at.y, 1);
     dress.ready = true;
     p.view.onRender = () => dress.frame();
     (window as any).__dress = dress;
@@ -455,7 +475,7 @@ export class CityDress {
     // in the air nothing is decided: a jump or a fall is not a new place to stand
     if (grounded && (Math.abs(p.x - cx) > cell * 6 || Math.abs(p.z - cz) > cell * 6 || Math.abs(gy - cy) > cell * 3)) {
       // what stays in the window keeps its light; the slabs that came in were baked by the move
-      if (L.move(CityDress.corner(p, cell, size))) { this.work.moves++; this.work.move = Math.max(this.work.move, performance.now() - t0); }
+      if (!L.out && L.move(CityDress.corner(p, cell, size))) { this.work.moves++; this.work.move = Math.max(this.work.move, performance.now() - t0); }
     }
     const f = grounded ? this.focusFor(p) : { box: this.focus, district: null, place: this.onPlace };
     if (f.district) this.enter(f.district);
@@ -565,8 +585,17 @@ export class CityDress {
     const inside = (x: number, z: number) => this.bare.some((r) => x > r[0] && x < r[2] && z > r[1] && z < r[3]);
     const dd: DressData = {
       ...d,
-      walls: d.walls.filter((w) => !inside(w.x + Math.cos(w.yaw) * w.width / 2, w.z - Math.sin(w.yaw) * w.width / 2)),
-      solids: d.solids.filter((b) => !(inside(b[0], b[2]) && inside(b[3], b[5]))),
+      walls: d.walls.filter((w) => !inside(w.x + Math.cos(w.yaw) * w.width / 2, w.z - Math.sin(w.yaw) * w.width / 2)).flatMap((w) => {
+        // the city is cut open above the fifth floor: a wall keeps the whole storeys under the cut
+        const top = limitAt(w.x + Math.cos(w.yaw) * w.width / 2, w.z - Math.sin(w.yaw) * w.width / 2);
+        if (w.y + w.height <= top + 0.1) return [w];
+        const floors = Math.floor((top - w.y) / 3.5 + 0.02);
+        return floors < 1 ? [] : [{ ...w, floors, height: floors * 3.5, slots: (w.slots ?? []).filter((s) => s.v + s.height <= floors * 3.5) }];
+      }),
+      solids: d.solids.filter((b) => !(inside(b[0], b[2]) && inside(b[3], b[5]))).flatMap((b) => {
+        const top = limitAt((b[0] + b[3]) / 2, (b[2] + b[5]) / 2);
+        return b[1] >= top ? [] : b[4] <= top ? [b] : [[b[0], b[1], b[2], b[3], top, b[5]] as typeof b];
+      }),
     };
     // nearness to the focus decides what a wall gets: the kit is not culled, and a phone pays for every storey.
     // Beyond `none` the wall is the grey mesh in the night shell, windows and all.
@@ -597,6 +626,7 @@ export class CityDress {
       g.setAttribute('normal', new THREE.Float32BufferAttribute(lv.pos.map((_, i) => (i % 3 === 1 ? 1 : 0)), 3));
       g.setIndex(lv.idx);
       const ground = new THREE.Mesh(g, look.materials.ground);
+      ground.receiveShadow = true;
       ground.name = 'wet-ground';
       ground.userData.y = lv.y;
       ground.visible = Math.abs(lv.y - this.mirrorY) < 0.06;
@@ -701,12 +731,17 @@ export class CityDress {
       if (!m.isMesh || this.skinned.has(m) || !m.geometry?.getAttribute('tint')) continue;
       this.skinned.add(m);
       // a far shell is drawn through the merged copy below; a near cell is drawn as it is, but not in the mirror
-      if (!m.castShadow) { m.layers.set(UNSEEN); this.shells.push(m); } else m.layers.set(LAYER_SMALL);
+      const near = m.castShadow;
+      if (!near) { m.layers.set(UNSEEN); this.shells.push(m); } else { m.layers.set(LAYER_SMALL); this.blocks.push(m); }
       m.material = this.shell.material;
-      m.castShadow = m.receiveShadow = false;
+      // a near cell throws and takes the sun's real shadow; a far shell is drawn through its merged copy
+      // (on the phone the far shadow alone carries the blocks: drawing them into the near one as well costs forty draws)
+      m.castShadow = near && this.page.tier.name !== 'phone';
+      m.receiveShadow = true;
     }
     // far shells, a hundred draws as they come, are joined into four by the quarter of the sky they stand in
     this.shells = this.shells.filter((m) => m.parent === scene);
+    this.blocks = this.blocks.filter((m) => m.parent === scene);
     const sig = this.shells.filter((m) => m.visible).map((m) => m.id).join(',');
     if (sig === this.shellSig) return;
     this.shellSig = sig;
@@ -735,6 +770,7 @@ export class CityDress {
       g.computeBoundingSphere();
       const mesh = new THREE.Mesh(g, this.shell.material);
       mesh.layers.set(LAYER_SMALL);
+      mesh.receiveShadow = true;
       mesh.name = 'far-shells';
       this.skinned.add(mesh);
       scene.add(mesh);
@@ -742,7 +778,27 @@ export class CityDress {
     }
   }
 
+  private farBlocks(): THREE.Mesh[] { return [...this.blocks.filter((m) => m.visible), ...this.far]; }
+
+  /**
+   * The light for the height the hero stands at, eased in: the sun, the sky's fill, the exposure and the
+   * weather. Nothing here builds a shader: the sun's shadow is always on, and at night the sun is just dark.
+   */
+  light(y: number, ease: number): void {
+    const { look, page } = this, day = look.day;
+    applyLight({ day, sun: page.view.sun, fill: page.view.fill, sunFrom: page.view.sunFrom, scene: page.view.scene, post: look.post, envIntensity: look.envIntensity, phone: page.tier.name === 'phone' }, y, this.mirrorY, ease, this.dayHeld);
+    // in full day the lamps are out and their field is not read; going down again they are lit:
+    // the window is brought to the hero and baked whole, once
+    const out = day.k.value > 0.985;
+    if (out !== look.lamps.out) {
+      look.lamps.out = out;
+      if (!out && this.ready) { const L = look.lamps; L.move(CityDress.corner(this.heroAt, L.cell, new THREE.Vector3().subVectors(L.max, L.min))); L.bake(); }
+    }
+  }
+
   private pose(m: Mover, feet: { x: number; y: number; z: number }, shown: boolean): void {
+    this.heroY = feet.y + 0.8;
+    this.heroAt.set(feet.x, feet.y + 0.8, feet.z);
     const now = performance.now(), dt = this.last ? Math.min((now - this.last) / 1000, 0.1) : 0;
     this.last = now;
     this.body.update(dt, { pos: feet, facing: m.facing, vel: m.vel, grounded: m.grounded, mode: m.st, sprinting: m.sprinting, hookTarget: m.zip?.a ?? m.hook ?? null });
@@ -762,9 +818,13 @@ export class CityDress {
     if (now - this.checked > 300) { this.checked = now; this.reskin(); if (this.ready) this.work.reskin = Math.max(this.work.reskin, performance.now() - now); }
     if (this.dirty) { this.rebuild(); if (this.ready) this.work.rebuild = Math.max(this.work.rebuild, performance.now() - now); }
     // one slab of the lamp field a frame, and the District's light eased in
+    // in full day the lamp field is not read at all: nothing is baked and the window stays where it was
+    if (this.look.lamps.out) this.bakes.length = 0;
     const slab = this.bakes.shift();
     if (slab) { this.look.lamps.bake(slab); this.work.slab = Math.max(this.work.slab, this.look.lamps.bakeMs); }
     this.tone(0.03);
+    this.light(this.heroY, 0.04);
+    if (this.look.day.far(this.page.renderer, this.heroAt, this.farBlocks())) this.work.far = Math.max(this.work.far, this.look.day.farMs);
     if (this.spin) this.spin.rotation.y = (now - this.t0) * 0.00025;
     const info = this.page.renderer.info;
     info.autoReset = false;

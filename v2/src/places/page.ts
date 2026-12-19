@@ -21,7 +21,7 @@ import { touchControls } from '../ui/touch';
 import { LIT, type Build, type Part, type Span } from './build';
 import { courier, Grey } from './grey';
 import { daylight, SUN } from './light';
-import { Massing } from './massing';
+import { Massing, massing as plainBlocks } from './massing';
 import type { Shot } from './taiping-ward/cameras';
 
 interface Entry { name: string; build: () => Build; spawn: { x: number; y: number; z: number }; shots: Record<string, Shot>; /** where its sunlight's shadows are drawn, how far each way; where its light is gathered */ sun?: { mid: [number, number, number]; half: number }; within?: readonly Span[]; /** start looking north, not west */ north?: boolean; /** Districts next door that are drawn with it */ beside?: string[] }
@@ -60,15 +60,19 @@ export async function bootPlace(tier: Tier, q: URLSearchParams): Promise<void> {
   sun.target.position.copy(mid); sun.position.copy(mid).addScaledVector(new THREE.Vector3(...SUN), half + 52); sun.castShadow = true;
   sun.shadow.mapSize.setScalar(tier.shadowMap * 2); sun.shadow.normalBias = 0.12; sun.shadow.bias = -0.0004; Object.assign(sun.shadow.camera, { left: -half, right: half, top: half, bottom: -half, near: 1, far: 2 * half + 114 }); sun.shadow.autoUpdate = false; sun.shadow.needsUpdate = true;
   view.scene.add(sun, sun.target);
+  // &dress=1: the look lane's materials, light and sky in place of the grey (look/placed.ts)
+  const dress = q.get('dress') === '1';
   const body = courier(grey);
-  view.setBody(body); view.onPose = (h, feet) => { body.position.set(feet.x, feet.y, feet.z); body.rotation.y = h.facing; };
+  if (!dress) { view.setBody(body); view.onPose = (h, feet) => { body.position.set(feet.x, feet.y, feet.z); body.rotation.y = h.facing; }; }
   // (for a picture: thugs, dark but for their visors)
   for (const [x, y, z] of shot?.foes ?? []) { const c = courier(grey); c.position.set(x, y, z); c.rotation.y = Math.atan2(shot!.hero[0] - x, shot!.hero[2] - z); const visor = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.06, 0.06), new THREE.MeshBasicNodeMaterial({ color: 0x3dff9a })); visor.position.set(0, 1.64, 0.13); c.add(visor); view.scene.add(c); }
+  // &dress=1: the look lane's materials, light and sky in place of the grey (look/placed.ts)
   const hero = new Mover(place, spawn), rescue = new Rescue(hero, () => spawn), cam = new SpringCamera(phys), input = new Input(canvas);
   cam.yaw = place0.north ? 0 : Math.PI / 2; hero.facing = place0.north ? Math.PI : -Math.PI / 2;
   const drawTouch = touchControls(input, !shot && (matchMedia('(pointer: coarse)').matches || q.get('touch') === '1'));
   const resize = (): void => view.resize(innerWidth, innerHeight, Math.min(devicePixelRatio, tier.maxDpr));
   addEventListener('resize', resize); resize();
+  if (dress) await (await import('../look/placed')).PlaceLook.create({ renderer, view, tier, builds: [built], far: massing ? plainBlocks(new Set([id])) : undefined, at: spawn, body: true, hide: [grey.group, sun, sun.target, ...(massing ? [massing.group] : [])] });
   const draws = (): string => { const r = renderer.info.render; return `${r.drawCalls} draws, ${(r.triangles / 1000).toFixed(0)}k triangles`; };
   const live = q.get('live') === '1' ? livePanel(tier.fps, () => `${tier.name} tier\n${draws()}\n${light.lamps} lamps in ${light.ms.toFixed(0)} ms`) : null;
   const governor = new FrameGovernor(tier.fps), clock = new TickClock(), was = { ...hero.pos }, feet = { ...hero.pos }, looked = { x: 0, y: 0 };

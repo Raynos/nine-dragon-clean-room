@@ -48,8 +48,9 @@ import { Keeper, settleIn } from './save';
 import { CityScenes } from './scenes';
 import { FolkView, GrowView } from './show';
 import { Stranger } from './stranger';
-import { START, testSave, type GameSave } from './state';
-import { groundOf, districtOf } from './where';
+import { built, START, testSave, type GameSave } from './state';
+import { WarmUp } from './warm';
+import { groundOf, districtOf, openWay } from './where';
 
 const near = (a: Vec, b: Vec): boolean => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z) < 40;
 /** is this page the game, or only the city? */
@@ -68,7 +69,7 @@ export async function begin(q: URLSearchParams): Promise<Begin> {
   }
   const old = keeper?.load() ?? null, save = test ?? old?.save, spawn = old ? settleIn(old, nav) : groundOf(save?.spot.on ?? START, nav);
   if (save) save.spot.at = { ...spawn };
-  return { hand, shade: sunny?.shade ?? null, cols, save, spawn: { ...spawn, y: spawn.y + 0.1 }, keeper, back: !!old, test: test ? `Test start: ${id}` : id ? `No such quest: ${id}` : '' };
+  return { hand, shade: sunny?.shade ?? null, cols, save, spawn: { ...spawn, y: spawn.y + 0.1 }, keeper, back: !!old, test: test ? `${built().some((x) => x.id === id) ? 'Test start' : 'Not built yet'}: ${id}` : id ? `No such quest: ${id}` : '' };
 }
 
 /** what the title offers: where they left off first. Nothing at all when a bot plays, or they have just chosen (?go=1) */
@@ -111,6 +112,7 @@ export class Play {
     const { fight } = this.game;
     this.framing = new Framing(cam, fight); this.aim = new AimHelp(cam, fight); this.kit = new Kit(fight);
     this.fightView = new FightView(scene, camera, fight, { wet: [] }, { tier: s.phone ? 'phone' : 'desktop', shared: s.town?.view.shared });
+    this.warmUp = new WarmUp(scene, () => this.fightView.stock());
     this.fightHud = new ArenaHud(fight, camera, true);
     // the real Courier, dressed city or grey
     const { view, dress, phone } = s, body = dress?.body ?? create({}, 1, phone ? 'heroPhone' : 'hero');
@@ -193,7 +195,7 @@ export class Play {
     input.rangedMode = game.fight.fighter.drawn === 'ranged';
     game.fight.thumb = input.device !== 'desktop';
     // at the very start, and after a fall, look the way to go
-    if (!this.faced) { const t = game.target(); if (t) { this.faced = true; cam.yaw = Math.atan2(-(t.go.x - hero.pos.x), -(t.go.z - hero.pos.z)); hero.facing = cam.yaw + Math.PI; } }
+    if (!this.faced) { const t = game.target(), go = t?.go ?? (game.over ? openWay(hero.pos, game.fight.phys) : null); if (go) { this.faced = true; cam.yaw = Math.atan2(-(go.x - hero.pos.x), -(go.z - hero.pos.z)); hero.facing = cam.yaw + Math.PI; } }
     if (this.bot) { this.bot.look.yaw = cam.yaw; this.bot.look.pitch = cam.pitch; this.bot.think(); game.tick(this.bot.hand, this.bot.look); cam.yaw = this.bot.look.yaw; cam.pitch = this.bot.look.pitch; } else game.tick(input, cam);
     // a page may not sound before the first touch: the first words wait for it, but not for ever
     // (nor over the very first thing to know: how to walk)
@@ -235,7 +237,8 @@ export class Play {
     this.hud.draw(dt);
   }
   /** behind the title: draw what play will soon need, the way the lens looks; null when that is done */
-  warm(yaw: number | null): void { this.scenes.warm = yaw; }
+  warm(yaw: number | null): void { this.scenes.warm = yaw; if (yaw === null) this.warmUp.done(); else this.warmUp.show(); }
+  private readonly warmUp: WarmUp;
   /** the foes that are people have their bodies: the title waits for this as it does for the street's people */
   get peopled(): boolean { return this.fightView.people?.there ?? true; }
   thumbs(): ThumbKit { const kit = this.kit.now(); document.body.classList.toggle('armed', kit.shown.length > 3); return kit; }

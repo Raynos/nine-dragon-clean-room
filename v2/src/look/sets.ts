@@ -456,3 +456,67 @@ export function slab(chunk: KitChunk, x0: number, y0: number, z0: number, x1: nu
 }
 
 void PX; void NX; void NZ;
+
+/**
+ * A paifang: cinnabar columns on stone drums, two painted lintels with the name board between them, brackets, and
+ * a hipped tile roof with lifted corners. `cols` are where its columns stand along its width, measured from the
+ * middle; `beam` is the height of the lower lintel's underside and `top` that of the roof's ridge. Faces +z.
+ */
+export function paifang(look: Look, chunk: KitChunk, x: number, y: number, z: number, yaw: number, o: { cols: readonly number[]; beam: number; top: number; depth?: number; sign?: string; lanterns?: boolean }): void {
+  const g = new Geo(), lo = Math.min(...o.cols), hi = Math.max(...o.cols), span = hi - lo, mid = (lo + hi) / 2;
+  const k = Math.min(1.6, Math.max(0.6, o.top / 11)), r = 0.34 * k, d = o.depth ?? 1.4 * k;
+  const eave = Math.max(o.beam + 1.5 * k, o.top - 1.9 * k), band = eave - o.beam;
+  g.at(x, y, z, yaw);
+  for (const cx of o.cols) {
+    // a square stone foot, a drum on it, the column, a gilt collar under the lintel
+    g.hex(C.stone).surf(S.stone);
+    g.box(r * 4.2, 0.5 * k, r * 4.2, cx, 0.25 * k, 0, NY);
+    g.box(r * 3.4, 0.9 * k, r * 3.4, cx, 0.95 * k, 0, NY);
+    g.hex(C.stoneDark).surf(S.stone);
+    g.cyl(r * 1.5, r * 1.25, 0.4 * k, 12, cx, 1.4 * k, 0, 'y', false);
+    g.hex(C.cinnabar).surf(S.lacquer);
+    g.cyl(r * 1.05, r, eave - 1.8 * k, 12, cx, 1.8 * k, 0, 'y', false);
+    g.hex(C.gold).surf(S.gold);
+    g.cyl(r * 1.2, r * 1.2, 0.16 * k, 12, cx, o.beam - 0.5 * k, 0, 'y', false);
+    g.cyl(r * 1.2, r * 1.2, 0.12 * k, 12, cx, 1.95 * k, 0, 'y', false);
+  }
+  // lintels: the lower one painted jade with gilt edges, the upper one cinnabar, the board's ground between them
+  const lw = span + r * 5, lh = band * 0.26;
+  g.hex(C.jadeTile).surf(S.lacquer);
+  g.box(lw, lh, r * 1.7, mid, o.beam + lh / 2, 0);
+  g.hex(C.cinnabarDeep).surf(S.lacquer);
+  g.box(lw + r * 1.4, lh * 0.9, r * 1.9, mid, eave - lh * 0.95, 0);
+  g.box(span, band - lh * 1.9, r * 0.8, mid, o.beam + band / 2 - lh * 0.2, 0, PX | NX);
+  g.hex(C.gold).surf(S.gold);
+  for (const yy of [o.beam + 0.04, o.beam + lh - 0.04, eave - lh * 0.5]) g.box(lw + 0.1, 0.07 * k, r * 1.8, mid, yy, 0);
+  // the lintel's ends, past the columns, carved to a cloud's curl
+  for (const s of [-1, 1]) { g.hex(C.gold).surf(S.gold); g.cyl(lh * 0.42, lh * 0.42, r * 1.75, 10, mid + s * (lw / 2 + 0.02), o.beam + lh / 2, -r * 0.875, 'z', true); }
+  // brackets under the eave: gilt blocks on jade arms
+  const nb = Math.max(4, Math.round(span / (0.95 * k)));
+  for (let i = 0; i <= nb; i++) {
+    const bx = lo + (span * i) / nb;
+    g.hex(i % 2 ? C.jadeTile : C.cinnabar).surf(S.lacquer);
+    g.box(0.26 * k, 0.2 * k, d * 0.9, bx, eave - 0.24 * k, 0);
+    g.hex(C.gold).surf(S.gold);
+    g.box(0.3 * k, 0.14 * k, 0.3 * k, bx, eave - 0.07 * k, d * 0.36);
+    g.box(0.3 * k, 0.14 * k, 0.3 * k, bx, eave - 0.07 * k, -d * 0.36);
+  }
+  // the roof, and a pearl on its ridge
+  const a = span / 2 + 1.5 * k, rise = o.top - eave - 0.3 * k;
+  g.at(mid, eave, 0);
+  roofTier(g, a, d / 2 + 0.95 * k, a * 0.86, rise, 0.75 * k, C.jadeTile, C.gold);
+  g.hex(C.gold).surf(S.gold);
+  g.sphere(0.3 * k, 0, rise + 0.42 * k, 0, 10, 7);
+  g.pop();
+  g.pop();
+  chunk.addGeo(g);
+  // the board, on both faces; lanterns under the lintel
+  if (o.sign) {
+    const bh = Math.min((band - lh * 1.9) * 0.82, span * 0.16), by = o.beam + band / 2 - lh * 0.2;
+    look.sign(chunk, o.sign, xform(x + Math.cos(yaw) * mid, y + by, z - Math.sin(yaw) * mid, yaw), bh, { lamp: false, depth: r * 0.8 + 0.14 });
+  }
+  if (o.lanterns !== false) {
+    const n = Math.max(2, Math.round(span / 4.5));
+    for (let i = 0; i < n; i++) { const lx = lo + (span * (i + 0.5)) / n; if (Math.abs(lx - mid) < 0.2 && n % 2) continue; chunk.add('lantern', xform(x + Math.cos(yaw) * lx, y + o.beam, z - Math.sin(yaw) * lx), (i * 0.37 + 0.11) % 1); }
+  }
+}
