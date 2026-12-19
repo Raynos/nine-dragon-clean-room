@@ -4,16 +4,18 @@
  * patches you can stand on, anchors, updrafts, and a light mesh.
  */
 import type { CityPlan, CityState, Condition, DistrictId, Vec3 } from '../city/types';
-import { inPoly } from '../city/geom';
+import { inPoly, segDist } from '../city/geom';
 import { hash2 } from '../core/rng';
 import { cellOf, CELLS, type CellId } from '../core/space';
 import { turn, type BoxCol, type CellGeo, type TriCol } from '../core/physics';
 import type { CellData, Updraft } from '../core/place';
 import { M } from '../metrics';
 import { COL, corner, DECK, inCube, LAYERS, mid, SIDE, STOREY, type Column, type Floor } from './columns';
+import { openings, walls, type CellDressing } from './dress';
 import { HAND, type Hand } from './hand';
 import { KitMaker, type Kit, type KitAnchor, type Piece } from './kit';
 import { MeshMaker, type CellMesh } from './mesh';
+import { isRail, platforms } from './rides';
 
 /** Ground of one street, place, Link or ledge within a cell. */
 export interface Patch {
@@ -37,7 +39,7 @@ export interface CityCell extends CellGeo {
 }
 
 /** What the game loads: one cell as it stands in one state of the story. */
-export interface LiveCell extends CellData { readonly mesh: CellMesh }
+export interface LiveCell extends CellData { readonly mesh: CellMesh; readonly dress: CellDressing }
 
 /** columns a side of a cell */
 const N = M.cellSize / COL;
@@ -45,9 +47,11 @@ const N = M.cellSize / COL;
 export class City {
   readonly kit: KitMaker;
   readonly drafts: readonly Draft[];
+  readonly stops: readonly BoxCol[];
 
   constructor(readonly plan: CityPlan, readonly hand: Hand = HAND) {
     this.kit = new KitMaker(plan, hand);
+    this.stops = platforms(plan);
     this.drafts = plan.links.filter((l) => l.kind === 'updraft').map((l) => {
       const p = l.path[l.path.length - 2], q = l.path[l.path.length - 3] ?? p;
       return { id: l.id, x: (p[0] + q[0]) / 2, z: (p[2] + q[2]) / 2, r: M.updraftRadius + 0.6, y0: l.a.at[1] - 1, y1: Math.max(p[1], l.b.at[1]) + 5, lift: M.updraftLift, needs: l.needs };
@@ -68,18 +72,31 @@ export class City {
     return {
       boxes: [...c.boxes, ...nets], tris: c.tris, updrafts: c.updrafts.filter(open),
       anchors: c.anchors.filter(open).map((a) => ({ id: a.id, x: a.x, y: a.y, z: a.z, land: { x: a.land[0], y: a.land[1], z: a.land[2] } })),
-      mesh: join(c.mesh, mesh.done()),
+      mesh: join(c.mesh, mesh.done()), dress: this.dress(id, c),
+    };
+  }
+  /** What the look kit dresses this cell with: see dress.ts. */
+  dress(id: CellId, c: CityCell = this.cell(id)): CellDressing {
+    const [ci, cj, ck] = id.split(',').map(Number), near: Kit = { pieces: [], anchors: [] };
+    for (let a = Math.max(0, ci - 1); a <= Math.min(CELLS - 1, ci + 1); a++) for (let b = Math.max(0, cj - 1); b <= Math.min(CELLS - 1, cj + 1); b++) for (let d = Math.max(0, ck - 1); d <= Math.min(CELLS - 1, ck + 1); d++) {
+      const k = this.kit.of(`${a},${b},${d}`, a * N, d * N, b * M.cellSize, (b + 1) * M.cellSize, N);
+      near.pieces.push(...k.pieces); near.anchors.push(...k.anchors);
+    }
+    return {
+      solids: c.boxes.filter((b) => !b.rot).map((b) => [b.x - b.hx, b.y - b.hy, b.z - b.hz, b.x + b.hx, b.y + b.hy, b.z + b.hz] as const),
+      openings: openings(this.plan, id), walls: walls(this.plan, this.kit.columns, near, id), props: [],
     };
   }
   /** The Throat's nets, a strip of box for each row of columns. */
   private nets(id: CellId): BoxCol[] {
-    const out: BoxCol[] = [];
+    const out: BoxCol[] = [], lift = this.plan.rides.filter((r) => !isRail(r)).flatMap((r) => r.path.slice(1).map((b, i) => [r.path[i], b] as const));
     for (const n of this.plan.nets) {
       const xs = n.poly.map((p) => p[0]), zs = n.poly.map((p) => p[1]);
       for (let z = Math.floor(Math.min(...zs) / COL) * COL; z < Math.max(...zs); z += COL) {
         let from = NaN;
         for (let x = Math.floor(Math.min(...xs) / COL) * COL; x <= Math.max(...xs) + COL; x += COL) {
-          const on = inPoly(n.poly, x + COL / 2, z + COL / 2);
+          // (with a gap where the lift goes by)
+          const on = inPoly(n.poly, x + COL / 2, z + COL / 2) && !lift.some((l) => segDist([x + COL / 2, n.y, z + COL / 2], l[0], l[1]) < 3);
           if (on && Number.isNaN(from)) from = x;
           if (!on && !Number.isNaN(from)) { out.push(...cut([from, n.y - 0.3, z], [x, n.y, z + COL], id)); from = NaN; }
         }
@@ -166,6 +183,7 @@ export class City {
     }
     for (const a of kit.anchors) mesh.anchor(a);
     const inside = (p: { x: number; y: number; z: number }): boolean => cellOf(p.x, p.y, p.z) === id;
+    for (const b of this.stops) if (inside(b)) { boxes.push(b); mesh.box(b, 'link'); }
     for (const h of this.hand.solid) boxes.push(...cut(h.from, h.to, id));
     for (const c of this.plan.viewCuts) if (c.target !== this.plan.spireTip) for (const b of bars(c.a, c.b, c.target, c.half)) if (inside(b)) { boxes.push(b); mesh.box(b, 'deck'); }
     for (const d of this.plan.districts) for (const body of d.landmark.body) if (isBox(body.poly)) {

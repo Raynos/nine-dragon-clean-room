@@ -235,6 +235,8 @@ export interface RideLine {
   readonly name: string;
   readonly path: readonly Vec3[];
   readonly loop: boolean;
+  /** Of its bends, metres. */
+  readonly radius?: number;
   readonly needs: readonly Condition[];
   readonly stations: readonly Station[];
 }

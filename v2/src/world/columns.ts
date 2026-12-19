@@ -8,6 +8,7 @@ import { SHOP } from '../city/open';
 import type { CityPlan, Link, Prism, Vec3 } from '../city/types';
 import { CELLS } from '../core/space';
 import { M } from '../metrics';
+import { isRail, platformLine, TRAIN, trackOf } from './rides';
 import type { Hand, HandBox } from './hand';
 import type { Climbs, Hatch } from './rungs';
 
@@ -50,14 +51,16 @@ const HEAD = 3.4;
 interface Way { a: Vec3; b: Vec3; half: number; wide: number; open: number; id: string; kind: 'street' | 'link' | 'stop' }
 interface Tube { a: Vec3; b: Vec3; r: number; below: number }
 interface Pad { poly: Prism['poly']; y: number; clear: number; id: string; well: boolean }
-interface Bucket { ways: Way[]; pads: Pad[]; tubes: Tube[]; bodies: Prism[]; hatches: Hatch[]; carve: HandBox[]; fill: HandBox[] }
+/** A car passes here: no paving in its way. `square`: an upright cage, else a train. */
+interface Pass { a: Vec3; b: Vec3; square: boolean }
+interface Bucket { passes: Pass[];  ways: Way[]; pads: Pad[]; tubes: Tube[]; bodies: Prism[]; hatches: Hatch[]; carve: HandBox[]; fill: HandBox[] }
 
 const BUCKET = 16;
 const B = (SIDE * COL) / BUCKET;
 
 export class Columns {
   private readonly memo = new Map<number, Column>();
-  private readonly buckets: Bucket[] = Array.from({ length: B * B }, () => ({ ways: [], pads: [], tubes: [], bodies: [], hatches: [], carve: [], fill: [] }));
+  private readonly buckets: Bucket[] = Array.from({ length: B * B }, () => ({ passes: [], ways: [], pads: [], tubes: [], bodies: [], hatches: [], carve: [], fill: [] }));
   private readonly wells: { at: (y: number) => readonly (readonly [number, number])[] | null; y0: number; y1: number; box: number[] }[];
   private readonly cuts: { c: CityPlan['viewCuts'][number]; low: number; box: number[] }[];
 
@@ -86,12 +89,19 @@ export class Columns {
     for (const h of climbs.hatches) this.each(h.at[0] - 3, h.at[0] + 3, h.at[2] - 3, h.at[2] + 3, (k) => k.hatches.push(h));
     for (const o of plan.overlooks) tube(o.a, o.b, o.half);
     for (const r of plan.rides) {
-      (r.loop ? [...r.path, r.path[0]] : r.path).forEach((b, i, all) => { if (i) tube(all[i - 1], b, 3, 1.5); });
+      const rail = isRail(r), track = trackOf(r), n = Math.ceil(track.length / 5), over = rail ? TRAIN / 2 : 0;
+      for (let k = rail && !r.loop ? -2 : 0; k < n + (rail && !r.loop ? 2 : 0); k++) {
+        const at = (m: number): Vec3 => { const p = track.at(m); return [p.x, p.y, p.z]; }, a = at((k * track.length) / n), b = at(((k + 1) * track.length) / n);
+        if (k < 0 || k >= n) { if (Math.abs(k < 0 ? k : k - n + 1) * 5 > over + 5) continue; }
+        tube(a, b, rail ? 4.3 : 3, 1.5);
+        this.each(Math.min(a[0], b[0]) - 4, Math.max(a[0], b[0]) + 4, Math.min(a[2], b[2]) - 4, Math.max(a[2], b[2]) + 4, (q) => q.passes.push({ a, b, square: !rail }));
+      }
       for (const s of r.stations) {
         // the platform stops short of the car
         const l = Math.hypot(s.at[0] - s.door[0], s.at[2] - s.door[2]), t = Math.max(0.35, (l - 2.6) / l);
         const end: Vec3 = [s.door[0] + (s.at[0] - s.door[0]) * t, s.at[1], s.door[2] + (s.at[2] - s.door[2]) * t];
         way([s.door, end], { half: 2, wide: 2, open: 5, id: s.id, kind: 'stop' });
+        way(platformLine(r, s), { half: 1.6, wide: 1.6, open: 5, id: s.id, kind: 'stop' });
       }
     }
     for (const [list, key] of [[hand.carve, 'carve'], [hand.fill, 'fill']] as const) {
@@ -135,6 +145,10 @@ export class Columns {
     if (!this.openAt(i, j, k)) return false;
     return !this.at(i, j).floors.some((f) => f.ground && Math.floor(f.y / STOREY) === k && y < f.y);
   }
+  /** Does a ride pass within `r` of here? */
+  ridden(x: number, y: number, z: number, r: number): boolean {
+    return this.bucket(x, z).passes.some((s) => segDist([x, y, z], s.a, s.b) < r);
+  }
   /** The floor a faller from (x, y, z) meets. */
   floorUnder(i: number, j: number, y: number): Floor | null {
     const fs = this.at(i, j).floors;
@@ -165,6 +179,7 @@ export class Columns {
       if (!p.well && this.wells.slice(0, this.plan.wells.length).some((w) => { const s = w.at(p.y); return s && p.y > w.y0 + 1 && inPoly(s, x, z); })) continue;
       cand.push({ y: p.y, w: 0.05, id: p.id, kind: 'place', open: p.clear });
     }
+    if (bk.passes.length) for (let n = cand.length - 1; n >= 0; n--) if (bk.passes.some((s) => passes(s, x, cand[n].y, z))) cand.splice(n, 1);
     // ---- Wells, rides, ladders, holes to look through
     for (const w of this.wells) {
       if (x < w.box[0] || x > w.box[1] || z < w.box[2] || z > w.box[3]) continue;
@@ -274,5 +289,14 @@ function beside(s: Way, x: number, z: number): [number, number] {
   const t = l2 ? Math.max(0, Math.min(1, ((x - s.a[0]) * dx + (z - s.a[2]) * dz) / l2)) : 0;
   return [Math.hypot(x - s.a[0] - dx * t, z - s.a[2] - dz * t), s.a[1] + (s.b[1] - s.a[1]) * t];
 }
+/** Would a tile here, at height y, stand in the way of a car? */
+function passes(s: Pass, x: number, y: number, z: number): boolean {
+  const lo = Math.min(s.a[1], s.b[1]), hi = Math.max(s.a[1], s.b[1]);
+  if (y < lo - 1 || y > hi + 2.4) return false;
+  if (!s.square) return beside({ a: s.a, b: s.b } as Way, x, z)[0] < TRAM_HALF + 1.5;
+  const t = hi > lo ? Math.max(0, Math.min(1, (y - s.a[1]) / (s.b[1] - s.a[1]))) : 0;
+  return Math.abs(x - s.a[0] - (s.b[0] - s.a[0]) * t) < CAGE_HALF + 1.05 && Math.abs(z - s.a[2] - (s.b[2] - s.a[2]) * t) < CAGE_HALF + 1.05;
+}
+const TRAM_HALF = 1.5, CAGE_HALF = 1.5;
 const bounds = (pts: readonly (readonly [number, number])[], pad: number): number[] =>
   [Math.min(...pts.map((p) => p[0])) - pad, Math.max(...pts.map((p) => p[0])) + pad, Math.min(...pts.map((p) => p[1])) - pad, Math.max(...pts.map((p) => p[1])) + pad];
