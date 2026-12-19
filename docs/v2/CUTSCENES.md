@@ -5,7 +5,7 @@ Cyberpunk 2077's? Short answer: yes to scenes that play in the real
 place with the real characters and real voices. No to matching 2077's
 faces shot for shot. We can match its staging, and that is where most of
 the feeling comes from. Every scene, main quest and side quest line is
-spoken in English. Cantonese and Mandarin stay in the street: hawkers,
+spoken in English. Mandarin stays in the street, no Cantonese: hawkers,
 crowd, announcements, fight shouts. Everything gets English subtitles.
 
 ## 1. Four kinds of scene

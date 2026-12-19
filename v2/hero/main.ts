@@ -278,7 +278,7 @@ const api = {
     }
     await post(`${tag}/strip-${name}.jpg`, sheet, 0.86);
   },
-  /** A clip, frame by frame at a fixed step: frames land in shots/frames/ for ffmpeg. */
+  /** A clip, frame by frame at a fixed step: frames land in the cache folder for ffmpeg. */
   async clip(tag: string, scenario: Scenario = 'reel', seconds = 9, w = 1280, h = 720, fps = 30) {
     driver.set(scenario); advance(0.5); driver.set(scenario); advance(1 / 60); setOrigin(true);
     size(w, h); grab.width = w; grab.height = h;
@@ -289,10 +289,11 @@ const api = {
       // from behind at game distance, round the side, to the front for the sword
       const u = THREE.MathUtils.smoothstep(t, 2.0, 6.2), a = -0.15 + u * 2.55, d = 4.6 - 0.9 * u;
       eye.set(follow.x + Math.sin(a) * d - 0.5 * Math.cos(a) * (1 - u), follow.y + 1.55 - 0.25 * u, follow.z - Math.cos(a) * d);
+      eye.z = Math.max(eye.z, -12.9); // the stage's back wall
       at.set(follow.x, follow.y + 1.1, follow.z);
       camera.fov = 46; camera.aspect = w / h; camera.position.copy(eye); camera.up.set(0, 1, 0); camera.lookAt(at); camera.updateProjectionMatrix();
       await draw(grab);
-      await post(`frames/${tag}-${String(i).padStart(4, '0')}.jpg`, grab, 0.93);
+      await post(`${tag}/h-${String(i).padStart(4, '0')}.jpg`, grab, 0.93, '/__cache/');
       for (let k = 0; k < 60 / fps; k++) sim(1 / 60);
     }
   },

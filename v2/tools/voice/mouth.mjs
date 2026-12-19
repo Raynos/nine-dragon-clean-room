@@ -58,8 +58,10 @@ export function sounds(clip, text, lang, guessed) {
     g = graph(list, { start: gaps, end: gaps, costs: { [ANY]: 25 } });
   }
   // the throat that fits this voice best
-  let a = null;
-  for (const warp of THROATS) { const b = align(m, g, features(spec, warp)); if (b && (!a || b.score > a.score)) a = { ...b, warp }; }
+  let a = null, f = null;
+  for (const warp of THROATS) { const x = features(spec, warp), b = align(m, g, x); if (b && (!a || b.score > a.score)) { a = { ...b, warp }; f = x; } }
+  // and then the voice itself: what it has more or less of than the model's, all through the clip, is taken off
+  for (let again = 0; a && again < 3; again++) { f = nearer(m, g, a.path, f); a = { ...a, ...align(m, g, f) }; }
   if (!a) throw new Error(`the text does not fit the clip ${clip}`);
   const out = [];
   let was = null, before = -1;
@@ -70,6 +72,16 @@ export function sounds(clip, text, lang, guessed) {
     was = id; before = n;
   });
   return { list: out, words, loud, spec, length, score: a.score, warp: a.warp };
+}
+/** the features moved by the one shift that brings this clip nearest to the model, along the path found so far */
+function nearer(m, g, path, x) {
+  const D = x[0].length, up = new Float64Array(D), down = new Float64Array(D).fill(1e-6);
+  path.forEach((n, t) => {
+    const c = m.nearest(g.nodes[n].key, x[t]);
+    if (!c || g.nodes[n].p === QUIET || g.nodes[n].p === ANY) return;
+    for (let i = 0; i < D; i++) { up[i] += (c.m[i] - x[t][i]) / c.v[i]; down[i] += 1 / c.v[i]; }
+  });
+  return x.map((v) => v.map((y, i) => y + up[i] / down[i]));
 }
 /** any sound after any other */
 function loop(ps) {

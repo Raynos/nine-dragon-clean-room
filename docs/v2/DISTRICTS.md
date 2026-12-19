@@ -863,7 +863,9 @@ veterans at the higher band.
 - **Units:** Hopper (melee); Wired Jiangshi (ranged arcs); Bannerman
   (support, keeps the hop in time); Paper Bride (elite).
 - **Weakness:** the talisman kill-switch: a rail-rifle shot, a grapple
-  yank or a slap tears it and the body drops.
+  yank or a slap tears it and the body drops. The yank and the slap work
+  only just after it claws, or while it reels or lies down: when any
+  yank worked, they were the softest foes in the game.
 - **Rare:** the Ascended Jiangshi, which floats instead of hopping.
 - **Fair:** the hop keeps a beat you can hear; a talisman in reach glows
   white jade, the grab colour.

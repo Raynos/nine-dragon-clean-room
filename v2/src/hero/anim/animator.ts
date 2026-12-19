@@ -58,7 +58,7 @@ export class Animator {
   private pvx = 0; private pvz = 0; private ax = 0; private az = 0; private pFacing = 0; private yawRate = 0;
   private wAir = 0; private wGlide = 0; private wDive = 0; private wZip = 0; private wDodge = 0; private wStun = 0; private wClimb = 0; private wLadder = 0; private wArmed = 0;
   private stunT = 0; private airT = 0; private wasGrounded = true; private lastVy = 0;
-  private land = 0; private landV = 0; private drop = 0;
+  private land = 0; private landV = 0; private drop = 0; private wasMoving = false;
   private support = 1; private supportT = 4; private shift = 0;
   private lookYaw = 0; private lookPitch = 0; private glanceYaw = 0; private glancePitch = 0; private glanceT = 1;
   private blinkT = 2; private flip = 0;
@@ -155,12 +155,12 @@ export class Animator {
     p.neck.set(-leanF * 0.25, pelYaw * 0.35, -leanS * 0.3);
     p.head.set(-leanF * 0.35 + this.land * 0.4 + idle * 0.03 * Math.sin(this.t * 0.31 + 1), pelYaw * 0.4 + idle * 0.07 * Math.sin(this.t * 0.23) * Math.sin(this.t * 0.071 + 2), -leanS * 0.2 + sh * 0.035);
     p.shrugL = p.shrugR = breath * 0.016 + 0.02 * run;
-    if (this.stoop > 0) { const k = this.stoop; p.hips.y -= 0.03 * s * k; p.hipsRot.x += 0.05 * k; p.spine.x += 0.12 * k; p.chest.x += 0.2 * k; p.neck.x -= 0.14 * k; p.head.x -= 0.08 * k; p.hips.z -= 0.02 * s * k; p.shrugL += 0.06 * k; p.shrugR += 0.06 * k; }
+    if (this.stoop > 0) { const k = this.stoop; p.hips.y -= 0.03 * s * k; p.hipsRot.x += 0.05 * k; p.spine.x += 0.14 * k; p.chest.x += 0.26 * k; p.neck.x -= 0.1 * k; p.head.x -= 0.2 * k; p.hips.z -= 0.02 * s * k; p.shrugL -= 0.035 * k; p.shrugR -= 0.035 * k; }
     S.trunk(p);
     const aA = amp * lerp(0.42, 0.78, run) + sprint * 0.3, bias = amp * lerp(0.04, 0.2, run), ph = Math.cos(th - 0.35);
     const bend = lerp(0.26, 1.42, run * amp) + sprint * 0.1, tw = lerp(0.35, 0.55, run);
     // standing, the elbows hang in by the ribs and the two arms are not a pair
-    const hang = this.stoop * 0.42; // a bent back: the arms still hang by their weight
+    const hang = this.stoop * 0.3; // a bent back: the arms still hang by their weight
     const out = lerp(0.045, 0.11, amp) + 0.07 * run + idle * 0.012 * breath;
     S.arm(p, 'L', hang + bias - aA * ph + idle * (0.07 - 0.03 * sh), out + idle * 0.02 * sh, bend + idle * 0.12 + 0.22 * amp * Math.max(0, -ph), tw + idle * 0.25);
     S.arm(p, 'R', hang + bias + aA * ph + idle * (0.01 + 0.03 * sh), out - idle * 0.02 * sh, bend + 0.22 * amp * Math.max(0, ph), tw + idle * 0.15);
@@ -209,10 +209,12 @@ export class Animator {
         const want = h.y - top;
         if (f.planted || f.u > 0.85 || f.u < 0.1) need = Math.max(need, want); else need = Math.max(need, want - 0.08 * s);
       }
-      need = clamp(need, 0, 0.5 * s);
+      need = clamp(need, 0, 0.32 * s);
       this.drop = need > this.drop ? damp(this.drop, need, 40, dt) : damp(this.drop, need, 9, dt);
       if (need - this.drop > 0.03) this.drop = need - 0.03;
       p.hips.y -= this.drop;
+      // the hands were placed from the chest before it sank: they sink with it
+      p.handL.pos.y -= this.drop; p.handR.pos.y -= this.drop;
     } else this.drop = damp(this.drop, 0, 12, dt);
 
     // ---- head and eyes: look where it is going, or at what it is told to
@@ -255,6 +257,12 @@ export class Animator {
   private stepFeet(dt: number, st: HeroState, g: ReturnType<typeof gait>, moving: boolean, gnd: (x: number, z: number) => number) {
     const sinF = Math.sin(st.facing), cosF = Math.cos(st.facing), s = this.s;
     const vx = st.vel.x, vz = st.vel.z, speed = this.speed;
+    // setting off: the foot that is further behind goes first, and goes now
+    if (moving && !this.wasMoving && this.feet.L.planted && this.feet.R.planted) {
+      const back = (f: Foot) => (f.x - st.pos.x) * vx + (f.z - st.pos.z) * vz;
+      this.phase = (g.duty - 0.001 + (back(this.feet.L) <= back(this.feet.R) ? 0 : 0.5)) % 1;
+    }
+    this.wasMoving = moving;
     const prev = this.phase;
     if (moving) this.phase = (this.phase + g.hz * dt) % 1;
     for (const sd of SIDES) {
@@ -264,7 +272,8 @@ export class Animator {
       // where this foot wants to be set down
       let tx: number, tz: number, left0 = 0;
       if (moving) {
-        const left = (1 - p1) / g.hz; left0 = left; const half = (speed * g.duty) / g.hz / 2;
+        // time until this foot is down again: by the gait's clock, or by its own swing if it lifted off the beat
+        const left = f.planted ? (1 - p1) / g.hz : f.dur * (1 - f.u); left0 = left; const half = (speed * g.duty) / g.hz / 2;
         const side = rb.x * lerp(1, 0.42, g.run), dx = vx / speed, dz = vz / speed;
         // a runner lands under the body and pushes off well behind it
         const lead = left * speed + half + rb.z * 0.5 - 0.09 * g.run * s;
@@ -280,8 +289,12 @@ export class Animator {
         let lift = false;
         if (moving) {
           // the gait lifts it at the end of its stance; a foot left too far behind lifts early
-          lift = (p0 < g.duty && p1 >= g.duty) || (p1 >= g.duty && f.stance > 0.02 && Math.hypot(f.x - st.pos.x, f.z - st.pos.z) > 0.62 * s);
-          if (lift) { f.dur = Math.max(0.12, (1 - p1) / g.hz); f.lift = (lerp(0.07, 0.3, g.run) + (st.sprinting ? 0.08 : 0)) * s; }
+          const behind = -((f.x - st.pos.x) * vx + (f.z - st.pos.z) * vz) / speed, half = (speed * g.duty) / g.hz / 2;
+          // the gait lifts it at the end of its stance; a foot the body has left behind lifts whatever the beat says
+          const late = behind > half + (0.09 * g.run + 0.05) * s && f.stance > 0.02 && (g.duty < 0.5 || other.planted || other.u > 0.6);
+          lift = (p0 < g.duty && p1 >= g.duty) || late;
+          if (late && !(p1 >= g.duty)) this.phase = (g.duty + (sd === 'L' ? 0 : 0.5)) % 1;
+          if (lift) { f.dur = clamp((1 - g.duty) / g.hz, 0.12, 0.5); f.lift = (lerp(0.07, 0.3, g.run) + (st.sprinting ? 0.08 : 0)) * s; }
         } else if (other.planted || other.u > 0.7) {
           const err = Math.hypot(f.x - tx, f.z - tz), yawErr = Math.abs(wrap(f.yaw - st.facing));
           const oErr = Math.hypot(other.x - (2 * st.pos.x - tx), other.z - (2 * st.pos.z - tz));
@@ -303,7 +316,8 @@ export class Animator {
         f.x = st.pos.x + lerp(f.ox, lx, e) + vx * trail; f.z = st.pos.z + lerp(f.oz, lz, e) + vz * trail;
         // clear whatever is between: lift more when stepping up; a runner's heel peaks early, behind
         const arc = Math.sin(Math.PI * Math.pow(f.u, rise > 0.04 ? 0.7 : lerp(0.9, 0.62, run)));
-        f.y = lerp(f.fy, f.ty, rise > 0 ? ss(0, 0.6, f.u) : ss(0.4, 1, f.u)) + (f.lift + Math.abs(rise) * 0.3) * arc;
+        // going up, the foot only has to clear the edge of the step: the climb itself lifts the knee
+        f.y = lerp(f.fy, f.ty, rise > 0 ? ss(0, 0.6, f.u) : ss(0.4, 1, f.u)) + (rise > 0.04 ? f.lift * 0.45 + rise * 0.1 : f.lift + Math.abs(rise) * 0.3) * arc;
         f.yaw = f.fyaw + wrap(st.facing - f.fyaw) * e;
         // heel up as it leaves, toes up before it lands
         f.pitch = lerp(lerp(0.55, 1.0, run), 0, ss(0, 0.5, f.u)) * (moving ? 1 : 0.3) - lerp(0.3, 0.06, run) * ss(0.45, 0.8, f.u) * ss(1.02, 0.86, f.u) * (moving ? 1 : 0);

@@ -269,13 +269,13 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: { col: [num
     for (let i = 0; i < nvP; i++) for (let j = 0; j < nuP; j++) { const a = b0 + i * (nuP + 1) + j; g.quad(a, a + 1, a + nuP + 2, a + nuP + 1); }
   };
   patch(6, 5, (u, v, o) => { const a = (u - 0.5) * 2, b = (v - 0.5) * 2; o.set(a * mw * 1.15, yM + b * 0.024, zL - 0.028 - 0.03 * Math.sqrt(Math.max(0, 1 - 0.5 * (a * a + b * b)))); },
-    (u, v) => { const k = 1 - 0.8 * Math.sqrt(Math.max(0, 1 - 2 * ((u - 0.5) * (u - 0.5) + (v - 0.5) * (v - 0.5)))); return [0.1 * k + 0.012, 0.02 * k + 0.004, 0.02 * k + 0.004, 0.3]; }, mouthSkin);
-  const tooth = (u: number) => { const k = (0.8 + 0.2 * Math.pow(Math.abs(Math.sin(u * Math.PI * 6)), 0.35)) * (1 - 0.5 * Math.pow(Math.abs(u - 0.5) * 2, 2)); return [0.4 * k, 0.37 * k, 0.3 * k, 0.7]; };
+    (u, v) => { const k = 1 - 0.8 * Math.sqrt(Math.max(0, 1 - 2 * ((u - 0.5) * (u - 0.5) + (v - 0.5) * (v - 0.5)))); return [0.05 * k + 0.008, 0.01 * k + 0.003, 0.01 * k + 0.003, 0]; }, mouthSkin, MAT.sole);
+  const tooth = (u: number) => { const k = (0.8 + 0.2 * Math.pow(Math.abs(Math.sin(u * Math.PI * 6)), 0.35)) * (1 - 0.5 * Math.pow(Math.abs(u - 0.5) * 2, 2)); return [0.36 * k, 0.33 * k, 0.27 * k, 0.1]; };
   const arcZ = (a: number) => zL - 0.0185 - 0.016 * a * a;
-  patch(12, 2, (u, v, o) => { const a = (u - 0.5) * 2; o.set(a * mw * 0.86, yM + lerp(0.0005, 0.008, v), arcZ(a) + 0.0008 * (1 - v)); }, tooth, (_y, o) => o.one(id.head));
-  patch(12, 2, (u, v, o) => { const a = (u - 0.5) * 2; o.set(a * mw * 0.78, yM + lerp(-0.008, -0.002, v), arcZ(a) - 0.0022); }, tooth, (_y, o) => o.one(id.jaw));
+  patch(12, 2, (u, v, o) => { const a = (u - 0.5) * 2; o.set(a * mw * 0.86, yM + lerp(0.0005, 0.008, v), arcZ(a) + 0.0008 * (1 - v)); }, tooth, (_y, o) => o.one(id.head), MAT.sole);
+  patch(12, 2, (u, v, o) => { const a = (u - 0.5) * 2; o.set(a * mw * 0.78, yM + lerp(-0.008, -0.002, v), arcZ(a) - 0.0022); }, tooth, (_y, o) => o.one(id.jaw), MAT.sole);
   patch(6, 4, (u, v, o) => { const a = (u - 0.5) * 2; o.set(a * mw * 0.62 * (1 - 0.3 * v * v), yM - 0.0055 - 0.003 * a * a - 0.004 * (1 - v), zL - 0.045 + 0.034 * v - 0.004 * a * a); },
-    (_u, v) => [0.42 * (0.5 + 0.5 * v), 0.13 * (0.5 + 0.5 * v), 0.13 * (0.5 + 0.5 * v), 0.6], (_y, o) => o.one(id.jaw));
+    (_u, v) => [0.3 * (0.3 + 0.7 * v), 0.085 * (0.3 + 0.7 * v), 0.085 * (0.3 + 0.7 * v), 0.15 * v], (_y, o) => o.one(id.jaw), MAT.sole);
   g.smooth(mouthIn);
 
   // ---- eyeballs: the pole looks forward; rings set pupil, iris, the dark ring round it and the white

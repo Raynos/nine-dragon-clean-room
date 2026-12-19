@@ -5,26 +5,27 @@ import { COURIER_OUTFIT, type Outfit } from '../src/hero/garments';
 
 export interface Role { params: Partial<Omit<BodyParams, 'face'>> & { face?: Partial<FaceParams> }; seed: number; outfit: Outfit }
 
-/** Old Yeung: late seventies, frail and kind. Keeps a stall at the foot of the stairs. */
+/** Old Yeung: late seventies, thin, bent and kind. Keeps a stall at the foot of the stairs. His clothes were cut for a bigger man. */
 const grandpa: Role = {
   seed: 41,
-  params: { height: 1.61, build: -0.55, muscle: 0.1, sex: 0, age: 78, skin: 0.42, legRatio: -0.2, headScale: 1.02,
-    face: { jawWidth: -0.1, chin: -0.1, cheek: 0.5, noseLen: 0.35, noseWidth: 0.35, noseBridge: -0.1, eyeSize: -0.35, eyeTilt: -0.25, eyeSpace: 0, lidFold: 0.6, lips: -0.5, mouthWidth: 0.2, brow: 0.1, browTilt: -0.5, fat: -0.55 } },
+  params: { height: 1.6, build: -0.95, muscle: -0.3, sex: 0, age: 78, skin: 0.42, legRatio: -0.2, headScale: 1.03,
+    face: { jawWidth: -0.1, chin: -0.1, cheek: 0.5, noseLen: 0.35, noseWidth: 0.35, noseBridge: -0.1, eyeSize: -0.35, eyeTilt: -0.25, eyeSpace: 0, lidFold: 0.6, lips: -0.5, mouthWidth: 0.2, brow: 0.1, browTilt: -0.5, fat: -0.7 } },
   outfit: {
-    coat: { col: [0.085, 0.075, 0.06], trim: [0.085, 0.075, 0.06], hem: 0.62, flare: 0.05, sleeve: 1.72, sash: null, belt: null },
+    coat: { col: [0.07, 0.066, 0.058], trim: [0.07, 0.066, 0.058], hem: 0.56, flare: 0.09, sleeve: 1.8, sash: null, belt: null },
     trousers: [0.03, 0.03, 0.034], boots: { col: [0.035, 0.03, 0.026], top: 1.75, sole: 0.014 }, bracers: null,
-    scarf: null, hat: null, sword: false, hook: false, hair: { col: [0.34, 0.33, 0.32], style: 'short' },
+    scarf: { col: [0.1, 0.085, 0.06], tail: 0.28 }, hat: null, sword: false, hook: false, hair: { col: [0.34, 0.33, 0.32], style: 'short' },
   },
 };
-/** Siu Ling: fifteen, quick and cheeky. Knows every stair in the ward. */
+/** Siu Ling: fourteen, small, quick and cheeky. Knows every stair in the ward. A rain jacket too big for her, hood up. */
 const girl: Role = {
   seed: 67,
-  params: { height: 1.53, build: -0.45, muscle: 0.3, sex: 1, age: 15, skin: 0.36, legRatio: 0.3, headScale: 1.03,
-    face: { jawWidth: -0.35, chin: -0.25, cheek: 0.3, noseLen: -0.5, noseWidth: -0.1, noseBridge: -0.35, eyeSize: 0.6, eyeTilt: 0.4, eyeSpace: 0.2, lidFold: 0.3, lips: 0.2, mouthWidth: 0.15, brow: -0.6, browTilt: 0.1, fat: 0.2 } },
+  params: { height: 1.44, build: -0.8, muscle: -0.1, sex: 1, age: 14, skin: 0.36, legRatio: 0.2, headScale: 1.1,
+    face: { jawWidth: -0.7, chin: -0.55, cheek: 0.1, noseLen: -0.7, noseWidth: -0.2, noseBridge: -0.5, eyeSize: 0.95, eyeTilt: 0.35, eyeSpace: 0.25, lidFold: 0.3, lips: 0.3, mouthWidth: -0.1, brow: -0.8, browTilt: 0.15, fat: 0.5 } },
   outfit: {
-    coat: { col: [0.2, 0.11, 0.025], trim: [0.03, 0.16, 0.15], hem: 0.86, flare: 0.03, sleeve: 1.35, sash: [0.03, 0.16, 0.15], belt: null },
-    trousers: [0.03, 0.036, 0.05], boots: { col: [0.045, 0.035, 0.03], top: 1.6, sole: 0.02 }, bracers: null,
-    scarf: null, hat: null, sword: false, hook: false, hair: { col: [0.014, 0.012, 0.012], style: 'long' },
+    coat: { col: [0.36, 0.24, 0.035], trim: [0.2, 0.13, 0.02], hem: 0.74, flare: 0.1, sleeve: 1.86, sash: null, belt: null },
+    trousers: [0.028, 0.034, 0.05], boots: { col: [0.05, 0.02, 0.02], top: 0.9, sole: 0.03 }, bracers: null,
+    scarf: { col: [0.03, 0.15, 0.14], tail: 0.3 }, hat: null, sword: false, hook: false, hair: { col: [0.014, 0.012, 0.012], style: 'long' },
+    hood: [0.36, 0.24, 0.035],
   },
 };
 export const CAST: Record<string, Role> = { courier: { params: COURIER, seed: 1, outfit: COURIER_OUTFIT }, grandpa, girl };

@@ -152,11 +152,11 @@ reports are in.
   cell. Walked by script on WebGPU and WebGL2 at phone size. No rides
   or solid story doors yet, and the no-traps test on real colliders is
   not written, so nothing is called climbable yet.
-- Running: station straights, design gaps, rides in the city and the
-  no-traps test, then first-slice massing (Opus); the voice,
-  mouth-timing and scene engine (Opus); fight buttons, melee camera
-  and difficulty (Opus); the look kit (Fable); the Courier, the face
-  rig and the cutscene plan (Fable). Next: the arrival square inside the greybox.
+- Running: the no-traps test (Opus, city); the scene player (Opus,
+  engine); levels 1 to 6 as a game: fights in the city, quests, saves
+  and a small HUD (Opus, combat); the whole view from the square,
+  dressed, with the Courier in it (Fable, look); better people for the
+  first cutscene (Fable, Courier).
 
 ## 1. The goal and the bar
 
@@ -626,8 +626,9 @@ Answers so far are in section 2, "Answered 2026-12-18". Still open:
    on 2026-12-18 and picked Drama 3 over VoxCPM2 for every spoken
    line; VoxCPM2 only invents the voice it copies. Jake hears no
    difference between takes, so ship two or three takes per line as
-   variations and do not ask again. Nobody who speaks Cantonese has
-   checked the tones yet.
+   variations and do not ask again. A Chinese speaker Jake
+   knows listened the same day: the Mandarin is good, the Cantonese is
+   not accurate.
    **Languages** (Jake, 2026-12-18, replacing his earlier "mix and
    match": "all in game cutscenes should be in english, main quest &
    side quests english too, all the chinese is just flavor text and
@@ -637,11 +638,8 @@ Answers so far are in section 2, "Answered 2026-12-18". Still open:
    - *Chinese, for flavour:* hawkers, crowd talk, station
      announcements, fight shouts, signs. A character with a quest
      speaks English to you and may still shout in Chinese in a fight.
-   - Within the flavour, the lead's rule holds so it stays cohesive:
-     the triads, the opera at Pear Garden, the Old Streets elders and
-     the Abbey of Wires use Cantonese, everyone else Mandarin. Stations
-     announce in Mandarin, then Cantonese. Signs stay in Traditional
-     characters.
+   - **All spoken Chinese is Mandarin. No Cantonese** (Jake, 2026-12-18,
+     on that listener's advice). Signs stay in Traditional characters.
    - Flavour lines get a small translated subtitle only when the
      speaker is near or it matters. Nothing the player must know is
      only in Chinese.

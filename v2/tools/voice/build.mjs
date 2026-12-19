@@ -31,7 +31,7 @@ for (const [id, line] of Object.entries(LINES)) line.takes.forEach((take, i) => 
   const key = `${id}.${i + 1}`, src = join(FROM, `${take}.wav`);
   if (!existsSync(src)) { missing++; console.log(`${key}: no recording at ${src}`); return; }
   const { track, words } = mouthTrack(src, line.text, line.lang, guessed), json = JSON.stringify(track);
-  lengths[key] = track.length;
+  lengths[key] = [track.length, ...track.words];
   tracks += json.length;
   writeFileSync(join(TO, 'tracks', `${key}.json`), json + '\n');
   if (clips.has(key)) {
@@ -41,7 +41,7 @@ for (const [id, line] of Object.entries(LINES)) line.takes.forEach((take, i) => 
   }
   console.log(`${key}: ${track.length.toFixed(1)} s, ${track.keys.length} keys, ${json.length} bytes${clips.has(key) ? ', clip' : ''}, ${words.length} words`);
 });
-writeFileSync(join(TO, 'lengths.json'), JSON.stringify(lengths, null, 1) + '\n');
+writeFileSync(join(TO, 'lengths.json'), `{\n${Object.entries(lengths).map(([k, v]) => ` ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n')}\n}\n`);
 if (seconds) console.log(`clips: ${(bytes / 1e6 / seconds * 60).toFixed(2)} MB a minute`);
 console.log(`tracks: ${Math.round(tracks / Math.max(1, Object.keys(lengths).length))} bytes a line${missing ? `; ${missing} recordings missing` : ''}`);
 if (guessed.size) console.log(`worked out from their spelling, look at them (lexicon.en.txt): ${[...guessed].join(' ')}`);

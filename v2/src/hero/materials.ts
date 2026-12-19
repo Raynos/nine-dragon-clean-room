@@ -4,7 +4,7 @@
 // texture made in textures.ts; rain wets what faces the sky.
 import * as THREE from 'three/webgpu';
 import {
-  attribute, cross, dFdx, dFdy, dot, float, int, inverseSqrt, max, mix, mx_noise_float, normalize, normalView, normalWorld,
+  attribute, cross, dFdx, dFdy, dot, float, frontFacing, int, inverseSqrt, max, mix, mx_noise_float, normalize, normalView, normalWorld,
   positionView, positionWorld, smoothstep, texture, transformNormalToView, uniform, uniformArray, uv, vec2, vec3, vec4, vertexColor, positionLocal, modelWorldMatrix,
 } from 'three/tsl';
 import { LAYER, detailTextures } from './textures';
@@ -66,9 +66,11 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
   if (o.face) base = mix(base, base.mul(texture(o.face, attribute('uv1', 'vec2')).rgb), isFace);
   const variation = d.a.sub(0.5).mul(2).mul(tab('colV')).add(1);
   const cavity = mix(float(1), d.b.mul(0.9).add(0.25).min(1), tab('cavity'));
-  m.colorNode = base.mul(variation).mul(cavity).mul(vc.a.mul(0.6).add(0.4)).mul(rain.mul(tab('wetDark')).oneMinus());
+  // seen through an open mouth, the inside of the skull must be dark, not a lit wall
+  const inside: any = o.face ? float(frontFacing.select(1, 0.02)) : float(1);
+  m.colorNode = base.mul(variation).mul(cavity).mul(vc.a.mul(0.6).add(0.4)).mul(rain.mul(tab('wetDark')).oneMinus()).mul(inside);
   const r0 = tab('rough').add(d.a.sub(0.5).mul(tab('roughV'))).add(d.b.oneMinus().mul(0.12));
-  m.roughnessNode = mix(r0, tab('wetRough'), rain).clamp(0.03, 1);
+  m.roughnessNode = mix(float(1), mix(r0, tab('wetRough'), rain).clamp(0.03, 1), inside);
   m.metalnessNode = tab('metal');
   m.normalNode = perturb(N, st, d.xy.mul(2).sub(1), tab('bump'));
   m.sheenNode = base.mul(1.5).add(0.05).mul(tab('sheen')).mul(rain.mul(0.7).oneMinus());
