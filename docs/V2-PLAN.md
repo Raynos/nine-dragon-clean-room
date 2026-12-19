@@ -34,6 +34,11 @@ reports are in.
   - `docs/v2/LESSONS-SHOWCASE.md`: the best room scored 7.10, and 29
     of 56 criteria have never reached 8 in any room. M0 turns its
     list into a target, an owner and a check per criterion.
+- **Autonomous build** since 2026-12-18 (Jake: "now you have the
+  autonomous build permissions"). Do not wait for a go between
+  milestones. Take the recommended default on small calls, write it
+  in section 2, and share progress as boards. Phone readings, voices
+  and taste stay Jake's.
 - Running: M0 scaffold and the 3D city plan (Opus); the look kit and
   the Courier (Fable). Next: merge M0, then the greybox generator and
   the arrival square inside it.
