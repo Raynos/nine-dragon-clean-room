@@ -9,10 +9,10 @@ import type { At, LifeSpot, LifeWay, PlaceLife, SpotWho } from './spots';
 
 /**
  * People out on the balconies of the homes (the B and the P in a layout's walls): they wave to who comes by. Given the middle
- * of its slab, on top. As it is dressed (look/modules.ts) the front stands 0.95 m out from the wall and the floor 0.16 higher.
+ * of its slab, on top (`beside`: so far to their right of it, where a plant hangs in the middle). As it is dressed (look/modules.ts) the front stands 0.95 m out from the wall and the floor 0.16 higher.
  */
 const N = Math.PI, E = Math.PI / 2, S = 0, W = -Math.PI / 2, OUT = 0.6 - 0.675, UP = 0.16;
-const homes = (place: string, list: readonly (readonly [slab: At, facing: number, who: SpotWho])[]): LifeSpot[] => list.map(([[x, y, z], facing, who], i) => ({ id: `${place}/home-${i}`, at: [x + Math.sin(facing) * OUT, y + UP, z + Math.cos(facing) * OUT], facing, doing: 'lean', who, dry: true }));
+const homes = (place: string, list: readonly (readonly [slab: At, facing: number, who: SpotWho])[], beside = 0): LifeSpot[] => list.map(([[x, y, z], facing, who], i) => ({ id: `${place}/home-${i}`, at: [x + Math.sin(facing) * OUT - Math.cos(facing) * beside, y + UP, z + Math.cos(facing) * OUT + Math.sin(facing) * beside], facing, doing: 'lean', who, dry: true }));
 
 /** a loop for bicycles: x and z, the floor found by `y` */
 const ride = (id: string, people: number, y: (x: number) => number, line: readonly (readonly [x: number, z: number])[]): LifeWay => ({
@@ -100,6 +100,15 @@ export const LIVES: readonly PlaceLife[] = [
   },
   {
     ...ward,
+    // round the court, low enough to be seen from it; over the stair, over the arcade's roof, and two on the chalk street
+    spots: [...ward.spots, ...homes('taiping-ward', [
+      [[-84.7, 211.64, 50.67], S, 'man'], [[-64, 211.64, 50.67], S, 'auntie'], [[-77.87, 204.55, 50.67], S, 'granny'], [[-53.64, 204.62, 48.67], S, 'girl'],
+      [[-36.67, 204.62, 64.52], W, 'girl'], [[-36.67, 211.69, 84.9], W, 'old man'], [[-117.33, 211.69, 73.72], E, 'auntie'], [[-117.33, 211.69, 89.11], E, 'child'],
+      [[-78.78, 204.5, 103.33], N, 'auntie'], [[-86.75, 204.5, 103.33], N, 'child'], [[-95.24, 211.5, 103.33], N, 'man'],
+      [[-108.67, 201, 36.61], W, 'girl'], [[-117.33, 197.6, 44.05], E, 'granny'],
+    ], 0.6)],
+    // before the noodle tables, and those of the loft
+    birds: [{ id: 'taiping-ward/birds-court', at: [-93, 194, 74.5], wide: 1.8, many: 11 }, { id: 'taiping-ward/birds-loft', at: [-76, 201, 54], wide: 1.5, many: 8 }],
     // (the far end of the dentists' bench)
     round: [{ at: [-116.5, 194, 88.2], r: 0.9 }],
   },
