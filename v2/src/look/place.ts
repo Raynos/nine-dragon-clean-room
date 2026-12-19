@@ -132,7 +132,7 @@ export function shadeHex(shade: string): number {
   return new THREE.Color().setRGB(Math.min(1, c[0] * 3), Math.min(1, c[1] * 3), Math.min(1, c[2] * 3)).getHex();
 }
 
-export function dressPlace(look: Look, input: PlaceInput, o: { seed?: number; setPiece?: (chunk: KitChunk, mark: PlaceMark, parts: readonly PlacePart[]) => boolean } = {}): PlaceDress {
+export function dressPlace(look: Look, input: PlaceInput, o: { seed?: number; setPiece?: SetPiece } = {}): PlaceDress {
   const chunk = dressInto(look, input, o);
   const group = new THREE.Group(), statics = chunk.chunk.buildStatics(), batch = new KitBatch(look.kit);
   batch.set([chunk.chunk, ...chunk.cells.map((c) => c.chunk)]);
@@ -140,6 +140,12 @@ export function dressPlace(look: Look, input: PlaceInput, o: { seed?: number; se
   group.name = 'place';
   return { group, chunk: chunk.chunk, count: { ...chunk.count, triangles: chunk.chunk.triangles + chunk.cells.reduce((n, c) => n + c.chunk.triangles, 0), draws: statics.children.length + batch.group.children.length } };
 }
+
+/**
+ * The look's own model for a marked thing. True: all of the mark's parts are left out, the model stands for them.
+ * False: the parts are drawn as planned, but for those the hook handed to `hide`.
+ */
+export type SetPiece = (chunk: KitChunk, mark: PlaceMark, parts: readonly PlacePart[], hide: (p: PlacePart) => void) => boolean;
 
 /** the shades a hung paper lantern comes in */
 const LANTERN: Record<string, true> = { glow: true, red: true, rose: true };
@@ -158,7 +164,7 @@ export interface HomeCell { chunk: KitChunk; flat: KitChunk | null; box: THREE.B
  * can draw only the squares in sight. With `flat`, each cell also has every home as its flat stand-in: what a rough
  * mirror draws in place of the homes themselves.
  */
-export function dressInto(look: Look, input: PlaceInput, o: { seed?: number; flat?: boolean; setPiece?: (chunk: KitChunk, mark: PlaceMark, parts: readonly PlacePart[]) => boolean } = {}): { chunk: KitChunk; cells: HomeCell[]; count: { parts: number; bays: number; marks: number } } {
+export function dressInto(look: Look, input: PlaceInput, o: { seed?: number; flat?: boolean; setPiece?: SetPiece } = {}): { chunk: KitChunk; cells: HomeCell[]; count: { parts: number; bays: number; marks: number } } {
   const chunk = look.kit.chunk(), phone = look.tier.name === 'phone';
   const cells = new Map<string, HomeCell>();
   const cellAt = (mat: THREE.Matrix4, top: number): HomeCell => {
@@ -173,17 +179,17 @@ export function dressInto(look: Look, input: PlaceInput, o: { seed?: number; fla
   let parts = 0, bays = 0, marks = 0;
 
   // ---- set pieces: the look's own models on the marked spots ----
-  const drawn = new Set<number>();
+  const drawn = new Set<number>(), hid = new Set<PlacePart>(), hide = (p: PlacePart): void => { hid.add(p); };
   const own = new Map<number, PlacePart[]>();
   for (const p of input.parts) if (p.mark !== undefined) { const l = own.get(p.mark); if (l) l.push(p); else own.set(p.mark, [p]); }
-  (input.marks ?? []).forEach((mk, i) => { const t0 = chunk.triangles; if (o.setPiece?.(chunk, mk, own.get(i) ?? [])) { drawn.add(i); marks++; WEIGHT[mk.kind] = (WEIGHT[mk.kind] ?? 0) + chunk.triangles - t0; } });
+  (input.marks ?? []).forEach((mk, i) => { const t0 = chunk.triangles; if (o.setPiece?.(chunk, mk, own.get(i) ?? [], hide)) { drawn.add(i); marks++; WEIGHT[mk.kind] = (WEIGHT[mk.kind] ?? 0) + chunk.triangles - t0; } });
 
   // ---- parts, by shade ----
   // a colour that is one of several is chosen by where the part stands, so a building is one paint from foot to roof
   const each = (p: PlacePart) => { const h = Math.sin(p.x * 12.9898 + p.y * 4.1 + p.z * 78.233) * 43758.5453; return h - Math.floor(h); };
   const here = (p: PlacePart, n: number) => { const h = Math.sin(Math.floor(p.x / 9) * 12.9898 + Math.floor(p.z / 9) * 78.233 + n * 3.7) * 43758.5453; return h - Math.floor(h); };
   for (const p of input.parts) {
-    if (p.ghost || p.shade === 'folk' || p.home !== undefined || (p.mark !== undefined && drawn.has(p.mark))) continue;
+    if (p.ghost || p.shade === 'folk' || p.home !== undefined || (p.mark !== undefined && drawn.has(p.mark)) || hid.has(p)) continue;
     const sh = SHADES[p.shade] ?? SHADES.mass, thin = Math.min(p.hx, p.hy, p.hz);
     let c: RGB = sh.pick ? sh.pick[Math.floor(here(p, sh.pick.length) * sh.pick.length)] : sh.c;
     let s: SurfaceId = sh.s;
@@ -196,7 +202,7 @@ export function dressInto(look: Look, input: PlaceInput, o: { seed?: number; fla
     // iron as a block and not a sheet is a wall somebody built and painted: plaster in that paint
     else if (p.shade === 'metal' && thin > 0.15 && !p.drum) s = S.plaster;
     // a board with words on it: the board here, the words by the sign atlas
-    if (p.shade === 'sign') signOn(look, chunk, p, input.marks?.[p.mark ?? -1]);
+    if (p.shade === 'sign' || (BOARDS[input.marks?.[p.mark ?? -1]?.id ?? ''] && p.soft && thin <= 0.2 && thin >= 0.08)) signOn(look, chunk, p, input.marks?.[p.mark ?? -1]);
     const tiny = p.soft === true && Math.max(p.hx, p.hy, p.hz) < 1.2 && Math.min(p.hx, p.hz) < 0.12;
     // a wide sheet of cloth overhead is a roof the sun comes through
     const roof = s === S.cloth && thin === p.hy && p.hx * p.hz > 6 && !INLAY[p.shade + (p.soft && !p.rot && p.hy <= 0.04 ? '' : '!')];
@@ -306,14 +312,22 @@ export function dressInto(look: Look, input: PlaceInput, o: { seed?: number; fla
 const SIGN_WIDE = ['wanhinglung', 'congee', 'herbal', 'store', 'goldsmith', 'laundry', 'barber', 'clinic', 'watch', 'hardware', 'incense'];
 /** whose board says what: by the mark's id, as the Build names it */
 const SIGN_OF: Record<string, string> = {
+  'water-gate': 'taiping', 'mr-ho': 'ho-noodles', 'fortune-teller': 'fortune',
   'auntie-seven': 'teahouse', 'bounty-wall': 'bounty', 'fook-tak': 'temple', 'dragon-vein': 'no-way', 'market-platform': 'west-market',
   barber: 'barber', herbalist: 'herbalist', 'steps-station': 'steps-stop', 'station-mast': 'steps-stop', 'stair-arch': 'eighteen-steps',
 };
+/** a wall of one trade: every board of the mark, whatever its paint, says that trade; lying boards and standing ones */
+const BOARDS: Record<string, { wide: string[]; tall: string[] }> = {
+  'dentist-signs': { wide: ['dentist-wide', 'dentist-teeth', 'dentist-painless', 'dentist-blue'], tall: ['dentist-yi', 'dentist', 'dentist-yi-green', 'clinic'] },
+};
+const SIGN_TALL = ['herbal', 'incense', 'clinic', 'watch', 'dentist'];
 /** The words on a board: by whose it is where the Build says, else one of the street's own, fitted to the board. */
 function signOn(look: Look, chunk: KitChunk, p: PlacePart, mark?: PlaceMark): void {
   const alongX = p.hx >= p.hz, wide = (alongX ? p.hx : p.hz) * 2, tall = p.hy * 2, deep = (alongX ? p.hz : p.hx) * 2;
-  if (wide < tall * 1.4 || tall < 0.4) return;
-  const h = Math.sin(p.x * 12.9898 + p.z * 78.233 + p.y * 37.7) * 43758.5453, pick = SIGN_OF[mark?.id ?? ''] ?? SIGN_WIDE[Math.floor((h - Math.floor(h)) * SIGN_WIDE.length)];
+  const lying = wide >= tall * 1.4, set = BOARDS[mark?.id ?? ''];
+  if ((!lying && tall < wide * 1.4) || tall < 0.4 || wide < 0.3) return;
+  const h = Math.sin(p.x * 12.9898 + p.z * 78.233 + p.y * 37.7) * 43758.5453, f = h - Math.floor(h), from = set ? (lying ? set.wide : set.tall) : lying ? SIGN_WIDE : SIGN_TALL;
+  const pick = SIGN_OF[mark?.id ?? ''] ?? from[Math.floor(f * from.length)];
   const r = look.atlas.rect(pick), height = Math.min(tall * 0.92, (wide * 0.94) / r.aspect);
   const turn = new THREE.Matrix4().makeRotationY(alongX ? 0 : Math.PI / 2);
   // (a board that is turned, a sign on a spindle or a gate's leaf, keeps its words: its own turn first)

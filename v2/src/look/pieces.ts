@@ -93,6 +93,69 @@ export function turningSign(look: Look, chunk: KitChunk, r: number, high: number
   chunk.addGeo(g);
 }
 
+/**
+ * The giant tooth of Taiping Ward's dentists: a molar of ivory enamel on an arm out of the wall, four cusps on its
+ * crown, two roots under it and its word on the face that looks into the court. `x, y, z` is the middle of its crown
+ * where crown meets roots (y), `r` the crown's radius, `out` the way it faces (+1 or -1 along x), `wall` the wall's x.
+ */
+export function giantTooth(look: Look, chunk: KitChunk, x: number, y: number, z: number, r: number, out: number, wall: number): void {
+  const g = new Geo(), ivory = 0xe6dfc8, k = r / 2.5;
+  g.at(x, y, z);
+  // the crown: a waist where it meets the gum, a full belly, a shoulder; it is deeper along the wall than out from it
+  g.push(new THREE.Matrix4().makeScale(0.72, 1, 1));
+  g.hex(ivory).surf(S.lacquer).lathe([[1.5 * k, -0.9 * k], [2.05 * k, -0.5 * k], [2.45 * k, 0.5 * k], [2.5 * k, 1.5 * k], [2.2 * k, 2.25 * k], [1.5 * k, 2.6 * k], [0.4 * k, 2.5 * k]], 14);
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) g.sphere(1.25 * k, sx * 1.05 * k, 2.15 * k, sz * 1.1 * k, 9, 6, 0.62);
+  // the gum line, in rose
+  g.hex(0xb8504a).surf(S.lacquer).lathe([[1.48 * k, -1.0 * k], [1.62 * k, -0.86 * k], [1.56 * k, -0.7 * k]], 14);
+  // two roots, splayed, tapering to a blunt point
+  g.hex(0xd9cfb2).surf(S.lacquer);
+  for (const s of [-1, 1]) {
+    g.push(new THREE.Matrix4().makeTranslation(0, -0.8 * k, s * 1.1 * k).multiply(new THREE.Matrix4().makeRotationX(-s * 0.16)));
+    g.lathe([[0.18 * k, -2.75 * k], [0.5 * k, -2.5 * k], [0.85 * k, -1.2 * k], [1.0 * k, 0], [0.9 * k, 0.3 * k]], 10);
+    g.pop();
+  }
+  g.pop();
+  // the arm out of the wall and the two straps it hangs by
+  g.hex(0x2c2e30).surf(S.bareMetal).box(Math.abs(x - wall) + 1.2 * k, 0.22, 0.22, (wall - x) / 2 + out * 0.6 * k, 3.0 * k, 0);
+  for (const s of [-1, 1]) g.box(0.08, 0.6 * k, 0.08, 0, 2.75 * k, s * 0.8 * k);
+  g.pop();
+  chunk.addGeo(g);
+  look.sign(chunk, 'dentist-tooth', new THREE.Matrix4().makeRotationY((out * Math.PI) / 2).setPosition(x + out * 1.8 * k, y + 0.95 * k, z), 1.7 * k, { lamp: false, depth: 0.16 });
+}
+
+/**
+ * A noodle seller's great bowl, hung over his stall: a cinnabar bowl on a foot with a gilt rim and two gilt lines,
+ * broth and a heap of noodles in it, and a pair of chopsticks lifting a hank of them out. Middle at (x, z), from `lo`
+ * (under its foot) to `hi` (its rim), `r` at the rim.
+ */
+export function noodleBowl(chunk: KitChunk, x: number, z: number, lo: number, hi: number, r: number, seed: number): void {
+  const g = new Geo(), h = hi - lo, R = rng(Math.floor(seed * 9973) + 5);
+  g.at(x, lo, z);
+  g.hex(C.cinnabar).surf(S.lacquer).lathe([[r * 0.5, 0], [r * 0.52, h * 0.16], [r * 0.6, h * 0.24], [r * 0.82, h * 0.5], [r * 0.95, h * 0.78], [r, h * 0.97]], 18);
+  g.cyl(r * 0.5, r * 0.5, 0.04, 14, 0, 0, 0, 'y', true);
+  g.hex(C.gold).surf(S.gold).lathe([[r * 1.0, h * 0.95], [r * 1.03, h * 0.99], [r * 0.96, h * 1.01]], 18).lathe([[r * 0.84, h * 0.52], [r * 0.875, h * 0.56]], 18).lathe([[r * 0.505, 0.02], [r * 0.525, h * 0.15]], 18);
+  // broth to near the rim
+  g.hex(0xa8742c).surf(S.lacquer).cyl(r * 0.95, r * 0.95, 0.04, 18, 0, h * 0.9, 0, 'y', true);
+  // the noodles: loops heaped in the middle
+  g.hex(0xe9d596).surf(S.plaster);
+  for (let i = 0; i < 16; i++) {
+    const a = R() * Math.PI * 2, d = R() * r * 0.4, rx = r * (0.2 + R() * 0.22), rz = r * (0.14 + R() * 0.2), up = h * (0.93 + (1 - d / (r * 0.4)) * 0.1 + R() * 0.03), tw = R() * Math.PI, pts: THREE.Vector3[] = [];
+    for (let j = 0; j <= 10; j++) { const t = (j / 10) * Math.PI * 2, px = Math.cos(t) * rx, pz = Math.sin(t) * rz; pts.push(V3(Math.cos(a) * d + px * Math.cos(tw) - pz * Math.sin(tw), up + Math.sin(t * 2 + i) * 0.05, Math.sin(a) * d + px * Math.sin(tw) + pz * Math.cos(tw))); }
+    g.tube(pts, r * 0.03, 5);
+  }
+  // chopsticks from over the rim down into the heap, and the hank they lift
+  const tip = V3(-r * 0.05, h * 1.5, 0), end = V3(r * 1.15, h * 2.35, r * 0.25);
+  g.hex(0x6a1a10).surf(S.lacquer);
+  for (const s of [-1, 1]) g.tube([V3(tip.x, tip.y, tip.z + s * r * 0.05), V3(end.x, end.y, end.z + s * r * 0.11)], r * 0.028, 6, true);
+  g.hex(0xe9d596).surf(S.plaster);
+  for (let i = 0; i < 7; i++) {
+    const s = (i / 6 - 0.5) * r * 0.2, fx = (R() - 0.5) * r * 0.5, fz = (R() - 0.5) * r * 0.5, sway = (R() - 0.5) * r * 0.2;
+    g.tube([V3(fx, h * 0.96, fz), V3(fx * 0.6 + sway, h * 1.14, fz * 0.6), V3(tip.x + sway * 0.5, h * 1.34, s * 0.8), V3(tip.x + r * 0.06, tip.y + 0.04, s), V3(tip.x + r * 0.14 + R() * 0.1, tip.y - h * 0.1, s + sway * 0.3)], r * 0.03, 5);
+  }
+  g.pop();
+  chunk.addGeo(g);
+}
+
 /** A great paper lantern, its middle at (x, z), from `lo` to `hi` and `r` across at its widest: ribs, gilt caps, a tassel. */
 export function greatLantern(chunk: KitChunk, x: number, z: number, lo: number, hi: number, r: number): void {
   const g = new Geo(), h = hi - lo, mid = (lo + hi) / 2;

@@ -10,11 +10,11 @@ import { create as createBody, type Hero as Body } from '../hero/hero';
 import { createLook, xform, type KitChunk, type Look } from './index';
 import { Geo, S } from './geo';
 import { KitBatch } from './kit';
-import { OPEN, applyLight } from './day';
+import { OPEN, applyLight, skyLit } from './day';
 import { farCity, type FarMark, type FarWall } from './far';
 import { dressInto, shadeHex, WEIGHT, type HomeCell, type PlaceInput, type PlaceMark, type PlacePart } from './place';
 import { bountyWall, lanternString, paifang, temple } from './sets';
-import { bench, booth, clockTower, dragonPost, greatLantern, handCart, portal, postClock, railBeam, railPier, teaStall, tree, turningSign } from './pieces';
+import { bench, booth, clockTower, dragonPost, giantTooth, greatLantern, handCart, noodleBowl, portal, postClock, railBeam, railPier, teaStall, tree, turningSign } from './pieces';
 import { makeShellMaterial } from './shell';
 
 /** what the mirror in the wet paving draws: the place and the far city, and nobody who walks in them */
@@ -49,10 +49,10 @@ export interface PlacedPage {
 const GATE_SIGN: Record<string, string> = { 'train-gate': 'train-street', 'south-gate': 'square', 'customs-gate': 'customs' };
 
 /** The look's own models on a Build's marks. False for a kind it has none for: its grey parts are then dressed by shade. */
-export /** the turning signs met while a place was dressed: PlaceLook builds each one about its own axis */
+/** the turning signs met while a place was dressed: PlaceLook builds each one about its own axis */
 const TURNING: { x: number; y: number; z: number; r: number; high: number; top: number }[] = [];
 
-function setPiece(look: Look, chunk: KitChunk, m: PlaceMark, parts: readonly PlacePart[]): boolean {
+export function setPiece(look: Look, chunk: KitChunk, m: PlaceMark, parts: readonly PlacePart[], hide: (p: PlacePart) => void = () => {}): boolean {
   const [x, y, z] = m.at, s = m.size ?? [1, 1, 1], seed = Math.abs(Math.sin(x * 12.9898 + z * 78.233) * 43758.5453) % 1;
   // along its own width, from where it stands
   const cos = Math.cos(m.yaw), sin = Math.sin(m.yaw), across = (p: PlacePart) => (p.x - x) * cos - (p.z - z) * sin;
@@ -103,6 +103,25 @@ function setPiece(look: Look, chunk: KitChunk, m: PlaceMark, parts: readonly Pla
     }
     chunk.addGeo(lines);
     return true;
+  }
+  if (m.kind === 'giant-tooth') {
+    const crown = parts.find((p) => p.drum);
+    if (!crown) return false;
+    const wall = Math.min(...parts.map((p) => p.x - p.hx)), far = Math.max(...parts.map((p) => p.x + p.hx)), out = Math.abs(wall - crown.x) > Math.abs(far - crown.x) ? 1 : -1;
+    giantTooth(look, chunk, crown.x, crown.y - crown.hy + 0.9 * (crown.hx / 2.5), crown.z, crown.hx, out, out > 0 ? wall : far);
+    return true;
+  }
+  if (m.kind === 'noodle-stall') {
+    // his great bowl over the court: the bowl in place of three plain drums, steam off the pot in place of a stack of them
+    const red = parts.filter((p) => p.drum && p.soft && p.shade === 'red' && p.y > y + 8), rim = parts.find((p) => p.drum && p.soft && p.shade === 'gold' && p.y > y + 8), puffs = parts.filter((p) => p.drum && p.soft && p.shade === 'pale');
+    const big = [...red].sort((a, b) => b.hx - a.hx)[0];
+    if (big && rim) {
+      noodleBowl(chunk, big.x, big.z, Math.min(...red.map((p) => p.y - p.hy)), rim.y + rim.hy, rim.hx, seed);
+      for (const p of [...red, rim, ...puffs]) hide(p);
+      const pot = parts.find((p) => p.drum && !p.soft && p.shade === 'metal' && p.hx > 0.8);
+      if (pot) look.air.addSteam(pot.x, pot.y + pot.hy + 0.2, pot.z, 1.6);
+    }
+    return false;
   }
   if (m.kind === 'stone-dragon') { dragonPost(chunk, x, y, z, m.yaw, s[0]); return true; }
   if (m.kind === 'cart' && parts.some((p) => p.shade === 'wood' && p.rot)) { handCart(chunk, x, y, z, m.yaw, seed); return true; }
@@ -202,7 +221,7 @@ export class PlaceLook {
     // ---- every District, whole: its fixed parts a few meshes each, its kit modules one batch for all of them ----
     const chunks: KitChunk[] = [], flats: KitChunk[] = [];
     for (const b of p.builds) {
-      const d = dressInto(look, b, { flat: phone, setPiece: (chunk, mark, parts) => setPiece(look, chunk, mark, parts) });
+      const d = dressInto(look, b, { flat: phone, setPiece: (chunk, mark, parts, hide) => setPiece(look, chunk, mark, parts, hide) });
       const box = new THREE.Box3();
       for (const f of b.parts) if (!f.ghost) { const r = f.rot ? Math.hypot(f.hx, f.hy, f.hz) : 0; box.expandByPoint(new THREE.Vector3(f.x - (r || f.hx), f.y - (r || f.hy), f.z - (r || f.hz))); box.expandByPoint(new THREE.Vector3(f.x + (r || f.hx), f.y + (r || f.hy), f.z + (r || f.hz))); }
       me.lots.push({ chunk: d.chunk, flat: null, near: true, box, seen: 0 });
@@ -409,7 +428,7 @@ export class PlaceLook {
     const now = performance.now(), info = this.page.renderer.info;
     // (the game brings its own Courier after the look is made)
     const body = (this.page.view as unknown as { body?: THREE.Object3D | null }).body;
-    if (body && body !== this.hero) { this.hero = body; body.traverse((o) => o.layers.enable(SHADOW)); }
+    if (body && body !== this.hero) { this.hero = body; body.traverse((o) => o.layers.enable(SHADOW)); skyLit(body, this.look.day); }
     this.light(0.04);
     this.look.day.far(this.page.renderer, this.heroAt, this.blocks, this.veils);
     for (const g of this.turning) { g.rotation.y = ((now - this.t0) / 1000) * 0.16; g.updateMatrixWorld(true); }
