@@ -52,6 +52,8 @@ export class GameHud {
   private last: Record<string, string> = {};
   private readonly v = new THREE.Vector3();
   paused = false;
+  /** throws the kept game away and begins again; none in a test */
+  again: (() => void) | null = null;
 
   constructor(private readonly g: Game, private readonly hints: Hints, private readonly camera: THREE.PerspectiveCamera, private readonly input: Input, test = '') {
     document.head.append(Object.assign(document.createElement('style'), { textContent: CSS }));
@@ -62,7 +64,7 @@ export class GameHud {
       <div class="low"><div class="hint"></div><div class="bark"></div><button class="press"></button></div>
       <div class="talk"><div class="said"></div><div class="picks"></div></div>
       <button class="menu" aria-label="Pause">II</button>
-      <div class="sheet"><div style="font-size:22px">Paused</div><button data-do="back">Go on</button><button data-do="out">Get me out of here</button><div class="why" style="font-weight:500"></div></div>`;
+      <div class="sheet"><div style="font-size:22px">Paused</div><button data-do="back">Go on</button><button data-do="out">Get me out of here</button><button data-do="again"></button><div class="why" style="font-weight:500"></div></div>`;
     document.body.append(this.root);
     const $ = (s: string): HTMLElement => this.root.querySelector<HTMLElement>(s)!;
     this.el = { hp: $('.hp'), hpFill: $('.hp i'), st: $('.st'), stFill: $('.st i'), lv: $('.lv'), goal: $('.goal'), mark: $('.mark'), markText: $('.mark span'), hint: $('.hint'), bark: $('.bark'), press: $('.press'), note: $('.note'), talk: $('.talk'), said: $('.said'), picks: $('.picks'), sheet: $('.sheet'), test: $('.test') };
@@ -76,11 +78,22 @@ export class GameHud {
     this.el.sheet.addEventListener('click', (e) => {
       const what = (e.target as HTMLElement).dataset.do;
       if (what === 'back') this.pause(false);
+      // (asked twice: it cannot be taken back)
+      if (what === 'again') { if (this.sure) this.again?.(); else this.ask(true); } else this.ask(false);
       if (what === 'out') { if (g.getOut()) this.pause(false); else $('.why').textContent = 'Not in the middle of a fight. Wait a few seconds.'; }
     });
     addEventListener('keydown', (e) => { if (e.code === 'KeyP' && !e.repeat) this.pause(!this.paused); });
   }
+  private sure = false;
+  private ask(sure: boolean): void {
+    const b = this.root.querySelector<HTMLElement>('[data-do=again]')!;
+    this.sure = sure;
+    b.textContent = sure ? 'Yes, forget this game' : 'Start again from the beginning';
+    b.style.display = this.again ? '' : 'none';
+    this.root.querySelector('.why')!.textContent = sure ? 'This forgets your level, coins and quests.' : '';
+  }
   pause(on: boolean): void {
+    this.ask(false);
     this.paused = on; this.input.blocked = on;
     this.el.sheet.classList.toggle('on', on);
     this.root.querySelector('.why')!.textContent = '';

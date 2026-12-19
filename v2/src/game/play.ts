@@ -1,7 +1,8 @@
 // The game on the page: what world/page.ts calls when ?city=1 is played and not only walked. It owns the Game and
 // everything of it that is seen and heard; the page keeps the loop, the streaming and the city's look.
-//   ?city=1                       a fresh start, always
-//   ?city=1&quest=<quest id>      a TEST start at that quest, at its level; it says so on the screen
+//   ?city=1                       the game: where they left off, or from its beginning
+//   ?city=1&new=1                 a fresh start: the game that was kept is forgotten
+//   ?city=1&quest=<quest id>      a TEST start at that quest, at its level; it says so on the screen. It keeps nothing
 //   ?city=1&bot=1                 somebody who has never played holds the pad (stranger.ts)
 //   ?city=1&walk=1 (or ?at=...)   the empty city to walk in, as before
 import * as THREE from 'three/webgpu';
@@ -23,12 +24,14 @@ import type { Place } from '../core/place';
 import type { Rides } from '../core/rides';
 import { angDiff, damp } from '../core/rng';
 import { CityNav } from '../foes/city-nav';
+import { M } from '../metrics';
 import type { ThumbKit } from '../ui/touch';
 import type { Columns } from '../world/columns';
 import { City } from '../world/generate';
 import { Game } from './game';
 import { Hints } from './hints';
 import { GameHud } from './hud';
+import { Keeper, settleIn } from './save';
 import { FolkView } from './show';
 import { Stranger } from './stranger';
 import { START, testSave, type GameSave } from './state';
@@ -39,12 +42,18 @@ const near = (a: Vec, b: Vec): boolean => Math.hypot(a.x - b.x, a.y - b.y, a.z -
 export const played = (q: URLSearchParams): boolean => !['still', 'walk', 'at'].some((k) => q.has(k));
 
 /** what is known before the world is there: the ground, and where on it this game begins */
-export interface Begin { cols: Columns; save: GameSave | undefined; spawn: Vec; test: string }
+export interface Begin { cols: Columns; save: GameSave | undefined; spawn: Vec; test: string; /** null: this game is not kept */ keeper: Keeper | null; back: boolean }
 export function begin(q: URLSearchParams): Begin {
-  const cols = new City(PLAN).kit.columns, id = q.get('quest'), test = id ? testSave(id) : null, save = test ?? undefined;
-  const spawn = groundOf(save?.spot.on ?? START, CityNav.all(cols));
+  const cols = new City(PLAN).kit.columns, id = q.get('quest'), test = id ? testSave(id) : null, nav = CityNav.all(cols);
+  const keeper = id || q.get('bot') === '1' ? null : new Keeper();
+  if (q.get('new') === '1') {
+    keeper?.forget();
+    // (so that coming back to this page goes on with the game, and does not throw it away again)
+    const url = new URL(location.href); url.searchParams.delete('new'); history.replaceState(null, '', url);
+  }
+  const old = keeper?.load() ?? null, save = test ?? old?.save, spawn = old ? settleIn(old, nav) : groundOf(save?.spot.on ?? START, nav);
   if (save) save.spot.at = { ...spawn };
-  return { cols, save, spawn: { ...spawn, y: spawn.y + 0.1 }, test: test ? `Test start: ${id}` : id ? `No such quest: ${id}` : '' };
+  return { cols, save, spawn: { ...spawn, y: spawn.y + 0.1 }, keeper, back: !!old, test: test ? `Test start: ${id}` : id ? `No such quest: ${id}` : '' };
 }
 
 export interface Stage { begin: Begin; scene: THREE.Scene; camera: THREE.PerspectiveCamera; place: Place; hero: Mover; rides: Rides; cam: SpringCamera; input: Input; sound: PageSound; q: URLSearchParams }
@@ -73,6 +82,7 @@ export class Play {
     this.bot = s.q.get('bot') === '1' ? new Stranger(this.game, s.rides) : null;
     this.hints = new Hints(this.game);
     this.hud = new GameHud(this.game, this.hints, camera, input, s.begin.test);
+    this.keep();
     s.sound.fight(fight);
     this.voices();
     fight.on((e) => {
@@ -87,6 +97,19 @@ export class Play {
       if (e.type === 'quest_done') this.game.say(`Done: ${e.quest.name}`, 3);
     });
   }
+  private keep(): void {
+    const { keeper, back } = this.s.begin, { game } = this;
+    if (back && game.save.seconds > 20) game.say('Welcome back', 3);
+    if (!keeper) return;
+    const now = (): void => void keeper.keep(game.kept());
+    game.on((e) => { if (e.type === 'step' || e.type === 'quest_done' || e.type === 'level') this.dirty = true; });
+    // a phone tells a page that it is hidden, and often nothing after that
+    document.addEventListener('visibilitychange', () => { if (document.hidden) now(); });
+    addEventListener('pagehide', now);
+    this.hud.again = () => { keeper.forget(true); location.reload(); };
+  }
+  /** something was won since the last write: not kept in the middle of the tick that won it */
+  private dirty = false;
   /** who says it is where it is heard from; what may be said soon is fetched a quest ahead */
   private voices(): void {
     const { game, s: { sound: { teller } } } = this;
@@ -120,6 +143,8 @@ export class Play {
     // a page may not sound before the first touch: the first words wait for it, but not for ever
     game.held = !this.s.sound.audio.unlocked && game.time < 8 && !navigator.webdriver;
     this.hints.tick();
+    const { keeper } = this.s.begin;
+    if (this.dirty) { this.dirty = false; keeper?.keep(game.kept()); } else keeper?.tick(M.tick, () => game.kept());
   }
   /** before the camera follows the hero: the fight's framing, or whoever is talking */
   frame(dt: number, feet: Vec, aspect: number): void {

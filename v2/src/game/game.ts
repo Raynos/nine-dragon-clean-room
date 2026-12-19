@@ -123,7 +123,11 @@ export class Game {
     this.fight.on((e) => this.fought(e));
     this.log.on((e) => this.quested(e));
     for (const { step } of this.log.live()) this.prepare(step);
+    // the lifts they had opened (a station that is gone is nobody's loss)
+    for (const r of s.rides.rides) for (const st of r.spec.stops) if (this.save.lifts.includes(st.id)) r.reached.add(st.id);
   }
+  /** as it is to be kept */
+  kept(): GameSave { this.save.lifts = this.rides.rides.flatMap((r) => r.spec.stops.filter((st) => st.street && r.reached.has(st.id)).map((st) => st.id)); return this.save; }
   on(f: (e: GameEvent) => void): void { this.ears.push(f); }
   private emit(e: GameEvent): void { for (const f of this.ears) f(e); }
   private tier(): number { const p = this.progress.save; return expectedTier(p.level) + p.edge * EDGE.tier; }
