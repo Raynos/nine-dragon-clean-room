@@ -1,5 +1,8 @@
 # The first slice's quests
 
+**Replaced on 19 December 2026 by `DEAD-DROP.md`. Kept as a record of what
+is still in the game until the new missions are in.**
+
 Levels 1 to 6, from the arrival to the moment the cracks turn serious.
 The words are in `v2/src/quests/lines.ts`; this page is the plan behind
 them. Approved by the lead.

@@ -124,7 +124,7 @@ const LIST = [
   {
     id: 'red_pole', family: 'carp', name: 'Red Pole', zh: '紅棍', brain: 'brawl', elite: true, heavy: true,
     asks: 'His chrome arm shrugs off light cuts. Do not trade: dodge the hook, jump the slam, punish the long rest after it.',
-    hp: 4.8, speed: 4.6, keep: 2.4, poise: 9, radius: 0.5, height: 2.05, tint: 0xe2553a,
+    hp: 6.2, speed: 4.6, keep: 2.4, poise: 9, radius: 0.5, height: 2.05, tint: 0xe2553a,
     attacks: [
       { id: 'hook', name: 'Chrome hook', strike: 'arc', from: [0, 2.8], wind: 0.75, recover: 0.35, cd: 1.6, mul: 1.5, reach: 2.4, arc: 110, lunge: 1, knock: 6, then: 'backhand' },
       { id: 'backhand', name: 'Backhand', strike: 'arc', from: [0, 3.4], wind: 0.6, recover: 0.9, cd: 2.2, mul: 1.5, reach: 2.5, arc: 150, lunge: 1, knock: 7, chained: true },
@@ -165,7 +165,7 @@ const LIST = [
   {
     id: 'red_mask', family: 'faces', name: 'Red Mask', zh: '紅面武生', brain: 'brawl', elite: true, heavy: true,
     asks: 'His guandao owns the space two to four metres out. Step inside the sweep, then out again before the shaft comes round.',
-    hp: 4.8, speed: 4.8, keep: 3.2, poise: 8, radius: 0.45, height: 2, tint: 0xff4a3a,
+    hp: 6, speed: 4.8, keep: 3.2, poise: 8, radius: 0.45, height: 2, tint: 0xff4a3a,
     attacks: [
       { id: 'sweep', name: 'Wide sweep', strike: 'arc', from: [0, 4], wind: 0.9, recover: 0.3, cd: 2.4, mul: 1.6, reach: 4, inside: 1.5, arc: 240, knock: 7, low: true, then: 'shaft' },
       { id: 'shaft', name: 'Shaft', strike: 'arc', from: [0, 2.6], wind: 0.6, recover: 0.9, cd: 2, mul: 1.3, reach: 2.1, arc: 170, lunge: 0.4, knock: 8, chained: true },
@@ -208,7 +208,7 @@ const LIST = [
   {
     id: 'neon_hawk', family: 'visors', name: 'Neon Hawk', zh: '霓虹鷹', brain: 'brawl', elite: true, heavy: true,
     asks: 'Three cuts across the floor, each along a lit line: step off each in turn. A drop strike cracks the visor.',
-    hp: 4.4, speed: 5.4, keep: 4.5, poise: 8, radius: 0.45, height: 1.95, tint: 0x2af0ff,
+    hp: 6, speed: 5.4, keep: 4.5, poise: 8, radius: 0.45, height: 1.95, tint: 0x2af0ff,
     guard: { arc: 100, through: 0.35 }, cracks: { stun: 2.6, takes: 1.35 },
     attacks: [
       { id: 'dash', name: 'Hawk cut', strike: 'dash', from: [3, 9], wind: 0.85, recover: 0.15, cd: 4, mul: 1.4, reach: 0.9, speed: 24, far: 9, knock: 5, then: 'dash2' },
@@ -279,6 +279,20 @@ export const FOES = {
   turnGuard: 2.6,
   gravity: 32,
   stagger: 0.55,
+  /** The bar under its health: what the hero's blows add up to, against its poise this many times over. Full, and it stands
+   *  there broken (s), takes this much more, and is open for a finisher; after that nothing breaks it again for a while (s).
+   *  Left alone so long (s) it runs out again, this share of it a second. */
+  strain: { common: 3.6, rare: 2.6, elite: 2.6, boss: 3.4 },
+  broken: { common: 3, rare: 3, elite: 3.4, boss: 3 },
+  sound: { common: 4, rare: 6, elite: 8, boss: 12 },
+  brokenTakes: 1.4,
+  calm: 2.2,
+  calms: 0.14,
+  /** a blow of its own turned aside: this share of the bar, and it reels so long (s) */
+  parried: { common: [0.5, 1.1], rare: [0.35, 0.9], elite: [0.24, 0.75], boss: [0.16, 0.6] },
+  /** a heavy blow sends it off its feet this high (m/s); the body tips with any blow, and is back after this (s) */
+  thrown: 4.4,
+  flinch: 0.24,
   /** after a stagger it stands firm this long */
   steady: 1.6,
   poiseBack: 0.6,
@@ -292,6 +306,8 @@ export const FOES = {
   loseUp: 15,
   loseFar: 40,
   loseTime: 3,
+  /** nobody turns round for home within so long of being hurt (s) */
+  hot: 12,
   /** or no way to the hero and nothing to throw, for this long; a bolt from up there brings it this much nearer */
   loseNoWay: 6,
   /** (a hero in the middle of a jump has no way to them either: an arrow only counts for that once there has been none for this long, s) */

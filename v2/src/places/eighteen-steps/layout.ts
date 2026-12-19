@@ -140,7 +140,7 @@ function foot(b: Build): void {
     b.box('red', [g0 - 2.2, g1 + 2.2], [FOOT + 8.4, FOOT + 9.2], [z, z + 1.6], { soft: true }); b.box('sign', [MID - 2.6, MID + 2.6], [FOOT + 6.7, FOOT + 8.3], [z + 1.2, z + 1.5], { soft: true });
     for (let i = 0; i < 14; i++) { const x = g0 + 0.5 + i * 0.68, l = 1.4 + ((i * 7) % 5) * 0.8; b.box('cold', [x - 0.012, x + 0.012], [FOOT + 8.4 - l, FOOT + 8.4], [z + 0.5, z + 0.524], { soft: true }); }
   });
-  b.homes(X(z, 1), [X0, g0 - 1.8], FOOT, ['wBw', 'PwL', 'wCw', 'BwP', 'TsT'], { back: 0.2, to: 227, seed: 871, tint: 'amber', shade: 'mint' }); b.homes(X(z, 1), [g1 + 1.8, X1], FOOT, ['wBw', 'PwL', 'wCw', 'BwP', 'TDT'], { back: 0.2, to: 227, seed: 872, tint: 'amber', shade: 'blush' }); b.homes(X(z, 1), [g0 - 1.8, g1 + 1.8], FOOT + 9.2, ['wBwPw', 'PwLwB'], { back: 0.2, to: 227, seed: 873, tint: 'amber', shade: 'ochre' });
+  b.homes(X(z, 1), [X0, g0 - 1.8], FOOT, ['wBw', 'PwL', 'wCw', '###', '###'], { back: 0.2, to: 227, seed: 871, tint: 'amber', shade: 'mint' }); b.homes(X(z, 1), [g1 + 1.8, X1], FOOT, ['wBw', 'PwL', 'wCw', 'BwP', 'TDT'], { back: 0.2, to: 227, seed: 872, tint: 'amber', shade: 'blush' }); b.homes(X(z, 1), [g0 - 1.8, g1 + 1.8], FOOT + 9.2, ['wBwPw', 'PwLwB'], { back: 0.2, to: 227, seed: 873, tint: 'amber', shade: 'ochre' });
   b.homes(X(z, 1), [X0, X1], 227, ['wBwPwBwPw', 'PwLwBwCwB', 'wCwPwLwBw', 'BwBwCwPwL', 'wLwPwBwCw', 'BwPwCwBwP', 'wBwLwPwBw', 'PwBwBwLwB', 'wCwPwBwCw'], { back: 0.2, to: 262, seed: 874, shade: 'pale' });
   b.mark({ kind: 'closed', at: [MID, FOOT, z], yaw: 0, size: [GATE_JOIN.wide, 1.2, 0.3], id: 'taiping-ward' }, () => { fence(b, [g0, FOOT, z + 0.15], [g1, FOOT, z + 0.15], 9); for (const y of [0.5, 1]) b.beam(y > 0.7 ? 'red' : 'cloth', [g0, FOOT + y, z + 0.3], [g1, FOOT + y, z + 0.3], 0.1, 0.25, { soft: true }); b.box('slab', [g0 - 2, g1 + 2], [FOOT - 0.2, FOOT + 10], [z - 6, z - 5.7], { soft: true }); b.box('slab', [g0, g1], [FOOT - 0.4, FOOT], [z - 5.7, z], { soft: true }); });
   // houses on the left, where the Bay's first terrace still stands over you
@@ -149,7 +149,40 @@ function foot(b: Build): void {
   // the bridge house: people live over the lowest flight
   const [q0, q1] = BRIDGE.z, [y0, y1] = BRIDGE.y;
   b.mark({ kind: 'bridge-house', at: [(X0 + S1) / 2, y0, (q0 + q1) / 2], yaw: 0, size: [S1 - X0, y1 - y0, q1 - q0], id: 'bridge-house' }, () => { b.box('mass', [X0, S1], [y0, y1], [q0 + 0.5, q1 - 0.5]); b.box('metal', [X0, S1], [y1, y1 + 0.2], [q0 - 0.3, q1 + 0.3], { soft: true }); for (const s of [-1, 1]) b.box('wood', [X0, S1], [y0 - 0.5, y0], [(q0 + q1) / 2 + s * 2.4 - 0.3, (q0 + q1) / 2 + s * 2.4 + 0.3], { soft: true }); });
-  b.homes(X(q1, 1), [X0, S1], y0, ['wBwPwBwL', 'GwWwWwGw'], { back: 0.5, to: y1, seed: 877, tint: 'amber', shade: 'blush', pipes: false }); b.homes(X(q0, -1), [X0, S1], y0, ['wBwPwBwL', 'GwWwWwGw'], { back: 0.5, to: y1, seed: 878, tint: 'amber', shade: 'blush', pipes: false });
+  b.homes(X(q1, 1), [X0, S1], y0, ['########', 'wBwPwBwL'], { back: 0.5, to: y1, seed: 877, tint: 'amber', shade: 'blush', pipes: false }); b.homes(X(q0, -1), [X0, S1], y0, ['wBwPwBwL', 'GwWwWwGw'], { back: 0.5, to: y1, seed: 878, tint: 'amber', shade: 'blush', pipes: false });
+  canteen(b);
+}
+
+/**
+ * The heart of the place: the light under the bridge house. From the Head the whole stair runs down into it: a row of great lanterns along the
+ * bridge's edge, and under them, at the Foot, the tea canteen with its front all glass. The way on, the Water Gate, is beside its door.
+ */
+function canteen(b: Build): void {
+  const [q0, q1] = BRIDGE.z, [y0] = BRIDGE.y, z = GATE_JOIN.at[2], u: Span = [X0 + 0.6, MID - GATE_JOIN.wide / 2 - 2.2], m = (u[0] + u[1]) / 2, f = X(z, 1), soft = { soft: true } as const;
+  b.mark({ kind: 'bridge-lanterns', at: [(X0 + S1) / 2, y0, q1 + 0.5], yaw: 0, size: [S1 - X0, 1.6, 1], id: 'bridge-lanterns' }, () => {
+    b.box('red', [X0, S1], [y0 - 0.12, y0 + 0.18], [q1 + 0.3, q1 + 0.6], soft);
+    for (let i = 0; i < 9; i++) lantern(b, X0 + 1.4 + (i * (S1 - X0 - 2.8)) / 8, y0 - 0.95, q1 + 0.45, 1.25);
+  });
+  // its upper storey is a teahouse, all glass and lit, the one bright thing at the stair's end from the Head
+  b.mark({ kind: 'lit-front', at: [(X0 + S1) / 2, BRIDGE.y[1] - 3.2, q1], yaw: 0, size: [S1 - X0, 3, 0.8], id: 'bridge-teahouse' }, () => {
+    const g = X(q1, 1), v = BRIDGE.y[1] - 3.1, n = 11, w = (S1 - X0 - 0.8) / n; b.on(g, 'red', [X0, S1], [v - 0.25, v], [0, 0.5], soft); b.on(g, 'red', [X0, S1], [v + 2.3, v + 2.6], [0, 0.9], soft);
+    for (let i = 0; i < n; i++) b.on(g, 'warm', [X0 + 0.4 + i * w + 0.06, X0 + 0.4 + (i + 1) * w - 0.06], [v, v + 2.3], [0.02, 0.1], soft);
+    for (let i = 0; i <= n; i++) b.on(g, 'wood', [X0 + 0.4 + i * w - 0.06, X0 + 0.4 + i * w + 0.06], [v, v + 2.3], [0, 0.22], soft);
+    for (let i = 0; i < 6; i++) { const x = X0 + 2.2 + i * 3.5 + (i % 2) * 0.7; b.on(g, 'dark', [x - 0.26, x + 0.26], [v, v + 0.75], [0.1, 0.12], soft); b.on(g, 'dark', [x - 0.13, x + 0.13], [v + 0.77, v + 1.05], [0.1, 0.12], soft); }
+  });
+  // rows of bulbs along the beams of its belly, back to the far side
+  b.mark({ kind: 'bulbs', at: [(X0 + S1) / 2, y0 - 0.6, (q0 + q1) / 2], yaw: 0, size: [S1 - X0, 0.3, q1 - q0], id: 'bridge-lanterns@bulbs' }, () => {
+    for (const p of [q0 + 0.2, (q0 + q1) / 2 + 2.75]) for (let x = X0 + 1; x < S1; x += 1.4) b.box('lamp', [x - 0.12, x + 0.12], [y0 - 0.62, y0 - 0.38], [p, p + 0.12], soft);
+  });
+  b.mark({ kind: 'canteen', at: [m, FOOT, z], yaw: 0, size: [u[1] - u[0], 6.4, 2], id: 'canteen' }, () => {
+    b.on(f, 'red', u, [FOOT, FOOT + 0.8], [0, 0.22]); b.on(f, 'red', [u[0] - 0.1, u[1] + 0.1], [FOOT + 3.1, FOOT + 3.5], [0, 0.3], soft);
+    const n = 5, w = (u[1] - u[0]) / n; for (let i = 0; i < n; i++) b.on(f, 'warm', [u[0] + i * w + 0.07, u[0] + (i + 1) * w - 0.07], [FOOT + 0.8, FOOT + 3.1], [0.02, 0.1], soft);
+    for (let i = 0; i <= n; i++) b.on(f, 'wood', [u[0] + i * w - 0.07, u[0] + i * w + 0.07], [FOOT + 0.8, FOOT + 3.1], [0, 0.2], soft);
+    // who sits in there, dark against the light
+    for (const [i, h] of [1.45, 1.3, 1.5, 1.35].entries()) { const x = u[0] + 0.9 + i * 1.9; b.on(f, 'dark', [x - 0.26, x + 0.26], [FOOT + 0.8, FOOT + h], [0.1, 0.12], soft); b.on(f, 'dark', [x - 0.13, x + 0.13], [FOOT + h + 0.02, FOOT + h + 0.3], [0.1, 0.12], soft); }
+    b.awning(f, [u[0] - 0.1, u[1] + 0.1], FOOT + 4, 1.7, 'red', 0.5);
+  });
+  b.mark({ kind: 'name-board', at: [m, FOOT + 4.3, z + 0.3], yaw: 0, size: [5.6, 1.9, 0.3], id: 'canteen@board' }, () => b.box('sign', [m - 2.8, m + 2.8], [FOOT + 4.3, FOOT + 6.2], [z + 0.2, z + 0.5], soft));
 }
 
 // ---------------------------------------------------------------- beside the stair: the funicular, and the hooks that take you up
@@ -182,5 +215,5 @@ function hooks(b: Build): void {
 function lanterns(b: Build): void {
   for (const { z: [a, c] } of FLIGHTS) for (let z = a - 2.2; z > c; z -= 4.6) for (const x of [S0 + 0.2, S1 - 0.2]) { const y = stairY(z); b.box('red', [x - 0.06, x + 0.06], [y - 0.4, y + 3.1], [z - 0.06, z + 0.06], { soft: true }); lantern(b, x, y + 3.5, z); }
   // (none where they would hang across the station's ring, seen from the Foot)
-  for (const z of [224, 190, 135.6, 121]) { const y = stairY(z) + 8, x = (t: number): number => S0 - 0.4 + (S1 - S0 + 0.4) * t, sag = (t: number): number => y - 5 * t * (1 - t); for (let i = 0; i < 8; i++) { const t = (i + 0.5) / 8; b.beam('rail', [x(i / 8), sag(i / 8), z], [x((i + 1) / 8), sag((i + 1) / 8), z], 0.04, 0.04, { soft: true }); lantern(b, x(t), sag(t) - 0.6, z, 0.8); } b.box('red', [S0 - 0.5, S0 - 0.34], [stairY(z) - 1, y + 0.2], [z - 0.08, z + 0.08], { soft: true }); }
+  for (const z of [224, 190]) { const y = stairY(z) + 8, x = (t: number): number => S0 - 0.4 + (S1 - S0 + 0.4) * t, sag = (t: number): number => y - 5 * t * (1 - t); for (let i = 0; i < 8; i++) { const t = (i + 0.5) / 8; b.beam('rail', [x(i / 8), sag(i / 8), z], [x((i + 1) / 8), sag((i + 1) / 8), z], 0.04, 0.04, { soft: true }); lantern(b, x(t), sag(t) - 0.6, z, 0.8); } b.box('red', [S0 - 0.5, S0 - 0.34], [stairY(z) - 1, y + 0.2], [z - 0.08, z + 0.08], { soft: true }); }
 }

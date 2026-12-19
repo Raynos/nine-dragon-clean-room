@@ -12,7 +12,8 @@ export interface Nav {
   /** the walkable point nearest `p`, none further than `r` */
   nearest(p: Vec, r?: number): Vec | null;
   /** the corners from `from` to `to`, `to` last; null when no way leads there */
-  path(from: Vec, to: Vec): Way[] | null;
+  /** `most`: places looked at before it gives up, where that is counted */
+  path(from: Vec, to: Vec, most?: number): Way[] | null;
   /** can a body walk straight from one to the other? */
   lineClear(from: Vec, to: Vec): boolean;
 }

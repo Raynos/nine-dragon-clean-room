@@ -1,5 +1,9 @@
 # Slice 1, The Sunny City: levels 1 to 6 at nine out of ten
 
+**Overridden on 19 December 2026 by `SQUARE-ONE.md`: the city starts
+again from the original paintings, the first zone first. The slice is
+still levels 1 to 6.**
+
 Day one's plan. It says what is in, what nine out of ten means, and in
 what order we build. The whole game is in `MASTER-PLAN.md`.
 
@@ -210,10 +214,14 @@ For a long stretch without Jake:
 
 ## 5. Where we stand against it
 
-19 December 2026, morning, main at 3af762f.
+19 December 2026, noon, main at 4518451. The first fresh review (of
+3af762f) is in `reviews/r1-first-slice.md`.
 
 | Piece             | Now                                         |
 |-------------------|---------------------------------------------|
+| Score             | First fresh review 5.0: graphics 5.7, world |
+|                   | 5.5, people 5.4, play 4.8, interface 3.7,   |
+|                   | polish 5.0. Target 8, polish 9              |
 | Story             | Quests 1 to 8 play to the written ending    |
 | Six Districts     | Built by hand, dressed, lived in; all in    |
 | Sunlit look       | About 6 of 10 against the painting          |
@@ -235,8 +243,8 @@ For a long stretch without Jake:
 | A    | Open: the look against Signal Dunes' best is not judged  |
 | B    | Open: three reviews and one real player                  |
 | C    | Passed                                                   |
-| D    | Open: Taiping and Dragon Vein have had no look round     |
-| E    | Open: first of the fresh reviews is running              |
+| D    | Open: all six dressed once, at about 6 of 10             |
+| E    | Open: first review 5.0; its 15 worst faults being fixed  |
 
 ## 6. What only Jake can do
 

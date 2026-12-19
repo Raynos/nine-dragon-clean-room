@@ -5,6 +5,7 @@
 // here instead (Shapes). Nothing of the look changes, and the hero kit knows nothing of it.
 import * as THREE from 'three/webgpu';
 import type { Hero } from '../hero/hero';
+import { givesWay } from './clearing';
 
 /** what the shared shaders read from a mesh */
 interface Mine { age: number; skinWet: number; sheet: THREE.Texture | null; face: THREE.Texture | null }
@@ -33,7 +34,7 @@ export class Shared {
       const had = this.worn.get(key);
       if (had) { o.material = had; continue; }
       const m = o.material as THREE.Material;
-      this.worn.set(key, m);
+      this.worn.set(key, givesWay(m));
       if (key === 'shade') continue;
       this.soaks.push(u.wet as unknown as { value: number }); u.wet.value = this.soaked;
       const own = u as unknown as Record<'age' | 'skinWet', Asked>;

@@ -11,7 +11,8 @@ import type { FightControls } from '../combat/fighter';
 import type { Vec } from '../core/hook';
 import type { Place } from '../core/place';
 import { Rescue } from '../core/rescue';
-import type { Ride, Rides } from '../core/rides';
+import { fromCar, type Ride, type Rides } from '../core/rides';
+import { G_WORLD } from '../core/physics';
 import { cellOf } from '../core/space';
 import { CityNav } from '../foes/city-nav';
 import { angDiff } from '../core/rng';
@@ -22,6 +23,7 @@ import { PEOPLE, type PersonId } from '../quests/people';
 import type { Beat, Choice, LineRef, Quest, SceneId, Step } from '../quests/types';
 import { words, type Words } from '../quests/words';
 import type { Columns } from '../world/columns';
+import { LINE_ID } from '../world/open-rides';
 import { CityDens } from './dens';
 import { Folk } from './folk';
 import { Passing } from './passing';
@@ -59,6 +61,8 @@ export interface Target { at: Vec; go: Vec; left: number; dist: number; up: numb
 const TALK = 2.9, USE = 2.6;
 /** after a talk or a counter this long (s) nothing is offered */
 const REST = 0.6;
+/** the train waits so long at their stop for whoever is still in it (s) */
+const WAITS = 60;
 const STREET = 0.5;
 /** down this long (s), then up again where it was last safe */
 const DOWN = 2.4;
@@ -118,7 +122,7 @@ export class Game {
   private streetT = 0;
   private readonly rides: Rides;
   private readonly place: Place;
-  private readonly hero: Mover;
+  readonly hero: Mover;
   private readonly ground = new Map<string, Vec>();
   /** places to get up at, the latest last */
   private camps: { at: Vec; on: string }[] = [];
@@ -196,7 +200,9 @@ export class Game {
   /** between the hero's own move and the foes': the order core/rides.ts asks for */
   private moved(): void {
     this.turned = this.rides.tick(this.hero);
-    if (this.rescue.tick(this.framed)) this.say('Back on solid ground');
+    const { x, y, z } = this.hero.pos;
+    // (a nudge out of a crease is nobody's news)
+    if (this.rescue.tick(this.framed) && Math.hypot(this.hero.pos.x - x, this.hero.pos.y - y, this.hero.pos.z - z) > 2) this.say('Back on solid ground');
     this.offTop();
     if (this.rides.news) { this.say(`Open now: ${this.rides.news}`); this.rides.news = null; }
   }
@@ -275,7 +281,9 @@ export class Game {
     if (g?.do === 'ride') {
       const r = this.rides.get(g.line), there = handCity()?.places.find((p) => g.to.startsWith(`${p.id}:`))?.name, i = r.spec.stops.findIndex((s) => s.id === there);
       r.off = i < 0 ? null : i; this.ridden = r;
-    } else if (this.ridden && !this.riding) { this.ridden.off = null; this.ridden = null; }
+    } else if (this.ridden && !this.riding) { this.ridden.off = null; this.ridden = null; this.waited = 0; }
+    // (and at their stop he waits until they are out)
+    else if (this.ridden && this.yourStop && (this.waited += M.tick) < WAITS) this.ridden.dwell({ least: 2 });
     if (g?.do !== 'ride' || !to) return;
     const r = this.rides.get(g.line), name = this.stationFor(g).name, i = r.spec.stops.findIndex((s) => s.id === name);
     if (i < 0) return;
@@ -334,6 +342,20 @@ export class Game {
   get astray(): boolean { return !!this.rides.carrying?.astray; }
   /** ... that stands at a stop with its doors open */
   get atStop(): boolean { const r = this.rides.carrying; return !!r && r.at !== null && r.doorOpen.some((c) => c.some(Boolean)); }
+  private waited = 0;
+  /** ... and it is the one they wanted to get off at */
+  get yourStop(): boolean { const r = this.rides.carrying; return this.atStop && r!.at === r!.off; }
+  /** they stayed on past it: what it is called */
+  get missed(): string | null { const r = this.rides.carrying; return r && r === this.ridden && r.off !== null && r.at !== r.off && this.log.tracked()?.step.goal.do !== 'ride' ? r.spec.stops[r.off].id : null; }
+  /** where the open door is, as they look now */
+  get door(): string {
+    const r = this.rides.carrying, h = this.hero.pos, { yaw } = this.fight.look;
+    if (!r || r.aboard === null) return '';
+    const car = r.cars[r.aboard].pose, d = r.spec.car.doors.filter((_, i) => r.doorOpen[r.aboard!][i]).map((b) => fromCar(car, { x: b.x, y: b.y, z: b.z })).sort((a, b) => Math.hypot(a.x - h.x, a.z - h.z) - Math.hypot(b.x - h.x, b.z - h.z))[0];
+    if (!d) return '';
+    const off = angDiff(Math.atan2(-Math.sin(yaw), -Math.cos(yaw)), Math.atan2(d.x - h.x, d.z - h.z));
+    return Math.abs(off) < 0.6 ? 'straight ahead' : Math.abs(off) > 2.5 ? 'behind you' : off > 0 ? 'on the left' : 'on the right';
+  }
   /** a few seconds after the last blow, and never while somebody is after the hero */
   get mayLeave(): boolean { return !this.fight.fighting && this.time - this.foughtAt > 4 && !this.fight.fighter.down; }
   /** "Get me out of here": the middle of the last named street, or its far end when that is where they stand */
@@ -538,10 +560,26 @@ export class Game {
     if (at) {
       // (aboard there is no way on foot, and to look for one is to look through the whole city)
       const way = t.step.goal.do === 'hook' || this.riding || this.leaping || (this.rising && !this.hero.grounded) ? { at, left: Math.hypot(at.x - h.x, at.y - h.y, at.z - h.z), stairs: true } : this.ways.to(h, at, this.nav);
-      to = { at, go: way.at, left: way.left, dist: Math.hypot(at.x - h.x, at.y - h.y, at.z - h.z), up: way.stairs ? at.y - h.y : 0 };
+      to = { at, go: this.inSight(h, way.at), left: way.left, dist: Math.hypot(at.x - h.x, at.y - h.y, at.z - h.z), up: way.stairs ? at.y - h.y : 0 };
     }
     this.shown = { key, t: this.time, to };
     return to;
+  }
+  /** the mark is not put behind a wall, a pillar or a floor: then it stands nearer, where the hero can see it */
+  private inSight(h: Vec, at: Vec): Vec {
+    const dx = at.x - h.x, dy = at.y - h.y, dz = at.z - h.z, l = Math.hypot(dx, dy + 0.2, dz);
+    if (l < 4) return at;
+    const hit = this.fight.phys.cast(h.x, h.y + 1.6, h.z, dx / l, (dy - 0.2) / l, dz / l, l, G_WORLD);
+    if (!hit || hit.t > l - 1) return at;
+    const t = Math.max(2.6, hit.t - 1) / l, q = { x: h.x + dx * t, y: h.y + dy * t, z: h.z + dz * t };
+    return this.nav.nearest(q, 2.5) ?? at;
+  }
+  /** The way to the goal as the maps draw it: on foot, over the floor, and from a platform on by the train to the stop of that name. The same way the mark stands on */
+  route(): { at: Vec; walk: readonly Vec[]; ride: { from: Vec; stop: string } | null } | null {
+    const to = this.target(), g = this.log.tracked()?.step.goal;
+    if (!to || !g || g.do === 'hook') return null;
+    const ride = g.do === 'ride' && g.line === LINE_ID ? { from: this.riding ? this.hero.pos : to.at, stop: g.to.split(':')[0] } : null;
+    return { at: to.at, walk: this.riding || !this.hero.grounded ? [] : this.ways.line(this.hero.pos, this.nav) ?? [], ride };
   }
   /** what the box says: the step, or what is left of it here. Kept until they are well away again */
   get words(): string | null {

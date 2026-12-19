@@ -215,7 +215,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
     if (stage !== 'play') prepare(now, gap); else fetching(dt);
     input.consumeLook(looked);
     if (!still) cam.turn(looked.x * (play?.slow ?? 1), looked.y * (play?.slow ?? 1));
-    for (let n = clock.advance(play?.paused || stage !== 'play' ? 0 : dt); n > 0; n--) tick();
+    for (let n = clock.advance(play?.paused || stage !== 'play' ? 0 : play ? play.pace(dt) : dt); n > 0; n--) tick();
     const k = clock.between;
     for (const a of ['x', 'y', 'z'] as const) feet[a] = was[a] + (hero.pos[a] - was[a]) * k;
     const turned = turn.was + (turn.now - turn.was) * k;

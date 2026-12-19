@@ -40,12 +40,17 @@ export function fightCues(fight: Fight, out: Speaker): void {
       case 'rise': at('jiangshi_groan', e.foe.pos); break;
       case 'kill': at('enemy_die', e.foe.pos); break;
       case 'stagger': at('hit_armor', e.foe.chest); break;
+      case 'thrown': at('hit_armor', e.foe.chest, { pitch: 0.75 }); break;
+      case 'broken': at('crit', e.foe.chest, { pitch: 0.6, volume: 1.2 }); break;
+      case 'guard': at('jian_swing', undefined, { pitch: 1.6, volume: 0.5 }); break;
+      case 'parry': at('parry', e.at, { volume: e.near ? 1.3 : 0.8, pitch: e.near ? 1 : 1.3 }); break;
+      case 'finish': at('boss_slam', e.foe.chest, { pitch: 1.25 }); break;
       case 'hurt': at('hurt'); break;
       case 'hero_down': at('death'); break;
       case 'evade': if (e.slip) at('wind_rush', undefined, { volume: 0.5 }); break;
       // ---- the hero
       case 'swing': at('jian_swing', undefined, { pitch: e.weapon === 'butterfly' ? 1.35 : e.heavy ? 0.8 : 1 }); break;
-      case 'hit': at(e.hit.blocked ? 'block' : e.hit.crit ? 'crit' : e.hit.move === 'draw cut' ? 'jian_heavy' : 'jian_hit', e.hit.at); break;
+      case 'hit': at(e.hit.blocked ? 'block' : e.hit.crit ? 'crit' : e.hit.heavy ? 'jian_heavy' : 'jian_hit', e.hit.at); break;
       case 'clang': at('hit_metal'); break;
       case 'draw': at('weapon_swap'); break;
       case 'fire': at('crossbow_shot', undefined, e.charged ? { pitch: 0.75, volume: 1.3 } : {}); break;

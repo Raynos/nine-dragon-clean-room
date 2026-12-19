@@ -51,7 +51,9 @@ describe('the quests', () => {
   });
   it('say every line that was recorded for them', () => {
     const said = new Set<string>([...lines, ...MOMENTS.flatMap((m) => (m.kind === 'duel' ? [m.says, m.dares] : m.kind === 'greet' ? [m.says] : [m.says, m.thanks, ...(m.nudge ? [m.nudge] : []), ...(m.kind === 'roof' ? [m.all.thanks] : [])]))]);
-    expect(Object.keys(QUEST_LINES).filter((l) => !said.has(l))).toEqual([]);
+    // (recorded for two moments that were cut: the stove and the lion)
+    const cut = /^(porter\.stove|onlooker\.(reach|helped))/;
+    expect(Object.keys(QUEST_LINES).filter((l) => !said.has(l) && !cut.test(l))).toEqual([]);
   });
   it('teach a way of moving each, and no two in a row alike', () => {
     const shape = (q: Quest): string => q.steps.map((s) => s.goal.do).join();

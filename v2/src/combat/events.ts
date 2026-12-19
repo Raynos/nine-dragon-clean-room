@@ -36,7 +36,9 @@ export type Cause = 'hero' | 'fall' | 'talisman' | 'lost';
 export interface Hit {
   foe: Foe; weapon: WeaponId | 'drop' | 'hook'; move: Move['id']; amount: number;
   crit: boolean; behind: boolean; blocked: boolean; killed: boolean;
-  /** where it landed, and ticks of hit-stop */
+  heavy: boolean;
+  /** the way it went (unit, level), where it landed, and ticks of hit-stop */
+  dx: number; dz: number;
   at: Vec; stop: number;
 }
 
@@ -64,6 +66,13 @@ export type FightEvent =
   | { type: 'hit'; hit: Hit }
   | { type: 'clang' }
   | { type: 'stagger'; foe: Foe; guard: boolean }
+  | { type: 'thrown'; foe: Foe }
+  /** the blade is up to turn a blow aside; and it did. `near`: by hand, not a bullet */
+  | { type: 'guard' }
+  | { type: 'parry'; tell: Tell; at: Vec; near: boolean }
+  /** its bar is full: it stands there, open; and the blow that ends that */
+  | { type: 'broken'; foe: Foe }
+  | { type: 'finish'; foe: Foe; killed: boolean }
   | { type: 'kill'; foe: Foe; cause: Cause; credited: boolean; xp: number }
   | { type: 'draw'; weapon: WeaponId }
   | { type: 'fire'; charged: boolean; from: Vec; to: Vec }

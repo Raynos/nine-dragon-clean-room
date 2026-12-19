@@ -7,14 +7,20 @@ import { keyName } from '../core/keys';
 import { M } from '../metrics';
 import { TOP_LEVEL } from './progress';
 import { words } from '../quests/words';
+import { FlatNav } from '../ground/flat-nav';
 import type { Game } from './game';
 import type { Hints } from './hints';
 import { WARES } from './shop';
 import { arrows } from '../ui/menu';
+import { mapScreen, type Ahead } from '../ui/map';
+import { MiniMap } from '../ui/mini';
+import { addScreen, screensOver } from '../ui/screen';
 import { onSettings, openSettings, settings } from '../ui/settings';
 import '../ui/skin.css';
 
-const told = (x: string | (() => string)): string => (typeof x === 'string' ? x : x());
+/** a banner that has been there so long has been read (s) */
+const READ = 1.2;
+const told = (x: string | ((g: Game) => string), g: Game): string => (typeof x === 'string' ? x : x(g));
 /** what each quest of the story left them with, for the card at the end */
 const SEEN: readonly (readonly [quest: string, what: string])[] = [
   ['doors-that-stick', 'A train door that will not shut'], ['every-lantern-leans', 'Lanterns that all hang off true'], ['the-nineteenth-step', 'Eighteen steps, and a nineteenth'],
@@ -65,7 +71,8 @@ export class GameHud {
       if (what === 'again') { if (this.sure) this.again?.(); else this.ask(true); } else this.ask(false);
       if (what === 'out') { if (g.getOut()) this.pause(false); else $('.why').textContent = 'Not in the middle of a fight. Wait a few seconds.'; }
     });
-    onSettings((s) => { this.root.style.setProperty('--words', s.captions === 'large' ? '1.35' : '1'); this.root.classList.toggle('mute', s.captions === 'off'); });
+    this.screens();
+    onSettings((s) => { this.root.style.setProperty('--words', s.captions === 'large' ? '1.35' : '1'); this.root.classList.toggle('mute', s.captions === 'off'); document.body.classList.toggle('no-mini', !s.mini); });
     addEventListener('keydown', (e) => {
       if (!document.body.classList.contains('playing')) return;
       const menu = this.paused ? this.root.querySelector<HTMLElement>('.sheet.on, .end.on') : null;
@@ -80,6 +87,29 @@ export class GameHud {
     document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement && !this.paused && this.playing) { this.freed = performance.now(); this.pause(true); } });
     document.addEventListener('visibilitychange', () => { if (document.hidden && !this.paused && this.playing) this.pause(true); });
   }
+  // ---- the full screens (ui/screen.ts): when they may come, and how the game waits behind them
+  private mini!: MiniMap;
+  private screens(): void {
+    const { g } = this, ahead: Ahead = {
+      me: () => ({ at: [g.hero.pos.x, g.hero.pos.y, g.hero.pos.z], look: g.hero.facing }),
+      route: () => g.route(),
+      words: () => { const to = g.target(), what = g.words; return what ? { what, far: to ? this.far(to) : '' } : null; },
+      up: () => g.target()?.up ?? 0,
+      floors: () => (g.nav instanceof FlatNav ? g.nav.d : null),
+    };
+    this.mini = new MiniMap(this.root, ahead);
+    addScreen(mapScreen(ahead));
+    screensOver({
+      may: () => this.playing && !this.g.box && !this.g.shop && !this.g.framed && !document.body.classList.contains('ended'),
+      hold: (on) => {
+        if (this.el.sheet.classList.contains('on')) this.pause(false);
+        this.paused = this.input.blocked = on;
+        this.input.letGo();
+        if (on) document.exitPointerLock?.(); else if (this.input.device === 'desktop' && !document.body.classList.contains('touch')) this.input.lock();
+      },
+    });
+  }
+  private far(to: NonNullable<ReturnType<Game['target']>>): string { return `${Math.round(to.left)} m${Math.abs(to.up) > 3 ? `, ${Math.abs(Math.round(to.up))} m ${to.up > 0 ? 'up' : 'down'}` : ''}`; }
   private freed = -Infinity;
   private get playing(): boolean { return document.body.classList.contains('playing'); }
   /** the last quest there is has ended: said once, when its own words are over */
@@ -109,8 +139,8 @@ export class GameHud {
     this.root.querySelector('.why')!.textContent = sure ? 'This forgets your level, coins and quests.' : '';
   }
   /** the big words, one at a time: a level, a quest done */
-  private readonly banners: { html: string; left: number }[] = [];
-  banner(title: string, under: string, secs = 3.2): void { this.banners.push({ html: `<b>${title}</b>${under}`, left: secs }); }
+  private readonly banners: { html: string; left: number; seen: number }[] = [];
+  banner(title: string, under: string, secs = 3.2): void { this.banners.push({ html: `<b>${title}</b>${under}`, left: secs, seen: 0 }); }
   /** won: seen for a moment beside the health */
   coin(): void { this.coinsTill = this.g.time + 3; }
   private coinsTill = 0;
@@ -158,7 +188,7 @@ export class GameHud {
     const { g, el } = this, f = g.fight.fighter, touch = document.body.classList.contains('touch'), box = g.box;
     this.set('lv', `Level ${f.level}`);
     el.hpFill.style.width = `${(100 * f.hp) / f.maxHp}%`;
-    el.hp.classList.toggle('low', f.hp < f.maxHp * 0.3);
+    el.hp.classList.toggle('weak', f.hp < f.maxHp * 0.3);
     const breath = g.fight.hero.stamina / M.staminaMax;
     el.stFill.style.width = `${100 * breath}%`; el.st.style.opacity = breath < 0.99 ? '1' : '0';
 
@@ -166,20 +196,24 @@ export class GameHud {
     const coins = `${g.progress.save.coins} coins`;
     if (this.coins.textContent !== coins) this.coins.textContent = coins;
 
-    const t = g.log.tracked(), to = g.target(), way = to && to.left > 4 ? `${Math.round(to.left)} m${Math.abs(to.up) > 3 ? `, ${Math.abs(Math.round(to.up))} m ${to.up > 0 ? 'up' : 'down'}` : ''}` : '';
+    const t = g.log.tracked(), to = g.target(), way = to && to.left > 4 ? this.far(to) : '';
     if (t && this.last.step !== g.words) { this.last.step = g.words!; el.goal.classList.remove('new'); void el.goal.offsetWidth; el.goal.classList.add('new'); }
     const train = g.trainIn === null ? '' : g.trainIn > 1 ? `Train in ${Math.ceil(g.trainIn)} s` : 'The train is in';
     const goal = t?.step.goal, foes = goal?.do === 'fight' && g.fight.fighting ? g.fight.dens.of(goal.den).filter((x) => x.alive).length : 0;
-    const under = foes ? `${foes} left` : g.astray ? `This train goes the other way. Stay on: it turns round at ${g.stopName}` : g.stopName ? `${g.atStop ? 'This is' : 'Next stop:'} ${g.stopName}` : train || way || t?.quest.name;
+    const under = foes ? `${foes} left` : g.astray ? `This train goes the other way. Stay on: it turns round at ${g.stopName}` : g.missed ? `You rode past ${g.missed}. Stay on: the train comes back` : g.stopName ? `${g.atStop ? 'This is' : 'Next stop:'} ${g.stopName}` : train || way || t?.quest.name;
     this.set('goal', t ? `<b>${g.words}</b><span>${under}</span>` : g.over ? '<b>The next street is being built</b><span>Walk where you like</span>' : '');
     this.mark(to);
+    const lens = this.camera.matrixWorld.elements;
+    this.mini.draw(Math.atan2(-lens[8], -lens[10]));
 
     document.body.classList.toggle('framed', g.framed);
     this.counter(touch);
     const big = this.banners[0];
     // (a note to read goes first: one thing at a time)
     const free = !box && !g.shop && !g.framed && !g.note;
-    if (big && free && (big.left -= dt) <= 0) this.banners.shift();
+    // (what was read and then had to make way has been said: it does not come back and say it again)
+    if (big && free) big.seen += dt;
+    if (big && ((free && (big.left -= dt) <= 0) || (!free && big.seen > READ))) this.banners.shift();
     this.set('banner', this.banners[0] && free ? this.banners[0].html : '');
 
     if (this.finished && !this.banners.length && !box && !g.saying && !g.fight.fighting) { if (g.log.live().some((l) => l.quest.main)) this.finished = false; else this.end(); }
@@ -200,7 +234,7 @@ export class GameHud {
     const say = g.saying ?? this.overheard(), hint = this.paused || big || g.note || f.down ? null : this.hints.now;
     el.bark.classList.toggle('street', !g.saying);
     this.set('bark', say ? `<b>${say.name}</b>${say.text}` : '');
-    this.set('hint', hint ? (told(touch ? hint.touch : hint.keys)) : '');
+    this.set('hint', hint ? told(touch ? hint.touch : hint.keys, g) : '');
     const p = g.prompt;
     this.set('press', p ? `${touch ? '' : `<kbd>${keyName(settings.keys.interact)}</kbd>`}${p.hold ? 'Hold: ' : ''}${p.text}<i></i>` : '');
     const held = el.press.querySelector('i');

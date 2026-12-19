@@ -30,20 +30,21 @@ export interface Shown { id: string; name: string; text: string; street: boolean
 
 /** Where they go: over the thumbs on a tall screen, between them on a wide one. */
 export function subtitleBox(w: number, h: number, safe: Insets, thumbs: ThumbLayout, stick: number, size: SubSize): SubBox {
-  const tall = w < h, pad = 12, k = SIZES[size], px = Math.round((tall ? 18 : 17) * k), namePx = Math.round(14 * Math.sqrt(k));
+  const tall = w < h, pad = 12, k = SIZES[size], px = Math.round((tall ? 18 : 17) * k), namePx = Math.round(14 * Math.sqrt(k)), high = LINES * px * LEADING + namePx * LEADING + pad;
   const discs = [{ ...thumbs.rest, r: stick }, ...Object.values(thumbs.buttons)];
   let left = safe.left + 16, right = w - safe.right - 16, bottom = h - safe.bottom - pad;
   if (tall) bottom = Math.min(...discs.map((d) => d.y - d.r)) - pad;
   else {
     // (the stick on one side, the buttons on the other: which is which is the player's own)
-    const [on, off] = thumbs.left ? [discs.slice(1), discs.slice(0, 1)] : [discs.slice(0, 1), discs.slice(1)];
+    // (and a button that hangs above the words is in nobody's way)
+    const low = discs.slice(1).filter((d) => d.y + d.r + pad > bottom - high), [on, off] = thumbs.left ? [low, discs.slice(0, 1)] : [discs.slice(0, 1), low];
     left = Math.max(left, ...on.map((d) => d.x + d.r + pad));
     right = Math.min(right, ...off.map((d) => d.x - d.r - pad));
   }
   // in the middle of the screen when there is room, since the picture is
   const half = Math.min(w / 2 - left, right - w / 2), mid = half * 2 >= 320 ? w / 2 : (left + right) / 2, most = mid === w / 2 ? half * 2 : right - left;
   const width = Math.min(most, ACROSS[tall ? 'tall' : 'wide'] * px * LETTER + 2 * pad);
-  return { x: mid - width / 2, w: width, bottom, px, namePx, across: Math.floor((width - 2 * pad) / (px * LETTER)), h: LINES * px * LEADING + namePx * LEADING + pad };
+  return { x: mid - width / 2, w: width, bottom, px, namePx, across: Math.floor((width - 2 * pad) / (px * LETTER)), h: high };
 }
 
 /** The text cut into pages of so many words each, at the ends of sentences where that fits. */

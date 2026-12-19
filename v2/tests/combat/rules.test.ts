@@ -24,14 +24,14 @@ describe('the foe table', () => {
 });
 
 describe('growth', () => {
-  it('a plain foe takes eight jian cuts at every level; seven of its blows fell a level 1 and under six a level 6', () => {
+  it('a plain foe takes eight jian cuts at every level; six of its blows fell a level 1 and five a level 6', () => {
     for (let lv = 1; lv <= 6; lv++) {
       const cut = heroHit({ heroLevel: lv, foeLevel: lv, tier: expectedTier(lv), base: WEAPONS.jian.base, mul: 1, roll: 0.5 });
       expect(foeHp(lv) / cut).toBeCloseTo(8, 0);
     }
-    expect(heroHp(1) / foeHit(1, 1, 1)).toBeCloseTo(7, 0);
-    expect(heroHp(6) / foeHit(6, 6, 1)).toBeLessThan(6);
-    expect(heroHp(6) / foeHit(6, 6, 1)).toBeGreaterThan(5);
+    expect(heroHp(1) / foeHit(1, 1, 1)).toBeCloseTo(6, 0);
+    expect(heroHp(6) / foeHit(6, 6, 1)).toBeLessThan(5.2);
+    expect(heroHp(6) / foeHit(6, 6, 1)).toBeGreaterThan(4.4);
   });
   it('grows by 13% a level, blows a little faster', () => {
     for (let lv = 1; lv < 6; lv++) { expect(foeDamage(lv + 1)).toBeGreaterThan(foeDamage(lv) * 1.13); expect(heroHp(lv + 1) / heroHp(lv)).toBeCloseTo(1.13, 1); }

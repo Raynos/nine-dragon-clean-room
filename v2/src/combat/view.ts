@@ -20,7 +20,7 @@ import type { Fight } from './fight';
 const WARN = 0xff5a1f, DANGER = 0xe8200c, EDGE = 0xffffff, DARK = 0x160202, JADE = 0x9cf5d6, BOLT = 0x7fc8ff;
 
 /** how a body lights up when it is hit. Pure white is harsh by night: soften it here, with the real look. */
-export const HIT_FLASH = { color: 0xffffff, strength: 0.9, secs: 0.12 };
+export const HIT_FLASH = { color: 0xffffff, strength: 0.26, secs: 0.07 };
 
 /** the "!" is this large (m), and over a foe close by never larger than so much of the screen (points); the same for his bar */
 const BANG = 0.62, BANG_PX = 34, BAR_PX = 84;
@@ -79,7 +79,8 @@ const leave = <K, V>(m: Map<K, V[]>, k: K, v: V): void => { const l = m.get(k); 
 const bodyKey = (f: Pick<Foe, 'kind' | 'rare'>): string => `${f.kind.id} ${f.rare}`, markKey = (t: Tell): string => `${t.foe.kind.id} ${t.attack.id}`;
 const glow = (hex: number, opacity: number) => new THREE.MeshBasicNodeMaterial({ color: hex, transparent: true, opacity, depthWrite: false, side: THREE.DoubleSide, fog: false });
 
-interface Body { group: THREE.Group; lean: THREE.Group; skin: THREE.MeshStandardNodeMaterial; arm: THREE.Mesh; bar: THREE.Group; fill: THREE.Mesh; paper: THREE.Mesh | null; jade: THREE.Mesh; bang: THREE.Mesh; /** a person, in place of the capsule: whoever has one now (bodies.ts) */ real: FoeBody | null }
+interface Body { group: THREE.Group; lean: THREE.Group; skin: THREE.MeshStandardNodeMaterial; arm: THREE.Mesh; bar: THREE.Group; fill: THREE.Mesh; /** the stagger bar */ strain: THREE.Mesh; paper: THREE.Mesh | null; jade: THREE.Mesh; bang: THREE.Mesh; /** a person, in place of the capsule: whoever has one now (bodies.ts) */ real: FoeBody | null }
+const STRAIN = 0xffc23a;
 const FLASH = new THREE.Color(HIT_FLASH.color);
 interface Mark { base: THREE.Mesh; fill: THREE.Mesh; /** dark, light; and both again, wider, for when it is locked */ edges: THREE.Mesh[] }
 
@@ -179,7 +180,9 @@ export class FightView {
     const bar = new THREE.Group(), w = k.elite ? 1.3 : 0.8, top = k.height;
     const back = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.06, 0.12), new THREE.MeshBasicNodeMaterial({ color: 0x101215, fog: false })), fill = new THREE.Mesh(new THREE.PlaneGeometry(w, 0.07), new THREE.MeshBasicNodeMaterial({ color: f.rare ? 0xc08bff : k.elite ? 0xf0b040 : 0xd8d2c4, fog: false }));
     fill.position.z = 0.01;
-    bar.add(back, fill);
+    const strain = new THREE.Mesh(new THREE.PlaneGeometry(w, 0.04), new THREE.MeshBasicNodeMaterial({ color: STRAIN, fog: false }));
+    strain.position.set(0, -0.085, 0.01);
+    bar.add(back, fill, strain);
     bar.position.y = top + 0.3;
     const jade = new THREE.Mesh(new THREE.OctahedronGeometry(0.2), new THREE.MeshStandardNodeMaterial({ color: JADE, emissive: JADE, emissiveIntensity: 0.9 }));
     jade.position.y = top + 0.7;
@@ -187,7 +190,7 @@ export class FightView {
     mark.position.y = top + 0.77; mark.renderOrder = 8;
     group.add(lean, bar, jade, mark);
     this.scene.add(group);
-    return { group, lean, skin, arm, bar, fill, paper, jade, bang: mark, real: null };
+    return { group, lean, skin, arm, bar, fill, strain, paper, jade, bang: mark, real: null };
   }
 
   /** one of everything a fight may draw, for the warm-up behind the title (game/warm.ts) */
@@ -224,7 +227,7 @@ export class FightView {
       real.show(f, dt, s);
     } else {
       b.lean.rotation.order = 'YXZ';
-      b.lean.rotation.x = lying ? -Math.PI / 2 * Math.min(1, f.stT / 0.2) : f.st === 'stagger' ? -0.35 : act && !act.tell.struck ? -0.22 * tellProgress(act.tell, now) : act && act.t < 0.2 ? 0.3 : 0;
+      b.lean.rotation.x = lying ? -Math.PI / 2 * Math.min(1, f.stT / 0.2) : f.st === 'stagger' || f.broken ? -0.35 : act && !act.tell.struck ? -0.22 * tellProgress(act.tell, now) : act && act.t < 0.2 ? 0.3 : 0;
       b.lean.position.y = lying ? k.radius : 0;
       if (f.st === 'dead') b.group.scale.setScalar(clamp(1.2 - f.stT, 0.01, 1));
       b.skin.emissive.setHex(lit > 0 ? HIT_FLASH.color : WARN);
@@ -236,6 +239,8 @@ export class FightView {
     const w = k.elite ? 1.3 : 0.8, share = clamp(f.hp / f.maxHp, 0, 1);
     b.fill.scale.x = Math.max(0.001, share);
     b.fill.position.x = (-w * (1 - share)) / 2;
+    b.strain.visible = f.stagger > 0.01; b.strain.scale.x = Math.max(0.001, f.stagger); b.strain.position.x = (-w * (1 - f.stagger)) / 2;
+    (b.strain.material as THREE.MeshBasicNodeMaterial).color.setHex(f.broken && Math.sin(now * 22) > 0 ? 0xffffff : STRAIN);
     const taken = this.fight.fighter.hookFoe === f;
     b.jade.visible = taken;
     b.bang.visible = meant && !!act && !act.tell.struck && act.a.strike !== 'call';
@@ -339,7 +344,7 @@ export class FightView {
     for (let i = this.sparks.length - 1; i >= 0; i--) { const s = this.sparks[i]; if ((s.left -= dt) <= 0) { this.scene.remove(s.mesh); this.sparks.splice(i, 1); leave(this.spare.sparks, s.hex, s.mesh); } }
 
     // the swing: the piece of floor the blade really covers, while it covers it
-    const a = fighter.act, live = !!a && a.t >= a.move.wind - 0.02 && a.t < a.move.wind + a.move.active + 0.06;
+    const a = fighter.act, live = !this.people && !!a && a.t >= a.move.wind - 0.02 && a.t < a.move.wind + a.move.active + 0.06;
     this.blade.visible = live;
     if (a && live) {
       this.blade.geometry = this.shape(0.35, 1, a.arc);
