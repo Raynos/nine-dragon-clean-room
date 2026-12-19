@@ -121,6 +121,8 @@ export const FRAME = {
   every: 0.1,
   /** it never turns until the player's hand has been off the camera this long, and then no faster than this (rad/s) */
   handsOff: 0.6,
+  /** ... or this long, when whoever is about to strike is out of the picture */
+  handsOffLate: 0.25,
   turnRate: 1.6,
   /** ... unless the foe is off the screen: up to this, the more the further round he is */
   turnFar: 3.4,
