@@ -84,24 +84,26 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   const splash = wall.mul(exp(fv.mul(-2.6))).mul(nB.r.add(0.4));
   const patch = smoothstep(0.5, 0.85, nA.r);
   // the sunlit city is a kept one: a trace of dirt, a fleck of rust at an edge, no peeling (the undercity keeps it all)
-  const kept = mix(float(1), float(0.06), dayP);
-  const grime = clamp(drip.mul(0.8).add(splash.mul(0.5)).add(patch.mul(0.35)), 0, 1).mul(mix(float(1), float(0.1), dayP));
+  // (a stacked city by openness keeps nearly all of its dirt in the sun too: `clean` is how kept a wall is)
+  const clean: N = ctx.day.field ? dayP.mul(0.2) : dayP;
+  const kept = mix(float(1), float(0.06), clean);
+  const grime = clamp(drip.mul(0.8).add(splash.mul(0.5)).add(patch.mul(0.35)), 0, 1).mul(mix(float(1), float(0.1), clean));
   const wear = float(1).sub(smoothstep(0.0, 0.022, edge.sub(nC.a.mul(0.04))));
 
   const base = aCol.rgb.mul(mix(vec3(1), tint, tintable));
-  const dirt = mix(vec3(0.3, 0.31, 0.27), vec3(0.62, 0.58, 0.5), dayP);
+  const dirt = mix(vec3(0.3, 0.31, 0.27), vec3(0.62, 0.58, 0.5), clean);
   const rustCol = mix(RUST_DARK, RUST_LIGHT, nC.r);
-  const rustSum = nB.r.mul(mix(float(0.45), float(0.3), dayP)).add(nC.a.mul(0.25)).add(wear.mul(0.7)).add(drip.mul(0.3)).add(splash.mul(0.2)).add(nA.g.mul(0.2));
+  const rustSum = nB.r.mul(mix(float(0.45), float(0.3), clean)).add(nC.a.mul(0.25)).add(wear.mul(0.7)).add(drip.mul(0.3)).add(splash.mul(0.2)).add(nA.g.mul(0.2));
 
   // 0 concrete
-  let c0: N = base.mul(mix(nB.r.mul(0.44).add(0.78), nB.r.mul(0.16).add(0.92), dayP)).mul(nC.r.mul(0.16).add(0.92));
+  let c0: N = base.mul(mix(nB.r.mul(0.44).add(0.78), nB.r.mul(0.16).add(0.92), clean)).mul(nC.r.mul(0.16).add(0.92));
   c0 = mix(c0, c0.mul(dirt), grime);
   c0 = mix(c0, base.mul(1.3), wear.mul(0.35));
   const h0 = nC.r.mul(0.003).add(nB.r.mul(0.004)).sub(wear.mul(0.004));
 
   // 1 painted plaster, peeling to the render under it
-  const peel = smoothstep(0.6, 0.66, nB.g.mul(0.55).add(nA.r.mul(0.35)).add(wear.mul(0.5)).add(nC.a.mul(0.15))).mul(float(1).sub(dayP));
-  let c1: N = mix(base.mul(nB.r.mul(0.3).add(0.85)), mix(vec3(0.3, 0.29, 0.27), vec3(0.66, 0.63, 0.56), dayP).mul(nC.r.mul(0.5).add(0.7)), peel);
+  const peel = smoothstep(0.6, 0.66, nB.g.mul(0.55).add(nA.r.mul(0.35)).add(wear.mul(0.5)).add(nC.a.mul(0.15))).mul(float(1).sub(clean));
+  let c1: N = mix(base.mul(nB.r.mul(0.3).add(0.85)), mix(vec3(0.3, 0.29, 0.27), vec3(0.66, 0.63, 0.56), clean).mul(nC.r.mul(0.5).add(0.7)), peel);
   c1 = mix(c1, c1.mul(dirt), grime);
   const r1 = mix(float(0.7), float(0.9), peel);
   const h1 = peel.mul(-0.003).add(nC.r.mul(0.002));
@@ -206,7 +208,8 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   // its storeys' courses; a tall one has windows, or a mural of the sun over hills and water; bills are pasted on it
   // at head height, a rain pipe runs down it, green hangs over its top. Which of these, a face at a time, from where
   // its plane lies. All of it is paint: no triangle, no draw. Far off it settles to its mean.
-  const big = wall.mul(any(S.concrete, S.plaster)).mul(float(1).sub(tintable)).mul(step(4.6, fh)).mul(step(5, fw)).mul(dayP);
+  // (by openness a bare wall is a wall of homes whatever light it stands in)
+  const big = wall.mul(any(S.concrete, S.plaster)).mul(float(1).sub(tintable)).mul(step(4.6, fh)).mul(step(ctx.day.field ? 3 : 5, fw)).mul(ctx.day.field ? ctx.day.k : dayP);
   const key = hash(abs(floor(dot(P, Ng).mul(2).add(0.25))).add(floor(fw.mul(3.1)).mul(7)).add(floor(fh.mul(1.7)).mul(131)));
   const k2 = fract(key.mul(57.3)), k3 = fract(key.mul(113.1)), k4 = fract(key.mul(7.71)), k5 = fract(key.mul(31.7));
   const seenW = float(1).sub(smoothstep(0.12, 0.45, fwidth(fu).add(fwidth(fv))));
@@ -345,7 +348,7 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   const skyP = mix(vec3(0.13, 0.27, 0.6), vec3(DAY.zenith[0], DAY.zenith[1], DAY.zenith[2]), Rv.y.clamp(0, 1).pow(0.6));
   const inStone = is(S.stone), slabP = mix(float(1), shs.mul(0.5).add(0.5), inStone).mul(float(1).sub(joint.mul(inStone).mul(0.9)));
   const pool = mix(skyP, cloth.rgb.mul(1.5), cloth.a).mul(Fp).mul(dipP.add(dampP.mul(0.12))).mul(slabP).mul(open);
-  mat.emissiveNode = albWet.mul(fill.mul(ctx.day.lamps(P)).add(skyL.mul(float(1).sub(dayP))).add(dayFill)).add(self.mul(mix(float(1), float(0.12), dayP))).add(pool);
+  mat.emissiveNode = albWet.mul(fill.mul(ctx.day.lamps(P)).add(skyL.mul(float(1).sub(dayP))).add(dayFill)).add(self.mul(ctx.day.kept(P, 0.12))).add(pool);
   (mat as N).receivedShadowNode = (shadow: N): N => ctx.day.received(shadow).mul(overLit);
   return mat;
 }

@@ -64,9 +64,11 @@ export function makeWetGround(ctx: LookCtx, y = 0): WetGround {
   // where water lies: in the joints and in a few dips, nowhere else
   const low = nA.g.mul(0.62).add(nB.r.mul(0.3)).add(nA.r.mul(0.2));
   // (by day, after the shower: more of it stands in water than under the night's steady rain, which runs off)
-  const dayG = ctx.day.at(P);
-  const dip = smoothstep(mix(float(0.6), float(0.5), dayG), mix(float(0.66), float(0.57), dayG), low);
-  const inJoint = float(1).sub(smoothstep(0.006, 0.03, jd));
+  // (by openness the stone is the day's wherever it lies: half dry, dark, water only in its dips)
+  const byOpen = !!ctx.day.field;
+  const dayG: N = byOpen ? ctx.day.k : ctx.day.at(P);
+  const dip = byOpen ? smoothstep(0.6, 0.65, low) : smoothstep(mix(float(0.6), float(0.5), dayG), mix(float(0.66), float(0.57), dayG), low);
+  const inJoint = float(1).sub(smoothstep(0.006, 0.03, jd)).mul(byOpen ? 0.35 : 1);
   // the gangway: steel chequer plate, in sheets 1.2 by 2.4 m
   const inPlate = step(plate.x, p.x).mul(step(p.x, plate.z)).mul(step(plate.y, p.y)).mul(step(p.y, plate.w));
   const pu = p.mul(11.0);
@@ -80,7 +82,8 @@ export function makeWetGround(ctx: LookCtx, y = 0): WetGround {
   const plateRust = smoothstep(0.5, 0.75, nB.r.mul(0.6).add(nA.g.mul(0.3)).add(float(1).sub(smoothstep(0.0, 0.12, seamD)).mul(0.35)));
   const pud = mix(max(dip, inJoint.mul(0.85)), dip.mul(0.5), inPlate).mul(ctx.wet);
   // at night it rains and all of it is wet; by day the shower has passed: water in the dips, damp round them, dry stone between
-  const damp = mix(smoothstep(0.3, 0.6, low).mul(0.4).add(0.6), smoothstep(0.2, 0.46, low).mul(0.65).add(0.35), dayG).mul(ctx.wet);
+  // (by openness: dry stone, and damp only in a wide ring round each pool)
+  const damp = mix(smoothstep(0.3, 0.6, low).mul(0.4).add(0.6), byOpen ? smoothstep(0.46, 0.62, low).mul(0.9) : smoothstep(0.2, 0.46, low).mul(0.65).add(0.35), dayG).mul(ctx.wet);
 
   // every slab its own stone: you can count them
   // by lamp the slabs differ a great deal, dark and wet; in the sun they are one warm pale stone, a slab a shade from the next
@@ -97,7 +100,7 @@ export function makeWetGround(ctx: LookCtx, y = 0): WetGround {
   alb = mix(alb, vec3(0.03, 0.032, 0.035), trim);
   // (under a deck or an arcade the shower did not reach the stone: by day it is drier there, and so paler)
   const roofed = float(1).sub(ctx.day.openAt(P, vec3(0, 1, 0))).mul(dayG);
-  alb = alb.mul(mix(float(1), mix(float(0.55), float(0.46), dayG), damp.mul(mix(float(1), float(0.15), roofed)))).mul(mix(float(1), float(0.6), dip));
+  alb = alb.mul(mix(float(1), mix(float(0.55), float(byOpen ? 0.62 : 0.46), dayG), damp.mul(mix(float(1), float(0.15), roofed)))).mul(mix(float(1), float(0.6), dip));
 
   // normal in world x, z: each slab lies at its own small tilt, so each throws the mirror its own way;
   // nothing swirls. Fine grain only close to; rings where water stands.
@@ -138,12 +141,12 @@ export function makeWetGround(ctx: LookCtx, y = 0): WetGround {
     refl = refl.add(src.sample(uvi).level(lod).rgb.mul(wts[i]));
   });
   const F = float(0.04).add(float(0.96).mul(pow(float(1).sub(nDotV), 4)));
-  const gloss = mix(float(0.8), float(1), pud).mul(mix(float(0.35), float(1), ctx.wet)).mul(mix(float(1), damp.mul(0.75).add(0.25), dayG));
+  const gloss = mix(float(0.8), float(1), pud).mul(mix(float(0.35), float(1), ctx.wet)).mul(mix(float(1), byOpen ? mix(damp.mul(0.14).add(0.02), float(1), pud) : damp.mul(0.75).add(0.25), dayG));
   const mirror = refl.clamp(0, 24).mul(F).mul(gloss);
 
   // stone seen by day is paler than stone seen by lamp
   const open = ctx.day.openAt(P, vec3(0, 1, 0));
-  mat.colorNode = alb.mul(mix(vec3(1), vec3(1.8, 1.5, 1.2), dayG)).mul(open.mul(0.3).add(0.7));
+  mat.colorNode = alb.mul(mix(vec3(1), byOpen ? vec3(1.36, 1.18, 0.98) : vec3(1.8, 1.5, 1.2), dayG)).mul(open.mul(0.3).add(0.7));
   (mat as N).aoNode = open;
   mat.roughnessNode = clamp(rough, 0.03, 1);
   mat.metalnessNode = inPlate.mul(0.55).mul(float(1).sub(plateRust));

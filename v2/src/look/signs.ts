@@ -36,6 +36,9 @@ export const SIGNS: SignSpec[] = [
   { id: 'poster-wanted', text: '通緝', gloss: 'wanted (poster heading)', style: 'paint', fg: '#a3150f', bg: '#d8cfae', font: 'kai' },
   { id: 'poster-silver', text: '賞銀百兩', gloss: 'reward: a hundred taels of silver', style: 'paint', fg: '#161210', bg: '#d8cfae', font: 'kai' },
   { id: 'poster-missing', text: '尋人', gloss: 'missing person (poster heading)', style: 'paint', fg: '#161210', bg: '#b9ab82', font: 'kai' },
+  { id: 'kowloon-wide', text: '九龍城', gloss: 'Kowloon City (the big lying board over a street)', style: 'box', fg: '#ffd98a', bg: '#9c1c16', font: 'kai' },
+  { id: 'canteen', text: '茶餐廳', gloss: 'tea restaurant (a Hong Kong diner)', style: 'box', fg: '#b3201a', bg: '#f1e4bd', font: 'kai' },
+  { id: 'teahouse-neon', text: '茶館', gloss: 'teahouse', style: 'neon', vertical: true, fg: '#ff4fb0' },
   { id: 'kowloon-cyan', text: '九龍城', gloss: 'Kowloon City', style: 'neon', vertical: true, fg: '#35f0e0' },
   { id: 'kowloon-red', text: '九龍城', gloss: 'Kowloon City', style: 'neon', vertical: true, fg: '#ff3a2a' },
   { id: 'temple', text: '福德廟', gloss: 'Fook Tak temple (the Earth God)', style: 'paint', fg: '#f2c14a', bg: '#3a0d08', font: 'kai' },
@@ -302,7 +305,7 @@ export function makeSignMaterial(ctx: LookCtx, atlas: SignAtlas): THREE.MeshStan
   const drop = step(0.985, hash(t.mul(8).floor().add(seed.mul(977)))).mul(par.z);
   const fl = mix(buzz, float(0.25), drop);
   const fill = ctx.lamps.fill(P, normalWorldGeometry);
-  mat.emissiveNode = tex.mul(tex.mul(0.5).add(0.5)).mul(par.x).mul(signGain).mul(fl).mul(face).mul(mix(float(1), float(0.3), dayP)).add(col.mul(fill).mul(ctx.day.lamps(P)));
+  mat.emissiveNode = tex.mul(tex.mul(0.5).add(0.5)).mul(par.x).mul(signGain).mul(fl).mul(face).mul(ctx.day.kept(P, 0.3)).add(col.mul(fill).mul(ctx.day.lamps(P)));
   (mat as N).receivedShadowNode = ctx.day.received;
   return mat;
 }

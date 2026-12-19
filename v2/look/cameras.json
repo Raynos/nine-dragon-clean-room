@@ -572,6 +572,70 @@
    ],
    "fov": 64,
    "fovTall": 78
+  },
+  {
+   "id": "canyon",
+   "group": "canyon",
+   "pos": [
+    1.4,
+    1.25,
+    21.6
+   ],
+   "look": [
+    -5.26,
+    5.75,
+    3.28
+   ],
+   "fov": 55,
+   "fovTall": 84
+  },
+  {
+   "id": "canyon-alley",
+   "group": "canyon",
+   "pos": [
+    0.4,
+    1.5,
+    9.5
+   ],
+   "look": [
+    0.3,
+    3.4,
+    -8
+   ],
+   "fov": 60,
+   "fovTall": 78
+  },
+  {
+   "id": "canyon-up",
+   "group": "canyon",
+   "pos": [
+    -1.5,
+    1.6,
+    2
+   ],
+   "look": [
+    0.5,
+    40,
+    -6
+   ],
+   "fov": 70,
+   "fovTall": 86
+  },
+  {
+   "id": "canyon-floor",
+   "group": "canyon",
+   "pos": [
+    1.2,
+    2.6,
+    16
+   ],
+   "look": [
+    0,
+    0,
+    6
+   ],
+   "fov": 56,
+   "fovTall": 74
   }
  ],
  "clip": [

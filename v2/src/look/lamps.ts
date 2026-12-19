@@ -15,7 +15,7 @@ for (const a of [[2, 0, 0], [-2, 0, 0], [0, 2, 0], [0, 0, 2], [0, 0, -2], [0, 3,
 const RAYS: [number, number, number][] = [];
 for (let i = 0; i < 40; i++) { const y = 1 - (2 * (i + 0.5)) / 40, r = Math.sqrt(1 - y * y), a = i * 2.39996323; RAYS.push([Math.cos(a) * r, y, Math.sin(a) * r]); }
 /** the sun's first bounce, in the field's own unit: a cell that sees sunlit wall all round has this much */
-const BOUNCE = 8;
+const BOUNCE = 14;
 
 export interface Lamp {
   x: number; y: number; z: number;
@@ -270,7 +270,8 @@ export class LampField {
     const d = this.daylight;
     if (!d) return 1;
     const t = Math.min(1, Math.max(0, (sky - 0.06) / 0.3));
-    return 1 - (1 - d.left) * d.k * t * t * (3 - 2 * t);
+    // (and under any day a lamp is less than it is at night: the eye is set for the sun)
+    return (1 - (1 - d.left) * d.k * t * t * (3 - 2 * t)) * (1 - 0.7 * d.k);
   }
   /** the sky's share at a point, for whoever sets the exposure (1 outside the field) */
   skyAtPoint(x: number, y: number, z: number): number {

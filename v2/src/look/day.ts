@@ -222,8 +222,8 @@ export class Day {
    * or a deck (the lower the cover the darker), low on a wall where it meets a floor, and on paving beside walls.
    */
   openAt(p: N, n: N): N {
-    // (the deepest lane still has the light of the walls of the walls: a tenth)
-    if (this.field) return mix(float(1), max(this.field.skyAt(p.add(n.mul(this.field.cell * 0.75))), 0.1), this.k);
+    // (the deepest lane still has the light of the walls of the walls: a quarter)
+    if (this.field) return mix(float(1), clamp(this.field.skyAt(p.add(n.mul(this.field.cell * 0.75))).mul(1.6), 0.3, 1), this.k);
     // (a wall is asked 1.3 m out from itself: past its own roof's edge, which shades it in the kit's own way)
     const at = this.topUV(p.x.add(n.x.mul(1.3)), p.z.add(n.z.mul(1.3)));
     const top = texture(this.topRT.texture, at).level(0), above = top.r.mul(TOP_RANGE).add(this.topBase).sub(p.y);
@@ -321,6 +321,12 @@ export class Day {
     const back = max(dot(n.negate(), this.sunDir), 0);
     return this.sunColor.mul((DAY.sunPower / Math.PI) * 0.6).mul(back).mul(this.farAt(p, n.negate(), false)).mul(this.at(p));
   }
+
+  /**
+   * How much of its own glow a lit thing keeps at `p` by day (`low` is its share in the open sun). In a city by
+   * openness the deep keeps its lamps on: windows, shop rooms and neon burn all day there.
+   */
+  kept(p: N, low: number): N { return mix(float(1), float(this.field ? low + (1 - low) * 0.6 : low), this.at(p)); }
 
   /** for a material's receivedShadowNode: the real shadow times the far one */
   readonly received = (shadow: N): N => shadow.mul(this.farAt(positionWorld, normalWorldGeometry));
@@ -562,7 +568,8 @@ export function applyLight(r: LightRig, y: number, ground: number, ease: number,
   r.fill.color.setRGB(lerp(0.5, to(DAY.sky, G.sky, 0)), lerp(0.66, to(DAY.sky, G.sky, 1)), lerp(1.0, to(DAY.sky, G.sky, 2)));
   r.fill.groundColor.setRGB(lerp(0.5, to(DAY.bounce, G.bounce, 0)), lerp(0.33, to(DAY.bounce, G.bounce, 1)), lerp(0.26, to(DAY.bounce, G.bounce, 2)));
   r.fill.intensity = Math.max(lerp(r.phone ? 0.16 : 0.1, DAY.skyPower), (r.lift ?? 0) * DAY.skyPower * 0.85);
-  r.scene.environmentIntensity = lerp(r.envIntensity, 0.5);
+  // (in a deep street the room's picture is the sky's slit and little else: by openness it gives half as much)
+  r.scene.environmentIntensity = lerp(r.envIntensity, day.field ? 0.25 : 0.5);
   // no rain by day: the stone is wet from the shower that has passed
   const rain = r.scene.getObjectByName('rain'), splashes = r.scene.getObjectByName('splashes');
   if (rain) rain.visible = k < 0.5;
