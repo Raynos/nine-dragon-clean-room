@@ -1078,3 +1078,29 @@ What still looks wrong:
   hips, he does not step in.
 - The counter ends with the arm far out to his right, open, for a
   quarter of a second.
+
+### Part 5, corrected on the stand the same day
+
+The coordinator looked at the six strips: throws, falls and finishers
+read; three things did not. Changed:
+
+- The flinch is twice as far for a blow to the body or the legs, is
+  held at its furthest for 0.05 s more, and a foot gives a step of
+  0.32 m under him the way he is pushed. New picture side-struck-8m:
+  the same twelve blows from 8 m at 402x874, cut out round him. Each
+  of the twelve is its own shape there.
+- Broken is no longer bent over: chest bare and turned up, head back,
+  the weapon arm hanging dead, the other out, one knee giving, and he
+  sways in it. side-broken-8m is the same from 8 m.
+- The Courier steps in for a finisher: on the stand he starts 1.2 m
+  further off and is moved in during the first 0.12 s, as the fight
+  will move him; the legs make a long lunge of it. The cut-down's
+  blade is in the root of the neck at 0.3 s and stays for three
+  frames before it goes through; the counter's is held three frames
+  too. side-finish has both at 1/30 s a picture now.
+
+Still wrong after it: a blow from behind at full power folds him
+further than a body would go (the game will mostly give 0.8); on the
+step in, the back knee touches the floor for two frames; with the
+step the two bodies end where the fight puts them, so the run-through
+still wants about 1.25 m.

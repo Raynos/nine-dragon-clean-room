@@ -131,6 +131,8 @@ export const VIEWS: Record<string, ViewSpec> = {
   far: { pos: [3.5, 2.4, 19.7], at: [0, 1, 0], fov: 50, w: 874, h: 402 },
   backClose: { pos: [-0.5, 1.45, -1.7], at: [0, 1.25, 0], fov: 30, w: 900, h: 900 },
   mid: { pos: [1.8, 2.0, 7.8], at: [0, 1, 0], fov: 50, w: 874, h: 402 },
+  // (and on a phone held upright)
+  midTall: { pos: [1.8, 2.0, 7.8], at: [0, 1, 0], fov: 50, w: 402, h: 874 },
   // for strips: square on to the action, wide enough for a lunge or a jump
   side: { pos: [6.5, 1.05, 0.2], at: [0, 1.05, 0.2], fov: 26, w: 560, h: 620 },
   sideTall: { pos: [11, 2.2, 0.5], at: [0, 2.2, 0.5], fov: 26, w: 560, h: 620 },
@@ -409,8 +411,8 @@ if (job) {
     ['sweep', 'frontq', 10, 8, 0.02], ['thrust', 'frontq', 10, 8, 0.02], ['thrust', 'side', 10, 8, 0.02], ['plunge', 'frontq', 10, 10, 0.02],
     // the Painted Faces' (who=pdart, psmoker, redmask)
     ['cast', 'frontq', 10, 8, 0.02], ['cleave', 'frontq', 10, 8, 0.02], ['claw', 'frontq', 10, 8, 0.02, 'claw'], ['claw', 'side', 10, 8, 0.02, 'claw-side'], ['hop', 'side', 10, 4, 0.02, 'hop'], ['halt', 'frontq', 10, 8, 0.02], ['shove', 'frontq', 10, 8, 0.02],
-    ['stagger', 'frontq', 10, 4, 0.02], ['down', 'side', 10, 12, 0.5], ['dead', 'frontq', 10, 8, 0.45], ['gone', 'frontq', 10, 15, 2.2], ['struck', 'frontq', 12, 54, 0.085], ['struck', 'side', 12, 54, 0.085, 'struck-side'], ['struck', 'frontq', 12, 2, 0.001, 'struck-run'], ['fallfront', 'side', 10, 12, 0.3], ['fallleft', 'frontq', 10, 12, 0.3], ['fallright', 'frontq', 10, 12, 0.3], ['fallknee', 'frontq', 10, 16, 0.3], ['broken', 'frontq', 10, 20, 0.05],
-    ['parry', 'frontq', 12, 3, 0.001], ['parry', 'side', 12, 3, 0.001, 'parry-side'], ['finish1', 'side', 15, 6, 0.36], ['finish2', 'side', 15, 6, 0.36], ['finish1', 'frontq', 15, 6, 0.36, 'finish1-front'], ['finish2', 'frontq', 15, 6, 0.36, 'finish2-front'], ['thrown', 'side', 15, 8, 0.02], ['thrown', 'side', 15, 8, 3.62, 'thrown-back'], ['defeat', 'frontq', 20, 15, 0.35], ['defeat', 'side', 20, 15, 0.35, 'defeat-side'],
+    ['stagger', 'frontq', 10, 4, 0.02], ['down', 'side', 10, 12, 0.5], ['dead', 'frontq', 10, 8, 0.45], ['gone', 'frontq', 10, 15, 2.2], ['struck', 'frontq', 12, 54, 0.06], ['struck', 'side', 12, 54, 0.06, 'struck-side'], ['struck', 'midTall', 12, 54, 0.06, 'struck-far'], ['broken', 'midTall', 6, 30, 0.3, 'broken-far'], ['struck', 'frontq', 12, 2, 0.001, 'struck-run'], ['fallfront', 'side', 10, 12, 0.3], ['fallleft', 'frontq', 10, 12, 0.3], ['fallright', 'frontq', 10, 12, 0.3], ['fallknee', 'frontq', 10, 16, 0.3], ['broken', 'frontq', 10, 20, 0.05],
+    ['parry', 'frontq', 12, 3, 0.001], ['parry', 'side', 12, 3, 0.001, 'parry-side'], ['finish1', 'side', 15, 6, 0.36], ['finish1', 'side', 15, 2, 0.37, 'finish1-step'], ['finish2', 'side', 15, 2, 0.6, 'finish2-blow'], ['finish2', 'side', 15, 6, 0.36], ['finish1', 'frontq', 15, 6, 0.36, 'finish1-front'], ['finish2', 'frontq', 15, 6, 0.36, 'finish2-front'], ['thrown', 'side', 15, 8, 0.02], ['thrown', 'side', 15, 8, 3.62, 'thrown-back'], ['defeat', 'frontq', 20, 15, 0.35], ['defeat', 'side', 20, 15, 0.35, 'defeat-side'],
     // weight (pass only=startstop,jump,hardland and so on): a stop and a start frame by frame, a landing
     ['startstop', 'side', 10, 3, 1.42, 'stop'], ['startstop', 'backq', 10, 3, 1.42, 'stop-backq'], ['startstop', 'side', 10, 3, 2.95, 'start'], ['cut', 'behind', 20, 3, 1.15, 'cut'], ['cut', 'side', 20, 3, 1.15, 'cut-side'], ['cut', 'behind', 20, 3, 2.25, 'about'], ['cut', 'side', 20, 3, 2.25, 'about-side'],
     // a townsperson's (pass only=sitdown,cower)

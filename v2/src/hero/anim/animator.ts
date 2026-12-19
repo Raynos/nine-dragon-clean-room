@@ -89,9 +89,10 @@ export const KNEE = { knee: 0.34, over: [1.15, 1.75], rise: [0, 0.5, 1.15] } as 
 /**
  * Struck (Animator.struck): the body is at its furthest `peak` s after the blow and back in `dur`. How far, for a blow of
  * full power: the hips (m), the spine and chest (rad) with it, the head against it first; `side`: the lean and the twist of
- * one from the side; `low`: how far the hips drop when it is the legs that are hit.
+ * one from the side; `low`: how far the hips drop when it is the legs that are hit. It is held at its furthest for `hold`,
+ * and a foot gives `step` (m) under him the way he is pushed.
  */
-export const BLOW = { peak: 0.034, dur: 0.62, hips: 0.09, spine: 0.2, chest: 0.34, head: 0.42, side: [0.3, 0.26], low: 0.13 } as const;
+export const BLOW = { peak: 0.034, hold: 0.05, dur: 0.8, hips: 0.2, spine: 0.36, chest: 0.6, head: 0.42, side: [0.55, 0.4], low: 0.26, step: 0.32 } as const;
 const TRUNK_ONLY: ReadonlySet<string> = new Set(['nod', 'shift', 'tilt', 'lean', 'bounce', 'sigh']);
 export const LAND = { k: 75, damp: 0.75, take: 0.48, most: 3.4 };
 /** seconds to sit down, to stand up, to drop into a cower or to come out of one */
@@ -788,7 +789,7 @@ export class Animator {
     if (!b || b.t < 0 || b.t >= B.dur) return;
     const s = this.s, P = clamp(b.power ?? 1, 0, 1.3), hi = clamp(b.high ?? 0, -1, 1), up = Math.max(0, hi), low = Math.max(0, -hi);
     // out fast, back slow, and once a little past where it was
-    const u = b.t / B.dur, k = (b.t < B.peak ? ss(0, B.peak, b.t) : Math.exp(-(b.t - B.peak) * 6.5) * Math.cos((b.t - B.peak) * 7)) * (1 - ss(0.8, 1, u)) * P;
+    const u = b.t / B.dur, back = Math.max(0, b.t - B.peak - B.hold), k = (b.t < B.peak ? ss(0, B.peak, b.t) : Math.exp(-back * 6.5) * Math.cos(back * 7)) * (1 - ss(0.8, 1, u)) * P;
     const lag = (b.t < B.peak * 2 ? -ss(0, B.peak * 2, b.t) * (1 - ss(B.peak, B.peak * 2.6, b.t)) : 0) * P;
     // the way it is pushed, in its own frame: x to its left, z forward
     const wx = -Math.sin(b.from), wz = -Math.cos(b.from), px = wx * cosF - wz * sinF, pz = wx * sinF + wz * cosF;
@@ -800,6 +801,12 @@ export class Animator {
     const neck = 0.45 + 0.75 * up;
     p.neck.x += (pz * B.head * 0.4 * k - pz * B.head * 0.5 * lag) * neck; p.neck.z -= px * 0.2 * k * neck;
     p.head.x += (pz * B.head * 0.6 * k - pz * B.head * 0.8 * lag) * neck; p.head.z -= px * 0.3 * k * neck; p.head.y += px * 0.3 * k * neck;
+    // a foot gives: the one on the side he is pushed to steps out under him, lifted on the way, and comes back as he does
+    if (st.grounded && st.mode === 'move') {
+      const out = ss(0, 0.1, b.t), home = ss(B.dur - 0.34, B.dur - 0.1, b.t), far = out * (1 - home) * Math.min(1, P) * (1 - 0.5 * up) * B.step * s;
+      const ft = px > 0.3 ? p.footL : px < -0.3 ? p.footR : pz < 0 ? p.footR : p.footL;
+      ft.pos.x += px * far; ft.pos.z += pz * far; ft.pos.y += 0.07 * s * Math.min(1, P) * (Math.sin(Math.PI * out) + Math.sin(Math.PI * home));
+    }
     // (the arms are left where they were for a moment: the hands lag the body)
     for (const h of [p.handL, p.handR]) { h.pos.x -= px * 0.1 * k * s; h.pos.z -= pz * 0.1 * k * s; h.pos.y += 0.05 * Math.abs(k) * s * (1 - low); }
   }

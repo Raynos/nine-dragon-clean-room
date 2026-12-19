@@ -181,7 +181,12 @@ export class Driver {
       case 'broken': { const u = t % 4.2; s.armed = true; s.action = u < 3.2 ? { name: 'broken', t: u / 3.2 } : null; s.face = u < 3.2 ? { shut: 0.5, browSad: 0.7, jaw: 0.5, wide: 0.3 } : { browDown: 0.5 }; return; }
       // (the blade across, held, and the counter out of it)
       case 'parry': { const u = t % 1.8; s.armed = true; s.action = u < 0.3 ? { name: 'parry', t: u } : u < 0.8 ? { name: 'counter', t: u - 0.3 } : null; s.face = { browDown: 0.6 }; return; }
-      case 'finish1': case 'finish2': { const u = (t % 3.4) - 0.4, n = this.name; s.armed = true; s.action = u >= 0 && u < ACTIONS[n].dur ? { name: n, t: u } : null; s.face = { browDown: 0.7 }; return; }
+      // (he stands 1.2 m further off than a finisher wants, and steps in inside its first 0.12 s, as the fight will move him)
+      case 'finish1': case 'finish2': {
+        const u = (t % 3.4) - 0.4, n = this.name, k = Math.min(1, Math.max(0, u / 0.12)), was = s.pos.z; s.armed = true;
+        s.pos.x = 0; s.pos.z = -1.2 * (1 - k * k * (3 - 2 * k)); s.vel.z = dt > 0 && u > 0 && u < 0.14 ? (s.pos.z - was) / dt : 0; if (u < -0.4 + dt * 1.5) this.teleported = true;
+        s.action = u >= 0 && u < ACTIONS[n].dur ? { name: n, t: u } : null; s.face = { browDown: 0.7 }; return;
+      }
       case 'finished1': case 'finished2': {
         const u = (t % 3.4) - 0.4, n = this.name, d = ACTIONS[n].dur; s.armed = true;
         s.action = u >= 0 && u < d ? { name: n, t: u } : null; s.mode = u >= d - 0.12 ? 'down' : 'move'; s.down = { t: u - d + 0.12, way: n === 'finished1' ? 'knee' : 'right' };
