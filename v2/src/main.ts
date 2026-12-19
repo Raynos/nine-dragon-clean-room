@@ -4,10 +4,13 @@
 //   ?city=1              the whole city in grey (world/page.ts)
 //   ?touch=1             the touch controls from the start (else by device, or at the first finger)
 //   ?mute=1              no sound (always so for a driven browser)
+//   ?scene=demo          a cutscene in stand-ins, then people talking as you walk (scene/demo.ts); on the course unless ?course=0
 import * as THREE from 'three/webgpu';
 import { SpringCamera } from './actors/camera';
 import { Mover } from './actors/mover';
 import { AudioEngine, listenToPage, wantsSilence } from './audio/engine';
+import { Shelf } from './audio/voices/shelf';
+import { files, unpack } from './audio/voices/files';
 import { Input } from './core/input';
 import { Physics } from './core/physics';
 import { cutPlace, Place } from './core/place';
@@ -22,6 +25,8 @@ import { M } from './metrics';
 import { FrameGovernor, TickClock } from './render/frames';
 import { pickTier } from './render/tier';
 import { View } from './render/view';
+import { scenePage } from './scene/page';
+import { ScenePlayer } from './scene/player';
 import { touchControls } from './ui/touch';
 
 const q = new URLSearchParams(location.search);
@@ -37,7 +42,7 @@ async function boot() {
   const [phys] = await Promise.all([Physics.create(), renderer.init()]);
   const backend = (renderer.backend as { isWebGLBackend?: boolean }).isWebGLBackend ? 'WebGL2' : 'WebGPU';
 
-  const course = q.get('course') === '1';
+  const course = q.get('course') === '1' || (q.has('scene') && q.get('course') !== '0');
   const geo = course ? buildCourse() : buildYard();
   const place = new Place(phys), cut = cutPlace(geo);
   // these two scenes are built whole, so a load is a lookup; the city's generator will be a slower source
@@ -56,6 +61,20 @@ async function boot() {
   audio.setAmbience('roofs'); // (the city will say which stratum this is)
   listenToPage(audio, document, window);
 
+  // what a scene may touch: events, the place's numbers, sound. (The quests and the sky will listen here.)
+  const told: string[] = [];
+  const scenes = new ScenePlayer({
+    hero, cam, phys, rides, shelf: new Shelf(files, unpack, tier.name),
+    stage: {
+      do: (event, value) => { told.push(value === undefined ? event : `${event} ${value}`); },
+      get: (name) => (name === 'sun' ? view.light : 0), set: (name, v) => { if (name === 'sun') view.light = v; },
+      sound: (id, at) => audio.play(id, at && { pos: at }), mood: () => audio.currentMood,
+      music: (mood, intensity) => { audio.setMood(mood); if (intensity !== undefined) audio.setIntensity(intensity); },
+    },
+  });
+  const page = scenePage(scenes);
+  const demo = q.has('scene') ? (await import('./scene/demo')).bootDemo(scenes, view.scene) : null;
+
   const resize = () => view.resize(innerWidth, innerHeight, Math.min(devicePixelRatio, tier.maxDpr));
   addEventListener('resize', resize);
   resize();
@@ -72,6 +91,7 @@ async function boot() {
   // a ride turns the hero, and the camera with them, between ticks as smoothly as it moves them
   const turn = { was: 0, now: 0, shown: 0 };
 
+  let held = false;
   const tick = () => {
     time += M.tick;
     input.update(time);
@@ -79,10 +99,13 @@ async function boot() {
     turn.was = turn.now;
     stream.tick(hero.pos, hero.vel);
     // a cell the hero could touch is not in yet: time stands still for everyone
-    if (stream.holds(hero.pos, hero.vel)) { rides.still(); phys.step(); return; }
-    hero.tick(input, cam);
+    held = stream.holds(hero.pos, hero.vel);
+    if (held) { rides.still(); phys.step(); return; }
+    demo?.tick();
+    scenes.tick();
+    hero.tick(scenes.controls(input), cam);
     turn.now += rides.tick(hero);
-    if (rescue.tick()) { Object.assign(was, hero.pos); said = time + 3; news = 'back on solid ground'; }
+    if (rescue.tick(scenes.framed)) { Object.assign(was, hero.pos); said = time + 3; news = 'back on solid ground'; }
     if (rides.news) { said = time + 3; news = `open: ${rides.news}`; rides.news = null; }
     phys.step();
     if (hero.st === 'stun' && st !== 'stun') cam.shake(0.5);
@@ -97,7 +120,8 @@ async function boot() {
     last = now;
     input.consumeLook(looked);
     cam.turn(looked.x, looked.y);
-    for (let n = clock.advance(dt); n > 0; n--) tick();
+    // paused: nothing moves, nothing sounds
+    if (!scenes.paused) for (let n = clock.advance(dt); n > 0; n--) tick();
     // between two ticks: smooth on a display that beats off the simulation
     const k = clock.between;
     for (const a of ['x', 'y', 'z'] as const) feet[a] = was[a] + (hero.pos[a] - was[a]) * k;
@@ -108,8 +132,12 @@ async function boot() {
     const rush = Math.max(0, (hero.speed - M.sprintSpeed) / (M.topSpeed - M.sprintSpeed));
     cam.speedFov = damp(cam.speedFov, rush * 12, 5, dt);
     cam.update(dt, feet, innerWidth / innerHeight, { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) });
-    view.draw(hero, feet, cam, k);
-    audio.setListener(cam.eye, { x: -Math.sin(cam.look.yaw), y: 0, z: -Math.cos(cam.look.yaw) });
+    const lens = scenes.lens(dt, innerWidth / innerHeight, k);
+    demo?.draw(scenes.actors(k, audio.latency));
+    view.draw(hero, feet, lens, k);
+    page.draw(dt);
+    audio.setListener(lens.eye, { x: -Math.sin(lens.look.yaw), y: 0, z: -Math.cos(lens.look.yaw) });
+    audio.speech(scenes.speaking(), scenes.running && !held);
     audio.update(dt);
     drawTouch(hero.hook !== null);
 
@@ -120,7 +148,7 @@ async function boot() {
       tag.textContent = `${name()}\n${hero.st}, ${pace.toFixed(1)} m/s, height ${hero.pos.y.toFixed(1)} m, stamina ${hero.stamina.toFixed(0)}${time < said ? `\n${news}` : ''}${keys()}`;
     }
   });
-  (window as any).__v2 = { tier, backend, hero, rescue, rides, stream, cam, place, input, renderer, view, geo, audio };
+  (window as any).__v2 = { tier, backend, hero, rescue, rides, stream, cam, place, input, renderer, view, geo, audio, scenes, page, told };
 }
 
 (q.get('arena') === '1' ? import('./combat/page').then((m) => m.bootArena(tier, q)) : q.get('city') === '1' ? import('./world/page').then((m) => m.bootCity(tier, q)) : boot()).catch((e) => {

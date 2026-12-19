@@ -2,7 +2,7 @@
 // only, so the same scene runs on WebGPU and on WebGPURenderer's own WebGL2 backend.
 import * as THREE from 'three/webgpu';
 import { abs, color, fract, fwidth, max, mix, normalWorld, positionWorld, pass, renderOutput, select, smoothstep, vec2 } from 'three/tsl';
-import { SpringCamera, NEAR } from '../actors/camera';
+import { NEAR } from '../actors/camera';
 import type { Mover } from '../actors/mover';
 import type { Anchor, Vec } from '../core/hook';
 import type { BoxCol } from '../core/physics';
@@ -28,11 +28,18 @@ function gridMaterial(hex: number): THREE.MeshStandardNodeMaterial {
   return m;
 }
 
+/** what the scene is seen through: the play camera (actors/camera.ts) as it is, or a cutscene's (scene/player.ts) */
+export interface Lens { eye: Vec; look: { yaw: number; pitch: number }; roll: number; fov: number; heroShown: boolean }
+const SUN = 3;
+
 export class View {
   readonly scene = new THREE.Scene();
   readonly camera = new THREE.PerspectiveCamera(60, 1, NEAR, 600);
   private pipeline: THREE.RenderPipeline;
-  private sun = new THREE.DirectionalLight(0xfff0dd, 3);
+  private sun = new THREE.DirectionalLight(0xfff0dd, SUN);
+  /** the sun's strength, 0 to 1 */
+  get light(): number { return this.sun.intensity / SUN; }
+  set light(v: number) { this.sun.intensity = v * SUN; }
   private hero = new THREE.Group();
   private umbrella: THREE.Mesh;
   private rope: THREE.Mesh;
@@ -124,7 +131,7 @@ export class View {
   }
 
   /** draw the hero with their feet at `feet`, through `cam`, `k` of the way from the last tick to this one */
-  draw(hero: Mover, feet: Vec, cam: SpringCamera, k: number): void {
+  draw(hero: Mover, feet: Vec, cam: Lens, k: number): void {
     const then = new THREE.Quaternion();
     this.rides.rides.forEach((r, i) => {
       r.cars.forEach(({ prev, pose }, c) => {

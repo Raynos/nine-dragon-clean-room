@@ -1,0 +1,92 @@
+// The scene's layer on the page: subtitles, the hold-to-skip button and the blink of black. It sits over the touch layer
+// (ui/touch.ts), reads where the thumbs are and stays out of their way.
+import type { Insets } from '../ui/thumbs';
+import { SPRINT_R, thumbLayout } from '../ui/thumbs';
+import type { ScenePlayer } from './player';
+import { subtitleBox, subtitles, SIZES, type SubBox, type SubSize } from './subtitles';
+
+const KEY = 'nine-dragon-subtitles';
+/** held to skip, as the button (Escape lets go of the mouse, so it is not that) */
+const SKIP_KEY = 'Enter';
+const RING = 2 * Math.PI * 20;
+
+const CSS = `
+#scene { position: fixed; inset: 0; pointer-events: none; font-family: system-ui, sans-serif; color: #f6f2e8; }
+#scene .dip { position: absolute; inset: 0; background: #000; opacity: 0; }
+#scene .sub { position: absolute; left: 0; top: 0; box-sizing: border-box; padding: 6px 12px; text-align: center; line-height: 1.3; visibility: hidden; text-wrap: balance;
+  background: rgba(10, 12, 15, 0.62); border-radius: 6px; text-shadow: 0 1px 2px #000; }
+#scene .sub b { display: block; font-weight: 600; color: #ffcf8a; }
+#scene .sub.street { font-style: italic; background: rgba(10, 12, 15, 0.45); }
+#scene .skip { position: absolute; display: none; right: calc(var(--safe-right) + 12px); top: calc(var(--safe-top) + 12px); align-items: center; gap: 8px; height: 48px; padding: 0 14px 0 4px;
+  font: 600 14px system-ui; color: #f6f2e8; background: rgba(10, 12, 15, 0.62); border: 0; border-radius: 24px; pointer-events: auto; touch-action: none; -webkit-tap-highlight-color: transparent; }
+#scene .skip svg { width: 44px; height: 44px; transform: rotate(-90deg); fill: none; stroke-width: 3; }
+.scene-framed #touch { opacity: 0; }
+`;
+
+function saved(): SubSize {
+  try { const v = localStorage.getItem(KEY); return v && v in SIZES ? (v as SubSize) : 'normal'; } catch { return 'normal'; }
+}
+
+export interface ScenePage { draw(dt: number): void; size: SubSize; readonly box: SubBox }
+
+export function scenePage(scenes: ScenePlayer): ScenePage {
+  const style = document.createElement('style'), layer = document.createElement('div');
+  style.textContent = CSS;
+  layer.id = 'scene';
+  layer.innerHTML = `<div class="dip"></div><div class="sub" aria-live="polite"><b></b><span></span></div>
+    <button class="skip" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" stroke="rgba(246,242,232,.3)"/><circle class="done" cx="24" cy="24" r="20" stroke="#ffcf8a" stroke-dasharray="${RING}" stroke-dashoffset="${RING}"/></svg><span></span></button>`;
+  document.head.append(style);
+  document.body.append(layer);
+  const get = <T extends Element>(q: string) => layer.querySelector(q) as T;
+  const dip = get<HTMLElement>('.dip'), sub = get<HTMLElement>('.sub'), who = get<HTMLElement>('.sub b'), text = get<HTMLElement>('.sub span'), skip = get<HTMLButtonElement>('.skip'), done = get<SVGCircleElement>('.done'), say = get<HTMLElement>('.skip span');
+
+  let size = saved(), box!: SubBox, finger: number | null = null, key = false, was = '', black = -1, ring = -1;
+  const place = () => {
+    const probe = document.createElement('div');
+    probe.style.cssText = 'position:fixed;visibility:hidden;padding:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left)';
+    document.body.append(probe);
+    const p = getComputedStyle(probe), px = (v: string) => parseFloat(v) || 0;
+    const safe: Insets = { top: px(p.paddingTop), right: px(p.paddingRight), bottom: px(p.paddingBottom), left: px(p.paddingLeft) };
+    probe.remove();
+    box = subtitleBox(innerWidth, innerHeight, safe, thumbLayout(innerWidth, innerHeight, safe), SPRINT_R, size);
+    scenes.subsTop = 1 - (2 * (box.bottom - box.h)) / innerHeight;
+    Object.assign(sub.style, { fontSize: `${box.px}px`, maxWidth: `${box.w}px`, left: `${box.x + box.w / 2}px`, top: `${box.bottom}px`, transform: 'translate(-50%, -100%)', width: 'max-content' });
+    who.style.fontSize = `${box.namePx}px`;
+    was = '';
+  };
+  place();
+  addEventListener('resize', place);
+  addEventListener('orientationchange', () => setTimeout(place, 300));
+
+  skip.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); finger = e.pointerId; });
+  for (const end of ['pointerup', 'pointercancel'] as const) addEventListener(end, (e) => { if (e.pointerId === finger) finger = null; });
+  for (const ev of ['touchstart', 'contextmenu'] as const) skip.addEventListener(ev, (e) => e.preventDefault(), { passive: false });
+  addEventListener('keydown', (e) => { if (e.code === SKIP_KEY && scenes.main) { key = true; e.preventDefault(); } });
+  addEventListener('keyup', (e) => { if (e.code === SKIP_KEY) key = false; });
+  const letGo = () => { finger = null; key = false; };
+  addEventListener('blur', letGo);
+  document.addEventListener('visibilitychange', letGo);
+
+  return {
+    get size() { return size; },
+    set size(v) { size = v; try { localStorage.setItem(KEY, v); } catch { /* private mode: for this visit only */ } place(); },
+    get box() { return box; },
+    draw(dt) {
+      const held = scenes.hold(finger !== null || key, dt), main = scenes.main;
+      document.body.classList.toggle('scene-framed', scenes.framed);
+      skip.style.display = main ? 'flex' : 'none';
+      if (!main) finger = null;
+      const label = document.body.classList.contains('touch') ? 'Hold to skip' : 'Hold Enter to skip';
+      if (say.textContent !== label) say.textContent = label;
+      if (held !== ring) done.style.strokeDashoffset = String(RING * (1 - (ring = held)));
+      if (scenes.dip !== black) dip.style.opacity = String((black = scenes.dip));
+      const now = subtitles(scenes.said(), box.across)[0], id = now ? `${now.id}|${now.text}` : '';
+      if (id === was) return;
+      was = id;
+      sub.style.visibility = now ? 'visible' : 'hidden';
+      if (!now) return;
+      who.textContent = now.name; text.textContent = now.text;
+      sub.classList.toggle('street', now.street);
+    },
+  };
+}
