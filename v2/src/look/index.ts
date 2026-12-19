@@ -38,6 +38,8 @@ export interface LookOpts {
   sky?: { rect: [number, number, number, number]; top: number; falloff?: number; color?: [number, number, number]; cityGlow?: [number, number, number] };
   /** see LookCtx.salt */
   salt?: number;
+  /** the mirror draws this layer alone, so what the look did not put there (people, say) is not drawn twice; default: layer 0 */
+  mirrorLayer?: number;
   /** override tier rows for an experiment */
   tweak?: Partial<LookTier>;
 }
@@ -214,7 +216,7 @@ export class Look {
     // the mirror camera skips small dressing and weather
     const refl: any = this.ground.reflection;
     const base = refl.reflector ?? refl._reflectorBaseNode;
-    if (base?.getVirtualCamera) base.getVirtualCamera(camera).layers.set(0);
+    if (base?.getVirtualCamera) base.getVirtualCamera(camera).layers.set(this.opts.mirrorLayer ?? 0);
     try {
       if (base?.getRenderTarget) {
         const vc = base.getVirtualCamera(camera);

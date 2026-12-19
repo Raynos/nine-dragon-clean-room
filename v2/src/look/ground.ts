@@ -63,7 +63,9 @@ export function makeWetGround(ctx: LookCtx, y = 0): WetGround {
 
   // where water lies: in the joints and in a few dips, nowhere else
   const low = nA.g.mul(0.62).add(nB.r.mul(0.3)).add(nA.r.mul(0.2));
-  const dip = smoothstep(0.6, 0.66, low);
+  // (by day, after the shower: more of it stands in water than under the night's steady rain, which runs off)
+  const dayG = ctx.day.at(P);
+  const dip = smoothstep(mix(float(0.6), float(0.53), dayG), mix(float(0.66), float(0.6), dayG), low);
   const inJoint = float(1).sub(smoothstep(0.006, 0.03, jd));
   // the gangway: steel chequer plate, in sheets 1.2 by 2.4 m
   const inPlate = step(plate.x, p.x).mul(step(p.x, plate.z)).mul(step(plate.y, p.y)).mul(step(p.y, plate.w));
@@ -78,19 +80,22 @@ export function makeWetGround(ctx: LookCtx, y = 0): WetGround {
   const plateRust = smoothstep(0.5, 0.75, nB.r.mul(0.6).add(nA.g.mul(0.3)).add(float(1).sub(smoothstep(0.0, 0.12, seamD)).mul(0.35)));
   const pud = mix(max(dip, inJoint.mul(0.85)), dip.mul(0.5), inPlate).mul(ctx.wet);
   // at night it rains and all of it is wet; by day the shower has passed: water in the dips, damp round them, dry stone between
-  const dayG = ctx.day.at(P);
-  const damp = mix(smoothstep(0.3, 0.6, low).mul(0.4).add(0.6), smoothstep(0.46, 0.6, low).mul(0.85), dayG).mul(ctx.wet);
+  const damp = mix(smoothstep(0.3, 0.6, low).mul(0.4).add(0.6), smoothstep(0.3, 0.56, low).mul(0.62).add(0.3), dayG).mul(ctx.wet);
 
   // every slab its own stone: you can count them
-  const stone = mix(vec3(0.07, 0.07, 0.072), vec3(0.2, 0.19, 0.18), sh.mul(sh)).mul(nB.g.mul(0.3).add(0.85)).mul(nC.r.mul(0.25).add(0.87));
-  let alb: N = mix(stone, vec3(0.02, 0.02, 0.02), max(joint, crack));
+  // by lamp the slabs differ a great deal, dark and wet; in the sun they are one warm pale stone, a slab a shade from the next
+  // (the day's colours are written under the lift the whole floor takes at the end)
+  const lamplit = mix(vec3(0.07, 0.07, 0.072), vec3(0.2, 0.19, 0.18), sh.mul(sh)).mul(nB.g.mul(0.3).add(0.85)).mul(nC.r.mul(0.25).add(0.87));
+  const sunlit = mix(vec3(0.1, 0.106, 0.112), vec3(0.124, 0.132, 0.14), sh).mul(nB.g.mul(0.14).add(0.93));
+  const stone = mix(lamplit, sunlit, dayG);
+  let alb: N = mix(stone, mix(vec3(0.02, 0.02, 0.02), vec3(0.055, 0.058, 0.06), dayG), max(joint, crack));
   const steel = mix(mix(vec3(0.055, 0.058, 0.062), vec3(0.2, 0.2, 0.2), loz), vec3(0.16, 0.07, 0.03).mul(nC.r.add(0.5)), plateRust.mul(float(1).sub(loz.mul(0.6)))).mul(float(1).sub(seam.mul(0.8)));
   const edge = min(min(p.x.sub(plate.x), plate.z.sub(p.x)), min(p.y.sub(plate.y), plate.w.sub(p.y)));
   const trim = float(1).sub(smoothstep(0.035, 0.05, abs(edge.sub(0.02)))).mul(step(-0.06, edge));
   const lap = smoothstep(0.0, 0.5, edge.add(nB.r.sub(0.5).mul(0.5)));
   alb = mix(alb, steel, inPlate.mul(lap));
   alb = mix(alb, vec3(0.03, 0.032, 0.035), trim);
-  alb = alb.mul(mix(float(1), float(0.55), damp)).mul(mix(float(1), float(0.6), dip));
+  alb = alb.mul(mix(float(1), mix(float(0.55), float(0.62), dayG), damp)).mul(mix(float(1), float(0.6), dip));
 
   // normal in world x, z: each slab lies at its own small tilt, so each throws the mirror its own way;
   // nothing swirls. Fine grain only close to; rings where water stands.

@@ -1,14 +1,25 @@
-// A hand-built place (src/places) in the look: the whole District dressed before it is seen (look/place.ts),
-// the day rig (look/day.ts), the Courier, wet paving, and one frame through the look's post chain. Nothing is
-// dressed or stripped as the hero walks, so nothing appears inside the picture and no shader is built in play.
+// The hand-built city (src/places) in the look: every District dressed whole before it is seen (look/place.ts),
+// the city past them as painted blocks (look/far.ts), the day rig (look/day.ts), wet paving, and the frame drawn
+// through the look's post chain. Nothing is dressed or stripped as the hero walks: nothing appears inside the
+// picture, and no shader is built in play. The game plays in it (world/page.ts; ?plain=1 is the plain shades),
+// and so does a place on its own (places/page.ts with &dress=1).
 import * as THREE from 'three/webgpu';
 import type { Tier } from '../render/tier';
 import type { Mover } from '../actors/mover';
 import { create as createBody, type Hero as Body } from '../hero/hero';
-import { createLook, LAYER_SMALL, xform, type KitChunk, type Look } from './index';
+import { createLook, xform, type KitChunk, type Look } from './index';
+import { KitBatch } from './kit';
 import { OPEN, applyLight } from './day';
-import { dressPlace, type PlaceDress, type PlaceInput, type PlaceMark } from './place';
-import { bountyWall, temple } from './sets';
+import { farCity, type FarMark, type FarWall } from './far';
+import { dressInto, type PlaceInput, type PlaceMark, type PlacePart } from './place';
+import { bountyWall, paifang, temple } from './sets';
+import { makeShellMaterial } from './shell';
+
+/** what the mirror in the wet paving draws: the place and the far city, and nobody who walks in them */
+const MIRROR = 3;
+/** what throws a shadow in the sun's near picture: the place (not on the phone) and the hero. The people of the street are
+ *  not on it, so thirty of them are not drawn twice, and a new face builds no shader for it in play. */
+const SHADOW = 4;
 
 export interface PlacedPage {
   renderer: THREE.WebGPURenderer;
@@ -19,72 +30,112 @@ export interface PlacedPage {
     setBody(body: THREE.Object3D | null): void;
   };
   tier: Tier;
-  build: PlaceInput;
+  /** every District built by hand, as its Build */
+  builds: readonly PlaceInput[];
+  /** the rest of the city as plain blocks (places/massing.ts massing()) */
+  far?: { walls: readonly FarWall[]; marks: readonly FarMark[] };
   /** where the hero starts */
   at: { x: number; y: number; z: number };
-  /** the middle of the place and how far it reaches each way: what the far shadow covers */
-  mid: readonly [number, number, number];
-  half: number;
-  /** the grey page's own drawing of the place and its own lights: taken out of the picture */
+  /** the page's own drawing of the place and its own lights: taken out of the picture */
   hide?: THREE.Object3D[];
+  /** true: the look brings the Courier and poses them (a place on its own); the game brings its own */
+  body?: boolean;
+  /** told how far along it is, 0 to 1 */
+  done?: (part: number) => void;
 }
 
-/** The look's own models on a Build's marks. Returns false for a kind it has none for: its grey parts are then dressed by shade. */
-export function setPiece(look: Look, chunk: KitChunk, m: PlaceMark): boolean {
+/** The look's own models on a Build's marks. False for a kind it has none for: its grey parts are then dressed by shade. */
+export function setPiece(look: Look, chunk: KitChunk, m: PlaceMark, parts: readonly PlacePart[]): boolean {
   const [x, y, z] = m.at, s = m.size ?? [1, 1, 1], seed = Math.abs(Math.sin(x * 12.9898 + z * 78.233) * 43758.5453) % 1;
+  // along its own width, from where it stands
+  const cos = Math.cos(m.yaw), sin = Math.sin(m.yaw), across = (p: PlacePart) => (p.x - x) * cos - (p.z - z) * sin;
   if (m.kind === 'temple') {
     // as wide and as tall as its mark: the hall is 14.8 by 11.4 by 10.8 at scale 1
     temple(look, chunk, x, y, z, m.yaw, Math.min(Math.max(s[0], s[2]) / 14.8, s[1] / 11.4));
     return true;
   }
+  if (m.kind === 'gate') {
+    // a paifang where the Build stood red columns: on its columns, under its beam, as tall as it
+    const cols = parts.filter((p) => p.shade === 'red' && !p.soft && p.hy > 2.5 && Math.max(p.hx, p.hz) < 1.2);
+    if (cols.length < 2) return false;
+    const beams = parts.filter((p) => !p.soft && p.hy < 1.2 && Math.max(p.hx, p.hz) > 2), top = Math.max(...parts.map((p) => p.y + p.hy)) - y;
+    const beam = beams.length ? Math.min(...beams.map((p) => p.y - p.hy)) - y : Math.max(...cols.map((p) => p.y + p.hy)) - y - 1;
+    paifang(look, chunk, x, y, z, m.yaw, { cols: cols.map(across), beam, top, sign: m.id === 'dragon-gate' ? 'dragon-gate' : undefined });
+    return true;
+  }
+  if (m.kind === 'stall') { chunk.add('stall', xform(x, y, z, m.yaw), seed); return true; }
   if (m.kind === 'bounty-wall') { bountyWall(look, chunk, x, y, z, m.yaw); return true; }
   if (m.kind === 'lamp-post') { chunk.add('lamp.post', xform(x, y, z, m.yaw), seed); return true; }
   return false;
 }
 
 export class PlaceLook {
-  readonly body: Body;
-  dress!: PlaceDress;
+  readonly body: Body | null;
   stats = { draws: 0, tris: 0 };
+  count = { parts: 0, bays: 0, marks: 0, triangles: 0, draws: 0, far: 0, ms: 0 };
   /** set to hold the day at one value whatever the height: 0 night, 1 day */
   dayHeld: number | null = null;
+  readonly group = new THREE.Group();
   private t0 = performance.now();
   private last = 0;
   private heroAt = new THREE.Vector3();
   private blocks: THREE.Mesh[] = [];
   private groundY = 0;
+  /** the hero's body once it is known: the one walker in the sun's near shadow */
+  private hero: THREE.Object3D | null = null;
 
   private constructor(readonly look: Look, readonly page: PlacedPage) {
-    this.body = createBody({}, 1, page.tier.name === 'phone' ? 'heroPhone' : 'hero');
+    this.body = page.body ? createBody({}, 1, page.tier.name === 'phone' ? 'heroPhone' : 'hero') : null;
   }
 
   static async create(p: PlacedPage): Promise<PlaceLook> {
-    const { scene, camera } = p.view, phone = p.tier.name === 'phone';
+    const t0 = performance.now(), { scene, camera } = p.view, phone = p.tier.name === 'phone';
     // a hand-built place is already open to the sky: nothing of it is cut away
     OPEN.on = false;
     for (const o of p.hide ?? []) { o.visible = false; o.parent?.remove(o); }
-    for (const o of scene.children) if (!(o as any).isLight && o.name !== 'massing') o.traverse((x) => x.layers.set(LAYER_SMALL));
-    const cell = 2, size = new THREE.Vector3(128, 48, 128), fmin = new THREE.Vector3(Math.floor(p.at.x / cell) * cell - 64, Math.floor(p.at.y / cell) * cell - 12, Math.floor(p.at.z / cell) * cell - 64);
-    const look = await createLook(p.renderer, scene, camera, p.tier, { fieldMin: fmin, fieldMax: fmin.clone().add(size), fieldCell: cell });
+    // what is built, and how far it reaches: the far shadow covers it all, the mirror lies on its commonest floor
+    const min = new THREE.Vector3(Infinity, Infinity, Infinity), max = new THREE.Vector3(-Infinity, -Infinity, -Infinity), tops = new Map<number, number>();
+    for (const b of p.builds) for (const f of b.parts) {
+      if (f.ghost) continue;
+      const r = f.rot ? Math.hypot(f.hx, f.hy, f.hz) : 0;
+      min.min(new THREE.Vector3(f.x - (r || f.hx), f.y - (r || f.hy), f.z - (r || f.hz))); max.max(new THREE.Vector3(f.x + (r || f.hx), f.y + (r || f.hy), f.z + (r || f.hz)));
+      if (f.shade === 'floor' && !f.rot && f.hx > 1.5 && f.hz > 1.5) { const k = Math.round((f.y + f.hy) * 20); tops.set(k, (tops.get(k) ?? 0) + f.hx * f.hz); }
+    }
+    const mid = min.clone().add(max).multiplyScalar(0.5), half = Math.max(max.x - min.x, max.z - min.z) / 2;
+    const groundY = tops.size ? [...tops].sort((a, b) => b[1] - a[1])[0][0] / 20 : p.at.y - 0.8;
+    // by day the lamps are out: no pool of them in every shader, and a small field that is baked once and left
+    const cell = 2, size = new THREE.Vector3(64, 32, 64), fmin = new THREE.Vector3(Math.floor(p.at.x / cell) * cell - 32, Math.floor(p.at.y / cell) * cell - 8, Math.floor(p.at.z / cell) * cell - 32);
+    const look = await createLook(p.renderer, scene, camera, p.tier, { fieldMin: fmin, fieldMax: fmin.clone().add(size), fieldCell: cell, mirrorLayer: MIRROR, tweak: { lights: 2, clustered: false } });
+    look.kit.sinks.lamp = (l) => l;
     const me = new PlaceLook(look, p);
-    // the paving the mirror lies on: the height most of the place's level floor is at
-    const tops = new Map<number, number>();
-    for (const f of p.build.parts) if (f.shade === 'floor' && !f.rot && !f.ghost) { const k = Math.round((f.y + f.hy) * 20); tops.set(k, (tops.get(k) ?? 0) + f.hx * f.hz); }
-    me.groundY = tops.size ? [...tops].sort((a, b) => b[1] - a[1])[0][0] / 20 : p.at.y - 0.8;
+    me.groundY = groundY;
     me.heroAt.set(p.at.x, p.at.y, p.at.z);
     const q = new URLSearchParams(location.search).get('day');
     if (q !== null && q !== '') me.dayHeld = Math.min(1, Math.max(0, Number(q)));
+    p.done?.(0.15);
 
-    // ---- the place, whole ----
-    me.dress = dressPlace(look, p.build, { setPiece: (chunk, mark) => setPiece(look, chunk, mark) });
-    scene.add(me.dress.group);
-    // wet paving on every big level floor at the hero's own height: one mirror, one draw
+    // ---- every District, whole: its fixed parts a few meshes each, its kit modules one batch for all of them ----
+    const chunks: KitChunk[] = [];
+    for (const b of p.builds) {
+      const d = dressInto(look, b, { setPiece: (chunk, mark, parts) => setPiece(look, chunk, mark, parts) });
+      chunks.push(d.chunk);
+      me.group.add(d.chunk.buildStatics());
+      me.count.parts += d.count.parts; me.count.bays += d.count.bays; me.count.marks += d.count.marks; me.count.triangles += d.chunk.triangles;
+    }
+    const batch = new KitBatch(look.kit);
+    batch.set(chunks);
+    me.group.add(batch.group);
+    me.group.name = 'place';
+    // ---- the city past them ----
+    if (p.far) { const far = farCity(p.far.walls, p.far.marks, makeShellMaterial(look.ctx).material); me.group.add(far); me.count.far = far.geometry.index!.count / 3; }
+    scene.add(me.group);
+    // wet paving on every big level floor at that height: one mirror, one draw
     const pos: number[] = [], idx: number[] = [];
-    for (const f of p.build.parts) {
-      if (f.shade !== 'floor' || f.rot || f.ghost || f.hx < 1.5 || f.hz < 1.5 || Math.abs(f.y + f.hy - me.groundY) > 0.06) continue;
-      const b = pos.length / 3, y = me.groundY + 0.03;
+    for (const b of p.builds) for (const f of b.parts) {
+      if (f.shade !== 'floor' || f.rot || f.ghost || f.hx < 1.5 || f.hz < 1.5 || Math.abs(f.y + f.hy - groundY) > 0.06) continue;
+      const k = pos.length / 3, y = groundY + 0.03;
       pos.push(f.x - f.hx, y, f.z + f.hz, f.x + f.hx, y, f.z + f.hz, f.x + f.hx, y, f.z - f.hz, f.x - f.hx, y, f.z - f.hz);
-      idx.push(b, b + 1, b + 2, b, b + 2, b + 3);
+      idx.push(k, k + 1, k + 2, k, k + 2, k + 3);
     }
     if (pos.length) {
       const g = new THREE.BufferGeometry();
@@ -97,32 +148,62 @@ export class PlaceLook {
       ground.name = 'wet-ground';
       scene.add(ground);
     }
-    look.ground.target.position.y = me.groundY + 0.03;
+    look.ground.target.position.y = groundY + 0.03;
+    // what the mirror sees and what throws the far shadow: all of the place that is not small dressing
+    me.group.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (!m.isMesh) return;
+      // (the phone's mirror is rough and small: walls, floors and far blocks are in it, panes, boards and oddments are not)
+      const inst = m as THREE.InstancedMesh;
+      if (m.layers.mask === 1 && (!phone || !inst.isInstancedMesh || (m.material === look.materials.kit && inst.count >= 12))) m.layers.enable(MIRROR);
+      if (m.castShadow) { me.blocks.push(m); if (phone) m.castShadow = false; else m.layers.enable(SHADOW); }
+    });
+    me.count.draws = me.group.children.reduce((n, c) => n + Math.max(1, c.children.length), 0);
+    p.done?.(0.5);
 
-    // ---- the day: the page's sun and fill, driven by height; the far shadow drawn once from the place itself ----
+    // ---- the day: the page's sun and fill, by height; the far shadow drawn once, of the whole place ----
     scene.fog = null;
     scene.background = null;
+    camera.far = 1500;
+    camera.updateProjectionMatrix();
     p.view.sun.visible = p.view.fill.visible = true;
     p.view.sun.castShadow = true;
     const sh = p.view.sun.shadow;
     Object.assign(sh.camera, { left: -36, right: 36, top: 36, bottom: -36, near: 1, far: 330 });
     sh.camera.updateProjectionMatrix();
+    sh.camera.layers.set(SHADOW);
     sh.bias = -0.0003;
     sh.normalBias = 0.06;
     me.light(1);
-    me.dress.group.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh && !(m as any).isInstancedMesh && m.castShadow) me.blocks.push(m); });
-    look.day.hold(new THREE.Vector3(p.mid[0], p.mid[1], p.mid[2]), p.half + 30);
+    look.day.hold(mid, half + 24);
     look.day.far(p.renderer, p.at, me.blocks);
 
-    // ---- the Courier ----
-    me.body.group.traverse((o) => { const m: any = (o as THREE.Mesh).material; for (const x of Array.isArray(m) ? m : m ? [m] : []) if (x.isNodeMaterial && !x.receivedShadowNode) x.receivedShadowNode = look.day.received; });
-    p.view.setBody(me.body.group);
-    p.view.onPose = (m, feet, shown) => me.pose(m, feet, shown);
-    me.body.update(0, { pos: p.at, facing: 0, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move' });
+    // ---- the Courier, where the page has none of its own ----
+    if (me.body) {
+      me.hero = me.body.group;
+      me.body.group.traverse((o) => { o.layers.enable(MIRROR); o.layers.enable(SHADOW); const m: any = (o as THREE.Mesh).material; for (const x of Array.isArray(m) ? m : m ? [m] : []) if (x.isNodeMaterial && !x.receivedShadowNode) x.receivedShadowNode = look.day.received; });
+      p.view.setBody(me.body.group);
+      p.view.onPose = (m, feet) => me.pose(m, feet);
+      me.body.update(0, { pos: p.at, facing: 0, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move' });
+    }
 
-    await look.finish(new THREE.Vector3(p.at.x, p.at.y + 2.2, p.at.z));
+    // the sky and the roofs from above them: what a window or a puddle has to show
+    await look.finish(new THREE.Vector3(mid.x, groundY + 30, mid.z));
     me.light(1);
+    // one frame from over the paving with nothing left out: the mirror is drawn (it is not while the eye is under its
+    // plane, as at the foot of the Covered Road) and every mesh is in it, so their shaders are built now and not in play
+    const was = { pos: camera.position.clone(), quat: camera.quaternion.clone() }, culled: THREE.Object3D[] = [];
+    scene.traverse((o) => { if ((o as THREE.Mesh).isMesh && o.frustumCulled) { o.frustumCulled = false; culled.push(o); } });
+    for (const [dx, dz] of [[0, 30], [0, -30]]) {
+      camera.position.set(mid.x + dx, groundY + 14, mid.z + dz); camera.lookAt(mid.x, groundY, mid.z); camera.updateMatrixWorld(true);
+      look.frame(0);
+      await (p.renderer.backend as any).device?.queue?.onSubmittedWorkDone?.();
+    }
+    for (const o of culled) o.frustumCulled = true;
+    camera.position.copy(was.pos); camera.quaternion.copy(was.quat); camera.updateMatrixWorld(true);
     p.view.onRender = () => me.frame();
+    me.count.ms = performance.now() - t0;
+    p.done?.(1);
     (window as any).__placed = me;
     return me;
   }
@@ -133,16 +214,22 @@ export class PlaceLook {
     look.lamps.out = look.day.k.value > 0.985;
   }
 
-  private pose(m: Mover, feet: { x: number; y: number; z: number }, _shown: boolean): void {
+  private pose(m: Mover, feet: { x: number; y: number; z: number }): void {
     const now = performance.now(), dt = this.last ? Math.min((now - this.last) / 1000, 0.1) : 0;
     this.last = now;
-    this.heroAt.set(feet.x, feet.y + 0.8, feet.z);
-    this.body.update(dt, { pos: feet, facing: m.facing, vel: m.vel, grounded: m.grounded, mode: m.st, sprinting: m.sprinting, hookTarget: m.zip?.a ?? m.hook ?? null });
+    this.follow(feet);
+    this.body!.update(dt, { pos: feet, facing: m.facing, vel: m.vel, grounded: m.grounded, mode: m.st, sprinting: m.sprinting, hookTarget: m.zip?.a ?? m.hook ?? null });
   }
 
-  /** One frame, in place of the grey page's own. */
+  /** once a frame, with where the hero's feet are */
+  follow(feet: { x: number; y: number; z: number }): void { this.heroAt.set(feet.x, feet.y + 0.8, feet.z); }
+
+  /** One frame, in place of the page's own. */
   frame(): void {
     const now = performance.now(), info = this.page.renderer.info;
+    // (the game brings its own Courier after the look is made)
+    const body = (this.page.view as unknown as { body?: THREE.Object3D | null }).body;
+    if (body && body !== this.hero) { this.hero = body; body.traverse((o) => o.layers.enable(SHADOW)); }
     this.light(0.04);
     this.look.day.far(this.page.renderer, this.heroAt, this.blocks);
     info.autoReset = false;

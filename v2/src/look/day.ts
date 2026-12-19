@@ -9,6 +9,7 @@ import * as THREE from 'three/webgpu';
 import {
   abs, atan, cameraPosition, clamp, dot, exp, float, length, max, min, mix, normalWorldGeometry, positionWorld, pow, smoothstep, step,
   texture, uniform, vec2, vec3, vec4,
+  floor, fract,
 } from './tsl';
 
 type N = any;
@@ -127,6 +128,8 @@ export class Day {
   private reach = DAY.far;
   /** the far shadow's offsets and softness, in metres: they shrink with its reach */
   private farBias = uniform(new THREE.Vector3(0.9, 1.2, 2.2));
+  /** how many metres of the sun's ray the far shadow's depth runs over: the fewer, the finer its half floats */
+  private farRange = uniform(1599);
   private farSig = '';
   farMs = 0;
   farCount = 0;
@@ -155,11 +158,13 @@ export class Day {
   lamps(p: N): N { return mix(float(1), this.lampsLeft, this.at(p)); }
 
   /** TSL: 1 where the sun reaches `p` past the far city, 0 in a tower's shadow */
-  farAt(p: N, n: N): N {
+  farAt(p: N, n: N, fine = true): N {
     const c = this.farM.mul(vec4(p.add(n.mul(this.farBias.x)).add(this.sunDir.mul(this.farBias.y)), 1));
-    const s = texture(this.farRT.texture, c.xy).r;
-    const range = 1600 - 1;
-    const lit = clamp(s.sub(c.z).mul(float(range).div(this.farBias.z)).add(1), 0, 1);
+    const one = (uv: N): N => clamp(texture(this.farRT.texture, uv).level(0).r.sub(c.z).mul(this.farRange.div(this.farBias.z)).add(1), 0, 1);
+    // four texels, each compared and then blended: an edge is a slope a texel wide and not a staircase
+    const size = this.farRT.width, st = c.xy.mul(size).sub(0.5), at = floor(st), f = fract(st);
+    const tap = (i: number, j: number): N => one(at.add(vec2(i + 0.5, j + 0.5)).div(size));
+    const lit = fine ? mix(mix(tap(0, 0), tap(1, 0), f.x), mix(tap(0, 1), tap(1, 1), f.x), f.y) : one(c.xy);
     const inside = step(0.002, c.x).mul(step(c.x, 0.998)).mul(step(0.002, c.y)).mul(step(c.y, 0.998));
     return mix(float(1), lit, inside.mul(this.farOn));
   }
@@ -172,13 +177,13 @@ export class Day {
     const face = clamp(float(0.5).sub(n.y.mul(0.6)), 0, 1);
     const fall = exp(max(p.y.sub(this.ground), 0).div(-12)).mul(0.82).add(0.18);
     const before = vec3(p.x.add(n.x.mul(4)), this.ground.add(0.4), p.z.add(n.z.mul(4)));
-    const sun = this.farAt(before, vec3(0, 1, 0)).mul(0.8).add(0.2);
+    const sun = this.farAt(before, vec3(0, 1, 0), false).mul(0.8).add(0.2);
     return vec3(DAY.ground[0], DAY.ground[1], DAY.ground[2]).mul(DAY.groundPower).mul(face).mul(fall).mul(sun).mul(this.at(p));
   }
   /** TSL: the sun through something thin (cloth, a leaf, paper) seen from its shaded side */
   throughAt(p: N, n: N): N {
     const back = max(dot(n.negate(), this.sunDir), 0);
-    return this.sunColor.mul((DAY.sunPower / Math.PI) * 0.6).mul(back).mul(this.farAt(p, n.negate())).mul(this.at(p));
+    return this.sunColor.mul((DAY.sunPower / Math.PI) * 0.6).mul(back).mul(this.farAt(p, n.negate(), false)).mul(this.at(p));
   }
 
   /** for a material's receivedShadowNode: the real shadow times the far one */
@@ -238,7 +243,10 @@ export class Day {
   /** Mark a mesh as one that throws the far shadow (a city block; not dressing). */
   private twin(src: THREE.Mesh): void {
     if (this.twins.has(src)) return;
-    const m = new THREE.Mesh(src.geometry, this.farMat);
+    // (an instanced mesh's twin shares its places too)
+    const inst = src as THREE.InstancedMesh;
+    const m = inst.isInstancedMesh ? new THREE.InstancedMesh(src.geometry, this.farMat, inst.count) : new THREE.Mesh(src.geometry, this.farMat);
+    if (inst.isInstancedMesh) (m as THREE.InstancedMesh).instanceMatrix = inst.instanceMatrix;
     m.matrixAutoUpdate = false;
     m.matrix.copy(src.matrixWorld);
     m.layers.set(FAR_LAYER);
@@ -268,9 +276,13 @@ export class Day {
     cam.position.set(cx + s.x * 800, cy + s.y * 800, cz + s.z * 800);
     cam.lookAt(cx, cy, cz);
     cam.updateMatrixWorld(true);
-    const near = cam.near, far = cam.far, half = this.reach;
+    const half = this.reach;
     cam.left = -half; cam.right = half; cam.top = half; cam.bottom = -half;
+    // a held place is a known size: the depth runs over it alone
+    if (this.held) { cam.near = 800 - half - 90; cam.far = 800 + half + 90; }
+    this.farRange.value = cam.far - cam.near;
     cam.updateProjectionMatrix();
+    const near = cam.near, far = cam.far;
     (this.farM.value as THREE.Matrix4).set(
       0.5 / half, 0, 0, 0.5,
       0, -0.5 / half, 0, 0.5,
@@ -343,7 +355,7 @@ export function applyLight(r: LightRig, y: number, ground: number, ease: number,
   if (rain) rain.visible = k < 0.5;
   if (splashes) splashes.visible = k < 0.5;
   if (r.post) {
-    r.post.exposure.value = lerp(r.phone ? 1.18 : 1.06, 0.82);
+    r.post.exposure.value = lerp(r.phone ? 1.18 : 1.06, 0.74);
     r.post.bloomNode.threshold.value = lerp(1.1, 1.9);
     r.post.vignette.value = lerp(0.32, 0.14);
   }
