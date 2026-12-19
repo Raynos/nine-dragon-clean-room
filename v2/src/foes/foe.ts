@@ -62,6 +62,8 @@ export class Foe {
   /** for the tests: seconds it has wanted to walk and gone nowhere, and times it had to be put back */
   stuck = 0;
   rescued = 0;
+  /** for the tests: times it was thrown or dropped onto a spot no way leads to, and hopped back by itself */
+  hops = 0;
   /** a foe of a call, not of the den's own */
   friend = false;
   readonly cap: Capsule;
@@ -689,6 +691,7 @@ export class Foe {
       if (!back) return this.die('lost');
       Object.assign(this.vel, this.lob(back, 0.4));
       this.grounded = false;
+      this.hops++;
     }
   }
 
