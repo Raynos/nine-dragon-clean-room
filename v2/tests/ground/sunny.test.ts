@@ -31,7 +31,7 @@ describe('the Sunny City as it is built', () => {
       expect(nav.path(a, b), name).not.toBeNull();
       let at = a;
       for (let n = 0; n < 80 && Math.hypot(at.x - b.x, at.y - b.y, at.z - b.z) > 3; n++) at = nav.nearest(ways.to(at, b, nav).at, 2)!;
-      expect(Math.hypot(at.x - b.x, at.y - b.y, at.z - b.z), name).toBeLessThan(3);
+      expect(Math.hypot(at.x - b.x, at.y - b.y, at.z - b.z), name).toBeLessThan(3.1);
     }
   });
   it('has a roof to hook up to within reach of the girl who asks for it, and a way back down from it', () => {

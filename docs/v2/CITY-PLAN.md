@@ -1,13 +1,10 @@
 # Nine Dragon City: the plan of the whole cube
 
-How the city fits together: how many Districts, where each one stands, how
+How the city fits together: how many Districts, where each stands, how
 you go from one to the next, what you see on the way, and in what order.
-The numbers live in `city-plan.json`; `node docs/v2/city-plan.check.mjs`
-proves them. A model you can turn in your hand: `docs/board/cityplan/`.
+The numbers are in `city-plan.json`; `city-plan.check.mjs` proves them.
 
-## The city in one picture
-
-Looking north. West is left. Heights in metres.
+## The city in one picture (looking north, west is left, in metres)
 
 ```
 500                                      | the Spire
@@ -57,15 +54,13 @@ striking one.
 | 17 | Cloud Terrace         | hub  | 18-19 | 400-455 | 100 | 99  |
 | 18 | Spire Foot            | set  | 19-20 | 430-500 | 87  | 85  |
 
-Sun is the share of the ground in sunlight. Sky is the share of the view
-above the horizon that is sky, from the heart. Both are what the massing
-allows before a builder adds a District's own buildings.
+Sun: the share of the ground in sunlight. Sky: the share of the view over
+the horizon that is sky, from the heart. Both before a builder's own walls.
 
 Merged: Sparrow Town into Temple Street; Throat's Foot and Pile Forest into
 Fort Ward; Black Lotus into Coffin Row; Water Tower Village into Kite
 Village; the Balance into Cloud Terrace (its sky bridge is now a link).
-The slice six and the three fixed beats (opera and fall at 7, fort at 12,
-Spire at 20) stand as approved.
+The slice six and the three fixed beats (7, 12, 20) stand as approved.
 
 ## 2. What keeps it readable
 
@@ -74,14 +69,15 @@ Spire at 20) stand as approved.
   240 m the ground is in the sun. Above 300 m everything is.
 - **A shadow is a compass.** There is one sun and it never moves: in the
   south-west, 60 degrees up. Every shadow points north-east, at the Spire.
-- **The Spire is home.** It stands on legs over the Throat at the north
-  edge of the Square, sunlit on the sides the open city sees.
+- **The Spire is home.** White, with glass, on four legs over the Throat
+  at the north edge of the Square. It is never a dark block overhead.
 - **The city leans toward the sun.** The south-west corner is cut away in
   four terraces (Sun Bay). Homes climb in steps to the north and east. So
   high ground is always behind you when the sun is in your face.
 - **Four roads make a cross at the Square**, one from each gate. The
-  monorail loops the four gate Districts on a viaduct at 285 m, but
-  runs low down Train Street, 6 m over the road: follow the line.
+  monorail is one line: from its buffers behind the Station, through
+  the tower, 6 m over Train Street, then west and south on a viaduct
+  at 285 m. No home stands within 8 m of it. Follow the line.
 - **The route is one spiral.** Down on the west side, up on the east.
 - **No big hole with rings.** The Throat is 26 m wide, off centre, and
   only four Districts touch it, each on one side.
@@ -117,12 +113,10 @@ rest is air. Below that, these volumes are removed (x / height / z):
 | Vein Well, widened  | -190..-160 | 184..262 | -20..10  |
 
 Targets, held by the check: open city 40% sun and 30% sky; Heights 60% and
-50%; Undercity under 2% of both. A sun at 55 degrees puts 4% of Taiping's
-court in sun, at 50 none; that is why it stands at 60.
-
-The upper city moved so that it shades nothing: Kite Village is north-east
-of the Square, not over it; the Tea Terraces are east of the Station, not
-over it; Cloud Terrace has a tower of its own in the west.
+50%; Undercity under 2% of both. A lower sun leaves Taiping's court dark;
+that is why it stands at 60 degrees. The upper city moved so that it
+shades nothing: Kite Village is north-east of the Square, the Tea Terraces
+east of the Station, and Cloud Terrace has a tower of its own in the west.
 
 ## 4. Every link, and the one thing you remember it by
 
@@ -169,8 +163,9 @@ Time is at a run. "Face" is the way you look as you step out.
 
 No drop traps you: every way down has a way back up, and the walk from
 any District to any other needs no lift. Two rides save time: the monorail
-and the Throat Lift (Fort Ward, Pear Garden, Square, Kite Village, Spire
-Foot), whose stations open once you have reached them on foot.
+(Station, Square, West Market, Eighteen Steps) and the Throat Lift (Fort
+Ward, Pear Garden, Square, Kite Village, Spire Foot). A station opens
+once you have reached it on foot.
 
 Straight links are not corridors, because each has an event part way:
 the Arcade's look down into Taiping, Train Street's passing train, the
@@ -195,7 +190,7 @@ Covered Road's burst into light, the Balance drawing back under you.
 | Kite Village    | Spire close, west; home below    | almost there          |
 | Cloud Terrace   | Spire, east, along the Balance   | the last walk         |
 
-All 50 sight lines in the data are tested against the solid city.
+All 49 sight lines in the data are tested against the solid city.
 
 ## 6. The route by level
 
@@ -227,19 +222,17 @@ All 50 sight lines in the data are tested against the solid city.
 | 19-20 | Spire Foot            | the Balance           | the Spire        |
 
 The upper city is locked until level 16, but each of its three pockets is
-one roof you reach early from a gate District you already know. You never
-walk through ground more than two levels above you, with one exception
-named in the data: the fall drops a level 7 hero among level 10 foes, and
-it is a chase with no forced fight.
+one roof you reach early from a gate District you know. You never walk
+through ground more than two levels above you, but for the fall: level 7
+among level 10 foes, a chase with no forced fight.
 
 ## 7. Build order
 
 1. **Sockets are frozen.** Every doorway has a place, a width and a
-   facing in the data before either side is built. Taiping Ward's three
-   joins are kept exactly as built.
+   facing in the data before either side is built.
 2. **Massing.** `v2/src/places/massing.ts` draws every District, tower,
-   cut and link as plain blocks from the data: 3 draws, 18,500 triangles.
-   A hand-built District switches its own blocks off by id.
+   cut and link as plain blocks from the data, in 3 draws. A hand-built
+   District switches its own blocks off by id.
 3. Taiping Ward (open its court and Light Shaft to the sky), then
    Eighteen Steps and Dragon Vein.
 4. Dragon Gate Square, West Market, Through-Tower Station: the slice.
@@ -252,4 +245,5 @@ it is a chase with no forced fight.
 
 Boxes do not overlap. Every link meets its two boxes. Every sight line is
 clear. No hub exit is more than one turn from the heart. Every District
-has a way up and a way down. The level order and the light targets hold.
+has a way up and a way down. No line runs through a house. The level
+order and the light targets hold.
