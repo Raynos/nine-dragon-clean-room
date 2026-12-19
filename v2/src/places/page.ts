@@ -1,0 +1,83 @@
+// `?place=taiping-ward`: one District by hand, on its own, to walk through (docs/v2/CITY-DESIGN.md).
+//   &shot=03-noodle-court   one of its fixed pictures: no hero control, nothing written on the screen
+//   &at=x,y,z               start there        &holds=1   show the hook's holds in a picture too
+import * as THREE from 'three/webgpu';
+import { SpringCamera } from '../actors/camera';
+import { Mover } from '../actors/mover';
+import { Input } from '../core/input';
+import { Physics } from '../core/physics';
+import { Place } from '../core/place';
+import { Rescue } from '../core/rescue';
+import { Rides } from '../core/rides';
+import { damp } from '../core/rng';
+import { livePanel } from '../dev/live';
+import { M } from '../metrics';
+import { FrameGovernor, TickClock } from '../render/frames';
+import type { Tier } from '../render/tier';
+import { View, type Lens } from '../render/view';
+import { touchControls } from '../ui/touch';
+import type { Build } from './build';
+import { courier, Grey } from './grey';
+import { night } from './light';
+import type { Shot } from './taiping-ward/cameras';
+
+const PLACES: Record<string, () => Promise<{ build: () => Build; spawn: { x: number; y: number; z: number }; shots: Record<string, Shot> }>> = {
+  'taiping-ward': async () => { const [l, c] = await Promise.all([import('./taiping-ward/layout'), import('./taiping-ward/cameras')]); return { build: l.buildTaiping, spawn: l.SPAWN, shots: c.SHOTS }; },
+};
+
+export async function bootPlace(tier: Tier, q: URLSearchParams): Promise<void> {
+  const id = q.get('place')!, load = PLACES[id], tag = document.getElementById('tag')!, canvas = document.getElementById('gl') as HTMLCanvasElement;
+  if (!load) throw new Error(`no place ${id}; there is ${Object.keys(PLACES).join(', ')}`);
+  const renderer = new THREE.WebGPURenderer({ canvas, antialias: false, forceWebGL: q.get('gl') === '1' });
+  const [phys, place0] = await Promise.all([Physics.create(), load(), renderer.init()]);
+  const built = place0.build(), from = q.get('at')?.split(',').map(Number), spawn = from?.length === 3 && from.every(Number.isFinite) ? { x: from[0], y: from[1], z: from[2] } : place0.spawn;
+  const geo = built.geo(spawn), place = new Place(phys, geo), rides = new Rides(phys, []);
+  let shot: Shot | undefined = place0.shots[q.get('shot') ?? ''];
+  const view = new View(renderer, tier, { ...geo, solids: [], anchors: shot && q.get('holds') !== '1' ? [] : geo.anchors }, rides);
+  const dark = shot?.dark ?? false, light = night(built.parts, dark ? (p) => (p.shade === 'glow' ? 0.7 : p.shade === 'warm' && Math.sin(p.x * 91 + p.y * 37 + p.z * 53) > 0.93 ? 0.6 : 0) : undefined);
+  const grey = new Grey(dark ? built.parts.map((p) => (p.shade === 'cold' || p.shade === 'sign' || p.shade === 'lamp' || (p.shade === 'warm' && Math.sin(p.x * 91 + p.y * 37 + p.z * 53) <= 0.93) ? { ...p, shade: 'dark' as const } : p)) : built.parts, light);
+  view.scene.add(grey.group);
+  const sky = new THREE.Color(0x0d131d);
+  view.scene.background = sky; view.scene.fog = new THREE.Fog(0x1b2533, 22, 130);
+  view.sun.intensity = 0.25; view.sun.castShadow = false; view.fill.intensity = 0.9; view.camera.far = 260;
+  const body = courier(grey);
+  view.setBody(body); view.onPose = (h, feet) => { body.position.set(feet.x, feet.y, feet.z); body.rotation.y = h.facing; };
+  const hero = new Mover(place, spawn), rescue = new Rescue(hero, () => spawn), cam = new SpringCamera(phys), input = new Input(canvas);
+  cam.yaw = Math.PI / 2; hero.facing = -Math.PI / 2;
+  const drawTouch = touchControls(input, !shot && (matchMedia('(pointer: coarse)').matches || q.get('touch') === '1'));
+  const resize = (): void => view.resize(innerWidth, innerHeight, Math.min(devicePixelRatio, tier.maxDpr));
+  addEventListener('resize', resize); resize();
+  const draws = (): string => { const r = renderer.info.render; return `${r.drawCalls} draws, ${(r.triangles / 1000).toFixed(0)}k triangles`; };
+  const live = q.get('live') === '1' ? livePanel(tier.fps, () => `${tier.name} tier\n${draws()}\n${light.lamps} lamps in ${light.ms.toFixed(0)} ms`) : null;
+  const governor = new FrameGovernor(tier.fps), clock = new TickClock(), was = { ...hero.pos }, feet = { ...hero.pos }, looked = { x: 0, y: 0 };
+  let last = 0, time = 0, tagged = 0, frames = 0;
+  const fixed: Lens = { eye: { x: 0, y: 0, z: 0 }, look: { yaw: 0, pitch: 0 }, roll: 0, fov: 52, heroShown: true };
+  const pose = (s: Shot): void => {
+    Object.assign(feet, { x: s.hero[0], y: s.hero[1], z: s.hero[2] }); hero.facing = Math.PI - (s.heading * Math.PI) / 180;
+    const [dx, dy, dz] = s.look.map((v, k) => v - s.eye[k]);
+    Object.assign(fixed.eye, { x: s.eye[0], y: s.eye[1], z: s.eye[2] }); fixed.look.yaw = Math.atan2(-dx, -dz); fixed.look.pitch = Math.atan2(dy, Math.hypot(dx, dz)); fixed.fov = s.fov ?? 52;
+  };
+  if (shot) { tag.style.display = 'none'; pose(shot); }
+  const tick = (): void => {
+    time += M.tick; input.update(time); Object.assign(was, hero.pos);
+    hero.tick(input, cam);
+    if (rescue.tick()) Object.assign(was, hero.pos);
+    phys.step();
+    if (input.consume('reload')) { hero.teleport(spawn, -Math.PI / 2); rescue.placed(); Object.assign(was, hero.pos); }
+  };
+  renderer.setAnimationLoop((now: number) => {
+    if (!governor.due(now)) return;
+    const dt = last ? Math.min((now - last) / 1000, 0.1) : 0;
+    last = now; frames++;
+    if (shot) { grey.see(fixed.eye); view.draw(hero, feet, fixed, 1); (window as any).__place.frames = frames; return; }
+    input.consumeLook(looked); cam.turn(looked.x, looked.y);
+    for (let n = clock.advance(dt); n > 0; n--) tick();
+    const k = clock.between;
+    for (const a of ['x', 'y', 'z'] as const) feet[a] = was[a] + (hero.pos[a] - was[a]) * k;
+    cam.speedFov = damp(cam.speedFov, Math.max(0, (hero.speed - M.sprintSpeed) / (M.topSpeed - M.sprintSpeed)) * 12, 5, dt);
+    cam.update(dt, feet, innerWidth / innerHeight, { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) });
+    grey.see(cam.eye); view.draw(hero, feet, cam, k); drawTouch(hero.hook !== null); live?.(now);
+    if (now - tagged > 250) { tagged = now; tag.textContent = `Taiping Ward, height ${hero.pos.y.toFixed(0)} m at ${hero.pos.x.toFixed(0)}, ${hero.pos.z.toFixed(0)}\n${hero.st}, ${hero.speed.toFixed(1)} m/s${document.body.classList.contains('touch') ? '' : '\nclick to look; WASD run, Space jump (hold to glide), Shift dodge, Q hook, R start'}`; }
+  });
+  (window as any).__place = { hero, cam, place, view, grey, light, renderer, input, shots: place0.shots, frames: 0, fixed, draws, pose: (s: Shot | string) => { shot = typeof s === 'string' ? place0.shots[s] : s; tag.style.display = 'none'; pose(shot); } };
+}
