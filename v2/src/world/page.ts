@@ -207,7 +207,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
     const turned = turn.was + (turn.now - turn.was) * k;
     cam.yaw += turned - turn.shown;
     turn.shown = turned;
-    cam.riding = rides.carrying !== null;
+    cam.riding = rides.carrying !== null; cam.along = rides.carrying?.heading ?? null;
     const rush = Math.max(0, (hero.speed - M.sprintSpeed) / (M.topSpeed - M.sprintSpeed));
     cam.speedFov = damp(cam.speedFov, rush * 12, 5, dt);
     play?.frame(dt, feet, innerWidth / innerHeight);

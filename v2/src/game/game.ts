@@ -229,9 +229,14 @@ export class Game {
   private train(): void {
     const g = this.log.tracked()?.step.goal, to = g?.do === 'ride' && !this.riding ? this.target() : null;
     this.trainIn = null;
-    if (g?.do !== 'ride' || !to || to.left > 45) return;
+    // aboard, the driver does not wait for anybody else
+    if (g?.do === 'ride' && this.rides.carrying?.spec.id === g.line && this.atStop) this.rides.carrying.dwell({ most: 2.5 });
+    if (g?.do !== 'ride' || !to) return;
     const r = this.rides.get(g.line), name = this.stationFor(g).name, i = r.spec.stops.findIndex((s) => s.id === name);
     if (i < 0) return;
+    // ... and for who is on the way to it, he does
+    if (r.at === i && to.left < 120) r.dwell({ least: 3 });
+    if (to.left > 45) return;
     for (let before = 220; r.eta(i) > 18 && before < 420; before += 50) if (r.bring(i, before, this.hero.pos)) break;
     if (to.left < 14) this.trainIn = r.eta(i);
   }

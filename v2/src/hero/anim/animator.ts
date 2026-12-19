@@ -289,6 +289,17 @@ export class Animator {
     }
   }
 
+  /** What they stand on has moved, from one pose (its middle, its turn) to another: their feet go along with it. */
+  carried(from: { x: number; y: number; z: number; yaw: number }, to: { x: number; y: number; z: number; yaw: number }) {
+    const a = wrap(to.yaw - from.yaw), s = Math.sin(a), c = Math.cos(a);
+    const x = (px: number, pz: number) => to.x + c * (px - from.x) + s * (pz - from.z), z = (px: number, pz: number) => to.z - s * (px - from.x) + c * (pz - from.z);
+    for (const sd of SIDES) {
+      const f = this.feet[sd];
+      [f.x, f.z] = [x(f.x, f.z), z(f.x, f.z)]; [f.fx, f.fz] = [x(f.fx, f.fz), z(f.fx, f.fz)]; [f.tx, f.tz] = [x(f.tx, f.tz), z(f.tx, f.tz)]; [f.ox, f.oz] = [c * f.ox + s * f.oz, c * f.oz - s * f.ox];
+      f.y += to.y - from.y; f.fy += to.y - from.y; f.ty += to.y - from.y; f.yaw += a; f.fyaw += a;
+    }
+  }
+
   private stepFeet(dt: number, st: HeroState, g: ReturnType<typeof gait>, moving: boolean, gnd: (x: number, z: number) => number) {
     const sinF = Math.sin(st.facing), cosF = Math.cos(st.facing), s = this.s;
     const vx = st.vel.x, vz = st.vel.z, speed = this.speed;

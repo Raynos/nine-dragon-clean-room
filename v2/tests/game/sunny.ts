@@ -40,7 +40,7 @@ export class Sunny {
     cam.yaw = bot.look.yaw; cam.pitch = bot.look.pitch;
     if (this.n++ % 2) return false;
     const dt = 2 * M.tick, fighting = game.fight.fighting;
-    cam.yaw += game.turned; cam.riding = this.rides.carrying !== null;
+    cam.yaw += game.turned; cam.riding = this.rides.carrying !== null; cam.along = this.rides.carrying?.heading ?? null;
     this.framing.update(dt, hero.pos, this.aspect);
     cam.update(dt, hero.pos, this.aspect, fighting ? undefined : { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) });
     return true;

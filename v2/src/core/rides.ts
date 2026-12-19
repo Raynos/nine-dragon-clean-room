@@ -168,6 +168,17 @@ export class Ride {
     this.unasked = false;
     return true;
   }
+  /** standing at a stop, a train goes on no sooner, or no later, than this many seconds from now */
+  dwell(o: { least?: number; most?: number }): void {
+    if (o.least !== undefined) this.wait = Math.min(this.wait, M.railDwell - o.least);
+    if (o.most !== undefined) this.wait = Math.max(this.wait, M.railDwell - o.most);
+  }
+  /** which way (as a camera's yaw) it carries its rider, once it is well on its way */
+  get heading(): number | null {
+    if (this.aboard === null || this.to === null || this.v < 2 || this.spec.kind !== 'rail') return null;
+    const { yaw } = this.cars[this.aboard].pose;
+    return this.track.loop || this.stopS[this.to] > this.s ? yaw + Math.PI : yaw;
+  }
   /** seconds until a train opens its doors at stop `i`, about; 0 when it stands there */
   eta(i: number): number {
     if (this.at === i) return 0;
