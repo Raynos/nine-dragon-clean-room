@@ -30,11 +30,20 @@ export interface Outfit {
   /** A round flat-topped cap. */
   cap?: { col: RGB; band: RGB; /** a peak over the eyes, and a badge (trades.ts) */ peak?: RGB } | null;
   /** In the right hand for good, part of the body's own mesh; or 'fists': nothing, and the hands are carried as fists. */
-  held?: 'chopper' | 'longgun' | 'kettle' | 'paddle' | 'fists' | null;
+  held?: 'chopper' | 'longgun' | 'kettle' | 'paddle' | 'fists' | 'vibro' | 'smg' | null;
   /** A band of cloth tied round the head, its ends hanging behind. */
   band?: RGB | null;
   /** The right arm is a machine's, shoulder to fingertips, in this metal; with plates and rings in the second. */
   chrome?: { col: RGB; plate: RGB } | null;
+  // ---- the Neon Visors' own (visors.ts)
+  /** A band of light across the eyes, round to the ears, on a dark strap. */
+  visor?: { glow: RGB; frame: RGB } | null;
+  /** A hard shell over the skull, down over the ears and the nape, a line of light over its crown. */
+  helmet?: { col: RGB; glow: RGB } | null;
+  /** A padded vest over the coat, belt to armpit, in ribs; a line of light round its foot. */
+  vest?: { col: RGB; rib: RGB; glow: RGB } | null;
+  /** Rings of light round both upper arms and both thighs. */
+  neon?: RGB | null;
   // ---- a trade's own (trades.ts)
   /** An apron over the coat's front, bib and skirt, with an edge in another colour. */
   apron?: { col: RGB; edge: RGB } | null;
