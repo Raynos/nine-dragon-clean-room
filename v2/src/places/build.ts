@@ -142,6 +142,13 @@ export class Build {
   /** Take away what shuts the ways to these Districts (marks of kind 'closed', their id the District's): they are built now. */
   openTo(ids: Iterable<string>): void { const open = new Set(ids); for (let i = this.parts.length - 1; i >= 0; i--) { const m = this.parts[i].mark; if (m !== undefined && this.marks[m].kind === 'closed' && open.has(this.marks[m].id ?? '')) this.parts.splice(i, 1); } }
 
+  /** A shop's canopy you can stand on, half way down from a roof's lip: roof to canopy to street, no fall over 4 m.
+   *  `at`: the roof's edge over it; `way`: from the street into the roof, as for lip(); `y`: its top. */
+  hop(at: P3, way: readonly [x: number, z: number], y: number, shade: Shade = 'red'): void {
+    const p = (d: number, v: number): P3 => [at[0] - way[0] * d, v, at[2] - way[1] * d], k = way[0] ? [0, 1] : [1, 0];
+    this.beam(shade, p(0.3, y - 0.07), p(2.1, y - 0.07), 3, 0.14); for (const u of [-1.4, 1.4]) { const a = p(0.35, y - 1.1), b = p(1.9, y - 0.14); this.beam('trim', [a[0] + k[0] * u, a[1], a[2] + k[1] * u], [b[0] + k[0] * u, b[1], b[2] + k[1] * u], 0.07, 0.07, { soft: true }); }
+  }
+
   // ---------------------------------------------------------------- things
   /** washing on a line between two points */
   washing(a: P3, b: P3, n: number, seed = 1): void {

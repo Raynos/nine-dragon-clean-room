@@ -56,10 +56,10 @@ function closed(b: Build, at: P3, to: P3, wide: number): void {
   fence(b, p(-wide, 0), p(wide, 0)); for (const v of [0.5, 1]) b.beam(v > 0.7 ? 'red' : 'cloth', p(-wide / 2, v), p(wide / 2, v), 0.1, 0.25, { soft: true });
   for (const u of [-wide / 2, -wide / 6, wide / 6, wide / 2]) { b.beam('wood', p(u, 0), p(u, 1.15), 0.1, 0.1, { soft: true }); const q = p(u, 1.3); b.drum('ember', q[0], [q[1] - 0.15, q[1] + 0.1], q[2], 0.1, { soft: true }); }
 }
-/** roofs to hook up to; each drops you back on the same floor */
+/** roofs to hook up to, and three canopies to come down by: b's roof runs on to c's, and d's to e's */
 function holds(b: Build): void {
   b.lip('kite-roof', [STEPS[0][0], STEPS[0][2], -47.2], [1, 0], 2.2);
-  for (const [id, x] of [['a', 12], ['b', 46], ['c', 58], ['d', 84], ['e', 96]] as const) b.lip(`south-roof-${id}`, [x, ROOFS.y, Z1], [0, 1], 1.8); }
+  for (const [id, x] of [['a', 12], ['b', 46], ['c', 58], ['d', 84], ['e', 96]] as const) { b.lip(`south-roof-${id}`, [x, ROOFS.y, Z1], [0, 1], 1.8); if ('abe'.includes(id)) b.hop([x, ROOFS.y, Z1], [0, 1], F + 3.6); } }
 
 // ---------------------------------------------------------------- the Covered Road: one straight street, 16 m, shops both sides
 function road(b: Build): void {

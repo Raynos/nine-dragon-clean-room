@@ -15,5 +15,7 @@ export const SHOTS: Record<string, Shot> = {
   '11-from-the-platform': { hero: [-149.6, 274, 46], heading: 225, eye: [-146.8, 276.4, 43.2], look: [-166, 267.4, 63], fov: 72 },
   '12-quiet-end': { hero: [-151.6, 274, 53.6], heading: 250, eye: [-147, 276.2, 51.6], look: [-178, 264, 62], fov: 74 },
   '13-home': { hero: [-149, 274, 53.6], heading: 70, eye: [-153, 276.2, 54.6], look: [-60, 277, 24], fov: 64 },
+  '15-vein-gate': { hero: [-199.6, 262, 35], heading: 308, eye: [-196, 264, 37.6], look: [-203, 263.4, 29], fov: 62 },
+  '16-way-down': { hero: [-207, 262, 75], heading: 180, eye: [-210.5, 264.4, 69], look: [-205.4, 266, 84], fov: 62 },
   '14-all-of-it': { hero: [-170, 262, 66], heading: 0, eye: [-120, 322, 122], look: [-194, 260, 36], fov: 58 },
 };

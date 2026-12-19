@@ -29,6 +29,8 @@ const ROUND = RAMP.turns * 2 * Math.PI, LONG = ROUND * RAMP.r + (RAMP.to - RAMP.
 /** the ramp at an angle (radians from its start), `r` metres from its middle */
 export const rampAt = (a: number, r: number = RAMP.r): P3 => [RAMP.x - Math.sin(a) * r, F + ((T - F) * a * RAMP.r) / LONG, RAMP.z + Math.cos(a) * r];
 export const ROUNDS = ROUND;
+/** the shut door to the last turns of the ramp, down to Dragon Vein: in the wall under it, on the open middle's side */
+export const VEIN_GATE = { a: 2.356, at: [RAMP.x - Math.sin(2.356) * 13, F, RAMP.z + Math.cos(2.356) * 13] as P3 } as const;
 /** Goldfish Steps: two flights and a landing, up to the north */
 export const STEPS = { x: [-162, -152], foot: 56, landing: [44, 38], mid: 268, top: 26 } as const;
 /** the terrace: the head of both ways up; the platform's strip; the quiet end of it, out over the street */
@@ -45,10 +47,10 @@ export const SOUTH = { z: 84, roof: 269, rows: [[-218, -201], [-192, -170], [-17
 
 /** stalls at the ramp's foot, their fronts to the street; cooks along the south row, theirs to the tables between */
 export const STALLS: readonly number[] = [-186.5, -192.5, -198.5, -204.5, -210.5];
-export const COOKS: readonly number[] = [-176, -186.5, -206, -213];
+export const COOKS: readonly number[] = [-176, -186.5, -202.4, -213];
 export const TABLES: readonly (readonly [x: number, z: number])[] = [[-181, 74.6], [-186, 73.6], [-191, 75], [-196.5, 74], [-202, 75], [-207, 74], [-190.5, 33], [-199, 36], [-194, 45], [-224, 15.4], [-168, 75.6]];
 /** trees in round seats; pedlars' carts and how they are turned; small booths, `s` the way their front looks along z */
-export const GROVES: readonly (readonly [x: number, z: number])[] = [[-177.5, 77.5], [-216, 79], [-154.5, 70.8], [-188, 44], [-201, 30], [-168.4, 24], [-210.2, 6.6], [-222.4, 33], [-222.4, 53]];
+export const GROVES: readonly (readonly [x: number, z: number])[] = [[-177.5, 77.5], [-216, 79], [-154.5, 70.8], [-188, 44], [-203, 42.4], [-168.4, 24], [-210.2, 6.6], [-222.4, 33], [-222.4, 53]];
 export const CARTS: readonly (readonly [x: number, z: number, turn: number])[] = [[-149.6, 77.6, 1.5], [-168.4, 37.4, 1.3], [-228.6, 9.6, 0.2], [-223, 43.4, 1.5], [-218.4, 64.4, 0.5], [-182, 12.8, 0], [-206.6, 78.4, 0.2], [-222, 62.6, 0.3]];
 export const BOOTHS: readonly (readonly [x: number, z: number, s: 1 | -1, cloth: 'red' | 'ochre' | 'mint'])[] = [[-162.6, 81.6, -1, 'ochre'], [-156.6, 81.6, -1, 'red'], [-150.6, 81.6, -1, 'mint'], [-160, 74.4, 1, 'mint']];
 /** the goldfish pond on the terrace */
@@ -90,7 +92,7 @@ const life: LifeSpot[] = [
   ...COOKS.slice(1).flatMap((x, i): LifeSpot[] => [{ id: id(`cook-${i}`), at: [x, F, 82.8], facing: N, doing: 'cook', group: `cook-${i}`, always: true, dry: true }, { id: id(`cook-buy-${i}a`), at: [x - 0.7, F, 80.8], facing: S, doing: 'buy', group: `cook-${i}` }, { id: id(`cook-buy-${i}b`), at: [x + 0.8, F, 80.7], facing: S, doing: 'buy', group: `cook-${i}` }]),
   ...TABLES.flatMap(([x, z], t) => ring(4, x, z, 0.85).slice(0, [4, 3, 4, 2][t % 4]).map((p, i): LifeSpot => ({ id: id(`table-${t}${'abcd'[i]}`), at: [p.x, F, p.z], facing: p.in, doing: 'sit', on: 'bench', seat: 0.5, group: `table-${t}` }))),
   ...BOOTHS.flatMap(([x, z, s], i): LifeSpot[] => [{ id: id(`booth-sell-${i}`), at: [x, F, z - s * 0.8], facing: s > 0 ? S : N, doing: 'sell', group: `booth-${i}`, always: true, dry: true }, { id: id(`booth-buy-${i}`), at: [x - 0.5, F, z + s * 1.25], facing: s > 0 ? N : S, doing: 'buy', group: `booth-${i}` }]),
-  ...GROVES.flatMap(([x, z], g): LifeSpot[] => [-0.5, 0.5].slice(0, g % 3 === 1 ? 1 : 2).map((v, i) => { const t = [N, E, W, E, W, W, S, E, E][g], sx = Math.sin(t), cz = Math.cos(t); return { id: id(`grove-${g}${'ab'[i]}`), at: [x + sx * 1.55 + cz * v, F, z + cz * 1.55 - sx * v], facing: t, doing: 'sit', on: 'bench', group: `grove-${g}` }; })),
+  ...GROVES.flatMap(([x, z], g): LifeSpot[] => [-0.5, 0.5].slice(0, g % 3 === 1 ? 1 : 2).map((v, i) => { const t = [N, E, W, E, E, W, S, E, E][g], sx = Math.sin(t), cz = Math.cos(t); return { id: id(`grove-${g}${'ab'[i]}`), at: [x + sx * 1.55 + cz * v, F, z + cz * 1.55 - sx * v], facing: t, doing: 'sit', on: 'bench', group: `grove-${g}` }; })),
   ...CARTS.map(([x, z, t], i): LifeSpot => ({ id: id(`cart-${i}`), at: [x + Math.sin(t) * 1.3, F, z + Math.cos(t) * 1.3], facing: t + Math.PI, doing: 'sell', group: `cart-${i}`, always: true, ...(i % 2 ? { who: 'granny' as const } : {}) })),
   // round Yee's lanterns, off the street's middle
   { id: id('lantern-1'), at: [-172.4, F, 68.4], facing: S, doing: 'buy', group: 'yee' }, { id: id('lantern-2'), at: [-175, F, 63], facing: E, doing: 'talk', group: 'loft' }, { id: id('lantern-3'), at: [-173.9, F, 63], facing: W, doing: 'talk', group: 'loft', who: 'child' },

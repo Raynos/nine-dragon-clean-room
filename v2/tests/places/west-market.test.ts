@@ -6,6 +6,7 @@ import { FlatNav } from '../../src/ground/flat-nav';
 import { SUNNY } from '../../src/ground/sunny';
 import type { P3 } from '../../src/places/build';
 import { BLIND, say, sight, type Stretch } from '../ground/sight';
+import { noWayDown, runAtWalls, runThrough } from './body';
 import { place } from '../../src/places/west-market/layout';
 import { LIFE, rampAt, ROUNDS, spots } from '../../src/places/west-market/plan';
 
@@ -46,4 +47,12 @@ describe('West Market', () => {
     const bad = pts.slice(1).map((p, i) => [i, way(pts[i], p), Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1], p[2] - pts[i][2])] as const).filter(([, l, d]) => l > d * 1.6 + 1);
     expect(bad).toEqual([]);
   });
+});
+
+describe('West Market, under the hero', () => {
+  it('is run from place to place with no stop over half a second, and the camera stays out of the walls', async () => {
+    expect(await runThrough(city, nav, ['heart', 'station', 'quiet-height', 'old-well', 'rent-street', 'dumplings', 'scrapyard', 'workshops', 'old-works', 'smith', 'heart'].map((n) => spots[`west-market:${n}`]))).toEqual([]);
+  }, 120_000);
+  it('holds whoever runs at its walls and rails: nobody falls off, nobody is shut in', async () => { expect(await runAtWalls(city, nav, place, spots['west-market:heart'])).toEqual([]); }, 120_000);
+  it('lets whoever hooks up to a roof down again', () => { expect(noWayDown(nav, place, spots['west-market:heart'])).toEqual([]); });
 });

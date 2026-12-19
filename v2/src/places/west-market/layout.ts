@@ -11,7 +11,7 @@
 import { Build, type Face, type P3, type Shade, type Span } from '../build';
 import { EDGE, LINE, STOPS } from '../line';
 import type { PlaceDef } from '../types';
-import { ARCADE, ARCADE_LONG, BAYS, BOOTHS, BOX, CARTS, COOKS, down, F, GROVES, HEART, LIFE, perches, POND, RAMP, rampAt, ROUNDS, SHED, SHOPS, SIGN, SOUTH, spots, STALLS, STEPS, T, TABLES, TAILORS, TERRACE, WELL, YARD, YEE } from './plan';
+import { ARCADE, ARCADE_LONG, BAYS, BOOTHS, BOX, CARTS, COOKS, down, F, GROVES, HEART, LIFE, perches, POND, RAMP, rampAt, ROUNDS, SHED, SHOPS, SIGN, SOUTH, spots, STALLS, STEPS, T, TABLES, TAILORS, TERRACE, VEIN_GATE, WELL, YARD, YEE } from './plan';
 
 const X = (at: number, out: 1 | -1): Face => ({ along: 'x', at, out }), Z = (at: number, out: 1 | -1): Face => ({ along: 'z', at, out });
 const { x: [X0, X1], z: [Z0, Z1] } = BOX, TRACK = STOPS['west-market'].at[0];
@@ -19,7 +19,7 @@ const { x: [X0, X1], z: [Z0, Z1] } = BOX, TRACK = STOPS['west-market'].at[0];
 /** `train`: one drawn at the platform, for a picture; `people`: grey figures on the places of plan.ts LIFE. The game has real ones */
 export function buildMarket(o: { train?: boolean; people?: boolean } = {}): Build {
   const b = new Build();
-  holds(b); arcade(b); gate(b); floor(b); ramp(b); middle(b); steps(b); terrace(b); line(b, !!o.train); well(b); north(b); west(b); south(b); yee(b); street(b); fill(b);
+  holds(b); arcade(b); gate(b); floor(b); ramp(b); middle(b); veinGate(b); steps(b); terrace(b); line(b, !!o.train); well(b); north(b); west(b); south(b); yee(b); street(b); fill(b);
   if (o.people) for (const s of LIFE.spots) b.folk(s.at[0], s.at[1], s.at[2], s.doing === 'sit');
   return b;
 }
@@ -54,12 +54,12 @@ function stall(b: Build, x: number, y: number, z: number, s: 1 | -1, cloth: Shad
 }
 /** a concrete column of the car park, its foot painted red and white */
 const column = (b: Build, x: number, z: number, y: number, r = 0.4): void => { b.box('slab', [x - r, x + r], [F, y], [z - r, z + r]); b.box('red', [x - r - 0.02, x + r + 0.02], [F, F + 1.3], [z - r - 0.02, z + r + 0.02], { soft: true }); b.box('pale', [x - r - 0.02, x + r + 0.02], [F + 1.3, F + 1.9], [z - r - 0.02, z + r + 0.02], { soft: true }); };
-function tree(b: Build, x: number, z: number, s = 1, y: number = F): void { b.drum('slab', x, [y, y + 0.46], z, 1.46); b.drum('trim', x, [y + 0.46, y + 0.84], z, 1.2); b.drum('plant', x, [y + 0.84, y + 0.96], z, 1.05, { soft: true }); b.drum('wood', x, [y + 0.4, y + 3 * s], z, 0.18); b.box('plant', [x - 1.7 * s, x + 1.6 * s], [y + 2.6 * s, y + 4.1 * s], [z - 1.6 * s, z + 1.7 * s], { soft: true }); b.box('plant', [x - s, x + 1.1 * s], [y + 4 * s, y + 5 * s], [z - 1.1 * s, z + 0.9 * s], { soft: true }); }
+function tree(b: Build, x: number, z: number, s = 1, y: number = F): void { b.drum('slab', x, [y, y + 0.46], z, 1.46); b.drum('trim', x, [y + 0.46, y + 1.04], z, 1.2); b.drum('plant', x, [y + 1.04, y + 1.16], z, 1.05, { soft: true }); b.drum('wood', x, [y + 0.4, y + 3 * s], z, 0.18); b.box('plant', [x - 1.7 * s, x + 1.6 * s], [y + 2.6 * s, y + 4.1 * s], [z - 1.6 * s, z + 1.7 * s], { soft: true }); b.box('plant', [x - s, x + 1.1 * s], [y + 4 * s, y + 5 * s], [z - 1.1 * s, z + 0.9 * s], { soft: true }); }
 /** roofs to hook up to; each lets you down on the ring road again */
 function holds(b: Build): void {
-  for (const [id, x] of [['a', -209], ['b', -181], ['c', -158]] as const) b.lip(`market-south-${id}`, [x, SOUTH.roof, SOUTH.z], [0, 1], 1.8);
+  for (const [id, x] of [['a', -206.1], ['b', -184.1], ['c', -159]] as const) { b.lip(`market-south-${id}`, [x, SOUTH.roof, SOUTH.z], [0, 1], 1.8); b.hop([x, SOUTH.roof, SOUTH.z], [0, 1], F + 3.6); }
   for (const [id, z] of [['a', 31], ['b', 50]] as const) b.lip(`market-shops-${id}`, [SHOPS.x[1], SHOPS.roof, z], [-1, 0], 1.8);
-  b.lip('market-tailors', [-198, TAILORS.roof, TAILORS.z], [0, -1], 1.8);
+  b.lip('market-tailors', [-194.8, TAILORS.roof, TAILORS.z], [0, -1], 1.8); b.hop([-194.8, TAILORS.roof, TAILORS.z], [0, -1], F + 3.6);
   b.lip('market-terrace', [-162, T, 13], [1, 0], 2);
 }
 
@@ -102,7 +102,7 @@ function gate(b: Build): void {
 
 // ---------------------------------------------------------------- the floor: one level, whole but for the well
 function floor(b: Build): void {
-  b.plate('floor', [X0 - 1, X1 + 0.6], F, [Z0, Z1 + 1], 1.6, [[WELL.x, WELL.z]]); b.box('slab', [-240, X1 + 0.6], [F - 1.6, F - 0.05], [Z1 + 1, 95], { soft: true }); b.box('slab', [-240, X0 - 1], [F - 1.6, F - 0.05], [Z0, Z1 + 1], { soft: true });
+  b.plate('floor', [X0 - 1, X1 + 0.6], F, [Z0, Z1 + 1], 1.6, [[WELL.x, WELL.z]]); b.box('slab', [-240, X1 + 0.6], [F - 1.6, F - 0.05], [Z1 + 1, 95], { soft: true }); b.box('slab', [X1 + 0.6, -139], [F - 1.6, F - 0.05], [Z0, 95], { soft: true }); b.box('slab', [-240, X0 - 1], [F - 1.6, F - 0.05], [Z0, Z1 + 1], { soft: true });
   for (let x = X0 + 8; x < X1; x += 12) b.box('slab', [x - 0.06, x + 0.06], [F, F + 0.032], [10, Z1], { soft: true });
   // a car park's painted lines along the street, and arrows round the ramp
   for (const [p, q] of [[[-147, 57.2], [-168, 62]], [[-147, 64.8], [-168, 71]]] as const) b.beam('ochre', [p[0], F + 0.02, p[1]], [q[0], F + 0.02, q[1]], 0.16, 0.03, { soft: true });
@@ -129,6 +129,15 @@ function ramp(b: Build): void {
   for (const x of [-186, -174]) for (const s of side) column(b, x, s, F + 9.8, 0.35);
   // its mouth: the way up, painted on the column beside it
   b.box('sign', [-184.2, -183.9], [F + 3.2, F + 5], [51, 55], { soft: true }); b.box('gold', [-183.9, -183.85], [F + 3.6, F + 4.6], [52.2, 53.8], { soft: true });
+}
+/** the way on down to Dragon Vein, under the ramp: a roller door, plainly shut, with a board on it. It goes when the Vein is built. */
+function veinGate(b: Build): void {
+  const { a, at } = VEIN_GATE, out = [Math.sin(a), -Math.cos(a)] as const, p = (u: number, v: number, w = 0): P3 => [at[0] - out[1] * u + out[0] * w, at[1] + v, at[2] + out[0] * u + out[1] * w];
+  b.mark({ kind: 'closed', at: p(0, 0, 0.2), yaw: Math.atan2(out[0], out[1]), size: [5, 2.3, 0.4], id: 'dragon-vein' }, () => {
+    b.beam('metal', p(-2.3, 1.05, 0.1), p(2.3, 1.05, 0.1), 0.2, 2.1); for (let i = 0; i < 6; i++) b.beam('trim', p(-2.3, 0.3 + i * 0.34, 0.21), p(2.3, 0.3 + i * 0.34, 0.21), 0.04, 0.04, { soft: true });
+    for (const u of [-2.45, 2.45]) b.beam('ochre', p(u - 0.15, 1.1, 0.15), p(u + 0.15, 1.1, 0.15), 0.4, 2.2); b.beam('red', p(-2.6, 0.95, 0.28), p(2.6, 0.95, 0.28), 0.1, 0.2, { soft: true });
+    b.beam('sign', p(-1, 1.5, 0.3), p(1, 1.5, 0.3), 0.08, 0.7, { soft: true });
+  });
 }
 /** inside the ramp: open to the sky, a great lantern over tables */
 function middle(b: Build): void {
@@ -267,8 +276,8 @@ function fill(b: Build): void {
   }));
   BOOTHS.forEach(([x, z, s, c], i) => stall(b, x, F, z, s, c, 60 + i, 'stall', 3.2));
   b.mark({ kind: 'pond', at: [POND.x, T, POND.z], yaw: 0, size: [4, 0.6, 4], id: 'goldfish-pond' }, () => { b.drum('mint', POND.x, [T, T + 0.55], POND.z, POND.r); b.drum('cold', POND.x, [T + 0.55, T + 0.57], POND.z, POND.r - 0.25, { soft: true }); for (const [u, v] of [[-0.8, 0.4], [0.5, 0.9], [0.9, -0.5], [-0.2, -1]]) b.box('ember', [POND.x + u - 0.22, POND.x + u + 0.22], [T + 0.57, T + 0.6], [POND.z + v - 0.08, POND.z + v + 0.08], { soft: true }); });
-  // up the ramp: tubs of green on the outer edge, a lantern under each stretch of the turn above
-  for (let i = 1; i < 17; i++) { const a = (i / 18) * ROUNDS, o = rampAt(a, RAMP.r + 3.2); if (o[1] > F + 0.7) b.pot(o[0], o[1], o[2], 1.3); if (a + 2 * Math.PI < ROUNDS) { const u = rampAt(a + 2 * Math.PI); b.drum(i % 2 ? 'glow' : 'gold', u[0], [u[1] - 1.5, u[1] - 0.8], u[2], 0.34, { soft: true }); } }
+  // up the ramp: tubs of green hung outside the rail (inside it they are a step up and over), a lantern under each stretch of the turn above
+  for (let i = 1; i < 17; i++) { const a = (i / 18) * ROUNDS, o = rampAt(a, RAMP.r + 4.5); if (o[1] > F + 0.7) { b.drum('trim', o[0], [o[1] - 0.1, o[1] + 0.5], o[2], 0.42, { soft: true }); b.drum('plant', o[0], [o[1] + 0.5, o[1] + 1.3], o[2], 0.62, { soft: true }); } if (a + 2 * Math.PI < ROUNDS) { const u = rampAt(a + 2 * Math.PI); b.drum(i % 2 ? 'glow' : 'gold', u[0], [u[1] - 1.5, u[1] - 0.8], u[2], 0.34, { soft: true }); } }
   // and down the Arcade, on alternate sides
   for (let d = 58, i = 0; d < ARCADE_LONG - 8; d += 11, i++) { const [x, , z] = down(d, i % 2 || BAYS.some(([p, q]) => d > p - 1.5 && d < q + 1.5) ? -3.6 : 3.6); b.pot(x, F, z, 1.5); }
 }
