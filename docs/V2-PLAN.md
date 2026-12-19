@@ -626,8 +626,9 @@ Answers so far are in section 2, "Answered 2026-12-18". Still open:
    on 2026-12-18 and picked Drama 3 over VoxCPM2 for every spoken
    line; VoxCPM2 only invents the voice it copies. Jake hears no
    difference between takes, so ship two or three takes per line as
-   variations and do not ask again. Nobody who speaks Cantonese has
-   checked the tones yet.
+   variations and do not ask again. A Chinese speaker Jake
+   knows listened the same day: the Mandarin is good, the Cantonese is
+   not accurate.
    **Languages** (Jake, 2026-12-18, replacing his earlier "mix and
    match": "all in game cutscenes should be in english, main quest &
    side quests english too, all the chinese is just flavor text and
@@ -637,11 +638,8 @@ Answers so far are in section 2, "Answered 2026-12-18". Still open:
    - *Chinese, for flavour:* hawkers, crowd talk, station
      announcements, fight shouts, signs. A character with a quest
      speaks English to you and may still shout in Chinese in a fight.
-   - Within the flavour, the lead's rule holds so it stays cohesive:
-     the triads, the opera at Pear Garden, the Old Streets elders and
-     the Abbey of Wires use Cantonese, everyone else Mandarin. Stations
-     announce in Mandarin, then Cantonese. Signs stay in Traditional
-     characters.
+   - **All spoken Chinese is Mandarin. No Cantonese** (Jake, 2026-12-18,
+     on that listener's advice). Signs stay in Traditional characters.
    - Flavour lines get a small translated subtitle only when the
      speaker is near or it matters. Nothing the player must know is
      only in Chinese.
