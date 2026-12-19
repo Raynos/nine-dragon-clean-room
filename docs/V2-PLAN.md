@@ -172,8 +172,14 @@ Locked; do not reopen. Sources: `ZONE-DESCRIPTION.md` (truth),
     the way down, to full quality. All 24 exist in the greybox.
   - Second slice: the fall. The opera at Pear Garden, the dive, the
     chase at Throat's Foot and the tunnel out to Temple Street.
-  - Story: three one-page pitches, each with its own villain; Jake
-    picks one.
+  - Story: "What the Fort Holds", pitch 3 in
+    `docs/v2/STORY-PITCHES.md`. The city is too heavy; Chief Engineer
+    Ma will crush its bottom to save the rest. The fort is holding the
+    city up, and the Abbey of Wires is its last repair crew. The final
+    boss is Ma, round a gold pendulum at the Spire's tip.
+  - The hook picks the best anchor along the hero's heading and marks
+    it white-jade; one tap fires. Turning the camera changes the pick.
+    The same on phone and desktop.
   - Building starts now with M0 and the greybox. The square's final
     look waits for Jake's phone reading on the spike.
 - **Staffing:** Opus 5.5 lead. **All graphics are Fable's**, by up to

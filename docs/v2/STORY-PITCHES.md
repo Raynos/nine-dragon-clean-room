@@ -1,5 +1,8 @@
 # Nine Dragon City V2: three story pitches
 
+**Jake picked pitch 3, What the Fort Holds, on 2026-12-18.** The other
+two stay here for reference only.
+
 Three main quests for Jake to pick from. All three use the beat list in
 `DISTRICTS.md`: down the Descent, the fall at level 7, the old fort at
 12, up the Climb, the Golden Carp House at 15, the Spire at 20. In all
