@@ -1,4 +1,4 @@
-# Made by lexicon.mjs; do not edit. How English words sound, in ARPAbet, | between two ways: 638 entries of the
+# Made by lexicon.mjs; do not edit. How English words sound, in ARPAbet, | between two ways: 646 entries of the
 # CMU Pronouncing Dictionary (github.com/cmusphinx/cmudict), without stress marks, AX for an unstressed AH.
 # What it lacks, and weak forms, are in lexicon.own.txt, which wins.
 #
@@ -96,10 +96,12 @@ breeze B R IY Z
 bridge B R IH JH
 broke B R OW K
 broken B R OW K AX N
+brought B R AO T
 button B AH T AX N
 buying B AY IH NG
 by B AY
 came K EY M
+can't K AE N T
 canoe K AX N UW
 careful K EH R F AX L
 carp K AA R P
@@ -166,6 +168,7 @@ edge EH JH
 eighteen EY T IY N
 engineer EH N JH AX N IH R
 evening IY V N IH NG
+ever EH V ER
 every EH V ER IY | EH V R IY
 everybody EH V R IY B AA D IY
 everyone EH V R IY W AH N
@@ -238,6 +241,7 @@ hang HH AE NG
 hard HH AA R D
 has HH AE Z | HH AX Z
 have HH AE V
+haven't HH AE V AX N T | HH AE V AX N
 he HH IY
 hear HH IY R
 heat HH IY T
@@ -366,6 +370,7 @@ nine N AY N
 nineteen N AY N T IY N
 no N OW
 nobody N OW B AA D IY | N OW B AX D IY
+noodles N UW D AX L Z
 not N AA T
 note N OW T
 nothing N AH TH IH NG
@@ -418,6 +423,7 @@ pot P AA T
 praise P R EY Z
 press P R EH S
 pretty P R IH T IY
+private P R AY V AX T
 problem P R AA B L AX M
 prove P R UW V
 punch P AH N CH
@@ -531,6 +537,7 @@ steps S T EH P S
 still S T IH L
 stockings S T AA K IH NG Z
 stone S T OW N
+stop S T AA P
 stopped S T AA P T
 stopping S T AA P IH NG
 store S T AO R
@@ -671,5 +678,6 @@ years Y IH R Z | Y ER Z
 yet Y EH T
 you Y UW
 you're Y UH R | Y UW R
+you've Y UW V
 young Y AH NG
 your Y AO R | Y UH R
