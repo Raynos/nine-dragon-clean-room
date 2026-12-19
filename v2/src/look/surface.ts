@@ -12,6 +12,10 @@ import { S } from './geo';
 import type { LampField } from './lamps';
 import type { LookTier } from './tier';
 import { DAY, type Day } from './day';
+import { M } from '../metrics';
+
+/** a bay's width in its own units (modules.ts BAY_W) */
+const BAY = 3.2;
 
 type N = any;
 
@@ -54,7 +58,8 @@ const RUST_DARK = vec3(0.09, 0.035, 0.018), RUST_LIGHT = vec3(0.24, 0.1, 0.04);
 export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   const mat = new THREE.MeshStandardNodeMaterial();
   const aCol = attribute('aCol', 'vec4'), aFace = attribute('aFace', 'vec4');
-  const seed = attribute('aSeed', 'float'), tint = attribute('aTint', 'vec3');
+  // (the whole part of a bay's seed says what hangs over its wall: kit.ts AddOpts.shade)
+  const seedAll = attribute('aSeed', 'float'), over = floor(seedAll.mul(0.5).add(0.001)), seed = seedAll.sub(over.mul(2)), tint = attribute('aTint', 'vec3');
   const sid = floor(aCol.a.add(0.02));
   const tintable = step(0.25, fract(aCol.a.add(0.02)));
   const is = (id: number) => step(abs(sid.sub(id)), 0.25);
@@ -216,9 +221,21 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   const roughWet = mix(roughDry, min(roughDry, nC.r.mul(0.14).add(0.16)), wetAmt.mul(0.85).mul(float(1).sub(is(S.foliage).mul(0.85))));
   const rough = mix(mix(roughWet, mix(float(0.36), float(0.12), dampP).add(nC.a.mul(0.06)), paved), float(0.03), dipP);
 
+  // a bay's wall under what hangs over it: in its shadow as far down as the sun's height and the wall's turn to the
+  // sun say, and short of sky close under it. Every storey has the line of shade under its slab's edge as well.
+  const panel = wall.mul(step(abs(fh.sub(M.storeyHeight)), 0.02)).mul(step(abs(fw.sub(BAY)), 0.02)).mul(dayP);
+  const o1 = step(abs(over.sub(1)), 0.25), o2 = step(abs(over.sub(2)), 0.25), o3 = step(abs(over.sub(3)), 0.25);
+  const reach = o1.mul(1.05).add(o2.mul(1.3)).add(o3.mul(0.5));
+  const drop = mix(fromTop, float(2.5).sub(fv), o2);
+  const limit = reach.mul(ctx.day.sunDir.y).div(max(dot(Ng, ctx.day.sunDir), 0.04));
+  const under = o2.mul(step(fv, 3.05)).mul(step(abs(fu.sub(BAY / 2)), 1.3)).add(o1).add(o3).min(1).mul(panel);
+  const overLit = mix(float(1), smoothstep(limit.sub(0.07), limit.add(0.07), drop), under);
+  const overOcc = float(1).sub(under.mul(exp(max(drop, 0).div(-0.7))).mul(0.42)).mul(float(1).sub(panel.mul(exp(fromTop.div(-0.12))).mul(0.2)));
+  // (and all its light is less there, the sun's or not: under a balcony is the deepest shade a wall has)
+  const overAll = float(1).sub(under.mul(exp(max(drop, 0).div(-1.1))).mul(0.5)).mul(float(1).sub(panel.mul(exp(fromTop.div(-0.1))).mul(0.3)));
   // how much sky it sees (day.ts openAt): the sky's fill and the room's reflection by all of it, the sun by a part
-  const open = ctx.day.openAt(P, Ng);
-  mat.colorNode = albWet.mul(open.mul(0.3).add(0.7));
+  const open = ctx.day.openAt(P, Ng).mul(overOcc);
+  mat.colorNode = albWet.mul(open.mul(0.3).add(0.7)).mul(overAll);
   (mat as N).aoNode = open;
   mat.roughnessNode = clamp(rough, 0.05, 1);
   mat.metalnessNode = metal;
@@ -235,12 +252,12 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   const skyL = ctx.lamps.skyLight(P, Ng).mul(ctx.lamps.openAt(P.add(Ng.mul(ctx.lamps.cell * 0.75))));
   // by day the sun and the sky do the work: the lamps fade to a trace, and corners take less of the sky
   const thin = any(S.cloth, S.foliage, S.paper);
-  const dayFill = ctx.day.bounceAt(P, Ng).mul(open.mul(0.6).add(0.4)).add(ctx.day.throughAt(P, Ng).mul(thin));
+  const dayFill = ctx.day.bounceAt(P, Ng).mul(open.mul(0.6).add(0.4)).mul(overAll).add(ctx.day.throughAt(P, Ng).mul(thin));
   // the sky in the standing water of a paved floor, which has no mirror of its own: the half of it the room's picture leaves out
   const Rv = V.negate().add(vec3(0, 2, 0).mul(V.y.max(0))), Fp = float(1).sub(V.y.clamp(0, 1)).pow(4).mul(0.92).add(0.08);
   const pool = mix(vec3(DAY.horizon[0], DAY.horizon[1], DAY.horizon[2]), vec3(DAY.zenith[0], DAY.zenith[1], DAY.zenith[2]), normalize(Rv).y.clamp(0, 1).pow(0.6)).mul(Fp).mul(dipP.add(dampP.mul(0.18))).mul(open).mul(1.1);
   mat.emissiveNode = albWet.mul(fill.mul(ctx.day.lamps(P)).add(skyL.mul(float(1).sub(dayP))).add(dayFill)).add(self.mul(mix(float(1), float(0.12), dayP))).add(pool);
-  (mat as N).receivedShadowNode = ctx.day.received;
+  (mat as N).receivedShadowNode = (shadow: N): N => ctx.day.received(shadow).mul(overLit);
   return mat;
 }
 

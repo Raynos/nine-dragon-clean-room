@@ -198,7 +198,8 @@ export class Day {
    * or a deck (the lower the cover the darker), low on a wall where it meets a floor, and on paving beside walls.
    */
   openAt(p: N, n: N): N {
-    const at = this.topUV(p.x.add(n.x.mul(0.7)), p.z.add(n.z.mul(0.7)));
+    // (a wall is asked 1.3 m out from itself: past its own roof's edge, which shades it in the kit's own way)
+    const at = this.topUV(p.x.add(n.x.mul(1.3)), p.z.add(n.z.mul(1.3)));
     const top = texture(this.topRT.texture, at).level(0).r, above = abs(top).mul(TOP_RANGE).add(this.topBase).sub(p.y);
     // (under cloth half the sky is still there)
     const cover = smoothstep(0.25, 0.8, above).mul(exp(max(above, 0).div(-7)).mul(0.42).add(0.36)).mul(mix(float(1), float(0.45), step(top, -0.001)));
@@ -230,7 +231,9 @@ export class Day {
     const lit = fine ? mix(mix(tap(0, 0), tap(1, 0), f.x), mix(tap(0, 1), tap(1, 1), f.x), f.y) : one(c.xy);
     const inside = step(0.002, c.x).mul(step(c.x, 0.998)).mul(step(0.002, c.y)).mul(step(c.y, 0.998));
     // under a cloth roof part of the sun is still there
-    const veil = clamp(texture(this.veilRT.texture, c.xy).level(0).r.sub(c.z).mul(this.farRange.div(this.farBias.z)).add(1), 0, 1);
+    const oneV = (uv: N): N => clamp(texture(this.veilRT.texture, uv).level(0).r.sub(c.z).mul(this.farRange.div(this.farBias.z)).add(1), 0, 1);
+    const tapV = (i: number, j: number): N => oneV(at.add(vec2(i + 0.5, j + 0.5)).div(size));
+    const veil = fine ? mix(mix(tapV(0, 0), tapV(1, 0), f.x), mix(tapV(0, 1), tapV(1, 1), f.x), f.y) : oneV(at.add(0.5).div(size));
     return mix(float(1), lit.mul(mix(float(DAY.veil), float(1), veil)), inside.mul(this.farOn));
   }
 
