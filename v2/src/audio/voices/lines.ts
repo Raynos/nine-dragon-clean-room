@@ -1,14 +1,14 @@
-// Every spoken line, as data: the first scene's, and the quests' (quests/lines.ts). v2/tools/voice/build.mjs reads this,
+// Every spoken line, as data: the first scene's, the quests' (quests/lines.ts) and the street's (town/lines.ts). v2/tools/voice/build.mjs reads this,
 // finds the recorded takes, and writes their lengths, their mouth tracks and the clips. Node reads the file as it is:
 // only files that import nothing themselves, by their whole name.
 import { QUEST_LINES, VOICES } from '../../quests/lines.ts';
+import { STREET_LINES, STREET_VOICES } from '../../town/lines.ts';
 
 export interface Speaker { name: string }
 export const SPEAKERS = {
-  ...VOICES,
+  ...VOICES, ...STREET_VOICES,
   boss: { name: 'The Black Lotus' },
   hawker: { name: 'Hawker' },
-  station: { name: 'Station' },
 } as const satisfies Record<string, Speaker>;
 export type SpeakerId = keyof typeof SPEAKERS;
 
@@ -41,7 +41,7 @@ const FIRST = {
   'ling.tease': { who: 'ling', lang: 'en', kind: 'story', text: '[laughing, over her shoulder, already walking away] He says that to everyone!', takes: two('en-acted/en_girl_tease') },
   'yeung.stairs': { who: 'yeung', lang: 'en', kind: 'story', text: '[quiet, to himself, worried] Mind the stairs, child. [slower] They moved again last night.', takes: two('en-acted/en_grandpa_stairs') },
 } as const satisfies Record<string, Line>;
-export const LINES = { ...FIRST, ...QUEST_LINES } as const;
+export const LINES = { ...FIRST, ...QUEST_LINES, ...STREET_LINES } as const;
 export type LineId = keyof typeof LINES;
 
 const MORE: Partial<Record<LineId, Partial<Line>>> = {
@@ -52,4 +52,6 @@ export const line = (id: LineId): Line => ({ ...LINES[id], ...MORE[id] });
 
 /** the words without the notes */
 export const spoken = (text: string): string => text.replace(/\[[^\]]*\]/g, ' ').replace(/\s+/g, ' ').trim();
+/** how long it takes to say, where no recording tells (s): English by the word, Chinese by the character */
+export const guessLength = (l: Line): number => 0.6 + (l.lang === 'cmn' ? (l.text.match(/\p{Script=Han}/gu)?.length ?? 0) / 4.5 : spoken(l.text).split(' ').length / 2.6);
 export const subtitleOf = (l: Line): string => l.sub ?? spoken(l.text);

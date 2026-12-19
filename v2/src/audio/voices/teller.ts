@@ -6,7 +6,7 @@ import { mouthAt, mouthPose } from '../../scene/mouth';
 import type { Speaking } from '../speech';
 import type { Vec3 } from '../types';
 import { lengthOf, takesOf } from './files';
-import { line, spoken, type LineId } from './lines';
+import { guessLength, line, type LineId } from './lines';
 import type { Shelf } from './shelf';
 
 type Where = Vec3 | null | (() => Vec3 | null);
@@ -26,7 +26,7 @@ export class Teller {
 
   /** Says it, instead of what was being said. `at`: the mouth, or null for the hero's own ear. Returns how long it takes (s). */
   say(id: LineId, at: Where = null): number {
-    const key = this.take(id), length = lengthOf(id, Number(key.slice(key.lastIndexOf('.') + 1))) || 0.6 + spoken(line(id).text).split(' ').length / 2.6;
+    const key = this.take(id), length = lengthOf(id, Number(key.slice(key.lastIndexOf('.') + 1))) || guessLength(line(id));
     this.plays.set(id, (this.plays.get(id) ?? 0) + 1);
     this.now = { id, key, t: 0, length, at, n: ++this.n };
     this.shelf.want([key], 'teller');
