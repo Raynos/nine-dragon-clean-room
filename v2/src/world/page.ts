@@ -89,8 +89,8 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   const resize = () => view.resize(innerWidth, innerHeight, Math.min(devicePixelRatio, tier.maxDpr));
   addEventListener('resize', resize);
   resize();
-  // the game is played in the dressed city; a grey one is ?dress=0. The square is dressed even when the game begins on the road to it
-  const look2 = q.get('dress') === '1' || (begin && q.get('dress') !== '0') ? await (await import('../look/city')).CityDress.create({ renderer, view, tier, source, at: begin ? game.dressAt(begin) : spawn }) : null;
+  // the game is played in the dressed city; a grey one is ?dress=0. The dressing follows the hero, so it starts where they stand
+  const look2 = q.get('dress') === '1' || (begin && q.get('dress') !== '0') ? await (await import('../look/city')).CityDress.create({ renderer, view, tier, source, at: spawn, cam, hero, yawGiven: q.has('yaw') || !!begin }) : null;
   dressed = look2;
   const where = new CityQuery(PLAN), size = () => `${canvas.width}x${canvas.height}`;
   const draws = () => { const r = renderer.info.render; return `${r.drawCalls} draws, ${(r.triangles / 1000).toFixed(0)}k triangles`; };
