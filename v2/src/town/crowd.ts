@@ -286,7 +286,9 @@ export class Crowd {
     a.off.x += gx * k; a.off.z += gz * k;
 
     const x = on.x + a.off.x, z = on.z + a.off.z, moved = Math.abs(a.off.x) + Math.abs(a.off.z) > 0.15;
-    const y = (moved ? w.feel({ x: on.x, y: on.y, z: on.z }, x, z) : null) ?? on.y;
+    // (from where they are, a foot on; else all the way from their round. With no ground there they come back to it)
+    const ground = moved ? (w.feel(a.pos, x, z) ?? w.feel(on, x, z)) : on.y, y = ground ?? on.y;
+    if (ground === null) { a.off.x *= 1 - 4 * dt; a.off.z *= 1 - 4 * dt; }
     const vx = (x - a.pos.x) / dt, vz = (z - a.pos.z) / dt, e = 1 - Math.exp(-12 * dt);
     a.vel.x += (vx - a.vel.x) * e; a.vel.z += (vz - a.vel.z) * e;
     a.pos.x = x; a.pos.y = y; a.pos.z = z;

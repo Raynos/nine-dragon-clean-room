@@ -34,6 +34,7 @@ import { M } from '../metrics';
 import type { Town } from '../town/town';
 import type { View } from '../render/view';
 import type { SceneLens } from '../scene/player';
+import { subtitles } from '../scene/subtitles';
 import type { Speaking } from '../audio/speech';
 import type { Choice } from '../ui/cover';
 import type { ThumbKit } from '../ui/touch';
@@ -93,6 +94,9 @@ export function choices(b: Begin, q: URLSearchParams, start: () => void): Choice
 
 export interface Stage { view: View; /** the street's people, who draw the quests' own as well */ town: Town | null; dress: CityDress | null; phone: boolean; begin: Begin; scene: THREE.Scene; camera: THREE.PerspectiveCamera; place: Place; hero: Mover; rides: Rides; cam: SpringCamera; input: Input; sound: PageSound; q: URLSearchParams }
 
+/** letters to a line of the street's talk, two lines at once (ui/skin.css, .bark) */
+const STREET_ACROSS = 42;
+
 export class Play {
   readonly game: Game;
   readonly hints: Hints;
@@ -127,13 +131,15 @@ export class Play {
     if (!dress) view.setBody(body.group);
     this.body = new CourierBody(body, hero, fight, s.rides, () => this.game.passing.look);
     view.onPose = (m, feet, _shown, k) => { dress?.walked(feet, m.grounded); const lens = this.seen!, acted = this.scenes.draw(this.dt, this.k, feet, lens); this.body.draw(this.paused ? 0 : this.dt, feet, acted, k); };
-    this.scenes = new CityScenes({ game: this.game, scene, place: s.place, hero, cam, rides: s.rides, sound: s.sound, dress, phone, town: s.town, busy: () => !!(this.hints?.now || this.game.saying || this.game.box || this.game.prompt) });
+    this.scenes = new CityScenes({ game: this.game, scene, place: s.place, hero, cam, rides: s.rides, sound: s.sound, dress, phone });
     this.grow = new GrowView(scene);
     this.moments = new MomentView(scene, this.game, phone, (x, z, y) => { const h = s.place.phys.cast(x, y + 1.2, z, 0, -1, 0, 4, G_WORLD); return h ? y + 1.2 - h.t : y; });
     this.folk = new FolkView(scene, this.game, (id) => this.scenes.crown(id) ?? s.town?.crown(id) ?? null);
     this.bot = s.q.get('bot') === '1' ? new Stranger(this.game, s.rides).holds(cam) : null;
     this.hints = new Hints(this.game);
     this.hud = new GameHud(this.game, this.hints, camera, input, s.begin.test);
+    // (one thing at a time: the street's own talk is not written over ours)
+    this.hud.overheard = () => (!s.town || this.game.box || this.game.prompt || this.game.framed ? null : subtitles(s.town.said(), STREET_ACROSS)[0] ?? null);
     this.keep();
     s.sound.fight(fight);
     this.voices();
@@ -169,6 +175,8 @@ export class Play {
     addEventListener('pagehide', now);
     this.hud.again = () => { keeper.forget(true); location.reload(); };
   }
+  /** written down now; false when it cannot be */
+  save(): boolean { return this.s.begin.keeper?.keep(this.game.kept()) ?? false; }
   /** something was won since the last write: not kept in the middle of the tick that won it */
   private dirty = false;
   /** who says it is where it is heard from; what may be said soon is fetched a quest ahead */

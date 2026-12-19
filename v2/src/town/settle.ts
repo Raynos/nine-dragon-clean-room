@@ -36,7 +36,9 @@ const away = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, (a.y - b.y) * 2, 
 
 export function settle(life: PlaceLife, nav: Nav): TownPlan {
   const rng = new Rng(`life ${life.place}`), residents: Resident[] = [], things: TownPlan['things'] = [];
-  const lion = life.spots.find((s) => s.doing === 'lion'), heart = lion ? vec(lion.at) : null, rings = heart ? [{ ...heart, r: FREE }] : [];
+  const lion = life.spots.find((s) => s.doing === 'lion'), heart = lion ? vec(lion.at) : null, free = heart ? [{ ...heart, r: FREE }] : [];
+  // (who sits at a thing comes and goes past it)
+  const round = (life.round ?? []).map(({ at, r }) => ({ ...vec(at), r })), rings = (a: Vec, b: Vec): { x: number; y: number; z: number; r: number }[] => [...free, ...round.filter((k) => away(k, a) > k.r && away(k, b) > k.r)];
   const live = (id: string, role: Role, voice: StreetVoiceId | null, stops: Resident['stops'], pace: number): Resident => {
     const r: Resident = { id, role, voice, seed: 1 + Math.floor(rng.next() * 1e6), pace, stops, walks: [] };
     residents.push(r);
@@ -74,7 +76,7 @@ export function settle(life: PlaceLife, nav: Nav): TownPlan {
       const last = stops[stops.length - 1], [next] = [...goes.keys()].filter((v) => !no.has(v) && away(v, last) > 5 && away(v, home) < 46).sort((a, b) => goes.get(a)! - goes.get(b)!);
       if (!next) break;
       no.add(next);
-      const way = walk(nav, last, next, [], rings, true), homeward = way && walk(nav, next, home, [], rings, true);
+      const way = walk(nav, last, next, [], rings(last, next), true), homeward = way && walk(nav, next, home, [], rings(next, home), true);
       if (way && homeward) { stops.push(next); walks.push(way); back = homeward; goes.set(next, goes.get(next)! + 1); }
     }
     if (!back) continue;

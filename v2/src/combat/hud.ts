@@ -22,7 +22,7 @@ const CSS = `
 #arena .hurt { position: absolute; inset: 0; box-shadow: inset 0 0 110px 20px #c8281a; opacity: 0; }
 #arena .down { position: absolute; left: 8%; right: 8%; top: 30%; text-align: center; font-size: 26px; }
 #arena.bare .bars { display: none; }
-@media (orientation: landscape) { #arena .say { top: calc(var(--safe-top) + 12px); max-width: 34%; } #arena .wave { min-height: 0; } #arena .bars { width: 250px; } }`;
+@media (orientation: landscape) { #arena .say { top: calc(var(--safe-top) + 12px); max-width: min(34%, max(150px, 100% - 2 * var(--safe-left) - 606px)); } #arena .wave { min-height: 0; } #arena .bars { width: 250px; } }`;
 
 export class ArenaHud {
   private root = document.createElement('div');

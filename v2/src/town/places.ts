@@ -27,6 +27,7 @@ export const LIVES: readonly PlaceLife[] = [
       [[91.2, 269.4, -49.33], S, 'granny'], [[16.3, 269.2, -49.33], S, 'girl'], [[14.5, 265.4, 49.33], N, 'auntie'], [[49.6, 265.4, 49.33], N, 'granny'], [[81.6, 265.4, 49.33], N, 'girl'],
       [[104.33, 265.7, -13.3], W, 'child'], [[104.33, 265.6, 15.3], W, 'auntie'], [[5.67, 265.5, 30.6], E, 'old man'],
     ])],
+    round: [{ at: [100.8, 262, 14], r: 1.4 }, { at: [92.1, 262, -30], r: 0.45 }],
     // up the Covered Road and round the square, on the right; all of it found clear of everybody's spot (tests/town/square.test.ts)
     ways: [...square.ways, ride('dragon-gate-square/bikes', 4, (x) => (x > 105 ? roadY(x) : 262), [
       [100, 3.5], [140, 3.5], [184, 3.5], [188, 2], [188, -1.5], [184, -3.5], [140, -3.5], [112, -4.5], [100, -4.5], [97, -9], [93, -12.5], [89, -12.5], [85, -13.5], [81, -15.5], [73, -16], [65, -15.5], [57, -14], [49, -13], [46.5, -9], [48.5, -5],
@@ -67,6 +68,7 @@ export const LIVES: readonly PlaceLife[] = [
     ]),
     // who has come to the platform to meet somebody, and has a wave for everybody; near enough together for an upright phone
     ...([[-150.4, 31.5, 'granny'], [-149.7, 30.8, 'child'], [-150.6, 35.2, 'auntie'], [-149.9, 36, 'girl']] as const).map(([x, z, who], i): LifeSpot => ({ id: `west-market/meet-${i}`, at: [x, 274, z], facing: E, doing: 'stand', group: i < 2 ? 'meet-a' : 'meet-b', who, always: true, greets: true }))],
+    round: [{ at: [-184, 262, 76.5], r: 1.1 }, { at: [-214, 262, 76.8], r: 0.75 }, { at: [-177, 262, 60.5], r: 0.75 }],
     // round the ramp, inside the strollers' way
     ways: [...market.ways, ride('west-market/bikes', 4, () => 262, [
       [-167, 62.5], [-170, 65], [-174.5, 65.8], [-190, 66], [-193, 67.5], [-210, 67.5], [-214, 65.5], [-216, 60], [-216, 53.5], [-217.5, 47], [-218.3, 39], [-217.5, 32], [-217.5, 25], [-214, 21.6], [-208.5, 19.6], [-205.5, 16.4], [-199, 15], [-188, 14.1],
@@ -91,9 +93,11 @@ export const LIVES: readonly PlaceLife[] = [
       [[-31.81, 253.16, 209.32], N, 'auntie'], [[-31.63, 244.76, 182.82], N, 'granny'], [[-31.8, 243.95, 178.68], S, 'man'], [[-25.68, 236.4, 159.2], W, 'girl'], [[-31.82, 235.16, 162.32], N, 'old man'],
       [[-31.59, 225.56, 137.82], N, 'auntie'], [[-31.83, 216.16, 118.83], N, 'granny'], [[-33.67, 236.31, 147.63], W, 'man'], [[-33.67, 248.43, 170.99], W, 'girl'],
     ])],
+    round: [{ at: [-48, 265, 241.9], r: 0.75 }, { at: [-35, 220, 133.45], r: 1.2 }, { at: [-33.5, 240, 183], r: 1.4 }],
     // between who goes up and who goes down
     kites: [{ id: 'eighteen-steps/kite-swallow', kind: 'swallow', hand: [-46.2, 250.3, 207.4], up: [-38, 274, 186], who: 'child' }],
     birds: [{ id: 'eighteen-steps/birds-long', at: [-40, 230, 157.6], wide: 1.6, many: 9 }],
   },
-  ward,
+  // (the bench where they wait at the tooth-puller's: round its end, not over it)
+  { ...ward, round: [{ at: [-116.3, 194, 88.5], r: 1.25 }] },
 ];

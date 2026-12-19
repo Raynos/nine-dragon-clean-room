@@ -23,7 +23,6 @@ import { floorUnder, ScenePlayer, type SceneLens } from '../scene/player';
 import { DONT_GO_SCENE } from '../scene/proof';
 import { Score, type ActorPose } from '../scene/score';
 import { crownOf, type Crown } from '../town/view';
-import type { Town } from '../town/town';
 import type { Game } from './game';
 
 const OLD = { x: STAIRS.origin[0], y: STAIRS.origin[1], z: STAIRS.origin[2], yaw: STAIRS.yaw };
@@ -134,7 +133,7 @@ export class CityScenes {
   private shot = -1;
   private bearing = 0;
 
-  constructor(private readonly s: { game: Game; scene: THREE.Scene; place: Place; hero: Mover; cam: SpringCamera; rides: Rides; sound: PageSound; dress: CityDress | null; phone: boolean; /** the game itself has words on the screen */ busy: () => boolean; town: Town | null }) {
+  constructor(private readonly s: { game: Game; scene: THREE.Scene; place: Place; hero: Mover; cam: SpringCamera; rides: Rides; sound: PageSound; dress: CityDress | null; phone: boolean }) {
     const { game, place: { phys }, hero, cam, rides, sound } = s;
     this.player = new ScenePlayer({
       hero, cam, phys, rides, shelf: sound.shelf,
@@ -144,7 +143,7 @@ export class CityScenes {
         music: (mood, n) => { sound.audio.setMood(mood); if (n !== undefined) sound.audio.setIntensity(n); },
       },
     });
-    this.page = scenePage(this.player, () => (s.busy() ? [] : s.town?.said() ?? [])); // (one thing at a time: the street's own talk is not written under ours)
+    this.page = scenePage(this.player);
     const floor = (x: number, z: number, y = 0): number => { const h = phys.cast(x, y + 1.2, z, 0, -1, 0, 4, G_WORLD | G_PLATFORM); return h ? y + 1.2 - h.t : y; };
     this.bodies = new Bodies(s.scene, floor);
     for (const [name, who] of Object.entries(WHO)) { const r = CAST[name], tier = s.phone ? 'heroPhone' : 'hero'; this.bodies.add(who, create(r.params, r.seed, tier, { outfit: r.outfit, head: headFor({ ...r, tier }) })); }

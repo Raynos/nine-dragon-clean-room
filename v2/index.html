@@ -54,18 +54,11 @@
   #title.ready:not(.failed) .say, #title.ready .bar { display: none; }
   #title.wait .name, #title.wait .choices { display: none; } #title.wait .say { display: block; } #title.wait .bar { display: block; }
   #title.wait .bar i { transform: scaleX(.3); transition: none; animation: along 1s linear infinite alternate; } @keyframes along { to { transform: translateX(70%) scaleX(.3); } }
-  #title button, #settings button { min-height: 54px; padding: 8px 18px; font: inherit; font-size: 19px; color: #fff; background: #0b141bcc; border: 1px solid #ffffff66; border-radius: 10px; touch-action: manipulation; }
+  #title button { min-height: 54px; padding: 8px 18px; font: inherit; font-size: 19px; color: #fff; background: #0b141bcc; border: 1px solid #ffffff66; border-radius: 10px; touch-action: manipulation; }
   #title button small { display: block; font-size: 15px; font-weight: 500; opacity: .8; }
-  #title button.main, #settings button.main, #settings button.on { color: #14100a; background: #ffd257; border-color: #ffd257; }
+  #title button.main { color: #14100a; background: #ffd257; border-color: #ffd257; }
   #title button.sure { background: #8e2a1c; }
-  #title button:focus-visible, #settings :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-  #settings { position: fixed; inset: 0; z-index: 60; overflow: auto; touch-action: pan-y; background: #0b141bfc; color: #fff; font: 500 17px/1.35 system-ui, sans-serif; }
-  #settings > div { display: grid; gap: 8px; max-width: 420px; margin: auto; padding: calc(var(--safe-top) + 20px) 24px calc(var(--safe-bottom) + 24px); }
-  #settings h2 { margin: 0; font-size: 26px; } #settings h3 { margin: 12px 0 0; font-size: 17px; color: #ffd257; } #settings p { margin: 0; font-size: 15px; opacity: .8; }
-  #settings label { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; }
-  #settings input { accent-color: #ffd257; touch-action: pan-x; } #settings input[type=range] { width: 46%; height: 32px; } #settings input[type=checkbox] { width: 28px; height: 28px; }
-  #settings .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } #settings .three button { font-size: 16px; padding: 8px 4px; }
-  #settings .main { margin-top: 12px; }
+  #title button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
   /* nothing of the game's own is on the screen before play begins, nor while a place is fetched */
   .city body:not(.playing) :is(#touch, #game, #arena, #stops, #scene, #live) { display: none; }
   .city #tag { display: none; } .city.dev #tag { display: block; }

@@ -35,8 +35,10 @@ export function subtitleBox(w: number, h: number, safe: Insets, thumbs: ThumbLay
   let left = safe.left + 16, right = w - safe.right - 16, bottom = h - safe.bottom - pad;
   if (tall) bottom = Math.min(...discs.map((d) => d.y - d.r)) - pad;
   else {
-    left = Math.max(left, discs[0].x + discs[0].r + pad);
-    right = Math.min(right, ...discs.slice(1).map((d) => d.x - d.r - pad));
+    // (the stick on one side, the buttons on the other: which is which is the player's own)
+    const [on, off] = thumbs.left ? [discs.slice(1), discs.slice(0, 1)] : [discs.slice(0, 1), discs.slice(1)];
+    left = Math.max(left, ...on.map((d) => d.x + d.r + pad));
+    right = Math.min(right, ...off.map((d) => d.x - d.r - pad));
   }
   // in the middle of the screen when there is room, since the picture is
   const half = Math.min(w / 2 - left, right - w / 2), mid = half * 2 >= 320 ? w / 2 : (left + right) / 2, most = mid === w / 2 ? half * 2 : right - left;

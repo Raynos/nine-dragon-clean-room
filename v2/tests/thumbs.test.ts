@@ -23,9 +23,9 @@ const SCREENS: [string, number, number, Insets][] = [
 const KITS: readonly (readonly ThumbAction[])[] = [ALWAYS, [...ALWAYS, 'attack', 'holster', 'nextMelee'], [...ALWAYS, 'fire', 'aim', 'holster']];
 
 describe('the layout', () => {
-  for (const [name, w, h, safe] of SCREENS) for (const kit of KITS) {
-    it(`${name}, ${kit.slice(3).join(' ') || 'no weapon'}: inside the safe area, thumb sized, nothing touching`, () => {
-      const l = thumbLayout(w, h, safe), discs = [...kit.map((a) => l.buttons[a]), { ...l.rest, r: SPRINT_R }];
+  for (const [name, w, h, safe] of SCREENS) for (const left of [false, true]) for (const kit of KITS) {
+    it(`${name}, ${left ? 'left-handed, ' : ''}${kit.slice(3).join(' ') || 'no weapon'}: inside the safe area, thumb sized, nothing touching`, () => {
+      const l = thumbLayout(w, h, safe, left), discs = [...kit.map((a) => l.buttons[a]), { ...l.rest, r: SPRINT_R }];
       for (const d of discs) {
         expect(d.x - d.r).toBeGreaterThanOrEqual(safe.left);
         expect(d.x + d.r).toBeLessThanOrEqual(w - safe.right);
@@ -34,7 +34,7 @@ describe('the layout', () => {
         expect(d.r * 2).toBeGreaterThanOrEqual(44); // Apple's least
         for (const o of discs) if (o !== d) expect(Math.hypot(o.x - d.x, o.y - d.y)).toBeGreaterThan(o.r + d.r);
       }
-      expect(l.rest.x).toBeLessThan(l.stickZone.x1);
+      expect(l.rest.x).toBeLessThan(l.stickZone.x1); expect(l.rest.x).toBeGreaterThan(l.stickZone.x0);
       expect(l.rest.y).toBeGreaterThan(l.stickZone.y0);
     });
   }
@@ -56,6 +56,15 @@ describe('fingers', () => {
     expect(p.move.y).toBeCloseTo(1); expect(p.isHeld('sprint')).toBe(true);
     t.up(7);
     expect(p.move).toEqual({ x: 0, y: 0 }); expect(p.isHeld('sprint')).toBe(false);
+  });
+  it('left-handed: the stick is under the right thumb, the buttons and the look under the left', () => {
+    const p = new ThumbPad(thumbLayout(874, 402, { ...SIDE, left: 62, right: 0 }, true)), t = p.thumbs, b = t.layout.buttons;
+    expect(t.layout.rest.x).toBe(874 - 96); // (the island is on the left here: nothing is cut off on the right)
+    expect(b.jump.x).toBe(62 + 64);
+    t.down(1, 800, 300); t.move(1, 800 + SPRINT_R + 1, 300);
+    expect(p.move.x).toBeCloseTo(1); expect(p.isHeld('sprint')).toBe(true);
+    t.down(2, b.jump.x, b.jump.y); expect(p.isHeld('jump')).toBe(true);
+    t.up(2); t.down(3, 300, 200); expect(t.uses('look')).toBe(true);
   });
   it('a thumb that slides far off drags the stick along, so turning round is never a long way', () => {
     const { p, t } = hand();
