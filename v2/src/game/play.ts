@@ -110,7 +110,7 @@ export class Play {
     this.game = new Game({ place: s.place, hero, rides: s.rides, cols: s.begin.cols, save: s.begin.save });
     const { fight } = this.game;
     this.framing = new Framing(cam, fight); this.aim = new AimHelp(cam, fight); this.kit = new Kit(fight);
-    this.fightView = new FightView(scene, camera, fight, { wet: [] });
+    this.fightView = new FightView(scene, camera, fight, { wet: [] }, { tier: s.phone ? 'phone' : 'desktop', shared: s.town?.view.shared });
     this.fightHud = new ArenaHud(fight, camera, true);
     // the real Courier, dressed city or grey
     const { view, dress, phone } = s, body = dress?.body ?? create({}, 1, phone ? 'heroPhone' : 'hero');
@@ -236,5 +236,7 @@ export class Play {
   }
   /** behind the title: draw what play will soon need, the way the lens looks; null when that is done */
   warm(yaw: number | null): void { this.scenes.warm = yaw; }
+  /** the foes that are people have their bodies: the title waits for this as it does for the street's people */
+  get peopled(): boolean { return this.fightView.people?.there ?? true; }
   thumbs(): ThumbKit { const kit = this.kit.now(); document.body.classList.toggle('armed', kit.shown.length > 3); return kit; }
 }

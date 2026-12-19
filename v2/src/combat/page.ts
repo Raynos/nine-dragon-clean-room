@@ -51,7 +51,7 @@ export async function bootArena(tier: Tier, q: URLSearchParams): Promise<void> {
   const hero = new Mover(place, start);
   const fight = new Fight({ place, hero, nav, level, dens: den ? arena.dens : [], wet: arena.wetAt, seed: q.get('seed') ?? 'arena' });
   const cam = new SpringCamera(phys), framing = new Framing(cam, fight), view = new View(renderer, tier, arena.geo, new Rides(phys, [])), input = new Input(canvas);
-  const show = new FightView(view.scene, view.camera, fight, arena), hud = new ArenaHud(fight, view.camera);
+  const show = new FightView(view.scene, view.camera, fight, arena, q.get('stand') === '1' ? undefined : { tier: tier.name === 'phone' ? 'phone' : 'desktop' }), hud = new ArenaHud(fight, view.camera);
   const bot = q.get('bot') === '1' ? new Bot(fight, undefined, q.get('seed') ?? 'arena') : null;
   if (q.get('weapon') === 'butterfly' && fight.fighter.has('butterfly')) fight.fighter.melee = 'butterfly';
   if (mid) cam.yaw = Math.atan2(-(mid.x - start.x), -(mid.z - start.z));

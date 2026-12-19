@@ -12,6 +12,7 @@ import { ScenePlay } from './scene';
 import { DONT_GO } from './scene-data';
 import { Driver, SCENARIOS, type Scenario } from './driver';
 import { create, type Hero } from '../src/hero/hero';
+import { setWet } from '../src/hero/materials';
 import type { Tier } from '../src/hero/params';
 import { CAST } from './cast';
 import { makeCrowd } from './crowd';
@@ -62,12 +63,15 @@ scene.add(hero.group);
 hero.ground = (x, z) => ground(x, z);
 let studio = q.get('studio') === '1';
 stage.setStudio(studio);
+// (the night stage is a wet one; under the studio's lamps people are dry, as they are in the sun)
+setWet(studio ? 0 : 0.7);
 
 // the proof scene takes over the stage: its own cast, cameras and lights
 let play: ScenePlay | null = null;
-if (q.get('scene') === '1') { buildSet(scene); stage.setStudio((studio = false)); play = new ScenePlay(DONT_GO, stage, tier, { courier: hero }); await play.load(); }
+if (q.get('scene') === '1') { buildSet(scene); stage.setStudio((studio = false)); setWet(0.7); play = new ScenePlay(DONT_GO, stage, tier, { courier: hero }); await play.load(); }
 
 const driver = new Driver();
+driver.carry = outfit.held === 'chopper' ? 'chopper' : outfit.held === 'longgun' ? 'long' : undefined;
 driver.set((q.get('anim') as Scenario) ?? 'idle');
 const crowd = makeCrowd(scene, tier.endsWith('Phone') ? 'npcPhone' : 'npc');
 
@@ -113,6 +117,10 @@ export const VIEWS: Record<string, ViewSpec> = {
   backq: { pos: [-2.4, 1.5, -4.2], at: [0, 1.02, 0], fov: 28, w: 800, h: 1100 },
   followWide: followWide(),
   followTall: followTall(),
+  // as a foe is seen in a fight on a phone: twenty metres off, and eight
+  far: { pos: [3.5, 2.4, 19.7], at: [0, 1, 0], fov: 50, w: 874, h: 402 },
+  backClose: { pos: [-0.5, 1.45, -1.7], at: [0, 1.25, 0], fov: 30, w: 900, h: 900 },
+  mid: { pos: [1.8, 2.0, 7.8], at: [0, 1, 0], fov: 50, w: 874, h: 402 },
   // for strips: square on to the action, wide enough for a lunge or a jump
   side: { pos: [6.5, 1.05, 0.2], at: [0, 1.05, 0.2], fov: 26, w: 560, h: 620 },
   sideTall: { pos: [11, 2.2, 0.5], at: [0, 2.2, 0.5], fov: 26, w: 560, h: 620 },
@@ -335,7 +343,7 @@ button('orbit', (b) => { camView = null; pick(b); }, 'cam').classList.add('on');
 for (const name of ['followWide', 'followTall', 'face', 'gear', 'front', 'back', 'left', 'threeq']) button(name, (b) => { camView = name; pick(b); if (name === 'face' || name === 'gear') { setOrigin(true); applyView(VIEWS[name], true); camView = null; } }, 'cam');
 label('show');
 button('turntable', (b) => { turntable = !turntable; b.classList.toggle('on', turntable); });
-button('studio light', (b) => { studio = !studio; stage.setStudio(studio); b.classList.toggle('on', studio); }).classList.toggle('on', studio);
+button('studio light', (b) => { studio = !studio; stage.setStudio(studio); setWet(studio ? 0 : 0.7); b.classList.toggle('on', studio); }).classList.toggle('on', studio);
 button('crowd of 12', (b) => { crowd.show(!crowd.visible); b.classList.toggle('on', crowd.visible); });
 button('slow', (b) => { slow = slow === 1 ? 0.25 : 1; b.classList.toggle('on', slow !== 1); });
 if (q.get('crowd') === '1') crowd.show(true);
@@ -384,13 +392,16 @@ if (job) {
     ['jump', 'sideTall', 10, 6, 1.5], ['hardland', 'side', 10, 4, 1.02], ['dive', 'sideTall', 5, 8, 1], ['glide', 'sideTall', 5, 12, 1], ['dodge', 'side', 10, 3, 1.45],
     ['climb', 'behind', 5, 9, 1], ['ladder', 'behind', 5, 6, 1], ['hook', 'sideTall', 10, 6, 0.45], ['sword', 'frontq', 20, 3, 0.42], ['sword', 'side', 20, 3, 0.42], ['swordrun', 'side', 10, 4, 0.42],
     ['stairs', 'side', 10, 8, 1.3], ['ramp', 'side', 10, 6, 1.2], ['run', 'behind', 10, 3, 2],
+    // a foe's (pass only=chop,aim.. and who=cleaver or shooter)
+    ['foe', 'frontq', 10, 40, 0.5], ['chop', 'frontq', 10, 8, 0.02], ['chop', 'side', 10, 8, 0.02], ['aim', 'frontq', 10, 9, 0.02], ['aim', 'side', 10, 9, 0.02], ['club', 'frontq', 10, 8, 0.02],
+    ['stagger', 'frontq', 10, 4, 0.02], ['down', 'side', 10, 12, 0.5], ['dead', 'frontq', 10, 8, 0.45],
   ];
   try {
     api.begin();
     if (job === 'stills' || job === 'round') await api.stills(tag, q.get('views')?.split(',') ?? undefined);
     if (job === 'strips' || job === 'round') {
       const only = q.get('only')?.split(',');
-      for (const [sc, view, n, every, warm] of STRIPS) if (!only || only.includes(sc)) await api.strip(tag, sc, view, n, every, warm, view === 'side' || view === 'sideTall' || (sc !== 'sword' && sc !== 'run') ? sc : `${sc}-${view}`);
+      for (const [sc, view, n, every, warm] of STRIPS) if (!only || only.includes(sc)) await api.strip(tag, sc, view, n, every, warm, view === 'sideTall' || (view === 'side' && sc !== 'chop' && sc !== 'aim') || (sc !== 'sword' && sc !== 'run' && sc !== 'chop' && sc !== 'aim') ? sc : `${sc}-${view}`);
     }
     if (job === 'faces') { await api.faces(tag, 'face'); await api.faces(tag, 'face34'); }
     if (job === 'clip') await api.clip(tag, (q.get('anim') as Scenario) ?? 'reel', +(q.get('secs') ?? 9), +(q.get('w') ?? 1280), +(q.get('h') ?? 720));

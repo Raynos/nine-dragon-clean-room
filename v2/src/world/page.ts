@@ -151,7 +151,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
     } else if (stage === 'even') {
       even = gap < 1600 / tier.fps ? even + 1 : 0;
       cover.step('look', (LOOKS + even) / (LOOKS + EVEN));
-      if ((even >= EVEN || now - since > 4000) && (!town || town.there)) { stage = 'choose'; cover.ready(begin ? game.choices(begin, q, start) : [], openSettings); }
+      if ((even >= EVEN || now - since > 4000) && (!town || town.there) && (!play || play.peopled)) { stage = 'choose'; cover.ready(begin ? game.choices(begin, q, start) : [], openSettings); }
     }
   };
   // in play: the same picture over anything that has to be fetched, until it is there and dressed
