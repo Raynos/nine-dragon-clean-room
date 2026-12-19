@@ -39,7 +39,7 @@ export interface Kit { pieces: Piece[]; anchors: KitAnchor[] }
 /** The anchor hangs this far out from the lip and over it, as on the test course. */
 const ARM = 0.6, OVER = 0.2;
 /** Highest ledge the generator asks a double jump for: one storey. */
-export const JUMP = STOREY;
+export const JUMP = M.designLedgeDoubleJump;
 /** Steps to a ledge, in height. */
 const STEP = 10;
 /** One way up to a ledge in every so many columns of its edge. */

@@ -144,7 +144,26 @@ export class Physics {
       out.y = -Math.min(-m.y, Math.max(0, free - in_));
     }
     this.aim(c, out);
-    return grounded;
+    return grounded && this.held(c.radius, t.x + out.x, t.y + out.y - c.halfH, t.z + out.z, filter & 0xffff);
+  }
+  /**
+   * Rapier says "grounded" of a body pressed flat against a wall or wedged between two, and would hold it there
+   * for ever. Ground is what can be stood on: under the feet, or a lip beside them that ends below the hips (the
+   * far edge of a jump that only just made it). (x, y, z) is the middle of the feet's round.
+   */
+  private held(r: number, x: number, y: number, z: number, filter: number): boolean {
+    const flat = Math.cos(rad(M.slopeSlide)), up = M.stepHeight;
+    const under = this.ballDown(r - 0.02, x, y, z, 0.2, filter);
+    if (under && under.normal1.y >= flat) return true;
+    const lip = this.ballDown(r + M.bodySkin + 0.02, x, y + up, z, up + 0.2, filter);
+    if (!lip) return false;
+    // is there a top to it, a hand in from where it touches? (a ray that starts in a wall says 0)
+    const dx = lip.witness1.x - x, dz = lip.witness1.z - z, k = 1 + 0.05 / Math.max(0.01, Math.hypot(dx, dz));
+    const top = this.cast(x + dx * k, y + up, z + dz * k, 0, -1, 0, up + r + 0.1, filter);
+    return top !== null && top.t > 1e-3 && top.ny >= flat;
+  }
+  private ballDown(r: number, x: number, y: number, z: number, max: number, filter: number): RAPIER.ColliderShapeCastHit | null {
+    return this.world.castShape({ x, y, z }, NO_TURN, { x: 0, y: -1, z: 0 }, this.ball(r), 0, max, false, undefined, groups(0xffff, filter));
   }
   /**
    * Up onto a step the controller refused, for a body on the ground pushing along the unit direction (dx, dz).
@@ -191,6 +210,11 @@ export class Physics {
     return { t: hit.timeOfImpact, nx: hit.normal.x, ny: hit.normal.y, nz: hit.normal.z, collider: hit.collider };
   }
 
+  private ball(r: number): RAPIER.Ball {
+    let b = this.balls.get(r);
+    if (!b) this.balls.set(r, (b = new RAPIER.Ball(r)));
+    return b;
+  }
   /**
    * How far a ball can travel from (ox, oy, oz) along a unit direction before it touches something solid, at
    * most `max`. Unlike a ray it has a size, so what it clears the lens clears too. A ball that starts
@@ -198,8 +222,7 @@ export class Physics {
    */
   sweepBall(radius: number, ox: number, oy: number, oz: number, dx: number, dy: number, dz: number, max: number, filter = G_WORLD | G_PLATFORM): number {
     if (max <= 0) return 0;
-    let ball = this.balls.get(radius);
-    if (!ball) this.balls.set(radius, (ball = new RAPIER.Ball(radius)));
+    const ball = this.ball(radius);
     const hit = this.world.castShape({ x: ox, y: oy, z: oz }, NO_TURN, { x: dx, y: dy, z: dz }, ball, 0, max, false, undefined, groups(0xffff, filter));
     return hit ? Math.min(max, hit.time_of_impact) : max;
   }

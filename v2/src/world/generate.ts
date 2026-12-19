@@ -3,14 +3,14 @@
  * in any order and always the same. One run makes its colliders (what core/physics.ts addCell takes), the
  * patches you can stand on, anchors, updrafts, and a light mesh.
  */
-import type { CityPlan, CityState, Condition, DistrictId, Vec3 } from '../city/types';
+import type { CityPlan, CityState, Condition, DistrictId, Link, Vec3 } from '../city/types';
 import { inPoly, segDist } from '../city/geom';
 import { hash2 } from '../core/rng';
 import { cellOf, CELLS, type CellId } from '../core/space';
 import { turn, type BoxCol, type CellGeo, type TriCol } from '../core/physics';
 import type { CellData, Updraft } from '../core/place';
 import { M } from '../metrics';
-import { COL, corner, DECK, inCube, LAYERS, mid, SIDE, STOREY, type Column, type Floor } from './columns';
+import { COL, corner, DECK, inCube, isPaved, LAYERS, mid, SIDE, STOREY, type Column, type Floor } from './columns';
 import { openings, walls, type CellDressing } from './dress';
 import { HAND, type Hand } from './hand';
 import { KitMaker, type Kit, type KitAnchor, type Piece } from './kit';
@@ -41,6 +41,15 @@ export interface CityCell extends CellGeo {
 /** What the game loads: one cell as it stands in one state of the story. */
 export interface LiveCell extends CellData { readonly mesh: CellMesh; readonly dress: CellDressing }
 
+export interface StoryDoor extends BoxCol { readonly needs: readonly Condition[] }
+/** A way the story shuts has a door near each end, wall to wall and floor to ceiling. */
+function gates(l: Link): StoryDoor[] {
+  return [l.path, [...l.path].reverse()].map((p): StoryDoor => {
+    const dx = p[1][0] - p[0][0], dy = p[1][1] - p[0][1], dz = p[1][2] - p[0][2], run = Math.hypot(dx, dz), t = Math.min(0.4, 5 / run);
+    return { needs: l.needs, x: p[0][0] + dx * t, y: p[0][1] + dy * t + 2.5, z: p[0][2] + dz * t, hx: 0.3, hy: 4, hz: l.width / 2 + 2.6, rot: turn('y', -Math.atan2(dz, dx)) };
+  });
+}
+
 /** columns a side of a cell */
 const N = M.cellSize / COL;
 
@@ -48,10 +57,15 @@ export class City {
   readonly kit: KitMaker;
   readonly drafts: readonly Draft[];
   readonly stops: readonly BoxCol[];
+  /** Doors and hatch lids, solid until the story meets their needs. */
+  readonly doors: readonly StoryDoor[];
 
   constructor(readonly plan: CityPlan, readonly hand: Hand = HAND) {
     this.kit = new KitMaker(plan, hand);
     this.stops = platforms(plan);
+    this.doors = [...plan.links.filter((l) => isPaved(l) && l.needs.length).flatMap(gates), ...this.kit.climbs.hatches.filter((h) => h.needs.length).map((h) => ({
+      needs: h.needs, x: h.at[0], y: h.at[1] - 0.16, z: h.at[2], hx: h.r + 1.2, hy: 0.15, hz: h.r + 1.2,
+    }))];
     this.drafts = plan.links.filter((l) => l.kind === 'updraft').map((l) => {
       const p = l.path[l.path.length - 2], q = l.path[l.path.length - 3] ?? p;
       return { id: l.id, x: (p[0] + q[0]) / 2, z: (p[2] + q[2]) / 2, r: M.updraftRadius + 0.6, y0: l.a.at[1] - 1, y1: Math.max(p[1], l.b.at[1]) + 5, lift: M.updraftLift, needs: l.needs };
@@ -67,10 +81,11 @@ export class City {
   /** One cell for core/stream.ts: only the anchors, updrafts and nets this state of the story has. */
   live(id: CellId, state: CityState): LiveCell {
     const c = this.cell(id), open = (o: { readonly needs: readonly Condition[] }): boolean => o.needs.every((n) => state[n]);
-    const nets = state.netsCut ? [] : this.nets(id), mesh = new MeshMaker();
+    const nets = state.netsCut ? [] : this.nets(id), doors = this.doors.filter((d) => cellOf(d.x, d.y, d.z) === id && !open(d)), mesh = new MeshMaker();
     for (const b of nets) mesh.box(b, 'net');
+    for (const b of doors) mesh.box(b, 'door');
     return {
-      boxes: [...c.boxes, ...nets], tris: c.tris, updrafts: c.updrafts.filter(open),
+      boxes: [...c.boxes, ...nets, ...doors.map(({ x, y, z, hx, hy, hz, rot }) => ({ x, y, z, hx, hy, hz, rot }))], tris: c.tris, updrafts: c.updrafts.filter(open),
       anchors: c.anchors.filter(open).map((a) => ({ id: a.id, x: a.x, y: a.y, z: a.z, land: { x: a.land[0], y: a.land[1], z: a.land[2] } })),
       mesh: join(c.mesh, mesh.done()), dress: this.dress(id, c),
     };
