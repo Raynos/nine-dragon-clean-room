@@ -6,17 +6,17 @@ import * as THREE from 'three/webgpu';
 import {
   attribute, positionWorld, positionView, normalWorldGeometry, normalViewGeometry, texture, vec2, vec3, float,
   floor, fract, abs, step, smoothstep, mix, min, max, dot, normalize, hash, exp, sin, clamp, dFdx, dFdy, fwidth,
-  cameraPosition, uniform, sqrt,
-} from 'three/tsl';
+  cameraPosition, uniform, sqrt, screenCoordinate,
+} from './tsl';
 import { S } from './geo';
 import type { LampField } from './lamps';
-import type { Tier } from './tier';
+import type { LookTier } from './tier';
 
 type N = any;
 
 /** What every look material shares. Built once by createLook(). */
 export interface LookCtx {
-  tier: Tier;
+  tier: LookTier;
   noise: THREE.Texture;
   lamps: LampField;
   /** seconds; the app sets it, so a clip can step it by hand */
@@ -210,6 +210,46 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   const core = dot(Ng, V).abs().mul(0.6).add(0.55);
   const self = is(S.emissive).mul(base).mul(flick).mul(core);
   mat.emissiveNode = albWet.mul(fill).add(self);
+  return mat;
+}
+
+/** Pattern ids for the see-through material, in aCol.a. */
+export const MESH = { bars: 0, chain: 1, grid: 2, lattice: 3 } as const;
+
+/** Bars, chain-link, grating and lattice: thin metal as a cut-out on a quad, so a cage costs ten triangles.
+ *  Near, the cut is crisp; far, where a bar is thinner than a pixel, it dithers to its true coverage. */
+export function makeMeshMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
+  const mat = new THREE.MeshStandardNodeMaterial({ side: THREE.DoubleSide });
+  const aCol = attribute('aCol', 'vec4'), aFace = attribute('aFace', 'vec4');
+  const seed = attribute('aSeed', 'float'), tint = attribute('aTint', 'vec3');
+  const pid = floor(aCol.a.add(0.02));
+  const tintable = step(0.25, fract(aCol.a.add(0.02)));
+  const is = (id: number) => step(abs(pid.sub(id)), 0.25);
+  const fu = aFace.x, fv = aFace.y;
+  const line = (coord: N, pitch: number, width: number) => {
+    const d = abs(fract(coord.div(pitch)).sub(0.5)).mul(pitch);
+    // coverage of a bar of this width under a pixel of this size; many bars a pixel settle to their mean
+    const fw = fwidth(coord).max(1e-5);
+    const one = clamp(float(width / 2).sub(d).div(fw).add(0.5), 0, 1).mul(clamp(float(width * 2).div(fw), 0, 1));
+    return mix(one, float(width / pitch), smoothstep(0.3, 0.7, fw.div(pitch)));
+  };
+  const bars = max(line(fu, 0.11, 0.016), line(fv, 0.5, 0.02));
+  const chain = max(line(fu.add(fv), 0.085, 0.009), line(fu.sub(fv), 0.085, 0.009));
+  const grid = max(line(fu, 0.045, 0.01), line(fv, 0.09, 0.012));
+  const lattice = max(line(fu.add(fv), 0.16, 0.035), line(fu.sub(fv), 0.16, 0.035));
+  const cov = is(MESH.bars).mul(bars).add(is(MESH.chain).mul(chain)).add(is(MESH.grid).mul(grid)).add(is(MESH.lattice).mul(lattice));
+  const P = positionWorld, Ng = normalWorldGeometry;
+  const ign = fract(float(52.9829189).mul(fract(dot(screenCoordinate.xy.add(ctx.time.mul(60).floor().mul(5.588)), vec2(0.06711056, 0.00583715)))));
+  mat.maskNode = cov.greaterThan(ign.mul(0.9).add(0.05));
+  const nC = texture(ctx.noise, wallUV().mul(2.9).add(seed));
+  const rust = smoothstep(0.45, 0.7, nC.r.mul(0.6).add(nC.a.mul(0.4)));
+  const base = aCol.rgb.mul(mix(vec3(1), tint, tintable));
+  const alb = mix(base, mix(RUST_DARK, RUST_LIGHT, nC.g), rust.mul(0.7));
+  mat.colorNode = alb;
+  mat.roughnessNode = mix(float(0.35), float(0.8), rust);
+  mat.metalnessNode = float(0.5).mul(float(1).sub(rust));
+  mat.emissiveNode = alb.mul(ctx.lamps.at(P).mul(ctx.lamps.gain).mul(1 / Math.PI));
+  void Ng;
   return mat;
 }
 

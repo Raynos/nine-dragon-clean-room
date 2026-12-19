@@ -102,6 +102,35 @@ export class Geo {
     return this;
   }
 
+  /** A quad with its own face coordinates: fa..fd are [u, v] in metres on a face W by H. */
+  quadF(a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, d: THREE.Vector3, fa: [number, number], fb: [number, number], fc: [number, number], fd: [number, number], W: number, H: number): this {
+    _n.copy(_b.copy(b).sub(a)).cross(_c.copy(d).sub(a)).normalize();
+    const n = _n.clone();
+    const i0 = this.vert(a, n, fa[0], fa[1], W, H);
+    this.vert(b, n, fb[0], fb[1], W, H);
+    this.vert(c, n, fc[0], fc[1], W, H);
+    this.vert(d, n, fd[0], fd[1], W, H);
+    this.idx.push(i0, i0 + 1, i0 + 2, i0, i0 + 2, i0 + 3);
+    return this;
+  }
+
+  /** An upright rectangle facing +z, as a piece of a bigger face whose corner is (ox, oy) and size W by H. */
+  rectZ(x0: number, y0: number, x1: number, y1: number, z: number, ox = x0, oy = y0, W = x1 - x0, H = y1 - y0): this {
+    return this.quadF(
+      new THREE.Vector3(x0, y0, z), new THREE.Vector3(x1, y0, z), new THREE.Vector3(x1, y1, z), new THREE.Vector3(x0, y1, z),
+      [x0 - ox, y0 - oy], [x1 - ox, y0 - oy], [x1 - ox, y1 - oy], [x0 - ox, y1 - oy], W, H);
+  }
+
+  /** The four inner faces of a rectangular hole cut back from z0 to z1 (z1 < z0), facing into the hole. */
+  reveal(x0: number, y0: number, x1: number, y1: number, z0: number, z1: number): this {
+    const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
+    this.quad(V(x0, y0, z0), V(x0, y0, z1), V(x0, y1, z1), V(x0, y1, z0)); // left, faces +x
+    this.quad(V(x1, y0, z1), V(x1, y0, z0), V(x1, y1, z0), V(x1, y1, z1)); // right, faces -x
+    this.quad(V(x0, y0, z1), V(x0, y0, z0), V(x1, y0, z0), V(x1, y0, z1)); // bottom, faces +y
+    this.quad(V(x0, y1, z0), V(x0, y1, z1), V(x1, y1, z1), V(x1, y1, z0)); // top, faces -y
+    return this;
+  }
+
   /** A box centred at (x, y, z). `skip` drops faces by the PX..NZ flags. */
   box(w: number, h: number, d: number, x = 0, y = 0, z = 0, skip = 0): this {
     const x0 = x - w / 2, x1 = x + w / 2, y0 = y - h / 2, y1 = y + h / 2, z0 = z - d / 2, z1 = z + d / 2;
@@ -208,7 +237,7 @@ export class Geo {
     for (let i = 0; i < n - 1; i++) {
       for (let j = 0; j < seg; j++) {
         const a = base + i * (seg + 1) + j, b = a + 1, c = a + seg + 1, d = c + 1;
-        this.idx.push(a, c, b, b, c, d);
+        this.idx.push(a, b, c, b, d, c);
       }
     }
     if (caps) {
@@ -230,7 +259,7 @@ export class Geo {
           void i;
         }
         for (let j = 0; j < seg; j++) {
-          if (end === 0) this.idx.push(c0, start + j, start + j + 1); else this.idx.push(c0, start + j + 1, start + j);
+          if (end === 0) this.idx.push(c0, start + j + 1, start + j); else this.idx.push(c0, start + j, start + j + 1);
         }
       }
     }

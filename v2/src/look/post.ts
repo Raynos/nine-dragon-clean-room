@@ -7,7 +7,7 @@ import * as THREE from 'three/webgpu';
 import {
   pass, mrt, output, velocity, normalView, packNormalToRGB, unpackRGBToNormal, sample, renderOutput, vec3, vec4, float, uniform,
   screenUV, mix, smoothstep, dot, max, length, hash, luminance,
-} from 'three/tsl';
+} from './tsl';
 import { ao } from 'three/addons/tsl/display/GTAONode.js';
 import { traa } from 'three/addons/tsl/display/TRAANode.js';
 import { bloom } from 'three/addons/tsl/display/BloomNode.js';

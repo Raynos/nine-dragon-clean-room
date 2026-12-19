@@ -1,0 +1,179 @@
+// The look kit's front door. createLook() builds the shared pieces (noise, sign
+// atlas, lamp field, materials, kit, air); the caller places modules into chunks,
+// then finish() bakes the lamps, captures the environment, builds the post chain
+// and warms every shader, so nothing compiles after the first frame is shown.
+import * as THREE from 'three/webgpu';
+import { uniform } from './tsl';
+import { ClusteredLighting } from 'three/addons/lighting/ClusteredLighting.js';
+import type { Tier } from '../render/tier';
+import { lookTier, type LookTier } from './tier';
+import { bakeNoise } from './noise';
+import { LampField, type Lamp } from './lamps';
+import { makeKitMaterial, makeMeshMaterial, type LookCtx } from './surface';
+import { makeGlassMaterial } from './glass';
+import { SignAtlas, makeSignMaterial, SIGNS } from './signs';
+import { makeWetGround, type WetGround } from './ground';
+import { makeAir, type Air } from './air';
+import { makePost, type Post, type Grade } from './post';
+import { Kit, KitChunk, LAYER_SMALL } from './kit';
+import { registerModules } from './modules';
+
+export * from './geo';
+export * from './kit';
+export * from './modules';
+export { SIGNS } from './signs';
+export type { Lamp } from './lamps';
+export type { LookTier } from './tier';
+
+export interface LookOpts {
+  /** the box the lamp field covers, in metres */
+  fieldMin: THREE.Vector3;
+  fieldMax: THREE.Vector3;
+  fieldCell?: number;
+  /** height of the wet ground's mirror plane */
+  groundY?: number;
+  grade?: Grade;
+  /** override tier rows for an experiment */
+  tweak?: Partial<LookTier>;
+}
+
+export interface SignOpts {
+  /** board depth in metres */
+  depth?: number;
+  /** emissive gain; default by style */
+  gain?: number;
+  /** 0..1: how often the tube drops out */
+  flicker?: number;
+  /** false: no lamp for this sign */
+  lamp?: boolean;
+}
+
+export interface Anchor { x: number; y: number; z: number; module: string }
+
+export class Look {
+  readonly tier: LookTier;
+  readonly ctx: LookCtx;
+  readonly kit: Kit;
+  readonly lamps: LampField;
+  readonly atlas: SignAtlas;
+  readonly air: Air;
+  readonly ground: WetGround;
+  readonly materials: Record<string, THREE.Material>;
+  readonly anchors: Anchor[] = [];
+  post!: Post;
+  readonly isGL: boolean;
+  readonly time = uniform(0);
+  readonly wet = uniform(1);
+  envIntensity = 0.55;
+  timings: Record<string, number> = {};
+  private cubeRT: THREE.CubeRenderTarget | null = null;
+
+  constructor(readonly renderer: THREE.WebGPURenderer, readonly scene: THREE.Scene, readonly camera: THREE.PerspectiveCamera, base: Tier, readonly opts: LookOpts) {
+    const t0 = performance.now();
+    this.isGL = (renderer.backend as any).isWebGLBackend === true;
+    this.tier = { ...lookTier(base), ...(opts.tweak ?? {}) };
+    if (this.isGL) this.tier.clustered = false;
+    if (this.tier.clustered) (renderer as any).lighting = new ClusteredLighting(256, 32, 24, 32);
+    const noise = bakeNoise();
+    this.timings.noise = performance.now() - t0;
+    this.lamps = new LampField(opts.fieldMin, opts.fieldMax, opts.fieldCell ?? 1);
+    this.ctx = { tier: this.tier, noise, lamps: this.lamps, time: this.time, wet: this.wet, isGL: this.isGL };
+    this.atlas = new SignAtlas();
+    this.ground = makeWetGround(this.ctx, opts.groundY ?? 0);
+    scene.add(this.ground.target);
+    this.materials = {
+      kit: makeKitMaterial(this.ctx),
+      glass: makeGlassMaterial(this.ctx),
+      sign: makeSignMaterial(this.ctx, this.atlas),
+      mesh: makeMeshMaterial(this.ctx),
+      ground: this.ground.material,
+    };
+    this.kit = new Kit(this.tier, this.materials);
+    this.kit.sinks = {
+      lamp: l => this.lamps.add(l),
+      steam: (x, y, z, s) => this.air.addSteam(x, y, z, s),
+      anchor: (x, y, z, module) => this.anchors.push({ x, y, z, module }),
+    };
+    registerModules(this.kit);
+    this.air = makeAir(this.ctx, scene);
+    camera.layers.enable(LAYER_SMALL);
+  }
+
+  /** Load what needs the network or the font system: the sign atlas. */
+  async load(): Promise<void> {
+    await this.atlas.load(SIGNS);
+    this.timings.signs = this.atlas.loadMs;
+  }
+
+  lamp(l: Lamp): Lamp { return this.lamps.add(l); }
+
+  /** Place a sign by id from SIGNS. `m` is position and yaw only; `height` is the board's height in metres. */
+  sign(chunk: KitChunk, id: string, m: THREE.Matrix4, height: number, o: SignOpts = {}): void {
+    const r = this.atlas.rect(id);
+    const style = r.spec.style;
+    const w = height * r.aspect, d = o.depth ?? (style === 'paint' ? 0.06 : 0.16);
+    const gain = o.gain ?? (style === 'neon' ? 3.4 : style === 'box' ? 1.5 : 0);
+    const s = new THREE.Matrix4().makeScale(w, height, d);
+    const full = new THREE.Matrix4().multiplyMatrices(m, s);
+    const seed = (Math.abs(m.elements[12] * 0.731 + m.elements[13] * 0.317 + m.elements[14] * 0.559) % 1);
+    chunk.add('sign', full, seed, { tint: [gain, style === 'paint' ? 1 : 0, o.flicker ?? (style === 'neon' ? 0.5 : 0)], data: [r.u, r.v, r.du, r.dv] });
+    if (gain > 0 && o.lamp !== false) {
+      const p = new THREE.Vector3().setFromMatrixPosition(m);
+      const pk = Math.max(r.r, r.g, r.b, 1e-3);
+      const area = w * height;
+      this.lamps.add({ x: p.x, y: p.y, z: p.z, r: r.r / pk, g: r.g / pk, b: r.b / pk, power: Math.min(30, (style === 'neon' ? 5 : 3.5) * area + 3), radius: Math.min(15, 6 + Math.sqrt(area) * 3), flicker: style === 'neon' ? seed + 0.01 : 0 });
+    }
+  }
+
+  /** After everything is placed: bake lamps, capture the environment, build the post chain, warm the shaders. */
+  async finish(envAt: THREE.Vector3): Promise<void> {
+    const { scene, renderer, camera } = this;
+    let t = performance.now();
+    this.lamps.bake();
+    this.lamps.makePool(scene, this.tier);
+    this.lamps.assign(camera, 0);
+    this.timings.lampBake = performance.now() - t;
+    this.air.buildSteam(scene);
+
+    // the scene itself as the environment (bible law 7): one cube, captured once
+    t = performance.now();
+    this.cubeRT = new THREE.CubeRenderTarget(128, { type: THREE.HalfFloatType });
+    const cubeCam = new THREE.CubeCamera(0.5, 700, this.cubeRT);
+    cubeCam.position.copy(envAt);
+    cubeCam.update(renderer as any, scene);
+    this.timings.envJs = performance.now() - t;
+    await (renderer.backend as any).device?.queue?.onSubmittedWorkDone?.();
+    scene.environment = this.cubeRT.texture;
+    scene.environmentIntensity = this.envIntensity;
+    this.timings.env = performance.now() - t;
+
+    t = performance.now();
+    this.post = makePost(renderer, scene, camera, this.ctx, this.opts.grade ?? 'a');
+    for (const name of ['rain', 'splashes', 'steam']) {
+      const o = scene.getObjectByName(name) as THREE.Mesh | undefined;
+      if (o) this.post.transparent(o.material as THREE.Material);
+    }
+    // the mirror camera skips small dressing and weather
+    const refl: any = this.ground.reflection;
+    const base = refl.reflector ?? refl._reflectorBaseNode;
+    if (base?.getVirtualCamera) base.getVirtualCamera(camera).layers.set(0);
+    // warm-up through the real pipeline (bible 1.5): compile what the frame uses, before it is shown
+    this.frame(0);
+    this.timings.warmJs = performance.now() - t;
+    await (renderer.backend as any).device?.queue?.onSubmittedWorkDone?.();
+    this.timings.warm = performance.now() - t;
+  }
+
+  /** One frame. `time` in seconds; pass a fixed step to render a clip. */
+  frame(time: number): void {
+    this.time.value = time;
+    this.lamps.assign(this.camera, time);
+    this.post.render();
+  }
+}
+
+export async function createLook(renderer: THREE.WebGPURenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, tier: Tier, opts: LookOpts): Promise<Look> {
+  const look = new Look(renderer, scene, camera, tier, opts);
+  await look.load();
+  return look;
+}

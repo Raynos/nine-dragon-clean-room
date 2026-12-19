@@ -7,7 +7,7 @@ import * as THREE from 'three/webgpu';
 import {
   attribute, positionWorld, normalWorldGeometry, cameraPosition, uv, vec2, vec3, float, step, smoothstep, mix, min, max,
   dot, normalize, hash, abs, fract, floor, sin, texture, clamp, length, exp,
-} from 'three/tsl';
+} from './tsl';
 import type { LookCtx } from './surface';
 
 type N = any;
@@ -64,16 +64,16 @@ export function makeGlassMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial 
   back = mix(back, vec3(0.75, 0.1, 0.06), pic); // a red almanac or a door god
   back = mix(back, vec3(0.12, 0.08, 0.05), shelf);
   const floorC = mix(vec3(0.2, 0.13, 0.09), vec3(0.3, 0.3, 0.28), step(0.5, h4));
-  let room: N = back.mul(onBack).add(wc.mul(0.9).mul(onSide)).add(floorC.mul(onFloor)).add(vec3(0.7, 0.7, 0.66).mul(onCeil));
+  let room: N = back.mul(onBack).add(wc.mul(0.9).mul(onSide)).add(floorC.mul(onFloor)).add(wc.mul(0.5).add(0.22).mul(onCeil));
   // the room's own lamp: a tube or a bulb under the ceiling
   const lampP = vec3(W.mul(h2.mul(0.8).add(0.1)), H.add(head).sub(0.12), D.mul(h1.mul(0.4).add(0.3)));
   const ld = hit.sub(lampP);
-  const tube = step(0.55, h3); // fluorescent tubes are long across the room
+  const tube = step(0.68, h3); // fluorescent tubes are long across the room
   const dl = length(vec3(ld.x.mul(mix(float(1), float(0.45), tube)), ld.y, ld.z));
   const lampCol = mix(mix(vec3(1.0, 0.56, 0.2), vec3(1.0, 0.72, 0.4), step(0.3, h4)), mix(vec3(0.72, 1.0, 0.86), vec3(0.85, 0.93, 1.0), step(0.8, h4)), tube);
-  const lampI = h1.mul(1.6).add(1.4);
-  const lit = lampCol.mul(lampI).div(dl.mul(dl).add(0.5));
-  const bulb = exp(dl.mul(dl).mul(-90)).mul(onCeil).mul(6);
+  const lampI = h1.mul(1.3).add(1.0);
+  const lit = lampCol.mul(lampI).div(dl.mul(dl).add(1.3));
+  const bulb = exp(dl.mul(dl).mul(-60)).mul(onCeil).mul(5);
   // a television throws a cold flicker in some
   const tvOn = step(0.82, h2);
   const tvP = vec3(W.mul(0.5), float(0.1), D.sub(0.3));
@@ -87,9 +87,9 @@ export function makeGlassMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial 
   room = room.mul(lit.add(tvL).add(altar)).add(lampCol.mul(bulb));
 
   // in the pane: curtains from one side, or blinds, or a dirty film
-  const kind = floor(h4.mul(5));
-  const curtain = step(abs(kind.sub(1)), 0.5).add(step(abs(kind.sub(3)), 0.5));
-  const cEdge = h2.mul(0.5).add(0.2);
+  const kind = floor(fract(h4.mul(7.3)).mul(5));
+  const curtain = step(abs(kind.sub(1)), 0.5).add(step(abs(kind.sub(3)), 0.5)).add(step(abs(kind.sub(4)), 0.5));
+  const cEdge = h2.mul(0.7).add(0.25);
   const fromLeft = step(0.5, h1);
   const cu = mix(uvn.x, uvn.x.oneMinus(), fromLeft);
   const cCover = curtain.mul(step(cu, cEdge));
@@ -112,7 +112,7 @@ export function makeGlassMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial 
   const clear = mix(float(1), float(0.45), film);
 
   // lit or dark: more dark flats than lit ones, by seed and the bay's own bias
-  const on = step(h1.mul(0.999), data.w.add(0.58));
+  const on = step(fract(h1.mul(3.7).add(h3)), data.w.add(0.46));
   const dim = mix(float(0.03), float(1), on);
   const inside = pane.mul(clear).mul(dim).mul(float(1).sub(bars));
 

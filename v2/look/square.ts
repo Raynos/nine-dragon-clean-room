@@ -1,0 +1,227 @@
+// The proof scene: one corner of Dragon Gate Square (龍門廣場), about 60 by 60 m,
+// built only from the look kit. The square's floor is y = 0. You arrive from the
+// south over a gangway (z > 0), with stalls along the west wall, the Fook Tak
+// temple to the north, the bounty wall to the east, the drop into the Throat
+// beyond the east railing, and the Spire far above up the north alley.
+import * as THREE from 'three/webgpu';
+import { Look, BAY_W, ST, Geo, S, V3, xform, KitChunk } from '../src/look/index';
+import { dressFacade } from '../src/look/facade';
+import { temple, bountyWall, lanternString, cableSpan, skyBridge, monorailBeam, monorailTrain, spireGeo, slab } from '../src/look/sets';
+import { rng } from '../src/look/rng';
+
+// the plan, on the 3.2 m bay grid
+export const SQ = { x0: -11.2, x1: 17.6, z0: -44.8, z1: 0, bridgeHalf: 4.8, bridgeZ: 14.4, alleyHalf: 4.8, alleyZ: -92.8, canyonX: 49.6 };
+export const FIELD = { min: new THREE.Vector3(-16, -4, -50), max: new THREE.Vector3(22, 28, 16) };
+
+export interface Square {
+  group: THREE.Group;
+  train: THREE.Object3D;
+  /** advance what moves */
+  update(time: number): void;
+  ground: THREE.Mesh;
+}
+
+function quadGeo(rects: [number, number, number, number][], y: number): THREE.BufferGeometry {
+  const pos: number[] = [], nor: number[] = [], idx: number[] = [];
+  for (const [x0, z0, x1, z1] of rects) {
+    const b = pos.length / 3;
+    pos.push(x0, y, z1, x1, y, z1, x1, y, z0, x0, y, z0);
+    nor.push(0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0);
+    idx.push(b, b + 1, b + 2, b, b + 2, b + 3);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+  g.setIndex(idx);
+  return g;
+}
+
+export function buildSquare(look: Look): Square {
+  const { tier, scene } = look;
+  const chunk = look.kit.chunk();
+  const group = new THREE.Group();
+  const r = rng(260);
+
+  // how much detail a bay gets, by its distance from where the hero can stand
+  const playable = new THREE.Box3(new THREE.Vector3(SQ.x0, 0, SQ.z0), new THREE.Vector3(SQ.x1, 3, SQ.bridgeZ));
+  const detail = (p: THREE.Vector3) => {
+    const d = playable.distanceToPoint(p);
+    return (d < tier.bayDetailDist ? 1 : 0) | (d < tier.dressDist ? 2 : 0);
+  };
+  const far = () => 0;
+
+  // ---- the ground: wet paving on the square, the gangway and the alley ----
+  const ground = new THREE.Mesh(quadGeo([
+    [SQ.x0, SQ.z0, SQ.x1, SQ.z1],
+    [-SQ.bridgeHalf, SQ.z1, SQ.bridgeHalf, SQ.bridgeZ + 26],
+    [-SQ.alleyHalf, SQ.alleyZ, SQ.alleyHalf, SQ.z0],
+  ], 0), look.materials.ground);
+  ground.name = 'ground';
+  group.add(ground);
+  look.air.setOpenGround(SQ.x0, SQ.x1, SQ.z0, SQ.bridgeZ, 0);
+  look.lamps.occlude(-200, -30, -200, 200, -0.01, 200);
+
+  // ---- the blocks: west (L), north-west (BL), north-east (BR), the east tower (RT) ----
+  const fl = (h: number) => Math.round(h / ST);
+  // west wall, facing +x, from the gangway's gap to the north corner
+  dressFacade(look, chunk, { x: SQ.x0, y: 0, z: 16, yaw: Math.PI / 2, bays: 19, floors: fl(112), seed: 1, shops: true, detail, signs: 9 });
+  dressFacade(look, chunk, { x: SQ.x0, y: -ST * 12, z: 16, yaw: Math.PI / 2, bays: 5, floors: 12, seed: 11, detail });
+  look.lamps.occlude(SQ.x0 - 30, -5, -60, SQ.x0, 200, 20);
+  // north-west block, facing +z
+  dressFacade(look, chunk, { x: SQ.x0, y: 0, z: SQ.z0, yaw: 0, bays: 2, floors: fl(126), seed: 2, shops: true, detail, signs: 2 });
+  look.lamps.occlude(SQ.x0, -5, SQ.z0 - 40, -SQ.alleyHalf, 200, SQ.z0);
+  // north-east block, facing +z
+  dressFacade(look, chunk, { x: SQ.alleyHalf, y: 0, z: SQ.z0, yaw: 0, bays: 4, floors: fl(98), seed: 3, shops: true, detail, signs: 3 });
+  look.lamps.occlude(SQ.alleyHalf, -5, SQ.z0 - 40, 40, 200, SQ.z0);
+  // the alley's two walls, running north
+  const alleyBays = Math.round((SQ.z0 - SQ.alleyZ) / BAY_W);
+  dressFacade(look, chunk, { x: -SQ.alleyHalf, y: 0, z: SQ.z0, yaw: Math.PI / 2, bays: alleyBays, floors: fl(126), seed: 4, shops: true, detail, signs: 6 });
+  dressFacade(look, chunk, { x: SQ.alleyHalf, y: 0, z: SQ.alleyZ, yaw: -Math.PI / 2, bays: alleyBays, floors: fl(98), seed: 5, shops: true, detail, signs: 6 });
+  // the east tower: its west face on the square, its south face on the Throat
+  const rtZ = -25.6, rtX1 = SQ.x1 + 16;
+  dressFacade(look, chunk, { x: SQ.x1, y: 0, z: SQ.z0, yaw: -Math.PI / 2, bays: 6, floors: fl(105), seed: 6, shops: true, detail, signs: 5 });
+  dressFacade(look, chunk, { x: SQ.x1, y: 0, z: rtZ, yaw: 0, bays: 5, floors: fl(105), seed: 7, detail, signs: 3 });
+  dressFacade(look, chunk, { x: SQ.x1, y: -ST * 30, z: rtZ, yaw: 0, bays: 5, floors: 30, seed: 17, detail });
+  look.lamps.occlude(SQ.x1, -5, SQ.z0, rtX1, 200, rtZ);
+
+  // ---- the Throat: its far wall, its north end, and the faces under the square ----
+  dressFacade(look, chunk, { x: SQ.canyonX, y: -ST * 30, z: -64, yaw: -Math.PI / 2, bays: 32, floors: 60, seed: 8, detail, signs: 0 });
+  dressFacade(look, chunk, { x: rtX1, y: -ST * 30, z: -64, yaw: 0, bays: 5, floors: 60, seed: 9, detail });
+  dressFacade(look, chunk, { x: rtX1, y: -ST * 30, z: rtZ, yaw: Math.PI / 2, bays: 12, floors: 60, seed: 10, detail });
+  // under the square's east and south edges
+  dressFacade(look, chunk, { x: SQ.x1, y: -ST * 30, z: 0, yaw: Math.PI / 2, bays: 8, floors: 30, seed: 12, detail });
+  dressFacade(look, chunk, { x: SQ.bridgeHalf, y: -ST * 30, z: 0, yaw: 0, bays: 4, floors: 30, seed: 13, detail });
+  dressFacade(look, chunk, { x: SQ.x0, y: -ST * 12, z: 0, yaw: 0, bays: 2, floors: 12, seed: 14, detail });
+  // the gate block to the south: the covered road comes in through its arch
+  const gateSkip = (bay: number, floor: number) => floor < 2 && bay >= 14 && bay <= 16;
+  dressFacade(look, chunk, { x: SQ.canyonX, y: 0, z: SQ.bridgeZ, yaw: Math.PI, bays: 23, floors: fl(84), seed: 15, detail, skip: gateSkip, signs: 4 });
+  dressFacade(look, chunk, { x: SQ.canyonX, y: -ST * 30, z: SQ.bridgeZ, yaw: Math.PI, bays: 23, floors: 30, seed: 16, detail: far });
+  look.lamps.occlude(-60, -5, SQ.bridgeZ, -SQ.bridgeHalf, 200, SQ.bridgeZ + 30);
+  look.lamps.occlude(SQ.bridgeHalf, -5, SQ.bridgeZ, 60, 200, SQ.bridgeZ + 30);
+  look.lamps.occlude(-SQ.bridgeHalf, 7, SQ.bridgeZ, SQ.bridgeHalf, 200, SQ.bridgeZ + 30);
+
+  // roofs and soffits the bays leave open
+  slab(chunk, SQ.x0 - 20, fl(112) * ST, -60, SQ.x0, fl(112) * ST + 1, 16);
+  slab(chunk, SQ.x0, fl(126) * ST, -100, -SQ.alleyHalf, fl(126) * ST + 1, SQ.z0);
+  slab(chunk, SQ.alleyHalf, fl(98) * ST, -100, SQ.x1, fl(98) * ST + 1, SQ.z0);
+  slab(chunk, SQ.x1, fl(105) * ST, SQ.z0, rtX1, fl(105) * ST + 1, rtZ);
+  // the square's edge beams and the gangway's girders
+  slab(chunk, SQ.x1 - 0.4, -1.2, rtZ, SQ.x1 + 0.3, -0.02, 0, 0x6f6c66);
+  slab(chunk, SQ.bridgeHalf, -1.2, -0.4, SQ.x1 + 0.3, -0.02, 0.3, 0x6f6c66);
+  slab(chunk, SQ.x0, -1.2, -0.4, -SQ.bridgeHalf, -0.02, 0.3, 0x6f6c66);
+  for (const sx of [-1, 1]) slab(chunk, sx * SQ.bridgeHalf - 0.25, -1.0, 0, sx * SQ.bridgeHalf + 0.25, -0.02, SQ.bridgeZ, 0x4a2a20, S.paintedMetal);
+  // the covered road inside the gate
+  slab(chunk, -SQ.bridgeHalf - 0.5, 0, SQ.bridgeZ, -SQ.bridgeHalf, 7, SQ.bridgeZ + 26, 0x77746c);
+  slab(chunk, SQ.bridgeHalf, 0, SQ.bridgeZ, SQ.bridgeHalf + 0.5, 7, SQ.bridgeZ + 26, 0x77746c);
+  slab(chunk, -SQ.bridgeHalf, 7, SQ.bridgeZ, SQ.bridgeHalf, 7.5, SQ.bridgeZ + 26, 0x67645c);
+  slab(chunk, -SQ.bridgeHalf, 0, SQ.bridgeZ + 26, SQ.bridgeHalf, 7, SQ.bridgeZ + 26.5, 0x4a4844);
+  for (let i = 0; i < 4; i++) chunk.add('tube.light', xform((i % 2 ? 1.6 : -1.6), 6.8, SQ.bridgeZ + 3 + i * 6, Math.PI / 2), i * 0.21, { lampScale: i === 0 ? 1 : 0 });
+  look.sign(chunk, 'square', xform(0, 5.6, SQ.bridgeZ - 0.12, Math.PI), 1.0, { depth: 0.08 });
+  look.sign(chunk, 'peace', xform(0, 7.6, SQ.bridgeZ - 0.14, Math.PI), 0.8, { depth: 0.08 });
+
+  // ---- the temple, the bounty wall, the market ----
+  temple(look, chunk, -1.5, 0, -35.5, 0);
+  bountyWall(look, chunk, 13.4, 0, -22.6, -0.72);
+  const stallRow = (x: number, zs: number[], yaw: number, v0: number) => zs.forEach((sz, i) => {
+    const seed = (i * 0.37 + 0.11 + v0 * 0.2) % 1;
+    const dir = yaw > 0 ? 1 : -1; // +1: the front faces +x
+    chunk.add('stall', xform(x, 0, sz, yaw), seed, { variant: (i + v0) % 3, tint: [[1, 1, 1], [1, 0.9, 0.85], [0.9, 1, 0.95]][i % 3] as [number, number, number] });
+    look.lamps.occlude(Math.min(x - dir * 1.3, x + dir * 1.9), 2.35, sz - 1.6, Math.max(x - dir * 1.3, x + dir * 1.9), 2.95, sz + 1.6);
+    look.lamps.occlude(Math.min(x - dir * 1.2, x - dir * 1.0), 0, sz - 1.5, Math.max(x - dir * 1.2, x - dir * 1.0), 2.6, sz + 1.5);
+    for (let k = 0; k < 2; k++) chunk.add('stool', xform(x + dir * (2.3 + r.range(0, 0.6)), 0, sz + r.range(-1.2, 1.2)), r(), { tint: [1, r.range(0.8, 1), r.range(0.8, 1)] });
+    if (i % 2 === 0) chunk.add('crate', xform(x + dir * 1.9, 0, sz + 1.75, r.range(0, 1)), r(), { tint: r.pick([[0.2, 0.4, 0.75], [0.7, 0.2, 0.15], [0.25, 0.55, 0.35]] as [number, number, number][]) });
+  });
+  // the west row, hard against the wall, and a short row out on the east side of the paving
+  const stallX = SQ.x0 + 2.9;
+  stallRow(stallX, [-3.4, -7.9, -12.4, -16.9, -21.4], Math.PI / 2, 0);
+  stallRow(8.3, [-8.6, -13.1], Math.PI / 2, 1);
+  look.sign(chunk, 'tea', xform(stallX + 1.7, 3.5, -10.2, Math.PI / 2), 1.0, { depth: 0.2 });
+  look.sign(chunk, 'teahouse', xform(SQ.x0 + 0.12, 3.9, -26.4, Math.PI / 2), 0.9);
+  look.sign(chunk, 'noodle', xform(8.3 + 1.7, 3.4, -10.8, Math.PI / 2), 0.9, { depth: 0.2 });
+  // planters and an umbrella by the temple steps
+  for (const [px, pz] of [[-7.6, -28.6], [4.6, -28.6], [-8.4, -30.4], [5.4, -30.4]] as [number, number][]) chunk.add('planter', xform(px, 0, pz, r() * 6, 1.25), r());
+  chunk.add('umbrella', xform(6.9, 0, -27.0, 0.4), 0.5, { tint: [1, 0.85, 0.6] });
+
+  // ---- the hero signs of the mockup ----
+  look.sign(chunk, 'kowloon-cyan', xform(SQ.x0 + 2.0, 13.5, -5.6, Math.PI / 2), 6.0, { depth: 0.22, gain: 4 });
+  chunk.add('sign.bracket', xform(SQ.x0, 16.7, -5.6, 0), 0);
+  look.sign(chunk, 'wanhinglung', xform(SQ.x1 - 1.6, 16, -30.5, -Math.PI / 2), 6.2, { depth: 0.24, gain: 1.7 });
+  look.sign(chunk, 'taiping', xform(SQ.x1 - 0.1, 4.6, -36.5, -Math.PI / 2), 0.8);
+  look.sign(chunk, 'kowloon-red', xform(SQ.alleyHalf + 1.5, 20, SQ.z0 + 0.5, 0), 5.0, { depth: 0.2 });
+
+  // ---- railings round the open edges, with lamps on the posts ----
+  const rail = (ax: number, az: number, bx: number, bz: number, lamps = true) => {
+    const len = Math.hypot(bx - ax, bz - az), n = Math.max(1, Math.round(len / 2));
+    const yaw = Math.atan2(-(bz - az), bx - ax);
+    for (let i = 0; i < n; i++) {
+      const t = (i + 0.5) / n, s = len / n / 2;
+      chunk.add('railing', xform(ax + (bx - ax) * t, 0, az + (bz - az) * t, yaw, s, 1, 1), (i * 0.171 + ax * 0.07) % 1);
+      if (lamps && i % 3 === 0) chunk.add('railing.lamp', xform(ax + (bx - ax) * (i / n), 1.15, az + (bz - az) * (i / n)), 0.4, { lampScale: i % 6 === 0 ? 1 : 0.6 });
+    }
+    chunk.add('railing.post', xform(bx, 0, bz), 0.2);
+  };
+  rail(SQ.x1 - 0.15, -19.5, SQ.x1 - 0.15, -0.15);
+  rail(SQ.x1 - 0.15, -0.15, SQ.bridgeHalf, -0.15);
+  rail(SQ.bridgeHalf - 0.12, 0, SQ.bridgeHalf - 0.12, SQ.bridgeZ);
+  rail(-SQ.bridgeHalf + 0.12, SQ.bridgeZ, -SQ.bridgeHalf + 0.12, 0);
+  rail(-SQ.bridgeHalf, -0.15, SQ.x0 + 0.2, -0.15);
+
+  // ---- the rim stairs down into the Throat, along the east tower's foot ----
+  slab(chunk, SQ.x1, -0.3, rtZ, SQ.x1 + 3.0, 0, -19.5, 0x77746c, S.stone);
+  chunk.add('stairs', xform(SQ.x1 + 3.0 + 5.6, -ST, rtZ + 1.5, -Math.PI / 2), 0.4);
+  slab(chunk, SQ.x1 + 8.6, -ST - 0.3, rtZ, SQ.x1 + 12, -ST, rtZ + 6, 0x77746c, S.stone);
+  chunk.add('stairs', xform(SQ.x1 + 10.3, -2 * ST, rtZ + 6 + 5.6, Math.PI), 0.7);
+  rail(SQ.x1 + 3.0, -19.5, SQ.x1 + 0.1, -19.5, false);
+  chunk.add('railing.lamp', xform(SQ.x1 + 3.0, 1.15, -19.5), 0.9);
+
+  // ---- overhead: lantern strings, loose cables, bridges, the monorail ----
+  lanternString(look, chunk, V3(SQ.x0 + 0.3, 7.4, -5), V3(SQ.x1 - 0.3, 8.4, -9), 8, 1.6, 1);
+  lanternString(look, chunk, V3(SQ.x0 + 0.3, 8.0, -15), V3(SQ.x1 - 0.3, 8.6, -21), 8, 1.8, 2);
+  lanternString(look, chunk, V3(SQ.x0 + 0.3, 7.2, -27), V3(-8.4, 6.3, -31.2), 2, 0.3, 3);
+  lanternString(look, chunk, V3(5.4, 6.3, -31.2), V3(SQ.x1 - 0.3, 7.6, -27.5), 4, 0.6, 4);
+  lanternString(look, chunk, V3(stallX + 1.7, 2.75, -1.8), V3(stallX + 1.7, 2.75, -23.2), 8, 0.2, 5, 'bulb');
+  for (let i = 0; i < 9; i++) cableSpan(chunk, V3(SQ.x0, 11 + i * 4.5 + r.range(-1, 1), r.range(-40, -2)), V3(SQ.x1, 10 + i * 4.2 + r.range(-1, 1), r.range(-42, -26)), 40 + i);
+  for (let i = 0; i < 5; i++) cableSpan(chunk, V3(-SQ.alleyHalf, 9 + i * 5, SQ.z0 - 4 - i * 6), V3(SQ.alleyHalf, 10 + i * 5, SQ.z0 - 6 - i * 6), 60 + i);
+  // bridges: one low across the alley mouth, one high and deep in it, one from the east tower over the Throat
+  skyBridge(look, chunk, -SQ.alleyHalf, 14, SQ.z0 - 7, 0, SQ.alleyHalf * 2, 4);
+  skyBridge(look, chunk, -SQ.alleyHalf, 35, SQ.z0 - 24, 0, SQ.alleyHalf * 2, 5);
+  skyBridge(look, chunk, rtX1, 17.5, -8, 0, SQ.canyonX - rtX1, 7);
+  skyBridge(look, chunk, SQ.x1, 28, -33.0, Math.PI, SQ.x1 + SQ.alleyHalf, 3);
+  // the monorail: out of the gate block, along the west wall above the stalls, into the north-west tower
+  const railX = SQ.x0 + 4.2, railY = 22.5;
+  monorailBeam(chunk, railX, railY, SQ.bridgeZ + 2, Math.PI / 2, SQ.bridgeZ + 2 - SQ.z0 + 2, [8, 24, 40, 56]);
+  for (const pz of [SQ.bridgeZ + 2 - 8, SQ.bridgeZ + 2 - 24, SQ.bridgeZ + 2 - 40, SQ.bridgeZ + 2 - 56]) slab(chunk, SQ.x0, railY - 2.9, pz - 0.8, railX, railY - 1.7, pz + 0.8, 0x6a6862);
+  // tanks on ledges and bridge roofs
+  chunk.add('tank', xform(6, 28 + 3.5, -33.0, 0.3, 0.8), 0.2, { variant: 0 });
+  chunk.add('tank', xform(12, 28 + 3.5, -33.2, 1.1, 0.7), 0.7, { variant: 1 });
+
+  // the three balconies the first quest sends you to: white-jade marks, the only ones
+  for (const a of [V3(SQ.x0 + 1.15, 8.3, -17.6), V3(SQ.x1 - 1.15, 11.8, -33.6), V3(-8.0, 11.8, SQ.z0 + 1.15)].slice(0, 0)) chunk.add('anchor.mark', xform(a.x, a.y, a.z, a.x < -20 ? Math.PI / 2 : a.x > 15 ? -Math.PI / 2 : 0), 0.5);
+
+  // ---- the Spire, far above up the alley ----
+  const spire = new Geo().add(spireGeo(250));
+  chunk.addGeo(spire, xform(0, -60, -330), 0.9);
+
+  group.add(chunk.build());
+
+  // the train rides its beam along the west wall and through the tower
+  const tchunk = look.kit.chunk();
+  tchunk.addGeo(monorailTrain(), xform(0, 0, 0, Math.PI / 2), 0.3);
+  const train = tchunk.build();
+  train.traverse(o => { o.matrixAutoUpdate = true; });
+  train.position.set(railX, railY, 0);
+  group.add(train);
+
+  scene.add(group);
+  const span = 150;
+  return {
+    group, train, ground,
+    update(time) {
+      // southbound to northbound and back round: out of the gate block, into the tower
+      train.position.z = 70 - ((time * 9 + 52) % span);
+      train.updateMatrixWorld(true);
+    },
+  };
+}
+
+export type { KitChunk };

@@ -4,8 +4,8 @@
 //  - A fixed pool of real point lights (clustered on WebGPU) follows the nearest
 //    lamps for crisp diffuse and specular. The pool never grows or shrinks.
 import * as THREE from 'three/webgpu';
-import { texture3D, vec3, float, smoothstep, uniform } from 'three/tsl';
-import type { Tier } from './tier';
+import { texture3D, vec3, float, smoothstep, uniform } from './tsl';
+import type { LookTier } from './tier';
 
 export interface Lamp {
   x: number; y: number; z: number;
@@ -33,7 +33,7 @@ export class LampField {
   texture: THREE.Data3DTexture;
   bakeMs = 0;
   /** gain on the field where materials read it (the soft fill and bounce) */
-  readonly gain = uniform(0.55);
+  readonly gain = uniform(0.4);
   private pool: THREE.PointLight[] = [];
   private scored: { l: Lamp; s: number }[] = [];
 
@@ -137,7 +137,7 @@ export class LampField {
   }
 
   /** Create the fixed pool. Call once; the count never changes (no recompiles). */
-  makePool(scene: THREE.Scene, tier: Tier): void {
+  makePool(scene: THREE.Scene, tier: LookTier): void {
     for (let i = 0; i < tier.lights; i++) {
       const l = new THREE.PointLight(0xffffff, 0, 10, 2);
       this.pool.push(l);

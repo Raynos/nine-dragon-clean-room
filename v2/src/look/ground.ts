@@ -7,7 +7,7 @@ import * as THREE from 'three/webgpu';
 import {
   positionWorld, cameraPosition, cameraViewMatrix, texture, vec2, vec3, vec4, float, floor, fract, abs, step, smoothstep, mix,
   min, max, dot, normalize, hash, sin, clamp, length, reflector, pow, normalView, transformNormalToView,
-} from 'three/tsl';
+} from './tsl';
 import type { LookCtx } from './surface';
 
 type N = any;
@@ -63,7 +63,7 @@ export function makeWetGround(ctx: LookCtx, y = 0): WetGround {
   const pud = smoothstep(0.5, 0.58, low.add(joint.mul(0.05))).mul(ctx.wet);
   const damp = smoothstep(0.3, 0.6, low).mul(0.5).add(0.5).mul(ctx.wet);
 
-  const stone = mix(vec3(0.17, 0.165, 0.16), vec3(0.24, 0.225, 0.2), sh).mul(nB.g.mul(0.3).add(0.85)).mul(nC.r.mul(0.25).add(0.87));
+  const stone = mix(vec3(0.085, 0.083, 0.08), vec3(0.13, 0.122, 0.11), sh).mul(nB.g.mul(0.3).add(0.85)).mul(nC.r.mul(0.25).add(0.87));
   let alb: N = mix(stone, vec3(0.045, 0.045, 0.045), max(joint, crack));
   alb = alb.mul(mix(float(1), float(0.5), damp)).mul(mix(float(1), float(0.55), pud));
 
@@ -75,7 +75,7 @@ export function makeWetGround(ctx: LookCtx, y = 0): WetGround {
   const nxz = mix(dry2, rings.mul(0.16), pud).add(rings.mul(0.03));
   const Nw = normalize(vec3(nxz.x, 1, nxz.y));
 
-  const rough = mix(mix(float(0.42), float(0.2), damp).add(nC.a.mul(0.12)).add(sh2.mul(0.1)), float(0.025), pud);
+  const rough = mix(mix(float(0.36), float(0.1), damp).add(nC.a.mul(0.08)).add(sh2.mul(0.08)), float(0.02), pud);
 
   // the mirror
   const reflection: N = reflector({ resolutionScale: ctx.tier.reflScale, generateMipmaps: true, bounces: false });
@@ -87,10 +87,10 @@ export function makeWetGround(ctx: LookCtx, y = 0): WetGround {
   const nDotV = clamp(dot(Nw, V), 0.001, 1);
   const baseUV = reflection.uvNode.add(vec2(nv.x, nv.y.negate()).mul(1.1));
   // rougher stone smears the mirror down the screen; water keeps it sharp
-  const smear = rough.mul(0.22).mul(float(1).sub(nDotV)).add(rough.mul(0.02));
+  const smear = rough.mul(0.3).add(0.012).mul(float(1).sub(nDotV));
   const taps = ctx.tier.name === 'phone' ? [-0.6, 0.0, 0.7] : [-1.0, -0.45, 0.0, 0.5, 1.0];
   const wts = ctx.tier.name === 'phone' ? [0.3, 0.4, 0.3] : [0.12, 0.24, 0.28, 0.24, 0.12];
-  const lod = rough.mul(9.0);
+  const lod = rough.mul(7.0);
   let refl: N = vec3(0);
   const src = reflection as N;
   taps.forEach((tp, i) => {
@@ -99,8 +99,8 @@ export function makeWetGround(ctx: LookCtx, y = 0): WetGround {
     s.uvNode = uvi;
     refl = refl.add(s.level(lod).rgb.mul(wts[i]));
   });
-  const F = float(0.03).add(float(0.97).mul(pow(float(1).sub(nDotV), 5)));
-  const gloss = mix(float(0.75), float(1), pud).mul(mix(float(0.35), float(1), ctx.wet));
+  const F = float(0.04).add(float(0.96).mul(pow(float(1).sub(nDotV), 4)));
+  const gloss = mix(float(0.8), float(1), pud).mul(mix(float(0.35), float(1), ctx.wet));
   const mirror = refl.clamp(0, 24).mul(F).mul(gloss);
 
   mat.colorNode = alb;

@@ -6,7 +6,7 @@ import * as THREE from 'three/webgpu';
 import {
   Fn, positionWorld, cameraPosition, positionWorldDirection, positionGeometry, output, uniform, vec2, vec3, vec4, float, exp,
   length, max, mix, smoothstep, clamp, instanceIndex, attribute, hash, mod, normalize, uv, texture, fract, sin, step, abs, floor,
-} from 'three/tsl';
+} from './tsl';
 import type { LookCtx } from './surface';
 import { LAYER_SMALL } from './kit';
 
@@ -27,8 +27,8 @@ export interface Air {
 }
 
 export function makeAir(ctx: LookCtx, scene: THREE.Scene): Air {
-  const density = uniform(0.011), floorDensity = uniform(0.0016), mistHeight = uniform(34);
-  const glow = uniform(0.085), depthGlow = uniform(1);
+  const density = uniform(0.006), floorDensity = uniform(0.0012), mistHeight = uniform(34);
+  const glow = uniform(0.035), depthGlow = uniform(1);
   const { lamps, time } = ctx;
 
   // the sky: low cloud lit from below by the city, brighter than the walls that cut it

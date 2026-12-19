@@ -6,7 +6,7 @@
 import '@fontsource/noto-serif-tc/900.css';
 import '@fontsource/lxgw-wenkai-tc/700.css';
 import * as THREE from 'three/webgpu';
-import { attribute, uv, texture, vec2, vec3, float, step, abs, mix, sin, normalGeometry, positionWorld, normalWorldGeometry, hash } from 'three/tsl';
+import { attribute, uv, texture, vec2, vec3, float, step, abs, mix, sin, normalGeometry, positionWorld, normalWorldGeometry, hash } from './tsl';
 import type { LookCtx } from './surface';
 
 export type SignStyle = 'neon' | 'box' | 'paint';
@@ -203,7 +203,8 @@ export function makeSignMaterial(ctx: LookCtx, atlas: SignAtlas): THREE.MeshStan
   const dirt = mix(float(1), float(0.45), n.mul(n2.mul(0.6).add(0.4)));
   const frame: N = vec3(0.05, 0.05, 0.055);
   const painted = tex.mul(dirt);
-  mat.colorNode = mix(frame, mix(tex.mul(0.08), painted, par.y), face);
+  const col: N = mix(frame, mix(tex.mul(0.08), painted, par.y), face);
+  mat.colorNode = col;
   mat.roughnessNode = mix(float(0.5), mix(float(0.18), n2.mul(0.4).add(0.35), par.y), face);
   mat.metalnessNode = mix(float(0.6), float(0), face);
   // a tired tube: a slow buzz, and now and then a dropout
@@ -212,6 +213,6 @@ export function makeSignMaterial(ctx: LookCtx, atlas: SignAtlas): THREE.MeshStan
   const drop = step(0.985, hash(t.mul(8).floor().add(seed.mul(977)))).mul(par.z);
   const fl = mix(buzz, float(0.25), drop);
   const fill = ctx.lamps.fill(P, normalWorldGeometry);
-  mat.emissiveNode = tex.mul(tex.mul(0.5).add(0.5)).mul(par.x).mul(fl).mul(face).add(mat.colorNode.mul(fill));
+  mat.emissiveNode = tex.mul(tex.mul(0.5).add(0.5)).mul(par.x).mul(fl).mul(face).add(col.mul(fill));
   return mat;
 }
