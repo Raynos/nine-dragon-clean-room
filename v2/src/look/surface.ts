@@ -1,0 +1,219 @@
+// The kit material: one lit node material for every opaque kit surface (bible 1.3).
+// A vertex's surface id picks concrete, tile, paint, rust, timber, cloth and so on;
+// stains, drips, chips and wetness come from world position and the face's own
+// coordinates, so no two walls match and one program draws the whole city.
+import * as THREE from 'three/webgpu';
+import {
+  attribute, positionWorld, positionView, normalWorldGeometry, normalViewGeometry, texture, vec2, vec3, float,
+  floor, fract, abs, step, smoothstep, mix, min, max, dot, normalize, hash, exp, sin, clamp, dFdx, dFdy, fwidth,
+  cameraPosition, uniform, sqrt,
+} from 'three/tsl';
+import { S } from './geo';
+import type { LampField } from './lamps';
+import type { Tier } from './tier';
+
+type N = any;
+
+/** What every look material shares. Built once by createLook(). */
+export interface LookCtx {
+  tier: Tier;
+  noise: THREE.Texture;
+  lamps: LampField;
+  /** seconds; the app sets it, so a clip can step it by hand */
+  time: N;
+  /** 0 dry .. 1 soaked */
+  wet: N;
+  /** true on the WebGL2 backend */
+  isGL: boolean;
+}
+
+/** Perturb the view normal by a height in metres, from screen derivatives (Mikkelsen). */
+export function bumpNormal(height: N, n: N = normalViewGeometry): N {
+  const sx = dFdx(positionView), sy = dFdy(positionView);
+  const r1 = sy.cross(n), r2 = n.cross(sx);
+  const det = sx.dot(r1);
+  const grad = det.sign().mul(dFdx(height).mul(r1).add(dFdy(height).mul(r2)));
+  return det.abs().mul(n).sub(grad).normalize();
+}
+
+/** World-space texture coordinates for any face: across and up a wall, x and z on a floor. */
+export function wallUV(): N {
+  const P = positionWorld, Ng = normalWorldGeometry;
+  const flat = step(0.6, abs(Ng.y));
+  const T = normalize(vec3(Ng.z, 0, Ng.x.negate()).add(vec3(1e-5, 0, 0)));
+  return mix(vec2(dot(P, T), P.y), P.xz, flat);
+}
+
+const RUST_DARK = vec3(0.15, 0.052, 0.022), RUST_LIGHT = vec3(0.38, 0.16, 0.055);
+
+export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
+  const mat = new THREE.MeshStandardNodeMaterial();
+  const aCol = attribute('aCol', 'vec4'), aFace = attribute('aFace', 'vec4');
+  const seed = attribute('aSeed', 'float'), tint = attribute('aTint', 'vec3');
+  const sid = floor(aCol.a.add(0.02));
+  const tintable = step(0.25, fract(aCol.a.add(0.02)));
+  const is = (id: number) => step(abs(sid.sub(id)), 0.25);
+  const any = (...ids: number[]) => ids.map(is).reduce((a, b) => a.add(b));
+
+  const P = positionWorld, Ng = normalWorldGeometry;
+  const flatUp = step(0.6, Ng.y);
+  const wall = step(abs(Ng.y), 0.6);
+  const uvw = wallUV();
+  const nA = texture(ctx.noise, uvw.mul(0.043));
+  const nB = texture(ctx.noise, uvw.mul(0.37).add(seed.mul(7.31)));
+  const nC = texture(ctx.noise, uvw.mul(2.9));
+  const dripTex = texture(ctx.noise, uvw.mul(vec2(1.3, 0.085)).add(0.5)).b;
+
+  const fu = aFace.x, fv = aFace.y, fw = aFace.z, fh = aFace.w;
+  const edge = min(min(fu, fw.sub(fu)), min(fv, fh.sub(fv)));
+  const fromTop = fh.sub(fv);
+  // causes: water runs down from top edges, dirt splashes up from the bottom, damp sits in patches
+  const drip = wall.mul(smoothstep(0.5, 0.8, dripTex.add(nA.g.mul(0.3)).sub(0.12))).mul(exp(fromTop.mul(-0.35)).mul(0.7).add(0.3));
+  const splash = wall.mul(exp(fv.mul(-2.6))).mul(nB.r.add(0.4));
+  const patch = smoothstep(0.5, 0.85, nA.r);
+  const grime = clamp(drip.mul(0.8).add(splash.mul(0.5)).add(patch.mul(0.35)), 0, 1);
+  const wear = float(1).sub(smoothstep(0.0, 0.022, edge.sub(nC.a.mul(0.04))));
+
+  const base = aCol.rgb.mul(mix(vec3(1), tint, tintable));
+  const dirt = vec3(0.3, 0.31, 0.27);
+  const rustCol = mix(RUST_DARK, RUST_LIGHT, nC.r);
+  const rustSum = nB.r.mul(0.45).add(nC.a.mul(0.25)).add(wear.mul(0.7)).add(drip.mul(0.3)).add(splash.mul(0.2)).add(nA.g.mul(0.2));
+
+  // 0 concrete
+  let c0: N = base.mul(nB.r.mul(0.44).add(0.78)).mul(nC.r.mul(0.16).add(0.92));
+  c0 = mix(c0, c0.mul(dirt), grime);
+  c0 = mix(c0, base.mul(1.3), wear.mul(0.35));
+  const h0 = nC.r.mul(0.003).add(nB.r.mul(0.004)).sub(wear.mul(0.004));
+
+  // 1 painted plaster, peeling to the render under it
+  const peel = smoothstep(0.6, 0.66, nB.g.mul(0.55).add(nA.r.mul(0.35)).add(wear.mul(0.5)).add(nC.a.mul(0.15)));
+  let c1: N = mix(base.mul(nB.r.mul(0.3).add(0.85)), vec3(0.3, 0.29, 0.27).mul(nC.r.mul(0.5).add(0.7)), peel);
+  c1 = mix(c1, c1.mul(dirt), grime);
+  const r1 = mix(float(0.7), float(0.9), peel);
+  const h1 = peel.mul(-0.003).add(nC.r.mul(0.002));
+
+  // 2 glazed tile, some fallen
+  const tg = uvw.mul(9.0);
+  const tcell = floor(tg);
+  const th = hash(tcell.x.add(tcell.y.mul(57.0)).add(1000));
+  const tileFade = float(1).sub(smoothstep(0.25, 0.7, fwidth(tg.x).add(fwidth(tg.y))));
+  const grout = max(step(fract(tg.x), 0.09), step(fract(tg.y), 0.09)).mul(tileFade);
+  const fallen = smoothstep(0.66, 0.68, nB.g.mul(0.7).add(nA.r.mul(0.3)).add(th.mul(0.14).mul(tileFade)));
+  const tgap = max(grout, fallen);
+  let c2: N = mix(base.mul(th.mul(0.5).mul(tileFade).add(0.75)), vec3(0.21, 0.2, 0.19).mul(nC.r.add(0.5)), max(grout.mul(0.8), fallen));
+  c2 = c2.mul(float(1).sub(grime.mul(0.55)));
+  const r2 = mix(float(0.1), float(0.85), tgap);
+  const h2 = tgap.mul(-0.003);
+
+  // 3 painted metal rusting from its edges and drips
+  const rust3 = smoothstep(0.52, 0.72, rustSum);
+  const c3 = mix(base.mul(nB.g.mul(0.3).add(0.85)), rustCol, rust3).mul(float(1).sub(grime.mul(0.3)));
+  const r3 = mix(float(0.32), float(0.85), rust3);
+  const h3 = rust3.mul(nC.r).mul(0.002);
+
+  // 4 bare metal
+  const rust4 = smoothstep(0.64, 0.82, rustSum);
+  const c4 = mix(base.mul(nB.r.mul(0.4).add(0.8)), rustCol, rust4);
+  const r4 = mix(float(0.36), float(0.8), rust4).add(nC.r.mul(0.1));
+  const m4 = float(0.9).mul(float(1).sub(rust4));
+
+  // 5 timber: planks along the long side of the face, grain along them
+  const along = step(fh, fw); // 1 when the face is wider than tall
+  const pu = mix(fu, fv, along), pv = mix(fv, fu, along);
+  const grain = texture(ctx.noise, vec2(pu.mul(3.1).add(floor(pu.mul(6.5)).mul(0.37)), pv.mul(0.2)).add(seed)).b;
+  const gap = step(fract(pu.mul(6.5).add(seed.mul(3))), 0.045);
+  const c5 = base.mul(grain.mul(0.8).add(0.55)).mul(float(1).sub(gap.mul(0.75))).mul(float(1).sub(grime.mul(0.4)));
+  const h5 = gap.mul(-0.004).add(grain.mul(0.0015));
+
+  // 6 cloth and tarpaulin
+  const c6 = base.mul(nB.r.mul(0.35).add(0.8)).mul(float(1).sub(grime.mul(0.25)));
+  const h6 = nB.r.mul(0.01);
+
+  // 7 dressed stone in courses
+  const sg = uvw.mul(vec2(1.4, 2.2));
+  const srow = floor(sg.y);
+  const sx = sg.x.add(srow.mul(0.5));
+  const joint = max(step(fract(sx), 0.03), step(fract(sg.y), 0.045));
+  const shs = hash(floor(sx).add(srow.mul(31)).add(500));
+  const c7 = base.mul(shs.mul(0.4).add(0.75)).mul(nB.r.mul(0.3).add(0.85)).mul(float(1).sub(joint.mul(0.6))).mul(float(1).sub(grime.mul(0.5)));
+  const h7 = joint.mul(-0.004).add(nC.r.mul(0.002));
+
+  // 8 roof tile: round ribs down the slope, courses across it
+  const ribT = fract(fu.div(0.24)).mul(2).sub(1);
+  const rib = sqrt(max(float(1).sub(ribT.mul(ribT)), 0.0));
+  const course = fract(fv.div(0.3));
+  const ribFade = float(1).sub(smoothstep(0.5, 1.4, fwidth(fu.div(0.24))));
+  const moss = smoothstep(0.55, 0.8, nB.g.add(float(1).sub(rib).mul(0.3)));
+  let c8: N = base.mul(mix(float(0.8), rib.mul(0.55).add(0.5), ribFade)).mul(hash(floor(fu.div(0.24)).add(floor(fv.div(0.3)).mul(17))).mul(0.3).add(0.8));
+  c8 = mix(c8, vec3(0.05, 0.07, 0.035), moss.mul(0.55)).mul(float(1).sub(grime.mul(0.35)));
+  const h8 = rib.mul(0.035).add(course.mul(0.012)).mul(ribFade);
+
+  // 9 emitters: the colour is the light, in HDR
+  const c9 = base.min(1).mul(0.25);
+
+  // 10 rubber, cable, tyre
+  const c10 = base.mul(nC.r.mul(0.3).add(0.8));
+
+  // 11 corrugated sheet
+  const corrFade = float(1).sub(smoothstep(0.6, 1.6, fwidth(fu.div(0.09))));
+  const corr = sin(fu.mul(Math.PI * 2 / 0.09)).mul(corrFade);
+  const ends = float(1).sub(smoothstep(0.0, 0.3, min(fv, fromTop)));
+  const rust11 = smoothstep(0.5, 0.72, nB.r.mul(0.45).add(nC.a.mul(0.2)).add(drip.mul(0.4)).add(ends.mul(0.35)).add(nA.g.mul(0.25)));
+  const c11 = mix(base.mul(nB.g.mul(0.3).add(0.8)).mul(corr.mul(0.12).add(0.88)), rustCol, rust11);
+  const r11 = mix(float(0.34), float(0.8), rust11);
+  const m11 = float(0.6).mul(float(1).sub(rust11)).mul(float(1).sub(tintable));
+  const h11 = corr.mul(0.009);
+
+  // 12 foliage, 13 gilding, 14 cinnabar lacquer, 15 paper
+  const c12 = base.mul(nC.r.add(0.5)).mul(nB.r.mul(0.8).add(0.6));
+  const c13 = base.mul(nB.r.mul(0.3).add(0.85)).mul(float(1).sub(grime.mul(0.45)));
+  const r13 = nC.r.mul(0.25).add(0.26);
+  const chipped = wear.mul(0.6).add(smoothstep(0.7, 0.78, nB.g.add(nC.a.mul(0.2))).mul(0.6));
+  const c14 = mix(base.mul(nB.r.mul(0.25).add(0.85)), vec3(0.1, 0.06, 0.04), chipped.min(1)).mul(float(1).sub(grime.mul(0.3)));
+  const r14 = mix(float(0.2), float(0.7), chipped.min(1));
+  const c15 = base.mul(nC.r.mul(0.25).add(0.8)).mul(float(1).sub(patch.mul(0.3))).mul(float(1).sub(grime.mul(0.3)));
+
+  const pairs: [number, N][] = [
+    [S.concrete, c0], [S.plaster, c1], [S.tile, c2], [S.paintedMetal, c3], [S.bareMetal, c4], [S.timber, c5], [S.cloth, c6],
+    [S.stone, c7], [S.roofTile, c8], [S.emissive, c9], [S.rubber, c10], [S.corrugated, c11], [S.foliage, c12], [S.gold, c13],
+    [S.lacquer, c14], [S.paper, c15],
+  ];
+  let alb: N = vec3(0);
+  for (const [id, c] of pairs) alb = alb.add(c.mul(is(id)));
+
+  const roughDry: N = is(S.concrete).mul(0.88)
+    .add(is(S.plaster).mul(r1)).add(is(S.tile).mul(r2)).add(is(S.paintedMetal).mul(r3)).add(is(S.bareMetal).mul(r4))
+    .add(is(S.timber).mul(0.75)).add(is(S.cloth).mul(0.6)).add(is(S.stone).mul(0.6)).add(is(S.roofTile).mul(0.3))
+    .add(is(S.emissive).mul(0.4)).add(is(S.rubber).mul(0.55)).add(is(S.corrugated).mul(r11)).add(is(S.foliage).mul(0.5))
+    .add(is(S.gold).mul(r13)).add(is(S.lacquer).mul(r14)).add(is(S.paper).mul(0.8));
+  const metal: N = is(S.bareMetal).mul(m4).add(is(S.corrugated).mul(m11)).add(is(S.gold).mul(0.9));
+  const height: N = is(S.concrete).mul(h0).add(is(S.plaster).mul(h1)).add(is(S.tile).mul(h2)).add(is(S.paintedMetal).mul(h3))
+    .add(is(S.timber).mul(h5)).add(is(S.cloth).mul(h6)).add(is(S.stone).mul(h7)).add(is(S.roofTile).mul(h8)).add(is(S.corrugated).mul(h11));
+
+  // rain: up faces soak, walls take it in runs, undersides stay dry
+  const porous = any(S.concrete, S.plaster, S.stone, S.timber, S.cloth, S.paper).mul(0.8).add(0.2);
+  const wetAmt = ctx.wet.mul(clamp(flatUp.add(wall.mul(drip.mul(0.6).add(nA.g.mul(0.3)).add(0.3))), 0, 1));
+  const albWet = alb.mul(mix(float(1), float(0.6), wetAmt.mul(porous)));
+  const rough = mix(roughDry, min(roughDry, nC.r.mul(0.14).add(0.16)), wetAmt.mul(0.85));
+
+  mat.colorNode = albWet;
+  mat.roughnessNode = clamp(rough, 0.05, 1);
+  mat.metalnessNode = metal;
+  if (ctx.tier.bump) mat.normalNode = bumpNormal(height);
+
+  // light: the baked lamp field as soft fill; cloth takes it from both sides
+  const off = float(1).sub(is(S.cloth));
+  const fill = ctx.lamps.at(P.add(Ng.mul(off.mul(ctx.lamps.cell * 0.75)))).mul(ctx.lamps.gain).mul(1 / Math.PI);
+  const flick = sin(ctx.time.mul(9).add(seed.mul(80))).mul(sin(ctx.time.mul(23.7).add(seed.mul(31)))).mul(0.05).add(0.97);
+  // a paper lantern is brighter where you look through to the flame
+  const V = normalize(cameraPosition.sub(P));
+  const core = dot(Ng, V).abs().mul(0.6).add(0.55);
+  const self = is(S.emissive).mul(base).mul(flick).mul(core);
+  mat.emissiveNode = albWet.mul(fill).add(self);
+  return mat;
+}
+
+/** Shared uniforms helper. */
+export function makeUniforms() {
+  return { time: uniform(0), wet: uniform(1) };
+}
