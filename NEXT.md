@@ -1,5 +1,9 @@
 # What's next
 
+**This page is about the first game, V1. For the game being built now, start
+at [docs/v2/HANDOFF.md](docs/v2/HANDOFF.md).**
+
+
 Written 2026-11-30. The game is built and plays from level 1 to the final boss
 in a phone-sized desktop browser. It has never been run on a real phone, so the
 README's finish line ("play it on a phone ... AAA the whole way") is not met

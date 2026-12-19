@@ -1,5 +1,10 @@
 # The first ten minutes
 
+**19 December 2026: the city described here was rejected. This is what the live game still
+plays, until the new Square replaces it. What holds now:
+`SQUARE-ONE.md` and `HANDOFF.md`.**
+
+
 What a new player goes through, beat by beat, from the covered road to the
 end of quest 4, on the sunny ground. Open it with `?city=1&new=1` (a fresh
 start); plain `?city=1` goes on where you left off. `&bot=1` plays it by

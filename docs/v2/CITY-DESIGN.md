@@ -1,5 +1,10 @@
 # The city, designed one District at a time
 
+**19 December 2026: the way of working here still holds (paint, grey, walk,
+paint over the grey, build). The sunny light and the layouts do not: see
+`SQUARE-ONE.md` and `HANDOFF.md`.**
+
+
 Jake, 2026-12-18, on the generated city: "an absolutely chaotic mess",
 "a maze of alleyways", "the wrong side of the coin". On ten paintings of
 the whole city: "there's no way we can build something like that". Never

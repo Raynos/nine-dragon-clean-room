@@ -17,6 +17,10 @@
 
 This page overrides `SLICE-1-PLAN.md` and `CITY-PLAN.md` where they differ.
 
+**Progress, 19 December:** step 1 is done. Step 2 is half done: the plan is
+being redrawn without a hole in the middle. Step 3 stands at about 4 out of
+10. Nothing after that has begun. What is where: `HANDOFF.md`.
+
 ## What went wrong
 
 1. "More light" was answered by taking buildings away. What was left was

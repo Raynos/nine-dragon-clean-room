@@ -1,0 +1,15 @@
+Two pictures are attached. source.png is the approved look of our game, Nine Dragon City. master.png is the screen of another game of ours whose LAYOUT of the interface we like: take the arrangement, not its style, world or words. Use your image generation tool to make a screenshot of Nine Dragon City being played, and save it as mockup.png in the current directory, a tall portrait phone size, about 9:19.5. Do not draw it with code.
+
+THE SCENE: a fight on Dentist Row with two Golden Carp (orange and gold jackets, cleavers and pipes), the hero a little below the middle.
+
+THE INTERFACE, and nothing more than this: for a phone held upright and two thumbs: bottom left a faint round thumb stick; bottom right one large round button with a sword and five smaller round buttons in an arc round it (dodge, parry, jump, hook, a skill with its cooldown ring); along the bottom edge a slim health bar with a level badge 4; top right a small round minimap with red dots; top left one line with the goal, Find Iron Han; below it, centred, a target frame: level 5, Carp Enforcer, a red health bar and a thinner amber stagger bar.
+Its skin: thin panes of dark smoked glass with worn steel edges, hairlines in cinnabar and brass, neon cyan only on what is ready to use. Clear simple white pictures on the buttons, no words on them. Small clean sans-serif type in English, spelled correctly. The middle of the screen stays free. It must look like one finished professional interface, sharp and evenly spaced, not stickers.
+
+WHAT THE CITY IS: one impossibly dense mass of homes grown together, like the Kowloon Walled City, climbing like Chongqing, with the machines and screens of Cyberpunk 2077's Night City at midday. Rooms bolted onto rooms, window cages, dozens of air conditioners, pipes in bundles, sagging cables, water tanks, aerials, laundry, plants, signs in layers at every height; big worn LED screens, a hologram or two, neon still burning in the shade, delivery drones, people with implants, visors, techwear and work exosuits among ordinary neighbours. Worn real materials: stained concrete, rust, patched steel, old tile, peeling paint. Muted greys, browns and greens as the ground, cinnabar red and gold as the city's own colours, neon pink, cyan and amber as accents.
+It must NOT look like an old Chinese theme park or a heritage town: no clean pastel houses, no toy colours, no rows of red gates, no broad empty plaza, no temple filling the view.
+
+HERO: the Courier, seen from behind or three quarters behind as in a third-person game: conical straw hat, long dark-blue coat, red scarf, sword. New: a worn steel courier case is locked round the left forearm like a gauntlet, with a thin amber light that beats like a pulse.
+
+LOOK: photographic, physically based, AAA, a real-time game at the rendering bar of Cyberpunk 2077 on PS5. Not painted, not cartoon. Never murky: every face and every way ahead can be read. No blood, no gore. Everybody in the picture is an adult. Chinese on signs is Traditional, few words, large and correct.
+
+Reply with one line giving the file path and its size. If you have no image tool, say so and do not draw it with code.
