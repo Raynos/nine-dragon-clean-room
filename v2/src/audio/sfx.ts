@@ -163,6 +163,17 @@ export const RECIPES: Record<SfxId, Recipe> = {
     for (let i = 0; i < 16; i++) click(s, rand(0, 0.55), rand(2600, 5200), rand(0.06, 0.2), 0.006);
     if (Math.random() < 0.6) { const t = rand(0, 0.4), f = rand(3300, 4600); s.tone({ t, f, f2: f * rand(0.75, 1.25), dur: rand(0.05, 0.1), a: 0.008, peak: 0.07 }); }
   } },
+  /** iron on iron over stone: a stove on a handcart */
+  cart: { g: 1.1, sp: 2, ref: 9, fn: (s) => {
+    thump(s, 0, 120, 60, 0.12, 0.6); thump(s, 0.16, 150, 70, 0.1, 0.45);
+    for (let i = 0; i < 5; i++) { const t = rand(0, 0.3), f = rand(900, 2100); s.tone({ t, f, f2: f * 0.97, dur: rand(0.05, 0.14), a: 0.002, peak: 0.12, w: 'triangle' }); click(s, t, rand(1800, 3600), 0.25, 0.01); }
+    s.noise({ dur: 0.34, a: 0.03, peak: 0.16, type: 'lowpass', f: 520, q: 0.6 });
+  } },
+  /** a string of them, one after the other and then all at once */
+  crackers: { g: 1, sp: 1, ref: 14, duck: 0.4, fn: (s) => {
+    for (let i = 0, t = 0; i < 34; i++, t += rand(0.015, 0.075)) { s.noise({ t, dur: rand(0.02, 0.045), peak: rand(0.35, 0.9), type: 'highpass', f: rand(700, 1700), q: 0.5 }); if (i % 4 === 0) thump(s, t, 190, 70, 0.07, 0.4); }
+    s.hold(2);
+  } },
   squeal: { g: 1, sp: 0.8, ref: 10, fn: (s) => {
     for (const [t, f] of [[0, 3600], [0.11, 4300], [0.2, 3100]] as const) s.tone({ t, f, f2: f * 0.72, dur: 0.1, a: 0.01, peak: 0.14, w: 'triangle' });
   } },

@@ -57,6 +57,8 @@ import { G_WORLD } from '../core/physics';
 import { MomentView } from './moment-view';
 import { RatView } from './rat-view';
 import type { Rat } from './rats';
+import { WayView } from './way-view';
+import { SOUNDS } from '../town/life';
 import { LiftView } from './lift';
 import { FolkView, GrowView } from './show';
 import { Stranger } from './stranger';
@@ -120,6 +122,7 @@ export class Play {
   private readonly grow: GrowView;
   private readonly moments: MomentView;
   private readonly rats: RatView;
+  private readonly way: WayView;
   private seen: SceneLens | null = null;
   private faced = false;
   private readonly bot: Stranger | null;
@@ -142,7 +145,7 @@ export class Play {
     this.scenes = new CityScenes({ game: this.game, scene, place: s.place, hero, cam, rides: s.rides, sound: s.sound, dress, phone });
     this.grow = new GrowView(scene);
     this.moments = new MomentView(scene, this.game, phone, (x, z, y) => { const h = s.place.phys.cast(x, y + 1.2, z, 0, -1, 0, 4, G_WORLD); return h ? y + 1.2 - h.t : y; });
-    this.rats = new RatView(scene, this.game);
+    this.rats = new RatView(scene, this.game); this.way = new WayView(scene, this.game, phone);
     this.lift = new LiftView(scene, this.game, (cue, pos) => { s.sound.audio.play(cue as 'lift', { pos, volume: cue === 'lift' ? 1 : 1.3, pitch: cue === 'gong' ? 0.55 : 0.8 }); if (cue === 'hit_metal') s.town?.notice(pos, 45); if (cue !== 'lift') cam.shake(cue === 'gong' ? 0.55 : 0.3); });
     this.folk = new FolkView(scene, this.game, (id) => this.scenes.crown(id) ?? s.town?.crown(id) ?? null);
     this.bot = s.q.get('bot') === '1' ? new Stranger(this.game, s.rides).holds(cam) : null;
@@ -257,6 +260,14 @@ export class Play {
     cam.arm = fightLens(cam, this.s.place.phys, feet, aspect, f.fp, f.sights);
     return arm;
   }
+  /** what is heard of the moments on the way */
+  private cues(): void {
+    const { audio } = this.s.sound;
+    for (const r of this.game.moments.runs) if ('cues' in r) for (const [id, pos] of r.cues.splice(0)) {
+      if (id === 'drum') audio.play(SOUNDS.drum.id, { pos, volume: 0.9, pitch: SOUNDS.drum.pitch });
+      else { audio.play(id, { pos: { ...pos } }); if (id === 'crackers') this.s.cam.shake(0.12); }
+    }
+  }
   /** the rats are heard from where one of the near ones is */
   private clawT = 0;
   private claws(dt: number): void {
@@ -289,6 +300,7 @@ export class Play {
     this.grow.draw(this.paused ? 0 : dt, this.s.hero.pos);
     this.moments.draw(this.paused ? 0 : dt, this.s.hero);
     this.rats.draw((1 - this.k) * M.tick);
+    this.way.draw(this.paused ? 0 : dt, this.s.hero.pos); this.cues();
     if (!this.paused) this.claws(dt);
   }
   /** with the camera where the picture was taken */

@@ -8,6 +8,11 @@ import type { Foe } from '../foes/foe';
 import type { Passer } from '../town/game';
 import type { Game } from './game';
 import { drawn, type Car, type Rides } from '../core/rides';
+import type { SfxId } from '../audio/types';
+import type { Anchor } from '../core/hook';
+import type { Job } from '../town/jobs';
+import { CartRun, type Runaway } from './cart-run';
+import { LionRun, type LionDance } from './lion-run';
 import { RoofRun, type RoofChase } from './roof-run';
 
 type At = readonly [number, number, number];
@@ -47,7 +52,9 @@ export interface Duel {
 }
 /** somebody who remembers: they stand there with it and call across to the hero, once */
 export interface Greet { kind: 'greet'; id: string; quest: string; step: string; from: At; near: number; /** only if all of this has been */ if: readonly string[]; says: LineRef }
-export type Moment = Chase | Duel | RoofChase | Greet;
+export type Moment = Chase | Duel | RoofChase | Greet | Runaway | LionDance;
+/** something is heard, from there */
+export type Cue = readonly [SfxId | 'drum' | 'cart', Vec];
 
 export const MOMENTS: readonly Moment[] = [
   {
@@ -74,6 +81,19 @@ export const MOMENTS: readonly Moment[] = [
     kind: 'roof', id: 'parcel-train', quest: 'the-nineteenth-step', step: 'Take the train to Eighteen Steps', from: [-146, 274, 30], near: 16,
     stop: 'West Market', to: 'Eighteen Steps', perch: [-144.2, 281.2, 7.6], porter: [-145.4, 274, 24], off: [-40, 270.3, 234.4], home: [-30, 265, 238.6],
     says: 'porter.magpie', nudge: 'porter.hook', thanks: 'porter.thanks', all: { caught: ['parcel-road', 'parcel-roofs', 'parcel-train'].map((id) => `caught:${id}`), thanks: 'porter.all' }, coins: 40,
+  },
+  {
+    // "208. Two beds, one stove": down Chalk Street ahead of whoever has read it
+    kind: 'cart', id: 'runaway-stove', quest: 'weighing-the-kitchen', step: 'Follow the chalk numbers down the street', from: [-113, 194, 56.6], near: 4.8,
+    way: [[-110, 194, 66.5], [-110.6, 194, 56], [-112, 187, 42], [-113, 187, 33], [-110, 187, 19.6]], room: [-1.6, 4.6],
+    wheel: [[-110, 187, 19.4], [-112.6, 187, 16.4], [-113, 187, 4], [-112.4, 187, -6]], home: [-119, 187, -20],
+    says: 'porter.stove', thanks: 'porter.stove-held', gone: 'porter.stove-gone', coins: 30,
+  },
+  {
+    // between the station and the tea stall, under the rail the line is hung from
+    kind: 'lion', id: 'lion-cabbage', quest: 'everyone-looks-up', step: 'Say hello to Auntie Seven', also: ['Take the train home to the square', 'Hang the line over the rim'],
+    from: [47, 262, -29.4], near: 17, ring: 4.4, watchers: 13, pole: [47, 262, -23.4], high: 5.6, ends: 'lift-sticks', up: [56.5, 273, -62.8],
+    says: 'onlooker.reach', after: 'onlooker.helped', coins: 30,
   },
   {
     // beside the way to Auntie Seven, on the last day
@@ -109,8 +129,17 @@ const DARE = 1.6;
 /** the ring makes room for whoever comes through it, and for the eye behind them, so far each side (m) */
 const ROOM = 1.5, EYE = 5;
 
-export interface Actor { who: 'magpie' | 'porter' | 'onlooker' | `ring${number}`; pos: Vec; facing: number; pace: number; grounded: boolean; /** under one arm */ holds: boolean; /** the car they are carried by: they are drawn where it is drawn */ on?: Car | null; look: Vec | null; /** one of the ring */ age?: number; sex?: number; claps?: boolean }
+export interface Actor { who: 'magpie' | 'porter' | 'onlooker' | `ring${number}`; pos: Vec; facing: number; pace: number; grounded: boolean; /** under one arm */ holds: boolean; /** the car they are carried by: they are drawn where it is drawn */ on?: Car | null; look: Vec | null; /** one of the ring */ age?: number; sex?: number; claps?: boolean; job?: Job }
 const v = (p: At): Vec => ({ x: p[0], y: p[1], z: p[2] }), flat = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.z - b.z);
+
+/** where somebody stands who makes room for the hero, and for the eye behind them */
+export function roomFor(g: Game, to: Vec): Vec {
+  const h = g.fight.hero.pos, { yaw } = g.fight.look, bx = Math.sin(yaw), bz = Math.cos(yaw), along = Math.max(0, Math.min(EYE, (to.x - h.x) * bx + (to.z - h.z) * bz));
+  const sx = to.x - h.x - bx * along, sz = to.z - h.z - bz * along, near = Math.hypot(sx, sz);
+  if (near >= ROOM) return to;
+  const k = (ROOM - near) / (near || 1);
+  return g.nav.nearest({ x: to.x + (near ? sx : bz) * k, y: to.y, z: to.z + (near ? sz : -bx) * k }, 0.5) ?? to;
+}
 
 class ChaseRun {
   get cast(): readonly Actor[] { return this.away ? [this.porter] : [this.thief, this.porter]; }
@@ -290,9 +319,7 @@ class DuelRun {
       else if (!tall.awake) this.state = 'off';
     }
     this.cast.forEach((a, i) => {
-      const to = this.spot(i), yaw = g.fight.look.yaw, bx = Math.sin(yaw), bz = Math.cos(yaw), along = Math.max(0, Math.min(EYE, (to.x - h.x) * bx + (to.z - h.z) * bz));
-      const sx = to.x - h.x - bx * along, sz = to.z - h.z - bz * along, near = Math.hypot(sx, sz);
-      if (near < ROOM) { const k = (ROOM - near) / (near || 1), q = g.nav.nearest({ x: to.x + (near ? sx : bz) * k, y: to.y, z: to.z + (near ? sz : -bx) * k }, 0.5); if (q) Object.assign(to, q); }
+      const to = roomFor(g, this.spot(i));
       const dx = to.x - a.pos.x, dz = to.z - a.pos.z, d = Math.hypot(dx, dz), s = Math.min(d, 2.6 * M.tick), who = this.state === 'fight' ? tall.pos : at;
       if (d > 0.05) a.pos = { x: a.pos.x + (dx / d) * s, y: to.y, z: a.pos.z + (dz / d) * s };
       a.facing += angDiff(a.facing, Math.atan2(at.x - a.pos.x, at.z - a.pos.z)) * 0.1;
@@ -320,7 +347,7 @@ class GreetRun {
   }
 }
 
-type Run = ChaseRun | DuelRun | RoofRun | GreetRun;
+type Run = ChaseRun | DuelRun | RoofRun | GreetRun | CartRun | LionRun;
 export class Moments {
   /** what goes on, or waits for the hero to come: near one another, there may be two */
   readonly runs: Run[] = [];
@@ -330,13 +357,17 @@ export class Moments {
   /** the chase there is, if there is one */
   get now(): ChaseRun | null { return this.runs.find((r): r is ChaseRun => r.m.kind === 'chase') ?? null; }
   get duel(): DuelRun | null { return this.runs.find((r): r is DuelRun => r.m.kind === 'duel') ?? null; }
+  get cart(): CartRun | null { return this.runs.find((r): r is CartRun => r.m.kind === 'cart') ?? null; }
+  get lion(): LionRun | null { return this.runs.find((r): r is LionRun => r.m.kind === 'lion') ?? null; }
+  /** what the hook may take hold of in them */
+  holds(): Anchor[] { return this.runs.flatMap((r) => ('hold' in r && r.hold()) || []); }
   /** who is in them, for whoever draws them */
   get cast(): readonly Actor[] { return this.runs.flatMap((r) => r.cast); }
   /** ... and of them those the street draws (town/game.ts) */
   get people(): Passer[] {
     return this.cast.filter((a) => a.who !== 'magpie').map((a) => ({
       person: { id: a.who }, pos: this.seenAt(a), on: a.on && drawn(a.on, this.k), facing: a.facing, walking: a.pace > 0, pace: a.pace, holds: a.holds, look: a.look,
-      ...(a.claps && { job: 'watch' as const }), ...(a.who.startsWith('ring') && { plain: true, sex: a.sex, age: a.age }),
+      ...(a.claps && { job: 'watch' as const }), ...(a.job && { job: a.job }), ...(a.who.startsWith('ring') && { plain: true, sex: a.sex, age: a.age }),
     }));
   }
   /** how far the picture is from the last tick to this one (game/play.ts says so) */
@@ -359,12 +390,12 @@ export class Moments {
     }
     if (g.fight.fighting || g.framed || g.box) return;
     const m = MOMENTS.find((x) => !runs.some((r) => r.m === x) && this.due(x));
-    if (m) runs.push(m.kind === 'chase' ? new ChaseRun(m, g) : m.kind === 'duel' ? new DuelRun(m, g) : m.kind === 'greet' ? new GreetRun(m, g) : new RoofRun(m, g, this.rides));
+    if (m) runs.push(m.kind === 'chase' ? new ChaseRun(m, g) : m.kind === 'duel' ? new DuelRun(m, g) : m.kind === 'greet' ? new GreetRun(m, g) : m.kind === 'cart' ? new CartRun(m, g) : m.kind === 'lion' ? new LionRun(m, g) : new RoofRun(m, g, this.rides));
   }
   /** its step is on, it has not been, and the hero is not far */
   private due(m: Moment): boolean {
     const { g } = this, t = g.log.tracked();
     if (m.kind === 'greet' && !m.if.every((f) => g.log.flag(f))) return false;
-    return t?.quest.id === m.quest && t.step.text === m.step && !g.log.flag(wasOn(m.id)) && flat(g.fight.hero.pos, v(m.from)) < THERE;
+    return t?.quest.id === m.quest && (t.step.text === m.step || (m.kind === 'lion' && m.also.includes(t.step.text))) && !g.log.flag(wasOn(m.id)) && flat(g.fight.hero.pos, v(m.from)) < THERE;
   }
 }

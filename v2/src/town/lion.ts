@@ -42,6 +42,8 @@ export class Lion {
     this.mesh.frustumCulled = false; this.mesh.castShadow = true; this.mesh.name = 'lion';
     this.pos.set(at.x, at.y, at.z + ROUND);
   }
+  /** it stands and looks, and that is all */
+  still = false;
   get where(): Vec { return this.pos; }
 
   draw(dt: number, hero: Vec, loud: number): void {
@@ -49,7 +51,7 @@ export class Lion {
     this.t += dt;
     let t = this.t % ALL, pace = 0, shake = 0, bow = 0, rear = 0;
     const up = (x: number, over: number): number => Math.sin(Math.PI * clamp(x / over, 0, 1)) ** 0.7;
-    if (t < PRANCE) pace = Math.min(1, t * 2, (PRANCE - t) * 2); else if ((t -= PRANCE) < SHAKE) shake = up(t, SHAKE); else if ((t -= SHAKE) < BOW) bow = up(t, BOW); else rear = up(t - BOW, REAR);
+    if (this.still) t = 0; else if (t < PRANCE) pace = Math.min(1, t * 2, (PRANCE - t) * 2); else if ((t -= PRANCE) < SHAKE) shake = up(t, SHAKE); else if ((t -= SHAKE) < BOW) bow = up(t, BOW); else rear = up(t - BOW, REAR);
     // round its ring, and out of the hero's way
     this.turn += (pace * 1.15 * dt) / ROUND;
     const gx = at.x + Math.sin(this.turn) * ROUND, gz = at.z + Math.cos(this.turn) * ROUND, was = pos.clone();

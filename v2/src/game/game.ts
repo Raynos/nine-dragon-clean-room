@@ -150,6 +150,8 @@ export class Game {
     this.dens = new CityDens(this.fight, cols, this.nav, (q) => this.log.isDone(q));
     this.folk = new Folk(this.log, this.nav);
     this.moments = new Moments(this, this.rides); this.passing = new Passing(this, this.rides);
+    // (the hook takes hold of what is in a moment as it does of a foe)
+    const foes = this.hero.moreHooks; this.hero.moreHooks = (eye) => [...foes(eye), ...this.moments.holds().filter((a) => Math.hypot(a.x - eye.x, a.y - eye.y, a.z - eye.z) < M.grappleRange)];
     this.fight.on((e) => this.fought(e));
     this.log.on((e) => this.quested(e));
     for (const { step } of this.log.live()) this.prepare(step);

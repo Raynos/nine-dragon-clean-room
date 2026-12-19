@@ -49,7 +49,7 @@ class Tail {
 }
 
 /** A head of cabbage: leaves one over the other round a stalk, pale at the rib and dark at the rim. */
-const cabbage = (): THREE.Mesh => {
+export const cabbage = (): THREE.Mesh => {
   const geo = new THREE.SphereGeometry(0.17, 30, 16), p = geo.attributes.position, hue = new Float32Array(p.count * 3), c = new THREE.Color(), pale = new THREE.Color(0xdfe8b4), dark = new THREE.Color(0x5f9440);
   for (let i = 0; i < p.count; i++) {
     const x = p.getX(i), y = p.getY(i), z = p.getZ(i), up = y / 0.17, round = Math.atan2(z, x) / (Math.PI * 2) * 5 + up * 0.35, leaf = round - Math.floor(round), rib = Math.abs(leaf - 0.5) * 2, out = 1 + 0.16 * rib ** 3 * (1 - up * up) + 0.04 * Math.sin(up * 9);
