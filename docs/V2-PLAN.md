@@ -173,11 +173,11 @@ before any one is pushed to 8.
 | No traps in the six       | running; does not pass yet             |
 | Moving, hook, glide, rides| on main                                |
 | Fights, 13 foes, 3 elites | on main in the arena                   |
-| Foes in the streets       | on a branch                            |
+| Foes in the streets       | on main; not yet seen in the city page |
 | Levels, saves, small HUD  | to build                               |
 | 8 main quests             | outline and lines done; engine to build|
 | 6 side quests             | outline done                           |
-| Voices                    | main line being recorded               |
+| Voices                    | main line recorded; not yet in the game|
 | Dragon Gate Square look   | being dressed in the city              |
 | Station look              | to build                               |
 | West Market look          | to build                               |
