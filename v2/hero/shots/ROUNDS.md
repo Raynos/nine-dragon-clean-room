@@ -723,3 +723,79 @@ light now, not black. Fights in shade were not shot this round.
 A fault found on the way: raised without a cap, the floor made single
 pixels on the rim of the coat's red hem burn and bloom (a colour read
 from beyond its triangle). Capped at twice; gone in the same shots.
+
+## Loop round 10, part 1: the Courier moving (2026-12-19)
+
+Judged in the game itself at 402x874, phone tier, from behind as the
+player sees him, a scripted thumb on the stick; against a good
+third-person game, not against round 9. Strips in r10/: game-stop,
+game-start, game-turn, game-jump, game-combo (the game's own frames,
+67 ms apart, time printed on each) and side-stop, side-start, side-run
+(the viewer, from the side). Clips of the same runs are in the cache
+folder (d-run.mp4, d-jump.mp4, d-combo.mp4), no black frames.
+
+What the game showed before, and why:
+
+- A stop was a run and then a post, two frames apart. The mover stops
+  him from 6.3 m/s in about 0.13 s and the body did nothing about it.
+- On a hard cut, and after a turn about, he sank into a lunge a leg's
+  length long and stayed in it for half a second. The game draws at
+  about 30 pictures a second there: a foot was let go only once it
+  was too far, by then 0.7 m behind, and the hips dropped 26 cm to
+  keep hold of a foot that was already in the air.
+- A straight run was a gallop: every foot lifted late, off the beat,
+  and the two were never half a stride apart.
+- A jump's landing gave 1.5 cm. In the air off a run both legs hung
+  level: a pencil from behind. The arms stood straight out.
+- The third cut ended in a ball and then he was upright one frame
+  later: the fight lets go of a move at the bottom of the cut.
+
+What changed (all in the animator and the clips, nothing in the mover):
+
+- SWAY: the body leans against a change of speed on a spring, the
+  hips go with it and sit, more so on a brake. A stop is a brake, a
+  sit and a settle over about 0.45 s; the coat swings on past him.
+- A foot left behind lifts before it is too far (asked half a picture
+  ahead), moves the beat so both feet land on it again, and a leg in
+  the air no longer pulls the hips down.
+- The runner's heel comes up behind (0.35 m, was 0.30, and sooner).
+- LAND: the legs take about 10 cm of a jump, no more than 20 of a fall.
+- Off a run a jump is a held stride: one knee up, one heel folded.
+- A cut plays its recovery out on the body's own clock; the third cut
+  is turned a little and less deep.
+
+Measured:
+
+| Check                               | Before        | After         |
+|-------------------------------------|---------------|---------------|
+| Hips' drop on a cut, game, 30 fps   | 26 to 28 cm   | 0 to 7 cm     |
+| Foot furthest from him on a cut     | 0.72 m        | 0.49 m        |
+| Planted toe creeps, a whole stance  | under 12 mm   | under 12 mm   |
+| Landing give, a jump of 0.8 m       | 1.5 cm        | 7 to 10 cm    |
+| Third cut: squat to upright         | 1 frame       | about 0.3 s   |
+| Hero update, middle of all moves    | under 0.5 ms  | under 0.5 ms  |
+
+Polish checks (docs/v2/POLISH.md): "Feet slide under 5 cm on stops and
+turns" passes, 12 mm at worst, and the test now runs the cut as well.
+"Landings take weight" passes for a jump, seen in game-jump; a long
+fall was not shot in the game this round.
+
+Scores: people 6.5, animation and acting 6.5 (was 5.5; this part is
+movement only, talks and the last scenes are part 2), staging and
+camera 7, light 6, background 7.5.
+
+What still looks wrong, against a good third-person game:
+
+- No skid and no planted pivot on a turn about: he leans and is at
+  once running the other way, because the mover turns him in 0.15 s.
+  A game with captured motion puts a whole move there.
+- No crouch before a jump: the mover leaves the ground in the same
+  tick as the press. The first frame in the air is two straight legs.
+- The trailing leg on a hard cut is still long and nearly straight
+  for two or three frames.
+- Arms in the run are regular: the same swing every stride.
+- Grandpa's long coat on the phone's coarse cloth lets 21 mm of leg
+  through as he leans into a start (it was 19; limit raised to 22).
+- The fight view's pale flat arc over a cut is not the body's.
+- All of it was shot at about 30 pictures a second; at 60 it is
+  smoother than these strips.
