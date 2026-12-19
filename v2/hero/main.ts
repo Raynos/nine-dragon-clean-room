@@ -404,6 +404,8 @@ if (job) {
     // the Painted Faces' (who=pdart, psmoker, redmask)
     ['cast', 'frontq', 10, 8, 0.02], ['cleave', 'frontq', 10, 8, 0.02], ['claw', 'frontq', 10, 8, 0.02, 'claw'], ['claw', 'side', 10, 8, 0.02, 'claw-side'], ['hop', 'side', 10, 4, 0.02, 'hop'], ['halt', 'frontq', 10, 8, 0.02], ['shove', 'frontq', 10, 8, 0.02],
     ['stagger', 'frontq', 10, 4, 0.02], ['down', 'side', 10, 12, 0.5], ['dead', 'frontq', 10, 8, 0.45],
+    // weight (pass only=startstop,jump,hardland and so on): a stop and a start frame by frame, a landing
+    ['startstop', 'side', 10, 3, 1.42, 'stop'], ['startstop', 'backq', 10, 3, 1.42, 'stop-backq'], ['startstop', 'side', 10, 3, 2.95, 'start'], ['cut', 'behind', 20, 3, 1.15, 'cut'], ['cut', 'side', 20, 3, 1.15, 'cut-side'], ['cut', 'behind', 20, 3, 2.25, 'about'], ['cut', 'side', 20, 3, 2.25, 'about-side'],
     // a townsperson's (pass only=sitdown,cower)
     ['sitdown', 'side', 10, 5, 0.7, 'sitdown'], ['sitdown', 'side', 10, 5, 2.9, 'standup'], ['sitdown', 'frontq', 10, 5, 2.9, 'standup-frontq'], ['cower', 'side', 10, 5, 0.7, 'cower'], ['cower', 'frontq', 10, 5, 0.7, 'cower-frontq'], ['cower', 'side', 10, 5, 2.9, 'uncower'],
   ];

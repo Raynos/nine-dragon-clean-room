@@ -6,7 +6,7 @@ import { ACTIONS } from '../src/hero/anim/clips';
 import type { HeroActionName, HeroState } from '../src/hero/state';
 import { ground, RAMP, STAIRS } from './stage';
 
-export const SCENARIOS = ['idle', 'walk', 'run', 'sprint', 'startstop', 'turn', 'circle', 'jump', 'fall', 'hardland', 'dive', 'glide', 'dodge',
+export const SCENARIOS = ['idle', 'walk', 'run', 'sprint', 'startstop', 'turn', 'circle', 'cut', 'jump', 'fall', 'hardland', 'dive', 'glide', 'dodge',
   'climb', 'ladder', 'hook', 'pull', 'draw', 'sword', 'swordrun', 'ramp', 'stairs', 'talk', 'reel',
   // a foe's: what the fight view asks of a body (combat/bodies.ts)
   'foe', 'chop', 'aim', 'club', 'whistle', 'haymaker', 'backhand', 'slam', 'sweep', 'thrust', 'plunge', 'cast', 'cleave', 'claw', 'hop', 'halt', 'shove', 'stagger', 'down', 'dead', 'brawl',
@@ -82,6 +82,14 @@ export class Driver {
       case 'startstop': targetSpeed = t % 3 < 1.5 ? M.runSpeed : 0; fwd(); if (s.pos.z > 9) { s.pos.z = -9; this.teleported = true; } break;
       case 'turn': { const want = Math.floor(t / 1.6) * (Math.PI / 2); this.heading = want; break; }
       case 'circle': { targetSpeed = M.runSpeed; this.heading = t * (M.runSpeed / 3) + Math.PI / 2 - Math.PI / 2; const a = t * (M.runSpeed / 3); v.x = -Math.sin(a) * targetSpeed; v.z = Math.cos(a) * targetSpeed; this.heading = Math.atan2(v.x, v.z); break; }
+      // what a thumb does to him in the game: a run, the stick thrown to one side (the camera comes round, so he runs an arc),
+      // then thrown to the other side (he turns about and runs the arc back)
+      case 'cut': {
+        const u = t % 4.2; targetSpeed = M.runSpeed;
+        if (u < dt * 1.5) { s.pos.x = -3; s.pos.z = -7; this.teleported = true; }
+        this.heading = u < 1.2 ? 0 : u < 2.3 ? Math.PI / 2 + (u - 1.2) * 1.3 : Math.PI / 2 + 1.1 * 1.3 - 2.8 - (u - 2.3) * 1.3;
+        fwd(); break;
+      }
       case 'jump': {
         targetSpeed = 3.5; fwd();
         if (s.grounded && t - this.k > 1.6) { v.y = M.jumpSpeed; s.grounded = false; this.k = t; }
