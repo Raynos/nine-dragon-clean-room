@@ -30,6 +30,22 @@ whole canyon in about 32 scene draws. The real cost on WebGL2 is
 lights: `ClusteredLighting` needs compute, so the fallback loops over
 every light per pixel. Keep the phone's 12 lights there.
 
+## Phone reading (Jake's iPhone, 2026-12-18)
+
+Safari, portrait, phone tier, view up, 804x1308, `?live=1`, 10 s window.
+
+| Backend | Fps  | Worst frame | Frames slower than 30 fps |
+|---------|------|-------------|---------------------------|
+| WebGPU  | 60.0 | 21 ms       | 0                         |
+| WebGPU  | 60.0 | 36 ms       | 1                         |
+| WebGL2  | 35.3 | 36 ms       | 3                         |
+
+So the phone tier passes on WebGPU: about 47 draws, 0.57M triangles and
+12 lights at 60 fps, against a 30 fps target. 60 is Safari's cap, so
+the headroom above it is unknown. WebGL2 clears 30 with little to
+spare, so it is a fallback, not a target. Not read yet: the view along
+the street, landscape, heat over ten minutes, and a heavier scene.
+
 ## The scene
 
 Procedural, no assets, seeded (`spike/webgpu/city.ts`). A street

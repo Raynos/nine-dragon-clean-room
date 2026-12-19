@@ -24,8 +24,8 @@ reports are in.
     files assume slabs. All of `render/` and the slab generator go.
     The camera's collision needs a fix and the autopilot a rewrite.
     Its "Port order" section is the work list for M1.
-  - `docs/v2/SPIKE-WEBGPU.md`: pass on desktop; the phone's counts
-    pass but no phone has run it. The WebGL2 backend has no clustered
+  - `docs/v2/SPIKE-WEBGPU.md`: pass on desktop and on Jake's iPhone:
+    60 fps on WebGPU (Safari's cap), 35 on WebGL2. The WebGL2 backend has no clustered
     lights, so it keeps a 12-light pool and a baked lamp map.
   - `docs/v2/SIBLINGS-WEBGPU.md`: only Brasscap shipped WebGPU, on
     desktop. Rooms that kept two render paths never finished. V2 has
@@ -34,8 +34,9 @@ reports are in.
   - `docs/v2/LESSONS-SHOWCASE.md`: the best room scored 7.10, and 29
     of 56 criteria have never reached 8 in any room. M0 turns its
     list into a target, an owner and a check per criterion.
-- Next action: Jake's first phone reading, on the spike page. Finish
-  M0, then start M1's two lanes the same day.
+- Running: M0 scaffold and the 3D city plan (Opus); the look kit and
+  the Courier (Fable). Next: merge M0, then the greybox generator and
+  the arrival square inside it.
 
 ## 1. The goal and the bar
 
@@ -180,8 +181,8 @@ Locked; do not reopen. Sources: `ZONE-DESCRIPTION.md` (truth),
   - The hook picks the best anchor along the hero's heading and marks
     it white-jade; one tap fires. Turning the camera changes the pick.
     The same on phone and desktop.
-  - Building starts now with M0 and the greybox. The square's final
-    look waits for Jake's phone reading on the spike.
+  - Building started with M0 and the greybox. The phone reading
+    passed the same day, so the look work runs too.
 - **Staffing:** Opus 5.5 lead. **All graphics are Fable's**, by up to
   two Fable subagents: materials, light, shaders, characters, effects,
   signs and the HUD's design. Opus does everything else, by up to
@@ -359,8 +360,8 @@ it stands". The tree is `v2/`, with its own Vite config on port
 base and the per-criterion table. Declare the
 realistic look atop a new `docs/LOOK.md` (bible §11.2 steps 2 and 3).
 Done when: the V2 tree boots a lit frame on desktop and at
-`?tier=phone` and reports its tier; `pnpm test` runs V2 tests. Owed:
-Jake's phone fps on the spike page.
+`?tier=phone` and reports its tier; `pnpm test` runs V2 tests. The
+phone reading on the spike page is in (60 fps on WebGPU).
 
 **M1. Greybox, no-traps test, arrival square (week 1).** Lane A (O x2):
 lock the metrics on a test course; generate the whole cube in grey;
