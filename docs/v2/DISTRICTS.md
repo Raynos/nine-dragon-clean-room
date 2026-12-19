@@ -568,7 +568,8 @@ and 1.
 - **Set piece:** ride the pistons up through the steam as Rail Rats
   shoot from the flywheel catwalks.
 - **Landmark:** the 30 m flywheel, turning.
-- **People:** Chief Engineer Ma, who starts the Climb.
+- **People:** Chief Engineer Ma, who starts the Climb. You met her
+  first in Dragon Vein, where she took the parcel beside a fresh crack.
 
 ### 22. Throat's Foot 龍喉底 (Floor, 0–40 m, Lv 10–12)
 

@@ -1,14 +1,20 @@
 // Nine Dragon City V2: boot and loop.
 //   ?tier=phone|desktop  the tier (else by device)     ?gl=1    WebGPURenderer's WebGL2 backend
 //   ?course=1            the movement test course      ?live=1  frame readings on the page
+//   ?city=1              the whole city in grey (world/page.ts)
+//   ?touch=1             the touch controls from the start (else by device, or at the first finger)
+//   ?mute=1              no sound (always so for a driven browser)
 import * as THREE from 'three/webgpu';
 import { SpringCamera } from './actors/camera';
 import { Mover } from './actors/mover';
+import { AudioEngine, listenToPage, wantsSilence } from './audio/engine';
 import { Input } from './core/input';
 import { Physics } from './core/physics';
-import { Place } from './core/place';
+import { cutPlace, Place } from './core/place';
 import { damp } from './core/rng';
-import { KILL_Y } from './core/safe-ground';
+import { Rescue } from './core/rescue';
+import { Rides } from './core/rides';
+import { CellStream } from './core/stream';
 import { buildCourse } from './course/course';
 import { buildYard } from './course/yard';
 import { livePanel } from './dev/live';
@@ -16,6 +22,7 @@ import { M } from './metrics';
 import { FrameGovernor, TickClock } from './render/frames';
 import { pickTier } from './render/tier';
 import { View } from './render/view';
+import { touchControls } from './ui/touch';
 
 const q = new URLSearchParams(location.search);
 // before anything is built: everything after this may depend on it
@@ -32,11 +39,22 @@ async function boot() {
 
   const course = q.get('course') === '1';
   const geo = course ? buildCourse() : buildYard();
-  const place = new Place(phys, geo);
+  const place = new Place(phys), cut = cutPlace(geo);
+  // these two scenes are built whole, so a load is a lookup; the city's generator will be a slower source
+  const stream = new CellStream(place, { has: (id) => cut.has(id), load: async (id) => cut.get(id)! });
+  const rides = new Rides(phys, geo.rides ?? []);
   const hero = new Mover(place, geo.spawn);
+  const rescue = new Rescue(hero, () => geo.spawn);
   const cam = new SpringCamera(phys);
-  const view = new View(renderer, tier, geo);
+  const view = new View(renderer, tier, geo, rides);
   const input = new Input(canvas);
+  const coarse = matchMedia('(pointer: coarse)').matches;
+  const drawTouch = touchControls(input, coarse || q.get('touch') === '1');
+
+  const audio = new AudioEngine(tier.name);
+  audio.setMuted(wantsSilence(q, navigator.webdriver));
+  audio.setAmbience('roofs'); // (the city will say which stratum this is)
+  listenToPage(audio, document, window);
 
   const resize = () => view.resize(innerWidth, innerHeight, Math.min(devicePixelRatio, tier.maxDpr));
   addEventListener('resize', resize);
@@ -44,23 +62,32 @@ async function boot() {
 
   const size = () => `${canvas.width}x${canvas.height}`;
   const name = () => `${tier.name} tier, ${backend}, ${size()}, held to ${tier.fps} fps`;
-  const live = q.get('live') === '1' ? livePanel(tier.fps, () => `${tier.name} tier, ${backend}, ${size()}`) : null;
-  const keys = course && tier.name === 'desktop'
-    ? '\nclick to look; WASD run, Space jump (again in the air; hold to glide), Shift dodge, then sprint (dive when high), Q hook, R start' : '';
+  const live = q.get('live') === '1' ? livePanel(tier.fps, () => `${tier.name} tier, ${backend}, ${size()}\ncells in ${stream.loaded}, stood still for one ${stream.heldFor.toFixed(1)} s`) : null;
+  const keys = () => (course && !document.body.classList.contains('touch')
+    ? '\nclick to look; WASD run, Space jump (again in the air; hold to glide), Shift dodge, then sprint (dive when high), Q hook, R start' : '');
 
   const governor = new FrameGovernor(tier.fps), clock = new TickClock();
-  const was = { ...hero.pos }, feet = { ...hero.pos }, turned = { x: 0, y: 0 };
-  let last = 0, time = 0, tagged = 0, st = hero.st;
+  const was = { ...hero.pos }, feet = { ...hero.pos }, looked = { x: 0, y: 0 };
+  let last = 0, time = 0, tagged = 0, st = hero.st, said = 0, news = '';
+  // a ride turns the hero, and the camera with them, between ticks as smoothly as it moves them
+  const turn = { was: 0, now: 0, shown: 0 };
 
   const tick = () => {
     time += M.tick;
     input.update(time);
     Object.assign(was, hero.pos);
+    turn.was = turn.now;
+    stream.tick(hero.pos, hero.vel);
+    // a cell the hero could touch is not in yet: time stands still for everyone
+    if (stream.holds(hero.pos, hero.vel)) { rides.still(); phys.step(); return; }
     hero.tick(input, cam);
+    turn.now += rides.tick(hero);
+    if (rescue.tick()) { Object.assign(was, hero.pos); said = time + 3; news = 'back on solid ground'; }
+    if (rides.news) { said = time + 3; news = `open: ${rides.news}`; rides.news = null; }
     phys.step();
     if (hero.st === 'stun' && st !== 'stun') cam.shake(0.5);
     st = hero.st;
-    if (hero.pos.y < KILL_Y || input.consume('reload')) { hero.teleport(geo.spawn, Math.PI); Object.assign(was, hero.pos); }
+    if (input.consume('reload')) { hero.teleport(geo.spawn, Math.PI); rescue.placed(); Object.assign(was, hero.pos); }
   };
 
   // three's own loop: a frame drawn outside it skips the scene pass (docs/v2/SPIKE-WEBGPU.md, trap 1)
@@ -68,28 +95,35 @@ async function boot() {
     if (!governor.due(now)) return;
     const dt = last ? Math.min((now - last) / 1000, 0.1) : 0;
     last = now;
-    input.consumeLook(turned);
-    cam.turn(turned.x, turned.y);
+    input.consumeLook(looked);
+    cam.turn(looked.x, looked.y);
     for (let n = clock.advance(dt); n > 0; n--) tick();
     // between two ticks: smooth on a display that beats off the simulation
     const k = clock.between;
     for (const a of ['x', 'y', 'z'] as const) feet[a] = was[a] + (hero.pos[a] - was[a]) * k;
+    const turned = turn.was + (turn.now - turn.was) * k;
+    cam.yaw += turned - turn.shown;
+    turn.shown = turned;
+    cam.riding = rides.carrying !== null;
     const rush = Math.max(0, (hero.speed - M.sprintSpeed) / (M.topSpeed - M.sprintSpeed));
     cam.speedFov = damp(cam.speedFov, rush * 12, 5, dt);
     cam.update(dt, feet, innerWidth / innerHeight, { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) });
-    view.draw(hero, feet, cam);
+    view.draw(hero, feet, cam, k);
+    audio.setListener(cam.eye, { x: -Math.sin(cam.look.yaw), y: 0, z: -Math.cos(cam.look.yaw) });
+    audio.update(dt);
+    drawTouch(hero.hook !== null);
 
     live?.(now);
     if (now - tagged > 200) {
       tagged = now;
       const pace = hero.grounded ? Math.hypot(hero.vel.x, hero.vel.z) : hero.speed;
-      tag.textContent = `${name()}\n${hero.st}, ${pace.toFixed(1)} m/s, height ${hero.pos.y.toFixed(1)} m, stamina ${hero.stamina.toFixed(0)}${keys}`;
+      tag.textContent = `${name()}\n${hero.st}, ${pace.toFixed(1)} m/s, height ${hero.pos.y.toFixed(1)} m, stamina ${hero.stamina.toFixed(0)}${time < said ? `\n${news}` : ''}${keys()}`;
     }
   });
-  (window as any).__v2 = { tier, backend, hero, cam, place, input, renderer, view, geo };
+  (window as any).__v2 = { tier, backend, hero, rescue, rides, stream, cam, place, input, renderer, view, geo, audio };
 }
 
-boot().catch((e) => {
+(q.get('arena') === '1' ? import('./combat/page').then((m) => m.bootArena(tier, q)) : q.get('city') === '1' ? import('./world/page').then((m) => m.bootCity(tier, q)) : boot()).catch((e) => {
   tag.textContent = `could not start: ${e?.message ?? e}`;
   throw e;
 });

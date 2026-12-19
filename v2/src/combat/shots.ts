@@ -1,0 +1,67 @@
+// Everything that flies: the hero's bolts and the foes' bullets and darts. Each is swept along the piece of
+// line it covers in a tick, so nothing fast passes through anything thin. Walls and smoke stop them all.
+import type { Vec } from '../core/hook';
+import type { Physics } from '../core/physics';
+import type { Foe } from '../foes/foe';
+import { M } from '../metrics';
+import type { Tell } from './events';
+
+export interface ShotSpec {
+  by: Foe | 'hero'; p: Vec; d: Vec; speed: number; far: number; r: number;
+  tell?: Tell;
+  onHero?(): void;
+  onFoe?(f: Foe, at: Vec): void;
+  charged?: boolean;
+}
+export interface Shot extends ShotSpec { went: number }
+
+/** closest approach of the segment a..a+d*l to the upright line x,z from y0 to y1: distance, and where along */
+export function nearUpright(a: Vec, d: Vec, l: number, x: number, z: number, y0: number, y1: number): { dist: number; t: number } {
+  // level first, then hold the height to the upright's ends and look again along the segment
+  const hh = d.x * d.x + d.z * d.z;
+  let t = hh > 1e-9 ? ((x - a.x) * d.x + (z - a.z) * d.z) / hh : 0;
+  t = Math.min(l, Math.max(0, t));
+  for (let i = 0; i < 2; i++) {
+    const y = Math.min(y1, Math.max(y0, a.y + d.y * t));
+    t = Math.min(l, Math.max(0, (x - a.x) * d.x + (y - a.y) * d.y + (z - a.z) * d.z));
+  }
+  const y = Math.min(y1, Math.max(y0, a.y + d.y * t));
+  return { dist: Math.hypot(a.x + d.x * t - x, a.y + d.y * t - y, a.z + d.z * t - z), t };
+}
+
+export class Shots {
+  readonly live: Shot[] = [];
+  constructor(private phys: Physics, private hero: () => Vec, private foes: () => readonly Foe[], private smoky: (p: Vec) => boolean) {}
+
+  fire(s: ShotSpec): Shot {
+    const shot: Shot = { ...s, p: { ...s.p }, d: { ...s.d }, went: 0 };
+    this.live.push(shot);
+    return shot;
+  }
+
+  tick(): void {
+    for (let i = this.live.length - 1; i >= 0; i--) {
+      const s = this.live[i], l = Math.min(s.speed * M.tick, s.far - s.went);
+      const wall = this.phys.cast(s.p.x, s.p.y, s.p.z, s.d.x, s.d.y, s.d.z, l);
+      let reach = wall ? wall.t : l, over = !!wall;
+      if (s.by === 'hero') {
+        let hit: Foe | null = null;
+        for (const f of this.foes()) {
+          if (!f.open) continue;
+          const r = f.kind.radius, n = nearUpright(s.p, s.d, reach, f.pos.x, f.pos.z, f.pos.y + r, f.pos.y + f.kind.height - r);
+          if (n.dist <= r + s.r) { hit = f; reach = n.t; }
+        }
+        if (hit) { over = true; s.onFoe?.(hit, { x: s.p.x + s.d.x * reach, y: s.p.y + s.d.y * reach, z: s.p.z + s.d.z * reach }); }
+      } else {
+        const h = this.hero(), r = M.bodyRadius, n = nearUpright(s.p, s.d, reach, h.x, h.z, h.y + r, h.y + r + 2 * M.bodyHalfHeight);
+        if (n.dist <= r + s.r) { over = true; reach = n.t; s.onHero?.(); }
+      }
+      s.p.x += s.d.x * reach; s.p.y += s.d.y * reach; s.p.z += s.d.z * reach;
+      s.went += l;
+      if (!over && s.went < s.far - 1e-6 && !this.smoky(s.p)) continue;
+      if (s.tell) s.tell.flying--;
+      this.live.splice(i, 1);
+    }
+  }
+  clear(): void { for (const s of this.live) if (s.tell) s.tell.flying--; this.live.length = 0; }
+}

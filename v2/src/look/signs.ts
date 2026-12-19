@@ -1,0 +1,218 @@
+// Signs: real Chinese words drawn at load into one atlas from the CJK fonts in
+// package.json (the one allowed asset), then shown on instanced boards.
+//   neon   outlined tube characters on a dark board, the light itself
+//   box    a lit acrylic lightbox
+//   paint  a painted board, lit by the scene
+import '@fontsource/noto-serif-tc/900.css';
+import '@fontsource/lxgw-wenkai-tc/700.css';
+import * as THREE from 'three/webgpu';
+import { attribute, uv, texture, vec2, vec3, float, step, abs, mix, sin, normalGeometry, positionWorld, normalWorldGeometry, hash } from './tsl';
+import type { LookCtx } from './surface';
+
+export type SignStyle = 'neon' | 'box' | 'paint';
+
+export interface SignSpec {
+  id: string;
+  text: string;
+  /** what it says, for the docs and for anyone checking the words */
+  gloss: string;
+  style: SignStyle;
+  vertical?: boolean;
+  /** tube or ink colour */
+  fg: string;
+  /** board colour (box and paint) */
+  bg?: string;
+  font?: 'song' | 'kai';
+}
+
+/** The city's sign vocabulary. Traditional characters, as Hong Kong writes them. */
+export const SIGNS: SignSpec[] = [
+  { id: 'kowloon-cyan', text: '九龍城', gloss: 'Kowloon City', style: 'neon', vertical: true, fg: '#35f0e0' },
+  { id: 'kowloon-red', text: '九龍城', gloss: 'Kowloon City', style: 'neon', vertical: true, fg: '#ff3a2a' },
+  { id: 'temple', text: '福德廟', gloss: 'Fook Tak temple (the Earth God)', style: 'paint', fg: '#f2c14a', bg: '#3a0d08', font: 'kai' },
+  { id: 'bounty', text: '懸賞榜', gloss: 'bounty board', style: 'paint', fg: '#f0e2b8', bg: '#7a1410', font: 'kai' },
+  { id: 'tea', text: '茶', gloss: 'tea', style: 'box', fg: '#f4f1e0', bg: '#1f7a4c' },
+  { id: 'wanhinglung', text: '萬興隆', gloss: 'Man Hing Lung, a shop name: ten thousand prosperities', style: 'box', vertical: true, fg: '#f6c544', bg: '#a8160f', font: 'kai' },
+  { id: 'taiping', text: '太平坊', gloss: 'Taiping Ward', style: 'paint', fg: '#8a1a12', bg: '#d8d2bf' },
+  { id: 'wonton', text: '雲吞麵', gloss: 'wonton noodles', style: 'neon', vertical: true, fg: '#ffb02e' },
+  { id: 'roast', text: '燒臘', gloss: 'roast meats', style: 'neon', fg: '#ff4a30' },
+  { id: 'congee', text: '粥粉麵飯', gloss: 'congee, rice noodles, noodles, rice', style: 'box', fg: '#b01810', bg: '#f1e9c9' },
+  { id: 'herbal', text: '涼茶', gloss: 'herbal tea', style: 'box', vertical: true, fg: '#f3ecd2', bg: '#5a3418', font: 'kai' },
+  { id: 'pharmacy', text: '藥房', gloss: 'pharmacy', style: 'neon', vertical: true, fg: '#3fff8a' },
+  { id: 'dentist', text: '牙科', gloss: 'dentist', style: 'box', vertical: true, fg: '#c2140e', bg: '#f4f2ea' },
+  { id: 'bonesetter', text: '跌打', gloss: 'bone-setter', style: 'paint', vertical: true, fg: '#101010', bg: '#d9c98f', font: 'kai' },
+  { id: 'mahjong', text: '麻雀館', gloss: 'mahjong parlour', style: 'neon', vertical: true, fg: '#ff4fd0' },
+  { id: 'pawn', text: '押', gloss: 'pawn shop', style: 'neon', fg: '#ff2f22' },
+  { id: 'cafe', text: '冰室', gloss: 'ice cafe', style: 'neon', fg: '#55d8ff' },
+  { id: 'restaurant', text: '酒家', gloss: 'restaurant', style: 'neon', vertical: true, fg: '#ffcf3a' },
+  { id: 'barber', text: '理髮', gloss: 'barber', style: 'box', fg: '#1d3fa8', bg: '#f2f0e6' },
+  { id: 'inn', text: '旅館', gloss: 'inn', style: 'neon', vertical: true, fg: '#ff8a2a' },
+  { id: 'goldsmith', text: '金行', gloss: 'goldsmith', style: 'box', vertical: true, fg: '#f8d560', bg: '#8f120d' },
+  { id: 'store', text: '士多', gloss: 'corner store', style: 'box', fg: '#f6f2e2', bg: '#c4281c' },
+  { id: 'teahouse', text: '七姨茶館', gloss: "Auntie Seven's teahouse", style: 'paint', fg: '#f0c95a', bg: '#1c1410', font: 'kai' },
+  { id: 'incense', text: '香燭', gloss: 'incense and candles', style: 'paint', vertical: true, fg: '#f3cf62', bg: '#8a1711', font: 'kai' },
+  { id: 'seafood', text: '海鮮', gloss: 'seafood', style: 'neon', fg: '#40e8ff' },
+  { id: 'clinic', text: '診所', gloss: 'clinic', style: 'box', vertical: true, fg: '#0f6a3a', bg: '#f1f1ea' },
+  { id: 'hardware', text: '五金', gloss: 'hardware', style: 'paint', fg: '#e8e2cf', bg: '#263a52' },
+  { id: 'laundry', text: '洗衣', gloss: 'laundry', style: 'box', fg: '#f4f4f0', bg: '#2a66b8' },
+  { id: 'tolet', text: '招租', gloss: 'to let', style: 'paint', vertical: true, fg: '#b3140f', bg: '#e9e3cf' },
+  { id: 'square', text: '龍門廣場', gloss: 'Dragon Gate Square', style: 'paint', fg: '#e9e4d2', bg: '#1b2b3a' },
+  { id: 'noodle', text: '麵', gloss: 'noodles', style: 'neon', fg: '#ffd23a' },
+  { id: 'wine', text: '酒', gloss: 'wine, liquor', style: 'neon', fg: '#ff5a3a' },
+  { id: 'peace', text: '出入平安', gloss: 'safe coming and going (a door blessing)', style: 'paint', fg: '#f0c64e', bg: '#a3150f', font: 'kai' },
+  { id: 'electric', text: '電器', gloss: 'electrical goods', style: 'neon', vertical: true, fg: '#7aa8ff' },
+  { id: 'watch', text: '鐘錶', gloss: 'clocks and watches', style: 'box', vertical: true, fg: '#101418', bg: '#f0d64a' },
+  { id: 'fortune', text: '福', gloss: 'good fortune', style: 'paint', fg: '#f3c84c', bg: '#b01610', font: 'kai' },
+];
+
+export interface SignRect { u: number; v: number; du: number; dv: number; aspect: number; spec: SignSpec; r: number; g: number; b: number }
+
+const CELL = 112;
+
+export class SignAtlas {
+  readonly canvas: HTMLCanvasElement;
+  readonly texture: THREE.CanvasTexture;
+  readonly rects = new Map<string, SignRect>();
+  loadMs = 0;
+
+  constructor(readonly size = 2048) {
+    this.canvas = document.createElement('canvas');
+    this.canvas.width = this.canvas.height = size;
+    this.texture = new THREE.CanvasTexture(this.canvas);
+    this.texture.colorSpace = THREE.SRGBColorSpace;
+    this.texture.anisotropy = 8;
+    this.texture.generateMipmaps = true;
+    this.texture.minFilter = THREE.LinearMipmapLinearFilter;
+  }
+
+  /** Load the font slices the words need, then draw every sign. */
+  async load(specs: SignSpec[] = SIGNS): Promise<void> {
+    const t0 = performance.now();
+    const all = [...new Set(specs.map(s => s.text).join(''))].join('');
+    await Promise.all([
+      document.fonts.load(`900 ${CELL}px "Noto Serif TC"`, all),
+      document.fonts.load(`700 ${CELL}px "LXGW WenKai TC"`, all),
+    ]);
+    const ctx = this.canvas.getContext('2d')!;
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, this.size, this.size);
+    let x = 0, y = 0, rowH = 0;
+    const pad = 6;
+    for (const s of specs) {
+      const n = [...s.text].length;
+      const m = s.style === 'neon' ? 34 : 22; // margin for the glow or the border
+      const w = (s.vertical ? CELL : CELL * n) + m * 2;
+      const h = (s.vertical ? CELL * n : CELL) + m * 2;
+      if (x + w + pad > this.size) { x = 0; y += rowH + pad; rowH = 0; }
+      if (y + h > this.size) throw new Error('sign atlas full');
+      this.draw(ctx, s, x, y, w, h, m);
+      const rgb = new THREE.Color(s.style === 'box' ? (s.bg ?? '#fff') : s.fg);
+      this.rects.set(s.id, { u: x / this.size, v: 1 - (y + h) / this.size, du: w / this.size, dv: h / this.size, aspect: w / h, spec: s, r: rgb.r, g: rgb.g, b: rgb.b });
+      x += w + pad;
+      rowH = Math.max(rowH, h);
+    }
+    this.texture.needsUpdate = true;
+    this.loadMs = performance.now() - t0;
+  }
+
+  private draw(ctx: CanvasRenderingContext2D, s: SignSpec, x: number, y: number, w: number, h: number, m: number): void {
+    const chars = [...s.text];
+    const font = s.font === 'kai' ? `700 ${CELL * 0.92}px "LXGW WenKai TC"` : `900 ${CELL * 0.9}px "Noto Serif TC"`;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x, y, w, h);
+    ctx.clip();
+    ctx.font = font;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.lineJoin = 'round';
+    const each = (fn: (ch: string, cx: number, cy: number) => void) => chars.forEach((ch, i) => {
+      const cx = s.vertical ? x + w / 2 : x + m + CELL * (i + 0.5);
+      const cy = s.vertical ? y + m + CELL * (i + 0.5) : y + h / 2;
+      fn(ch, cx, cy + CELL * 0.03);
+    });
+    if (s.style === 'neon') {
+      ctx.fillStyle = '#060607';
+      ctx.fillRect(x, y, w, h);
+      // a border tube, then outlined characters: the way the old neon was bent
+      for (const pass of [0, 1, 2]) {
+        ctx.shadowColor = s.fg;
+        ctx.shadowBlur = pass === 0 ? 30 : pass === 1 ? 10 : 0;
+        ctx.strokeStyle = pass === 2 ? '#ffffff' : s.fg;
+        ctx.globalAlpha = pass === 2 ? 0.85 : 1;
+        ctx.lineWidth = pass === 2 ? 2.2 : 6;
+        ctx.strokeRect(x + 14, y + 14, w - 28, h - 28);
+        ctx.lineWidth = pass === 2 ? 1.8 : 5;
+        each((ch, cx, cy) => ctx.strokeText(ch, cx, cy));
+      }
+      ctx.globalAlpha = 0.16;
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = s.fg;
+      each((ch, cx, cy) => ctx.fillText(ch, cx, cy));
+    } else if (s.style === 'box') {
+      ctx.fillStyle = s.bg ?? '#eee';
+      ctx.fillRect(x, y, w, h);
+      // tubes behind acrylic: brighter bands, darker toward the frame
+      const g = ctx.createLinearGradient(x, y, x + (s.vertical ? w : 0), y + (s.vertical ? 0 : h));
+      g.addColorStop(0, 'rgba(0,0,0,0.38)'); g.addColorStop(0.3, 'rgba(255,255,255,0.12)'); g.addColorStop(0.7, 'rgba(255,255,255,0.12)'); g.addColorStop(1, 'rgba(0,0,0,0.38)');
+      ctx.fillStyle = g;
+      ctx.fillRect(x, y, w, h);
+      ctx.fillStyle = s.fg;
+      each((ch, cx, cy) => ctx.fillText(ch, cx, cy));
+      ctx.strokeStyle = 'rgba(0,0,0,0.55)';
+      ctx.lineWidth = 8;
+      ctx.strokeRect(x + 4, y + 4, w - 8, h - 8);
+    } else {
+      ctx.fillStyle = s.bg ?? '#333';
+      ctx.fillRect(x, y, w, h);
+      ctx.strokeStyle = s.fg;
+      ctx.globalAlpha = 0.8;
+      ctx.lineWidth = 4;
+      ctx.strokeRect(x + 9, y + 9, w - 18, h - 18);
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = s.fg;
+      each((ch, cx, cy) => ctx.fillText(ch, cx, cy));
+    }
+    ctx.restore();
+  }
+
+  rect(id: string): SignRect {
+    const r = this.rects.get(id);
+    if (!r) throw new Error(`no sign "${id}"`);
+    return r;
+  }
+}
+
+type N = any;
+
+/** A unit box; scale x and y to the board, z to its depth. Both broad faces read the right way round. */
+export function signBox(): THREE.BufferGeometry {
+  return new THREE.BoxGeometry(1, 1, 1);
+}
+
+/** aData = atlas rect (u, v, du, dv); aTint = (emissive gain, lit by the scene 0..1, flicker 0..1). */
+export function makeSignMaterial(ctx: LookCtx, atlas: SignAtlas): THREE.MeshStandardNodeMaterial {
+  const mat = new THREE.MeshStandardNodeMaterial();
+  const rect = attribute('aData', 'vec4'), par = attribute('aTint', 'vec3'), seed = attribute('aSeed', 'float');
+  const face = step(0.5, abs(normalGeometry.z));
+  const tex = texture(atlas.texture, rect.xy.add(uv().mul(rect.zw))).rgb;
+  // weather on the board: streaks and a film, from world position
+  const P = positionWorld;
+  const n = texture(ctx.noise, vec2(P.x.add(P.z).mul(0.9), P.y.mul(0.12))).b;
+  const n2 = texture(ctx.noise, vec2(P.x.add(P.z), P.y).mul(1.7)).r;
+  const dirt = mix(float(1), float(0.45), n.mul(n2.mul(0.6).add(0.4)));
+  const frame: N = vec3(0.05, 0.05, 0.055);
+  const painted = tex.mul(dirt);
+  const col: N = mix(frame, mix(tex.mul(0.08), painted, par.y), face);
+  mat.colorNode = col;
+  mat.roughnessNode = mix(float(0.5), mix(float(0.18), n2.mul(0.4).add(0.35), par.y), face);
+  mat.metalnessNode = mix(float(0.6), float(0), face);
+  // a tired tube: a slow buzz, and now and then a dropout
+  const t = ctx.time;
+  const buzz = sin(t.mul(13).add(seed.mul(70))).mul(sin(t.mul(31.3).add(seed.mul(19)))).mul(0.06).add(0.96);
+  const drop = step(0.985, hash(t.mul(8).floor().add(seed.mul(977)))).mul(par.z);
+  const fl = mix(buzz, float(0.25), drop);
+  const fill = ctx.lamps.fill(P, normalWorldGeometry);
+  mat.emissiveNode = tex.mul(tex.mul(0.5).add(0.5)).mul(par.x).mul(fl).mul(face).add(col.mul(fill));
+  return mat;
+}

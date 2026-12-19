@@ -74,6 +74,27 @@ reports are in.
 - **Picks in** (Jake, same day): the lift home is broken until you have
   climbed out once; the 9:40 is a ride you keep; you choose whether to
   spare Ma, so there are two endings.
+- **The 3D plan is a starting place** (Jake, 2026-12-18: "leave it as
+  kind of a starting place and then kind of vibe out the rest"). It
+  looked partial. Shape the greybox by eye from inside it, fill the
+  blank mass between Districts, and change the plan freely; only the
+  settled decisions, the level path, the Throat as the one full-height
+  shaft and the no-traps tests are fixed.
+- **More sky** (Jake, same day: "we might need multiple points where
+  we can look to the sky"). About eight openings, each its own shape,
+  smaller and rarer the deeper you are. The Floor and Metro keep only
+  the Throat's distant light.
+- **Fully voiced, with in-game cutscenes** (Jake, 2026-12-18: "Can we
+  have everything fully voice acted? Can we have in-game cutscenes?
+  ... Definitely a Fable plan. Definitely need to see it in the slice.
+  Definitely need to iterate on it"). Every line in the game is voiced
+  by Drama 3. Scenes and quests are in English (section 8, "Voices").
+  Scenes play in the engine, in the
+  real place, with the same characters; no video files. The Courier's
+  lane (Fable) gives every face a rig that can act, writes
+  `docs/v2/CUTSCENES.md`, then builds one 20 to 30 second two-person
+  scene as the proof and loops on it. Three or four scenes ship in the
+  first slice. The biggest risk is acting without motion capture.
 - **Boards for Jake:** progress photos and videos on one page
   (`docs/board/progress.html`), with A/B/C picks wherever taste
   decides. Build on with the recommended option until he picks.
@@ -83,10 +104,44 @@ reports are in.
   `http://localhost:47329/?course=1` (keyboard only so far). Still
   owed from M0: `docs/LOOK.md` (with the look kit) and the
   per-criterion table.
-- Running: touch controls, rescue, rides and cell streaming (Opus); the
-  3D city plan and the local voices (Opus); the look kit and the
-  Courier (Fable). Next: the greybox generator from the city plan, then
-  the arrival square inside it.
+- **3D city plan merged** (`288c581`): 24 Districts, 192 streets, 76
+  Links in `v2/src/city/`, drawings beside it, no-traps tests in every
+  story state. The lead's check found two faults, being fixed before
+  the generator builds on it: no street joined the four Roads
+  Districts, and streets were at most 10 m tall, so the city would have
+  felt like tunnels and not the approved canyons.
+- **Touch, rescue, rides and streaming merged.** The test course plays
+  by thumb. Phone link for builds of main, on Jake's own network only:
+  the spike's address with `/v2/?course=1`. The lead rebuilds it with
+  `vite build --config v2/vite.config.ts` into
+  `~/.cache/nine-dragon-spike/v2`.
+- **Combat and foes merged** (`cf027ce`): thirteen foes, three weapons
+  and the hook as a weapon, on a grey arena at `/v2/?arena=1` (add
+  `&bot=1` to watch). Keyboard and mouse only. No person has judged
+  the feel, and the hero often hides the foe in front of him.
+- **Look kit merged** (`9e9a8ac`): `v2/src/look/`, `docs/LOOK.md`, a
+  proof corner of the arrival square in `v2/look/`, six rounds in. The
+  mockup still wins on layered form, light contrast, carved detail and
+  people. Phone link: the spike's address with `/look/?tier=phone`.
+  Mist is asked on the progress page; thin is built meanwhile.
+- **Courier and cutscene plan merged** (`8cffbee`): `v2/src/hero/`
+  with an acting face rig, and `docs/v2/CUTSCENES.md`, accepted by the
+  lead. Scene 3 (Ma and the plumb line) plays in Dragon Vein: she has
+  come up from the Pump Cathedral to look at a fresh crack. Asked on
+  the progress page: would Jake act lines to a camera. Until he says
+  yes, faces are animated by hand and nothing is downloaded.
+- **Dressing hand-over merged** (`179a433`): `v2/src/world/dress.ts`
+  gives the look kit each cell's solids, sky openings, walls and slots.
+- **Greybox merged** (`1ee0270`): the whole city at `/v2/?city=1`
+  (`&at=<district id>`, `&story=`), built in a worker and streamed by
+  cell. Walked by script on WebGPU and WebGL2 at phone size. No rides
+  or solid story doors yet, and the no-traps test on real colliders is
+  not written, so nothing is called climbable yet.
+- Running: station straights, design gaps, rides in the city and the
+  no-traps test, then first-slice massing (Opus); the voice,
+  mouth-timing and scene engine (Opus); fight buttons, melee camera
+  and difficulty (Opus); the look kit (Fable); the Courier, the face
+  rig and the cutscene plan (Fable). Next: the arrival square inside the greybox.
 
 ## 1. The goal and the bar
 
@@ -270,7 +325,8 @@ M1 sets the final number.
 | Well, canyon width  | 17–40 m    | 18–40 m          | lead          |
 | Links per cluster   | unset      | 3 or more        | mirrors-edge  |
 | Storey height       | unset      | about 3.5 m      | README synth  |
-| Sky                 | per slab   | Heights only     | stray, sekiro |
+| Places to see sky   | per slab   | about 8, fewer   | Jake          |
+|                     |            | and smaller down |               |
 
 Notes:
 
@@ -381,7 +437,8 @@ a side-view plot of each failure.
 
 ### Light by depth
 
-- Sky only in the Heights, with a real day and night there and down
+- Real sky in the Heights and through about eight openings below it
+  (Jake, 2026-12-18), with a real day and night there and down
   the Wells. Below the cloud lid, permanent neon night.
 - Darker and mistier going down; lit windows thicken going up
   (cloudpunk). Neon and fire are the Undercity's only light.
@@ -547,9 +604,32 @@ Answers so far are in section 2, "Answered 2026-12-18". Still open:
 1. **Districts and foe families.** `docs/v2/DISTRICTS.md` drafts 24
    Districts, seven foe families and two roamers. Its last section
    holds the questions left for Jake.
-2. **Voices.** Decided: a local speech model (Cantonese, Mandarin,
-   English) whose licence lets its output ship. Being chosen; Jake
-   picks the voices by ear before M8.
+2. **Voices.** Two local models are installed: VoxCPM2 (Apache-2.0)
+   invents a voice, Fish Audio Drama 3 acts with it. Drama 3's licence
+   allows commercial use under USD 500,000 a year of revenue and asks
+   for the line "Built with Fish Audio" in the credits. Jake listened
+   on 2026-12-18 and picked Drama 3 over VoxCPM2 for every spoken
+   line; VoxCPM2 only invents the voice it copies. Jake hears no
+   difference between takes, so ship two or three takes per line as
+   variations and do not ask again. Nobody who speaks Cantonese has
+   checked the tones yet.
+   **Languages** (Jake, 2026-12-18, replacing his earlier "mix and
+   match": "all in game cutscenes should be in english, main quest &
+   side quests english too, all the chinese is just flavor text and
+   combat for fun lol").
+   - *English:* every cutscene, main quest and side quest line. It is
+     voiced, with English subtitles.
+   - *Chinese, for flavour:* hawkers, crowd talk, station
+     announcements, fight shouts, signs. A character with a quest
+     speaks English to you and may still shout in Chinese in a fight.
+   - Within the flavour, the lead's rule holds so it stays cohesive:
+     the triads, the opera at Pear Garden, the Old Streets elders and
+     the Abbey of Wires use Cantonese, everyone else Mandarin. Stations
+     announce in Mandarin, then Cantonese. Signs stay in Traditional
+     characters.
+   - Flavour lines get a small translated subtitle only when the
+     speaker is near or it matters. Nothing the player must know is
+     only in Chinese.
 3. **Mockups still to paint** (the Heights by day, the Undercity and
    fort, the restaurant, the monorail tower, the Spire): paint each
    before its stratum's slice, from greybox frames.

@@ -1,0 +1,188 @@
+// The hero's fighting numbers: weapons, moves and the rules of a fight. Movement numbers live in metrics.ts.
+// Times are seconds from the press, lengths metres, arcs whole degrees, `stop` ticks of hit-stop.
+
+export type WeaponId = 'jian' | 'butterfly' | 'crossbow';
+
+/** one swing */
+export interface Move {
+  id: string;
+  /** the blade is live from here ... */
+  wind: number;
+  /** ... for this long */
+  active: number;
+  /** the next swing may start */
+  next: number;
+  /** the hero is free again */
+  end: number;
+  /** no dodge out of it between these two; none: a dodge cancels it any time */
+  commit?: readonly [number, number];
+  reach: number;
+  arc: number;
+  mul: number;
+  /** what it takes off a foe's poise */
+  poise: number;
+  /** the most it steps in to reach its target */
+  lunge: number;
+  /** m/s it sends a foe back */
+  knock: number;
+  stop: number;
+  /** breaks a guard, and tears a fallen jiangshi's talisman */
+  heavy?: boolean;
+  stamina?: number;
+  /** goes through the target and comes out behind it */
+  through?: number;
+  /** needs elbow room: close walls cut its arc down */
+  wide?: boolean;
+}
+export interface Melee { kind: 'melee'; id: WeaponId; name: string; zh: string; unlock: number; base: number; lights: readonly Move[]; heavy: Move }
+export interface Ranged {
+  kind: 'ranged'; id: WeaponId; name: string; zh: string; unlock: number; base: number;
+  mag: number; reload: number; interval: number; speed: number; range: number; spread: number; knock: number; poise: number; stop: number;
+  /** held on aim this long, the next bolt is charged */
+  charge: number;
+  charged: { mul: number; speed: number; interval: number; poise: number; stop: number; jumps: number; jump: number; falloff: number };
+  head: number;
+}
+
+export const WEAPONS = {
+  /** from the start: even-handed, longest blade of the two, wants room */
+  jian: {
+    kind: 'melee', id: 'jian', name: 'Vibro-jian', zh: '顫刃劍', unlock: 1, base: 10,
+    lights: [
+      { id: 'cut', wind: 0.1, active: 0.07, next: 0.33, end: 0.44, reach: 2.4, arc: 120, mul: 1, poise: 1, lunge: 1.6, knock: 1.5, stop: 3, wide: true },
+      { id: 'back cut', wind: 0.1, active: 0.07, next: 0.33, end: 0.44, reach: 2.4, arc: 120, mul: 1, poise: 1, lunge: 1.6, knock: 1.5, stop: 3, wide: true },
+      { id: 'thrust', wind: 0.17, active: 0.08, next: 0.5, end: 0.6, reach: 3, arc: 60, mul: 1.6, poise: 2, lunge: 2.2, knock: 5, stop: 5 },
+    ],
+    heavy: { id: 'draw cut', wind: 0.36, active: 0.1, next: 0.7, end: 0.8, commit: [0.26, 0.46], reach: 3.2, arc: 170, mul: 2.4, poise: 4, lunge: 2, knock: 7, stop: 7, heavy: true, stamina: 26, wide: true },
+  },
+  /** for the Maze's alleys: fast, short, at its best behind a foe, and its heavy puts you there */
+  butterfly: {
+    kind: 'melee', id: 'butterfly', name: 'Butterfly swords', zh: '蝴蝶雙刀', unlock: 4, base: 5.6,
+    lights: [
+      { id: 'left', wind: 0.06, active: 0.05, next: 0.18, end: 0.3, reach: 1.7, arc: 110, mul: 1, poise: 0.6, lunge: 1.6, knock: 0.6, stop: 2 },
+      { id: 'right', wind: 0.06, active: 0.05, next: 0.18, end: 0.3, reach: 1.7, arc: 110, mul: 1, poise: 0.6, lunge: 1.2, knock: 0.6, stop: 2 },
+      { id: 'left again', wind: 0.06, active: 0.05, next: 0.18, end: 0.3, reach: 1.7, arc: 110, mul: 1, poise: 0.6, lunge: 1.2, knock: 0.6, stop: 2 },
+      { id: 'scissor', wind: 0.12, active: 0.06, next: 0.36, end: 0.46, reach: 1.9, arc: 120, mul: 1.9, poise: 1.4, lunge: 1.4, knock: 3, stop: 4 },
+    ],
+    heavy: { id: 'slip cut', wind: 0.16, active: 0.16, next: 0.4, end: 0.5, commit: [0.1, 0.32], reach: 1.6, arc: 140, mul: 1.9, poise: 2, lunge: 2.6, knock: 0, stop: 4, heavy: true, stamina: 20, through: 1.7 },
+  },
+  /** first person: quick bolts, or one held on aim that jumps between foes on wet ground */
+  crossbow: {
+    kind: 'ranged', id: 'crossbow', name: 'Arc crossbow', zh: '電弧弩', unlock: 2, base: 7,
+    mag: 8, reload: 1.3, interval: 0.2, speed: 110, range: 70, spread: 0.012, knock: 1, poise: 0.5, stop: 1,
+    charge: 0.6, charged: { mul: 3, speed: 150, interval: 0.4, poise: 3, stop: 5, jumps: 3, jump: 7, falloff: 0.7 },
+    head: 1.5,
+  },
+} as const satisfies Record<WeaponId, Melee | Ranged>;
+
+/** how the camera frames a melee (combat/framing.ts): angles in radians, lengths in metres */
+export const FRAME = {
+  /** whom it frames: an attacker this near, else whoever is this near */
+  attacker: 12,
+  near: 7,
+  /** a new foe must have the better claim this long before the camera changes its mind */
+  settle: 0.35,
+  /** the boom let out by this factor, and the look point raised */
+  boom: 1.12,
+  rise: 0.2,
+  /** ways it may stand: off the line to the foe, to either side; and tilts down from where the player points it */
+  off: [0, 0.18, 0.34, 0.52],
+  /** and this one on level ground */
+  level: -0.26,
+  tilt: [0.25, 0.05, -0.12, -0.26, -0.4, -0.55],
+  /** what a shot is worth: the foe seen, less turning there (a radian), tilting, and a boom cut short */
+  turnCost: 0.22,
+  tiltCost: 0.18,
+  shortCost: 0.5,
+  hold: 0.08,
+  /** looks for a better one this often (s) */
+  every: 0.1,
+  /** it never turns until the player's hand has been off the camera this long, and then no faster than this (rad/s) */
+  handsOff: 0.6,
+  turnRate: 1.6,
+  /** ... unless the foe is off the screen: up to this, the more the further round he is */
+  turnFar: 3.4,
+  ease: 3.6,
+  /** the other one who matters (a second attacker, or the one being fought while another attacks) counts this much */
+  second: 0.55,
+  /** in and out of a fight's framing (1/s) */
+  blend: 3,
+} as const;
+
+/** the rules of a fight */
+export const RULES = {
+  /** an attack pressed early waits this long for its turn; so do a dodge and a jump */
+  buffer: 0.3,
+  /** the attack button held this long is a heavy: the light it began with comes first, so a press is never late */
+  holdHeavy: 0.22,
+  /** the light chain starts over after this long without a swing */
+  chainReset: 0.45,
+  /** a melee swing turns to a foe this far past its reach and lunge, this far off the stick (degrees) */
+  reachOut: 0.8,
+  turnTo: 75,
+
+  /** nothing lands on the hero this long into a dodge, or this long after a hit: two foes are never one blow */
+  dodgeSafe: 0.3,
+  mercy: 0.5,
+  /** a dodge begun this late slips the blow: the stamina back, and the next cut harder */
+  slipWindow: 0.2,
+  slipStamina: 18,
+  slipTime: 1.6,
+  slipMul: 1.5,
+
+  flinch: 0.2,
+  flinchHeavy: 0.45,
+  critChance: 0.05,
+  /** out of a fight this long, health comes back, this share a second */
+  restAfter: 5,
+  restRate: 0.12,
+  stopMax: 8,
+  stopKill: 3,
+
+  /** a side wall nearer than this spoils a wide cut, down to this arc */
+  elbow: 1.15,
+  elbowArc: 70,
+
+  /** drop strike: least air under the hero, speed, and what the fall is worth */
+  dropAir: 2.5,
+  dropSpeed: 22,
+  dropAim: 2.5,
+  dropBase: 1.5,
+  dropPerMetre: 0.35,
+  dropMax: 5,
+  dropRadius: 2.2,
+  dropSplash: 0.5,
+  dropEnd: 0.35,
+  dropPoise: 6,
+  dropStop: 8,
+
+  /** the hook on a foe: a light one flies to this far in front of the hero, a heavy one reels the hero in */
+  yankTime: 0.36,
+  yankTo: 1.9,
+  yankStun: 1.1,
+  yankRest: 4,
+  /** and between two foes of any kind */
+  hookRest: 5,
+  yankPoise: 4,
+
+  /** first person: blend in and out, fire from this far in, eye over the feet */
+  drawTime: 0.2,
+  drawn: 0.85,
+  aimTime: 0.12,
+  eyeHeight: 1.56,
+  aimPace: 0.42,
+  /** how near the crosshair a foe must be to be helped (rad), for a thumb and for a mouse */
+  assistTouch: 0.05,
+  assistMouse: 0.012,
+  assistLook: 0.16,
+  /** a thumb only: a drag over a foe turns this much less; the view goes along with a foe near the crosshair by
+   *  this share of his movement; and drawing the bow turns to a foe this near the middle of the view (rad) */
+  assistSlow: 0.4,
+  assistFollow: 0.6,
+  assistDraw: 0.45,
+
+  /** a thrown foe's fall: share of its health a metre, and the fall that kills outright */
+  fallFrom: 1.5,
+  fallPerMetre: 0.07,
+  fallKill: 9,
+} as const;

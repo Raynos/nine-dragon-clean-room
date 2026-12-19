@@ -1,0 +1,101 @@
+// The image (bible 1.1, 10.1, 10.5): one scene pass, then
+//   desktop  MRT (normal, velocity) -> GTAO at half res -> TRAA -> bloom -> grade
+//   phone    MSAA 4 -> bloom -> grade -> FXAA in display tones
+// Tone mapping happens once, at the end of the graph. Bloom is tight and high, so
+// only emitters glow.
+import * as THREE from 'three/webgpu';
+import {
+  pass, mrt, output, velocity, normalView, packNormalToRGB, unpackRGBToNormal, sample, renderOutput, vec3, vec4, float, uniform,
+  screenUV, mix, smoothstep, dot, max, length, hash, luminance,
+} from './tsl';
+import { ao } from 'three/addons/tsl/display/GTAONode.js';
+import { traa } from 'three/addons/tsl/display/TRAANode.js';
+import { bloom } from 'three/addons/tsl/display/BloomNode.js';
+import { fxaa } from 'three/addons/tsl/display/FXAANode.js';
+import type { LookCtx } from './surface';
+
+type N = any;
+
+export type Grade = 'a' | 'b' | 'c';
+
+export interface Post {
+  pipeline: THREE.RenderPipeline;
+  exposure: N;
+  bloomNode: N;
+  /** give a see-through material (rain, steam, glow) zeros in the extra targets, so it cannot stamp on normals */
+  transparent(mat: THREE.Material): void;
+  render(): void;
+}
+
+export function makePost(renderer: THREE.WebGPURenderer, scene: THREE.Scene, camera: THREE.Camera, ctx: LookCtx, grade: Grade = 'a'): Post {
+  const tier = ctx.tier;
+  const pipeline = new THREE.RenderPipeline(renderer);
+  pipeline.outputColorTransform = false;
+  const exposure = uniform(1.0);
+  // tight and high (bible 10.5): neon and lamps glow, lit walls do not
+  const B = { strength: 0.3, radius: 0.62, threshold: 1.1 };
+  let bloomNode: N;
+  let hdr: N;
+  let zero: N = null;
+
+  if (tier.traa) {
+    const scenePass = pass(scene, camera);
+    const outs: Record<string, N> = { output, velocity };
+    if (tier.gtao) outs.normal = packNormalToRGB(normalView);
+    const targets = mrt(outs);
+    // bible 1.7: blend the extra targets by the material, or rain overwrites normals
+    for (const k of Object.keys(outs)) if (k !== 'output') (targets as N).setBlendMode(k, new (THREE as N).BlendMode(THREE.MaterialBlending));
+    const z: Record<string, N> = {};
+    for (const k of Object.keys(outs)) if (k !== 'output') z[k] = vec4(0);
+    zero = mrt(z);
+    scenePass.setMRT(targets);
+    const depth = scenePass.getTextureNode('depth');
+    let beauty: N = scenePass.getTextureNode('output');
+    if (tier.gtao) {
+      const nTex = scenePass.getTextureNode('normal');
+      const normalNode = sample((u: N) => unpackRGBToNormal(nTex.sample(u)));
+      const aoPass: N = ao(depth, normalNode, camera);
+      aoPass.resolutionScale = 0.5;
+      aoPass.useTemporalFiltering = true; // rides on TRAA (bible 10.1)
+      aoPass.radius.value = 0.7;
+      aoPass.thickness.value = 1.2;
+      aoPass.distanceExponent.value = 1.4;
+      const occ = aoPass.getTextureNode().r;
+      // contact shade on what is lit, never on what glows
+      const lum = luminance(beauty.rgb);
+      const keep = smoothstep(0.5, 1.8, lum);
+      beauty = vec4(beauty.rgb.mul(mix(occ, float(1), keep)), beauty.a);
+    }
+    const aa = traa(beauty, depth, scenePass.getTextureNode('velocity'), camera);
+    bloomNode = bloom(aa, B.strength, B.radius, B.threshold);
+    hdr = aa.add(bloomNode);
+  } else {
+    const scenePass = pass(scene, camera, { samples: tier.msaa });
+    const beauty = scenePass.getTextureNode('output');
+    bloomNode = bloom(beauty, B.strength, B.radius, B.threshold);
+    hdr = beauty.add(bloomNode);
+  }
+
+  // grade: exposure in linear, the curve, then a lens falloff in display tones
+  const exposed = hdr.mul(exposure);
+  const curve = grade === 'b' ? THREE.AgXToneMapping : grade === 'c' ? THREE.NeutralToneMapping : THREE.ACESFilmicToneMapping;
+  let ldr: N = renderOutput(exposed, curve, THREE.SRGBColorSpace);
+  const r = length(screenUV.sub(0.5).mul(vec3(1.0, 1.0, 0).xy));
+  const vig = float(1).sub(smoothstep(0.35, 0.95, r).mul(0.32));
+  if (grade === 'b') {
+    // AgX is flat by design: put back contrast and colour by luma
+    const l = dot(ldr.rgb, vec3(0.2126, 0.7152, 0.0722));
+    const con = l.mul(l).mul(l.mul(-2).add(3));
+    const c2 = ldr.rgb.mul(con.div(max(l, 1e-4)));
+    ldr = vec4(mix(vec3(dot(c2, vec3(0.2126, 0.7152, 0.0722))), c2, 1.25), 1);
+  }
+  ldr = vec4(ldr.rgb.mul(vig), 1);
+  pipeline.outputNode = tier.traa ? ldr : fxaa(ldr);
+  void hash;
+
+  return {
+    pipeline, exposure, bloomNode,
+    transparent(mat) { if (zero) (mat as N).mrtNode = zero; },
+    render() { pipeline.render(); },
+  };
+}

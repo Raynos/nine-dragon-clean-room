@@ -1,5 +1,5 @@
 // How the Courier moves: run, jump, dodge, umbrella, dive and hook, through the real character controller.
-// Ported from V1's player.ts without its drawing, fighting or riding. Every number is in metrics.ts. No
+// Ported from V1's player.ts without its drawing or fighting; what carries them is core/rides.ts. Every number is in metrics.ts. No
 // renderer: the tests, the reachability bot and the game drive the same class, one fixed tick at a time.
 import { pickAnchor, type Anchor, type Vec } from '../core/hook';
 import { G_PLATFORM, G_PLAYER, G_WORLD, type Capsule } from '../core/physics';
@@ -7,7 +7,8 @@ import type { Place } from '../core/place';
 import { angDiff, clamp, damp } from '../core/rng';
 import { BODY_C, M } from '../metrics';
 
-export type MoveAction = 'jump' | 'dodge' | 'grapple';
+/** sprint: the stick pushed past its rim (touch). Keys and pads sprint out of a dodge; so can a thumb. */
+export type MoveAction = 'jump' | 'dodge' | 'grapple' | 'sprint';
 /** what the hero reads of the sticks and buttons (core/input.ts, or a bot) */
 export interface Controls {
   /** x right, y forward, as the camera sees it */
@@ -35,6 +36,8 @@ export class Mover {
   st: MoveState = 'move';
   sprinting = false;
   stamina: number = M.staminaMax;
+  /** the stick in the world, 0 to 1 long (the rescue watches what the player wants) */
+  readonly push = { x: 0, z: 0 };
   /** jumps made so far (the no-progress watch sees a dead jump by it) */
   jumps = 0;
   /** the anchor the next tap of the hook takes */
@@ -42,7 +45,10 @@ export class Mover {
   /** the anchor the hero hangs on now */
   zip: { a: Anchor; t: number; speed: number; stuck: number } | null = null;
   readonly cap: Capsule;
+  /** holds that are not built into the place (foes): the same rule picks among these and the anchors */
+  moreHooks: (eye: Vec) => readonly Anchor[] = () => [];
 
+  private driven: { x: number; z: number; y?: number } | null = null;
   private stT = 0;
   private airT = 0;
   private coyote = 0;
@@ -69,9 +75,40 @@ export class Mover {
     this.place.phys.teleport(this.cap, p.x, p.y + BODY_C, p.z);
   }
 
+  /** a ride moves them: the place and the turn, nothing of what they were doing */
+  carry(to: Vec, turned: number): void {
+    Object.assign(this.pos, { x: to.x, y: to.y, z: to.z });
+    this.facing += turned;
+    this.place.phys.teleport(this.cap, to.x, to.y + BODY_C, to.z);
+  }
+
   /** where the rope leaves the hero */
   get eye(): Vec { return { x: this.pos.x, y: this.pos.y + M.grappleFrom, z: this.pos.z }; }
   get speed(): number { return Math.hypot(this.vel.x, this.vel.y, this.vel.z); }
+
+  // ---------------------------------------------------------------- what a fight asks of the body
+  /** for the next tick the hero goes at just this speed, whatever the stick says (a lunge, a shove, a drop) */
+  drive(x: number, z: number, y?: number): void { this.driven = { x, z, y }; }
+  /** throws the line at `a`, as a tap on a marked anchor does */
+  hookTo(a: Anchor): void {
+    this.zip = { a, t: 0, speed: M.zipSpeed, stuck: 0 };
+    this.facing = Math.atan2(a.x - this.pos.x, a.z - this.pos.z);
+    this.hook = null;
+    this.grounded = false;
+    this.sprinting = false;
+    this.enter('zip');
+  }
+  /** the line goes slack: the hero falls on with a jump's speed at most */
+  cutLine(): void {
+    if (!this.zip) return;
+    const v = this.vel, h = Math.hypot(v.x, v.z), k = h > M.airCarry ? M.airCarry / h : 1;
+    this.setVel(v.x * k, Math.min(v.y, M.jumpSpeed), v.z * k);
+    this.endHook('move');
+  }
+  /** out of the umbrella or the dive, into a plain fall */
+  fold(): void { if (this.st === 'glide' || this.st === 'dive') this.enter('move'); }
+  /** seconds into a dodge, or -1 */
+  get dodging(): number { return this.st === 'dodge' ? this.stT : -1; }
 
   private setVel(x: number, y: number, z: number) { this.vel.x = x; this.vel.y = y; this.vel.z = z; }
   private enter(st: MoveState) { this.st = st; this.stT = 0; }
@@ -87,6 +124,7 @@ export class Mover {
     let wx = -sy * c.move.y + cy * c.move.x, wz = -cy * c.move.y - sy * c.move.x;
     const l = Math.hypot(wx, wz), wl = Math.min(1, l);
     if (l > 1e-3) { wx /= l; wz /= l; }
+    this.push.x = wx * wl; this.push.z = wz * wl;
 
     this.aimHook(look);
     switch (this.st) {
@@ -101,6 +139,10 @@ export class Mover {
         if (this.grounded) this.vel.y = STICK; else this.vel.y -= M.gravityDown * DT;
         if (this.stT >= M.hardLandingTime) this.enter('move');
         break;
+    }
+    if (this.driven) {
+      if (this.st === 'move' || this.st === 'stun') this.setVel(this.driven.x, this.driven.y ?? this.vel.y, this.driven.z);
+      this.driven = null;
     }
     // no move, in no direction, outruns what the streaming was built for
     const sp = this.speed;
@@ -159,6 +201,7 @@ export class Mover {
   private tickMove(c: Controls, wx: number, wz: number, wl: number): void {
     const v = this.vel;
     if (wl < 0.6) this.sprinting = false;
+    else if (this.grounded && c.isHeld('sprint')) this.sprinting = true;
     const speed = this.sprinting ? M.sprintSpeed : wl < 0.45 ? M.walkSpeed / Math.max(wl, 0.2) : M.runSpeed;
     if (this.grounded) {
       this.steer(wx * wl, wz * wl, speed, wl > 0.01 ? M.groundAccel : M.groundStop);
@@ -216,7 +259,7 @@ export class Mover {
     const eye = this.eye, cp = Math.cos(look.pitch);
     this.hook = pickAnchor(
       { eye, heading: this.facing, view: { x: -Math.sin(look.yaw) * cp, y: Math.sin(look.pitch), z: -Math.cos(look.yaw) * cp } },
-      this.place.anchors.near(eye, M.grappleRange), (a) => this.lineClear(eye, a), this.hook,
+      [...this.place.anchors.near(eye, M.grappleRange), ...this.moreHooks(eye)], (a) => this.lineClear(eye, a), this.hook,
     );
   }
   private lineClear(eye: Vec, a: Vec): boolean {
@@ -226,12 +269,11 @@ export class Mover {
   }
   private tapHook(c: Controls): boolean {
     if (!c.consume('grapple') || !this.hook || this.hookCd > 0) return false;
-    this.zip = { a: this.hook, t: 0, speed: M.zipSpeed, stuck: 0 };
-    this.facing = Math.atan2(this.hook.x - this.pos.x, this.hook.z - this.pos.z);
+    const a = this.hook;
+    if (!a.take) { this.hookTo(a); return true; }
     this.hook = null;
-    this.grounded = false;
-    this.sprinting = false;
-    this.enter('zip');
+    this.hookCd = M.grappleCooldown;
+    a.take();
     return true;
   }
   private tickZip(c: Controls): void {
@@ -241,11 +283,7 @@ export class Mover {
     const dx = z.a.x - eye.x, dy = z.a.y - eye.y, dz = z.a.z - eye.z, d = Math.hypot(dx, dy, dz);
     if (d <= M.hookArrive) return this.startVault(z.a);
     // let go early, or the rope is caught on something
-    if ((c.consume('jump') && z.t > 0.2) || z.stuck > 0.22 || z.t > 2) {
-      const h = Math.hypot(v.x, v.z), k = h > M.airCarry ? M.airCarry / h : 1;
-      this.setVel(v.x * k, Math.min(v.y, M.jumpSpeed), v.z * k);
-      return this.endHook('move');
-    }
+    if ((c.consume('jump') && z.t > 0.2) || z.stuck > 0.22 || z.t > 2) return this.cutLine();
     z.speed = Math.min(M.topSpeed, z.speed + M.zipAccel * DT);
     // never past the anchor in one tick
     const s = Math.min(z.speed, d / DT);

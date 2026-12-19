@@ -1,0 +1,186 @@
+// A fight, whole: the Courier, the foes, what flies between them, and who may attack. The game calls tick()
+// in place of the Mover's own, once per M.tick. No renderer: the tests and a bot run the same thing.
+import type { Look, Mover } from '../actors/mover';
+import type { Vec } from '../core/hook';
+import type { Physics } from '../core/physics';
+import type { Place } from '../core/place';
+import { angDiff, Rng, TAU } from '../core/rng';
+import { FOES, type KindId } from '../foes/data';
+import { Dens, type Den } from '../foes/dens';
+import { Director } from '../foes/director';
+import { Foe } from '../foes/foe';
+import type { Nav } from '../foes/nav';
+import { M } from '../metrics';
+import { expectedTier, foeXp } from './balance';
+import { tellLive, type Cause, type FightEvent } from './events';
+import { Fighter, type FightControls } from './fighter';
+import { Shots } from './shots';
+
+export interface FightSetup {
+  place: Place; hero: Mover; nav: Nav; level: number;
+  dens?: readonly Den[];
+  /** weapon tier; what the main quest would have given by this level unless said */
+  tier?: number;
+  seed?: number | string;
+  /** is this ground wet? (the arc crossbow's current runs on it) */
+  wet?: (p: Vec) => boolean;
+}
+
+export class Fight {
+  readonly place: Place;
+  readonly phys: Physics;
+  readonly hero: Mover;
+  readonly nav: Nav;
+  readonly rng: Rng;
+  readonly fighter: Fighter;
+  readonly director = new Director();
+  readonly shots: Shots;
+  readonly dens: Dens;
+  foes: Foe[] = [];
+  readonly clouds: { at: Vec; r: number; until: number }[] = [];
+  /** who has marked the courier, and until when */
+  markedBy: Foe | null = null;
+  private markedTo = 0;
+  time = 0;
+  look: Look = { yaw: 0, pitch: 0 };
+  /** the last floor the hero stood on: what a foe on foot makes for */
+  readonly heroGround: Vec;
+  /** aim help for a thumb, not a mouse */
+  thumb = false;
+  readonly wet: (p: Vec) => boolean;
+  /** the jiangshi's beat falls on this tick */
+  beatNow = false;
+  private beats = 0;
+  private stop = 0;
+  private ids = 0;
+  private ears: ((e: FightEvent) => void)[] = [];
+
+  constructor(s: FightSetup) {
+    this.place = s.place; this.phys = s.place.phys; this.hero = s.hero; this.nav = s.nav;
+    this.rng = new Rng(s.seed ?? 1);
+    this.wet = s.wet ?? (() => false);
+    this.heroGround = { ...s.hero.pos };
+    this.fighter = new Fighter(this, s.hero, s.level, s.tier ?? expectedTier(s.level));
+    this.shots = new Shots(this.phys, () => this.hero.pos, () => this.foes, (p) => this.inSmoke(p));
+    this.dens = new Dens(this, s.dens ?? []);
+  }
+
+  on(f: (e: FightEvent) => void): void { this.ears.push(f); }
+  emit(e: FightEvent): void { for (const f of this.ears) f(e); }
+  nextId(): number { return ++this.ids; }
+
+  /** One tick of M.tick seconds: the hero, the foes, the shots, the physics. */
+  tick(c: FightControls, look: Look): void {
+    this.look = look;
+    // hit-stop holds everything but the buttons: what is pressed now still counts after it
+    if (this.stop > 0) { this.stop--; return; }
+    this.time += M.tick;
+    const beat = Math.floor(this.time / FOES.beat);
+    this.beatNow = beat !== this.beats;
+    this.beats = beat;
+    if (this.beatNow && this.foes.some((f) => f.kind.hops && f.awake && f.alive)) this.emit({ type: 'beat' });
+
+    this.hero.tick(this.fighter.before(c, look), look);
+    this.fighter.after(look);
+    if (this.hero.grounded) Object.assign(this.heroGround, this.hero.pos);
+    this.cutLine();
+
+    this.dens.tick();
+    for (const f of [...this.foes]) f.tick();
+    this.director.grant(this.time, this.fighter.level, (foe, a, at) => foe.begin(a, at));
+    this.shots.tick();
+    for (let i = this.clouds.length - 1; i >= 0; i--) if (this.clouds[i].until < this.time) this.clouds.splice(i, 1);
+    if (this.inSmoke(this.hero.pos)) this.hero.stamina = Math.max(0, this.hero.stamina - M.staminaRegen * M.tick);
+    for (const f of this.foes) if (!f.alive && f.stT > 1.2) this.remove(f);
+    this.phys.step();
+  }
+
+  freeze(ticks: number): void { this.stop = Math.max(this.stop, ticks); }
+  get frozen(): boolean { return this.stop > 0; }
+  /** whom this fight is about now, at most two: the attackers, the next blow first, then whoever was hit last or is nearest */
+  focus(attacker: number, near: number): Foe[] {
+    const h = this.hero.pos, far = (f: Foe) => Math.hypot(f.pos.x - h.x, f.pos.y - h.y, f.pos.z - h.z);
+    const out: Foe[] = [];
+    for (const t of this.director.tells.filter(tellLive).sort((a, b) => a.strikeAt - b.strikeAt)) if (t.foe.open && !out.includes(t.foe) && far(t.foe) < attacker) out.push(t.foe);
+    let best: Foe | null = null, bd = Infinity;
+    for (const f of this.foes) {
+      if (!f.open || !f.awake || out.includes(f)) continue;
+      const d = far(f) - (this.time - f.hurtAt < 1.5 ? 3 : 0);
+      if (d < bd && far(f) < near) { bd = d; best = f; }
+    }
+    if (best) out.push(best);
+    return out.slice(0, 2);
+  }
+  /** somebody is after the hero */
+  get fighting(): boolean { return this.foes.some((f) => f.alive && f.awake); }
+
+  // ---------------------------------------------------------------- what everyone asks
+  clear(a: Vec, b: Vec, short = 0.05): boolean {
+    const dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z, d = Math.hypot(dx, dy, dz);
+    return d <= short || !this.phys.cast(a.x, a.y, a.z, dx / d, dy / d, dz / d, d - short);
+  }
+  /** roughly on the screen */
+  inView(f: Foe): boolean {
+    const h = this.hero.pos, dx = f.pos.x - h.x, dz = f.pos.z - h.z;
+    if (Math.hypot(dx, dz) < 1) return true;
+    return Math.abs(angDiff(this.look.yaw + Math.PI, Math.atan2(dx, dz))) < (FOES.view / 360) * TAU;
+  }
+  inSmoke(p: Vec): boolean { return this.clouds.some((c) => Math.hypot(p.x - c.at.x, p.y + 0.5 - c.at.y, p.z - c.at.z) < c.r); }
+  /** lost in the smoke: either one is in it, and they are not face to face */
+  hidden(f: Foe): boolean {
+    if (!this.clouds.length) return false;
+    const h = this.hero.pos;
+    return Math.hypot(f.pos.x - h.x, f.pos.z - h.z) > FOES.smokeSight && (this.inSmoke(f.pos) || this.inSmoke(h));
+  }
+
+  // ---------------------------------------------------------------- what foes do besides hitting
+  smoke(at: Vec, r: number): void { this.clouds.push({ at: { ...at }, r, until: this.time + FOES.smoke }); this.emit({ type: 'smoke', at: { ...at }, r }); }
+  mark(by: Foe): void { this.markedBy = by; this.markedTo = this.time + FOES.marked; this.emit({ type: 'marked', foe: by }); }
+  /** a marked courier's next line is cut, while the one who marked them lives and can see it */
+  private cutLine(): void {
+    const by = this.markedBy, z = this.hero.zip;
+    if (!by) return;
+    if (!by.alive || !by.awake || this.time > this.markedTo) { this.markedBy = null; return; }
+    if (!z || z.t < M.grappleWindup + FOES.cutAfter || z.a.id.startsWith('foe-')) return;
+    this.markedBy = null;
+    this.hero.cutLine();
+    const v = this.hero.vel, k = FOES.cutKeeps;
+    v.x *= k; v.y *= k; v.z *= k;
+    this.emit({ type: 'line_cut' });
+  }
+  call(by: Foe): void {
+    const at = this.nav.nearest(this.dens.callAt(by) ?? by.pos, 3) ?? by.pos;
+    const friend = this.spawn(FOES.friend, by.level, at, { den: by.den });
+    friend.friend = true;
+    this.dens.join(friend);
+    friend.wake();
+    this.emit({ type: 'called', foe: by, friend });
+  }
+
+  // ---------------------------------------------------------------- coming and going
+  spawn(kind: KindId, level: number, at: Vec, o: ConstructorParameters<typeof Foe>[5] = {}): Foe {
+    const f = new Foe(this, this.nextId(), kind, level, { x: at.x, y: at.y + M.bodySkin, z: at.z }, o);
+    this.foes.push(f);
+    return f;
+  }
+  remove(f: Foe): void {
+    const i = this.foes.indexOf(f);
+    if (i < 0) return;
+    if (f.act) f.act.tell.done = true;
+    this.foes.splice(i, 1);
+    f.dispose();
+  }
+  died(f: Foe, cause: Cause, credited: boolean): void {
+    const size = f.kind.elite || f.rare ? 3 : 1;
+    this.emit({ type: 'kill', foe: f, cause, credited, xp: credited ? foeXp(f.level, this.fighter.level) * size : 0 });
+  }
+  /** the hero fell: back on their feet at `at`, and every den whole again */
+  revive(at: Vec): void {
+    this.dens.reset();
+    for (const f of [...this.foes]) this.remove(f);
+    this.shots.clear(); this.director.clear(); this.clouds.length = 0; this.markedBy = null; this.stop = 0;
+    this.hero.teleport(at);
+    Object.assign(this.heroGround, at);
+    this.fighter.revive();
+  }
+}
