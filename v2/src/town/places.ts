@@ -1,8 +1,8 @@
 // The hand-built places that have people: each one's own list, as its layout exports it (places/<name>/plan.ts, LIFE). A
 // place has to be in the city as well (ground/sunny.ts). Add a place here and it is lived in.
-import { LIFE as square } from '../places/dragon-gate-square/plan';
+import { LIFE as square, roadY } from '../places/dragon-gate-square/plan';
 import { LIFE as station } from '../places/through-tower-station/plan';
-import { roadY } from '../places/dragon-gate-square/plan';
+import { LIFE as market } from '../places/west-market/plan';
 import type { At, LifeSpot, LifeWay, PlaceLife, SpotWho } from './spots';
 
 /**
@@ -55,4 +55,5 @@ export const LIVES: readonly PlaceLife[] = [
     ways: [...station.ways, ride('through-tower-station/bikes', 3, () => 262, [[33.5, -46], [33.5, -58], [34, -62], [34, -114], [34.5, -118], [36, -122], [36, -126], [32, -129.5], [28.5, -127], [26.5, -123], [27.5, -117], [28.5, -111], [28, -99], [28, -55], [28.5, -47], [30, -43]])],
     birds: [{ id: 'through-tower-station/birds-court', at: [41, 262, -138], wide: 2.4, many: 12 }],
   },
+  market,
 ];
