@@ -46,6 +46,29 @@ last quest.
 - Four scenes: arrival, "Don't go up there", the plumb line, the lift
   that sticks.
 
+## 1b. Read, not solved
+
+Jake, 18 December, after playing: "City is still confusing chaos in the
+first 10 minutes", "a vertical maze", "it feels like first 10 minutes is
+on the old city we rejected". It was. The game ran on the generated
+city while the new one was being drawn. So the generated city leaves
+this slice, and every District of it is built by hand to these rules:
+
+1. **One level.** Square, Station and West Market stand at 262 m. You go
+   down only in three big clear ways: the great stair, the Water Gate,
+   the Vein. You come up by one lift.
+2. **The next landmark stands at the end of the road.** Temple, tower
+   with a hole, turning sign, red lanterns, noodle awning, brass dial.
+3. **Roads are 8 m or wider, straight or with one bend.** No alleys in
+   the first ten minutes.
+4. **Nothing you can walk into leads nowhere.** Four ways out of the
+   Square, one in each side, each looking like where it goes.
+5. **Height is for the eye and the hook.** Every hook climb ends at a
+   view and a way back down to the same road.
+
+**The test:** three strangers with no marker on the screen, shown only
+what the player sees, pick the right way at 9 of every 10 turns.
+
 ## 2. What nine out of ten means
 
 Six is "it works, and you can see where it stops working". Nine is "you
@@ -124,8 +147,15 @@ better; it holds the phone budget with thirty people; and Jake likes it.
 
 ### Gate B: the first ten minutes at nine
 
+On the new ground only: Covered Road, Square, Train Street, Station,
+quests 1 and 2. The public game ends there, saying so, until the next
+District is as good. Nobody is sent into the old streets again.
+
 | Step                                          | Who    |
 |-----------------------------------------------|--------|
+| Covered Road and Square by hand, in grey      | City   |
+| Train Street and Station by hand, in grey     | Planner|
+| The game moved onto them; strangers' test     | Lead   |
 | Fight camera, hits, hints, buttons, train     | Game   |
 | Five action moments on the route              | Game   |
 | Siu Ling, Yeung, Seven, Pang, Carp Boys bodied| Courier|
@@ -139,8 +169,8 @@ on a phone without help. **This is the standard for the rest.**
 
 ### Gate C: six Districts you want to walk in
 
-Built in grey while A and B run, in this order: Taiping Ward, Eighteen
-Steps, West Market, Through-Tower Station, Dragon Vein. Each goes:
+Built in grey while A and B run, in the order they are played: West
+Market, Eighteen Steps, Taiping Ward (round 2 is in), Dragon Vein. Each:
 grey, walked, painted over, corrected, painted again.
 
 **Passes when:** each has its light numbers, its heart, two ways out that
@@ -182,19 +212,20 @@ For a long stretch without Jake:
 
 | Piece             | Now                                         |
 |-------------------|---------------------------------------------|
-| Sunlit look       | One painting picked. Nothing built          |
-| Opened city       | Being planned                               |
-| Square            | Night version; generated, not hand-built    |
-| First ten minutes | Runs end to end; rough, not yet reviewed    |
-| Taiping Ward      | Grey, round 1; not walked                   |
-| Other four        | Mockups only, and those are night           |
+| Sunlit look       | First rough picture, about 3 of 10          |
+| Opened city       | Done: plan and massing in the sun           |
+| Square            | Being built by hand, with the Covered Road  |
+| First ten minutes | Still on the old streets; moving now        |
+| Taiping Ward      | Grey, round 2, walked, open to the sky      |
+| Station           | Being built by hand, with Train Street      |
+| Other three       | Mockups only, and those are night           |
 | Courier           | Good. Jacket, hat and moves in the game     |
 | Others' bodies    | Siu Ling and Old Yeung; the rest capsules   |
 | Scenes            | One of four, round 3                        |
 | Quests 3 to 8     | Written and voiced; not played              |
 | Sound             | In the game; nobody has judged it           |
-| Screens           | Plain, no skin                              |
-| Real phone        | Not measured                                |
+| Screens           | Title and loading being checked             |
+| Real phone        | Played twice: stutter cut, not yet measured |
 
 ## 6. What only Jake can do
 
