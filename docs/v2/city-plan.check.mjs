@@ -117,7 +117,7 @@ function fabric() {
   // (tested from 2 m under the deck, so a block never stands over a cut or a sunk District)
   const free = (top) => { const b = { min: [top.min[0], deck - 2, top.min[2]], size: [top.size[0], top.size[1] + 2, top.size[2]] }; return ok(b); };
   const ok = (b) => b.min[0] >= -R.cube / 2 && b.min[2] >= -R.cube / 2 && b.min[0] + b.size[0] <= R.cube / 2 && b.min[2] + b.size[2] <= R.cube / 2 && !plan.districts.some((d) => hits(b, d.box, F.pad)) && !plan.openings.some((o) => hits(b, o.box, F.pad)) && !fixed.some((m) => hits(b, m.box, 0))
-    && !roads.some(({ l, pts }) => pts.some((q) => q[1] > deck - 3 && q[1] < b.min[1] + b.size[1] + 1 && q[0] > b.min[0] - l.w / 2 - F.pad && q[0] < b.min[0] + b.size[0] + l.w / 2 + F.pad && q[2] > b.min[2] - l.w / 2 - F.pad && q[2] < b.min[2] + b.size[2] + l.w / 2 + F.pad));
+    && !roads.some(({ l, pts }) => pts.some((q) => q[1] > deck - 3 && q[1] < b.min[1] + b.size[1] + 1 && q[0] > b.min[0] - (l.build ?? l.w) / 2 - F.pad && q[0] < b.min[0] + b.size[0] + (l.build ?? l.w) / 2 + F.pad && q[2] > b.min[2] - (l.build ?? l.w) / 2 - F.pad && q[2] < b.min[2] + b.size[2] + (l.build ?? l.w) / 2 + F.pad));
   const open = plan.districts.filter((d) => d.part === 'deck').map((d) => d.box);
   const tall = (x, z) => {
     const noise = Math.abs(Math.sin(x * 12.9898 + z * 78.233) * 43758.5453) % 1;
@@ -177,6 +177,8 @@ for (const l of plan.links) {
     const hit = districtAt(p, own);
     if (hit && !anyCarved(p)) { fail(`${l.id}: runs through ${hit.id} at ${p.map((v) => round(v))}`); break; }
   }
+  // the open city is read, not solved: a road is 8 m wide or more and has one bend at most
+  if (l.kind === 'road' && (l.w < R.roadWidth || (l.via?.length ?? 0) > 1)) fail(`${l.id}: a road must be ${R.roadWidth} m wide or more, with one bend at most`);
   if (l.kind === 'road') {
     const pts = pathOf(l);
     for (let i = 0; i + 1 < pts.length; i++) if (Math.abs(pitch(sub(pts[i + 1], pts[i]))) > R.roadSlopeDeg) fail(`${l.id}: a road steeper than ${R.roadSlopeDeg} degrees`);

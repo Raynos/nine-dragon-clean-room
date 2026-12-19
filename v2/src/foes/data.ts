@@ -256,6 +256,8 @@ export const FOES = {
   unseen: 0.3,
   /** ... and waits this long for the player to turn round before it strikes at all (s): at level 1, at level 6 */
   behind: [2.2, 0.9],
+  /** a shot from there waits this many times as long: nobody sees him walk up */
+  behindShot: 2,
   /** half the view that counts as seen (degrees) */
   view: 42,
   /** the aim is fixed this long before it lands: a late dodge works */

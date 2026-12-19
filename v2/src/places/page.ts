@@ -24,10 +24,11 @@ import { daylight, SUN } from './light';
 import { Massing } from './massing';
 import type { Shot } from './taiping-ward/cameras';
 
-interface Entry { name: string; build: () => Build; spawn: { x: number; y: number; z: number }; shots: Record<string, Shot>; /** where its sunlight's shadows are drawn, how far each way; where its light is gathered */ sun?: { mid: [number, number, number]; half: number }; within?: readonly Span[] }
+interface Entry { name: string; build: () => Build; spawn: { x: number; y: number; z: number }; shots: Record<string, Shot>; /** where its sunlight's shadows are drawn, how far each way; where its light is gathered */ sun?: { mid: [number, number, number]; half: number }; within?: readonly Span[]; /** start looking north, not west */ north?: boolean }
 const PLACES: Record<string, () => Promise<Entry>> = {
   'taiping-ward': async () => { const [l, c] = await Promise.all([import('./taiping-ward/layout'), import('./taiping-ward/cameras')]); return { name: 'Taiping Ward', build: l.buildTaiping, spawn: l.SPAWN, shots: c.SHOTS }; },
   'dragon-gate-square': async () => { const [l, p, c] = await Promise.all([import('./dragon-gate-square/layout'), import('./dragon-gate-square/plan'), import('./dragon-gate-square/cameras')]), [x, y, z] = l.place.spawn.at; return { name: l.place.name, build: () => l.buildSquare(new URLSearchParams(location.search).get('people') !== '0'), spawn: { x, y: y + 0.1, z }, shots: c.SHOTS, sun: { mid: [112, 264, 0], half: 150 }, within: p.LIGHT }; },
+  'through-tower-station': async () => { const [l, c] = await Promise.all([import('./through-tower-station/layout'), import('./through-tower-station/cameras')]); return { name: l.place.name, build: () => l.buildStation({ train: true }), spawn: l.SPAWN, shots: c.SHOTS, sun: { mid: [16, 275, -142], half: 112 }, north: true }; },
 };
 
 /** in a blackout: the few windows with a candle in them */
@@ -66,7 +67,7 @@ export async function bootPlace(tier: Tier, q: URLSearchParams): Promise<void> {
   // &dress=1: the look lane's materials, light and sky in place of the grey (look/placed.ts)
   if (q.get('dress') === '1') await (await import('../look/placed')).PlaceLook.create({ renderer, view, tier, build: built, at: spawn, mid: place0.sun?.mid ?? [-92, 214, 60], half: place0.sun?.half ?? 78, hide: [grey.group, sun, sun.target] });
   const hero = new Mover(place, spawn), rescue = new Rescue(hero, () => spawn), cam = new SpringCamera(phys), input = new Input(canvas);
-  cam.yaw = Math.PI / 2; hero.facing = -Math.PI / 2;
+  cam.yaw = place0.north ? 0 : Math.PI / 2; hero.facing = place0.north ? Math.PI : -Math.PI / 2;
   const drawTouch = touchControls(input, !shot && (matchMedia('(pointer: coarse)').matches || q.get('touch') === '1'));
   const resize = (): void => view.resize(innerWidth, innerHeight, Math.min(devicePixelRatio, tier.maxDpr));
   addEventListener('resize', resize); resize();

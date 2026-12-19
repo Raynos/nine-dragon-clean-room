@@ -13,7 +13,8 @@ import { begin } from './player';
 
 it.each([['402x874', 402 / 874], ['874x402', 874 / 402], ['1440x900', 1440 / 900]] as const)('at %s', async (name, aspect) => {
   const sum = { frames: 0, solid: 0, fight: 0, steep: 0, blows: 0, shown: 0, any: 0 }, low: string[] = [], miss = new Map<string, number>();
-  for (const seed of ['one', 'two', 'three']) {
+  // (three runs say nothing: one fight gone wrong is three points)
+  for (const seed of ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']) {
     const p = await begin(seed), g = p.game, h = p.hero, cam = new SpringCamera(p.city.place.phys), framing = new Framing(cam, g.fight), s = new Stranger(g, p.city.rides, seed).holds(cam);
     cam.yaw = s.look.yaw = Math.PI / 2;
     for (let n = 0; g.time < 420 && !g.log.isDone('doors-that-stick'); n++) {
@@ -43,5 +44,5 @@ it.each([['402x874', 402 / 874], ['874x402', 874 / 402], ['1440x900', 1440 / 900
   console.info(`${name}: ${sum.frames} frames, in a wall ${sum.solid}; ${sum.fight} of a fight, too steep ${sum.steep}; attacker half shown ${pc(sum.shown, sum.blows)}, some of him ${pc(sum.any, sum.blows)} of ${sum.blows}`, low, [...miss].sort((a, b) => b[1] - a[1]).slice(0, 12));
   expect(sum.solid).toBe(0);
   expect(sum.steep).toBe(0);
-  expect(sum.any / sum.blows).toBeGreaterThan(0.92); // the bar is 0.95 (docs/v2/POLISH.md): not met yet upright or sideways
-}, 120000);
+  expect(sum.any / sum.blows).toBeGreaterThan(0.95); // the bar (docs/v2/POLISH.md)
+}, 300000);

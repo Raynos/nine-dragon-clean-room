@@ -47,7 +47,7 @@ export class Director {
     for (const a of asks) {
       if (this.attackers >= Director.slots(level) || now - this.last < breath) return;
       // who is not in the picture lets those who are go first, and strikes from there only when it has waited long
-      if (now - this.since.get(a.foe)! < behind && !inView(a.foe)) continue;
+      if (now - this.since.get(a.foe)! < behind * (a.attack.strike === 'shot' ? FOES.behindShot : 1) && !inView(a.foe)) continue;
       const at = now + a.wind;
       if (this.clearOf(a.foe, a.wind, now) > at + 1e-9) continue;
       this.last = now;

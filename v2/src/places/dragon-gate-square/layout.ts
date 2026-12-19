@@ -22,7 +22,7 @@ const southEnd = (): P3 => { const p = down(SOUTH, STUB); return [p[0], 257.4, p
 export const place: PlaceDef = {
   id: 'dragon-gate-square', name: 'Dragon Gate Square', zh: '龍門廣場',
   box: { min: [-44, 248, -98], max: [252, 300, 100] }, build: () => buildSquare(),
-  spawn: { at: [244, roadY(244), 0], yaw: 270 }, spots, perches,
+  spawn: { at: [244, roadY(244), 0], yaw: 270 }, spots, perches, stages: { 'dont-go-up-there': { foot: [79, F, -48], up: 270 } },
   roads: [
     { id: 'covered-road', name: 'The Covered Road', path: line([246, roadY(246), 0], [105, F, 0]), wide: 16 },
     { id: 'train-street', name: 'Train Street', path: line(TRAIN.at, down(TRAIN, STUB)), wide: 10 },

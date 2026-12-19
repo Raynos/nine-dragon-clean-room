@@ -148,6 +148,10 @@ export class Ways {
   private round(h: Vec, to: Vec, nav: Nav): Vec | null {
     if (nav.lineClear(h, to)) return to;
     const way = nav.path(h, to);
-    return way && (way.find((w) => Math.hypot(w.x - h.x, w.z - h.z) > 2 || w.drop) ?? to);
+    if (!way) return null;
+    // a corner close by is passed over only once the one after it is in the clear: not through the rail it goes round
+    let k = 0;
+    while (k < way.length && !way[k].drop && Math.hypot(way[k].x - h.x, way[k].z - h.z) < 2 && (Math.hypot(way[k].x - h.x, way[k].z - h.z) < 0.6 || nav.lineClear(h, way[k + 1] ?? to))) k++;
+    return way[k] ?? to;
   }
 }
