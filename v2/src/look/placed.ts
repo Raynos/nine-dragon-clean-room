@@ -14,10 +14,11 @@ import { OPEN, applyLight } from './day';
 import { rimLine, rimPath, rimTrains } from './rim';
 import { STEAM } from '../places/dragon-vein/plan';
 import { farCity, type FarMark, type FarWall } from './far';
-import { dressInto, shadeHex, WEIGHT, type HomeCell, type PlaceInput, type PlaceMark, type PlacePart } from './place';
+import { dressInto, GOLD_WORDS, shadeHex, WEIGHT, wordOn, type HomeCell, type PlaceInput, type PlaceMark, type PlacePart } from './place';
 import { bountyWall, lanternString, paifang, temple } from './sets';
 import { bench, booth, clockTower, daySign, dragonPost, giantTooth, greatLantern, handCart, noodleBowl, portal, postClock, railBeam, railPier, teaStall, tree, turningSign } from './pieces';
 import { makeShellMaterial } from './shell';
+import { shopFit, TRADES } from './wares';
 
 /** what the mirror in the wet paving draws: the place and the far city, and nobody who walks in them */
 const MIRROR = 3;
@@ -186,6 +187,19 @@ export function setPiece(look: Look, chunk: KitChunk, m: PlaceMark, parts: reado
     const r = look.atlas.rect('station');
     look.sign(chunk, 'station', xform(x, y, z + 0.2, m.yaw), Math.min(s[1] * 0.92, (s[0] * 0.94) / r.aspect), { lamp: false, depth: 0.34 });
     return true;
+  }
+  if (m.kind === 'shop') {
+    // a bare bay with a counter in it: fitted out by what its board says (wares.ts). The Build's own parts stay.
+    const c = parts.find((p) => p.shade === 'wood' && !p.rot && !p.drum && p.hy > 0.3 && p.hy < 0.7), board = parts.find((p) => (p.shade === 'sign' || p.shade === 'gold') && p.soft && p.hy >= 0.3);
+    if (!c) return false;
+    const word = board ? wordOn(look, board, m, board.shade === 'gold' ? GOLD_WORDS : undefined) : null, g = new Geo(), at = xform(x, y, z, m.yaw);
+    const mid = across(c), half = Math.max(c.hx, c.hz), cz = (c.x - x) * sin + (c.z - z) * cos;
+    g.push(at);
+    const steam = shopFit(g, { wide: s[0], deep: s[2], c0: mid - half, c1: mid + half, cz, top: c.y + c.hy - y, trade: TRADES[word ?? ''] ?? 'jars', seed, light });
+    g.pop();
+    chunk.addGeo(g, undefined, 0, [1, 1, 1], 'kit', true);
+    if (steam) { const v = new THREE.Vector3(...steam).applyMatrix4(at); look.air.addSteam(v.x, v.y, v.z, 0.8); }
+    return false;
   }
   if (m.kind === 'stall') { chunk.add('stall', xform(x, y, z, m.yaw), seed, { lod: look.tier.name === 'phone', keep: true }); return true; }
   if (m.kind === 'bounty-wall') { bountyWall(look, chunk, x, y, z, m.yaw); return true; }
