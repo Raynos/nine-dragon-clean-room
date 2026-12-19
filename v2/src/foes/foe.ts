@@ -465,8 +465,7 @@ export class Foe {
       }
       if (a.strike === 'mark' && !this.sees()) return this.cancel('fight');
       // the step in, inside what the telegraph drew
-      // (up to the hero, and not into them)
-      if (a.lunge && left <= 0.14 && left > 0) { const v = Math.min(a.lunge / 0.14, Math.max(0, flat(this.pos, f.hero.pos) - this.kind.radius - M.bodyRadius - 0.05) / DT); this.push(Math.sin(this.facing) * v, Math.cos(this.facing) * v); }
+      if (a.lunge && left <= 0.14 && left > 0) this.push(Math.sin(this.facing) * (a.lunge / 0.14), Math.cos(this.facing) * (a.lunge / 0.14));
       if (left > 1e-6) return;
       tell.struck = true;
       f.emit({ type: 'strike', tell });
@@ -755,8 +754,6 @@ export class Foe {
     // a hero in a swing, a dodge or on the rope goes past or through; one just walking is stepped back from
     const { hero, fighter } = this.fight;
     if (this.act?.a.strike !== 'dash' && !fighter.act && hero.st === 'move') apart(hero.pos, M.bodyRadius + 0.1, 3);
-    // (in a swing too nobody stands inside the other, but for the one that goes through)
-    else if (this.act?.a.strike !== 'dash' && fighter.act && !fighter.act.move.through && hero.st === 'move') apart(hero.pos, M.bodyRadius, 12);
   }
 
   private land(): void {
