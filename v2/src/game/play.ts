@@ -42,7 +42,7 @@ import { CityScenes } from './scenes';
 import { FolkView, GrowView } from './show';
 import { Stranger } from './stranger';
 import { START, testSave, type GameSave } from './state';
-import { districtOf, groundOf } from './where';
+import { groundOf } from './where';
 
 const near = (a: Vec, b: Vec): boolean => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z) < 40;
 /** is this page the game, or only the city? */
@@ -62,9 +62,6 @@ export function begin(q: URLSearchParams): Begin {
   if (save) save.spot.at = { ...spawn };
   return { cols, save, spawn: { ...spawn, y: spawn.y + 0.1 }, keeper, back: !!old, test: test ? `Test start: ${id}` : id ? `No such quest: ${id}` : '' };
 }
-
-/** what the look dresses: the square for whoever is in it or on the road to it, else where they are */
-export const dressAt = (b: Begin): Vec => { const on = b.save?.spot.on ?? START; return districtOf(on) === districtOf(START) ? groundOf('dragon-gate-square:heart', CityNav.all(b.cols)) : b.spawn; };
 
 export interface Stage { view: View; dress: CityDress | null; phone: boolean; begin: Begin; scene: THREE.Scene; camera: THREE.PerspectiveCamera; place: Place; hero: Mover; rides: Rides; cam: SpringCamera; input: Input; sound: PageSound; q: URLSearchParams }
 
@@ -94,9 +91,10 @@ export class Play {
     this.fightHud = new ArenaHud(fight, camera, true);
     // the real Courier, dressed city or grey
     const { view, dress, phone } = s, body = dress?.body ?? create({}, 1, phone ? 'heroPhone' : 'hero');
-    if (!dress) view.setBody(body.group);
     this.body = new CourierBody(body, hero, fight);
-    view.onPose = (_, feet) => { const lens = this.seen!, acted = this.scenes.draw(this.dt, this.k, feet, lens); this.body.draw(this.paused ? 0 : this.dt, feet, acted); };
+    const pose = (_: unknown, feet: Vec): void => { const lens = this.seen!, acted = this.scenes.draw(this.dt, this.k, feet, lens); this.body.draw(this.paused ? 0 : this.dt, feet, acted); };
+    // (the dressing follows the hero from its own onPose: it asks for the body, it is not replaced)
+    if (dress) dress.acts = (_, feet) => pose(null, feet); else { view.setBody(body.group); view.onPose = pose; }
     this.scenes = new CityScenes({ game: this.game, scene, place: s.place, hero, cam, rides: s.rides, sound: s.sound, dress, phone });
     this.grow = new GrowView(scene);
     this.folk = new FolkView(scene, this.game, (id) => this.scenes.draws(id));

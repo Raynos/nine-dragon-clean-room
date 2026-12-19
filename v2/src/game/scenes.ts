@@ -102,7 +102,7 @@ export class CityScenes {
         const from = (a: number, up: number, d: number): THREE.Vector3 => new THREE.Vector3(c.x + Math.sin(a) * Math.cos(up) * d, c.y + Math.sin(up) * d, c.z + Math.cos(a) * Math.cos(up) * d);
         dress.look.actorLight(0, from(this.bearing + key, 0.6, 3.2), LIT, 26, 9);
         dress.look.actorLight(1, from(this.bearing - way * 2.5, 0.45, 2.6), RIM, 34, 8);
-      } else { this.shot = -1; dress.look.lightActor(lens.heroShown ? new THREE.Vector3(feet.x, feet.y, feet.z) : null, { power: 9 }); }
+      } else this.shot = -1;
     }
     this.page.draw(dt);
     void hero;
