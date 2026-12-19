@@ -1,0 +1,207 @@
+// Rapier world: one fixed body of static colliders per 64 m cell, kinematic character capsules, ray and
+// shape queries. No renderer, no DOM: the tests run it as it is.
+import RAPIER from '@dimforge/rapier3d-compat';
+import { M } from '../metrics';
+import type { CellId } from './space';
+import { worldStamp, type StampCollider } from './world-stamp';
+
+export const G_WORLD = 0x0001;
+export const G_PLAYER = 0x0002;
+export const G_ENEMY = 0x0004;
+export const G_DEBRIS = 0x0008;
+export const G_PLATFORM = 0x0010;
+export const groups = (member: number, filter: number) => ((member << 16) | filter) >>> 0;
+
+export interface Quat { x: number; y: number; z: number; w: number }
+/** a solid box: its middle, its half sizes, and any turn (none: upright) */
+export interface BoxCol { x: number; y: number; z: number; hx: number; hy: number; hz: number; rot?: Quat }
+/** solid triangles, wound counter-clockwise seen from outside */
+export interface TriCol { verts: ArrayLike<number>; idx: ArrayLike<number> }
+export interface CellGeo { boxes: readonly BoxCol[]; tris?: TriCol }
+
+/** a turn of `a` radians about one axis */
+export const turn = (axis: 'x' | 'y' | 'z', a: number): Quat => ({ x: 0, y: 0, z: 0, w: Math.cos(a / 2), [axis]: Math.sin(a / 2) });
+
+export interface RayHit { t: number; nx: number; ny: number; nz: number; collider: RAPIER.Collider }
+export interface Capsule { body: RAPIER.RigidBody; collider: RAPIER.Collider; halfH: number; radius: number }
+
+const rad = (deg: number) => (deg * Math.PI) / 180;
+const NO_TURN: Quat = { x: 0, y: 0, z: 0, w: 1 };
+
+export class Physics {
+  world!: RAPIER.World;
+  cc!: RAPIER.KinematicCharacterController;
+  private cells = new Map<CellId, RAPIER.RigidBody>();
+  /** each cell's world stamp, taken when its colliders were first built (docs/SAVES.md) */
+  private stamps = new Map<CellId, string>();
+  private ray = new RAPIER.Ray({ x: 0, y: 0, z: 0 }, { x: 0, y: -1, z: 0 });
+  private balls = new Map<number, RAPIER.Ball>();
+
+  static async create(): Promise<Physics> {
+    await RAPIER.init();
+    const p = new Physics();
+    p.world = new RAPIER.World({ x: 0, y: -30, z: 0 });
+    p.world.timestep = M.tick;
+    p.cc = p.world.createCharacterController(M.bodySkin);
+    p.cc.enableAutostep(M.stepHeight, M.stepDepth, false);
+    p.cc.enableSnapToGround(M.groundSnap);
+    p.cc.setMaxSlopeClimbAngle(rad(M.slopeClimb));
+    p.cc.setMinSlopeSlideAngle(rad(M.slopeSlide));
+    p.cc.setSlideEnabled(true);
+    p.cc.setApplyImpulsesToDynamicBodies(true);
+    p.cc.setUp({ x: 0, y: 1, z: 0 });
+    return p;
+  }
+
+  private addBoxes(body: RAPIER.RigidBody, boxes: readonly BoxCol[], g: number) {
+    for (const b of boxes) {
+      const d = RAPIER.ColliderDesc.cuboid(Math.max(0.02, b.hx), Math.max(0.02, b.hy), Math.max(0.02, b.hz)).setTranslation(b.x, b.y, b.z).setCollisionGroups(g);
+      if (b.rot) d.setRotation(b.rot);
+      this.world.createCollider(d, body);
+    }
+  }
+
+  /** static geometry on one fixed body of its own */
+  addStatic(boxes: readonly BoxCol[], tris?: TriCol): RAPIER.RigidBody {
+    const body = this.world.createRigidBody(RAPIER.RigidBodyDesc.fixed());
+    const g = groups(G_WORLD, 0xffff);
+    this.addBoxes(body, boxes, g);
+    if (tris && tris.idx.length) {
+      // without the flag a body trips over the edge between two flat triangles
+      const d = RAPIER.ColliderDesc.trimesh(new Float32Array(tris.verts), new Uint32Array(tris.idx), RAPIER.TriMeshFlags.FIX_INTERNAL_EDGES).setCollisionGroups(g);
+      this.world.createCollider(d, body);
+    }
+    return body;
+  }
+
+  /** a moving piece of ground (train car, lift): placed by hand, in the platform group */
+  platform(boxes: readonly BoxCol[]): RAPIER.RigidBody {
+    const body = this.world.createRigidBody(RAPIER.RigidBodyDesc.fixed().setTranslation(0, -900, 0));
+    this.addBoxes(body, boxes, groups(G_PLATFORM, 0xffff));
+    return body;
+  }
+  /** platforms are placed, not driven: a body with velocity makes the character controller add its own
+   *  (late, intermittent) carry on top of ours */
+  movePlatform(body: RAPIER.RigidBody, x: number, y: number, z: number, rot: Quat = NO_TURN) {
+    body.setTranslation({ x, y, z }, false);
+    body.setRotation(rot, false);
+  }
+
+  addCell(id: CellId, geo: CellGeo) {
+    if (this.cells.has(id)) return;
+    this.cells.set(id, this.addStatic(geo.boxes, geo.tris));
+    // a cell is generated from its id and the seed (never from the hero or the save), so its stamp is the
+    // same on every boot of this build and differs the moment a change moves anything solid in it
+    if (!this.stamps.has(id)) this.stamps.set(id, this.computeStamp(id)!);
+  }
+  removeCell(id: CellId) {
+    const body = this.cells.get(id);
+    if (!body) return;
+    this.world.removeRigidBody(body);
+    this.cells.delete(id);
+  }
+  hasCell(id: CellId) { return this.cells.has(id); }
+  loadedCells(): CellId[] { return [...this.cells.keys()]; }
+
+  /** The world stamp of a cell, or null before it was first built. A save records the stamp of its cell. */
+  stamp(id: CellId): string | null { return this.stamps.get(id) ?? null; }
+  /** Hashes the cell's own body and nothing else: the hero, foes, rides and gates have bodies of their own. */
+  computeStamp(id: CellId): string | null {
+    const body = this.cells.get(id);
+    if (!body) return null;
+    return worldStamp({ colliders: { forEach(f: (c: StampCollider) => void) { for (let i = 0; i < body.numColliders(); i++) f(body.collider(i)); } } });
+  }
+
+  /** Make queries see colliders added since the last step (a zero-length step: nothing moves). */
+  refreshQueries() {
+    this.world.timestep = 0;
+    this.world.step();
+    this.world.timestep = M.tick;
+  }
+
+  capsule(x: number, y: number, z: number, halfH: number, radius: number, member: number, filter: number): Capsule {
+    const body = this.world.createRigidBody(RAPIER.RigidBodyDesc.kinematicPositionBased().setTranslation(x, y, z));
+    const collider = this.world.createCollider(RAPIER.ColliderDesc.capsule(halfH, radius).setCollisionGroups(groups(member, filter)), body);
+    return { body, collider, halfH, radius };
+  }
+  removeCapsule(c: Capsule) {
+    this.world.removeRigidBody(c.body);
+  }
+
+  private mv = { x: 0, y: 0, z: 0 };
+  /** move a kinematic capsule with collide-and-slide. Returns grounded. Result delta in out. */
+  move(c: Capsule, dx: number, dy: number, dz: number, out: { x: number; y: number; z: number }, filter = groups(G_PLAYER, G_WORLD | G_PLATFORM)): boolean {
+    this.mv.x = dx; this.mv.y = dy; this.mv.z = dz;
+    this.cc.computeColliderMovement(c.collider, this.mv, undefined, filter);
+    const m = this.cc.computedMovement(), grounded = this.cc.computedGrounded();
+    const t = c.body.translation();
+    out.x = m.x; out.y = m.y; out.z = m.z;
+    // Rapier's snap can push a body pressed into a corner a hand's width through the floor (0.21). So a drop
+    // the snap made is held to what a ball inside the feet finds under them.
+    if (m.y < Math.min(dy, 0) - 1e-4) {
+      const in_ = 0.02, free = this.sweepBall(c.radius - in_, t.x + m.x, t.y - c.halfH, t.z + m.z, 0, -1, 0, in_ - m.y, filter & 0xffff);
+      out.y = -Math.min(-m.y, Math.max(0, free - in_));
+    }
+    this.aim(c, out);
+    return grounded;
+  }
+  /**
+   * Up onto a step the controller refused, for a body on the ground pushing along the unit direction (dx, dz).
+   * Its own autostep is a toss-up once the step is taller than the capsule's round foot is deep: half of all
+   * 0.4 m steps stop a walker dead. So: straight up, over the step by a body's radius and the least tread (no
+   * slope too steep to climb leaves that room), and down onto it. True, with the move in `out`, when it is there.
+   */
+  stepUp(c: Capsule, dx: number, dz: number, out: { x: number; y: number; z: number }, filter = G_WORLD | G_PLATFORM): boolean {
+    const t = c.body.translation(), g = groups(0xffff, filter), lift = M.stepHeight + M.bodySkin;
+    // a hair thin, so the walls it brushes do not count
+    this.thin ??= new RAPIER.Capsule(M.bodyHalfHeight, M.bodyRadius - 0.02);
+    const free = (x: number, y: number, z: number, vx: number, vy: number, vz: number, max: number) =>
+      this.world.castShape({ x, y, z }, NO_TURN, { x: vx, y: vy, z: vz }, this.thin!, 0, max, false, undefined, g)?.time_of_impact ?? max;
+    if (free(t.x, t.y, t.z, 0, 1, 0, lift) < lift) return false;
+    const room = M.bodyRadius + M.stepDepth;
+    if (free(t.x, t.y + lift, t.z, dx, 0, dz, room) < room) return false;
+    const x = dx * M.stepDepth, z = dz * M.stepDepth;
+    // (the thin capsule's foot is 2 cm up inside the real one)
+    const rise = lift - free(t.x + x, t.y + lift, t.z + z, 0, -1, 0, lift) + 0.02;
+    if (rise < 0.05) return false;
+    out.x = x; out.y = rise; out.z = z;
+    this.aim(c, out);
+    return true;
+  }
+  private thin: RAPIER.Capsule | null = null;
+  /** where the capsule is by the next step, from where it is now (move() does this itself) */
+  private aim(c: Capsule, by: { x: number; y: number; z: number }) {
+    const t = c.body.translation();
+    c.body.setNextKinematicTranslation({ x: t.x + by.x, y: t.y + by.y, z: t.z + by.z });
+  }
+  teleport(c: Capsule, x: number, y: number, z: number) {
+    c.body.setTranslation({ x, y, z }, true);
+    c.body.setNextKinematicTranslation({ x, y, z });
+  }
+
+  /** ray against world (and optionally other groups). dir must be normalised. */
+  cast(ox: number, oy: number, oz: number, dx: number, dy: number, dz: number, max: number, filter = G_WORLD | G_PLATFORM, exclude?: RAPIER.Collider): RayHit | null {
+    this.ray.origin.x = ox; this.ray.origin.y = oy; this.ray.origin.z = oz;
+    this.ray.dir.x = dx; this.ray.dir.y = dy; this.ray.dir.z = dz;
+    const hit = this.world.castRayAndGetNormal(this.ray, max, true, undefined, groups(0xffff, filter), exclude);
+    if (!hit) return null;
+    return { t: hit.timeOfImpact, nx: hit.normal.x, ny: hit.normal.y, nz: hit.normal.z, collider: hit.collider };
+  }
+
+  /**
+   * How far a ball can travel from (ox, oy, oz) along a unit direction before it touches something solid, at
+   * most `max`. Unlike a ray it has a size, so what it clears the lens clears too. A ball that starts
+   * touching may leave; one pushed deeper in goes nowhere.
+   */
+  sweepBall(radius: number, ox: number, oy: number, oz: number, dx: number, dy: number, dz: number, max: number, filter = G_WORLD | G_PLATFORM): number {
+    if (max <= 0) return 0;
+    let ball = this.balls.get(radius);
+    if (!ball) this.balls.set(radius, (ball = new RAPIER.Ball(radius)));
+    const hit = this.world.castShape({ x: ox, y: oy, z: oz }, NO_TURN, { x: dx, y: dy, z: dz }, ball, 0, max, false, undefined, groups(0xffff, filter));
+    return hit ? Math.min(max, hit.time_of_impact) : max;
+  }
+
+  step() {
+    this.world.step();
+  }
+}

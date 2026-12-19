@@ -1,0 +1,35 @@
+import { describe, expect, it } from 'vitest';
+import { M, METRICS, type Metric } from '../src/metrics';
+
+/** every source file's text, by path */
+const SRC = import.meta.glob<string>('../src/**/*.ts', { query: '?raw', import: 'default', eager: true });
+
+describe('the metrics file', () => {
+  it('gives every number a unit, a source and a status', () => {
+    for (const [name, m] of Object.entries(METRICS) as [string, Metric][]) {
+      expect(Number.isFinite(m.value), name).toBe(true);
+      expect(m.unit.length * m.source.length, name).toBeGreaterThan(0);
+      expect(['start', 'measured'], name).toContain(m.status);
+    }
+  });
+
+  it('holds together', () => {
+    expect(M.grappleMin).toBeLessThan(M.grappleRange);
+    expect(M.grappleRange).toBeLessThan(M.grappleFind);
+    expect(M.maxClimb).toBe(2 * M.grappleRange);
+    expect(M.freefallCap).toBeLessThanOrEqual(M.topSpeed);
+    expect(M.updraftLift).toBeGreaterThan(M.glideSink);
+    expect(M.ledgeJump).toBeLessThan(M.storeyHeight); // a storey is never one jump
+  });
+
+  it('is the only place that spells a movement number out', () => {
+    // the telling ones: not round, so a match is no accident
+    const telling = (Object.values(METRICS) as Metric[]).map((m) => m.value).filter((v) => v > 1 && !Number.isInteger(v * 2));
+    const files = Object.entries(SRC).filter(([f]) => !f.endsWith('/metrics.ts') && !f.includes('/city/'));
+    expect(files.length).toBeGreaterThan(8);
+    for (const [f, text] of files) {
+      const code = text.replace(/\/\*[\s\S]*?\*\/|\/\/.*/g, '');
+      for (const v of telling) expect(new RegExp(`(?<![\\d.])${String(v).replace('.', '\\.')}(?![\\d])`).test(code), `${f} spells out ${v}`).toBe(false);
+    }
+  });
+});

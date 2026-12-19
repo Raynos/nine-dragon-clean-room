@@ -1,0 +1,95 @@
+// The third-person camera: a spring arm. The lens is a ball, and everywhere it goes it travels there from
+// inside the hero's own body through clear space: up to the look point, out to the shoulder, back along the
+// boom with the shake already in it. So it cannot end in a solid or behind a wall, however tight the alley,
+// and there is no least distance to break that. Plain numbers, no three.js: the tests run it headless.
+import type { Vec } from '../core/hook';
+import type { Physics } from '../core/physics';
+import { angDiff, clamp, damp, lerp, vnoise } from '../core/rng';
+import { M } from '../metrics';
+
+/** the near plane: M.lensRadius must hold all of it, at any window shape (tests/camera.test.ts) */
+export const NEAR = 0.1;
+export const FOV_WIDE = 52;
+export const FOV_TALL = 74;
+/** highest point of the hero's capsule axis: a lens ball here is always inside the body */
+const NECK = M.bodyRadius + 2 * M.bodyHalfHeight;
+/** kept off what it touched, so the next leg starts free */
+const GAP = 0.01;
+
+export class SpringCamera {
+  yaw = 0;
+  pitch = -0.08;
+  roll = 0;
+  fov = FOV_WIDE;
+  /** the lens */
+  readonly eye: Vec = { x: 0, y: 0, z: 0 };
+  /** where it looks, shake and all */
+  readonly look = { yaw: 0, pitch: 0 };
+  /** lens to look point, now */
+  arm = 0;
+  /** extra field of view from speed (degrees) */
+  speedFov = 0;
+  private side = 0;
+  private trauma = 0;
+  private idle = 0;
+  private t = 0;
+
+  constructor(private phys: Physics) {}
+
+  turn(dx: number, dy: number): void {
+    if (dx || dy) this.idle = 0;
+    this.yaw -= dx;
+    this.pitch = clamp(this.pitch - dy, -1.35, 1.3);
+  }
+  shake(amount: number): void { this.trauma = Math.min(1, this.trauma + amount); }
+
+  /** the hero is drawn only when the lens is clear of the body */
+  get heroShown(): boolean { return this.arm > 2 * M.bodyRadius + M.lensRadius; }
+
+  private sweep(p: Vec, dx: number, dy: number, dz: number, max: number): number {
+    const free = this.phys.sweepBall(M.lensRadius, p.x, p.y, p.z, dx, dy, dz, max);
+    return free < max ? Math.max(0, free - GAP) : max;
+  }
+
+  /**
+   * @param feet the hero's feet
+   * @param follow the hero's heading and level speed: the camera drifts behind a runner who leaves it alone
+   */
+  update(dt: number, feet: Vec, aspect: number, follow?: { facing: number; speed: number }): void {
+    this.t += dt;
+    this.idle += dt;
+    if (follow && this.idle > 1.6 && follow.speed > 3) {
+      const d = angDiff(this.yaw, follow.facing + Math.PI);
+      if (Math.abs(d) < 0.76 * Math.PI) this.yaw += d * Math.min(1, dt * 0.9);
+      this.pitch = damp(this.pitch, -0.1, 0.5, dt);
+    }
+    const tall = aspect < 1;
+    this.trauma = Math.max(0, this.trauma - dt * 1.9);
+    const s = this.trauma * this.trauma;
+    const n = (o: number) => vnoise(this.t * 34 + o, o * 7.3) * 2 - 1;
+
+    const rx = Math.cos(this.yaw), rz = -Math.sin(this.yaw), cp = Math.cos(this.pitch);
+    const fx = -Math.sin(this.yaw) * cp, fy = Math.sin(this.pitch), fz = -Math.cos(this.yaw) * cp;
+
+    // up to the look point, then out to the shoulder: in at once, out with ease
+    const e = this.eye;
+    e.x = feet.x; e.y = feet.y + Math.min(NECK, tall ? M.pivotTall : M.pivotWide); e.z = feet.z;
+    e.y += this.sweep(e, 0, 1, 0, (tall ? M.pivotTall : M.pivotWide) - NECK);
+    const side = this.sweep(e, rx, 0, rz, tall ? M.shoulderTall : M.shoulderWide);
+    this.side = Math.min(side, damp(this.side, side, M.boomOut, dt));
+    e.x += rx * this.side; e.z += rz * this.side;
+
+    // the boom, aimed at the place the shaken lens wants; looking up pulls it in, looking down lets it out
+    const boom = (tall ? M.boomTall : M.boomWide) * (1 + clamp(-this.pitch, -0.9, 1) * 0.28);
+    const bx = -fx * boom + n(41) * s * 0.12, by = -fy * boom + n(51) * s * 0.12, bz = -fz * boom;
+    const len = Math.hypot(bx, by, bz);
+    const free = this.sweep(e, bx / len, by / len, bz / len, len);
+    this.arm = Math.min(free, damp(this.arm, free, M.boomOut, dt));
+    e.x += (bx / len) * this.arm; e.y += (by / len) * this.arm; e.z += (bz / len) * this.arm;
+
+    this.look.yaw = this.yaw + n(11) * s * 0.045;
+    this.look.pitch = this.pitch + n(1) * s * 0.045;
+    this.roll = n(31) * s * 0.05;
+    this.fov = lerp(FOV_WIDE, FOV_TALL, tall ? 1 : 0) + this.speedFov;
+  }
+}
