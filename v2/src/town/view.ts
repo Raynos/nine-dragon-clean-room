@@ -59,6 +59,8 @@ export interface Figure {
   talk?: number; face?: FacePose | null; action?: HeroState['action'];
   /** over 0: they are the one speaking, a line with a voice or without; somebody is speaking to them (hero/state.ts) */
   speak?: number; listen?: number;
+  /** over 0: something has stopped them, and `look` is where it is: they turn to it and stare (hero/state.ts) */
+  stare?: number;
   /** what their hands are at */
   job?: Job | null;
   /** what they sit on, over the floor (m) */
@@ -300,7 +302,8 @@ export class TownView {
     const k = 1 - Math.exp(-11 * dt), x = s.pos.x, z = s.pos.z;
     s.pos.x += Math.sin(f.facing) * f.pace * dt * 0.92; s.pos.z += Math.cos(f.facing) * f.pace * dt * 0.92;
     for (const a of ['x', 'y', 'z'] as const) s.pos[a] += (f.pos[a] - s.pos[a]) * k;
-    s.facing += angDiff(s.facing, f.facing) * k;
+    // (who turns to stare at something turns as somebody would who has just heard it)
+    s.facing += angDiff(s.facing, f.facing) * (f.stare ? 1 - Math.exp(-4 * dt) : k);
     if (dt > 0) { const e = 1 - Math.exp(-14 * dt); s.vel.x += ((s.pos.x - x) / dt - s.vel.x) * e; s.vel.z += ((s.pos.z - z) / dt - s.vel.z) * e; }
     return s;
   }
@@ -315,7 +318,7 @@ export class TownView {
     if (b.age++ > 1 && (this.frame + b.hero.group.id) % every) { group.position.set(s.pos.x, s.pos.y, s.pos.z); group.rotation.y = s.facing; return; }
     st.vel.x = walks ? s.vel.x : 0; st.vel.z = walks ? s.vel.z : 0;
     st.lookAt = f.look ?? null;
-    st.action = f.action ?? null; st.talk = f.talk ?? 0; st.face = f.face ?? null; st.speak = f.speak ?? 0; st.listen = f.listen ?? 0;
+    st.action = f.action ?? null; st.talk = f.talk ?? 0; st.face = f.face ?? null; st.speak = f.speak ?? 0; st.listen = f.listen ?? 0; st.stare = f.stare ?? 0; st.gaze = f.stare ? st.lookAt : null;
     // (sitting still over a moving saddle: only the wind says that they go)
     st.wind = riding ? { x: -s.vel.x, y: 0, z: -s.vel.z } : null;
     b.job = riding ? f.job! : f.pace > 2.6 ? (f.job === 'parcel' ? 'parcel' : null) : f.pace > 0.25 && f.job !== 'carry' && f.job !== 'parcel' ? null : (f.job ?? null);

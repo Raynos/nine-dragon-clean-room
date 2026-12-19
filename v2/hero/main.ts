@@ -396,7 +396,7 @@ if (job) {
     ['idle', 'frontq', 10, 30, 1], ['walk', 'side', 10, 5, 2], ['run', 'side', 10, 3, 2], ['sprint', 'side', 10, 2, 2], ['startstop', 'side', 10, 9, 1.2], ['turn', 'frontq', 10, 6, 1.5],
     ['jump', 'sideTall', 10, 6, 1.5], ['hardland', 'side', 10, 4, 1.02], ['dive', 'sideTall', 5, 8, 1], ['glide', 'sideTall', 5, 12, 1], ['dodge', 'side', 10, 3, 1.45],
     ['climb', 'behind', 5, 9, 1], ['ladder', 'behind', 5, 6, 1], ['hook', 'sideTall', 10, 6, 0.45], ['sword', 'frontq', 20, 3, 0.42], ['sword', 'side', 20, 3, 0.42], ['swordrun', 'side', 10, 4, 0.42],
-    ['talk', 'frontq', 20, 15, 1, 'talk'], ['listen', 'frontq', 20, 30, 1, 'listen'],
+    ['talk', 'frontq', 20, 15, 1, 'talk'], ['listen', 'frontq', 20, 30, 1, 'listen'], ['listen', 'behind', 30, 40, 1, 'listen-back'], ['stare', 'frontq', 24, 45, 0.5, 'stare'], ['stare', 'side', 24, 45, 0.5, 'stare-side'],
     ['stairs', 'side', 10, 8, 1.3], ['ramp', 'side', 10, 6, 1.2], ['run', 'behind', 10, 3, 2],
     // a foe's (pass only=chop,aim.. and who=cleaver or shooter)
     ['foe', 'frontq', 10, 40, 0.5], ['chop', 'frontq', 10, 8, 0.02], ['chop', 'side', 10, 8, 0.02], ['aim', 'frontq', 10, 9, 0.02], ['aim', 'side', 10, 9, 0.02], ['club', 'frontq', 10, 8, 0.02],
