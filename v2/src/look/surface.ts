@@ -197,7 +197,7 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   const roughDry: N = is(S.concrete).mul(0.88)
     .add(is(S.plaster).mul(r1)).add(is(S.tile).mul(r2)).add(is(S.paintedMetal).mul(r3)).add(is(S.bareMetal).mul(r4))
     .add(is(S.timber).mul(0.75)).add(is(S.cloth).mul(0.6)).add(is(S.stone).mul(0.6)).add(is(S.roofTile).mul(0.3))
-    .add(is(S.emissive).mul(0.4)).add(is(S.rubber).mul(0.55)).add(is(S.corrugated).mul(r11)).add(is(S.foliage).mul(0.5))
+    .add(is(S.emissive).mul(0.4)).add(is(S.rubber).mul(0.55)).add(is(S.corrugated).mul(r11)).add(is(S.foliage).mul(0.86))
     .add(is(S.gold).mul(r13)).add(is(S.lacquer).mul(r14)).add(is(S.paper).mul(0.8));
   const metal: N = is(S.bareMetal).mul(m4).add(is(S.corrugated).mul(m11)).add(is(S.gold).mul(0.45));
   const height: N = is(S.concrete).mul(h0).add(is(S.plaster).mul(h1)).add(is(S.tile).mul(h2)).add(is(S.paintedMetal).mul(h3))
@@ -207,7 +207,8 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   const porous = any(S.concrete, S.plaster, S.stone, S.timber, S.cloth, S.paper).mul(0.8).add(0.2);
   const wetAmt = ctx.wet.mul(clamp(flatUp.add(wall.mul(drip.mul(0.6).add(nA.g.mul(0.3)).add(0.3))), 0, 1));
   const albWet = alb.mul(mix(float(1), float(0.6), wetAmt.mul(porous)));
-  const rough = mix(roughDry, min(roughDry, nC.r.mul(0.14).add(0.16)), wetAmt.mul(0.85));
+  // (leaves hold the rain in beads: a wet tree is not a glazed one)
+  const rough = mix(roughDry, min(roughDry, nC.r.mul(0.14).add(0.16)), wetAmt.mul(0.85).mul(float(1).sub(is(S.foliage).mul(0.85))));
 
   mat.colorNode = albWet;
   mat.roughnessNode = clamp(rough, 0.05, 1);

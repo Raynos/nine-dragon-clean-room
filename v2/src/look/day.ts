@@ -32,7 +32,7 @@ export const DAY = {
   ground: [1.0, 0.84, 0.62] as const,
   groundPower: 0.62,
   /** what sunlit walls throw into a street that lies in shadow under them, onto its floor most */
-  streetPower: 0.34,
+  streetPower: 0.5,
   zenith: [0.06, 0.2, 0.7] as const,
   horizon: [0.5, 0.72, 1.0] as const,
   /** haze: share of light lost per metre at the hero's own height, and the height over which it thins by e */
@@ -189,7 +189,7 @@ export class Day {
    */
   streetAt(p: N, n: N): N {
     const over = this.farAt(vec3(p.x.add(n.x.mul(2.5)), p.y.add(7), p.z.add(n.z.mul(2.5))), vec3(0, 1, 0), false);
-    const face = clamp(n.y.mul(0.45).add(0.55), 0, 1);
+    const face = clamp(n.y.mul(0.3).add(0.7), 0, 1);
     return vec3(DAY.ground[0], DAY.ground[1], DAY.ground[2]).mul(DAY.streetPower).mul(face).mul(over).mul(this.at(p));
   }
   /** TSL: the sun through something thin (cloth, a leaf, paper) seen from its shaded side */

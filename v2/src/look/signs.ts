@@ -67,6 +67,10 @@ export const SIGNS: SignSpec[] = [
   { id: 'laundry', text: '洗衣', gloss: 'laundry', style: 'box', fg: '#f4f4f0', bg: '#2a66b8' },
   { id: 'tolet', text: '招租', gloss: 'to let', style: 'paint', vertical: true, fg: '#b3140f', bg: '#e9e3cf' },
   { id: 'square', text: '龍門廣場', gloss: 'Dragon Gate Square', style: 'paint', fg: '#e9e4d2', bg: '#1b2b3a' },
+  { id: 'station', text: '穿樓站', gloss: 'Through-Tower Station (the board over its concourse)', style: 'paint', fg: '#f0c95a', bg: '#12332a', font: 'kai' },
+  { id: 'train-street', text: '火車街', gloss: 'Train Street (the board on its gate)', style: 'paint', fg: '#f3ecd2', bg: '#7a160c', font: 'kai' },
+  { id: 'customs', text: '海關', gloss: 'customs', style: 'paint', fg: '#e9e4d2', bg: '#1b2b3a' },
+  { id: 'tickets', text: '售票', gloss: 'tickets (a booth)', style: 'paint', fg: '#f0c95a', bg: '#12332a' },
   { id: 'no-way', text: '此路不通', gloss: 'no way through (the board on a shut gate)', style: 'paint', fg: '#f3ecd2', bg: '#a3150f' },
   { id: 'noodle', text: '麵', gloss: 'noodles', style: 'neon', fg: '#ffd23a' },
   { id: 'wine', text: '酒', gloss: 'wine, liquor', style: 'neon', fg: '#ff5a3a' },
@@ -109,7 +113,9 @@ export class SignAtlas {
     ctx.fillRect(0, 0, this.size, this.size);
     let x = 0, y = 0, rowH = 0;
     const pad = 6;
-    for (const s of specs) {
+    // (tallest first: a shelf of standing boards, then the lying ones, wastes least)
+    const tall = (s: SignSpec): number => (s.vertical ? [...s.text].length : 1);
+    for (const s of [...specs].sort((p, q) => tall(q) - tall(p))) {
       const n = [...s.text].length;
       const m = s.style === 'neon' ? 34 : 22; // margin for the glow or the border
       const w = (s.vertical ? CELL : CELL * n) + m * 2;

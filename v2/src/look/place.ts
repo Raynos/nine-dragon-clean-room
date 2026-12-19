@@ -87,6 +87,8 @@ const SHADES: Record<string, { s: SurfaceId; c: RGB; pick?: readonly RGB[] }> = 
   lamp: { s: S.emissive, c: [3.0, 2.2, 1.2] }, tube: { s: S.emissive, c: [2.2, 2.4, 2.6] }, ember: { s: S.emissive, c: [2.6, 0.9, 0.2] },
   sign: { s: S.paintedMetal, c: [0.05, 0.05, 0.055] },
 };
+/** stone let into the paving, by the shade the Build drew it in */
+const INLAY: Record<string, RGB> = { slab: [0.19, 0.175, 0.15], wall: [0.25, 0.225, 0.19], floor: [0.22, 0.2, 0.175], trim: [0.07, 0.07, 0.072], ochre: [0.42, 0.3, 0.1], mass: [0.17, 0.16, 0.14] };
 /** what washing is dyed: white most, then the street's colours */
 const DYES: readonly RGB[] = [[0.62, 0.62, 0.58], [0.62, 0.62, 0.58], [0.12, 0.32, 0.6], [0.72, 0.5, 0.1], [0.7, 0.2, 0.32], [0.12, 0.45, 0.38], [0.62, 0.1, 0.06], [0.32, 0.26, 0.56]];
 /** a sheet of one of the house paints, or of red, is cloth: an awning, a canopy over a road, a banner */
@@ -159,7 +161,9 @@ export function dressInto(look: Look, input: PlaceInput, o: { seed?: number; set
     let s: SurfaceId = sh.s;
     // a sheet is cloth, whatever paint it is in; a big red thing is lacquer (a post, a door, a hoarding)
     // (washing and bunting are dyed a piece at a time: a line of it is every colour)
-    if (thin <= 0.06 && SHEET[p.shade]) { s = S.cloth; c = p.shade === 'cloth' ? DYES[Math.floor(each(p) * DYES.length)] : SHEET[p.shade]; }
+    // a sheet lying on the floor is stone let into the paving: a ring, a border, a field of another stone
+    if (p.hy <= 0.04 && p.soft && !p.rot && Math.min(p.hx, p.hz) > 0.4 && INLAY[p.shade]) { s = S.stone; c = INLAY[p.shade]; }
+    else if (thin <= 0.06 && SHEET[p.shade]) { s = S.cloth; c = p.shade === 'cloth' ? DYES[Math.floor(each(p) * DYES.length)] : SHEET[p.shade]; }
     else if (p.shade === 'red') { s = S.lacquer; c = [0.55, 0.07, 0.04]; }
     // iron as a block and not a sheet is a wall somebody built and painted: plaster in that paint
     else if (p.shade === 'metal' && thin > 0.15 && !p.drum) s = S.plaster;

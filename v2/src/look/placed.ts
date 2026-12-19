@@ -8,11 +8,13 @@ import type { Tier } from '../render/tier';
 import type { Mover } from '../actors/mover';
 import { create as createBody, type Hero as Body } from '../hero/hero';
 import { createLook, xform, type KitChunk, type Look } from './index';
+import { Geo, S } from './geo';
 import { KitBatch } from './kit';
 import { OPEN, applyLight } from './day';
 import { farCity, type FarMark, type FarWall } from './far';
 import { dressInto, shadeHex, type PlaceInput, type PlaceMark, type PlacePart } from './place';
-import { bountyWall, paifang, temple } from './sets';
+import { bountyWall, lanternString, paifang, temple } from './sets';
+import { bench, booth, clockTower, dragonPost, handCart, portal, postClock, railBeam, railPier, teaStall, tree } from './pieces';
 import { makeShellMaterial } from './shell';
 
 /** what the mirror in the wet paving draws: the place and the far city, and nobody who walks in them */
@@ -44,6 +46,8 @@ export interface PlacedPage {
   done?: (part: number) => void;
 }
 
+const GATE_SIGN: Record<string, string> = { 'train-gate': 'train-street', 'south-gate': 'square', 'customs-gate': 'customs' };
+
 /** The look's own models on a Build's marks. False for a kind it has none for: its grey parts are then dressed by shade. */
 export function setPiece(look: Look, chunk: KitChunk, m: PlaceMark, parts: readonly PlacePart[]): boolean {
   const [x, y, z] = m.at, s = m.size ?? [1, 1, 1], seed = Math.abs(Math.sin(x * 12.9898 + z * 78.233) * 43758.5453) % 1;
@@ -57,10 +61,54 @@ export function setPiece(look: Look, chunk: KitChunk, m: PlaceMark, parts: reado
   if (m.kind === 'gate') {
     // a paifang where the Build stood red columns: on its columns, under its beam, as tall as it
     const cols = parts.filter((p) => p.shade === 'red' && !p.soft && p.hy > 2.5 && Math.max(p.hx, p.hz) < 1.2);
-    if (cols.length < 2) return false;
+    if (cols.length < 2) {
+      // a gate of iron or stone, on its own piers and under its own lintels
+      const piers = parts.filter((p) => !p.soft && !p.drum && p.hy > 2 && Math.max(p.hx, p.hz) < 1.2 && (p.shade === 'metal' || p.shade === 'trim' || p.shade === 'slab'));
+      const lintels = parts.filter((p) => !p.soft && p.hy < 1.2 && Math.min(p.hx, p.hz) > 0.1 && Math.max(p.hx, p.hz) > 2).map((p) => p.y - p.hy - y).sort((a, b) => a - b);
+      if (piers.length < 2 || !lintels.length) return false;
+      const stone = piers[0].shade === 'slab', top = Math.max(stone ? s[1] : 0, ...parts.map((p) => p.y + p.hy - y));
+      portal(look, chunk, x, y, z, m.yaw, { style: stone ? 'stone' : 'iron', cols: piers.map(across), pier: Math.max(piers[0].hx, piers[0].hz) * 2, beams: lintels, top, sign: GATE_SIGN[m.id ?? ''] });
+      return true;
+    }
     const beams = parts.filter((p) => !p.soft && p.hy < 1.2 && Math.max(p.hx, p.hz) > 2), top = Math.max(...parts.map((p) => p.y + p.hy)) - y;
     const beam = beams.length ? Math.min(...beams.map((p) => p.y - p.hy)) - y : Math.max(...cols.map((p) => p.y + p.hy)) - y - 1;
     paifang(look, chunk, x, y, z, m.yaw, { cols: cols.map(across), beam, top, sign: m.id === 'dragon-gate' ? 'dragon-gate' : undefined });
+    return true;
+  }
+  const light = look.tier.name === 'phone';
+  if (m.kind === 'grove') {
+    const tub = parts.find((p) => p.drum && p.shade === 'slab');
+    tree(chunk, x, y, z, s[1], (tub ? tub.hx : s[0] / 2) * 2, seed, light);
+    return true;
+  }
+  if (m.kind === 'stone-dragon') { dragonPost(chunk, x, y, z, m.yaw, s[0]); return true; }
+  if (m.kind === 'cart' && parts.some((p) => p.shade === 'wood' && p.rot)) { handCart(chunk, x, y, z, m.yaw, seed); return true; }
+  if (m.kind === 'clock') { if (s[1] > 10) clockTower(chunk, x, y, z, m.yaw, s); else postClock(chunk, x, y, z, m.yaw, s[1]); return true; }
+  if (m.kind === 'pier') { const head = parts.find((p) => p.soft); railPier(chunk, x, y, z, m.yaw, s, head ? Math.max(head.hx, head.hz) * 2 : s[0] * 2.4); return true; }
+  if (m.kind === 'line') {
+    const beam = parts.find((p) => !p.soft);
+    if (!beam) return false;
+    railBeam(chunk, beam.x, y, beam.z, m.yaw, Math.min(beam.hx, beam.hz) * 2, beam.y - beam.hy - y, beam.y + beam.hy - y, Math.max(beam.hx, beam.hz) * 2);
+    return true;
+  }
+  if (m.kind === 'bench') { bench(chunk, x, y, z, m.yaw, s[0]); return true; }
+  if (m.kind === 'booth') { booth(look, chunk, x, y, z, m.yaw, s, 'tickets'); return true; }
+  if (m.kind === 'lantern-line') {
+    const n = parts.filter((p) => p.drum).length, half = s[0] / 2;
+    lanternString(look, chunk, new THREE.Vector3(x - cos * half, y, z + sin * half), new THREE.Vector3(x + cos * half, y, z - sin * half), Math.max(2, n), 0.5, Math.floor(seed * 97) + 1);
+    return true;
+  }
+  if (m.kind === 'tea-stall') { teaStall(look, chunk, x, y, z, m.yaw, s, light); return true; }
+  if (m.kind === 'sign' && m.id === 'station-name') {
+    // the Station's name over its concourse: a gilt-edged cinnabar frame, the words on both faces
+    const g = new Geo();
+    g.at(x, y, z + 0.2, m.yaw);
+    g.hex(0x7a160c).surf(S.lacquer).box(s[0] + 0.5, s[1] + 0.5, 0.24);
+    g.hex(0xd8a437).surf(S.gold).box(s[0] + 0.7, 0.14, 0.34, 0, s[1] / 2 + 0.25, 0).box(s[0] + 0.7, 0.14, 0.34, 0, -s[1] / 2 - 0.25, 0);
+    g.pop();
+    chunk.addGeo(g);
+    const r = look.atlas.rect('station');
+    look.sign(chunk, 'station', xform(x, y, z + 0.2, m.yaw), Math.min(s[1] * 0.92, (s[0] * 0.94) / r.aspect), { lamp: false, depth: 0.34 });
     return true;
   }
   if (m.kind === 'stall') { chunk.add('stall', xform(x, y, z, m.yaw), seed); return true; }
