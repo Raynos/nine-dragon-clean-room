@@ -4,7 +4,7 @@
 import * as THREE from 'three/webgpu';
 import { attribute, cos, float, int, ivec2, mix, normalize, sin, textureLoad, transformNormalToView, vec3, vec4 } from 'three/tsl';
 import type { Dye } from './clothes';
-import type { Job } from './jobs';
+import { rides, type Job } from './jobs';
 import { CLIPS, FRAMES, START, type Clip, type Figure } from './clips';
 
 const MOST = 48, STRIDE = 18;
@@ -60,4 +60,4 @@ function material(first: THREE.DataTexture): THREE.Material {
 }
 
 /** what somebody does, as a clip */
-export const clipOf = (o: { pace: number; job?: Job | null; nod?: boolean }): Clip => o.job === 'ride' ? 'ride' : o.pace > 2.6 ? (o.job === 'parcel' ? 'parcel' : 'run') : o.pace > 0.25 ? (o.job === 'carry' ? 'carry' : 'walk') : o.nod ? 'nod' : o.job && o.job !== 'carry' && o.job !== 'parcel' ? o.job : 'idle';
+export const clipOf = (o: { pace: number; job?: Job | null; nod?: boolean }): Clip => rides(o.job) ? o.job! : o.pace > 2.6 ? (o.job === 'parcel' ? 'parcel' : 'run') : o.pace > 0.25 ? (o.job === 'carry' ? 'carry' : 'walk') : o.nod ? 'nod' : o.job && o.job !== 'carry' && o.job !== 'parcel' ? o.job : 'idle';

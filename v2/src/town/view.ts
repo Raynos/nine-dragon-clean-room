@@ -15,7 +15,7 @@ import { Body } from './body';
 import { cut, dyeOf, type Dye, type RGB } from './clothes';
 import type { Live } from './crowd';
 import { Figures, clipOf } from './figures';
-import { GEAR, LOOP, ROUNDS, type Job } from './jobs';
+import { GEAR, LOOP, rides, ROUNDS, type Job } from './jobs';
 import { inLight, shadows, type Sunlight } from './light';
 import { Lion } from './lion';
 import { LOOKS, like, likest, lookOf, type LookId, type LookSpec } from './looks';
@@ -246,16 +246,16 @@ export class TownView {
     let n = 0, bodies = 0, figures = 0;
     for (const x of all) {
       const { f, far } = x, s = this.place(f, dt), b = got.get(f.key), look = x.look, kit = this.figures.get(look) ?? this.figures.values().next().value;
-      const clip = clipOf({ pace: f.pace, job: f.job, nod: f.action?.name === 'nod' }), rides = f.job === 'ride', tall = rides ? 1 : x.ours ? 0.97 + 0.06 * hash2(x.seed, 5) : (f.height ?? LOOKS[look as 'child'].height ?? 1.7) / (kit?.tall ?? FIGURE);
-      s.round += rides ? (f.pace * dt) / (GEAR * ROUNDS) : f.pace > 0.25 ? (f.pace * dt) / ((kit?.stride(clip) ?? 1) * tall) : dt / (clip === 'nod' ? 0.7 : LOOP);
+      const clip = clipOf({ pace: f.pace, job: f.job, nod: f.action?.name === 'nod' }), riding = rides(f.job), tall = riding ? 1 : x.ours ? 0.97 + 0.06 * hash2(x.seed, 5) : (f.height ?? LOOKS[look as 'child'].height ?? 1.7) / (kit?.tall ?? FIGURE);
+      s.round += riding ? (f.pace * dt) / (GEAR * ROUNDS) : f.pace > 0.25 ? (f.pace * dt) / ((kit?.stride(clip) ?? 1) * tall) : dt / (clip === 'nod' ? 0.7 : LOOP);
       const sight = far < FAR && this.inSight(s.pos, this.tier === 'phone' ? 1.4 : 4);
-      if (b && rides) b.beat((s.round + hash2(x.seed, 8)) * LOOP);
+      if (b && riding) b.beat((s.round + hash2(x.seed, 8)) * LOOP);
       if (b) this.move(b, s, f, dt, far, sight);
       if (b && b.age > 1) this.show(b, sight);
       if (!sight) continue;
       if (b && b.age > 1) bodies++;
       else if (kit) { kit.add(s.pos.x, s.pos.y, s.pos.z, s.facing, tall, clip, s.round + hash2(x.seed, 8), x.dye); figures++; }
-      if (rides) {
+      if (riding) {
         const sin = Math.sin(s.facing), cos = Math.cos(s.facing), turns = (s.round + hash2(x.seed, 8)) * ROUNDS;
         this.bikes.add(s.pos.x, s.pos.y, s.pos.z, s.facing, turns * GEAR, turns, hash2(x.seed, 31) < 0.55, FRAMES[x.seed % FRAMES.length]);
         for (const k of [-0.5, 0.6]) if (n < SHADES) this.shade.setMatrixAt(n++, this.m.compose(this.p.set(s.pos.x + sin * k, s.pos.y, s.pos.z + cos * k), this.q.identity(), this.s.set(0.4, 1, 0.4)));
@@ -289,7 +289,7 @@ export class TownView {
     return s;
   }
   private move(b: Body, s: Shown, f: Figure, dt: number, far: number, sight: boolean): void {
-    const { st } = b, { group } = b.hero, rides = f.job === 'ride', walks = f.pace > 0.2 && b.age > 1 && !rides, every = !sight ? 12 : far > THIRD ? 3 : far > HALF ? 2 : 1;
+    const { st } = b, { group } = b.hero, riding = rides(f.job), walks = f.pace > 0.2 && b.age > 1 && !riding, every = !sight ? 12 : far > THIRD ? 3 : far > HALF ? 2 : 1;
     b.due += dt;
     Object.assign(st.pos, s.pos);
     st.facing = s.facing;
@@ -299,8 +299,8 @@ export class TownView {
     st.lookAt = f.look ?? null;
     st.action = f.action ?? null; st.talk = f.talk ?? 0; st.face = f.face ?? null;
     // (sitting still over a moving saddle: only the wind says that they go)
-    st.wind = rides ? { x: -s.vel.x, y: 0, z: -s.vel.z } : null;
-    b.job = rides ? 'ride' : f.pace > 2.6 ? (f.job === 'parcel' ? 'parcel' : null) : f.pace > 0.25 && f.job !== 'carry' && f.job !== 'parcel' ? null : (f.job ?? null);
+    st.wind = riding ? { x: -s.vel.x, y: 0, z: -s.vel.z } : null;
+    b.job = riding ? f.job! : f.pace > 2.6 ? (f.job === 'parcel' ? 'parcel' : null) : f.pace > 0.25 && f.job !== 'carry' && f.job !== 'parcel' ? null : (f.job ?? null);
     b.update(Math.min(0.1, b.due), far < 14);
     b.due = 0;
   }

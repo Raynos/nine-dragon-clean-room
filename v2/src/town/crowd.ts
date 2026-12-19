@@ -17,6 +17,8 @@ const BOLD = 16, CROWD = 32;
 /** s that they clap when it is over */
 const CLAPS = 5;
 const RUN = 4.3;
+/** ... on a bicycle; and how far apart two stop, one behind the other (m) */
+const RACE = 5.6, QUEUE = 2.6;
 /** how near the hero's way may come to somebody before they give way (m) */
 const ASIDE = 1.2;
 /** more rain than this and people stop nowhere wet, and hurry */
@@ -222,7 +224,7 @@ export class Crowd {
   private readonly on: Vec = { x: 0, y: 0, z: 0 };
   private readonly way = { x: 0, z: 1 };
   private live(a: Person, dt: number, w: World): void {
-    const { who } = a, wet = w.rain > SHELTER;
+    const { who } = a, wet = w.rain > SHELTER, rides = who.carries === 'ride';
     let near: Ball | null = null, off = Infinity;
     for (const b of w.danger) { const d = gap(a.pos, b); if (d < off) { off = d; near = b; } }
 
@@ -237,8 +239,8 @@ export class Crowd {
       if (off < safe && a.walk) {
         // the one way was wrong, or somebody cut it off
         if (Math.floor(a.t) !== Math.floor((a.t += dt)) && off < SCARED) this.turnRound(a, w);
-        a.s += a.scared * RUN * dt;
-        pace = RUN;
+        pace = rides ? RACE : RUN;
+        a.s += a.scared * pace * dt;
         if ((a.s <= 0 || a.s >= a.walk.length) && !this.onward(a, w)) { a.s = clamp(a.s, 0, a.walk.length); pace = 0; }
       }
       if (near && !pace) a.look = near;
@@ -256,6 +258,7 @@ export class Crowd {
         const on = worst(ahead(8), w.danger);
         if (on < SAFE && on < off) { pace = 0; a.look = near; }
       }
+      if (rides && pace) for (const b of this.up) if (b !== a && b.walk === a.walk && b.s > a.s && b.s - a.s < QUEUE && Math.hypot(b.vel.x, b.vel.z) < 1) pace = 0;
       const { after } = this;
       if (pace && after && this.clock < after.until && Math.hypot(after.p.x - a.pos.x, after.p.z - a.pos.z) < 9 && Math.abs(after.p.y - a.pos.y) < 3) { pace *= 0.55; a.look = after.p; }
       for (const b of w.keep) if (b.r >= STAGE && pace) {
@@ -293,10 +296,11 @@ export class Crowd {
     const watches = near && still && who.role !== 'runner' && (over || off >= SCARED) && off < CROWD ? near : null;
     if (watches) { a.saw = this.clock; a.look = { x: watches.x, y: watches.y + 1.2, z: watches.z }; }
     a.doing = a.scared && still && off < SCARED ? 'hide' : speed > 2.6 ? 'run' : !still ? 'walk' : !a.walk && a.spot.kind === 'sit' && !moved ? 'sit' : 'stand';
-    const face = !still && speed > 0.25 ? (pace > 0 && !a.scared ? Math.atan2(way.x, way.z) : Math.atan2(a.vel.x, a.vel.z)) : near && !over && (a.scared || (watches && a.doing !== 'sit')) ? Math.atan2(near.x - x, near.z - z) : a.walk || moved ? a.facing : a.spot.face;
-    a.facing += angDiff(a.facing, face) * (1 - Math.exp(-(a.scared ? 12 : 7) * dt));
+    // (nobody turns a bicycle on the spot)
+    const face = rides && still ? a.facing : !still && speed > 0.25 ? (pace > 0 && !a.scared ? Math.atan2(way.x, way.z) : Math.atan2(a.vel.x, a.vel.z)) : near && !over && (a.scared || (watches && a.doing !== 'sit')) ? Math.atan2(near.x - x, near.z - z) : a.walk || moved ? a.facing : a.spot.face;
+    a.facing += angDiff(a.facing, face) * (1 - Math.exp(-(rides ? 5 : a.scared ? 12 : 7) * dt));
     // (who carries something has it with them all day: it goes nowhere when they stop)
-    a.job = a.doing === 'sit' ? 'sit' : (!a.walk && still && !moved && !a.scared && a.spot.job) || (who.carries ?? null);
+    a.job = a.doing === 'sit' ? 'sit' : (!a.walk && still && !moved && !a.scared && a.spot.job) || (rides && still ? 'astride' : who.carries ?? null);
     if (!who.carries && a.job !== 'kite' && a.doing !== 'sit') {
       if (a.doing === 'hide') a.job = a.spot.job === 'kite' ? 'kite' : 'duck';
       // the bold shout and wave their fists, each in bouts of their own; the rest point, or only stand there
@@ -352,19 +356,22 @@ export class Crowd {
 
   /** Where to stand instead, off the round: out of the hero's way, out of what is kept free, past who comes the other way. */
   private aside(a: Person, on: Vec, way: { x: number; z: number }, pace: number, w: World): void {
-    let x = 0, z = 0, most = 1.5;
+    let x = 0, z = 0, most = 1.5, round: [number, number] | null = null;
     const dy = Math.abs(w.hero.y - on.y);
     if (a.far < 9 && dy < 2) {
       const speed = Math.hypot(w.vel.x, w.vel.z);
-      // the nearest they come in the next second, each going on as they are
+      // the nearest they come in the next second, each going on as they are; who is quick looks farther ahead
       const rx = on.x - w.hero.x, rz = on.z - w.hero.z, vx = way.x * pace - w.vel.x, vz = way.z * pace - w.vel.z, v2 = vx * vx + vz * vz;
-      const t = v2 > 0.01 ? clamp(-(rx * vx + rz * vz) / v2, 0, 1) : 0, cx = rx + vx * t, cz = rz + vz * t, d = Math.hypot(cx, cz);
+      const t = v2 > 0.01 ? clamp(-(rx * vx + rz * vz) / v2, 0, pace > 2.5 ? 2 : 1) : 0, cx = rx + vx * t, cz = rz + vz * t, d = Math.hypot(cx, cz);
       if (d < ASIDE) {
-        // to the side they are already on; dead ahead, to the side they always take
+        // to the side they have begun on, or are already on; dead ahead, to the side they always take
         let nx = cx / (d || 1), nz = cz / (d || 1);
-        if (speed > 0.8) {
-          const hx = -w.vel.z / speed, hz = w.vel.x / speed, side = cx * hx + cz * hz, s = Math.abs(side) > 0.15 ? Math.sign(side) : a.who.seed % 2 ? 1 : -1;
+        // (across the way the hero goes; round one who stands, across their own)
+        if (speed > 0.8 || pace) {
+          const hx = speed > 0.8 ? -w.vel.z / speed : -way.z, hz = speed > 0.8 ? w.vel.x / speed : way.x, side = cx * hx + cz * hz, gone = a.off.x * hx + a.off.z * hz, s = Math.abs(gone) > 0.2 ? Math.sign(gone) : Math.abs(side) > 0.15 ? Math.sign(side) : a.who.seed % 2 ? 1 : -1;
           nx = hx * s; nz = hz * s;
+          // (and if there is no room on that side: past him on the other)
+          const far = Math.min(1.9, ASIDE + 0.15 + side * s); round = [-nx * far, -nz * far];
         }
         x += nx * (ASIDE - d + 0.15); z += nz * (ASIDE - d + 0.15);
       }
@@ -386,7 +393,7 @@ export class Crowd {
     const px = on.x + x, pz = on.z + z;
     if (Math.abs(px - a.asked.x) < 0.2 && Math.abs(pz - a.asked.z) < 0.2) return;
     a.asked.x = px; a.asked.z = pz;
-    for (const [mx, mz] of [[x, z], [-x, -z], [-z, x], [z, -x]]) if (w.feel(on, on.x + mx, on.z + mz) !== null) { a.want.x = mx; a.want.z = mz; return; }
+    for (const [mx, mz] of round ? [[x, z], [x * 0.6, z * 0.6], round] : [[x, z], [-x, -z], [-z, x], [z, -x]]) if (w.feel(on, on.x + mx, on.z + mz) !== null) { a.want.x = mx; a.want.z = mz; return; }
     a.want.x = a.want.z = 0;
   }
 }
