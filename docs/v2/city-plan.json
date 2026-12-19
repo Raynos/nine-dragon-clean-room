@@ -3,7 +3,7 @@
   "date": "2026-12-18",
   "readme": "Doc: docs/v2/CITY-PLAN.md. Check: node docs/v2/city-plan.check.mjs (add --write to refill the computed fields and docs/board/cityplan/plan.js). Model: docs/board/cityplan/index.html.",
   "axes": "Metres. x runs west to east (-250 to 250), z runs north to south (-250 to 250, so north is -z), y is height (0 to 500). The same axes as v2/src/city. A box is min [x, y, z] and size [dx, dy, dz]. A bearing is degrees clockwise from north.",
-  "computed": "Filled by the check script, never by hand: link len, secs, secsBack, arrive, arriveBack; sight bearing, compass, elev, dist; district above, below, beside.",
+  "computed": "Filled by the check script, never by hand: link len, secs, secsBack (from the kind and the path, unless time gives both by hand), arrive, arriveBack; sight bearing, compass, elev, dist; district above, below, beside, lit, sky.",
   "rules": {
     "cube": 500,
     "eye": 1.6,
@@ -17,64 +17,106 @@
     "hubs": 9,
     "minSightsPerHub": 2
   },
+  "sun": {
+    "bearing": 225,
+    "elev": 60,
+    "say": "Daytime, always. One sun for the whole city, in the south-west, 60 degrees up: early afternoon. Shadows point north-east, toward the Spire. Bearing is where the sun stands, degrees clockwise from north."
+  },
+  "light": {
+    "say": "How the light check works. Solid is every mass block, less the District boxes and the openings; a block marked keep is a landmark inside a District and stays solid; a District with light.open is solid inside but for those boxes. Ground lit: a 4 m grid over the District's ground (its footprint at the heart's height, or light.ground), a ray to the sun from each point. Sky seen: 2000 rays spread evenly over the half-sphere above the eye at the heart. Both are what the massing allows: what a builder puts inside a District takes from them.",
+    "grid": 4,
+    "rays": 2000
+  },
   "parts": [
-    { "id": "upper", "name": "Upper city", "y0": 326, "y1": 500, "say": "Open to the sky. Locked until level 16, but for three pockets." },
-    { "id": "middle", "name": "Middle city", "y0": 110, "y1": 326, "say": "Roofed. You start here, at 262 m, and play levels 1 to 9 and 13 to 15 here." },
-    { "id": "under", "name": "Undercity", "y0": 0, "y1": 110, "say": "Sealed. Levels 9 to 13. Light comes only from fire, lamps and tubes." }
+    {
+      "id": "heights",
+      "name": "Heights",
+      "y0": 300,
+      "y1": 500,
+      "minLit": 60,
+      "minSky": 50,
+      "say": "Separate towers, gardens and sky bridges, cloud below, sun on everything. More open with every step up. Locked until level 16, but for three pockets."
+    },
+    {
+      "id": "deck",
+      "name": "Open city",
+      "y0": 240,
+      "y1": 300,
+      "minLit": 40,
+      "minSky": 30,
+      "say": "Where the game starts, at 262 m. Sunlit ground, wide sky, long views down the canyons, terraces stepping back, trains crossing the gaps."
+    },
+    {
+      "id": "shade",
+      "name": "Shade city",
+      "y0": 150,
+      "y1": 240,
+      "minSky": 0.5,
+      "say": "Lived-in shade. Real daylight falls down wide courts and shafts: you always see bright sky or a sunlit wall somewhere above."
+    },
+    {
+      "id": "under",
+      "name": "Undercity",
+      "y0": 0,
+      "y1": 150,
+      "maxLit": 2,
+      "maxSky": 2,
+      "say": "The only dark place. Lamps, neon, fire and wet stone. At most a chink of day far up a shaft."
+    }
   ],
   "bands": [
     {
       "id": "heights",
       "name": "Heights",
-      "part": "upper",
+      "part": "heights",
       "y0": 400,
       "y1": 500,
       "colour": "#fff3c4",
-      "light": "clear sky, day and night; white and gold",
+      "light": "full sun, white and gold; cloud below you",
       "material": "glass, gold leaf, clipped gardens",
       "sound": "wind, the Spire's hour chime, close"
     },
     {
       "id": "roofs",
       "name": "Roofs",
-      "part": "upper",
-      "y0": 326,
+      "part": "heights",
+      "y0": 300,
       "y1": 400,
       "colour": "#b9cbe0",
-      "light": "grey daylight inside the cloud",
-      "material": "tin, bamboo, steel tanks, roof tile",
+      "light": "full sun on tin and tile; long blue shadows of the towers",
+      "material": "tin, bamboo, steel tanks, roof tile, roof gardens",
       "sound": "wind, kite bells, pigeons"
     },
     {
       "id": "roads",
       "name": "Roads",
-      "part": "middle",
-      "y0": 250,
-      "y1": 326,
+      "part": "deck",
+      "y0": 240,
+      "y1": 300,
       "colour": "#5fe0d8",
-      "light": "teal and white neon; rain only at the gates and slots",
-      "material": "wet asphalt, steel, shop glass",
+      "light": "sun on the ground, wide sky; awnings and trains throw the shade",
+      "material": "sun-bleached concrete, steel, shop glass, cloth awnings",
       "sound": "the monorail, overhead"
     },
     {
       "id": "maze",
       "name": "Maze",
-      "part": "middle",
-      "y0": 180,
-      "y1": 250,
+      "part": "shade",
+      "y0": 150,
+      "y1": 240,
       "colour": "#ff8fb0",
-      "light": "warm bulbs, pink and red signs, drips",
+      "light": "cool shade, warm bulbs; sun on the upper walls and in bright bars down the courts",
       "material": "concrete, cages, laundry, pipes on every ceiling",
       "sound": "kitchens, televisions; the monorail far above"
     },
     {
       "id": "old-streets",
       "name": "Old Streets",
-      "part": "middle",
+      "part": "under",
       "y0": 110,
-      "y1": 180,
+      "y1": 150,
       "colour": "#ffc04a",
-      "light": "incense gold and lantern red",
+      "light": "dark: incense gold and lantern red; a chink of day far up the shafts",
       "material": "brick, timber, paper, gold roofs",
       "sound": "bells, mahjong tiles, chanting"
     },
@@ -102,15 +144,17 @@
     }
   ],
   "cues": [
-    { "id": "cold-up", "say": "Cold light falls, warm light rises. Every shaft, well and slot is lit blue-white from above and ember from below. In any opening, cold is up." },
+    { "id": "sun", "say": "The sun never moves. It stands in the south-west, so every shadow points north-east, toward the Spire. Above 150 m a shadow is a compass." },
+    { "id": "brighter-is-up", "say": "Brighter is up. Dark below 150 m, shade to 240 m, sun on the ground from there. In any court or shaft, the bright end is the way up." },
+    { "id": "spire", "say": "The Spire stands north of the Square and is sunlit on the sides the open city sees. From any open place it tells you where home is." },
     {
       "id": "three-sounds",
-      "say": "Three sounds at three heights. The pumps beat at the bottom, once every two seconds. The monorail rumbles at 285 m. The wind and the Spire's chime are at the top. Train above you: you are under the Roads."
+      "say": "Three sounds at three heights. The pumps beat at the bottom, once every two seconds. The monorail rumbles at 285 m. The wind and the Spire's chime are at the top."
     },
     { "id": "metres", "say": "Every stair head, lift door and pipe collar carries its height in metres, painted in white. 262 is home." },
-    { "id": "water", "say": "Water runs down. Rain comes in only at the openings, and every gutter and rain chain leads down and toward the nearest Well." },
     { "id": "home-mark", "say": "A small cinnabar gate mark at every junction points the short way back to Dragon Gate Square." },
-    { "id": "one-landmark", "say": "Each District has one lit landmark. It is in the first frame as you arrive by any link, and in sight from the District's heart." }
+    { "id": "one-landmark", "say": "Each District has one lit landmark. It is in the first frame as you arrive by any link, and in sight from the District's heart." },
+    { "id": "water", "say": "Water runs down. Every gutter and rain chain leads down and toward the nearest Well." }
   ],
   "gates": [
     { "id": "east", "name": "East gate", "at": [250, 252, 0], "say": "The Courier walks in here. The only gate the first slice uses." },
@@ -132,11 +176,14 @@
       "landmark": { "name": "the cinnabar roof of the Fook Tak temple", "at": [55, 276, 38] },
       "idea": "Home. The one square where the four roads meet, on the south rim of the Throat.",
       "do": "Arrive. Take work from the bounty wall, drink at Auntie Seven's, ride the lift. Every loop ends here.",
-      "shape": "A low wide room, 100 by 100 m, 40 m tall, open at one corner to the Throat.",
+      "shape": "An open square, 100 by 100 m, in full sun. Homes step up behind it to the north and east; the Throat's mouth and the Spire's legs are at its north edge; the south and west are low and wide open.",
       "zones": ["Covered Road", "Temple Court", "teahouse", "Rim", "Lift Hall", "Underdeck"],
       "above": ["kite-village"],
       "below": ["eighteen-steps", "pear-garden", "taiping-ward", "hanging-wall"],
-      "beside": ["west-market", "through-tower-station"]
+      "beside": ["west-market", "through-tower-station"],
+      "part": "deck",
+      "lit": 100,
+      "sky": 61.9
     },
     {
       "id": "through-tower-station",
@@ -155,7 +202,10 @@
       "zones": ["Platform", "Concourse", "Yard", "Inner Balconies", "Track Edge"],
       "above": ["tea-terraces"],
       "below": ["pear-garden"],
-      "beside": ["dragon-gate-square"]
+      "beside": ["dragon-gate-square"],
+      "part": "deck",
+      "lit": 74,
+      "sky": 50.1
     },
     {
       "id": "west-market",
@@ -168,13 +218,16 @@
       "box": { "min": [-240, 248, -20], "size": [95, 57, 115] },
       "heart": [-170, 262, 66],
       "landmark": { "name": "the turning 九龍城 sign over the spiral ramp", "at": [-152, 268, 62] },
-      "idea": "A night market wound up a car park's spiral ramp.",
+      "idea": "A market wound up a car park's spiral ramp, in the sun.",
       "do": "Buy, craft lanterns, mod weapons, chase a bike down the spiral.",
       "shape": "A six-turn spiral, 42 m across, with decks hung off it.",
       "zones": ["Gate Hall", "Ramp", "Food Deck", "lantern loft", "Chop Shop", "Goldfish Steps"],
       "above": ["cloud-terrace"],
       "below": ["dragon-vein", "taiping-ward"],
-      "beside": ["dragon-gate-square"]
+      "beside": ["dragon-gate-square"],
+      "part": "deck",
+      "lit": 100,
+      "sky": 83.9
     },
     {
       "id": "eighteen-steps",
@@ -187,13 +240,17 @@
       "box": { "min": [-55, 205, 112], "size": [30, 85, 123] },
       "heart": [-40, 231, 170],
       "landmark": { "name": "red lanterns down the whole stair", "at": [-40, 240, 195] },
-      "idea": "One straight stair street, eighteen flights, from the rain at the top to the steam at the bottom.",
+      "idea": "One straight stair street, eighteen flights, from the sun at the top to the steam at the bottom.",
       "do": "Race the Visors down it. A shop on every landing: cobbler, barber, herbalist.",
-      "shape": "A slot 30 m wide and 113 m long that falls 41 m, roofed by the houses that bridge it.",
+      "shape": "A stair street 30 m wide and 113 m long that falls 41 m down the east edge of Sun Bay: houses on your left going down, the whole sunny bay on your right.",
       "zones": ["Head", "Barber's Landing", "Bridge House", "Long Landing", "Herbalist", "Foot"],
       "above": ["dragon-gate-square"],
       "below": ["taiping-ward"],
-      "beside": []
+      "beside": [],
+      "part": "deck",
+      "light": { "ground": [{ "y": 215, "x": [-55, -25], "z": [112, 150] }, { "y": 231, "x": [-55, -25], "z": [150, 195] }, { "y": 250, "x": [-55, -25], "z": [195, 235] }] },
+      "lit": 83,
+      "sky": 44.3
     },
     {
       "id": "taiping-ward",
@@ -212,7 +269,15 @@
       "zones": ["Water Gate", "Dentist Row", "Noodle Court", "Cut Flats", "Laundry Deck", "Light Shaft", "Vein gallery"],
       "above": ["eighteen-steps", "dragon-gate-square", "west-market"],
       "below": ["temple-street"],
-      "beside": ["dragon-vein"]
+      "beside": ["dragon-vein"],
+      "part": "shade",
+      "light": {
+        "ground": [{ "y": 194, "x": [-88, -59], "z": [60, 90] }],
+        "open": [{ "min": [-88, 194, 60], "size": [29, 46, 30] }],
+        "say": "Built by hand. Its court must lose its lid: open from the floor at 194 m to the roofs at 240 m."
+      },
+      "lit": 12,
+      "sky": 5.8
     },
     {
       "id": "dragon-vein",
@@ -231,7 +296,10 @@
       "zones": ["Lantern Landing", "Gauge Yard", "Warm Row", "Valve Floor", "Trunk Shaft", "Pipe Gate"],
       "above": ["west-market"],
       "below": ["temple-street"],
-      "beside": ["taiping-ward"]
+      "beside": ["taiping-ward"],
+      "part": "shade",
+      "lit": 13,
+      "sky": 4.7
     },
     {
       "id": "pear-garden",
@@ -250,7 +318,10 @@
       "zones": ["Costume Lane", "the House", "the Stage", "the Winch Room"],
       "above": ["dragon-gate-square", "through-tower-station"],
       "below": ["fort-ward"],
-      "beside": []
+      "beside": [],
+      "part": "shade",
+      "lit": 0,
+      "sky": 1
     },
     {
       "id": "temple-street",
@@ -270,7 +341,10 @@
       "merged": ["Sparrow Town"],
       "above": ["taiping-ward", "dragon-vein"],
       "below": ["fort-ward", "ghost-station"],
-      "beside": []
+      "beside": [],
+      "part": "under",
+      "lit": 0,
+      "sky": 0
     },
     {
       "id": "ghost-station",
@@ -289,7 +363,10 @@
       "zones": ["Concourse", "Platform East", "Platform West", "the Market", "Exit B"],
       "above": ["temple-street"],
       "below": ["furnace-ward"],
-      "beside": []
+      "beside": [],
+      "part": "under",
+      "lit": 0,
+      "sky": 0
     },
     {
       "id": "furnace-ward",
@@ -308,7 +385,10 @@
       "zones": ["the Platform", "Foundry Row", "the Pour", "the Slag Run"],
       "above": ["ghost-station"],
       "below": ["fort-ward"],
-      "beside": []
+      "beside": [],
+      "part": "under",
+      "lit": 0,
+      "sky": 0
     },
     {
       "id": "fort-ward",
@@ -331,7 +411,10 @@
       "note": "Hostile until the fort is done at level 12; a hub after it, when the Abbey of Wires turn out to be the repair crew.",
       "above": ["temple-street", "furnace-ward", "pump-cathedral"],
       "below": [],
-      "beside": []
+      "beside": [],
+      "part": "under",
+      "lit": 0,
+      "sky": 0
     },
     {
       "id": "pump-cathedral",
@@ -350,7 +433,10 @@
       "zones": ["Engine Ring", "the Nave", "the Loft"],
       "above": ["coffin-row"],
       "below": ["fort-ward"],
-      "beside": []
+      "beside": [],
+      "part": "under",
+      "lit": 0,
+      "sky": 0
     },
     {
       "id": "coffin-row",
@@ -370,7 +456,10 @@
       "merged": ["Black Lotus"],
       "above": ["hanging-wall"],
       "below": ["pump-cathedral"],
-      "beside": []
+      "beside": [],
+      "part": "under",
+      "lit": 0,
+      "sky": 1.2
     },
     {
       "id": "hanging-wall",
@@ -390,7 +479,10 @@
       "dungeon": { "name": "The Golden Carp House", "level": 15 },
       "above": ["dragon-gate-square", "kite-village"],
       "below": ["coffin-row"],
-      "beside": []
+      "beside": [],
+      "part": "shade",
+      "lit": 29,
+      "sky": 13.8
     },
     {
       "id": "kite-village",
@@ -400,17 +492,20 @@
       "kind": "hub",
       "band": "roofs",
       "levels": [16, 17],
-      "box": { "min": [0, 330, -50], "size": [110, 60, 140] },
-      "heart": [55, 350, 10],
-      "landmark": { "name": "hundreds of red kites over the slot, and the painted 水 tank", "at": [55, 345, -45] },
+      "box": { "min": [74, 330, -150], "size": [126, 60, 100] },
+      "heart": [135, 350, -100],
+      "landmark": { "name": "hundreds of red kites over the south parapet, and the painted 水 tank", "at": [100, 352, -58] },
       "idea": "The first daylight: a roof village of shacks, pigeon lofts and steel water tanks.",
       "do": "Upgrade the umbrella with Kite-maker Siu, settle the water rights, fight the Kite Gang in the air.",
-      "shape": "Low tin roofs round a slot you can look down, with the Spire standing over it.",
+      "shape": "Low tin roofs on top of Kite Tower, north-east of the Square, with the Spire standing over its west end.",
       "zones": ["Siu's Roof", "the Kite Platform", "the Tank Field", "Pigeon Row"],
       "merged": ["Water Tower Village"],
       "above": ["spire-foot", "tea-terraces"],
       "below": ["hanging-wall", "dragon-gate-square"],
-      "beside": []
+      "beside": [],
+      "part": "heights",
+      "lit": 70,
+      "sky": 88.4
     },
     {
       "id": "tea-terraces",
@@ -420,16 +515,19 @@
       "kind": "set",
       "band": "roofs",
       "levels": [17, 18],
-      "box": { "min": [-125, 328, -235], "size": [150, 77, 90] },
-      "heart": [-50, 365, -190],
-      "landmark": { "name": "the ten-metre neon teacup at the top", "at": [-110, 404, -190] },
+      "box": { "min": [40, 328, -245], "size": [160, 77, 70] },
+      "heart": [120, 365, -210],
+      "landmark": { "name": "the ten-metre teacup sign at the top", "at": [50, 404, -210] },
       "idea": "The stair up: teahouse roofs stepped like rice terraces, running with water.",
-      "do": "Fight up through the waterfalls in the rain; ride the garden funicular.",
+      "do": "Fight up through the waterfalls; ride the garden funicular.",
       "shape": "A tiled hillside that climbs 70 m from east to west.",
       "zones": ["Lu's Teahouse", "the Low Roofs", "the Falls", "Teacup Terrace"],
       "above": ["cloud-terrace"],
       "below": ["kite-village", "through-tower-station"],
-      "beside": []
+      "beside": [],
+      "part": "heights",
+      "lit": 100,
+      "sky": 95.2
     },
     {
       "id": "cloud-terrace",
@@ -439,17 +537,20 @@
       "kind": "hub",
       "band": "heights",
       "levels": [18, 19],
-      "box": { "min": [-235, 400, -100], "size": [110, 55, 110] },
-      "heart": [-180, 405, -45],
-      "landmark": { "name": "the Glass Teahouse dome with a banyan inside", "at": [-180, 420, -45] },
-      "idea": "The gardens of the rich, above the cloud, and the company that guards the Spire.",
+      "box": { "min": [-245, 400, -150], "size": [90, 55, 110] },
+      "heart": [-200, 405, -95],
+      "landmark": { "name": "the Glass Teahouse dome with a banyan inside", "at": [-200, 420, -95] },
+      "idea": "The gardens of the rich on a tower of their own, and the company that guards the Spire.",
       "do": "Level 19 side quests: rob the Tianheng tower with Clerk Wong, ride a typhoon gust.",
       "shape": "Stepping-stone gardens on tower tops, a jump apart.",
       "zones": ["the Valet Garden", "the Glass Teahouse", "Tianheng Tower", "the Bridgehead"],
       "merged": ["The Balance"],
       "above": ["spire-foot"],
       "below": ["tea-terraces", "west-market"],
-      "beside": []
+      "beside": [],
+      "part": "heights",
+      "lit": 100,
+      "sky": 99.2
     },
     {
       "id": "spire-foot",
@@ -460,16 +561,19 @@
       "band": "heights",
       "levels": [19, 20],
       "box": { "min": [15, 430, -135], "size": [80, 70, 85] },
-      "heart": [55, 441, -100],
+      "heart": [38, 441, -95],
       "landmark": { "name": "the Spire", "at": [60, 495, -95] },
-      "idea": "A cold glass plaza at the top of the Throat, and the tower that sways over it.",
+      "idea": "A glass plaza at the top of the Throat, and the tower that sways over it.",
       "do": "Look down seven strata. Climb the Spire to Ma and the gold pendulum (20).",
       "shape": "A plaza 80 m across with one thin tower, 55 m more, to 495 m.",
       "zones": ["the Lip", "the Plaza", "the Spire"],
       "dungeon": { "name": "The Spire", "level": 20 },
       "above": [],
       "below": ["kite-village", "cloud-terrace"],
-      "beside": []
+      "beside": [],
+      "part": "heights",
+      "lit": 87,
+      "sky": 84.7
     }
   ],
   "gone": [
@@ -489,13 +593,6 @@
       "shows": "Up: the Spire's light. Down: the fort's lamps. Netted until level 7. Four Districts touch it, each on one side: Fort Ward, Pear Garden, the Square, Spire Foot."
     },
     {
-      "id": "kite-slot",
-      "name": "The Kite Slot",
-      "kind": "slot",
-      "box": { "min": [30, 300, -50], "size": [50, 100, 50] },
-      "shows": "From the Square: red kites and cold daylight, the locked upper city. From Kite Village: home, straight down."
-    },
-    {
       "id": "light-shaft",
       "name": "The Light Shaft",
       "kind": "shaft",
@@ -504,10 +601,11 @@
     },
     {
       "id": "shaft-chimney",
-      "name": "The Light Shaft's chimney",
+      "name": "The Light Shaft, open to the sky",
       "kind": "shaft",
-      "box": { "min": [-109, 240, 44], "size": [12, 28, 12] },
-      "shows": "Joins the Light Shaft to the Lantern Arcade's floor at 262 m. To add to the built Taiping."
+      "box": { "min": [-120, 240, 42], "size": [34, 22, 14] },
+      "shows": "The whole Light Shaft is uncovered. Lantern Arcade crosses it as a bridge. Sun lights the shaft's north wall down to about 205 m.",
+      "cut": true
     },
     {
       "id": "vein-canyon",
@@ -520,8 +618,9 @@
       "id": "vein-well",
       "name": "The Vein Well",
       "kind": "shaft",
-      "box": { "min": [-185, 184, -15], "size": [20, 106, 20] },
-      "shows": "From West Market's rail: steam and red trunks 60 m down. From the Vein: market neon overhead."
+      "box": { "min": [-190, 184, -20], "size": [30, 78, 30] },
+      "shows": "A 30 m court in West Market's ground. From the rail: the red trunk in sun at the top, steam in shade 60 m down. From the Vein: blue sky.",
+      "cut": true
     },
     {
       "id": "carp-canyon",
@@ -552,18 +651,45 @@
       "shows": "From the pumps: the paper pagoda. From Coffin Row: the flywheel's glow."
     },
     {
-      "id": "sky",
-      "name": "Open sky over the upper city",
-      "kind": "sky",
-      "box": { "min": [-125, 326, -250], "size": [375, 174, 500] },
-      "shows": "Everything above the roofs in the east and north."
+      "id": "taiping-roof",
+      "name": "Taiping's open roof",
+      "kind": "cut",
+      "cut": true,
+      "box": { "min": [-120, 240, 56], "size": [65, 22, 56] },
+      "shows": "The Podium is taken off the south-west of Taiping Ward, so its roofs at 240 m are a sunny terrace and its court is open to the sky. Lantern Arcade runs along the north rim and looks down in."
     },
     {
-      "id": "sky-west",
-      "name": "Open sky over Cloud Terrace",
-      "kind": "sky",
-      "box": { "min": [-250, 456, -250], "size": [125, 44, 500] },
-      "shows": "The west stands 75 m higher than the east."
+      "id": "vein-canyon-sky",
+      "name": "The Vein canyon, open to the sky",
+      "kind": "cut",
+      "cut": true,
+      "box": { "min": [-128, 240, 0], "size": [58, 22, 36] },
+      "shows": "A 36 m court over the canyon between Taiping and the Vein. The top 25 m of the three red pipes stand in sun."
+    },
+    {
+      "id": "sun-bay-240",
+      "name": "Sun Bay, the first terrace",
+      "kind": "cut",
+      "cut": true,
+      "box": { "min": [-250, 240, 112], "size": [195, 22, 138] },
+      "shows": "The south-west corner of the city steps down toward the sun. This terrace is level with Taiping's roofs; Eighteen Steps runs down its east edge."
+    },
+    {
+      "id": "sun-bay-215",
+      "name": "Sun Bay, the second terrace",
+      "kind": "cut",
+      "cut": true,
+      "box": { "min": [-250, 215, 140], "size": [160, 25, 110] },
+      "shows": "Roof gardens and laundry in full sun."
+    },
+    { "id": "sun-bay-190", "name": "Sun Bay, the third terrace", "kind": "cut", "cut": true, "box": { "min": [-250, 190, 175], "size": [100, 25, 75] }, "shows": "" },
+    {
+      "id": "sun-bay-165",
+      "name": "Sun Bay, the lowest terrace",
+      "kind": "cut",
+      "cut": true,
+      "box": { "min": [-250, 165, 210], "size": [45, 25, 40] },
+      "shows": "The lowest sunlit ground in the city, 15 m above the dark."
     }
   ],
   "links": [
@@ -576,9 +702,9 @@
       "ways": "both",
       "a": { "gate": "east", "at": [250, 252, 0] },
       "b": { "d": "dragon-gate-square", "at": [105, 262, 0], "turns": 0 },
-      "what": "A wide roofed road, rain behind you, lanterns ahead. It ends under the Dragon Gate arch.",
-      "first": "The square opens. Temple roof ahead on the left, the nets over the Throat on the right, red kites in cold light high above.",
-      "back": "The arch frames rain and the night outside.",
+      "what": "A market street under cloth awnings, sun coming through in stripes. It ends under the Dragon Gate arch.",
+      "first": "The square opens, blazing. Temple roof ahead on the left, the Spire's legs over the Throat on the right, red kites high on the sunny wall above them.",
+      "back": "The arch frames the striped shade of the road and the bright gate at its end.",
       "len": 145,
       "secs": 23,
       "secsBack": 23,
@@ -594,9 +720,9 @@
       "ways": "both",
       "a": { "d": "dragon-gate-square", "at": [5, 262, 24], "turns": 0 },
       "b": { "d": "west-market", "at": [-145, 262, 60], "turns": 0 },
-      "what": "A straight arcade hung with Yee's lanterns. Two thirds along it rings the Light Shaft: look down into Taiping.",
-      "first": "The spiral ramp's neon rings fill the view, the 九龍城 sign turning over them.",
-      "back": "Far down the arcade, the Dragon Gate arch against the rain.",
+      "what": "An open arcade hung with Yee's lanterns. Two thirds along it bridges the Light Shaft and runs the rim of Taiping's open roof: look down into the court.",
+      "first": "The spiral ramp's rings fill the view, the 九龍城 sign turning over them, Cloud Tower behind.",
+      "back": "Far down the arcade, the Dragon Gate arch and the Spire over it.",
       "len": 154,
       "secs": 24,
       "secsBack": 24,
@@ -612,7 +738,7 @@
       "ways": "both",
       "a": { "d": "dragon-gate-square", "at": [31, 262, -50], "turns": 0 },
       "b": { "d": "through-tower-station", "at": [-9, 262, -150], "turns": 0 },
-      "what": "A tall slot street with the monorail track for a ceiling. Every 90 seconds a train goes over.",
+      "what": "A straight street with the monorail on a viaduct over it. Every 90 seconds a train's shadow runs down the street.",
       "first": "The tower with the lit hole, dead ahead, a train sliding through it.",
       "back": "The square's lanterns and the temple roof at the end of the track.",
       "len": 108,
@@ -631,7 +757,7 @@
       "a": { "d": "dragon-gate-square", "at": [30, 262, 50], "turns": 1, "via": [30, 262, 14] },
       "b": { "d": "eighteen-steps", "at": [-25, 253, 222] },
       "what": "A dyers' street: cloth hung to dry the whole way, dripping colour.",
-      "first": "The Head: the monorail stop, the South gate's rain ahead on the left. The stair drops away behind your right shoulder, lanterns all the way down.",
+      "first": "The Head: the monorail stop, the South gate ahead on the left. The stair drops away behind your right shoulder, lanterns all the way down, Sun Bay wide open beyond it.",
       "back": "The back of the temple and the square's south door.",
       "len": 181,
       "secs": 29,
@@ -650,7 +776,7 @@
       "b": { "d": "taiping-ward", "at": [-40, 211, 112], "turns": 1, "via": [-71, 201, 100] },
       "what": "A gate under a leaking water main: you walk in behind a curtain of drips. As built.",
       "first": "The first look down: the Noodle Court's steam and Mr. Ho's red awning below on the left, dentist signs over it.",
-      "back": "Red lanterns going up, flight after flight, to a patch of rain at the top.",
+      "back": "Red lanterns going up, flight after flight, into the sun.",
       "len": 0,
       "secs": 0,
       "secsBack": 0,
@@ -685,7 +811,7 @@
       "a": { "d": "dragon-vein", "at": [-175, 187, -5] },
       "b": { "d": "west-market", "at": [-175, 250, -5], "turns": 1, "via": [-170, 262, 0] },
       "what": "Steam vents fire in turn and lift a glide; pipe ladders beside them. Down is a dive.",
-      "first": "You rise through the market's floor by Goldfish Steps, neon rings all round.",
+      "first": "You rise through the market's floor by Goldfish Steps, into the sun.",
       "back": "Red trunks and white steam, the Dial's face below.",
       "len": 63,
       "secs": 13,
@@ -709,7 +835,8 @@
       "back": "The Chop Shop's sparks and the ramp winding up.",
       "len": 14,
       "arrive": { "bearing": 0, "compass": "north", "pitch": -45 },
-      "arriveBack": { "bearing": 180, "compass": "south", "pitch": 45 }
+      "arriveBack": { "bearing": 180, "compass": "south", "pitch": 45 },
+      "time": [25, 20]
     },
     {
       "id": "rim-stair",
@@ -895,7 +1022,8 @@
       "secs": 8,
       "secsBack": 50,
       "arrive": { "bearing": 112, "compass": "east", "pitch": -24 },
-      "arriveBack": { "bearing": 292, "compass": "west", "pitch": 24 }
+      "arriveBack": { "bearing": 292, "compass": "west", "pitch": 24 },
+      "time": [8, 50]
     },
     {
       "id": "the-pistons",
@@ -951,7 +1079,8 @@
       "back": "The Hearse Yard's white lanterns.",
       "len": 28,
       "arrive": { "bearing": 0, "compass": "north", "pitch": 64 },
-      "arriveBack": { "bearing": 180, "compass": "south", "pitch": -64 }
+      "arriveBack": { "bearing": 180, "compass": "south", "pitch": -64 },
+      "time": [30, 22]
     },
     {
       "id": "lotus-cut",
@@ -999,16 +1128,16 @@
       "ways": "both",
       "opens": "With the upper city, at level 16.",
       "locked": "upper",
-      "a": { "d": "hanging-wall", "at": [100, 300, 140] },
-      "b": { "d": "kite-village", "at": [100, 345, 85], "turns": 0 },
+      "a": { "d": "hanging-wall", "at": [150, 326, 85] },
+      "b": { "d": "kite-village", "at": [150, 340, -50], "turns": 0 },
       "what": "A cable car up the canyon wall to the water tanks; the Kite Gang board it mid-span.",
       "first": "The Tank Field, the painted 水.",
       "back": "The canyon from above, every window of the restaurant lit.",
-      "len": 71,
-      "secs": 18,
-      "secsBack": 18,
-      "arrive": { "bearing": 0, "compass": "north", "pitch": 39 },
-      "arriveBack": { "bearing": 180, "compass": "south", "pitch": -39 }
+      "len": 136,
+      "secs": 29,
+      "secsBack": 29,
+      "arrive": { "bearing": 0, "compass": "north", "pitch": 6 },
+      "arriveBack": { "bearing": 180, "compass": "south", "pitch": -6 }
     },
     {
       "id": "kite-scaffold",
@@ -1018,14 +1147,14 @@
       "h": 6,
       "ways": "both",
       "opens": "Level 3, as far as Siu's Roof. Level 16 beyond it.",
-      "a": { "d": "dragon-gate-square", "at": [55, 262, -30], "turns": 0 },
-      "b": { "d": "kite-village", "at": [55, 335, -30], "turns": 0, "pocket": "siu-roof" },
-      "what": "A bamboo scaffold stair up the Kite Slot, 73 m, kites all round you.",
+      "a": { "d": "dragon-gate-square", "at": [90, 262, -48], "turns": 0 },
+      "b": { "d": "kite-village", "at": [90, 332, -52], "turns": 0, "pocket": "siu-roof" },
+      "what": "A bamboo scaffold stair up Kite Tower's sunny south face, 70 m, kites all round you.",
       "first": "Siu's Roof: daylight, kites, the Spire standing over you to the north.",
       "back": "The square, small, straight down.",
-      "len": 73,
-      "secs": 49,
-      "secsBack": 24,
+      "len": 70,
+      "secs": 47,
+      "secsBack": 23,
       "arrive": { "bearing": null, "compass": "up", "pitch": 90 },
       "arriveBack": { "bearing": null, "compass": "down", "pitch": -90 }
     },
@@ -1038,17 +1167,17 @@
       "ways": "both",
       "locked": "upper",
       "opens": "Level 16. The updraft needs the fans; a scaffold stair always works.",
-      "a": { "d": "kite-village", "at": [55, 350, -48], "turns": 0 },
-      "via": [[55, 350, -55]],
-      "b": { "d": "spire-foot", "at": [55, 440, -55] },
+      "a": { "d": "kite-village", "at": [75, 350, -63], "turns": 0 },
+      "via": [[62, 350, -63]],
+      "b": { "d": "spire-foot", "at": [62, 440, -63] },
       "what": "Step off the kite platform and the Throat's warm breath lifts you to the lip.",
       "first": "The Lip: glass underfoot, the Spire close enough to touch.",
       "back": "Kites below you.",
-      "len": 97,
-      "secs": 19,
-      "secsBack": 9,
-      "arrive": { "bearing": 0, "compass": "north", "pitch": 90 },
-      "arriveBack": { "bearing": 180, "compass": "south", "pitch": 0 }
+      "len": 103,
+      "secs": 20,
+      "secsBack": 10,
+      "arrive": { "bearing": 270, "compass": "west", "pitch": 90 },
+      "arriveBack": { "bearing": 90, "compass": "east", "pitch": 0 }
     },
     {
       "id": "tank-walk",
@@ -1058,16 +1187,16 @@
       "h": 6,
       "ways": "both",
       "locked": "upper",
-      "a": { "d": "kite-village", "at": [10, 340, -50], "turns": 0 },
-      "b": { "d": "tea-terraces", "at": [10, 332, -145] },
+      "a": { "d": "kite-village", "at": [150, 345, -150], "turns": 0 },
+      "b": { "d": "tea-terraces", "at": [150, 335, -175] },
       "what": "A catwalk over forty steel water tanks, open to the wind.",
       "first": "A hillside of tiled roofs climbing to the left, water running down them, the neon teacup at the top.",
       "back": "Kites, and the Spire to the left.",
-      "len": 95,
-      "secs": 15,
-      "secsBack": 15,
-      "arrive": { "bearing": 0, "compass": "north", "pitch": -5 },
-      "arriveBack": { "bearing": 180, "compass": "south", "pitch": 5 }
+      "len": 27,
+      "secs": 4,
+      "secsBack": 4,
+      "arrive": { "bearing": 0, "compass": "north", "pitch": -22 },
+      "arriveBack": { "bearing": 180, "compass": "south", "pitch": 22 }
     },
     {
       "id": "tower-roof-stair",
@@ -1077,16 +1206,16 @@
       "h": 4,
       "ways": "both",
       "opens": "Level 7, as far as Lu's Teahouse.",
-      "a": { "d": "through-tower-station", "at": [-16, 322, -182] },
-      "b": { "d": "tea-terraces", "at": [-16, 330, -182], "pocket": "lu-teahouse" },
+      "a": { "d": "through-tower-station", "at": [28, 322, -190] },
+      "b": { "d": "tea-terraces", "at": [42, 330, -190], "pocket": "lu-teahouse" },
       "what": "The last flight of the tower's stairwell, out through a roof hatch.",
       "first": "Lu's Teahouse on the tower's own roof; the terraces rising behind it.",
       "back": "The stairwell, thirty storeys.",
-      "len": 8,
+      "len": 16,
       "secs": 5,
       "secsBack": 3,
-      "arrive": { "bearing": null, "compass": "up", "pitch": 90 },
-      "arriveBack": { "bearing": null, "compass": "down", "pitch": -90 }
+      "arrive": { "bearing": 90, "compass": "east", "pitch": 30 },
+      "arriveBack": { "bearing": 270, "compass": "west", "pitch": -30 }
     },
     {
       "id": "moon-gate",
@@ -1096,16 +1225,16 @@
       "h": 6,
       "ways": "both",
       "locked": "upper",
-      "a": { "d": "tea-terraces", "at": [-125, 400, -190] },
-      "b": { "d": "cloud-terrace", "at": [-150, 403, -100], "turns": 0 },
-      "what": "A round gate in a garden wall and a rain-chain bridge beyond it.",
+      "a": { "d": "tea-terraces", "at": [40, 400, -200] },
+      "b": { "d": "cloud-terrace", "at": [-155, 403, -140], "turns": 0 },
+      "what": "A round gate in a garden wall, and beyond it a sky bridge 200 m long, high over the Station, cloud below.",
       "first": "Clipped gardens on tower tops; the glass dome with the banyan.",
-      "back": "The teacup, and the roofs stepping down into cloud.",
-      "len": 93,
-      "secs": 15,
-      "secsBack": 15,
-      "arrive": { "bearing": 196, "compass": "south", "pitch": 2 },
-      "arriveBack": { "bearing": 16, "compass": "north", "pitch": -2 }
+      "back": "The teacup, and the terraces stepping down.",
+      "len": 204,
+      "secs": 32,
+      "secsBack": 32,
+      "arrive": { "bearing": 253, "compass": "west", "pitch": 1 },
+      "arriveBack": { "bearing": 73, "compass": "east", "pitch": -1 }
     },
     {
       "id": "valet-lift",
@@ -1115,16 +1244,17 @@
       "h": 4,
       "ways": "both",
       "opens": "Level 10, as far as the Valet Garden.",
-      "a": { "d": "west-market", "at": [-205, 300, -5], "turns": 1, "via": [-195, 262, 40] },
-      "b": { "d": "cloud-terrace", "at": [-205, 402, -5], "turns": 0, "pocket": "valet-garden" },
+      "a": { "d": "west-market", "at": [-200, 300, -18], "turns": 1, "via": [-195, 262, 40] },
+      "b": { "d": "cloud-terrace", "at": [-200, 402, -42], "turns": 0, "pocket": "valet-garden" },
       "what": "The rich park in the market's car park. Their private lift is brass and smells of oranges.",
-      "first": "The Valet Garden: clear night sky, for the first time.",
+      "first": "The Valet Garden: the whole city below you in the sun, for the first time.",
       "back": "The top deck of the car park.",
-      "len": 102,
+      "len": 126,
       "secs": 19,
       "secsBack": 19,
-      "arrive": { "bearing": null, "compass": "up", "pitch": 90 },
-      "arriveBack": { "bearing": null, "compass": "down", "pitch": -90 }
+      "arrive": { "bearing": 0, "compass": "north", "pitch": 0 },
+      "arriveBack": { "bearing": 180, "compass": "south", "pitch": -90 },
+      "via": [[-200, 402, -18]]
     },
     {
       "id": "the-balance",
@@ -1135,16 +1265,16 @@
       "ways": "both",
       "locked": "upper",
       "opens": "Level 19.",
-      "a": { "d": "cloud-terrace", "at": [-125, 440, -60], "turns": 1, "via": [-150, 405, -60] },
-      "b": { "d": "spire-foot", "at": [15, 440, -92] },
+      "a": { "d": "cloud-terrace", "at": [-155, 440, -95], "turns": 0 },
+      "b": { "d": "spire-foot", "at": [15, 440, -95] },
       "what": "The company's sky bridge, 140 m of glass. It draws back under you in the middle of a fight.",
       "first": "The Spire, dead ahead, the whole of it.",
       "back": "The gardens, and all the city's roofs below them.",
-      "len": 144,
-      "secs": 23,
-      "secsBack": 23,
-      "arrive": { "bearing": 77, "compass": "east", "pitch": 0 },
-      "arriveBack": { "bearing": 257, "compass": "west", "pitch": 0 }
+      "len": 170,
+      "secs": 27,
+      "secsBack": 27,
+      "arrive": { "bearing": 90, "compass": "east", "pitch": 0 },
+      "arriveBack": { "bearing": 270, "compass": "west", "pitch": 0 }
     }
   ],
   "rides": [
@@ -1153,7 +1283,7 @@
       "name": "The monorail",
       "loop": true,
       "y": 285,
-      "say": "A loop round the four gate Districts. A ride that takes real time, never a jump.",
+      "say": "A loop on viaducts round the four gate Districts, in the open air. A ride that takes real time, never a jump.",
       "stops": [
         { "d": "dragon-gate-square", "at": [100, 285, -30] },
         { "d": "through-tower-station", "at": [-16, 286, -182] },
@@ -1170,7 +1300,7 @@
         { "d": "fort-ward", "at": [62, 15, -52] },
         { "d": "pear-garden", "at": [46, 215, -52] },
         { "d": "dragon-gate-square", "at": [62, 260, -48] },
-        { "d": "kite-village", "at": [62, 350, -48] },
+        { "d": "kite-village", "at": [74, 350, -63] },
         { "d": "spire-foot", "at": [62, 440, -52] }
       ]
     }
@@ -1182,7 +1312,7 @@
       "d": "kite-village",
       "level": 3,
       "by": "kite-scaffold",
-      "box": { "min": [40, 330, -45], "size": [30, 15, 25] },
+      "box": { "min": [76, 330, -75], "size": [30, 15, 25] },
       "say": "One roof and Kite-maker Siu. A chained roof gate closes the rest."
     },
     {
@@ -1191,7 +1321,7 @@
       "d": "tea-terraces",
       "level": 7,
       "by": "tower-roof-stair",
-      "box": { "min": [-35, 328, -200], "size": [40, 17, 35] },
+      "box": { "min": [40, 328, -215], "size": [40, 17, 35] },
       "say": "One teahouse on the tower's roof. A waterfall with no stair closes the rest."
     },
     {
@@ -1200,23 +1330,11 @@
       "d": "cloud-terrace",
       "level": 10,
       "by": "valet-lift",
-      "box": { "min": [-225, 400, -20], "size": [40, 15, 30] },
+      "box": { "min": [-225, 400, -70], "size": [40, 15, 30] },
       "say": "One garden and the valets' lodge. Guards and a hedge maze gate close the rest."
     }
   ],
   "sights": [
-    {
-      "from": "dragon-gate-square",
-      "eye": [55, 263.6, 12],
-      "to": "kite-village",
-      "target": [55, 345, -45],
-      "through": ["kite-slot"],
-      "mark": "red kites in cold daylight",
-      "bearing": 0,
-      "compass": "north",
-      "elev": 55,
-      "dist": 99
-    },
     {
       "from": "dragon-gate-square",
       "eye": [55, 263.6, 12],
@@ -1247,7 +1365,7 @@
       "to": "gate:east",
       "target": [248, 255, -6],
       "through": ["covered-road"],
-      "mark": "rain in the East gate",
+      "mark": "the bright East gate at the end of the awnings",
       "bearing": 85,
       "compass": "east",
       "elev": -3,
@@ -1458,81 +1576,6 @@
       "dist": 28
     },
     {
-      "from": "kite-village",
-      "eye": [55, 351.6, 10],
-      "to": "spire-foot",
-      "target": [60, 465, -95],
-      "through": ["sky"],
-      "mark": "the Spire",
-      "bearing": 3,
-      "compass": "north",
-      "elev": 47,
-      "dist": 155
-    },
-    {
-      "from": "kite-village",
-      "eye": [55, 351.6, 10],
-      "to": "tea-terraces",
-      "target": [-110, 404, -190],
-      "through": ["sky"],
-      "mark": "the neon teacup",
-      "bearing": 320,
-      "compass": "north-west",
-      "elev": 11,
-      "dist": 265
-    },
-    {
-      "from": "kite-village",
-      "spot": "the slot rail",
-      "eye": [55, 331.6, -2],
-      "to": "dragon-gate-square",
-      "target": [55, 262.5, 0],
-      "through": ["kite-slot"],
-      "mark": "the square's lanterns",
-      "bearing": 180,
-      "compass": "south",
-      "elev": -88,
-      "dist": 69
-    },
-    {
-      "from": "cloud-terrace",
-      "eye": [-180, 406.6, -45],
-      "to": "spire-foot",
-      "target": [60, 470, -95],
-      "through": ["sky"],
-      "mark": "the Spire",
-      "bearing": 78,
-      "compass": "east",
-      "elev": 14,
-      "dist": 253
-    },
-    {
-      "from": "cloud-terrace",
-      "spot": "the east parapet",
-      "eye": [-127, 406.6, -98],
-      "to": "tea-terraces",
-      "target": [-60, 385, -190],
-      "through": ["sky"],
-      "mark": "the stair of roofs",
-      "bearing": 36,
-      "compass": "north-east",
-      "elev": -11,
-      "dist": 116
-    },
-    {
-      "from": "cloud-terrace",
-      "spot": "the east parapet",
-      "eye": [-127, 406.6, -30],
-      "to": "kite-village",
-      "target": [55, 360, 0],
-      "through": ["sky"],
-      "mark": "the red kites",
-      "bearing": 99,
-      "compass": "east",
-      "elev": -14,
-      "dist": 190
-    },
-    {
       "from": "through-tower-station",
       "eye": [-21, 263.6, -180],
       "to": "dragon-gate-square",
@@ -1563,7 +1606,7 @@
       "to": "west-market",
       "target": [-175, 255, -5],
       "through": ["vein-well"],
-      "mark": "market neon",
+      "mark": "blue sky over the market",
       "bearing": 270,
       "compass": "west",
       "elev": 89,
@@ -1648,12 +1691,109 @@
       "dist": 57
     },
     {
+      "from": "dragon-gate-square",
+      "eye": [55, 263.6, 12],
+      "to": "kite-village",
+      "target": [100, 352, -58],
+      "through": [],
+      "mark": "red kites over the sunny wall",
+      "bearing": 33,
+      "compass": "north-east",
+      "elev": 47,
+      "dist": 121
+    },
+    {
+      "from": "dragon-gate-square",
+      "eye": [55, 263.6, 12],
+      "to": "spire-foot",
+      "target": [55, 440, -50.5],
+      "through": [],
+      "mark": "the Spire's shaft and crown, straight up the north side",
+      "bearing": 0,
+      "compass": "north",
+      "elev": 70,
+      "dist": 187
+    },
+    {
+      "from": "dragon-gate-square",
+      "eye": [55, 263.6, 12],
+      "to": "cloud-terrace",
+      "target": [-170, 430, -60],
+      "through": [],
+      "mark": "Cloud Tower, alone in the west",
+      "bearing": 288,
+      "compass": "west",
+      "elev": 35,
+      "dist": 289
+    },
+    {
+      "from": "west-market",
+      "eye": [-170, 263.6, 66],
+      "to": "spire-foot",
+      "target": [60, 490, -95],
+      "through": [],
+      "mark": "the Spire, sunlit, in the north-east",
+      "bearing": 55,
+      "compass": "north-east",
+      "elev": 39,
+      "dist": 361
+    },
+    {
+      "from": "west-market",
+      "eye": [-170, 263.6, 66],
+      "to": "cloud-terrace",
+      "target": [-200, 430, -42],
+      "through": [],
+      "mark": "Cloud Tower's glass lift, straight up the north side",
+      "bearing": 344,
+      "compass": "north",
+      "elev": 56,
+      "dist": 201
+    },
+    {
+      "from": "through-tower-station",
+      "eye": [20, 263.6, -185],
+      "to": "spire-foot",
+      "target": [30, 435, -130],
+      "through": [],
+      "mark": "the Spire's crown",
+      "spot": "the east end of the forecourt",
+      "bearing": 170,
+      "compass": "south",
+      "elev": 72,
+      "dist": 180
+    },
+    {
+      "from": "through-tower-station",
+      "eye": [-21, 263.6, -180],
+      "to": "tea-terraces",
+      "target": [50, 404, -210],
+      "through": [],
+      "mark": "the teacup sign",
+      "bearing": 67,
+      "compass": "north-east",
+      "elev": 61,
+      "dist": 160
+    },
+    {
+      "from": "eighteen-steps",
+      "eye": [-40, 232.6, 170],
+      "to": "spire-foot",
+      "target": [60, 490, -95],
+      "through": [],
+      "mark": "the Spire over the roofs, behind you as you go down",
+      "bearing": 21,
+      "compass": "north",
+      "elev": 42,
+      "dist": 383
+    },
+    {
       "from": "hanging-wall",
       "spot": "the east scaffold",
       "eye": [185, 301.6, 140],
       "to": "spire-foot",
       "target": [60, 470, -95],
-      "through": ["carp-canyon", "sky"],
+      "through": ["carp-canyon"],
       "mark": "the Spire",
       "bearing": 332,
       "compass": "north-west",
@@ -1661,28 +1801,128 @@
       "dist": 315
     },
     {
-      "from": "tea-terraces",
-      "eye": [-50, 366.6, -190],
+      "from": "kite-village",
+      "eye": [135, 351.6, -100],
+      "to": "spire-foot",
+      "target": [60, 495, -95],
+      "through": [],
+      "mark": "the Spire, close",
+      "bearing": 266,
+      "compass": "west",
+      "elev": 62,
+      "dist": 162
+    },
+    {
+      "from": "kite-village",
+      "eye": [135, 351.6, -100],
+      "to": "tea-terraces",
+      "target": [50, 404, -210],
+      "through": [],
+      "mark": "the teacup sign",
+      "bearing": 322,
+      "compass": "north-west",
+      "elev": 21,
+      "dist": 149
+    },
+    {
+      "from": "kite-village",
+      "spot": "the south parapet",
+      "eye": [95, 351.6, -51],
+      "to": "dragon-gate-square",
+      "target": [60, 262.5, 0],
+      "through": [],
+      "mark": "home, straight down",
+      "bearing": 214,
+      "compass": "south-west",
+      "elev": -55,
+      "dist": 108
+    },
+    {
+      "from": "kite-village",
+      "eye": [135, 351.6, -100],
+      "to": "cloud-terrace",
+      "target": [-200, 420, -95],
+      "through": [],
+      "mark": "the glass dome across the gap",
+      "bearing": 269,
+      "compass": "west",
+      "elev": 12,
+      "dist": 342
+    },
+    {
+      "from": "cloud-terrace",
+      "eye": [-200, 406.6, -95],
       "to": "spire-foot",
       "target": [60, 470, -95],
-      "through": ["sky"],
-      "mark": "the Spire",
-      "bearing": 131,
+      "through": [],
+      "mark": "the Spire, with the Balance running to it",
+      "bearing": 90,
+      "compass": "east",
+      "elev": 14,
+      "dist": 268
+    },
+    {
+      "from": "cloud-terrace",
+      "spot": "the east parapet",
+      "eye": [-157, 406.6, -140],
+      "to": "tea-terraces",
+      "target": [50, 404, -210],
+      "through": [],
+      "mark": "the teacup sign",
+      "bearing": 71,
+      "compass": "east",
+      "elev": -1,
+      "dist": 219
+    },
+    {
+      "from": "cloud-terrace",
+      "spot": "the east parapet",
+      "eye": [-157, 406.6, -140],
+      "to": "kite-village",
+      "target": [130, 360, -140],
+      "through": [],
+      "mark": "tin roofs and kites, past the Spire",
+      "bearing": 90,
+      "compass": "east",
+      "elev": -9,
+      "dist": 291
+    },
+    {
+      "from": "cloud-terrace",
+      "spot": "the south parapet",
+      "eye": [-200, 406.6, -42],
+      "to": "west-market",
+      "target": [-152, 268, 62],
+      "through": [],
+      "mark": "the turning sign, far below",
+      "bearing": 155,
       "compass": "south-east",
-      "elev": 35,
-      "dist": 178
+      "elev": -50,
+      "dist": 180
     },
     {
       "from": "tea-terraces",
-      "eye": [-50, 366.6, -190],
-      "to": "kite-village",
-      "target": [55, 360, 0],
-      "through": ["sky"],
-      "mark": "the red kites",
-      "bearing": 151,
-      "compass": "south-east",
-      "elev": -2,
-      "dist": 217
+      "eye": [120, 366.6, -210],
+      "to": "spire-foot",
+      "target": [60, 470, -95],
+      "through": [],
+      "mark": "the Spire",
+      "bearing": 208,
+      "compass": "south-west",
+      "elev": 39,
+      "dist": 166
+    },
+    {
+      "from": "tea-terraces",
+      "eye": [120, 366.6, -210],
+      "to": "cloud-terrace",
+      "target": [-200, 420, -95],
+      "through": [],
+      "mark": "the glass dome, the Moon Gate bridge running to it",
+      "bearing": 250,
+      "compass": "west",
+      "elev": 9,
+      "dist": 344
     },
     {
       "from": "spire-foot",
@@ -1691,7 +1931,7 @@
       "to": "fort-ward",
       "target": [55, 5, -63],
       "through": ["throat"],
-      "mark": "the floor's lamps, seven strata down",
+      "mark": "the lamps of the Bowl, 438 m down",
       "bearing": null,
       "compass": "straight down",
       "elev": -90,
@@ -1699,20 +1939,33 @@
     },
     {
       "from": "spire-foot",
-      "eye": [55, 442.6, -100],
+      "eye": [38, 442.6, -95],
       "to": "cloud-terrace",
-      "target": [-180, 420, -45],
-      "through": ["sky"],
+      "target": [-200, 420, -95],
+      "through": [],
       "mark": "the glass dome",
-      "bearing": 257,
+      "bearing": 270,
       "compass": "west",
       "elev": -5,
-      "dist": 242
+      "dist": 239
+    },
+    {
+      "from": "spire-foot",
+      "eye": [93, 442.6, -100],
+      "to": "kite-village",
+      "target": [135, 352, -100],
+      "through": [],
+      "mark": "the tin roofs and kites below",
+      "bearing": 90,
+      "compass": "east",
+      "elev": -65,
+      "dist": 100,
+      "spot": "the east rail"
     }
   ],
   "route": [
     { "level": 1, "d": "dragon-gate-square", "by": ["covered-road"], "say": "Level 1. You walk in by the Covered Road. This square is home." },
-    { "level": 1, "d": "through-tower-station", "by": ["train-street"], "say": "Levels 1 to 2. North, under the track, to the train that runs through a house." },
+    { "level": 1, "d": "through-tower-station", "by": ["train-street"], "say": "Levels 1 to 2. North, under the viaduct, to the train that runs through a house." },
     {
       "level": 2,
       "d": "west-market",
@@ -1734,7 +1987,7 @@
       "d": "eighteen-steps",
       "by": ["kite-scaffold", "south-road"],
       "back": "dragon-gate-square",
-      "say": "Levels 3 to 4. South to the Head, then down eighteen flights. The rain stays behind."
+      "say": "Levels 3 to 4. South to the Head, then down eighteen flights, out of the sun and into the shade."
     },
     { "level": 4, "d": "taiping-ward", "by": ["water-gate"], "say": "Levels 4 to 5. Through the Water Gate into the Maze: everyone lives round Mr. Ho's pot." },
     { "level": 5, "d": "dragon-vein", "by": ["pipe-bridge"], "say": "Levels 5 to 6. Across the Pipe Bridge to the city's pipes. Every rat is climbing." },
@@ -1773,7 +2026,7 @@
       "side": true,
       "by": ["the-940", "exit-b", "trunk-ladders", "vein-well", "valet-lift"],
       "back": "west-market",
-      "say": "Level 10, a side quest. Up through the Vein and the market to one garden above the cloud: the first clear sky."
+      "say": "Level 10, a side quest. Up through the Vein and the market to one garden on Cloud Tower: the first look down on the whole city."
     },
     {
       "level": 11,
@@ -1800,7 +2053,7 @@
       "say": "Levels 16 to 17. The upper city opens. Up the scaffold you know, past Siu's Roof, into the roof village."
     },
     { "level": 17, "d": "tea-terraces", "by": ["tank-walk"], "say": "Levels 17 to 18. Over the Tank Walk and up the stair of waterfalls." },
-    { "level": 18, "d": "cloud-terrace", "by": ["moon-gate"], "say": "Levels 18 to 19. Through the Moon Gate into the gardens of the rich, above the cloud." },
+    { "level": 18, "d": "cloud-terrace", "by": ["moon-gate"], "say": "Levels 18 to 19. Through the Moon Gate and over the long sky bridge to the gardens of the rich." },
     { "level": 19, "d": "spire-foot", "by": ["the-balance"], "say": "Levels 19 to 20. Across the Balance. The Spire, then Ma and the gold pendulum at its tip." }
   ],
   "build": [
@@ -1812,5 +2065,54 @@
     { "step": 6, "what": "Ghost Station, Furnace Ward, the rest of Fort Ward", "say": "The Undercity and the first dungeon." },
     { "step": 7, "what": "Pump Cathedral, Coffin Row, Hanging Wall", "say": "The way up, home again by the Covered Road." },
     { "step": 8, "what": "Kite Village, Tea Terraces, Cloud Terrace, Spire Foot", "say": "The upper city. Its three pockets were built with steps 3 to 6." }
+  ],
+  "mass": [
+    { "id": "root", "name": "The Root", "box": { "min": [-250, 0, -250], "size": [500, 150, 500] }, "say": "The whole footprint, sealed. The Undercity is rooms cut in it." },
+    {
+      "id": "podium",
+      "name": "The Podium",
+      "box": { "min": [-250, 150, -250], "size": [500, 112, 500] },
+      "say": "Packed homes from 150 m to the open city's ground at 262 m. The shade Districts are rooms in it; the cuts let the sun in."
+    },
+    {
+      "id": "kite-tower",
+      "name": "Kite Tower",
+      "box": { "min": [74, 262, -150], "size": [126, 68, 100] },
+      "say": "Stacked homes under Kite Village. The Square's sunny north-east wall."
+    },
+    { "id": "tea-block", "name": "Tea Block", "box": { "min": [40, 262, -245], "size": [160, 66, 70] }, "say": "Under the Tea Terraces, east of the Station." },
+    {
+      "id": "spire-shaft",
+      "name": "The Spire's shaft",
+      "box": { "min": [36, 300, -82], "size": [38, 130, 32] },
+      "say": "The Throat goes on up inside it. Below 300 m it stands on four legs, so the Throat's mouth is open to the Square and the sun."
+    },
+    { "id": "spire-crown", "name": "The Spire's crown", "box": { "min": [25, 400, -125], "size": [60, 30, 75] }, "say": "The flare that carries Spire Foot." },
+    { "id": "spire", "name": "The Spire", "keep": true, "box": { "min": [52, 430, -103], "size": [16, 70, 16] }, "say": "The needle itself." },
+    {
+      "id": "cloud-tower",
+      "name": "Cloud Tower",
+      "box": { "min": [-245, 262, -150], "size": [90, 138, 110] },
+      "say": "Alone in the west, north of West Market. Cloud Terrace is its top."
+    },
+    { "id": "carp-block", "name": "Carp Block", "box": { "min": [50, 262, 75], "size": [150, 64, 85] }, "say": "The tall block the Hanging Wall's canyon is cut through." },
+    {
+      "id": "east-row-north",
+      "name": "East Row, north side",
+      "box": { "min": [105, 262, -50], "size": [145, 28, 38] },
+      "say": "The Covered Road's north wall. Behind it the city steps up: 290, 330, the Spire."
+    },
+    { "id": "east-row-south", "name": "East Row, south side", "box": { "min": [105, 262, 12], "size": [145, 20, 63] }, "say": "The Covered Road's south wall." },
+    { "id": "mid-terraces", "name": "Middle Terraces", "box": { "min": [-130, 262, -130], "size": [100, 22, 60] }, "say": "Six storeys of homes west of Train Street." },
+    { "id": "south-terraces", "name": "South Terraces", "box": { "min": [20, 262, 90], "size": [30, 18, 140] }, "say": "Homes east of the South Road." },
+    {
+      "id": "station-tower-west",
+      "name": "The through-tower, west leg",
+      "keep": true,
+      "box": { "min": [-35, 262, -172], "size": [16, 63, 22] },
+      "say": "The Station's own tower: it throws the one big shadow on its forecourt."
+    },
+    { "id": "station-tower-east", "name": "The through-tower, east leg", "keep": true, "box": { "min": [-5, 262, -172], "size": [16, 63, 22] }, "say": "" },
+    { "id": "station-tower-top", "name": "The through-tower, over the hole", "keep": true, "box": { "min": [-19, 300, -172], "size": [14, 25, 22] }, "say": "" }
   ]
 }

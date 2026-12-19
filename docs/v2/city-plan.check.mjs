@@ -5,6 +5,9 @@
 // line runs through its own two Districts and declared openings only; no hub is more than one turn from an exit;
 // every District has a way up and a way down; you can walk from anywhere to anywhere without a ride; and the
 // level order never forces ground more than two levels too high (the fall, a chase, is the one named exception).
+// And the light: it casts rays at the one fixed sun from each District's ground and over the sky from its heart,
+// and holds each to its part's target (open city 40% lit and 30% sky, heights 60% and 50%, undercity under 2%).
+//   node docs/v2/city-plan.check.mjs --light   also print the light table
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -14,6 +17,9 @@ const file = join(here, 'city-plan.json');
 const pageData = join(here, '..', 'board', 'cityplan', 'plan.js');
 const write = process.argv.includes('--write');
 const plan = JSON.parse(readFileSync(file, 'utf8'));
+// --elev=50 tries another sun height and prints the light table; it writes nothing
+const tryElev = process.argv.find((a) => a.startsWith('--elev='))?.slice(7);
+if (tryElev) plan.sun.elev = +tryElev;
 const R = plan.rules;
 const faults = [];
 const fail = (what) => faults.push(what);
@@ -55,8 +61,17 @@ function inLink(p, l, pad = 0) {
   }
   return false;
 }
-const carved = (p, ids) => ids.some((id) => O.has(id) && O.get(id).kind !== 'sky' && inBox(p, O.get(id).box));
-const anyCarved = (p) => plan.openings.some((o) => o.kind !== 'sky' && inBox(p, o.box));
+const carved = (p, ids) => ids.some((id) => O.has(id) && inBox(p, O.get(id).box));
+const anyCarved = (p) => plan.openings.some((o) => inBox(p, o.box));
+/** Is there Mass at p? Openings are air. A `keep` block is a landmark and stays solid inside a District. A District
+ *  is air, but one with light.open (built by hand) is solid inside except those boxes; `air` names Districts to
+ *  take as plain air whatever they hold. Everything else is solid only inside a mass block. */
+function solid(p, air = []) {
+  if (anyCarved(p)) return false;
+  if (plan.mass.some((m) => m.keep && inBox(p, m.box))) return true;
+  for (const d of plan.districts) if (inBox(p, d.box)) return !!d.light?.open && !air.includes(d.id) && !d.light.open.some((b) => inBox(p, b));
+  return plan.mass.some((m) => inBox(p, m.box));
+}
 const districtAt = (p, skip = []) => plan.districts.find((d) => !skip.includes(d.id) && inBox(p, d.box, -0.5));
 
 // ---- 1. boxes
@@ -71,6 +86,17 @@ for (const d of plan.districts) {
 for (const [i, a] of plan.districts.entries()) for (const b of plan.districts.slice(i + 1)) {
   const over = [0, 1, 2].map((k) => Math.min(a.box.min[k] + a.box.size[k], b.box.min[k] + b.box.size[k]) - Math.max(a.box.min[k], b.box.min[k]));
   if (over.every((v) => v > 0.01)) fail(`${a.id} and ${b.id} overlap by ${over.map((v) => round(v)).join(' x ')} m`);
+}
+for (const m of [...plan.mass, ...plan.openings]) {
+  const far = [0, 1, 2].map((i) => m.box.min[i] + m.box.size[i]);
+  if (!inBox(m.box.min, cube) || !inBox(far, cube)) fail(`${m.id}: box leaves the cube`);
+  if (m.keep && !plan.districts.some((d) => inBox(m.box.min, d.box) && inBox(far, d.box))) fail(`${m.id}: a kept block must stand inside one District`);
+}
+for (const d of plan.districts) {
+  const part = plan.parts.find((x) => x.id === d.part);
+  if (!part) fail(`${d.id}: unknown part ${d.part}`);
+  // every District in the open air stands on something
+  if (part && (part.id === 'heights') && !plan.mass.some((m) => !m.keep && Math.abs(m.box.min[1] + m.box.size[1] - d.box.min[1]) < 0.5 && inBox([d.heart[0], d.box.min[1] - 1, d.heart[2]], m.box))) fail(`${d.id}: nothing stands under its heart`);
 }
 const hubs = plan.districts.filter((d) => d.kind === 'hub');
 if (hubs.length !== R.hubs) fail(`${hubs.length} hubs, the plan says ${R.hubs}`);
@@ -126,7 +152,7 @@ for (const l of plan.links) {
   const facing = (path) => { const last = sub(path[path.length - 1], path[path.length - 2]); if (len(last) > 0.5 && Math.abs(pitch(last)) > 75 && path.length === 2) return { bearing: null, compass: last[1] > 0 ? 'up' : 'down', pitch: last[1] > 0 ? 90 : -90 }; for (let i = path.length - 1; i > 0; i--) { const v = flatEnd(path[i - 1], path[i]); if (v) return { bearing: round(bearing(v)), compass: compass(bearing(v)), pitch: round(pitch(sub(path[path.length - 1], path[path.length - 2]))) }; } const v = sub(path[n - 1], path[0]); return { bearing: null, compass: v[1] > 0 ? 'up' : v[1] < 0 ? 'down' : 'through', pitch: v[1] > 0 ? 90 : v[1] < 0 ? -90 : 0 }; };
   const want = {
     len: round([...Array(n - 1)].reduce((s, _, i) => s + len(sub(pts[i + 1], pts[i])), 0)),
-    secs: l.secs ?? round(seconds(l, false)), secsBack: l.ways === 'down' ? null : l.secsBack ?? round(seconds(l, true)),
+    secs: l.time?.[0] ?? round(seconds(l, false)), secsBack: l.ways === 'down' ? null : l.time?.[1] ?? round(seconds(l, true)),
     arrive: l.face ? { ...facing(pts), ...l.face } : facing(pts), arriveBack: l.ways === 'down' ? null : l.faceBack ? { ...facing([...pts].reverse()), ...l.faceBack } : facing([...pts].reverse()),
   };
   if (want.secs * 9.6 < want.len * 0.95 && l.kind !== 'ride' && l.kind !== 'drop' && l.kind !== 'chute' && l.kind !== 'lift') fail(`${l.id}: ${want.secs} s is faster than a sprint over ${want.len} m`);
@@ -149,12 +175,12 @@ for (const s of plan.sights) {
   for (const id of s.through) if (!O.has(id) && !L.has(id)) fail(`${name}: nothing called ${id} to look through`);
   const throughLinks = s.through.filter((id) => L.has(id)).map((id) => L.get(id));
   for (const p of walk([s.eye, s.target])) {
-    const open = inBox(p, from.box, 0.5) || atTarget(p);
-    const cut = carved(p, s.through), sky = s.through.some((id) => O.get(id)?.kind === 'sky' && inBox(p, O.get(id).box));
-    const along = throughLinks.some((l) => inLink(p, l, 0.5));
-    if (!(open || cut || sky || along)) { fail(`${name}: blocked by solid Mass at ${p.map((v) => round(v))}`); break; }
+    if (throughLinks.some((l) => inLink(p, l, 0.5)) || (toLink && atTarget(p)) || (toGate && atTarget(p))) continue;
+    if (plan.mass.some((m) => m.keep && inBox(p, m.box) && inBox(s.target, m.box, 1))) break; // the landmark you are looking at
+    if (solid(p, [s.from, to?.id])) { fail(`${name}: blocked by solid Mass at ${p.map((v) => round(v))}`); break; }
     const body = districtAt(p, [s.from, to?.id]);
-    if (body && !open && !cut && !along) { fail(`${name}: passes through the body of ${body.id} at ${p.map((v) => round(v))}`); break; }
+    // you may look across the open air over a District in the sun, never through a room in the shade or the dark
+    if (body && !carved(p, s.through) && ['shade', 'under'].includes(body.part)) { fail(`${name}: passes through the body of ${body.id} at ${p.map((v) => round(v))}`); break; }
   }
   const v = sub(s.target, s.eye);
   const flat = Math.hypot(v[0], v[2]);
@@ -230,6 +256,48 @@ for (const [i, stop] of plan.route.entries()) {
 for (const d of plan.districts) if (!visited.has(d.id)) fail(`${d.id} is not on the route`);
 if (plan.route.filter((s) => s.chase).length > 1) fail('only the fall may break the two-levels rule');
 
+// ---- 7. the light: one fixed sun, and how much sky
+const rad = Math.PI / 180, sunDir = [Math.sin(plan.sun.bearing * rad) * Math.cos(plan.sun.elev * rad), Math.sin(plan.sun.elev * rad), -Math.cos(plan.sun.bearing * rad) * Math.cos(plan.sun.elev * rad)];
+/** does a ray from p get out of the city? (2 m steps; the first step clears the ground it starts on) */
+function clear(p, dir) {
+  for (let t = 1.2; ; t += 2) {
+    const q = [p[0] + dir[0] * t, p[1] + dir[1] * t, p[2] + dir[2] * t];
+    if (!inBox(q, cube)) return true;
+    if (solid(q)) return false;
+  }
+}
+const table = [];
+for (const d of plan.districts) {
+  const part = plan.parts.find((x) => x.id === d.part);
+  if (!part) continue;
+  const grounds = d.light?.ground ?? [{ y: d.heart[1], x: [d.box.min[0], d.box.min[0] + d.box.size[0]], z: [d.box.min[2], d.box.min[2] + d.box.size[2]] }];
+  let lit = 0, all = 0;
+  for (const g of grounds) for (let x = g.x[0] + plan.light.grid / 2; x < g.x[1]; x += plan.light.grid) for (let z = g.z[0] + plan.light.grid / 2; z < g.z[1]; z += plan.light.grid) {
+    const at = [x, g.y + 0.2, z];
+    // (a hole in the ground is not ground, and nor is the foot of a landmark)
+    if (anyCarved([x, g.y - 0.5, z]) || solid(at)) continue;
+    all++; if (clear(at, sunDir)) lit++;
+  }
+  let sky = 0;
+  const eye = [d.heart[0], d.heart[1] + R.eye, d.heart[2]], n = plan.light.rays;
+  for (let i = 0; i < n; i++) {
+    const up = (i + 0.5) / n, flat = Math.sqrt(1 - up * up), turn = i * 2.399963229728653;
+    if (clear(eye, [Math.cos(turn) * flat, up, Math.sin(turn) * flat])) sky++;
+  }
+  const want = { lit: all ? round(100 * lit / all) : 0, sky: round(100 * sky / n, 10) };
+  table.push([d.name, d.part, d.heart[1], want.lit, want.sky]);
+  if (part.minLit !== undefined && want.lit < part.minLit) fail(`${d.id}: ${want.lit}% of its ground is in the sun, ${part.name} needs ${part.minLit}%`);
+  if (part.minSky !== undefined && want.sky < part.minSky) fail(`${d.id}: ${want.sky}% of the view above the horizon is sky, ${part.name} needs ${part.minSky}%`);
+  if (part.maxLit !== undefined && want.lit >= part.maxLit) fail(`${d.id}: ${want.lit}% of its ground is in the sun, ${part.name} must stay under ${part.maxLit}%`);
+  if (part.maxSky !== undefined && want.sky >= part.maxSky) fail(`${d.id}: ${want.sky}% sky, ${part.name} must stay under ${part.maxSky}%`);
+  if (d.light?.minLit !== undefined && want.lit < d.light.minLit) fail(`${d.id}: ${want.lit}% of its ground is in the sun, it needs ${d.light.minLit}%`);
+  for (const [k, v] of Object.entries(want)) { if (write && !tryElev) d[k] = v; else if (d[k] !== v && !tryElev) fail(`${d.id}.${k} is stale: run with --write`); }
+}
+if (process.argv.includes('--light') || tryElev) {
+  console.log(`Sun in the ${compass(plan.sun.bearing)}, ${plan.sun.elev} degrees up.\n${'District'.padEnd(24)}${'part'.padEnd(9)}${'height'.padStart(6)}${'lit %'.padStart(7)}${'sky %'.padStart(7)}`);
+  for (const [name, part, y, lit, sky] of table.sort((a, b) => b[2] - a[2])) console.log(`${name.padEnd(24)}${part.padEnd(9)}${String(y).padStart(6)}${String(lit).padStart(7)}${String(sky).padStart(7)}`);
+}
+
 // ---- write, report
 // written as a person would: anything that fits on one line stays on one line
 const show = (v, pad = '') => {
@@ -241,10 +309,10 @@ const show = (v, pad = '') => {
 };
 const text = show(plan) + '\n';
 const page = `// Made by docs/v2/city-plan.check.mjs --write from docs/v2/city-plan.json. Do not edit.\nwindow.CITY_PLAN = ${JSON.stringify(plan)};\n`;
-if (write) { writeFileSync(file, text); if (existsSync(dirname(pageData))) writeFileSync(pageData, page); }
+if (write && !tryElev) { writeFileSync(file, text); if (existsSync(dirname(pageData))) writeFileSync(pageData, page); }
 else if (existsSync(pageData) && readFileSync(pageData, 'utf8') !== page) fail('docs/board/cityplan/plan.js is stale: run with --write');
 
 const sets = plan.districts.length - hubs.length;
-console.log(`${plan.districts.length} Districts (${hubs.length} hubs, ${sets} set pieces), ${plan.links.length} links, ${plan.openings.length} openings, ${plan.sights.length} sight lines, ${plan.route.length} route stops.`);
+console.log(`${plan.districts.length} Districts (${hubs.length} hubs, ${sets} set pieces), ${plan.links.length} links, ${plan.mass.length} mass blocks, ${plan.openings.length} openings, ${plan.sights.length} sight lines, ${plan.route.length} route stops.`);
 if (faults.length) { console.log(`\n${faults.length} fault(s):`); for (const f of faults) console.log(' -', f); process.exit(1); }
 console.log(write ? 'All checks pass. Computed fields written.' : 'All checks pass.');
