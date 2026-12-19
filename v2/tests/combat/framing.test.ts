@@ -7,11 +7,11 @@ import { angDiff } from '../../src/core/rng';
 import { ring } from './ring';
 
 const ASPECT = 402 / 874, DT = 1 / 30;
-const setup = async () => {
+const setup = async (aspect = ASPECT) => {
   const r = await ring({ level: 1 }), [f] = r.face(['cleaver_boy'], 3);
   f.begin = () => {};
   const cam = new SpringCamera(r.fight.phys), framing = new Framing(cam, r.fight);
-  const step = () => { r.tick(); r.tick(); framing.update(DT, r.hero.pos, ASPECT); cam.update(DT, r.hero.pos, ASPECT); };
+  const step = () => { r.tick(); r.tick(); framing.update(DT, r.hero.pos, aspect); cam.update(DT, r.hero.pos, aspect); };
   return { r, f, cam, step };
 };
 
@@ -22,10 +22,11 @@ it('while the player turns it, it goes where they turn it and nowhere else', asy
   for (let i = 0; i < 90; i++) { cam.turn(0.004, 0); yaw -= 0.004; step(); expect(cam.yaw).toBeCloseTo(yaw, 9); }
   for (let i = 0; i < Math.floor(FRAME.handsOff / DT) - 1; i++) { step(); expect(cam.yaw).toBeCloseTo(yaw, 9); }
 });
-it('left alone it comes round to the foe, never faster than its limit, and then stands still', async () => {
-  const { r, f, cam, step } = await setup();
+// (an upright phone sees half as far to the side, so there it may turn faster: each is held to its own limit)
+it.each([['upright', 402 / 874, FRAME.turnFar * FRAME.tallFar], ['wide', 874 / 402, FRAME.turnFar]] as const)('left alone it comes round to the foe, never faster than its limit, and then stands still (%s)', async (_, aspect, limit) => {
+  const { r, f, cam, step } = await setup(aspect);
   cam.yaw = 2.6;
-  for (let i = 0; i < 120; i++) { const was = cam.yaw; step(); expect(Math.abs(cam.yaw - was)).toBeLessThanOrEqual(FRAME.turnFar * DT + 1e-9); }
+  for (let i = 0; i < 120; i++) { const was = cam.yaw; step(); expect(Math.abs(cam.yaw - was)).toBeLessThanOrEqual(limit * DT + 1e-9); }
   const off = Math.abs(angDiff(cam.yaw, Math.atan2(r.hero.pos.x - f.pos.x, r.hero.pos.z - f.pos.z)));
   expect(off).toBeLessThan(0.6);
   f.tick = () => {}; // both stand: so does the camera
