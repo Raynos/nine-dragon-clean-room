@@ -5,7 +5,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from
 import { join } from 'node:path';
 
 const [from, to] = process.argv.slice(2);
-const lead = 'You were right: the city was a maze, because rules built it and nobody designed it. So it gets designed first, place by place, from pictures. Nothing more is built until the shape is right.';
+const lead = 'You were right, and we measured it. In today\u2019s city you see 25 metres ahead on average, and getting to the next District takes four or five turns. So the city is being designed first, place by place, from pictures. No more streets get built until its shape is right.';
 const boards = [
   {
     id: 'shape', title: 'What shape is the whole city?',
