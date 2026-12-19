@@ -28,6 +28,7 @@ export class Framing {
   /** somebody else has the camera: a talk, a ride */
   busy = false;
   private over = 0;
+  private boom: number = FRAME.boom;
   private upFor = 0;
   private side = 0;
   private turning = false;
@@ -52,7 +53,12 @@ export class Framing {
     shot.rise = FRAME.rise * this.on + this.over;
     // (up there with the arm still short, as when the bow is put away, it would look straight down on a hat)
     shot.haste = this.over > 0.3 ? FRAME.haste : 1;
-    const long = 1 + (FRAME.boom - 1) * this.on;
+    shot.side = aspect < 1 ? FRAME.sideTall * this.on : 0;
+    // (an upright phone is close in while they are, and steps back for whoever runs at them from further off)
+    const h = fight.hero.pos, off = Math.max(0, ...[foe, this.also, ...(foe ? fight.director.tells.filter((t) => !t.done && t.foe.alive).map((t) => t.foe) : [])].map((f) => (f ? Math.hypot(f.pos.x - h.x, f.pos.z - h.z) : 0)));
+    const [a, b] = FRAME.closeTall, want = aspect < 1 ? FRAME.boomTall + (FRAME.boom - FRAME.boomTall) * clamp((off - a) / (b - a), 0, 1) : FRAME.boom;
+    this.boom = damp(this.boom, want, want > this.boom ? 5 : 1.6, dt);
+    const long = 1 + (this.boom - 1) * this.on;
     shot.boom = long + (foe ? (FRAME.overBoom - long) * clamp(this.over / FRAME.over[0], 0, 1) : 0);
     // (the look down comes with the climb, or it looks at the sky on the way)
     shot.tilt = damp(shot.tilt, foe ? Math.max(this.wantTilt, this.floor(this.over) - cam.pitch) : this.restTilt, this.over > 0.3 ? FRAME.up : FRAME.ease, dt);
@@ -107,7 +113,7 @@ export class Framing {
     let best = -Infinity, yaw = cam.yaw, tilt = this.wantTilt, side = 0, over = 0, longest = 0;
     const now = cam.shot.boom;
     const look = (y: number, s: number, up = 0) => {
-      cam.shot.boom = up ? FRAME.overBoom : FRAME.boom;
+      cam.shot.boom = up ? FRAME.overBoom : this.boom;
       for (const t of up ? FRAME.overTilt : FRAME.tilt) {
         const pitch = clamp(Math.max(cam.pitch + t, this.floor(up)), -1.35, 1.3), arm = cam.probe(feet, aspect, y, pitch, this.eye, FRAME.rise + up), whole = cam.boom(aspect);
         if (!up) longest = Math.max(longest, arm * whole);

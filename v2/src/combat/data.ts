@@ -89,6 +89,12 @@ export const FRAME = {
   settle: 0.35,
   /** the boom let out by this factor, and the look point raised */
   boom: 1.12,
+  /** ... on an upright phone drawn in instead: there the hero is to stand about a third of the picture high */
+  boomTall: 0.72,
+  /** ... while whoever matters is this near (m); from there out to the second it steps back to `boom` */
+  closeTall: [2.4, 4.5],
+  /** and to the left of its middle, so that whoever he fights shows past his shoulder (m) */
+  sideTall: 0.7,
   rise: 0.2,
   /** ways it may stand: off the line to the foe, to either side; and tilts down from where the player points it */
   off: [0, 0.18, 0.34, 0.52],
