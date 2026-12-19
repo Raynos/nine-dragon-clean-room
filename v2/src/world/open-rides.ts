@@ -24,7 +24,7 @@ export function openRides(built: readonly { id: string; name: string }[]): RideS
   const stops = Object.entries(STOPS).flatMap(([id, s]) => built.filter((p) => p.id === id).map((p) => ({ id: p.name, ...s, leg: leg(s.at) }))).sort((a, b) => a.leg - b.leg);
   if (stops.length < 2) return [];
   return [{
-    id: LINE_ID, kind: 'rail', loop: false, radius: BEND, car: TRAM, cars: CARS, pitch: PITCH, skin: 'train',
+    id: LINE_ID, kind: 'rail', loop: false, radius: BEND, car: TRAM, cars: CARS, pitch: PITCH, skin: 'train', view: 1, // (the city's side, the whole way: the other is the Bay)
     corners: LINE.slice(0, stops[stops.length - 1].leg + 2).map(([x, y, z]) => ({ x, y, z })),
     stops: stops.map(({ id, at, out, leg: i }) => {
       // door 0 is on the car's left as it goes, 1 on its right (course/cars.ts)

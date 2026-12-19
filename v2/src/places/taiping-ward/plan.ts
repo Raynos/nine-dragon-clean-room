@@ -31,8 +31,8 @@ export const CHALK = { x: [-118, -108], stair: [56, 42], end: 18 } as const;
 export const SHAFT = { x: [-107, -86], z: [42, 56], foot: 168 } as const;
 /** the tea stall's corner, by the rail over the canyon */
 export const TEA = { x: [-108, -94], z: [18, 30] } as const satisfies Record<string, Span>;
-/** The join with Dragon Vein: a bridge of 3 m beside three red pipes, shut until the Vein is built */
-export const VEIN_JOIN = { at: [-114, LOW, 17] as P3, wide: 3, dial: [-125, 205, -30] as P3 } as const;
+/** The join with Dragon Vein: a bridge 6 m wide beside three red pipes, shut until the Vein is built */
+export const VEIN_JOIN = { at: [-113, LOW, 17] as P3, wide: 5, dial: [-125, 205, -30] as P3 } as const;
 /** Mr. Ho's stall: the counter, and the awning you see from everywhere */
 export const HO = { x: -74, z: 66, counter: [-79, -69], awning: { x: [-83, -65], z: [60, 70.5], y: 198.6 } } as const;
 /** a giant tooth on a bracket, over a hundred signs */

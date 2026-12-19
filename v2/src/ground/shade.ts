@@ -9,7 +9,7 @@ export interface Shade { places: Record<string, Gathered>; far: DayCells }
 export function shadeOf(city: HandCity): Shade {
   const parts = city.places.flatMap((p) => city.builds.get(p.id)!.parts), places: Record<string, Gathered> = {};
   // (of everything that is built, so that one District stands in the next one's light)
-  for (const { id, box } of city.places) places[id] = gather(parts, undefined, [0, 1, 2].map((k) => [box.min[k] - 6, box.max[k] + 6] as const));
+  for (const { id, box, under } of city.places) places[id] = gather(parts, undefined, [0, 1, 2].map((k) => [box.min[k] - 6, box.max[k] + 6] as const), under);
   return { places, far: dayCells(city.places.map((p) => p.id)) };
 }
 

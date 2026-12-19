@@ -11,7 +11,7 @@ import type { FightControls } from '../combat/fighter';
 import type { Vec } from '../core/hook';
 import type { Place } from '../core/place';
 import { Rescue } from '../core/rescue';
-import type { Rides } from '../core/rides';
+import type { Ride, Rides } from '../core/rides';
 import { cellOf } from '../core/space';
 import { CityNav } from '../foes/city-nav';
 import { angDiff } from '../core/rng';
@@ -232,18 +232,24 @@ export class Game {
   /** seconds until the train the hero waits for is in, when they wait for one */
   trainIn: number | null = null;
   /** who comes to a platform for a quest's train sees it come, and does not wait out a whole round */
+  private ridden: Ride | null = null;
   private meetTrain(): void {
     const g = this.log.tracked()?.step.goal, to = g?.do === 'ride' && !this.riding ? this.target() : null;
     this.trainIn = null;
     // aboard, the driver does not wait for anybody else
     if (g?.do === 'ride' && this.rides.carrying?.spec.id === g.line && this.atStop) this.rides.carrying.dwell({ most: 2.5 });
+    // where they get off, for the camera: it holds until they are out, though the step is done as the doors open
+    if (g?.do === 'ride') {
+      const r = this.rides.get(g.line), there = handCity()?.places.find((p) => g.to.startsWith(`${p.id}:`))?.name, i = r.spec.stops.findIndex((s) => s.id === there);
+      r.off = i < 0 ? null : i; this.ridden = r;
+    } else if (this.ridden && !this.riding) { this.ridden.off = null; this.ridden = null; }
     if (g?.do !== 'ride' || !to) return;
     const r = this.rides.get(g.line), name = this.stationFor(g).name, i = r.spec.stops.findIndex((s) => s.id === name);
     if (i < 0) return;
     // ... and for who is on the way to it, he does
     if (r.at === i && to.left < 120) r.dwell({ least: 3 });
     if (to.left > 45) return;
-    for (let before = 220; r.eta(i) > 18 && before < 420; before += 50) if (r.bring(i, before, this.hero.pos)) break;
+    for (let before = 115; r.eta(i) > 14 && before < 420; before += 30) if (r.bring(i, before, this.hero.pos)) break;
     if (to.left < 14) this.trainIn = r.eta(i);
   }
   /** the nearest platform of a ride's line */
@@ -291,6 +297,8 @@ export class Game {
     const r = this.rides.carrying, i = r ? r.at ?? r.to : null;
     return r && i !== null ? r.spec.stops[i].id : null;
   }
+  /** they got in going the other way */
+  get astray(): boolean { return !!this.rides.carrying?.astray; }
   /** ... that stands at a stop with its doors open */
   get atStop(): boolean { const r = this.rides.carrying; return !!r && r.at !== null && r.doorOpen.some((c) => c.some(Boolean)); }
   /** a few seconds after the last blow, and never while somebody is after the hero */
@@ -421,14 +429,18 @@ export class Game {
   }
 
   // ---------------------------------------------------------------- what happened
-  private prepare(step: Step): void { if (step.goal.do === 'fight') this.dens.need(step.goal.den); }
+  private prepare(step: Step): void {
+    if (step.goal.do === 'go' && step.goal.race) this.dens.race(step.goal.at, step.goal.race);
+    if (step.goal.do === 'fight') this.dens.need(step.goal.den);
+  }
   private quested(e: QuestEvent): void {
     this.emit(e);
     if (e.type === 'step') { this.prepare(e.step); this.queue.push(...(e.step.start ?? [])); }
     if (e.type === 'step_done') {
       this.win(e.step.coins ?? 0); this.gain(e.step.xp ?? 0);
       this.queue.push(...(e.step.end ?? []));
-      if (e.brisk) { this.win(15); this.say('First down the stairs'); }
+      const g = e.step.goal, won = g.do === 'go' && !!g.race && !this.fight.dens.of(g.at).some((f) => f.first);
+      if (e.brisk || won) { this.win(15); this.say('First down the stairs'); }
     }
     if (e.type === 'quest_done') { this.win(e.quest.coins); this.gain(e.quest.xp); }
     if (e.type === 'scene') this.scene(e.id, e.quest, e.step);

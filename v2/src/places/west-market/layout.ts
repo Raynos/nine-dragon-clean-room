@@ -11,7 +11,7 @@
 import { Build, type Face, type P3, type Shade, type Span } from '../build';
 import { EDGE, LINE, STOPS } from '../line';
 import type { PlaceDef } from '../types';
-import { ARCADE, ARCADE_LONG, BAYS, BOOTHS, BOX, CARTS, COOKS, down, F, GROVES, HEART, LIFE, perches, POND, RAMP, rampAt, ROUNDS, SHED, SHOPS, SIGN, SOUTH, spots, STALLS, STEPS, T, TABLES, TAILORS, TERRACE, VEIN_GATE, WELL, YARD, YEE } from './plan';
+import { ARCADE, ARCADE_LONG, BAYS, BOOTHS, BOX, CARTS, COOKS, down, F, GROVES, HEART, LIFE, perches, POND, RAMP, rampAt, ROUNDS, SHED, SHOPS, SIGN, SOUTH, spots, STALLS, STEPS, T, TABLES, TAILORS, TERRACE, VEIN_GATE, VEIN_STAIR, WELL, YARD, YEE } from './plan';
 
 const X = (at: number, out: 1 | -1): Face => ({ along: 'x', at, out }), Z = (at: number, out: 1 | -1): Face => ({ along: 'z', at, out });
 const { x: [X0, X1], z: [Z0, Z1] } = BOX, TRACK = STOPS['west-market'].at[0];
@@ -104,7 +104,9 @@ function gate(b: Build): void {
 
 // ---------------------------------------------------------------- the floor: one level, whole but for the well
 function floor(b: Build): void {
-  b.plate('floor', [X0 - 1, X1 + 0.6], F, [Z0, Z1 + 1], 1.6, [[WELL.x, WELL.z]]); b.box('slab', [-240, X1 + 0.6], [F - 1.6, F - 0.05], [Z1 + 1, 95], { soft: true }); b.box('slab', [X1 + 0.6, -139], [F - 1.6, F - 0.05], [Z0, 95], { soft: true }); b.box('slab', [-240, X0 - 1], [F - 1.6, F - 0.05], [Z0, Z1 + 1], { soft: true });
+  b.plate('floor', [X0 - 1, X1 + 0.6], F, [Z0, Z1 + 1], 1.6, [[WELL.x, WELL.z], [VEIN_STAIR.x, VEIN_STAIR.z]]);
+  b.mark({ kind: 'closed', at: [-187.6, F, 34.6], yaw: 0, size: [4.8, 0.1, 10.2], id: 'dragon-vein' }, () => b.plate('floor', VEIN_STAIR.x, F, VEIN_STAIR.z, 1.6));
+  b.box('slab', [-240, X1 + 0.6], [F - 1.6, F - 0.05], [Z1 + 1, 95], { soft: true }); b.box('slab', [X1 + 0.6, -139], [F - 1.6, F - 0.05], [Z0, 95], { soft: true }); b.box('slab', [-240, X0 - 1], [F - 1.6, F - 0.05], [Z0, Z1 + 1], { soft: true });
   for (let x = X0 + 8; x < X1; x += 12) b.box('slab', [x - 0.06, x + 0.06], [F, F + 0.032], [10, Z1], { soft: true });
   // a car park's painted lines along the street, and arrows round the ramp
   for (const [p, q] of [[[-147, 57.2], [-168, 62]], [[-147, 64.8], [-168, 71]]] as const) b.beam('ochre', [p[0], F + 0.02, p[1]], [q[0], F + 0.02, q[1]], 0.16, 0.03, { soft: true });
@@ -201,8 +203,10 @@ function line(b: Build, train: boolean): void {
 function well(b: Build): void {
   const { x: [x0, x1], z: [z0, z1] } = WELL, rows = ['wBwPwB', 'PwXwCw', 'BwPwSw', 'wCwBwP'];
   b.homes(X(z1, -1), [x0, x1], 246, rows.map((r) => r + r), { back: 1, to: F - 1.6, seed: 611, tint: 'red' }); b.homes(Z(x0, 1), [z0, z1], 246, rows, { back: 1, to: F - 1.6, seed: 612, tint: 'red' });
-  b.rail([x0, F, z1 + 0.1], [x1, F, z1 + 0.1], { shade: 'red' }); for (const [p, q] of [[[x0, z1], [x1, z1]], [[x0, z0], [x0, z1]], [[x1, z0], [x1, z1]]] as const) fence(b, [p[0], F, p[1]], [q[0], F, q[1]], 40);
-  for (const x of [-184, -175, -166]) b.drum('red', x, [184, F - 3], z0 + 6, 1.4, { soft: true }); b.marks.push({ kind: 'steam', at: [-175, F - 10, -5], yaw: 0, id: 'well-steam' });
+  b.rail([x0, F, z1 + 0.1], [x1, F, z1 + 0.1], { shade: 'red' }); for (const [p, q] of [[[x0, z0], [x0, z1]], [[x1, z0], [x1, z1]], [[x0, z0], [x1, z0]]] as const) fence(b, [p[0], F, p[1]], [q[0], F, q[1]], 40);
+  // (nobody goes in by the rail until Dragon Vein is there; then its steam puts you down here)
+  b.mark({ kind: 'closed', at: [(x0 + x1) / 2, F, z1], yaw: Math.PI, size: [x1 - x0, 1, 0.3], id: 'dragon-vein' }, () => fence(b, [x0, F, z1], [x1, F, z1], 40));
+  b.mark({ kind: 'closed', at: [-175, 184, z0 + 6], yaw: 0, size: [20, 70, 3], id: 'dragon-vein' }, () => { for (const x of [-184, -175, -166]) b.drum('red', x, [184, F - 3], z0 + 6, 1.4, { soft: true }); }); b.marks.push({ kind: 'steam', at: [-175, F - 10, -5], yaw: 0, id: 'well-steam' });
 }
 function north(b: Build): void {
   // the tailors' houses, and cloth from their roofs to the ramp

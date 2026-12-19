@@ -22,7 +22,11 @@ const SKY = [0.6, 0.78, 1.04], BOUNCE = [1.2, 1.08, 0.9], DIM = [0.13, 0.14, 0.1
 /** the light as plain numbers: what the site's build works out and ships (ground/shade.ts) */
 export interface Gathered { a: Uint16Array; b: Uint8Array; n: readonly [number, number, number]; min: readonly [number, number, number]; lamps: number; ms: number }
 /** `within`: gather only there (a small place in a large one); what lies outside takes the light of the nearest edge */
-export function gather(parts: readonly Part[], dim: (p: Part) => number = () => 1, within?: readonly Span[]): Gathered {
+/** `under`: a place in the dark: how much of the daylight that has no way in is left there, and how many times a lamp by day its lamps are,
+ *  and how much brighter than elsewhere the sky looks from in there (under `top`) */
+export interface Under { day: number; lamps: number; sky: number; top: number }
+export function gather(parts: readonly Part[], dim: (p: Part) => number = () => 1, within?: readonly Span[], under: Under = { day: 1, lamps: 1, sky: 1, top: 0 }): Gathered {
+  const deep = DIM.map((v) => v * under.day), [sky, bounce] = [SKY, BOUNCE].map((c) => c.map((v) => v * under.sky));
   const t0 = performance.now(), min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
   for (const p of parts) if (!p.rot && !p.ghost) [[p.x, p.hx], [p.y, p.hy], [p.z, p.hz]].forEach(([v, h], k) => { min[k] = Math.min(min[k], v - h); max[k] = Math.max(max[k], v + h + (k === 1 ? 6 : 0)); });
   within?.forEach(([a, b], k) => { min[k] = Math.max(min[k], a); max[k] = Math.min(max[k], b); });
@@ -40,7 +44,7 @@ export function gather(parts: readonly Part[], dim: (p: Part) => number = () => 
   for (const p of parts) {
     const g = p.ghost ? undefined : GLOW[p.shade];
     if (!g) continue;
-    const area = 4 * Math.max(p.hx * p.hy, p.hy * p.hz, p.hx * p.hz), d = dim(p), pow = g[3] * Math.min(3, BULB.has(p.shade) ? 1 : 0.35 + area / 4) * d * (p.shade === 'gold' ? 1 : LAMP), reach = g[4];
+    const area = 4 * Math.max(p.hx * p.hy, p.hy * p.hz, p.hx * p.hz), d = dim(p) * under.lamps, pow = g[3] * Math.min(3, BULB.has(p.shade) ? 1 : 0.35 + area / 4) * d * (p.shade === 'gold' ? 1 : LAMP), reach = g[4];
     if (pow <= 0) continue;
     lamps++;
     const c = [p.x, p.y, p.z], lo = c.map((v, k) => Math.max(0, Math.floor((v - reach - min[k]) / CELL))), hi = c.map((v, k) => Math.min(n[k] - 1, Math.floor((v + reach - min[k]) / CELL)));
@@ -65,13 +69,13 @@ export function gather(parts: readonly Part[], dim: (p: Part) => number = () => 
   const rays = Array.from({ length: RAYS }, (_, i) => { const y = 1 - (2 * (i + 0.5)) / RAYS, r = Math.sqrt(1 - y * y), a = i * 2.39996; return [Math.cos(a) * r, y, Math.sin(a) * r]; }), G = 3 / RAYS;
   for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
     if (solid[sa(i * 2, j * 2, k * 2)] && solid[sa(i * 2 + 1, j * 2 + 1, k * 2 + 1)]) continue;
-    const o = at(i, j, k) * 3;
+    const o = at(i, j, k) * 3, eyes = min[1] + j * CELL < under.top, SKY_ = eyes ? sky : SKY, BOUNCE_ = eyes ? bounce : BOUNCE;
     for (const [dx, dy, dz] of rays) {
-      let x = i * 2 + 1, y = j * 2 + 1, z = k * 2 + 1, c = DIM;
+      let x = i * 2 + 1, y = j * 2 + 1, z = k * 2 + 1, c = deep;
       for (let t = 0; t < FAR; t++) {
         const px = x, py = y, pz = z; x += dx; y += dy; z += dz;
-        if (x < 0 || z < 0 || x >= SX || z >= SZ || y >= SY) { c = SKY; break; } if (y < 0) break;
-        if (solid[sa(x | 0, y | 0, z | 0)]) { if (t > 0 && seesSun(px | 0, py | 0, pz | 0)) c = BOUNCE; break; }
+        if (x < 0 || z < 0 || x >= SX || z >= SZ || y >= SY) { c = SKY_; break; } if (y < 0) break;
+        if (solid[sa(x | 0, y | 0, z | 0)]) { if (t > 0 && seesSun(px | 0, py | 0, pz | 0)) c = BOUNCE_; break; }
       }
       for (let q = 0; q < 3; q++) sum[o + q] += c[q] * G;
       const e = ((c[0] + c[1] + c[2]) / 3) * G; dir[o] += dx * e; dir[o + 1] += dy * e; dir[o + 2] += dz * e;
@@ -98,4 +102,4 @@ export function nightOf(g: Gathered): Night {
   const tex = (data: Uint16Array | Uint8Array, type: THREE.TextureDataType): THREE.Data3DTexture => { const t = new THREE.Data3DTexture(data as any, nx, ny, nz); t.format = THREE.RGBAFormat; t.type = type; t.minFilter = t.magFilter = THREE.LinearFilter; t.unpackAlignment = 4; t.needsUpdate = true; return t; };
   return { light: tex(g.a, THREE.HalfFloatType), way: tex(g.b, THREE.UnsignedByteType), min: new THREE.Vector3(...g.min), size: new THREE.Vector3(nx * CELL, ny * CELL, nz * CELL), ms: g.ms, lamps: g.lamps };
 }
-export const daylight = (parts: readonly Part[], dim?: (p: Part) => number, within?: readonly Span[]): Night => nightOf(gather(parts, dim, within));
+export const daylight = (parts: readonly Part[], dim?: (p: Part) => number, within?: readonly Span[], under?: Under): Night => nightOf(gather(parts, dim, within, under));

@@ -40,6 +40,7 @@ export const PLACES = {
   'eighteen-steps:station': 'monorail/eighteen-steps',
   'eighteen-steps:stair-high': 'eighteen-steps/steps-up@0.22', // on the great stair, above its middle: Old Yeung counts here
   'eighteen-steps:stair-high-2': 'eighteen-steps/steps-up@0.25', // a few steps from him: Siu Ling
+  'eighteen-steps:barber': 'eighteen-steps/steps-up@0.4', // out of sight beside the first landing down: the Visors come from here
   'eighteen-steps:stair-top': 'eighteen-steps/steps-up@0.72', // the head of the stair
   'eighteen-steps:heart': 'eighteen-steps/mid-landing', // the long landing in the middle of the great stair, a race down from the two of them
   'eighteen-steps:back-stair': 'eighteen-steps/back-steps@0.6', // the other way up

@@ -140,6 +140,17 @@ export class Foe {
     this.cancel('fight');
     this.gaping = { at, left: secs };
   }
+  /** runs to its place before the hero gets there, and minds nothing else until it is struck, or they are all called to the fight */
+  race: { to: Vec; lead: number } | null = null;
+  /** it won that */
+  first = false;
+  private tickRace(r: { to: Vec; lead: number }): void {
+    if (!this.grounded) return;
+    const h = this.fight.hero.pos, left = flat(this.pos, r.to), R = FOES.race, ahead = flat(h, r.to) - left, v = this.fight.hero.vel;
+    if (left < 0.8 && Math.abs(this.pos.y - r.to.y) < 1.5) { this.race = null; this.way = null; this.first = true; return; }
+    const most = ahead < R.close ? R.dash : R.most;
+    if (!this.follow(r.to, Math.min(most, Math.max(R.least, Math.hypot(v.x, v.z) + (r.lead - ahead) * 1.2)))) this.race = null;
+  }
   /** looks up there, its guard down: the first blow tells */
   gaping: { at: Vec; left: number } | null = null;
   /** off to there, out of it */
@@ -171,7 +182,7 @@ export class Foe {
 
   wake(): void {
     if (this.awake || !this.open || this.rest > 0) return;
-    this.sparWith(null);
+    this.sparWith(null); this.race = null; this.way = null;
     this.awake = true;
     this.lost = this.noWay = this.leashT = 0;
     if (this.st === 'idle') this.enter('fight');
@@ -194,7 +205,7 @@ export class Foe {
     if (this.spar && !this.awake && this.st !== 'dead') { this.tickSpar(this.spar); return this.move(); }
     switch (this.st) {
       case 'perch': this.tickPerch(); break;
-      case 'idle': break;
+      case 'idle': if (this.race) this.tickRace(this.race); break;
       case 'fight': this.tickFight(); break;
       case 'attack': this.tickAttack(); break;
       case 'stagger': if (this.stT >= this.stunFor) this.back(); break;
@@ -680,7 +691,7 @@ export class Foe {
     let x = dx / d, z = dz / d;
     if (this.side) { const s = this.side; [x, z] = [x * 0.4 - z * s, z * 0.4 + x * s]; } // round whatever it was
     if (w.drop || this.way[1]?.drop || this.floor(x * 0.4, z * 0.4)) this.want = { x, z, speed: Math.min(speed, Math.max(1, d / DT / 4)) };
-    if (this.st === 'home') this.facing += angDiff(this.facing, Math.atan2(x, z)) * (1 - Math.exp(-FOES.turn * DT));
+    if (this.st === 'home' || this.race) this.facing += angDiff(this.facing, Math.atan2(x, z)) * (1 - Math.exp(-FOES.turn * DT));
     return true;
   }
 

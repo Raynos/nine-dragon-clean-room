@@ -34,10 +34,10 @@ export const SOUTH_ROAD = { at: [-25, HEAD, 203.6] as P3, z: [199.6, 207.6] } as
 /** the bridge house over the lowest flight */
 export const BRIDGE = { z: [123, 129.5], y: [226.5, 233.5] } as const;
 
-/** where each part of the story stands (quests/places.ts) */
+/** where each part of the story stands (quests/places.ts). Who talks at the stair's head stands back from its edge: on the first step they are hidden by it */
 export const spots: Record<string, P3> = {
   'eighteen-steps:station': [-40, PLAT, 238.4], 'eighteen-steps:stair-top': [-50, HEAD, 203.6], 'eighteen-steps:road-out': [-28, HEAD, 203.6], 'eighteen-steps:dye-works': [-31, HEAD, 206.6],
-  'eighteen-steps:stair-high': [-41, stairY(195.6), 195.6], 'eighteen-steps:stair-high-2': [-38.6, stairY(194.6), 194.6], 'eighteen-steps:heart': [-40, LONG, 157.4],
+  'eighteen-steps:stair-high': [-41, HEAD, 198.8], 'eighteen-steps:stair-high-2': [-38.4, HEAD, 198.6], 'eighteen-steps:barber': [-31.8, BARBER, 179.6], 'eighteen-steps:heart': [-40, LONG, 157.4],
   'eighteen-steps:cobbler': [-29.8, COBBLER, 135.4], 'eighteen-steps:bench': [-35, COBBLER, 134.2], 'eighteen-steps:brother-up': [-45, LONG, 153.2], 'eighteen-steps:brother-down': [-37, FOOT, 117.8], 'eighteen-steps:back-stair': [-50, FOOT, 115.8],
 };
 export const perches: Record<string, readonly P3[]> = { 'eighteen-steps:dye-works': [[-50, HEAD + 3, 213], [-52, HEAD + 3, 217]], 'eighteen-steps:stair-top': [[-50, HEAD + 3, 213]] };
