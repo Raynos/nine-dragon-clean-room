@@ -19,6 +19,8 @@ export interface PlaceDef {
   readonly spawn: { readonly at: P3; /** degrees, 0 north, 90 east */ readonly yaw: number };
   /** where each part of the story stands, by the role names of quests/places.ts: on the floor, with room to stand */
   readonly spots: Readonly<Record<string, P3>>;
+  /** roofs and decks over a fight, by the role of its ground: where a shooter stands, 3 to 8 m up, in plain sight */
+  readonly perches?: Readonly<Record<string, readonly P3[]>>;
   readonly roads: readonly Road[];
   readonly courts: readonly Court[];
 }

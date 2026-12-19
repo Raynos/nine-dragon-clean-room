@@ -8,6 +8,18 @@ import type { Build, P3 } from '../places/build';
 import type { Court, PlaceDef, Road } from '../places/types';
 
 export const vec = (p: P3): Vec => ({ x: p[0], y: p[1], z: p[2] });
+export function along(path: readonly P3[], t: number): Vec {
+  const len = path.slice(1).map((b, i) => Math.hypot(b[0] - path[i][0], b[1] - path[i][1], b[2] - path[i][2]));
+  let run = len.reduce((a, b) => a + b, 0) * Math.min(1, Math.max(0, t)), i = 0;
+  while (i < len.length - 1 && run > len[i]) run -= len[i++];
+  const k = len[i] ? run / len[i] : 0, a = path[i], b = path[i + 1] ?? a;
+  return { x: a[0] + (b[0] - a[0]) * k, y: a[1] + (b[1] - a[1]) * k, z: a[2] + (b[2] - a[2]) * k };
+}
+const inPoly = (poly: readonly (readonly [number, number])[], x: number, z: number): boolean => {
+  let on = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [a, b] = poly[i], [c, d] = poly[j]; if (b > z !== d > z && x < ((c - a) * (z - b)) / (d - b) + a) on = !on; }
+  return on;
+};
 
 export class HandCity implements CellSource {
   readonly builds = new Map<string, Build>();
@@ -32,6 +44,35 @@ export class HandCity implements CellSource {
     this.roads = places.flatMap((p) => p.roads);
     this.courts = places.flatMap((p) => p.courts);
   }
+  /** a role's place; 'road@0.3', a part of the way along a road; or the middle of a court */
+  pointOf(w: string): Vec | null {
+    const p = this.spots.get(w);
+    if (p) return vec(p);
+    const [id, part] = w.split('@'), road = this.roads.find((r) => r.id === id), court = this.courts.find((c) => c.id === id);
+    if (road) return along(road.path, Number(part ?? 0.5));
+    if (court) return { x: court.poly.reduce((a, v) => a + v[0], 0) / court.poly.length, y: court.y, z: court.poly.reduce((a, v) => a + v[1], 0) / court.poly.length };
+    return null;
+  }
+  nameOf(w: string): string | null {
+    const id = w.split('@')[0];
+    return this.roads.find((r) => r.id === id)?.name ?? this.courts.find((c) => c.id === id)?.name ?? this.places.find((p) => p.id === w.split(/[:/]/)[0])?.name ?? null;
+  }
+  /** the court or the road under somebody's feet */
+  streetAt(p: Vec): string | null {
+    for (const c of this.courts) if (Math.abs(c.y - p.y) < 2.5 && inPoly(c.poly, p.x, p.z)) return c.id;
+    let best: string | null = null, bd = Infinity;
+    for (const r of this.roads) {
+      for (let i = 0; i + 1 < r.path.length; i++) {
+        const a = vec(r.path[i]), b = vec(r.path[i + 1]), dx = b.x - a.x, dz = b.z - a.z, t = Math.min(1, Math.max(0, ((p.x - a.x) * dx + (p.z - a.z) * dz) / (dx * dx + dz * dz || 1)));
+        const d = Math.hypot(a.x + dx * t - p.x, a.z + dz * t - p.z);
+        if (d < Math.min(bd, r.wide / 2 + 2) && Math.abs(a.y + (b.y - a.y) * t - p.y) < 2.5) { bd = d; best = r.id; }
+      }
+    }
+    return best;
+  }
+  /** changes whenever the shape of a District does, so a saved point is not trusted after it */
+  shapeOf(w: string): string { const d = this.places.find((p) => p.id === w.split(/[:/]/)[0]); return d ? JSON.stringify([d.box, d.roads, d.courts, d.spots]) : ''; }
+  perches(role: string): Vec[] { return this.places.flatMap((p) => p.perches?.[role] ?? []).map(vec); }
   knows(role: string): boolean { return this.spots.has(role); }
   spot(role: string): Vec { const p = this.spots.get(role); if (!p) throw new Error(`no place in the Sunny City for ${role}`); return vec(p); }
   roles(): string[] { return [...this.spots.keys()]; }

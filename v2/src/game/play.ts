@@ -44,7 +44,7 @@ import { CityScenes } from './scenes';
 import { FolkView, GrowView } from './show';
 import { Stranger } from './stranger';
 import { START, testSave, type GameSave } from './state';
-import { groundOf, placeOf } from './where';
+import { groundOf, districtOf } from './where';
 
 const near = (a: Vec, b: Vec): boolean => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z) < 40;
 /** is this page the game, or only the city? */
@@ -74,7 +74,7 @@ export function choices(b: Begin, q: URLSearchParams, start: () => void): Choice
     location.replace(url);
   };
   if (!b.back) return [{ name: 'New game', under: b.test, go: start }];
-  const level = b.save!.progress.level, home = PLAN.districts.find((d) => d.id === placeOf(b.save!.spot.on).split('/')[0]);
+  const level = b.save!.progress.level, home = PLAN.districts.find((d) => d.id === districtOf(b.save!.spot.on));
   return [{ name: 'Continue', under: `Level ${level}${home ? `, ${home.name}` : ''}`, go: start }, { name: 'New game', sure: `Yes, forget level ${level}`, go: fresh }];
 }
 
