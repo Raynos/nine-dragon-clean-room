@@ -139,6 +139,10 @@ export function sectionSvg(plan: CityPlan, axis: 'x' | 'z', cut: number, depth =
     }
     if (left.length) out.push(`<polygon points="${[...left, ...right].join(' ')}" fill="#0b1220" fill-opacity=".8"/>`);
   }
+  // The air over each street that the cut runs through: canyons stand tall.
+  for (const t of plan.districts.flatMap((d) => d.streets)) for (const p of samplePath(t.path, 3)) if (Math.abs(p[o] - cut) <= t.gap / 2) {
+    out.push(`<rect x="${f(U(p[k]) - 4)}" y="${f(Y(Math.min(500, p[1] + t.open)))}" width="8" height="${f(Math.min(t.open, 500 - p[1]) * K)}" fill="#0b1220" fill-opacity=".35"/>`);
+  }
   for (const s of plan.strata) out.push(`<path d="M${OX} ${Y(s.y0)}h${SIZE}" stroke="${INK}" stroke-opacity=".25" stroke-dasharray="2 5"/><text x="${OX - 6}" y="${Y(s.y0) + 4}" font-size="10" text-anchor="end">${s.y0}</text>`,
     `<text x="${OX + 6}" y="${Y(s.y1) + 14}" font-size="10" fill-opacity=".6">${s.name}</text>`);
   const strokes = (path: readonly Vec3[], ink: string, width: number, dash = ''): void => {

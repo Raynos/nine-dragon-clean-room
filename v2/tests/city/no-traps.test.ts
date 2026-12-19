@@ -241,7 +241,7 @@ describe('Queries', () => {
 
   it('give each street its District’s Level, rising along the route', () => {
     for (const d of PLAN.districts) {
-      for (const s of d.streets) for (const p of s.path) {
+      for (const s of d.streets.filter((k) => !k.back)) for (const p of s.path) {
         const lv = q.levelAt(...p);
         expect(lv >= d.levels[0] && lv <= d.levels[1], `${s.id} is Level ${lv}`).toBe(true);
       }

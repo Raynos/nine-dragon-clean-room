@@ -45,6 +45,12 @@ export interface Street {
   /** Full width in metres, 3 to 12. */
   readonly width: number;
   readonly path: readonly Vec3[];
+  /** Open height over the paving, metres: city/open.ts. */
+  readonly open: number;
+  /** Wall to wall above the shop fronts, metres. */
+  readonly gap: number;
+  /** A back lane: it may leave its District's volumes and run through the blank Mass. */
+  readonly back?: boolean;
   /** Crosses a Well on a deck of its own. */
   readonly bridge?: boolean;
   /** Under a roof of its own: no view of the sky or the Spire. */
@@ -60,6 +66,8 @@ export interface Place {
   readonly y: number;
   /** Open height above the paving, metres. */
   readonly clear: number;
+  /** A court off a back lane. */
+  readonly back?: boolean;
   /** Hangs over, or is the foot of, this Well. */
   readonly well?: WellId;
 }
@@ -121,6 +129,25 @@ export interface Well {
   readonly landmark: { readonly name: string; readonly at: Vec3 };
   /** What lifts a glide here, if anything does. */
   readonly updraft?: string;
+}
+
+/** An opening in the Mass over some streets, up to the open sky: city/skies.ts. */
+export interface Sky {
+  readonly id: string;
+  readonly name: string;
+  /** What the piece of sky looks like from below: you know where you are by it. */
+  readonly shape: string;
+  readonly sections: readonly WellSection[];
+  /** The Spire may show in it. */
+  readonly spire: boolean;
+}
+/** An opening in the city's outer face: sky sideways. A box by two corners. */
+export interface Face {
+  readonly id: string;
+  readonly name: string;
+  readonly on: string;
+  readonly from: Vec3;
+  readonly to: Vec3;
 }
 
 /**
@@ -262,6 +289,16 @@ export interface ViewCut {
   readonly half: number;
 }
 
+/** A hole knocked through the Mass from a canyon to another street, so each shows the other. */
+export interface Overlook {
+  readonly from: string;
+  readonly to: string;
+  /** Eye on the canyon's paving, and just over the other street's. */
+  readonly a: Vec3;
+  readonly b: Vec3;
+  readonly half: number;
+}
+
 export interface Fall {
   readonly id: string;
   readonly well: WellId;
@@ -287,6 +324,8 @@ export interface CityPlan {
   readonly strata: readonly Stratum[];
   readonly districts: readonly District[];
   readonly wells: readonly Well[];
+  readonly skies: readonly Sky[];
+  readonly faces: readonly Face[];
   readonly links: readonly Link[];
   readonly connections: readonly Connection[];
   readonly rides: readonly RideLine[];
@@ -295,6 +334,7 @@ export interface CityPlan {
   readonly dungeons: readonly Dungeon[];
   readonly anchors: readonly AnchorVolume[];
   readonly viewCuts: readonly ViewCut[];
+  readonly overlooks: readonly Overlook[];
   readonly falls: readonly Fall[];
   readonly chase: readonly ChaseLeg[];
   /** The Spire's beacon. */
