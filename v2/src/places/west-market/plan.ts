@@ -37,6 +37,9 @@ export const STEPS = { x: [-162, -152], foot: 56, landing: [44, 38], mid: 268, t
 export const TERRACE = { z: [8, 26], strip: -152, edge: STOPS['west-market'].at[0] - EDGE, quiet: [50, 55.6], quietX: -154 } as const;
 /** the Vein Well's mouth: steam, and far down the red trunks */
 export const WELL = { x: [-190, -160], z: [-20, 10] } as const;
+/** where Dragon Vein's stair comes up in the middle of the ramp: shut with the same floor until it is built (dragon-vein/plan.ts TUNNEL).
+ *  Quarters of a metre, so that the floors cut round it meet without a hair between them for the way-finder to fall in */
+export const VEIN_STAIR = { x: [-190, -185.25], z: [29.5, 39.75] } as const;
 /** the workshops on the west side, a roof to stand on; the engine shed's yard; the tailors' houses; the car breakers' corner */
 export const SHOPS = { x: [-238, -231], z: [22, 60], roof: 266.2, n: 5 } as const;
 export const SHED = { x: [-238, -206], z: [-20, 4], gate: [-229, -215], roof: 270 } as const;
@@ -48,9 +51,9 @@ export const SOUTH = { z: 84, roof: 269, rows: [[-218, -201], [-192, -170], [-17
 /** stalls at the ramp's foot, their fronts to the street; cooks along the south row, theirs to the tables between */
 export const STALLS: readonly number[] = [-186.5, -192.5, -198.5, -204.5, -210.5];
 export const COOKS: readonly number[] = [-176, -186.5, -202.4, -213];
-export const TABLES: readonly (readonly [x: number, z: number])[] = [[-181, 74.6], [-186, 73.6], [-191, 75], [-196.5, 74], [-202, 75], [-207, 74], [-190.5, 33], [-199, 36], [-194, 45], [-224, 15.4], [-168, 75.6]];
+export const TABLES: readonly (readonly [x: number, z: number])[] = [[-181, 74.6], [-186, 73.6], [-191, 75], [-196.5, 74], [-202, 75], [-207, 74], [-192.4, 32.6], [-199, 36], [-194, 45], [-224, 15.4], [-168, 75.6]];
 /** trees in round seats; pedlars' carts and how they are turned; small booths, `s` the way their front looks along z */
-export const GROVES: readonly (readonly [x: number, z: number])[] = [[-177.5, 77.5], [-216, 79], [-154.5, 70.8], [-188, 44], [-203, 42.4], [-168.4, 24], [-210.2, 6.6], [-222.4, 33], [-222.4, 53]];
+export const GROVES: readonly (readonly [x: number, z: number])[] = [[-177.5, 77.5], [-216, 79], [-154.5, 70.8], [-188.2, 46.6], [-203, 42.4], [-168.4, 24], [-210.2, 6.6], [-222.4, 33], [-222.4, 53]];
 export const CARTS: readonly (readonly [x: number, z: number, turn: number])[] = [[-149.6, 77.6, 1.5], [-168.4, 37.4, 1.3], [-228.6, 9.6, 0.2], [-223, 43.4, 1.5], [-218.4, 64.4, 0.5], [-182, 12.8, 0], [-206.6, 78.4, 0.2], [-222, 62.6, 0.3]];
 export const BOOTHS: readonly (readonly [x: number, z: number, s: 1 | -1, cloth: 'red' | 'ochre' | 'mint'])[] = [[-162.6, 81.6, -1, 'ochre'], [-156.6, 81.6, -1, 'red'], [-150.6, 81.6, -1, 'mint'], [-160, 74.4, 1, 'mint']];
 /** the goldfish pond on the terrace */

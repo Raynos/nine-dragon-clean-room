@@ -9,6 +9,7 @@
 import * as THREE from 'three/webgpu';
 import { abs, attribute, cameraPosition, dot, float, floor, fract, max, min, mix, normalWorld, positionWorld, sin, smoothstep, step, texture3D, uniform, vec2, vec3 } from 'three/tsl';
 import PLAN from '../../../docs/v2/city-plan.json';
+import { TAKEN as VEIN } from './dragon-vein/plan';
 import { TAKEN as SQUARE } from './dragon-gate-square/plan';
 import { TAKEN as STATION } from './through-tower-station/plan';
 import { TAKEN as MARKET } from './west-market/plan';
@@ -86,7 +87,7 @@ const STONE_TINT = 0x8a93a0;
  *  no block, a road cut into the deck say. `drop`: blocks and links by name. `cover`: boxes cut out of the faces of
  *  plain blocks, where its own walls of homes stand. Every page gets them with the id: a new place adds its own here. */
 export interface Taken { clear?: readonly (readonly [number, number, number, number])[]; drop?: readonly string[]; cover?: readonly Box3[] }
-const HAND: Record<string, Taken> = { 'dragon-gate-square': SQUARE, 'through-tower-station': STATION, 'west-market': MARKET };
+const HAND: Record<string, Taken> = { 'dragon-gate-square': SQUARE, 'through-tower-station': STATION, 'west-market': MARKET, 'dragon-vein': VEIN };
 const takenBy = (built: Iterable<string>): Required<Taken> => { const all = [...built].map((id) => HAND[id] ?? {}); return { clear: all.flatMap((t) => t.clear ?? []), drop: all.flatMap((t) => t.drop ?? []), cover: all.flatMap((t) => t.cover ?? []) }; };
 
 /** Every block of the city that is not built by hand. Pure data, so a test can count it. */
@@ -138,10 +139,11 @@ export function massing(built: ReadonlySet<string> = new Set()): { walls: Wall[]
   // (a Well has walls only where it runs through something solid: the Podium, and any block that stands over it. Between
   // them it is open air, and you look into it from the rim)
   for (const o of OPENINGS) {
-    if (o.cut || hi(o.box, 1) <= DECK) { walls.push(...shell(o.box, STONE_TINT, air(o.box), ALL.filter(([a, far]) => (a !== 1 || (o.cut && !far))))); continue; }
+    const holes = (axis: number, plane: number, u: number, v: number): Rect[] => [...air(o.box)(axis, plane, u, v), ...cover.filter((b) => spans(b, axis, plane)).map((b) => over(b, u, v))];
+    if (o.cut || hi(o.box, 1) <= DECK) { walls.push(...shell(o.box, STONE_TINT, holes, ALL.filter(([a, far]) => (a !== 1 || (o.cut && !far))))); continue; }
     const within = (b: Box3): boolean => [0, 2].every((k) => lo(b, k) <= lo(o.box, k) + 0.01 && hi(b, k) >= hi(o.box, k) - 0.01);
     const runs: [number, number][] = [[lo(o.box, 1), DECK], ...MASS.filter((b) => !b.keep && lo(b.box, 1) >= DECK - 0.5 && within(b.box)).map((b): [number, number] => [Math.max(lo(b.box, 1), lo(o.box, 1)), Math.min(hi(b.box, 1), hi(o.box, 1))])];
-    for (const [y0, y1] of runs) if (y1 > y0) walls.push(...shell({ min: [o.box.min[0], y0, o.box.min[2]], size: [o.box.size[0], y1 - y0, o.box.size[2]] }, STONE_TINT, air(o.box), ALL.filter(([a]) => a !== 1)));
+    for (const [y0, y1] of runs) if (y1 > y0) walls.push(...shell({ min: [o.box.min[0], y0, o.box.min[2]], size: [o.box.size[0], y1 - y0, o.box.size[2]] }, STONE_TINT, holes, ALL.filter(([a]) => a !== 1)));
   }
   // links: a bare deck, enough to read a bridge, a stair or a road against the sky
   for (const l of LINKS) {

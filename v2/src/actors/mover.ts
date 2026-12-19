@@ -201,7 +201,8 @@ export class Mover {
   private tickMove(c: Controls, wx: number, wz: number, wl: number): void {
     const v = this.vel;
     if (wl < 0.6) this.sprinting = false;
-    else if (this.grounded && c.isHeld('sprint')) this.sprinting = true;
+    // (a dodge held down, too: pressed in the air or against the clock it gave no dodge, and the hand is still asking)
+    else if (this.grounded && (c.isHeld('sprint') || c.isHeld('dodge'))) this.sprinting = true;
     const speed = this.sprinting ? M.sprintSpeed : wl < 0.45 ? M.walkSpeed / Math.max(wl, 0.2) : M.runSpeed;
     if (this.grounded) {
       this.steer(wx * wl, wz * wl, speed, wl > 0.01 ? M.groundAccel : M.groundStop);

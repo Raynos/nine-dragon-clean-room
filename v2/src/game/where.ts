@@ -60,8 +60,8 @@ export function openWay(p: Vec, phys: Physics): Vec {
     const off = Math.hypot(p.x - a[0] - dx * t, p.z - a[2] - dz * t) + Math.abs(p.y - a[1] - (b[1] - a[1]) * t) * 3;
     if (off < 12 && (!on || off < on.off)) on = { off, way: Math.atan2(dx, dz) };
   }
-  // (a road runs both ways; off one, all round)
-  const ways = on ? [on.way, on.way + Math.PI] : Array.from({ length: 16 }, (_, k) => (k * Math.PI) / 8);
-  const room = (w: number): number => phys.cast(p.x, p.y + 1.6, p.z, Math.sin(w), 0, Math.cos(w), 80, G_WORLD)?.t ?? 80, way = ways.reduce((a, b) => (room(b) > room(a) + 0.5 ? b : a));
+  const room = (w: number): number => phys.cast(p.x, p.y + 1.6, p.z, Math.sin(w), 0, Math.cos(w), 80, G_WORLD)?.t ?? 80;
+  // (a road runs both ways; off one, or where both ends of it are shut, all round)
+  const road = on ? [on.way, on.way + Math.PI] : [], ways = road.some((w) => room(w) >= 10) ? road : Array.from({ length: 16 }, (_, n) => (n * Math.PI) / 8), way = ways.reduce((a, b) => (room(b) > room(a) + 0.5 ? b : a));
   return { x: p.x + Math.sin(way) * 10, y: p.y, z: p.z + Math.cos(way) * 10 };
 }

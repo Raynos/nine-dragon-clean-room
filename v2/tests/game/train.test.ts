@@ -27,28 +27,72 @@ describe('the train', () => {
       }
     }
     expect([...bad.values()]).toEqual([]);
-    expect([...at]).toHaveLength(3);
+    expect([...at]).toHaveLength(4);
     expect(turns).toBe(2);
   }, 90_000);
 });
 
-describe('the third quest', () => {
+describe('a train that goes by', () => {
+  it('comes to a fight beside the line, once: everybody looks up, and the first blow on who looks tells', async () => {
+    await beginSunny(1);
+    const s = await beginSunny(2, { save: testSave('doors-that-stick')! }), g = s.game, looks: number[] = [], yard = { x: -2, y: 262.1, z: -138 };
+    g.on((e) => { if (e.type === 'startle' && e.secs) looks.push(g.time); });
+    s.hero.teleport(yard);
+    const boys = [-5, 5].map((z) => g.fight.spawn('cleaver_boy', 1, { x: -6, y: 262, z: yard.z + z }, { den: 'test', rare: false })), calm = { move: { x: 0, y: 0 }, isHeld: () => false, heldFor: () => 0, consume: () => false };
+    let gaped = 0, struck = 0, t = 0;
+    for (; t < 40 && gaped < 2; t += M.tick) {
+      for (const b of boys) if (b.alive && !b.awake) b.wake();
+      g.fight.fighter.hp = 100;
+      g.tick(calm, s.bot.look);
+      gaped = boys.filter((b) => b.gaping).length;
+    }
+    expect(gaped, 'boys who look up').toBe(2); expect(looks).toHaveLength(1);
+    expect(g.passing.look).not.toBeNull();
+    boys[0].hit({ amount: 5, poise: 0, knock: 0, heavy: false, dx: 1, dz: 0 } as never);
+    expect(boys[0].st).toBe('stagger'); expect(boys[1].gaping).not.toBeNull();
+    for (let k = 0; k < 2 / M.tick; k++) { g.fight.fighter.hp = 100; g.tick(calm, s.bot.look); struck += boys[1].gaping ? M.tick : 0; }
+    expect(struck).toBeLessThan(1.2); expect(looks).toHaveLength(1);
+    console.info(`the train came after ${t.toFixed(0)} s`);
+  }, 60_000);
+});
+
+describe.each([
+  // (the rent collector is the first fight that is meant to be lost now and then: 4 times in 15 by this player)
+  { quest: 'every-lantern-leans', name: 'the third quest', rides: 8, secs: 420 },
+  { quest: 'the-nineteenth-step', name: 'the fourth quest', rides: 20, secs: 420 },
+])('$name', ({ quest, rides, secs }) => {
   it.each(['one', 'two', 'three'])('is played through, train and all (%s)', async (seed) => {
     await beginSunny(1); // (the city stands before the save is made, as on the page)
-    const s = await beginSunny(seed, { save: testSave('every-lantern-leans')! }), g = s.game, log: string[] = [];
-    let rode = 0, downs = 0, lowest = Infinity;
+    const s = await beginSunny(seed, { save: testSave(quest)! }), g = s.game, log: string[] = [];
+    let rode = 0, downs = 0;
     g.on((e) => {
       if (e.type === 'step') log.push(`${g.time.toFixed(0)} s ${e.step.text}`);
       if (e.type === 'step_done') log.push(`${g.time.toFixed(0)} s done: ${e.step.text}`);
       if (e.type === 'down') { downs++; log.push(`${g.time.toFixed(0)} s down`); }
     });
-    while (g.time < 420 && !g.log.isDone('every-lantern-leans')) { s.tick(); if (g.riding) rode += M.tick; lowest = Math.min(lowest, s.hero.pos.y); }
+    while (g.time < secs && !g.log.isDone(quest)) { s.tick(); if (g.riding) rode += M.tick; }
     const h = s.hero.pos, all = [...log, `${g.time.toFixed(0)} s at ${h.x.toFixed(0)}, ${h.y.toFixed(0)}, ${h.z.toFixed(0)}; rode ${rode.toFixed(0)} s; lost ${JSON.stringify(s.bot.lost)}`].join('\n');
     console.info(all);
-    expect(g.log.isDone('every-lantern-leans'), all).toBe(true);
+    expect(g.log.isDone(quest), all).toBe(true);
     expect(s.bot.lost, all).toEqual([]);
-    expect(rode, all).toBeGreaterThan(8);
-    // (the rent collector is the first fight that is meant to be lost now and then: 4 times in 15 by this player. They get up and go on)
+    expect(rode, all).toBeGreaterThan(rides);
     expect(downs, all).toBeLessThan(2);
   }, 120_000);
+});
+
+describe('the stair below the train', () => {
+  it('is free of Visors until the quest has brought them; then nobody up in the garden comes down where he can only stand and look', async () => {
+    await beginSunny(1);
+    for (const [quest, there] of [['the-nineteenth-step', false], ['weighing-the-kitchen', true]] as const) {
+      const s = await beginSunny(1, { save: testSave(quest)! }), g = s.game, calm = { move: { x: 0, y: 0 }, isHeld: () => false, heldFor: () => 0, consume: () => false, peek: () => false } as never;
+      s.hero.teleport({ x: -42, y: 251.8, z: 214 });
+      const up = new Set<string>();
+      for (let k = 0; k < 25 / M.tick; k++) {
+        g.fight.fighter.hp = 100; g.tick(calm, s.bot.look);
+        for (const f of g.fight.foes) if (f.alive && f.pos.y > 251.5 && f.pos.x < -47 && !f.perched && f.grounded) up.add(`${f.kind.id} ${f.st}`);
+      }
+      expect(g.fight.foes.some((f) => f.den?.startsWith('eighteen-steps:')), quest).toBe(there);
+      expect([...up]).toEqual([]);
+    }
+  }, 90_000);
 });

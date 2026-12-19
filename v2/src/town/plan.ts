@@ -183,7 +183,7 @@ export function walk(nav: Nav, from: Vec, to: Vec, stalls: readonly Stall[], rin
   for (const b of [...way, to]) {
     const l = Math.hypot(b.x - a.x, b.z - a.z), n = Math.ceil(l);
     for (let i = 1; i <= n; i++) {
-      const t = i / n, p = { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, z: a.z + (b.z - a.z) * t };
+      const t = i / n, p = { x: a.x + (b.x - a.x) * t, y: pts[pts.length - 1].y, z: a.z + (b.z - a.z) * t }; // (the last step's height: a landing and a stair in one line are not straight in height)
       const q = nav.nearest({ x: p.x - ((b.z - a.z) / l) * 0.45, y: p.y, z: p.z + ((b.x - a.x) / l) * 0.45 }, 0.9) ?? nav.nearest(p, 1.2);
       if (!q) return null;
       pts.push(q);

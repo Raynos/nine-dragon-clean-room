@@ -24,6 +24,7 @@ describe('a thief on the way', () => {
     expect(new Set(MOMENTS.map((m) => m.id)).size).toBe(MOMENTS.length);
     for (const m of chases) {
       expect(MAIN.find((q) => q.id === m.quest)!.steps.some((x) => x.text === m.step), m.id).toBe(true);
+      for (const { to, then } of m.slips ?? []) for (const [x, y, z] of [to, ...then]) expect(Math.abs((s.game.nav.nearest({ x, y, z }, 0.6)?.y ?? 0) - y), `${m.id} slips to ${x}, ${z}`).toBeLessThan(0.3);
       for (let i = 0; i < m.way.length; i++) {
         const [x, y, z] = m.way[i], p = s.game.nav.nearest({ x, y, z }, 1.5);
         expect(p && Math.abs(p.y - y) < 1, `${m.id} point ${i}`).toBe(true);
@@ -37,7 +38,7 @@ describe('a thief on the way', () => {
     let off = 0;
     until(s, 3, () => {}, () => false);
     expect(g.moments.now?.m.id).toBe(m.id);
-    until(s, 90, () => { const t = g.moments.now?.thief; if (t && t.grounded) off = Math.max(off, Math.abs((g.nav.nearest(t.pos, 2)?.y ?? 1e3) - t.pos.y)); }, () => !g.moments.now);
+    until(s, 130, () => { const t = g.moments.now?.thief; if (t && t.grounded && !g.moments.now!.away) off = Math.max(off, Math.abs((g.nav.nearest(t.pos, 2)?.y ?? 1e3) - t.pos.y)); }, () => !g.moments.now);
     expect(g.moments.now).toBeNull();
     expect(off, 'his feet from the floor').toBeLessThan(0.3);
     expect([g.log.flag(wasOn(m.id)), g.log.flag(wasCaught(m.id)), g.progress.save.coins]).toEqual([true, false, coins]);
