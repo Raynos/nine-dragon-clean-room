@@ -39,7 +39,7 @@ striking one.
 | #  | District              | Kind | Lv    | Height  | Sun | Sky |
 |----|-----------------------|------|-------|---------|-----|-----|
 | 1  | Dragon Gate Square    | hub  | 1-2   | 250-300 | 100 | 53  |
-| 2  | Through-Tower Station | set  | 1-2   | 250-325 | 74  | 38  |
+| 2  | Through-Tower Station | set  | 1-2   | 250-325 | 91  | 30  |
 | 3  | West Market           | hub  | 2-3   | 248-305 | 100 | 81  |
 | 4  | Eighteen Steps        | set  | 2-4   | 205-290 | 92  | 54  |
 | 5  | Taiping Ward          | hub  | 4-5   | 168-240 | 12  | 6   |
@@ -80,7 +80,8 @@ Spire at 20) stand as approved.
   four terraces (Sun Bay). Homes climb in steps to the north and east. So
   high ground is always behind you when the sun is in your face.
 - **Four roads make a cross at the Square**, one from each gate. The
-  monorail loops the four gate Districts on a viaduct at 285 m.
+  monorail loops the four gate Districts on a viaduct at 285 m, but
+  runs low down Train Street, 6 m over the road: follow the line.
 - **The route is one spiral.** Down on the west side, up on the east.
 - **No big hole with rings.** The Throat is 26 m wide, off centre, and
   only four Districts touch it, each on one side.
@@ -131,8 +132,8 @@ Time is at a run. "Face" is the way you look as you step out.
   under awnings, then the Square opens, blazing.
 - **Lantern Arcade** (Square > West Market, 24 s, west): it bridges the
   Light Shaft and runs the rim of Taiping's open roof. Look down.
-- **Train Street** (Square > Station, 17 s, north): a train's shadow runs
-  down the street every 90 seconds.
+- **Train Street** (Square > Station, 11 s, due north): the line runs
+  overhead down its middle and into the hole in the tower, dead ahead.
 - **South Road** (Square > head of the Steps, 29 s, south): the dyers'
   street, cloth dripping colour the whole way.
 - **Water Gate** (Steps > Taiping, a door): in behind a curtain of drips.
@@ -249,8 +250,6 @@ it is a chase with no forced fight.
 
 ## What the check proves
 
-Boxes do not overlap. Every link meets its two boxes and crosses no third
-District. Every sight line is clear of solid Mass. No hub exit is more
-than one turn or 150 m from the heart. Every District has a way up and a
-way down. You can walk from anywhere to anywhere. The level order holds.
-The light targets hold. Run it after any change to the data.
+Boxes do not overlap. Every link meets its two boxes. Every sight line is
+clear. No hub exit is more than one turn from the heart. Every District
+has a way up and a way down. The level order and the light targets hold.

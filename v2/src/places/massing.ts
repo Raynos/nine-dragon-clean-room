@@ -13,7 +13,7 @@ import PLAN from '../../../docs/v2/city-plan.json';
 type V3 = readonly [number, number, number];
 interface Box3 { min: number[]; size: number[] }
 interface End { d?: string; on?: string; gate?: string; at: number[] }
-interface PlanLink { id: string; kind: string; w: number; h: number; a: End; b: End; via?: number[][] }
+interface PlanLink { id: string; kind: string; w: number; h: number; a: End; b: End; via?: number[][]; /** built by hand together with this District, `build` metres wide from wall to wall */ by?: string; build?: number }
 interface Ground { y: number; x: number[]; z: number[] }
 interface PlanDistrict { id: string; band: string; part: string; box: Box3; heart: number[]; landmark: { at: number[] }; light?: { ground?: Ground[]; open?: Box3[] } }
 interface Block { id: string; box: Box3; keep?: boolean; cut?: boolean }
@@ -74,6 +74,8 @@ function shell(box: Box3, tint: number, holes: (axis: number, plane: number, u: 
 }
 const spans = (b: Box3, axis: number, plane: number): boolean => plane >= lo(b, axis) - 0.01 && plane <= hi(b, axis) + 0.01;
 const over = (b: Box3, u: number, v: number): Rect => [lo(b, u), hi(b, u), lo(b, v), hi(b, v)];
+/** the ground a hand-built road takes, wall to wall: square to the world, as every such road is */
+const strip = (l: PlanLink): Box3 => { const a = l.a.at, b = l.b.at, h = l.build! / 2, wide = (k: number): number => (Math.abs(a[k] - b[k]) < 0.01 ? h : 0); return { min: [Math.min(a[0], b[0]) - wide(0), DECK - 1, Math.min(a[2], b[2]) - wide(2)], size: [Math.abs(a[0] - b[0]) + 2 * wide(0), 2, Math.abs(a[2] - b[2]) + 2 * wide(2)] }; };
 const groundsOf = (d: PlanDistrict): Ground[] => d.light?.ground ?? [{ y: d.heart[1], x: [lo(d.box, 0), hi(d.box, 0)], z: [lo(d.box, 2), hi(d.box, 2)] }];
 const STONE_TINT = 0x8a93a0;
 
@@ -111,6 +113,8 @@ export function massing(built: ReadonlySet<string> = new Set()): { walls: Wall[]
   walls.push(...shell({ min: [podium.min[0], DECK - THICK, podium.min[2]], size: [podium.size[0], 0, podium.size[2]] }, STONE_TINT, (_axis, _plane, u, v) => [
     ...OPENINGS.filter((o) => spans(o.box, 1, DECK)).map((o) => over(o.box, u, v)),
     ...DISTRICTS.filter((d) => spans(d.box, 1, DECK) && (d.part === 'shade' || built.has(d.id) || Math.min(...groundsOf(d).map((g) => g.y)) < DECK - 1)).map((d) => over(d.box, u, v)),
+    // (a road built by hand with a District brings its own ground, wall to wall)
+    ...LINKS.filter((l) => l.by && l.build && built.has(l.by)).map((l) => over(strip(l), u, v)),
   ], [[1, 1]]));
   // the towers and rows that stand on it
   // (a face is left out only where a District or a Well is cut into the block itself)
@@ -122,11 +126,14 @@ export function massing(built: ReadonlySet<string> = new Set()): { walls: Wall[]
   // links: a bare deck, enough to read a bridge, a stair or a road against the sky
   for (const l of LINKS) {
     const pts = [l.a.at, ...(l.via ?? []), l.b.at];
-    if ([l.a.d, l.b.d].every((e) => e && built.has(e)) || ['door', 'well', 'lift', 'drop'].includes(l.kind)) continue;
+    if ([l.a.d, l.b.d].every((e) => e && built.has(e)) || (l.by && built.has(l.by)) || ['door', 'well', 'lift', 'drop'].includes(l.kind)) continue;
     for (let i = 0; i + 1 < pts.length; i++) deck(walls, pts[i], pts[i + 1], l.w, 0.8, 0x9a8f80);
   }
-  // the monorail's viaduct, stop to stop
-  for (const r of PLAN.rides) if (r.loop) r.stops.forEach((s, i) => deck(walls, s.at, r.stops[(i + 1) % r.stops.length].at, 5, 2.5, 0x6f7a86));
+  // the monorail's viaduct, stop to stop by way of its bends; a District built by hand draws the line at its own stop
+  for (const r of PLAN.rides as unknown as { loop: boolean; stops: { d: string; at: number[]; via?: number[][] }[] }[]) if (r.loop) r.stops.forEach((s, i) => {
+    const next = r.stops[(i + 1) % r.stops.length], pts = [s.at, ...(s.via ?? []), next.at];
+    for (let k = 0; k + 1 < pts.length; k++) if (!(k === 0 && built.has(s.d)) && !(k === pts.length - 2 && built.has(next.d))) deck(walls, pts[k], pts[k + 1], 5, 2.5, 0x6f7a86);
+  });
   return { walls, marks };
 }
 function deck(walls: Wall[], from: readonly number[], to: readonly number[], w: number, thick: number, tint: number): void {
@@ -143,7 +150,7 @@ const RED = 0xff3b2a, GOLD = 0xffc64a, STONE = 0x6f6a60, TOWER = 0x6c7a88;
 /** each landmark's outline in a few blocks, measured from its place in the plan */
 const LANDMARKS: Record<string, Mark[]> = {
   'dragon-gate-square': [m([0, 0, 0], [30, 2.5, 16], 0xd8452f), m([0, 2, 0], [20, 2, 9], 0xd8452f), m([0, -8, 0], [22, 12, 11], 0x7a2a20), m([0, -9, -5.8], [8, 8, 0.6], GOLD)],
-  'through-tower-station': [m([-15, 21.5, 0], [16, 63, 22], TOWER), m([15, 21.5, 0], [16, 63, 22], TOWER), m([0, 40.5, 0], [14, 25, 22], TOWER), m([0, 0, 11.2], [14, 0.8, 0.6], 0xbfeaff), m([0, 7, 11.2], [14, 0.8, 0.6], 0xbfeaff), m([-7, 3.5, 11.2], [0.8, 7.6, 0.6], 0xbfeaff), m([7, 3.5, 11.2], [0.8, 7.6, 0.6], 0xbfeaff)],
+  'through-tower-station': [m([-13, 18, 0], [12, 56, 22], TOWER), m([13, 18, 0], [12, 56, 22], TOWER), m([0, 28, 0], [14, 36, 22], TOWER), m([0, 10, 11.2], [14, 0.8, 0.6], 0xbfeaff), m([-7, 0, 11.2], [0.8, 20, 0.6], 0xbfeaff), m([7, 0, 11.2], [0.8, 20, 0.6], 0xbfeaff)],
   'west-market': [m([0, 2, 0], [1, 15, 9], 0x37e0c8), ...[-4, 8, 20].map((y) => m([-43, y, -22], [44, 1.2, 44], 0x1f8f80, { drum: true }))],
   'eighteen-steps': row(14, [0, -24, -68], [0, 15, 26], [0.9, 1.2, 0.9], RED),
   'dragon-vein': [m([0, 0, 0], [8, 1.2, 8], 0xffc860, { drum: true, axis: 'z' }), ...[-16, 0, 16].map((x) => m([x, 5, -5], [5, 60, 5], 0xc23a2a, { drum: true }))],
