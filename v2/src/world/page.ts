@@ -106,7 +106,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
 
   const sound = new PageSound(q, tier.name, { where, phys });
   // the street's people. In the game they know its foes, its folk and its quests (town/game.ts)
-  const town = peopled ? new Town({ scene: view.scene, phys, tier, sound, rides, ready: (p) => stream.ready(cellOf(p.x, p.y, p.z)) }) : null;
+  const town = peopled ? new Town({ scene: view.scene, camera: view.camera, phys, tier, sound, rides, ready: (p) => stream.ready(cellOf(p.x, p.y, p.z)) }) : null;
   const play = begin && new game.Play({ begin, town, scene: view.scene, camera: view.camera, place, hero, rides, cam, input, sound, q, view, dress: look2, phone: tier.name === 'phone' });
   const subs = town && !play ? scenePage(NO_SCENES, () => town.said()) : null, folk = () => (play ? cast(play.game, hero, sound.teller, sound.audio.latency) : []);
   if (look2) view.onWarm = (only) => warmLook(look2.look, renderer, only);

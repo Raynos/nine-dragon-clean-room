@@ -5,6 +5,7 @@
 import type { Vec } from '../core/hook';
 import { angDiff, clamp, hash2 } from '../core/rng';
 import type { HeroActionName } from '../hero/state';
+import type { Job } from './jobs';
 import type { Resident, Spot, TownPlan, Walk } from './plan';
 
 /** metres from the hero where they wake, and where they sleep again */
@@ -50,6 +51,8 @@ export interface Live {
   readonly idle: boolean;
   /** what they do there (life.ts, act), `t` seconds into it */
   act: { name: HeroActionName; t: number } | null;
+  /** what their hands are at: their work here, or what they carry */
+  job: Job | null;
 }
 
 class Person implements Live {
@@ -60,6 +63,7 @@ class Person implements Live {
   look: Vec | null = null;
   far = Infinity;
   act: Live['act'] = null;
+  job: Job | null = null;
   next = 0;
   awake = false;
   /** at stop `i`, or on the walk from it to the next */
@@ -81,6 +85,7 @@ class Person implements Live {
   asked = { x: NaN, z: NaN };
   readonly day: number;
   constructor(readonly who: Resident) { this.day = who.walks.length ? who.stops.reduce((n, s, i) => n + s.secs + who.walks[i].length / who.pace, 0) : Infinity; }
+  get begun(): number { return this.who.from ?? hash2(this.who.seed, 3) * this.day; }
   get spot(): Spot { return this.who.stops[this.i].spot; }
   get idle(): boolean { return !this.walk && !this.scared && Math.abs(this.off.x) + Math.abs(this.off.z) < 0.2; }
 
@@ -89,7 +94,7 @@ class Person implements Live {
     const { who } = this;
     this.walk = null; this.s = 0; this.i = 0; this.t = 0; this.back = false;
     if (!who.walks.length) return;
-    let t = (clock - this.lag + hash2(who.seed, 3) * this.day) % this.day;
+    let t = (clock - this.lag + this.begun) % this.day;
     if (t < 0) t += this.day;
     for (let i = 0; i < who.stops.length; i++) {
       const { secs } = who.stops[i], w = who.walks[i], on = w.length / who.pace;
@@ -180,8 +185,7 @@ export class Crowd {
     a.awake = false;
     if (!Number.isFinite(a.day)) return;
     // the day goes on from here
-    const phase = hash2(a.who.seed, 3) * a.day;
-    a.lag = (this.clock + phase - a.hour()) % a.day;
+    a.lag = (this.clock + a.begun - a.hour()) % a.day;
   }
   private place(a: Person, out: Vec, way?: { x: number; z: number }): void {
     if (a.walk) along(a.walk, a.s, out, way); else { const s = a.spot; out.x = s.x; out.y = s.y; out.z = s.z; }
@@ -258,10 +262,13 @@ export class Crowd {
     a.doing = a.scared && still ? 'hide' : speed > 2.6 ? 'run' : !still ? 'walk' : !a.walk && a.spot.kind === 'sit' && !moved ? 'sit' : 'stand';
     const face = !still && speed > 0.25 ? (pace > 0 && !a.scared ? Math.atan2(way.x, way.z) : Math.atan2(a.vel.x, a.vel.z)) : a.scared && near ? Math.atan2(near.x - x, near.z - z) : a.walk || moved ? a.facing : a.spot.face;
     a.facing += angDiff(a.facing, face) * (1 - Math.exp(-(a.scared ? 12 : 7) * dt));
+    a.job = a.doing === 'sit' ? 'sit' : a.walk ? (a.scared ? null : who.carries ?? null) : still && !moved && !a.scared ? a.spot.job ?? null : null;
     // what is done here, each in their own time
     const does = a.idle && still ? a.spot.act : undefined;
     if (!does || (a.act && (a.act.t += dt) > 3)) a.act = null;
     if (does && !a.act && this.clock > a.next) { if (a.next) a.act = { name: does.name, t: 0 }; a.next = this.clock + does.every * (0.6 + 0.8 * hash2(who.seed, this.n)); }
+    // heads turn after whoever runs by
+    if (!a.look && !pace && who.role !== 'runner') for (const b of this.up) if (b.who.kind === 'thief' && Math.hypot(b.pos.x - x, b.pos.y - y, b.pos.z - z) < 8) { a.look = { x: b.pos.x, y: b.pos.y + 1.3, z: b.pos.z }; break; }
     // a glance at whoever comes by
     if (!a.look && !a.act && a.far < 5.5) {
       a.stare += dt;

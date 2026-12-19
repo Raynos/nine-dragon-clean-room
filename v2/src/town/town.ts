@@ -18,7 +18,7 @@ import { plans } from './plans';
 import { StreetTalk } from './talk';
 import { TownView, type Crown, type Figure, type Warm } from './view';
 
-export interface TownParts { scene: THREE.Scene; phys: Physics; tier: { name: 'phone' | 'desktop' }; sound: PageSound; rides?: Rides; /** is the city there, at this point? */ ready(p: Vec): boolean }
+export interface TownParts { scene: THREE.Scene; /** who is out of its sight is not drawn */ camera?: THREE.Camera; phys: Physics; tier: { name: 'phone' | 'desktop' }; sound: PageSound; rides?: Rides; /** is the city there, at this point? */ ready(p: Vec): boolean }
 export interface TownNow {
   hero: Vec; vel: Vec;
   /** on their feet, or on a ride */
@@ -44,7 +44,7 @@ export class Town {
   /** ms from the start of load() until each was there, and what the last tick took */
   readonly steps = { bodies: 0, plans: 0, shaders: 0 };
   tickMs = 0;
-  private readonly hearts: { at: Vec; sound: Activity['sound']; next: number }[] = [];
+  private readonly hearts: { at: Vec; sound: Activity['sound']; next: number; beat: number }[] = [];
   private readonly rng = new Rng('town');
   private clock = 0;
   private stared = -10;
@@ -54,7 +54,7 @@ export class Town {
   private came = '';
 
   constructor(private readonly w: TownParts) {
-    this.view = new TownView(w.scene, w.tier.name);
+    this.view = new TownView(w.scene, w.tier.name, w.camera);
     this.talk = new StreetTalk(w.sound.street);
   }
   private start(): Promise<void> { return (this.planning ??= plans().then((all) => all.forEach((p) => this.add(p)))); }
@@ -72,11 +72,12 @@ export class Town {
   }
   add(p: TownPlan): void {
     this.crowd.add(p);
-    this.view.stalls(p.stalls);
+    this.view.furnish([...p.stalls.map((s) => ({ kind: 'stall' as const, ...s })), ...p.things]);
     // one block from the back to the counter's front: nowhere behind it to be stuck
     this.w.phys.addStatic(p.stalls.map((s) => ({ x: s.x + (Math.sin(s.face) * STALL.deep) / 2, y: s.y + STALL.high / 2, z: s.z + (Math.cos(s.face) * STALL.deep) / 2, hx: STALL.long / 2, hy: STALL.high / 2, hz: STALL.deep / 2, rot: { x: 0, y: Math.sin(s.face / 2), z: 0, w: Math.cos(s.face / 2) } })));
     const life = LIFE[p.district];
-    if (p.heart && life) this.hearts.push({ at: p.heart, sound: life.activity.sound, next: 4 });
+    if (life?.activity.lion && p.heart) this.view.dance(p.heart, life.activity.people.wide ?? 5);
+    if (life) [life.activity, ...life.also].forEach((a, i) => { const at = i ? p.also[i - 1] : p.heart; if (at) this.hearts.push({ at, sound: a.sound, next: 4, beat: 0 }); });
   }
 
   /** once a tick of the game, after the hero's own */
@@ -101,8 +102,9 @@ export class Town {
     this.trains(n);
     talk.tick(M.tick, crowd.awake, { hero: n.hero, rain, done: n.done ?? (() => false), hush: !!n.hush });
     for (const h of this.hearts) if (this.clock > h.next) {
-      h.next = this.clock + h.sound.every * this.rng.range(0.6, 1.4);
-      if (Math.hypot(h.at.x - n.hero.x, h.at.y - n.hero.y, h.at.z - n.hero.z) < h.sound.reach) w.sound.audio.play(h.sound.id, { pos: { ...h.at, y: h.at.y + 2 }, volume: h.sound.volume, pitch: h.sound.pitch, spread: 0.2 });
+      const { beat, every } = h.sound;
+      if (beat) { h.beat = (h.beat + 1) % beat.length; h.next += h.beat ? beat[h.beat] - beat[h.beat - 1] : every - beat[beat.length - 1]; if (h.next < this.clock) h.next = this.clock; } else h.next = this.clock + every * this.rng.range(0.6, 1.4);
+      if (Math.hypot(h.at.x - n.hero.x, h.at.y - n.hero.y, h.at.z - n.hero.z) < h.sound.reach) w.sound.audio.play(h.sound.id, { pos: { ...h.at, y: h.at.y + 1.5 }, volume: h.sound.volume * (beat && h.beat ? 0.7 : 1), pitch: h.sound.pitch, spread: beat ? 0.05 : 0.2 });
     }
     this.tickMs = performance.now() - from;
   }
@@ -112,7 +114,7 @@ export class Town {
   /** once a frame. `yours`: people who are not the street's; they get a body before anybody */
   draw(dt: number, eye: Vec, yours: readonly Figure[] = []): void {
     const { talk, w } = this, face: FacePose = {}, loud = talk.speaker ? w.sound.street.mouth(face, w.sound.audio.latency) : 0;
-    this.view.draw(dt, eye, this.crowd.awake, yours, { speaker: talk.speaker, party: talk.party, face: talk.speaker ? face : null, loud });
+    this.view.draw(dt, eye, this.crowd.awake, yours, { speaker: talk.speaker, party: talk.party, face: talk.speaker ? face : null, loud }, this.hero);
   }
   /** where the top of somebody's head is: a name hangs over it */
   crown(key: string): Crown { return this.view.crown(key); }

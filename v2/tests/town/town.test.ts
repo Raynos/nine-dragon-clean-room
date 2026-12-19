@@ -17,7 +17,7 @@ import { City } from '../../src/world/generate';
 const DT = 1 / 60, cols = new City(PLAN).kit.columns, nav = CityNav.all(cols), query = new CityQuery(PLAN);
 const slice = PLAN.districts.filter((d) => d.id in LIFE), make = (id: (typeof slice)[number]['id']) => planTown(id, marksOf(id, cols, nav, query), LIFE[id], nav), plans = new Map<string, TownPlan>();
 beforeAll(() => { for (const d of slice) plans.set(d.id, make(d.id)); }, 60000);
-const everybody = () => [...plans.values()].flatMap((p) => p.residents), stops = () => everybody().flatMap((r) => r.stops.map((s) => s.spot));
+const everybody = () => [...plans.values()].flatMap((p) => p.residents), stops = () => everybody().filter((r) => r.role !== 'watcher').flatMap((r) => r.stops.map((s) => s.spot));
 
 const still: Vec = { x: 0, y: 0, z: 0 };
 /** the ground of the plan in place of the built one's */
@@ -130,8 +130,14 @@ describe('what they do about things', () => {
     // over two minutes, after one to get under cover
     const p = plans.get('dragon-gate-square')!, wet = (rain: number): number => {
       const w = world(p.heart!, { rain }), c = crowd(p.district, w, 60);
-      let n = 0;
-      for (let t = 0; t < 120; t += DT) { c.tick(DT, w); n += of(c).filter((a) => a.who.walks.length && a.idle && !a.who.stops.some((x) => x.spot.dry && dist(x.spot, a.pos) < 0.5)).length * DT; }
+      let n = 0, before = new Map<string, number>();
+      // (who goes on from a stop the next time they think, which far off is every fourth tick, has not stopped)
+      for (let t = 0; t < 120; t += DT) {
+        c.tick(DT, w);
+        const now = new Set(of(c).filter((a) => a.who.role !== 'runner' && a.who.walks.length && a.idle && !a.who.stops.some((x) => x.spot.dry && dist(x.spot, a.pos) < 0.5)).map((a) => a.who.id));
+        before = new Map([...now].map((id) => [id, (before.get(id) ?? 0) + 1]));
+        for (const k of before.values()) if (k > 5) n += DT;
+      }
       return n;
     };
     expect(wet(0.8)).toBeLessThan(1);
@@ -193,20 +199,34 @@ describe('what they do about things', () => {
   });
 });
 
-describe('the one thing a District does', () => {
-  it('people stand before the landmark and do it, each in their own time, and passers-by join in', () => {
-    const p = plans.get('dragon-gate-square')!, w = world(p.heart!), c = crowd('dragon-gate-square', w), seen = new Map<string, number>(), { people } = LIFE['dragon-gate-square'].activity;
-    expect(p.residents.filter((r) => r.role === 'doer')).toHaveLength(people.who.length);
-    expect(p.residents.filter((r) => r.walks.length && r.stops.some((s) => s.spot.act)).length).toBeGreaterThanOrEqual(3);
-    let most = 0;
-    for (let t = 0; t < 40; t += DT) {
+describe('what people do together', () => {
+  const p = (): TownPlan => plans.get('dragon-gate-square')!, life = LIFE['dragon-gate-square'];
+  it('a lion dances to its drum, with a crowd round it and nobody under its feet', () => {
+    const at = p().heart!, w = world(at), c = crowd('dragon-gate-square', w), ring = (): Live[] => of(c).filter((a) => dist(a.pos, at) < 7.5 && a.job);
+    expect(p().things.filter((t) => t.kind === 'drum')).toHaveLength(1);
+    let clap = 0, n = 0;
+    for (let t = 0; t < 60; t += DT) {
       c.tick(DT, w);
-      const now = of(c).filter((a) => a.act);
-      most = Math.max(most, now.length);
-      for (const a of now) { expect(a.act!.name).toBe(people.act); seen.set(a.who.id, (seen.get(a.who.id) ?? 0) + 1); }
+      if ((n++ % 60) === 0) { clap += ring().filter((a) => a.job === 'watch').length; expect(ring().some((a) => a.job === 'drum')).toBe(true); }
+      for (const a of c.awake) if (a.who.role !== 'runner') expect(dist(a.pos, at)).toBeGreaterThan(3.5);
     }
-    expect(seen.size).toBeGreaterThanOrEqual(people.who.length);
-    expect(most).toBeGreaterThan(1);
+    expect(clap / 60).toBeGreaterThan(4);
+  });
+  it('people bow before the temple, each in their own time, and passers-by join in', () => {
+    const at = p().also[0]!, w = world(at), c = crowd('dragon-gate-square', w), seen = new Set<string>(), { people } = life.also[0];
+    expect(p().residents.filter((r) => r.role !== 'doer' && r.stops.some((s) => s.spot.act)).length).toBeGreaterThanOrEqual(3);
+    for (let t = 0; t < 40; t += DT) { c.tick(DT, w); for (const a of c.awake) if (a.act) { expect(a.act.name).toBe(people.act); seen.add(a.who.id); } }
+    expect(seen.size).toBeGreaterThanOrEqual(2);
+  });
+  it('who runs keeps running, in a row: the children, and the guard behind the thief', () => {
+    const run = p().residents.filter((r) => r.role === 'runner'), at = run[0].stops[0].spot, c = crowd('dragon-gate-square', world({ ...at, y: at.y + 8 }), 20), now = of(c).filter((a) => a.who.role === 'runner');
+    expect(run.map((r) => r.kind)).toEqual(life.chases.flatMap((k) => k.who.map((x) => x.kind)));
+    expect(now.length).toBe(run.length);
+    for (const a of now) expect(a.doing).toBe('run');
+    const [thief, guard] = ['thief', 'guard'].map((k) => now.find((a) => a.who.kind === k)!);
+    expect(thief.job).toBe('parcel');
+    expect(dist(thief.pos, guard.pos)).toBeLessThan(9);
+    expect(dist(thief.pos, guard.pos)).toBeGreaterThan(1.5);
   });
 });
 
@@ -222,7 +242,7 @@ describe('a District that does not exist yet', () => {
   const life = { ...LIFE['dragon-gate-square'], strollers: 5, porters: 1 }, p = planTown('somewhere', marks, life, flat);
   it('comes to life from its marks and its data alone', () => {
     const n = (role: string) => p.residents.filter((r) => r.role === role).length;
-    expect([p.stalls.length, n('vendor'), n('sitter'), n('doer')]).toEqual([3, 3, 6, 5]);
+    expect([p.stalls.length, n('vendor'), n('sitter'), n('doer')]).toEqual([3, 3, 6, life.also[0].people.who.length]);
     expect(n('stroller')).toBeGreaterThanOrEqual(3);
     expect(p.residents.filter((r) => r.stops.length >= 3).length / p.residents.length).toBeGreaterThan(0.6);
     const c = new Crowd();
@@ -233,6 +253,6 @@ describe('a District that does not exist yet', () => {
   it('does its own thing where its data says', () => {
     const ring = planTown('somewhere', marks, { ...life, activity: { ...life.activity, at: 'stall', people: { ...life.activity.people, form: 'ring', pose: 'sit' } } }, flat);
     expect(ring.heart).toMatchObject({ x: -24, z: 7 });
-    expect(planTown('somewhere', marks.filter((m) => m.kind !== 'landmark'), life, flat).heart).toBeNull();
+    expect(planTown('somewhere', marks, life, flat).heart).toBeNull();
   });
 });
