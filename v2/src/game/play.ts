@@ -97,7 +97,7 @@ export class Play {
     const { view, dress, phone } = s, body = dress?.body ?? create({}, 1, phone ? 'heroPhone' : 'hero');
     if (!dress) view.setBody(body.group);
     this.body = new CourierBody(body, hero, fight);
-    view.onPose = (_, feet) => { const lens = this.seen!, acted = this.scenes.draw(this.dt, this.k, feet, lens); this.body.draw(this.paused ? 0 : this.dt, feet, acted); };
+    view.onPose = (m, feet) => { dress?.walked(feet, m.grounded); const lens = this.seen!, acted = this.scenes.draw(this.dt, this.k, feet, lens); this.body.draw(this.paused ? 0 : this.dt, feet, acted); };
     this.scenes = new CityScenes({ game: this.game, scene, place: s.place, hero, cam, rides: s.rides, sound: s.sound, dress, phone, town: s.town });
     this.grow = new GrowView(scene);
     this.folk = new FolkView(scene, this.game, (id) => this.scenes.crown(id) ?? s.town?.crown(id) ?? null);

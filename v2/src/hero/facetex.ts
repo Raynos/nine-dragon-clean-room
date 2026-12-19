@@ -112,7 +112,8 @@ export function faceTexture(m: HeadMarks, p: BodyParams, hair: { col: [number, n
   // under the hair the scalp is in shadow, so no pale skin shows through at the edge
   // Thin with age, the scalp is skin with a grey cast and not a painted cap.
   const bald = hair.style === 'bald', thin = m.thin, hc = bald ? [150, 140, 140] : [hair.col[0] * 600 + 24, hair.col[1] * 600 + 20, hair.col[2] * 600 + 20];
-  const full = bald ? 0.5 : 1 - 0.75 * thin;
+  // (thin hair still colours the scalp it lies on: at 0.25 the gaps between an old man's locks were bare patches)
+  const full = bald ? 0.5 : 1 - 0.42 * thin;
   // Column by column, each with its own edge: the hairline is a fringe of roots, some low, some high, never a ruled line.
   for (let X = 0; X < S; X += 2) {
     const th = thetaOfU((X + 1) / S), rag = r() * r();

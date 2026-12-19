@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Nine Dragon City progress</title>
-<meta name="claude:search" content="One progress page for Nine Dragon City, a game set in a dense vertical night city. Tabs hold what is being built now, links to play, each district with its mockups and grey builds, cutscene videos, review scores, decisions to make and a diary. You can like mockups and leave notes. Deep cinnabar red with pale jade and big night pictures; a production tracker, art gallery and build log.">
+<meta name="claude:search" content="One progress page for Nine Dragon City, a game set in a tall, sunlit, crowded vertical city. Tabs hold what is being built now, the master plan and the first slice plan, links to play, each district with its mockups and grey builds, cutscene videos, review scores, decisions to make and a diary. You can like mockups and leave notes. Deep cinnabar red with pale jade and big night pictures; a production tracker, art gallery and build log.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet">
@@ -142,6 +142,18 @@ ul.ticks li{margin-bottom:6px;max-width:66ch}
 .entry .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .entry .pic img{aspect-ratio:16/10;object-fit:cover}
 
+.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.doc p,.doc ul,.doc ol{margin:0 0 14px;max-width:70ch}
+.doc ul,.doc ol{padding-left:22px}
+.doc li{margin-bottom:8px}
+.doc h3{margin:26px 0 10px;font-size:22px}
+.doc strong{color:var(--jade)}
+.tbl{margin:6px 0 22px;overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:start;vertical-align:top;padding:10px 18px 10px 0;border-top:1px solid var(--line)}
+th{color:var(--soft);font-size:14px;border:0}
+td:first-child{font-weight:700}
+
 dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#1a0503;color:var(--ink)}
 dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
 dialog img{height:100%;object-fit:contain}
@@ -150,9 +162,9 @@ dialog p{flex:1 1 200px}
 
 @media(max-width:900px){.cards,.pairs{grid-template-columns:repeat(2,minmax(0,1fr))}.beats{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:700px){
-html{scroll-padding-top:112px}
-#tabs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:0 8px}
-#tabs a{justify-content:center;min-height:46px;padding:0 4px;gap:5px}
+html{scroll-padding-top:150px}
+#tabs .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:0 8px}
+#tabs a{justify-content:center;min-height:44px;padding:0 4px;gap:5px}
 .lanes a:first-child{display:block}
 .cards,.pairs,.pairs.wide,.grid,.opts,.entry{grid-template-columns:minmax(0,1fr)}
 .grid.four,.beats{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -166,6 +178,12 @@ html{scroll-padding-top:112px}
 .rows .st,.rows .btn{justify-self:start}
 .scores>div{grid-template-columns:minmax(0,1fr)}
 .scores p{grid-column:1}
+.cards.two{grid-template-columns:minmax(0,1fr)}
+thead{display:none}
+tr{display:block;padding:10px 0;border-top:1px solid var(--line)}
+td{display:block;border:0;padding:2px 0}
+td:not(:first-child)::before{content:attr(data-h) ": ";color:var(--soft)}
+td:empty{display:none}
 }
 </style>
 </head>
@@ -187,16 +205,18 @@ const cls=v=>v===2?'done':v===1?'now':'';
 const tracker=ds=>`<div class="track"><div class="head"><span>District</span>${D.steps.map(s=>`<span>${esc(s)}</span>`).join('')}</div>${ds.map(d=>{const doing=D.steps.filter((s,i)=>d.at[i]===1);return `<div><a href="#city-${d.id}">${esc(d.name)}<small>levels ${esc(d.levels)}</small></a>${d.at.map((v,i)=>`<span class="cell ${cls(v)}" aria-label="${esc(D.steps[i])}: ${v===2?'done':v?'now':'to do'}">${i===0&&d.shots.length?d.shots.length+' of 10':v===2?'Done':v?'Now':''}</span>`).join('')}<p class="phase">${doing.length?'Now: '+esc(doing.join(', ').toLowerCase()):d.at.some(v=>v===2)?'Mockups done. Waiting for its turn in grey':'Not started'}</p></div>`}).join('')}</div>`;
 
 const views={
-now:()=>`<header class="hero"><img src="p/2026-12-18-look-desktop-r10.jpg" alt="The game engine today: a dark rainy square with a red temple, neon signs and long reflections"><div class="wrap"><h1>Nine Dragon City <span lang="zh-Hant">九龍城</span></h1><p>We are building levels 1 to 6. This picture is from the game engine. Updated ${esc(D.updated)}.</p></div></header>`
+now:()=>`<header class="hero"><img src="n/day-c.jpg" alt="A painting of the starting square in sun after rain: a red temple, crowds, kites, a train on a bridge and tall towers against blue sky"><div class="wrap"><h1>Nine Dragon City <span lang="zh-Hant">九龍城</span></h1><p>We are building levels 1 to 6. This is a painting over our real square, and the look we are building. Updated ${esc(D.updated)}.</p></div></header>`
  +band(`<h2>Being built right now</h2><div class="lanes">${D.lanes.map(l=>`<a href="#${l.to}"><img loading="lazy" src="${esc(l.img)}" alt=""><h3>${esc(l.title)}</h3><p>${esc(l.now)}</p><p>Next: ${esc(l.next)}</p></a>`).join('')}</div>`)
  +band(`<h2>The first six Districts</h2><p class="lead">Every District goes through the same six steps, and goes round again until it is good.</p>${tracker(D.districts)}`,1)
  +band(`<h2>Waiting for you</h2><p class="lead">${D.asks.length?`${D.asks.length} choices, and neither holds anything up.`:'Nothing right now.'}</p><p style="margin-top:16px"><a class="btn" href="#decide">See the choices</a></p>`),
+
+plan:()=>band(`<h1>The plan</h1><p class="lead">Two plans. The first is what we are building now. The second is the whole game.</p><div class="cards two">${D.plans.map((p,i)=>`<a href="#plan-${p.id}"><img loading="lazy" src="${i?'n/day-b.jpg':'n/day-c.jpg'}" alt=""><h3>${esc(p.title)}</h3><p>${p.parts.length} short parts</p></a>`).join('')}</div>`,1),
 
 play:()=>band(`<h1>Play it</h1><p class="lead">${esc(D.play.main[2])}</p><p style="margin-top:18px"><a class="btn main" href="${esc(D.play.main[0])}" target="_blank" rel="noopener">${esc(D.play.main[1])}</a></p>`,1)
  +band(`<h2>The first ten minutes</h2><p class="lead">This is the run being built now, in order. Each part turns jade here when it passes on a phone and on a desktop.</p><ol class="beats">${D.play.beats.map(([t,s])=>`<li${s===2?' style="background:var(--jade)"':''}>${esc(t)}</li>`).join('')}</ol>`)
  +band(`<h2>Try one part</h2><ul class="rows">${D.play.more.map(([u,t,x])=>`<li><b>${esc(t)}</b><span>${esc(x)}</span><a class="btn" href="${esc(u)}" target="_blank" rel="noopener">Open</a></li>`).join('')}</ul>`,1),
 
-city:()=>band(`<h1>The city</h1><p class="lead">A dense, stacked, roofed-over city with an undercity below and an upper city above. Each District is designed as its own place, then joined to its neighbours.</p>${tracker(D.districts)}`,1)
+city:()=>band(`<h1>The city</h1><p class="lead">A dense, stacked city, open and sunny where you start, brighter going up, and dark only in the undercity. The mockups below are from before the change to daylight; their shapes still count, their darkness does not. Each District is designed as its own place, then joined to its neighbours.</p>${tracker(D.districts)}`,1)
  +band(`<h2>The six Districts of levels 1 to 6</h2><div class="cards">${D.districts.map(d=>`<a href="#city-${d.id}">${d.cover||d.shots.length?`<img loading="lazy" src="${esc(d.cover||(d.shots[2]||d.shots[0])[3])}" alt="">`:'<div class="blank">Mockups are coming</div>'}<h3>${esc(d.name)}</h3><p>${esc(d.idea)}</p></a>`).join('')}</div>`)
  +band(`<h2>Why we paint over the grey</h2><p class="lead">Same camera, same walls. Slide to compare. These tests used the old generated city, and they showed two things: the painter keeps the layout, and paint can make a bad layout look good. So a District has to pass on foot before it is painted.</p><div class="pairs">${D.pairs.map(([f,n],i)=>`<div><div class="pair"><img loading="lazy" src="${f}-grey.jpg" alt="${esc(n)} in grey"><img loading="lazy" src="${f}-paint.jpg" alt="${esc(n)} painted"></div><input type="range" id="pair-${i}" min="0" max="100" value="50" aria-label="Compare grey and painted, ${esc(n)}"><b>${esc(n)}</b></div>`).join('')}</div>`,1)
  +band(`<h2>How it all fits together</h2><p class="lead">Being worked out now: which Districts stay, how you get from one to the next, which way you face, and what you see far away. It will be a model here that you can turn and cut open. Until then, this is the old plan.</p><div class="grid one">${fig(['p/2026-12-18-section.jpg','The old plan, cut from north to south'])}</div><h3 style="margin-top:34px">The upper city stays locked, except for three small pockets</h3><ul class="rows">${D.upper.map(([a,b,c])=>`<li><b>${esc(a)}</b><span>${esc(b)}</span><span class="soft">${esc(c)}</span></li>`).join('')}</ul>`)
@@ -217,15 +237,16 @@ decide:()=>band(`<h1>Decisions</h1><p class="lead">None of these hold up the bui
 diary:()=>band(`<h1>Diary</h1><p class="lead">Everything that landed, newest first.</p><div style="margin-top:22px">${D.diary.map(([w,t,x,s])=>`<article class="entry"><div><time>${esc(w)}</time><h3>${esc(t)}</h3><p>${esc(x)}</p></div><div class="shots">${s.map(f=>pic(f,t)).join('')}</div></article>`).join('')}</div>`,1),
 };
 function note(id,q){return `<div data-note="${id}"><label class="note">${esc(q)} Anyone with the link can read this.<textarea id="${id}" disabled></textarea></label><p class="said" role="status"></p></div>`}
+const planPage=p=>band(`<a class="back" href="#plan">Back to the plans</a><h1>${esc(p.title)}</h1><div class="doc lead">${p.lead}</div>`,1)+band(`<div class="doc">${p.parts.map(([t,h],i)=>`<details${i<3?' open':''}><summary><h2>${t}</h2></summary><div>${h}</div></details>`).join('')}</div>`);
 const slider=(id,grey,paint,n,x)=>`<div><div class="pair"><img loading="lazy" src="${esc(grey)}" alt="${esc(n)} in grey"><img loading="lazy" src="${esc(paint)}" alt="${esc(n)} painted"></div><input type="range" id="${id}" min="0" max="100" value="50" aria-label="Compare grey and painted, ${esc(n)}"><b>${esc(n)}</b>${x||''}</div>`;
-const built=d=>d.built?band(`<h2>${esc(d.built.round)}</h2><p class="lead">${esc(d.built.text)}</p><div class="pairs wide">${d.shots.map(([k,t,,f])=>slider(`built-${d.id}-${k}`,`${d.built.from}${k.slice(0,2)}.jpg`,f,t)).join('')}</div>`):'';
+const built=d=>d.built?band(`<h2>${esc(d.built.round)}</h2><p class="lead">${esc(d.built.text)}</p><div class="pairs wide">${d.shots.map(([k,t,,f])=>slider(`built-${d.id}-${k}`,`${d.built.from}${k.slice(0,2)}.jpg`,d.built.paint?`${d.built.paint}${k.slice(0,2)}.jpg`:f,t)).join('')}</div>`):'';
 const district=(d,i)=>{const n=D.districts[(i+1)%D.districts.length];return band(`<a class="back" href="#city">Back to the city</a><h1>${esc(d.name)}</h1><p class="lead">Levels ${esc(d.levels)}. ${esc(d.idea)}</p>${d.note?`<p class="soft" style="margin-top:8px">${esc(d.note)}</p>`:''}${tracker([d])}<p style="margin-top:18px"><a class="btn" href="${esc('https://raynos.github.io/nine-dragon-clean-room/'+d.see)}" target="_blank" rel="noopener">Walk what is there today</a></p><p class="soft" style="margin-top:8px">${esc(d.seeNote||'This opens the old layout, which will be replaced.')}</p>`,1)
  +built(d)+(d.grey?band(`<h2>${esc(d.greyTitle||'In the engine')}</h2><div class="grid one">${d.grey.map(fig).join('')}</div>`,d.built?1:0):'')
  +band(`<h2>Mockups, round 1</h2>${d.shots.length?`<p class="said" data-db></p><div data-likes="slice-${d.id}"><div class="grid">${d.shots.map(([k,t,x,f])=>`<figure>${pic(f,t)}<figcaption><h3>${esc(t)}</h3><button type="button" data-k="${esc(k)}" data-n="${esc(t)}" aria-pressed="false" disabled>Like</button><p>${esc(x)}</p></figcaption></figure>`).join('')}</div><label class="note">What is right or wrong here? Anyone with the link can read this.<textarea id="slice-${d.id}" disabled></textarea></label><p class="said" role="status"></p></div>`:'<p class="lead">Not painted yet. Ten are on the way.</p>'}<p style="margin-top:22px"><a class="btn" href="#city-${n.id}">Next: ${esc(n.name)}</a></p>`,d.grey&&!d.built?1:0)};
 
-const tabs=[['now','Now'],['play','Play'],['city','City'],['scenes','Scenes'],['game','Game'],['polish','Polish'],['decide','Decide'],['diary','Diary']];
+const tabs=[['now','Now'],['plan','Plan'],['play','Play'],['city','City'],['scenes','Scenes'],['game','Game'],['polish','Polish'],['decide','Decide'],['diary','Diary']];
 $('#tabs div').innerHTML=tabs.map(([k,t])=>`<a href="#${k}">${t}${k==='decide'&&D.asks.length?`<i>${D.asks.length}</i>`:''}</a>`).join('');
-$('main').innerHTML=Object.entries(views).map(([k,f])=>`<div data-view="${k}" hidden>${f()}</div>`).join('')+D.districts.map((d,i)=>`<div data-view="city-${d.id}" hidden>${district(d,i)}</div>`).join('');
+$('main').innerHTML=Object.entries(views).map(([k,f])=>`<div data-view="${k}" hidden>${f()}</div>`).join('')+D.districts.map((d,i)=>`<div data-view="city-${d.id}" hidden>${district(d,i)}</div>`).join('')+D.plans.map(p=>`<div data-view="plan-${p.id}" hidden>${planPage(p)}</div>`).join('');
 let first=true;
 // A film loads only once its tab is open and its block unfolded, so films never hold up the pictures.
 const films=v=>$$('video[data-src]',v).forEach(x=>{if(x.closest('details:not([open])'))return;x.preload='metadata';x.src=x.dataset.src;x.removeAttribute('data-src')});
