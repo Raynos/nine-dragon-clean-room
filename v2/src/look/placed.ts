@@ -11,7 +11,7 @@ import { createLook, xform, type KitChunk, type Look } from './index';
 import { KitBatch } from './kit';
 import { OPEN, applyLight } from './day';
 import { farCity, type FarMark, type FarWall } from './far';
-import { dressInto, type PlaceInput, type PlaceMark, type PlacePart } from './place';
+import { dressInto, shadeHex, type PlaceInput, type PlaceMark, type PlacePart } from './place';
 import { bountyWall, paifang, temple } from './sets';
 import { makeShellMaterial } from './shell';
 
@@ -73,6 +73,8 @@ export class PlaceLook {
   readonly body: Body | null;
   stats = { draws: 0, tris: 0 };
   count = { parts: 0, bays: 0, marks: 0, triangles: 0, draws: 0, far: 0, ms: 0 };
+  /** where the time before play went, in ms, by step */
+  times: Record<string, number> = {};
   /** set to hold the day at one value whatever the height: 0 night, 1 day */
   dayHeld: number | null = null;
   readonly group = new THREE.Group();
@@ -92,6 +94,9 @@ export class PlaceLook {
     const t0 = performance.now(), { scene, camera } = p.view, phone = p.tier.name === 'phone';
     // a hand-built place is already open to the sky: nothing of it is cut away
     OPEN.on = false;
+    const times: Record<string, number> = {};
+    let lapAt = t0;
+    const lap = (k: string): void => { const n = performance.now(); times[k] = Math.round(n - lapAt); lapAt = n; };
     for (const o of p.hide ?? []) { o.visible = false; o.parent?.remove(o); }
     // what is built, and how far it reaches: the far shadow covers it all, the mirror lies on its commonest floor
     const min = new THREE.Vector3(Infinity, Infinity, Infinity), max = new THREE.Vector3(-Infinity, -Infinity, -Infinity), tops = new Map<number, number>();
@@ -107,6 +112,7 @@ export class PlaceLook {
     const cell = 2, size = new THREE.Vector3(64, 32, 64), fmin = new THREE.Vector3(Math.floor(p.at.x / cell) * cell - 32, Math.floor(p.at.y / cell) * cell - 8, Math.floor(p.at.z / cell) * cell - 32);
     const look = await createLook(p.renderer, scene, camera, p.tier, { fieldMin: fmin, fieldMax: fmin.clone().add(size), fieldCell: cell, mirrorLayer: MIRROR, tweak: { lights: 0, clustered: false } });
     look.kit.sinks.lamp = (l) => l;
+    lap('look');
     const me = new PlaceLook(look, p);
     me.groundY = groundY;
     me.heroAt.set(p.at.x, p.at.y, p.at.z);
@@ -122,12 +128,16 @@ export class PlaceLook {
       me.group.add(d.chunk.buildStatics());
       me.count.parts += d.count.parts; me.count.bays += d.count.bays; me.count.marks += d.count.marks; me.count.triangles += d.chunk.triangles;
     }
+    lap('dress');
     const batch = new KitBatch(look.kit);
     batch.set(chunks);
     me.group.add(batch.group);
     me.group.name = 'place';
+    lap('batch');
     // ---- the city past them ----
-    if (p.far) { const far = farCity(p.far.walls, p.far.marks, makeShellMaterial(look.ctx).material); me.group.add(far); me.count.far = far.geometry.index!.count / 3; }
+    const shell = makeShellMaterial(look.ctx).material, far = p.far ? farCity(p.far.walls, p.far.marks, shell) : null;
+    if (far) { me.group.add(far); me.count.far = far.geometry.index!.count / 3; }
+    lap('far');
     scene.add(me.group);
     // wet paving on every big level floor at that height: one mirror, one draw
     const pos: number[] = [], idx: number[] = [];
@@ -167,6 +177,9 @@ export class PlaceLook {
     camera.far = 1500;
     camera.updateProjectionMatrix();
     p.view.sun.visible = p.view.fill.visible = true;
+    // the lights are in the mirror too. Left out of it, the mirrored city is lit by the sky alone, and three keys every
+    // shader on the lights of the pass before: whatever is drawn after the paving in a frame was built a second time
+    scene.traverse((o) => { if ((o as THREE.Light).isLight) o.layers.enable(MIRROR); });
     p.view.sun.castShadow = true;
     const sh = p.view.sun.shadow;
     Object.assign(sh.camera, { left: -36, right: 36, top: 36, bottom: -36, near: 1, far: 330 });
@@ -177,6 +190,7 @@ export class PlaceLook {
     me.light(1);
     look.day.hold(mid, half + 24);
     look.day.far(p.renderer, p.at, me.blocks);
+    lap('shadow');
 
     // ---- the Courier, where the page has none of its own ----
     if (me.body) {
@@ -188,8 +202,23 @@ export class PlaceLook {
     }
 
     // the sky and the roofs from above them: what a window or a puddle has to show
-    await look.finish(new THREE.Vector3(mid.x, groundY + 30, mid.z));
+    // taken of the far city and of the place as plain blocks in the far city's material: a window or a puddle shows
+    // sky, towers and the lie of the roofs, and none of the place's own materials is built for this one picture
+    const floors: FarWall[] = [], blocks: FarMark[] = [];
+    for (const b of p.builds) for (const f of b.parts) {
+      if (f.ghost || f.soft || f.rot || Math.max(f.hx, f.hy, f.hz) < 1.5) continue;
+      if (f.shade === 'floor' && f.hy < 2) floors.push({ at: [f.x, f.y, f.z], size: [f.hx * 2, f.hy * 2, f.hz * 2], tint: 0xffffff });
+      else blocks.push({ at: [f.x, f.y, f.z], size: [f.hx * 2, f.hy * 2, f.hz * 2], hex: shadeHex(f.shade), drum: f.drum });
+    }
+    const stand = farCity(floors, blocks, shell);
+    stand.name = 'place-blocks';
+    stand.castShadow = stand.visible = false;
+    scene.add(stand);
+    await look.finish(new THREE.Vector3(mid.x, groundY + 30, mid.z), far ? [far, stand] : [stand]);
+    scene.remove(stand);
+    stand.geometry.dispose();
     me.light(1);
+    lap('sky');
     // one frame from over the paving with nothing left out: the mirror is drawn (it is not while the eye is under its
     // plane, as at the foot of the Covered Road) and every mesh is in it, so their shaders are built now and not in play
     const was = { pos: camera.position.clone(), quat: camera.quaternion.clone() }, culled: THREE.Object3D[] = [];
@@ -201,6 +230,17 @@ export class PlaceLook {
     }
     for (const o of culled) o.frustumCulled = true;
     camera.position.copy(was.pos); camera.quaternion.copy(was.quat); camera.updateMatrixWorld(true);
+    lap('warm');
+    me.times = times;
+    // (?times=1: the same on the page, for a browser with no console to read: `from` is when dressing began)
+    if (new URLSearchParams(location.search).get('times') === '1') {
+      const el = document.createElement('pre');
+      el.style.cssText = 'position:fixed;left:4px;top:160px;z-index:99999;font:10px/1.3 monospace;color:#fff;background:rgba(0,0,0,.7);margin:0;padding:3px;pointer-events:none';
+      el.textContent = `from ${Math.round(t0)} ms\n` + Object.entries({ ...times, ...look.timings }).map(([k, v]) => `${k} ${Math.round(v)}`).join('\n');
+      document.body.appendChild(el);
+      const went = (): void => { if (document.body.classList.contains('playing')) el.textContent += `\nplaying ${Math.round(performance.now())}`; else setTimeout(went, 50); };
+      went();
+    }
     p.view.onRender = () => me.frame();
     me.count.ms = performance.now() - t0;
     p.done?.(1);

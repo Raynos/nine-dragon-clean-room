@@ -345,7 +345,10 @@ export function applyLight(r: LightRig, y: number, ground: number, ease: number,
   r.sunFrom.set(s.x * 170, s.y * 170, s.z * 170);
   r.sun.color.setRGB(DAY.sunColor[0], DAY.sunColor[1], DAY.sunColor[2]);
   r.sun.intensity = DAY.sunPower * k;
-  r.sun.shadow.autoUpdate = k > 0.001;
+  // the sun's shadow: once for each call of this, so once a frame. Left to itself three draws it again for every
+  // eye in the frame, the mirror's among them
+  r.sun.shadow.autoUpdate = false;
+  r.sun.shadow.needsUpdate = k > 0.001;
   r.fill.color.setRGB(lerp(0.5, DAY.sky[0]), lerp(0.66, DAY.sky[1]), lerp(1.0, DAY.sky[2]));
   r.fill.groundColor.setRGB(lerp(0.5, DAY.bounce[0]), lerp(0.33, DAY.bounce[1]), lerp(0.26, DAY.bounce[2]));
   r.fill.intensity = lerp(r.phone ? 0.16 : 0.1, DAY.skyPower);

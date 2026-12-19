@@ -116,6 +116,12 @@ const LETTERS: Record<string, { bay: string; variant?: number; add?: readonly Ha
 };
 
 /** Dress a Build. Nothing is added to the scene: add `group` when the place should be seen. */
+/** a shade as one plain colour (0xrrggbb), about as bright as its material is by day: for a stand-in of a place */
+export function shadeHex(shade: string): number {
+  const c = (SHADES[shade] ?? SHADES.mass).c;
+  return new THREE.Color().setRGB(Math.min(1, c[0] * 3), Math.min(1, c[1] * 3), Math.min(1, c[2] * 3)).getHex();
+}
+
 export function dressPlace(look: Look, input: PlaceInput, o: { seed?: number; setPiece?: (chunk: KitChunk, mark: PlaceMark, parts: readonly PlacePart[]) => boolean } = {}): PlaceDress {
   const chunk = dressInto(look, input, o);
   const group = new THREE.Group(), statics = chunk.chunk.buildStatics(), batch = new KitBatch(look.kit);
