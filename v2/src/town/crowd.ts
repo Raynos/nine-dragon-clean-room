@@ -1,0 +1,315 @@
+// The people of the street, living their day. Everybody is somewhere on their own round (plan.ts): at a stop, or so many
+// metres along a walk. Stepping aside is a small shift off it, running away is going along it fast, whichever way leads
+// off. So nobody is ever lost, and nobody needs a path found. They are no bodies in the physics: nobody blocks anything.
+// Far from the hero they sleep, which costs nothing; they wake where the clock says they would be. No three.js here.
+import type { Vec } from '../core/hook';
+import { angDiff, clamp, hash2 } from '../core/rng';
+import type { HeroActionName } from '../hero/state';
+import type { Resident, Spot, TownPlan, Walk } from './plan';
+
+/** metres from the hero where they wake, and where they sleep again */
+export const WAKE = 62, SLEEP = 74;
+/** they run from a danger nearer than this, and stop this far off (m); it is over after this long (s) */
+const SCARED = 13, SAFE = 24, CALM = 7;
+const RUN = 4.3;
+/** how near the hero's way may come to somebody before they give way (m) */
+const ASIDE = 1.2;
+/** more rain than this and people stop nowhere wet, and hurry */
+export const SHELTER = 0.35;
+/** something falling is looked at from this far (m) */
+const SEEN = 34;
+/** nearer than this they think every tick, farther every fourth (m) */
+const FINE = 26;
+
+export interface Ball { x: number; y: number; z: number; r: number }
+/** what a step to the side needs to know: the height of the ground there, or null where there is none or a wall is in between */
+export type Feel = (from: Vec, x: number, z: number) => number | null;
+export interface World {
+  hero: Vec; vel: Vec;
+  /** 0 to 1 */
+  rain: number;
+  /** people run from these, and stop nowhere inside those */
+  danger: readonly Ball[]; keep: readonly Ball[];
+  /** is this part of the city there? */
+  ready(p: Vec): boolean;
+  feel: Feel;
+}
+export type Doing = 'stand' | 'sit' | 'walk' | 'run' | 'hide';
+export interface Live {
+  readonly who: Resident;
+  readonly pos: Vec; readonly vel: Vec;
+  facing: number;
+  doing: Doing;
+  /** what they look at, if anything */
+  look: Vec | null;
+  /** metres from the hero */
+  far: number;
+  /** are they at a stop, with time for a word? */
+  readonly idle: boolean;
+  /** what they do there (life.ts, act), `t` seconds into it */
+  act: { name: HeroActionName; t: number } | null;
+}
+
+class Person implements Live {
+  pos: Vec = { x: 0, y: 0, z: 0 };
+  vel: Vec = { x: 0, y: 0, z: 0 };
+  facing = 0;
+  doing: Doing = 'stand';
+  look: Vec | null = null;
+  far = Infinity;
+  act: Live['act'] = null;
+  next = 0;
+  awake = false;
+  /** at stop `i`, or on the walk from it to the next */
+  i = 0;
+  walk: Walk | null = null;
+  s = 0;
+  t = 0;
+  /** seconds this one is behind the clock */
+  lag = 0;
+  /** the shift off their round, and where it is going */
+  off = { x: 0, z: 0 };
+  want = { x: 0, z: 0 };
+  scared: 0 | 1 | -1 = 0;
+  calm = 0;
+  stare = 0;
+  startled: { p: Vec; at: number; for: number } | null = null;
+  asked = { x: NaN, z: NaN };
+  readonly day: number;
+  constructor(readonly who: Resident) { this.day = who.walks.length ? who.stops.reduce((n, s, i) => n + s.secs + who.walks[i].length / who.pace, 0) : Infinity; }
+  get spot(): Spot { return this.who.stops[this.i].spot; }
+  get idle(): boolean { return !this.walk && !this.scared && Math.abs(this.off.x) + Math.abs(this.off.z) < 0.2; }
+
+  /** where the clock has them, if nothing happened on the way */
+  by(clock: number): void {
+    const { who } = this;
+    this.walk = null; this.s = 0; this.i = 0; this.t = 0;
+    if (!who.walks.length) return;
+    let t = (clock - this.lag + hash2(who.seed, 3) * this.day) % this.day;
+    if (t < 0) t += this.day;
+    for (let i = 0; i < who.stops.length; i++) {
+      const { secs } = who.stops[i], w = who.walks[i], on = w.length / who.pace;
+      this.i = i;
+      if (t < secs) { this.t = t; return; }
+      if ((t -= secs) < on) { this.walk = w; this.s = t * who.pace; return; }
+      t -= on;
+    }
+  }
+  /** and the other way round: how far into their day they are */
+  hour(): number {
+    const { who } = this;
+    let t = 0;
+    for (let i = 0; i < this.i; i++) t += who.stops[i].secs + who.walks[i].length / who.pace;
+    return this.walk ? t + who.stops[this.i].secs + this.s / who.pace : t + Math.min(this.t, who.stops[this.i].secs);
+  }
+}
+
+/** the point `s` metres along a walk, and the way it goes there */
+export function along(w: Walk, s: number, out: Vec, way?: { x: number; z: number }): Vec {
+  const p = w.pts, n = p.length / 4;
+  let lo = 0, hi = n - 2;
+  while (lo < hi) { const m = (lo + hi + 1) >> 1; if (p[m * 4 + 3] <= s) lo = m; else hi = m - 1; }
+  const a = lo * 4, b = a + 4, l = p[b + 3] - p[a + 3], k = l > 1e-6 ? clamp((s - p[a + 3]) / l, 0, 1) : 1;
+  out.x = p[a] + (p[b] - p[a]) * k; out.y = p[a + 1] + (p[b + 1] - p[a + 1]) * k; out.z = p[a + 2] + (p[b + 2] - p[a + 2]) * k;
+  if (way && l > 1e-6) { const h = Math.hypot(p[b] - p[a], p[b + 2] - p[a + 2]) || 1; way.x = (p[b] - p[a]) / h; way.z = (p[b + 2] - p[a + 2]) / h; }
+  return out;
+}
+
+export class Crowd {
+  private readonly all: Person[] = [];
+  private readonly up = new Set<Person>();
+  private clock = 0;
+  private n = 0;
+  private turn = 0;
+  /** how many people the last tick thought about, for the readings */
+  thought = 0;
+
+  add(plan: TownPlan): void { for (const r of plan.residents) this.all.push(new Person(r)); }
+  get awake(): Iterable<Live> { return this.up; }
+  get size(): number { return this.up.size; }
+  get people(): number { return this.all.length; }
+
+  /** something falls: everybody who can see it looks up, the nearest first */
+  notice(p: Vec, secs = 2.4): void {
+    for (const a of this.up) {
+      const d = Math.hypot(p.x - a.pos.x, p.y - a.pos.y, p.z - a.pos.z);
+      if (d < SEEN && !a.scared && !a.startled) a.startled = { p, at: this.clock + 0.15 + d / 60 + hash2(a.who.seed, this.n) * 0.35, for: secs * (0.8 + 0.5 * hash2(a.who.seed, this.n, 1)) };
+    }
+  }
+
+  tick(dt: number, w: World): void {
+    this.clock += dt;
+    this.n++;
+    this.thought = 0;
+    this.wake(w);
+    for (const a of this.up) {
+      a.far = Math.hypot(a.pos.x - w.hero.x, a.pos.y - w.hero.y, a.pos.z - w.hero.z);
+      if (a.far > SLEEP || !w.ready(a.pos)) { this.sleep(a); continue; }
+      const fine = a.far < FINE || a.scared !== 0;
+      if (!fine && (this.n + a.who.seed) % 4) continue;
+      this.thought++;
+      this.live(a, fine ? dt : dt * 4, w);
+    }
+  }
+  /** a few of the sleepers each tick */
+  private wake(w: World): void {
+    const p = { x: 0, y: 0, z: 0 };
+    for (let k = Math.min(this.all.length, Math.ceil(this.all.length / 20)); k > 0; k--) {
+      const a = this.all[this.turn = (this.turn + 1) % this.all.length];
+      if (a.awake) continue;
+      const home = a.spot;
+      // (nobody's round is wider than this)
+      if (Math.hypot(home.x - w.hero.x, home.y - w.hero.y, home.z - w.hero.z) > WAKE + 60) continue;
+      a.by(this.clock);
+      this.place(a, p);
+      if (Math.hypot(p.x - w.hero.x, p.y - w.hero.y, p.z - w.hero.z) > WAKE || !w.ready(p)) continue;
+      Object.assign(a, { awake: true, scared: 0, calm: 0, startled: null, look: null, off: { x: 0, z: 0 }, want: { x: 0, z: 0 }, vel: { x: 0, y: 0, z: 0 }, pos: { ...p }, facing: a.walk ? a.facing : a.spot.face });
+      this.up.add(a);
+    }
+  }
+  private sleep(a: Person): void {
+    this.up.delete(a);
+    a.awake = false;
+    if (a.walk && a.walk === a.who.refuge) a.walk = null;
+    if (!Number.isFinite(a.day)) return;
+    // the day goes on from here
+    const phase = hash2(a.who.seed, 3) * a.day;
+    a.lag = (this.clock + phase - a.hour()) % a.day;
+  }
+  private place(a: Person, out: Vec, way?: { x: number; z: number }): void {
+    if (a.walk) along(a.walk, a.s, out, way); else { const s = a.spot; out.x = s.x; out.y = s.y; out.z = s.z; }
+  }
+
+  // ---------------------------------------------------------------- one of them
+  private readonly on: Vec = { x: 0, y: 0, z: 0 };
+  private readonly way = { x: 0, z: 1 };
+  private live(a: Person, dt: number, w: World): void {
+    const { who } = a, wet = w.rain > SHELTER;
+    let near: Ball | null = null, off = Infinity;
+    for (const b of w.danger) { const d = gap(a.pos, b); if (d < off) { off = d; near = b; } }
+
+    if (near && off < SCARED && !a.scared) this.bolt(a, w);
+    let pace = 0;
+    a.look = null;
+    if (a.scared) {
+      a.calm = off < SAFE ? 0 : a.calm + dt;
+      if (off < SAFE && a.walk) {
+        // the one way was wrong, or somebody cut it off
+        if (Math.floor(a.t) !== Math.floor((a.t += dt)) && off < SCARED) this.turnRound(a, w);
+        a.s += a.scared * RUN * dt;
+        pace = RUN;
+        if (a.s <= 0 || a.s >= a.walk.length) { a.s = clamp(a.s, 0, a.walk.length); pace = 0; }
+      }
+      if (near && !pace) a.look = near;
+      if (a.calm > CALM) {
+        a.scared = 0; a.t = 0;
+        // (a stroller's day goes on from here; who lives in one place walks home: below)
+        if (a.walk && a.walk !== who.refuge && a.s >= a.walk.length) this.arrive(a);
+      }
+    } else if (a.walk) {
+      const back = a.walk === who.refuge;
+      pace = who.pace * (wet && !a.spot.dry ? 1.35 : wet ? 1.12 : 1);
+      if (a.startled && this.clock > a.startled.at) pace = 0;
+      // nobody walks back into it: they watch from where they are until it is over
+      if (near && off < SAFE + 12) {
+        const on = worst(along(a.walk, clamp(a.s + (back ? -8 : 8), 0, a.walk.length), this.on), w.danger);
+        if (on < SAFE && on < off) { pace = 0; a.look = near; }
+      }
+      a.s += (back ? -1 : 1) * pace * dt;
+      if (back ? a.s <= 0 : a.s >= a.walk.length) { if (back) { a.walk = null; a.t = 0; } else this.arrive(a); }
+    } else {
+      a.t += dt;
+      if (who.walks.length && (a.t >= who.stops[a.i].secs || (wet && !a.spot.dry) || inside(a.spot, w.keep))) { a.walk = who.walks[a.i]; a.s = 0; }
+    }
+    if (a.startled && this.clock > a.startled.at) { a.look = a.startled.p; if (this.clock > a.startled.at + a.startled.for) a.startled = null; }
+
+    const { on, way } = this;
+    this.place(a, on, way);
+    this.aside(a, on, way, pace, w);
+    const quick = Math.hypot(w.vel.x, w.vel.z) > 5 || a.scared ? 4.2 : 2, gx = a.want.x - a.off.x, gz = a.want.z - a.off.z, g = Math.hypot(gx, gz), k = g > 1e-4 ? Math.min(1, (quick * dt) / g) : 0;
+    a.off.x += gx * k; a.off.z += gz * k;
+
+    const x = on.x + a.off.x, z = on.z + a.off.z, moved = Math.abs(a.off.x) + Math.abs(a.off.z) > 0.15;
+    const y = (moved ? w.feel({ x: on.x, y: on.y, z: on.z }, x, z) : null) ?? on.y;
+    const vx = (x - a.pos.x) / dt, vz = (z - a.pos.z) / dt, e = 1 - Math.exp(-12 * dt);
+    a.vel.x += (vx - a.vel.x) * e; a.vel.z += (vz - a.vel.z) * e;
+    a.pos.x = x; a.pos.y = y; a.pos.z = z;
+
+    const speed = Math.hypot(a.vel.x, a.vel.z), still = speed < 0.25 && pace === 0;
+    a.doing = a.scared && still ? 'hide' : speed > 2.6 ? 'run' : !still ? 'walk' : !a.walk && a.spot.kind === 'sit' && !moved ? 'sit' : 'stand';
+    const face = !still && speed > 0.25 ? (pace > 0 && !a.scared ? Math.atan2(way.x, way.z) + (a.walk === who.refuge ? Math.PI : 0) : Math.atan2(a.vel.x, a.vel.z)) : a.scared && near ? Math.atan2(near.x - x, near.z - z) : a.walk || moved ? a.facing : a.spot.face;
+    a.facing += angDiff(a.facing, face) * (1 - Math.exp(-(a.scared ? 12 : 7) * dt));
+    // what is done here, each in their own time
+    const does = a.idle && still ? a.spot.act : undefined;
+    if (!does || (a.act && (a.act.t += dt) > 3)) a.act = null;
+    if (does && !a.act && this.clock > a.next) { if (a.next) a.act = { name: does.name, t: 0 }; a.next = this.clock + does.every * (0.6 + 0.8 * hash2(who.seed, this.n)); }
+    // a glance at whoever comes by
+    if (!a.look && !a.act && a.far < 5.5) {
+      a.stare += dt;
+      if (a.stare < 1.6 + hash2(who.seed, 9) * 2) a.look = { x: w.hero.x, y: w.hero.y + 1.5, z: w.hero.z };
+    } else if (a.far > 9) a.stare = 0;
+  }
+  private arrive(a: Person): void { a.walk = null; a.s = 0; a.t = 0; a.i = (a.i + 1) % a.who.stops.length; }
+
+  /** off, by whichever of the two ways leads farther from it all; with none, down where they are */
+  private bolt(a: Person, w: World): void {
+    const { who } = a, ways: [Walk, number, 1 | -1, number][] = [];
+    if (a.walk) ways.push([a.walk, a.s, 1, a.i], [a.walk, a.s, -1, a.i]);
+    else if (who.walks.length) { const b = (a.i + who.walks.length - 1) % who.walks.length; ways.push([who.walks[a.i], 0, 1, a.i], [who.walks[b], who.walks[b].length, -1, b]); }
+    else if (who.refuge) ways.push([who.refuge, 0, 1, a.i]);
+    a.scared = 1; a.calm = 0; a.t = 0; a.startled = null;
+    let best = worst(a.pos, w.danger);
+    for (const [walk, s, dir, i] of ways) {
+      const d = worst(along(walk, clamp(s + dir * 14, 0, walk.length), { x: 0, y: 0, z: 0 }), w.danger);
+      if (d > best) { best = d; a.walk = walk; a.s = s; a.scared = dir; a.i = i; }
+    }
+  }
+  private turnRound(a: Person, w: World): void {
+    const at = (k: number): number => worst(along(a.walk!, clamp(a.s + k * 9, 0, a.walk!.length), { x: 0, y: 0, z: 0 }), w.danger);
+    if (at(-a.scared) > at(a.scared) + 2) a.scared = a.scared === 1 ? -1 : 1;
+  }
+
+  /** Where to stand instead, off the round: out of the hero's way, out of what is kept free, past who comes the other way. */
+  private aside(a: Person, on: Vec, way: { x: number; z: number }, pace: number, w: World): void {
+    let x = 0, z = 0, most = 1.5;
+    const dy = Math.abs(w.hero.y - on.y);
+    if (a.far < 9 && dy < 2) {
+      const speed = Math.hypot(w.vel.x, w.vel.z);
+      // the nearest they come in the next second, each going on as they are
+      const rx = on.x - w.hero.x, rz = on.z - w.hero.z, vx = way.x * pace - w.vel.x, vz = way.z * pace - w.vel.z, v2 = vx * vx + vz * vz;
+      const t = v2 > 0.01 ? clamp(-(rx * vx + rz * vz) / v2, 0, 1) : 0, cx = rx + vx * t, cz = rz + vz * t, d = Math.hypot(cx, cz);
+      if (d < ASIDE) {
+        // to the side they are already on; dead ahead, to the side they always take
+        let nx = cx / (d || 1), nz = cz / (d || 1);
+        if (speed > 0.8) {
+          const hx = -w.vel.z / speed, hz = w.vel.x / speed, side = cx * hx + cz * hz, s = Math.abs(side) > 0.15 ? Math.sign(side) : a.who.seed % 2 ? 1 : -1;
+          nx = hx * s; nz = hz * s;
+        }
+        x += nx * (ASIDE - d + 0.15); z += nz * (ASIDE - d + 0.15);
+      }
+    }
+    if (pace > 0) for (const b of this.up) {
+      if (b === a || b.far > FINE || Math.abs(b.pos.x - on.x) > 1.2 || Math.abs(b.pos.z - on.z) > 1.2 || Math.abs(b.pos.y - on.y) > 1.5) continue;
+      const bx = on.x + way.x * 0.5 - b.pos.x, bz = on.z + way.z * 0.5 - b.pos.z, d = Math.hypot(bx, bz);
+      if (d < 0.85) { const s = Math.sign(bx * -way.z + bz * way.x) || 1; x += -way.z * s * (0.85 - d); z += way.x * s * (0.85 - d); }
+    }
+    if (!pace) for (const b of w.keep) {
+      if (Math.abs(b.y - on.y) > 2.5) continue;
+      const kx = on.x - b.x, kz = on.z - b.z, d = Math.hypot(kx, kz);
+      if (d < b.r) { const n = d > 0.05 ? d : 1; x += (d > 0.05 ? kx / n : 1) * (b.r - d + 0.2); z += (d > 0.05 ? kz / n : 0) * (b.r - d + 0.2); most = 4; }
+    }
+    const l = Math.hypot(x, z);
+    if (l < 0.05) { a.want.x = a.want.z = 0; a.asked.x = NaN; return; }
+    if (l > most) { x *= most / l; z *= most / l; }
+    // is there ground, and no wall? Asked again only when the answer may be another
+    const px = on.x + x, pz = on.z + z;
+    if (Math.abs(px - a.asked.x) < 0.2 && Math.abs(pz - a.asked.z) < 0.2) return;
+    a.asked.x = px; a.asked.z = pz;
+    for (const [mx, mz] of [[x, z], [-x, -z], [-z, x], [z, -x]]) if (w.feel(on, on.x + mx, on.z + mz) !== null) { a.want.x = mx; a.want.z = mz; return; }
+    a.want.x = a.want.z = 0;
+  }
+}
+
+const gap = (p: Vec, b: Ball): number => Math.max(0, Math.hypot(p.x - b.x, (p.y - b.y) * 1.6, p.z - b.z) - b.r);
+const worst = (p: Vec, all: readonly Ball[]): number => all.reduce((n, b) => Math.min(n, gap(p, b)), Infinity);
+const inside = (p: Vec, all: readonly Ball[]): boolean => all.some((b) => Math.hypot(p.x - b.x, p.z - b.z) < b.r && Math.abs(p.y - b.y) < 2.5);

@@ -116,6 +116,13 @@ export function mouthTrack(clip, text, lang, guessed) {
     const a = Math.min(give(before), Math.max(lack / 2, lack - give(after))), b = Math.min(give(after), lack - a);
     if (before && a > 0) { before.b -= a; k.a -= a; }
     if (after && b > 0) { after.a += b; k.b += b; }
+    // said so fast that those have none to give: the ones beyond them do, and what is between moves along
+    for (const way of [1, -1]) for (let j = i + way; Math.abs(j - i) <= 3 && keys[j] && keys[j].shape !== 'mbp' && keys[j].shape !== 'fv'; j += way) {
+      const t = Math.min(give(keys[j]), Math.min(want, 0.06) - (k.b - k.a));
+      if (t <= 1e-6) continue;
+      for (let n = i + way; n !== j; n += way) { keys[n].a += way * t; keys[n].b += way * t; }
+      if (way > 0) { k.b += t; keys[j].a += t; } else { k.a -= t; keys[j].b -= t; }
+    }
   });
   const starts = [];
   for (const x of s.list) if (x.word >= 0) starts[x.word] ??= +x.a.toFixed(2);
