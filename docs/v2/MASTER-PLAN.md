@@ -42,19 +42,26 @@ with the energy of a Cyberpunk 2077 trailer.
 
 **Equal content above and below the start.** Jake, 19 December: "there must
 be equal content above and below the 250m starting point". The maze is
-below the start too, so we count from 250 m. The ground is a target; the
-test of the stack plan checks it to within 5%.
+below the start too, so we count from 250 m. The upper side may be up to
+20% smaller ("a 20% margin of error is fine"). The ground is a target; the
+test of the stack plan checks it.
 
 | Part                | Districts | Ground, m2 | Levels |
 |---------------------|-----------|------------|--------|
-| Above               | 8         | 99,000     | 12-20  |
+| Above               | 14        | 130,000    | 12-20  |
 | The start, at 250 m | 3         | 30,000     | 1-3    |
-| Below               | 8         | 99,000     | 3-12   |
+| Below               | 14        | 130,000    | 3-12   |
 
 Equal means districts, ground, levels, camps, elites, bosses, shops and
 quests. The story goes down first, so slices 1 to 3 build below and slices
-4 to 6 build as much above. Nineteen Districts: ten hubs with people and
-quests, nine set pieces with one big idea each.
+4 to 6 build as much above.
+
+**Nothing below is cut to get there.** Jake: "If you are cutting content
+below don't do that" and "Unmerge below". The first plan had 24 Districts:
+3 at the start, 14 below, 7 above. A planner merged six of them away and
+Jake was never asked. All 24 are back, and seven new ones above make the
+two sides equal: **31 Districts**. On each side seven are hubs with people
+and quests and seven are set pieces with one big idea each.
 
 | District              | Kind | Levels | Part  | Slice |
 |-----------------------|------|--------|-------|-------|
@@ -65,21 +72,39 @@ quests, nine set pieces with one big idea each.
 | Taiping Ward          | hub  | 4-5    | Below | 1     |
 | Dragon Vein           | set  | 5-6    | Below | 1     |
 | Pear Garden           | set  | 6-7    | Below | 2     |
-| Temple Street         | hub  | 7-9    | Below | 2     |
+| Throat's Foot, *back* | set  | 7      | Below | 2     |
+| Temple Street         | hub  | 7-8    | Below | 2     |
+| Sparrow Town, *back*  | hub  | 8      | Below | 2     |
+| Coffin Row            | hub  | 8-9    | Below | 2     |
+| Black Lotus, *back*   | hub  | 9      | Below | 2     |
 | Ghost Station         | hub  | 9-10   | Below | 3     |
-| Furnace Ward          | set  | 10-11  | Below | 3     |
+| Furnace Ward          | set  | 10     | Below | 3     |
+| Pump Cathedral        | set  | 10-11  | Below | 3     |
+| Pile Forest, *back*   | set  | 11     | Below | 3     |
 | Fort Ward             | hub  | 11-12  | Below | 3     |
 | Hanging Wall          | set  | 12-13  | Above | 4     |
+| Cable Cross, *new*    | hub  | 13     | Above | 4     |
 | Rooftop Town, *new*   | hub  | 13-14  | Above | 4     |
-| Kite Village          | hub  | 14-15  | Above | 4     |
+| Water Tower V., *back*| hub  | 14     | Above | 4     |
+| Rain Works, *new*     | set  | 14-15  | Above | 4     |
+| Kite Village          | hub  | 15     | Above | 4     |
 | Sky Docks, *new*      | set  | 15-16  | Above | 5     |
-| Tea Terraces          | set  | 16-17  | Above | 5     |
-| Glass Market, *new*   | hub  | 17-18  | Above | 5     |
+| Tea Terraces          | set  | 16     | Above | 5     |
+| Studio Nine, *new*    | hub  | 16-17  | Above | 5     |
+| Glass Market, *new*   | hub  | 17     | Above | 5     |
+| Visor Barracks, *new* | set  | 17-18  | Above | 5     |
+| The Balance, *back*   | set  | 18     | Above | 6     |
 | Cloud Terrace         | hub  | 18-19  | Above | 6     |
 | Spire Foot            | set  | 19-20  | Above | 6     |
 
-- **Two merges below:** Coffin Row is now a part of Temple Street, and the
-  Pump Cathedral a part of Furnace Ward.
+- **Cable Cross:** where all the cable cars meet: hanging platforms,
+  ticket gangs, fights from cabin to cabin.
+- **Rain Works:** the tanks, fans and pipes that make the city's rain.
+  Storms indoors, lightning, water that rises while you fight.
+- **Studio Nine:** where the city's adverts and films are shot. Streets
+  that are sets, actors with real guns, holograms that lie.
+- **Visor Barracks:** the company soldiers' own base. Drill decks, drone
+  racks, a break-in and a fight out.
 - **Rooftop Town:** the walled city's own roofs grown into a second town:
   shacks, aerials, water tanks, plank streets and rooftop gangs.
 - **Sky Docks:** where the flying traffic lands: cranes, cargo drones and

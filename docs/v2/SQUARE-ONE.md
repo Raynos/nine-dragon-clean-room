@@ -67,9 +67,10 @@ one lit landmark at its end.
 
 5. **Equal content above and below 250 m.** Jake: "there must be equal
    content above and below the 250m starting point". Three zones at the
-   start, eight below and eight above, about 99,000 m2 each way. The plan
-   of the stack leaves that room from the start, and one sees it overhead
-   from every open place.
+   start, fourteen below, fourteen above, about 130,000 m2 each way. Never
+   get there by cutting or merging below ("Unmerge below"). The plan of the
+   stack leaves that room from the start, and one sees it overhead from
+   every open place.
 
 ## The order
 

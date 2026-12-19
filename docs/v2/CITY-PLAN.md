@@ -25,6 +25,9 @@ The numbers are in `city-plan.json`; `city-plan.check.mjs` proves them.
 You start in the middle, at 262 m, in the sun. You go down for levels 1 to
 12 and come up for 13 to 20. Down is west and dark. Up is east and bright.
 
+**Out of date since 19 December 2026:** the list of Districts below is
+replaced by `MASTER-PLAN.md`, section 3 (31 Districts, nothing merged).
+
 ## 1. Eighteen Districts: nine hubs, nine set pieces
 
 24 was too many to hold in your head. Six were merged into their neighbour
