@@ -98,6 +98,7 @@ textarea{display:block;width:100%;max-width:760px;margin-top:6px;font:16px/1.4 A
 .pair::after{content:"";position:absolute;inset:0 auto 0 var(--x,50%);width:3px;margin-left:-1px;background:var(--jade)}
 .pairs input{width:100%;height:44px;margin:4px 0 0;accent-color:var(--jade)}
 .pairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 18px}
+.pairs.wide{grid-template-columns:repeat(2,minmax(0,1fr))}
 
 .rows{margin:18px 0 0;padding:0;list-style:none}
 .rows li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) auto;gap:4px 20px;padding:13px 0;border-top:1px solid var(--line);align-items:center}
@@ -153,7 +154,7 @@ html{scroll-padding-top:112px}
 #tabs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:0 8px}
 #tabs a{justify-content:center;min-height:46px;padding:0 4px;gap:5px}
 .lanes a:first-child{display:block}
-.cards,.pairs,.grid,.opts,.entry{grid-template-columns:minmax(0,1fr)}
+.cards,.pairs,.pairs.wide,.grid,.opts,.entry{grid-template-columns:minmax(0,1fr)}
 .grid.four,.beats{grid-template-columns:repeat(2,minmax(0,1fr))}
 .track .head{display:none}
 .track>div{grid-template-columns:repeat(6,minmax(0,1fr));padding:12px 0;row-gap:8px}
@@ -216,9 +217,11 @@ decide:()=>band(`<h1>Decisions</h1><p class="lead">None of these hold up the bui
 diary:()=>band(`<h1>Diary</h1><p class="lead">Everything that landed, newest first.</p><div style="margin-top:22px">${D.diary.map(([w,t,x,s])=>`<article class="entry"><div><time>${esc(w)}</time><h3>${esc(t)}</h3><p>${esc(x)}</p></div><div class="shots">${s.map(f=>pic(f,t)).join('')}</div></article>`).join('')}</div>`,1),
 };
 function note(id,q){return `<div data-note="${id}"><label class="note">${esc(q)} Anyone with the link can read this.<textarea id="${id}" disabled></textarea></label><p class="said" role="status"></p></div>`}
+const slider=(id,grey,paint,n,x)=>`<div><div class="pair"><img loading="lazy" src="${esc(grey)}" alt="${esc(n)} in grey"><img loading="lazy" src="${esc(paint)}" alt="${esc(n)} painted"></div><input type="range" id="${id}" min="0" max="100" value="50" aria-label="Compare grey and painted, ${esc(n)}"><b>${esc(n)}</b>${x||''}</div>`;
+const built=d=>d.built?band(`<h2>${esc(d.built.round)}</h2><p class="lead">${esc(d.built.text)}</p><div class="pairs wide">${d.shots.map(([k,t,,f])=>slider(`built-${d.id}-${k}`,`${d.built.from}${k.slice(0,2)}.jpg`,f,t)).join('')}</div>`):'';
 const district=(d,i)=>{const n=D.districts[(i+1)%D.districts.length];return band(`<a class="back" href="#city">Back to the city</a><h1>${esc(d.name)}</h1><p class="lead">Levels ${esc(d.levels)}. ${esc(d.idea)}</p>${d.note?`<p class="soft" style="margin-top:8px">${esc(d.note)}</p>`:''}${tracker([d])}<p style="margin-top:18px"><a class="btn" href="${esc('https://raynos.github.io/nine-dragon-clean-room/'+d.see)}" target="_blank" rel="noopener">Walk what is there today</a></p><p class="soft" style="margin-top:8px">${esc(d.seeNote||'This opens the old layout, which will be replaced.')}</p>`,1)
- +(d.grey?band(`<h2>${esc(d.greyTitle||'In the engine')}</h2><div class="grid one">${d.grey.map(fig).join('')}</div>`):'')
- +band(`<h2>Mockups, round 1</h2>${d.shots.length?`<p class="said" data-db></p><div data-likes="slice-${d.id}"><div class="grid">${d.shots.map(([k,t,x,f])=>`<figure>${pic(f,t)}<figcaption><h3>${esc(t)}</h3><button type="button" data-k="${esc(k)}" data-n="${esc(t)}" aria-pressed="false" disabled>Like</button><p>${esc(x)}</p></figcaption></figure>`).join('')}</div><label class="note">What is right or wrong here? Anyone with the link can read this.<textarea id="slice-${d.id}" disabled></textarea></label><p class="said" role="status"></p></div>`:'<p class="lead">Not painted yet. Ten are on the way.</p>'}<p style="margin-top:22px"><a class="btn" href="#city-${n.id}">Next: ${esc(n.name)}</a></p>`,d.grey?1:0)};
+ +built(d)+(d.grey?band(`<h2>${esc(d.greyTitle||'In the engine')}</h2><div class="grid one">${d.grey.map(fig).join('')}</div>`,d.built?1:0):'')
+ +band(`<h2>Mockups, round 1</h2>${d.shots.length?`<p class="said" data-db></p><div data-likes="slice-${d.id}"><div class="grid">${d.shots.map(([k,t,x,f])=>`<figure>${pic(f,t)}<figcaption><h3>${esc(t)}</h3><button type="button" data-k="${esc(k)}" data-n="${esc(t)}" aria-pressed="false" disabled>Like</button><p>${esc(x)}</p></figcaption></figure>`).join('')}</div><label class="note">What is right or wrong here? Anyone with the link can read this.<textarea id="slice-${d.id}" disabled></textarea></label><p class="said" role="status"></p></div>`:'<p class="lead">Not painted yet. Ten are on the way.</p>'}<p style="margin-top:22px"><a class="btn" href="#city-${n.id}">Next: ${esc(n.name)}</a></p>`,d.grey&&!d.built?1:0)};
 
 const tabs=[['now','Now'],['play','Play'],['city','City'],['scenes','Scenes'],['game','Game'],['polish','Polish'],['decide','Decide'],['diary','Diary']];
 $('#tabs div').innerHTML=tabs.map(([k,t])=>`<a href="#${k}">${t}${k==='decide'&&D.asks.length?`<i>${D.asks.length}</i>`:''}</a>`).join('');

@@ -9,9 +9,9 @@ export const lanes = [
   { id: 'first-ten', title: 'Your first ten minutes', state: 'now', to: 'play', img: 'n/play-start.jpg',
     now: 'Arrival, first quest, first scene, first fight, first level up and first shop, joined into one run you can play on a phone.',
     next: 'A link for you to play, with a list of what still fails.' },
-  { id: 'taiping', title: 'Taiping Ward in grey', state: 'now', to: 'city-taiping-ward', img: 'n/taiping-section.jpg',
-    now: 'Built by hand from a drawn plan: five places stacked round one noodle court, with fixed doorways to its neighbours.',
-    next: 'Ten grey screenshots, then the mockups again on top of them.' },
+  { id: 'taiping', title: 'Taiping Ward in grey', state: 'now', to: 'city-taiping-ward', img: 'n/taiping-grey-03.jpg',
+    now: 'The first rough version stands: streets, flats and a washing deck stacked round one noodle court. Now it gets walked, and the weak views fixed.',
+    next: 'Once it passes on foot, the mockups are painted again on top of it.' },
   { id: 'plan', title: 'How the whole city fits together', state: 'now', to: 'city', img: 'p/2026-12-18-section.jpg',
     now: 'Which Districts stay, how you get from one to the next, which way you face and what you see in the distance.',
     next: 'A 3D model here that you can turn, cut open and walk through.' },
@@ -97,7 +97,8 @@ export const districts = [
     ] },
   { id: 'taiping-ward', name: 'Taiping Ward', levels: '4 to 5', at: [1, 0, 0, 0, 0],
     idea: 'Everyone lives round Mr. Ho’s noodle pot. Streets, flats and washing lines are stacked on every side of one tall court.',
-    see: 'play/?city=1&dress=1&at=taiping-ward', seeNote: 'The link shows the old, generated version. The new one is being built.',
+    see: 'play/?city=1&dress=1&at=taiping-ward', seeNote: 'The link shows the old, generated version. The new one is below and not online yet.',
+    built: { round: 'Grey, round 1', text: 'Built by hand. Slide to compare it with the mockup. It is rough, and nobody has walked it yet. The court, Dentist Row, the deck and the edge already work. The gate, the view from the bridge, the flats and the light shaft do not yet.', from: 'n/taiping-grey-' },
     greyTitle: 'The plan it is being built from', grey: [['n/taiping-section.jpg', 'The builder’s drawing: the plan from above, two cuts through it, and what each room is for']],
     shots: [
       ['01-water-gate', 'The Water Gate', 'The way in from Eighteen Steps above.'],
@@ -247,6 +248,7 @@ export const decided = [
 
 // Newest first: [day, title, text, pictures]. Append at the top, never rewrite.
 export const diary = [
+  ['18 December', 'Taiping Ward stands in grey, built by hand', 'The first District made the new way. Five places stacked round one tall noodle court, with real doorways to Eighteen Steps, Dragon Vein and Temple Street.', ['n/taiping-grey-03.jpg', 'n/taiping-grey-02.jpg']],
   ['18 December', 'A new way of building the city', 'The generated city was a maze, so each District is now designed one at a time. Mockups for the first ones are in, and Taiping Ward is being built by hand.', ['c/slice-taiping-ward-03-noodle-court.jpg']],
   ['18 December', 'The square has people', '57 of them, with 45 spoken lines. They are not in the playable game yet.', ['n/people.jpg']],
   ['18 December', 'The cutscene, third try', 'The torn jacket is mostly fixed. The set, hair, faces and hands still are not good enough.', ['n/scene3.jpg']],
