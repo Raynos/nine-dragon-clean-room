@@ -119,6 +119,11 @@ reports are in.
   and the hook as a weapon, on a grey arena at `/v2/?arena=1` (add
   `&bot=1` to watch). Keyboard and mouse only. No person has judged
   the feel, and the hero often hides the foe in front of him.
+- **Look kit merged** (`9e9a8ac`): `v2/src/look/`, `docs/LOOK.md`, a
+  proof corner of the arrival square in `v2/look/`, six rounds in. The
+  mockup still wins on layered form, light contrast, carved detail and
+  people. Phone link: the spike's address with `/look/?tier=phone`.
+  Mist is asked on the progress page; thin is built meanwhile.
 - Running: plan fixes, then the greybox generator (Opus); the voice,
   mouth-timing and scene engine (Opus); fight buttons, melee camera
   and difficulty (Opus); the look kit (Fable); the Courier, the face

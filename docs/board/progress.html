@@ -62,12 +62,12 @@ video{display:block;width:100%;height:auto;background:#000}
 <body>
 <header class="wrap top">
   <h1>Nine Dragon City <span lang="zh-Hant">九龍城</span> progress</h1>
-  <p>The target is approved, the phone test passed, and the first real graphics are being made. Newest photos come first, and your picks are below them. Updated 18 December 2026.</p>
+  <p>The target is approved, the phone test passed, and the first real graphics are in. Newest photos come first, and your picks are below them. Updated 18 December 2026.</p>
 </header>
 
 <section class="duo" aria-label="Target beside today">
   <figure><img src="m/arrival-square-d.jpg" alt="Painted target: the arrival square in the rain, with a temple, food stalls, a bounty wall and the lit Spire above"><figcaption><b>The target.</b> The arrival square, painted as a mockup. This is a goal, not a screenshot.</figcaption></figure>
-  <figure><img src="p/2026-12-18-spike-desktop.jpg" alt="Engine today: a plain canyon street with blocky glowing signs, rain and a wet floor"><figcaption><b>The engine today.</b> A speed test with placeholder walls and signs. No graphics work has landed yet.</figcaption></figure>
+  <figure><img src="p/2026-12-18-look-desktop.jpg" alt="Engine today: a rainy square at night with a red temple, neon signs on tall walls, food stalls and a wet floor"><figcaption><b>The engine today.</b> A real picture from the game engine, made entirely in code. Still missing: people, deeper shadows, and walls with more layers.</figcaption></figure>
 </section>
 
 <section class="wrap" id="photos">
@@ -95,6 +95,7 @@ video{display:block;width:100%;height:auto;background:#000}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Newest first. shots: [file, alt]; tall: true for phone-shaped photos.
 const log=[
+ {when:'18 December',title:'The arrival square has its first real graphics',text:'Six rounds in: a temple, food stalls, neon in real Chinese, rain, and a floor that mirrors it all. Look up and you can see the sky between the towers. The painted target still wins on layered walls, strong light and shadow, and carved detail, so those come next.',shots:[['p/2026-12-18-look-phone.jpg','The square on a phone: a bounty wall under a red roof, the temple behind it, and neon signs in the rain'],['p/2026-12-18-look-up.jpg','Looking straight up from the square at a patch of cloudy sky between lit towers']]},
  {when:'18 December',title:'You can fight, in grey',text:'Thirteen kinds of foe, three weapons, and a hook that yanks foes towards you. Coloured shapes on the ground show where a hit will land. The hero still blocks the view of the foe too often, and the fight buttons for the phone are being built now.',shots:[['p/2026-12-18-fight-alley.jpg','A grey alley fight: two attacks marked on the ground around a blue capsule hero'],['p/2026-12-18-fight-crossbow.jpg','Aiming the crossbow in first person on the grey arena']]},
  {when:'18 December',title:'You can play the test course with your thumbs',text:'A stick, jump, dodge and one hook button, upright or sideways. There is a lift and a monorail to ride. Still all grey, with a capsule for the Courier.',shots:[['p/2026-12-18-touch-portrait.jpg','The grey test course on a phone held upright, with a stick and three buttons'],['p/2026-12-18-touch-landscape.jpg','The same course with the phone held sideways']]},
  {when:'18 December',title:'The whole city has a 3D plan',text:'A slice through the city from north to south. The dark shaft is Dragon\u2019s Throat, and the yellow dashes show where you can see the Spire from. Two problems turned up and are being fixed: the road districts were not joined by streets, and the streets were too low to feel like canyons.',shots:[['p/2026-12-18-section.jpg','Side view of the city plan, with districts stacked from the fort at the floor to the Spire at 500 metres, and the Throat running down through them']]},
@@ -119,6 +120,7 @@ const steps=[
 ];
 // Open decisions. Keep each id forever: saved picks are keyed by it. use: the option built meanwhile.
 const asks=[
+ {id:'look-mist',q:'How misty should the city be?',why:'Same spot, same rain. Thin mist gives darker shadows and sharper signs. Heavy mist hides the far walls.',use:'A',opts:[['A','Thin','Crisp and dark, closest to the painting.','p/2026-12-18-mist-A.jpg'],['B','Middling','Softer, with some glow in the air.','p/2026-12-18-mist-B.jpg'],['C','Heavy','Pale and quiet. Towers fade away.','p/2026-12-18-mist-C.jpg']]},
 ];
 // Answered. Newest first.
 const decided=[
