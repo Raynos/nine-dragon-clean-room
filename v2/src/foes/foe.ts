@@ -92,6 +92,7 @@ export class Foe {
   private fleeT = 0;
   private hopped = false;
   private wasOut = false;
+  private hoppedOff = -Infinity;
   private mark = { x: 0, y: 0, z: 0, t: 0 };
   private want = { x: 0, z: 0, speed: 0 };
   private readonly out: Vec = { x: 0, y: 0, z: 0 };
@@ -720,7 +721,9 @@ export class Foe {
       if (!back) return this.die('lost');
       Object.assign(this.vel, this.lob(back, 0.4));
       this.grounded = false;
-      this.hops++;
+      // (sliding off an edge touches it for a few ticks: one hop, not one a tick)
+      if (f.time - this.hoppedOff > 0.5) this.hops++;
+      this.hoppedOff = f.time;
     }
   }
 
