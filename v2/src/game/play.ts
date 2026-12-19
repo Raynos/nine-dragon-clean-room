@@ -97,7 +97,7 @@ export class Play {
     this.scenes = new CityScenes({ game: this.game, scene, place: s.place, hero, cam, rides: s.rides, sound: s.sound, dress, phone });
     this.grow = new GrowView(scene);
     this.folk = new FolkView(scene, this.game, (id) => this.scenes.draws(id));
-    this.bot = s.q.get('bot') === '1' ? new Stranger(this.game, s.rides) : null;
+    this.bot = s.q.get('bot') === '1' ? new Stranger(this.game, s.rides).holds(cam) : null;
     this.hints = new Hints(this.game);
     this.hud = new GameHud(this.game, this.hints, camera, input, s.begin.test);
     this.keep();

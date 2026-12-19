@@ -91,6 +91,7 @@ export class Foe {
   private fetched = false;
   private fleeT = 0;
   private hopped = false;
+  private wasOut = false;
   private mark = { x: 0, y: 0, z: 0, t: 0 };
   private want = { x: 0, z: 0, speed: 0 };
   private readonly out: Vec = { x: 0, y: 0, z: 0 };
@@ -210,18 +211,20 @@ export class Foe {
     }
   }
 
-  /** round the hero, by choice toward where the camera can see it */
+  /** round the hero, by choice toward where the camera can see it; out of the picture, that way and at a walk that gets there */
   private circle(g: Vec, d: number): void {
+    const f = this.fight, out = !f.inView(this);
     this.strafeT -= DT;
+    if (out && !this.wasOut) this.strafeT = 0;
+    this.wasOut = out;
     if (this.strafeT <= 0) {
-      const f = this.fight;
       this.strafeT = f.rng.range(1.2, 2.8);
       const off = angDiff(Math.atan2(-Math.sin(f.look.yaw), -Math.cos(f.look.yaw)), Math.atan2(this.pos.x - g.x, this.pos.z - g.z));
-      this.strafe = f.rng.chance(0.7) ? (off > 0 ? 1 : -1) : f.rng.sign();
+      this.strafe = out || f.rng.chance(0.7) ? (off > 0 ? 1 : -1) : f.rng.sign();
     }
     if (d < 0.01) return;
     const x = (g.x - this.pos.x) / d, z = (g.z - this.pos.z) / d;
-    if (!this.steer(-z * this.strafe, x * this.strafe, this.kind.speed * 0.35)) this.strafe = -this.strafe;
+    if (!this.steer(-z * this.strafe, x * this.strafe, this.kind.speed * (out ? 0.75 : 0.35))) this.strafe = -this.strafe;
   }
 
   /** off for a friend: to the den's back door, or the far end of wherever this is */

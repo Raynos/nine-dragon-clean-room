@@ -96,7 +96,7 @@ export class Fight {
 
     this.dens.tick();
     for (const f of [...this.foes]) f.tick();
-    this.director.grant(this.time, this.fighter.level, (foe, a, at) => foe.begin(a, at));
+    this.director.grant(this.time, this.fighter.level, (foe, a, at) => foe.begin(a, at), (foe) => !!foe.kind.hops || this.inView(foe)); // (who hops on the beat cannot wait for anybody)
     this.shots.tick();
     for (let i = this.clouds.length - 1; i >= 0; i--) if (this.clouds[i].until < this.time) this.clouds.splice(i, 1);
     if (this.inSmoke(this.hero.pos)) this.hero.stamina = Math.max(0, this.hero.stamina - M.staminaRegen * M.tick);
@@ -111,6 +111,8 @@ export class Fight {
     const h = this.hero.pos, far = (f: Foe) => Math.hypot(f.pos.x - h.x, f.pos.y - h.y, f.pos.z - h.z);
     const out: Foe[] = [];
     for (const t of this.director.tells.filter(tellLive).sort((a, b) => a.strikeAt - b.strikeAt)) if (t.foe.open && !out.includes(t.foe) && far(t.foe) < attacker) out.push(t.foe);
+    const next = this.director.waiting;
+    if (next?.open && next.awake && !out.includes(next) && far(next) < 2 * attacker) out.push(next);
     let best: Foe | null = null, bd = Infinity;
     for (const f of this.foes) {
       if (!f.open || !f.awake || out.includes(f)) continue;
@@ -128,11 +130,13 @@ export class Fight {
     const dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z, d = Math.hypot(dx, dy, dz);
     return d <= short || !this.phys.cast(a.x, a.y, a.z, dx / d, dy / d, dz / d, d - short);
   }
+  /** half the width of the picture (rad): a phone held upright shows little to the sides. The camera's framing says */
+  halfView: number = (FOES.view / 360) * TAU;
   /** roughly on the screen */
   inView(f: Foe): boolean {
     const h = this.hero.pos, dx = f.pos.x - h.x, dz = f.pos.z - h.z;
     if (Math.hypot(dx, dz) < 1) return true;
-    return Math.abs(angDiff(this.look.yaw + Math.PI, Math.atan2(dx, dz))) < (FOES.view / 360) * TAU;
+    return Math.abs(angDiff(this.look.yaw + Math.PI, Math.atan2(dx, dz))) < this.halfView;
   }
   inSmoke(p: Vec): boolean { return this.clouds.some((c) => Math.hypot(p.x - c.at.x, p.y + 0.5 - c.at.y, p.z - c.at.z) < c.r); }
   /** lost in the smoke: either one is in it, and they are not face to face */
