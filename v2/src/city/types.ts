@@ -127,6 +127,25 @@ export interface Well {
   readonly updraft?: string;
 }
 
+/** An opening in the Mass over some streets, up to the open sky: city/skies.ts. */
+export interface Sky {
+  readonly id: string;
+  readonly name: string;
+  /** What the piece of sky looks like from below: you know where you are by it. */
+  readonly shape: string;
+  readonly sections: readonly WellSection[];
+  /** The Spire may show in it. */
+  readonly spire: boolean;
+}
+/** An opening in the city's outer face: sky sideways. A box by two corners. */
+export interface Face {
+  readonly id: string;
+  readonly name: string;
+  readonly on: string;
+  readonly from: Vec3;
+  readonly to: Vec3;
+}
+
 /**
  * The parts of the story and the weather that open and close Links.
  * See docs/v2/DISTRICTS.md, "The Throat opens with the story".
@@ -301,6 +320,8 @@ export interface CityPlan {
   readonly strata: readonly Stratum[];
   readonly districts: readonly District[];
   readonly wells: readonly Well[];
+  readonly skies: readonly Sky[];
+  readonly faces: readonly Face[];
   readonly links: readonly Link[];
   readonly connections: readonly Connection[];
   readonly rides: readonly RideLine[];

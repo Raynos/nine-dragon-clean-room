@@ -2,7 +2,7 @@
 // that no line runs clear through the cube.
 import { describe, expect, it } from 'vitest';
 import { crossings } from '../../src/city/crossings';
-import { lerp3, pathLength, polyArea, samplePath, wellAt } from '../../src/city/geom';
+import { pathLength, polyArea, samplePath, wellAt } from '../../src/city/geom';
 import { CANYON, HERO, SHOP, listed } from '../../src/city/open';
 import { PLAN } from '../../src/city/plan';
 import { blocker, CityQuery } from '../../src/city/query';
@@ -120,14 +120,15 @@ describe('what a canyon shows', () => {
     expect(worst.len, worst.at).toBeLessThan(300);
   });
 
-  it('and only the Throat is a hole through every stratum', () => {
+  it('and only the Throat is a hole through every stratum: from under the Maze no other air goes up past it', () => {
     // straight up from any street or Well floor: how far the air goes
     const tall: string[] = [];
     const up = (x: number, y: number, z: number): number => { let h = 1; while (y + h < 500 && !q.at(x, y + h, z).solid) h += 2; return h; };
     for (const s of PLAN.districts.flatMap((d) => d.streets)) for (const p of samplePath(s.path, 12)) {
-      if (q.wellAt(p[0], p[1] + 2, p[2])?.id !== 'throat' && p[1] < 320 && up(...lerp3(p, p, 0)) > 140) tall.push(`${s.id} ${up(...p)} m at ${p.map((v) => v.toFixed(0))}`);
+      // (the Maze's canyon and the Roads look up at the sky; nothing under 190 m may, straight overhead)
+      if (q.wellAt(p[0], p[1] + 2, p[2])?.id !== 'throat' && p[1] < 190 && up(...p) > 140) tall.push(`${s.id} ${up(...p)} m at ${p.map((v) => v.toFixed(0))}`);
     }
-    for (const w of PLAN.wells.slice(1)) {
+    for (const w of PLAN.wells.slice(1).filter((k) => k.sections[0].y < 190)) {
       const c = wellAt(w, w.sections[0].y)!, x = c.reduce((n, p) => n + p[0], 0) / c.length, z = c.reduce((n, p) => n + p[1], 0) / c.length;
       if (up(x, w.sections[0].y + 1, z) > 190) tall.push(`${w.id} ${up(x, w.sections[0].y + 1, z)}`);
     }

@@ -1,0 +1,276 @@
+/**
+ * Where the city is open and what you stand on, as a pure function of place: 2 m columns, 3.5 m storeys, and
+ * exact sloped floors for streets, places and Links. Any column can be asked for alone and in any order, so
+ * any cell can be built alone. Streets, Wells and view cuts are carved first; what is left is the Mass.
+ */
+import { inPoly, polyDist, triDist, segDist, wellAt } from '../city/geom';
+import { SHOP } from '../city/open';
+import type { CityPlan, Link, Prism, Vec3 } from '../city/types';
+import { CELLS } from '../core/space';
+import { M } from '../metrics';
+import type { Hand, HandBox } from './hand';
+import type { Climbs, Hatch } from './rungs';
+
+/** A column's side. */
+export const COL = 2;
+export const STOREY = M.storeyHeight;
+export const LAYERS = Math.ceil(M.cubeSize / STOREY);
+/** columns a side: the 64 m cells' own 512 m, a little more than the cube */
+export const SIDE = (CELLS * M.cellSize) / COL;
+const ORIGIN = -(SIDE * COL) / 2;
+/** the middle of a column */
+export const mid = (i: number): number => ORIGIN + (i + 0.5) * COL;
+export const colOf = (v: number): number => Math.floor((v - ORIGIN) / COL);
+export const inCube = (x: number, z: number): boolean => Math.abs(x) < M.cubeSize / 2 && Math.abs(z) < M.cubeSize / 2;
+export const corner = (i: number): number => ORIGIN + i * COL;
+
+/** 'ledge' is the Mass's own top: a shop roof, a Well's ledge. 'slot' is the stepped floor of a view cut. */
+export type FloorKind = 'street' | 'place' | 'link' | 'stop' | 'ledge' | 'slot';
+export interface Floor {
+  readonly y: number;
+  readonly kind: FloorKind;
+  /** The Street, Place, Link or Station it belongs to; '' for a ledge. */
+  readonly id: string;
+  /** Solid under it down to its storey's foot; else a deck, DECK m thick. */
+  ground: boolean;
+  /** Heights of its corners: (x0,z0), (x1,z0), (x1,z1), (x0,z1). */
+  readonly corners: readonly [number, number, number, number];
+}
+export interface Column {
+  readonly open: Uint8Array;
+  /** Lowest first, ledges and slots too. */
+  readonly floors: readonly Floor[];
+}
+export const DECK = 0.5;
+/** Two floors nearer than this in height are one floor, blended. */
+const SAME = 2.3;
+/** Least height between two floors of one column. */
+const HEAD = 3.4;
+
+interface Way { a: Vec3; b: Vec3; half: number; wide: number; open: number; id: string; kind: 'street' | 'link' | 'stop' }
+interface Tube { a: Vec3; b: Vec3; r: number; below: number }
+interface Pad { poly: Prism['poly']; y: number; clear: number; id: string; well: boolean }
+interface Bucket { ways: Way[]; pads: Pad[]; tubes: Tube[]; bodies: Prism[]; hatches: Hatch[]; carve: HandBox[]; fill: HandBox[] }
+
+const BUCKET = 16;
+const B = (SIDE * COL) / BUCKET;
+
+export class Columns {
+  private readonly memo = new Map<number, Column>();
+  private readonly buckets: Bucket[] = Array.from({ length: B * B }, () => ({ ways: [], pads: [], tubes: [], bodies: [], hatches: [], carve: [], fill: [] }));
+  private readonly wells: { at: (y: number) => readonly (readonly [number, number])[] | null; y0: number; y1: number; box: number[] }[];
+  private readonly cuts: { c: CityPlan['viewCuts'][number]; low: number; box: number[] }[];
+
+  constructor(readonly plan: CityPlan, readonly hand: Hand, climbs: Climbs) {
+    const way = (path: readonly Vec3[], w: Omit<Way, 'a' | 'b'>): void => path.slice(1).forEach((b, i) => {
+      const a = path[i], pad = w.wide + 3;
+      this.each(Math.min(a[0], b[0]) - pad, Math.max(a[0], b[0]) + pad, Math.min(a[2], b[2]) - pad, Math.max(a[2], b[2]) + pad, (k) => k.ways.push({ ...w, a, b }));
+    });
+    const tube = (a: Vec3, b: Vec3, r: number, below = r): void => {
+      this.each(Math.min(a[0], b[0]) - r - 1, Math.max(a[0], b[0]) + r + 1, Math.min(a[2], b[2]) - r - 1, Math.max(a[2], b[2]) + r + 1, (k) => k.tubes.push({ a, b, r, below }));
+    };
+    const over = (poly: Prism['poly'], put: (b: Bucket) => void): void => {
+      const xs = poly.map((p) => p[0]), zs = poly.map((p) => p[1]);
+      this.each(Math.min(...xs) - 3, Math.max(...xs) + 3, Math.min(...zs) - 3, Math.max(...zs) + 3, put);
+    };
+    for (const d of plan.districts) {
+      for (const s of d.streets) way(s.path, { half: s.width / 2, wide: s.gap / 2, open: s.open, id: s.id, kind: 'street' });
+      for (const p of d.places) over(p.poly, (k) => k.pads.push({ poly: p.poly, y: p.y, clear: p.clear, id: p.id, well: p.well !== undefined }));
+      for (const b of d.landmark.body) over(b.poly, (k) => k.bodies.push(b));
+    }
+    for (const l of plan.links) {
+      if (isPaved(l)) way(l.path, { half: l.width / 2, wide: l.width / 2, open: 4.6, id: l.id, kind: 'link' });
+      else if (l.kind === 'updraft') l.path.slice(1).forEach((b, i) => tube(l.path[i], b, i + 2 === l.path.length ? 3.2 : M.updraftRadius + 0.8, 0));
+    }
+    for (const [a, b] of climbs.shafts) tube(a, b, 2.8, 0);
+    for (const h of climbs.hatches) this.each(h.at[0] - 3, h.at[0] + 3, h.at[2] - 3, h.at[2] + 3, (k) => k.hatches.push(h));
+    for (const o of plan.overlooks) tube(o.a, o.b, o.half);
+    for (const r of plan.rides) {
+      (r.loop ? [...r.path, r.path[0]] : r.path).forEach((b, i, all) => { if (i) tube(all[i - 1], b, 3, 1.5); });
+      for (const s of r.stations) {
+        // the platform stops short of the car
+        const l = Math.hypot(s.at[0] - s.door[0], s.at[2] - s.door[2]), t = Math.max(0.35, (l - 2.6) / l);
+        const end: Vec3 = [s.door[0] + (s.at[0] - s.door[0]) * t, s.at[1], s.door[2] + (s.at[2] - s.door[2]) * t];
+        way([s.door, end], { half: 2, wide: 2, open: 5, id: s.id, kind: 'stop' });
+      }
+    }
+    for (const [list, key] of [[hand.carve, 'carve'], [hand.fill, 'fill']] as const) {
+      for (const h of list) this.each(h.from[0], h.to[0], h.from[2], h.to[2], (k) => k[key].push(h));
+    }
+    for (const f of plan.faces) this.each(f.from[0], f.to[0], f.from[2], f.to[2], (k) => k.carve.push(f));
+    this.wells = [...plan.wells, ...plan.skies].map((w) => {
+      const pts = w.sections.flatMap((s) => s.poly), byLayer = new Map<number, readonly (readonly [number, number])[] | null>();
+      return {
+        y0: w.sections[0].y, y1: w.sections[w.sections.length - 1].y, box: bounds(pts, 0),
+        at: (y) => { if (!byLayer.has(y)) byLayer.set(y, wellAt(w, y)); return byLayer.get(y)!; },
+      };
+    });
+    this.cuts = plan.viewCuts.map((c) => ({
+      c, low: Math.min(c.a[1], c.b[1], c.target[1]) - M.pivotTall,
+      box: bounds([c.a, c.b, c.target].map((p) => [p[0], p[2]] as const), c.half + 1),
+    }));
+  }
+
+  private each(x0: number, x1: number, z0: number, z1: number, put: (b: Bucket) => void): void {
+    const k = (v: number): number => Math.max(0, Math.min(B - 1, Math.floor((v - ORIGIN) / BUCKET)));
+    for (let i = k(x0); i <= k(x1); i++) for (let j = k(z0); j <= k(z1); j++) put(this.buckets[i * B + j]);
+  }
+  private bucket(x: number, z: number): Bucket {
+    const k = (v: number): number => Math.max(0, Math.min(B - 1, Math.floor((v - ORIGIN) / BUCKET)));
+    return this.buckets[k(x) * B + k(z)];
+  }
+
+  at(i: number, j: number): Column {
+    const key = i * 1024 + j;
+    let c = this.memo.get(key);
+    if (!c) this.memo.set(key, (c = this.make(i, j)));
+    return c;
+  }
+  openAt(i: number, j: number, k: number): boolean {
+    return k >= 0 && k < LAYERS && this.at(i, j).open[k] === 1;
+  }
+  /** Nothing solid at this point (decks and pieces aside). */
+  clear(x: number, y: number, z: number): boolean {
+    const i = colOf(x), j = colOf(z), k = Math.floor(y / STOREY);
+    if (!this.openAt(i, j, k)) return false;
+    return !this.at(i, j).floors.some((f) => f.ground && Math.floor(f.y / STOREY) === k && y < f.y);
+  }
+  /** The floor a faller from (x, y, z) meets. */
+  floorUnder(i: number, j: number, y: number): Floor | null {
+    const fs = this.at(i, j).floors;
+    for (let n = fs.length - 1; n >= 0; n--) if (fs[n].y <= y) return fs[n];
+    return null;
+  }
+  /** Let columns go that no loaded cell needs. */
+  forget(): void { this.memo.clear(); }
+
+  private make(i: number, j: number): Column {
+    const open = new Uint8Array(LAYERS), x = mid(i), z = mid(j);
+    // outside there is only air
+    if (!inCube(x, z)) return { open: open.fill(1), floors: [] };
+    const bk = this.bucket(x, z);
+    const slot = new Uint8Array(LAYERS);
+    const carve = (y0: number, y1: number): void => {
+      for (let k = Math.max(0, Math.floor(y0 / STOREY + 1e-6)); k < LAYERS && k * STOREY < y1 - 1e-6; k++) open[k] = 1;
+    };
+    // ---- streets and places: their floors, and the air over them
+    const cand: { y: number; w: number; id: string; kind: FloorKind; open: number }[] = [];
+    for (const s of bk.ways) {
+      const [d, y] = beside(s, x, z);
+      if (d < s.half + 0.9) { cand.push({ y, w: (1 - d / (s.half + 2.6)) * (s.kind === 'street' ? 1 : 0.8), id: s.id, kind: s.kind, open: s.open }); }
+      else if (d < s.wide + 0.9) carve(Math.ceil((y + SHOP) / STOREY) * STOREY, y + s.open);
+    }
+    for (const p of bk.pads) {
+      if (polyDist(p.poly, x, z) > 0.9) continue;
+      if (!p.well && this.wells.slice(0, this.plan.wells.length).some((w) => { const s = w.at(p.y); return s && p.y > w.y0 + 1 && inPoly(s, x, z); })) continue;
+      cand.push({ y: p.y, w: 0.05, id: p.id, kind: 'place', open: p.clear });
+    }
+    // ---- Wells, rides, ladders, holes to look through
+    for (const w of this.wells) {
+      if (x < w.box[0] || x > w.box[1] || z < w.box[2] || z > w.box[3]) continue;
+      for (let k = Math.floor(w.y0 / STOREY); k < LAYERS && k * STOREY < w.y1; k++) {
+        const s = w.at(Math.min(w.y1, Math.max(w.y0, (k + 0.5) * STOREY)));
+        if (s && inPoly(s, x, z)) open[k] = 1;
+      }
+    }
+    for (const t of bk.tubes) {
+      const top = Math.max(t.a[1], t.b[1]) + t.r, low = Math.min(t.a[1], t.b[1]) - t.below;
+      for (let k = Math.max(0, Math.floor(low / STOREY)); k < LAYERS && k * STOREY < top; k++) {
+        const y = (k + 0.5) * STOREY;
+        if (segDist([x, Math.max(low, Math.min(top, y)), z], t.a, t.b) < t.r + 0.6) open[k] = 1;
+      }
+    }
+    // ---- view cuts, two storeys at a step, so their floor is a stair for nobody
+    for (const { c, low, box } of this.cuts) {
+      if (x < box[0] || x > box[1] || z < box[2] || z > box[3]) continue;
+      for (let k = 0; k + 1 < LAYERS; k += 2) {
+        if (k * STOREY < low - 0.01) continue;
+        if (![0, 0.5, 1, 1.5, 2].some((h) => triDist([x, (k + h) * STOREY, z], c.a, c.b, c.target) <= c.half)) continue;
+        for (const n of [k, k + 1]) if (!open[n]) { open[n] = 1; slot[n] = 1; }
+      }
+    }
+    // ---- floors: near ones are one floor, blended; too close to stand between, the nearer street wins
+    cand.sort((a, b) => a.y - b.y);
+    const groups: { y: number; w: number; id: string; kind: FloorKind; last: number; open: number; top: number }[] = [];
+    for (const c of cand) {
+      const g = groups[groups.length - 1];
+      if (g && c.y - g.last < SAME) {
+        g.last = c.y; g.top = Math.max(g.top, c.y + c.open);
+        if (c.w > g.w) Object.assign(g, { w: c.w, id: c.id, kind: c.kind, y: c.y });
+      } else groups.push({ ...c, last: c.y, top: c.y + c.open });
+    }
+    for (let n = 0; n + 1 < groups.length;) {
+      if (groups[n + 1].y - groups[n].y < HEAD) { groups.splice(groups[n].w >= groups[n + 1].w ? n + 1 : n, 1); n = Math.max(0, n - 1); } else n++;
+    }
+    const floors: Floor[] = [];
+    for (const g of groups) {
+      // (the Mass's own storeys top out on the grid, so a canyon's roof steps with its street)
+      carve(g.y + 0.3, g.top);
+      if (bk.hatches.some((h) => Math.abs(h.at[1] - g.y) < 1.6 && Math.hypot(h.at[0] - x, h.at[2] - z) < h.r)) continue;
+      const corners = ([[0, 0], [1, 0], [1, 1], [0, 1]] as const).map(([a, b]) => this.height(corner(i + a), corner(j + b), g.y)) as unknown as Floor['corners'];
+      const y = (corners[0] + corners[1] + corners[2] + corners[3]) / 4, k = Math.floor(Math.max(0, y) / STOREY);
+      open[k] = 1;
+      floors.push({ y, kind: g.kind, id: g.id, ground: false, corners });
+    }
+    const within = (h: HandBox): boolean => x > h.from[0] && x < h.to[0] && z > h.from[2] && z < h.to[2];
+    for (const h of bk.carve) if (within(h)) carve(h.from[1], h.to[1]);
+    for (const h of bk.fill) if (within(h)) for (let k = Math.ceil(h.from[1] / STOREY); (k + 1) * STOREY <= h.to[1] + 1e-6; k++) open[k] = 0;
+    // the open sky
+    const sky = this.skyline(x, z);
+    for (let k = Math.ceil(sky / STOREY); k < LAYERS; k++) open[k] = 1;
+    // ---- landmarks stand in all of it
+    const tops: number[] = [];
+    for (const b of bk.bodies) {
+      if (!inPoly(b.poly, x, z)) continue;
+      for (let k = Math.ceil(b.y0 / STOREY); (k + 1) * STOREY <= b.y1; k++) open[k] = 0;
+      tops.push(b.y1);
+    }
+
+    for (let n = floors.length - 1; n >= 0; n--) if (!open[Math.floor(Math.max(0, floors[n].y) / STOREY)]) floors.splice(n, 1);
+    for (const y of tops) if (open[Math.min(LAYERS - 1, Math.floor(y / STOREY))] && !floors.some((f) => Math.abs(f.y - y) < HEAD)) floors.push(flat(y, 'ledge'));
+    for (let k = 0; k < LAYERS; k++) {
+      if (!open[k] || (k > 0 && open[k - 1])) continue;
+      const own = floors.filter((f) => Math.floor(f.y / STOREY) === k).sort((a, b) => a.y - b.y)[0];
+      if (own) own.ground = true;
+      else if (!floors.some((f) => f.y >= k * STOREY && f.y - DECK < k * STOREY + 0.6)) floors.push(flat(k * STOREY, slot[k] ? 'slot' : 'ledge'));
+    }
+    floors.sort((a, b) => a.y - b.y);
+    return { open, floors };
+  }
+
+  /** The paving's height at a point, near `y`: every way and place there, weighed by how far inside it we are. */
+  private height(x: number, z: number, y: number): number {
+    const bk = this.bucket(x, z);
+    let sum = 0, all = 0, near = y, best = Infinity;
+    const add = (h: number, w: number, d: number): void => {
+      if (Math.abs(h - y) > SAME) return;
+      sum += h * w; all += w;
+      if (d < best) { best = d; near = h; }
+    };
+    for (const s of bk.ways) {
+      const [d, h] = beside(s, x, z);
+      if (d < s.half + 2.6) add(h, (1 - d / (s.half + 2.6)) ** 2 * (s.kind === 'street' ? 1 : 0.5), d);
+    }
+    for (const p of bk.pads) if (Math.abs(p.y - y) <= SAME) { const d = polyDist(p.poly, x, z); if (d < 2.4) add(p.y, 0.04 * (1 - d / 2.4), d); }
+    return all > 1e-9 ? sum / all : near;
+  }
+
+  private skyline(x: number, z: number): number {
+    const n = (v: number): number => Math.max(0, Math.min(9, Math.floor((v + 250) / 50)));
+    return this.plan.skyline[n(z)][n(x)];
+  }
+}
+
+const flat = (y: number, kind: FloorKind): Floor => ({ y, kind, id: '', ground: true, corners: [y, y, y, y] });
+
+/** Links you walk. */
+export const isPaved = (l: Link): boolean => l.kind === 'stairs' || l.kind === 'ramp' || l.kind === 'bridge';
+
+/** Plan distance from a way's line, and its height there. */
+function beside(s: Way, x: number, z: number): [number, number] {
+  const dx = s.b[0] - s.a[0], dz = s.b[2] - s.a[2], l2 = dx * dx + dz * dz;
+  const t = l2 ? Math.max(0, Math.min(1, ((x - s.a[0]) * dx + (z - s.a[2]) * dz) / l2)) : 0;
+  return [Math.hypot(x - s.a[0] - dx * t, z - s.a[2] - dz * t), s.a[1] + (s.b[1] - s.a[1]) * t];
+}
+const bounds = (pts: readonly (readonly [number, number])[], pad: number): number[] =>
+  [Math.min(...pts.map((p) => p[0])) - pad, Math.max(...pts.map((p) => p[0])) + pad, Math.min(...pts.map((p) => p[1])) - pad, Math.max(...pts.map((p) => p[1])) + pad];

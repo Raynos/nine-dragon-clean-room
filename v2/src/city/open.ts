@@ -34,7 +34,7 @@ const OPEN: Readonly<Record<string, Readonly<Record<string, number>>>> = {
     'gate-road': 60, 'hawkers-lane': 25, roofs: 35, 'wholesale-row': 30, 'arcade-west': 28, 'awning-roofs': 28, 'viaduct-street': 48, 'station-way': 12,
   },
   'eighteen-steps': {
-    'south-road': 60, 'steps-up': 45, 'steps-down': 60, 'back-steps': 28, 'funicular-walk': 30, 'dyers-stair': 30, 'tinkers-landing': 18,
+    'south-road': 60, 'steps-up': 45, 'steps-down': 60, 'back-steps': 28, 'funicular-walk': 30, 'dyers-stair': 45, 'tinkers-landing': 18,
   },
   // ---- Maze
   'pear-garden': { 'opera-street': 45, 'wall-stair': 26, 'lift-way': 30, 'rehearsal-row': 28, 'costume-lane': 9, 'mask-lane': 10 },

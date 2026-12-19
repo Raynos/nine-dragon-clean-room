@@ -7,7 +7,7 @@ import {
 } from './geom';
 import { SHOP } from './open';
 import type {
-  CityPlan, District, DistrictId, Link, Overlook, Place, Prism, Stratum, Street, Vec3, Well, WellId,
+  CityPlan, District, DistrictId, Link, Overlook, Place, Prism, Sky, Stratum, Street, Vec3, Well, WellId,
 } from './types';
 
 /** What fills a point. 'building' is inside a District, 'mass' is filler. */
@@ -49,6 +49,7 @@ export class CityQuery {
   private readonly solids: { prism: Prism; id: string }[][] = Array.from({ length: N * N }, () => []);
   private readonly holes: Overlook[][] = Array.from({ length: N * N }, () => []);
   private readonly wells: { well: Well; box: [number, number, number, number] }[];
+  private readonly skies: { sky: Sky; box: [number, number, number, number] }[];
   private readonly next = new Map<DistrictId, readonly DistrictId[]>();
   private readonly byId: Map<DistrictId, District>;
 
@@ -73,14 +74,12 @@ export class CityQuery {
       }
     }
     for (const o of plan.overlooks) this.eachColumn([[o.a[0], o.a[2]], [o.b[0], o.b[2]]], o.half, (c) => this.holes[c].push(o));
-    this.wells = plan.wells.map((well) => {
-      const pts = well.sections.flatMap((s) => s.poly);
-      return {
-        well,
-        box: [Math.min(...pts.map((p) => p[0])), Math.max(...pts.map((p) => p[0])),
-          Math.min(...pts.map((p) => p[1])), Math.max(...pts.map((p) => p[1]))],
-      };
-    });
+    const boxOf = (s: { sections: Well['sections'] }): [number, number, number, number] => {
+      const pts = s.sections.flatMap((k) => k.poly), xs = pts.map((p) => p[0]), zs = pts.map((p) => p[1]);
+      return [Math.min(...xs), Math.max(...xs), Math.min(...zs), Math.max(...zs)];
+    };
+    this.wells = plan.wells.map((well) => ({ well, box: boxOf(well) }));
+    this.skies = plan.skies.map((sky) => ({ sky, box: boxOf(sky) }));
     for (const d of plan.districts) {
       const near = new Set<DistrictId>();
       for (const l of plan.links) {
@@ -121,6 +120,17 @@ export class CityQuery {
     return null;
   }
 
+  /** Open to the sky: one of the openings over the streets, or in the outer face. */
+  skyAt(x: number, y: number, z: number): string | null {
+    for (const { sky, box } of this.skies) {
+      if (x < box[0] || x > box[1] || z < box[2] || z > box[3]) continue;
+      const poly = wellAt(sky, y);
+      if (poly && inPoly(poly, x, z)) return sky.id;
+    }
+    for (const f of this.plan.faces) if (x > f.from[0] && x < f.to[0] && y > f.from[1] && y < f.to[1] && z > f.from[2] && z < f.to[2]) return f.id;
+    return null;
+  }
+
   /** Roof height of the filler Mass here. */
   skylineAt(x: number, z: number): number {
     const i = Math.max(0, Math.min(9, Math.floor((x + 250) / 50)));
@@ -153,6 +163,7 @@ export class CityQuery {
     for (const c of this.plan.viewCuts) {
       if (triDist([x, y, z], c.a, c.b, c.target) <= c.half) return spot('view-cut', null, district, well);
     }
+    if (this.skyAt(x, y, z)) return spot('sky', null, district, well);
     for (const o of this.holes[col]) if (segDist([x, y, z], o.a, o.b) <= o.half) return spot('overlook', o.to, district, well);
     if (district) return spot('building', null, district, well);
     return spot(y > this.skylineAt(x, z) ? 'sky' : 'mass', null, null, null);

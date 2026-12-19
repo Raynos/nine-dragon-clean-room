@@ -1,5 +1,5 @@
 /** Small plan-view and 3D geometry helpers for the city plan. */
-import type { Prism, Vec2, Vec3, Well } from './types';
+import type { Prism, Vec2, Vec3, WellSection } from './types';
 
 export function inPoly(poly: readonly Vec2[], x: number, z: number): boolean {
   let inside = false;
@@ -93,7 +93,7 @@ export function pathLength(path: readonly Vec3[]): number {
 }
 
 /** The outline of a Well at height y, or null above or below it. */
-export function wellAt(well: Well, y: number): Vec2[] | null {
+export function wellAt(well: { readonly sections: readonly WellSection[] }, y: number): Vec2[] | null {
   const s = well.sections;
   if (y < s[0].y || y > s[s.length - 1].y) return null;
   let i = 0;

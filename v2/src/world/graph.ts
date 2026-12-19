@@ -1,0 +1,148 @@
+/**
+ * The walk graph of the generated city: a node for every 2 m tile of ground and every piece to stand on, an
+ * edge for every step, jump, hook, drop and updraft the kit was built for. Rides never count. It is careful:
+ * it knows no gap jump, no glide and no luck, so what it finds reachable is.
+ */
+import type { CityState, Vec3 } from '../city/types';
+import { M } from '../metrics';
+import { colOf, DECK, mid, SIDE, STOREY, type Floor } from './columns';
+import type { City } from './generate';
+import { JUMP, type KitAnchor, type Piece } from './kit';
+
+export interface GroundNode { readonly at: Vec3; readonly id: string; readonly kind: Floor['kind'] | 'piece' | 'net' }
+const HEADROOM = 1.8;
+
+export class Ground {
+  readonly nodes: GroundNode[] = [];
+  /** first node of each column's floors */
+  private readonly base = new Int32Array(SIDE * SIDE + 1);
+  private readonly pieceAt = new Map<string, number>();
+  readonly anchors: KitAnchor[] = [];
+  readonly pieces: Piece[] = [];
+  private readonly piecesBy = new Map<number, number[]>();
+
+  constructor(readonly city: City, ids: Iterable<import('../core/space').CellId>) {
+    const cols = city.kit.columns;
+    for (let i = 0; i < SIDE; i++) for (let j = 0; j < SIDE; j++) {
+      this.base[i * SIDE + j] = this.nodes.length;
+      for (const f of cols.at(i, j).floors) this.nodes.push({ at: [mid(i), f.y, mid(j)], id: f.id || f.kind, kind: f.kind });
+    }
+    this.base[SIDE * SIDE] = this.nodes.length;
+    for (const id of ids) {
+      const [ci, cj, ck] = id.split(',').map(Number), n = M.cellSize / 2;
+      const kit = city.kit.of(id, ci * n, ck * n, cj * M.cellSize, (cj + 1) * M.cellSize, n);
+      this.anchors.push(...kit.anchors);
+      this.pieces.push(...kit.pieces);
+    }
+    for (const p of this.pieces) {
+      if (p.kind === 'pipe') continue;
+      this.pieceAt.set(p.id, this.nodes.length);
+      const key = colOf(p.x) * SIDE + colOf(p.z);
+      this.piecesBy.set(key, [...(this.piecesBy.get(key) ?? []), this.nodes.length]);
+      this.nodes.push({ at: [p.x, p.y, p.z], id: p.id, kind: 'piece' });
+    }
+    for (const n of city.plan.nets) {
+      this.pieceAt.set(n.id, this.nodes.length);
+      const c = n.poly.reduce((s, p) => [s[0] + p[0] / n.poly.length, s[1] + p[1] / n.poly.length], [0, 0]);
+      this.nodes.push({ at: [c[0], n.y, c[1]], id: n.id, kind: 'net' });
+    }
+  }
+
+  node(i: number, j: number, n: number): number { return this.base[i * SIDE + j] + n; }
+  /** The ground under a point: the tile or piece a body there stands on or falls to. */
+  under(x: number, y: number, z: number): number | null {
+    const i = colOf(x), j = colOf(z);
+    if (i < 0 || j < 0 || i >= SIDE || j >= SIDE) return null;
+    const fs = this.city.kit.columns.at(i, j).floors;
+    let best: number | null = null, top = -Infinity;
+    fs.forEach((f, n) => { if (f.y <= y + 0.9 && f.y > top) { top = f.y; best = this.node(i, j, n); } });
+    for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) for (const k of this.piecesBy.get((i + a) * SIDE + j + b) ?? []) {
+      const p = this.nodes[k].at;
+      if (p[1] <= y + 0.9 && p[1] > top && Math.hypot(p[0] - x, p[2] - z) < 2.6) { top = p[1]; best = k; }
+    }
+    return best;
+  }
+
+  /** All edges in a state of the story, as two lists: to[k] and from[k]. */
+  edges(state: CityState): { out: number[][]; back: number[][] } {
+    const cols = this.city.kit.columns, out: number[][] = this.nodes.map(() => []), back: number[][] = this.nodes.map(() => []);
+    const shut = new Set(this.city.plan.links.filter((l) => !l.needs.every((n) => state[n])).map((l) => l.id));
+    const add = (a: number, b: number): void => {
+      if (shut.has(this.nodes[a].id) || shut.has(this.nodes[b].id)) return;
+      out[a].push(b); back[b].push(a);
+    };
+    const nets = state.netsCut ? [] : this.city.plan.nets;
+    const throat = this.city.plan.wells[0];
+    const drop = (a: number, y0: number, i: number, j: number, n: number, y1: number): void => {
+      // a net in the Throat catches what falls
+      const x = mid(i), z = mid(j);
+      for (const net of [...nets].sort((p, q) => q.y - p.y)) {
+        if (net.y < y0 && net.y > y1 && Math.hypot(x - this.nodes[this.pieceAt.get(net.id)!].at[0], z - this.nodes[this.pieceAt.get(net.id)!].at[2]) < 15 && throat) return add(a, this.pieceAt.get(net.id)!);
+      }
+      add(a, this.node(i, j, n));
+    };
+    const room = (i: number, j: number, lo: number, hi: number, own: Floor | null): boolean => {
+      const c = cols.at(i, j);
+      for (let k = Math.floor(lo / STOREY); k <= Math.floor(hi / STOREY); k++) if (!c.open[k]) return false;
+      return !c.floors.some((g) => g !== own && g.y - (g.ground ? g.y % STOREY : DECK) < hi && g.y > lo);
+    };
+    for (let i = 0; i < SIDE; i++) for (let j = 0; j < SIDE; j++) {
+      const here = cols.at(i, j);
+      here.floors.forEach((f, n) => {
+        const me = this.node(i, j, n);
+        if (!room(i, j, f.y + 0.1, f.y + HEADROOM, f)) return;
+        for (const [di, dj, p, q, cp, cq] of [[0, -1, 0, 1, 3, 2], [1, 0, 1, 2, 0, 3], [0, 1, 2, 3, 1, 0], [-1, 0, 3, 0, 2, 1]] as const) {
+          const a = i + di, b = j + dj;
+          if (a < 0 || b < 0 || a >= SIDE || b >= SIDE) continue;
+          const next = cols.at(a, b), e1 = (f.corners[p] + f.corners[q]) / 2;
+          let landed = false;
+          for (let m = next.floors.length - 1; m >= 0; m--) {
+            const g = next.floors[m], e2 = (g.corners[cp] + g.corners[cq]) / 2, up = e2 - e1;
+            if (up > JUMP + 0.05) continue;
+            const top = Math.max(e1, e2);
+            if (up > 0.45) {
+              // up a ledge: air over both tiles to rise through
+              if (room(i, j, f.y + 0.1, e2 + HEADROOM, f) && room(a, b, g.y + 0.1, g.y + HEADROOM, g)) add(me, this.node(a, b, m));
+              continue;
+            }
+            if (landed) break;
+            landed = true;
+            if (room(a, b, g.y + 0.1, top + HEADROOM, g) && room(i, j, top + 0.1, top + HEADROOM, f)) drop(me, e1, a, b, m, g.y);
+          }
+        }
+      });
+    }
+    // hooks, and off a piece by its edge
+    for (const a of this.anchors) {
+      if (a.needs.some((n) => !state[n])) continue;
+      const from = a.off ? this.pieceAt.get(a.off) : this.under(...a.from), to = a.on ? this.pieceAt.get(a.on) : this.under(...a.land);
+      if (from !== undefined && from !== null && to !== undefined && to !== null) add(from, to);
+    }
+    for (const p of this.pieces) {
+      const me = this.pieceAt.get(p.id);
+      if (me === undefined) continue;
+      for (const [s, w] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
+        const x = p.x + p.ax * s * (p.length / 2 + 1) - p.az * w * (p.width / 2 + 1), z = p.z + p.az * s * (p.length / 2 + 1) + p.ax * w * (p.width / 2 + 1);
+        if (!cols.clear(x, p.y + 1, z)) continue;
+        const i = colOf(x), j = colOf(z), fs = cols.at(i, j).floors;
+        for (let n = fs.length - 1; n >= 0; n--) if (fs[n].y <= p.y + 0.5) { drop(me, p.y, i, j, n, fs[n].y); break; }
+      }
+    }
+    for (const u of this.city.drafts) {
+      if (u.needs.some((n) => !state[n])) continue;
+      const l = this.city.plan.links.find((k) => k.id === u.id)!, to = this.under(...l.b.at);
+      for (let i = colOf(u.x - u.r); i <= colOf(u.x + u.r); i++) for (let j = colOf(u.z - u.r); j <= colOf(u.z + u.r); j++) {
+        cols.at(i, j).floors.forEach((f, n) => { if (f.y >= u.y0 - 1 && f.y < l.b.at[1] && to !== null) add(this.node(i, j, n), to); });
+      }
+    }
+    for (const net of nets) { const to = this.under(...net.exit.at); if (to !== null) add(this.pieceAt.get(net.id)!, to); }
+    return { out, back };
+  }
+
+  static flood(edges: readonly number[][], from: number): Uint8Array {
+    const seen = new Uint8Array(edges.length), queue = [from];
+    seen[from] = 1;
+    for (const k of queue) for (const n of edges[k]) if (!seen[n]) { seen[n] = 1; queue.push(n); }
+    return seen;
+  }
+}

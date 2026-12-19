@@ -19,6 +19,7 @@ import { METRO } from './strata/metro';
 import { OLD_STREETS } from './strata/old-streets';
 import { ROADS } from './strata/roads';
 import { ROOFS } from './strata/roofs';
+import { FACES, SKIES } from './skies';
 import { WELLS } from './wells';
 import type {
   AnchorVolume, ChaseLeg, CityPlan, CityState, Fall, LinkEnd, Net, Stratum, ViewCut,
@@ -129,6 +130,8 @@ const BASE: CityPlan = {
   strata: STRATA,
   districts: [...HEIGHTS, ...ROOFS, ...ROADS, ...MAZE, ...OLD_STREETS, ...METRO, ...FLOOR],
   wells: WELLS,
+  skies: SKIES,
+  faces: FACES,
   links: LINKS,
   connections: CONNECTIONS,
   rides: RIDES,
