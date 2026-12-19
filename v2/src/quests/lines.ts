@@ -51,7 +51,7 @@ export const QUEST_LINES = {
   'ling.who-for': { who: 'ling', lang: 'en', kind: 'story', text: "[walking backwards, nosy] You're a courier! Who's it for?", takes: two('ling.who-for') },
   'courier.by-hand': { who: 'courier', lang: 'en', kind: 'story', text: '[plain, a job is a job] Chief Engineer Ma. By hand.', takes: two('courier.by-hand') },
   'ling.everyone': { who: 'ling', lang: 'en', kind: 'story', text: '[rolling her eyes] Everyone wants her. Auntie Seven will know.', takes: two('ling.everyone') },
-  'ling.hook': { who: 'ling', lang: 'en', kind: 'story', text: '[pointing up, delighted] Not the long way. Throw your hook. Everybody does.', takes: two('ling.hook') },
+  'ling.hook': { who: 'ling', lang: 'en', kind: 'story', text: '[pointing across the square, delighted] Under the striped roof! Not the long way. Throw your hook. Everybody does.', takes: two('ling.hook') },
   'seven.weather': { who: 'seven', lang: 'en', kind: 'story', text: '[wiping a counter that is already clean] Sit. You look like weather.', takes: two('seven.weather') },
   'seven.cup': { who: 'seven', lang: 'en', kind: 'story', text: '[stops a sliding cup with one finger, not looking] It does that now.', takes: two('seven.cup') },
   'courier.level': { who: 'courier', lang: 'en', kind: 'story', text: '[eyeing the cup] Is the table level?', takes: two('courier.level') },
@@ -80,12 +80,15 @@ export const QUEST_LINES = {
   'courier.many': { who: 'courier', lang: 'en', kind: 'story', text: '[practical] How many of them?', takes: two('courier.many') },
   'pang.counted': { who: 'pang', lang: 'en', kind: 'story', text: '[after thinking about it] More than one. I stopped there.', takes: two('pang.counted') },
   'pang.step': { who: 'pang', lang: 'en', kind: 'story', text: '[calling after you] When they shout, step aside! That is what I do!', takes: two('pang.step') },
+  'boy.yard': { who: 'boy', lang: 'en', kind: 'story', text: '[shouting across a yard, young, cocky] Oi! This yard is ours! Walking costs money!', takes: two('boy.yard') },
   'boy.toll': { who: 'boy', lang: 'en', kind: 'story', text: '[young, swaggering, enjoying it] Two coins in. Four coins out.', takes: two('boy.toll') },
+  'pang.here': { who: 'pang', lang: 'en', kind: 'story', text: '[calling out, waving, hopeful] Over here! Under the tracks! Did you get it?', takes: two('pang.here') },
   'pang.three': { who: 'pang', lang: 'en', kind: 'story', text: '[straining] On three. One... [amazed] It shut. It shut!', takes: two('pang.three') },
   'pang.frame': { who: 'pang', lang: 'en', kind: 'story', text: "[pats the door, then frowns, honest] Forty years, this door. It's the frame that moved.", takes: two('pang.frame') },
   'pang.lanterns': { who: 'pang', lang: 'en', kind: 'story', text: '[helpful again] She took the West Market train. Something about lanterns.', takes: two('pang.lanterns') },
 
   // ---- 3. Every Lantern Leans
+  'yee.calls': { who: 'yee', lang: 'en', kind: 'story', text: '[calling out over a busy market, tired and warm] Lanterns! Hung straight! I think. Lanterns!', takes: two('yee.calls') },
   'yee.row': { who: 'yee', lang: 'en', kind: 'story', text: '[quiet, not wanting it to be true] Look along the row. Tell me they hang straight.', takes: two('yee.row') },
   'courier.straight': { who: 'courier', lang: 'en', kind: 'story', text: '[a kind lie] They look straight.', takes: two('courier.straight') },
   'yee.kind': { who: 'yee', lang: 'en', kind: 'story', text: '[gently] You are kind. Look again.', takes: two('yee.kind') },
@@ -94,7 +97,7 @@ export const QUEST_LINES = {
   'yee.hung': { who: 'yee', lang: 'en', kind: 'story', text: '[to himself] I hung them straight. I hang them all straight.', takes: two('yee.hung') },
   'yee.wind': { who: 'yee', lang: 'en', kind: 'story', text: '[puzzled, not accusing] Engineer Ma said it was the wind. Indoors.', takes: two('yee.wind') },
   'yee.carry': { who: 'yee', lang: 'en', kind: 'story', text: "[holding out a lit lantern like a child] Take one up to Goldfish Steps. Prove I'm only old.", takes: two('yee.carry') },
-  'yee.twice': { who: 'yee', lang: 'en', kind: 'story', text: "[brightening] Go by the awnings. Jump, then jump again. She won't spill.", takes: two('yee.twice') },
+  'yee.twice': { who: 'yee', lang: 'en', kind: 'story', text: "[brightening] Up the stairs, or over the red roofs. Jump, then jump again. She won't spill.", takes: two('yee.twice') },
   'pole.rent': { who: 'pole', lang: 'en', kind: 'story', text: '[big, slow, pleasant] Pretty lamp. This month the rent is a pretty lamp.', takes: two('pole.rent') },
   'courier.more': { who: 'courier', lang: 'en', kind: 'story', text: '[low, to themself, holding the lantern up] It leans more up here.', takes: two('courier.more') },
   'yee.not-old': { who: 'yee', lang: 'en', kind: 'story', text: '[out of breath, a small laugh that stops] So. Not old, then.', takes: two('yee.not-old') },
@@ -102,6 +105,7 @@ export const QUEST_LINES = {
   'yee.counting': { who: 'yee', lang: 'en', kind: 'story', text: '[remembering] She went to Eighteen Steps. A man there is counting stairs.', takes: two('yee.counting') },
 
   // ---- 4. The Nineteenth Step
+  'yeung.aloud': { who: 'yeung', lang: 'en', kind: 'story', text: '[counting out loud as he climbs, for anybody to hear] Thirteen! Fourteen! Fifteen!', takes: two('yeung.aloud') },
   'yeung.count': { who: 'yeung', lang: 'en', kind: 'story', text: '[counting under his breath, a step at a time] Sixteen. Seventeen. Eighteen.', takes: two('yeung.count') },
   'yeung.nineteen': { who: 'yeung', lang: 'en', kind: 'story', text: '[stops, one foot in the air] ...Nineteen.', takes: two('yeung.nineteen') },
   'yeung.sixty': { who: 'yeung', lang: 'en', kind: 'story', text: '[sore at himself] Eighteen steps, sixty years. Have I gone soft, or has the stair?', takes: two('yeung.sixty') },

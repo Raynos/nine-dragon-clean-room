@@ -89,6 +89,23 @@ describe.each([
   }, 120_000);
 });
 
+describe('the fifth quest', () => {
+  it.each(['one', 'two', 'three'])('is played through, down the stair and into the court (%s)', async (seed) => {
+    await beginSunny(1);
+    const s = await beginSunny(seed, { save: testSave('weighing-the-kitchen')! }), g = s.game, log: string[] = [], step = (n: string): void => { const h = s.hero.pos; log.push(`${g.time.toFixed(0)} s ${n} at ${h.x.toFixed(0)}, ${h.y.toFixed(0)}, ${h.z.toFixed(0)}`); };
+    let downs = 0, glided = 0, early = 0;
+    g.on((e) => { if (e.type === 'step') step(e.step.text); if (e.type === 'down') { downs++; step('down'); } });
+    while (g.time < 300 && !g.log.isDone('weighing-the-kitchen')) { s.tick(); if (s.hero.st === 'glide') glided += M.tick; if (g.fight.fighting && g.log.tracked()?.step.goal.do === 'go') early += M.tick; }
+    step(`end, glided ${glided.toFixed(1)} s`);
+    const all = [...log, `lost ${JSON.stringify(s.bot.lost)}`].join('\n');
+    console.info(all);
+    expect(g.log.isDone('weighing-the-kitchen'), all).toBe(true);
+    expect(glided, all).toBeGreaterThan(1.5); expect(early, 'a fight on the way to the quest\'s own').toBe(0);
+    expect(s.bot.lost, all).toEqual([]);
+    expect(downs, all).toBeLessThan(2);
+  }, 120_000);
+});
+
 describe('the stair below the train', () => {
   it('is free of Visors until the quest has brought them; then nobody up in the garden comes down where he can only stand and look', async () => {
     await beginSunny(1);
@@ -135,7 +152,7 @@ describe('a train that came the other way', () => {
 describe('the race down the stair', () => {
   it('has a Visor ahead all the way, close enough to want him, who gets there first unless the hero flies', async () => {
     await beginSunny(1);
-    const s = await beginSunny(5, { save: testSave('the-nineteenth-step')! }), g = s.game, gaps: number[] = [], racing = (): boolean => !!g.log.tracked()?.step.text.startsWith('Beat the Visors');
+    const s = await beginSunny(5, { save: testSave('the-nineteenth-step')! }), g = s.game, gaps: number[] = [], racing = (): boolean => !!g.log.tracked()?.step.text.startsWith('Race the Visors');
     while (g.time < 120 && !racing()) s.tick();
     const t = g.time;
     while (g.time < t + 30 && racing()) {

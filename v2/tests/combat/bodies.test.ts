@@ -91,3 +91,37 @@ it('a Red Pole and a Runner show their own blows, and only the one who fights ke
     if (kind === 'runner') expect(b.st.armed).toBe(false);
   }
 });
+
+it('a Visor shows his own blows, his lights flare as each comes and are at their brightest as it lands, and go out with him', async () => {
+  const names: Record<string, string> = { slash: 'sweep', lunge: 'thrust', drop: 'plunge', burst: 'aim', butt: 'club' };
+  for (const kind of ['visor_blade', 'visor_gunner'] as const) {
+    const seen = new Set<string>();
+    let most = 0, rose = 0;
+    for (const gap of [2.2, 5, 9]) {
+      const r = await ring({ level: 9 }), [f] = r.face([kind], gap), b = body(kind);
+      b.give(f);
+      expect(b.hero.neon.value).toBe(0);
+      let last = 0;
+      for (let i = 0; i < 16 / M.tick; i++) {
+        r.tick();
+        b.show(f, M.tick, shown(r.fight.time, r.hero.pos));
+        const n = b.hero.neon.value;
+        if (f.act && b.st.action && b.st.action.name !== 'stagger') {
+          expect(b.st.action.name, f.act.a.id).toBe(names[f.act.a.id]);
+          seen.add(f.act.a.id);
+          // (before the blow it only grows)
+          if (!f.act.tell.struck) { expect(n).toBeGreaterThanOrEqual(last - 1e-6); if (n > last) rose++; }
+        }
+        if (!f.act && f.alive) expect(n).toBe(0);
+        most = Math.max(most, n); last = f.act && !f.act.tell.struck ? n : 0;
+        if (!f.alive) break;
+      }
+      expect(b.st.carry).toBe(kind === 'visor_blade' ? 'blade' : 'long');
+      if (!f.alive) { b.show(f, M.tick, shown(r.fight.time, r.hero.pos)); expect(b.hero.neon.value).toBeLessThan(0); }
+    }
+    // (a Gunner keeps his distance from somebody who stands still: he only ever shoots here)
+    expect(seen.size, `${kind}: ${[...seen]}`).toBeGreaterThanOrEqual(kind === 'visor_blade' ? 2 : 1);
+    expect(most, kind).toBeGreaterThan(0.9);
+    expect(rose, kind).toBeGreaterThan(20);
+  }
+});

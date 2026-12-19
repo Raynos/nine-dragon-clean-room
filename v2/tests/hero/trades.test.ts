@@ -77,3 +77,69 @@ describe('Auntie Seven and Conductor Pang', () => {
     if (id === 'seven') expect(hand).toBeLessThan(hips + 0.02); else expect(hand).toBeGreaterThan(hips);
   });
 });
+
+describe('Chief Engineer Ma', () => {
+  it('is taller than the other two and spare, in a long pale coat: nobody else in the story is that colour', () => {
+    const ma = make('ma'), o = NAMED.ma.outfit;
+    expect(ma.rig.m.H).toBeGreaterThan(make('pang').rig.m.H + 0.03);
+    expect(NAMED.ma.params.build!).toBeLessThan(0);
+    // to the shin, where a tunic ends at the thigh (the smaller the number, the longer the coat)
+    expect(o.coat!.hem).toBeLessThan(NAMED.seven.outfit.coat!.hem - 0.05);
+    // pale: lighter than anybody else's coat, and without a colour of its own
+    const light = (c: readonly number[]) => c[0] + c[1] + c[2];
+    for (const id of ['seven', 'pang'] as const) expect(light(o.coat!.col)).toBeGreaterThan(light(NAMED[id].outfit.coat!.col) + 0.5);
+    expect(Math.max(...o.coat!.col) - Math.min(...o.coat!.col)).toBeLessThan(0.2);
+    // her hands are free, and hang where they are seen: outside the skirt
+    expect(ma.anim.carry).toBeNull();
+    expect(ma.anim.armOut).toBeGreaterThan(0.05);
+    expect(make('pang').anim.armOut).toBe(0);
+  });
+
+  it('carries her drawings in a tube across her back, from the right hip to over the left shoulder', () => {
+    const h = make('ma'), o = NAMED.ma.outfit, M = h.rig.m;
+    let n = 0, lo = Infinity, hi = -Infinity, xLo = 0, xHi = 0, front = 0;
+    for (const m of h.meshes as any[]) {
+      const col = m.geometry?.getAttribute('color'), pos = m.geometry?.getAttribute('position'), mat = m.geometry?.getAttribute('mat');
+      if (!col || m.name === 'cloth') continue;
+      for (let i = 0; i < col.count; i++) {
+        // (the tube's own leather: the strap on the coat is a darker shade of it)
+        if (mat.getX(i) !== 2 || Math.abs(col.getX(i) - o.plans!.col[0]) + Math.abs(col.getY(i) - o.plans!.col[1]) + Math.abs(col.getZ(i) - o.plans!.col[2]) > 0.02) continue;
+        n++;
+        if (pos.getZ(i) > 0) front++;
+        if (pos.getY(i) < lo) { lo = pos.getY(i); xLo = pos.getX(i); }
+        if (pos.getY(i) > hi) { hi = pos.getY(i); xHi = pos.getX(i); }
+      }
+    }
+    expect(n).toBeGreaterThan(20);
+    expect(front).toBe(0);
+    expect(hi - lo).toBeGreaterThan(0.33);
+    // it stands over the shoulder, where it is seen from the front
+    expect(hi).toBeGreaterThan(M.shY + 0.04);
+    expect(xLo).toBeLessThan(-0.08); expect(xHi).toBeGreaterThan(0.08);
+  });
+
+  it('has a small lamp over her heart that is lit, and is nothing but a light', () => {
+    for (const tier of ['npc', 'npcPhone'] as const) {
+      const h = make('ma', tier), M = h.rig.m, c = NAMED.ma.outfit.plans!.lamp;
+      let n = 0, mixed = 0, wide = 0;
+      for (const m of h.meshes as any[]) {
+        const mat = m.geometry?.getAttribute('mat'), pos = m.geometry?.getAttribute('position'), col = m.geometry?.getAttribute('color'), idx = m.geometry?.index;
+        if (!mat || m.name === 'cloth') continue;
+        const xs: number[] = [];
+        for (let i = 0; i < mat.count; i++) if (mat.getX(i) === 9) {
+          n++; xs.push(pos.getX(i));
+          expect(pos.getZ(i)).toBeGreaterThan(0.05);
+          expect(pos.getY(i)).toBeGreaterThan(M.hipsY + 0.2); expect(pos.getY(i)).toBeLessThan(M.shY);
+          expect(col.getX(i)).toBeCloseTo(c[0], 3); expect(col.getZ(i)).toBeCloseTo(c[2], 3);
+        }
+        if (xs.length) wide = Math.max(...xs) - Math.min(...xs);
+        for (let i = 0; i < idx.count; i += 3) { const a = mat.getX(idx.getX(i)) === 9, b = mat.getX(idx.getX(i + 1)) === 9, d = mat.getX(idx.getX(i + 2)) === 9; if ((a || b || d) && !(a && b && d)) mixed++; }
+      }
+      expect(n, tier).toBeGreaterThan(8);
+      expect(mixed, tier).toBe(0);
+      // small: a thing of two fingers' breadth
+      expect(wide, tier).toBeLessThan(0.05);
+    }
+  });
+});
+

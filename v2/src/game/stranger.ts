@@ -69,6 +69,15 @@ export class Stranger {
       if (game.fight.hero.hook) { if (this.n % 30 === 0) hand.tap('grapple'); } else if (Math.hypot(t.at.x - h.x, t.at.z - h.z) > 3) this.toward(t.at, 0.6);
       return;
     }
+    // off the edge at it, the umbrella up, and folded over the place
+    const leap = game.leaping, hero = game.fight.hero;
+    if (leap && !hero.grounded) {
+      const far = Math.hypot(leap.x - h.x, leap.z - h.z);
+      this.toward(leap);
+      if (hero.st !== 'glide') { if (far > 5) hand.press('jump'); } else { hand.release('jump'); if (far < 4 && this.n % 30 === 0) hand.tap('jump'); }
+      return;
+    }
+    hand.release('jump');
     if (t.dist < 1.3) return;
     this.toward(t.go);
     // no nearer for a while: a jump at it, then a step to one side, then the other

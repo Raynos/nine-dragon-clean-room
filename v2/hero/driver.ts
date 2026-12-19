@@ -9,7 +9,7 @@ import { ground, RAMP, STAIRS } from './stage';
 export const SCENARIOS = ['idle', 'walk', 'run', 'sprint', 'startstop', 'turn', 'circle', 'jump', 'fall', 'hardland', 'dive', 'glide', 'dodge',
   'climb', 'ladder', 'hook', 'pull', 'draw', 'sword', 'swordrun', 'ramp', 'stairs', 'talk', 'reel',
   // a foe's: what the fight view asks of a body (combat/bodies.ts)
-  'foe', 'chop', 'aim', 'club', 'whistle', 'haymaker', 'backhand', 'slam', 'stagger', 'down', 'dead', 'brawl'] as const;
+  'foe', 'chop', 'aim', 'club', 'whistle', 'haymaker', 'backhand', 'slam', 'sweep', 'thrust', 'plunge', 'stagger', 'down', 'dead', 'brawl'] as const;
 export type Scenario = typeof SCENARIOS[number];
 
 const TICK = 1 / 60;
@@ -20,6 +20,8 @@ export class Driver {
   name: Scenario = 'idle';
   /** what this body has in its hand for good (an outfit's `held`) */
   carry: HeroState['carry'];
+  /** 0..1: a foe's blow is coming (what Hero.neon is for) */
+  flare = 0;
   t = 0;
   /** True when the script moved the body somewhere new at once. */
   teleported = false;
@@ -30,6 +32,7 @@ export class Driver {
   set(name: Scenario) {
     this.name = name; this.t = 0; this.acc = 0; this.stun = 0; this.k = 0; this.act = null; this.heading = 0;
     const s = this.st;
+    this.flare = 0;
     Object.assign(s, { facing: 0, grounded: true, mode: 'move', sprinting: false, armed: false, action: null, lookAt: null, hookTarget: null, wind: null, edgeGlow: 0, talk: 0, carry: this.carry, down: null, face: null });
     s.pos = { x: 0, y: 0, z: 0 }; s.vel = { x: 0, y: 0, z: 0 };
     if (name === 'walk' || name === 'run' || name === 'sprint' || name === 'swordrun' || name === 'dodge') s.pos.z = -6;
@@ -112,9 +115,11 @@ export class Driver {
       }
       // ---- a foe's. A blow: 0.8 s of wind-up, the blow, 0.9 s of rest, then a second of standing ready
       case 'foe': { const u = t % 8; s.armed = u > 3; targetSpeed = u > 4 && u < 6.5 ? 2.2 : u > 6.5 ? 5 : 0; fwd(); loopZ(8, -8); break; }
-      case 'chop': case 'aim': case 'club': case 'whistle': case 'haymaker': case 'backhand': case 'slam': {
-        const wind = this.name === 'aim' ? 0.95 : this.name === 'whistle' ? 1.6 : this.name === 'slam' ? 1.15 : 0.7, rest = this.name === 'slam' ? 1.4 : 0.85, u = t % (wind + rest + 1.2);
+      case 'chop': case 'aim': case 'club': case 'whistle': case 'haymaker': case 'backhand': case 'slam': case 'sweep': case 'thrust': case 'plunge': {
+        const wind = this.name === 'aim' ? 0.95 : this.name === 'whistle' ? 1.6 : this.name === 'slam' || this.name === 'plunge' ? 1.15 : 0.7, rest = this.name === 'slam' ? 1.4 : 0.85, u = t % (wind + rest + 1.2);
         s.armed = true; s.hookTarget = { x: 0.4, y: 1.3, z: 12 };
+        // (what he wears that is lit flares as the blow comes: Hero.neon, which the page sets from this)
+        this.flare = u < wind ? (u / wind) ** 2 : Math.max(0, 1 - (u - wind) / 0.3);
         s.action = u < wind ? { name: this.name, t: u / wind } : u < wind + 0.25 ? { name: this.name, t: 1 + (u - wind) } : u < wind + rest ? { name: this.name, t: 1.25 + ((u - wind - 0.25) / (rest - 0.25)) * 0.75 } : null;
         s.face = u < wind ? { browDown: 0.9, squint: 0.4, upper: 0.5, jaw: 0.25 * (u / wind) } : u < wind + 0.3 ? { browDown: 1, jaw: 0.7, wide: 0.6, upper: 0.6, lower: 0.5 } : { browDown: 0.4 };
         return;
