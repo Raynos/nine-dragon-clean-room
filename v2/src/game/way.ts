@@ -28,6 +28,15 @@ const AHEAD = 24, LEAST = 5;
 interface Dot extends Vec { on: string; from: { k: number; l: number }[] }
 const dist = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 
+/** The floor under `to`, felt for a step at a time along a clear line: over a landing and then a stair the line is straight
+ * on the plan but not in height, and its middle hangs in the air. */
+function feel(from: Vec, to: Vec, nav: Nav): Vec {
+  const n = Math.ceil(Math.hypot(to.x - from.x, to.z - from.z));
+  let on = from;
+  for (let i = 1; i <= n; i++) on = nav.nearest({ x: from.x + ((to.x - from.x) * i) / n, y: on.y, z: from.z + ((to.z - from.z) * i) / n }, 1.2) ?? on;
+  return on;
+}
+
 export class Ways {
   readonly dots: Dot[] = [];
   private goal: Vec | null = null;
@@ -168,7 +177,7 @@ export class Ways {
         if (d < 0.8 && k + 1 < way.length) { this.trail.on = k + 1; return { at: way[k + 1], left: d + left[k], stairs: stairs[k] }; }
         this.trail.on = k;
         const t = edge ? 1 : Math.min(1, AHEAD / (d || 1)), q = { x: h.x + (p.x - h.x) * t, y: h.y + (p.y - h.y) * t, z: h.z + (p.z - h.z) * t };
-        return { at: t < 1 ? nav.nearest(q, 2) ?? q : k === way.length - 1 ? goal : p, left: d + left[k], stairs: stairs[k] || (!edge && this.stairs(h, p, nav)) };
+        return { at: t < 1 ? feel(eye, q, nav) : k === way.length - 1 ? goal : p, left: d + left[k], stairs: stairs[k] || (!edge && this.stairs(h, p, nav)) };
       }
     }
     // (a way just found holds, though a line to its first corner grazes something: never the streets' way round instead)

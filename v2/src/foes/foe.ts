@@ -123,7 +123,7 @@ export class Foe {
   /** the hero can hurt it, hook it, aim at it */
   get open(): boolean { return this.st !== 'dead' && this.st !== 'home'; }
   get chest(): Vec { return { x: this.pos.x, y: this.pos.y + this.kind.height * 0.65, z: this.pos.z }; }
-  get guarding(): boolean { return !!this.kind.guard && (this.st === 'fight' || this.st === 'idle' || this.st === 'perch'); }
+  get guarding(): boolean { return !!this.kind.guard && !this.gaping && (this.st === 'fight' || this.st === 'idle' || this.st === 'perch'); }
 
   /** a talisman that can be torn off now: it has just struck, it reels, or it lies there. The paper glows. */
   get loose(): boolean { return this.talisman && (this.st === 'stagger' || this.st === 'down' || this.st === 'fallen' || (this.st === 'attack' && !!this.act?.tell.struck)); }
@@ -134,6 +134,14 @@ export class Foe {
   private spar: { with: Foe; rest: number } | null = null;
   sparWith(o: Foe | null): void { if (this.spar && !o) { this.act = null; this.enter('idle'); } this.spar = o && { with: o, rest: this.fight.rng.range(0.3, 1.2) }; }
   get sparring(): boolean { return !!this.spar; }
+  /** something goes over: it looks up, and for so long (s) nothing is further from its mind than a sword. A blow meant is not struck */
+  gape(at: Vec, secs: number): void {
+    if (!this.awake || !this.alive || !this.grounded || (this.st !== 'fight' && !(this.st === 'attack' && !this.act?.tell.struck))) return;
+    this.cancel('fight');
+    this.gaping = { at, left: secs };
+  }
+  /** looks up there, its guard down: the first blow tells */
+  gaping: { at: Vec; left: number } | null = null;
   /** off to there, out of it */
   leave(to: Vec): void { this.sparWith(null); this.home = { ...to }; this.awake = false; this.way = null; this.enter('home'); }
   private tickSpar(s: { with: Foe; rest: number }): void {
@@ -181,6 +189,8 @@ export class Foe {
     this.want.speed = 0;
 
     if (this.slipT > 0) return this.move();
+    if (this.gaping && ((this.gaping.left -= DT) <= 0 || this.st !== 'fight')) this.gaping = null;
+    if (this.gaping) { this.turn(this.gaping.at, FOES.turn); return this.move(); }
     if (this.spar && !this.awake && this.st !== 'dead') { this.tickSpar(this.spar); return this.move(); }
     switch (this.st) {
       case 'perch': this.tickPerch(); break;
@@ -204,7 +214,8 @@ export class Foe {
     if (!this.awake || f.fighter.down) return;
     this.turn(h, FOES.turn);
     const dy = this.pos.y - h.y, d = flat(this.pos, h);
-    if (d < 3 && Math.abs(dy) < 1.5) { this.perched = false; return this.enter('fight'); }
+    // (beside the hero but with a wall or a gap between: down there it could only stand and look)
+    if (d < 3 && Math.abs(dy) < 1.5 && this.nav.lineClear(this.pos, f.heroGround)) { this.perched = false; return this.enter('fight'); }
     if (this.giveUp()) return;
     if (this.drop()) {
       const a = this.kind.attacks.find((x) => x.id === 'drop')!;
@@ -562,6 +573,8 @@ export class Foe {
     this.hurtAt = f.time;
     this.rest = 0;
     f.dens.alarm(this);
+    const looking = !!this.gaping;
+    this.gaping = null;
     if (this.st === 'fallen') {
       if (!b.heavy && !b.drop) return { amount: 0, blocked: true, killed: false };
       this.talisman = false;
@@ -587,7 +600,7 @@ export class Foe {
     if (blocked) return { amount, blocked, killed: false };
     // a drop strike cracks what nothing else does
     if (b.drop && this.kind.cracks && this.soft === 1) { this.soft = this.kind.cracks.takes; this.stagger(this.kind.cracks.stun, true); }
-    else if (broke) this.stagger(FOES.guardBreak, true);
+    else if (broke || (looking && !this.kind.elite)) this.stagger(FOES.guardBreak, true);
     // an elite in its swing is not to be traded with: light cuts count, but only a heavy stops the blow
     else if (this.kind.elite && !b.heavy && this.st === 'attack' && !this.act?.tell.struck) this.poise = Math.min(this.kind.poise - 0.5, this.poise + b.poise);
     else if (this.steady <= 0 && this.st !== 'air' && (this.poise += b.poise) >= this.kind.poise) this.stagger(FOES.stagger, false);

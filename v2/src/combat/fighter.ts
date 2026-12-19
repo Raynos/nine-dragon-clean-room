@@ -332,7 +332,7 @@ export class Fighter {
   private foeHooks(eye: Vec): Anchor[] {
     const f = this.fight;
     if (this.hookCool > 0 || !this.alive) return [];
-    return f.foes.filter((x) => x.open && x.hookRest <= 0 && x.st !== 'air' && Math.hypot(x.pos.x - eye.x, x.pos.y - eye.y, x.pos.z - eye.z) < M.grappleRange + 2 && !f.hidden(x))
+    return f.foes.filter((x) => x.open && !x.sparring && x.hookRest <= 0 && x.st !== 'air' && Math.hypot(x.pos.x - eye.x, x.pos.y - eye.y, x.pos.z - eye.z) < M.grappleRange + 2 && !f.hidden(x))
       .map((x) => ({ ...x.chest, id: `foe-${x.id}`, land: x.pos, take: () => this.hookIt(x) }));
   }
   private hookIt(foe: Foe): void {

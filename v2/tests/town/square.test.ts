@@ -26,7 +26,8 @@ describe.each(LIVES.map((l) => [l.place, l] as const))('%s', (place, life) => {
   it('everybody whose spot lets them has three places a day', () => {
     const stays = [...life.spots.filter((s) => s.always || s.doing === 'lean').map((s) => s.id), ...(life.kites ?? []).map((k) => `${k.id}-flyer`)], { residents } = plans.get(place)!, ways = life.ways.map((w) => w.id);
     for (const r of residents) if (!stays.includes(r.id) && !ways.some((w) => r.id.startsWith(w))) expect(r.stops.length, r.id).toBe(3);
-    for (const r of residents) if (r.role === 'stroller' && ways.some((w) => r.id.startsWith(w))) expect(r.stops.length, r.id).toBe(3);
+    // (who goes round stops three times; who goes there and back, at either end)
+    for (const r of residents) { const w = life.ways.find((x) => r.id.startsWith(x.id)); if (r.role === 'stroller' && w) expect(r.stops.length, r.id).toBe(w.loop ? 3 : 2); }
   });
 
   // ---- what they do about things, on this ground

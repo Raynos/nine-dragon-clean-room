@@ -24,6 +24,7 @@ import { words, type Words } from '../quests/words';
 import type { Columns } from '../world/columns';
 import { CityDens } from './dens';
 import { Folk } from './folk';
+import { Passing } from './passing';
 import { Moments } from './moments';
 import { EDGE, Progress, type Grown } from './progress';
 import { built, freshSave, type GameSave } from './state';
@@ -39,7 +40,9 @@ export type GameEvent =
   | { type: 'soon'; lines: LineRef[] }
   | { type: 'level'; grown: Grown }
   | { type: 'coins'; n: number }
-  | { type: 'startle'; at: Vec }
+  | { type: 'startle'; at: Vec; /** something to look at, not to be afraid of: so long (s) */ secs?: number }
+  /** a train goes by near the hero, whose nearest car is there */
+  | { type: 'train'; at: Vec }
   | { type: 'xp'; n: number }
   | { type: 'note'; text: string }
   | { type: 'down' } | { type: 'up' }
@@ -72,6 +75,7 @@ export class Game {
   readonly dens: CityDens;
   readonly nav: Nav;
   readonly moments: Moments;
+  readonly passing: Passing;
   readonly log: QuestLog;
   readonly progress: Progress;
   readonly rescue: Rescue;
@@ -134,9 +138,9 @@ export class Game {
     const { phys } = s.place, ready = (p: Vec): boolean => phys.hasCell(cellOf(p.x, p.y, p.z)) && phys.hasCell(cellOf(p.x, Math.max(0, p.y - 2), p.z));
     this.fight = new Fight({ place: s.place, hero: s.hero, nav: this.nav, level: this.progress.save.level, tier: this.tier(), seed: s.seed ?? 'city', ready, moved: () => this.moved() });
     this.fight.fighter.grow(this.progress.save.level, this.tier(), this.progress.save.lining * LINING);
-    this.dens = new CityDens(this.fight, cols, this.nav);
+    this.dens = new CityDens(this.fight, cols, this.nav, (q) => this.log.isDone(q));
     this.folk = new Folk(this.log, this.nav);
-    this.moments = new Moments(this);
+    this.moments = new Moments(this); this.passing = new Passing(this, this.rides);
     this.fight.on((e) => this.fought(e));
     this.log.on((e) => this.quested(e));
     for (const { step } of this.log.live()) this.prepare(step);
@@ -167,6 +171,7 @@ export class Game {
     this.dens.tick();
     this.folk.tick(this.hero.pos);
     this.moments.tick();
+    this.passing.tick();
     this.speak();
     if ((this.noteT -= M.tick) <= 0) this.note = null;
 
@@ -179,7 +184,7 @@ export class Game {
     if (this.fight.fighting) this.foughtAt = this.time;
     if (this.hero.st === 'vault') this.hookedAt = this.time;
     this.log.tick(this.facts());
-    if ((this.streetT -= M.tick) <= 0) { this.streetT = STREET; this.walked(); this.train(); }
+    if ((this.streetT -= M.tick) <= 0) { this.streetT = STREET; this.walked(); this.meetTrain(); }
   }
   /** between the hero's own move and the foes': the order core/rides.ts asks for */
   private moved(): void {
@@ -227,7 +232,7 @@ export class Game {
   /** seconds until the train the hero waits for is in, when they wait for one */
   trainIn: number | null = null;
   /** who comes to a platform for a quest's train sees it come, and does not wait out a whole round */
-  private train(): void {
+  private meetTrain(): void {
     const g = this.log.tracked()?.step.goal, to = g?.do === 'ride' && !this.riding ? this.target() : null;
     this.trainIn = null;
     // aboard, the driver does not wait for anybody else
@@ -448,7 +453,9 @@ export class Game {
   }
   earn(coins: number): void { this.win(coins); }
   /** people near look at it (the street sees to that) */
-  startle(at: Vec): void { this.emit({ type: 'startle', at }); }
+  startle(at: Vec, secs?: number): void { this.emit({ type: 'startle', at, secs }); }
+  /** ... that they cannot help hearing */
+  train(at: Vec): void { this.emit({ type: 'train', at: { ...at } }); }
   private win(coins: number): void { if (coins > 0) { this.progress.save.coins += coins; this.emit({ type: 'coins', n: coins }); } }
   private gain(xp: number): void {
     if (xp <= 0) return;
@@ -480,7 +487,8 @@ export class Game {
     const at = this.aim(t.step), h = this.hero.pos;
     let to: Target | null = null;
     if (at) {
-      const way = t.step.goal.do === 'hook' ? { at, left: Math.hypot(at.x - h.x, at.y - h.y, at.z - h.z), stairs: true } : this.ways.to(h, at, this.nav);
+      // (aboard there is no way on foot, and to look for one is to look through the whole city)
+      const way = t.step.goal.do === 'hook' || this.riding ? { at, left: Math.hypot(at.x - h.x, at.y - h.y, at.z - h.z), stairs: true } : this.ways.to(h, at, this.nav);
       to = { at, go: way.at, left: way.left, dist: Math.hypot(at.x - h.x, at.y - h.y, at.z - h.z), up: way.stairs ? at.y - h.y : 0 };
     }
     this.shown = { key, t: this.time, to };

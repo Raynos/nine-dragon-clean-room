@@ -116,7 +116,7 @@ export class Town {
     this.tickMs = performance.now() - from;
   }
   /** something else falls, or breaks, or goes up in the air: people near look at it */
-  notice(p: Vec): void { this.crowd.notice(p); this.talk.tell('falling'); }
+  notice(p: Vec, secs?: number): void { this.crowd.notice(p, secs); if (secs === undefined) this.talk.tell('falling'); }
 
   /** once a frame. `yours`: people who are not the street's; they get a body before anybody */
   draw(dt: number, eye: Vec, yours: readonly Figure[] = []): void {

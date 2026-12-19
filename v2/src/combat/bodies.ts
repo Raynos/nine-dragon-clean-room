@@ -86,7 +86,7 @@ export class FoeBody {
     st.mode = lying ? 'down' : 'move';
     st.down = lying ? { t: f.stT, up: f.st === 'down' ? FOES.down - 0.55 : f.st === 'fallen' ? FOES.risesAfter - 0.55 : undefined } : null;
     st.armed = f.awake && !lying && this.fights;
-    st.lookAt = f.awake && !lying ? Object.assign(this.look, { x: s.hero.x, y: s.hero.y + 1.5, z: s.hero.z }) : null;
+    st.lookAt = f.gaping ? Object.assign(this.look, f.gaping.at) : f.awake && !lying ? Object.assign(this.look, { x: s.hero.x, y: s.hero.y + 1.5, z: s.hero.z }) : null;
     st.action = null; st.hookTarget = null;
     let face: FacePose | null = f.awake ? FACES.fight : null;
     if (lying) face = f.st === 'dead' ? FACES.dead : FACES.down;

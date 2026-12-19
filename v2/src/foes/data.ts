@@ -280,7 +280,7 @@ export const FOES = {
   steady: 1.6,
   poiseBack: 0.6,
   guardBreak: 1.3,
-  down: 1.3,
+  down: 1.7,
 
   /** gives up: the hero this far above, or this far off, for this long (DISTRICTS.md section 4, item 3) */
   loseUp: 15,
