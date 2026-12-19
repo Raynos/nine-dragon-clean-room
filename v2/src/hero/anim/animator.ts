@@ -221,6 +221,16 @@ export class Animator {
       p.handR.lerp(this.tmp.handR, this.wCarry);
       // the free hand comes up as a guard
       if (up > 0.01) { S.arm(this.tmp, 'L', 0.55 + 0.2 * aA * ph, 0.2, 1.5, 0.5); this.tmp.handL.curl = 0.75; p.handL.lerp(this.tmp.handL, up * this.wCarry * (1 - 0.6 * back)); }
+    } else if (carry === 'fists') {
+      // nothing in the hands: both fists up before the chest when there is a fight, the left one leading; they drop as he runs
+      if (this.wArmed > 0.01) {
+        S.trunk(p);
+        const w = this.wArmed * this.wCarry * (1 - 0.7 * Math.max(run * amp, this.wAir));
+        this.tmp.copy(p);
+        S.arm(this.tmp, 'R', 0.5 + 0.1 * aA * ph, 0.32, 1.95, 0.45); S.arm(this.tmp, 'L', 0.8 - 0.1 * aA * ph, 0.24, 1.7, 0.5);
+        this.tmp.handR.curl = this.tmp.handL.curl = 1; this.tmp.handR.thumb = this.tmp.handL.thumb = 0.9;
+        p.handR.lerp(this.tmp.handR, w); p.handL.lerp(this.tmp.handL, w);
+      }
     } else if (this.wArmed > 0.01) {
       S.trunk(p);
       const back = Math.max(run * amp, this.wAir, this.wDive);

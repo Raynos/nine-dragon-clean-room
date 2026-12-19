@@ -394,6 +394,7 @@ if (job) {
     ['stairs', 'side', 10, 8, 1.3], ['ramp', 'side', 10, 6, 1.2], ['run', 'behind', 10, 3, 2],
     // a foe's (pass only=chop,aim.. and who=cleaver or shooter)
     ['foe', 'frontq', 10, 40, 0.5], ['chop', 'frontq', 10, 8, 0.02], ['chop', 'side', 10, 8, 0.02], ['aim', 'frontq', 10, 9, 0.02], ['aim', 'side', 10, 9, 0.02], ['club', 'frontq', 10, 8, 0.02],
+    ['whistle', 'frontq', 10, 14, 0.02], ['haymaker', 'frontq', 10, 8, 0.02], ['backhand', 'frontq', 10, 8, 0.02], ['slam', 'frontq', 10, 14, 0.02], ['slam', 'side', 10, 14, 0.02],
     ['stagger', 'frontq', 10, 4, 0.02], ['down', 'side', 10, 12, 0.5], ['dead', 'frontq', 10, 8, 0.45],
   ];
   try {

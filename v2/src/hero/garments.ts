@@ -29,8 +29,12 @@ export interface Outfit {
   wraps?: RGB | null;
   /** A round flat-topped cap. */
   cap?: { col: RGB; band: RGB; /** a peak over the eyes, and a badge (trades.ts) */ peak?: RGB } | null;
-  /** In the right hand for good, part of the body's own mesh. */
-  held?: 'chopper' | 'longgun' | 'kettle' | 'paddle' | null;
+  /** In the right hand for good, part of the body's own mesh; or 'fists': nothing, and the hands are carried as fists. */
+  held?: 'chopper' | 'longgun' | 'kettle' | 'paddle' | 'fists' | null;
+  /** A band of cloth tied round the head, its ends hanging behind. */
+  band?: RGB | null;
+  /** The right arm is a machine's, shoulder to fingertips, in this metal; with plates and rings in the second. */
+  chrome?: { col: RGB; plate: RGB } | null;
   // ---- a trade's own (trades.ts)
   /** An apron over the coat's front, bib and skirt, with an edge in another colour. */
   apron?: { col: RGB; edge: RGB } | null;

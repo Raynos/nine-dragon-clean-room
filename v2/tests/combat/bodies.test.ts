@@ -74,3 +74,20 @@ it('lies for as long as the fight has him down, gets up when it does, and when k
   while (b.lie(1 / 30)) { lay += 1 / 30; if (lay < 2.5) expect(head()).toBeLessThan(0.5); expect(lay).toBeLessThan(6); }
   expect(lay).toBeGreaterThan(3);
 });
+
+it('a Red Pole and a Runner show their own blows, and only the one who fights keeps his fists up', async () => {
+  const names: Record<string, string> = { hook: 'haymaker', backhand: 'backhand', slam: 'slam', whistle: 'whistle', shove: 'shove' };
+  for (const kind of ['red_pole', 'runner'] as const) {
+    const r = await ring({ level: 3 }), [f] = r.face([kind], 2.2), b = body(kind), seen = new Set<string>();
+    b.give(f);
+    for (let i = 0; i < 14 / M.tick; i++) {
+      r.tick();
+      b.show(f, M.tick, shown(r.fight.time, r.hero.pos));
+      if (f.act && b.st.action && b.st.action.name !== 'stagger') { expect(b.st.action.name, f.act.a.id).toBe(names[f.act.a.id]); seen.add(f.act.a.id); }
+      if (!f.alive) break;
+    }
+    expect(seen.size, kind).toBeGreaterThan(0);
+    expect(b.st.carry).toBe(kind === 'red_pole' ? 'fists' : undefined);
+    if (kind === 'runner') expect(b.st.armed).toBe(false);
+  }
+});
