@@ -18,7 +18,10 @@
   main { padding: 8px max(20px, calc((100vw - 880px) / 2)) calc(env(safe-area-inset-bottom, 0px) + 40px); }
   a { display: block; padding: 18px 0; color: inherit; text-decoration: none; border-top: 1px solid #2b3034; }
   a:first-of-type { margin: 16px 0 24px; padding: 18px 20px; color: #14100a; background: #f0b84a; border: 0; border-radius: 8px; }
-  a b { display: block; font-size: 20px; }
+  a b, nav b { display: block; font-size: 20px; }
+  nav { padding: 18px 0; border-top: 1px solid #2b3034; }
+  nav p { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 0; }
+  nav a, nav a:first-of-type { margin: 0; padding: 11px 14px; color: inherit; background: none; border: 1px solid #4a5157; border-radius: 8px; }
   a:not(:first-of-type) b::after { content: ' ›'; color: #f0b84a; }
   a:focus-visible { outline: 3px solid #7fe3c3; outline-offset: 3px; }
   a span { color: #b5b1a6; }
@@ -32,8 +35,10 @@
   <p>An early build that changes often. Each part below is still separate. They are being joined into one game.</p>
 </header>
 <main>
-  <a href="play/?city=1"><b>Walk the city</b><span>The whole city in plain grey. Run, climb, hook, glide and ride the lifts.</span></a>
-  <a href="look/"><b>The square with real graphics</b><span>Rain, neon and wet ground. Walk around; the frame rate is at the top.</span></a>
+  <a href="play/?city=1&amp;dress=1&amp;at=dragon-gate-square&amp;yaw=180"><b>Walk the city at night</b><span>Dragon Gate Square in the rain, as the Courier. Away from the square it is still plain.</span></a>
+  <nav aria-label="Other areas"><b>Other areas, first pass</b><p><a href="play/?city=1&amp;dress=1&amp;at=through-tower-station">Station</a><a href="play/?city=1&amp;dress=1&amp;at=west-market">West Market</a><a href="play/?city=1&amp;dress=1&amp;at=eighteen-steps">Eighteen Steps</a><a href="play/?city=1&amp;dress=1&amp;at=taiping-ward">Taiping Ward</a><a href="play/?city=1&amp;dress=1&amp;at=dragon-vein">Dragon Vein</a></p></nav>
+  <a href="play/?city=1"><b>The whole city in plain grey</b><span>Best for climbing around. Run, climb, hook, glide and ride the lifts.</span></a>
+  <a href="look/"><b>The square, graphics test</b><span>The same square on its own. The frame rate is at the top.</span></a>
   <a href="play/?scene=dont-go"><b>The first cutscene</b><span>26 seconds. Tap once for sound.</span></a>
   <a href="play/?arena=1"><b>Fight</b><span>Enemies and bosses for levels 1 to 6.</span></a>
   <a href="play/?course=1"><b>Movement course</b><span>A practice yard for every move.</span></a>

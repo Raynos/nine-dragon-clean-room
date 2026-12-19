@@ -183,13 +183,13 @@ before any one is pushed to 8.
 | 8 main quests             | outline and lines done; engine to build|
 | 6 side quests             | outline done                           |
 | Voices                    | main line in the build, lips baked     |
-| Dragon Gate Square look   | being dressed in the city              |
-| Station look              | to build                               |
-| West Market look          | to build                               |
-| Eighteen Steps look       | to build                               |
-| Taiping Ward look         | to build                               |
-| Dragon Vein look          | to build                               |
-| Courier in the game       | in the scene; not yet in the city      |
+| Dragon Gate Square look   | 6.5 in the city; no people, no clutter |
+| Station look              | 4.5; needs remassing and a train       |
+| West Market look          | 4.5; no market on the ground           |
+| Eighteen Steps look       | 5.5; ramps where stairs should be      |
+| Taiping Ward look         | 5; needs remassing                     |
+| Dragon Vein look          | 4.5; no pipes, needs remassing         |
+| Courier in the game       | in the dressed city                    |
 | Foes' and people's bodies | to build                               |
 | Cutscenes                 | 1 of 4, first pass                     |
 | Sound in the city         | on main; nobody has listened yet       |
