@@ -56,15 +56,22 @@ export class View {
    */
   async warm(only?: THREE.Object3D): Promise<void> {
     this.camera.updateMatrixWorld();
-    if (this.onWarm) await this.onWarm(only);
+    if (this.onWarm && only && !this.drawn) {
+      // before the first frame there is no picture yet to build for: all of it is made ready, with that one thing in it
+      const out: THREE.Object3D[] = [], part = new Set<THREE.Object3D>();
+      only.traverse((o) => part.add(o));
+      this.scene.traverse((o) => { if ((o as THREE.Mesh).isMesh && o.visible && !part.has(o)) { o.visible = false; out.push(o); } });
+      try { await this.onWarm(); } finally { for (const o of out) o.visible = true; }
+    } else if (this.onWarm) await this.onWarm(only);
     // (the grey page's sun redraws its shadow map while a thing is built, and the GPU refuses that: here the first draw pays)
     else if (!only) await (this.scenePass as unknown as Pass).compileAsync?.(this.renderer);
     if (only) return;
-    // (a picture is drawn once a frame, and only the animation loop, which has not begun, says when a new one is)
-    (this.renderer as unknown as { _nodes: { nodeFrame: { update(): void } } })._nodes.nodeFrame.update();
-    this.show();
+    this.frame();
   }
-  private show(): void { if (this.onRender) this.onRender(); else this.pipeline.render(); }
+  /** (a picture is drawn once a frame, and only the animation loop, which has not begun, says when a new one is) */
+  private frame(): void { (this.renderer as unknown as { _nodes: { nodeFrame: { update(): void } } })._nodes.nodeFrame.update(); this.show(); }
+  private drawn = false;
+  private show(): void { this.drawn = true; if (this.onRender) this.onRender(); else this.pipeline.render(); }
   /** Called each frame after the hero is placed: for a body that animates itself. */
   onPose: ((hero: Mover, feet: Vec, shown: boolean, k: number) => void) | null = null;
   private hero = new THREE.Group();

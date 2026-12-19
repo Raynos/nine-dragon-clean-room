@@ -18,12 +18,15 @@ async function one(r: THREE.WebGPURenderer, o: THREE.Object3D, p: { scene: THREE
   await done;
 }
 
+/** is any of it on a layer that this camera sees? */
+function seenBy(eye: THREE.Camera, o: THREE.Object3D): boolean { let any = false; o.traverse((x) => { any ||= (x as THREE.Mesh).isMesh === true && eye.layers.test(x.layers); }); return any; }
+
 export async function warmLook(look: Look, r: THREE.WebGPURenderer, only?: THREE.Object3D): Promise<void> {
   const refl = look.ground.reflection as any, base = refl.reflector ?? refl._reflectorBaseNode, eye = base?.getVirtualCamera?.(look.camera), target = eye && base.getRenderTarget?.(eye);
   let pass: Pass | null = null;
   (look.post.pipeline.outputNode as any).traverse((n: Pass) => { if (n.isPassNode && n.scene === look.scene) pass = n; });
   try {
-    if (target && only) await one(r, only, { scene: look.scene, camera: eye, target, mrt: null });
+    if (target && only) { if (seenBy(eye, only)) await one(r, only, { scene: look.scene, camera: eye, target, mrt: null }); }
     else if (target) { r.setRenderTarget(target); await r.compileAsync(look.scene, eye); r.setRenderTarget(null); }
     if (pass && only) await one(r, only, { scene: look.scene, camera: look.camera, target: (pass as Pass).renderTarget, mrt: (pass as Pass)._mrt }); else await look.post.compile();
   } catch { r.setRenderTarget(null); /* built at the first draw instead */ }
