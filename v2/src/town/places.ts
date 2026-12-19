@@ -101,5 +101,5 @@ export const LIVES: readonly PlaceLife[] = [
   },
   // (the bench where they wait at the tooth-puller's: round its end, not over it)
   { ...ward, round: [{ at: [-116.3, 194, 88.5], r: 1.25 }] },
-  vein,
+  { ...vein, round: [{ at: [-164, 187, -21.4], r: 0.9 }] },
 ];
