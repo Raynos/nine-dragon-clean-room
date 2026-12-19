@@ -22,6 +22,7 @@ import { M } from './metrics';
 import { FrameGovernor, TickClock } from './render/frames';
 import { pickTier } from './render/tier';
 import { View } from './render/view';
+import { drawStops } from './ui/stops';
 import { touchControls } from './ui/touch';
 
 const q = new URLSearchParams(location.search);
@@ -112,6 +113,7 @@ async function boot() {
     audio.setListener(cam.eye, { x: -Math.sin(cam.look.yaw), y: 0, z: -Math.cos(cam.look.yaw) });
     audio.update(dt);
     drawTouch(hero.hook !== null);
+    drawStops(rides);
 
     live?.(now);
     if (now - tagged > 200) {
