@@ -230,6 +230,7 @@ export class Play {
       // (everyone looks up: past whoever speaks, at what they speak of; a little to the side, or the hero stands before it)
       const x = up.x - feet.x, z = up.z - feet.z;
       cam.yaw += angDiff(cam.yaw, Math.atan2(-x, -z) + (aspect < 1 ? 0.08 : 0.25)) * (1 - Math.exp(-5 * dt));
+      const { hero } = this.s; hero.facing += angDiff(hero.facing, Math.atan2(x, z)) * (1 - Math.exp(-5 * dt));
       cam.pitch = damp(cam.pitch, clamp(0.75 * Math.atan2(up.y - 2 - feet.y - 1.6, Math.hypot(x, z)), -0.2, 0.6), 5, dt);
     } else if (who) {
       const yaw = Math.atan2(-(who.x - feet.x), -(who.z - feet.z)) + 0.5;
