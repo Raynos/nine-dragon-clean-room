@@ -102,11 +102,34 @@ export class LampField {
     this.dirTexture.unpackAlignment = 1;
   }
 
-  add(l: Lamp): Lamp { this.lamps.push(l); return l; }
+  /** every lamp added is multiplied by this: a District's own cast of light */
+  tint: [number, number, number] = [1, 1, 1];
+
+  add(l: Lamp): Lamp { l.r *= this.tint[0]; l.g *= this.tint[1]; l.b *= this.tint[2]; if (this.owner !== null) (l as Lamp & { owner?: string }).owner = this.owner; this.lamps.push(l); this.scored = []; return l; }
+
+  /** While set, every lamp added and every solid given belongs to this owner (a streamed cell), and `drop` takes them away. */
+  owner: string | null = null;
+  private boxes: { b: number[]; owner: string }[] = [];
+
+  /** Forget an owner's lamps and solids. Bake the region again afterwards. */
+  drop(owner: string): void {
+    for (let i = this.lamps.length - 1; i >= 0; i--) if ((this.lamps[i] as Lamp & { owner?: string }).owner === owner) this.lamps.splice(i, 1);
+    this.scored = [];
+    const before = this.boxes.length;
+    this.boxes = this.boxes.filter(x => x.owner !== owner);
+    if (this.boxes.length === before) return;
+    // solids overlap, so the grid is drawn again from what is left
+    this.occ.fill(0);
+    const keep = this.boxes, was = this.owner;
+    this.boxes = []; this.owner = null;
+    for (const x of keep) { this.owner = x.owner; this.occlude(x.b[0], x.b[1], x.b[2], x.b[3], x.b[4], x.b[5]); }
+    this.owner = was;
+  }
 
   /** A solid the bake treats as a wall. Thin things still fill one half-cell. */
   occlude(x0: number, y0: number, z0: number, x1: number, y1: number, z1: number): void {
     const h = this.cell / 2;
+    if (this.owner !== null) this.boxes.push({ b: [x0, y0, z0, x1, y1, z1], owner: this.owner });
     const i0 = Math.max(0, Math.floor((Math.min(x0, x1) - this.min.x) / h)), i1 = Math.min(this.ox - 1, Math.ceil((Math.max(x0, x1) - this.min.x) / h) - 1);
     const j0 = Math.max(0, Math.floor((Math.min(y0, y1) - this.min.y) / h)), j1 = Math.min(this.oy - 1, Math.ceil((Math.max(y0, y1) - this.min.y) / h) - 1);
     const k0 = Math.max(0, Math.floor((Math.min(z0, z1) - this.min.z) / h)), k1 = Math.min(this.oz - 1, Math.ceil((Math.max(z0, z1) - this.min.z) / h) - 1);
@@ -117,6 +140,9 @@ export class LampField {
     }
   }
 
+  private acc: Float32Array | null = null;
+  private dir: Float32Array | null = null;
+
   private solid(x: number, y: number, z: number): boolean {
     const h = this.cell / 2;
     const i = Math.floor((x - this.min.x) / h), j = Math.floor((y - this.min.y) / h), k = Math.floor((z - this.min.z) / h);
@@ -125,17 +151,26 @@ export class LampField {
   }
 
   /** Bake every lamp into the field. About 0.1 s for 200 lamps in a 64 x 32 x 80 m box. */
-  bake(): void {
+  bake(region?: THREE.Box3): void {
     const t0 = performance.now();
     const { nx, ny, nz, cell, min } = this;
-    const acc = new Float32Array(nx * ny * nz * 3);
-    const dir = new Float32Array(nx * ny * nz * 4);
+    // a region bakes only its own block of the field: a streamed cell and the reach of its lamps
+    const cl = (v: number, n: number) => Math.max(0, Math.min(n - 1, v));
+    const a0 = region ? cl(Math.floor((region.min.x - min.x) / cell), nx) : 0, a1 = region ? cl(Math.floor((region.max.x - min.x) / cell), nx) : nx - 1;
+    const b0 = region ? cl(Math.floor((region.min.y - min.y) / cell), ny) : 0, b1 = region ? cl(Math.floor((region.max.y - min.y) / cell), ny) : ny - 1;
+    const c0 = region ? cl(Math.floor((region.min.z - min.z) / cell), nz) : 0, c1 = region ? cl(Math.floor((region.max.z - min.z) / cell), nz) : nz - 1;
+    if (!this.acc) { this.acc = new Float32Array(nx * ny * nz * 3); this.dir = new Float32Array(nx * ny * nz * 4); }
+    const acc = this.acc, dir = this.dir!;
+    for (let k = c0; k <= c1; k++) for (let j = b0; j <= b1; j++) {
+      const row = (k * ny + j) * nx;
+      acc.fill(0, (row + a0) * 3, (row + a1 + 1) * 3); dir.fill(0, (row + a0) * 4, (row + a1 + 1) * 4);
+    }
     const step = cell * 0.5;
     for (const l of this.lamps) {
       const R = l.radius;
-      const i0 = Math.max(0, Math.floor((l.x - R - min.x) / cell)), i1 = Math.min(nx - 1, Math.floor((l.x + R - min.x) / cell));
-      const j0 = Math.max(0, Math.floor((l.y - R - min.y) / cell)), j1 = Math.min(ny - 1, Math.floor((l.y + R - min.y) / cell));
-      const k0 = Math.max(0, Math.floor((l.z - R - min.z) / cell)), k1 = Math.min(nz - 1, Math.floor((l.z + R - min.z) / cell));
+      const i0 = Math.max(a0, Math.floor((l.x - R - min.x) / cell)), i1 = Math.min(a1, Math.floor((l.x + R - min.x) / cell));
+      const j0 = Math.max(b0, Math.floor((l.y - R - min.y) / cell)), j1 = Math.min(b1, Math.floor((l.y + R - min.y) / cell));
+      const k0 = Math.max(c0, Math.floor((l.z - R - min.z) / cell)), k1 = Math.min(c1, Math.floor((l.z + R - min.z) / cell));
       for (let k = k0; k <= k1; k++) for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
         const px = min.x + (i + 0.5) * cell, py = min.y + (j + 0.5) * cell, pz = min.z + (k + 0.5) * cell;
         const dx = l.x - px, dy = l.y - py, dz = l.z - pz;
@@ -164,7 +199,8 @@ export class LampField {
     const data = this.texture.image.data as Uint16Array;
     const H = THREE.DataUtils.toHalfFloat;
     const dd = this.dirTexture.image.data as Uint16Array;
-    for (let v = 0, o = 0; v < nx * ny * nz; v++, o += 3) {
+    for (let kk = c0; kk <= c1; kk++) for (let jj = b0; jj <= b1; jj++) for (let ii = a0; ii <= a1; ii++) {
+      const v = (kk * ny + jj) * nx + ii, o = v * 3;
       data[v * 4] = H(Math.min(acc[o], 60));
       data[v * 4 + 1] = H(Math.min(acc[o + 1], 60));
       data[v * 4 + 2] = H(Math.min(acc[o + 2], 60));

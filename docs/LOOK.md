@@ -134,18 +134,58 @@ Three callers in `facade.ts`, each on the one before:
 
 ### The city's cells
 
-`look/city.ts`: `dressCell(look, chunk, cell.dress, focus)` dresses every
-wall of a streamed cell and shadows the lamp field with its solids.
-`dressCity()` is the switch behind `?dress=1`: it dresses the cell the hero
-starts in, turns the grey day to night and draws through the look's post
-chain. Measured at phone size (804x1748, phone tier, worst view):
+`/v2/?city=1&dress=1` dresses the city through its stream. `&at=` takes a
+District, a place or a street (`&at=taiping-ward/dentists-alley`).
 
-| Page | Draws | Triangles | GPU ms |
+- `look/city.ts`, `CityDress.create(page)`: finds the place the hero starts
+  on (or 26 m of street each way), makes one `Look` with a lamp field over
+  it, and takes `add(id, data)` / `remove(id)` from the stream beside the
+  grey `CityLook`.
+- A cell that touches the place gets the kit: `dressCell` on its walls, its
+  props as set pieces, wet ground on its floor outlines, lamps baked into
+  the field for that cell's box only (`lamps.bake(region)`), and dropped
+  with the cell (`lamps.drop(id)`).
+- Every other cell keeps the city's grey mesh in the night shell
+  (`look/shell.ts`): stained concrete, a window to most 2 m bays with a
+  quarter lit, wet flags, treads where a floor slopes, panels on bare sides.
+  Far shells are joined into four draws.
+- `render/view.ts` has the seam: `onRender`, `onPose`, `setBody`, and the
+  sun and fill made public. The Courier (`v2/src/hero`) stands in for the
+  capsule, with a key and a rim; set `dress.lightCourier = false` to aim
+  them from a scene.
+- `world/dress.ts` now carries `floors` (level rectangles per patch) and
+  `props` (temple, stalls, notice wall, lamps); the city lane makes
+  colliders from each prop's `at` and `size`.
+- `STAIRS` in `look/city.ts` is where the first cutscene's set sits: the
+  foot of the rim stairs, with a stall, a neon and two lamps.
+
+Each slice District has a `Theme` in `THEMES`: sky and city glow, the two
+window colours, a tint on every lamp, mist, how many signs, and one
+picture built on the landmark's own body from the plan.
+
+| District | Cast | The one picture |
+|---|---|---|
+| Dragon Gate Square | amber and cinnabar | the Fook Tak temple |
+| Through-Tower Station | cold white strip light | the lit hole |
+| West Market | magenta and gold | the turning 九龍城 sign |
+| Eighteen Steps | red lantern light | lanterns down the stair |
+| Taiping Ward | clinic green-white | a hundred 牙醫 signs |
+| Dragon Vein | brass and amber | the Dial, needle in the red |
+
+Phone size (804x1748, phone tier), the Courier in view:
+
+| Where | Draws | Triangles | GPU ms |
 |---|---|---|---|
-| grey city | 63 | 0.15M | 0.3 |
-| one cell dressed | 140 | 0.30M | 1.3 |
+| square, worst of 9 spots x 12 turns | 196 | 0.83M | 2.4 |
+| Through-Tower Station, start | 94 | 0.20M | - |
+| West Market, start | 156 | 0.36M | - |
+| Eighteen Steps, start | 140 | 0.33M | - |
+| Taiping Ward, start | 143 | 0.36M | - |
+| Dragon Vein, start | 153 | 0.38M | - |
 
-That cell has 331 wall faces and 41 slots; 12 pool lights of 81 lamps.
+Desktop in the square, worst while walking and turning: 208 draws, 1.96M
+triangles, 3.5 ms. The budget is 250 draws and 1.0M triangles on a phone
+with twelve people still to come; the square has 54 draws and 0.17M left.
 
 ### Cutscene lights
 
@@ -190,15 +230,17 @@ Styles: `neon`, `box` (a lit box) and `paint`.
 
 ## Measured
 
-Worst view of the fixed set, round 10. GPU time is by throughput (frames
-queued, then wait for the queue), on this desktop's GPU, not a phone.
+Worst view of the proof corner's fixed set, round 11. GPU time is by
+throughput (frames queued, then wait for the queue), on this desktop's GPU,
+not a phone.
 
 | Tier | Draws | Triangles | Programs | GPU ms |
 |---|---|---|---|---|
-| desktop, WebGPU, 1440x900 | 180 | 2.23M | 123 | 3.5 |
-| phone, WebGPU, 804x1748 | 177 | 0.90M | 42 | 2.0 |
-| desktop, WebGL2, 1440x900 | 180 | 2.23M | - | 4.7 |
-| phone, WebGL2, 402x874 | 177 | 0.90M | - | 2.0 |
+| desktop, WebGPU, 1440x900 | 164 | 2.24M | 118 | 3.4 |
+| phone, WebGPU, 804x1748 | 161 | 0.92M | 42 | 2.0 |
+
+WebGL2 was last measured in round 10 (180 draws, 4.7 ms desktop); the city
+page on WebGL2 at phone size draws the same 194 as WebGPU.
 
 Draws by pass on desktop: scene 101, mirror 63, post 16. Load to first
 frame: about 0.5 s with the browser's pipeline cache warm. Cold (`?cold=1`):
@@ -253,8 +295,29 @@ repo). Round 10, a harsh critic's marks out of 10:
 3. Lamps cast no real shadow; the baked field shadows only by its 1 m grid.
 4. Materials have no decals, posters on walls or grime at arm's length.
 5. Far windows still show their grid.
-6. In the city cell the floor stays grey: `dress` carries no floor outline,
-   so the wet ground cannot be laid there yet.
+6. In the city only the place stood on is dressed with the kit. Walk out of
+   it and the walls are night shell; the lamp field does not follow.
+7. The other five Districts are a theme and a landmark piece, not a set:
+   no stalls in West Market, no track or train at the Station, stairs that
+   are ramps with painted treads, no pipes in Dragon Vein.
+8. Three landmark pieces are not seen from their District's main place
+   (the 九龍城 sign, the Dial, the dentists' wall): the massing hides them.
+
+Marks out of 10 against the reference shots, round 12, judged harshly:
+
+| District | Mark | What keeps it from a 6 or an 8 |
+|---|---|---|
+| Dragon Gate Square | 6.5 | no people or clutter; few light pools |
+| Eighteen Steps | 5.5 | ramps for stairs; no shop life |
+| Taiping Ward | 5 | the wall is seen only from its alley |
+| West Market | 4.5 | no market on the ground; sign unseen |
+| Through-Tower Station | 4.5 | bare platform walls; no train |
+| Dragon Vein | 4.5 | no pipes or steam; the Dial unseen |
+
+By category in the square: form 6, materials 5.5, light 6, depth and haze
+5, wet ground 7, signs 6. An 8 needs people and things on the ground,
+large forms between near and far (bridges, hoardings), and coloured light
+standing in haze.
 
 ## Only Jake can judge
 
@@ -268,22 +331,17 @@ The kit carries on with A for grade and B for mist and neon.
 
 ## Needed from the engine and the city plan
 
-- The mirror is one plane at `groundY`. The engine must move
-  `look.ground.target` to the floor the hero stands on.
-- `world/dress.ts`: add floor outlines (each paved patch as rectangles with
-  its height and kind), so wet ground and chequer plate can be laid; fill
-  `props` (temple, stalls, bounty wall); and give a wall's neighbours or
-  merge faces under 4 m wide, since 331 faces in one cell is many small
-  ones. Walls, slots, solids and openings suit the kit as they are; bays
-  are stretched to the wall's width, so the 2 m columns need no change.
-- One lamp field per `Look`. Streaming needs one per 64 m cell, baked as
-  the cell loads (about 60 ms here), and a chunk built and dropped with the
-  cell. Dragon Gate Square straddles cells 4,4,3 and 5,4,3, so its east
-  walls stay grey behind `?dress=1`.
-- `v2/src/render/view.ts`: `dressCity` swaps `view.pipeline.render` at run
-  time and adds the lamp field to the grey material's glow. A proper seam
-  would be a `View` that poses and renders in two steps, and a grey
-  material that takes a light node. `world/page.ts` has one line added
-  for the switch.
+- The mirror is one plane at the place's height. A stair District wants
+  the wet ground on every level floor; today only floors at the place's
+  height get it and the rest are shell.
+- One lamp field per page, fixed over the place started on. Walking to the
+  next place needs the field to move or a second one to be baked.
+- `world/dress.ts`: a `landmark` flag on a WallFace and a solid that belong
+  to a landmark's body (agreed with the city lane), so the kit need not
+  filter them by rectangle; colliders for props; a ramp under the temple's
+  five steps (0.25 m rise, 0.48 m going, 7.3 m wide).
+- The plan: each landmark should be seen from its District's main place.
+- Station, Taiping Ward and Dragon Vein are to be remassed; nothing is
+  placed by hand there, only from the plan and `cell.dress`.
 - Several openings in view need a small array in `lamps.opening`.
 - A crowd and the hero, to judge scale and light on skin and cloth.

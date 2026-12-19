@@ -45,6 +45,9 @@ export const SIGNS: SignSpec[] = [
   { id: 'congee', text: '粥粉麵飯', gloss: 'congee, rice noodles, noodles, rice', style: 'box', fg: '#b01810', bg: '#f1e9c9' },
   { id: 'herbal', text: '涼茶', gloss: 'herbal tea', style: 'box', vertical: true, fg: '#f3ecd2', bg: '#5a3418', font: 'kai' },
   { id: 'pharmacy', text: '藥房', gloss: 'pharmacy', style: 'neon', vertical: true, fg: '#3fff8a' },
+  { id: 'dentist-yi', text: '牙醫', gloss: 'dentist (the wall of a hundred in Taiping Ward)', style: 'box', vertical: true, fg: '#c2140e', bg: '#f4f2ea' },
+  { id: 'dentist-yi-green', text: '牙醫', gloss: 'dentist', style: 'box', vertical: true, fg: '#0f6a3a', bg: '#eef3ea' },
+  { id: 'dentist-yi-neon', text: '牙醫', gloss: 'dentist', style: 'neon', vertical: true, fg: '#7af0ff' },
   { id: 'dentist', text: '牙科', gloss: 'dentist', style: 'box', vertical: true, fg: '#c2140e', bg: '#f4f2ea' },
   { id: 'bonesetter', text: '跌打', gloss: 'bone-setter', style: 'paint', vertical: true, fg: '#101010', bg: '#d9c98f', font: 'kai' },
   { id: 'mahjong', text: '麻雀館', gloss: 'mahjong parlour', style: 'neon', vertical: true, fg: '#ff4fd0' },
@@ -73,7 +76,7 @@ export const SIGNS: SignSpec[] = [
 
 export interface SignRect { u: number; v: number; du: number; dv: number; aspect: number; spec: SignSpec; r: number; g: number; b: number }
 
-const CELL = 100;
+const CELL = 94;
 
 export class SignAtlas {
   readonly canvas: HTMLCanvasElement;

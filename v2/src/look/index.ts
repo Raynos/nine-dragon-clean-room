@@ -151,7 +151,8 @@ export class Look {
     const r = this.atlas.rect(id);
     const style = r.spec.style;
     const w = height * r.aspect, d = o.depth ?? (style === 'paint' ? 0.06 : 0.16);
-    const gain = o.gain ?? (style === 'neon' ? 3.4 : style === 'box' ? 1.5 : 0);
+    const big = Math.min(1, Math.max(0.42, 1.7 / Math.sqrt(w * height)));
+    const gain = o.gain ?? (style === 'neon' ? 3.0 * big : style === 'box' ? 1.5 * Math.max(big, 0.7) : 0);
     const s = new THREE.Matrix4().makeScale(w, height, d);
     const full = new THREE.Matrix4().multiplyMatrices(m, s);
     const seed = (Math.abs(m.elements[12] * 0.731 + m.elements[13] * 0.317 + m.elements[14] * 0.559) % 1);

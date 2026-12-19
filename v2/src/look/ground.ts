@@ -4,7 +4,7 @@
 // read through each slab's normal and smeared down the screen by roughness, which
 // is what draws a neon sign into a long streak on a wet street.
 import * as THREE from 'three/webgpu';
-import { fwidth, mod, uniform, screenCoordinate,
+import { fwidth, log2, mod, uniform, screenCoordinate,
   positionWorld, cameraPosition, cameraViewMatrix, texture, vec2, vec3, vec4, float, floor, fract, abs, step, smoothstep, mix,
   min, max, dot, normalize, hash, sin, clamp, length, reflector, pow, normalView, transformNormalToView,
 } from './tsl';
@@ -83,7 +83,11 @@ export function makeWetGround(ctx: LookCtx, y = 0): WetGround {
   const stone = mix(vec3(0.07, 0.07, 0.072), vec3(0.2, 0.19, 0.18), sh.mul(sh)).mul(nB.g.mul(0.3).add(0.85)).mul(nC.r.mul(0.25).add(0.87));
   let alb: N = mix(stone, vec3(0.02, 0.02, 0.02), max(joint, crack));
   const steel = mix(mix(vec3(0.055, 0.058, 0.062), vec3(0.2, 0.2, 0.2), loz), vec3(0.16, 0.07, 0.03).mul(nC.r.add(0.5)), plateRust.mul(float(1).sub(loz.mul(0.6)))).mul(float(1).sub(seam.mul(0.8)));
-  alb = mix(alb, steel, inPlate);
+  const edge = min(min(p.x.sub(plate.x), plate.z.sub(p.x)), min(p.y.sub(plate.y), plate.w.sub(p.y)));
+  const trim = float(1).sub(smoothstep(0.035, 0.05, abs(edge.sub(0.02)))).mul(step(-0.06, edge));
+  const lap = smoothstep(0.0, 0.5, edge.add(nB.r.sub(0.5).mul(0.5)));
+  alb = mix(alb, steel, inPlate.mul(lap));
+  alb = mix(alb, vec3(0.03, 0.032, 0.035), trim);
   alb = alb.mul(mix(float(1), float(0.55), damp)).mul(mix(float(1), float(0.6), dip));
 
   // normal in world x, z: each slab lies at its own small tilt, so each throws the mirror its own way;
@@ -115,8 +119,8 @@ export function makeWetGround(ctx: LookCtx, y = 0): WetGround {
   const phone = ctx.tier.name === 'phone';
   const taps = phone ? [-1.0, -0.4, 0.15, 0.75] : [-1.0, -0.66, -0.33, 0.0, 0.33, 0.66, 1.0];
   const wts = phone ? [0.2, 0.3, 0.3, 0.2] : [0.07, 0.13, 0.19, 0.22, 0.19, 0.13, 0.07];
-  const jit = fract(float(52.9829189).mul(fract(dot(screenCoordinate.xy, vec2(0.06711056, 0.00583715))))).sub(0.5).mul(phone ? 0.5 : 0.3);
-  const lod = rough.mul(3.2);
+  const jit = fract(float(52.9829189).mul(fract(dot(screenCoordinate.xy, vec2(0.06711056, 0.00583715))))).sub(0.5).mul(phone ? 0.2 : 0.12);
+  const lod = max(rough.mul(3.2), log2(smear.mul(phone ? 40 : 55).add(1)));
   let refl: N = vec3(0);
   const src = reflection as N;
   taps.forEach((tp, i) => {

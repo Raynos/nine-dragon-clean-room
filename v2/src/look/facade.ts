@@ -19,7 +19,10 @@ export interface FacadeOpts {
   seed: number;
   /** shopfronts on the lowest storey */
   shops?: boolean;
-  /** Asked per bay with its world position. Bit 1: the full bay, not the flat LOD. Bit 2: small dressing (AC, cages, washing, pipes). */
+  /**
+   * Asked per bay with its world position. Bit 1: the full bay, not the flat LOD. Bit 2: small dressing (AC,
+   * cages, washing, pipes). Bit 4: no bay at all (the caller has a wall of its own behind, drawn more cheaply).
+   */
   detail: (p: THREE.Vector3) => number;
   /** blade and box signs on the lower storeys */
   signs?: number;
@@ -70,6 +73,7 @@ export function dressFacade(look: Look, chunk: KitChunk, o: FacadeOpts): void {
         if (o.skip?.(i, f)) { r(); r(); r(); continue; }
         const ly = f * ST;
         const det = o.detail(world(lx, ly + ST / 2, 0));
+        if (det & 4) { r(); r(); r(); continue; }
         const seed = r();
         const k = r();
         const flat = r.chance(0.12) ? r.pick(PAINTS) : paint;
@@ -347,12 +351,13 @@ export function dressWall(look: Look, chunk: KitChunk, w: WallSpec, o: WallOpts)
     x: p0.x, y: p0.y, z: p0.z, yaw: w.yaw, bays: nb, floors: w.floors, seed: w.seed, shops: w.shops, detail: o.detail, signs: o.signs,
     bayScale: bs, out: Math.max(0.3, (w.clear ?? 1.5) - skin),
     // a bay wholly behind a room is never seen
-    skip: rooms.length ? (bay, fl) => rooms.some(p => fl >= p.f0 && fl < p.f0 + p.nf && bay * bw >= p.u0 + 0.05 && (bay + 1) * bw <= p.u1 - 0.05) : undefined,
+    skip: rooms.length ? (bay, fl) => rooms.some(p => !(near((p.u0 + p.u1) / 2, (p.f0 + p.f1) * ST / 2, p.d - skin) & 4) && fl >= p.f0 && fl < p.f0 + p.nf && bay * bw >= p.u0 + 0.05 && (bay + 1) * bw <= p.u1 - 0.05) : undefined,
   });
 
   for (const p of parts) {
     const { u0, u1, f0, f1, d } = p, y0 = f0 * ST, zf = d - skin, pw = u1 - u0, h = f1 - f0;
     const det = near((u0 + u1) / 2, (f0 + f1) * ST / 2, zf);
+    if (det & 4) continue;
     if (p.kind === 'room') {
       // the top storey of a tall part is left to the roof and what stands on it
       const nf = p.nf, roof = nf < h, yt = (f0 + nf) * ST;
