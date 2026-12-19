@@ -17,6 +17,8 @@
 #screen .shut { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; background: none; border: 0; }
 #screen nav { grid-area: tabs; box-sizing: border-box; display: flex; padding: 0 var(--safe-right) var(--safe-bottom) var(--safe-left); background: var(--lacquered); border-top: 3px solid var(--brass); }
 #screen nav button { flex: 1 1 0; min-width: 0; min-height: 46px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 0; background: none; border: 0; color: #f7d9b0; font-size: 13px; font-weight: 600; line-height: 1.1; }
+/* the key that opens it, at a desk */
+#screen nav button { position: relative; } #screen nav kbd { position: absolute; right: 5px; top: 4px; min-width: 22px; box-sizing: border-box; padding: 1px 4px; font: 700 15px/1.2 var(--face); text-align: center; color: var(--ink); background: var(--paper-2); border-radius: 4px; }
 #screen nav [aria-selected=true] { color: var(--ink); background: linear-gradient(#f3cd74, var(--brass)); }
 #screen .body { grid-area: body; position: relative; box-sizing: border-box; min-width: 0; min-height: 0; overflow: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 16px calc(var(--safe-right) + 16px) 16px calc(var(--safe-left) + 16px); background: var(--paper); }
 #screen :focus-visible { outline: 3px solid #fff; outline-offset: -3px; } #screen .body :focus-visible { outline-color: var(--lacquer); outline-offset: 2px; }

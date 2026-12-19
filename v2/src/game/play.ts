@@ -57,6 +57,8 @@ import { G_WORLD } from '../core/physics';
 import { MomentView } from './moment-view';
 import { LiftView } from './lift';
 import { FolkView, GrowView } from './show';
+import { Portrait } from './portrait';
+import { gameScreens } from './screens';
 import { Stranger } from './stranger';
 import { built, START, testSave, type GameSave } from './state';
 import { honestKeys, WarmUp } from './warm';
@@ -139,7 +141,7 @@ export class Play {
       const b = this.game.box, w = b?.now, p = b?.who && w ? this.game.folk.of(b.who) : null;
       return p && w ? { eyes: { x: p.pos.x, y: p.pos.y + 0.93 * (tallOf(p.person.id) ?? 1.7), z: p.pos.z }, mine: w.who === 'courier' } : null;
     }, (face) => teller.now && LINES[teller.now.id]?.who === 'courier' ? teller.mouth(face, s.sound.audio.latency) : 0);
-    view.onPose = (m, feet, _shown, k) => { dress?.walked(feet, m.grounded); const lens = this.seen!, acted = this.scenes.draw(this.dt, this.k, feet, lens); this.body.draw(this.paused ? 0 : this.dt, feet, acted, k); };
+    view.onPose = (m, feet, _shown, k) => { dress?.walked(feet, m.grounded); const lens = this.seen!, acted = this.scenes.draw(this.dt, this.k, feet, lens); this.stands(feet, acted, k); };
     this.scenes = new CityScenes({ game: this.game, scene, place: s.place, hero, cam, rides: s.rides, sound: s.sound, dress, phone });
     this.grow = new GrowView(scene);
     this.moments = new MomentView(scene, this.game, phone, (x, z, y) => { const h = s.place.phys.cast(x, y + 1.2, z, 0, -1, 0, 4, G_WORLD); return h ? y + 1.2 - h.t : y; });
@@ -150,6 +152,11 @@ export class Play {
     this.hud = new GameHud(this.game, this.hints, camera, input, s.begin.test);
     // (one thing at a time: the street's own talk is not written over ours)
     this.hud.overheard = () => (!s.town || this.game.box || this.game.prompt || this.game.framed ? null : subtitles(s.town.said(), STREET_ACROSS)[0] ?? null);
+    gameScreens(this.game, {
+      stand: (pane) => { if (pane) this.portrait.open(pane, hero.pos, hero.facing, hero.grounded, s.view.sunFrom, s.place.phys); else this.portrait.close(); },
+      turn: (by) => { this.portrait.turn += by; },
+      again: () => this.hud.again,
+    });
     this.keep();
     s.sound.fight(fight);
     this.voices();
@@ -210,7 +217,19 @@ export class Play {
   private dt = 0;
   private k = 0;
   /** what the picture is taken through, after everything that moves the play camera */
-  eye(dt: number, aspect: number, k: number): SceneLens { this.dt = dt; this.k = this.game.moments.k = k; return (this.seen = this.scenes.lens(dt, aspect, k)); }
+  eye(dt: number, aspect: number, k: number): SceneLens {
+    this.dt = dt; this.k = this.game.moments.k = k;
+    const play = this.scenes.lens(dt, aspect, k);
+    return (this.seen = this.portrait.pane ? this.portrait.lens(innerWidth, innerHeight) : play);
+  }
+  /** the Courier stands there to be looked at (the character screen) */
+  get posing(): boolean { return this.portrait.pane !== null; }
+  private readonly portrait = new Portrait();
+  private stands(feet: Vec, acted: Parameters<CourierBody['draw']>[2], k: number): void {
+    const { portrait: p, body } = this, on = p.pane !== null;
+    body.posed = on ? p.facing : null;
+    body.draw(this.paused && !on ? 0 : this.dt, on ? p.feet : feet, acted, k);
+  }
   speaking(): Speaking[] { return this.scenes.player.speaking(); }
   get paused(): boolean { return this.hud.paused; }
   get fighting(): boolean { return this.game.fight.fighting || this.game.fight.fighter.fp > 0; }
@@ -272,7 +291,7 @@ export class Play {
     setWet(this.s.sound.wet);
     this.fightView.draw(dt, cam);
     this.lift.draw(this.game.time);
-    this.folk.draw(cam.eye, this.s.hero);
+    this.folk.draw(cam.eye, this.s.hero, this.posing);
     this.grow.draw(this.paused ? 0 : dt, this.s.hero.pos);
     this.moments.draw(this.paused ? 0 : dt, this.s.hero);
   }

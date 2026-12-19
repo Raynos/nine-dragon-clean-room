@@ -1,0 +1,48 @@
+// The game's small pictures, drawn in code. ICONS are lines in one colour, for buttons and tabs: the inside of an
+// <svg viewBox="0 0 24 24">. PICTURES are in colour, for things: a ware, a blade, what is carried, 64 by 64.
+
+export const ICONS = {
+  // ---- what the hero does
+  cut: '<path d="M20.5 3.5 20 8 9.5 17 7 14.5 16 4z"/><path d="M4.5 13.5l6 6M7 17l-3.5 3.5"/>',
+  heavy: '<path d="M14.5 9.5 8 16l-2.5-2.5L12 7l3.5-1z"/><path d="M3.5 12.5l5.5 5.5M5.5 16.5 3 19"/><path d="M13 3a9.5 9.5 0 0 1 8 13"/><path d="M18.5 13.5 21 16.5l2-3.5"/>',
+  jump: '<path d="M12 17V4M6.5 9.5 12 4l5.5 5.5M5 21h14"/>',
+  dodge: '<path d="M11 12h10M16.5 7.5 21 12l-4.5 4.5M3 6.5h7M2 12h4.5M3 17.5h7"/>',
+  grapple: '<path d="M12 2v18M12 20c-4.5 0-7.5-2.8-7.5-7M12 20c4.5 0 7.5-2.8 7.5-7M2 15.5l2.5-3 3 2.5M22 15.5l-2.5-3-3 2.5"/>',
+  fire: '<path d="M13.5 2 5 13.5h6L10 22l9-12h-6.5z"/>',
+  aim: '<circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/>',
+  bow: '<path d="M3 8.5C7 3.500 17 3.500 21 8.500M3 8.500l9 5 9-5M12 4.800V21M9 18.500h6"/>',
+  blade: '<path d="M12 2l2 3v10h-4V5zM7.500 15h9M12 15v6"/>',
+  swap: '<path d="M4 9.500A8.500 8.500 0 0 1 19 7l1.500 2M20.500 4v5h-5M20 14.500A8.500 8.500 0 0 1 5 17l-1.500-2M3.500 20v-5h5"/>',
+  talk: '<path d="M4 4.500h16v11h-9l-4.500 4v-4H4z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/>',
+  // ---- the screens
+  character: '<path d="M2.500 9.500 12 3l9.500 6.500z"/><path d="M8.500 9.500v1.500a3.500 3.500 0 0 0 7 0V9.500M4.500 21c.5-4 3.500-6 7.500-6s7 2 7.500 6"/>',
+  bag: '<path d="M4 9.500h16l-1 11H5zM8.500 9.500V7a3.500 3.500 0 0 1 7 0v2.500M4.500 14h15"/><path d="M12 13v2.500"/>',
+  log: '<path d="M12 6C9.500 4.200 6.500 4 3 4.500v14c3.500-.5 6.500-.3 9 1.500 2.500-1.800 5.500-2 9-1.500v-14C17.500 4 14.500 4.200 12 6zM12 6v14"/><path d="M6 9h3M6 12.500h3M15 9h3"/>',
+  settings: '<path d="M4 6.500h7M16 6.500h4M4 12h2M11 12h9M4 17.500h9M18 17.500h2"/><circle cx="13.500" cy="6.500" r="2.300"/><circle cx="8.500" cy="12" r="2.300"/><circle cx="15.500" cy="17.500" r="2.300"/>',
+} as const;
+export type IconId = keyof typeof ICONS;
+export const icon = (id: IconId): string => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${ICONS[id]}</svg>`;
+
+// (every colour thing has the same ink round it, so they are one set)
+const INK = 'stroke="#2a1c14" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"';
+export const PICTURES = {
+  // ---- the counter
+  edge: `<g ${INK}><path d="M6 46 44 36l14 8-38 12z" fill="#8d99a3"/><path d="M6 46v5l14 9v-4z" fill="#66737d"/><path d="M20 56v4l38-12v-4z" fill="#78858f"/><path d="M22 41 54 7l5 1-1 6-30 30z" fill="#e8f2f5"/><path d="M27 42 56 11" fill="none" stroke="#7ad9e6"/></g><g stroke="#ffd257" stroke-width="3" stroke-linecap="round"><path d="M12 33l-6-5M18 29l-3-8M9 39H2"/></g>`,
+  lining: `<g ${INK}><path d="M22 8h20l14 10-6 13-6-3v30H20V28l-6 3-6-13z" fill="#28406b"/><path d="M27 8 32 17l5-9 5 0-4 50H26L22 8z" fill="#d94f35"/></g><path d="M25 22h14M25.500 30h13M26 38h12M26.500 46h11M32 18v39" stroke="#ffd9a0" stroke-width="1.800" stroke-dasharray="3 2.500" fill="none"/>`,
+  bun: `<g ${INK}><path d="M6 46c0-14 10-23 26-23s26 9 26 23c0 6-6 9-26 9S6 52 6 46z" fill="#fff3dc"/><path d="M32 24c-1 6-5 9-9 11M32 24c1 6 5 9 9 11M32 24v12" fill="none" stroke="#c9a878"/><path d="M4 52h56l-5 7H9z" fill="#c58a3c"/></g><path d="M20 17c-3-4 3-6 0-11M32 15c-3-4 3-6 0-11M44 17c-3-4 3-6 0-11" stroke="#9a8a74" stroke-width="2.500" stroke-linecap="round" fill="none"/><circle cx="32" cy="27" r="2.500" fill="#d8452e"/>`,
+  // ---- in the hand
+  jian: `<g ${INK}><path d="M56 5l3 0 0 4L25 44l-5-5z" fill="#dff0f4"/><path d="M56 8 23 41" stroke="#46c7d8" fill="none"/><path d="M13 35l16 16-4 3-15-15z" fill="#e2b04a"/><path d="M17 43l5 5-12 11-5-5z" fill="#9c2116"/></g><path d="M7 57c-2 3-1 5-3 6M9 58c0 2 1 3 0 5" stroke="#d8452e" stroke-width="2" fill="none"/>`,
+  butterfly: `<g ${INK}><path d="M8 8c9 0 20 8 25 22l-7 6C20 26 13 18 8 8z" fill="#dff0f4"/><path d="M22 38 36 27l3 4-14 11z" fill="#e2b04a"/><path d="M29 39l5-4 9 14-6 4z" fill="#9c2116"/><path d="M56 8c-9 0-20 8-25 22l7 6C44 26 51 18 56 8z" fill="#c9e0e6"/><path d="M42 38 28 27l-3 4 14 11z" fill="#e2b04a"/><path d="M35 39l-5-4-9 14 6 4z" fill="#9c2116"/></g>`,
+  crossbow: `<g ${INK}><path d="M28 16h8v42h-8z" fill="#6b4a2c"/><path d="M4 24C14 8 50 8 60 24l-4 3C46 16 18 16 8 27z" fill="#28406b"/><path d="M7 26l25 12 25-12" fill="none"/><path d="M26 42h12v7H26z" fill="#e2b04a"/><path d="M36 50l8 8" fill="none"/></g><path d="M33 3l-5 9h6l-3 9" stroke="#46c7d8" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`,
+  // ---- carried for somebody
+  parcel: `<g ${INK}><path d="M8 20 34 10l22 10v28L32 58 8 48z" fill="#c9965a"/><path d="M8 20l24 10 24-10M32 30v28" fill="none"/><path d="M19 15.500 44 25v28" fill="none" stroke="#d8452e" stroke-width="3"/></g><path d="M13 33l11 4.500M13 39l7 3" stroke="#2a1c14" stroke-width="2"/>`,
+  line: `<g ${INK}><path d="M12 6h40v7H12z" fill="#c9965a"/><path d="M32 13v25" fill="none"/><path d="M26 36h12v6l-6 18-6-18z" fill="#e2b04a"/><path d="M26 42h12" fill="none"/></g>`,
+  crowbar: `<path d="M10 58 46 18c4-5 1-10-4-9M46 18c5-2 10 1 9 6" fill="none" stroke="#2a1c14" stroke-width="9" stroke-linecap="round"/><path d="M10 58 46 18c4-5 1-10-4-9M46 18c5-2 10 1 9 6" fill="none" stroke="#d8452e" stroke-width="5" stroke-linecap="round"/>`,
+  lantern: `<g ${INK}><path d="M32 3v8" fill="none"/><path d="M23 11h18v5H23z" fill="#e2b04a"/><ellipse cx="32" cy="32" rx="21" ry="16" fill="#e23b26"/><path d="M32 16v32M20 19c-5 8-5 18 0 26M44 19c5 8 5 18 0 26" fill="none" stroke="#8e1b10"/><path d="M23 48h18v4H23z" fill="#e2b04a"/><path d="M28 52v8M32 52v9M36 52v8" fill="none" stroke="#c9781c"/></g>`,
+  kitten: `<g ${INK}><path d="M14 10l9 7h18l9-7v22c0 11-8 18-18 18S14 43 14 32z" fill="#f0a24a"/><path d="M24 19l2 7M32 17v8M40 19l-2 7" fill="none" stroke="#b8651c"/><path d="M30 38h4l-2 3zM32 41v2" fill="#d8452e"/><path d="M20 38 8 36M20 41 9 44M44 38l12-2M44 41l11 3" fill="none"/></g><circle cx="24" cy="32" r="3" fill="#2a1c14"/><circle cx="40" cy="32" r="3" fill="#2a1c14"/>`,
+  dumplings: `<g ${INK}><path d="M14 36c0-10 5-15 10-15s9 5 9 15z" fill="#fff3dc"/><path d="M31 36c0-10 5-15 10-15s9 5 9 15z" fill="#fff3dc"/><path d="M22 26c0-9 5-14 10-14s10 5 10 14c0 4-20 4-20 0z" fill="#fff8e6"/><path d="M6 36h52v14H6z" fill="#d9a44c"/><path d="M6 43h52M16 36v14M28 36v14M40 36v14M50 36v14" fill="none" stroke="#9a6a1d"/></g>`,
+  shoes: `<g ${INK}><path d="M6 24h16l3 10c8 4 16 4 18 10v6H6z" fill="#7a4526"/><path d="M6 50h37v5H6z" fill="#3a2418"/><path d="M28 12h14l2 10c7 4 13 5 15 10v6H44" fill="#95562f"/><path d="M24 33l5-3M28 36l5-3" fill="none" stroke="#fff3dc"/></g>`,
+  coins: `<g ${INK}><ellipse cx="24" cy="46" rx="18" ry="8" fill="#b9822a"/><ellipse cx="24" cy="39" rx="18" ry="8" fill="#e2b04a"/><ellipse cx="40" cy="27" rx="18" ry="8" fill="#b9822a"/><ellipse cx="40" cy="20" rx="18" ry="8" fill="#f3cd74"/><path d="M36 17h8v6h-8z" fill="#7a4d10"/></g>`,
+} as const;
+export type PictureId = keyof typeof PICTURES;
+export const picture = (id: PictureId): string => `<svg class="picture" viewBox="0 0 64 64" aria-hidden="true">${PICTURES[id]}</svg>`;

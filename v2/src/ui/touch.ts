@@ -1,12 +1,14 @@
-// The touch controls on the page: one layer that takes every finger, and plain discs that show where things
-// are. Greybox only; the real HUD replaces the drawing and keeps thumbs.ts.
+// The touch controls on the page: one layer that takes every finger, and discs of lacquer and brass with a picture on
+// each that show where things are. Where they lie and what a finger means is thumbs.ts.
 import type { Input } from '../core/input';
+import { icon, type IconId } from './icons';
 import { onSettings, settings } from './settings';
 import { ALWAYS, STICK_R, SPRINT_R, Thumbs, thumbLayout, type Insets, type ThumbAction } from './thumbs';
 
 const NAMES: Record<ThumbAction, string> = {
   jump: 'Jump', dodge: 'Dodge', grapple: 'Hook', attack: 'Cut', fire: 'Fire', aim: 'Sights', holster: 'Bow', nextMelee: 'Swap',
 };
+const PICTURE: Record<string, IconId> = { Jump: 'jump', Dodge: 'dodge', Hook: 'grapple', Cut: 'cut', Fire: 'fire', Sights: 'aim', Bow: 'bow', Blade: 'blade', Swap: 'swap' };
 
 /** what the buttons are now (combat/kit.ts) */
 export interface ThumbKit { shown: readonly ThumbAction[]; names?: Partial<Record<ThumbAction, string>>; lit?: readonly ThumbAction[] }
@@ -37,7 +39,7 @@ export function touchControls(input: Input, show: boolean): (marked: boolean, ki
     return el;
   };
   const ring = disc('ring'), far = disc('ring far'), knob = disc('knob');
-  const buttons = (Object.keys(NAMES) as ThumbAction[]).map((a) => ({ a, el: disc(`button ${a}`, NAMES[a]) }));
+  const buttons = (Object.keys(NAMES) as ThumbAction[]).map((a) => ({ a, el: disc(`button ${a}`) }));
   // (what is there is the draw's to say: until then, nothing)
   for (const b of buttons) b.el.style.display = 'none';
   document.body.append(layer);
@@ -50,7 +52,7 @@ export function touchControls(input: Input, show: boolean): (marked: boolean, ki
   };
   const place = () => {
     thumbs.resize(layout());
-    for (const { a, el } of buttons) { const b = thumbs.layout.buttons[a]; put(el, b.x, b.y, b.r); el.style.fontSize = b.r < 30 ? '13px' : ''; }
+    for (const { a, el } of buttons) { const b = thumbs.layout.buttons[a]; put(el, b.x, b.y, b.r); }
   };
   let hand = settings.left;
   place();
@@ -91,7 +93,7 @@ export function touchControls(input: Input, show: boolean): (marked: boolean, ki
       const there = shown.includes(a), name = kit?.names?.[a] ?? NAMES[a];
       el.style.display = there ? '' : 'none';
       if (!there) continue;
-      if (el.textContent !== name) el.textContent = name;
+      if (el.dataset.name !== name) { el.dataset.name = name; el.setAttribute('aria-label', name); el.innerHTML = icon(PICTURE[name]); }
       el.classList.toggle('on', thumbs.uses(a) || !!kit?.lit?.includes(a));
       if (a === 'grapple') el.classList.toggle('ready', marked);
     }

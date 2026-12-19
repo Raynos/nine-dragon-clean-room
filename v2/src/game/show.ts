@@ -66,7 +66,8 @@ export class FolkView {
       return { group, puffs, flag: t.flag };
     });
   }
-  draw(eye: THREE.Vector3Like, hero: { pos: THREE.Vector3Like; facing: number }): void {
+  /** `quiet`: no names over anybody (the character screen) */
+  draw(eye: THREE.Vector3Like, hero: { pos: THREE.Vector3Like; facing: number }, quiet = false): void {
     const held = this.g.log.save.carry[0], { thing } = this;
     if ((thing.visible = !!held)) {
       const [color, x, y, z] = THING[held], s = Math.sin(hero.facing), c = Math.cos(hero.facing);
@@ -86,8 +87,8 @@ export class FolkView {
       name.position.set(0, up, top?.out ?? 0);
       wants.position.set(0, up + 0.34, top?.out ?? 0);
       // (nor where the camera goes by so near that the board would be all there is to see)
-      name.visible = off < NAME && Math.hypot(b.pos.x - eye.x, b.pos.y + up - eye.y, b.pos.z - eye.z) > CLOSE && !this.g.speaking && !document.body.classList.contains('ended');
-      wants.visible = off < WANTS && !this.g.speaking && this.g.wants(b.person.id);
+      name.visible = !quiet && off < NAME && Math.hypot(b.pos.x - eye.x, b.pos.y + up - eye.y, b.pos.z - eye.z) > CLOSE && !this.g.speaking && !document.body.classList.contains('ended');
+      wants.visible = !quiet && off < WANTS && !this.g.speaking && this.g.wants(b.person.id);
       // a walk with a little bob in it
       group.position.set(b.pos.x, b.pos.y + (b.walking ? Math.abs(Math.sin(this.g.time * 9)) * 0.05 : 0), b.pos.z);
       group.rotation.y = b.facing;

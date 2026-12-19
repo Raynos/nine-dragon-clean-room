@@ -1,18 +1,19 @@
 // The game's words on the screen, plain for now: how you are, what you are doing and which way it is, one thing to
-// press, what people say. The facts are at the top and the talk over the thumbs. The fight's own signs (numbers,
+// press, what people say. The facts are at the top and the talk over the thumbs; what a desk has more is desk-hud.ts. The fight's own signs (numbers,
 // arrows, the sights) are combat/hud.ts.
 import * as THREE from 'three/webgpu';
 import type { Input } from '../core/input';
 import { keyName } from '../core/keys';
 import { M } from '../metrics';
-import { TOP_LEVEL } from './progress';
 import { words } from '../quests/words';
+import { DeskHud } from './desk-hud';
 import type { Game } from './game';
 import type { Hints } from './hints';
 import { WARES } from './shop';
 import { arrows } from '../ui/menu';
-import { screensOver } from '../ui/screen';
-import { onSettings, openSettings, settings } from '../ui/settings';
+import { picture } from '../ui/icons';
+import { closeScreen, openScreen, screensOver } from '../ui/screen';
+import { onSettings, settings } from '../ui/settings';
 import '../ui/skin.css';
 
 const told = (x: string | (() => string)): string => (typeof x === 'string' ? x : x());
@@ -26,11 +27,12 @@ export class GameHud {
   /** what the street near by says, for who would read it (town/talk.ts): nobody of the quest's is talking then */
   overheard: () => { name: string; text: string } | null = () => null;
   private readonly root = document.createElement('div');
-  private readonly el: Record<'hp' | 'hpFill' | 'st' | 'stFill' | 'lv' | 'goal' | 'mark' | 'markText' | 'hint' | 'bark' | 'press' | 'note' | 'talk' | 'said' | 'picks' | 'sheet' | 'test' | 'banner' | 'shop' | 'purse' | 'wares', HTMLElement>;
+  private readonly el: Record<'hp' | 'hpFill' | 'st' | 'stFill' | 'lv' | 'goal' | 'mark' | 'markText' | 'hint' | 'bark' | 'press' | 'note' | 'talk' | 'said' | 'picks' | 'test' | 'banner' | 'shop' | 'purse' | 'wares', HTMLElement>;
   private readonly coins: HTMLElement;
   private last: Record<string, string> = {};
   private readonly v = new THREE.Vector3();
   paused = false;
+  private readonly desk: DeskHud;
   /** throws the kept game away and begins again; none in a test */
   again: (() => void) | null = null;
 
@@ -43,11 +45,10 @@ export class GameHud {
       <div class="talk"><div class="said"></div><div class="picks"></div></div>
       <div class="shop"><header><b></b><span></span></header><div class="wares"></div><button class="go"></button></div>
       <div class="end" role="dialog" aria-label="The end, for now"><div><h2>The lift hangs</h2><ul></ul><p class="next">Next: a hand winch, under the opera in Pear Garden.</p><p class="how-far"></p><button data-do="walk" class="main">Go on walking</button><button data-do="again">Start again</button></div></div>
-      <button class="menu" aria-label="Pause">II</button>
-      <div class="sheet"><div style="font-size:22px">Paused</div><div class="how"></div><div class="list"></div><button data-do="back">Go on</button><button data-do="settings">Settings</button><button data-do="out">Get me out of here</button><button data-do="again"></button><div class="why" style="font-weight:500"></div></div>`;
+      <button class="menu" aria-label="Pause"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>`;
     document.body.append(this.root);
     const $ = (s: string): HTMLElement => this.root.querySelector<HTMLElement>(s)!;
-    this.el = { hp: $('.hp'), hpFill: $('.hp i'), st: $('.st'), stFill: $('.st i'), lv: $('.lv'), goal: $('.goal'), mark: $('.mark'), markText: $('.mark span'), hint: $('.hint'), bark: $('.bark'), press: $('.press'), note: $('.note'), talk: $('.talk'), said: $('.said'), picks: $('.picks'), sheet: $('.sheet'), test: $('.test'), banner: $('.banner'), shop: $('.shop'), purse: $('.shop header'), wares: $('.wares') };
+    this.el = { hp: $('.hp'), hpFill: $('.hp i'), st: $('.st'), stFill: $('.st i'), lv: $('.lv'), goal: $('.goal'), mark: $('.mark'), markText: $('.mark span'), hint: $('.hint'), bark: $('.bark'), press: $('.press'), note: $('.note'), talk: $('.talk'), said: $('.said'), picks: $('.picks'), test: $('.test'), banner: $('.banner'), shop: $('.shop'), purse: $('.shop header'), wares: $('.wares') };
     $('.shop .go').addEventListener('click', () => g.leave());
     this.coins = $('.coins');
     this.el.test.textContent = test;
@@ -57,44 +58,34 @@ export class GameHud {
     for (const ev of ['pointerup', 'pointercancel', 'pointerleave'] as const) this.el.press.addEventListener(ev, press(false));
     this.el.said.addEventListener('click', () => g.press());
     $('.menu').addEventListener('click', (e) => { (e.currentTarget as HTMLElement).blur(); this.pause(!this.paused); });
-    this.el.sheet.addEventListener('click', (e) => {
-      const what = (e.target as HTMLElement).dataset.do, follow = (e.target as HTMLElement).closest<HTMLElement>('[data-quest]')?.dataset.quest;
-      if (follow) { g.log.track(follow); this.pause(false); return; }
-      if (what === 'back') { this.pause(false); if (this.input.device === 'desktop' && !document.body.classList.contains('touch')) this.input.lock(); }
-      if (what === 'settings') openSettings();
-      // (asked twice: it cannot be taken back)
-      if (what === 'again') { if (this.sure) this.again?.(); else this.ask(true); } else this.ask(false);
-      if (what === 'out') { if (g.getOut()) this.pause(false); else $('.why').textContent = 'Not in the middle of a fight. Wait a few seconds.'; }
-    });
+    this.desk = new DeskHud(this.root, g);
     this.screens();
     onSettings((s) => { this.root.style.setProperty('--words', s.captions === 'large' ? '1.35' : '1'); this.root.classList.toggle('mute', s.captions === 'off'); });
     addEventListener('keydown', (e) => {
       if (!document.body.classList.contains('playing')) return;
-      const menu = this.paused ? this.root.querySelector<HTMLElement>('.sheet.on, .end.on') : null;
+      const menu = this.paused ? this.root.querySelector<HTMLElement>('.end.on') : null;
       if (menu) arrows(menu, e);
       if (e.repeat) return;
-      // (Escape lets go of the mouse first, and that pauses: the same press is not to go on again)
-      if (e.code === settings.keys.pause || (e.code === 'Escape' && performance.now() - this.freed > 300)) this.pause(!this.paused);
+      if (!this.paused && (e.code === settings.keys.pause || e.code === 'Escape')) this.pause(true);
       const ware = g.shop?.wares[Number(e.code.replace('Digit', '')) - 1];
       if (ware && !this.paused) g.buy(ware);
     });
     // the mouse is let go, or the page is gone from the screen: the game waits
-    document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement && !this.paused && this.playing) { this.freed = performance.now(); this.pause(true); } });
+    document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement && !this.paused && this.playing) this.pause(true); });
     document.addEventListener('visibilitychange', () => { if (document.hidden && !this.paused && this.playing) this.pause(true); });
   }
   // ---- the full screens (ui/screen.ts): when they may come, and how the game waits behind them
   private screens(): void {
     screensOver({
-      may: () => this.playing && !this.g.box && !this.g.shop && !this.g.framed && !document.body.classList.contains('ended'),
+      may: () => this.playing && !document.body.classList.contains('ended') && (this.anywhere || (!this.g.box && !this.g.shop && !this.g.framed)),
       hold: (on) => {
-        if (this.el.sheet.classList.contains('on')) this.pause(false);
         this.paused = this.input.blocked = on;
+        document.body.classList.toggle('held', on);
         this.input.letGo();
         if (on) document.exitPointerLock?.(); else if (this.input.device === 'desktop' && !document.body.classList.contains('touch')) this.input.lock();
       },
     });
   }
-  private freed = -Infinity;
   private get playing(): boolean { return document.body.classList.contains('playing'); }
   /** the last quest there is has ended: said once, when its own words are over */
   finished = false;
@@ -114,38 +105,22 @@ export class GameHud {
     let sure = false;
     again.onclick = () => { if (sure) this.again?.(); sure = true; again.textContent = 'Yes, forget this game'; };
   }
-  private sure = false;
-  private ask(sure: boolean): void {
-    const b = this.el.sheet.querySelector<HTMLElement>('[data-do=again]')!;
-    this.sure = sure;
-    b.textContent = sure ? 'Yes, forget this game' : 'Start again from the beginning';
-    b.style.display = this.again ? '' : 'none';
-    this.root.querySelector('.why')!.textContent = sure ? 'This forgets your level, coins and quests.' : '';
-  }
   /** the big words, one at a time: a level, a quest done */
   private readonly banners: { html: string; left: number }[] = [];
   banner(title: string, under: string, secs = 3.2): void { this.banners.push({ html: `<b>${title}</b>${under}`, left: secs }); }
   /** won: seen for a moment beside the health */
   coin(): void { this.coinsTill = this.g.time + 3; }
   private coinsTill = 0;
-  /** what the pause shows: how far they are, and every quest that is on, to follow one */
-  private facts(): void {
-    const { log, progress } = this.g, p = progress.save, first = log.tracked()?.quest.id, on = log.live().filter((l) => l.begun);
-    this.root.querySelector('.how')!.innerHTML = `Level ${p.level}, ${p.coins} coin${p.coins === 1 ? '' : 's'}${p.level < TOP_LEVEL ? `<i><b style="width:${Math.round(100 * progress.share)}%"></b></i>` : ''}`;
-    this.root.querySelector('.list')!.innerHTML = on.length > 1 ? on.map((l) => `<button data-quest="${l.quest.id}" class="${l.quest.id === first ? 'on' : ''}">${l.quest.name}<small>${l.step.text}</small></button>`).join('') : '';
-  }
+  /** the full screens, at the one it was last on: from the button, the key, or because the mouse or the page is gone */
   pause(on: boolean): void {
     if (this.root.querySelector('.end.on')) return;
-    this.ask(false);
-    if (on) this.facts();
-    this.paused = on; this.input.blocked = on;
-    this.el.sheet.classList.toggle('on', on);
-    this.root.querySelector('.why')!.textContent = '';
-    this.input.letGo();
-    if (on) document.exitPointerLock?.(); else (document.activeElement as HTMLElement | null)?.blur();
-    // (for the keys: the first thing in it. A thumb needs no ring round a button)
-    if (on && !document.body.classList.contains('touch')) this.el.sheet.querySelector<HTMLElement>('[data-do=back]')!.focus({ preventScroll: true });
+    if (!on) { closeScreen(); return; }
+    // (the pause may come anywhere; a map or a bag not in the middle of a talk)
+    this.anywhere = true;
+    openScreen();
+    this.anywhere = false;
   }
+  private anywhere = false;
   /** only when it changed */
   private set(k: keyof GameHud['el'], html: string): boolean {
     if (this.last[k] === html) return false;
@@ -159,10 +134,10 @@ export class GameHud {
     document.body.classList.toggle('away', !!shop);
     el.shop.classList.toggle('on', !!shop);
     if (!shop) return;
-    this.set('purse', `<b>${shop.name}</b><span>${p.coins} coins</span>`);
+    this.set('purse', `<b>${shop.name}</b><span>${picture('coins')}${p.coins} coins</span>`);
     if (this.set('wares', shop.wares.map((id, i) => {
       const w = WARES[id], price = w.price(p);
-      return `<button data-i="${i}" ${price === null || price > p.coins ? 'disabled' : ''}><span>${touch ? '' : `${i + 1}. `}${w.name}</span><small>${w.what}</small><em>${price === null ? `${w.now(p)}. No more of it` : `${w.now(p)}, then ${w.then(p)}`}</em><span class="cost">${price === null ? '' : `${price} coins`}</span></button>`;
+      return `<button data-i="${i}" ${price === null || price > p.coins ? 'disabled' : ''}>${picture(id)}<span>${touch ? '' : `${i + 1}. `}${w.name}</span><small>${w.what}</small><em>${price === null ? `${w.now(p)}. No more of it` : `${w.now(p)}, then ${w.then(p)}`}</em><span class="cost">${price === null ? '' : `${price} coins`}</span></button>`;
     }).join(''))) el.wares.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => g.buy(shop.wares[i])));
     const go = el.shop.querySelector('.go')!, word = touch ? 'Done' : `Done (${keyName(settings.keys.interact)})`;
     if (go.textContent !== word) go.textContent = word;
@@ -190,6 +165,7 @@ export class GameHud {
 
     document.body.classList.toggle('framed', g.framed);
     this.counter(touch);
+    this.desk.draw();
     const big = this.banners[0];
     // (a note to read goes first: one thing at a time)
     const free = !box && !g.shop && !g.framed && !g.note;
@@ -241,7 +217,7 @@ export class GameHud {
     this.measure(w, h);
     // (half the mark's number is 30 px wide, and the mark itself 20 high)
     const px = ((Math.max(-0.86, Math.min(0.86, x)) + 1) / 2) * w, under = Math.max(0, ...this.written.filter((o) => px > o.l - 34 && px < o.r + 34).map((o) => o.b + 26));
-    const top = Math.min(tall ? 0.56 : 0.44, 1 - (2 * under) / h), foot = tall ? -0.16 : -0.5, side = 0.86, off = back || Math.abs(x) > side || y > top || y < foot;
+    const top = Math.min(tall ? 0.56 : 0.44, 1 - (2 * under) / h), foot = tall ? -0.16 : document.body.classList.contains('touch') && (x > 0) !== settings.left && Math.abs(x) > 0.5 ? top - 0.02 : -0.5, side = 0.86, off = back || Math.abs(x) > side || y > top || y < foot;
     const aim = Math.atan2(-(y - (top + foot) / 2) * h, x * w);
     x = Math.max(-side, Math.min(side, x)); y = Math.max(foot, Math.min(top, y));
     m.style.display = '';

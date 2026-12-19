@@ -51,11 +51,11 @@ export function thumbLayout(w: number, h: number, safe: Insets, left = false): T
     stickZone: { x0: 0, x1: w * (tall ? 0.5 : 0.42), y0: h * (tall ? 0.42 : 0.25) }, left,
     rest: { x: safe.left + (tall ? 88 : 96), y: bottom - (tall ? 104 : 92), r: STICK_R },
     buttons: {
-      jump: at(64, 68, 42),
+      jump: at(64, 68, 39),
       dodge: at(154, 48, 32),
       grapple: at(58, 168, 36),
-      // a blade's button and a bow's are never out together, so they share a place
-      attack: at(148, 142, 40), fire: at(148, 142, 40),
+      // a blade's button and a bow's are never out together, so they share a place. It is what a fight is made of: the largest
+      attack: at(144, 142, 45), fire: at(144, 142, 45),
       holster: at(146, 224, 28),
       nextMelee: at(60, 246, 28), aim: at(60, 246, 28),
     },

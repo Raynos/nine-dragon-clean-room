@@ -237,6 +237,8 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
     } else cam.update(dt, feet, innerWidth / innerHeight, play?.fighting ? undefined : { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) });
     const arm = play?.lens(feet, innerWidth / innerHeight);
     play?.draw(dt);
+    // (looked at from near by, they stand in the light, however deep the place)
+    if (day && 'portrait' in day) (day as { portrait: number }).portrait = play?.posing ? 1 : 0;
     day?.follow(feet);
     look?.draw(now, cam.eye, hero.zip?.a ?? (still ? null : hero.hook));
     const lens = play?.eye(dt, innerWidth / innerHeight, k) ?? cam;
