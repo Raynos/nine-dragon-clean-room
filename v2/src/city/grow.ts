@@ -74,7 +74,8 @@ export function grow(plan: CityPlan, seed = 'nine dragons'): Grown {
   });
   for (const w of plan.districts.flatMap((d) => d.streets)) pave(w.path, w.width);
   for (const p of pads) level[Math.round(p.y)] += area(p.poly);
-  const slab = (): boolean => level.some((v, y) => y > 0 && y < 519 && level[y - 1] + v + level[y + 1] > 0.0385 * 250_000);
+  /** too much level ground at a height this lane adds to */
+  const slab = (path: readonly Vec3[]): boolean => samplePath(path, 2).some((p) => { const y = Math.max(1, Math.round(p[1])); return [y - 1, y, y + 1].some((h) => h > 0 && level[h - 1] + level[h] + level[h + 1] > 0.0385 * 250_000); });
   const underSky = (path: readonly Vec3[]): boolean => path.some((p) => p[1] < 195 && plan.skies.some((s) => polyDist(s.sections[0].poly, p[0], p[2]) < 12));
 
   const trades = rng.shuffle([...TRADES]), yards = rng.shuffle([...COURTS]);
@@ -106,11 +107,14 @@ export function grow(plan: CityPlan, seed = 'nine dragons'): Grown {
       if (!path || path.length < 4) continue;
       const me = way('', width, path);
       if (path.some((p, i) => i > 0 && Math.abs(p[1] - path[i - 1][1]) > 0.6 * distXZ(p, path[i - 1]))) continue;
+      // it leaves its street to the side: never along over or under it, where the paving would tear
+      const ended = [a.id, goal.id].map((id) => ways.find((w) => w.id === id)).filter((w) => w !== undefined);
+      if (me.pts.some((p) => dist3(p, a.p) > 13 && dist3(p, goal!.p) > 13 && ended.some((w) => w.pts.some((q) => Math.abs(q[1] - p[1]) < 7 && distXZ(p, q) < (w.width + width) / 2 + 1.5)))) continue;
       let flat = 0;
       if (path.some((p, i) => i > 0 && (flat = Math.abs(p[1] - path[i - 1][1]) < 0.03 * distXZ(p, path[i - 1]) ? flat + distXZ(p, path[i - 1]) : 0) > 56)) continue;
       if (ways.some((w) => clash(w, me)) || path.some((p, i) => path.slice(i + 2).some((q) => Math.abs(p[1] - q[1]) < 5 && distXZ(p, q) < width + 3))) continue;
       pave(path, width);
-      if (slab()) { pave(path, width, -1); continue; }
+      if (slab(path)) { pave(path, width, -1); continue; }
       const tall = underSky(path) ? 1 : rng.next(), open = d.stratum === 'floor' || d.stratum === 'metro' ? (tall < 0.2 ? 18 : tall < 0.5 ? 11 : 6)
         : d.stratum === 'old-streets' ? (tall < 0.2 ? 26 : tall < 0.5 ? 13 : 6) : tall < 0.13 ? 42 : tall < 0.74 ? 26 + Math.round(rng.next() * 8) : tall < 0.82 ? 12 : 6;
       const id = `back-${round + 1}`, street = `${d.id}/${id}`;

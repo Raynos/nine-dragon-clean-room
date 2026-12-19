@@ -4,8 +4,13 @@
 //  - A fixed pool of real point lights (clustered on WebGPU) follows the nearest
 //    lamps for crisp diffuse and specular. The pool never grows or shrinks.
 import * as THREE from 'three/webgpu';
-import { texture3D, vec2, vec3, float, smoothstep, uniform, exp, max, abs, length, mix } from './tsl';
+import { texture3D, vec2, vec3, float, smoothstep, uniform, exp, max, abs, length, mix, dot, clamp } from './tsl';
 import type { LookTier } from './tier';
+
+// 26 points on a shell one cell out and 6 two cells out: the neighbourhood openness is counted in
+const AO: [number, number, number][] = [];
+for (let x = -1; x <= 1; x++) for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) if (x || y || z) AO.push([x * 0.9, y * 0.9, z * 0.9]);
+for (const a of [[2, 0, 0], [-2, 0, 0], [0, 2, 0], [0, 0, 2], [0, 0, -2], [0, 3, 0]] as [number, number, number][]) AO.push(a);
 
 export interface Lamp {
   x: number; y: number; z: number;
@@ -31,9 +36,14 @@ export class LampField {
   private occ: Uint8Array;
   private ox: number; private oy: number; private oz: number;
   texture: THREE.Data3DTexture;
+  dirTexture: THREE.Data3DTexture;
   bakeMs = 0;
   /** gain on the field where materials read it (the soft fill and bounce) */
-  readonly gain = uniform(0.34);
+  readonly gain = uniform(0.44);
+  /** 0..1: how much the lamp light keeps its direction (0 is the old even fill) */
+  readonly shape = uniform(1);
+  /** 0..1: how dark corners and undersides go */
+  readonly contact = uniform(1);
   /**
    * The opening overhead: where the sky shows and its light and rain come in. Every opening in
    * the city reuses these (a ribbon over a canyon, a rain well, a crack over a market): give the
@@ -83,6 +93,13 @@ export class LampField {
     this.texture.minFilter = this.texture.magFilter = THREE.LinearFilter;
     this.texture.wrapS = this.texture.wrapT = this.texture.wrapR = THREE.ClampToEdgeWrapping;
     this.texture.unpackAlignment = 1;
+    // where the light comes from at each cell (its length says how one-sided it is)
+    this.dirTexture = new THREE.Data3DTexture(new Uint16Array(this.nx * this.ny * this.nz * 4), this.nx, this.ny, this.nz);
+    this.dirTexture.format = THREE.RGBAFormat;
+    this.dirTexture.type = THREE.HalfFloatType;
+    this.dirTexture.minFilter = this.dirTexture.magFilter = THREE.LinearFilter;
+    this.dirTexture.wrapS = this.dirTexture.wrapT = this.dirTexture.wrapR = THREE.ClampToEdgeWrapping;
+    this.dirTexture.unpackAlignment = 1;
   }
 
   add(l: Lamp): Lamp { this.lamps.push(l); return l; }
@@ -112,6 +129,7 @@ export class LampField {
     const t0 = performance.now();
     const { nx, ny, nz, cell, min } = this;
     const acc = new Float32Array(nx * ny * nz * 3);
+    const dir = new Float32Array(nx * ny * nz * 4);
     const step = cell * 0.5;
     for (const l of this.lamps) {
       const R = l.radius;
@@ -139,16 +157,29 @@ export class LampField {
         }
         const o = ((k * ny + j) * nx + i) * 3;
         acc[o] += l.r * e; acc[o + 1] += l.g * e; acc[o + 2] += l.b * e;
+        const lum = (l.r * 0.3 + l.g * 0.55 + l.b * 0.15) * e, q = ((k * ny + j) * nx + i) * 4, dn = Math.max(d, 0.3);
+        dir[q] += (dx / dn) * lum; dir[q + 1] += (dy / dn) * lum; dir[q + 2] += (dz / dn) * lum; dir[q + 3] += lum;
       }
     }
     const data = this.texture.image.data as Uint16Array;
     const H = THREE.DataUtils.toHalfFloat;
+    const dd = this.dirTexture.image.data as Uint16Array;
     for (let v = 0, o = 0; v < nx * ny * nz; v++, o += 3) {
       data[v * 4] = H(Math.min(acc[o], 60));
       data[v * 4 + 1] = H(Math.min(acc[o + 1], 60));
       data[v * 4 + 2] = H(Math.min(acc[o + 2], 60));
-      data[v * 4 + 3] = H(1);
+      // openness: how much of the space round the cell is air. Corners, feet of walls and the
+      // undersides of things come out dark: contact shadow for every tier, for no draws.
+      const i = v % nx, j = Math.floor(v / nx) % ny, k = Math.floor(v / (nx * ny));
+      const px = min.x + (i + 0.5) * cell, py = min.y + (j + 0.5) * cell, pz = min.z + (k + 0.5) * cell;
+      let open = 0;
+      if (this.solid(px, py, pz)) open = 0.55 * AO.length;
+      else for (const a of AO) if (!this.solid(px + a[0] * cell, py + a[1] * cell, pz + a[2] * cell)) open++;
+      data[v * 4 + 3] = H(open / AO.length);
+      const w = dir[v * 4 + 3];
+      dd[v * 4] = H(w > 1e-5 ? dir[v * 4] / w : 0); dd[v * 4 + 1] = H(w > 1e-5 ? dir[v * 4 + 1] / w : 0); dd[v * 4 + 2] = H(w > 1e-5 ? dir[v * 4 + 2] / w : 0); dd[v * 4 + 3] = H(1);
     }
+    this.dirTexture.needsUpdate = true;
     this.texture.needsUpdate = true;
     this.bakeMs = performance.now() - t0;
   }
@@ -163,12 +194,50 @@ export class LampField {
     return texture3D(this.texture, u.clamp(0, 1)).rgb.mul(inside);
   }
 
-  /** TSL: the soft lamp light on a surface, sampled a step off it so a wall never reads its own inside. */
-  fill(p: N, n: N): N {
-    return this.at(p.add(n.mul(this.cell * 0.75))).mul(this.gain).mul(1 / Math.PI);
+  private uvw(p: N): N {
+    const size = vec3(this.max.x - this.min.x, this.max.y - this.min.y, this.max.z - this.min.z);
+    return p.sub(vec3(this.min.x, this.min.y, this.min.z)).div(size);
+  }
+
+  /** TSL: openness at a point, 0 in a tight corner to 1 in the open; 1 outside the field. */
+  openAt(p: N): N {
+    const u = this.uvw(p);
+    const out = max(max(abs(u.x.sub(0.5)), abs(u.y.sub(0.5))), abs(u.z.sub(0.5))).step(0.5); // 1 inside
+    return mix(float(1), smoothstep(0.18, 0.66, texture3D(this.texture, u.clamp(0, 1)).a), out.mul(this.contact));
+  }
+
+  /**
+   * TSL: lamp light on a surface with normal `n`, read a step off it so a wall never reads its own
+   * inside. The light has a direction (faces turned from the lamps go dark) and loses strength in
+   * corners. `sided` 0 lights both faces alike (cloth).
+   */
+  fill(p: N, n: N, sided: N = float(1)): N {
+    const q = p.add(n.mul(sided).mul(this.cell * 0.75));
+    const u = this.uvw(q).clamp(0, 1);
+    const d = texture3D(this.dirTexture, u).xyz;
+    const len = length(d);
+    const facing = max(dot(n, d.div(len.add(1e-4))), 0);
+    const shape = mix(float(1), facing.mul(1.25).add(0.06), clamp(len.mul(1.15), 0, 0.94).mul(sided).mul(this.shape));
+    return this.at(q).mul(this.gain).mul(1 / Math.PI).mul(shape).mul(this.openAt(q));
   }
 
   /** Create the fixed pool. Call once; the count never changes (no recompiles). */
+  /**
+   * Two lights held for an actor in a cutscene: a key and a rim. They are taken from the pool while set
+   * (no new light, so no shader is rebuilt), and the rain, splashes and steam catch them too.
+   */
+  readonly actor: { at: N; color: N; radius: N; on: boolean }[] = [0, 1].map(() => ({ at: uniform(new THREE.Vector3()), color: uniform(new THREE.Color(0, 0, 0)), radius: uniform(8), on: false }));
+
+  /** TSL: the actor lights' radiance at a point in the air (zero when none is set). */
+  actorAt(p: N): N {
+    let sum: N = vec3(0);
+    for (const a of this.actor) {
+      const d = length(p.sub(a.at)), w = max(float(1).sub(d.div(a.radius)), 0);
+      sum = sum.add(a.color.mul(w.mul(w)).div(d.mul(d).add(1)));
+    }
+    return sum;
+  }
+
   makePool(scene: THREE.Scene, tier: LookTier): void {
     for (let i = 0; i < tier.lights; i++) {
       const l = new THREE.PointLight(0xffffff, 0, 10, 2);
@@ -179,8 +248,17 @@ export class LampField {
 
   /** Give the pool to the lamps that matter most from this camera. Lights fade out before they are re-used. */
   assign(camera: THREE.Camera, time = 0): void {
-    const n = this.pool.length;
-    if (!n) return;
+    const held = this.actor.filter(a => a.on);
+    const n = this.pool.length - held.length;
+    held.forEach((a, i) => {
+      const p = this.pool[n + i], v = a.at.value as THREE.Vector3, col = a.color.value as THREE.Color, pk = Math.max(col.r, col.g, col.b, 1e-4);
+      if (!p) return;
+      p.position.copy(v);
+      p.color.setRGB(col.r / pk, col.g / pk, col.b / pk);
+      p.distance = a.radius.value;
+      p.intensity = pk;
+    });
+    if (n <= 0) return;
     const c = camera.position;
     const f = new THREE.Vector3();
     camera.getWorldDirection(f);

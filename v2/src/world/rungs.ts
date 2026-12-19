@@ -18,7 +18,7 @@ export interface Rung {
   readonly last: boolean;
 }
 /** A hole in a street's paving that a climb comes up through. */
-export interface Hatch { readonly at: Vec3; readonly r: number }
+export interface Hatch { readonly at: Vec3; readonly r: number; /** a lid lies on it until the story meets these */ readonly needs: readonly Condition[] }
 export interface Climbs { readonly rungs: readonly Rung[]; readonly hatches: readonly Hatch[]; readonly shafts: readonly (readonly [Vec3, Vec3])[] }
 
 /** Most height for one throw: a third of the rope to spare. */
@@ -33,7 +33,7 @@ export function climbs(plan: CityPlan): Climbs {
     const side = outwards(streets.get(on), top, before);
     const s = streets.get(on), reach = s ? Math.max(1.2, s.width / 2 - 0.2) : 2.6;
     const hatch: Vec3 = [top[0] + side[0] * reach, top[1], top[2] + side[1] * reach];
-    hatches.push({ at: hatch, r: HATCH });
+    hatches.push({ at: hatch, r: HATCH, needs });
     const line: Vec3[] = [...path.slice(0, -1), hatch];
     const stops: Vec3[] = [line[0]];
     line.slice(1).forEach((b, i) => {

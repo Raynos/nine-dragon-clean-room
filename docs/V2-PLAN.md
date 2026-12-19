@@ -115,10 +115,25 @@ reports are in.
   the spike's address with `/v2/?course=1`. The lead rebuilds it with
   `vite build --config v2/vite.config.ts` into
   `~/.cache/nine-dragon-spike/v2`.
-- **Combat and foes merged** (`cf027ce`): thirteen foes, three weapons
-  and the hook as a weapon, on a grey arena at `/v2/?arena=1` (add
-  `&bot=1` to watch). Keyboard and mouse only. No person has judged
-  the feel, and the hero often hides the foe in front of him.
+- **Combat and foes merged** (`cf027ce`, thumbs in `9a884e0`): thirteen
+  foes, three weapons and the hook as a weapon. `/v2/?arena=1` plays by
+  thumb from level 1; add `&bot=1` to watch. Played by scripted fingers
+  in both shapes and on both backends, never by a person. Open: the
+  camera squeezes in against walls; HUD names need English first.
+- **First cutscene merged** (`bd64504`): "Don't go up there", 26 s, four
+  voiced lines, eight shots, both screen shapes; live at
+  `/hero/?scene=1` on the phone link. Staging and light hold up;
+  bodies, hair and faces do not yet, so that lane loops on people
+  before any new scene.
+- **Look rounds 7 to 10 merged** (`e3b5c03`): own scores 5.5 to 7 out of
+  10 against a bar of 8. One city cell is dressed at
+  `/v2/?city=1&dress=1`; next the whole view from the square, with the
+  Courier in it.
+- **Wall freeze fixed** (`2111fc2`): pressed against a wall in the air,
+  the hero could hang there as if standing (41 of 482 falls).
+- **Sound and mouth timing merged** (`0d0836d`): one audio graph, voice
+  lines as data, and mouth tracks timed to the words for every voiced
+  line. The Courier's sound-only measurer is the fallback for barks.
 - **Look kit merged** (`9e9a8ac`): `v2/src/look/`, `docs/LOOK.md`, a
   proof corner of the arrival square in `v2/look/`, six rounds in. The
   mockup still wins on layered form, light contrast, carved detail and

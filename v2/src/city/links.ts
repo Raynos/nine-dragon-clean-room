@@ -6,7 +6,7 @@ import type { Connection, DistrictId, Link } from './types';
 const WALKS: readonly Link[] = [
   // ---- Floor, and Floor to Metro (about 40 m)
   link('foot-chain-ladders', 'Chain ladders through the hatch', 'ladder',
-    end('throats-foot/gallery', [16, 25, -78]), [[13, 35, -76]], end('throats-foot/ledge', [18, 45, -72]), { needs: ['netsCut'] }),
+    end('throats-foot/gallery', [16, 25, -78]), [[22, 35, -79]], end('throats-foot/ledge', [18, 45, -72]), { needs: ['netsCut'] }),
   link('foot-hooks', 'The chase’s wall hooks', 'hooks',
     end('throats-foot/gallery', [16, 25, -78]), [[19, 35.5, -73]], end('throats-foot/ledge', [22, 45, -66]), { needs: ['netsCut'], way: 'up' }),
   link('foot-ghost-ladders', 'Throat wall ladders', 'ladder',

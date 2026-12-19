@@ -68,6 +68,8 @@ export class Animator {
   private runBlend = 0;
   private lx = 0; private ly = 0; private lz = 0;
 
+  /** 0 upright .. 1 bent with age. */
+  stoop = 0;
   constructor(readonly rig: Rig, grips: Record<string, { q: Quaternion }>, seed = 1, lidClose = 0.8) {
     this.S = new Solver(rig, grips);
     this.r = rng(seed * 31 + 7);
@@ -137,29 +139,34 @@ export class Animator {
 
     // idle: weight settles on one leg, then the other
     this.supportT -= dt;
-    if (this.supportT < 0 && !moving) { this.support = -this.support; this.supportT = 6 + this.r() * 6; }
+    if (this.supportT < 0 && !moving) { this.support = -this.support; this.supportT = 4 + this.r() * 7; }
     this.shift = damp(this.shift, moving ? 0 : this.support, 1.6, dt);
     const breath = Math.sin(this.t * 1.7), idle = 1 - amp, sh = this.shift * idle;
 
-    p.hips.set(sh * 0.028 * s + amp * 0.018 * s * (1 - run) * Math.sin(th - 0.3), 0, 0);
+    p.hips.set(sh * 0.046 * s + amp * 0.018 * s * (1 - run) * Math.sin(th - 0.3), 0, 0);
     const bobA = lerp(0.022, -0.045, run) * s * amp;
-    p.hips.y = bobA * Math.cos(2 * (th - Math.PI * g.duty)) - amp * lerp(0.012, 0.035, run) * s - idle * 0.012 * s + this.land;
+    p.hips.y = bobA * Math.cos(2 * (th - Math.PI * g.duty)) - amp * lerp(0.012, 0.035, run) * s - idle * (0.012 + 0.012 * Math.abs(sh)) * s + this.land;
     const leanF = clamp(af * 0.011, -0.16, 0.2) + amp * lerp(0.035, 0.2, run) + sprint * 0.1;
     const leanS = clamp(-as * 0.008 - this.yawRate * speed * 0.006, -0.3, 0.3);
     const pelYaw = -amp * lerp(0.11, 0.2, run) * Math.cos(th - 0.2);
-    p.hipsRot.set(leanF * 0.45 - this.land * 0.5, pelYaw, leanS * 0.5 + amp * lerp(0.05, 0.035, run) * Math.sin(th - 0.2) + sh * 0.045);
-    p.spine.set(leanF * 0.3 + breath * 0.006, -pelYaw * 0.8, leanS * 0.25 - sh * 0.03 - amp * 0.025 * Math.sin(th - 0.2));
-    p.chest.set(leanF * 0.25 - breath * 0.012 - this.land * 0.6, -pelYaw * 0.95, leanS * 0.25 - sh * 0.035 - amp * 0.02 * Math.sin(th - 0.2));
+    p.hipsRot.set(leanF * 0.45 - this.land * 0.5, pelYaw + sh * 0.07, leanS * 0.5 + amp * lerp(0.05, 0.035, run) * Math.sin(th - 0.2) + sh * 0.085);
+    p.spine.set(leanF * 0.3 + breath * 0.008, -pelYaw * 0.8, leanS * 0.25 - sh * 0.05 - amp * 0.025 * Math.sin(th - 0.2));
+    p.chest.set(leanF * 0.25 - breath * 0.02 - this.land * 0.6, -pelYaw * 0.95 - sh * 0.05, leanS * 0.25 - sh * 0.065 - amp * 0.02 * Math.sin(th - 0.2));
     p.neck.set(-leanF * 0.25, pelYaw * 0.35, -leanS * 0.3);
-    p.head.set(-leanF * 0.35 + this.land * 0.4, pelYaw * 0.4, -leanS * 0.2 + sh * 0.02);
-    p.shrugL = p.shrugR = breath * 0.012 + 0.02 * run;
+    p.head.set(-leanF * 0.35 + this.land * 0.4 + idle * 0.03 * Math.sin(this.t * 0.31 + 1), pelYaw * 0.4 + idle * 0.07 * Math.sin(this.t * 0.23) * Math.sin(this.t * 0.071 + 2), -leanS * 0.2 + sh * 0.035);
+    p.shrugL = p.shrugR = breath * 0.016 + 0.02 * run;
+    if (this.stoop > 0) { const k = this.stoop; p.hips.y -= 0.03 * s * k; p.hipsRot.x += 0.05 * k; p.spine.x += 0.12 * k; p.chest.x += 0.2 * k; p.neck.x -= 0.14 * k; p.head.x -= 0.08 * k; p.hips.z -= 0.02 * s * k; p.shrugL += 0.06 * k; p.shrugR += 0.06 * k; }
     S.trunk(p);
     const aA = amp * lerp(0.42, 0.78, run) + sprint * 0.3, bias = amp * lerp(0.04, 0.2, run), ph = Math.cos(th - 0.35);
     const bend = lerp(0.26, 1.42, run * amp) + sprint * 0.1, tw = lerp(0.35, 0.55, run);
-    S.arm(p, 'L', bias - aA * ph + idle * 0.03, 0.11 + 0.07 * run + idle * 0.012 * breath, bend + 0.22 * amp * Math.max(0, -ph), tw);
-    S.arm(p, 'R', bias + aA * ph + idle * 0.03, 0.11 + 0.07 * run + idle * 0.012 * breath, bend + 0.22 * amp * Math.max(0, ph), tw);
-    p.handL.curl = p.handR.curl = lerp(0.32, 0.72, run) - sprint * 0.45; p.handL.thumb = p.handR.thumb = 0.4;
-    p.handL.spread = p.handR.spread = sprint * 0.3;
+    // standing, the elbows hang in by the ribs and the two arms are not a pair
+    const hang = this.stoop * 0.42; // a bent back: the arms still hang by their weight
+    const out = lerp(0.045, 0.11, amp) + 0.07 * run + idle * 0.012 * breath;
+    S.arm(p, 'L', hang + bias - aA * ph + idle * (0.07 - 0.03 * sh), out + idle * 0.02 * sh, bend + idle * 0.12 + 0.22 * amp * Math.max(0, -ph), tw + idle * 0.25);
+    S.arm(p, 'R', hang + bias + aA * ph + idle * (0.01 + 0.03 * sh), out - idle * 0.02 * sh, bend + 0.22 * amp * Math.max(0, ph), tw + idle * 0.15);
+    p.handL.curl = p.handR.curl = lerp(0.42, 0.72, run * amp) - sprint * 0.45; p.handL.thumb = p.handR.thumb = 0.4;
+    p.handL.curl += idle * 0.08;
+    p.handL.spread = p.handR.spread = sprint * 0.3 - 0.2 * (1 - sprint);
     for (const sd of SIDES) this.footToPose(sd, st, sinF, cosF, p);
 
     // ---- off the ground and the special modes

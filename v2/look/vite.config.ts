@@ -1,5 +1,6 @@
 import { resolve, join, basename } from 'node:path';
 import { mkdirSync, writeFileSync } from 'node:fs';
+import { homedir } from 'node:os';
 import { defineConfig, type Plugin } from 'vite';
 
 // The look kit's standalone proof page. It imports v2/src/look and nothing else of the game.
@@ -8,7 +9,9 @@ import { defineConfig, type Plugin } from 'vite';
 // so stills and clips are the canvas's own pixels with the frame's numbers printed on them.
 const here = import.meta.dirname;
 const SHOTS = resolve(here, 'shots');
-const FRAMES = process.env.LOOK_FRAMES ?? resolve(here, '..', '.vite', 'look-frames');
+// frames and clips are kept out of the repo: LOOK_CACHE, or ~/.cache/nine-dragon-look
+const CACHE = process.env.LOOK_CACHE ?? resolve(homedir(), '.cache', 'nine-dragon-look');
+const FRAMES = process.env.LOOK_FRAMES ?? resolve(CACHE, 'frames');
 
 function shotReceiver(): Plugin {
   return {

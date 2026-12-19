@@ -27,6 +27,7 @@ import { pickTier } from './render/tier';
 import { View } from './render/view';
 import { scenePage } from './scene/page';
 import { ScenePlayer } from './scene/player';
+import { drawStops } from './ui/stops';
 import { touchControls } from './ui/touch';
 
 const q = new URLSearchParams(location.search);
@@ -140,6 +141,7 @@ async function boot() {
     audio.speech(scenes.speaking(), scenes.running && !held);
     audio.update(dt);
     drawTouch(hero.hook !== null);
+    drawStops(rides);
 
     live?.(now);
     if (now - tagged > 200) {

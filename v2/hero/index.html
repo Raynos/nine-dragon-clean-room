@@ -13,12 +13,15 @@
   #ui button.on { background: #7a1f2b; border-color: #e0566a; }
   #ui span { align-self: center; opacity: .6; margin: 0 4px 0 8px; }
   #sheet { position: fixed; inset: 0; background: #000; display: none; }
+  #sub { position: fixed; left: 8%; right: 8%; bottom: 12%; text-align: center; font: 500 clamp(15px, 3.6vmin, 30px)/1.25 system-ui, sans-serif; color: #f4efe6; text-shadow: 0 0 4px #000, 0 1px 3px #000; pointer-events: none; }
+  @media (orientation: portrait) { #sub { bottom: 24%; } }
 </style>
 </head>
 <body>
 <canvas id="view"></canvas>
 <div id="hud">loading</div>
 <div id="ui"></div>
+<div id="sub"></div>
 <script type="module" src="./main.ts"></script>
 </body>
 </html>

@@ -168,6 +168,7 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
   const body = makeBody(rig, p, T.q);
   const head = buildHead(body, { normals: tier === 'hero' || tier === 'heroPhone', hair: opts.bare ? undefined : out.hair });
   const hero = new Hero(rig, body, tier, seed, head.marks);
+  hero.anim.stoop = Math.min(1, Math.max(0, (p.age - 58) / 26));
   const skin = new Geo(), gear = new Geo(), cloth = new ClothGeo();
   const W: Wardrobe = { B: body, gear, cloth, sim: hero.sim, sheets: hero.sheets, out };
   for (const sd of ['L', 'R'] as const) buildHand(skin, body, sd);

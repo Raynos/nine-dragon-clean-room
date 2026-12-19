@@ -55,10 +55,14 @@ interface Pad { poly: Prism['poly']; y: number; clear: number; id: string; well:
 interface Pass { a: Vec3; b: Vec3; square: boolean }
 interface Bucket { passes: Pass[];  ways: Way[]; pads: Pad[]; tubes: Tube[]; bodies: Prism[]; hatches: Hatch[]; carve: HandBox[]; fill: HandBox[] }
 
+/** Sunk ground up to this many tiles is a pit. */
+const PIT = 24;
+
 const BUCKET = 16;
 const B = (SIDE * COL) / BUCKET;
 
 export class Columns {
+  private readonly rough = new Map<number, Column>();
   private readonly memo = new Map<number, Column>();
   private readonly buckets: Bucket[] = Array.from({ length: B * B }, () => ({ passes: [], ways: [], pads: [], tubes: [], bodies: [], hatches: [], carve: [], fill: [] }));
   private readonly wells: { at: (y: number) => readonly (readonly [number, number])[] | null; y0: number; y1: number; box: number[] }[];
@@ -133,8 +137,61 @@ export class Columns {
   at(i: number, j: number): Column {
     const key = i * 1024 + j;
     let c = this.memo.get(key);
-    if (!c) this.memo.set(key, (c = this.make(i, j)));
+    if (!c) this.memo.set(key, (c = this.level(i, j)));
     return c;
+  }
+  /** before its pits are filled */
+  private raw(i: number, j: number): Column {
+    const key = i * 1024 + j;
+    let c = this.rough.get(key);
+    if (!c) this.rough.set(key, (c = this.make(i, j)));
+    return c;
+  }
+  /** A column with its pits filled: sunk roof, a few tiles wide, that nobody could jump out of. */
+  private level(i: number, j: number): Column {
+    const c = this.raw(i, j);
+    let out: { open: Uint8Array; floors: Floor[] } | null = null;
+    for (const f of c.floors) {
+      if (f.kind !== 'ledge' && f.kind !== 'place') continue;
+      const rim = this.rim(i, j, f.y);
+      if (rim === null) continue;
+      out ??= { open: c.open.slice(), floors: [...c.floors] };
+      out.floors.splice(out.floors.indexOf(f), 1);
+      const over = out.floors.find((g) => g.y > f.y), top = Math.max(Math.floor(f.y / STOREY + 1e-6) + 1, Math.ceil((rim - 0.45) / STOREY));
+      let k = Math.floor(f.y / STOREY + 1e-6);
+      while (k < top && k < LAYERS && out.open[k] && !(over && Math.floor(over.y / STOREY) === k)) out.open[k++] = 0;
+      if (k < LAYERS && out.open[k] && !(over && over.y - k * STOREY < HEAD + DECK)) { out.floors.push(flat(k * STOREY, 'ledge')); out.floors.sort((a, b) => a.y - b.y); }
+      else if (over && k < LAYERS && out.open[k]) { if (Math.floor(over.y / STOREY) > k) for (; k < Math.floor(over.y / STOREY); k++) out.open[k] = 0; over.ground = true; }
+    }
+    return out ?? c;
+  }
+  /** The lowest floor over a pit's edge, or null when the ground here is no pit. */
+  private rim(i: number, j: number, y: number): number | null {
+    const seen = new Set<string>([`${i},${j},${Math.round(y)}`]), todo: [number, number, number][] = [[i, j, y]];
+    let rim = Infinity;
+    for (const [a, b, h] of todo) for (const [di, dj] of [[1, 0], [0, 1], [-1, 0], [0, -1]] as const) {
+      const c = this.raw(a + di, b + dj), own = this.raw(a, b);
+      let to: Floor | null = null;
+      for (let n = c.floors.length - 1; n >= 0; n--) {
+        const f = c.floors[n];
+        // too high, or no air over us to rise through: the pit's edge, and solid ground hides what is below it
+        if (f.y > h + M.designLedgeDoubleJump + 0.05 || (f.y > h + 0.45 && !airOver(own, h, f.y + M.headroomMin))) {
+          rim = Math.min(rim, f.y);
+          if (f.ground && Math.floor(f.y / STOREY) * STOREY <= h + 0.5) break;
+          continue;
+        }
+        if (c.open[Math.min(LAYERS - 1, Math.floor((Math.max(f.y, h) + 1) / STOREY))]) to = f;
+        break;
+      }
+      if (!to) continue;
+      if (to.kind !== 'ledge' && to.kind !== 'place') return null;
+      const key = `${a + di},${b + dj},${Math.round(to.y)}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      if (seen.size > PIT) return null;
+      todo.push([a + di, b + dj, to.y]);
+    }
+    return rim < Infinity ? rim : null;
   }
   openAt(i: number, j: number, k: number): boolean {
     return k >= 0 && k < LAYERS && this.at(i, j).open[k] === 1;
@@ -156,7 +213,7 @@ export class Columns {
     return null;
   }
   /** Let columns go that no loaded cell needs. */
-  forget(): void { this.memo.clear(); }
+  forget(): void { this.memo.clear(); this.rough.clear(); }
 
   private make(i: number, j: number): Column {
     const open = new Uint8Array(LAYERS), x = mid(i), z = mid(j);
@@ -278,6 +335,11 @@ export class Columns {
   }
 }
 
+/** Air in a column from the floor at `y` up to `top`? */
+const airOver = (c: Column, y: number, top: number): boolean => {
+  for (let k = Math.floor(y / STOREY + 1e-6); k <= Math.floor(top / STOREY); k++) if (!c.open[k]) return false;
+  return !c.floors.some((f) => f.y > y + 0.1 && f.y - DECK < top);
+};
 const flat = (y: number, kind: FloorKind): Floor => ({ y, kind, id: '', ground: true, corners: [y, y, y, y] });
 
 /** Links you walk. */
