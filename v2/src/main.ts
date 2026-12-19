@@ -9,7 +9,7 @@ import { Input } from './core/input';
 import { Physics } from './core/physics';
 import { Place } from './core/place';
 import { damp } from './core/rng';
-import { KILL_Y } from './core/safe-ground';
+import { Rescue } from './core/rescue';
 import { buildCourse } from './course/course';
 import { buildYard } from './course/yard';
 import { livePanel } from './dev/live';
@@ -36,6 +36,7 @@ async function boot() {
   const geo = course ? buildCourse() : buildYard();
   const place = new Place(phys, geo);
   const hero = new Mover(place, geo.spawn);
+  const rescue = new Rescue(hero, () => geo.spawn);
   const cam = new SpringCamera(phys);
   const view = new View(renderer, tier, geo);
   const input = new Input(canvas);
@@ -54,17 +55,18 @@ async function boot() {
 
   const governor = new FrameGovernor(tier.fps), clock = new TickClock();
   const was = { ...hero.pos }, feet = { ...hero.pos }, turned = { x: 0, y: 0 };
-  let last = 0, time = 0, tagged = 0, st = hero.st;
+  let last = 0, time = 0, tagged = 0, st = hero.st, said = 0;
 
   const tick = () => {
     time += M.tick;
     input.update(time);
     Object.assign(was, hero.pos);
     hero.tick(input, cam);
+    if (rescue.tick()) { Object.assign(was, hero.pos); said = time + 3; }
     phys.step();
     if (hero.st === 'stun' && st !== 'stun') cam.shake(0.5);
     st = hero.st;
-    if (hero.pos.y < KILL_Y || input.consume('reload')) { hero.teleport(geo.spawn, Math.PI); Object.assign(was, hero.pos); }
+    if (input.consume('reload')) { hero.teleport(geo.spawn, Math.PI); rescue.placed(); Object.assign(was, hero.pos); }
   };
 
   // three's own loop: a frame drawn outside it skips the scene pass (docs/v2/SPIKE-WEBGPU.md, trap 1)
@@ -88,10 +90,10 @@ async function boot() {
     if (now - tagged > 200) {
       tagged = now;
       const pace = hero.grounded ? Math.hypot(hero.vel.x, hero.vel.z) : hero.speed;
-      tag.textContent = `${name()}\n${hero.st}, ${pace.toFixed(1)} m/s, height ${hero.pos.y.toFixed(1)} m, stamina ${hero.stamina.toFixed(0)}${keys()}`;
+      tag.textContent = `${name()}\n${hero.st}, ${pace.toFixed(1)} m/s, height ${hero.pos.y.toFixed(1)} m, stamina ${hero.stamina.toFixed(0)}${time < said ? '\nback on solid ground' : ''}${keys()}`;
     }
   });
-  (window as any).__v2 = { tier, backend, hero, cam, place, input, renderer, view, geo };
+  (window as any).__v2 = { tier, backend, hero, rescue, cam, place, input, renderer, view, geo };
 }
 
 boot().catch((e) => {

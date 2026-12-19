@@ -36,6 +36,8 @@ export class Mover {
   st: MoveState = 'move';
   sprinting = false;
   stamina: number = M.staminaMax;
+  /** the stick in the world, 0 to 1 long (the rescue watches what the player wants) */
+  readonly push = { x: 0, z: 0 };
   /** jumps made so far (the no-progress watch sees a dead jump by it) */
   jumps = 0;
   /** the anchor the next tap of the hook takes */
@@ -88,6 +90,7 @@ export class Mover {
     let wx = -sy * c.move.y + cy * c.move.x, wz = -cy * c.move.y - sy * c.move.x;
     const l = Math.hypot(wx, wz), wl = Math.min(1, l);
     if (l > 1e-3) { wx /= l; wz /= l; }
+    this.push.x = wx * wl; this.push.z = wz * wl;
 
     this.aimHook(look);
     switch (this.st) {
