@@ -26,12 +26,36 @@ For each District, round and round until it is good:
 4. **Ten in-engine screenshots of the grey**, from the mockups' cameras.
 5. **Ten mockups again, painted over those screenshots.** Tested on four
    frames: the painter keeps every wall, stair and window where it is.
-   So the background is the real city, and a dull layout shows as a dull
-   picture.
+   So the background is the real city. But paint flatters: West Market's
+   maze came out inviting. A District passes on foot before it is painted.
 6. **Correct the grey** where the painting is dull or wanted something
    that is not there. Back to 3.
 
 Then the Districts are joined. Links between them are fixed forward.
+
+## Before a District's grey is good
+
+From the audit of 2026-12-18. First its plan and section are drawn, and
+its joins to its neighbours are fixed (place, height, width, view). Its
+mini zones share one big room where they can. Judge it in night light.
+
+1. **Stranger:** after three minutes, four of five point to the heart and
+   both ways out, within 45 degrees.
+2. **Route:** two turns at most from the heart to each neighbour, by
+   links somebody drew.
+3. **Heart:** landmark and way on in sight without tilting the camera
+   over 20 degrees.
+4. **Stack:** three walkable levels in sight from the heart, each within
+   40 seconds.
+5. **Roof:** sky under 5% of any of 12 fixed frames.
+6. **Purpose:** each mini zone has its own activity; never 50 m with
+   nothing to do; side ways pay off and loop back.
+7. **Difference:** strangers sort 24 plain grey frames by District, 80%
+   right.
+8. **Real:** climb and fall tests pass, a neighbour's real shape shows,
+   30 fps on a real phone when dressed.
+
+Three rounds at most; then the idea changes, not the details.
 
 ## The first slice, levels 1 to 6
 
