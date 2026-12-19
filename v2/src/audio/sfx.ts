@@ -149,6 +149,14 @@ export const RECIPES: Record<SfxId, Recipe> = {
     whoosh(s, 0, 350, 1300, 800, 0.7, 0.3, 1.2);
     s.noise({ t: 0.05, dur: 0.5, a: 0.1, peak: 0.08, type: 'bandpass', f: 600, q: 2 });
   } },
+  // a flock of pigeons goes up: many wings clap at once, quick and then thinning out, over a soft rush of air
+  wings: { g: 1.6, sp: 2, ref: 8, fn: (s) => {
+    for (let bird = 0; bird < 4; bird++) {
+      const from = rand(0, 0.28), beat = rand(0.085, 0.115), f = rand(700, 1300);
+      for (let i = 0; i < 7; i++) { const t = from + i * beat * (1 + i * 0.03), k = (1 - i / 9) * rand(0.6, 1); s.noise({ t, dur: 0.05, a: 0.008, peak: 0.34 * k, color: 'p', type: 'bandpass', f: f * rand(0.9, 1.1), f2: f * 0.6, q: 0.9 }); if (i < 3) click(s, t, f * 2.4, 0.07 * k, 0.012); }
+    }
+    whoosh(s, 0, 350, 900, 500, 1.1, 0.16, 0.8);
+  } },
   wind_rush: { g: 0.6, sp: 0.6, ref: 12, fn: (s) => {
     whoosh(s, 0, 200, 2200, 700, 1.1, 0.6, 1);
     s.noise({ dur: 1.0, a: 0.3, peak: 0.25, color: 'b', type: 'lowpass', f: 300, q: 0.7 });

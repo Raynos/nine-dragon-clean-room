@@ -67,7 +67,8 @@ describe.each(LIVES.map((l) => [l.place, l] as const))('%s', (place, life) => {
 
       const danger = [{ ...at, r: 2 }], close = of(c).filter((a) => dist(a.pos, at) < 12);
       for (let t = 0; t < 20; t += DT) c.tick(DT, world(at, { danger }));
-      const stays = close.filter((a) => dist(a.pos, at) < 12 && a.doing !== 'hide' && a.who.role !== 'watcher').map((a) => `${a.who.id} ${a.doing}`);
+      // (from a balcony or a roof they look on)
+      const stays = close.filter((a) => dist(a.pos, at) < 12 && a.doing !== 'hide' && a.pos.y - at.y < 2.5).map((a) => `${a.who.id} ${a.doing}`);
       expect(stays, 'still in the fight').toEqual([]);
       c.aftermath(at);
       let looks = 0;
@@ -75,5 +76,41 @@ describe.each(LIVES.map((l) => [l.place, l] as const))('%s', (place, life) => {
       expect(looks, 'look at the place').toBeGreaterThan(30);
       for (const a of close.filter((x) => !x.who.walks.length)) expect(dist(a.pos, a.who.stops[0].spot), a.who.id).toBeLessThan(0.6);
     }
+  });
+  it('a fight has a crowd: the bold cheer it on from 16 m, all face it, whoever is cornered ducks, and they clap when it is over', () => {
+    const at = busy()[0], w = world(at), c = crowd(w), danger = [{ ...at, r: 1 }], cheers = new Set<string>(), small = new Set<string>();
+    for (let t = 0; t < 24; t += DT) {
+      c.tick(DT, world(at, { danger }));
+      for (const a of of(c)) { if (a.job === 'cheer') (a.who.kind === 'child' ? small : cheers).add(a.who.id); if (a.doing === 'hide') expect(a.job ?? 'duck', a.who.id).not.toBe('cheer'); }
+    }
+    expect(cheers.size, 'cheer').toBeGreaterThanOrEqual(4); expect(small.size, 'children cheer').toBe(0);
+    const ring = of(c).filter((a) => a.doing === 'stand' && Math.abs(a.pos.y - at.y) < 2 && dist(a.pos, at) > 14.5 && dist(a.pos, at) < 30 && Math.hypot(a.vel.x, a.vel.z) < 0.1);
+    expect(ring.length, 'stand round it').toBeGreaterThanOrEqual(4);
+    const faces = ring.filter((a) => Math.cos(a.facing - Math.atan2(at.x - a.pos.x, at.z - a.pos.z)) > 0.8);
+    expect(faces.length / ring.length, 'face it').toBeGreaterThan(0.9);
+    const home = new Set(of(c).filter((a) => a.who.stops.some((s) => s.spot.job === 'watch')).map((a) => a.who.id)), claps = new Set<string>();
+    for (let t = 0; t < 4; t += DT) { c.tick(DT, w); for (const a of of(c)) if (a.job === 'watch' && !home.has(a.who.id)) claps.add(a.who.id); }
+    expect(claps.size, 'clap').toBeGreaterThanOrEqual(3);
+    for (let t = 0; t < 30; t += DT) c.tick(DT, w);
+    expect(of(c).filter((a) => a.job === 'cheer' || a.job === 'duck').length, 'still at it').toBe(0);
+  });
+  it('who leans on a rail waves to a hero who comes by below, one after the other, and not again at once', () => {
+    const high = plans.get(place)!.residents.filter((r) => r.role === 'watcher'), began = new Map<string, number[]>(), on = new Set<string>();
+    const a = high.find((r) => r.id.includes('home-'))!, s = a.stops[0].spot, below = nav.nearest({ x: s.x + Math.sin(s.face) * 9, y: life.ways[0].points[0][1], z: s.z + Math.cos(s.face) * 9 }, 4)!;
+    const w = world(below), c = new Crowd(); c.add(plans.get(place)!);
+    for (let t = 0; t < 30; t += DT) {
+      c.tick(DT, w);
+      for (const x of of(c)) if (x.job !== 'wave') on.delete(x.who.id); else if (!on.has(x.who.id)) {
+        on.add(x.who.id); began.set(x.who.id, [...(began.get(x.who.id) ?? []), t]);
+        expect(x.look, x.who.id).toMatchObject({ x: below.x, z: below.z }); expect(dist(x.pos, below), x.who.id).toBeLessThan(26);
+      }
+    }
+    expect([...began.keys()]).toContain(a.id);
+    const times = [...began.values()].flat().sort((p, q) => p - q);
+    for (let i = 1; i < times.length; i++) expect(times[i] - times[i - 1]).toBeGreaterThan(2.4);
+    for (const [id, l] of began) expect(l.length, id).toBe(1);
+    // nobody waves at a fight
+    for (let t = 0; t < 60; t += DT) c.tick(DT, w);
+    for (let t = 0; t < 10; t += DT) { c.tick(DT, world(below, { danger: [{ ...below, r: 1 }] })); if (t > 4) expect(of(c).filter((x) => x.job === 'wave').map((x) => x.who.id)).toEqual([]); }
   });
 });

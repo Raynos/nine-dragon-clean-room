@@ -101,8 +101,8 @@ export type StreetLineId = keyof typeof STREET_LINES;
  */
 export interface Talk {
   say: readonly StreetLineId[];
-  /** call: a hawker at their stall. chat: people together. pass: somebody walking. The others answer what happens */
-  when: 'call' | 'chat' | 'pass' | 'falling' | 'fight' | 'after-fight' | 'rain' | 'hero';
+  /** call: a hawker at their stall. chat: people together. pass: somebody walking. wave: somebody at a rail who waves to the hero. The others answer what happens */
+  when: 'call' | 'chat' | 'pass' | 'falling' | 'fight' | 'after-fight' | 'rain' | 'hero' | 'wave';
   /** only once this quest is done, and only until that one is (quests/main.ts) */
   after?: string; until?: string;
   /** only in these Districts. Left out: anywhere */
@@ -112,8 +112,9 @@ export const TALK: readonly Talk[] = [
   { when: 'call', say: ['bun.hot'] }, { when: 'call', say: ['bun.three'] }, { when: 'call', say: ['skewer.fresh'] }, { when: 'call', say: ['skewer.spicy'] }, { when: 'call', say: ['skewer.last'] },
   { when: 'call', say: ['shop.deliver'] }, { when: 'call', say: ['tout.teeth'], at: ['taiping-ward'] }, { when: 'call', say: ['tout.wait'], at: ['taiping-ward'] },
   { when: 'pass', say: ['porter.through'] }, { when: 'rain', say: ['bun.rain'] }, { when: 'rain', say: ['tiles.in'] }, { when: 'hero', say: ['shop.roofs'] }, { when: 'hero', say: ['granny.thin'] },
+  { when: 'wave', say: ['granny.thin'] }, { when: 'wave', say: ['shop.deliver'] }, { when: 'wave', say: ['bun.hot'] },
 
-  { when: 'chat', say: ['granny.quilt'] }, { when: 'chat', say: ['tiles.pung', 'granny.hurry'] }, { when: 'chat', say: ['shop.late'] }, { when: 'chat', say: ['porter.floors', 'granny.thin'] },
+  { when: 'rain', say: ['granny.quilt'] }, { when: 'chat', say: ['tiles.pung', 'granny.hurry'] }, { when: 'chat', say: ['shop.late'] }, { when: 'chat', say: ['porter.floors', 'granny.thin'] },
 
   { when: 'falling', say: ['shop.falling'] }, { when: 'falling', say: ['granny.heads'] },
   { when: 'fight', say: ['porter.run'] }, { when: 'fight', say: ['bun.stall'] }, { when: 'after-fight', say: ['tiles.over'] },

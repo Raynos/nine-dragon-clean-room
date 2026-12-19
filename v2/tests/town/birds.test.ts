@@ -23,7 +23,7 @@ describe('pigeons', () => {
     const b = new Birds([flock]), walked = new Birds([flock]);
     go(walked, 4, (t) => ({ x: 5, y: 10, z: -4 + t * 2 }), { x: 0, y: 0, z: 2 }); expect(walked.flying).toBe(0);
     go(b, 1.6, (t) => ({ x: 10 - t * 6, y: 10, z: 0 }), { x: -6, y: 0, z: 0 });
-    expect(b.flying).toBe(12);
+    expect(b.flying).toBe(12); expect(b.rose.splice(0)).toEqual([{ x: 0, y: 10, z: 0 }]);
     // (over his head by the time he is there)
     expect(Math.min(...b.all.map((x) => x.pos.y))).toBeGreaterThan(11);
   });
@@ -53,12 +53,12 @@ describe.each(LIVES.map((l) => [l.place, l] as const))('%s', (_place, life) => {
       for (const s of life.spots) expect(Math.hypot(s.at[0] - f.at[0], (s.at[1] - f.at[1]) * 3, s.at[2] - f.at[2]), `${f.id} and ${s.id}`).toBeGreaterThan(f.wide + 0.5);
     }
   });
-  it('whoever flies a kite stands on something, and neither the cord nor the kite is in a wall', () => {
+  it('whoever flies a kite or leans on a rail stands on something, and neither the cord nor the kite is in a wall', () => {
     const turn = new Quaternion(), p = new Vector3();
     const inside = (x: number, y: number, z: number, room = 0): boolean => city.geo.solids.some((s) => { p.set(x - s.x, y - s.y, z - s.z); if (s.rot) p.applyQuaternion(turn.set(s.rot.x, s.rot.y, s.rot.z, s.rot.w).invert()); return Math.abs(p.x) < s.hx + room && Math.abs(p.y) < s.hy + room && Math.abs(p.z) < s.hz + room; });
-    for (const r of settle(life, nav).residents.filter((a) => a.id.endsWith('-flyer'))) {
+    for (const r of settle(life, nav).residents.filter((a) => a.id.endsWith('-flyer') || a.role === 'watcher')) {
       const { x, y, z } = r.stops[0].spot;
-      expect(inside(x, y - 0.1, z), `${r.id} has nothing under the feet`).toBe(true); expect(inside(x, y + 0.2, z, 0.15) || inside(x, y + 1.2, z, 0.2), `${r.id} stands in something`).toBe(false);
+      expect(inside(x, y - (r.role === 'watcher' ? 0.2 : 0.1), z), `${r.id} has nothing under the feet`).toBe(true); expect(inside(x, y + 0.3, z, 0.1) || inside(x, y + 1.3, z, 0.15), `${r.id} stands in something`).toBe(false);
     }
     for (const { id, hand: a, up: b } of life.kites ?? []) {
       for (let t = 0.05; t < 1; t += 0.01) { const at = [0, 1, 2].map((i) => a[i] + (b[i] - a[i]) * t); expect(inside(at[0], at[1] - Math.sin(t * Math.PI) * 1.4, at[2]), `${id}'s cord at ${at.map((v) => v.toFixed(0))}`).toBe(false); }

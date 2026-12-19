@@ -4,8 +4,8 @@
 import { Quaternion, Vector3 } from 'three/webgpu';
 import type { Rig } from '../hero/skeleton';
 
-export type Job = 'sit' | 'carry' | 'cook' | 'sell' | 'watch' | 'drum' | 'parcel' | 'lean' | 'kite';
-export const JOBS: readonly Job[] = ['sit', 'carry', 'cook', 'sell', 'watch', 'drum', 'parcel', 'lean', 'kite'];
+export type Job = 'sit' | 'carry' | 'cook' | 'sell' | 'watch' | 'drum' | 'parcel' | 'lean' | 'kite' | 'cheer' | 'point' | 'duck' | 'wave';
+export const JOBS: readonly Job[] = ['sit', 'carry', 'cook', 'sell', 'watch', 'drum', 'parcel', 'lean', 'kite', 'cheer', 'point', 'duck', 'wave'];
 /** s */
 export const LOOP = 2;
 
@@ -70,6 +70,24 @@ export function work(d: Doll, job: Job, t: number): void {
     case 'watch': { const c = 0.14 * Math.abs(s(w * 3)); for (const side of ['L', 'R'] as const) d.arm(side, [0.18, -0.8, 0.42], [-0.42 + c * 2, 0.42, 0.8]); return; }
     case 'drum': for (const [side, k] of [['L', 0], ['R', Math.PI]] as const) { const h = Math.max(0, s(w * 4 + k)); d.arm(side, [0.3, -0.75 + 0.35 * h, 0.5], [-0.12, -0.15 + 0.85 * h, 1]); } return;
     case 'parcel': d.arm('L', [0.1, -0.75, 0.5], [-0.45, 0.05, 0.9]); d.arm('R', [0.1, -0.75, 0.5], [-0.45, 0.1, 0.9]); return;
+    // both fists in the air, one after the other
+    case 'cheer': for (const [side, k] of [['L', 0], ['R', 1.2]] as const) { const h = Math.abs(s(w * 2 + k)); d.arm(side, [0.45, 0.1 + 0.6 * h, 0.4], [-0.05, 1, 0.25 - 0.2 * h]); } return;
+    // one arm high, from side to side; the other hand on the rail, or ready to be
+    case 'wave': d.arm('R', [0.5, 0.55, 0.35], [0.5 * s(w * 3), 1, 0.12]); d.arm('L', [0.16, -0.88, 0.4], [-0.1, -0.25, 1]); return;
+    // there! and a hand to the chest
+    case 'point': { const j = 0.05 * s(w * 2); d.arm('R', [0.12, -0.12 + j, 1], [0.02, 0.02 + j, 1]); d.arm('L', [0.15, -0.9, 0.3], [-0.7, 0.45, 0.6]); return; }
+    // down on bent knees, the arms over the head
+    case 'duck': {
+      const { rig } = d, long = (a: string, b: string): number => rig.restPos[rig.id[a]].distanceTo(rig.restPos[rig.id[b]]), shake = 0.012 * s(w * 8);
+      d.hips.y -= long('thighL', 'shinL') * 0.62 + long('shinL', 'footL') * 0.36; d.hips.z -= 0.08;
+      d.solve();
+      for (const side of ['L', 'R'] as const) {
+        const x = Math.sign(rig.restPos[rig.id['thigh' + side]].x) || 1;
+        d.aim('thigh' + side, 'shin' + side, 0.22 * x, -0.38, 0.9); d.aim('shin' + side, 'foot' + side, 0, -0.64, -0.77); d.aim('foot' + side, 'toe' + side, 0.12 * x, -0.25, 1);
+        d.arm(side, [0.35, 0.35 + shake, 0.85], [-0.75, 0.6, -0.3 + shake]);
+      }
+      return;
+    }
     // a cord in both hands, and a pull on it now and then
     case 'kite': { const p = Math.max(0, s(w)) ** 3; d.arm('L', [0.12, -0.7, 0.6], [-0.2, 0.55, 0.8]); d.arm('R', [0.2, -0.45 - 0.35 * p, 0.7 - 0.5 * p], [-0.12, 0.75, 0.65]); return; }
     // on a rail, looking down at it all

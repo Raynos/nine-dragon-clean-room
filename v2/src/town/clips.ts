@@ -4,7 +4,7 @@ import type { Job } from './jobs';
 /** what a figure can do: frames each, and how it moves over the ground meanwhile (m/s) */
 export const CLIPS: Record<'idle' | 'walk' | 'run' | 'nod' | Job, { n: number; pace: number }> = {
   idle: { n: 12, pace: 0 }, walk: { n: 24, pace: 1.2 }, run: { n: 16, pace: 4.2 }, nod: { n: 12, pace: 0 }, carry: { n: 24, pace: 1.5 }, parcel: { n: 16, pace: 4.6 },
-  sit: { n: 12, pace: 0 }, cook: { n: 24, pace: 0 }, sell: { n: 16, pace: 0 }, watch: { n: 24, pace: 0 }, drum: { n: 24, pace: 0 }, lean: { n: 8, pace: 0 }, kite: { n: 16, pace: 0 },
+  sit: { n: 12, pace: 0 }, cook: { n: 24, pace: 0 }, sell: { n: 16, pace: 0 }, watch: { n: 24, pace: 0 }, drum: { n: 24, pace: 0 }, lean: { n: 8, pace: 0 }, kite: { n: 16, pace: 0 }, cheer: { n: 16, pace: 0 }, point: { n: 8, pace: 0 }, duck: { n: 12, pace: 0 }, wave: { n: 24, pace: 0 },
 };
 export type Clip = keyof typeof CLIPS;
 export const START = {} as Record<Clip, number>;
