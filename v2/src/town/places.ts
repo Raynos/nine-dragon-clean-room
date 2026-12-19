@@ -113,5 +113,24 @@ export const LIVES: readonly PlaceLife[] = [
     // (the bench where they wait at the tooth-puller's: round its end, not over it)
     round: [{ at: [-116.3, 194, 88.5], r: 1.25 }],
   },
-  { ...vein, round: [{ at: [-164, 187, -21.4], r: 0.9 }] },
+  {
+    ...vein,
+    spots: [
+      ...vein.spots,
+      // over Trunk Street, over the foot of the Well and its stair, and round the yard
+      ...homes('dragon-vein', [
+        [[-138.36, 197.5, -8.68], N, 'girl'], [[-158.27, 190.5, -8.68], N, 'child'], [[-144.27, 199.9, -8.68], N, 'granny'], [[-160.68, 194, 1.03], W, 'auntie'], [[-189.32, 209.13, 1.55], E, 'old man'],
+        [[-171.91, 224.13, -19.32], S, 'auntie'], [[-160.68, 239.44, -2.72], W, 'girl'], [[-106.67, 204.5, -0.48], W, 'auntie'], [[-107.75, 197.5, -29.32], S, 'man'], [[-135.32, 197.5, 2.65], E, 'child'],
+      ], 0.6),
+      // on a stool by her door and who stops there; two at the rail of the pipe's top; who warms himself at the steam; the last corner's lamp seller
+      { id: 'dragon-vein/door', at: [-143, 187, -18.8], facing: S, doing: 'sit', on: 'stool', group: 'door', who: 'granny', always: true }, { id: 'dragon-vein/door-by', at: [-143.5, 187, -17.5], facing: 2.8, doing: 'talk', group: 'door', who: 'man' },
+      { id: 'dragon-vein/rail-1', at: [-146, 199.9, -22.55], facing: S, doing: 'lean', group: 'rail', who: 'man' }, { id: 'dragon-vein/rail-2', at: [-144.9, 199.9, -22.55], facing: S, doing: 'lean', group: 'rail', who: 'girl' },
+      { id: 'dragon-vein/warm-1', at: [-168.3, 187, 3.4], facing: -2.1, doing: 'talk', group: 'steam', who: 'man' }, { id: 'dragon-vein/warm-2', at: [-168.9, 187, 4.4], facing: -2.5, doing: 'talk', group: 'steam', who: 'auntie' },
+      { id: 'dragon-vein/lamps', at: [-189.1, 242, 6.1], facing: E, doing: 'sit', on: 'stool', group: 'lamps', who: 'old man', always: true },
+    ],
+    // round and round the steam
+    ways: [...vein.ways, { id: 'dragon-vein/round-steam', loop: true, who: 'children', people: 3, points: [[-169, 187, -4], [-168.6, 187, 1], [-172, 187, 4.4], [-177, 187, 4.4], [-180.6, 187, 0.5], [-180, 187, -4.5], [-175, 187, -6.6]] }],
+    birds: [{ id: 'dragon-vein/birds-yard', at: [-119.4, 187, -5], wide: 1.6, many: 9 }],
+    round: [{ at: [-164, 187, -21.4], r: 0.9 }],
+  },
 ];
