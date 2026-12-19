@@ -119,7 +119,7 @@ function west(b: Build): void {
   b.mark({ kind: 'dentist-chair', at: [-114.8, F, 83], yaw: Math.PI / 2, size: [1.9, 1.4, 0.9], id: 'fong-chair' }, () => { b.box('red', [-115.7, -114.2], [F + 0.45, F + 0.65], [82.6, 83.4]); b.beam('red', [-115.6, F + 0.6, 83], [-116.2, F + 1.4, 83], 0.8, 0.14); b.drum('metal', -114.9, [F, F + 0.45], 83, 0.22); b.box('metal', [-115.2, -114.8], [F, F + 2.1], [84.2, 84.4]); b.drum('lamp', -114.8, [F + 2, F + 2.14], 83.8, 0.3, { soft: true }); });
   for (const z of [79, 87.5]) b.box('wood', [-116.7, -115.9], [F, F + 0.46], [z - 1.3, z + 1.3]);
   // the first chalk: a white door at the turn, its number as tall as you are
-  chalked(b, 62, F, true);
+  chalked(b, 62, F, true); { const f = Z(CHALK.x[0], 1); b.awning(f, [59.6, 64.4], F + 5.2, 1.8, 'red', 0.5); for (const z of [60, 64]) b.drum('glow', CHALK.x[0] + 1, [F + 3.2, F + 4.1], z, 0.36, { soft: true }); }
 }
 function south(b: Build): void {
   const [x0, x1] = ARCADE.x, [z0, z1] = ARCADE.z;
@@ -176,7 +176,7 @@ function chalk(b: Build): void {
   b.homes(Z(x0, 1), [s1, 57], LOW, ['wBw', 'PwL', 'wCw', 'BwB', 'wPw', 'LwB', 'wCw', 'BwP', 'wBw', 'PwB', 'wLw', 'BwL', 'wBw', 'www', '###'], { to: TOP, seed: 752, shade: 'pale' });
   for (const z of CHALKED) chalked(b, z, z > s1 ? LOW + ((z - s1) / (s0 - s1)) * (F - LOW) : LOW);
   // chalk arrows on the paving between them
-  for (const z of [38, 31.4]) { b.beam('cloth', [-113, LOW + 0.02, z + 1], [-113, LOW + 0.02, z - 1], 0.16, 0.03, { soft: true }); for (const s of [-1, 1]) b.beam('cloth', [-113 + s * 0.6, LOW + 0.02, z - 0.3], [-113, LOW + 0.02, z - 1], 0.16, 0.03, { soft: true }); }
+  for (const z of [38, 31.4]) { b.beam('wall', [-113, LOW + 0.02, z + 1], [-113, LOW + 0.02, z - 1], 0.16, 0.03, { soft: true }); for (const s of [-1, 1]) b.beam('wall', [-113 + s * 0.6, LOW + 0.02, z - 0.3], [-113, LOW + 0.02, z - 1], 0.16, 0.03, { soft: true }); }
   // the right side: the shaft's rail, then a house, then tea
   b.homes(Z(x1, -1), [TEA.z[1], SHAFT.z[0]], LOW, ['wBw', 'PwL', 'wCw', 'BwB', 'TDT'], { to: LOW + 17.5, seed: 753, tint: 'amber', shade: 'mint' }); b.homes(X(TEA.z[1], -1), [x1, TEA.x[1]], LOW, ['wBwP', 'PwLw', 'wCwB', 'BwBw', 'TDsT'], { to: LOW + 17.5, seed: 754, tint: 'amber', shade: 'mint' });
   b.box('mass', [x1 + 0.7, TEA.x[1]], [LOW, LOW + 17.3], [TEA.z[1] + 0.7, SHAFT.z[0] - 0.7]); b.box('metal', [x1 - 0.2, TEA.x[1]], [LOW + 17.3, LOW + 17.5], [TEA.z[1] - 0.2, SHAFT.z[0]]); b.tank(-100, LOW + 17.5, 36, 1.3, 2.4);

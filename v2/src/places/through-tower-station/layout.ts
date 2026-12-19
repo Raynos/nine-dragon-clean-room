@@ -171,8 +171,16 @@ function line(b: Build): void {
     b.box('trim', [MID - 0.66, MID + 0.66], [LINE - 0.5, LINE - 0.3], [end, STREET[1]], { soft: true });
   });
   b.mark({ kind: 'buffer', at: [MID, LINE, end + 0.6], yaw: 0, size: [2.4, 1.6, 1.2], id: 'buffer' }, () => { b.box('red', [MID - 1.2, MID + 1.2], [LINE - 1.8, LINE + 1.5], [end - 0.4, end + 0.8]); b.box('sign', [MID - 0.9, MID + 0.9], [LINE + 0.3, LINE + 1.1], [end + 0.8, end + 0.84], { soft: true }); });
-  // carried on single cinnabar piers down the middle of the road, 20 m apart: nothing crosses the view to the hole
-  for (const z of [-60, -80, -100, -120, -140, -200, -220, end + 0.2]) b.mark({ kind: 'pier', at: [MID, G, z], yaw: 0, size: [0.9, LINE - 1.6 - G, 0.9], id: `pier ${z}` }, () => {
+  // carried from the east kerb, each pier between two shops with an arm out to the beam: nothing stands in the road, and nothing crosses the view to the hole
+  const kerb = ROAD[1] - 0.5;
+  for (const z of [-60.4, -80, -97.33, -114.33, -134]) {
+    b.mark({ kind: 'pier', at: [kerb, G, z], yaw: 0, size: [0.8, LINE - 1.6 - G, 0.8], id: `pier ${z}` }, () => {
+      b.box('red', [kerb - 0.4, kerb + 0.4], [G, LINE - 2.1], [z - 0.4, z + 0.4]); b.box('red', [kerb - 0.8, kerb + 0.8], [LINE - 2.1, LINE - 1.6], [z - 0.5, z + 0.5], { soft: true }); b.box('trim', [kerb - 0.55, kerb + 0.55], [G, G + 0.5], [z - 0.55, z + 0.55]);
+    });
+    b.box('red', [MID - 0.8, kerb - 0.7], [LINE - 2.05, LINE - 1.6], [z - 0.3, z + 0.3]); b.beam('red', [kerb - 0.3, LINE - 3.6, z], [kerb - 2.4, LINE - 2, z], 0.24, 0.3, { soft: true });
+  }
+  // (in the back court they stand under it)
+  for (const z of [-200, -220, end + 0.2]) b.mark({ kind: 'pier', at: [MID, G, z], yaw: 0, size: [0.9, LINE - 1.6 - G, 0.9], id: `pier ${z}` }, () => {
     b.box('red', [MID - 0.45, MID + 0.45], [G, LINE - 2.1], [z - 0.45, z + 0.45]);
     b.box('red', [MID - 1.1, MID + 1.1], [LINE - 2.1, LINE - 1.6], [z - 0.6, z + 0.6], { soft: true });
     b.box('trim', [MID - 0.6, MID + 0.6], [G, G + 0.5], [z - 0.6, z + 0.6]);
@@ -276,6 +284,9 @@ function tower(b: Build): void {
   });
   // its name over the hole, towards the street
   b.mark({ kind: 'sign', at: [MID, HOLE + 2.2, z1], yaw: 0, size: [11, 2.8, 0.4], id: 'station-name' }, () => b.sign(X(z1, 1), [MID - 5.5, MID + 5.5], [HOLE + 0.8, HOLE + 3.6], [0.05, 0.4], 'gold'));
+
+  // and again under the platform's edge, at the height of the eyes: the beam hides the great one from whoever walks under it
+  b.mark({ kind: 'name-board', at: [26.6, LINE - 2.5, z1 + 2.8], yaw: 0, size: [4.6, 1.9, 0.2], id: 'station-board' }, () => { b.box('sign', [24.3, 28.9], [LINE - 2.5, LINE - 0.6], [z1 + 2.72, z1 + 2.88], { soft: true }); });
 
   // the platform hall: a platform each side of the line, 6 m up; the road goes on under them to the back court
   for (const [x, edge] of [[[ROAD[0], MID - 1.7], MID - 1.7], [[MID + 1.7, ROAD[1]], MID + 1.7]] as const) {

@@ -89,9 +89,10 @@ function arcade(b: Build): void {
 /** under the line: the car park's own gate, and the sign turning past it */
 function gate(b: Build): void {
   const x = -146.4;
-  b.mark({ kind: 'gate', at: [x, F, 60.4], yaw: Math.PI / 2, size: [1.4, 10.6, 13], id: 'market-gate' }, () => {
-    for (const z of [54.6, 66.4]) { b.box('slab', [x - 0.8, x + 0.8], [F, F + 10.6], [z - 0.8, z + 0.8]); for (let i = 0; i < 4; i++) b.box(i % 2 ? 'pale' : 'red', [x - 0.83, x + 0.83], [F + i * 0.8, F + (i + 1) * 0.8], [z - 0.83, z + 0.83], { soft: true }); }
-    b.box('slab', [x - 0.6, x + 0.6], [F + 9.8, F + 10.6], [54, 67]); for (const [z, c] of [[57.4, 'red'], [60.5, 'gold'], [63.6, 'red']] as const) b.box(c, [x + 0.6, x + 0.7], [F + 9.85, F + 10.55], [z - 1, z + 1], { soft: true });
+  b.mark({ kind: 'gate', at: [x, F, 60.4], yaw: Math.PI / 2, size: [1.4, 9, 13], id: 'market-gate' }, () => {
+    for (const z of [54.6, 66.4]) { b.box('slab', [x - 0.8, x + 0.8], [F, F + 9], [z - 0.8, z + 0.8]); for (let i = 0; i < 4; i++) b.box(i % 2 ? 'pale' : 'red', [x - 0.83, x + 0.83], [F + i * 0.8, F + (i + 1) * 0.8], [z - 0.83, z + 0.83], { soft: true }); }
+    // (its roof's tails turn up by a storey's half: under the terrace's deck, not through it)
+    b.box('slab', [x - 0.6, x + 0.6], [F + 8.2, F + 9], [54, 67]); for (const [z, c] of [[57.4, 'red'], [60.5, 'gold'], [63.6, 'red']] as const) b.box(c, [x + 0.6, x + 0.7], [F + 8.25, F + 8.95], [z - 1, z + 1], { soft: true });
   });
   const { at: [sx, sy, sz], r, high } = SIGN, y0 = sy - high / 2, y1 = sy + high / 2;
   b.mark({ kind: 'turning-sign', at: [sx, y0, sz], yaw: Math.PI / 2, size: [2 * r, high, 2 * r], id: 'gau-lung-sing' }, () => {
@@ -191,7 +192,7 @@ function terrace(b: Build): void {
   // (and up on to it by the hook: from there it is a step down to the roof of a train)
   b.hook('market-platform-roof', [edge - 4.4, T + 4.7, 25], [edge - 2.8, T + 4.2, 25]);
   b.mark({ kind: 'sign', at: [edge - 4, T, 33], yaw: -Math.PI / 2, size: [6, 1.1, 0.2], id: 'market-platform' }, () => b.sign(Z(edge - 4, -1), [30.6, 35.4], [T + 2.6, T + 3.95], [0, 0.16]));
-  for (const z of [25, 41]) b.box('wood', [strip + 0.5, strip + 1.1], [T, T + 0.46], [z - 1.4, z + 1.4]);
+  for (const z of [33, 41]) b.box('wood', [strip + 0.24, strip + 0.84], [T, T + 0.46], [z - 1.4, z + 1.4]);
   // flowers for sale before the homes; and at the quiet end a bench, and a bare arm for a lantern
   for (const x of [-148.4, -152.4]) b.mark({ kind: 'flower-stand', at: [x, T, 12], yaw: 0, size: [3, 1.5, 1], id: `flowers ${x}` }, () => { b.box('wood', [x - 1.5, x + 1.5], [T, T + 0.7], [11.5, 12.5]); for (const u of [-1.05, -0.35, 0.35, 1.05]) b.box('plant', [x + u - 0.3, x + u + 0.3], [T + 0.7, T + 1.35], [11.65, 12.35], { soft: true }); });
   b.box('wood', [-147.6, -145.4], [T, T + 0.46], [q0 + 0.5, q0 + 1]); b.box('wood', [-152.6, -152.4], [T, T + 3.6], [q1 - 0.5, q1 - 0.3]); b.box('wood', [-152.6, -152.4], [T + 3.4, T + 3.6], [q1 - 0.5, q1 + 1.4], { soft: true });
@@ -211,13 +212,14 @@ function fish(b: Build): void {
     for (const w of [-1, 1]) { b.beam('tube', p(-1.65, 0.4, w * 0.4), p(-1.65, 0.4, w * 0.62), 0.62, 0.62, { drum: true, soft: true }); b.beam('dark', p(-1.7, 0.4, w * 0.6), p(-1.7, 0.4, w * 0.67), 0.32, 0.32, { drum: true, soft: true }); }
   });
 }
-/** a board on one post, turned: its name, and beside it an arrow up or down */
-function board(b: Build, id: string, [x, y, z]: P3, [nx, nz]: readonly [number, number], w: number, h: number, arrow: 1 | -1): void {
+/** a board on one post, turned: its name, and beside it an arrow up or down. `back`: what it says to whoever comes the other way */
+function board(b: Build, id: string, [x, y, z]: P3, [nx, nz]: readonly [number, number], w: number, h: number, arrow: 1 | -1, back: string): void {
   const at = (r: number, v: number, out = 0): P3 => [x + nz * r + nx * out, y + v, z - nx * r + nz * out], a = h * 0.8, r = w / 2 + a / 2, s = h * 0.3, t = h * 0.12;
   b.mark({ kind: 'name-board', at: [x, y - h / 2, z], yaw: Math.atan2(nx, nz), size: [w, h, 0.2], id }, () => {
-    b.beam('sign', at(-w / 2, 0), at(w / 2, 0), 0.12, h, soft); b.beam('red', at(w / 2, 0), at(w / 2 + a, 0), 0.14, h, soft); b.beam('red', at(-w / 2, 0, -0.14), at(w / 2, 0, -0.14), 0.06, h, soft);
+    b.beam('sign', at(-w / 2, 0), at(w / 2, 0), 0.12, h, soft); b.beam('red', at(w / 2, 0), at(w / 2 + a, 0), 0.14, h, soft);
     for (const [p, q] of [[0, -s], [-s * 0.8, s * 0.1], [s * 0.8, s * 0.1]]) b.beam('gold', at(r + p, q * arrow, 0.1), at(r, s * arrow, 0.1), 0.05, t, soft);
   });
+  b.mark({ kind: 'name-board', at: at(0, -h / 2, -0.16), yaw: Math.atan2(-nx, -nz), size: [w, h, 0.2], id: back }, () => b.beam('sign', at(-w / 2, 0, -0.16), at(w / 2, 0, -0.16), 0.12, h, soft));
 }
 /** Red lanterns from the train down to Yee's: along the platform's roof, through a gate just under the head of the steps (at the head itself it would stand before the goldfish), down both sides of them */
 function lanterns(b: Build): void {
@@ -228,15 +230,17 @@ function lanterns(b: Build): void {
   };
   b.mark({ kind: 'night-gate', at: [(x0 + x1) / 2, T - 1.5, g], yaw: 0, size: [10, 6.9, 0.5], id: 'night-market' }, () => {
     for (const x of [w, e]) b.box('red', [x - 0.12, x + 0.12], [T - 2, T + 4.4], [g - 0.12, g + 0.12]);
-    b.box('red', [x0 - 0.3, x1 + 0.2], [T + 3.9, T + 4.2], [g - 0.18, g + 0.18], soft); b.box('sign', [-159.6, -154.4], [T + 1.9, T + 3.9], [g - 0.08, g + 0.04], soft); b.box('red', [-159.7, -154.3], [T + 1.8, T + 4], [g + 0.1, g + 0.2], soft);
+    b.box('red', [x0 - 0.3, x1 + 0.2], [T + 3.9, T + 4.2], [g - 0.18, g + 0.18], soft); b.box('sign', [-159.6, -154.4], [T + 1.9, T + 3.9], [g - 0.08, g + 0.04], soft);
   });
+  // (and up the steps it says where they lead)
+  b.mark({ kind: 'name-board', at: [-157, T + 1.9, g + 0.14], yaw: 0, size: [5.2, 2, 0.1], id: 'trains@gate' }, () => b.box('sign', [-159.6, -154.4], [T + 1.9, T + 3.9], [g + 0.1, g + 0.18], soft));
   const posts = (x: number): P3[] => [[x, T + 4.2, g], [x, mid + 5, l1], [x, mid + 4.6, l0], [x, F + 6.4, foot]];
   for (const [i, x] of [w, e].entries()) { const p = posts(x), y = [T, mid, mid, F]; p.forEach((a, k) => { if (k) b.box('red', [x - 0.07, x + 0.07], [y[k], a[1]], [a[2] - 0.07, a[2] + 0.07], soft); if (k < 3) string(a, p[k + 1], k + i); }); string(p[3], [YEE.x + 7, F + 6.4, 60.6], i); }
   string([edge - 3.65, T + 3.95, 45], [edge - 3.65, T + 3.95, 29], 0); string([edge - 3.65, T + 3.95, 29], [c[0], T + 5.3, c[2]], 1); string([c[0], T + 5.3, c[2]], [e, T + 4.2, g], 2);
   // at the rail's end, over the corner where the steps begin: to whoever gets off the train
-  board(b, 'night-market', [c[0] - 0.15, T + 3.75, c[2] - 0.15], [Math.SQRT1_2, Math.SQRT1_2], 2.6, 1.3, -1); b.box('red', [c[0] - 0.3, c[0] - 0.16], [T, T + 5.4], [c[2] - 0.3, c[2] - 0.16], soft);
-  // what they are called, at their foot: to whoever comes from the lanterns
-  board(b, 'goldfish-sign', [x0 + 0.5, F + 4.75, 53.2], [-Math.SQRT1_2, Math.SQRT1_2], 3.2, 1.4, 1); b.box('red', [x0 + 0.58, x0 + 0.72], [F, F + 5.5], [52.96, 53.1], soft);
+  board(b, 'night-market', [c[0] - 0.15, T + 3.75, c[2] - 0.15], [Math.SQRT1_2, Math.SQRT1_2], 2.6, 1.3, -1, 'trains@corner'); b.box('red', [c[0] - 0.3, c[0] - 0.16], [T, T + 5.4], [c[2] - 0.3, c[2] - 0.16], soft);
+  // what they are called, beside their foot and not over it (whoever climbs looks up the steps, not at a board): to whoever comes from the lanterns
+  board(b, 'goldfish-sign', [x0 - 2.6, F + 4.3, 54.2], [-Math.SQRT1_2, Math.SQRT1_2], 3.2, 1.4, 1, 'night-market@foot'); b.box('red', [x0 - 2.5, x0 - 2.36], [F, F + 5], [53.94, 54.08]);
 }
 /** the monorail past the platform, and on over the Arcade's mouth */
 function line(b: Build, train: boolean): void {
