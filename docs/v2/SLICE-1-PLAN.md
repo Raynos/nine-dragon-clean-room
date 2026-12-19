@@ -210,22 +210,33 @@ For a long stretch without Jake:
 
 ## 5. Where we stand against it
 
+19 December 2026, morning, main at 3af762f.
+
 | Piece             | Now                                         |
 |-------------------|---------------------------------------------|
-| Sunlit look       | First rough picture, about 3 of 10          |
-| Opened city       | Done: plan and massing in the sun           |
-| Square            | Being built by hand, with the Covered Road  |
-| First ten minutes | Still on the old streets; moving now        |
-| Taiping Ward      | Grey, round 2, walked, open to the sky      |
-| Station           | Being built by hand, with Train Street      |
-| Other three       | Mockups only, and those are night           |
-| Courier           | Good. Jacket, hat and moves in the game     |
-| Others' bodies    | Siu Ling and Old Yeung; the rest capsules   |
-| Scenes            | One of four, round 3                        |
-| Quests 3 to 8     | Written and voiced; not played              |
-| Sound             | In the game; nobody has judged it           |
-| Screens           | Title and loading being checked             |
-| Real phone        | Played twice: stutter cut, not yet measured |
+| Story             | Quests 1 to 8 play to the written ending    |
+| Six Districts     | Built by hand, dressed, lived in; all in    |
+| Sunlit look       | About 6 of 10 against the painting          |
+| Finding the way   | 3 fresh viewers: 54, 54, 55 of 58; on the   |
+|                   | 30 real turns 28, 27, 28 (bar 27)           |
+| Bodies            | Every foe and every named person            |
+| Faces, acting     | 6.5 and 5.5 of 10                           |
+| Action moments    | Five, with the chase on the train's roof    |
+| Fight camera      | Hero in the last boss' picture 99.8% (bot)  |
+| Speed             | 560 s at 2x slow: 1 frame over 50 ms; 540 s |
+|                   | at 4x slow: 13. In a browser on a Mac       |
+| Settings          | In: left hand, keys, captions, sound, shake |
+| Sound             | In the game; nobody has judged it by ear    |
+| Real iPhone       | Not since the new streets                   |
+| A real player     | None yet                                    |
+
+| Gate | State                                                    |
+|------|----------------------------------------------------------|
+| A    | Open: the look against Signal Dunes' best is not judged  |
+| B    | Open: three reviews and one real player                  |
+| C    | Passed                                                   |
+| D    | Open: Taiping and Dragon Vein have had no look round     |
+| E    | Open: first of the fresh reviews is running              |
 
 ## 6. What only Jake can do
 
