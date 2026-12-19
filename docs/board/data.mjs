@@ -6,9 +6,12 @@ export const updated = '18 December 2026';
 
 // What runs side by side. state: now, next or wait.
 export const lanes = [
-  { id: 'first-ten', title: 'Your first ten minutes', state: 'now', to: 'play', img: 'n/play-start.jpg',
-    now: 'Arrival, first quest, first scene, first fight, first level up and first shop, joined into one run you can play on a phone.',
-    next: 'A link for you to play, with a list of what still fails.' },
+  { id: 'daylight', title: 'Daylight in the square', state: 'now', to: 'plan-slice', img: 'n/day-c.jpg',
+    now: 'This is a painting over our real square, and it is the target. The sun, the sky and the clean bright walls are being built now.',
+    next: 'A first rough picture from the game, beside this one. No other District gets real graphics before this one is right.' },
+  { id: 'first-ten', title: 'Your first ten minutes', state: 'now', to: 'play', img: 'n/ten-square.jpg',
+    now: 'It plays from the arrival to the end of the second quest. Rough, and still the night version.',
+    next: 'A better fight camera, and five things that happen to you on the way, such as a parcel thief to chase.' },
   { id: 'taiping', title: 'Taiping Ward in grey', state: 'now', to: 'city-taiping-ward', img: 'n/taiping-over-03.jpg',
     now: 'The first rough version stands: streets, flats and a washing deck stacked round one noodle court. Now it gets walked, and the weak views fixed.',
     next: 'Once it passes on foot, the mockups are painted again on top of it.' },
@@ -232,6 +235,11 @@ export const checks = [
 
 // Open decisions. Keep each id forever: saved picks are keyed by it. use: the option built meanwhile.
 export const asks = [
+  { id: 'daylight', q: 'Which daylight should the city have?', why: 'All three are painted over the same camera in our real square. Sun after rain is being built now.', use: 'C', opts: [
+    ['A', 'Clear morning', 'Blue sky, dry stone, crisp shadows.', 'n/day-a.jpg'],
+    ['B', 'Golden afternoon', 'Low honey light. Saved for the last quest either way.', 'n/day-b.jpg'],
+    ['C', 'Sun after rain', 'Blue sky mirrored in wet stone, neon in the shade.', 'n/day-c.jpg'],
+  ] },
   { id: 'scene-acting', q: 'Would you act a few lines to your phone camera?', why: 'We have no motion capture, so faces in cutscenes are animated by hand. Filming a real face for the ten or so biggest lines would look more natural. It needs a small free face-tracking model. The film would stay on your machines and never go in the game.', use: 'A', opts: [['A', 'No, animate by hand', 'Nothing needed from you.'], ['B', 'Yes, I’ll do it', 'A few minutes of pulling faces. I send the lines.'], ['C', 'Decide after a few more rounds', 'See how far the hand-made faces get first.']] },
   { id: 'look-mist', q: 'How misty should the city be?', why: 'Same spot, same rain. Thin mist gives darker shadows and sharper signs. Heavy mist hides the far walls.', use: 'A', opts: [['A', 'Thin', 'Crisp and dark, closest to the painting.', 'p/2026-12-18-mist-A.jpg'], ['B', 'Middling', 'Softer, with some glow in the air.', 'p/2026-12-18-mist-B.jpg'], ['C', 'Heavy', 'Pale and quiet. Towers fade away.', 'p/2026-12-18-mist-C.jpg']] },
 ];
@@ -249,6 +257,8 @@ export const decided = [
 
 // Newest first: [day, title, text, pictures]. Append at the top, never rewrite.
 export const diary = [
+  ['18 December', 'Two plans: the whole game, and levels 1 to 6 at nine out of ten', 'They are in the Plan tab. They put the sunny square first and say what nine means, area by area.', ['n/day-c.jpg']],
+  ['18 December', 'The city turns to daylight', 'Jake: it was far too dark. Now it is open and sunny where you start and brighter going up. Only the undercity stays dark. All the earlier mockups here are still night ones.', ['n/day-night.jpg', 'n/day-c.jpg']],
   ['18 December', 'The first ten minutes run from start to end', 'Arrive, meet Siu Ling, get the hook, fight, level up, buy something, ride the train, finish quest 2. Only a bot has played it so far.', ['n/ten-square.jpg', 'n/ten-scene.jpg']],
   ['18 December', 'All sixty first mockups are in', 'Ten views for each of the first six Districts.', ['c/slice-through-tower-station-07-hole-from-below.jpg']],
   ['18 December', 'The first mockups painted over the real model', 'Ten views of Taiping Ward, each painted on top of a screenshot from the game. For the first time the backgrounds agree with each other.', ['n/taiping-over-03.jpg', 'n/taiping-over-02.jpg', 'n/taiping-over-08.jpg']],

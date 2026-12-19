@@ -1,8 +1,9 @@
 // The proof scene, "Don't go up there", as plain data: who stands where, who
 // says what and when, what the faces and hands do, and the shot list. Nothing
 // here runs; scene.ts plays it, and the game's scene player can take it over.
-// Times are seconds from the start. Places are [x, z] on the viewer's stage:
-// the stairs climb toward +z from z = -2, between x = -9 and x = -6.
+// Times are seconds from the start. Places are [x, z] in the scene's own frame:
+// the stairs climb toward +z from z = -2, about x = -7.5. The game stands that
+// frame at the foot of the rim stairs (v2/src/look/city.ts STAIRS).
 import type { FacePose } from '../src/hero/anim/face';
 import type { HeroActionName } from '../src/hero/state';
 import type { LineId } from '../src/audio/voices/lines';
@@ -62,7 +63,8 @@ export interface SceneData {
   shots: Shot[];
 }
 
-const STAIR_TOP: Target = [-7.4, 3.6, 2.4], STEPS: Target = [-7.3, 0.5, -1.2];
+// Heights are the real rim stairs' (Dragon Gate Square: 5 m wide, 4 m up over 20), where the game plays this.
+const STAIR_TOP: Target = [-7.4, 3.4, 9], STEPS: Target = [-7.3, 0.3, -1.2];
 
 export const DONT_GO: SceneData = {
   id: 'dont-go-up-there', title: "Don't go up there", length: 26,
@@ -112,15 +114,16 @@ export const DONT_GO: SceneData = {
   shots: [
     { t: 0, name: 'arrive', frame: ['courier:top', 'courier:chest', 'grandpa:top', 'grandpa:hips'], az: -168, el: 7, fov: 36, fill: 0.7, track: 3, follow: { who: 'courier', from: [0.3, 2.2] }, key: -60,
       tall: { fov: 52, fill: 0.8 } },
-    { t: 2.7, name: 'the warning', frame: ['grandpa:top', 'grandpa:chest'], az: -171, el: 2, fov: 21, fill: 0.74, push: 0.9, lead: [-0.12, 0.06], key: 60, soft: 1.8,
-      tall: { az: -176, fov: 27, fill: 0.5, lead: [0, 0.14] } },
-    { t: 7.1, name: 'the look up', frame: ['courier:top', 'courier:chest'], az: 106, el: -6, fov: 24, fill: 0.72, orbit: -6, lead: [0.06, 0.02], key: 140, soft: 0.6,
-      tall: { fov: 34, fill: 0.62, lead: [0, 0.08] } },
+    { t: 2.7, name: 'the warning', frame: ['grandpa:top', 'grandpa:chest'], az: 166, el: 2, fov: 21, fill: 0.74, push: 0.9, lead: [-0.12, 0.06], key: 60, soft: 1.8,
+      tall: { az: 172, fov: 27, fill: 0.5, lead: [0, 0.14] } },
+    // the Courier hears it: from the old man's side, low enough to see under the brim, with the square behind
+    { t: 7.1, name: 'the look up', frame: ['courier:top', 'courier:chest'], az: 52, el: -9, fov: 26, fill: 0.7, orbit: -5, lead: [-0.1, 0.02], key: -35, soft: 1.6,
+      tall: { fov: 34, fill: 0.6, lead: [0, 0.08] } },
     { t: 8.9, name: 'she drops in', frame: ['girl:top', 'girl:chest'], from: [-6.2, 1.85, -1.7], to: [-6.25, 1.8, -1.95], az: 0, el: 0, fov: 17, track: 4, lead: [0.2, 0.04], key: 55, soft: 3,
       tall: { from: [-6.5, 1.75, -1.6], to: [-6.5, 1.7, -1.8], fov: 30, lead: [0, 0.14] } },
     { t: 13.1, name: 'up the stairs', frame: ['girl:top', 'courier:top', 'courier:hips'], az: 164, el: -4, fov: 34, fill: 0.78, track: 2.4, lead: [0, -0.04], key: 70,
       tall: { az: 172, fov: 48, fill: 0.8, frame: ['girl:top', 'courier:top', 'courier:feet'] } },
-    { t: 15.3, name: 'the tease', frame: ['girl:top', 'girl:chest'], az: 163, el: -17, fov: 27, fill: 0.7, track: 3, lead: [-0.12, 0.05], key: 60,
+    { t: 14.8, name: 'the tease', frame: ['girl:top', 'girl:chest'], az: 163, el: -17, fov: 27, fill: 0.7, track: 3, lead: [-0.12, 0.05], key: 60,
       tall: { frame: ['girl:top', 'girl:hips'], fov: 34, fill: 0.7, lead: [0, 0.12] } },
     { t: 17.6, name: 'left behind', frame: ['grandpa:top', 'grandpa:chest'], az: -20, el: 9, fov: 19, fill: 0.74, push: 0.86, orbit: 7, lead: [-0.18, 0.06], key: -75,
       tall: { fov: 28, fill: 0.62, lead: [0, 0.12] } },

@@ -502,10 +502,10 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: { col: [num
       }
       for (let k = 0; k < o.nseg; k++) for (let a = 0; a < na; a++) { const v = b0 + k * w + a; g.quad(v, v + 1, v + w + 1, v + w); }
     };
-    const rowsH = Math.max(5, Math.round(13 * q)), per = (thin > 0.5 ? 30 : 34) * q;
     const old = thin > 0.5;
+    const rowsH = Math.max(5, Math.round(13 * q)), per = (old ? 30 : 34) * q;
     for (let i = 0; i < rowsH; i++) {
-      const s0 = i / rowsH, count = Math.max(4, Math.round(per * (1 - 0.82 * s0)));
+      const s0 = i / rowsH, count = Math.max(old ? 8 : 4, Math.round(per * (1 - 0.82 * s0)));
       for (let j = 0; j < count; j++) {
         const theta = -Math.PI + ((j + (i % 2) * 0.5 + (r() - 0.5) * 0.7) / count) * Math.PI * 2, a = Math.abs(theta);
         const s = Math.min(0.97, s0 + (r() - 0.2) * (0.8 / rowsH)), low = hairline(theta) + (i === 0 ? (r() - 0.5) * 0.006 : 0.002);
@@ -530,8 +530,9 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: { col: [num
           // combed straight back, what is left of it
           // thin on top, still a fringe of it round the sides and the back
           const top = ss(0.25, 0.6, s) * ss(2.3, 1.2, a);
-          if (r() < 0.3 * top) continue;
-          lock(theta, Y, { len: 0.03 + 0.026 * r() + 0.012 * (1 - top), width: width * (0.85 + 0.25 * (1 - top)), nseg: 3, grav: 0, lift0: 0.0008, lift1: 0.0015 + 0.003 * r(), shade: 0.6 + 0.6 * r(), body: lerp(0.95, 0.5, top),
+          if (r() < 0.22 * top) continue;
+          // (longer over the crown, where one lock must lie over the next: a bent head shows the crown first)
+          lock(theta, Y, { len: 0.034 + 0.026 * r() + 0.012 * (1 - top) + 0.022 * ss(0.5, 0.9, s), width: width * (0.9 + 0.25 * (1 - top)), nseg: 3, grav: 0, lift0: 0.0008, lift1: 0.0015 + 0.003 * r(), shade: 0.84 + 0.28 * r(), body: lerp(0.95, 0.66, top),
             flow: (pt, out) => { out.set(0.04 * Math.sign(pt.x), -0.45 - 0.4 * ss(0.035, 0.07, Math.abs(pt.x)), -1); } });
         } else {
           // short: grows out from the crown, swept to one side over the brow

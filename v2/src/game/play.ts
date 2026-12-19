@@ -32,7 +32,8 @@ import type { SceneLens } from '../scene/player';
 import type { Speaking } from '../audio/speech';
 import type { ThumbKit } from '../ui/touch';
 import type { Columns } from '../world/columns';
-import { City } from '../world/generate';
+import { Ahead } from '../world/ahead';
+import { groundOfCity } from '../world/generate';
 import { CourierBody } from './courier';
 import { Game } from './game';
 import { Hints } from './hints';
@@ -51,7 +52,7 @@ export const played = (q: URLSearchParams): boolean => !['still', 'walk', 'at'].
 /** what is known before the world is there: the ground, and where on it this game begins */
 export interface Begin { cols: Columns; save: GameSave | undefined; spawn: Vec; test: string; /** null: this game is not kept */ keeper: Keeper | null; back: boolean }
 export function begin(q: URLSearchParams): Begin {
-  const cols = new City(PLAN).kit.columns, id = q.get('quest'), test = id ? testSave(id) : null, nav = CityNav.all(cols);
+  const cols = groundOfCity(PLAN), id = q.get('quest'), test = id ? testSave(id) : null, nav = CityNav.all(cols);
   const keeper = id || q.get('bot') === '1' ? null : new Keeper();
   if (q.get('new') === '1') {
     keeper?.forget();
@@ -73,6 +74,7 @@ export class Play {
   readonly hints: Hints;
   readonly hud: GameHud;
   private readonly framing: Framing;
+  private readonly ahead: Ahead;
   private readonly aim: AimHelp;
   private readonly kit: Kit;
   private readonly fightView: FightView;
@@ -87,6 +89,7 @@ export class Play {
 
   constructor(private readonly s: Stage) {
     const { cam, hero, scene, camera, input } = s;
+    this.ahead = new Ahead(s.begin.cols);
     this.game = new Game({ place: s.place, hero, rides: s.rides, cols: s.begin.cols, save: s.begin.save });
     const { fight } = this.game;
     this.framing = new Framing(cam, fight); this.aim = new AimHelp(cam, fight); this.kit = new Kit(fight);
@@ -185,6 +188,7 @@ export class Play {
   frame(dt: number, feet: Vec, aspect: number): void {
     const { cam } = this.s, { game } = this;
     this.scenes.player.paused = this.paused;
+    this.ahead.run(feet.x, feet.z, 1.5);
     if (!this.paused) this.aim.update(dt);
     this.framing.update(dt, feet, aspect);
     const id = game.box?.who ?? game.shop?.who, who = id && game.folk.of(id).pos;
