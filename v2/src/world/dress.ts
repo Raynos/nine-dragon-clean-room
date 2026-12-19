@@ -57,7 +57,7 @@ export interface SkyOpening {
 /** A set piece or module of the look kit at its true place. The grey city stands a block of `size` there, with a collider. */
 export interface Prop {
   readonly id: string;
-  readonly kind: 'temple' | 'stall' | 'bounty-wall' | 'gangway' | 'stairs' | 'tank' | 'planter';
+  readonly kind: 'temple' | 'stall' | 'bounty-wall' | 'gangway' | 'stairs' | 'tank' | 'planter' | 'lamp-post' | 'lamp';
   /** The middle of its foot; its front faces +z turned by `yaw`. */
   readonly at: Vec3; readonly yaw: number;
   /** Width, height, depth, before the turn. */
@@ -226,6 +226,11 @@ export function props(plan: CityPlan, id: CellId): Prop[] {
   for (let n = 0; n < 4; n++) { const z = 8 + n * 4.3; all.push({ id: `market/east-${n}`, kind: 'stall', at: [100 - (z + 10) * 0.111 - 2.6, y, z], yaw: -Math.PI / 2, size: [3, 2.9, 2.6], seed: (n * 0.29 + 0.63) % 1 }); }
   // by the foot of the rim stairs, where the first scene is played: 5.6 m to the right of the stairs' line, facing the floor before them
   all.push({ id: 'market/rim-stairs', kind: 'stall', at: [24 + 5.6 * 0.6 + 1.5 * 0.8, y, -34 + 5.6 * 0.8 - 1.5 * 0.6], yaw: 2.214, size: [3, 2.9, 2.6], seed: 0.83 });
+  // a low lamp each side of the stairs' foot, 3 m off its middle
+  for (const s of [-1, 1]) all.push({ id: `lamp/rim-stairs-${s < 0 ? 'a' : 'b'}`, kind: 'lamp', at: [24 + s * 1.8, y, -34 + s * 2.4], yaw: -0.927, size: [0.4, 0.9, 0.4], seed: 0.3 + s * 0.2 });
+  // the square's street lamps: a post 0.3 m across at the foot, its arms 5.5 m up
+  const posts: [number, number][] = [[40, -22], [72, -24], [34, 6], [78, 8], [56, -38], [58, -4], [28, -8], [88, -12]];
+  for (const [x, z] of posts) all.push({ id: `lamp/post-${x}-${z}`, kind: 'lamp-post', at: [x, y, z], yaw: (x * 0.37) % 3, size: [0.4, 5.6, 0.4], seed: (x * 0.13) % 1 });
   all.push({ id: 'notice-wall', kind: 'bounty-wall', at: [84, y, -30], yaw: -1.03, size: [5.4, 3.6, 1.2], seed: 0.4 });
   return all.filter((p) => cellOf(p.at[0], p.at[1], p.at[2]) === id);
 }

@@ -102,7 +102,10 @@ export class LampField {
     this.dirTexture.unpackAlignment = 1;
   }
 
-  add(l: Lamp): Lamp { if (this.owner !== null) (l as Lamp & { owner?: string }).owner = this.owner; this.lamps.push(l); this.scored = []; return l; }
+  /** every lamp added is multiplied by this: a District's own cast of light */
+  tint: [number, number, number] = [1, 1, 1];
+
+  add(l: Lamp): Lamp { l.r *= this.tint[0]; l.g *= this.tint[1]; l.b *= this.tint[2]; if (this.owner !== null) (l as Lamp & { owner?: string }).owner = this.owner; this.lamps.push(l); this.scored = []; return l; }
 
   /** While set, every lamp added and every solid given belongs to this owner (a streamed cell), and `drop` takes them away. */
   owner: string | null = null;
