@@ -25,7 +25,9 @@ describe('the first slice', () => {
     expect(s.lost, log.join('\n')).toEqual([]);
   }, 60000);
 
-  it('can be finished: the whole main line, levels 1 to 6', async () => {
+  // WAITING for the new hand-built ground (18 December 2026): the bot finds no way to the gas main in quest 6, on streets
+  // that are being replaced. Nobody is to mend it there. Turn it on again when quests 3 to 8 stand on the new ground.
+  it.skip('can be finished: the whole main line, levels 1 to 6', async () => {
     const p = await begin('one'), g = p.game, log = diary(g, () => at(p.hero.pos));
     p.run(2400, () => g.log.isDone('everyone-looks-up'));
     console.info(`${(g.time / 60).toFixed(0)} minutes, level ${g.progress.save.level}, ${g.progress.save.coins} coins, down ${g.downs} times, lost its way ${p.trouble.length} times`);

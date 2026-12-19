@@ -127,8 +127,9 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
       if (got === all && !stream.holds(hero.pos, STILL) && (!look2 || look2.settled(hero.pos)) || (now - since > 45000 && !stream.holds(hero.pos, STILL))) { stage = 'look'; faced = cam.yaw; wide = cam.pitch; }
     } else if (stage === 'look') {
       cam.yaw = faced + (++looks * 2 * Math.PI) / (LOOKS - 2); cam.pitch = looks === LOOKS - 1 ? 0.7 : looks === LOOKS ? -0.9 : wide;
+      play?.warm(cam.yaw);
       cover.step('look', looks / (LOOKS + EVEN));
-      if (looks > LOOKS) { stage = 'even'; cam.yaw = faced; cam.pitch = wide; since = now; }
+      if (looks > LOOKS) { play?.warm(null); stage = 'even'; cam.yaw = faced; cam.pitch = wide; since = now; }
     } else if (stage === 'even') {
       even = gap < 1600 / tier.fps ? even + 1 : 0;
       cover.step('look', (LOOKS + even) / (LOOKS + EVEN));

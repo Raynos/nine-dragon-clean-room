@@ -228,5 +228,7 @@ export class Play {
     this.fightHud.draw(dt, cam);
     this.hud.draw(dt);
   }
-  thumbs(): ThumbKit { return this.kit.now(); }
+  /** behind the title: draw what play will soon need, the way the lens looks; null when that is done */
+  warm(yaw: number | null): void { this.scenes.warm = yaw; }
+  thumbs(): ThumbKit { const kit = this.kit.now(); document.body.classList.toggle('armed', kit.shown.length > 3); return kit; }
 }

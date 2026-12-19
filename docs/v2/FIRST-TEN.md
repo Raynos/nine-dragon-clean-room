@@ -122,9 +122,14 @@ at 402x874, 874x402 and 1440x900. What is not listed has not been run.
 | Nothing of the game on screen before play    | Pass                 |
 | No two thumb buttons touch, 44 px or more    | Pass, five sizes,    |
 |                                              | counted              |
-| Play begins only when built and dressed      | Pass in a desktop    |
-|                                              | browser; a phone has |
-|                                              | not been tried       |
+| Play begins only when built and dressed      | Pass in Chrome and   |
+|                                              | in the iPhone 17     |
+|                                              | simulator's Safari;  |
+|                                              | no real phone yet    |
+| No frame over 100 ms once play has begun     | **Fail:** 2 in 30 s, |
+|                                              | worst 133 ms (Chrome,|
+|                                              | processor slowed 4x; |
+|                                              | it was 350)          |
 | A far place is fetched behind the cover      | Pass: up in 0.13 s   |
 | Settings used and kept at once               | Pass, but no left    |
 |                                              | hand, keys, or       |
@@ -141,4 +146,5 @@ at 402x874, 874x402 and 1440x900. What is not listed has not been run.
 |                                              | counted              |
 
 Pictures of the start, at 0.5 to 2 s, ready, and in play:
-`v2/combat/shots/start-tall.jpg`, `start-wide.jpg`, `start-desk.jpg`.
+`v2/combat/shots/start-tall.jpg`, `start-wide.jpg`, `start-desk.jpg`, and
+`start-safari.jpg` from the simulator.
