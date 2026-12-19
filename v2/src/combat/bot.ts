@@ -34,20 +34,28 @@ export class Hand implements FightControls {
 }
 
 export interface Skill {
-  /** seconds from a telegraph showing to knowing it is there */
-  react: number;
+  /** seconds from anything happening to knowing it: between these two, drawn again for every telegraph */
+  react: readonly [number, number];
   /** how often it sees a blow coming at all */
   heed: number;
+  /** ... and this share of that for one off the screen, or while another blow is already on its way */
+  heedHard: number;
+  /** ... and this share of one it has never met before; by the third time it knows it */
+  heedNew: number;
+  /** how often it misreads one it saw: dodges at the wind-up, not the blow, or steps the wrong way */
+  misread: number;
+  /** presses a button at most this often (s) */
+  press: number;
   /** presses dodge this long before the blow, give or take */
   early: number;
   jitter: number;
   /** aim error (rad) */
   aim: number;
 }
-/** an ordinary player: reads most wind-ups, misses some, and presses a bit early or late */
-export const ORDINARY: Skill = { react: 0.25, heed: 0.8, early: 0.16, jitter: 0.07, aim: 0.02 };
+/** an ordinary player: reads most wind-ups, misses or misreads some, and presses a bit early or late */
+export const ORDINARY: Skill = { react: [0.25, 0.35], heed: 0.82, heedHard: 0.65, heedNew: 0.5, misread: 0.12, press: 0.16, early: 0.16, jitter: 0.07, aim: 0.025 };
 /** holds attack and walks at them */
-export const CARELESS: Skill = { react: 9, heed: 0, early: 0, jitter: 0, aim: 0.04 };
+export const CARELESS: Skill = { react: [0.3, 0.4], heed: 0, heedHard: 0, heedNew: 0, misread: 0, press: 0.16, early: 0, jitter: 0, aim: 0.04 };
 
 export class Bot {
   look: Look = { yaw: 0, pitch: 0 };
@@ -57,7 +65,12 @@ export class Bot {
   foe: Foe | null = null;
   /** where it goes when there is nobody to fight */
   goal: Vec | null = null;
-  private plans = new Map<Tell, { off: number; heed: boolean }>();
+  private plans = new Map<Tell, { off: number; heed: boolean; react: number; wrong: 'early' | 'way' | null }>();
+  /** what it has seen of the foe it fights, oldest first: it acts on the picture of a moment ago */
+  private past: { t: number; foe: Foe; st: Foe['st']; guarding: boolean; struck: boolean; hook: boolean; loose: boolean }[] = [];
+  private pressT = 0;
+  /** the attacks it has met, and how often: hand it on to the next bot and that one is on its second try */
+  met = new Map<string, number>();
   private rng: Rng;
   private way: Way[] | null = null;
   private wayT = 0;
@@ -78,14 +91,15 @@ export class Bot {
   think(): void {
     const { fight: f, hand, skill } = this, p = f.hero.pos;
     hand.now += M.tick;
-    this.hookT -= M.tick; this.wayT -= M.tick;
+    this.hookT -= M.tick; this.wayT -= M.tick; this.pressT -= M.tick;
     hand.move.x = hand.move.y = 0;
     if (!f.fighter.alive) { hand.release('fire'); return; }
     this.choose();
     const t = this.foe;
     if (t) this.lookAt(t);
+    const saw = t ? this.see(t) : null;
     if (this.dodge()) return;
-    if (!t) {
+    if (!t || !saw) {
       hand.release('fire');
       if (this.goal) {
         const x = this.goal.x - p.x, z = this.goal.z - p.z;
@@ -103,7 +117,7 @@ export class Bot {
     }
     if (this.use.ranged && this.wantsBow(t, d) && f.fighter.has('crossbow') && f.hero.grounded) { hand.tap('holster'); return; }
     // the hook: a runner, a man on a balcony, a jiangshi's talisman
-    if (this.use.hook && f.fighter.hookFoe === t && this.hookT <= 0 && (!reachable || t.kind.brain === 'fetch' || t.kind.talisman) && !t.kind.heavy) { this.hookT = 1; hand.tap('grapple'); return; }
+    if (this.use.hook && saw.hook && f.fighter.hookFoe === t && this.hookT <= 0 && (!reachable || t.kind.brain === 'fetch' || saw.loose) && !t.kind.heavy) { this.hookT = 1; hand.tap('grapple'); return; }
     const anchor = f.hero.hook;
     if (this.use.hook && !reachable && up > 1.5 && anchor && this.hookT <= 0 && f.hero.grounded && Math.abs(anchor.land.y - t.pos.y) < 2) { this.hookT = 1.5; hand.tap('grapple'); return; }
 
@@ -112,14 +126,23 @@ export class Bot {
     const threat = this.coming(t);
     if (reachable && near < w.lights[0].reach + 0.8 && !(threat && threat.left < 0.35 && this.plans.get(threat.tell)?.heed)) {
       this.stick(dx / d, dz / d, near > 1 ? 1 : 0.35);
-      const rest = t.st === 'stagger' || t.st === 'down' || t.st === 'fallen' || (t.st === 'attack' && !!t.act?.tell.struck);
-      const heavy = this.use.heavy && f.hero.stamina > 60 && ((t.guarding && !rest) || t.st === 'fallen' || (rest && t.kind.elite));
-      if (heavy) hand.tap('heavy');
-      else if (!t.guarding || rest || !this.use.heavy) hand.tap('attack');
+      const rest = saw.st === 'stagger' || saw.st === 'down' || saw.st === 'fallen' || (saw.st === 'attack' && saw.struck);
+      const heavy = this.use.heavy && f.hero.stamina > 60 && ((saw.guarding && !rest) || saw.st === 'fallen' || (rest && t.kind.elite));
+      if (heavy) this.tap('heavy');
+      else if (!saw.guarding || rest || !this.use.heavy) this.tap('attack');
       else this.stick(dz / d, -dx / d); // a guard up: round it until the stamina is back
       return;
     }
     this.walkTo(reachable ? t.pos : this.vantage(t) ?? t.pos, d);
+  }
+  private tap(a: Action): void { if (this.pressT <= 0) { this.pressT = this.skill.press; this.hand.tap(a); } }
+  /** the foe as it was one reaction ago; null until it has been looked at that long */
+  private see(t: Foe): Bot['past'][number] | null {
+    const now = this.fight.time, { past } = this, late = now - (this.skill.react[0] + this.skill.react[1]) / 2;
+    if (past.length && past[past.length - 1].foe !== t) past.length = 0;
+    past.push({ t: now, foe: t, st: t.st, guarding: t.guarding, struck: !!t.act?.tell.struck, hook: this.fight.fighter.hookFoe === t, loose: t.loose });
+    while (past.length > 1 && past[1].t <= late) past.shift();
+    return past[0].t <= late ? past[0] : null;
   }
   /** out from under a balcony: the nearest spot that can see who is up there */
   private spot: { for: Foe; at: Vec | null; t: number } | null = null;
@@ -185,15 +208,20 @@ export class Bot {
     for (const t of f.director.tells) {
       if ((t.struck && t.attack.strike !== 'dash') || t.attack.mul === 0) continue;
       let plan = this.plans.get(t);
-      if (!plan) this.plans.set(t, plan = { off: this.rng.range(-1, 1) * skill.jitter, heed: this.rng.chance(skill.heed) });
+      if (!plan) {
+        const hard = !f.inView(t.foe) || [...this.plans.keys()].some((o) => o.foe !== t.foe && !o.struck), wrong = this.rng.chance(skill.misread);
+        const name = `${t.foe.kind.id} ${t.attack.id}`, met = this.met.get(name) ?? 0, known = Math.min(1, skill.heedNew + (met * (1 - skill.heedNew)) / 2);
+        this.met.set(name, met + 1);
+        this.plans.set(t, plan = { off: this.rng.range(-1, 1) * skill.jitter, heed: this.rng.chance(skill.heed * (hard ? skill.heedHard : 1) * known), react: this.rng.range(skill.react[0], skill.react[1]), wrong: wrong ? (this.rng.chance(0.5) ? 'early' : 'way') : null });
+      }
       // a bullet, or a man coming down a line, takes a moment to arrive
       const fly = t.attack.speed ? Math.hypot(p.x - t.foe.pos.x, p.z - t.foe.pos.z) / t.attack.speed : 0;
-      const at = Math.max(t.t0 + skill.react, t.strikeAt + fly * 0.8 - skill.early + plan.off);
+      const at = plan.wrong === 'early' ? t.t0 + plan.react : Math.max(t.t0 + plan.react, t.strikeAt + fly * 0.8 - skill.early + plan.off);
       if (!plan.heed || f.time < at || !this.lands(t) || f.hero.stamina < M.dodgeCost || f.hero.st !== 'move') continue;
       // across a line, or round the side of a swing
       const dx = p.x - t.foe.pos.x, dz = p.z - t.foe.pos.z, d = Math.hypot(dx, dz) || 1, s = this.rng.sign();
       const ways = [[(-dz / d) * s, (dx / d) * s], [(dz / d) * s, (-dx / d) * s], [dx / d, dz / d]];
-      const go = ways.find(([x, z]) => f.nav.lineClear(p, { x: p.x + x * 3, y: p.y, z: p.z + z * 3 })) ?? ways[2];
+      const go = plan.wrong === 'way' ? [-dx / d, -dz / d] : ways.find(([x, z]) => f.nav.lineClear(p, { x: p.x + x * 3, y: p.y, z: p.z + z * 3 })) ?? ways[2];
       this.dodgeDir = { x: go[0], z: go[1] };
       this.stick(go[0], go[1]);
       hand.tap('dodge');

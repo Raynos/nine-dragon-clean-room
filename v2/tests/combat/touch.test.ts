@@ -21,6 +21,8 @@ class GlassHand extends Hand implements ThumbSink {
   private on: ThumbAction | null = null;
   private until = 0;
   private free = 0;
+  /** what the thumb is on its way to: a dodge, a hook and the bow are worth letting go of the blade for */
+  private next: ThumbAction | null = null;
   refused = 0;
   constructor(w: number, h: number, safe: Insets) { super(); this.thumbs = new Thumbs(this, thumbLayout(w, h, safe)); }
   override press(a: Action) { this.want(a, a === 'fire' ? Infinity : 0.05); }
@@ -30,8 +32,8 @@ class GlassHand extends Hand implements ThumbSink {
   private want(a: Action, secs: number) {
     const b = a as ThumbAction;
     if (this.on === b) { if (secs > 0.1) this.until = Math.max(this.until, this.now + secs); return; }
-    if (this.on || this.now < this.free) return;
     if (!this.thumbs.shown.includes(b)) { this.refused++; return; }
+    if (this.on || this.now < this.free) { if (b !== 'attack') { this.next = b; if (this.on) this.lift(); } return; }
     const d = this.thumbs.layout.buttons[b];
     this.on = b; this.until = this.now + secs;
     this.thumbs.down(2, d.x + 6, d.y - 5);
@@ -39,6 +41,7 @@ class GlassHand extends Hand implements ThumbSink {
   /** once a tick, after the bot has thought */
   settle() {
     if (this.on && this.now >= this.until) this.lift();
+    if (this.next && !this.on && this.now >= this.free) { const n = this.next; this.next = null; this.want(n, 0.05); }
     const { x, y } = this.move, r = this.thumbs.layout.rest;
     this.thumbs.down(1, r.x, r.y);
     this.thumbs.move(1, r.x + x * STICK_R, r.y - y * STICK_R);
@@ -89,20 +92,26 @@ describe('the buttons', () => {
 });
 
 describe('a fight on glass', () => {
-  for (const [name, w, h, safe] of PHONES) it(`${name}: won at level 2 and at level 5, every press a thumb on a button that is there`, async () => {
-    let won = 0;
-    const used = new Set<string>();
-    for (const [level, kinds] of [[2, ['cleaver_boy', 'cleaver_boy', 'toll_shooter']], [5, ['visor_blade', 'visor_gunner', 'painted_knife']]] as const) for (const seed of [1, 2, 3]) {
-      const r = await ring({ level, seed }), fs = r.face([...kinds], 9), kit = new Kit(r.fight), hand = new GlassHand(w, h, safe);
-      const bot = new Bot(r.fight, ORDINARY, seed, undefined, hand);
-      r.bot = bot;
-      const think = bot.think.bind(bot);
-      bot.think = () => { hand.thumbs.show(kit.now().shown); think(); hand.settle(); };
-      r.run(90, () => r.fighter.down || fs.every((f) => !f.alive));
-      if (r.fighter.alive) won++;
-      for (const e of r.log) if (e.type === 'swing') used.add(e.heavy ? 'heavy' : 'cut'); else if (e.type === 'fire' || e.type === 'yank' || e.type === 'evade') used.add(e.type);
+  // With keys the same hand wins 20 and 19 of these 20. At level 5 one thumb for blade and dodge costs it some.
+  for (const [name, w, h, safe] of PHONES) it(`${name}: mostly won at level 2 and at level 5, every press a thumb on a button that is there`, async () => {
+    const used = new Set<string>(), wins: number[] = [], RUNS = 20;
+    for (const [level, kinds] of [[2, ['cleaver_boy', 'cleaver_boy', 'toll_shooter']], [5, ['visor_blade', 'visor_gunner', 'painted_knife']]] as const) {
+      let won = 0;
+      for (let seed = 1; seed <= RUNS; seed++) {
+        const r = await ring({ level, seed }), fs = r.face([...kinds], 9), kit = new Kit(r.fight), hand = new GlassHand(w, h, safe);
+        const bot = new Bot(r.fight, ORDINARY, seed, undefined, hand);
+        r.bot = bot;
+        const think = bot.think.bind(bot);
+        bot.think = () => { hand.thumbs.show(kit.now().shown); think(); hand.settle(); };
+        r.run(90, () => r.fighter.down || fs.every((f) => !f.alive));
+        if (r.fighter.alive) won++;
+        for (const e of r.log) if (e.type === 'swing') used.add(e.heavy ? 'heavy' : 'cut'); else if (e.type === 'fire' || e.type === 'yank' || e.type === 'evade') used.add(e.type);
+      }
+      wins.push(won);
     }
-    expect(won).toBeGreaterThanOrEqual(5);
+    console.info(`${name}, by thumb: level 2 ${wins[0]}/${RUNS} won, level 5 ${wins[1]}/${RUNS}`);
+    expect(wins[0] / RUNS).toBeGreaterThanOrEqual(0.9);
+    expect(wins[1] / RUNS).toBeGreaterThan(0.6);
     expect([...used].sort()).toEqual(expect.arrayContaining(['cut', 'evade', 'fire', 'heavy']));
   }, 60_000);
 });

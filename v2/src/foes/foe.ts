@@ -120,6 +120,9 @@ export class Foe {
   get chest(): Vec { return { x: this.pos.x, y: this.pos.y + this.kind.height * 0.65, z: this.pos.z }; }
   get guarding(): boolean { return !!this.kind.guard && (this.st === 'fight' || this.st === 'idle' || this.st === 'perch'); }
 
+  /** a talisman that can be torn off now: it has just struck, it reels, or it lies there. The paper glows. */
+  get loose(): boolean { return this.talisman && (this.st === 'stagger' || this.st === 'down' || this.st === 'fallen' || (this.st === 'attack' && !!this.act?.tell.struck)); }
+
   private enter(st: FoeState): void { this.st = st; this.stT = 0; }
   /** done with what it was doing */
   private back(): void { this.enter(this.perched ? 'perch' : this.awake ? 'fight' : 'idle'); }
@@ -541,6 +544,8 @@ export class Foe {
     // a drop strike cracks what nothing else does
     if (b.drop && this.kind.cracks && this.soft === 1) { this.soft = this.kind.cracks.takes; this.stagger(this.kind.cracks.stun, true); }
     else if (broke) this.stagger(FOES.guardBreak, true);
+    // an elite in its swing is not to be traded with: light cuts count, but only a heavy stops the blow
+    else if (this.kind.elite && !b.heavy && this.st === 'attack' && !this.act?.tell.struck) this.poise = Math.min(this.kind.poise - 0.5, this.poise + b.poise);
     else if (this.steady <= 0 && this.st !== 'air' && (this.poise += b.poise) >= this.kind.poise) this.stagger(FOES.stagger, false);
     if (b.knock && this.st !== 'air' && !this.kind.elite) this.push(b.dx * b.knock, b.dz * b.knock);
     return { amount, blocked, killed: false };
@@ -560,7 +565,7 @@ export class Foe {
     this.hookRest = RULES.yankRest;
     this.hurtAt = this.fight.time;
     this.fight.dens.alarm(this);
-    if (this.talisman) {
+    if (this.loose) {
       this.talisman = false;
       if (!this.rare && this.level - this.fight.fighter.level < 3) return this.die('talisman'); // one far above you only reels
       this.hp = Math.max(1, Math.round(this.hp / 2));

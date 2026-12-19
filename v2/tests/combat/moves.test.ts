@@ -217,10 +217,25 @@ describe('the hook on a foe', () => {
     expect(r.hero.grounded).toBe(true);
   });
 
-  it('tears a jiangshi\'s talisman off, and the body drops', async () => {
-    const r = await ring({ level: 5 }), f = dummy(r, 9, 'hopper', 5);
-    r.run(0.05); r.hand.tap('grapple'); r.run(0.2);
-    expect(r.of('kill')[0]).toMatchObject({ foe: f, cause: 'talisman', credited: true });
+  it('tears a jiangshi\'s talisman off while it is loose, and the body drops; else it only comes flying', async () => {
+    for (const loose of [true, false]) {
+      const r = await ring({ level: 5 }), f = dummy(r, 9, 'hopper', 5);
+      if (loose) f.stagger(2, false);
+      expect(f.loose).toBe(loose);
+      r.run(0.05); r.hand.tap('grapple'); r.run(0.6);
+      expect(r.of('yank').length).toBe(1);
+      expect(f.talisman).toBe(!loose);
+      if (loose) expect(r.of('kill')[0]).toMatchObject({ foe: f, cause: 'talisman', credited: true });
+      else expect(Math.hypot(f.pos.x - r.hero.pos.x, f.pos.z - r.hero.pos.z)).toBeLessThan(2.5);
+    }
+  });
+  it('light cuts do not stop an elite\'s swing; a heavy does', async () => {
+    for (const heavy of [false, true]) {
+      const r = await ring({ level: 2 }), f = dummy(r, 1.8, 'red_pole', 2);
+      f.begin(f.kind.attacks[0], r.fight.time + 0.75);
+      for (let i = 0; i < 4; i++) f.hit({ amount: 1, poise: 4, knock: 0, heavy, dx: 0, dz: -1 });
+      expect(f.st).toBe(heavy ? 'stagger' : 'attack');
+    }
   });
 
   it('a Lookout\'s mark cuts the next hook line, while she lives', async () => {
