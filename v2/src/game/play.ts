@@ -134,7 +134,11 @@ export class Play {
     // the real Courier, dressed city or grey
     const { view, dress, phone } = s, tier = phone ? 'heroPhone' : 'hero', body = dress?.body ?? create({}, 1, tier, { head: headFor({ params: {}, seed: 1, tier, outfit: COURIER_OUTFIT }) });
     if (!dress) view.setBody(body.group);
-    this.body = new CourierBody(body, hero, fight, s.rides, () => this.game.passing.look);
+    const { teller } = s.sound;
+    this.body = new CourierBody(body, hero, fight, s.rides, () => this.game.passing.look, () => {
+      const b = this.game.box, w = b?.now, p = b?.who && w ? this.game.folk.of(b.who) : null;
+      return p && w ? { eyes: { x: p.pos.x, y: p.pos.y + 0.93 * (tallOf(p.person.id) ?? 1.7), z: p.pos.z }, mine: w.who === 'courier' } : null;
+    }, (face) => teller.now && LINES[teller.now.id]?.who === 'courier' ? teller.mouth(face, s.sound.audio.latency) : 0);
     view.onPose = (m, feet, _shown, k) => { dress?.walked(feet, m.grounded); const lens = this.seen!, acted = this.scenes.draw(this.dt, this.k, feet, lens); this.body.draw(this.paused ? 0 : this.dt, feet, acted, k); };
     this.scenes = new CityScenes({ game: this.game, scene, place: s.place, hero, cam, rides: s.rides, sound: s.sound, dress, phone });
     this.grow = new GrowView(scene);
