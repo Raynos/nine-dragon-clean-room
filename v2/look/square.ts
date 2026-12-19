@@ -5,7 +5,7 @@
 // beyond the east railing, and the Spire far above up the north alley.
 import * as THREE from 'three/webgpu';
 import { Look, BAY_W, ST, Geo, S, V3, xform, KitChunk } from '../src/look/index';
-import { dressFacade } from '../src/look/facade';
+import { dressFacade, dressBlock } from '../src/look/facade';
 import { temple, bountyWall, lanternString, cableSpan, skyBridge, monorailBeam, monorailTrain, spireGeo, slab } from '../src/look/sets';
 import { rng } from '../src/look/rng';
 
@@ -90,14 +90,14 @@ export function buildSquare(look: Look): Square {
   // ---- the blocks: west (L), north-west (BL), north-east (BR), the east tower (RT) ----
   const fl = (h: number) => Math.round(h / ST);
   // west wall, facing +x, from the gangway's gap to the north corner
-  dressFacade(look, chunk, { x: SQ.x0, y: 0, z: 16, yaw: Math.PI / 2, bays: 19, floors: fl(112), seed: 1, shops: true, detail, signs: 15 });
+  dressBlock(look, chunk, { x: SQ.x0, y: 0, z: 16, yaw: Math.PI / 2, bays: 19, floors: fl(112), seed: 1, shops: true, detail, signs: 15, relief: 2.0, vary: 6 });
   dressFacade(look, chunk, { x: SQ.x0, y: -ST * 12, z: 16, yaw: Math.PI / 2, bays: 5, floors: 12, seed: 11, detail });
   look.lamps.occlude(SQ.x0 - 30, -5, -60, SQ.x0, 200, 20);
   // north-west block, facing +z
-  dressFacade(look, chunk, { x: SQ.x0, y: 0, z: SQ.z0, yaw: 0, bays: 2, floors: fl(126), seed: 2, shops: true, detail, signs: 2 });
+  dressBlock(look, chunk, { x: SQ.x0, y: 0, z: SQ.z0, yaw: 0, bays: 2, floors: fl(126), seed: 2, shops: true, detail, signs: 2, relief: 1.6 });
   look.lamps.occlude(SQ.x0, -5, SQ.z0 - 40, -SQ.alleyHalf, 200, SQ.z0);
   // north-east block, facing +z
-  dressFacade(look, chunk, { x: SQ.alleyHalf, y: 0, z: SQ.z0, yaw: 0, bays: 4, floors: fl(98), seed: 3, shops: true, detail, signs: 6 });
+  dressBlock(look, chunk, { x: SQ.alleyHalf, y: 0, z: SQ.z0, yaw: 0, bays: 4, floors: fl(98), seed: 3, shops: true, detail, signs: 6, relief: 2.0, vary: 5 });
   look.lamps.occlude(SQ.alleyHalf, -5, SQ.z0 - 40, 40, 200, SQ.z0);
   // the alley's two walls, running north
   const alleyBays = Math.round((SQ.z0 - SQ.alleyZ) / BAY_W);
@@ -105,22 +105,22 @@ export function buildSquare(look: Look): Square {
   dressFacade(look, chunk, { x: SQ.alleyHalf, y: 0, z: SQ.alleyZ, yaw: -Math.PI / 2, bays: alleyBays, floors: fl(98), seed: 5, shops: true, detail, signs: 6 });
   // the east tower: its west face on the square, its south face on the Throat
   const rtZ = -25.6, rtX1 = SQ.x1 + 16;
-  dressFacade(look, chunk, { x: SQ.x1, y: 0, z: SQ.z0, yaw: -Math.PI / 2, bays: 6, floors: fl(105), seed: 6, shops: true, detail, signs: 10 });
-  dressFacade(look, chunk, { x: SQ.x1, y: 0, z: rtZ, yaw: 0, bays: 5, floors: fl(105), seed: 7, detail, signs: 6 });
+  dressBlock(look, chunk, { x: SQ.x1, y: 0, z: SQ.z0, yaw: -Math.PI / 2, bays: 6, floors: fl(105), seed: 6, shops: true, detail, signs: 10, relief: 2.0, vary: 5 });
+  dressBlock(look, chunk, { x: SQ.x1, y: 0, z: rtZ, yaw: 0, bays: 5, floors: fl(105), seed: 7, detail, signs: 6, relief: 2.6, footFloors: 0, vary: 5 });
   dressFacade(look, chunk, { x: SQ.x1, y: -ST * 30, z: rtZ, yaw: 0, bays: 5, floors: 30, seed: 17, detail });
   look.lamps.occlude(SQ.x1, -5, SQ.z0, rtX1, 200, rtZ);
 
   // ---- the Throat: its far wall, its north end, and the faces under the square ----
-  dressFacade(look, chunk, { x: SQ.canyonX, y: -ST * 30, z: -64, yaw: -Math.PI / 2, bays: 32, floors: 60, seed: 8, detail, signs: 0 });
+  dressBlock(look, chunk, { x: SQ.canyonX, y: -ST * 30, z: -64, yaw: -Math.PI / 2, bays: 32, floors: 60, seed: 8, detail, signs: 0, relief: 4.0, vary: 14, body: 9 });
   dressFacade(look, chunk, { x: rtX1, y: -ST * 30, z: -64, yaw: 0, bays: 5, floors: 60, seed: 9, detail });
-  dressFacade(look, chunk, { x: rtX1, y: -ST * 30, z: rtZ, yaw: Math.PI / 2, bays: 12, floors: 60, seed: 10, detail });
+  dressBlock(look, chunk, { x: rtX1, y: -ST * 30, z: rtZ, yaw: Math.PI / 2, bays: 12, floors: 60, seed: 10, detail, relief: 3.0, vary: 8 });
   // under the square's east and south edges
   dressFacade(look, chunk, { x: SQ.x1, y: -ST * 30, z: 0, yaw: Math.PI / 2, bays: 8, floors: 30, seed: 12, detail });
   dressFacade(look, chunk, { x: SQ.bridgeHalf, y: -ST * 30, z: 0, yaw: 0, bays: 4, floors: 30, seed: 13, detail });
   dressFacade(look, chunk, { x: SQ.x0, y: -ST * 12, z: 0, yaw: 0, bays: 2, floors: 12, seed: 14, detail });
   // the gate block to the south: the covered road comes in through its arch
   const gateSkip = (bay: number, floor: number) => floor < 2 && bay >= 14 && bay <= 16;
-  dressFacade(look, chunk, { x: SQ.canyonX, y: 0, z: SQ.bridgeZ, yaw: Math.PI, bays: 23, floors: fl(84), seed: 15, detail, skip: gateSkip, signs: 4 });
+  dressBlock(look, chunk, { x: SQ.canyonX, y: 0, z: SQ.bridgeZ, yaw: Math.PI, bays: 23, floors: fl(84), seed: 15, detail, skip: gateSkip, signs: 4, relief: 2.4, footFloors: 2, vary: 8 });
   dressFacade(look, chunk, { x: SQ.canyonX, y: -ST * 30, z: SQ.bridgeZ, yaw: Math.PI, bays: 23, floors: 30, seed: 16, detail: far });
   look.lamps.occlude(-60, -5, SQ.bridgeZ, -SQ.bridgeHalf, 200, SQ.bridgeZ + 30);
   look.lamps.occlude(SQ.bridgeHalf, -5, SQ.bridgeZ, 60, 200, SQ.bridgeZ + 30);
@@ -247,6 +247,12 @@ export function buildSquare(look: Look): Square {
       if (d < bd) { bd = d; best = a; }
     }
     if (best) chunk.add('anchor.mark', xform(best.x, best.y + 0.2, best.z, best.x < SQ.x0 + 2 ? Math.PI / 2 : best.x > SQ.x1 - 2 ? -Math.PI / 2 : 0), 0.5);
+  }
+
+  // big signs across the Throat, on the far wall: colour at a distance
+  const farX = SQ.canyonX - 4.4;
+  for (const [id, y, z, h] of [['restaurant', 16, -30, 9], ['inn', -6, -8, 8], ['mahjong', 30, 2, 8], ['pawn', 4, -50, 6], ['goldsmith', 42, -44, 9], ['wine', -24, -34, 7]] as [string, number, number, number][]) {
+    look.sign(chunk, id, xform(farX, y, z, -Math.PI / 2), h, { depth: 0.4, lamp: false });
   }
 
   // ---- what the mist carries: the Throat's glow from below, the street behind the temple, the market ----

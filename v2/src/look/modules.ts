@@ -682,6 +682,103 @@ export function registerModules(kit: Kit): void {
     },
   });
 
+  // ------------------------------------------------------------------ what grows on a block
+  kit.define('escape', {
+    about: 'One storey of outside stair: a steel landing with a rail and a steep flight to the next. Stack it; variants mirror.',
+    size: [3.0, ST, 1.15], variants: 2,
+    full: (_t, v) => {
+      const sx = v ? -1 : 1;
+      const g = new Geo();
+      g.hex(0x3b3f40).surf(S.bareMetal);
+      g.box(3.0, 0.04, 1.05, 0, 0, 0.58);
+      for (const x of [-1.42, 1.42]) g.tube([V3(x, -0.02, 1.05), V3(x, -0.85, 0.04)], 0.025, 4);
+      g.hex(0x4a1c12).surf(S.paintedMetal);
+      for (const x of [-1.46, 0, 1.46]) g.post(0.04, 1.02, 0.04, x, 0.02, 1.08);
+      g.box(3.0, 0.04, 0.04, 0, 1.02, 1.08); g.box(3.0, 0.03, 0.03, 0, 0.55, 1.08);
+      g.box(0.04, 0.04, 1.0, -1.46, 1.02, 0.58); g.box(0.04, 0.04, 1.0, 1.46, 1.02, 0.58);
+      // the flight up to the next landing
+      g.hex(0x3b3f40).surf(S.bareMetal);
+      for (const z of [0.56, 1.0]) g.tube([V3(-1.1 * sx, 0.02, z), V3(1.1 * sx, ST, z)], 0.028, 4);
+      for (let i = 1; i < 13; i++) { const t = i / 13; g.box(0.22, 0.025, 0.44, (-1.1 + 2.2 * t) * sx, ST * t, 0.78); }
+      g.hex(0x4a1c12).surf(S.paintedMetal);
+      g.tube([V3(-1.1 * sx, 0.95, 1.02), V3(1.1 * sx, ST + 0.95, 1.02)], 0.02, 4);
+      return [{ geo: g, small: true }];
+    },
+  });
+
+  kit.define('roof.shed', {
+    about: 'A tin shed on a roof or terrace: a room nobody approved, with a door and a sloped sheet roof.',
+    size: [2.6, 2.4, 2.2], variants: 3,
+    full: (_t, v) => {
+      const w = [2.6, 3.2, 2.0][v], d = [2.2, 1.8, 2.4][v], h = [2.1, 2.3, 1.9][v];
+      const g = new Geo();
+      g.hex([C.galv, 0x6f7f86, 0x8a6a4a][v]).surf(S.corrugated, true);
+      g.box(w, h, d, 0, h / 2, 0, NY);
+      g.hex(C.galv).surf(S.corrugated);
+      g.quad(V3(-w / 2 - 0.15, h + 0.02, d / 2 + 0.3), V3(w / 2 + 0.15, h + 0.02, d / 2 + 0.3), V3(w / 2 + 0.15, h + 0.4, -d / 2 - 0.1), V3(-w / 2 - 0.15, h + 0.4, -d / 2 - 0.1));
+      g.hex(0x2a2f30).surf(S.paintedMetal);
+      g.box(0.8, 1.8, 0.04, -w * 0.2, 0.9, d / 2 + 0.01);
+      g.hex(0x7a2c1c).surf(S.paintedMetal);
+      g.cyl(0.3, 0.3, 0.7, 10, w * 0.28, 0.35, d / 2 + 0.4);
+      return [{ geo: g }];
+    },
+  });
+
+  kit.define('roof.mast', {
+    about: 'An aerial mast with crossbars and a red lamp on top.',
+    size: [1.6, 4.4, 0.2], variants: 2,
+    full: (_t, v) => {
+      const g = new Geo();
+      const h = v ? 5.2 : 3.6;
+      g.hex(0x5a5f60).surf(S.bareMetal);
+      g.cyl(0.03, 0.02, h, 5, 0, 0, 0, 'y', false);
+      for (let i = 0; i < 4; i++) g.box(1.4 - i * 0.25, 0.02, 0.02, 0, h * 0.5 + i * 0.4, 0);
+      for (const sx of [-1, 1]) g.tube([V3(0, h * 0.8, 0), V3(sx * 1.2, 0, 0.6)], 0.006, 3);
+      g.color(4, 0.25, 0.15).surf(S.emissive);
+      g.sphere(0.05, 0, h + 0.04, 0, 5, 4);
+      return [{ geo: g, small: true }];
+    },
+  });
+
+  kit.define('vine', {
+    about: 'Green hanging over an edge: a clump on the lip and trails down the wall below. Origin on the lip.',
+    size: [2.0, 3.5, 0.5], variants: 3,
+    full: (_t, v) => {
+      const r = rng(601 + v * 13);
+      const g = new Geo();
+      g.hex(C.leaf).surf(S.foliage);
+      for (let i = 0; i < 4; i++) g.sphere(r.range(0.25, 0.42), r.range(-0.8, 0.8), r.range(0.05, 0.3), r.range(-0.1, 0.2), 7, 5, r.range(0.7, 1.0));
+      for (let i = 0; i < 7; i++) {
+        const x = r.range(-0.95, 0.95), w = r.range(0.12, 0.3), len = r.range(0.8, 3.4), z = r.range(0.05, 0.14);
+        g.hex(r.pick([0x2f5a2a, 0x274a26, 0x3d6a2c])).surf(S.foliage);
+        g.quad(V3(x - w, -len, z), V3(x + w * 0.4, -len - 0.2, z), V3(x + w, 0.1, z + 0.05), V3(x - w, 0.1, z + 0.05));
+      }
+      return [{ geo: g, small: true }];
+    },
+  });
+
+  kit.define('lamp.post', {
+    about: 'A cast-iron street lamp, 4.4 m, two caged lanterns on a cross arm. Carries a warm lamp that pools on the paving.',
+    size: [1.1, 4.5, 0.4],
+    lamps: [{ x: 0, y: 3.9, z: 0, r: 1, g: 0.66, b: 0.34, power: 26, radius: 11 }],
+    full: () => {
+      const g = new Geo();
+      g.hex(0x1f2a26).surf(S.paintedMetal);
+      g.cyl(0.16, 0.1, 0.5, 8, 0, 0, 0, 'y', false);
+      g.cyl(0.06, 0.045, 3.8, 7, 0, 0.5, 0, 'y', false);
+      g.box(1.0, 0.05, 0.05, 0, 4.25, 0);
+      g.tube([V3(-0.3, 3.7, 0), V3(-0.1, 4.2, 0)], 0.015, 4); g.tube([V3(0.3, 3.7, 0), V3(0.1, 4.2, 0)], 0.015, 4);
+      for (const sx of [-0.45, 0.45]) {
+        g.hex(0x1f2a26).surf(S.paintedMetal);
+        g.cyl(0.02, 0.16, 0.1, 6, sx, 4.12, 0, 'y', false);
+        g.box(0.2, 0.03, 0.2, sx, 3.72, 0);
+        g.color(5.2, 3.0, 1.2).surf(S.emissive);
+        g.box(0.15, 0.3, 0.15, sx, 3.9, 0);
+      }
+      return [{ geo: g }];
+    },
+  });
+
   // the grapple anchor's mark: the one cold white-jade in the city, used nowhere else
   kit.define('anchor.mark', {
     about: 'A grapple anchor ring. White-jade is reserved for it.',

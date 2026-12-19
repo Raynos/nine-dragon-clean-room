@@ -1,0 +1,152 @@
+{
+ "desktop": {
+  "tier": "desktop",
+  "backend": "WebGPU",
+  "canvas": "1440x900",
+  "draws": 178,
+  "tris": 2022634,
+  "scene": 100,
+  "mirror": 62,
+  "post": 16,
+  "passes": {
+   "mirror": {
+    "draws": 62,
+    "tris": 460314
+   },
+   "scene": {
+    "draws": 100,
+    "tris": 1562304
+   },
+   "post": {
+    "draws": 16,
+    "tris": 16
+   }
+  },
+  "programs": 141,
+  "gpuMs": 3.35,
+  "cpuMs": 2.8,
+  "lamps": 485,
+  "timings": {
+   "noise": 17.5,
+   "signs": 16.69999998807907,
+   "lampBake": 41.19999998807907,
+   "envJs": 131.9000000357628,
+   "env": 205.30000001192093,
+   "warmJs": 401.39999997615814,
+   "warm": 4034.5
+  },
+  "buildMs": 86,
+  "loadS": 4.37,
+  "kit": {
+   "bay.shop": 46,
+   "bay.room": 1026,
+   "attach.cables": 1272,
+   "attach.pipe.big": 483,
+   "bay.balcony": 1578,
+   "planter": 496,
+   "attach.pipe": 1762,
+   "bay.window": 2247,
+   "attach.cage": 1008,
+   "sign": 66,
+   "sign.bracket": 31,
+   "roof.mast": 78,
+   "vine": 80,
+   "attach.ac": 1853,
+   "tube.light": 221,
+   "attach.laundry": 984,
+   "bay.blank": 452,
+   "escape": 180,
+   "attach.awning": 277,
+   "bay.wide": 1321,
+   "bulb": 98,
+   "tank": 44,
+   "roof.shed": 39,
+   "railing": 99,
+   "pane": 66,
+   "lantern": 22,
+   "crate": 5,
+   "stall": 7,
+   "stool": 14,
+   "umbrella": 1,
+   "railing.lamp": 14,
+   "railing.post": 6,
+   "stairs": 2,
+   "anchor.mark": 3
+  }
+ },
+ "phone": {
+  "tier": "phone",
+  "backend": "WebGPU",
+  "canvas": "804x1748",
+  "draws": 175,
+  "tris": 760248,
+  "scene": 99,
+  "mirror": 62,
+  "post": 14,
+  "passes": {
+   "mirror": {
+    "draws": 62,
+    "tris": 199500
+   },
+   "scene": {
+    "draws": 99,
+    "tris": 560734
+   },
+   "post": {
+    "draws": 14,
+    "tris": 14
+   }
+  },
+  "programs": 50,
+  "gpuMs": 1.86,
+  "cpuMs": 1.6,
+  "lamps": 276,
+  "timings": {
+   "noise": 21.5,
+   "signs": 8.699999988079071,
+   "lampBake": 58.60000002384186,
+   "envJs": 121.69999998807907,
+   "env": 207.19999998807907,
+   "warmJs": 136.19999998807907,
+   "warm": 240.39999997615814
+  },
+  "buildMs": 74,
+  "loadS": 0.62,
+  "kit": {
+   "bay.shop": 47,
+   "bay.room": 960,
+   "attach.cables": 405,
+   "attach.pipe.big": 154,
+   "bay.balcony": 1571,
+   "planter": 186,
+   "attach.pipe": 563,
+   "bay.window": 2174,
+   "attach.cage": 321,
+   "sign": 67,
+   "sign.bracket": 35,
+   "roof.mast": 32,
+   "vine": 21,
+   "attach.ac": 601,
+   "tube.light": 79,
+   "attach.laundry": 311,
+   "bay.blank": 426,
+   "escape": 43,
+   "attach.awning": 84,
+   "bay.wide": 1072,
+   "railing": 72,
+   "roof.shed": 30,
+   "bulb": 40,
+   "tank": 31,
+   "pane": 66,
+   "lantern": 22,
+   "crate": 5,
+   "stall": 7,
+   "stool": 14,
+   "umbrella": 1,
+   "railing.lamp": 14,
+   "railing.post": 6,
+   "stairs": 2,
+   "anchor.mark": 3
+  }
+ }
+}
