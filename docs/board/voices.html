@@ -82,13 +82,25 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 // Keep each id forever: saved picks are keyed by it.
 const M='Mandarin';
 const story=[
- ['stairs-en','On the stairs','An old man warns you. The street kid takes you up anyway.',[['The old man','“Young one. Up there… don’t go up there.”'],['The street kid','“Grandpa, they’re new here. It’s fine. I’ve got them. Come on, keep up!”']]]
+ ['stairs-en','On the stairs','An old man warns you. The street kid takes you up anyway.',[['The old man','“Young one. Up there… don’t go up there.”'],['The street kid','“Grandpa, they’re new here. It’s fine. I’ve got them. Come on, keep up!”']]],
+ ['nineteen','The nineteenth step','Old Yeung counts his own stairs every morning. From the fourth main quest.',[['Old Yeung','“Sixteen. Seventeen. Eighteen… Nineteen. Eighteen steps, sixty years. Have I gone soft, or has the stair?”'],['Siu Ling','“I counted too. I told him I got eighteen. Engineer Ma glues glass on cracks. If it snaps, the wall moved.”'],['The Courier','“Did it snap?”'],['Siu Ling','“No! Somebody’s smashing them!”']]]
 ];
 const lead=[
  ['en-grandpa','The old man','In his late seventies, frail and kind.','“Young one. Up there… don’t go up there.”','grandpa'],
  ['en-girl','The street kid','A quick, cheeky teenager who knows every stair.','“Grandpa, they’re new here. It’s fine. I’ve got them. Come on, keep up!”','girl'],
  ['en-boss','The gang boss','In his fifties. Calm, which is worse.','“You carried that parcel all this way… and you never asked who pays for it?”','boss'],
- ['en-ma','Chief Engineer Ma','In her late fifties, tired and exact. The parcel is for her.','“Every floor they add, the bottom carries. I only asked how long it can hold.”','ma']
+ ['en-ma','Chief Engineer Ma','In her late fifties, tired and exact. The parcel is for her.','“Every floor they add, the bottom carries. I only asked how long it can hold.”','ma'],
+ ['en-courier','The Courier','You. Says little, and means it. Here, reading a chalk mark off a wall.','“Nineteen. That’s a child’s bed.”','courier'],
+ ['en-seven','Auntie Seven','Runs the teahouse on the square. Gruff on top, soft below.','“Sit. You look like weather.”','seven'],
+ ['en-pang','Conductor Pang','Proud of his train, worried about its door.','“It is not stuck. It is thinking.”','pang'],
+ ['en-yee','Lantern-maker Yee','Gentle and papery, in his seventies.','“I hung them straight. I hang them all straight.”','yee'],
+ ['en-ho','Mr. Ho','A loud, happy cook, reading a number chalked on his door.','“Four hundred and twelve. What am I, a pork shop?”','ho'],
+ ['en-chow','Lineman Chow','Works the steam pipes. Cheerful about danger.','“See that? Every rat in the Vein. Going up.”','chow'],
+ ['en-boy','Golden Carp Boy','Acts tougher than he is.','“Two coins in. Four coins out.”','boy'],
+ ['en-pole','Red Pole','A gang enforcer who never needs to hurry.','“Pretty lamp. This month the rent is a pretty lamp.”','pole'],
+ ['en-visor','Neon Visor','Bored, and paid by the hour.','“No glass, no crack. No crack, no problem.”','visor'],
+ ['en-mask','Painted Face','A thug who thinks he is on stage.','“This kitchen is closed. So is this street.”','mask'],
+ ['en-hawk','Neon Hawk','An elite fighter, once the helmet is broken.','“I’m paid by the crack. Nobody said what they were.”','hawk']
 ];
 const scenes=[
  ['station','The station','The platform announcer.',[[M,'下一站，龍門廣場。請小心站台間隙，先下後上，謝謝合作。','“Next stop, Dragon Gate Square. Mind the gap, let others off first, thank you.”']]],
