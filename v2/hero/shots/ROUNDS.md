@@ -490,3 +490,48 @@ Still wrong, worst first:
 3. Mouths: no corner depth, no wet inner edge, lips one flat colour.
 4. Skin still has one grain of bump everywhere (the material's, not
    the paint's), and no light gets under it at the ears and nose.
+
+## The Painted Faces as bodies (2026-12-19)
+
+Pictures in p1/: studio.jpg (the five of them, and two from behind),
+masks.jpg (the five painted faces at 0.8 m), blows.jpg (the rope dart
+thrown, the lantern lifted, the pole brought down), and from the game
+at 1440x900, 402x874 and 874x402 (put by the Courier in the first
+street by hand: their own court is not on this branch's road yet).
+
+The third gang, made to be neither of the other two at any distance.
+Carp Boys are orange, bare-armed and loose; Visors slate, buttoned and
+lit. These are black silk from neck to ankle on thick white soles,
+with a white lacquer mask where a face should be and one strong colour
+each, on the mask, in a yoke over the shoulders and in the sash, so
+that it shows from behind. The masks' eyes are lamps, and flare as a
+blow comes, the way a Visor's lights do.
+
+| Kind           | Colour  | Outline                                  |
+|----------------|---------|------------------------------------------|
+| Painted Knife  | crimson | two balls of wool; a short broad sword   |
+| Rope Dart      | rose    | two tail feathers as long as a leg       |
+| Lantern Smoker | violet  | a winged cap, a robe, a lit lantern      |
+| Red Mask       | scarlet | 2 m tall, four flags, a blade on a pole  |
+
+The colours are the fight's own for the four kinds. The five painted
+faces are invented: none is a part from any opera.
+
+New moves: `cast` (the dart drawn far back, then thrown along the
+line), `cleave` (the pole over the head in both hands, then down), and
+a `lantern` carry that lifts the lantern through any wind-up and
+swings it down with the blow.
+
+People check: outline and colour read at 10 m at all three shapes
+(passed, pictures). Hands hold at 1 m: fails on the Red Mask, whose
+left hand lies open against the pole instead of round it.
+
+Still wrong, worst first:
+
+1. A mask's painted lines have a soft edge and, on a slant, small
+   steps: they are painted by the corner of a 46 by 50 grid. Fine at
+   three metres and more, not at one.
+2. From the side the wearer's own cheek and ear show behind the mask.
+3. The feathers are stiff: they do not sway.
+4. The Red Mask's left hand, as above.
+5. The yoke is a plain band. A scalloped collar would be more theirs.

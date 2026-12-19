@@ -89,6 +89,10 @@ body.framed #game .top, body.framed #game .menu, body.framed #game .low, body.fr
 #game .end.on { display: grid; animation: gin .8s; } #game .end > div { display: grid; gap: 12px; width: 100%; max-width: 420px; text-align: center; }
 body.ended #touch, body.ended #game .top, body.ended #game .menu, body.ended #game .mark, body.ended #game .low, body.ended #game .press { display: none; }
 #game .end h2 { margin: 0; font-size: 28px; line-height: 1.15; color: #ffd257; } #game .end p { margin: 0; font-weight: 500; font-size: 17px; }
+#game .end ul { display: grid; gap: 7px; margin: 4px 0; padding: 0; list-style: none; font-size: 17px; line-height: 1.25; }
+@keyframes seen { to { opacity: 1; } }
+#game .end li { opacity: 0; animation: seen .7s forwards; } #game .end .next { color: #ffd257; font-weight: 700; } #game .end .how-far { font-size: 14px; opacity: .8; }
+@media (max-height: 520px) { #game .end > div { max-width: 640px; gap: 8px; } #game .end ul { grid-template-columns: 1fr 1fr; gap: 5px 18px; font-size: 15px; } #game .end .how-far { font-size: 13px; } }
 #game .end button { min-height: 54px; font-size: 18px; } #game .end button.main { margin-top: 10px; color: #14100a; background: #ffd257; border-color: #ffd257; }
 /* (at a desk too the words stand beside the hero, who is left of the middle, and not on their shoes) */
 @media (orientation: landscape) { body:not(.touch):not(.fighting) #game .low { left: 47%; align-items: flex-start; } body:not(.touch):not(.fighting) #game .bark { max-width: 560px; text-align: left; } }

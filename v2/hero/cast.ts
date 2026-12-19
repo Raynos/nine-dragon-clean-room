@@ -38,6 +38,8 @@ export const CAST: Record<string, Role> = {
   // the Golden Carp Boys (src/hero/gang.ts): cleaver, cleaver2 .. and shooter, shooter2
   ...Object.fromEntries(GANG.cleaver_boy.map((r, i) => [`cleaver${i ? i + 1 : ''}`, r])), ...Object.fromEntries(GANG.toll_shooter.map((r, i) => [`shooter${i ? i + 1 : ''}`, r])),
   ...Object.fromEntries(GANG.runner.map((r, i) => [`runner${i ? i + 1 : ''}`, r])), redpole: GANG.red_pole[0],
+  // the Painted Faces (src/hero/opera.ts): pknife, pknife2, pdart, psmoker and redmask
+  ...Object.fromEntries(GANG.painted_knife.map((r, i) => [`pknife${i ? i + 1 : ''}`, r])), pdart: GANG.rope_dart[0], psmoker: GANG.lantern_smoker[0], redmask: GANG.red_mask[0],
   // the Neon Visors (src/hero/visors.ts): vblade, vblade2 and vgunner, vgunner2
   ...Object.fromEntries(GANG.visor_blade.map((r, i) => [`vblade${i ? i + 1 : ''}`, r])), ...Object.fromEntries(GANG.visor_gunner.map((r, i) => [`vgunner${i ? i + 1 : ''}`, r])),
 };

@@ -139,6 +139,8 @@ export class Hero {
     if (this.sim.patches.length && this.clothGPU) {
       const floorY = this.ground ? this.ground(st.pos.x, st.pos.z, st.pos.y) : st.grounded ? st.pos.y : -1e9;
       const jumped = this.lastPos.distanceToSquared(this.group.position) > 4;
+      // seated, a coat's skirt and a scarf's tail lie on the seat behind its edge
+      this.sim.seat = st.mode === 'sit' ? { x: st.pos.x, y: st.pos.y + (st.seat ?? 0.46), z: st.pos.z, fx: Math.sin(st.facing), fz: Math.cos(st.facing), front: 0.13 * s } : null;
       this.lastPos.copy(this.group.position);
       this.sim.update(dt, (bone) => {
         let f = this.frames.get(bone);
@@ -228,7 +230,7 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
     if (out.hood) hood(W);
     gangPieces(W);
     tradePieces(W);
-    hero.anim.carry = out.held === 'longgun' || out.held === 'smg' ? 'long' : out.held === 'vibro' ? 'blade' : out.held ?? null;
+    hero.anim.carry = out.held === 'longgun' || out.held === 'smg' || out.held === 'guandao' ? 'long' : out.held === 'vibro' || out.held === 'butterfly' || out.held === 'dart' ? 'blade' : out.held ?? null;
     if (out.sword) {
       const sp = socketSpecs(rig).sheath, hb = rig.id.hips;
       scabbard(W, sp.pos.clone().applyQuaternion(rig.restQ[hb]).add(rig.restPos[hb]), rig.restQ[hb].clone().multiply(sp.q));

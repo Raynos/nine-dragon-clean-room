@@ -25,14 +25,16 @@ import { kitOf, tailoring } from '../town/tailoring';
  * (toll yard 2 and 1, customs alley 1 and 1, freight lane 2 and 1 up on a roof), and a friend who is called. With fewer,
  * the yards round the corner held the bodies and the one being fought had none. A Runner for the freight lane and one for
  * the yard after it; and the one Red Pole there is in the first Districts. Of the Neon Visors, what two of their dens within
- * sight of each other hold (game/dens.ts: two Blades and a Gunner each at most, and the Blades come first).
+ * sight of each other hold (game/dens.ts: two Blades and a Gunner each at most, and the Blades come first). Of the Painted
+ * Faces, Mr. Ho's court and the laundry lane beside it, less a Knife (two Knives each, a Rope Dart each, one Lantern Smoker),
+ * and the one Red Mask.
  */
-export const POOL: Readonly<Record<GangKind, number>> = { cleaver_boy: 6, toll_shooter: 3, runner: 2, red_pole: 1, visor_blade: 3, visor_gunner: 2 };
+export const POOL: Readonly<Record<GangKind, number>> = { cleaver_boy: 6, toll_shooter: 3, runner: 2, red_pole: 1, visor_blade: 3, visor_gunner: 2, painted_knife: 3, rope_dart: 2, lantern_smoker: 1, red_mask: 1 };
 /**
  * Those nobody meets in the first minutes: made after all the others are there, one a frame's turn at a time, so that the
  * title does not wait for them (`ready`). Until one is made its foe is what a kind without bodies is: the fight view's own shape.
  */
-export const LATER: readonly GangKind[] = ['visor_blade', 'visor_gunner'];
+export const LATER: readonly GangKind[] = ['visor_blade', 'visor_gunner', 'painted_knife', 'rope_dart', 'lantern_smoker', 'red_mask'];
 /** look/kit.ts's, by value: what a phone's wet ground does not mirror */
 const LAYER_SMALL = 1;
 const asked: Partial<Record<'phone' | 'desktop', { kind: GangKind; role: GangRole; o: Order; done: Promise<Made> }[]>> = {};
@@ -55,6 +57,12 @@ const FACES = {
 } satisfies Record<string, FacePose>;
 /** which clip a blow is (hero/anim/clips.ts); what is not here is a chop, or from a gun's owner a swing of the gun */
 const CLIP: Record<string, HeroActionName> = { chop: 'chop', run_chop: 'chop', toll: 'aim', whip: 'club', shove: 'shove', whistle: 'whistle', hook: 'haymaker', backhand: 'backhand', slam: 'slam', slash: 'sweep', lunge: 'thrust', drop: 'plunge', burst: 'aim', butt: 'club' };
+/** a kind's own names for its blows, where another kind means something else by the same name */
+const CLIP_OF: Partial<Record<GangKind, Record<string, HeroActionName>>> = {
+  painted_knife: { stab: 'thrust', stab2: 'thrust', drop: 'plunge' }, rope_dart: { dart: 'cast', reap: 'sweep' },
+  // (his lantern is lifted and swung by the carry itself, whatever the other hand does: hero/state.ts, `carry`)
+  lantern_smoker: { lantern: 'halt', swing: 'shove' }, red_mask: { sweep: 'club', shaft: 'shove', cleave: 'cleave', vault: 'cleave' },
+};
 /** what somebody's own lights do when he is dead (Hero.neon: under 0 they go out) */
 const OUT = -0.3;
 
@@ -110,7 +118,7 @@ export class FoeBody {
     if (lying) face = f.st === 'dead' ? FACES.dead : FACES.down;
     else if (f.st === 'stagger') { st.action = { name: 'stagger', t: Math.min(0.999, f.stT / FOES.stagger) }; face = FACES.hurt; }
     else if (act) {
-      const a = act.a, name = CLIP[a.id] ?? (a.strike === 'shot' ? 'aim' : this.kind === 'toll_shooter' || this.kind === 'visor_gunner' ? 'club' : this.kind === 'cleaver_boy' ? 'chop' : this.kind === 'visor_blade' ? 'sweep' : 'shove');
+      const a = act.a, name = CLIP_OF[this.kind]?.[a.id] ?? CLIP[a.id] ?? (a.strike === 'shot' ? 'aim' : this.kind === 'toll_shooter' || this.kind === 'visor_gunner' ? 'club' : this.kind === 'cleaver_boy' ? 'chop' : this.kind === 'visor_blade' ? 'sweep' : 'shove');
       // (the clip's clock: hero/state.ts)
       st.action = { name, t: !act.tell.struck ? tell : act.t < 0.25 ? 1 + Math.max(0, act.t) : 1.25 + Math.min(0.999, (act.t - 0.25) / Math.max(0.1, a.recover - 0.15)) * 0.75 };
       const to = act.tell.to;

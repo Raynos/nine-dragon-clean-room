@@ -2,6 +2,7 @@
 // place has to be in the city as well (ground/sunny.ts). Add a place here and it is lived in.
 import { LIFE as square, roadY } from '../places/dragon-gate-square/plan';
 import { LIFE as steps } from '../places/eighteen-steps/plan';
+import { LIFE as vein } from '../places/dragon-vein/plan';
 import { LIFE as ward } from '../places/taiping-ward/plan';
 import { LIFE as station } from '../places/through-tower-station/plan';
 import { LIFE as market } from '../places/west-market/plan';
@@ -27,7 +28,7 @@ export const LIVES: readonly PlaceLife[] = [
       [[91.2, 269.4, -49.33], S, 'granny'], [[16.3, 269.2, -49.33], S, 'girl'], [[14.5, 265.4, 49.33], N, 'auntie'], [[49.6, 265.4, 49.33], N, 'granny'], [[81.6, 265.4, 49.33], N, 'girl'],
       [[104.33, 265.7, -13.3], W, 'child'], [[104.33, 265.6, 15.3], W, 'auntie'], [[5.67, 265.5, 30.6], E, 'old man'],
     ])],
-    round: [{ at: [100.8, 262, 14], r: 1.4 }],
+    round: [{ at: [100.8, 262, 14], r: 1.4 }, { at: [92.1, 262, -30], r: 0.45 }],
     // up the Covered Road and round the square, on the right; all of it found clear of everybody's spot (tests/town/square.test.ts)
     ways: [...square.ways, ride('dragon-gate-square/bikes', 4, (x) => (x > 105 ? roadY(x) : 262), [
       [100, 3.5], [140, 3.5], [184, 3.5], [188, 2], [188, -1.5], [184, -3.5], [140, -3.5], [112, -4.5], [100, -4.5], [97, -9], [93, -12.5], [89, -12.5], [85, -13.5], [81, -15.5], [73, -16], [65, -15.5], [57, -14], [49, -13], [46.5, -9], [48.5, -5],
@@ -79,7 +80,7 @@ export const LIVES: readonly PlaceLife[] = [
       { id: 'west-market/kite-dragon', kind: 'dragon', hand: [-181, 270.3, 85.2], up: [-160, 291, 58], who: 'girl' },
       { id: 'west-market/kite-blue', kind: 'blue swallow', hand: [-200, 270.3, 5], up: [-181, 287, 17], who: 'auntie' },
       { id: 'west-market/kite-diamond', kind: 'diamond', hand: [-193.5, 263.3, 38], up: [-186.5, 281, 33], who: 'child' },
-      { id: 'west-market/kite-goldfish', kind: 'goldfish', hand: [-154.6, 275.3, 17.6], up: [-140, 293, 1], who: 'child' },
+      { id: 'west-market/kite-terrace', kind: 'swallow', hand: [-154.6, 275.3, 17.6], up: [-140, 293, 1], who: 'child' },
     ],
     birds: [
       { id: 'west-market/birds-middle', at: [-197, 262, 40.8], wide: 2.3, many: 14 },
@@ -109,7 +110,8 @@ export const LIVES: readonly PlaceLife[] = [
     ], 0.6)],
     // before the noodle tables, and those of the loft
     birds: [{ id: 'taiping-ward/birds-court', at: [-93, 194, 74.5], wide: 1.8, many: 11 }, { id: 'taiping-ward/birds-loft', at: [-76, 201, 54], wide: 1.5, many: 8 }],
-    // (the far end of the dentists' bench)
-    round: [{ at: [-116.5, 194, 88.2], r: 0.9 }],
+    // (the bench where they wait at the tooth-puller's: round its end, not over it)
+    round: [{ at: [-116.3, 194, 88.5], r: 1.25 }],
   },
+  { ...vein, round: [{ at: [-164, 187, -21.4], r: 0.9 }] },
 ];

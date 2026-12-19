@@ -15,6 +15,11 @@ import { onSettings, openSettings, settings } from '../ui/settings';
 import '../ui/skin.css';
 
 const told = (x: string | (() => string)): string => (typeof x === 'string' ? x : x());
+/** what each quest of the story left them with, for the card at the end */
+const SEEN: readonly (readonly [quest: string, what: string])[] = [
+  ['doors-that-stick', 'A train door that will not shut'], ['every-lantern-leans', 'Lanterns that all hang off true'], ['the-nineteenth-step', 'Eighteen steps, and a nineteenth'],
+  ['weighing-the-kitchen', 'Numbers in chalk, the last on a child’s bed'], ['rats-go-up', 'Rats, every one of them going up'], ['everyone-looks-up', 'A line that points down the Throat'],
+];
 
 export class GameHud {
   /** what the street near by says, for who would read it (town/talk.ts): nobody of the quest's is talking then */
@@ -36,7 +41,7 @@ export class GameHud {
       <div class="low"><div class="words"><div class="banner"></div><div class="note"></div><div class="hint"></div><div class="bark"></div></div><button class="press"></button></div>
       <div class="talk"><div class="said"></div><div class="picks"></div></div>
       <div class="shop"><header><b></b><span></span></header><div class="wares"></div><button class="go"></button></div>
-      <div class="end" role="dialog" aria-label="The end, for now"><div><h2>That is the city so far</h2><p></p><p>The next street is still being built. You can stay as long as you like.</p><button data-do="walk" class="main">Go on walking</button><button data-do="again">Start again</button></div></div>
+      <div class="end" role="dialog" aria-label="The end, for now"><div><h2>The lift hangs</h2><ul></ul><p class="next">Next: a hand winch, under the opera in Pear Garden.</p><p class="how-far"></p><button data-do="walk" class="main">Go on walking</button><button data-do="again">Start again</button></div></div>
       <button class="menu" aria-label="Pause">II</button>
       <div class="sheet"><div style="font-size:22px">Paused</div><div class="how"></div><div class="list"></div><button data-do="back">Go on</button><button data-do="settings">Settings</button><button data-do="out">Get me out of here</button><button data-do="again"></button><div class="why" style="font-weight:500"></div></div>`;
     document.body.append(this.root);
@@ -82,7 +87,9 @@ export class GameHud {
   private end(): void {
     const { g } = this, card = this.root.querySelector<HTMLElement>('.end')!, [walk, again] = card.querySelectorAll('button'), p = g.progress.save;
     this.finished = false;
-    card.querySelector('p')!.textContent = `Level ${p.level}, ${p.coins} coins, ${g.log.save.done.length} quests done. Thank you for playing.`;
+    // what they saw on the way: each thing by itself, as they saw it. What it comes to, nobody says
+    card.querySelector('ul')!.innerHTML = SEEN.filter(([quest]) => g.log.isDone(quest)).map(([, what], i) => `<li style="animation-delay:${(0.6 + i * 0.45).toFixed(2)}s">${what}</li>`).join('');
+    card.querySelector('.how-far')!.textContent = `Level ${p.level}, ${p.coins} coins, ${g.log.save.done.length} quests done. Thank you for playing. You can stay as long as you like.`;
     card.classList.add('on');
     document.body.classList.add('ended');
     this.paused = this.input.blocked = true;

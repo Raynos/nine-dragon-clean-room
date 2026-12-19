@@ -222,7 +222,7 @@ const LIST = [
   {
     id: 'hopper', family: 'jiangshi', name: 'Hopper', zh: '殭屍', brain: 'brawl',
     asks: 'It moves on a beat you can hear and it gets up again. Hook the talisman off just after it claws or while it reels, or tear it with a heavy when it falls.',
-    hp: 1.25, speed: 4.6, keep: 1.8, poise: 3.5, radius: 0.42, height: 1.85, hops: true, talisman: true, tint: DEAD,
+    hp: 1.15, speed: 4.6, keep: 1.8, poise: 3.5, radius: 0.42, height: 1.85, hops: true, talisman: true, tint: DEAD,
     rare: { name: 'Ascended Jiangshi', zh: '飛殭', chance: 0.05, hp: 2.4, dmg: 1.25 },
     attacks: [
       { id: 'claw', name: 'Hopping claw', strike: 'arc', from: [0, 4], wind: 0.75, recover: 0.8, cd: 1.1, mul: 1.25, reach: 1.9, arc: 80, lunge: 2.4, knock: 5 },
@@ -244,6 +244,9 @@ export const DISTRICTS: readonly { id: string; level: readonly [number, number];
   { id: 'dragon-vein', level: [5, 6], kinds: ['painted_knife', 'rope_dart', 'lantern_smoker', 'red_mask', 'visor_blade', 'visor_gunner', 'lookout', 'neon_hawk', 'hopper'] },
 ];
 
+/** it reaches a hero from over the street: a bullet, the dart on its rope, a smoking lantern */
+export const afar = (a: { strike: string }): boolean => a.strike === 'shot' || a.strike === 'pull' || a.strike === 'smoke';
+
 /** the rules every foe keeps */
 export const FOES = {
   /** attackers at once, every kind counted: swings, shots in flight, smoke, marks, calls */
@@ -258,8 +261,8 @@ export const FOES = {
   behind: [2.2, 0.9],
   /** a shot from there waits this many times as long: nobody sees him walk up */
   behindShot: 2,
-  /** up to this level nobody shoots from out of the picture at all, and who leaves it while he still aims lowers the gun after this long (s) */
-  fairShot: 3,
+  /** up to this level nobody shoots or throws from out of the picture at all, and who leaves it while he still aims lowers the gun after this long (s) */
+  fairShot: 6,
   lowers: 0.12,
   /** half the view that counts as seen (degrees) */
   view: 42,
@@ -291,6 +294,8 @@ export const FOES = {
   loseTime: 3,
   /** or no way to the hero and nothing to throw, for this long; a bolt from up there brings it this much nearer */
   loseNoWay: 6,
+  /** (a hero in the middle of a jump has no way to them either: an arrow only counts for that once there has been none for this long, s) */
+  loseSure: 1,
   loseShot: 1.5,
   /** a man on a perch ducks what comes from further than he can shoot, and this */
   duck: 3,

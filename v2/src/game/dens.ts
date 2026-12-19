@@ -60,10 +60,11 @@ export const DENS: readonly DenPlan[] = [
   { ...den('taiping-ward:drips', 'Dripping Row', 5, ['hopper', 'hopper', 'hopper'], undefined, 7), after: 'weighing-the-kitchen' },
   { ...den('taiping-ward:kitchen', 'The shared kitchen', 5, ['red_mask'], undefined, 6), after: 'weighing-the-kitchen' },
   // Dragon Vein: everybody who wants nobody to look
-  den('dragon-vein:main-street', 'Trunk Street', 5, ['visor_blade', 'visor_blade', 'visor_gunner'], ['lookout']),
+  { ...den('dragon-vein:main-street', 'Trunk Street', 5, ['visor_blade', 'visor_blade', 'visor_gunner'], ['lookout']), quest: true },
   sent('dragon-vein:pipe-top', 'The gas main', 5, ['neon_hawk'], 6),
-  den('dragon-vein:ledge', 'The ledge', 5, ['painted_knife', 'painted_knife', 'lantern_smoker'], undefined, 6),
-  den('dragon-vein:condensers', 'The condensers', 6, ['hopper', 'hopper', 'hopper', 'lantern_smoker']),
+  // (on the way home with Ma nobody is in the way)
+  { ...den('dragon-vein:ledge', 'The ledge', 5, ['painted_knife', 'painted_knife', 'lantern_smoker'], undefined, 6), after: 'everyone-looks-up' },
+  { ...den('dragon-vein:condensers', 'The condensers', 6, ['hopper', 'hopper', 'hopper', 'lantern_smoker']), after: 'everyone-looks-up' },
 ];
 
 /** perches: this far over the ground, and this far to the side (m) */

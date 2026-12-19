@@ -44,6 +44,12 @@ export function gait(speed: number, sprint: boolean, slope = 0) {
 
 const _v = new Vector3(), _w = new Vector3(), _q = new Quaternion(), _aim = new Vector3(), _blade = new Vector3(), _edge = new Vector3(), _hp = new Vector3();
 
+/** seconds to sit down, to stand up, to drop into a cower or to come out of one */
+const SEAT_TIME = 0.45;
+/** how far the heels come up when it is down on them */
+const HEEL = 0.8;
+const ease = (w: number) => w * w * (3 - 2 * w);
+const _knee = { L: new Vector3(), R: new Vector3() };
 export class Animator {
   readonly S: Solver;
   readonly pose = new Pose();
@@ -62,6 +68,7 @@ export class Animator {
   private pvx = 0; private pvz = 0; private ax = 0; private az = 0; private pFacing = 0; private yawRate = 0;
   /** what this body was made holding: how it is carried when the state does not say (state.ts, `carry`) */
   carry: HeroState['carry'] | null = null;
+  private wSit = 0; private wCower = 0; private seat = 0.46;
   private wAir = 0; private wDown = 0; private wCarry = 0; private wGlide = 0; private wDive = 0; private wZip = 0; private wDodge = 0; private wStun = 0; private wClimb = 0; private wLadder = 0; private wArmed = 0;
   private stunT = 0; private downT = 9; private downUp = Infinity; private airT = 0; private wasGrounded = true; private lastVy = 0;
   private land = 0; private landV = 0; private drop = 0; private wasMoving = false;
@@ -98,6 +105,9 @@ export class Animator {
     const gnd = (x: number, z: number) => (ground ? ground(x, z, st.pos.y) : st.pos.y);
     const vx = st.vel.x, vz = st.vel.z, speed = Math.hypot(vx, vz);
     const vf = vx * sinF + vz * cosF, vs = vx * cosF - vz * sinF;
+    const seated = st.mode === 'sit' || st.mode === 'cower';
+    // (made already seated: it does not sit down in front of whoever comes round the corner)
+    if (this.first) { if (st.mode === 'sit') this.wSit = 1; if (st.mode === 'cower') this.wCower = 1; }
     if (this.first) { this.pvx = vx; this.pvz = vz; this.pFacing = st.facing; this.plantBoth(st, gnd); this.first = false; this.lx = st.pos.x; this.ly = st.pos.y; this.lz = st.pos.z; }
     // moved somewhere else at once (a respawn, a door): the feet come along, mid-stride
     const jx = st.pos.x - this.lx, jy = st.pos.y - this.ly, jz = st.pos.z - this.lz;
@@ -113,7 +123,9 @@ export class Animator {
     const af = this.ax * sinF + this.az * cosF, as = this.ax * cosF - this.az * sinF;
 
     // ---- which pose owns the body
-    const m = st.mode, onGround = st.grounded && (m === 'move' || m === 'stun' || m === 'dodge' || m === 'down');
+    const m = st.mode, onGround = seated || (st.grounded && (m === 'move' || m === 'stun' || m === 'dodge' || m === 'down'));
+    this.wSit = clamp(this.wSit + (m === 'sit' ? dt : -dt) / SEAT_TIME, 0, 1); this.wCower = clamp(this.wCower + (m === 'cower' ? dt : -dt) / SEAT_TIME, 0, 1);
+    if (m === 'sit') this.seat = st.seat ?? 0.46;
     const air = !st.grounded && (m === 'move' || m === 'vault' || m === 'stun');
     this.wAir = damp(this.wAir, air ? 1 : 0, air ? 14 : 22, dt);
     this.wGlide = damp(this.wGlide, m === 'glide' ? 1 : 0, 9, dt);
@@ -147,8 +159,9 @@ export class Animator {
     const g = gait(speed, !!st.sprinting, this.slope);
     this.runBlend = damp(this.runBlend, g.run, 8, dt);
     const run = this.runBlend, sprint = st.sprinting ? ss(7, 9.4, speed) : 0;
-    const moving = speed > 0.3;
-    if (onGround) this.stepFeet(dt, st, g, moving, gnd); else { this.feet.L.planted = this.feet.R.planted = false; this.feet.L.slid = this.feet.R.slid = 0; }
+    const moving = speed > 0.3 && !seated;
+    // (seated, the feet are put where a sitter's are, further down; cowering, they stay where they stand)
+    if (seated) { /* held */ } else if (onGround) this.stepFeet(dt, st, g, moving, gnd); else { this.feet.L.planted = this.feet.R.planted = false; this.feet.L.slid = this.feet.R.slid = 0; }
     const amp = ss(0.25, 1.4, speed), th = this.phase * TAU;
 
     // idle: weight settles on one leg, then the other
@@ -188,6 +201,8 @@ export class Animator {
     if (this.wDodge > 0.002) { this.poseDodge(this.tmp, vf, vs, speed); p.lerp(this.tmp, this.wDodge); }
     if (this.wStun > 0.002 && st.grounded) { this.poseStun(this.tmp, p); p.lerp(this.tmp, this.wStun); }
     if (this.wDown > 0.002) { const w = this.poseDown(this.tmp, p, this.downT, this.downUp) * this.wDown; p.lerp(this.tmp, w); }
+    if (this.wSit > 0.002) { this.poseSit(this.tmp, p, st, sinF, cosF, dt); p.lerp(this.tmp, ease(this.wSit)); }
+    if (this.wCower > 0.002) { this.poseCower(this.tmp, p); p.lerp(this.tmp, ease(this.wCower)); }
     if (this.wGlide > 0.002) { this.poseGlide(this.tmp, vf, vs, st); p.lerp(this.tmp, this.wGlide); }
     if (this.wDive > 0.002) { this.poseDive(this.tmp, vs); p.lerp(this.tmp, this.wDive); }
     this.aim(st, sinF, cosF);
@@ -255,15 +270,23 @@ export class Animator {
       p.handR.lerp(this.tmp.handR, this.wArmed);
     }
     this.swordInHand = !!st.armed;
-    const ctx: ActionCtx = { aim: _aim, armed: !!st.armed, left: carry === 'kettle' || carry === 'paddle' };
+    const ctx: ActionCtx = { aim: _aim, armed: !!st.armed, left: carry === 'kettle' || carry === 'paddle' || carry === 'lantern' };
     if (act) this.swordInHand = applyAction(act.name, act.t, p, S, ctx);
     // what somebody has in hand for their work stays there through whatever else they do: the other hand does the talking
-    if ((carry === 'kettle' || carry === 'paddle') && this.wCarry > 0.01) {
+    if ((carry === 'kettle' || carry === 'paddle' || carry === 'lantern') && this.wCarry > 0.01) {
       S.trunk(p);
       if (carry === 'kettle') {
         // by its handle, at the side and a little out from the leg; it swings as she walks
         S.grip(this.tmp.copy(p), 'R', S.fromChest(-0.29, -0.41, 0.07 + 0.05 * aA * ph, _hp), S.dirFromChest(_blade.set(0.12, -0.06 + 0.12 * aA * ph, 1).normalize()), S.dirFromChest(_edge.set(0.06, -1, 0.05).normalize()));
         this.tmp.handR.pole.copy(S.dirFromChest(_v.set(-0.5, -0.2, -0.8)));
+      } else if (carry === 'lantern') {
+        // a lantern on its stick, upright before the right shoulder and out from it, so that it hangs clear of his face. A blow
+        // of his, whichever it is, lifts it high through the wind-up and swings it down and forward as the blow lands.
+        const bt = act && act.name !== 'stagger' ? act.t : -1;
+        const up = bt < 0 ? 0 : ss(0, 0.8, bt) * (1 - ss(1, 1.1, bt)), swing = bt < 0 ? 0 : ss(1, 1.1, bt) * (1 - ss(1.5, 2, bt));
+        S.grip(this.tmp.copy(p), 'R', S.fromChest(-0.33 + 0.03 * up + 0.14 * swing, -0.3 + 0.36 * up - 0.04 * swing + 0.012 * aA * ph, 0.2 + 0.04 * up + 0.26 * swing, _hp),
+          S.dirFromChest(_blade.set(-0.2 - 0.06 * up + 0.3 * swing, 0.97 - 0.45 * swing, 0.14 - 0.1 * up + 0.85 * swing).normalize()), S.dirFromChest(_edge.set(0.1, -0.16 - 0.8 * swing, 1 - 0.5 * swing).normalize()));
+        this.tmp.handR.pole.copy(S.dirFromChest(_v.set(-0.6, -0.6, -0.4)));
       } else {
         // upright before the right shoulder, its face to whoever is in front
         S.grip(this.tmp.copy(p), 'R', S.fromChest(-0.23, -0.2 + 0.015 * aA * ph, 0.2, _hp), S.dirFromChest(_blade.set(-0.08, 0.97, 0.16).normalize()), S.dirFromChest(_edge.set(0, -0.16, 1).normalize()));
@@ -295,7 +318,7 @@ export class Animator {
 
     // ---- head and eyes: look where it is going, or at what it is told to
     this.look(dt, st, sinF, cosF, vf, vs, moving);
-    const lookW = 1 - Math.max(this.wDive, this.wDown, this.wStun * 0.8, this.wClimb * 0.6, this.wLadder * 0.6);
+    const lookW = 1 - Math.max(this.wDive, this.wDown, this.wStun * 0.8, this.wClimb * 0.6, this.wLadder * 0.6, this.wCower);
     p.neck.y += this.lookYaw * 0.33 * lookW; p.head.y += this.lookYaw * 0.5 * lookW; p.chest.y += this.lookYaw * 0.08 * lookW;
     p.neck.x += this.lookPitch * 0.35 * lookW; p.head.x += this.lookPitch * 0.5 * lookW;
     S.solve(p);
@@ -519,6 +542,78 @@ export class Animator {
     return Math.max(lie, ss(0, 0.1, t) * (1 - ss(up + 0.3, up + 0.55, t)));
   }
 
+  /**
+   * Seated: the pelvis rolled back on the seat, the back a little slack, knees over the feet, a hand on each thigh.
+   * The two sides are not a pair: one foot is drawn back, one hand lies nearer the knee. What moves repeats every 2 s.
+   */
+  private poseSit(p: Pose, ground: Pose, st: HeroState, sinF: number, cosF: number, dt: number) {
+    const S = this.S, s = this.s, r = this.rig, id = r.id, k = this.stoop;
+    const breath = Math.sin(this.t * Math.PI), sway = Math.sin(this.t * Math.PI + 1.3);
+    p.copy(ground);
+    p.hipsRot.set(-0.14 + 0.05 * k, 0.012 * sway, 0.012 * sway);
+    p.spine.set(0.1 + 0.14 * k + 0.008 * breath, 0, -0.01 * sway); p.chest.set(0.1 + 0.26 * k - 0.016 * breath, 0, -0.008 * sway);
+    p.neck.set(-0.02 - 0.1 * k, 0, 0); p.head.set(-0.03 - 0.2 * k, 0, -0.004 * sway);
+    p.shrugL = p.shrugR = 0.014 * breath - 0.035 * k;
+    // the hip joints a thigh's half thickness over the seat, the pelvis over `pos`
+    p.hips.set(0, 0, 0); S.trunk(p);
+    p.hips.set(-S.wp[id.hips].x, this.seat + 0.088 * s - S.wp[id.thighL].y, -0.5 * (S.wp[id.thighL].z + S.wp[id.thighR].z) - 0.02 * s);
+    S.trunk(p);
+    const ankleY = r.restPos[id.footL].y;
+    for (const sd of SIDES) {
+      const sx = sd === 'L' ? 1 : -1, f = this.feet[sd], ft = p.foot(sd), h = S.wp[id['thigh' + sd]], rv = this.restVec[sd];
+      // the shin leans: this foot out ahead of its knee, that one drawn back under it
+      const lean = sd === 'L' ? 0.1 : -0.16, yaw = sx * 0.16;
+      const kx = h.x + sx * 0.035 * s, ky = ankleY + S.shin * Math.cos(lean), dy = clamp(h.y - ky, -0.8 * S.thigh, 0.97 * S.thigh), kz = h.z + Math.sqrt(S.thigh * S.thigh - dy * dy);
+      _knee[sd].set(kx, h.y - dy, kz);
+      // (a seat too high for these legs: the feet hang)
+      ft.pos.set(kx + sx * 0.012 * s, h.y - dy - S.shin * Math.cos(lean), kz + S.shin * Math.sin(lean));
+      ft.pole.set(sx * 0.1, 0.5, 1); ft.pitch = 0; ft.yaw = yaw; ft.roll = 0; ft.spread = 1;
+      // the feet it stands up on are these
+      const cy = Math.cos(yaw), sy = Math.sin(yaw), bx = ft.pos.x + rv.x * cy + rv.z * sy, bz = ft.pos.z - rv.x * sy + rv.z * cy;
+      const wx = st.pos.x + cosF * bx + sinF * bz, wz = st.pos.z - sinF * bx + cosF * bz, w = st.mode === 'sit' ? 1 - Math.exp(-8 * dt) : 0;
+      f.x += (wx - f.x) * w; f.z += (wz - f.z) * w; f.fx = f.x; f.fz = f.z;
+      if (st.mode === 'sit') { f.y = st.pos.y + ft.pos.y + rv.y; f.fy = f.y; f.yaw = st.facing + yaw - sx * 0.13; f.planted = true; f.u = 1; f.pitch = 0; f.slope = 0; f.slid = 0; }
+      // a hand on the thigh, palm down, fingers toward the knee
+      const hd = p.hand(sd), at = sd === 'L' ? 0.52 : 0.4;
+      _edge.subVectors(_knee[sd], h).normalize();
+      _hp.copy(h).addScaledVector(_edge, at * S.thigh); _hp.y += 0.098 * s; _hp.x += sx * 0.012 * s;
+      S.grip(p, sd, _hp, _blade.set(-sx, 0.12, 0).normalize(), _edge.clone().setY(_edge.y - 0.12).normalize(), 0.9);
+      hd.pole.set(sx * 0.75, -0.25, -1); hd.curl = sd === 'L' ? 0.16 : 0.24; hd.thumb = 0.3; hd.spread = 0.1;
+    }
+  }
+  /** Down on the heels and as small as it can be made: back rounded, head between the knees, both arms over the head. It shakes. */
+  private poseCower(p: Pose, ground: Pose) {
+    const S = this.S, s = this.s, r = this.rig, id = r.id, t = this.t, T = Math.PI;
+    // (every rate here is a whole number of turns in 2 s)
+    const breath = Math.sin(t * T * 2), fit = 0.6 + 0.4 * Math.sin(t * T + 0.7), sh1 = Math.sin(t * T * 13) * fit, sh2 = Math.sin(t * T * 17 + 1) * fit, sh3 = Math.sin(t * T * 11 + 2) * fit;
+    p.copy(ground);
+    p.hipsRot.set(0.5, 0, 0.012 * sh1);
+    p.spine.set(0.52 + 0.02 * breath, 0.01 * sh2, 0); p.chest.set(0.5 - 0.03 * breath, 0, 0.012 * sh3);
+    p.neck.set(0.3, 0.012 * sh1, 0); p.head.set(0.28, 0.016 * sh2, 0);
+    p.shrugL = p.shrugR = 0.2 + 0.02 * breath;
+    // heels up, the weight on the balls of the feet where they stand; the seat down on the heels
+    let ax = 0, ay = 0, az = 0;
+    for (const sd of SIDES) {
+      const ft = p.foot(sd), rv = this.restVec[sd], sx = sd === 'L' ? 1 : -1;
+      const cy = Math.cos(ft.yaw), sy = Math.sin(ft.yaw), c0 = Math.cos(ft.pitch), s0 = Math.sin(ft.pitch), c1 = Math.cos(HEEL), s1 = Math.sin(HEEL);
+      const y0 = rv.y * c0 - rv.z * s0, z0 = rv.y * s0 + rv.z * c0, y1 = rv.y * c1 - rv.z * s1, z1 = rv.y * s1 + rv.z * c1;
+      ft.pos.x += (z0 - z1) * sy; ft.pos.y += y0 - y1; ft.pos.z += (z0 - z1) * cy;
+      ft.pitch = HEEL; ft.spread = 1; ft.pole.set(sx * 0.45, 0.2, 1);
+      ax += ft.pos.x * 0.5; ay += ft.pos.y * 0.5; az += ft.pos.z * 0.5;
+    }
+    p.hips.set(0, 0, 0); S.trunk(p);
+    const hx = 0.5 * (S.wp[id.thighL].x + S.wp[id.thighR].x), hy = S.wp[id.thighL].y, hz = 0.5 * (S.wp[id.thighL].z + S.wp[id.thighR].z);
+    p.hips.set(ax - hx + 0.0025 * s * sh2, ay + 0.125 * s - hy + 0.002 * s * sh1, az - 0.045 * s - hz + 0.002 * s * sh3);
+    S.trunk(p);
+    // the arms: wrists by the crown, hands over it, elbows forward by the knees
+    const hq = S.wq[id.head], hp = S.wp[id.head], hk = r.m.hk;
+    for (const sd of SIDES) {
+      const sx = sd === 'L' ? 1 : -1, hd = p.hand(sd);
+      hd.pos.set(sx * 0.082 * hk, (sd === 'L' ? 0.135 : 0.115) * hk, (sd === 'L' ? -0.035 : -0.005) * hk).applyQuaternion(hq).add(hp);
+      hd.pole.set(sx * 0.75, -0.2, 0.62).applyQuaternion(hq); hd.rotW = 0;
+      hd.curl = 0.5; hd.thumb = 0.5; hd.spread = 0.25;
+    }
+  }
   private poseGlide(p: Pose, vf: number, vs: number, st: HeroState) {
     const S = this.S, t = this.t, sway = Math.sin(t * 1.3) * 0.05, roll = clamp(-this.yawRate * 0.12 - vs * 0.02, -0.35, 0.35);
     p.hips.set(0, 0, -0.03);

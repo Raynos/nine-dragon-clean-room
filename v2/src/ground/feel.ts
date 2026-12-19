@@ -15,12 +15,21 @@ export function feel(phys: Physics, box: { min: Vec; max: Vec }, starts: readonl
   // room to stand: from a step's height up, so the next stair is not a wall
   const room = (x: number, y: number, z: number): boolean => !phys.world.intersectionWithShape({ x, y: y + M.stepHeight + 0.62, z }, NO_TURN, body, undefined, solid);
   // floor all round the feet: the very edge of a deck is no place to send anybody
-  const footing = (x: number, y: number, z: number): boolean => [[0.22, 0], [-0.22, 0], [0, 0.22], [0, -0.22]].every(([a, b]) => !!phys.cast(x + a, y + M.stepHeight + 0.1, z + b, 0, -1, 0, 2 * M.stepHeight + 0.2));
+  const footing = (x: number, y: number, z: number): boolean => [[0.22, 0], [-0.22, 0], [0, 0.22], [0, -0.22]].every(([a, b]) => !!(phys.cast(x + a, y + M.stepHeight + 0.1, z + b, 0, -1, 0, 2 * M.stepHeight + 0.2) ?? phys.below(x + a, y + M.stepHeight + 0.1, z + b, 2 * M.stepHeight + 0.2)));
+  // columns that stand on the side of an upright box, where a ray can fall between it and the next (Physics.below). Only they look twice
+  const onSide = new Uint8Array(nx * nz), line = (v: number, from: number): number => { const i = Math.round((v - from) / PITCH); return Math.abs(from + i * PITCH - v) < 0.002 ? i : -1; };
+  phys.world.forEachCollider((c) => {
+    const q = c.rotation(); if (!(c.shape instanceof RAPIER.Cuboid) || Math.abs(q.w) < 1 - 1e-9) return;
+    const p = c.translation(), e = c.shape.halfExtents, i0 = Math.max(0, Math.ceil((p.x - e.x - min.x) / PITCH - 0.01)), i1 = Math.min(nx - 1, Math.floor((p.x + e.x - min.x) / PITCH + 0.01));
+    const k0 = Math.max(0, Math.ceil((p.z - e.z - min.z) / PITCH - 0.01)), k1 = Math.min(nz - 1, Math.floor((p.z + e.z - min.z) / PITCH + 0.01));
+    for (const i of [line(p.x - e.x, min.x), line(p.x + e.x, min.x)]) if (i >= 0 && i < nx) for (let k = k0; k <= k1; k++) onSide[k * nx + i] = 1;
+    for (const k of [line(p.z - e.z, min.z), line(p.z + e.z, min.z)]) if (k >= 0 && k < nz) for (let i = i0; i <= i1; i++) onSide[k * nx + i] = 1;
+  });
   const first = new Uint32Array(nx * nz + 1), ys: number[] = [], col: number[] = [];
   for (let c = 0; c < nx * nz; c++) {
     const x = min.x + (c % nx) * PITCH, z = min.z + Math.floor(c / nx) * PITCH;
     for (let y = max.y; y > min.y;) {
-      const h = phys.cast(x, y, z, 0, -1, 0, y - min.y);
+      const h = onSide[c] ? phys.below(x, y, z, y - min.y) : phys.cast(x, y, z, 0, -1, 0, y - min.y);
       if (!h) break;
       if (h.t > 1e-4) { y -= h.t; if (h.ny >= flat && room(x, y, z) && footing(x, y, z)) { ys.push(y); col.push(c); } }
       y -= 0.2; // on down through what was hit

@@ -21,8 +21,16 @@ export interface Vec3Like { x: number; y: number; z: number }
  * - climb:  hand over hand up a wall straight ahead; holds are every 0.45 m of `pos.y`.
  * - ladder: on rungs every 0.3 m of `pos.y`, straight ahead.
  * - down:   knocked off the feet, onto the back, away from where it faces. `down` says since when, and when it gets up.
+ * - sit:    seated. `pos` is the floor under the hips and `facing` the way the sitter looks; `seat` is how high the seat
+ *           is. Feet flat on the floor in front, hands on the thighs. `lookAt`, `face`, `talk` and one-shot actions work
+ *           as they do standing. It takes 0.45 s to sit down or stand up. Standing, a body's feet are 0.36 m (at 1.75 m
+ *           tall) in front of where it will sit: to sit down from a walk, stop there with the back to the seat and move
+ *           `pos` to the seat over those 0.45 s, and the other way to stand up; the feet stay where they are.
+ * - cower:  down on the heels, back rounded, head between the knees, arms over the head, shaking. `lookAt` is ignored.
+ *           0.45 s down and up, where it stands.
+ *           Seated or cowering, everything that moves by itself (breath, sway, the shake) repeats every 2 s.
  */
-export type HeroMode = 'move' | 'dodge' | 'zip' | 'vault' | 'glide' | 'dive' | 'stun' | 'climb' | 'ladder' | 'down';
+export type HeroMode = 'move' | 'dodge' | 'zip' | 'vault' | 'glide' | 'dive' | 'stun' | 'climb' | 'ladder' | 'down' | 'sit' | 'cower';
 
 /**
  * A one-shot move played over the body's mode. `t` is seconds since it began; the controller owns the
@@ -50,8 +58,10 @@ export type HeroActionName = 'slash1' | 'slash2' | 'slash3' | 'hookFire' | 'hook
    * sweep: a long knife drawn back flat past the right shoulder, then across at the height of a chest. thrust: the knife
    * back at the hip, its point at you, then the whole body behind it. plunge: the knife in both hands over the head, then
    * down into a deep crouch (he is coming down from above).
+   * cast: something on a rope, drawn far back behind the right shoulder, then thrown along `hookTarget`; the arm stays out
+   * while the rope is. cleave: a blade on a pole in both hands, up over the head, then straight down in front.
    */
-  | 'chop' | 'aim' | 'club' | 'shove' | 'stagger' | 'whistle' | 'haymaker' | 'backhand' | 'slam' | 'sweep' | 'thrust' | 'plunge';
+  | 'chop' | 'aim' | 'club' | 'shove' | 'stagger' | 'whistle' | 'haymaker' | 'backhand' | 'slam' | 'sweep' | 'thrust' | 'plunge' | 'cast' | 'cleave';
 
 export interface HeroState {
   /** The feet, in the world. */
@@ -62,6 +72,8 @@ export interface HeroState {
   vel: Vec3Like;
   grounded: boolean;
   mode: HeroMode;
+  /** With mode 'sit': the seat's height over `pos`, metres. Omit for a chair or a bench: 0.46. */
+  seat?: number;
   /** True while sprinting; only changes the style of the run. */
   sprinting?: boolean;
   /** Where the eyes want to go, in the world (a point). Omit to look where the body is going. */
@@ -74,11 +86,12 @@ export interface HeroState {
   /**
    * What the right hand has in it for good, and so how it is carried: 'chopper' low at the side, up and ready when `armed`;
    * 'long' a long gun across the body in both hands, lower and forward when `armed`; 'kettle' hanging at the side and
-   * 'paddle' upright before the shoulder, which stay so through whatever else the body does; 'fists' nothing, and both
+   * 'paddle' upright before the shoulder, which stay so through whatever else the body does; 'lantern' a lantern on a stick,
+   * upright before the shoulder too, lifted high through a blow's wind-up and swung down with the blow, whatever the blow is; 'fists' nothing, and both
    * fists up before the chest when `armed`. Omit for what the body was made holding (its outfit's `held`), or for the
    * Courier's sword.
    */
-  carry?: 'chopper' | 'long' | 'kettle' | 'paddle' | 'fists' | 'blade';
+  carry?: 'chopper' | 'long' | 'kettle' | 'paddle' | 'fists' | 'blade' | 'lantern';
   /** With mode 'down': seconds since it fell; `up`, the second at which it starts to get up again (omit: it stays down). */
   down?: { t: number; up?: number } | null;
   /** Wind at the body, world metres a second. */
