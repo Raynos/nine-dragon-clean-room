@@ -44,4 +44,7 @@ describe('the Sunny City as it is built', () => {
     for (const a of over) { const top = a.land && nav.nearest(a.land, 1.5); expect(top && nav.path(top, nav.nearest(city.pointOf('dragon-gate-square:tea-stall')!, 2)!), a.id).toBeTruthy(); }
   });
   it('has a stage for each cutscene on the way', () => { for (const q of built) for (const s of q.steps) if (s.goal.do === 'scene' && s.goal.at) expect(city.stage(s.goal.id), s.goal.id).not.toBeNull(); });
+  it('draws no front of homes that is not there: what a District puts up toward a neighbour goes when the neighbour is built', () => {
+    for (const [id, b] of city.builds) { const has = new Set(b.parts.map((p) => p.home)); b.walls.forEach((w, n) => expect(has.has(n), `${id}: homes along ${w.face.along} at ${w.face.at}`).toBe(true)); }
+  });
 });

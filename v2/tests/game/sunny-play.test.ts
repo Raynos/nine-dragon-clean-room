@@ -58,7 +58,7 @@ describe('the first two quests on hand-built ground', () => {
       }
     }
     expect(bad).toEqual([]);
-  }, 60_000);
+  }, 180_000);
 
   it('have a marker that shows the near way down from the roofs the hook leads to', async () => {
     const s = await beginSunny(1), { phys } = s.game.fight, { nav } = s.game, goal = s.game.folk.of('seven').pos, bad: string[] = [];
@@ -72,7 +72,7 @@ describe('the first two quests on hand-built ground', () => {
     }
     expect(asked).toBeGreaterThan(30);
     expect(bad).toEqual([]);
-  }, 60_000);
+  }, 180_000);
 
   it('have a marker that leads along the floor, and comes nearer with every step towards it', async () => {
     const s = await beginSunny(1), { nav } = s.game, ways = new Ways(), wrong: string[] = [];

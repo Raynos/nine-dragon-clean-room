@@ -103,6 +103,9 @@ export const FRAME = {
   /** up there a short boom does: a long one reaches over the top of the wall and is snatched back */
   overBoom: 0.5,
   cramped: 2.6,
+  /** the same with nobody to fight */
+  walkOver: [0.35, 0.7],
+  walkTilt: [-0.08, -0.2, -0.32],
   /** once up it stays this long (s), and until there is this much boom again (m): it must not bob */
   overStay: 1.6,
   roomy: 3.8,

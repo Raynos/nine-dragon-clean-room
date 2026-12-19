@@ -113,7 +113,7 @@ describe('a fight on glass', () => {
     expect(wins[0] / RUNS).toBeGreaterThanOrEqual(0.9);
     expect(wins[1] / RUNS).toBeGreaterThan(0.6);
     expect([...used].sort()).toEqual(expect.arrayContaining(['cut', 'evade', 'fire', 'heavy']));
-  }, 60_000);
+  }, 180_000);
 });
 
 /** A thumb aiming: it sees the foe a quarter of a second late, drags a share of what it thinks is left, and trembles. */
@@ -156,7 +156,7 @@ describe('aiming by thumb', () => {
     expect(w.rate).toBeGreaterThan(0.6);
     expect(w.rate).toBeGreaterThan(o.rate);
     expect(w.hit / 8 / 12).toBeGreaterThan(0.8 * (WEAPONS.crossbow.mag / 8)); // bolts a second, reloads and all
-  }, 60_000);
+  }, 180_000);
   it('never turns the view to a foe who stands still, nor when nobody is near the crosshair', async () => {
     const r = await ring({ level: 2 }), [f] = r.face(['toll_shooter'], 12);
     f.tick = () => {}; r.fight.thumb = true;

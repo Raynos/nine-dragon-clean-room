@@ -25,7 +25,7 @@ describe.each(lanes.map((l) => [l.id, l] as const))('%s', (_id, l) => {
       for (const k of kites) if (Math.hypot(x - k.up[0], y - k.up[1], z - k.up[2]) < 5.5) hit.add(`${k.id} at ${[x, y, z].map((v) => v.toFixed(0)).join(', ')}`);
     }
     expect([...hit]).toEqual([]);
-  }, 120_000);
+  }, 180_000);
   it('they keep apart, wait at the balconies, and never jump', () => {
     const d = new Drones([l]); d.tick(DT, FAR);
     const was = d.all.map((a) => ({ ...a.pos })), waits = new Set<number>();

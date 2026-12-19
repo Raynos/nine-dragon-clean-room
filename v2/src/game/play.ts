@@ -14,6 +14,8 @@ import { LINES, type LineId } from '../audio/voices/lines';
 import { fetchPlan, heldPlan } from '../city/held';
 import { AimHelp } from '../combat/aim';
 import { Framing } from '../combat/framing';
+import { TalkCam } from './talk-cam';
+import { tallOf } from '../town/game';
 import { ArenaHud } from '../combat/hud';
 import { Kit } from '../combat/kit';
 import { fightLens } from '../combat/lens';
@@ -103,6 +105,7 @@ export class Play {
   readonly hints: Hints;
   readonly hud: GameHud;
   private readonly framing: Framing;
+  private readonly talk: TalkCam;
   private readonly ahead: Ahead | null;
   private readonly aim: AimHelp;
   private readonly kit: Kit;
@@ -123,7 +126,7 @@ export class Play {
     this.ahead = 'plan' in s.begin.cols ? new Ahead(s.begin.cols) : null;
     this.game = new Game({ place: s.place, hero, rides: s.rides, cols: s.begin.cols, save: s.begin.save });
     const { fight } = this.game;
-    this.framing = new Framing(cam, fight); this.aim = new AimHelp(cam, fight); this.kit = new Kit(fight);
+    this.framing = new Framing(cam, fight); this.talk = new TalkCam(cam, s.place.phys); this.aim = new AimHelp(cam, fight); this.kit = new Kit(fight);
     this.fightView = new FightView(scene, camera, fight, { wet: [] }, { tier: s.phone ? 'phone' : 'desktop', shared: s.town?.view.shared });
     honestKeys(s.view.renderer);
     this.warmUp = new WarmUp(scene, () => this.fightView.stock());
@@ -232,19 +235,17 @@ export class Play {
     this.scenes.player.paused = this.paused;
     this.ahead?.run(feet.x, feet.z, 1.5);
     if (!this.paused) this.aim.update(dt);
-    this.framing.update(dt, feet, aspect);
-    const id = game.box?.who ?? game.shop?.who, who = id && game.folk.of(id).pos, up = this.lift.seen;
+    const id = game.box?.who ?? game.shop?.who;
+    this.framing.busy = !!id || game.framed; this.framing.update(dt, feet, aspect);
+    const who = id && game.folk.of(id).pos, up = this.lift.seen;
     if (up) {
       // (everyone looks up: past whoever speaks, at what they speak of; a little to the side, or the hero stands before it)
       const x = up.x - feet.x, z = up.z - feet.z;
       cam.yaw += angDiff(cam.yaw, Math.atan2(-x, -z) + (aspect < 1 ? 0.08 : 0.25)) * (1 - Math.exp(-5 * dt));
       const { hero } = this.s; hero.facing += angDiff(hero.facing, Math.atan2(x, z)) * (1 - Math.exp(-5 * dt));
       cam.pitch = damp(cam.pitch, clamp(0.75 * Math.atan2(up.y - 2 - feet.y - 1.6, Math.hypot(x, z)), -0.2, 0.6), 5, dt);
-    } else if (who) {
-      const yaw = Math.atan2(-(who.x - feet.x), -(who.z - feet.z)) + 0.5;
-      cam.yaw += angDiff(cam.yaw, yaw) * (1 - Math.exp(-4 * dt));
-      cam.pitch = damp(cam.pitch, -0.1, 4, dt);
     }
+    this.talk.update(dt, id, up ? null : who || null, feet, aspect, id ? tallOf(id) : undefined);
   }
   /** after it: down the sights. Gives the arm to put back when the picture is drawn */
   lens(feet: Vec, aspect: number): number {

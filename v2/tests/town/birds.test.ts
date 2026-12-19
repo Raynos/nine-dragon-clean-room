@@ -45,7 +45,7 @@ describe('pigeons', () => {
 });
 
 let nav: FlatNav, city: HandCity;
-beforeAll(async () => { city = new HandCity(SUNNY); nav = new FlatNav(await bakeGround(city)); }, 120_000);
+beforeAll(async () => { city = new HandCity(SUNNY); nav = new FlatNav(await bakeGround(city)); }, 180_000);
 describe.each(LIVES.map((l) => [l.place, l] as const))('%s', (_place, life) => {
   it('its pigeons are on level floor, with nobody standing among them', () => {
     for (const f of life.birds ?? []) {

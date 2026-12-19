@@ -425,7 +425,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: { col: [num
     // and the painted hairs under them show through at the head and the tail: a brow, not a stroke. They move with the
     // brow's own shapes.
     if (opts.hair) {
-      const hc = opts.hair.col, heavy = 0.75 + 0.3 * F.brow + 0.3 * (1 - p.sex) - 0.25 * old, bc = [Math.min(0.24, hc[0] * 0.9) + tone[0] * 0.05, Math.min(0.23, hc[1] * 0.9) + tone[1] * 0.04, Math.min(0.23, hc[2] * 0.9) + tone[2] * 0.04], full = (0.9 - 0.35 * old) * (0.7 + 0.3 * Math.min(1, heavy));
+      const hc = opts.hair.col, heavy = 0.75 + 0.3 * F.brow + 0.3 * (1 - p.sex) - 0.25 * old, bc = [Math.min(0.24, hc[0] * 0.9) + tone[0] * 0.14, Math.min(0.23, hc[1] * 0.9) + tone[1] * 0.11, Math.min(0.23, hc[2] * 0.9) + tone[2] * 0.1], full = (0.52 - 0.2 * old) * (0.7 + 0.3 * Math.min(1, heavy));
       const browY = (t: number) => yBrow + 0.0042 * Math.sin(Math.PI * Math.pow(t, 0.75)) + F.browTilt * 0.003 * (t - 0.4) - 0.003 * t * t;
       const onSkin = (x: number, y: number, lift: number, out: Vector3) => { let z = 0.16; for (let i = 0; i < 40; i++) { const dd = sdf(x, y, z); if (dd < 5e-5) break; z -= dd * 0.9; } grad(x, y, z, nn); return out.set(x, y, z).addScaledVector(nn, lift); };
       sk.one(id.head);

@@ -3,7 +3,7 @@
 import RAPIER from '@dimforge/rapier3d-compat';
 import type { SpringCamera } from '../../src/actors/camera';
 import type { Vec } from '../../src/core/hook';
-import { G_PLATFORM, G_WORLD, groups, type Physics } from '../../src/core/physics';
+import { G_PLATFORM, G_VEIL, G_WORLD, groups, type Physics } from '../../src/core/physics';
 import type { Foe } from '../../src/foes/foe';
 import { M } from '../../src/metrics';
 
@@ -57,3 +57,15 @@ export function heroCover(cam: SpringCamera, aspect: number, feet: Vec): number 
 }
 export const inSolid = (cam: SpringCamera, phys: Physics): boolean =>
   !!phys.world.intersectionWithShape(cam.eye, { x: 0, y: 0, z: 0, w: 1 }, new RAPIER.Ball(M.lensRadius - 0.005), undefined, SOLID);
+/** the share of the hero that is in the picture: hips, chest and head, on the screen, with no wall before them and the lens not in their coat */
+export function heroIn(cam: SpringCamera, phys: Physics, aspect: number, feet: Vec): number {
+  if (!cam.heroShown) return 0;
+  const e = cam.eye, { yaw, pitch } = cam.look, sy = Math.sin(yaw), cy = Math.cos(yaw), sp = Math.sin(pitch), cp = Math.cos(pitch), tv = Math.tan((cam.fov * Math.PI) / 360);
+  let ok = 0;
+  for (const up of [0.8, 1.25, 1.65]) {
+    const x = feet.x - e.x, y = feet.y + up - e.y, z = feet.z - e.z, ahead = -sy * cp * x + sp * y - cy * cp * z, d = Math.hypot(x, y, z);
+    if (ahead < 0.1 || Math.abs(cy * x - sy * z) > ahead * tv * aspect || Math.abs(sy * sp * x + cp * y + cy * sp * z) > ahead * tv) continue;
+    if (!phys.cast(e.x, e.y, e.z, x / d, y / d, z / d, d - M.bodyRadius, G_WORLD | G_PLATFORM | G_VEIL)) ok++;
+  }
+  return ok / 3;
+}

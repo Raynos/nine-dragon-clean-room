@@ -10,6 +10,8 @@ export const G_PLAYER = 0x0002;
 export const G_ENEMY = 0x0004;
 export const G_DEBRIS = 0x0008;
 export const G_PLATFORM = 0x0010;
+/** what is only seen, and would hide the hero from a lens behind it (an awning's cloth, a shutter): nothing meets it, and only a camera asks for it */
+export const G_VEIL = 0x0020;
 export const groups = (member: number, filter: number) => ((member << 16) | filter) >>> 0;
 
 export interface Quat { x: number; y: number; z: number; w: number }
@@ -17,7 +19,7 @@ export interface Quat { x: number; y: number; z: number; w: number }
 export interface BoxCol { x: number; y: number; z: number; hx: number; hy: number; hz: number; rot?: Quat }
 /** solid triangles, wound counter-clockwise seen from outside */
 export interface TriCol { verts: ArrayLike<number>; idx: ArrayLike<number> }
-export interface CellGeo { boxes: readonly BoxCol[]; tris?: TriCol }
+export interface CellGeo { boxes: readonly BoxCol[]; tris?: TriCol; veils?: readonly BoxCol[] }
 
 /** a turn of `a` radians about one axis */
 export const turn = (axis: 'x' | 'y' | 'z', a: number): Quat => ({ x: 0, y: 0, z: 0, w: Math.cos(a / 2), [axis]: Math.sin(a / 2) });
@@ -92,10 +94,13 @@ export class Physics {
 
   addCell(id: CellId, geo: CellGeo) {
     if (this.cells.has(id)) return;
-    this.cells.set(id, this.addStatic(geo.boxes, geo.tris));
+    const body = this.addStatic(geo.boxes, geo.tris);
+    this.cells.set(id, body);
     // a cell is generated from its id and the seed (never from the hero or the save), so its stamp is the
     // same on every boot of this build and differs the moment a change moves anything solid in it
     if (!this.stamps.has(id)) this.stamps.set(id, this.computeStamp(id)!);
+    // (after the stamp, which is of what is solid)
+    if (geo.veils?.length) this.addBoxes(body, geo.veils, groups(G_VEIL, 0xffff));
   }
   removeCell(id: CellId) {
     const body = this.cells.get(id);

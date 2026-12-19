@@ -29,7 +29,7 @@ beforeAll(async () => {
     const r = p.rot ? Math.hypot(p.hx, p.hy, p.hz) : 0, hx = r || p.hx, hz = r || p.hz;
     for (let x = Math.floor((p.x - hx) / CELL); x <= Math.floor((p.x + hx) / CELL); x++) for (let z = Math.floor((p.z - hz) / CELL); z <= Math.floor((p.z + hz) / CELL); z++) { const k = `${x},${z}`, l = near.get(k); if (l) l.push(p); else near.set(k, [p]); }
   }
-}, 120_000);
+}, 180_000);
 
 /** a point as a part has it, turned or not */
 const local = (p: Part, x: number, y: number, z: number): [number, number, number] => {

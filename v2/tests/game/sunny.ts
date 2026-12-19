@@ -3,6 +3,8 @@
 import { Mover } from '../../src/actors/mover';
 import { SpringCamera } from '../../src/actors/camera';
 import { Framing } from '../../src/combat/framing';
+import { TalkCam } from '../../src/game/talk-cam';
+import { tallOf } from '../../src/town/game';
 import { Physics } from '../../src/core/physics';
 import { Place } from '../../src/core/place';
 import { Rides } from '../../src/core/rides';
@@ -24,11 +26,12 @@ const ground = () => (made ??= (async () => { const city = new HandCity(SUNNY); 
 export class Sunny {
   readonly cam: SpringCamera;
   readonly framing: Framing;
+  readonly talk: TalkCam;
   readonly bot: Stranger;
   private n = 0;
   constructor(readonly city: HandCity, readonly game: Game, readonly hero: Mover, readonly rides: Rides, place: Place, seed: string | number, readonly aspect: number) {
     this.cam = new SpringCamera(place.phys);
-    this.framing = new Framing(this.cam, game.fight);
+    this.framing = new Framing(this.cam, game.fight); this.talk = new TalkCam(this.cam, place.phys);
     this.bot = new Stranger(game, rides, seed).holds(this.cam);
     this.cam.yaw = this.bot.look.yaw = Math.PI / 2;
   }
@@ -41,7 +44,9 @@ export class Sunny {
     if (this.n++ % 2) return false;
     const dt = 2 * M.tick, fighting = game.fight.fighting;
     cam.yaw += game.turned; cam.riding = this.rides.carrying !== null; cam.outlook = this.rides.carrying?.outlook ?? null;
-    this.framing.update(dt, hero.pos, this.aspect);
+    const who = game.box?.who ?? game.shop?.who;
+    this.framing.busy = !!who || game.framed; this.framing.update(dt, hero.pos, this.aspect);
+    this.talk.update(dt, who, who ? game.folk.of(who).pos : null, hero.pos, this.aspect, who ? tallOf(who) : undefined);
     cam.update(dt, hero.pos, this.aspect, fighting ? undefined : { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) });
     return true;
   }

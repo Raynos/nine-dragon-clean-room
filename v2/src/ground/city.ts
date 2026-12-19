@@ -30,7 +30,7 @@ export class HandCity implements CellSource {
   private readonly spots = new Map<string, P3>();
 
   constructor(readonly places: readonly PlaceDef[]) {
-    const geo: PlaceGeo = { solids: [], anchors: [], updrafts: [], labels: [], spawn: vec(places[0].spawn.at) };
+    const geo: PlaceGeo = { solids: [], veils: [], anchors: [], updrafts: [], labels: [], spawn: vec(places[0].spawn.at) };
     for (const p of places) {
       const b = p.build();
       b.openTo(places.map((q) => q.id));
@@ -38,6 +38,7 @@ export class HandCity implements CellSource {
       this.builds.set(p.id, b);
       // (one at a time: a wall of homes is thousands of parts, too many for one call)
       for (const s of g.solids) geo.solids.push(s);
+      geo.veils!.push(...g.veils ?? []);
       geo.anchors.push(...g.anchors); geo.updrafts.push(...g.updrafts);
       for (const [role, at] of Object.entries(p.spots)) { if (this.spots.has(role)) throw new Error(`two places for ${role}`); this.spots.set(role, at); }
     }
