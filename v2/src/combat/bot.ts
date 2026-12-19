@@ -110,7 +110,7 @@ export class Bot {
     }
 
     const dx = t.pos.x - p.x, dz = t.pos.z - p.z, d = Math.hypot(dx, dz) || 1e-3, up = t.pos.y - p.y;
-    const reachable = Math.abs(up) < 1.5;
+    const reachable = Math.abs(up) < 1.5 && !t.perched;
     if (f.fighter.drawn === 'ranged') {
       if (!this.wantsBow(t, d)) { hand.tap('holster'); return; }
       return this.shoot(t, d);
@@ -150,8 +150,8 @@ export class Bot {
     const f = this.fight, p = f.hero.pos;
     if (this.spot?.for === t && f.time - this.spot.t < 2) return this.spot.at;
     let best: Vec | null = null, bd = Infinity;
-    for (let r = 4; r <= 12; r += 2) for (let i = 0; i < 16; i++) {
-      const a = (i / 16) * 2 * Math.PI, q = f.nav.nearest({ x: t.pos.x + Math.sin(a) * r, y: p.y, z: t.pos.z + Math.cos(a) * r }, 1);
+    for (let r = 4; r <= 18; r += 2) for (let i = 0; i < 16; i++) {
+      const a = (i / 16) * 2 * Math.PI, q = f.nav.nearest({ x: t.pos.x + Math.sin(a) * r, y: p.y, z: t.pos.z + Math.cos(a) * r }, r > 12 ? 2 : 1);
       if (!q || !f.clear({ ...q, y: q.y + 1.5 }, t.chest)) continue;
       const d = Math.hypot(q.x - p.x, q.z - p.z);
       if (d < bd) { bd = d; best = q; }

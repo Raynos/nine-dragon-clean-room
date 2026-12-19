@@ -25,10 +25,36 @@ export function pathLength(from: Vec, path: readonly Vec[]): number {
   return l;
 }
 
+/** the nearest first: [how far, whom] */
+export class Heap {
+  private a: [number, number][] = [];
+  get size(): number { return this.a.length; }
+  push(f: number, n: number): void {
+    const h = this.a;
+    let c = h.length;
+    h.push([f, n]);
+    while (c > 0) { const p = (c - 1) >> 1; if (h[p][0] <= h[c][0]) break; [h[p], h[c]] = [h[c], h[p]]; c = p; }
+  }
+  pop(): [number, number] {
+    const h = this.a, top = h[0], last = h.pop()!;
+    if (h.length) {
+      h[0] = last;
+      for (let p = 0; ;) {
+        let c = 2 * p + 1;
+        if (c >= h.length) break;
+        if (c + 1 < h.length && h[c + 1][0] < h[c][0]) c++;
+        if (h[p][0] <= h[c][0]) break;
+        [h[p], h[c]] = [h[c], h[p]]; p = c;
+      }
+    }
+    return top;
+  }
+}
+
 const PITCH = 0.5;
 const STEP = M.stepHeight + 0.02;
 /** the furthest a foe steps down off an edge on its own */
-const MAX_FALL = 5;
+export const MAX_FALL = 5;
 const NO_TURN = { x: 0, y: 0, z: 0, w: 1 };
 const DIRS = [[1, 0], [0, 1], [-1, 0], [0, -1], [1, 1], [-1, 1], [-1, -1], [1, -1]] as const;
 
@@ -164,38 +190,19 @@ export class GridNav implements Nav {
     const s = this.nearestId(a, 2.5), e = this.nearestId(b, 2.5);
     if (s < 0 || e < 0 || !this.gets[this.piece[s]].has(this.piece[e])) return null;
     const run = ++this.run, { g, seen, from, byDrop, pos } = this, goal = pos[e];
-    const heap: [number, number][] = [];
-    const push = (f: number, n: number) => {
-      let c = heap.length;
-      heap.push([f, n]);
-      while (c > 0) { const p = (c - 1) >> 1; if (heap[p][0] <= heap[c][0]) break; [heap[p], heap[c]] = [heap[c], heap[p]]; c = p; }
-    };
-    const pop = (): [number, number] => {
-      const top = heap[0], last = heap.pop()!;
-      if (heap.length) {
-        heap[0] = last;
-        for (let p = 0; ;) {
-          let c = 2 * p + 1;
-          if (c >= heap.length) break;
-          if (c + 1 < heap.length && heap[c + 1][0] < heap[c][0]) c++;
-          if (heap[p][0] <= heap[c][0]) break;
-          [heap[p], heap[c]] = [heap[c], heap[p]]; p = c;
-        }
-      }
-      return top;
-    };
+    const heap = new Heap();
     const left = (n: number) => Math.hypot(pos[n].x - goal.x, pos[n].y - goal.y, pos[n].z - goal.z);
     g[s] = 0; seen[s] = run; from[s] = -1; byDrop[s] = 0;
-    push(left(s), s);
-    while (heap.length) {
-      const [f, n] = pop();
+    heap.push(left(s), s);
+    while (heap.size) {
+      const [f, n] = heap.pop();
       if (n === e) break;
       if (f > g[n] + left(n) + 1e-9) continue; // an old entry
       for (const l of this.links[n]) {
         const c = g[n] + l.cost;
         if (seen[l.to] === run && c >= g[l.to]) continue;
         seen[l.to] = run; g[l.to] = c; from[l.to] = n; byDrop[l.to] = l.drop ? 1 : 0;
-        push(c + left(l.to), l.to);
+        heap.push(c + left(l.to), l.to);
       }
     }
     if (seen[e] !== run) return null;
