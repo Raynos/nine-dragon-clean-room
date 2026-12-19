@@ -16,13 +16,13 @@ export const TEMPLE = { x: 19, z: -2 } as const;
 /** the ways out: the middle of each, how wide, where it goes on to, and the landmark behind it */
 export const GATES = {
   'covered-road': { at: [105, 262, 0], wide: 16, side: 'east', to: [250, 252, 0], mark: [249, 259.8, -5], sees: 'the bright East gate under the cloth' },
-  'train-street': { at: [31, 262, -50], wide: 10, side: 'north', to: [31, 262, -150], mark: [31, 270, -48], sees: 'the train coming in over the gate; from under it, the tower straight ahead' },
+  'train-street': { at: [31, 262, -50], wide: 10, side: 'north', to: [31, 262, -150], mark: [42, 312, -159.5], sees: 'the top of the tower over the end of the street, and the train coming in' },
   'lantern-arcade': { at: [5, 262, 24], wide: 8, side: 'west', to: [-145, 262, 60], mark: [-150, 266.4, 61], sees: 'the turning sign of the West Market' },
   'south-road': { at: [30, 262, 50], wide: 8, side: 'south', to: [-25, 253, 222], mark: [19, 279, 82], sees: 'red lanterns going down, and a red gate tower over the low roofs' },
 } as const satisfies Record<string, { at: P3; wide: number; side: string; to: P3; mark: P3; sees: string }>;
-/** how far down each way one can walk until its District is built */
 /** the monorail (agreed with the Station): one beam 1.2 m wide, its top at 268, in over the middle of Train Street's mouth, then west to a platform in the corner */
 export const BEAM = { top: 268, wide: 1.2, x: 31, z: -40, turn: 10, platform: [8, 24] } as const;
+/** how far down a way one can walk until its District is built */
 export const STUB = 46;
 /** the Dragon's Throat, and the one rise: a stair at its east end up to a balcony along it */
 export const THROAT = { x: [42, 68], z: [-76, -50] } as const;
@@ -31,10 +31,9 @@ export const RIM = { y: 266, x: [40, 70], z: [-51, -45.6], foot: 77.5 } as const
 export const ROOFS = { y: 269, south: [50, 56] as Span, west: [-1, 5] as Span } as const;
 /** what of the plain city (places/massing.ts) this place has built its own way: the street cut into the deck, the South Road's cut, the street's south side */
 export const TAKEN = { clear: [[105, 250, -12, 12], [8, 40, 50, 102]] as [number, number, number, number][], drop: ['east-row-south', 'east-terrace-south', 'covered-road', 'south-road', 'delivery-stair', 'train-street'],
-  cover: [{ min: [24, 262, -82.5], size: [13, 79, 1] }, { min: [24, 262, -150.5], size: [13, 79, 1] }, { min: [24, 339, -150], size: [13, 2, 68] }, { min: [74, 250, -50.5], size: [31, 38, 1] }, { min: [104.5, 250, -50], size: [1, 38, 40] }, { min: [105, 240, -12.5], size: [145, 76, 1] }] as { min: [number, number, number]; size: [number, number, number] }[] };
-/** where its light is gathered, and the box it is checked in */
-export const LIGHT: readonly Span[] = [[-44, 254], [248, 300], [-100, 104]];
-export const HULL = [[-44, 254], [246, 300], [-100, 104]] as const satisfies readonly Span[];
+  cover: [{ min: [74, 250, -50.5], size: [31, 38, 1] }, { min: [104.5, 250, -50], size: [1, 38, 40] }, { min: [105, 240, -12.5], size: [145, 76, 1] }] as { min: [number, number, number]; size: [number, number, number] }[] };
+/** where its light is gathered */
+export const LIGHT: readonly Span[] = [[-44, 254], [248, 300], [-125, 104]];
 
 /** where a shooter stands over the first fight's ground: the balcony, 4 m up */
 export const perches: Record<string, readonly P3[]> = { 'dragon-gate-square:tea-yard': [[67, 266, -47.4], [57, 266, -47.4]] };

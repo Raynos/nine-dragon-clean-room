@@ -20,6 +20,8 @@ import { scenePage, type ScenePage } from '../scene/page';
 import { floorUnder, ScenePlayer, type SceneLens } from '../scene/player';
 import { DONT_GO_SCENE } from '../scene/proof';
 import { Score, type ActorPose } from '../scene/score';
+import { crownOf, type Crown } from '../town/view';
+import type { Town } from '../town/town';
 import type { Game } from './game';
 
 const OLD = { x: STAIRS.origin[0], y: STAIRS.origin[1], z: STAIRS.origin[2], yaw: STAIRS.yaw };
@@ -49,7 +51,7 @@ export class CityScenes {
   private shot = -1;
   private bearing = 0;
 
-  constructor(private readonly s: { game: Game; scene: THREE.Scene; place: Place; hero: Mover; cam: SpringCamera; rides: Rides; sound: PageSound; dress: CityDress | null; phone: boolean }) {
+  constructor(private readonly s: { game: Game; scene: THREE.Scene; place: Place; hero: Mover; cam: SpringCamera; rides: Rides; sound: PageSound; dress: CityDress | null; phone: boolean; town: Town | null }) {
     const { game, place: { phys }, hero, cam, rides, sound } = s;
     this.player = new ScenePlayer({
       hero, cam, phys, rides, shelf: sound.shelf,
@@ -59,7 +61,7 @@ export class CityScenes {
         music: (mood, n) => { sound.audio.setMood(mood); if (n !== undefined) sound.audio.setIntensity(n); },
       },
     });
-    this.page = scenePage(this.player);
+    this.page = scenePage(this.player, () => s.town?.said() ?? []);
     const floor = (x: number, z: number, y = 0): number => { const h = phys.cast(x, y + 1.2, z, 0, -1, 0, 4, G_WORLD | G_PLATFORM); return h ? y + 1.2 - h.t : y; };
     this.bodies = new Bodies(s.scene, floor);
     for (const [name, who] of Object.entries(WHO)) { const r = CAST[name]; this.bodies.add(who, create(r.params, r.seed, s.phone ? 'heroPhone' : 'hero', { outfit: r.outfit })); }
@@ -77,8 +79,8 @@ export class CityScenes {
     const { game, hero } = this.s, live = { aspect: 1, base: this.at, hero: { pos: hero.pos, facing: 0, vel: hero.vel }, floor: (p: Vec) => floorUnder(this.s.place.phys, p, this.data.climbs) };
     for (const [name, who] of Object.entries(WHO)) { const a = this.score.actor(name, t, live); game.folk.put(who, a.pos, a.facing); }
   }
-  /** who the scenes draw themselves */
-  draws(id: PersonId): boolean { return id in Object.fromEntries(Object.values(WHO).map((w) => [w, 1])); }
+  /** the top of their head, for those the scenes draw themselves; null for everybody else */
+  crown(id: PersonId): Crown | null { const b = Object.values(WHO).includes(id) ? this.bodies.get(id) : null; return b ? crownOf(b) : null; }
   get framed(): boolean { return this.player.framed; }
 
   /** before the hero's own tick */

@@ -11,7 +11,7 @@ import { heroMaterial, shadeMaterial, type HeroUniforms } from './materials';
 import { Animator } from './anim/animator';
 import { idleState, type GroundProbe, type HeroState } from './state';
 import { umbrellaGeo } from './props';
-import { buildHead, MORPHS, type HeadMarks } from './head';
+import { buildHead, MORPHS, type HeadBuild, type HeadMarks } from './head';
 import { faceTexture } from './facetex';
 import { COURIER_OUTFIT, SWORD, bracers, boots, coatUpper, hat, hood, sashBelt, scabbard, scarf, skirt, sleeves, swordGeo, trousers, type Outfit, type Wardrobe } from './garments';
 
@@ -172,6 +172,13 @@ export interface CreateOptions {
   outfit?: Outfit;
   /** The face already painted (by `faceTexture` with the same params, seed and tier, in a worker say): create() then paints none. */
   face?: THREE.Texture;
+  /**
+   * The head already built (by `buildHead` on a body of the same params and seed, with the same tier's `normals` and the same
+   * hair, in a worker say): create() then builds none. A head that has crossed from a worker has lost the functions in its
+   * marks (sdf, uvOf, uvAt, hairline), which only the face's paint calls: so `head` from a worker needs `face` as well.
+   * Its `geo` and `shade` must be `Geo` objects again by then (their arrays cross as they are; their methods do not).
+   */
+  head?: HeadBuild;
 }
 
 /**
@@ -183,7 +190,8 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
   const out = opts.outfit ?? COURIER_OUTFIT;
   const rig = buildRig(p, opts.bare ? 0 : out.boots.sole, T.fingers);
   const body = makeBody(rig, p, T.q);
-  const head = buildHead(body, { normals: tier === 'hero' || tier === 'heroPhone', hair: opts.bare ? undefined : out.hair });
+  const head = opts.head ?? buildHead(body, { normals: tier === 'hero' || tier === 'heroPhone', hair: opts.bare ? undefined : out.hair });
+  if (!opts.face && typeof head.marks.uvOf !== 'function') throw new Error('a head built elsewhere has lost the functions the face is painted with: give `face` too');
   const hero = new Hero(rig, body, tier, seed, head.marks);
   hero.anim.stoop = Math.min(1, Math.max(0, (p.age - 58) / 26));
   const skin = new Geo(), gear = new Geo(), cloth = new ClothGeo();
