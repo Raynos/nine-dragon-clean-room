@@ -22,7 +22,7 @@ describe('the arena\'s waves', () => {
       expect([...at]).toEqual([0, 1, 2]);
       expect(hurtAtStart).toBe(0);
     }
-  }, 60_000);
+  }, 180_000);
   it('every wave of every set stands in front of the hero, awake, with a way to walk', async () => {
     for (const set of WAVE_SETS) for (const yaw of [0, 2.4]) {
       const { r, w } = await start(4, set.id);

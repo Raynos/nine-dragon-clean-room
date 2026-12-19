@@ -5,7 +5,7 @@
 import * as THREE from 'three/webgpu';
 import {
   attribute, cross, dFdx, dFdy, dot, float, frontFacing, fwidth, int, inverseSqrt, max, mix, mx_noise_float, normalize, normalView, normalWorld,
-  positionGeometry, positionView, positionWorld, smoothstep, texture, transformNormalToView, uniform, uniformArray, uv, vec2, vec3, vec4, vertexColor, positionLocal, modelWorldMatrix,
+  positionGeometry, positionView, positionViewDirection, positionWorld, smoothstep, texture, transformNormalToView, uniform, uniformArray, uv, vec2, vec3, vec4, vertexColor, positionLocal, modelWorldMatrix,
 } from 'three/tsl';
 import { LAYER, detailTextures } from './textures';
 import type { ClothGPU } from './cloth';
@@ -64,6 +64,13 @@ function perturb(N: any, st: any, mapXY: any, strength: any) {
   return normalize(Tn.mul(m.x.mul(inv)).add(Bn.mul(m.y.mul(inv))).add(N));
 }
 
+/** the darkest a cloth or a wool is, as the share of light it sends back: materials' own floor, whatever colour a garment asks
+ * for, down to half of this (below that it is raised to twice what it asked) */
+export const CLOTH_FLOOR = 0.04;
+/** cloth's nap, seen along the surface: this much of its own colour more (of a cloth at the floor; less of a brighter one),
+ * this much of white, and how late it comes on */
+export const NAP = [0.9, 0.012, 1.5];
+
 export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysicalNodeMaterial; uniforms: HeroUniforms } {
   const m = new THREE.MeshPhysicalNodeMaterial();
   const wet = WET, glow = uniform(0), glowColor = uniform(new THREE.Color(1, 0.35, 0.12)), age = uniform(0), skinWet = uniform(1), hairBody = uniform(1);
@@ -113,10 +120,20 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
   const wear = smoothstep(0.75, 0.3, P0.y).mul(mx_noise_float(P0.mul(vec3(17, 9, 17))).mul(0.5).add(0.6)).add(foldH.mul(0.18)).mul(foldK.min(1)).clamp(0, 1);
   // Living skin is not one colour: red and sallow patches a centimetre or two across, finer mottle inside them, more with age.
   const patch: any = mx_noise_float(P0.mul(46)), mottle: any = mx_noise_float(P0.mul(210)), fine: any = mx_noise_float(P0.mul(900));
-  const skinVar = patch.mul(0.6).add(mottle.mul(0.4)).mul(age.mul(0.7).add(0.75));
+  // (the big patches come with years: on a young face one of them on a cheek is a dab of rouge)
+  const skinVar = patch.mul(0.6).mul(age.mul(0.75).add(0.25)).add(mottle.mul(0.4)).mul(age.mul(0.7).add(0.75));
   const skinTint = vec3(1, 1, 1).add(vec3(0.1, -0.035, -0.075).mul(skinVar)).mul(fine.mul(0.035).add(1));
 
   let base: any = vc.rgb;
+  // Cloth has a floor: the blackest dyed cloth still sends back a twenty-fifth of the light, and its hue with it. Below that
+  // a coat in shade is a hole in the picture. (No more than twice as bright, whatever it asks: along the rim of a sheet seen
+  // edge-on a pixel's colour is read from beyond its triangle and can be nearly nothing in all but one channel, and that
+  // one, raised to the floor, burned like a lamp on the Courier's red hem.)
+  const isCloth: any = smoothstep(1.5, 1.1, matF);
+  {
+    const luma: any = dot(base, vec3(0.2126, 0.7152, 0.0722)).max(1e-4);
+    base = mix(base, base.mul(max(float(1), float(CLOTH_FLOOR).div(luma)).min(2)), isCloth);
+  }
   if (o.face) base = mix(base, base.mul(texture(o.face, attribute('uv1', 'vec2')).rgb), isFace);
   base = mix(base, base.mul(skinTint), isSkin);
   base = mix(base, base.mul(1.25).add(vec3(0.016, 0.014, 0.011)), wear.mul(0.55));
@@ -146,6 +163,15 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
     m.opacityNode = mix(float(1), mix(fine, lump, smoothstep(0.3, 1.1, fwidth(s))), isCard);
     m.alphaTest = 0.4; m.alphaToCoverage = true; m.side = THREE.DoubleSide;
   }
+  // Cloth is not a wall. Its nap stands off it, and seen along the surface there is more lit thread and less dark weave: cloth
+  // is paler where it turns from the eye. That is what gives a dark coat its roundness and its folds under a sky with no sun
+  // in it, where every side of it is lit alike. It is colour, not light: in the dark it is as dark as the rest.
+  const Nf: any = perturb(N, st, d.xy.mul(2).sub(1), tab('bump'));
+  const turn: any = dot(Nf, positionViewDirection).abs().oneMinus().clamp(0, 1);
+  // (as much as a dark cloth's own colour again, and no more than that on a bright one: a red hem that doubled in the sun
+  // burned like a lamp)
+  const napK: any = float(CLOTH_FLOOR).div(dot(base, vec3(0.2126, 0.7152, 0.0722)).max(CLOTH_FLOOR));
+  base = base.add(base.mul(napK.mul(NAP[0])).add(NAP[1]).mul(turn.pow(NAP[2])).mul(isCloth).mul(rain.mul(0.8).oneMinus()));
   // (a light is its own colour by what it gives out: lit by the sun as well it would be white)
   m.colorNode = base.mul(variation).mul(cavity).mul(mix(vc.a.mul(0.6).add(0.4), float(1), isCardAll)).mul(rain.mul(tab('wetDark')).oneMinus()).mul(inside).mul(isGlow.mul(0.85).oneMinus());
   // pores and patches break the shine up; a hollow is duller than a ridge; old skin is drier
@@ -153,7 +179,7 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
   const r0 = tab('rough').add(d.a.sub(0.5).mul(tab('roughV'))).add(d.b.oneMinus().mul(0.12)).add(skinR.mul(isSkin));
   m.roughnessNode = mix(float(1), mix(r0, tab('wetRough'), rain).clamp(0.03, 1), inside);
   m.metalnessNode = tab('metal');
-  m.normalNode = perturb(N, st, d.xy.mul(2).sub(1), tab('bump'));
+  m.normalNode = Nf;
   // on skin the sheen stands in for light that gets under it: warm, and widest where the light only grazes
   const sheenCol = mix(base.mul(1.5).add(0.05), base.mul(vec3(2.6, 1.1, 0.8)).add(vec3(0.03, 0.008, 0.004)), isSkin);
   m.sheenNode = sheenCol.mul(tab('sheen')).mul(rain.mul(0.7).oneMinus());

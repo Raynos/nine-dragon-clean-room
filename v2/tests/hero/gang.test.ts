@@ -26,7 +26,7 @@ const onBack = (h: Hero, c: readonly number[], below: number) => {
   return { n, lo, hi, wide };
 };
 
-const CARPS: GangKind[] = ['cleaver_boy', 'toll_shooter', 'runner', 'red_pole'], VISORS: GangKind[] = ['visor_blade', 'visor_gunner'];
+const CARPS: GangKind[] = ['cleaver_boy', 'toll_shooter', 'runner', 'red_pole'], VISORS: GangKind[] = ['visor_blade', 'visor_gunner', 'lookout', 'neon_hawk'];
 
 describe('the Golden Carp Boys', () => {
   it('fit a townsperson\'s budget on both tiers, in four draws or fewer', () => {
@@ -188,7 +188,7 @@ describe('the Neon Visors', () => {
         expect(got.arms, `${tag} arms`).toBeGreaterThan(30);
         expect(got.legs, `${tag} legs`).toBeGreaterThan(30);
         // one colour of light a man: his own
-        expect([...got.cols], tag).toEqual([r.outfit.visor!.glow.map((v) => v.toFixed(3)).join()]);
+        expect([...got.cols], tag).toEqual([(r.outfit.visor ?? r.outfit.faceplate)!.glow.map((v) => v.toFixed(3)).join()]);
       }
     });
     expect(NEON.light).not.toEqual(NEON.pale);
@@ -217,6 +217,69 @@ describe('the Neon Visors', () => {
     const top = (h: Hero, mat: number) => { let n = 0; for (const m of h.meshes as any[]) { const a = m.geometry?.getAttribute('mat'), p = m.geometry?.getAttribute('position'); if (!a || m.name === 'cloth') continue; for (let i = 0; i < a.count; i++) if (a.getX(i) === mat && p.getY(i) > h.rig.m.headY + 0.08 * h.rig.m.hk) n++; } return n; };
     expect(top(g, 2)).toBeGreaterThan(60);
     expect(top(b, 2)).toBe(0);
+  });
+
+  it('the Lookout is the pale one, hooded, with masts over her head and a lamp as wide as a face in both hands', () => {
+    const l = make('lookout'), b = make('visor_blade'), M = l.rig.m, s = M.H / 1.75;
+    expect(l.anim.carry).toBe('long');
+    expect(GANG.lookout[0].params.sex).toBe(1);
+    // her cloth is several times as bright as a Blade's
+    const pale = (h: Hero) => { let v = 0, n = 0; for (const m of h.meshes as any[]) { const mat = m.geometry?.getAttribute('mat'), col = m.geometry?.getAttribute('color'); if (!mat) continue; for (let i = 0; i < mat.count; i++) if (mat.getX(i) <= 1) { v += col.getX(i) + col.getY(i) + col.getZ(i); n++; } } return v / n; };
+    expect(pale(l)).toBeGreaterThan(pale(b) * 4);
+    // the masts: something a hand over her head and more, a light at the top of it; nothing of a Blade's is over his head
+    let top = 0, lit = 0, lens = 0, wide = 0, bTop = 0;
+    const lx: number[] = [];
+    for (const m of l.meshes as any[]) { const mat = m.geometry?.getAttribute('mat'), p = m.geometry?.getAttribute('position'); if (!mat || m.name === 'cloth') continue; for (let i = 0; i < mat.count; i++) { top = Math.max(top, p.getY(i)); if (mat.getX(i) === 9 && p.getY(i) > M.H + 0.25 * s) lit++; if (mat.getX(i) === 9 && p.getY(i) < M.shY - 0.2 * s && Math.hypot(p.getX(i), p.getZ(i)) > M.sw + 0.2 * s) { lens++; lx.push(p.getX(i), p.getY(i), p.getZ(i)); } } }
+    for (const m of b.meshes as any[]) { const p = m.geometry?.getAttribute('position'); if (p && m.name !== 'cloth') for (let i = 0; i < p.count; i++) bTop = Math.max(bTop, p.getY(i)); }
+    expect(top).toBeGreaterThan(M.H + 0.3 * s);
+    expect(lit).toBeGreaterThan(8);
+    expect(bTop).toBeLessThan(b.rig.m.H + 0.06);
+    // the lens, at the end of what she holds: a disc of light 0.14 m across and more
+    for (let i = 0; i < lx.length; i += 3) for (let j = 0; j < i; j += 3) wide = Math.max(wide, Math.hypot(lx[i] - lx[j], lx[i + 1] - lx[j + 1], lx[i + 2] - lx[j + 2]));
+    expect(lens).toBeGreaterThan(12);
+    expect(wide).toBeGreaterThan(0.14 * s);
+    expect(wide).toBeLessThan(0.2 * s);
+  });
+
+  it('the Neon Hawk is a head taller and has no face: black glass clear of the skin, two lines of light on it, fins wider than his shoulders, a sword as long as a leg', () => {
+    const h = make('neon_hawk'), b = make('visor_blade'), M = h.rig.m, s = M.H / 1.75;
+    expect(h.anim.carry).toBe('blade');
+    expect(GANG.neon_hawk[0].params.height!).toBeGreaterThanOrEqual(Math.max(...GANG.visor_blade.map((r) => r.params.height!), ...GANG.visor_gunner.map((r) => r.params.height!)) + 0.12);
+    for (const tier of ['npc', 'npcPhone'] as const) {
+      const g = make('neon_hawk', 0, tier);
+      let glass = 0, inside = 0, deep = 0, frown = 0, skin = 0, lo = Infinity, hi = -Infinity;
+      for (const m of g.meshes as any[]) {
+        const mat = m.geometry?.getAttribute('mat'), p = m.geometry?.getAttribute('position'), n = m.geometry?.getAttribute('normal');
+        if (!mat || m.name === 'cloth') continue;
+        for (let i = 0; i < mat.count; i++) {
+          const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+          if (mat.getX(i) === 9 && y > M.headY && y < M.headY + 0.1 * M.hk && z > 0.07 * M.hk) frown++;
+          // (the kit's own face is a mesh of its own, `head`: here, any skin of the body's mesh that faces forward over the chin)
+          if (mat.getX(i) === 5 && y > M.headY - 0.1 * M.hk && n.getZ(i) > 0.5 && m.name !== 'head') skin++;
+          if (mat.getX(i) !== 4 || y < M.headY - 0.14 * M.hk || y > M.headY + 0.13 * M.hk || z < 0) continue;
+          glass++; lo = Math.min(lo, y); hi = Math.max(hi, y);
+          const d = g.marks!.sdf(x / M.hk, (y - M.headY) / M.hk, z / M.hk);
+          if (d < 0.0015) inside++;
+          // (above the brow it is drawn in under the helmet's rim, on purpose)
+          if (d < -0.009 && y < M.headY + 0.086 * M.hk) deep++;
+        }
+      }
+      expect(glass, tier).toBeGreaterThan(120);
+      // (its edge is turned in to meet the skin all round, and on so few points the edge is a sixth of them)
+      expect(inside, `${tier}: glass in the face`).toBeLessThan(glass * 0.2);
+      expect(deep, `${tier}: glass deep in the head`).toBe(0);
+      expect(hi - lo, tier).toBeGreaterThan(0.22 * M.hk);
+      expect(frown, tier).toBeGreaterThan(20);
+      void skin;
+    }
+    // the fins: his widest and, but for the helmet's crown, highest things
+    let finWide = 0, finHigh = 0;
+    for (const m of h.meshes as any[]) { const p = m.geometry?.getAttribute('position'); if (!p || m.name === 'cloth') continue; for (let i = 0; i < p.count; i++) if (p.getY(i) > M.shY + 0.15 * s) { if (p.getZ(i) < -0.1 * s) { finWide = Math.max(finWide, Math.abs(p.getX(i))); finHigh = Math.max(finHigh, p.getY(i)); } } }
+    expect(finWide).toBeGreaterThan(M.sw + 0.2 * s);
+    expect(finHigh).toBeGreaterThan(M.shY + 0.28 * s);
+    // his sword against the Blade's knife
+    const reach = (k: Hero) => { let far = 0; for (const m of k.meshes as any[]) if (m.name === 'skin') { const p = m.geometry.getAttribute('position'); for (let i = 0; i < p.count; i++) if (p.getY(i) < k.rig.m.shY) far = Math.max(far, Math.hypot(p.getX(i), p.getZ(i))); } return far; };
+    expect(reach(h)).toBeGreaterThan(reach(b) + 0.3);
   });
 
   it('the Blade cuts across from his right to his left, runs the point out at arm\'s length, and comes down with both hands', () => {

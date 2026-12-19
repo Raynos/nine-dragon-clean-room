@@ -30,7 +30,7 @@ export interface Outfit {
   /** A round flat-topped cap. */
   cap?: { col: RGB; band: RGB; /** a peak over the eyes, and a badge (trades.ts) */ peak?: RGB } | null;
   /** In the right hand for good, part of the body's own mesh; or 'fists': nothing, and the hands are carried as fists. */
-  held?: 'chopper' | 'longgun' | 'kettle' | 'paddle' | 'fists' | 'vibro' | 'smg' | 'butterfly' | 'dart' | 'lantern' | 'guandao' | null;
+  held?: 'chopper' | 'longgun' | 'kettle' | 'paddle' | 'fists' | 'vibro' | 'smg' | 'butterfly' | 'dart' | 'lantern' | 'guandao' | 'beam' | 'sabre' | 'claws' | null;
   /** A band of cloth tied round the head, its ends hanging behind. */
   band?: RGB | null;
   /** The right arm is a machine's, shoulder to fingertips, in this metal; with plates and rings in the second. */
@@ -39,11 +39,24 @@ export interface Outfit {
   /** A band of light across the eyes, round to the ears, on a dark strap. */
   visor?: { glow: RGB; frame: RGB } | null;
   /** A hard shell over the skull, down over the ears and the nape, a line of light over its crown. */
-  helmet?: { col: RGB; glow: RGB } | null;
+  helmet?: { col: RGB; glow: RGB; /** down over the ears and the jaw's corner too: only a face is left open */ full?: boolean } | null;
   /** A padded vest over the coat, belt to armpit, in ribs; a line of light round its foot. */
   vest?: { col: RGB; rib: RGB; glow: RGB } | null;
   /** Rings of light round both upper arms and both thighs. */
   neon?: RGB | null;
+  /** No face: black glass from chin to brow with a keel down its middle, two lines of light frowning across it. */
+  faceplate?: { col: RGB; glow: RGB } | null;
+  /** A fin behind each shoulder, swept up and back, light along its upper edge. */
+  fins?: { col: RGB; glow: RGB } | null;
+  /** A pack on the back with two masts, the taller with a light at its tip. */
+  aerial?: { col: RGB; glow: RGB } | null;
+  // ---- the jiangshi's own (dead.ts)
+  /** A round cap with its brim turned up and a bead on its crown. */
+  deadCap?: { col: RGB; brim: RGB; bead: RGB } | null;
+  /** A strip of paper from the cap's brim to the chin, strokes on it, a seal that is a light. */
+  talisman?: { paper: RGB; mark: RGB; glow: RGB } | null;
+  /** A pigtail down the back to the belt, tied near its end. */
+  pigtail?: { col: RGB; tie: RGB } | null;
   // ---- the Painted Faces' own (opera.ts)
   /** A lacquered mask over the face: its ground, the colour it is painted in, which of the painted faces it is, and its eyes' light. */
   mask?: { ground: RGB; paint: RGB; style: number; glow: RGB } | null;

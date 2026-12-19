@@ -17,7 +17,7 @@ import { CLIPS, FRAMES, START, type Clip, type Figure } from './clips';
 import { dyed, type RGB } from './clothes';
 import { headFor } from '../heads/heads';
 import { quick } from './faces';
-import { Doll, JOBS, LOOP, work, type Job } from './jobs';
+import { Doll, JOBS, LOOP, modeOf, work, type Job } from './jobs';
 import { PROPS, usedBy, type Prop } from './props';
 
 /** who it is: what create() is given */
@@ -58,7 +58,7 @@ function bake(rig: Rig, seed: number, lidClose: number, bones: number[], props: 
     props.forEach((p, k) => { if (usedBy(p, clip)) { PROPS[p].at(doll, t, keep, q); put(row, own + k); } });
   };
   for (const clip of Object.keys(CLIPS) as Clip[]) {
-    const { n, pace } = CLIPS[clip], job = (JOBS as readonly string[]).includes(clip) ? (clip as Job) : null, st = { pos: { x: 0, y: 0, z: 0 }, facing: 0, vel: { x: 0, y: 0, z: pace }, grounded: true, mode: 'move' as const, action: null as { name: 'nod'; t: number } | null };
+    const { n, pace } = CLIPS[clip], job = (JOBS as readonly string[]).includes(clip) ? (clip as Job) : null, st = { pos: { x: 0, y: 0, z: 0 }, facing: 0, vel: { x: 0, y: 0, z: pace }, grounded: true, mode: modeOf(clip), action: null as { name: 'nod'; t: number } | null };
     const tick = (dt: number): void => { st.pos.z += pace * dt; anim.update(dt, st, null); }, take = (t: number): void => { doll.set(anim.S.localQ, anim.S.hipsPos); doll.solve(); if (job) work(doll, job, t); };
     for (let i = 0; i < 24; i++) tick(1 / 30);
     if (!pace) for (let f = 0; f < n; f++) { const dt = LOOP / n; if (clip === 'nod') st.action = { name: 'nod', t: (f / n) * 0.7 }; tick(clip === 'nod' ? 0.7 / n : dt); take(f * dt); write(START[clip] + f, clip, f * dt); }

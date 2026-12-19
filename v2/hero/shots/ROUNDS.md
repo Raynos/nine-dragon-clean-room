@@ -535,3 +535,191 @@ Still wrong, worst first:
 3. The feathers are stiff: they do not sway.
 4. The Red Mask's left hand, as above.
 5. The yoke is a plain band. A scalloped collar would be more theirs.
+
+## Sitting and cowering (2026-12-19)
+
+Pictures: `s1/people.jpg` (six people seated, then cowering, front and
+side) and `s1/moves.jpg` (Auntie Seven sits down, stands up, cowers
+and rises: one frame every 1/12 s). All from the viewer: nothing in
+the game sits or cowers yet, that is the town's to wire.
+
+`mode: 'sit'` with `seat` (default 0.46 m): hips a thigh's half
+thickness over the seat, thighs out and near level, feet flat with one
+drawn back, a hand on each thigh, the back a little slack. The skirt
+and coat lie on the seat. A kettle stands on the knee.
+
+`mode: 'cower'`: on the heels, back at about 45 degrees, head over the
+knees, both hands on the crown, a shake that comes and goes.
+
+Both are reached and left in 0.45 s, and both repeat every 2 s to the
+bone (eyes and lids apart), which is what the town bakes.
+
+Tests: `v2/tests/hero/seat.test.ts`, eight, on five people.
+
+People check: readable at 10 m as seated and as cowering (passed,
+pictures). Not judged at 1 m.
+
+Still wrong, worst first:
+
+1. An open long coat (Ma) hangs off the sides of the seat in two
+   stiff tails.
+2. Cowering, a long coat's skirt stands out behind as a shell instead
+   of pooling on the floor.
+3. The Courier's hat goes through his forearms when he cowers. He
+   does not cower in the game.
+4. Standing up, the knees are still bent for a few frames after the
+   0.45 s: the body is up, the legs settle.
+
+## The Lookout and the Neon Hawk (2026-12-19)
+
+Pictures: `q6/studio.jpg`, `q6/blows.jpg`, and from the game
+`q6/game-1440x900.jpg`, `q6/game-402x874.jpg`, `q6/game-874x402.jpg`
+(put by the Courier in the first street by hand, with a Blade beside
+them: not on their own ground in Dragon Vein).
+
+The two Visors that quest 6 meets and that had no bodies.
+
+| Kind      | Light  | Outline                                       |
+|-----------|--------|-----------------------------------------------|
+| Lookout   | frost  | pale hooded coat, two masts, a lamp with lens |
+| Neon Hawk | cyan   | 1.95 m, no face, a fin a shoulder, long sword |
+
+The Lookout is the only pale Visor: a coat to the knee with its hood
+up, the band of light in the hood, a pack with two masts and a light
+over her head, a lamp with a lens 0.16 m across in both hands. She
+aims it as a gun is aimed (`mark`).
+
+The Hawk has black glass for a face, drawn out to a keel, two lines of
+light frowning across it; a helmet down to the jaw; a fin behind each
+shoulder; a coat to the calf; a sword 0.98 m long. His three cuts are
+a thrust, a sweep and a chop.
+
+Each is 12.2k to 12.4k triangles in three draws on the town tier,
+9.5k to 9.6k on the phone's. Both are made after the title.
+
+People check: outline and colour read at 10 m at all three shapes
+(passed, pictures). Not judged at 1 m.
+
+Still wrong, worst first:
+
+1. The Lookout's `Kick` is shown as a swing of the lamp: a clip
+   cannot move a foot yet.
+2. Her hair pokes out past the hood at the temples.
+3. The Hawk's neck is bare skin between helmet and collar.
+4. His fins are rigid, and go through a wall he backs into.
+
+## The Hopper (2026-12-19)
+
+Pictures: `j1/studio.jpg`, `j1/moves.jpg` (a hop, a claw from front
+and side, a fall and getting up), and from the game
+`j1/game-1440x900.jpg`, `j1/game-402x874.jpg`, `j1/game-874x402.jpg`
+(three put by the Courier in the first street by hand: not on their
+own ground in Taiping Ward).
+
+The jiangshi, the last kind that had no body. Grey-green skin
+(`pallor` in the body's params), a robe to the ankle the colour of
+deep water, a round cap with its brim turned up and a red bead, a
+pigtail, and a strip of yellow paper from the cap to the chin with
+red strokes and a seal that is a light. The strokes are strokes and
+no writing.
+
+It does not bend (`carry: 'claws'`): both arms straight out, feet
+together, straight legs. The fight throws it on the beat and it goes
+up and comes down as a plank, with a hand's width of give on landing.
+New move `claw`: both hooked hands up over the head, then raked down.
+
+The seal is its one light. It shines while the paper can be torn off
+and goes out when the paper is gone.
+
+People check: outline and colour read at 10 m at all three shapes
+(passed, pictures). Not judged at 1 m.
+
+Still wrong, worst first:
+
+1. The paper stays on the body after it has been torn off: only its
+   seal goes out.
+2. The robe's skirt streams out flat behind a fast hop.
+3. In the shade of the first road the dark robe loses its shape on
+   the phone, as the Courier's back does.
+4. Knocked down it lies with its knees up, as a living man does.
+
+## Loop round 9 (2026-12-19): mouths, brows and cheeks
+
+Pictures in r9/: faces.jpg (studio, 0.8 m: the Courier, Siu Ling, Old
+Yeung, Auntie Seven) and five moments of the first scene from the game
+at 402x874, the shape it was judged at. Not shot at 1440x900 this
+round. Round 8's pictures are gone.
+
+| Thing                | R8  | R9  |
+|----------------------|-----|-----|
+| People               | 6   | 6.5 |
+| Animation and acting | 5.5 | 5.5 |
+| Staging and camera   | 7   | 7   |
+| Light                | 6   | 6   |
+| Background           | 7.5 | 7.5 |
+
+Against the references, in words: their mouths have a wet inner
+edge, teeth that catch light, and corners that sit in a fold of the
+cheek. Ours now have two tones and corners that go in, which is the
+difference between a sticker and a mouth at a metre, and no more than
+that. Their brows are hairs with skin between; ours are now brown and
+thin where they were a stroke of ink, but still more line than hair.
+
+What changed:
+
+- Lips: the upper darker and browner, the lower paler with shade
+  under the seam and along its foot; soft edges; the line where they
+  meet is a soft shadow with a thin core that stops short of the
+  corners; a dimple of shade at each corner.
+- Brows: the cards over the painted hairs were near black and solid.
+  Now about half as dense and a little of the skin's colour in them.
+- Cheeks: the red moved up to the cheekbone and lost its heart. The
+  round patch on Siu Ling's cheek was not paint: it was the skin
+  shader's big blotches, which now come with years and are faint on
+  the young.
+- Nostrils: a wide low slot, soft-edged, where there were two dots.
+
+Polish, People line: "mouths hold at 1 m" is nearer and still fails:
+no depth between the lips, no wet edge. Brows hold at 1 m on Siu Ling,
+not on the Courier, whose are thin for a man now.
+
+Lowest is still animation and acting, 5.5.
+
+## People in shade (2026-12-19)
+
+The fault: on the phone, in the shade of the first road, the Courier's
+back was near black and had no shape. Pictures in r9/:
+shade-402x874.jpg (the game, phone tier, 8 m and 26 m down the road,
+before and after side by side) and shade-close.jpg (the same four,
+closer).
+
+Measured on the navy of the coat's back in four game pictures (2, 8,
+16 and 26 m from the start), brightness of 255:
+
+| Coat's back      | Before      | After        |
+|------------------|-------------|--------------|
+| Mean             | 8.3 to 9.8  | 14.8 to 21.0 |
+| Darkest tenth    | 5           | 8            |
+| Brightest tenth  | 13 to 20    | 27 to 42     |
+| Ground beside it | 113 to 133  | 88 to 131    |
+
+Two changes, both in the material, for everybody's cloth and wool:
+
+- A floor (CLOTH_FLOOR, 0.04 of the light): darker cloth is raised to
+  it, hue kept, by no more than twice. The navy was 0.027.
+- A nap (NAP): cloth is paler where it turns from the eye. It is
+  colour, not light, so it is as dark as the rest in the dark. On
+  bright cloth it is nearly nothing.
+
+Agreed with the look lane: the edge and the floor are the material's;
+their sky rim on the Courier (not on main) is to be dropped; fill and
+exposure stay theirs and did not change.
+
+What still looks wrong: the middle of the back is at 8 of 255, navy
+but dim. The rest of that is the tone curve's toe under fill alone:
+light, not colour. The Neon Hawk's pitch coat is charcoal in strong
+light now, not black. Fights in shade were not shot this round.
+
+A fault found on the way: raised without a cap, the floor made single
+pixels on the rim of the coat's red hem burn and bloom (a colour read
+from beyond its triangle). Capped at twice; gone in the same shots.

@@ -12,7 +12,7 @@ const COAT: Record<PersonId, [coat: number, tall: number]> = {
   lau: [0x58636e, 0.95], mrs: [0x9a5a6e, 0.9], ping: [0xd98c9a, 0.97], guo: [0x4c5547, 0.99], fei: [0x7a5230, 0.95], bo: [0x3c4a6b, 1], jun: [0x5c7fa8, 1],
   fong: [0xdfe8ea, 0.98], tam: [0x8a7b3c, 1], lan: [0x7d6a9c, 0.96], dou: [0xe86f3a, 0.62],
 };
-const FAR = 110, NAME = 12, WANTS = 45;
+const FAR = 110, NAME = 12, CLOSE = 2.4, WANTS = 45;
 /** what is in the Courier's hands: a thing of this colour and size (m) */
 const THING: Record<Item, [color: number, x: number, y: number, z: number]> = { crowbar: [0xb03a2e, 0.05, 0.75, 0.05], lantern: [0xffa94a, 0.28, 0.32, 0.28], kitten: [0xe6c79a, 0.2, 0.16, 0.3], dumplings: [0xd9c08a, 0.36, 0.16, 0.36], shoes: [0x5a3420, 0.26, 0.12, 0.32] };
 
@@ -85,7 +85,8 @@ export class FolkView {
       trunk.visible = !top;
       name.position.set(0, up, top?.out ?? 0);
       wants.position.set(0, up + 0.34, top?.out ?? 0);
-      name.visible = off < NAME && !this.g.speaking && !document.body.classList.contains('ended');
+      // (nor where the camera goes by so near that the board would be all there is to see)
+      name.visible = off < NAME && Math.hypot(b.pos.x - eye.x, b.pos.y + up - eye.y, b.pos.z - eye.z) > CLOSE && !this.g.speaking && !document.body.classList.contains('ended');
       wants.visible = off < WANTS && !this.g.speaking && this.g.wants(b.person.id);
       // a walk with a little bob in it
       group.position.set(b.pos.x, b.pos.y + (b.walking ? Math.abs(Math.sin(this.g.time * 9)) * 0.05 : 0), b.pos.z);

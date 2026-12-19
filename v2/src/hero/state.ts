@@ -25,10 +25,13 @@ export interface Vec3Like { x: number; y: number; z: number }
  *           is. Feet flat on the floor in front, hands on the thighs. `lookAt`, `face`, `talk` and one-shot actions work
  *           as they do standing. It takes 0.45 s to sit down or stand up. Standing, a body's feet are 0.36 m (at 1.75 m
  *           tall) in front of where it will sit: to sit down from a walk, stop there with the back to the seat and move
- *           `pos` to the seat over those 0.45 s, and the other way to stand up; the feet stay where they are.
- * - cower:  down on the heels, back rounded, head between the knees, arms over the head, shaking. `lookAt` is ignored.
- *           0.45 s down and up, where it stands.
- *           Seated or cowering, everything that moves by itself (breath, sway, the shake) repeats every 2 s.
+ *           `pos` to the seat over those 0.45 s, and the other way to stand up; the foot drawn back under the seat
+ *           stays where it is and the other comes back under the body in one short step. A kettle carried for work
+ *           stands on the knee with the hand on its handle.
+ * - cower:  down on the heels, back rounded, head over the knees, arms over the head, shaking. `lookAt` is ignored.
+ *           0.45 s down and up, where it stands. A hand that carries something for work keeps hold of it.
+ *           Seated or cowering, everything that moves by itself (breath, sway, the shake) repeats every 2 s, to the
+ *           bone, when no `lookAt` is given. All but the eyes and lids: they dart and blink when they will.
  */
 export type HeroMode = 'move' | 'dodge' | 'zip' | 'vault' | 'glide' | 'dive' | 'stun' | 'climb' | 'ladder' | 'down' | 'sit' | 'cower';
 
@@ -60,8 +63,9 @@ export type HeroActionName = 'slash1' | 'slash2' | 'slash3' | 'hookFire' | 'hook
    * down into a deep crouch (he is coming down from above).
    * cast: something on a rope, drawn far back behind the right shoulder, then thrown along `hookTarget`; the arm stays out
    * while the rope is. cleave: a blade on a pole in both hands, up over the head, then straight down in front.
+   * claw: both arms thrown up and back, hands hooked, then raked down in front (a jiangshi's, from arms held out).
    */
-  | 'chop' | 'aim' | 'club' | 'shove' | 'stagger' | 'whistle' | 'haymaker' | 'backhand' | 'slam' | 'sweep' | 'thrust' | 'plunge' | 'cast' | 'cleave';
+  | 'chop' | 'aim' | 'club' | 'shove' | 'stagger' | 'whistle' | 'haymaker' | 'backhand' | 'slam' | 'sweep' | 'thrust' | 'plunge' | 'cast' | 'cleave' | 'claw';
 
 export interface HeroState {
   /** The feet, in the world. */
@@ -88,10 +92,11 @@ export interface HeroState {
    * 'long' a long gun across the body in both hands, lower and forward when `armed`; 'kettle' hanging at the side and
    * 'paddle' upright before the shoulder, which stay so through whatever else the body does; 'lantern' a lantern on a stick,
    * upright before the shoulder too, lifted high through a blow's wind-up and swung down with the blow, whatever the blow is; 'fists' nothing, and both
-   * fists up before the chest when `armed`. Omit for what the body was made holding (its outfit's `held`), or for the
+   * fists up before the chest when `armed`; 'claws' nothing, both arms straight out in front, and the whole body stiff: feet
+   * together, legs that do not bend, and off the ground (`grounded` false) it goes up and comes down as a plank does. Omit for what the body was made holding (its outfit's `held`), or for the
    * Courier's sword.
    */
-  carry?: 'chopper' | 'long' | 'kettle' | 'paddle' | 'fists' | 'blade' | 'lantern';
+  carry?: 'chopper' | 'long' | 'kettle' | 'paddle' | 'fists' | 'blade' | 'lantern' | 'claws';
   /** With mode 'down': seconds since it fell; `up`, the second at which it starts to get up again (omit: it stays down). */
   down?: { t: number; up?: number } | null;
   /** Wind at the body, world metres a second. */

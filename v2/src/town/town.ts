@@ -82,7 +82,7 @@ export class Town {
     this.view.furnish([...p.stalls.map((s) => ({ kind: 'stall' as const, ...s })), ...p.things]);
     // one block from the back to the counter's front: nowhere behind it to be stuck
     this.w.phys.addStatic(p.stalls.map((s) => ({ x: s.x + (Math.sin(s.face) * STALL.deep) / 2, y: s.y + STALL.high / 2, z: s.z + (Math.cos(s.face) * STALL.deep) / 2, hx: STALL.long / 2, hy: STALL.high / 2, hz: STALL.deep / 2, rot: { x: 0, y: Math.sin(s.face / 2), z: 0, w: Math.cos(s.face / 2) } })));
-    this.view.fly(p.kites ?? [], p.birds ?? []);
+    this.view.fly(p.kites ?? [], p.birds ?? [], p.lanes ?? []);
     if (p.lion) this.view.dance(p.lion, p.lion.wide);
     for (const s of p.sounds) this.hearts.push({ ...s, next: 4, beat: 0 });
   }
@@ -111,6 +111,7 @@ export class Town {
     this.trains(n);
     talk.tick(M.tick, crowd.awake, { hero: n.hero, rain, done: n.done ?? (() => false), hush: !!n.hush });
     for (const { birds } of this.view.wings) for (let p = birds.rose.pop(); p; p = birds.rose.pop()) w.sound.audio.play('wings', { pos: { ...p, y: p.y + 1 } });
+    for (const { drones } of this.view.freight) for (let p = drones.hums.pop(); p; p = drones.hums.pop()) w.sound.audio.play('drone_hum', { pos: p, volume: 0.35, pitch: 1.5, spread: 0.12 });
     for (const h of this.hearts) if (this.clock > h.next) {
       const { beat, every } = h.sound;
       if (beat) { h.beat = (h.beat + 1) % beat.length; h.next += h.beat ? beat[h.beat] - beat[h.beat - 1] : every - beat[beat.length - 1]; if (h.next < this.clock) h.next = this.clock; } else h.next = this.clock + every * this.rng.range(0.6, 1.4);

@@ -53,26 +53,16 @@ export const BIKE = { wheel: 0.33, back: -0.5, front: 0.6, crank: [0, 0.3, 0], s
 /** the pedals go round so often in one LOOP, and once round takes it so far (m) */
 export const ROUNDS = 2, GEAR = 4.2;
 
-/** the height somebody sits at (m) */
+/** the height of a seat, where nobody says (m), and the mode the whole body is in for a job */
 export const SEAT = 0.46;
+export const modeOf = (job: string | null | undefined): 'sit' | 'cower' | 'move' => (job === 'sit' ? 'sit' : job === 'duck' ? 'cower' : 'move');
 
 /** bends a solved doll to its work, `t` seconds into it */
 export function work(d: Doll, job: Job, t: number): void {
   const w = (t / LOOP) * Math.PI * 2, s = Math.sin;
   switch (job) {
-    case 'sit': {
-      const { rig } = d, drop = SEAT + 0.1 - d.wp[rig.id.thighL].y;
-      d.hips.y += drop; d.hips.z -= 0.04;
-      d.solve();
-      for (const side of ['L', 'R'] as const) {
-        const x = Math.sign(rig.restPos[rig.id['thigh' + side]].x) || 1;
-        d.aim('thigh' + side, 'shin' + side, 0.16 * x, -0.06, 1);
-        d.aim('shin' + side, 'foot' + side, 0.02 * x, -1, 0.06);
-        d.aim('foot' + side, 'toe' + side, 0.15 * x, -0.12, 1);
-        d.arm(side, [0.12, -1, 0.42 + 0.04 * s(w + x)], [-0.1, -0.35 + 0.05 * s(w * 2), 1]);
-      }
-      return;
-    }
+    // (the whole body does these: HeroState's modes 'sit' and 'cower', body.ts)
+    case 'sit': case 'duck': return;
     // a pole over the shoulder: one hand holds it, the other swings free
     case 'carry': d.arm('R', [0.34, -0.42, 0.8], [-0.34, 0.86, 0.3]); return;
     // the left tosses the pan, the right turns what is in it
@@ -116,18 +106,6 @@ export function work(d: Doll, job: Job, t: number): void {
     case 'wave': d.arm('R', [0.5, 0.55, 0.35], [0.5 * s(w * 3), 1, 0.12]); d.arm('L', [0.16, -0.88, 0.4], [-0.1, -0.25, 1]); return;
     // there! and a hand to the chest
     case 'point': { const j = 0.05 * s(w * 2); d.arm('R', [0.12, -0.12 + j, 1], [0.02, 0.02 + j, 1]); d.arm('L', [0.15, -0.9, 0.3], [-0.7, 0.45, 0.6]); return; }
-    // down on bent knees, the arms over the head
-    case 'duck': {
-      const { rig } = d, long = (a: string, b: string): number => rig.restPos[rig.id[a]].distanceTo(rig.restPos[rig.id[b]]), shake = 0.012 * s(w * 8);
-      d.hips.y -= long('thighL', 'shinL') * 0.62 + long('shinL', 'footL') * 0.36; d.hips.z -= 0.08;
-      d.solve();
-      for (const side of ['L', 'R'] as const) {
-        const x = Math.sign(rig.restPos[rig.id['thigh' + side]].x) || 1;
-        d.aim('thigh' + side, 'shin' + side, 0.22 * x, -0.38, 0.9); d.aim('shin' + side, 'foot' + side, 0, -0.64, -0.77); d.aim('foot' + side, 'toe' + side, 0.12 * x, -0.25, 1);
-        d.arm(side, [0.35, 0.35 + shake, 0.85], [-0.75, 0.6, -0.3 + shake]);
-      }
-      return;
-    }
     // a cord in both hands, and a pull on it now and then
     case 'kite': { const p = Math.max(0, s(w)) ** 3; d.arm('L', [0.12, -0.7, 0.6], [-0.2, 0.55, 0.8]); d.arm('R', [0.2, -0.45 - 0.35 * p, 0.7 - 0.5 * p], [-0.12, 0.75, 0.65]); return; }
     // on a rail, looking down at it all
