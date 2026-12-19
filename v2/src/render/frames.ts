@@ -20,6 +20,66 @@ export class FrameGovernor {
   }
 }
 
+/**
+ * Holds the frame rate by the number of pixels, and only by that: the one thing that costs the card most and shows least.
+ * It goes down when frames come late and the card is the reason, at once to what the card can do, within a second. It goes
+ * back up a step at a time, while the picture moves and nobody can tell; a step the card could not carry is tried again
+ * later and later, so the picture never swings between two sizes.
+ */
+export class PixelGovernor {
+  /** parts of the full pixel ratio (the eye sees one step of these in a still picture only with the two side by side) */
+  static readonly STEPS = [1, 0.9, 0.8, 0.71, 0.63, 0.56] as const;
+  /** (ms) what is looked at to go down; how long nothing is judged after a change; before going up, at first and at most */
+  static readonly LOOK = 700; static readonly SETTLE = 300; static readonly WAIT = 6000; static readonly LONGEST = 240_000;
+  step = 0;
+  private readonly gap: number;
+  private seen: { gap: number; late: boolean }[] = [];
+  /** (ms) since the last change, and since the last change or late frame */
+  private since = PixelGovernor.SETTLE;
+  private calm = 0;
+  /** how long to be calm before a step up to each size: a size the card could not carry is asked for three times as late */
+  private readonly wait: number[] = PixelGovernor.STEPS.map(() => PixelGovernor.WAIT);
+  /** the last change was a step up, and has not proved itself yet */
+  private tried = false;
+  constructor(fps: number) { this.gap = 1000 / fps; }
+
+  get scale(): number { return PixelGovernor.STEPS[this.step]; }
+  /** something other than play was on the screen: nothing of it counts */
+  forget(): void { this.seen.length = 0; }
+
+  /**
+   * Once a drawn frame: `gap` since the one before (ms), `own` the main thread's time in it, `card` from handing the last
+   * finished frame to the card until it was done (null: not known), `moving` if the view moves. True: the scale is another one now.
+   */
+  frame(gap: number, own: number, card: number | null, moving: boolean): boolean {
+    // (a trip to the background, or something built: no word on the card)
+    if (gap > 400) { this.forget(); return false; }
+    this.since += gap;
+    this.calm = gap > this.gap * 1.35 ? 0 : this.calm + gap;
+    if (this.since < PixelGovernor.SETTLE) return false;
+    // a late frame is the card's when it is still busy with a frame well after the next was due; not knowing, when the main
+    // thread was not
+    this.seen.push({ gap, late: gap > this.gap * 1.35 && (card === null ? own < this.gap * 0.7 : card > this.gap * 1.25) });
+    let span = 0, n = 0;
+    for (let i = this.seen.length - 1; i >= 0 && span < PixelGovernor.LOOK; i--) { span += this.seen[i].gap; n++; }
+    if (span < PixelGovernor.LOOK) return false;
+    this.seen.splice(0, this.seen.length - n);
+    if (this.seen.filter((f) => f.late).length >= 3) {
+      if (this.step === PixelGovernor.STEPS.length - 1) return false;
+      // as many pixels as fit, with a tenth to spare, and one step at the least
+      const fit = this.scale * Math.sqrt((this.gap * 0.9) / (span / n));
+      let to = this.step + 1;
+      while (to < PixelGovernor.STEPS.length - 1 && PixelGovernor.STEPS[to] > fit) to++;
+      if (this.tried) this.wait[this.step] = Math.min(this.wait[this.step] * 3, PixelGovernor.LONGEST);
+      return this.go(to, false);
+    }
+    if (this.tried && this.since > PixelGovernor.WAIT * 2) this.tried = false;
+    if (this.step && moving && this.calm > this.wait[this.step - 1]) return this.go(this.step - 1, true);
+    return false;
+  }
+  private go(step: number, tried: boolean): true { this.step = step; this.tried = tried; this.since = this.calm = 0; this.forget(); return true; }
+}
+
 /** Real time cut into ticks of M.tick, so the hero moves alike at any frame rate. */
 export class TickClock {
   private left = 0;

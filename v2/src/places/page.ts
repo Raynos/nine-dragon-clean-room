@@ -15,7 +15,7 @@ import { damp } from '../core/rng';
 import { livePanel } from '../dev/live';
 import { M } from '../metrics';
 import { FrameGovernor, TickClock } from '../render/frames';
-import type { Tier } from '../render/tier';
+import { fullRatio, type Tier } from '../render/tier';
 import { View, type Lens } from '../render/view';
 import { touchControls } from '../ui/touch';
 import { LIT, type Build, type Part, type Span } from './build';
@@ -73,7 +73,7 @@ export async function bootPlace(tier: Tier, q: URLSearchParams): Promise<void> {
   const hero = new Mover(place, spawn), rescue = new Rescue(hero, () => spawn), cam = new SpringCamera(phys), input = new Input(canvas);
   cam.yaw = place0.north ? 0 : Math.PI / 2; hero.facing = place0.north ? Math.PI : -Math.PI / 2;
   const drawTouch = touchControls(input, !shot && (matchMedia('(pointer: coarse)').matches || q.get('touch') === '1'));
-  const resize = (): void => view.resize(innerWidth, innerHeight, Math.min(devicePixelRatio, tier.maxDpr));
+  const resize = (): void => view.resize(innerWidth, innerHeight, fullRatio(tier, innerWidth, innerHeight, devicePixelRatio));
   addEventListener('resize', resize); resize();
   if (dress) await (await import('../look/placed')).PlaceLook.create({ renderer, view, tier, builds: [built], far: massing ? plainBlocks(new Set([id])) : undefined, at: spawn, body: true, hide: [grey.group, sun, sun.target, ...(massing ? [massing.group] : [])] });
   const draws = (): string => { const r = renderer.info.render; return `${r.drawCalls} draws, ${(r.triangles / 1000).toFixed(0)}k triangles`; };

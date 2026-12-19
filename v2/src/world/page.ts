@@ -30,9 +30,9 @@ import { massing } from '../places/massing';
 import { ears } from '../ground/ears';
 import { livePanel } from '../dev/live';
 import { M } from '../metrics';
-import { FrameGovernor, TickClock } from '../render/frames';
+import { FrameGovernor, PixelGovernor, TickClock } from '../render/frames';
 import { keepShaders } from '../render/keep';
-import type { Tier } from '../render/tier';
+import { fullRatio, type Tier } from '../render/tier';
 import { View } from '../render/view';
 import { cover, PLAY } from '../ui/cover';
 import { onSettings, openSettings } from '../ui/settings';
@@ -120,7 +120,10 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   const drawTouch = touchControls(input, !still && (matchMedia('(pointer: coarse)').matches || q.get('touch') === '1'));
   if (still) tag.style.display = 'none';
 
-  const resize = () => view.resize(innerWidth, innerHeight, Math.min(devicePixelRatio, tier.maxDpr));
+  // (?ratio=1.5: that pixel ratio and no governor, for a measurement or a picture)
+  const pixels = new PixelGovernor(tier.fps), fixed = Number(q.get('ratio')) || 0, queue = (renderer.backend as { device?: GPUDevice }).device?.queue ?? null;
+  let card = 0, drawn = 0, faceWas = 0;
+  const resize = () => view.resize(innerWidth, innerHeight, fixed || fullRatio(tier, innerWidth, innerHeight, devicePixelRatio) * pixels.scale);
   addEventListener('resize', resize);
   resize();
   // the game is played in the dressed city; a grey one is ?dress=0. The dressing follows the hero, so it starts where they stand
@@ -212,6 +215,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
     const dt = last ? Math.min((now - last) / 1000, 0.1) : 0;
     const gap = last ? now - last : Infinity;
     last = now;
+    const began = performance.now();
     if (stage !== 'play') prepare(now, gap); else fetching(dt);
     input.consumeLook(looked);
     if (!still) cam.turn(looked.x * (play?.slow ?? 1), looked.y * (play?.slow ?? 1));
@@ -245,6 +249,11 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
     town?.draw(play?.paused ? 0 : dt, lens.eye, folk());
     subs?.draw(dt);
     live?.(now);
+    // the picture's size follows what the card can carry, from the last frames behind the title on
+    const ended = performance.now(), face = cam.yaw + cam.pitch;
+    if (!fixed && (stage === 'play' || stage === 'even') && !cover.lost && pixels.frame(gap, drawn, queue && card, Math.abs(face - faceWas) > 0.004 || hero.speed > 3)) resize();
+    void queue?.onSubmittedWorkDone().then(() => { card = performance.now() - ended; }, () => {});
+    drawn = ended - began; faceWas = face;
     if (now - tagged > 250 && !still && (!play || dev)) {
       tagged = now;
       const at = where?.at(hero.pos.x, hero.pos.y + 1, hero.pos.z), d = at?.district ? PLAN!.districts.find((x) => x.id === at.district) : hand?.at(hero.pos);
@@ -252,5 +261,5 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
       tag.textContent = `${d?.name ?? 'In the Mass'}, height ${hero.pos.y.toFixed(0)} m at ${hero.pos.x.toFixed(0)}, ${hero.pos.z.toFixed(0)}\n${stream.holds(hero.pos, { x: 0, y: 0, z: 0 }) ? 'building the city' : `${hero.st}, ${hero.speed.toFixed(1)} m/s`}${time < said ? `\n${news}` : ''}${keys}`;
     }
   });
-  (window as any).__city = { play, hero, rides, rescue, stream, source, cam, place, input, renderer, view, look, spawn, sound, town };
+  (window as any).__city = { play, hero, rides, rescue, stream, source, cam, place, input, renderer, view, look, spawn, sound, town, pixels };
 }

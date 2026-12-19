@@ -64,6 +64,7 @@ export function makePost(renderer: THREE.WebGPURenderer, scene: THREE.Scene, cam
       const normalNode = sample((u: N) => unpackRGBToNormal(nTex.sample(u)));
       const aoPass: N = ao(depth, normalNode, camera);
       aoPass.resolutionScale = 0.5;
+      aoPass.samples.value = 8; // (of its 16: the rest comes over the frames)
       aoPass.useTemporalFiltering = true; // rides on TRAA (bible 10.1)
       aoPass.radius.value = 0.7;
       aoPass.thickness.value = 1.2;
