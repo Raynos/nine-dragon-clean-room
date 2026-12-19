@@ -114,7 +114,7 @@ export const TALK: readonly Talk[] = [
   { when: 'pass', say: ['porter.through'] }, { when: 'rain', say: ['bun.rain'] }, { when: 'rain', say: ['tiles.in'] }, { when: 'hero', say: ['shop.roofs'] }, { when: 'hero', say: ['granny.thin'] },
   { when: 'wave', say: ['granny.thin'] }, { when: 'wave', say: ['shop.deliver'] }, { when: 'wave', say: ['bun.hot'] },
 
-  { when: 'chat', say: ['granny.quilt'] }, { when: 'chat', say: ['tiles.pung', 'granny.hurry'] }, { when: 'chat', say: ['shop.late'] }, { when: 'chat', say: ['porter.floors', 'granny.thin'] },
+  { when: 'rain', say: ['granny.quilt'] }, { when: 'chat', say: ['tiles.pung', 'granny.hurry'] }, { when: 'chat', say: ['shop.late'] }, { when: 'chat', say: ['porter.floors', 'granny.thin'] },
 
   { when: 'falling', say: ['shop.falling'] }, { when: 'falling', say: ['granny.heads'] },
   { when: 'fight', say: ['porter.run'] }, { when: 'fight', say: ['bun.stall'] }, { when: 'after-fight', say: ['tiles.over'] },

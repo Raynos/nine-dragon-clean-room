@@ -64,9 +64,11 @@ export class StreetTalk {
       if (this.news && !ANSWERS.has(on.talk.when)) this.stop(); else return this.go(dt);
     }
     if (this.teller.now) return;
-    if ((this.quiet -= dt) > 0 && !this.news) return;
+    // (who waves has only a moment to call: that does not wait for the quiet to be over)
+    let waves = false;
+    if ((this.quiet -= dt) > 0 && !this.news) { for (const a of all) waves ||= a.job === 'wave' && a.far < REACH.wave; if (!waves) return; }
     const near = [...all].filter((a) => a.far < 18).sort((a, b) => a.far - b.far);
-    for (const whens of this.news ? [[this.news.when]] : FIRST) {
+    for (const whens of this.news ? [[this.news.when]] : waves ? [['wave' as const]] : FIRST) {
       const can = TALK.flatMap((talk) => { const who = whens.includes(talk.when) && this.may(talk, w) ? cast(talk, near) : null; return who ? [{ talk, who }] : []; });
       if (!can.length) continue;
       this.on = { ...this.rng.pick(can), i: -1, wait: 0 };
@@ -77,7 +79,7 @@ export class StreetTalk {
       return;
     }
     // nobody near has anything to say: look again in a moment
-    this.quiet = 1;
+    if (!waves) this.quiet = 1;
   }
   private may(t: Talk, w: Street): boolean {
     if ((t.after && !w.done(t.after)) || (t.until && w.done(t.until)) || (t.when === 'rain' && w.rain < 0.35)) return false;

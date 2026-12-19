@@ -59,6 +59,13 @@ describe('what the street says', () => {
     const { t } = await listen(circle(), 5), { said } = await listen(circle(), 2, {}, t, (s) => { if (s === 0) t.tell('falling'); });
     expect(said.map((s) => s.id).some((id) => id === 'shop.falling' || id === 'granny.heads')).toBe(true);
   });
+  it('who waves from a rail calls down at once, in the quiet between two things; and only they do', async () => {
+    const up = person('granny', 'watcher', 12), all = [...circle(), up], { said } = await listen(all, 12, {}, undefined, (s) => { (up as { job: string | null }).job = s > 0.5 && s < 3.7 ? 'wave' : null; });
+    expect(said[0]).toMatchObject({ id: 'granny.thin', by: up }); expect(said[0].at).toBeLessThan(2.6);
+    const on = person('granny', 'stroller', 12); (on as { job: string | null }).job = 'wave';
+    expect((await listen([on], 2.5)).said).toEqual([]);
+  });
+  it('nobody complains of the rain in the sun', async () => { expect((await listen(circle(), 400)).said.map((s) => s.id)).not.toContain('granny.quilt'); });
   it('nobody near, nobody talks; and from across the street it is not written', async () => {
     expect((await listen(circle().map((a) => ({ ...a, far: 30 })), 60)).said).toEqual([]);
     const call = person('bun', 'vendor', 12), { t } = await listen([call], 5);
