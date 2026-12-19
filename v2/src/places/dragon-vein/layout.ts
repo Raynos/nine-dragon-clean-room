@@ -125,7 +125,7 @@ function street(b: Build): void {
   const { lid, roof } = STREET;
   b.box('slab', [S0, X0], [lid, lid + 0.8], [Z0 - 0.5, M + 0.5]); b.beams('x', [S0, X0], [Z0, M], lid, 6, 0.9, 0.6);
   // the houses that carry the Vein: one storey and a roof
-  b.box('mass', [S0, X0], [F, roof - 0.2], [Z0, N - 0.7]); b.homes(X(N, 1), [S0, X0], F, ['TDwTDwT'], { back: 0.7, to: roof - 0.2, seed: 921, tint: 'amber', shade: 'ochre', pipes: false }); b.box('metal', [S0, X0], [roof - 0.2, roof], [Z0, N + 0.3]); b.homes(Z(S0, -1), [Z0, N], F, ['wDw'], { back: 0.2, to: roof - 0.2, seed: 922, shade: 'ochre' });
+  b.box('mass', [S0 + 0.2, X0 - 0.2], [F, roof - 0.2], [Z0, N - 0.7]); b.homes(X(N, 1), [S0, X0], F, ['TDwTDwT'], { back: 0.7, to: roof - 0.2, seed: 921, tint: 'amber', shade: 'ochre', pipes: false }); b.box('metal', [S0, X0], [roof - 0.2, roof], [Z0, N + 0.3]); b.homes(Z(S0, -1), [Z0, N], F, ['wDw'], { back: 0.2, to: roof - 0.2, seed: 922, shade: 'ochre' }); b.homes(Z(X0, 1), [Z0, N], F, ['wDW'], { back: 0.2, to: roof - 0.2, seed: 928, shade: 'ochre' });
   b.rail([S0 + 0.1, roof, N + 0.2], [X0, roof, N + 0.2]); b.rail([S0 + 0.06, roof, N], [S0 + 0.06, roof, N - 2.4]); b.rail([X0 - 0.06, roof, N], [X0 - 0.06, roof, N - 2.4]);
   wall(b, X(Z0, 1), [S0, X0], [roof, lid], 923, { shade: 'wall', flat: lid });
   // the south side, and Warm Row under it
@@ -204,7 +204,7 @@ function well(b: Build): void {
 function day(b: Build, id: string, [x, y, z]: P3, [nx, nz]: readonly [number, number], w: number, h: number, arrow: 'on' | 'left' | 'right'): void {
   const rx = nz, rz = -nx, at = (r: number, u: number, out: number): P3 => [x + rx * r + nx * out, y + u, z + rz * r + nz * out], s = h * 0.34, t = h * 0.13;
   b.mark({ kind: 'day-sign', at: [x, y - h / 2, z], yaw: Math.atan2(nx, nz), size: [w, h, 0.4], id }, () => {
-    b.beam('trim', at(-w / 2 - h * 0.1, 0, -0.1), at(w / 2 + h * 0.1, 0, -0.1), 0.16, h * 1.2, soft); b.beam('tube', at(-w / 2, 0, 0), at(w / 2, 0, 0), 0.12, h, soft);
+    b.beam('trim', at(-w / 2 - h * 0.1, 0, -0.1), at(w / 2 + h * 0.1, 0, -0.1), 0.16, h * 1.2, soft); b.beam('tube', at(-w / 2, 0, 0), at(w / 2, 0, 0), 0.12, h, soft); b.beam('red', at(-w / 2, 0, -0.2), at(w / 2, 0, -0.2), 0.08, h * 0.92, soft);
     const [tip, tail, p, q]: [number, number][] = arrow === 'on' ? [[0, s], [0, -s], [-s * 0.75, s * 0.2], [s * 0.75, s * 0.2]] : ((k): [number, number][] => [[k * s * 1.2, 0], [-k * s * 1.2, 0], [k * s * 0.4, s * 0.8], [k * s * 0.4, -s * 0.8]])(arrow === 'right' ? 1 : -1);
     for (const from of [tail, p, q]) b.beam('dark', at(from[0], from[1], 0.1), at(tip[0], tip[1], 0.1), t, t, soft);
   });

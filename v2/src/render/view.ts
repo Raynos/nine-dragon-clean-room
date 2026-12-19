@@ -80,7 +80,8 @@ export class View {
   private marks: { a: Anchor; mesh: THREE.Mesh }[];
   private cars: { g: THREE.Group; doors: THREE.Mesh[]; roof?: THREE.Mesh; walls?: THREE.Mesh[] }[][];
   private gates: THREE.Mesh[][][];
-  private far = new THREE.MeshStandardNodeMaterial({ color: 0x777b80, roughness: 0.6 });
+  // (a hold out of reach has a little light of its own: seen from below against a sunny street it is grey, never a black fleck)
+  private far = new THREE.MeshStandardNodeMaterial({ color: 0x777b80, roughness: 0.6, emissive: 0x777b80, emissiveIntensity: 0.55 });
   private marked = new THREE.MeshStandardNodeMaterial({ color: JADE, emissive: JADE, emissiveIntensity: 0.9 });
 
   constructor(readonly renderer: THREE.WebGPURenderer, tier: Tier, geo: PlaceGeo, private rides: Rides, private bare = false) {
