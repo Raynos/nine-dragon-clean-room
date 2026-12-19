@@ -2,7 +2,7 @@
 // plan.ts has the numbers and says why.
 import { Build, type Face, type P3, type Shade, type Span } from '../build';
 import type { PlaceDef } from '../types';
-import { BATH, BOX, BRIDGE, CANYON, CORNERS, DIAL, F, FOOT_AT, INNER, LIFE, MARKET, OUT, perches, PIPE_JOIN, RISE, SCAFFOLD, SOUPS, spots, STAGE, STEAM, STREET, TUNNEL, UNDER, VEIN, WARM, WELL, WIDE, YARD } from './plan';
+import { BATH, BOX, BRIDGE, CANYON, CORNERS, DIAL, F, FOOT_AT, INNER, LIFE, MARKET, OUT, perches, PIPE_JOIN, RISE, SCAFFOLD, SOUPS, spots, STAGE, STEAM, STREET, TUNNEL, UNDER, VEIN, VENTS, WARM, WELL, WIDE, YARD } from './plan';
 
 const X = (at: number, out: 1 | -1): Face => ({ along: 'x', at, out }), Z = (at: number, out: 1 | -1): Face => ({ along: 'z', at, out }), soft = { soft: true } as const;
 const [X0, X1] = YARD.x, [Z0, Z1] = YARD.z, [S0] = STREET.x, [N, M] = STREET.z, [W0, W1] = WELL.x, [WN, WS] = WELL.z, TOP = VEIN.top;
@@ -44,7 +44,7 @@ function pipe(b: Build, p: P3, q: P3, r: number, gap = 8, { bare = [], ...how }:
   for (let i = bare.includes(0) ? 1 : 0; i <= n - (bare.includes(1) ? 1 : 0); i++) { const t = Math.min(l - 0.35, Math.max(0.35, (i / n) * l)); b.beam('trim', at(t - 0.35), at(t + 0.35), 2 * r + 0.5, 2 * r + 0.5, { drum: true, soft: true }); }
 }
 /** a lamp on a red post, beside the way on */
-function post(b: Build, x: number, z: number, y = F): void { b.box('red', [x - 0.12, x + 0.12], [y, y + 3.2], [z - 0.12, z + 0.12]); b.box('gold', [x - 0.28, x + 0.28], [y + 3.2, y + 3.9], [z - 0.28, z + 0.28], { soft: true, veil: true }); b.box('red', [x - 0.42, x + 0.42], [y + 3.9, y + 4.05], [z - 0.42, z + 0.42], soft); }
+function post(b: Build, x: number, z: number, y = F): void { b.box('red', [x - 0.12, x + 0.12], [y, y + 3.2], [z - 0.12, z + 0.12]); b.box('glow', [x - 0.28, x + 0.28], [y + 3.2, y + 3.9], [z - 0.28, z + 0.28], { soft: true, veil: true }); b.box('red', [x - 0.42, x + 0.42], [y + 3.9, y + 4.05], [z - 0.42, z + 0.42], soft); }
 /** a red hand wheel on its stem: the middle of it, which way it looks */
 function wheel(b: Build, at: P3, out: readonly [number, number], r: number, id: string): void {
   const [x, y, z] = at, p = (u: number, v: number, w: number): P3 => [x + out[0] * w - out[1] * u, y + v, z + out[1] * w + out[0] * u];
@@ -91,7 +91,7 @@ function canyon(b: Build): void {
   wall(b, Z(c0, 1), [z0, z1], [floor, top], 904, { shade: 'mint' }); wall(b, Z(c1, -1), [z0, z1], [floor, top], 905, { shade: 'wall' });
   // the Pipe Gate: high enough that the Dial stands in it, seen from the bridge; the name of the place over its beam
   b.mark({ kind: 'pipe-gate', at: [-113, F, z0 - 0.4], yaw: 0, size: [9, 12, 1.2], id: 'pipe-gate' }, () => {
-    for (const x of [b0 - 0.7, b1 + 0.7]) { b.box('red', [x - 0.45, x + 0.45], [F, F + 9.6], [z0 - 1, z0 - 0.1]); b.box('slab', [x - 0.6, x + 0.6], [F, F + 0.8], [z0 - 1.1, z0]); b.box('gold', [x - 0.35, x + 0.35], [F + 4.4, F + 5.2], [z0 - 0.05, z0 + 0.5], soft); }
+    for (const x of [b0 - 0.7, b1 + 0.7]) { b.box('red', [x - 0.45, x + 0.45], [F, F + 9.6], [z0 - 1, z0 - 0.1]); b.box('slab', [x - 0.6, x + 0.6], [F, F + 0.8], [z0 - 1.1, z0]); b.box('glow', [x - 0.35, x + 0.35], [F + 4.4, F + 5.2], [z0 - 0.05, z0 + 0.5], soft); }
     b.box('red', [b0 - 1.6, b1 + 1.6], [F + 9.6, F + 10.2], [z0 - 0.9, z0 - 0.2], soft); b.box('sign', [-115.6, -110.4], [F + 10.2, F + 12], [z0 - 0.5, z0 - 0.2], soft);
   });
   b.rail([g0, F, z0 - 0.06], [b0 - 0.3, F, z0 - 0.06], { shade: 'red' }); fence(b, [g0, F, z0], [b0 - 0.3, F, z0], 19); b.rail([b1 + 0.3, F, z0 - 0.06], [X1, F, z0 - 0.06], { shade: 'red' }); fence(b, [b1 + 0.3, F, z0], [X1, F, z0], 19);
@@ -166,9 +166,13 @@ function stage(b: Build): void {
   b.plate('metal', [x0, x1], TOP, [z0, z1], 0.5); for (const x of [x0 + 0.5, x1 - 0.5]) b.beam('red', [x, F + 6, VEIN.z + VEIN.r], [x, TOP - 0.5, z1 - 0.4], 0.3, 0.3, soft);
   low(b, [x0, x1], -129.6, TOP, z1 - 0.06, 'red'); b.rail([x0 + 0.06, TOP, VEIN.side[1]], [x0 + 0.06, TOP, z1], { shade: 'red' }); b.rail([x1 - 0.06, TOP, SCAFFOLD.z[1]], [x1 - 0.06, TOP, z1], { shade: 'red' }); b.rail([x1 - 0.06, TOP, z0], [x1 - 0.06, TOP, SCAFFOLD.z[0]], { shade: 'red' });
   b.mark({ kind: 'dial', at: [dx, dy, dz], yaw: 0, size: [2 * r, 2 * r, 1], id: 'the-dial' }, () => {
-    b.beam('gold', [dx, dy, dz - 0.5], [dx, dy, dz], 2 * r, 2 * r, { drum: true }); b.beam('sign', [dx, dy, dz], [dx, dy, dz + 0.1], 2 * r - 1, 2 * r - 1, { drum: true, soft: true }); b.beam('red', [dx - 0.5, dy - 0.5, dz + 0.2], [dx + 2.1, dy + 2, dz + 0.2], 0.34, 0.1, soft); b.beam('trim', [dx, dy, dz + 0.1], [dx, dy, dz + 0.35], 0.9, 0.9, { drum: true, soft: true });
-    for (let i = 0; i <= 10; i++) { const a = -Math.PI / 4 + (i / 10) * 1.5 * Math.PI, c = Math.cos(a), s = Math.sin(a); b.beam(i > 7 ? 'red' : 'dark', [dx - c * 2.7, dy + s * 2.7, dz + 0.14], [dx - c * 3.3, dy + s * 3.3, dz + 0.14], 0.18, 0.06, soft); }
+    const k = r / 4; b.beam('gold', [dx, dy, dz - 0.5], [dx, dy, dz], 2 * r, 2 * r, { drum: true }); b.beam('sign', [dx, dy, dz], [dx, dy, dz + 0.1], 2 * r - 1, 2 * r - 1, { drum: true, soft: true }); b.beam('red', [dx - 0.5 * k, dy - 0.5 * k, dz + 0.2], [dx + 2.1 * k, dy + 2 * k, dz + 0.2], 0.34 * k, 0.1, soft); b.beam('trim', [dx, dy, dz + 0.1], [dx, dy, dz + 0.35], 0.9 * k, 0.9 * k, { drum: true, soft: true });
+    for (let i = 0; i <= 10; i++) { const a = -Math.PI / 4 + (i / 10) * 1.5 * Math.PI, c = Math.cos(a), s = Math.sin(a); b.beam(i > 7 ? 'red' : 'dark', [dx - c * 2.7 * k, dy + s * 2.7 * k, dz + 0.14], [dx - c * 3.3 * k, dy + s * 3.3 * k, dz + 0.14], 0.18 * k, 0.06, soft); }
   });
+  b.mark({ kind: 'bulbs', at: [dx, dy, dz + 0.1], yaw: 0, size: [2 * r, 2 * r, 0.3], id: 'the-dial@bulbs' }, () => {
+    for (let i = 0; i < 24; i++) { const a = (i / 24) * 2 * Math.PI, x = dx + Math.cos(a) * (r - 0.25), y = dy + Math.sin(a) * (r - 0.25); b.box('lamp', [x - 0.17, x + 0.17], [y - 0.17, y + 0.17], [dz, dz + 0.3], soft); }
+  });
+  for (const [i, [x, z]] of VENTS.entries()) b.mark({ kind: 'steam', at: [x, F, z], yaw: 0, size: [2.8, 8, 2.8], id: `yard-steam ${i}` }, () => { b.drum('trim', x, [F, F + 0.1], z, 1.4, soft); b.drum('cold', x, [F + 0.1, F + 0.13], z, 1.1, soft); });
   // (where it goes down: a lit edge between two lamps)
   for (const s of SCAFFOLD.z) post(b, x1 - 0.5, s + (s < -25 ? -0.3 : 0.3), TOP); b.box('gold', [x1 - 0.5, x1 - 0.1], [TOP, TOP + 0.03], SCAFFOLD.z, soft);
   // Ma's scaffold: from the stage down to the yard, a jump at a time, and as easily up

@@ -103,8 +103,15 @@ export interface HeroState {
   wind?: Vec3Like | null;
   /** 0..1 how hot the vibro-edge glows. */
   edgeGlow?: number;
-  /** 0..1 loudness, for a bark with no speech track: the mouth moves to it. */
+  /** 0..1 loudness, for a bark with no speech track: the mouth moves to it, and the hands (see `speak`). */
   talk?: number;
+  /**
+   * Over 0 while they are the one speaking. A hand comes up and beats with the voice. (`talk`, or mouth shapes in `face`,
+   * say the same without it; a line with no voice needs it.)
+   */
+  speak?: number;
+  /** Over 0 while somebody is speaking to them: they nod, do something with their arms and shift their weight. */
+  listen?: number;
   /** What the face is doing: speech shapes and feeling (anim/face.ts). Omit and it rests, blinks and breathes. */
   face?: FacePose | null;
   /** Where the eyes look, in the world; they move apart from the head. Omit and they follow `lookAt`, or wander. */

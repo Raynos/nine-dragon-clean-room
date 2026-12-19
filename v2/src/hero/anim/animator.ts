@@ -44,6 +44,31 @@ export function gait(speed: number, sprint: boolean, slope = 0) {
 
 const _v = new Vector3(), _w = new Vector3(), _q = new Quaternion(), _aim = new Vector3(), _blade = new Vector3(), _edge = new Vector3(), _hp = new Vector3();
 
+/**
+ * The body's weight against a change of speed (the animator's `sway`). A push of 1 m/s2 leans it `gain` rad/s2; the spring
+ * (`k`, `c`: nine turns a second, a little over half damped) brings it back. A run stopped dead (6.3 m/s lost in a tenth of
+ * a second) leans it back about 0.15 rad, most a little over a tenth of a second later, and it rocks 0.02 past upright before
+ * it rests. `most`: the hardest push it feels, m/s2; `far`: the furthest it leans, rad; `shift`, `sit`: how far the hips go
+ * with the lean and how far down, metres a radian for a body 1.75 m tall; `brake`: how much further down when it leans back.
+ */
+export const SWAY = { k: 81, c: 9.9, gain: 0.42, most: 70, far: 0.24, shift: 0.22, sit: 0.25, brake: 0.4 };
+/**
+ * The legs' spring on landing: `take` of the fall's speed goes into it, and it gives about 11 cm under a jump's 4.9 m/s
+ * (it was 1.5 cm: nobody was seen to land); `most` is the most speed it takes, so a long fall, which has a pose of its
+ * own for the knees, does not fold them shut.
+ */
+/**
+ * Talking and listening (Animator.converse). `hand`: a speaker's hand at rest in a gesture, as the upper arm forward and out,
+ * the elbow's bend and the forearm's turn (rad); `beat`: how far the elbow opens, the head dips and the chest goes on a loud
+ * sound. `nod`: a listener's nod (rad), `nods` and `hold`: the least and the spread of seconds between nods, and between
+ * changes of the arms. `arms`: the listener's arms, the same four numbers. `shift`: how much further the weight goes over.
+ */
+export const CONVERSE = {
+  hand: [0.56, 0.26, 1.6, 0.1], beat: [0.42, 0.1, 0.045], nod: 0.2, nods: [2.2, 2.6], hold: [5, 4], shift: 0.6,
+  arms: { fold: [0.32, 0.12, 1.72, 1.25], hip: [-0.28, 0.5, 1.55, 1.0], back: [-0.32, 0.1, 0.95, 2.5] },
+};
+const TRUNK_ONLY: ReadonlySet<string> = new Set(['nod', 'shift', 'tilt', 'lean', 'bounce', 'sigh']);
+export const LAND = { k: 75, damp: 0.75, take: 0.48, most: 3.4 };
 /** seconds to sit down, to stand up, to drop into a cower or to come out of one */
 const SEAT_TIME = 0.45;
 /** how far the heels come up when it is down on them */
@@ -74,6 +99,7 @@ export class Animator {
   private wStiff = 0; private sinceLand = 9;
   private wAir = 0; private wDown = 0; private wCarry = 0; private wGlide = 0; private wDive = 0; private wZip = 0; private wDodge = 0; private wStun = 0; private wClimb = 0; private wLadder = 0; private wArmed = 0;
   private stunT = 0; private downT = 9; private downUp = Infinity; private airT = 0; private wasGrounded = true; private lastVy = 0;
+  private tailOn = false; private readonly tail: NonNullable<HeroState['action']> = { name: 'slash1', t: 0 };
   private land = 0; private landV = 0; private drop = 0; private wasMoving = false;
   private support = 1; private supportT = 4; private shift = 0;
   private lookYaw = 0; private lookPitch = 0; private glanceYaw = 0; private glancePitch = 0; private glanceT = 1;
@@ -82,7 +108,18 @@ export class Animator {
   private restBall: Record<Side, Vector3>; private restVec: Record<Side, Vector3>;
   private ballH: number; private s: number; private legMax: number;
   private runBlend = 0;
+  /** the weight of the body: which way it leans against a change of speed, as a turn (rad) along the world's x and z, and how
+   *  fast that is changing. A spring, so it comes a moment after the push and swings back past upright before it rests. */
+  private swayX = 0; private swayZ = 0; private swayVX = 0; private swayVZ = 0;
+  /** how much of a stride is in the arms and the hips, 0 to 1: it follows the speed, a little late */
+  private amp = 0;
   private lx = 0; private ly = 0; private lz = 0;
+  /** talking and listening (converse()): how much they speak, how loud just now, how much they listen */
+  private spk = 0; private loud = 0; private lis = 0; private cv = 0;
+  /** the speaker's hands: until the next change of them (s), which (0 right, 1 left, 2 both, 3 neither), how much of each is up, and a lean of the head */
+  private cvT = 0; private cvHands = 3; private cvR = 0; private cvL = 0; private cvTilt = 0;
+  /** the listener's: until the next nod and the next change of arms (s), the nod's clock (under 0: none) and count, the arms (CONVERSE.arms) and how much of each */
+  private nodT = 1; private nod = -1; private nodN = 1; private lsT = 0; private lsArms = 0; private readonly lsW = [0, 0, 0, 0]; private lsTilt = 0;
 
   /** 0 upright .. 1 bent with age. */
   stoop = 0;
@@ -117,8 +154,10 @@ export class Animator {
     if (jx * jx + jy * jy + jz * jz > 2.25) for (const sd of SIDES) { const f = this.feet[sd]; f.x += jx; f.y += jy; f.z += jz; f.fx += jx; f.fy += jy; f.fz += jz; }
     this.lx = st.pos.x; this.ly = st.pos.y; this.lz = st.pos.z;
     this.t += dt;
+    let pushX = 0, pushZ = 0;
     if (dt > 0) {
-      this.ax = damp(this.ax, (vx - this.pvx) / dt, 9, dt); this.az = damp(this.az, (vz - this.pvz) / dt, 9, dt);
+      pushX = (vx - this.pvx) / dt; pushZ = (vz - this.pvz) / dt;
+      this.ax = damp(this.ax, pushX, 9, dt); this.az = damp(this.az, pushZ, 9, dt);
       this.yawRate = damp(this.yawRate, wrap(st.facing - this.pFacing) / dt, 10, dt);
     }
     this.pvx = vx; this.pvz = vz; this.pFacing = st.facing;
@@ -127,6 +166,20 @@ export class Animator {
 
     // ---- which pose owns the body
     const m = st.mode, onGround = seated || (st.grounded && (m === 'move' || m === 'stun' || m === 'dodge' || m === 'down'));
+    // ---- weight. Whoever moves them stops and turns them in a tenth of a second, which is right for the thumb and wrong for
+    // the eye: nothing that heavy does it. So the body answers a moment late and for half a second: it leans against the
+    // change (back into a stop, forward into a start, into a turn), sits into it, and comes back a little past upright.
+    {
+      const live = onGround && m === 'move' && !seated, mag = Math.hypot(pushX, pushZ), cut = live && mag > 1e-6 ? Math.min(1, SWAY.most / mag) : 0;
+      for (let left = Math.min(dt, 0.1); left > 1e-6; left -= 1 / 90) {
+        const h = Math.min(left, 1 / 90);
+        this.swayVX += (-SWAY.k * this.swayX - SWAY.c * this.swayVX + SWAY.gain * pushX * cut) * h; this.swayVZ += (-SWAY.k * this.swayZ - SWAY.c * this.swayVZ + SWAY.gain * pushZ * cut) * h;
+        this.swayX += this.swayVX * h; this.swayZ += this.swayVZ * h;
+      }
+      const far = Math.hypot(this.swayX, this.swayZ);
+      if (far > SWAY.far) { this.swayX *= SWAY.far / far; this.swayZ *= SWAY.far / far; }
+    }
+    const swayF = this.swayX * sinF + this.swayZ * cosF, swayS = this.swayX * cosF - this.swayZ * sinF, sat = Math.hypot(swayF, swayS);
     this.wSit = clamp(this.wSit + (m === 'sit' ? dt : -dt) / SEAT_TIME, 0, 1); this.wCower = clamp(this.wCower + (m === 'cower' ? dt : -dt) / SEAT_TIME, 0, 1);
     if (m === 'sit') this.seat = st.seat ?? 0.46;
     // (a jiangshi: carry 'claws'. Standing or in the air it is a plank; knocked down it lies as anybody does)
@@ -152,12 +205,12 @@ export class Animator {
     this.flip = Math.max(0, this.flip - dt * 2.6);
     // landing: the legs take the fall on a spring
     if (st.grounded && !this.wasGrounded) {
-      this.landV -= clamp(-this.lastVy, 0, 30) * 0.085;
+      this.landV -= LAND.most * Math.tanh((clamp(-this.lastVy, 0, 30) * LAND.take) / LAND.most);
       this.plantBoth(st, gnd);
       if (speed > 0.6) this.phase = gait(speed, !!st.sprinting).duty * 0.5;
     }
     this.wasGrounded = st.grounded; this.lastVy = st.vel.y;
-    const k = 120, c = 2 * 0.89 * Math.sqrt(k);
+    const k = LAND.k, c = 2 * LAND.damp * Math.sqrt(k);
     this.landV += (-k * this.land - c * this.landV) * dt; this.land = clamp(this.land + this.landV * dt, -0.42, 0.06);
 
     // ---- on foot
@@ -170,19 +223,24 @@ export class Animator {
     const moving = speed > 0.3 && !seated;
     // (seated, the feet are put where a sitter's are, further down; cowering, they stay where they stand)
     if (seated || stiff) { /* held */ } else if (onGround) this.stepFeet(dt, st, g, moving, gnd); else { this.feet.L.planted = this.feet.R.planted = false; this.feet.L.slid = this.feet.R.slid = 0; }
-    const amp = ss(0.25, 1.4, speed), th = this.phase * TAU;
+    // (the arms and the hips do not stop with the feet: a stride's swing dies away over a quarter of a second)
+    { const want = ss(0.25, 1.4, speed); this.amp = dt > 0 ? damp(this.amp, want, want > this.amp ? 16 : 8, dt) : want; }
+    const amp = this.amp, th = this.phase * TAU;
 
     // idle: weight settles on one leg, then the other
     this.supportT -= dt;
+    // (in a talk sooner and further: somebody who listens does not stand evenly on two feet for a minute)
+    if (this.cv > 0.5 && this.supportT > 3.4) this.supportT = 1.4 + this.r() * 2;
     if (this.supportT < 0 && !moving) { this.support = -this.support; this.supportT = 4 + this.r() * 7; }
     this.shift = damp(this.shift, moving ? 0 : this.support, 1.6, dt);
-    const breath = Math.sin(this.t * 1.7), idle = 1 - amp, sh = this.shift * idle;
+    const breath = Math.sin(this.t * 1.7), idle = 1 - amp, sh = this.shift * idle * (1 + CONVERSE.shift * this.cv);
 
     p.hips.set(sh * 0.046 * s + amp * 0.018 * s * (1 - run) * Math.sin(th - 0.3), 0, 0);
     const bobA = lerp(0.022, -0.045, run) * s * amp;
     p.hips.y = bobA * Math.cos(2 * (th - Math.PI * g.duty)) - amp * lerp(0.012, 0.035, run) * s - idle * (0.012 + 0.012 * Math.abs(sh)) * s + this.land;
-    const leanF = clamp(af * 0.011, -0.16, 0.2) + amp * lerp(0.035, 0.2, run) + sprint * 0.1;
-    const leanS = clamp(-as * 0.008 - this.yawRate * speed * 0.006, -0.3, 0.3);
+    p.hips.x += swayS * SWAY.shift * s; p.hips.z += swayF * SWAY.shift * s; p.hips.y -= (sat * SWAY.sit + Math.max(0, -swayF) * SWAY.brake) * s;
+    const leanF = clamp(af * 0.011, -0.16, 0.2) + amp * lerp(0.035, 0.2, run) + sprint * 0.1 + swayF;
+    const leanS = clamp(-as * 0.008 - this.yawRate * speed * 0.006, -0.3, 0.3) - swayS;
     const pelYaw = -amp * lerp(0.11, 0.2, run) * Math.cos(th - 0.2);
     p.hipsRot.set(leanF * 0.45 - this.land * 0.5, pelYaw + sh * 0.07, leanS * 0.5 + amp * lerp(0.05, 0.035, run) * Math.sin(th - 0.2) + sh * 0.085);
     p.spine.set(leanF * 0.3 + breath * 0.008, -pelYaw * 0.8, leanS * 0.25 - sh * 0.05 - amp * 0.025 * Math.sin(th - 0.2));
@@ -219,8 +277,18 @@ export class Animator {
     if (this.wClimb > 0.002) { this.poseClimb(this.tmp, st, dt, false); p.lerp(this.tmp, this.wClimb); }
     if (this.wLadder > 0.002) { this.poseClimb(this.tmp, st, dt, true); p.lerp(this.tmp, this.wLadder); }
 
+    this.converse(dt, st, p, (m === 'move' && st.grounded && !moving) || m === 'sit');
+
     // ---- the sword in hand, then any one-shot move
-    const act = st.action && st.action.t < ACTIONS[st.action.name].dur ? st.action : null;
+    let act = st.action && st.action.t < ACTIONS[st.action.name].dur ? st.action : null;
+    // A cut the fight has done with is not done with by the body. The fight lets go of a move when the next may begin, which
+    // is at the bottom of the cut: let go of there, he was upright again in one picture. The body plays the rest of it out
+    // on its own clock (twice as fast if he is off at a run), unless something else takes him first.
+    if (act) { this.tailOn = act.name === 'slash1' || act.name === 'slash2' || act.name === 'slash3'; this.tail.name = act.name; this.tail.t = act.t; }
+    else if (this.tailOn) {
+      this.tail.t += dt * (moving ? 2.2 : 1);
+      if (this.tail.t >= ACTIONS[this.tail.name].dur || m !== 'move' || !st.grounded) this.tailOn = false; else act = this.tail;
+    }
     const carry = st.carry ?? this.carry;
     this.wArmed = damp(this.wArmed, st.armed && m !== 'glide' && m !== 'climb' && m !== 'ladder' ? 1 : 0, carry ? 6 : 12, dt);
     this.wCarry = damp(this.wCarry, carry && m !== 'down' ? 1 : 0, 10, dt);
@@ -321,7 +389,9 @@ export class Animator {
         const dh2 = (a.x - h.x) * (a.x - h.x) + (a.z - h.z) * (a.z - h.z), L = this.legMax;
         const top = dh2 < L * L ? a.y + Math.sqrt(L * L - dh2) : a.y + 0.2 * L;
         const want = h.y - top;
-        if (f.planted || f.u > 0.85 || f.u < 0.1) need = Math.max(need, want); else need = Math.max(need, want - 0.08 * s);
+        // (a foot in the air does not pull the hips down after it: a leg trails at full stretch, it is the standing one
+        // that has to reach the ground, and the one about to)
+        need = Math.max(need, f.planted ? want : (want - 0.08 * s) * Math.max(ss(0.12, 0, f.u), ss(0.75, 1, f.u), 0.25));
       }
       need = clamp(need, 0, 0.32 * s);
       this.drop = need > this.drop ? damp(this.drop, need, 40, dt) : damp(this.drop, need, 9, dt);
@@ -388,7 +458,7 @@ export class Animator {
       this.phase = (g.duty - 0.001 + (back(this.feet.L) <= back(this.feet.R) ? 0 : 0.5)) % 1;
     }
     this.wasMoving = moving;
-    const prev = this.phase;
+    let prev = this.phase;
     if (moving) this.phase = (this.phase + g.hz * dt) % 1;
     for (const sd of SIDES) {
       const f = this.feet[sd], off = sd === 'L' ? 0 : 0.5, rb = this.restBall[sd];
@@ -416,10 +486,28 @@ export class Animator {
           // the gait lifts it at the end of its stance; a foot left too far behind lifts early
           const behind = -((f.x - st.pos.x) * vx + (f.z - st.pos.z) * vz) / speed, half = (speed * g.duty) / g.hz / 2;
           // the gait lifts it at the end of its stance; a foot the body has left behind lifts whatever the beat says
-          const late = behind > half + (0.09 * g.run + 0.05) * s && f.stance > 0.02 && (g.duty < 0.5 || other.planted || other.u > 0.6);
-          lift = (p0 < g.duty && p1 >= g.duty) || late;
-          if (late && !(p1 >= g.duty)) this.phase = (g.duty + (sd === 'L' ? 0 : 0.5)) % 1;
-          if (lift) { f.dur = clamp((1 - g.duty) / g.hz, 0.12, 0.5); f.lift = (lerp(0.07, 0.3, g.run) + (st.sprinting ? 0.08 : 0)) * s; }
+          // (or to one side of it: after a cut the foot is out beside the body, not behind it, and the hips were sinking to
+          // keep hold of it)
+          const wide = Math.hypot(f.x - st.pos.x, f.z - st.pos.z) > 0.7 * s && behind > 0.05 * s;
+          // (it is asked where the foot will be half a picture on: at thirty pictures a second a runner goes 20 cm in one, and
+          // a foot let go only once it was too far was by then a leg's length behind, on the ground)
+          const late = (behind + speed * dt * 0.5 > half + (0.09 * g.run + 0.05) * s || wide) && f.stance > 0.02 && (g.duty < 0.5 || other.planted || other.u > 0.6);
+          const byBeat = p0 < g.duty && p1 >= g.duty;
+          lift = byBeat || late;
+          if (lift) { f.dur = clamp((1 - g.duty) / g.hz, 0.12, 0.5); f.lift = (lerp(0.07, 0.35, g.run) + (st.sprinting ? 0.07 : 0)) * s; }
+          if (late && !byBeat) {
+            // A foot left behind lifts off the beat, so the beat is moved to where this foot's swing will end: it comes down
+            // on it. The other foot, if it is in the air, is hurried or held so that it comes down on its own beat as well.
+            // (Without that the two were never half a stride apart again: one stood too long, the other too short, and a run
+            // was a gallop with both legs trailing.) Left behind with the other foot behind too (a turn about, a cut to one
+            // side) it does not come through at a stride's leisure: it is snatched up and put down.
+            // (the right foot has not been moved yet in this picture: in the air it is where it was, a step of the body back)
+            const ahead = ((other.x - st.pos.x) * vx + (other.z - st.pos.z) * vz) / speed + (sd === 'L' && !other.planted ? speed * dt : 0);
+            if (ahead < -0.25 * s || wide) { f.dur = clamp(f.dur * 0.5, 0.14, 0.24); f.lift *= 0.7; }
+            const off = sd === 'L' ? 0 : 0.5;
+            this.phase = (((1 - f.dur * g.hz - off) % 1) + 1) % 1; prev = this.phase;
+            if (!other.planted && other.u < 0.95) other.dur = clamp((1 - ((this.phase + 0.5 - off) % 1)) / g.hz / (1 - other.u), 0.1, 0.6);
+          }
         } else if (other.planted || other.u > 0.7) {
           const err = Math.hypot(f.x - tx, f.z - tz), yawErr = Math.abs(wrap(f.yaw - st.facing));
           const oErr = Math.hypot(other.x - (2 * st.pos.x - tx), other.z - (2 * st.pos.z - tz));
@@ -427,7 +515,12 @@ export class Animator {
           if (lift && !other.planted) lift = other.u > 0.9;
           if (lift) { f.dur = clamp(0.2 + err * 0.25, 0.2, 0.34); f.lift = clamp(0.03 + err * 0.12, 0.03, 0.09) * s; }
         }
-        if (lift) { f.planted = false; f.u = 0; f.fx = f.x; f.fy = f.y; f.fz = f.z; f.fyaw = f.yaw; f.fslope = f.slope; f.ox = f.x - st.pos.x; f.oz = f.z - st.pos.z; }
+        if (lift) {
+          f.planted = false; f.u = 0; f.fx = f.x; f.fy = f.y; f.fz = f.z; f.fyaw = f.yaw; f.fslope = f.slope; f.ox = f.x - st.pos.x; f.oz = f.z - st.pos.z;
+          // (no further off than a leg trails: it is in the air now, and whatever it was left behind by is not drawn out)
+          const far = Math.hypot(f.ox, f.oz), most = 0.54 * s;
+          if (moving && far > most) { f.ox *= most / far; f.oz *= most / far; }
+        }
       }
       if (!f.planted) {
         f.u = Math.min(1, f.u + dt / f.dur);
@@ -435,7 +528,7 @@ export class Animator {
         const rise = f.ty - f.fy, run = g.run * (moving ? 1 : 0);
         // the swing is drawn from the body, not the ground: the foot trails, folds up behind, then comes
         // through under the hips to where it will land. (Drawn across the ground it reached a stride ahead.)
-        const w = clamp((f.u - 0.12 * run) / (1 - 0.12 * run), 0, 1), e = w * w * (3 - 2 * w);
+        const w = clamp((f.u - 0.04 * run) / (1 - 0.04 * run), 0, 1), e = w * w * (3 - 2 * w);
         const lx = tx - left0 * vx - st.pos.x, lz = tz - left0 * vz - st.pos.z;
         const trail = moving ? -0.1 * run * s * Math.sin(Math.PI * Math.min(1, f.u / 0.5)) / Math.max(speed, 1) : 0;
         f.x = st.pos.x + lerp(f.ox, lx, e) + vx * trail; f.z = st.pos.z + lerp(f.oz, lz, e) + vz * trail;
@@ -480,6 +573,64 @@ export class Animator {
 
   // ------------------------------------------------------------ poses
 
+  /**
+   * Nobody who talks, or is talked to, stands like a post. Whoever speaks (`speak`, `talk` or a mouth that moves) has a hand up that beats
+   * with the voice, one hand, the other, both or neither for a phrase at a time, and a head that goes with it. Whoever
+   * listens (`listen`) nods, a nod or two every few seconds, and does something with the arms: folds them, puts a hand on
+   * a hip, puts both behind the back. Both shift their weight sooner and further. It is made to be read from a street's
+   * width away, where a body is 85 pixels tall on a phone: a hand has to travel, a tilt of the head is nothing.
+   * A one-shot move takes the arms from it while it plays; what a hand carries keeps that hand.
+   */
+  private converse(dt: number, st: HeroState, p: Pose, still: boolean) {
+    // (a line with a speech track has no loudness: its mouth shapes come in `face`, and the jaw is how loud it is; a line
+    // with no voice at all has only `speak`, and beats to a rhythm of its own)
+    const f = st.face, shapes = f ? Math.max((f.jaw ?? 0) * 1.5, f.round ?? 0, f.funnel ?? 0, (f.wide ?? 0) * 0.7) : 0, told = (st.speak ?? 0) > 0;
+    const mute = told && shapes < 0.04 && (st.talk ?? 0) < 0.02 ? 0.3 + 0.7 * Math.max(0, Math.sin(this.t * 7.3) * Math.sin(this.t * 2.1 + 1)) : 0;
+    const C = CONVERSE, talk = Math.max(st.talk ?? 0, Math.min(1, shapes), told ? 0.05 : 0, mute), carry = st.carry ?? this.carry, onLeft = carry === 'kettle' || carry === 'paddle' || carry === 'lantern';
+    const may = still && !st.armed && (carry == null || onLeft);
+    this.spk = damp(this.spk, may && talk > 0.02 ? 1 : 0, talk > 0.02 ? 9 : 1.4, dt);
+    this.loud = damp(this.loud, talk, 16, dt);
+    this.lis = damp(this.lis, may && (st.listen ?? 0) > 0 && talk <= 0.02 ? 1 : 0, 3, dt);
+    const sk = this.spk, ls = this.lis * (1 - sk);
+    this.cv = Math.max(sk, ls);
+    // (a nod, a tilt, a lean are the trunk's: the hands go on under them)
+    const a = st.action, arms = a && a.t < ACTIONS[a.name].dur && !TRUNK_ONLY.has(a.name) ? 0 : 1;
+    this.cvT -= dt;
+    if (this.cvT < 0) { this.cvT = 1.5 + this.r() * 2.2; const k = this.r(); this.cvHands = k < 0.38 ? 0 : k < 0.58 ? 1 : k < 0.88 ? 2 : 3; this.cvTilt = this.r() * 2 - 1; }
+    const hs = this.cvHands;
+    this.cvR = damp(this.cvR, !onLeft && (hs === 0 || hs === 2) ? sk * arms : 0, 6, dt);
+    this.cvL = damp(this.cvL, hs === 1 || hs === 2 || (onLeft && hs === 0) ? sk * arms : 0, 6, dt);
+    this.lsT -= dt;
+    if (this.lsT < 0) { this.lsT = C.hold[0] + this.r() * C.hold[1]; const k = this.r(); this.lsArms = onLeft ? (k < 0.5 ? 2 : 0) : k < 0.34 ? 1 : k < 0.6 ? 2 : k < 0.8 ? 3 : 0; this.lsTilt = this.r() * 2 - 1; }
+    for (let i = 1; i < 4; i++) this.lsW[i] = damp(this.lsW[i], this.lsArms === i ? ls * arms : 0, 3.2, dt);
+    this.nodT -= dt;
+    if (ls > 0.5 && this.nodT < 0) { this.nodT = C.nods[0] + this.r() * C.nods[1]; this.nod = 0; this.nodN = this.r() < 0.45 ? 2 : 1; }
+    let nod = 0;
+    if (this.nod >= 0) { this.nod += dt; const u = this.nod / 0.46; if (u >= this.nodN) this.nod = -1; else nod = 0.5 - 0.5 * Math.cos(2 * Math.PI * u); }
+    if (this.cv < 0.002 && this.lsW[1] + this.lsW[2] + this.lsW[3] + this.cvR + this.cvL < 0.004) return;
+    const S = this.S, t = this.t;
+    const beat = clamp(this.loud * 1.7, 0, 1), roll = Math.sin(t * 5.3 + this.cvTilt * 2), slow = Math.sin(t * 1.7 + this.cvTilt * 3);
+    p.spine.x += 0.03 * sk + 0.02 * ls;
+    p.chest.x += 0.05 * sk + C.beat[2] * sk * beat + 0.06 * nod * ls + 0.02 * ls; p.chest.y += 0.08 * sk * slow; p.chest.z += 0.03 * sk * this.cvTilt;
+    p.neck.x += 0.5 * C.nod * nod * ls;
+    p.head.x += C.beat[1] * sk * beat * (0.6 + 0.4 * roll) + C.nod * nod * ls; p.head.y += 0.06 * sk * slow; p.head.z += 0.08 * sk * this.cvTilt + 0.09 * ls * this.lsTilt;
+    S.trunk(p);
+    const set = (sd: Side, w: number, fwd: number, out: number, bend: number, twist: number, curl: number, spread: number) => {
+      if (w < 0.002) return;
+      const h = S.arm(this.tmp, sd, fwd, out, bend, twist); h.curl = curl; h.spread = spread; h.thumb = 0.25;
+      p.hand(sd).lerp(h, ease(clamp(w, 0, 1)));
+    };
+    // listening: folded, a hand on the hip, both behind the back
+    const A = C.arms, w1 = this.lsW[1], w2 = this.lsW[2], w3 = this.lsW[3];
+    set('R', w1, A.fold[0], A.fold[1], A.fold[2], A.fold[3], 0.55, 0); set('L', w1, A.fold[0] - 0.09, A.fold[1], A.fold[2] - 0.1, A.fold[3], 0.55, 0);
+    set(onLeft ? 'L' : 'R', w2, A.hip[0], A.hip[1], A.hip[2], A.hip[3], 0.6, 0.1);
+    set('R', w3, A.back[0], A.back[1], A.back[2], A.back[3], 0.5, 0); set('L', w3, A.back[0], A.back[1], A.back[2] + 0.1, A.back[3], 0.5, 0);
+    // speaking: the hand at the ribs, open, coming down on what is said loud and never quite still between
+    const G = C.hand, b = C.beat[0];
+    set('R', this.cvR, G[0] + 0.1 * slow + 0.12 * beat, G[1] + 0.08 * slow, G[2] - b * beat - 0.1 * roll, G[3], 0.2, 0.3);
+    set('L', this.cvL, G[0] - 0.06 * slow + 0.12 * beat, G[1] - 0.06 * slow, G[2] - b * beat * 0.85 + 0.1 * Math.sin(t * 5.3 + 1.9), G[3], 0.22, 0.28);
+  }
+
   private poseAir(p: Pose, st: HeroState, vault: boolean) {
     const S = this.S, vy = st.vel.y, up = ss(1.5, 7, vy), down = ss(-2, -11, vy), mid = 1 - up - down;
     const t = this.t, flail = down * Math.min(1, this.airT * 0.7), fl = this.flip, tuck = Math.max(fl, vault ? 0.7 : 0);
@@ -490,11 +641,17 @@ export class Animator {
     p.shrugL = p.shrugR = 0.1 * down;
     S.trunk(p);
     // rising: one knee drives up, the other leg trails. falling: both reach for the ground
-    S.leg(p, 'L', 0.95 * up + 0.5 * mid + 0.28 * down + 0.9 * tuck + 0.08 * Math.sin(t * 6) * flail, 0.06 + 0.1 * down, 1.25 * up + 1.0 * mid + 0.5 * down + 1.2 * tuck);
-    S.leg(p, 'R', -0.3 * up + 0.15 * mid + 0.08 * down + 0.8 * tuck - 0.08 * Math.sin(t * 6) * flail, 0.06 + 0.12 * down, 0.45 * up + 0.75 * mid + 0.32 * down + 1.3 * tuck);
+    // (off a run it is a leap, a stride held in the air: the knee in front stays up and the leg behind folds, heel to the
+    // seat. Seen from behind, two legs hanging level were a pencil.)
+    const leap = ss(2.5, 5.5, Math.hypot(st.vel.x, st.vel.z)) * (1 - tuck) * (up + mid);
+    S.leg(p, 'L', 0.95 * up + 0.5 * mid + 0.28 * down + 0.9 * tuck + 0.4 * leap * mid + 0.08 * Math.sin(t * 6) * flail, 0.06 + 0.1 * down, 1.25 * up + 1.0 * mid + 0.5 * down + 1.2 * tuck + 0.3 * leap * mid);
+    S.leg(p, 'R', -0.3 * up + 0.15 * mid + 0.08 * down + 0.8 * tuck - 0.5 * leap * mid - 0.08 * Math.sin(t * 6) * flail, 0.06 + 0.12 * down, 0.45 * up + 0.75 * mid + 0.32 * down + 1.3 * tuck + leap * (0.9 * up + 0.8 * mid));
     p.footL.pitch = 0.5 * up + 0.3 * mid + 0.1 * down; p.footR.pitch = 0.8 * up + 0.4 * mid + 0.1 * down; p.footL.yaw = p.footR.yaw = 0; p.footL.spread = p.footR.spread = 0;
-    S.arm(p, 'L', 0.9 * up + 0.2 * mid + 0.5 * down + 0.3 * Math.sin(t * 7) * flail, 0.25 + 0.5 * mid + 0.95 * down, 1.0 * up + 0.5 * mid + 0.45 * down, 0.3);
-    S.arm(p, 'R', -0.5 * up + 0.1 * mid + 0.4 * down - 0.3 * Math.sin(t * 7 + 1) * flail, 0.3 + 0.55 * mid + 1.0 * down, 0.7 * up + 0.5 * mid + 0.5 * down, 0.3);
+    // (over the top of a jump the arms are forward of the body and bent, a hand's width out: held straight out to the sides
+    // he was a scarecrow from behind, which is where he is seen from. They go wide only as a fall gets long.)
+    const wide = down * Math.min(1, this.airT * 1.4);
+    S.arm(p, 'L', 0.9 * up + 0.42 * mid + 0.5 * down + 0.3 * Math.sin(t * 7) * flail, 0.2 + 0.16 * mid + 0.3 * down + 0.7 * wide, 1.0 * up + 0.85 * mid + 0.6 * down - 0.2 * wide, 0.3);
+    S.arm(p, 'R', -0.5 * up + 0.3 * mid + 0.4 * down - 0.3 * Math.sin(t * 7 + 1) * flail, 0.22 + 0.18 * mid + 0.32 * down + 0.75 * wide, 0.7 * up + 0.8 * mid + 0.62 * down - 0.2 * wide, 0.3);
     p.handL.curl = p.handR.curl = 0.5 - 0.35 * down; p.handL.spread = p.handR.spread = down;
   }
 

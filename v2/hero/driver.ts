@@ -6,8 +6,8 @@ import { ACTIONS } from '../src/hero/anim/clips';
 import type { HeroActionName, HeroState } from '../src/hero/state';
 import { ground, RAMP, STAIRS } from './stage';
 
-export const SCENARIOS = ['idle', 'walk', 'run', 'sprint', 'startstop', 'turn', 'circle', 'jump', 'fall', 'hardland', 'dive', 'glide', 'dodge',
-  'climb', 'ladder', 'hook', 'pull', 'draw', 'sword', 'swordrun', 'ramp', 'stairs', 'talk', 'reel',
+export const SCENARIOS = ['idle', 'walk', 'run', 'sprint', 'startstop', 'turn', 'circle', 'cut', 'jump', 'fall', 'hardland', 'dive', 'glide', 'dodge',
+  'climb', 'ladder', 'hook', 'pull', 'draw', 'sword', 'swordrun', 'ramp', 'stairs', 'talk', 'listen', 'reel',
   // a foe's: what the fight view asks of a body (combat/bodies.ts)
   'foe', 'chop', 'aim', 'club', 'whistle', 'haymaker', 'backhand', 'slam', 'sweep', 'thrust', 'plunge', 'cast', 'cleave', 'claw', 'hop', 'halt', 'shove', 'stagger', 'down', 'dead', 'brawl',
   // a townsperson's: seated, sitting down and standing up again, and down on the heels with the arms over the head
@@ -37,7 +37,7 @@ export class Driver {
     this.name = name; this.t = 0; this.acc = 0; this.stun = 0; this.k = 0; this.act = null; this.heading = 0;
     const s = this.st;
     this.flare = 0;
-    Object.assign(s, { facing: 0, grounded: true, mode: 'move', sprinting: false, armed: false, action: null, lookAt: null, hookTarget: null, wind: null, edgeGlow: 0, talk: 0, carry: this.carry, down: null, face: null });
+    Object.assign(s, { facing: 0, grounded: true, mode: 'move', sprinting: false, armed: false, action: null, lookAt: null, hookTarget: null, wind: null, edgeGlow: 0, talk: 0, listen: 0, speak: 0, carry: this.carry, down: null, face: null });
     s.pos = { x: 0, y: 0, z: 0 }; s.vel = { x: 0, y: 0, z: 0 };
     if (name === 'walk' || name === 'run' || name === 'sprint' || name === 'swordrun' || name === 'dodge') s.pos.z = -6;
     if (name === 'ramp') { s.pos.x = (RAMP.x0 + RAMP.x1) / 2; s.pos.z = RAMP.z0 - 3; }
@@ -74,6 +74,7 @@ export class Driver {
       case 'sit': s.mode = 'sit'; { const u = t % 6; if (u > 2 && u < 2 + dt * 1.5) this.play('nod'); if (u > 4 && u < 4 + dt * 1.5) this.play('shrug'); } break;
       case 'sitdown': { const u = t % 4.4, down = u > 0.8 && u < 3; s.mode = down ? 'sit' : 'move'; this.k = Math.min(1, Math.max(0, this.k + (down ? dt : -dt) / 0.45)); s.pos.z = SIT_STEP * (1 - this.k * this.k * (3 - 2 * this.k)); break; }
       case 'cower': { const u = t % 4.4; s.mode = u > 0.8 && u < 3 ? 'cower' : 'move'; s.face = s.mode === 'cower' ? { shut: 0.9, browSad: 0.8 } : null; break; }
+      case 'listen': s.listen = 1; break;
       case 'talk': s.talk = Math.max(0, Math.sin(t * 9) * Math.sin(t * 2.3 + 1)) * (Math.sin(t * 0.8) > -0.3 ? 1 : 0); break;
       case 'walk': targetSpeed = M.walkSpeed; fwd(); loopZ(8, -8); break;
       case 'run': targetSpeed = M.runSpeed; fwd(); loopZ(9, -9); break;
@@ -82,6 +83,14 @@ export class Driver {
       case 'startstop': targetSpeed = t % 3 < 1.5 ? M.runSpeed : 0; fwd(); if (s.pos.z > 9) { s.pos.z = -9; this.teleported = true; } break;
       case 'turn': { const want = Math.floor(t / 1.6) * (Math.PI / 2); this.heading = want; break; }
       case 'circle': { targetSpeed = M.runSpeed; this.heading = t * (M.runSpeed / 3) + Math.PI / 2 - Math.PI / 2; const a = t * (M.runSpeed / 3); v.x = -Math.sin(a) * targetSpeed; v.z = Math.cos(a) * targetSpeed; this.heading = Math.atan2(v.x, v.z); break; }
+      // what a thumb does to him in the game: a run, the stick thrown to one side (the camera comes round, so he runs an arc),
+      // then thrown to the other side (he turns about and runs the arc back)
+      case 'cut': {
+        const u = t % 4.2; targetSpeed = M.runSpeed;
+        if (u < dt * 1.5) { s.pos.x = -3; s.pos.z = -7; this.teleported = true; }
+        this.heading = u < 1.2 ? 0 : u < 2.3 ? Math.PI / 2 + (u - 1.2) * 1.3 : Math.PI / 2 + 1.1 * 1.3 - 2.8 - (u - 2.3) * 1.3;
+        fwd(); break;
+      }
       case 'jump': {
         targetSpeed = 3.5; fwd();
         if (s.grounded && t - this.k > 1.6) { v.y = M.jumpSpeed; s.grounded = false; this.k = t; }

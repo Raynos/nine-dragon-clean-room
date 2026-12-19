@@ -2,7 +2,7 @@
 // the numbers and says why.
 import { Build, type Face, type P3, type Shade, type Span } from '../build';
 import type { PlaceDef } from '../types';
-import { ARCADE, CARTS, CHALK, CHALKED, COT, COURT, F, GATE, GROVES, HO, LAUNDRY, LIFE, LOFT, LOW, perches, PLANK, ROOF, SHAFT, SHOPS, SOUTH_TOP, spots, STAIR, STEPS_JOIN, TABLES, TEA, TERRACE, TOOTH, TOP, VEIN_JOIN } from './plan';
+import { ARCADE, CARTS, CHALK, CHALKED, COT, COURT, F, GATE, GROVES, HO, LAUNDRY, LIFE, LOFT, LOW, perches, PLANK, ROOF, SHAFT, SHOPS, SOUTH_TOP, spots, STAIR, STEPS_JOIN, SURGERY, TABLES, TEA, TERRACE, TOOTH, TOP, VEIN_JOIN } from './plan';
 
 const X = (at: number, out: 1 | -1): Face => ({ along: 'x', at, out }), Z = (at: number, out: 1 | -1): Face => ({ along: 'z', at, out });
 const [X0, X1] = COURT.x, [Z0, Z1] = COURT.z, EAST = STAIR.x[1];
@@ -112,9 +112,23 @@ function west(b: Build): void {
   // a hundred dentists, all the way up
   b.homes(Z(X0, 1), [57, Z1 + 1], F, ['wBwPwBwLwP', 'PwLwBwCwBw', 'wCwBwPwBwL', 'BwPwLwBwPw', 'wLwCwPwLwB', 'PwBwBwCwPw', 'wBwLwPwBwC', 'BwCwBwLwBw', 'wPwBwCwPwL', 'WcWcWcWcWc', 'PcWcWcWcWc', 'WcWcWcWcWc', 'D#cWDWcWcW'], { to: TOP, seed: 711, tint: 'white', shade: 'pale' });
   b.mark({ kind: 'dentist-signs', at: [X0, F, 76], yaw: Math.PI / 2, size: [34, 22, 1.4], id: 'dentist-signs' }, () => {
-    for (let k = 0; k < 6; k++) for (let i = 0; i < 9; i++) { const z = 60.2 + i * 3.7 + (k % 2) * 1.5, y = F + 4.5 + k * 2.75 + ((i * 5 + k * 3) % 4) * 0.3, up = (i + k) % 3 === 0; if (Math.abs(z - TOOTH[2]) < 3.4 && Math.abs(y + 1 - TOOTH[1]) < 3) continue; if (up) b.sign(Z(X0, 1), [z - 0.4, z + 0.4], [y - 0.3, y + 2.1], [0.25, 0.5], k % 2 ? 'cold' : 'sign'); else b.sign(Z(X0, 1), [z - 1.1, z + 1.1], [y, y + 1.1], [0.2, 0.45], (['sign', 'cold', 'red'] as Shade[])[(i + k) % 3]); }
+    // (from over the surgeries' glass up)
+    for (let k = 3; k < 7; k++) for (let i = 0; i < 9; i++) { const z = 60.2 + i * 3.7 + (k % 2) * 1.5, y = F + 4.5 + k * 2.75 + ((i * 5 + k * 3) % 4) * 0.3, up = (i + k) % 3 === 0; if (Math.abs(z - TOOTH[2]) < 4.6 && y - TOOTH[1] < 4) continue; if (up) b.sign(Z(X0, 1), [z - 0.4, z + 0.4], [y - 0.3, y + 2.1], [0.25, 0.5], k % 2 ? 'cold' : 'sign'); else b.sign(Z(X0, 1), [z - 1.1, z + 1.1], [y, y + 1.1], [0.2, 0.45], (['sign', 'cold', 'red'] as Shade[])[(i + k) % 3]); }
   });
-  b.mark({ kind: 'giant-tooth', at: TOOTH, yaw: Math.PI / 2, size: [2, 5, 4], id: 'giant-tooth' }, () => { const [x, y, z] = TOOTH; b.beam('trim', [X0, y + 2.7, z], [x + 1, y + 2.7, z], 0.2, 0.2, { soft: true }); b.drum('sign', x, [y - 0.8, y + 2.6], z, 2.5, { soft: true }); for (const s of [-1, 1]) b.box('sign', [x - 0.8, x + 0.8], [y - 3.4, y - 0.6], [z + s * 1.4 - 0.75, z + s * 1.4 + 0.75], { soft: true }); });
+  // the surgeries: two storeys of white glass, a chair and whoever bends over it dark against the light in each
+  { const f = Z(X0, 1), { z: [z0, z1], up, tall, n } = SURGERY, w = (z1 - z0) / n, soft = { soft: true } as const;
+    for (const [k, v] of up.entries()) b.mark({ kind: 'lit-front', at: [X0, F + v, (z0 + z1) / 2], yaw: Math.PI / 2, size: [z1 - z0, tall, 0.5], id: `surgery ${k}` }, () => {
+      const y = F + v; b.on(f, 'red', [z0 - 0.2, z1 + 0.2], [y - 0.35, y], [0, 0.5], soft); b.on(f, 'metal', [z0 - 0.2, z1 + 0.2], [y + tall, y + tall + 0.2], [0, 0.7], soft);
+      for (let i = 0; i < n; i++) b.on(f, 'cold', [z0 + i * w + 0.07, z0 + (i + 1) * w - 0.07], [y, y + tall], [0.03, 0.1], soft);
+      for (let i = 0; i <= n; i++) b.on(f, 'trim', [z0 + i * w - 0.07, z0 + i * w + 0.07], [y, y + tall], [0, 0.24], soft);
+      for (let i = k; i < n; i += 2) {
+        const c = z0 + (i + 0.5) * w, seen = (u: Span, t: Span): void => b.on(f, 'dark', [c + u[0], c + u[1]], [y + t[0], y + t[1]], [0.1, 0.12], soft);
+        seen([-1, 0.5], [0.55, 0.75]); seen([-0.4, -0.1], [0, 0.55]); seen([-1.2, -0.9], [0.65, 1.3]); // the chair
+        seen([0.6, 1.1], [0, 1.45]); seen([0.1, 0.7], [1.1, 1.3]); seen([0.65, 0.95], [1.5, 1.82]); // who bends over it
+        seen([-0.5, 0.1], [2, 2.12]); seen([-0.24, -0.16], [2.12, tall]); // the lamp
+      }
+    }); }
+  b.mark({ kind: 'giant-tooth', at: TOOTH, yaw: Math.PI / 2, size: [2, 6.6, 6.4], id: 'giant-tooth' }, () => { const [x, y, z] = TOOTH; b.beam('trim', [X0, y + 3.3, z], [x + 1, y + 3.3, z], 0.24, 0.24, { soft: true }); b.drum('lamp', x, [y - 0.9, y + 3.2], z, 3.1, { soft: true }); for (const s of [-1, 1]) b.box('lamp', [x - 0.9, x + 0.9], [y - 3.8, y - 0.7], [z + s * 1.8 - 0.85, z + s * 1.8 + 0.85], { soft: true }); });
   // Dr. Fong's chair, out in the air, and the bench for who is next
   b.mark({ kind: 'dentist-chair', at: [-114.8, F, 83], yaw: Math.PI / 2, size: [1.9, 1.4, 0.9], id: 'fong-chair' }, () => { b.box('red', [-115.7, -114.2], [F + 0.45, F + 0.65], [82.6, 83.4]); b.beam('red', [-115.6, F + 0.6, 83], [-116.2, F + 1.4, 83], 0.8, 0.14); b.drum('metal', -114.9, [F, F + 0.45], 83, 0.22); b.box('metal', [-115.2, -114.8], [F, F + 2.1], [84.2, 84.4]); b.drum('lamp', -114.8, [F + 2, F + 2.14], 83.8, 0.3, { soft: true }); });
   for (const z of [79, 87.5]) b.box('wood', [-116.7, -115.9], [F, F + 0.46], [z - 1.3, z + 1.3]);
@@ -212,7 +226,7 @@ function vein(b: Build): void {
     b.box('bars', [jx - half + 0.2, jx + half - 0.2], [LOW + 0.1, LOW + 3.4], [end - 0.2, end - 0.16], { soft: true }); for (const y of [0.15, 1.7, 3.3]) b.box('metal', [jx - half + 0.2, jx + half - 0.2], [LOW + y, LOW + y + 0.12], [end - 0.24, end - 0.1], { soft: true }); b.box('sign', [jx - 1.1, jx + 1.1], [LOW + 1.9, LOW + 2.7], [end - 0.16, end - 0.02], { soft: true });
     b.box('slab', [jx - half, jx + half], [LOW - 0.6, LOW], [4, end - 0.4], { soft: true });
     for (const [x, r] of [[-107, 1.5], [-103.4, 1.2], [-99.6, 1.5]] as const) { b.drum('red', x, [168, TOP], 10, r, { soft: true }); for (let y = 176; y < TOP; y += 12) b.drum('trim', x, [y, y + 0.8], 10, r + 0.2, { soft: true }); }
-    const [dx, dy, dz] = VEIN_JOIN.dial; b.beam('gold', [dx, dy, dz], [dx + 0.4, dy, dz + 1], 8, 8, { drum: true, soft: true }); b.beam('sign', [dx + 0.4, dy, dz + 1], [dx + 0.5, dy, dz + 1.2], 6.8, 6.8, { drum: true, soft: true }); b.beam('red', [dx + 0.6, dy - 0.4, dz + 1.3], [dx + 2, dy + 2.2, dz + 0.9], 0.4, 0.2, { soft: true }); b.drum('red', dx, [168, TOP], dz - 3, 3, { soft: true });
+    const [dx, dy, dz] = VEIN_JOIN.dial; b.beam('gold', [dx, dy, dz], [dx + 0.4, dy, dz + 1], 10.4, 10.4, { drum: true, soft: true }); b.beam('sign', [dx + 0.4, dy, dz + 1], [dx + 0.5, dy, dz + 1.2], 9.4, 9.4, { drum: true, soft: true }); b.beam('red', [dx + 0.6, dy - 0.4, dz + 1.3], [dx + 2, dy + 2.2, dz + 0.9], 0.4, 0.2, { soft: true }); b.drum('red', dx, [168, TOP], dz - 3, 3, { soft: true });
     const soft = { soft: true }; b.box('slab', [-133, -70], [TOP, TOP + 0.5], [-36, 1], soft); b.box('slab', [-133, -70], [168, 168.5], [-34, end - 1], soft);
     b.homes(Z(-132, 1), [-34, 17], 176, ['wwBwwPwwBwwPww', 'BwwPwwBwwPwwBw', 'wwBwwPwwBwwPww', 'BwwPwwBwwPwwBw', 'wwBwwPwwBwwPww', 'BwwPwwBwwPwwBw', 'wwBwwPwwBwwPww', 'BwwPwwBwwPwwBw'], { back: 0.2, to: TOP, seed: 773, tint: 'red', shade: 'ochre', pipes: false });
     b.homes(X(-34, 1), [-132, -70], 176, ['wwBwwPwwBwwPwwBwwPww', 'BwwPwwBwwPwwBwwPwwBw', 'wwBwwPwwBwwPwwBwwPww', 'BwwPwwBwwPwwBwwPwwBw', 'wwBwwPwwBwwPwwBwwPww', 'BwwPwwBwwPwwBwwPwwBw', 'wwBwwPwwBwwPwwBwwPww', 'BwwPwwBwwPwwBwwPwwBw'], { back: 0.2, to: TOP, seed: 772, tint: 'red', shade: 'wall', pipes: false });

@@ -396,6 +396,7 @@ if (job) {
     ['idle', 'frontq', 10, 30, 1], ['walk', 'side', 10, 5, 2], ['run', 'side', 10, 3, 2], ['sprint', 'side', 10, 2, 2], ['startstop', 'side', 10, 9, 1.2], ['turn', 'frontq', 10, 6, 1.5],
     ['jump', 'sideTall', 10, 6, 1.5], ['hardland', 'side', 10, 4, 1.02], ['dive', 'sideTall', 5, 8, 1], ['glide', 'sideTall', 5, 12, 1], ['dodge', 'side', 10, 3, 1.45],
     ['climb', 'behind', 5, 9, 1], ['ladder', 'behind', 5, 6, 1], ['hook', 'sideTall', 10, 6, 0.45], ['sword', 'frontq', 20, 3, 0.42], ['sword', 'side', 20, 3, 0.42], ['swordrun', 'side', 10, 4, 0.42],
+    ['talk', 'frontq', 20, 15, 1, 'talk'], ['listen', 'frontq', 20, 30, 1, 'listen'],
     ['stairs', 'side', 10, 8, 1.3], ['ramp', 'side', 10, 6, 1.2], ['run', 'behind', 10, 3, 2],
     // a foe's (pass only=chop,aim.. and who=cleaver or shooter)
     ['foe', 'frontq', 10, 40, 0.5], ['chop', 'frontq', 10, 8, 0.02], ['chop', 'side', 10, 8, 0.02], ['aim', 'frontq', 10, 9, 0.02], ['aim', 'side', 10, 9, 0.02], ['club', 'frontq', 10, 8, 0.02],
@@ -404,6 +405,8 @@ if (job) {
     // the Painted Faces' (who=pdart, psmoker, redmask)
     ['cast', 'frontq', 10, 8, 0.02], ['cleave', 'frontq', 10, 8, 0.02], ['claw', 'frontq', 10, 8, 0.02, 'claw'], ['claw', 'side', 10, 8, 0.02, 'claw-side'], ['hop', 'side', 10, 4, 0.02, 'hop'], ['halt', 'frontq', 10, 8, 0.02], ['shove', 'frontq', 10, 8, 0.02],
     ['stagger', 'frontq', 10, 4, 0.02], ['down', 'side', 10, 12, 0.5], ['dead', 'frontq', 10, 8, 0.45],
+    // weight (pass only=startstop,jump,hardland and so on): a stop and a start frame by frame, a landing
+    ['startstop', 'side', 10, 3, 1.42, 'stop'], ['startstop', 'backq', 10, 3, 1.42, 'stop-backq'], ['startstop', 'side', 10, 3, 2.95, 'start'], ['cut', 'behind', 20, 3, 1.15, 'cut'], ['cut', 'side', 20, 3, 1.15, 'cut-side'], ['cut', 'behind', 20, 3, 2.25, 'about'], ['cut', 'side', 20, 3, 2.25, 'about-side'],
     // a townsperson's (pass only=sitdown,cower)
     ['sitdown', 'side', 10, 5, 0.7, 'sitdown'], ['sitdown', 'side', 10, 5, 2.9, 'standup'], ['sitdown', 'frontq', 10, 5, 2.9, 'standup-frontq'], ['cower', 'side', 10, 5, 0.7, 'cower'], ['cower', 'frontq', 10, 5, 0.7, 'cower-frontq'], ['cower', 'side', 10, 5, 2.9, 'uncower'],
   ];

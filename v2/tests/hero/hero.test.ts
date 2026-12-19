@@ -54,7 +54,11 @@ describe('the animator', () => {
     }
     for (const s of ['L', 'R'] as const) at(s).forEach((v, i) => { expect(v).toBeCloseTo(was[s][i], 3); });
   });
-  /** Run a move and report, from the bones as drawn: the furthest a planted foot crept in one step of time, and the sharpest knee and elbow. */
+  /**
+   * Run a move and report, from the bones as drawn: the furthest a planted foot crept in one step of time, and the sharpest
+   * knee and elbow. (Feet are not judged in a move's first third of a second: each move starts where the last one's body was
+   * not, up to a stride away from where its feet stand.)
+   */
   function measure(sc: Scenario, seconds: number) {
     const d = new Driver(), was = { L: false, R: false };
     d.set(sc);
@@ -66,7 +70,7 @@ describe('the animator', () => {
       for (const s of ['L', 'R'] as const) {
         const f = hero.anim.feet[s], toe = id['toe' + s];
         now.setFromMatrixPosition(hero.bones[toe].matrixWorld);
-        if (f.planted && was[s] && !d.teleported && d.st.grounded && d.st.mode === 'move') slid = Math.max(slid, Math.hypot(now.x - P[toe].x, now.z - P[toe].z));
+        if (i > 20 && f.planted && was[s] && !d.teleported && d.st.grounded && d.st.mode === 'move') slid = Math.max(slid, Math.hypot(now.x - P[toe].x, now.z - P[toe].z));
         was[s] = f.planted && !d.teleported;
       }
       d.teleported = false;
@@ -81,7 +85,7 @@ describe('the animator', () => {
   const all = Object.fromEntries(SCENARIOS.map((sc) => [sc, measure(sc, 5)])) as Record<Scenario, ReturnType<typeof measure>>;
 
   it('keeps a planted foot where it was planted', () => {
-    for (const sc of ['idle', 'walk', 'run', 'sprint', 'startstop', 'turn', 'circle', 'ramp', 'stairs', 'sword', 'swordrun', 'reel'] as Scenario[]) expect(all[sc].slid * 1000, sc + ' slide, mm a frame').toBeLessThan(SLIDE_MM);
+    for (const sc of ['idle', 'walk', 'run', 'sprint', 'startstop', 'turn', 'circle', 'cut', 'ramp', 'stairs', 'sword', 'swordrun', 'reel'] as Scenario[]) expect(all[sc].slid * 1000, sc + ' slide, mm a frame').toBeLessThan(SLIDE_MM);
   });
 
   it('never folds a knee or an elbow past what a joint can do', () => {
