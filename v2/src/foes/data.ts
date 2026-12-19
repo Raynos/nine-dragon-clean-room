@@ -258,6 +258,9 @@ export const FOES = {
   behind: [2.2, 0.9],
   /** a shot from there waits this many times as long: nobody sees him walk up */
   behindShot: 2,
+  /** up to this level nobody shoots from out of the picture at all, and who leaves it while he still aims lowers the gun after this long (s) */
+  fairShot: 3,
+  lowers: 0.12,
   /** half the view that counts as seen (degrees) */
   view: 42,
   /** the aim is fixed this long before it lands: a late dodge works */

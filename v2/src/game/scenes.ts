@@ -40,12 +40,22 @@ function stage(id: string): typeof OLD {
 const WHO: Record<string, PersonId> = { grandpa: 'yeung', girl: 'ling' };
 const LIT: [number, number, number] = [1, 0.84, 0.66], RIM: [number, number, number] = [0.45, 0.8, 1];
 
+/** Siu Ling comes out of Train Street, whose gate stands close by the stairs: round its pier, and past the Courier's shoulder */
+const ROUND = [{ t: 6.7, to: [-7, -7.6], speed: 5.2 }, { t: 8.05, to: [-6.9, -5.6], speed: 5.2 }, { t: 8.6, to: [-6.05, -4.3], speed: 5.2 }] as const;
+/** the first scene as the city it is played in has it */
+export function dontGo(): SceneData {
+  const origin = stage('dont-go-up-there');
+  if (!handCity()) return { ...DONT_GO_SCENE, origin, climbs: 0 };
+  const m = DONT_GO_SCENE.moves!;
+  return { ...DONT_GO_SCENE, origin, climbs: 4.5, moves: { ...m, girl: [...ROUND.map((r) => ({ ...r, to: [...r.to] as [number, number] })), ...m.girl.slice(1)] } };
+}
+
 export class CityScenes {
   readonly player: ScenePlayer;
   private readonly page: ScenePage;
   private readonly bodies: Bodies;
-  private readonly at = stage('dont-go-up-there');
-  private readonly data: SceneData = { ...DONT_GO_SCENE, origin: this.at, climbs: handCity() ? 4.5 : 0 };
+  private readonly data = dontGo();
+  private readonly at = this.data.origin as typeof OLD;
   private readonly score = new Score(this.data, { take: () => 1, length: lengthOf, words: wordsOf });
   private on = false;
   private shot = -1;

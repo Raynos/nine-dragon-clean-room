@@ -126,6 +126,8 @@ export const FRAME = {
   turnRate: 1.6,
   /** ... unless the foe is off the screen: up to this, the more the further round he is */
   turnFar: 3.4,
+  /** ... and this much faster on an upright phone, which sees half as far to the side */
+  tallFar: 1.5,
   ease: 3.6,
   /** the other one who matters (a second attacker, or the one being fought while another attacks) counts this much */
   second: 0.55,

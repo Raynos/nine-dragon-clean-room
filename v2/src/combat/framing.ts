@@ -53,7 +53,7 @@ export class Framing {
     // (the look down comes with the climb, or it looks at the sky on the way)
     shot.tilt = damp(shot.tilt, foe ? Math.max(this.wantTilt, this.floor(this.over) - cam.pitch) : 0, this.over > 0.3 ? FRAME.up : FRAME.ease, dt);
     if (!foe || !free || !this.turning) return;
-    const d = angDiff(cam.yaw, this.wantYaw), far = clamp((Math.abs(d) - 0.35) / 1.2, 0, 1), max = (FRAME.turnRate + (FRAME.turnFar - FRAME.turnRate) * far) * dt;
+    const d = angDiff(cam.yaw, this.wantYaw), far = clamp((Math.abs(d) - 0.35) / 1.2, 0, 1), max = (FRAME.turnRate + (FRAME.turnFar * (aspect < 1 ? FRAME.tallFar : 1) - FRAME.turnRate) * far) * dt;
     cam.ease(clamp(d * (1 - Math.exp(-FRAME.ease * dt)), -max, max));
     if (Math.abs(d) < 0.02) this.turning = false;
   }
@@ -63,12 +63,14 @@ export class Framing {
     const two = this.fight.focus(FRAME.attacker, FRAME.near);
     if (this.foe && !this.foe.open) this.foe = null;
     // of the two, the one it already frames stays first: the other is shown beside him when that can be done
-    const foe = this.foe && two.includes(this.foe) && Math.hypot(this.foe.pos.x - this.fight.hero.pos.x, this.foe.pos.z - this.fight.hero.pos.z) < FRAME.near ? this.foe : two[0] ?? null;
+    // (but whoever is about to strike from out of the picture comes first, if the one it frames is not striking himself)
+    const tells = this.fight.director.tells.filter((t) => !t.struck && t.foe.open), late = tells.some((t) => t.foe === this.foe) ? undefined : tells.find((t) => two.includes(t.foe) && !this.fight.inView(t.foe))?.foe;
+    const foe = late ? late : this.foe && two.includes(this.foe) && Math.hypot(this.foe.pos.x - this.fight.hero.pos.x, this.foe.pos.z - this.fight.hero.pos.z) < FRAME.near ? this.foe : two[0] ?? null;
     this.also = two.find((x) => x !== this.foe) ?? null;
     if (foe === this.foe) { this.other.foe = null; return; }
     if (foe !== this.other.foe) { this.other.foe = foe; this.other.t = 0; }
     this.other.t += dt;
-    if (this.foe && this.other.t < FRAME.settle) return;
+    if (this.foe && !late && this.other.t < FRAME.settle) return;
     this.foe = foe;
     this.wait = 0;
   }
