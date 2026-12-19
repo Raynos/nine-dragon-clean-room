@@ -1,7 +1,7 @@
 // Puts a person together: skeleton, body, clothes, materials, cloth and the
 // animator, behind create() and update().
 import * as THREE from 'three/webgpu';
-import { Geo } from './geo';
+import { Geo, MAT } from './geo';
 import { buildRig, sockets as socketSpecs, type Rig } from './skeleton';
 import { makeBody, buildTorso, buildLimb, buildHand, type Body } from './body';
 import { resolveParams, TIERS, type BodyParams, type FaceParams, type Tier } from './params';
@@ -14,6 +14,7 @@ import { umbrellaGeo } from './props';
 import { buildHead, MORPHS, type HeadBuild, type HeadMarks } from './head';
 import { faceTexture } from './facetex';
 import { gangPieces } from './gang';
+import { tradePieces } from './trades';
 import { COURIER_OUTFIT, SWORD, bracers, boots, coatUpper, hat, hood, sashBelt, scabbard, scarf, skirt, sleeves, swordGeo, trousers, type Outfit, type Wardrobe } from './garments';
 
 const _s = new THREE.Vector3(), _q = new THREE.Quaternion();
@@ -115,8 +116,9 @@ export class Hero {
     if (st.wind) this.wind.set(st.wind.x, st.wind.y, st.wind.z); else this.wind.set(0, 0, 0);
     if (!this.caps.length && this.sim.patches.length) {
       // a skirt's thigh starts a hand below the hip: in the crease of a bent hip a real leg gives, and a capsule would not
-      const P = this.rig.restPos, id = this.rig.id;
-      for (const sd of ['L', 'R']) { this.cap('thigh' + sd, 'shin' + sd, 0.092 * s, 1, P[id['thigh' + sd]].clone().lerp(P[id['shin' + sd]], 0.24)); this.cap('shin' + sd, 'foot' + sd, 0.066 * s, 1); }
+      // (and is as thick as this body's own: on a heavy man a thigh of the usual girth lets his trousers through his coat)
+      const P = this.rig.restPos, id = this.rig.id, thigh = Math.max(0.092 * s, this.body.limbRadius('leg', 0.5) + 0.02 * s);
+      for (const sd of ['L', 'R']) { this.cap('thigh' + sd, 'shin' + sd, thigh, 1, P[id['thigh' + sd]].clone().lerp(P[id['shin' + sd]], 0.24)); this.cap('shin' + sd, 'foot' + sd, 0.066 * s, 1); }
       this.cap('hips', 'spine', 0.15 * s, 2); this.cap('spine', 'neck', 0.135 * s, 2); this.cap('hips', 'hips', 0.17 * s, 2);
       for (const sd of ['L', 'R']) this.cap('thigh' + sd, 'shin' + sd, 0.11 * s, 2);
       // the pelvis under a coat's skirt: two bars across it, as wide and as deep as the trousers there. A bent or
@@ -202,12 +204,18 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
   hero.anim.stoop = Math.min(1, Math.max(0, (p.age - 58) / 26));
   const skin = new Geo(), gear = new Geo(), cloth = new ClothGeo();
   const W: Wardrobe = { B: body, gear, cloth, sim: hero.sim, sheets: hero.sheets, out };
-  for (const sd of ['L', 'R'] as const) buildHand(skin, body, sd);
+  // (a machine's arm is the same arm in metal: gang.ts)
+  const chrome = opts.bare ? null : out.chrome ?? null, metal = (sd: 'L' | 'R'): boolean => !!chrome && sd === 'R';
+  for (const sd of ['L', 'R'] as const) {
+    const from = skin.verts;
+    buildHand(skin, body, sd, metal(sd) ? MAT.metal : MAT.skin);
+    if (metal(sd)) for (let v = from; v < skin.verts; v++) for (let i = 0; i < 3; i++) skin.col[v * 4 + i] = chrome!.col[i];
+  }
   if (opts.bare) {
     buildTorso(skin, body);
     for (const sd of ['L', 'R'] as const) { buildLimb(skin, body, 'arm', sd, 0, 2); buildLimb(skin, body, 'leg', sd, 0, 2); }
   } else {
-    for (const sd of ['L', 'R'] as const) buildLimb(skin, body, 'arm', sd, Math.min(1.8, out.coat.sleeve - 0.1), 2);
+    for (const sd of ['L', 'R'] as const) { if (metal(sd)) buildLimb(skin, body, 'arm', sd, Math.min(1.8, out.coat.sleeve - 0.1), 2, MAT.metal, chrome!.col); else buildLimb(skin, body, 'arm', sd, Math.min(1.8, out.coat.sleeve - 0.1), 2); }
     trousers(W); boots(W); coatUpper(W); sleeves(W);
     if (out.bracers) bracers(W);
     sashBelt(W); skirt(W);
@@ -215,6 +223,8 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
     if (out.hat) hat(W);
     if (out.hood) hood(W);
     gangPieces(W);
+    tradePieces(W);
+    hero.anim.carry = out.held === 'longgun' ? 'long' : out.held ?? null;
     if (out.sword) {
       const sp = socketSpecs(rig).sheath, hb = rig.id.hips;
       scabbard(W, sp.pos.clone().applyQuaternion(rig.restQ[hb]).add(rig.restPos[hb]), rig.restQ[hb].clone().multiply(sp.q));

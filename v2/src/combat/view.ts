@@ -73,7 +73,7 @@ function bang(): THREE.Texture {
 }
 const glow = (hex: number, opacity: number) => new THREE.MeshBasicNodeMaterial({ color: hex, transparent: true, opacity, depthWrite: false, side: THREE.DoubleSide, fog: false });
 
-interface Body { group: THREE.Group; lean: THREE.Group; skin: THREE.MeshStandardNodeMaterial; arm: THREE.Mesh | null; bar: THREE.Group; fill: THREE.Mesh; paper: THREE.Mesh | null; jade: THREE.Mesh; bang: THREE.Mesh; /** a person, in place of the capsule */ real: FoeBody | null }
+interface Body { group: THREE.Group; lean: THREE.Group; skin: THREE.MeshStandardNodeMaterial; arm: THREE.Mesh; bar: THREE.Group; fill: THREE.Mesh; paper: THREE.Mesh | null; jade: THREE.Mesh; bang: THREE.Mesh; /** a person, in place of the capsule: whoever has one now (bodies.ts) */ real: FoeBody | null }
 const FLASH = new THREE.Color(HIT_FLASH.color);
 interface Mark { base: THREE.Mesh; fill: THREE.Mesh; /** dark, light; and both again, wider, for when it is locked */ edges: THREE.Mesh[] }
 
@@ -153,19 +153,14 @@ export class FightView {
     const skin = new THREE.MeshStandardNodeMaterial({ color: k.tint, roughness: 0.65, emissive: WARN, emissiveIntensity: 0 });
     const dark = new THREE.MeshStandardNodeMaterial({ color: 0x1b1d22, roughness: 0.5 });
     const add = (g: THREE.BufferGeometry, m: THREE.Material, x: number, y: number, z: number) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = true; lean.add(o); return o; };
-    // (the warm-up's one of each is a stand-in: it is no foe, and takes nobody's body)
-    const real = 'pos' in f ? this.people?.take(f as Foe) ?? null : null;
-    let arm: THREE.Mesh | null = null;
-    if (!real) {
-      add(new THREE.CapsuleGeometry(k.radius, k.height - 2 * k.radius, 8, 20), skin, 0, k.height / 2, 0);
-      add(new THREE.BoxGeometry(k.radius * 1.1, 0.11, 0.16), dark, 0, k.height - 0.28, k.radius - 0.02);
-      // what is in its hand says how it fights: a blade, a long blade, a gun, a lantern
-      const long = k.id === 'red_mask' ? 2.6 : k.brain === 'shoot' ? 0.5 : k.brain === 'support' ? 0.35 : 0.9;
-      arm = add(new THREE.BoxGeometry(k.id === 'red_pole' ? 0.3 : k.brain === 'support' ? 0.28 : 0.07, k.id === 'red_pole' ? 0.3 : k.brain === 'support' ? 0.35 : 0.1, long), dark, k.radius + 0.08, k.height * 0.6, long / 2 - 0.1);
-    }
+    add(new THREE.CapsuleGeometry(k.radius, k.height - 2 * k.radius, 8, 20), skin, 0, k.height / 2, 0);
+    add(new THREE.BoxGeometry(k.radius * 1.1, 0.11, 0.16), dark, 0, k.height - 0.28, k.radius - 0.02);
+    // what is in its hand says how it fights: a blade, a long blade, a gun, a lantern
+    const long = k.id === 'red_mask' ? 2.6 : k.brain === 'shoot' ? 0.5 : k.brain === 'support' ? 0.35 : 0.9;
+    const arm = add(new THREE.BoxGeometry(k.id === 'red_pole' ? 0.3 : k.brain === 'support' ? 0.28 : 0.07, k.id === 'red_pole' ? 0.3 : k.brain === 'support' ? 0.35 : 0.1, long), dark, k.radius + 0.08, k.height * 0.6, long / 2 - 0.1);
     if (k.guard) add(new THREE.BoxGeometry(0.5, 0.5, 0.05), new THREE.MeshStandardNodeMaterial({ color: k.tint, transparent: true, opacity: 0.45 }), 0, k.height * 0.62, k.radius + 0.22);
     const paper = k.talisman ? add(new THREE.BoxGeometry(0.12, 0.34, 0.02), new THREE.MeshStandardNodeMaterial({ color: 0xe9dfae, emissive: JADE, emissiveIntensity: 0 }), 0, k.height - 0.3, k.radius + 0.12) : null;
-    const bar = new THREE.Group(), w = k.elite ? 1.3 : 0.8, top = real ? real.tall * (f.rare ? 1.08 : 1) : k.height;
+    const bar = new THREE.Group(), w = k.elite ? 1.3 : 0.8, top = k.height;
     const back = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.06, 0.12), new THREE.MeshBasicNodeMaterial({ color: 0x101215, fog: false })), fill = new THREE.Mesh(new THREE.PlaneGeometry(w, 0.07), new THREE.MeshBasicNodeMaterial({ color: f.rare ? 0xc08bff : k.elite ? 0xf0b040 : 0xd8d2c4, fog: false }));
     fill.position.z = 0.01;
     bar.add(back, fill);
@@ -176,7 +171,7 @@ export class FightView {
     mark.position.y = top + 0.77; mark.renderOrder = 8;
     group.add(lean, bar, jade, mark);
     this.scene.add(group);
-    return { group, lean, skin, arm, bar, fill, paper, jade, bang: mark, real };
+    return { group, lean, skin, arm, bar, fill, paper, jade, bang: mark, real: null };
   }
 
   /** one of everything a fight may draw, for the warm-up behind the title (game/warm.ts) */
@@ -199,11 +194,18 @@ export class FightView {
     const lit = this.flash.get(f) ?? 0;
     this.flash.set(f, lit - dt);
     const t = act && !act.tell.struck ? tellProgress(act.tell, now) : 0, hot = meant ? t : 0;
-    if (b.real && this.people) {
+    // a kind that has bodies is a person or is not drawn: a stand-in only for somebody in the fight whom no body could be
+    // found for, so that nothing unseen ever strikes
+    const person = !!this.people?.has(k.id), real = (b.real = this.people?.of(f) ?? null), top = real ? real.tall * (f.rare ? 1.08 : 1) : k.height;
+    b.group.visible = !person || !!real || f.awake;
+    b.lean.visible = !real;
+    if (!b.group.visible) return;
+    b.bar.position.y = top + (real ? 0.3 : 0.35); b.bang.position.y = top + (real ? 0.77 : 0.82);
+    if (real && this.people) {
       // a person: the body shows what the capsule's lean and glow stood for
-      const s = this.people.begin(now, this.fight.hero.pos, this.camera.position);
+      const s = this.people.shown;
       s.flash = lit > 0 ? 1 : 0; s.flashColor = FLASH; s.flashStrength = HIT_FLASH.strength; s.seen = this.people.inSight(f.pos);
-      b.real.show(f, dt, s);
+      real.show(f, dt, s);
     } else {
       b.lean.rotation.order = 'YXZ';
       b.lean.rotation.x = lying ? -Math.PI / 2 * Math.min(1, f.stT / 0.2) : f.st === 'stagger' ? -0.35 : act && !act.tell.struck ? -0.22 * tellProgress(act.tell, now) : act && act.t < 0.2 ? 0.3 : 0;
@@ -223,7 +225,7 @@ export class FightView {
     b.bang.visible = meant && !!act && !act.tell.struck && act.a.strike !== 'call';
     b.bang.quaternion.copy(this.camera.quaternion);
     b.bang.scale.setScalar(act?.tell.locked ? 1.5 : 1);
-    if (b.bang.visible) b.jade.position.y = k.height + 1.5; else b.jade.position.y = k.height + 0.75;
+    b.jade.position.y = top + (b.bang.visible ? 1.5 : 0.75);
     if (b.paper) { b.paper.visible = f.talisman; (b.paper.material as THREE.MeshStandardNodeMaterial).emissiveIntensity = f.loose ? 1 : 0; }
   }
 
@@ -280,29 +282,12 @@ export class FightView {
     }
   }
 
-  /** who is looked at first: whoever is awake, or at blows, and then the nearest (m, and a long way for the others) */
-  private first(f: Foe): number { const h = this.fight.hero.pos; return Math.hypot(f.pos.x - h.x, f.pos.y - h.y, f.pos.z - h.z) + (f.awake || f.sparring ? 0 : 20); }
-  /** There are fewer bodies than foes in all the yards about: one who is looked at gets the body of one who is not. */
-  private lend(f: Foe): boolean {
-    let far: Foe | null = null, most = this.first(f) + 8;
-    for (const [g, b] of this.bodies) if (b.real && g.alive && g.kind.id === f.kind.id && this.first(g) > most) { far = g; most = this.first(g); }
-    if (!far) return false;
-    this.scene.remove(this.bodies.get(far)!.group); this.bodies.delete(far); this.people!.release(far);
-    return !!this.people!.take(f);
-  }
   /** what to add to the scene this frame; the caller has set the camera */
   draw(dt: number, cam: SpringCamera): void {
     const { fight } = this, { fighter, hero } = fight;
-    for (const f of fight.foes) {
-      let b = this.bodies.get(f);
-      // (a stand-in becomes a person as soon as there is a body for it: they are made while the page loads)
-      if (b && !b.real && this.people && (this.people.take(f) ?? this.lend(f))) { this.scene.remove(b.group); b = undefined; }
-      if (!b) this.bodies.set(f, (b = this.body(f)));
-      this.drawFoe(f, b, dt);
-      // (nobody's stand-in is looked at from afar)
-      b.group.visible = !!b.real || this.first(f) < 30 || !this.people?.has(f.kind.id);
-    }
-    for (const [f, b] of this.bodies) if (!fight.foes.includes(f)) { this.scene.remove(b.group); this.bodies.delete(f); this.flash.delete(f); this.people?.release(f); }
+    this.people?.begin(fight.time, fight.foes, fight.hero.pos, this.camera.position);
+    for (const f of fight.foes) { let b = this.bodies.get(f); if (!b) this.bodies.set(f, (b = this.body(f))); this.drawFoe(f, b, dt); }
+    for (const [f, b] of this.bodies) if (!fight.foes.includes(f)) { this.scene.remove(b.group); this.bodies.delete(f); this.flash.delete(f); }
     this.people?.end(dt);
     const tells = new Set(fight.foes.flatMap((f) => (f.act && !f.sparring ? [f.act.tell] : [])));
     for (const t of tells) this.drawTell(t);

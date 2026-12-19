@@ -58,9 +58,10 @@ describe('the animator', () => {
   function measure(sc: Scenario, seconds: number) {
     const d = new Driver(), was = { L: false, R: false };
     d.set(sc);
-    let slid = 0, knee = 0, elbow = 0, ms = 0, n = 0, finite = true;
+    let slid = 0, knee = 0, elbow = 0, finite = true;
+    const took: number[] = [];
     for (let i = 0; i < seconds * 60; i++) {
-      d.step(1 / 60); hero.update(1 / 60, d.st); ms += hero.lastMs; n++;
+      d.step(1 / 60); hero.update(1 / 60, d.st); took.push(hero.lastMs);
       hero.group.updateMatrixWorld(true);
       for (const s of ['L', 'R'] as const) {
         const f = hero.anim.feet[s], toe = id['toe' + s];
@@ -73,7 +74,9 @@ describe('the animator', () => {
       for (const s of ['L', 'R']) { knee = Math.max(knee, bend(id['thigh' + s], id['shin' + s], id['foot' + s])); elbow = Math.max(elbow, bend(id['arm' + s], id['fore' + s], id['hand' + s])); }
       for (const q of hero.anim.S.localQ) if (!Number.isFinite(q.x + q.y + q.z + q.w)) finite = false;
     }
-    return { slid, knee, elbow, ms: ms / n, finite };
+    // (the middle one of them all, not their mean: the tests run many at once, and a frame that waited its turn for the
+    // processor says nothing of what an update costs)
+    return { slid, knee, elbow, ms: took.sort((a, b) => a - b)[took.length >> 1], finite };
   }
   const all = Object.fromEntries(SCENARIOS.map((sc) => [sc, measure(sc, 5)])) as Record<Scenario, ReturnType<typeof measure>>;
 

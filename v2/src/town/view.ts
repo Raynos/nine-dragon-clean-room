@@ -7,6 +7,7 @@ import { angDiff, hash2, hashStr } from '../core/rng';
 import type { FacePose } from '../hero/anim/face';
 import type { Hero } from '../hero/hero';
 import type { HeroState } from '../hero/state';
+import { NAMED } from '../hero/trades';
 import { kites, Wings } from './air';
 import { Birds } from './birds';
 import { Body } from './body';
@@ -126,7 +127,13 @@ export class TownView {
     for (const o of this.group.children) o.visible = true;
     for (const b of this.pool) b.laden(false);
   }
-  ready(): void { for (const b of [...this.pool, ...this.own.values()]) b.hero.group.visible = false; this.playing = true; }
+  ready(): void { for (const b of [...this.pool, ...this.own.values()]) this.show(b, false); this.playing = true; }
+  /** A body nobody sees is out of the scene altogether: three.js works out every bone of what is in it, hidden or not */
+  private show(b: Body, on: boolean): void {
+    const { group } = b.hero;
+    group.visible = on;
+    if (on && !group.parent) this.group.add(group); else if (!on && group.parent) this.group.remove(group);
+  }
   private playing = false;
   /** one at a time, each in a frame of its own: what is left to do here takes a few ms */
   private queue: Promise<void> = Promise.resolve();
@@ -137,10 +144,12 @@ export class TownView {
     if (this.asked.has(f.key)) return;
     this.asked.add(f.key);
     const { seed, dye } = this.is(f, true, null), age = f.age ?? 35, params = Object.fromEntries(Object.entries({ sex: f.sex, age, height: f.height }).filter(([, v]) => v !== undefined));
-    const o: Order = { key: f.key, seed, tier: kitOf(this.tier), params, outfit: cut(seed, age, { hat: false }) }, m = await tailoring().make(o);
+    // (who the story has drawn as themselves comes as drawn, in their own colours: hero/trades.ts)
+    const named = (NAMED as Readonly<Record<string, (typeof NAMED)[keyof typeof NAMED] | undefined>>)[f.key];
+    const o: Order = named ? { key: f.key, seed: named.seed, tier: kitOf(this.tier), params: named.params as Order['params'], outfit: named.outfit } : { key: f.key, seed, tier: kitOf(this.tier), params, outfit: cut(seed, age, { hat: false }) }, m = await tailoring().make(o);
     await this.turn();
     const b = this.body(o, m, null, []);
-    b.dye(dye);
+    if (!named) b.dye(dye);
     this.own.set(f.key, b);
   }
   private body(o: Order, m: Made, look: LookId | null, props: LookSpec['props']): Body {
@@ -236,7 +245,7 @@ export class TownView {
       s.round += f.pace > 0.25 ? (f.pace * dt) / ((kit?.stride(clip) ?? 1) * tall) : dt / (clip === 'nod' ? 0.7 : LOOP);
       const sight = far < FAR && this.inSight(s.pos, this.tier === 'phone' ? 1.4 : 4);
       if (b) this.move(b, s, f, dt, far, sight);
-      if (b && b.age > 1) b.hero.group.visible = sight;
+      if (b && b.age > 1) this.show(b, sight);
       if (!sight) continue;
       if (b && b.age > 1) bodies++;
       else if (kit) { kit.add(s.pos.x, s.pos.y, s.pos.z, s.facing, tall, clip, s.round + hash2(x.seed, 8), x.dye); figures++; }
@@ -251,7 +260,7 @@ export class TownView {
     }
     for (const f of this.figures.values()) f.end();
     const used = new Set(got.values());
-    for (const b of [...this.pool, ...this.own.values()]) if (!used.has(b)) b.hero.group.visible = false;
+    for (const b of [...this.pool, ...this.own.values()]) if (!used.has(b)) this.show(b, false);
     this.shade.count = n; this.shade.instanceMatrix.needsUpdate = true;
     this.seen.bodies = bodies; this.seen.figures = figures;
   }

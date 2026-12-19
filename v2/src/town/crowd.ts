@@ -12,6 +12,10 @@ import type { Resident, Spot, TownPlan, Walk } from './plan';
 export const WAKE = 62, SLEEP = 74;
 /** they run from a danger nearer than this, and stop this far off (m); it is over after this long (s) */
 const SCARED = 13, SAFE = 24, CALM = 7;
+/** the bold stop running here already, and everybody who is no nearer than that stands and watches, out to here (m) */
+const BOLD = 16, CROWD = 32;
+/** s that they clap when it is over */
+const CLAPS = 5;
 const RUN = 4.3;
 /** how near the hero's way may come to somebody before they give way (m) */
 const ASIDE = 1.2;
@@ -21,6 +25,8 @@ export const SHELTER = 0.35;
 const SEEN = 34;
 /** A circle kept free that is this wide (m) is a stage: whoever lives in it walks off, and nobody walks in; they watch from the edge for a while, then turn back */
 const STAGE = 4, WATCH = 9;
+/** Who leans on a rail waves to a hero who comes into sight this near (m), and one in so many on the floor at half of that; for so long, and not again for so long (s). One after the other, so far apart (s) */
+const HAIL = 24, FRIENDLY = 0.8, WAVES = 3.2, SOON = 50, NEXT = 2.5;
 /** nearer than this they think every tick, farther every fourth (m) */
 const FINE = 26;
 
@@ -81,11 +87,17 @@ class Person implements Live {
   scared: 0 | 1 | -1 = 0;
   calm = 0;
   stare = 0;
+  /** waving until then, and not again before then */
+  waves = -Infinity; rested = -Infinity;
+  /** when they last saw a fight */
+  saw = -Infinity;
   startled: { p: Vec; at: number; for: number } | null = null;
   asked = { x: NaN, z: NaN };
   readonly day: number;
   constructor(readonly who: Resident) { this.day = who.walks.length ? who.stops.reduce((n, s, i) => n + s.secs + who.walks[i].length / who.pace, 0) : Infinity; }
   get begun(): number { return this.who.from ?? hash2(this.who.seed, 3) * this.day; }
+  /** not the old, and no child */
+  get bold(): boolean { const { who } = this; return who.kind !== 'child' && who.voice !== 'granny' && hash2(who.seed, 21) > 0.3; }
   get spot(): Spot { return this.who.stops[this.i].spot; }
   get idle(): boolean { return !this.walk && !this.scared && Math.abs(this.off.x) + Math.abs(this.off.z) < 0.2; }
 
@@ -140,6 +152,16 @@ export class Crowd {
 
   /** there was a fight here: for a while who comes by slows down and looks at the place */
   aftermath(p: Vec, secs = 40): void { this.after = { p, until: this.clock + secs }; }
+  /** when somebody last began to wave */
+  private hailed = -Infinity;
+  private hails(a: Person, w: World): boolean {
+    const { who, pos } = a, x = w.hero.x - pos.x, z = w.hero.z - pos.z, d = Math.hypot(x, z), high = who.role === 'watcher';
+    if (this.clock < a.rested || this.clock - this.hailed < NEXT || (!high && (who.role === 'vendor' || who.role === 'runner' || !!who.carries || hash2(who.seed, 23) < FRIENDLY || Math.hypot(w.vel.x, w.vel.z) < 0.5))) return false;
+    // (before them, not under their feet and not behind their back)
+    if (d < 2.5 || d > (high ? HAIL : HAIL / 2) || Math.abs(w.hero.y - pos.y) > 12 || (Math.sin(a.facing) * x + Math.cos(a.facing) * z) / d < 0.25) return false;
+    this.hailed = this.clock; a.waves = this.clock + WAVES; a.rested = this.clock + SOON * (0.8 + 0.6 * hash2(who.seed, this.n));
+    return true;
+  }
   private after: { p: Vec; until: number } | null = null;
 
   /** something falls: everybody who can see it looks up, the nearest first */
@@ -199,12 +221,15 @@ export class Crowd {
     let near: Ball | null = null, off = Infinity;
     for (const b of w.danger) { const d = gap(a.pos, b); if (d < off) { off = d; near = b; } }
 
-    if (near && off < SCARED && !a.scared) this.bolt(a, w);
+    // (from a balcony it is only something to see)
+    const over = !who.walks.length && !!near && a.pos.y - near.y > 2.5, safe = a.bold ? BOLD : SAFE;
+    if (near && off < SCARED && !a.scared && !over) this.bolt(a, w);
     let pace = 0;
     a.look = null;
     if (a.scared) {
-      a.calm = off < SAFE ? 0 : a.calm + dt;
-      if (off < SAFE && a.walk) {
+      // (nobody goes back to their day while it goes on)
+      a.calm = off < CROWD ? 0 : a.calm + dt;
+      if (off < safe && a.walk) {
         // the one way was wrong, or somebody cut it off
         if (Math.floor(a.t) !== Math.floor((a.t += dt)) && off < SCARED) this.turnRound(a, w);
         a.s += a.scared * RUN * dt;
@@ -259,11 +284,21 @@ export class Crowd {
     a.pos.x = x; a.pos.y = y; a.pos.z = z;
 
     const speed = Math.hypot(a.vel.x, a.vel.z), still = speed < 0.25 && pace === 0;
-    a.doing = a.scared && still ? 'hide' : speed > 2.6 ? 'run' : !still ? 'walk' : !a.walk && a.spot.kind === 'sit' && !moved ? 'sit' : 'stand';
-    const face = !still && speed > 0.25 ? (pace > 0 && !a.scared ? Math.atan2(way.x, way.z) : Math.atan2(a.vel.x, a.vel.z)) : a.scared && near ? Math.atan2(near.x - x, near.z - z) : a.walk || moved ? a.facing : a.spot.face;
+    // whoever is far enough off, or high enough up, watches; a runner only looks back
+    const watches = near && still && who.role !== 'runner' && (over || off >= SCARED) && off < CROWD ? near : null;
+    if (watches) { a.saw = this.clock; a.look = { x: watches.x, y: watches.y + 1.2, z: watches.z }; }
+    a.doing = a.scared && still && off < SCARED ? 'hide' : speed > 2.6 ? 'run' : !still ? 'walk' : !a.walk && a.spot.kind === 'sit' && !moved ? 'sit' : 'stand';
+    const face = !still && speed > 0.25 ? (pace > 0 && !a.scared ? Math.atan2(way.x, way.z) : Math.atan2(a.vel.x, a.vel.z)) : near && !over && (a.scared || (watches && a.doing !== 'sit')) ? Math.atan2(near.x - x, near.z - z) : a.walk || moved ? a.facing : a.spot.face;
     a.facing += angDiff(a.facing, face) * (1 - Math.exp(-(a.scared ? 12 : 7) * dt));
     // (who carries something has it with them all day: it goes nowhere when they stop)
     a.job = a.doing === 'sit' ? 'sit' : (!a.walk && still && !moved && !a.scared && a.spot.job) || (who.carries ?? null);
+    if (!who.carries && a.job !== 'kite' && a.doing !== 'sit') {
+      if (a.doing === 'hide') a.job = a.spot.job === 'kite' ? 'kite' : 'duck';
+      // the bold shout and wave their fists, each in bouts of their own; the rest point, or only stand there
+      else if (watches) { const k = (this.clock * 0.22 + hash2(who.seed, 22)) % 1; a.job = a.bold ? (k < 0.5 ? 'cheer' : k < 0.75 ? 'point' : null) : k < 0.2 ? 'point' : over ? a.job : null; }
+      else if (!near && still && a.bold && this.clock - a.saw < CLAPS) a.job = 'watch';
+      else if (!near && a.idle && still && a.job !== 'duck' && !a.startled && (this.clock < a.waves || this.hails(a, w))) { a.job = 'wave'; a.look = { x: w.hero.x, y: w.hero.y + 1.5, z: w.hero.z }; }
+    }
     // what is done here, each in their own time
     const does = a.idle && still ? a.spot.act : undefined;
     if (!does || (a.act && (a.act.t += dt) > 3)) a.act = null;

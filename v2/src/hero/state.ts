@@ -44,9 +44,11 @@ export type HeroActionName = 'slash1' | 'slash2' | 'slash3' | 'hookFire' | 'hook
    * progress), 1 to 1.25 the blow itself in seconds, and from there to 2 the rest after it, however long that is.
    * chop: a chopper raised high over the right shoulder, then down. aim: a long gun brought to the shoulder and fired along
    * `hookTarget`. club: the long gun swung flat, from the right. shove: both hands, from the chest. stagger: knocked back,
-   * 0 to 1 over the whole of it.
+   * 0 to 1 over the whole of it. whistle: two fingers to the mouth, the other arm thrown up to call somebody over.
+   * haymaker: the right fist from far behind, round and across. backhand: the same fist back the other way, flat, at the
+   * height of a head. slam: the right fist held high, then into the ground on one knee.
    */
-  | 'chop' | 'aim' | 'club' | 'shove' | 'stagger';
+  | 'chop' | 'aim' | 'club' | 'shove' | 'stagger' | 'whistle' | 'haymaker' | 'backhand' | 'slam';
 
 export interface HeroState {
   /** The feet, in the world. */
@@ -68,9 +70,12 @@ export interface HeroState {
   armed?: boolean;
   /**
    * What the right hand has in it for good, and so how it is carried: 'chopper' low at the side, up and ready when `armed`;
-   * 'long' a long gun across the body in both hands, lower and forward when `armed`. Omit for the Courier's sword.
+   * 'long' a long gun across the body in both hands, lower and forward when `armed`; 'kettle' hanging at the side and
+   * 'paddle' upright before the shoulder, which stay so through whatever else the body does; 'fists' nothing, and both
+   * fists up before the chest when `armed`. Omit for what the body was made holding (its outfit's `held`), or for the
+   * Courier's sword.
    */
-  carry?: 'chopper' | 'long';
+  carry?: 'chopper' | 'long' | 'kettle' | 'paddle' | 'fists';
   /** With mode 'down': seconds since it fell; `up`, the second at which it starts to get up again (omit: it stays down). */
   down?: { t: number; up?: number } | null;
   /** Wind at the body, world metres a second. */

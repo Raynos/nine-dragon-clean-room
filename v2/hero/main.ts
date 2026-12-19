@@ -71,7 +71,7 @@ let play: ScenePlay | null = null;
 if (q.get('scene') === '1') { buildSet(scene); stage.setStudio((studio = false)); setWet(0.7); play = new ScenePlay(DONT_GO, stage, tier, { courier: hero }); await play.load(); }
 
 const driver = new Driver();
-driver.carry = outfit.held === 'chopper' ? 'chopper' : outfit.held === 'longgun' ? 'long' : undefined;
+driver.carry = outfit.held === 'longgun' ? 'long' : outfit.held ?? undefined;
 driver.set((q.get('anim') as Scenario) ?? 'idle');
 const crowd = makeCrowd(scene, tier.endsWith('Phone') ? 'npcPhone' : 'npc');
 
@@ -394,6 +394,7 @@ if (job) {
     ['stairs', 'side', 10, 8, 1.3], ['ramp', 'side', 10, 6, 1.2], ['run', 'behind', 10, 3, 2],
     // a foe's (pass only=chop,aim.. and who=cleaver or shooter)
     ['foe', 'frontq', 10, 40, 0.5], ['chop', 'frontq', 10, 8, 0.02], ['chop', 'side', 10, 8, 0.02], ['aim', 'frontq', 10, 9, 0.02], ['aim', 'side', 10, 9, 0.02], ['club', 'frontq', 10, 8, 0.02],
+    ['whistle', 'frontq', 10, 14, 0.02], ['haymaker', 'frontq', 10, 8, 0.02], ['backhand', 'frontq', 10, 8, 0.02], ['slam', 'frontq', 10, 14, 0.02], ['slam', 'side', 10, 14, 0.02],
     ['stagger', 'frontq', 10, 4, 0.02], ['down', 'side', 10, 12, 0.5], ['dead', 'frontq', 10, 8, 0.45],
   ];
   try {

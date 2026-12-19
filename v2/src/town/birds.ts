@@ -23,6 +23,9 @@ export class Birds {
   private readonly flocks: { f: Flock; of: One[]; up: boolean; t: number; way: 1 | -1 }[] = [];
   private clock = 0;
 
+  /** where a flock has just gone up, for whoever makes the sound; taken by taking it off the list */
+  readonly rose: Vec[] = [];
+
   constructor(list: readonly Flock[]) {
     for (const f of list) {
       const seed = hashStr(f.id), of = Array.from({ length: f.many }, (_, i): One => {
@@ -45,7 +48,7 @@ export class Birds {
       if (far > ASLEEP && !k.up) continue;
       const fights = danger.some((d) => dist(d, at) < FIGHT);
       if (!k.up && (fights || (far < f.wide + from + 1 && k.of.some((b) => dist(b.pos, hero) < from)))) {
-        k.up = true; k.t = 0;
+        k.up = true; k.t = 0; this.rose.push(at);
         // (the nearest first, and the rest because those went)
         const by = fights ? danger.reduce((p, q) => (dist(q, at) < dist(p, at) ? q : p)) : hero;
         for (const b of k.of) b.goes = this.clock + Math.max(0, dist(b.pos, by) - 2) / 22 + hash2(b.seed, Math.floor(this.clock)) * 0.22;

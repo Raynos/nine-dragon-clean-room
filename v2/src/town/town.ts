@@ -106,6 +106,7 @@ export class Town {
 
     this.trains(n);
     talk.tick(M.tick, crowd.awake, { hero: n.hero, rain, done: n.done ?? (() => false), hush: !!n.hush });
+    for (const { birds } of this.view.wings) for (let p = birds.rose.pop(); p; p = birds.rose.pop()) w.sound.audio.play('wings', { pos: { ...p, y: p.y + 1 } });
     for (const h of this.hearts) if (this.clock > h.next) {
       const { beat, every } = h.sound;
       if (beat) { h.beat = (h.beat + 1) % beat.length; h.next += h.beat ? beat[h.beat] - beat[h.beat - 1] : every - beat[beat.length - 1]; if (h.next < this.clock) h.next = this.clock; } else h.next = this.clock + every * this.rng.range(0.6, 1.4);

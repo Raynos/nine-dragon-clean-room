@@ -1,7 +1,9 @@
 // The Golden Carp Boys, who take the toll on every road out: what they wear over the kit's own clothes, what they carry, and
 // who they are. Loud in daylight, so that they are seen across a square: orange and red, a gold fish on the back. Each kind
 // has an outline of its own at twenty metres: the Cleaver Boy bare-armed and broad with a chopper as wide as his head, the
-// Toll Shooter long and narrow in a knee coat and a round cap, with a gun as tall as his shoulder.
+// Toll Shooter long and narrow in a knee coat and a round cap, with a gun as tall as his shoulder, the Runner a boy in pale
+// trousers with nothing in his hands and a band round his head, the Red Pole a head taller than anybody, in a coat to the
+// shin, with one arm of bright metal.
 // Invented people, from numbers. What they hold is part of their own mesh (skinned to the hand), so it costs no draw.
 import { Quaternion, Vector3 } from 'three/webgpu';
 import { Geo, MAT, Skin, type Ring } from './geo';
@@ -198,13 +200,54 @@ export function hold(W: Wardrobe, thing: Geo) {
   for (const i of thing.idx) g.idx.push(base + i);
 }
 
+/** A band of cloth round the head over the brow, knotted behind, its two ends hanging to the nape. */
+export function headband(W: Wardrobe) {
+  const { B, gear: g } = W, M = B.rig.m, hk = M.hk, c = W.out.band, head = B.rig.id.head;
+  if (!c) return;
+  const q = new Quaternion(), tint = (_r: Ring, _i: number, _a: number, o: number[]) => { o[0] = c[0]; o[1] = c[1]; o[2] = c[2]; }, one = (_r: Ring, _i: number, _a: number, _p: Vector3, o: Skin) => { o.one(head); };
+  const m0 = g.mark();
+  g.tube([[0.07, 0.081, 0.099], [0.076, 0.0855, 0.1035], [0.108, 0.0865, 0.1045], [0.114, 0.082, 0.1]].map(([y, rx, rz]) => ({ c: new Vector3(0, M.headY + y * hk, -0.006 * hk), q, rx: rx * hk, rz: rz * hk, v: y * hk })), Math.max(12, Math.round(24 * B.q)), { mat: MAT.cloth, skin: one, col: tint });
+  g.smooth(m0);
+  // the knot, and the ends: flat, a little apart, the wind's to keep still
+  const back = -0.006 * hk - 0.106 * hk, y0 = M.headY + 0.092 * hk;
+  const m1 = g.mark();
+  g.tube([[0, 0.006], [0.008, 0.016], [0.02, 0.016], [0.028, 0.006]].map(([z, r]) => ({ c: new Vector3(0, y0, back - z * hk), q: new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), new Vector3(0, 0, -1)), rx: r * hk * 1.3, rz: r * hk, v: z })), 6, { mat: MAT.cloth, skin: one, col: tint, cap1: true });
+  g.smooth(m1);
+  for (const sx of [-1, 1]) {
+    const m2 = g.mark(), rings: Ring[] = [];
+    for (let i = 0; i <= 4; i++) { const t = i / 4; rings.push({ c: new Vector3(sx * (0.008 + 0.022 * t) * hk, y0 - 0.2 * t * hk, back - (0.016 + 0.02 * Math.sin(t * 2.2)) * hk), q: new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), new Vector3(sx * 0.12, -1, 0).normalize()), rx: lerp(0.012, 0.016, t) * hk, rz: 0.0028 * hk, v: t }); }
+    g.tube(rings, 6, { mat: MAT.cloth, skin: one, col: tint, cap1: true });
+    g.smooth(m2);
+  }
+}
+
+/** Over a machine's arm (hero.ts makes the arm itself of metal): a plate on the shoulder, a ring at the elbow and the wrist, and a rib down the forearm. */
+export function chromeArm(W: Wardrobe) {
+  const { B, gear: g } = W, s = B.s, c = W.out.chrome;
+  if (!c) return;
+  const nu = Math.max(8, Math.round(14 * B.q)), skin = (r: Ring, _i: number, _a: number, _p: Vector3, o: Skin) => { B.limbSkin('arm', 'R', r.s!, o); };
+  const tube = (sts: number[], off: number[], col: RGB) => {
+    const m = g.mark();
+    g.tube(sts.map((t, i) => ({ ...B.limbRing('arm', 'R', t, off[i] * s), s: t })), nu, { mat: MAT.metal, skin, col: (_r, _i, _a, o) => { o[0] = col[0]; o[1] = col[1]; o[2] = col[2]; } });
+    g.smooth(m);
+  };
+  // the shoulder plate, proud of the arm; then the rings
+  tube([0.1, 0.12, 0.26, 0.42, 0.46, 0.48], [0.004, 0.02, 0.026, 0.022, 0.012, 0.003], c.plate);
+  tube([0.9, 0.92, 0.96, 1.04, 1.08, 1.1], [0.002, 0.014, 0.018, 0.018, 0.014, 0.002], c.plate);
+  tube([1.78, 1.8, 1.84, 1.9, 1.92], [0.002, 0.011, 0.013, 0.011, 0.002], c.plate);
+  for (const t of [1.22, 1.36, 1.5, 1.64]) tube([t - 0.035, t - 0.025, t + 0.025, t + 0.035], [0.001, 0.006, 0.006, 0.001], [c.col[0] * 0.35, c.col[1] * 0.35, c.col[2] * 0.37]);
+}
+
 /** Everything of the gang's that an outfit asks for, over the kit's clothes. */
 export function gangPieces(W: Wardrobe) {
   const o = W.out, s = W.B.s;
   if (o.carp) carp(W);
   if (o.wraps) wraps(W);
   if (o.cap) cap(W);
-  if (o.held) hold(W, o.held === 'chopper' ? chopperGeo(s * 1.08) : tollGunGeo(s));
+  if (o.band) headband(W);
+  if (o.chrome) chromeArm(W);
+  if (o.held === 'chopper') hold(W, chopperGeo(s * 1.08));
+  if (o.held === 'longgun') hold(W, tollGunGeo(s));
 }
 
 // ---------------------------------------------------------------- who they are
@@ -225,11 +268,24 @@ const shooter = (coat: RGB, legs: RGB): Outfit => ({
   hair: { col: HAIR, style: 'short' }, carp: { col: CARP.gold, size: 0.35 }, cap: { col: coat, band: CARP.gold }, held: 'longgun',
 });
 
+/** A Runner's: a boy's short jacket, pale trousers and soft shoes to run in, a band round his head, nothing in his hands. */
+const runner = (coat: RGB, band: RGB): Outfit => ({
+  coat: { col: coat, trim: CARP.gold, hem: 0.88, flare: 0.05, sleeve: 0.2, sash: CARP.gold, belt: null },
+  trousers: CARP.cream, boots: { col: CARP.ink, top: 1.82, sole: 0.015 }, bracers: null, scarf: null, hat: null, sword: false, hook: false,
+  hair: { col: HAIR, style: 'short' }, carp: { col: CARP.gold, size: 0.28 }, band, held: null,
+});
+/** The Red Pole's: a red coat to the shin with the sleeves off, gold at every edge, and the arm they made for him. */
+const pole: Outfit = {
+  coat: { col: CARP.red, trim: CARP.gold, hem: 0.36, flare: 0.13, sleeve: 0.2, sash: CARP.gold, belt: CARP.ink },
+  trousers: CARP.ink, boots: { col: CARP.ink, top: 1.3, sole: 0.03 }, bracers: null, scarf: null, hat: null, sword: false, hook: false,
+  hair: { col: HAIR, style: 'bald' }, carp: { col: CARP.gold, size: 0.46 }, chrome: { col: [0.82, 0.84, 0.88], plate: [0.78, 0.56, 0.24] }, held: 'fists',
+};
+
 /**
  * The Golden Carp Boys, by the fight's own names for them (foes/data.ts). Several of each, so that two who stand in one yard
- * are two people: their own faces, builds and colours. All young men; nobody's likeness.
+ * are two people: their own faces, builds and colours. All men, the Runners boys of seventeen; nobody's likeness.
  */
-export const GANG: Record<'cleaver_boy' | 'toll_shooter', readonly GangRole[]> = {
+export const GANG: Record<'cleaver_boy' | 'toll_shooter' | 'runner' | 'red_pole', readonly GangRole[]> = {
   cleaver_boy: [
     { seed: 311, params: { sex: 0, age: 22, height: 1.72, build: 0.5, muscle: 0.9, skin: 0.42, legRatio: -0.1, face: { jawWidth: 0.6, chin: 0.2, brow: 0.5, browTilt: 0.6, fat: 0.1, noseWidth: 0.4 } }, outfit: cleaver(CARP.orange, CARP.gold, CARP.gold, CARP.deep, 'bun') },
     { seed: 322, params: { sex: 0, age: 19, height: 1.76, build: 0.15, muscle: 0.8, skin: 0.34, legRatio: 0.1, face: { jawWidth: 0.1, chin: 0.5, cheek: 0.5, brow: 0.2, browTilt: 0.7, fat: -0.4, eyeTilt: 0.5 } }, outfit: cleaver(CARP.red, CARP.gold, CARP.orange, CARP.ink, 'short') },
@@ -239,6 +295,13 @@ export const GANG: Record<'cleaver_boy' | 'toll_shooter', readonly GangRole[]> =
   toll_shooter: [
     { seed: 355, params: { sex: 0, age: 31, height: 1.84, build: -0.55, muscle: 0.35, skin: 0.36, legRatio: 0.5, headScale: 0.97, face: { jawWidth: -0.2, chin: 0.6, cheek: 0.7, noseLen: 0.5, noseBridge: 0.5, brow: 0.3, browTilt: 0.5, fat: -0.7, eyeSize: -0.4, lips: -0.4 } }, outfit: shooter(CARP.red, CARP.ink) },
     { seed: 366, params: { sex: 0, age: 27, height: 1.8, build: -0.4, muscle: 0.4, skin: 0.44, legRatio: 0.4, headScale: 0.98, face: { jawWidth: 0, chin: 0.2, cheek: 0.4, noseLen: 0.2, brow: 0.5, browTilt: 0.3, fat: -0.5, eyeTilt: 0.3 } }, outfit: shooter(CARP.orange, CARP.deep) },
+  ],
+  runner: [
+    { seed: 377, params: { sex: 0, age: 17, height: 1.62, build: -0.6, muscle: 0.35, skin: 0.4, legRatio: 0.5, headScale: 1.04, face: { jawWidth: -0.4, chin: 0.1, cheek: 0.2, brow: -0.2, browTilt: 0.2, fat: 0.1, eyeSize: 0.4, noseLen: -0.3 } }, outfit: runner(CARP.orange, CARP.red) },
+    { seed: 388, params: { sex: 0, age: 17, height: 1.58, build: -0.3, muscle: 0.3, skin: 0.46, legRatio: 0.3, headScale: 1.05, face: { jawWidth: 0, chin: -0.2, cheek: 0.4, brow: 0, browTilt: 0.3, fat: 0.4, eyeSize: 0.2, noseWidth: 0.3 } }, outfit: runner(CARP.red, CARP.gold) },
+  ],
+  red_pole: [
+    { seed: 399, params: { sex: 0, age: 38, height: 2.0, build: 0.9, muscle: 1, skin: 0.5, legRatio: 0, headScale: 0.95, face: { jawWidth: 1, chin: 0.3, brow: 0.9, browTilt: 0.8, fat: 0.2, noseWidth: 0.6, lips: -0.2 } }, outfit: pole },
   ],
 };
 export type GangKind = keyof typeof GANG;

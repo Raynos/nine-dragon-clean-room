@@ -106,4 +106,52 @@ describe('the Golden Carp Boys', () => {
     h.lit.setRGB(0.4, 0.2, 0.1);
     for (const m of h.meshes) expect(m.userData.lit).toBe(h.lit);
   });
+
+  it('the Runner is a boy with empty hands and pale legs; the Red Pole a head taller than anybody, one arm of metal', () => {
+    const c = make('cleaver_boy'), s = make('toll_shooter'), r = make('runner'), p = make('red_pole');
+    expect(r.rig.m.H).toBeLessThan(c.rig.m.H - 0.06);
+    expect(p.rig.m.H).toBeGreaterThan(s.rig.m.H + 0.12);
+    expect(r.anim.carry).toBeNull();
+    expect(p.anim.carry).toBe('fists');
+    // metal at the side of each: the Red Pole's right arm is all of it, shoulder to fingers; his left is skin
+    const metal = (h: Hero, right: boolean) => { let n = 0; const far = h.rig.m.sw * 1.15; for (const m of h.meshes as any[]) { const mat = m.geometry?.getAttribute('mat'), pos = m.geometry?.getAttribute('position'); if (!mat || m.name === 'cloth') continue; for (let i = 0; i < mat.count; i++) if (mat.getX(i) === 4 && (right ? pos.getX(i) < -far : pos.getX(i) > far)) n++; } return n; };
+    expect(metal(p, true)).toBeGreaterThan(500);
+    expect(metal(p, false)).toBe(0);
+    expect(metal(r, true)).toBe(0);
+    // pale from the hip down, where everybody else of the gang is dark
+    const pale = (h: Hero) => { let n = 0; for (const m of h.meshes as any[]) { const col = m.geometry?.getAttribute('color'), pos = m.geometry?.getAttribute('position'); if (!col || m.name === 'cloth') continue; for (let i = 0; i < col.count; i++) if (pos.getY(i) < h.rig.m.hipY && col.getX(i) > 0.5 && col.getY(i) > 0.45 && col.getZ(i) > 0.3) n++; } return n; };
+    expect(pale(r)).toBeGreaterThan(150);
+    // (a Cleaver Boy's hands hang there in their pale wraps: little beside a pair of trousers)
+    expect(pale(c)).toBeLessThan(pale(r) / 4);
+  });
+
+  it('a whistle takes the right hand to the mouth and throws the left arm up', () => {
+    const h = make('runner'), st: HeroState = { ...state(undefined), armed: false };
+    run(h, st, 0.5);
+    st.action = { name: 'whistle', t: 1 }; run(h, st, 0.3);
+    const mouth = at(h, 'jaw'), hand = at(h, 'handR');
+    expect(hand.distanceTo(mouth)).toBeLessThan(0.17);
+    st.action = { name: 'whistle', t: 1.25 }; run(h, st, 0.3);
+    expect(at(h, 'handL').y).toBeGreaterThan(at(h, 'head').y);
+  });
+
+  it('the Red Pole swings round from behind, back across, and brings his fist down from as high as it goes', () => {
+    const h = make('red_pole'), st = state(undefined);
+    run(h, st, 0.5);
+    // fists up when there is a fight
+    expect(at(h, 'handR').y).toBeGreaterThan(at(h, 'spine').y);
+    expect(at(h, 'handL').y).toBeGreaterThan(at(h, 'spine').y);
+    const hold = (name: 'haymaker' | 'backhand' | 'slam', t: number) => { st.action = { name, t }; run(h, st, 0.3); return { hand: at(h, 'handR'), chest: at(h, 'chest'), head: at(h, 'head'), hips: at(h, 'hips') }; };
+    const back = hold('haymaker', 1), over = hold('haymaker', 1.25);
+    expect(back.hand.z).toBeLessThan(back.chest.z);
+    expect(over.hand.z).toBeGreaterThan(back.hand.z + 0.3);
+    expect(over.hand.x).toBeGreaterThan(back.hand.x + 0.3);
+    const wound = hold('backhand', 1), flung = hold('backhand', 1.25);
+    expect(wound.hand.x).toBeGreaterThan(flung.hand.x + 0.4);
+    const stood = at(h, 'hips').y, up = hold('slam', 1), down = hold('slam', 1.25);
+    expect(up.hand.y).toBeGreaterThan(up.head.y + 0.25);
+    expect(down.hand.y).toBeLessThan(0.55);
+    expect(down.hips.y).toBeLessThan(stood - 0.3);
+    void stood;
+  });
 });
