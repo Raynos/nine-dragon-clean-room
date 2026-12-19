@@ -5,6 +5,9 @@ import { CARELESS, ORDINARY } from '../../src/combat/bot';
 import type { Foe } from '../../src/foes/foe';
 import { FOES, KIND_IDS, KINDS, type KindId } from '../../src/foes/data';
 import { M } from '../../src/metrics';
+import type { Tell } from '../../src/combat/events';
+import type { Vec } from '../../src/core/hook';
+import { angDiff } from '../../src/core/rng';
 import { arenaRing, ring, type Ring } from './ring';
 
 const share = (r: Ring) => r.fighter.hp / r.fighter.maxHp;
@@ -34,7 +37,39 @@ class Watch {
   }
 }
 
-/** every hurt has a telegraph that stood long enough, and the hero was inside what it drew */
+/** For each hurt, how far outside the last drawn warning the hero's body was, in metres: 0 is inside it. The shapes
+ *  are the ones combat/view.ts draws, as they stood on the tick before the blow. */
+class Drawn {
+  out: { what: string; by: number }[] = [];
+  private seen = new Map<Tell, { at: Vec; yaw: number; spot: Vec | null; to: Vec | null }>();
+  constructor(private r: Ring) { r.fight.on((e) => { if (e.type === 'hurt') this.judge(e.tell); }); }
+  tick(): void {
+    for (const f of this.r.fight.foes) {
+      const t = f.act?.tell;
+      if (t && (!t.struck || t.attack.strike === 'dash')) this.seen.set(t, { at: { ...t.at }, yaw: t.yaw, spot: t.spot && { ...t.spot }, to: t.to && { ...t.to } });
+    }
+  }
+  private judge(t: Tell): void {
+    const a = t.attack, s = this.seen.get(t), h = this.r.hero.pos, what = `${t.foe.kind.id} ${a.id}`;
+    if (!s) { this.out.push({ what, by: Infinity }); return; }
+    const c = s.spot ?? s.at, dx = h.x - c.x, dz = h.z - c.z, d = Math.hypot(dx, dz);
+    let by: number;
+    if (a.strike === 'leap') by = d - a.reach;
+    else if (s.to) {
+      // to the drawn line, turned by as much as a burst sweeps to either side
+      const lx = s.to.x - s.at.x, lz = s.to.z - s.at.z, l = Math.hypot(lx, lz) || 1;
+      const x = h.x - s.at.x, z = h.z - s.at.z, along = Math.max(0, Math.min(l, (x * lx + z * lz) / l));
+      const off = Math.hypot(x - (lx / l) * along, z - (lz / l) * along);
+      by = off - a.reach - along * Math.tan((((a.sweep ?? 0) / 2) * Math.PI) / 180);
+    } else {
+      const half = (((a.arc ?? 360) / 2) * Math.PI) / 180, turn = Math.abs(angDiff(s.yaw, Math.atan2(dx, dz)));
+      by = Math.max(d - a.reach - (a.lunge ?? 0), turn > half && d > 0.5 ? d * Math.sin(Math.min(Math.PI / 2, turn - half)) : 0);
+    }
+    this.out.push({ what, by: Math.max(0, by - M.bodyRadius) });
+  }
+}
+
+/** every hurt has a telegraph that stood long enough */
 function told(r: Ring): { hurts: number; least: number } {
   const tells = new Map(r.of('tell').map((e) => [e.tell.id, e.t]));
   let least = Infinity;
@@ -52,18 +87,19 @@ function told(r: Ring): { hurts: number; least: number } {
 describe('a crowd', () => {
   it('ten foes of every kind at once: never more than two attack, melee, shots, smoke, marks, calls and elites together', async () => {
     const kinds: KindId[] = ['cleaver_boy', 'toll_shooter', 'runner', 'red_pole', 'painted_knife', 'rope_dart', 'lantern_smoker', 'visor_gunner', 'lookout', 'neon_hawk', 'hopper'];
-    const total = { ticks: 0, busy: 0, hurts: 0, kinds: new Set<string>() };
+    const total = { ticks: 0, busy: 0, hurts: 0, kinds: new Set<string>() }, out: Drawn['out'] = [];
     for (const seed of [1, 2, 3]) {
       const r = await ring({ level: 6, seed });
       r.face(kinds, 9);
       r.play(ORDINARY, seed);
-      const w = new Watch(r);
+      const w = new Watch(r), drawn = new Drawn(r);
       // the hero cannot die here: the sample has to be long
       for (let i = 0; i < 100 / M.tick; i++) {
-        r.tick(); w.tick();
+        r.tick(); w.tick(); drawn.tick();
         r.fighter.hp = Math.max(r.fighter.hp, r.fighter.maxHp * 0.6);
         if (i % 300 === 0) for (const k of kinds) if (!r.fight.foes.some((f) => f.kind.id === k)) { const p = r.fight.nav.nearest({ x: r.fight.rng.range(-20, 20), y: 50, z: r.fight.rng.range(-20, 20) }, 4)!; r.fight.spawn(k, 6, p).wake(); }
       }
+      out.push(...drawn.out);
       expect(w.most).toBe(FOES.slots);
       expect(w.off).toEqual([]);
       expect(w.stuck).toEqual([]);
@@ -73,22 +109,31 @@ describe('a crowd', () => {
       const hs = r.of('hurt');
       for (let i = 1; i < hs.length; i++) expect(hs[i].t - hs[i - 1].t).toBeGreaterThan(0.4);
     }
+    inside(out);
     expect(total.hurts).toBeGreaterThan(40);
     expect(total.busy / total.ticks).toBeGreaterThan(0.5); // and it is a fight, not a queue
     expect([...total.kinds].sort()).toEqual(['arc', 'call', 'dash', 'leap', 'mark', 'pull', 'ring', 'shot', 'smoke'].filter((k) => k !== 'leap' || total.kinds.has('leap')));
   }, 60_000);
 });
 
+/** the worst of each blow, and none of them outside by more than one tick of sprinting */
+function inside(out: Drawn['out']): void {
+  const worst = new Map<string, number>(), n = new Map<string, number>();
+  for (const o of out) { worst.set(o.what, Math.max(worst.get(o.what) ?? 0, o.by)); n.set(o.what, (n.get(o.what) ?? 0) + 1); }
+  console.info('outside the drawn shape, worst in metres:', [...worst].map(([k, v]) => `${k} ${v.toFixed(2)} (${n.get(k)})`).join(', '));
+  for (const [k, v] of worst) expect(v, k).toBeLessThanOrEqual(0.15);
+}
+
 describe('the soak', () => {
   it('ten minutes round the arena: foes stay on the floor, nobody sticks, every hit was told', async () => {
     const w: Watch[] = [], totals = { hurts: 0, kills: 0, downs: 0, leaps: 0, least: Infinity, rescued: 0, hops: 0, lost: 0, yanks: 0, drops: 0 };
-    const hops = new Map<Foe, number>();
+    const hops = new Map<Foe, number>(), out: Drawn['out'] = [];
     for (const [seed, level] of [[1, 2], [2, 4], [3, 6], [4, 5]] as const) {
-      const r = await arenaRing(level, { seed }), b = r.play(ORDINARY, seed), watch = new Watch(r), rooms = r.arena.dens;
+      const r = await arenaRing(level, { seed }), b = r.play(ORDINARY, seed), watch = new Watch(r), drawn = new Drawn(r), rooms = r.arena.dens;
       w.push(watch);
       let den = 0, t = 0;
       for (let i = 0; i < 150 / M.tick; i++) {
-        r.tick(); watch.tick(); t += M.tick;
+        r.tick(); watch.tick(); drawn.tick(); t += M.tick;
         if (!b.goal || t > 22 || (!r.fight.fighting && Math.hypot(b.goal.x - r.hero.pos.x, b.goal.z - r.hero.pos.z) < 1.5)) {
           const d = rooms[den++ % rooms.length].box;
           b.goal = r.fight.nav.nearest({ x: r.fight.rng.range(d.min.x + 2, d.max.x - 2), y: r.hero.pos.y, z: r.fight.rng.range(d.min.z + 2, d.max.z - 2) }, 8);
@@ -97,12 +142,14 @@ describe('the soak', () => {
         for (const f of r.fight.foes) { totals.rescued = Math.max(totals.rescued, f.rescued); hops.set(f, f.hops); }
         if (r.fighter.down) { totals.downs++; r.fight.revive(r.arena.geo.spawn); }
       }
+      out.push(...drawn.out);
       const k = told(r);
       totals.hurts += k.hurts; totals.least = Math.min(totals.least, k.least);
       totals.kills += r.of('kill').length; totals.lost += r.of('kill').filter((e) => e.cause === 'lost').length; totals.yanks += r.of('yank').length; totals.drops += r.of('drop_strike').length;
       totals.leaps += r.of('strike').filter((s) => s.tell.attack.strike === 'leap').length;
     }
     totals.hops = [...hops.values()].reduce((a, b) => a + b, 0);
+    inside(out);
     console.info('soak', JSON.stringify(totals));
     expect(w.flatMap((x) => x.off)).toEqual([]);
     expect(w.flatMap((x) => x.stuck)).toEqual([]);

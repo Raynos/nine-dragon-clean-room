@@ -462,6 +462,12 @@ export class Foe {
   private sweep(a: Attack, tell: Tell, at: Vec, reach: number): boolean {
     const f = this.fight, h = f.hero.pos, dx = h.x - at.x, dz = h.z - at.z, d = Math.hypot(dx, dz), dy = h.y - at.y;
     if (d > reach + M.bodyRadius || d < (a.inside ?? 0) - M.bodyRadius) return false;
+    // shoved aside by a friend since its aim was fixed, a blow still only lands inside what was drawn
+    if (a.strike === 'arc' || a.strike === 'ring') {
+      const ox = h.x - tell.at.x, oz = h.z - tell.at.z, o = Math.hypot(ox, oz);
+      if (o > a.reach + (a.lunge ?? 0) + M.bodyRadius) return false;
+      if (a.arc && o > 0.5 && Math.abs(angDiff(tell.yaw, Math.atan2(ox, oz))) > rad(a.arc) / 2) return false;
+    }
     if (a.low && (dy > 0.45 || !f.hero.grounded)) return false;
     if (dy > 2 || dy < -1.6) return false;
     if (a.arc && d > 0.5 && Math.abs(angDiff(tell.yaw, Math.atan2(dx, dz))) > rad(a.arc) / 2) return false;

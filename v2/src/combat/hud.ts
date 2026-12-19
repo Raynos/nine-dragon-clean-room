@@ -13,7 +13,7 @@ const CSS = `
 #arena .bar { height: 10px; background: #0b0d10b8; margin-top: 6px; } #arena .bar i { display: block; height: 100%; background: #d8452e; } #arena .bar.st { height: 5px; } #arena .bar.st i { background: #d9b45a; }
 #arena .arm { position: absolute; right: calc(env(safe-area-inset-right) + 18px); bottom: calc(env(safe-area-inset-bottom) + 18px); text-align: right; font-size: 20px; }
 #arena .arm small { display: block; font-size: 13px; opacity: .8; }
-#arena .say { position: absolute; left: 0; right: 0; bottom: 11%; text-align: center; font-size: 17px; }
+#arena .say { position: absolute; left: 0; right: 0; bottom: 11%; width: fit-content; max-width: 90%; margin: 0 auto; padding: 4px 10px; background: #0b0d10b8; text-align: center; font-size: 17px; }
 #arena .cross { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px; border: 2px solid #f4efe4cc; border-radius: 50%; box-sizing: border-box; }
 #arena .cross i { position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px; background: #f4efe4; border-radius: 50%; }
 #arena .num { position: absolute; left: 0; top: 0; font-size: 18px; white-space: nowrap; } #arena .num.crit { font-size: 25px; color: #ffd27a; } #arena .num.weak { font-size: 14px; color: #b9c0c8; }
