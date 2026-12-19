@@ -78,7 +78,10 @@ const groundsOf = (d: PlanDistrict): Ground[] => d.light?.ground ?? [{ y: d.hear
 const STONE_TINT = 0x8a93a0;
 
 /** Every block of the city that is not built by hand. Pure data, so a test can count it. */
-export function massing(built: ReadonlySet<string> = new Set()): { walls: Wall[]; marks: Mark[] } {
+/** `clear`: footprints [x0, x1, z0, z1] a hand-built place has taken outside its box, a road cut into the deck say: no deck and no block there. `drop`: named blocks and links it
+ *  has built its own way. `cover`: thin boxes over the faces of plain blocks where its own walls of homes stand. */
+export interface Taken { clear?: readonly (readonly [number, number, number, number])[]; drop?: readonly string[]; cover?: readonly Box3[] }
+export function massing(built: ReadonlySet<string> = new Set(), { clear = [], drop = [], cover = [] }: Taken = {}): { walls: Wall[]; marks: Mark[] } {
   const walls: Wall[] = [], marks: Mark[] = [];
   /** the air that meets a face: every opening and every other District that touches its plane */
   const air = (self: Box3) => (axis: number, plane: number, u: number, v: number): Rect[] =>
@@ -109,24 +112,26 @@ export function massing(built: ReadonlySet<string> = new Set()): { walls: Wall[]
   // the open city's ground: the top of the Podium, less the cuts, the sunk Districts and whatever is built by hand
   const podium = MASS.find((m) => m.id === 'podium')!.box;
   walls.push(...shell({ min: [podium.min[0], DECK - THICK, podium.min[2]], size: [podium.size[0], 0, podium.size[2]] }, STONE_TINT, (_axis, _plane, u, v) => [
-    ...OPENINGS.filter((o) => spans(o.box, 1, DECK)).map((o) => over(o.box, u, v)),
+    ...OPENINGS.filter((o) => spans(o.box, 1, DECK)).map((o) => over(o.box, u, v)), ...clear.map(([a, b, c, d]): Rect => [a, b, c, d]),
     ...DISTRICTS.filter((d) => spans(d.box, 1, DECK) && (d.part === 'shade' || built.has(d.id) || Math.min(...groundsOf(d).map((g) => g.y)) < DECK - 1)).map((d) => over(d.box, u, v)),
   ], [[1, 1]]));
   // the towers and rows that stand on it
   // (a face is left out only where a District or a Well is cut into the block itself)
   const into = (self: Box3) => (axis: number, plane: number, u: number, v: number): Rect[] =>
     [...OPENINGS.map((o) => o.box), ...DISTRICTS.map((d) => d.box)].filter((b) => spans(b, axis, plane) && [0, 1, 2].every((k) => lo(b, k) < hi(self, k) - 0.01 && hi(b, k) > lo(self, k) + 0.01)).map((b) => over(b, u, v));
-  for (const m of MASS) if (!m.keep && lo(m.box, 1) >= DECK - 0.5) walls.push(...shell(m.box, STONE_TINT, into(m.box), ALL.filter(([a, far]) => a !== 1 || far)));
+  const taken = (b: Block): boolean => drop.includes(b.id) || clear.some(([x0, x1, z0, z1]) => lo(b.box, 0) < x1 - 0.01 && hi(b.box, 0) > x0 + 0.01 && lo(b.box, 2) < z1 - 0.01 && hi(b.box, 2) > z0 + 0.01);
+  for (const m of MASS) if (!m.keep && lo(m.box, 1) >= DECK - 0.5 && !taken(m)) walls.push(...shell(m.box, STONE_TINT, (axis, plane, u, v) => [...into(m.box)(axis, plane, u, v), ...cover.filter((b) => spans(b, axis, plane)).map((b) => over(b, u, v))], ALL.filter(([a, far]) => a !== 1 || far)));
   // what is cut out of the Podium: a floor and walls for each cut, walls alone for a Well
   for (const o of OPENINGS) walls.push(...shell(o.box, STONE_TINT, air(o.box), ALL.filter(([a, far]) => (a !== 1 || (o.cut && !far)))));
   // links: a bare deck, enough to read a bridge, a stair or a road against the sky
   for (const l of LINKS) {
     const pts = [l.a.at, ...(l.via ?? []), l.b.at];
-    if ([l.a.d, l.b.d].every((e) => e && built.has(e)) || ['door', 'well', 'lift', 'drop'].includes(l.kind)) continue;
+    if (drop.includes(l.id) || [l.a.d, l.b.d].every((e) => e && built.has(e)) || ['door', 'well', 'lift', 'drop'].includes(l.kind)) continue;
     for (let i = 0; i + 1 < pts.length; i++) deck(walls, pts[i], pts[i + 1], l.w, 0.8, 0x9a8f80);
   }
   // the monorail's viaduct, stop to stop
-  for (const r of PLAN.rides) if (r.loop) r.stops.forEach((s, i) => deck(walls, s.at, r.stops[(i + 1) % r.stops.length].at, 5, 2.5, 0x6f7a86));
+  // (a District built by hand draws the two lengths that meet its own station)
+  for (const r of PLAN.rides) if (r.loop) r.stops.forEach((s, i) => built.has(s.d) || built.has(r.stops[(i + 1) % r.stops.length].d) ? undefined : deck(walls, s.at, r.stops[(i + 1) % r.stops.length].at, 5, 2.5, 0x6f7a86));
   return { walls, marks };
 }
 function deck(walls: Wall[], from: readonly number[], to: readonly number[], w: number, thick: number, tint: number): void {
@@ -163,7 +168,7 @@ const LANDMARKS: Record<string, Mark[]> = {
 
 /** How much sun and how much open sky reach each 5 m cell of the city: the plan's one sun swept down through what is solid. */
 export interface Day { grid: THREE.Data3DTexture; min: THREE.Vector3; size: THREE.Vector3; sun: THREE.Vector3; ms: number }
-export function daylight(cell = 5): Day {
+export function daylight(cell = 5, drop: readonly string[] = []): Day {
   const t0 = performance.now(), n = Math.round(CUBE / cell), at = (i: number, j: number, k: number): number => (k * n + j) * n + i;
   const rad = Math.PI / 180, { bearing, elev } = PLAN.sun, sun = new THREE.Vector3(Math.sin(bearing * rad) * Math.cos(elev * rad), Math.sin(elev * rad), -Math.cos(bearing * rad) * Math.cos(elev * rad));
   const sunlit = new Float32Array(n * n * n), open = new Float32Array(n * n * n), air = new Uint8Array(n * n * n);
@@ -171,7 +176,7 @@ export function daylight(cell = 5): Day {
   const overCol = (b: Box3, x: number, z: number): boolean => x >= lo(b, 0) && x <= hi(b, 0) && z >= lo(b, 2) && z <= hi(b, 2), up = (b: Box3, y: number): boolean => y >= lo(b, 1) && y <= hi(b, 1);
   for (let k = 0; k < n; k++) for (let i = 0; i < n; i++) {
     const x = -HALF + (i + 0.5) * cell, z = -HALF + (k + 0.5) * cell;
-    const holes = OPENINGS.filter((o) => overCol(o.box, x, z)), kept = MASS.filter((b) => b.keep && overCol(b.box, x, z)), rooms = DISTRICTS.filter((d) => overCol(d.box, x, z)), blocks = MASS.filter((b) => !b.keep && overCol(b.box, x, z));
+    const holes = OPENINGS.filter((o) => overCol(o.box, x, z)), kept = MASS.filter((b) => b.keep && overCol(b.box, x, z)), rooms = DISTRICTS.filter((d) => overCol(d.box, x, z)), blocks = MASS.filter((b) => !b.keep && !drop.includes(b.id) && overCol(b.box, x, z));
     for (let j = 0; j < n; j++) {
       const y = (j + 0.5) * cell, room = rooms.find((d) => up(d.box, y));
       const full = holes.some((o) => up(o.box, y)) ? false : kept.some((b) => up(b.box, y)) ? true : room ? !!room.light?.open && !room.light.open.some((b) => inside(b, x, y, z)) : blocks.some((b) => up(b.box, y));
@@ -205,8 +210,8 @@ export class Massing {
   /** what far things fade to: the page's sky near the horizon */
   readonly haze = uniform(new THREE.Color(0xc4d6e6));
 
-  constructor(o: { built?: Iterable<string> } = {}) {
-    const { walls, marks } = massing(new Set(o.built ?? [])), day = (this.day = daylight());
+  constructor(o: { built?: Iterable<string> } & Taken = {}) {
+    const { walls, marks } = massing(new Set(o.built ?? []), o), day = (this.day = daylight(5, o.drop));
     const unit = new THREE.BoxGeometry(1, 1, 1), round = new THREE.CylinderGeometry(0.5, 0.5, 1, 20), mat = new THREE.Matrix4(), col = new THREE.Color(), one = new THREE.Vector3();
     const tint = attribute('tint', 'vec3'), p = positionWorld, n = normalWorld, far = p.sub(cameraPosition).length();
     // the day at this spot: sun where the grid says it reaches and the face looks at it, sky by how open it is above

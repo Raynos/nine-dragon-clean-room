@@ -80,6 +80,8 @@ export interface SceneData {
   length?: At;
   /** where the scene's own [0, 0, 0] is in the world, and how far it is turned */
   origin?: P3 & { yaw?: number };
+  /** m its people may climb from the written height, on whatever stairs the place has */
+  climbs?: number;
   /** aboard a ride: the origin is in this car, and goes with it */
   aboard?: { ride: string; car: number };
   marks?: Readonly<Record<string, Mark>>;

@@ -1,0 +1,100 @@
+// Dragon Gate Square and the Covered Road as numbers, on docs/v2/city-plan.json. Metres; x east, z south, y up.
+//
+// One idea: the opposite of a maze. One straight street climbs to one level floor, the temple's roof at its end from
+// the first step. Four ways leave the floor, one a side, each under a gate that looks like where it leads. One thing
+// to climb: the rim balcony over the Throat. Everything else is wall.
+import type { LifeSpot, LifeWay, PlaceLife } from '../../town/spots';
+import type { P3, Span } from '../build';
+
+export const ROAD = { x: [250, 105], y: [252, 262], z: [-8, 8], /** shops stand in the strip between the street and the homes */ shops: 12 } as const;
+/** the street's height at x */
+export const roadY = (x: number): number => ROAD.y[0] + ((ROAD.x[0] - x) / (ROAD.x[0] - ROAD.x[1])) * (ROAD.y[1] - ROAD.y[0]);
+export const SQUARE = { x: [5, 105], z: [-50, 50], y: 262 } as const;
+export const HEART: P3 = [55, 262, 12];
+/** On the street's own line, so that it ends the view. (At the plan's 55, 38 the street's south wall hides it, and it hides the South Road from the heart.) */
+export const TEMPLE = { x: 19, z: -2 } as const;
+/** the ways out: the middle of each, how wide, where it goes on to, and the landmark behind it */
+export const GATES = {
+  'covered-road': { at: [105, 262, 0], wide: 16, side: 'east', to: [250, 252, 0], mark: [249, 259.8, -5], sees: 'the bright East gate under the cloth' },
+  'train-street': { at: [31, 262, -50], wide: 10, side: 'north', to: [-9, 262, -150], mark: [-12, 272, -158], sees: 'the tower with the lit hole, a train in it' },
+  'lantern-arcade': { at: [5, 262, 24], wide: 8, side: 'west', to: [-145, 262, 60], mark: [-150, 266.4, 61], sees: 'the turning sign of the West Market' },
+  'south-road': { at: [30, 262, 50], wide: 8, side: 'south', to: [-25, 253, 222], mark: [19, 279, 82], sees: 'red lanterns going down, and a red gate tower over the low roofs' },
+} as const satisfies Record<string, { at: P3; wide: number; side: string; to: P3; mark: P3; sees: string }>;
+/** how far down each way one can walk until its District is built */
+export const STUB = 46;
+/** the Dragon's Throat, and the one rise: a stair at its east end up to a balcony along it */
+export const THROAT = { x: [42, 68], z: [-76, -50] } as const;
+export const RIM = { y: 266, x: [40, 70], z: [-51, -45.6], foot: 77.5 } as const;
+/** the low rows south and west: a roof to hook up to, and drop from */
+export const ROOFS = { y: 269, south: [50, 56] as Span, west: [-1, 5] as Span } as const;
+/** what of the plain city (places/massing.ts) this place has built its own way: the street cut into the deck, the South Road's cut, the street's south side */
+export const TAKEN = { clear: [[105, 250, -12, 12], [8, 40, 50, 102]] as [number, number, number, number][], drop: ['east-row-south', 'east-terrace-south', 'covered-road', 'south-road', 'delivery-stair'],
+  cover: [{ min: [74, 250, -50.5], size: [31, 38, 1] }, { min: [104.5, 250, -50], size: [1, 38, 40] }, { min: [105, 240, -12.5], size: [145, 76, 1] }] as { min: [number, number, number]; size: [number, number, number] }[] };
+/** where its light is gathered, and the box it is checked in */
+export const LIGHT: readonly Span[] = [[-44, 254], [248, 300], [-100, 104]];
+export const HULL = [[-44, 254], [246, 300], [-100, 104]] as const satisfies readonly Span[];
+
+/** where a shooter stands over the first fight's ground: the balcony, 4 m up */
+export const perches: Record<string, readonly P3[]> = { 'dragon-gate-square:tea-yard': [[67, 266, -47.4], [57, 266, -47.4]] };
+/** the places the story asks for, by the parts in quests/places.ts */
+export const spots: Record<string, P3> = {
+  'dragon-gate-square:way-in': [238, roadY(238), 0],
+  'dragon-gate-square:heart': HEART,
+  'dragon-gate-square:first-scene': [79.4, 262, -48],
+  'dragon-gate-square:yeung': [68.6, 266, -48.4],
+  'dragon-gate-square:rail': [62, 266, -50.3],
+  'dragon-gate-square:ling': [64.8, 266, -49.6],
+  'dragon-gate-square:far-rail': [42, 266, -50.3],
+  'dragon-gate-square:tea-stall': [92.6, 262, -32.4],
+  'dragon-gate-square:tea-yard': [84, 262, -26],
+  'dragon-gate-square:clock-yard': [67.4, 262, 42],
+  'dragon-gate-square:upper-street': [44.5, 266, -47.4],
+  'dragon-gate-square:station': [101.6, 262, -24],
+  'dragon-gate-square:cat-low': [98, 262, 45],
+  'dragon-gate-square:cat-high': [52, 266, -47.4],
+};
+
+/** where the lion dances */
+export const LION = { x: 82, z: 29, r: 6 } as const;
+/** the cooks' stalls, along the south row; a counter 3 m long, its front to the north */
+export const COOKS: readonly (readonly [x: number, z: number, cloth: 'red' | 'ochre' | 'mint'])[] = [[46, 44.6, 'red'], [53, 44.6, 'ochre'], [60, 44.6, 'mint']];
+export const TABLES: readonly (readonly [x: number, z: number])[] = [[49, 38.4], [58, 38.4], [87.6, -36], [87.6, -42]];
+
+/** first-floor balconies where somebody leans: the person, and the way they look */
+export const RAILS: readonly (readonly [x: number, z: number, facing: number])[] = [[10.8, -49.05, 0], [17, -49.05, 0], [80.4, -49.05, 0], [98.2, -49.05, 0], [104.05, 27, -Math.PI / 2], [104.05, 38, -Math.PI / 2]];
+const E = Math.PI / 2, W = -Math.PI / 2, S = 0, N = Math.PI, id = (s: string): string => `dragon-gate-square/${s}`, y = SQUARE.y;
+const ring = (n: number, cx: number, cz: number, r: number, from = 0): { x: number; z: number; in: number }[] => Array.from({ length: n }, (_, i) => { const a = from + (i / n) * Math.PI * 2; return { x: cx + Math.sin(a) * r, z: cz + Math.cos(a) * r, in: a + Math.PI }; });
+const life: LifeSpot[] = [
+  // the lion, its drum and its ring
+  { id: id('lion'), at: [LION.x, y, LION.z], facing: W, doing: 'lion', group: 'lion', always: true },
+  { id: id('drum'), at: [LION.x + 5.4, y, LION.z + 1], facing: W, doing: 'drum', group: 'lion', always: true },
+  ...ring(11, LION.x, LION.z, 5.8, 2.1).filter((p) => p.x < LION.x + 4).map((p, i): LifeSpot => ({ id: id(`ring-${i}`), at: [p.x, y, p.z], facing: p.in, doing: 'watch', group: 'lion', ...(i % 4 === 1 ? { who: 'child' as const } : {}) })),
+  // three cooks, who buys, who eats
+  ...COOKS.flatMap(([x, z], i): LifeSpot[] => [{ id: id(`cook-${i}`), at: [x, y, z + 0.75], facing: N, doing: 'cook', group: `cook-${i}`, always: true, dry: true }, { id: id(`buy-${i}a`), at: [x - 0.6, y, z - 1.1], facing: S, doing: 'buy', group: `cook-${i}` }, { id: id(`buy-${i}b`), at: [x + 0.7, y, z - 1.2], facing: S, doing: 'buy', group: `cook-${i}` }]),
+  ...TABLES.flatMap(([x, z], t) => ring(4, x, z, 1).slice(0, t % 2 ? 3 : 4).map((p, i): LifeSpot => ({ id: id(`table-${t}${'abcd'[i]}`), at: [p.x, y, p.z], facing: p.in, doing: 'sit', on: 'stool', group: `table-${t}` }))),
+  // Auntie Seven's neighbours at the tea stall
+  { id: id('tea-1'), at: [91.6, y, -40.6], facing: E, doing: 'buy', group: 'tea' }, { id: id('tea-2'), at: [91.6, y, -35.4], facing: E, doing: 'buy', group: 'tea' },
+  // at the temple
+  { id: id('bow-1'), at: [37.6, y, -4.5], facing: W, doing: 'bow', group: 'temple' }, { id: id('bow-2'), at: [37.6, y, 0.6], facing: W, doing: 'bow', group: 'temple' }, { id: id('incense'), at: [34.6, y, 9], facing: N, doing: 'sell', group: 'incense', who: 'granny', always: true }, { id: id('incense-b'), at: [34.4, y, 6.8], facing: S, doing: 'buy', group: 'incense' },
+  // the bounty wall
+  ...[18, 19.4, 21.2].map((z, i): LifeSpot => ({ id: id(`bounty-${i}`), at: [101.4, y, z], facing: E, doing: 'stand', group: 'bounty' })),
+  // talk: under the trees, by the clock, at the station's door
+  { id: id('clock-1'), at: [70.8, y, 42.6], facing: E, doing: 'talk', group: 'clock', who: 'old man' }, { id: id('clock-2'), at: [71.9, y, 42.6], facing: W, doing: 'talk', group: 'clock', who: 'old man' },
+  { id: id('bench-1'), at: [10.2, y, 31.4], facing: E, doing: 'sit', on: 'bench', group: 'bench' }, { id: id('bench-2'), at: [10.2, y, 32.4], facing: E, doing: 'sit', on: 'bench', group: 'bench' },
+  { id: id('talk-1'), at: [70, y, -38], facing: E, doing: 'talk', group: 'talk-a' }, { id: id('talk-2'), at: [71.1, y, -38], facing: W, doing: 'talk', group: 'talk-a' }, { id: id('talk-3'), at: [70.5, y, -37], facing: N, doing: 'talk', group: 'talk-a' },
+  { id: id('wait-1'), at: [99, y, -14], facing: W, doing: 'stand', group: 'station' }, { id: id('wait-2'), at: [99.2, y, -15.4], facing: W, doing: 'stand', group: 'station', who: 'girl' },
+  // on the balcony, and at the rails of the homes round the floor
+  { id: id('rim-1'), at: [47, RIM.y, -50.6], facing: N, doing: 'lean', group: 'rim' }, { id: id('rim-2'), at: [48.2, RIM.y, -50.6], facing: N, doing: 'lean', group: 'rim' },
+  ...(RAILS).map(([x, z, f], i): LifeSpot => ({ id: id(`rail-${i}`), at: [x, 265.6, z], facing: f, doing: 'lean', group: `rail-${i >> 1}` })),
+  // the Covered Road: sellers behind their counters, buyers before them, never on the middle of the street
+  ...[232, 214, 196, 178, 160, 142, 124].flatMap((x, i): LifeSpot[] => { const s = i % 2 ? 1 : -1, f = s > 0 ? N : S; return [{ id: id(`road-sell-${i}`), at: [x, roadY(x), s * 9.5], facing: f, doing: 'sell', group: `road-${i}`, always: true, dry: true }, { id: id(`road-buy-${i}`), at: [x + 0.5, roadY(x + 0.5), s * 7.3], facing: f + Math.PI, doing: 'buy', group: `road-${i}` }]; }),
+];
+/** the same line with a point at least every 7 m */
+const dense = (p: readonly (readonly [number, number, number])[], loop: boolean): P3[] => p.flatMap((a, i): P3[] => { const c = p[(i + 1) % p.length], n = i === p.length - 1 && !loop ? 1 : Math.ceil(Math.hypot(c[0] - a[0], c[2] - a[2]) / 7); return Array.from({ length: n }, (_, k) => [0, 1, 2].map((j) => a[j] + ((c[j] - a[j]) * k) / n) as unknown as P3); });
+const ways: LifeWay[] = [
+  { id: id('children'), loop: true, who: 'children', people: 3, points: [[64, y, 4], [72, y, 10], [71, y, 22], [64, y, 30], [54, y, 31], [46, y, 24], [44, y, 12], [50, y, 5]] },
+  { id: id('chase'), loop: true, who: 'thief and guard', people: 2, points: [[60, y, -10], [72, y, -14], [78, y, -8], [92, y, 8], [92, y, 16], [74, y, 16], [60, y, 22], [42, y, 26], [40, y, 14], [44, y, -2], [46, y, -14]].map((p) => p as unknown as P3) },
+  { id: id('stroll'), loop: true, who: 'strollers', people: 6, points: [[96, y, 6], [80, y, 8], [62, y, 8], [44, y, 18], [34, y, 34], [44, y, 34], [64, y, 33], [72, y, 37.6], [94, y, 40], [98, y, 26]].map((p) => p as unknown as P3) },
+  { id: id('porters'), loop: false, who: 'porters', people: 3, points: [[244, roadY(244), -5], [200, roadY(200), -5], [150, roadY(150), -5], [104, y, -5], [80, y, -18], [60, y, -30], [34, y, -35], [30, y, -50], [16, y, -88]].map((p) => p as unknown as P3) },
+];
+export const LIFE: PlaceLife = { place: 'dragon-gate-square', spots: life, ways: ways.map((w) => ({ ...w, points: dense(w.points, w.loop) })) };
