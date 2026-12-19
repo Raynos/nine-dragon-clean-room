@@ -119,7 +119,7 @@ export function settle(life: PlaceLife, nav: Nav): TownPlan {
 
   const bows = life.spots.find((s) => s.doing === 'bow');
   return {
-    district: life.place, kites: life.kites, birds: life.birds, stalls: [], residents, things, heart, also: [], lion: heart && { ...heart, wide: DANCE },
+    district: life.place, kites: life.kites, birds: life.birds, lanes: life.lanes, stalls: [], residents, things, heart, also: [], lion: heart && { ...heart, wide: DANCE },
     sounds: [...(life.spots.some((s) => s.doing === 'drum') && heart ? [{ at: heart, sound: SOUNDS.drum }] : []), ...(bows ? [{ at: vec(bows.at), sound: SOUNDS.bell }] : [])],
   };
 }
