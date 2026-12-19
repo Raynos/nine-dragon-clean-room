@@ -60,6 +60,8 @@ export class Animator {
   private r: Rng;
   private t = 0; private first = true;
   private pvx = 0; private pvz = 0; private ax = 0; private az = 0; private pFacing = 0; private yawRate = 0;
+  /** what this body was made holding: how it is carried when the state does not say (state.ts, `carry`) */
+  carry: HeroState['carry'] | null = null;
   private wAir = 0; private wDown = 0; private wCarry = 0; private wGlide = 0; private wDive = 0; private wZip = 0; private wDodge = 0; private wStun = 0; private wClimb = 0; private wLadder = 0; private wArmed = 0;
   private stunT = 0; private downT = 9; private downUp = Infinity; private airT = 0; private wasGrounded = true; private lastVy = 0;
   private land = 0; private landV = 0; private drop = 0; private wasMoving = false;
@@ -193,9 +195,10 @@ export class Animator {
 
     // ---- the sword in hand, then any one-shot move
     const act = st.action && st.action.t < ACTIONS[st.action.name].dur ? st.action : null;
-    this.wArmed = damp(this.wArmed, st.armed && m !== 'glide' && m !== 'climb' && m !== 'ladder' ? 1 : 0, st.carry ? 6 : 12, dt);
-    this.wCarry = damp(this.wCarry, st.carry && m !== 'down' ? 1 : 0, 10, dt);
-    if (st.carry === 'long' && this.wCarry > 0.01) {
+    const carry = st.carry ?? this.carry;
+    this.wArmed = damp(this.wArmed, st.armed && m !== 'glide' && m !== 'climb' && m !== 'ladder' ? 1 : 0, carry ? 6 : 12, dt);
+    this.wCarry = damp(this.wCarry, carry && m !== 'down' ? 1 : 0, 10, dt);
+    if (carry === 'long' && this.wCarry > 0.01) {
       // a long gun in both hands across the body, the muzzle up by the left shoulder; when there is a fight, lower and forward
       S.trunk(p);
       const up = this.wArmed, sway = 0.12 * aA * ph;
@@ -207,7 +210,7 @@ export class Animator {
       S.hold(this.tmp, 'L', _hp.copy(this.tmp.handR.pos).addScaledVector(_blade, 0.46 * s), _blade, S.dirFromChest(_edge.set(0.5, -0.8, 0.2).normalize())); this.tmp.handL.pole.copy(S.dirFromChest(_v.set(0.7, -0.6, -0.2)));
       this.tmp.handR.curl = this.tmp.handL.curl = 1; this.tmp.handR.thumb = this.tmp.handL.thumb = 0.9;
       p.handR.lerp(this.tmp.handR, this.wCarry); p.handL.lerp(this.tmp.handL, this.wCarry);
-    } else if (st.carry === 'chopper' && this.wCarry > 0.01) {
+    } else if (carry === 'chopper' && this.wCarry > 0.01) {
       // a chopper: hanging by the leg when there is nothing to do, blade down; up in front of the right shoulder for a fight
       S.trunk(p);
       const up = this.wArmed, back = Math.max(run * amp, this.wAir);
@@ -231,6 +234,21 @@ export class Animator {
     this.swordInHand = !!st.armed;
     const ctx: ActionCtx = { aim: _aim, armed: !!st.armed };
     if (act) this.swordInHand = applyAction(act.name, act.t, p, S, ctx);
+    // what somebody has in hand for their work stays there through whatever else they do: the other hand does the talking
+    if ((carry === 'kettle' || carry === 'paddle') && this.wCarry > 0.01) {
+      S.trunk(p);
+      if (carry === 'kettle') {
+        // by its handle, at the side and a little out from the leg; it swings as she walks
+        S.grip(this.tmp.copy(p), 'R', S.fromChest(-0.29, -0.41, 0.07 + 0.05 * aA * ph, _hp), S.dirFromChest(_blade.set(0.12, -0.06 + 0.12 * aA * ph, 1).normalize()), S.dirFromChest(_edge.set(0.06, -1, 0.05).normalize()));
+        this.tmp.handR.pole.copy(S.dirFromChest(_v.set(-0.5, -0.2, -0.8)));
+      } else {
+        // upright before the right shoulder, its face to whoever is in front
+        S.grip(this.tmp.copy(p), 'R', S.fromChest(-0.23, -0.2 + 0.015 * aA * ph, 0.2, _hp), S.dirFromChest(_blade.set(-0.08, 0.97, 0.16).normalize()), S.dirFromChest(_edge.set(0, -0.16, 1).normalize()));
+        this.tmp.handR.pole.copy(S.dirFromChest(_v.set(-0.5, -0.7, -0.4)));
+      }
+      this.tmp.handR.curl = 1; this.tmp.handR.thumb = 0.9;
+      p.handR.lerp(this.tmp.handR, this.wCarry);
+    }
     if (m === 'glide') this.swordInHand = false;
 
     // ---- the pelvis may not sit higher than planted legs can reach
