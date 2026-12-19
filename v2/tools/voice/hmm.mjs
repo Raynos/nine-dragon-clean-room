@@ -19,6 +19,12 @@ export class Model {
     for (const c of mix) { let s = c.k; for (let i = 0; i < DIM; i++) { const d = x[i] - c.m[i]; s -= d * d * c.h[i]; } if (s > best) best = s; }
     return best;
   }
+  /** the Gaussian of a state that fits best */
+  nearest(key, x) {
+    let best = null, bs = -Infinity;
+    for (const c of this.g.get(key) ?? []) { let s = c.k; for (let i = 0; i < DIM; i++) { const d = x[i] - c.m[i]; s -= d * d * c.h[i]; } if (s > bs) { bs = s; best = c; } }
+    return best;
+  }
 }
 function ready(c) { let k = Math.log(c.w) - (DIM / 2) * Math.log(2 * Math.PI); c.h = new Float32Array(DIM); for (let i = 0; i < DIM; i++) { k -= 0.5 * Math.log(c.v[i]); c.h[i] = 0.5 / c.v[i]; } c.k = k; return c; }
 

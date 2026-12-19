@@ -49,10 +49,17 @@ export function spectra(x) {
 export function loudness(x) {
   return Float32Array.from({ length: Math.max(1, Math.floor(x.length / HOP)) }, (_, f) => { let e = 1e-9; const s = f * HOP + HOP / 2 - WIN / 2; for (let i = 0; i < WIN; i++) e += (x[s + i] ?? 0) ** 2; return 10 * Math.log10(e / WIN); });
 }
+/** the peaks of the voice joined up: a high voice has its harmonics so far apart that the gaps would read as sounds */
+function envelope(p) {
+  const out = new Float32Array(p.length), W = 6;
+  for (let k = 0; k < p.length; k++) { let m = 0; for (let j = Math.max(0, k - W); j <= Math.min(p.length - 1, k + W); j++) if (p[j] > m) m = p[j]; out[k] = m; }
+  return out;
+}
 /** features of a whole clip, one Float32Array(DIM) a frame, evened out over the voiced part of the clip */
 export function features(spec, warp = 1) {
   const bk = bank(warp), T = spec.length, c = [];
-  for (const p of spec) {
+  for (const raw of spec) {
+    const p = envelope(raw);
     const l = bk.map((w) => { let e = 1e-10; for (const [k, g] of w) e += p[k] * g; return Math.log(e); });
     c.push(COS.map((r, k) => { let v = 0; for (let m = 0; m < MEL; m++) v += l[m] * r[m]; return k ? v : v / MEL; }));
   }
