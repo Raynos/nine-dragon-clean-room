@@ -84,6 +84,16 @@ reports are in.
   we can look to the sky"). About eight openings, each its own shape,
   smaller and rarer the deeper you are. The Floor and Metro keep only
   the Throat's distant light.
+- **Fully voiced, with in-game cutscenes** (Jake, 2026-12-18: "Can we
+  have everything fully voice acted? Can we have in-game cutscenes?
+  ... Definitely a Fable plan. Definitely need to see it in the slice.
+  Definitely need to iterate on it"). Every line in the game is voiced
+  by Drama 3 with English subtitles. Scenes play in the engine, in the
+  real place, with the same characters; no video files. The Courier's
+  lane (Fable) gives every face a rig that can act, writes
+  `docs/v2/CUTSCENES.md`, then builds one 20 to 30 second two-person
+  scene as the proof and loops on it. Three or four scenes ship in the
+  first slice. The biggest risk is acting without motion capture.
 - **Boards for Jake:** progress photos and videos on one page
   (`docs/board/progress.html`), with A/B/C picks wherever taste
   decides. Build on with the recommended option until he picks.
