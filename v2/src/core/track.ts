@@ -49,9 +49,9 @@ export class Track {
     this.length = this.pts[this.pts.length - 1].s;
   }
 
-  /** where `s` metres along is: round and round a loop, held to the ends of a line */
+  /** where `s` metres along is: round and round a loop, straight on past the ends of a line (a train stands half over them) */
   at(s: number): TrackPoint {
-    const L = this.length, t = this.loop ? ((s % L) + L) % L : Math.max(0, Math.min(L, s));
+    const L = this.length, t = this.loop ? ((s % L) + L) % L : s;
     let lo = 0, hi = this.pts.length - 1;
     while (hi - lo > 1) { const m = (lo + hi) >> 1; if (this.pts[m].s <= t) lo = m; else hi = m; }
     const A = this.pts[lo], B = this.pts[hi], k = B.s > A.s ? (t - A.s) / (B.s - A.s) : 0;

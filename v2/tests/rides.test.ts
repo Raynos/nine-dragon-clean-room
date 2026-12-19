@@ -118,6 +118,14 @@ describe('the lift', () => {
     expect(b.hero.pos.x).toBeLessThan(-3); expect(b.hero.pos.y).toBeCloseTo(HI, 1);
     expect(b.cures).toEqual([]);
   });
+  it('a shaft that leans, as the Throat Lift does, carries them just as still', async () => {
+    const lean = liftSpec(), mid = { x: 1, y: G + 10, z: -3 }, high = { x: 5, y: HI, z: -7 };
+    lean.corners = [{ x: 0, y: FOOT, z: 0 }, mid, high]; lean.stops = [lean.stops[0], { id: 'top', at: high }];
+    const b = new Rider(await rig(), { x: 0, y: FOOT, z: 0 }, [lean]);
+    b.run(0.5); const at = b.local();
+    expect(b.run(12, () => b.ride.at === 1)).toBe(true);
+    expect(Math.hypot(b.local().x - at.x, b.local().y - at.y, b.local().z - at.z)).toBeLessThan(0.02);
+  });
   it('walk, sprint, jump and dodge about on the way: the rails hold, the floor holds', async () => {
     const b = await lift({ x: 0, y: FOOT, z: 0 });
     b.run(2);
@@ -317,6 +325,18 @@ describe('the monorail', () => {
       b.hero.teleport(fromCar(b.ride.cars[0].pose, { x: side, y: 0.1, z: TRAM.hz + ahead }));
       for (let i = 0; i < 4; i++) { b.tick(); expect(b.local().z, `${ahead} ahead, tick ${i}`).toBeGreaterThan(TRAM.hz); }
     }
+  });
+  it('a line that does not close runs out and back, and takes them both ways', async () => {
+    const line: RideSpec = { ...railSpec(), id: '9:40', loop: false, corners: [{ x: 0, y: Y, z: 20 }, { x: 70, y: Y, z: 20 }, { x: 70, y: Y + 3, z: -60 }], stops: [{ id: 'here', at: { x: 0, y: Y, z: 20 } }, { id: 'there', at: { x: 70, y: Y + 3, z: -60 } }] };
+    const b = new Rider(await rig([PLATFORM]), ON_PLATFORM, [line]);
+    b.stick(0, 1); b.run(2, () => b.hero.pos.z > 19.8); b.stick(0, 0); b.run(0.3);
+    const car = b.ride.aboard!, at = b.local(car);
+    for (const stop of [1, 0]) {
+      expect(b.run(M.railDwell + 20, () => b.ride.at === stop)).toBe(true);
+      expect(Math.hypot(b.local(car).x - at.x, b.local(car).z - at.z)).toBeLessThan(0.15);
+      b.run(M.railDwell + 1, () => b.ride.at === null);
+    }
+    expect(b.cures).toEqual([]);
   });
   it('the floor of a car near the ground is not safe ground either', async () => {
     const b = await lift({ x: 0.9, y: FOOT, z: 0 }, true); // (its stations shut: it stands still)

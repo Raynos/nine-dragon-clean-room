@@ -32,8 +32,10 @@ export interface CarShape { boxes: BoxCol[]; doors: BoxCol[]; hx: number; hz: nu
 export interface RideSpec {
   id: string;
   kind: 'lift' | 'rail';
-  /** the floor's way: a lift's goes straight up, a rail's is a loop */
+  /** the floor's way: a lift's climbs (and may lean), a rail's bends */
   corners: Vec[];
+  /** a line that closes on itself is run one way round; any other is run out and back. Default: rails do. */
+  loop?: boolean;
   /** of a rail's bends */
   radius?: number;
   stops: RideStop[];
@@ -109,7 +111,7 @@ export class Ride {
 
   constructor(private phys: Physics, readonly spec: RideSpec, start = 0) {
     const rail = spec.kind === 'rail';
-    this.track = new Track(spec.corners, rail, spec.radius);
+    this.track = new Track(spec.corners, spec.loop ?? rail, spec.radius);
     this.vmax = rail ? M.railSpeed : M.liftSpeed;
     this.accel = rail ? M.railAccel : M.liftAccel;
     this.stopS = spec.stops.map((st) => {
@@ -188,7 +190,7 @@ export class Ride {
   /** the next open stop this way, then the other */
   private next(): number | null {
     const n = this.spec.stops.length, i = this.at!;
-    if (this.spec.kind === 'rail') { for (let k = 1; k <= n; k++) if (this.isOpen((i + k) % n)) return (i + k) % n; return null; }
+    if (this.track.loop) { for (let k = 1; k <= n; k++) if (this.isOpen((i + k) % n)) return (i + k) % n; return null; }
     for (let tries = 0; tries < 2; tries++) {
       for (let k = i + this.dir; k >= 0 && k < n; k += this.dir) if (this.isOpen(k)) return k;
       this.dir = -this.dir as 1 | -1;
