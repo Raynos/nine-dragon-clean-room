@@ -11,7 +11,7 @@ import {
 import { S } from './geo';
 import type { LampField } from './lamps';
 import type { LookTier } from './tier';
-import type { Day } from './day';
+import { DAY, type Day } from './day';
 
 type N = any;
 
@@ -190,9 +190,9 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   let alb: N = vec3(0);
   for (const [id, c] of pairs) alb = alb.add(c.mul(is(id)));
   // the kit's paints were mixed to be seen by lamp: in sun they are lifted, walls most, and their colour kept
-  const lift = any(S.concrete, S.plaster, S.tile, S.stone).mul(0.62).add(any(S.lacquer, S.roofTile, S.cloth, S.paper).mul(0.45)).add(any(S.timber, S.paintedMetal, S.corrugated).mul(0.3)).add(is(S.foliage).mul(0.7));
+  const lift = any(S.concrete, S.plaster, S.tile, S.stone).mul(0.42).add(any(S.lacquer, S.roofTile, S.cloth, S.paper).mul(0.36)).add(any(S.timber, S.paintedMetal, S.corrugated).mul(0.3)).add(is(S.foliage).mul(0.7));
   const lum = dot(alb, vec3(0.3, 0.55, 0.15));
-  alb = mix(alb, mix(vec3(lum), alb, 1.18).mul(lift.add(1)).min(0.9), dayP);
+  alb = mix(alb, mix(vec3(lum), alb, 1.3).max(0).mul(lift.add(1)).min(0.9), dayP);
 
   const roughDry: N = is(S.concrete).mul(0.88)
     .add(is(S.plaster).mul(r1)).add(is(S.tile).mul(r2)).add(is(S.paintedMetal).mul(r3)).add(is(S.bareMetal).mul(r4))
@@ -206,11 +206,20 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   // rain: up faces soak, walls take it in runs, undersides stay dry
   const porous = any(S.concrete, S.plaster, S.stone, S.timber, S.cloth, S.paper).mul(0.8).add(0.2);
   const wetAmt = ctx.wet.mul(clamp(flatUp.add(wall.mul(drip.mul(0.6).add(nA.g.mul(0.3)).add(0.3))), 0, 1));
-  const albWet = alb.mul(mix(float(1), float(0.6), wetAmt.mul(porous)));
+  // by day, after the shower, a stone or concrete floor is as the Square's paving is: water in its dips, damp round
+  // them, dark where damp, and the sky sharp in the water (a sloping road and a stair's treads as well)
+  const paved = flatUp.mul(any(S.concrete, S.stone)).mul(dayP).mul(ctx.wet);
+  const lowP = nA.g.mul(0.62).add(nB.r.mul(0.3)).add(nA.r.mul(0.2));
+  const dipP = smoothstep(0.47, 0.6, lowP).mul(paved), dampP = smoothstep(0.2, 0.46, lowP).mul(0.3).add(0.7).mul(paved);
+  const albWet = alb.mul(mix(float(1), float(0.6), wetAmt.mul(porous))).mul(mix(float(1), float(0.62), dampP)).mul(mix(float(1), float(0.82), dipP));
   // (leaves hold the rain in beads: a wet tree is not a glazed one)
-  const rough = mix(roughDry, min(roughDry, nC.r.mul(0.14).add(0.16)), wetAmt.mul(0.85).mul(float(1).sub(is(S.foliage).mul(0.85))));
+  const roughWet = mix(roughDry, min(roughDry, nC.r.mul(0.14).add(0.16)), wetAmt.mul(0.85).mul(float(1).sub(is(S.foliage).mul(0.85))));
+  const rough = mix(mix(roughWet, mix(float(0.36), float(0.12), dampP).add(nC.a.mul(0.06)), paved), float(0.03), dipP);
 
-  mat.colorNode = albWet;
+  // how much sky it sees (day.ts openAt): the sky's fill and the room's reflection by all of it, the sun by a part
+  const open = ctx.day.openAt(P, Ng);
+  mat.colorNode = albWet.mul(open.mul(0.3).add(0.7));
+  (mat as N).aoNode = open;
   mat.roughnessNode = clamp(rough, 0.05, 1);
   mat.metalnessNode = metal;
   if (ctx.tier.bump) mat.normalNode = bumpNormal(height);
@@ -226,8 +235,11 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   const skyL = ctx.lamps.skyLight(P, Ng).mul(ctx.lamps.openAt(P.add(Ng.mul(ctx.lamps.cell * 0.75))));
   // by day the sun and the sky do the work: the lamps fade to a trace, and corners take less of the sky
   const thin = any(S.cloth, S.foliage, S.paper);
-  const dayFill = ctx.day.bounceAt(P, Ng).add(ctx.day.throughAt(P, Ng).mul(thin));
-  mat.emissiveNode = albWet.mul(fill.mul(ctx.day.lamps(P)).add(skyL.mul(float(1).sub(dayP))).add(dayFill)).add(self.mul(mix(float(1), float(0.12), dayP)));
+  const dayFill = ctx.day.bounceAt(P, Ng).mul(open.mul(0.6).add(0.4)).add(ctx.day.throughAt(P, Ng).mul(thin));
+  // the sky in the standing water of a paved floor, which has no mirror of its own: the half of it the room's picture leaves out
+  const Rv = V.negate().add(vec3(0, 2, 0).mul(V.y.max(0))), Fp = float(1).sub(V.y.clamp(0, 1)).pow(4).mul(0.92).add(0.08);
+  const pool = mix(vec3(DAY.horizon[0], DAY.horizon[1], DAY.horizon[2]), vec3(DAY.zenith[0], DAY.zenith[1], DAY.zenith[2]), normalize(Rv).y.clamp(0, 1).pow(0.6)).mul(Fp).mul(dipP.add(dampP.mul(0.18))).mul(open).mul(1.1);
+  mat.emissiveNode = albWet.mul(fill.mul(ctx.day.lamps(P)).add(skyL.mul(float(1).sub(dayP))).add(dayFill)).add(self.mul(mix(float(1), float(0.12), dayP))).add(pool);
   (mat as N).receivedShadowNode = ctx.day.received;
   return mat;
 }

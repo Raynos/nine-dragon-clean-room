@@ -115,7 +115,7 @@ export class Kit {
 
 export class KitChunk {
   readonly buckets = new Map<Built, Bucket>();
-  private statics = new Map<string, { geo: Geo; seed: number[]; tint: number[]; small: boolean }>();
+  private statics = new Map<string, { geo: Geo; seed: number[]; tint: number[]; small: boolean; veil: boolean }>();
   triangles = 0;
   instances = 0;
   constructor(readonly kit: Kit) {}
@@ -158,11 +158,15 @@ export class KitChunk {
     }
   }
 
-  /** Merge a one-off piece into the chunk's static mesh for its material. */
-  addGeo(geo: Geo, m?: THREE.Matrix4, seed = 0, tint: [number, number, number] = [1, 1, 1], mat = 'kit', small = false): void {
-    const key = `${mat}:${small ? 1 : 0}`;
+  /**
+   * Merge a one-off piece into the chunk's static mesh for its material. `small` leaves it out of mirrors and
+   * shadows; 'veil' is a cloth roof, a mesh of its own (`userData.veil`) that throws no shadow of the usual kind:
+   * the day lets part of the sun through it (day.ts).
+   */
+  addGeo(geo: Geo, m?: THREE.Matrix4, seed = 0, tint: [number, number, number] = [1, 1, 1], mat = 'kit', small: boolean | 'veil' = false): void {
+    const key = `${mat}:${small === 'veil' ? 2 : small ? 1 : 0}`;
     let s = this.statics.get(key);
-    if (!s) { s = { geo: new Geo(), seed: [], tint: [], small }; this.statics.set(key, s); }
+    if (!s) { s = { geo: new Geo(), seed: [], tint: [], small: small === true, veil: small === 'veil' }; this.statics.set(key, s); }
     const n0 = s.geo.vertexCount;
     s.geo.add(geo, m);
     for (let i = n0; i < s.geo.vertexCount; i++) { s.seed.push(seed); s.tint.push(tint[0], tint[1], tint[2]); }
@@ -228,7 +232,8 @@ export class KitChunk {
       mesh.matrixAutoUpdate = false;
       if (s.small) mesh.layers.set(LAYER_SMALL);
       mesh.receiveShadow = true;
-      mesh.castShadow = !s.small;
+      mesh.castShadow = !s.small && !s.veil;
+      if (s.veil) mesh.userData.veil = true;
       mesh.name = `static:${mat}`;
       group.add(mesh);
     }

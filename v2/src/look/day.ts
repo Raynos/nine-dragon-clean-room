@@ -8,7 +8,7 @@
 import * as THREE from 'three/webgpu';
 import {
   abs, atan, cameraPosition, clamp, dot, exp, float, length, max, min, mix, normalWorldGeometry, positionWorld, pow, smoothstep, step,
-  texture, uniform, vec2, vec3, vec4,
+  texture, uniform, uv, vec2, vec3, vec4,
   floor, fract,
 } from './tsl';
 
@@ -23,20 +23,25 @@ export const DAY = {
   dark: 150,
   full: 240,
   sunColor: [1.0, 0.93, 0.82] as const,
-  sunPower: 5.4,
+  sunPower: 5.8,
+  /** the picture's exposure by day, and how far its tones are pulled apart (post.ts) */
+  exposure: 0.68,
+  depth: 0.5,
   /** the sky's light on an upward face and the bounce on a downward one, as radiance */
   sky: [0.58, 0.7, 1.0] as const,
   bounce: [0.42, 0.36, 0.29] as const,
-  skyPower: 2.05,
+  skyPower: 1.5,
   /** what the sunlit paving throws back up at walls and the undersides of things */
   ground: [1.0, 0.84, 0.62] as const,
   groundPower: 0.62,
   /** what sunlit walls throw into a street that lies in shadow under them, onto its floor most */
-  streetPower: 0.5,
+  streetPower: 0.85,
+  /** how much of the sun comes through a cloth roof */
+  veil: 0.46,
   zenith: [0.06, 0.2, 0.7] as const,
-  horizon: [0.5, 0.72, 1.0] as const,
+  horizon: [0.42, 0.64, 1.0] as const,
   /** haze: share of light lost per metre at the hero's own height, and the height over which it thins by e */
-  haze: 0.0015,
+  haze: 0.0012,
   hazeHeight: 150,
   /** the real shadow reaches this far from the hero; the cheap one this far */
   near: 36,
@@ -55,6 +60,8 @@ export function dayAt(y: number): number {
 }
 
 const FAR_LAYER = 5;
+/** the picture from above holds heights from its base to this far over it (m); taller things read as that tall */
+const TOP_RANGE = 160;
 
 /**
  * The city cut open to the sun, until the opened plan is built: nothing of the old massing is drawn above
@@ -133,6 +140,25 @@ export class Day {
   /** how many metres of the sun's ray the far shadow's depth runs over: the fewer, the finer its half floats */
   private farRange = uniform(1599);
   private farSig = '';
+  // ---- the picture from above: how high the built city stands over each spot, drawn once, and from it how much
+  // of the sky the open ground sees. One read of each gives a surface its shade under a balcony, an awning or a
+  // deck, the dark where a wall meets the floor, and the dusk of a narrow lane: on the phone too, which has no
+  // screen-space shade.
+  private topRT: THREE.RenderTarget;
+  private airRT: THREE.RenderTarget;
+  private topCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, 2000);
+  private topMat: THREE.MeshBasicNodeMaterial;
+  /** the same for cloth roofs, written below zero: what lies under one keeps half its sky */
+  private topVeil: THREE.MeshBasicNodeMaterial;
+  // ---- cloth roofs in the far shadow: a picture of their own from the sun, since part of the sun comes through ----
+  private veilRT: THREE.RenderTarget;
+  private veilScene = new THREE.Scene();
+  private veilTwins = new Map<THREE.Mesh, THREE.Mesh>();
+  private topM = uniform(new THREE.Matrix4());
+  private topBase = uniform(0);
+  private topMetre = uniform(1 / 600);
+  private topOn = uniform(0);
+  private low = 0;
   farMs = 0;
   farCount = 0;
 
@@ -148,6 +174,41 @@ export class Day {
     this.farMat.colorNode = vec4(d, d, d, 1);
     this.farMat.opacityNode = this.below(positionWorld);
     this.farMat.alphaTest = 0.5;
+    this.topRT = new THREE.RenderTarget(2048, 2048, { type: THREE.HalfFloatType, format: THREE.RedFormat, depthBuffer: true, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
+    this.topRT.texture.name = 'top-height';
+    this.airRT = new THREE.RenderTarget(1024, 1024, { depthBuffer: false, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
+    this.airRT.texture.name = 'top-air';
+    this.topCam.layers.set(FAR_LAYER);
+    this.topMat = new THREE.MeshBasicNodeMaterial({ side: THREE.DoubleSide, fog: false });
+    const hgt = clamp(positionWorld.y.sub(this.topBase).div(TOP_RANGE), 0, 1);
+    this.topMat.colorNode = vec4(hgt, hgt, hgt, 1);
+    this.topMat.opacityNode = this.below(positionWorld);
+    this.topMat.alphaTest = 0.5;
+    this.topVeil = new THREE.MeshBasicNodeMaterial({ side: THREE.DoubleSide, fog: false });
+    const signed = hgt.max(0.002).negate();
+    this.topVeil.colorNode = vec4(signed, signed, signed, 1);
+    this.veilRT = new THREE.RenderTarget(size, size, { type: THREE.HalfFloatType, format: THREE.RedFormat, depthBuffer: true, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
+    this.veilRT.texture.name = 'far-veil';
+  }
+
+  /** TSL: where (x, z) falls in the picture from above */
+  private topUV(x: N, z: N): N { return this.topM.mul(vec4(x, 0, z, 1)).xy; }
+  /**
+   * TSL: how open to the sky a surface at `p` facing `n` is, 1 in the open. Less under a balcony, an awning, a tree
+   * or a deck (the lower the cover the darker), low on a wall where it meets a floor, and on paving beside walls.
+   */
+  openAt(p: N, n: N): N {
+    const at = this.topUV(p.x.add(n.x.mul(0.7)), p.z.add(n.z.mul(0.7)));
+    const top = texture(this.topRT.texture, at).level(0).r, above = abs(top).mul(TOP_RANGE).add(this.topBase).sub(p.y);
+    // (under cloth half the sky is still there)
+    const cover = smoothstep(0.25, 0.8, above).mul(exp(max(above, 0).div(-7)).mul(0.42).add(0.36)).mul(mix(float(1), float(0.45), step(top, -0.001)));
+    const wall = clamp(float(1).sub(abs(n.y).mul(1.5)), 0, 1);
+    const foot = wall.mul(float(1).sub(smoothstep(0.0, 1.1, above.negate()))).mul(step(above, 0.25)).mul(0.42);
+    // (0.7 m before a wall half the ways round are the wall itself: what is left over says how narrow the lane is)
+    const seen = texture(this.airRT.texture, at).level(0).r;
+    const air = mix(float(1), mix(seen, clamp(seen.mul(1.75), 0, 1), wall), step(above, 0.5).mul(step(-0.2, n.y)));
+    const open = float(1).sub(cover).mul(float(1).sub(foot)).mul(air);
+    return mix(float(1), open, this.topOn.mul(this.at(p)));
   }
 
   private limit = limitTexture();
@@ -168,7 +229,9 @@ export class Day {
     const tap = (i: number, j: number): N => one(at.add(vec2(i + 0.5, j + 0.5)).div(size));
     const lit = fine ? mix(mix(tap(0, 0), tap(1, 0), f.x), mix(tap(0, 1), tap(1, 1), f.x), f.y) : one(c.xy);
     const inside = step(0.002, c.x).mul(step(c.x, 0.998)).mul(step(0.002, c.y)).mul(step(c.y, 0.998));
-    return mix(float(1), lit, inside.mul(this.farOn));
+    // under a cloth roof part of the sun is still there
+    const veil = clamp(texture(this.veilRT.texture, c.xy).level(0).r.sub(c.z).mul(this.farRange.div(this.farBias.z)).add(1), 0, 1);
+    return mix(float(1), lit.mul(mix(float(DAY.veil), float(1), veil)), inside.mul(this.farOn));
   }
 
   /**
@@ -190,7 +253,8 @@ export class Day {
   streetAt(p: N, n: N): N {
     const over = this.farAt(vec3(p.x.add(n.x.mul(2.5)), p.y.add(7), p.z.add(n.z.mul(2.5))), vec3(0, 1, 0), false);
     const face = clamp(n.y.mul(0.3).add(0.7), 0, 1);
-    return vec3(DAY.ground[0], DAY.ground[1], DAY.ground[2]).mul(DAY.streetPower).mul(face).mul(over).mul(this.at(p));
+    // (and a street under a deck has the light of its two open ends)
+    return vec3(DAY.ground[0], DAY.ground[1], DAY.ground[2]).mul(DAY.streetPower).mul(face).mul(over.mul(0.68).add(0.32)).mul(this.at(p));
   }
   /** TSL: the sun through something thin (cloth, a leaf, paper) seen from its shaded side */
   throughAt(p: N, n: N): N {
@@ -246,10 +310,10 @@ export class Day {
     const d = p.sub(cameraPosition), dist = length(d), dir = d.div(dist.add(1e-4));
     const mid = p.y.add(cameraPosition.y).mul(0.5).sub(this.ref);
     const thick = clamp(exp(mid.negate().div(DAY.hazeHeight)), 0.3, 3);
-    const f = float(1).sub(exp(max(dist.sub(14), 0).mul(this.haze).mul(thick).negate()));
+    const f = float(1).sub(exp(max(dist.sub(30), 0).mul(this.haze).mul(thick).negate()));
     const mu = max(dot(dir, this.sunDir), 0);
     // a warm milk, bluer away from the sun: far towers pale into sunlit air
-    const col = mix(this.horizon.mul(0.95), vec3(1.0, 0.95, 0.86), pow(mu, 5).mul(0.3).add(0.38));
+    const col = mix(this.horizon.mul(0.95), vec3(1.0, 0.95, 0.86), pow(mu, 5).mul(0.3).add(0.25));
     return vec4(col, min(f, 0.93));
   }
 
@@ -272,7 +336,7 @@ export class Day {
    * Draw the far shadow again if the hero has left the middle of it or the blocks have changed.
    * `blocks` are the city's own meshes (they stay where they are; a copy that shares their geometry is drawn).
    */
-  far(renderer: THREE.WebGPURenderer, hero: { x: number; y: number; z: number }, blocks: readonly THREE.Mesh[]): boolean {
+  far(renderer: THREE.WebGPURenderer, hero: { x: number; y: number; z: number }, blocks: readonly THREE.Mesh[], veils: readonly THREE.Mesh[] = []): boolean {
     if (this.k.value <= 0.001) { this.farOn.value = 0; return false; }
     const sig = blocks.length + ':' + (blocks.length ? blocks[0].id + blocks[blocks.length - 1].id : 0);
     const moved = !this.held && (Math.hypot(hero.x - this.farAtPos.x, hero.z - this.farAtPos.z) > 48 || Math.abs(hero.y - this.farAtPos.y) > 40);
@@ -282,6 +346,11 @@ export class Day {
     const live = new Set(blocks);
     for (const [src, m] of this.twins) if (!live.has(src)) { this.farScene.remove(m); this.twins.delete(src); }
     for (const b of blocks) this.twin(b);
+    for (const v of veils) if (!this.veilTwins.has(v)) {
+      const m = new THREE.Mesh(v.geometry, this.farMat);
+      m.matrixAutoUpdate = false; m.matrix.copy(v.matrixWorld); m.layers.set(FAR_LAYER); m.frustumCulled = false;
+      this.veilScene.add(m); this.veilTwins.set(v, m);
+    }
     // the map's middle sits on a 16 m grid, so it does not creep as the hero walks
     const cx = this.held ? this.held.x : Math.round(hero.x / 16) * 16, cy = this.held ? this.held.y : Math.round(hero.y / 16) * 16, cz = this.held ? this.held.z : Math.round(hero.z / 16) * 16;
     this.farAtPos.set(hero.x, hero.y, hero.z);
@@ -307,20 +376,75 @@ export class Day {
     r.setClearColor(0xffffff, 1);
     r.setRenderTarget(this.farRT);
     r.render(this.farScene, cam);
+    r.setRenderTarget(this.veilRT);
+    r.render(this.veilScene, cam);
     r.setRenderTarget(was);
     r.setClearColor(col, a);
     this.farOn.value = 1;
+    if (this.held) this.top(r, cx, cz, half);
     this.farMs = performance.now() - t0;
     this.farCount++;
     return true;
   }
 
+  /** The picture from above, of the same blocks, and the open ground's share of the sky worked out from it. */
+  private top(r: any, cx: number, cz: number, half: number): void {
+    const cam = this.topCam, base = this.low - 1;
+    cam.position.set(cx, base + TOP_RANGE + 700, cz);
+    cam.up.set(0, 0, -1);
+    cam.lookAt(cx, base, cz);
+    cam.left = -half; cam.right = half; cam.top = half; cam.bottom = -half; cam.near = 1; cam.far = TOP_RANGE + 760;
+    cam.updateProjectionMatrix();
+    cam.updateMatrixWorld(true);
+    (this.topM.value as THREE.Matrix4).set(0.5 / half, 0, 0, 0.5, 0, -0.5 / half, 0, 0.5, 0, 0, 1, 0, 0, 0, 0, 1).multiply(cam.matrixWorldInverse);
+    this.topBase.value = base;
+    this.topMetre.value = 0.5 / half;
+    const was = r.getRenderTarget(), col = new THREE.Color(), a = r.getClearAlpha();
+    r.getClearColor(col);
+    r.setClearColor(0x000000, 1);
+    // (the same twins in the height's material: the scene's overrideMaterial draws nothing here)
+    for (const m of this.twins.values()) m.material = this.topMat;
+    for (const m of this.veilTwins.values()) m.material = this.topVeil;
+    r.setRenderTarget(this.topRT);
+    r.render(this.farScene, cam);
+    // (the cloth roofs over the same picture: whichever is higher stays)
+    const auto = r.autoClear;
+    r.autoClear = false;
+    r.render(this.veilScene, cam);
+    r.autoClear = auto;
+    for (const m of this.twins.values()) m.material = this.farMat;
+    for (const m of this.veilTwins.values()) m.material = this.farMat;
+    // the sky over open ground: eight ways round, four reaches, the steepest thing in each way
+    if (!this.airQuad) {
+      const m = new THREE.MeshBasicNodeMaterial({ fog: false }), u = uv(), h0 = abs(texture(this.topRT.texture, u).level(0).r);
+      let shut: N = float(0);
+      for (let k = 0; k < 8; k++) {
+        const an = ((k + 0.5) / 8) * Math.PI * 2, dx = Math.cos(an), dz = Math.sin(an);
+        let steep: N = float(0);
+        for (const reach of [0.8, 2, 4.5, 11]) {
+          const h = abs(texture(this.topRT.texture, u.add(vec2(dx * reach, dz * reach).mul(this.topMetre))).level(0).r);
+          steep = max(steep, clamp(h.sub(h0).mul(TOP_RANGE).sub(0.25).div(reach * 1.15 + 0.4), 0, 1));
+        }
+        shut = shut.add(steep);
+      }
+      const air = float(1).sub(shut.div(8).mul(0.95));
+      m.colorNode = vec4(air, air, air, 1);
+      this.airQuad = new THREE.QuadMesh(m);
+    }
+    r.setRenderTarget(this.airRT);
+    this.airQuad.render(r);
+    r.setRenderTarget(was);
+    r.setClearColor(col, a);
+    this.topOn.value = 1;
+  }
+  private airQuad: THREE.QuadMesh | null = null;
+
   /**
    * A hand-built place: the far shadow covers `reach` metres each way from `mid`, is drawn once, and is as sharp
-   * as its map allows (a tenth of a metre at 100 m on the desktop).
+   * as its map allows (a tenth of a metre at 100 m on the desktop). `low` is its lowest floor.
    */
-  hold(mid: THREE.Vector3, reach: number): void {
-    this.held = mid.clone(); this.reach = reach; this.farSig = '';
+  hold(mid: THREE.Vector3, reach: number, low = mid.y - 40): void {
+    this.held = mid.clone(); this.reach = reach; this.farSig = ''; this.low = low;
     const k = reach / DAY.far;
     (this.farBias.value as THREE.Vector3).set(Math.max(0.12, 0.9 * k), Math.max(0.2, 1.2 * k), Math.max(0.35, 2.2 * k));
   }
@@ -336,7 +460,7 @@ export class Day {
 export interface LightRig {
   day: Day;
   sun: THREE.DirectionalLight; fill: THREE.HemisphereLight; sunFrom: THREE.Vector3; scene: THREE.Scene;
-  post?: { exposure: N; vignette: N; bloomNode: N } | null;
+  post?: { exposure: N; depth?: N; vignette: N; bloomNode: N } | null;
   envIntensity: number;
   phone: boolean;
 }
@@ -371,7 +495,8 @@ export function applyLight(r: LightRig, y: number, ground: number, ease: number,
   if (rain) rain.visible = k < 0.5;
   if (splashes) splashes.visible = k < 0.5;
   if (r.post) {
-    r.post.exposure.value = lerp(r.phone ? 1.18 : 1.06, 0.74);
+    r.post.exposure.value = lerp(r.phone ? 1.18 : 1.06, DAY.exposure);
+    if (r.post.depth) r.post.depth.value = lerp(0, DAY.depth);
     r.post.bloomNode.threshold.value = lerp(1.1, 1.9);
     r.post.vignette.value = lerp(0.32, 0.14);
   }
