@@ -7,7 +7,7 @@ import type { HeroActionName, HeroState } from '../src/hero/state';
 import { ground, RAMP, STAIRS } from './stage';
 
 export const SCENARIOS = ['idle', 'walk', 'run', 'sprint', 'startstop', 'turn', 'circle', 'cut', 'jump', 'fall', 'hardland', 'dive', 'glide', 'dodge',
-  'climb', 'ladder', 'hook', 'pull', 'draw', 'sword', 'swordrun', 'ramp', 'stairs', 'talk', 'listen', 'reel',
+  'climb', 'ladder', 'hook', 'pull', 'draw', 'sword', 'swordrun', 'ramp', 'stairs', 'talk', 'listen', 'stare', 'reel',
   // a foe's: what the fight view asks of a body (combat/bodies.ts)
   'foe', 'chop', 'aim', 'club', 'whistle', 'haymaker', 'backhand', 'slam', 'sweep', 'thrust', 'plunge', 'cast', 'cleave', 'claw', 'hop', 'halt', 'shove', 'stagger', 'down', 'dead', 'brawl',
   // a townsperson's: seated, sitting down and standing up again, and down on the heels with the arms over the head
@@ -37,7 +37,7 @@ export class Driver {
     this.name = name; this.t = 0; this.acc = 0; this.stun = 0; this.k = 0; this.act = null; this.heading = 0;
     const s = this.st;
     this.flare = 0;
-    Object.assign(s, { facing: 0, grounded: true, mode: 'move', sprinting: false, armed: false, action: null, lookAt: null, hookTarget: null, wind: null, edgeGlow: 0, talk: 0, listen: 0, speak: 0, carry: this.carry, down: null, face: null });
+    Object.assign(s, { facing: 0, grounded: true, mode: 'move', sprinting: false, armed: false, action: null, lookAt: null, hookTarget: null, wind: null, edgeGlow: 0, talk: 0, listen: 0, speak: 0, stare: 0, gaze: null, carry: this.carry, down: null, face: null });
     s.pos = { x: 0, y: 0, z: 0 }; s.vel = { x: 0, y: 0, z: 0 };
     if (name === 'walk' || name === 'run' || name === 'sprint' || name === 'swordrun' || name === 'dodge') s.pos.z = -6;
     if (name === 'ramp') { s.pos.x = (RAMP.x0 + RAMP.x1) / 2; s.pos.z = RAMP.z0 - 3; }
@@ -75,6 +75,8 @@ export class Driver {
       case 'sitdown': { const u = t % 4.4, down = u > 0.8 && u < 3; s.mode = down ? 'sit' : 'move'; this.k = Math.min(1, Math.max(0, this.k + (down ? dt : -dt) / 0.45)); s.pos.z = SIT_STEP * (1 - this.k * this.k * (3 - 2 * this.k)); break; }
       case 'cower': { const u = t % 4.4; s.mode = u > 0.8 && u < 3 ? 'cower' : 'move'; s.face = s.mode === 'cower' ? { shut: 0.9, browSad: 0.8 } : null; break; }
       case 'listen': s.listen = 1; break;
+      // (2.4 s of staring up and a rest between: each time another way of it)
+      case 'stare': { const u = t % 3, on = u > 0.3 && u < 2.7; s.stare = on ? 1 : 0; s.lookAt = s.gaze = on ? { x: s.pos.x + 2, y: 10, z: s.pos.z + 12 } : null; break; }
       case 'talk': s.talk = Math.max(0, Math.sin(t * 9) * Math.sin(t * 2.3 + 1)) * (Math.sin(t * 0.8) > -0.3 ? 1 : 0); break;
       case 'walk': targetSpeed = M.walkSpeed; fwd(); loopZ(8, -8); break;
       case 'run': targetSpeed = M.runSpeed; fwd(); loopZ(9, -9); break;

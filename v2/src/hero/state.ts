@@ -112,6 +112,11 @@ export interface HeroState {
   speak?: number;
   /** Over 0 while somebody is speaking to them: they nod, do something with their arms and shift their weight. */
   listen?: number;
+  /**
+   * Over 0 while something has stopped them where they stand, and `lookAt` says where it is: the head and the chest go back
+   * until they see it, the mouth falls open, and a hand shades the eyes, points, or covers the mouth.
+   */
+  stare?: number;
   /** What the face is doing: speech shapes and feeling (anim/face.ts). Omit and it rests, blinks and breathes. */
   face?: FacePose | null;
   /** Where the eyes look, in the world; they move apart from the head. Omit and they follow `lookAt`, or wander. */

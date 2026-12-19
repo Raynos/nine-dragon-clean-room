@@ -41,10 +41,31 @@ describe('talking and listening', () => {
     expect(s.far).toBeLessThan(0.1);
     expect(s.nod).toBeLessThan(0.08);
   });
+  it('somebody who stares up at something leans back to see it, and most do something with a hand', () => {
+    let hands = 0;
+    for (let seed = 1; seed <= 12; seed++) {
+      const h = create({}, seed, 'npc'), id = h.rig.id, st: HeroState = { pos: { x: 0, y: 0, z: 0 }, facing: 0, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move' };
+      const hand = () => Math.max(...['handL', 'handR'].map((n) => new Vector3().setFromMatrixPosition(h.bones[id[n]].matrixWorld).y));
+      const nose = () => new Vector3(0, 0, 1).transformDirection(h.bones[id.head].matrixWorld).y;
+      for (let i = 0; i < 60; i++) h.update(1 / 60, st);
+      h.group.updateMatrixWorld(true);
+      const low = hand(), up = { x: 0, y: 14, z: 10 };
+      for (let i = 0; i < 150; i++) h.update(1 / 60, { ...st, lookAt: up, gaze: up, stare: 1 });
+      h.group.updateMatrixWorld(true);
+      // (the thing is 51 degrees up: the face is turned most of the way to it)
+      expect(nose(), 'seed ' + seed).toBeGreaterThan(0.6);
+      if (hand() - low > 0.3) hands++;
+      for (let i = 0; i < 150; i++) h.update(1 / 60, st);
+      h.group.updateMatrixWorld(true);
+      expect(hand() - low, 'seed ' + seed).toBeLessThan(0.08);
+    }
+    expect(hands).toBeGreaterThanOrEqual(6);
+    expect(hands).toBeLessThan(12);
+  });
   it('a body told once does not go on when it is told no more', () => {
     const h = create({}, 1, 'npc'), st: HeroState = { pos: { x: 0, y: 0, z: 0 }, facing: 0, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move' };
-    h.update(1 / 60, { ...st, speak: 1, listen: 1 }); h.update(1 / 60, st);
+    h.update(1 / 60, { ...st, speak: 1, listen: 1, stare: 1 }); h.update(1 / 60, st);
     const kept = (h as unknown as { st: HeroState }).st;
-    expect([kept.speak, kept.listen]).toEqual([0, 0]);
+    expect([kept.speak, kept.listen, kept.stare]).toEqual([0, 0, 0]);
   });
 });
