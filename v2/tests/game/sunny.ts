@@ -46,10 +46,11 @@ export class Sunny {
     return true;
   }
 }
-export async function beginSunny(seed: string | number = 1, o: { save?: GameSave; aspect?: number } = {}): Promise<Sunny> {
+export async function beginSunny(seed: string | number = 1, o: { /** or what makes one, once the city stands: a fresh save says where the hero is in it */ save?: GameSave | (() => GameSave); aspect?: number } = {}): Promise<Sunny> {
   const { city, data } = await ground();
   standOn(city);
-  const phys = await Physics.create(), place = new Place(phys, city.geo), rides = new Rides(phys, openRides(city.places)), nav = new FlatNav(data), p = o.save ? o.save.spot.at : groundOf(START, nav);
-  const hero = new Mover(place, { x: p.x, y: p.y + 0.1, z: p.z }), game = new Game({ place, hero, rides, cols: nav, save: o.save, seed });
+  const save = typeof o.save === 'function' ? o.save() : o.save;
+  const phys = await Physics.create(), place = new Place(phys, city.geo), rides = new Rides(phys, openRides(city.places)), nav = new FlatNav(data), p = save ? save.spot.at : groundOf(START, nav);
+  const hero = new Mover(place, { x: p.x, y: p.y + 0.1, z: p.z }), game = new Game({ place, hero, rides, cols: nav, save, seed });
   return new Sunny(city, game, hero, rides, place, seed, o.aspect ?? 402 / 874);
 }

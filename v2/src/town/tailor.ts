@@ -11,22 +11,24 @@ import * as wear from '../hero/garments';
 import { Geo, Skin } from '../hero/geo';
 import { buildHead, type HeadBuild, type HeadMarks } from '../hero/head';
 import { resolveParams, TIERS, type BodyParams, type Tier } from '../hero/params';
+import type { Who } from '../heads/file';
 import { buildRig, sockets, type Rig } from '../hero/skeleton';
 import { CLIPS, FRAMES, START, type Clip, type Figure } from './clips';
 import { dyed, type RGB } from './clothes';
+import { headFor } from '../heads/heads';
 import { quick } from './faces';
 import { Doll, JOBS, LOOP, work, type Job } from './jobs';
 import { PROPS, usedBy, type Prop } from './props';
 
 /** who it is: what create() is given */
-export interface Order { key: string; params: { sex?: number; age?: number; height?: number; headScale?: number; legRatio?: number; build?: number }; seed: number; tier: Tier; outfit: wear.Outfit; /** a figure too, with these in hand now and then */ figure?: readonly Prop[] }
+export interface Order { key: string; params: { sex?: number; age?: number; height?: number; headScale?: number; legRatio?: number; build?: number }; seed: number; tier: Tier; outfit: wear.Outfit; /** the file its head is in (heads/): fetched before it is made */ heads?: string; /** a figure too, with these in hand now and then */ figure?: readonly Prop[] }
 /** the head as numbers; `marks` without its functions, which do not cross from a worker */
 export interface Made { key: string; head: { geo: Cut; shade: Cut | null; morphs: Float32Array[]; marks: Partial<HeadMarks>; verts: number }; face: ImageBitmap | null; figure: Figure | null }
 type Cut = Record<'pos' | 'nrm' | 'uv' | 'uv1' | 'col' | 'si' | 'sw' | 'mat' | 'idx', number[]>;
 
 export function tailor(o: Order): Made {
-  const p = resolveParams(o.params, o.seed), T = TIERS[o.tier], rig = buildRig(p, o.outfit.boots.sole, T.fingers), h = buildHead(makeBody(rig, p, T.q), { normals: false, hair: o.outfit.hair });
-  const tex = faceTexture(quick(h.marks), p, o.outfit.hair, T.faceTex, o.seed), cv = tex?.image as OffscreenCanvas | undefined;
+  const p = resolveParams(o.params, o.seed), T = TIERS[o.tier], rig = buildRig(p, o.outfit.boots.sole, T.fingers), kept = headFor(o as Who), h = kept ?? buildHead(makeBody(rig, p, T.q), { normals: false, hair: o.outfit.hair });
+  const tex = faceTexture(kept ? h.marks : quick(h.marks), p, o.outfit.hair, T.faceTex, o.seed), cv = tex?.image as OffscreenCanvas | undefined;
   const marks = Object.fromEntries(Object.entries(h.marks).filter(([, v]) => typeof v !== 'function')) as Partial<HeadMarks>;
   return { key: o.key, head: { geo: cutOf(h.geo), shade: h.shade && cutOf(h.shade), morphs: h.morphs, marks, verts: h.verts }, face: cv?.transferToImageBitmap?.() ?? null, figure: o.figure ? cutFigure(p, rig, o, h.marks.lidClose) : null };
 }

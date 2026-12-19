@@ -13,6 +13,7 @@ import { tellProgress } from '../foes/foe';
 import type { FacePose } from '../hero/anim/face';
 import { GANG, type GangKind, type GangRole } from '../hero/gang';
 import { create, type Hero } from '../hero/hero';
+import { headsUrl } from '../heads/urls';
 import type { HeroActionName, HeroState } from '../hero/state';
 import { Shapes, Shared } from '../town/shared';
 import { headOf, type Made, type Order } from '../town/tailor';
@@ -150,7 +151,7 @@ export class FoeBodies {
     const t = tailoring(), jobs: Promise<void>[] = [], from = performance.now();
     let turn: Promise<void> = Promise.resolve();
     for (const kind of Object.keys(GANG) as GangKind[]) for (let i = 0; i < POOL[kind]; i++) {
-      const role: GangRole = GANG[kind][i % GANG[kind].length], o: Order = { key: `foe ${kind} ${i}`, seed: role.seed, tier: kitOf(this.tier), params: role.params as Order['params'], outfit: role.outfit };
+      const role: GangRole = GANG[kind][i % GANG[kind].length], o: Order = { key: `foe ${kind} ${i}`, seed: role.seed, tier: kitOf(this.tier), params: role.params as Order['params'], outfit: role.outfit, heads: headsUrl(this.tier, 'rest') };
       const made = t.make(o);
       jobs.push((turn = turn.then(async () => {
         const m = await made;

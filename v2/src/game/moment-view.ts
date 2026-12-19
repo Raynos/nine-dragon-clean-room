@@ -2,16 +2,11 @@
 // always something square under one arm. He has to be known at 30 m, because he is met three times.
 import * as THREE from 'three/webgpu';
 import { create, type Hero } from '../hero/hero';
-import type { Outfit } from '../hero/garments';
+import { headFor } from '../heads/heads';
 import { clamp } from '../core/rng';
 import type { Game } from './game';
+import { MAGPIE } from './magpie';
 
-const BLACK = [0.006, 0.006, 0.009] as const, WHITE = [0.86, 0.87, 0.84] as const, rgb = (c: readonly [number, number, number]): [number, number, number] => [...c];
-const OUTFIT: Outfit = {
-  coat: { col: rgb(BLACK), trim: rgb(WHITE), hem: 0.3, flare: 0.04, sleeve: 1.16, sleeves: rgb(WHITE), sash: rgb(WHITE), belt: null },
-  trousers: rgb(BLACK), boots: { col: rgb(BLACK), top: 1.3, sole: 0.02 }, bracers: rgb(WHITE),
-  scarf: { col: rgb(BLACK), tail: 0 }, hat: null, sword: false, hook: false, hair: { col: [0.008, 0.008, 0.01], style: 'bun' },
-};
 /** pieces of a tail, and how long each is (m): a metre and a half in all */
 const N = 9, PIECE = 0.17, WIDE = 0.17;
 
@@ -59,7 +54,8 @@ export class MomentView {
   private t = 0;
   private was = 0;
   constructor(scene: THREE.Scene, private readonly g: Game, phone: boolean, floor: (x: number, z: number, y: number) => number) {
-    this.body = create({ height: 1.8, build: -0.7, muscle: -0.1, sex: 0, age: 23, legRatio: 0.5 }, 88, phone ? 'npcPhone' : 'npc', { outfit: OUTFIT });
+    const tier = phone ? 'npcPhone' : 'npc';
+    this.body = create(MAGPIE.params, MAGPIE.seed, tier, { outfit: MAGPIE.outfit, head: headFor({ ...MAGPIE, tier }) });
     this.body.ground = (x, z) => floor(x, z, this.was);
     const cloth = new THREE.MeshStandardNodeMaterial({ vertexColors: true, roughness: 0.75, side: THREE.DoubleSide }), paper = new THREE.MeshStandardNodeMaterial({ color: 0xc08a4c, roughness: 0.85 }), string = new THREE.MeshStandardNodeMaterial({ color: 0xc8261c, roughness: 0.7 });
     this.tails = [-1, 1].map((s) => new Tail(s, cloth));
