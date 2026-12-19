@@ -18,7 +18,7 @@ export const MAIN: readonly Quest[] = [
       { text: 'See off the Golden Carp Boys', start: ['seven.company'], goal: { do: 'fight', den: 'dragon-gate-square:tea-yard', taunt: 'boy.tea' }, end: ['seven.first', 'seven.till'], xp: 90, coins: 45 },
       { text: 'See what Auntie Seven sells', goal: { do: 'shop', to: 'seven' } },
       {
-        text: 'Go up to the broken clock yard', cast: { ling: 'dragon-gate-square:clock-yard' },
+        text: 'Go to the broken clock', cast: { ling: 'dragon-gate-square:clock-yard' },
         goal: { do: 'use', at: 'dragon-gate-square:clock-yard', verb: 'Read the note', read: 'Gone to look at a door. Through-Tower. Back by six. Ma' }, end: ['courier.gone', 'ling.train', 'ling.home'],
       },
     ],

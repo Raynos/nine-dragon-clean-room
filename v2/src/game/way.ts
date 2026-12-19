@@ -5,7 +5,7 @@ import { centroid, polyDist } from '../city/geom';
 import { PLAN, STORY } from '../city/plan';
 import type { Vec3 } from '../city/types';
 import type { Vec } from '../core/hook';
-import { Heap, pathLength, type Nav } from '../foes/nav';
+import { Heap, pathLength, type Nav, type Way } from '../foes/nav';
 import type { HandCity } from '../ground/city';
 import { handCity } from './where';
 
@@ -17,6 +17,8 @@ export const BROKEN: readonly string[] = [
   'temple-street/bell-stair', 'coffin-row/back-7', 'black-lotus/theatre-walk', 'black-lotus/back-4', 'ghost-station/track-bed',
   'pile-forest/ossuary-loop',
 ];
+/** steeper than this is a stair or a climb, not a street that slopes */
+const STAIR = 0.2;
 /** the marker stands this far ahead at most, and no nearer than this while there is way left (m) */
 const AHEAD = 24, LEAST = 5;
 
@@ -26,6 +28,9 @@ const dist = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - 
 export class Ways {
   readonly dots: Dot[] = [];
   private goal: Vec | null = null;
+  private readonly hand: boolean = false;
+  /** on ground built by hand: the corners of the way to a goal, what is left from each, and whether a stair is still to come */
+  private trail: { goal: Vec; way: Way[]; left: number[]; stairs: boolean[]; /** the corner they were last sent to: it never sends them back to one before it */ on: number } | null = null;
   /** what is left from each dot (metres, a poor street counting for more), the true metres, and the dot after it */
   private left = new Float64Array(0);
   private metres = new Float64Array(0);
@@ -47,6 +52,7 @@ export class Ways {
       return out;
     };
     const hand = handCity();
+    this.hand = !!hand;
     if (hand) { this.byHand(hand, dot, join, line); return; }
     for (const d of PLAN.districts) {
       const all: number[] = [];
@@ -117,10 +123,56 @@ export class Ways {
       for (const e of this.dots[k].from) if (g + e.l < this.left[e.k]) { this.left[e.k] = g + e.l; this.metres[e.k] = this.metres[k] + dist(this.dots[k], this.dots[e.k]); this.next[e.k] = k; heap.push(g + e.l, e.k); }
     }
   }
-  /** how far it still is from `h` to `goal`, and where to run now: always somewhere the hero can simply walk at */
-  to(h: Vec, goal: Vec, nav: Nav): { at: Vec; left: number } {
+  private static steep(a: Vec, b: Vec): boolean { const up = Math.abs(a.y - b.y); return up > 0.8 && up > STAIR * Math.hypot(a.x - b.x, a.z - b.z); }
+  /** from this dot on to the goal: is there a stair to climb, or only streets that slope? */
+  private climbs(k: number): boolean {
+    for (; this.next[k] >= 0; k = this.next[k]) if (Ways.steep(this.dots[k], this.dots[this.next[k]])) return true;
+    return Ways.steep(this.dots[k], this.goal!);
+  }
+  /** is there a stair between two points in sight of each other, by the floor between them? */
+  private stairs(a: Vec, b: Vec, nav: Nav): boolean {
+    const n = Math.min(60, Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / 2));
+    let was = a.y;
+    for (let i = 1; i <= n; i++) {
+      const t = i / n, y = nav.nearest({ x: a.x + (b.x - a.x) * t, y: was, z: a.z + (b.z - a.z) * t }, 1.5)?.y ?? was;
+      if (Math.abs(y - was) > 0.3 && Math.abs(y - was) > (STAIR * Math.hypot(b.x - a.x, b.z - a.z)) / n) return true;
+      was = y;
+    }
+    return false;
+  }
+  /**
+   * The way over the real floor. It is looked for once for a goal, which is dear, and again only when the player can see
+   * no corner of it: so the marker holds still, and never leads up the balcony that happens to be overhead.
+   */
+  private follow(h: Vec, goal: Vec, nav: Nav): { at: Vec; left: number; stairs: boolean } | null {
+    for (let again = 0; again < 2; again++) {
+      if (again || !this.trail || dist(this.trail.goal, goal) > 1.5) {
+        const way = nav.path(h, goal);
+        if (!way) { this.trail = null; return null; }
+        const left = way.map(() => 0), stairs = way.map(() => false);
+        for (let k = way.length - 2; k >= 0; k--) { left[k] = left[k + 1] + dist(way[k], way[k + 1]); stairs[k] = stairs[k + 1] || (!way[k + 1].drop && this.stairs(way[k], way[k + 1], nav)); }
+        this.trail = { goal: { ...goal }, way, left, stairs, on: 0 };
+      }
+      const { way, left, stairs, on } = this.trail;
+      for (let k = way.length - 1; k >= on; k--) {
+        // (an edge to step off: the foot of it, once they are at the edge)
+        const p = way[k], d = dist(h, p), edge = p.drop && k > 0 && Math.hypot(h.x - way[k - 1].x, h.z - way[k - 1].z) < 1;
+        if (!edge && !nav.lineClear(h, p)) continue;
+        // (at the corner itself: on to the next, which is in sight from it)
+        if (d < 0.8 && k + 1 < way.length) { this.trail.on = k + 1; return { at: way[k + 1], left: d + left[k], stairs: stairs[k] }; }
+        this.trail.on = k;
+        const t = edge ? 1 : Math.min(1, AHEAD / (d || 1)), q = { x: h.x + (p.x - h.x) * t, y: h.y + (p.y - h.y) * t, z: h.z + (p.z - h.z) * t };
+        return { at: t < 1 ? nav.nearest(q, 2) ?? q : k === way.length - 1 ? goal : p, left: d + left[k], stairs: stairs[k] || (!edge && this.stairs(h, p, nav)) };
+      }
+    }
+    return null;
+  }
+  /** how far it still is from `h` to `goal`, and where to run now: always somewhere the hero can simply walk at. `stairs`: one is on the way */
+  to(h: Vec, goal: Vec, nav: Nav): { at: Vec; left: number; stairs: boolean } {
     const far = dist(h, goal);
-    if (far < 14 && Math.abs(h.y - goal.y) < 2.5) return { at: this.round(h, goal, nav) ?? goal, left: far };
+    const trail = this.hand ? this.follow(h, goal, nav) : null;
+    if (trail) return trail;
+    if (far < 14 && Math.abs(h.y - goal.y) < 2.5) return { at: this.round(h, goal, nav) ?? goal, left: far, stairs: Ways.steep(h, goal) };
     if (!this.goal || dist(this.goal, goal) > 1.5) this.plan(goal);
     for (const start of this.around(h)) {
       let at: Vec | null = null, k = start, from = start;
@@ -134,10 +186,10 @@ export class Ways {
         else break;
         if (!at) break;
       }
-      if (at) return { at, left: this.metres[start] + this.walk(h, this.dots[start], nav) };
-      if (k < 0) return { at: goal, left: far };
+      if (at) return { at, left: this.metres[start] + this.walk(h, this.dots[start], nav), stairs: Ways.steep(h, this.dots[start]) || this.climbs(start) };
+      if (k < 0) return { at: goal, left: far, stairs: Ways.steep(h, goal) };
     }
-    return { at: goal, left: far };
+    return { at: goal, left: far, stairs: Ways.steep(h, goal) };
   }
   /** how far it is to a dot: to one on another level by the way there, not through the floor between */
   private walk(h: Vec, d: Vec, nav: Nav): number {

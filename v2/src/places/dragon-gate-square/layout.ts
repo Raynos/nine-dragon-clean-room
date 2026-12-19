@@ -2,7 +2,7 @@
 // north, east, south, west, the temple, the four ways out. Walls of homes are text, a letter a window (Build.homes).
 import { Build, type Face, type P3, type Shade, type Span } from '../build';
 import type { PlaceDef } from '../types';
-import { BEAM, COOKS, GATES, LIFE, perches, RAILS, RIM, ROAD, roadY, ROOFS, spots, SQUARE, STUB, TABLES, TEMPLE, THROAT } from './plan';
+import { BEAM, CLOCK, BOOTHS, CARTS, COOKS, GATES, GROVES, HEART, LIFE, LION, perches, RAILS, RIM, ROAD, roadY, ROOFS, spots, SQUARE, STEPS, STUB, TABLES, TEMPLE, THROAT } from './plan';
 
 const X = (at: number, out: 1 | -1): Face => ({ along: 'x', at, out }), Z = (at: number, out: 1 | -1): Face => ({ along: 'z', at, out });
 const { x: [X0, X1], z: [Z0, Z1], y: F } = SQUARE;
@@ -10,7 +10,7 @@ const { x: [X0, X1], z: [Z0, Z1], y: F } = SQUARE;
 /** `people`: grey figures on the places of plan.ts LIFE; the game has real ones */
 export function buildSquare(people = false): Build {
   const b = new Build();
-  holds(b); road(b); floor(b); north(b); rim(b); east(b); south(b); west(b); temple(b); trainStreet(b); arcade(b); southRoad(b); stalls(b);
+  holds(b); road(b); floor(b); north(b); rim(b); kiteHouse(b); east(b); south(b); west(b); temple(b); trainStreet(b); arcade(b); southRoad(b); stalls(b); fill(b);
   if (people) for (const s of LIFE.spots) b.folk(s.at[0], s.at[1], s.at[2], s.doing === 'sit');
   return b;
 }
@@ -21,14 +21,13 @@ const down = (g: { at: P3; to: P3 }, d: number): P3 => { const x = g.to[0] - g.a
 const southEnd = (): P3 => { const p = down(SOUTH, STUB); return [p[0], 257.4, p[2]]; };
 export const place: PlaceDef = {
   id: 'dragon-gate-square', name: 'Dragon Gate Square', zh: '龍門廣場',
-  box: { min: [-44, 248, -98], max: [252, 300, 100] }, build: () => buildSquare(),
-  spawn: { at: [244, roadY(244), 0], yaw: 270 }, spots, perches, stages: { 'dont-go-up-there': { foot: [79, F, -48], up: 270 } },
+  box: { min: [-44, 248, -50], max: [252, 300, 100] }, build: () => buildSquare(),
+  spawn: { at: [244, roadY(244), 0], yaw: 270 }, spots, perches, stages: { 'dont-go-up-there': { foot: [41, F, -48], up: 90 } },
   roads: [
     { id: 'covered-road', name: 'The Covered Road', path: line([246, roadY(246), 0], [105, F, 0]), wide: 16 },
-    { id: 'train-street', name: 'Train Street', path: line(TRAIN.at, down(TRAIN, STUB)), wide: 10 },
     { id: 'lantern-arcade', name: 'Lantern Arcade', path: line(ARCADE.at, down(ARCADE, STUB)), wide: 8 },
     { id: 'south-road', name: 'South Road', path: [SOUTH.at, [30, 259.6, 57.5], southEnd()], wide: 8 },
-    { id: 'rim', name: 'The Rim', path: [[79, F, -48], [RIM.x[1], RIM.y, -48], [RIM.x[0] + 1, RIM.y, -48]], wide: 4 },
+    { id: 'rim', name: 'The Rim', path: [[41, F, -48], [RIM.x[0], RIM.y, -48], [RIM.x[1] - 1, RIM.y, -48]], wide: 4 },
   ],
   courts: [{ id: 'square', name: 'Dragon Gate Square', y: F, poly: [[X0, Z0], [X1, Z0], [X1, Z1], [X0, Z1]] }],
 };
@@ -57,7 +56,9 @@ function closed(b: Build, at: P3, to: P3, wide: number): void {
   for (const u of [-wide / 2, -wide / 6, wide / 6, wide / 2]) { b.beam('wood', p(u, 0), p(u, 1.15), 0.1, 0.1, { soft: true }); const q = p(u, 1.3); b.drum('ember', q[0], [q[1] - 0.15, q[1] + 0.1], q[2], 0.1, { soft: true }); }
 }
 /** roofs to hook up to; each drops you back on the same floor */
-function holds(b: Build): void { for (const [id, x] of [['a', 12], ['b', 46], ['c', 58], ['d', 84], ['e', 96]] as const) b.lip(`south-roof-${id}`, [x, ROOFS.y, Z1], [0, 1], 1.8); }
+function holds(b: Build): void {
+  b.lip('kite-roof', [STEPS[0][0], STEPS[0][2], -47.2], [1, 0], 2.2);
+  for (const [id, x] of [['a', 12], ['b', 46], ['c', 58], ['d', 84], ['e', 96]] as const) b.lip(`south-roof-${id}`, [x, ROOFS.y, Z1], [0, 1], 1.8); }
 
 // ---------------------------------------------------------------- the Covered Road: one straight street, 16 m, shops both sides
 function road(b: Build): void {
@@ -94,10 +95,13 @@ function road(b: Build): void {
 // ---------------------------------------------------------------- the floor: level, whole, 100 by 100
 function floor(b: Build): void {
   b.plate('floor', [X0 - 2, X1 + 0.4], F, [Z0 - 0.6, Z1 + 0.4], 1.6);
-  for (let x = X0 + 10; x < X1; x += 10) b.box('slab', [x - 0.06, x + 0.06], [F, F + 0.012], [Z0, Z1], { soft: true }); for (let z = Z0 + 10; z < Z1; z += 10) b.box('slab', [X0, X1], [F, F + 0.014], [z - 0.06, z + 0.06], { soft: true });
-  // the hero's line from the gate to the temple, and the lion's ring
-  for (const z of [-3, 3]) b.box('trim', [37, X1], [F, F + 0.016], [z - 0.14, z + 0.14], { soft: true });
-  for (const [x, z] of [[40, -28], [96, -12], [96, 13], [72, 45.6], [9, 17.5]]) lampPost(b, x, z);
+  for (let x = X0 + 10; x < X1; x += 10) b.box('slab', [x - 0.06, x + 0.06], [F, F + 0.032], [Z0, Z1], { soft: true }); for (let z = Z0 + 10; z < Z1; z += 10) b.box('slab', [X0, X1], [F, F + 0.034], [z - 0.06, z + 0.06], { soft: true });
+  // paving in two greys, and the dragon's ring in the middle where the ways meet
+  for (let i = 0; i < 10; i++) for (let k = 0; k < 10; k++) if ((i + k) % 2) b.box('wall', [X0 + i * 10, X0 + i * 10 + 10], [F, F + 0.02], [Z0 + k * 10, Z0 + k * 10 + 10], { soft: true });
+  [['trim', 8], ['slab', 7.6], ['ochre', 5], ['slab', 4.7], ['trim', 1.2]].forEach(([s, r], i) => b.drum(s as Shade, HEART[0], [F, F + 0.04 + i * 0.008], HEART[2], r as number, { soft: true }));
+  // the hero's line from the gate to the temple
+  for (const z of [-3, 3]) b.box('trim', [37, X1], [F, F + 0.036], [z - 0.14, z + 0.14], { soft: true });
+  for (const [x, z] of [[57.6, -31], [101, -13], [101, 11.4], [72, 45.6], [9, 17.5]]) lampPost(b, x, z);
   for (const [x, z, s] of [[9, -30, 1.2], [8.4, 46, 1.1], [101, 14, 0.9], [100.6, -46, 1], [68.4, 47.6, 1.1]]) tree(b, x, z, s);
 }
 
@@ -106,32 +110,47 @@ function north(b: Build): void {
   const f = X(Z0, 1);
   b.homes(f, [X0, 25], F, ['wBwPw', 'PwCwB', 'BwSwP', 'wtwtw', 'TDTsT'], { back: 8, h: 3.6, seed: 401, tint: 'amber', shade: 'ochre' });
   b.homes(f, [74, X1], F, ['wBwPwtwB', 'PwCwBwSw', 'BwPwXwBw', 'wSwBwPwC', 'CwBwPwBw', 'wwtwwwtw', 'TDTsTDsT'], { back: 3, h: 3.7, seed: 402, tint: 'amber', shade: 'blush' });
-  for (const [x, z] of RAILS) if (z < 0) b.balcony(f, [x - 2.2, x + 2.2], F + 3.6, 1.35);
+  for (const [x, z] of RAILS) if (z < -45) b.balcony(f, [x - 2.2, x + 2.2], F + 3.6, 1.35);
   // the Kite Scaffold: bamboo up the wall, shut for now
-  for (const x of [88, 90, 92]) for (const z of [-49.3, -47.6]) b.drum('wood', x, [F, 288], z, 0.06, { soft: true }); for (let y = F + 2.6; y < 288; y += 2.6) { b.beam('wood', [88, y, -47.6], [92, y, -47.6], 0.07, 0.07, { soft: true }); b.beam('wood', [88, y, -48.5], [92, y + 2.4, -48.5], 0.9, 0.06, { soft: true }); } b.box('wood', [87.9, 92.1], [F, F + 2.4], [-49.4, -47.5]);
+  for (const x of [91.4, 93.4, 95.4]) for (const z of [-49.3, -47.6]) b.drum('wood', x, [F, 288], z, 0.06, { soft: true }); for (let y = F + 2.6; y < 288; y += 2.6) { b.beam('wood', [91.4, y, -47.6], [95.4, y, -47.6], 0.07, 0.07, { soft: true }); b.beam('wood', [91.4, y, -48.5], [95.4, y + 2.4, -48.5], 0.9, 0.06, { soft: true }); } b.box('wood', [91.3, 95.5], [F, F + 2.4], [-49.4, -47.5]);
   // the Spire's legs, and the walls of the Throat going down
-  for (const x of [[36.4, 42], [68, 74]] as Span[]) for (const z of [[-56, Z0], [-82, -76]] as Span[]) b.box('slab', x, [246, 300], z);
+  for (const x of [[42, 46], [68, 72]] as Span[]) for (const z of [[-55.4, -51.4], [-76, -72]] as Span[]) b.box('slab', x, [200, 300], z);
   const [t0, t1] = THROAT.x, [n0] = THROAT.z; b.homes(X(n0, 1), [t0, t1], 200, ['wBwPwB', 'PwXwSw', 'BwCwPw', 'wPwBwX', 'SwBwCw', 'wBwPwB', 'PwCwBw', 'BwPwXw', 'wSwBwP', 'CwPwBw', 'BwXwPw', 'wPwSwB', 'PwBwCw', 'wCwBwP', 'BwPwXw', 'wBwSwP'], { back: 1, h: 3.9, seed: 403, tint: 'red' }); for (const [x, out] of [[t0, 1], [t1, -1]] as const) b.homes(Z(x, out), [n0, Z0], 200, ['wBwPwB', 'PwXwSw', 'BwCwPw', 'wPwBwX', 'SwBwCw', 'wBwPwB', 'PwCwBw', 'BwPwXw', 'wSwBwP', 'CwPwBw', 'BwXwPw', 'wPwSwB', 'PwBwCw', 'wCwBwP', 'BwPwXw', 'wBwSwP'], { back: 1, h: 3.85, seed: 404 + out, tint: 'amber' });
   b.box('mass', [t0, t1], [200, F - 1.6], [Z0, Z0 + 1]);
 }
 /** the one rise: a stair, and a balcony along the Throat. Here the story begins */
 function rim(b: Build): void {
   const { y, x: [x0, x1], z: [z0, z1], foot } = RIM, side: Span = [-50, -46.2];
-  b.rail([THROAT.x[0], F, Z0 + 0.1], [THROAT.x[1], F, Z0 + 0.1]); fence(b, [35.6, F, Z0 - 1.2], [75, F, Z0 - 1.2], 40);
+  b.rail([THROAT.x[0], F, Z0 + 0.1], [THROAT.x[1], F, Z0 + 0.1]); fence(b, [38, F, Z0 - 1.2], [75, F, Z0 - 1.2], 40);
   b.box('floor', [x0, x1], [y - 0.4, y], [z0, z1]); b.box('red', [x0, x1], [y - 0.9, y - 0.4], [z1 - 0.3, z1]);
-  for (const x of [x0 + 0.3, 50, 60, x1 - 0.3]) { b.box('red', [x - 0.2, x + 0.2], [F, y - 0.4], [z1 - 0.5, z1 - 0.1]); b.drum('glow', x, [y - 1.9, y - 1.1], z1 + 0.15, 0.32, { soft: true }); }
-  b.rail([x0, y, z0 + 0.06], [x1 + 0.02, y, z0 + 0.06], { shade: 'red' }); b.rail([x0, y, z1 - 0.06], [x1, y, z1 - 0.06], { shade: 'red' }); b.rail([x0 + 0.05, y, z0], [x0 + 0.05, y, z1], { shade: 'red' }); b.rail([x1, y, z0], [x1, y, side[0]], { shade: 'red' });
-  b.stair('x', foot, x1, F, y, side, { rails: 'both', railShade: 'red', solid: F });
+  for (const x of [x0 + 0.3, 56.5, x1 - 0.3]) { b.box('red', [x - 0.2, x + 0.2], [F, y - 0.4], [z1 - 0.5, z1 - 0.1]); b.drum('glow', x, [y - 1.9, y - 1.1], z1 + 0.15, 0.32, { soft: true }); }
+  b.rail([x0, y, z0 + 0.06], [x1 + 0.02, y, z0 + 0.06], { shade: 'red' }); b.rail([x0, y, z1 - 0.06], [x1, y, z1 - 0.06], { shade: 'red' }); b.rail([x1 - 0.05, y, z0], [x1 - 0.05, y, z1], { shade: 'red' }); b.rail([x0, y, z0], [x0, y, side[0]], { shade: 'red' });
+  b.stair('x', foot, x0, F, y, side, { rails: 'both', railShade: 'red', solid: F });
   // the lift's cage below it, shut
-  b.mark({ kind: 'lift', at: [62, F, -49.2], yaw: 0, size: [3, 3, 1.4], id: 'throat-lift' }, () => { b.box('metal', [60.5, 63.5], [F, F + 3.2], [-49.8, -48.6]); b.box('glow', [61.6, 62.4], [F + 2.6, F + 2.9], [-48.6, -48.55], { soft: true }); });
+  b.mark({ kind: 'lift', at: [58, F, -49.2], yaw: 0, size: [3, 3, 1.4], id: 'throat-lift' }, () => { b.box('metal', [56.5, 59.5], [F, F + 3.2], [-49.8, -48.6]); b.box('glow', [57.6, 58.4], [F + 2.6, F + 2.9], [-48.6, -48.55], { soft: true }); });
+}
+
+/** the kite-seller's house: what you hook up to first. Its roofs go down like a stair to the tea stall, a hop of 2 m each */
+function kiteHouse(b: Build): void {
+  const z0 = Z0, z1 = -45.2, dyes: Shade[] = ['ochre', 'mint', 'blush', 'pale'];
+  STEPS.forEach(([x0, x1, y], i) => {
+    const n = Math.round((y - F) / 4) || 1; b.box('mass', [x0, x1], [F, y - 0.24], [z0, z1 - 0.7]);
+    b.homes(X(z1, 1), [x0, x1], F, n > 1 ? ['wwW', 'TDT'] : i === 2 ? ['TD'] : ['T'], { back: 0.7, to: y - 0.24, seed: 480 + i, tint: 'amber', shade: dyes[i] });
+    b.box('metal', [x0 - (i ? 0 : 0.2), x1], [y - 0.24, y], [z0, z1 + 0.3]);
+    // (a kerb, not a rail: each edge is meant to be stepped off)
+    b.box('red', [x0, x1], [y, y + 0.16], [z1 + 0.14, z1 + 0.3], { soft: true });
+  });
+  // kites on poles over it, red against the wall: the mark to throw at
+  for (const [x, h, c] of [[65, 7.2, 'red'], [68.4, 8.6, 'ochre'], [71, 6.4, 'red']] as const) { b.drum('wood', x, [270, 270 + h], z0 + 0.8, 0.06, { soft: true }); b.beam(c, [x, 270 + h - 1.6, z0 + 1], [x + 0.2, 270 + h + 0.9, z0 + 1.2], 2.2, 0.06, { soft: true }); b.beam('gold', [x, 270 + h - 3.2, z0 + 1], [x, 270 + h - 1.6, z0 + 1], 0.2, 0.05, { soft: true }); }
+  b.box('red', [63.7, 63.95], [268.6, 269.7], [-48.4, -46], { soft: true });
 }
 
 // ---------------------------------------------------------------- east: homes above, the bounty wall and the station's lift
 function east(b: Build): void {
   const f = Z(X1, -1);
-  b.homes(f, [Z0, -10], F, ['BwPwtwBwCw', 'wBwXwPwBwS', 'PwSwBwCwPw', 'wBwPwXwBwP', 'CwPwBwSwBw', 'wXwBwPwCwB', 'TsTDTsTTDT'], { back: 3, h: 3.7, seed: 411, tint: 'amber', shade: 'mint' });
+  b.homes(f, [Z0, -10], F, ['BwPwtwBwCw', 'wBwXwPwBwS', 'PwSwBwCwPw', 'wBwPwXwBwP', 'CwPwBwSwBw', 'wXwwwwwwwB', 'TsTDTsTTDT'], { back: 3, h: 3.7, seed: 411, tint: 'amber', shade: 'mint' });
   b.homes(f, [10, Z1], F, ['BwPwtwBwCw', 'wBwPwSwBwP', 'TDTsTTDTsT'], { back: 6, h: 3.6, seed: 412, tint: 'amber', shade: 'wall' }); b.box('metal', [X1 - 0.3, X1 + 6.2], [F + 10.8, F + 11], [10, Z1 + 0.2]);
-  for (const [x, z] of RAILS) if (x > 100 && z > 0) b.balcony(f, [z - 2.4, z + 2.4], F + 3.6, 1.35);
+  for (const [x, z] of RAILS) if (x > 104) b.balcony(f, [z - 2.4, z + 2.4], F + 3.6, 1.35);
   b.mark({ kind: 'bounty-wall', at: [X1 - 0.2, F, 19.6], yaw: -Math.PI / 2, size: [0.4, 3.4, 7], id: 'bounty-wall' }, () => { b.box('wood', [X1 - 0.4, X1], [F + 0.4, F + 3.2], [16.2, 23]); b.box('red', [X1 - 1.3, X1], [F + 3.3, F + 3.5], [15.9, 23.3]); for (let i = 0; i < 12; i++) b.box(i % 4 ? 'cloth' : 'red', [X1 - 0.44, X1 - 0.4], [F + 0.8 + (i % 2) * 1.1, F + 1.6 + (i % 2) * 1.1], [16.5 + i * 0.54, 16.95 + i * 0.54], { soft: true }); });
 }
 
@@ -173,18 +192,15 @@ function temple(b: Build): void {
 // ---------------------------------------------------------------- the ways out
 /** a street in steps, along a slanting line: wall pieces either side of a clear width, boxes only */
 function walls(g: { at: P3; to: P3 }, from: number, to: number, n: number, half: number, each: (i: number, z: Span, left: number, right: number) => void): void { for (let i = 0; i < n; i++) { const a = from + ((to - from) * i) / n, c = from + ((to - from) * (i + 1)) / n, p = down(g, a), q = down(g, c); each(i, [Math.min(p[2], q[2]), Math.max(p[2], q[2])], Math.min(p[0], q[0]) - half, Math.max(p[0], q[0]) + half); } }
+/** the Square's side of Train Street: its gate, the last of the line and the platform */
 function trainStreet(b: Build): void {
-  const end = down(TRAIN, STUB), [tx, , ] = TRAIN.at, half = TRAIN.wide / 2;
-  // as far as it can be walked until the Station is built: then its own street starts at the gate, and this goes
-  b.box('floor', [tx - half - 5, tx + half + 6], [F - 1.6, F], [end[2] - 3, Z0]);
-  for (let i = 0; i < 5; i++) { const z: Span = [Z0 - ((STUB + 3) * (i + 1)) / 5, Z0 - ((STUB + 3) * i) / 5]; b.homes(Z(tx - half, 1), z, F, [['Bw', 'wP', 'Cw', 'wB', 'TD'], ['wP', 'Bw', 'wS', 'Pw', 'sT']][i % 2], { back: 5, h: 3.6, seed: 440 + i, tint: 'amber' }); b.homes(Z(tx + half, -1), z, F, [['wB', 'Pw', 'wC', 'Bw', 'wP', 'Cw', 'DT'], ['Bw', 'wP', 'Sw', 'wB', 'Pw', 'wX', 'Ts']][i % 2], { back: 1.4, h: 3.6, seed: 450 + i, tint: 'amber' }); }
-  closed(b, end, TRAIN.to, TRAIN.wide + 1);
+  // (the street itself is the Station's, from here on: places/through-tower-station)
   // the line: in over the middle of the mouth, a quarter turn west, along a platform, and out over the low west side
-  const { top, wide, x, z, turn, platform } = BEAM, low = top - 1.2, track: P3[] = [[x, top, end[2] - 4], [x, top, Z0], ...[1, 2, 3, 4, 5, 6].map((k): P3 => { const a = (k / 6) * (Math.PI / 2); return [x - turn + Math.cos(a) * turn, top, Z0 + Math.sin(a) * turn]; }), [-4, top, z], [-60, 271, -24], [-150, 285, 20]];
+  const { top, wide, x, z, turn, platform } = BEAM, low = top - 1.2, track: P3[] = [[x, top, Z0], ...[1, 2, 3, 4, 5, 6].map((k): P3 => { const a = (k / 6) * (Math.PI / 2); return [x - turn + Math.cos(a) * turn, top, Z0 + Math.sin(a) * turn]; }), [-4, top, z], [-60, 271, -24], [-150, 285, 20]];
   for (let i = 1; i < track.length; i++) { const [p, q] = [track[i - 1], track[i]]; b.beam('metal', [p[0], p[1] - 0.6, p[2]], [q[0], q[1] - 0.6, q[2]], wide, 1.2, { soft: true }); }
-  for (const [px, pz] of [[x, -62], [x, -86], [x - 4, -42.2], [6.4, z]]) b.drum('slab', px, [F, low], pz, 0.55);
+  for (const [px, pz] of [[x - 4, -42.2], [6.4, z]]) b.drum('slab', px, [F, low], pz, 0.55);
   const car = (p: P3, q: P3): void => { b.beam('red', [p[0], top + 0.75, p[2]], [q[0], top + 0.75, q[2]], 2.5, 1.3, { soft: true }); b.beam('cold', [p[0], top + 1.9, p[2]], [q[0], top + 1.9, q[2]], 2.4, 1, { soft: true }); b.beam('cloth', [p[0], top + 2.7, p[2]], [q[0], top + 2.7, q[2]], 2.5, 0.6, { soft: true }); };
-  car([x, top, -63.4], [x, top, -53.2]); car([8.4, top, z], [19.6, top, z]);
+  car([8.4, top, z], [19.6, top, z]);
   // the platform, and the red lift up to it
   b.box('slab', [platform[0], platform[1] - 3], [top - 0.4, top], [-46.6, z - 1.4]); b.box('metal', [platform[0], platform[1] - 3], [top + 4, top + 4.2], [-46.6, z + 1.4]); for (const u of [platform[0] + 0.3, platform[1] - 3.3]) b.box('trim', [u - 0.15, u + 0.15], [F, top + 4], [-46.5, -46.2]);
   b.mark({ kind: 'lift', at: [10, F, -47.2], yaw: 0, size: [3, 7, 2], id: 'station' }, () => { b.box('metal', [8.5, 11.5], [F, top], [-49.4, -46.4]); b.box('red', [8.9, 11.1], [F, F + 3], [-46.4, -46.3], { soft: true }); b.box('sign', [8.5, 11.5], [F + 3.4, F + 4.6], [-46.4, -46.25], { soft: true }); });
@@ -223,14 +239,43 @@ function southRoad(b: Build): void {
 }
 
 // ---------------------------------------------------------------- what stands on the floor: all of it at the edges
+/** out on the floor: plan.ts GROVES, CARTS, BOOTHS, and the lion's ground */
+function fill(b: Build): void {
+  GROVES.forEach(([x, z], i) => b.mark({ kind: 'grove', at: [x, F, z], yaw: 0, size: [3.4, 5, 3.4], id: `grove ${i}` }, () => {
+    b.drum('slab', x, [F, F + 0.46], z, 1.46); b.drum('trim', x, [F + 0.46, F + 0.84], z, 1.2); b.drum('plant', x, [F + 0.84, F + 0.96], z, 1.05, { soft: true }); b.drum('wood', x, [F + 0.46, F + 3], z, 0.17);
+    const s = 0.95 + (i % 3) * 0.1; b.box('plant', [x - 1.7 * s, x + 1.6 * s], [F + 2.7, F + 4.2], [z - 1.6 * s, z + 1.7 * s], { soft: true }); b.box('plant', [x - 1 * s, x + 1.1 * s], [F + 4.1, F + 5.2], [z - 1.1 * s, z + 0.9 * s], { soft: true });
+    if (i % 2) for (const d of [-1.1, 1.1]) b.drum('glow', x + d, [F + 2.1, F + 2.6], z + d, 0.24, { soft: true });
+  }));
+  CARTS.forEach(([x, z, t], i) => b.mark({ kind: 'cart', at: [x, F, z], yaw: t, size: [2, 1.3, 1], id: `cart ${i}` }, () => {
+    const dx = Math.cos(t), dz = -Math.sin(t), p = (u: number, v: number, y: number): P3 => [x + dx * u + dz * -v, F + y, z + dz * u + dx * v];
+    b.beam('wood', p(-1, 0, 0.6), p(1, 0, 0.6), 1, 0.4); for (const v of [-0.55, 0.55]) { const q = p(0, v, 0.36); b.drum('trim', q[0], [F, F + 0.72], q[2], 0.1, { soft: true }); b.beam('wood', p(1, v * 0.7, 0.7), p(1.8, v * 0.7, 0.85), 0.07, 0.07, { soft: true }); }
+    for (const [u, k] of [[-0.66, 0], [0, 1], [0.66, 2]] as const) b.beam((i % 2 ? ['red', 'ochre', 'plant'] : ['rose', 'plant', 'blush'])[k] as Shade, p(u - 0.3, 0, 0.97 + (k % 2) * 0.08), p(u + 0.3, 0, 0.97 + (k % 2) * 0.08), 0.86, 0.34, { soft: true });
+  }));
+  BOOTHS.forEach(([x, z, s, c], i) => stall(b, x, F, z, s, c, 40 + i));
+  // four stone dragons round the ring where the ways meet, low enough to look over
+  for (const [u, v] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const x = HEART[0] + u * 4.6, z = HEART[2] + v * 4.6; b.mark({ kind: 'stone-dragon', at: [x, F, z], yaw: Math.atan2(u, v), size: [0.9, 1.3, 0.9], id: `dragon ${u} ${v}` }, () => { b.box('trim', [x - 0.45, x + 0.45], [F, F + 0.5], [z - 0.45, z + 0.45]); b.box('gold', [x - 0.28, x + 0.28], [F + 0.5, F + 1.3], [z - 0.28, z + 0.28]); }); }
+  // the lion's ground: a red ring, and flags on four poles round it
+  const { x, z, r } = LION, pole: P3[] = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([u, v]) => [x + u * (r + 1.2), F + 5, z + v * (r + 1.2)]);
+  b.mark({ kind: 'lion-ground', at: [x, F, z], yaw: -Math.PI / 2, size: [2 * r + 2.4, 5, 2 * r + 2.4], id: 'lion-ground' }, () => {
+    b.drum('red', x, [F, F + 0.044], z, r + 0.5, { soft: true }); b.drum('floor', x, [F, F + 0.054], z, r, { soft: true });
+    pole.forEach((p, i) => { const q = pole[(i + 1) % 4]; b.box('red', [p[0] - 0.08, p[0] + 0.08], [F, F + 5.2], [p[2] - 0.08, p[2] + 0.08]); b.washing([p[0], F + 4.9, p[2]], [q[0], F + 4.9, q[2]], 9, 520 + i); });
+  });
+}
 function stalls(b: Build): void {
   COOKS.forEach(([x, z, c], i) => { stall(b, x, F, z, -1, c, i); b.drum('metal', x + 0.5, [F + 0.95, F + 1.2], z, 0.36); b.drum('ember', x + 0.5, [F + 1.2, F + 1.24], z, 0.3, { soft: true }); b.clutter(X(z + 3, -1), [x - 1.4, x + 1.4], F, 0.8, 470 + i, 1.2); });
   for (const [x, z] of TABLES) b.table(x, F, z);
   // Auntie Seven's teahouse stall, in the corner by the sunny wall
-  b.mark({ kind: 'tea-stall', at: [94, F, -38.4], yaw: -Math.PI / 2, size: [5, 3.6, 10], id: 'auntie-seven' }, () => { b.box('wood', [92.3, 93], [F, F + 1], [-43, -34]); b.box('wood', [96.6, 97], [F, F + 3], [-43, -34]); b.box('wood', [93, 97], [F, F + 3], [-43.3, -43]); for (const z of [-43, -38.5, -34]) b.box('red', [92, 92.2], [F, F + 3.2], [z - 0.1, z + 0.1]); b.beam('red', [97.2, F + 4, -38.5], [90.6, F + 3.1, -38.5], 10, 0.1); b.sign(Z(90.6, -1), [-41, -36], [F + 3.2, F + 4.3], [0, 0.2]); for (let z = -42; z < -34; z += 1.6) b.drum('metal', 92.7, [F + 1, F + 1.35], z, 0.16, { soft: true }); for (const z of [-41, -38.4, -35.8]) b.drum('glow', 91, [F + 2, F + 2.8], z, 0.3, { soft: true }); });
-  b.marks.push({ kind: 'steam', at: [94.4, F + 1.2, -40], yaw: 0, id: 'seven-steam' });
-  // the broken clock, by the South Road, Ma's note on it: from here the eye goes past the temple to Train Street
-  b.mark({ kind: 'clock', at: [44.4, F, 47], yaw: Math.PI, size: [3, 16, 3], id: 'broken-clock' }, () => { b.box('slab', [42.4, 46.4], [F, F + 0.5], [45.4, 49]); b.box('ochre', [43.2, 45.6], [F + 0.4, F + 11], [45.9, 48.3]); b.box('slab', [42.7, 46.1], [F + 11, F + 14.6], [45.4, 48.8]); b.box('red', [42.4, 46.4], [F + 14.6, F + 15.2], [45.1, 49.1]); b.box('sign', [43.2, 45.6], [F + 11.6, F + 14], [45.3, 45.42], { soft: true }); b.box('dark', [44.35, 44.45], [F + 12.8, F + 13.8], [45.24, 45.3], { soft: true }); b.beam('dark', [44.4, F + 12.8, 45.27], [45, F + 12.2, 45.27], 0.06, 0.1, { soft: true }); b.box('wood', [43.9, 44.9], [F + 1, F + 2.2], [45.8, 45.9], { soft: true }); });
+  b.mark({ kind: 'tea-stall', at: [94, F, -34.4], yaw: -Math.PI / 2, size: [5, 3.6, 10], id: 'auntie-seven' }, () => { b.box('wood', [92.3, 93], [F, F + 1], [-39, -30]); b.box('wood', [96.6, 97], [F, F + 3], [-39, -30]); b.box('wood', [93, 97], [F, F + 3], [-39.3, -39]); for (const z of [-39, -34.5, -30]) b.box('red', [92, 92.2], [F, F + 3.2], [z - 0.1, z + 0.1]); b.beam('red', [97.2, F + 4, -34.5], [90.6, F + 3.1, -34.5], 10, 0.1); b.sign(Z(90.6, -1), [-37, -32], [F + 3.2, F + 4.3], [0, 0.2]); for (let z = -38; z < -30; z += 1.6) b.drum('metal', 92.7, [F + 1, F + 1.35], z, 0.16, { soft: true }); for (const z of [-37, -34.4, -31.8]) b.drum('glow', 91, [F + 2, F + 2.8], z, 0.3, { soft: true }); });
+  b.marks.push({ kind: 'steam', at: [94.4, F + 1.2, -36], yaw: 0, id: 'seven-steam' });
+  // the broken clock at the mouth of Train Street: from the tea stall the eye goes to its face, and past it up the street to the tower
+  const [cx, cz] = CLOCK;
+  b.mark({ kind: 'clock', at: [cx, F, cz], yaw: Math.PI / 2, size: [3.4, 16, 3.4], id: 'broken-clock' }, () => {
+    b.box('slab', [cx - 2, cx + 2], [F, F + 0.5], [cz - 2, cz + 2]); b.box('ochre', [cx - 1.2, cx + 1.2], [F + 0.4, F + 11], [cz - 1.2, cz + 1.2]); b.box('slab', [cx - 1.7, cx + 1.7], [F + 11, F + 14.6], [cz - 1.7, cz + 1.7]); b.box('red', [cx - 2, cx + 2], [F + 14.6, F + 15.2], [cz - 2, cz + 2]);
+    // a face to the stall and the road (east) and one to the floor (south), stopped at five past seven
+    b.box('sign', [cx + 1.7, cx + 1.8], [F + 11.6, F + 14], [cz - 1.2, cz + 1.2], { soft: true }); b.box('dark', [cx + 1.8, cx + 1.86], [F + 12.8, F + 13.8], [cz - 0.05, cz + 0.05], { soft: true }); b.beam('dark', [cx + 1.83, F + 12.8, cz], [cx + 1.83, F + 12.2, cz + 0.5], 0.1, 0.06, { soft: true });
+    b.box('sign', [cx - 1.2, cx + 1.2], [F + 11.6, F + 14], [cz + 1.7, cz + 1.8], { soft: true }); b.box('dark', [cx - 0.05, cx + 0.05], [F + 12.8, F + 13.8], [cz + 1.8, cz + 1.86], { soft: true }); b.beam('dark', [cx, F + 12.8, cz + 1.83], [cx - 0.5, F + 12.2, cz + 1.83], 0.06, 0.1, { soft: true });
+    b.box('wood', [cx + 1.2, cx + 1.3], [F + 1, F + 2.2], [cz - 0.5, cz + 0.5], { soft: true });
+  });
   b.box('wood', [9.9, 10.5], [F, F + 0.46], [30.6, 33.2]);
   b.drum('red', 86.8, [F, F + 0.9], 30, 0.5); // the lion's drum
   for (const [x, z] of [[102.6, 47.6], [103.4, 46.4], [96.6, 48.4]]) b.crate(x, F, z, 1, 0.9, 1);

@@ -47,6 +47,11 @@ export class View {
   set light(v: number) { this.sun.intensity = v * SUN; }
   /** Set to draw the frame through another pipeline (src/look): `draw` still poses everything first. */
   onRender: (() => void) | null = null;
+  private readonly scenePass: ReturnType<typeof pass>;
+  /** When the next frame has been drawn. */
+  drawn(): Promise<void> { return new Promise((go) => { this.waiting.push(go); }); }
+  private waiting: (() => void)[] = [];
+  private show(): void { if (this.onRender) this.onRender(); else this.pipeline.render(); for (const go of this.waiting.splice(0)) go(); }
   /** Called each frame after the hero is placed: for a body that animates itself. */
   onPose: ((hero: Mover, feet: Vec, shown: boolean, k: number) => void) | null = null;
   private hero = new THREE.Group();
@@ -60,6 +65,7 @@ export class View {
   private marked = new THREE.MeshStandardNodeMaterial({ color: JADE, emissive: JADE, emissiveIntensity: 0.9 });
 
   constructor(private renderer: THREE.WebGPURenderer, tier: Tier, geo: PlaceGeo, private rides: Rides, private bare = false) {
+    this.camera.layers.enable(1); // (what the dressed city's mirror leaves out: look/kit.ts, LAYER_SMALL)
     const s = this.scene, haze = new THREE.Color(0x8fa0ae);
     s.background = haze;
     s.fog = new THREE.Fog(haze, 60, 320);
@@ -133,7 +139,8 @@ export class View {
     // the one render path: the scene in linear light with MSAA, then tone map and sRGB, once
     this.pipeline = new THREE.RenderPipeline(renderer);
     this.pipeline.outputColorTransform = false;
-    this.pipeline.outputNode = renderOutput(pass(s, this.camera, { samples: 4 }).getTextureNode('output'), THREE.ACESFilmicToneMapping, THREE.SRGBColorSpace);
+    this.scenePass = pass(s, this.camera, { samples: 4 });
+    this.pipeline.outputNode = renderOutput(this.scenePass.getTextureNode('output'), THREE.ACESFilmicToneMapping, THREE.SRGBColorSpace);
   }
 
   /**
@@ -198,7 +205,7 @@ export class View {
     c.rotation.set(cam.look.pitch, cam.look.yaw, cam.roll, 'YXZ');
     c.fov = cam.fov;
     c.updateProjectionMatrix();
-    if (this.onRender) this.onRender(); else this.pipeline.render();
+    this.show();
   }
 }
 

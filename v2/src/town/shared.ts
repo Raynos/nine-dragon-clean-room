@@ -1,0 +1,81 @@
+// One set of shaders for the whole street, however many people it has. create() gives everybody their own materials, and each
+// of those is a shader built from nothing, though all that differs is how old somebody is, how wet their skin gets, their
+// painted face and which sheet holds their cloth. Here the first body's materials are worn by all, and those few things are
+// read from whoever is being drawn. A head's face shapes would be part of its shader too, so they are put into its points
+// here instead (Shapes). Nothing of the look changes, and the hero kit knows nothing of it.
+import * as THREE from 'three/webgpu';
+import type { Hero } from '../hero/hero';
+
+/** what the shared shaders read from a mesh */
+interface Mine { age: number; skinWet: number; sheet: THREE.Texture | null; face: THREE.Texture | null }
+/** a node whose value can be asked for anew for every mesh drawn */
+interface Asked { value: unknown; isNode?: boolean; onObjectUpdate(f: (frame: { object: THREE.Object3D }) => unknown): unknown; traverse(f: (n: Asked) => void): void }
+const of = (o: THREE.Object3D): Mine => o.userData.mine as Mine;
+
+export class Shared {
+  private readonly worn = new Map<string, THREE.Material>();
+  get size(): number { return this.worn.size; }
+
+  /** `face`: the texture create() was given */
+  dress(h: Hero, face: THREE.Texture): void {
+    const gpu = h.clothGPU, sheet = gpu?.tex ?? null;
+    for (const o of h.meshes as THREE.Mesh[]) {
+      // (how long a sheet is, is written into its shader)
+      const key = o.name === 'skin' || o.name === 'gear' ? 'body' : o.name === 'head' ? 'head' : o.name === 'eyeShade' ? 'shade' : o.name === 'cloth' && gpu ? `cloth ${gpu.cols} ${gpu.rows}` : null;
+      if (!key) continue;
+      // (create() makes them in this order: the body's, the head's, the cloth's)
+      const u = h.uniforms[key === 'body' || key === 'shade' ? 0 : key === 'head' ? 1 : h.uniforms.length - 1];
+      o.userData.mine = { age: u.age.value, skinWet: u.skinWet.value, sheet, face } satisfies Mine;
+      const had = this.worn.get(key);
+      if (had) { o.material = had; continue; }
+      const m = o.material as THREE.Material;
+      this.worn.set(key, m);
+      if (key === 'shade') continue;
+      const own = u as unknown as Record<'age' | 'skinWet', Asked>;
+      own.age.onObjectUpdate(({ object }) => of(object).age);
+      own.skinWet.onObjectUpdate(({ object }) => of(object).skinWet);
+      for (const part of Object.values(m) as (Asked | null | undefined)[]) if (part?.isNode) part.traverse((n) => {
+        if (sheet && n.value === sheet) n.onObjectUpdate(({ object }) => of(object).sheet);
+        if (n.value === face) n.onObjectUpdate(({ object }) => of(object).face);
+      });
+    }
+  }
+}
+
+/** The shapes of a face, put into the head's points whenever the face has changed. Most move few points, so this is little work. */
+export class Shapes {
+  private readonly at: THREE.BufferAttribute;
+  private readonly rest: Float32Array;
+  private readonly moves: { i: Uint16Array; d: Float32Array }[];
+  private readonly was: Float32Array;
+  constructor(private readonly head: THREE.SkinnedMesh) {
+    const g = head.geometry, all = (g.morphAttributes.position ?? []) as THREE.BufferAttribute[];
+    this.at = g.attributes.position as THREE.BufferAttribute;
+    this.at.setUsage(THREE.DynamicDrawUsage);
+    this.rest = (this.at.array as Float32Array).slice();
+    this.moves = all.map((m) => {
+      const a = m.array as Float32Array, i: number[] = [], d: number[] = [];
+      for (let k = 0; k < a.length; k += 3) if (Math.abs(a[k]) + Math.abs(a[k + 1]) + Math.abs(a[k + 2]) > 1e-6) { i.push(k); d.push(a[k], a[k + 1], a[k + 2]); }
+      return { i: new Uint16Array(i), d: new Float32Array(d) };
+    });
+    this.was = new Float32Array(all.length);
+    // (who animates the face still writes here: hero.ts)
+    const weights = head.morphTargetInfluences;
+    g.morphAttributes = {};
+    head.morphTargetInfluences = weights ?? this.moves.map(() => 0);
+  }
+  /** true if the face has moved */
+  apply(): boolean {
+    const w = this.head.morphTargetInfluences!, { was } = this, p = this.at.array as Float32Array;
+    let most = 0;
+    for (let k = 0; k < was.length; k++) most = Math.max(most, Math.abs(w[k] - was[k]));
+    if (most < 0.006) return false;
+    p.set(this.rest);
+    this.moves.forEach(({ i, d }, k) => {
+      const v = (was[k] = w[k]);
+      if (Math.abs(v) > 1e-3) for (let n = 0; n < i.length; n++) { p[i[n]] += d[n * 3] * v; p[i[n] + 1] += d[n * 3 + 1] * v; p[i[n] + 2] += d[n * 3 + 2] * v; }
+    });
+    this.at.needsUpdate = true;
+    return true;
+  }
+}

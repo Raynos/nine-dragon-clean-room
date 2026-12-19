@@ -11,13 +11,13 @@ import { M } from '../metrics';
 import type { Said } from '../scene/player';
 import { Crowd, type Ball, type Feel } from './crowd';
 import { STALL } from './ground';
-import { LIFE, type Activity } from './life';
+import type { Sound } from './life';
 import { ARRIVING, STATIONS } from './lines';
 import type { TownPlan } from './plan';
 import { StreetTalk } from './talk';
-import { TownView, type Figure } from './view';
+import { TownView, type Crown, type Figure } from './view';
 
-export interface TownParts { scene: THREE.Scene; phys: Physics; tier: { name: 'phone' | 'desktop' }; sound: PageSound; rides?: Rides; /** is the city there, at this point? */ ready(p: Vec): boolean }
+export interface TownParts { scene: THREE.Scene; /** who is out of its sight is not drawn */ camera?: THREE.Camera; phys: Physics; tier: { name: 'phone' | 'desktop' }; sound: PageSound; rides?: Rides; /** who lives where */ plans(): Promise<TownPlan[]>; /** is the city there, at this point? */ ready(p: Vec): boolean }
 export interface TownNow {
   hero: Vec; vel: Vec;
   /** on their feet, or on a ride */
@@ -40,41 +40,50 @@ export class Town {
   readonly crowd = new Crowd();
   readonly view: TownView;
   readonly talk: StreetTalk;
-  /** what the planner took (ms), and what the last tick did */
-  planned = 0; tickMs = 0;
-  private started = false;
-  private readonly hearts: { at: Vec; sound: Activity['sound']; next: number }[] = [];
+  /** ms from the start of load() until each was there, and what the last tick took */
+  readonly steps = { bodies: 0, plans: 0, shaders: 0 };
+  tickMs = 0;
+  /** has load() done all it does? */
+  there = false;
+  private readonly hearts: { at: Vec; sound: Sound; next: number; beat: number }[] = [];
   private readonly rng = new Rng('town');
   private clock = 0;
   private stared = -10;
   private fought = 0;
+  private readonly ring: Vec = { x: 0, y: 0, z: 0 };
   private hero: Vec = { x: 0, y: 0, z: 0 };
   private came = '';
 
   constructor(private readonly w: TownParts) {
-    this.view = new TownView(w.scene, w.tier.name);
+    this.view = new TownView(w.scene, w.tier.name, w.camera);
     this.talk = new StreetTalk(w.sound.street);
   }
-  private start(): void {
-    this.started = true;
-    const worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' }), from = performance.now();
-    worker.onmessage = ({ data }: MessageEvent<TownPlan | null>) => { if (data) this.add(data); else { this.planned = performance.now() - from; worker.terminate(); } };
-    // a street with nobody in it is still a street
-    worker.onerror = (e) => { console.warn(`the town has no people: ${e.message}`); worker.terminate(); };
+  private start(): Promise<void> { return (this.planning ??= this.w.plans().then((all) => all.forEach((p) => this.add(p)))); }
+  private planning: Promise<void> | null = null;
+  /**
+   * Behind the loading screen: everybody is planned, every look there, every shader of the street's built (`drawn`:
+   * View.drawn), so that nobody who comes round a corner costs a frame. `yours`: people who are not the street's.
+   */
+  async load(drawn: () => Promise<void>, yours: readonly Figure[] = []): Promise<void> {
+    const from = performance.now(), took = (): number => Math.round(performance.now() - from);
+    await this.view.make(yours); this.steps.bodies = took();
+    await this.start(); this.steps.plans = took();
+    await this.view.rehearse(drawn); this.steps.shaders = took();
+    this.view.ready(); this.there = true;
   }
   add(p: TownPlan): void {
     this.crowd.add(p);
-    this.view.stalls(p.stalls);
+    this.view.furnish([...p.stalls.map((s) => ({ kind: 'stall' as const, ...s })), ...p.things]);
     // one block from the back to the counter's front: nowhere behind it to be stuck
     this.w.phys.addStatic(p.stalls.map((s) => ({ x: s.x + (Math.sin(s.face) * STALL.deep) / 2, y: s.y + STALL.high / 2, z: s.z + (Math.cos(s.face) * STALL.deep) / 2, hx: STALL.long / 2, hy: STALL.high / 2, hz: STALL.deep / 2, rot: { x: 0, y: Math.sin(s.face / 2), z: 0, w: Math.cos(s.face / 2) } })));
-    const life = LIFE[p.district];
-    if (p.heart && life) this.hearts.push({ at: p.heart, sound: life.activity.sound, next: 4 });
+    if (p.lion) this.view.dance(p.lion, p.lion.wide);
+    for (const s of p.sounds) this.hearts.push({ ...s, next: 4, beat: 0 });
   }
 
   /** once a tick of the game, after the hero's own */
   tick(n: TownNow): void {
     const from = performance.now(), { w, crowd, talk } = this, danger = n.danger ?? [], rain = w.sound.wet;
-    if (!this.started) this.start();
+    void this.start();
     this.clock += M.tick;
     this.hero = n.hero;
     crowd.tick(M.tick, { hero: n.hero, vel: n.vel, rain, danger, keep: n.keep ?? [], ready: w.ready, feel: this.feel });
@@ -87,13 +96,15 @@ export class Town {
     // ---- a fight begins near by, and is over
     const near = danger.some((b) => Math.hypot(b.x - n.hero.x, b.y - n.hero.y, b.z - n.hero.z) < 30);
     if (near && this.fought <= 0) talk.tell('fight');
-    if (near) this.fought = 4; else if (this.fought > 0 && (this.fought -= M.tick) <= 0) talk.tell('after-fight');
+    if (near) { this.fought = 4; const b = danger.reduce((p, q) => (Math.hypot(q.x - n.hero.x, q.z - n.hero.z) < Math.hypot(p.x - n.hero.x, p.z - n.hero.z) ? q : p)); Object.assign(this.ring, { x: b.x, y: b.y, z: b.z }); }
+    else if (this.fought > 0 && (this.fought -= M.tick) <= 0) { talk.tell('after-fight'); crowd.aftermath({ ...this.ring }); }
 
     this.trains(n);
     talk.tick(M.tick, crowd.awake, { hero: n.hero, rain, done: n.done ?? (() => false), hush: !!n.hush });
     for (const h of this.hearts) if (this.clock > h.next) {
-      h.next = this.clock + h.sound.every * this.rng.range(0.6, 1.4);
-      if (Math.hypot(h.at.x - n.hero.x, h.at.y - n.hero.y, h.at.z - n.hero.z) < h.sound.reach) w.sound.audio.play(h.sound.id, { pos: { ...h.at, y: h.at.y + 2 }, volume: h.sound.volume, pitch: h.sound.pitch, spread: 0.2 });
+      const { beat, every } = h.sound;
+      if (beat) { h.beat = (h.beat + 1) % beat.length; h.next += h.beat ? beat[h.beat] - beat[h.beat - 1] : every - beat[beat.length - 1]; if (h.next < this.clock) h.next = this.clock; } else h.next = this.clock + every * this.rng.range(0.6, 1.4);
+      if (Math.hypot(h.at.x - n.hero.x, h.at.y - n.hero.y, h.at.z - n.hero.z) < h.sound.reach) w.sound.audio.play(h.sound.id, { pos: { ...h.at, y: h.at.y + 1.5 }, volume: h.sound.volume * (beat && h.beat ? 0.7 : 1), pitch: h.sound.pitch, spread: beat ? 0.05 : 0.2 });
     }
     this.tickMs = performance.now() - from;
   }
@@ -103,8 +114,10 @@ export class Town {
   /** once a frame. `yours`: people who are not the street's; they get a body before anybody */
   draw(dt: number, eye: Vec, yours: readonly Figure[] = []): void {
     const { talk, w } = this, face: FacePose = {}, loud = talk.speaker ? w.sound.street.mouth(face, w.sound.audio.latency) : 0;
-    this.view.draw(dt, eye, this.crowd.awake, yours, { speaker: talk.speaker, party: talk.party, face: talk.speaker ? face : null, loud });
+    this.view.draw(dt, eye, this.crowd.awake, yours, { speaker: talk.speaker, party: talk.party, face: talk.speaker ? face : null, loud }, this.hero);
   }
+  /** where the top of somebody's head is: a name hangs over it */
+  crown(key: string): Crown { return this.view.crown(key); }
   said(): Said[] { return this.talk.said(this.hero); }
 
   /** the stop nearest the hero says what comes, and what has come */

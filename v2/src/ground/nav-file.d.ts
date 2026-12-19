@@ -1,2 +1,3 @@
-/** the Sunny City's way-finder (tools/ground.ts) */
-declare module 'virtual:sunny-nav' { const url: string; export default url; }
+/** the Sunny City's way-finder and its daylight, as files (tools/ground.ts) */
+declare module 'virtual:sunny.nav' { const url: string; export default url; }
+declare module 'virtual:sunny.day' { const url: string; export default url; }

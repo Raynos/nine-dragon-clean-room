@@ -24,11 +24,11 @@ import { daylight, SUN } from './light';
 import { Massing, massing as plainBlocks } from './massing';
 import type { Shot } from './taiping-ward/cameras';
 
-interface Entry { name: string; build: () => Build; spawn: { x: number; y: number; z: number }; shots: Record<string, Shot>; /** where its sunlight's shadows are drawn, how far each way; where its light is gathered */ sun?: { mid: [number, number, number]; half: number }; within?: readonly Span[]; /** start looking north, not west */ north?: boolean }
+interface Entry { name: string; build: () => Build; spawn: { x: number; y: number; z: number }; shots: Record<string, Shot>; /** where its sunlight's shadows are drawn, how far each way; where its light is gathered */ sun?: { mid: [number, number, number]; half: number }; within?: readonly Span[]; /** start looking north, not west */ north?: boolean; /** Districts next door that are drawn with it */ beside?: string[] }
 const PLACES: Record<string, () => Promise<Entry>> = {
   'taiping-ward': async () => { const [l, c] = await Promise.all([import('./taiping-ward/layout'), import('./taiping-ward/cameras')]); return { name: 'Taiping Ward', build: l.buildTaiping, spawn: l.SPAWN, shots: c.SHOTS }; },
-  'dragon-gate-square': async () => { const [l, p, c] = await Promise.all([import('./dragon-gate-square/layout'), import('./dragon-gate-square/plan'), import('./dragon-gate-square/cameras')]), [x, y, z] = l.place.spawn.at; return { name: l.place.name, build: () => l.buildSquare(new URLSearchParams(location.search).get('people') !== '0'), spawn: { x, y: y + 0.1, z }, shots: c.SHOTS, sun: { mid: [112, 264, 0], half: 150 }, within: p.LIGHT }; },
-  'through-tower-station': async () => { const [l, c] = await Promise.all([import('./through-tower-station/layout'), import('./through-tower-station/cameras')]); return { name: l.place.name, build: () => l.buildStation({ train: true }), spawn: l.SPAWN, shots: c.SHOTS, sun: { mid: [16, 275, -142], half: 112 }, north: true }; },
+  'dragon-gate-square': async () => { const [l, p, c, t] = await Promise.all([import('./dragon-gate-square/layout'), import('./dragon-gate-square/plan'), import('./dragon-gate-square/cameras'), import('./through-tower-station/layout')]), [x, y, z] = l.place.spawn.at; return { name: l.place.name, beside: ['through-tower-station'], build: () => { const people = new URLSearchParams(location.search).get('people') !== '0', b = l.buildSquare(people); for (const q of t.buildStation({ train: true, people }).parts) b.parts.push(q); return b; }, spawn: { x, y: y + 0.1, z }, shots: c.SHOTS, sun: { mid: [112, 264, 0], half: 150 }, within: p.LIGHT }; },
+  'through-tower-station': async () => { const [l, c] = await Promise.all([import('./through-tower-station/layout'), import('./through-tower-station/cameras')]); return { name: l.place.name, build: () => l.buildStation({ train: true, people: new URLSearchParams(location.search).get('people') !== '0' }), spawn: l.SPAWN, shots: c.SHOTS, sun: { mid: [16, 275, -142], half: 112 }, north: true }; },
 };
 
 /** in a blackout: the few windows with a candle in them */
@@ -48,7 +48,7 @@ export async function bootPlace(tier: Tier, q: URLSearchParams): Promise<void> {
   const grey = new Grey(dark ? built.parts.map((p) => (LIT.has(p.shade) && p.shade !== 'glow' && !candle(p) ? { ...p, shade: 'dark' as const } : p)) : built.parts, light);
   view.scene.add(grey.group);
   // the rest of the city past this District's edge, as plain blocks (places/massing.ts); &alone=1 leaves them out
-  const massing = q.get('alone') === '1' ? null : new Massing({ built: [id] });
+  const massing = q.get('alone') === '1' ? null : new Massing({ built: [id, ...(place0.beside ?? [])] });
   if (massing) view.scene.add(massing.group);
   // the sky: pale at the edges, blue overhead; a little of it in the distance
   const high = new THREE.Color(0x5f9fd8), low = new THREE.Color(0xcfe0ea);
