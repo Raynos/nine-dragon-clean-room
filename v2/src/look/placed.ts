@@ -11,6 +11,7 @@ import { createLook, xform, type KitChunk, type Look } from './index';
 import { Geo, S } from './geo';
 import { KitBatch } from './kit';
 import { OPEN, applyLight, skyLit } from './day';
+import { rimLine, rimPath, rimTrains } from './rim';
 import { farCity, type FarMark, type FarWall } from './far';
 import { dressInto, shadeHex, WEIGHT, type HomeCell, type PlaceInput, type PlaceMark, type PlacePart } from './place';
 import { bountyWall, lanternString, paifang, temple } from './sets';
@@ -178,7 +179,12 @@ export class PlaceLook {
   /** the kit's modules by where they stand: a place's own (its box is the place's) and its homes a square of ground at a time */
   /** things that turn about their own upright axis, a turn in about 40 s */
   private turning: THREE.Group[] = [];
-  private lots: { chunk: KitChunk; flat: KitChunk | null; near: boolean; box: THREE.Box3; seen: number }[] = [];
+  /** puts the Rim Line's trains where they are at a time in seconds */
+  private trains: ((t: number) => void) | null = null;
+  private lots: { chunk: KitChunk; flat: KitChunk | null; near: boolean; box: THREE.Box3; seen: number; /** a place's fixed parts: out of the picture when its box is */ statics?: THREE.Object3D; mirror?: boolean }[] = [];
+  private phone = false;
+  /** how far off a square of homes becomes its flat stand-ins (m) */
+  private flatFrom = 90;
   private batch: KitBatch | null = null;
   private shown = '';
   /** the hero's body once it is known: the one walker in the sun's near shadow */
@@ -219,14 +225,18 @@ export class PlaceLook {
     p.done?.(0.15);
 
     // ---- every District, whole: its fixed parts a few meshes each, its kit modules one batch for all of them ----
-    const chunks: KitChunk[] = [], flats: KitChunk[] = [];
+    const chunks: KitChunk[] = [], flats: KitChunk[] = [], mirrored: KitChunk[] = [];
+    me.flatFrom = phone ? 90 : 170; me.phone = phone;
     for (const b of p.builds) {
-      const d = dressInto(look, b, { flat: phone, setPiece: (chunk, mark, parts, hide) => setPiece(look, chunk, mark, parts, hide) });
+      const d = dressInto(look, b, { flat: true, setPiece: (chunk, mark, parts, hide) => setPiece(look, chunk, mark, parts, hide) });
       const box = new THREE.Box3();
       for (const f of b.parts) if (!f.ghost) { const r = f.rot ? Math.hypot(f.hx, f.hy, f.hz) : 0; box.expandByPoint(new THREE.Vector3(f.x - (r || f.hx), f.y - (r || f.hy), f.z - (r || f.hz))); box.expandByPoint(new THREE.Vector3(f.x + (r || f.hx), f.y + (r || f.hy), f.z + (r || f.hz))); }
-      me.lots.push({ chunk: d.chunk, flat: null, near: true, box, seen: 0 });
-      for (const c of d.cells as HomeCell[]) { me.lots.push({ chunk: c.chunk, flat: c.flat, near: true, box: c.box, seen: 0 }); if (c.flat) flats.push(c.flat); me.count.triangles += c.chunk.triangles; }
-      me.group.add(d.chunk.buildStatics());
+      const statics = d.chunk.buildStatics();
+      // (what lies wholly under the wet paving is never in its mirror)
+      if (box.max.y < groundY + 1) statics.traverse((o) => { o.userData.low = true; });
+      me.lots.push({ chunk: d.chunk, flat: null, near: true, box, seen: 0, statics, mirror: true });
+      for (const c of d.cells as HomeCell[]) { me.lots.push({ chunk: c.chunk, flat: c.flat, near: true, box: c.box, seen: 0 }); if (c.flat) { flats.push(c.flat); if (c.box.max.y > groundY + 1) mirrored.push(c.flat); } me.count.triangles += c.chunk.triangles; }
+      me.group.add(statics);
       me.count.parts += d.count.parts; me.count.bays += d.count.bays; me.count.marks += d.count.marks; me.count.triangles += d.chunk.triangles;
     }
     for (const l of me.lots) chunks.push(l.chunk);
@@ -255,9 +265,9 @@ export class PlaceLook {
     me.batch = batch;
     me.group.add(batch.group);
     // the phone's mirror is rough and small: it draws every home as its flat stand-in, and none of the homes themselves
-    if (flats.length) {
+    if (phone && mirrored.length) {
       const fb = new KitBatch(look.kit);
-      fb.set(flats);
+      fb.set(mirrored);
       fb.group.name = 'flat';
       fb.group.traverse((o) => { o.layers.set(MIRROR); (o as THREE.Mesh).castShadow = false; });
       me.group.add(fb.group);
@@ -265,8 +275,10 @@ export class PlaceLook {
     me.group.name = 'place';
     lap('batch');
     // ---- the city past them ----
-    const shell = makeShellMaterial(look.ctx).material, far = p.far ? farCity(p.far.walls, p.far.marks, shell) : null;
-    if (far) { me.group.add(far); me.count.far = far.geometry.index!.count / 3; }
+    // (with the Rim Line round it: the viaduct in the far mesh, its trains one instanced mesh that frame() moves)
+    const path = rimPath(), rim = p.far ? rimLine(path, (x, z) => !(x > 225 && Math.abs(z) < 40)) : null;
+    const shell = makeShellMaterial(look.ctx).material, far = p.far && rim ? farCity([...p.far.walls, ...rim.walls], [...p.far.marks, ...rim.marks], shell) : null;
+    if (far) { me.group.add(far); me.count.far = far.geometry.index!.count / 3; const t = rimTrains(look.kit, path); me.group.add(t.mesh); me.trains = t.move; }
     lap('far');
     scene.add(me.group);
     // wet paving on every big level floor at that height: one mirror, one draw
@@ -295,7 +307,7 @@ export class PlaceLook {
       if (!m.isMesh) return;
       // (the phone's mirror is rough and small: walls, floors and far blocks are in it, panes, boards and oddments are not)
       const inst = m as THREE.InstancedMesh;
-      if (m.layers.mask === 1 && (!phone || !inst.isInstancedMesh)) m.layers.enable(MIRROR);
+      if (m.layers.mask === 1 && (!phone || !inst.isInstancedMesh) && !m.userData.low) m.layers.enable(MIRROR);
       if (m.castShadow) { me.blocks.push(m); if (phone) m.castShadow = false; else m.layers.enable(SHADOW); }
       else if (m.userData.veil) me.veils.push(m);
     });
@@ -412,7 +424,13 @@ export class PlaceLook {
       const d = l.box.distanceToPoint(this.heroAt);
       if (f.intersectsBox(l.box) || f.intersectsBox(under) || d < 60) l.seen = now;
       // on the phone a square of homes far from the hero is its flat stand-ins
-      if (l.flat) l.near = d < (l.near ? 105 : 90);
+      if (l.flat) l.near = d < this.flatFrom + (l.near ? 15 : 0);
+      if (l.statics) {
+        l.statics.visible = now - l.seen < 1000;
+        // the phone's mirror is rough and small: of a place's fixed parts it shows those of the place one is in or beside
+        const mirror = !this.phone || d < (l.mirror ? 100 : 85);
+        if (mirror !== l.mirror) { l.mirror = mirror; l.statics.traverse((o) => { if (o.layers.mask & 1 && !o.userData.low) { if (mirror) o.layers.enable(MIRROR); else o.layers.disable(MIRROR); } }); }
+      }
       if (now - l.seen < 1000) key += i + (l.near ? ',' : 'f,');
     }
     if (key === this.shown) return;
@@ -431,6 +449,7 @@ export class PlaceLook {
     if (body && body !== this.hero) { this.hero = body; body.traverse((o) => o.layers.enable(SHADOW)); skyLit(body, this.look.day); }
     this.light(0.04);
     this.look.day.far(this.page.renderer, this.heroAt, this.blocks, this.veils);
+    this.trains?.((now - this.t0) / 1000);
     for (const g of this.turning) { g.rotation.y = ((now - this.t0) / 1000) * 0.16; g.updateMatrixWorld(true); }
     this.see(now);
     info.autoReset = false;
