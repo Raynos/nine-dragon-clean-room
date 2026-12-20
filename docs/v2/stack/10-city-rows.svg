@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 3625" width="1080" height="3625" font-family="Helvetica Neue, Helvetica, Arial, PingFang TC, sans-serif">
+<title>10-city-rows</title>
+<rect x="0.0" y="0.0" width="1080.0" height="3625.0" rx="0" fill="#f6f1e6" fill-opacity="1" stroke="none" stroke-width="2"/>
+<text x="40.0" y="62.0" font-size="44" fill="#1d1a17" text-anchor="start" font-weight="700" stroke="#f6f1e6" stroke-width="8.8" stroke-linejoin="round" paint-order="stroke">The city in three rows</text>
+<text x="40.0" y="102.0" font-size="28" fill="#8b8172" text-anchor="start" font-weight="400" stroke="#f6f1e6" stroke-width="5.6" stroke-linejoin="round" paint-order="stroke">West at left · elevation above the Undercity in metres</text>
+<text x="40.0" y="170.0" font-size="34" fill="#1d1a17" text-anchor="start" font-weight="700" stroke="#f6f1e6" stroke-width="6.8" stroke-linejoin="round" paint-order="stroke">North · district centres before z 0</text>
+<polyline points="70.0,1215.0 1060.0,1215.0" fill="none" stroke="#d9d1c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<text x="62.0" y="1224.0" font-size="24" fill="#8b8172" text-anchor="end" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">0</text>
+<polyline points="70.0,1112.5 1060.0,1112.5" fill="none" stroke="#d9d1c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<text x="62.0" y="1121.5" font-size="24" fill="#8b8172" text-anchor="end" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">50</text>
+<polyline points="70.0,1010.0 1060.0,1010.0" fill="none" stroke="#d9d1c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<text x="62.0" y="1019.0" font-size="24" fill="#8b8172" text-anchor="end" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">100</text>
+<polyline points="70.0,907.5 1060.0,907.5" fill="none" stroke="#d9d1c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<text x="62.0" y="916.5" font-size="24" fill="#8b8172" text-anchor="end" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">150</text>
+<polyline points="70.0,805.0 1060.0,805.0" fill="none" stroke="#d9d1c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<text x="62.0" y="814.0" font-size="24" fill="#8b8172" text-anchor="end" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">200</text>
+<polyline points="70.0,702.5 1060.0,702.5" fill="none" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<text x="62.0" y="711.5" font-size="24" fill="#8b8172" text-anchor="end" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">250</text>
+<polyline points="70.0,600.0 1060.0,600.0" fill="none" stroke="#d9d1c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<text x="62.0" y="609.0" font-size="24" fill="#8b8172" text-anchor="end" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">300</text>
+<polyline points="70.0,497.5 1060.0,497.5" fill="none" stroke="#d9d1c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<text x="62.0" y="506.5" font-size="24" fill="#8b8172" text-anchor="end" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">350</text>
+<polyline points="70.0,395.0 1060.0,395.0" fill="none" stroke="#d9d1c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<text x="62.0" y="404.0" font-size="24" fill="#8b8172" text-anchor="end" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">400</text>
+<polyline points="70.0,292.5 1060.0,292.5" fill="none" stroke="#d9d1c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<text x="62.0" y="301.5" font-size="24" fill="#8b8172" text-anchor="end" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">450</text>
+<polyline points="70.0,190.0 1060.0,190.0" fill="none" stroke="#d9d1c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<text x="62.0" y="199.0" font-size="24" fill="#8b8172" text-anchor="end" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">500</text>
+<rect x="707.2" y="846.0" width="186.2" height="112.7" rx="3" fill="#4d63c9" fill-opacity="0.5" stroke="#1d1a17" stroke-width="2"/>
+<rect x="432.8" y="993.6" width="215.6" height="98.4" rx="3" fill="#4d63c9" fill-opacity="0.5" stroke="#1d1a17" stroke-width="2"/>
+<rect x="452.4" y="513.9" width="215.6" height="86.1" rx="3" fill="#e0a021" fill-opacity="0.5" stroke="#1d1a17" stroke-width="2"/>
+<rect x="109.4" y="524.1" width="215.6" height="71.8" rx="3" fill="#e0a021" fill-opacity="0.5" stroke="#1d1a17" stroke-width="2"/>
+<rect x="579.8" y="436.0" width="205.8" height="102.5" rx="3" fill="#e0a021" fill-opacity="0.5" stroke="#1d1a17" stroke-width="2"/>
+<rect x="344.6" y="364.3" width="215.6" height="133.3" rx="3" fill="#e0a021" fill-opacity="0.5" stroke="#1d1a17" stroke-width="2"/>
+<rect x="570.0" y="313.0" width="254.8" height="71.8" rx="3" fill="#e0a021" fill-opacity="0.5" stroke="#1d1a17" stroke-width="2"/>
+<rect x="844.4" y="292.5" width="186.2" height="92.2" rx="3" fill="#e0a021" fill-opacity="0.5" stroke="#1d1a17" stroke-width="2"/>
+<rect x="109.4" y="282.3" width="196.0" height="112.7" rx="3" fill="#e0a021" fill-opacity="0.5" stroke="#1d1a17" stroke-width="2"/>
+<polyline points="506.3,513.9 506.3,497.5" fill="none" stroke="#1d1a17" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<polyline points="623.9,526.2 623.9,526.2" fill="none" stroke="#1d1a17" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<polyline points="207.4,524.1 207.4,395.0" fill="none" stroke="#1d1a17" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<polyline points="824.8,348.9 844.4,348.9" fill="none" stroke="#1d1a17" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<polyline points="570.0,348.9 305.4,348.9" fill="none" stroke="#1d1a17" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<polyline points="560.2,374.5 570.0,374.5" fill="none" stroke="#1d1a17" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<polyline points="193.7,595.9 248.6,595.9" fill="none" stroke="#ffd24a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<polyline points="232.9,395.0 307.4,395.0" fill="none" stroke="#ffd24a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<text x="800.3" y="900.4" font-size="25" fill="#1d1a17" text-anchor="middle" font-weight="700" stroke="#f6f1e6" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Sparrow Town</text>
+<text x="800.3" y="926.4" font-size="24" fill="#1d1a17" text-anchor="middle" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">level 8</text>
+<text x="540.6" y="1040.8" font-size="25" fill="#1d1a17" text-anchor="middle" font-weight="700" stroke="#f6f1e6" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Ghost Station</text>
+<text x="540.6" y="1066.8" font-size="24" fill="#1d1a17" text-anchor="middle" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">level 9-10</text>
+<text x="560.2" y="555.0" font-size="25" fill="#1d1a17" text-anchor="middle" font-weight="700" stroke="#f6f1e6" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Cable Cross</text>
+<text x="560.2" y="581.0" font-size="24" fill="#1d1a17" text-anchor="middle" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">level 13</text>
+<text x="217.2" y="558.0" font-size="25" fill="#1d1a17" text-anchor="middle" font-weight="700" stroke="#f6f1e6" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Rooftop Town</text>
+<text x="217.2" y="584.0" font-size="24" fill="#1d1a17" text-anchor="middle" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">level 13-14</text>
+<text x="682.7" y="485.3" font-size="25" fill="#1d1a17" text-anchor="middle" font-weight="700" stroke="#f6f1e6" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Kite Village</text>
+<text x="682.7" y="511.3" font-size="24" fill="#1d1a17" text-anchor="middle" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">level 15</text>
+<text x="452.4" y="428.9" font-size="25" fill="#1d1a17" text-anchor="middle" font-weight="700" stroke="#f6f1e6" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Tea Terraces</text>
+<text x="452.4" y="454.9" font-size="24" fill="#1d1a17" text-anchor="middle" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">level 16</text>
+<text x="697.4" y="346.9" font-size="25" fill="#1d1a17" text-anchor="middle" font-weight="700" stroke="#f6f1e6" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Glass Market</text>
+<text x="697.4" y="372.9" font-size="24" fill="#1d1a17" text-anchor="middle" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">level 17</text>
+<text x="937.5" y="336.6" font-size="25" fill="#1d1a17" text-anchor="middle" font-weight="700" stroke="#f6f1e6" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Visor Barracks</text>
+<text x="937.5" y="362.6" font-size="24" fill="#1d1a17" text-anchor="middle" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">level 17-18</text>
+<text x="207.4" y="336.6" font-size="25" fill="#1d1a17" text-anchor="middle" font-weight="700" stroke="#f6f1e6" stroke-width="5" stroke-linejoin="round" paint-order="stroke">The Balance</text>
+<text x="207.4" y="362.6" font-size="24" fill="#1d1a17" text-anchor="middle" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">level 18</text>
+<text x="40.0" y="1315.0" font-size="34" fill="#1d1a17" text-anchor="start" font-weight="700" stroke="#f6f1e6" stroke-width="6.8" stroke-linejoin="round" paint-order="stroke">Middle · z 0 to 80</text>
+<polyline points="70.0,2360.0 1060.0,2360.0" fill="none" stroke="#d9d1c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<text x="62.0" y="2369.0" font-size="24" fill="#8b8172" text-anchor="end" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">0</text>
+<polyline points="70.0,2257.5 1060.0,2257.5" fill="none" stroke="#d9d1c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<text x="62.0" y="2266.5" font-size="24" fill="#8b8172" text-anchor="end" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">50</text>
+<polyline points="70.0,2155.0 1060.0,2155.0" fill="none" stroke="#d9d1c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<text x="62.0" y="2164.0" font-size="24" fill="#8b8172" text-anchor="end" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">100</text>
+<polyline points="70.0,2052.5 1060.0,2052.5" fill="none" stroke="#d9d1c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<text x="62.0" y="2061.5" font-size="24" fill="#8b8172" text-anchor="end" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">150</text>
+<polyline points="70.0,1950.0 1060.0,1950.0" fill="none" stroke="#d9d1c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<text x="62.0" y="1959.0" font-size="24" fill="#8b8172" text-anchor="end" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">200</text>
+<polyline points="70.0,1847.5 1060.0,1847.5" fill="none" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<text x="62.0" y="1856.5" font-size="24" fill="#8b8172" text-anchor="end" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">250</text>
+<polyline points="70.0,1745.0 1060.0,1745.0" fill="none" stroke="#d9d1c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<text x="62.0" y="1754.0" font-size="24" fill="#8b8172" text-anchor="end" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">300</text>
+<polyline points="70.0,1642.5 1060.0,1642.5" fill="none" stroke="#d9d1c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<text x="62.0" y="1651.5" font-size="24" fill="#8b8172" text-anchor="end" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">350</text>
+<polyline points="70.0,1540.0 1060.0,1540.0" fill="none" stroke="#d9d1c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<text x="62.0" y="1549.0" font-size="24" fill="#8b8172" text-anchor="end" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">400</text>
+<polyline points="70.0,1437.5 1060.0,1437.5" fill="none" stroke="#d9d1c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<text x="62.0" y="1446.5" font-size="24" fill="#8b8172" text-anchor="end" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">450</text>
+<polyline points="70.0,1335.0 1060.0,1335.0" fill="none" stroke="#d9d1c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<text x="62.0" y="1344.0" font-size="24" fill="#8b8172" text-anchor="end" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">500</text>
+<rect x="232.9" y="1802.4" width="341.0" height="61.5" rx="3" fill="#e23b2e" fill-opacity="0.5" stroke="#1d1a17" stroke-width="2"/>
+<rect x="468.1" y="1798.3" width="207.8" height="63.5" rx="3" fill="#e23b2e" fill-opacity="0.5" stroke="#1d1a17" stroke-width="2"/>
+<rect x="240.7" y="1802.4" width="192.1" height="69.7" rx="3" fill="#e23b2e" fill-opacity="0.5" stroke="#1d1a17" stroke-width="2"/>
+<rect x="389.7" y="1872.1" width="231.3" height="53.3" rx="3" fill="#4d63c9" fill-opacity="0.5" stroke="#1d1a17" stroke-width="2"/>
+<rect x="258.4" y="1893.0" width="346.9" height="77.5" rx="3" fill="#4d63c9" fill-opacity="0.5" stroke="#1d1a17" stroke-width="2"/>
+<rect x="452.4" y="2011.5" width="215.6" height="118.9" rx="3" fill="#4d63c9" fill-opacity="0.5" stroke="#1d1a17" stroke-width="2"/>
+<rect x="197.6" y="2138.6" width="215.6" height="129.1" rx="3" fill="#4d63c9" fill-opacity="0.5" stroke="#1d1a17" stroke-width="2"/>
+<rect x="864.0" y="2130.4" width="196.0" height="127.1" rx="3" fill="#4d63c9" fill-opacity="0.5" stroke="#1d1a17" stroke-width="2"/>
+<rect x="726.8" y="2267.8" width="205.8" height="92.2" rx="3" fill="#4d63c9" fill-opacity="0.5" stroke="#1d1a17" stroke-width="2"/>
+<rect x="824.8" y="1550.3" width="196.0" height="102.5" rx="3" fill="#e0a021" fill-opacity="0.5" stroke="#1d1a17" stroke-width="2"/>
+<rect x="472.0" y="1335.0" width="215.6" height="102.5" rx="3" fill="#e0a021" fill-opacity="0.5" stroke="#1d1a17" stroke-width="2"/>
+<polyline points="528.8,1970.5 528.8,2011.5" fill="none" stroke="#1d1a17" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<polyline points="413.2,2138.6 452.4,2130.4" fill="none" stroke="#1d1a17" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<polyline points="898.3,2257.5 898.3,2267.8" fill="none" stroke="#1d1a17" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<polyline points="410.0,1728.8 232.9,1833.2" fill="none" stroke="#1d1a17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<text x="310.0" y="1732.8" font-size="25" fill="#1d1a17" text-anchor="middle" font-weight="700" stroke="#f6f1e6" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Dragon Gate Square</text>
+<text x="310.0" y="1758.8" font-size="24" fill="#1d1a17" text-anchor="middle" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">level 1-2</text>
+<polyline points="735.0,1810.8 675.8,1830.1" fill="none" stroke="#1d1a17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<text x="825.0" y="1814.8" font-size="25" fill="#1d1a17" text-anchor="middle" font-weight="700" stroke="#f6f1e6" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Through-Tower Station</text>
+<text x="825.0" y="1840.8" font-size="24" fill="#1d1a17" text-anchor="middle" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">level 1-2</text>
+<polyline points="250.0,1806.7 240.7,1837.3" fill="none" stroke="#1d1a17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<text x="150.0" y="1810.7" font-size="25" fill="#1d1a17" text-anchor="middle" font-weight="700" stroke="#f6f1e6" stroke-width="5" stroke-linejoin="round" paint-order="stroke">West Market</text>
+<text x="150.0" y="1836.7" font-size="24" fill="#1d1a17" text-anchor="middle" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">level 2-3</text>
+<polyline points="730.0,1905.0 621.0,1898.8" fill="none" stroke="#1d1a17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<text x="820.0" y="1909.0" font-size="25" fill="#1d1a17" text-anchor="middle" font-weight="700" stroke="#f6f1e6" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Taiping Ward</text>
+<text x="820.0" y="1935.0" font-size="24" fill="#1d1a17" text-anchor="middle" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">level 4-5</text>
+<polyline points="265.0,1927.6 258.4,1931.7" fill="none" stroke="#1d1a17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<text x="165.0" y="1931.6" font-size="25" fill="#1d1a17" text-anchor="middle" font-weight="700" stroke="#f6f1e6" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Dragon Vein</text>
+<text x="165.0" y="1957.6" font-size="24" fill="#1d1a17" text-anchor="middle" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">level 5-6</text>
+<text x="560.2" y="2068.9" font-size="25" fill="#1d1a17" text-anchor="middle" font-weight="700" stroke="#f6f1e6" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Temple Street</text>
+<text x="560.2" y="2094.9" font-size="24" fill="#1d1a17" text-anchor="middle" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">level 7-8</text>
+<text x="305.4" y="2201.2" font-size="25" fill="#1d1a17" text-anchor="middle" font-weight="700" stroke="#f6f1e6" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Furnace Ward</text>
+<text x="305.4" y="2227.2" font-size="24" fill="#1d1a17" text-anchor="middle" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">level 10</text>
+<text x="962.0" y="2191.9" font-size="25" fill="#1d1a17" text-anchor="middle" font-weight="700" stroke="#f6f1e6" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Pump Cathedral</text>
+<text x="962.0" y="2217.9" font-size="24" fill="#1d1a17" text-anchor="middle" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">level 10-11</text>
+<text x="829.7" y="2311.9" font-size="25" fill="#1d1a17" text-anchor="middle" font-weight="700" stroke="#f6f1e6" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Pile Forest</text>
+<text x="829.7" y="2337.9" font-size="24" fill="#1d1a17" text-anchor="middle" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">level 11</text>
+<text x="922.8" y="1599.5" font-size="25" fill="#1d1a17" text-anchor="middle" font-weight="700" stroke="#f6f1e6" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Rain Works</text>
+<text x="922.8" y="1625.5" font-size="24" fill="#1d1a17" text-anchor="middle" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">level 14-15</text>
+<text x="579.8" y="1384.3" font-size="25" fill="#1d1a17" text-anchor="middle" font-weight="700" stroke="#f6f1e6" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Spire Foot</text>
+<text x="579.8" y="1410.3" font-size="24" fill="#1d1a17" text-anchor="middle" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">level 19-20</text>
+<text x="40.0" y="2460.0" font-size="34" fill="#1d1a17" text-anchor="start" font-weight="700" stroke="#f6f1e6" stroke-width="6.8" stroke-linejoin="round" paint-order="stroke">South · from z 80</text>
+<polyline points="70.0,3505.0 1060.0,3505.0" fill="none" stroke="#d9d1c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<text x="62.0" y="3514.0" font-size="24" fill="#8b8172" text-anchor="end" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">0</text>
+<polyline points="70.0,3402.5 1060.0,3402.5" fill="none" stroke="#d9d1c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<text x="62.0" y="3411.5" font-size="24" fill="#8b8172" text-anchor="end" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">50</text>
+<polyline points="70.0,3300.0 1060.0,3300.0" fill="none" stroke="#d9d1c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<text x="62.0" y="3309.0" font-size="24" fill="#8b8172" text-anchor="end" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">100</text>
+<polyline points="70.0,3197.5 1060.0,3197.5" fill="none" stroke="#d9d1c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<text x="62.0" y="3206.5" font-size="24" fill="#8b8172" text-anchor="end" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">150</text>
+<polyline points="70.0,3095.0 1060.0,3095.0" fill="none" stroke="#d9d1c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<text x="62.0" y="3104.0" font-size="24" fill="#8b8172" text-anchor="end" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">200</text>
+<polyline points="70.0,2992.5 1060.0,2992.5" fill="none" stroke="#1d1a17" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<text x="62.0" y="3001.5" font-size="24" fill="#8b8172" text-anchor="end" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">250</text>
+<polyline points="70.0,2890.0 1060.0,2890.0" fill="none" stroke="#d9d1c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<text x="62.0" y="2899.0" font-size="24" fill="#8b8172" text-anchor="end" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">300</text>
+<polyline points="70.0,2787.5 1060.0,2787.5" fill="none" stroke="#d9d1c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<text x="62.0" y="2796.5" font-size="24" fill="#8b8172" text-anchor="end" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">350</text>
+<polyline points="70.0,2685.0 1060.0,2685.0" fill="none" stroke="#d9d1c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<text x="62.0" y="2694.0" font-size="24" fill="#8b8172" text-anchor="end" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">400</text>
+<polyline points="70.0,2582.5 1060.0,2582.5" fill="none" stroke="#d9d1c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<text x="62.0" y="2591.5" font-size="24" fill="#8b8172" text-anchor="end" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">450</text>
+<polyline points="70.0,2480.0 1060.0,2480.0" fill="none" stroke="#d9d1c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<text x="62.0" y="2489.0" font-size="24" fill="#8b8172" text-anchor="end" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">500</text>
+<rect x="257.8" y="2976.1" width="363.2" height="57.4" rx="3" fill="#4d63c9" fill-opacity="0.5" stroke="#1d1a17" stroke-width="2"/>
+<rect x="687.6" y="3131.9" width="196.0" height="86.1" rx="3" fill="#4d63c9" fill-opacity="0.5" stroke="#1d1a17" stroke-width="2"/>
+<rect x="766.0" y="3412.8" width="196.0" height="92.2" rx="3" fill="#4d63c9" fill-opacity="0.5" stroke="#1d1a17" stroke-width="2"/>
+<rect x="893.4" y="3140.1" width="166.6" height="129.1" rx="3" fill="#4d63c9" fill-opacity="0.5" stroke="#1d1a17" stroke-width="2"/>
+<rect x="648.4" y="3152.4" width="219.5" height="123.0" rx="3" fill="#4d63c9" fill-opacity="0.5" stroke="#1d1a17" stroke-width="2"/>
+<rect x="452.4" y="3412.8" width="245.0" height="92.2" rx="3" fill="#4d63c9" fill-opacity="0.5" stroke="#1d1a17" stroke-width="2"/>
+<rect x="766.0" y="2808.0" width="196.0" height="159.9" rx="3" fill="#e0a021" fill-opacity="0.5" stroke="#1d1a17" stroke-width="2"/>
+<rect x="80.0" y="2715.8" width="196.0" height="92.2" rx="3" fill="#e0a021" fill-opacity="0.5" stroke="#1d1a17" stroke-width="2"/>
+<rect x="325.0" y="2695.3" width="225.4" height="92.2" rx="3" fill="#e0a021" fill-opacity="0.5" stroke="#1d1a17" stroke-width="2"/>
+<rect x="570.0" y="2695.3" width="215.6" height="92.2" rx="3" fill="#e0a021" fill-opacity="0.5" stroke="#1d1a17" stroke-width="2"/>
+<rect x="178.0" y="2582.5" width="215.6" height="102.5" rx="3" fill="#e0a021" fill-opacity="0.5" stroke="#1d1a17" stroke-width="2"/>
+<polyline points="824.8,3218.0 824.8,3412.8" fill="none" stroke="#1d1a17" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<polyline points="824.8,3412.8 824.8,3218.0" fill="none" stroke="#1d1a17" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<polyline points="766.0,3458.9 697.4,3458.9" fill="none" stroke="#1d1a17" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<polyline points="777.8,3185.2 777.8,3185.2" fill="none" stroke="#1d1a17" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<polyline points="867.9,3210.8 893.4,3210.8" fill="none" stroke="#1d1a17" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<polyline points="672.9,3275.4 672.9,3412.8" fill="none" stroke="#1d1a17" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<polyline points="621.0,2976.1 766.0,2967.9" fill="none" stroke="#1d1a17" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<polyline points="227.0,2715.8 227.0,2685.0" fill="none" stroke="#1d1a17" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<polyline points="325.0,2751.6 276.0,2751.6" fill="none" stroke="#1d1a17" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<polyline points="550.4,2741.4 570.0,2741.4" fill="none" stroke="#1d1a17" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<polyline points="359.3,2695.3 359.3,2685.0" fill="none" stroke="#1d1a17" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<polyline points="775.8,2787.5 775.8,2808.0" fill="none" stroke="#1d1a17" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<polyline points="221.1,2808.0 276.0,2808.0" fill="none" stroke="#ffd24a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<polyline points="213.3,2808.0 276.0,2808.0" fill="none" stroke="#ffd24a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<polyline points="189.8,2808.0 217.2,2808.0" fill="none" stroke="#ffd24a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<polyline points="146.6,2808.0 193.7,2808.0" fill="none" stroke="#ffd24a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<polyline points="225.0,2808.0 276.0,2808.0" fill="none" stroke="#ffd24a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<polyline points="150.6,2808.0 185.8,2808.0" fill="none" stroke="#ffd24a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<polyline points="323.0,2787.5 389.7,2787.5" fill="none" stroke="#ffd24a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<polyline points="323.0,2787.5 534.7,2787.5" fill="none" stroke="#ffd24a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<polyline points="193.7,2685.0 334.8,2685.0" fill="none" stroke="#ffd24a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<polyline points="260.3,2685.0 393.6,2685.0" fill="none" stroke="#ffd24a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<polyline points="178.0,2685.0 244.6,2685.0" fill="none" stroke="#ffd24a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<polyline points="181.9,2685.0 244.6,2685.0" fill="none" stroke="#ffd24a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<polyline points="276.0,2685.0 303.4,2685.0" fill="none" stroke="#ffd24a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<polyline points="315.0,3002.9 257.8,3004.8" fill="none" stroke="#1d1a17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1"/>
+<text x="215.0" y="3006.9" font-size="25" fill="#1d1a17" text-anchor="middle" font-weight="700" stroke="#f6f1e6" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Eighteen Steps</text>
+<text x="215.0" y="3032.9" font-size="24" fill="#1d1a17" text-anchor="middle" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">level 3-4</text>
+<text x="785.6" y="3172.9" font-size="25" fill="#1d1a17" text-anchor="middle" font-weight="700" stroke="#f6f1e6" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Pear Garden</text>
+<text x="785.6" y="3198.9" font-size="24" fill="#1d1a17" text-anchor="middle" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">level 6-7</text>
+<text x="864.0" y="3456.9" font-size="25" fill="#1d1a17" text-anchor="middle" font-weight="700" stroke="#f6f1e6" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Throat’s Foot</text>
+<text x="864.0" y="3482.9" font-size="24" fill="#1d1a17" text-anchor="middle" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">level 7</text>
+<text x="976.7" y="3202.7" font-size="25" fill="#1d1a17" text-anchor="middle" font-weight="700" stroke="#f6f1e6" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Coffin Row</text>
+<text x="976.7" y="3228.7" font-size="24" fill="#1d1a17" text-anchor="middle" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">level 8-9</text>
+<text x="758.2" y="3265.9" font-size="25" fill="#1d1a17" text-anchor="middle" font-weight="700" stroke="#f6f1e6" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Black Lotus</text>
+<text x="758.2" y="3291.9" font-size="24" fill="#1d1a17" text-anchor="middle" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">level 9</text>
+<text x="574.9" y="3456.9" font-size="25" fill="#1d1a17" text-anchor="middle" font-weight="700" stroke="#f6f1e6" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Fort Ward</text>
+<text x="574.9" y="3482.9" font-size="24" fill="#1d1a17" text-anchor="middle" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">level 11-12</text>
+<text x="864.0" y="2885.9" font-size="25" fill="#1d1a17" text-anchor="middle" font-weight="700" stroke="#f6f1e6" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Hanging Wall</text>
+<text x="864.0" y="2911.9" font-size="24" fill="#1d1a17" text-anchor="middle" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">level 12-13</text>
+<text x="178.0" y="2759.9" font-size="25" fill="#1d1a17" text-anchor="middle" font-weight="700" stroke="#f6f1e6" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Water Tower Village</text>
+<text x="178.0" y="2785.9" font-size="24" fill="#1d1a17" text-anchor="middle" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">level 14</text>
+<text x="437.7" y="2739.4" font-size="25" fill="#1d1a17" text-anchor="middle" font-weight="700" stroke="#f6f1e6" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Sky Docks</text>
+<text x="437.7" y="2765.4" font-size="24" fill="#1d1a17" text-anchor="middle" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">level 15-16</text>
+<text x="677.8" y="2739.4" font-size="25" fill="#1d1a17" text-anchor="middle" font-weight="700" stroke="#f6f1e6" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Studio Nine</text>
+<text x="677.8" y="2765.4" font-size="24" fill="#1d1a17" text-anchor="middle" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">level 16-17</text>
+<text x="285.8" y="2631.8" font-size="25" fill="#1d1a17" text-anchor="middle" font-weight="700" stroke="#f6f1e6" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Cloud Terrace</text>
+<text x="285.8" y="2657.8" font-size="24" fill="#1d1a17" text-anchor="middle" font-weight="400" stroke="#f6f1e6" stroke-width="4.8" stroke-linejoin="round" paint-order="stroke">level 18-19</text>
+<text x="40.0" y="3595.0" font-size="26" fill="#1d1a17" text-anchor="start" font-weight="400" stroke="#f6f1e6" stroke-width="5.2" stroke-linejoin="round" paint-order="stroke">Gold marks the daylight slots. Black bars join neighbours.</text>
+</svg>

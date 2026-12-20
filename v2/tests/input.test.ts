@@ -1,0 +1,113 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { Input } from '../src/core/input';
+
+afterEach(() => vi.unstubAllGlobals());
+
+function harness() {
+  const canvas = Object.assign(new EventTarget(), { requestPointerLock: vi.fn(() => Promise.resolve()) });
+  const win = new EventTarget(), doc = Object.assign(new EventTarget(), { hidden: false, pointerLockElement: null as EventTarget | null });
+  const buttons = Array.from({ length: 16 }, () => ({ pressed: false }));
+  const pad = { axes: [0, 0, 0, 0], buttons, connected: true, index: 0 };
+  vi.stubGlobal('document', doc);
+  vi.stubGlobal('window', win);
+  vi.stubGlobal('navigator', { getGamepads: () => [pad] });
+  const input = new Input(canvas as unknown as HTMLElement);
+  const event = (on: EventTarget, type: string, props = {}) => on.dispatchEvent(Object.assign(new Event(type), props));
+  const key = (code: string, down: boolean) => event(win, down ? 'keydown' : 'keyup', { code, repeat: false });
+  const mouse = (button: number, down: boolean) => event(down ? canvas : win, down ? 'mousedown' : 'mouseup', { button });
+  const lock = (on: boolean) => { doc.pointerLockElement = on ? canvas : null; event(doc, 'pointerlockchange'); };
+  return { canvas, input, buttons, pad, event, key, mouse, lock, doc, win };
+}
+
+describe('ownership of physical controls', () => {
+  it('uses the first right click after unlock, keeping the usual left click to recapture', () => {
+    const { input, canvas, mouse, lock } = harness();
+    input.rangedMode = true;
+    mouse(0, true);
+    expect(input.consume('fire')).toBe(false);
+    mouse(2, true);
+    expect(canvas.requestPointerLock).toHaveBeenCalledTimes(2);
+    lock(true);
+    mouse(2, false);
+    expect(input.consume('aim')).toBe(true);
+    expect(input.isHeld('aim')).toBe(false);
+    mouse(2, true);
+    expect(input.consume('aim')).toBe(true);
+  });
+
+  it('retains each alternative key until it lifts, even when the weapon changes', () => {
+    const { input, key, mouse, lock, buttons } = harness();
+    lock(true);
+    input.rangedMode = true;
+    key('KeyC', true);
+    mouse(0, true);
+    buttons[7].pressed = true;
+    input.update(0.01);
+    expect(input.consume('fire')).toBe(true);
+    input.rangedMode = false;
+    mouse(0, false);
+    key('KeyC', false);
+    expect(input.isHeld('fire')).toBe(true);
+    expect(input.consume('fire')).toBe(false);
+    buttons[7].pressed = false;
+    input.update(0.02);
+    expect(input.isHeld('fire')).toBe(false);
+
+    key('ShiftLeft', true); key('ShiftRight', true); key('ShiftLeft', false);
+    expect(input.isHeld('dodge')).toBe(true);
+    key('ShiftRight', false);
+    expect(input.isHeld('dodge')).toBe(false);
+  });
+
+  it('drops only the pointer on unlock and cancels a detached controller', () => {
+    const { input, mouse, lock, pad, buttons, key } = harness();
+    lock(true);
+    key('Space', true);
+    mouse(0, true);
+    buttons[4].pressed = true;
+    input.update(0.01);
+    input.addLookRadians(0.25, 0.1);
+    lock(false);
+    pad.connected = false;
+    input.update(0.02);
+    const look = { x: 0, y: 0 }; input.consumeLook(look);
+    expect(look).toEqual({ x: 0, y: 0 });
+    expect(input.consume('attack')).toBe(false);
+    expect(input.isHeld('attack')).toBe(false);
+    expect(input.consume('grapple')).toBe(false);
+    expect(input.isHeld('grapple')).toBe(false);
+    expect(input.isHeld('jump')).toBe(true);
+  });
+
+  it('neutralizes movement, look and action edges when a menu or the system interrupts', () => {
+    const { input, event, win, doc, key, buttons } = harness();
+    const reset = vi.fn(), look = { x: 0, y: 0 };
+    input.onLetGo = reset;
+    key('KeyW', true);
+    buttons[4].pressed = true;
+    input.update(0.01);
+    expect(input.move.y).toBe(1);
+    input.setTouchMove(0.8, 0.5, true);
+    input.addTouchLook(10, 10);
+    input.blocked = true;
+    key('KeyD', true);
+    input.blocked = false;
+    input.update(0.02);
+    input.consumeLook(look);
+    expect(reset).toHaveBeenCalledOnce();
+    expect(input.move).toEqual({ x: 0, y: 0 });
+    expect(look).toEqual({ x: 0, y: 0 });
+    expect(input.consume('grapple')).toBe(false);
+    expect(input.isHeld('grapple')).toBe(false);
+    buttons[4].pressed = false; input.update(0.03);
+    buttons[4].pressed = true; input.update(0.04);
+    expect(input.consume('grapple')).toBe(true);
+    input.set('fire', true);
+    doc.hidden = true;
+    event(doc, 'visibilitychange');
+    expect(input.isHeld('fire')).toBe(false);
+    expect(input.consume('fire')).toBe(false);
+    event(win, 'pagehide');
+    expect(reset).toHaveBeenCalledTimes(3);
+  });
+});

@@ -1,0 +1,346 @@
+// Puts a person together: skeleton, body, clothes, materials, cloth and the
+// animator, behind create() and update().
+import * as THREE from 'three/webgpu';
+import { roadKit } from './road-kit';
+import { Geo, MAT } from './geo';
+import { buildRig, sockets as socketSpecs, type Rig } from './skeleton';
+import { makeBody, buildTorso, buildLimb, buildHand, type Body } from './body';
+import { resolveParams, TIERS, type BodyParams, type FaceParams, type Tier } from './params';
+import { ClothGeo, ClothGPU } from './cloth';
+import { ClothSim, type Capsule, type Frame } from './clothsim';
+import { heroMaterial, shadeMaterial, type HeroUniforms } from './materials';
+import { Animator } from './anim/animator';
+import { idleState, type GroundProbe, type HeroState } from './state';
+import { umbrellaGeo } from './props';
+import { buildHead, MORPHS, type HeadBuild, type HeadMarks } from './head';
+import { faceTexture } from './facetex';
+import { gangPieces } from './gang';
+import { mask } from './opera';
+import { tradePieces } from './trades';
+import { COURIER_OUTFIT, SWORD, bracers, boots, coatUpper, hat, hood, sashBelt, scabbard, scarf, skirt, sleeves, swordGeo, trousers, type Outfit, type Wardrobe } from './garments';
+
+const _s = new THREE.Vector3(), _q = new THREE.Quaternion();
+type Deck = { x: number; y: number; z: number; yaw: number };
+
+/** The names create() gives its sockets. */
+export type SocketName = 'gripR' | 'gripL' | 'hook' | 'sheath' | 'back' | 'head';
+
+export class Hero {
+  /** Add this to the scene. update() places and turns it. */
+  readonly group = new THREE.Group();
+  readonly bones: THREE.Bone[] = [];
+  readonly skeleton: THREE.Skeleton;
+  /** Attachment points that ride the bones: parent weapons, the hook line or effects to them. */
+  readonly sockets = {} as Record<SocketName, THREE.Object3D>;
+  readonly meshes: THREE.Object3D[] = [];
+  /** The shell and its eye lamps occupy a suffix of the same indexed draw. */
+  mask: { geometry: THREE.BufferGeometry; start: number } | null = null;
+  wearMask(on: boolean): void {
+    if (this.mask) this.mask.geometry.setDrawRange(0, on ? Infinity : this.mask.start);
+  }
+  /** Half-open vertex ranges for the pieces that can be dyed while worn. */
+  readonly costume: { part: 'boots' | 'coat' | 'bracers' | 'hat' | 'scabbard'; mesh: 'gear' | 'skin' | 'cloth'; first: number; end: number }[] = [];
+  triangles = 0;
+  readonly sim = new ClothSim();
+  readonly sheets: { slot: number; patch: number }[] = [];
+  readonly uniforms: HeroUniforms[] = [];
+  clothGPU: ClothGPU | null = null;
+  clothRows: number[] = [];
+  sword: THREE.Mesh | null = null;
+  umbrella: THREE.Mesh | null = null;
+  /** The head mesh; its morphTargetInfluences are the face (MORPHS order). */
+  head: THREE.SkinnedMesh | null = null;
+  readonly anim: Animator;
+  /** Ground height under a world point; set it once, or leave null for flat ground at the feet. */
+  ground: GroundProbe | null = null;
+  readonly wind = new THREE.Vector3();
+  /** CPU milliseconds the last update took. */
+  lastMs = 0;
+  /** A light of its own over all of it (r, g, b, as bright as wanted): a hit's flash, the glow of a blow that is coming. Black is none. */
+  readonly lit = new THREE.Color(0, 0, 0);
+  /** How hard the lights it wears flare, 0 (their steady glow) to 1: a visor, the moment before a blow. */
+  readonly neon = { value: 0 };
+  /** how far it has gone out of the picture (fade) */
+  readonly gone = { value: 0 };
+  private armedShown: boolean | null = null;
+  private rest = idleState();
+  private st: HeroState = idleState();
+  /** For the renderer, at the same instant as the current bones. */
+  get grounded(): boolean { return this.st.grounded; }
+  private visY = NaN;
+  private caps: { cap: Capsule; a: THREE.Bone; b: THREE.Bone; offA?: THREE.Vector3; offB?: THREE.Vector3 }[] = [];
+  private frames = new Map<number, Frame>();
+  private lastPos = new THREE.Vector3(1e9, 0, 0);
+
+  constructor(readonly rig: Rig, readonly body: Body, readonly tier: Tier, seed = 1, readonly marks: HeadMarks | null = null) {
+    for (let i = 0; i < rig.names.length; i++) {
+      const b = new THREE.Bone();
+      b.name = rig.names[i];
+      b.position.copy(rig.localPos[i]); b.quaternion.copy(rig.localQ[i]);
+      this.bones.push(b);
+      if (rig.parent[i] >= 0) this.bones[rig.parent[i]].add(b); else this.group.add(b);
+    }
+    this.group.updateMatrixWorld(true);
+    this.skeleton = new THREE.Skeleton(this.bones);
+    const specs = socketSpecs(rig);
+    for (const [name, s] of Object.entries(specs)) {
+      const o = new THREE.Object3D();
+      o.name = 'socket:' + name; o.position.copy(s.pos); o.quaternion.copy(s.q);
+      this.bones[rig.id[s.bone]].add(o);
+      this.sockets[name as SocketName] = o;
+    }
+    this.anim = new Animator(rig, specs, seed, marks?.lidClose ?? 0.8);
+  }
+
+  /** Where the sword hangs: in the scabbard or in the right hand. update() calls this from the state. */
+  setWeapon(where: 'sheathed' | 'drawn') {
+    if (!this.sword) return;
+    const s = this.body.s;
+    if (where === 'drawn') { this.sockets.gripR.add(this.sword); this.sword.position.set(0, 0, 0); }
+    else { this.sockets.sheath.add(this.sword); this.sword.position.set(0, -SWORD.guard * s - 0.004, 0); }
+    this.sword.quaternion.identity();
+  }
+
+  /** A capsule between two bones, or between two points given in person space at rest that ride on those bones. */
+  private cap(a: string, b: string, r: number, group: number, atA?: THREE.Vector3, atB?: THREE.Vector3) {
+    const cap: Capsule = { a: new THREE.Vector3(), b: new THREE.Vector3(), r, group };
+    const ia = this.rig.id[a], ib = this.rig.id[b];
+    const local = (p: THREE.Vector3 | undefined, i: number) => p && p.clone().sub(this.rig.restPos[i]).applyQuaternion(this.rig.restQ[i].clone().invert());
+    this.caps.push({ cap, a: this.bones[ia], b: this.bones[ib], offA: local(atA, ia), offB: local(atB, ib) }); this.sim.caps.push(cap);
+  }
+
+  /**
+   * Out of the picture and back, 0 (here) to 1 (gone): the body goes dark and thins out where it lies or stands, at its own
+   * size. Past the half of it it throws no shadow. Hide the group yourself at 1.
+   */
+  fade(k: number) {
+    const was = this.gone.value;
+    if (k === was) return;
+    this.gone.value = k;
+    if ((k > 0.02) !== (was > 0.02) || (k > 0.5) !== (was > 0.5)) for (const m of this.meshes) {
+      if (m.name === 'eyeShade') m.visible = k <= 0.02; else if (this.shadows) m.castShadow = k <= 0.5;
+    }
+  }
+  /** Carry the stair filter with both feet. Deck motion must not look like a step. */
+  carried(from: Deck, to: Deck) {
+    this.visY += to.y - from.y;
+    this.anim.carried(from, to);
+  }
+  /** it throws shadows at all (set false by whoever takes them away for good) */
+  shadows = true;
+  /**
+   * Advance one frame: place the body where `state` says, animate it, move its cloth.
+   * Call once a frame with the frame's dt. With no state it idles where it stands.
+   */
+  update(dt: number, state: HeroState | null = null) {
+    const t0 = performance.now();
+    const s = this.body.s, src = state ?? this.rest, st = this.st;
+    // stairs arrive as jumps in height; the eye gets a ramp
+    this.visY = Number.isNaN(this.visY) || !src.grounded || Math.abs(src.pos.y - this.visY) > 0.6 ? src.pos.y : this.visY + (src.pos.y - this.visY) * (1 - Math.exp(-16 * dt));
+    Object.assign(st, src); st.pos = { x: src.pos.x, y: this.visY, z: src.pos.z };
+    // (what is left out of a state stays as it last was; these are for now only)
+    st.speak = src.speak ?? 0; st.listen = src.listen ?? 0; st.stare = src.stare ?? 0; st.blow = src.blow ?? null;
+    this.group.position.set(st.pos.x, st.pos.y, st.pos.z);
+    this.group.rotation.set(0, st.facing, 0);
+    this.anim.update(dt, st, this.ground);
+    const S = this.anim.S;
+    for (let i = 0; i < this.bones.length; i++) this.bones[i].quaternion.copy(S.localQ[i]);
+    this.bones[0].position.copy(S.hipsPos);
+    if (this.head?.morphTargetInfluences) { const w = this.anim.face.weights, inf = this.head.morphTargetInfluences; for (let i = 0; i < w.length; i++) inf[i] = w[i]; }
+    if (this.armedShown !== this.anim.swordInHand) { this.armedShown = this.anim.swordInHand; this.setWeapon(this.armedShown ? 'drawn' : 'sheathed'); }
+    if (this.umbrella) { const u = this.anim.umbrella; this.umbrella.visible = u > 0.02; this.umbrella.scale.set(u, 0.4 + 0.6 * u, u); }
+    for (const u of this.uniforms) u.glow.value = st.edgeGlow ?? 0;
+    if (st.wind) this.wind.set(st.wind.x, st.wind.y, st.wind.z); else this.wind.set(0, 0, 0);
+    if (!this.caps.length && this.sim.patches.length) {
+      // a skirt's thigh starts a hand below the hip: in the crease of a bent hip a real leg gives, and a capsule would not
+      // (and is as thick as this body's own: on a heavy man a thigh of the usual girth lets his trousers through his coat)
+      const P = this.rig.restPos, id = this.rig.id, thigh = Math.max(0.092 * s, this.body.limbRadius('leg', 0.5) + 0.02 * s);
+      for (const sd of ['L', 'R']) { this.cap('thigh' + sd, 'shin' + sd, thigh, 1, P[id['thigh' + sd]].clone().lerp(P[id['shin' + sd]], 0.24)); this.cap('shin' + sd, 'foot' + sd, 0.066 * s, 1); }
+      this.cap('hips', 'spine', 0.15 * s, 2); this.cap('spine', 'neck', 0.135 * s, 2); this.cap('hips', 'hips', 0.17 * s, 2);
+      for (const sd of ['L', 'R']) this.cap('thigh' + sd, 'shin' + sd, 0.11 * s, 2);
+      // the pelvis under a coat's skirt: two bars across it, as wide and as deep as the trousers there. A bent or
+      // leaning body turns its seat out through a skirt that hangs, unless the skirt is told where the seat is.
+      const M = this.rig.m, skin = 0.012 * s;
+      for (const y of [M.hipY + 0.01 * s, M.hipY + 0.085 * s]) {
+        const t = this.body.torso(y), r = (t.f + t.b) / 2 + 0.016 - skin, hw = Math.max(0.005, t.w + 0.016 - skin - r), z = t.cz + (t.f - t.b) / 2;
+        this.cap('hips', 'hips', r, 1, new THREE.Vector3(-hw, y, z), new THREE.Vector3(hw, y, z));
+      }
+    }
+    this.group.updateMatrixWorld(true);
+    for (const c of this.caps) {
+      if (c.offA) c.cap.a.copy(c.offA).applyMatrix4(c.a.matrixWorld); else c.cap.a.setFromMatrixPosition(c.a.matrixWorld);
+      if (c.offB) c.cap.b.copy(c.offB).applyMatrix4(c.b.matrixWorld); else c.cap.b.setFromMatrixPosition(c.b.matrixWorld);
+    }
+    if (this.sim.patches.length && this.clothGPU) {
+      const floorY = this.ground ? this.ground(st.pos.x, st.pos.z, st.pos.y) : st.grounded ? st.pos.y : -1e9;
+      const jumped = this.lastPos.distanceToSquared(this.group.position) > 4;
+      // seated, a coat's skirt and a scarf's tail lie on the seat behind its edge
+      this.sim.seat = st.mode === 'sit' ? { x: st.pos.x, y: st.pos.y + (st.seat ?? 0.46), z: st.pos.z, fx: Math.sin(st.facing), fz: Math.cos(st.facing), front: 0.13 * s } : null;
+      this.lastPos.copy(this.group.position);
+      this.sim.update(dt, (bone) => {
+        let f = this.frames.get(bone);
+        if (!f) { f = { pos: new THREE.Vector3(), q: new THREE.Quaternion() }; this.frames.set(bone, f); }
+        this.bones[bone].matrixWorld.decompose(f.pos, f.q, _s);
+        // the cloth rides the bone's turn away from rest, not its rest frame
+        f.q.multiply(_q.copy(this.rig.restQ[bone]).invert());
+        return f;
+      }, this.wind, floorY, jumped);
+      _q.copy(this.group.quaternion).invert();
+      for (const sh of this.sheets) this.clothGPU.write(this.sim.patches[sh.patch], this.clothRows[sh.slot], this.group.position, _q);
+    }
+    this.lastMs = performance.now() - t0;
+  }
+
+  addSkinned(geo: Geo, material: THREE.Material, name: string, morphs?: Float32Array[], morphNormals?: Float32Array[] | null): THREE.SkinnedMesh {
+    const bg = geo.toGeometry();
+    if (morphs) {
+      bg.morphAttributes.position = morphs.map((m) => new THREE.Float32BufferAttribute(m, 3));
+      if (morphNormals) bg.morphAttributes.normal = morphNormals.map((m) => new THREE.Float32BufferAttribute(m, 3));
+      bg.morphTargetsRelative = true;
+    }
+    const mesh = new THREE.SkinnedMesh(bg, material);
+    mesh.name = name;
+    mesh.bind(this.skeleton, new THREE.Matrix4());
+    mesh.castShadow = mesh.receiveShadow = true;
+    mesh.frustumCulled = false;
+    mesh.userData.lit = this.lit; mesh.userData.neon = this.neon; mesh.userData.gone = this.gone;
+    this.group.add(mesh);
+    this.meshes.push(mesh);
+    this.triangles += geo.tris;
+    return mesh;
+  }
+}
+
+export interface CreateOptions {
+  /** The body alone, no clothes: the base every person shares. */
+  bare?: boolean;
+  outfit?: Outfit;
+  /** The face already painted (by `faceTexture` with the same params, seed and tier, in a worker say): create() then paints none. */
+  face?: THREE.Texture;
+  /** Skin, clothes and what is held as one mesh, not two: a draw less for somebody of whom there are many. */
+  oneBody?: boolean;
+  /** Reserve alternative fittings on the worn mesh before upload. */
+  fittings?: (wardrobe: Wardrobe) => void;
+  /**
+   * The head already built (by `buildHead` on a body of the same params and seed, with the same tier's `normals` and the same
+   * hair, in a worker say): create() then builds none. A head that has crossed from a worker has lost the functions in its
+   * marks (sdf, uvOf, uvAt, hairline), which only the face's paint calls: so `head` from a worker needs `face` as well.
+   * Its `geo` and `shade` must be `Geo` objects again by then (their arrays cross as they are; their methods do not).
+   */
+  head?: HeadBuild;
+}
+
+/**
+ * Make a person. `params` fixes what you name and the seed fills in the rest, so the same pair is always the
+ * same person. `tier` sets mesh density: 'hero' and 'heroPhone' for the Courier, 'npc' and 'npcPhone' for townsfolk.
+ */
+export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Partial<FaceParams> } = {}, seed = 1, tier: Tier = 'hero', opts: CreateOptions = {}): Hero {
+  const p = resolveParams(params, seed), T = TIERS[tier];
+  const out = opts.outfit ?? COURIER_OUTFIT;
+  const rig = buildRig(p, opts.bare ? 0 : out.boots.sole, T.fingers);
+  const body = makeBody(rig, p, T.q);
+  const courier = !opts.bare && out === COURIER_OUTFIT && (tier === 'hero' || tier === 'heroPhone');
+  const head = opts.head ?? buildHead(body, { normals: tier === 'hero' || tier === 'heroPhone', hair: opts.bare ? undefined : out.hair, courier });
+  if (!opts.face && typeof head.marks.uvOf !== 'function') throw new Error('a head built elsewhere has lost the functions the face is painted with: give `face` too');
+  const hero = new Hero(rig, body, tier, seed, head.marks);
+  hero.anim.stoop = Math.min(1, Math.max(0, (p.age - 58) / 26));
+  // a long coat on a woman's frame: the skirt hangs from hips that are wider than the shoulders the arms hang from
+  { const c = (opts.outfit ?? COURIER_OUTFIT).coat; hero.anim.armOut = c && c.hem < 0.48 ? 0.11 * p.sex : 0; }
+  const skin = new Geo(), gear = new Geo(), cloth = new ClothGeo();
+  const W: Wardrobe = { B: body, gear, cloth, sim: hero.sim, sheets: hero.sheets, out,
+    courier };
+  // (a machine's arm is the same arm in metal: gang.ts)
+  const chrome = opts.bare ? null : out.chrome ?? null, metal = (sd: 'L' | 'R'): boolean => !!chrome && sd === 'R';
+  for (const sd of ['L', 'R'] as const) {
+    const from = skin.verts;
+    buildHand(skin, body, sd, metal(sd) ? MAT.metal : MAT.skin);
+    if (metal(sd)) for (let v = from; v < skin.verts; v++) for (let i = 0; i < 3; i++) skin.col[v * 4 + i] = chrome!.col[i];
+  }
+  if (opts.bare) {
+    buildTorso(skin, body);
+    for (const sd of ['L', 'R'] as const) { buildLimb(skin, body, 'arm', sd, 0, 2); buildLimb(skin, body, 'leg', sd, 0, 2); }
+  } else {
+    for (const sd of ['L', 'R'] as const) { if (metal(sd)) buildLimb(skin, body, 'arm', sd, Math.min(1.8, out.coat.sleeve - 0.1), 2, MAT.metal, chrome!.col); else buildLimb(skin, body, 'arm', sd, Math.min(1.8, out.coat.sleeve - 0.1), 2); }
+    const piece = (part: Hero['costume'][number]['part'], draw: () => void) => {
+      const a = gear.verts, b = cloth.col.length / 4;
+      draw();
+      if (!out.sword) return;
+      const offset = opts.oneBody ? skin.verts : 0;
+      if (gear.verts > a) hero.costume.push({ part, mesh: opts.oneBody ? 'skin' : 'gear', first: offset + a, end: offset + gear.verts });
+      if (cloth.col.length > b * 4) hero.costume.push({ part, mesh: 'cloth', first: b, end: cloth.col.length / 4 });
+    };
+    trousers(W);
+    piece('boots', () => boots(W));
+    piece('coat', () => { coatUpper(W); sleeves(W); });
+    if (out.bracers) piece('bracers', () => bracers(W));
+    sashBelt(W);
+    if (W.courier) roadKit(W);
+    piece('coat', () => skirt(W));
+    if (out.scarf) scarf(W);
+    if (out.hat) piece('hat', () => hat(W));
+    if (out.hood) hood(W);
+    gangPieces(W);
+    tradePieces(W);
+    hero.anim.carry = out.held === 'longgun' || out.held === 'smg' || out.held === 'guandao' || out.held === 'beam' ? 'long' : out.held === 'vibro' || out.held === 'butterfly' || out.held === 'dart' || out.held === 'sabre' ? 'blade' : out.held ?? null;
+    if (out.sword) {
+      const sp = socketSpecs(rig).sheath, hb = rig.id.hips;
+      piece('scabbard', () => scabbard(W, sp.pos.clone().applyQuaternion(rig.restQ[hb]).add(rig.restPos[hb]), rig.restQ[hb].clone().multiply(sp.q)));
+    }
+  }
+  // Keep the mask last, after the flags, weapons and clothing. A broken
+  // mask then exposes the real animated face without swapping any meshes.
+  const beforeMask = gear.idx.length;
+  if (!opts.bare && out.mask) mask(W);
+  const maskIndices = gear.idx.length - beforeMask;
+  const mats = heroMaterial({ courier: W.courier });
+  hero.uniforms.push(mats.uniforms);
+  if (opts.oneBody && gear.tris) { join(skin, gear); gear.idx.length = 0; }
+  const wornGeo = gear.tris ? gear : skin;
+  const maskStart = wornGeo.idx.length - maskIndices;
+  if (opts.fittings) opts.fittings({ ...W, gear: wornGeo });
+  const bodyMesh = hero.addSkinned(skin, mats.material, 'skin');
+  // the head is its own mesh: it alone carries the face's morph targets and painted map
+  const face = opts.face ?? faceTexture(head.marks, p, out.hair, T.faceTex, seed, courier);
+  const hm = face ? heroMaterial({ face, hair: true, brim: W.courier ? rig.m.H + rig.m.sole - .11 * rig.m.hk : undefined }) : mats;
+  hm.uniforms.hairBody.value = 1 - 0.45 * head.marks.thin;
+  if (face) hero.uniforms.push(hm.uniforms);
+  hero.head = hero.addSkinned(head.geo, hm.material, 'head', head.morphs, head.morphNormals);
+  if (head.shade && face) { const sh = hero.addSkinned(head.shade, shadeMaterial(), 'eyeShade'); sh.castShadow = sh.receiveShadow = false; sh.renderOrder = 2; }
+  const worn = gear.tris ? hero.addSkinned(gear, mats.material, 'gear') : bodyMesh;
+  if (maskIndices) hero.mask = { geometry: worn.geometry, start: maskStart };
+  if (cloth.tris) {
+    // the cloth is worked hardest on the one the camera sits behind; a face in the crowd gets one look a step
+    if (tier !== 'hero') { hero.sim.passes = 3; if (tier !== 'heroPhone') hero.sim.parts = 1; }
+    hero.clothGPU = new ClothGPU(cloth.cols, cloth.rows);
+    hero.clothRows = cloth.row0;
+    const cm = heroMaterial({ cloth: hero.clothGPU, courier: W.courier });
+    hero.uniforms.push(cm.uniforms);
+    const mesh = new THREE.Mesh(cloth.toGeometry(), cm.material);
+    mesh.name = 'cloth'; mesh.castShadow = mesh.receiveShadow = true; mesh.frustumCulled = false; mesh.userData.lit = hero.lit; mesh.userData.neon = hero.neon; mesh.userData.gone = hero.gone;
+    hero.group.add(mesh); hero.meshes.push(mesh); hero.triangles += cloth.tris;
+  }
+  if (out.sword && !opts.bare) {
+    const sg = swordGeo(body.s);
+    const sm = new THREE.Mesh(sg.toGeometry(), mats.material);
+    sm.name = 'sword'; sm.castShadow = true;
+    hero.sword = sm; hero.triangles += sg.tris; hero.meshes.push(sm);
+    hero.setWeapon('sheathed');
+    const um = new THREE.Mesh(umbrellaGeo(body.s, tier === 'heroPhone').toGeometry(), mats.material);
+    um.name = 'umbrella'; um.castShadow = true; um.visible = false;
+    hero.umbrella = um; hero.sockets.gripR.add(um); hero.meshes.push(um);
+  }
+  // skin: older is drier and more mottled; a brim or a hood keeps the rain off a face
+  for (const u of hero.uniforms) { u.age.value = Math.min(1, Math.max(0, (p.age - 30) / 48)); }
+  if (face && !opts.bare && (out.hat || out.hood)) hm.uniforms.skinWet.value = 0.12;
+  hero.update(0);
+  return hero;
+}
+
+/** all of `b` into `a` */
+function join(a: Geo, b: Geo) {
+  const base = a.verts;
+  for (const k of ['pos', 'nrm', 'uv', 'uv1', 'col', 'si', 'sw', 'mat'] as const) { const to = a[k], from = b[k]; for (let i = 0; i < from.length; i++) to.push(from[i]); }
+  for (const i of b.idx) a.idx.push(base + i);
+}
+
+export { MORPHS };

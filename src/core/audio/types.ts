@@ -1,0 +1,53 @@
+// Shared audio types. The public surface is re-exported from src/core/audio.ts.
+
+export const SFX_IDS = [
+  // player movement
+  'step_stone', 'step_wet', 'step_wood', 'step_metal', 'jump', 'land', 'land_heavy', 'dodge', 'slide',
+  // traversal
+  'grapple_fire', 'grapple_hit', 'grapple_zip', 'grapple_release', 'umbrella_open', 'umbrella_close', 'glide_loop_start', 'wind_rush',
+  // melee
+  'jian_swing', 'jian_hit', 'jian_heavy', 'guandao_swing', 'guandao_hit', 'guandao_hook', 'ropedart_swing', 'ropedart_hit',
+  'parry', 'block', 'hit_armor', 'hit_metal', 'crit',
+  // ranged
+  'crossbow_shot', 'crossbow_charge', 'crossbow_chain', 'crossbow_reload', 'firework_launch', 'firework_whistle', 'firework_burst',
+  'thunder_shot', 'thunder_crack', 'dry_fire', 'weapon_swap', 'holster',
+  // enemies
+  'enemy_alert', 'enemy_swing', 'enemy_shot', 'enemy_die', 'jiangshi_hop', 'jiangshi_groan', 'drone_hum', 'drone_zap', 'flame_burst',
+  'lightning_strike', 'boss_roar', 'boss_slam', 'dragon_roar',
+  // player state
+  'hurt', 'death', 'heal', 'level_up', 'xp_tick', 'low_hp_beat',
+  // world + ui
+  'pickup', 'cash', 'chest_open', 'seal_relight', 'lever', 'door', 'bell', 'gong', 'lantern_pop', 'neon_buzz', 'blackout_down',
+  'blackout_up', 'thunder_far', 'thunder_near', 'monorail_pass', 'monorail_chime', 'cablecar', 'lift', 'dragon_line',
+  'ui_tap', 'ui_open', 'ui_close', 'ui_confirm', 'ui_deny', 'quest_accept', 'quest_step', 'quest_done', 'dialogue_blip', 'banner',
+] as const;
+
+export type SfxId = (typeof SFX_IDS)[number];
+
+export const LOOP_IDS = ['wind', 'glide', 'rain', 'monorail', 'zip', 'charge', 'furnace', 'storm', 'crowd', 'water'] as const;
+export type LoopId = (typeof LOOP_IDS)[number];
+
+export const MUSIC_MOODS = ['silence', 'title', 'peace', 'explore', 'tension', 'combat', 'boss', 'final_boss', 'victory'] as const;
+export type MusicMood = (typeof MUSIC_MOODS)[number];
+
+export interface Vec3 { x: number; y: number; z: number }
+
+export interface PlayOpts {
+  volume?: number;
+  pitch?: number;
+  /** world position for panning + distance falloff */
+  pos?: Vec3;
+  /** random pitch spread in semitones, default per sound */
+  spread?: number;
+  delay?: number;
+}
+
+export interface AudioStats {
+  state: string;
+  sfxVoices: number;
+  musicVoices: number;
+  ambienceVoices: number;
+  loops: number;
+  mood: MusicMood;
+  ambienceLevel: number;
+}

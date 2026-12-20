@@ -1,0 +1,67 @@
+# Ours, over lexicon.en.txt: small words as they are really said, and words CMUdict lacks. AX is the weak vowel.
+the DH AX | DH IY
+a AX | EY
+an AE N | AX N
+to T UW | T AX
+of AH V | AX V
+and AE N D | AX N D | AX N
+at AE T | AX T
+was W AA Z | W AX Z
+for F AO R | F ER
+from F R AH M | F R AX M
+you Y UW | Y AX
+your Y AO R | Y ER
+them DH EH M | DH AX M
+than DH AE N | DH AX N
+grandpa G R AE N D P AA | G R AE M P AA
+grandma G R AE N D M AA | G R AE M AA
+anybody EH N IY B AA D IY | EH N IY B AX D IY
+perfect P ER F AX K T | P ER F EH K T
+yeah Y EH AX | Y AE
+ahem AX HH EH M
+argh AA R | AA R G
+aargh AA R | AA R G
+aaargh AA R | AA R G
+awnings AO N IH NG Z
+taiping T AY P IH NG
+underdeck AH N D ER D EH K
+selector S AX L EH K T ER
+footbridge F UH T B R IH JH
+backswing B AE K S W IH NG
+stairhead S T EH R HH EH D
+condensers K AX N D EH N S ER Z
+speaks S P IY K S
+pigeons P IH JH AX N Z
+likes L AY K S
+property P R AA P ER T IY
+biscuit B IH S K AX T
+rattles R AE T AX L Z
+tried T R AY D
+opening OW P AX N IH NG | OW P N IH NG
+report R IH P AO R T
+post P OW S T
+losses L AO S IH Z
+kid K IH D
+palm P AA M
+fair F EH R
+point P OY N T
+recording R IH K AO R D IH NG
+heavier HH EH V IY ER
+scale S K EY L
+worth W ER TH
+scraped S K R EY P T
+happened HH AE P AX N D
+message M EH S AX JH
+court K AO R T
+track T R AE K
+price P R AY S
+underwater AH N D ER W AO T ER
+longer L AO NG G ER
+breath B R EH TH
+answer AE N S ER
+tape T EY P
+notices N OW T AX S IH Z
+speak S P IY K
+talking T AO K IH NG
+instructions IH N S T R AH K SH AX N Z
+any EH N IY

@@ -1,0 +1,619 @@
+// The one Web Audio graph. Effects, ambience and music are synthesised from code (ported from V1's
+// src/core/audio.ts); speech is clips, streamed in by bank of lines (lines.ts) and placed by speech.ts.
+//
+//   effects  -> sfxVol -> under -+-> master -> glue comp -> limiter -> out
+//                                +-> send -> reverb -> master
+//   ui       -> uiVol ------------> master
+//   music    -> musicVol -> duck -> under -> master (and a little reverb)
+//   ambience -> ambVol -> duck -> under -> master (and reverb)
+//   speech   -> speechVol ---------> master (and reverb)
+//
+// `duck` is the dip under a big effect; `under` is the dip while someone speaks.
+
+import { Ambience, LOOP_BUS, Rig, bedReverb, buildLoop, type BedId } from './ambience';
+import type { WorkSound } from './work-sounds';
+import { Bank } from './bank';
+import { Music } from './music';
+import { RECIPES } from './sfx';
+import { SpeechDesk, type Placed, type Speaking } from './speech';
+import { S } from './synth';
+import { type AudioStats, LOOP_IDS, type LoopId, MUSIC_MOODS, type MusicMood, type PlayOpts, SFX_IDS, type SfxId, type Stratum, type Vec3 } from './types';
+import { VoicePool, clamp, fin, quiet, rand, report, setErrorHook } from './voice';
+
+export { SFX_IDS, LOOP_IDS, MUSIC_MOODS, setErrorHook };
+export type { SfxId, LoopId, MusicMood, PlayOpts, AudioStats, Vec3, Speaking, Stratum };
+
+/** what plays at once, and how long the reverb is: a phone has less to spend */
+const LIMITS = { phone: { sfx: 16, ambience: 8, speech: 3, reverb: 1.4 }, desktop: { sfx: 24, ambience: 14, speech: 6, reverb: 2.4 } } as const;
+/** how far the rest steps back: nobody speaks, street talk, the story speaks */
+const UNDER = { music: [1, 0.85, 0.35], amb: [1, 0.9, 0.5], sfx: [1, 1, 0.65] } as const;
+/** it stays back this long (s) after a line, so it does not pump between two */
+const UNDER_HOLD = 0.6;
+const RATE_LIMIT = 0.03;
+const LOOKAHEAD = 0.15;
+
+interface Volumes {
+  master: number;
+  music: number;
+  sfx: number;
+  ambience: number;
+  speech: number;
+}
+
+interface LoopState {
+  rig: Rig | null;
+  gain: number;
+  pitch: number;
+  appliedGain: number;
+  appliedPitch: number;
+  silentSince: number;
+}
+
+/** what iOS takes as the player's leave to make sound: a finger coming up, not going down */
+export const GESTURES = ['touchend', 'pointerup', 'mousedown', 'keydown'] as const;
+
+type Ctor = new (opts?: AudioContextOptions) => AudioContext;
+
+export class AudioEngine {
+  private ctx: AudioContext | null = null;
+  private bank: Bank | null = null;
+  private failed = false;
+  private everRan = false;
+  private userSuspended = false;
+  private unlocking: Promise<void> | null = null;
+
+  // graph
+  private master!: GainNode;
+  private sfxWorld!: GainNode;
+  private sfxVol!: GainNode;
+  private uiVol!: GainNode;
+  private musicVol!: GainNode;
+  private musicDuck!: GainNode;
+  private ambVol!: GainNode;
+  private ambDuck!: GainNode;
+  private sfxUnder!: GainNode;
+  private musicUnder!: GainNode;
+  private ambUnder!: GainNode;
+  private speechVol!: GainNode;
+  private speechSend!: GainNode;
+  private sfxSend!: GainNode;
+  private ambSend!: GainNode;
+
+  private music: Music | null = null;
+  private amb: Ambience | null = null;
+  private desk: SpeechDesk | null = null;
+  private under: 0 | 1 | 2 = 0;
+  private spokeAt = -9;
+  private readonly limits: (typeof LIMITS)[keyof typeof LIMITS];
+  private readonly sfx: VoicePool;
+  private readonly lastPlay = new Map<SfxId, number>();
+  private readonly loops = new Map<LoopId, LoopState>();
+  private deadRigs: { rig: Rig; at: number }[] = [];
+  private lastDuck = 0;
+
+  // desired state (kept before unlock, applied after)
+  private vol: Volumes = { master: 0.9, music: 0.55, sfx: 0.9, ambience: 0.6, speech: 1 };
+  private muted = false;
+  private mood: MusicMood = 'silence';
+  private intensity = 0;
+  private bed: BedId | null = null;
+  workshops = false;
+  private reverb = 0.35;
+  private lpos: Vec3 = { x: 0, y: 0, z: 0 };
+  private lright: Vec3 = { x: 1, y: 0, z: 0 };
+  private lfwd: Vec3 = { x: 0, y: 0, z: -1 };
+
+  constructor(tier: keyof typeof LIMITS = 'desktop') {
+    this.limits = LIMITS[tier];
+    // A pile of footsteps or impacts should not cut off a warning in flight.
+    this.sfx = new VoicePool(this.limits.sfx, 'oldest', tag => tag.startsWith('tell_'));
+  }
+
+  get unlocked(): boolean {
+    return !!this.ctx && this.everRan;
+  }
+
+  /** must be called from a user gesture; safe to call repeatedly */
+  unlock(): Promise<void> {
+    try {
+      if (this.failed) return Promise.resolve();
+      if (!this.ctx) {
+        const C = ((globalThis as { AudioContext?: Ctor }).AudioContext ?? (globalThis as { webkitAudioContext?: Ctor }).webkitAudioContext) as Ctor | undefined;
+        if (!C) {
+          this.failed = true;
+          return Promise.resolve();
+        }
+        let ctx: AudioContext;
+        try {
+          ctx = new C({ latencyHint: 'interactive' });
+        } catch {
+          ctx = new C();
+        }
+        this.ctx = ctx;
+        this.build(ctx);
+        this.installGestureRecovery();
+      }
+      const ctx = this.ctx;
+      this.userSuspended = false;
+      if (ctx.state === 'running' && this.everRan) return Promise.resolve();
+      if (this.unlocking) return this.unlocking;
+      // iOS: a silent buffer started inside the gesture fully unlocks output
+      quiet(() => {
+        const b = ctx.createBuffer(1, 1, ctx.sampleRate || 44100);
+        const s = ctx.createBufferSource();
+        s.buffer = b;
+        s.connect(ctx.destination);
+        s.start(0);
+        s.onended = () => quiet(() => s.disconnect());
+      });
+      if (ctx.state === 'running') {
+        this.everRan = true;
+        return Promise.resolve();
+      }
+      let resumed: Promise<void>;
+      try { resumed = ctx.resume(); }
+      catch (e) {
+        report(e);
+        return Promise.resolve();
+      }
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      this.unlocking = Promise.race([
+        Promise.resolve(resumed).catch(() => {}),
+        new Promise<void>(resolve => { timer = setTimeout(resolve, 1500); }),
+      ]).then(() => {
+        clearTimeout(timer);
+        this.unlocking = null;
+        if (ctx.state === 'running') this.everRan = true;
+      });
+      return this.unlocking;
+    } catch (e) {
+      report(e);
+      this.failed = true;
+      return Promise.resolve();
+    }
+  }
+
+  private build(ctx: AudioContext): void {
+    this.bank = new Bank(ctx);
+    const gain = (v: number, to?: AudioNode): GainNode => {
+      const g = ctx.createGain();
+      g.gain.value = v;
+      if (to) g.connect(to);
+      return g;
+    };
+    // master chain: glue compressor -> brickwall-ish limiter
+    const glue = ctx.createDynamicsCompressor();
+    glue.threshold.value = -18;
+    glue.knee.value = 10;
+    glue.ratio.value = 3;
+    glue.attack.value = 0.006;
+    glue.release.value = 0.22;
+    const lim = ctx.createDynamicsCompressor();
+    lim.threshold.value = -2.5;
+    lim.knee.value = 0;
+    lim.ratio.value = 20;
+    lim.attack.value = 0.001;
+    lim.release.value = 0.12;
+    glue.connect(lim);
+    lim.connect(ctx.destination);
+    this.master = gain(this.muted ? 0 : this.vol.master, glue);
+
+    const verb = ctx.createConvolver();
+    verb.normalize = false;
+    verb.buffer = this.bank.makeIR(ctx, this.limits.reverb);
+    const verbRet = gain(0.9, this.master);
+    verb.connect(verbRet);
+
+    this.sfxUnder = gain(1, this.master);
+    this.sfxVol = gain(this.vol.sfx, this.sfxUnder);
+    this.sfxWorld = gain(1, this.sfxVol);
+    this.sfxSend = gain(this.reverb, verb);
+    this.sfxUnder.connect(this.sfxSend);
+    this.uiVol = gain(this.vol.sfx, this.master);
+
+    this.musicVol = gain(this.vol.music);
+    this.musicUnder = gain(1, this.master);
+    this.musicDuck = gain(1, this.musicUnder);
+    this.musicVol.connect(this.musicDuck);
+    const musicSend = gain(0.3, verb);
+    this.musicUnder.connect(musicSend);
+
+    this.ambVol = gain(this.vol.ambience);
+    this.ambUnder = gain(1, this.master);
+    this.ambDuck = gain(1, this.ambUnder);
+    this.ambVol.connect(this.ambDuck);
+    this.ambSend = gain(this.reverb * 0.7, verb);
+    this.ambUnder.connect(this.ambSend);
+
+    this.speechVol = gain(this.vol.speech, this.master);
+    this.speechSend = gain(this.reverb * 0.35, verb); // a voice in the same room, still easy to follow
+    this.speechVol.connect(this.speechSend);
+    this.desk = new SpeechDesk(ctx, this.speechVol, this.limits.speech, (at, main) => this.placeVoice(at, main));
+
+    this.music = new Music(ctx, this.bank, this.musicVol, (m) => {
+      if (this.mood === m && m === 'victory') this.setMood('peace');
+    });
+    this.amb = new Ambience(ctx, this.bank, this.ambVol, this.limits.ambience);
+
+    ctx.onstatechange = () => {
+      if (ctx.state === 'running') this.everRan = true;
+    };
+
+    const now = ctx.currentTime;
+    if (this.mood !== 'silence') this.music.setMood(this.mood, now);
+    this.music.target = this.intensity;
+    this.amb.set(this.bed, now);
+  }
+
+  /** iOS interruptions (calls, Siri, other audio) leave the context 'interrupted'/'suspended'; recover on the next touch */
+  private installGestureRecovery(): void {
+    const d = (globalThis as { document?: Document }).document;
+    if (!d || typeof d.addEventListener !== 'function') return;
+    const kick = () => {
+      const ctx = this.ctx;
+      if (!ctx || this.userSuspended) return;
+      if ((ctx.state as string) !== 'running' && (ctx.state as string) !== 'closed') void this.unlock();
+    };
+    for (const ev of GESTURES) quiet(() => d.addEventListener(ev, kick, { capture: true, passive: true }));
+  }
+
+  private ready(): AudioContext | null {
+    const c = this.ctx;
+    if (!c || !this.bank || c.state === 'closed') return null;
+    return c;
+  }
+
+  // ---------------------------------------------------------------- sfx
+
+  play(id: SfxId, opts?: PlayOpts): void {
+    try {
+      const ctx = this.ready();
+      if (!ctx || this.muted || this.userSuspended || (ctx.state as string) !== 'running') return;
+      const rec = RECIPES[id];
+      if (!rec) return;
+      const now = ctx.currentTime;
+      const t = now + Math.max(0, fin(opts?.delay, 0)) + (rec.ui ? 0 : rand(0, 0.006));
+      const last = this.lastPlay.get(id);
+      if (last !== undefined && Math.abs(t - last) < RATE_LIMIT) return;
+
+      let gain = clamp(fin(opts?.volume, 1), 0, 4) * (rec.g ?? 1);
+      const spread = Math.max(0, fin(opts?.spread, rec.sp ?? 0.5));
+      const pitch = clamp(fin(opts?.pitch, 1), 0.1, 8) * Math.pow(2, (rand(-1, 1) * spread) / 12);
+
+      let pan = 0;
+      let lp = 0;
+      const pos = opts?.pos;
+      if (pos && !rec.ui && Number.isFinite(pos.x) && Number.isFinite(pos.y) && Number.isFinite(pos.z)) {
+        const p = this.hear(pos, rec.ref ?? 4, 1);
+        gain *= p.gain; pan = p.pan; lp = p.lp;
+        if (gain < 0.006) return; // inaudible: don't spend a voice
+      }
+      this.lastPlay.set(id, t);
+
+      this.sfx.prune(now);
+      const v = this.sfx.alloc(ctx, now, t, id, gain);
+      let head: AudioNode = v.out;
+      if (lp) {
+        const f = v.track(ctx.createBiquadFilter());
+        f.type = 'lowpass';
+        f.frequency.value = lp;
+        head.connect(f);
+        head = f;
+      }
+      if (pan && typeof ctx.createStereoPanner === 'function') {
+        const p = v.track(ctx.createStereoPanner());
+        p.pan.value = pan;
+        head.connect(p);
+        head = p;
+      }
+      head.connect(rec.ui ? this.uiVol : this.sfxWorld);
+      rec.fn(new S(ctx, this.bank!, v, t, pitch));
+      if (rec.duck) this.duck(rec.duck * clamp(gain, 0, 1), t);
+    } catch (e) {
+      report(e);
+    }
+  }
+
+  /** `ref`: full loudness up to here (m); `fall`: how fast it goes after that */
+  private hear(pos: Vec3, ref: number, fall: number): Placed {
+    const dx = pos.x - this.lpos.x, dy = pos.y - this.lpos.y, dz = pos.z - this.lpos.z;
+    const d = Math.sqrt(dx * dx + dy * dy + dz * dz);
+    const gain = d > ref ? ref / (ref + (d - ref) * fall) : 1;
+    if (d <= 0.5) return { gain, pan: 0, lp: 0 };
+    const r = this.lright, f = this.lfwd;
+    const pan = clamp(((dx * r.x + dz * r.z) / d) * 0.85, -0.85, 0.85);
+    const behind = (dx * f.x + dz * f.z) / d < -0.3;
+    const far = d > ref * 3 ? 18000 / (1 + (d - ref * 3) / 12) : 20000;
+    const lp = Math.max(500, behind ? far * 0.45 : far);
+    return { gain, pan, lp: lp > 16000 ? 0 : lp };
+  }
+  private placeVoice(at: Vec3 | null, main: boolean): Placed {
+    if (!at) return { gain: 1, pan: 0, lp: 0 };
+    if (!main) return this.hear(at, 2.5, 1.2);
+    // the story's lines come from where they are said, but are never lost to distance or a turned back
+    const p = this.hear(at, 6, 0.5);
+    return { gain: Math.max(0.6, p.gain), pan: p.pan * 0.6, lp: 0 };
+  }
+
+  // ---------------------------------------------------------------- speech
+
+  /** Once a frame: every line that is on, and where it is. `running`: false while the game's time stands still. */
+  speech(list: readonly Speaking[], running = true): void {
+    try {
+      const ctx = this.ready();
+      if (!ctx || !this.desk || this.userSuspended || (ctx.state as string) !== 'running') return;
+      const now = ctx.currentTime;
+      this.desk.frame(list, running, now);
+      const is = this.vol.speech > 0 ? this.desk.speaking : 0;
+      if (is) this.spokeAt = now;
+      const under = this.vol.speech === 0 || is >= this.under || now - this.spokeAt > UNDER_HOLD ? is : this.under;
+      if (under === this.under) return;
+      const tc = under > this.under ? 0.07 : 0.45;
+      this.under = under;
+      for (const [g, v] of [[this.musicUnder, UNDER.music], [this.ambUnder, UNDER.amb], [this.sfxUnder, UNDER.sfx]] as const) g.gain.setTargetAtTime(v[under], now, tc);
+    } catch (e) {
+      report(e);
+    }
+  }
+  /** seconds from the graph's clock to the ear, where the browser says: lips wait for it (a Bluetooth headset is far behind) */
+  get latency(): number {
+    const c = this.ctx as (AudioContext & { outputLatency?: number }) | null;
+    return c ? clamp(fin(c.outputLatency, 0) || fin(c.baseLatency, 0), 0, 0.4) : 0;
+  }
+
+  private duck(amount: number, t: number): void {
+    if (amount < 0.05 || t - this.lastDuck < 0.08) return;
+    this.lastDuck = t;
+    const d = 1 - clamp(amount, 0, 0.7);
+    for (const g of [this.musicDuck.gain, this.ambDuck.gain]) {
+      quiet(() => {
+        g.cancelScheduledValues(t);
+        g.setTargetAtTime(d, t, 0.015);
+        g.setTargetAtTime(1, t + 0.18, 0.35);
+      });
+    }
+  }
+
+  // ---------------------------------------------------------------- loops
+
+  loop(id: LoopId, gain: number, pitch?: number): void {
+    try {
+      if (!LOOP_BUS[id]) return;
+      let st = this.loops.get(id);
+      if (!st) {
+        st = { rig: null, gain: 0, pitch: 1, appliedGain: -1, appliedPitch: -1, silentSince: 0 };
+        this.loops.set(id, st);
+      }
+      st.gain = clamp(fin(gain, 0), 0, 2);
+      if (pitch !== undefined) st.pitch = clamp(fin(pitch, 1), 0.25, 4);
+    } catch (e) {
+      report(e);
+    }
+  }
+
+  private updateLoops(ctx: AudioContext, now: number): void {
+    for (let i = this.deadRigs.length - 1; i >= 0; i--) {
+      if (now > this.deadRigs[i].at) {
+        this.deadRigs[i].rig.dispose();
+        this.deadRigs.splice(i, 1);
+      }
+    }
+    for (const [id, st] of this.loops) {
+      if (st.gain > 0.001 && !st.rig && !this.muted) {
+        st.rig = new Rig(ctx, this.bank!, LOOP_BUS[id] === 'amb' ? this.ambVol : this.sfxWorld, 0);
+        buildLoop(id, st.rig);
+        st.appliedGain = -1;
+        st.appliedPitch = -1;
+      }
+      const r = st.rig;
+      if (!r) continue;
+      const tc = id === 'charge' || id === 'zip' ? 0.04 : id === 'wind' || id === 'glide' ? 0.1 : 0.3;
+      if (Math.abs(st.gain - st.appliedGain) > 0.005) {
+        r.out.gain.setTargetAtTime(st.gain, now, st.gain === 0 ? tc * 1.5 : tc);
+        st.appliedGain = st.gain;
+      }
+      if (Math.abs(st.pitch - st.appliedPitch) > 0.005) {
+        r.setPitch(st.pitch, now, tc);
+        st.appliedPitch = st.pitch;
+      }
+      if (st.gain <= 0.001) {
+        if (!st.silentSince) st.silentSince = now;
+        else if (now - st.silentSince > 1.5) {
+          r.stop(now + 0.05);
+          this.deadRigs.push({ rig: r, at: now + 0.2 });
+          st.rig = null;
+          st.silentSince = 0;
+        }
+      } else st.silentSince = 0;
+    }
+  }
+
+  // ---------------------------------------------------------------- world state
+
+  setListener(pos: Vec3, forward: Vec3): void {
+    try {
+      if (!pos || !forward) return;
+      this.lpos = { x: fin(pos.x, 0), y: fin(pos.y, 0), z: fin(pos.z, 0) };
+      let fx = fin(forward.x, 0), fz = fin(forward.z, -1);
+      const l = Math.hypot(fx, fz);
+      if (l < 1e-4) return;
+      fx /= l;
+      fz /= l;
+      this.lfwd = { x: fx, y: 0, z: fz };
+      this.lright = { x: -fz, y: 0, z: fx };
+    } catch (e) {
+      report(e);
+    }
+  }
+
+  /** A physical source in the district bed. Speech ducks these alongside
+   * rain and room tone. Combat voices have their own reserved pool. */
+  work(id: WorkSound, pos: Vec3, gain: number, pitch = 1): void {
+    if (!this.amb || this.muted || !this.vol.ambience || this.ctx?.state !== 'running') return;
+    const p=this.hear(pos,5,1.35);
+    if (p.gain*gain < .019) return;
+    this.amb.nearby(id,p.gain*gain,p.pan,p.lp,pitch);
+  }
+
+  /** the bed of the District or stratum the hero is in, or none; it crosses over by itself. Also sets the reverb to that bed's. */
+  setAmbience(id: BedId | null): void {
+    try {
+      if (id === this.bed) return; // cheap when called every frame
+      this.bed = id;
+      if (id) this.setReverb(bedReverb(id));
+      const ctx = this.ready();
+      if (ctx && this.amb) this.amb.set(id, ctx.currentTime);
+    } catch (e) {
+      report(e);
+    }
+  }
+
+  /** reverb send for sfx + ambience, 0..1 (wells and the sump are echoey) */
+  setReverb(amount: number): void {
+    try {
+      const r = clamp(fin(amount, this.reverb), 0, 1);
+      if (Math.abs(r - this.reverb) < 1e-3) return;
+      this.reverb = r;
+      const ctx = this.ready();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      this.sfxSend.gain.setTargetAtTime(this.reverb, now, 0.4);
+      this.ambSend.gain.setTargetAtTime(this.reverb * 0.7, now, 0.4);
+      this.speechSend.gain.setTargetAtTime(this.reverb * 0.35, now, 0.4);
+    } catch (e) {
+      report(e);
+    }
+  }
+
+  setMood(mood: MusicMood): void {
+    try {
+      if (!MUSIC_MOODS.includes(mood)) return;
+      this.mood = mood;
+      const ctx = this.ready();
+      if (ctx && this.music) this.music.setMood(mood, ctx.currentTime);
+    } catch (e) {
+      report(e);
+    }
+  }
+
+  get currentMood(): MusicMood {
+    return this.mood;
+  }
+
+  setIntensity(v: number): void {
+    this.intensity = clamp(fin(v, 0), 0, 1);
+    if (this.music) this.music.target = this.intensity;
+  }
+
+  setVolumes(v: Partial<Volumes>): void {
+    try {
+      for (const k of ['master', 'music', 'sfx', 'ambience', 'speech'] as const) {
+        if (v[k] !== undefined) this.vol[k] = clamp(fin(v[k], this.vol[k]), 0, 2);
+      }
+      this.applyVolumes(0.05);
+    } catch (e) {
+      report(e);
+    }
+  }
+
+  setMuted(m: boolean): void {
+    this.muted = !!m;
+    this.applyVolumes(0.03);
+  }
+
+  private appliedVol = '';
+  private applyVolumes(tc: number): void {
+    const ctx = this.ready();
+    if (!ctx) return;
+    const key = `${this.muted}|${this.vol.master}|${this.vol.music}|${this.vol.sfx}|${this.vol.ambience}|${this.vol.speech}`;
+    if (key === this.appliedVol) return; // cheap when called every frame
+    this.appliedVol = key;
+    const now = ctx.currentTime;
+    quiet(() => {
+      this.master.gain.setTargetAtTime(this.muted ? 0 : this.vol.master, now, tc);
+      this.sfxVol.gain.setTargetAtTime(this.vol.sfx, now, tc);
+      this.uiVol.gain.setTargetAtTime(this.vol.sfx, now, tc);
+      this.musicVol.gain.setTargetAtTime(this.vol.music, now, tc);
+      this.ambVol.gain.setTargetAtTime(this.vol.ambience, now, tc);
+      this.speechVol.gain.setTargetAtTime(this.vol.speech, now, tc);
+    });
+  }
+
+  /** call when the page is hidden */
+  suspend(): void {
+    try {
+      this.userSuspended = true;
+      const ctx = this.ctx;
+      if (!ctx) return;
+      const p = ctx.suspend();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    } catch (e) {
+      report(e);
+    }
+  }
+
+  /** call when the page is shown again (iOS may still need a gesture; the next touch recovers it) */
+  resume(): void {
+    try {
+      this.userSuspended = false;
+      const ctx = this.ctx;
+      if (!ctx) return;
+      const p = ctx.resume();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    } catch (e) {
+      report(e);
+    }
+  }
+
+  /** call every frame: schedules music + ambience ahead, smooths loops, frees finished voices */
+  update(dt: number): void {
+    try {
+      const ctx = this.ready();
+      if (!ctx || this.userSuspended || (ctx.state as string) !== 'running') return;
+      this.everRan = true;
+      const now = ctx.currentTime;
+      const d = clamp(fin(dt, 1 / 60), 0, 0.5);
+      // survive frame hitches: look further ahead when frames are long
+      const ahead = clamp(d * 1.5 + 0.05, LOOKAHEAD, 0.4);
+      this.sfx.prune(now);
+      this.music?.tick(now, now + ahead, d);
+      this.amb?.tick(now, now + ahead, this.workshops);
+      this.updateLoops(ctx, now);
+    } catch (e) {
+      report(e);
+    }
+  }
+
+  /** debug / test counters */
+  stats(): AudioStats {
+    let loops = 0;
+    for (const st of this.loops.values()) if (st.rig) loops++;
+    return {
+      state: this.ctx ? (this.ctx.state as string) : this.failed ? 'unavailable' : 'locked',
+      sfxVoices: this.sfx.count,
+      musicVoices: this.music?.voices ?? 0,
+      ambienceVoices: this.amb?.voices ?? 0,
+      loops,
+      mood: this.mood,
+      ambience: this.bed,
+      speech: this.desk?.count ?? 0,
+    };
+  }
+}
+
+/** no sound from anything that is not a person playing: tests, captures, other agents' browsers */
+export const wantsSilence = (q: URLSearchParams, automated: boolean): boolean => automated || q.get('mute') === '1';
+
+/** The page's side: sound starts at the first touch or key, and stops when the page is put away. */
+export function listenToPage(a: AudioEngine, doc: Document, win: Window): void {
+  const first = () => {
+    if (doc.visibilityState === 'hidden') return;
+    void a.unlock().then(() => { if (a.unlocked) for (const ev of GESTURES) doc.removeEventListener(ev, first, true); });
+  };
+  for (const ev of GESTURES) doc.addEventListener(ev, first, { capture: true, passive: true });
+  const seen = () => { if (doc.visibilityState === 'hidden') a.suspend(); else a.resume(); };
+  doc.addEventListener('visibilitychange', seen);
+  // (Safari can put a page away, and bring it back from its cache, without the event above)
+  win.addEventListener('pagehide', () => a.suspend());
+  win.addEventListener('pageshow', seen);
+}

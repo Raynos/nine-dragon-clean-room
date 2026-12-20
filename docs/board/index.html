@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nine Dragon City redesign</title>
+<meta name="claude:search" content="A design board for the redesign of a hyper-vertical Chinese cyberpunk game zone. It shows realistic painted mockups of four views beside frames from the current build, the decisions made for the new zone, the height bands of the city, lessons from twelve games with vertical cities, and the outline of the rebuild plan. Dark, rain-soaked neon look; reads like a game studio's pitch board.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#101317;--panel:#171b21;--ink:#ece8e1;--dim:#a39f98;--red:#d23a2e;--jade:#3a9c8c;--line:#2a3038}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{line-height:1.05;margin:0}
+h1{font-size:clamp(34px,6vw,56px);font-weight:800}
+h1 span{font-family:"Noto Serif TC",serif;font-weight:700}
+h2{font-size:clamp(26px,3.6vw,38px);font-weight:800;margin-bottom:10px}
+h3{font-size:19px;font-weight:600;margin-bottom:6px}
+p{margin:0 0 10px;max-width:70ch}
+a{color:var(--ink)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:rgba(16,19,23,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:18px;padding:12px max(5vw,16px);overflow-x:auto;white-space:nowrap}
+nav a{text-decoration:none;color:var(--dim);font-weight:600}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+.hero{position:relative;min-height:min(78vh,760px);display:flex;align-items:flex-end;background:#000}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92}
+.hero .cap{position:relative;padding:max(5vw,16px);background:linear-gradient(transparent,rgba(10,12,15,.92) 40%);width:100%}
+.hero .cap p{color:#d8d3cb;font-size:18px}
+.lede{font-size:18px}
+.mark{color:var(--red);font-weight:700}
+.view{border-top:1px solid var(--line);padding-top:28px;margin-top:28px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:14px;align-items:start;max-width:900px;margin-top:14px}
+.col{display:grid;gap:14px}
+.tag{font-size:13px;color:var(--dim);margin:6px 0 0}
+.before{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,2fr);gap:14px;align-items:start;max-width:760px;margin-top:14px;opacity:.9}
+.before img{filter:saturate(.85)}
+.note{border-left:3px solid var(--red);padding-left:12px;color:var(--dim)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.card{background:var(--panel);padding:18px;border-radius:6px}
+.card p{color:#cfcac2;margin:0}
+.k{color:var(--dim);font-size:14px}
+.strata{display:grid;gap:4px;margin-top:14px}
+.st{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;align-items:stretch}
+.st b{font-size:14px;color:var(--dim);padding-top:10px;text-align:right}
+.st div{padding:10px 14px;border-radius:4px;color:#f3efe8}
+.steps{display:grid;gap:10px;counter-reset:s}
+.step{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;background:var(--panel);padding:16px;border-radius:6px}
+.step b{color:var(--red)}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:6px}
+table{border-collapse:collapse;width:100%}
+td,th{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:600}
+.scroll{overflow-x:auto}
+footer{color:var(--dim);font-size:14px}
+@media(max-width:700px){.pair{grid-template-columns:minmax(0,1fr)}.before{grid-template-columns:minmax(0,1fr) minmax(0,.6fr)}.step{grid-template-columns:minmax(0,1fr)}.st{grid-template-columns:70px minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--dim)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="hero">
+  <img src="m/arrival-square-d.jpg" alt="Mockup, desktop: the arrival square in the new Nine Dragon City, with the city mass rising above and canyons dropping below">
+  <div class="cap"><div class="wrap">
+    <h1>Nine Dragon City <span>九龍城</span></h1>
+    <p>The zone is being redesigned. The current build stacks nine flat slabs around a round hole. The new city is one solid, hyper-vertical mass, rendered realistically.</p>
+  </div></div>
+</header>
+<nav><div class="scroll">
+  <a href="#mockups">Mockups</a><a href="#decided">Decided</a><a href="#strata">Height</a><a href="#research">Research</a><a href="#plan">Plan</a><a href="#open">Still open</a>
+</div></nav>
+
+<section class="band" id="mockups"><div class="wrap">
+  <h2>Four views of the new city</h2>
+  <p class="lede">Painted by Codex from the new zone description. Each one started from a still of the current build, shown smaller underneath, which set the hero and the touch HUD. The composition is free and the world is rebuilt. Mockups are redone up to five rounds until they match the brief.</p>
+  <div id="views"></div>
+</div></section>
+
+<section class="band" id="decided" style="background:var(--panel)"><div class="wrap">
+  <h2>What is decided</h2>
+  <p class="lede">Everything below is now in <code>ZONE-DESCRIPTION.md</code>, <code>GLOSSARY.md</code> and two decision records.</p>
+  <div class="grid" id="decisions"></div>
+</div></section>
+
+<section class="band" id="strata"><div class="wrap">
+  <h2>Height has character, not floors</h2>
+  <p class="lede">This first cut for the grey-box comes from the research synthesis. Streets lean and climb across these bands; nothing is a deck. Heroes start where the roads come in, at 250 m. The level bands run down to the Undercity first, then up to the Heights.</p>
+  <div class="strata" id="bands"></div>
+</div></section>
+
+<section class="band" id="research" style="background:var(--panel)"><div class="wrap">
+  <h2>Twelve games, one verdict: no slabs, no hole</h2>
+  <p class="lede">Each game got a sourced report in <code>docs/research/vertical-cities/</code>. Every one avoids full-width floors, and eight name the single central void as the thing to avoid.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Game</th><th>What we take</th></tr></thead><tbody id="games"></tbody></table></div>
+</div></section>
+
+<section class="band" id="plan"><div class="wrap">
+  <h2>How the rebuild runs</h2>
+  <p class="lede">Settled: V2 gets a new source tree in this repo, on <code>WebGPURenderer</code> after a spike. The bar is <span class="mark">8 in every category</span> of a fresh blind review. Opus leads, with up to 2 Fable look agents and up to 3 Opus subagents. Codex paints targets and plays blind.</p>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section class="band" id="open" style="background:var(--panel)"><div class="wrap">
+  <h2>Still open</h2>
+  <ul id="open-list"></ul>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <p>Mockups are paintings, not renders: they set direction for form, density and material and never set light values. Sources: <code>docs/mockups/</code>, <code>docs/media/zone/</code>, <code>tools/mockup/</code>.</p>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const views=[
+ {id:'arrival-square',src:'square',t:'The arrival square',d:'Where the roads come in, halfway up, and where a level 1 hero starts: stalls, a shrine and the bounty wall on a ledge, with the city rising above and dropping into canyons below.'},
+ {id:'up-a-canyon',src:'needle-tower',t:'Up a canyon',d:'A street at the bottom of a canyon cut through the mass, looking up past bridges, signs and a monorail through a tower to a strip of sky and the Spire.'},
+ {id:'down-the-throat',src:'the-leap',t:'Down the Dragon\'s Throat',d:'The full-height dive well, narrow and off-centre, with bridges, a lift and catch nets on its walls.',n:'Round 1\'s landscape take drew a wide canyon; round 2 (shown) is the narrow slot. The first take is kept in docs/mockups/rejected/.'},
+ {id:'walled-city-alley',src:'rat-alley',t:'A Walled City alley',d:'An alley running through buildings: a dentist\'s neon, a noodle counter, pipes and dripping AC units, and stairs climbing into the next band.'}
+];
+document.getElementById('views').innerHTML=views.map(v=>`
+ <div class="view">
+  <h3>${esc(v.t)}</h3><p>${esc(v.d)}</p>${v.n?`<p class="note">${esc(v.n)}</p>`:''}
+  <figure style="margin:0"><img loading="lazy" src="m/${v.id}-d.jpg" alt="${esc(v.t)} mockup, desktop"><p class="tag">New, desktop</p></figure>
+  <div class="pair">
+   <figure style="margin:0"><img loading="lazy" src="m/${v.id}-p.jpg" alt="${esc(v.t)} mockup, portrait"><p class="tag">New, portrait phone</p></figure>
+   <figure style="margin:0"><img loading="lazy" src="m/${v.id}-l.jpg" alt="${esc(v.t)} mockup, landscape"><p class="tag">New, landscape phone</p></figure>
+  </div>
+  <div class="before">
+   <figure style="margin:0"><img loading="lazy" src="s/${v.src}-d.jpg" alt="Current build, desktop"><p class="tag">Current build, desktop</p></figure>
+   <figure style="margin:0"><img loading="lazy" src="s/${v.src}-p.jpg" alt="Current build, portrait"><p class="tag">Current build, portrait</p></figure>
+   <figure style="margin:0"><img loading="lazy" src="s/${v.src}-l.jpg" alt="Current build, landscape"><p class="tag">Current build, landscape</p></figure>
+  </div>
+ </div>`).join('');
+
+const dec=[
+ ['Name','Nine Dragon City (九龍城). 九龍 is Kowloon, "nine dragons"; the "stack" is gone.'],
+ ['Built on three real places','The Kowloon Walled City, Chongqing (the "8D" city) and Cyberpunk 2077\'s Night City.'],
+ ['One mass','No floors, no slabs, no sky screens. The ground is local, streets climb from band to band, and narrow wells and canyons are the only gaps.'],
+ ['Bottom and top','The Undercity at the bottom is dry: tunnels, foundations and the old fort, and it never sees the sky. The Heights at the top are the only open sky, crowned by one lit Spire you glimpse from everywhere below.'],
+ ['The Dragon\'s Throat','It survives only as a narrow, irregular, off-centre dive well running the full height.'],
+ ['No traps, ever','Every band joins the bands above and below, both ways. Every landing has a way back up. No climb is bigger than one or two grapple lengths, and updrafts let the glide rise.'],
+ ['Start and level bands','A level 1 hero starts where the roads come in, at 250 m. Bands run down to the Undercity (4–12), then up to the Heights (13–18). Level 20 is the endgame.'],
+ ['Look','AAA realistic like Cyberpunk 2077. Day and night in the Heights, permanent neon night below. Rain, Chinese signs, cinnabar and gold. Ghost in the Shell, Blade Runner 2049 and Chungking Express set the mood.'],
+ ['Weapons','Vibro-jian, motor-hook guandao, butterfly swords, arc crossbow, firework launcher and rail rifle. Drop strikes, cutting things loose onto foes, and foes who use height too.'],
+ ['Dungeons','The old fort in the Undercity, a gilded restaurant slung across a canyon, and the Spire climbed to its tip.'],
+ ['Enemies','Triads in visor rigs and cyborg jiangshi, with a family of foes for each height and a few that roam everywhere.'],
+ ['Districts','20 or more small named neighbourhoods, Kowloon-style, placed through the mass.']
+];
+document.getElementById('decisions').innerHTML=dec.map(([h,p])=>`<div class="card"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+
+const bands=[
+ ['400–500 m','The Heights: towers, sky bridges, roof gardens, the Spire. Open sky, day and night.','#6b7f8f'],
+ ['320–400 m','Roof villages: gardens and teahouses on the roofs of the band below.','#5a6b63'],
+ ['250–320 m','The roads come in: elevated roads, the monorail through a tower. Heroes start here.','#b0352b'],
+ ['180–250 m','The walled-city maze: homes, and alleys through buildings.','#5b4a52'],
+ ['110–180 m','Old streets: food, temples, mahjong.','#4e4a3e'],
+ ['40–110 m','Old metro, pumps, foundries, black markets.','#3b3a3a'],
+ ['0–40 m','The Undercity: dry tunnels, foundations, the old fort. No sky.','#262428']
+];
+document.getElementById('bands').innerHTML=bands.map(([h,d,c])=>`<div class="st"><b>${esc(h)}</b><div style="background:${c}">${esc(d)}</div></div>`).join('');
+
+const games=[
+ ['Stray','Dense hubs at several heights. Every prop is a route, under one visible rule. The sky is a reward.'],
+ ['The Ascent','Canyons, not tiers: walkable ground is ledges and bridges on canyon walls. Light comes from inside.'],
+ ['Cyberpunk 2077','Neighbourhoods around atria. Never show a floor the player can\'t reach (the locked-door complaint).'],
+ ['Hitman 3, Chongqing','A volume filled with connections. Spiral ramps make ground wherever you arrive.'],
+ ['Marvel\'s Spider-Man','Grapple anchors come from the kit, not raycasts. Gaps narrower than the line. 128 m streaming cells.'],
+ ['Mirror\'s Edge Catalyst','Grey-box the whole city and race it first. Link every cluster three ways. One accent for "grab".'],
+ ['Dying Light 2','No stacked floors at all, just rooflines. Updrafts give the glide lift.'],
+ ['Ghostrunner','Bands by purpose. If the grey-box doesn\'t guide, art makes it worse. Always show the next goal.'],
+ ['Cloudpunk','A solid base, with lit windows thickening as you climb. A fog floor and a cloud lid. Never cap height.'],
+ ['Dark Souls','A hub at mid-height, with a one-way shortcut home from every district. Dozens of small links, not one shaft.'],
+ ['Sekiro','The hook reaches about 15 m, so no gap is bigger. A two-stage anchor marker. Height reads as light.'],
+ ['Gravity Rush 2','A solid spine shows down. Haze between bands, and colour and omission.']
+];
+document.getElementById('games').innerHTML=games.map(([g,l])=>`<tr><td><b>${esc(g)}</b></td><td>${esc(l)}</td></tr>`).join('');
+
+const steps=[
+ ['Now','A code audit (keep, adapt or drop each module), the WebGPU spike on a dense street, and a read of Sky Reach\'s V2 remake.'],
+ ['Week 1, lane A','Lock the movement numbers (grapple reach, jump, climb, glide, updraft). Grey-box the whole 500 m cube to them. The no-traps rule becomes an automated test: from every spot you can stand, there is a way up and a way down.'],
+ ['Week 1, lane B','Build the arrival square to full AAA look inside that grey-box, judged on the phone against its mockup.'],
+ ['Then','Widen: the 20+ districts through the bands, foe families, the story and main quest, the three dungeons and the set pieces.'],
+ ['Done when','A fresh blind review scores 8 or more in every category, played on the phone from level 1 to the final boss.']
+];
+document.getElementById('steps').innerHTML=steps.map(([w,d])=>`<div class="step"><b>${esc(w)}</b><p style="margin:0">${esc(d)}</p></div>`).join('');
+
+const open=[
+ 'The story, the main quest\'s steps and the final boss: kept open in the brief, to be designed with the new city.',
+ 'The 20+ districts: their names, which band each sits in, and their set pieces.',
+ 'The foe family for each band, and the rare variants.',
+ 'What survives from the current code, which waits on the audit.',
+ 'Whether the renderer holds 60 fps on the iPhone 17 Pro, which waits on the spike and then a phone reading from Jake.',
+ 'Mockups still to paint: the Heights by day, the Undercity and the old fort, the restaurant over a canyon, the monorail through a tower, the Spire climb.'
+];
+document.getElementById('open-list').innerHTML=open.map(o=>`<li>${esc(o)}</li>`).join('');
+}
+</script>
+</body>
+</html>

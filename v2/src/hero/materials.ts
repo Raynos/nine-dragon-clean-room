@@ -1,0 +1,348 @@
+// One lit node material for everything a person wears and is. The `mat`
+// vertex attribute picks the row of numbers (cloth, wool, leather, straw,
+// metal, skin, eye, hair, sole, glow, face); detail comes from the array
+// texture made in textures.ts; rain wets what faces the sky.
+import * as THREE from 'three/webgpu';
+import {
+  atan, attribute, cross, dFdx, dFdy, dot, float, frontFacing, fwidth, int, inverseSqrt, max, mix, mx_noise_float, normalize, normalView, normalWorld,
+  positionGeometry, positionView, positionViewDirection, positionWorld, smoothstep, texture, transformNormalToView, uniform, uniformArray, uv, vec2, vec3, vec4, vertexColor, positionLocal, modelWorldMatrix, screenCoordinate,
+} from 'three/tsl';
+import { LAYER, detailTextures } from './textures';
+import { brocade } from './brocade';
+import type { ClothGPU } from './cloth';
+
+//                    cloth  wool  leather straw metal skin  eye   hair  sole  glow  face
+const T = {
+  layer:   [LAYER.cloth, LAYER.wool, LAYER.leather, LAYER.straw, LAYER.metal, LAYER.skin, LAYER.rough, LAYER.hair, LAYER.rough, LAYER.rough, LAYER.skin],
+  tiles:   [26,   11,   9,    11.5, 14,   20,   1,    15,   10,   1,    20],
+  rough:   [0.86, 0.96, 0.52, 0.72, 0.3,  0.57, 0.19, 0.66, 0.85, 0.4,  0.535],
+  roughV:  [0.1,  0.05, 0.3,  0.2,  0.25, 0.14, 0,    0.25, 0.1,  0,    0.14],
+  metal:   [0,    0,    0,    0,    1,    0,    0,    0,    0,    0,    0],
+  bump:    [0.64, 0.78, 0.7,  0.94, 0.35, 0.26, 0,    0.59, 0.6,  0,    0.154],
+  sheen:   [0.2,  0.3,  0,    0.12, 0,    0.18, 0,    0.10, 0,    0,    0.15],
+  colV:    [0.16, 0.24, 0.3,  0.55, 0.12, 0.05, 0,    0.35, 0.12, 0,    0.05],
+  cavity:  [0.3,  0.55, 0.5,  0.6,  0.2,  0.12, 0,    0.5,  0.3,  0,    0.12],
+  wetDark: [0.62, 0.5,  0.25, 0.35, 0,    0.03, 0,    0.2,  0.3,  0,    0.03],
+  wetRough:[0.6,  0.7,  0.14, 0.4,  0.12, 0.46, 0.18, 0.4,  0.3,  0.4,  0.47],
+  // how deeply it folds when it hangs: heavy cloth much, knit less, hide a little
+  fold:    [1,    0.55, 0.2,  0,    0,    0,    0,    0,    0,    0,    0],
+};
+
+export interface HeroUniforms { /** the page's one wetness (setWet): the same for everybody */ wet: { value: number }; glow: { value: number }; glowColor: { value: THREE.Color };
+  /** 0 young skin .. 1 old: rougher, more mottled. */ age: { value: number };
+  /** How much rain reaches skin drawn with this material: 1 bare-headed, near 0 under a hat or hood. */ skinWet: { value: number };
+  /** Unused now: each card carries its own fullness. */ hairBody: { value: number } }
+
+/**
+ * How wet everybody is, 0 dry .. 1 soaked: one number for the whole page, since it rains on all or on none. The city is
+ * sunny, so people are dry until somebody says it rains.
+ */
+const WET = uniform(0);
+export const setWet = (v: number): void => { WET.value = Math.min(1, Math.max(0, v)); };
+const DARK = new THREE.Color(0, 0, 0);
+/**
+ * A light of somebody's own, added to all of them: a hit's white flash, the glow of a blow that is coming. Asked for anew for
+ * every mesh drawn (`mesh.userData.lit`, a Color; Hero.lit sets it), so it works for bodies that share one material too.
+ */
+const LIT = uniform(new THREE.Color(0, 0, 0)).onObjectUpdate(({ object }) => (object?.userData.lit as THREE.Color | undefined) ?? DARK);
+/**
+ * What somebody wears that shines by itself (material `glow`: a visor, a band of light) shines in its own colour, steadily;
+ * and this much harder when it flares, 0 to 1 (`mesh.userData.neon`, { value }; Hero.neon). Asked for per mesh, as LIT is.
+ */
+const NEON = uniform(0).onObjectUpdate(({ object }) => (object?.userData.neon as { value: number } | undefined)?.value ?? 0);
+/**
+ * How far somebody has gone out of the picture, 0 (here) to 1 (gone): they go dark and thin out grain by grain, as they are,
+ * where they are, and never get smaller (`mesh.userData.gone`, { value }; Hero.fade). Asked for per mesh, as LIT is.
+ */
+const GONE = uniform(0).onObjectUpdate(({ object }) => (object?.userData.gone as { value: number } | undefined)?.value ?? 0);
+/** how bright such a thing is beside a sunlit wall (1), steady and at full flare */
+const SHINE = 1.6, FLARE = 6;
+
+export interface MaterialOpts { cloth?: ClothGPU; courier?: boolean; brim?: number; face?: THREE.Texture; detailSize?: number; /** the mesh carries hair cards (head.ts): cut them into strands */ hair?: boolean }
+
+/** Normal bent by a tangent-space map, with the frame taken from screen derivatives (no tangents needed). */
+function perturb(N: any, st: any, mapXY: any, strength: any) {
+  const dp1 = dFdx(positionView), dp2 = dFdy(positionView), d1: any = dFdx(st), d2: any = dFdy(st);
+  const p2 = cross(dp2, N), p1 = cross(N, dp1);
+  const Tn = p2.mul(d1.x).add(p1.mul(d2.x)), Bn = p2.mul(d1.y).add(p1.mul(d2.y));
+  const inv = inverseSqrt(max(max(dot(Tn, Tn), dot(Bn, Bn)), 1e-12));
+  const m = mapXY.mul(strength);
+  return normalize(Tn.mul(m.x.mul(inv)).add(Bn.mul(m.y.mul(inv))).add(N));
+}
+
+/** the darkest a cloth or a wool is, as the share of light it sends back: materials' own floor, whatever colour a garment asks
+ * for, down to half of this (below that it is raised to twice what it asked) */
+export const CLOTH_FLOOR = 0.04;
+/** cloth's nap, seen along the surface: this much of its own colour more (of a cloth at the floor; less of a brighter one),
+ * this much of white, and how late it comes on */
+export const NAP = [0.9, 0.012, 1.5];
+
+export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysicalNodeMaterial; uniforms: HeroUniforms } {
+  const m = new THREE.MeshPhysicalNodeMaterial();
+  const wet = WET, glow = uniform(0), glowColor = uniform(new THREE.Color(1, 0.35, 0.12)), age = uniform(0), skinWet = uniform(1), hairBody = uniform(1);
+  const id = int(attribute('mat', 'float').add(0.5));
+  // the table rides in three vec4 arrays: one uniform buffer each (a stage may hold only 12)
+  const keys = Object.keys(T) as (keyof typeof T)[];
+  const packs = [0, 1, 2].map((k) => uniformArray(T.layer.map((_v, i) => new THREE.Vector4(...[0, 1, 2, 3].map((c) => (T[keys[k * 4 + c]] ?? T.layer)[i]))), 'vec4').element(id) as any);
+  const tab = (k: keyof typeof T): any => { const i = keys.indexOf(k); return float(packs[i >> 2]['xyzw'[i & 3]]); };
+  const vc = vertexColor();
+  const st: any = uv().mul(tab('tiles'));
+  const d = texture(detailTextures(o.detailSize ?? 256), st).depth(int(tab('layer')));
+  const isFace = smoothstep(9.5, 9.9, attribute('mat', 'float'));
+  const isGlow = smoothstep(8.5, 8.9, attribute('mat', 'float')).mul(isFace.oneMinus());
+  const matF = attribute('mat', 'float');
+  /** skin of the body and of the face */
+  const isSkin: any = smoothstep(4.5, 4.9, matF).mul(smoothstep(5.5, 5.1, matF)).add(isFace).min(1);
+
+  let N: any = normalView, Nw: any = normalWorld; // the world normal says what the rain reaches
+  if (o.cloth) {
+    m.positionNode = o.cloth.positionNode;
+    N = normalize(transformNormalToView(o.cloth.normalNode));
+    Nw = normalize(modelWorldMatrix.mul(vec4(o.cloth.normalNode, 0)).xyz);
+  }
+  // Noise rides the body as it was built, so it does not swim when a limb bends.
+  const P0: any = positionGeometry;
+  const blotch = mx_noise_float(P0.mul(9)).mul(0.5).add(0.5);
+  // Skin is wet in beads and runs, and only where the sky can see it: a brim or a hood keeps a face dry.
+  const bead = smoothstep(0.1, 0.45, mx_noise_float(P0.mul(vec3(260, 90, 260))));
+  const reach = mix(float(1), skinWet.mul(bead.mul(0.75).add(0.25)), isSkin);
+  // Cloth soaks: what the rain lands on, and below that the water runs down in streaks from the shoulders.
+  const soak = smoothstep(1.0, 1.45, P0.y).mul(smoothstep(-0.1, 0.5, mx_noise_float(P0.mul(vec3(34, 2.6, 34))))).mul(0.55).mul(tab('fold').min(1));
+  const rain = wet.mul(smoothstep(-0.35, 0.75, Nw.y).mul(blotch.mul(0.5).add(0.5)).max(soak)).mul(reach);
+  // Folds: long ridges that run down hanging cloth and wander. They bend the light (below) and shade their own valleys.
+  const fq: any = P0.mul(vec3(19, 3, 19));
+  // (smooth swells, not creases: a crease's sudden turn shows the screen's own grain)
+  const swell = (n: any): any => smoothstep(-0.55, 0.55, n);
+  const foldH: any = swell(mx_noise_float(fq)).mul(0.7).add(swell(mx_noise_float(fq.mul(2.1).add(vec3(7.1, 3.3, 1.7)))).mul(0.3));
+  const foldK: any = tab('fold');
+  {
+    // (shallow: under a sun every swell has a lit side and a dark one, and deep ones make a plain coat look patched)
+    const h: any = foldH.mul(foldK).mul(0.008), sx = dFdx(positionView), sy = dFdy(positionView);
+    const r1 = cross(sy, N), r2 = cross(N, sx), det: any = dot(sx, r1);
+    const grad = r1.mul(dFdx(h)).add(r2.mul(dFdy(h))).mul(det.sign());
+    N = normalize(N.mul(det.abs()).sub(grad));
+  }
+  // Wear: the lower a cloth hangs the more street is in it: paler, dustier, in patches; and its folds' crests rub pale.
+  const wear = smoothstep(0.75, 0.3, P0.y).mul(mx_noise_float(P0.mul(vec3(17, 9, 17))).mul(0.5).add(0.6)).add(foldH.mul(0.18)).mul(foldK.min(1)).clamp(0, 1);
+  // Living skin is not one colour: red and sallow patches a centimetre or two across, finer mottle inside them, more with age.
+  const patch: any = mx_noise_float(P0.mul(46)), mottle: any = mx_noise_float(P0.mul(210)), fine: any = mx_noise_float(P0.mul(900));
+  // (the big patches come with years: on a young face one of them on a cheek is a dab of rouge)
+  const skinVar = patch.mul(0.6).mul(age.mul(0.75).add(0.25)).add(mottle.mul(0.4)).mul(age.mul(0.7).add(0.75));
+  const skinTint = vec3(1.015, 0.997, 0.99).add(vec3(0.075, -0.024, -0.047).mul(skinVar)).mul(fine.mul(0.026).add(1));
+
+  let base: any = vc.rgb;
+  let silk: any = float(0);
+  if (o.courier && o.cloth) {
+    const panel: any = attribute('panel', 'vec2'), scarf = smoothstep(0.2, 0.8, matF);
+    const x = mix(panel.x.mul(0.838).add(0.005), panel.x.mul(0.127).add(0.864), scarf);
+    const b: any = texture(brocade(), vec2(x, panel.y));
+    // The lining is turned in and dark. The outer thread catches rain.
+    const right = mix(smoothstep(-0.6, 0.6, attribute('aSlope', 'vec3').z), 1, scarf);
+    silk = b.r.mul(right);
+    const rib = base.mul(b.g.mul(-0.61).add(1)).mul(b.a.mul(0.77).add(0.63));
+    const bias = mix(rib, vec3(0.24, 0.041, 0.021), b.b);
+    base = mix(bias.mul(right.mul(0.45).add(0.55)), vec3(0.77, 0.439, 0.143), silk);
+  }
+  // Cloth has a floor: the blackest dyed cloth still sends back a twenty-fifth of the light, and its hue with it. Below that
+  // a coat in shade is a hole in the picture. (No more than twice as bright, whatever it asks: along the rim of a sheet seen
+  // edge-on a pixel's colour is read from beyond its triangle and can be nearly nothing in all but one channel, and that
+  // one, raised to the floor, burned like a lamp on the Courier's red hem.)
+  const isCloth: any = smoothstep(1.5, 1.1, matF);
+  {
+    const luma: any = dot(base, vec3(0.2126, 0.7152, 0.0722)).max(1e-4);
+    base = mix(base, base.mul(max(float(1), float(CLOTH_FLOOR).div(luma)).min(2)), isCloth);
+  }
+  let lip: any = float(0);
+  if (o.face) {
+    const uvEye: any = attribute('uv1', 'vec2');
+    base = mix(base, base.mul(texture(o.face, uvEye).rgb).mul(vec3(0.89, 0.84, 0.79)), isFace);
+    const chin = uvEye.x.sub(0.5).abs();
+    lip = smoothstep(0.096, 0.045, chin).mul(smoothstep(0.022, 0.005, uvEye.y.sub(0.312).abs())).mul(isFace);
+    base = base.mul(mix(vec3(1), vec3(1.09, 0.98, 0.99), lip));
+    // Radial fibres underneath the cornea turn with the eye. The limbal ring
+    // stays dark and the pupil keeps its own reflection of the window.
+    const eye = smoothstep(5.5, 5.9, matF).mul(smoothstep(6.5, 6.1, matF));
+    const r: any = uvEye.length(), a: any = atan(uvEye.y, uvEye.x.add(0.00001));
+    const rays = a.mul(42).add(a.mul(19).sin().mul(1.7)).add(r.mul(5)).sin().mul(0.29)
+      .add(a.mul(27).sub(r.mul(8)).sin().mul(0.19));
+    const iris = smoothstep(0.187, 0.211, r).mul(smoothstep(0.467, 0.417, r)).mul(eye);
+    const inner = smoothstep(0.35, 0.19, r);
+    base = base.add(vec3(0.051, 0.024, 0.007).mul(inner).add(base.mul(rays).mul(smoothstep(0.09, 0.024, fwidth(r)))).mul(iris));
+  }
+  base = mix(base, base.mul(skinTint), isSkin);
+  let nail: any = float(0);
+  if (!o.face && !o.cloth) {
+    // The second UV set on the collar, placket and bag strap measures a run
+    // of actual stitches. Fade the thread before it becomes subpixel noise.
+    const seam: any = attribute('uv1', 'vec2');
+    if (o.courier) {
+      // A matching, stitched end of the scarf is tucked under the collar.
+      // It shares the same map as the end that flies behind the wearer.
+      const wrap: any = texture(brocade(), vec2(seam.x.sub(6).mul(0.127).add(0.864), seam.y));
+      const cord = base.mul(wrap.g.mul(-0.64).add(1)).mul(wrap.a.mul(0.79).add(0.64));
+      base = mix(base, mix(cord, vec3(0.71, 0.331, 0.093), wrap.r), smoothstep(5.8, 5.95, seam.x));
+    }
+    const edge = seam.x.sub(2.8).abs().sub(0.8).abs();
+    const edgeAA: any = fwidth(edge).mul(0.5).add(0.005);
+    const ink = smoothstep(edgeAA.add(0.039), float(0.032).sub(edgeAA), edge)
+      .mul(smoothstep(0.45, 0.23, seam.y.fract().sub(0.5).abs())).mul(smoothstep(0.88, 0.23, fwidth(seam.y)));
+    base = mix(base, base.mul(1.6).add(vec3(0.09, 0.07, 0.044)), ink);
+    // The negative half of this UV set belongs to the fingers. A shallow
+    // oval at the tip catches the light, with a fine rim and a darker fold.
+    const digit = smoothstep(-0.6, -0.9, seam.x).mul(isSkin);
+    const bed = seam.y.sub(0.338).mul(3.96);
+    const oval = seam.x.add(3).mul(2.86).add(bed.mul(bed));
+    const fade = smoothstep(0.25, 0.04, fwidth(seam.y)).mul(digit);
+    nail = smoothstep(1.07, 0.78, oval).mul(fade);
+    const fold = smoothstep(1.39, 1.03, oval).mul(fade).sub(nail);
+    const rim = smoothstep(0.18, 0.102, seam.y);
+    base = mix(base.mul(fold.mul(-0.25).add(1)), base.mul(vec3(1.07, 1.05, 1.14)).add(vec3(0.038, 0.013, 0.015)).add(rim.mul(0.133)), nail);
+  }
+  base = mix(base, base.mul(1.25).add(vec3(0.016, 0.014, 0.011)), wear.mul(0.55));
+  base = base.mul(foldH.oneMinus().mul(foldK).mul(0.1).oneMinus());
+  const variation = d.a.sub(0.5).mul(2).mul(tab('colV')).add(1);
+  const cavity = mix(float(1), d.b.mul(0.9).add(0.25).min(1), tab('cavity'));
+  // seen through an open mouth, the inside of the skull must be dark, not a lit wall
+  const isHair: any = smoothstep(6.5, 6.9, matF).mul(smoothstep(7.5, 7.1, matF));
+  /** a hair card keeps its strands' fullness in the colour's alpha, where other things keep how hollow they are */
+  const isCardAll: any = o.hair ? isHair.mul(smoothstep(0.4, 0.6, attribute('uv1', 'vec2').x)) : float(0);
+  const inside: any = o.face ? mix(float(frontFacing.select(1, 0.02)), float(1), isHair) : float(1);
+  if (o.hair) {
+    // A card is cut into strands: each has its own width, starts a little way in and stops where it likes, sooner at the
+    // card's edges. Far off, where a strand is thinner than a pixel, the card is one soft-edged lock.
+    const c1: any = attribute('uv1', 'vec2'), isCard = isHair.mul(smoothstep(0.4, 0.6, c1.x));
+    const v: any = c1.y, card = c1.x.floor();
+    // strands wander a little across the card as they go, so no two cards comb alike
+    const s: any = c1.x.fract().mul(23).add(v.mul(5).add(card.mul(1.7)).sin().mul(0.67).mul(v)).add(card.mul(23)), si = s.floor(), f = s.fract().sub(0.5).abs().mul(2);
+    const h = (k: number): any => si.add(k).mul(12.9898).sin().mul(43758.5453).fract();
+    const edge = c1.x.fract().sub(0.5).abs().mul(2).mul(smoothstep(63, 64, card));
+    const end = h(0).mul(0.5).add(0.5).mul(edge.mul(edge).mul(0.4).oneMinus()), start = h(5.1).mul(h(2.3)).mul(0.3);
+    // one strand in six is missing
+    const wide = h(9.7).mul(0.6).add(0.45).mul(smoothstep(0.14, 0.2, h(3.9))).mul(vc.a).mul(smoothstep(start, start.add(0.14), v).mul(0.55).add(0.45)).mul(smoothstep(end, end.sub(0.35), v));
+    const aa = fwidth(s).mul(0.83).add(0.02);
+    const fine = smoothstep(wide.add(aa), wide.sub(aa), f).mul(smoothstep(start.sub(0.01), start.add(0.01), v));
+    // Keep tuft tips feathery when individual fibres go below one pixel.
+    const teeth = d.a.sub(0.52).mul(0.28).add(d.b.sub(0.43).mul(0.064));
+    const lump = smoothstep(float(0.92).sub(edge.mul(edge).mul(0.32)), float(0.57).sub(edge.mul(edge).mul(0.32)), v.add(teeth))
+      .mul(vc.a.mul(0.67).add(mix(float(0.143), float(0.37), smoothstep(42, 64, card)))).mul(smoothstep(1.04, 0.64, edge));
+    let tips = smoothstep(1, 0.79, v);
+    if (o.brim !== undefined) {
+      const root = smoothstep(-.035, .189, v.add(teeth.mul(.61)));
+      tips = tips.mul(mix(float(1), root, smoothstep(63, 64, card)));
+    }
+    // At the edge of the undercoat, follow the texture's combed grain.
+    // Let the roots emerge at different heights instead of a straight band.
+    const shell = isHair.mul(smoothstep(-0.5, -0.92, c1.x));
+    const roots = v.add(d.a.sub(0.49).mul(0.015)).add(d.b.sub(0.5).mul(0.005));
+    const cover = smoothstep(0.0005, 0.0084, roots);
+    m.opacityNode = mix(mix(float(1), cover, shell), mix(fine, lump, smoothstep(0.72, 2.31, fwidth(s))).mul(tips), isCard);
+    base = base.mul(mix(float(1), h(2.33).mul(0.48).add(0.77), isCard.mul(smoothstep(0.93, 0.43, fwidth(s)))));
+    base = base.mul(mix(float(1), d.a.sub(0.5).mul(0.38).add(1), isHair));
+    m.alphaTest = 0.4; m.alphaToCoverage = true; m.side = THREE.DoubleSide;
+  }
+  // Cloth is not a wall. Its nap stands off it, and seen along the surface there is more lit thread and less dark weave: cloth
+  // is paler where it turns from the eye. That is what gives a dark coat its roundness and its folds under a sky with no sun
+  // in it, where every side of it is lit alike. It is colour, not light: in the dark it is as dark as the rest.
+  if (o.brim !== undefined) {
+    // Cast shade under the brim even in diffuse light. This follows the
+    // forehead through expressions and leaves the mouth in the bounce.
+    const shade = smoothstep(o.brim - 0.105, o.brim + 0.021, P0.y);
+    base = base.mul(shade.mul(-0.39).add(1));
+  }
+  const Nf: any = perturb(N, st, d.xy.mul(2).sub(1), tab('bump'));
+  const turn: any = dot(Nf, positionViewDirection).abs().oneMinus().clamp(0, 1);
+  if (o.face) {
+    // Side bounce from the shop window. Keep the half of the head that
+    // looks down and away from it cool, even when the sky fills the lane.
+    const bounce = smoothstep(-0.72, 0.89, dot(Nf, vec3(-0.647, 0.706, 0.284)));
+    const falloff = turn.mul(turn).mul(0.295).oneMinus();
+    const wrap = mix(vec3(0.63, 0.604, 0.63), vec3(1.139, 1.123, 1.104), bounce).mul(falloff);
+    base = base.mul(mix(vec3(1), wrap, isFace));
+    // The shop window crosses the sweep of the locks. The strand map
+    // breaks up each reflected band without more texture fetches.
+    const comb = d.a.sub(0.5);
+    const tilt = Nf.y.add(Nf.x.mul(0.236)).add(comb.mul(0.34));
+    const crest = smoothstep(0.181, 0.011, tilt.sub(0.48).abs());
+    const streak = smoothstep(0.159, 0.016, tilt.sub(0.69).abs());
+    const streaks = crest.mul(0.59).add(streak.mul(0.27)).add(turn.pow(2).mul(0.39));
+    const fibres = comb.mul(1.34).add(0.65).max(0).mul(isHair);
+    base = base.add(vec3(0.032, 0.035, 0.042).mul(streaks).mul(fibres));
+  }
+  // (as much as a dark cloth's own colour again, and no more than that on a bright one: a red hem that doubled in the sun
+  // burned like a lamp)
+  const napK: any = float(CLOTH_FLOOR).div(dot(base, vec3(0.2126, 0.7152, 0.0722)).max(CLOTH_FLOOR));
+  base = base.add(base.mul(napK.mul(NAP[0])).add(NAP[1]).mul(turn.pow(NAP[2])).mul(isCloth).mul(rain.mul(0.8).oneMinus()));
+  // (a light is its own colour by what it gives out: lit by the sun as well it would be white)
+  const here: any = GONE.mul(0.85).oneMinus();
+  m.colorNode = base.mul(variation).mul(cavity).mul(mix(vc.a.mul(0.6).add(0.4), float(1), isCardAll)).mul(rain.mul(tab('wetDark')).oneMinus()).mul(inside).mul(isGlow.mul(0.85).oneMinus()).mul(here);
+  // (a grain that stays where it is on the screen: the body thins out, it does not boil)
+  const grain: any = float(52.9829189).mul(dot(screenCoordinate.xy, vec2(0.06711056, 0.00583715)).fract()).fract();
+  m.maskNode = grain.mul(0.98).add(0.01).greaterThan(GONE);
+  // pores and patches break the shine up; a hollow is duller than a ridge; old skin is drier
+  const skinR = mottle.mul(0.043).add(fine.mul(0.037)).add(age.mul(0.082)).add(vc.a.oneMinus().mul(0.25)).sub(lip.mul(0.125));
+  const r0 = tab('rough').add(d.a.sub(0.5).mul(tab('roughV'))).add(d.b.oneMinus().mul(0.12)).add(skinR.mul(isSkin));
+  m.roughnessNode = mix(float(1), mix(mix(r0, float(0.31), nail), tab('wetRough'), rain).clamp(0.03, 1), inside);
+  m.metalnessNode = o.courier ? mix(tab('metal').mul(0.68), 0.22, silk) : tab('metal');
+  // Keep broad reflected light on dry cheeks below the eye glints. Bring
+  // some of that response back on the wet lower lip and in beaded rain.
+  const dry = rain.mul(0.64).oneMinus();
+  m.specularIntensityNode = float(1).sub(isSkin.mul(0.47).sub(lip.mul(0.34)).add(isHair.mul(0.47)).mul(dry));
+  m.normalNode = Nf;
+  // on skin the sheen stands in for light that gets under it: warm, and widest where the light only grazes
+  const sheenCol = mix(base.mul(1.5).add(0.05), base.mul(vec3(2.6, 1.1, 0.8)).add(vec3(0.03, 0.008, 0.004)), isSkin);
+  m.sheenNode = sheenCol.mul(tab('sheen')).mul(rain.mul(0.7).oneMinus());
+  m.sheenRoughnessNode = mix(float(0.5), float(0.75), isSkin);
+  // The spare U on a weapon or a gauntlet is -1 at the striking edge,
+  // zero elsewhere. Only an attack lights it. A hit flash stays even.
+  const edge = o.face || o.cloth ? float(0) : attribute('uv1', 'vec2').x.negate().clamp(0, 1);
+  const intent = LIT.mul(mix(float(1), edge.mul(0.54).add(0.15), NEON.mul(18).clamp(0, 1)));
+  m.emissiveNode = glowColor.mul(glow).mul(isGlow).mul(8).add(vc.rgb.mul(isGlow).mul(NEON.mul(FLARE - SHINE).add(SHINE))).add(intent).mul(here);
+  if (o.courier) {
+    // Very broad bounce from the wet ground. Brass, hide and the turned
+    // cloth edge pick up the long light above a shop front. Use the actual
+    // surface normal and current water film so the highlights move when
+    // the wrist, hem or brim turns under the lens.
+    const sky: any = smoothstep(-0.66, 0.86, Nw.y);
+    const plate: any = tab('metal').max(silk);
+    const hide: any = smoothstep(1.41, 1.98, matF).mul(smoothstep(2.57, 2.07, matF));
+    const exposed = isSkin.oneMinus().mul(isGlow.oneMinus());
+    const shine = plate.mul(0.72).add(hide.mul(0.19)).add(turn.pow(3).mul(0.22));
+    const reflected: any = Nf.y.mul(dot(Nf, positionViewDirection)).mul(2).sub(positionViewDirection.y);
+    const shop = smoothstep(0.29, 0.03, reflected.sub(0.42).abs());
+    const bounce = mix(vec3(0.195, 0.166, 0.135), vec3(0.118, 0.158, 0.218), sky);
+    const trim = base.mul(bounce).mul(wet.mul(0.37).add(0.72)).mul(blotch.mul(0.37).add(0.79));
+    const strip = mix(vec3(0.78, 0.5, 0.28), vec3(0.62, 0.78, 1), sky).mul(shop.mul(0.56).add(0.061))
+      .mul(shine).mul(rain.mul(0.65).add(0.66));
+    m.emissiveNode = (m.emissiveNode as any).add(trim.add(strip).mul(exposed).mul(cavity).mul(here));
+  }
+  if (o.face) {
+    // Reflection of a high window and small warm counter-light on the cornea.
+    // These move across the eye with its normal and are covered by the lids.
+    const eye: any = smoothstep(5.5, 5.9, matF).mul(smoothstep(6.5, 6.1, matF));
+    const glint = (x: number, y: number, w: number, h: number) => {
+      const p: any = Nf.xy.sub(vec2(x, y)).div(vec2(w, h));
+      return smoothstep(1, 0.12, dot(p, p));
+    };
+    const sky = o.brim !== undefined ? glint(-.147, .106, .116, .11) : glint(-.147, .133, .104, .091);
+    const warm = glint(0.229, 0.074, 0.061, 0.051);
+    const window = glint(-0.13, 0.19, 0.33, 0.117);
+    // A small warm return from the ground rounds the skin on the shadow
+    // side of a face. Keep the mouth, sockets and deep folds in shadow.
+    const low = Nf.y.mul(-0.33).add(0.55).add(turn.mul(0.46));
+    const tissue = base.mul(vec3(0.211, 0.122, 0.095)).mul(low).mul(vc.a).mul(inside).mul(isFace);
+    const lower = glint(0.125, -0.209, 0.247, 0.163);
+    m.emissiveNode = (m.emissiveNode as any).add(vec3(1.55, 1.72, 1.96).mul(sky).add(vec3(0.77, 0.57, 0.35).mul(warm))
+      .add(vec3(0.094, 0.111, 0.132).mul(window)).add(vec3(0.032, 0.014, 0.005).mul(lower))
+      .mul(eye).add(tissue).mul(here));
+  }
+  void vec2; void vec3;
+  return { material: m, uniforms: { wet, glow, glowColor, age, skinWet, hairBody } as unknown as HeroUniforms };
+}
+
+/** The lids' shade on the eyes (head.ts): black, see-through by the vertex colour's alpha. */
+export function shadeMaterial(): THREE.MeshBasicNodeMaterial {
+  const m = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide });
+  const vc = vertexColor();
+  m.colorNode = vc.rgb; m.opacityNode = vc.a;
+  return m;
+}

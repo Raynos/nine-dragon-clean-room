@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1616">
+  <meta name="description" content="Play Dead Drop, a courier’s journey through six districts of Nine Dragon City. Read the illustrated field guide and hear the people living on each landing.">
+  <meta property="og:title" content="Nine Dragon City · Dead Drop">
+  <meta property="og:description" content="One delivery. A city of rooftops, railways and back streets. Play the first chapter in your browser.">
+  <meta property="og:image" content="https://raynos.github.io/nine-dragon-clean-room/field/approach.webp">
+  <title>Nine Dragon City 九龍城 · Dead Drop</title>
+  <link rel="icon" href="field/seal.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="field/guide.css">
+  <link rel="stylesheet" href="field/volume.css">
+  <script type="module" src="field/guide.js"></script>
+</head>
+<body>
+  <a href="#guide" class="skip">Skip to the field guide</a>
+  <svg class="symbols" aria-hidden="true" width="0" height="0">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+    <symbol id="wave" viewBox="0 0 24 24"><path d="M2 9v6m4-9v12m4-15v18m4-14v10m4-12v14m4-10v6"/></symbol>
+  </svg>
+  <header id="top" class="opening">
+    <picture>
+      <source media="(max-aspect-ratio: 4/5)" srcset="field/canyon.webp">
+      <img class="panorama" src="field/approach.webp" width="2160" height="1242" fetchpriority="high" alt="The Courier in a crimson scarf looking up between towers in Dragon Gate Square.">
+    </picture>
+    <div class="binding">
+      <div class="mast">
+        <a class="brand" href="#top" aria-label="Nine Dragon City, top of page"><img src="field/seal.svg" width="38" height="38" alt=""><span lang="zh-Hant">九龍城</span></a>
+        <nav aria-label="Main"><a href="#guide">Field guide</a><a href="#controls">Controls</a><a href="#build">Build notes</a></nav>
+        <span class="edition"><i></i> V2 &nbsp; / &nbsp; Playtest</span>
+      </div>
+      <div class="cover">
+        <div class="chapter"><span>01</span> Dead Drop <i></i> Levels 1–6</div>
+        <h1><img src="field/lettering.svg" width="456" height="275" alt="Nine Dragon City 九龍城"></h1>
+        <p>You and Shan have a delivery to make. Take the rooftops, catch a train or wander the back streets. The noodle house can wait.</p>
+        <div class="actions"><a class="play" href="play/">Play Dead Drop <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="inside" id="watch" href="field/a-day-off.mp4"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path fill="currentColor" stroke="none" d="M10 7.5 17 12l-7 4.5Z"/></svg>Watch preview</a></div>
+      </div>
+      <div class="baseline"><span><i></i> Browser game &nbsp; / &nbsp; One player</span><span>Dragon Gate Square &nbsp; · &nbsp; <span lang="zh-Hant">龍門廣場</span></span></div>
+    </div>
+  </header>
+  <main>
+    <section id="guide" class="paper">
+      <div class="binding">
+        <div class="intro">
+          <div><div class="kicker">01 &nbsp; / &nbsp; Field guide</div><h2>Six districts.<br> One delivery.</h2></div>
+          <div><p>The first street is yours to explore. Climb while Shan catches up. If you find a way down you like, look back up. The laundry rack, the trolley and the train all tell you something about the way home.</p>
+            <p>These are views from the game. Compare them with the early design studies, or listen to a conversation from each stop. Back in the city, the same neighbours remember what you did.</p>
+            <a class="inside section-jump" href="#section">Explore the city section <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="guide">
+          <nav aria-label="Districts" class="route">
+            <div class="route-head"><span>District</span><span>Level</span></div>
+            <ol>%ROUTE%</ol>
+            <a class="return" href="play/">Enter the city <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </nav>
+          <div class="stops">%STOPS%</div>
+        </div>
+      </div>
+    </section>
+    <section id="section" aria-labelledby="section-title">
+      <div class="binding">
+        <div class="intro">
+          <div><div class="kicker">02 &nbsp; / &nbsp; City section</div><h2 id="section-title">Five hundred<br> metres tall.</h2></div>
+          <div><p>Find the red railway halfway up the city. Follow it past the flats to the western edge, where it turns and descends towards Eighteen Steps. The last platform is level with a street below the first one.</p>
+          <p>Choose <b>Streets</b> to see the six playable districts. Turn the drawing or select a neighbour to see how they meet. The blue and copper blocks reserve room for 25 future districts above and below.</p></div>
+        </div>
+        <div class="section-frame"><div id="section-view">
+          <p>The city starts at 250 m. The first six districts run from Dragon Gate Square down to Dragon Vein. Fourteen districts are planned above the main roads, with fourteen below and three at street level.</p>
+        </div></div>
+      </div>
+    </section>
+    <section id="controls">
+      <div class="binding split">
+        <div><div class="kicker">03 &nbsp; / &nbsp; Controls</div><h2>Find your<br>footing.</h2>
+          <p>On a touchscreen, drag on the left to walk and on the right to look. The action buttons change with what’s in reach. The settings let you mirror the controls.</p>
+        </div>
+        <div>
+          <h3>Keyboard &amp; mouse</h3>
+          <dl class="keys">
+            <div><dt>Move</dt><dd><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dd></div>
+            <div><dt>Talk or interact</dt><dd><kbd>E</kbd></dd></div>
+            <div><dt>Jump · hold to glide</dt><dd><kbd>Space</kbd></dd></div>
+            <div><dt>Dodge · hold to run</dt><dd><kbd>Shift</kbd></dd></div>
+            <div><dt>Throw the hook</dt><dd><kbd>Q</kbd></dd></div>
+            <div><dt>Strike or shoot · parry</dt><dd><kbd>C</kbd><kbd>X</kbd></dd></div>
+            <div><dt>Map · journal · bag</dt><dd><kbd>M</kbd><kbd>J</kbd><kbd>I</kbd></dd></div>
+          </dl>
+          <a class="inside" href="play/?course=1">Try the movement course <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+    <section id="build" class="paper">
+      <div class="binding split">
+        <div><div class="kicker">04 &nbsp; / &nbsp; Build notes</div><h2>Before<br>you play.</h2><span class="stamp">%BUILD%</span></div>
+        <div>
+          <h3>Dead Drop · Levels 1–6</h3>
+          <p>Eight main missions take you from the Square to the last train. The story gives you enough experience to keep going. Side stories, hunts, two small dungeons and six timed routes are there when you want a detour.</p>
+          <p>The first chapter ends at level six. Your save stays in this browser on this device. Use the same browser next time to continue. A desktop with hardware acceleration is the best place to start. Mobile performance is still being tested.</p>
+          <details>
+            <summary>Earlier builds and test areas</summary>
+            <ul class="lab">
+              <li><a href="play/?city=1&amp;stack=0">Sunny City · separate save</a></li>
+              <li><a href="look/">Square graphics test</a></li>
+              <li><a href="play/?scene=dont-go">Original short film</a></li>
+              <li><a href="play/?arena=1">Combat arena</a></li>
+              <li><a href="play/?city=1&amp;walk=1">Greybox city</a></li>
+              <li><a href="play/?course=1">Movement course</a></li>
+            </ul>
+            <p>Earlier district walks</p>
+            <ul class="lab">
+              <li><a href="play/?city=1&amp;dress=1&amp;at=dragon-gate-square&amp;yaw=180">Dragon Gate Square</a></li>
+              <li><a href="play/?city=1&amp;dress=1&amp;at=through-tower-station">Through-Tower Station</a></li>
+              <li><a href="play/?city=1&amp;dress=1&amp;at=west-market">West Market</a></li>
+              <li><a href="play/?city=1&amp;dress=1&amp;at=eighteen-steps">Eighteen Steps</a></li>
+              <li><a href="play/?city=1&amp;dress=1&amp;at=taiping-ward">Taiping Ward</a></li>
+              <li><a href="play/?city=1&amp;dress=1&amp;at=dragon-vein">Dragon Vein</a></li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="binding"><a class="brand" href="#top"><img src="field/seal.svg" alt="" width="34" height="34">Nine Dragon City</a><p>Includes synthesized voices made with Fish Audio and VoxCPM2.</p><a class="inside" href="#top">Back to top <svg aria-hidden="true"><use href="#arrow"/></svg></a></div></footer>
+  <dialog id="preview" aria-labelledby="film-title">
+    <div class="reel">
+      <div class="marquee">
+        <h2 id="film-title">A Day Off</h2>
+        <span>In game &nbsp; / &nbsp; 36 sec</span>
+        <button aria-label="Close preview" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+      </div>
+      <video playsinline controls preload="none" width="1280" height="720" aria-label="Nine Dragon City preview">
+        <track kind="captions" src="field/a-day-off.vtt" srclang="en" label="English" default>
+      </video>
+      <p class="film-error" role="status" hidden>Preview unavailable. <a href="field/a-day-off.mp4">Open the film directly</a> or read the transcript below.</p>
+      <details>
+        <summary>Transcript and scene descriptions</summary>
+        <p>Boots cross wet paving. A plucked melody rises as the view tilts up through signs and lines of washing. Shan and the Courier stop beneath an awning.</p>
+        <p><b>Shan</b> Listen. We do this one. Then a day off. The whole day.</p>
+        <p><b>Courier</b> What would we do?</p>
+        <p><b>Shan</b> We could find out.</p>
+        <p>At night a train sweeps round a bend above the street.</p>
+        <p><b>Station announcement</b> A train is arriving. Please stand behind the yellow line.</p>
+        <p>Goldfish swim beside the market steps. The Courier passes red lanterns and a steaming pipe.</p>
+        <p><b>Porter</b> Coming through! It's heavy, mind yourself!</p>
+        <p>Steel rings in a fight on a bridge. The towers fill the sky. A gong sounds and the title appears.</p>
+      </details>
+    </div>
+  </dialog>
+</body>
+</html>

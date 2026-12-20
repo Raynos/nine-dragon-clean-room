@@ -1,0 +1,14 @@
+Two pictures are attached, two approved places of our game, Nine Dragon City, by day. They show the city's materials, density, people and hero. Do NOT copy their layouts. Use your image generation tool to paint a NEW place of the same city, high up in its upper half, and save it as mockup.png in the current directory, widest landscape size, about 16:10. Do not draw it with code.
+
+THE PLACE: Cable Cross (索道口): where all the cable cars of the city meet: hanging platforms round one enormous turning bullwheel, dozens of battered cabins in and out, ticket sellers, hawkers passing food through windows. Two gang fighters jump from one cabin to the next. The great wheel with red spokes is the landmark.
+
+It belongs to the same city: just as dense, just as worn and alive, but 330 to 480 metres up, so there is more open sky, stronger sun, wind, thin cloud drifting below and the city falling away under the edge. One strong idea that nobody could confuse with another place. Something is happening: people at work, and one piece of action caught in the moment. One main way at least eight metres wide leads to one strong landmark at its end.
+
+WHAT THE CITY IS: one impossibly dense mass of homes grown together, like the Kowloon Walled City, climbing like Chongqing, with the machines and screens of Cyberpunk 2077's Night City at midday. Rooms bolted onto rooms, window cages, dozens of air conditioners, pipes in bundles, sagging cables, water tanks, aerials, laundry, plants, signs in layers at every height; big worn LED screens, a hologram or two, neon still burning in the shade, delivery drones, people with implants, visors, techwear and work exosuits among ordinary neighbours. Worn real materials: stained concrete, rust, patched steel, old tile, peeling paint. Muted greys, browns and greens as the ground, cinnabar red and gold as the city's own colours, neon pink, cyan and amber as accents.
+It must NOT look like an old Chinese theme park or a heritage town: no clean pastel houses, no toy colours, no rows of red gates, no broad empty plaza, no temple filling the view.
+
+HERO: the Courier, seen from behind or three quarters behind as in a third-person game: conical straw hat, long dark-blue coat, red scarf, sword. A worn steel courier case is locked round the left forearm like a gauntlet, with a thin amber light that beats like a pulse.
+
+LOOK: photographic, physically based, AAA, a real-time game at the rendering bar of Cyberpunk 2077 on PS5. Not painted, not cartoon. Never murky: every face and every way ahead can be read. No blood, no gore. Everybody in the picture is an adult. Chinese on signs is Traditional, few words, large and correct. No interface, no bars, no captions, no border.
+
+Reply with one line giving the file path and its size. If you have no image tool, say so and do not draw it with code.

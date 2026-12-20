@@ -1,0 +1,47 @@
+# Movement and camera controls
+
+## Findings
+
+In production desktop Chrome, releasing the mouse during a held keyboard attack also released the keyboard’s shot. Leaving pointer lock with a movement key down paused the game while its movement vector still showed full input. Physical controls now retain their own presses until they release. Pausing or losing the page clears buffered controls and look. The first right-click can engage sights while it takes pointer lock. A left focus click still takes lock without firing. Phone thumb state clears on cancellation, loss of capture, menu transitions and viewport resize. A thumb steering the camera can coexist with another holding jump or fire without competing camera deltas.
+
+The game previously returned a roof rider to the station as soon as they fell 8 m below the train. On a real approach above Temple Court, this interrupted an open umbrella with a 42.5 m position change. The game now checks whether the player can land on open geometry in an unlocked district. The browser trace caught the moving roof at 13.02 m/s and then steered down 11.10 m to Temple Court. It recorded a maximum 1.50 m rendered position interval, including the independent renderer and input sampling cadence. The simulation regression verifies the same route without a rescue and a separate void drop that still returns the rider to a platform.
+
+## Browser results
+
+| Check | Desktop Chrome | Emulated touch |
+|---|---|---|
+| Run along the Station platform | 5.88 m in 1.00 s | 6.45 m in 1.37 s |
+| Jump and hold to deploy the umbrella | 2.17 m ascent before release | 2.15 m ascent before release |
+| Hook from the kitchen approach and land | 1.13 s, 1.16 m rise | 1.15 s, 1.16 m rise |
+| Board at the Square, ride to West Market and exit | 21.73 s aboard | 21.68 s aboard |
+| Board at West Market, ride back to the Square and exit | 61.96 s aboard via Eighteen Steps | 21.80 s aboard on the returning train |
+| Jump and glide from the moving roof to Temple Court | 11.10 m drop in 5.75 s | 13.26 m drop in 6.90 s |
+| Largest rendered position interval on roof descent | 1.50 m | 0.72 m |
+| Third-person return heading after drawing the crossbow, engaging sights and holstering in a fight | 3.54° change | 3.93° change |
+
+Rail times are simulation seconds from boarding to standing on the arrival platform. Both devices held sights after the first release and cleared them on the second press. The quiet platform tests returned to the original rendered heading. The phone also resumed movement and jump after an injected hardware touch cancellation and a portrait-to-landscape change. A redundant orientation callback had been re-clearing fresh gestures after the viewport had already changed. The touch layer now resets a second time only when the dimensions, safe area or handedness actually change.
+
+The full-geometry simulation also double-jumps from the Station platform onto a passing roof, starting on ordinary ground. The focused suite passed 35 tests, including carriage combat and the ending.
+
+## Goods Yard rack
+
+The first laundry route tells the player to use the green ring when the rack starts rising. A throw tapped at a marked ring during wrist recovery can now wait briefly for the wrist, while retaining the selected ring. The game still checks the ring’s distance, line of sight and availability before casting.
+
+An emulated phone walked from the Goods Yard save point to the crank, raised the rack by touch, hooked it, cut the line and tapped the same marked ring again. The trusted second tap arrived 0.133 s before the end of recovery. The Courier caught the line without another tap and landed on the rack while it was moving at 7.05 m/s. The focused 26-test run covers four points on the rising rack, its ordinary route and ladder, the Switch House, and train-roof recovery.
+
+## Reproduce
+
+Use the save exporter and frozen production build from the [save audit](STABILITY.md). Run the control probe against the completed open-gates save export with Playwright and local Chrome. Each fixture opens a fresh browser and uses the real Continue button.
+
+```bash
+export PLAYWRIGHT_MODULE=/path/to/playwright
+node v2/tools/controls-browser.mjs http://127.0.0.1:47858/ /tmp/nd-qa-save.open-gates.json /tmp/controls-desktop.json
+node v2/tools/controls-browser.mjs http://127.0.0.1:47858/ /tmp/nd-qa-save.open-gates.json /tmp/controls-phone.json --phone
+node v2/tools/controls-browser.mjs http://127.0.0.1:47858/ /tmp/nd-qa-save.open-gates.json /tmp/controls-roof.json --roof-only
+node v2/tools/controls-browser.mjs http://127.0.0.1:47858/ /tmp/nd-qa-save.open-gates.json /tmp/controls-rack.json --phone --rack-only
+pnpm v2:test tests/input.test.ts tests/combat/touch.test.ts tests/combat/lens.test.ts tests/chapter/ride-exit.test.ts tests/chapter/carriage.test.ts tests/chapter/ending.test.ts tests/chapter/escape.test.ts tests/stack-rail-art.test.ts --maxWorkers=2
+```
+
+The probe records the renderer, input state, heading, pose, carriage ownership, world position and simulation time. `CONTROLS_IMAGES=/tmp/controls-frames` saves the melee, aimed and returned views. `--train-only` isolates the platform circuit. `--skip-train` isolates running, camera, interruption, jump, umbrella and hook. `--aim-only --baseline` reproduces the historical mouse and pointer-lock failures against the pre-fix build.
+
+The fight fixture places a real active opponent at a fixed starting distance. The platform circuit starts from an adjusted saved point and lets the regular timetable run. The roof fixture starts just above an already-moving car to isolate roof contact followed by a trusted jump and glide. These setups leave movement, cast, landing, firing and camera code running normally. Desktop evidence uses WebGPU. Phone evidence uses Chrome’s emulated touch and phone-tier WebGL2. These traces cannot establish how physical Safari handles OS interruptions or how comfortably a person reaches the controls. No animal mount was present to audit.

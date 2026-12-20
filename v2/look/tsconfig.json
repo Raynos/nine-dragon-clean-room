@@ -1,0 +1,5 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": { "moduleResolution": "bundler", "resolveJsonModule": true, "types": ["vite/client", "node"] },
+  "include": ["*.ts", "../src/look", "../src/ground/stack-file.d.ts"]
+}

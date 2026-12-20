@@ -1,0 +1,65 @@
+/* What is on the character, the bag, the log and the settings (screens.ts), in the frame and the colours of
+   ui/screen.css. */
+#screen .body :is(h3, h4, p, ul, ol, dl, dd) { margin: 0; padding: 0; list-style: none; }
+#screen .body h3 { margin-bottom: 8px; padding-bottom: 4px; font-size: 19px; line-height: 1.2; color: var(--gilt); border-bottom: 2px solid var(--steel-2); }
+#screen .body h4 { font-size: 18px; line-height: 1.25; } #screen .body h4 b { font-family: var(--han); color: var(--dim); } #screen .body:where(:not(.map)) small { display: block; margin-top: 4px; font-size: 15px; color: var(--dim); }
+#screen .body section + section { margin-top: 20px; }
+#screen .picture { box-sizing: border-box; width: 60px; height: 60px; padding: 4px; stroke: none; fill: none; flex: none; background: radial-gradient(#4b5b63, #1a2327); border-radius: 3px; }
+/* what they can do, in the bar's own squares */
+#screen .tile { position: relative; flex: none; display: grid; place-items: center; width: 60px; height: 60px; background: linear-gradient(150deg, #b9c6c9, #55636a 30%, #39454b 65%, #8c9a9e); clip-path: var(--cut); } #screen .tile::before { content: ''; position: absolute; inset: 2.5px; clip-path: var(--cut); background: radial-gradient(circle at 50% 25%, #32414a, #141c20 70%); } #screen .tile .deed { position: relative; width: 38px; height: 38px; stroke: none; } #screen .can .later { opacity: .55; }
+#screen .can small { color: var(--neon); }
+#screen .body:where(:not(.map)) button { min-height: 46px; padding: 8px 16px; font-weight: 600; color: var(--text); background: var(--sheet-2); border: 2px solid var(--steel-2); border-radius: 6px; }
+#screen .body em { font-style: normal; font-size: 15px; font-weight: 700; color: var(--neon); }
+/* a card on the sheet */
+#screen :is(.arms, .things, .can, .now ul) { display: grid; gap: 10px; }
+#screen :is(.arms, .things, .can, .now ul) > li { position: relative; display: flex; gap: 12px; align-items: center; padding: 10px 12px; background: var(--sheet-2); border: 1px solid var(--steel-2); border-radius: 6px; }
+
+#screen .body:where(:not(.map)) button.main { width: 100%; margin-top: 10px; color: #14191b; background: linear-gradient(#ffe2a0, var(--gilt)); border-color: var(--gilt); }
+/* ---- the log */
+#screen .now ul > li { display: block; } #screen .now li.on { border: 2px solid var(--gilt); }
+#screen .now p { font-size: 18px; font-weight: 600; } #screen .now button, #screen .now em { display: block; margin-top: 8px; }
+#screen .steps { display: flex; gap: 4px; margin-top: 8px; } #screen .steps i { flex: 1; height: 7px; background: var(--steel-2); border-radius: 4px; } #screen .steps .done { background: var(--neon); } #screen .steps .now { background: var(--gilt); }
+#screen .been li { position: relative; padding: 0 0 14px 24px; border-left: 2px solid var(--steel-2); margin-left: 7px; } #screen .been li:last-child { border-color: transparent; }
+#screen .been li::before { content: ''; position: absolute; left: -8px; top: 5px; width: 10px; height: 10px; background: var(--cinnabar); border: 2px solid var(--sheet); border-radius: 50%; }
+#screen .journal-nav { display: flex; width: min(100%, 820px); margin: 0 auto 14px; gap: 6px; }
+#screen .journal-nav [aria-pressed=true], #screen .foe-index [aria-pressed=true] { border-color: var(--gilt); background: var(--plate); }
+#screen .bestiary { display: grid; grid-template-columns: minmax(160px, 1fr) minmax(0, 2fr); gap: 14px; }
+#screen .bestiary :is(.foe-index, .foe-entry) { min-width: 0; }
+#screen .body .foe-index { display: grid; align-content: start; gap: 5px; max-height: 68dvh; overflow: auto; overscroll-behavior: contain; padding: 2px; }
+#screen .body .foe-index button { display: flex; align-items: center; gap: 9px; width: 100%; text-align: left; padding: 5px; }
+#screen .foe-badge { display: grid; place-items: center; flex: none; width: 42px; aspect-ratio: 1; color: var(--foe-ink); background: radial-gradient(color-mix(in srgb, var(--foe-ink) 22%, #20292c), #101619); border: 1px solid var(--steel-2); border-radius: 4px; }
+#screen .foe-badge svg { width: 70%; height: 70%; stroke: none; fill: currentColor; }
+#screen .foe-entry { align-self: start; padding: 13px; background: var(--sheet-2); border: 1px solid var(--steel-2); border-radius: 5px; }
+#screen .foe-name { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+#screen .foe-name h3 { margin: 0; padding: 0; border: 0; }
+#screen .foe-name h3 span { color: var(--dim); font-family: var(--han); }
+#screen .foe-entry dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; }
+#screen .foe-entry dt { color: var(--dim); }
+#screen .foe-kin { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 13px; }
+#screen .foe-kin h4 { flex: 0 0 100%; }
+@media (max-width: 600px) {
+  #screen .bestiary { display: flex; flex-direction: column; gap: 8px; }
+  #screen .body .foe-index { max-height: 30dvh; }
+  #screen .foe-entry { align-self: stretch; }
+}
+
+/* ---- the settings, with what else the pause is for */
+#screen .settings :is([aria-pressed=true], .waits) { color: #14191b; background: linear-gradient(#ffe2a0, var(--gilt)); border-color: var(--gilt); }
+#screen .game { display: grid; gap: 10px; max-width: 420px; margin: 0 auto 8px; } #screen .game p { font-size: 15px; color: var(--dim); } #screen .game .sure { color: #fff; background: #8f1d12; }
+
+@media (orientation: landscape) {
+  #screen .game { grid-template-columns: 1fr 1fr; max-width: 820px; } #screen .game p { grid-column: 1 / -1; }
+}
+@media (min-width: 700px) {
+  #screen .body:is(.skills, .log) > section { max-width: 820px; margin-inline: auto; } #screen .can { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1100px) and (min-height: 700px) {
+  #screen .body { font-size: 18px; } #screen .body h3 { font-size: 22px; } #screen .body h4 { font-size: 20px; } #screen .picture { width: 72px; height: 72px; } #screen .ranks { grid-template-columns: 1fr 1fr; column-gap: 20px; }
+}
+/* while a screen is open nothing of the play's own is on the page */
+body.held :is(#game, #touch, #arena, #stops, #scene) { visibility: hidden; } body.held #game * { visibility: hidden; }
+#screen .body button.main:disabled { color: var(--dim); background: var(--steel-2); border-color: var(--steel); }
+
+#screen .train-print a { display: inline-block; padding: 9px 9px 12px; background: #eee6d6; color: #251f1b; text-decoration: none; font-weight: 700; }
+#screen .train-print img { display: block; width: min(100%, 520px); max-height: 48vh; object-fit: contain; margin-bottom: 8px; background: #191c1c; }
+#screen .train-print a:is(:focus-visible,:hover) { box-shadow: 0 0 0 3px var(--neon); }

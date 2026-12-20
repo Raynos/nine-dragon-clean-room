@@ -1,0 +1,204 @@
+// The camera in a melee. In third person the hero stands between the lens and whoever he fights, on a tall
+// phone most of all. So in a fight the camera steps back and up, and eases round until the foe shows past him.
+// It tries a handful of shots (a little off to either side, tilted down more or less), asks the camera's own
+// arm where the lens would really end up in each, and takes the one that shows the most of the foe for the
+// least turning: in a lane too narrow to step aside that is the one over the hero's head. While the player
+// turns the camera, and a moment after, it turns nothing.
+import { CLEAR, type SpringCamera } from '../actors/camera';
+import type { Vec } from '../core/hook';
+import { angDiff, clamp, damp } from '../core/rng';
+import type { Foe } from '../foes/foe';
+import { M } from '../metrics';
+import { FRAME } from './data';
+import type { Fight } from './fight';
+
+const TOP = 2 * (M.bodyRadius + M.bodyHalfHeight);
+/** where on the foe it looks, as shares of height and of radius */
+const POINTS = [[0.12, 0], [0.35, -0.7], [0.35, 0.7], [0.6, -0.7], [0.6, 0.7], [0.9, 0]] as const;
+
+export class Framing {
+  foe: Foe | null = null;
+  /** the second who matters, or null */
+  also: Foe | null = null;
+  private other: { foe: Foe | null; t: number } = { foe: null, t: 0 };
+  private wantYaw = 0;
+  private wantTilt: number = FRAME.level;
+  private wantOver = 0;
+  private restTilt = 0;
+  /** somebody else has the camera: a talk, a ride */
+  busy = false;
+  private over = 0;
+  private boom: number = FRAME.boom;
+  private upFor = 0;
+  private side = 0;
+  private turning = false;
+  private wait = 0;
+  private on = 0;
+  private lift = 0;
+  private readonly eye: Vec = { x: 0, y: 0, z: 0 };
+
+  constructor(private cam: SpringCamera, private fight: Fight) {}
+
+  /** before cam.update() */
+  update(dt: number, feet: Vec, aspect: number): void {
+    const { cam, fight } = this, { shot } = cam;
+    fight.halfView = Math.atan(Math.tan((cam.fov * Math.PI) / 360) * aspect) + 0.05;
+    this.choose(dt);
+    const foe = fight.fighter.drawn === 'melee' && fight.hero.st !== 'glide' && fight.hero.st !== 'dive' ? this.foe : null;
+    this.on = damp(this.on, foe ? 1 : 0, FRAME.blend, dt);
+    const late = fight.director.tells.some((t) => !t.struck && t.foe.open && !fight.inView(t.foe)), free = cam.handsOff > (late ? FRAME.handsOffLate : FRAME.handsOff);
+    if ((this.wait -= dt) <= 0) { this.wait = FRAME.every; if (foe) this.plan(foe, feet, aspect, free); else this.room(feet, aspect); }
+    this.upFor -= dt;
+    const over = this.wantOver, going = over > this.over;
+    this.over = damp(this.over, over, going ? FRAME.up : FRAME.down, dt);
+    const air = fight.fighter.airTarget;
+    const lead = air ? clamp((air.pos.y - feet.y + Math.max(0, air.vel.y) * 0.1) * 0.35, 0, 0.8) : 0;
+    this.lift = damp(this.lift, lead, air ? 10 : 6, dt);
+    shot.rise = FRAME.rise * this.on + this.over + this.lift;
+    // (up there with the arm still short, as when the bow is put away, it would look straight down on a hat)
+    shot.haste = this.over > 0.3 ? FRAME.haste : 1;
+    shot.side = aspect < 1 ? FRAME.sideTall * this.on : 0;
+    // (an upright phone is close in while they are, and steps back for whoever runs at them from further off)
+    const h = fight.hero.pos, off = Math.max(0, ...[foe, this.also, ...(foe ? fight.director.tells.filter((t) => !t.done && t.foe.alive).map((t) => t.foe) : [])].map((f) => (f ? Math.hypot(f.pos.x - h.x, f.pos.z - h.z) : 0)));
+    const [a, b] = FRAME.closeTall, want = aspect < 1 ? FRAME.boomTall + (FRAME.boom - FRAME.boomTall) * clamp((off - a) / (b - a), 0, 1) : FRAME.boom;
+    // A narrow phone can cut the attacker out behind the player's shoulder
+    // during a running blow. Let the arm out for the warning, ease it back
+    // once the assailant crosses into the frame.
+    const room = aspect < 1 && late ? Math.max(want, FRAME.boom) : want;
+    this.boom = damp(this.boom, room, room > this.boom ? 5 : 1.6, dt);
+    const long = 1 + (this.boom - 1) * this.on;
+    shot.boom = long + (foe ? (FRAME.overBoom - long) * clamp(this.over / FRAME.over[0], 0, 1) : 0);
+    // (the look down comes with the climb, or it looks at the sky on the way)
+    shot.tilt = damp(shot.tilt, foe ? Math.max(this.wantTilt, this.floor(this.over) - cam.pitch) : this.restTilt, this.over > 0.3 ? FRAME.up : FRAME.ease, dt);
+    if (!foe || !free || !this.turning) return;
+    const d = angDiff(cam.yaw, this.wantYaw), far = clamp((Math.abs(d) - 0.35) / 1.2, 0, 1), max = (FRAME.turnRate + (FRAME.turnFar * (aspect < 1 ? FRAME.tallFar : 1) - FRAME.turnRate) * far) * dt;
+    cam.ease(clamp(d * (1 - Math.exp(-FRAME.ease * dt)), -max, max));
+    if (Math.abs(d) < 0.02) this.turning = false;
+  }
+
+  /** Nobody to fight, but a wall at the hero's back: the boom is cut short and their coat would fill a phone. It looks from higher up then, and down past the hat. */
+  private room(feet: Vec, aspect: number): void {
+    const { cam, fight } = this, { st } = fight.hero, { shot } = cam;
+    if (this.busy || cam.riding || fight.fighter.fp || fight.fighter.sights || (st !== 'move' && st !== 'stun')) { this.wantOver = 0; this.restTilt = 0; return; }
+    const now = shot.boom;
+    let best = Infinity, over = 0, tilt = 0;
+    for (const up of [0, ...FRAME.walkOver]) for (const t of up ? FRAME.walkTilt : [0]) {
+      shot.boom = 1;
+      const pitch = clamp(cam.pitch + t, -1.35, 1.3);
+      cam.probe(feet, aspect, cam.yaw, pitch, this.eye, up);
+      const cost = this.crowds(feet, aspect, pitch) + FRAME.lostCost * this.lost(feet, aspect, cam.yaw, pitch) + (up ? 0.12 + up * 0.05 : 0) - t * 0.08 - (up === this.wantOver ? FRAME.hold : 0);
+      if (cost < best - 1e-6) { best = cost; over = up; tilt = t; }
+    }
+    shot.boom = now;
+    // (once up it stays up a while: it must not bob as they walk by a row of doors)
+    if (over < this.wantOver && this.upFor > 0) return;
+    if (over > this.wantOver) this.upFor = FRAME.overStay;
+    this.wantOver = over; this.restTilt = tilt;
+  }
+
+  /** one foe at a time, and not a new one at every blow */
+  private choose(dt: number): void {
+    const two = this.fight.focus(FRAME.attacker, FRAME.near);
+    const pair = this.fight.fighter.paired ?? this.fight.fighter.airTarget;
+    if (pair && !pair.gone) {
+      if (this.foe !== pair) this.wait = 0;
+      this.foe = pair;
+      this.also = two.find((x) => x !== pair) ?? null;
+      this.other.foe = null;
+      return;
+    }
+    if (this.foe && !this.foe.open) this.foe = null;
+    // of the two, the one it already frames stays first: the other is shown beside him when that can be done
+    // (but whoever is about to strike from out of the picture comes first, if the one it frames is not striking himself)
+    const tells = this.fight.director.tells.filter((t) => !t.struck && t.foe.open), late = tells.some((t) => t.foe === this.foe) ? undefined : tells.find((t) => two.includes(t.foe) && !this.fight.inView(t.foe))?.foe;
+    const foe = late ? late : this.foe && two.includes(this.foe) && Math.hypot(this.foe.pos.x - this.fight.hero.pos.x, this.foe.pos.z - this.fight.hero.pos.z) < FRAME.near ? this.foe : two[0] ?? null;
+    this.also = two.find((x) => x !== this.foe) ?? null;
+    if (foe === this.foe) { this.other.foe = null; return; }
+    if (foe !== this.other.foe) { this.other.foe = foe; this.other.t = 0; }
+    this.other.t += dt;
+    if (this.foe && !late && this.other.t < FRAME.settle) return;
+    this.foe = foe;
+    this.wait = 0;
+  }
+
+  /** where a foe who runs will be in a moment: one who comes past with his blow is followed as he passes, not once he is gone */
+  private soon(foe: Foe): Vec { const t = foe.act ? FRAME.ahead : 0; return { x: foe.pos.x + foe.vel.x * t, y: foe.pos.y, z: foe.pos.z + foe.vel.z * t }; }
+  private floor(over: number): number { return over > 0.3 ? FRAME.steepOver : FRAME.steep; }
+  private plan(foe: Foe, feet: Vec, aspect: number, free: boolean): void {
+    const { cam, also } = this, will = this.soon(foe), to = Math.atan2(feet.x - will.x, feet.z - will.z), near = Math.hypot(feet.x - foe.pos.x, feet.z - foe.pos.z);
+    let best = -Infinity, yaw = cam.yaw, tilt = this.wantTilt, side = 0, over = 0, longest = 0;
+    const now = cam.shot.boom, fightAngle = this.fight.halfView * .7;
+    const look = (y: number, s: number, up = 0) => {
+      cam.shot.boom = up ? FRAME.overBoom : this.boom;
+      // In a duel the attacker can fill the lens from behind the Courier.
+      // Value a clear attack line, as well as the number of body points visible.
+      const reverse = also || near < .6 ? 0 : Math.max(0, Math.abs(angDiff(y, to)) - fightAngle) * .35;
+      for (const t of up ? FRAME.overTilt : FRAME.tilt) {
+        const pitch = clamp(Math.max(cam.pitch + t, this.floor(up)), -1.35, 1.3), arm = cam.probe(feet, aspect, y, pitch, this.eye, FRAME.rise + up + this.lift), whole = cam.boom(aspect);
+        if (!up) longest = Math.max(longest, arm * whole);
+        const score = this.shows(foe, feet, aspect, y, pitch) - reverse - FRAME.lostCost * this.lost(feet, aspect, y, pitch) + (also ? FRAME.second * this.shows(also, feet, aspect, y, pitch) : 0) - FRAME.turnCost * Math.abs(angDiff(cam.yaw, y)) - FRAME.tiltCost * Math.abs(t - FRAME.level) - FRAME.shortCost * (up ? 0.5 : 1 - arm) - this.crowds(feet, aspect, pitch) - FRAME.overCost * up
+          + (s !== 0 && s === this.side ? FRAME.hold : 0) + (t === this.wantTilt ? FRAME.hold / 2 : 0) + (up && up === this.wantOver ? FRAME.hold : 0);
+        if (score > best) { best = score; yaw = y; tilt = t; side = s; over = up; }
+      }
+    };
+    look(cam.yaw, 0);
+    // a wall at their back: up and over
+    if (longest < (this.wantOver ? FRAME.roomy : FRAME.cramped) || this.upFor > 0) {
+      if (this.upFor > 0) best = -Infinity;
+      for (const up of FRAME.over) { look(cam.yaw, 0, up); if (free && near > 0.6) look(to, 0, up); }
+      if (free) for (const o of FRAME.round) for (const s of [1, -1]) look(to + o * s, s);
+    }
+    // (nose to nose there is no line to step off)
+    if (free && near > 0.6) for (const o of FRAME.off) for (const s of o ? [1, -1] : [0]) look(to + o * s, s);
+    if (free && also) { const b = Math.atan2(feet.x - also.pos.x, feet.z - also.pos.z); look(to + angDiff(to, b) / 2, 0); look(b, 0); }
+    cam.shot.boom = now;
+    this.wantTilt = tilt;
+    if (over && !this.wantOver) this.upFor = FRAME.overStay;
+    this.wantOver = over;
+    this.side = side || this.side;
+    // staying put is a choice too: it only turns for a shot that is worth it
+    if (free && Math.abs(angDiff(cam.yaw, yaw)) > 0.02) { this.wantYaw = yaw; this.turning = true; } else if (free) this.turning = false;
+  }
+
+  /** what it costs that the hero stands this large in the picture from this.eye, or that it is in their coat */
+  private crowds(feet: Vec, aspect: number, pitch: number): number {
+    const e = this.eye, up = e.y - (feet.y + TOP / 2), flat = Math.hypot(e.x - feet.x, e.z - feet.z), d = Math.hypot(up, flat);
+    const near = Math.hypot(flat, Math.max(0, e.y - (feet.y + TOP - M.bodyRadius)));
+    if (near <= CLEAR) return FRAME.insideCost;
+    // a capsule d metres off, as tall as it looks from this steep, and as much of it as is on the screen
+    const tv = Math.tan((this.cam.fov * Math.PI) / 360), steep = Math.abs(up) / d, half = (TOP * Math.sqrt(1 - steep * steep) + 2 * M.bodyRadius * steep) / (2 * d * tv), mid = Math.tan(clamp(-Math.atan2(up, flat) - pitch, -1.5, 1.5)) / tv;
+    const high = Math.max(0, Math.min(1, mid + half) - Math.max(-1, mid - half)) / 2, wide = Math.min(1, M.bodyRadius / (d * tv * aspect));
+    return FRAME.coverCost * Math.max(0, high * wide - FRAME.coverFree);
+  }
+  /** the share of the hero that is out of the picture from this.eye: hips, chest and head */
+  private lost(feet: Vec, aspect: number, yaw: number, pitch: number): number {
+    const e = this.eye, dx = feet.x - e.x, dz = feet.z - e.z, sy = Math.sin(yaw), cy = Math.cos(yaw), sp = Math.sin(pitch), cp = Math.cos(pitch), tv = Math.tan((this.cam.fov * Math.PI) / 360);
+    let out = 0;
+    for (const up of [0.45, 1.1, 1.7]) {
+      const dy = feet.y + up - e.y, ahead = -sy * cp * dx + sp * dy - cy * cp * dz;
+      if (ahead < 0.1 || Math.abs(cy * dx - sy * dz) > ahead * tv * aspect || Math.abs(sy * sp * dx + cp * dy + cy * sp * dz) > ahead * tv) out++;
+    }
+    return out / 3;
+  }
+  /** the share of the foe seen from this.eye */
+  private shows(foe: Foe, feet: Vec, aspect: number, yaw: number, pitch: number): number {
+    const e = this.eye, p = this.soon(foe), dx = p.x - e.x, dz = p.z - e.z, l = Math.hypot(dx, dz) || 1, hidden = Math.hypot(e.x - feet.x, e.y - clamp(e.y, feet.y + M.bodyRadius, feet.y + TOP - M.bodyRadius), e.z - feet.z) <= CLEAR;
+    const sy = Math.sin(yaw), cy = Math.cos(yaw), sp = Math.sin(pitch), cp = Math.cos(pitch), tv = Math.tan((this.cam.fov * Math.PI) / 360) * 0.94, th = tv * aspect;
+    let ok = 0;
+    for (const [up, off] of POINTS) {
+      const r = off * foe.kind.radius, x = dx - (dz / l) * r, y = p.y + up * foe.kind.height - e.y, z = dz + (dx / l) * r;
+      const ahead = -sy * cp * x + sp * y - cy * cp * z, right = cy * x - sy * z, above = sy * sp * x + cp * y + cy * sp * z;
+      if (ahead < 0.1 || Math.abs(right) > ahead * th || Math.abs(above) > ahead * tv) continue;
+      if (!hidden && this.behind(feet, x, y, z)) continue;
+      ok++;
+    }
+    return ok && this.fight.clear(e, foe.chest) ? ok / POINTS.length : 0;
+  }
+  /** does the line from the eye by (x, y, z) pass through the hero's body? */
+  private behind(feet: Vec, x: number, y: number, z: number): boolean {
+    const e = this.eye, hx = feet.x - e.x, hz = feet.z - e.z, f = x * x + z * z, t = f > 1e-6 ? (hx * x + hz * z) / f : 0;
+    if (t <= 0 || t >= 1 || Math.hypot(hx - x * t, hz - z * t) > M.bodyRadius + 0.04) return false;
+    const at = e.y + y * t - feet.y;
+    return at > -0.05 && at < TOP + 0.05;
+  }
+}

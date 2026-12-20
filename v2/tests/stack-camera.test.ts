@@ -1,0 +1,180 @@
+import { beforeAll, expect, it } from 'vitest';
+import { FOV_TALL, FOV_WIDE, SpringCamera } from '../src/actors/camera';
+import type { Vec } from '../src/core/hook';
+import { G_SHELL, G_VEIL, G_WORLD, type Physics } from '../src/core/physics';
+import { fromCar } from '../src/core/rides';
+import { CARS, seats } from '../src/course/car-plan';
+import { FLOORS, onFloor } from '../src/ground/atlas';
+import { STREET } from '../src/ground/stack';
+import { shopApron } from '../src/look/street-plan';
+import { stackRail } from '../src/ground/stack-rail';
+import { Skin } from '../src/cityscape/faces';
+import { NOODLE_FRONT } from '../src/places/stack/vein';
+import { M } from '../src/metrics';
+import { walk } from './chapter/walk';
+
+// Build real walkable footings once. The six-district bake runs alongside
+// other complete chapter fixtures in the full suite.
+let world: Awaited<ReturnType<typeof walk>>;
+beforeAll(async () => { world = await walk('spring'); }, 30000);
+const aspect = [1440 / 900, 844 / 390, 402 / 874];
+const skin = new Skin();
+const out = { x: 0, y: 0, z: 0 };
+
+it('places the eye over the Archive stairs and routes both dry walks above the water', () => {
+  const { nav,phys } = world;
+  const at = nav.nearest({x:18.312,y:212,z:-73.029},3.5)!;
+  expect(at.y).toBeCloseTo(213.6,2);
+  const feet = {...at,y:at.y+.032};
+  const camera = new SpringCamera(phys);
+  for(const ratio of aspect) for(const [direction,tilt] of [[0,-.14],[-90,-.14],[0,.96]]){
+    camera.probe(feet,ratio,-(224.731+direction)*Math.PI/180,tilt,out);
+    const x=out.x-feet.x,y=out.y-feet.y-1.32,z=out.z-feet.z,d=Math.hypot(x,y,z);
+    expect(phys.cast(feet.x,feet.y+1.32,feet.z,x/d,y/d,z/d,d-.02,G_WORLD|G_VEIL|G_SHELL),
+      JSON.stringify({ratio,direction,tilt,out})).toBeNull();
+  }
+  for (const x of [7.5,18]) {
+    const lower={x,y:212,z:-68.5}, landing={x,y:213.8,z:-74.5};
+    expect(nav.nearest(landing,.16)?.y).toBeCloseTo(landing.y,2);
+    expect(nav.path(lower,landing)).toBeTruthy();
+    expect(nav.path(landing,lower)).toBeTruthy();
+  }
+});
+
+it('stays outside all six shop awnings with both shoulders across the road', () => {
+  const {phys}=world, lens={x:0,y:0,z:0};
+  for(const shop of STREET.shops) {
+    const {x,y,wall,out,id}=shop;
+    const edge=wall+shopApron(id)*out;
+    const feet={x,y:y+.03,z:edge+out*2.7};
+    const yaw=out>0 ? Math.PI : 0;
+    for (const ratio of aspect) for(const rise of [0,.42]) {
+      const camera=new SpringCamera(phys);
+      const tag=JSON.stringify({id,ratio,rise});
+      // The pitch carries the lens through the valance, even though the
+      // path at eye level under the hood remains open.
+      camera.probe(feet,ratio,yaw,-.41,lens,rise);
+      expect((lens.z-edge)*out,tag).toBeGreaterThan(.14);
+      expect(phys.cast(x,y+2.33,edge,0,1,0,1.2,G_VEIL),tag).toBeTruthy();
+      expect(phys.cast(x,y+1.65,edge+out*.43,0,0,-out,.83,G_VEIL),tag).toBeNull();
+    }
+  }
+});
+
+it('keeps the portrait melee lens in front of the noodle counter at the first stair', () => {
+  const feet={x:-101,y:250.02986,z:-28};
+  const camera=new SpringCamera(world.phys);
+  camera.yaw=3.150054;
+  camera.pitch=-.230436;
+  camera.shot.rise=.2;
+  for(let i=0;i<36;i++)camera.update(1/30,feet,402/874);
+  expect(camera.heroShown).toBe(true);
+  expect(camera.eye.z,JSON.stringify(camera.eye)).toBeGreaterThan(-30.76);
+});
+
+it('stays in front of the steamer baskets looking out along Warm Row', () => {
+  const feet = {x:-67,y:206.032,z:8};
+  for (const ratio of aspect) for (const rise of [0,.7]) {
+    const camera = new SpringCamera(world.phys);
+    camera.shot.rise = rise;
+    camera.yaw = -182*Math.PI/180;
+    camera.pitch = Math.PI/180;
+    for(let frame=0;frame<20;frame++)camera.update(.06,feet,ratio);
+    const {eye}=camera, trace=JSON.stringify({ratio,rise,eye});
+    // Under combat framing the arm may also find a clear view on the
+    // alley side. Neither end of the shoulder line should enter the shop.
+    expect(eye.z>6.322 || eye.x>NOODLE_FRONT+1.176,trace).toBe(true);
+    if(rise===0){
+      // The sill has a return at head height, beyond the baskets. Keep
+      // its near corner out of the centre half of the view.
+      const dx=NOODLE_FRONT+.168-eye.x, dz=7.519-eye.z;
+      const sin=Math.sin(camera.look.yaw),cos=Math.cos(camera.look.yaw);
+      const ahead=-sin*dx-cos*dz, right=cos*dx-sin*dz;
+      const half=ratio*Math.tan((ratio<1?FOV_TALL:FOV_WIDE)*Math.PI/360);
+      if(ahead>0)expect(right,trace).toBeGreaterThan(.5*ahead*half);
+    }
+    for(const h of [1.16,1.581]) {
+      const dx=eye.x-feet.x,dy=eye.y-feet.y-h,dz=eye.z-feet.z,d=Math.hypot(dx,dy,dz);
+      expect(world.phys.cast(feet.x,feet.y+h,feet.z,dx/d,dy/d,dz/d,d-.02,G_WORLD|G_VEIL|G_SHELL),trace).toBeNull();
+    }
+    expect(camera.heroShown).toBe(true);
+  }
+});
+
+function check(phys: Physics, feet: Vec, riding: boolean, name: string) {
+  const camera = new SpringCamera(phys);
+  camera.riding = riding;
+  for (const ratio of aspect) for (const pitch of [-1.22, -.12, .96]) for (let k = 0; k < 8; k++) {
+    camera.probe(feet, ratio, k * Math.PI / 4, pitch, out);
+    if (skin.inside(out.x, out.y, out.z) || phys.holds(M.lensRadius - .01, out, G_SHELL))
+      throw Error(name + ' ' + JSON.stringify({ feet, ratio, pitch, k, eye: out }));
+  }
+}
+
+it('holds every roof and stair corner in the open city at both ends of the spring', () => {
+  const { nav, phys } = world;
+  const floors = FLOORS.filter(f => f.roof || f.y[0] !== f.y[1]);
+  for (const floor of floors) {
+    for (const u of [.12, .88]) for (const v of [.12, .88]) {
+      const [x, y, z] = onFloor(floor, u, v);
+      const p = nav.nearest({ x, y, z }, 3.5);
+      expect(p, floor.id).toBeTruthy();
+      check(phys, { ...p!, y: p!.y + .032 }, false, floor.id);
+    }
+  }
+}, 15000);
+
+it('clears the canopy from the roof and the seats of every carriage, without adding an actor collision', () => {
+  const { phys, rides } = world;
+  const spec = stackRail(), ride = rides.get('monorail')!;
+  for (const [index, stop] of spec.stops.entries()) {
+    ride.load({ at: stop.id, reached: [], shut: [] });
+    phys.step();
+    for (const [i, { cab }] of CARS.entries()) {
+      const { pose } = ride.cars[i];
+      for (const p of [{ x: 0, y: 2.942, z: 0 }, ...seats(cab).map(s => s.at)])
+        check(phys, fromCar(pose, p), true, stop.id + ' ' + i);
+    }
+    const [x, y, z] = spec.platforms[index].wait;
+    const shell = phys.cast(x, y + 2, z, 0, 1, 0, 2.5, G_SHELL);
+    expect(shell, stop.id).toBeTruthy();
+    expect(phys.cast(x, y + 2, z, 0, 1, 0, shell!.t + .01, G_WORLD), stop.id).toBeNull();
+  }
+});
+
+it('looking down on the station and low decks leaves the player visible below the overhead set', () => {
+  const { phys } = world;
+  for (const [x, y, z, underside] of [[48.5, 261, 8.5, 265.18], [-18, 248, 67.5, 253.9],
+    [-38, 213, -29.5, 218.9], [10, 210, 53, 213.54]]) {
+    const feet = { x, y: y + .032, z };
+    for (const ratio of aspect) for (const yaw of [0, Math.PI / 2, Math.PI, -Math.PI / 2]) {
+      const camera = new SpringCamera(phys);
+      camera.pitch = -1.3;
+      camera.yaw = yaw;
+      for (let i = 0; i < 9; i++) camera.update(.08, feet, ratio);
+      const label = JSON.stringify({ feet, ratio, yaw, eye: camera.eye });
+      expect(camera.eye.y, label).toBeLessThan(underside);
+      expect(camera.heroShown, label).toBe(true);
+    }
+  }
+});
+
+it('keeps a direct view of the chest at projecting shop signs, the loft and the Steps tree', () => {
+  // Incoming angles from the high combat shoulder. These corners can
+  // hide the body even when the two separate legs of the arm are clear.
+  const { phys } = world, camera = new SpringCamera(phys);
+  for (const [x, y, z, rise, yaw, pitch] of [
+    [12.5, 250.032, -19, .573, -4.8413, -1.094],
+    [-87, 264.032, -25.5, .697, -5.1962, -1.2816],
+    [-17.5, 248.032, 45, .7, -7.3029, -.3049],
+    [-45.5, 253.142, 58, .7, -1.1675, -.3432],
+    [-75.5, 250.032, 89.5, .7, -4.7123, -.544],
+    [-23.5, 220.032, -39, .7, -3.4691, -.3303],
+    [-70, 206.032, 15, .6, -.667, -.5274],
+  ]) for (const ratio of aspect) {
+    camera.probe({ x, y, z }, ratio, yaw, pitch, out, rise);
+    const dx = out.x - x, dy = out.y - y - 1.45, dz = out.z - z, d = Math.hypot(dx, dy, dz);
+    const blocked = phys.cast(x, y + 1.45, z, dx / d, dy / d, dz / d, d - .02, G_WORLD | G_VEIL | G_SHELL);
+    expect(blocked, JSON.stringify({ x, y, z, ratio, out })).toBeNull();
+  }
+});

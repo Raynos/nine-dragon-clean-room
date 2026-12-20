@@ -1,0 +1,195 @@
+# Stack performance
+
+The playable route starts at the Covered Road with the six districts unlocked. It walks to the clock and Through-Tower Station, goes through the hall and boards the monorail to West Market. From the fish stalls it takes the Eighteen Steps descent, visits the Taiping Ward clinic and continues through the valve floor and red main to Gauge Yard. The pilot supplies the game's ordinary movement, camera and action inputs. Loading, residents, rendering, weather, combat and collisions run in the production game.
+
+The continuous story tests exercise quest progression and choice recovery. The timed route instead keeps the same unlocked free-roam world and measures movement, moving platforms and changes of elevation without waiting at every story scene.
+
+## Reproduce
+
+Build from the repository root, using a separate directory for each source revision.
+
+```sh
+stack_perf_dir=$(mktemp -d /tmp/nine-dragon-perf.XXXXXX)
+pnpm exec vite build --config v2/vite.config.ts --outDir "$stack_perf_dir"
+pnpm exec vite preview --config v2/vite.config.ts --outDir "$stack_perf_dir" --host 127.0.0.1 --port 47840
+```
+
+Run the two profiles sequentially. `CHROME_BIN` can select a different Chrome executable.
+
+```sh
+node v2/tools/bench.mjs http://127.0.0.1:47840/ --stack --desktop --out /tmp/stack-webgpu.json
+node v2/tools/bench.mjs http://127.0.0.1:47840/ --stack --gl --out /tmp/stack-webgl2.json
+```
+
+The desktop profile uses 1440 × 900 at device pixel ratio 1. The portrait phone profile uses 402 × 874 at pixel ratio 2 and forces Three's WebGL2 backend. Chrome runs locally at normal CPU speed. Use `--w 874 --h 402` to measure landscape, `--laps 2` for a return and another circuit, `--profile` to attribute long frames to CPU call stacks, and `--passes` to sample the objects submitted in each camera layer. Run visual captures separately so screenshot readback stays outside the frame sample.
+
+The logs distinguish browser animation callbacks from frames submitted by the game. Draw-call and triangle counters come from Three's renderer for each submitted frame. Draw CPU includes issuing rendering work. The upload counters count API calls. Heap snapshots come from Chrome. Three reports live geometry and texture counts and estimates their allocated bytes. The route logs planner calls separately so they can be matched to any benchmark-induced hitches.
+
+The target is 60 FPS on desktop and 30 FPS, fewer than 250 draws and fewer than one million triangles on phone. The acceptance run also requires zero frames over 50 ms after loading. `--accept` makes the post-load gap and phone geometry budgets fail the command. Actual display presentation, GPU frame time, exact graphics memory and active clustered lights are unknown in this Chrome experiment. Phone-sized Chrome measures the fallback's behavior. The device review still needs a physical iPhone 17 Pro in Safari. [Graphics Maxx](GRAPHICS-MAXX.md)
+
+## Six-district run
+
+The local production build was based on `a012c8d`. Both profiles reached Gauge Yard from the Covered Road with no downs. The desktop route covered 1,477 m and spent 34.7 simulation seconds aboard the monorail. The phone route covered 1,486 m and spent 37.6 simulation seconds aboard. Each traversed up to 29 loaded collision cells. Neither waited for collision to stream.
+
+| | Desktop WebGPU | Portrait WebGL2 |
+|---|---:|---:|
+| Ready from navigation, unlocked save | 8.2 s | 26.8 s |
+| Route duration | 330 s | 313 s |
+| Frames submitted | 19,631 | 9,348 |
+| Frame interval p50 / p95 / p99 | 16.6 / 20.7 / 23.2 ms | 33.3 / 37.6 / 40.7 ms |
+| Frames over 50 ms / worst | 56 / 131.1 ms | 69 / 111.8 ms |
+| Draw CPU p95 | 8.9 ms | 6.8 ms |
+| Draw calls p95 / peak | 337 / 387 | 212 / 301 |
+| Triangles p95 / peak | 2.30M / 2.76M | 0.985M / 1.39M |
+| Three allocation estimate, start → finish | 923 → 954 MB | 629 → 638 MB |
+| Chrome heap used, start → finish | 451 → 404 MB | 342 → 313 MB |
+| Pipeline builds or GL links after startup | 1 | 1 |
+
+The browser sessions shared the Mac with other graphics work. Frame gaps include that contention. Both profiles crossed the 50 ms threshold, and individual phone frames exceeded both geometry budgets. Three added 38 geometries and 16 textures on desktop, and 29 geometries and 12 textures on phone. This single traversal leaves the renderer's memory plateau unverified. A two-circuit rehearsal of the route completed on the physics controller in about 959 simulation seconds.
+
+The early desktop camera-pass sample attributed about 475,000 triangles per frame to static kit meshes and 261,000 to instanced kit meshes in the main layer. Together their shadow and reflection layers added about 393,000. The draw chain accounted for roughly 1.1 s of the 3.2 s of CPU samples that lined up with long animation gaps. Game ticks accounted for about 0.55 s. The longest route planning call during either run was 13.3 ms. Both runs linked a program during the final Gauge Yard descent. The desktop recorded `renderPipeline_MeshPhysicalNodeMaterial_1042` at that point.
+
+Use `--stack --desktop --passes --focus gauge` for the last descent by itself. That starts from the authentic V4 save point and warms the nearby residents before moving. Use the whole route with `--passes` to diagnose a shader that only links when a previously distant resident first appears. On the full route, the instrumented link came from a resident's cloth mesh in the main layer at eye position approximately [10.5, 191.8, 52.7]. The corresponding frame gap was 152.5 ms.
+
+## Gauge Yard shader follow-up
+
+Residents now share the cloth shader across particle sheet sizes. Each body supplies its own particle texture, normal-row offset and weave. Both full traversals on the later production snapshot based on `06b98aa5` completed with zero pipeline builds or GL links after startup. The worst frame on the Gauge Yard leg was 30.2 ms on WebGPU and 48.0 ms on WebGL2. The earlier comparable descent had reached 152.5 ms on instrumented WebGPU and 103.7 ms on portrait WebGL2.
+
+The full reruns still counted 56 desktop and 69 phone frame gaps over 50 ms, primarily in the early districts. The later scene also reached 1.07M triangles at phone p95, compared with 0.985M on the older scene. The matched mirror-only comparison below isolates the graphics savings from changes to the city between these full traversals.
+
+## Street batch uploads
+
+The matching first four route legs from the Covered Road to the Station platform each covered 294.4 m. Reusing the unchanged prefix of visible instances took scheduled upload ranges from 66.0 MB to 46.9 MB, a 29% reduction. The draw CPU p95 was 9.7 ms on the original and 8.9 ms with the change. Frame interval p95 was 21.9 and 22.0 ms, with 32 and 35 frames over 50 ms. This proves lower batch upload volume. The frame timing samples leave the effect on hitches unresolved.
+
+For this comparison use the same production build and tool command on each revision with `--stack --desktop --passes --legs 4`. Read `instanceBuffers` in the JSON. The count includes the byte ranges scheduled for transfer. Several changes before the same draw can be merged by the renderer.
+
+The matched portrait WebGL2 approach used `--stack --gl --passes --legs 4`. The renderer's water plane already clips fully submerged static spans. Applying that test before submission reduced sampled static mirror triangles from 52,444 to 46,071 per frame. Peak total triangles fell from 1.525M to 1.469M and peak draws from 300 to 299. The main pass still exceeded the phone peak budgets.
+
+## Navigation hitches
+
+In the original full routes, 55 of the 56 desktop frame gaps and 55 of the 69 phone gaps above 50 ms overlapped a main-thread long task. The gaps recur at similar route times on both backends. The sampled desktop CPU trace spent about 360 ms inside quest navigation during the slow frames, in addition to render work. The benchmark's own pilot paths are instrumented separately.
+
+Preserving the heap's tie order while moving each queued entry directly, and using the exact horizontal cost on level ground, reduced the median time for seven cross-district searches from 447.3 ms to 355.9 ms across 14 alternating runs. The returned waypoint coordinates and drops were byte-identical. The guide also reuses the first hidden corner when it just searched from the same position and goal.
+
+On the matched 294 m portrait WebGL2 approach, normal quest navigation made 32 searches instead of 38 and used 1,430 ms of search time instead of 1,980 ms. The pilot's four searches totaled 5–6 ms on either build. Main-thread long tasks fell from 37 to 21, and drawn gaps above 50 ms fell from 37 to 31. Frame interval p99 fell from 85.4 to 77.9 ms. P95 stayed near 38 ms. Peak geometry and the remaining frame gaps still exceed the acceptance budgets.
+
+## Combined verification
+
+The optimized build from the matched navigation comparison completed the full 1,486 m route on both backends in about 313 seconds. Neither run waited for streaming, logged an application error, or built a shader pipeline after startup.
+
+| | Desktop WebGPU | Portrait WebGL2 |
+|---|---:|---:|
+| Frame interval p50 / p95 / p99 | 16.6 / 21.8 / 23.9 ms | 33.3 / 37.7 / 40.6 ms |
+| Frames over 50 ms / worst | 54 / 87.7 ms | 67 / 102.6 ms |
+| Gauge Yard worst gap | 27.4 ms | 45.2 ms |
+| Draw calls p95 / peak | 328 / 389 | 213 / 300 |
+| Triangles p95 / peak | 2.44M / 2.88M | 1.067M / 1.533M |
+| Three allocation estimate at finish | 999 MB | 661 MB |
+
+The later cleanup that releases the instance-source cache when an entire part leaves the batch passed the focused batch and streaming tests. The full timings above use the immutable production artifact from before that cleanup.
+
+## Phone static detail ranges
+
+A frame-level capture at 1.483M triangles found 721,179 static triangles in the main pass. About 292,000 came from off-screen bins between the first and last visible bin of their mesh. On the phone, opaque static details can now submit a second index range when the largest gap contains at least 9,000 triangles. Both draws share the original vertex and index buffers and material. The padded frustum test uses the complete bounds of each triangle bin.
+
+Two production artifacts from the same source snapshot, with the range split as the only difference, completed the same 294.4 m portrait WebGL2 route with `--stack --gl --passes --legs 4`.
+
+| | One range | Optional second range |
+|---|---:|---:|
+| Triangles p95 / peak | 1.335M / 1.459M | 1.268M / 1.466M |
+| Peak triangles after the first 0.5 s of the walk | 1.426M | 1.379M |
+| Frames at or above one million triangles | 303 | 263 |
+| Draw calls p95 / peak | 282 / 300 | 286 / 304 |
+| Draw CPU p95 | 7.3 ms | 5.8 ms |
+| Frame interval p95 / p99 | 39.5 / 74.3 ms | 39.1 / 73.9 ms |
+| Submitted gaps over 50 ms | 31 | 31 |
+
+The raw peak moved up during the launch transient. In a single Covered Road frame rendered both ways at the same camera pose, four splits eliminated 84,975 triangles and changed zero pixels at 804 × 1748. The triangle and draw budgets still fail on this route.
+
+Both traversals had zero streaming waits and loaded up to 29 collision cells. The instrumented stream used 138–146 ms across 3,047 ticks, including about 6 ms across 24 collider installs. No measured streaming tick or install crossed 24 ms. Quest navigation used 1,428 ms over 36 searches in the baseline and accounted for most of the slow game ticks.
+
+## Navigation distance reuse
+
+The floor search now computes each visited node's distance to the goal once per search. It reuses the original full-precision value when a better route reaches the node and when the node leaves the queue. Across 14 alternating runs of seven cross-district searches, the median dropped from 211.9 ms to 182.8 ms and the waypoint coordinates and drops matched byte for byte. The additional scratch array occupies 1.28 MiB for the Stack's 168,369 sampled floor nodes.
+
+On the matched 294.3 m portrait run, both builds made 42 navigation searches. Search time fell from 1,629 ms to 1,443 ms, and the longest search dropped from 54.1 ms to 48.7 ms. Chrome reported 18 main-thread long tasks in the baseline and three with the cache. Submitted frame p99 dropped from 75.7 to 71.1 ms, and the worst gap fell from 85.1 to 77.1 ms. Both runs had 37 submitted gaps over 50 ms, zero streaming waits and no late shader links.
+
+## Repeated floor searches
+
+The 294.2 m headless pilot made 32 long guidance searches from different starting nodes to the same goal. It used the shipped floor format and player controller. Replaying all 36 captured path requests across five alternating samples preserved every waypoint and drop. Median guidance time dropped from 1,808 ms to 1,195 ms. Searches crossing 50 ms numbered 2–32 per baseline sample and 0–1 per optimized sample. The full 1,485 m desktop pilot also completed all 15 legs with zero downs. Its 118 captured paths matched, with median guidance time falling from 4,115 ms to 2,763 ms.
+
+The search reuses a typed priority queue with the same ordering on equal priorities. It records wall and edge penalties with the floor grid and keeps exact goal distances while guidance targets the same floor node. Bounded local and AI searches retain their own scratch storage and visit limits. The additional floor and goal arrays together take 1.44 MiB on the Stack, plus the queue's retained buffers.
+
+| Matched 294 m portrait WebGL2 walk | Baseline | Optimized |
+|---|---:|---:|
+| Navigation searches | 36 | 42 |
+| Total navigation search time | 1,196 ms | 1,022 ms |
+| Mean time per search | 33.2 ms | 24.3 ms |
+| Chrome main-thread long tasks after startup | 4 | 0 |
+| Submitted frame interval p95 / p99 | 37.8 / 70.8 ms | 36.3 / 60.1 ms |
+| Worst submitted gap | 76.7 ms | 65.8 ms |
+| Submitted gaps over 50 ms | 33 | 37 |
+
+Both browser runs completed with zero streaming waits, application errors or late shader links. The schedule differed slightly, producing six additional navigation queries in the optimized run. The CPU savings and lower p99 leave the frequency of missed phone frames unresolved.
+
+To replay the exact paths without a renderer, run the following from the repository root. A leg count of zero drives the full six-district traversal.
+
+```sh
+git show 9c5cf789:v2/src/ground/flat-nav.ts > /tmp/stack-nav-before.ts
+node v2/tools/bench-nav.mjs /tmp/stack-nav-phone.json /tmp/stack-nav-before.ts 4
+node v2/tools/bench-nav.mjs /tmp/stack-nav-desktop.json /tmp/stack-nav-before.ts 0 desktop
+```
+
+## Title from an ordinary save
+
+The startup probe pressed New game and Continue, held the opening skip on a fresh game and timed movement of at least 0.7 m. These Chrome WebGPU ranges came from the matched local baseline and geometry candidate builds, using ordinary desktop and emulated touch input.
+
+| Profile | Cold title / first movement | Warm title / first movement |
+|---|---|---|
+| Desktop | 6.8–9.1 s / 9.5–11.2 s | 7.2–8.8 s / 8.1–9.7 s |
+| Phone-sized Chrome | 5.0–6.9 s / 7.3–9.4 s | 5.1–5.5 s / 5.8–6.3 s |
+
+The startup trace found the main-thread shader and render work dominated readiness. Overlapping the opening fetch with renderer initialization and staging colliders during dressing failed to produce a repeatable improvement in reversed runs. That experiment was removed. The retained normal-matrix cache reduced the median time for 330,000 generated mesh vertices from 21.8 ms to 20.8 ms, with identical positions, normals, colors, face coordinates and indices.
+
+## Voice delivery and title startup
+
+The game fetches baked mouth tracks as JSON from a versioned directory. The packaged build carries the directory name and the existing dialogue timing data. A failed or stalled transfer gets one fresh HTTP request while the line is still wanted. A decoded voice becomes available as soon as it arrives, and its baked expression takes effect when the track arrives. Missing tracks keep the existing voice-derived mouth animation.
+
+A production phone-tier run deliberately interrupted the first request for `you.whole-day.1`. The second request recovered all 28 keyframes and six word cues for the 3.622 s take and the matching audio was available. The shelf recorded zero failures for the restored line. All 1,586 shipped tracks match the source byte for byte. The focused audio and scene suite passed 1,658 tests.
+
+Two local production builds from the same source snapshot at `a0c8558a` differed only in the voice delivery code. The eager voice module fell from 505,387 to 320,079 bytes, or from 130,005 to 107,503 bytes with matched gzip settings. The build replaced all 1,586 dynamic JavaScript track modules with 1,586 on-demand JSON files.
+
+Both cold browser runs reached the title with 126 requests. Decoded JavaScript through title fell by 197,214 bytes, and transferred bytes fell by 25,851 bytes on both profiles. The cold results below include readiness, a click on Continue and at least 0.7 m of ordinary movement.
+
+| Profile | Before cold title / movement | After cold title / movement | Before warm title / movement | After warm title / movement |
+|---|---:|---:|---:|---:|
+| Chrome desktop WebGPU, 1440×900 | 7.65 s / 9.01 s | 6.55 s / 7.78 s | 6.77 s / 7.86 s | 6.58 s / 7.65 s |
+| Chrome phone-tier WebGL2, 402×874 | 10.17 s / 11.03 s | 6.24 s / 7.08 s | 5.17 s / 5.78 s | 5.47 s / 6.03 s |
+
+Each profile has one cold and one warm sample per build on the same Mac in headless Chrome 157. The movement times include renderer and shader work. The byte and request counts are the direct delivery measurements. Repeat the timing comparison with the first Dead Drop checkpoint from the journey exporter, a fresh browser context for cold, and a fresh navigation in the same context for warm. Read `performance.now()` and resource timing at `nine-dragon:ready`, click Continue and sample when the Courier has moved 0.7 m. [Campaign save exporter](STABILITY.md)
+
+## Opening and video capture
+
+On one frozen production build, the first 32 seconds were run with an ordinary controller pilot. The recorded desktop pass additionally used the same 30 fps canvas stream, H.264 audio and video recorder, and 640 ms chunk transfers as the 1080p review recording. No screenshots were taken during these passes.
+
+| Profile | Submitted frames | Interval p50 / p95 / p99 | Worst interval | Gaps over 50 ms |
+|---|---:|---:|---:|---:|
+| Desktop WebGPU, 1920×1080 | 1,924 | 16.7 / 17.7 / 18.9 ms | 22.8 ms | 0 |
+| Same desktop with canvas recording | 1,883 | 16.7 / 19.9 / 21.0 ms | 194.6 ms | 8 |
+| Portrait phone-tier WebGL2, 402×874, DPR 2 | 963 | 33.4 / 37.6 / 39.7 ms | 40.4 ms | 0 |
+
+The same-build recorder reproduced the first large hitch near 7.1 seconds and seven 96–103 ms gaps about 3.44 seconds apart. Across the longer original recording, 68 of its 69 gaps over 50 ms were within 50 ms of an H.264 I-frame after aligning the audio clock and video presentation timestamps. The median distance was 10.7 ms. Its first 227 ms gap was the timing outlier, 125 ms from the nearest I-frame on that alignment. No post-start shader pipeline builds or WebGL2 links occurred in the three matched opening samples.
+
+The profile found a separate 125–136 ms audio unlock task immediately after the title, before the submitted-frame sample. About 101–117 ms of the sampled time was self time in the browser’s audio context setup. The clean passes therefore cover the opening after audio initialization. The direct-control startup probe includes the New game click, audio setup, the held opening skip and 0.7 m of actual movement.
+
+Two cold startup experiments preserved every warmup view and the final framebuffer size. Using a smaller drawing buffer behind the loading cover improved one pair and regressed the reverse pair on both backends. Submitting both existing mirror views before one shared WebGPU completion fence changed the two desktop title samples from 7.461–7.466 s to 7.330–7.575 s. Direct control took 9.442–9.547 s before and 9.492–9.724 s after. Both experiments were discarded. The renderer did the same warmups on the shipped path.
+
+```bash
+node v2/tools/bench-opening.mjs http://127.0.0.1:47840/ /tmp/opening-desktop.json --profile
+node v2/tools/bench-opening.mjs http://127.0.0.1:47840/ /tmp/opening-recorded.json --record --profile
+node v2/tools/bench-opening.mjs http://127.0.0.1:47840/ /tmp/opening-phone.json --phone --profile
+node v2/tools/bench-opening.mjs http://127.0.0.1:47840/ /tmp/opening-new-game.json --boot
+ffprobe -v error -select_streams v:0 -skip_frame nokey -show_entries frame=pts_time,pict_type -of csv=p=0 /tmp/opening-recorded.json.mp4
+```
+
+Set `PLAYWRIGHT_MODULE` when Playwright is installed outside the repository. The opening probe captures submitted frames, main-thread long tasks, any late shader builds, drawing-buffer dimensions and resource timing. `--boot --phone` uses the on-screen skip and the touch stick. To time Continue, pass an exported raw save as `OPENING_SAVE=/path/to/save.json` with `--boot`. Canvas recordings diagnose capture overhead. A physical device and independent display-frame capture are still needed for presentation and thermal limits.
