@@ -173,7 +173,13 @@ function court(b: Build) {
     b.drum('red', x, [low, mid], z, .177);
     b.drum('metal', x, [low, low + .519], z, .245);
   }
-  for (const z of [92.791, 105.879]) stall(b, Z(-21.84, 1), z, -10, 1, 5.347);
+  for (const z of [92.791, 105.879]) {
+    stall(b, Z(-21.84, 1), z, -10, 1, 5.347);
+    // The camera backing up from the radio otherwise sits among the peel
+    // and ginger. The trays and hanging herbs end before the stair stringer.
+    b.box('wood',[-20.242,-19.237],[low+.965,low+2.889],[z-2.148,z+2.148],
+      {soft:true,ghost:true,veil:true});
+  }
   flats(b, X(88.138, 1), [-21.77, 5.811], -1.161, ['wBXwCLB','CCBPwTw'], 918);
   flats(b, Z(-21.839, 1), [91.811, 114.69], -.799, ['CBCTwB','LXTwCB'], 917);
   tree(b, -8.736, -10, 103.66, 8.84);

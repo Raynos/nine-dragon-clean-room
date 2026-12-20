@@ -5,6 +5,7 @@ import { Build, type P3, type Shade, type Span } from '../places/build';
 import { SKY_BRIDGES } from '../look/street-plan';
 import { EDGES, GRATES, SQUARE_Y, height, legs, type Edge, type Floor, type District } from './atlas';
 import { BACKROOMS } from '../places/stack/backrooms';
+import { inspectionRadio } from '../places/stack/receivers';
 import { crossingPiers } from '../places/stack/trestle';
 import { PLATFORMS } from './stack-rail';
 
@@ -50,6 +51,7 @@ export function paving(b: Build, f: Floor, x: Span, z: Span, y: number, shade: S
 }
 
 export function enclose(b: Build, district: District) {
+  inspectionRadio(b,district);
   if (district === 'station') crossingPiers(b);
   // The east arm of Pigeon Roofs looks back across the railing. Without
   // a lens stop the camera is under the bridge, behind a heating pipe.

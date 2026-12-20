@@ -7,6 +7,7 @@ import { CACHES, KEY } from '../chapter/finds';
 import { RECEIVERS } from '../chapter/receiver';
 import type { Vec } from '../core/hook';
 import { Geo } from '../look/geo';
+import { radioStand } from '../places/stack/receivers';
 import { LATCH } from '../places/stack/storeroom';
 import { SQUARE_Y as BASE } from '../ground/atlas';
 import { Outfitters } from './outfitters';
@@ -93,6 +94,8 @@ function receiver() {
   g.hex(0x684932).box(.55,.45,.42,.145,.435,-.03);
   g.hex(0xdcbd84).box(.38,.21,.06,.145,.455,.166);
   for (let i=0;i<5;i++) g.hex(0x46352d).box(.32-i*.015,.013,.022,.14,.51-.03*i,.194);
+  for(const x of [-.352,.352])for(const z of [-.14,.14])
+    g.hex(charcoal).box(.149,.043,.112,x,.978,z);
   g.hex(0x27443f).box(.96,.57,.416,0,1.277,0);
   g.hex(0x365a51).box(.935,.534,.447,0,1.277,0);
   g.hex(charcoal).box(.354,.393,.036,-.24,1.286,.238);
@@ -108,10 +111,19 @@ function receiver() {
     g.hex(ivory).box(.008,.03,.013,x,1.186,.318);
   }
   g.hex(ash).tube([V(-.29,1.46,0),V(-.29,1.65,0),V(-.25,1.69,0),V(.25,1.69,0),V(.29,1.65,0),V(.29,1.46,0)],.032);
-  const y=2.67;
-  g.hex(brass).cyl(.019,.012,1.72,8,.427,y-.3,-.132);
-  for(let i=0; i<4; i++) g.hex(0xc8b99a).cyl(.012,.012,1.17-.196*i,6,.427,y+.13*i,-.132,'x');
-  g.hex(red).cyl(.031,.031,.1,8,.427,y+.603,-.132);
+  // A telescoping aerial in a ferrule on the receiver, with each dipole
+  // centred on the mast. The longest one overhangs the end of the table.
+  const y=2.67, x=.376, z=-.126;
+  g.hex(ash).cyl(.072,.056,.094,8,x,1.541,z);
+  g.hex(brass).cyl(.038,.034,.596,8,x,1.583,z);
+  g.hex(ivory).cyl(.047,.041,.066,8,x,2.146,z);
+  g.hex(brass).cyl(.024,.016,1.079,8,x,2.192,z);
+  for(let i=0; i<4; i++) {
+    const width=1.17-.196*i;
+    g.hex(0xc8b99a).cyl(.012,.012,width,6,x-width*.5,y+.13*i,z,'x');
+    g.hex(charcoal).box(.071,.052,.057,x,y+.13*i,z);
+  }
+  g.hex(red).cyl(.031,.031,.1,8,x,3.219,z);
   g.hex(charcoal).tube([V(-.4,1.21,-.26),V(-.59,.94,-.26),V(-.63,.28,-.04),V(-.5,.21,.08),V(-.23,.47,.05)],.017);
   return g;
 }
@@ -193,9 +205,9 @@ export class Stores {
     this.slide=c.g.log.flag('second-latch')?1:0;
     const set = metalwork(receiver(),metal);
     for (const r of RECEIVERS) {
-      const group = new T.Group(), angle = r.front * Math.PI / 180;
-      group.position.set(r.at.x - .91*Math.sin(angle),r.at.y,r.at.z - .91*Math.cos(angle));
-      group.rotation.y=angle; group.name='FM · '+r.place;
+      const group = new T.Group(), {x,y,z,yaw}=radioStand(r.district);
+      group.position.set(x,y,z);
+      group.rotation.y=yaw; group.name='FM · '+r.place;
       const pilot=plane(.17,.041,this.lit,-.233,1.52,.254);
       group.add(set.clone(),pilot);
       this.sets.push({ group,pilot }); scene.add(group);

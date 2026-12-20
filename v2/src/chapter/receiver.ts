@@ -1,8 +1,7 @@
 import type { Vec } from '../core/hook';
 import type { Game } from '../game/game';
-import { DISTRICTS, ORDER, world, type District } from '../ground/atlas';
-import { vec } from '../ground/city';
-import type { P3 } from '../places/build';
+import { DISTRICTS, ORDER, type District } from '../ground/atlas';
+import { RADIOS } from '../places/stack/receivers';
 import type { Offer } from './chapter';
 import type { ChapterLine } from './dialogue';
 
@@ -19,22 +18,22 @@ export interface Receiver {
   clue: string;
 }
 
-function set(district: District, place: string, title: string, socket: P3, front: number, frequency: number, lines: ChapterLine[], clue: string): Receiver {
-  return { at: vec(world(socket)), front, district, title, place, frequency, lines, clue };
+function set(district: District, place: string, title: string, frequency: number, lines: ChapterLine[], clue: string): Receiver {
+  return { ...RADIOS[district], district, title, place, frequency, lines, clue };
 }
 
 export const RECEIVERS: readonly Receiver[] = [
-  set('square', 'Pigeon Roofs', 'Flat thirty-one', [-88, 14, -32], 90, 956,
+  set('square', 'Pigeon Roofs', 'Flat thirty-one', 956,
     ['radio.square', 'radio.square-b'], 'Listen at the west end of Through-Tower’s platform.'),
-  set('station', 'The Platform', 'The biscuit tin', [20.4, 11, 9.2], 90, 1022,
+  set('station', 'The Platform', 'The biscuit tin', 1022,
     ['radio.station', 'radio.station-b'], 'Look out over the goldfish, on the market landing.'),
-  set('market', 'Goldfish Landing', 'A little red boot', [-74.5, 6, 60.5], 180, 914,
+  set('market', 'Goldfish Landing', 'A little red boot', 914,
     ['radio.market', 'radio.market-b'], 'Listen among the herb sellers off the long landing.'),
-  set('steps', 'Herbalists’ Court', 'The unmarked lift', [-19, -10, 113], 180, 996,
+  set('steps', 'Herbalists’ Court', 'The unmarked lift', 996,
     ['radio.steps', 'radio.steps-b'], 'Ask for the old switchboard in the shared kitchen.'),
-  set('ward', 'Shared Kitchen', 'Still ringing', [-30, -30, -41], 90, 1058,
+  set('ward', 'Shared Kitchen', 'Still ringing', 1058,
     ['radio.ward', 'radio.ward-b'], 'Follow the sound of the pump to the family ledge in the Vein.'),
-  set('vein', 'Family Ledge', 'A moving aerial', [-47, -37, -36], 0, 972,
+  set('vein', 'Family Ledge', 'A moving aerial', 972,
     ['radio.vein', 'radio.vein-b'], 'Connect all six on a moving train, by the last bench of carriage three.'),
 ];
 export const SIGNAL_FLAGS = [...ORDER.map((d) => 'radio-' + d), 'radio-families'];
