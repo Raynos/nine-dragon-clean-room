@@ -11,6 +11,7 @@ const at = (p: P3): Vec => vec(world(p));
 const lower = at([0, -38, 0]).y, deckY = lower + 1.8;
 export const ARCHIVE = {
   wai: at([18, -30, -71]),
+  playback: at([12, -30, -72]),
   listener: at([17, -30, -74]),
   fragments: [at([12, -30, -75]), at([10, -30, -67]), at([7, -30, -75]), at([7, -30, -67])],
   entry: at([6.15, -38, -66]),
@@ -19,6 +20,7 @@ export const ARCHIVE = {
   crank: at([9, -38, -68]),
   west: at([8.3, -36.2, -74]),
   east: at([16.1, -36.2, -74]),
+  bridge: at([12, -36.2, -74]),
   quiet: at([17.2, -36.2, -75.15]),
   awaken: at([18.3, -36.2, -73.5]),
   ledger: at([19.4, -36.2, -75.1]),
@@ -98,6 +100,11 @@ export class ArchiveHardware {
   get settled(): boolean { return this.interpolation === 1; }
   get state() { return { west: this.pose.west, east: this.pose.east, filing: { x: this.pose.x, y: this.pose.y, z: this.pose.z }, progress: this.interpolation }; }
 
+  onFiling(p: Vec): boolean {
+    return Math.abs(p.y - this.pose.y) < .19 && Math.abs(p.x - this.pose.x) < slabWidth - .17 &&
+      Math.abs(p.z - this.pose.z) < slabDepth - .17;
+  }
+
   set(water: ArchiveWater, opened: boolean): void {
     if (this.target !== water) {
       this.target = water;
@@ -113,10 +120,9 @@ export class ArchiveHardware {
     this.interpolation = Math.min(1, this.interpolation + M.tick * .34);
     const k = this.interpolation ** 2 * (3 - 2 * this.interpolation), a = this.from;
     const mix = (from: number, to: number) => from + (to - from) * k;
+    const h = hero.pos, riding = hero.grounded && this.onFiling(h);
     this.pose = { x: mix(a.x, next.x), y: mix(a.y, next.y), z: mix(a.z, next.z),
       west: mix(a.west, next.west), east: mix(a.east, next.east) };
-    const h = hero.pos, riding = hero.grounded && Math.abs(h.y - before.y) < .19 &&
-      Math.abs(h.x - before.x) < slabWidth - .17 && Math.abs(h.z - before.z) < slabDepth - .17;
     this.place();
     this.gate();
     if (riding) {

@@ -1,9 +1,10 @@
 import { expect, it } from 'vitest';
 import type { ArchiveSave } from '../../src/chapter/archive';
 import { CHALLENGES } from '../../src/chapter/challenges';
+import { Bot } from '../../src/combat/bot';
 import type { Vec } from '../../src/core/hook';
 import { G_PLATFORM } from '../../src/core/physics';
-import { read, write } from '../../src/game/save';
+import { read, settleIn, write } from '../../src/game/save';
 import { freshSave } from '../../src/game/state';
 import { M } from '../../src/metrics';
 import { ARCHIVE } from '../../src/places/stack/archive';
@@ -12,14 +13,15 @@ import { walk } from './walk';
 type Play = Awaited<ReturnType<typeof walk>>;
 const gap = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 
-async function start(archive?: ArchiveSave) {
+async function start(archive?: ArchiveSave, at: Vec = ARCHIVE.wai) {
   await walk('archive ground');
   const save = freshSave();
   save.quests.done.push('dead-drop', 'price-on-your-arm', 'red-pole', 'eighteen-down');
   save.quests.flags.push('bounty', 'market-open', 'steps-open', 'ward-open');
   save.progress.level = 5;
   save.archive = archive;
-  save.spot = { at: ARCHIVE.wai, on: 'taiping-ward:flood-archive' };
+  if (archive?.phase === 'complete') save.quests.flags.push('archive-files-returned');
+  save.spot = { at, on: 'taiping-ward:flood-archive' };
   save.gear.bag = Array.from({ length: 20 }, (_, i) => ({ id: save.gear.next++, base: 'rail-jian', grade: 0, level: 1 }));
   return walk('flood archive', save);
 }
@@ -49,31 +51,66 @@ function go(s: Play, at: Vec, seconds = 7) {
 async function resume(s: Play) {
   const stored = read(write(s.game.kept()));
   if (!stored || stored === 'newer') throw Error('lost archive save');
+  stored.save.spot.at = settleIn(stored, s.nav);
   return walk('archive resumed', stored.save);
 }
 
-it('pairs both attributes, transfers water, crosses the physical filing bridge and opens a working return lift', async () => {
-  let s = await start(), a = s.game.chapter!.archive;
-  expect(a.start()).toBe(true);
-  place(s, ARCHIVE.listener);
+const upperDoor = { x: 4.8, y: ARCHIVE.wai.y, z: -73 };
+const lowerStair = { x: -11.75, y: ARCHIVE.entry.y, z: -73 };
+const lowerTurn = { x: -12, y: ARCHIVE.entry.y, z: -66 };
+const westStair = { x: 7.62, y: ARCHIVE.entry.y, z: -68.65 };
+const eastStair = { x: 17.8, y: ARCHIVE.entry.y, z: -68.65 };
+const eastLanding = { ...ARCHIVE.east, x: eastStair.x };
+
+function downStair(s: Play) {
+  go(s, upperDoor);
+  go(s, lowerStair, 13);
+  go(s, lowerTurn);
+  go(s, ARCHIVE.entry, 13);
+}
+
+function upStair(s: Play) {
+  go(s, lowerTurn, 13);
+  go(s, lowerStair);
+  go(s, upperDoor, 13);
+}
+
+function advance(s: Play) {
+  for (let i = 0; i < 12 && s.game.box && !s.game.box.choices; i++) {
+    s.tick(18);
+    s.game.press();
+  }
+  expect(!s.game.box || s.game.box.choices !== null).toBe(true);
+  s.tick(30);
+}
+
+it('takes the call from Wai, pairs both attributes, walks the filing bridge and delivers the records to the families', async () => {
+  let s = await start(undefined, { x: 26, y: ARCHIVE.wai.y, z: -71 }), a = s.game.chapter!.archive;
+  go(s, ARCHIVE.wai);
+  use(s, 'Talk to Wai');
+  advance(s);
+  expect(a.phase).toBe('pair');
+  go(s, ARCHIVE.listener);
   use(s, 'Listen to the archive fragment');
-  place(s, ARCHIVE.fragments[0]);
+  expect(a.objective).toMatchObject({ at: ARCHIVE.playback, text: 'Match Floor 4 · Two short taps' });
+  go(s, ARCHIVE.fragments[0]);
   use(s, 'Pair Floor 2');
+  expect(a.state.pairs).toBe(0);
+  go(s, ARCHIVE.fragments[3]);
+  use(s, 'Pair Floor 4');
   expect(a.state.pairs).toBe(0);
   for (const [i, index] of [2, 1, 3].entries()) {
     if (i > 0) {
-      place(s, ARCHIVE.listener);
+      go(s, ARCHIVE.listener);
       use(s, 'Listen to the archive fragment');
     }
-    place(s, ARCHIVE.fragments[index]);
+    go(s, ARCHIVE.fragments[index]);
     use(s, 'Pair Floor');
   }
   expect(a.phase).toBe('pump');
   go(s, { x: 7.35, y: 220, z: -73 });
-  go(s, { x: 4.8, y: 220, z: -73 });
-  go(s, { x: -11.75, y: 212, z: -73 }, 13);
-  go(s, { x: -12, y: 212, z: -66 });
-  go(s, ARCHIVE.valve, 13);
+  downStair(s);
+  go(s, ARCHIVE.valve);
   use(s, 'Transfer water', 43);
   expect(a.state.water).toBe('flooded');
   place(s, { x: 11.6, y: ARCHIVE.entry.y, z: -74.2 });
@@ -89,9 +126,10 @@ it('pairs both attributes, transfers water, crosses the physical filing bridge a
   a = s.game.chapter!.archive;
   expect(a.phase).toBe('open');
   expect(a.state.progress).toBe(1);
+  expect(s.hero.pos.y).toBeCloseTo(ARCHIVE.entry.y, 0);
   place(s, ARCHIVE.entry);
   expect(s.phys.cast(12, ARCHIVE.west.y + 1, -74, 0, -1, 0, 1.25, G_PLATFORM)?.t).toBeCloseTo(1);
-  go(s, { x: 7.62, y: ARCHIVE.entry.y, z: -68.65 });
+  go(s, westStair);
   go(s, ARCHIVE.west);
   go(s, ARCHIVE.east);
   go(s, ARCHIVE.quiet);
@@ -99,10 +137,20 @@ it('pairs both attributes, transfers water, crosses the physical filing bridge a
   go(s, ARCHIVE.ledger);
   use(s, 'Copy the recovered housing list');
   expect(a.phase).toBe('return');
-  place(s, ARCHIVE.wai);
+  for (const p of [ARCHIVE.east, ARCHIVE.west, westStair, ARCHIVE.entry]) go(s, p);
+  upStair(s);
+  go(s, ARCHIVE.wai, 10);
   use(s, 'Bring the housing list');
   expect(a.completed).toBe(true);
   expect(s.game.save.gear.claimBox.some((i) => i.base === 'sonar-module')).toBe(true);
+  use(s, 'Talk to Wai');
+  advance(s);
+  expect(s.game.box?.choices?.map(c => c.flag)).toEqual(['archive-ward', 'archive-family']);
+  s.game.choose(1);
+  advance(s);
+  expect(s.game.log.isDone('voices-below')).toBe(true);
+  expect(s.game.log.flag('archive-family')).toBe(true);
+  expect(s.game.log.flag('archive-ward')).toBe(false);
   const lift = s.rides.get(ARCHIVE.lift);
   expect(lift.isOpen(0) && lift.isOpen(1)).toBe(true);
   place(s, { x: 20.7, y: ARCHIVE.entry.y, z: -66.2 });
@@ -115,23 +163,39 @@ it('pairs both attributes, transfers water, crosses the physical filing bridge a
   s.hand.move.x = -.7;
   until(s, 4, () => lift.aboard === null && s.hero.pos.x < 21.5);
   expect(s.hero.pos.y).toBeCloseTo(ARCHIVE.wai.y, 0);
+  s = await resume(s);
+  expect(s.game.log.isDone('voices-below')).toBe(true);
+  expect(s.game.log.flag('archive-family')).toBe(true);
+  expect(s.game.save.gear.claimBox.filter(i => i.base === 'sonar-module')).toHaveLength(1);
 }, 30000);
 
-it('replays the second water route for a hidden recording and fights a real diving drone', async () => {
+it('walks the dry replay to the submerged tape and keeps a drone victory even when saved before the next tick', async () => {
   const s = await start({ phase: 'complete', pairs: 3, crank: true, listening: false, replay: false, water: 'channel', choice: 'quiet' });
   const a = s.game.chapter!.archive;
-  s.game.log.raise('archive-files-returned');
-  place(s, ARCHIVE.listener);
+  go(s, ARCHIVE.listener);
   use(s, 'Run the dry recording trial');
   expect(a.phase).toBe('pump');
-  place(s, ARCHIVE.valve);
+  go(s, { ...ARCHIVE.playback, z: -73 });
+  downStair(s);
+  go(s, ARCHIVE.valve);
   use(s, 'Drain the east bay', 43);
   until(s, 4, () => a.state.progress === 1);
   expect(a.state.east - ARCHIVE.entry.y).toBeLessThan(.2);
-  place(s, ARCHIVE.echo);
+  const dryTurn = { x: 21.15, y: ARCHIVE.entry.y, z: -67.8 };
+  const dryLane = { ...dryTurn, z: -71.3 };
+  const dryBackWall = { ...dryTurn, z: -78.3 };
+  go(s, dryTurn);
+  s.hand.press('jump');
+  go(s, dryLane);
+  s.hand.release('jump');
+  for (const p of [dryBackWall, ARCHIVE.echo]) go(s, p);
   use(s, 'Recover the submerged recording');
   expect(s.game.log.flag('archive-echo')).toBe(true);
-  place(s, ARCHIVE.awaken);
+  for (const p of [dryBackWall, dryLane]) go(s, p);
+  s.hand.press('jump');
+  go(s, dryTurn);
+  s.hand.release('jump');
+  for (const p of [eastStair, eastLanding, ARCHIVE.awaken]) go(s, p);
   use(s, 'Wake the archive survey drone');
   place(s, { x: 21.1, y: ARCHIVE.entry.y, z: -76.7 });
   const tells: string[] = [];
@@ -145,14 +209,66 @@ it('replays the second water route for a hidden recording and fights a real divi
   expect(tells).toContain('scan');
   expect(tells).toContain('dive');
   drone.hit({ amount: 9000, poise: 3, knock: 0, heavy: true, dx: 0, dz: -1 });
-  s.tick(10);
   expect(a.phase).toBe('records');
+  const restored = await resume(s);
+  expect(restored.game.chapter!.archive.phase).toBe('records');
+  expect(restored.game.log.flag('archive-echo')).toBe(true);
+  expect(restored.game.fight.dens.has('flood-archive-drone')).toBe(false);
+}, 30000);
+
+it('lets the Courier withdraw from the drone, wake in the dry passage after defeat, and retry through normal controls', async () => {
+  const s = await start({ phase: 'fight', pairs: 3, crank: true, listening: false, replay: false, water: 'dry', choice: 'fight' }, ARCHIVE.entry);
+  const { game } = s, { fighter, dens } = game.fight, a = game.chapter!.archive;
+  const drone = () => dens.of('flood-archive-drone')[0];
+  const dryDoor = { ...ARCHIVE.entry, x: 3 };
+  for (const p of [eastStair, eastLanding]) go(s, p);
+  expect(drone()?.awake).toBe(true);
+  for (const p of [eastStair, ARCHIVE.entry, dryDoor]) go(s, p);
+  expect(a.phase).toBe('fight');
+  expect(dens.has('flood-archive-drone')).toBe(false);
+  expect(game.fight.fighting).toBe(false);
+
+  for (const p of [eastStair, eastLanding]) go(s, p);
+  const attempt = drone()!;
+  attempt.begin(attempt.kind.attacks[0], game.fight.time + 1);
+  expect(fighter.hurt(attempt.act!.tell, 100, { x: 0, y: 0, z: 1 }, 0, true)).toBe(true);
+  expect(fighter.down).toBe(true);
+  until(s, 3, () => !fighter.down);
+  expect(game.downs).toBe(1);
+  expect(gap(s.hero.pos, ARCHIVE.entry)).toBeLessThan(7);
+  expect(a.phase).toBe('fight');
+  for (const p of [eastStair, eastLanding]) go(s, p);
+  expect(drone()).not.toBe(attempt);
+  expect(drone()?.hp).toBe(drone()?.maxHp);
+  const bot = new Bot(game.fight, undefined, 'archive-dive');
+  for (let i = 0; i < 35 / M.tick && a.phase === 'fight'; i++) {
+    bot.think();
+    game.tick(bot.hand, bot.look);
+  }
+  expect(a.phase, JSON.stringify({ hero: s.hero.pos, foe: drone()?.pos, hp: drone()?.hp, downs: game.downs })).toBe('records');
+}, 30000);
+
+it('keeps the clinic decision if Continue interrupts Wai’s response', async () => {
+  let s = await start({ phase: 'complete', pairs: 3, crank: true, listening: false, replay: false, water: 'channel', choice: 'quiet' });
+  s.game.save.quests.on['voices-below'] = 2;
+  s.tick(16);
+  use(s, 'Talk to Wai');
+  advance(s);
+  s.game.choose(0);
+  expect(s.game.log.flag('archive-ward')).toBe(true);
+  expect(s.game.log.isDone('voices-below')).toBe(false);
+  s = await resume(s);
+  s.tick(16);
+  use(s, 'Talk to Wai');
+  advance(s);
+  expect(s.game.log.flag('archive-ward')).toBe(true);
+  expect(s.game.log.flag('archive-family')).toBe(false);
+  expect(s.game.log.isDone('voices-below')).toBe(true);
 }, 30000);
 
 it('runs the floodgate route out and back against the clock, with independent gate controls and practice', async () => {
   const s = await start({ phase: 'complete', pairs: 3, crank: true, listening: false, replay: false, water: 'channel', choice: 'quiet' });
   const { archive: a, challenges } = s.game.chapter!, coins = s.game.progress.save.coins;
-  s.game.log.raise('archive-files-returned');
   place(s, ARCHIVE.valve);
   use(s, 'Drain the east bay', 43);
   until(s, 4, () => a.state.water === 'dry' && a.state.progress === 1);
@@ -164,13 +280,12 @@ it('runs the floodgate route out and back against the clock, with independent ga
   go(s, ARCHIVE.valve);
   use(s, 'Transfer water', 43);
   until(s, 4, () => a.state.progress === 1);
-  const foot = { x: 7.62, y: ARCHIVE.entry.y, z: -68.65 };
-  for (const p of [foot, ARCHIVE.west, ARCHIVE.east, ARCHIVE.quiet]) go(s, p);
+  for (const p of [westStair, ARCHIVE.west, ARCHIVE.east, ARCHIVE.quiet]) go(s, p);
   use(s, 'Isolate the drone');
   go(s, ARCHIVE.ledger);
   use(s, 'Copy the recovered housing list');
   expect(challenges.best('ward')).toBeNull();
-  for (const p of [ARCHIVE.east, ARCHIVE.west, foot, ARCHIVE.entry]) go(s, p);
+  for (const p of [ARCHIVE.east, ARCHIVE.west, westStair, ARCHIVE.entry]) go(s, p);
   use(s, 'Return the copy to the dry passage');
   expect(a.phase).toBe('complete');
   expect(challenges.best('ward')).toBeGreaterThan(0);
@@ -183,4 +298,30 @@ it('runs the floodgate route out and back against the clock, with independent ga
   const restored = await resume(s);
   expect(restored.game.chapter!.archive.lap?.mode).toBe('practice');
   expect(restored.game.chapter!.challenges.best('ward')).toBe(challenges.best('ward'));
+}, 30000);
+
+it('leaves the floodgate lap and resumes the free controls with an immediate restart', async () => {
+  const s = await start({ phase: 'complete', pairs: 3, crank: true, listening: false, replay: false, water: 'dry' });
+  const { archive: a, challenges } = s.game.chapter!;
+  place(s, ARCHIVE.entry);
+  use(s, 'Start the floodgate lap');
+  go(s, ARCHIVE.practice);
+  use(s, 'End the floodgate lap');
+  expect(a.completed && a.phase === 'complete').toBe(true);
+  expect(a.lap).toBeNull();
+  expect(challenges.best('ward')).toBeNull();
+  go(s, ARCHIVE.entry);
+  use(s, 'Start the floodgate lap');
+  go(s, ARCHIVE.valve);
+  use(s, 'Transfer water', 43);
+  until(s, 4, () => a.state.progress === 1);
+  for (const p of [eastStair, ARCHIVE.east, ARCHIVE.quiet]) go(s, p);
+  use(s, 'Isolate the drone');
+  go(s, ARCHIVE.ledger);
+  use(s, 'Copy the recovered housing list');
+  for (const p of [ARCHIVE.east, eastStair, ARCHIVE.entry]) go(s, p);
+  expect(a.lap?.mode).toBe('timed');
+  use(s, 'Return the copy to the dry passage');
+  expect(challenges.best('ward')).toBeNull();
+  expect(a.phase).toBe('complete');
 }, 30000);

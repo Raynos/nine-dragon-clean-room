@@ -10,6 +10,7 @@ const DRONE = 'flood-archive-drone';
 export const ARCHIVE_FLAGS = ['archive-files-returned', 'archive-echo'] as const;
 type Phase = 'idle' | 'pair' | 'pump' | 'open' | 'fight' | 'records' | 'return' | 'complete';
 type Choice = 'quiet' | 'fight';
+type Lap = { mode: RunMode; began: number; crossedOut: boolean; crossedBack: boolean };
 const PHASES: readonly Phase[] = ['idle', 'pair', 'pump', 'open', 'fight', 'records', 'return', 'complete'];
 const tapes = [
   { floor: 2, echo: 'Two short taps' }, { floor: 2, echo: 'One long chime' },
@@ -52,7 +53,7 @@ export class Archive {
   private readonly lift: Ride | undefined;
   private immersion = 0;
   private shaftOpen: boolean | null = null;
-  private run: { mode: RunMode; began: number } | null = null;
+  private run: Lap | null = null;
 
   constructor(private readonly g: Game) {
     this.save = g.save.archive = readArchive(g.save.archive);
@@ -60,8 +61,12 @@ export class Archive {
       this.save.phase = 'complete'; this.save.crank = true; this.save.water = 'channel';
     }
     this.hardware = new ArchiveHardware(g.fight.phys, this.save.water);
-    if (this.completed && this.save.loop) this.run = { mode: 'practice', began: g.save.seconds };
+    if (this.completed && this.save.loop) this.run = { mode: 'practice', began: g.save.seconds, crossedOut: false, crossedBack: false };
     this.lift = g.rides.rides.find((r) => r.spec.id === ARCHIVE.lift);
+    g.fight.on((e) => {
+      // Ranged kills can land after dens.tick. Keep the victory as soon as its reward is paid.
+      if (e.type === 'kill' && e.foe.den === DRONE && this.phase === 'fight') this.save.phase = 'records';
+    });
     this.sync();
   }
   private get open(): boolean { return !!this.g.connections?.isOpen('ward'); }
@@ -90,15 +95,25 @@ export class Archive {
     switch (this.phase) {
       case 'pair': {
         const clue = this.clue;
-        return clue ? { at: ARCHIVE.fragments[pairing[this.save.pairs]], text: `Match Floor ${clue.floor} · ${clue.echo}` }
+        return clue ? { at: ARCHIVE.playback, text: `Match Floor ${clue.floor} · ${clue.echo}` }
           : { at: ARCHIVE.listener, text: `Listen for the next pair · ${this.save.pairs}/${pairing.length}` };
       }
-      case 'pump': return this.save.crank ? { at: ARCHIVE.valve, text: 'Set the reservoirs and float the filing bridge' }
-        : { at: ARCHIVE.crank, text: 'Find the dry return crank down the west stair' };
-      case 'open': return { at: ARCHIVE.east, text: this.run ? 'Cross on the raised float and isolate the drone' : 'Cross to the records · Bypass or wake the archive drone' };
+      case 'pump': {
+        if (!this.save.crank) return { at: ARCHIVE.crank, text: 'Find the dry return crank down the west stair' };
+        return { at: ARCHIVE.valve, text: this.save.replay && !this.run ? 'Drain the east bay' : 'Transfer water to float the filing bridge' };
+      }
+      case 'open': {
+        if (!this.hardware.settled) return { at: ARCHIVE.west, text: 'Wait for the water and filing bridge to settle' };
+        if (this.run?.mode === 'timed') return this.run.crossedOut ? { at: ARCHIVE.quiet, text: 'Isolate the drone for the timed return' }
+          : { at: ARCHIVE.bridge, text: 'Cross the raised filing bridge on the way out' };
+        return { at: ARCHIVE.east, text: this.save.water === 'dry' ? 'Take the dry approach · Bypass or wake the archive drone'
+          : 'Cross to the records · Bypass or wake the archive drone' };
+      }
       case 'fight': return { at: ARCHIVE.drone, text: 'Break the drone’s searchlight and recover the records' };
       case 'records': return { at: ARCHIVE.ledger, text: 'Recover the housing list' };
-      case 'return': return this.run ? { at: ARCHIVE.entry, text: 'Return the copy to the dry passage' } : { at: ARCHIVE.wai, text: 'Bring the housing list up the dry stairs to Wai' };
+      case 'return': return this.run?.mode === 'timed' && !this.run.crossedBack
+        ? { at: ARCHIVE.bridge, text: 'Cross the raised filing bridge on the way back' }
+        : this.run ? { at: ARCHIVE.entry, text: 'Return the copy to the dry passage' } : { at: ARCHIVE.wai, text: 'Bring the housing list up the dry stairs to Wai' };
       default: return null;
     }
   }
@@ -118,27 +133,38 @@ export class Archive {
   private armDrone(): void {
     const { g } = this, { dens } = g.fight, p = ARCHIVE.drone;
     if (dens.has(DRONE)) return;
-    dens.add({ id: DRONE, name: 'Archive survey drone', level: 5, once: true, coming: true,
+    dens.add({ id: DRONE, name: 'Archive survey drone', level: 5, once: true,
       box: { min: { x: 14.5, y: p.y - .6, z: -79.8 }, max: { x: 21.8, y: p.y + 3.5, z: -68.7 } },
       foes: [{ kind: 'lookout', variant: 'archive_drone', at: p, facing: 0.45 }] });
   }
   tick(): void {
     this.sync();
     const { hero, fight, save } = this.g, run = this.run;
-    if (run && Math.hypot(hero.pos.x - ARCHIVE.entry.x, hero.pos.z - ARCHIVE.entry.z) > 25) { this.run = null; this.save.loop = undefined; }
-    else if (run?.mode === 'timed' && (save.seconds - run.began > CHALLENGES.ward.limit || fight.fighter.down || fight.fighting)) this.stopClock();
+    if (run && Math.hypot(hero.pos.x - ARCHIVE.entry.x, hero.pos.z - ARCHIVE.entry.z) > 25) this.endTrial();
+    else if (run?.mode === 'timed') {
+      if (save.seconds - run.began > CHALLENGES.ward.limit || fight.fighter.down || fight.fighting) this.stopClock();
+      else if (hero.grounded && this.save.water === 'channel' && this.hardware.settled && this.hardware.onFiling(hero.pos)) {
+        if (this.phase === 'open') run.crossedOut = true;
+        if (this.phase === 'return') run.crossedBack = true;
+      }
+    }
     if (this.phase !== 'fight') return;
+    const { x, y, z } = hero.pos;
+    if (!this.open || x < 4 || x > 22 || z < -80 || z > -64 || y < ARCHIVE.entry.y - .5 || y > ARCHIVE.wai.y - .5) {
+      fight.dens.remove(DRONE);
+      return;
+    }
     this.armDrone();
     if (this.g.fight.dens.cleared(DRONE)) this.save.phase = 'records';
   }
 
   private startLap(mode: RunMode): void {
     const { g } = this;
-    this.run = { mode, began: g.save.seconds };
+    this.run = { mode, began: g.save.seconds, crossedOut: false, crossedBack: false };
     g.fight.dens.remove(DRONE);
     this.save = g.save.archive = { ...fresh(), phase: 'pump', pairs: pairing.length, crank: true, replay: true, loop: true };
     this.sync();
-    g.say(mode === 'timed' ? `Floodgate lap · ${CHALLENGES.ward.limit} seconds · Cross the float and bring back the copy`
+    g.say(mode === 'timed' ? `Floodgate lap · ${CHALLENGES.ward.limit} seconds · Cross the filing bridge both ways`
       : 'Floodgate practice · Cross the float and bring back the copy', 5);
   }
   private stopClock(): void {
@@ -149,12 +175,23 @@ export class Archive {
   private finishLap(): void {
     const run = this.run, { g } = this;
     if (!run) return;
-    const result = run.mode === 'timed' ? g.chapter!.challenges.complete('ward', g.save.seconds - run.began) : null;
+    const crossed = run.crossedOut && run.crossedBack;
+    const result = run.mode === 'timed' && crossed ? g.chapter!.challenges.complete('ward', g.save.seconds - run.began) : null;
     this.run = null;
     this.save.phase = 'complete';
     this.save.loop = undefined;
     if (result?.first) g.bark('diver.lap-first');
-    g.say(result?.text ?? 'Floodgate practice complete', 5);
+    const note = run.mode === 'timed' && !crossed ? 'For a timed result, cross the filing bridge in both directions' : 'Floodgate practice complete';
+    g.say(result?.text ?? note, 5);
+  }
+  private endTrial(): void {
+    this.run = null;
+    this.g.fight.dens.remove(DRONE);
+    this.save.phase = 'complete';
+    this.save.loop = undefined;
+    if (this.save.water === 'flooded') this.save.water = 'channel';
+    this.sync();
+    this.g.say('Floodgate trial ended · You can start again', 4);
   }
   moved(): void {
     const { g } = this, { hero } = g;
@@ -162,6 +199,7 @@ export class Archive {
     if (g.framed || !this.open || !this.hardware.submerged(hero.pos)) { this.immersion = 0; return; }
     if ((this.immersion += M.tick) < .55) return;
     this.immersion = 0;
+    this.stopClock();
     hero.teleport({ ...ARCHIVE.entry, y: ARCHIVE.entry.y + M.bodySkin });
     g.rescue.placed();
     g.say('Deep water · Back at the dry return passage', 4);
@@ -179,6 +217,8 @@ export class Archive {
       return;
     }
     if (s.phase === 'pair') this.pair(add);
+    if (this.run) add(ARCHIVE.practice, 1.1, 'End the floodgate lap', () => this.endTrial());
+    else if (s.replay && s.phase !== 'complete') add(ARCHIVE.listener, 1.55, 'End the dry recording trial', () => this.endTrial());
     if (s.phase === 'pump') {
       if (!s.crank) add(ARCHIVE.crank, 1.18, 'Set the dry return crank', () => { s.crank = true; g.bark('diver.crank'); });
       add(ARCHIVE.valve, 1.08, s.replay && !this.run ? 'Drain the east bay' : 'Transfer water to the float chamber', () => {
