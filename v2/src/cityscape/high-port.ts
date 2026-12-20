@@ -6,6 +6,7 @@ import { streetSet } from '../look/ranges';
 import { rng, type Rng } from '../look/rng';
 import { BOTH } from './hoist';
 import { ivy } from './yard';
+import { kiteVillage } from './kite-village';
 
 const INK = 0x212928, SHADE = 0x34383b, IRON = 0x59524c, RED = 0xb43a1e;
 const BRASS = 0xde9841, JADE = 0x307262, PAPER = 0xe9d29c, STEEL = 0x697273;
@@ -236,6 +237,7 @@ export function highPort(material: THREE.Material, phone: boolean) {
   hatch(g, LOFT, 320, SHEAVE - LOFT_DROP - LOAD_HEIGHT, phone);
   hatch(g, TANK, 300, SHEAVE - TANK_DROP - LOAD_HEIGHT, phone);
   rooftops(g, phone);
+  kiteVillage(g, phone);
   const fixed = streetSet(g.build(), material);
   const car = new THREE.Mesh(cart.build(), material);
   const line = new THREE.Mesh(ropes.build(), material);

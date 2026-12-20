@@ -6,6 +6,20 @@ import { platform } from '../src/cityscape/viaduct';
 import { PLATFORMS } from '../src/ground/stack-rail';
 import { KITE } from '../src/places/stack/kite';
 import { highPort, movePort } from '../src/cityscape/high-port';
+import { Geo } from '../src/look/geo';
+import { kiteVillage } from '../src/cityscape/kite-village';
+
+it('keeps the workshops beyond the rail and the banners above the working yard', () => {
+  for (const phone of [true, false]) {
+    const g = new Geo();
+    kiteVillage(g, phone);
+    for(let i = 0; i < g.pos.length; i += 3) {
+      const x = g.pos[i], y = g.pos[i + 1], z = g.pos[i + 2];
+      if (x > 68.4 && x < 87.6 && z > -77.6 && z < -54.4 && y > 330.03 && y < 332.52)
+        throw new Error(`unexpected obstacle at ${x}, ${y}, ${z}`);
+    }
+  }
+});
 
 it('lands the lifted crate on both hatches with a clear traverse', () => {
   const skin = new Skin(), day = new THREE.MeshBasicMaterial({side: THREE.DoubleSide});

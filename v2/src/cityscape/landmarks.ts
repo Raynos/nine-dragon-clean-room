@@ -173,6 +173,9 @@ export function landmarks(faces: Face[], material: THREE.Material, phone: boolea
   if (atlas) {
     boards.put(atlas, g, -Math.PI / 2, -55.81, 262.03, -30.12, 'carter', 4.7);
     boards.put(atlas, g, -Math.PI / 2, -55.81, 284.36, -30.12, 'kowloon-cyan', 10.7);
+    boards.put(atlas, g, -Math.PI / 2, 89.36, 335.13, -67, 'kites', 2.84);
+    boards.put(atlas, g, -Math.PI / 2, 89.36, 335.19, -72.824, 'teahouse', 5.09);
+    boards.put(atlas, g, 0, 77.72, 335.04, -79.287, 'carter', 5.07);
   }
   clock(g);
   const fan = turbine(g, material);
