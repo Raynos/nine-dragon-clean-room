@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T20:56:29.375002+00:00",
+  "updated": "2026-12-20T21:01:21.516671+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -300,10 +300,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/dragon-gate-square",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-twin-carp-courtyard-bench-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/dragon-gate-square"
+      ]
     },
     {
       "id": "dragon-gate-square.stone-bollards",
@@ -26918,6 +26921,19 @@
     }
   ],
   "packs": [
+    {
+      "name": "Twin Carp Court · Dragon Gate bench V2",
+      "desc": "One earlier courtyard bench revised with curved cypress seat slats, genuine openwork enamel cast ends, sculpted carp scales, fins and whiskers. Two validated near/mid GLBs with exact rebuild, native opening and solid controls and four placement anchors. Original placement family remains. No gameplay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-twin-carp-courtyard-bench-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-twin-carp-courtyard-bench-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-twin-carp-courtyard-bench-v2-2.webp",
+        "previews/ultra-twin-carp-courtyard-bench-v2-3.webp"
+      ]
+    },
     {
       "name": "Taiping Ward · Ginkgo Bay curtain divider V2",
       "desc": "One existing ceiling-track privacy curtain (not a floor screen) revised: gathered flax/petrol ginkgo textile, true reverse and hem, ten hanging tabs, rail slot and bilingual inventory label. Exact four original ceiling points and passage preserved. Two actual near/mid GLBs, all 39 native ray controls each tier, clean deterministic rebuild. Standalone static curtain.",
