@@ -28,13 +28,15 @@ export function faceTexture(m: HeadMarks, p: BodyParams, hair: { col: [number, n
   };
   const curve = (f: (t: number) => [number, number], n = 14) => Array.from({ length: n + 1 }, (_v, i) => px(...f(i / n)));
 
-  // uneven skin: warm and cool patches, then pores
+  // Keep the smallest marks legible while the broader colour changes
+  // blend together. Younger cheeks have less patch-to-patch contrast.
+  const stain = 0.31 + old * 0.16;
   for (let i = 0; i < 260; i++) {
     const x = (r() - 0.5) * 0.16, y = -0.09 + r() * 0.21, k = r();
-    blob(x, y, 0.006 + r() * 0.012, 0.006 + r() * 0.012, k < 0.5 ? rgba(255, 228, 220, 0.5) : k < 0.8 ? rgba(240, 232, 205, 0.5) : rgba(226, 214, 208, 0.5));
+    blob(x, y, 0.006 + r() * 0.012, 0.006 + r() * 0.012, k < 0.5 ? rgba(255, 228, 220, stain) : k < 0.8 ? rgba(240, 232, 205, stain) : rgba(226, 214, 208, stain));
   }
   // (pores: close on the nose and the cheeks beside it, few on the brow)
-  c.fillStyle = rgba(120, 80, 70, 0.16);
+  c.fillStyle = rgba(120, 80, 70, 0.145);
   for (let i = 0; i < 12000; i++) {
     const x = (r() - 0.5) * 0.15, y = -0.075 + r() * 0.2;
     if (r() > 0.3 + 0.7 * Math.exp(-(Math.pow(x / 0.036, 2) + Math.pow((y - 0.004) / 0.03, 2)))) continue;
@@ -118,16 +120,16 @@ export function faceTexture(m: HeadMarks, p: BodyParams, hair: { col: [number, n
   const heavy = 0.75 + 0.3 * F.brow + 0.3 * male - 0.2 * old;
   for (const sx of [1, -1]) {
     // a soft shade under the hairs and wider than they are: a brow has no edge
-    line(Array.from({ length: 9 }, (_v, i) => px(sx * (0.012 + 0.04 * (i / 8)), browY(i / 8))), rgba(150, 122, 112, 0.3 * heavy), 12, 5);
+    line(Array.from({ length: 9 }, (_v, i) => px(sx * (0.012 + 0.04 * (i / 8)), browY(i / 8))), rgba(146, 117, 103, 0.24 * heavy), 13, 5.6);
     const n = Math.round(460 * heavy);
     for (let i = 0; i < n; i++) {
       // thick with hairs a third of the way along; few at the head by the nose and at the tail
       const t = Math.pow(r(), 0.9);
       if (r() > 0.3 + 0.7 * Math.sin(Math.PI * Math.pow(t, 0.6))) continue;
-      const th = (0.0064 - 0.0042 * t) * (0.7 + 0.3 * heavy), x = 0.0085 + 0.047 * t, y = browY(t) + (r() + r() - 1) * 0.5 * th;
+      const th = (0.0073 - 0.0044 * t) * (0.7 + 0.3 * heavy), x = 0.009 + 0.044 * t, y = browY(t) + (r() + r() - 1) * 0.5 * th;
       // by the nose they stand up; further along they lie over toward the temple, the upper ones down and the lower ones up
       const lie = (browY(t) - y) / th, ang = 1.35 - 1.6 * Math.min(1, t * 1.6) + lie * 0.9 + (r() - 0.5) * 0.6, len = 0.0026 + r() * 0.0038;
-      line([px(sx * x, y), px(sx * (x + Math.cos(ang) * len), y + Math.sin(ang) * len * 0.8)], dark(0.7 + 0.7 * r(), (0.23 + 0.33 * r()) * (1 - 0.56 * old)), 0.65 + 0.58 * r());
+      line([px(sx * x, y), px(sx * (x + Math.cos(ang) * len), y + Math.sin(ang) * len * 0.8)], dark(0.7 + 0.7 * r(), (0.21 + 0.26 * r()) * (1 - 0.5 * old)), 0.65 + 0.58 * r());
     }
   }
   // lids: lash line above, a faint one below, the fold
@@ -188,9 +190,9 @@ export function faceTexture(m: HeadMarks, p: BodyParams, hair: { col: [number, n
   // Column by column, each with its own edge: the hairline is a fringe of roots, some low, some high, never a ruled line.
   for (let X = 0; X < S; X += 2) {
     const th = thetaOfU((X + 1) / S), rag = r() * r();
-    const hl = m.hairline(th) + 0.0012 * Math.sin(X * 0.031 / mm) + 0.0008 * Math.sin(X * 0.11 / mm + 1) - 0.007 * rag + 0.002;
+    const hl = m.hairline(th) + 0.0012 * Math.sin(X * 0.031 / mm) + 0.0008 * Math.sin(X * 0.11 / mm + 1) - 0.007 * rag + 0.0007;
     let v = 0; for (let k = 0; k < 24; k++) { const mid = v + 1 / (2 << k); if (heightOfV(mid) < hl) v = mid; }
-    const Y = (1 - v) * S, soft = (bald ? 74 + 12 * r() : 10 + 30 * r()) * mm, g = c.createLinearGradient(0, Y + 4 * mm, 0, Y - soft);
+    const Y = (1 - v) * S, soft = (bald ? 74 + 12 * r() : 9 + 21 * r()) * mm, g = c.createLinearGradient(0, Y + 4 * mm, 0, Y - soft);
     g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, rgba(hc[0] * 0.5 + 128, hc[1] * 0.5 + 118, hc[2] * 0.5 + 114, 0.7 * full)); g.addColorStop(1, rgba(hc[0], hc[1], hc[2], full));
     c.fillStyle = g; c.fillRect(X, 0, 2, Y + 4 * mm);
   }

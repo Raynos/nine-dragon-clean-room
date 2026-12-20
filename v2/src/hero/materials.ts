@@ -282,7 +282,7 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
   // Keep broad reflected light on dry cheeks below the eye glints. Bring
   // some of that response back on the wet lower lip and in beaded rain.
   const dry = rain.mul(0.64).oneMinus();
-  m.specularIntensityNode = float(1).sub(isSkin.mul(0.39).sub(lip.mul(0.29)).add(isHair.mul(0.47)).mul(dry));
+  m.specularIntensityNode = float(1).sub(isSkin.mul(0.47).sub(lip.mul(0.34)).add(isHair.mul(0.47)).mul(dry));
   m.normalNode = Nf;
   // on skin the sheen stands in for light that gets under it: warm, and widest where the light only grazes
   const sheenCol = mix(base.mul(1.5).add(0.05), base.mul(vec3(2.6, 1.1, 0.8)).add(vec3(0.03, 0.008, 0.004)), isSkin);
@@ -315,14 +315,14 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
       const p: any = Nf.xy.sub(vec2(x, y)).div(vec2(w, h));
       return smoothstep(1, 0.12, dot(p, p));
     };
-    const sky = glint(-0.185, 0.162, 0.112, 0.086), warm = glint(0.229, 0.074, 0.061, 0.051);
-    const window = glint(-0.1, 0.21, 0.43, 0.145);
+    const sky = glint(-0.147, 0.133, 0.104, 0.091), warm = glint(0.229, 0.074, 0.061, 0.051);
+    const window = glint(-0.13, 0.19, 0.33, 0.117);
     // A small warm return from the ground rounds the skin on the shadow
     // side of a face. Keep the mouth, sockets and deep folds in shadow.
     const low = Nf.y.mul(-0.33).add(0.55).add(turn.mul(0.46));
-    const tissue = base.mul(vec3(0.178, 0.113, 0.091)).mul(low).mul(vc.a).mul(inside).mul(isFace);
+    const tissue = base.mul(vec3(0.211, 0.122, 0.095)).mul(low).mul(vc.a).mul(inside).mul(isFace);
     const lower = glint(0.125, -0.209, 0.247, 0.163);
-    m.emissiveNode = (m.emissiveNode as any).add(vec3(1.33, 1.5, 1.8).mul(sky).add(vec3(0.77, 0.57, 0.35).mul(warm))
+    m.emissiveNode = (m.emissiveNode as any).add(vec3(1.55, 1.72, 1.96).mul(sky).add(vec3(0.77, 0.57, 0.35).mul(warm))
       .add(vec3(0.094, 0.111, 0.132).mul(window)).add(vec3(0.032, 0.014, 0.005).mul(lower))
       .mul(eye).add(tissue).mul(here));
   }

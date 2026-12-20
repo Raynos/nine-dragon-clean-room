@@ -455,7 +455,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
     const E = new Vector3(), o = new Vector3(), d1 = new Vector3(), s1 = new Vector3(), s2 = new Vector3(), up = new Vector3(0, 1, 0), nn = new Vector3();
     const like = (v: number) => { sk.clear(); for (let k = 0; k < 4; k++) sk.add(g.si[v * 4 + k], g.sw[v * 4 + k]); };
     const put = (pt: Vector3, mat: number, col: number[], u1: number, v1: number, n: Vector3) => { tmp.copy(pt).multiplyScalar(hk).add(origin); const v = g.vert(tmp, sk, 0, 0, mat, col, u1, v1); g.setNormal(v, n); lipSide.push(0); lidW.push(0); return v; };
-    const lashCol = [0.021, 0.015, 0.011, 0.81 - 0.3 * old], tear = [tone[0] * 0.88, tone[1] * 0.62, tone[2] * 0.57, 0.92];
+    const lashCol = [0.019, 0.014, 0.011, 0.83 - 0.3 * old], tear = [tone[0] * 0.88, tone[1] * 0.62, tone[2] * 0.57, 0.92];
     for (const sgn of [1, -1]) {
       const j0 = sgn > 0 ? jIn : nu - jOut, j1 = sgn > 0 ? jOut : nu - jIn;
       // lashes: out from the upper lid, then curling up; none at the corners
@@ -496,7 +496,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
     // and the painted hairs under them show through at the head and the tail: a brow, not a stroke. They move with the
     // brow's own shapes.
     if (opts.hair) {
-      const hc = opts.hair.col, heavy = 0.75 + 0.3 * F.brow + 0.3 * (1 - p.sex) - 0.25 * old, bc = [Math.min(0.072, hc[0] * 0.74) + tone[0] * 0.081, Math.min(0.059, hc[1] * 0.68) + tone[1] * 0.065, Math.min(0.049, hc[2] * 0.63) + tone[2] * 0.06], full = (0.52 - 0.2 * old) * (0.7 + 0.3 * Math.min(1, heavy));
+      const hc = opts.hair.col, heavy = 0.75 + 0.3 * F.brow + 0.3 * (1 - p.sex) - 0.25 * old, bc = [Math.min(0.072, hc[0] * 0.74) + tone[0] * 0.093, Math.min(0.059, hc[1] * 0.68) + tone[1] * 0.083, Math.min(0.049, hc[2] * 0.63) + tone[2] * 0.072], full = (0.46 - 0.14 * old) * (0.7 + 0.3 * Math.min(1, heavy));
       const browY = (t: number) => yBrow + 0.0037 * Math.sin(Math.PI * Math.pow(t, 0.93)) + F.browTilt * 0.0028 * (t - 0.4) - 0.0022 * t * t;
       const onSkin = (x: number, y: number, lift: number, out: Vector3) => { let z = 0.16; for (let i = 0; i < 40; i++) { const dd = sdf(x, y, z); if (dd < 5e-5) break; z -= dd * 0.9; } grad(x, y, z, nn); return out.set(x, y, z).addScaledVector(nn, lift); };
       sk.one(id.head);
@@ -505,7 +505,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
         const n = 12, units = 3.4;
         let prev: number[] = [];
         for (let i = 0; i <= n; i++) {
-          const t = i / n, x = 0.0105 + 0.043 * t, th = (0.0041 - 0.0028 * t) * (0.6 + 0.4 * heavy), y0 = browY(t) - th * 0.59 + row * th * 0.4;
+          const t = i / n, x = 0.0105 + 0.041 * t, th = (0.0046 - 0.0027 * t) * (0.6 + 0.4 * heavy), y0 = browY(t) - th * 0.59 + row * th * 0.4;
           // hairs stand nearly upright by the nose and lie over toward the temple
           const ang = 1.2 - 1.35 * t + (row - 1) * 0.18, len = (0.0041 - 0.0018 * t) * (0.8 + 0.3 * heavy) * (row === 1 ? 1 : 0.82);
           // how many of the strands are there: most a third of the way along, few by the nose and at the tail, thinning to their tips
@@ -535,7 +535,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
     const part = 0.0031 * Math.sin(5.6 * theta - 0.83) + 0.0019 * Math.sin(10.4 * theta + 1.4);
     const front = 0.134 + rec - fringe - 0.01 * Math.cos(Math.min(a, 0.9) * 1.7) + 0.01 * ss(0.45, 0.85, a) * (1 - p.sex * 0.6)
       + (part - 0.0045 * G(theta + 0.08, 0.17)) * ss(1.04, 0.72, a);
-    const sweep = cut === 'parted' ? 0.0086 * G(theta - 0.22, 0.48) + 0.005 * G(theta + 0.67, 0.17) - 0.003 * G(theta + 0.39, 0.081) : 0;
+    const sweep = cut === 'parted' ? 0.0063 * G(theta - 0.22, 0.48) + 0.0046 * G(theta + 0.67, 0.17) - 0.003 * G(theta + 0.39, 0.081) : 0;
     const root = front - (cropped ? 0.008 : 0.004) * G(theta - 0.19, 0.35) - sweep;
     const temple = root - (cut ? 0.032 : 0.024) * ss(0.68, 1.03, a) + 0.0022 * Math.sin(theta * 7);
     const side = lerp(temple, cut ? 0.052 : style === 'long' ? 0.048 : 0.061, ss(cut ? 1 : 0.94, 1.22, a));
@@ -670,7 +670,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
           vn.copy(nrm[k]).addScaledVector(side, x * 0.66).normalize();
           pk.multiplyScalar(hk).add(origin);
           // darker at the root, where one lock shades the next
-          const c = tone * lerp(0.37, 1.02, ss(0, 0.55, t)), grey = (o.silver ?? 0) * c * (0.31 + x * 0.4);
+          const c = tone * lerp(0.35, 1.13, ss(0, 0.62, t)), grey = (o.silver ?? 0) * c * (0.31 + x * 0.4);
           const v = g.vert(pk, sk, cardNo * 0.37 + x * wk * hk, t * o.len * hk, MAT.hair, [hc[0] * c + grey, hc[1] * c + grey, hc[2] * c + grey * 1.07, o.body ?? 1], cardNo + 0.03 + 0.94 * (x + 0.5), t);
           g.setNormal(v, vn); lipSide.push(0); lidW.push(0);
         }
@@ -767,22 +767,22 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
         const Y = hairline(theta) + (parted ? 0.007 + loose * 0.004 + r() * 0.008 : 0.004 + r() * 0.03);
         const side = theta < -0.42 ? -1 : 1;
         lock(theta, Y, {
-          len: parted ? 0.048 + r() * 0.016 - loose * 0.007 : 0.025 + 0.015 * r(),
-          width: parted ? 0.0076 + 0.008 * r() : 0.002 + 0.004 * r(), nseg: parted ? 7 : 4,
+          len: parted ? 0.042 + r() * 0.016 - loose * 0.0035 : 0.025 + 0.015 * r(),
+          width: parted ? 0.0086 + 0.0085 * r() : 0.002 + 0.004 * r(), nseg: parted ? 7 : 4,
           grav: parted ? 0.26 : 0, lift0: 0.001, lift1: parted ? 0.006 + 0.003 * r() : 0.002,
           swell: parted ? 0.014 + r() * 0.004 + loose * 0.003 : 0.004,
           shade: 0.7 + 0.62 * r(), body: (parted ? 0.83 : 0.59) + 0.34 * r(), silver: parted ? 0 : 0.086 * Math.pow(r(), 2),
-          flow: (_p, v, t) => { if (parted) v.set(side * (0.88 - 0.53 * t + loose * 0.18), 0.17 - (1.29 - loose * 0.27) * t, 0.67); else v.set(side * 0.12, 0.54, -1); },
+          flow: (_p, v, t) => { if (parted) v.set(side * (0.97 - 0.39 * t + loose * 0.19), 0.29 - (1.24 - loose * 0.24) * t, 0.53); else v.set(side * 0.12, 0.54, -1); },
         });
       }
       for (let i = 0; i < Math.round(86 * q); i++) {
         const theta = -1.21 + r() * 2.42, parted = cut === 'parted';
         const a = theta < -0.42 ? -1 : 1, side = ss(0.7, 1.04, Math.abs(theta));
         lock(theta, hairline(theta) - 0.004 + 0.01 * r(), {
-          len: 0.012 + 0.019 * r(), width: 0.001 + 0.002 * r(), nseg: 4,
+          len: 0.012 + 0.019 * r(), width: (parted ? 0.0024 : 0.001) + 0.002 * r(), nseg: 4,
           grav: 0.05, lift0: 0.0008, lift1: 0.0013 + 0.003 * r(), swell: 0.002 + 0.003 * r(),
           shade: 0.74 + 0.74 * r(), body: 0.81, silver: parted ? 0 : side * 0.18 * r(),
-          flow: (_p, v, t) => v.set(a * 0.61, (parted ? 0.36 - t * 0.98 : 0.72) - 0.87 * side, (parted ? 0.74 : -1) - side),
+          flow: (_p, v, t) => v.set(a * 0.68, (parted ? 0.24 - t * 1.07 : 0.72) - 0.87 * side, (parted ? 0.74 : -1) - side),
         });
       }
     }

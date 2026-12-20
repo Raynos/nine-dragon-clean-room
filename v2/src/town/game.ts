@@ -6,6 +6,8 @@ import { line } from '../audio/voices/lines';
 import type { Teller } from '../audio/voices/teller';
 import type { Vec } from '../core/hook';
 import type { FacePose } from '../hero/anim/face';
+import { bookFace } from './shan';
+import type { Words } from '../quests/words';
 import type { HeroActionName } from '../hero/state';
 import type { Ball } from './crowd';
 import type { Job } from './jobs';
@@ -27,7 +29,7 @@ export interface Story {
   /** somebody in the story speaks, or a choice is open */
   speaking?: boolean;
   /** the talk on the screen: with whom, and whose line it is now */
-  box?: { who: string | null; now: { who: string } | null } | null;
+  box?: { who: string | null; now: { who: string; id?: Words['id'] } | null; age?: number; choices?: readonly unknown[] | null } | null;
 }
 /** somebody in a moment on the way */
 export interface Passer { person: { id: string }; pos: Vec; facing: number; walking: boolean; pace?: number; holds?: boolean; /** the pose of what carries them */ on?: (Vec & { yaw: number }) | null; look?: Vec | null; job?: Job; /** one of a crowd */ plain?: boolean; sex?: number; age?: number }
@@ -162,6 +164,10 @@ export function cast(g: Story, hero: Pick<Walker, 'pos'>, teller: Pick<Teller, '
     }
     // (a line of the talk with no voice has no mouth to move, and is spoken with the hands all the same)
     if (says === id || said === id) f.speak = 1; else if (said && box?.who === id && !walking) f.listen = 1;
+    if (id === 'shan' && box?.now?.id && (f.speak || f.listen)) {
+      const expression = bookFace(box.now.id, box.age ?? 0, !!box.choices);
+      if (expression) f.face = { ...f.face, ...expression };
+    }
     if (sight && !plain && !walking && f.job !== 'duck' && Math.hypot(sight.x - pos.x, sight.z - pos.z) < STARES) Object.assign(f, { look: sight, stare: 1, facing: Math.atan2(sight.x - pos.x, sight.z - pos.z) });
     out.push(f);
   }
