@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T16:24:00Z",
+  "updated": "2026-12-20T16:31:00Z",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -20222,9 +20222,501 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wall-stories",
       "preview": null,
       "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-threshold-hardware.lotus-loop-pull",
+      "name": "lotus loop pull",
+      "pack": "Threshold Hardware: aged door furniture",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Temple Street",
+        "Fort Ward",
+        "Eighteen Steps",
+        "Black Lotus"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-threshold-hardware",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-threshold-hardware.lion-mask-knocker",
+      "name": "lion mask knocker",
+      "pack": "Threshold Hardware: aged door furniture",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Temple Street",
+        "Fort Ward",
+        "Eighteen Steps",
+        "Black Lotus"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-threshold-hardware",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-threshold-hardware.kowloon-lane-plaque",
+      "name": "kowloon lane plaque",
+      "pack": "Threshold Hardware: aged door furniture",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Temple Street",
+        "Fort Ward",
+        "Eighteen Steps",
+        "Black Lotus"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-threshold-hardware",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-threshold-hardware.peony-fret-medallion",
+      "name": "peony fret medallion",
+      "pack": "Threshold Hardware: aged door furniture",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Temple Street",
+        "Fort Ward",
+        "Eighteen Steps",
+        "Black Lotus"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-threshold-hardware",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-threshold-hardware.rinceau-escutcheon",
+      "name": "rinceau escutcheon",
+      "pack": "Threshold Hardware: aged door furniture",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Temple Street",
+        "Fort Ward",
+        "Eighteen Steps",
+        "Black Lotus"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-threshold-hardware",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-threshold-hardware.swallowtail-strap-hinge",
+      "name": "swallowtail strap hinge",
+      "pack": "Threshold Hardware: aged door furniture",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Temple Street",
+        "Fort Ward",
+        "Eighteen Steps",
+        "Black Lotus"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-threshold-hardware",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-ornament-workshop.painted-cloud-bracket",
+      "name": "painted cloud bracket",
+      "pack": "Ornament Workshop: civic carving and joinery",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Temple Street",
+        "Pear Garden",
+        "Fort Ward",
+        "Hanging Wall",
+        "Spire Foot",
+        "Taiping Ward"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ornament-workshop",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-ornament-workshop.carved-carp-plaque",
+      "name": "carved carp plaque",
+      "pack": "Ornament Workshop: civic carving and joinery",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Temple Street",
+        "Pear Garden",
+        "Fort Ward",
+        "Hanging Wall",
+        "Spire Foot",
+        "Taiping Ward"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ornament-workshop",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-ornament-workshop.lotus-fanlight",
+      "name": "lotus fanlight",
+      "pack": "Ornament Workshop: civic carving and joinery",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Temple Street",
+        "Pear Garden",
+        "Fort Ward",
+        "Hanging Wall",
+        "Spire Foot",
+        "Taiping Ward"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ornament-workshop",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-ornament-workshop.pierced-coin-screen",
+      "name": "pierced coin screen",
+      "pack": "Ornament Workshop: civic carving and joinery",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Temple Street",
+        "Pear Garden",
+        "Fort Ward",
+        "Hanging Wall",
+        "Spire Foot",
+        "Taiping Ward"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ornament-workshop",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-ornament-workshop.guardian-apron-threshold",
+      "name": "guardian apron threshold",
+      "pack": "Ornament Workshop: civic carving and joinery",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Temple Street",
+        "Pear Garden",
+        "Fort Ward",
+        "Hanging Wall",
+        "Spire Foot",
+        "Taiping Ward"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ornament-workshop",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-ornament-workshop.celadon-ridge-fish",
+      "name": "celadon ridge fish",
+      "pack": "Ornament Workshop: civic carving and joinery",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Temple Street",
+        "Pear Garden",
+        "Fort Ward",
+        "Hanging Wall",
+        "Spire Foot",
+        "Taiping Ward"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ornament-workshop",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "cc0-provisioner-interiors.wooden-crate-01",
+      "name": "wooden crate 01",
+      "pack": "Provisioner interiors — credited Poly Haven CC0 adaptations",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Eighteen Steps",
+        "Rooftop Town",
+        "Tea Terraces",
+        "Water Tower Village"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-provisioner-interiors",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "cc0-provisioner-interiors.wooden-lantern-01",
+      "name": "wooden lantern 01",
+      "pack": "Provisioner interiors — credited Poly Haven CC0 adaptations",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Eighteen Steps",
+        "Rooftop Town",
+        "Tea Terraces",
+        "Water Tower Village"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-provisioner-interiors",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "cc0-provisioner-interiors.wicker-basket-02",
+      "name": "wicker basket 02",
+      "pack": "Provisioner interiors — credited Poly Haven CC0 adaptations",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Eighteen Steps",
+        "Rooftop Town",
+        "Tea Terraces",
+        "Water Tower Village"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-provisioner-interiors",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "cc0-provisioner-interiors.pot-enamel-01",
+      "name": "pot enamel 01",
+      "pack": "Provisioner interiors — credited Poly Haven CC0 adaptations",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Eighteen Steps",
+        "Rooftop Town",
+        "Tea Terraces",
+        "Water Tower Village"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-provisioner-interiors",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "cc0-provisioner-interiors.chinese-stool",
+      "name": "chinese stool",
+      "pack": "Provisioner interiors — credited Poly Haven CC0 adaptations",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Eighteen Steps",
+        "Rooftop Town",
+        "Tea Terraces",
+        "Water Tower Village"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-provisioner-interiors",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-old-street-print-bench.ferry-survey-open-folio",
+      "name": "ferry survey open folio",
+      "pack": "Old Street Print Bench: paper and hand-bound books",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Studio Nine",
+        "Dragon Gate Square"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-old-street-print-bench",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-old-street-print-bench.harbour-account-ledgers",
+      "name": "harbour account ledgers",
+      "pack": "Old Street Print Bench: paper and hand-bound books",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Studio Nine",
+        "Dragon Gate Square"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-old-street-print-bench",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-old-street-print-bench.old-street-deed-drawers",
+      "name": "old street deed drawers",
+      "pack": "Old Street Print Bench: paper and hand-bound books",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Studio Nine",
+        "Dragon Gate Square"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-old-street-print-bench",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-old-street-print-bench.sealed-stationery-packet",
+      "name": "sealed stationery packet",
+      "pack": "Old Street Print Bench: paper and hand-bound books",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Studio Nine",
+        "Dragon Gate Square"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-old-street-print-bench",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-old-street-print-bench.stab-bound-pattern-manual",
+      "name": "stab bound pattern manual",
+      "pack": "Old Street Print Bench: paper and hand-bound books",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Studio Nine",
+        "Dragon Gate Square"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-old-street-print-bench",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
     }
   ],
   "packs": [
+    {
+      "name": "Old Street Print Bench: paper and hand-bound books",
+      "desc": "Five original paper-craft modules ×2 LOD, 28,450→9,306 triangles, independently reopened and finite geometry checked. Original fictional relief maps and printed illustrations; editable texture generators and construction. Actual reimport photographs.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-old-street-print-bench",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-old-street-print-bench-1.jpg",
+      "morePreviews": [
+        "previews/ultra-old-street-print-bench-2.jpg",
+        "previews/ultra-old-street-print-bench-3.jpg"
+      ]
+    },
+    {
+      "name": "Provisioner interiors — credited Poly Haven CC0 adaptations",
+      "desc": "Five CC0 adaptations of official Poly Haven models, two independent LODs each, 45,253→19,021 triangles total. Native Three.js capture with actual materials; sources and original input hashes pinned. Chest and lantern: James Ray Cock; basket and pot: Kuutti Siitonen; stool: Kirill Sannikov. Not original scans or artwork.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-provisioner-interiors",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/cc0-provisioner-interiors-1.jpg",
+      "morePreviews": [
+        "previews/cc0-provisioner-interiors-2.jpg",
+        "previews/cc0-provisioner-interiors-3.jpg",
+        "previews/cc0-provisioner-interiors-4.jpg",
+        "previews/cc0-provisioner-interiors-5.jpg"
+      ]
+    },
+    {
+      "name": "Ornament Workshop: civic carving and joinery",
+      "desc": "Six original carved/modeled architectural ornaments, 18 near/mid/far GLBs. 130,604/39,708/15,112 triangles by LOD. 57 clear-opening checks and 24 solid-hit controls on pierced screen/fanlight; actual Cycles reimport proofs. Static, not game placement.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ornament-workshop",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-ornament-workshop-1.jpg",
+      "morePreviews": [
+        "previews/ultra-ornament-workshop-2.jpg",
+        "previews/ultra-ornament-workshop-3.jpg"
+      ]
+    },
+    {
+      "name": "Threshold Hardware: aged door furniture",
+      "desc": "Six distinct original cast brass/iron ornamental fixtures, 12 near/mid GLBs, 169,830 to 42,322 triangles. Decorative relief and perforations, 3–5 draws, all independently reopened in Blender. Actual labeled macro renders; static wall mounting, not device-tested.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-threshold-hardware",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-threshold-hardware-1.jpg",
+      "morePreviews": [
+        "previews/ultra-threshold-hardware-2.jpg",
+        "previews/ultra-threshold-hardware-3.jpg"
+      ]
+    },
     {
       "name": "Wall Stories original illustrated ephemera",
       "desc": "16 individual fictional Traditional Chinese bilingual illustrated city posters, original typography and graphics, curled paper edges, real near/mid mounting tacks and alpha MASK tears; 48 independently rooted GLBs with embedded textures, zero tiny degenerates. Near/mid/far 10,752/2,880/192 tris; actual native 1440×900 proof with improved headline separation.",

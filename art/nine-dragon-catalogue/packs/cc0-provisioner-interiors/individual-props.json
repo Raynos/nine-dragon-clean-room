@@ -1,0 +1,254 @@
+[
+  {
+    "file": "props/wooden_crate_01.near.glb",
+    "artist": "James Ray Cock",
+    "id": "wooden_crate_01",
+    "level": "near",
+    "sourceTriangles": 6576,
+    "triangles": 6576,
+    "primitives": 3,
+    "materialCount": 1,
+    "mapCount": 3,
+    "textureSize": 1024,
+    "dimensionsMetres": [
+      0.82527,
+      0.34962,
+      0.40895
+    ],
+    "bottomM": 0.0,
+    "simplifyMaxRelativeError": 0,
+    "bytes": 971148,
+    "sha256": "808c8422c5edfd1043a73f9fceb1f8236609bf5db341003a3f49ec1fc7ecb7ca",
+    "subparts": [
+      "wooden_crate_01_lid",
+      "wooden_crate_01",
+      "wooden_crate_01_latch"
+    ]
+  },
+  {
+    "file": "props/wooden_crate_01.medium.glb",
+    "artist": "James Ray Cock",
+    "id": "wooden_crate_01",
+    "level": "medium",
+    "sourceTriangles": 6576,
+    "triangles": 2758,
+    "primitives": 3,
+    "materialCount": 1,
+    "mapCount": 3,
+    "textureSize": 512,
+    "dimensionsMetres": [
+      0.8245,
+      0.34949,
+      0.4077
+    ],
+    "bottomM": 0.0,
+    "simplifyMaxRelativeError": 0.01504794042557478,
+    "bytes": 267952,
+    "sha256": "4bde5113dd984abe556a77fec2bba0ab22d45b13c7282f90863c6ff4356248a9",
+    "subparts": [
+      "wooden_crate_01_lid",
+      "wooden_crate_01",
+      "wooden_crate_01_latch"
+    ]
+  },
+  {
+    "file": "props/wicker_basket_02.near.glb",
+    "artist": "Kuutti Siitonen",
+    "id": "wicker_basket_02",
+    "level": "near",
+    "sourceTriangles": 17850,
+    "triangles": 17850,
+    "primitives": 2,
+    "materialCount": 1,
+    "mapCount": 3,
+    "textureSize": 1024,
+    "dimensionsMetres": [
+      0.34692,
+      0.20046,
+      0.25445
+    ],
+    "bottomM": 0.0,
+    "simplifyMaxRelativeError": 0,
+    "bytes": 1563576,
+    "sha256": "1fdde5927f09f7b23ae1de0b4dd3d9d1347d9729885d3a72df390bb55d58b80a",
+    "subparts": [
+      "wicker_basket_02_base",
+      "wicker_basket_02_lid"
+    ]
+  },
+  {
+    "file": "props/wicker_basket_02.medium.glb",
+    "artist": "Kuutti Siitonen",
+    "id": "wicker_basket_02",
+    "level": "medium",
+    "sourceTriangles": 17850,
+    "triangles": 7494,
+    "primitives": 2,
+    "materialCount": 1,
+    "mapCount": 3,
+    "textureSize": 512,
+    "dimensionsMetres": [
+      0.34692,
+      0.20046,
+      0.25445
+    ],
+    "bottomM": 0.0,
+    "simplifyMaxRelativeError": 0.002580418949946761,
+    "bytes": 447024,
+    "sha256": "2fb9ee8a75709d17844004bf8173ab9af48a4690b8268c2767e0ed202af233e3",
+    "subparts": [
+      "wicker_basket_02_base",
+      "wicker_basket_02_lid"
+    ]
+  },
+  {
+    "file": "props/chinese_stool.near.glb",
+    "artist": "Kirill Sannikov",
+    "id": "chinese_stool",
+    "level": "near",
+    "sourceTriangles": 1090,
+    "triangles": 1090,
+    "primitives": 1,
+    "materialCount": 1,
+    "mapCount": 3,
+    "textureSize": 1024,
+    "dimensionsMetres": [
+      0.59897,
+      0.63056,
+      0.50641
+    ],
+    "bottomM": 0.0,
+    "simplifyMaxRelativeError": 0,
+    "bytes": 677072,
+    "sha256": "665e219abf058daaef7c547e6e516e170d3cfcf3e9a2c59402ad95152e0ba46f",
+    "subparts": [
+      "chinese_stool"
+    ]
+  },
+  {
+    "file": "props/chinese_stool.medium.glb",
+    "artist": "Kirill Sannikov",
+    "id": "chinese_stool",
+    "level": "medium",
+    "sourceTriangles": 1090,
+    "triangles": 457,
+    "primitives": 1,
+    "materialCount": 1,
+    "mapCount": 3,
+    "textureSize": 512,
+    "dimensionsMetres": [
+      0.59786,
+      0.63056,
+      0.50641
+    ],
+    "bottomM": 0.0,
+    "simplifyMaxRelativeError": 0.01014629565179348,
+    "bytes": 164012,
+    "sha256": "362fb20c2a032f102bde0e6ad1b6e27b74c3ae5535d7078535e5c213d06c4605",
+    "subparts": [
+      "chinese_stool"
+    ]
+  },
+  {
+    "file": "props/pot_enamel_01.near.glb",
+    "artist": "Kuutti Siitonen",
+    "id": "pot_enamel_01",
+    "level": "near",
+    "sourceTriangles": 11416,
+    "triangles": 11416,
+    "primitives": 2,
+    "materialCount": 1,
+    "mapCount": 3,
+    "textureSize": 1024,
+    "dimensionsMetres": [
+      0.26293,
+      0.17826,
+      0.18047
+    ],
+    "bottomM": 0.0,
+    "simplifyMaxRelativeError": 0,
+    "bytes": 762944,
+    "sha256": "189105b5cfed801740be626861e2e5ef6d94f755ac08aa6a97388955f733b925",
+    "subparts": [
+      "pot_enamel_01_lid",
+      "pot_enamel_01_base"
+    ]
+  },
+  {
+    "file": "props/pot_enamel_01.medium.glb",
+    "artist": "Kuutti Siitonen",
+    "id": "pot_enamel_01",
+    "level": "medium",
+    "sourceTriangles": 11416,
+    "triangles": 4792,
+    "primitives": 2,
+    "materialCount": 1,
+    "mapCount": 3,
+    "textureSize": 512,
+    "dimensionsMetres": [
+      0.26271,
+      0.17802,
+      0.18047
+    ],
+    "bottomM": 0.0,
+    "simplifyMaxRelativeError": 0.0022840891033411026,
+    "bytes": 227164,
+    "sha256": "5372e965871fdafd0fc4aac44af1d77fa6e3e893c74666a8c2ba88cad7e31fd8",
+    "subparts": [
+      "pot_enamel_01_lid",
+      "pot_enamel_01_base"
+    ]
+  },
+  {
+    "file": "props/wooden_lantern_01.near.glb",
+    "artist": "James Ray Cock",
+    "id": "wooden_lantern_01",
+    "level": "near",
+    "sourceTriangles": 8321,
+    "triangles": 8321,
+    "primitives": 5,
+    "materialCount": 2,
+    "mapCount": 6,
+    "textureSize": 1024,
+    "dimensionsMetres": [
+      0.22105,
+      0.53014,
+      0.23472
+    ],
+    "bottomM": 0.0,
+    "simplifyMaxRelativeError": 0,
+    "bytes": 1519476,
+    "sha256": "af332cfb39a799c9cec7f3010a29f676c73875e1df42cfdba49d2a4ba7f2d462",
+    "subparts": [
+      "wooden_lantern_01",
+      "wooden_lantern_01_door",
+      "wooden_lantern_01_handle"
+    ]
+  },
+  {
+    "file": "props/wooden_lantern_01.medium.glb",
+    "artist": "James Ray Cock",
+    "id": "wooden_lantern_01",
+    "level": "medium",
+    "sourceTriangles": 8321,
+    "triangles": 3520,
+    "primitives": 5,
+    "materialCount": 2,
+    "mapCount": 6,
+    "textureSize": 512,
+    "dimensionsMetres": [
+      0.22103,
+      0.52965,
+      0.23369
+    ],
+    "bottomM": 0.0,
+    "simplifyMaxRelativeError": 0.004400251433253288,
+    "bytes": 410304,
+    "sha256": "1104d7e1e1ccf09fc732c53940e530f836e132e2be5c41e9e461bcdbac61d7b0",
+    "subparts": [
+      "wooden_lantern_01",
+      "wooden_lantern_01_door",
+      "wooden_lantern_01_handle"
+    ]
+  }
+]

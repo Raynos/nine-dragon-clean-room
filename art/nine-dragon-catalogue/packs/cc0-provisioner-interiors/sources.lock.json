@@ -1,0 +1,254 @@
+{
+  "licence": "CC0-1.0",
+  "licence_url": "https://polyhaven.com/license",
+  "source": "Poly Haven",
+  "role": "Upstream art adapted for small independently instantiable store-room props; no historic origin implied.",
+  "assets": [
+    {
+      "id": "wooden_crate_01",
+      "title": "Wooden Crate 01",
+      "artist": "James Ray Cock",
+      "role": "Backing store, rope-handled antique chest",
+      "page": "https://polyhaven.com/a/wooden_crate_01",
+      "manifest": "https://api.polyhaven.com/files/wooden_crate_01",
+      "files": [
+        {
+          "local": "wooden_crate_01_1k.gltf",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wooden_crate_01/wooden_crate_01_1k.gltf",
+          "bytes": 5612,
+          "upstream_md5": "33df4d2ae00186d4b64e878466c9e22e",
+          "sha256": "fd9c6073acfc671e12b64666053f2805ae33aff5d3dbbcfe5c97c08c06644927"
+        },
+        {
+          "local": "textures/wooden_crate_01_arm_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_crate_01/wooden_crate_01_arm_1k.jpg",
+          "bytes": 776699,
+          "upstream_md5": "67c4aeb1154af98f95516b21ef62291c",
+          "sha256": "cd0b031c3924905e16ffd78ead062c2cc274148c4104d09635310097738b4679"
+        },
+        {
+          "local": "textures/wooden_crate_01_diff_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_crate_01/wooden_crate_01_diff_1k.jpg",
+          "bytes": 711292,
+          "upstream_md5": "266e0462d06e77c5745f66e89820544f",
+          "sha256": "16653f4abaf4c1d9bca94bde3bd8c54d0ea9a5298d1648abcf57de1f7ecc34cc"
+        },
+        {
+          "local": "textures/wooden_crate_01_nor_gl_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_crate_01/wooden_crate_01_nor_gl_1k.jpg",
+          "bytes": 594076,
+          "upstream_md5": "e31626a1fcf6f7062c2ffd9fc982b942",
+          "sha256": "f4ea44c7dc1686123d337039cb713d74e8a2dbc6d1bd2beeac276d06f5df3fab"
+        },
+        {
+          "local": "wooden_crate_01.bin",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/wooden_crate_01/wooden_crate_01.bin",
+          "bytes": 189408,
+          "upstream_md5": "8318f76b0c24b5538ce23051dbcb79a0",
+          "sha256": "85f381f8035f7a6f2f3b848640894c6d3333b261946dd8a338c0fe19e0bea21e"
+        }
+      ]
+    },
+    {
+      "id": "wicker_basket_02",
+      "title": "Wicker Basket 02",
+      "artist": "Kuutti Siitonen",
+      "role": "Woven footed market hamper and lift-off lid",
+      "page": "https://polyhaven.com/a/wicker_basket_02",
+      "manifest": "https://api.polyhaven.com/files/wicker_basket_02",
+      "files": [
+        {
+          "local": "wicker_basket_02_1k.gltf",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wicker_basket_02/wicker_basket_02_1k.gltf",
+          "bytes": 4497,
+          "upstream_md5": "aed62a99730dec42ef32e51c36187f37",
+          "sha256": "78c7a3bdd7025eb092b3ac744e9d83e9a75fbb242696b5dce87ec215af617768"
+        },
+        {
+          "local": "textures/wicker_basket_02_arm_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wicker_basket_02/wicker_basket_02_arm_1k.jpg",
+          "bytes": 718943,
+          "upstream_md5": "2967de2f99b85ee52d6bab63978c003a",
+          "sha256": "641013be798757f4bf2c82cf335b80db2b6d2b52f8fbf0b1f1e2e22196bc60ee"
+        },
+        {
+          "local": "textures/wicker_basket_02_diff_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wicker_basket_02/wicker_basket_02_diff_1k.jpg",
+          "bytes": 867277,
+          "upstream_md5": "61471823114f02ca04197e7e2af13e8f",
+          "sha256": "c03525c27579160bcd71054aa17796570a074ff4cdd560bfed3fb9770c9ba975"
+        },
+        {
+          "local": "textures/wicker_basket_02_nor_gl_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wicker_basket_02/wicker_basket_02_nor_gl_1k.jpg",
+          "bytes": 1041220,
+          "upstream_md5": "502447f7dc5687b386f8c417c31feb07",
+          "sha256": "d3de9d9ec34955ed866a819763eb323a0dee571f55b02f5b4c44b0fc34cf2376"
+        },
+        {
+          "local": "wicker_basket_02.bin",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/wicker_basket_02/wicker_basket_02.bin",
+          "bytes": 432572,
+          "upstream_md5": "32a855c75791b16826530611f9199e82",
+          "sha256": "bd92d61a377879fa28c2bdb18fd0b0a42c42c7333c04e324f346b68689655fdb"
+        }
+      ]
+    },
+    {
+      "id": "chinese_stool",
+      "title": "Chinese Stool",
+      "artist": "Kirill Sannikov",
+      "role": "Household carved stool",
+      "page": "https://polyhaven.com/a/chinese_stool",
+      "manifest": "https://api.polyhaven.com/files/chinese_stool",
+      "files": [
+        {
+          "local": "chinese_stool_1k.gltf",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/chinese_stool/chinese_stool_1k.gltf",
+          "bytes": 2883,
+          "upstream_md5": "260547e2e492af393aedd6a6a460c3a1",
+          "sha256": "6db83b16076496830f956780890480d3cb1e34c80359b5ea8cb0e7afd42572c6"
+        },
+        {
+          "local": "chinese_stool.bin",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/chinese_stool/chinese_stool.bin",
+          "bytes": 40172,
+          "upstream_md5": "a2951579ea0f4421b754331fb748d6f2",
+          "sha256": "e35c9440fc0751aa9346e6edbfe0bf948f0f7dd1b40be2ef57d0b6debec5b8af"
+        },
+        {
+          "local": "textures/chinese_stool_arm_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chinese_stool/chinese_stool_arm_1k.jpg",
+          "bytes": 578268,
+          "upstream_md5": "d73e325e36b12467d98283648bf98c10",
+          "sha256": "59fb42eb0c3c1684905d94bbf11fd640921325e19dfe8b46cae04ac5b7be36d5"
+        },
+        {
+          "local": "textures/chinese_stool_diff_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chinese_stool/chinese_stool_diff_1k.jpg",
+          "bytes": 542758,
+          "upstream_md5": "10519c09d42b36c461540f3e727df211",
+          "sha256": "a7f84ff302df80b079b47a268ecaea6e9f072b51d7e5dcebdeb7ee6278595e85"
+        },
+        {
+          "local": "textures/chinese_stool_nor_gl_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chinese_stool/chinese_stool_nor_gl_1k.jpg",
+          "bytes": 629035,
+          "upstream_md5": "8b15a90085107867de316844cf03b3d7",
+          "sha256": "a44344f2d8ea289ec7642272de42d449059f2f2b175cf64d5db5d2447c56f7aa"
+        }
+      ]
+    },
+    {
+      "id": "pot_enamel_01",
+      "title": "Pot Enamel 01",
+      "artist": "Kuutti Siitonen",
+      "role": "Shared kitchen, worn enamel lidded pot",
+      "page": "https://polyhaven.com/a/pot_enamel_01",
+      "manifest": "https://api.polyhaven.com/files/pot_enamel_01",
+      "files": [
+        {
+          "local": "pot_enamel_01_1k.gltf",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/pot_enamel_01/pot_enamel_01_1k.gltf",
+          "bytes": 4018,
+          "upstream_md5": "84ddd8d2e210d11788dbcb1670b0e530",
+          "sha256": "ca60a8399463429cf23e04784334cbe344886e5c8747860ad9ad44c044e03dde"
+        },
+        {
+          "local": "pot_enamel_01.bin",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/pot_enamel_01/pot_enamel_01.bin",
+          "bytes": 270448,
+          "upstream_md5": "d8845287663697c274192b8ba35cb7a1",
+          "sha256": "134771c9f71269f791ad9e52910f25542e94b5e83adff1c9acc620c93d486d13"
+        },
+        {
+          "local": "textures/pot_enamel_01_arm_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pot_enamel_01/pot_enamel_01_arm_1k.jpg",
+          "bytes": 497109,
+          "upstream_md5": "be7b3e6c51ac6cbead2496bd0db41d00",
+          "sha256": "e8ab66b9a9f3e136d78dc393d30a9436b53570a4aaea26d5ae46913752bf15fe"
+        },
+        {
+          "local": "textures/pot_enamel_01_diff_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pot_enamel_01/pot_enamel_01_diff_1k.jpg",
+          "bytes": 538938,
+          "upstream_md5": "e530e70fc13aef9c595162b293b049a0",
+          "sha256": "b8b15e6cbdeebc49034f06418f5daf097fd954a4df1e63f1efbc85c96dec2c7d"
+        },
+        {
+          "local": "textures/pot_enamel_01_nor_gl_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/pot_enamel_01/pot_enamel_01_nor_gl_1k.jpg",
+          "bytes": 434214,
+          "upstream_md5": "8fc58dc6caa2036f83fed505acd66534",
+          "sha256": "e489edcf2014fa96c3dfca2c966a5b3bb8c0d02e88c9adeea96465d44662f56e"
+        }
+      ]
+    },
+    {
+      "id": "wooden_lantern_01",
+      "title": "Wooden Lantern 01",
+      "artist": "James Ray Cock",
+      "role": "Shop counter wooden and glass candle lantern",
+      "page": "https://polyhaven.com/a/wooden_lantern_01",
+      "manifest": "https://api.polyhaven.com/files/wooden_lantern_01",
+      "files": [
+        {
+          "local": "wooden_lantern_01_1k.gltf",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wooden_lantern_01/wooden_lantern_01_1k.gltf",
+          "bytes": 9540,
+          "upstream_md5": "e31edca6461023e076183cb74721b0b9",
+          "sha256": "2380275a5c90bf3442c426f3363e826e6b1ceff12a7e65f83b03cc8fac70a099"
+        },
+        {
+          "local": "textures/wooden_lantern_01_arm_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_lantern_01/wooden_lantern_01_arm_1k.jpg",
+          "bytes": 842111,
+          "upstream_md5": "87b5bdc9f3d5853caef38a00589541ae",
+          "sha256": "6bbe63887f60d20445df75dcaef75653b86cb47fe9e139baab717de542cab429"
+        },
+        {
+          "local": "textures/wooden_lantern_01_diff_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_lantern_01/wooden_lantern_01_diff_1k.jpg",
+          "bytes": 712250,
+          "upstream_md5": "8f9f537ab312b1ec85acb1f5aaf7ad17",
+          "sha256": "5a346e7e3335e9502eb4e25178d16ba29ae49786b75853d7bd36b386edf7a30d"
+        },
+        {
+          "local": "textures/wooden_lantern_01_glass_arm_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_lantern_01/wooden_lantern_01_glass_arm_1k.jpg",
+          "bytes": 561615,
+          "upstream_md5": "890c1dd6ad9c37521f9f0a0d9d08fba2",
+          "sha256": "2d549dde55d65c690872f148581d81b3468100e8a0eb22847f31273e47d8f1fb"
+        },
+        {
+          "local": "textures/wooden_lantern_01_glass_diff_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_lantern_01/wooden_lantern_01_glass_diff_1k.jpg",
+          "bytes": 410747,
+          "upstream_md5": "c1e45d48f344f86726d02c81679af6a4",
+          "sha256": "1bfced8c9470ea01e73085439e8cee0c44c8ee8199b806a22cc4f2434ae2f151"
+        },
+        {
+          "local": "textures/wooden_lantern_01_glass_nor_gl_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_lantern_01/wooden_lantern_01_glass_nor_gl_1k.jpg",
+          "bytes": 216436,
+          "upstream_md5": "38549e36957f90dc61587010c3a8ff3a",
+          "sha256": "0aaab86f76172aeb7ccfa5f5c7f047f616726e6b3ce6636e162caf633f173c0a"
+        },
+        {
+          "local": "textures/wooden_lantern_01_nor_gl_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_lantern_01/wooden_lantern_01_nor_gl_1k.jpg",
+          "bytes": 747945,
+          "upstream_md5": "9db1fa975880b3cf6da5e6c30853e0cf",
+          "sha256": "06a7d3bb7342b5aa96d8c22d46883153df8948b59cab26e19f0e91ba82dba9ef"
+        },
+        {
+          "local": "wooden_lantern_01.bin",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/wooden_lantern_01/wooden_lantern_01.bin",
+          "bytes": 268136,
+          "upstream_md5": "3784667126369ce5c21db3c7436409cb",
+          "sha256": "65c6b1a776c66d4170dab3657f0809b1a8a88219507589d6c9aad70ffbe687a3"
+        }
+      ]
+    }
+  ]
+}
