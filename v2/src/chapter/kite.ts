@@ -290,8 +290,10 @@ export class Kite {
     } else if (s.phase === 'done') {
       add(KITE.latch, 2.1, 'Reset the wind trial', () => this.reset());
       if (this.completed && g.chapter?.escape.state.phase === 'idle') {
-        add(KITE.canopy, 1.5, 'Start the wind print lap', () => this.startLap('timed'));
-        add(KITE.practice, 1.5, 'Practice the wind print lap', () => this.startLap('practice'));
+        this.g.chapter!.challenges.offer(add, 'market',
+          [KITE.timed, 1.5, 'Start the wind print lap'],
+          [KITE.practice, 1.5, 'Practice the wind print lap'],
+          mode => this.startLap(mode));
       }
     }
   }

@@ -1,3 +1,5 @@
+import type { Vec } from '../core/hook';
+import type { Offer } from './chapter';
 import type { Game } from '../game/game';
 import type { District } from '../ground/atlas';
 
@@ -10,6 +12,9 @@ export const CHALLENGES = {
   ward: { name: 'Floodgate lap', limit: 62, coins: 20, reward: { id: 'float-charm', name: 'Opal float charm', tint: 0xc9e1b1 } },
   vein: { name: 'Steam ascent', limit: 35, coins: 22, reward: { id: 'steam-streamer', name: 'Copper steam streamer', tint: 0xda8957 } },
 } as const satisfies Record<District, { name: string; limit: number; coins: number; reward: { id: string; name: string; tint: number } }>;
+
+type Gate = readonly [at: Vec, reach: number, label: string];
+export interface StartLine { district: District; practice: Vec; timed: Vec; seen: number }
 
 export type ChallengeTimes = Partial<Record<District, number>>;
 const districts = Object.keys(CHALLENGES) as District[];
@@ -35,6 +40,20 @@ export class Challenges {
       const time = old[d];
       if (time !== undefined) this.times[d] = Math.min(this.times[d] ?? Infinity, time);
     }
+  }
+  // The street and minimap use the same two points and unlock conditions
+  // as the interaction prompt. Keep a mark through a footstep or short hop.
+  private readonly offered = new Map<District, StartLine>();
+  offer(add: Offer, district: District, timed: Gate, practice: Gate, begin: (mode: RunMode) => void): void {
+    const previous = this.offered.get(district);
+    if (previous) previous.seen = this.g.time;
+    else this.offered.set(district, { district, timed: timed[0], practice: practice[0], seen: this.g.time });
+    add(...timed, () => begin('timed'));
+    add(...practice, () => begin('practice'));
+  }
+  start(district: District): StartLine | null {
+    const gate = this.offered.get(district);
+    return gate && this.g.time - gate.seen < .45 ? gate : null;
   }
   best(district: District): number | null { return this.times[district] ?? null; }
   get records() {

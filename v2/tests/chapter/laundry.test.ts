@@ -78,6 +78,7 @@ describe('Goods Yard laundry run', () => {
     const woken: string[] = [], rings: Vec[] = [];
     w.game.fight.on((event) => { if (event.type === 'wake') woken.push(event.den); });
     w.game.on((event) => { if (event.type === 'bell') rings.push(event.at); });
+    expect(w.game.chapter!.challenges.start('square')).toMatchObject({ timed: at(timing), practice: at(practice) });
     use(w, 'Start the laundry time trial');
     expect(race(w)).toMatchObject({ status: 'running', next: 'Board the laundry rack', best: null });
     move(w, at(RACK.crank));

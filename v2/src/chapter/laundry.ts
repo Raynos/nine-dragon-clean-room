@@ -116,8 +116,10 @@ export class Laundry {
     });
     if (this.active) add(this.status === 'practice' ? practice : timed, 1.65, 'End the laundry run', () => this.expire('Laundry run ended'));
     else {
-      add(timed, 1.65, 'Start the laundry time trial', () => this.start('running'));
-      add(practice, 1.65, 'Practice the laundry route', () => this.start('practice'));
+      this.g.chapter!.challenges.offer(add, 'square',
+        [timed, 1.65, 'Start the laundry time trial'],
+        [practice, 1.65, 'Practice the laundry route'],
+        mode => this.start(mode === 'timed' ? 'running' : 'practice'));
     }
   }
 

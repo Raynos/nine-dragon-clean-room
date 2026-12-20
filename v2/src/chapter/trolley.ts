@@ -238,8 +238,10 @@ export class Trolley {
     add(start, 1.85, 'Ride the freight trolley', () => this.begin('riding'));
     add(TROLLEY.release, 1.5, 'Turn the trolley loose', () => this.begin('loose'));
     if (!g.fight.fighting && g.log.isDone('eighteen-down')) {
-      add(TROLLEY.trial, 1.55, 'Start the delivery-ring trial', () => this.begin('riding', 'timed'));
-      add(TROLLEY.practice, 1.55, 'Practice the delivery rings', () => this.begin('riding', 'practice'));
+      this.g.chapter!.challenges.offer(add, 'steps',
+        [TROLLEY.trial, 1.55, 'Start the delivery-ring trial'],
+        [TROLLEY.practice, 1.55, 'Practice the delivery rings'],
+        mode => this.begin('riding', mode));
     }
     if (this.repaired) add(TROLLEY.brake, 1.75, 'Ride the freight trolley back up', () => this.begin('returning'));
   }

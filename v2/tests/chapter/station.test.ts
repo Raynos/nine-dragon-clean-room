@@ -101,6 +101,7 @@ it('loads crates only into the moving car with both matching identifiers and kee
   const s = await start(), station = s.game.chapter!.station;
   const purse = s.game.progress.save.coins;
   place(s, station.dispatchDesk);
+  expect(s.game.chapter!.challenges.start('station')).toMatchObject({ timed: station.dispatchDesk, practice: station.dispatchPractice });
   use(s, 'Start parcel dispatch');
   const first = station.dispatch!;
   expect(first.cars.filter((c) => c.code.color === first.crate.color)).toHaveLength(2);

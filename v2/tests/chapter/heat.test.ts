@@ -171,6 +171,7 @@ it.each([0, 1] as const)('takes the real steam ascent through vent %s and record
   const s = await start('steam', route), { challenges, vents, surge } = s.game.chapter!, x = PRESSURE.routes[route];
   const coins = s.game.progress.save.coins;
   place(s, STEAM_CLIMB.timed);
+  expect(s.game.chapter!.challenges.start('vein')).toMatchObject({ timed: STEAM_CLIMB.timed, practice: STEAM_CLIMB.practice });
   use(s, 'Start the steam ascent');
   expect(vents.state.mode).toBe('timed');
   expect(vents.state.jets.every(j => j.on)).toBe(true);

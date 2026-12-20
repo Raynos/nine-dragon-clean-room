@@ -162,6 +162,7 @@ it('times a real print and canopy landing, then leaves an untimed practice optio
   const s = await walk('Wind print lap', save), { kite, challenges } = s.game.chapter!, rail = s.rides.get('monorail');
   place(s, { ...KITE.canopy, y: KITE.canopy.y + .32 });
   const coins = s.game.progress.save.coins;
+  expect(s.game.chapter!.challenges.start('market')).toMatchObject({ timed: KITE.timed, practice: KITE.practice });
   use(s, 'Start the wind print lap');
   expect(kite.lap?.mode).toBe('timed');
   place(s, { x: 65, y: KITE.canopy.y + .32, z: -52.9 });

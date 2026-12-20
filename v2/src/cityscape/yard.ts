@@ -112,7 +112,7 @@ function board(g: Geo) {
   g.hex(TIMBER).post(4.06, 3.14, 0.18);
   g.hex(DARK).box(3.92, 2.93, 0.13, 0, 1.56, 0.085);
   for (const d of BOTH) {
-    g.hex(d === -1 ? JADE : OXIDE).box(1.74, 1.93, 0.08, 0.93 * d, 1.29, 0.168);
+    g.hex(d === -1 ? OXIDE : JADE).box(1.74, 1.93, 0.08, 0.93 * d, 1.29, 0.168);
     for (let j = 0; j < 5; j++) g.hex(LINEN).box(0.297, 0.039, 0.028, d * 0.45, 0.623 + j * 0.179, 0.21);
     g.hex(BRASS).cyl(0.402, 0.404, 0.038, 20, 1.26 * d, 0.934, 0.205, 'z');
     g.hex(DARK).cyl(0.352, 0.352, 0.018, 20, 1.26 * d, 0.934, 0.239, 'z');

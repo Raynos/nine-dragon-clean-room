@@ -133,6 +133,7 @@ it('steers through every delivery ring and persists a repeatable best time', asy
   const s = await start(), trolley = s.game.chapter!.trolley;
   const coins = s.game.save.progress.coins;
   place(s, TROLLEY.trial);
+  expect(s.game.chapter!.challenges.start('steps')).toMatchObject({ timed: TROLLEY.trial, practice: TROLLEY.practice });
   use(s, 'Start the delivery-ring trial');
   for (let i = 0; i < 22 * 60 && trolley.riding; i++) {
     const t = trolley.state;

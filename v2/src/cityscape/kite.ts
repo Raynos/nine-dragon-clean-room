@@ -3,7 +3,7 @@
 import * as T from 'three/webgpu';
 import type { Vec } from '../core/hook';
 import type { Kite } from '../chapter/kite';
-import { KITE } from '../places/stack/kite';
+import { canopyHeight, KITE } from '../places/stack/kite';
 import { Fittings as Geo, lettering, metalwork } from './fixtures';
 import { workshopMetal } from './hoist';
 
@@ -231,7 +231,7 @@ export class WindLine {
         m.rotation.y=Math.atan2(eye.x-at.x,eye.z-at.z);
       });
     }
-    canopy.position.y=KITE.canopy.y-1.55+s.canopy*1.87;
+    canopy.position.y=canopyHeight(s.canopy);
     stream.visible=stream.visible&&s.canopy>.975;
     if(stream.visible) {
       for(let j=0;j<84;j++) {

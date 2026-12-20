@@ -8,7 +8,7 @@ import { openScreen } from './screen';
 
 /** the glass at night: worn steel floors, the way in brass, the line in cinnabar */
 const NIGHT = '#0d1519', FLOOR = '#51616a', RIM = '#93a4aa', LOW = '#26333a', OVER = '#b9c6c9', GOLD = '#ffc65c', INK = '#0a0f12', RED = '#e0432c';
-const DOT = { foe: '#ff5a42', elite: '#ffc65c', ask: '#ffd98a', shop: '#5ef2d6', errand: '#80eaff', board: '#ead0a2', radio: '#a8ff9f' } as const;
+const DOT = { foe: '#ff5a42', elite: '#ffc65c', ask: '#ffd98a', shop: '#5ef2d6', errand: '#80eaff', board: '#ead0a2', trial: '#ffb46a', radio: '#a8ff9f' } as const;
 /** the dots are drawn again so often (ms) */
 const OFTEN = 100;
 /** this much is drawn past what is seen, and after so many metres it is drawn again */
@@ -99,6 +99,12 @@ export class MiniMap {
       else if (p.kind === 'elite') { g.moveTo(0, -r - 2); g.lineTo(r + 1, r); g.lineTo(-r - 1, r); g.closePath(); }
       else if (p.kind === 'errand') {
         g.rotate(Math.PI / 4); g.rect(-4.8, -4.8, 9.6, 9.6); g.rect(-2, -2, 4, 4);
+      }
+      else if (p.kind === 'trial') {
+        g.rect(-2, -8, 4, 2.5);
+        g.moveTo(5.4, .5); g.arc(0, .5, 5.4, 0, 2 * Math.PI); g.fill(); g.stroke();
+        g.beginPath(); g.moveTo(0, -3.3); g.lineTo(0, .5); g.lineTo(2.7, 1.8); g.stroke();
+        continue;
       }
       else if (p.kind === 'board') {
         g.rect(-4.5, -5.5, 9, 11); g.moveTo(-2.5,-2); g.lineTo(2.5,-2); g.moveTo(-2.5,1); g.lineTo(1,1);

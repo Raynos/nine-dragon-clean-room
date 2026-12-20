@@ -158,6 +158,7 @@ it('runs the floodgate route out and back against the clock, with independent ga
   until(s, 4, () => a.state.water === 'dry' && a.state.progress === 1);
   expect(a.lap).toBeNull();
   go(s, ARCHIVE.entry);
+  expect(s.game.chapter!.challenges.start('ward')).toMatchObject({ timed: ARCHIVE.entry, practice: ARCHIVE.practice });
   use(s, 'Start the floodgate lap');
   expect(a.lap?.mode).toBe('timed');
   go(s, ARCHIVE.valve);

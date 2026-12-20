@@ -131,14 +131,16 @@ export class GameHud {
       const { contracts, signals, laundry } = g.chapter;
       for (const d of ORDER) {
         if (!g.connections!.isOpen(d)) continue;
+        const race = g.chapter.challenges.start(d);
+        if (race && near(race.timed)) out.push({ kind: 'trial', at: race.timed });
         const at = contracts.boardAt(d);
         if (near(at)) out.push({ kind: 'board', at });
       }
       for (const r of RECEIVERS) if (!signals.has(r) && near(r.at) && g.connections!.isOpen(r.district)) out.push({ kind: 'radio', at: r.at });
       for (const { at } of districtShops(g)) if (near(at)) out.push({ kind: 'shop', at });
       const station = g.chapter.station;
-      if (g.connections?.isOpen('station') && near(station.dispatchDesk)) out.push({ kind: 'board', at: station.dispatchDesk });
-      const at = laundry.race.checkpoint ?? g.chapter.trolley.objective?.at ?? g.chapter.stepsFire.objective?.at ?? g.chapter.fishPump.objective?.at ?? g.chapter.surge.objective?.at ?? g.chapter.battery.objective?.at ?? g.chapter.surgery.objective?.at ?? station.objective?.at ?? g.chapter.blackout.state.target ?? contracts.current?.at;
+      const lap = g.chapter.kite.lap ?? g.chapter.archive.lap ?? g.chapter.vents.lap;
+      const at = laundry.race.checkpoint ?? lap?.at ?? g.chapter.trolley.objective?.at ?? g.chapter.stepsFire.objective?.at ?? g.chapter.fishPump.objective?.at ?? g.chapter.surge.objective?.at ?? g.chapter.battery.objective?.at ?? g.chapter.surgery.objective?.at ?? station.objective?.at ?? g.chapter.blackout.state.target ?? contracts.current?.at;
       if (at && near(at)) out.push({ kind: 'errand', at });
     }
     const wanted = new Set(g.log.live().map(({ step: { goal } }) => (goal.do === 'talk' || goal.do === 'shop' ? goal.to : null)));

@@ -220,8 +220,10 @@ export class Archive {
         g.fight.dens.remove(DRONE);
         this.save = g.save.archive = { ...fresh(), phase: 'pump', pairs: pairing.length, crank: true, replay: true };
       });
-      add(ARCHIVE.entry, 1.15, 'Start the floodgate lap', () => this.startLap('timed'));
-      add(ARCHIVE.practice, 1.3, 'Practice the floodgate lap', () => this.startLap('practice'));
+      this.g.chapter!.challenges.offer(add, 'ward',
+        [ARCHIVE.entry, 1.15, 'Start the floodgate lap'],
+        [ARCHIVE.practice, 1.3, 'Practice the floodgate lap'],
+        mode => this.startLap(mode));
       if (this.hardware.settled) add(ARCHIVE.valve, 1.25, s.water === 'channel' ? 'Drain the east bay' : 'Float the filing bridge', () => {
         s.water = s.water === 'channel' ? 'dry' : 'channel';
         this.sync();

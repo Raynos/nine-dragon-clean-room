@@ -3,14 +3,18 @@ import { world } from '../../ground/atlas';
 import { vec } from '../../ground/city';
 import { M } from '../../metrics';
 
+const low = -1.55, high = .32;
+const canopy = vec(world([64.5, 12, -53.4]));
+export const canopyHeight = (amount: number) => canopy.y + low + (high - low) * amount;
 export const KITE = {
   ho: vec(world([-72.6, 6, 54])),
   rack: vec(world([-70.1, 6, 54])),
   left: vec(world([-67.3, 6, 52.2])),
   right: vec(world([-67.3, 6, 55.8])),
   latch: vec(world([-65.5, 6, 54])),
-  canopy: vec(world([64.5, 12, -53.4])),
-  practice: vec(world([63.1, 12, -55.1])),
+  canopy,
+  timed: { ...canopy, y: canopy.y + high },
+  practice: vec(world([62.18, 12, -54.12])),
   roof: vec(world([72, 80, -54.57])),
   // The roof sees across to Ho’s second kite over the uncovered bend.
   // Inside the tower the railway has a concrete roof from x=20 east.
@@ -27,7 +31,6 @@ export const KITE = {
 
 const air: Updraft = { x: 65, z: -52.9, r: 2.4, y0: KITE.canopy.y - 0.3, y1: KITE.roof.y + 4.5, lift: 16, keeps: 3.4 };
 const descent: Updraft = { ...air, lift: 0, keeps: 0 };
-const low = -1.55, high = 0.32;
 
 export class KiteCanopy {
   private readonly body;
@@ -50,8 +53,8 @@ export class KiteCanopy {
     this.flow(returning);
   }
   private move(): void {
-    const { x, y, z } = KITE.canopy;
-    this.place.phys.movePlatform(this.body, x, y + low + (high - low) * this.lift, z);
+    const { x, z } = KITE.canopy;
+    this.place.phys.movePlatform(this.body, x, canopyHeight(this.lift), z);
   }
   private flow(returning: boolean): void {
     const wind = this.lift < 0.98 ? null : returning ? descent : air;

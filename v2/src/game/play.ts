@@ -78,6 +78,7 @@ import { FloodArchive } from '../cityscape/archive';
 import { Ward } from '../cityscape/ward';
 import { Steps } from '../cityscape/steps';
 import { Market } from '../cityscape/market';
+import { StartLines } from '../cityscape/start-lines';
 import { DispatchView } from '../cityscape/dispatch';
 import { YardFight } from '../cityscape/yard-fight';
 import { Court } from '../cityscape/court';
@@ -204,6 +205,7 @@ export class Play {
   private exposure: KitePhoto | null = null;
   private readonly kites: WindLine | null;
   private readonly market: Market | null;
+  private readonly startLines: StartLines | null;
   private readonly dispatch: DispatchView | null;
   private readonly yard: YardFight | null;
   private readonly keepsakes: Keepsakes | null;
@@ -280,6 +282,7 @@ export class Play {
       });
     }
     this.kites = this.game.chapter && new WindLine(scene, this.game.chapter.kite);
+    this.startLines = this.game.chapter && new StartLines(scene, this.game.chapter.challenges);
     this.dispatch = this.game.chapter && new DispatchView(scene, this.game.chapter.station);
     this.keepsakes = this.game.chapter && new Keepsakes(scene, this.game.chapter,
       (id,pos,pitch,volume)=>s.sound.audio.play(id,{pos,pitch,volume}),s.lights?.look.lamps);
@@ -550,6 +553,7 @@ export class Play {
       this.archive?.update(cam.eye, this.game.time, archive.state);
       this.ward?.update(cam.eye, this.game.time, surgery.state.blackout, battery.state);
     }
+    this.startLines?.update(cam.eye);
     this.dispatch?.draw(cam.eye);
     this.yard?.update(cam.eye, this.game.time, this.game.log.step('price-on-your-arm')?.goal.do === 'fight', this.game.log.flag('nine-forty'), this.game.log.flag('station-footbridge'), this.game.chapter?.station.phase === 'choose');
     this.keepsakes?.draw(cam.eye, this.game.time);

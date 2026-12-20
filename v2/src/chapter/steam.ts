@@ -8,7 +8,7 @@ import { CHALLENGES, type RunMode } from './challenges';
 
 export const STEAM_CLIMB = {
   timed: vec(world([35.53, -60, 56.4])),
-  practice: vec(world([32, -60, 56.1])),
+  practice: vec(world([31.5, -60, 57.15])),
   jets: PRESSURE.routes,
 } as const;
 
@@ -90,8 +90,10 @@ export class SteamClimb {
     if (flat(this.g.hero.pos, PRESSURE.yard) > 20 || this.blocked || this.g.shop || this.g.box || this.g.riding) return;
     const r = this.run;
     if (!r) {
-      add(STEAM_CLIMB.timed, 1.46, 'Start the steam ascent', () => this.start('timed'));
-      add(STEAM_CLIMB.practice, 1.46, 'Practice the steam ascent', () => this.start('practice'));
+      this.g.chapter!.challenges.offer(add, 'vein',
+        [STEAM_CLIMB.timed, 1.46, 'Start the steam ascent'],
+        [STEAM_CLIMB.practice, 1.46, 'Practice the steam ascent'],
+        mode => this.start(mode));
     }
     for (const i of all) {
       const route = PRESSURE.routes[i];

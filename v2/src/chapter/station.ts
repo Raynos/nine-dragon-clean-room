@@ -253,8 +253,10 @@ export class Station {
           if (this.run.moved === 3) this.endDispatch(true);
         });
     } else if (!jam && p?.phase !== 'choose' && p?.phase !== 'relay') {
-      add(this.dispatchDesk, 1.9, 'Start parcel dispatch', () => this.startDispatch('timed'));
-      add(this.dispatchPractice, 1.65, 'Practice parcel dispatch', () => this.startDispatch('practice'));
+      this.g.chapter!.challenges.offer(add, 'station',
+        [this.dispatchDesk, 1.9, 'Start parcel dispatch'],
+        [this.dispatchPractice, 1.65, 'Practice parcel dispatch'],
+        mode => this.startDispatch(mode));
     }
     if (!p) return;
     if (p.phase === 'windows' && this.stoppedHere) add(this.window(windows[p.windows]), 1.15, `Inspect window ${p.windows + 1} of carriage three`, () => {
