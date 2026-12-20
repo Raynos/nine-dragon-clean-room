@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T21:50:52.083612+00:00",
+  "updated": "2026-12-20T21:52:16.943676+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -11077,10 +11077,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/transit-shelters",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-west-market-rain-pavilion-v2",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/transit-shelters"
+      ]
     },
     {
       "id": "transit-shelters.wall-cantilever-rain-awning",
@@ -11451,10 +11454,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/family-lounge",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-folded-fan-family-sofa-v2",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/family-lounge"
+      ]
     },
     {
       "id": "family-lounge.woven-fringe-rug",
@@ -27036,6 +27042,26 @@
   ],
   "packs": [
     {
+      "name": "West Market · curved glass transit shelter V2",
+      "desc": "Existing street shelter revised into a complete glazed concourse kiosk, 11 true closed glass solids including curved roof lites and wing glazing, deep cast gasket frames, public destination information and timber seating. Two native 36,306 / 16,994 triangle GLBs, 13 physical glass thickness checks and 9 clear entry rays, preserved 2.365 ×1.382m footprint and original four anchors. Byte-identical rebuild and zero Khronos issues; standalone art.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-west-market-rain-pavilion-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-west-market-rain-pavilion-v2-1.webp",
+      "morePreviews": []
+    },
+    {
+      "name": "Folded Fan · family lounge loveseat V2",
+      "desc": "Existing family lounge compact sofa remastered with two individually settled seats, three sculpted fan-channel backs, bowed elm rails, genuinely woven cane arms and brocade throw. Two actual 91,376 / 22,970 triangle GLBs, 72 true cane holes and 72 positive controls per tier, 17–25mm cushion settlement, zero sampled runner/arm and runner/pillow intersections, deterministic. Original lounge floor and rug retained separately in native test.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-folded-fan-family-sofa-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-folded-fan-family-sofa-v2-1.webp",
+      "morePreviews": []
+    },
+    {
       "name": "Vertical Courts · Jade Lantern, Reed Louvre, Swallow Cage V2",
       "desc": "One existing stacked facade target revised into three visibly distinct native architectural forms at exact 3.2 × 3.0m pitch: open curved guard and awnings, real jalousie slats and ceramic repair band, deep projecting cage and corrugated hood. Six actual native GLBs (15,944/6,684; 15,620/4,792; 12,148/5,004 triangles), 8–10 draws; real shallow interior geometry and transmission glazing, 348–1,542 aperture-ray depths of 1,798 per tier and 12/12 solid controls. Native exact rebuild after deterministic index ordering. Separate stage, not gameplay or approved AAA quality.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-court-bay-v2",
@@ -27043,7 +27069,10 @@
       "metricMode": "revision",
       "actualGLBCount": 6,
       "preview": "previews/ultra-court-bay-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-court-bay-v2-2.webp",
+        "previews/ultra-court-bay-v2-3.webp"
+      ]
     },
     {
       "name": "Four Winds · pedestrian pavilion V2",
@@ -27054,7 +27083,8 @@
       "actualGLBCount": 2,
       "preview": "previews/ultra-four-winds-pavilion-v2-1.webp",
       "morePreviews": [
-        "previews/ultra-four-winds-pavilion-v2-2.webp"
+        "previews/ultra-four-winds-pavilion-v2-2.webp",
+        "previews/ultra-four-winds-pavilion-v2-3.webp"
       ]
     },
     {
@@ -27066,7 +27096,10 @@
       "actualGLBCount": 2,
       "preview": "previews/ultra-cinnabar-switchback-v2-1.webp",
       "morePreviews": [
-        "previews/ultra-cinnabar-switchback-v2-2.webp"
+        "previews/ultra-cinnabar-switchback-v2-2.webp",
+        "previews/ultra-cinnabar-switchback-v2-3.webp",
+        "previews/ultra-cinnabar-switchback-v2-4.webp",
+        "previews/ultra-cinnabar-switchback-v2-5.webp"
       ]
     },
     {
