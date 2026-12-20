@@ -21,6 +21,7 @@ export const ESCAPE_FLAGS = ['escape-seal', 'escape-release', 'escape-evacuated'
 const STATION = PLATFORMS.findIndex((p) => p.district === 'station');
 const SQUARE = PLATFORMS.findIndex((p) => p.district === 'square');
 const VENT = PRESSURE.routes[0];
+const COLUMN = pressureDraft(VENT.at);
 const DRAFT = 'escape-pursuit-vent';
 const dist = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 const changed = [...ESCAPE.breaks, ESCAPE.hanGate, ...ESCAPE.evacuationGates, ESCAPE.chalkGate];
@@ -125,10 +126,11 @@ export class Escape {
     if (phase === 'idle') return null;
     if (phase === 'vein') {
       if (this.branch === 'pursue') {
-        return { at: this.pursuitAim(), text: 'Corner Ma. Take the stairs or ride the pressure vent.' };
+        if (!this.seal) return this.pursuit();
+      } else {
+        if (!g.log.flag('escape-release')) return { at: ESCAPE.release, text: 'Raise the workers’ evacuation gates' };
+        if (!this.evacuated) return { at: ESCAPE.passengers, text: 'Send the families through Pipe Gate' };
       }
-      if (!g.log.flag('escape-release')) return { at: ESCAPE.release, text: 'Raise the workers’ evacuation gates' };
-      if (!this.evacuated) return { at: ESCAPE.passengers, text: 'Send the families through Pipe Gate' };
     }
     if (phase === 'market' && this.han === 'waiting' && dist(g.hero.pos, ESCAPE.han) < 16) {
       return { at: ESCAPE.han, text: 'Follow the knock at Han’s service shutter' };
@@ -249,22 +251,40 @@ export class Escape {
     rail.send(rail.spec.stops[to].id);
   }
 
-  private pursuitAim(): Vec {
+  /** The steam keeps an open umbrella until just above the landing. Keep
+   * pointing up that column, then out across the lip to solid ground. */
+  get rising(): 'under' | 'in' | 'over' | null {
+    if (!this.drafted || this.seal) return null;
+    const { pos:h, grounded } = this.g.hero;
+    const gap = Math.hypot(h.x - COLUMN.x, h.z - COLUMN.z);
+    if (!grounded && h.y >= COLUMN.y1 - (COLUMN.keeps ?? 0) && gap < 8) return 'over';
+    if (gap > COLUMN.r || h.y < COLUMN.y0 || h.y > COLUMN.y1) return null;
+    return grounded ? 'under' : 'in';
+  }
+  get landing(): Vec { return VENT.landing; }
+
+  private pursuit() {
     const h = this.g.hero.pos;
+    const rise = this.rising;
+    if (rise === 'under') return { at: VENT.at, text: 'Hold jump to open the umbrella' };
+    if (rise === 'in') return { at: VENT.landing, text: 'Ride the steam above the red main' };
+    if (rise === 'over') return { at: VENT.landing, text: 'Glide to the landing above the vent' };
     if (h.y < 205.8) {
-      if (h.x > 20 && this.drafted) return VENT.landing;
-      if (h.x > 20 && h.y < 193) return VENT.at;
-      return ESCAPE.repairTop;
+      if (h.x > 20 && h.y < 193 && !this.drafted)
+        return { at: VENT.at, text: 'Follow Ma by vent or repair stair' };
+      if (this.drafted && dist(h, VENT.at) < 6)
+        return { at: VENT.at, text: 'Step into the steam or take the stairs' };
+      return { at: ESCAPE.repairTop, text: 'Climb the repair stair after Ma' };
     }
-    if (h.y < 214.4 && h.x < 13) return ESCAPE.worksTop;
-    if (h.y < 218 && h.x < 40) return ESCAPE.upperStair;
-    return ESCAPE.seal;
+    if (h.y < 214.4 && h.x < 13) return { at: ESCAPE.worksTop, text: 'Climb from the works to the red main' };
+    if (h.y < 218 && h.x < 40) return { at: ESCAPE.upperStair, text: 'Cross the main to the pressure stair' };
+    return { at: ESCAPE.seal, text: 'Take Ma’s seal at the top of the stair' };
   }
 
   private draft(on: boolean): void {
     if (on === this.drafted) return;
     this.drafted = on;
-    this.g.hero.place.setDraft(DRAFT, on ? pressureDraft(VENT.at) : null);
+    this.g.hero.place.setDraft(DRAFT, on ? COLUMN : null);
   }
   private syncWalls(): void {
     const { g } = this, running = this.active && !this.sent, h = g.hero.pos;

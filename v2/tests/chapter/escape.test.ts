@@ -111,6 +111,54 @@ it('takes Ma’s seal, walks every city crossing, and opens the market route wit
   expect(escape.state.phase).toBe('platform');
 }, 30000);
 
+it('rides the pursuit vent on the marker and changes distance at every crossing', async () => {
+  const s = await start('pursue-ma', 0, ['han-spared','mei-safe','hawk-spared','brake-strap']);
+  const { escape } = s.game.chapter!, vent = PRESSURE.routes[0];
+  const states = new Set<string>();
+  let crossed = false;
+  const trip = s.run(165, () => {
+    const { rising } = s.game;
+    if (rising) {
+      states.add(rising);
+      const target = s.game.target()!;
+      expect(target.left).toBeLessThan(32);
+      if (rising !== 'under') expect(target.at).toEqual(vent.landing);
+    }
+    if (!crossed && escape.state.leg === 2) {
+      crossed = true;
+      expect(s.game.target()!.at).toEqual(ESCAPE.stops[2].at);
+      expect(s.game.target()!.left).toBeGreaterThan(100);
+    }
+    return escape.state.phase === 'platform';
+  });
+  expect(states).toEqual(new Set(['under','in','over']));
+  expect(escape.state.seal).toBe(true);
+  expect(crossed).toBe(true);
+  expect(escape.state.phase, JSON.stringify(trip)).toBe('platform');
+  expect(trip.lost).toEqual([]);
+}, 30000);
+
+it('keeps an open vent after Continue and lets a walker take the repair stair instead', async () => {
+  const s = await start('pursue-ma'), vent = PRESSURE.routes[0];
+  place(s,vent.at);
+  use(s,'Use the pressure vent to follow Ma',34);
+  const next = await walk('Continued pursuit',saved(s));
+  next.tick(18);
+  expect(next.game.log.flag('escape-vent')).toBe(true);
+  place(next,vent.at);
+  expect(next.game.rising).toBe('under');
+  expect(next.game.target()?.at).toEqual(vent.at);
+  place(next,ESCAPE.stairs);
+  for (const at of [ESCAPE.repairTop, ESCAPE.worksTop, ESCAPE.upperStair, ESCAPE.seal]) {
+    expect(next.game.rising).toBeNull();
+    expect(next.game.target()?.at).toEqual(at);
+    place(next,at);
+  }
+  use(next,'Take Ma’s emergency seal',31);
+  expect(next.game.chapter!.escape.state.seal).toBe(true);
+  expect(next.hero.place.updraft(vent.at)).toBe(0);
+}, 30000);
+
 it('judges progress against the next destination, but still reports a stopped Courier', async () => {
   const s = await start('open-gates', 0, ['heat-balanced']);
   const { escape } = s.game.chapter!;

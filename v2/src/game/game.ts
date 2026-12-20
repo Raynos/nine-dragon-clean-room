@@ -851,10 +851,15 @@ export class Game {
     const t = this.log.tracked();
     if (!t) return null;
     // (looked up four times a second: the way changes slowly, and the page asks every frame)
-    const key = `${t.quest.id}/${t.step.text}/${this.rising}`;
+    // The escape changes instructions at each landing and district boundary.
+    // Do not show a distance left over from the previous destination.
+    const goal = t.step.goal;
+    const escape = goal.do === 'activity' && goal.id === 'escape' && !this.riding
+      ? this.chapter?.escape.objective : null;
+    const key = `${t.quest.id}/${escape?.text ?? t.step.text}/${this.rising}`;
     // (in the air there is no floor to start from: it holds still until they land, or have been up there for long)
     if (this.shown?.key === key && Math.abs(this.time - this.shown.t) < (this.hero.grounded || this.rising ? 0.25 : 2.5)) return this.shown.to;
-    const at = this.aim(t.step), h = this.hero.pos;
+    const at = escape?.at ?? this.aim(t.step), h = this.hero.pos;
     let to: Target | null = null;
     if (at) {
       // (aboard there is no way on foot, and to look for one is to look through the whole city)
@@ -907,6 +912,8 @@ export class Game {
   /** on the edge this step is glided down from, or in the air off it: where it goes */
   get leaping(): Vec | null {
     const g = this.log.tracked()?.step.goal;
+    if (g?.do === 'activity' && g.id === 'escape' && this.chapter?.escape.rising === 'over')
+      return this.chapter.escape.landing;
     if (g?.do !== 'go') return null;
     if (g.up) return this.rising === 'over' ? this.at(g.at) : null;
     if (!g.leap) return null;
@@ -917,6 +924,7 @@ export class Game {
   /** a step that goes up on rising air: still under it on foot, in it, or over its end and off it */
   get rising(): 'under' | 'in' | 'over' | null {
     const g = this.log.tracked()?.step.goal;
+    if (g?.do === 'activity' && g.id === 'escape') return this.chapter?.escape.rising ?? null;
     if (g?.do !== 'go' || !g.up) return null;
     const { pos: h, grounded } = this.hero, u = this.at(g.up), to = this.at(g.at);
     // (who takes the stair is not sent back down)
