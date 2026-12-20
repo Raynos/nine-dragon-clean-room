@@ -31,6 +31,8 @@ export interface Move {
   stamina?: number;
   /** goes through the target and comes out behind it */
   through?: number;
+  /** Initial vertical speed on a launcher. */
+  lift?: number;
   /** needs elbow room: close walls cut its arc down */
   wide?: boolean;
 }
@@ -47,7 +49,7 @@ export interface Ranged {
 /** out of a parry: the next press, whatever blade is in the hand (`mul` is of the sword's) */
 export const COUNTER: Move = { id: 'counter', wind: 0.12, active: 0.09, next: 0.42, end: 0.56, reach: 3, arc: 130, mul: 2, poise: 4, lunge: 3, knock: 7, stop: 9, heavy: true };
 /** on somebody broken: nothing stops it */
-export const FINISHER: Move = { id: 'finisher', wind: 0.46, active: 0.1, next: 0.95, end: 1, commit: [0, 1], reach: 3.4, arc: 360, mul: 0, poise: 0, lunge: 3, knock: 8, stop: 9, heavy: true };
+export const FINISHER: Move = { id: 'finisher', wind: 0.46, active: 0.1, next: 1.4, end: 1.4, commit: [0, 1.4], reach: 3.4, arc: 360, mul: 0, poise: 0, lunge: 3, knock: 0, stop: 9, heavy: true };
 
 export const WEAPONS = {
   /** from the start: even-handed, longest blade of the two, wants room */
@@ -187,7 +189,7 @@ export const RULES = {
   /** out of a fight this long, health comes back, this share a second */
   restAfter: 5,
   restRate: 0.12,
-  stopMax: 10,
+  stopMax: 9,
   stopKill: 3,
   stopBlock: 3,
   /** time drags: this share of it, for so long (s): a blow turned aside, somebody strong broken, a finisher, the last of them */
@@ -206,6 +208,8 @@ export const RULES = {
   /** a broken foe within this reach is finished: an ordinary one altogether, a strong one when it has no more than this
    *  share of its health left, else this much of it goes; and the hero gets this share of theirs back */
   finishReach: 2.6,
+  pairDistance: 1.25,
+  pairStep: 0.24,
   finishUnder: 0.3,
   finishTakes: 0.2,
   finishHeals: 0.04,
@@ -220,8 +224,8 @@ export const RULES = {
   dropSpeed: 22,
   dropAim: 2.5,
   dropBase: 1.5,
-  dropPerMetre: 0.35,
-  dropMax: 5,
+  dropPerMetre: 0.42,
+  dropMax: 5.6,
   dropRadius: 2.2,
   dropSplash: 0.5,
   dropEnd: 0.35,

@@ -3,7 +3,7 @@
 // No renderer: the arena draws what stands here, and the tests run it as it is.
 import type { Fight } from '../combat/fight';
 import { RULES } from '../combat/data';
-import { foeHit, foeHp, restScale } from '../combat/balance';
+import { foeHit, foeHp, overLevelTakes, restScale } from '../combat/balance';
 import { BOSSES, type BossPlan } from '../combat/boss';
 import type { Cause, Tell } from '../combat/events';
 import type { Vec } from '../core/hook';
@@ -267,6 +267,13 @@ export class Foe {
   tick(): void {
     if (this.gone) return; // taken away by another foe's tick
     this.stT += DT;
+    if (this.fight.fighter.act?.kill === this) {
+      // Both performers hold the same mark through contact and the release of the clip.
+      const h = this.fight.hero.pos;
+      this.facing = Math.atan2(h.x - this.pos.x, h.z - this.pos.z);
+      this.vel.x = this.vel.z = this.want.speed = 0;
+      return this.move();
+    }
     if ((this.heldT -= DT) > 0 && this.st !== 'dead') { this.want.speed = 0; if (this.st === 'fight') this.turn(this.fight.hero.pos, FOES.turn); return this.move(); }
     for (const [k, v] of this.cds) this.cds.set(k, v - DT);
     this.poise = Math.max(0, this.poise - DT * FOES.poiseBack);
@@ -695,6 +702,8 @@ export class Foe {
       if (b.heavy) broke = true;
       else { amount *= g.through; blocked = true; }
     }
+    // A blow too weak to cut deeply is also less able to stagger an over-level guard.
+    const poise = b.poise * overLevelTakes(this.level, f.fighter.level);
     amount = Math.max(1, Math.round(amount));
     this.hp = Math.max(this.least, this.hp - amount);
     if (!blocked) this.struck = { at: f.time, x: b.dx, z: b.dz, hard: b.heavy || broke };
@@ -706,16 +715,16 @@ export class Foe {
       if (b.knock) { this.push(b.dx * b.knock * k, b.dz * b.knock * k); this.vel.y = (b.heavy ? FOES.thrown : 2.2) * k; this.grounded = false; }
       return { amount, blocked, killed: true };
     }
-    if (blocked) { this.strained(b.poise * 0.5); return { amount, blocked, killed: false }; }
+    if (blocked) { this.strained(poise * 0.5); return { amount, blocked, killed: false }; }
     if (b.finish) { this.mend(); this.reel(FOES.parried[this.rank][1], true); return { amount, blocked, killed: false }; }
-    if (this.st === 'broken' || this.strained(b.poise * (broke ? 2 : 1))) return { amount, blocked, killed: false };
+    if (this.st === 'broken' || this.strained(poise * (broke ? 2 : 1))) return { amount, blocked, killed: false };
     // a drop strike cracks what nothing else does
     if (b.drop && this.kind.cracks && this.soft === 1) { this.soft = this.kind.cracks.takes; this.reel(this.kind.cracks.stun, true); }
     else if (broke || (looking && !this.kind.elite)) this.reel(FOES.guardBreak, true);
     // an elite in its swing is not to be traded with: light cuts count, but only a heavy stops the blow
-    else if (this.kind.elite && !b.heavy && this.st === 'attack' && !this.act?.tell.struck) this.poise = Math.min(this.kind.poise - 0.5, this.poise + b.poise);
+    else if (this.kind.elite && !b.heavy && this.st === 'attack' && !this.act?.tell.struck) this.poise = Math.min(this.kind.poise - 0.5, this.poise + poise);
     else if (b.heavy && !b.bolt && b.knock && !this.kind.elite && this.steady <= 0 && this.st !== 'air' && !this.perched) { this.fling(b.dx * b.knock, b.dz * b.knock); return { amount, blocked, killed: false }; }
-    else if (this.steady <= 0 && this.st !== 'air' && (this.poise += b.poise) >= this.kind.poise) this.reel(FOES.stagger, false);
+    else if (this.steady <= 0 && this.st !== 'air' && (this.poise += poise) >= this.kind.poise) this.reel(FOES.stagger, false);
     if (b.knock && this.st !== 'air' && !this.kind.elite) this.push(b.dx * b.knock, b.dz * b.knock);
     return { amount, blocked, killed: false };
   }
@@ -815,7 +824,7 @@ export class Foe {
         const k = 1 - Math.exp(-(this.slipT > 0 ? 3 : w.speed ? FOES.accel : lunging ? 4 : 10) * DT);
         v.x += (w.x * w.speed - v.x) * k; v.z += (w.z * w.speed - v.z) * k;
       }
-      this.crowd();
+      if (f.fighter.act?.kill !== this) this.crowd();
       // the edge guard: along the edge if that has floor, else not at all
       const drops = !!(this.way?.[0]?.drop || this.way?.[1]?.drop) && w.speed > 0;
       const l = Math.hypot(v.x, v.z);

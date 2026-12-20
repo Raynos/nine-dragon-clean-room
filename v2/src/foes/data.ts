@@ -98,7 +98,7 @@ const LIST = [
   {
     id: 'cleaver_boy', family: 'carp', name: 'Cleaver Boy', zh: '刀仔', brain: 'brawl',
     asks: 'Watch one slow chop, let it miss, hit back.',
-    hp: 1, speed: 5.2, keep: 2, poise: 3, radius: 0.4, height: 1.75, tint: CARP,
+    hp: 1.25, speed: 5.2, keep: 2, poise: 3, radius: 0.4, height: 1.75, tint: CARP,
     rare: { name: 'Gold-Tooth Bouncer', zh: '金牙保鑣', chance: 0.05, hp: 2.4, dmg: 1.25 },
     attacks: [
       { id: 'chop', name: 'Chop', strike: 'arc', from: [0, 2.5], wind: 0.65, recover: 0.75, cd: 1.4, mul: 1, reach: 2.1, arc: 90, lunge: 0.8, knock: 4 },
@@ -108,9 +108,9 @@ const LIST = [
   {
     id: 'toll_shooter', family: 'carp', name: 'Toll Shooter', zh: '收費槍手', brain: 'shoot',
     asks: 'One heavy shot down a line you can see. Step off the line, then hook up to the balcony or pull him off it.',
-    hp: 0.8, speed: 4.4, keep: 11, poise: 2, radius: 0.4, height: 1.75, tint: 0xe8c66a,
+    hp: 1, speed: 4.4, keep: 11, poise: 2, radius: 0.4, height: 1.75, tint: 0xe8c66a,
     attacks: [
-      { id: 'toll', name: 'Toll shot', strike: 'shot', from: [4, 26], wind: 0.95, recover: 0.5, cd: 2.6, mul: 1.1, reach: 0.12, speed: 34, far: 34, shots: 1, knock: 3 },
+      { id: 'toll', name: 'Toll shot', strike: 'shot', from: [4, 26], wind: 0.95, recover: 0.5, cd: 2.6, mul: 1.2, reach: 0.12, speed: 34, far: 34, shots: 1, knock: 3 },
       { id: 'whip', name: 'Pistol whip', strike: 'arc', from: [0, 2], wind: 0.6, recover: 0.8, cd: 2, mul: 0.7, reach: 1.8, arc: 90, knock: 6 },
     ],
   },
@@ -185,7 +185,7 @@ const LIST = [
     rare: { name: 'Pink-Visor Duelist', zh: '粉鏡決鬥者', chance: 0.05, hp: 2.4, dmg: 1.25 },
     attacks: [
       { id: 'drop', name: 'Drop', strike: 'leap', from: [0, 7], wind: 1.15, recover: 0.9, cd: 99, mul: 1.4, reach: 1.7, knock: 5, chained: true },
-      { id: 'slash', name: 'Vibro slash', strike: 'arc', from: [0, 2.6], wind: 0.6, recover: 0.8, cd: 1.6, mul: 1, reach: 2.2, arc: 110, lunge: 0.8, knock: 4 },
+      { id: 'slash', name: 'Vibro slash', strike: 'arc', from: [0, 2.6], wind: 0.6, recover: 0.8, cd: 1.6, mul: 1.15, reach: 2.2, arc: 110, lunge: 0.8, knock: 4 },
       { id: 'lunge', name: 'Lunge', strike: 'arc', from: [2.5, 4.8], wind: 0.7, recover: 1, cd: 4, mul: 1.2, reach: 2, arc: 50, lunge: 2.8, knock: 5 },
     ],
   },
@@ -194,7 +194,7 @@ const LIST = [
     asks: 'A burst that sweeps across you. Keep running one way, dodge through it or put a wall between you.',
     hp: 0.9, speed: 4.8, keep: 8, poise: 2.5, radius: 0.4, height: 1.8, tint: 0x62d8e8,
     attacks: [
-      { id: 'burst', name: 'SMG burst', strike: 'shot', from: [4, 20], wind: 0.75, recover: 0.7, cd: 2.2, mul: 0.9, reach: 0.1, speed: 30, far: 26, shots: 5, every: 0.09, sweep: 14, knock: 1 },
+      { id: 'burst', name: 'SMG burst', strike: 'shot', from: [4, 20], wind: 0.75, recover: 0.7, cd: 2.2, mul: 1.15, reach: 0.1, speed: 30, far: 26, shots: 5, every: 0.09, sweep: 14, knock: 1 },
       { id: 'butt', name: 'Gun butt', strike: 'arc', from: [0, 2], wind: 0.55, recover: 0.8, cd: 2, mul: 0.7, reach: 1.8, arc: 90, knock: 6 },
     ],
   },
@@ -210,7 +210,7 @@ const LIST = [
   {
     id: 'neon_hawk', family: 'visors', name: 'Neon Hawk', zh: '霓虹鷹', brain: 'brawl', elite: true, heavy: true,
     asks: 'Three cuts across the floor, each along a lit line: step off each in turn. A drop strike cracks the visor.',
-    hp: 6, speed: 5.4, keep: 4.5, poise: 8, radius: 0.45, height: 1.95, tint: 0x2af0ff,
+    hp: 6.4, speed: 5.4, keep: 4.5, poise: 8, radius: 0.45, height: 1.95, tint: 0x2af0ff,
     guard: { arc: 100, through: 0.35 }, cracks: { stun: 2.6, takes: 1.35 },
     attacks: [
       { id: 'dash', name: 'Hawk cut', strike: 'dash', from: [3, 9], wind: 0.85, recover: 0.15, cd: 4, mul: 1.4, reach: 0.9, speed: 24, far: 9, knock: 5, then: 'dash2' },
