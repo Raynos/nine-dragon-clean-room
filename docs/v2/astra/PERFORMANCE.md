@@ -264,3 +264,20 @@ node v2/tools/bench-detail.mjs http://127.0.0.1:47840/ /tmp/check-wide --landsca
 node v2/tools/bench.mjs http://127.0.0.1:47840/ --stack --gl --passes --legs 4 --out /tmp/approach.json
 node v2/tools/bench-cloth.mjs http://127.0.0.1:47840/ /tmp/cloth-return.json --phone
 ```
+
+## The route below the platform
+
+The repeated stall on the approach turned out to be the guide to Gauge Yard. On an unlocked save the objective is on a floor 60 m below the Square. When the player turned away from a marker, the guide sometimes searched the same levels four times in a second. The search remains exact. After the first route to a particular destination, the guide remembers the cost and direction of its last steps and can rejoin it from a new path. It discards that information when you change destinations. Enemy and pilot searches retain their original limits.
+
+We ran the same four-leg command twice on port-local production builds with the revised phone renderer. Only the navigation logic changed. The timed candidate preceded the final scratch-array reuse and bounded-search compatibility adjustment in `b0af1535`. Both covered 294.4 metres in 1,504 frames and left 239 over the phone geometry limits.
+
+| 402×874 at DPR 2, Chrome WebGL2 | Earlier | Reused route |
+|---|---:|---:|
+| Game route searches | 36 | 39 |
+| Total search time | 855.9 ms | 336.5 ms |
+| Searches over 24 ms | 32 | 1 |
+| p99 interval | 60.1 ms | 42.8 ms |
+| Intervals over 50 ms | 31 | 2 |
+| Time for the pilot’s four routes | 3.6 ms | 4.4 ms |
+
+A separate replay used the same 36 starts and targets. The route costs agreed with fresh searches to within 0.000000000001. Equal-cost paths sometimes produced different turns. The four limited pilot paths matched byte for byte. The cache allocates about 1.93 MiB of typed arrays on the first guide search, plus a list of explored floors. A new target still has a cold search cost. The [navigation checks](NAVIGATION.md) cover map pins, drops, gates and route changes.
