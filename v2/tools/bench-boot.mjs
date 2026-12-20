@@ -57,9 +57,14 @@ for (const [type,count] of [['page',1],['page',2],['index',2],['bug',1],['index'
       assert.deepEqual(errors,[]);
       const samples=await page.evaluate(()=>window.coverSamples);
       assert.ok(samples.every(([n],i)=>n<100 && (!i||n>=samples[i-1][0])));
-      for (const task of ['West Market','Nearby blocks','Street view','Crowd models']){
+      // West Market is streamed on approach. An opening at Covered Road
+      // should never need to wait for the fish stalls.
+      assert.ok(!samples.some(([,detail])=>detail.includes('West Market')));
+      for (const task of ['nearby shops','Nearby blocks','Street view']){
         assert.ok(samples.some(([,detail])=>detail.includes(task)),task);
       }
+      // On a fast device the crowd may be ready before the final camera turn.
+      assert.ok(await page.evaluate(()=>window.__city.town.there && window.__city.town.view.rehearsal.done>0));
       assert.ok(await page.locator('#title .timer').isHidden());
       // A missed file once the player has control must never take them back to the title.
       assert.equal(await page.evaluate(()=>document.dispatchEvent(

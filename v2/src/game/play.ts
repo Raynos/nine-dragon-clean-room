@@ -71,20 +71,12 @@ import { printFov, type KitePhoto } from '../chapter/kite';
 import { WindLine } from '../cityscape/kite';
 import { HawkSight } from '../cityscape/hawk-sight';
 import { GaugeYard } from '../cityscape/gauge-yard';
-import { Evacuation } from '../cityscape/evacuation';
 import { SurgeryLights } from '../cityscape/surgery-lights';
 import { Theatre } from '../cityscape/theatre';
 import { Tenants } from '../cityscape/tenants';
-import { LAYER_SMALL } from '../look/kit';
-import { Vein } from '../cityscape/vein';
-import { FloodArchive } from '../cityscape/archive';
-import { Ward } from '../cityscape/ward';
-import { Steps } from '../cityscape/steps';
-import { Market } from '../cityscape/market';
+import { scenery, weather, type Report } from './scenery';
 import { StartLines } from '../cityscape/start-lines';
 import { DispatchView } from '../cityscape/dispatch';
-import { YardFight } from '../cityscape/yard-fight';
-import { Court } from '../cityscape/court';
 import { Keepsakes } from '../cityscape/keepsakes';
 import { WindPrint } from '../ui/wind-print';
 import { Bulletins } from '../cityscape/bulletins';
@@ -171,27 +163,6 @@ export interface Stage { view: View; /** the street's people, who draw the quest
 /** letters to a line of the street's talk, two lines at once (ui/skin.css, .bark) */
 const STREET_ACROSS = 42;
 
-type Report = (part: number, task: string) => Promise<void>;
-
-// The largest fixed meshes used to block the loading screen in one
-// synchronous constructor. Build them before attaching the interactive views.
-async function scenery({ scene, phone, lights }: Stage, report: Report) {
-  await report(.08, 'Dragon Gate Square and the Goods Yard');
-  const court = new Court(scene, phone), yard = new YardFight(scene, phone);
-  await report(.2, 'West Market · stalls and fish tanks');
-  const market = new Market(scene, phone);
-  await report(.31, 'Eighteen Steps · stairways and shops');
-  const steps = new Steps(scene, phone);
-  await report(.43, 'Dragon Vein · tunnels and steam pipes');
-  const vein = new Vein(scene, phone, lights?.look.ctx.noise);
-  await report(.56, 'Flooded archive and evacuation route');
-  const archive = new FloodArchive(scene, phone), evacuation = new Evacuation(scene, phone);
-  await report(.66, 'Taiping Ward · clinics and kitchens');
-  const ward = new Ward(scene, phone);
-  await report(.78, 'Preparing the Courier and the story');
-  return { court, yard, market, steps, vein, archive, evacuation, ward };
-}
-
 export class Play {
   readonly game: Game;
   readonly hints: Hints;
@@ -213,25 +184,25 @@ export class Play {
   private readonly loot: LootView;
   private readonly moments: MomentView;
   private readonly power: StreetPower | null;
-  private readonly court: Court | null;
+  private get court() { return this.city?.court.view ?? null; }
   private readonly scales: Scales | null;
   private readonly hawkSight: HawkSight | null;
-  private readonly gauges: GaugeYard | null;
-  private readonly evacuation: Evacuation | null;
-  private readonly clinic: SurgeryLights | null;
-  private readonly theatre: Theatre | null;
+  private gauges: GaugeYard | null = null;
+  private get evacuation() { return this.city?.evacuation.view ?? null; }
+  private clinic: SurgeryLights | null = null;
+  private theatre: Theatre | null = null;
   private readonly tenants: Tenants | null;
-  private readonly vein: Vein | null;
-  private readonly archive: FloodArchive | null;
-  private readonly ward: Ward | null;
-  private readonly steps: Steps | null;
+  private get vein() { return this.city?.vein.view ?? null; }
+  private get archive() { return this.city?.archive.view ?? null; }
+  private get ward() { return this.city?.ward.view ?? null; }
+  private get steps() { return this.city?.steps.view ?? null; }
   private readonly finder:WindPrint|null;
   private exposure: KitePhoto | null = null;
   private readonly kites: WindLine | null;
-  private readonly market: Market | null;
+  private get market() { return this.city?.market.view ?? null; }
   private readonly startLines: StartLines | null;
   private readonly dispatch: DispatchView | null;
-  private readonly yard: YardFight | null;
+  private get yard() { return this.city?.yard.view ?? null; }
   private readonly keepsakes: Keepsakes | null;
   private readonly bulletins: Bulletins | null;
   private readonly stores: Stores | null;
@@ -249,7 +220,7 @@ export class Play {
     return new Play(s, game, game.chapter && await scenery(s, report));
   }
 
-  private constructor(private readonly s: Stage, game: Game, city: Awaited<ReturnType<typeof scenery>> | null) {
+  private constructor(private readonly s: Stage, game: Game, private readonly city: Awaited<ReturnType<typeof scenery>> | null) {
     const { cam, hero, scene, camera, input } = s;
     this.ahead = 'plan' in s.begin.cols ? new Ahead(s.begin.cols) : null;
     this.game = game;
@@ -287,32 +258,12 @@ export class Play {
     let rang = -1;
     this.loot = new LootView(scene, () => { if (this.game.time - rang > 0.12) { rang = this.game.time; s.sound.audio.play('cash', { volume: 0.35, pitch: 1.2 }); } });
     this.power = this.game.chapter && new StreetPower(scene, this.game.chapter, s.sound.audio, s.lights?.look.lamps);
-    this.court = city?.court ?? null;
-    this.yard = city?.yard ?? null;
     this.scales = this.game.chapter && new Scales(scene, this.game.chapter.market);
-    this.market = city?.market ?? null;
-    this.steps = city?.steps ?? null;
     this.hawkSight = this.game.chapter && new HawkSight(scene, this.game.chapter, body.bones[body.rig.id.chest], s.lights?.look.lamps);
     this.fightView.hawkHasSight = !!this.hawkSight;
-    this.gauges = this.game.chapter && new GaugeYard(scene, this.game.chapter, s.lights?.look.lamps,
-      (cue,pos,pitch) => s.sound.audio.play(cue,{pos,pitch,volume:1.16}));
-    this.evacuation = city?.evacuation ?? null;
-    this.clinic = this.game.chapter && new SurgeryLights(scene, this.game.chapter.surgery, s.lights?.look.lamps);
-    this.theatre = this.game.chapter && new Theatre(scene, this.game.chapter, s.lights?.look.lamps);
+    if (!phone) this.stageRooms();
     this.tenants = this.game.chapter && new Tenants(scene, this.game.chapter);
-    this.vein = city?.vein ?? null;
-    this.archive = city?.archive ?? null;
-    this.ward = city?.ward ?? null;
-    // Don't let rising steam, spray or smoke overwrite opaque normals
-    // and motion vectors in the same picture. Match the city's rain.
-    const post = s.lights?.look.post;
-    if (post) for (const view of [this.clinic, this.hawkSight, this.vein, this.archive, this.market, this.steps]) {
-      view?.group.traverse(o => {
-        if (!(o instanceof THREE.Mesh) || !o.material.transparent) return;
-        post.transparent(o.material);
-        o.layers.set(LAYER_SMALL);
-      });
-    }
+    if (this.hawkSight) weather(s, this.hawkSight.group);
     this.kites = this.game.chapter && new WindLine(scene, this.game.chapter.kite);
     this.startLines = this.game.chapter && new StartLines(scene, this.game.chapter.challenges);
     this.dispatch = this.game.chapter && new DispatchView(scene, this.game.chapter.station);
@@ -579,6 +530,26 @@ export class Play {
   private lone = false;
   private readonly crown: (id: PersonId) => Crown | null;
   /** the train's own noise: under the feet, or going by */
+  // These rooms register lamps in the light field. Once visited they keep
+  // their switches and light IDs for the remainder of the session.
+  private stageRooms(eye?: Vec): void {
+    const chapter = this.game.chapter;
+    if (!chapter) return;
+    const { scene, lights, sound } = this.s;
+    const field = lights?.look.lamps;
+    if (!this.gauges && (!eye || Math.hypot(eye.x - 43, eye.y - 198, eye.z - 50) < 85)) {
+      this.gauges = new GaugeYard(scene, chapter, field,
+        (cue, pos, pitch) => sound.audio.play(cue, { pos, pitch, volume: 1.16 }));
+    }
+    if (!this.clinic && (!eye || Math.hypot(eye.x - 42, eye.y - 220, eye.z + 66) < 56)) {
+      this.clinic = new SurgeryLights(scene, chapter.surgery, field);
+      weather(this.s, this.clinic.group);
+    }
+    if (!this.theatre && (!eye || Math.hypot(eye.x - 42, eye.y - 220, eye.z + 57) < 51)) {
+      this.theatre = new Theatre(scene, chapter, field);
+    }
+  }
+
   private rumble(): void {
     const h = this.s.hero.pos;
     for (const r of this.s.rides.rides) {
@@ -605,12 +576,15 @@ export class Play {
     if (this.game.chapter) this.feeder?.update(this.game.time, this.game.chapter.switchPuzzle.state,
       this.game.rides.get(SWITCH.liftId), this.k, cam.eye);
     this.power?.draw(cam.eye, this.game.time);
+    const phase = this.game.chapter?.escape.state.phase;
+    this.city?.update(cam.eye, this.game.time, !!phase && phase !== 'idle' && phase !== 'finale');
     this.court?.update(cam.eye, this.game.time);
     if (this.game.chapter) this.market?.update(cam.eye, this.game.time, this.game.chapter.market.open, this.game.chapter.market.blinds, this.game.chapter.fishPump.state);
     this.scales?.draw(cam.eye, this.game.time);
     this.kites?.draw(cam.eye, this.game.time);
     this.tenants?.draw(cam.eye, this.scenes.player.main);
     this.hawkSight?.draw(cam.eye, this.scenes.player.main);
+    if (this.s.phone) this.stageRooms(cam.eye);
     this.gauges?.draw(cam.eye, this.scenes.player.main);
     this.clinic?.draw(cam.eye, this.game.fight.time);
     this.theatre?.draw(cam.eye, this.scenes.player.main);

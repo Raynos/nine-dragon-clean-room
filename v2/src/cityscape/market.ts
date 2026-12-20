@@ -245,6 +245,25 @@ function catchOfTheDay(g: Geo, phone: boolean) {
   }
 }
 
+/** The long gate is visible from Covered Road before any of the counters.
+ * On phones keep just this one span available from the first frame. */
+export class MarketGate {
+  readonly mesh: THREE.Mesh;
+  private local = new THREE.Vector3();
+  constructor(scene: THREE.Scene) {
+    const g = new Geo();
+    gate(g, true);
+    this.mesh = streetSet(g.build(), workshopMetal());
+    this.mesh.name = 'West Market • entrance';
+    this.mesh.position.y = SQUARE_Y;
+    scene.add(this.mesh);
+  }
+  update(eye: Vec): void {
+    this.local.set(eye.x, eye.y - SQUARE_Y, eye.z);
+    this.mesh.visible = this.mesh.geometry.boundingBox!.distanceToPoint(this.local) < 43;
+  }
+}
+
 export class Market {
   readonly group = new THREE.Group();
   private readonly lamp = lights();
@@ -253,11 +272,12 @@ export class Market {
   private readonly jets: THREE.Mesh;
   private readonly sections: THREE.Mesh[] = [];
   private readonly local = new THREE.Vector3();
-  constructor(scene: THREE.Scene, private phone: boolean) {
+  constructor(scene: THREE.Scene, private phone: boolean, separateGate = false) {
     this.group.name = 'West Market';
     this.group.position.y = SQUARE_Y;
     const lit = new Geo(), cloth = new Geo(), paint = workshopMetal();
     for (const build of [gate, ring, textiles, barrows, catchOfTheDay, (g: Geo) => foodDeck(g, lit, phone), (g: Geo) => aquarium(g, lit, phone)]) {
+      if (separateGate && build === gate) continue;
       const geo = new Geo();
       build(geo, phone);
       if (build === textiles) silkPanels(cloth, geo, phone);
