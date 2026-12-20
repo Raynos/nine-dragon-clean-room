@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T21:53:14.852571+00:00",
+  "updated": "2026-12-20T21:57:07.545117+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -7357,10 +7357,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-east-crossing-ward",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-loom-crossing-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-east-crossing-ward"
+      ]
     },
     {
       "id": "street-architecture.road-barrier",
@@ -7485,10 +7488,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/balcony-access",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kingfisher-balcony-soffit-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/balcony-access"
+      ]
     },
     {
       "id": "street-architecture.utility-ladder",
@@ -27048,6 +27054,28 @@
   ],
   "packs": [
     {
+      "name": "Cloud Loom · overhead pedestrian bridge V2",
+      "desc": "Existing East Crossing Ward bridge revised within exact 5.2m original span and both deck sockets: actual open bow railings, fired ceramic floor compass, four opal lanterns, reverse underside truss and nameplate. Two native 40,280 / 18,072 triangle GLBs, 12 draws each; 119/119 deck contacts, 90/90 clear passage rays across 1.20m, 36 lower-crossbeam hits, zero validator errors/warnings. Standalone static art, not structural certification or game integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-loom-crossing-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-cloud-loom-crossing-v2-1.webp",
+      "morePreviews": []
+    },
+    {
+      "name": "Kingfisher Court · balcony soffit V2",
+      "desc": "Existing balcony underside reauthored within actual upper-deck context: four true 32mm coffer pockets, continuous 24mm negative drip groove, two open curved castings, 19 individual ceramic fascia tiles and five original bird/reed prints. Two actual 9,752 / 5,008 triangle GLBs, 28/28 old deck elevations and 8/8 anchors retained, 14 open rays, 10 rim and 20 seat controls. Deterministic, zero validator diagnostics. Standalone visual art, not structural certification.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kingfisher-balcony-soffit-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-kingfisher-balcony-soffit-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-kingfisher-balcony-soffit-v2-2.webp"
+      ]
+    },
+    {
       "name": "Ward Lantern 05 · maintenance work light V2",
       "desc": "Existing Dragon Vein paired wall fixture reauthored with original pivot and both sockets, real curved open cages, fluted transmission glass and separate emissive diffusers; native aim poses 14°/-12°. Two GLBs 58,420 / 22,952 triangles, 1.20m lamp spacing; original far fallback retained. Native cage-hit/gap/lens controls pass, zero validator errors/warnings and exact rebuild. Decorative light model, not live wiring.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ward-lantern05-worklight-v2",
@@ -27055,7 +27083,10 @@
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-ward-lantern05-worklight-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-ward-lantern05-worklight-v2-2.webp",
+        "previews/ultra-ward-lantern05-worklight-v2-3.webp"
+      ]
     },
     {
       "name": "Swallow Reach · animated privacy curtain V2",
@@ -27068,7 +27099,10 @@
       "morePreviews": [
         "previews/ultra-swallow-reach-curtain-v2-2.webp",
         "previews/ultra-swallow-reach-curtain-v2-3.webp",
-        "previews/ultra-swallow-reach-curtain-v2-4.webp"
+        "previews/ultra-swallow-reach-curtain-v2-4.webp",
+        "previews/ultra-swallow-reach-curtain-v2-5.webp",
+        "previews/ultra-swallow-reach-curtain-v2-6.webp",
+        "previews/ultra-swallow-reach-curtain-v2-7.webp"
       ]
     },
     {
@@ -27079,7 +27113,9 @@
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-west-market-rain-pavilion-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-west-market-rain-pavilion-v2-2.webp"
+      ]
     },
     {
       "name": "Folded Fan · family lounge loveseat V2",
@@ -27089,7 +27125,11 @@
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-folded-fan-family-sofa-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-folded-fan-family-sofa-v2-2.webp",
+        "previews/ultra-folded-fan-family-sofa-v2-3.webp",
+        "previews/ultra-folded-fan-family-sofa-v2-4.webp"
+      ]
     },
     {
       "name": "Vertical Courts · Jade Lantern, Reed Louvre, Swallow Cage V2",
@@ -27114,7 +27154,10 @@
       "preview": "previews/ultra-four-winds-pavilion-v2-1.webp",
       "morePreviews": [
         "previews/ultra-four-winds-pavilion-v2-2.webp",
-        "previews/ultra-four-winds-pavilion-v2-3.webp"
+        "previews/ultra-four-winds-pavilion-v2-3.webp",
+        "previews/ultra-four-winds-pavilion-v2-4.webp",
+        "previews/ultra-four-winds-pavilion-v2-5.webp",
+        "previews/ultra-four-winds-pavilion-v2-6.webp"
       ]
     },
     {
@@ -31145,6 +31188,17 @@
         {
           "path": "previews/nine-street-assembly-day.webp",
           "label": "Daylight · matched camera"
+        }
+      ]
+    },
+    {
+      "name": "Four-storey vertical court · reuse proof",
+      "desc": "32 true near/mid facade placements with nine wall AC units, two transit benches and two planter sets: 45 real exported placements across nine immutable source members. Separate native stage with real depth, repeating grid and props; no gameplay or new model count. Still needs more scene dressing, less repetition and real game lighting.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/verification-scenes/court-staged-reuse-v2-source.zip",
+      "previews": [
+        {
+          "path": "previews/nine-four-storey-court-reuse.webp",
+          "label": "Native four-storey assembly · reused assets"
         }
       ]
     }
