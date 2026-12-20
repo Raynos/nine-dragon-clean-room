@@ -3,8 +3,10 @@ import { MAIN } from '../../src/chapter/campaign';
 import { buyChapterItem, chapterCompletionXp, chapterStock, grantReward } from '../../src/chapter/economy';
 import { asks, canDiscard, claim, lookOf, newGear, readGear, ROOM, salvage, slotOf, stow, UNIQUE_REWARDS, wear, wornOf, type Gear, type RewardId } from '../../src/game/items';
 import { MIN_XP, newProgress, Progress } from '../../src/game/progress';
+import { read, write } from '../../src/game/save';
 import { buy, WARES } from '../../src/game/shop';
 import type { Quest } from '../../src/quests/types';
+import { walk } from './walk';
 
 const reload = (gear: Gear): Gear => readGear(JSON.parse(JSON.stringify(gear)));
 
@@ -43,6 +45,34 @@ describe('chapter counters', () => {
     expect(progress.coins).toBe(coins);
     expect(chapterStock(gear, 1, [], 'seven')).toContainEqual(listing);
   });
+
+  it('trades through the Square prompt and carries a waiting prize into a new game instance', async () => {
+    const { game, hand, put, tick } = await walk('chapter economy');
+    game.earn(MAIN[0].coins);
+    put('dragon-gate-square:seven');
+    expect(game.prompt?.text).toContain('Trade');
+    hand.tap('interact');
+    tick();
+    const { gear } = game.save;
+    const coat = game.shop?.stock?.find((i) => slotOf(i) === 'coat');
+    expect(coat).toBeDefined();
+    expect(game.take(coat!.id)).toBe(true);
+    expect(game.wear(gear.bag[0].id)).toBe(true);
+    expect(game.fight.fighter.worn.health).toBeGreaterThan(0);
+    game.leave();
+
+    for (let n = 0; n < ROOM; n++) stow(gear, { id: gear.next++, base: 'rail-jian', grade: 1, level: 1 });
+    game.prize('red-thread');
+    const saved = read(write(game.kept()));
+    if (!saved || saved === 'newer') throw new Error('Could not read the chapter save');
+    const { game: back } = await walk('chapter economy', saved.save);
+    back.visit('seven');
+    expect(back.shop?.stock?.some((i) => i.id === coat!.id)).toBe(false);
+    expect(back.fight.fighter.worn.health).toBe(game.fight.fighter.worn.health);
+    back.prize('red-thread');
+    expect(back.save.gear.claimBox).toEqual(gear.claimBox);
+    expect(back.save.gear.claimBox).toHaveLength(1);
+  }, 30000);
 });
 
 describe('unique rewards', () => {
