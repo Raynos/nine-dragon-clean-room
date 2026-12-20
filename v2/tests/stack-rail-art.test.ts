@@ -5,6 +5,7 @@ import * as THREE from 'three/webgpu';
 import { Ride } from '../src/core/rides';
 import { Track } from '../src/core/track';
 import { CARS, DOOR, HALF, PITCH } from '../src/course/car-plan';
+import { hoist } from '../src/cityscape/hoist';
 import { Carriage } from '../src/cityscape/train';
 import { platform, viaduct } from '../src/cityscape/viaduct';
 import { FLOORS, height } from '../src/ground/atlas';
@@ -117,6 +118,21 @@ describe('the through train as drawn', () => {
 });
 
 describe('Goods Yard laundry rack', () => {
+  it('leaves an opening at rider height between the hanging shirts on both rails', () => {
+    for (const phone of [true,false]) {
+      const {g}=hoist(rackRide(),phone)!;
+      g.updateMatrixWorld(true);
+      const ray=new THREE.Raycaster(),p=new THREE.Vector3(),d=new THREE.Vector3();
+      for(const side of [0,1])for(const offset of [-.69,0,.69])for(const y of [1.28,1.65,1.94]) {
+        p.set(side?1.97:offset,y,side?offset:-1.97);
+        d.set(side?-1:0,0,side?0:1);
+        ray.set(p,d);
+        ray.far=1.97;
+        expect(ray.intersectObject(g,true),JSON.stringify({side,offset,y})).toHaveLength(0);
+      }
+    }
+  });
+
   it('fits the full drop ladder, a standing body and the step across its opening', async () => {
     const b = new StackCity().builds.get('dragon-gate-square')!;
     const { phys } = await rig(b.parts.filter((p) => !p.soft));

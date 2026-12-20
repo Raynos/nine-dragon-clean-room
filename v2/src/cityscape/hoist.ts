@@ -84,9 +84,14 @@ function rigging(g: Geo, phone: boolean, ring: readonly [number, number, number]
     g.hex(BRASS).cyl(0.028, 0.028, 3.04, 6, -1.52, 2.82, d * 1.7, 'x');
   }
   const shirts = [0x86acae, 0xb04627, 0xe1b763, LINEN];
-  for (let j = 0; j < 4; j++) garment(g, -1.14 + j * 0.76, 2.82, -1.68, 0.59, j % 2 ? 1.43 : 1.19, shirts[j], j === 0 || j === 3);
+  // Full shirts on the outside pegs. The shorter folded cloths in the
+  // middle leave a view of the rider and the far lip from both sides.
+  for (let j = 0; j < 4; j++) {
+    const outer = j===0 || j===3;
+    garment(g, -1.14+j*.76, 2.82, -1.68, outer?.535:.635, [1.19,.448,.516,1.43][j], shirts[j], outer);
+  }
   g.at(1.54, 0, 0, Math.PI / 2);
-  for (let j = 0; j < 3; j++) garment(g, -0.99 + j, 3.13, 0, 0.85, [1.47, 1.8, 1.56][j], shirts[3 - j]);
+  for (let j = 0; j < 3; j++) garment(g, (j-1)*1.188, 3.13, 0, j===1?1.26:.664, [1.47,.715,1.56][j], shirts[3-j]);
   g.pop();
   g.hex(STEEL).cyl(0.19, 0.19, 0.27, 8, 0, 3.61, 0);
   const segments = phone ? 10 : 18, [a, b, c] = ring;

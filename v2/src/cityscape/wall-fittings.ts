@@ -284,3 +284,52 @@ export function fitting(g:Geo,w:number,r:Rng,trade:Fitting,phone:boolean) {
     default: return receiver(g,w,r,trade==='heat',phone);
   }
 }
+
+// The laundry opens on the landing between the two flights. Each drum
+// sits behind a dark seal, with a copper hinge and a coin slide above it.
+export function laundrette(g:Geo, w:number, r:Rng, phone:boolean) {
+  const count=6, pitch=w/count, segments=phone?10:16;
+  g.hex(IRON).surf(S.paintedMetal).box(w,.463,.116,0,.521,.059,NZ);
+  for(let i=0;i<count;i++) {
+    const x=(i+.5)*pitch-w*.5;
+    g.at(x,.693,0);
+    const coat=i<3?MOSS:i===3?WINE:0x274659;
+    g.hex(coat).surf(S.paintedMetal).box(pitch-.022,1.809,.099,0,.912,.051,NZ);
+    g.hex(DARK).box(pitch-.041,.381,.044,0,1.553,.108,NZ);
+    g.hex(TIN).surf(S.bareMetal).box(.341,.186,.037,.44,1.561,.143,NZ);
+    g.hex(INK).box(.187,.039,.013,.453,1.562,.167,NZ);
+    const y=.717;
+    g.hex(TIN).cyl(.534,.493,.026,segments,0,y,.106,'z');
+    g.hex(INK).surf(S.rubber).cyl(.447,.46,.022,segments,0,y,.133,'z');
+    g.hex(i===3?0x36443a:0x254047).surf(S.bareMetal).cyl(.367,.381,.012,segments,0,y,.156,'z');
+    if(i!==3) {
+      const dye=r.pick([PAPER,TILE,WINE,0xb5c3cb,YELLOW]);
+      g.hex(dye).surf(S.cloth).at(.021,y-.171,.171,0,0,r.range(-.27,.34))
+        .box(.517,.129,.007,.014,0,0,NZ).pop();
+      // Cloth settles at the bottom of the drum, behind the reflection.
+      if(!phone) for(const d of BOTH)g.hex(d===1?0x97887a:0xd8cdab).surf(S.cloth)
+        .at(.144*d,y-.144,.175,0,0,d*.738).box(.271,.086,.006,0,0,0,NZ).pop();
+      g.hex(0xc9d8cb).surf(S.bareMetal).at(-.176,y+.17,.17,0,0,.648)
+        .box(.224,.034,.007,0,0,0,NZ).pop();
+      g.hex(0xa8b5b5).at(-.146,y+.137,.171,0,0,.648).box(.14,.011,.005,0,0,0,NZ).pop();
+    }
+    g.hex(COPPER).box(.162,.307,.069,-.506,y,.134,NZ);
+    g.hex(TIN).box(.227,.067,.063,.512,y+.039,.136,NZ);
+    if(!phone)for(const d of BOTH)g.hex(IRON).cyl(.031,.031,.016,6,-.511,y+d*.091,.169,'z');
+    g.hex(TIN).cyl(.103,.089,.046,8,-.487,1.554,.135,'z');
+    g.hex(INK).box(.027,.116,.006,-.487,1.57,.183,NZ);
+    if(!phone)for(let k=-3;k<=3;k++)g.at(-.487,1.554,.138,0,0,k*.651)
+      .hex(k===0?YELLOW:TIN).box(.018,.042,.013,0,.143,0,NZ).pop();
+    g.hex(PAPER).surf(S.paper).rectZ(-.593,.096,-.341,.157,.11);
+    g.color(i===3?2:.118,i===3?.317:1.309,.125).surf(S.emissive).rectZ(-.236,1.512,-.117,1.579,.142);
+    g.pop();
+  }
+  g.hex(TIN).surf(S.bareMetal).box(w+.121,.094,.251,0,2.547,.104,NZ);
+  for (const d of BOTH) {
+    const x=d*w*.29;
+    g.hex(DARK).surf(S.rubber).box(w*.359,.433,.081,x,3.16,.065,NZ);
+    for(let i=0;i<4;i++)g.hex(STEEL).surf(S.paintedMetal).box(w*.36,.048,.105,x,3.01+i*.102,.111,END);
+    g.hex(IRON).box(w*.426,.163,.624,x,2.703,.279,NZ);
+    g.color(1.731,1.834,1.602).surf(S.emissive).box(w*.324,.061,.097,x,2.609,.477,NZ);
+  }
+}

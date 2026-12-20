@@ -1,5 +1,7 @@
 import { expect, it } from 'vitest';
-import { BANKS, ROAD_SCREEN, WORKROOMS, broadcastCabinet, noodleGallery, stairBank, stationFront, tenancy, workroom } from '../src/cityscape/workrooms';
+import { BANKS, WASH_BANKS, ROAD_SCREEN, WORKROOMS, broadcastCabinet, noodleGallery, stairBank, stationFront, tenancy, workroom } from '../src/cityscape/workrooms';
+import { laundryWalk } from '../src/cityscape/laundry-walk';
+import { rackRide } from '../src/places/stack/rack';
 import { BACKROOMS } from '../src/places/stack/backrooms';
 import { RUNS } from '../src/ground/edges';
 import { legs } from '../src/ground/atlas';
@@ -81,7 +83,7 @@ it('mounts the news cabinet behind the glass and well above the entrance', () =>
 });
 
 it('cuts the grilles to the grade and openings of both crossing stairs', () => {
-  for (const bank of BANKS) {
+  for (const bank of [...BANKS,...WASH_BANKS]) {
     const [floor,side,x,y,z,count,w,rise,,outer] = bank;
     const run = RUNS.find(e => e.floor===floor && e.side===side && !e.open && e.from[1]!==e.to[1] &&
       x>=e.from[0] && x<=e.to[0] && z>=e.from[2] && z<=e.to[2]);
@@ -99,6 +101,32 @@ it('cuts the grilles to the grade and openings of both crossing stairs', () => {
         const h=g.pos[i+1]-lo-rate*u;
         if (u<-.02 || u>length+.02 || h<0 || (h<2.4 && depth>.19) || (outer && depth>-.184))
           throw new Error(`stair grille ${floor} ${side} at ${u}, ${h}, ${depth}`);
+      }
+    }
+  }
+});
+
+it('leaves a headway under the wash-house beams and a clear line for the rack and ladder', () => {
+  const {corners}=rackRide();
+  for(const phone of [true,false]) {
+    const g=new Geo();
+    laundryWalk(g,look(phone));
+    for(let i=0;i<g.pos.length;i+=3) {
+      const x=g.pos[i],y=g.pos[i+1],z=g.pos[i+2];
+      if(x>-105 && x< -92) {
+        for(const [mid,d] of [[-51,-1],[-44,1]]) {
+          const h=257+(x+105)*7/13*d;
+          if(Math.abs(z-mid)<1.675 && y>h && y<h+2.99)throw new Error(`under a beam at ${x},${y},${z}`);
+        }
+      }
+      if (x< -88.5 || x> -74)continue;
+      if (Math.abs(x+83)<.603 && z<=-38.121 && z>=-39.46 && y<266)
+        throw new Error(`on the folding ladder at ${x},${y},${z}`);
+      for(let j=1;j<corners.length;j++) {
+        const a=corners[j-1],b=corners[j];
+        const t=Math.min(1,Math.max(0,(y-a.y)/(b.y-a.y)));
+        if(y>=a.y-.24 && y<=b.y+2.2 && Math.abs(x-a.x-(b.x-a.x)*t)<1.6 && Math.abs(z-a.z-(b.z-a.z)*t)<1.8)
+          throw new Error(`in the path of the rack at ${x},${y},${z}`);
       }
     }
   }

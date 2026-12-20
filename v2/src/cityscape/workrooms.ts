@@ -5,7 +5,7 @@ import { Geo, S, NX, NY, NZ, PX, V3, xform } from '../look/geo';
 import type { Look } from '../look';
 import type { KitChunk } from '../look/kit';
 import { rng, type Rng } from '../look/rng';
-import { fitting, manifold, pantry, paperGoods, type Fitting } from './wall-fittings';
+import { fitting, laundrette, manifold, pantry, paperGoods, type Fitting } from './wall-fittings';
 
 const STEEL = 0x5c6464, IRON = 0x383933, DARK = 0x181e20, WOOD = 0x734627, PAPER = 0xe8cca3;
 const CREAM = 0xd2c195, OXIDE = 0x903d28, JADE = 0x276654, BRASS = 0xb48639;
@@ -13,7 +13,7 @@ const TOP = NY | NZ, END = NX | PX | NZ, BOTH = [-1, 1];
 const ink = [0x824235, 0x1d635b, 0x375368, 0x653723, 0x2c3b34];
 const glazes = [0x365864, 0x537570, 0x362927, 0x27383a, 0x535859];
 
-function glass(g: Geo, r: Rng, width: number, h: number, phone: boolean, warm: boolean) {
+export function glass(g: Geo, r: Rng, width: number, h: number, phone: boolean, warm: boolean) {
   const count = Math.max(2, Math.round(width / .727)), w = width / count;
   g.hex(DARK).surf(S.rubber).box(width+.087, h+.13, .06, 0, h/2, .032, NZ);
   const paint = warm ? WOOD : STEEL, light = r.chance(warm?.72:.62);
@@ -198,7 +198,7 @@ function television(g:Geo,r:Rng,w:number,phone:boolean) {
   }
 }
 
-type Trade = Fitting | 'tea' | 'station' | 'lockers' | 'freight' | 'rest' | 'freight-door' | 'radio' | 'pantry' | 'family' | 'paper';
+type Trade = Fitting | 'wash' | 'tea' | 'station' | 'lockers' | 'freight' | 'rest' | 'freight-door' | 'radio' | 'pantry' | 'family' | 'paper';
 type Lease = readonly [x:number,y:number,z:number,trade:Trade,board?:string];
 // A centre lies on the surveyed wall and is independent of its paint.
 // Keep the mechanic's upstairs shutter, the open room behind the station
@@ -208,6 +208,9 @@ export const WORKROOMS: readonly Lease[] = [
   [-46,5,-48,'tea','tea'], [-6,5,-48,'tea','cafe'], [-50,5,-45,'tea'],
   [-40,-8,-17,'lockers'], [-14,-8,-22.5,'freight'], [-27,-8,-30,'freight-door','goods-yard'],
   [-92,0,-43.5,'freight'], [-74,0,-47.5,'lockers'],
+  [-89,0,-38,'lockers'], [-77,0,-38,'freight-door'],
+  [-109,7,-47.5,'wash','laundry'], [-107,7,-53,'lockers'], [-107,7,-42,'tea'],
+  [-105,7,-47.5,'rest'], [-92,14,-40,'station','laundry'],
   [18,0,5,'station','train-street'], [18,0,16.5,'station'], [28,5,34,'station','tickets'],
   [22,5,31.5,'station','tickets'], [20,5,26,'lockers'], [38,11,25.5,'station'],
   [36,11,29,'station','trains'], [34,11,24,'lockers'],
@@ -322,6 +325,15 @@ export interface Wall {
 export function workroom(g:Geo,look:Look,chunk:KitChunk,wall:Wall,lease:Lease,seed:number) {
   const {x,y,z,width:w,yaw,h}=wall, phone=look.tier.name==='phone',r=rng(seed);
   const [,,,trade,board]=lease;
+  if (trade==='wash') {
+    laundrette(g,w-.392,r,phone);
+    if(board) {
+      const width=Math.min(1.814,.836*look.atlas.rect(board).aspect);
+      g.hex(IRON).surf(S.bareMetal).box(width+.101,.908,.073,0,3.24,.032,NZ);
+      sign(look,chunk,board,x+.094*Math.sin(yaw),y+3.24,z+.094*Math.cos(yaw),yaw,width,.836);
+    }
+    return;
+  }
   if (trade==='paper') {
     const n=Math.round(w/4.89),dx=w/n;
     for (let i=0;i<n;i++) {
@@ -417,6 +429,12 @@ export function workroom(g:Geo,look:Look,chunk:KitChunk,wall:Wall,lease:Lease,se
 // End points are on the centreline of the floor edge in local heights.
 type Bank = readonly [floor:string, side:string, x:number, y:number, z:number,
   count:number, width:number, rise:number, h:number, outer?:boolean];
+export const WASH_BANKS: readonly Bank[] = [
+  ['s21','north',-105,7,-53,7,13/7,-7,3.92],
+  ['s21','south',-92,0,-49,7,13/7,7,3.92],
+  ['s23','north',-105,7,-46,7,13/7,7,3.92],
+  ['s23','south',-92,14,-42,7,13/7,-7,3.92],
+];
 export const BANKS: readonly Bank[] = [
   ['T1','east',18,0,19,4,2,40/11,6],
   ['t20','north',22,5,26,6,2,6,3.92],
@@ -433,7 +451,7 @@ export function stairBank(g:Geo, bank:Bank, phone:boolean) {
   const [floor,side,x,y,z,count,w,rise,h,outer]=bank;
   const s=count*w, n=rise/s, backing=floor==='t20'&&side==='south';
   const r=rng(Math.round((x*13+z*7+y)*93));
-  const colour=floor==='T1'?JADE:floor==='r6'?0x325664:OXIDE;
+  const colour=floor==='T1'||floor==='s21'?JADE:floor==='r6'||floor==='s23'?0x325664:OXIDE;
   // Metal panels are a little over 20 cm thick and sit outside the line.
   const yaw=side==='east'?-Math.PI/2:(side==='north')!==!!outer?0:Math.PI;
   g.at(x,y+250,z,yaw);
