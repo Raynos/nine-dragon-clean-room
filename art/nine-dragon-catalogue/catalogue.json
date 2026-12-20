@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T17:53:59.212414+00:00",
+  "updated": "2026-12-20T17:56:38.560172+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -26433,9 +26433,228 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-brass-rain-courtyard",
       "preview": null,
       "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-first-rain-stairworks.jade-rill-quarter-step",
+      "name": "jade rill quarter step",
+      "pack": "First Rain Stairworks: stone and ironwork",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Tea Terraces",
+        "Eighteen Steps",
+        "Cloud Terrace",
+        "Pear Garden",
+        "Dragon Gate Square"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-first-rain-stairworks",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-first-rain-stairworks.five-wave-parapet",
+      "name": "five wave parapet",
+      "pack": "First Rain Stairworks: stone and ironwork",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Tea Terraces",
+        "Eighteen Steps",
+        "Cloud Terrace",
+        "Pear Garden",
+        "Dragon Gate Square"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-first-rain-stairworks",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-first-rain-stairworks.tea-bud-iron-balustrade",
+      "name": "tea bud iron balustrade",
+      "pack": "First Rain Stairworks: stone and ironwork",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Tea Terraces",
+        "Eighteen Steps",
+        "Cloud Terrace",
+        "Pear Garden",
+        "Dragon Gate Square"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-first-rain-stairworks",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-first-rain-stairworks.eight-leaf-newel",
+      "name": "eight leaf newel",
+      "pack": "First Rain Stairworks: stone and ironwork",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Tea Terraces",
+        "Eighteen Steps",
+        "Cloud Terrace",
+        "Pear Garden",
+        "Dragon Gate Square"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-first-rain-stairworks",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-first-rain-stairworks.camellia-eave-cantilever",
+      "name": "camellia eave cantilever",
+      "pack": "First Rain Stairworks: stone and ironwork",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Tea Terraces",
+        "Eighteen Steps",
+        "Cloud Terrace",
+        "Pear Garden",
+        "Dragon Gate Square"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-first-rain-stairworks",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-jade-abacus-pawn.moon-coin-display-case",
+      "name": "moon coin display case",
+      "pack": "Jade Abacus: pawnshop display and fittings",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Glass Market",
+        "West Market",
+        "Black Lotus",
+        "Taiping Ward",
+        "Pear Garden"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-abacus-pawn",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-jade-abacus-pawn.kingfisher-ring-tray",
+      "name": "kingfisher ring tray",
+      "pack": "Jade Abacus: pawnshop display and fittings",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Glass Market",
+        "West Market",
+        "Black Lotus",
+        "Taiping Ward",
+        "Pear Garden"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-abacus-pawn",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-jade-abacus-pawn.reed-beam-desk-balance",
+      "name": "reed beam desk balance",
+      "pack": "Jade Abacus: pawnshop display and fittings",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Glass Market",
+        "West Market",
+        "Black Lotus",
+        "Taiping Ward",
+        "Pear Garden"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-abacus-pawn",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-jade-abacus-pawn.peony-lacquer-caskets",
+      "name": "peony lacquer caskets",
+      "pack": "Jade Abacus: pawnshop display and fittings",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Glass Market",
+        "West Market",
+        "Black Lotus",
+        "Taiping Ward",
+        "Pear Garden"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-abacus-pawn",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-jade-abacus-pawn.fanlight-wall-cabinet",
+      "name": "fanlight wall cabinet",
+      "pack": "Jade Abacus: pawnshop display and fittings",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Glass Market",
+        "West Market",
+        "Black Lotus",
+        "Taiping Ward",
+        "Pear Garden"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-abacus-pawn",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
     }
   ],
   "packs": [
+    {
+      "name": "Jade Abacus: pawnshop display and fittings",
+      "desc": "Five original near/mid models: transparent glazed brass case, five independently formed jewel pieces in velvet tray, decorative desk balance, gilt lacquer caskets and bowed-glass fanlight cabinet. 47,200→19,276 triangles; ten deterministic native reimports, Khronos 0 errors/warnings/infos, aperture controls. Transmission tested in native reimport, actual engine compatibility pending.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-abacus-pawn",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-jade-abacus-pawn-1.webp",
+      "morePreviews": []
+    },
+    {
+      "name": "First Rain Stairworks: stone and ironwork",
+      "desc": "Five original modular stair/edge assets ×2 LOD, including geometry-cut rill, five-wave parapet, connected ironwork, octagonal carved newel and camellia ceramic bracket. 58,808→20,364 triangles; 10 deterministic native reimports and Khronos passes; 29mm drain recess and real apertures verified. Static modules.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-first-rain-stairworks",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-first-rain-stairworks-1.webp",
+      "morePreviews": [
+        "previews/ultra-first-rain-stairworks-2.webp",
+        "previews/ultra-first-rain-stairworks-3.webp"
+      ]
+    },
     {
       "name": "Courtyard of Brass Rain: temple smallwares",
       "desc": "Five original near/mid decorative assets: carved ladle saddle, lacquer offering cabinet with real coin slot, chased bronze censer, curled printed prayer slip stand, hollow sculpted bronze bell. Ten deterministic native and Khronos validations, 25,502→12,240 triangles. Two authored spatial PBR atlases, corrected UV/roughness. Static.",
