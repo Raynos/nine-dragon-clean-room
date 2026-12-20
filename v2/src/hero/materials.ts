@@ -175,6 +175,13 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
     // The second UV set on the collar, placket and bag strap measures a run
     // of actual stitches. Fade the thread before it becomes subpixel noise.
     const seam: any = attribute('uv1', 'vec2');
+    if (o.courier) {
+      // A matching, stitched end of the scarf is tucked under the collar.
+      // It shares the same map as the end that flies behind the wearer.
+      const wrap: any = texture(brocade(), vec2(seam.x.sub(6).mul(0.127).add(0.864), seam.y));
+      const cord = base.mul(wrap.g.mul(-0.64).add(1)).mul(wrap.a.mul(0.79).add(0.64));
+      base = mix(base, mix(cord, vec3(0.71, 0.331, 0.093), wrap.r), smoothstep(5.8, 5.95, seam.x));
+    }
     const edge = seam.x.sub(2.8).abs().sub(0.8).abs();
     const edgeAA: any = fwidth(edge).mul(0.5).add(0.005);
     const ink = smoothstep(edgeAA.add(0.039), float(0.032).sub(edgeAA), edge)

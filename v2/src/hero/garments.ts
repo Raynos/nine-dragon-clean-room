@@ -221,14 +221,14 @@ export function coatRing(B: Body, y: number, extra = 0): Ring {
 export function coatUpper(W: Wardrobe) {
   const { B, gear: g } = W, M = B.rig.m, s = B.s, c = W.out.coat, yb = beltY(B);
   const m0 = g.mark();
-  const shTop = M.shY + 0.03 * s, neckTop = M.neckY + 0.03 * s;
+  const shTop = M.shY + 0.03 * s, neckTop = M.neckY + (W.courier ? -.035 : .03) * s;
   const ys: number[] = [];
-  const n1 = Math.round(16 * B.q), n2 = Math.round(7 * B.q);
+  const n1 = Math.round(16 * B.q), n2 = W.courier ? 3 : Math.round(7 * B.q);
   for (let i = 0; i <= n1; i++) ys.push(lerp(yb - 0.05 * s, shTop, i / n1));
   for (let i = 1; i <= n2; i++) ys.push(lerp(shTop, neckTop, i / n2));
-  const rings = ys.map((y) => coatRing(B, y));
+  const rings = ys.map((y) => coatRing(B, y, W.courier ? -.022 * s * ss(shTop, neckTop, y) : 0));
   // a stand collar with a turned edge
-  rings.push(coatRing(B, neckTop + 0.012 * s, 0.004 * s), coatRing(B, neckTop + 0.014 * s, -0.002 * s), coatRing(B, neckTop - 0.01 * s, -0.004 * s));
+  if (!W.courier) rings.push(coatRing(B, neckTop + 0.012 * s, 0.004 * s), coatRing(B, neckTop + 0.014 * s, -0.002 * s), coatRing(B, neckTop - 0.01 * s, -0.004 * s));
   W.coat = { base: g.verts, nu: Math.round(34 * B.q), rows: rings.length };
   // how far the cloth stands off its cut: over the belt it blouses out in pleats; down the back it hangs in two or three long folds
   const puff = (y: number, a: number): number => {

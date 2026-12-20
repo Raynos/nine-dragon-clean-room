@@ -25,11 +25,11 @@ export function roadKit(W: Wardrobe) {
     top = B.rig.m.shY,
     p = new Vector3(),
     sk = new Skin();
-  const body = (a: number, y: number, r: number, c: RGB, m: number, k = 1) => {
+  const body = (a: number, y: number, r: number, c: RGB, m: number, k = 1, u = 0, v = 0) => {
     g.ringPoint(coatRing(B, y, r * s), a, 0, p);
     sk.clear();
     B.torsoSkin(p, sk);
-    return g.vert(p, sk, a * 0.187, y, m, [c[0] * k, c[1] * k, c[2] * k, 1]);
+    return g.vert(p, sk, a * 0.187, y, m, [c[0] * k, c[1] * k, c[2] * k, 1], u, v);
   };
   const limb = (kind: 'arm' | 'leg', sd: Side, t: number, a: number, r: number, c: RGB, m: number, k = 1) => {
     const ring = B.limbRing(kind, sd, t, r * s);
@@ -62,15 +62,15 @@ export function roadKit(W: Wardrobe) {
         (0.023 + 0.012 * Math.sin(Math.PI * u) + 0.021 * ss(0.62, 1, t)) * (side < 0 ? 0.53 : 1),
         c,
         MAT.leather,
-        0.81 + 0.25 * Math.cos(t * 28)
+        0.81 + 0.25 * Math.cos(t * 28), 1.89 + u * 1.82, t * 57
       );
     });
     for (const at of light ? [0.4, 0.76] : [0.13, 0.36, 0.41, 0.75, 0.8]) {
       grid(4, 1, (u, v) =>
         body(
-          centre(at) + (u - 0.5) * width * 2.22,
+          centre(at) + (u - 0.5) * width * 1.95,
           y(at) + (v - 0.5) * 0.014 * s - s * side * (u - 0.5) * 0.035,
-          (0.034 + 0.009 * Math.sin(Math.PI * u) + 0.022 * ss(0.62, 1, at)) * (side < 0 ? 0.57 : 1),
+          (0.029 + 0.012 * Math.sin(Math.PI * u) + 0.021 * ss(0.62, 1, at)) * (side < 0 ? 0.57 : 1),
           at < 0.3 ? wax : brass,
           MAT.metal
         )
@@ -80,11 +80,12 @@ export function roadKit(W: Wardrobe) {
   // A second end of the red wrap, pleated across the shoulder in front. It
   // lies flat against the strap. The other end is free to fly behind him.
   grid(light ? 6 : 11, light ? 6 : 11, (u, t) => {
-    const a = 0.64 - 0.35 * t + 0.115 * Math.sin(5 * t) + (u - 0.5) * (0.47 + 0.18 * t);
-    const y = lerp(yb + 0.008 * s, top + 0.047 * s, t) + (0.041 * u + 0.018 * Math.cos(17 * u)) * s * (1 - t);
-    const ridge = Math.cos(13 * u + 2 * t);
-    const dye = u === 0 || u === 1 ? brass : red;
-    return body(a, y, 0.052 + 0.014 * t + 0.014 * ridge, dye, MAT.wool, 0.74 + 0.34 * ridge + 0.16 * Math.sin(26 * u + 7 * t));
+    const a = 0.61 - 0.19 * t + 0.046 * Math.sin(5 * t) + (u - 0.5) * (0.57 + 0.12 * t);
+    const y = lerp(yb - 0.116 * s, top + 0.052 * s, t) + (0.032 * u + 0.018 * Math.cos(17 * u)) * s * (1 - t);
+    const ridge = Math.cos(16 * u + 1.3 * t);
+    const dye = u === 0 || u === 1 ? russet : red;
+    const drop = 0.061 + 0.014 * ridge + 0.023 * ss(.36, 0, t);
+    return body(a, y, drop, dye, MAT.wool, 0.78 + 0.29 * ridge + 0.08 * Math.sin(26 * u + 7 * t), 6 + u, 1 - t);
   });
 
   // Embossed belt, spill of sash, satchels and metal keepers.
