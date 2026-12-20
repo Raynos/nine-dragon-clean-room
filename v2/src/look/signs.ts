@@ -136,6 +136,36 @@ const advance = (s: SignSpec): number => (/^\d+$/.test(s.text) ? CELL * 0.6 : CE
 /** the English line under the characters: its letters, its room */
 const EN = 66, EN_ROOM = 74, EN_FONT = `700 ${EN}px Georgia, "Times New Roman", serif`;
 
+const CJK_FALLBACK = '"Songti TC", "PingFang TC", "Noto Serif CJK TC", "Microsoft JhengHei", serif';
+
+/** The atlas is also used for the loading street. A slow or missing range
+ * must never prevent entry. Repaint once the preferred faces catch up.
+ * The layout uses fixed Chinese cells, so a repaint keeps the UVs valid. */
+export async function signLetters(
+  specs: readonly Pick<SignSpec, 'font'|'text'>[],
+  load: (font: string, text: string) => Promise<unknown>,
+  paint: () => void,
+  patience = 2000,
+): Promise<void> {
+  const song = new Set<string>(), kai = new Set<string>();
+  for (const s of specs) {
+    const letters = s.font === 'kai' ? kai : song;
+    for (const ch of s.text) letters.add(ch);
+  }
+  const jobs: Promise<unknown>[] = [];
+  if (song.size) jobs.push(load(`900 ${CELL}px "Noto Serif TC"`, [...song].join('')));
+  if (kai.size) jobs.push(load(`700 ${CELL}px "LXGW WenKai TC"`, [...kai].join('')));
+  const fonts = Promise.allSettled(jobs);
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const limit = new Promise<null>(resolve => { timer = setTimeout(() => resolve(null), patience); });
+  const ready = await Promise.race([fonts, limit]);
+  clearTimeout(timer);
+  paint();
+  if (!ready) void fonts.then(results => {
+    if (results.some(r => r.status === 'fulfilled')) paint();
+  });
+}
+
 export class SignAtlas {
   readonly canvas: HTMLCanvasElement;
   readonly texture: THREE.CanvasTexture;
@@ -157,11 +187,11 @@ export class SignAtlas {
   /** Load the font slices the words need, then draw every sign. */
   async load(specs: SignSpec[] = SIGNS): Promise<void> {
     const t0 = performance.now();
-    const all = [...new Set(specs.map(s => s.text).join(''))].join('');
-    await Promise.all([
-      document.fonts.load(`900 ${CELL}px "Noto Serif TC"`, all),
-      document.fonts.load(`700 ${CELL}px "LXGW WenKai TC"`, all),
-    ]);
+    await signLetters(specs, (font, text) => document.fonts.load(font, text), () => this.paint(specs));
+    this.loadMs = performance.now() - t0;
+  }
+
+  private paint(specs: SignSpec[]): void {
     const ctx = this.canvas.getContext('2d')!;
     ctx.fillStyle = '#000';
     ctx.fillRect(0, 0, this.size, this.size);
@@ -206,7 +236,6 @@ export class SignAtlas {
     }
     ctx.restore();
     this.texture.needsUpdate = true;
-    this.loadMs = performance.now() - t0;
   }
 
   private draw(ctx: CanvasRenderingContext2D, s: SignSpec, x: number, y: number, w: number, h: number, m: number): void {
@@ -216,7 +245,7 @@ export class SignAtlas {
     ctx.beginPath();
     ctx.rect(x, y, w, h);
     ctx.clip();
-    ctx.font = font;
+    ctx.font = font + ', ' + CJK_FALLBACK;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.lineJoin = 'round';
