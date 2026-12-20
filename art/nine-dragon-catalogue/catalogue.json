@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T20:14:45.933768+00:00",
+  "updated": "2026-12-20T20:17:23.860387+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -10613,10 +10613,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "material/FX",
-      "scope": "audit related native kit; remaster or extend",
-      "source": null,
+      "scope": "Original animated Three.js shader effect; staged native WebGL2 two-frame verification, no static GLB or game integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-atmosphere-fx",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -10629,10 +10629,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "material/FX",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original animated Three.js shader effect; staged native WebGL2 two-frame verification, no static GLB or game integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-atmosphere-fx",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -10645,10 +10645,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "material/FX",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original animated Three.js shader effect; staged native WebGL2 two-frame verification, no static GLB or game integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-atmosphere-fx",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -26852,6 +26852,20 @@
     }
   ],
   "packs": [
+    {
+      "name": "City atmosphere · live shader kit",
+      "desc": "Three original animated procedural Three.js WebGL2 effects: rising market steam, instanced rain and paired splash rings, warm drifting 3D dust motes. Source + runtime shader recipes; native staged renders, not game integration or static meshes.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-atmosphere-fx",
+      "status": "original realtime shader source / WebGL2 tested",
+      "preview": "previews/ultra-city-atmosphere-fx-1.webp",
+      "morePreviews": [
+        "previews/ultra-city-atmosphere-fx-2.webp",
+        "previews/ultra-city-atmosphere-fx-3.webp"
+      ],
+      "metricMode": "material_fx",
+      "actualGLBCount": 0,
+      "materialCarrierGLBs": 0
+    },
     {
       "name": "Furnace Ward repair worker and Through-Tower station attendant",
       "desc": "Two distinct CC0-based city background NPC adaptations with original fitted repair gear and station outfit. One real 53-joint rig each, idle/walk/run and independently sampled motion. No fake LOD, hero fidelity or cloth/crowd simulation claim.",
