@@ -15,6 +15,7 @@ import { type HeatState, type OpenVents, Pressure, type SurgeState, wheel } from
 import { legends } from './plates';
 import { compression, patchwork, pipeGate } from './works';
 import { heatNetwork, indicator, dialAngle } from './heat-network';
+import { receiverFrame, YardMeter } from './yard-meter';
 import { boilerRooms, drumFittings } from './boiler-rooms';
 import { pumpFrame, ReturnPump } from './return-pump';
 import { mainBridge } from './main-bridge';
@@ -193,12 +194,15 @@ export class Vein {
   private readonly controls: Pressure;
   private readonly needle: THREE.Mesh;
   private readonly pump: ReturnPump;
+  private readonly receiver: YardMeter;
   constructor(scene:THREE.Scene, private readonly phone:boolean, noise: THREE.Texture = bakeNoise()) {
     this.group.name = 'Dragon Vein';
     this.iron = enamel(noise);
     this.needle = indicator(this.iron.m);
     this.group.add(this.needle);
     this.pump = new ReturnPump(this.group,this.iron.m,phone);
+    this.receiver = new YardMeter(this.iron.m,phone);
+    this.group.add(this.receiver.group);
     const row = new Geo(), works = new Geo(), mains = new Geo();
     street(row,phone); pipeGate(row,phone);
     heatNetwork(row,phone);
@@ -206,6 +210,7 @@ export class Vein {
     gallery(mains,phone); patchwork(mains,phone);
     pumpFrame(mains,phone);
     mainBridge(mains,phone);
+    receiverFrame(mains,phone);
     for(const g of [row,works,mains]) this.group.add(streetSet(g.build(),this.iron.m));
     // Put the fixed pipes, gauge hand and working crank in the wet apron.
     // Keep the warning graphics, steam and placards out of the reflected pass.
@@ -233,6 +238,7 @@ export class Vein {
     this.iron.pulse.value = seconds * 3.257;
     this.iron.pressure.value = surge.phase==='active' ? 1.422 : surge.phase==='warning' ? 1.137 : .719;
     this.needle.rotation.z = dialAngle(seconds,heat,surge);
+    this.receiver.update(this.needle.rotation.z,purge);
     this.pump.update(eye,seconds);
     this.vents.update(seconds,hawk,surge,pursuit,purge,vents);
     this.controls.update(seconds,heat,surge,vents);

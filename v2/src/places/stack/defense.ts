@@ -3,6 +3,7 @@ import { vec } from '../../ground/city';
 import type { Build, P3 } from '../build';
 
 const at = (p: P3) => vec(world(p));
+export const PURGE_SECONDS = 17;
 export const GAUGE = {
   pier: at([46,-60,48]),
   desk: at([38,-60,46.989]),

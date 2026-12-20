@@ -4,7 +4,7 @@ import type { Attack, KindId } from '../foes/data';
 import type { Foe } from '../foes/foe';
 import type { Game } from '../game/game';
 import { M } from '../metrics';
-import { GAUGE } from '../places/stack/defense';
+import { GAUGE, PURGE_SECONDS } from '../places/stack/defense';
 import type { Offer } from './chapter';
 
 export const DEFENSE_FLAGS = ['gauge-held'] as const;
@@ -161,7 +161,7 @@ export class YardDefense {
       this.disrupted = 0;
     });
     if (this.hasPressure && this.pressure <= 0) add(GAUGE.pressure, 1.65, DEFENSE_CONTROLS.pressure, () => {
-      this.pressure = 17;
+      this.pressure = PURGE_SECONDS;
       this.checkAttackers(GAUGE.blow, g.log.flag('heat-balanced') ? 10 : 7, 2.7);
     }, { hold: .4 });
     if (this.hasPower && this.power <= 0) add(GAUGE.power, 1.65, DEFENSE_CONTROLS.power, () => this.closeShutter(), { hold: .58 });

@@ -5,7 +5,7 @@ import type { Look } from '../look';
 import { Geo, S, V3 } from '../look/geo';
 import { BOTH, CIRCLE } from './hoist';
 import type { HeatState, SurgeState } from './pressure';
-import { GAUGE, ROW, SUPPLY, rise } from '../places/stack/heat-network';
+import { DIAL_SWEEP, GAUGE, ROW, SUPPLY, rise } from '../places/stack/heat-network';
 import { bridgeLamps } from './main-bridge';
 
 const BRASS = 0xb68544, BRONZE = 0x7d5034, RED = 0xb33221, DARK = 0x1c2421;
@@ -95,7 +95,7 @@ function dial(g:Geo, phone:boolean) {
   g.hex(DARK).cyl(r*.837,r*.826,.056,n,0,0,.684,'z');
   g.color(.731,.539,.269).surf(S.emissive).cyl(r*.799,r*.791,.021,n,0,0,.741,'z');
   for(let i=0; i<=40; i+=phone ? 2 : 1) {
-    const a = (20-i)*.109;
+    const a = (20-i)*DIAL_SWEEP/40;
     g.at(0,0,.775,0,0,a);
     const major = i%4 === 0;
     g.hex(i>=32 ? 0xae311b : DARK).surf(S.bareMetal)
@@ -206,7 +206,7 @@ export function dialAngle(seconds:number, heat:Pick<HeatState,'branch'>, surge:P
   const pressure = surge.phase==='active' ? .954 : surge.phase==='warning' ? .789 :
     heat.branch==='cut' ? .641 : heat.branch==='balanced' ? .486 : .549;
   const travel = pressure + .031*Math.sin(seconds*3.257) + .005*Math.sin(seconds*21.34);
-  return (.5-travel)*4.36;
+  return (.5-travel)*DIAL_SWEEP;
 }
 
 export function indicator(material:T.Material) {

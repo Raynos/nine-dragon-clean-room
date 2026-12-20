@@ -4,6 +4,7 @@ import { SQUARE_Y } from '../../ground/atlas';
 import type { Build } from '../build';
 
 export const ROW = SQUARE_Y - 44;
+export const DIAL_SWEEP = 4.36;
 export const GAUGE = { x:-70.043, y:ROW+4.836, z:-15.114, face:.777, r:1.646 };
 export const SUPPLY = { z:-17.681, h:4.832, slope:.35, a:-62, b:-26.74, radius:.729 };
 export const rise = (x:number) => ROW + SUPPLY.h + (x - SUPPLY.a) * SUPPLY.slope;
