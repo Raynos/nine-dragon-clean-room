@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T18:49:21.101087+00:00",
+  "updated": "2026-12-20T18:52:14.007351+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -3412,10 +3412,10 @@
         "Fort Ward"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-swallow",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -3428,10 +3428,10 @@
         "Fort Ward"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "audit existing forms; remaster or extend",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-swallow",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -3444,10 +3444,10 @@
         "Fort Ward"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "audit existing forms; remaster or extend",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-swallow",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -3460,10 +3460,10 @@
         "Fort Ward"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-swallow",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -3492,10 +3492,10 @@
         "Hanging Wall"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-swallow",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -3732,10 +3732,10 @@
         "Cable Cross"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cable-wayfinding",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -3748,10 +3748,10 @@
         "Cable Cross"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cable-wayfinding",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -3812,10 +3812,10 @@
         "Cable Cross"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cable-wayfinding",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -26853,12 +26853,38 @@
   ],
   "packs": [
     {
+      "name": "Cable Cross Wayfinding: three canonical station markers",
+      "desc": "Three exact Cable Cross targets: original in-world travel board, directional route marker and decorative reader stand. Near/mid 6,602→4,170 tris total, six deterministic native GLBs, 20 actual geometry checks, Khronos 0/0/0. Original readable textures and actual Three.js render. Fictional static route graphic; no game routing or reader function.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cable-wayfinding",
+      "status": "canonical target remaster / source checkpoint",
+      "preview": "previews/ultra-cable-wayfinding-1.webp",
+      "morePreviews": [
+        "previews/ultra-cable-wayfinding-2.webp",
+        "previews/ultra-cable-wayfinding-3.webp",
+        "previews/ultra-cable-wayfinding-4.webp"
+      ]
+    },
+    {
+      "name": "Rain Swallow: final Fort Ward and Hanging Wall scaffold",
+      "desc": "Five exact canonical targets: Fort Ward guard canopy, fictional notice sign, courtyard lamp, storage crate and Hanging Wall scaffold. Ten deterministic independently imported near/mid GLBs, 70,232→19,824 triangles, 34 native solid/clearance probes and zero Khronos errors/warnings, revised fixture clearances. Static fictional art.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-swallow",
+      "status": "canonical target remaster / source checkpoint",
+      "preview": "previews/ultra-rain-swallow-1.webp",
+      "morePreviews": [
+        "previews/ultra-rain-swallow-2.webp",
+        "previews/ultra-rain-swallow-3.webp"
+      ]
+    },
+    {
       "name": "Five Swallows: Fort Ward canonical fixtures",
       "desc": "Five exact Fort Ward L11–12 decorative targets: reinforced shutter, staff locker, communications cabinet, barrier bollard and carved inspection bench. 90,442→19,562 tris, ten deterministic native and Khronos passes, 36/36 geometric controls; corrected coplanar shutter and wood grain, fitted drawer hardware. Fictional static art.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-fort-five-swallows",
       "status": "canonical target remaster / source checkpoint",
       "preview": "previews/ultra-fort-five-swallows-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-fort-five-swallows-2.webp",
+        "previews/ultra-fort-five-swallows-3.webp"
+      ]
     },
     {
       "name": "Hanging Wall Life: banner line, greenery and ornamental plaque",
@@ -26879,7 +26905,10 @@
       "status": "canonical target remaster / source checkpoint",
       "preview": "previews/ultra-pile-portico-1.webp",
       "morePreviews": [
-        "previews/ultra-pile-portico-2.webp"
+        "previews/ultra-pile-portico-2.webp",
+        "previews/ultra-pile-portico-3.webp",
+        "previews/ultra-pile-portico-4.webp",
+        "previews/ultra-pile-portico-5.webp"
       ]
     },
     {
