@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T20:22:33.062651+00:00",
+  "updated": "2026-12-20T20:27:27.043651+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -9813,10 +9813,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P1",
-      "status": "planned",
+      "status": "prototype",
       "type": "wearable or groom",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original hair-card geometry, two detail tiers on exact pinned public CC0 head joint; native head-turn deformation, eye rays and sampled scalp checks. Not a new body or continuous hair simulation.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-trim-house-grooms",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -9861,10 +9861,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P1",
-      "status": "planned",
+      "status": "prototype",
       "type": "wearable or groom",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original hair-card geometry, two detail tiers on exact pinned public CC0 head joint; native head-turn deformation, eye rays and sampled scalp checks. Not a new body or continuous hair simulation.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-trim-house-grooms",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -9893,10 +9893,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P1",
-      "status": "planned",
+      "status": "prototype",
       "type": "wearable or groom",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original hair-card geometry, two detail tiers on exact pinned public CC0 head joint; native head-turn deformation, eye rays and sampled scalp checks. Not a new body or continuous hair simulation.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-trim-house-grooms",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -26852,6 +26852,19 @@
     }
   ],
   "packs": [
+    {
+      "name": "Trim House · three adult hairstyles",
+      "desc": "Three original hair-card grooms: combed swept crop, distinct copper cowlick, practical bob. Six matching near/mid GLBs, exact CC0 head and 53-joint inverse binds, 27° native head-turn and scalp/eye-ray checks. Three styles, not six designs or three new humans; visible card seams remain.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-trim-house-grooms",
+      "status": "original groom geometry / native head turn / near-mid",
+      "preview": "previews/ultra-trim-house-grooms-1.webp",
+      "morePreviews": [
+        "previews/ultra-trim-house-grooms-2.webp",
+        "previews/ultra-trim-house-grooms-3.webp"
+      ],
+      "metricMode": "original_groom",
+      "actualGLBCount": 6
+    },
     {
       "name": "South Quay · worn goods and headwear",
       "desc": "Five original wearable accessory designs: messenger satchel, open shopping tote, repair toolbelt, cloth cap and sun visor. Ten near/mid GLBs, original texture labels, real openings and socket tests. Rigid attachable assets, not universal avatar fit or cloth dynamics certification.",
