@@ -13,6 +13,9 @@ const envFile = join(dir, 'environment.json');
 const environment = existsSync(envFile) ? JSON.parse(readFileSync(envFile, 'utf8')) : null;
 const labels = ['bodyWorld', 'bodyPlatform', 'bodyFoe', 'cameraWorld', 'cameraPlatform', 'cameraCutaway', 'cameraBench', 'slowInput'];
 if (environment) labels.push('cameraVeil', 'cameraShell', 'hiddenWhileMoving');
+// Keep the original count for cross-build comparisons. A bow can still be
+// easing out of first person when the combat encounter has already ended.
+if (environment?.bowLens) labels.push('hiddenWithBow', 'hiddenWithoutBow');
 const counts = Object.fromEntries(labels.map(label => [label, {
   frames: 0, filmFrames: 0, aboardFrames: 0, seconds: 0, wallSeconds: 0, longerThanPointTwo: 0, run: null, largest: [],
 }]));
@@ -79,7 +82,7 @@ for await (const line of rows) {
   let row;
   try { row = JSON.parse(line); } catch (error) { if (!trail) break; throw error; }
   const [time, wall, gap, x, y, z, ex, ey, ez, body, fixed, vehicle, film, aboard, grounded, paused, fighting, box, moving, , mode,
-    hitStop, action, appliedStick, calls, triangles, yaw, pitch, shown, street, stops, width, height] = row;
+    hitStop, action, appliedStick, calls, triangles, yaw, pitch, shown, street, stops, width, height, bow] = row;
   const dt = last ? time - last.time : 0;
   const moved = dt > 0 ? Math.hypot(x - last.x, y - last.y, z - last.z) : 0;
   slow = !!moving && (dt > 0 ? moved < .18 * dt : slow);
@@ -116,13 +119,15 @@ for await (const line of rows) {
     descent.low = Math.min(descent.low, y);
     if (!descent.moves.includes(mode)) descent.moves.push(mode);
   }
-  const hits = [body & 1, body & 2, body & 4, fixed, vehicle & 1, vehicle & 2, vehicle & 4, slow, stops & 1, stops & 2, moving && shown === 0];
+  const hidden = moving && shown === 0;
+  const hits = [body & 1, body & 2, body & 4, fixed, vehicle & 1, vehicle & 2, vehicle & 4, slow, stops & 1, stops & 2, hidden,
+    hidden && bow > 0, hidden && bow === 0];
   for (const [i, label] of labels.entries()) {
     const item = counts[label];
     if (!hits[i]) { endContact(label, time, wall); continue; }
     item.frames++; item.filmFrames += film; item.aboardFrames += aboard;
     if (!item.run) item.run = { time, wall, player: [x, y, z], camera: [ex, ey, ez], film: !!film, aboard: !!aboard,
-      talking: !!box, paused: !!paused, hitStop, action, appliedStick, secondsSinceCombat: Number.isFinite(lastCombat) ? round(time - lastCombat) : null,
+      talking: !!box, paused: !!paused, hitStop, action, appliedStick, bow, secondsSinceCombat: Number.isFinite(lastCombat) ? round(time - lastCombat) : null,
       street: street ?? status?.street, step: key };
   }
 }

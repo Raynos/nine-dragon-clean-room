@@ -235,3 +235,32 @@ The [continuous phone journey](PHYSICS.md#phone-layout-with-sound-and-the-opposi
 | Whole journey | 54,369 | 37.3 | 219 | 1,039,979 | 7,398 |
 
 The game averaged 30.0 frames per second here with 33.3 ms at the median and 39.2 ms at p99. Two intervals exceeded 50 ms. The longest was 274.6 ms at Red Mask. Peak counts across the trip were 310 calls and 1,648,588 triangles. West Market accounted for 77% of all frames above budget. That includes the after-story walk. This is a reason to reduce the cost of the market while keeping its stalls, cloth and residents in view. Physical phone performance remains open.
+
+## Phone street detail
+
+The portrait and landscape versions of the game can skip the back of an opaque fitting. For the small street pieces seen by the player alone, the renderer checks short runs of triangles against the camera. It rejects a back face only when every relevant component faces away from the eye. It also checks small groups of repeated parts, including the simplified houses drawn into puddles. The main and reflected cameras use separate groups.
+
+**Check the image first.** The same six positions on the approach to the clock went through both orientations. At each position the browser rendered the packed detail, all its original triangles and then the packed detail again, with the game held on the same instant. The colour buffers matched exactly in all twelve comparisons. Each portrait frame was 804×1748 pixels. Landscape was 1748×804. The full reference submitted an extra 491,176–587,753 triangles in portrait and 320,071–557,550 in landscape relative to the second packed render. Both redraws reused the shadow. This test isolates the detail index. The previous game already omitted some hidden faces.
+
+**Compare actual trips.** The earlier production bundle was `7d270a06`. The trial layered the four renderer files in `6d82c0de` onto `998fee5c`. The comparison ran sequentially in Chrome WebGL2 on the same Mac. Both trips reached the platform on the same 294.4 m path from the Covered Road. The two Cloth Way legs each used 205 frames out and 207 back with matching resident counts.
+
+| Measure | Earlier | Trial |
+|---|---:|---:|
+| Approach, mean triangles | 724,998 | 591,588 |
+| Approach, p95 triangles | 1,386,409 | 1,114,974 |
+| Approach, p95 calls | 285 | 281 |
+| At or above the phone geometry limits | 321 / 1,503 | 239 / 1,504 |
+| Intervals over 50 ms | 32 | 31 |
+| Draw CPU p95 | 6.5 ms | 7.1 ms |
+| Interval p95 / p99 | 35.3 / 60.4 ms | 39.4 / 60.1 ms |
+| Cloth Way out, mean calls / triangles | 141 / 396,870 | 134 / 362,602 |
+| Cloth Way back, mean calls / triangles | 219 / 775,472 | 209 / 642,285 |
+
+Looking back towards the fish stair now takes 17% fewer triangles. Neither Cloth Way pass recorded a gap over 50 ms. The approach still fails both limits. Some CPU cost moved into deciding what to draw, and normal quest navigation repeatedly held the game tick. Keep the CPU and frame results beside the geometry counts.
+
+```sh
+node v2/tools/bench-detail.mjs http://127.0.0.1:47840/ /tmp/check-portrait
+node v2/tools/bench-detail.mjs http://127.0.0.1:47840/ /tmp/check-wide --landscape
+node v2/tools/bench.mjs http://127.0.0.1:47840/ --stack --gl --passes --legs 4 --out /tmp/approach.json
+node v2/tools/bench-cloth.mjs http://127.0.0.1:47840/ /tmp/cloth-return.json --phone
+```

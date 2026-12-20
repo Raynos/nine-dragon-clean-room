@@ -81,7 +81,7 @@ function audit(opposite) {
       +hero.grounded, +play.paused, +g.fight.fighting, +!!g.box, +moving, +slow, hero.st,
       +g.fight.frozen, g.fight.fighter.act?.move.id ?? '', fmt(Math.hypot(hero.push.x, hero.push.z)),
       render.drawCalls, render.triangles, fmt(lens.look.yaw), fmt(lens.look.pitch), +lens.heroShown,
-      g.street, stops, w.renderer.domElement.width, w.renderer.domElement.height]);
+      g.street, stops, w.renderer.domElement.width, w.renderer.domElement.height, fmt(g.fight.fighter.fp, 4)]);
     Object.assign(lastBody, p, { time: g.time, slow });
     lastFrame = now;
   };
@@ -179,7 +179,7 @@ try {
       audioState: sound.stats().state, timeToPilot: performance.now() };
   }, audio);
   writeFileSync(join(out, 'environment.json'), JSON.stringify({
-    ...environment, url: url.href, window: viewport, browser: browser.version(), audio, phone,
+    ...environment, url: url.href, window: viewport, browser: browser.version(), audio, phone, bowLens: true,
     choice: process.env.PHYSICS_OTHER === '1' ? 'alternate' : 'default',
   }, null, 2));
   await page.evaluate(audit, process.env.PHYSICS_OTHER === '1');
