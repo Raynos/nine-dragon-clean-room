@@ -22,6 +22,7 @@ import { handCity, known, pointOf } from './where';
 import { arrows } from '../ui/menu';
 import { icon, picture } from '../ui/icons';
 import { citySheet, mapScreen, type Ahead, type Dot } from '../ui/map';
+import { chartScreen } from '../ui/chart';
 import { MiniMap } from '../ui/mini';
 import { addScreen, closeScreen, openScreen, screensOver } from '../ui/screen';
 import { onSettings, settings } from '../ui/settings';
@@ -101,9 +102,9 @@ export class GameHud {
   private screens(): void {
     const { g } = this, ahead: Ahead = {
       me: () => ({ at: [g.hero.pos.x, g.hero.pos.y, g.hero.pos.z], look: g.hero.facing }),
-      route: () => g.route(),
-      words: () => { const to = g.target(), what = g.words; return what ? { what, far: to ? this.far(to) : '' } : null; },
-      up: () => g.target()?.up ?? 0,
+      route: () => g.directions.route(),
+      words: () => { const to = g.directions.target(), what = g.directions.words; return what ? { what, far: to ? this.far(to) : '' } : null; },
+      up: () => g.directions.target()?.up ?? 0,
       floors: () => (g.nav instanceof FlatNav ? g.nav.d : null),
       dots: () => this.dots(),
       zone: () => {
@@ -112,7 +113,7 @@ export class GameHud {
       },
     };
     this.mini = new MiniMap(this.root, ahead);
-    addScreen(mapScreen(ahead));
+    addScreen(g.chapter ? chartScreen(ahead,g) : mapScreen(ahead));
     screensOver({
       may: () => this.playing && !document.body.classList.contains('ended') && (this.anywhere || (!this.g.box && !this.g.shop && !this.g.framed)),
       hold: (on) => {
@@ -279,7 +280,7 @@ export class GameHud {
     const coins = `${g.progress.save.coins}`;
     if (this.last.coins !== coins) { this.last.coins = coins; this.coins.innerHTML = `${picture('coins')}${coins}`; this.coins.setAttribute('aria-label', `${coins} coins`); }
 
-    const t = g.log.tracked(), to = g.target(), way = to && to.left > 4 ? this.far(to) : '';
+    const t = g.log.tracked(), pin = g.directions.active, to = g.directions.target(), way = to && to.left > 4 ? this.far(to) : '';
     if (t && this.last.step !== g.words) { this.last.step = g.words!; el.goal.classList.remove('new'); void el.goal.offsetWidth; el.goal.classList.add('new'); }
     const train = g.trainIn === null ? '' : g.trainIn > 1 ? `Train in ${Math.ceil(g.trainIn)} s` : 'The train is in';
     const goal = t?.step.goal, foes = goal?.do === 'fight' && g.fight.fighting ? g.fight.dens.of(goal.den).filter((x) => x.alive).length : 0;
@@ -323,7 +324,8 @@ export class GameHud {
     }
     const visiting = g.chapter ? '<b>Dragon Gate · Free roam</b><span>Find work on a district board</span>' :
       '<b>The next street is being built</b><span>Walk where you like</span>';
-    this.set('goal', t ? `<b>${g.words}</b><span>${under}</span>${extra}` : extra || (g.over ? visiting : ''));
+    this.el.goal.classList.toggle('pinned',!!pin);
+    this.set('goal', pin ? `<b>${pin.site.name}</b><span>Pinned · ${way || 'Nearby'}</span>${extra}` : t ? `<b>${g.words}</b><span>${under}</span>${extra}` : extra || (g.over ? visiting : ''));
     this.mark(to);
     const lens = this.camera.matrixWorld.elements;
     this.mini.draw(Math.atan2(-lens[8], -lens[10]));

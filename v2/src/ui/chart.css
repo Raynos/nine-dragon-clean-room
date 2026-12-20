@@ -1,0 +1,110 @@
+/* A courier's street directory and a north-up survey of the actual deck. */
+#screen .body.chart {display:grid;grid-template-columns:clamp(285px,26vw,390px) minmax(0,1fr);grid-template-rows:minmax(0,1fr);background:#0a1619;color:#f6f1df;padding-right:var(--safe-right)}
+#screen .chart button {cursor:pointer;min-width:44px;min-height:44px;color:var(--text);font:650 16px/1.18 var(--face);border:0;background:#172a2e}
+#screen .chart button:disabled{opacity:.42;cursor:auto}
+#screen .chart button:focus-visible{outline-offset:-2px}
+#screen .chart button:hover:enabled {background:#264447}
+#screen .chart button[aria-pressed=true] {background:#224943;color:#94ffdf}
+.chart .directory {display:flex;flex-direction:column;min-height:0;position:relative;z-index:1;box-sizing:border-box;overflow:hidden;background:linear-gradient(145deg,#203033,#0d1a1e 50%);border-right:1px solid #bd995f70;box-shadow:5px 0 24px #001b}
+.chart-city {display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 6% 14px;font:690 15px/1.3 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:#f3cc85;border-top:3px solid var(--cinnabar);background:repeating-linear-gradient(120deg,#ffd89306 0 2px,transparent 2px 6px)}
+.chart-city i {font:750 18px/1 var(--han);color:#f4dfbc;letter-spacing:.14em}
+.chart .district-row,.chart .chart-tools,.chart .chart-tools>div,.chart .map-key,.chart .brief{display:flex;align-items:center}
+.chart .district-row {padding:5px 0 14px;justify-content:space-between;border-bottom:1px solid #e2c79240}
+#screen .chart .district-row button {background:transparent;font:500 34px/1 var(--face);color:var(--gilt)}
+.chart .atlas-district {display:flex;align-items:center;flex-direction:column;text-align:center;line-height:1.1}
+.chart .atlas-district span{font:700 19px/1 var(--han);letter-spacing:.13em;color:#9cc9be;margin-bottom:7px}
+.chart .atlas-district strong{font:680 clamp(20px,1.65vw,27px)/1.13 var(--face)}
+.chart .places {overflow:auto;min-height:0;flex:1;touch-action:pan-y;scrollbar-color:#638179 #102124;scrollbar-width:thin}
+#screen .body.chart h4,.chart .trip-label {font:690 15px/1.23 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:#a1c2bc;margin:20px 6% 8px}
+#screen .chart .places p{margin:12px 6%}
+#screen .chart .places button {display:grid;grid-template-columns:29px minmax(0,1fr);align-items:center;gap:12px;text-align:left;border-bottom:1px solid #c8ecda15;width:100%;padding:10px 6%;min-height:56px;background:transparent}
+#screen .chart .places button:is(:hover,[aria-pressed=true]) {background:#294544;box-shadow:inset 3px 0 var(--tint)}
+.chart .places i {display:grid;place-items:center;color:var(--tint)}
+.chart .places small,.chart .brief small,.chart .itinerary>span {display:block;margin-top:3px;color:#abc2bd;font:520 15px/1.26 var(--face)}
+.chart .itinerary {padding:16px 6%;border-top:1px solid #fac16c7a;max-height:48%;flex-shrink:0;overflow-y:auto;touch-action:pan-y;background:linear-gradient(130deg,#493a2466,transparent)}
+.chart .itinerary>b {display:block;font:720 20px/1.2 var(--cond)}
+.chart .trip-label{margin:0 0 7px;color:var(--gilt)}
+.chart .trip-actions,.chart .itinerary-levels {display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+#screen .chart .itinerary button {flex:1;padding:6px 12px;background:#334346}
+#screen .chart .itinerary-levels button {font-size:15px;padding:4px 7px;flex:auto;min-width:0;min-height:44px}
+#screen .chart .itinerary-levels button[aria-pressed=true]{color:#052820;background:#9aead5}
+#screen .body.chart :is([data-cmd=pin],[data-cmd=route],[data-cmd=places]) {background:var(--gilt);color:#192326}
+#screen .body.chart :is([data-cmd=pin],[data-cmd=route],[data-cmd=places]):hover {background:#ffe0a5}
+.chart .draft {min-width:0;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.chart .drawing{position:relative;min-height:0;background:radial-gradient(ellipse 75% 80% at 50% 48%,#123337,#0b1d23 72%,#061116)}
+.chart .chart-tools{justify-content:space-between;padding:12px 20px;gap:7px;border-bottom:1px solid #71877e5e}
+.chart .chart-tools>div {gap:2px}
+.chart .cut-name{min-width:160px;text-align:center;display:grid;gap:1px;color:#fff5d9;font:700 18px/1.2 var(--cond)}
+.chart .cut-name span{font:550 15px/1.1 var(--face);color:#9bc2ba}
+#screen .chart .chart-tools button{padding:4px 16px}
+#screen .chart :is([data-cmd=up],[data-cmd=down],.magnify button){padding:0;width:46px;font-size:24px;color:#f1cf8b}
+.chart .magnify{position:absolute;bottom:15px;right:15px;display:grid;gap:2px;box-shadow:0 1px 8px #0008}
+.chart .map-key{border-top:1px solid #71877e50;justify-content:center;flex-wrap:wrap;padding:13px 10px;gap:7px clamp(12px,2.1vw,40px)}
+.chart .map-key span{font:600 15px/1.2 var(--face);color:#c7dcd3;display:flex;align-items:center;gap:6px}
+.chart .map-key em{font:700 18px/1 var(--face);color:#59ead2}
+#screen .chart .map-key span:nth-child(2) em{color:#ffcb67}
+#screen .chart .map-key svg {width:20px;height:20px;color:#ff7968}
+#screen .chart .map-key span:last-child svg{color:#bf9e8e}
+#screen .chart .brief{display:none}
+#game .goal.pinned {border-color:var(--neon)}
+@media(max-width:1030px),(max-height:660px) {
+ #screen .body.chart {grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+ .chart .directory{display:none;position:absolute;left:0;top:0;bottom:65px;width:min(340px,100%)}
+ .chart.listing .directory{display:flex}
+ .chart .chart-city,.chart .itinerary {display:none}
+ .chart .district-row{padding:8px 0}
+ .chart .chart-tools{padding:5px 8px}
+ #screen .chart .chart-tools button{padding:0 10px}
+ .chart .cut-name{min-width:132px;font-size:16px}
+ .chart .map-key{gap:1px 14px;padding:6px 5px}
+ .chart .map-key span{font-size:14px;gap:3px}
+ .chart .magnify{right:7px;bottom:6px}
+ #screen .chart .brief{display:flex;gap:9px;min-height:65px;box-sizing:border-box;border-top:1px solid #b79959a0;background:#111f20;padding:6px 9px}
+ .chart .brief>span{flex:1;overflow-wrap:anywhere;min-width:0;font:660 16px/1.08 var(--cond)}
+ .chart .brief small {font-size:14px;line-height:1.12}
+ #screen .chart .brief button{padding:6px 10px}
+}
+@media(orientation:portrait) {
+ #screen .body.chart{padding-left:var(--safe-left)}
+ .chart .directory {left:var(--safe-left)}
+}
+@media(max-width:526px) {
+ .chart .chart-tools{padding:4px;gap:1px}
+ #screen .chart .chart-tools button {padding:0 6px;font-size:15px}
+ #screen .chart :is([data-cmd=up],[data-cmd=down]){width:44px;font-size:21px}
+ .chart .cut-name {min-width:100px}
+ .chart .cut-name span{font-size:13px}
+ .chart .map-key {padding:7px 6px;gap:6px 16px}
+ #screen .chart .brief {padding:6px 5px;gap:5px}
+ #screen .chart .brief button {padding:7px 8px;font-size:15px}
+}
+@media(max-width:360px){
+ .chart .chart-tools [data-cmd=city]{display:none}
+}
+@media(orientation:landscape) and (max-height:520px) {
+ #screen .body.chart{padding-bottom:var(--safe-bottom)}
+ .chart .chart-tools{padding:2px 4px}
+ .chart .map-key{padding:3px}
+ #screen .chart .brief{min-height:50px;padding:3px 5px}
+ .chart .directory{bottom:calc(var(--safe-bottom) + 50px)}
+}
+
+#screen .chart .trip-label {font-family:var(--face);font-size:14px;letter-spacing:.13em}
+#screen .chart .itinerary>b {font-family:var(--face);font-size:18px}
+#screen .chart .itinerary [data-cmd=route],#screen .chart .itinerary [data-cmd=pin] {color:#132220;background:#ffcf75}
+#screen .chart .itinerary :is([data-cmd=route],[data-cmd=pin]):hover {background:#ffe7ae}
+.chart .places::-webkit-scrollbar {width:7px}
+.chart .places::-webkit-scrollbar-thumb {background:#78948f88}
+.chart .draft{position:relative}
+#screen .chart .cut-name{font-family:var(--face);font-size:16px}
+#screen .chart .cut-name b{font-weight:660}
+#screen .chart .map-key em {font-family:system-ui,sans-serif}
+.chart .chart-tools {background:linear-gradient(#182529,#0b1b1e)}
+.chart .map-key{background:#0f1b1d}
+.chart .altitude {display:flex;align-items:center;gap:4px}
+#screen .chart .altitude button {position:relative;flex:1;width:22px;min-width:22px;height:48px;background:transparent;padding:0;color:#8ba5a5}
+.chart .altitude button::before{content:"";display:block;width:18px;margin:auto;height:3px;background:currentColor;box-shadow:0 6px #91b6b22a}
+#screen .chart .altitude button[aria-pressed=true]{color:var(--gilt)}
+.chart .altitude button[data-route=true]::after{content:"";position:absolute;width:6px;height:6px;top:8px;left:calc(50% - 3px);background:#ffcc66;transform:rotate(45deg)}
+@media(max-width:1220px),(pointer:coarse) {.chart .altitude {display:none}}
+@media(max-width:450px){#screen .chart .cut-name{font-size:14px;max-width:104px;line-height:1.04}}

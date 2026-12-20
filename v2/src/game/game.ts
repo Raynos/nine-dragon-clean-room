@@ -782,7 +782,8 @@ export class Game {
   /** The way to the goal as the maps draw it: on foot, over the floor, and from a platform on by the train to the stop of that name. The same way the mark stands on */
   route(): { at: Vec; walk: readonly Vec[]; ride: { from: Vec; stop: string } | null } | null {
     const to = this.target(), g = this.log.tracked()?.step.goal;
-    if (!to || !g || g.do === 'hook') return null;
+    if (!to || !g) return null;
+    if (g.do === 'hook') return { at: to.at, walk: [], ride: null };
     const ride = g.do === 'ride' && g.line === LINE_ID ? { from: this.riding ? this.hero.pos : to.at, stop: g.to.split(':')[0] } : null;
     return { at: to.at, walk: this.riding || !this.hero.grounded ? [] : this.ways.line(this.hero.pos, this.nav) ?? [], ride };
   }
