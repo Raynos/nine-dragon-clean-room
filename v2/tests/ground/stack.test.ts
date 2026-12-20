@@ -46,6 +46,17 @@ describe('the walked stack', () => {
   it('can load all named destinations from the actual shipped navigation format', async () => {
     const floors = unpack(pack(await bakeGround(city))), nav = new FlatNav(floors);
     const atlas = atlasOf(city, floors);
+    expect(atlas.wards).toHaveLength(31);
+    expect(new Set(atlas.wards.map(w => w.id)).size).toBe(31);
+    expect(atlas.wards.filter(w => w.open).map(w => w.id)).toEqual(city.places.map(p => p.id));
+    expect(atlas.wards.slice(0,6).map(w => w.at)).toEqual(city.places.map(p => p.spawn.at));
+    expect(atlas.wards.find(w => w.id === 'pear-garden')).toMatchObject({
+      open:false, first:6, last:7, box:{min:[120,140,25], max:[220,182,115]},
+    });
+    for (const w of atlas.wards.slice(6)) {
+      expect(w.open).toBe(false);
+      expect(w.at.every((v,i) => v >= w.box.min[i] && v <= w.box.max[i])).toBe(true);
+    }
     expect(atlas.stops.map((s) => s.at)).toEqual(PLATFORMS.map((p) => p.at));
     expect(new Set(atlas.pieces.map((p) => p.zone))).toEqual(new Set([0, 1, 2, 3, 4, 5]));
     for (const a of POINTS) {

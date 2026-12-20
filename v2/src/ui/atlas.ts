@@ -2,7 +2,7 @@
 // stops, what stands out, and the Districts that are still shut, as the city's plan has them. All of it is read from the
 // layouts and the plan when the first map is drawn, and nothing here is a number of the city's.
 import PLAN from '../../../docs/v2/city-plan.json';
-import { DISTRICTS, RAIL } from '../ground/atlas';
+import { DISTRICTS, ORDER, RAIL } from '../ground/atlas';
 import { PLATFORMS } from '../ground/stack-rail';
 import type { HandCity } from '../ground/city';
 import type { FlatData } from '../ground/flat-nav';
@@ -44,13 +44,35 @@ function rounded(path: readonly P3[], r: number): P3[] {
   return out;
 }
 
-export function atlasOf(city: HandCity, floors: FlatData): Atlas {
-  const open = new Set(city.places.map((p) => p.id)), plan = new Map(PLAN.districts.map((d) => [d.id, d]));
+/** The six playable places lead in mesh order. The remaining 25 are
+ * reservations in the city's frame, never a source of navmesh targets. */
+export function stackWards(city: Pick<HandCity, 'places'>): Ward[] {
+  const { offset: [dx, dz], places } = PLAN.stack;
+  const rows = places.map(d => {
+    const district = ORDER.find(k => k === d.id);
+    const id = district ? DISTRICTS[district].id : d.id;
+    const p = city.places.find(a => a.id === id);
+    const { min: [x,y,z], size: [w,h,l] } = d.box;
+    const min: P3 = [x-dx, y, z-dz], max: P3 = [x+w-dx, y+h, z+l-dz];
+    const heart: P3 = [x+w/2-dx, d.middle, z+l/2-dz];
+    return { id, name: d.name, zh: d.zh, first: d.levels[0], last: d.levels[1],
+      open: !!p, at: p?.spawn.at ?? heart, box: p?.box ?? {min, max}, line: d.landmark };
+  });
+  return [...city.places.map(p => rows.find(w => w.id === p.id)!), ...rows.filter(w => !w.open)];
+}
+
+function originalWards(city: HandCity, open: ReadonlySet<string>): Ward[] {
+  const plan = new Map(PLAN.districts.map((d) => [d.id, d]));
   const ward = (id: string): Ward => {
     const d = plan.get(id)!, p = city.places.find((q) => q.id === id), min = d.box.min as unknown as P3, size = d.box.size;
-    return { id, name: p?.name ?? d.name, zh: p?.zh ?? d.zh, open: !!p, first: city.stack && id===DISTRICTS.steps.id ? 3 : d.levels[0], last: d.levels[1], at: city.stack && p ? p.spawn.at : d.heart as unknown as P3, box: p?.box ?? { min, max: [min[0] + size[0], min[1] + size[1], min[2] + size[2]] }, line: d.idea };
+    return { id, name: p?.name ?? d.name, zh: p?.zh ?? d.zh, open: !!p, first: d.levels[0], last: d.levels[1], at: d.heart as unknown as P3, box: p?.box ?? { min, max: [min[0] + size[0], min[1] + size[1], min[2] + size[2]] }, line: d.idea };
   };
-  const wards = [...city.places.map((p) => ward(p.id)), ...PLAN.districts.filter((d) => !open.has(d.id)).map((d) => ward(d.id))];
+  return [...city.places.map((p) => ward(p.id)), ...PLAN.districts.filter((d) => !open.has(d.id)).map((d) => ward(d.id))];
+}
+
+export function atlasOf(city: HandCity, floors: FlatData): Atlas {
+  const open = new Set(city.places.map((p) => p.id));
+  const wards = city.stack ? stackWards(city) : originalWards(city, open);
   const order = new Map(city.places.map((p, i) => [p as unknown, i])), zone = (x: number, y: number, z: number): number => order.get(city.at({ x, y, z })) ?? -1;
   const rail = rounded(city.stack ? RAIL.line : LINE, BEND);
   const stops: [string, { at: readonly number[] }][] = city.stack
