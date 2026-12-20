@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T21:49:09.879149+00:00",
+  "updated": "2026-12-20T21:50:52.083612+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -13494,10 +13494,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original independently authored architectural prototype",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/vertical-courts",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-court-bay-v2",
       "preview": null,
-      "acceptance": "Metric socket/clearance notes, source, visual LOD proof, no game collision or structural claim."
+      "acceptance": "Metric socket/clearance notes, source, visual LOD proof, no game collision or structural claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/vertical-courts"
+      ]
     },
     {
       "id": "vertical-courts.narrow-service-landing",
@@ -27033,6 +27036,16 @@
   ],
   "packs": [
     {
+      "name": "Vertical Courts · Jade Lantern, Reed Louvre, Swallow Cage V2",
+      "desc": "One existing stacked facade target revised into three visibly distinct native architectural forms at exact 3.2 × 3.0m pitch: open curved guard and awnings, real jalousie slats and ceramic repair band, deep projecting cage and corrugated hood. Six actual native GLBs (15,944/6,684; 15,620/4,792; 12,148/5,004 triangles), 8–10 draws; real shallow interior geometry and transmission glazing, 348–1,542 aperture-ray depths of 1,798 per tier and 12/12 solid controls. Native exact rebuild after deterministic index ordering. Separate stage, not gameplay or approved AAA quality.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-court-bay-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 6,
+      "preview": "previews/ultra-court-bay-v2-1.webp",
+      "morePreviews": []
+    },
+    {
       "name": "Four Winds · pedestrian pavilion V2",
       "desc": "Existing Dragon Gate Square shade pavilion remastered from simple tent into a four-post hip-and-gable shelter, real overlapping clay pan tiles, curved eaves, copper hip tips, pierced sun wheels, bracketed columns and two separate slatted seats. 3.223 × 3.510 × 3.694m; two native 78,270 / 20,616 triangle GLBs, 99/99 open travel probes, 12 post and 25 roof controls. Actual gable aperture, zero validator issues. Standalone art, not real-world structural certification.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-four-winds-pavilion-v2",
@@ -27040,17 +27053,21 @@
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-four-winds-pavilion-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-four-winds-pavilion-v2-2.webp"
+      ]
     },
     {
       "name": "Cinnabar Court · two-flight fire escape V2.1",
-      "desc": "Existing balcony-access fire escape, matched 16 step elevations, 3 landings, 6 wall sockets and all 57 walking-height probes. V2.1 adds 32 folded seats spanning tread and pitched stringer: 64/64 contact probes on both LODs, 128 additional tray/flange interface hits, prior route/headspace/128 tread openings pass. Two actual 54,230 / 27,702 triangle GLBs, no validator findings. Earlier V2 hero pending replacement; old source retained, V2.1 recommended. Static art, not real-world structural certification or game navigation.",
+      "desc": "Existing balcony-access fire escape, matched 16 step elevations, 3 landings, 6 wall sockets and all 57 walking-height probes. V2.1 adds 32 folded seats spanning tread and pitched stringer: 64/64 contact probes on both LODs, 128 additional tray/flange interface hits, prior route/headspace/128 tread openings pass. Two actual 54,230 / 27,702 triangle GLBs, no validator findings. Corrected native hero and matched overview supplied; old source retained, V2.1 recommended. Static art, not real-world structural certification or game navigation.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cinnabar-switchback-v2",
-      "status": "V2.1 corrected revision / new renders underway",
+      "status": "V2.1 corrected revision / validated near and mid",
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-cinnabar-switchback-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-cinnabar-switchback-v2-2.webp"
+      ]
     },
     {
       "name": "Step Drain 18 · wall drainage V2",
