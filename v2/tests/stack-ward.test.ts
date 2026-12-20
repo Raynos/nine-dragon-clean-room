@@ -35,7 +35,9 @@ describe('Water Gate and Noodle Court', () => {
     walk(32, -30, 7);
     walk(...WARD_POWER[1].at);
     walk(32, -30, 6.79);
-    walk(44, -30, 6.79);
+    walk(42.12, -30, 6.79);
+    walk(43.15, -30, 5.1);
+    walk(44.85, -30, 5.1);
     walk(...WARD_POWER[0].at);
     walk(...WARD_POWER[2].at);
     walk(42, -30, -13);

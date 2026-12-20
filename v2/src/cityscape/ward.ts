@@ -8,6 +8,7 @@ import { abs, attribute, float, step, uniform } from '../look/tsl';
 import { EVAC, WARD_POWER } from '../places/stack/ward';
 import { BOTH, CIRCLE, JADE, LINEN, STEEL, workshopMetal } from './hoist';
 import { legends } from './plates';
+import { dentistry, rowSigns, waterGate } from './ward-street';
 import { hookEye } from './yard';
 
 export type Battery = {
@@ -15,6 +16,8 @@ export type Battery = {
   phase: 'idle' | 'blackout' | 'manual' | 'restored';
   seconds: number;
   at: Vec | null;
+  liftReady?: boolean;
+  theatreLit?: boolean;
 };
 const PI = Math.PI, IRON = 0x293033, RED = 0xb42719, BRASS = 0xb98748;
 const WHITE = 0xddd9c2, MINT = 0x63908a, GOLD = 0xd7a34d, DARK = 0x191c1f;
@@ -32,7 +35,7 @@ function service() {
 
 function controls(g: Geo, lamp: Geo, handles: THREE.Group, paint: THREE.Material) {
   for (const [i, { x, z, d }] of WARD_POWER.entries()) {
-    const yaw = d * PI / 2, lever = new Geo();
+    const yaw = d ? d * PI / 2 : PI, lever = new Geo();
     g.at(x, ground, z, yaw); lamp.at(x, ground, z, yaw);
     g.hex(IRON).post(.834, .213, .573);
     g.hex(i ? MINT : RED).post(.738, 1.277, .485, 0, .204);
@@ -151,18 +154,26 @@ export class Ward {
   private readonly circuit = service();
   private readonly handles = new THREE.Group();
   private readonly car: THREE.Mesh;
+  private readonly curtain: THREE.Mesh;
   private last = 0;
   constructor(scene: THREE.Scene, private phone: boolean) {
     this.group.name = 'Taiping Ward';
     this.group.position.y = SQUARE_Y;
     const paint = workshopMetal(), g = new Geo(), lamp = new Geo();
+    const cloth = new Geo(), shops = new Geo();
+    waterGate(shops, lamp, phone);
+    dentistry(shops, lamp, cloth, phone);
+    this.curtain = new THREE.Mesh(cloth.build(), paint);
+    this.curtain.scale.y = .036;
+    this.group.add(this.curtain, new THREE.Mesh(shops.build(), paint));
+    rowSigns(this.group);
     controls(g, lamp, this.handles, paint);
     theatre(g, lamp);
     this.car = evacuation(g, lamp, paint);
     this.group.add(new THREE.Mesh(g.build(), paint), new THREE.Mesh(lamp.build(), this.circuit.light), this.handles, this.car);
     legends(this.group, [
       ['手動', 'Manual', 31.234, -29.391, 0, .691, PI / 2, 'gold'],
-      ['電源', 'Power', 44.706, -29.391, 5, .691, -PI / 2, 'gold'],
+      ['電源', 'Power', 44, -29.391, 5.706, .691, PI, 'gold'],
       ['升降機', 'Lift brake', 44.726, -29.391, -8, .691, -PI / 2, 'gold'],
       ['手術室', 'Theatre', 30.294, -26.832, 0, 3.871, PI / 2, 'jade'],
       ['救護梯', 'Evacuation lift', 46.191, -26.754, -6.075, 2.379, -PI / 2, 'wine'],
@@ -174,9 +185,12 @@ export class Ward {
     this.group.visible = Math.hypot(eye.x - 27, eye.y - 224, eye.z + 9) < (this.phone ? 88 : 117);
     if (!this.group.visible) return;
     const phase = battery?.phase ?? 'idle', out = phase === 'blackout' || phase === 'manual';
-    const lift = !out || battery?.power === 'lift', theatre = !out || battery?.power === 'theatre';
+    const lift = battery?.liftReady ?? (!out || battery?.power === 'lift');
+    const theatre = battery?.theatreLit ?? (!out || battery?.power === 'theatre');
     const dt = Math.min(.121, Math.max(0, seconds - this.last));
     this.last = seconds;
+    this.curtain.scale.y += ((blackout ? 1 : .036) - this.curtain.scale.y) * (1 - Math.exp(-dt * 6.8));
+    this.curtain.position.y = -27.384 * (1 - this.curtain.scale.y);
     this.circuit.lift.value = lift ? 1 : 0;
     this.circuit.room.value = theatre ? 1 : 0;
     this.circuit.warn.value = out || blackout ? .671 + .307 * Math.sin(seconds * 8.71) : 0;

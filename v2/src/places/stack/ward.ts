@@ -5,7 +5,7 @@ import type { Build } from '../build';
 import { awning, flats, line, pendant, pipes, shop, sign, stall, supper, X, Z } from './streets';
 
 export const WARD_POWER = [
-  { id: 'board', at: [44, -30, 5], x: 45.05, z: 5, d: -1 },
+  { id: 'board', at: [44, -30, 5], x: 44, z: 6.05, d: 0 },
   { id: 'theatre', at: [32, -30, 0], x: 30.89, z: 0, d: 1 },
   { id: 'lift', at: [44, -30, -8], x: 45.07, z: -8, d: -1 },
 ] as const;
@@ -64,8 +64,10 @@ function dentist(b: Build) {
 
 function noodleCourt(b: Build) {
   const lo = F - 30, hi = F - 20;
-  for (const { x, z } of WARD_POWER)
-    b.box('metal', [x - .291, x + .291], [lo, lo + 1.583], [z - .419, z + .419], { ghost: true });
+  for (const { x, z, d } of WARD_POWER) {
+    const dx = d ? .291 : .419, dz = d ? .419 : .291;
+    b.box('metal', [x - dx, x + dx], [lo, lo + 1.583], [z - dz, z + dz], { ghost: true });
+  }
   const { x, z, w, d } = EVAC;
   b.box('metal', [x - w / 2, x + w / 2], [lo, hi + 3.319], [z - d / 2, z + d / 2], { ghost: true });
   const a = x - w / 2, c = x + w / 2, rear = z + d / 2;
