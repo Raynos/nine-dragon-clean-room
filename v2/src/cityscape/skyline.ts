@@ -10,6 +10,7 @@ import { Skin, along, type Face } from './faces';
 import { paint } from './paint';
 import { bays, details, type DistrictDetail } from './relief';
 import { landmarks } from './landmarks';
+import { highStreet, liftHeight } from './high-street';
 
 const finishes = [0xffefd6, 0xe7e4dc, 0xca9a87, 0x8dbfc1, 0xc4b8a0, 0xffefa8, 0xe8f1ee, 0xcbc3b9].map((c) => new THREE.Color(c));
 const amber = new THREE.Color(0xbc8261), copper = new THREE.Color(0xdb7649);
@@ -101,6 +102,7 @@ export class Skyline {
   private readonly skin: Skin;
   private readonly pieces: DistrictDetail[];
   private readonly range: number;
+  private readonly street: ReturnType<typeof highStreet>;
   private readonly marks: ReturnType<typeof landmarks>;
   private readonly eye = new THREE.Vector3();
 
@@ -138,6 +140,8 @@ export class Skyline {
       this.group.add(reverse);
       this.back.push(reverse);
     }
+    this.street = highStreet(trim, phone);
+    this.group.add(this.street.fixed, this.street.lift);
     this.marks = landmarks(inside, trim, phone, look?.atlas);
     this.group.add(this.marks.marks, this.marks.fan, this.marks.skyline);
     if (this.marks.signs) this.group.add(this.marks.signs);
@@ -152,6 +156,7 @@ export class Skyline {
     const enclosed = this.skin.inside(eye.x, eye.y, eye.z);
     for (const mesh of this.back) mesh.visible = enclosed;
     for (const p of this.pieces) p.mesh.visible = p.box.distanceToPoint(this.eye) < this.range;
+    this.street.lift.position.set(-56.35, liftHeight(seconds), -26.16);
     this.marks.skyline.visible = eye.y >= 310;
     this.marks.fan.visible = this.eye.distanceToSquared(this.marks.fan.position) < 130 ** 2;
     this.marks.fan.rotation.z = -seconds * 0.78;

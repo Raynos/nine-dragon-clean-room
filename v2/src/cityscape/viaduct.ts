@@ -153,10 +153,12 @@ export function platform(p: Stop, index: number): THREE.BufferGeometry {
     g.hex(IRON).at(u, 3.94, edge + width - 0.59, 0, 0.93).box(0.18, 1.93, 0.21).pop();
     g.hex(RED).cyl(0.089, 0.089, 4.23, 8, u - 0.31, 0, edge + width + 0.12);
   }
-  hanging(g, index, 0, edge + 0.62, 3.47, 0, 4.78, 1.09, 1.4);
+  // The shoulder camera passes the platform edge at +3.3 m as a car
+  // departs. Keep the underside of every board above the moving lens.
+  hanging(g, index, 0, edge + 0.62, 3.92, 0, 4.08, 0.93, 1.4);
   for (const d of [-1, 1]) {
-    hanging(g, 4 + index, d * PITCH, edge + 0.62, 3.58, 0, 3.46, 0.83, 1.08);
-    hanging(g, d === 1 ? index : EXIT, d * 6.42, middle, 3.49, Math.PI / 2, 2.95, 0.81, 1.47);
+    hanging(g, 4 + index, d * PITCH, edge + 0.62, 3.88, 0, 3.46, 0.83, 1.08);
+    hanging(g, d === 1 ? index : EXIT, d * 6.42, middle, 3.81, Math.PI / 2, 2.33, 0.64, 1.47);
   }
   g.pop();
   return g.build();

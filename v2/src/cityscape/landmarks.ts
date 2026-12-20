@@ -28,10 +28,10 @@ const SIGNS: Socket[] = [
 class Boards {
   private g = new Geo();
 
-  put(atlas: SignAtlas, shell: Geo, f: Face, x: number, y: number, z: number, id: string, span: number): void {
+  put(atlas: SignAtlas, shell: Geo, yaw: number, x: number, y: number, z: number, id: string, span: number): void {
     const rect = atlas.rect(id), w = span * Math.min(1, rect.aspect), h = span / Math.max(1, rect.aspect);
     const half = w / 2, tall = h / 2;
-    shell.at(x, y, z, yawOf(f));
+    shell.at(x, y, z, yaw);
     for (const d of [-1, 1]) {
       const p = 0.875 * tall * d;
       shell.hex(IRON).box(w * 0.87, 0.21, 1.16, 0, p, 0.56, NZ);
@@ -46,7 +46,7 @@ class Boards {
     }
     shell.pop();
     const g = this.g;
-    g.at(x, y, z, yawOf(f)).color(lamp ? 2.35 : 1.15, 0, 0)
+    g.at(x, y, z, yaw).color(lamp ? 2.35 : 1.15, 0, 0)
       .rectZ(-half, -tall, half, tall, 1.23).pop();
     for (let k = g.face.length - 16; k < g.face.length; k += 4) {
       g.face[k] = rect.u + rect.du * g.face[k] / w;
@@ -167,7 +167,11 @@ export function landmarks(faces: Face[], material: THREE.Material, phone: boolea
       const a = x - f.at[0], b = y - f.at[1], c = z - f.at[2], at = a * f.u[0] + c * f.u[2];
       return a * f.n[0] + c * f.n[2] === 0 && at > 0 && at < f.w && b > 0 && b < f.h;
     });
-    if (wall) boards.put(atlas, g, wall, x, y, z, id, span);
+    if (wall) boards.put(atlas, g, yawOf(wall), x, y, z, id, span);
+  }
+  if (atlas) {
+    boards.put(atlas, g, -Math.PI / 2, -55.81, 262.03, -30.12, 'carter', 4.7);
+    boards.put(atlas, g, -Math.PI / 2, -55.81, 284.36, -30.12, 'kowloon-cyan', 10.7);
   }
   clock(g);
   const fan = turbine(g, material);

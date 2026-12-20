@@ -46,6 +46,11 @@ export class Skin {
         for(let i=cell(Math.min(a.x,b.x),0);i<=cell(Math.max(a.x,b.x),0);i++)
           for(let j=cell(a.y,1);j<=cell(b.y,1);j++)this.solid[index(i,j,k)]=0;
     }
+    // The two street towers carry the service lines over Pigeon Roofs.
+    // Keep the gap between the existing returns open to the upper crossing.
+    for (let x = -95; x < -70; x += pitch) for (let z = -35; z < -20; z += pitch)
+      for (let y = 285; y < 500; y += pitch)
+        this.solid[index((x - base[0]) / pitch, y / pitch, (z - base[2]) / pitch)] = 0;
     // The clock face and glazed canopy rise above Clock Yard's ceiling
     // reservation. Open the roof over that part of the yard.
     for (let x = 15; x < 35; x += pitch) for (let z = -40; z < -20; z += pitch) {
