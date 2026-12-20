@@ -13,6 +13,7 @@ import { frontRelief, pickFront } from './fronts';
 import { serviceWall } from './service-wall';
 import { ascent } from '../cityscape/ascent';
 import { laundryWalk } from '../cityscape/laundry-walk';
+import { roofRun } from '../cityscape/roof-run';
 import { broadcastCabinet, noodleGallery, stationFront } from '../cityscape/workrooms';
 import type { Look } from './index';
 import { MESH } from './surface';
@@ -193,6 +194,7 @@ export function dressInto(look: Look, input: PlaceInput, o: { seed?: number; fla
     ascent(small, look, chunk, 'square', input);
     noodleGallery(small, look, chunk);
     laundryWalk(small,look);
+    roofRun(small,look,input);
     broadcastCabinet(small, phone);
   }
   if (look.day.field && input.id === 'through-tower-station') {
