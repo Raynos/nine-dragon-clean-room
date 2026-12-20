@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T22:30:17.049473+00:00",
+  "updated": "2026-12-20T22:32:51.263980+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -12460,10 +12460,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Distinct authored production target; first pass, not approved final art",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/flower-vendor",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-three-ferry-lantern-rack-v2",
       "preview": null,
-      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes."
+      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/flower-vendor"
+      ]
     },
     {
       "id": "flower-vendor.packaged-incense-display",
@@ -27128,6 +27131,16 @@
     }
   ],
   "packs": [
+    {
+      "name": "Three Ferry · flower merchant lantern rack V2",
+      "desc": "Existing FV06 merchant rack remastered: three distinct, hand-illustrated carp/heron/ferry paper shades, 28 physical longitudinal bamboo ribs plus hoops, independently shaped silhouettes and real suspension. Near 95,302 /mid 31,638 triangles, six mesh nodes and 23 primitives; four embedded original maps, three transmission factors, no baked emissive shader or light. Byte-identical source rebuild and Khronos zero errors/warnings. Real native proof, game lighting not integrated.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-three-ferry-lantern-rack-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-three-ferry-lantern-rack-v2-1.webp",
+      "morePreviews": []
+    },
     {
       "name": "Starling House · worker bunk pillow V2",
       "desc": "Existing worker-flat pillow rebuilt with original sewn case, physical envelope cuff opening and 52mm recessed insert, embroidered starlings and 83mm modeled head depression. Optional bedding-fit morph clears 651/651 original bunk support rays per tier. Near 55,504 /mid 14,440 triangles, two draws each, byte-identical rebuild and Khronos zero errors/warnings/infos. Real native preview; fabric creases stylized, no cloth simulation or game integration claim.",
