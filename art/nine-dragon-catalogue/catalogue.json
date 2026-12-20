@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T22:09:41.875495+00:00",
+  "updated": "2026-12-20T22:12:00.900573+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -6520,10 +6520,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shared-landing",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-river-reed-hanging-towel-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shared-landing"
+      ]
     },
     {
       "id": "micro-apartments.soap-dish",
@@ -13558,10 +13561,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original independently authored architectural prototype",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/vertical-courts",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-dragonfly-court-landing-v2",
       "preview": null,
-      "acceptance": "Metric socket/clearance notes, source, visual LOD proof, no game collision or structural claim."
+      "acceptance": "Metric socket/clearance notes, source, visual LOD proof, no game collision or structural claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/vertical-courts"
+      ]
     },
     {
       "id": "corner-blocks.chamfer-corner-retail-frontage",
@@ -27081,6 +27087,26 @@
   ],
   "packs": [
     {
+      "name": "River Reed · jacquard hanging towel V2",
+      "desc": "Existing shared-landing towel remastered against the original 0.44 ×0.58m fixture and 48mm rail mount. Original heron jacquard, asymmetric draped falls, sewn turnover, linked fringe and worked selvages. Two native 69,044 /16,128 triangle GLBs, two draws, 36mm fold relief, native turnover clearance and zero Khronos diagnostics, byte-repeatable source. Static cloth, not fluid/cloth simulation.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-river-reed-hanging-towel-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-river-reed-hanging-towel-v2-1.webp",
+      "morePreviews": []
+    },
+    {
+      "name": "Dragonfly Court 08 · narrow service landing V2",
+      "desc": "Existing narrow service landing remastered within original 2.75 ×1.05m floor and 2.16m wall bracket pitch, genuine three open fan rail panels, physical drain slots, weathered cabinet and 19 veined planter blades. Two native 37,166 / 16,788 triangle GLBs, exact deck/bracket positions; native calibrated hole and solid checks, byte-identical source and zero validator issues. Static art, not structural certification.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-dragonfly-court-landing-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-dragonfly-court-landing-v2-1.webp",
+      "morePreviews": []
+    },
+    {
       "name": "Plum Vein · hollow apothecary mortar V2",
       "desc": "Existing apothecary mortar/pestle reauthored into original fluted greenstone basin, actual open spout, deliberate repaired seam and bronze staples, shaped oilwood/stone pestle. Two native 23,418 /12,026 triangle GLBs; 92mm minimum cavity, zero sampled bowl/pestle intersections and measured 0.30–0.33mm inner clearance, original placement socket retained. Two exact source rebuilds and zero validator errors/warnings. Static standalone art.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-plum-vein-mortar-v2",
@@ -27088,7 +27114,11 @@
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-plum-vein-mortar-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-plum-vein-mortar-v2-2.webp",
+        "previews/ultra-plum-vein-mortar-v2-3.webp",
+        "previews/ultra-plum-vein-mortar-v2-4.webp"
+      ]
     },
     {
       "name": "Yellowline Quarry · platform-edge tiles V2",
@@ -27113,7 +27143,8 @@
       "actualGLBCount": 2,
       "preview": "previews/ultra-moon-bay-carriage-v2-1.webp",
       "morePreviews": [
-        "previews/ultra-moon-bay-carriage-v2-2.webp"
+        "previews/ultra-moon-bay-carriage-v2-2.webp",
+        "previews/ultra-moon-bay-carriage-v2-3.webp"
       ]
     },
     {
@@ -27126,7 +27157,10 @@
       "preview": "previews/ultra-foundry-walk-rainway-v2-1.webp",
       "morePreviews": [
         "previews/ultra-foundry-walk-rainway-v2-2.webp",
-        "previews/ultra-foundry-walk-rainway-v2-3.webp"
+        "previews/ultra-foundry-walk-rainway-v2-3.webp",
+        "previews/ultra-foundry-walk-rainway-v2-4.webp",
+        "previews/ultra-foundry-walk-rainway-v2-5.webp",
+        "previews/ultra-foundry-walk-rainway-v2-6.webp"
       ]
     },
     {
