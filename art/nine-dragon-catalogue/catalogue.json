@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T19:34:36.422395+00:00",
+  "updated": "2026-12-20T19:35:53.691669+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -6069,10 +6069,10 @@
         "Spire Foot"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-spire-foot-fittings",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -6085,10 +6085,10 @@
         "Spire Foot"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-spire-foot-fittings",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -6117,10 +6117,10 @@
         "Spire Foot"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-spire-foot-fittings",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -6133,10 +6133,10 @@
         "Spire Foot"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-spire-foot-fittings",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -6181,10 +6181,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-spire-foot-fittings",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -7541,10 +7541,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-street-seating-and-rain",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -7557,10 +7557,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-street-seating-and-rain",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -7573,10 +7573,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-street-seating-and-rain",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -7589,10 +7589,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-street-seating-and-rain",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -7653,10 +7653,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-street-seating-and-rain",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -26852,6 +26852,25 @@
     }
   ],
   "packs": [
+    {
+      "name": "Street seating and rain shelter clutter",
+      "desc": "Five original small city props: realistic worn stool, folding chair, pierced umbrella stand, folded parasol and dustpan. Independently checked LOD exports, editable source and actual native images.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-street-seating-and-rain",
+      "status": "canonical target remaster / source checkpoint",
+      "preview": "previews/ultra-street-seating-and-rain-1.webp",
+      "morePreviews": [
+        "previews/ultra-street-seating-and-rain-2.webp",
+        "previews/ultra-street-seating-and-rain-3.webp"
+      ]
+    },
+    {
+      "name": "Spire Foot: metal fins, access deck and wayfinding",
+      "desc": "Four original district finishing props plus original rumpled apartment duvet. Ten validated near/mid GLBs, 312 true solid/open checks, editable source, studio renders.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-spire-foot-fittings",
+      "status": "canonical target remaster / source checkpoint",
+      "preview": "previews/ultra-spire-foot-fittings-1.webp",
+      "morePreviews": []
+    },
     {
       "name": "Apartment Memories: morning clock, photo and calendar",
       "desc": "Three distinct original home props: sculpted enamel clock, framed fictional AI-generated family picture texture and procedural original wall calendar. Six independent LOD exports, editable source including high-quality bitmap master, native geometry checks and actual studio proof.",
