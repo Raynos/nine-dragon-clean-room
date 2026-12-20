@@ -365,7 +365,8 @@ export class Play {
           e.step.goal.id === 'the-wheel') checkpoint();
       });
     }
-    const now = (): void => void keeper.keep(game.kept());
+    // Leaving the title for a finale replay keeps both saved slots exactly as they were.
+    const now = (): void => { if (cover.playing) keeper.keep(game.kept()); };
     game.on((e) => { if (e.type === 'step' || e.type === 'quest_done' || e.type === 'level') this.dirty = true; });
     // a phone tells a page that it is hidden, and often nothing after that
     document.addEventListener('visibilitychange', () => { if (document.hidden) now(); });

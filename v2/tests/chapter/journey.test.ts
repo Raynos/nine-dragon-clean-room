@@ -153,7 +153,8 @@ it('walks the full main story from the Square to the last train with ordinary co
   const snapshots = new Map<string, string>(), extra: Record<string, string> = {};
   const bosses = SAVE_REPORT ? new Map<string, BossSave>() : undefined;
   const finished = await play(await walk(SEED), false, undefined, snapshots, SAVE_REPORT ? extra : undefined, bosses);
-  expect(finished.game.log.save.flags).toEqual(expect.arrayContaining(['han-spared', 'hawk-spared', 'pursue-ma']));
+  expect(finished.game.log.save.flags).toEqual(expect.arrayContaining(['day-fishing', 'day-off', 'han-spared', 'hawk-spared', 'pursue-ma']));
+  expect(finished.game.log.flag('day-no')).toBe(false);
   expect([...snapshots.keys()]).toEqual(MAIN.flatMap(q => q.steps.map(step => `${q.id}/${step.text}`)));
   if (bosses) {
     expect([...bosses.keys()]).toEqual(['west-market:han/0', 'west-market:han/1', 'taiping-ward:mask/0',
@@ -194,7 +195,8 @@ it('plays the opposite choices, returns from a live escape save and keeps an ind
   }, 'journey');
   const snapshots = new Map<string, string>(), extra: Record<string, string> = {};
   const finished = await play(await walk(SEED), true, keeper, SAVE_REPORT ? snapshots : undefined, SAVE_REPORT ? extra : undefined);
-  expect(finished.game.log.save.flags).toEqual(expect.arrayContaining(OPPOSITE));
+  expect(finished.game.log.save.flags).toEqual(expect.arrayContaining([...OPPOSITE, 'day-off']));
+  expect(finished.game.log.flag('day-fishing')).toBe(false);
   expect(finished.game.log.flag('pursue-ma')).toBe(false);
   expect(keeper.keep(finished.game.kept())).toBe(true);
   const original = disk.get('journey'), fork = disk.get('journey.before-finale');

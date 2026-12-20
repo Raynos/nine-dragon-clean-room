@@ -189,6 +189,8 @@ design leaves the solution open. Passing the tests alone cannot award a 9.
 
 ## Evidence behind these checks
 
+[Production save and restart audit](STABILITY.md) provides the reproducible P5 browser checks and focused recovery tests.
+
 [Handoff](../HANDOFF.md), [Square One](../SQUARE-ONE.md) and
 [Dead Drop](../DEAD-DROP.md) govern scope, lighting, missions, optional
 play and the HUD. [Polish](../POLISH.md) supplies camera, movement, combat

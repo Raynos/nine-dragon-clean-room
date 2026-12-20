@@ -114,7 +114,7 @@ async function browser() {
 
 function observe(saveKey, settingKey, forkKey, auditKey, fixture, checkpoint, seededSettings) {
   localStorage.removeItem(auditKey);
-  if (fixture) {
+  if (fixture && !new URLSearchParams(location.search).has('replay')) {
     localStorage.setItem(saveKey, fixture);
     localStorage.setItem(settingKey, seededSettings);
     if (checkpoint) localStorage.setItem(forkKey, checkpoint);
@@ -124,16 +124,24 @@ function observe(saveKey, settingKey, forkKey, auditKey, fixture, checkpoint, se
     const w = window.__city, game = w?.play?.game;
     if (!game) return null;
     const { hero, fight, save } = game, tracked = game.log.tracked(), p = hero.pos;
+    const courier = w.play.courier;
+    const hasParcel = socket => courier.sockets[socket].children.some(o => o.name === 'sealed-case');
+    const { boss } = fight;
     return {
       quest: tracked?.quest.id ?? null, step: tracked?.step.text ?? null,
-      quests: save.quests, progress: save.progress, gear: save.gear, weapons: save.weapons,
+      quests: save.quests, progress: save.progress, gear: save.gear, weapons: fight.fighter.keepWeapons(),
       lifts: save.lifts,
       hp: fight.fighter.hp, maxHp: fight.fighter.maxHp, spot: save.spot, pos: { ...p },
+      boss: boss.foe?.awake ? { den: boss.foe.den, part: boss.part, hp: boss.foe.hp } : null,
       grounded: hero.grounded, floor: !!w.place.phys.cast(p.x, p.y + .15, p.z, 0, -1, 0, .65, 1),
       time: game.time, seconds: save.seconds, framed: game.framed, paused: w.play.paused,
-      box: !!game.box, over: game.over, settings: localStorage.getItem(settingKey),
+      box: !!game.box, reply: game.box?.now?.id ?? null, choosing: !!game.box?.choices,
+      prompt: game.prompt?.text ?? null, over: game.over, settings: localStorage.getItem(settingKey),
+      caseMount: hasParcel('hook') ? 'hook' : hasParcel('back') ? 'back' : null,
+      wornModel: courier.meshes.some(m => m.name === 'fittings'),
       primary: localStorage.getItem(saveKey), fork: localStorage.getItem(forkKey),
       miniHidden: document.body.classList.contains('no-mini'),
+      captionScale: document.getElementById('game')?.style.getPropertyValue('--words'),
     };
   };
   window.__p5State = state;
@@ -159,15 +167,35 @@ async function key(tab, code, value, ms = 0) {
   if (ms) await delay(ms);
   await tab.page('Input.dispatchKeyEvent', { type: 'keyUp', code, key: value });
 }
-async function click(tab, selector, prefixText) {
-  const point = await waitFor(prefixText, () => tab.eval(`(() => {
+
+async function walk(tab, near = null) {
+  const step = await tab.eval(`(() => {
+    const w = window.__city, p = w.hero.pos, game = w.play.game;
+    const c = Math.cos(w.cam.yaw), s = Math.sin(w.cam.yaw);
+    const dirs = [['w', -s, -c], ['s', s, c], ['d', c, -s], ['a', -c, s]];
+    const destination = ${JSON.stringify(near)};
+    if (destination) {
+      const q = game.at(destination);
+      const toward = ([, x, z]) => x * (q.x - p.x) + z * (q.z - p.z);
+      dirs.sort((a, b) => toward(b) - toward(a));
+    }
+    return dirs.find(([, x, z]) => game.nav.lineClear(p, { x: p.x + x, y: p.y, z: p.z + z }))?.[0];
+  })()`);
+  if (!step) return false;
+  await key(tab, 'Key' + step.toUpperCase(), step, 200);
+  return true;
+}
+
+async function click(tab, selector, prefixText = '') {
+  const point = await waitFor(prefixText || selector, () => tab.eval(`(() => {
     const title = document.querySelector('#title');
     if (title?.innerText.includes('The city did not open')) throw Error(title.innerText);
     const b = [...document.querySelectorAll(${JSON.stringify(selector)})].find(e => e.textContent.startsWith(${JSON.stringify(prefixText)}));
-    if (!b) return null;
+    if (!b || b.disabled) return null;
+    b.scrollIntoView({ block: 'nearest' });
     const r = b.getBoundingClientRect();
     return r.width && r.height ? { x: r.x + r.width / 2, y: r.y + r.height / 2 } : null;
-  })()`));
+  })()`), prefixText.startsWith('Continue') || prefixText.startsWith('Replay') ? 90_000 : 5000);
   for (const type of ['mousePressed', 'mouseReleased']) {
     await tab.page('Input.dispatchMouseEvent', { ...point, type, button: 'left', clickCount: 1 });
   }
@@ -178,19 +206,30 @@ function compare(actual, raw) {
   for (const field of ['quests', 'progress', 'gear', 'weapons', 'lifts']) deepStrictEqual(actual[field], expected[field], field);
   deepStrictEqual(actual.settings, settings, 'settings');
   ok(actual.miniHidden, 'the kept map preference reached the HUD');
+  deepStrictEqual(actual.captionScale, '1.35', 'the kept caption size reached the HUD');
   deepStrictEqual(actual.hp, actual.maxHp, 'health on arrival at a checkpoint');
+  if (expected.quests.done.includes('forty-thousand')) ok(actual.over, 'the completed city opens for further exploration');
   ok(Math.hypot(actual.pos.x - actual.spot.at.x, actual.pos.y - actual.spot.at.y, actual.pos.z - actual.spot.at.z) < 1,
     'the Courier appeared at the decoded checkpoint');
 }
 
-async function play(tab, raw, fixture, fork, replay = false) {
-  const { identifier } = await tab.page('Page.addScriptToEvaluateOnNewDocument', {
+async function watch(tab, fixture, fork) {
+  return tab.page('Page.addScriptToEvaluateOnNewDocument', {
     source: `(${observe.toString()})(${[SAVE, SETTINGS, FORK, AUDIT, fixture ?? null, fork ?? null, settings].map(x => JSON.stringify(x)).join(',')})`,
   });
-  const here = new URL(address);
-  if (replay) here.searchParams.set('replay', 'finale');
-  await tab.page('Page.navigate', { url: here.href });
+}
+
+async function play(tab, raw, fixture, { replay = false, coat, reply, boss } = {}) {
+  const { identifier } = await watch(tab, fixture, null);
+  await tab.page('Page.navigate', { url: address.href });
   await click(tab, '#title .choices button', replay ? 'Replay the finale' : 'Continue');
+  if (replay) {
+    await waitFor('the finale replay', () => tab.eval(`new URLSearchParams(location.search).get('replay') === 'finale'
+      && window.__p5Start`).catch(error => {
+      if (/context/i.test(error.message)) return false;
+      throw error;
+    }));
+  }
   await tab.page('Page.removeScriptToEvaluateOnNewDocument', { identifier });
   const start = await waitFor('the start of play', () => tab.eval('window.__p5Start'));
   compare(start, raw);
@@ -198,20 +237,32 @@ async function play(tab, raw, fixture, fork, replay = false) {
     const s = window.__p5State();
     return s?.grounded && s.floor ? s : null;
   })()`), 4_000);
+  if (!standing.framed) {
+    const mount = start.quests.flags.includes('shot') ? 'hook' : 'back';
+    await waitFor('the case on the Courier', () => tab.eval(`window.__p5State()?.caseMount === ${JSON.stringify(mount)}`), 4000);
+  }
+  if (start.gear.worn.coat) {
+    await waitFor('the worn coat mounted on the Courier', () => tab.eval('window.__p5State()?.wornModel'), 4000);
+  }
+  if (boss) {
+    const resumed = await waitFor('the saved boss phase', async () => {
+      const b = await tab.eval('window.__p5State()?.boss');
+      if (b?.den === boss.den) return b.part === boss.part ? b : null;
+      await walk(tab, boss.den);
+      return null;
+    }, 9000);
+    deepStrictEqual(resumed.hp, boss.hp, 'the opponent has the correct checkpoint health');
+  }
   let control = standing.framed || standing.box ? 'story' : 'paused';
-  if (!standing.framed && !standing.box && !standing.paused) {
-    const walk = await tab.eval(`(() => {
-      const w = window.__city, p = w.hero.pos, c = Math.cos(w.cam.yaw), s = Math.sin(w.cam.yaw);
-      const dirs = [['w', -s, -c], ['s', s, c], ['d', c, -s], ['a', -c, s]];
-      return dirs.find(([, x, z]) => w.play.game.nav.lineClear(p, { x: p.x + x, y: p.y, z: p.z + z }))?.[0];
-    })()`);
-    if (walk) {
-      await key(tab, 'Key' + walk.toUpperCase(), walk, 200);
-      control = 'walk';
-    } else control = 'no adjacent path';
+  if (reply) {
+    await resumeReply(tab, reply);
+    control = 'reply';
+  } else if (!standing.framed && !standing.box && !standing.paused) {
+    control = await walk(tab) ? 'walk' : 'no adjacent path';
   }
   const moved = await tab.eval('window.__p5State()');
   ok(moved.time > start.time || moved.paused, 'the game ticks after Continue');
+  if (coat) await equipCoat(tab, coat);
   if (!moved.paused) await key(tab, 'Escape', 'Escape');
   const paused = await waitFor('Pause', () => tab.eval('window.__p5State()?.paused && window.__p5State()'), 5_000);
   await delay(180);
@@ -219,6 +270,27 @@ async function play(tab, raw, fixture, fork, replay = false) {
   const metres = Math.hypot(moved.pos.x - standing.pos.x, moved.pos.y - standing.pos.y, moved.pos.z - standing.pos.z);
   if (control === 'walk') ok(metres > .03 || moved.framed || moved.box || moved.paused, 'ordinary movement works after Continue');
   return { start, standing, paused, metres, control };
+}
+
+async function equipCoat(tab, item) {
+  const worn = `window.__p5State()?.gear.worn.coat?.id === ${JSON.stringify(item)}`;
+  await key(tab, 'KeyI', 'i');
+  await click(tab, `#screen .grid [data-thing="${item}"]`);
+  if (!await tab.eval(worn)) await click(tab, '#screen [data-do="wear"]');
+  await waitFor('the coat equipped from the Bag', () => tab.eval(worn), 4000);
+  await click(tab, '#screen .shut');
+}
+
+async function resumeReply(tab, reply) {
+  await waitFor('Shan nearby', async () => {
+    if (await tab.eval(`['Talk to Shan', 'Sit down with Shan'].includes(window.__p5State()?.prompt)`)) return true;
+    await walk(tab, 'dragon-gate-square:qiao');
+    return false;
+  }, 6000);
+  await key(tab, 'KeyE', 'e');
+  const heard = await waitFor('the resumed answer', () => tab.eval('window.__p5State()?.box && window.__p5State()'), 4000);
+  deepStrictEqual(heard.reply, reply, 'the spoken answer survived refresh');
+  ok(!heard.choosing, 'Shan did not ask for the answer again');
 }
 
 async function background(tab) {
@@ -235,13 +307,19 @@ async function background(tab) {
   return event;
 }
 
+function keptEnding(event, ending, checkpoint) {
+  ok(event.raw === ending, 'the original ending stayed byte-for-byte intact');
+  ok(event.fork === checkpoint, 'the replay checkpoint stayed byte-for-byte intact');
+}
+
 const prime = JSON.parse(readFileSync(prefix + '.pursue-ma.json', 'utf8'));
 const other = JSON.parse(readFileSync(prefix + '.open-gates.json', 'utf8'));
 const stepText = id => id.slice(id.indexOf('/') + 1);
 const cases = Object.entries(prime.steps).map(([id, raw]) => ({ id, raw, step: stepText(id) }));
 for (const branch of [prime, other]) {
   for (const [id, raw] of Object.entries(branch.extra)) {
-    if (id !== 'fork') cases.push({ id: `${branch.branch}/${id}`, raw });
+    const reply = id === 'shan-answer' ? branch.branch === 'pursue-ma' ? 'you.fishing' : 'you.nothing' : null;
+    if (id !== 'fork') cases.push({ id: `${branch.branch}/${id}`, raw, reply });
   }
 }
 for (const [id, raw] of Object.entries(other.steps)) {
@@ -251,26 +329,43 @@ for (const [id, raw] of Object.entries(other.steps)) {
   }
 }
 cases.push({ id: 'open-gates/replay', raw: other.extra.fork, ending: other.extra.ending });
+const earnedCoat = JSON.parse(other.extra.ending).state.gear.bag.find(item => item.base === 'plate-coat');
+if (earnedCoat) cases.push({ id: 'open-gates/wear-earned-coat', raw: other.extra.ending, coat: earnedCoat.id });
+for (const { raw, ...boss } of prime.bosses ?? []) {
+  cases.push({ id: `${boss.den}/retry-phase-${boss.part + 1}`, raw, boss });
+}
 
 let chrome = await browser();
 const restarted = new Set();
+const filters = process.env.SAVE_BROWSER_FILTER?.split(',');
 let failures = 0;
+let tested = 0;
 try {
   for (const [i, c] of cases.entries()) {
-    if (process.env.SAVE_BROWSER_FILTER && !c.id.includes(process.env.SAVE_BROWSER_FILTER)) continue;
+    if (filters && !filters.some(filter => c.id.includes(filter))) continue;
     if (process.env.SAVE_BROWSER_FROM && i < Number(process.env.SAVE_BROWSER_FROM)) continue;
     if (process.env.SAVE_BROWSER_LIMIT && i >= Number(process.env.SAVE_BROWSER_LIMIT)) break;
     let tab;
+    tested++;
     try {
       tab = await chrome.page();
-      const first = await play(tab, c.raw, c.ending ?? c.raw, c.ending ? c.raw : null, !!c.ending);
+      const replay = !!c.ending;
+      if (replay) {
+        const { identifier } = await watch(tab, c.ending, c.raw);
+        await tab.page('Page.navigate', { url: address.href });
+        await waitFor('the original ending’s title', () => tab.eval(`document.querySelector('#title .choices button')?.textContent.startsWith('Continue')`));
+        await tab.page('Page.removeScriptToEvaluateOnNewDocument', { identifier });
+        keptEnding(await background(tab), c.ending, c.raw);
+        await tab.close();
+        tab = await chrome.page();
+      }
+      const first = await play(tab, c.raw, replay ? null : c.raw, { replay, coat: c.coat, boss: c.boss });
       if (c.step) deepStrictEqual(first.start.step, c.step, 'the loaded checkpoint has the authored goal');
       const event = await background(tab);
       await tab.close();
       tab = null;
       if (c.ending) {
-        deepStrictEqual(event.raw, c.ending, 'the replay leaves the main save intact');
-        deepStrictEqual(event.fork, c.raw, 'the replay leaves its checkpoint intact');
+        keptEnding(event, c.ending, c.raw);
       } else {
         const state = JSON.parse(event.raw).state;
         for (const field of ['quests', 'progress', 'gear', 'weapons', 'lifts', 'seconds']) {
@@ -278,21 +373,26 @@ try {
         }
       }
       const mission = c.id.split('/')[0], pid = chrome.pid;
-      const restart = !restarted.has(mission);
+      const restart = replay || !!c.coat || !!c.boss || !restarted.has(mission);
       if (restart) {
         await chrome.close();
         chrome = await browser();
         ok(chrome.pid !== pid, 'Chrome really restarted');
       }
       tab = await chrome.page();
-      const second = await play(tab, c.ending ? c.raw : event.raw, null, null, !!c.ending);
-      await background(tab);
+      const second = await play(tab, c.ending ? c.raw : event.raw, null, { replay, reply: c.reply, boss: c.boss });
+      deepStrictEqual(second.start.maxHp, first.paused.maxHp, 'the loaded build has the same maximum HP');
+      if (c.coat) ok(second.start.maxHp > first.start.maxHp, 'the earned coat changes actual health');
+      const returned = await background(tab);
+      if (replay) keptEnding(returned, c.ending, c.raw);
       await tab.close();
       tab = null;
       if (restart) restarted.add(mission);
-      const row = { i, id: c.id, pid, restarted: restart, hidden: true, from: first.start.step,
+      const row = { i, id: c.id, pid, continuedPid: chrome.pid, restarted: restart, hidden: true, from: first.start.step,
         continued: second.start.step, control: second.control, metres: second.metres, hp: second.start.hp,
-        spot: second.start.spot, seededAt: JSON.parse(c.raw).state.spot };
+        spot: second.start.spot, seededAt: JSON.parse(c.raw).state.spot, caseMount: second.standing.caseMount,
+        ...(c.coat ? { coat: second.start.gear.worn.coat } : {}), ...(c.reply ? { reply: c.reply } : {}),
+        ...(c.boss ? { boss: c.boss } : {}) };
       appendFileSync(report, JSON.stringify(row) + '\n');
       console.log(`${i + 1}/${cases.length} ${c.id}${restart ? ' · Chrome restarted' : ''}`);
     } catch (error) {
@@ -307,4 +407,5 @@ try {
   await chrome.close();
   rmSync(profile, { recursive: true, force: true });
 }
+ok(tested > 0, 'no cases matched the requested filter');
 if (failures) process.exitCode = 1;
