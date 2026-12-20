@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T16:31:00Z",
+  "updated": "2026-12-20T16:33:49.200375+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -20668,9 +20668,348 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-old-street-print-bench",
       "preview": null,
       "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-municipal-light-works.kowloon-flute",
+      "name": "kowloon flute",
+      "pack": "After Hours: municipal light works",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Temple Street",
+        "Furnace Ward",
+        "Eighteen Steps",
+        "Taiping Ward"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-municipal-light-works",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-municipal-light-works.dai-pai-enamel",
+      "name": "dai pai enamel",
+      "pack": "After Hours: municipal light works",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Temple Street",
+        "Furnace Ward",
+        "Eighteen Steps",
+        "Taiping Ward"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-municipal-light-works",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-municipal-light-works.night-shift-twin",
+      "name": "night shift twin",
+      "pack": "After Hours: municipal light works",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Temple Street",
+        "Furnace Ward",
+        "Eighteen Steps",
+        "Taiping Ward"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-municipal-light-works",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-municipal-light-works.landing-prism",
+      "name": "landing prism",
+      "pack": "After Hours: municipal light works",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Temple Street",
+        "Furnace Ward",
+        "Eighteen Steps",
+        "Taiping Ward"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-municipal-light-works",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-municipal-light-works.ledger-brass",
+      "name": "ledger brass",
+      "pack": "After Hours: municipal light works",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Temple Street",
+        "Furnace Ward",
+        "Eighteen Steps",
+        "Taiping Ward"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-municipal-light-works",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-dawn-shift.enamel-yard-pump",
+      "name": "enamel yard pump",
+      "pack": "Dawn Shift: market transport",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Dragon Gate Square",
+        "West Market",
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Sparrow Town"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-dawn-shift",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-dawn-shift.jade-stepthrough",
+      "name": "jade stepthrough",
+      "pack": "Dawn Shift: market transport",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Dragon Gate Square",
+        "West Market",
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Sparrow Town"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-dawn-shift",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-dawn-shift.market-wheel-stand",
+      "name": "market wheel stand",
+      "pack": "Dawn Shift: market transport",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Dragon Gate Square",
+        "West Market",
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Sparrow Town"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-dawn-shift",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-dawn-shift.oxblood-parcel-cycle",
+      "name": "oxblood parcel cycle",
+      "pack": "Dawn Shift: market transport",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Dragon Gate Square",
+        "West Market",
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Sparrow Town"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-dawn-shift",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-municipal-wireworks.jade-petticoat-chain",
+      "name": "jade petticoat chain",
+      "pack": "Municipal Wireworks: streetside infrastructure",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Cable Cross",
+        "Hanging Wall",
+        "Rain Works",
+        "Rooftop Town",
+        "Furnace Ward",
+        "Pile Forest"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-municipal-wireworks",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-municipal-wireworks.rainhood-ward-cabinet",
+      "name": "rainhood ward cabinet",
+      "pack": "Municipal Wireworks: streetside infrastructure",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Cable Cross",
+        "Hanging Wall",
+        "Rain Works",
+        "Rooftop Town",
+        "Furnace Ward",
+        "Pile Forest"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-municipal-wireworks",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-municipal-wireworks.paired-conduit-elbow",
+      "name": "paired conduit elbow",
+      "pack": "Municipal Wireworks: streetside infrastructure",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Cable Cross",
+        "Hanging Wall",
+        "Rain Works",
+        "Rooftop Town",
+        "Furnace Ward",
+        "Pile Forest"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-municipal-wireworks",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-municipal-wireworks.porcelain-wall-yoke",
+      "name": "porcelain wall yoke",
+      "pack": "Municipal Wireworks: streetside infrastructure",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Cable Cross",
+        "Hanging Wall",
+        "Rain Works",
+        "Rooftop Town",
+        "Furnace Ward",
+        "Pile Forest"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-municipal-wireworks",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-municipal-wireworks.four-line-catenary",
+      "name": "four line catenary",
+      "pack": "Municipal Wireworks: streetside infrastructure",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Cable Cross",
+        "Hanging Wall",
+        "Rain Works",
+        "Rooftop Town",
+        "Furnace Ward",
+        "Pile Forest"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-municipal-wireworks",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-municipal-wireworks.service-loop-hanger",
+      "name": "service loop hanger",
+      "pack": "Municipal Wireworks: streetside infrastructure",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Cable Cross",
+        "Hanging Wall",
+        "Rain Works",
+        "Rooftop Town",
+        "Furnace Ward",
+        "Pile Forest"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-municipal-wireworks",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
     }
   ],
   "packs": [
+    {
+      "name": "Municipal Wireworks: streetside infrastructure",
+      "desc": "Six original static ornamental street infrastructure modules ×2 LOD. 58,318→20,854 triangles, actual reimport, corrected paired conduit separation and eight named cable endpoint sockets. Glazed porcelain, cabinet louvers and realistic curves. Purely decorative, no electrical function.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-municipal-wireworks",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-municipal-wireworks-1.jpg",
+      "morePreviews": [
+        "previews/ultra-municipal-wireworks-2.jpg",
+        "previews/ultra-municipal-wireworks-3.jpg"
+      ]
+    },
+    {
+      "name": "Dawn Shift: market transport",
+      "desc": "Four original static props, 12 independently reimported GLBs, three LODs. Two full bicycles with distinct silhouettes, fitted wicker basket and canvas parcel, wheel stand and enamel pump. Khronos validator 0 errors and 0 warnings; true imported 1440×900 photos. Not rideable/functional, no gameplay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-dawn-shift",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-dawn-shift-1.jpg",
+      "morePreviews": [
+        "previews/ultra-dawn-shift-2.jpg"
+      ]
+    },
+    {
+      "name": "After Hours: municipal light works",
+      "desc": "Five original decorative light fixtures each with near/mid/far tiers, 15 GLBs with embedded original swatches, actual fresh Blender reimport. Individually modeled opal flutes, swept arms, ribbed lens and guards. Far silhouettes separately constructed. Opaque emissive opal, not transparent optics or functional lights.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-municipal-light-works",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-municipal-light-works-1.jpg",
+      "morePreviews": [
+        "previews/ultra-municipal-light-works-2.jpg",
+        "previews/ultra-municipal-light-works-3.jpg",
+        "previews/ultra-municipal-light-works-4.jpg"
+      ]
+    },
     {
       "name": "Old Street Print Bench: paper and hand-bound books",
       "desc": "Five original paper-craft modules ×2 LOD, 28,450→9,306 triangles, independently reopened and finite geometry checked. Original fictional relief maps and printed illustrations; editable texture generators and construction. Actual reimport photographs.",
