@@ -27010,9 +27010,9 @@
   "packs": [
     {
       "name": "Rainwell L-07 · utility ladder V2",
-      "desc": "Existing balcony-access ladder remastered with 13 preserved grip centers, 12 original wall anchors, realistic mounting details and revised landing aperture. Two actual 16,738 / 7,054 triangle GLBs; 118 native BVH controls and 275 clear vertical-route probes per tier, resolving original blocked exit sample. Zero validator issues, byte-identical rebuild; static game art, not physical safety certification.",
+      "desc": "Existing balcony-access ladder remastered with 13 preserved grip centers, 12 original wall anchors, realistic mounting details and revised landing aperture. Two actual 16,738 / 7,054 triangle GLBs; 118 native BVH controls and 275 clear vertical-route probes per tier, resolving original blocked exit sample. Zero validator issues, byte-identical rebuild; static game art, not physical safety certification. Follow-up close-up QA found small faces in 54/111 decorative deck perforation edge probes; route remains clear. Prototype flagged for correction, not visual approval.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainwell-service-ladder-v2",
-      "status": "V2 revision / existing target, earlier source preserved",
+      "status": "V2 revision / decorative perforation correction pending",
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-rainwell-service-ladder-v2-1.webp",
@@ -30921,7 +30921,7 @@
     {
       "name": "Old Street shopfronts · 23-model assembly test",
       "desc": "Actual game-ready asset candidate GLBs reassembled in a separate Cycles scene. 23 unique pinned model variants, 113 placements, real open shop glazing, awnings, grille overlays, residential bays and street props. Matched player-height daylight and blue-hour views. Repetition and sparse street dressing still need work; this is not a playable scene or final renderer test. No increase in pack counts.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/verification-scenes/street-assembly-v1-source.zip",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/blob/ebd48088f0c5b6f3992dc3296355cdb7a4844ab2/art/nine-dragon-catalogue/verification-scenes/street-assembly-v1-source.zip",
       "previews": [
         {
           "path": "previews/nine-street-assembly-dusk.webp",
