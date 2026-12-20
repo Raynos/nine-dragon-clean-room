@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T18:14:39.961391+00:00",
+  "updated": "2026-12-20T18:16:52.595530+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -2132,10 +2132,10 @@
         "Coffin Row"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-osmanthus-joinery",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -2164,10 +2164,10 @@
         "Coffin Row"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-coffin-craft-details",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -2196,10 +2196,10 @@
         "Coffin Row"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-osmanthus-joinery",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -2212,10 +2212,10 @@
         "Coffin Row"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "audit existing forms; remaster or extend",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-osmanthus-joinery",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -2244,10 +2244,10 @@
         "Coffin Row"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "audit existing forms; remaster or extend",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-osmanthus-joinery",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -2276,10 +2276,10 @@
         "Coffin Row"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-coffin-craft-details",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -2292,10 +2292,10 @@
         "Coffin Row"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-osmanthus-joinery",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -2900,10 +2900,10 @@
         "Pump Cathedral"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "animated-capable",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bellwater-works",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -2916,10 +2916,10 @@
         "Pump Cathedral"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bellwater-works",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -2932,10 +2932,10 @@
         "Pump Cathedral"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bellwater-works",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -2948,10 +2948,10 @@
         "Pump Cathedral"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bellwater-works",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -2980,10 +2980,10 @@
         "Pump Cathedral"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bellwater-works",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -26852,6 +26852,40 @@
     }
   ],
   "packs": [
+    {
+      "name": "Coffin Row: cedar shavings and paper wreath",
+      "desc": "Two exact canonical workshop and remembrance targets. Real curved wood bundles (34,032→6,720 tris) plus true 1024px overhead RGBA decal with zero-alpha border for far/scatter; paper flower wreath with genuine layered geometry (54,152→9,480 tris). Four deterministic GLB rebuilds, native reimports zero degenerate geometry, Khronos 0/0/0; actual Three.js WebGL screenshots. Static original art, close-tier only for near.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-coffin-craft-details",
+      "status": "canonical target remaster / source checkpoint",
+      "preview": "previews/ultra-coffin-craft-details-1.webp",
+      "morePreviews": [
+        "previews/ultra-coffin-craft-details-2.webp",
+        "previews/ultra-coffin-craft-details-3.webp",
+        "previews/ultra-coffin-craft-details-4.webp"
+      ]
+    },
+    {
+      "name": "Bellwater Works: Pump Cathedral canonical architecture",
+      "desc": "Five exact Pump Cathedral L10–11 decorative targets: eccentric open pump casting, quarter ribbed fitting, overflow channel, open-grate catwalk and vaulted support pier. 52,554→25,158 tris, ten deterministic native imports and Khronos 0/0/0, 58 actual aperture/solid rays. Fictional static art; no real equipment certification.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bellwater-works",
+      "status": "canonical target remaster / source checkpoint",
+      "preview": "previews/ultra-bellwater-works-1.webp",
+      "morePreviews": [
+        "previews/ultra-bellwater-works-2.webp"
+      ]
+    },
+    {
+      "name": "Osmanthus Joinery: Coffin Row canonical workshop",
+      "desc": "Five exact remaining Coffin Row L8–9 workshop targets: carpenter bench, loaded timber shelves, pierced window shutter, polishing rack, carved swallow plaque. Ten deterministic near/mid GLBs, 50,242→18,512 triangles, native and Khronos validation, 18 clear and 18 solid shutter rays per tier. Static art.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-osmanthus-joinery",
+      "status": "canonical target remaster / source checkpoint",
+      "preview": "previews/ultra-osmanthus-joinery-1.webp",
+      "morePreviews": [
+        "previews/ultra-osmanthus-joinery-2.webp",
+        "previews/ultra-osmanthus-joinery-3.webp",
+        "previews/ultra-osmanthus-joinery-4.webp"
+      ]
+    },
     {
       "name": "Understreet Supply: lower-city canonical props",
       "desc": "Five exact remaining low-level catalogue targets: decorative rescue hoist, market cash drawer, chilled glass display, orchard irrigation channel and rooted planter rubble. Ten deterministic native and Khronos passes (50,108→26,959 triangles), 20 independent aperture/solid controls; real irrigation bed drop and corrected glass/roots. Static art only.",
