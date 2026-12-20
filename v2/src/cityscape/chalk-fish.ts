@@ -29,11 +29,19 @@ export function chalkFish(g: Geo, length = 1.15) {
   g.surf(S.concrete);
 }
 
+export function chalkPaint() {
+  // The wet paving is itself a decal at -2. Offset the chalk a little
+  // farther so the fish stays legible even at a grazing camera angle.
+  const m = new THREE.MeshBasicNodeMaterial({
+    polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3,
+  });
+  m.colorNode = attribute('aCol', 'vec4').rgb.mul(0.94);
+  m.name = 'Mei’s chalk fish';
+  return m;
+}
+
 export function chalkSign(length = 1.15) {
   const g = new Geo();
   chalkFish(g, length);
-  const m = new THREE.MeshBasicNodeMaterial();
-  m.colorNode = attribute('aCol', 'vec4').rgb.mul(1.2);
-  m.name = 'Mei’s chalk fish';
-  return new THREE.Mesh(g.build(), m);
+  return new THREE.Mesh(g.build(), chalkPaint());
 }
