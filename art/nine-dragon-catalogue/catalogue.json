@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T15:47:00Z",
+  "updated": "2026-12-20T15:50:00Z",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -15795,9 +15795,806 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/record-shop",
       "preview": null,
       "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "market-display-fittings.curved-deli-case",
+      "name": "curved deli case",
+      "pack": "Glass Market display fittings B",
+      "category": "Market and household props",
+      "districts": [
+        "Glass Market",
+        "West Market",
+        "Studio Nine"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-display-fittings",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "market-display-fittings.stepped-bakery-glass-case",
+      "name": "stepped bakery glass case",
+      "pack": "Glass Market display fittings B",
+      "category": "Market and household props",
+      "districts": [
+        "Glass Market",
+        "West Market",
+        "Studio Nine"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-display-fittings",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "market-display-fittings.tall-curio-cabinet",
+      "name": "tall curio cabinet",
+      "pack": "Glass Market display fittings B",
+      "category": "Market and household props",
+      "districts": [
+        "Glass Market",
+        "West Market",
+        "Studio Nine"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-display-fittings",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "market-display-fittings.glass-jewelry-showcase",
+      "name": "glass jewelry showcase",
+      "pack": "Glass Market display fittings B",
+      "category": "Market and household props",
+      "districts": [
+        "Glass Market",
+        "West Market",
+        "Studio Nine"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-display-fittings",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "market-display-fittings.open-grocer-rack",
+      "name": "open grocer rack",
+      "pack": "Glass Market display fittings B",
+      "category": "Market and household props",
+      "districts": [
+        "Glass Market",
+        "West Market",
+        "Studio Nine"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-display-fittings",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "market-display-fittings.horizontal-sliding-lid-freezer",
+      "name": "horizontal sliding lid freezer",
+      "pack": "Glass Market display fittings B",
+      "category": "Market and household props",
+      "districts": [
+        "Glass Market",
+        "West Market",
+        "Studio Nine"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-display-fittings",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "market-display-fittings.glazed-apothecary-shelf",
+      "name": "glazed apothecary shelf",
+      "pack": "Glass Market display fittings B",
+      "category": "Market and household props",
+      "districts": [
+        "Glass Market",
+        "West Market",
+        "Studio Nine"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-display-fittings",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "market-display-fittings.checkout-and-packing-desk",
+      "name": "checkout and packing desk",
+      "pack": "Glass Market display fittings B",
+      "category": "Market and household props",
+      "districts": [
+        "Glass Market",
+        "West Market",
+        "Studio Nine"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-display-fittings",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "market-display-fittings.angled-dry-goods-showcase",
+      "name": "angled dry goods showcase",
+      "pack": "Glass Market display fittings B",
+      "category": "Market and household props",
+      "districts": [
+        "Glass Market",
+        "West Market",
+        "Studio Nine"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-display-fittings",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "merchant-tools.analog-counter-scale",
+      "name": "analog counter scale",
+      "pack": "Merchant weighing and packing tools B",
+      "category": "Market and household props",
+      "districts": [
+        "West Market",
+        "Glass Market",
+        "Rooftop Town"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/merchant-tools",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "merchant-tools.hanging-produce-balance",
+      "name": "hanging produce balance",
+      "pack": "Merchant weighing and packing tools B",
+      "category": "Market and household props",
+      "districts": [
+        "West Market",
+        "Glass Market",
+        "Rooftop Town"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/merchant-tools",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "merchant-tools.flat-digital-scale",
+      "name": "flat digital scale",
+      "pack": "Merchant weighing and packing tools B",
+      "category": "Market and household props",
+      "districts": [
+        "West Market",
+        "Glass Market",
+        "Rooftop Town"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/merchant-tools",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "merchant-tools.sack-platform-scale",
+      "name": "sack platform scale",
+      "pack": "Merchant weighing and packing tools B",
+      "category": "Market and household props",
+      "districts": [
+        "West Market",
+        "Glass Market",
+        "Rooftop Town"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/merchant-tools",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "merchant-tools.paper-wrap-roll-holder",
+      "name": "paper wrap roll holder",
+      "pack": "Merchant weighing and packing tools B",
+      "category": "Market and household props",
+      "districts": [
+        "West Market",
+        "Glass Market",
+        "Rooftop Town"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/merchant-tools",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "merchant-tools.static-label-and-tape-tools",
+      "name": "static label and tape tools",
+      "pack": "Merchant weighing and packing tools B",
+      "category": "Market and household props",
+      "districts": [
+        "West Market",
+        "Glass Market",
+        "Rooftop Town"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/merchant-tools",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "merchant-tools.tied-parcel-props",
+      "name": "tied parcel props",
+      "pack": "Merchant weighing and packing tools B",
+      "category": "Market and household props",
+      "districts": [
+        "West Market",
+        "Glass Market",
+        "Rooftop Town"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/merchant-tools",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "merchant-tools.storage-bins",
+      "name": "storage bins",
+      "pack": "Merchant weighing and packing tools B",
+      "category": "Market and household props",
+      "districts": [
+        "West Market",
+        "Glass Market",
+        "Rooftop Town"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/merchant-tools",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "ceramics-v1.celadon-rice-bowl",
+      "name": "celadon rice bowl",
+      "pack": "Original glazed ceramics and porcelain B",
+      "category": "Market and household props",
+      "districts": [
+        "Pear Garden",
+        "Tea Terraces",
+        "West Market",
+        "Taiping Ward"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ceramics-v1",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "ceramics-v1.blue-floral-porcelain-bowl",
+      "name": "blue floral porcelain bowl",
+      "pack": "Original glazed ceramics and porcelain B",
+      "category": "Market and household props",
+      "districts": [
+        "Pear Garden",
+        "Tea Terraces",
+        "West Market",
+        "Taiping Ward"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ceramics-v1",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "ceramics-v1.tenmoku-teacup",
+      "name": "tenmoku teacup",
+      "pack": "Original glazed ceramics and porcelain B",
+      "category": "Market and household props",
+      "districts": [
+        "Pear Garden",
+        "Tea Terraces",
+        "West Market",
+        "Taiping Ward"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ceramics-v1",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "ceramics-v1.ochre-market-serving-plate",
+      "name": "ochre market serving plate",
+      "pack": "Original glazed ceramics and porcelain B",
+      "category": "Market and household props",
+      "districts": [
+        "Pear Garden",
+        "Tea Terraces",
+        "West Market",
+        "Taiping Ward"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ceramics-v1",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "ceramics-v1.indigo-dinner-plate",
+      "name": "indigo dinner plate",
+      "pack": "Original glazed ceramics and porcelain B",
+      "category": "Market and household props",
+      "districts": [
+        "Pear Garden",
+        "Tea Terraces",
+        "West Market",
+        "Taiping Ward"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ceramics-v1",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "ceramics-v1.white-noodle-bowl",
+      "name": "white noodle bowl",
+      "pack": "Original glazed ceramics and porcelain B",
+      "category": "Market and household props",
+      "districts": [
+        "Pear Garden",
+        "Tea Terraces",
+        "West Market",
+        "Taiping Ward"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ceramics-v1",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "ceramics-v1.celadon-vase",
+      "name": "celadon vase",
+      "pack": "Original glazed ceramics and porcelain B",
+      "category": "Market and household props",
+      "districts": [
+        "Pear Garden",
+        "Tea Terraces",
+        "West Market",
+        "Taiping Ward"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ceramics-v1",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "ceramics-v1.red-preserve-jar",
+      "name": "red preserve jar",
+      "pack": "Original glazed ceramics and porcelain B",
+      "category": "Market and household props",
+      "districts": [
+        "Pear Garden",
+        "Tea Terraces",
+        "West Market",
+        "Taiping Ward"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ceramics-v1",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "ceramics-v1.ochre-everyday-mug",
+      "name": "ochre everyday mug",
+      "pack": "Original glazed ceramics and porcelain B",
+      "category": "Market and household props",
+      "districts": [
+        "Pear Garden",
+        "Tea Terraces",
+        "West Market",
+        "Taiping Ward"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ceramics-v1",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "ceramics-v1.porcelain-teapot",
+      "name": "porcelain teapot",
+      "pack": "Original glazed ceramics and porcelain B",
+      "category": "Market and household props",
+      "districts": [
+        "Pear Garden",
+        "Tea Terraces",
+        "West Market",
+        "Taiping Ward"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ceramics-v1",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "payphone-alcove.canonical-wall-mounted-payphone",
+      "name": "canonical wall-mounted payphone",
+      "pack": "Kowloon payphone alcove V1.1",
+      "category": "Street architecture",
+      "districts": [
+        "Eighteen Steps",
+        "Ghost Station",
+        "Taiping Ward"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/payphone-alcove",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "payphone-alcove.coiled-handset-and-cradle",
+      "name": "coiled handset and cradle",
+      "pack": "Kowloon payphone alcove V1.1",
+      "category": "Street architecture",
+      "districts": [
+        "Eighteen Steps",
+        "Ghost Station",
+        "Taiping Ward"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/payphone-alcove",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "payphone-alcove.public-telephone-thin-hood",
+      "name": "public telephone thin hood",
+      "pack": "Kowloon payphone alcove V1.1",
+      "category": "Street architecture",
+      "districts": [
+        "Eighteen Steps",
+        "Ghost Station",
+        "Taiping Ward"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/payphone-alcove",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "payphone-alcove.tethered-telephone-directory",
+      "name": "tethered telephone directory",
+      "pack": "Kowloon payphone alcove V1.1",
+      "category": "Street architecture",
+      "districts": [
+        "Eighteen Steps",
+        "Ghost Station",
+        "Taiping Ward"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/payphone-alcove",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "payphone-alcove.wall-notice-board-and-utility-box",
+      "name": "wall notice board and utility box",
+      "pack": "Kowloon payphone alcove V1.1",
+      "category": "Street architecture",
+      "districts": [
+        "Eighteen Steps",
+        "Ghost Station",
+        "Taiping Ward"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/payphone-alcove",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "payphone-alcove.payphone-alcove-shelter",
+      "name": "payphone alcove shelter",
+      "pack": "Kowloon payphone alcove V1.1",
+      "category": "Street architecture",
+      "districts": [
+        "Eighteen Steps",
+        "Ghost Station",
+        "Taiping Ward"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/payphone-alcove",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "hanging-stairs.curved-wedge-stairs-and-landing",
+      "name": "curved wedge stairs and landing",
+      "pack": "Hanging Wall stair and landing modules",
+      "category": "Street architecture",
+      "districts": [
+        "Hanging Wall",
+        "Fort Ward"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/hanging-stairs",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "hanging-stairs.chamfered-column-portal",
+      "name": "chamfered column portal",
+      "pack": "Hanging Wall stair and landing modules",
+      "category": "Street architecture",
+      "districts": [
+        "Hanging Wall",
+        "Fort Ward"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/hanging-stairs",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "hanging-stairs.diagonal-braced-walkway",
+      "name": "diagonal braced walkway",
+      "pack": "Hanging Wall stair and landing modules",
+      "category": "Street architecture",
+      "districts": [
+        "Hanging Wall",
+        "Fort Ward"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/hanging-stairs",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "hanging-stairs.perforated-diamond-masonry-screen",
+      "name": "perforated diamond masonry screen",
+      "pack": "Hanging Wall stair and landing modules",
+      "category": "Street architecture",
+      "districts": [
+        "Hanging Wall",
+        "Fort Ward"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/hanging-stairs",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "hanging-stairs.cage-to-rail-transition",
+      "name": "cage to rail transition",
+      "pack": "Hanging Wall stair and landing modules",
+      "category": "Street architecture",
+      "districts": [
+        "Hanging Wall",
+        "Fort Ward"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/hanging-stairs",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "hanging-stairs.medallion-retaining-wall-with-openings",
+      "name": "medallion retaining wall with openings",
+      "pack": "Hanging Wall stair and landing modules",
+      "category": "Street architecture",
+      "districts": [
+        "Hanging Wall",
+        "Fort Ward"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/hanging-stairs",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "hanging-stairs.slotted-grate-landing",
+      "name": "slotted grate landing",
+      "pack": "Hanging Wall stair and landing modules",
+      "category": "Street architecture",
+      "districts": [
+        "Hanging Wall",
+        "Fort Ward"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/hanging-stairs",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "hanging-stairs.open-steel-stringer-stairs",
+      "name": "open steel stringer stairs",
+      "pack": "Hanging Wall stair and landing modules",
+      "category": "Street architecture",
+      "districts": [
+        "Hanging Wall",
+        "Fort Ward"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/hanging-stairs",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
     }
   ],
   "packs": [
+    {
+      "name": "Hanging Wall stair and landing modules",
+      "desc": "8 distinct original stair/landing modules; curved wedge 8 rises and straight steel 10 rises, perforated screen and real openings. 16,596/8,264/4,352 tris, actual tread triangle areas across all tiers, stable socket pivots and ≤2.9cm envelope drift. Native stage backdrop masks some opening depths; independent aperture projection tests prove clear areas. Not navigation integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/hanging-stairs",
+      "status": "prototype / source checkpoint",
+      "preview": "previews/hanging-stairs-court.jpg",
+      "morePreviews": [
+        "previews/hanging-stairs-curve.jpg",
+        "previews/hanging-stairs-landing.jpg"
+      ]
+    },
+    {
+      "name": "Kowloon payphone alcove V1.1",
+      "desc": "Original static payphone and shelter kit: actual numeric keys, shaped handset with 18-turn cord, slotted plates, hood and tethered directory, supported ledges, corrected labels. Canonical standalone near 7,960 tris / medium 3,241 tris (-59.3%), metric wall mount and collision guidance; actual mid preview. No functional telephony.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/payphone-alcove",
+      "status": "prototype / source checkpoint",
+      "preview": "previews/payphone-v11-room.jpg",
+      "morePreviews": [
+        "previews/payphone-v11-directory.jpg",
+        "previews/payphone-v11-single-lod1.jpg"
+      ]
+    },
+    {
+      "name": "Original glazed ceramics and porcelain B",
+      "desc": "10 original standalone hollow vessels with full curved profiles, shape and material variants, actual lids and swept handles. 30 validated models, 108,062/16,146/7,982 tris; 72 real cavity probes; zero tiny degenerates. Near inspect only, mid/far advised for repeated props. V1B corrected seated handles and visible floral decoration; 3 native near photos.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ceramics-v1",
+      "status": "prototype / source checkpoint",
+      "preview": "previews/ceramics-b-detail.jpg",
+      "morePreviews": [
+        "previews/ceramics-b-hero.jpg",
+        "previews/ceramics-b-angle.jpg"
+      ]
+    },
+    {
+      "name": "Merchant weighing and packing tools B",
+      "desc": "8 standalone static art assemblies ×3 LOD, 23,498/11,934/11,054 tris; exact tier bounds and ground placement. Original readable dials, real hanger, wrap, packaging. Near and representative far actual. No operational scales or gameplay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/merchant-tools",
+      "status": "prototype / source checkpoint",
+      "preview": "previews/merchant-counter-scales.jpg",
+      "morePreviews": [
+        "previews/merchant-floor-hanging-paper-roll.jpg",
+        "previews/merchant-parcels-crates.jpg",
+        "previews/merchant-far-scales.jpg"
+      ]
+    },
+    {
+      "name": "Glass Market display fittings B",
+      "desc": "9 independent fixtures ×3 LOD; curved deli case, bakery case, curio, jewelry case, grocer rack, freezer, apothecary case, checkout and dry goods. Actual BLEND glazing, 189/189 pane rays, ≤0.3mm bounds drift, 133,478/72,194/47,682 tris. Near and representative far actual.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-display-fittings",
+      "status": "prototype / source checkpoint",
+      "preview": "previews/glass-fittings-deli-bakery-curio.jpg",
+      "morePreviews": [
+        "previews/glass-fittings-jewelry-grocery-freezer.jpg",
+        "previews/glass-fittings-apothecary-checkout-drygoods.jpg",
+        "previews/glass-fittings-far-representative.jpg"
+      ]
+    },
     {
       "name": "Sparrow Town record shop",
       "desc": "8 original independent module families, both LODs 43,152/13,808 triangles, 16 reimports. Original sleeve artwork, acoustic apertures 20/20 probes, shelves, crates, fixed turntable and speakers. Actual near render. No functioning playback.",
