@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T20:02:45.547766+00:00",
+  "updated": "2026-12-20T20:03:45.821248+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -6885,10 +6885,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-stair-architecture",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -7013,10 +7013,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-stair-architecture",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -7093,10 +7093,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "audit related native kit; remaster or extend",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-stair-architecture",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -7109,10 +7109,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-stair-architecture",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -7125,10 +7125,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-stair-architecture",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -9717,10 +9717,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P1",
-      "status": "planned",
+      "status": "prototype",
       "type": "rigged character",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Distinct public CC0 character base adaptation; original fitted outfit and accessories; 53-joint skin and idle/walk/run independently sampled. One legitimate rig GLB per character, single LOD exception; not game integrated.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-taiping-npc-rigs",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -9733,10 +9733,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P1",
-      "status": "planned",
+      "status": "prototype",
       "type": "rigged character",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Distinct public CC0 character base adaptation; original fitted outfit and accessories; 53-joint skin and idle/walk/run independently sampled. One legitimate rig GLB per character, single LOD exception; not game integrated.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-taiping-npc-rigs",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -26852,6 +26852,25 @@
     }
   ],
   "packs": [
+    {
+      "name": "Sparrow Town elder and Taiping clinic worker NPCs",
+      "desc": "Two new distinct background adult adaptations built on documented public CC0 CharacterCreator bases, original outerwear and accessories, one actual 53-joint GLB per person, idle/walk/run and 17-phase native checks. Not hero quality, no cloth simulation, game or crowd tests.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-taiping-npc-rigs",
+      "status": "canonical target remaster / CC0 rig adaptation source checkpoint",
+      "preview": "previews/ultra-sparrow-taiping-npc-rigs-1.webp",
+      "morePreviews": [
+        "previews/ultra-sparrow-taiping-npc-rigs-2.webp"
+      ],
+      "metricMode": "cc0_rig_adaptation"
+    },
+    {
+      "name": "South Stair Lane: curb, doorway and roof modules",
+      "desc": "Five original independent metric modular architecture assets, genuine inlets and open doorway; layered roof tile/eave and corrugation. Native validated near/mid GLBs with editable source.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-stair-architecture",
+      "status": "canonical target remaster / source checkpoint",
+      "preview": "previews/ultra-south-stair-architecture-1.webp",
+      "morePreviews": []
+    },
     {
       "name": "East Crossing: bridges, drainage and retaining structures",
       "desc": "Five original modular street architecture assemblies, true drain/keyway holes and verified repeat spans for bridge, wall and barrier. Ten standalone near/mid GLBs, editable source and native geometry proofs.",
