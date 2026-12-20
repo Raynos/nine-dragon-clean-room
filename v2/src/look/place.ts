@@ -38,7 +38,7 @@ export interface HomeWall {
   paint?: number | readonly [number, number, number];
 }
 export interface PlaceMark { kind: string; at: readonly [number, number, number]; yaw: number; size?: readonly [number, number, number]; id?: string }
-export interface PlaceInput { parts: readonly PlacePart[]; walls?: readonly HomeWall[]; marks?: readonly PlaceMark[] }
+export interface PlaceInput { id?: string; parts: readonly PlacePart[]; walls?: readonly HomeWall[]; marks?: readonly PlaceMark[] }
 export interface PlaceDress {
   group: THREE.Group;
   chunk: KitChunk;
