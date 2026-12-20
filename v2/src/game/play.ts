@@ -21,6 +21,7 @@ import { TalkCam } from './talk-cam';
 import { TalkLens, type Talk } from './talk-lens';
 import { clearWay } from '../town/clearing';
 import { TradeLens } from './trade-lens';
+import { takeElbow } from '../chapter/inspection-hands';
 import { tallOf } from '../town/game';
 import { crownOf, type Crown } from '../town/view';
 import type { PersonId } from '../quests/people';
@@ -466,6 +467,7 @@ export class Play {
     const { portrait: p, body } = this, on = p.pane !== null;
     body.posed = on ? p.facing : null;
     body.draw(this.paused && !on ? 0 : on ? this.dt : this.game.fight.slowed(this.dt), on ? p.feet : feet, acted, k, on ? null : this.game.chapter?.carriage.seat);
+    if (this.scenes.player.main?.data.id === 'carriage-three') takeElbow(this.game.chapter?.staged.get('tenant'), body.body);
   }
   speaking(): Speaking[] { return this.scenes.player.speaking(); }
   /** something overhead that everybody looks up at now: the lift, as it sticks */

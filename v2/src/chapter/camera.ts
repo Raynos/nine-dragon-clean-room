@@ -21,6 +21,7 @@ import { LAST_TUESDAY } from './order-scene';
 import { WINDOW_SEAT, ON_THE_WIRE } from './hawk-scenes';
 import { NEGATIVE_CUT, SHUTTERS_CUT, UNDER_SCALES } from './pole-scenes';
 import { handoff } from './stair-hands';
+import { inspectionHands } from './inspection-hands';
 import { DeliveryProps } from './delivery';
 
 type Axis = readonly [number, number, number];
@@ -276,9 +277,7 @@ export class ChapterScenes {
           if (t < .93) pole.low = true;
           else pole.contact = { weight: Math.min(1, (t - .93) * 2), bow: .18, curl: .34 };
         }
-        if (run.data.id === 'carriage-three' && t > run.score.lines.at(-1)!.t + .24) {
-          now.get('tenant')!.low = true; now.get('courier')!.low = true;
-        }
+        if (run.data.id === 'carriage-three') inspectionHands(t,run.score,now,g.rides,k);
       }
       this.page.draw(dt);
       return now.get(run.score.hero) ?? null;

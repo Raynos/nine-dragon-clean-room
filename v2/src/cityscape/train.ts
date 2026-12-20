@@ -5,7 +5,7 @@ import * as THREE from 'three/webgpu';
 import type { Vec } from '../core/hook';
 import type { Ride } from '../core/rides';
 import {
-  BENCH, BOARD, CAB, CARS, CEILING, COUPLING, DOOR, DRUM, HALF, HEAD, PLATE, PORTAL, POST, POSTS_AT, STRAPS, WAIST, WALL,
+  BENCH, BOARD, CAB, CARS, CEILING, COUPLING, DOOR, DRUM, HALF, HEAD, LEVERS, PLATE, PORTAL, POST, POSTS_AT, STRAPS, WAIST, WALL,
   benches, straps,
 } from '../course/car-plan';
 import { Geo, S, V3 } from '../look/geo';
@@ -166,6 +166,13 @@ function cabEnd(g: Geo, end: 1 | -1) {
     g.color(0.35, 1.36, 0.9).surf(S.emissive).cyl(0.071, 0.071, 0.012, 10, x, 1.058, 4.34).surf(S.concrete);
     g.hex(WINE).box(0.02, 0.012, 0.071, x, 1.078, 4.36);
   }
+  for (const side of both) {
+    const x = LEVERS.x * side;
+    g.hex(GRIP).cyl(.042,.042,.012,10,x,1.02,4.242);
+    g.hex(SILVER).tube([V3(x,1.032,4.242),V3(x,LEVERS.y,LEVERS.z)],.011,6);
+    g.hex(side === -1 ? WINE : GRIP).cyl(.021,.021,.115,9,x-.0575,LEVERS.y,LEVERS.z,'x');
+    g.hex(GOLD).cyl(.022,.022,.009,9,x-.052,LEVERS.y,LEVERS.z,'x');
+  }
   g.hex(IRON).cyl(0.086, 0.086, 0.4, 8, CAB.seat[0], 0, CAB.seat[1]);
   g.hex(0x405b51).box(0.51, 0.09, 0.49, 0, BENCH.seat - 0.045, CAB.seat[1]);
   g.pop();
@@ -263,7 +270,12 @@ function lid(cab: Cab, phone: boolean) {
     const { ring, r, y } = STRAPS;
     g.hex(0x806142).box(0.053, y - ring - r, 0.046, x, (y + ring + r) / 2, z);
     if (phone) {
-      g.hex(IVORY).box(0.045, 0.06, 0.18, x, ring, z);
+      // Same bottom edge as the round ceramic ring on desktop. The guard
+      // takes it at that point while turning to inspect the bench.
+      g.hex(IVORY).tube([
+        V3(x,ring+r,z), V3(x,ring+.012,z-r), V3(x,ring-r,z-.056),
+        V3(x,ring-r,z+.056), V3(x,ring+.012,z+r), V3(x,ring+r,z),
+      ],.014,4);
     } else {
       const loop = Array.from({ length: 10 }, (_, i) => {
         const a = i / 9 * 2 * Math.PI;
@@ -286,6 +298,9 @@ function across(end: number, cab: Cab, eye: number, target: number): boolean {
 }
 
 export class Carriage {
+  /** Read by the actor pass after draw range selection. Keep the driver
+   * and both controls on the same side of a camera cutaway. */
+  driverVisible = true;
   readonly group = new THREE.Group();
   private readonly roof: THREE.Mesh;
   private readonly shell: THREE.BufferGeometry;
@@ -354,6 +369,7 @@ export class Carriage {
       : local.z;
     const rear = inside && across(-1, cab, local.z, z);
     const front = inside && across(1, cab, local.z, z);
+    this.driverVisible = cab === 1 ? !front : cab === -1 ? !rear : false;
     const start = rear ? this.rearEnd : 0;
     this.shell.setDrawRange(start, (front ? this.frontStart : this.shell.index!.count) - start);
     this.roof.visible = !inside || local.y < CEILING - .19;

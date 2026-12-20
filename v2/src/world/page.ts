@@ -154,10 +154,11 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   const town = peopled ? new Town({ shopCats: !!stack, scene: view.scene, camera: view.camera, sun: day && 'look' in day ? day.look.day : null, phys, tier, sound, rides, plans: who, ready: (p) => stream.ready(cellOf(p.x, p.y, p.z)) }) : null;
   await heads;
   const play = begin && new game.Play({ begin, town, scene: view.scene, camera: view.camera, place, hero, rides, cam, input, sound, q, view, dress: look2, lights: day && 'look' in day ? day : undefined, phone: tier.name === 'phone' });
+  const leadCar = view.lines.find(line => line)?.cars[0];
   const subs = town && !play ? scenePage(NO_SCENES, () => town.said()) : null, folk = (k = 1) => {
     if (!play) return [];
     const all = cast(play.game, hero, sound.teller, sound.audio.latency, play.sight);
-    if (play.game.chapter) commuters(rides, k, all);
+    if (play.game.chapter) commuters(rides, k, all, leadCar?.driverVisible);
     return all;
   };
   let castDt = 0;

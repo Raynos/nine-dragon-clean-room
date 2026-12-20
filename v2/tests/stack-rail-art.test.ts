@@ -126,6 +126,7 @@ describe('the through train as drawn', () => {
         const eye = point(x,y,z), feet = point(dx,.03,dz), face = point(dx,1.49,dz);
         r.aboard=i;
         view(eye,feet);
+        if (i === 0) expect(cars[0].driverVisible).toBe(z < 0);
         expect(hits(eye,face),[stop.id,i,z].join(' ')).toEqual([]);
         expect(hits(face,point(dx,-.15,dz)).length).toBeGreaterThan(0);
         // The wall ahead, not the one between the camera and the
@@ -133,6 +134,7 @@ describe('the through train as drawn', () => {
         expect(hits(point(.72,.82,0),point(.72,.82,-Math.sign(z)*5)).length).toBeGreaterThan(0);
         r.aboard=null;
         view(eye,feet);
+        expect(cars[0].driverVisible).toBe(true);
         if(hits(eye,face).length) originallyBlocked++;
         const body=cars[i].group.children[0] as THREE.Mesh;
         expect(body.geometry.drawRange).toEqual({start:0,count:body.geometry.index!.count});
