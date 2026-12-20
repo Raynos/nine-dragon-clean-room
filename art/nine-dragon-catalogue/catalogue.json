@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T20:17:23.860387+00:00",
+  "updated": "2026-12-20T20:18:26.872350+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -9781,10 +9781,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P1",
-      "status": "planned",
+      "status": "prototype",
       "type": "rigged character",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original authored wardrobe and styling on a pinned public CC0 CharacterCreator adult base; one 53-joint GLB per NPC; independent native idle/walk/run deformation sampling. Not combat or gameplay certification.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-post-and-pavilion-rigs",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -9797,10 +9797,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P1",
-      "status": "planned",
+      "status": "prototype",
       "type": "rigged character",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original authored wardrobe and styling on a pinned public CC0 CharacterCreator adult base; one 53-joint GLB per NPC; independent native idle/walk/run deformation sampling. Not combat or gameplay certification.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-post-and-pavilion-rigs",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -26853,6 +26853,20 @@
   ],
   "packs": [
     {
+      "name": "Eighteen Steps courier & Temple Street caretaker",
+      "desc": "Two original adult background NPC adaptations using a pinned public CC0 CharacterCreator skin. Hand-authored dispatch pack, service embroidery, brocade stole and fitted accessories; actual 53-joint idle/walk/run tests on both. One GLB per character; no copied private assets. Not hero-quality or game integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-post-and-pavilion-rigs",
+      "status": "CC0 rig adaptation / 53 joints / idle-walk-run validated",
+      "preview": "previews/ultra-post-and-pavilion-rigs-1.webp",
+      "morePreviews": [
+        "previews/ultra-post-and-pavilion-rigs-2.webp",
+        "previews/ultra-post-and-pavilion-rigs-3.webp",
+        "previews/ultra-post-and-pavilion-rigs-4.webp"
+      ],
+      "metricMode": "cc0_rig_adaptation",
+      "actualGLBCount": 2
+    },
+    {
       "name": "City atmosphere · live shader kit",
       "desc": "Three original animated procedural Three.js WebGL2 effects: rising market steam, instanced rain and paired splash rings, warm drifting 3D dust motes. Source + runtime shader recipes; native staged renders, not game integration or static meshes.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-atmosphere-fx",
@@ -26880,12 +26894,13 @@
     },
     {
       "name": "City materials: glazing, wet tile, signs and lanterns",
-      "desc": "Five original transferable named shader/material definitions with 20 embedded maps and five GLB material carriers (not new models). Native channel verification and wet ceramic/glass proof; glass refinement forthcoming.",
+      "desc": "Five original transferable named shader/material definitions with 20 embedded maps and five GLB material carriers (not new models). Native channel verification and wet ceramic/glass proof; glass refinement forthcoming. Optional V2 clears the central wiped zone so lettering and shelving behind glass genuinely read; same target, no new model.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-materials-glass-and-light",
       "status": "canonical target remaster / original material source checkpoint",
       "preview": "previews/ultra-materials-glass-and-light-1.webp",
       "morePreviews": [
-        "previews/ultra-materials-glass-and-light-2.webp"
+        "previews/ultra-materials-glass-and-light-2.webp",
+        "previews/ultra-materials-glass-and-light-v2-window.webp"
       ],
       "metricMode": "material_fx",
       "actualGLBCount": 0,
