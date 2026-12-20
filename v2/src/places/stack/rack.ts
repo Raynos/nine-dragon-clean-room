@@ -1,11 +1,15 @@
 // Plan for the laundry derrick above the Goods Yard. As with the street,
 // all named places use metres relative to Dragon Gate Square.
-import type { RideSpec } from '../../core/rides';
+import type { Mover } from '../../actors/mover';
+import type { Anchor } from '../../core/hook';
+import type { Ride, RideSpec } from '../../core/rides';
 import { SQUARE_Y } from '../../ground/atlas';
 import type { Build, P3 } from '../build';
 
 export const RACK = {
   id: 'laundry-rack',
+  hookId: 'rack-ring',
+  ring: [-1.66, 2.97, 1.86],
   stops: ['Goods Yard', 'Pigeon Roofs'],
   crank: [-89, 0, -41],
   low: [-86.5, 0.12, -48.5],
@@ -39,6 +43,30 @@ export function rackRide(): RideSpec {
       ],
     },
   };
+}
+
+// A live target for both the pull and its final vault. Register this after
+// combat has installed its own targets so both feed the normal aim picker.
+export function rackHook(hero: Mover, ride: Ride): Anchor {
+  const car = ride.cars[0], other = hero.moreHooks;
+  const [dx, dy, dz] = RACK.ring;
+  const hold: Anchor = {
+    id: RACK.hookId,
+    get x() { return car.pose.x + dx; },
+    get y() { return car.pose.y + dy; },
+    get z() { return car.pose.z + dz; },
+    land: {
+      get x() { return car.pose.x - 0.21; },
+      get y() { return car.pose.y; },
+      get z() { return car.pose.z + 0.25; },
+    },
+  };
+  hero.moreHooks = (eye) => {
+    const prior = other(eye);
+    return ride.aboard === null && eye.x > -96 && eye.x < -70 && eye.z > -58 && eye.z < -32
+      ? [...prior, hold] : prior;
+  };
+  return hold;
 }
 
 export function goodsYard(b: Build) {

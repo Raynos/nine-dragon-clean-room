@@ -82,6 +82,15 @@ export function enclose(b: Build, district: District) {
     }
     const shade = district === 'square' ? 'red' : district === 'market' ? 'wood' : 'metal';
     const a = offset(from, -dx * .07, 0, -dz * .07), c = offset(to, -dx * .07, 0, -dz * .07);
+    if (f.id === 'S-c' && side === 'north') {
+      // Leave the drop ladder and the laundry car their own openings. The
+      // car has a moving handhold and a separate fixed landing target.
+      for (const [l, r] of [[-86, -84.15], [-81.85, -80.95], [-77.65, -72]]) {
+        const x0 = Math.max(l, a[0]), x1 = Math.min(r, c[0]);
+        if (x1 > x0) b.rail([x0, a[1], a[2]], [x1, c[1], c[2]], { shade, high: .97, gap: 2.55 });
+      }
+      continue;
+    }
     b.rail(a, c, { shade, high: .97, gap: 2.55 });
     if (n < 3.5 || a[1] !== c[1] || !(edge.landing || f.roof)) continue;
     const count = Math.max(1, Math.floor(n / 11));
