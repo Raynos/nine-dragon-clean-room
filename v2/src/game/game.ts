@@ -742,8 +742,10 @@ export class Game {
     this.speakLine(this.queue.shift());
   }
   private speakLine(l?:LineRef):void {
-    // The Courier can leave while the tape is playing. Check where Shan is when his reply would begin.
-    if (l === 'shan.radio2' && (this.saying?.id !== 'radio.square-b' || !this.chapter?.shan.canAnswerRadio())) {
+    // Check the world again at the first word. A fast courier can already
+    // have opened the door or left Shan's hearing while a line was waiting.
+    while ((l === 'seven.spare' && this.log.flag('second-latch')) ||
+           (l === 'shan.radio2' && (this.saying?.id !== 'radio.square-b' || !this.chapter?.shan.canAnswerRadio()))) {
       l = this.queue.shift();
     }
     this.saying = l ? words(l) : null;
@@ -799,12 +801,12 @@ export class Game {
     this.queue = this.queue.filter((l) => !l.startsWith('shan.') && !l.startsWith('qiao.') && !l.startsWith('you.'));
     if (this.saying && ['shan', 'qiao'].includes(this.saying.who)) { this.saying = null; this.hush?.(); this.sayT = 0; }
   }
-  /** The listener has requested this tape. Finish the line in progress and
-   * give the whole tape priority over incidental chatter, retaining both. */
-  recording(lines: readonly LineRef[]): void {
+  /** Finish the line in progress and give the requested exchange priority
+   * over chatter. A pending answer can stay with its question. */
+  recording(lines: readonly LineRef[], after?: LineRef): void {
     if (!lines.length) return;
     if (Object.hasOwn(CALL_LINES,lines[0])) this.queue = queueCall(this.queue,this.saying?.id,lines);
-    else this.queue.unshift(...lines);
+    else this.queue.splice(after ? this.queue.indexOf(after)+1 : 0, 0, ...lines);
     if (!this.saying && !this.box && !this.framed && !this.shop) this.speakLine(this.queue.shift());
   }
   bark(id: LineRef, now = false): void {

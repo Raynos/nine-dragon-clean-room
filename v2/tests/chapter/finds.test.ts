@@ -33,6 +33,21 @@ describe('A detour from Covered Road', () => {
     expect(back.game.log.flag('tea-room')).toBe(true);
     expect(back.game.log.flag('shot')).toBe(false);
   }, 30000);
+  it('lets the blue towel exchange finish and retires the latch hint once inside', async () => {
+    const { game, hero, tick, hand } = await walk('quick tea');
+    const heard:string[]=[];
+    game.on(e=>{ if(e.type==='line') heard.push(e.words.id); });
+    game.hushStreet();
+    game.bark('shan.window'); game.bark('you.window'); game.bark('shan.strike');
+    game.bark('shan.late'); game.bark('seven.spare');
+    game.log.raise('second-latch');
+    hero.teleport({x:-64.9,y:250.1,z:-39.35},.46); tick(23);
+    expect(game.prompt?.text).toBe('Pour some tea');
+    hand.tap('interact'); tick(2400);
+    expect(heard.slice(0,6)).toEqual(['shan.window','you.window','shan.strike','shan.secret','seven.show','shan.late']);
+    expect(heard).not.toContain('seven.spare');
+    expect(game.log.flag('shot')).toBe(false);
+  },30000);
   it('keeps the table off the delivery route and stamps the book once across visits', async () => {
     const { game, hero, tick, hand } = await walk('red horse');
     const seat = { x:-64.9, y:250.08, z:-39.35 };

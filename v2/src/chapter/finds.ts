@@ -91,8 +91,9 @@ export class Finds {
     else if (!log.flag('tea-room')) add(STORE, 2, 'Pour some tea', () => {
       if (log.flag('tea-room')) return;
       log.raise('tea-room');
-      g.bark(log.flag('shot') ? 'you.secret' : 'shan.secret');
-      g.bark('seven.show'); g.earn(8);
+      // Let Shan finish the story of the blue towel. The lunch reminder
+      // can wait until the two lines about the storeroom have played.
+      g.recording([log.flag('shot') ? 'you.secret' : 'shan.secret','seven.show'], 'shan.strike'); g.earn(8);
       const p = g.progress.save;
       const room = p.buns < POCKET;
       if (room) p.buns++;

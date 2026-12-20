@@ -1,4 +1,4 @@
-// PLAYWRIGHT_MODULE=/path/to/playwright node v2/tools/square-exploration.mjs <production URL> <report.json> [--walk-skip] [--opening-only | --table-only | roof-save.json]
+// PLAYWRIGHT_MODULE=/path/to/playwright node v2/tools/square-exploration.mjs <production URL> <report.json> [--walk-skip] [--opening-only | --table-only | --tea [--sit-now] | roof-save.json]
 // Set SQUARE_SAVE to export the real in-browser rooftop checkpoint from a fresh visit.
 import assert from 'node:assert/strict';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -82,6 +82,77 @@ async function openSquare(loading) {
   await page.keyboard.up('KeyW');
   data.intro = { shortcut, titleMs: chosen - loading, revealMs: ready - chosen, controlMs: performance.now() - loading, simulationSeconds: before.time };
   console.log('Opening ready and walk accepted', Math.round(data.intro.controlMs));
+}
+
+// Use the regular movement keys all the way from the gate, including the
+// long way round the backs of the shops between the key and the latch.
+async function teaDetour() {
+  await page.evaluate(() => {
+    window.__quietLines=[]; window.__spoken=[];
+    const g=window.__city.play.game;
+    g.on(e=>{
+      if(e.type!=='line')return;
+      window.__quietLines.push(e.words.id);
+      window.__spoken.push({id:e.words.id,at:g.time,unlocked:g.log.flag('second-latch')});
+    });
+  });
+  const approach = (x,z,tolerance=.67) => drive(s => Math.hypot(x-s.pos.x,z-s.pos.z)<tolerance ? null : {x,z}, 13, 'walk to '+x+','+z);
+  const use=async (label,flag,shot)=>{
+    await page.waitForFunction(label=>window.__city.play.game.prompt?.text.includes(label),label,{timeout:4000});
+    await capture(shot);
+    await page.keyboard.press('KeyE',{delay:74});
+    if (flag) await page.waitForFunction(flag=>window.__city.play.game.log.flag(flag),flag,{timeout:5000});
+    console.log(label,(await state()).time.toFixed(1));
+  };
+  await approach(-81,-29.5);
+  await approach(-72.5,-32.5);
+  data.key=await approach(-72,-34.5);
+  await use('green cord','green-key','cord');
+  await approach(-73.5,-32);
+  await approach(-80.85,-32.5);
+  await approach(-80.5,-39.4);
+  data.latch=await approach(-75.18,-39.47);
+  await use('brass key','second-latch','latch');
+  await page.waitForTimeout(840);
+  data.tea=await approach(-64.9,-39.35);
+  await use('Pour some tea','tea-room','pour');
+  const quick=options.includes('--sit-now');
+  if (!quick) await page.waitForFunction(()=>window.__quietLines.includes('seven.show'),null,{timeout:21000});
+  await use('endgames',null,'seat');
+  await page.locator('.qi-board').waitFor();
+  const playhead=()=>page.evaluate(()=>{
+    const w=window.__city, g=w.play.game, v=w.sound.teller.now;
+    return [g.time,g.saying?.id,v?.key,v?.t];
+  });
+  data.paused=await playhead();
+  assert.ok(data.paused[1] && data.paused[2], 'A voiced line should be in progress');
+  await capture('board');
+  await page.waitForTimeout(1250);
+  assert.deepEqual(await playhead(),data.paused,'speech advanced while the board covered the subtitles');
+  await page.locator('.qi-board [data-at="55"]').click();
+  await page.locator('.qi-board [data-at="57"]').click();
+  assert.match(await page.locator('.qi-notes h4').innerText(),/Checkmate/);
+  await page.locator('#screen .shut').click();
+  await page.waitForFunction(()=>window.__city.play.stores.counter?.mask===1);
+  await page.waitForFunction(()=>window.__quietLines.includes('seven.show'),null,{timeout:21000});
+  data.lines=await page.evaluate(()=>window.__quietLines);
+  data.spoken=await page.evaluate(()=>window.__spoken);
+  assert.ok(data.lines.includes('shan.secret'));
+  assert.ok(!data.spoken.some(line=>line.id==='seven.spare' && line.unlocked));
+  assert.equal(data.lines.indexOf('seven.show'),data.lines.indexOf('shan.secret')+1);
+  if(quick) await page.waitForFunction(()=>!['seven.show','shan.secret'].includes(window.__city.play.game.saying?.id));
+  data.seat=await state();
+  assert.equal(data.seat.quest,'Meet Qiao at the noodle house');
+  assert.equal(data.seat.shot,false);
+  await capture('second');
+  await approach(-75.5,-39.43);
+  await approach(-77,-49);
+  await approach(-72.5,-51);
+  data.table=await drive(s=>s.prompt==='Sit down with Shan'?null:s.aim,45,'return from the tea stores to lunch');
+  await capture('lunch');
+  await page.keyboard.press('KeyE');
+  await page.waitForFunction(()=>window.__city.play.game.box?.now?.id==='shan.book');
+  console.log('Found the key, unlocked the second latch, solved the chariot and joined Shan at lunch');
 }
 
 async function quietDetour() {
@@ -176,7 +247,8 @@ try {
     await openSquare(loading);
     if (shortcut) assert(data.intro.simulationSeconds < 1, 'Taking the stick cancels the framed reveal');
     await watchTraffic();
-    if (options.includes('--table-only')) {
+    if (options.includes('--tea')) await teaDetour();
+    else if (options.includes('--table-only')) {
       data.table = await drive(s => s.prompt === 'Sit down with Shan' ? null : s.aim, 45, 'go straight to lunch');
       await page.keyboard.press('KeyE');
       await page.waitForFunction(() => window.__city.play.game.box?.now?.id === 'shan.book');
@@ -184,6 +256,7 @@ try {
   }
   assert.deepEqual(data.errors, []);
 } catch (e) {
+  await capture('failure').catch(()=>{});
   data.failure = e.message;
   data.last = await state().catch(() => null);
   data.lines = await page.evaluate(() => window.__quietLines ?? []).catch(() => []);
