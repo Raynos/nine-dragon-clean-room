@@ -19,6 +19,7 @@ import { LINING, POCKET } from './shop';
 import { STORY, wages } from './story';
 import { replay, retell, streetLog } from '../chapter/ledger';
 import './screens.css';
+import { bookSheet, leaf, masthead } from './delivery-book';
 
 /** what the screens ask of the game beside its facts */
 export interface Desk {
@@ -133,18 +134,28 @@ export function skillsSheet(level: number, skilled: Skilled, thumbs: boolean, st
 // ---------------------------------------------------------------- the log
 export function logSheet(g: Game): string {
   const { log } = g, first = log.tracked(), on = log.live().filter((l) => l.begun), done = log.save.done.flatMap((id) => log.quests.find((q) => q.id === id) ?? []);
-  const won = (q: Quest): string => { const w = wages(q); return `<small>${w.xp} XP, ${coins(w.coins)}</small>`; };
+  const won = (q: Quest): string => { const w = wages(q); return `<small>${w.xp}${g.chapter && q.main ? '+' : ''} XP, ${coins(w.coins)}</small>`; };
   const was = (q: Quest): string => `<li><h4>${q.name}</h4><p>${g.chapter ? retell(g.chapter, q.id) : STORY[q.id] ?? ''}</p>${won(q)}</li>`;
   const now = on.map(({ quest, step }) => {
     const here = quest.id === first?.quest.id, n = quest.steps.indexOf(step);
     return `<li class="${here ? 'on' : ''}"><h4>${quest.name}</h4><p>${here && g.words ? g.words : step.text}</p><div class="steps" role="img" aria-label="${n} of ${quest.steps.length} steps done">${quest.steps.map((_, i) => `<i class="${i < n ? 'done' : i === n ? 'now' : ''}"></i>`).join('')}</div>${won(quest)}${on.length < 2 ? '' : here ? '<em>Following</em>' : `<button data-quest="${quest.id}">Follow this</button>`}</li>`;
   }).join('');
   const main = done.filter((q) => q.main), sides = done.filter((q) => !q.main);
+  if (g.chapter) {
+    const c = g.chapter, tomorrow = log.flag('day-off'), free = log.isDone('forty-thousand');
+    const idle = free
+      ? '<p>The last train has gone. The six streets are still open. Pick up a job at a work board or follow a trail from your map.</p>'
+      : '<p>The streets are open. Follow a marker on your map to pick up the thread.</p>';
+    return `<div class="ledger-split"><div>${masthead(c)}
+      <section class="now"><h3>${free && !now ? 'After the last train' : 'On the street'}</h3>${now ? `<ul>${now}</ul>` : idle}</section>
+      <section class="been"><h3>The story so far</h3>${main.length ? `<ol>${main.map(was).reverse().join('')}</ol>` : log.flag('shot')
+        ? '<p>The case is locked to your wrist. Get out of the noodle house.</p>'
+        : '<p>You and Shan have a case for Qiao. He’s waiting at a table in the noodle house.</p>'}</section>
+      ${sides.length ? `<section class="been sides"><h3>And on the way</h3><ul>${sides.map(was).reverse().join('')}</ul></section>` : ''}</div>
+      <aside><button class="pocket-book" data-journal="book" aria-label="Open the delivery book">${leaf(c)}<span>${tomorrow ? 'Tomorrow’s page' : 'Today’s delivery'} &nbsp; ↗</span></button>${streetLog(c)}</aside></div>`;
+  }
   return `<section class="now"><h3>Now</h3>${now ? `<ul>${now}</ul>` : '<p>The next street is being built. Walk where you like.</p>'}</section>
-    ${g.chapter ? streetLog(g.chapter) : ''}
-    <section class="been"><h3>The story so far</h3>${main.length ? `<ol>${main.map(was).join('')}</ol>` : g.chapter
-      ? g.log.flag('shot') ? '<p>The case is locked to your wrist. Get out of the noodle house.</p>' : '<p>You and Shan have a case for Qiao. He’s waiting at a table in the noodle house.</p>'
-      : '<p>You have come to Nine Dragon City with a parcel for Chief Engineer Ma. Someone here will know where her office is.</p>'}</section>
+    <section class="been"><h3>The story so far</h3>${main.length ? `<ol>${main.map(was).join('')}</ol>` : '<p>You have come to Nine Dragon City with a parcel for Chief Engineer Ma. Someone here will know where her office is.</p>'}</section>
     ${sides.length ? `<section class="been sides"><h3>And on the way</h3><ul>${sides.map(was).join('')}</ul></section>` : ''}`;
 }
 
@@ -212,11 +223,15 @@ export function gameScreens(g: Game, desk: Desk): void {
   addScreen({
     id: 'log', name: 'Log', zh: '日誌', icon: ICONS.log, key: 'log',
     open(body) {
-      let bestiary = false, foe: string | null = null;
+      let page = 'log', foe: string | null = null;
       const draw = (): void => {
         const listY = body.querySelector('.foe-index')?.scrollTop ?? 0;
-        const tabs = g.bestiary ? `<div class="journal-nav" role="group" aria-label="Journal pages"><button data-journal="log" aria-pressed="${!bestiary}">Log</button><button data-journal="bestiary" aria-pressed="${bestiary}">Bestiary</button></div>` : '';
-        body.innerHTML = tabs + (bestiary && g.bestiary ? bestiarySheet(g.bestiary.entries, foe) : logSheet(g));
+        const tab = (id: string, name: string) => `<button data-journal="${id}" aria-pressed="${page === id}">${name}</button>`;
+        const tabs = g.bestiary || g.chapter
+          ? `<div class="journal-nav" role="group" aria-label="Journal pages">${tab('log','Log')}${g.chapter ? tab('book','Delivery book') : ''}${g.bestiary ? tab('bestiary','Bestiary') : ''}</div>` : '';
+        const content = page === 'bestiary' && g.bestiary ? bestiarySheet(g.bestiary.entries, foe)
+          : page === 'book' && g.chapter ? bookSheet(g.chapter) : logSheet(g);
+        body.innerHTML = g.chapter ? `<div class="ledger">${tabs}${content}</div>` : tabs + content;
         const list = body.querySelector('.foe-index');
         if (list) list.scrollTop = listY;
       };
@@ -226,7 +241,7 @@ export function gameScreens(g: Game, desk: Desk): void {
         if (!button) return;
         const { quest, tape, journal, enemy } = button.dataset;
         if (journal) {
-          bestiary = journal === 'bestiary';
+          page = journal;
           draw();
           body.scrollTop = 0;
           if (!touch()) body.querySelector<HTMLButtonElement>(`[data-journal="${journal}"]`)?.focus();

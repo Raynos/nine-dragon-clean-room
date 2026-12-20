@@ -1,3 +1,4 @@
+import { bookSheet, leaf } from '../../src/game/delivery-book';
 import { describe, expect, it } from 'vitest';
 import * as scripts from '../../src/chapter/script';
 import { CHAPTER_LINES } from '../../src/chapter/dialogue';
@@ -35,6 +36,8 @@ describe('Shan’s day off',()=>{
   it('can talk anywhere, remember the answer on reload and go straight to the table next time',async()=>{
     const run=await walk('tomorrow'),g=run.game;
     run.tick(16);
+    expect(leaf(g.chapter!)).toContain('04317');
+    expect(bookSheet(g.chapter!)).not.toMatch(/Tomorrow|fishing|knock|pencil|towel/);
     expect(g.prompt?.text).toBe('Talk to Shan');
     g.prompt!.act();
     const lines=answer(run);
@@ -44,6 +47,9 @@ describe('Shan’s day off',()=>{
     expect(g.log.save.on['dead-drop']).toBe(0);
     const after=await walk('tomorrow',saved(run));
     expect(streetLog(after.game.chapter!)).toContain('pickle bucket');
+    expect(leaf(after.game.chapter!)).toContain('04318');
+    expect(bookSheet(after.game.chapter!)).toContain('fish');
+    expect(bookSheet(after.game.chapter!)).not.toContain('red pencil');
     after.put(qiao);
     expect(after.game.prompt?.text).toBe('Sit down with Shan');
     after.game.prompt!.act();
@@ -67,6 +73,8 @@ describe('Shan’s day off',()=>{
     expect(lines).not.toContain('shan.bucket');
     expect(back.game.log.flag('day-fishing')).toBe(false);
     expect(streetLog(back.game.chapter!)).toContain('NO.');
+    expect(leaf(back.game.chapter!)).toContain('NO twice');
+    expect(bookSheet(back.game.chapter!)).not.toMatch(/fishing|bucket/);
     expect(back.game.log.save.on['dead-drop']).toBe(1);
   });
   it('keeps a story on the roofs for a player who took the long route, and lets the Courier return alone',async()=>{
@@ -83,6 +91,8 @@ describe('Shan’s day off',()=>{
     offered.get('Pick up Shan’s pencil')!();
     expect(streetLog(g.chapter!)).toContain('blue towel');
     expect(streetLog(g.chapter!)).toContain('short stub');
+    expect(leaf(g.chapter!)).toContain('red pencil');
+    expect(bookSheet(g.chapter!)).toContain('towel');
     expect(g.folk.of('shan').pos.y).toBeLessThan(0);
   });
 });
