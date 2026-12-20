@@ -1,7 +1,7 @@
 // Bearings outside Train Street. The two shorter piers carry the sky walk.
 // Keep the footing out of the through passage at local height −10.
 import { SQUARE_Y as Y } from '../../ground/atlas';
-import type { Build } from '../build';
+import type { Build, P3 } from '../build';
 
 export const TRESTLE = {
   x:6.26, half:.563, foot:-.86, foundation:[11.29,-5.26],
@@ -17,6 +17,14 @@ export const SHED = {
   bents: [19.12, 22.39, 30.18, 38.51, 46.63, 55.89],
   // Centre line of each return wheel, height of the carrying rail.
   west: 20.91, east: 54.03, z: 46.3, radius: 1.225, rail: 4.773,
+} as const;
+
+const centre = (SHED.north + SHED.south) * .5;
+const span = (SHED.south - SHED.north) * .5;
+export const ARCH = {
+  centre, span,
+  bay: [0, 1.954, 3.69, span],
+  crown: [7.623, 7.392, 6.694, 5.545],
 } as const;
 
 export const LAMP_STANDS = [-7.07,.249,7.764,17.597];
@@ -49,6 +57,15 @@ export function crossingPiers(b:Build) {
     if (x>22 && x<50)
       b.screen([x-.14,x+.14], [deck+.1,deck+5.68], [north-.14,north+.14]);
     b.screen([x-.14,x+.14], [deck+4.85,deck+5.25], [north,south]);
+  }
+  // A portrait lens looking straight down used to climb outside the
+  // corrugated roof between pairs of trusses. Follow both slopes so the
+  // sightline from the landing above remains open, including at the ridge.
+  const { bay, crown } = ARCH;
+  const east = bents[bents.length - 1], mid = (east + bents[0]) / 2;
+  for (const side of [-1,1]) for(let i=1; i<bay.length; i++) {
+    const edge = (j: number): P3 => [mid, deck+crown[j]+.069, centre+side*bay[j]];
+    b.beam('metal',edge(i-1),edge(i),east-bents[0],.242,{soft:true,ghost:true,veil:true});
   }
   // Swept envelope of the mail carriers. Even when empty they hang
   // above the pedestrian crossing and just beyond the handrail.

@@ -3,17 +3,14 @@
 // openings a deep girder takes the thrust to the next available support.
 import type { Look } from '../look';
 import { Geo, NY, PY, PZ, S, V3 } from '../look/geo';
-import { SHED } from '../places/stack/trestle';
+import { ARCH, SHED } from '../places/stack/trestle';
 import { signalCases } from './post-train';
 
 const BLACK = 0x191f21, IRON = 0x33413f, ENAMEL = 0x15695f, COPPER = 0xb48b5f;
 const OXIDE = 0xa54327, RED = 0x8e271c, CREAM = 0xe3cb94, SOOT = 0x494139;
 const PAIR = [-1, 1];
 const { deck, north, south, bents, west, east, z: line, rail, radius } = SHED;
-const centre = (north + south) * .5;
-const span = (south - north) * .5;
-const bay = [0, 1.954, 3.69, span];
-const crown = [7.623, 7.392, 6.694, 5.545];
+const { centre, span, bay, crown } = ARCH;
 
 function column(g: Geo, x: number, back: boolean, phone: boolean) {
   // The smaller, north member lies against existing ticket office infill.

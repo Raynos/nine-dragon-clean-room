@@ -5,6 +5,8 @@ import { G_SHELL, G_VEIL, G_WORLD, type Physics } from '../src/core/physics';
 import { fromCar } from '../src/core/rides';
 import { CARS, seats } from '../src/course/car-plan';
 import { FLOORS, onFloor } from '../src/ground/atlas';
+import { HANGERS, REVERSE } from '../src/places/stack/station-signs';
+import { ARCH, SHED } from '../src/places/stack/trestle';
 import { STREET } from '../src/ground/stack';
 import { shopApron, soupSign, STAIR_BEND, STAIR_LIGHTS, STAIR_MAIN, TEA_BLADE } from '../src/look/street-plan';
 import { stackRail } from '../src/ground/stack-rail';
@@ -259,5 +261,34 @@ it('keeps a direct view of the chest at projecting shop signs, the loft and the 
     const dx = out.x - x, dy = out.y - y - 1.45, dz = out.z - z, d = Math.hypot(dx, dy, dz);
     const blocked = phys.cast(x, y + 1.45, z, dx / d, dy / d, dz / d, d - .02, G_WORLD | G_VEIL | G_SHELL);
     expect(blocked, JSON.stringify({ x, y, z, ratio, out })).toBeNull();
+  }
+});
+
+it('keeps a shoulder camera on the near side of all station boards and the pitched shed', () => {
+  const {phys}=world;
+  for(const {name,x,y,z,w,yaw} of HANGERS) {
+    const dx = Math.sin(yaw), dz = Math.cos(yaw);
+    for(const sign of [-1,1]) for(const offset of [-.4,0,.4]) {
+      const u=x+offset*w*dz-dx*REVERSE/2, v=z-offset*w*dx-dz*REVERSE/2;
+      const hit=phys.cast(u+dx*sign*.6,y,v+dz*sign*.6,-dx*sign,0,-dz*sign,.59,G_VEIL);
+      expect(hit,name).toBeTruthy();
+      expect(hit!.t,name).toBeLessThan(.6-REVERSE/2-.103);
+    }
+  }
+  const {centre,bay,crown}=ARCH;
+  for(const z of [-1,1])for(let j=1;j<bay.length;j++) {
+    const at=centre+z*(bay[j]+bay[j-1])/2;
+    const roof=phys.cast(51.5,SHED.deck+3,at,0,1,0,5,G_VEIL);
+    const surface=(crown[j]+crown[j-1])/2;
+    expect(roof?.t).toBeLessThan(surface-3);
+    expect(roof?.t).toBeGreaterThan(surface-3.22);
+  }
+  for(const ratio of aspect) {
+    const feet={x:51.5,y:255.032,z:34}, camera=new SpringCamera(phys);
+    camera.yaw=-6.05280185;
+    camera.pitch=-1.32625;
+    for(let i=0;i<16;i++) camera.update(.075,feet,ratio);
+    expect(camera.heroShown).toBe(true);
+    expect(camera.eye.y).toBeLessThan(SHED.deck+crown[2]);
   }
 });

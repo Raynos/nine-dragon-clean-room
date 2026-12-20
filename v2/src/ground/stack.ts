@@ -11,6 +11,7 @@ import { vein } from '../places/stack/vein';
 import { ward } from '../places/stack/ward';
 import { steps } from '../places/stack/steps';
 import { market } from '../places/stack/market';
+import { stationSigns } from '../places/stack/station-signs';
 import { yardFight } from '../places/stack/yard-fight';
 import { BACKROOMS, backrooms, insideRoom, local } from '../places/stack/backrooms';
 import { noticeBoard } from '../places/stack/notices';
@@ -135,7 +136,7 @@ function definition(district: District): PlaceDef {
     backrooms(b,district);
     counters(b,district);
     noticeBoard(b,district);
-    if (district === 'station') yardFight(b);
+    if (district === 'station') { yardFight(b); stationSigns(b); }
     if (district === 'market') market(b);
     if (district === 'steps') steps(b);
     if (district === 'ward') ward(b);

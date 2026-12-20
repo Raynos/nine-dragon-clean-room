@@ -1,6 +1,7 @@
 // Fixed enamel signs and lamps on the walk from the Covered Road up to
 // the platform. The lights read the actual step boxes, including which
 // side is the outer riser. Their mounts never extend the collision edge.
+import { HANGERS, REVERSE } from '../places/stack/station-signs';
 import { Geo, S, V3, xform, NY, NZ } from '../look/geo';
 import type { Look } from '../look';
 import type { KitChunk } from '../look/kit';
@@ -72,10 +73,10 @@ function arrow(g: Geo, x: number, y: number, z: number, angle: number, span: num
 }
 
 function board(g: Geo, look: Look, chunk: KitChunk, id: string, x: number, y: number, z: number,
-  yaw: number, w: number, h: number, turn: number, left: boolean) {
+  yaw: number, w: number, h: number, turn: number, left: boolean, back = false) {
   g.at(x,y,z,yaw);
-  g.hex(EMPTY).surf(S.paintedMetal).box(w+.223,h+.238,.212,0,0,-.098);
-  g.hex(GREEN).box(w,h,.069,0,0,.035);
+  if (!back) g.hex(EMPTY).surf(S.paintedMetal).box(w+.223,h+.238,REVERSE,0,0,-.098);
+  g.surf(S.paintedMetal).hex(id === 'train-street' ? 0x82241c : GREEN).box(w,h,.069,0,0,.035);
   for (const d of BOTH) {
     g.hex(BRASS).surf(S.bareMetal).box(w+.169,.054,.149,0,d*(h*.5+.024),.017);
     g.box(.067,h+.112,.116,d*(w*.5+.023),0,.016);
@@ -172,22 +173,12 @@ function station(g: Geo, look: Look, chunk: KitChunk) {
     g.hex(IRON).box(.121,.361,.173,-3.703+d*1.966,4.756,0);
   }
   g.pop();
-  board(g,look,chunk,'station',14.279,254.174,18.398,PI,4.911,1.263,PI/2,false);
   look.lamp({x:14.572,y:254.476,z:17.857,r:1,g:.673,b:.379,power:12,radius:6});
-  // The west stair faces west. The entrance over the broad flight is
-  // paired with a projecting blade seen while looking along the hall.
-  const boards = [
-    ['trains',22.242,258.376,27.491,-PI/2,2.644,.909,PI/2,false],
-    ['trains',52.475,258.711,33.782,0,4.312,.927,PI/2,true],
-    ['trains',49.205,258.385,35.694,-PI/2,3.313,.954,PI*.806,true],
-    ['car-shed',17.816,253.187,12.737,-PI/2,2.637,.867,-PI*.763,true],
-  ] as const;
-  for(const [id,x,y,z,yaw,w,h,angle,left] of boards) {
-    board(g,look,chunk,id,x,y,z,yaw,w,h,angle,left);
-    // The projecting blade is also read on the way back from Tower Yard.
-    // Both directions of travel turn up the same stair at its north end.
-    if (id === 'trains' && z === 35.694)
-      board(g,look,chunk,id,x+.227,y,z,PI/2,w,h,PI-angle,!left);
+  for (const {name,x,y,z,yaw,w,h,front,back} of HANGERS) {
+    board(g,look,chunk,front[0],x,y,z,yaw,w,h,front[1],front[2]);
+    board(g,look,chunk,back[0],x-REVERSE*Math.sin(yaw),y,z-REVERSE*Math.cos(yaw),
+      yaw+PI,w,h,back[1],back[2],true);
+    if (name === 'street') continue; // Carried on the long beam above.
     g.at(x,y,z,yaw);
     g.hex(IRON).surf(S.bareMetal).box(w+.395,.146,.251,0,h*.5+.189,-.134);
     for(const d of BOTH)g.hex(BRASS).box(.09,.19,.168,d*w*.393,h*.5+.074,-.116);
