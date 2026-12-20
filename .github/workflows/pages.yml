@@ -4,7 +4,7 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
-    paths: ['v2/**', 'package.json', 'pnpm-lock.yaml', '.github/workflows/pages.yml']
+    paths: ['v2/**', 'docs/v2/stack-plan.*.mjs', 'docs/v2/city-plan.json', 'package.json', 'pnpm-lock.yaml', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:
@@ -14,7 +14,8 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  # Let each live update finish. Rapid pushes coalesce into the next pending build.
+  cancel-in-progress: false
 
 jobs:
   build:
