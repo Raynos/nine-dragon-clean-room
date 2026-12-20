@@ -4,7 +4,7 @@ import { givesWay } from './clearing';
 import { create, type CreateOptions, type Hero } from '../hero/hero';
 import type { Outfit } from '../hero/garments';
 import type { HeroState } from '../hero/state';
-import { dyed, type Dye } from './clothes';
+import { armRoom, dyed, mannerOf, type Dye } from './clothes';
 import { Doll, LOOP, modeOf, work, type Job } from './jobs';
 import type { LookId } from './looks';
 import { PROPS, usedBy, type Prop } from './props';
@@ -37,7 +37,11 @@ export class Body {
 
   constructor(o: Order, made: Made, face: THREE.Texture, shared: Shared, readonly look: LookId | null, props: readonly Prop[] = []) {
     const opts: CreateOptions & { head: unknown } = { outfit: o.outfit as Outfit, face, head: headOf(made), oneBody: true }, hero = (this.hero = create(o.params, o.seed, o.tier, opts));
-    shared.dress(hero, face);
+    if (look) {
+      hero.anim.armOut = armRoom(o.outfit);
+      hero.anim.street = mannerOf(o.seed, o.params.age ?? 35);
+    }
+    shared.dress(hero, face, look);
     this.shapes = hero.head?.geometry.morphAttributes.position ? new Shapes(hero.head) : null;
     this.doll = new Doll(hero.rig);
     // what the hands do goes in between the walk and the cloth, so a lap pushes a coat up as a leg does

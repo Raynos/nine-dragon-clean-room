@@ -297,19 +297,25 @@ export function coatUpper(W: Wardrobe) {
   // of what is under it, so that no fold comes through it
   const m1 = g.mark(), nt = Math.round(18 * B.q), wd = 0.015 * s, p = new Vector3(), sk = new Skin();
   const base = g.verts;
-  for (let i = 0; i <= nt; i++) {
-    const t = i / nt, y = lerp(neckTop - 0.003 * s, yb + (W.out.sword && c.sash ? 0.027 : -0.02) * s, t), a0 = lerp(0.62, -0.5, Math.pow(t, 0.75));
+  const y0 = neckTop - 0.003 * s, y1 = yb + (W.out.sword && c.sash ? 0.027 : -0.02) * s;
+  // A straight chord from collar to chest cut across the shoulder fold on
+  // coarse coats. Keep a station at the crest, including on a phone.
+  const samples = stations(0, 1, nt);
+  if (B.q >= 0.25) samples.push((y0 - shTop) / (y0 - y1));
+  samples.sort((a, b) => a - b);
+  for (const t of samples) {
+    const y = lerp(y0, y1, t), a0 = lerp(0.62, -0.5, Math.pow(t, 0.75));
     const ring = dressRing(W, y), r = Math.hypot(ring.rx, ring.rz), da = wd / r;
     let under = 0;
     for (let k = -1.5; k <= 1.5; k += 0.5) for (const dy of [-0.012, 0, 0.012]) under = Math.max(under, puff(y + dy * s, a0 + k * da));
     for (const [k, lift] of [[-1.25, 0.0005], [-1, 0.0035], [1, 0.0035], [1.25, 0.0005]] as const) {
-      g.ringPoint(ring, a0 + k * da, lift * s + (Math.abs(k) > 1 ? Math.max(0, puff(y, a0 + k * da)) : under), p);
+      g.ringPoint(ring, a0 + k * da, (lift + 0.0025) * s + (Math.abs(k) > 1 ? Math.max(0, puff(y, a0 + k * da)) : under), p);
       sk.clear(); B.torsoSkin(p, sk);
       const tone = Math.abs(k) > 1 ? 0.05 : 0.89;
       g.vert(p, sk, k * wd, y, MAT.cloth, [c.trim[0], c.trim[1], c.trim[2], tone], 3 + k * 0.74, y * 162);
     }
   }
-  for (let i = 0; i < nt; i++) for (let j = 0; j < 3; j++) { const a = base + i * 4 + j; g.quad(a, a + 4, a + 5, a + 1); }
+  for (let i = 0; i < samples.length - 1; i++) for (let j = 0; j < 3; j++) { const a = base + i * 4 + j; g.quad(a, a + 4, a + 5, a + 1); }
   g.smooth(m1);
 }
 

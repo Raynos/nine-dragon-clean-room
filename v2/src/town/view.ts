@@ -19,6 +19,7 @@ import { Freight } from './freight';
 import { Body } from './body';
 import { cut, dyeOf, type Dye, type RGB } from './clothes';
 import type { Live } from './crowd';
+import { eyesOf, partner } from './eye-line';
 import { Figures, clipOf } from './figures';
 import { GEAR, LOOP, SEAT, rides, ROUNDS, type Job } from './jobs';
 import { inLight, shadows, type Shadows, type Sunlight } from './light';
@@ -248,12 +249,14 @@ export class TownView {
     const all: One[] = yours.map((f) => { const far = gap(f.pos, eye); return { f, ...this.is(f, true, null), ours: !!f.plain, near: f.plain ? far - KEEP : -1000 + far, far }; });
     const has = new Set(this.pool.map((b) => b.who));
     for (const a of street) {
+      const other = partner(a, talk.speaker, talk.party);
+      const target = other && eyesOf(other, this.actor(other.who.id));
       const key = a.who.id, far = gap(a.pos, eye), speaks = talk.speaker === a, s = talk.speaker, f: Figure = {
         key, pos: a.pos, facing: a.facing, pace: Math.hypot(a.vel.x, a.vel.z), action: a.act, job: a.job, seat: a.seat, stare: a.stare,
-        look: a.look ?? (s && !speaks && talk.party.includes(a) ? { x: s.pos.x, y: s.pos.y + (s.doing === 'sit' ? 1.15 : 1.5), z: s.pos.z } : null),
+        look: target ?? a.look, gaze: target,
         ...(speaks && { face: talk.face, talk: talk.loud, speak: 1 }), ...(s && !speaks && talk.party.includes(a) && { listen: 1 }),
       };
-      all.push({ f, ...this.is(f, false, a), ours: true, far, near: far - (has.has(key) ? KEEP : 0) - (speaks ? 8 : 0) + (this.inSight(a.pos, 2) ? 0 : 12) });
+      all.push({ f, ...this.is(f, false, a), ours: true, far, near: far - (has.has(key) ? KEEP : 0) - (speaks ? 8 : target ? 5 : 0) + (this.inSight(a.pos, 2) ? 0 : 12) });
     }
     all.sort((a, b) => a.near - b.near);
     const seen = new Set(all.map((x) => x.f.key));
@@ -263,13 +266,34 @@ export class TownView {
     const reach = REACH[this.tier], got = new Map<string, Body>(), free = new Set(this.pool);
     for (const f of yours) if (this.playing && !f.plain && !this.asked.has(f.key) && gap(f.pos, eye) < AHEAD) void this.theirs(f);
     const want = all.filter((x) => x.far < reach);
-    for (const x of want) if (x.ours) { const b = this.pool.find((k) => k.who === x.f.key); if (b) { got.set(x.f.key, b); free.delete(b); } } else { const b = this.own.get(x.f.key); if (b) got.set(x.f.key, b); }
+    // Reserve exact matches before lending spares. A closer porter keeps
+    // his pole even if a free cook of the same age could cover the part.
+    for (const x of want) {
+      const b = x.ours ? this.pool.find(k => k.who === x.f.key && k.look === x.look) : this.own.get(x.f.key);
+      if (b) { got.set(x.f.key, b); free.delete(b); }
+    }
+    const assign = (x: (typeof want)[number], b: Body) => {
+      free.delete(b);
+      if (b.who !== x.f.key) { b.job = x.f.job ?? null; b.give(x.f.key); b.dye(x.dye); }
+      got.set(x.f.key, b);
+    };
     for (const x of want) {
       if (!x.ours || got.has(x.f.key)) continue;
-      // a body nobody has, or that of somebody farther off than this one
-      let b = [...free].find((k) => k.look === x.look) ?? (x.far < ANY ? [...free].find((k) => k.look && like(k.look, x.look)) : undefined);
-      if (!b) { const y = [...want].reverse().find((k) => k.ours && k.near > x.near && got.get(k.f.key)?.look === x.look); if (y) { b = got.get(y.f.key)!; got.delete(y.f.key); } }
-      if (b) { free.delete(b); b.job = x.f.job ?? null; b.give(x.f.key); b.dye(x.dye); got.set(x.f.key, b); }
+      let b = [...free].find(k => k.look === x.look);
+      if (!b) {
+        for (let i = want.length - 1; i >= 0 && want[i].near > x.near; i--) {
+          const y = want[i], held = got.get(y.f.key);
+          if (y.ours && held?.look === x.look) { b = held; got.delete(y.f.key); break; }
+        }
+      }
+      if (b) assign(x, b);
+    }
+    if (free.size) for (const x of want) {
+      if (!x.ours || got.has(x.f.key) || x.far >= ANY) continue;
+      const accepts = (k: Body) => k.look && like(k.look, x.look) &&
+        (!x.f.job || LOOKS[x.look].props.every(p => (LOOKS[k.look!].props as readonly string[]).includes(p)));
+      const b = [...free].find(k => k.who === x.f.key && accepts(k)) ?? [...free].find(accepts);
+      if (b) assign(x, b);
     }
     for (const b of free) b.who = null;
 

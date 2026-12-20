@@ -9,6 +9,7 @@ import { beltY, coatRing, dressRing, neckLine, prism, type Outfit, type RGB, typ
 import { hold, type GangRole } from './gang';
 import { lerp, ss } from './rng';
 import { basis } from './skeleton';
+import { workwear } from './workwear';
 import type { Tier } from './params';
 
 const hex = (h: number): RGB => [h >> 16, (h >> 8) & 255, h & 255].map((v) => (v / 255) ** 2.2) as RGB;
@@ -190,17 +191,10 @@ function shoulderStrap(W: Wardrobe, c: RGB) {
 
 /** A bag on the left hip, on a strap that goes over the right shoulder. */
 export function satchel(W: Wardrobe) {
-  const { B, gear: g } = W, c = W.out.satchel, s = B.s, M = B.rig.m;
+  const { B, gear: g } = W, c = W.out.satchel, s = B.s;
   if (!c) return;
-  const yb = beltY(B), sh = M.shY + 0.03 * s;
-  // the strap: one line from the right shoulder's top to the left hip, on the front and on the back
-  const ax = -0.085 * s, ay = sh, bx = 0.15 * s, by = yb - 0.02 * s, l = Math.hypot(bx - ax, by - ay);
-  if (B.q >= 0.6) shoulderStrap(W, c);
-  else decal(W, {
-    faces: () => true, lift: 0.0035 * s,
-    dist: (x, y) => Math.max(Math.abs((x - ax) * (by - ay) - (y - ay) * (bx - ax)) / l - 0.017 * s, by - y - 0.03 * s),
-    col: (_x, _y, o) => { o[0] = c[0] * 0.7; o[1] = c[1] * 0.7; o[2] = c[2] * 0.7; },
-  });
+  const yb = beltY(B);
+  shoulderStrap(W, c);
   // the bag: a deep flat box against the hip, its flap a shade darker with a brass catch
   // (behind the hip, where a hanging arm does not go through it)
   const hip = coatRing(B, yb - 0.1 * s), sk = new Skin().one(B.rig.id.hips), top = yb - 0.02 * s, h = 0.19 * s, wd = 0.105 * s, from = g.verts;
@@ -347,8 +341,11 @@ export function paddleGeo(s = 1): Geo {
 /** Everything of a trade that an outfit asks for, over the kit's clothes. */
 export function tradePieces(W: Wardrobe) {
   const o = W.out, s = W.B.s;
-  if (o.apron) apron(W);
-  if (o.towel) towel(W);
+  if (W.B.q < 0.6) workwear(W);
+  else {
+    if (o.apron) apron(W);
+    if (o.towel) towel(W);
+  }
   if (o.satchel) satchel(W);
   if (o.plans) plans(W);
   if (o.buttons) buttons(W);

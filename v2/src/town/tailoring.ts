@@ -13,7 +13,7 @@ export function orders(tier: TownTier): { look: LookId; o: Order; done: Promise<
   return (street[tier] ??= BODIES[tier].map((look, i) => {
     const l: LookSpec = LOOKS[look], first = !seen.has(look), seed = l.seed + (first ? 0 : 1000 * i);
     seen.add(look);
-    const o: Order = { key: `${look} ${i}`, seed, tier: kitOf(tier), params: { sex: l.sex, age: l.age, ...(l.height && { height: l.height }), ...l.more }, outfit: cut(l.seed, l.age, l), ...(first && { figure: l.props }) };
+    const o: Order = { key: `${look} ${i}`, seed, tier: kitOf(tier), params: { sex: l.sex, age: l.age, ...(l.height && { height: l.height }), ...l.more }, outfit: cut(l.seed, l.age, { ...l, work: look }), ...(first && { figure: l.props }) };
     return { look, o, done: t.make(o) };
   }));
 }

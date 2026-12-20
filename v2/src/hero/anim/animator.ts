@@ -155,6 +155,9 @@ export class Animator {
   stoop = 0;
   /** How much further from the body the arms hang at rest, radians: for somebody whose coat's skirt is wider than her shoulders. */
   armOut = 0;
+  /** An optional relaxed stance for the pooled crowd. Authored actors use
+   * their own marks, expression tracks and contacts. */
+  street: { phase: number; side: number; pace: number; rest: number } | null = null;
   constructor(readonly rig: Rig, grips: Record<string, { q: Quaternion; pos?: Vector3 }>, seed = 1, lidClose = 0.8) {
     this.S = new Solver(rig, grips);
     this.r = rng(seed * 31 + 7);
@@ -265,7 +268,8 @@ export class Animator {
     if (this.cv > 0.5 && this.supportT > 3.4) this.supportT = 1.4 + this.r() * 2;
     if (this.supportT < 0 && !moving) { this.support = -this.support; this.supportT = 4 + this.r() * 7; }
     this.shift = damp(this.shift, moving ? 0 : this.support, 1.6, dt);
-    const breath = Math.sin(this.t * 1.7), idle = 1 - amp, sh = this.shift * idle * (1 + CONVERSE.shift * this.cv);
+    const manner = this.street, ownTime = manner ? this.t * manner.pace + manner.phase : this.t;
+    const breath = Math.sin(ownTime * 1.7), idle = 1 - amp, sh = this.shift * idle * (1 + CONVERSE.shift * this.cv);
 
     p.hips.set(sh * 0.046 * s + amp * 0.018 * s * (1 - run) * Math.sin(th - 0.3), 0, 0);
     const bobA = lerp(0.022, -0.045, run) * s * amp;
@@ -281,6 +285,24 @@ export class Animator {
     p.head.set(-leanF * 0.35 + this.land * 0.4 + idle * 0.03 * Math.sin(this.t * 0.31 + 1), pelYaw * 0.4 + idle * 0.07 * Math.sin(this.t * 0.23) * Math.sin(this.t * 0.071 + 2), -leanS * 0.2 + sh * 0.035);
     p.shrugL = p.shrugR = breath * 0.016 + 0.02 * run;
     if (this.stoop > 0) { const k = this.stoop; p.hips.y -= 0.03 * s * k; p.hipsRot.x += 0.05 * k; p.spine.x += 0.14 * k; p.chest.x += 0.26 * k; p.neck.x -= 0.1 * k; p.head.x -= 0.2 * k; p.hips.z -= 0.02 * s * k; p.shrugL -= 0.035 * k; p.shrugR -= 0.035 * k; }
+    const easeIn = manner && !st.contact && !st.down && !seated ? idle * (1 - this.cv) : 0;
+    const weight = manner ? manner.side * easeIn : 0;
+    const scan = Math.sin(ownTime * 0.69);
+    const flex = manner ? ss(0.28, 0.91, Math.sin(ownTime * 0.42)) * easeIn * manner.rest : 0;
+    if (manner && easeIn > 0) {
+      // A turned shoulder, an elbow coming to rest at the waist. Keep
+      // the weight over the planted feet and compensate at the neck.
+      const yaw = weight * (0.084 + 0.045 * scan + 0.068 * flex);
+      p.hipsRot.y -= yaw * 0.57;
+      p.spine.y += yaw * 0.53;
+      p.chest.y += yaw;
+      p.spine.x += easeIn * (0.032 + 0.024 * scan);
+      p.neck.x -= easeIn * 0.026;
+      p.neck.y -= yaw * 0.58;
+      p.head.z += weight * (0.023 + 0.022 * breath);
+      p.shrugR += weight * (0.036 + 0.018 * breath);
+      p.shrugL -= weight * (0.044 + 0.018 * breath);
+    }
     const carried = st.travelling ? 1 : 0;
     if (carried) {
       // Knees take the load. Counter the left forearm with the opposite
@@ -301,8 +323,21 @@ export class Animator {
     const out = lerp(0.045, 0.11, amp) + .085 * carried * idle + 0.07 * run + idle * 0.012 * breath + this.armOut * (1 - 0.6 * amp);
     S.arm(p, 'L', hang + bias - aA * ph + idle * (0.07 - 0.03 * sh), out + idle * 0.02 * sh, bend + idle * 0.12 + 0.22 * amp * Math.max(0, -ph), tw + idle * 0.25);
     S.arm(p, 'R', hang + bias + aA * ph + idle * (0.01 + 0.03 * sh), out - idle * 0.02 * sh, bend + 0.22 * amp * Math.max(0, ph), tw + idle * 0.15);
+    if (manner && easeIn > 0) {
+      const direction = manner.side;
+      const elbow = flex * (0.82 + scan * 0.15);
+      S.arm(p, direction > 0 ? 'R' : 'L', hang - 0.087 * easeIn + 0.02 * scan * easeIn,
+        out + easeIn * 0.037 + 0.089 * elbow, bend + 0.087 * easeIn + 0.9 * elbow, 0.24 + 0.57 * elbow);
+    }
     p.handL.curl = p.handR.curl = lerp(0.42, 0.72, run * amp) - sprint * 0.45; p.handL.thumb = p.handR.thumb = 0.4;
     p.handL.curl += idle * 0.08;
+    if (manner) {
+      p.handL.thumb += 0.51 + breath * 0.05;
+      p.handR.thumb += 0.46 - breath * 0.06;
+      p.handL.curl -= easeIn * (0.083 + 0.056 * scan);
+      p.handR.curl += easeIn * (0.03 + 0.06 * breath);
+      p.hand(manner.side > 0 ? 'R' : 'L').pinch = 0.27 * easeIn + 0.38 * flex;
+    }
     if (carried) {
       p.handL.thumb += .19 + .026 * breath;
       p.handR.thumb += .12;
@@ -1177,7 +1212,8 @@ export class Animator {
   private look(dt: number, st: HeroState, sinF: number, cosF: number, vf: number, vs: number, moving: boolean) {
     let yaw = 0, pitch = 0;
     if (st.lookAt) {
-      const dx = st.lookAt.x - st.pos.x, dz = st.lookAt.z - st.pos.z, dy = st.lookAt.y - (st.pos.y + 1.62 * this.s);
+      const headY = this.street ? this.S.wp[this.rig.id.head].y + this.rig.localPos[this.rig.id.eyeL].y : 1.62 * this.s;
+      const dx = st.lookAt.x - st.pos.x, dz = st.lookAt.z - st.pos.z, dy = st.lookAt.y - (st.pos.y + headY);
       const px = dx * cosF - dz * sinF, pz = dx * sinF + dz * cosF;
       yaw = Math.atan2(px, pz); pitch = -Math.atan2(dy, Math.hypot(px, pz));
       if (Math.abs(yaw) > 2.2) yaw = 0;

@@ -9,12 +9,13 @@ import { ClothSim } from '../hero/clothsim';
 import { faceTexture } from '../hero/facetex';
 import * as wear from '../hero/garments';
 import { Geo, Skin } from '../hero/geo';
+import { workwear } from '../hero/workwear';
 import { buildHead, type HeadBuild, type HeadMarks } from '../hero/head';
 import { resolveParams, TIERS, type BodyParams, type Tier } from '../hero/params';
 import type { Who } from '../heads/file';
 import { buildRig, sockets, type Rig } from '../hero/skeleton';
 import { CLIPS, FRAMES, START, type Clip, type Figure } from './clips';
-import { dyed, type RGB } from './clothes';
+import { armRoom, dyed, mannerOf, type RGB } from './clothes';
 import { headFor } from '../heads/heads';
 import { quick } from './faces';
 import { Doll, JOBS, LOOP, modeOf, work, type Job } from './jobs';
@@ -38,14 +39,17 @@ export function headOf(m: Made): HeadBuild { const { geo, shade, morphs, normals
 
 function cutFigure(p: BodyParams, rig: Rig, o: Order, lidClose: number): Figure {
   const bones = reduced(rig.names);
-  return { ...figure(rig, p, o.outfit, bones, o.figure!), ...bake(rig, o.seed, lidClose, bones, o.figure!), tall: rig.m.H + rig.m.sole };
+  return { ...figure(rig, p, o.outfit, bones, o.figure!), ...bake(rig, o.seed, lidClose, bones, o.figure!, o.outfit, p.age), tall: rig.m.H + rig.m.sole };
 }
 
 /** how fine the limbs are (hero/params.ts, TIERS: the street's bodies have 0.34 and 0.5) */
 const FINE = 0.16;
 /** every clip through the kit's own animator, frame by frame, as one matrix a bone */
-function bake(rig: Rig, seed: number, lidClose: number, bones: number[], props: readonly Prop[]): { pic: Float32Array; wide: number; step: Figure['step'] } {
+function bake(rig: Rig, seed: number, lidClose: number, bones: number[], props: readonly Prop[], outfit: wear.Outfit, age: number): { pic: Float32Array; wide: number; step: Figure['step'] } {
   const anim = new Animator(rig, sockets(rig), seed, lidClose), step: Figure['step'] = {}, own = Math.max(...bones) + 1, many = own + props.length, W = many * 3, px = new Float32Array(W * FRAMES * 4), doll = new Doll(rig), keep = new THREE.Vector3(), m = new THREE.Matrix4(), q = new THREE.Quaternion(), inv = rig.restQ.map((r) => r.clone().invert());
+  anim.armOut = armRoom(outfit);
+  anim.stoop = Math.min(1, Math.max(0, (age - 58) / 26));
+  anim.street = mannerOf(seed, age);
   const put = (row: number, to: number): void => { const e = m.makeRotationFromQuaternion(q).elements; for (let r = 0; r < 3; r++) px.set([e[r], e[4 + r], e[8 + r], [keep.x, keep.y, keep.z][r]], (row * W + to * 3 + r) * 4); };
   const write = (row: number, clip: Clip, t: number): void => {
     bones.forEach((to, i) => {
@@ -86,7 +90,7 @@ function reduced(names: readonly string[]): number[] {
 /** the body again, in about a thousand triangles */
 function figure(rig: Rig, p: BodyParams, out: wear.Outfit, bones: number[], props: readonly Prop[]): { parts: Figure['parts']; index: Uint32Array; tris: number } {
   const B = makeBody(rig, p, FINE), g = new Geo(), W: wear.Wardrobe = { B, gear: g, cloth: new ClothGeo(), sim: new ClothSim(), sheets: [], out }, id = rig.id, sk = new Skin(), v = new THREE.Vector3(), tone = B.skinTone;
-  wear.trousers(W); wear.boots(W); wear.coatUpper(W); wear.sleeves(W); wear.skirt(W);
+  wear.trousers(W); wear.boots(W); wear.coatUpper(W); wear.sleeves(W); wear.skirt(W); workwear(W);
   const blob = (bone: number, cx: number, cy: number, cz: number, rx: number, ry: number, rz: number, col: number[], nu: number, nv: number, y0 = -1): void => {
     sk.clear(); sk.add(bone, 1);
     g.grid(nu, nv, (i, j) => { const b = Math.asin(y0) + ((Math.PI / 2 - Math.asin(y0)) * i) / nv, a = (j / nu) * Math.PI * 2; return g.vert(v.set(cx + Math.sin(a) * Math.cos(b) * rx, cy + Math.sin(b) * ry, cz + Math.cos(a) * Math.cos(b) * rz), sk, 0, 0, 0, col); });
