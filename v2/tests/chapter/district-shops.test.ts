@@ -8,6 +8,7 @@ import { read, write } from '../../src/game/save';
 import { freshSave, type GameSave } from '../../src/game/state';
 import { M } from '../../src/metrics';
 import { walk } from './walk';
+import { cannotTrade, offers } from '../../src/game/trading';
 
 const shops = ['pang', 'ho', 'fei', 'fong', 'chow'] as const satisfies readonly ChapterSeller[];
 
@@ -139,4 +140,39 @@ it('restores the same sold gear or partial parts once, at this counter only', as
   g.visit('smith');
   expect(g.buyBack(left)).toBe(false);
   expect(g.shop!.sales).toEqual([]);
+});
+
+it('quotes the actual wallet, protects unique pieces and keeps refits distinct from new stock',async()=>{
+  const {game:g}=await walk('A shop ticket');
+  const p=g.progress.save, {gear}=g.save;
+  p.coins=0;
+  p.buns=0;
+  g.visit('seven');
+  const bun=offers(g,'buy').find(o=>o.pic==='bun')!;
+  expect(cannotTrade(bun,1,g)).toContain('Need');
+  expect(bun.apply(2)).toBe(false);
+  expect(p.buns).toBe(0);
+  p.coins=bun.coins*2;
+  expect(cannotTrade(bun,2,g)).toBeUndefined();
+  expect(cannotTrade(bun,3,g)).toBeTruthy();
+  expect(bun.apply(2)).toBe(true);
+  expect([p.coins,p.buns]).toEqual([0,2]);
+  g.leave();
+  p.level=5;
+  p.coins=190;
+  stow(gear,{id:gear.next++,base:'conductor-coat',level:2,grade:2});
+  g.visit('smith');
+  const unique=offers(g,'sell')[0];
+  expect(cannotTrade(unique,1,g)).toContain('Unique');
+  expect(unique.apply(1)).toBe(false);
+  g.wear(gear.bag[0].id);
+  const coat=offers(g,'buy').find(o=>o.action==='Refit')!;
+  expect(cannotTrade(coat,1,g)).toContain('parts');
+  gear.parts=coat.parts!;
+  const coins=p.coins;
+  expect(coat.apply(1)).toBe(true);
+  expect(gear.worn.coat?.level).toBe(5);
+  expect(gear.bag).toEqual([]);
+  expect([gear.parts,p.coins]).toEqual([0,coins-coat.coins]);
+  expect(offers(g,'buy').some(o=>o.action==='Refit')).toBe(false);
 });

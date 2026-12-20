@@ -1,94 +1,196 @@
-// The counter: what is sold there with its picture and its price, what they give for what you found, and at the smith's
-// the work on what you wear. One list with two sides, the same for a thumb, a mouse and the keys (1 to 9 pick a row, the
-// arrows go through it, left and right change sides). hud.ts shows it; its looks are ui/skin.css.
+// Inspect with a tap, a number or the arrow keys. A separate action on the
+// ticket commits a trade, so a second tap can't buy the item under the first.
 import { keyName } from '../core/keys';
-import { arrows } from '../ui/menu';
-import { picture, type PictureId } from '../ui/icons';
+import { picture } from '../ui/icons';
 import { settings } from '../ui/settings';
-import { against, effect, sorted } from './bag';
+import { comparison, effect } from './bag';
 import type { Game } from './game';
-import { asks, canDiscard, GRADES, PART, perkOf, pictureOf, price, rework, ROOM, titleOf, type Item } from './items';
+import { GRADES, PART, ROOM } from './items';
 import { WARES } from './shop';
+import { cannotTrade, offers, SIDES, type Offer, type Side } from './trading';
+import './counter.css';
 
-interface Row { pic: PictureId; name: string; what: string; does: string; cost: string; may: boolean; grade?: string; act(): void }
+const price = (r:Offer,n=1) => `${r.coins*n} coin${r.coins*n===1?'':'s'}${r.parts?` + ${r.parts} parts`:''}`;
+const grade = (r:Offer) => r.item ? GRADES[r.item.grade].colour : '#edbc68';
+const empty: Record<Side,string> = {
+  buy:'Sold out. Check back after a few minutes.',
+  sell:'Nothing to sell. Keep exploring the streets.',
+  return:'Items sold during this visit come back at the same price. Buy them back before you leave.',
+};
 
 export class Counter {
-  private side: 'buy' | 'sell' = 'buy';
-  private was: Game['shop'] = null;
-  private drawn = '';
-  private rows: Row[] = [];
-  private readonly head: HTMLElement;
-  private readonly list: HTMLElement;
-  private readonly tabs: HTMLElement;
-  private readonly go: HTMLElement;
+  private side:Side='buy';
+  private was:Game['shop']=null;
+  private key='';
+  private rows:Offer[]=[];
+  private selected=0;
+  private count=1;
+  private receipt='';
+  private touch=false;
+  private readonly head:HTMLElement;
+  private readonly list:HTMLElement;
+  private readonly tabs:HTMLElement;
+  private readonly ticket:HTMLElement;
+  private readonly go:HTMLButtonElement;
 
-  constructor(private readonly root: HTMLElement, private readonly g: Game) {
-    root.innerHTML = '<header><b></b><span></span></header><nav><button data-side="buy">Buy</button><button data-side="sell">Sell</button></nav><div class="wares"></div><button class="go"></button>';
-    this.head = root.querySelector('header')!; this.list = root.querySelector('.wares')!; this.tabs = root.querySelector('nav')!; this.go = root.querySelector('.go')!;
-    this.go.addEventListener('click', () => g.leave());
-    this.tabs.addEventListener('click', (e) => { const s = (e.target as HTMLElement).dataset.side; if (s) this.turn(s as 'buy' | 'sell'); });
-    this.list.addEventListener('click', (e) => { const b = (e.target as Element).closest<HTMLElement>('[data-i]'); if (b) this.rows[Number(b.dataset.i)]?.act(); });
+  constructor(private readonly root:HTMLElement, private readonly g:Game) {
+    root.innerHTML=`<header></header>
+      <nav aria-label="Counter"><button data-side="buy">Buy</button><button data-side="sell">Sell</button><button data-side="return">Buy back</button></nav>
+      <div class="wares" aria-label="Goods"></div><div class="ticket" aria-live="polite"></div><button class="go">Done</button>`;
+    this.head=root.querySelector('header')!;
+    this.list=root.querySelector('.wares')!;
+    this.ticket=root.querySelector('.ticket')!;
+    this.tabs=root.querySelector('nav')!;
+    this.go=root.querySelector('.go')!;
+    this.go.addEventListener('click',()=>this.leave());
+    this.tabs.addEventListener('click',e=>{
+      const side=(e.target as HTMLElement).closest<HTMLElement>('[data-side]')?.dataset.side;
+      if(side) this.turn(side as Side);
+    });
+    this.list.addEventListener('click',e=>{
+      const button=(e.target as HTMLElement).closest<HTMLElement>('[data-i]');
+      if(button) this.select(Number(button.dataset.i));
+    });
+    this.ticket.addEventListener('click',e=>{
+      const button=(e.target as HTMLElement).closest('button');
+      if (!button || button.disabled) return;
+      const a=button.dataset.act;
+      if (a==='trade') this.execute();
+      if (a==='wear') {
+        const id=Number(button.dataset.id);
+        if(this.g.shop && this.g.wear(id)) this.done('Equipped',this.receipt);
+      }
+      if(a==='return') this.turn('return');
+      if(a==='minus' || a==='plus' || a==='all') {
+        const limit=this.rows[this.selected]?.limit??1;
+        this.count=a==='all' ? (this.count===limit?1:limit) : Math.max(1, Math.min(limit,this.count+(a==='plus'?1:-1)));
+        this.show();
+        if (!this.touch) this.ticket.querySelector<HTMLElement>(`[data-act="${a}"]`)?.focus({preventScroll:true});
+      }
+    });
   }
-  private turn(side: 'buy' | 'sell'): void { this.side = side; this.list.scrollTop = 0; }
 
-  private goods(): Row[] {
-    const { g } = this, p = g.progress.save, { gear } = g.save, shop = g.shop!;
-    const made = (i: Item, cost: string, may: boolean, act: () => void): Row => ({ pic: pictureOf(i), name: titleOf(i), what: `Level ${i.level} ${perkOf(i)}`, does: `${effect(i, p.level)} ${against(i, gear, p.level)}`, cost, may, grade: GRADES[i.grade].colour, act });
-    if (this.side === 'sell') return [
-      ...(gear.parts ? [{ pic: 'parts' as const, name: `${gear.parts} parts`, what: 'Scrap off the gangs. The smith works with it.', does: '', cost: `${gear.parts * PART} coins`, may: true, act: () => void g.sell('parts') }] : []),
-      // (what is worth least to them first: nobody sells the better coat by a slip of the thumb)
-      ...sorted(gear, p.level).reverse().map((i) => made(i, canDiscard(i) ? `${price(i)} coins` : 'Unique', canDiscard(i), () => void g.sell(i.id))),
-    ];
-    const room = gear.bag.length < ROOM;
-    return [
-      ...shop.wares.map((id): Row => {
-        const w = WARES[id], c = w.price(p);
-        return { pic: id, name: w.name, what: w.what, does: c === null ? `${w.now(p)}. No more of it` : `${w.now(p)}, then ${w.then(p)}`, cost: c === null ? '' : `${c} coins`, may: c !== null && c <= p.coins, act: () => void g.buy(id) };
-      }),
-      ...shop.work.flatMap((s) => {
-        const i = gear.worn[s], a = i && rework(i, p.level);
-        return i && a ? [{ ...made({ ...i, level: p.level, id: 0 }, `${a.coins} coins, ${a.parts} parts`, a.coins <= p.coins && a.parts <= gear.parts, () => void g.rework(s)), name: `Work on your ${titleOf(i).toLowerCase()}`, what: `From level ${i.level} to ${p.level}` }] : [];
-      }),
-      ...(shop.stock ?? []).map((i) => made(i, `${asks(i)} coins`, room && asks(i) <= p.coins, () => void g.take(i.id))),
-    ];
+  private leave() { if (this.g.shop) this.g.leave(); }
+  private turn(side:Side) {
+    this.side=side;
+    this.selected=0;
+    this.count=1;
+    this.receipt='';
+    this.key='';
+    this.draw(this.touch);
+    this.list.scrollTop=0;
   }
 
-  /** once a frame. True while it is open */
-  draw(touch: boolean): boolean {
-    const { shop } = this.g;
-    if (shop !== this.was) {
-      this.was = shop; this.side = 'buy'; this.drawn = ''; this.list.scrollTop = 0;
-      document.body.classList.toggle('away', !!shop); this.root.classList.toggle('on', !!shop);
+  private select(i:number,focus=false) {
+    if (!this.rows[i]) return;
+    this.receipt='';
+    this.count=1;
+    this.selected=i;
+    this.show();
+    const b=this.list.children[i] as HTMLElement;
+    if(focus) b.focus({preventScroll:true});
+    b.scrollIntoView({block:'nearest',inline:'nearest'});
+  }
+
+  private done(heading:string,name:string,extra='') {
+    this.receipt=name;
+    this.selected=-1;
+    this.key='';
+    this.count=1;
+    this.draw(this.touch);
+    this.ticket.innerHTML=`<div class="slip"><span>✓ &nbsp; ${heading}</span><b>${name}</b></div>${extra}`;
+    this.ticket.scrollTop=0;
+  }
+
+  private execute() {
+    const r=this.rows[this.selected],g=this.g,n=this.count;
+    if(!r || g.shop!==this.was || cannotTrade(r,n,g)) return;
+    const before=g.progress.save.coins;
+    if(!r.apply(n)) { this.key=''; this.draw(this.touch); return; }
+    const change=g.progress.save.coins-before;
+    const what=r.action==='Sell'?'Sold':r.action==='Refit'?'Refitted':r.action==='Buy back'?'Returned':'Bought';
+    const next=r.action==='Sell' ? '<button data-act="return">Buy back</button>' :
+      r.receives ? `<button data-act="wear" data-id="${g.save.gear.bag[0].id}">Wear it</button>` : '';
+    this.done(`${what} · ${change>=0?'+':'−'}${Math.abs(change)} coins`,(n>1?`${n} × `:'')+r.name,next);
+  }
+
+  private show() {
+    const r=this.rows[this.selected],g=this.g,p=g.progress.save,n=this.count;
+    for(const [i,btn] of Array.from(this.list.children).entries())
+      btn.setAttribute('aria-pressed',String(i===this.selected));
+    if (this.receipt) return;
+    this.ticket.scrollTop=0;
+    if(!r) { this.ticket.innerHTML=`<p>${empty[this.side]}</p>`; return; }
+    const why=cannotTrade(r,n,g),limit=r.limit??1;
+    const wear=r.item ? comparison(r.item,g.save.gear,p,g.fight.fighter.weapon.id) : '';
+    let fromTo='';
+    if(r.pic==='bun') fromTo=`In pocket &nbsp; ${p.buns} → ${p.buns+n}`;
+    else if(r.pic==='parts') fromTo=`Parts &nbsp; ${g.save.gear.parts} → ${g.save.gear.parts+(r.action==='Sell'?-n:r.coins/PART)}`;
+    else if(r.pic==='edge'||r.pic==='lining') {
+      const w=WARES[r.pic];
+      fromTo=w.now(p)+' → '+w.then(p);
     }
-    if (!shop) return false;
+    const note=this.side==='return' || this.side==='sell' ? '<p class="fine">Buyback ends when you leave.</p>' : '';
+    const qty=limit>1?`<div class="quantity"><button data-act="minus" aria-label="One fewer" ${n<=1?'disabled':''}>−</button>
+      <strong>${n}</strong><button data-act="plus" aria-label="One more" ${n===limit?'disabled':''}>+</button>
+      <button data-act="all">${n===limit?'One':'All'}</button></div>`:'';
+    this.ticket.innerHTML=`<div class="trade-piece" style="--grade:${grade(r)}">${picture(r.pic)}<div><span>${r.detail}</span><b>${r.name}</b></div></div>
+      ${wear}${fromTo && !r.unavailable?`<div class="before-after">${fromTo}</div>`:''}
+      <p class="explain">${r.description}</p>${note}${qty}
+      <button class="purchase" data-act="trade"${why?' disabled':''}>${why ?? (r.action+' · '+price(r,n))}</button>`;
+  }
+
+  /** Redraw the list only when the player actually changes stock or sides.
+   * A greeting finishing must not move the selected item or clear a receipt. */
+  draw(touch:boolean):boolean {
+    const {shop}=this.g;
+    if(shop!==this.was){
+      this.was=shop;this.side='buy';this.key='';this.receipt='';this.count=1;this.selected=0;this.list.scrollTop=0;
+      document.body.classList.toggle('away',!!shop);this.root.classList.toggle('on',!!shop);
+    }
+    if(!shop) return false;
+    const p=this.g.progress.save,{gear}=this.g.save;
     const line=this.g.saying?.who===shop.who ? this.g.saying?.text : '';
-    this.rows = this.goods();
-    const p = this.g.progress.save, { parts } = this.g.save.gear, now = JSON.stringify([this.side, touch, p.coins, parts, line, this.rows]);
-    if (now === this.drawn) return true;
-    this.drawn = now;
-    const at = this.list.contains(document.activeElement) ? [...this.list.children].indexOf(document.activeElement!) : -1;
-    this.head.innerHTML = `<b>${shop.name}</b><span>${picture('coins')}${p.coins} coins${parts ? `${picture('parts')}${parts}` : ''}</span>`;
+    const now=[this.side,touch,p.coins,gear.parts,gear.bag.length,shop.stock?.length,shop.sales.length,line].join('|');
+    if (now===this.key) return true;
+    this.touch=touch;
+    this.key=now;
+    this.rows=offers(this.g,this.side);
+    const active=this.list.contains(document.activeElement);
+    this.head.innerHTML=`<div class="shop-name">${shop.name}</div><div class="wallet">${picture('coins')} ${p.coins} <span>coins</span> ${picture('parts')} ${gear.parts} <span>parts</span> <b>Bag &nbsp;${gear.bag.length}/${ROOM}</b></div>`;
     if(line) {
       const saying=document.createElement('small');
-      saying.textContent=line;
-      saying.className='greeting';
-      this.head.append(saying);
+      saying.textContent=line; saying.className='greeting'; this.head.append(saying);
     }
-    for (const b of this.tabs.children) b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.side === this.side));
-    this.list.classList.toggle('few', this.rows.length < 4);
-    this.list.innerHTML = this.rows.map((r, i) => `<button data-i="${i}"${r.may ? '' : ' disabled'}${r.grade ? ` style="--grade:${r.grade}"` : ''}>${picture(r.pic)}<span>${!touch && i < 9 ? `<kbd>${i + 1}</kbd>` : ''}${r.name}</span><small>${r.what}</small><em>${r.does}</em><span class="cost">${r.cost}</span></button>`).join('') || (this.side === 'buy' ? '<p>Sold out. Check back after a few minutes.</p>' : '<p>You have nothing to sell yet.</p>');
-    if (at >= 0) (this.list.children[Math.min(at, this.list.children.length - 1)] as HTMLElement | undefined)?.focus();
-    this.go.textContent = touch ? 'Done' : `Done (${keyName(settings.keys.interact)})`;
+    for(const b of this.tabs.children) b.setAttribute('aria-pressed',String((b as HTMLElement).dataset.side===this.side));
+    this.tabs.lastElementChild!.textContent='Buy back'+(shop.sales.length?` (${shop.sales.length})`:'');
+    this.list.innerHTML=this.rows.map((r,i)=>`<button data-i="${i}" style="--grade:${grade(r)}" title="${r.name}">
+      ${picture(r.pic)}<span>${!touch && i<9?`<kbd>${i+1}</kbd>`:''}${r.name}</span>
+      <small>${r.item?effect(r.item,p.level):r.detail}</small>
+      <b class="cost">${r.unavailable ? '—' : price(r)}${(r.limit??1)>1?' each':''}</b></button>`).join('');
+    if(active && this.selected>=0) (this.list.children[this.selected] as HTMLElement|undefined)?.focus({preventScroll:true});
+    this.go.textContent=touch?'Done':`Done (${keyName(settings.keys.interact)})`;
+    this.show();
     return true;
   }
 
-  /** a key while it is open: true when it was for the counter */
-  press(e: KeyboardEvent): boolean {
-    if (!this.was) return false;
-    if (e.code === 'ArrowLeft' || e.code === 'ArrowRight') { this.turn(e.code === 'ArrowLeft' ? 'buy' : 'sell'); return true; }
-    const n = /^(?:Digit|Numpad)([1-9])$/.exec(e.code);
-    if (n) { const r = this.rows[Number(n[1]) - 1]; if (r?.may) r.act(); return true; }
-    arrows(this.list, e);
-    return e.code === 'ArrowUp' || e.code === 'ArrowDown';
+  press(e:KeyboardEvent):boolean {
+    if(!this.g.shop || this.was!==this.g.shop) return false;
+    if(e.code==='Escape') { this.leave(); return true; }
+    if(e.code==='ArrowLeft'||e.code==='ArrowRight'){
+      this.turn(SIDES[(SIDES.indexOf(this.side)+(e.code==='ArrowLeft'?2:1))%3]);
+      return true;
+    }
+    const n=/^(?:Digit|Numpad)([1-9])$/.exec(e.code);
+    if(n) { this.select(Number(n[1])-1,true);return true; }
+    if(e.code==='ArrowUp'||e.code==='ArrowDown') {
+      const length=this.rows.length;
+      if(length) this.select(this.selected<0?0:(this.selected+(e.code==='ArrowUp'?-1:1)+length)%length,true);
+      return true;
+    }
+    if((e.code==='Enter'||e.code==='NumpadEnter') && this.list.contains(document.activeElement)){
+      this.execute();return true;
+    }
+    return false;
   }
 }

@@ -93,8 +93,8 @@ export class GameHud {
       const menu = this.paused ? this.root.querySelector<HTMLElement>('.end.on') : null;
       if (menu) arrows(menu, e);
       if (e.repeat) return;
+      if (!this.paused && this.counter.press(e)) { e.preventDefault(); return; }
       if (!this.paused && (e.code === settings.keys.pause || e.code === 'Escape')) this.pause(true);
-      if (!this.paused && this.counter.press(e)) e.preventDefault();
     });
     // the mouse is let go, or the page is gone from the screen: the game waits
     document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement && !this.paused && this.playing && !g.shop) this.pause(true); });
