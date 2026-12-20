@@ -88,6 +88,7 @@ export class Foe {
   private speed: number;
   private routeOrder: { to: Vec; until: number; ambush: boolean } | null = null;
   private post = false;
+  private raid: { at: Vec; attack: Attack } | null = null;
   private routedUntil = -Infinity;
   /** no blow takes it under this, until a boss has had his turn */
   private least = 0;
@@ -308,6 +309,8 @@ export class Foe {
   }
   cancelRoute(): void { this.routeOrder = null; this.routedUntil = -Infinity; this.way = null; }
   stayAtPost(stay: boolean): void { this.post = stay; }
+  /** A saboteur has a target on the ground. Its swings still use the normal attack director. */
+  raidTarget(at: Vec, attack: Attack): void { this.raid = { at, attack }; }
   yieldFight(): void {
     this.yielded = true;
     this.awake = false;
@@ -423,7 +426,15 @@ export class Foe {
       this.cancelRoute();
       if (near && route.ambush) this.routedUntil = f.time + 1.45;
     }
-    if (this.kind.brain === 'fetch' && !this.fetched) return this.fetch();
+    if (this.raid && f.time - this.hurtAt > 1.55) {
+      const { at, attack } = this.raid;
+      if (this.raidReach(at, attack, .22)) {
+        if (this.ready(attack) && this.stT > .25) f.director.ask(this, attack, this.windOf(attack), f.time);
+        return;
+      }
+      if (this.follow(at, this.speed)) return;
+    }
+    if (this.kind.brain === 'fetch' && !this.fetched && !this.raid) return this.fetch();
 
     const d = flat(this.pos, g), level = Math.abs(this.pos.y - g.y) < 1.4;
     const sees = this.sees();
@@ -500,7 +511,7 @@ export class Foe {
     const h = this.fight.hero.pos;
     // who was sent for this fight goes after the hero as far as it takes, and waits a while where no foot can follow;
     // nobody else turns round either while there are blows
-    if (this.boss) return false; // he does not go home
+    if (this.boss || this.raid) return false;
     const sent = this.fight.dens.keeps(this.den), fresh = this.fight.time - this.hurtAt < FOES.hot;
     const gone = h.y - this.pos.y > FOES.loseUp || Math.hypot(h.x - this.pos.x, h.y - this.pos.y, h.z - this.pos.z) > FOES.loseFar;
     // up on a perch it cannot come after anybody: out of its sight is gone, and a lookout with nobody left to tell goes quiet.
@@ -605,10 +616,11 @@ export class Foe {
 
   /** point the telegraph at where the blow would go if it fell now */
   private aim(): void {
-    const { a, tell, dir } = this.act!, f = this.fight, h = f.hero.pos;
+    const { a, tell, dir } = this.act!, f = this.fight, raid = this.raid?.attack === a ? this.raid : null, h = raid?.at ?? f.hero.pos;
     this.turn(h, 12);
     tell.yaw = this.facing;
     tell.at = { ...this.pos };
+    if (raid) tell.spot = raid.at;
     const from = this.muzzle(), dx = h.x - from.x, dy = h.y + 1 - from.y, dz = h.z - from.z, l = Math.hypot(dx, dy, dz) || 1;
     if (a.strike === 'shot' || a.strike === 'pull' || a.strike === 'mark') {
       dir.x = dx / l; dir.y = dy / l; dir.z = dz / l;
@@ -685,7 +697,14 @@ export class Foe {
     switch (a.strike) {
       case 'arc': {
         if (!act.hit) act.hit = this.sweep(a, tell, this.pos, a.reach);
-        if (t >= LIVE) act.over = true;
+        if (t >= LIVE) {
+          const raid = this.raid;
+          if (raid?.attack === a && this.act === act && !tell.cancelled && this.raidReach(raid.at, a) &&
+              Math.abs(angDiff(tell.yaw, Math.atan2(raid.at.x - this.pos.x, raid.at.z - this.pos.z))) <= rad(a.arc ?? 360) / 2) {
+            f.emit({ type: 'raid_strike', tell, at: raid.at });
+          }
+          act.over = true;
+        }
         break;
       }
       case 'ring':
@@ -737,6 +756,10 @@ export class Foe {
     }
   }
   private harm(a: Attack): number { return a.mul * this.dmg; }
+  private raidReach(at: Vec, attack: Attack, slack = 0): boolean {
+    return flat(this.pos, at) <= attack.reach - slack && Math.abs(this.pos.y - at.y) < 1.25 &&
+      this.fight.clear(this.chest, { ...at, y: at.y + 1.2 });
+  }
 
   /** does the blow find the hero? true once it has, hurt or slipped */
   private sweep(a: Attack, tell: Tell, at: Vec, reach: number): boolean {

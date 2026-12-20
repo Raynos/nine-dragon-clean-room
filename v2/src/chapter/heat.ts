@@ -121,6 +121,7 @@ export class Surge {
   private get busy(): boolean {
     const { g } = this, hawk = g.log.step('hawk')?.goal;
     return g.framed || !!g.box || !!g.shop || g.fight.fighting || g.fight.boss.holds ||
+      !!g.log.step('the-engineer') || !!g.log.step('forty-thousand') ||
       (hawk?.do === 'fight' && hawk.den === 'dragon-vein:hawk');
   }
   get objective(): { at: Vec; text: string } | null {

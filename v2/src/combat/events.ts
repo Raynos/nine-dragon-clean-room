@@ -87,6 +87,7 @@ export type FightEvent =
   /** somebody with a name (combat/boss.ts) */
   | { type: 'boss'; what: BossCue; at: Vec; foe: Foe }
   | { type: 'boss_yield'; foe: Foe }
+  | { type: 'raid_strike'; tell: Tell; at: Vec }
   | { type: 'mask_step'; at: Vec; lane: number; foe: Foe }
   | { type: 'mask_crack'; at: Vec; foe: Foe }
   | { type: 'drop_strike'; at: Vec; height: number; hits: number };

@@ -11,7 +11,7 @@ const dist = (p: Vec, q: Vec) => Math.hypot(p.x - q.x, p.y - q.y, p.z - q.z);
 
 async function start(what: 'heat' | 'surge', route: 0 | 1 = 0, balanced = false) {
   const fixture = await walk('Vein events'), save = freshSave();
-  save.quests.done.push('dead-drop', 'price-on-your-arm', 'red-pole', 'eighteen-down', 'the-surgeon', 'hawk');
+  save.quests.done.push('dead-drop', 'price-on-your-arm', 'red-pole', 'eighteen-down', 'the-surgeon', 'hawk', 'the-engineer', 'forty-thousand');
   save.quests.flags.push('bounty', 'market-open', 'steps-open', 'ward-open', 'vein-open');
   save.progress.level = 6;
   save.seconds = 125;
