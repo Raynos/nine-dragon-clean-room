@@ -1,3 +1,4 @@
+import { writeFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { MAIN } from '../../src/chapter/campaign';
 import { ESCAPE_CAR } from '../../src/chapter/escape';
@@ -10,9 +11,16 @@ import { JourneyEconomy } from './journey-economy';
 import { walk } from './walk';
 
 const QUESTS = ['dead-drop', 'price-on-your-arm', 'red-pole', 'eighteen-down', 'the-surgeon', 'hawk', 'the-engineer', 'forty-thousand'];
-const OPPOSITE = ['han-finished', 'hawk-finished', 'open-gates'];
+const OPPOSITE = ['day-no', 'han-finished', 'hawk-finished', 'open-gates'];
 const SEED = process.env.CHAPTER_SEED || 'quiet';
+const SAVE_REPORT = process.env.CHAPTER_SAVE_REPORT;
 type Play = Awaited<ReturnType<typeof walk>>;
+
+function exportSaves(branch: string, steps: Map<string, string>, extra: Record<string, string>) {
+  if (SAVE_REPORT) writeFileSync(`${SAVE_REPORT}.${branch}.json`, JSON.stringify({
+    branch, steps: Object.fromEntries(steps), extra,
+  }));
+}
 
 function steer(driver: Stranger, from: Vec, target: Vec, ease = .8): void {
   const x = target.x - from.x, z = target.z - from.z, d = Math.hypot(x, z);
@@ -27,14 +35,15 @@ function pad(s: Play): Stranger {
   return driver;
 }
 
-async function play(s: Play, opposite = false, keeper?: Keeper, snapshots?: Map<string, string>): Promise<Play> {
+async function play(s: Play, opposite = false, keeper?: Keeper, snapshots?: Map<string, string>, extra?: Record<string, string>): Promise<Play> {
   const audit = process.env.CHAPTER_ECONOMY;
   const economy = audit && !s.game.log.isDone('dead-drop') ? new JourneyEconomy() : null;
   economy?.attach(s.game);
   const freshDefense = !s.game.log.isDone('the-engineer') && !opposite;
-  if (snapshots) s.game.on(e => {
-    if (e.type === 'step' && e.quest.main) snapshots.set(`${e.quest.id}/${e.step.text}`, write(s.game.kept()));
+  const record = ({ game }: Play) => snapshots && game.on(e => {
+    if (e.type === 'step' && e.quest.main) snapshots.set(`${e.quest.id}/${e.step.text}`, write(game.kept()));
   });
+  record(s);
   let driver = pad(s), returned = false, returnedFromChoice = false, rang = false;
   const trail: { at: number; quest: string; step: string }[] = [];
   let last = '';
@@ -81,6 +90,10 @@ async function play(s: Play, opposite = false, keeper?: Keeper, snapshots?: Map<
     game.tick(driver.hand, driver.look);
     economy?.tick(game);
     driver.look.yaw += game.turned;
+    if (extra && !extra['shan-answer'] && !game.log.flag('day-off') &&
+        (game.box?.now?.id === 'you.fishing' || game.box?.now?.id === 'you.nothing')) {
+      extra['shan-answer'] = write(game.kept());
+    }
     if (keeper && !returnedFromChoice && game.box?.now?.id === 'you.gates' && !game.log.flag('last-call')) {
       expect(keeper.keep(game.kept())).toBe(true);
       const pending = keeper.load()!;
@@ -88,6 +101,7 @@ async function play(s: Play, opposite = false, keeper?: Keeper, snapshots?: Map<
       expect(pending.save.quests.flags).toContain('open-gates');
       s = await walk(SEED, pending.save);
       economy?.attach(s.game);
+      record(s);
       driver = pad(s);
       returnedFromChoice = true;
     }
@@ -99,6 +113,7 @@ async function play(s: Play, opposite = false, keeper?: Keeper, snapshots?: Map<
       expect(old.save.spot).toMatchObject({ at: spot!.at, on: spot!.on });
       s = await walk(SEED, old.save);
       economy?.attach(s.game);
+      record(s);
       driver = pad(s);
       returned = true;
     }
@@ -125,10 +140,11 @@ async function play(s: Play, opposite = false, keeper?: Keeper, snapshots?: Map<
 }
 
 it('walks the full main story from the Square to the last train with ordinary controls', async () => {
-  const snapshots = new Map<string, string>();
-  const finished = await play(await walk(SEED), false, undefined, snapshots);
+  const snapshots = new Map<string, string>(), extra: Record<string, string> = {};
+  const finished = await play(await walk(SEED), false, undefined, snapshots, SAVE_REPORT ? extra : undefined);
   expect(finished.game.log.save.flags).toEqual(expect.arrayContaining(['han-spared', 'hawk-spared', 'pursue-ma']));
   expect([...snapshots.keys()]).toEqual(MAIN.flatMap(q => q.steps.map(step => `${q.id}/${step.text}`)));
+  if (SAVE_REPORT) exportSaves('pursue-ma', snapshots, { ...extra, ending: write(finished.game.kept()) });
   for (const quest of MAIN) for (const step of quest.steps) {
     const key = `${quest.id}/${step.text}`, raw = snapshots.get(key)!;
     const loaded = read(raw);
@@ -161,11 +177,16 @@ it('plays the opposite choices, returns from a live escape save and keeps an ind
     setItem: (key, value) => { disk.set(key, value); },
     removeItem: (key) => { disk.delete(key); },
   }, 'journey');
-  const finished = await play(await walk(SEED), true, keeper);
+  const snapshots = new Map<string, string>(), extra: Record<string, string> = {};
+  const finished = await play(await walk(SEED), true, keeper, SAVE_REPORT ? snapshots : undefined, SAVE_REPORT ? extra : undefined);
   expect(finished.game.log.save.flags).toEqual(expect.arrayContaining(OPPOSITE));
   expect(finished.game.log.flag('pursue-ma')).toBe(false);
   expect(keeper.keep(finished.game.kept())).toBe(true);
   const original = disk.get('journey'), fork = disk.get('journey.before-finale');
+  if (SAVE_REPORT) {
+    expect([...snapshots.keys()]).toEqual(MAIN.flatMap(q => q.steps.map(step => `${q.id}/${step.text}`)));
+    exportSaves('open-gates', snapshots, { ...extra, ending: original!, fork: fork! });
+  }
   const savedEnding = keeper.load()!;
   savedEnding.save.spot.at = settleIn(savedEnding, finished.nav);
   const revisited = await walk(SEED, savedEnding.save);
