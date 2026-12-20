@@ -254,7 +254,7 @@ export class Play {
     this.dt = dt; this.k = this.game.moments.k = k;
     const play = this.scenes.lens(dt, aspect, k), { pane } = this.portrait, lens = (this.seen = pane ? this.portrait.lens(innerWidth, innerHeight) : this.bossView.lens(dt, aspect) ?? play), { feet, eyes } = this.looked;
     // whoever stands before the hero, or before the one who speaks to them, gives way; a foe not altogether
-    clearWay(lens.eye, (this.game.framed || this.game.fight.boss.holds) && !pane ? lens.eye : (pane ? null : eyes) ?? { x: feet.x, y: feet.y + 1.15, z: feet.z }, this.game.fight.fighting ? 0.45 : 0);
+    clearWay(lens.eye, (this.game.framed || this.game.fight.boss.holds) && !pane ? lens.eye : (pane ? null : eyes) ?? { x: feet.x, y: feet.y + 1.15, z: feet.z }, this.game.framed ? 1 : this.game.fight.fighting ? 0.45 : 0);
     return lens;
   }
   private readonly looked: { feet: Vec; eyes: Vec | null } = { feet: { x: 0, y: 0, z: 0 }, eyes: null };
@@ -309,7 +309,7 @@ export class Play {
       const { hero } = this.s; hero.facing += angDiff(hero.facing, Math.atan2(x, z)) * (1 - Math.exp(-5 * dt));
       cam.pitch = damp(cam.pitch, clamp(0.75 * Math.atan2(up.y - 2 - feet.y - 1.6, Math.hypot(x, z)), -0.2, 0.6), 5, dt);
     }
-    this.talk.update(dt, id, up || this.close.on ? null : who || null, feet, aspect, id ? tallOf(id) : undefined);
+    this.talk.update(dt, id, up || this.close.on ? null : who || null, feet, aspect, id ? tallOf(id, !!this.game.chapter) : undefined);
   }
   /** after it: down the sights. Gives the arm to put back when the picture is drawn */
   lens(feet: Vec, aspect: number): number {
@@ -336,7 +336,7 @@ export class Play {
     const said = b.now?.who;
     return {
       id: b.who, others, choices: !!b.choices, brief: this.lone, speaks: said === 'courier' ? 'hero' : said === b.who ? 'who' : null,
-      who: { feet: p.pos, eyes: eyes(p.pos, p.facing, this.crown(b.who), tallOf(b.who) ?? 1.7) }, hero: { feet, eyes: eyes(feet, hero.facing, crownOf(this.courier), 1.74) },
+      who: { feet: p.pos, eyes: eyes(p.pos, p.facing, this.crown(b.who), tallOf(b.who, !!this.game.chapter) ?? 1.7) }, hero: { feet, eyes: eyes(feet, hero.facing, crownOf(this.courier), 1.74) },
     };
   }
   private readonly courier: Hero;

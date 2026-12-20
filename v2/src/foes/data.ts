@@ -134,7 +134,7 @@ const LIST = [
   {
     id: 'red_pole', family: 'carp', name: 'Red Pole', zh: '紅棍', brain: 'brawl', elite: true, heavy: true,
     asks: 'His chrome arm shrugs off light cuts. Do not trade: dodge the hook, jump the slam, punish the long rest after it.',
-    hp: 6.2, speed: 4.6, keep: 2.4, poise: 9, radius: 0.5, height: 2.05, tint: 0xe2553a,
+    hp: 6.65, speed: 4.6, keep: 2.4, poise: 9, radius: 0.5, height: 2.05, tint: 0xe2553a,
     attacks: [
       { id: 'hook', name: 'Chrome hook', strike: 'arc', from: [0, 2.8], wind: 0.75, recover: 0.35, cd: 1.6, mul: 1.5, reach: 2.4, arc: 110, lunge: 1, knock: 6, then: 'backhand' },
       { id: 'backhand', name: 'Backhand', strike: 'arc', from: [0, 3.4], wind: 0.6, recover: 0.9, cd: 2.2, mul: 1.5, reach: 2.5, arc: 150, lunge: 1, knock: 7, chained: true },
