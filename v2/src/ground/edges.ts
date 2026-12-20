@@ -66,6 +66,15 @@ export function enclose(b: Build, district: District) {
     if (!edge.open) {
       const a = offset(from, dx * .083, 0, dz * .083), c = offset(to, dx * .083, 0, dz * .083);
       const shade = district === 'ward' ? 'mint' : district === 'vein' ? 'dark' : district === 'station' ? 'metal' : 'wall';
+      if ((f.id === 'W-records' || f.id === 'W-archive') && side === 'east' && a[2] <= -67.7 && c[2] >= -64.7) {
+        // The lift opens west at both landings. The shaft carries
+        // its own landing gates, including the moving door colliders.
+        const x: Span = [a[0] - .105, a[0] + .105], y: Span = [a[1] - .3, a[1] + cap];
+        b.box(shade, x, y, [a[2], -67.7]);
+        b.box(shade, x, y, [-64.7, c[2]]);
+        b.box(shade, x, [a[1] + 3.31, a[1] + cap], [-67.7, -64.7]);
+        continue;
+      }
       if (from[1] === to[1]) {
         b.box(shade, [a[0] - Math.abs(dx) * .105, c[0] + Math.abs(dx) * .105], [a[1] - .3, a[1] + cap],
           [a[2] - Math.abs(dz) * .105, c[2] + Math.abs(dz) * .105]);
