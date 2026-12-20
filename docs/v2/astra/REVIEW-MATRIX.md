@@ -201,6 +201,8 @@ design leaves the solution open. Passing the tests alone cannot award a 9.
 
 [Movement and camera controls](CONTROLS.md) records the M8 traversal and M9 sights checks in production Chrome.
 
+[Prompts and district navigation](NAVIGATION.md) records the Square, work boards, higher and lower routes, and discovery checks.
+
 [Handoff](../HANDOFF.md), [Square One](../SQUARE-ONE.md) and
 [Dead Drop](../DEAD-DROP.md) govern scope, lighting, missions, optional
 play and the HUD. [Polish](../POLISH.md) supplies camera, movement, combat
