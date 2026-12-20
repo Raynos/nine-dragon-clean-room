@@ -73,6 +73,14 @@ export function enclose(b: Build, district: District) {
         b.box(shade, x, y, [-4, c[2]]);
         continue;
       }
+      // Mei's chalk trail leaves the platform over Temple Court. Keep the
+      // housing beside the track and the rail to its north, but leave room
+      // for a running jump with an umbrella in the centre of the end wall.
+      if (f.id === 's13' && side === 'east') {
+        b.box('wall', [a[0] - .105, a[0] + .105], [a[1] - .3, a[1] + cap], [-16.65, c[2]]);
+        b.beam('trim', [a[0] - .11, a[1], -16.65], [a[0] - .11, a[1] + cap, -16.65], .134, .132, { soft: true });
+        continue;
+      }
       if ((f.id === 'W-records' || f.id === 'W-archive') && side === 'east' && a[2] <= -67.7 && c[2] >= -64.7) {
         // The lift opens west at both landings. The shaft carries
         // its own landing gates, including the moving door colliders.
