@@ -148,10 +148,10 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   const draws = () => { const r = renderer.info.render; return `${r.drawCalls} draws, ${(r.triangles / 1000).toFixed(0)}k triangles`; };
   const live = q.get('live') === '1' ? livePanel(tier.fps, () => `${tier.name} tier, ${backend}, ${size()}\n${draws()}\ncells in ${stream.loaded}, stood still for one ${stream.heldFor.toFixed(1)} s\nslowest cell ${old?.worst.id} ${old?.worst.ms.toFixed(0)} ms`) : null;
 
-  const sound = new PageSound(q, tier.name, { where: hand ? ears(hand) : where!, phys });
   // Wet stones in the opening, then passing showers. The crowd, costume,
   // lamps, ripples, roof impacts and audio all follow the same front.
   const showers = stack && day && 'look' in day ? day.look.ctx.showers : undefined;
+  const sound = new PageSound(q, tier.name, { where: hand ? ears(hand, showers?.at.bind(showers)) : where!, phys });
   if (hand && !q.has('rain')) sound.wet = 0;
   const autoRain = !q.has('rain') && !q.has('day');
   if (showers) {

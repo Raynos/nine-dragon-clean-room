@@ -87,22 +87,40 @@ export class CarRoof {
     const inside = step(abs(local.x), lid.hx).mul(step(abs(local.y), lid.hz));
     return inside.mul(this.centre.y.add(dot(local, this.slope)));
   }
+  at(x: number, z: number): number {
+    const c: T.Vector3 = this.centre.value, a: T.Vector4 = this.basis.value, lid = CARRIAGE.lid!;
+    if (c.y < 0) return 0;
+    const u = a.x*(x-c.x) + a.y*(z-c.z), v = a.z*(x-c.x) + a.w*(z-c.z);
+    if (Math.abs(u) > lid.hx || Math.abs(v) > lid.hz) return 0;
+    return c.y + u*this.slope.value.x + v*this.slope.value.y;
+  }
 }
 
 export class Showers {
   readonly amount = uniform(0);
-  private map: T.DataTexture;
+  private readonly data: Uint8Array;
+  private readonly map: T.DataTexture;
   readonly lids = CARS.map(() => new CarRoof());
   cars?: readonly { group: T.Object3D }[];
 
   constructor(builds: readonly PlaceInput[]) {
-    this.map = new T.DataTexture(catchment(builds), SIZE, SIZE, T.RGFormat, T.UnsignedByteType);
+    this.data = catchment(builds);
+    this.map = new T.DataTexture(this.data, SIZE, SIZE, T.RGFormat, T.UnsignedByteType);
     this.map.name = 'Rain catchment';
     this.map.minFilter = this.map.magFilter = T.NearestFilter;
     this.map.needsUpdate = true;
   }
   follow(): void {
     for (let i = 0; i < this.lids.length; i++) this.lids[i].follow(this.cars?.[i]?.group);
+  }
+  /** The listener hears what is drawn, including a passing train. */
+  at(x: number, z: number): number {
+    const i = pixel(x), j = pixel(z);
+    if (i < 0 || i >= SIZE || j < 0 || j >= SIZE) return 0;
+    const k = 2*(j*SIZE+i), data = this.data;
+    let y = (data[k]*256 + data[k+1])/100;
+    for (const lid of this.lids) y = Math.max(y,lid.at(x,z));
+    return y;
   }
   staticTop(xz: Node): Node {
     const at = xz.div(SPAN).add(0.5);

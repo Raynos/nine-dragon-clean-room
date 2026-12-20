@@ -8,6 +8,8 @@ import type { Stratum, Vec3 } from './types';
 
 /** what it asks of the city: the plan's own answer (city/query.ts), or a hand-built city's (ground/ears.ts) */
 export interface Whereabouts {
+  /** Highest surface exposed to actual rain. Includes awnings absent from physics. */
+  rainTop?(x: number, z: number): number;
   readonly plan: { readonly districts: readonly { readonly id: string; readonly streets: readonly { readonly id: string; readonly covered?: boolean }[] }[] };
   at(x: number, y: number, z: number): { solid: boolean; on: string | null; fill: string; district: DistrictId | null; stratum: { id: Stratum } | null };
   deckAt: CityQuery['deckAt'] | ((x: number, y: number, z: number, up: number) => boolean);
@@ -45,6 +47,7 @@ export function above(q: Whereabouts, p: Vec3, [dx, dy, dz]: readonly [number, n
  * runs off everything above: the taller the canyon, the more of it. Under a street's own roof, none.
  */
 export function falls(q: Whereabouts, p: Vec3, dir = UP[0]): number {
+  if (q.rainTop) return q.rainTop(p.x + dir[0], p.z + dir[2]) > p.y ? 0 : 1;
   const s = q.at(p.x, p.y, p.z);
   if (s.solid) return 0;
   const h = above(q, p, dir);
@@ -90,11 +93,18 @@ export class Listener {
     if (d || jumped || this.lost > 90) air.bed = bedOf(d, spot.stratum?.id ?? null);
 
     air.sky = this.up.reduce((a, b) => a + b, 0) / UP.length;
-    const roof = this.high[0], down = depth(p.y), here = this.fall.reduce((a, b) => a + b, 0) / UP.length, near = Math.max(...this.round.map((v, i) => v * (ROUND[i].d < 12 ? 1 : 0.55)));
+    // A train passes overhead faster than the round-robin sound rays.
+    // A moving lid, or a step out of a doorway, must switch the mix now.
+    const coverY = q.rainTop?.(p.x, p.z);
+    const roof = coverY === undefined ? this.high[0] : Math.max(0, coverY-p.y);
+    const down = depth(p.y), here = coverY === undefined ? this.fall.reduce((a, b) => a + b, 0) / UP.length
+      : UP.reduce((a, u) => a + falls(q, p, u), 0) / UP.length;
+    const near = Math.max(...this.round.map((v, i) => v * (ROUND[i].d < 12 ? 1 : 0.55)));
     const some = this.round.reduce((a, b) => a + b, 0) / ROUND.length;
     air.rain = wet * down * here;
     // an awning a hand over your head is loud, a hall's roof is not
-    air.roof = wet * down * (1 - here) * this.overRoof * clamp(1.15 - roof / 16);
+    const hit = coverY === undefined ? this.overRoof : roof > 0 ? 1 : 0;
+    air.roof = wet * down * (1 - here) * hit * clamp(1.15 - roof / 16);
     air.beyond = wet * down * (1 - 0.75 * here) * clamp(0.7 * near + 0.6 * some);
     const cover = this.high.filter((h) => h < NEAR).length / UP.length, size = [...this.wall].sort((a, b) => a - b)[WALLS.length >> 1];
     // a lane gives a little back; a roofed hall a lot; the open next to nothing
@@ -107,7 +117,7 @@ export class Listener {
       const u = UP[i], h = ray(p.x, p.y, p.z, u[0], u[1], u[2], NEAR);
       this.high[i] = h ?? NEAR;
       // (an eave or an awning that the plan does not know keeps the rain off as well)
-      this.fall[i] = h !== null && h < Math.min(NEAR, above(q, p, u)) - 2 * STEP ? 0 : falls(q, p, u);
+      this.fall[i] = !q.rainTop && h !== null && h < Math.min(NEAR, above(q, p, u)) - 2 * STEP ? 0 : falls(q, p, u);
       this.up[i] = h === null && this.fall[i] === 1 ? 1 : 0;
       return;
     }

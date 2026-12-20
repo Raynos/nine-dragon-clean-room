@@ -1,6 +1,8 @@
 import { expect, it } from 'vitest';
 import { Group, Quaternion, Vector3 } from 'three/webgpu';
-import { CarRoof, catchment } from '../../src/look/showers';
+import { CarRoof, catchment, Showers } from '../../src/look/showers';
+import { Listener } from '../../src/audio/place';
+import { ears } from '../../src/ground/ears';
 import { CARRIAGE } from '../../src/course/cars';
 import { StackCity, STREET } from '../../src/ground/stack';
 import { PLATFORMS } from '../../src/ground/stack-rail';
@@ -55,10 +57,33 @@ it('moves the dry area with the car including pitch and a change of direction', 
       expect(a.x*d.x+a.y*d.z).toBeCloseTo(x);
       expect(a.z*d.x+a.w*d.z).toBeCloseTo(z);
       expect(x*roof.slope.value.x+z*roof.slope.value.y).toBeCloseTo(d.y);
+      expect(roof.at(p.x, p.z)).toBeCloseTo(p.y);
     }
   }
   roof.follow();
   expect(roof.centre.value.y).toBeLessThan(0);
+});
+
+it('hears the same roof as the image, even before physics streams it in', () => {
+  const city = new StackCity();
+  const weather = new Showers([...city.drawBuilds(), {parts:STREET.boxes}]);
+  const ear = new Listener(ears(city,weather.at.bind(weather)), () => null);
+  const at = (x:number, y:number, z:number) => ear.tick({x,y,z},1);
+  expect(at(-104,252,-28.5).rain).toBeGreaterThan(.8);
+  expect(at(-104,252,-31.5).rain).toBe(0);
+  expect(at(-104,252,-31.5).roof).toBeGreaterThan(.8);
+  expect(at(-77,252,-28).rain).toBe(0);
+  expect(at(-77,266,-28).rain).toBeGreaterThan(.8);
+  const group = new Group();
+  group.position.set(-77,264,-28);
+  weather.cars = [{ group }];
+  weather.follow();
+  expect(at(-77,266,-28).roof).toBeGreaterThan(.8);
+  expect(at(-77,266,-28).rain).toBe(0);
+  group.position.x += 5;
+  weather.follow();
+  expect(at(-77,266,-28).rain).toBeGreaterThan(.8);
+  expect(at(-77,266,-28).roof).toBe(0);
 });
 
 it('opens dry, crosses the shelter threshold twice per shower and eases out without a discontinuity', () => {
