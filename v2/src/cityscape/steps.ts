@@ -6,15 +6,19 @@ import { SQUARE_Y } from '../ground/atlas';
 import { bridges, head, signs, waterworks } from './stair-street';
 import { Geo } from '../look/geo';
 import { workshopMetal } from './hoist';
+import { StairFire } from './stair-fire';
 import { Freight, grade } from './trolley';
 
 export class Steps {
   readonly group = new THREE.Group();
   private readonly freight: Freight;
+  private readonly emergency: StairFire;
   constructor(scene: THREE.Scene, private phone: boolean) {
     this.group.name = 'Eighteen Steps';
     const material = workshopMetal(), track = new Geo();
     this.freight = new Freight(material);
+    this.emergency = new StairFire(material, phone);
+    this.group.add(this.emergency.group);
     grade(track, phone);
     const town = new THREE.Group();
     town.position.y = SQUARE_Y;
@@ -28,9 +32,10 @@ export class Steps {
     scene.add(this.group);
   }
 
-  update(eye: Vec, seconds: number, trolley: Trolley['state'], _fire: StepsFire['state']) {
+  update(eye: Vec, seconds: number, trolley: Trolley['state'], fire: StepsFire['state']) {
     this.group.visible = Math.abs(eye.z - 82) < (this.phone ? 67 : 92) && Math.abs(eye.y - 240) < 71;
     if (!this.group.visible) return;
     this.freight.update(seconds, trolley);
+    this.emergency.update(seconds, fire);
   }
 }
