@@ -41,13 +41,44 @@ function chassis(g: Geo) {
   }
 }
 
+function jammedLatch() {
+  // The seized tread spans only the gap in the moving leaves. A broken
+  // amber tread and the red warning lamp remain readable from either side.
+  const g = new Geo();
+  g.hex(IRON).box(0.32, 0.242, 0.679, 0, 0.151, 0);
+  g.hex(GOLD).box(0.342, 0.081, 0.676, 0, 0.306, 0);
+  for (let i = -2; i <= 2; i++) g.at(0, 0.151, 0.128 * i, 0, 0.24)
+    .hex(RUBBER).box(0.335, 0.187, 0.057).pop();
+  g.hex(WINE).box(0.121, 0.136, 0.376, 0, 1.968, 0);
+  g.surf(S.emissive).color(4.79, 0.162, 0.031).box(0.155, 0.074, 0.304, 0, 1.966, 0).surf(S.concrete);
+  return g.build();
+}
+
+function falseSeat() {
+  const g = new Geo();
+  g.hex(JADE).box(0.286, 0.048, 0.794, -0.144, 0, 0);
+  for (const d of both) g.hex(GOLD).box(0.218, 0.017, 0.038, -0.138, 0.028, 0.326 * d);
+  g.hex(GRIP).box(0.037, 0.09, 0.227, -0.291, -0.022, 0);
+  g.hex(GOLD).box(0.024, 0.041, 0.176, -0.312, -0.037, 0);
+  return g.build();
+}
+
 function seatRows(g: Geo, cab: Cab): void {
   for (const { end, side, z } of benches(cab)) {
     const x = side * (BENCH.in + BENCH.out) / 2, mid = (z[0] + z[1]) / 2 * end, wide = z[1] - z[0];
     g.hex(0x564a40).box(0.3, BENCH.seat - 0.1, wide, x, (BENCH.seat - 0.1) / 2, mid);
-    g.hex(JADE).box(BENCH.out - BENCH.in, 0.13, wide, x, BENCH.seat - 0.065, mid);
+    if (cab === -1 && side === 1 && end === -1) {
+      for (const [lo, hi] of [[z[0], 2.19], [3.011, z[1]]]) {
+        g.hex(JADE).box(BENCH.out - BENCH.in, 0.13, hi - lo, x, BENCH.seat - 0.065, -(lo + hi) / 2);
+      }
+      g.hex(GRIP).box(0.41, 0.049, 0.816, x, BENCH.seat - 0.095, -2.6);
+      g.hex(IVORY).box(0.191, 0.031, 0.423, x, BENCH.seat - 0.066, -2.6);
+      g.hex(RED).box(0.189, 0.014, 0.053, x, BENCH.seat - 0.046, -2.599);
+      g.hex(GOLD).cyl(0.027, 0.027, 0.864, 6, 1.298, BENCH.seat, -3.031, 'z');
+    } else g.hex(JADE).box(BENCH.out - BENCH.in, 0.13, wide, x, BENCH.seat - 0.065, mid);
     g.hex(0x2c7067).box(0.087, BENCH.back - BENCH.seat, wide, side * 1.35, (BENCH.back + BENCH.seat) / 2, mid);
     for (let p = BENCH.first + BENCH.pitch / 2; p < z[1]; p += BENCH.pitch) {
+      if (cab === -1 && side === 1 && end === -1 && p > 2.19 && p < 3.011) continue;
       g.hex(0x184a43).box(0.41, 0.075, 0.023, x, BENCH.seat - 0.036, p * end)
         .box(0.13, 0.43, 0.022, side * 1.35, 0.68, p * end);
     }
@@ -161,6 +192,15 @@ function sidewall(side: 1 | -1, index: number) {
     g.hex(GRIP).box(0.092, DOOR.high, 0.11, d * (DOOR.half + 0.046), DOOR.high / 2, 0);
     g.hex(GOLD).box(0.046, 1.04, 0.091, d * (DOOR.half + 0.082), 0.58, -0.018);
   }
+  if (index === 2 && side === 1) {
+    // Scuffed tags under three specific inspection windows. This side's
+    // local horizontal axis runs backwards along the length of the car.
+    for (const [i, z] of [2.45, 3.65, -2.55].entries()) {
+      g.hex(WINE).box(0.304, 0.201, 0.055, -z, 1.103, 0.089);
+      for (let j = 0; j <= i; j++) g.surf(S.emissive).color(1.921, 1.361, 0.411)
+        .box(0.04, 0.128, 0.04, -z + 0.077 * (j - i * 0.5), 1.106, 0.124).surf(S.concrete);
+    }
+  }
   g.hex(SILVER).box(2 * Z, CEILING - HEAD, WALL, 0, (HEAD + CEILING) / 2, 0);
   g.hex(IVORY).box(DOOR.half * 2, HEAD - DOOR.high, WALL, 0, (DOOR.high + HEAD) / 2, 0);
   // Outward-facing illuminated destination, inside-facing line diagram.
@@ -228,6 +268,7 @@ function lid(cab: Cab, phone: boolean) {
 export class Carriage {
   readonly group = new THREE.Group();
   private readonly roof: THREE.Mesh;
+  private readonly warning?: THREE.Mesh;
   private readonly sides: { wall: THREE.Mesh; doors: THREE.Mesh[] }[];
   private readonly target = new THREE.Quaternion();
   private readonly local = new THREE.Vector3();
@@ -245,6 +286,13 @@ export class Carriage {
     };
     attach(body.build(), cab ? 'Cab and saloon' : 'Through saloon');
     this.roof = attach(lid(cab, phone), 'Roof and straps');
+    if (index === 2) {
+      const hatch = attach(falseSeat(), 'Rear inspection hatch');
+      hatch.position.set(1.298, BENCH.seat - 0.013, -2.6);
+      this.warning = attach(jammedLatch(), 'Seized tread');
+      this.warning.position.x = X + 0.026;
+      this.warning.visible = false;
+    }
     const door = leaf();
     this.sides = both.map((side) => ({
       wall: attach(sidewall(side, index), 'Window side'),
@@ -269,6 +317,10 @@ export class Carriage {
     this.roof.visible = !inside || local.y < CEILING - 0.08;
     for (let d = 0; d < this.sides.length; d++) {
       const { wall, doors } = this.sides[d], open = r.doorAt[c][d];
+      if (this.warning && d === 0) {
+        this.warning.visible = r.isJammed(c, d) && open > 0.09;
+        this.warning.scale.z = Math.min(1, open / 0.35);
+      }
       wall.visible = !inside || both[d] * local.x < X - WALL;
       for (let j = 0; j < doors.length; j++) {
         doors[j].visible = wall.visible;
