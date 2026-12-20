@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T22:15:41.150213+00:00",
+  "updated": "2026-12-20T22:17:53.567537+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -13535,10 +13535,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original independently authored architectural prototype",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/vertical-courts",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-egret-passage-open-portal-v2",
       "preview": null,
-      "acceptance": "Metric socket/clearance notes, source, visual LOD proof, no game collision or structural claim."
+      "acceptance": "Metric socket/clearance notes, source, visual LOD proof, no game collision or structural claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/vertical-courts"
+      ]
     },
     {
       "id": "vertical-courts.stacked-court-facade-bay",
@@ -27099,6 +27102,16 @@
   ],
   "packs": [
     {
+      "name": "Egret Passage 03 · open bridge portal facade V2",
+      "desc": "Existing court bridge portal reauthored into a genuinely open 2.14m jamb within same 3.2m bay and ±2.92m original join datums; previous cap removed, optional 2.80m deep gallery, real two side windows per side, original egret relief and frieze. Two native 15,482 /7,906 triangle GLBs; 60 through-rays per tier across 3 bridge widths, independent original donor checks, byte-identical rebuild and zero validator errors/warnings. Standalone art, no gameplay navigation yet; allow 2.822m clear rear depth.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-egret-passage-open-portal-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-egret-passage-open-portal-v2-1.webp",
+      "morePreviews": []
+    },
+    {
       "name": "White Heron · treadle sewing table V2",
       "desc": "Existing bespoke tailor machine and table remastered into shaped cast-iron treadle and flywheel, original enamel livery, separate swatch and drawers; real belt passes two table slots with zero crossings. Two actual 65,074 /26,738 triangle GLBs, 18 harp openings, 13 wheel apertures and 13 solid spokes, 11 treadle openings and 12 bars. Original socket preserved, exact mesh and textures rebuilt; no Khronos errors/warnings. Static visual asset, no functioning sewing machinery.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-white-heron-treadle-v2",
@@ -27106,7 +27119,11 @@
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-white-heron-treadle-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-white-heron-treadle-v2-2.webp",
+        "previews/ultra-white-heron-treadle-v2-3.webp",
+        "previews/ultra-white-heron-treadle-v2-4.webp"
+      ]
     },
     {
       "name": "Kingfisher Bend · bowed ceramic tower corner V2",
@@ -27116,7 +27133,10 @@
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-kingfisher-bend-bowed-corner-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-kingfisher-bend-bowed-corner-v2-2.webp",
+        "previews/ultra-kingfisher-bend-bowed-corner-v2-3.webp"
+      ]
     },
     {
       "name": "Vermilion Court · steel X-truss crossing V2",
@@ -27142,7 +27162,8 @@
       "actualGLBCount": 2,
       "preview": "previews/ultra-jade-veil-connector-v2-1.webp",
       "morePreviews": [
-        "previews/ultra-jade-veil-connector-v2-2.webp"
+        "previews/ultra-jade-veil-connector-v2-2.webp",
+        "previews/ultra-jade-veil-connector-v2-3.webp"
       ]
     },
     {
