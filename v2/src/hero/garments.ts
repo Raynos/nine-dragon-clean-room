@@ -280,8 +280,8 @@ export function coatUpper(W: Wardrobe) {
     for (const [k, lift] of [[-1.25, 0.0005], [-1, 0.0035], [1, 0.0035], [1.25, 0.0005]] as const) {
       g.ringPoint(ring, a0 + k * da, lift * s + (Math.abs(k) > 1 ? Math.max(0, puff(y, a0 + k * da)) : under), p);
       sk.clear(); B.torsoSkin(p, sk);
-      const tone = Math.abs(k) > 1 ? 0.33 : 0.93;
-      g.vert(p, sk, k * wd, y, MAT.cloth, [c.trim[0] * tone, c.trim[1] * tone, c.trim[2] * tone, 1], 3 + k * 0.74, y * 162);
+      const tone = Math.abs(k) > 1 ? 0.05 : 0.89;
+      g.vert(p, sk, k * wd, y, MAT.cloth, [c.trim[0], c.trim[1], c.trim[2], tone], 3 + k * 0.74, y * 162);
     }
   }
   for (let i = 0; i < nt; i++) for (let j = 0; j < 3; j++) { const a = base + i * 4 + j; g.quad(a, a + 4, a + 5, a + 1); }
@@ -305,7 +305,7 @@ export function sleeves(W: Wardrobe) {
       col: (r, i, a, o) => {
         const t = r.s!, tr = i >= last - 1 || t > end - 0.035 ? c.trim : c.sleeves ?? c.col;
         const k = i >= last ? 0.48 : 0.92 + 0.17 * fold(a * 1.1, t * 6.5, seed) - 0.15 * gauss(t, 0.94, 0.12);
-        o[0] = tr[0] * k; o[1] = tr[1] * k; o[2] = tr[2] * k;
+        o[0] = tr[0]; o[1] = tr[1]; o[2] = tr[2]; o[3] = Math.max(0, (k - 0.4) / 0.6);
       },
       disp: (r, i, a) => {
         if (i >= last) return 0;
