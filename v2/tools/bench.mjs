@@ -1,10 +1,11 @@
 // How the game really runs: plays it with the bot in Chrome at phone size on a slowed processor, and says where every
 // slow frame went. A Mac's graphics chip is far faster than a phone's, so this finds hitches in our code, loading and
 // shader building; it says nothing about the phone's own drawing speed.
-//   node v2/tools/bench.mjs <url> [--slow 4] [--secs 60] [--w 402] [--h 874] [--net] [--out file.json] [--shot dir]
+//   node v2/tools/bench.mjs <url> [--slow 4] [--secs 60] [--w 402] [--h 874] [--net] [--out file.json] [--shot dir] [--grey]
 // For readable names, give it a build made with `vite build --minify false`.
 import { spawn } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync, mkdirSync } from 'node:fs';
+import { grey, greyLine } from './grey.mjs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -56,9 +57,13 @@ try {
   while (!started && Date.now() - t0 < 90_000) { started = await run('window.__city?.play && document.body.classList.contains("playing") ? performance.now() : 0') || 0; if (!started) await wait(200); }
   if (!started) throw new Error('the game did not start within 90 s');
   const every = Math.max(1, Math.round(secs / 12));
-  for (let s = 0; s < secs; s += every) { await wait(every * 1000); await snap(`play-${String(s + every).padStart(3, '0')}`); }
+  // brightness (tools/grey.mjs): three frames once the timed play is over, so the measure costs the timing nothing;
+  // with --grey also one at each step of the play (a screenshot holds a frame: do not read frame times off such a run)
+  const greys = [], look = async (n) => { const r = await send('Page.captureScreenshot', { format: 'png' }); greys.push([n, grey(Buffer.from(r.data, 'base64'))]); };
+  for (let s = 0; s < secs; s += every) { await wait(every * 1000); await snap(`play-${String(s + every).padStart(3, '0')}`); if (process.argv.includes('--grey')) await look(`${s + every} s`); }
   const b = await run('({ ...window.__bench, tier: document.body.className, size: innerWidth + "x" + innerHeight, work: window.__dress?.work, stats: window.__dress?.stats, where: window.__city && { ...window.__city.hero.pos } })');
   const { profile } = await send('Profiler.stop');
+  for (let i = 0; i < 3; i++) { await look(`end ${i + 1}`); await wait(700); }
 
   // where the time went inside the slow frames only
   const nodes = new Map(profile.nodes.map((n) => [n.id, n])), up = new Map();
@@ -93,6 +98,7 @@ try {
   const sorted = play.map(([, g]) => g).sort((x, y) => x - y), pct = (p) => sorted[Math.floor(sorted.length * p)]?.toFixed(0);
   const late = (a) => a.filter(([s]) => s > started);
   console.log(`${url}\n${b.size}, processor slowed ${slow} times`);
+  console.log(`brightness: ${greys.filter(([, g]) => g.ok).length} of ${greys.length} frames in the paintings' band\n${greys.map(([n, g]) => `  ${n.padEnd(6)} ${greyLine(g)}`).join('\n')}`);
   console.log(`playing after ${(started / 1000).toFixed(1)} s. Then ${play.length} frames in ${secs} s: middle ${pct(0.5)} ms, 95% under ${pct(0.95)}, 99% under ${pct(0.99)}, worst ${sorted.at(-1)?.toFixed(0)}`);
   console.log(`frames over 50 ms: ${bad.length}; over 100: ${bad.filter(([, g]) => g > 100).length}; time lost in them ${(bad.reduce((s, [, g]) => s + g, 0) / 1000).toFixed(1)} s`);
   console.log(`our own work on the processor: ${(busy / secs / 10).toFixed(0)}% of the time`);

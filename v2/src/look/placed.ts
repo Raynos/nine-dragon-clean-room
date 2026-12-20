@@ -12,11 +12,13 @@ import { Geo, S } from './geo';
 import { KitBatch } from './kit';
 import { OPEN, applyLight } from './day';
 import { rimLine, rimPath, rimTrains } from './rim';
+import { STEAM } from '../places/dragon-vein/plan';
 import { farCity, type FarMark, type FarWall } from './far';
-import { dressInto, shadeHex, WEIGHT, type HomeCell, type PlaceInput, type PlaceMark, type PlacePart } from './place';
+import { dressInto, GOLD_WORDS, shadeHex, WEIGHT, wordOn, type HomeCell, type PlaceInput, type PlaceMark, type PlacePart } from './place';
 import { bountyWall, lanternString, paifang, temple } from './sets';
 import { bench, booth, clockTower, daySign, dragonPost, giantTooth, greatLantern, handCart, noodleBowl, portal, postClock, railBeam, railPier, teaStall, tree, turningSign } from './pieces';
 import { makeShellMaterial } from './shell';
+import { shopFit, TRADES } from './wares';
 
 /** what the mirror in the wet paving draws: the place and the far city, and nobody who walks in them */
 const MIRROR = 3;
@@ -143,6 +145,8 @@ export function setPiece(look: Look, chunk: KitChunk, m: PlaceMark, parts: reado
     look.air.addSteam(x - r * 0.3, y + 0.4, z, r * 0.7);
     look.air.addSteam(x + r * 0.35, y + 0.6, z + r * 0.2, r * 0.8);
     look.air.addSteam(x, y + 3.5, z - r * 0.2, r);
+    // the Well's vent is the one that lifts an umbrella: a column to where the ride ends
+    if (m.id === 'vein-steam') look.air.addColumn(STEAM.at[0], y + 0.5, STEAM.at[1], STEAM.r, STEAM.y[1]);
     return true;
   }
   if (m.kind === 'day-sign') {
@@ -184,6 +188,19 @@ export function setPiece(look: Look, chunk: KitChunk, m: PlaceMark, parts: reado
     look.sign(chunk, 'station', xform(x, y, z + 0.2, m.yaw), Math.min(s[1] * 0.92, (s[0] * 0.94) / r.aspect), { lamp: false, depth: 0.34 });
     return true;
   }
+  if (m.kind === 'shop') {
+    // a bare bay with a counter in it: fitted out by what its board says (wares.ts). The Build's own parts stay.
+    const c = parts.find((p) => p.shade === 'wood' && !p.rot && !p.drum && p.hy > 0.3 && p.hy < 0.7), board = parts.find((p) => (p.shade === 'sign' || p.shade === 'gold') && p.soft && p.hy >= 0.3);
+    if (!c) return false;
+    const word = board ? wordOn(look, board, m, board.shade === 'gold' ? GOLD_WORDS : undefined) : null, g = new Geo(), at = xform(x, y, z, m.yaw);
+    const mid = across(c), half = Math.max(c.hx, c.hz), cz = (c.x - x) * sin + (c.z - z) * cos;
+    g.push(at);
+    const steam = shopFit(g, { wide: s[0], deep: s[2], c0: mid - half, c1: mid + half, cz, top: c.y + c.hy - y, trade: TRADES[word ?? ''] ?? 'jars', seed, light });
+    g.pop();
+    chunk.addGeo(g, undefined, 0, [1, 1, 1], 'kit', true);
+    if (steam) { const v = new THREE.Vector3(...steam).applyMatrix4(at); look.air.addSteam(v.x, v.y, v.z, 0.8); }
+    return false;
+  }
   if (m.kind === 'stall') { chunk.add('stall', xform(x, y, z, m.yaw), seed, { lod: look.tier.name === 'phone', keep: true }); return true; }
   if (m.kind === 'bounty-wall') { bountyWall(look, chunk, x, y, z, m.yaw); return true; }
   if (m.kind === 'lamp-post') { chunk.add('lamp.post', xform(x, y, z, m.yaw), seed); return true; }
@@ -193,6 +210,8 @@ export function setPiece(look: Look, chunk: KitChunk, m: PlaceMark, parts: reado
 export class PlaceLook {
   readonly body: Body | null;
   stats = { draws: 0, tris: 0 };
+  /** 0..1, set by whoever shows the Courier close (a character screen): people are lit by the sky as on a day in shade, however deep the place. A number: no shader is built. */
+  portrait = 0;
   count = { parts: 0, bays: 0, marks: 0, triangles: 0, draws: 0, far: 0, ms: 0 };
   /** where the time before play went, in ms, by step */
   times: Record<string, number> = {};
@@ -430,7 +449,7 @@ export class PlaceLook {
 
   private light(ease: number): void {
     const { look, page } = this;
-    applyLight({ day: look.day, sun: page.view.sun, fill: page.view.fill, sunFrom: page.view.sunFrom, scene: page.view.scene, post: look.post, envIntensity: look.envIntensity, phone: page.tier.name === 'phone' }, this.heroAt.y, this.groundY, ease, this.dayHeld);
+    applyLight({ day: look.day, sun: page.view.sun, fill: page.view.fill, sunFrom: page.view.sunFrom, scene: page.view.scene, post: look.post, envIntensity: look.envIntensity, phone: page.tier.name === 'phone', lift: this.portrait }, this.heroAt.y, this.groundY, ease, this.dayHeld);
     look.lamps.out = look.day.k.value > 0.985;
   }
 

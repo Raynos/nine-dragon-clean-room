@@ -92,7 +92,8 @@ export function makeGlassMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial 
   const cEdge = h2.mul(0.7).add(0.25);
   const fromLeft = step(0.5, h1);
   const cu = mix(uvn.x, uvn.x.oneMinus(), fromLeft);
-  const cCover = curtain.mul(step(cu, cEdge));
+  // (a shop's front is open: nothing hangs in it)
+  const cCover = curtain.mul(step(cu, cEdge)).mul(step(data.w, 0.45));
   const folds = sin(cu.mul(W).mul(38).add(sin(uvn.y.mul(5)).mul(1.5))).mul(0.22).add(0.78);
   const cCol = mix(vec3(0.75, 0.62, 0.42), mix(vec3(0.5, 0.2, 0.18), vec3(0.3, 0.42, 0.45), step(0.5, h3)), step(0.4, h2));
   const blind = step(abs(kind.sub(2)), 0.5);
@@ -114,15 +115,17 @@ export function makeGlassMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial 
   // lit or dark: more dark flats than lit ones, by seed and the bay's own bias
   // whole stairwells sleep while others are awake: the share lit drifts across a wall
   const wp = vec2(positionWorld.x.add(positionWorld.z), positionWorld.y);
-  const awake = texture(ctx.noise, wp.mul(0.011)).g.sub(0.5).mul(0.9);
-  const on = step(fract(h1.mul(3.7).add(h3)), data.w.add(0.62).add(awake));
-  const dim = mix(float(0.03), float(1), on);
+  const awake = texture(ctx.noise, wp.mul(0.011)).g.sub(0.5).mul(ctx.day.field ? 0.2 : 0.9);
+  // (in a city by openness the deep is lit all day: few rooms are dark)
+  const on = step(fract(h1.mul(3.7).add(h3)), data.w.add(ctx.day.field ? 0.8 : 0.62).add(awake));
+  const dim = mix(float(ctx.day.field ? 0.1 : 0.03), float(1), on);
   const inside = pane.mul(clear).mul(dim).mul(float(1).sub(bars));
 
   mat.colorNode = mix(vec3(0.015, 0.018, 0.02), vec3(0.06, 0.06, 0.055), max(bars, film.mul(0.5)));
   mat.roughnessNode = mix(float(0.05), float(0.5), max(bars, film.mul(0.6)));
   mat.metalnessNode = float(0);
-  mat.emissiveNode = inside.mul(2.3).mul(mix(float(1), float(0.12), ctx.day.at(positionWorld)));
+  // (by openness a lit room must stand against daylight in the street: its lamp is seen as the eye sees it, not as the film does)
+  mat.emissiveNode = inside.mul(2.3).mul(ctx.day.kept(positionWorld, 0.12)).mul(ctx.day.field ? mix(vec3(1), vec3(3.2, 2.6, 1.9), ctx.day.k).mul(mix(float(1), float(0.4), step(0.45, data.w))) : vec3(1));
   (mat as N).receivedShadowNode = ctx.day.received;
   return mat;
 }

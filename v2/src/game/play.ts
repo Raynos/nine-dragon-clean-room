@@ -149,6 +149,7 @@ export class Play {
     const { view, dress, phone } = s, tier = phone ? 'heroPhone' : 'hero', body = dress?.body ?? create({}, 1, tier, { head: headFor({ params: {}, seed: 1, tier, outfit: COURIER_OUTFIT }) });
     this.courier = body;
     if (!dress) view.setBody(body.group);
+    this.fightView.sword = body.sword;
     const { teller } = s.sound;
     this.body = new CourierBody(body, hero, fight, s.rides, () => this.lift.seen ?? this.game.passing.look, () => {
       // (a scene told in the box is nobody's talk: there he looks at whoever speaks, if they stand near)
@@ -323,7 +324,7 @@ export class Play {
     this.bossView.draw(this.paused ? 0 : this.game.fight.slowed(dt));
     this.lift.draw(this.game.time);
     this.folk.draw(cam.eye, this.s.hero);
-    this.grow.draw(this.paused ? 0 : dt, this.s.hero.pos);
+    this.grow.draw(this.paused ? 0 : dt, this.s.hero.pos, cam.look.yaw);
     this.moments.draw(this.paused ? 0 : dt, this.s.hero);
   }
   /** with the camera where the picture was taken */

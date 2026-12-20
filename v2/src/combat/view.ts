@@ -5,9 +5,11 @@ import * as THREE from 'three/webgpu';
 import { float, fract, positionWorld, step } from 'three/tsl';
 import type { SpringCamera } from '../actors/camera';
 import { clamp, TAU } from '../core/rng';
-import { KIND_IDS, KINDS } from '../foes/data';
+import { FOES, KIND_IDS, KINDS } from '../foes/data';
 import type { Foe } from '../foes/foe';
 import { tellProgress } from '../foes/foe';
+import { Bits, BladeTrail, Puffs, DUST, SOOT } from '../look/fx';
+import { crossbow } from '../look/props';
 import type { Shared } from '../town/shared';
 import type { Arena } from './arena';
 import { FoeBodies, type FoeBody } from './bodies';
@@ -19,14 +21,14 @@ import type { Fight } from './fight';
  *  turn after you; and whoever is about to hit wears a "!" that grows at the same moment. */
 const WARN = 0xff5a1f, DANGER = 0xe8200c, EDGE = 0xffffff, DARK = 0x160202, JADE = 0x9cf5d6, BOLT = 0x7fc8ff;
 
-/** how a body lights up when it is hit. Pure white is harsh by night: soften it here, with the real look. */
-export const HIT_FLASH = { color: 0xffffff, strength: 0.26, secs: 0.07 };
+/** how a body lights up when it is hit: a short warm glint, the colour of the sparks it throws, and never the whole of them white */
+export const HIT_FLASH = { color: 0xffc47a, strength: 0.42, secs: 0.07 };
 /** A hit on somebody with a body is a star where the blade met them, not a white body: the body has its flinch to show. How long (s), how wide (m), and for a blow that tells */
 const STAR = { secs: 0.07, wide: 0.8, big: 1.3, color: 0xfff1cf } as const;
 
 /** the "!" is this large (m), and over a foe close by never larger than so much of the screen (points); the same for his bar */
 const BANG = 0.62, BANG_PX = 34, BAR_PX = 84;
-const V = new THREE.Vector3();
+const V = new THREE.Vector3(), FAR = new THREE.Vector3();
 
 /** a flat piece of ring facing +z (yaw 0), `arc` degrees of it */
 function sector(inner: number, outer: number, arc: number): THREE.BufferGeometry {
@@ -116,10 +118,12 @@ export class FightView {
   private shots: THREE.Mesh[] = [];
   private foeShot = glow(0xff8a3a, 1);
   private bolt = glow(BOLT, 1);
-  private clouds: THREE.Mesh[] = [];
-  private smoke = new THREE.MeshStandardNodeMaterial({ color: 0x8a8f96, transparent: true, opacity: 0.62, depthWrite: false, roughness: 1 });
-  private blade: THREE.Mesh;
-  private bladeSkin = glow(0xdff2ff, 0.5);
+  /** the cut, what a blow throws, dust and smoke (look/fx.ts): each a pool made here, once */
+  private readonly trail = new BladeTrail();
+  private readonly bits = new Bits();
+  private readonly puffs: Puffs;
+  /** the Courier's own sword, where there is a body that holds one: the cut is drawn where it goes */
+  sword: THREE.Mesh | null = null;
   private bow = new THREE.Group();
   private sparks: { mesh: THREE.Mesh; left: number; hex: number }[] = [];
   private flash = new Map<Foe, number>();
@@ -142,14 +146,32 @@ export class FightView {
       m.receiveShadow = true;
       scene.add(m);
     }
-    this.blade = new THREE.Mesh(this.shape(0.5, 1, 100), this.bladeSkin);
-    scene.add(this.blade);
-    const wood = new THREE.MeshStandardNodeMaterial({ color: 0x3a3f46, roughness: 0.5, metalness: 0.4 }), wire = glow(BOLT, 1);
-    const part = (w: number, h: number, d: number, x: number, y: number, z: number, m: THREE.Material) => { const p = new THREE.Mesh(this.unit, m); p.scale.set(w, h, d); p.position.set(x, y, z); this.bow.add(p); };
-    part(0.05, 0.07, 0.52, 0, 0, -0.1, wood); part(0.44, 0.025, 0.04, 0, 0.02, -0.32, wood); part(0.42, 0.006, 0.006, 0, 0.03, -0.16, wire); part(0.04, 0.12, 0.05, 0, -0.08, 0.08, wood);
+    this.puffs = new Puffs(84, people?.tier !== 'desktop');
+    scene.add(this.trail.mesh, this.bits.mesh, this.puffs.mesh);
+    // the crossbow and the hands that hold it (look/props.ts): one mesh
+    const bow = crossbow();
+    bow.castShadow = false; bow.frustumCulled = false;
+    this.bow.add(bow);
     scene.add(this.bow);
     fight.on((e) => {
-      if (e.type === 'hit') { this.flash.set(e.hit.foe, HIT_FLASH.secs); if (this.people && !e.hit.blocked) this.star(e.hit.at, e.hit.heavy || e.hit.crit || e.hit.killed ? STAR.big : STAR.wide); }
+      const me = fight.hero.pos;
+      if (e.type === 'hit') {
+        this.flash.set(e.hit.foe, HIT_FLASH.secs);
+        if (this.people && !e.hit.blocked) this.star(e.hit.at, e.hit.heavy || e.hit.crit || e.hit.killed ? STAR.big : STAR.wide);
+        // gold sparks the way the blow went, and the red paper of a firecracker: more of both for a harder blow
+        const h = e.hit, dx = h.at.x - me.x, dz = h.at.z - me.z, l = Math.hypot(dx, dz) || 1, hard = h.crit || h.killed;
+        this.bits.strike(h.at, hard ? 0.85 : 0.55, h.blocked);
+        this.bits.sparks(h.at, dx / l, dz / l, h.blocked ? 12 : hard ? 10 : 6, h.blocked);
+        if (!h.blocked) this.bits.paper(h.at, dx / l, dz / l, h.killed ? 9 : h.crit ? 4 : 2);
+        if (h.killed) this.puffs.dust(h.foe.pos, 4, 0.8);
+      }
+      if (e.type === 'clang') this.bits.sparks({ x: me.x + Math.sin(fight.hero.facing) * 0.9, y: me.y + 1.2, z: me.z + Math.cos(fight.hero.facing) * 0.9 }, Math.sin(fight.hero.facing), Math.cos(fight.hero.facing), 10, true);
+      if (e.type === 'spar') { this.bits.strike(e.at, 0.4, true); this.bits.sparks(e.at, 0, 0, 4, true, 0.6); }
+      // dust underfoot: where a foot is driven into the ground
+      if (e.type === 'swing' && fight.hero.grounded) this.puffs.dust(me, e.heavy ? 5 : 3, e.heavy ? 0.7 : 0.45, DUST, 0.42);
+      if (e.type === 'evade') this.puffs.dust(me, 4, 0.55, DUST, 0.42, 2);
+      if (e.type === 'drop_strike') { this.puffs.dust(e.at, 9, 1, DUST, 0.55, 3.4); this.bits.sparks(e.at, 0, 0, 8, false, 0.8); }
+      if (e.type === 'smoke') this.puffs.dust(e.at, 7, e.r * 0.7, SOOT, 0.6, e.r * 0.9);
       if (e.type === 'arc') this.spark(e.from, e.to, BOLT, 0.18);
       if (e.type === 'yank' || e.type === 'reel') this.spark(fight.hero.eye, e.foe.chest, JADE, 0.16);
     });
@@ -223,9 +245,9 @@ export class FightView {
     for (const kind of KIND_IDS.map((id) => KINDS[id])) { const b = this.body({ kind, rare: false }); this.scene.remove(b.group); all.add(b.group); }
     const rim = edge([[0, 0], [1, 0], [1, 1], [0, 1]], 0.1);
     put(this.unit, this.faint, this.full, this.striped, this.filled, this.bolt, this.foeShot, glow(BOLT, 0.95));
-    put(this.shape(0, 1, 360), this.striped, this.filled, this.bladeSkin);
+    put(this.shape(0, 1, 360), this.striped, this.filled);
     put(rim, this.dark, this.light); put(rim.toNonIndexed(), this.dark, this.light);
-    put(new THREE.SphereGeometry(1, 24, 16), this.smoke); put(this.card, this.starSkin);
+    put(this.card, this.starSkin);
     return all;
   }
 
@@ -359,26 +381,40 @@ export class FightView {
       m.visible = true;
     });
     for (let i = fight.shots.live.length; i < this.shots.length; i++) this.shots[i].visible = false;
-    fight.clouds.forEach((c, i) => {
-      const m = (this.clouds[i] ??= new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), this.smoke));
-      if (!m.parent) this.scene.add(m);
-      m.position.set(c.at.x, c.at.y + 0.5, c.at.z); m.scale.setScalar(c.r); m.visible = true;
-    });
-    for (let i = fight.clouds.length; i < this.clouds.length; i++) this.clouds[i].visible = false;
+    // smoke: ink in water, rolling, with its rim where the cloud ends; and the dust of this frame
+    this.puffs.begin(dt);
+    fight.clouds.forEach((c, i) => this.puffs.cloud(c.at, c.r, fight.time, FOES.smoke - (c.until - fight.time), c.until - fight.time, 14, i));
+    this.puffs.end();
+    this.bits.update(dt);
     for (let i = this.sparks.length - 1; i >= 0; i--) { const s = this.sparks[i]; if ((s.left -= dt) <= 0) { this.scene.remove(s.mesh); this.sparks.splice(i, 1); leave(this.spare.sparks, s.hex, s.mesh); } }
 
     for (const s of this.stars) if (s.left > 0 && (s.left -= dt) <= 0) s.mesh.visible = false;
-    // the swing: the piece of floor the blade really covers, while it covers it
-    const a = fighter.act, live = !this.people && !!a && a.t >= a.move.wind - 0.02 && a.t < a.move.wind + a.move.active + 0.06;
-    this.blade.visible = live;
+    // the cut: the blade's edge drawn through the air where it goes
+    const a = fighter.act, live = !!a && a.t >= a.move.wind - 0.04 && a.t < a.move.wind + a.move.active + 0.07;
+    this.trail.age(dt);
     if (a && live) {
-      this.blade.geometry = this.shape(0.35, 1, a.arc);
-      this.blade.position.set(hero.pos.x, hero.pos.y + 1.1, hero.pos.z);
-      this.blade.rotation.y = a.yaw;
-      this.blade.scale.set(a.move.reach, 1, a.move.reach);
+      const c = hero.pos, thrust = a.arc <= 70, near = V, far = FAR;
+      if (this.sword) {
+        const s = this.sword, g = s.geometry;
+        if (!g.boundingBox) g.computeBoundingBox();
+        const long = g.boundingBox!.max.y;
+        s.updateWorldMatrix(true, false);
+        near.set(0, long * 0.45, 0).applyMatrix4(s.matrixWorld); far.set(0, long * 1.08, 0).applyMatrix4(s.matrixWorld);
+      } else {
+        // (no body: the blade goes round at the height of the hand, from one end of the arc to the other)
+        const k = clamp((a.t - a.move.wind + 0.04) / (a.move.active + 0.11), 0, 1), ang = a.yaw + (k - 0.5) * (a.arc * Math.PI) / 180 * (a.move.id.length % 2 ? 1 : -1);
+        near.set(c.x + Math.sin(ang) * 0.75, c.y + 1.1, c.z + Math.cos(ang) * 0.75); far.set(c.x + Math.sin(ang) * 1.25, c.y + 1.1, c.z + Math.cos(ang) * 1.25);
+      }
+      if (thrust) {
+        // a thrust: a narrow stroke along the way the point goes
+        const sx = Math.cos(a.yaw) * 0.07, sz = -Math.sin(a.yaw) * 0.07;
+        near.set(far.x - sx, far.y, far.z - sz); far.set(far.x + sx, far.y, far.z + sz);
+      }
+      this.trail.feed(near, far);
       // the courier's own blade is always cold: a warm patch on the ground is somebody else's
-      this.bladeSkin.color.setHex(a.move.heavy ? 0x58b4ff : 0xdff2ff);
+      this.trail.colour(a.move.heavy ? 0x58b4ff : 0xdff2ff);
     }
+    this.trail.write();
     // the crossbow comes up with the lens
     this.bow.visible = fighter.fp > 0.5;
     if (this.bow.visible) {

@@ -579,3 +579,50 @@ Covered Road's; the goldfish tanks have no water or fish; the Courier's
 back in shade is near black in its middle; the viaduct and its trains
 are pale beside the painting's; pot plants are a few flat leaves; walls
 of homes are one flat paint between their windows.
+
+## Square one: the stacked city on a stand (round 24)
+
+The sunny city was dropped; the look to reach is the day paintings in
+`docs/mockups/day/`. Nothing of the present places is touched. The look is
+built on a stand of its own: `?stand=canyon` on the look page
+(`v2/look/canyon.ts`), a street 10 m wide and 96 m long between two masses 17
+to 24 storeys high, seen from the camera of `canyon-half-sun.jpg`.
+
+What the stand proved, and where it lives:
+
+- **Walls are flats, not walls** (`v2/src/look/stack.ts`). Fourteen kinds of
+  flat, each one storey and 3.2 m: cage with things in it, glazed balcony,
+  lean-to of sheet, air conditioners, risers, soil stack, washing, plants,
+  tin awning, bamboo scaffold, tank ledge, open room, stairwell, workshop.
+  Each is a closed box that stands 0.2 m in to 1 m out of line, so the
+  outline is ragged. One merged geometry a kind, instanced; every window of
+  every kind is the kit's one `pane`, so all glass of a wall is one draw.
+  `dressStack()` covers a wall; far flats are four stand-ins (`wc.far`).
+- **Dark, with small lights.** Wet concrete, soot, brown steel; red only on
+  pipes, rails, boards and awnings. Two windows in three are lit, warm, with
+  the room behind the pane by shader; bulbs and battens on the flats.
+- **The day by openness** (`LookOpts.byOpenness`). How much sky a point sees
+  is baked by rays into the lamp field with the sun's first bounce; lamps,
+  rooms and neon burn all day in the deep; dirt is kept by day.
+- **No house is lowered for the sun.** The walls seen stand whole and throw no
+  sun shadow of their own. A plain mass that is never drawn throws it, and
+  has slots 5 m wide along the sun's line (`SLOTS`). Gratings, cables and
+  washing cut the stripes into slats (desktop: a real shadow map; phone: the
+  far shadow drawn once, so stripes without the fine cuts).
+- **Numbers of the stand only** (they go to `day.ts` when judged): the sun
+  twice the city's against the shade, warm (1, 0.8, 0.55); haze 0.013 a
+  metre; field gain 0.75 (phone 1.0).
+
+Brightness is measured, not judged by eye: `node v2/tools/grey.mjs a.png`
+(mean grey 31 to 42 %, 3 to 15 % of the frame under 15 % grey, the band of
+the sixty day paintings); `v2/tools/bench.mjs` prints it after its timed play.
+
+| frame            | mean grey | under 15 % | draws | triangles |
+|------------------|-----------|------------|-------|-----------|
+| painting         | 36.2 %    | 11.8 %     |       |           |
+| 1440x900 desktop | 39.4 %    | 17.0 %     | 133   | 0.42M     |
+| 402x874 phone    | 40.2 %    | 17.3 %     | 94    | 0.27M     |
+
+Still short of the painting: shop rooms (flat panes yet), the screens, the
+cup hologram, the lift cage, people, and a floor of broken stone.
+The pair is `v2/look/shots/canyon-pair-2.jpg`.

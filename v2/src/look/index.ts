@@ -17,11 +17,13 @@ import { makeAir, type Air } from './air';
 import { makePost, type Post, type Grade } from './post';
 import { Kit, KitChunk, LAYER_SMALL } from './kit';
 import { registerModules } from './modules';
+import { defineStack } from './stack';
 import { Day } from './day';
 
 export * from './geo';
 export * from './kit';
 export * from './modules';
+export { dressStack, type StackOpts } from './stack';
 export { SIGNS } from './signs';
 export type { Lamp } from './lamps';
 export type { LookTier } from './tier';
@@ -42,6 +44,8 @@ export interface LookOpts {
   mirrorLayer?: number;
   /** override tier rows for an experiment */
   tweak?: Partial<LookTier>;
+  /** the day by openness: sky and sun's bounce baked into the lamp field (day.ts, Day.field) */
+  byOpenness?: boolean;
 }
 
 export interface SignOpts {
@@ -95,6 +99,7 @@ export class Look {
       if (opts.sky.cityGlow) o.cityGlow.value.setRGB(...opts.sky.cityGlow);
     }
     this.day = new Day(noise, this.time, this.tier.name === 'phone');
+    if (opts.byOpenness) this.day.field = this.lamps;
     this.ctx = { tier: this.tier, noise, lamps: this.lamps, day: this.day, time: this.time, wet: this.wet, isGL: this.isGL, salt: opts.salt };
     this.atlas = new SignAtlas();
     this.ground = makeWetGround(this.ctx, opts.groundY ?? 0);
@@ -113,6 +118,7 @@ export class Look {
       anchor: (x, y, z, module) => this.anchors.push({ x, y, z, module }),
     };
     registerModules(this.kit);
+    defineStack(this.kit);
     this.air = makeAir(this.ctx, scene);
     camera.layers.enable(LAYER_SMALL);
   }

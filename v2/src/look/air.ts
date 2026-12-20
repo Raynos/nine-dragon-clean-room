@@ -25,6 +25,12 @@ export interface Air {
   /** A big light the mist carries: a glowing well, a neon street behind a block. `size` is its core in metres. Up to 6 (3 on phone); later ones are dropped. */
   addGlow(x: number, y: number, z: number, r: number, g: number, b: number, size?: number): boolean;
   addSteam(x: number, y: number, z: number, size?: number): void;
+  /**
+   * A column of steam that goes up and thins: from (x, y, z), `r` wide at its foot, to `top`. It climbs at about
+   * `speed` metres a second (the speed of whoever rides it), and a puff near the eye is not drawn, so that from
+   * inside it the walls go by.
+   */
+  addColumn(x: number, y: number, z: number, r: number, top: number, speed?: number): void;
   buildSteam(scene: THREE.Scene): void;
 }
 
@@ -160,12 +166,19 @@ export function makeAir(ctx: LookCtx, scene: THREE.Scene): Air {
   scene.add(splashes);
 
   // ---- steam: soft cards rising from cooking pots, lit by the lamps ----
-  const emitters: number[] = [];
+  // an emitter: where, how big a puff; then how far its puffs rise, how far from its middle they start, how fast,
+  // and how thick they are
+  const emitters: number[] = [], ups: number[] = [];
   const PUFFS = 7;
   const air: Air = {
     density, floorDensity, mistHeight, glow, depthGlow, scatter, rain, splashes, steam: null, fogAt,
     setOpenGround(x0, x1, z0, z1, y) { open.value.set(x0, x1, z0, z1); openY.value = y; },
-    addSteam(x, y, z, size = 1) { emitters.push(x, y, z, size); },
+    addSteam(x, y, z, size = 1) { emitters.push(x, y, z, size); ups.push(2.6 * size, 0, 1, 2); },
+    addColumn(x, y, z, r, top, speed = 8) {
+      // (a puff lives 4.5 s at rate 1: this many of them, each `r` across, fill the height without gaps)
+      const rise = top - y, rate = Math.min(1, (speed * 4.5) / rise), n = ctx.tier.name === 'phone' ? 12 : 18;
+      for (let i = 0; i < n; i++) { emitters.push(x, y, z, r * 0.8); ups.push(rise, r * 0.5, rate, 9); }
+    },
     addGlow(x, y, z, r, g, b, size = 6) {
       if (glowUsed >= nGlow) return false;
       const gl = glows[glowUsed++];
@@ -180,24 +193,35 @@ export function makeAir(ctx: LookCtx, scene: THREE.Scene): Air {
       const org = new Float32Array(n * PUFFS * 4);
       for (let i = 0; i < n; i++) for (let k = 0; k < PUFFS; k++) org.set(emitters.slice(i * 4, i * 4 + 4), (i * PUFFS + k) * 4);
       geo.setAttribute('aOrg', new THREE.InstancedBufferAttribute(org, 4));
+      const up = new Float32Array(n * PUFFS * 4);
+      for (let i = 0; i < n; i++) for (let k = 0; k < PUFFS; k++) up.set(ups.slice(i * 4, i * 4 + 4), (i * PUFFS + k) * 4);
+      geo.setAttribute('aUp', new THREE.InstancedBufferAttribute(up, 4));
       const m = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, fog: false });
-      const o: N = attribute('aOrg', 'vec4');
+      const o: N = attribute('aOrg', 'vec4'), go: N = attribute('aUp', 'vec4');
       const id = float(instanceIndex);
       const h0 = hash(id.add(2.2)), h1 = hash(id.add(6.6));
-      const life = fract(time.mul(0.22).mul(h1.mul(0.5).add(0.75)).add(h0));
-      const rise = life.mul(2.6).mul(o.w);
+      const life = fract(time.mul(0.22).mul(go.z).mul(h1.mul(0.5).add(0.75)).add(h0));
+      const rise = life.mul(go.x);
       const drift = vec3(sin(life.mul(5).add(h0.mul(6))).mul(0.25).add(life.mul(0.5)), 0, sin(life.mul(4).add(h1.mul(6))).mul(0.2)).mul(o.w);
-      const centre = o.xyz.add(vec3(0, rise, 0)).add(drift);
+      // (a column's puffs start anywhere on its foot and turn slowly about its middle as they climb)
+      const turn = h0.mul(6.283).add(life.mul(2.4)), out = go.y.mul(sqrt(h1));
+      const centre = o.xyz.add(vec3(turn.cos().mul(out), rise, turn.sin().mul(out))).add(drift);
       const toCam = normalize(cameraPosition.sub(centre));
       const right = normalize(vec3(toCam.z, 0, toCam.x.negate()).add(vec3(1e-4, 0, 0)));
       const upv = right.cross(toCam).negate();
-      const sz = life.mul(1.3).add(0.35).mul(o.w);
-      m.positionNode = centre.add(right.mul(positionGeometry.x.mul(sz))).add(upv.mul(positionGeometry.y.mul(sz)));
+      // a puff the eye is inside of is not drawn at all (no fill for it), and one near it is faint
+      const near = smoothstep(0.35, 1.5, length(cameraPosition.sub(centre)).div(life.mul(1.3).add(0.35).mul(o.w)));
+      const sz = life.mul(1.3).add(0.35).mul(o.w).mul(step(0.001, near));
+      // (a column's puffs are drawn out upwards: it reads as rising in a still picture too)
+      m.positionNode = centre.add(right.mul(positionGeometry.x.mul(sz))).add(upv.mul(positionGeometry.y.mul(sz).mul(mix(float(1), float(1.8), step(0.01, go.y)))));
       const u = uv();
       const r = length(u.sub(0.5)).mul(2);
+      // (a column holds its thickness to near its top and is there from the grating up; a pot's puff thins as it goes)
+      const col = step(0.01, go.y);
       const nz = texture(ctx.noise, u.mul(0.35).add(vec2(h0, h1.add(time.mul(0.03))))).r;
-      const a = smoothstep(1.0, 0.05, r).mul(smoothstep(0.38, 0.8, nz.add(float(1).sub(r).mul(0.3)))).mul(0.55).mul(smoothstep(0.0, 0.12, life)).mul(float(1).sub(life)).mul(0.2);
-      const lit = lamps.at(centre).add(lamps.actorAt(centre)).mul(0.2).add(vec3(0.008, 0.009, 0.011));
+      const a = smoothstep(1.0, 0.05, r).mul(smoothstep(0.38, 0.8, nz.add(float(1).sub(r).mul(0.3)))).mul(0.55).mul(mix(smoothstep(0.0, 0.12, life).mul(float(1).sub(life)), smoothstep(0.0, 0.03, life).mul(smoothstep(1.0, 0.7, life)).mul(0.8), col)).mul(0.2).mul(near).mul(go.w);
+      // by the lamps where the city is dark; where the day reaches, white in the sky's light
+      const lit = lamps.at(centre).add(lamps.actorAt(centre)).mul(0.6).add(vec3(0.42, 0.44, 0.48)).add(vec3(0.5, 0.52, 0.54).mul(ctx.day.at(centre)).mul(ctx.day.k));
       m.colorNode = lit;
       m.opacityNode = clamp(a, 0, 1);
       const mesh = new THREE.Mesh(geo, m);

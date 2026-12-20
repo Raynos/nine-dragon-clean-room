@@ -458,14 +458,19 @@ export function registerModules(kit: Kit): void {
       // what falls: leaf, or the flower itself in its paper colours
       for (let i = 0; i < (v ? 4 : 3); i++) {
         g.hex(v ? r.pick([0xc2186a, 0xd0307e, 0xb01060]) : r.pick(LEAVES)).surf(S.foliage);
-        g.blob(r.range(0.22, 0.34), r.range(-0.7, 0.7), r.range(-0.75, -0.15), r.range(0.06, 0.2), 6, 4, v ? 1.0 : 1.5, 0.25, r());
+        const x = r.range(-0.7, 0.7), y = r.range(-0.75, -0.15), z = r.range(0.06, 0.2), rad = r.range(0.22, 0.34), sd = r();
+        g.blob(rad * 0.8, x, y, z, 6, 4, v ? 1.0 : 1.5, 0.25, sd).leaves(rad, x, y, z, 6, 0.3, v ? 1.0 : 1.5, sd, 3);
       }
+      g.hex(LEAVES[1]).leaves(0.5, 0, 0.12, -0.08, 8, 0.34, 0.7, 0.3 + v, 3);
       return [{ geo: g, small: true }];
     },
     lod: (_t, v) => {
       const r = rng(907 + v * 31), g = new Geo();
-      g.hex(LEAVES[0]).surf(S.foliage).blob(0.42, r.range(-0.3, 0.3), 0.1, -0.1, 5, 3, 0.8, 0.2, r());
-      for (let i = 0; i < 2; i++) g.hex(v ? 0xc2186a : LEAVES[1 + i]).surf(S.foliage).blob(0.38, r.range(-0.6, 0.6), r.range(-0.6, -0.2), 0.14, 4, 3, v ? 1.0 : 1.4, 0.22, r());
+      const cx = r.range(-0.3, 0.3);
+      g.hex(LEAVES[0]).surf(S.foliage).blob(0.42, cx, 0.1, -0.1, 5, 3, 0.8, 0.2, r());
+      // (what falls is leaves, not a lump: from near, a lump of four sides is a green crystal)
+      g.hex(LEAVES[1]).leaves(0.34, cx, 0.1, -0.06, 5, 0.3, 0.8, 0.3 + v, 2);
+      g.hex(v ? 0xc2186a : LEAVES[2]).leaves(0.26, cx + r.range(-0.1, 0.1), -0.3, 0.12, 5, 0.3, v ? 1.2 : 1.6, 0.6 + v, 2);
       return [{ geo: g, small: true }];
     },
   });
@@ -808,17 +813,18 @@ export function registerModules(kit: Kit): void {
       g.hex(C.pot).surf(S.concrete);
       g.cyl(0.2, 0.26, 0.36, 9, 0, 0, 0, 'y', false);
       g.hex(C.leaf).surf(S.foliage);
-      for (let i = 0; i < 4; i++) g.sphere(r.range(0.2, 0.34), r.range(-0.18, 0.18), 0.55 + r.range(0, 0.4), r.range(-0.18, 0.18), 7, 5, r.range(0.8, 1.2));
+      g.hex(0x1a3418).blob(0.31, 0, 0.72, 0, 8, 5, 1.15, 0.2, 0.31 + v);
+      g.hex(C.leaf).leaves(0.25, r.range(-0.04, 0.04), 0.74, 0, 18, 0.26, 1.2, 0.17 + v * 0.4, 3);
       return [{ geo: g, small: true }];
     },
-    // seen from the street below: the pot and two rough balls of leaf
+    // seen from the street below: the pot, a dark heart and a dozen leaves
     lod: (_t, v) => {
       const g = new Geo();
       g.hex(C.pot).surf(S.concrete);
       g.cyl(0.2, 0.26, 0.36, 5, 0, 0, 0, 'y', false);
       g.hex(C.leaf).surf(S.foliage);
-      g.sphere(0.34, v ? 0.06 : -0.05, 0.66, 0, 5, 3, 1.1);
-      g.sphere(0.24, v ? -0.14 : 0.15, 0.92, 0.08, 5, 3, 1);
+      g.hex(0x1a3418).blob(0.3, 0, 0.72, 0, 5, 3, 1.15, 0.2, 0.31 + v);
+      g.hex(C.leaf).leaves(0.24, v ? 0.04 : -0.04, 0.74, 0, 9, 0.26, 1.2, 0.17 + v * 0.4, 2);
       return [{ geo: g, small: true }];
     },
   });

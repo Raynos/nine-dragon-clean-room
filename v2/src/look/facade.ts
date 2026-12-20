@@ -32,6 +32,8 @@ export interface FacadeOpts {
   bayScale?: number;
   /** nothing on the wall reaches further out than this (m); balconies, cages and blades drop out first */
   out?: number;
+  /** the paints its houses pick from, in place of the kept city's pale ones */
+  paints?: [number, number, number][];
 }
 
 export const PAINTS: [number, number, number][] = [
@@ -59,7 +61,8 @@ export function dressFacade(look: Look, chunk: KitChunk, o: FacadeOpts): void {
   let b = 0;
   while (b < o.bays) {
     const tw = Math.min(o.bays - b, r.int(2, 5));
-    const paint = r.pick(PAINTS);
+    const paints = o.paints ?? PAINTS;
+    const paint = r.pick(paints);
     const habit = r(); // what this tenement favours
     const pBalcony = habit < 0.25 ? 0.55 : 0.12;
     const pWide = habit > 0.7 ? 0.45 : 0.1;
@@ -76,7 +79,7 @@ export function dressFacade(look: Look, chunk: KitChunk, o: FacadeOpts): void {
         if (det & 4) { r(); r(); r(); continue; }
         const seed = r();
         const k = r();
-        const flat = r.chance(0.12) ? r.pick(PAINTS) : paint;
+        const flat = r.chance(0.12) ? r.pick(paints) : paint;
         const shade = r.range(0.82, 1.08);
         const tint: [number, number, number] = [flat[0] * shade, flat[1] * shade, flat[2] * shade];
         const m = bs === 1 ? at(lx, ly) : at(lx, ly).scale(wide);
