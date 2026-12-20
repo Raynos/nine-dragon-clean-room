@@ -22,6 +22,11 @@ const SIGNS: Socket[] = [
   [-65, 225, -20, 'dentist-teeth', 9], [2.5, 270, 80, 'inn', 8.2],
   [65, 225, 42.5, 'dragon-vein', 17], [65, 232.5, 57.5, 'oil', 7.2],
   [75, 192.5, 67.5, 'gas', 8], [57.5, 485, 10, 'kowloon-red', 15],
+  // From Siu's roof the laundry is below the crane, the old trading
+  // house across the train bend and the inn above the watch shop.
+  [54, 337.5, -70, 'laundry', 6.41], [12.5, 355, 40, 'wanhinglung', 14.76],
+  [49.3, 345.7, 25, 'watch', 8.461], [45, 378, 30, 'inn', 16.263],
+  [10, 341.3, -32.5, 'electric', 8.41], [90, 332.3, -32.5, 'tolet', 5.301],
 ];
 
 // Reuse the artist's character set and packed sign atlas of the play streets.
