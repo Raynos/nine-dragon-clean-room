@@ -3,10 +3,10 @@
 // directly in front of the worker, at the finished height of the counter.
 import type { Counter } from '../places/stack/counters';
 import { Geo, S, V3 } from './geo';
-import type { Trade } from './street-plan';
+import { HATCH_REACH, type Trade } from './street-plan';
 
 export type Task = Exclude<Trade, 'mei'> | Counter['id'];
-export const HATCH = { y: 0.94, z: 0.662 };
+export const HATCH = { y: 0.94, z: HATCH_REACH - .198 };
 export const CART = { y: 0.978, z: 0.518 };
 
 const iron = 0x272d31,

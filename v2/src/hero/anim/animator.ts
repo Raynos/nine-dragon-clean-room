@@ -532,7 +532,7 @@ export class Animator {
         if (e) _v.set(e[0] * cosF - e[2] * sinF, e[1], e[2] * cosF + e[0] * sinF);
         else _v.set(sd === 'L' ? 1 : -1, -.48, -.2);
         h.pole.lerp(_v, w);
-        h.curl = lerp(h.curl, c.curl ?? .18, w);
+        h.curl = lerp(h.curl, v.curl ?? c.curl ?? .18, w);
         h.spread = lerp(h.spread, v.pinch ? 0 : .12, w);
       }
     }

@@ -3,6 +3,7 @@
 // quests' own people come first and keep a body of their own. What a body is made of comes from a worker (tailoring.ts).
 import * as THREE from 'three/webgpu';
 import { givesWay } from './clearing';
+import { Workshops } from './service';
 import { AlleyCats } from './animals/cats';
 import type { Street } from './animals/footing';
 import type { Vec } from '../core/hook';
@@ -118,6 +119,7 @@ export class TownView {
   private readonly tall = new Map<string, number>();
   private readonly shade: Shadows;
   private readonly bikes = new Bikes();
+  private readonly workshops = new Workshops();
   private readonly m = new THREE.Matrix4();
   private readonly q = new THREE.Quaternion();
   private readonly p = new THREE.Vector3();
@@ -128,6 +130,7 @@ export class TownView {
 
   constructor(scene: THREE.Scene, private readonly tier: 'phone' | 'desktop', private readonly camera: THREE.Camera | null = null, private readonly sun: Sunlight | null = null) {
     this.shade = shadows(SHADES, sun);
+    this.group.add(this.workshops.group); this.fit(this.workshops.group);
     this.bikes.add(0, -50, 0, 0, 0, 0, true, FRAMES[0]); this.bikes.end(); this.group.add(this.bikes.mesh); this.fit(this.bikes.mesh);
     this.group.add(this.shade); this.fit(this.shade);
     scene.add(this.group);
@@ -254,6 +257,7 @@ export class TownView {
   draw(dt: number, eye: Vec, street: Iterable<Live>, yours: readonly Figure[], talk: { speaker: Live | null; party: readonly Live[]; face: FacePose | null; loud: number }, yoursAt: Vec | null = null, go: Vec = STILL, danger: readonly Vec[] = []): void {
     if (!this.playing) return;
     this.frame++;
+    this.workshops.begin(dt);
     if (this.camera) this.frustum.setFromProjectionMatrix(this.m.multiplyMatrices(this.camera.projectionMatrix, this.camera.matrixWorldInverse), this.camera.coordinateSystem);
     const all: One[] = yours.map((f) => { const far = gap(f.pos, eye); return { f, ...this.is(f, true, null), ours: !!f.plain, near: f.plain ? far - KEEP : -1000 + far, far }; });
     const has = new Set(this.pool.map((b) => b.who));
@@ -317,7 +321,7 @@ export class TownView {
       s.round += riding ? (f.pace * dt) / (GEAR * ROUNDS) : f.pace > 0.25 ? (f.pace * dt) / ((kit?.stride(clip) ?? 1) * tall) : dt / (clip === 'nod' ? 0.7 : LOOP);
       const sight = far < FAR && this.inSight(s.pos, this.tier === 'phone' ? 1.4 : 4);
       if (b && riding) b.beat((s.round + hash2(x.seed, 8)) * LOOP);
-      if (b) this.move(b, s, f, dt, far, sight);
+      if (b) this.move(b, s, f, dt, far, sight, yoursAt);
       if (b && b.age > 1) this.show(b, sight);
       if (!sight) continue;
       if (b && b.age > 1) bodies++;
@@ -379,8 +383,10 @@ export class TownView {
     if (dt > 0) { const e = 1 - Math.exp(-14 * dt); s.vel.x += ((s.pos.x - x) / dt - s.vel.x) * e; s.vel.z += ((s.pos.z - z) / dt - s.vel.z) * e; }
     return s;
   }
-  private move(b: Body, s: Shown, f: Figure, dt: number, far: number, sight: boolean): void {
+  private move(b: Body, s: Shown, f: Figure, dt: number, far: number, sight: boolean, customer?: Vec | null): void {
     const { st } = b, { group } = b.hero, riding = rides(f.job), walks = f.pace > 0.2 && b.age > 1 && !riding, every = !sight ? 12 : far > THIRD ? 3 : far > HALF ? 2 : 1;
+    const bench = (f.job === 'sell' || f.job === 'cook') && !f.stare && !f.contact && f.pace < .05 && this.workshops.station(f.key);
+    if (bench) bench.root.visible = sight && b.age > 0;
     b.due += dt;
     Object.assign(st.pos, s.pos);
     if (f.on && b.on) b.hero.carried(b.on, f.on);
@@ -397,6 +403,7 @@ export class TownView {
     st.seat = f.seat;
     st.down = f.down ?? null;
     st.contact = f.contact;
+    if (bench) { b.job = null; this.workshops.move(bench, st, customer); }
     b.update(Math.min(0.1, b.due), far < 14);
     b.due = 0;
   }

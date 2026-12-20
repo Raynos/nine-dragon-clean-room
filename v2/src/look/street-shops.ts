@@ -1,7 +1,7 @@
 // Working rooms. Each one has the counter and the two aisles from street-plan.
 // Local x runs along the counter, +z points out into the street.
 import { Geo, S, V3, xform, type KitChunk, type Look } from './index';
-import type { Trade } from './street-plan';
+import { HATCH_REACH, type Trade } from './street-plan';
 import { shopFit, type Trade as Stock } from './wares';
 import { HATCH, worktop } from './worktop';
 import { rng } from './rng';
@@ -133,11 +133,11 @@ export function streetShop(look: Look, chunk: KitChunk, s: ShopSpace, Y: number,
     if (steam) {
       look.air.addSteam(wx(steam[0], steam[2]), base + steam[1], wz(steam[0], steam[2]), 0.64);
       dumplings(g, cm + 0.65, cz + 0.095, 0.94);
-      look.air.addSteam(wx(cm - 0.104, cz - 0.17), base + 1.14, wz(cm - 0.104, cz - 0.17), 0.38);
+      look.air.addSteam(wx(cm + 0.65, cz + 0.095), base + 1.48, wz(cm + 0.65, cz + 0.095), 0.34);
     }
   } else repairShop(g, width, depth, phone);
   if (id !== 'mei') {
-    g.at(cm, HATCH.y, cz - .86 + HATCH.z);
+    g.at(cm, HATCH.y, cz - HATCH_REACH + HATCH.z);
     worktop(g, id);
     g.pop();
   }

@@ -28,6 +28,8 @@ export const STREET_DOORS = [
   { id: 's15', x0: -70, x1: -66, z: STREET.right },
 ] as const;
 
+/** Centre of a Covered Road bench from the operator's toes, in metres. */
+export const HATCH_REACH = .706;
 export type Trade = 'noodles' | 'radio' | 'mei' | 'tea' | 'produce' | 'laundry';
 export interface StreetShop extends Vec {
   id: Trade;
@@ -46,7 +48,7 @@ function shop(id: Trade, x: number, out: 1 | -1, width: number, y = 0, depth = 3
   return {
     id, x, y, z: wall + out * (0.85 + overhang), out, yaw: out === 1 ? 0 : Math.PI, width, wall, depth,
     counter: { x: x - 0.68 * out, y: y + 0.94, z: wall + (overhang - 0.32) * out },
-    operator: { x: x - 0.68 * out, y, z: wall + (overhang - 1.18) * out },
+    operator: { x: x - 0.68 * out, y, z: wall + (overhang - .32 - HATCH_REACH) * out },
   };
 }
 export interface StreetStair { x0: number; x1: number; y0: number; y1: number; z0: number; z1: number }

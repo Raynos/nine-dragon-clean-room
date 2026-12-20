@@ -83,6 +83,8 @@ export interface ContactPoint extends Vec3Like {
   palm?: { fingers: readonly [number, number, number]; back: readonly [number, number, number] };
   /** Put the point between the thumb and index pads, for a thin held prop. */
   pinch?: boolean;
+  /** A separate grip for a hand supporting stock while the other uses a tool. */
+  curl?: number;
   /** Preferred side of the bend, for example to keep a forearm above the floor. */
   elbow?: readonly [number, number, number];
 }
