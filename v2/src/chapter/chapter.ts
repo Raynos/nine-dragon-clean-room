@@ -26,7 +26,7 @@ import { Carriage } from './carriage';
 import { Contracts } from './contracts';
 import { SwitchPuzzle } from './switch';
 import { Partner } from './shan';
-import { COLLECTOR, THREAD, squareCamps, storyWave } from './encounters';
+import { COLLECTOR, squareShutter, storyWave } from './encounters';
 
 export type Offer = (at: Vec, reach: number, label: string, action: () => void,
   options?: { small?: boolean; hold?: number }) => void;
@@ -67,7 +67,7 @@ export class Chapter {
     this.shan = new Partner(g);
     const rack = g.rides.get(RACK.id);
     if (rack) rackHook(g.hero, rack);
-    squareCamps(g);
+    squareShutter(g);
     this.kite = new Kite(g);
     this.shoes = new Shoes(g);
     this.fishPump = new FishPump(g);
@@ -169,13 +169,6 @@ export class Chapter {
         Math.hypot(hero.pos.x - collector.pos.x, hero.pos.y - collector.pos.y, hero.pos.z - collector.pos.z) < 6) {
       log.raise('heard-collector'); g.bark('mei.help');
     }
-    const thread = fight.dens.of(THREAD)[0];
-    if (thread && !log.flag('thread-seen') && Math.hypot(hero.pos.x - thread.pos.x, hero.pos.y - thread.pos.y, hero.pos.z - thread.pos.z) < 12) {
-      log.raise('thread-seen'); g.say('Red Thread · Cut the line when it glints');
-    }
-    if (fight.dens.cleared(THREAD) && !log.flag('thread-grip')) {
-      log.raise('thread-grip'); g.earn(35); g.prize('red-thread'); g.bark('guard.red-done');
-    }
   }
   offer(add: Offer): void {
     const { g } = this;
@@ -209,7 +202,5 @@ export class Chapter {
     add(g.at('dragon-gate-square:square-shop'), 2.8, 'Browse the workshop', () => g.visit('smith'));
     const c = g.fight.dens.of(COLLECTOR)[0];
     if (c && c.alive && !c.awake) add(c.pos, 3.1, 'Intervene at the shutter', () => g.fight.dens.engage(COLLECTOR));
-    const thread = g.fight.dens.of(THREAD)[0];
-    if (thread && !thread.awake) add(thread.pos, 5, 'Challenge Red Thread', () => g.fight.dens.engage(THREAD));
   }
 }

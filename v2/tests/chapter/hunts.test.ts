@@ -38,6 +38,9 @@ it('fills the three distinct camps and one elite of every unlocked district on r
     for (const id of [`${district}-den-1`, `${district}-den-2`, `${district}-den-3`, `${district}-elite`]) {
       const at = hunts.campAt(id) ?? anchor(s, id);
       expect(districtAt(at), id).toBe(district);
+      const entrance = hunts.entrance(id)!;
+      expect(s.nav.nearest(entrance, .65), id).toBeTruthy();
+      expect(s.nav.path(entrance, at, 3400), id).toBeTruthy();
       const board = s.game.chapter!.contracts.boardAt(district);
       const floor = floorNear(at)?.id;
       const entries = GATES.filter((g) => g.from === floor || g.to === floor).map((g) => vec(g.at));
@@ -50,10 +53,39 @@ it('fills the three distinct camps and one elite of every unlocked district on r
         expect(s.nav.nearest(foe.home, .8), id).toBeTruthy();
         expect(s.nav.path(at, foe.home, 1200), id).toBeTruthy();
         expect(foes.slice(0, i).every((f) => distance(f.home, foe.home) > 1.08), id).toBe(true);
-        if (district !== 'square') expect(foe.awake, id).toBe(false);
+        expect(foe.awake, id).toBe(false);
       }
       if (id.endsWith('elite')) expect(foes[0].rank, id).toBe('elite');
     }
+  }
+}, 30000);
+
+it('dispatches each district’s cleared camp through a real lane and leaves it passive on arrival', async () => {
+  const s = await start(), { dens } = s.game.fight, { hunts } = s.game.chapter!;
+  for (const district of ORDER) {
+    const id = `${district}-den-1`, post = hunts.campAt(id)!, door = hunts.entrance(id)!;
+    place(s, post);
+    const number = dens.of(id).length;
+    expect(number, id).toBeGreaterThanOrEqual(3);
+    for (const f of dens.of(id)) f.hit(strike);
+    s.tick(5);
+    expect(dens.cleared(id), id).toBe(true);
+    s.game.fight.time += 91;
+    s.game.save.seconds += 91;
+    s.tick(2);
+    expect(dens.of(id), id).toHaveLength(0);
+    const candidates = Array.from({ length: 32 }, (_, i) => {
+      const a = Math.PI * i / 16, r = 14;
+      return s.nav.nearest({ x: post.x + Math.sin(a) * r, y: post.y, z: post.z + Math.cos(a) * r }, 3);
+    });
+    const off = candidates.find((q) => q && districtAt(q) === district && distance(q, post) > 9 && distance(q, door) > 6 && s.nav.path(q, post, 4000));
+    expect(off, id).toBeTruthy();
+    place(s, off!);
+    s.tick(55);
+    const back = dens.of(id);
+    expect(back, id).toHaveLength(number);
+    expect(back.every((f) => !f.awake), id).toBe(true);
+    expect(back.some((f) => f.race || distance(f.home, f.pos) > 1), id).toBe(true);
   }
 }, 30000);
 
@@ -107,4 +139,45 @@ it('reports the actual visit, records a sighting, and awards the Blue Rupture ge
   place(next, anchor(next, 'vein-rare-2'));
   expect(next.game.fight.dens.of('blue-rupture')).toHaveLength(0);
   expect(next.game.chapter!.hunts.reports.find((r) => r.id === 'blue-rupture')?.sightings).toEqual([point('vein-rare-2').name]);
+}, 30000);
+
+it('moves Red Thread between real sites and keeps the existing grip reward across reload', async () => {
+  const s = await start(0), { hunts } = s.game.chapter!, { dens } = s.game.fight;
+  const first = anchor(s, 'square-rare-1'), second = anchor(s, 'square-rare-2');
+  expect(hunts.report('square')).toContain(point('square-rare-1').name);
+  place(s, first);
+  expect(s.game.log.flag('thread-seen')).toBe(true);
+  const f = dens.of('red-thread')[0];
+  expect(f?.variant).toBe('red_thread');
+  expect(f.awake).toBe(false);
+  f.hit(strike);
+  s.tick(11);
+  expect(s.game.log.flag('thread-grip')).toBe(true);
+  expect(s.game.save.gear.rewards).toContain('red-thread');
+  const next = await restored(s);
+  place(next, first);
+  expect(next.game.fight.dens.of('red-thread')).toHaveLength(0);
+  next.game.save.seconds = 123;
+  place(next, second);
+  expect(distance(next.game.fight.dens.of('red-thread')[0].home, second)).toBeLessThan(1);
+  const r = next.game.chapter!.hunts.reports.find((p) => p.id === 'red-thread');
+  expect(r?.sightings).toEqual([point('square-rare-1').name, point('square-rare-2').name]);
+  expect(r?.rewarded).toBe(true);
+}, 30000);
+
+it('records and pays the other four named sightings in their own districts', async () => {
+  const s = await start(1), { dens } = s.game.fight, { hunts } = s.game.chapter!;
+  const visits = { station: 'night-porter', market: 'glass-eel', steps: 'bell-runner', ward: 'pale-sister' } as const;
+  for (const [district, id] of Object.entries(visits)) {
+    const p = point(`${district}-rare-1`);
+    place(s, anchor(s, p.id));
+    const f = dens.of(id)[0];
+    expect(f?.rank, id).toBe('rare');
+    expect(f.awake, id).toBe(false);
+    expect(hunts.reports.find((r) => r.id === id)?.sightings, id).toContain(p.name);
+    f.hit(strike);
+    s.tick(8);
+    expect(s.game.save.gear.rewards, id).toContain(id);
+    expect(hunts.reports.find((r) => r.id === id)?.rewarded).toBe(true);
+  }
 }, 30000);

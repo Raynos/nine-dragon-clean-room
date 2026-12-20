@@ -3,7 +3,7 @@ import type { Game } from '../game/game';
 import type { Den, DenFoe } from '../foes/dens';
 import type { KindId } from '../foes/data';
 import type { VariantId } from '../foes/variants';
-import { legs, point, role, world } from '../ground/atlas';
+import { world } from '../ground/atlas';
 import { HAWK_ARENA } from '../places/stack/hawk';
 import { vec } from '../ground/city';
 
@@ -67,31 +67,10 @@ export function storyWave(g: Game, id: string): void {
 export const COLLECTOR = 'mei-shutter';
 export const BREAKER = 'breaker-guard';
 export const THREAD = 'red-thread';
-export function squareCamps(g: Game): void {
+export function squareShutter(g: Game): void {
   if (!g.log.flag('mei-safe')) {
     const at = vec(world([-87.8, 0, -30.9]));
     g.fight.dens.add({ id: COLLECTOR, name: 'At Mei’s shutter', level: 1, passive: true, once: true,
       box: post(at, 2), foes: [{ kind: 'cleaver_boy', variant: 'collector', at, facing: -1.82 }] });
   }
-  const dens: [string, string, KindId[]][] = [
-    ['square-den-1', 'Below the shrine', ['cleaver_boy', 'cleaver_boy', 'toll_shooter']],
-    ['square-den-2', 'Impounded goods', ['cleaver_boy', 'toll_shooter', 'cleaver_boy']],
-    ['square-den-3', 'Pigeon loft', ['rope_dart', 'cleaver_boy', 'cleaver_boy']],
-  ];
-  for (const [i, [key, name, guards]] of dens.entries()) {
-    const p = point(key), at = g.at(role(p)), [x0, x1, z0, z1] = legs(p.floor)[0].floor;
-    const den = i === 1
-      ? placeWave(g, key, { ...at, x: at.x + 2.8 }, { name, level: 1, guards, radius: 2.7, width: 3.1, depth: 3.6 })
-      : placeWave(g, key, at, { name, level: 1 + Number(i === 2), guards, width: Math.min(5.6, (x1 - x0) / 3), depth: Math.min(4, (z1 - z0) / 3) });
-    // Leave the loading side of the Goods Yard and the radio roof's edge clear.
-    if (i === 2) den.box = post(at, 3.35, 3.25);
-    g.fight.dens.add({ ...den, respawn: 65 + i * 10 });
-  }
-  const special = (id: string, key: string, name: string, kind: KindId, variant: VariantId, passive: boolean) => {
-    const at = g.at(role(point(key)));
-    const den = placeWave(g, id, at, { name, level: 2, guards: [kind], variant, width: 5 });
-    g.fight.dens.add({ ...den, passive, respawn: 90 });
-  };
-  special('square-elite', 'square-elite', 'Toll Collector', 'red_pole', 'toll_collector', false);
-  special(THREAD, 'square-rare-1', 'Red Thread', 'rope_dart', 'red_thread', true);
 }

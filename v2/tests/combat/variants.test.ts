@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
 import { VARIANTS, rewardOf, variantKind, type VariantId } from '../../src/foes/variants';
+import { KINDS } from '../../src/foes/data';
 import { ring } from './ring';
 
 it('the authored visitors keep their body, name, counter and complete attack chains', () => {
@@ -114,4 +115,30 @@ it('breaking the mirror exposes Pale Sister and removing her cannot leave a stra
     r.fight.remove(f); r.run(1.5);
     expect(r.fight.foes).toHaveLength(0);
   }
+});
+
+it('lets the Courier parry the Bell Runner’s actual landing', async () => {
+  const r = await ring({ level: 4 });
+  const f = r.fight.spawn('painted_knife', 4, { x: 0, y: 50, z: -5.6 }, { variant: 'bell_runner' });
+  f.wake();
+  expect(r.run(3, () => f.act?.a.id === 'bell')).toBe(true);
+  const t = f.act!.tell;
+  expect(t.spot).toBeTruthy();
+  expect(r.run(2, () => t.strikeAt - r.fight.time <= .065)).toBe(true);
+  r.hand.tap('parry');
+  expect(r.run(.35, () => r.of('parry').some((e) => e.tell === t && e.precise))).toBe(true);
+  expect(r.of('hurt')).toHaveLength(0);
+});
+
+it.each(['cleaver_boy', 'painted_knife', 'visor_blade', 'hopper'] as const)('%s street rare has a distinct tell and counter', async (kind) => {
+  const r = await ring({ level: 5 });
+  const base = KINDS[kind], identity = base.rare!;
+  const f = r.fight.spawn(kind, 5, { x: 0, y: 50, z: -3.05 }, { rare: true });
+  expect(f.rank).toBe('rare');
+  expect(f.name).toBe(identity.name);
+  expect(f.kind.tint).not.toBe(base.tint);
+  expect(f.kind.asks).toBe(identity.asks);
+  f.wake();
+  expect(r.run(3.7, () => r.of('tell').some((e) => e.tell.attack === identity.move))).toBe(true);
+  expect(base.attacks.some((a) => a.id === identity.move.id)).toBe(false);
 });

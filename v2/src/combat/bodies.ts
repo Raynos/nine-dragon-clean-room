@@ -60,6 +60,7 @@ const FACES = {
 } satisfies Record<string, FacePose>;
 /** which clip a blow is (hero/anim/clips.ts); what is not here is a chop, or from a gun's owner a swing of the gun */
 const CLIP: Record<string, HeroActionName> = {
+  bouncer_sweep: 'cleave', mask_feint: 'thrust', duelist_rise: 'sweep', jiangshi_pulse: 'slam',
   han_overhead: 'chop', han_back: 'backhand', han_cleave: 'cleave',
   mask_ambush: 'sweep', mask_sweep: 'sweep', mask_thrust: 'thrust', mask_overhead: 'cleave',
   shield_train: 'shove', trolley: 'whistle', feint: 'cleave', ripple: 'cast', shield_line: 'shove',

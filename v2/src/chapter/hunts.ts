@@ -5,13 +5,13 @@ import type { DenFoe } from '../foes/dens';
 import { VARIANTS, type VariantId } from '../foes/variants';
 import type { Game } from '../game/game';
 import type { RewardId } from '../game/items';
-import { ORDER, point, role, type District } from '../ground/atlas';
+import { GATES, ORDER, floorNear, point, role, type District } from '../ground/atlas';
+import { vec } from '../ground/city';
 import type { PersonId } from '../quests/people';
 import type { Offer } from './chapter';
 import { districtOpen } from './connections';
 import { placeWave, THREAD } from './encounters';
 
-type Region = Exclude<District, 'square'>;
 type Guard = KindId | Pick<DenFoe, 'kind' | 'variant' | 'perch' | 'rare'>;
 interface Camp {
   name: string;
@@ -27,7 +27,15 @@ interface Ground {
 
 const sniper = { kind: 'visor_gunner', variant: 'sniper', perch: true } as const;
 const grenadier = { kind: 'visor_gunner', variant: 'grenadier' } as const;
-const GROUNDS: Record<Region, Ground> = {
+const GROUNDS: Record<District, Ground> = {
+  square: {
+    camps: [
+      { name: 'Below the shrine', guards: ['cleaver_boy', 'cleaver_boy', 'toll_shooter'] },
+      { name: 'Impounded Goods Yard', guards: ['rope_dart', 'cleaver_boy', 'toll_shooter'] },
+      { name: 'Pigeon Roofs', guards: ['cleaver_boy', 'rope_dart', 'toll_shooter'] },
+    ],
+    elite: 'toll_collector', rare: { id: THREAD, variant: 'red_thread', sites: 3 }, resident: 'mei',
+  },
   station: {
     camps: [
       { name: 'Parcels at the Freight Hall', guards: ['cleaver_boy', 'toll_shooter', 'rope_dart'] },
@@ -69,15 +77,14 @@ const GROUNDS: Record<Region, Ground> = {
     elite: 'pressure_chief', rare: { id: 'blue-rupture', variant: 'blue_rupture', sites: 3 }, resident: 'ma',
   },
 };
-const REGIONS = ORDER.filter((d): d is Region => d !== 'square');
 const IDS = ORDER.flatMap((district) => [`${district}-den-1`, `${district}-den-2`, `${district}-den-3`, `${district}-elite`]);
 const RETURN = [65, 75, 85];
 const ROUND = 120, VISIT = 65;
 const range = (sites: number) => Array.from({ length: sites }, (_, i) => i);
 const seen = (id: string, i: number) => `${id}-seen-${i + 1}`;
-const siteKey = (district: Region, i: number) => `${district}-rare-${i + 1}`;
+const siteKey = (district: District, i: number) => `${district}-rare-${i + 1}`;
 const distance = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
-export const HUNT_FLAGS: readonly string[] = REGIONS.flatMap((d) => range(GROUNDS[d].rare.sites).map((i) => seen(GROUNDS[d].rare.id, i)));
+export const HUNT_FLAGS: readonly string[] = ORDER.flatMap((d) => range(GROUNDS[d].rare.sites).map((i) => seen(GROUNDS[d].rare.id, i)));
 
 export interface HuntSave {
   /** Earliest game time at which a cleared camp can return. */
@@ -94,7 +101,7 @@ export function readHunts(value: unknown, seconds: number): HuntSave {
   }
   const defeated: Record<string, number> = {};
   const visitors = value && typeof value === 'object' && 'defeated' in value ? value.defeated : null;
-  if (visitors && typeof visitors === 'object') for (const district of REGIONS) {
+  if (visitors && typeof visitors === 'object') for (const district of ORDER) {
     const id = GROUNDS[district].rare.id, round = (visitors as Record<string, unknown>)[id];
     if (typeof round === 'number' && Number.isInteger(round) && round >= 0 && round <= windowAt(district, seconds).round) defeated[id] = round;
   }
@@ -102,11 +109,11 @@ export function readHunts(value: unknown, seconds: number): HuntSave {
 }
 
 interface Visit { round: number; site: number; at: Vec; bypass: Vec | null }
-interface Post { id: string; name: string; level: number; at: Vec; elite: boolean }
+interface Post { id: string; name: string; level: number; at: Vec; entrance: Vec; elite: boolean }
 interface Report { id: string; name: string; counter: string; district: District; sightings: string[]; rewarded: boolean }
 
-const clock = (d: Region, seconds: number) => seconds + ORDER.indexOf(d) * 13;
-const windowAt = (d: Region, seconds: number) => {
+const clock = (d: District, seconds: number) => seconds + ORDER.indexOf(d) * 13;
+const windowAt = (d: District, seconds: number) => {
   const time = clock(d, seconds), round = Math.floor(time / ROUND);
   return { round, site: round % GROUNDS[d].rare.sites, present: time % ROUND < VISIT };
 };
@@ -114,7 +121,7 @@ const windowAt = (d: Region, seconds: number) => {
 export class Hunts {
   private readonly save: HuntSave;
   private readonly districts = new Set<District>();
-  private readonly visits = new Map<Region, Visit>();
+  private readonly visits = new Map<District, Visit>();
   private readonly posts: Post[] = [];
 
   constructor(private readonly g: Game) {
@@ -126,13 +133,10 @@ export class Hunts {
 
   get reports(): Report[] {
     const { log } = this.g, reports: Report[] = [];
-    if (log.flag('thread-seen')) reports.push({
-      id: THREAD, name: VARIANTS.red_thread.name, counter: VARIANTS.red_thread.asks, district: 'square',
-      sightings: [point('square-rare-1').name], rewarded: this.g.save.gear.rewards.includes(THREAD),
-    });
-    for (const district of REGIONS) {
+    for (const district of ORDER) {
       const { id, variant, sites } = GROUNDS[district].rare;
       const sightings = range(sites).filter((i) => log.flag(seen(id, i))).map((i) => point(siteKey(district, i)).name);
+      if (!sightings.length && id === THREAD && log.flag('thread-seen')) sightings.push(point('square-rare-1').name);
       if (!sightings.length) continue;
       reports.push({ id, name: VARIANTS[variant].name, counter: VARIANTS[variant].asks, district, sightings, rewarded: this.g.save.gear.rewards.includes(id) });
     }
@@ -140,6 +144,7 @@ export class Hunts {
   }
   get bypass(): Vec | null { return this.visits.get('vein')?.bypass ?? null; }
   campAt(id: string): Vec | null { return this.posts.find((p) => p.id === id)?.at ?? null; }
+  entrance(id: string): Vec | null { return this.posts.find((p) => p.id === id)?.entrance ?? null; }
 
   tick(): void {
     const { g } = this, { dens } = g.fight;
@@ -149,11 +154,11 @@ export class Hunts {
       if (left !== null) this.save.returnAt[id] = g.save.seconds + left;
       else if (dens.has(id)) delete this.save.returnAt[id];
     }
-    for (const d of REGIONS) if (this.districts.has(d)) this.visit(d);
+    for (const d of ORDER) if (this.districts.has(d)) this.visit(d);
   }
 
   /** Current information for the resident, with the last visit recorded separately in the log. */
-  report(d: Region): string {
+  report(d: District): string {
     const { id, variant } = GROUNDS[d].rare, { name } = VARIANTS[variant], v = this.visits.get(d);
     const level = Math.min(6, ORDER.indexOf(d) + 1);
     if (v && !this.g.fight.dens.cleared(id)) return `${name} · Lv ${level} Rare · ${point(siteKey(d, v.site)).name}`;
@@ -171,9 +176,12 @@ export class Hunts {
     if (g.fight.fighting || g.riding) return;
     for (const post of this.posts) {
       if (dens.cleared(post.id) || !dens.of(post.id).some((f) => f.alive && !f.awake)) continue;
-      add(post.at, 3.1, `Challenge ${post.name} · Lv ${post.level}${post.elite ? ' Elite' : ''}`, () => dens.engage(post.id), { small: true });
+      const label = `Challenge ${post.name} · Lv ${post.level}${post.elite ? ' Elite' : ''}`;
+      const challenge = () => dens.engage(post.id);
+      add(post.at, 3.1, label, challenge, { small: true });
+      add(post.entrance, 2, label, challenge, { small: true });
     }
-    for (const d of REGIONS) {
+    for (const d of ORDER) {
       if (!this.districts.has(d)) continue;
       const { rare, resident } = GROUNDS[d], { name, asks } = VARIANTS[rare.variant], foe = dens.of(rare.id)[0];
       if (foe?.alive && !foe.awake) add(foe.pos, 4, `Challenge ${name} · Lv ${foe.level} Rare`, () => {
@@ -188,7 +196,7 @@ export class Hunts {
     for (const district of ORDER) {
       if (this.districts.has(district) || !districtOpen(district, this.g.log.save.flags)) continue;
       this.districts.add(district);
-      if (district !== 'square') this.putGround(district);
+      this.putGround(district);
       for (const id of IDS.filter((key) => key.startsWith(district + '-'))) {
         const at = this.save.returnAt[id];
         if (at !== undefined) this.g.fight.dens.restore(id, Math.max(0, at - this.g.save.seconds));
@@ -196,21 +204,36 @@ export class Hunts {
     }
   }
 
-  private putGround(district: Region): void {
+  private putGround(district: District): void {
     const { g } = this, { camps, elite } = GROUNDS[district], level = ORDER.indexOf(district) + 1;
     camps.forEach(({ name, guards, pin }, i) => {
-      const id = `${district}-den-${i + 1}`, at = g.at(role(point(pin ?? id)));
-      const den = placeWave(g, id, at, { name, guards, level, width: 5.6, depth: 5.5 });
-      g.fight.dens.add({ ...den, passive: true, respawn: RETURN[i] });
-      this.posts.push({ id, at, name, level, elite: false });
+      const id = `${district}-den-${i + 1}`, post = g.at(role(point(pin ?? id)));
+      const at = id === 'square-den-2' ? { ...post, x: post.x + 2.8 } : post;
+      const width = id === 'square-den-2' ? 3.1 : id === 'square-den-3' ? 3.35 : 5.6;
+      const depth = id === 'square-den-3' ? 3.25 : 5.5, radius = id === 'square-den-2' ? 2.7 : undefined;
+      const rank = district === 'square' && i === 2 ? 2 : level;
+      const den = placeWave(g, id, at, { name, guards, level: rank, width, depth, radius });
+      const entrance = this.entry(at, den.foes.map((f) => f.at), den.callAt!);
+      g.fight.dens.add({ ...den, callAt: entrance, reinforce: true, passive: true, respawn: RETURN[i] });
+      this.posts.push({ id, at, entrance, name, level: rank, elite: false });
     });
     const id = `${district}-elite`, at = g.at(role(point(id))), { kind, name } = VARIANTS[elite];
-    const den = placeWave(g, id, at, { name, level, guards: [kind], variant: elite, width: 4, depth: 4 });
-    g.fight.dens.add({ ...den, passive: true, respawn: 90 });
-    this.posts.push({ id, at, name, level, elite: true });
+    const rank = Math.max(2, level);
+    const den = placeWave(g, id, at, { name, level: rank, guards: [kind], variant: elite, width: 4, depth: 4 });
+    const entrance = this.entry(at, den.foes.map((f) => f.at), den.callAt!);
+    g.fight.dens.add({ ...den, callAt: entrance, reinforce: true, passive: true, respawn: 90 });
+    this.posts.push({ id, at, entrance, name, level: rank, elite: true });
   }
 
-  private visit(district: Region): void {
+  private entry(at: Vec, posts: readonly Vec[], fallback: Vec): Vec {
+    const room = floorNear(at)?.id, { nav } = this.g;
+    const doors = GATES.filter((g) => g.from === room || g.to === room).map((g) => nav.nearest(vec(g.at), 1.6))
+      .filter((p): p is Vec => !!p && Math.abs(p.y - at.y) < 3.5 && distance(p, at) > 3.5);
+    doors.sort((a, b) => distance(b, at) - distance(a, at));
+    return doors.find((p) => posts.every((q) => nav.lineClear(p, q) || nav.path(p, q, 2300))) ?? fallback;
+  }
+
+  private visit(district: District): void {
     const { g } = this, { dens } = g.fight, { id, variant } = GROUNDS[district].rare, prior = this.visits.get(district);
     const now = windowAt(district, g.save.seconds);
     if (prior && (!now.present || prior.round !== now.round)) {
@@ -222,7 +245,7 @@ export class Hunts {
     }
     if (now.present && this.save.defeated[id] !== now.round && !this.visits.has(district)) {
       const key = siteKey(district, now.site), at = g.at(role(point(key))), { name, kind } = VARIANTS[variant];
-      const level = ORDER.indexOf(district) + 1, den = placeWave(g, id, at, { name, level, guards: [kind], variant, width: 4, depth: 4 });
+      const level = Math.max(2, ORDER.indexOf(district) + 1), den = placeWave(g, id, at, { name, level, guards: [kind], variant, width: 4, depth: 4 });
       dens.add({ ...den, once: true, passive: true });
       this.visits.set(district, { round: now.round, site: now.site, at, bypass: district === 'vein' ? this.findBypass(at) : null });
     }
@@ -230,6 +253,7 @@ export class Hunts {
     if (current && foe?.alive && distance(g.hero.pos, foe.pos) < 10 && Math.abs(g.hero.pos.y - foe.pos.y) < 3 &&
         g.nav.lineClear(g.hero.pos, foe.pos) && !g.log.flag(seen(id, current.site))) {
       g.log.raise(seen(id, current.site));
+      if (id === THREAD) g.log.raise('thread-seen');
       g.say(`Sighted · ${foe.name} · Lv ${foe.level} Rare`, 4);
     }
   }
@@ -244,11 +268,19 @@ export class Hunts {
 
   private fought(e: FightEvent): void {
     if (e.type !== 'kill' || !e.credited) return;
-    for (const d of REGIONS) {
+    for (const d of ORDER) {
       const { id, variant } = GROUNDS[d].rare, v = this.visits.get(d);
       if (!v || e.foe.den !== id || e.foe.variant !== variant) continue;
       this.save.defeated[id] = v.round;
       this.g.log.raise(seen(id, v.site));
+      if (id === THREAD) {
+        this.g.log.raise('thread-seen');
+        if (!this.g.log.flag('thread-grip')) {
+          this.g.log.raise('thread-grip');
+          this.g.earn(35);
+          this.g.bark('guard.red-done');
+        }
+      }
       this.g.prize(id);
       return;
     }

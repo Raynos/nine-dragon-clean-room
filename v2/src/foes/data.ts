@@ -96,7 +96,7 @@ export interface Kind {
   talisman?: boolean;
   /** a drop strike cracks it: stunned this long, and softer for the rest of the fight */
   cracks?: { stun: number; takes: number };
-  rare?: { name: string; zh: string; chance: number; hp: number; dmg: number };
+  rare?: { name: string; zh: string; chance: number; hp: number; dmg: number; tint: number; asks: string; move: Attack };
   /** stand-in colour */
   tint: number;
 }
@@ -109,7 +109,11 @@ const LIST = [
     id: 'cleaver_boy', family: 'carp', name: 'Cleaver Boy', zh: '刀仔', brain: 'brawl',
     asks: 'Watch one slow chop, let it miss, hit back.',
     hp: 1.25, speed: 5.2, keep: 2, poise: 3, radius: 0.4, height: 1.75, tint: CARP,
-    rare: { name: 'Gold-Tooth Bouncer', zh: '金牙保鑣', chance: 0.05, hp: 2.4, dmg: 1.25 },
+    rare: { name: 'Gold-Tooth Bouncer', zh: '金牙保鑣', chance: 0.05, hp: 2.4, dmg: 1.25, tint: 0xf5bf54,
+      asks: 'When he lowers the cleaver to the floor, jump or parry the wide sweep.',
+      move: { id: 'bouncer_sweep', name: 'Low cleaver sweep', strike: 'arc', from: [0, 3.65], wind: 1.14,
+        lock: .46, recover: 1.26, cd: 3.7, mul: 1.18, reach: 3.2, arc: 153, lunge: .46, knock: 5, low: true },
+    },
     attacks: [
       { id: 'chop', name: 'Chop', strike: 'arc', from: [0, 2.5], wind: 0.65, recover: 0.75, cd: 1.4, mul: 1, reach: 2.1, arc: 90, lunge: 0.8, knock: 4 },
       { id: 'run_chop', name: 'Running chop', strike: 'arc', from: [3, 5.5], wind: 0.75, recover: 0.95, cd: 4.5, mul: 1.2, reach: 2, arc: 60, lunge: 3.4, knock: 6 },
@@ -149,7 +153,11 @@ const LIST = [
     id: 'painted_knife', family: 'faces', name: 'Painted Knife', zh: '花面刀客', brain: 'brawl',
     asks: 'Look up: a creak and a shadow, then he lands on it. On the ground he slips your first cut: let him stab first, or use a heavy.',
     hp: 1.1, speed: 6, keep: 2.2, poise: 2.5, radius: 0.36, height: 1.75, evade: 4, tint: FACES,
-    rare: { name: 'Black Mask', zh: '黑面判官', chance: 0.05, hp: 2.4, dmg: 1.25 },
+    rare: { name: 'Black Mask', zh: '黑面判官', chance: 0.05, hp: 2.4, dmg: 1.25, tint: 0x7331a2,
+      asks: 'Let the false draw pass, then parry the first of his two stabs.',
+      move: { id: 'mask_feint', name: 'False draw', strike: 'arc', from: [1.2, 4.2], wind: 1.02,
+        recover: .18, cd: 4.3, mul: 0, reach: 2.6, lunge: .69, arc: 54, feint: true, then: 'stab' },
+    },
     attacks: [
       { id: 'drop', name: 'Drop', strike: 'leap', from: [0, 7], wind: 1.15, recover: 0.8, cd: 99, mul: 1.5, reach: 1.7, knock: 5, chained: true },
       { id: 'stab', name: 'Quick stab', strike: 'arc', from: [0, 2.6], wind: 0.5, recover: 0.2, cd: 1.6, mul: 0.9, reach: 1.9, arc: 60, lunge: 1.4, knock: 2, then: 'stab2' },
@@ -192,7 +200,11 @@ const LIST = [
     asks: 'He parries light cuts from the front. Get behind him, break his guard with a heavy, or land on him.',
     hp: 1.15, speed: 5.4, keep: 2.2, poise: 3, radius: 0.4, height: 1.8, tint: VISORS,
     guard: { arc: 130, through: 0.15 },
-    rare: { name: 'Pink-Visor Duelist', zh: '粉鏡決鬥者', chance: 0.05, hp: 2.4, dmg: 1.25 },
+    rare: { name: 'Pink-Visor Duelist', zh: '粉鏡決鬥者', chance: 0.05, hp: 2.4, dmg: 1.25, tint: 0xfb469c,
+      asks: 'Circle outside the bright guard, then punish the long recovery after the rising cut.',
+      move: { id: 'duelist_rise', name: 'Rising guard cut', strike: 'arc', from: [0, 4.3], wind: 1.29, lock: .72,
+        recover: 1.48, cd: 4.25, mul: 1.42, reach: 3.2, lunge: .89, arc: 75, knock: 8, heavy: true },
+    },
     attacks: [
       { id: 'drop', name: 'Drop', strike: 'leap', from: [0, 7], wind: 1.15, recover: 0.9, cd: 99, mul: 1.4, reach: 1.7, knock: 5, chained: true },
       { id: 'slash', name: 'Vibro slash', strike: 'arc', from: [0, 2.6], wind: 0.6, recover: 0.8, cd: 1.6, mul: 1.15, reach: 2.2, arc: 110, lunge: 0.8, knock: 4 },
@@ -235,7 +247,11 @@ const LIST = [
     id: 'hopper', family: 'jiangshi', name: 'Hopper', zh: '殭屍', brain: 'brawl',
     asks: 'It moves on a beat you can hear and it gets up again. Hook the talisman off just after it claws or while it reels, or tear it with a heavy when it falls.',
     hp: 1.15, speed: 4.6, keep: 1.8, poise: 3.5, radius: 0.42, height: 1.85, hops: true, talisman: true, tint: DEAD,
-    rare: { name: 'Ascended Jiangshi', zh: '飛殭', chance: 0.05, hp: 2.4, dmg: 1.25 },
+    rare: { name: 'Ascended Jiangshi', zh: '飛殭', chance: 0.05, hp: 2.4, dmg: 1.25, tint: 0x80b98c,
+      asks: 'Jump the ground pulse as its seal flares, then tear the tag after the claws.',
+      move: { id: 'jiangshi_pulse', name: 'Seal pulse', strike: 'ring', from: [0, 4.6], wind: 1.42,
+        recover: 1.34, cd: 4.3, mul: 1.38, reach: 4.5, knock: 7, heavy: true, low: true },
+    },
     attacks: [
       { id: 'claw', name: 'Hopping claw', strike: 'arc', from: [0, 4], wind: 0.75, recover: 0.8, cd: 1.1, mul: 1.25, reach: 1.9, arc: 80, lunge: 2.4, knock: 5 },
     ],

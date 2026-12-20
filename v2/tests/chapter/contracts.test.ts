@@ -52,6 +52,7 @@ function place(w: Walk, p: Vec): void {
 }
 
 function fight(w: Walk, den: string): void {
+  use(w, 'Challenge');
   const bot = new Bot(w.game.fight, ORDINARY, den);
   for (let i = 0; i < 2500 && !w.game.fight.dens.cleared(den); i++) {
     bot.think();

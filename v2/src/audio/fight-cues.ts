@@ -15,10 +15,11 @@ const APART = 0.09;
 /** Audible signatures follow the ordinary warning, so an unfamiliar variant
  * still carries the warning for the type of attack it is about to make. */
 const CALL: Partial<Record<string, readonly [SfxId, number]>> = {
-  thread: ['grapple_fire', 1.4], shield_train: ['monorail_chime', 0.74], trolley: ['firework_whistle', 1.18],
+  thread: ['grapple_fire', 1.4], shield_train: ['monorail_chime', 0.74], whistle: ['firework_whistle', 0.8], trolley: ['firework_whistle', 1.18],
   feint: ['jian_swing', 1.45], ripple: ['crossbow_chain', 0.72], shield_line: ['hit_armor', 0.7],
   bell: ['bell', 1.35], fog: ['lantern_pop', 0.75], mirror_step: ['drone_hum', 1.25], scan: ['drone_zap', 0.75],
   vent: ['flame_burst', 0.7], freeze: ['neon_buzz', 0.7], grenade: ['firework_launch', 0.7], scope: ['crossbow_charge', 1.3],
+  bouncer_sweep: ['jian_swing', 0.72], mask_feint: ['jian_swing', 1.38], duelist_rise: ['crossbow_charge', 1.45], jiangshi_pulse: ['hop_beat', 0.78],
 };
 
 /** what is heard of a boss (combat/boss.ts): his cape, his landing, the glass, the steam */
