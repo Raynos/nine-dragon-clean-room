@@ -316,7 +316,10 @@ export class KitBatch {
     const one = (part: Built): Built => { const k = `${part.geo.id}|${part.mat}|${part.small ? 1 : 0}`; let c = this.same.get(k); if (!c) this.same.set(k, (c = part)); return c; };
     for (const c of chunks) for (const [part, b] of c.buckets) { const key = one(part), l = all.get(key); if (l) l.push(b); else all.set(key, [b]); }
     let wrote = 0;
-    for (const [part, p] of this.parts) if (!all.has(part)) { p.from = []; p.cells = undefined; p.mesh.count = 0; p.mesh.visible = false; }
+    for (const [part, p] of this.parts) if (!all.has(part)) {
+      this.contents.delete(p.mesh);
+      p.from = []; p.cells = undefined; p.mesh.count = 0; p.mesh.visible = false;
+    }
     for (const [part, list] of all) {
       let p = this.parts.get(part);
       // a chunk's buckets never change once it is dressed, so the same buckets mean the same parts

@@ -36,4 +36,11 @@ it('preserves the instance prefix and keeps changed ranges pending until uploade
   expect(mesh.boundingBox?.min.x).toBeCloseTo(1 - radius);
   expect(mesh.boundingBox?.max.x).toBeCloseTo(3 + radius);
   for (const attr of attrs) expect(attr.updateRanges).toEqual([{ start: 0, count: attr.itemSize * 4 }]);
+
+  for (const attr of attrs) attr.clearUpdateRanges();
+  batch.set([]);
+  expect(mesh.count).toBe(0);
+  batch.set([b, a]);
+  expect(mesh.count).toBe(3);
+  for (const attr of attrs) expect(attr.updateRanges).toEqual([{ start: 0, count: attr.itemSize * 3 }]);
 });
