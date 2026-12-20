@@ -64,11 +64,15 @@ class StreetMeter extends T.Node {
       // room full of midtones. Limit both ends so flat fog stays flat and
       // silhouettes keep their deep blacks.
       const spread=sqrt(max(.05,sample.y.sub(key.mul(key))));
-      const want=float(-3.025).sub(key).mul(.98).clamp(-2.08,2.74);
-      const contrast=float(1.06).div(spread).clamp(.64,1.2).sub(1);
+      const want=float(-3.085).sub(key).mul(.992).clamp(-2.63,2.78);
+      const contrast=float(1.056).sub(smoothstep(1.08,1.57,spread).mul(.071)).div(spread).clamp(.57,1.32).sub(1);
       const old=this.previous.sample(vec2(.5)).xy;
       const rate=mix(this.rate.x,this.rate.y,smoothstep(-.16,.16,old.x.sub(want)));
-      const value=mix(old,vec2(want,contrast),rate);
+      // The pupil makes a larger initial correction after turning through
+      // several stops at once. Let small changes settle at the normal rate.
+      const fast=smoothstep(.4,1.55,old.x.sub(want).abs());
+      const speed=rate.add(rate.mul(float(1).sub(rate)).mul(fast));
+      const value=mix(old,vec2(want,contrast),speed);
       return vec4(value,key,1);
     })();
     const props=builder.getNodeProperties(this);
