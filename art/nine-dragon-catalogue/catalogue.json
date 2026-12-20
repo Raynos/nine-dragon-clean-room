@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T22:40:47.573912+00:00",
+  "updated": "2026-12-20T22:42:12.314330+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -7183,10 +7183,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-stair-architecture",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-reed-court-recessed-entrance-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-stair-architecture"
+      ]
     },
     {
       "id": "street-architecture.double-shop-window",
@@ -27155,6 +27158,16 @@
     }
   ],
   "packs": [
+    {
+      "name": "Reed Court · recessed lane entrance V2",
+      "desc": "Existing South Stair splayed entrance kept genuinely open, retaining actual 1.60×0.60×2.40 m socket, 49/49 approach rays, 42 original tread elevations, 9 head heights and thirty splay offsets within 6.53mm. New ceramic-fronted cheeks, real pierced fanlight (36 apertures), recessed call grille with 14.5mm depth and finished return. Near 16,968/mid 10,272 tris, source reproducible and clean Khronos/native checks. Open portal, not door or gameplay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-reed-court-recessed-entrance-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-reed-court-recessed-entrance-v2-1.webp",
+      "morePreviews": []
+    },
     {
       "name": "Shuttle Stair 10 · perforated steel flight V2",
       "desc": "Existing ten-rise street stair remastered from solid concrete slabs into formed steel channels with actual perforated treads. Native R1 blocks all 175 aperture positions; new 175/175 through tread sheet and 125/175 through full 28cm depth including intended supports; all ten old rises preserved, 30/30 headroom probes, 12/16 section depth controls and 20 diamond-insert rail intersections in both tiers. 24,504/8,880 tris; correction physically joins rail diamonds. Final source/model, standalone art not game collision.",
