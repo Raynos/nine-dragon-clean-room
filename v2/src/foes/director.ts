@@ -25,13 +25,22 @@ export class Director {
     if (!this.since.has(foe)) this.since.set(foe, now);
   }
 
+  /** A second attacker must leave the player alive even if both warnings are missed.
+   *  A shot already fired still counts until it actually hits something or expires. */
+  lethalPair(foe: Foe, attack: Attack): boolean {
+    if (!this.tells.length || !attack.mul) return false;
+    const margin = foe.fight.fighter.hp - foe.damageOf(attack);
+    return this.tells.some((t) => t.foe !== foe && tellLive(t) && t.attack.mul > 0 && t.foe.damageOf(t.attack) >= margin);
+  }
+
   /** the first moment, no sooner than `wind` from now, that is clear of every other foe's blow */
-  clearOf(foe: Foe, wind: number, now: number): number {
+  clearOf(foe: Foe, wind: number, now: number, attack?: Attack): number {
     let at = now + wind;
+    const burst = attack ? ((attack.shots ?? 1) - 1) * (attack.every ?? 0) : 0;
     for (const t of [...this.tells].sort((a, b) => a.strikeAt - b.strikeAt)) {
-      if (t.foe === foe || t.struck || !tellLive(t)) continue;
+      if (t.foe === foe || !tellLive(t)) continue;
       const until = t.strikeAt + ((t.attack.shots ?? 1) - 1) * (t.attack.every ?? 0);
-      if (at > t.strikeAt - FOES.apart && at < until + FOES.apart) at = until + FOES.apart;
+      if (at + burst > t.strikeAt - FOES.apart && at < until + FOES.apart) at = until + FOES.apart;
     }
     return at;
   }
@@ -48,8 +57,9 @@ export class Director {
       if (this.attackers >= Director.slots(level) || now - this.last < breath) return;
       // who is not in the picture lets those who are go first, and strikes from there only when it has waited long
       if (now - this.since.get(a.foe)! < (!afar(a.attack) ? behind : level <= FOES.fairShot ? Infinity : behind * FOES.behindShot) && !inView(a.foe)) continue;
+      if (!a.foe.open || a.foe.gone || this.lethalPair(a.foe, a.attack)) continue;
       const at = now + a.wind;
-      if (this.clearOf(a.foe, a.wind, now) > at + 1e-9) continue;
+      if (this.clearOf(a.foe, a.wind, now, a.attack) > at + 1e-9) continue;
       this.last = now;
       this.since.delete(a.foe);
       start(a.foe, a.attack, at);

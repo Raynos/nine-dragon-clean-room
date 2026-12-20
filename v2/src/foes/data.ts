@@ -257,6 +257,8 @@ export const FOES = {
   breath: [0.9, 0.35],
   /** a foe you cannot see winds up this much longer */
   unseen: 0.3,
+  /** A hidden strike gets at least 600 ms. Any blow taking over a quarter of maximum HP gets 1.2 s. */
+  warning: { unseen: 0.6, costly: 1.2, share: 0.25 },
   /** ... and waits this long for the player to turn round before it strikes at all (s): at level 1, at level 6 */
   behind: [2.2, 0.9],
   /** a shot from there waits this many times as long: nobody sees him walk up */

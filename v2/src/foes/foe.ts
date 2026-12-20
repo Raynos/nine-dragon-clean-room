@@ -3,7 +3,7 @@
 // No renderer: the arena draws what stands here, and the tests run it as it is.
 import type { Fight } from '../combat/fight';
 import { RULES } from '../combat/data';
-import { foeHp, restScale } from '../combat/balance';
+import { foeHit, foeHp, restScale } from '../combat/balance';
 import { BOSSES, type BossPlan } from '../combat/boss';
 import type { Cause, Tell } from '../combat/events';
 import type { Vec } from '../core/hook';
@@ -423,7 +423,13 @@ export class Foe {
     const d = Math.hypot(h.x - this.pos.x, h.y - this.pos.y, h.z - this.pos.z);
     return this.attacks.some((a) => a.speed && a.strike !== 'dash' && d <= a.from[1] + more);
   }
-  private windOf(a: Attack): number { return a.wind + (this.fight.inView(this) ? 0 : FOES.unseen); }
+  /** Applies the level difference, boss phase and rare damage before the director picks a slot. */
+  damageOf(a: Attack): number { return a.mul > 0 ? foeHit(this.level, this.fight.fighter.level, this.harm(a)) : 0; }
+  private windOf(a: Attack): number {
+    const { warning } = FOES, seen = this.fight.inView(this);
+    const wind = seen ? a.wind : Math.max(a.wind + FOES.unseen, warning.unseen);
+    return this.damageOf(a) > this.fight.fighter.maxHp * warning.share ? Math.max(wind, warning.costly) : wind;
+  }
   private ready(a: Attack): boolean { return (this.cds.get(a.id) ?? 0) <= 0; }
 
   /** asks for the first attack that fits; true when one does */
@@ -561,7 +567,7 @@ export class Foe {
     if (!next) tell.done = true;
     if (act.t < act.dashed + a.recover) return;
     tell.done = true;
-    if (next && this.sees() && f.fighter.alive) this.begin(next, f.director.clearOf(this, this.windOf(next), f.time));
+    if (next && this.sees() && f.fighter.alive && !f.director.lethalPair(this, next)) this.begin(next, f.director.clearOf(this, this.windOf(next), f.time, next));
     else { this.act = null; this.back(); }
   }
   private strike(act: NonNullable<Foe['act']>): void {
