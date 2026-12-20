@@ -81,6 +81,8 @@ export type HeroActionName = 'slash1' | 'slash2' | 'slash3'
 export interface ContactPoint extends Vec3Like {
   /** World directions from wrist to fingertips and out of the back of the hand. */
   palm?: { fingers: readonly [number, number, number]; back: readonly [number, number, number] };
+  /** Put the point between the thumb and index pads, for a thin held prop. */
+  pinch?: boolean;
   /** Preferred side of the bend, for example to keep a forearm above the floor. */
   elbow?: readonly [number, number, number];
 }

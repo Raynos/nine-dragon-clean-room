@@ -461,7 +461,7 @@ export class Animator {
           const { fingers: d, back: n } = v.palm;
           _blade.set(d[0] * cosF - d[2] * sinF, d[1], d[2] * cosF + d[0] * sinF);
           _edge.set(n[0] * cosF - n[2] * sinF, n[1], n[2] * cosF + n[0] * sinF);
-          S.touch(p, sd, _v, _blade, _edge, w);
+          S.touch(p, sd, _v, _blade, _edge, w, v.pinch);
         } else {
           h.pos.lerp(_v, w);
           h.rotW *= 1 - w;
@@ -471,7 +471,7 @@ export class Animator {
         else _v.set(sd === 'L' ? 1 : -1, -.48, -.2);
         h.pole.lerp(_v, w);
         h.curl = lerp(h.curl, c.curl ?? .18, w);
-        h.spread = lerp(h.spread, .12, w);
+        h.spread = lerp(h.spread, v.pinch ? 0 : .12, w);
       }
     }
     S.solve(p);

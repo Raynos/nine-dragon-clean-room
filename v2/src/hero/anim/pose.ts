@@ -20,15 +20,15 @@ export class Limb {
   /** Feet: heel lift (positive toes down), yaw from the natural toe-out, roll, and the ground's tilt. */
   pitch = 0; yaw = 0; roll = 0;
   /** Fingers: 0 flat .. 1 fist; thumb apart. Toes: bend. */
-  curl = 0.25; thumb = 0.3; spread = 0;
+  curl = 0.25; thumb = 0.3; spread = 0; pinch = 0;
   /** Fingers: what each adds to the hand's curl, index to little. A hand at rest is not a paddle: the little finger is the most bent. */
   readonly shape = [-0.07, 0, 0.07, 0.15];
-  copy(o: Limb) { this.pos.copy(o.pos); this.pole.copy(o.pole); this.rot.copy(o.rot); this.rotW = o.rotW; this.pitch = o.pitch; this.yaw = o.yaw; this.roll = o.roll; this.curl = o.curl; this.thumb = o.thumb; this.spread = o.spread; for (let i = 0; i < 4; i++) this.shape[i] = o.shape[i]; return this; }
+  copy(o: Limb) { this.pos.copy(o.pos); this.pole.copy(o.pole); this.rot.copy(o.rot); this.rotW = o.rotW; this.pitch = o.pitch; this.yaw = o.yaw; this.roll = o.roll; this.curl = o.curl; this.thumb = o.thumb; this.spread = o.spread; this.pinch = o.pinch; for (let i = 0; i < 4; i++) this.shape[i] = o.shape[i]; return this; }
   lerp(o: Limb, t: number) {
     this.pos.lerp(o.pos, t); this.pole.lerp(o.pole, t);
     if (o.rotW > 0 && this.rotW <= 0) this.rot.copy(o.rot); else if (o.rotW > 0) this.rot.slerp(o.rot, t);
     this.rotW += (o.rotW - this.rotW) * t; this.pitch += (o.pitch - this.pitch) * t; this.yaw += (o.yaw - this.yaw) * t; this.roll += (o.roll - this.roll) * t;
-    this.curl += (o.curl - this.curl) * t; this.thumb += (o.thumb - this.thumb) * t; this.spread += (o.spread - this.spread) * t;
+    this.curl += (o.curl - this.curl) * t; this.thumb += (o.thumb - this.thumb) * t; this.spread += (o.spread - this.spread) * t; this.pinch += (o.pinch - this.pinch) * t;
     for (let i = 0; i < 4; i++) this.shape[i] += (o.shape[i] - this.shape[i]) * t;
     return this;
   }
@@ -187,11 +187,15 @@ export class Solver {
   }
 
   /** Place a grip socket in a world-directed pose, compensating for each actor's hand length. */
-  touch(p: Pose, s: Side, pos: Vector3, fingers: Vector3, back: Vector3, weight: number) {
+  touch(p: Pose, s: Side, pos: Vector3, fingers: Vector3, back: Vector3, weight: number, pinch = false) {
     const h = p.hand(s);
     frame(fingers, back, h.rot);
     h.rotW = weight;
-    _d.copy(this.gripAt[s]).applyQuaternion(h.rot).negate().add(pos);
+    h.pinch = pinch ? weight : 0;
+    // Midpoint of the pinched thumb and index pads on the 189 mm reference hand.
+    if (pinch) _d.set(SX[s] * .03, .103, -.063).multiplyScalar(this.rig.m.hand / .189);
+    else _d.copy(this.gripAt[s]);
+    _d.applyQuaternion(h.rot).negate().add(pos);
     h.pos.lerp(_d, weight);
   }
 
@@ -269,7 +273,15 @@ export class Solver {
         let ang: number;
         if (f === 0) ang = (k === 0 ? 0.5 : k === 1 ? 0.55 : 0.8) * h.thumb;
         else ang = (k === 0 ? 1.35 : k === 1 ? 1.6 : 1.05) * clamp((h.curl + h.shape[f - 1] * (1 - 0.5 * h.curl)) * (0.86 + 0.1 * (f - 1)), 0, 1.05);
+        if (h.pinch && (f === 0 || f === (rig.fullFingers ? 1 : 2))) {
+          // A light pinch opposes the thumb at its base. The two-bone hand
+          // shares its long fingers, so distribute the distal bend up a joint.
+          const bend = f === 0 ? (k === 0 ? .6 : k === 1 ? .17 : .22)
+            : rig.fullFingers ? (k === 0 ? .88 : k === 1 ? 1.04 : .68) : (k === 0 ? .98 : 1.17);
+          ang += (bend - ang) * h.pinch;
+        }
         _q.setFromAxisAngle(_d.set(1, 0, 0), -ang);
+        if (k === 0 && f === 0 && h.pinch) _q.multiply(_q2.setFromAxisAngle(_d.set(0, 0, 1), .365 * h.pinch * SX[s]));
         if (k === 0 && f > 0 && h.spread) _q.multiply(_q2.setFromAxisAngle(_d.set(0, 0, 1), (f - 2.5) * -0.14 * h.spread * SX[s]));
         localQ[b].copy(rig.localQ[b]).multiply(_q);
       }

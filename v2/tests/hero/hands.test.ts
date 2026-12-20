@@ -2,10 +2,33 @@ import { Vector3 } from 'three/webgpu';
 import { describe, expect, it } from 'vitest';
 import { buildHand, buildLimb, makeBody } from '../../src/hero/body';
 import { Geo } from '../../src/hero/geo';
+import { create } from '../../src/hero/hero';
+import { idleState } from '../../src/hero/state';
 import { resolveParams, TIERS } from '../../src/hero/params';
 import { buildRig, fingerRest, HAND } from '../../src/hero/skeleton';
 
 describe('hand anatomy', () => {
+  for (const tier of ['heroPhone', 'npc'] as const) it(`${tier} pinches the edge of the ticket between thumb and index`, () => {
+    const actor = create({}, 1, tier), st = idleState(), rig = actor.rig;
+    const edge = new Vector3(-.13, .88, .42);
+    st.mode = 'sit';
+    st.contact = { weight: 1, right: { x: edge.x, y: edge.y, z: edge.z, pinch: true,
+      palm: { fingers: [0, 0, 1], back: [-1, 0, 0] } }, curl: .88 };
+    for (let i = 0; i < 60; i++) actor.update(1 / 60, st);
+    actor.group.updateMatrixWorld(true);
+    const scale = rig.m.hand / .189, wrist = rig.id.handR;
+    const pads = [0, 1].map(f => {
+      const digit = fingerRest(f, -1, scale, rig.restPos[wrist], rig.restQ[wrist]);
+      const tip = HAND.len[f].reduce((a, b) => a + b, 0) - .75 * HAND.rad[f];
+      const bone = rig.finger('R', f, 2);
+      return digit.pos.addScaledVector(digit.d, tip * scale).sub(rig.restPos[bone])
+        .applyQuaternion(rig.restQ[bone].clone().invert()).applyMatrix4(actor.bones[bone].matrixWorld);
+    });
+    for (const pad of pads) expect(pad.distanceTo(edge)).toBeLessThan(.013);
+    expect(pads[0].distanceTo(pads[1])).toBeGreaterThan(.006);
+    expect(pads[0].distanceTo(pads[1])).toBeLessThan(.021);
+  });
+
   for (const [tier, { q, fingers }] of Object.entries(TIERS)) it(`${tier} joins the forearm and keeps five separate tips`, () => {
     const p = resolveParams({ height: 1.53, build: 0.55, age: 64, sex: 1 });
     const rig = buildRig(p, 0, fingers), body = makeBody(rig, p, q);

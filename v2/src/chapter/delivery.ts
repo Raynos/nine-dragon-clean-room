@@ -13,8 +13,8 @@ function railPass() {
     c.lineWidth = 6; c.strokeStyle = '#ae432d'; c.strokeRect(13, 13, 486, 228);
     c.fillStyle = '#ae432d'; c.fillRect(22, 21, 468, 60);
     c.fillStyle = '#ffefb2'; c.font = 'bold 41px sans-serif'; c.fillText('西市  WEST MARKET', 34, 66);
-    c.fillStyle = '#34262b'; c.font = 'bold 105px monospace'; c.fillText('09:40', 29, 185);
-    c.font = 'bold 27px monospace'; c.fillText('CAR 03  /  No 77218', 37, 224);
+    c.fillStyle = '#34262b'; c.font = 'bold 95px monospace'; c.fillText('09:40', 70, 181);
+    c.font = 'bold 24px monospace'; c.fillText('CAR 03  /  No 77218', 72, 219);
     c.setLineDash([9, 8]); c.beginPath(); c.moveTo(377, 80); c.lineTo(377, 240); c.stroke();
     c.beginPath(); c.arc(435, 157, 21, 0, Math.PI * 2); c.fill();
   });
@@ -44,6 +44,7 @@ export class DeliveryProps {
   private readonly delivery: ReturnType<typeof deliveryCase>;
   get parcel() { return this.delivery.parcel; }
   private readonly pass = railPass();
+  private readonly ticketEnds = { seven: new T.Vector3(), courier: new T.Vector3() };
   private readonly cloth = cloth();
   private bullet = new T.Mesh(new T.BoxGeometry(1, .009, .008), new T.MeshBasicMaterial({ color: 0xffede0 }));
   private debris = new T.InstancedMesh(new T.TetrahedronGeometry(.073), new T.MeshBasicMaterial({ color: 0xf6fcff }), 33);
@@ -64,6 +65,11 @@ export class DeliveryProps {
     this.pass.position.set(-75.5 - .244, F + .89 + .186 * a - .28 * b, -31.4 + .28 + .3 * a + .25 * b);
     this.pass.rotation.set(-.17, -1.4 + .5 * b, .11 - .29 * a, 'YXZ');
     this.pass.rotateX(-.48);
+    // The two narrow edges ride the card through the lift and handover.
+    const half = this.pass.geometry.parameters.width / 2;
+    this.ticketEnds.seven.set(-half, -.026, 0).applyQuaternion(this.pass.quaternion).add(this.pass.position);
+    this.ticketEnds.courier.set(half, .004, 0).applyQuaternion(this.pass.quaternion).add(this.pass.position);
+    return this.ticketEnds;
   }
   carry(bound: boolean, time: number, covered = false) {
     this.pass.visible = false;
