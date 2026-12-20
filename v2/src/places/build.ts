@@ -21,7 +21,7 @@ export interface Part extends BoxCol { shade: Shade; drum?: boolean; veil?: bool
 /** one call of homes(), so that a painter can draw it with better windows */
 export interface HomeWall { face: Face; u: Span; y0: number; rows: readonly string[]; h: number; back: number; seed?: number; mark?: number }
 /** a thing a painter has a model for: its middle on the floor, and which way its front looks (0 along +z, a quarter turn along +x) */
-export interface Mark { kind: string; at: P3; yaw: number; size?: P3; id?: string }
+export interface Mark { kind: string; at: P3; yaw: number; size?: P3; id?: string; recess?: number }
 /** `veil`: small, but the lens stops at it all the same, as at a large cloth: a lamp on a post that stops it already */
 export interface How { veil?: boolean | 'fixed'; soft?: boolean; ghost?: boolean; drum?: boolean; rot?: Quat }
 

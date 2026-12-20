@@ -9,7 +9,7 @@ import { STREET } from '../src/ground/stack';
 import { shopApron, STAIR_BEND, STAIR_LIGHTS, STAIR_MAIN, TEA_BLADE } from '../src/look/street-plan';
 import { stackRail } from '../src/ground/stack-rail';
 import { Skin } from '../src/cityscape/faces';
-import { NOODLE_FRONT } from '../src/places/stack/vein';
+import { NOODLE_FRONT, NOODLE_RECESS } from '../src/places/stack/vein';
 import { M } from '../src/metrics';
 import { walk } from './chapter/walk';
 
@@ -116,7 +116,7 @@ it('stays in front of the steamer baskets looking out along Warm Row', () => {
     if(rise===0){
       // The sill has a return at head height, beyond the baskets. Keep
       // its near corner out of the centre half of the view.
-      const dx=NOODLE_FRONT+.168-eye.x, dz=7.519-eye.z;
+      const dx=NOODLE_FRONT-NOODLE_RECESS+.168-eye.x, dz=7.519-eye.z;
       const sin=Math.sin(camera.look.yaw),cos=Math.cos(camera.look.yaw);
       const ahead=-sin*dx-cos*dz, right=cos*dx-sin*dz;
       const half=ratio*Math.tan((ratio<1?FOV_TALL:FOV_WIDE)*Math.PI/360);

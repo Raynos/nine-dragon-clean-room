@@ -33,7 +33,7 @@ export function streetExtras(look: Look, chunk: KitChunk, mark: PlaceMark): bool
       const cloth = new Geo(), trade = id as Trade;
       if (!TRADES.has(trade) || w < 6 || d < 3) return false;
       streetShop(look, chunk, {
-        x, y, wall: z, yaw, width: w, depth: d, id: trade, counterX: -0.68, counterZ: id === 'noodles' ? 0.81 : -0.32,
+        x, y, wall: z, yaw, width: w, depth: d, id: trade, recess: mark.recess, counterX: -0.68, counterZ: id === 'noodles' ? 0.81 : -0.32,
       }, 0, g, cloth);
       chunk.addGeo(cloth, undefined, 0.15, [1, 1, 1], 'kit', 'veil');
       detail = true;

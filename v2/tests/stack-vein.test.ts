@@ -11,7 +11,7 @@ import { StackCity } from '../src/ground/stack';
 import { Geo, V3 } from '../src/look/geo';
 import { GAUGE, ROW, rise, SUPPLY } from '../src/places/stack/heat-network';
 import { PRESSURE, pressureDraft } from '../src/places/stack/heat';
-import { PRACTICE } from '../src/places/stack/vein';
+import { NOODLE_FRONT, NOODLE_RECESS, PRACTICE } from '../src/places/stack/vein';
 import { Bot, rig } from './bot';
 
 function checkClear(g: Geo, clear: Box3[]) {
@@ -120,6 +120,24 @@ async function vein(x: number, y: number, z: number) {
   };
   return { bot, walk };
 }
+
+it('sets the Warm Row shutter behind the threshold without losing any kitchen depth', () => {
+  const district=new StackCity().builds.get('dragon-vein')!;
+  const stall=district.marks.find(m=>m.kind==='street-shop' && m.id==='noodles')!;
+  const [x,y,z]=stall.at, [w,,d]=stall.size!;
+  expect(x).toBeCloseTo(NOODLE_FRONT,3);
+  expect(stall.recess).toBeCloseTo(NOODLE_RECESS,3);
+  expect(d).toBeGreaterThanOrEqual(3);
+  for(const end of [z-w/2,z+w/2]){
+    const post=district.parts.find(p=>!p.soft && p.shade==='trim' &&
+      Math.abs(p.z-end)<.001 && Math.abs(p.y-p.hy-y)<.001)!;
+    expect(post.x+post.hx).toBeCloseTo(x-stall.recess!,3);
+    expect(post.x-post.hx).toBeCloseTo(x-d,3);
+  }
+  const bench=district.parts.find(p=>!p.soft && p.shade==='wood' && Math.abs(p.z-z-.68)<.001 &&
+    Math.abs(p.y+p.hy-y-.94)<.001)!;
+  expect(bench.x).toBeCloseTo(x+.81,3);
+});
 
 it('takes the Warm Row practice plume through the aperture onto the trunk bridge',async () => {
   const { x,y,z } = PRACTICE, { bot } = await vein(x,y,z), h = bot.hero;

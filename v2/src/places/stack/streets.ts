@@ -38,11 +38,11 @@ export function awning(b: Build, f: Face, u: number, y: number, width: number, s
   b.on(f, 'cloth', [u - width / 2, u + width / 2], [F + y - .45, F + y], [0, reach], { ghost: true });
 }
 /** Recessed shop with a real slab and space behind the counter. */
-export function shop(b: Build, f: Face, u: number, y: number, w: number, id: Trade, d = 3.45) {
+export function shop(b: Build, f: Face, u: number, y: number, w: number, id: Trade, d = 3.45, recess = 0) {
   const at = foot(f, u, y), a = u - w / 2, c = u + w / 2, h = F + y, w0 = w / 2 - 2;
   const dx = f.along === 'x' ? f.out : -f.out, counter = u - .68 * dx, z = id === 'noodles' ? .81 : -.32;
   b.on(f, 'floor', [a, c], [h - .29, h], [-d, 0]);
-  for (const x of [a, c]) b.on(f, 'trim', [x - .1, x + .1], [h, h + 3.58], [-d, 0]);
+  for (const x of [a, c]) b.on(f, 'trim', [x - .1, x + .1], [h, h + 3.58], [-d, -recess]);
   b.on(f, 'wall', [a, c], [h, h + 3.5], [-d - .12, -d]);
   b.on(f, 'slab', [a, c], [h + 3.5, h + 3.75], [-d, 0]);
   // The shop painter hangs the stock. The physical timber part is also
@@ -56,7 +56,7 @@ export function shop(b: Build, f: Face, u: number, y: number, w: number, id: Tra
   b.on(f, 'cloth', [a + .04, c - .04], [h + 2.73, h + 3.27], [apron - 1.05, apron + .04], screen);
   for (const x of [u - w * .26, u, u + w * .26])
     b.on(f, 'metal', [x - .247, x + .247], [h + 2.41, h + 2.91], [-2, -1.5], screen);
-  piece(b, 'street-shop', at, yaw(f), [w, 3.5, d], id);
+  b.marks.push({kind:'street-shop', at, yaw:yaw(f), size:[w, 3.5, d], id, recess});
 }
 /** An outward-only kiosk against an existing surface. */
 export function stall(b: Build, f: Face, u: number, y: number, n: number, width = 5.6) {

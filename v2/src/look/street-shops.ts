@@ -74,7 +74,7 @@ function dumplings(g: Geo, x: number, z: number, top: number): void {
 
 export interface ShopSpace {
   id: Trade; x: number; y: number; wall: number; yaw: number; width: number; depth: number;
-  counterX: number; counterZ: number;
+  counterX: number; counterZ: number; recess?: number;
 }
 
 export function streetShop(look: Look, chunk: KitChunk, s: ShopSpace, Y: number, detail: Geo, cloth: Geo): void {
@@ -86,15 +86,17 @@ export function streetShop(look: Look, chunk: KitChunk, s: ShopSpace, Y: number,
   const light = (u: number, v: number, w: number, power: number, radius: number) =>
     look.lamp({ x: wx(u, w), y: base + v, z: wz(u, w), r: cold ? 0.48 : 1, g: cold ? 0.84 : 0.63, b: cold ? 1 : 0.3, power, radius });
   const word = (key: string, u: number, v: number, w: number, h: number) => look.sign(chunk, key, location(u, v, w), h, { depth: 0.078 });
+  const recess = s.recess ?? 0;
   // An open bay has a roller tucked up over the door, side tracks and alternating
   // glaze bands at hand height. The room remains open behind the operator.
   for (const side of [-1, 1]) {
     const a = side * (width / 2 - 0.12);
-    g.hex(fit.paint).surf(S.paintedMetal).box(0.19, 3.2, 0.21, a, 1.6, 0.02);
-    g.hex(0x51423a).surf(S.bareMetal).box(0.064, 3.04, 0.08, a, 1.52, 0.14);
-    for (const v of [0.12, 1.05, 1.19, 2.72]) g.hex(fit.paint).surf(S.tile).box(0.036, 0.07, depth - 0.19, side * (width / 2 - 0.18), v, -depth / 2);
+    g.hex(fit.paint).surf(S.paintedMetal).box(0.19, 3.2, 0.21, a, 1.6, 0.02 - recess);
+    g.hex(0x51423a).surf(S.bareMetal).box(0.064, 3.04, 0.08, a, 1.52, 0.14 - recess);
+    if (recess > 0) g.box(.19, .22, recess + .21, a, 3.14, .02 - recess / 2);
+    for (const v of [0.12, 1.05, 1.19, 2.72]) g.hex(fit.paint).surf(S.tile).box(0.036, 0.07, depth - 0.19 - recess, side * (width / 2 - 0.18), v, -(depth + recess) / 2);
     for (const u of [0, 0.12, 0.24, 0.36]) {
-      g.hex(0x847968).surf(S.bareMetal).box(0.045, 2.7, 0.07, a - side * u, 1.35, -0.12);
+      g.hex(0x847968).surf(S.bareMetal).box(0.045, 2.7, 0.07, a - side * u, 1.35, -0.12 - recess);
     }
   }
   for (let i = 0; i < 5; i++) g.hex(0x858581).surf(S.bareMetal).box(width - 0.4, 0.075, 0.13, 0, 2.85 + i * 0.084, 0.05);
