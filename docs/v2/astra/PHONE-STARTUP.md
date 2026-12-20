@@ -112,6 +112,10 @@ The static combiner at `50a0de44` writes each finished piece directly into typed
 
 Opening geometry attributes and lighting fields matched byte for byte against the previous correctly packed build on both backends. A full local WebGPU portrait run reached the menu in 2.48 s cold and 2.31 s after refresh, with 135 MiB and 293 MiB peak JavaScript heap usage. It passed all scene, voice and movement checks. The renderer process still peaked at 1,252 MiB cold and 1,575 MiB after refresh.
 
+The phone Stack’s final draw composites an offscreen scene onto the canvas. At `569d3864` the canvas no longer allocates its own depth attachment. WebGPU descriptors showed that one full-size single-sample depth buffer disappeared, saving about 5.4 MiB at 804 × 1748 assuming four bytes per depth sample. The main pass kept its four depth samples and its depth resolve. Arrival shots and the WebGL2 walk/proof boot rendered successfully. The walk/proof canvas still requested depth.
+
+An unlocked saved-game probe visited Station, Eighteen Steps, Ward and Dragon Vein before returning to Square. GPU geometry tracked by Three rose from about 79 MiB to 163 MiB, then settled near 150 MiB on return on both backends. Draw instrumentation found about 1 MiB of far geometry that had stopped being submitted and could be released safely. A whole-district distance check covered recently submitted meshes, including reflection and shadow draws. Geometry eviction needs a verified occlusion or distant-detail scheme before it can reclaim the bulk of those allocations.
+
 ## Where memory went
 
 - Peak JavaScript memory rose during scenery construction and again while preparing actors and the first draw. Native browser allocations and worker isolates are outside the JavaScript heap reading.
