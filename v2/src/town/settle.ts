@@ -63,6 +63,27 @@ export function settle(life: PlaceLife, nav: Nav): TownPlan {
     const voice = s.who === 'child' ? null : s.who ? VOICE[s.who] : s.doing === 'drum' ? 'porter' : from[i % from.length];
     const r = live(s.id, s.doing === 'cook' || s.doing === 'sell' ? 'vendor' : s.doing === 'lean' ? 'watcher' : s.doing === 'sit' ? 'sitter' : s.doing === 'watch' || s.doing === 'drum' ? 'doer' : 'stroller', voice, [{ spot: spotOf(s), secs: Infinity }], 1.15 * rng.range(0.9, 1.12));
     if (s.who === 'child') r.kind = 'child';
+    if (s.routine) {
+      // The pair share a long stop at home and leave at different times.
+      // A round is only valid if the walk back is possible too.
+      const stops = [r.stops[0], ...s.routine.errands.map(v=>({
+        spot:spotOf({...v,id:s.id,dry:true}),secs:v.secs,
+      }))];
+      const walks:Walk[]=[];
+      let awayTime=0;
+      for(let i=0;i<stops.length;i++){
+        const a=stops[i].spot,b=stops[(i+1)%stops.length].spot;
+        const leg=walk(nav,a,b,[],rings(a,b),true);
+        if(!leg)break;
+        walks.push(leg);
+        awayTime+=leg.length/r.pace+(i?stops[i].secs:0);
+      }
+      if(walks.length===stops.length){
+        r.stops=stops;r.walks=walks;r.from=s.routine.offset;
+        r.stops[0].secs=Math.max(60,180-awayTime);
+        continue;
+      }
+    }
     if (!s.always && !STAYS.has(s.doing)) homes.push(r);
   }
   // ---- and where they go from it: two places, always one of those that fewest others go to (crowd.ts: who finds somebody

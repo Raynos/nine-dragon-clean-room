@@ -7,15 +7,17 @@ import type { TakeKey } from '../audio/voices/shelf';
 import type { Teller } from '../audio/voices/teller';
 import type { Vec } from '../core/hook';
 import { Rng } from '../core/rng';
+import { DISTRICTS } from '../ground/atlas';
+import { remembered, type LocalEvents } from './neighbours';
 import type { Said } from '../scene/player';
 import type { Live } from './crowd';
 import { STREET_LINES, TALK, type StreetLineId, type Talk } from './lines';
 
 type When = Talk['when'];
 /** m from the hero to who begins, at most */
-const REACH: Record<When, number> = { call: 14, chat: 9, pass: 7, rain: 10, hero: 4.5, wave: 18, greet: 16, falling: 16, fight: 18, 'after-fight': 14 };
+const REACH: Record<When, number> = { local: 9, call: 14, chat: 9, pass: 7, rain: 10, hero: 4.5, wave: 18, greet: 16, falling: 16, fight: 18, 'after-fight': 14 };
 /** what is said first when several things could be */
-const FIRST: readonly (readonly When[])[] = [['greet'], ['wave'], ['hero'], ['pass', 'rain'], ['chat', 'call', 'chat']];
+const FIRST: readonly (readonly When[])[] = [['greet'], ['wave'], ['local'], ['hero'], ['pass', 'rain'], ['chat', 'call', 'chat']];
 /** s before the same thing is said again, and of quiet between two things */
 const AGAIN = { call: 45, other: 200 }, QUIET = [4, 10] as const;
 /** people in one conversation stand this near each other (m); it is over when the hero is this far off */
@@ -33,6 +35,7 @@ export interface Street {
   done(quest: string): boolean;
   /** somebody in the story speaks, or a choice is open */
   hush: boolean;
+  events?: LocalEvents;
 }
 
 export class StreetTalk {
@@ -51,7 +54,17 @@ export class StreetTalk {
   tell(when: 'falling' | 'fight' | 'after-fight'): void { if (this.news?.when !== 'fight') this.news = { when, left: FRESH }; }
   /** a loudspeaker: over whatever was being said */
   announce(id: StreetLineId, at: Vec): void { this.stop(); this.teller.say(id, { ...at, y: at.y + 3 }); this.quiet = 2; }
-  stop(): void { if (this.on) { this.teller.hush(); this.on = this.speaker = null; this.party = []; this.quiet = this.rng.range(...QUIET); } }
+  stop(): void {
+    if (!this.on) return;
+    // Shan can start a story just before the reply. If the two neighbours
+    // are still here afterwards, let them return to the unfinished question.
+    const { talk, i } = this.on;
+    if (talk.landing && i < talk.say.length - 1) this.last.delete(talk);
+    this.teller.hush();
+    this.on = this.speaker = null;
+    this.party = [];
+    this.quiet = this.rng.range(...QUIET);
+  }
 
   tick(dt: number, all: Iterable<Live>, w: Street): void {
     this.clock += dt;
@@ -60,7 +73,8 @@ export class StreetTalk {
     if (w.hush) { this.stop(); this.teller.hush(); return; }
     if (this.on) {
       const { on } = this;
-      if (on.who.some((a) => a.far > LOST || (on.talk.when === 'chat' && (a.doing === 'run' || a.doing === 'hide' || a.doing === 'walk')))) return this.stop();
+      if (on.talk.landing && (!w.events || remembered(w.events, on.talk.landing) !== on.talk.result)) return this.stop();
+      if (on.who.some((a) => a.far > LOST || ((on.talk.when === 'chat' || on.talk.when === 'local') && (a.doing === 'run' || a.doing === 'hide' || a.doing === 'walk')))) return this.stop();
       if (this.news && !ANSWERS.has(on.talk.when)) this.stop(); else return this.go(dt);
     }
     if (this.teller.now) return;
@@ -82,6 +96,7 @@ export class StreetTalk {
     if (!waves) this.quiet = 1;
   }
   private may(t: Talk, w: Street): boolean {
+    if (t.landing && (!w.events || remembered(w.events, t.landing) !== t.result)) return false;
     if ((t.after && !w.done(t.after)) || (t.until && w.done(t.until)) || (t.when === 'rain' && w.rain < 0.35)) return false;
     const last = this.last.get(t);
     return last === undefined || this.clock - last > (t.when === 'call' ? AGAIN.call : AGAIN.other);
@@ -126,6 +141,13 @@ function cast(talk: Talk, near: readonly Live[]): Live[] | null {
     }
   };
   const voices = talk.say.map((id) => STREET_LINES[id].who);
+  if (talk.landing) {
+    const prefix = DISTRICTS[talk.landing].id + '/neighbour-';
+    const a = near.find(x => x.who.id === prefix + 0);
+    const b = near.find(x => x.who.id === prefix + 1);
+    if (!a || !b || a.far > REACH.local || !fit(a, voices[0]) || !fit(b, voices[1])) return null;
+    return Math.hypot(a.pos.x - b.pos.x, (a.pos.y - b.pos.y) * 2, a.pos.z - b.pos.z) < TOGETHER ? [a, b] : null;
+  }
   for (const a of near) {
     if (a.far > REACH[talk.when]) return null;
     if (!fit(a, voices[0]) || (talk.at && !talk.at.some((d) => a.who.id.startsWith(`${d}/`)))) continue;

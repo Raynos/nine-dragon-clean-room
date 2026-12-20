@@ -35,6 +35,7 @@ export interface StationSave {
   nextJam: number;
   jam?: JamRun;
   followup?: 'riding' | 'waiting';
+  lastJam?: 'rescued' | 'missed' | 'checked';
   dispatchBest: number;
 }
 export const STATION_FLAGS = ['station-footbridge'] as const;
@@ -46,10 +47,12 @@ export function readStation(value: unknown, seconds: number): StationSave {
   const state = initial();
   if (!value || typeof value !== 'object') return state;
   const raw = value as Partial<StationSave>;
+  if(raw.lastJam==='rescued'||raw.lastJam==='checked'||raw.lastJam==='missed')state.lastJam=raw.lastJam;
   if (finite(raw.nextJam)) state.nextJam = Math.max(0, Math.min(raw.nextJam, seconds + JAM_GAP));
   if (finite(raw.dispatchBest)) state.dispatchBest = Math.max(0, Math.min(3, Math.floor(raw.dispatchBest)));
   if (raw.followup === 'riding' || raw.followup === 'waiting' || raw.jam?.phase === 'isolate' || raw.jam?.phase === 'release') {
     state.followup = 'waiting';
+    state.lastJam = 'missed';
     if (raw.jam) state.nextJam = seconds + JAM_GAP;
   }
   const p = raw.passenger;
@@ -202,6 +205,7 @@ export class Station {
     this.rail.dwell({ most: rescued ? 4 : 1 });
     this.save.jam = undefined;
     this.save.followup = rescued ? undefined : 'riding';
+    this.save.lastJam = rescued ? 'rescued' : 'missed';
     this.save.nextJam = this.now + JAM_GAP;
     if (rescued) this.g.earn(12);
     this.g.bark(rescued ? 'pang.jam-clear' : 'pang.jam-miss');
@@ -236,6 +240,7 @@ export class Station {
     }, { hold: jam.phase === 'release' ? 0.65 : 0 });
     if (this.save.followup === 'waiting') add(this.followupAt, 2.6, 'Check on the passenger', () => {
       this.save.followup = undefined;
+      this.save.lastJam = 'checked';
       g.bark('tenant.platform');
     });
     if (d) {

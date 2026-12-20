@@ -35,6 +35,11 @@ export interface LifeSpot {
   greets?: boolean;
   /** Always somebody here. Else they come and go, and the spot is empty now and then */
   always?: boolean;
+  /** Two visits planned by the resident. Times are in seconds. */
+  routine?: {
+    offset:number;
+    errands: readonly { at:At; facing:number; secs:number; doing:'buy'|'watch'|'stand'|'sell' }[];
+  };
 }
 
 /**

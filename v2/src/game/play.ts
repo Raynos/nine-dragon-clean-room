@@ -298,7 +298,9 @@ export class Play {
     this.hud = new GameHud(this.game, this.hints, camera, input, s.begin.test);
     // (one thing at a time: the street's own talk is not written over ours)
     this.fightHud.written = (f) => this.hud.shows(f);
-    this.hud.overheard = () => (!s.town || this.game.box || this.game.prompt || this.game.framed ? null : subtitles(s.town.said(), STREET_ACROSS)[0] ?? null);
+    // An offer such as “Talk to Shan” can stay open for the whole exchange.
+    // It has its own row. Only spoken dialogue or a scene supersedes the captions.
+    this.hud.overheard = () => (!s.town || this.game.speaking ? null : subtitles(s.town.said(), STREET_ACROSS)[0] ?? null);
     if (this.game.chapter) desks(this.game.chapter, s.sound.audio);
     gameScreens(this.game, {
       stand: (pane) => { if (pane) this.portrait.open(pane, hero.pos, hero.facing, hero.grounded, s.view.sunFrom, s.place.phys); else this.portrait.close(); },

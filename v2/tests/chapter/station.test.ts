@@ -148,6 +148,12 @@ it('lets the loading cars run without the clock, a best or a purse in practice',
   expect(s.game.progress.save.coins).toBe(coins);
 });
 
+function rememberedDoor(s: Play) {
+  const got = read(write(s.game.kept()));
+  if (!got || got === 'newer') throw Error('Lost the passenger');
+  return got.save.station?.lastJam;
+}
+
 it.each([true, false])('pauses only the rear door for the live rescue, rescued=%s', async (rescue) => {
   const s = await start(100), station = s.game.chapter!.station, rail = s.rides.get('monorail');
   place(s, station.isolator);
@@ -165,15 +171,18 @@ it.each([true, false])('pauses only the rear door for the live rescue, rescued=%
     place(s, station.jam!.target);
     use(s, 'Pull the emergency release', 42);
     expect(station.jam).toBeNull();
+    expect(rememberedDoor(s)).toBe('rescued');
     until(s, 3, () => rail.doorOpen[car][platform.door]);
     expect(rail.isJammed(car, platform.door)).toBe(false);
     expect(station.passenger).toBeNull();
   } else {
     until(s, 25, () => !station.jam);
     expect(s.game.save.station?.followup).toBe('riding');
+    expect(rememberedDoor(s)).toBe('missed');
     until(s, 40, () => rail.at === square && s.game.save.station?.followup === 'waiting');
     place(s, station.passenger!.at);
     use(s, 'Check on the passenger');
+    expect(rememberedDoor(s)).toBe('checked');
     expect(station.passenger).toBeNull();
   }
 }, 30000);

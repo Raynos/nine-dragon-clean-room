@@ -16,7 +16,7 @@ import type { Sound } from './life';
 import type { Sunlight } from './light';
 import { ARRIVING, STATIONS } from './lines';
 import type { TownPlan } from './plan';
-import { StreetTalk } from './talk';
+import { StreetTalk, type Street } from './talk';
 import { TownView, type Crown, type Figure } from './view';
 
 export interface TownParts { scene: THREE.Scene; /** who is out of its sight is not drawn */ camera?: THREE.Camera; /** the look's day, where there is one */ sun?: Sunlight | null; phys: Physics; tier: { name: 'phone' | 'desktop' }; sound: PageSound; rides?: Rides; /** who lives where */ plans(): Promise<TownPlan[]>; /** is the city there, at this point? */ ready(p: Vec): boolean }
@@ -30,6 +30,7 @@ export interface TownNow {
   keep?: readonly Ball[];
   /** the story speaks, or a choice is open: the street says nothing */
   hush?: boolean;
+  events?: Street['events'];
   /** is this quest finished? What people talk about follows it */
   done?(quest: string): boolean;
 }
@@ -109,7 +110,7 @@ export class Town {
 
     this.rings(n);
     this.trains(n);
-    talk.tick(M.tick, crowd.awake, { hero: n.hero, rain, done: n.done ?? (() => false), hush: !!n.hush });
+    talk.tick(M.tick, crowd.awake, { hero: n.hero, rain, done: n.done ?? (() => false), hush: !!n.hush, events: n.events });
     for (const { birds } of this.view.wings) for (let p = birds.rose.pop(); p; p = birds.rose.pop()) w.sound.audio.play('wings', { pos: { ...p, y: p.y + 1 } });
     for (const { drones } of this.view.freight) for (let p = drones.hums.pop(); p; p = drones.hums.pop()) w.sound.audio.play('drone_hum', { pos: p, volume: 0.35, pitch: 1.5, spread: 0.12 });
     for (const h of this.hearts) if (this.clock > h.next) {

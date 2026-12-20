@@ -47,6 +47,36 @@ const line = (a: At, b: At): At[] => {
   const n = Math.max(1, Math.ceil(Math.hypot(a[0] - b[0], a[2] - b[2]) / 6));
   return Array.from({ length: n + 1 }, (_, i) => a.map((j, k) => j + (b[k] - j) * i / n) as unknown as At);
 };
+// Pairs live near the equipment they talk about. Their ten o'clock walk
+// goes past a real work station and back under cover. Routes remain in
+// Square-local coordinates here, with world heights assigned in lives().
+type Errands = readonly [who:LifeSpot['who'], home:At, work:At, shelter:At];
+export const ROUNDS:Record<District,readonly [Errands,Errands]>={
+  square:[
+    ['girl',[-82.48,0,-31.34],[-89.25,0,-31.69],[-95,0,-25.47]],
+    ['granny',[-81.14,0,-31.34],[-75.74,0,-31.21],[-68.67,0,-25.72]],
+  ],
+  station:[
+    ['porter',[47.8,11,14.6],[50.5,11,11.63],[38.38,11,14.79]],
+    ['man',[49.09,11,14.6],[41.28,11,10.97],[34.48,11,14.48]],
+  ],
+  market:[
+    ['granny',[-72.94,6,57],[-70.08,6,51.37],[-65.46,6,57.34]],
+    ['auntie',[-71.61,6,57],[-68.62,6,54.97],[-74.58,6,52.1]],
+  ],
+  steps:[
+    ['old man',[-88.62,0,77.75],[-86.03,0,84.48],[-92.18,0,80.06]],
+    ['girl',[-87.13,0,77.75],[-81.33,0,84.27],[-84.36,0,73.7]],
+  ],
+  ward:[
+    ['girl',[38.64,-30,2.13],[45.39,-30,.2],[33.36,-30,3.4]],
+    ['porter',[39.97,-30,2.13],[44.29,-30,4.44],[47.05,-30,-2.41]],
+  ],
+  vein:[
+    ['porter',[-49.41,-44,14.84],[-46,-44,13.13],[-42,-44,10.67]],
+    ['old man',[-48.06,-44,14.84],[-38.59,-44,14.27],[-48.49,-44,10.19]],
+  ],
+};
 function lives(d: District): PlaceLife {
   const place = DISTRICTS[d].id, spots: LifeSpot[] = [], ways: LifeWay[] = [];
   function stop(id: string, at: At, doing: LifeSpot['doing'], facing: number, extras: Partial<LifeSpot> = {}) {
@@ -66,6 +96,17 @@ function lives(d: District): PlaceLife {
     }
   }
   for (const k of ['board', 'shop']) stop(k + '-visit', point(d + '-' + k).at, 'buy', 0);
+  for(const [i,[who,home,work,shelter]] of ROUNDS[d].entries()){
+    stop('neighbour-'+i,world(home),'talk',i===0?1.48:-1.48,{
+      who,group:'neighbours',routine:{
+        offset:i===0?18:49,
+        errands:[
+          {at:world(work),facing:Math.PI,secs:17,doing:'buy'},
+          {at:world(shelter),facing:i===0?.65:-.71,secs:21,doing:'stand'},
+        ],
+      },
+    });
+  }
   if (d === 'square') {
     for (const s of STREET.shops) {
       const { operator: o } = s;

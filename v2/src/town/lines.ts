@@ -1,7 +1,8 @@
 // What the street says, in the form of quests/lines.ts: [notes for the actor] are in English and not spoken. Mandarin,
 // the way people talk and not the way they write; Traditional characters. `sub` is what the screen says. Short: you walk
 // past it. Nobody explains anything: each has seen one small thing, and none of them puts two together.
-// This file imports nothing (the voice tools read it as it is). Who says what where is TALK, at the end.
+// Keep this graph readable directly by the voice tools. Who says what where is TALK, at the end.
+import { NEIGHBOURS, type Landing } from './neighbours.ts';
 
 /** `voice`: for whoever casts it. The names are what the subtitles call them */
 export const STREET_VOICES = {
@@ -27,7 +28,26 @@ export interface StreetLine {
 /** the recordings, beside the others under ~/.cache/nine-dragon-voices */
 const two = (id: string) => [`street/${id}__t1`, `street/${id}__t2`] as const;
 
+type LocalLine = {
+  [D in Landing]: `street-${D}-${keyof (typeof NEIGHBOURS)[D]['yard'] & string}-${0 | 1}`
+}[Landing];
+const LOCAL = {} as Record<LocalLine, StreetLine>;
+const CHATS: { when: 'local'; landing: Landing; result: string; say: LocalLine[] }[] = [];
+for (const landing of Object.keys(NEIGHBOURS) as Landing[]) {
+  const { voices, yard } = NEIGHBOURS[landing];
+  for (const [result, lines] of Object.entries(yard)) {
+    const say: LocalLine[] = [];
+    for (const [i, [note, han, sub]] of lines.entries()) {
+      const id = `street-${landing}-${result}-${i}` as LocalLine;
+      LOCAL[id] = { who: voices[i], lang: 'cmn', kind: 'street', text: `[${note}] ${han}`, sub, takes: two(id) };
+      say.push(id);
+    }
+    CHATS.push({ when: 'local', landing, result, say });
+  }
+}
+
 export const STREET_LINES = {
+  ...LOCAL,
   // ---- selling
   'bun.hot': { who: 'bun', lang: 'cmn', kind: 'street', text: '[calling down the street, lifting a lid] 包子！剛出籠的包子！小心燙！', sub: 'Buns! Fresh out of the steamer! Careful, hot!', takes: two('bun.hot') },
   'bun.rain': { who: 'bun', lang: 'cmn', kind: 'street', text: '[coaxing, to somebody hurrying by in the rain] 下這麼大的雨，吃個熱的再走嘛！', sub: 'In this rain? Eat something hot before you go!', takes: two('bun.rain') },
@@ -102,13 +122,16 @@ export type StreetLineId = keyof typeof STREET_LINES;
 export interface Talk {
   say: readonly StreetLineId[];
   /** call: a hawker at their stall. chat: people together. pass: somebody walking. wave: somebody at a rail who waves to the hero. The others answer what happens */
-  when: 'call' | 'chat' | 'pass' | 'falling' | 'fight' | 'after-fight' | 'rain' | 'hero' | 'wave' | 'greet';
+  when: 'local' | 'call' | 'chat' | 'pass' | 'falling' | 'fight' | 'after-fight' | 'rain' | 'hero' | 'wave' | 'greet';
+  /** Only the two people from this landing can tell its story. */
+  landing?: Landing; result?: string;
   /** only once this quest is done, and only until that one is (quests/main.ts) */
   after?: string; until?: string;
   /** only in these Districts. Left out: anywhere */
   at?: readonly string[];
 }
 export const TALK: readonly Talk[] = [
+  ...CHATS,
   { when: 'call', say: ['bun.hot'] }, { when: 'call', say: ['bun.three'] }, { when: 'call', say: ['skewer.fresh'] }, { when: 'call', say: ['skewer.spicy'] }, { when: 'call', say: ['skewer.last'] },
   { when: 'call', say: ['shop.deliver'] }, { when: 'call', say: ['tout.teeth'], at: ['taiping-ward'] }, { when: 'call', say: ['tout.wait'], at: ['taiping-ward'] },
   { when: 'pass', say: ['porter.through'] }, { when: 'rain', say: ['bun.rain'] }, { when: 'rain', say: ['tiles.in'] }, { when: 'hero', say: ['shop.roofs'] }, { when: 'hero', say: ['granny.thin'] },

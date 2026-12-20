@@ -9,11 +9,13 @@ import type { FacePose } from '../hero/anim/face';
 import type { HeroActionName } from '../hero/state';
 import type { Ball } from './crowd';
 import type { Job } from './jobs';
+import type { LocalEvents } from './neighbours';
 import type { TownNow } from './town';
 import type { Figure } from './view';
 
 /** the part of game/game.ts that the street reads */
 export interface Story {
+  save?: LocalEvents;
   chapter?: { shoes?: { readonly cleared?: boolean; readonly people: readonly Passer[] }; station?: { readonly passenger: { at: Vec; caught: boolean } | null }; blackout?: { readonly people: readonly Passer[] }; escape?: { readonly people: readonly Passer[] }; contracts?: { readonly escort: Passer | null }; staged: ReadonlyMap<string, import('../scene/score').ActorPose & { talk: number }> } | null;
   riding?: unknown;
   fight: { foes: readonly { alive: boolean; awake: boolean; pos: Vec }[] };
@@ -97,7 +99,7 @@ export function street(g: Story, hero: Walker, scene: Ball | null = null): TownN
   return {
     hero: h, vel: hero.vel, grounded: hero.grounded || !!g.riding, keep,
     danger: g.fight.foes.filter((f) => f.alive && f.awake).map((f) => ({ ...f.pos, r: 1 })),
-    hush: !!g.speaking, done: (q) => g.log.isDone(q),
+    events: g.chapter ? g.save : undefined, hush: !!g.speaking, done: (q) => g.log.isDone(q),
   };
 }
 
