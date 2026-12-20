@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { StackCity } from '../src/ground/stack';
+import { FISH_PUMP } from '../src/places/stack/fish-pump';
 import { RING_EYES, TANKS } from '../src/places/stack/market';
 import { Bot, rig } from './bot';
 
@@ -66,6 +67,14 @@ describe('West Market streets', () => {
       bot.run(2);
       expect(hero.pos.y, JSON.stringify(hero.pos)).toBeCloseTo(242.5, 1);
       expect(hero.grounded).toBe(true);
+    });
+  }
+  for (const first of ['intake', 'outlet']) {
+    it('reaches the emergency pump and the crew with ' + first + ' first', async () => {
+      const { gauge, gang, valves: { intake, outlet, prime } } = FISH_PUMP;
+      const { walk } = await market(-61, 6, 56.15);
+      const sequence = first === 'intake' ? [intake.at, outlet.at] : [outlet.at, intake.at];
+      for (const p of [gauge, ...sequence, prime.at, gang]) walk(p.x, p.y - 250, p.z);
     });
   }
 });

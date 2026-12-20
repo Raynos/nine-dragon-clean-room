@@ -3,6 +3,7 @@
 // across the tanks to Ling. All numbers here are local, in metres.
 import { SQUARE_Y as F, world } from '../../ground/atlas';
 import type { Build } from '../build';
+import { FISH_PUMP } from './fish-pump';
 import { awning, flats, line, pendant, pipes, shop, sign, stall, supper, X, Z } from './streets';
 
 export const TANKS = [
@@ -94,7 +95,19 @@ function food(b: Build) {
     b.drum('red', at[0], [at[1] - 2.62, at[1] + 2.7], at[2], 2.863, { soft: true }));
 }
 
+// The pump controls stand between the tanks and their fish trays. Keep
+// the intake shallow so the approach to the northern scanner stays clear.
+export const PUMP_FITTINGS = [
+  { id: 'gauge', at: FISH_PUMP.gauge, z: 58.401, d: -1, depth: 1.108, w: 1.332, h: 2.366 },
+  { id: 'intake', at: FISH_PUMP.valves.intake.at, z: 53.835, d: 1, depth: 0.307, w: 0.948, h: 1.831 },
+  { id: 'outlet', at: FISH_PUMP.valves.outlet.at, z: 58.373, d: -1, depth: 1.143, w: 0.978, h: 1.831 },
+  { id: 'prime', at: FISH_PUMP.valves.prime.at, z: 53.595, d: 1, depth: 1.239, w: 1.239, h: 1.991 },
+] as const;
+
 function tanks(b: Build) {
+  for (const { at: { x, y }, z, depth, w, h } of PUMP_FITTINGS) {
+    b.box('metal', [x - w / 2, x + w / 2], [y - 0.216, y + h], [z - depth / 2, z + depth / 2], { ghost: true });
+  }
   for (const x of BOATS) {
     const y = -2 - (x + 20) * 0.2, z = x < -40 ? 59.527 : 52.473;
     b.box('metal', [x - 2.873, x + 2.873], [F + y - 0.627, F + y + 0.969], [z - 0.425, z + 0.425], { ghost: true });
