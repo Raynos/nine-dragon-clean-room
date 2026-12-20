@@ -92,6 +92,18 @@ it('walks the same Hawk up two floors after a precise parry breaks the first exc
   expect(dist(f.pos, a.posts[2])).toBeLessThan(2);
   expect(fight.boss.foe).toBe(f);
   expect(fight.dens.of(HAWK_DEN)).toHaveLength(1);
+
+  f.hold(3);
+  s.tick(75);
+  f.begin(f.kind.attacks[0], fight.time + 1);
+  expect(fight.fighter.hurt(f.act!.tell, 100, { x: 1, y: 0, z: 0 }, 0, true)).toBe(true);
+  for (let i = 0; i < 180 && (fight.fighter.down || fight.boss.part !== 2 || fight.boss.foe === f); i++) s.tick();
+  expect(game.downs).toBe(1);
+  const returned = fight.boss.foe!;
+  expect(fight.boss.part).toBe(2);
+  expect(returned).not.toBe(f);
+  expect(dist(returned.pos, a.posts[2])).toBeLessThan(2);
+  expect(returned.hp).toBe(Math.floor(returned.maxHp * .35));
 }, 30000);
 
 it('warns before an actual steam launch and keeps the lower landing and the pipe checkpoint playable', async () => {

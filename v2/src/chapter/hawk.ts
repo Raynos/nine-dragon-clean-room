@@ -70,8 +70,10 @@ export class Hawk {
     if (!this.current || g.log.flag('hawk-yielded')) { this.clearSteam(); return; }
     if (g.framed || fight.fighter.down) { this.clearSteam(); return; }
     const part = hawkPhase(g);
-    if (this.rebuild) {
-      if (fight.boss.foe === this.body) fight.boss.clear();
+    if (this.rebuild || this.body?.gone) {
+      // A revival empties the den at its original floor. Build the ledge
+      // they actually reached after the previous body has been removed.
+      if (fight.boss.foe?.den === HAWK_DEN) fight.boss.clear();
       fight.dens.remove(HAWK_DEN);
       this.body = null;
       this.travelling = false;
