@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T21:42:11.379817+00:00",
+  "updated": "2026-12-20T21:43:54.206616+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -929,10 +929,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/eighteen-steps",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-step-drain18-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/eighteen-steps"
+      ]
     },
     {
       "id": "eighteen-steps.step-side-altars",
@@ -12890,10 +12893,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Distinct authored production target; first pass, not approved final art",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/entrance-modules",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-listening-rain-temple-doors-v2",
       "preview": null,
-      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes."
+      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/entrance-modules"
+      ]
     },
     {
       "id": "urban-decals.water-leak-streaks",
@@ -27021,6 +27027,28 @@
   ],
   "packs": [
     {
+      "name": "Step Drain 18 · wall drainage V2",
+      "desc": "Existing Eighteen Steps wall drain rebuilt as real recessed continuous stepped channel profiles and three open cast grates/wells. Same 9+9 stair pitch, old trough centers and grate placements; two actual 19,028 / 8,084 triangle GLBs, 6 / 5 draws. 36 native 90mm trough-depth samples per tier, 30/21 open grate probes to 113.5mm recessed bottom and 33/24 solid rib checks. Zero Khronos issues and byte-identical rebuild. Original substrate must be cut in integration; cutaway proof is not gameplay plumbing.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-step-drain18-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-step-drain18-v2-1.webp",
+      "morePreviews": []
+    },
+    {
+      "name": "Hall of Listening Rain · temple door panels V2",
+      "desc": "Existing ornate temple doorway revised into a matched 1.830 × 2.400m paired assembly: distinct lotus and kingfisher reliefs, original carved pulls, truly pierced transoms, separate articulated leaves. Two native 50,680 / 23,742 triangle GLBs, 8 draws; 2.55s outward clip, 611 lattice rays per near leaf and all 32 closure controls clear open. Zero Khronos errors/warnings, original source. No game logic.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-listening-rain-temple-doors-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-listening-rain-temple-doors-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-listening-rain-temple-doors-v2-2.webp"
+      ]
+    },
+    {
       "name": "Tide Pennant · folded work quilt V2",
       "desc": "Existing micro apartment folded quilt revised with real four-leaf folded bedding, pieceworked indigo top, exposed checked lining, visible diagonal batting ridge and turned loose corner. Two native 50,992 / 15,744 triangle GLBs, three draws and 61/63 native eight-surface samples each, zero Khronos diagnostics, deterministic rebuild. Folded static fabric, no drape simulation.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-pennant-quilt-v2",
@@ -27029,7 +27057,10 @@
       "actualGLBCount": 2,
       "preview": "previews/ultra-tide-pennant-quilt-v2-1.webp",
       "morePreviews": [
-        "previews/ultra-tide-pennant-quilt-v2-2.webp"
+        "previews/ultra-tide-pennant-quilt-v2-2.webp",
+        "previews/ultra-tide-pennant-quilt-v2-3.webp",
+        "previews/ultra-tide-pennant-quilt-v2-4.webp",
+        "previews/ultra-tide-pennant-quilt-v2-5.webp"
       ]
     },
     {
@@ -27040,7 +27071,11 @@
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-communal-first-light-stockpot-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-communal-first-light-stockpot-v2-2.webp",
+        "previews/ultra-communal-first-light-stockpot-v2-3.webp",
+        "previews/ultra-communal-first-light-stockpot-v2-4.webp"
+      ]
     },
     {
       "name": "Three Crowns · civic valve manifold V2",
@@ -27050,7 +27085,9 @@
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-three-crowns-civic-manifold-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-three-crowns-civic-manifold-v2-2.webp"
+      ]
     },
     {
       "name": "Rain Reed · perforated transit bench V2",
@@ -27062,7 +27099,9 @@
       "preview": "previews/ultra-rain-reed-bench-v2-1.webp",
       "morePreviews": [
         "previews/ultra-rain-reed-bench-v2-2.webp",
-        "previews/ultra-rain-reed-bench-v2-3.webp"
+        "previews/ultra-rain-reed-bench-v2-3.webp",
+        "previews/ultra-rain-reed-bench-v2-4.webp",
+        "previews/ultra-rain-reed-bench-v2-5.webp"
       ]
     },
     {
