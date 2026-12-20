@@ -6,6 +6,7 @@ import type { Look } from '../look';
 import type { KitChunk } from '../look/kit';
 import { rng, type Rng } from '../look/rng';
 import { RAIL } from '../ground/atlas';
+import { concourse } from './concourse';
 import { fitting, laundrette, manifold, pantry, paperGoods, type Fitting } from './wall-fittings';
 
 const STEEL = 0x5c6464, IRON = 0x383933, DARK = 0x181e20, WOOD = 0x734627, PAPER = 0xe8cca3;
@@ -615,6 +616,7 @@ function clockShop(g:Geo, look:Look, phone:boolean) {
 // arrivals hall. The maintenance bridge beside it has its own low portal.
 export function stationFront(g: Geo, look:Look, chunk:KitChunk) {
   const phone=look.tier.name==='phone', r=rng(27699);
+  concourse(g,look);
   for (const bank of BANKS) stairBank(g,bank,phone);
   shedVents(g);
   clockShop(g,look,phone);
@@ -657,11 +659,13 @@ export function stationFront(g: Geo, look:Look, chunk:KitChunk) {
     g.hex(BRASS).box(.589,.108,2.218,.392+d*3.75,-.866,.319,NZ);
     for(const h of [6.162,12.31]) g.hex(OXIDE).tube([V3(.392+d*4.101,h-.727,.381),V3(.392+d*4.101,h+.294,1.369)],.131,4);
   }
-  g.hex(DARK).surf(S.rubber).box(7.432,2.047,.477,.393,1.716,.811,NZ);
-  g.hex(BRASS).surf(S.bareMetal).box(7.491,.135,.665,.393,2.798,.793,NZ);
+  // Move the old fascia to the last arch, below the cross-bracing.
+  g.hex(IRON).surf(S.corrugated).box(7.432,2.047,.477,.393,1.716,.811,NZ);
+  g.hex(STEEL).surf(S.bareMetal).box(7.491,.135,.665,.393,2.798,.793,NZ);
   for (let i=-3;i<=3;i++)g.color(1.735,.893,.286).surf(S.emissive)
     .box(.721,.062,.089,i*.928+.394,.045,1.101,NZ);
-  sign(look,chunk,'tower-yard',x-1.135,y+1.72,z+.393,yaw,7.1,1.776);
+  sign(look,chunk,'tower-yard',55.525,258.982,39.033,yaw,5.362,1.341);
+  sign(look,chunk,'station',55.904,258.982,39.033,-yaw,5.362,1.341);
   look.lamp({x:x-1.064,y:y-.641,z:z+.461,r:.946,g:.728,b:.412,power:26,radius:7.71});
   g.pop();
 

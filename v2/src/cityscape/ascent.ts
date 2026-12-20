@@ -184,6 +184,10 @@ function station(g: Geo, look: Look, chunk: KitChunk) {
   ] as const;
   for(const [id,x,y,z,yaw,w,h,angle,left] of boards) {
     board(g,look,chunk,id,x,y,z,yaw,w,h,angle,left);
+    // The projecting blade is also read on the way back from Tower Yard.
+    // Both directions of travel turn up the same stair at its north end.
+    if (id === 'trains' && z === 35.694)
+      board(g,look,chunk,id,x+.227,y,z,PI/2,w,h,PI-angle,!left);
     g.at(x,y,z,yaw);
     g.hex(IRON).surf(S.bareMetal).box(w+.395,.146,.251,0,h*.5+.189,-.134);
     for(const d of BOTH)g.hex(BRASS).box(.09,.19,.168,d*w*.393,h*.5+.074,-.116);

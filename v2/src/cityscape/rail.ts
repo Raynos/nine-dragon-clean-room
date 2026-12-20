@@ -5,6 +5,7 @@ import type { StackRailSpec } from '../ground/stack-rail';
 import { railPaint } from './livery';
 import { platform, viaduct } from './viaduct';
 import { Carriage } from './train';
+import { PostTrain } from './post-train';
 
 export function stackLine(scene: THREE.Scene, ride: Ride, phone: boolean) {
   const spec = ride.spec as Partial<StackRailSpec>;
@@ -20,10 +21,13 @@ export function stackLine(scene: THREE.Scene, ride: Ride, phone: boolean) {
     scene.add(roof);
   }
   const cars = ride.cars.map((_, i) => new Carriage(scene, material, i, phone));
+  const station = spec.platforms.findIndex((s) => s.district === 'station');
+  const post = station < 0 ? null : new PostTrain(scene, material, phone, station, spec.platforms[station].door);
   return {
     piers, hangers, cars,
     draw(eye: Vec, k: number, rider: Vec) {
       stop.value = ride.at ?? ride.to ?? 0;
+      post?.update(eye, ride, k);
       for (const car of cars) car.update(ride, eye, k, rider);
     },
   };
