@@ -58,7 +58,7 @@ export function adaptStreet(look: Look, sun: THREE.DirectionalLight, from: THREE
   sun.position.copy(eye).add(from);
   sun.target.updateMatrixWorld();
   if (look.post) {
-    look.post.exposure.value += (1 - a) * k * (look.tier.name === 'phone' ? 0.22 : 0.27);
+    look.post.exposure.value += (1 - a) * k * (look.tier.name === 'phone' ? 0.38 : 0.27);
     look.post.depth.value *= 0.5;
     look.post.bloomNode.threshold.value = 1.1 + 0.32 * k;
     look.post.bloomNode.strength.value = 0.38;

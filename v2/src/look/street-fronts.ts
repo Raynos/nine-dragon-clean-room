@@ -3,7 +3,7 @@
 import { Geo, V3, S, xform, dressStack, type KitChunk, type Look } from './index';
 import { cableSpan, lanternString, skyBridge } from './sets';
 import { rng } from './rng';
-import { STREET } from './street-plan';
+import { STREET, BLUE_TOWEL } from './street-plan';
 
 const RUST = 0x903729, DARK = 0x433c32, SILVER = 0x999181;
 type Face = 1 | -1;
@@ -46,7 +46,7 @@ function windowBay(look: Look, chunk: KitChunk, g: Geo, out: Face, x: number, y:
     for (let i = -width / 2 + 0.07; i < width / 2; i += look.tier.name === 'phone' ? 0.26 : 0.182) g.box(0.017, h + 0.074, 0.023, i, h / 2, 0.196);
     g.box(width + 0.18, 0.021, 0.029, 0, h * 0.3, 0.196);
   }
-  if (s.chance(0.5)) {
+  if (s.chance(0.5) && !(out === -1 && x > -101 && x < -86 && y < 7)) {
     g.hex(s.pick([0x415b52, 0x7c5041, 0x71634c])).surf(S.corrugated)
       .at(0, h + 0.19, 0.293, 0, 0.165).box(width + 0.46, 0.043, 0.65).pop();
   }
@@ -109,9 +109,35 @@ function services(g: Geo, phone: boolean): void {
   }
 }
 
-export function streetFronts(look: Look, chunk: KitChunk, g: Geo, small: Geo, Y: number): void {
+/** The towel in the opening conversation hangs over the goods crossing.
+ * Two bamboo poles hold the wash out from the windows. The stripes follow
+ * the folds of the cloth rather than a flat card over the surface. */
+function washRack(g: Geo, cloth: Geo): void {
+  const { x, y, z } = BLUE_TOWEL;
+  for (const k of [0, 1]) {
+    const a = x + k * 1.48, b = y + 0.67;
+    g.hex(0x765237).surf(S.timber).tube([V3(a, b, -33.24), V3(a, b, -30.77)], 0.029, 8);
+    g.hex(0x4a4741).surf(S.bareMetal).box(0.13, 0.64, 0.13, a, b - 0.24, -32.91)
+      .tube([V3(a, b - 0.55, -32.86), V3(a, b, -31.98)], 0.016, 6);
+    for (const u of [-0.34, 0.34]) g.hex(0x974a25).surf(S.timber).box(0.041, 0.122, 0.045, a - 0.05, b, z + u);
+    for (const flip of [1, -1]) {
+      const bands = [0, 0.83, 0.864, 0.89, 0.914, 1];
+      for (let i = 1; i < bands.length; i++) {
+        const v0 = bands[i - 1], d = bands[i] - v0;
+        cloth.hex(i % 2 === 0 ? 0xf4e9c6 : k ? 0xc9b5a4 : 0x0871e8).surf(S.cloth).grid(19, i === 1 ? 7 : 1, (u, w, o) => {
+          const v = v0 + w * d, h = k ? 0.74 : 1.35;
+          const billow = (0.067 * Math.sin(u * 19 + k - v) + 0.032 * Math.sin(u * 33 + 1.2) + 0.14 * Math.sin(v * 2.2)) * Math.sqrt(v);
+          o.set(a + flip * 0.038 + billow, b + 0.026 - v * (h + 0.068 * Math.sin(u * 5) + 0.034 * flip), z + 0.98 * (u - 0.5) + v * v * 0.112);
+        }, 0.98, d * 1.35, true);
+      }
+    }
+  }
+}
+
+export function streetFronts(look: Look, chunk: KitChunk, g: Geo, small: Geo, cloth: Geo, Y: number): void {
   const phone = look.tier.name === 'phone', r = rng(0x7541);
   services(small, phone);
+  washRack(small, cloth);
   // By the decks and stairs the sashes are flush with the wall. Higher up,
   // separate bays cantilever over one another and the wiring in the street.
   for (const out of [1, -1] as const) {
@@ -124,7 +150,7 @@ export function streetFronts(look: Look, chunk: KitChunk, g: Geo, small: Geo, Y:
         if (x > -86 && x < -78.8 && f === 2) continue;
         if (!f && ((out === 1 && x > -86.8 && x < -79) || (out === -1 && x > -79 && x < -65))) continue;
         windowBay(look, chunk, small, out, x, y + 0.63, w, f === 2 ? 1.67 : 1.52, Y, seed);
-        if (seed > 0.68 && f > 0) chunk.add('attach.ac', xform(x + 0.47, Y + y - 0.06, z + out * 0.12, yaw), seed);
+        if (seed > 0.68 && f > 0 && !(out < 0 && x > -96 && x < -86 && f === 1)) chunk.add('attach.ac', xform(x + 0.47, Y + y - 0.06, z + out * 0.12, yaw), seed);
       }
     }
     // The Pigeon Roofs sit in the interval between the towers, at +14.
@@ -150,7 +176,7 @@ export function streetFronts(look: Look, chunk: KitChunk, g: Geo, small: Geo, Y:
   skyBridge(look, chunk, -97.45, Y + 20.85, -33.7, -Math.PI / 2, 10.4, 933);
   skyBridge(look, chunk, -58.5, Y + 15.5, -33.7, -Math.PI / 2, 10.4, 731);
   for (const [x, h, d, dy] of [[-105, 7.65, 2, 0.3], [-102.6, 11.5, 5, 1.35], [-98.5, 8.5, 3.3, 0.8], [-93.4, 10.9, -1.7, -1], [-87, 12, 0.1, 0.3], [-78, 6.65, 4.5, 1.7], [-74.8, 8.8, 0.8, 1.5], [-66.7, 10.6, 1.5, 0.5], [-56.4, 7.8, 3, -1]]) {
-    cableSpan(chunk, V3(x, Y + h, -33), V3(x + d, Y + h + dy, -24), Math.ceil(-x * 13));
+    cableSpan(chunk, V3(x, Y + h, x === -98.5 ? -35.54 : -33.42), V3(x + d, Y + h + dy, -23.58), Math.ceil(-x * 13));
   }
   lanternString(look, chunk, V3(-79.7, Y + 5.98, -33), V3(-74.2, Y + 6.64, -24), 8, 0.67, 22);
   lanternString(look, chunk, V3(-61, Y + 6.3, -33), V3(-55.4, Y + 5.7, -24), 8, 0.56, 31, 'bulb');

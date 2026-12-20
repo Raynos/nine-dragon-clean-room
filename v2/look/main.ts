@@ -51,7 +51,7 @@ const camera = new THREE.PerspectiveCamera(portrait ? 74 : 58, innerWidth / inne
 
 // ---- cameras: the look loop's fixed set (cameras.json), never moved between rounds ----
 interface Cam { id: string; pos: number[]; look: number[]; fov?: number; fovTall?: number; up?: number[] }
-const CAMS: Cam[] = [...camerasJson.cameras, ...streetCameras(portrait)];
+const CAMS: Cam[] = [...camerasJson.cameras, ...streetCameras(portrait, q.get('stack') === '1')];
 function pose(c: Cam | string): void {
   const cam = typeof c === 'string' ? CAMS.find(k => k.id === c) : c;
   if (!cam) throw new Error(`no camera ${c}`);

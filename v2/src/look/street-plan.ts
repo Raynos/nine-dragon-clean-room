@@ -7,6 +7,8 @@ import type { Shade } from '../places/build';
 
 export const STREET_ID = 'covered-road';
 export const STREET = { start: -112, end: -52, left: -33, right: -24, centre: -28.5, top: 13.5 } as const;
+/** Centre of the blue towel in the third window above the road. */
+export const BLUE_TOWEL = { x: -91.74, y: 9.57, z: -31.55 } as const;
 export const STREET_DOORS = [
   { id: 's4', x0: -86, x1: -80, z: STREET.left },
   { id: 'k7', x0: -78.5, x1: -73.5, z: STREET.right },
@@ -98,7 +100,8 @@ function road(): StreetPlan {
     for (const [a, b] of [[STREET.start, -84.2], [-79.8, STREET.end]]) box('wall', 'wall', a, b, 10, STREET.top, wall, wall - out * 0.44);
   }
   box('wall', 'wall', -99.6, -92.8, 3.5, 10, -35.35, -35.1);
-  box('wall', 'wall', -99.6, -92.8, 9.5, 10, -33, -33.44);
+  box('wall', 'wall', -99.6, -92.8, 9.5, 10, -35.35, -33);
+  for (const edge of [-99.6, -92.95]) box('wall', 'wall', edge, edge + 0.15, 3.5, 9.5, -35.1, -33);
   // Covered entrance, the deck of the Pigeon Roofs, and the far service bridge.
   box('soffit', 'slab', -112, -106.8, 5.55, 6.2, -33, -24);
   box('soffit', 'slab', -90, -72, 13.2, 13.5, -33, -24);

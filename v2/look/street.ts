@@ -21,7 +21,7 @@ export const STREET_WALK = {
 };
 
 /** The normal camera at rest, arm fully out at the actual start. */
-export function streetCameras(tall: boolean) {
+export function streetCameras(tall: boolean, stack = false) {
   const pitch = -4 * Math.PI / 180, arm = (tall ? M.boomTall : M.boomWide) * (1 - pitch * 0.28);
   const z = Z + (tall ? M.shoulderTall : M.shoulderWide), hub = tall ? M.pivotTall : M.pivotWide;
   const cam = (id: string, p: number[], t: number[], fov = 58, fovTall = 78) =>
@@ -34,12 +34,21 @@ export function streetCameras(tall: boolean) {
     cam('street-cook', [-105.95, 1.69, -35.2], [-102, 1.65, -29.5], 62),
     cam('street-stairs', [-103.7, 1.7, -28.2], [-93.7, 3.65, -26.1]),
     cam('street-train', [-95.4, 5.15, -25.4], [-82, 9.45, -28.1]),
+    cam('street-towel', [-95.4, 5.15, -25.4], [-91.74, 9.57, -31.55], 34, 49),
     cam('street-rail', [-88.4, 8.06, -28.9], [-103.3, 2.9, -31.3], 60),
     cam('street-laundry', [-104.35, 5.16, -31.5], [-96.5, 3.5, -25.7]),
     cam('street-goods', [-94.8, 1.8, -27.3], [-85.7, 2.4, -31.9]),
     cam('street-bend', [-81.2, 1.65, -28], [-51, 2.9, -28.5]),
     cam('street-back', [-67.4, 1.65, -28.7], [-98, 4.9, -28.5]),
     cam('street-high', [-101.2, 1.5, -28.4], [-98, 28, -27.9], 78, 92),
+    ...(stack ? [
+      cam('street-square', [-53, 1.72, -28.5], [-18, 4, -28.5]),
+      cam('street-station', [11, 6.72, 39], [48, 8, 39]),
+      cam('street-market', [-93, 6.72, 14], [-58, 8, 14]),
+      cam('street-steps', [-94, 1.72, 80], [-67, 3, 80]),
+      cam('street-ward', [42, -28.28, -11.5], [42, -27, -51]),
+      cam('street-vein', [-60, -42.28, 14], [-13, -41, 14]),
+    ] : []),
   ];
 }
 
