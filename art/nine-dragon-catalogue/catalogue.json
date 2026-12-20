@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T19:50:46.464686+00:00",
+  "updated": "2026-12-20T19:52:41.818031+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -6805,10 +6805,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-modular-city-shell",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -6821,10 +6821,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-modular-city-shell",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -6837,10 +6837,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-modular-city-shell",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -26853,8 +26853,20 @@
   ],
   "packs": [
     {
+      "name": "Modular City Shell: brick, lime plaster and concrete",
+      "desc": "Three original reusable metric architecture models. Near modular brick with actual ~13mm mortar recess and baked atlas mid; continuous damp painted plaster and concrete pillar. Six verified GLBs, genuine generated PBR maps with tangents, source recipes and exact texture hashes; no extra texture target counts.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-modular-city-shell",
+      "status": "canonical target remaster / source checkpoint",
+      "preview": "previews/ultra-modular-city-shell-1.webp",
+      "morePreviews": [
+        "previews/ultra-modular-city-shell-2.webp",
+        "previews/ultra-modular-city-shell-3.webp",
+        "previews/ultra-modular-city-shell-4.webp"
+      ]
+    },
+    {
       "name": "Service Elevation: modular city utilities",
-      "desc": "Five original inert modular utility objects. True open pipe bores, flange holes, cast saddle and cabinet casing. Near/mid GLBs with socket centre/axis/radius handoff and confirmed 1.2m snap geometry, editable source.",
+      "desc": "Five original inert modular utility objects. True open pipe bores, flange holes, cast saddle and cabinet casing. Near/mid GLBs with socket centre/axis/radius handoff and confirmed 1.2m snap geometry, editable source. Optional V2 replacement for the cast-iron elbow only ensures maker badge does not penetrate cast ridge; source/other four IDs unchanged.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-utility-service-elevation",
       "status": "canonical target remaster / source checkpoint",
       "preview": "previews/ultra-utility-service-elevation-1.webp",
