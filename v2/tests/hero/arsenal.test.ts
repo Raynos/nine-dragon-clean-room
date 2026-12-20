@@ -121,8 +121,19 @@ it('a rail trace stops at the simulated contact and a chrysanthemum clears the s
   o.record({ type: 'fire', weapon: 'rail-rifle', charged: true, from: cam.eye, to });
   for (let i = 0; i < 7; i++) o.draw(dt, f, cam, []);
   const beam = new Matrix4();
-  o.light.getMatrixAt(0, beam);
-  expect(new Vector3(0, 0, 0.5).applyMatrix4(beam).distanceTo(to)).toBeLessThan(0.0001);
+  // The ion ring and muzzle share this draw. Check the span from bore to
+  // impact independently of which spark happened to be submitted first.
+  const from = new Vector3().copy(cam.eye);
+  let traces = 0;
+  for (let i = 0; i < o.light.count; i++) {
+    o.light.getMatrixAt(i, beam);
+    // Skip the short curling filaments surrounding the core.
+    if (new Vector3().setFromMatrixColumn(beam, 2).length() < from.distanceTo(to) * 0.5) continue;
+    expect(new Vector3(0, 0, -0.5).applyMatrix4(beam).distanceTo(from)).toBeLessThan(0.0001);
+    expect(new Vector3(0, 0, 0.5).applyMatrix4(beam).distanceTo(to)).toBeLessThan(0.0001);
+    traces++;
+  }
+  expect(traces).toBeGreaterThan(0);
   o.record({ type: 'blast', weapon: 'firework', at: to, radius: 3.6, charged: true });
   for (let i = 0; i < 3; i++) o.draw(dt, f, cam, []);
   expect(o.light.visible).toBe(true);
