@@ -71,7 +71,7 @@ export class DeliveryProps {
   get parcel() { return this.delivery.parcel; }
   private readonly carbon = originalOrder();
   private readonly pass = railPass();
-  private readonly ticketEnds = { seven: new T.Vector3(), courier: new T.Vector3() };
+  private readonly ticketEnds = { seven: new T.Vector3(), courier: new T.Vector3(), corner: new T.Vector3() };
   private readonly cloth = cloth();
   private bullet = new T.Mesh(new T.BoxGeometry(1, .009, .008), new T.MeshBasicMaterial({ color: 0xffede0 }));
   private debris = new T.InstancedMesh(new T.TetrahedronGeometry(.073), new T.MeshBasicMaterial({ color: 0xf6fcff }), 33);
@@ -90,13 +90,14 @@ export class DeliveryProps {
   handoff(t: number) {
     this.pass.visible = t > -.57 && t < 3.08;
     const a = clamp((t + .57) * 2), b = clamp((t - 1.52) * .74);
-    this.pass.position.set(-75.5 - .244, F + .89 + .186 * a - .28 * b, -31.4 + .28 + .3 * a + .25 * b);
+    this.pass.position.set(-75.5 - .244, F + .89 + .186 * a - .067 * b, -31.4 + .28 + .3 * a + .24 * b);
     this.pass.rotation.set(-.17, -1.4 + .5 * b, .11 - .29 * a, 'YXZ');
     this.pass.rotateX(-.48);
     // The two narrow edges ride the card through the lift and handover.
     const half = this.pass.geometry.parameters.width / 2;
     this.ticketEnds.seven.set(-half, -.026, 0).applyQuaternion(this.pass.quaternion).add(this.pass.position);
-    this.ticketEnds.courier.set(half, .004, 0).applyQuaternion(this.pass.quaternion).add(this.pass.position);
+    this.ticketEnds.courier.set(half - .009, .004, -.005).applyQuaternion(this.pass.quaternion).add(this.pass.position);
+    this.ticketEnds.corner.set(-half + .014, this.pass.geometry.parameters.height / 2, 0).applyQuaternion(this.pass.quaternion).add(this.pass.position);
     return this.ticketEnds;
   }
   unfold(age:number):void {

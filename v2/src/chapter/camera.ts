@@ -215,13 +215,24 @@ export class ChapterScenes {
             left: touch(point(.151 + .06 * cover, 1.21 + .036 * cover, .555 + .095 * cover), [-.08, .06, 1], [.94, .29, .11]),
             weight: reach, lean: .38 + .18 * cover, bow: .09, curl: .41,
           };
-        } else if (ticket > -1.18 && ticket < 3.08) {
+        } else if (ticket > -1.18 && ticket < 3.62) {
           const give = weight((ticket + 1.18) * 1.84, (1.97 - ticket) * 2.17);
-          const take = weight((ticket + .39) * 1.77, (3.08 - ticket) * 1.93);
-          if (give) seven.contact = { right: { ...touch(ends.seven, [-.12, .21, 1], [-.86, .39, .1]), pinch: true },
-            weight: give, lean: .16, curl: .88 };
+          const take = weight((ticket + .39) * 1.77, (3.62 - ticket) * 1.93);
+          if (give) {
+            // Seven steadies the top corner during the lift. Her thumb lets
+            // go first, once she can feel the Courier holding the far edge.
+            const ease = weight((ticket - .36) * 1.47);
+            const release = ease * ease * (3 - 2 * ease);
+            const { x, y, z } = ends.corner;
+            const guide = { x: x + .24 * release, y: y + .08 * release - .117 * release * release, z: z - .18 * release };
+            seven.contact = {
+              right: { ...touch(ends.seven, [-.12, .21, 1], [-.86, .39, .1]), pinch: true },
+              left: { ...touch(guide, [-.58, -.38, .74], [.78, .19, .51], [1, -.39, .12]), pinch: true },
+              weight: give, lean: .38 - .22 * release, curl: .78 - .37 * release,
+            };
+          }
           if (take) hero.contact = { right: { ...touch(ends.courier, [-.35, -.2, -1], [.78, -.57, -.1]), pinch: true },
-            weight: take, lean: .39, curl: .88 };
+            weight: take, lean: .655 + .087 * weight(ticket - 1.57), bow: .07, curl: .9 };
         }
       } else {
         const order = run.data.id === 'last-tuesday';
