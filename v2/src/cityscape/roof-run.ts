@@ -1,6 +1,6 @@
 // The rear of the inhabited gallery adjoins the high walk from the
 // laundry to Kite Ledge. Read the backs and storeys off the actual homes.
-import { Geo, S, V3, NX, PX, NZ } from '../look/geo';
+import { Geo, S, V3, NX, PX, NY, PY, NZ } from '../look/geo';
 import type { Look } from '../look';
 import type { PlaceInput, HomeWall } from '../look/place';
 import { rng, type Rng } from '../look/rng';
@@ -10,7 +10,7 @@ import { PIGEON_ARCADE, STREET } from '../look/street-plan';
 
 const DARK=0x202526, STEEL=0x738179, RUST=0x8c3625, JADE=0x275d51, CLAY=0x965536;
 const ALLOY=0xb8a37d, IRON=0x444343, BLUE=0x315065, SILK=0xd7ba8c;
-const BOTH=[-1,1], WRAP=NX|PX|NZ;
+const BOTH=[-1,1], WRAP=NX|PX|NZ, UPRIGHT=NY|PY|NZ;
 
 // Pipe access bolted to the blind end of the older block. The exhausts
 // vent above the eaves of the kitchen, away from the windows next door.
@@ -50,7 +50,7 @@ function grille(g:Geo,r:Rng,w:number,phone:boolean) {
     g.hex(paint).surf(S.paintedMetal).box(w,.078,.582,0,y,.279,NZ);
     g.hex(ALLOY).box(w,.046,.074,0,y+.03,.58,NZ);
   }
-  for(let j=0;j<=n;j++)g.hex(paint).box(.042,1.711,.042,(j/n-.5)*(w-.081),1.908,.545,NZ);
+  for(let j=0;j<=n;j++)g.hex(paint).box(.042,1.711,.042,(j/n-.5)*(w-.081),1.908,.545,UPRIGHT);
   g.hex(IRON).box(w,.069,.081,0,1.59,.547,NZ);
   if(!phone || r.chance(.44))for(const d of BOTH) {
     g.hex(CLAY).surf(S.stone).box(.361,.274,.265,d*.619,1.214,.332,NZ);
@@ -86,7 +86,7 @@ function balconies(g:Geo,w:HomeWall,phone:boolean) {
       const span=west?16.056:23.94, x=x1-span*.5-.043;
       g.hex(STEEL).surf(S.paintedMetal).box(span,.219,1.24,x,y+.137,z-.578);
       g.hex(DARK).box(span,.138,.16,x,y+.336,z-1.158);
-      for(let j=0;j<=count*2;j++)g.hex(IRON).box(.063,1.131,.071,x+(j/(count*2)-.5)*(span-.094),y+.796,z-1.141);
+      for(let j=0;j<=count*2;j++)g.hex(IRON).box(.063,1.131,.071,x+(j/(count*2)-.5)*(span-.094),y+.796,z-1.141,NY|PY);
       g.hex(JADE).box(span,1.004,.05,x,y+.778,z-1.096);
       g.hex(ALLOY).box(span,.066,.102,x,y+1.329,z-1.143);
     }
@@ -97,14 +97,14 @@ function balconies(g:Geo,w:HomeWall,phone:boolean) {
       g.at(x,y,z-.014,Math.PI);
       const warm=r.chance(.358), tint=r.pick([JADE,IRON,BLUE,STEEL]);
       if(high) {
-        g.hex(DARK).surf(S.paintedMetal).box(2.536,1.967,.073,0,1.699,.031,NZ);
+        g.hex(DARK).surf(S.paintedMetal).rectZ(-1.268,.715,1.268,2.683,.068);
         if(warm)g.color(1.163,.712,.319).surf(S.emissive);
         else g.hex(tint);
         g.rectZ(-1.076,.862,1.076,2.524,.093);
-        g.hex(IRON).surf(S.paintedMetal).box(.097,1.776,.081,0,1.714,.119,NZ);
-        g.box(2.764,.141,.439,0,.797,.193,NZ);
+        g.hex(IRON).surf(S.paintedMetal).rectZ(-.048,.826,.048,2.602,.16);
+        g.box(2.764,.141,.439,0,.797,.193,WRAP);
       } else {
-        glass(g.at(0,.953,0),r,2.087,1.788,phone||k>3,warm);g.pop();
+        glass(g.at(0,.953,0),r,2.087,1.788,phone||k>3,warm,phone||k>3);g.pop();
         if(!rail && (j+2*k)%3===1)grille(g,r,2.315,phone);
         if((j+3*k)%5===0)shade(g,r,2.762);
         if(rail && r.chance(.617)) {
@@ -139,7 +139,7 @@ function towerBack(g:Geo,phone:boolean,east:boolean) {
       const y=k*a.height, lamp=r();
       g.at(x,y,0);
       if(k<(phone?4:6)) {
-        glass(g.at(0,.867,0),r,2.008,1.802,phone,lamp>.433);g.pop();
+        glass(g.at(0,.867,0),r,2.008,1.802,phone,lamp>.433,phone||k>=4);g.pop();
         if((k+i)%4===1)shade(g,r,2.478);
         if((i+k*2)%5===1)grille(g,r,2.246,phone);
       } else {
@@ -152,7 +152,7 @@ function towerBack(g:Geo,phone:boolean,east:boolean) {
           const shift=d>0?.549:-.549;
           g.rectZ(shift-.486,.974,shift+.486,2.565,.103);
         }
-        if(k%4===0)g.hex(STEEL).surf(S.paintedMetal).box(2.511,.125,.426,0,.833,.196,NZ);
+        if(k%4===0)g.hex(STEEL).surf(S.paintedMetal).box(2.511,.125,.426,0,.833,.196,WRAP);
       }
       g.pop();
     }
@@ -181,7 +181,7 @@ function returns(g:Geo,w:HomeWall,phone:boolean) {
     const y=rise*j;
     g.hex(STEEL).surf(S.paintedMetal).box(span,.164,.437,0,y+.103,.171,NZ);
     g.hex(JADE).box(span,.11,.41,0,y-.023,.164,NZ);
-    glass(g.at(.346,y+.873,0),r,2.66,1.939,phone,r.chance(.42));g.pop();
+    glass(g.at(.346,y+.873,0),r,2.66,1.939,phone,r.chance(.42),phone||high);g.pop();
     if(j%3===2) { shade(g.at(.346,y,0),r,3.125);g.pop(); }
   }
   for(const d of BOTH) {

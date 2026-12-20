@@ -13,9 +13,13 @@ const TOP = NY | NZ, END = NX | PX | NZ, BOTH = [-1, 1];
 const ink = [0x824235, 0x1d635b, 0x375368, 0x653723, 0x2c3b34];
 const glazes = [0x365864, 0x537570, 0x362927, 0x27383a, 0x535859];
 
-export function glass(g: Geo, r: Rng, width: number, h: number, phone: boolean, warm: boolean) {
+export function glass(g: Geo, r: Rng, width: number, h: number, phone: boolean, warm: boolean, flush=false) {
   const count = Math.max(2, Math.round(width / .727)), w = width / count;
-  g.hex(DARK).surf(S.rubber).box(width+.087, h+.13, .06, 0, h/2, .032, NZ);
+  // At the rear of high flats no route comes close enough to see the
+  // joints behind the glazing bars. Keep the pane edges and projecting sill.
+  g.hex(DARK).surf(S.rubber);
+  if(flush)g.rectZ(-width*.5-.043,-.065,width*.5+.043,h+.065,.062);
+  else g.box(width+.087, h+.13, .06, 0, h/2, .032, NZ);
   const paint = warm ? WOOD : STEEL, light = r.chance(warm?.72:.62);
   for(let i=0;i<count;i++) {
     const x = (i+.5)*w - width/2, k = r.range(.73, 1.12);
@@ -36,10 +40,16 @@ export function glass(g: Geo, r: Rng, width: number, h: number, phone: boolean, 
       g.hex(r.pick(ink)).surf(S.paintedMetal).box(.159,v,.027,x,v/2+.043,.092,NZ);
       g.hex(BRASS).box(.116,.061,.027,x,v+.052,.092,NZ);
     }
-    g.hex(paint).surf(warm?S.timber:S.paintedMetal).box(.048,h+.077,.068,x-w/2,h/2,.099,NZ);
+    g.hex(paint).surf(warm?S.timber:S.paintedMetal);
+    if(flush)g.rectZ(x-w/2-.024,-.038,x-w/2+.024,h+.038,.133);
+    else g.box(.048,h+.077,.068,x-w/2,h/2,.099,NZ);
   }
-  g.hex(paint).box(.057,h+.077,.077,width/2,h/2,.099,NZ);
-  for (const y of [0, h*.714, h]) g.box(width+.135,.075,.08,0,y,.109,END);
+  if(flush)g.rectZ(width/2-.029,-.038,width/2+.029,h+.038,.137);
+  else g.hex(paint).box(.057,h+.077,.077,width/2,h/2,.099,NZ);
+  for (const y of [0, h*.714, h]) {
+    if(flush)g.rectZ(-width/2-.067,y-.0375,width/2+.067,y+.0375,.149);
+    else g.box(width+.135,.075,.08,0,y,.109,END);
+  }
   g.hex(warm?BRASS:IRON).surf(S.bareMetal).box(width+.189,.067,.148,0,-.068,.086,NZ);
   if(!phone) {
     for(const a of [-.29,.29]) g.box(.067,.113,.095,a*width,-.152,.084,NZ);
