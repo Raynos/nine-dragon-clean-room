@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T18:03:55.279212+00:00",
+  "updated": "2026-12-20T18:08:39.744745+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -452,10 +452,10 @@
         "Through-Tower Station"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype; independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-line-station",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -468,10 +468,10 @@
         "Through-Tower Station"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype; independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-line-station",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -516,10 +516,10 @@
         "Through-Tower Station"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype; independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-line-station",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -532,10 +532,10 @@
         "Through-Tower Station"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "audit existing forms; remaster or extend",
-      "source": null,
+      "scope": "Original canonical static asset prototype; independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-line-station",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -564,10 +564,10 @@
         "Through-Tower Station"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "audit existing forms; remaster or extend",
-      "source": null,
+      "scope": "Original canonical static asset prototype; independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-line-station",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -26852,6 +26852,17 @@
     }
   ],
   "packs": [
+    {
+      "name": "Heron Line: Through-Tower Station canonical kit",
+      "desc": "Five exact remaining Through-Tower Station L1–2 targets: detailed rail carriage with window band and modeled bogies, bench, ballast, decorative signal and staircase. Ten deterministic native-verified near/mid GLBs, 78 geometry controls and 30 matching track seam points per tier; Khronos zero errors/warnings, two NPOT image infos. Static art, not operational rail or city integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-line-station",
+      "status": "canonical target remaster / source checkpoint",
+      "preview": "previews/ultra-heron-line-station-1.webp",
+      "morePreviews": [
+        "previews/ultra-heron-line-station-2.webp",
+        "previews/ultra-heron-line-station-3.webp"
+      ]
+    },
     {
       "name": "Morning Gate: Dragon Gate Square canonical architecture",
       "desc": "Five exact L1–2 Dragon Gate Square catalogue targets: carved River Pearl dragon, sun awning, incense brazier, parcel rack and tiled shade pavilion. 82,462→41,168 triangles, ten byte-identical native/Khronos passes; actual carved relief, recessed bowl and pavilion opening checks. Static standalone art.",
