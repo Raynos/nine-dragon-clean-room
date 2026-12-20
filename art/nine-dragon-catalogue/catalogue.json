@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T21:23:10.075726+00:00",
+  "updated": "2026-12-20T21:24:50.807309+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -7795,10 +7795,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/street-clutter",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ward09-cleansing-cart-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/street-clutter"
+      ]
     },
     {
       "id": "street-clutter.hand-truck",
@@ -11739,10 +11742,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered authored production target, first-pass prototype",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/apothecary",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bai-cao-moon-moth-balance-v2",
       "preview": null,
-      "acceptance": "Editable source, metric bounds, actual rendered evidence, LOD and placement guidance."
+      "acceptance": "Editable source, metric bounds, actual rendered evidence, LOD and placement guidance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/apothecary"
+      ]
     },
     {
       "id": "apothecary.uv-painted-ceramic-apothecary-jar",
@@ -26970,6 +26976,26 @@
   ],
   "packs": [
     {
+      "name": "Bai Cao · Moon Moth balance V2",
+      "desc": "Apothecary suspended pan balance remaster with pierced ornamental beam, four true openings, six linked chains, independent dishes and carved base. Two actual 29,342 / 12,554 triangle GLBs; 29.2 mm hollow pan, 47 native checks each, no validator diagnostics, byte-identical rebuild. Static standalone prop.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bai-cao-moon-moth-balance-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-bai-cao-moon-moth-balance-v2-1.webp",
+      "morePreviews": []
+    },
+    {
+      "name": "Ward 09 · cleansing cart V2",
+      "desc": "One street cleaning cart revision with actual hollow 576 mm tub, two independent lids, and real six-hole wheel dishes. Two native GLBs, 53,800 / 14,972 tris; 9.6-second twin-lid animation, 94°/79° opening, zero sampled lid-to-lid intersections; deterministic, zero Khronos issues. No gameplay logic.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ward09-cleansing-cart-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-ward09-cleansing-cart-v2-1.webp",
+      "morePreviews": []
+    },
+    {
       "name": "Willow Ward · Taiping instrument trolley V2",
       "desc": "Original P0 clinic trolley remaster, distinct native near/mid GLBs with twin mint drawers, four actual caster forks, real basin depth and clinical livery; 23,286 / 10,794 tris, zero Khronos errors/warnings, deterministic empty-directory rebuild. Standalone prop, no integration.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-ward-trolley-v2",
@@ -26977,7 +27003,9 @@
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-willow-ward-trolley-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-willow-ward-trolley-v2-2.webp"
+      ]
     },
     {
       "name": "Rainbird · school satchel V2",
@@ -27003,7 +27031,8 @@
       "preview": "previews/ultra-twin-swallow-noodle-stove-v2-1.webp",
       "morePreviews": [
         "previews/ultra-twin-swallow-noodle-stove-v2-2.webp",
-        "previews/ultra-twin-swallow-noodle-stove-v2-3.webp"
+        "previews/ultra-twin-swallow-noodle-stove-v2-3.webp",
+        "previews/ultra-twin-swallow-noodle-stove-v2-4.webp"
       ]
     },
     {
