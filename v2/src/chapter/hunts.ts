@@ -220,7 +220,11 @@ export class Hunts {
       const afterMa = d === 'vein' && g.log.flag('charge-fired');
       const who = afterMa ? 'chow' : resident, { pos } = g.folk.of(who);
       if (Math.hypot(pos.x - h.x, pos.z - h.z) > 4.1 || Math.abs(pos.y - h.y) > 1.8 || districtAt(pos) !== d) continue;
-      // Leave room to ask just past the story conversation and shop counter.
+      // Pang can hear a request from farther away than he can inspect a
+      // ticket. Do not turn a quest approach into an unrelated interview.
+      // Unstarted side stories still leave a way to ask across the counter.
+      if (g.log.live().some(({quest, step, begun}) => (quest.main || begun) &&
+          (step.goal.do === 'talk' || step.goal.do === 'shop') && step.goal.to === who)) continue;
       add(pos, 4.1, afterMa ? `Ask Chow about ${name}` : `Ask about ${name}`,
         () => g.say(this.report(d), 5), { small: true });
     }

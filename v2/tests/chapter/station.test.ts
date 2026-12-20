@@ -3,7 +3,7 @@ import type { Vec } from '../../src/core/hook';
 import { G_WORLD } from '../../src/core/physics';
 import { fromCar, toCar } from '../../src/core/rides';
 import { read, write } from '../../src/game/save';
-import { freshSave } from '../../src/game/state';
+import { freshSave, testSave } from '../../src/game/state';
 import { SQUARE_Y } from '../../src/ground/atlas';
 import { PLATFORMS } from '../../src/ground/stack-rail';
 import { M } from '../../src/metrics';
@@ -202,3 +202,30 @@ it.each([true, false])('pauses only the rear door for the live rescue, rescued=%
     expect(station.passenger).toBeNull();
   }
 }, 30000);
+
+it('keeps the route to Pang for the ticket, then lets a returning visitor ask about the Night Porter', async () => {
+  const {game} = await walk('load price mission');
+  const id = 'price-on-your-arm', quest = game.log.get(id);
+  const ticket = quest.steps.findIndex(s=>s.goal.do==='talk' && s.goal.to==='pang');
+  expect(ticket).toBeGreaterThan(0);
+  const save = testSave(id)!;
+  save.quests.on[id] = ticket;
+  save.quests.flags.push(...quest.steps.slice(0,ticket).flatMap(s=>s.flag ?? []));
+  const s = await walk('Show the ticket',save);
+  const onApproach = {x:48.33, y:261, z:12.74};
+  s.look.yaw = .704;
+  place(s,onApproach);
+  expect(s.game.log.tracked()?.step.text).toContain('Show Pang the ticket');
+  expect(s.game.prompt).toBeFalsy();
+  // Keep walking into conversation range with no intervening interaction.
+  s.hand.move.y=1;
+  until(s,1.2,()=>!!s.game.prompt?.text.includes('Pang'));
+  s.hand.move.y=0;
+  use(s,'Talk to');
+  expect(s.game.box?.who).toBe('pang');
+  const free = await start();
+  free.look.yaw = .704;
+  place(free,onApproach);
+  use(free,'Ask about Night Porter');
+  expect(free.game.note).toContain('Night Porter');
+});
