@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest';
 import * as THREE from 'three/webgpu';
-import { Skin } from '../src/cityscape/faces';
+import { Skin, type Face } from '../src/cityscape/faces';
+import { framing } from '../src/cityscape/relief';
 import { highStreet, liftHeight } from '../src/cityscape/high-street';
 import { platform } from '../src/cityscape/viaduct';
 import { PLATFORMS } from '../src/ground/stack-rail';
@@ -42,12 +43,14 @@ it('lands the lifted crate on both hatches with a clear traverse', () => {
   }
 });
 
+const trainViews = [
+  { ...KITE.roof, y: KITE.roof.y + 1.65 }, { ...KITE.roof, y: KITE.roof.y + 2.65 },
+  { x: 74.45, y: 334.67, z: -57.8 }, KITE.sky,
+];
+
 it('keeps the whole bend in sight from the roof, the shutter and the second kite', () => {
   const skin = new Skin();
-  for (const from of [
-    { ...KITE.roof, y: KITE.roof.y + 1.65 }, { ...KITE.roof, y: KITE.roof.y + 2.65 },
-    { x: 74.45, y: 334.67, z: -57.8 }, KITE.sky,
-  ]) {
+  for (const from of trainViews) {
     for (let x = -6; x <= 16; x++) {
       const z = KITE.frame.z + Math.min(0, x - 6) * 18.6 / 22;
       for (let i = 0; i <= 400; i++) {
@@ -56,6 +59,29 @@ it('keeps the whole bend in sight from the roof, the shutter and the second kite
           throw new Error(`train at ${x} obscured from ${from.y} m at ${t}`);
       }
     }
+  }
+});
+
+it('keeps the new galleries and long girders clear of the shutter and umbrella flight', () => {
+  const faces: Face[] = [], cast = new THREE.Raycaster();
+  new Skin().each(f => faces.push(f));
+  for (const phone of [true, false]) {
+    const mesh = framing(faces, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }), phone);
+    const sight = (from: THREE.Vector3, to: THREE.Vector3) => {
+      cast.far = from.distanceTo(to);
+      cast.set(from, to.sub(from).normalize());
+      const hit = cast.intersectObject(mesh)[0];
+      if (hit) throw new Error(`Blocked by overhead steelwork at ${hit.point.toArray()}`);
+    };
+    for (const from of trainViews) for (let x = -6; x <= 16; x++) {
+      const z = KITE.frame.z + Math.min(0, x - 6) * 18.6 / 22;
+      sight(new THREE.Vector3(from.x, from.y, from.z), new THREE.Vector3(x, 264, z));
+    }
+    for (let angle = 0; angle < 2 * Math.PI; angle += Math.PI / 12) {
+      const x = 65 + 2.4 * Math.cos(angle), z = -52.9 + 2.4 * Math.sin(angle);
+      sight(new THREE.Vector3(x, 262, z), new THREE.Vector3(x, 334.5, z));
+    }
+    sight(new THREE.Vector3(72, 331.65, -54.57), new THREE.Vector3(57.5, 497, 12.5));
   }
 });
 

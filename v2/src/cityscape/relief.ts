@@ -4,6 +4,7 @@
 import * as THREE from 'three/webgpu';
 import { Geo, S, NX, NZ, PX, PY } from '../look/geo';
 import { hash3, rng, type Rng } from '../look/rng';
+import { streetSet } from '../look/ranges';
 import { along, type Face } from './faces';
 
 const RAIL = 0x3c4648, STEEL = 0x61635e;
@@ -91,12 +92,109 @@ function ducts(g: Geo, f: Face, r: Rng): void {
   }
 }
 
+// The spanning blocks over Square and the bend in the rail are visible
+// from much farther away than an individual balcony. Use one continuous
+// set of girders here, even when standing at the far end of the street.
+function longSpan(f: Face): boolean {
+  if (f.n[1] !== -1 || f.w * f.h < 60) return false;
+  const [x, y, z] = along(f, f.w / 2, f.h / 2);
+  return y >= 270 && y <= 330 && x >= -45 && x < 80 && z >= -90 && z <= 41
+    && (f.at[0] >= -48 || f.at[2] >= -16 || f.at[2] + f.h <= -42);
+}
+
+function girders(g: Geo, f: Face, r: Rng, phone: boolean): void {
+  // The local X axis runs along the deck. Flip the long, narrow ones so
+  // the joists always cross the shorter span. Local +Z is down.
+  const w = Math.max(f.w, f.h), h = Math.min(f.w, f.h);
+  g.at(...f.at, 0, Math.PI / 2);
+  if (f.w < f.h) g.at(f.w, 0, 0, 0, 0, Math.PI / 2);
+  const paint = r.pick([0x77534a, 0x85503c, 0x4e635d, 0x60676a, 0x7d6c5c]);
+  const beam = r.pick([0x394044, 0x4c4846, 0x4b4642]);
+  for (const j of [.31, h - .31]) {
+    g.hex(beam).box(w, .32, .69, w / 2, j, .318, NZ);
+    g.hex(paint).box(w, .572, .13, w / 2, j, .71, NZ);
+  }
+  const pipe = r.chance(.5) ? 1.37 : h - 1.37;
+  const drop = r.chance(.5) ? .9 : .78;
+  g.hex(r.pick([0xa54228, 0x938376, 0x4e796e])).box(w, .304, .307, w / 2, pipe, drop);
+  if (!phone) g.hex(STEEL).box(w, .161, .157, w / 2, pipe + .412, drop);
+  const n = Math.ceil(w / 5);
+  for (let j = 0; j < n; j++) {
+    const x = (j + .5) * w / n;
+    g.hex(beam).box(.236, h - .77, .562, x, h / 2, .258, NZ);
+    if (!phone) g.hex(paint).box(.438, h - .62, .121, x, h / 2, .581, NZ);
+    g.hex(RAIL).box(.188, .938, drop + .196, x, pipe + .161, (drop + .196) / 2, NZ);
+    if (j % 2 === 0) {
+      const y = pipe < h / 2 ? h - 1.61 : 1.61;
+      g.hex(0x323332).box(.614, 1.93, .281, x, y, .659);
+      g.surf(S.emissive).color(1.56, .962, .462)
+        .rectZ(x - .149, y - .833, x + .149, y + .833, .806).surf(S.concrete);
+    }
+  }
+  if (f.w < f.h) g.pop();
+  g.pop();
+}
+
+// Galleries on the high faces looking back towards Siu's Roof. The floor
+// spacing follows the actual window bays of each wall. Break long runs at
+// different floors and leave the two walls of the lived-in yard to its kit.
+function gallery(g: Geo, f: Face, r: Rng, phone: boolean): void {
+  const [x, y, z] = along(f, f.w / 2, f.h / 2);
+  if (f.n[1] || f.w < 10 || f.h < 15 || y <= 333 || y >= 419
+    || (72 - x) * f.n[0] + (-54 - z) * f.n[2] <= 0
+    || Math.hypot(x - 72, z + 54) > 94) return;
+  if (f.at[1] < 350 && (x === 90 && Math.abs(z + 67) < 16 || z === -80 && Math.abs(x - 78) < 15)) return;
+  g.at(...f.at, yawOf(f));
+  const n = bays(f.h), h = f.h / n, w = f.w;
+  const paint = r.pick([0x7e453d, 0x44605e, 0x9a6c49, 0x7c805f, 0x977967]);
+  const x0 = r.chance(.5) ? .62 : w - .62;
+  const run = r.int(3, 5);
+  g.hex(0x3e3b39).box(.48, f.h, .593, x0, f.h / 2, .29, NZ);
+  g.hex(paint).box(.314, f.h, .383, x0, f.h / 2, .694, NZ);
+  for (let j = r.int(0, 2); j < n; j += run) {
+    const a = j * h, gap = w * r.range(.57, .91);
+    const l = x0 < 1 ? 0 : w - gap;
+    g.hex(0x59514c).box(w, .443, .715, w / 2, a + .222, .35, NZ);
+    g.hex(0xcfb89b).box(gap, .185, 1.057, l + gap / 2, a + .46, .522, NZ);
+    g.hex(paint).box(gap, .73, .133, l + gap / 2, a + .898, .964, NZ);
+    g.hex(RAIL).box(gap, .126, .206, l + gap / 2, a + 1.309, .962, BEAM);
+    if (!phone) {
+      const count = Math.ceil(gap / 5.2);
+      for (let i = 0; i <= count; i++) {
+        const p = l + .118 + i * (gap - .236) / count;
+        g.hex(RAIL).box(.169, 1.24, .178, p, a + .721, .962, NZ);
+      }
+    }
+    if (r.chance(.58)) {
+      const mid = l + gap / 2;
+      g.hex(r.pick(BANNER)).at(mid, a + h - .334, .49, 0, .19)
+        .box(gap, .124, 1.088, 0, 0, 0, BEAM).pop();
+      g.surf(S.emissive).color(1.44, .84, .336)
+        .rectZ(l + .221, a + h - .529, l + gap - .221, a + h - .439, 1.037).surf(S.concrete);
+    }
+  }
+  g.pop();
+}
+
+export function framing(faces: Face[], material: THREE.Material, phone: boolean): THREE.Mesh {
+  const g = new Geo();
+  for (const f of faces) {
+    if (longSpan(f)) girders(g, f, rng(hash3(...f.at) * 1e4), phone);
+    else if (!f.n[1] && f.w >= 10 && f.h >= 15 && f.at[1] + f.h > 333)
+      gallery(g, f, rng(hash3(...f.at) * 1e4), phone);
+  }
+  const mesh = streetSet(g.build(), material);
+  mesh.name = 'High galleries and overhead mains';
+  mesh.matrixAutoUpdate = false;
+  return mesh;
+}
+
 export interface DistrictDetail { mesh: THREE.Mesh; box: THREE.Box3 }
 export function details(faces: Face[], material: THREE.Material, phone: boolean): DistrictDetail[] {
   const groups = new Map<string, Face[]>();
   for (const f of faces) {
     const [x, y, z] = along(f, f.w / 2, f.h / 2);
-    if (x < -135 || x > 135 || z < -105 || z > 140 || y > 333 || y < 167 || f.n[1] > 0) continue;
+    if (x < -135 || x > 135 || z < -105 || z > 140 || y > 333 || y < 167 || f.n[1] > 0 || longSpan(f)) continue;
     const pad = 1.15;
     // Keep tower fronts above S1 and the base of the freight run intact.
     if (x + Math.abs(f.u[0]) * f.w / 2 > -115 - pad && x - Math.abs(f.u[0]) * f.w / 2 < -50 + pad

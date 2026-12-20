@@ -8,7 +8,7 @@ import { attribute, cameraPosition, dot, exp, float, fract, length, max, min, mi
 import { bakeNoise } from '../look/noise';
 import { Skin, along, type Face } from './faces';
 import { paint } from './paint';
-import { bays, details, type DistrictDetail } from './relief';
+import { bays, details, framing, type DistrictDetail } from './relief';
 import { landmarks } from './landmarks';
 import { highStreet, liftHeight } from './high-street';
 import { highPort, movePort } from './high-port';
@@ -165,6 +165,7 @@ export class Skyline {
     this.marks = landmarks(inside, trim, phone, look?.atlas);
     this.group.add(this.marks.marks, this.marks.fan, this.marks.skyline);
     if (this.marks.signs) this.group.add(this.marks.signs);
+    this.group.add(framing(inside, trim, phone));
     for (const d of this.pieces) this.group.add(d.mesh);
     this.update({ x: -104, y: 252, z: -28.5 }, 0);
     scene.add(this.group);
