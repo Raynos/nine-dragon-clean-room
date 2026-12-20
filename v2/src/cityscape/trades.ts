@@ -2,9 +2,10 @@
 // the way down. Local +Z is the customer side of a stall.
 import * as THREE from 'three/webgpu';
 import { Geo, S, V3 } from '../look/geo';
-import { BARROWS, BOLTS, DRUMS, POSTS, clothY, rampY } from '../places/stack/market';
+import { BARROWS, BOLTS, DRUMS, POSTS, TAILORS, clothY, rampY } from '../places/stack/market';
 import { AMBER, BOTH, garment, JADE, LINEN, OXIDE, STEEL, TIMBER } from './hoist';
 import { ivy } from './yard';
+import { sewingTable } from './tailors';
 import { dining } from './dining';
 
 const PI = Math.PI, NIGHT = 0x202a2b, BRASS = 0xb49148, BLACK = 0x34231f;
@@ -18,6 +19,7 @@ export function textiles(g: Geo, phone: boolean) {
       if (d < 0 && z > 47 && z < 55) continue;
       g.at(-88 - d * 3.31, y, z, d * PI / 2);
       const seed = 19 * i + d + 1;
+      const tailor = TAILORS.find(t => t.row === i && t.side === -d);
       g.hex(BLACK).box(4.566, 3.09, 0.113, 0, 1.031, -0.531);
       g.hex(TIMBER).box(4.55, 1.024, 1.172, 0, 0.103);
       for (const x of [-2.211, 2.211]) {
@@ -30,7 +32,9 @@ export function textiles(g: Geo, phone: boolean) {
       }
       g.surf(S.emissive).color(1.99, 1.217, 0.451).box(3.951, 0.023, 0.063, 0, 2.427, 0.449).surf(S.concrete);
       // Standing wooden cores with paper twine, and folded stock above.
+      if (tailor) sewingTable(g, tailor.work, phone);
       for (let j = 0; j < 10; j++) {
+        if (tailor && j >= 2 && j <= 7) continue;
         const u = seed + j, x = (j - 4.5) * 0.421, r = 0.147 + 0.047 * rand(u);
         const h = 0.817 + 0.352 * rand(u + 3), paint = SILK[u % SILK.length];
         g.at(x, 0.512, j % 2 ? 0.109 : 0.297, 0, -0.097 * rand(u), 0.088 * (rand(u + 10) - 0.5));

@@ -28,6 +28,12 @@ export const GLASS = [
 // awning at each change in grade. Leave the way beside the rail open.
 export const BARROWS = [-54.92, -49.3, -43.68, -38.06, -32.44, -26.82];
 export const BOLTS = [23.73, 28.97, 34.21, 39.45, 44.69, 50.94, 58.24, 63.48, 68.72];
+// Side is east (+1) or west (-1) of the aisle. Each worktop and the
+// person working at it share one row of the cloth stalls.
+export const TAILORS = [
+  { side: -1, row: 1, who: 'girl', work: 'sewing' },
+  { side: 1, row: 3, who: 'auntie', work: 'cutting' },
+] as const;
 export const POSTS = [
   ...Array.from({ length: 6 }, (_, i) => [-94.532 + 6.437 * i, 11.313, 3.884]),
   ...[-92.13, -84.01, -70.89, -58.31].map(x => [x, 19.71, 4.197]),

@@ -3,6 +3,8 @@ import type { Teller } from '../../src/audio/voices/teller';
 import { ORDER, type District } from '../../src/ground/atlas';
 import type { Live } from '../../src/town/crowd';
 import { NEIGHBOURS, type LocalEvents } from '../../src/town/neighbours';
+import { BOLTS, TAILORS } from '../../src/places/stack/market';
+import { ESCAPE } from '../../src/places/stack/escape';
 import { STREET_LINES, TALK } from '../../src/town/lines';
 import { settle } from '../../src/town/settle';
 import { stackLives } from '../../src/town/stack-lives';
@@ -36,6 +38,37 @@ it.each(ORDER)('the %s neighbours can get to work, take shelter and get home', d
       round += secs + who.walks[i].length / who.pace;
     }
     expect(round).toBeCloseTo(180);
+  }
+});
+
+it('keeps Cloth Way active between Gate Hall and the steps and clear at Han’s shutter', () => {
+  const market = stackLives().find(life => life.place === 'west-market')!;
+  const street = settle(market, nav).residents.filter(r => r.id.includes('/silk-'));
+  expect(street).toHaveLength(8);
+  for (const {side,row} of TAILORS) {
+    const cutter = street.find(r => r.id.endsWith('cutter-' + row))!;
+    const {spot} = cutter.stops[0];
+    expect(spot.job).toBe('sell');
+    expect(Math.sin(spot.face)).toBe(side);
+    expect(spot.z).toBe(BOLTS[row]);
+    expect(cutter.walks).toHaveLength(0);
+  }
+  const buyers = street.filter(r => r.id.includes('-buyer-'));
+  expect(buyers).toHaveLength(3);
+  expect(buyers.every(r => r.walks.length === 3)).toBe(true);
+  const haulers = street.filter(r => r.carries === 'carry');
+  expect(haulers).toHaveLength(3);
+  for (const r of haulers) {
+    expect(r.walks).toHaveLength(2);
+    expect(r.walks.every(w => w.length > 48)).toBe(true);
+  }
+  for (const r of street) {
+    for (const {spot} of r.stops) expect(nav.nearest(spot,.6),r.id).toBeTruthy();
+    for (const {pts} of r.walks) for (let i = 0; i < pts.length; i += 4) {
+      const x = pts[i], y = pts[i+1], z = pts[i+2];
+      expect(nav.nearest({x,y,z}, .5),r.id).toBeTruthy();
+      expect(Math.hypot(x-ESCAPE.han.x,z-ESCAPE.han.z)).toBeGreaterThan(4);
+    }
   }
 });
 

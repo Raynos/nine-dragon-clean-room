@@ -1,4 +1,5 @@
 import { DISTRICTS, ORDER, legs, onFloor, point, world, type District } from '../ground/atlas';
+import { BOLTS, clothY, TAILORS } from '../places/stack/market';
 import { STREET } from '../ground/stack';
 import { PLATFORMS } from '../ground/stack-rail';
 import type { At, LifeSpot, LifeWay, PlaceLife } from './spots';
@@ -139,6 +140,35 @@ function lives(d: District): PlaceLife {
     lane(f, 'strollers', Math.max(3, Math.round(Math.max(x1 - x0, z1 - z0) / 6)), to(.12), to(.88));
     stop(f + '-stand', floor(f, .24, .71), 'buy', Math.PI);
     stop(f + '-chat', floor(f, .75, .29), 'buy', 0);
+  }
+  if (d === 'market') {
+    // A person handling stock stands on the downhill side of the counter.
+    // Leave the centre to the yokes and the last bend to Han's shutter.
+    const along = (x:number, z:number) => world([x, clothY(z), z]);
+    const rack = (side:number, row:number, shift = 0) => along(-88 + side * 2.08, BOLTS[row] + shift);
+    for (const { side, row, who } of TAILORS) {
+      stop('silk-cutter-' + row, along(-88+side*2.24, BOLTS[row]), 'sell', side * Math.PI/2, {who, group:'silk-' + row});
+    }
+    // Three trips from a favoured bolt to a second colour and back via a
+    // different rack. A shopper can be away when the Courier doubles back.
+    for (const [i,[who,side,home,first,last,offset]] of ([
+      ['granny', 1, 0, 2, 4, 30], ['girl', -1, 3, 1, 0, 122], ['man', 1, 4, 3, 5, 154],
+    ] as const).entries()) {
+      stop('silk-buyer-' + i, rack(side, home), 'stand', side * Math.PI/2, {
+        who, group:'silk-' + home, routine:{offset, errands:[
+          {at:rack(-side,first,-1.37), facing:-side*Math.PI/2, secs:14, doing:'buy'},
+          {at:rack(-1,last), facing:-Math.PI/2, secs:18, doing:'buy'},
+        ]},
+      });
+    }
+    // Both ends disappear round a corner. Follow the breaks in grade at
+    // the gate and the landing before climbing the fishmongers' stair.
+    const route: At[] = [
+      world([-81,5,16.6]), world([-87.8,5,16.6]), world([-88,5,20]),
+      ...line(along(-88,20),along(-88,50)).slice(1),
+      world([-88,2,52.5]), world([-84,2,52.5]), world([-79,4.5,52.5]),
+    ];
+    ways.push({id:place + '/silk-haul', who:'porters', people:3, points:route, loop:false});
   }
   return { place, spots, ways };
 }
