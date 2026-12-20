@@ -20,6 +20,9 @@ interface Way { start: P3; legs: Leg[]; facings: Facing[]; height: number }
 /** what a body is told each frame: the same names as HeroState (hero/state.ts) */
 export interface ActorPose {
   pos: P3; facing: number; vel: P3;
+  seat?: number;
+  down?: import('../hero/state').HeroState['down'];
+  low?: boolean;
   lookAt: P3 | null; gaze: P3 | null;
   /** the gesture and the seconds since it began; the rig knows how long it lasts unless `for` says */
   action: { name: string; t: number; for?: number } | null;

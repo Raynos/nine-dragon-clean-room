@@ -12,6 +12,7 @@ import type { Figure } from './view';
 
 /** the part of game/game.ts that the street reads */
 export interface Story {
+  chapter?: { staged: ReadonlyMap<string, import('../scene/score').ActorPose & { talk: number }> } | null;
   riding?: unknown;
   fight: { foes: readonly { alive: boolean; awake: boolean; pos: Vec }[] };
   /** people of something that happens on the way (game/moments.ts) */
@@ -33,7 +34,8 @@ const PERSON = 1.7, GOAL = 2.2, SCENE = 8;
 
 /** Who they are, where the street may not choose: 0 man to 1 woman, years, and the height of a child. quests/lines.ts says how they sound */
 const WHO: Readonly<Record<string, { sex: number; age: number; height?: number }>> = {
-  shan: { sex: 0, age: 27 }, qiao: { sex: 0, age: 52 }, mei: { sex: 1, age: 42 },
+  shan: { sex: 0, age: 27, height: 1.76 }, qiao: { sex: 0, age: 52, height: 1.72 }, mei: { sex: 1, age: 42, height: 1.61 },
+  ling: { sex: 1, age: 19, height: 1.58 },
   guard: { sex: 0, age: 31 }, diver: { sex: 1, age: 34 }, tenant: { sex: 1, age: 65 },
   seven: { sex: 1, age: 64 }, pang: { sex: 0, age: 55 }, yee: { sex: 0, age: 74 }, ho: { sex: 0, age: 54 }, chow: { sex: 0, age: 45 }, ma: { sex: 1, age: 55 },
   porter: { sex: 0, age: 63 }, onlooker: { sex: 1, age: 56 },
@@ -78,7 +80,14 @@ export function cast(g: Story, hero: Pick<Walker, 'pos'>, teller: Pick<Teller, '
   const { now } = teller, says = now && line(now.id).who, h = hero.pos, out: Figure[] = [], box = g.box, said = box?.now?.who ?? null;
   const all: readonly Passer[] = [...g.folk.bodies, ...(g.moments?.people ?? [])];
   for (const { person: { id }, pos, facing, walking, pace, holds, on, look, job, plain, sex, age } of all) {
-    if (SCENES.has(id)) continue;
+    if (SCENES.has(id) && (!g.chapter || id === 'yeung')) continue;
+    const a = g.chapter?.staged.get(id);
+    if (a) {
+      out.push({ key: id, pos: a.pos, facing: a.facing, pace: Math.hypot(a.vel.x, a.vel.z),
+        look: a.lookAt, gaze: a.gaze, face: a.face, talk: a.talk, action: a.action as Figure['action'],
+        seat: a.seat, job: a.seat ? 'sit' : a.low ? 'duck' : null, down: a.down, ...WHO[id] });
+      continue;
+    }
     const f: Figure = { key: id, pos, facing, pace: walking ? pace ?? WALK : 0, ...WHO[id] };
     if (plain) Object.assign(f, { plain, sex, age });
     if (on) f.on = on;

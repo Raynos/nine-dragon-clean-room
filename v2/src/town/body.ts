@@ -72,7 +72,7 @@ export class Body {
   give(who: string): void { this.who = who; this.age = 0; this.due = 0; this.on = null; this.now = this.job; this.full = 1; this.fresh = true; }
   update(dt: number, close: boolean): void {
     const { st } = this, was = st.mode;
-    st.mode = modeOf(this.job);
+    st.mode = st.down ? 'down' : modeOf(this.job);
     // (whoever is handed a body sits there already: nobody sits down as they come into sight)
     if (this.fresh && (st.mode !== 'move' || was !== 'move')) this.settle(0.6);
     this.fresh = false;

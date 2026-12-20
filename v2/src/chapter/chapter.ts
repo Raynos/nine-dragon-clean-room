@@ -12,6 +12,8 @@ export const MEMORY = ['mei-safe', 'shan-fm', 'shan-roof', 'shan-climb', 'shan-s
 
 /** One instance belongs to one save. Absolutely no wall-clock timers. */
 export class Chapter {
+  /** For this frame only. The street keeps the actor, the shot directs the performance. */
+  staged = new Map<string, import('../scene/score').ActorPose & { talk: number }>();
   readonly shan: Partner;
   constructor(readonly g: Game) {
     this.shan = new Partner(g);
@@ -23,6 +25,7 @@ export class Chapter {
   }
   tick(look: Look): void {
     const { g } = this, { log, fight, hero } = g;
+    if (g.framed) return;
     this.shan.tick(look);
     if (fight.dens.cleared(COLLECTOR) && !log.flag('mei-safe')) {
       log.raise('mei-safe'); g.earn(7);

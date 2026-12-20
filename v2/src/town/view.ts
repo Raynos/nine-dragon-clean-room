@@ -56,6 +56,7 @@ export interface Figure {
   pace: number;
   /** what they look at */
   look?: Vec | null;
+  gaze?: Vec | null;
   /** HeroState's */
   talk?: number; face?: FacePose | null; action?: HeroState['action'];
   /** over 0: they are the one speaking, a line with a voice or without; somebody is speaking to them (hero/state.ts) */
@@ -66,6 +67,7 @@ export interface Figure {
   job?: Job | null;
   /** what they sit on, over the floor (m) */
   seat?: number;
+  down?: HeroState['down'];
   /** who they are, when the street may not choose: 0 man to 1 woman, and years */
   sex?: number; age?: number; /** m */ height?: number;
   /** the pose of what carries them, if something does: they and their feet go along with it */
@@ -324,11 +326,12 @@ export class TownView {
     if (b.age++ > 1 && (this.frame + b.hero.group.id) % every) { group.position.set(s.pos.x, s.pos.y, s.pos.z); group.rotation.y = s.facing; return; }
     st.vel.x = walks ? s.vel.x : 0; st.vel.z = walks ? s.vel.z : 0;
     st.lookAt = f.look ?? null;
-    st.action = f.action ?? null; st.talk = f.talk ?? 0; st.face = f.face ?? null; st.speak = f.speak ?? 0; st.listen = f.listen ?? 0; st.stare = f.stare ?? 0; st.gaze = f.stare ? st.lookAt : null;
+    st.action = f.action ?? null; st.talk = f.talk ?? 0; st.face = f.face ?? null; st.speak = f.speak ?? 0; st.listen = f.listen ?? 0; st.stare = f.stare ?? 0; st.gaze = f.gaze ?? (f.stare ? st.lookAt : null);
     // (sitting still over a moving saddle: only the wind says that they go)
     st.wind = riding ? { x: -s.vel.x, y: 0, z: -s.vel.z } : null;
     b.job = riding ? f.job! : f.pace > 2.6 ? (f.job === 'parcel' ? 'parcel' : null) : f.pace > 0.25 && f.job !== 'carry' && f.job !== 'parcel' ? null : (f.job ?? null);
     st.seat = f.seat;
+    st.down = f.down ?? null;
     b.update(Math.min(0.1, b.due), far < 14);
     b.due = 0;
   }

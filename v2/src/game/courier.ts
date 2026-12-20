@@ -78,7 +78,7 @@ export class CourierBody {
     // (beaten, he goes down on a knee and over; let up, he is on his feet again in RISES)
     const beaten = this.lain >= 0 && !acted && h.grounded;
     return {
-      pos: feet, facing: h.facing, vel: h.vel, grounded: h.grounded, mode: beaten ? 'down' : h.st, sprinting: h.sprinting, hookTarget: h.zip?.a ?? h.hook ?? null,
+      pos: feet, facing: h.facing, vel: h.vel, grounded: h.grounded, mode: beaten ? 'down' : acted?.low ? 'cower' : acted?.seat ? 'sit' : h.st, seat: acted?.seat, sprinting: h.sprinting, hookTarget: h.zip?.a ?? h.hook ?? null,
       down: beaten ? { t: this.lain, up: this.up, knee: true } : null,
       armed: !acted && fighter.drawn === 'melee' && this.since < OUT, action,
       // (struck, he goes with the blow, away from whoever struck it)

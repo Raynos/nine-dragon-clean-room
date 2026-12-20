@@ -277,7 +277,7 @@ export class Game {
     const on = this.rides.carrying, h = this.hero, last = this.top;
     if (on?.onTop) {
       // (there are beams over the rail on the other ways: the driver goes with nobody up there but after the thief)
-      if (on.at !== null && !this.moments.roof?.goes) { on.dwell({ least: 2 }); if ((this.upT += M.tick) > 2.5) { this.upT = -9; this.say('Step down. The train waits for you'); } } else this.upT = 0;
+      if (on.at !== null && !this.moments.roof?.goes && !this.fight.train.active) { on.dwell({ least: 2 }); if ((this.upT += M.tick) > 2.5) { this.upT = -9; this.say('Step down. The train waits for you'); } } else this.upT = 0;
       // (the platform they came from; once it stands at another, that one)
       const i = on.at ?? (last?.r === on ? null : this.nearestStop(on)), place = i === null ? null : handCity()?.places.find((p) => p.name === on.spec.stops[i].id);
       if (place) this.top = { r: on, at: this.at(known(`${place.id}:platform`) ? `${place.id}:platform` : `${place.id}:station`) };

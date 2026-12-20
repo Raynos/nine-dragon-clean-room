@@ -58,6 +58,7 @@ import { Game } from './game';
 import { Hints } from './hints';
 import { GameHud } from './hud';
 import { Keeper, settleIn } from './save';
+import { ChapterScenes } from '../chapter/camera';
 import { CityScenes } from './scenes';
 import { G_WORLD } from '../core/physics';
 import { MomentView } from './moment-view';
@@ -111,7 +112,7 @@ export function choices(b: Begin, q: URLSearchParams, start: () => void): Choice
 }
 
 
-export interface Stage { view: View; /** the street's people, who draw the quests' own as well */ town: Town | null; dress: CityDress | null; phone: boolean; begin: Begin; scene: THREE.Scene; camera: THREE.PerspectiveCamera; place: Place; hero: Mover; rides: Rides; cam: SpringCamera; input: Input; sound: PageSound; q: URLSearchParams }
+export interface Stage { view: View; /** the street's people, who draw the quests' own as well */ town: Town | null; dress: CityDress | null; lights?: import('../look/placed').PlaceLook; phone: boolean; begin: Begin; scene: THREE.Scene; camera: THREE.PerspectiveCamera; place: Place; hero: Mover; rides: Rides; cam: SpringCamera; input: Input; sound: PageSound; q: URLSearchParams }
 
 /** letters to a line of the street's talk, two lines at once (ui/skin.css, .bark) */
 const STREET_ACROSS = 42;
@@ -132,7 +133,7 @@ export class Play {
   private readonly folk: FolkView;
   private readonly lift: LiftView;
   private readonly body: CourierBody;
-  private readonly scenes: CityScenes;
+  private readonly scenes: CityScenes | ChapterScenes;
   private readonly grow: GrowView;
   private readonly loot: LootView;
   private readonly moments: MomentView;
@@ -163,7 +164,8 @@ export class Play {
       return p && w ? { eyes: { x: p.pos.x, y: p.pos.y + 0.93 * (tallOf(p.person.id) ?? 1.7), z: p.pos.z }, mine: w.who === 'courier' } : null;
     }, (face) => teller.now && LINES[teller.now.id]?.who === 'courier' ? teller.mouth(face, s.sound.audio.latency) : 0);
     view.onPose = (m, feet, _shown, k) => { dress?.walked(feet, m.grounded); const lens = this.seen!, acted = this.scenes.draw(this.dt, this.k, feet, lens); this.stands(feet, acted, k); };
-    this.scenes = new CityScenes({ game: this.game, scene, place: s.place, hero, cam, rides: s.rides, sound: s.sound, dress, phone });
+    this.scenes = this.game.chapter ? new ChapterScenes(s, this.game, body)
+      : new CityScenes({ game: this.game, scene, place: s.place, hero, cam, rides: s.rides, sound: s.sound, dress, phone });
     this.grow = new GrowView(scene);
     // (one sound for a handful, not one for each coin)
     let rang = -1;
@@ -277,7 +279,7 @@ export class Play {
   /** one tick of everybody. The rides' turn is game.turned */
   tick(): void {
     const { input, cam, hero } = this.s, { game } = this;
-    this.scenes.tick();
+    this.scenes.tick(Math.hypot(input.move.x, input.move.y) > .1);
     input.rangedMode = game.fight.fighter.drawn === 'ranged';
     game.fight.thumb = input.device !== 'desktop';
     // at the very start, and after a fall, look the way to go
