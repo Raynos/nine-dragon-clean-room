@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T21:35:42.786947+00:00",
+  "updated": "2026-12-20T21:40:34.394779+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -11134,10 +11134,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/transit-shelters",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-reed-bench-v2",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/transit-shelters"
+      ]
     },
     {
       "id": "transit-shelters.bilingual-timetable-pole",
@@ -27009,14 +27012,28 @@
   ],
   "packs": [
     {
-      "name": "Rainwell L-07 · utility ladder V2",
-      "desc": "Existing balcony-access ladder remastered with 13 preserved grip centers, 12 original wall anchors, realistic mounting details and revised landing aperture. Two actual 16,738 / 7,054 triangle GLBs; 118 native BVH controls and 275 clear vertical-route probes per tier, resolving original blocked exit sample. Zero validator issues, byte-identical rebuild; static game art, not physical safety certification. Follow-up close-up QA found small faces in 54/111 decorative deck perforation edge probes; route remains clear. Prototype flagged for correction, not visual approval.",
+      "name": "Rain Reed · perforated transit bench V2",
+      "desc": "Existing transit shelter bench revised into two individually curved punched shells with 236 genuine perforations, shaped walnut handholds and maker plate. Two actual 34,608 / 18,560 triangle GLBs; 236 open plus 236 neighboring solid controls each tier; exact old foot centers and footprint. Byte-identical rebuild, zero Khronos issues. Static standalone art.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-reed-bench-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-rain-reed-bench-v2-1.webp",
+      "morePreviews": []
+    },
+    {
+      "name": "Rainwell L-07 · utility ladder V2.1",
+      "desc": "Existing balcony-access ladder remastered; 13 grip centers, 12 original wall anchors, clear landing exit. V2.1 corrects decorative deck perforation face errors: 0/111 false edge hits, all 246 near/89 mid true holes passed 9,102/3,293 surface probes, 229 whole-model controls and 275 route rays per tier. Original V2 remains archived; V2.1 recommended. Corrected native hero and before/after now verified; static art, not physical safety certification.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainwell-service-ladder-v2",
-      "status": "V2 revision / decorative perforation correction pending",
+      "status": "V2.1 corrected revision / verified near and mid",
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-rainwell-service-ladder-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-rainwell-service-ladder-v2-2.webp",
+        "previews/ultra-rainwell-service-ladder-v2-3.webp",
+        "previews/ultra-rainwell-service-ladder-v2-4.webp"
+      ]
     },
     {
       "name": "Harbour Vision 78 · television and media console V2",
@@ -27042,7 +27059,8 @@
       "actualGLBCount": 2,
       "preview": "previews/ultra-vein-four-inspection-landing-v2-1.webp",
       "morePreviews": [
-        "previews/ultra-vein-four-inspection-landing-v2-2.webp"
+        "previews/ultra-vein-four-inspection-landing-v2-2.webp",
+        "previews/ultra-vein-four-inspection-landing-v2-3.webp"
       ]
     },
     {
