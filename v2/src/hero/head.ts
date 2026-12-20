@@ -180,7 +180,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
   };
 
   // ---- columns: dense on the face, sparse behind
-  const nu = Math.max(24, Math.round((q >= 0.6 ? 86 : 72) * q / 2) * 2);
+  const nu = Math.max(24, Math.round((q >= 0.6 ? 98 : 72) * q / 2) * 2);
   const thetaOf = (j: number) => { const t = (2 * j) / nu - 1; return Math.PI * (0.365 * t + 0.635 * t * t * t); };
   const nearest = (theta: number) => { let b = 0, bd = 9; for (let j = 0; j <= nu; j++) { const d = Math.abs(thetaOf(j) - theta); if (d < bd) { bd = d; b = j; } } return b; };
   // eye and mouth corners fall on columns
@@ -192,11 +192,11 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
   if (jM - nu / 2 < 2) jM = nu / 2 + 2;
   const mwCol = Math.sin(thetaOf(jM)) * (zL - 0.012 - ZC) / Math.cos(thetaOf(jM)); // the half width the grid really has
   const young = ss(22, 12, p.age);
-  const hU = 0.0061 * (1 + 0.18 * F.eyeSize + 0.06 * young) * (1 - 0.16 * old), hL = 0.0049 * (1 + 0.08 * F.eyeSize), bandU = 0.017, bandL = 0.012;
+  const hU = 0.0058 * (1 + 0.15 * F.eyeSize + 0.06 * young) * (1 - 0.13 * old), hL = 0.0051 * (1 + 0.09 * F.eyeSize), bandU = 0.017, bandL = 0.012;
   /** Eye opening at a column: 0..1 across the eye, or -1 outside it. */
   const eyeT = (j: number) => { const jj = j > nu / 2 ? j : nu - j; return jj > jIn && jj < jOut ? (thetaOf(jj) - thIn) / (thOut - thIn) : -1; };
-  const lidU = (t: number) => hU * Math.pow(Math.sin(Math.PI * Math.pow(t, 0.85)), 0.8);
-  const lidL = (t: number) => hL * Math.pow(Math.sin(Math.PI * Math.pow(t, 1.15)), 0.9);
+  const lidU = (t: number) => hU * Math.pow(Math.sin(Math.PI * Math.pow(t, 0.94)), 0.73);
+  const lidL = (t: number) => hL * Math.pow(Math.sin(Math.PI * Math.pow(t, 1.13)), 0.84);
   const tiltAt = (theta: number, Y: number) => F.eyeTilt * 0.0022 * clamp((Math.abs(theta) - thE) / aE, -1.6, 1.6) * Math.exp(-Math.pow((Y - ey) / 0.02, 2));
 
   const rows = rowsFor(q, yM, ey), nr = rows.length, w = nu + 1;
@@ -251,8 +251,13 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
       // full blink never leaves the pupil shining through the skin.
       if (lid > 0) {
         const dx = Math.abs(P.x) - ex, dy = P.y - ey;
-        const fold = 4 * lid * (1 - lid), clearance = R + 0.0018 + fold * 0.00165;
+        const fold = 4 * lid * (1 - lid), clearance = R + 0.0015 + fold * 0.00145;
         P.z = Math.max(P.z, ez + Math.sqrt(Math.max(0, clearance * clearance - dx * dx - dy * dy)));
+        // The small roll above the lashes continues towards each corner,
+        // then meets the depression at the crease of the upper lid.
+        const d = P.y - ey - lidU(et);
+        P.z += ss(0, 0.26, et) * ss(1, 0.8, et) * (0.00056 * Math.exp(-Math.pow((d - 0.0015) / 0.0015, 2)) -
+          0.00038 * F.lidFold * Math.exp(-Math.pow((d - 0.0045) / 0.0013, 2)));
       }
       const x = P.x, y = P.y, z = P.z;
       weights(x, y, z, i, j, lid, sk);
@@ -301,12 +306,12 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
       prev = cur;
     }
   };
-  const lash = [tone[0] * 0.16, tone[1] * 0.13, tone[2] * 0.12, 0.5], wet = [tone[0] * 0.66, tone[1] * 0.42, tone[2] * 0.4, 0.5], inner = [tone[0] * 0.5, tone[1] * 0.2, tone[2] * 0.2, 0.35];
+  const lash = [tone[0] * 0.45, tone[1] * 0.29, tone[2] * 0.27, 0.62], wet = [tone[0] * 0.66, tone[1] * 0.42, tone[2] * 0.4, 0.5], inner = [tone[0] * 0.5, tone[1] * 0.2, tone[2] * 0.2, 0.35];
   for (const sgn of [1, -1]) {
     const j0 = sgn > 0 ? jIn : nu - jOut, j1 = sgn > 0 ? jOut : nu - jIn;
     const toEye = (hp: Vector3, out: Vector3) => out.set(sgn * ex - hp.x, ey - hp.y, ez - hp.z).normalize().multiplyScalar(0.003);
     // (thinner than it is deep: the upper edge turned in by its full depth hung over the iris like a tired lid)
-    rim(eyeRow + 1, j0, j1, (hp, out) => toEye(hp, out).multiplyScalar(0.6), lash, new Vector3(0, -1, 0.3));
+    rim(eyeRow + 1, j0, j1, (hp, out) => toEye(hp, out).multiplyScalar(0.48), lash, new Vector3(0, -1, 0.3));
     // (the lower lid's edge is thin: seen from below, a thick one is a pale bar under the eye)
     rim(eyeRow, j0, j1, (hp, out) => toEye(hp, out).multiplyScalar(0.45), wet, new Vector3(0, 1, 0.3));
   }
@@ -356,7 +361,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
       // a brown eye at night is nearly black, with a little colour toward its rim
       if (a <= 0.43) { const t = (a - 0.18) / 0.25, s = 0.68 + 0.7 * ((k * 7919) % 5) / 5; return [iris[0] * (0.4 + 0.42 * t) * s, iris[1] * (0.32 + 0.38 * t) * s, iris[2] * (0.32 + 0.58 * t), 1]; }
       if (a <= 0.51) return [0.013, 0.007, 0.006, 1];
-      const t = ss(0.56, 1.5, a); return [0.285 - 0.085 * t, 0.26 - 0.15 * t, 0.24 - 0.14 * t, 1];
+      const t = ss(0.56, 1.5, a); return [0.316 - 0.113 * t, 0.286 - 0.167 * t, 0.25 - 0.15 * t, 1];
     };
     sk.one(bone);
     const b0 = g.verts;
@@ -423,7 +428,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
     const E = new Vector3(), o = new Vector3(), d1 = new Vector3(), s1 = new Vector3(), s2 = new Vector3(), up = new Vector3(0, 1, 0), nn = new Vector3();
     const like = (v: number) => { sk.clear(); for (let k = 0; k < 4; k++) sk.add(g.si[v * 4 + k], g.sw[v * 4 + k]); };
     const put = (pt: Vector3, mat: number, col: number[], u1: number, v1: number, n: Vector3) => { tmp.copy(pt).multiplyScalar(hk).add(origin); const v = g.vert(tmp, sk, 0, 0, mat, col, u1, v1); g.setNormal(v, n); lipSide.push(0); lidW.push(0); return v; };
-    const lashCol = [0.018, 0.013, 0.011, 1 - 0.3 * old], tear = [Math.min(1, tone[0] * 1.08), tone[1] * 0.86, tone[2] * 0.82, 1];
+    const lashCol = [0.021, 0.015, 0.011, 0.81 - 0.3 * old], tear = [tone[0] * 0.79, tone[1] * 0.61, tone[2] * 0.59, 1];
     for (const sgn of [1, -1]) {
       const j0 = sgn > 0 ? jIn : nu - jOut, j1 = sgn > 0 ? jOut : nu - jIn;
       // lashes: out from the upper lid, then curling up; none at the corners
@@ -450,8 +455,8 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
         const e = at(eyeRow, j);
         pos(e, E); like(e);
         o.set(sgn * ex - E.x, ey - E.y, ez - E.z).normalize();
-        s1.copy(E).addScaledVector(o, 0.0004); s1.y += 0.0005;
-        s2.set(E.x - sgn * ex, E.y - ey + 0.001, E.z - ez).normalize().multiplyScalar(R + 0.0004); s2.x += sgn * ex; s2.y += ey; s2.z += ez;
+        s1.copy(E).addScaledVector(o, 0.0004); s1.y += 0.00025;
+        s2.set(E.x - sgn * ex, E.y - ey + 0.00065, E.z - ez).normalize().multiplyScalar(R + 0.00032); s2.x += sgn * ex; s2.y += ey; s2.z += ez;
         nn.set(0, 0.75, 0.66);
         const cur = [put(s1, MAT.eye, tear, 0.004, 0.004, nn), put(s2, MAT.eye, tear, 0.004, 0.004, nn)];
         if (prev.length) g.quad(prev[0], cur[0], cur[1], prev[1]);
@@ -733,7 +738,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
         sk.clear(); for (let m = 0; m < 4; m++) sk.add(g.si[e * 4 + m], g.sw[e * 4 + m] * (rig.names[g.si[e * 4 + m]].startsWith('lid') ? Math.pow(1 - t, 1.5) : 1));
         sk.add(id.head, 1e-3 + t);
         const corner = Math.pow(Math.abs(2 * sx - 1), 3);
-        shade.vert(P, sk, 0, 0, MAT.eye, [0.012, 0.006, 0.006, Math.min(0.85, 0.66 * Math.pow(1 - t, 2.4) + 0.2 * Math.pow(t, 4) + 0.4 * corner)]);
+        shade.vert(P, sk, 0, 0, MAT.eye, [0.038, 0.015, 0.013, Math.min(0.78, 0.58 * Math.pow(1 - t, 2.4) + 0.16 * Math.pow(t, 4) + 0.31 * corner)]);
       }
       for (let k = 0; k < ny; k++) for (let j = 0; j < w - 1; j++) { const v = b0 + k * w + j; shade.quad(v, v + w, v + w + 1, v + 1); }
     }

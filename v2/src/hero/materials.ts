@@ -4,7 +4,7 @@
 // texture made in textures.ts; rain wets what faces the sky.
 import * as THREE from 'three/webgpu';
 import {
-  attribute, cross, dFdx, dFdy, dot, float, frontFacing, fwidth, int, inverseSqrt, max, mix, mx_noise_float, normalize, normalView, normalWorld,
+  atan, attribute, cross, dFdx, dFdy, dot, float, frontFacing, fwidth, int, inverseSqrt, max, mix, mx_noise_float, normalize, normalView, normalWorld,
   positionGeometry, positionView, positionViewDirection, positionWorld, smoothstep, texture, transformNormalToView, uniform, uniformArray, uv, vec2, vec3, vec4, vertexColor, positionLocal, modelWorldMatrix, screenCoordinate,
 } from 'three/tsl';
 import { LAYER, detailTextures } from './textures';
@@ -139,7 +139,19 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
     const luma: any = dot(base, vec3(0.2126, 0.7152, 0.0722)).max(1e-4);
     base = mix(base, base.mul(max(float(1), float(CLOTH_FLOOR).div(luma)).min(2)), isCloth);
   }
-  if (o.face) base = mix(base, base.mul(texture(o.face, attribute('uv1', 'vec2')).rgb).mul(vec3(0.89, 0.84, 0.79)), isFace);
+  if (o.face) {
+    const uvEye: any = attribute('uv1', 'vec2');
+    base = mix(base, base.mul(texture(o.face, uvEye).rgb).mul(vec3(0.89, 0.84, 0.79)), isFace);
+    // Radial fibres underneath the cornea turn with the eye. The limbal ring
+    // stays dark and the pupil keeps its own reflection of the window.
+    const eye = smoothstep(5.5, 5.9, matF).mul(smoothstep(6.5, 6.1, matF));
+    const r: any = uvEye.length(), a: any = atan(uvEye.y, uvEye.x.add(0.00001));
+    const rays = a.mul(42).add(a.mul(19).sin().mul(1.7)).add(r.mul(5)).sin().mul(0.29)
+      .add(a.mul(27).sub(r.mul(8)).sin().mul(0.19));
+    const iris = smoothstep(0.155, 0.205, r).mul(smoothstep(0.455, 0.404, r)).mul(eye);
+    const inner = smoothstep(0.35, 0.19, r);
+    base = base.add(vec3(0.076, 0.037, 0.009).mul(inner).add(base.mul(rays).mul(smoothstep(0.09, 0.024, fwidth(r)))).mul(iris));
+  }
   base = mix(base, base.mul(skinTint), isSkin);
   if (!o.face && !o.cloth) {
     // The second UV set on the collar, placket and bag strap measures a run

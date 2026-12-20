@@ -126,7 +126,7 @@ export function faceTexture(m: HeadMarks, p: BodyParams, hair: { col: [number, n
   // lids: lash line above, a faint one below, the fold
   for (const sx of [1, -1]) {
     const upL = m.lidUp.map((q) => p3(q, sx)), loL = m.lidLow.map((q) => p3(q, sx));
-    line(upL, rgba(26, 16, 14, 0.95), 3.2 + 1.6 * p.sex, 0.5); line(loL, rgba(90, 50, 46, 0.5), 1.6, 0.6);
+    line(upL, rgba(46, 26, 22, 0.77), 2.1 + 1.2 * p.sex, 0.76); line(loL, rgba(90, 50, 46, 0.37), 1.2, 0.7);
     for (let i = 1; i < m.lidUp.length - 1; i++) for (let k = 0; k < 3; k++) { const q = m.lidUp[i], t = i / (m.lidUp.length - 1); line([px(sx * (q[0] + (k - 1) * 0.0008), q[1]), px(sx * (q[0] + (k - 1) * 0.0008 + (t - 0.4) * 0.002), q[1] + 0.0016 + r() * 0.0012)], rgba(24, 14, 12, 0.7), 1); }
     if (F.lidFold > 0.15) line(m.lidUp.slice(1, -1).map((q) => px(sx * q[0], q[1] + 0.0022 + 0.0026 * F.lidFold)), rgba(110, 70, 66, 0.3 + 0.4 * F.lidFold), 1.6, 0.8);
   }
