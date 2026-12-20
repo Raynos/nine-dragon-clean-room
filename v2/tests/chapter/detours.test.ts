@@ -30,17 +30,20 @@ function use(s:Run,what:RegExp,hold=0){
 }
 
 describe('A place to stop in every district',()=>{
-  it.each(OUTLOOKS)('$place gets two real tins and a repeatable, cancellable lookout',async(view)=>{
+  it.each(OUTLOOKS)('$place has two one-time finds and a repeatable, cancellable lookout',async(view)=>{
     const s=await start();
     const tins=CACHES.filter(c=>c.place===view.place);
     expect(tins).toHaveLength(2);
-    let parts=s.game.save.gear.parts;
+    let parts=s.game.save.gear.parts, coins=s.game.progress.save.coins;
     for(const c of tins){
       expect(s.nav.nearest(c.at,.72),c.title).toBeTruthy();
       spot(s,c.at);
+      expect(s.game.prompt?.text).toBe('Open · '+c.title);
       use(s,/Open ·/);
       parts+=c.parts;
+      coins+=c.coins;
       expect(s.game.save.gear.parts).toBe(parts);
+      expect(s.game.progress.save.coins).toBe(coins);
       expect(s.game.prompt?.text??'').not.toMatch(/Open ·/);
     }
     expect(s.nav.nearest(view.at,.72),view.id).toBeTruthy();
@@ -57,6 +60,11 @@ describe('A place to stop in every district',()=>{
     const next=await reload(s);
     expect(next.game.chapter?.finds.survey).toContain(view.place+' · 2/2 caches · '+view.name);
     expect(next.game.save.gear.parts).toBe(parts);
+    for(const c of tins){
+      spot(next,c.at);
+      expect(next.game.prompt?.text??'').not.toMatch(/Open ·/);
+    }
+    expect(next.game.progress.save.coins).toBe(coins);
   });
 
   it.each(BACKROOMS)('$title opens onto a navigable street and remembers both room and reward',async(r)=>{

@@ -12,6 +12,7 @@ import { LATCH } from '../places/stack/storeroom';
 import { SQUARE_Y as BASE } from '../ground/atlas';
 import { Outfitters } from './outfitters';
 import { lettering, metalwork } from './fixtures';
+import { cacheModel } from './street-finds';
 import { IDLE_DIAL, KitchenBell, LINE_LAMP, setNeedle, switchboard } from './ward-phone';
 
 const red = 0xa33925, sea = 0x255555, brass = 0xd89947, ash = 0x49352a;
@@ -217,7 +218,7 @@ export class Stores {
     this.key=put(keyring(),{x:KEY.x,y:KEY.y,z:-35.54});
     this.scopes=OUTLOOKS.map(({at,mark,target})=>put(telescope(),
       {x:at.x+mark[0],y:at.y,z:at.z+mark[1]},Math.atan2(at.x-target.x,at.z-target.z)));
-    this.tins=CACHES.map((t,i)=>put(tin(),t.at,i?-1.05:2.27));
+    this.tins=CACHES.map(t=>put(cacheModel(t.id),t.at,t.id==='square-bell-tin'?2.27:-1.05));
     this.parcel=put(tin(),{x:0,y:0,z:0}); this.parcel.visible=false;
     this.slide=c.g.log.flag('second-latch')?1:0;
     const set = metalwork(receiver(),metal);

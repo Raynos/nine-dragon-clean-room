@@ -7,7 +7,7 @@ import { world } from '../ground/atlas';
 import { teaLock, LATCH } from '../places/stack/storeroom';
 import type { Offer } from './chapter';
 
-function cache(id:string,place:string,at:[number,number,number],title:string,coins:number,parts:number){
+function cache<ID extends string>(id:ID,place:string,at:[number,number,number],title:string,coins:number,parts:number){
   return {id,place,at:vec(world(at)),title,coins,parts};
 }
 export const CACHES = [
@@ -24,6 +24,7 @@ export const CACHES = [
   cache('draft-kit','Vein',[-57.8,-36,-5.929],'Chimney inspection kit',17,4),
   cache('family-ledge','Vein',[-41,-37,-33],'A kettle full of copper',10,6),
 ];
+export type CacheId = typeof CACHES[number]['id'];
 export const VISTA = OUTLOOKS[0].at;
 export const KEY = vec(world([-72.06,0,-34.63]));
 export const STORE = vec(world([-64.9,0,-39.35]));
