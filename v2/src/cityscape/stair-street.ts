@@ -207,3 +207,75 @@ export function waterworks(g: Geo, phone: boolean) {
   g.surf(S.emissive).color(2.317, 1.648, 0.752).box(2.593, 0.062, 0.091, 0, 3.31, 0.459).surf(S.concrete);
   g.pop();
 }
+
+// Narrow terraces at the edge of each flight. A door has a level sill
+// on one step, longer shutters run back into the hill behind it.
+export function terraces(g: Geo, phone: boolean) {
+  for (const [n, z, direction, xs] of [
+    [0, 74.081, 1, [-63.811, -59.252, -54.693, -50.134, -45.575, -41.016, -37.41, -28.62]],
+    [1, 83.917, -1, [-54.401, -49.842, -45.283, -40.724, -36.165, -31.606]],
+    [2, 64.091, 1, [8.957, 13.516, 18.075, 22.634, 27.193, 31.752, 36.311, 40.87]],
+    [3, 73.914, -1, [8.958, 13.517, 18.076, 29.302, 33.861, 38.42]],
+  ] as const) {
+    for (const [j, x] of xs.entries()) {
+      const y = trolleyPose(x, 'low').y - F;
+      const c = [RED, 0x385c57, 0x705342, 0x544944, 0x746045][(j + n) % 5];
+      g.at(x, y, z, direction > 0 ? 0 : PI);
+      g.hex(DARK).box(3.959, 3.632, .11, 0, 1.119, .079);
+      g.hex(c).box(3.591, 2.819, .083, 0, 1.235, .167);
+      g.hex(OLD).box(4.181, .283, .407, 0, 2.981, .229);
+      for (const d of BOTH) {
+        g.hex(c).post(.157, 3.627, .251, 1.887 * d, -.576, .141);
+        g.hex(BRASS).box(.199, .266, .298, 1.887 * d, .853, .143);
+      }
+      if ((j + n) % 3 === 0) {
+        for (let k = 0; k < 13; k++)
+          g.hex(k % 3 ? SLATE : STEEL).box(3.546, .181, .085, 0, .121 + k * .196, .209);
+        g.hex(RED).box(.642, 1.119, .058, 1.093, 1.482, .259);
+        for (let k = -2; k <= 2; k++) g.hex(LINEN).box(.328, .059, .011, 1.091, 1.491 + k * .181, .294);
+      } else {
+        g.hex(0x262e31).box(3.427, 1.746, .092, 0, 1.648, .189);
+        for (let k = -3; k <= 3; k++) {
+          g.hex(TIMBER).box(.06, 1.822, .084, .543 * k, 1.648, .274);
+          if ((j + n + k) % 3) g.surf(S.emissive).color(.887, .496, .211).box(.458, .397, .056, .543 * k, 2.253, .218).surf(S.concrete);
+        }
+        for (const h of [.899, 2.007, 2.533]) g.hex(BRASS).box(3.573, .074, .116, 0, h, .273);
+        for (let k = -2; k <= 2; k++) {
+          const u = k * .624;
+          g.hex(j % 2 ? OLD : GREEN).post(.574, .16, .304, u, .914, .314);
+          g.hex(GREEN).leaves(.242, u, 1.211, .333, phone ? 6 : 12, .178, 1.124, 41 * j + 37 * n + k);
+        }
+        if (!phone) ivy(g, 1.418, 3.085, .37, .819, 1.041, false);
+      }
+      if ((j + n) % 4 === 1) {
+        g.hex(STEEL).cyl(.031, .031, .754, 6, -.808, 2.092, .417);
+        g.hex(RED).cyl(.193, .191, .779, 9, -.808, 1.741, .417);
+        g.surf(S.emissive).color(2.339, .442, .133).sphere(.279, -.808, 2.136, .419, 9, 5, 1.26).surf(S.concrete);
+      }
+      g.pop();
+    }
+  }
+  hookEye(g, -10, -5.776, 91.774);
+  // Medicine balcony and the covered arcade past the family's queue.
+  for (const x of [-19.64, 3.145]) {
+    g.hex(RED).box(.217, .221, 19.27, x, -6.316, 100.618);
+    for (let i = 0; i < 12; i++) g.hex(BRASS).box(2.79, .117, .129, x < 0 ? x - .688 : x + .864, -6.383, 92.47 + i * 1.474);
+  }
+  g.hex(OLD).box(27.109, .213, .231, -8, -6.318, 90.982);
+  for (const x of [-18.377, -5.67, 1.388]) ivy(g, x, -6.273, 91.396, 2.116, 1.427, phone);
+  // Lantern forms strung up to dry over the workshop.
+  for (let i = 0; i < 7; i++) {
+    const x = -.952 + .862 * i, z = 90.542 + (i % 2);
+    const y = -7.109 + .213 * Math.cos(i * 4.651);
+    g.hex(STEEL).cyl(.017, .017, -6.19 - y, 5, x, y, z);
+    g.hex(RED).cyl(.172, .172, .849, 9, x, y - .422, z);
+    if (i % 2) g.surf(S.emissive).color(1.911, .429, .173).sphere(.344, x, y, z, 10, 6, 1.073).surf(S.concrete);
+    for (let k = 0; k < 9; k++) {
+      const a = k * CIRCLE / 9;
+      g.hex(BRASS).tube(Array.from({ length: 7 }, (_, j) => {
+        const r = .162 + .192 * Math.sin(j * PI / 6);
+        return V3(x + r * Math.cos(a), y - .397 + .132 * j, z + r * Math.sin(a));
+      }), .012, 4);
+    }
+  }
+}

@@ -91,6 +91,18 @@ export class StairFire {
       return mesh;
     });
     const fittings = new Geo(), bucketMesh = new Geo(), rim = new Geo();
+    // Scorched bamboo and scraps remain after a rescue. These sit
+    // within the loose tread under the high branch, clear of its wheels.
+    for (const site of STEPS_FIRE.sites) {
+      fittings.at(site.x, site.y, site.z);
+      for (let j = -4; j <= 4; j++) {
+        fittings.at(.314 * Math.sin(j), .041, j * .113, j * .139);
+        fittings.hex(j % 2 ? NIGHT : 0x613625).box(.787, .066, .079);
+        fittings.hex(BRASS).box(.078, .074, .09, j * .043);
+        fittings.pop();
+      }
+      fittings.pop();
+    }
     const [x, y, z] = CONTROLS[3], [u, v, w] = CONTROLS[4];
     fittings.at(x, SQUARE_Y + y, z);
     fittings.hex(RED).post(.633, 1.075, .541);

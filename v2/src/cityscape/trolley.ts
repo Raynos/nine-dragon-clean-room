@@ -114,6 +114,9 @@ function hoops(material: THREE.Material) {
   const circle = (r: number) => Array.from({ length: 27 }, (_, i) => V3(0, r * Math.sin(i * CIRCLE / 26), r * Math.cos(i * CIRCLE / 26)));
   body.hex(0x916335).tube(circle(0.604), 0.079);
   body.hex(GOLD).box(0.111, 0.174, 0.164, 0, 0.671);
+  body.hex(STEEL).cyl(.019, .019, 2.687, 5, 0, .711, 0);
+  for (const d of BOTH) body.hex(NIGHT).tube([V3(0, 3.366, 0), V3(0, 3.814, 2.717 * d),
+    V3(0, 4.453, 5.114 * d)], .021, 4);
   for (let i = 0; i < 8; i++)
     body.at(0, 0, 0, 0, PI * i / 4).hex(RED).box(0.163, 0.161, 0.124, 0, 0.603).pop();
   active.surf(S.emissive).color(0.476, 3.981, 1.679).tube(circle(0.533), 0.043, 6);
@@ -125,12 +128,38 @@ function hoops(material: THREE.Material) {
   });
 }
 
+function defences(material: THREE.Material) {
+  // Folding riot screens leave a corridor between them for the line of
+  // guards. A freight impact forces the screens down against the paving.
+  const panel = new Geo();
+  panel.hex(0x484939).box(.177, 1.526, 1.439, 0, .803);
+  for (const d of BOTH) {
+    panel.hex(NIGHT).post(.22, 1.638, .097, 0, 0, .693 * d);
+    panel.hex(STEEL).box(.251, .189, 1.462, 0, .839 + d * .658);
+    panel.hex(GOLD).box(.204, .085, 1.418, 0, .841 + d * .462);
+    panel.hex(RED).box(.194, .278, .681, 0, .877);
+    panel.hex(NIGHT).box(.201, .109, .853, 0, 1.181);
+  }
+  for (let i = -2; i <= 2; i++)
+    panel.at(0, .574, i * .227, .404).hex(GOLD).box(.196, .231, .087).pop();
+  const shell = panel.build();
+  return BOTH.map(d => {
+    const mesh = new THREE.Mesh(shell, material);
+    mesh.position.set(TROLLEY.shield, trolleyPose(TROLLEY.shield, 'low').y + .037, 69 + 2.362 * d);
+    mesh.rotation.y = d * .231;
+    return mesh;
+  });
+}
+
 export class Freight {
   readonly group = new THREE.Group();
   readonly cart = new THREE.Group();
   private readonly axles: THREE.Mesh[];
   private readonly brake: THREE.Mesh;
   private readonly hoops;
+  private readonly screens;
+  private breached: boolean | null = null;
+  private struck = 0;
   private roll = 0;
   private last = 0;
   constructor(material: THREE.Material) {
@@ -146,7 +175,8 @@ export class Freight {
     this.brake.position.set(0.529, TROLLEY.deck, 0.209);
     this.cart.add(this.brake, ...this.axles);
     this.hoops = hoops(material);
-    this.group.add(this.cart, ...this.hoops.map(h => h.g));
+    this.screens = defences(material);
+    this.group.add(this.cart, ...this.hoops.map(h => h.g), ...this.screens);
   }
 
   update(seconds: number, state: State) {
@@ -165,6 +195,15 @@ export class Freight {
       pair.rotation.x = this.roll;
     }
     this.brake.rotation.x = state.brake ? -0.679 : 0.193;
+    if (this.breached !== state.breached) {
+      this.struck = this.breached === false ? seconds : seconds - 1;
+      this.breached = state.breached;
+    }
+    for (const [i, panel] of this.screens.entries()) {
+      const t = this.breached ? Math.min(1, Math.max(0, (seconds - this.struck) * (i ? 2.74 : 3.19))) : 0;
+      panel.rotation.z = -t * t * 1.509;
+      panel.position.x = TROLLEY.shield + t * (.692 + i * .297);
+    }
     for (const [i, { x, offset }] of DELIVERY_RINGS.entries()) {
       const { g, on } = this.hoops[i];
       g.visible = !!trial && trial.next <= i;

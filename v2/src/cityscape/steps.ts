@@ -3,7 +3,7 @@ import type { Trolley } from '../chapter/trolley';
 import type { StepsFire } from '../chapter/steps-fire';
 import type { Vec } from '../core/hook';
 import { SQUARE_Y } from '../ground/atlas';
-import { bridges, head, signs, waterworks } from './stair-street';
+import { bridges, head, signs, terraces, waterworks } from './stair-street';
 import { Geo } from '../look/geo';
 import { workshopMetal } from './hoist';
 import { StairFire } from './stair-fire';
@@ -23,7 +23,7 @@ export class Steps {
     const town = new THREE.Group();
     town.position.y = SQUARE_Y;
     signs(town);
-    for (const build of [bridges, head, waterworks]) {
+    for (const build of [bridges, head, terraces, waterworks]) {
       const g = new Geo(); build(g, phone);
       town.add(new THREE.Mesh(g.build(), material));
     }
