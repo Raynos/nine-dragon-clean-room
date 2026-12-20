@@ -48,6 +48,18 @@ At Eighteen Steps, turn around behind the shoe counter. Look past the handwheel 
 
 ![A view across Fei’s worktop to the lane, between the boot lasts and handwheel.](photos/fei.webp)
 
+## Sixty metres below the Square
+
+At Gauge Yard, look up the Dry Channel. If you came through the stair, turn back to see how far the channel fell. The brass skirting drops six metres under Valve Bridge. The last flood left a level stain across the grilles. Follow it uphill until it meets the ground.
+
+![The work lights, grilles and drainage channels on the way back up from Gauge Yard.](photos/channel.webp)
+
+The dial above the south gate reads the same pressure as Pipe Gate. Finish Borrowed Heat to open the grilles and unlock the diversion. During the fight at Ling’s copier, wait until two attackers cross the vents together. Open the diversion. Watch the dial fall, then count how long before you can do it again.
+
+![The pressure dial over the south entrance. The diversion control is on the wet apron below.](photos/receiver.webp)
+
+[Walk down through five levels of the city](https://nine-dragon-field-notes.raynos.chatgpt.site/#descent) or [compare the two views of the channel](https://nine-dragon-field-notes.raynos.chatgpt.site/#pressure).
+
 ## What to listen and look for
 
 The first shower arrives after about three minutes of play. Walk under an awning, up onto the deck and back down. Rain falling on a roof stops there. From underneath you should hear the drumming overhead and the road beyond. The scene uses the same weather for drops, reflected rings, people hurrying, wet clothing and the mix. Compare the [clear street](https://raynos.github.io/nine-dragon-clean-room/play/?rain=0) with [steady rain](https://raynos.github.io/nine-dragon-clean-room/play/?rain=1). These links hold the weather for inspection.
