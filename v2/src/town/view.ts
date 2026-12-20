@@ -89,6 +89,11 @@ export class TownView {
   made = 0; slowest = 0;
   /** how many bodies there are, and how many figures and bodies were drawn last */
   get bodies(): number { return this.pool.length + this.own.size; }
+  /** The story body or nearest live stand-in for this role. A distant figure
+   * has no skeleton or attachment points. */
+  actor(id: string): Hero | null {
+    return this.own.get(id)?.hero ?? this.pool.find(b => b.who === id && b.hero.group.visible)?.hero ?? null;
+  }
   readonly seen = { bodies: 0, figures: 0 };
   private readonly pool: Body[] = [];
   private readonly own = new Map<string, Body>();

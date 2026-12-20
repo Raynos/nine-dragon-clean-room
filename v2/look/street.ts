@@ -67,17 +67,19 @@ export async function streetStand(renderer: THREE.WebGPURenderer, scene: THREE.S
     { face: { along: 'z', at: -122, out: 1 }, u: [-38, -19], y0: Y, rows: Array(10).fill('tLPCSG') },
   ] };
   const builds = q.get('stack') === '1' ? new (await import('../src/ground/stack')).StackCity().drawBuilds() : [road, proof];
-  const hero = q.get('hero') !== '0';
+  const hero = q.get('hero') !== '0' && !q.get('cast');
   const place = await PlaceLook.create({
     renderer, tier, builds, at, body: hero,
     view: { sun, fill, sunFrom, camera, scene, onRender: null, onPose: null,
       setBody(body) { if (body) scene.add(body); } },
   });
   if (q.get('haze') === '0') place.look.day.haze.value = 0;
+  const cast = q.get('cast') ? (await import('./cast')).streetCast(place, scene, q, Y) : null;
   return {
-    place,
+    place, cast,
     frame(t: number) {
       place.follow(camera.position);
+      cast?.frame(t);
       place.body?.update(1 / 60, { pos: at, facing: Math.PI / 2, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move' });
       place.frame(t);
     },

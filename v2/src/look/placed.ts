@@ -245,6 +245,9 @@ export class PlaceLook {
   private shown = '';
   /** the hero's body once it is known: the one walker in the sun's near shadow */
   private hero: THREE.Object3D | null = null;
+  private speaker: THREE.Object3D | null = null;
+  private speakerHeight = 1.68;
+  private speakerFeet = new THREE.Vector3();
 
   private constructor(readonly look: Look, readonly page: PlacedPage) {
     this.body = page.body ? createBody({}, 1, page.tier.name === 'phone' ? 'heroPhone' : 'hero') : null;
@@ -483,6 +486,13 @@ export class PlaceLook {
   /** once a frame, with where the hero's feet are */
   follow(feet: { x: number; y: number; z: number }): void { this.heroAt.set(feet.x, feet.y + 0.8, feet.z); }
 
+  /** Give the two character lights to a speaker for the duration of a shot.
+   * Pass the actor's root at their feet. Null follows the player again. */
+  focus(body: THREE.Object3D | null, height = 1.68): void {
+    this.speaker = body;
+    this.speakerHeight = height;
+  }
+
   /**
    * Write into the batch the lots that can be seen: those the eye's view or its picture in the wet paving reaches,
    * and those near the hero (they throw the sun's near shadow). A lot stays a second after it was last in sight, so
@@ -530,8 +540,10 @@ export class PlaceLook {
       });
     }
     this.light(fixedTime === undefined ? 0.04 : 1);
-    if (this.street && this.hero) {
-      this.look.lightActor(this.hero.visible ? this.hero.position : null, { power: 18 - this.adaptation * 14 });
+    if (this.street) {
+      const actor = this.speaker ?? this.hero;
+      this.look.lightActor(actor?.visible ? actor.getWorldPosition(this.speakerFeet) : null,
+        { power: 18 - this.adaptation * 14, height: this.speaker ? this.speakerHeight : 1.7 });
     }
     this.look.day.far(this.page.renderer, this.heroAt, this.blocks, this.veils);
     this.street?.update(t);

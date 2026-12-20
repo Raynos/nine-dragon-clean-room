@@ -52,9 +52,11 @@ const camera = new THREE.PerspectiveCamera(portrait ? 74 : 58, innerWidth / inne
 // ---- cameras: the look loop's fixed set (cameras.json), never moved between rounds ----
 interface Cam { id: string; pos: number[]; look: number[]; fov?: number; fovTall?: number; up?: number[] }
 const CAMS: Cam[] = [...camerasJson.cameras, ...streetCameras(portrait, q.get('stack') === '1')];
+let cast: ReturnType<typeof import('./cast').streetCast> | null = null;
 function pose(c: Cam | string): void {
   const cam = typeof c === 'string' ? CAMS.find(k => k.id === c) : c;
   if (!cam) throw new Error(`no camera ${c}`);
+  cast?.select(cam.id);
   camera.position.set(cam.pos[0], cam.pos[1], cam.pos[2]);
   if (cam.up) camera.up.set(cam.up[0], cam.up[1], cam.up[2]); else camera.up.set(0, 1, 0);
   camera.lookAt(cam.look[0], cam.look[1], cam.look[2]);
@@ -72,8 +74,10 @@ let look: Look;
 const tBuild0 = performance.now();
 // (a stand is built open: nothing of it is cut away to let the sun in)
 if (canyonStand) OPEN.on = false;
-if (road) pose(q.get('cam') ?? 'street');
+if (road) pose(q.get('cast') ? 'street' : q.get('cam') ?? 'street');
 const play = road ? await streetStand(renderer, scene, camera, base, q) : null;
+cast = play?.cast ?? null;
+if (cast) CAMS.push(...cast.cameras.map(({ id, group, pos, look, fov, fovTall }) => ({ id, group, pos, look, fov, fovTall })));
 look = play?.place.look ?? await createLook(renderer, scene, camera, base, canyonStand
   ? { fieldMin: CANYON_FIELD.min, fieldMax: CANYON_FIELD.max, fieldCell: 2, groundY: 0, byOpenness: true, mirrorLayer: 3, salt: q.get('cold') ? Math.floor(Math.random() * 1e6) : 0, grade: (q.get('grade') ?? 'a') as Grade }
   : { fieldMin: FIELD.min, fieldMax: FIELD.max, groundY: 0, sky: SKY, salt: q.get('cold') ? Math.floor(Math.random() * 1e6) : 0, grade: (q.get('grade') ?? 'a') as Grade });
