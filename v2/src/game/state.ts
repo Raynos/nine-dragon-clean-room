@@ -1,5 +1,6 @@
 // What a game is, for its save: the progress, the quests, where they stood, how long they have played.
 import { CHAPTER, MAIN as CHAPTER_MAIN } from '../chapter/campaign';
+import type { StationSave } from '../chapter/station';
 import type { HuntSave } from '../chapter/hunts';
 import type { BlackoutSave } from '../chapter/blackout';
 import type { ContractSave } from '../chapter/contracts';
@@ -28,6 +29,7 @@ export interface GameSave {
   contracts?: ContractSave;
   blackout?: BlackoutSave;
   hunts?: HuntSave;
+  station?: StationSave;
   laundryBest?: number;
   seconds: number;
 }

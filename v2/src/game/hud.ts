@@ -135,7 +135,9 @@ export class GameHud {
       if (near(shop)) out.push({ kind: 'shop', at: shop });
       const seven = g.folk.of('seven').pos;
       if (near(seven) && !g.wants('seven')) out.push({ kind: 'shop', at: seven });
-      const at = laundry.race.checkpoint ?? g.chapter.blackout.state.target ?? contracts.current?.at;
+      const station = g.chapter.station;
+      if (g.connections?.isOpen('station') && near(station.dispatchDesk)) out.push({ kind: 'board', at: station.dispatchDesk });
+      const at = laundry.race.checkpoint ?? station.objective?.at ?? g.chapter.blackout.state.target ?? contracts.current?.at;
       if (at && near(at)) out.push({ kind: 'errand', at });
     }
     const wanted = new Set(g.log.live().map(({ step: { goal } }) => (goal.do === 'talk' || goal.do === 'shop' ? goal.to : null)));
@@ -244,7 +246,10 @@ export class GameHud {
     const job = g.chapter?.contracts.current, race = g.chapter?.laundry.race;
     const fault = g.chapter?.blackout.state;
     const power = !race?.next && fault?.text && fault.phase !== 'idle' ? fault : null;
-    const work = race?.checkpoint ?? power?.target ?? job?.at;
+    const station = g.chapter?.station, dispatch = station?.dispatch, jam = station?.jam;
+    const request = station?.objective, trainJob = jam || dispatch || station?.passenger && !station.phase || station?.phase === 'relay';
+    const local = trainJob && request && !power && !race?.next ? request : null;
+    const work = race?.checkpoint ?? power?.target ?? local?.at ?? job?.at;
     let extra = '';
     if (power && (!power.target || power.phase === 'defend')) {
       const risk = Math.round(100 * Math.max(...power.danger, 0));
@@ -255,9 +260,9 @@ export class GameHud {
       // Convert the world vector to the camera's horizontal right and forward axes.
       const v = this.camera.matrixWorld.elements, heading = m <= 2 ? 0 :
         Math.round(Math.atan2(dx * v[0] + dz * v[2], -dx * v[8] - dz * v[10]) * 180 / Math.PI / 5) * 5;
-      const tag = race?.next ? race.status === 'practice' ? 'Practice' : Math.max(0, LAUNDRY_LIMIT - race.time).toFixed(1) + ' s' : power ? Math.ceil(power.seconds) + ' s' : m + ' m';
+      const tag = race?.next ? race.status === 'practice' ? 'Practice' : Math.max(0, LAUNDRY_LIMIT - race.time).toFixed(1) + ' s' : power ? Math.ceil(power.seconds) + ' s' : local && (jam || dispatch) ? Math.ceil((jam ?? dispatch)!.seconds) + ' s' : m + ' m';
       const level = Math.abs(dy) > 2 ? (dy < 0 ? ' ↓' : ' ↑') : '';
-      extra = `<small class="errand"><i style="transform:rotate(${heading}deg)">↑</i><strong>${tag}${level}</strong> ${race?.next ?? power?.text ?? job!.text}</small>`;
+      extra = `<small class="errand"><i style="transform:rotate(${heading}deg)">↑</i><strong>${tag}${level}</strong> ${race?.next ?? power?.text ?? local?.text ?? job!.text}</small>`;
     }
     this.set('goal', t ? `<b>${g.words}</b><span>${under}</span>${extra}` : extra || (g.over ? '<b>The next street is being built</b><span>Walk where you like</span>' : ''));
     this.mark(to);

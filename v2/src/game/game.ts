@@ -520,6 +520,7 @@ export class Game {
     this.chapter?.laundry.offer(offer);
     this.chapter?.carriage.offer(offer);
     this.chapter?.hunts.offer(offer);
+    this.chapter?.station.offer(offer);
     if (this.rides.carrying) this.chapter?.signals.aboard(offer);
     if (restricted) return this.pickPrompt(c, found);
     this.chapter?.offer(offer);
@@ -742,6 +743,7 @@ export class Game {
   /** what the box says: the step, or what is left of it here. Kept until they are well away again */
   get words(): string | null {
     const t = this.log.tracked(), c = t?.step.close;
+    if (t?.step.goal.do === 'activity') return this.chapter?.station.objective?.text ?? t.step.text;
     // (once they ride, what there was to do on the platform is done)
     if (!t || !c || (t.step.goal.do === 'ride' && this.riding)) return t?.step.text ?? null;
     const h = this.hero.pos, p = this.at(c.at), far = Math.hypot(h.x - p.x, (h.y - p.y) * 2, h.z - p.z), key = `${t.quest.id}/${t.step.text}`;
@@ -794,6 +796,7 @@ export class Game {
       case 'carry': return this.at(g.to);
       case 'talk': case 'shop': return this.folk.of(g.to).pos;
       case 'fight': { const b = this.fight.dens.box(g.den); return b && { x: (b.min.x + b.max.x) / 2, y: b.min.y + 1.5, z: (b.min.z + b.max.z) / 2 }; }
+      case 'activity': return this.chapter?.station.objective?.at ?? this.at('through-tower-station:platform');
       case 'carriage': return this.chapter?.carriage.aim ?? this.at('through-tower-station:platform');
       case 'scene': if (g.id === 'carriage-three') return this.chapter?.carriage.aim ?? null;
         return g.at ? this.at(g.at) : null;

@@ -4,6 +4,7 @@ import type { Game } from '../game/game';
 import type { Step } from '../quests/types';
 import { RACK, rackHook } from '../places/stack/rack';
 import { Airwaves, SIGNAL_FLAGS } from './receiver';
+import { Station, STATION_FLAGS } from './station';
 import { Hunts, HUNT_FLAGS } from './hunts';
 import { Blackout } from './blackout';
 import { Finds, FIND_FLAGS } from './finds';
@@ -16,7 +17,7 @@ import { COLLECTOR, THREAD, squareCamps, storyWave } from './encounters';
 
 export type Offer = (at: Vec, reach: number, label: string, action: () => void,
   options?: { small?: boolean; hold?: number }) => void;
-export const MEMORY = [...HUNT_FLAGS, ...FIND_FLAGS, ...SIGNAL_FLAGS, 'mei-safe', 'shan-fm', 'shan-roof', 'shan-climb', 'shan-seven', 'shan-wrist',
+export const MEMORY = [...STATION_FLAGS, ...HUNT_FLAGS, ...FIND_FLAGS, ...SIGNAL_FLAGS, 'mei-safe', 'shan-fm', 'shan-roof', 'shan-climb', 'shan-seven', 'shan-wrist',
   'thread-seen', 'thread-grip', 'switch-lit', 'ladder', 'heard-collector', 'price-wave-one', 'price-wave-two'] as const;
 
 /** One instance belongs to one save. Absolutely no wall-clock timers. */
@@ -24,6 +25,7 @@ export class Chapter {
   /** For this frame only. The street keeps the actor, the shot directs the performance. */
   staged = new Map<string, import('../scene/score').ActorPose & { talk: number }>();
   readonly shan: Partner;
+  readonly station: Station;
   readonly hunts: Hunts;
   readonly blackout: Blackout;
   readonly finds: Finds;
@@ -37,6 +39,7 @@ export class Chapter {
     const rack = g.rides.get(RACK.id);
     if (rack) rackHook(g.hero, rack);
     squareCamps(g);
+    this.station = new Station(g);
     this.hunts = new Hunts(g);
     this.carriage = new Carriage(g);
     this.contracts = new Contracts(g);
@@ -55,6 +58,8 @@ export class Chapter {
   tick(look: Look): void {
     const { g } = this, { log, fight, hero } = g;
     this.carriage.tick();
+    if (log.step('last-passenger')?.goal.do === 'activity' && !this.station.phase && !this.station.completed) this.station.start();
+    this.station.tick();
     this.blackout.tick();
     this.hunts.tick();
     if (g.framed) return;

@@ -12,7 +12,7 @@ import type { Figure } from './view';
 
 /** the part of game/game.ts that the street reads */
 export interface Story {
-  chapter?: { blackout?: { readonly people: readonly Passer[] }; contracts?: { readonly escort: Passer | null }; staged: ReadonlyMap<string, import('../scene/score').ActorPose & { talk: number }> } | null;
+  chapter?: { station?: { readonly passenger: { at: Vec; caught: boolean } | null }; blackout?: { readonly people: readonly Passer[] }; contracts?: { readonly escort: Passer | null }; staged: ReadonlyMap<string, import('../scene/score').ActorPose & { talk: number }> } | null;
   riding?: unknown;
   fight: { foes: readonly { alive: boolean; awake: boolean; pos: Vec }[] };
   /** people of something that happens on the way (game/moments.ts) */
@@ -84,6 +84,10 @@ export function cast(g: Story, hero: Pick<Walker, 'pos'>, teller: Pick<Teller, '
   const { now } = teller, says = now && line(now.id).who, h = hero.pos, out: Figure[] = [], box = g.box, said = box?.now?.who ?? null;
   const escort = g.chapter?.contracts?.escort;
   const all: Passer[] = [...g.folk.bodies, ...(g.moments?.people ?? []), ...(escort ? [escort] : []), ...(g.chapter?.blackout?.people ?? [])];
+  const passenger = g.chapter?.station?.passenger;
+  if (passenger && !all.some((p) => p.person.id === 'tenant') && !g.chapter?.staged.has('tenant')) {
+    all.push({ person: { id: 'tenant' }, pos: passenger.at, facing: Math.PI, walking: false, job: passenger.caught ? 'duck' : undefined });
+  }
   // A witness may appear for a single ride without a permanent street post.
   if (g.chapter) for (const [id, a] of g.chapter.staged) {
     if (id !== 'courier' && !all.some((f) => f.person.id === id)) all.push({ person: { id }, pos: a.pos, facing: a.facing, walking: false });

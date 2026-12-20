@@ -67,6 +67,13 @@ export const MAIN: Quest[] = [{
     { text: 'Reach the front cab', goal: { do: 'carriage', at: 'cab' }, flag: 'market-open', end: ['pang.market'] },
     { text: 'Ride on to West Market', goal: { do: 'ride', line: 'monorail', to: 'west-market:platform' } },
   ],
+}, {
+  id: 'last-passenger', name: 'Last Passenger', district: 'through-tower-station', level: 2, xp: 42, coins: 24,
+  after: ['price-on-your-arm'],
+  steps: [
+    { text: 'Ask Pang about the blue shopping bag', goal: { do: 'talk', to: 'pang', say: ['pang.missing', 'you.passenger', 'pang.camera'] } },
+    { text: 'Help Mrs Lam past the ticket inspector', goal: { do: 'activity', id: 'last-passenger', until: 'station-footbridge' } },
+  ],
 }];
 export const SIDES: Quest[] = [{
   id: 'under-paint', name: 'The Names Under the Paint', district: 'dragon-gate-square', level: 1, xp: 52, coins: 30,

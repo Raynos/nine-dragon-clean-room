@@ -62,6 +62,7 @@ import { desks, openDesk } from '../chapter/desks';
 import { dressCourier } from '../hero/equipment';
 import { RACK } from '../places/stack/rack';
 import { StreetPower } from '../cityscape/power';
+import { DispatchView } from '../cityscape/dispatch';
 import { YardFight } from '../cityscape/yard-fight';
 import { Court } from '../cityscape/court';
 import { Stores } from '../cityscape/stores';
@@ -150,6 +151,7 @@ export class Play {
   private readonly moments: MomentView;
   private readonly power: StreetPower | null;
   private readonly court: Court | null;
+  private readonly dispatch: DispatchView | null;
   private readonly yard: YardFight | null;
   private readonly stores: Stores | null;
   private readonly laundry: Rack | null;
@@ -192,6 +194,7 @@ export class Play {
     this.power = this.game.chapter && new StreetPower(scene, this.game.chapter, s.sound.audio, s.lights?.look.lamps);
     this.court = this.game.chapter && new Court(scene, phone);
     this.yard = this.game.chapter && new YardFight(scene, phone);
+    this.dispatch = this.game.chapter && new DispatchView(scene, this.game.chapter.station);
     this.stores = this.game.chapter && new Stores(scene, phone, this.game.chapter);
     this.laundry = this.game.chapter && new Rack(scene, phone);
     this.feeder = this.game.chapter && new SwitchHouse(scene, phone);
@@ -399,7 +402,8 @@ export class Play {
     if (this.game.chapter) this.feeder?.update(this.game.time, this.game.chapter.switchPuzzle.state, this.game.rides.get(SWITCH.liftId), this.k);
     this.power?.draw(cam.eye, this.game.time);
     this.court?.update(cam.eye, this.game.time);
-    this.yard?.update(cam.eye, this.game.time, this.game.log.step('price-on-your-arm')?.goal.do === 'fight', this.game.log.flag('nine-forty'));
+    this.dispatch?.draw(cam.eye);
+    this.yard?.update(cam.eye, this.game.time, this.game.log.step('price-on-your-arm')?.goal.do === 'fight', this.game.log.flag('nine-forty'), this.game.log.flag('station-footbridge'), this.game.chapter?.station.phase === 'choose');
     this.stores?.update(cam.eye, this.game.time, this.paused ? 0 : dt);
     this.laundry?.update(this.game.time, this.game.rides.get(RACK.id), this.game.log.flag('ladder'), this.k);
     this.shutters?.draw(this.paused ? 0 : dt, cam.eye);

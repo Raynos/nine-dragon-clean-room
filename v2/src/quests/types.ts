@@ -32,6 +32,8 @@ export type Goal =
   /** bring what is in your hands */
   | { do: 'carry'; to: Where; verb: string }
   /** by that line to that station; walking there is as good */
+  /** A physical activity that can be resumed in the world until its outcome is recorded. */
+  | { do: 'activity'; id: 'last-passenger'; until: string }
   | { do: 'carriage'; at: 'board' | 'fight' | 'cab' }
   | { do: 'ride'; line: 'monorail' | 'throat-lift'; to: string }
   /** throw the hook, anywhere, and land */

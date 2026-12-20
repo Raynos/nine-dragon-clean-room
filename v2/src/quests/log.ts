@@ -144,6 +144,7 @@ export class QuestLog {
   private holds(q: Quest, g: Goal, f: Facts): boolean {
     switch (g.do) {
       case 'go': return f.grounded && f.near(g.at, g.near ?? 6, 3);
+      case 'activity': return this.flag(g.until);
       case 'fight': return f.cleared(g.den);
       case 'ride': return f.atStation(g.line, g.to);
       case 'hook': return f.grounded && f.hooked > (this.began.get(q.id) ?? f.time);
