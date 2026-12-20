@@ -6,6 +6,7 @@ const at = (p: P3) => vec(world(p));
 export const ESCAPE = {
   seal: at([46.5, -20, 17]),
   release: at([9, -60, 53.6]),
+  clutch: at([9, -60, 55.22]),
   passengers: at([-61, -43.65, -14.5]),
   stairs: at([-12, -60, 53]),
   repairTop: at([-12, -44, 19]),
