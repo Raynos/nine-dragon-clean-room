@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T20:39:27.489778+00:00",
+  "updated": "2026-12-20T20:42:10.990987+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -345,10 +345,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/dragon-gate-square",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-dragon-gate-east-survey-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/dragon-gate-square"
+      ]
     },
     {
       "id": "dragon-gate-square.delivery-parcel-rack",
@@ -26877,6 +26880,20 @@
   ],
   "packs": [
     {
+      "name": "Dragon Gate · East Gate civic map board V2",
+      "desc": "One existing map board remastered: dimensional original two-sided bilingual wayfinding with four illustrated gates, district orientation, 260m square, monorail rise, seven-stop height key and actual rear hardware. Two near/mid GLBs, native reimport and deterministic rebuild. Mapping is an authored visual asset, not gameplay navigation.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-dragon-gate-east-survey-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-dragon-gate-east-survey-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-dragon-gate-east-survey-v2-2.webp",
+        "previews/ultra-dragon-gate-east-survey-v2-3.webp",
+        "previews/ultra-dragon-gate-east-survey-v2-4.webp"
+      ]
+    },
+    {
       "name": "West Market · analog weighing scale V2",
       "desc": "One existing scale remastered: original legible 12kg face, 60 divisions, 13mm recessed clear glazing, true 15° pointer test, 35mm concave spun steel pan, cast enamel base and rear adjustment knob. Two actual near/mid GLBs with separate pointer, eight batches each. Native model photos; no functional weight simulation.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-west-market-weighing-scale-v2",
@@ -26898,7 +26915,8 @@
       "actualGLBCount": 2,
       "preview": "previews/ultra-taiping-civic-lift-v2-1.webp",
       "morePreviews": [
-        "previews/ultra-taiping-civic-lift-v2-2.webp"
+        "previews/ultra-taiping-civic-lift-v2-2.webp",
+        "previews/ultra-taiping-civic-lift-v2-3.webp"
       ]
     },
     {
@@ -26911,7 +26929,8 @@
       "preview": "previews/ultra-azure-ribbon-carriage-windows-v2-1.webp",
       "morePreviews": [
         "previews/ultra-azure-ribbon-carriage-windows-v2-2.webp",
-        "previews/ultra-azure-ribbon-carriage-windows-v2-3.webp"
+        "previews/ultra-azure-ribbon-carriage-windows-v2-3.webp",
+        "previews/ultra-azure-ribbon-carriage-windows-v2-4.webp"
       ]
     },
     {
