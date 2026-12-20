@@ -91,7 +91,19 @@ function head(b: Build) {
   line(b, [-69.154, 5.987, 72.6], [-69.154, 5.987, 89.269], 7);
 }
 
+export const TERRACES = [
+    [0, 74.081, 1, [-63.811, -59.252, -54.693, -50.134, -45.575, -41.016, -37.41, -28.62]],
+    [1, 83.917, -1, [-54.401, -49.842, -45.283, -40.724, -36.165, -31.606]],
+    [2, 64.091, 1, [8.957, 13.516, 18.075, 22.634, 27.193, 31.752, 36.311, 40.87]],
+    [3, 73.914, -1, [8.958, 13.517, 18.076, 29.302, 33.861, 38.42]],
+  ] as const;
+
 function flights(b: Build) {
+  // Rolling shutters project into the view ahead of the retaining wall.
+  for (const [, z, side, xs] of TERRACES) for (const x of xs) {
+    const y = trolleyPose(x, 'low').y;
+    b.screen([x - 2.09, x + 2.09], [y - .697, y + 3.13], [z, z + side * .37]);
+  }
   for (const [i, [l, r, z]] of [[-66, -50, 74], [-50, -42, 74], [-42, -26, 74], [4, 20, 64], [20, 28, 64], [28, 44, 64]].entries()) {
     const y = trolleyPose(l, 'low').y - F;
     const row = r - l === 8 ? ['XB', 'wP', 'CB'] : ['PCLw', 'wCBw', 'BXTw'];

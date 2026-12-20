@@ -56,8 +56,25 @@ function occupied(b: Build) {
   sign(b, Z(62.53, 1), 33.14, 8.47, 'kowloon-red', 4.82, 0.51);
 }
 
+export const PORTALS = [
+  [62.14, 39, Math.PI / 2, 8], [91.86, 37, -Math.PI / 2, 6],
+  [69, 53.85, Math.PI, 6], [84, 53.85, Math.PI, 4],
+] as const;
+
 export function yardFight(b: Build): void {
   const f = SQUARE_Y + YARD.ground, h = SQUARE_Y + YARD.top;
+  // Dispatch display above the console and the four illuminated lintels.
+  b.screen([68.867, 75.136], [f + 2.15, f + 4.1], [45.87, 46.24]);
+  for (const [x, z, yaw, width] of PORTALS) {
+    const alongX = yaw === Math.PI;
+    const span = (u: number, v: number, a: number, c: number) => {
+      const px = x + (alongX ? u : 0), pz = z + (alongX ? 0 : u);
+      const dx = alongX ? v : .317, dz = alongX ? .317 : v;
+      b.screen([px - dx, px + dx], [f + a, f + c], [pz - dz, pz + dz]);
+    };
+    span(0, width / 2 + .689, 3.94, 5.33);
+    for (const d of [-1, 1]) span(d * (width / 2 + .238), .219, 0, 4.59);
+  }
   serviceCage(b);
   coach(b, f);
   occupied(b);

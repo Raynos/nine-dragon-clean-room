@@ -30,8 +30,8 @@ export class HandCity implements CellSource {
   readonly courts: readonly Court[];
   private readonly spots = new Map<string, P3>();
 
-  constructor(readonly places: readonly PlaceDef[]) {
-    const geo: PlaceGeo = { solids: [], veils: [], anchors: [], updrafts: [], labels: [], spawn: vec(places[0].spawn.at) };
+  constructor(readonly places: readonly PlaceDef[], veils: PlaceGeo['veils'] = []) {
+    const geo: PlaceGeo = { solids: [], veils: veils.slice(), anchors: [], updrafts: [], labels: [], spawn: vec(places[0].spawn.at) };
     for (const p of places) {
       const b = p.build();
       b.openTo(places.map((q) => q.id));

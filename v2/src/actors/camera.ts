@@ -3,7 +3,7 @@
 // boom with the shake already in it. So it cannot end in a solid or behind a wall, however tight the alley,
 // and there is no least distance to break that. Plain numbers, no three.js: the tests run it headless.
 import type { Vec } from '../core/hook';
-import { G_PLATFORM, G_VEIL, G_WORLD, type Physics } from '../core/physics';
+import { G_PLATFORM, G_SHELL, G_VEIL, G_WORLD, type Physics } from '../core/physics';
 import { angDiff, clamp, damp, lerp, vnoise } from '../core/rng';
 import { M } from '../metrics';
 
@@ -90,7 +90,7 @@ export class SpringCamera {
   get heroShown(): boolean { return this.off(this.eye, this.feet) > CLEAR; }
 
   private sweep(p: Vec, dx: number, dy: number, dz: number, max: number, gap = GAP): number {
-    const free = this.phys.sweepBall(M.lensRadius, p.x, p.y, p.z, dx, dy, dz, max, this.riding ? G_WORLD : G_WORLD | G_PLATFORM);
+    const free = this.phys.sweepBall(M.lensRadius, p.x, p.y, p.z, dx, dy, dz, max, G_WORLD | G_SHELL | (this.riding ? 0 : G_PLATFORM));
     const open = free < max ? Math.max(0, free - gap) : max;
     // not behind a cloth or a shutter either (aboard, they go by); one that hangs on the hero's own head counts for nothing
     if (this.riding || open <= 0) return open;
@@ -120,7 +120,7 @@ export class SpringCamera {
     for (const up of [1.2, 1.6]) {
       const y = feet.y + up - e.y, ahead = -sy * cp * x + sp * y - cy * cp * z, d = Math.hypot(x, y, z);
       if (ahead < 0.1 || Math.abs(cy * x - sy * z) > 0.92 * ahead * tv * aspect || Math.abs(sy * sp * x + cp * y + cy * sp * z) > 0.95 * ahead * tv) return false;
-      if (d > M.bodyRadius && this.phys.cast(e.x, e.y, e.z, x / d, y / d, z / d, d - M.bodyRadius, G_WORLD | G_PLATFORM | G_VEIL)) return false;
+      if (d > M.bodyRadius && this.phys.cast(e.x, e.y, e.z, x / d, y / d, z / d, d - M.bodyRadius, G_WORLD | G_PLATFORM | G_SHELL | G_VEIL)) return false;
     }
     return true;
   }

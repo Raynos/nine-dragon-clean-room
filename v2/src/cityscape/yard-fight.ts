@@ -7,7 +7,7 @@ import { Geo, S, V3 } from '../look/geo';
 import { bakeNoise } from '../look/noise';
 import { abs, attribute, float, min, mix, normalWorldGeometry, positionGeometry, smoothstep, step, texture, uniform, vec2, vec3 } from '../look/tsl';
 import { BRIDGE, SERVICE_DOORS } from '../places/stack/footbridge';
-import { SCRAP, YARD } from '../places/stack/yard-fight';
+import { PORTALS, SCRAP, YARD } from '../places/stack/yard-fight';
 import { AMBER, BOTH } from './hoist';
 import { crate, hookEye, ivy } from './yard';
 import { legends } from './plates';
@@ -203,8 +203,7 @@ function scales(g: Geo) {
 }
 
 function portals(g: Geo) {
-  for (const [x, z, yaw, w] of [[62.14, 39, Math.PI / 2, 8], [91.86, 37, -Math.PI / 2, 6],
-      [69, 53.85, Math.PI, 6], [84, 53.85, Math.PI, 4]]) {
+  for (const [x, z, yaw, w] of PORTALS) {
     g.at(x, 0, z, yaw);
     g.hex(STEEL).box(w + 1.278, 1.039, 0.407, 0, 4.681, 0);
     g.hex(GRIP).box(w + 1.378, 0.135, 0.57, 0, 5.26, 0.109);

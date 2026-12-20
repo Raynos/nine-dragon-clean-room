@@ -26,7 +26,9 @@ export const PLATFORMS = RAIL.stops.map(([district, x, z]) => {
   if (leg < 0 || !!dx === !!dz || edge < HALF.x || edge > HALF.x + 1) throw new Error('Misplaced platform at ' + district);
   const [a, , c] = RAIL.line[leg], [j, , l] = RAIL.line[leg + 1];
   const door = (l - c) * sideX - (j - a) * sideZ > 0 ? 0 : 1;
-  return { district, at, wait: towards(edge + 1.6), edge, towards, sideX, sideZ, door, floor,
+  const canopy = { length: district === 'station' ? 34 : 27.52, width: sideX ? x1 - x0 : z1 - z0,
+    height: 4.66, thickness: .26, overhang: .06 };
+  return { district, at, wait: towards(edge + 1.6), edge, towards, sideX, sideZ, door, floor, canopy,
     name: DISTRICTS[district].name, zh: DISTRICTS[district].zh };
 });
 
@@ -42,7 +44,19 @@ export function buildPlatform(b: Build, district: District): void {
   // 12 cm clearance, even on the three narrower platforms.
   strip(HALF.x + 0.12, edge, -0.29, 0, -length, length, 'metal');
   strip(edge + 0.16, edge + 0.31, 0.002, 0.01, -length, length, 'gold');
+  // Elevated views from the platform stay beneath the roof and fare
+  // boards. These stops are only for the lens. A train, hook or rider
+  // passing the edge of a platform must remain free of the overhang.
+  const { width, length: span, height, thickness, overhang } = p.canopy;
+  const shade = (t: number, depth: number, w: number, d: number, low: number) => {
+    const [a, , c] = towards(depth), left = a + v * t, back = c - u * t;
+    const hx = Math.abs(v * w + u * d) / 2, hz = Math.abs(u * w + v * d) / 2;
+    b.screen([left - hx, left + hx], [y + low, y + height + thickness / 2], [back - hz, back + hz], true);
+  };
+  shade(0, edge + width / 2, span, width + overhang * 2, 4.18);
+  for (const sign of [-1, 1]) shade(6.42 * sign, edge + width / 2, .2, 2.33, 3.49);
   for (const centre of [-PITCH, 0, PITCH]) {
+    shade(centre, edge + .62, centre ? 3.46 : 4.08, .2, 3.45);
     for (const sign of [-1, 1]) {
       const t = centre + sign * 1.18;
       strip(edge + 0.34, edge + 1.75, 0.002, 0.01, t, t + 0.09, 'gold');

@@ -106,9 +106,7 @@ function hanging(g: Geo, tile: number, x: number, z: number, y: number, yaw: num
 
 export function platform(p: Stop, index: number): THREE.BufferGeometry {
   const g = new Geo(), [x, y, z] = p.at, { sideX, sideZ, edge } = p;
-  const [x0, x1, z0, z1] = p.floor.floor;
-  const width = sideX ? x1 - x0 : z1 - z0;
-  const long = p.district === 'station' ? 34 : 27.52;
+  const { width, length: long, height, thickness, overhang } = p.canopy;
   const half = long / 2, colour = stationCol[p.district], middle = edge + width / 2;
   g.at(x, y, z, Math.atan2(sideX, sideZ));
   // A turned-down farebox-red lip with a cream return demarcates the line
@@ -130,7 +128,7 @@ export function platform(p: Stop, index: number): THREE.BufferGeometry {
   }
   // No freestanding posts in the boarding lanes. The rear of the canopy
   // bears on the wall ends, and its front is a deep steel girder.
-  g.hex(cement).box(long, 0.26, width + 0.12, 0, 4.66, middle);
+  g.hex(cement).box(long, thickness, width + overhang * 2, 0, height, middle);
   g.hex(IRON).box(long, 0.41, 0.23, 0, 4.45, edge + 0.1);
   g.hex(colour).box(long + 0.03, 0.25, 0.35, 0, 4.4, edge + 0.05);
   g.hex(IVORY).box(long, 0.072, 0.36, 0, 4.57, edge + 0.05);

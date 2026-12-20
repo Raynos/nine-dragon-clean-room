@@ -3,7 +3,7 @@
 import * as THREE from 'three/webgpu';
 import { SQUARE_Y as F } from '../ground/atlas';
 import { Geo, S, V3 } from '../look/geo';
-import { COLUMNS, CONTROLS, PAPER_BENCH, PERCHES, TOWER, perchHold } from '../places/stack/steps';
+import { COLUMNS, CONTROLS, PAPER_BENCH, PERCHES, TERRACES, TOWER, perchHold } from '../places/stack/steps';
 import { trolleyPose } from '../places/stack/trolley';
 import { BOTH, CIRCLE, JADE, LINEN, TIMBER } from './hoist';
 import { hookEye, ivy } from './yard';
@@ -247,12 +247,7 @@ function paperBench(g: Geo, phone: boolean) {
 export function terraces(g: Geo, phone: boolean) {
   paperBench(g, phone);
   herbalists(g, phone);
-  for (const [n, z, direction, xs] of [
-    [0, 74.081, 1, [-63.811, -59.252, -54.693, -50.134, -45.575, -41.016, -37.41, -28.62]],
-    [1, 83.917, -1, [-54.401, -49.842, -45.283, -40.724, -36.165, -31.606]],
-    [2, 64.091, 1, [8.957, 13.516, 18.075, 22.634, 27.193, 31.752, 36.311, 40.87]],
-    [3, 73.914, -1, [8.958, 13.517, 18.076, 29.302, 33.861, 38.42]],
-  ] as const) {
+  for (const [n, z, direction, xs] of TERRACES) {
     for (const [j, x] of xs.entries()) {
       const y = trolleyPose(x, 'low').y - F;
       const c = [RED, 0x385c57, 0x705342, 0x544944, 0x746045][(j + n) % 5];

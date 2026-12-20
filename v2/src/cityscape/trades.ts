@@ -2,7 +2,7 @@
 // the way down. Local +Z is the customer side of a stall.
 import * as THREE from 'three/webgpu';
 import { Geo, S, V3 } from '../look/geo';
-import { BARROWS, BOLTS, POSTS, clothY, rampY } from '../places/stack/market';
+import { BARROWS, BOLTS, DRUMS, POSTS, clothY, rampY } from '../places/stack/market';
 import { AMBER, BOTH, garment, JADE, LINEN, OXIDE, STEEL, TIMBER } from './hoist';
 import { ivy } from './yard';
 import { dining } from './dining';
@@ -210,8 +210,7 @@ function post(g: Geo, x: number, y: number, z: number, h: number) {
 }
 
 export function gate(g: Geo, phone: boolean) {
-  drum(g, -76.763, 9.427, 14.971, phone);
-  drum(g, -35.267, rampY(-35.267) + 5.172, 12.974, phone);
+  for (const [x, y, z] of DRUMS) drum(g, x, y, z, phone);
   for (let i = 0; i < 6; i++) {
     const x = -94.532 + 6.437 * i;
     if (i < 5) {

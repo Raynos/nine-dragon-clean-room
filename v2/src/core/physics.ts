@@ -12,6 +12,8 @@ export const G_DEBRIS = 0x0008;
 export const G_PLATFORM = 0x0010;
 /** what is only seen, and would hide the hero from a lens behind it (an awning's cloth, a shutter): nothing meets it, and only a camera asks for it */
 export const G_VEIL = 0x0020;
+/** Fixed camera stops such as a station canopy. These also matter from a moving car. */
+export const G_SHELL = 0x0040;
 export const groups = (member: number, filter: number) => ((member << 16) | filter) >>> 0;
 
 export interface Quat { x: number; y: number; z: number; w: number }
@@ -19,7 +21,8 @@ export interface Quat { x: number; y: number; z: number; w: number }
 export interface BoxCol { x: number; y: number; z: number; hx: number; hy: number; hz: number; rot?: Quat }
 /** solid triangles, wound counter-clockwise seen from outside */
 export interface TriCol { verts: ArrayLike<number>; idx: ArrayLike<number> }
-export interface CellGeo { boxes: readonly BoxCol[]; tris?: TriCol; veils?: readonly BoxCol[] }
+export interface Veil extends BoxCol { fixed?: boolean }
+export interface CellGeo { boxes: readonly BoxCol[]; tris?: TriCol; veils?: readonly Veil[] }
 
 /** a turn of `a` radians about one axis */
 export const turn = (axis: 'x' | 'y' | 'z', a: number): Quat => ({ x: 0, y: 0, z: 0, w: Math.cos(a / 2), [axis]: Math.sin(a / 2) });
@@ -61,9 +64,10 @@ export class Physics {
     return p;
   }
 
-  private addBoxes(body: RAPIER.RigidBody, boxes: readonly BoxCol[], g: number) {
+  private addBoxes(body: RAPIER.RigidBody, boxes: readonly Veil[], g: number) {
     for (const b of boxes) {
-      const d = RAPIER.ColliderDesc.cuboid(Math.max(0.02, b.hx), Math.max(0.02, b.hy), Math.max(0.02, b.hz)).setTranslation(b.x, b.y, b.z).setCollisionGroups(g);
+      const d = RAPIER.ColliderDesc.cuboid(Math.max(0.02, b.hx), Math.max(0.02, b.hy), Math.max(0.02, b.hz)).setTranslation(b.x, b.y, b.z)
+        .setCollisionGroups(g === groups(G_VEIL, 0xffff) && b.fixed ? groups(G_SHELL, 0xffff) : g);
       if (b.rot) d.setRotation(b.rot);
       this.world.createCollider(d, body);
     }

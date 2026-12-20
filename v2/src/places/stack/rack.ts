@@ -94,15 +94,25 @@ export function goodsYard(b: Build) {
   const base=SQUARE_Y+STREET.top;
   for (const z of piers) b.box('metal', [start-.4,start+depth], [base,base+floors*height],
     [z-span/2,z+span/2], { ghost:true });
+  // The pigeon shutters sit under the roof landing.
+  b.screen([-85.87, -79.13], [SQUARE_Y + 14, SQUARE_Y + 16.56], [-23.47, -22.29]);
   // Real guards keep a walking player out of both moving mechanisms.
   b.box('metal', [-92, -90.96], [SQUARE_Y, SQUARE_Y + 3.6], [-42.95, -39.05], { ghost: true });
   b.box('metal', [-76.08, -74.42], [SQUARE_Y, SQUARE_Y + 20.67], [-48.51, -46.79], { ghost: true });
   b.box('wood', [-91.99, -91.63], [SQUARE_Y, SQUARE_Y + 3.14], [-47.53, -43.47], { ghost: true });
   for (const { id, x, z, y, top, reach } of LOFTS) {
     b.box('wood', [x - 4.16, x + 4.16], [SQUARE_Y + top - 0.26, SQUARE_Y + top], [z - 1.57, z + 1.57], { ghost: true });
+    // The offset shoulder can miss a thin corner while a sightline
+    // to the Courier's head cuts across it. Allow for the projecting eye.
+    b.screen([x - 4.25, x + 4.25], [SQUARE_Y + top - .34, SQUARE_Y + top + .08],
+      [z - reach * 1.62, z + reach * 1.824], true);
     for (const d of [-1, 1]) for (const t of [-1, 1]) {
       const px = x + d * 3.94, pz = z + t * 1.39;
       b.box('metal', [px - 0.092, px + 0.092], [SQUARE_Y + y, SQUARE_Y + top], [pz - 0.092, pz + 0.092], { ghost: true });
+      // Column foot plates and the compound brace sit outside the post.
+      b.screen([px - .154, px + .154], [SQUARE_Y + y, SQUARE_Y + top], [pz - .155, pz + .155]);
+      b.screen([px - d * .77, px + d * .175], [SQUARE_Y + top - 1.04, SQUARE_Y + top],
+        [pz - .155, pz + .155]);
     }
     b.hook(id, world([x, top + 0.19, z + reach * 1.75]), world([x, top, z + reach * 0.13]));
     pendant(b, [x + 2.8, top - 0.25, z], 'amber', 0.3, 10, 3.8);

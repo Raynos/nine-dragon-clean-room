@@ -45,6 +45,14 @@ export function shop(b: Build, f: Face, u: number, y: number, w: number, id: Tra
   // The shop painter hangs the stock. The physical timber part is also
   // the renderer’s source for the front, stiles, drawers and worktop.
   b.on(f, 'wood', [counter - w0, counter + w0], [h, h + .94], [z - .37, z + .37]);
+  // The back of the room is occupied by the shelves in shopFit(), and
+  // the roller, sign and inner valance hang below the outer street awning.
+  const apron = id === 'noodles' ? 2.24 : id === 'laundry' ? .52 : 1.16;
+  const screen = { soft: true, ghost: true, veil: true };
+  b.on(f, 'wood', [a + .19, c - .19], [h, h + 2.66], [-d, -d + .648], screen);
+  b.on(f, 'cloth', [a + .04, c - .04], [h + 2.73, h + 3.27], [apron - 1.05, apron + .04], screen);
+  for (const x of [u - w * .26, u, u + w * .26])
+    b.on(f, 'metal', [x - .247, x + .247], [h + 2.41, h + 2.91], [-2, -1.5], screen);
   piece(b, 'street-shop', at, yaw(f), [w, 3.5, d], id);
 }
 /** An outward-only kiosk against an existing surface. */

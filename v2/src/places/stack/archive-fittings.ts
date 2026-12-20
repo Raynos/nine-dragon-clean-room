@@ -24,6 +24,9 @@ export const FILES = [
 export const STAIR_WELLS = [[6.3, 9.03], [16.4, 19.2]] as const;
 
 export function archiveFittings(b: Build) {
+  // Leave the shaft open at the edge of the two reading rooms.
+  for (const y of [A.wai.y + 5.86, A.entry.y + 6.989])
+    b.screen([4.015, 21.986], [y - .537, y + .11], [-79.986, -64.015], true);
   for (const { start, n, y, z } of FILES)
     b.box('metal', [start, start + n * 1.31], [y, y + 4.66], [z - .434, z + .434], { ghost: true });
   for (const { x, y, z } of TAPES)

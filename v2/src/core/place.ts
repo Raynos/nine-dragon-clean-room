@@ -2,7 +2,7 @@
 // pieces (the test course, later the generator) emits PlaceGeo; the renderer draws the same data.
 import { AnchorIndex, type Anchor, type Vec } from './hook';
 import { M } from '../metrics';
-import type { BoxCol, Physics, TriCol } from './physics';
+import type { BoxCol, Physics, TriCol, Veil } from './physics';
 import type { RideSpec } from './rides';
 import { boxesByCell, cellOf, cellsNear, type CellId } from './space';
 
@@ -12,14 +12,14 @@ export interface Solid extends BoxCol { tone: Tone }
 export interface Updraft { x: number; z: number; r: number; y0: number; y1: number; lift: number; keeps?: number }
 /** `turn`: about y; without it a label reads from +z */
 export interface Label extends Vec { text: string; turn?: number }
-export interface PlaceGeo { solids: Solid[]; /** drawn and not solid, and large enough to hide somebody (core/physics.ts, G_VEIL) */ veils?: BoxCol[]; anchors: Anchor[]; updrafts: Updraft[]; labels: Label[]; spawn: Vec; rides?: RideSpec[] }
+export interface PlaceGeo { solids: Solid[]; /** drawn and not solid, and large enough to hide somebody (core/physics.ts, G_VEIL) */ veils?: Veil[]; anchors: Anchor[]; updrafts: Updraft[]; labels: Label[]; spawn: Vec; rides?: RideSpec[] }
 
 /** one streaming cell of a place: what its source hands over */
-export interface CellData { boxes: readonly BoxCol[]; veils?: readonly BoxCol[]; tris?: TriCol; anchors: readonly Anchor[]; /** every column that touches the cell */ updrafts: readonly Updraft[] }
+export interface CellData { boxes: readonly BoxCol[]; veils?: readonly Veil[]; tris?: TriCol; anchors: readonly Anchor[]; /** every column that touches the cell */ updrafts: readonly Updraft[] }
 
 /** a whole place cut into its cells */
 export function cutPlace(geo: PlaceGeo): Map<CellId, CellData> {
-  const cells = new Map<CellId, { boxes: BoxCol[]; veils?: BoxCol[]; anchors: Anchor[]; updrafts: Updraft[] }>();
+  const cells = new Map<CellId, { boxes: BoxCol[]; veils?: Veil[]; anchors: Anchor[]; updrafts: Updraft[] }>();
   const at = (id: CellId) => { let c = cells.get(id); if (!c) cells.set(id, (c = { boxes: [], anchors: [], updrafts: [] })); return c; };
   for (const [id, boxes] of boxesByCell(geo.solids)) at(id).boxes = boxes;
   for (const [id, boxes] of boxesByCell(geo.veils ?? [])) at(id).veils = boxes;

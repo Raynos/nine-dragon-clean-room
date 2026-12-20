@@ -9,6 +9,7 @@ import type { Build } from '../build';
 
 export const PRACTICE = { x: -64.44, y: F - 44, z: -5.929 };
 export const RISERS = [[-27.5, 29], [-34.5, 36]] as const;
+export const DRUM_MAINS = [[-9.947, 17.607], [24.369, 21.646]] as const;
 
 export const HEAT_GEAR = [
   ...HEAT.valves.map(({ at }, i) => ({ at, dz: i === 1 ? 1.261 : -1.124 })),
@@ -30,6 +31,21 @@ function heatWorks(b: Build) {
 
 export function vein(b: Build) {
   yardBoundaries(b);
+  // Six parallel flue tubes under the red main cover the repair walk.
+  b.screen([7.536, 24.472], [F - 36.46, F - 35.65], [50.21, 55.82], true);
+  // The round ends face the exit from the repair stair. Approximate the
+  // cylinder with overlapping strips to retain the clearance underneath.
+  for (const [x, length] of DRUM_MAINS) for (const [hy, hz] of [[3.46, 1.57], [2.72, 2.72], [1.57, 3.46]]) {
+    const y = F - 38.966;
+    b.screen([x, x + length], [y - hy, y + hy], [53 - hz, 53 + hz], true);
+  }
+  // Supply drops at the same grade as the approach above Warm Row.
+  const dx = 41.819 / Math.hypot(1, .35);
+  for (let i = 0; i < 3; i++) {
+    const y = F - 44 + 4.442 + i * .611, z = -10.717 - i * .822, w = i ? .545 : .962;
+    b.beam('metal', [-61.831, y, z], [-61.831 + dx, y + dx * .35, z], w, w,
+      { soft: true, ghost: true, veil: true });
+  }
   b.updrafts.push({ ...PRACTICE, y0: PRACTICE.y - .1, y1: F - 31.92, r: 1.647, lift: 7.2, keeps: 3.3 });
   const { x, y, z } = ESCAPE.clutch;
   b.box('metal', [x - .62, x + .62], [y, y + 2.17], [z - .38, z + .38], { ghost: true });

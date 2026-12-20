@@ -34,8 +34,13 @@ export const POSTS = [
 export const BOATS = [-56.84, -50.178, -43.516, -36.721, -30.059, -23.397];
 export const clothY = (z: number) => z < 50 ? 5 - (z - 20) / 10 : z < 55 ? 2 : 2 - 2 * (z - 55) / 17;
 export const rampY = (x: number) => 5 - 7 * (x + 58) / 38;
+export const DRUMS = [[-76.763, 9.427, 14.971], [-35.267, rampY(-35.267) + 5.172, 12.974]] as const;
 
 function gate(b: Build) {
+  for (const [x, y, z] of DRUMS) {
+    b.screen([x - 1.613, x + 1.613], [F + y - .932, F + y + .708], [z - 1.613, z + 1.613]);
+    b.screen([x - .546, x + .546], [F + y + 1.287, F + y + 1.768], [z - 5.947, z + 5.947]);
+  }
   // At the fork a player can see the cloth signs and the ramp drum from
   // the same spot. The bounty board on the south wall stays accessible.
   const front = X(11.18, 1);
@@ -163,9 +168,12 @@ function tanks(b: Build) {
 function bolts(b: Build) {
   for (const [i, z] of BOLTS.entries()) {
     const y = clothY(z);
+    // The dipped centre of each canvas sits below its two eaves.
+    b.screen([-92, -84], [F + y + 3.78, F + y + 5.02], [z - 3.9, z + .29]);
     for (const x of [-91.31, -84.69]) {
       if (x > -90 && (z > 47 && z < 55)) continue;
       b.box('wood', [x - 0.602, x + 0.602], [F + y - 0.39, F + y + 2.52], [z - 2.292, z + 2.292], { ghost: true });
+      b.screen([x - .61, x + .61], [F + y + 2.52, F + y + 3.68], [z - 2.292, z + 2.292]);
     }
     if (i % 2 === 0) {
       line(b, [-91.91, y + 3.919, z], [-84.51, y + 3.919, z], 3);
@@ -223,6 +231,15 @@ function hall(b: Build) {
 }
 
 export function market(b: Build) {
+  // The two rows of kite sellers stand just beyond the roof railing.
+  // Their striped valances reach a metre over the original parapet.
+  for (const face of [Z(90, -1), X(-80, 1)]) {
+    const centre = face.along === 'z' ? -67 : 77.72;
+    const span = [centre - 8.88, centre + 8.88] as const;
+    const screen = { soft: true, ghost: true, veil: true };
+    b.on(face, 'wood', span, [F + 80, F + 84.19], [0, 1.824], screen);
+    b.on(face, 'cloth', span, [F + 83.31, F + 84.18], [.16, 3.12], screen);
+  }
   gate(b);
   fruit(b);
   food(b);

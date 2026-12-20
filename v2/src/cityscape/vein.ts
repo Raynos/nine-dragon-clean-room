@@ -7,7 +7,7 @@ import { SQUARE_Y as F } from '../ground/atlas';
 import { Geo, S, V3 } from '../look/geo';
 import { bakeNoise } from '../look/noise';
 import { abs, attribute, float, min, mix, normalWorldGeometry, positionGeometry, smoothstep, step, texture, uniform, vec2, vec3 } from '../look/tsl';
-import { RISERS, WORKS_DRUMS } from '../places/stack/vein';
+import { DRUM_MAINS, RISERS, WORKS_DRUMS } from '../places/stack/vein';
 import { AMBER, BOTH, CIRCLE, JADE, LINEN, STEEL } from './hoist';
 import { type HawkState, Plumes } from './plumes';
 import { type HeatState, type OpenVents, Pressure, type SurgeState, wheel } from './pressure';
@@ -152,7 +152,7 @@ function gallery(g:Geo,phone:boolean) {
   }
   // A gap between the two big barrels leaves the return walkway
   // five metres below usable. The narrower feeds pass over its head.
-  for (const [x,h] of [[-9.947,17.607],[24.369,21.646]]) {
+  for (const [x,h] of DRUM_MAINS) {
     g.at(x,RING-3.966,53,0,0,-PI/2); trunk(g,h,3.371,RED,phone,6.43); g.pop();
   }
   for (let j=0;j<6;j++) {
