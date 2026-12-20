@@ -4,6 +4,34 @@ import { Skin } from '../src/cityscape/faces';
 import { highStreet, liftHeight } from '../src/cityscape/high-street';
 import { platform } from '../src/cityscape/viaduct';
 import { PLATFORMS } from '../src/ground/stack-rail';
+import { KITE } from '../src/places/stack/kite';
+
+it('keeps the whole bend in sight from the roof, the shutter and the second kite', () => {
+  const skin = new Skin();
+  for (const from of [
+    { ...KITE.roof, y: KITE.roof.y + 1.65 }, { ...KITE.roof, y: KITE.roof.y + 2.65 },
+    { x: 74.45, y: 334.67, z: -57.8 }, KITE.sky,
+  ]) {
+    for (let x = -6; x <= 16; x++) {
+      const z = KITE.frame.z + Math.min(0, x - 6) * 18.6 / 22;
+      for (let i = 0; i <= 400; i++) {
+        const t = i / 400;
+        if (skin.inside(from.x + (x - from.x) * t, from.y + (264 - from.y) * t, from.z + (z - from.z) * t))
+          throw new Error(`train at ${x} obscured from ${from.y} m at ${t}`);
+      }
+    }
+  }
+});
+
+it('opens Siu’s Roof to the sun and the lantern of the Spire', () => {
+  const skin = new Skin();
+  const {x, y, z} = KITE.roof;
+  for (let h = 1; y + h < 500; h += .25) {
+    expect(skin.inside(x - h * .543, y + h, z + h * .197)).toBe(false);
+    if (h < 158) expect(skin.inside(x - h * 14.5 / 167, y + h, z + h * 67 / 167)).toBe(false);
+  }
+  expect(skin.inside(57.5, 497, 12.5)).toBe(true);
+});
 
 it('keeps the first street well open beyond the real bridge', () => {
   const skin = new Skin();

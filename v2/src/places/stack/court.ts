@@ -89,11 +89,26 @@ function hall(b: Build) {
 }
 
 export const KITE_SEATS = [-4.91, 9.07, 25.52, 39.41];
+
+// Feet are inside the existing perimeter rail. The last two dimensions
+// place the shade over the way, on the end of a bent arm.
+export const KITE_POSTS = [
+  [44.06, 12, -52.17, 1.35, 0], [57.6, 12, -50.1, 0, -1.73],
+  [61.91, 12, -60.19, -1.45, 0], [67.91, 12, -57.27, -1.62, 0],
+  [68.09, 80, -60.06, 1.57, 0], [76.3, 80, -54.09, 0, -1.61],
+  [87.92, 80, -57.3, -1.48, 0], [87.92, 80, -70.28, -1.88, 0],
+  [78.18, 80, -77.89, 0, 1.59], [68.09, 80, -71.58, 1.55, 0],
+  ...Array.from({ length: 8 }, (_, i) => [62.09, 20.5 + i * 8.5, i % 2 ? -57.3 : -74.48, 1.79, 0]),
+];
+
 function ledge(b: Build) {
   for (const x of KITE_SEATS) {
     bench(b, [x, 12, -61.25]);
     b.pot(x + 1.69, F + 12, -61.21, 1.03);
+    pendant(b, [x, 14.83, -60.56], 'warm', .31, 12, 6.5);
   }
+  for (const [i, [x, y, z, dx, dz]] of KITE_POSTS.entries())
+    pendant(b, [x + dx, y + 3.18, z + dz], i % 3 === 0 ? 'cool' : 'warm', .53, 23, 8.7);
   bench(b, [47.99, 12, -65.13]);
   bench(b, [51.47, 12, -65.13]);
   tree(b, 60.25, 12, -63.47, 4.03);

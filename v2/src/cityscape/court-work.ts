@@ -2,7 +2,7 @@
 // Work in their own frame, facing the street down positive Z.
 import type * as THREE from 'three/webgpu';
 import { Geo, S, V3 } from '../look/geo';
-import { DECKS, KITE_SEATS } from '../places/stack/court';
+import { DECKS, KITE_POSTS, KITE_SEATS } from '../places/stack/court';
 import { AMBER, BOTH, CIRCLE, JADE, LINEN, OXIDE, STEEL, TIMBER } from './hoist';
 import { hookEye, ivy, pigeon } from './yard';
 
@@ -329,4 +329,19 @@ export function ledge(g: Geo, phone: boolean) {
     g.pop();
   }
   for (let j = 0; j <= 3; j++) pigeon(g, 38.8 + j * 0.327, 15.321, -60.863, 1.4 * j, j === 2);
+}
+
+export function scaffold(g: Geo, phone: boolean) {
+  for (const [x, y, z, dx, dz] of KITE_POSTS) {
+    const w = Math.hypot(dx, dz);
+    g.at(x, y, z, Math.atan2(-dz, dx));
+    g.hex(STEEL).post(.19, .46, .19);
+    g.hex(JADE).cyl(.079, .056, 3.81, 7);
+    g.hex(BRASS).cyl(.103, .103, .095, 7, 0, .39);
+    g.hex(TIMBER).box(w + .36, .11, .106, w / 2 - .063, 3.72);
+    g.hex(OXIDE).tube([V3(0, 2.87, 0), V3(.88, 3.72, 0)], .064, 5);
+    g.hex(INK).tube([V3(w, 3.71, 0), V3(.85, 3.57, .07), V3(.08, 3.7, .05), V3(.074, .25, 0)], .021, 4);
+    if (!phone) for (const h of [1.12, 1.38, 2.82, 3.6, 3.79]) g.hex(h < 2 ? PALE : BRASS).cyl(.092, .092, .064, 8, 0, h);
+    g.pop();
+  }
 }

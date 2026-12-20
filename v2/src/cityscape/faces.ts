@@ -18,6 +18,33 @@ const size = 100, pitch = 5;
 const step = [1, size, size * size];
 const base = [-190, 0, -295];
 const index = (x: number, y: number, z: number) => x + size * (y + size * z);
+
+// Height of the last occupied storey above the crossing. The west side
+// steps down to the train, the east side rises to the foot of the Spire.
+// The planted roofs are real top faces of the same blocks as the streets.
+const terraces = [
+  // x limits, z limits, roof
+  [ 60,  90, -80, -45, 325], [ 45,  60, -70, -45, 320],
+  [ 55,  85, -55, -30, 310], [ 40,  65, -45, -25, 310],
+  [ 30,  50, -30, -10, 310], [ 20,  50, -20,   5, 305],
+  [ 10,  40, -10,  15, 300], [  0,  20,   0,  20, 315],
+  [ 25,  45, -55, -30, 315], [ 10,  30, -45, -20, 325],
+  [  5,  30, -25,   5, 310], [-15,  10, -10,  25, 315],
+  [-30,  -5,  10,  30, 325], [-50, -15,  15,  40, 345],
+  [ 15,  55,   0,  25, 330], [  0,  35,  15,  40, 345],
+  [ 35,  55,  15,  30, 360], [ 45,  75, -35,  10, 320],
+  [ 75,  90, -50, -20, 320], [ 70,  90, -25,   5, 345],
+  [ 90, 105, -55, -25, 350], [ 90, 115, -90, -55, 365],
+  [ 55,  95, -95, -80, 350], [ 40,  65, -90, -60, 370],
+  [ 10,  50, -70, -40, 350], [-10,  20, -55, -20, 360],
+  [-35,   5, -30,   0, 390], [-20,   5, -15,  10, 330],
+  [-35, -15,   0,  15, 350], [-65, -35,  10,  30, 375],
+  // Wind comes up between these blocks. Keep a low, broken skyline
+  // beyond the rail and a much taller silhouette on the Spire side.
+  [-65, -10,  20,  60, 340], [-90, -40,  40,  80, 350],
+  [-115,-65,  60, 105, 355], [-150,-95,  75, 125, 365],
+  [-190,-135, 95, 160, 380], [-55, -35,   5,  20, 355],
+];
 export function along(f: Face, a: number, b: number, d = 0): Triple {
   const { at, u, v, n } = f;
   return [
@@ -46,6 +73,11 @@ export class Skin {
         for(let i=cell(Math.min(a.x,b.x),0);i<=cell(Math.max(a.x,b.x),0);i++)
           for(let j=cell(a.y,1);j<=cell(b.y,1);j++)this.solid[index(i,j,k)]=0;
     }
+    for (const [west, east, north, south, roof] of terraces) {
+      const l = (west - base[0]) / pitch, r = (east - base[0]) / pitch;
+      for (let k = (north - base[2]) / pitch; k < (south - base[2]) / pitch; k++)
+        for (let j = roof / pitch; j < size; j++) this.solid.fill(0, index(l, j, k), index(r, j, k));
+    }
     // The two street towers carry the service lines over Pigeon Roofs.
     // Keep the gap between the existing returns open to the upper crossing.
     for (let x = -95; x < -70; x += pitch) for (let z = -35; z < -20; z += pitch)
@@ -62,9 +94,12 @@ export class Skin {
     // train between the crossing and Through-Tower Station.
     for (let y = 10; y < 95; y += pitch) {
       const t = Math.min(1, Math.max(0, (81.6 - y - pitch / 2) / 68.6));
-      for (let x = 20; x < 85; x += pitch) for (let z = -60; z < 15; z += pitch) {
+      for (let x = -10; x < 85; x += pitch) for (let z = -60; z < 20; z += pitch) {
         const draft = x >= 60 && x < 70 && z >= -55 && z < -50;
-        const view = x + pitch > 65 - 47 * t && x < 79 - 7 * t && Math.abs(z + pitch / 2 + 54.57 - 59.57 * t) < 14;
+        // Follow the bend, including the westbound car's departure at
+        // x = -6. The line used by the shutter starts above the parapet.
+        const view = x + pitch > 65 - 78 * t && x < 79 - 7 * t
+          && Math.abs(z + pitch / 2 + 54.57 - 59.57 * t) < 14 + 4 * t;
         if (draft || view) this.solid[index((x - base[0]) / pitch, (y + SQUARE_Y) / pitch, (z - base[2]) / pitch)] = 0;
       }
     }

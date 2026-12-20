@@ -7,7 +7,7 @@ import { SQUARE_Y } from '../ground/atlas';
 import { Geo, S, V3 } from '../look/geo';
 import { BELL } from '../places/stack/court';
 import { BOTH, CIRCLE, JADE, OXIDE, STEEL, TIMBER, workshopMetal } from './hoist';
-import { clockShop, gable, kite, ledge, lifts, sprocket } from './court-work';
+import { clockShop, gable, kite, ledge, lifts, scaffold, sprocket } from './court-work';
 import { legends } from './plates';
 
 const GOLD = 0xd9a24b, BRONZE = 0xa46d32, PATINA = 0x467368, DRAGON = 0x982817;
@@ -117,6 +117,9 @@ export class Court {
     this.part(clock, 'Clock Yard', 0, 0, 0);
     this.part(roof, 'Bell gable', 0, 0, 0);
     this.part(loft, 'Kite Ledge', 0, 0, 0);
+    const poles = new Geo();
+    scaffold(poles, phone);
+    this.part(poles, 'Kite village lights', 0, 0, 0);
     legends(this.group, [
       ['終點鐘', 'Temple Bell', x, y + 3.11, z + 0.912, 1.656, 0, 'wine'],
       ['天后廟', 'Temple Roof', 6.19, 11.266, -32.61, 2.633, -Math.PI / 2, 'wine'],

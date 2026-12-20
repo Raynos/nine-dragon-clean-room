@@ -3,6 +3,7 @@
 import * as THREE from 'three/webgpu';
 import { Geo, NZ, S, V3 } from '../look/geo';
 import { hash3, rng } from '../look/rng';
+import { streetSet } from '../look/ranges';
 import type { SignAtlas } from '../look/signs';
 import { attribute, texture } from '../look/tsl';
 import { along, type Face } from './faces';
@@ -180,7 +181,7 @@ export function landmarks(faces: Face[], material: THREE.Material, phone: boolea
   marks.name = 'Spire and district landmarks';
   const gardens = new Geo();
   roofs(gardens, faces, phone);
-  const skyline = new THREE.Mesh(gardens.build(), material);
+  const skyline = streetSet(gardens.build(), material);
   skyline.name = 'Cisterns, aerials and roof gardens';
   return { marks, skyline, fan, signs: atlas && boards.finish(atlas) };
 }
