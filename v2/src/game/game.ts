@@ -44,6 +44,10 @@ import { asks, canDiscard, claim, salvage, type RewardId, drop, PART, price, rew
 import { buy, LINING, SELLERS, WARES, type WareId } from './shop';
 import { groundOf, handCity, known, nameOf, pointOf } from './where';
 
+/** A sale is reversible at the same open counter. The item keeps its
+ * original identity, grade and price. Receipts never enter the save. */
+export type Sale = { item: Item | null; parts: number; coins: number; name: string };
+
 export type GameEvent =
   | { type: 'bell'; at: Vec }
   | QuestEvent
@@ -127,7 +131,7 @@ export class Game {
   /** a cutscene has the hero */
   framed = false;
   /** whose counter is open */
-  shop: { who: PersonId | null; name: string; wares: readonly WareId[]; stock: Item[] | null; work: readonly Slot[] } | null = null;
+  shop: { who: PersonId | null; name: string; wares: readonly WareId[]; stock: Item[] | null; work: readonly Slot[]; sales: Sale[] } | null = null;
   /** says a line and gives its length (s); without one, a reader's pace */
   voice: ((w: Words) => number) | null = null;
   hush: (() => void) | null = null;
@@ -222,15 +226,37 @@ export class Game {
     this.emit({ type: 'recycled', item });
     return true;
   }
-  /** for coins: a thing out of the bag, or every part there is. Only over a counter */
-  sell(what: number | 'parts'): boolean {
+  /** Sell a piece of loose equipment or the requested number of parts. */
+  sell(what: number | 'parts', count = this.save.gear.parts): boolean {
     const { gear } = this.save;
     if (!this.shop) return false;
-    if (what === 'parts') { if (!gear.parts) return false; const n = gear.parts; gear.parts = 0; this.win(n * PART); this.emit({ type: 'sold', name: `${n} parts` }); return true; }
-    const n = gear.bag.findIndex((x) => x.id === what);
-    if (n < 0 || !canDiscard(gear.bag[n])) return false;
-    const [i] = gear.bag.splice(n, 1);
-    this.win(price(i)); this.emit({ type: 'sold', name: titleOf(i) });
+    let sale: Sale;
+    if (what === 'parts') {
+      if (!Number.isSafeInteger(count) || count < 1 || count > gear.parts) return false;
+      gear.parts -= count;
+      sale = {item:null, parts:count, coins:count*PART, name:count===1?'1 part':`${count} parts`};
+    } else {
+      const n = gear.bag.findIndex(x => x.id === what);
+      if (n < 0 || !canDiscard(gear.bag[n])) return false;
+      const [item] = gear.bag.splice(n,1);
+      sale = {item, parts:0, coins:price(item), name:titleOf(item)};
+    }
+    this.shop.sales.unshift(sale);
+    this.win(sale.coins);
+    this.emit({type:'sold', name:sale.name});
+    return true;
+  }
+
+  buyBack(sale: Sale): boolean {
+    const {shop} = this, {gear}=this.save, p=this.progress.save;
+    if (!shop || p.coins<sale.coins || (sale.item && gear.bag.length>=ROOM)) return false;
+    const index=shop.sales.indexOf(sale);
+    if (index<0) return false;
+    shop.sales.splice(index,1);
+    p.coins-=sale.coins;
+    if (sale.item) gear.bag.unshift(sale.item);
+    else gear.parts+=sale.parts;
+    this.emit({type:'bought',ware:null,name:sale.name});
     return true;
   }
   /** something off the counter, into the bag */
@@ -593,7 +619,7 @@ export class Game {
     if (vendor.greeting) this.speakLine(vendor.greeting);
   }
   private trade(who: PersonId | null, name: string, wares: readonly WareId[], stock = who ? null : this.stock, work: readonly Slot[] = stock ? SLOTS : []): void {
-    this.shop = { who, name, wares, stock, work };
+    this.shop = { who, name, wares, stock, work, sales: [] };
     this.saying = null; this.queue = []; this.hush?.();
   }
   /** what the hero hands over the money for; false when it cannot be */
