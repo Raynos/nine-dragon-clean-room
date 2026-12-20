@@ -189,8 +189,12 @@ export class Hunts {
         g.say(asks, 5);
         dens.engage(rare.id);
       });
-      const { pos } = g.folk.of(resident);
-      if (districtAt(pos) === d && !needed.includes(resident)) add(pos, 2.6, `Ask about ${name}`, () => g.say(this.report(d), 5), { small: true });
+      const afterMa = d === 'vein' && g.log.flag('charge-fired');
+      const who = afterMa ? 'chow' : resident, { pos } = g.folk.of(who);
+      if (districtAt(pos) !== d || (!afterMa && needed.includes(who))) continue;
+      // Chow can be asked from just beyond the closer conversation and counter.
+      add(pos, afterMa ? 4.1 : 2.6, afterMa ? `Ask Chow about ${name}` : `Ask about ${name}`,
+        () => g.say(this.report(d), 5), { small: true });
     }
   }
 

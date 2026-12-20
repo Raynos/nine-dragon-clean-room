@@ -195,6 +195,8 @@ design leaves the solution open. Passing the tests alone cannot award a 9.
 
 [Combat fairness audit](COMBAT.md) records the M7 overlapping fights, warning times and retries.
 
+[Economy and return audit](RETURN.md) records the M5 wallets and trade checks and the M11 ending visits.
+
 [Handoff](../HANDOFF.md), [Square One](../SQUARE-ONE.md) and
 [Dead Drop](../DEAD-DROP.md) govern scope, lighting, missions, optional
 play and the HUD. [Polish](../POLISH.md) supplies camera, movement, combat
