@@ -38,7 +38,8 @@ export function load(): Plugin {
         const city = files.filter(c => c.type === 'chunk' &&
           ['play','view','workrooms','placed','place','skyline'].includes(c.name));
         const fonts = files.filter(c => /\/(song|kai)-[^/]+\.woff2$/.test(c.fileName));
-        const paths = [...city, ...fonts].map(c => './' + c.fileName);
+        const grid = files.filter(c => /\/stack-[^/]+\.nav$/.test(c.fileName));
+        const paths = [...city, ...fonts, ...grid].map(c => './' + c.fileName);
         const earlier = `if (document.documentElement.classList.contains('city') &&
           !/[?&](?:walk|at|old|stack=0|dress=0)\\b/.test(location.search))
           for(const href of ${JSON.stringify(paths)}) {
@@ -46,6 +47,7 @@ export function load(): Plugin {
             link.href = href;
             link.crossOrigin = 'anonymous';
             if (href.endsWith('.woff2')) { link.rel = 'preload'; link.as = 'font'; }
+            else if (href.endsWith('.nav')) { link.rel = 'preload'; link.as = 'fetch'; }
             else link.rel = 'modulepreload';
             document.head.append(link);
           }`;

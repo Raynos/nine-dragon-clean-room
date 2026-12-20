@@ -112,24 +112,26 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   const onLost = renderer.onDeviceLost;
   let left = (): boolean => false;
   renderer.onDeviceLost = (info) => { onLost.call(renderer, info); if (!cover.lost) cover.drop(left()); };
-  let first = true;
+  const pending = new Set(['movement and physics','graphics','the chapter']);
   const started = (task: string) => {
-    if (first) cover.step('engines', .5, task);
-    first = false;
+    pending.delete(task);
+    if (pending.size) cover.step('engines', (3-pending.size)/3, 'Loading '+[...pending].join(' and '));
   };
-  const [phys] = await Promise.all([
-    Physics.create().then(p => { started('Starting graphics'); return p; }),
-    renderer.init().then(() => started('Loading movement and physics')),
+  // (the heads put together before play, out of their file: src/heads. The gang's are fetched by the worker that makes them)
+  const headPart = tier.name === 'phone' && q.get('old') !== '1' && q.get('stack') !== '0' ? 'stack' : 'first';
+  const heads = q.has('still') || q.has('walk') || q.has('at') ? null : fetchHeads(headsUrl(tier.name, headPart));
+  // The chapter module and player faces need no GPU or physics. Start
+  // both with the engines, keeping save selection after successful init.
+  const [phys, , game] = await Promise.all([
+    Physics.create().then(p => { started('movement and physics'); return p; }),
+    renderer.init().then(() => started('graphics')),
+    import('../game/play').then(g => { started('the chapter'); return g; }),
   ]);
   keepShaders(renderer);
   cover.step('engines');
   const backend = (renderer.backend as { isWebGLBackend?: boolean }).isWebGLBackend ? 'WebGL2' : 'WebGPU';
   const still = q.get('still') === '1';
 
-  // (the heads put together before play, out of their file: src/heads. The gang's are fetched by the worker that makes them)
-  const headPart = tier.name === 'phone' && q.get('old') !== '1' && q.get('stack') !== '0' ? 'stack' : 'first';
-  const heads = q.has('still') || q.has('walk') || q.has('at') ? null : fetchHeads(headsUrl(tier.name, headPart));
-  const game = await import('../game/play');
   cover.step('plan', .4, 'Reading street routes and saved progress');
   const begin = game.played(q) ? await game.begin(q) : null, hand = begin?.hand ?? null;
   cover.step('plan');
