@@ -61,6 +61,7 @@ export class SpringCamera {
   private outT = 0;
   private hid = 0;
   private side = 0;
+  private armCrowded = false;
   private slope = 0;
   private trauma = 0;
   private idle = 0;
@@ -160,7 +161,8 @@ export class SpringCamera {
     // steers the hero. Use height and arm length until the stick rests,
     // and discard a turn already in progress on the first moving frame.
     this.orbitWait = Math.max(0, this.orbitWait - dt);
-    if (move?.x || move?.y) {
+    const moving = !!(move?.x || move?.y);
+    if (moving) {
       this.orbitWait = Math.max(CRAMPED.idle, this.orbitWait);
       this.out.round = 0;
     }
@@ -206,8 +208,15 @@ export class SpringCamera {
     const bx = -fx * boom + n(41) * s * 0.12, by = -fy * boom + n(51) * s * 0.12, bz = -fz * boom;
     const len = Math.hypot(bx, by, bz);
     const free = this.sweep(e, bx / len, by / len, bz / len, len);
-    this.arm = Math.min(free, damp(this.arm, free, M.boomOut * this.shot.haste, dt));
+    const eased = damp(this.arm, free, M.boomOut * this.shot.haste, dt);
+    const recover = moving && !this.riding && !this.aims && !this.placed;
+    // While the obstruction has the lens in the Courier's coat, let the
+    // boom follow a receding surface at running speed. Return to the
+    // spring as soon as there is room to draw the Courier again.
+    const opening = recover && this.armCrowded ? Math.max(eased, this.arm + M.runSpeed * dt) : eased;
+    this.arm = Math.min(free, opening);
     e.x += (bx / len) * this.arm; e.y += (by / len) * this.arm; e.z += (bz / len) * this.arm;
+    this.armCrowded = recover && (this.armCrowded || eased >= free) && !this.heroShown;
 
     const back = Math.exp(-11 * dt);
     this.kicked.yaw *= back; this.kicked.pitch *= back; this.punched *= Math.exp(-8 * dt);

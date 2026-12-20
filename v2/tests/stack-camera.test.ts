@@ -1,7 +1,7 @@
 import { beforeAll, expect, it } from 'vitest';
 import { FOV_TALL, FOV_WIDE, SpringCamera } from '../src/actors/camera';
 import type { Vec } from '../src/core/hook';
-import { G_SHELL, G_VEIL, G_WORLD, type Physics } from '../src/core/physics';
+import { G_PLATFORM, G_SHELL, G_VEIL, G_WORLD, type Physics } from '../src/core/physics';
 import { fromCar } from '../src/core/rides';
 import { CARS, seats } from '../src/course/car-plan';
 import { FLOORS, onFloor } from '../src/ground/atlas';
@@ -73,6 +73,40 @@ it('keeps the portrait melee lens in front of the noodle counter at the first st
   for(let i=0;i<36;i++)camera.update(1/30,feet,402/874);
   expect(camera.heroShown).toBe(true);
   expect(camera.eye.z,JSON.stringify(camera.eye)).toBeGreaterThan(-30.76);
+});
+
+it.each([30, 60])('clears the portrait view promptly on the walk to the clinic at %i fps', (fps) => {
+  const { phys } = world, camera = new SpringCamera(phys);
+  const dt = 1 / fps, ratio = 402 / 874, stick = { x: 0, y: 1 };
+  const yaw = .063, pitch = -.10, start = { x: 54.497, y: 230.026, z: 42.357 };
+  const stops = G_WORLD | G_PLATFORM | G_VEIL | G_SHELL;
+  camera.turn(-yaw, camera.pitch - pitch);
+  for (let i = 0; i < fps * 2; i++) camera.update(dt, start, ratio, undefined, stick);
+  expect(camera.heroShown).toBe(true);
+
+  // The phone trace runs past a camera stop under the covered clinic approach.
+  let hidden = 0, recovered = false;
+  for (let i = 0; i <= fps / 2; i++) {
+    const feet = { x: start.x - .384 * i * dt, y: start.y, z: start.z - 6.285 * i * dt };
+    const arm = camera.arm;
+    camera.update(dt, feet, ratio, undefined, stick);
+    expect(camera.yaw).toBe(yaw);
+    expect(camera.pitch).toBe(pitch);
+    expect(camera.arm - arm).toBeLessThan(M.runSpeed * dt + .02);
+    expect(phys.holds(M.lensRadius - .01, camera.eye, stops)).toBe(false);
+    if (!camera.heroShown) {
+      expect(recovered).toBe(false);
+      hidden++;
+    } else if (hidden) {
+      recovered = true;
+      const dx = feet.x - camera.eye.x, dy = feet.y + 1.2 - camera.eye.y, dz = feet.z - camera.eye.z;
+      const flat = -Math.sin(yaw) * dx - Math.cos(yaw) * dz, tilt = camera.look.pitch, d = Math.hypot(dx, dy, dz);
+      expect(Math.abs(Math.atan2(dy, flat) - tilt)).toBeLessThan(camera.fov * Math.PI / 360);
+      expect(phys.cast(camera.eye.x, camera.eye.y, camera.eye.z, dx / d, dy / d, dz / d, d - .02, stops)).toBeNull();
+    }
+  }
+  expect(recovered).toBe(true);
+  expect(hidden * dt).toBeLessThanOrEqual(4 / 30);
 });
 
 it('clears the noodle aisle at head height and catches high camera swings on the soup board', () => {
