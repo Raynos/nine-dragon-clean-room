@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T22:21:17.432330+00:00",
+  "updated": "2026-12-20T22:23:46.771251+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -13525,10 +13525,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original independently authored architectural prototype",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/vertical-courts",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pomegranate-court-arcade-v2",
       "preview": null,
-      "acceptance": "Metric socket/clearance notes, source, visual LOD proof, no game collision or structural claim."
+      "acceptance": "Metric socket/clearance notes, source, visual LOD proof, no game collision or structural claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/vertical-courts"
+      ]
     },
     {
       "id": "vertical-courts.bridge-portal-opening-facade",
@@ -27111,6 +27114,16 @@
   ],
   "packs": [
     {
+      "name": "Pomegranate Court · masonry arcade connector V2",
+      "desc": "Existing masonry arcade connector rebuilt with turned pierced balusters, true three-part open brick and limestone arches per side, overhead vaulted bays, preserved ±2.9 m sockets and old deck elevation. Real near 58,576 / mid 20,116 triangles, 8 draws each; 132 full length open passage rays; 1.75 m × 2.64 m crossing. Native import photographs and editable model source. Standalone candidate, integration not tested.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pomegranate-court-arcade-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-pomegranate-court-arcade-v2-1.webp",
+      "morePreviews": []
+    },
+    {
       "name": "Camellia Walk · wraparound gallery corner V2",
       "desc": "Existing wraparound gallery corner reauthored with true recessed two-sided pedestrian space, continuous jade fascia, open bronze coinlights, timber shutters and proper canopy at the old five columns. Two native 23,300 /13,852 triangle GLBs, 32 primitives each; 40 originally missing floor probes now hit correct level, 25 corner canopy misses fixed, all 105 old deck samples and five column axes retained. Deterministic, zero validator issues. Standalone architecture, not actual game navigation.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-camellia-walk-gallery-v2",
@@ -27153,7 +27166,10 @@
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-egret-passage-open-portal-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-egret-passage-open-portal-v2-2.webp",
+        "previews/ultra-egret-passage-open-portal-v2-3.webp"
+      ]
     },
     {
       "name": "White Heron · treadle sewing table V2",
