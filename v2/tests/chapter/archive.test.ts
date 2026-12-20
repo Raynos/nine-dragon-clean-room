@@ -300,7 +300,7 @@ it('runs the floodgate route out and back against the clock, with independent ga
   expect(restored.game.chapter!.challenges.best('ward')).toBe(challenges.best('ward'));
 }, 30000);
 
-it('leaves the floodgate lap and resumes the free controls with an immediate restart', async () => {
+it('allows an immediate restart and awards no time for touching the bridge without crossing', async () => {
   const s = await start({ phase: 'complete', pairs: 3, crank: true, listening: false, replay: false, water: 'dry' });
   const { archive: a, challenges } = s.game.chapter!;
   place(s, ARCHIVE.entry);
@@ -315,11 +315,11 @@ it('leaves the floodgate lap and resumes the free controls with an immediate res
   go(s, ARCHIVE.valve);
   use(s, 'Transfer water', 43);
   until(s, 4, () => a.state.progress === 1);
-  for (const p of [eastStair, ARCHIVE.east, ARCHIVE.quiet]) go(s, p);
+  for (const p of [eastStair, eastLanding, ARCHIVE.east, ARCHIVE.bridge, ARCHIVE.east, ARCHIVE.quiet]) go(s, p);
   use(s, 'Isolate the drone');
   go(s, ARCHIVE.ledger);
   use(s, 'Copy the recovered housing list');
-  for (const p of [ARCHIVE.east, eastStair, ARCHIVE.entry]) go(s, p);
+  for (const p of [ARCHIVE.east, ARCHIVE.bridge, ARCHIVE.east, eastLanding, eastStair, ARCHIVE.entry]) go(s, p);
   expect(a.lap?.mode).toBe('timed');
   use(s, 'Return the copy to the dry passage');
   expect(challenges.best('ward')).toBeNull();

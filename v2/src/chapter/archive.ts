@@ -10,7 +10,7 @@ const DRONE = 'flood-archive-drone';
 export const ARCHIVE_FLAGS = ['archive-files-returned', 'archive-echo'] as const;
 type Phase = 'idle' | 'pair' | 'pump' | 'open' | 'fight' | 'records' | 'return' | 'complete';
 type Choice = 'quiet' | 'fight';
-type Lap = { mode: RunMode; began: number; crossedOut: boolean; crossedBack: boolean };
+type Lap = { mode: RunMode; began: number; crossing?: 'approach' | 'filing'; crossedOut: boolean; crossedBack: boolean };
 const PHASES: readonly Phase[] = ['idle', 'pair', 'pump', 'open', 'fight', 'records', 'return', 'complete'];
 const tapes = [
   { floor: 2, echo: 'Two short taps' }, { floor: 2, echo: 'One long chime' },
@@ -143,10 +143,7 @@ export class Archive {
     if (run && Math.hypot(hero.pos.x - ARCHIVE.entry.x, hero.pos.z - ARCHIVE.entry.z) > 25) this.endTrial();
     else if (run?.mode === 'timed') {
       if (save.seconds - run.began > CHALLENGES.ward.limit || fight.fighter.down || fight.fighting) this.stopClock();
-      else if (hero.grounded && this.save.water === 'channel' && this.hardware.settled && this.hardware.onFiling(hero.pos)) {
-        if (this.phase === 'open') run.crossedOut = true;
-        if (this.phase === 'return') run.crossedBack = true;
-      }
+      else if (hero.grounded) this.trackCrossing(run, hero.pos);
     }
     if (this.phase !== 'fight') return;
     const { x, y, z } = hero.pos;
@@ -155,7 +152,22 @@ export class Archive {
       return;
     }
     this.armDrone();
-    if (this.g.fight.dens.cleared(DRONE)) this.save.phase = 'records';
+    if (fight.dens.cleared(DRONE)) this.save.phase = 'records';
+  }
+
+  private trackCrossing(run: Lap, p: Vec): void {
+    const back = this.phase === 'return';
+    const part = this.phase === 'open' || back ? this.hardware.bridgePart(p) : null;
+    if (part === (back ? 'east' : 'west')) run.crossing = 'approach';
+    else if (part === 'filing') {
+      if (run.crossing === 'approach') run.crossing = 'filing';
+    } else {
+      if (part && run.crossing === 'filing') {
+        if (back) run.crossedBack = true;
+        else run.crossedOut = true;
+      }
+      run.crossing = undefined;
+    }
   }
 
   private startLap(mode: RunMode): void {

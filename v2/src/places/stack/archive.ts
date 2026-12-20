@@ -105,6 +105,13 @@ export class ArchiveHardware {
       Math.abs(p.z - this.pose.z) < slabDepth - .17;
   }
 
+  bridgePart(p: Vec): 'west' | 'east' | 'filing' | null {
+    if (this.target !== 'channel' || !this.settled || Math.abs(p.y - deckY) >= .19 ||
+        Math.abs(p.z - this.pose.z) >= slabDepth - .17 || p.x < 6.18 || p.x > 20.7) return null;
+    if (this.onFiling(p)) return 'filing';
+    return p.x < this.pose.x ? 'west' : 'east';
+  }
+
   set(water: ArchiveWater, opened: boolean): void {
     if (this.target !== water) {
       this.target = water;
