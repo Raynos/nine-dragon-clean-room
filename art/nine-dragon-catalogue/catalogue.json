@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T19:11:47.512796+00:00",
+  "updated": "2026-12-20T19:14:04.805853+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -4949,10 +4949,10 @@
         "Tea Terraces"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "audit existing forms; remaster or extend",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mist-leaf-tea-terraces",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -4965,10 +4965,10 @@
         "Tea Terraces"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "audit existing forms; remaster or extend",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mist-leaf-tea-terraces",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -4981,10 +4981,10 @@
         "Tea Terraces"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mist-leaf-tea-terraces",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -4997,10 +4997,10 @@
         "Tea Terraces"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "audit existing forms; remaster or extend",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mist-leaf-tea-terraces",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -26852,6 +26852,14 @@
     }
   ],
   "packs": [
+    {
+      "name": "Mist Leaf: Tea Terraces pavilion and finishing tools",
+      "desc": "Four original highland tea models, eight independent near/mid GLBs, editable source, geometry validation and native proof.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mist-leaf-tea-terraces",
+      "status": "canonical target remaster / source checkpoint",
+      "preview": "previews/ultra-mist-leaf-tea-terraces-1.webp",
+      "morePreviews": []
+    },
     {
       "name": "Highland Craft: tea terrace, sewing and dock signal",
       "desc": "Five original tea, craft and wayfinding models, independent LODs, editable source and native valid proofs. Static prototypes.",
