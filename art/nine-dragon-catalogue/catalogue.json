@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T15:36:00Z",
+  "updated": "2026-12-20T15:39:00Z",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -13608,9 +13608,750 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cobbler-workshop",
       "preview": null,
       "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "vendor-carts.street-food-steamer-cart",
+      "name": "street food steamer cart",
+      "pack": "Vendor carts and market stalls",
+      "category": "Markets & food",
+      "districts": [
+        "West Market",
+        "Rooftop Town"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/vendor-carts",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "vendor-carts.fruit-handcart",
+      "name": "fruit handcart",
+      "pack": "Vendor carts and market stalls",
+      "category": "Markets & food",
+      "districts": [
+        "West Market",
+        "Rooftop Town"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/vendor-carts",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "vendor-carts.newspaper-kiosk",
+      "name": "newspaper kiosk",
+      "pack": "Vendor carts and market stalls",
+      "category": "Markets & food",
+      "districts": [
+        "West Market",
+        "Rooftop Town"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/vendor-carts",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "vendor-carts.tea-pushcart",
+      "name": "tea pushcart",
+      "pack": "Vendor carts and market stalls",
+      "category": "Markets & food",
+      "districts": [
+        "West Market",
+        "Rooftop Town"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/vendor-carts",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "vendor-carts.hardware-display-stall",
+      "name": "hardware display stall",
+      "pack": "Vendor carts and market stalls",
+      "category": "Markets & food",
+      "districts": [
+        "West Market",
+        "Rooftop Town"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/vendor-carts",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "vendor-carts.dry-goods-bins",
+      "name": "dry goods bins",
+      "pack": "Vendor carts and market stalls",
+      "category": "Markets & food",
+      "districts": [
+        "West Market",
+        "Rooftop Town"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/vendor-carts",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "shop-signs-v2.wing-kee-barber",
+      "name": "WING KEE BARBER / 永記理髮",
+      "pack": "24 independent local shop signs",
+      "category": "Street signage",
+      "districts": [
+        "Eighteen Steps",
+        "West Market",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Furnace Ward",
+        "Rain Works"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "shop-signs-v2.old-street-cobbler",
+      "name": "SHOE REPAIR / 老街修鞋",
+      "pack": "24 independent local shop signs",
+      "category": "Street signage",
+      "districts": [
+        "Eighteen Steps",
+        "West Market",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Furnace Ward",
+        "Rain Works"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "shop-signs-v2.jade-noodles",
+      "name": "JADE NOODLES / 翠玉麵家",
+      "pack": "24 independent local shop signs",
+      "category": "Street signage",
+      "districts": [
+        "Eighteen Steps",
+        "West Market",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Furnace Ward",
+        "Rain Works"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "shop-signs-v2.golden-harvest",
+      "name": "GOLDEN HARVEST / 金豐米行",
+      "pack": "24 independent local shop signs",
+      "category": "Street signage",
+      "districts": [
+        "Eighteen Steps",
+        "West Market",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Furnace Ward",
+        "Rain Works"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "shop-signs-v2.south-gate-tea",
+      "name": "SOUTH GATE TEA / 南門茶莊",
+      "pack": "24 independent local shop signs",
+      "category": "Street signage",
+      "districts": [
+        "Eighteen Steps",
+        "West Market",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Furnace Ward",
+        "Rain Works"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "shop-signs-v2.ming-watch",
+      "name": "MING WATCH CO. / 明記鐘錶",
+      "pack": "24 independent local shop signs",
+      "category": "Street signage",
+      "districts": [
+        "Eighteen Steps",
+        "West Market",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Furnace Ward",
+        "Rain Works"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "shop-signs-v2.happy-tailor",
+      "name": "HO HING TAILOR / 合興洋服",
+      "pack": "24 independent local shop signs",
+      "category": "Street signage",
+      "districts": [
+        "Eighteen Steps",
+        "West Market",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Furnace Ward",
+        "Rain Works"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "shop-signs-v2.four-seasons-flower",
+      "name": "FOUR SEASONS FLOWERS / 四季花店",
+      "pack": "24 independent local shop signs",
+      "category": "Street signage",
+      "districts": [
+        "Eighteen Steps",
+        "West Market",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Furnace Ward",
+        "Rain Works"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "shop-signs-v2.peace-clinic",
+      "name": "TAIPING CLINIC / 太平診所",
+      "pack": "24 independent local shop signs",
+      "category": "Street signage",
+      "districts": [
+        "Eighteen Steps",
+        "West Market",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Furnace Ward",
+        "Rain Works"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "shop-signs-v2.liang-apothecary",
+      "name": "LEUNG DISPENSARY / 良方藥房",
+      "pack": "24 independent local shop signs",
+      "category": "Street signage",
+      "districts": [
+        "Eighteen Steps",
+        "West Market",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Furnace Ward",
+        "Rain Works"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "shop-signs-v2.spring-fruit",
+      "name": "SPRING FRUIT / 春記果欄",
+      "pack": "24 independent local shop signs",
+      "category": "Street signage",
+      "districts": [
+        "Eighteen Steps",
+        "West Market",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Furnace Ward",
+        "Rain Works"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "shop-signs-v2.harmony-repair",
+      "name": "WO HING ELECTRICAL / 和興電器",
+      "pack": "24 independent local shop signs",
+      "category": "Street signage",
+      "districts": [
+        "Eighteen Steps",
+        "West Market",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Furnace Ward",
+        "Rain Works"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "shop-signs-v2.old-bookshop",
+      "name": "OLD BOOK ALLEY / 舊書回廊",
+      "pack": "24 independent local shop signs",
+      "category": "Street signage",
+      "districts": [
+        "Eighteen Steps",
+        "West Market",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Furnace Ward",
+        "Rain Works"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "shop-signs-v2.morning-press",
+      "name": "MORNING PRESS / 晨光報攤",
+      "pack": "24 independent local shop signs",
+      "category": "Street signage",
+      "districts": [
+        "Eighteen Steps",
+        "West Market",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Furnace Ward",
+        "Rain Works"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "shop-signs-v2.sky-tea",
+      "name": "ROOFTOP TEA / 天台茶座",
+      "pack": "24 independent local shop signs",
+      "category": "Street signage",
+      "districts": [
+        "Eighteen Steps",
+        "West Market",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Furnace Ward",
+        "Rain Works"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "shop-signs-v2.sparrow-birds",
+      "name": "SPARROW LANE BIRDS / 雀巷鳥店",
+      "pack": "24 independent local shop signs",
+      "category": "Street signage",
+      "districts": [
+        "Eighteen Steps",
+        "West Market",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Furnace Ward",
+        "Rain Works"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "shop-signs-v2.tai-yuen-tools",
+      "name": "TAI YUEN HARDWARE / 大元五金",
+      "pack": "24 independent local shop signs",
+      "category": "Street signage",
+      "districts": [
+        "Eighteen Steps",
+        "West Market",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Furnace Ward",
+        "Rain Works"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "shop-signs-v2.lucky-laundry",
+      "name": "LUCKY LAUNDRY / 吉祥洗衣",
+      "pack": "24 independent local shop signs",
+      "category": "Street signage",
+      "districts": [
+        "Eighteen Steps",
+        "West Market",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Furnace Ward",
+        "Rain Works"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "shop-signs-v2.orchid-grocer",
+      "name": "ORCHID GROCER / 蘭香雜貨",
+      "pack": "24 independent local shop signs",
+      "category": "Street signage",
+      "districts": [
+        "Eighteen Steps",
+        "West Market",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Furnace Ward",
+        "Rain Works"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "shop-signs-v2.furnace-foundry",
+      "name": "FURNACE WARD IRONWORK / 爐坊鐵器",
+      "pack": "24 independent local shop signs",
+      "category": "Street signage",
+      "districts": [
+        "Eighteen Steps",
+        "West Market",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Furnace Ward",
+        "Rain Works"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "shop-signs-v2.rain-works",
+      "name": "RAIN LANE REPAIRS / 雨巷修繕",
+      "pack": "24 independent local shop signs",
+      "category": "Street signage",
+      "districts": [
+        "Eighteen Steps",
+        "West Market",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Furnace Ward",
+        "Rain Works"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "shop-signs-v2.east-dock",
+      "name": "EAST DOCK FREIGHT / 東碼頭貨運",
+      "pack": "24 independent local shop signs",
+      "category": "Street signage",
+      "districts": [
+        "Eighteen Steps",
+        "West Market",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Furnace Ward",
+        "Rain Works"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "shop-signs-v2.lotus-cafe",
+      "name": "LOTUS TEA ROOM / 蓮香茶室",
+      "pack": "24 independent local shop signs",
+      "category": "Street signage",
+      "districts": [
+        "Eighteen Steps",
+        "West Market",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Furnace Ward",
+        "Rain Works"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "shop-signs-v2.dragon-inn",
+      "name": "DRAGON GATE INN / 龍門旅社",
+      "pack": "24 independent local shop signs",
+      "category": "Street signage",
+      "districts": [
+        "Eighteen Steps",
+        "West Market",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Furnace Ward",
+        "Rain Works"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "barber-shop.barber-chair-and-footrest",
+      "name": "barber chair and footrest",
+      "pack": "Wing Kee barber shop V1.1",
+      "category": "Workshop & service",
+      "districts": [
+        "Eighteen Steps",
+        "Taiping Ward"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/barber-shop",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "barber-shop.grooming-counter-and-basin",
+      "name": "grooming counter and basin",
+      "pack": "Wing Kee barber shop V1.1",
+      "category": "Workshop & service",
+      "districts": [
+        "Eighteen Steps",
+        "Taiping Ward"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/barber-shop",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "barber-shop.wall-shelf-for-hair-products",
+      "name": "wall shelf for hair products",
+      "pack": "Wing Kee barber shop V1.1",
+      "category": "Workshop & service",
+      "districts": [
+        "Eighteen Steps",
+        "Taiping Ward"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/barber-shop",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "barber-shop.mirror-frame-assembly",
+      "name": "mirror frame assembly",
+      "pack": "Wing Kee barber shop V1.1",
+      "category": "Workshop & service",
+      "districts": [
+        "Eighteen Steps",
+        "Taiping Ward"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/barber-shop",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "barber-shop.helical-barber-pole-and-sign",
+      "name": "helical barber pole and sign",
+      "pack": "Wing Kee barber shop V1.1",
+      "category": "Workshop & service",
+      "districts": [
+        "Eighteen Steps",
+        "Taiping Ward"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/barber-shop",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "barber-shop.clipper-and-grooming-tools",
+      "name": "clipper and grooming tools",
+      "pack": "Wing Kee barber shop V1.1",
+      "category": "Workshop & service",
+      "districts": [
+        "Eighteen Steps",
+        "Taiping Ward"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/barber-shop",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
     }
   ],
   "packs": [
+    {
+      "name": "Wing Kee barber shop V1.1",
+      "desc": "47,006 tris and 59 draws, shaped chair, visible grooming tools, forward-facing shelving, clipper, shop sign and front. Native preview uses true planar Three.js reflection; portable GLB uses metallic fallback, so integration should supply reflection technique.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/barber-shop",
+      "status": "prototype / source checkpoint",
+      "preview": "previews/barber-v11-room.jpg",
+      "morePreviews": [
+        "previews/barber-v11-chair.jpg",
+        "previews/barber-v11-counter.jpg",
+        "previews/barber-v11-front.jpg"
+      ]
+    },
+    {
+      "name": "24 independent local shop signs",
+      "desc": "Original fictional Traditional Chinese storefront names; four panel material types and 24 individually named GLBs. Three tiers total 28,560/2,064/336 triangles. Appropriate metallic/roughness and emission maps. Material proof sheet; 3D runtime capture pending.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
+      "status": "material + geometry prototype / source checkpoint",
+      "preview": "previews/shop-signs-v2-proof.jpg",
+      "morePreviews": [],
+      "previewLabel": "Actual generated textures, not a 3D runtime screenshot"
+    },
+    {
+      "name": "Vendor carts and market stalls",
+      "desc": "Six ground-seated independent vendor modules: food steamer, produce handcart, press kiosk, tea cart, hardware and dry goods. Corrected printed newspapers and supported sign and canopy geometry. Three tiers 110,574/58,206/52,938 tris, highest tier visually reviewed.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/vendor-carts",
+      "status": "prototype / source checkpoint",
+      "preview": "previews/vendor-carts-hero.jpg",
+      "morePreviews": [
+        "previews/vendor-carts-detail.jpg",
+        "previews/vendor-carts-left.jpg",
+        "previews/vendor-carts-macro.jpg"
+      ]
+    },
     {
       "name": "Old Street cobbler workshop V3B",
       "desc": "Separate fitted footwear and workshop components. Actual door/window apertures and anatomically shaped shoes, 168 aperture checks and 504 seated eyelet anchors. Three LODs 279,892/87,720/40,268 tris. High and far visually reviewed; mid reimport only.",
