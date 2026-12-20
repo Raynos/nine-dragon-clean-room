@@ -76,6 +76,7 @@ export type GameEvent =
 /** a talk on the screen */
 export interface Box { who: PersonId | null; now: Words | null; choices: readonly Choice[] | null; pick: number; age: number; left: Beat[]; done: () => void; scene: SceneId | null }
 export interface Prompt { text: string; hold: number; /** 0 to 1 */ held: number; act: () => void }
+interface Offered { at: Vec; far: number; text: string; hold?: number; act: () => void }
 /** `at`: the thing itself. `go`: where to run now, a little ahead on the way there. `left`: metres of way. `up`: over or under the hero */
 /** `up`: how much higher it is, and 0 while the streets only slope there */
 export interface Target { at: Vec; go: Vec; left: number; dist: number; up: number }
@@ -144,6 +145,7 @@ export class Game {
   held = false;
   private sayT = 0;
   private noteT = 0;
+  private holding: { at: Vec; text: string; start: number; seen: number; done: boolean } | null = null;
   private queue: LineRef[] = [];
   private downFor = 0;
   private closedAt = -Infinity;
@@ -567,13 +569,13 @@ export class Game {
     // before small talk with the same person, or with one a step nearer, and is there behind them too if nothing is in front:
     // nobody has to learn to face Conductor Pang.
     const ahead = (a: number): boolean => Math.abs(angDiff(this.hero.facing, a)) < Math.PI / 2 || Math.abs(angDiff(look.yaw + Math.PI, a)) < 1;
-    const found: { far: number; text: string; hold?: number; act: () => void }[] = [];
+    const found: Offered[] = [];
     const offer = (p: Vec, reach: number, text: string, act: () => void, o: { hold?: number; small?: boolean } = {}): void => {
       const dx = p.x - h.x, dz = p.z - h.z, d = Math.hypot(dx, dz);
       if (d > reach || Math.abs(p.y - h.y) > 1.8) return;
       const back = d > 0.6 && !ahead(Math.atan2(dx, dz));
       if (back && o.small) return;
-      found.push({ far: d + (o.small ? 1 : 0) + (back ? 10 : 0), text, hold: o.hold, act });
+      found.push({ at: p, far: d + (o.small ? 1 : 0) + (back ? 10 : 0), text, hold: o.hold, act });
     };
     if (this.chapter?.trolley.riding) {
       this.chapter.trolley.offer(offer);
@@ -621,14 +623,26 @@ export class Game {
     }
     this.pickPrompt(c, found);
   }
-  private pickPrompt(c: FightControls, found: { far: number; text: string; hold?: number; act: () => void }[]): void {
+  private pickPrompt(c: FightControls, found: Offered[]): void {
     // (a press that was meant for the last words of a talk does not begin the next one)
     if (!found.length || this.time - this.closedAt < REST) return;
-    const { text, hold = 0, act } = found.reduce((a, b) => (b.far < a.far ? b : a));
-    this.prompt = { text, hold, held: 0, act };
-    const p = this.prompt as Prompt | null;
-    if (!p) return;
-    if (p.hold) { p.held = Math.min(1, c.heldFor('interact') / p.hold); if (p.held >= 1) { c.consume('interact', 99); p.act(); } } else if (c.consume('interact', 0.2)) p.act();
+    const { at, text, hold = 0, act } = found.reduce((a, b) => (b.far < a.far ? b : a));
+    const p = this.prompt = { text, hold, held: 0, act }, pressed = c.consume('interact', .2);
+    if (!hold || !c.isHeld('interact')) {
+      this.holding = null;
+      if (pressed && !hold) act();
+      return;
+    }
+    const old = this.holding;
+    // An uninterrupted hold belongs to one physical action, even when there is another within reach.
+    if (pressed) this.holding = { at, text, start: this.time, seen: this.time, done: false };
+    else if (old && (old.text !== text || this.time - old.seen > 1.5 * M.tick || Math.hypot(at.x - old.at.x, at.y - old.at.y, at.z - old.at.z) > .6)) this.holding = null;
+    const active = this.holding;
+    if (!active) return;
+    active.seen = this.time;
+    active.at = at;
+    p.held = Math.min(1, (this.time - active.start) / hold);
+    if (p.held >= 1 && !active.done) { active.done = true; act(); }
   }
   visit(seller: ChapterSeller): void {
     if (!this.chapter || this.fight.fighting || this.framed || this.box || this.shop) return;
@@ -840,9 +854,10 @@ export class Game {
   }
   /** the mark is not put behind a wall, a pillar or a floor: then it stands nearer, where the hero can see it */
   inSight(h: Vec, at: Vec): Vec {
-    const dx = at.x - h.x, dy = at.y - h.y, dz = at.z - h.z, l = Math.hypot(dx, dy + 0.2, dz);
+    const dx = at.x - h.x, dy = at.y - h.y, dz = at.z - h.z;
+    const rise = dy - .2, l = Math.hypot(dx, rise, dz);
     if (l < 4) return at;
-    const hit = this.fight.phys.cast(h.x, h.y + 1.6, h.z, dx / l, (dy - 0.2) / l, dz / l, l, G_WORLD);
+    const hit = this.fight.phys.cast(h.x, h.y + 1.6, h.z, dx / l, rise / l, dz / l, l, G_WORLD);
     if (!hit || hit.t > l - 1) return at;
     const t = Math.max(2.6, hit.t - 1) / l, q = { x: h.x + dx * t, y: h.y + dy * t, z: h.z + dz * t };
     return this.nav.nearest(q, 2.5) ?? at;
