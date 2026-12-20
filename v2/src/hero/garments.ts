@@ -126,8 +126,16 @@ export function trousers(W: Wardrobe) {
     const m1 = g.mark(), seed = sd === 'L' ? 3 : 7;
     const rs = stations(0.04, end, Math.round(12 * B.q)).map((t) => B.limbRing('leg', sd, t, SEAT + (0.016 - SEAT) * ss(0.12, 0.5, t) + 0.008 * gauss(t, 1, 0.3)));
     g.tube(rs, Math.round(18 * B.q), {
-      mat: MAT.cloth, col: flat(c), skin: (r, _i, _a, _p, o) => B.limbSkin('leg', sd, r.s!, o),
-      disp: (r, _i, a) => (0.004 + 0.006 * gauss(r.s!, 1, 0.22)) * fold(a * 1.3, r.s! * 7, seed),
+      mat: MAT.cloth, skin: (r, _i, _a, _p, o) => B.limbSkin('leg', sd, r.s!, o),
+      col: (r, _i, a, out) => {
+        const wear = gauss(r.s!, 1, 0.16) * ss(0, 0.8, Math.cos(a));
+        const k = 0.88 + 0.27 * wear + 0.11 * Math.sin(3 * a + r.s! * 3);
+        out[0] = c[0] * k; out[1] = c[1] * k; out[2] = c[2] * k;
+      },
+      disp: (r, _i, a) => {
+        const t = r.s!, bend = gauss(t, 1, 0.22);
+        return (0.004 + 0.005 * bend) * fold(a * 1.3, t * 7, seed) + 0.005 * bend * Math.sin(t * 39 + 2.9 * Math.sin(a + seed));
+      },
     });
     g.smooth(m1);
   }
@@ -228,23 +236,52 @@ export function coatUpper(W: Wardrobe) {
     const drape = ss(yb + 0.1 * s, yb + 0.25 * s, y) * ss(-0.2, -0.9, Math.cos(a)) * Math.sin(a * 5 + 1.2 * Math.sin(y * 9));
     return ((0.003 + 0.007 * blouse) * s * fold(a * 2.2, y * 9, 5) + 0.009 * s * pleat + 0.005 * s * drape) * ss(shTop + 0.01, shTop - 0.06, y);
   };
-  g.tube(rings, Math.round(34 * B.q), { mat: MAT.cloth, skin: (_r, _i, _a, p, o) => B.torsoSkin(p, o), col: flat(c.col), disp: (r, _i, a) => puff(r.s!, a) });
+  g.tube(rings, Math.round(34 * B.q), {
+    mat: MAT.cloth, skin: (_r, _i, _a, p, o) => B.torsoSkin(p, o),
+    col: (r, i, a, o) => {
+      const under = ss(shTop - 0.10, shTop + 0.02, r.s!) * ss(0.85, 1, Math.abs(Math.sin(a)));
+      const k = (1 - 0.28 * under) * (i > rings.length - 3 ? 0.42 : 0.95 + 0.06 * Math.cos(a * 4));
+      o[0] = c.col[0] * k; o[1] = c.col[1] * k; o[2] = c.col[2] * k;
+    },
+    disp: (r, _i, a) => puff(r.s!, a),
+  });
   g.smooth(m0);
+  if (B.q >= 0.6 && !W.out.scarf) {
+    // Stand collar with a turned welt, piped rim and shaded lining. It meets
+    // the neck below the chin, even in profile when the head turns away.
+    const start = g.mark(), n = Math.round(B.q * 36);
+    const rows = [[-0.006, 0.008, 0.4], [0.003, 0.007, 0.84], [0.016, 0.007, 0.94], [0.019, 0.006, 1],
+      [0.0205, 0.005, 1], [0.0215, 0.003, 1], [0.021, -0.001, 0.54], [0.016, -0.01, 0.38], [-0.017, -0.032, 0.17]];
+    const collar = rows.map(([dy, dr]) => coatRing(B, neckTop + dy * s, dr * s));
+    g.tube(collar, n, { mat: MAT.cloth, skin: (_r, _i, _a, p, o) => B.torsoSkin(p, o),
+      col: (_r, i, _a, o) => {
+        const col = i === 4 || i === 5 ? c.trim : c.col;
+        for (let k = 0; k < 3; k++) o[k] = col[k] * rows[i][2];
+        o[3] = i < 6 ? 1 : 0.32;
+      } });
+    g.smooth(start);
+    for (let i = 0; i < 4; i++) for (let j = 0; j <= n; j++) {
+      const v = start.v + i * (n + 1) + j;
+      g.uv1[2 * v] = 2 + (rows[i][0] - 0.012) * 45;
+      g.uv1[2 * v + 1] = j * 76 / n;
+    }
+  }
   // (an apron's bib lies where the front edge would show)
   if (W.out.apron) return;
   // the front edge: left side laps over the right, trimmed in red. It lies on the cloth, pleats and all: on the highest
   // of what is under it, so that no fold comes through it
-  const m1 = g.mark(), nt = Math.round(18 * B.q), wd = 0.02 * s, p = new Vector3(), sk = new Skin();
+  const m1 = g.mark(), nt = Math.round(18 * B.q), wd = 0.015 * s, p = new Vector3(), sk = new Skin();
   const base = g.verts;
   for (let i = 0; i <= nt; i++) {
-    const t = i / nt, y = lerp(neckTop - 0.012 * s, yb - 0.02 * s, t), a0 = lerp(0.62, -0.5, Math.pow(t, 0.75));
+    const t = i / nt, y = lerp(neckTop - 0.005 * s, yb - 0.02 * s, t), a0 = lerp(0.62, -0.5, Math.pow(t, 0.75));
     const ring = coatRing(B, y), r = Math.hypot(ring.rx, ring.rz), da = wd / r;
     let under = 0;
     for (let k = -1.5; k <= 1.5; k += 0.5) for (const dy of [-0.012, 0, 0.012]) under = Math.max(under, puff(y + dy * s, a0 + k * da));
     for (const [k, lift] of [[-1.25, 0.0005], [-1, 0.0035], [1, 0.0035], [1.25, 0.0005]] as const) {
       g.ringPoint(ring, a0 + k * da, lift * s + (Math.abs(k) > 1 ? Math.max(0, puff(y, a0 + k * da)) : under), p);
       sk.clear(); B.torsoSkin(p, sk);
-      g.vert(p, sk, k * wd, y, MAT.cloth, [c.trim[0], c.trim[1], c.trim[2], 1]);
+      const tone = Math.abs(k) > 1 ? 0.33 : 0.93;
+      g.vert(p, sk, k * wd, y, MAT.cloth, [c.trim[0] * tone, c.trim[1] * tone, c.trim[2] * tone, 1], 3 + k * 0.74, y * 162);
     }
   }
   for (let i = 0; i < nt; i++) for (let j = 0; j < 3; j++) { const a = base + i * 4 + j; g.quad(a, a + 4, a + 5, a + 1); }
@@ -265,7 +302,11 @@ export function sleeves(W: Wardrobe) {
     const last = rings.length - 2;
     g.tube(rings, Math.round(18 * B.q), {
       mat: MAT.cloth, cap0: true, skin: (r, _i, _a, _p, o) => B.limbSkin('arm', sd, Math.max(0, r.s!), o),
-      col: (r, i, _a, o) => { const tr = i >= last - 1 || r.s! > end - 0.035 ? c.trim : c.sleeves ?? c.col; o[0] = tr[0]; o[1] = tr[1]; o[2] = tr[2]; },
+      col: (r, i, a, o) => {
+        const t = r.s!, tr = i >= last - 1 || t > end - 0.035 ? c.trim : c.sleeves ?? c.col;
+        const k = i >= last ? 0.48 : 0.92 + 0.17 * fold(a * 1.1, t * 6.5, seed) - 0.15 * gauss(t, 0.94, 0.12);
+        o[0] = tr[0] * k; o[1] = tr[1] * k; o[2] = tr[2] * k;
+      },
       disp: (r, i, a) => {
         if (i >= last) return 0;
         const t = r.s!;
@@ -278,6 +319,20 @@ export function sleeves(W: Wardrobe) {
       },
     });
     g.smooth(m0);
+    if (B.q >= 0.6 && end > 1.25) {
+      const mark = g.mark(), n = Math.round(18 * B.q);
+      const roll = [[-0.102, 0.031], [-0.091, 0.041], [-0.072, 0.044], [-0.033, 0.039], [-0.019, 0.037], [-0.008, 0.031], [0, 0.024], [0, 0.011]];
+      g.tube(roll.map(([t, d]) => B.limbRing('arm', sd, end + t, d * s)), n, {
+        mat: MAT.cloth, skin: (r, _i, _a, _p, o) => B.limbSkin('arm', sd, r.s!, o),
+        col: (_r, i, _a, out) => {
+          const col = i === 4 || i === 5 ? c.trim : c.sleeves ?? c.col;
+          const k = [0.52, 0.77, 1.07, 0.72, 0.92, 0.92, 0.62, 0.42][i];
+          for (let j = 0; j < 3; j++) out[j] = col[j] * k;
+        },
+        disp: (_r, _i, a) => 0.002 * s * Math.sin(6 * a + seed),
+      });
+      g.smooth(mark);
+    }
   }
 }
 

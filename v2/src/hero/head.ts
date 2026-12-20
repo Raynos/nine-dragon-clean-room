@@ -206,8 +206,8 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: { col: [num
     // between the corners the cut is clean: lower lip with the jaw, upper lip with the skull. Outside them the
     // cheek shares the turn, half and half at the corner itself.
     const soft = ss(yM + 0.014, yM - 0.014, y);
-    const below = inMouth ? (side < 0 ? Math.max(soft, ss(yM - 0.02, yM, y)) : soft * ss(yM + 0.004, yM + 0.012, y) * 0) : soft;
-    void mwCol;
+    const join = inMouth ? ss(mwCol, mwCol * 0.43, Math.abs(x)) : 0;
+    const below = lerp(soft, side < 0 ? 1 : 0, join);
     const nkw = ss(-0.04, -0.105, y + 0.035 * ss(0.02, 0.08, z));
     const wj = below * ss(-0.012, 0.045, z) * (1 - nkw);
     const chest = ss(-0.118, -0.14, y) * 0.6;
@@ -234,7 +234,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: { col: [num
       // A shallow Cupid's bow on the seam, carried by both lips.
       if (Math.abs(Y - yM) < 0.014 && Math.abs(theta) < 0.32) {
         const u = Math.abs(theta) / 0.25;
-        Y += (0.0016 * Math.exp(-Math.pow((u - 0.35) / 0.24, 2)) - 0.0005 * Math.cos(4 * u)) *
+        Y += (0.00095 * Math.exp(-Math.pow((u - 0.35) / 0.24, 2)) - 0.00028 * Math.cos(4 * u)) *
           ss(1.19, 0.84, u) * ss(0.014, 0, Math.abs(Y - yM));
       }
       cast(theta, Y, P);
@@ -317,12 +317,23 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: { col: [num
     }
     for (let i = 0; i < nvP; i++) for (let j = 0; j < nuP; j++) { const a = b0 + i * (nuP + 1) + j; g.quad(a, a + 1, a + nuP + 2, a + nuP + 1); }
   };
-  patch(6, 5, (u, v, o) => { const a = (u - 0.5) * 2, b = (v - 0.5) * 2; o.set(a * mw * 1.15, yM + b * 0.024, zL - 0.028 - 0.03 * Math.sqrt(Math.max(0, 1 - 0.5 * (a * a + b * b)))); },
+  patch(8, 5, (u, v, o) => { const a = (u - 0.5) * 2, b = (v - 0.5) * 2; o.set(a * mw * 1.47, yM + b * 0.022, zL - 0.025 - 0.013 * Math.sqrt(Math.max(0, 1 - 0.5 * (a * a + b * b)))); },
     (u, v) => { const k = 1 - 0.8 * Math.sqrt(Math.max(0, 1 - 2 * ((u - 0.5) * (u - 0.5) + (v - 0.5) * (v - 0.5)))); return [0.05 * k + 0.008, 0.01 * k + 0.003, 0.01 * k + 0.003, 0]; }, mouthSkin, MAT.sole);
-  const tooth = (u: number) => { const k = (0.8 + 0.2 * Math.pow(Math.abs(Math.sin(u * Math.PI * 6)), 0.35)) * (1 - 0.5 * Math.pow(Math.abs(u - 0.5) * 2, 2)); return [0.36 * k, 0.33 * k, 0.27 * k, 0.1]; };
-  const arcZ = (a: number) => zL - 0.0185 - 0.016 * a * a;
-  patch(12, 2, (u, v, o) => { const a = (u - 0.5) * 2; o.set(a * mw * 0.86, yM + lerp(0.0005, 0.008, v), arcZ(a) + 0.0008 * (1 - v)); }, tooth, (_y, o) => o.one(id.head), MAT.sole);
-  patch(12, 2, (u, v, o) => { const a = (u - 0.5) * 2; o.set(a * mw * 0.78, yM + lerp(-0.008, -0.002, v), arcZ(a) - 0.0022); }, tooth, (_y, o) => o.one(id.jaw), MAT.sole);
+  // Each incisor has its own curvature and a short rounded contact. The
+  // upper teeth descend behind the lower lip at rest. A tongue and the
+  // dark arch behind them close the mouth in a three-quarter view.
+  for (const upper of [true, false]) {
+    const teeth = 6, steps = q >= 0.6 ? 6 : 3;
+    const flank = (u: number) => Math.pow(Math.abs(Math.cos(Math.PI * teeth * u)), 6);
+    patch(teeth * steps, 3, (u, v, o) => {
+      const a = 2 * u - 1, b = flank(u), edge = 0.00042 * b + 0.001 * a * a;
+      const h = upper ? lerp(-0.0015 + edge, 0.009, v) : lerp(-0.011, -0.003 - edge, v);
+      o.set(a * mw * (upper ? 0.97 : 0.9), yM + h, zL - (upper ? 0.011 : 0.0145) - 0.013 * a * a - 0.00062 * b + 0.0005 * Math.sin(Math.PI * v));
+    }, (u, v) => {
+      const a = 2 * u - 1, k = (upper ? 0.43 : 0.26) * (1 - 0.86 * a * a) * (1 - 0.19 * flank(u)) * (upper ? 1 - v * 0.53 : 0.4 + v * 0.6);
+      return [k, k * 0.865, k * 0.716, 0.51];
+    }, (_y, o) => o.one(upper ? id.head : id.jaw), MAT.sole);
+  }
   patch(6, 4, (u, v, o) => { const a = (u - 0.5) * 2; o.set(a * mw * 0.62 * (1 - 0.3 * v * v), yM - 0.0055 - 0.003 * a * a - 0.004 * (1 - v), zL - 0.045 + 0.034 * v - 0.004 * a * a); },
     (_u, v) => [0.3 * (0.3 + 0.7 * v), 0.085 * (0.3 + 0.7 * v), 0.085 * (0.3 + 0.7 * v), 0.15 * v], (_y, o) => o.one(id.jaw), MAT.sole);
   g.smooth(mouthIn);
@@ -413,7 +424,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: { col: [num
         const e = at(eyeRow + 1, j), t = (j - j0) / (j1 - j0), tt = sgn > 0 ? t : 1 - t; // tt: inner corner to outer
         pos(e, E); like(e);
         o.set(E.x - sgn * ex, E.y - ey, E.z - ez).normalize();
-        const L = 0.0056 * Math.pow(Math.sin(Math.PI * Math.pow(tt, 0.8)), 0.6) * (0.75 + 0.45 * tt) * (1 + 0.25 * p.sex);
+        const L = 0.0036 * Math.pow(Math.sin(Math.PI * Math.pow(tt, 0.8)), 0.6) * (0.65 + 0.55 * tt) * (1 + 0.33 * p.sex);
         d1.copy(o).addScaledVector(up, -0.2).normalize(); d1.x += sgn * 0.35 * (tt - 0.35); d1.normalize();
         s1.copy(E).addScaledVector(d1, L * 0.5);
         s2.copy(o).multiplyScalar(0.5).addScaledVector(up, 0.9).normalize().multiplyScalar(L * 0.55).add(s1);
@@ -451,9 +462,9 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: { col: [num
         const n = 12, units = 3.4;
         let prev: number[] = [];
         for (let i = 0; i <= n; i++) {
-          const t = i / n, x = 0.0105 + 0.043 * t, th = (0.0048 - 0.0032 * t) * (0.6 + 0.4 * heavy), y0 = browY(t) - th * 0.62 + row * th * 0.45;
+          const t = i / n, x = 0.0105 + 0.043 * t, th = (0.0041 - 0.0028 * t) * (0.6 + 0.4 * heavy), y0 = browY(t) - th * 0.59 + row * th * 0.4;
           // hairs stand nearly upright by the nose and lie over toward the temple
-          const ang = 1.2 - 1.35 * t + (row - 1) * 0.18, len = (0.0056 - 0.002 * t) * (0.8 + 0.3 * heavy) * (row === 1 ? 1 : 0.82);
+          const ang = 1.2 - 1.35 * t + (row - 1) * 0.18, len = (0.0041 - 0.0018 * t) * (0.8 + 0.3 * heavy) * (row === 1 ? 1 : 0.82);
           // how many of the strands are there: most a third of the way along, few by the nose and at the tail, thinning to their tips
           const along = 0.3 + 0.7 * Math.sin(Math.PI * Math.pow(t, 0.55)) * (row === 1 ? 1 : 0.75);
           const u1 = cardNo + (sgn > 0 ? t : 1 - t) * units;
