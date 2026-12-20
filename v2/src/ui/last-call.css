@@ -74,3 +74,20 @@
   #game .last-call button,#game .last-call button.main {min-height:42px;padding:5px;}
   #game .last-call button[data-do="again"] {max-width:none;min-height:36px;}
 }
+
+/* Lookout glasses have their own close action. Keep the spoken caption,
+   discovered name and close control clear of the scene's centre. */
+body.overlook #game :is(.mini,.desk,.life,.top,.menu,.test,.mark,.deeds,.more,.foe,.feed,.coins,.hint),
+body.overlook #touch { display:none !important; }
+body.overlook #game .low {
+  bottom:calc(14px + var(--safe-bottom)); left:max(14px,var(--safe-left)); right:max(14px,var(--safe-right));
+  align-items:center;gap:6px;
+}
+body.overlook #game .note {position:fixed;top:calc(22px + var(--safe-top));font-size:15px;color:#ffe4b4;background:#071317da;border-block:1px solid #ddad6752;padding:8px 16px;text-align:center;}
+body.overlook #game .press {width:auto;max-width:min(90vw,260px);min-height:42px;align-self:center;font-size:15px;padding:7px 14px;}
+body.overlook #game .bark {max-width:min(95%,520px);text-align:center;}
+@media (max-height:460px) {
+  body.overlook #game .low {bottom:calc(7px + var(--safe-bottom));}
+  body.overlook #game .note {top:calc(7px + var(--safe-top));padding:6px 12px;}
+}
+

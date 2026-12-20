@@ -34,7 +34,7 @@ describe('A detour from Covered Road', () => {
   }, 30000);
   it('the two caches and the overlook can each pay out just once', async () => {
     const { game, hero, hand, tick } = await walk('stashes');
-    for (const c of [...CACHES, { id:'kite-view', at:VISTA }]) {
+    for (const c of [...CACHES.filter(c=>c.place==='Square'), { id:'kite-view', at:VISTA }]) {
       hero.teleport({...c.at,y:c.at.y+.12}); tick(22);
       expect(game.prompt?.text, JSON.stringify(hero.pos)).toMatch(/Open|Look out/);
       hand.tap('interact'); tick(5);

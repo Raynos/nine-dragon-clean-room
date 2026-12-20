@@ -2,7 +2,8 @@
 // roof has the same four knobs, orange needle and green lamps as the dial.
 import * as T from 'three/webgpu';
 import type { Chapter } from '../chapter/chapter';
-import { CACHES, KEY, VISTA } from '../chapter/finds';
+import { OUTLOOKS } from '../chapter/outlooks';
+import { CACHES, KEY } from '../chapter/finds';
 import { RECEIVERS } from '../chapter/receiver';
 import type { Vec } from '../core/hook';
 import { Geo } from '../look/geo';
@@ -155,7 +156,7 @@ export class Stores {
   private readonly sets: { group: T.Group; pilot: T.Mesh }[] = [];
   private readonly tins: T.Mesh[];
   private readonly parcel: T.Mesh;
-  private readonly scope: T.Mesh;
+  private readonly scopes: T.Mesh[];
   private readonly dial: T.MeshBasicMaterial;
   private readonly lit: T.MeshBasicMaterial;
   private slide = 0;
@@ -182,7 +183,8 @@ export class Stores {
     sign.rotation.y=-Math.PI/2; this.room.add(sign);
     this.door=put(storeDoor(),LATCH,-Math.PI/2);
     this.key=put(keyring(),{x:KEY.x,y:KEY.y,z:-35.54});
-    this.scope=put(telescope(),{x:VISTA.x,y:VISTA.y,z:VISTA.z-1.18},2.25);
+    this.scopes=OUTLOOKS.map(({at,mark,target})=>put(telescope(),
+      {x:at.x+mark[0],y:at.y,z:at.z+mark[1]},Math.atan2(at.x-target.x,at.z-target.z)));
     this.tins=CACHES.map((t,i)=>put(tin(),t.at,i?-1.05:2.27));
     this.parcel=put(tin(),{x:0,y:0,z:0}); this.parcel.visible=false;
     this.slide=c.g.log.flag('second-latch')?1:0;
@@ -205,7 +207,7 @@ export class Stores {
     this.door.visible=this.room.visible && this.slide<1;
     this.key.visible=!log.flag('green-key') && near(eye,KEY,22);
     if (this.key.visible) this.key.rotation.y=.16+.23*Math.sin(seconds);
-    this.scope.visible=near(eye,VISTA);
+    for (const scope of this.scopes) scope.visible=near(eye,scope.position);
     for (const [i,m] of this.tins.entries()) m.visible=near(eye,m.position,32)&&!log.flag(CACHES[i].id);
     const job=contracts.current;
     // Warm-up can force meshes visible before a player has taken a job.

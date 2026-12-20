@@ -1,3 +1,5 @@
+import { OUTLOOKS, panorama, type Visit } from './outlooks';
+import { Visits, ROOM_FLAGS } from './visits';
 import type { Game } from '../game/game';
 import { POCKET } from '../game/shop';
 import { vec } from '../ground/city';
@@ -5,32 +7,71 @@ import { world } from '../ground/atlas';
 import { teaLock, LATCH } from '../places/stack/storeroom';
 import type { Offer } from './chapter';
 
+function cache(id:string,place:string,at:[number,number,number],title:string,coins:number,parts:number){
+  return {id,place,at:vec(world(at)),title,coins,parts};
+}
 export const CACHES = [
-  { id: 'square-bell-tin', at: vec(world([7,6,-24.2])), title: 'The bell keeper’s tin', coins: 7, parts: 3 },
-  { id: 'square-parts', at: vec(world([-16.4,-8,-27])), title: 'A diver’s spare coil', coins: 3, parts: 5 },
+  cache('square-bell-tin','Square',[7,6,-24.2],'The bell keeper’s tin',7,3),
+  cache('square-parts','Square',[-16.4,-8,-27],'A diver’s spare coil',3,5),
+  cache('coach-lamp','Station',[79.5,9,49.8],'Carriage roof emergency lamp',9,3),
+  cache('shed-handle','Station',[24,-7,-5],'A dismantled brake handle',7,4),
+  cache('silk-cord','Market',[-42,14,26],'An unused spool of silk',11,3),
+  cache('carp-brass','Market',[-74,6,52],'The goldfish till',13,2),
+  cache('herb-box','Steps',[-20,-6,108],'Herbalist’s travelling case',14,3),
+  cache('rain-catch','Steps',[-48,-5,103],'A packet caught in the drain',9,5),
+  cache('shadow-film','Ward',[61,-20,-22],'A tin of X-ray film',12,4),
+  cache('gate-wages','Ward',[52,-20,17],'The ferryman’s last pay',16,3),
+  cache('draft-kit','Vein',[-57.8,-36,-5.929],'Chimney inspection kit',17,4),
+  cache('family-ledge','Vein',[-41,-37,-33],'A kettle full of copper',10,6),
 ];
-export const VISTA = vec(world([55,12,-51.8]));
+export const VISTA = OUTLOOKS[0].at;
 export const KEY = vec(world([-72.06,0,-34.63]));
 export const STORE = vec(world([-64.9,0,-39.35]));
-export const FIND_FLAGS = ['second-latch','green-key','tea-room','kite-view','tea-hint','tea-seen', ...CACHES.map((r) => r.id)];
+export const FIND_FLAGS = ['second-latch','green-key','tea-room','tea-hint','tea-seen',...ROOM_FLAGS,...OUTLOOKS.map(v=>v.id), ...CACHES.map((r) => r.id)];
 
 export class Finds {
+  readonly visits:Visits;
+  private visit?:Visit;
   private readonly unlock: () => void;
-  constructor(private readonly g: Game) { this.unlock = teaLock(g.fight.phys, g.log.flag('second-latch')); }
+  constructor(private readonly g: Game) { this.visits=new Visits(g); this.unlock = teaLock(g.fight.phys, g.log.flag('second-latch')); }
   get collected(): number { return CACHES.filter((r) => this.g.log.flag(r.id)).length; }
 
+  get views(){return OUTLOOKS.filter(v=>this.g.log.flag(v.id));}
+  get survey(){return OUTLOOKS.map(v=>{
+    const count=CACHES.filter(c=>c.place===v.place&&this.g.log.flag(c.id)).length;
+    return count||this.g.log.flag(v.id)?v.place+' · '+count+'/2 caches'+(this.g.log.flag(v.id)?' · '+v.name:''):'';
+  }).filter(Boolean);}
+  cancel(){this.visit=undefined;}
+  lens(aspect:number){
+    const {g,visit}=this;
+    if(!visit)return null;
+    const h=g.hero.pos,p=visit.at;
+    if(g.time-visit.start>6.38||Math.hypot(p.x-h.x,p.z-h.z,p.y-h.y)>.23||g.framed||g.box||g.fight.fighting||g.hero.st!=='move'){
+      this.cancel();return null;
+    }
+    return panorama(visit,g.time,aspect);
+  }
   offer(add: Offer): void {
     const { g } = this, { log } = g;
+    this.visits.offer(add);
     for (const c of CACHES) if (!log.flag(c.id)) add(c.at, 1.8, 'Open · ' + c.title, () => {
       if (log.flag(c.id)) return;
       log.raise(c.id); g.earn(c.coins); g.save.gear.parts += c.parts;
-      g.say(`${c.title} · ${c.coins} coins and ${c.parts} parts · Square ${this.collected}/2`, 4.5);
+      g.say(`${c.title} · ${c.coins} coins and ${c.parts} parts · ${c.place} ${CACHES.filter(t=>t.place===c.place&&log.flag(t.id)).length}/2`, 4.5);
     });
-    if (!log.flag('kite-view')) add(VISTA, 2.4, 'Look out over the train stop', () => {
-      if (log.flag('kite-view')) return;
-      log.raise('kite-view'); g.bark('tenant.vista');
-      g.say('View found · The lanterns of Covered Road', 4);
-    });
+    for (const view of OUTLOOKS) {
+      const found=log.flag(view.id);
+      const watching=this.visit?.view===view;
+      if(watching&&g.time-this.visit!.start<.48)continue;
+      add(view.at,1.63,watching?'Lower the glasses':(found?'Revisit · ':'Look out · ')+view.name,()=>{
+        if(watching){this.cancel();return;}
+        this.visit={view,at:{...g.hero.pos},start:g.time};
+        if(!found){
+          log.raise(view.id); g.bark(view.voice);
+          g.say('View found · '+view.name+' · '+this.views.length+'/6',4.15);
+        }
+      });
+    }
     if (!log.flag('green-key')) add(KEY, 1.5, 'Untie the green cord', () => {
       log.raise('green-key'); g.say('A brass key · Tea stores, behind the goods yard', 5);
       g.bark('seven.spare');

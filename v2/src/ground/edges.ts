@@ -3,6 +3,7 @@
 // landing zones underneath it, so build it once and keep the individual hooks.
 import { Build, type P3, type Shade, type Span } from '../places/build';
 import { EDGES, GRATES, height, legs, type Edge, type Floor, type District } from './atlas';
+import { BACKROOMS } from '../places/stack/backrooms';
 import { PLATFORMS } from './stack-rail';
 
 const outward = { west: [-1, 0], east: [1, 0], north: [0, -1], south: [0, 1] } as const;
@@ -66,6 +67,18 @@ export function enclose(b: Build, district: District) {
     if (!edge.open) {
       const a = offset(from, dx * .083, 0, dz * .083), c = offset(to, dx * .083, 0, dz * .083);
       const shade = district === 'ward' ? 'mint' : district === 'vein' ? 'dark' : district === 'station' ? 'metal' : 'wall';
+      const room=BACKROOMS.find(r=>r.floor===f.id&&r.side===side&&r.x>=from[0]&&r.x<=to[0]&&r.z>=from[2]&&r.z<=to[2]);
+      if(room) {
+        const mid=dx?room.z:room.x,reach=room.door,low=a[1]-.3,high=a[1]+cap;
+        const segment=(left:number,right:number,y:number)=>{
+          if(dx)b.box(shade,[a[0]-.105,a[0]+.105],[y,high],[left,right]);
+          else b.box(shade,[left,right],[y,high],[a[2]-.105,a[2]+.105]);
+        };
+        segment(dx?a[2]:a[0],mid-reach,low);
+        segment(mid+reach,dx?c[2]:c[0],low);
+        segment(mid-reach,mid+reach,a[1]+2.63);
+        continue;
+      }
       if (f.id === 'a5' && side === 'west' && a[2] < -7.9 && c[2] > -4) {
         // Open the warm-row chimney onto the trunk bridge.
         const x: Span = [a[0] - .105, c[0] + .105], y: Span = [a[1] - .3, a[1] + cap];

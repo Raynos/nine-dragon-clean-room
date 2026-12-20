@@ -56,12 +56,11 @@ export function streetLog(c: Chapter): string {
   if (g.log.flag('steps-fire-bucket')) notes.push('Long Landing · You stood in the bucket line and saved the stairs.');
   if (g.log.flag('steps-fire-glide')) notes.push('Bridge House · You glided in and got the tenant out.');
   if (g.save.trolley?.best) notes.push('Freight rings · Best delivery ' + g.save.trolley.best.toFixed(2) + ' seconds.');
-  if (g.log.flag('thread-seen')) notes.push(g.log.flag('thread-grip') ? 'Red Thread · Braided grip recovered.' : 'Red Thread · Temple roof. Cut the line as it glints.');
+  if (g.log.flag('thread-seen')) notes.push(g.log.flag('thread-grip') ? 'Red Thread · Braided grip recovered.' : 'Red Thread · Follow the sightings. Cut the line as it glints.');
   if (g.log.flag('ladder')) notes.push('Pigeon Roofs · Ladder open from the goods yard.');
   if (g.save.laundryBest) notes.push('Temple bell · Best time ' + g.save.laundryBest.toFixed(2) + ' seconds · Laundry ribbon earned.');
   if (g.log.flag('switch-clean')) notes.push('Clean crossing · Breaker stripe earned.');
-  if (c.finds.collected) notes.push(`Square caches recovered · ${c.finds.collected}/2`);
-  if (g.log.flag('kite-view')) notes.push('Kite Ledge · The lanterns of Covered Road.');
+  notes.push(...c.finds.survey,...c.finds.visits.souvenirs);
   if (g.log.flag('tea-room')) notes.push('The Second Latch · A quiet pot of tea behind the yard.');
   else if (g.log.flag('green-key')) notes.push('A brass key · Try the second latch behind the goods yard.');
   else if (g.log.flag('tea-hint')) notes.push('Locked storeroom · Look for the green cord at Seven’s tea hatch.');

@@ -3,6 +3,7 @@ import type { Vec } from '../core/hook';
 import type { BoxCol, Physics } from '../core/physics';
 import type { Rides } from '../core/rides';
 import { isOpenGround } from '../core/safe-ground';
+import { insideRoom } from '../places/stack/backrooms';
 import { DISTRICTS, GATES, ORDER, floorNear, legs, point, type District } from '../ground/atlas';
 import { vec } from '../ground/city';
 import { PLATFORMS } from '../ground/stack-rail';
@@ -24,7 +25,7 @@ function stageOf(flags: readonly string[]): number {
   return 0;
 }
 export const districtOpen = (district: District, flags: readonly string[]): boolean => rank(district) <= stageOf(flags);
-export const districtAt = (p: Vec): District | undefined => floorNear(p, 3)?.district;
+export const districtAt = (p: Vec): District | undefined => insideRoom(p)?.district ?? floorNear(p, 3)?.district;
 export const lockReason = (district: LockedDistrict): string => REASONS[district];
 
 export interface ConnectionDoor {

@@ -1,6 +1,7 @@
 // The reservation mesh packs solid five-metre cells into cuboids. Only the
 // boundary between solid and air belongs on screen. Sweep adjacent slices,
 // then merge the surviving coplanar patches before doing any material work.
+import { BACKROOMS, local } from '../places/stack/backrooms';
 import { SLICE } from '../../../docs/v2/stack-plan.slice.mjs';
 import { SQUARE_Y } from '../ground/atlas';
 
@@ -35,6 +36,15 @@ export class Skin {
       for (let z = (min[2] - base[2]) / pitch; z < (max[2] - base[2]) / pitch; z++)
         for (let y = (min[1] + SQUARE_Y) / pitch; y < (max[1] + SQUARE_Y) / pitch; y++)
           this.solid.fill(1, index(l, y, z), index(r, y, z));
+    }
+    // The hand-built rooms extend through the old wall. Reserve headroom
+    // and a reveal beyond them for projecting windows and condenser fans.
+    for (const r of BACKROOMS) {
+      const a=local(r,-r.width-.86,-.68,-.02), b=local(r,r.width+.86,r.depth+.96,3.91);
+      const cell=(v:number,i:number)=>Math.floor((v-base[i])/pitch);
+      for(let k=cell(Math.min(a.z,b.z),2);k<=cell(Math.max(a.z,b.z),2);k++)
+        for(let i=cell(Math.min(a.x,b.x),0);i<=cell(Math.max(a.x,b.x),0);i++)
+          for(let j=cell(a.y,1);j<=cell(b.y,1);j++)this.solid[index(i,j,k)]=0;
     }
     // The clock face and glazed canopy rise above Clock Yard's ceiling
     // reservation. Open the roof over that part of the yard.

@@ -12,6 +12,7 @@ import { ward } from '../places/stack/ward';
 import { steps } from '../places/stack/steps';
 import { market } from '../places/stack/market';
 import { yardFight } from '../places/stack/yard-fight';
+import { BACKROOMS, backrooms, insideRoom, local } from '../places/stack/backrooms';
 import { storeroom } from '../places/stack/storeroom';
 import { goodsYard } from '../places/stack/rack';
 import { square } from '../places/stack/square';
@@ -54,8 +55,10 @@ function roadsAndCourts(fs: Floor[]): { roads: Road[]; courts: Court[] } {
 }
 function bounds(floors: Floor[]): PlaceDef['box'] {
   // Integral boundaries also make the half-metre navigation grid stable across edits.
-  const x0 = Math.floor(Math.min(...floors.map((s) => s.floor[0]))), x1 = Math.ceil(Math.max(...floors.map((s) => s.floor[1])));
-  const z0 = Math.floor(Math.min(...floors.map((s) => s.floor[2]))), z1 = Math.ceil(Math.max(...floors.map((s) => s.floor[3])));
+  const annex = BACKROOMS.filter(r=>r.district===floors[0].district)
+    .flatMap(r=>[local(r,-r.width,r.depth),local(r,r.width,r.depth)]);
+  const x0 = Math.floor(Math.min(...floors.map((s) => s.floor[0]),...annex.map(p=>p.x))), x1 = Math.ceil(Math.max(...floors.map((s) => s.floor[1]),...annex.map(p=>p.x)));
+  const z0 = Math.floor(Math.min(...floors.map((s) => s.floor[2]),...annex.map(p=>p.z))), z1 = Math.ceil(Math.max(...floors.map((s) => s.floor[3]),...annex.map(p=>p.z)));
   return {
     min: [x0, Math.floor(Math.min(...floors.flatMap((s) => s.y))) - 1, z0],
     max: [x1, Math.ceil(Math.max(...floors.map((s) => Math.max(...s.y) + s.h))), z1],
@@ -126,6 +129,7 @@ function definition(district: District): PlaceDef {
     for (const f of fs) lay(b, f);
     buildPlatform(b, district);
     enclose(b, district);
+    backrooms(b,district);
     if (district === 'station') yardFight(b);
     if (district === 'market') market(b);
     if (district === 'steps') steps(b);
@@ -149,10 +153,14 @@ export class StackCity extends HandCity {
   override readonly stack = true;
   constructor() { super(ORDER.map(definition)); }
   override streetAt(p: Vec): string | null {
+    const room=insideRoom(p);
+    if(room)return room.title;
     const f = floorNear(p, 2.5);
     return f ? streetName(f) : super.streetAt(p);
   }
   override at(p: Vec): PlaceDef | null {
+    const room=insideRoom(p);
+    if(room)return this.places[ORDER.indexOf(room.district)];
     const f = floorNear(p);
     return f ? this.places[ORDER.indexOf(f.district)] : null;
   }
