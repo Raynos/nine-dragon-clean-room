@@ -197,6 +197,8 @@ design leaves the solution open. Passing the tests alone cannot award a 9.
 
 [Economy and return audit](RETURN.md) records the M5 wallets and trade checks and the M11 ending visits.
 
+[Audio and speech audit](AUDIO.md) records the M10 mixer, speech and browser lifecycle checks.
+
 [Handoff](../HANDOFF.md), [Square One](../SQUARE-ONE.md) and
 [Dead Drop](../DEAD-DROP.md) govern scope, lighting, missions, optional
 play and the HUD. [Polish](../POLISH.md) supplies camera, movement, combat
