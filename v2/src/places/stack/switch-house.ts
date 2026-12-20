@@ -102,5 +102,9 @@ export function switchHouse(b: Build): void {
       b.box('metal', [x - 0.125, x + 0.125], [SQUARE_Y - 1.42, SQUARE_Y - 1.18], [z, -24], { soft: true });
     }
   }
+  for (const [x, z] of [[-74.84, -35.12], [-62.98, -35.34], [-53.42, -43.91], [-41.74, -32.52]]) {
+    b.box('ember', [x - 0.16, x + 0.16], [ground + 3.04, ground + 3.46], [z - 0.16, z + 0.16], { soft: true });
+    b.box('metal', [x - 0.03, x + 0.03], [ground + 3.44, SQUARE_Y - 1.18], [z - 0.03, z + 0.03], { soft: true });
+  }
   b.hook(SWITCH.hookId, world(SWITCH.hook), world(SWITCH.land));
 }
