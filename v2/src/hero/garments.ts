@@ -17,7 +17,7 @@ export interface Outfit {
   boots: { col: RGB; top: number; sole: number; /** the sole's own colour: a player's boots stand on white */ soleCol?: RGB };
   bracers: RGB | null;
   scarf: { col: RGB; tail: number } | null;
-  hat: { col: RGB; radius: number; height: number } | null;
+  hat: { col: RGB; radius: number; height: number; tilt?: number } | null;
   sword: boolean; hook: boolean;
   hair: { col: RGB; style: 'bun' | 'short' | 'bald' | 'long'; cut?: 'parted' | 'brushed' };
   /** A hood worn up, in this colour. */
@@ -91,7 +91,7 @@ export const COURIER_OUTFIT: Outfit = {
   boots: { col: [0.03, 0.024, 0.02], top: 1.1, sole: 0.024 },
   bracers: [0.075, 0.042, 0.024],
   scarf: { col: [0.3, 0.032, 0.027], tail: 0.86 },
-  hat: { col: [0.52, 0.39, 0.2], radius: 0.275, height: 0.14 },
+  hat: { col: [0.52, 0.39, 0.2], radius: 0.275, height: 0.14, tilt: 0.15 },
   sword: true, hook: true,
   hair: { col: [0.012, 0.011, 0.012], style: 'bun' },
 };
@@ -571,7 +571,7 @@ export function hood(W: Wardrobe) {
 
 export function hat(W: Wardrobe) {
   const { B, gear: g } = W, M = B.rig.m, h = W.out.hat!, head = B.rig.id.head, hk = M.hk;
-  const R = h.radius * hk, Ht = h.height * hk, apexY = M.H + M.sole + 0.07 * hk, cz = 0.004;
+  const start = g.verts, R = h.radius * hk, Ht = h.height * hk, apexY = M.H + M.sole + 0.07 * hk, cz = 0.004;
   const nu = Math.round((B.q >= 0.6 && B.q < 0.9 ? 47 : 56) * B.q), nr = Math.round((B.q >= 0.6 && B.q < 0.9 ? 10 : 12) * B.q);
   const yAt = (r: number) => apexY - Ht * Math.pow(r / R, 0.92) - 0.006 * hk * ss(0.8, 1, r / R);
   const sk = new Skin().one(head), p = new Vector3();
@@ -604,6 +604,16 @@ export function hat(W: Wardrobe) {
   const kn: Ring[] = [[-0.012, 0.016], [0, 0.02], [0.012, 0.017], [0.02, 0.008]].map(([y, r]) => ({ c: new Vector3(0, apexY + y * hk, cz), q: ID_Q, rx: r * hk, rz: r * hk, v: y }));
   g.tube(kn, 10, { mat: MAT.straw, skin: (_r, _i, _a, _p, o) => o.add(head, 1), col: flat([h.col[0] * 0.6, h.col[1] * 0.55, h.col[2] * 0.5]), cap1: true, disp: (_r, _i, a) => 0.002 * Math.sin(a * 5) });
   g.smooth(m2);
+  // Wear it a little back on the crown. The near edge clears the eyebrows
+  // on downward looks. Keep the chin loops against the cheeks.
+  if (h.tilt) {
+    const tilt = new Quaternion().setFromAxisAngle(new Vector3(1, 0, 0), -h.tilt);
+    const pivot = new Vector3(0, yAt(0.09 * hk), -0.01 * hk);
+    for (let i = start * 3; i < g.pos.length; i += 3) {
+      p.fromArray(g.pos, i).sub(pivot).applyQuaternion(tilt).add(pivot).toArray(g.pos, i);
+      p.fromArray(g.nrm, i).applyQuaternion(tilt).toArray(g.nrm, i);
+    }
+  }
   // chin cord: from the inside of the cone, down each cheek, under the chin
   const m3 = g.mark(), cord: Ring[] = [], nC = Math.round(22 * B.q);
   const hy = M.headY, pts = [new Vector3(0.088, yAt(0.09 * hk) - 0.008 - hy, -0.01), new Vector3(0.079, 0.03, 0.012), new Vector3(0.066, -0.03, 0.03), new Vector3(0.036, -0.068, 0.05), new Vector3(0, -0.074, 0.058)];

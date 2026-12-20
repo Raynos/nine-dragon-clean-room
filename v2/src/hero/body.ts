@@ -215,7 +215,7 @@ export function buildHand(g: Geo, B: Body, side: Side, mat: number = MAT.skin) {
     ts.push(total - r0 * 0.55, total - r0 * 0.22, total - r0 * 0.04);
     // The two samples nearest the nail can change order with finger length.
     ts.sort((a, b) => a - b);
-    const muscle = new Vector3(-0.015 * sx, 0.007, 0.0032).multiplyScalar(hs).applyQuaternion(hq);
+    const muscle = new Vector3(-0.017 * sx, 0.009, 0.004).multiplyScalar(hs).applyQuaternion(hq);
     const fr: Ring[] = ts.map((t) => {
       const u = clamp(t / total, 0, 1);
       const tip = t > total - r0 ? Math.sqrt(Math.max(0.03, 1 - Math.pow((t - (total - r0)) / r0, 2))) : 1;
@@ -239,10 +239,16 @@ export function buildHand(g: Geo, B: Body, side: Side, mat: number = MAT.skin) {
         const t = r.s!, w = 0.005 * hs;
         const a = ss(L[0] - w, L[0] + w, t), b = ss(L[0] + L[1] - w, L[0] + L[1] + w, t);
         o.add(b0, 1 - a).add(rig.finger(side, f, 1), a * (1 - b)).add(rig.finger(side, f, 2), b);
-        o.mix(hb, 1 - ss(-0.012 * hs, 0.004 * hs, t));
+        // The skin bridging thumb and index rides the palm until the first joint.
+        const web = f === 0 ? ss(0.05, 0.84, -sx * Math.sin(_a)) : 0;
+        o.mix(hb, 1 - (f === 0 ? ss(0, (0.013 + 0.022 * web) * hs, t) : ss(-0.012 * hs, 0.004 * hs, t)));
       },
       // the knuckle: a boss on the back of the hand where the finger begins
-      disp: (r, _i, a) => (f > 0 ? 0.0024 : 0.001) * hs * Math.exp(-Math.pow(r.s! / (0.0075 * hs), 2)) * ss(0.1, 0.85, Math.cos(a)),
+      disp: (r, _i, a) => {
+        const t = r.s! / hs;
+        const web = f === 0 ? 0.007 * Math.exp(-Math.pow((t - 0.017) / 0.017, 2)) * ss(0.05, 0.84, -sx * Math.sin(a)) : 0;
+        return hs * (web + (f > 0 ? 0.0024 : 0.001) * Math.exp(-Math.pow(t / 0.0075, 2)) * ss(0.1, 0.85, Math.cos(a)));
+      },
       col: (r, _i, a, o) => {
         // nail: a paler, glossier patch on the back of the last joint
         const nail = ss(total - L[2] * 0.62, total - L[2] * 0.5, r.s!) * ss(0.41, 0.76, Math.cos(a));
@@ -255,5 +261,18 @@ export function buildHand(g: Geo, B: Body, side: Side, mat: number = MAT.skin) {
       cap1: true,
     });
     g.smooth(mf);
+    if (f === 0) {
+      // As the pad meets the oval section of the palm, ease its shading
+      // into the palm's normal. Both pieces retain independent joint weights.
+      const toHand = hq.clone().invert(), pad = new Vector3(), normal = new Vector3();
+      for (let i = 0; i < ts.length && ts[i] < 0.036 * hs; i++) for (let j = 0; j <= nuF; j++) {
+        const k = (mf.v + i * (nuF + 1) + j) * 3;
+        pad.fromArray(g.pos, k).sub(hp).applyQuaternion(toHand).divideScalar(hs);
+        const blend = ss(0.036, 0.006, ts[i] / hs) * ss(1.56, 0.98, Math.hypot(pad.x / 0.044, pad.z / 0.023));
+        pad.set(pad.x - sx * 0.004, 0, pad.z * 3.6).normalize().applyQuaternion(hq);
+        normal.fromArray(g.nrm, k);
+        normal.lerp(pad, blend * ss(-0.55, 0.25, pad.dot(normal))).normalize().toArray(g.nrm, k);
+      }
+    }
   }
 }
