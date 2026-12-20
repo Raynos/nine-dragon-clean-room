@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T20:03:45.821248+00:00",
+  "updated": "2026-12-20T20:07:54.002197+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -7269,10 +7269,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "audit related native kit; remaster or extend",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wui-yee-architecture",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -7285,10 +7285,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wui-yee-architecture",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -7301,10 +7301,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wui-yee-architecture",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -7317,10 +7317,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wui-yee-architecture",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -7365,10 +7365,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wui-yee-architecture",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -10277,10 +10277,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "material/FX",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Distinct original transferable tileable PBR material set with editable map generator and verified channel bindings; 0 new mesh designs or gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-material-surfaces-a",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -10309,10 +10309,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "material/FX",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Distinct original transferable tileable PBR material set with editable map generator and verified channel bindings; 0 new mesh designs or gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-material-surfaces-a",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -10325,10 +10325,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "material/FX",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Distinct original transferable tileable PBR material set with editable map generator and verified channel bindings; 0 new mesh designs or gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-material-surfaces-a",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -10341,10 +10341,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "material/FX",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Distinct original transferable tileable PBR material set with editable map generator and verified channel bindings; 0 new mesh designs or gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-material-surfaces-a",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -10357,10 +10357,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "material/FX",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Distinct original transferable tileable PBR material set with editable map generator and verified channel bindings; 0 new mesh designs or gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-material-surfaces-a",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -26853,13 +26853,34 @@
   ],
   "packs": [
     {
+      "name": "Five city surface materials: chrome, plywood, rubber, cotton and tarp",
+      "desc": "Five original tileable 1024² PBR material definitions, 15 portable PNG maps, reproducible source and generic native swatch fixture, no new game models or GLBs. Native material binding and 2×2 seam proof.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-material-surfaces-a",
+      "status": "canonical target remaster / original material source checkpoint",
+      "preview": "previews/ultra-city-material-surfaces-a-1.webp",
+      "morePreviews": [],
+      "metricMode": "material_fx",
+      "actualGLBCount": 0
+    },
+    {
+      "name": "Wui Yee shopfront and masonry finish kit",
+      "desc": "Five original standalone reusable architecture models: glazed tea-shop door, corner tiles, broken plaster masonry reveal, curved lintel and worn corner bumper. Near/mid, source and native checks.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wui-yee-architecture",
+      "status": "canonical target remaster / source checkpoint",
+      "preview": "previews/ultra-wui-yee-architecture-1.webp",
+      "morePreviews": []
+    },
+    {
       "name": "Sparrow Town elder and Taiping clinic worker NPCs",
       "desc": "Two new distinct background adult adaptations built on documented public CC0 CharacterCreator bases, original outerwear and accessories, one actual 53-joint GLB per person, idle/walk/run and 17-phase native checks. Not hero quality, no cloth simulation, game or crowd tests.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sparrow-taiping-npc-rigs",
       "status": "canonical target remaster / CC0 rig adaptation source checkpoint",
       "preview": "previews/ultra-sparrow-taiping-npc-rigs-1.webp",
       "morePreviews": [
-        "previews/ultra-sparrow-taiping-npc-rigs-2.webp"
+        "previews/ultra-sparrow-taiping-npc-rigs-2.webp",
+        "previews/ultra-sparrow-taiping-npc-rigs-3.webp",
+        "previews/ultra-sparrow-taiping-npc-rigs-4.webp",
+        "previews/ultra-sparrow-taiping-npc-rigs-5.webp"
       ],
       "metricMode": "cc0_rig_adaptation"
     },
@@ -26869,7 +26890,10 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-stair-architecture",
       "status": "canonical target remaster / source checkpoint",
       "preview": "previews/ultra-south-stair-architecture-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-south-stair-architecture-2.webp",
+        "previews/ultra-south-stair-architecture-3.webp"
+      ]
     },
     {
       "name": "East Crossing: bridges, drainage and retaining structures",
@@ -26878,7 +26902,10 @@
       "status": "canonical target remaster / source checkpoint",
       "preview": "previews/ultra-east-crossing-ward-1.webp",
       "morePreviews": [
-        "previews/ultra-east-crossing-ward-2.webp"
+        "previews/ultra-east-crossing-ward-2.webp",
+        "previews/ultra-east-crossing-ward-3.webp",
+        "previews/ultra-east-crossing-ward-4.webp",
+        "previews/ultra-east-crossing-ward-5.webp"
       ]
     },
     {
@@ -26898,7 +26925,10 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-number-utility",
       "status": "canonical target remaster / source checkpoint",
       "preview": "previews/ultra-rain-number-utility-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-rain-number-utility-2.webp",
+        "previews/ultra-rain-number-utility-3.webp"
+      ]
     },
     {
       "name": "Swallow Works: shop finishing fixtures and vent grille",
@@ -26918,7 +26948,8 @@
       "status": "canonical target remaster / source checkpoint",
       "preview": "previews/ultra-swallow-exchange-utilities-1.webp",
       "morePreviews": [
-        "previews/ultra-swallow-exchange-utilities-2.webp"
+        "previews/ultra-swallow-exchange-utilities-2.webp",
+        "previews/ultra-swallow-exchange-utilities-3.webp"
       ]
     },
     {
