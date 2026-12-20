@@ -4,6 +4,24 @@ Use this log to choose the next replacement. The first test is the object in the
 
 [Game](https://raynos.github.io/nine-dragon-clean-room/play/) · [Runtime selections](../../../v2/tools/foundry/selection.json) · [Rendering goals](GRAPHICS-MAXX.md) · [Tokyo light and material studies](REALISM.md)
 
+## What to check when more art arrives
+
+Start with the [72 district decisions](FOUNDRY-INDEX.md) or filter the [pack inventory](FOUNDRY-PACKS.csv) by name, tree or selection. The inventory covers every folder at the review pin. Decisions describe individual objects. A shared pack can contribute one good piece and contain a dozen that have never been tested in the game.
+
+```sh
+git fetch --no-tags origin art:refs/remotes/origin/art
+python3 v2/tools/foundry/review.py
+python3 v2/tools/foundry/review.py --check
+```
+
+The first command after the fetch compares the current art tip with the review pin. It prints target replacements, new portable versions, other folder edits and any missing or stale handoff details alongside the previous decision. The last command checks the reviewed snapshot, its pack hashes, selected runtime archives and both reports. Run these in a checkout with the art history. No branch change, raw archive merge or execution of artist code is involved.
+
+**20 December · [f6e52449](https://github.com/Raynos/nine-dragon-clean-room/tree/f6e524498c3597d5884dc56838356439a6eb2f50/art/nine-dragon-catalogue)** · 380 packs and 2,068 embedded GLB entries including historical material. The handoff pins 1,956 GLB entries in portable deliveries. A further 24 are inside source archives and 88 are outside that portable or source selection. Across the tree there are 2,035 unique GLBs by byte content. The thumbnail pass loaded 2,033 unchanged. A thumbnail proves the loader can display a file. It says little about a camera in motion or the fit to a character’s hand.
+
+**For the artist** · Both tiers of `ultra-listening-rain-temple-doors-v2` need one metadata correction. Their root carries a text description in `extras.pivot`. The project’s Three r187 GLTFLoader treats this field on a parent as a numeric pivot and resets the first child’s offset. The geometry itself is finite. Renaming only the label in two disposable preview files restored valid bounds on both doors. Use a descriptive name such as `pivotDescription` for future exports and verify the hinges again. The art branch is unchanged.
+
+**Earlier adaptations** · The [folding chessboard](../../../v2/src/chapter/tea-layout.ts), [Ward phone](../../../v2/tools/bake-ward-phone.mjs) and [night desk](../../../v2/src/cityscape/night-desk.ts) have native interactions or measured parts. Preserve those when comparing incoming replacements. The current manifest counts only models delivered by the new compact prop loader.
+
 ## First pass · 20 December 2026
 
 The review started at [art 1c7fd26a](https://github.com/Raynos/nine-dragon-clean-room/tree/1c7fd26ab93c79f03983858b1f515899b5c8cc96/art/nine-dragon-catalogue). The catalogue listed 1,535 design targets across 333 packs. There were 271 packs with embedded GLBs and 62 with other deliverables. An archive walk found 1,966 GLB entries, including 1,935 byte-distinct files. Those counts include different distance levels, material samples and pieces of larger kits. They cannot establish an upgrade rate.
@@ -64,5 +82,5 @@ Skip the matching near versions. The aisle loses the extra small detail and bene
 
 1. Fetch `origin/art` and record its full commit. Compare the new asset, its variants, its placement contract and our previous reason for keeping or declining it.
 2. In [selection.json](../../../v2/tools/foundry/selection.json) pin the exact target, member path and SHA-256 of the embedded GLB. The [baker](../../../v2/tools/foundry/bake.py) reads that member without executing pack code. It bakes the active node transforms, smooth normals, paint, roughness, metal response and lettering. The runtime uses the original surface normals and a shared material per prop. It omits tangent-space normal maps.
-3. Run the documented bake command, then repeat with `--check`. Keep the source pin and the resulting small binary together. Pages needs neither Python nor an art checkout. Never add raw source archives to the game build.
+3. Run the documented bake command, then repeat with `--check`. Update the [decision list](../../../v2/tools/foundry/decisions.json) and regenerate with `python3 v2/tools/foundry/review.py --write`. Advance its review pin only after addressing differences from the previous comparison. Keep the source pin and the resulting small binary together. Pages needs neither Python nor an art checkout. Never add raw source archives to the game build.
 4. Revisit the same camera and normal approach path. Check both backends, failure fallback, repeated entry, collision clearance, and whether a clue or interaction is obscured. Record the cost and the rejected alternative here.

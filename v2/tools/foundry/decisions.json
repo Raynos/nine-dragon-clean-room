@@ -1,0 +1,313 @@
+{
+  "reviewed": "f6e524498c3597d5884dc56838356439a6eb2f50",
+  "decisions": {
+    "dragon-gate-square.gateway-lantern-arch": [
+      "Hold",
+      "Swallow Crossing has a good roofline. Its fixed posts need a separate fit against the opening and climb clearance of the playable gateway."
+    ],
+    "dragon-gate-square.stone-dragon-relief": [
+      "Next",
+      "Try Tide Listener against a blank wall in the court. Keep its plinth off the path and its silhouette away from the route map."
+    ],
+    "dragon-gate-square.parcel-kiosk": [
+      "Keep",
+      "The model wraps the parcel clerk in a kiosk. It would need a dedicated recess, a handoff surface and a clear approach."
+    ],
+    "dragon-gate-square.sun-awning": [
+      "Keep",
+      "The red scalloped awning is a good reference. The current stripes follow the trade, apron width and dry strip over each doorway."
+    ],
+    "dragon-gate-square.incense-brazier": [
+      "Next",
+      "Use a single Twin River bowl near the shrine if the smoke actually rises out of it. The fine handles cost nearly 26,000 triangles each time the model is drawn."
+    ],
+    "dragon-gate-square.courtyard-bench": [
+      "Next",
+      "Twin Carp has a more expressive end casting. Compare it beside the tea players, matching the existing seat height and orientation."
+    ],
+    "dragon-gate-square.stone-bollards": [
+      "Hold",
+      "The three bollards are one grouped piece. Split the roots and keep walking, landing and hook paths open before using any."
+    ],
+    "dragon-gate-square.ceramic-planter": [
+      "Next",
+      "The glazed pair gives more variation than the current pots. Separate the planters and test leaf stability from across the street."
+    ],
+    "dragon-gate-square.street-map-board": [
+      "Keep",
+      "Use the live city map for routes. A printed street diagram would have to match the playable world and remain useful after gates change."
+    ],
+    "dragon-gate-square.delivery-parcel-rack": [
+      "Next",
+      "The parcels add volume. Use a recessed shelf near the courier and check that boxes do not look like loose quest drops."
+    ],
+    "dragon-gate-square.pedestrian-shade-pavilion": [
+      "Keep",
+      "The court pavilion already supports rooftop movement. The four-post alternative changes the usable deck, eaves and sightline."
+    ],
+    "dragon-gate-square.public-clock": [
+      "Hold",
+      "Kingfisher has two fixed faces. Match their hands to the story or transit time before hanging a clock where players might rely on it."
+    ],
+    "through-tower-station.platform-canopy": [
+      "Keep",
+      "The trussed concourse already spans the full platform with signals, a moving parcel line and a clear view of the clock. A low flat canopy would cut across them."
+    ],
+    "through-tower-station.ticket-window": [
+      "Keep",
+      "The existing ticket windows fit their recesses. A freestanding kiosk in front of them would narrow the transfer lane."
+    ],
+    "through-tower-station.railway-timetable": [
+      "Hold",
+      "The printed times look excellent at arm’s length. Bind the letters and times to real service before asking players to follow them."
+    ],
+    "through-tower-station.train-carriage-exterior": [
+      "Hold",
+      "Moon Bay is a convincing shell. Keep the working car until doors, boarding side, rail clearance, riders and roof travel line up on every bend."
+    ],
+    "through-tower-station.carriage-bench": [
+      "Use",
+      "Use Tide Shell as a transfer bench. The three shells and armrests fit the closed shutter. Keep the working carriage interior."
+    ],
+    "through-tower-station.platform-edge-tiles": [
+      "Keep",
+      "The platform markings are built to its exact edge and doors. Repeating the heavier tile segment would break the turn and overlay the safety line."
+    ],
+    "through-tower-station.station-turnstile": [
+      "Hold",
+      "The arms would read as a blocked path. Fit only to a real fare gate whose collision and state the player can understand."
+    ],
+    "through-tower-station.track-ballast-kit": [
+      "Keep",
+      "The current suspended line has continuous beams and no gravel track bed. A straight sleeper strip would float on the bends."
+    ],
+    "through-tower-station.rail-signal": [
+      "Keep",
+      "The existing parcel line has signals. An independent fixed red or green lamp would give a second instruction."
+    ],
+    "through-tower-station.platform-vending-cabinet": [
+      "Use",
+      "The illuminated Heron cabinet, individual drinks and coin labels fill a bare shutter. Test the glazing against the top row of bottles."
+    ],
+    "through-tower-station.station-staircase": [
+      "Keep",
+      "The riser count and railing do not define the playable incline. Keep the measured landing, clearance and ascent to the platform."
+    ],
+    "through-tower-station.station-wayfinding-sign": [
+      "Keep",
+      "The current two-sided signs point to actual exits from both directions. Do not hard-code a route number or directional arrow."
+    ],
+    "west-market.goldfish-display-tank": [
+      "Keep",
+      "A single beautiful aquarium cannot replace the six graded tanks with moving schools, oxygen, jets and rescue states."
+    ],
+    "west-market.fish-tank-pump-assembly": [
+      "Source",
+      "The older recirculation model is outside the recommended handoff. Preserve the live pump, indicators, pressure and player input."
+    ],
+    "west-market.wet-market-weighing-scale": [
+      "Use",
+      "The mid dial resolves ticks and the measurement unit at counter distance. Place six copies on level worktops. Zero the empty pan."
+    ],
+    "west-market.fish-transport-crate": [
+      "Next",
+      "The vented transport crate is worth trying under a loading awning. Keep stacks separate from search and delivery prompts."
+    ],
+    "west-market.ice-tray-counter": [
+      "Keep",
+      "The stainless island would displace the existing hill-adjusted counters. Replace individual trays and ice instead."
+    ],
+    "west-market.noodle-stove": [
+      "Next",
+      "Twin Swallow has a good fitted pot and basket. Match steam, cook and worktop heights on the food deck before replacing a burner."
+    ],
+    "west-market.steamer-basket-stack": [
+      "Keep",
+      "The noodle stall bundle includes the entire awning, cart and utensils. Choose separate baskets so the cook keeps the current counter and steam source."
+    ],
+    "west-market.produce-sloped-crate": [
+      "Keep",
+      "The kit is a group of tables, produce and signs. Keep the individually fitted stalls and use one separated crate if it improves the slope."
+    ],
+    "west-market.market-cash-drawer": [
+      "Next",
+      "The green register is distinctive. Compare against the newer Moon River version at the weigh house. A fixed open till can look lootable."
+    ],
+    "west-market.kite-spool-stall": [
+      "Keep",
+      "The large decorative kite canopy and spools would compete with the usable kite and add a second stall to read."
+    ],
+    "west-market.tea-counter": [
+      "Source",
+      "Keep the current tea trade, seating and playable board. The supplied recipe needs a portable counter with clear hand positions."
+    ],
+    "west-market.refrigerated-display": [
+      "Next",
+      "A freestanding chiller could anchor the ice room. Check both the door swing and the glass over the trays before placing it."
+    ],
+    "eighteen-steps.worn-granite-stair-module": [
+      "Source",
+      "Keep actual step heights, worn noses and ramp collision together. A source recipe is insufficient to change a walking surface."
+    ],
+    "eighteen-steps.curved-stair-landing": [
+      "Keep",
+      "The curved landing segment cannot cover the existing turning radius without uneven collision at its inside edge."
+    ],
+    "eighteen-steps.steep-handrail": [
+      "Hold",
+      "Split the twin rails first. Match their rise, grab points and gaps at the turns before replacing any walkable edge."
+    ],
+    "eighteen-steps.stair-shop-door": [
+      "Next",
+      "The stair shop door has a useful nameplate. Fit only to a matching closed shop with no entrance trigger."
+    ],
+    "eighteen-steps.wall-drain-channel": [
+      "Hold",
+      "The two long channels need separate transforms to follow these stair runs. Join them to a visible outlet before using them."
+    ],
+    "eighteen-steps.step-side-altars": [
+      "Next",
+      "Try the tiled shrine beside a wide landing. Keep its feet out of the race and the bowl below the interaction camera."
+    ],
+    "eighteen-steps.overhead-shop-awning": [
+      "Source",
+      "The current canopies and shade are cut to the landings. Require a portable section with matching clearance."
+    ],
+    "eighteen-steps.street-cobbler-stool": [
+      "Next",
+      "The cobbler’s stool has a recognizable apron and peg legs. Match the bench and leave working space for the vendor."
+    ],
+    "eighteen-steps.utility-conduit-hanger": [
+      "Source",
+      "Keep the existing supports. The source package supplies no isolated hanger for the two pipe widths."
+    ],
+    "eighteen-steps.corner-water-spout": [
+      "Next",
+      "Use the patinated spout where water can actually reach the drain. A dry isolated nozzle would add noise."
+    ],
+    "eighteen-steps.hanging-flower-basket": [
+      "Next",
+      "The suspended basket reads best against pale plaster. Pin the cord to an existing bracket and test leaves at phone resolution."
+    ],
+    "eighteen-steps.stone-retaining-buttress": [
+      "Hold",
+      "Match the bases to actual retaining walls. Dropping a stone block over a stair corner would hide the next step."
+    ],
+    "taiping-ward.dentist-chair": [
+      "Keep",
+      "The existing treatment chair and lens frame the patient. A new seat needs matching hips, armrests and head support in the directed scene."
+    ],
+    "taiping-ward.articulated-examination-lamp": [
+      "Hold",
+      "The elbow and beam need to follow the existing examination positions. The moving mirror must stay visible."
+    ],
+    "taiping-ward.sterilizer-cabinet": [
+      "Source",
+      "The earlier bundled clinic includes a cabinet but is outside the current recommended package. Request an isolated cabinet."
+    ],
+    "taiping-ward.instrument-trolley": [
+      "Next",
+      "The enamel trolley, medicine bottle and folded towels can explain an unused bedside without another sign. Check wheels and floor contact."
+    ],
+    "taiping-ward.privacy-divider": [
+      "Hold",
+      "The fabric divider could hide the doctor or obscure a clue. Fit the pole to the ceiling and test the camera before replacing the current screen."
+    ],
+    "taiping-ward.clinic-registration-counter": [
+      "Keep",
+      "A replacement counter must leave room for the Ward’s usable phone, staff and papers. Prefer the current fitted furniture."
+    ],
+    "taiping-ward.patient-queue-bench": [
+      "Next",
+      "The low three-place bench is a good fit along the waiting wall. Preserve the queue and the evacuation lane."
+    ],
+    "taiping-ward.stacked-kitchen-hatch": [
+      "Hold",
+      "Match the opening and shelf height to the serving window. Check the new shutter against the space needed to pass plates."
+    ],
+    "taiping-ward.resident-kitchenette": [
+      "Source",
+      "The kitchenette is supplied as a room recipe. Keep the playable stove, worktop and neighbour conversations."
+    ],
+    "taiping-ward.apartment-laundry-frame": [
+      "Source",
+      "The current hanging laundry fits the landings. Request the frame separately to avoid installing an entire room."
+    ],
+    "taiping-ward.evacuation-lift-cabin": [
+      "Keep",
+      "A static cabin cannot replace the evacuation lift with its moving deck, stops, doors, and clutch sequence."
+    ],
+    "taiping-ward.medicine-shelf": [
+      "Next",
+      "Test the individual carton labels and handles on a blank clinic wall. Avoid a second shelf at the active medicine interaction."
+    ],
+    "dragon-vein.pipe-valve-manifold": [
+      "Hold",
+      "Three Crowns has excellent wheel shapes. A red or yellow wheel must correspond to an actual valve, with the same axis and state."
+    ],
+    "dragon-vein.service-tunnel-arch": [
+      "Next",
+      "Test the arch at one matching service opening with headroom, hook and camera checks before repeating it."
+    ],
+    "dragon-vein.grated-maintenance-landing": [
+      "Keep",
+      "The live landings are walkable and cut to the maintenance route. The new grate puts rails across the open sides."
+    ],
+    "dragon-vein.condensate-pipe": [
+      "Next",
+      "Use one condensation coupling on a matching overhead feed. Align the flanges and avoid the rescue sightline."
+    ],
+    "dragon-vein.large-drain-culvert": [
+      "Hold",
+      "Mudskipper includes mouth and sleeve pieces. Check tunnel radius, floor, access and water height together."
+    ],
+    "dragon-vein.inspection-hatch": [
+      "Hold",
+      "Check the corrected side seal, then bind the animated panel to a moving hinge and open-state collision."
+    ],
+    "dragon-vein.industrial-fan-grille": [
+      "Hold",
+      "The orange impeller needs a separate spinning rotor and stationary guard. Align the pivot and wind direction."
+    ],
+    "dragon-vein.walkway-cage-railing": [
+      "Keep",
+      "The cage already runs continuously around corners, drops and ladders. A repeated panel would close required gaps."
+    ],
+    "dragon-vein.maintenance-work-light": [
+      "Next",
+      "A protected lamp cage is worth trying at one existing light. Select a single fixture and move its actual light source with it."
+    ],
+    "dragon-vein.cable-tray-crossing": [
+      "Hold",
+      "The new cable tray needs two support points and a continuous run of cable. Fit only across a measured span."
+    ],
+    "dragon-vein.water-residue-decal-kit": [
+      "Source",
+      "Keep moisture driven by the real water line and leaks. The supplied surface recipe needs a separate material review."
+    ],
+    "dragon-vein.rescue-hoist": [
+      "Keep",
+      "The model includes its own boom, winch and hook. Any new hoist must keep the handwheel, line and endpoint in step with the rescue."
+    ],
+    "ultra-silverfin-market.silver-bream-enamel-trays": [
+      "Use",
+      "Separate plates follow each level worktop. The enamel rim and silver stripes read from the aisle."
+    ],
+    "ultra-silverfin-market.seafoam-crushed-ice-crock": [
+      "Use",
+      "Put one ice crock on each of six fish counters. The change in height breaks the row."
+    ],
+    "ultra-silverfin-market.silverfin-chalk-price-board": [
+      "Use",
+      "Four small boards fit the shutter corners beside the bilingual stall signs."
+    ],
+    "markets-food.dried-seafood-basket": [
+      "Use",
+      "The open rattan is worth keeping in the near view. Try a lighter mesh as soon as one is available."
+    ],
+    "entrance-modules.ornate-temple-door-panels": [
+      "Hold",
+      "Both Listening Rain tiers use a string in extras.pivot. Three r187 expects a vector here. Rename the description and retest both hinges."
+    ]
+  }
+}
