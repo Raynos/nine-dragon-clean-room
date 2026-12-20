@@ -1,9 +1,9 @@
-// Street exposure. Measure reflected light before bloom, tone mapping and
-// the HUD. A single neon tube should not close the iris on a whole street.
+// Street exposure. Sample the resolved street including the glow from nearby
+// lamps. One bright tube should not close the iris on a whole street.
 // All history stays on the GPU, two tiny passes and no CPU readback.
 import * as T from 'three/webgpu';
 import { exp2, passTexture, texture, uv } from 'three/tsl';
-import { Fn, float, log2, luminance, max, mix, smoothstep, uniform, vec2, vec4 } from './tsl';
+import { Fn, float, log2, luminance, max, mix, smoothstep, sqrt, uniform, vec2, vec4 } from './tsl';
 
 type N=any;
 const W=16,H=12;
@@ -16,7 +16,7 @@ const target=(w:number,h:number,name:string)=>{
 /** Apply the same time constants to a sustained view at either frame rate.
  * The eye adapts faster into daylight. Ignore the time a tab spent hidden. */
 export function response(dt:number,brighter:boolean):number {
-  return 1-Math.exp(-Math.min(.1,Math.max(0,dt))*(brighter?8.3:4.6));
+  return 1-Math.exp(-Math.min(.1,Math.max(0,dt))*(brighter?10.2:5.7));
 }
 
 class StreetMeter extends T.Node {
@@ -33,7 +33,7 @@ class StreetMeter extends T.Node {
   private readonly quad=new T.QuadMesh(this.sampleGrid);
   private state:N;
   private first=true;
-  constructor(private readonly source:N, private readonly base:N) {
+  constructor(private readonly source:N, private readonly glow:N, private readonly base:N) {
     super('vec4');
     this.updateBeforeType=T.NodeUpdateType.FRAME;
     this.sampleGrid.name='Street • sample light';
@@ -43,15 +43,16 @@ class StreetMeter extends T.Node {
     // Four staggered taps per patch. Weight the centre of the camera,
     // leaving enough of the edges to keep panning from changing exposure.
     this.sampleGrid.fragmentNode=Fn(()=>{
-      const here:N=uv(), intensity=float(0).toVar(), dim=float(0).toVar();
+      const here:N=uv(), intensity=float(0).toVar(), square=float(0).toVar();
+      const veil=softGlow(this.glow.sample(here).rgb);
       for(const [x,y] of [[-.35,-.16],[.24,-.31],[-.21,.36],[.31,.18]]) {
         const rgb=this.source.sample(here.add(vec2(x/W,y/H))).rgb;
-        const light=luminance(rgb).mul(this.base).clamp(.007,1.45);
-        intensity.addAssign(log2(light));
-        dim.addAssign(float(1).sub(smoothstep(.018,.075,light)));
+        const ev=log2(luminance(rgb.add(veil)).mul(this.base).clamp(.004,1.5));
+        intensity.addAssign(ev);
+        square.addAssign(ev.mul(ev));
       }
       const weight=float(1).sub(here.sub(.5).length().mul(.91));
-      return vec4(intensity.mul(weight).mul(.25),dim.mul(weight).mul(.25),weight,1);
+      return vec4(intensity.mul(weight).mul(.25),square.mul(weight).mul(.25),weight,1);
     })();
     this.integrate.fragmentNode=Fn(()=>{
       // Each bilinear fetch averages one 2×2 group. The history texture
@@ -59,13 +60,20 @@ class StreetMeter extends T.Node {
       const sum=vec4(0).toVar();
       for(let y=1;y<H;y+=2)for(let x=1;x<W;x+=2)sum.addAssign(this.read.sample(vec2(x/W,y/H)));
       const sample=sum.xy.div(max(.01,sum.z)),key=sample.x;
-      const want=float(-3.18).sub(key).mul(.74).clamp(-1.32,1.42);
+      // The log variance distinguishes a wide sun-to-shade range from a
+      // room full of midtones. Limit both ends so flat fog stays flat and
+      // silhouettes keep their deep blacks.
+      const spread=sqrt(max(.05,sample.y.sub(key.mul(key))));
+      const want=float(-3.025).sub(key).mul(.98).clamp(-2.08,2.74);
+      const contrast=float(1.06).div(spread).clamp(.64,1.2).sub(1);
       const old=this.previous.sample(vec2(.5)).xy;
       const rate=mix(this.rate.x,this.rate.y,smoothstep(-.16,.16,old.x.sub(want)));
-      const value=mix(old,vec2(want,sample.y),rate);
+      const value=mix(old,vec2(want,contrast),rate);
       return vec4(value,key,1);
     })();
-    builder.getNodeProperties(this).textureNode=this.source;
+    const props=builder.getNodeProperties(this);
+    props.textureNode=this.source;
+    props.bloomNode=this.glow;
     return this.result;
   }
   override updateBefore(frame:N):undefined {
@@ -93,11 +101,15 @@ class StreetMeter extends T.Node {
   }
 }
 
-export function measureStreet(scene:N,base:N,amount:N) {
-  const node:N=new StreetMeter(scene,base);
+// Compress the diffuse veil in front of a large lamp, leaving the actual
+// light source and the hue of a saturated sign intact.
+export function softGlow(rgb:N) { return rgb.div(luminance(rgb).mul(1.8).add(1)); }
+
+export function measureStreet(scene:N,glow:N,base:N,amount:N) {
+  const node:N=new StreetMeter(scene,glow,base);
   // Limit the reach of the meter in deliberate darkness. The lamp, rather
   // than the meter, should still decide if an unpowered alley can be read.
   const gain=exp2(node.x.mul(amount));
-  const shadow=smoothstep(.12,.6,node.y).mul(amount);
-  return {gain,shadow};
+  const contrast=node.y.mul(amount);
+  return {gain,contrast};
 }

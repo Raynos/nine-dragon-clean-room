@@ -14,7 +14,7 @@ import { traa } from 'three/addons/tsl/display/TRAANode.js';
 import { bloom } from 'three/addons/tsl/display/BloomNode.js';
 import { fxaa } from 'three/addons/tsl/display/FXAANode.js';
 import type { LookCtx } from './surface';
-import { measureStreet } from './meter';
+import { measureStreet, softGlow } from './meter';
 
 type N = any;
 
@@ -51,7 +51,8 @@ export function makePost(renderer: THREE.WebGPURenderer, scene: THREE.Scene, cam
   // depth to FloatType. Give it the same format as the temporal history now.
   const depthTarget = renderer.reversedDepthBuffer ? { depthTexture: new THREE.DepthTexture(1, 1, THREE.FloatType) } : {};
   let bloomNode: N;
-  let mainPass: N = null;
+  let resolved: N;
+  let mainPass: N;
   let hdr: N;
   let zero: N = null;
 
@@ -111,19 +112,28 @@ export function makePost(renderer: THREE.WebGPURenderer, scene: THREE.Scene, cam
     }
     const aa: N = traa(beauty, depth, scenePass.getTextureNode('velocity'), camera);
     bloomNode = bloom(aa, B.strength, B.radius, B.threshold);
-    hdr = portrait(aa.getTextureNode(), scenePass).add(bloomNode);
+    resolved = aa.getTextureNode();
   } else {
     const scenePass = pass(scene, camera, { samples: tier.msaa, ...depthTarget });
     mainPass = scenePass;
     const beauty = scenePass.getTextureNode('output');
     bloomNode = bloom(beauty, B.strength, B.radius, B.threshold);
-    hdr = portrait(beauty, scenePass).add(bloomNode);
+    resolved = beauty;
   }
 
   // grade: exposure in linear, the curve, then a lens falloff in display tones
   const metering=uniform(0);
-  const reading=street?measureStreet(mainPass.getTextureNode('output'),exposure,metering):null;
-  const exposed = hdr.mul(reading?exposure.mul(reading.gain):exposure);
+  const reading=street?measureStreet(resolved,bloomNode.getTextureNode(),exposure,metering):null;
+  hdr = portrait(resolved,mainPass).add(reading ? vec4(softGlow(bloomNode.rgb),0) : bloomNode);
+  let exposed = hdr.mul(exposure);
+  if (reading) {
+    // The final street picture is opaque. renderOutput unpremultiplies
+    // before the curve and premultiplies again afterwards. Scaling alpha
+    // with exposure would turn down the entire picture near bright lamps.
+    const lit = hdr.rgb.mul(exposure.mul(reading.gain));
+    const relative = luminance(lit).div(.113).clamp(.125,6);
+    exposed = vec4(lit.mul(relative.pow(reading.contrast)), 1);
+  }
   const curve = grade === 'b' ? THREE.AgXToneMapping : grade === 'c' ? THREE.NeutralToneMapping : THREE.ACESFilmicToneMapping;
   let ldr: N = renderOutput(exposed, curve, THREE.SRGBColorSpace);
   const r = length(screenUV.sub(0.5).mul(vec3(1.0, 1.0, 0).xy));
@@ -133,8 +143,7 @@ export function makePost(renderer: THREE.WebGPURenderer, scene: THREE.Scene, cam
     // mid grey, by luma so that a colour keeps its hue, and colour comes up a little with it
     const l = dot(ldr.rgb, vec3(0.2126, 0.7152, 0.0722)).clamp(0, 1);
     const s = l.mul(l).mul(l.mul(-2).add(3));
-    const lift = reading ? float(1).add(reading.shadow.mul(.31).mul(float(1).sub(smoothstep(.10,.41,l)))) : float(1);
-    const c2 = ldr.rgb.mul(mix(l, s, depth).mul(lift).div(max(l, 1e-4)));
+    const c2 = ldr.rgb.mul(mix(l, s, depth).div(max(l, 1e-4)));
     ldr = vec4(mix(vec3(dot(c2, vec3(0.2126, 0.7152, 0.0722))), c2, depth.mul(0.22).add(1)).clamp(0, 1), 1);
   }
   if (grade === 'b') {
