@@ -105,7 +105,8 @@ export function setPiece(look: Look, chunk: KitChunk, m: PlaceMark, parts: reado
     // (in place of the Build's plain drums; the lines it hangs from are drawn here as they were planned)
     const drum = parts.filter((p) => p.drum && p.shade === 'red').sort((a, b) => b.hx - a.hx)[0];
     if (!drum) return false;
-    greatLantern(chunk, drum.x, drum.z, drum.y - drum.hy, drum.y + drum.hy, drum.hx);
+    greatLantern(chunk, drum.x, drum.z, drum.y - drum.hy, drum.y + drum.hy, drum.hx, light);
+    look.lamp({ x: drum.x, y: drum.y, z: drum.z, r: 1, g: .29, b: .078, power: 37, radius: 14 });
     const lines = new Geo().hex(0x3a2a20).surf(S.bareMetal), q = new THREE.Quaternion(), one = new THREE.Vector3(1, 1, 1);
     for (const p of parts) if (!p.drum && !p.ghost) {
       if (p.rot) q.set(p.rot.x, p.rot.y, p.rot.z, p.rot.w); else q.identity();

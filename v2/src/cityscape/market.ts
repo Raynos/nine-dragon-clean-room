@@ -272,6 +272,8 @@ export class Market {
       ...BOATS.map((x, i) => [
         i % 2 ? '海鮮' : '鮮魚', i % 2 ? 'Seafood' : 'Fresh catch', x, 0.656 - (x + 20) * 0.2, x < -40 ? 59.625 : 52.375, 2.831, x < -40 ? PI : 0, i % 2 ? 'ink' : 'jade',
       ] as const),
+      ['雲吞麵', 'Wonton noodles', -18.466, .89, 18.288, 2.52, PI, 'wine'],
+      ['鮮蝦餃', 'Shrimp dumplings', -18.466, .89, 44.588, 2.52, 0, 'jade'],
       ['冰室', 'Ice room', -19.461, 1.436, 47, 3.823, PI / 2, 'wine'],
       ['點心', 'Steamed buns', -19.007, -1.437, 28.435, 2.711, PI / 2, 'gold'],
       ['秤房', 'Weigh House', -53.626, -7.943, 11.129, 3.46, 0, 'wine'],

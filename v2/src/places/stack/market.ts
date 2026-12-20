@@ -74,6 +74,11 @@ function fruit(b: Build) {
     flats(b, X(18.17, -1), [x, x + 18.32], rampY(x) + 6.13, ['wCwBP','BLCwB','PwBDw'], 343 + i);
 }
 
+// Cross members over Food Deck. No upright in the mouth of the steps at
+// z=31–33. The small warm lanterns carry the same light on both tiers.
+export const FOOD_FRAMES = [18.617, 25.076, 30.619, 37.981, 43.932] as const;
+export const DINING_TABLES = [20.5, 34.23, 42.15] as const;
+
 function food(b: Build) {
   const fridge = FREEZER;
   b.box('metal', [fridge.x - fridge.width / 2, fridge.x + fridge.width / 2],
@@ -85,11 +90,17 @@ function food(b: Build) {
     awning(b, west, z, 1.495, i === 0 ? 6.39 : 6.11, i + 1, 1.936);
     pendant(b, [-15.926, 1.165, z + 0.83], 'amber', 0.409, 13, 4.5);
   }
-  for (const z of [20.5, 34.23, 42.15]) supper(b, -11.68, -2, z, 0.518);
+  for (const z of DINING_TABLES) supper(b, -11.68, -2, z, 0.518);
   sign(b, Z(-16.93, 1), 22.71, 0.08, 'wonton', 3.206, 0.53);
   sign(b, Z(-16.93, 1), 39.23, 0.29, 'teahouse-neon', 2.617, 0.42);
   sign(b, Z(-19.67, 1), 26.07, -0.59, 'west-market', 0.821);
-  line(b, [-11.02, 2.66, 13.89], [-11.02, 2.66, 42.07], 9);
+  line(b, [-11.02, 2.66, 13.89], [-11.02, 2.66, 42.07], 11);
+  for (const [x, n] of [[-12.553, 15], [-15.278, 17]]) {
+    line(b, [x, 3.197, FOOD_FRAMES[0]], [x, 3.197, FOOD_FRAMES[4]], n);
+  }
+  // The light over each meal is on its own hook from the girder.
+  for (const z of DINING_TABLES) pendant(b, [-11.684, .972, z], 'amber', 2.196, 8, 4.6);
+  sign(b, Z(-10.086, -1), 13.89, .618, 'tea', 1.371, .143);
   line(b, [-17.34, 4.04, 18.4], [-16.91, 4.04, 44.14], 1.17, false);
   // Recess the merchant far enough to leave room for a person at the
   // trade anchor and the approach from the stairs at z=47.

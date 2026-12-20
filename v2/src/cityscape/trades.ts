@@ -5,6 +5,7 @@ import { Geo, S, V3 } from '../look/geo';
 import { BARROWS, BOLTS, POSTS, clothY, rampY } from '../places/stack/market';
 import { AMBER, BOTH, garment, JADE, LINEN, OXIDE, STEEL, TIMBER } from './hoist';
 import { ivy } from './yard';
+import { dining } from './dining';
 
 const PI = Math.PI, NIGHT = 0x202a2b, BRASS = 0xb49148, BLACK = 0x34231f;
 const SILK = [0xcd5027, 0x347b80, 0xd3af7a, 0x9c212b, 0x334b6d, 0xf4bb50, 0x547b52, 0xe17758, 0x742c3f];
@@ -245,7 +246,7 @@ export function gate(g: Geo, phone: boolean) {
 // Train Street's edge carry the great lantern. All four lines meet the cap
 // on the paper drum drawn by the street kit.
 function lanternRig(g: Geo, phone: boolean) {
-  const cap = V3(-5.59, 4.927, 23.9);
+  const cap = V3(-5.59, 5.318, 23.9);
   for (const [y, z] of [[6.57, 19.68], [7.183, 36.43]]) {
     g.hex(NIGHT).box(0.464, 1.143, 0.509, -20.096, y - .395, z);
     g.hex(STEEL).box(1.55, .211, .244, -19.483, y, z);
@@ -276,10 +277,10 @@ function lanternRig(g: Geo, phone: boolean) {
         .surf(S.concrete);
     }
   }
-  g.hex(BRASS).cyl(.337, .296, .279, 12, cap.x, 4.704, cap.z);
+  g.hex(BRASS).cyl(.337, .296, .342, 12, cap.x, 5.014, cap.z);
   for (let j = 0; j < 12; j++) {
     g.at(cap.x, 0, cap.z, j * PI / 6);
-    g.hex(BRASS).tube([V3(0, 4.917, .21), V3(0, 4.823, 1.416), V3(0, 4.491, 1.517)], .041);
+    g.hex(BRASS).tube([V3(0, 5.301, .21), V3(0, 5.103, 1.416), V3(0, 4.951, 1.658)], .041);
     g.pop();
   }
 }
@@ -316,6 +317,7 @@ export function foodDeck(g: Geo, lit: Geo, phone: boolean) {
   }
   g.pop();
   lanternRig(g, phone);
+  dining(g, phone);
   // A double pilot above the stair down from the ice room. Ling turns
   // it green once the freezer opens, visible from either approach.
   g.at(-19.694, 1.436, 47, PI / 2);

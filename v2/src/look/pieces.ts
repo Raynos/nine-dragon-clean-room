@@ -191,22 +191,73 @@ export function noodleBowl(chunk: KitChunk, x: number, z: number, lo: number, hi
   chunk.addGeo(g);
 }
 
-/** A great paper lantern, its middle at (x, z), from `lo` to `hi` and `r` across at its widest: ribs, gilt caps, a tassel. */
-export function greatLantern(chunk: KitChunk, x: number, z: number, lo: number, hi: number, r: number): void {
-  const g = new Geo(), h = hi - lo, mid = (lo + hi) / 2;
-  g.at(x, 0, z);
-  g.hex(0xc8200f).surf(S.paper).lathe([[r * 0.56, lo + h * 0.03], [r * 0.9, lo + h * 0.14], [r * 1.04, lo + h * 0.3], [r * 1.1, mid], [r * 1.04, hi - h * 0.3], [r * 0.9, hi - h * 0.14], [r * 0.56, hi - h * 0.03]], 16);
-  g.hex(C.gold).surf(S.gold).cyl(r * 0.6, r * 0.6, h * 0.1, 12, 0, lo - h * 0.06, 0, 'y', true).cyl(r * 0.6, r * 0.6, h * 0.1, 12, 0, hi - h * 0.04, 0, 'y', true);
-  // ribs down its sides, proud of the paper
-  g.hex(0x7a1208).surf(S.lacquer);
-  for (let k = 0; k < 8; k++) {
-    const a = (k / 8) * Math.PI * 2, c = Math.cos(a), s = Math.sin(a), pts: THREE.Vector3[] = [];
-    for (const [rr, yy] of [[0.58, lo + h * 0.03], [0.93, lo + h * 0.14], [1.07, lo + h * 0.3], [1.13, mid], [1.07, hi - h * 0.3], [0.93, hi - h * 0.14], [0.58, hi - h * 0.03]]) pts.push(V3(c * r * rr, yy, s * r * rr));
-    g.tube(pts, 0.035, 4);
+// Bent cane hoops stretch a skin of silk. Vertex colours carry the shadow
+// of each hoop through the paper instead of laying coplanar strips over it.
+function silk(g: Geo, r: number, lo: number, h: number, phone: boolean): void {
+  const seams = 12, width = seams * (phone ? 2 : 5), rings = phone ? 17 : 27;
+  const start = g.vertexCount, steps = phone ? 2 : 3, height = rings * steps;
+  const radius = (v: number) => r * (.541 + .557 * Math.pow(4 * v * (1 - v), .646));
+  const y = (v: number) => lo + h * (.03 + .94 * v);
+  g.surf(S.emissive).grid(width, height, (u, v, p) => {
+    const a = u * Math.PI * 2, swell = Math.sin(a * seams / 2);
+    const size = radius(v) + .037 * swell * swell;
+    p.set(Math.sin(a) * size, y(v), Math.cos(a) * size);
+  }, r * Math.PI * 2, h);
+  for (let j = 0; j <= height; j++) {
+    const v = j / height, core = Math.sin(v * Math.PI);
+    const hoop = (j % steps === 0 ? .595 : 1) * (.92 + .08 * Math.cos(.583 * j));
+    for (let i = 0; i <= width; i++) {
+      const a = i * Math.PI * 2 / width, seam = Math.sin(a * seams / 2);
+      const k = (start + j * (width + 1) + i) * 4;
+      const fire = .76 + .24 * Math.cos(a * 3 + v - .51);
+      const light = (.66 + .34 * seam * seam) * hoop * (.32 + core);
+      g.col[k] = (1.65 + 1.08 * fire) * light;
+      g.col[k + 1] = (.021 + .177 * core * fire * fire) * light;
+      g.col[k + 2] = .018 * light;
+    }
   }
-  // the tassel: a gilt knot, a red skirt of cords
-  g.hex(C.gold).surf(S.gold).sphere(r * 0.16, 0, lo - h * 0.12, 0, 8, 5);
-  g.hex(0xb01a0c).surf(S.cloth).lathe([[r * 0.05, lo - h * 0.14], [r * 0.2, lo - h * 0.22], [r * 0.16, lo - h * 0.48]], 8);
+  for (let i = 0; i < seams; i++) {
+    const a = i * Math.PI * 2 / seams;
+    const span = phone ? 10 : 14;
+    const cord = Array.from({ length: span + 1 }, (_, j) => {
+      const v = j / span, size = radius(v) + .017;
+      return V3(Math.sin(a) * size, y(v), Math.cos(a) * size);
+    });
+    g.hex(0x852511).surf(S.lacquer).tube(cord, .032, 4);
+    if (!phone) for (const j of [1, span - 1]) {
+      const p = cord[j];
+      g.hex(0xeabb55).surf(S.gold).sphere(.085, p.x, p.y, p.z, 5, 3, 1.44);
+    }
+  }
+  const facets = phone ? 12 : 24;
+  for (const end of [lo, lo + h]) {
+    g.hex(C.cinnabarDeep).surf(S.lacquer).cyl(r * .586, r * .586, h * .09, facets, 0, end - h * .045);
+    for (const d of [-1, 1]) g.hex(C.gold).surf(S.gold)
+      .cyl(r * .605, r * .605, .094, facets, 0, end + h * d * .036 - .047);
+    for (let i = 0; i < seams; i++) {
+      g.at(0, end, 0, i * Math.PI * 2 / seams);
+      g.hex(C.gold).surf(S.gold).box(.167, h * .068, .07, 0, 0, r * .581);
+      if (!phone) g.hex(0xffd381).sphere(.055, 0, 0, r * .602, 6, 4);
+      g.pop();
+    }
+  }
+}
+
+/** Lantern with turned brass caps, a knot and a brush of gilt silk cords. */
+export function greatLantern(chunk: KitChunk, x: number, z: number, lo: number, hi: number, r: number, phone = false): void {
+  const g = new Geo(), h = hi - lo;
+  g.at(x, 0, z);
+  silk(g, r, lo, h, phone);
+  g.hex(C.gold).surf(S.gold).sphere(r * .16, 0, lo - h * .12, 0, 12, 6);
+  g.hex(0xb01a0c).surf(S.cloth).lathe([[r * .16, lo - h * .48], [r * .211, lo - h * .22], [r * .05, lo - h * .14]], 12);
+  g.hex(C.bronze).surf(S.bareMetal).cyl(.169, .124, h * .115, 8, 0, lo - h * .141);
+  for (let i = 0; i < 12; i += phone ? 2 : 1) {
+    g.at(0, lo, 0, i * Math.PI / 6);
+    g.hex(i % 3 ? C.cinnabar : 0xd09238).surf(S.cloth).tube([
+      V3(0, -h * .166, r * .114), V3(0, -h * .248, r * .233), V3(.04, -h * (.455 + .024 * (i % 4)), r * .201),
+    ], .041, 4);
+    g.pop();
+  }
   g.pop();
   chunk.addGeo(g);
 }
