@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T22:39:13.383619+00:00",
+  "updated": "2026-12-20T22:40:47.573912+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -1301,10 +1301,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical asset prototype; independent native near/mid validation; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-verdigris-dragon-vein",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-gate-service-arch-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-verdigris-dragon-vein"
+      ]
     },
     {
       "id": "dragon-vein.grated-maintenance-landing",
@@ -7075,10 +7078,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "audit related native kit; remaster or extend; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/eighteen-steps",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-shuttle-street-mesh-flight-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/eighteen-steps"
+      ]
     },
     {
       "id": "street-architecture.stair-landing",
@@ -27149,6 +27155,26 @@
     }
   ],
   "packs": [
+    {
+      "name": "Shuttle Stair 10 · perforated steel flight V2",
+      "desc": "Existing ten-rise street stair remastered from solid concrete slabs into formed steel channels with actual perforated treads. Native R1 blocks all 175 aperture positions; new 175/175 through tread sheet and 125/175 through full 28cm depth including intended supports; all ten old rises preserved, 30/30 headroom probes, 12/16 section depth controls and 20 diamond-insert rail intersections in both tiers. 24,504/8,880 tris; correction physically joins rail diamonds. Final source/model, standalone art not game collision.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-shuttle-street-mesh-flight-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-shuttle-street-mesh-flight-v2-1.webp",
+      "morePreviews": []
+    },
+    {
+      "name": "Jade Gate · service tunnel arch V2",
+      "desc": "Existing Verdigris arch already had a real through opening. Remaster keeps exact old bounding envelope and 1.145m inner radius, replaces the continuous old liner with SIX actual staggered barrel-depth courses, glazed jamb tiles, recessed mortar shell and copper kiln marks. Near 38,408/mid 22,640 triangle candidates (see exact model manifest), 14 draw batches; 105/105 old/new clear passage rays, nine solid controls, thirty radial tile hits per tier, exact rebuild and zero Khronos issues. Four actual native module placements in a separate gallery, not gameplay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-gate-service-arch-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-jade-gate-service-arch-v2-1.webp",
+      "morePreviews": []
+    },
     {
       "name": "Ferry Day · family keepsake shelf V2",
       "desc": "Existing domestic shrine shelf revisited as an original illustrated family ferry print, carved darkwood, plum-embroidered silk and open ruby votives. Removed 2,614 old positive-X shelf triangles, preserving 3,748 original other room-module triangles and east wall placement. Native image opening 9/9, 15–17mm frame depth, two open votives and 8 real open corbel sightlines. Near 23,464/mid 11,716 tris, 5 batches/27 primitives, deterministic and Khronos clean. Standalone art only.",
