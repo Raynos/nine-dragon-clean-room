@@ -157,7 +157,9 @@ function tenements(b: Build) {
   awning(b,Z(17.917,-1),-41.416,-23.094,4.491,1,3.928);
   flats(b,Z(17.941,-1),[-43.782,-28.165],-22.324,['BCwT','XTwB'],1150);
   flats(b,Z(.091,1),[-43.891,-28.151],-25.861,['TwXC','CXBP','PCBX'],1151);
-  flats(b,X(-43.901,1),[.212,11.778],-29.966,['XTw','BCL','TBP'],1152,3.53,1.957);
+  // The rest house has its own counters and hoods at street level.
+  // Start the flats above them so a second balcony never cuts the windows.
+  flats(b,X(-43.901,1),[.212,11.778],-26.436,['XTw','BCL'],1152,3.53,1.957);
   stall(b,Z(.128,1),-31.144,-30,2,5.39);
   for (const z of [-31.149,-39.571]) line(b,[.69,-24.312,z],[17.74,-24.312,z],7);
   pendant(b,[15.687,-23.643,-41.714],'amber',.44,18,6);

@@ -4,7 +4,7 @@ import type { Vec } from '../core/hook';
 import { coveredRoadAt, shopApron, soupSign, STAIR_BEND, STAIR_LIGHTS, STAIR_MAIN, STREET_ID, TEA_BLADE } from '../look/street-plan';
 import { Build, type P3, type Span } from '../places/build';
 import type { Court, PlaceDef, Road } from '../places/types';
-import { shopHoods } from './shop-fronts';
+import { shopHoods, windowAwnings } from './shop-fronts';
 import { HandCity } from './city';
 import { SWITCH, switchHouse } from '../places/stack/switch-house';
 import { court } from '../places/stack/court';
@@ -186,6 +186,7 @@ function definition(district: District): PlaceDef {
       court(b);
     }
     shopHoods(b);
+    windowAwnings(b);
     return b;
   };
   return { id, name, zh, box: bounds(fs), build, spawn: { at, yaw: 90 }, spots, ...roadsAndCourts(fs) };

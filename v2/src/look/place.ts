@@ -4,6 +4,8 @@
 // asks for; all of it lands in one chunk, so a whole District is a few dozen draws and is dressed before it is seen.
 //
 // The shapes below are the Build's own, written out here so the look does not import the places lane.
+import { clearOfTreads, WINDOW_AWNING } from '../core/window-awning';
+import { M } from '../metrics';
 import type { CanvasRoof } from '../core/canvas-roof';
 import * as THREE from 'three/webgpu';
 import { counter, crate, goods, longBench, packed, woodKind } from './wares';
@@ -55,7 +57,7 @@ export interface PlaceDress {
 }
 
 type RGB = readonly [number, number, number];
-const ST = 3.5, BAY = 3.2;
+const ST = M.storeyHeight, BAY = 3.2;
 /** the kit's own plaster, linear: what a bay's tint multiplies. A loose wall in the same paint is this times the tint. */
 const PLASTER: RGB = [0.318, 0.296, 0.253];
 
@@ -123,7 +125,7 @@ const LETTERS: Record<string, { bay: string; variant?: number; add?: readonly Ha
   W: { bay: 'bay.wide' }, c: { bay: 'bay.wide' },
   t: { bay: 'bay.window', variant: 1 },
   L: { bay: 'bay.window', add: [['attach.laundry', 0, 1.15, 0.05]] },
-  T: { bay: 'bay.window', add: [['attach.awning', 0, 3.05, 0]] },
+  T: { bay: 'bay.window', add: [['attach.awning', 0, WINDOW_AWNING.mount, 0]] },
   D: { bay: 'bay.door' },
   s: { bay: 'bay.shop', add: [['attach.awning', 0, 3.0, 0.1, 0.5]] },
   A: { bay: 'bay.blank', add: [['attach.ac', 0, 1.2, 0]] },
@@ -350,7 +352,10 @@ export function dressInto(look: Look, input: PlaceInput, o: { seed?: number; fla
   const shell = new Geo();
   // (no board, awning or washing where a stair or a floor goes by it at that height: nobody hangs one across a step)
   const treads = input.parts.filter((p) => p.shade === 'floor' && !p.ghost && !p.rot), wp = new THREE.Vector3();
-  const clear = (at: THREE.Matrix4, under: number, over: number, reach: number): boolean => { wp.setFromMatrixPosition(at); return !treads.some((p) => { const top = p.y + p.hy; return top > wp.y - under && p.y - p.hy < wp.y + over && Math.abs(p.x - wp.x) < p.hx + reach && Math.abs(p.z - wp.z) < p.hz + reach; }); };
+  const clear = (at: THREE.Matrix4, under?: number, over?: number, reach?: number) => {
+    wp.setFromMatrixPosition(at);
+    return clearOfTreads(treads, wp.x, wp.y, wp.z, under, over, reach);
+  };
   (input.walls ?? []).forEach((w, wi) => {
     const wr = rng((w.seed ?? Math.round(w.face.at * 31 + w.u[0] * 17 + w.y0 * 7)) + 11);
     const h = w.h ?? ST, back = w.back ?? 3, f = w.face;
@@ -398,7 +403,7 @@ export function dressInto(look: Look, input: PlaceInput, o: { seed?: number; fla
         }
         for (const [mod, ax, ay, az] of adds) {
           const am = at(lx + ax * Math.min(1, bw / BAY), ly + ay * (h / ST), az), as = wr();
-          if ((mod === 'attach.awning' && !clear(am, 2, 0.3, 0.3)) || (mod === 'attach.laundry' && !clear(am, 0.95, 0.6, 0.5))) continue;
+          if ((mod === 'attach.awning' && !clear(am)) || (mod === 'attach.laundry' && !clear(am, 0.95, 0.6, 0.5))) continue;
           cell.chunk.add(mod, am, as, { lod: phone || w.rows.length - 1 - k >= 3 });
           // (an awning is colour a street is known by: the stand-in keeps it)
           if (mod === 'attach.awning') cell.flat?.add(mod, am, as, { lod: true });

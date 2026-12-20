@@ -2,6 +2,7 @@ import { beforeAll, expect, it } from 'vitest';
 import { FOV_TALL, FOV_WIDE, SpringCamera } from '../src/actors/camera';
 import type { Vec } from '../src/core/hook';
 import { G_PLATFORM, G_SHELL, G_VEIL, G_WORLD, type Physics } from '../src/core/physics';
+import { clearOfTreads, WINDOW_AWNING } from '../src/core/window-awning';
 import { fromCar } from '../src/core/rides';
 import { CARS, seats } from '../src/course/car-plan';
 import { FLOORS, onFloor } from '../src/ground/atlas';
@@ -472,4 +473,56 @@ it('tracks the Courier below the roller across the six active districts',()=>{
   }
   expect(count).toBeGreaterThan(27000);
   expect(blocked).toEqual([]);
+});
+
+it('keeps the Courier in view beneath sloped window awnings in either turn direction', () => {
+  const { city, phys } = world;
+  const { mount, width, run, drop } = WINDOW_AWNING;
+  const failures: string[] = [];
+  let frames = 0, roofs = 0;
+  for (const [district, {walls, parts}] of city.builds) {
+    const treads = parts.filter(p => p.shade === 'floor' && !p.ghost && !p.rot);
+    for (const {face, u, y0, h, rows, seed} of walls) {
+      const nx = face.along === 'x' ? 0 : face.out, nz = face.along === 'x' ? face.out : 0;
+      for (let k = 0; k < rows.length; k++) for (let j = 0; j < rows[k].length; j++) {
+        if (rows[k][j] !== 'T') continue;
+        const along = u[0] + (j + .5) * (u[1] - u[0]) / rows[k].length;
+        const x = nx ? face.at : along, z = nz ? face.at : along;
+        const base = y0 + (rows.length - k - 1) * h, top = base + mount * (h / M.storeyHeight);
+        if (!clearOfTreads(treads, x, top, z)) continue;
+        roofs++;
+        for (const d of [1.41, 1.95, 2.56]) {
+          const fx = x + nx*d, fz = z + nz*d;
+          const hit = phys.cast(fx, base+1.13, fz, 0,-1,0, 2.6, G_WORLD);
+          if (!hit) continue;
+          const feet = {x:fx, y:base+1.13-hit.t+.028, z:fz}, head = feet.y+1.582;
+          if (phys.holds(.317, {...feet,y:feet.y+1.4}, G_WORLD)) continue;
+          for (const hand of [-1, 1]) for (const ratio of aspect) {
+            const camera = new SpringCamera(phys);
+            camera.shot.rise = .7;
+            // Give the spring half a second to extend before the moving turn.
+            for (let frame = -15; frame < 43; frame++) {
+              const n = Math.max(0, frame);
+              camera.yaw = Math.atan2(nx,nz) + Math.PI + hand * (.67 - n*.033);
+              camera.pitch = -.26 - .85 * Math.sin(n * Math.PI/42);
+              camera.update(1/30, feet, ratio, undefined, {x:0,y:1});
+              if (frame < 0) continue;
+              frames++;
+              // Intersect the head-to-eye segment with the drawn tin sheet.
+              const e = camera.eye, delta = (e.x-x)*nx + (e.z-z)*nz - d;
+              const side = (e.x-x)*nz - (e.z-z)*nx, slope = drop/run;
+              const t = (top - head - (d-.02)*slope) / (e.y - head + delta*slope);
+              const depth = d + delta*t;
+              const crossed = t >= 0 && t <= 1 && Math.abs(t*side) <= width/2 && depth >= .02 && depth <= run+.02;
+              if ((crossed || !camera.heroShown) && failures.length < 4)
+                failures.push([district,seed,j,k,d,ratio,hand,n,crossed ? 'roof' : 'coat'].join('/'));
+            }
+          }
+        }
+      }
+    }
+  }
+  expect(roofs).toBeGreaterThanOrEqual(94);
+  expect(frames).toBeGreaterThan(10000);
+  expect(failures).toEqual([]);
 });

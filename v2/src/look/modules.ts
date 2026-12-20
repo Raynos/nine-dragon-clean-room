@@ -11,6 +11,7 @@ import { MESH } from './surface';
 import { rng } from './rng';
 import type { Kit, Part } from './kit';
 import { M } from '../metrics';
+import { WINDOW_AWNING } from '../core/window-awning';
 
 export const BAY_W = 3.2;
 export const ST = M.storeyHeight;
@@ -405,9 +406,9 @@ export function registerModules(kit: Kit): void {
 
   kit.define('attach.awning', {
     about: 'An awning over a window or shop: corrugated tin or striped tarpaulin on a pipe frame.',
-    size: [2.6, 0.7, 1.3], variants: 3, lodVariants: 3,
+    size: [WINDOW_AWNING.width, 0.56, WINDOW_AWNING.run], variants: 3, lodVariants: 3,
     full: (_t, v) => {
-      const w = 2.6, d = 1.3, drop = 0.55;
+      const { width: w, run: d, drop } = WINDOW_AWNING;
       const g = new Geo();
       if (v === 0) {
         g.hex(C.galv).surf(S.corrugated);
@@ -418,7 +419,7 @@ export function registerModules(kit: Kit): void {
         g.grid(6, 4, (u, t, o) => o.set(-w / 2 + u * w, -t * drop - Math.sin(u * Math.PI * 3) ** 2 * 0.05 * t - Math.sin(t * Math.PI) * 0.06, 0.02 + t * d), w, Math.hypot(d, drop), true);
       }
       g.hex(C.steel).surf(S.bareMetal);
-      for (const sx of [-1, 1]) g.tube([V3((sx * w) / 2, -0.75, 0.03), V3((sx * w) / 2, -drop, d)], 0.016, 4);
+      for (const sx of [-1, 1]) g.tube([V3((sx * w) / 2, -drop - .22, 0.03), V3((sx * w) / 2, -drop, d)], 0.016, 4);
       g.tube([V3(-w / 2, -drop, d), V3(w / 2, -drop, d)], 0.016, 4);
       return [{ geo: g }];
     },

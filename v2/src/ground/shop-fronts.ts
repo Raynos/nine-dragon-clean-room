@@ -1,5 +1,7 @@
 // The wall position, bays and corrugated hoods belong to both the street
 // drawing and the camera. No renderer is needed to walk the route.
+import { clearOfTreads, WINDOW_AWNING } from '../core/window-awning';
+import { M } from '../metrics';
 import type { Build, Part } from '../places/build';
 
 export type Fitting = 'ice' | 'winch' | 'heat' | 'pump' | 'bunks';
@@ -118,5 +120,28 @@ export function shopHoods(b:Build) {
       for(const side of [-1,1])
         cover(hood.centre+side*hood.width*.412,.077,top-.541,top-.086,.38,.4);
     }
+  }
+}
+
+/** The T bays in the stack's handwritten rows carry a sloping roof.
+ * Cover the space over the hem too. A lens above that edge can see
+ * through the roof towards the Courier even if the eye misses the sheet. */
+export function windowAwnings(b: Build) {
+  const { mount, width, run, drop } = WINDOW_AWNING;
+  const treads = b.parts.filter(p => p.shade === 'floor' && !p.ghost && !p.rot);
+  for (const {face, u, y0, rows, h} of b.walls) {
+    const nx = face.along === 'x' ? 0 : face.out, nz = face.along === 'x' ? face.out : 0;
+    rows.forEach((row, k) => {
+      const top = y0 + (rows.length - 1 - k) * h + mount * (h / M.storeyHeight);
+      for (let i = 0; i < row.length; i++) {
+        if (row[i] !== 'T') continue;
+        const mid = u[0] + (i + .5) * (u[1] - u[0]) / row.length;
+        const x = nx ? face.at : mid, z = nz ? face.at : mid;
+        if (!clearOfTreads(treads, x, top, z)) continue;
+        // Include the steel edge and the extra sag of the striped cloth.
+        b.on(face, 'metal', [mid - width / 2 - .03, mid + width / 2 + .03],
+          [top - drop - .06, top + .06], [0, run + .025], {soft: true, ghost: true, veil: true});
+      }
+    });
   }
 }
