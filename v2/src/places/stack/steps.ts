@@ -27,6 +27,17 @@ function track(b: Build) {
   const n = b.parts.length;
   for (let i = 0; i < n; i++) {
     const p = b.parts[i];
+    // At the top a mirror covers the wet paving. Split the visible slab
+    // round the iron trough so the mirror cannot cover the brake rope.
+    if (p.shade === 'floor' && p.x === -81 && p.z === 82.5 && p.hx === 15 && p.hz === 10.5) {
+      p.ghost = true;
+      const at = trolleyPose(-80, 'low'), y = p.y + p.hy, before = b.parts.length;
+      b.plate('floor', [-96, -66], y, [72, 93], p.hy * 2,
+        [[[-80, -66], [at.z - TREAD_HALF, at.z + TREAD_HALF]]]);
+      for (let j = before; j < b.parts.length; j++) b.parts[j].soft = true;
+      b.box('metal', [-80, -66], [y - p.hy * 2, y - 0.062], [at.z - TREAD_HALF, at.z + TREAD_HALF], { soft: true });
+      continue;
+    }
     if (!p.soft || p.shade !== 'floor' || p.hz !== 5 || p.hx > 0.5 ||
         !(p.z === 79 && p.x > -66 && p.x < -26 || p.z === 69 && p.x > 4 && p.x < 44)) continue;
     const a = trolleyPose(p.x - p.hx, 'low'), c = trolleyPose(p.x + p.hx, 'low');
