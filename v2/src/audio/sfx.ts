@@ -77,6 +77,19 @@ export const RECIPES: Record<SfxId, Recipe> = {
     s.noise({ t: 0.01, dur: 0.09, peak: 0.18, type: 'bandpass', f: 700, f2: 1300, q: 3 });
     thump(s, 0, 90, 50, 0.05, 0.18);
   } },
+  // Same rhythm, different resonators. Shan on the laminate, and the
+  // Courier on the train glass. Keep the dull knuckle below both hits.
+  table_tap: { g: .41, sp: .37, fn: s => {
+    s.tone({ f: 256, f2: 196, dur: .078, peak: .54, w: 'triangle' });
+    s.tone({ f: 548, dur: .058, peak: .33 });
+    s.noise({ dur:.019, peak:.38, type:'bandpass', f:1640, q:1.65 });
+  } },
+  pane_tap: { g: .36, sp: .25, fn: s => {
+    s.tone({ f: 256, f2: 196, dur: .071, peak: .46, w: 'triangle' });
+    s.tone({ f: 841, f2: 829, dur: .168, peak: .36 });
+    s.tone({ f: 2154, dur:.11, peak: .14 });
+    s.noise({ dur:.016, peak:.34, type:'bandpass', f:2180, q:1.61 });
+  } },
   step_wood: { g: 0.24, sp: 1.5, fn: (s) => {
     s.tone({ f: rand(170, 200), f2: 130, dur: 0.09, peak: 0.35, w: 'triangle' });
     s.noise({ dur: 0.04, peak: 0.25, type: 'bandpass', f: 1200, q: 3 });

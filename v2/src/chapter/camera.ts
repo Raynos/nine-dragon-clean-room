@@ -166,7 +166,13 @@ export class ChapterScenes {
             };
           }
           // Bowl centre (-.451, .038), rim radius .12. Wrap one hand around each side.
-          if (t < 8.5) shan.contact = {
+          if (t < 2) {
+            const lift = weight(Math.min(Math.abs(t - 1.17),Math.abs(t - 1.47)) * 9);
+            shan.contact = {
+              right: touch(point(-.626, .793+.067*lift, .238), [.89, -.35, .16], [.25, 1, 0]),
+              weight: weight(t*1.96,(2-t)*3.42), curl:.65, lean:.22, bow:.07,
+            };
+          } else if (t < 8.5) shan.contact = {
             left: touch(point(-.483, .832, -.075), [1, -.04, -.28], [-.28, .1, -1]),
             right: touch(point(-.492, .837, .151), [1, -.08, .32], [-.32, .09, 1]),
             weight: weight((t - 2) * 1.3, (8.5 - t) * 1.4), lean: .31, bow: .08, curl: .48,

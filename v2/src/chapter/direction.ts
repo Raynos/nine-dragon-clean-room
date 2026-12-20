@@ -94,12 +94,14 @@ export const LUNCH: SceneData = {
   },
   music: [{ t: 0, mood: 'peace' }, { t: 'qiao.hand', mood: 'tension', intensity: .29 }, { t: 'shan.down-.25', mood: 'silence' }],
   sounds: [
+    { t: 1.17, sound: 'table_tap', at: [-.565,.78,.24] }, { t: 1.47, sound: 'table_tap', at: [-.565,.78,.24] },
     { t: 'shan.down-.19', sound: 'thunder_shot', at: glass }, { t: 'shan.down+.42', sound: 'thunder_crack', at: glass },
     { t: 'shan.down+.52', sound: 'hit_armor', at: 'shan:chest' }, { t: 'shan.down+1.48', sound: 'low_hp_beat' },
     { t: 'shan.down+2.66', sound: 'low_hp_beat' }, { t: 'shan.hold#8', sound: 'low_hp_beat' }, { t: 'shan.never$', sound: 'low_hp_beat' },
   ],
   shots: [
     track(0, 'Lunch', [.03, .82, .04], [1.51, 1.12, -.45], [1.05, 1.29, -.26], 31, 47),
+    track(.69, 'Two places', [-.52,.814,.226], [-.19,1.25,.59], [-.23,1.19,.57], 34, 48),
     track(2.3, 'The good bowl', [-1.09, 1.075, 0], [.82, 1.18, .64], [.74, 1.22, .63], 27),
     track('you.dumpling-.35', 'Dumpling', [.02, 1.19, 1.05], [1.07, .57, .42], [1.03, .57, .41], 29),
     track('shan.test-.3', 'No witnesses', [-1.09, 1.17, 0], [.46, 1.18, .88], [.34, 1.16, .87], 25),

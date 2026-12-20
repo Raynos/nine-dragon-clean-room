@@ -5,7 +5,7 @@ export type Stratum = StratumId;
 
 export const SFX_IDS = [
   // player movement
-  'step_stone', 'step_wet', 'step_wood', 'step_metal', 'jump', 'land', 'land_heavy', 'dodge', 'slide',
+  'step_stone', 'step_wet', 'step_wood', 'table_tap', 'pane_tap', 'step_metal', 'jump', 'land', 'land_heavy', 'dodge', 'slide',
   // traversal
   'grapple_fire', 'grapple_hit', 'grapple_zip', 'grapple_release', 'umbrella_open', 'umbrella_close', 'glide_loop_start', 'wind_rush', 'wings', 'bike_bell', 'rats', 'squeal', 'cart', 'crackers',
   // melee

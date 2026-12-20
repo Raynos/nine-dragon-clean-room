@@ -99,7 +99,7 @@ function ending(pursuit:boolean, spared:boolean):SceneData{
       courier:[{t:0,pose:{browDown:.48}},{t:signature,pose:{press:.61,squint:.41}},
         {t:'you.two-taps',pose:{browSad:.74,press:.48}},{t:'you.whole-day',pose:{browUpL:.29,browSad:.46}}],
     },
-    sounds:[{t:0,sound:'monorail_chime'},{t:'you.two-taps-1.66',sound:'step_wood',at:out},{t:'you.two-taps-1.36',sound:'step_wood',at:out}],
+    sounds:[{t:0,sound:'monorail_chime'},{t:'you.two-taps-1.66',sound:'pane_tap',at:[1.45,1.415,-2.03]},{t:'you.two-taps-1.36',sound:'pane_tap',at:[1.45,1.415,-2.03]}],
     music:[{t:0,mood:'silence'}],
     shots:[
       ...cut,
