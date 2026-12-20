@@ -1,0 +1,20 @@
+# The Square before lunch
+
+The opening offers the full reveal or immediate control. Cold production Chrome on desktop reached New game in 7.61 seconds. Holding forward when the first shot framed gave back control at 0.22 seconds of game time and moved the Courier 0.7 m by 8.44 seconds from navigation. Leaving the reveal alone took about 30.6 seconds from New game to control. The probe starts from a fresh browser context and excludes human time at the title.
+
+The quiet route lets the Courier take Shan’s fishing conversation on the street, follow the Pigeon Roofs pin and record Mei’s tape while Qiao’s lunch remains available. The shortcut run reached the radio in about 23 seconds of game time. Shan followed to the roof and replied as soon as Mei finished speaking. Chrome loaded his recorded take and its mouth track. The tape remains replayable through Continue. Shan’s reply falls away if the Courier leaves or the shooting occurs. On Continue before lunch, Shan starts in a clear spot on the player’s deck when there is room.
+
+The Square tests cover the alternative answer to Shan, the Switch House before lunch, returning for the towel and pencil, and approaching Qiao directly. The browser probe follows a map pin and advances spoken choices by hand. Discovering unmarked entrances without the chart still needs a first-time playtest.
+
+Shan now gives way to actual moving residents on the same level. The pause lasts up to 0.62 seconds and leaves the Courier free to move. Chrome observed him pause for 0.617 seconds as a resident crossed the direct lunch route. The Courier still reached Qiao at 15.15 seconds of game time. The controller tests drive the Courier through street and roof crossings while Shan waits and catches up. Continuing from the original recorded rooftop save put Shan 0.81 m away and made Talk to Shan immediately available.
+
+## Reproduce
+
+Serve a local production build, then run the Chrome probe with the full reveal. Add `--walk-skip` to skip it while keeping the same quiet detour. Add `--opening-only` to measure input without the detour, or `--table-only` to walk directly to Qiao and open the lunch conversation. The report records timings, spoken line IDs, the reply’s voice request, observed traffic pauses and the restored checkpoint. Set `SQUARE_SAVE` to export the real save. Pass a recorded Pigeon Roofs save as the last argument to check Continue alone.
+
+```bash
+PLAYWRIGHT_MODULE=/path/to/playwright node v2/tools/square-exploration.mjs \
+  http://127.0.0.1:47882/ /tmp/square-exploration.json
+pnpm v2:test tests/chapter/receiver.test.ts tests/chapter/tomorrow.test.ts \
+  tests/chapter/opening.test.ts tests/chapter/switch.test.ts --maxWorkers=2
+```
