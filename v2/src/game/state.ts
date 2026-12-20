@@ -24,6 +24,7 @@ export interface GameSave {
   lifts: string[];
   switch?: SwitchRun;
   contracts?: ContractSave;
+  laundryBest?: number;
   seconds: number;
 }
 export const freshSave = (): GameSave => ({ progress: newProgress(), gear: newGear(), quests: noQuests(), spot: { at: pointOf(START), on: START }, lifts: [], seconds: 0 });

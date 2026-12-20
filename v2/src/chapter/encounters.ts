@@ -64,9 +64,10 @@ export function squareCamps(g: Game): void {
   ];
   for (const [i, [key, name, guards]] of dens.entries()) {
     const p = point(key), at = g.at(role(p)), [x0, x1, z0, z1] = legs(p.floor)[0].floor;
-    const den = placeWave(g, key, at, { name, guards, level: 1 + Number(i === 2), width: Math.min(5.6, (x1 - x0) / 3), depth: Math.min(4, (z1 - z0) / 3) });
-    // The radio, fuse cupboard and counterweight share ground with the camps.
-    // A quiet visit along the outside stays possible even if the player lingers.
+    const den = i === 1
+      ? placeWave(g, key, { ...at, x: at.x + 2.8 }, { name, level: 1, guards, radius: 2.7, width: 3.1, depth: 3.6 })
+      : placeWave(g, key, at, { name, level: 1 + Number(i === 2), guards, width: Math.min(5.6, (x1 - x0) / 3), depth: Math.min(4, (z1 - z0) / 3) });
+    // Leave the loading side of the Goods Yard and the radio roof's edge clear.
     if (i === 2) den.box = post(at, 3.35, 3.25);
     g.fight.dens.add({ ...den, respawn: 65 + i * 10 });
   }
