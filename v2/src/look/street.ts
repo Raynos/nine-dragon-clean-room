@@ -5,6 +5,7 @@ import type { KitChunk, Look } from './index';
 import { Geo, S } from './geo';
 import { COVERED_ROAD, STREET } from './street-plan';
 import { counter } from './wares';
+import { freight } from './street-freight';
 import { streetSteel } from './street-steel';
 import { streetFronts } from './street-fronts';
 import { streetShop } from './street-shops';
@@ -39,10 +40,12 @@ export function dressStreet(look: Look, chunk: KitChunk, y: number): StreetScene
   for (const shop of COVERED_ROAD.shops) streetShop(look, chunk, {
     ...shop, counterX: (shop.counter.x - shop.x) * shop.out, counterZ: (shop.counter.z - shop.wall) * shop.out,
   }, y, detail, cloth);
+  const update = freight(look, chunk, g, detail, y, group);
+  update(0);
   chunk.addGeo(g, floors);
   chunk.addGeo(detail, floors, 0.32, [1, 1, 1], 'kit', true);
   chunk.addGeo(cloth, floors, 0.15, [1, 1, 1], 'kit', 'veil');
-  return { group, bounds, update() {} };
+  return { group, bounds, update };
 }
 
 const STREET_NAME = 'covered-road';

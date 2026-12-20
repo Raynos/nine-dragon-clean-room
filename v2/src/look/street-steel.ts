@@ -140,7 +140,7 @@ export function streetSteel(look: Look, chunk: KitChunk, g: Geo, small: Geo, Y: 
       g.color(1.14, 2.86, 2.16).surf(S.emissive).box(0.04, 2.3, 0.045, x, 2.48, d.z + out * 0.15);
     }
     g.hex(0x42342d).surf(S.bareMetal).box(d.x1 - d.x0 + 0.36, 0.2, 0.44, mid, 4.14, d.z);
-    look.sign(chunk, d.id === 's4' ? 'tower-yard' : d.id === 's15' ? 'trains' : 'west-market', xform(mid, Y + 4.63, d.z + out * 0.225, out > 0 ? 0 : Math.PI), 0.84);
+    look.sign(chunk, d.id === 's4' ? 'goods-yard' : d.id === 's15' ? 'trains' : 'west-market', xform(mid, Y + 4.63, d.z + out * 0.225, out > 0 ? 0 : Math.PI), 0.84);
     look.lamp({ x: mid, y: Y + 3.65, z: d.z + 0.7 * out, r: 0.45, g: 0.97, b: 0.84, power: 19, radius: 7 });
   }
 }

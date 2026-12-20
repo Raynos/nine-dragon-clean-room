@@ -7,7 +7,7 @@ import { rng } from './rng';
 
 const FIT: Record<Trade, { sign: string; stock: Stock | null; paint: number; cool?: boolean }> = {
   noodles: { sign: 'congee', stock: 'food', paint: 0xb52614 },
-  radio: { sign: 'hardware', stock: null, paint: 0x32616b, cool: true },
+  radio: { sign: 'radio-repair', stock: null, paint: 0x32616b, cool: true },
   mei: { sign: 'tailor', stock: 'cloth', paint: 0xb64b38 },
   tea: { sign: 'teahouse', stock: 'jars', paint: 0x1f735c },
   produce: { sign: 'store', stock: 'rice', paint: 0xb58822 },

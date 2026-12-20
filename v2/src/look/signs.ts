@@ -29,6 +29,10 @@ export interface SignSpec {
 
 /** The city's sign vocabulary. Traditional characters, as Hong Kong writes them. */
 export const SIGNS: SignSpec[] = [
+  { id: 'radio-repair', text: '電器維修', gloss: 'electrical repairs', style: 'box', fg: '#ddf9fc', bg: '#17435b' },
+  { id: 'goods-yard', text: '貨場', en: 'Goods Yard', gloss: 'Goods Yard', style: 'paint', fg: '#ffdb7e', bg: '#641811', font: 'kai' },
+  { id: 'freight', text: '貨運', gloss: 'goods transport', style: 'box', fg: '#333027', bg: '#e5a537' },
+
   { id: 'couplet-a', text: '風調雨順', gloss: 'fair winds and timely rain (temple couplet, first line)', style: 'paint', vertical: true, fg: '#f3cf62', bg: '#7a140e', font: 'kai' },
   { id: 'couplet-b', text: '國泰民安', gloss: 'the land at peace, the people safe (temple couplet, second line)', style: 'paint', vertical: true, fg: '#f3cf62', bg: '#7a140e', font: 'kai' },
   { id: 'dragon-gate', text: '龍門', gloss: 'Dragon Gate (the board on the gate of Dragon Gate Square)', style: 'paint', fg: '#f3cf62', bg: '#4a100b', font: 'kai' },
