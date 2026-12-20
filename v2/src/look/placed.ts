@@ -11,6 +11,7 @@ import { COURIER } from '../hero/params';
 import { createLook, xform, type KitChunk, type Look } from './index';
 import { Geo, S } from './geo';
 import { KitBatch } from './kit';
+import { StreetRanges } from './ranges';
 import { OPEN, applyLight } from './day';
 import { rimLine, rimPath, rimTrains } from './rim';
 import { STEAM } from '../places/dragon-vein/plan';
@@ -238,7 +239,12 @@ export class PlaceLook {
   private turning: THREE.Group[] = [];
   /** puts the Rim Line's trains where they are at a time in seconds */
   private trains: ((t: number) => void) | null = null;
-  private lots: { chunk: KitChunk; flat: KitChunk | null; near: boolean; box: THREE.Box3; seen: number; /** a place's fixed parts: out of the picture when its box is */ statics?: THREE.Object3D; mirror?: boolean; /** where most of the place stands, and how far out from there: what the phone's mirror goes by */ mid?: { x: number; z: number; r: number } }[] = [];
+  private lots: {
+    chunk: KitChunk; flat: KitChunk | null; near: boolean; box: THREE.Box3; seen: number;
+    statics?: THREE.Object3D; ranges?: StreetRanges[]; mirror?: boolean;
+    /** Where most of the place stands, and how far out from there, for the phone mirror. */
+    mid?: { x: number; z: number; r: number };
+  }[] = [];
   private phone = false;
   /** how far off a square of homes becomes its flat stand-ins (m) */
   private flatFrom = 90;
@@ -389,6 +395,9 @@ export class PlaceLook {
       if (m.castShadow) { me.blocks.push(m); if (phone) m.castShadow = false; else m.layers.enable(SHADOW); }
       else if (m.userData.veil) me.veils.push(m);
     });
+    if (road) for (const l of me.lots) l.statics?.traverse(o => {
+      if (o instanceof THREE.Mesh) (l.ranges ??= []).push(new StreetRanges(o, 1 << SHADOW, 1 << MIRROR));
+    });
     me.count.draws = me.group.children.reduce((n, c) => n + Math.max(1, c.children.length), 0);
     p.done?.(0.5);
 
@@ -501,8 +510,17 @@ export class PlaceLook {
    */
   private see(now: number): void {
     if (!this.batch) return;
-    const cam = this.page.view.camera, f = PlaceLook.frustum.setFromProjectionMatrix(PlaceLook.m4.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
+    const cam = this.page.view.camera;
+    // The lens may cut across the district before the renderer next visits the camera.
+    cam.updateMatrixWorld(true);
+    const f = PlaceLook.frustum.setFromProjectionMatrix(PlaceLook.m4.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse), cam.coordinateSystem, cam.reversedDepth);
     const under = PlaceLook.box, y0 = this.groundY;
+    const sun = this.page.view.sun;
+    const shadows = this.street && !this.phone;
+    if (shadows) { sun.updateMatrixWorld(); sun.shadow.updateMatrices(sun); }
+    const shadow = shadows ? sun.shadow.getFrustum() : null;
+    const flip = PlaceLook.flip.makeScale(1, -1, 1).setPosition(0, this.look.ground.target.position.y * 2, 0);
+    const wet = PlaceLook.mirror.setFromProjectionMatrix(PlaceLook.m4.multiply(flip), cam.coordinateSystem, cam.reversedDepth);
     let key = '';
     for (let i = 0; i < this.lots.length; i++) {
       const l = this.lots[i];
@@ -516,14 +534,21 @@ export class PlaceLook {
         // the phone's mirror is rough and small: of a place's fixed parts it shows those of the place one is in or beside
         // (the desktop's is sharp and whole: there the places within a long street's length)
         const reach = this.phone ? 32 : 120, mirror = l.mid ? Math.hypot(this.heroAt.x - l.mid.x, this.heroAt.z - l.mid.z) < l.mid.r + reach + (l.mirror ? 13 : 0) : d < 85;
-        if (mirror !== l.mirror) { l.mirror = mirror; l.statics.traverse((o) => { if (o.layers.mask & 1 && !o.userData.low) { if (mirror) o.layers.enable(MIRROR); else o.layers.disable(MIRROR); } }); }
+        if (l.ranges) {
+          l.mirror = mirror;
+          if (l.statics.visible) for (const range of l.ranges) range.update(f, shadow, mirror ? wet : null);
+        } else if (mirror !== l.mirror) { l.mirror = mirror; l.statics.traverse((o) => { if (o.layers.mask & 1 && !o.userData.low) { if (mirror) o.layers.enable(MIRROR); else o.layers.disable(MIRROR); } }); }
       }
       if (now - l.seen < 1000) key += i + (l.near ? ',' : 'f,');
     }
-    if (key === this.shown) return;
-    this.shown = key;
-    this.batch.set(this.lots.filter((l) => now - l.seen < 1000).map((l) => (l.near || !l.flat ? l.chunk : l.flat)));
+    if (key !== this.shown) {
+      this.shown = key;
+      this.batch.set(this.lots.filter((l) => now - l.seen < 1000).map((l) => (l.near || !l.flat ? l.chunk : l.flat)));
+    }
+    if (this.street) this.batch.cull(f, shadow, now);
   }
+  private static mirror = new THREE.Frustum();
+  private static flip = new THREE.Matrix4();
   private static frustum = new THREE.Frustum();
   private static m4 = new THREE.Matrix4();
   private static box = new THREE.Box3();

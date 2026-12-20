@@ -1,6 +1,7 @@
 // Mei's bicycle wheel drives the two ends of the same rope. The laundry
 // rack and the weight counter-travel as the car follows the curved track.
 import * as THREE from 'three/webgpu';
+import { streetSet } from '../look/ranges';
 import type { Ride } from '../core/rides';
 import { SQUARE_Y } from '../ground/atlas';
 import { Geo, S, V3 } from '../look/geo';
@@ -137,7 +138,7 @@ export class Rack {
   constructor(scene: THREE.Scene, phone: boolean) {
     const material = workshopMetal();
     const add = (g: Geo, name: string, x = 0, y = 0, z = 0) => {
-      const m = new THREE.Mesh(g.build(), material);
+      const m = streetSet(g.build(), material);
       m.position.set(x, y, z);
       m.name = name;
       this.group.add(m);

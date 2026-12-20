@@ -1,6 +1,7 @@
 // A fishmonger on a hill builds each aquarium level, packing the legs to
 // the grade. All six tanks share a draw for the moving schools and air.
 import * as THREE from 'three/webgpu';
+import { streetSet } from '../look/ranges';
 import type { FishPump } from '../chapter/fish-pump';
 import type { Vec } from '../core/hook';
 import { SQUARE_Y } from '../ground/atlas';
@@ -258,7 +259,7 @@ export class Market {
     for (const build of [gate, ring, textiles, barrows, catchOfTheDay, (g: Geo) => foodDeck(g, lit, phone), (g: Geo) => aquarium(g, lit, phone)]) {
       const geo = new Geo();
       build(geo, phone);
-      const mesh = new THREE.Mesh(geo.build(), paint);
+      const mesh = streetSet(geo.build(), paint);
       this.sections.push(mesh);
       this.group.add(mesh);
     }

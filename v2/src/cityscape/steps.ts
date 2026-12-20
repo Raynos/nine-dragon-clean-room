@@ -1,4 +1,5 @@
 import * as THREE from 'three/webgpu';
+import { streetSet } from '../look/ranges';
 import type { Trolley } from '../chapter/trolley';
 import type { StepsFire } from '../chapter/steps-fire';
 import type { Vec } from '../core/hook';
@@ -25,10 +26,10 @@ export class Steps {
     signs(town);
     for (const build of [bridges, head, terraces, waterworks]) {
       const g = new Geo(); build(g, phone);
-      town.add(new THREE.Mesh(g.build(), material));
+      town.add(streetSet(g.build(), material));
     }
     this.group.add(town);
-    this.group.add(this.freight.group, new THREE.Mesh(track.build(), material));
+    this.group.add(this.freight.group, streetSet(track.build(), material));
     scene.add(this.group);
   }
 

@@ -60,7 +60,7 @@ export interface AddOpts {
 }
 
 interface Built { geo: THREE.BufferGeometry; mat: string; local: THREE.Matrix4 | null; data: [number, number, number, number]; small: boolean; tris: number }
-interface Bucket { part: Built; m: number[]; seed: number[]; tint: number[]; data: number[]; /** set when it is packed (KitBatch) */ box?: THREE.Box3 }
+interface Bucket { part: Built; m: number[]; seed: number[]; tint: number[]; data: number[]; /** set when it is packed (KitBatch) */ box?: THREE.Box3; visible?: boolean }
 
 /** Layer 0 draws everywhere; layer 1 is skipped by the reflection camera. */
 export const LAYER_SMALL = 1;
@@ -272,6 +272,30 @@ function pack(b: Bucket): void {
   b.box = box;
 }
 
+interface Cell extends Bucket { visible: boolean; seen: number }
+
+// A district-wide batch may contain several hundred copies of the same intricate
+// bracket. Group nearby copies once and stream just those cells the eye or sun sees.
+function neighbours(b: Bucket, neighbourhoods: WeakMap<Bucket, Cell[]>): Cell[] {
+  const existing = neighbourhoods.get(b);
+  if (existing) return existing;
+  const bins = new Map<number, Cell>();
+  for (let i = 0; i < b.seed.length; i++) {
+    const x = Math.floor(b.m[i * 16 + 12] / 10), y = Math.floor(b.m[i * 16 + 13] / 10), z = Math.floor(b.m[i * 16 + 14] / 10);
+    const key = x * 65536 + y * 256 + z;
+    let c = bins.get(key);
+    if (!c) bins.set(key, (c = { part: b.part, m: [], seed: [], tint: [], data: [], visible: false, seen: -Infinity }));
+    for (let j = 0; j < 16; j++) c.m.push(b.m[i * 16 + j]);
+    c.seed.push(b.seed[i]);
+    for (let j = 0; j < 3; j++) c.tint.push(b.tint[i * 3 + j]);
+    for (let j = 0; j < 4; j++) c.data.push(b.data[i * 4 + j]);
+  }
+  const cells = [...bins.values()];
+  for (const c of cells) { pack(c); c.box!.expandByScalar(.4); }
+  neighbourhoods.set(b, cells);
+  return cells;
+}
+
 /**
  * The instanced half of a streamed city's chunks, kept between changes: one mesh a part for good, with room to
  * grow. When a cell comes or goes only the parts it uses are written again. Making every mesh anew held the frame
@@ -279,7 +303,8 @@ function pack(b: Bucket): void {
  */
 export class KitBatch {
   readonly group = new THREE.Group();
-  private readonly parts = new Map<Built, { mesh: THREE.InstancedMesh; room: number; from: Bucket[] }>();
+  private readonly neighbourhoods = new WeakMap<Bucket, Cell[]>();
+  private readonly parts = new Map<Built, { mesh: THREE.InstancedMesh; room: number; from: Bucket[]; cells?: Cell[] }>();
   /** parts that are the same shape in the same material are one mesh: every pane of glass in the city is one draw */
   private readonly same = new Map<string, Built>();
   constructor(private readonly kit: Kit) {}
@@ -290,7 +315,7 @@ export class KitBatch {
     const one = (part: Built): Built => { const k = `${part.geo.id}|${part.mat}|${part.small ? 1 : 0}`; let c = this.same.get(k); if (!c) this.same.set(k, (c = part)); return c; };
     for (const c of chunks) for (const [part, b] of c.buckets) { const key = one(part), l = all.get(key); if (l) l.push(b); else all.set(key, [b]); }
     let wrote = 0;
-    for (const [part, p] of this.parts) if (!all.has(part)) { p.from = []; p.mesh.count = 0; p.mesh.visible = false; }
+    for (const [part, p] of this.parts) if (!all.has(part)) { p.from = []; p.cells = undefined; p.mesh.count = 0; p.mesh.visible = false; }
     for (const [part, list] of all) {
       let p = this.parts.get(part);
       // a chunk's buckets never change once it is dressed, so the same buckets mean the same parts
@@ -303,22 +328,44 @@ export class KitBatch {
         this.parts.set(part, p);
         this.group.add(p.mesh);
       }
-      const { mesh } = p, g = mesh.geometry;
-      let at = 0;
-      const seed = g.getAttribute('aSeed') as THREE.InstancedBufferAttribute, tint = g.getAttribute('aTint') as THREE.InstancedBufferAttribute, data = g.getAttribute('aData') as THREE.InstancedBufferAttribute;
-      const box = (mesh.boundingBox ??= new THREE.Box3()).makeEmpty();
-      for (const b of list) {
-        if (!b.box) pack(b);
-        seed.array.set(b.seed, at); tint.array.set(b.tint, at * 3); data.array.set(b.data, at * 4); mesh.instanceMatrix.array.set(b.m, at * 16); at += b.seed.length;
-        box.union(b.box!);
-      }
-      for (const a of [seed, tint, data, mesh.instanceMatrix]) { a.clearUpdateRanges(); a.addUpdateRange(0, n * a.itemSize); a.needsUpdate = true; }
-      mesh.count = n;
-      mesh.visible = true;
-      box.getBoundingSphere((mesh.boundingSphere ??= new THREE.Sphere()));
+      p.cells = undefined;
+      this.write(p.mesh, list);
       p.from = list;
     }
     return wrote;
+  }
+
+  /** The street's normal kit parts have no mirror layer. Glass and signs stay whole. */
+  cull(eye: THREE.Frustum, sun: THREE.Frustum | null, now: number): void {
+    for (const [part, p] of this.parts) {
+      if (!p.from.length || part.mat !== 'kit' || p.room * part.tris < 8500) continue;
+      let changed = !p.cells;
+      const cells = p.cells ??= p.from.flatMap(b => neighbours(b, this.neighbourhoods));
+      for (const c of cells) {
+        if (eye.intersectsBox(c.box!) || (sun && p.mesh.castShadow && sun.intersectsBox(c.box!))) c.seen = now;
+        const visible = now - c.seen < 220;
+        if (visible !== c.visible) { c.visible = visible; changed = true; }
+      }
+      if (changed) this.write(p.mesh, cells);
+    }
+  }
+
+  private write(mesh: THREE.InstancedMesh, list: Bucket[]): void {
+    const g = mesh.geometry;
+    let at = 0;
+    const seed = g.getAttribute('aSeed') as THREE.InstancedBufferAttribute, tint = g.getAttribute('aTint') as THREE.InstancedBufferAttribute, data = g.getAttribute('aData') as THREE.InstancedBufferAttribute;
+    const box = (mesh.boundingBox ??= new THREE.Box3()).makeEmpty();
+    for (const b of list) {
+      if (b.visible === false) continue;
+      if (!b.box) pack(b);
+      seed.array.set(b.seed, at); tint.array.set(b.tint, at * 3); data.array.set(b.data, at * 4); mesh.instanceMatrix.array.set(b.m, at * 16); at += b.seed.length;
+      box.union(b.box!);
+    }
+    if (!at) { mesh.count = 0; mesh.visible = false; return; }
+    for (const a of [seed, tint, data, mesh.instanceMatrix]) { a.clearUpdateRanges(); a.addUpdateRange(0, at * a.itemSize); a.needsUpdate = true; }
+    mesh.count = at;
+    mesh.visible = true;
+    box.getBoundingSphere((mesh.boundingSphere ??= new THREE.Sphere()));
   }
 
   private make(part: Built, room: number): THREE.InstancedMesh {

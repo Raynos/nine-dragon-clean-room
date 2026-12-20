@@ -1,6 +1,7 @@
 // A single circuit feeds the court theatre and the evacuation cage. The
 // selector, two motors and service lamps follow the chapter's same state.
 import * as THREE from 'three/webgpu';
+import { streetSet } from '../look/ranges';
 import type { Vec } from '../core/hook';
 import { SQUARE_Y } from '../ground/atlas';
 import { Geo, S, V3 } from '../look/geo';
@@ -167,12 +168,12 @@ export class Ward {
     neighbourhood(shops, lamp, phone);
     this.curtain = new THREE.Mesh(cloth.build(), paint);
     this.curtain.scale.y = .036;
-    this.group.add(this.curtain, new THREE.Mesh(shops.build(), paint));
+    this.group.add(this.curtain, streetSet(shops.build(), paint));
     rowSigns(this.group);
     controls(g, lamp, this.handles, paint);
     theatre(g, lamp);
     this.car = evacuation(g, lamp, paint);
-    this.group.add(new THREE.Mesh(g.build(), paint), new THREE.Mesh(lamp.build(), this.circuit.light), this.handles, this.car);
+    this.group.add(streetSet(g.build(), paint), new THREE.Mesh(lamp.build(), this.circuit.light), this.handles, this.car);
     legends(this.group, [
       ['手動', 'Manual', 31.234, -29.391, 0, .691, PI / 2, 'gold'],
       ['電源', 'Power', 44, -29.391, 5.706, .691, PI, 'gold'],

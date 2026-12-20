@@ -1,6 +1,7 @@
 // The raised end of Dragon Gate Square. Keep each space in a few batches
 // and put the pivot on each moving part's physical bearing.
 import * as THREE from 'three/webgpu';
+import { streetSet } from '../look/ranges';
 import type { Vec } from '../core/hook';
 import { SQUARE_Y } from '../ground/atlas';
 import { Geo, S, V3 } from '../look/geo';
@@ -78,7 +79,7 @@ export class Court {
   private rang = -Infinity;
 
   private part(g: Geo, name: string, x: number, y: number, z: number): THREE.Mesh {
-    const m = new THREE.Mesh(g.build(), this.enamel);
+    const m = streetSet(g.build(), this.enamel);
     m.name = name;
     m.position.set(x, y, z);
     this.group.add(m);

@@ -1,6 +1,7 @@
 // Dragon Vein. The coloured trunks are continuous from the descending
 // street through the Warm Row gallery, the Works and the red main.
 import * as THREE from 'three/webgpu';
+import { streetSet } from '../look/ranges';
 import type { Vec } from '../core/hook';
 import { SQUARE_Y as F } from '../ground/atlas';
 import { Geo, S, V3 } from '../look/geo';
@@ -188,7 +189,7 @@ export class Vein {
     street(row,phone); pipeGate(row,phone);
     vessels(works,phone); compression(works,phone);
     gallery(mains,phone); patchwork(mains,phone);
-    for(const g of [row,works,mains]) this.group.add(new THREE.Mesh(g.build(),this.iron.m));
+    for(const g of [row,works,mains]) this.group.add(streetSet(g.build(),this.iron.m));
     this.vents = new Plumes(this.iron.m,noise,phone);
     this.controls = new Pressure(this.iron.m,phone);
     this.group.add(this.vents.group,this.controls.group);
