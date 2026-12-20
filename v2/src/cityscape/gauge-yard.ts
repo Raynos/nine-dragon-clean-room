@@ -7,6 +7,7 @@ import { emergencySeal, reliefGong } from './emergency';
 import { GAUGE } from '../places/stack/defense';
 import { faultPier } from './pier';
 import { copyDesk } from './copy-desk';
+import { YardReturn } from './yard-return';
 import { Fittings as Geo, lettering, metalwork } from './fixtures';
 
 const frame=0x364951, dark=0x202429, ochre=0xe7aa2d, fire=0xb83c20, metal=0xa2acad;
@@ -76,6 +77,7 @@ export class GaugeYard {
   private readonly root=new T.Group();
   private readonly desk=copyDesk();
   private readonly pier=faultPier();
+  private readonly shoring;
   private readonly east=shutter();
   private readonly gong=reliefGong();
   private readonly seal;
@@ -88,6 +90,7 @@ export class GaugeYard {
     this.root.name='Gauge Yard • lower ring';
     this.pier.root.position.copy(GAUGE.pier);
     this.desk.root.position.copy(GAUGE.desk);
+    this.shoring=new YardReturn(this.root,field);
     this.seal=emergencySeal(field);
     this.root.add(this.gong.root,this.seal.root);
     this.root.add(this.pier.root,this.desk.root,this.east.root,...this.controls.map(c=>c.root));
@@ -108,8 +111,10 @@ export class GaugeYard {
     const open=g.log.flag('charge-fired') || blast>0;
     const slip=train>0 ? rise(train*4.82)-.77*rise((train-1.23)*1.4)+.051*Math.sin(train*49)*Math.exp(-train*.81) : 0;
     this.pier.strain(open?1.37:slip);
+    const copied=s.phase==='copied'||g.log.flag('order-copied');
+    this.shoring.update(open,copied,g.log.flag('order-broadcast')||g.log.isDone('forty-thousand'));
     if(this.flash)this.flash.power=blast>=0?64*Math.exp(-blast*2.89)*(1+.21*Math.sin(blast*13)):0;
-    this.desk.update(g.time,s.phase==='copied'||g.log.flag('order-copied')?1:s.copy,live,s.interrupted||s.phase==='retry');
+    this.desk.update(g.time,copied?1:s.copy,live,s.interrupted||s.phase==='retry');
     this.east.close(s.shutter);
     const e=this.chapter.escape.state;
     const waiting=e.phase==='vein'&&e.branch==='pursue'&&!e.seal;

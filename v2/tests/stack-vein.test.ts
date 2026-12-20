@@ -4,6 +4,8 @@ import { dialAngle, heatNetwork } from '../src/cityscape/heat-network';
 import { boilerRooms } from '../src/cityscape/boiler-rooms';
 import { mainBridge } from '../src/cityscape/main-bridge';
 import { PUMP, pumpFrame, stroke } from '../src/cityscape/return-pump';
+import { yardStages } from '../src/cityscape/yard-return';
+import { Fittings } from '../src/cityscape/fixtures';
 import { G_WORLD } from '../src/core/physics';
 import { StackCity } from '../src/ground/stack';
 import { Geo, V3 } from '../src/look/geo';
@@ -47,6 +49,19 @@ it('spans the repair lanes without obstructing either relief jet', () => {
     pumpFrame(g,phone);
     mainBridge(g,phone);
     expect(g.triangleCount).toBeLessThan(phone ? 14000 : 18000);
+    checkClear(g,clear);
+  }
+});
+
+it('leaves the collar, welds and dialogue clear through the blast and the shoring', () => {
+  const clear=[
+    new Box3(V3(-.846,.17,.437),V3(.846,3.891,2.3)),
+    new Box3(V3(-10.17,.181,.566),V3(1.8,3.071,6)),
+    new Box3(V3(-9,0,-.883),V3(-5.83,3.37,2.442)),
+  ];
+  for(const draw of Object.values(yardStages)) {
+    const g=new Fittings();
+    draw(g);
     checkClear(g,clear);
   }
 });
