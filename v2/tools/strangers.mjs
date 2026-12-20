@@ -91,7 +91,7 @@ rmSync(out, { recursive: true, force: true }); mkdirSync(out, { recursive: true 
 ab('set', 'viewport', String(SIDE), String(SIDE));
 const questions = [], key = []; let seed = 7, end = null;
 for (const id of quests) {
-  ab('open', `${page}?city=1&go=1${id === 'covered-road' ? '&new=1' : `&quest=${id}`}`);
+  ab('open', `${page}?city=1&stack=0&go=1${id === 'covered-road' ? '&new=1' : `&quest=${id}`}`);
   for (let i = 0; i < 200; i++) { if (ab('eval', "document.body.classList.contains('playing') && !!window.__city?.play").includes('true')) break; sleep(500); }
   ab('eval', "import('/src/quests/lines.ts').then((m) => { window.__lines = m; })"); sleep(500);
   const all = run(walks(id, end)); end = all.end;
