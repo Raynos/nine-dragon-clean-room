@@ -96,6 +96,12 @@ export function enclose(b: Build, district: District) {
     }
     const shade = district === 'square' ? 'red' : district === 'market' ? 'wood' : 'metal';
     const a = offset(from, -dx * .07, 0, -dz * .07), c = offset(to, -dx * .07, 0, -dz * .07);
+    // The emergency lift's upper gallery joins the upper court landing.
+    if (f.id === 'w21' && side === 'north') {
+      b.rail(a, [46.265, a[1], a[2]], { shade, high: .97 });
+      b.rail([48.787, a[1], a[2]], c, { shade, high: .97 });
+      continue;
+    }
     if (f.id === 'S-c' && side === 'north') {
       // Leave the drop ladder and the laundry car their own openings. The
       // car has a moving handhold and a separate fixed landing target.
