@@ -99,8 +99,8 @@ export function dentistry(g: Geo, lamp: Geo, curtain: Geo, phone: boolean) {
         }
       }
       const cabinet = side * 2.124;
-      g.hex(wall).post(1.561, .564, .943, cabinet, .347, PY | NZ);
-      g.hex(WHITE).box(1.621, .089, .994, cabinet, .948, NZ);
+      g.hex(wall).post(1.561, .564, .943, cabinet, .347, 0, PY | NZ);
+      g.hex(WHITE).box(1.621, .089, .994, cabinet, .948, 0, NZ);
       for (let j = 0; j < 4; j++) {
         const h = .438 + j * .117;
         g.hex(BRASS);

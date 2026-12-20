@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest';
 import { belongings, clinician, examination, examinationRoom, WAIST } from '../src/cityscape/ward-dentist';
 import { dentistry } from '../src/cityscape/ward-street';
+import { TREATMENT } from '../src/places/stack/ward';
 import { Geo, S } from '../src/look/geo';
 
 it('pauses for a look at the mirror, returns, and withdraws behind the curtain', () => {
@@ -19,6 +20,26 @@ it('pauses for a look at the mirror, returns, and withdraws behind the curtain',
 
 for (const phone of [true, false]) {
   const tier = phone ? 'phone' : 'desktop';
+  it('keeps both cabinets and their worktops against the tiles in every surgery on ' + tier, () => {
+    const rooms = new Geo();
+    dentistry(rooms, new Geo(), new Geo(), phone);
+    const corner = (x: number, y: number, z: number) => [x, y, z].map(v => Math.round(v * 10000)).join(',');
+    const actual = new Set<string>();
+    for (let j = 0; j < rooms.pos.length; j += 3)
+      actual.add(corner(rooms.pos[j], rooms.pos[j+1], rooms.pos[j+2]));
+    // Both sides of Dentist Row face the aisle. The drawer pulls and
+    // surgical tools rely on these depths, whichever way the bay faces.
+    for (const [x, z, d] of TREATMENT) for (const side of [-1, 1]) {
+      const centre = z - d * side * 2.124;
+      for (const edge of [-1, 1]) for (const front of [-1, 1]) {
+        const foot = corner(x + front * .943 / 2, -30 + .347, centre + edge * 1.561 / 2);
+        const top = corner(x + front * .994 / 2, -30 + .948 + .089 / 2, centre + edge * 1.621 / 2);
+        expect(actual.has(foot), 'cabinet at ' + foot).toBe(true);
+        expect(actual.has(top), 'worktop at ' + top).toBe(true);
+      }
+    }
+  });
+
   it('places the bag and tools on the existing counters on ' + tier, () => {
     const g = new Geo();
     belongings(g, phone);
