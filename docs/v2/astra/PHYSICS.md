@@ -35,6 +35,16 @@ Two close camera incidents lasted at least 0.2 seconds. One followed the fight b
 
 Nine of ten escape navigation warnings came after travelling 56–67 m in the previous eleven seconds. The last one came after travelling just 0.95 m, waiting for the train. This led to the [live door and arrival check](CONTROLS.md#the-last-train). The [render profile](PERFORMANCE.md#the-story-with-sound) identifies the expensive part of the route.
 
+## A second Open Gates run
+
+On `b0af1535`, Chrome 157 played the same choices again on the 402×874 WebGL2 phone setting on a Mac. The Courier went down four times, broadcast the order at 27 minutes 11 seconds, then walked another 735 m. The audio context ran in all 1,005 samples, including 490 with speech and 197 with music. The run covered 54,496 frames in 1,800.95 seconds of play and 1,816.55 seconds elapsed, with no page errors. See [the frame costs](PERFORMANCE.md#another-half-hour-in-the-city).
+
+The capsule cleared the fixed world and platforms on every frame. There were 194 enemy contacts. The camera cleared the fixed world, retained platforms and shell. It crossed cut-away train geometry for 67 frames, a bench envelope twice and a fabric volume once, during the fight at Han’s shutter (1,466.92 s). The last contact warrants a look at the fabric from above the attackers.
+
+The camera hid the moving Courier for 31 frames. The bow was still returning from first person in 22 of them. Three were at the Ward turn, down from seven on the first run. No continuous interval without the bow lasted 0.2 s. The longest of 17 directional pauses lasted 2.12 s, beginning 33 ms after combat.
+
+All nine pilot warnings were on the evacuation route. The Courier had covered 56–67 m before each report. The pilot compared the distance to a new destination with its best distance to the previous switch. In `e0467c0e` it starts a new comparison as the activity instruction changes. A regression follows the evacuation from the release to the families, then withholds movement for 13 seconds to check that a real stop still reports the Ward instruction. The measurements above predate that change.
+
 ## Reproduce
 
 Build and serve one production snapshot. The browser tool uses the game’s Stranger pilot from the opening frame. The driver supplies ordinary movement axes, the same action inputs as the game, and its usual camera controls. The journey lets dialogue lines finish, steers explicitly at boarding and broadcast prompts, and continues by train and on foot after the ending if it reaches the credits before 30 minutes. It runs until both the browser and the game clock have advanced by 1,800 seconds and the main story is complete.

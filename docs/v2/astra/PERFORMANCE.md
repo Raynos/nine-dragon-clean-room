@@ -281,3 +281,23 @@ We ran the same four-leg command twice on port-local production builds with the 
 | Time for the pilot’s four routes | 3.6 ms | 4.4 ms |
 
 A separate replay used the same 36 starts and targets. The route costs agreed with fresh searches to within 0.000000000001. Equal-cost paths sometimes produced different turns. The four limited pilot paths matched byte for byte. The cache allocates about 1.93 MiB of typed arrays on the first guide search, plus a list of explored floors. A new target still has a cold search cost. The [navigation checks](NAVIGATION.md) cover map pins, drops, gates and route changes.
+
+## Another half hour in the city
+
+Two 30-minute runs on the same Mac used Chrome 157, WebGL2 at 402×874, sound on, and the same choices for Han, Hawk and Open Gates. The second build includes the phone street detail and guidance changes. [The movement report](PHYSICS.md#a-second-open-gates-run) covers resets and the camera. The two playthroughs took different paths in combat. The first had one defeat and the second had four. The after-story walk was 923 m on the first run and 735 m on the second.
+
+| Frame measure | `7d270a06` | `b0af1535` |
+|---|---:|---:|
+| At least 250 calls or one million triangles | 7,398 / 54,369 (13.6%) | 718 / 54,496 (1.3%) |
+| Same limits in the first 800 s | 1,690 / 24,168 | 637 / 24,189 |
+| Same limits during West Market visits | 5,721 / 12,117 | 66 / 11,715 |
+| Same limits after the ending | 5,331 / 6,372 | 0 / 5,168 |
+| Mean calls / triangles | 151 / 540,660 | 139 / 434,058 |
+| West Market, mean calls / triangles | 176 / 810,998 | 164 / 621,840 |
+| p95 calls / triangles | 219 / 1,039,979 | 208 / 840,378 |
+| p99 frame interval | 39.2 ms | 40.0 ms |
+| Intervals above 50 ms | 2 | 2 |
+
+West Market is the biggest improvement. The Square and Station accounted for 630 of the remaining 718 misses. Both builds averaged 30 fps at this setting. The reduced geometry left frame pacing largely unchanged. These results cover desktop Chrome running the phone layout. The hardware phone test remains open.
+
+Both pilots encountered a gap on the same few centimetres of pavement on the way to Seven, near (−87.22, 250.02, −43.95). The first gap was 165.9 ms and the second was 171.8 ms. Another browser was starting near the second gap. The other two gaps were at different points in the story, 274.6 ms in the Ward and 56.1 ms in Dragon Vein.
