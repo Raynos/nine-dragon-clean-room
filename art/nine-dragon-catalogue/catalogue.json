@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T16:44:55.476524+00:00",
+  "updated": "2026-12-20T16:49:21.005790+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -21775,9 +21775,350 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-civic-register",
       "preview": null,
       "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-aviary-trades.swallow-porcelain-cup",
+      "name": "swallow porcelain cup",
+      "pack": "Aviary Trades R1.1: bird market habitats",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Sparrow Town",
+        "Rooftop Town",
+        "Tea Terraces",
+        "West Market"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-aviary-trades",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-aviary-trades.woven-cloche-carrier",
+      "name": "woven cloche carrier",
+      "pack": "Aviary Trades R1.1: bird market habitats",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Sparrow Town",
+        "Rooftop Town",
+        "Tea Terraces",
+        "West Market"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-aviary-trades",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-aviary-trades.rosewood-forked-perch",
+      "name": "rosewood forked perch",
+      "pack": "Aviary Trades R1.1: bird market habitats",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Sparrow Town",
+        "Rooftop Town",
+        "Tea Terraces",
+        "West Market"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-aviary-trades",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-aviary-trades.tiled-pavilion-feeder",
+      "name": "tiled pavilion feeder",
+      "pack": "Aviary Trades R1.1: bird market habitats",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Sparrow Town",
+        "Rooftop Town",
+        "Tea Terraces",
+        "West Market"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-aviary-trades",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-aviary-trades.willow-arch-songbird-cage",
+      "name": "willow arch songbird cage",
+      "pack": "Aviary Trades R1.1: bird market habitats",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Sparrow Town",
+        "Rooftop Town",
+        "Tea Terraces",
+        "West Market"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-aviary-trades",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-through-tower-dispatch.cinnabar-ticket-validator",
+      "name": "cinnabar ticket validator",
+      "pack": "Through-Tower Dispatch: station and rail post",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Through-Tower Station",
+        "Dragon Gate Square",
+        "Ghost Station",
+        "Sky Docks"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-through-tower-dispatch",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-through-tower-dispatch.dispatch-parcel-tie",
+      "name": "dispatch parcel tie",
+      "pack": "Through-Tower Dispatch: station and rail post",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Through-Tower Station",
+        "Dragon Gate Square",
+        "Ghost Station",
+        "Sky Docks"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-through-tower-dispatch",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-through-tower-dispatch.iron-scroll-station-bench",
+      "name": "iron scroll station bench",
+      "pack": "Through-Tower Dispatch: station and rail post",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Through-Tower Station",
+        "Dragon Gate Square",
+        "Ghost Station",
+        "Sky Docks"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-through-tower-dispatch",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-through-tower-dispatch.northbound-timetable",
+      "name": "northbound timetable",
+      "pack": "Through-Tower Dispatch: station and rail post",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Through-Tower Station",
+        "Dragon Gate Square",
+        "Ghost Station",
+        "Sky Docks"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-through-tower-dispatch",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-through-tower-dispatch.platform-six-enamel",
+      "name": "platform six enamel",
+      "pack": "Through-Tower Dispatch: station and rail post",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Through-Tower Station",
+        "Dragon Gate Square",
+        "Ghost Station",
+        "Sky Docks"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-through-tower-dispatch",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-through-tower-dispatch.rail-post-canvas-sack",
+      "name": "rail post canvas sack",
+      "pack": "Through-Tower Dispatch: station and rail post",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Through-Tower Station",
+        "Dragon Gate Square",
+        "Ghost Station",
+        "Sky Docks"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-through-tower-dispatch",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-skycourt-horticulture.cloud-pine-tray",
+      "name": "cloud pine tray",
+      "pack": "Skycourt Horticulture R2",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Rooftop Town",
+        "Water Tower Village",
+        "Cloud Terrace",
+        "Spire Foot",
+        "Tea Terraces"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-skycourt-horticulture",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-skycourt-horticulture.hanging-sword-fern",
+      "name": "hanging sword fern",
+      "pack": "Skycourt Horticulture R2",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Rooftop Town",
+        "Water Tower Village",
+        "Cloud Terrace",
+        "Spire Foot",
+        "Tea Terraces"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-skycourt-horticulture",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-skycourt-horticulture.fluted-hosta-planter",
+      "name": "fluted hosta planter",
+      "pack": "Skycourt Horticulture R2",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Rooftop Town",
+        "Water Tower Village",
+        "Cloud Terrace",
+        "Spire Foot",
+        "Tea Terraces"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-skycourt-horticulture",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-skycourt-horticulture.moonvine-bamboo-screen",
+      "name": "moonvine bamboo screen",
+      "pack": "Skycourt Horticulture R2",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Rooftop Town",
+        "Water Tower Village",
+        "Cloud Terrace",
+        "Spire Foot",
+        "Tea Terraces"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-skycourt-horticulture",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-skycourt-horticulture.celadon-lotus-water-dish",
+      "name": "celadon lotus water dish",
+      "pack": "Skycourt Horticulture R2",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Rooftop Town",
+        "Water Tower Village",
+        "Cloud Terrace",
+        "Spire Foot",
+        "Tea Terraces"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-skycourt-horticulture",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
     }
   ],
   "packs": [
+    {
+      "name": "Skycourt Horticulture R2",
+      "desc": "Five original garden art assets ×2 LOD: trained pine, hanging fern, fluted hosta planter, moonvine bamboo screen and lotus water dish. R2 preserves poles/frond lines; minimum 32px silhouette overlap rises 62→95% screen and 63→90% fern. All ten actual Blender imports and validator zero issues. Static vegetation props, no wind simulation.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-skycourt-horticulture",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-skycourt-horticulture-1.jpg",
+      "morePreviews": [
+        "previews/ultra-skycourt-horticulture-2.jpg"
+      ]
+    },
+    {
+      "name": "Through-Tower Dispatch: station and rail post",
+      "desc": "Six original independent station props ×2 LOD. 60,218→20,628 tris preliminary totals; corrected outward-facing timber grain and folded paper parcels after review. 12 independent GLB imports, Khronos zero errors/warnings, original lettering and placement sockets. Actual 1440px imported proofs. Static not a ticketing system.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-through-tower-dispatch",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-through-tower-dispatch-1.jpg",
+      "morePreviews": [
+        "previews/ultra-through-tower-dispatch-2.jpg",
+        "previews/ultra-through-tower-dispatch-3.jpg"
+      ]
+    },
+    {
+      "name": "Aviary Trades R1.1: bird market habitats",
+      "desc": "Five original animal-free bird-market fixtures ×2 LOD, each one root/material draw, 115,710→40,434 tris. Real clear holes/rods and repaired cage arch, 48/48 dock tests, official validator no errors/warnings and source rebuild byte-identical. Optional matched-medium addon improves cage/carrier silhouette overlap 95.1–96.6% in eight test views. Actual stills.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-aviary-trades",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-aviary-trades-1.jpg",
+      "morePreviews": [
+        "previews/ultra-aviary-trades-2.jpg",
+        "previews/ultra-aviary-trades-3.jpg"
+      ]
+    },
     {
       "name": "Civic Register: lower wards and district graphics",
       "desc": "Six original independent dimensional civic sign fixtures ×2 LOD and 31 alternate district-face graphics (NOT 31 models). Exact V2 catalogue level labels, real mounting plates, double-sided enamel printing. 6,620→1,244 triangles, 12/12 single-root actual Blender imports, native Three.js proof. Static not navigation route certification.",
@@ -21795,8 +22136,9 @@
       "desc": "Five original window/awning/facade modules ×2 LOD, 82,456→20,776 triangles. Actual glass recess, open grille, ceramic drip sill, scalloped canopy and bowed Juliet rail. All ten Blender imports, Khronos 0 errors/warnings; actual close-up imported proof. No building safety or collision claims.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-windowkeepers-arcade",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/ultra-windowkeepers-arcade-1.jpg",
+      "preview": "previews/ultra-windowkeepers-arcade-hero.jpg",
       "morePreviews": [
+        "previews/ultra-windowkeepers-arcade-1.jpg",
         "previews/ultra-windowkeepers-arcade-2.jpg"
       ]
     },
@@ -21808,7 +22150,8 @@
       "preview": "previews/ultra-golden-magnolia-1.jpg",
       "morePreviews": [
         "previews/ultra-golden-magnolia-2.jpg",
-        "previews/ultra-golden-magnolia-3.jpg"
+        "previews/ultra-golden-magnolia-3.jpg",
+        "previews/ultra-golden-magnolia-4.jpg"
       ]
     },
     {
