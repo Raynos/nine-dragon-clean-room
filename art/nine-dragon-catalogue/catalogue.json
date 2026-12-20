@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T21:57:07.545117+00:00",
+  "updated": "2026-12-20T21:59:35.709712+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -11324,10 +11324,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/communal-kitchen",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-communal-oxbow-wok-v2",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/communal-kitchen"
+      ]
     },
     {
       "id": "communal-kitchen.sloped-exhaust-canopy-with-baffles",
@@ -27054,6 +27057,16 @@
   ],
   "packs": [
     {
+      "name": "Oxbow · concave wok and open ring V2",
+      "desc": "Existing communal kitchen wok and ring revised with actual thin dished blued iron, separate shaped handles and a genuine pierced casting. Two native 34,412 / 11,928 triangle GLBs, 157.8mm cavity, 16 radial arch passages and 24 unobstructed ring probes each, zero adjacent counter/hood intersections. Earlier fixture already concave/open; this improves shape and material, not a new target. Deterministic, zero validator errors/warnings.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-communal-oxbow-wok-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-communal-oxbow-wok-v2-1.webp",
+      "morePreviews": []
+    },
+    {
       "name": "Cloud Loom · overhead pedestrian bridge V2",
       "desc": "Existing East Crossing Ward bridge revised within exact 5.2m original span and both deck sockets: actual open bow railings, fired ceramic floor compass, four opal lanterns, reverse underside truss and nameplate. Two native 40,280 / 18,072 triangle GLBs, 12 draws each; 119/119 deck contacts, 90/90 clear passage rays across 1.20m, 36 lower-crossbeam hits, zero validator errors/warnings. Standalone static art, not structural certification or game integration.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-loom-crossing-v2",
@@ -27068,14 +27081,17 @@
     },
     {
       "name": "Kingfisher Court · balcony soffit V2.1",
-      "desc": "Existing balcony underside revised with 4 actual 32mm coffers, 24mm negative drip recess, two curved open castings and 19 separately modeled ceramic tiles. Corrected V2.1 recesses formerly coplanar side-return backing by 3.2mm in all 126 local checks per tier; all 12 grout controls hit backing only. 28/28 deck heights and 8 original anchor positions retained; 9,832 / 5,088 triangle models, zero validator issues. Earlier V2 proof shows original prototype until revised renders replace it. Historical first revision retained; use V2.1 files.",
+      "desc": "Existing balcony underside revised with 4 actual 32mm coffers, 24mm negative drip recess, two curved open castings and 19 separately modeled ceramic tiles. Corrected V2.1 recesses formerly coplanar side-return backing by 3.2mm in all 126 local checks per tier; all 12 grout controls hit backing only. 28/28 deck heights and 8 original anchor positions retained; 9,832 / 5,088 triangle models, zero validator issues. Corrected native hero and matched return-tile proof are supplied. Historical first revision retained; use V2.1 files.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kingfisher-balcony-soffit-v2",
-      "status": "V2.1 corrected revision / new proof underway",
+      "status": "V2.1 corrected revision / validated near and mid",
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-kingfisher-balcony-soffit-v2-1.webp",
       "morePreviews": [
-        "previews/ultra-kingfisher-balcony-soffit-v2-2.webp"
+        "previews/ultra-kingfisher-balcony-soffit-v2-2.webp",
+        "previews/ultra-kingfisher-balcony-soffit-v2-3.webp",
+        "previews/ultra-kingfisher-balcony-soffit-v2-4.webp",
+        "previews/ultra-kingfisher-balcony-soffit-v2-5.webp"
       ]
     },
     {
@@ -27118,7 +27134,10 @@
       "preview": "previews/ultra-west-market-rain-pavilion-v2-1.webp",
       "morePreviews": [
         "previews/ultra-west-market-rain-pavilion-v2-2.webp",
-        "previews/ultra-west-market-rain-pavilion-v2-3.webp"
+        "previews/ultra-west-market-rain-pavilion-v2-3.webp",
+        "previews/ultra-west-market-rain-pavilion-v2-4.webp",
+        "previews/ultra-west-market-rain-pavilion-v2-5.webp",
+        "previews/ultra-west-market-rain-pavilion-v2-6.webp"
       ]
     },
     {
