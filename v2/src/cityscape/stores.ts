@@ -208,8 +208,11 @@ export class Stores {
     this.scope.visible=near(eye,VISTA);
     for (const [i,m] of this.tins.entries()) m.visible=near(eye,m.position,32)&&!log.flag(CACHES[i].id);
     const job=contracts.current;
-    this.parcel.visible=!!job && job.phase==='active' && job.contract.kind==='recover' && near(eye,job.at,40);
-    if (this.parcel.visible) this.parcel.position.copy(job!.at);
+    // Warm-up can force meshes visible before a player has taken a job.
+    if (job && job.phase === 'active' && job.contract.kind === 'recover' && near(eye, job.at, 40)) {
+      this.parcel.position.copy(job.at);
+      this.parcel.visible = true;
+    } else this.parcel.visible = false;
     for (let i=0;i<this.sets.length;i++) {
       const {group,pilot}=this.sets[i], r=RECEIVERS[i];
       group.visible=near(eye,group.position,46);
