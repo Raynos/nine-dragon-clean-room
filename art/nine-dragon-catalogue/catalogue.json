@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T22:34:50.098434+00:00",
+  "updated": "2026-12-20T22:37:12.270030+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -6711,10 +6711,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shared-landing",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-copperfin-pan-rack-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shared-landing"
+      ]
     },
     {
       "id": "micro-apartments.dish-drying-rack",
@@ -27144,6 +27147,18 @@
   ],
   "packs": [
     {
+      "name": "Copperfin · shared kitchen hanging pan rack V2",
+      "desc": "Exact old three ladles and boards isolated without changing counter cookware. Rebuilt as independent wall rail with hammered copper wok, square rolled pan, two-fish enamel skillet and woven-wire skimmer. Actual 54/31/58mm vessel interior depth, native skimmer gap/hoop controls and all three wooden handle eyelet rays; both original mount shoes contact wall at +170mm. Near 62,844 /mid 20,176 tris, five separable nodes sharing PBR material, deterministic and Khronos clean. One rack target, not counted as individual cookware; no in-game claim.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-copperfin-pan-rack-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-copperfin-pan-rack-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-copperfin-pan-rack-v2-2.webp"
+      ]
+    },
+    {
       "name": "Heron Porcelain Arcade · angled corner V2",
       "desc": "Existing opaque canted arcade centre rebuilt as an open turn to the rear, preserving exact overall bounds and 18 jamb-foot contacts. 49 formerly blocked center-bay rays and 15 bent through-routes now clear. Two occupied display bays, seven genuinely hollow modeled pottery vessels with native neck and lip controls, original heron tile murals. Near 25,036/mid 13,892 tris, 35 draws, exact rebuild and zero validator issues. One architecture target; ceramic components not counted separately. No game navigation claim.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-porcelain-arcade-v2",
@@ -27152,7 +27167,9 @@
       "actualGLBCount": 2,
       "preview": "previews/ultra-heron-porcelain-arcade-v2-1.webp",
       "morePreviews": [
-        "previews/ultra-heron-porcelain-arcade-v2-2.webp"
+        "previews/ultra-heron-porcelain-arcade-v2-2.webp",
+        "previews/ultra-heron-porcelain-arcade-v2-3.webp",
+        "previews/ultra-heron-porcelain-arcade-v2-4.webp"
       ]
     },
     {
@@ -27163,7 +27180,10 @@
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-rain-swallow-pergola-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-rain-swallow-pergola-v2-2.webp",
+        "previews/ultra-rain-swallow-pergola-v2-3.webp"
+      ]
     },
     {
       "name": "Loquat Terraces · stepped corner block V2",
@@ -27173,7 +27193,11 @@
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-loquat-terraces-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-loquat-terraces-v2-2.webp",
+        "previews/ultra-loquat-terraces-v2-3.webp",
+        "previews/ultra-loquat-terraces-v2-4.webp"
+      ]
     },
     {
       "name": "Reed Line 12 · paired sliding carriage doors V2",
@@ -27183,7 +27207,10 @@
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-reed-line-paired-sliders-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-reed-line-paired-sliders-v2-2.webp",
+        "previews/ultra-reed-line-paired-sliders-v2-3.webp"
+      ]
     },
     {
       "name": "Three Ferry · flower merchant lantern rack V2",
@@ -27219,7 +27246,10 @@
       "preview": "previews/ultra-ginkgo-lane-wall-awning-v2-1.webp",
       "morePreviews": [
         "previews/ultra-ginkgo-lane-wall-awning-v2-2.webp",
-        "previews/ultra-ginkgo-lane-wall-awning-v2-3.webp"
+        "previews/ultra-ginkgo-lane-wall-awning-v2-3.webp",
+        "previews/ultra-ginkgo-lane-wall-awning-v2-4.webp",
+        "previews/ultra-ginkgo-lane-wall-awning-v2-5.webp",
+        "previews/ultra-ginkgo-lane-wall-awning-v2-6.webp"
       ]
     },
     {
@@ -27230,7 +27260,11 @@
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-twin-swallow-washstand-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-twin-swallow-washstand-v2-2.webp",
+        "previews/ultra-twin-swallow-washstand-v2-3.webp",
+        "previews/ultra-twin-swallow-washstand-v2-4.webp"
+      ]
     },
     {
       "name": "King Post · canted parcel office V2",
@@ -27256,7 +27290,8 @@
       "actualGLBCount": 2,
       "preview": "previews/ultra-rainfold-stair-headhouse-v2-1.webp",
       "morePreviews": [
-        "previews/ultra-rainfold-stair-headhouse-v2-2.webp"
+        "previews/ultra-rainfold-stair-headhouse-v2-2.webp",
+        "previews/ultra-rainfold-stair-headhouse-v2-3.webp"
       ]
     },
     {
