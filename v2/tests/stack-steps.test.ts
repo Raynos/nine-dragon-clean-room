@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { StackCity } from '../src/ground/stack';
-import { PERCHES, perchHold } from '../src/places/stack/steps';
+import { PAPER_BENCH, PERCHES, perchHold } from '../src/places/stack/steps';
 import { TROLLEY, trolleyPose } from '../src/places/stack/trolley';
 import { Bot, rig } from './bot';
 
@@ -10,6 +10,20 @@ async function street() {
 }
 
 describe('Eighteen Steps', () => {
+  it('can stand on both the landing board and the floor beside Yee', async () => {
+    const {x,y,z,h} = PAPER_BENCH, place = await street();
+    const bot = new Bot(place, {x, y: y + 250 + h + .41, z});
+    bot.run(1.25);
+    expect(bot.hero.grounded).toBe(true);
+    expect(Math.abs(bot.hero.pos.y - (y + 250 + h))).toBeLessThan(.05);
+    bot.stick(0,-1);
+    bot.run(1, () => bot.hero.pos.z < 93.36);
+    bot.stick(0,0);
+    bot.run(.84);
+    expect(bot.hero.grounded).toBe(true);
+    expect(bot.hero.pos.z).toBeLessThan(93.37);
+    expect(Math.abs(bot.hero.pos.y - (y + 250))).toBeLessThan(.05);
+  });
   it('takes the marked stair into the workshop and crosses to the back exit', async () => {
     const place = await street();
     const bot = new Bot(place, { x: -10.9, y: 240.06, z: 82 });

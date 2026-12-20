@@ -3,7 +3,7 @@
 import * as THREE from 'three/webgpu';
 import { SQUARE_Y as F } from '../ground/atlas';
 import { Geo, S, V3 } from '../look/geo';
-import { COLUMNS, CONTROLS, PERCHES, TOWER, perchHold } from '../places/stack/steps';
+import { COLUMNS, CONTROLS, PAPER_BENCH, PERCHES, TOWER, perchHold } from '../places/stack/steps';
 import { trolleyPose } from '../places/stack/trolley';
 import { BOTH, CIRCLE, JADE, LINEN, TIMBER } from './hoist';
 import { hookEye, ivy } from './yard';
@@ -210,7 +210,38 @@ export function waterworks(g: Geo, phone: boolean) {
 
 // Narrow terraces at the edge of each flight. A door has a level sill
 // on one step, longer shutters run back into the hill behind it.
+// Stack all the deliveries below the working surface. Only the paste and
+// a bundle of split cane touch the rear corners of the worn board.
+function paperBench(g: Geo, phone: boolean) {
+  const {x,y,z,h,w,d} = PAPER_BENCH;
+  g.at(x,y,z,-PI/2);
+  for (const side of BOTH) for (const end of BOTH) {
+    g.hex(OLD).post(.102,h-.064,.096,end*.636,0,side*.556);
+    g.hex(BRASS).post(.119,.127,.104,end*.636,0,side*.556);
+  }
+  g.hex(TIMBER).box(d-.031,.067,w-.079,0,.192);
+  g.hex(GREEN).box(d-.073,.271,w-.143,0,.637);
+  for (const side of BOTH) {
+    g.hex(OLD).box(.674,.223,.063,.348*side,.641,.578);
+    g.hex(GOLD).box(.179,.056,.041,.348*side,.669,.612);
+    for(let j=0;j<4;j++) {
+      g.hex(j%2 ? RED : LINEN).box(.527,.061,.697,.291*side,.257+j*.065,.183);
+    }
+    g.hex(BRASS).box(.044,.27,.721,.291*side,.347,.186);
+  }
+  g.hex(OLD).box(d,.083,w,0,h-.0415);
+  for(const side of BOTH) g.hex(BRASS).box(.201,.091,.039,.612*side,h-.047,.621);
+  g.hex(LINEN).cyl(.111,.114,.143,9,-.578,h,-.486);
+  g.hex(GREEN).cyl(.118,.119,.031,9,-.578,h+.082,-.486);
+  g.hex(OLD).tube([V3(-.58,h+.088,-.486),V3(-.633,h+.33,-.499)],.017,4);
+  for(let j=0;j<(phone?3:7);j++) {
+    g.hex(j%2?TIMBER:GOLD).cyl(.016,.014,.639,5,-.289,h+.018+(j%2)*.015,-.592+j*.019,'x');
+  }
+  g.pop();
+}
+
 export function terraces(g: Geo, phone: boolean) {
+  paperBench(g, phone);
   for (const [n, z, direction, xs] of [
     [0, 74.081, 1, [-63.811, -59.252, -54.693, -50.134, -45.575, -41.016, -37.41, -28.62]],
     [1, 83.917, -1, [-54.401, -49.842, -45.283, -40.724, -36.165, -31.606]],

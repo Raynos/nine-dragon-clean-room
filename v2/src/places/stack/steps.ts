@@ -146,7 +146,13 @@ function foot(b: Build) {
   for (const x of [54.425, 59.215]) pendant(b, [x, -16.424, 76.713], 'amber', 0.544, 21, 5);
 }
 
+// Yee's long paper bench faces the court. Its top is a real landing
+// for the street cat. Leave the floor at the north end free to jump.
+export const PAPER_BENCH = {x: 4.91, z: 94.63, y: -10, w: 1.27, d: 1.48, h: .87};
+
 function court(b: Build) {
+  const t = PAPER_BENCH;
+  b.box('wood', [t.x-t.w/2, t.x+t.w/2], [F+t.y, F+t.y+t.h], [t.z-t.d/2, t.z+t.d/2], {ghost: true});
   // Herbalists' Court. The workshop where the family shelters is under
   // the north end of the east gallery. A street crosses to the drains.
   const low = F - 10, mid = F - 6;
