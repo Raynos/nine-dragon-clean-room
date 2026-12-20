@@ -5,6 +5,7 @@ import { coveredRoadAt, STREET_ID } from '../look/street-plan';
 import { Build, type P3, type Span } from '../places/build';
 import type { Court, PlaceDef, Road } from '../places/types';
 import { HandCity } from './city';
+import { enclose, paving } from './edges';
 import { buildPlatform, PLATFORMS } from './stack-rail';
 import {
   DISTRICTS, FLOORS, ORDER, POINTS, SQUARE_Y, floorNear, legs, onFloor, point, role, streetName,
@@ -17,7 +18,7 @@ const corner = (f: Floor, end: 0 | 1): P3 => f.axis === 'x' ? onFloor(f, end) : 
 function lay(b: Build, f: Floor): void {
   const [x0, x1, z0, z1] = f.floor, [y0, y1] = f.y;
   const x: Span = [x0, x1], z: Span = [z0, z1];
-  if (y0 === y1) b.plate(f.roof ? 'slab' : 'floor', x, y0, z, 0.4);
+  if (y0 === y1) paving(b, f, x, z, y0, f.roof ? 'slab' : 'floor');
   else {
     const along = f.axis === 'x' ? x : z, across = f.axis === 'x' ? z : x;
     if (Math.abs(y1 - y0) / (along[1] - along[0]) < 0.19 || f.name.includes('Ramp')) {
@@ -71,6 +72,7 @@ function definition(district: District): PlaceDef {
     const b = new Build();
     for (const f of fs) lay(b, f);
     buildPlatform(b, district);
+    enclose(b, district);
     if (district === 'square') {
       // The street kit is drawn separately. Only collisions and anchors belong here.
       for (const box of STREET.boxes) b.parts.push({ ...box, ghost: true });

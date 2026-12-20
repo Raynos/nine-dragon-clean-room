@@ -1,0 +1,96 @@
+// Exposed runs come from the surveyed plan with every portal cut out. Leave
+// rail boarding faces open. A continuous handrail can have several different
+// landing zones underneath it, so build it once and keep the individual hooks.
+import { Build, type P3, type Shade, type Span } from '../places/build';
+import { EDGES, GRATES, height, legs, type Edge, type Floor, type District } from './atlas';
+import { PLATFORMS } from './stack-rail';
+
+const outward = { west: [-1, 0], east: [1, 0], north: [0, -1], south: [0, 1] } as const;
+const offset = (p: P3, dx: number, dy: number, dz: number): P3 => [p[0] + dx, p[1] + dy, p[2] + dz];
+const length = (a: P3, b: P3) => Math.hypot(b[0] - a[0], b[2] - a[2]);
+
+function perimeter(): Edge[] {
+  const runs: Edge[] = [];
+  for (const edge of EDGES) {
+    const [dx, dz] = outward[edge.side];
+    // S1 has real shop rooms and stair wells. The aperture at its west end
+    // is closed by the street kit.
+    if (edge.floor === 'S1') continue;
+    if (PLATFORMS.some((p) => p.floor.id === edge.floor && dx === -p.sideX && dz === -p.sideZ)) continue;
+    const last = runs.at(-1);
+    if (last && last.floor === edge.floor && last.side === edge.side && last.open === edge.open &&
+        last.to.every((v, i) => Math.abs(v - edge.from[i]) < .002) &&
+        last.from[1] === last.to[1] && edge.from[1] === edge.to[1]) {
+      last.to = edge.to;
+      last.landing ??= edge.landing;
+    } else runs.push({ ...edge });
+  }
+  return runs;
+}
+export const RUNS = perimeter();
+
+export function paving(b: Build, f: Floor, x: Span, z: Span, y: number, shade: Shade) {
+  const holes = GRATES.filter((g) => g.floor === f.id).map(({ at: [x, , z], size: [w, d] }) =>
+    [[x - w / 2, x + w / 2], [z - d / 2, z + d / 2]] as const);
+  b.plate(shade, x, y, z, .4, holes);
+  for (const [[a, c], [j, k]] of holes) {
+    b.box('metal', [a, c], [y - .18, y], [j, k], { ghost: true });
+    // Threads of sunlight can reach the walkway below.
+    for (let x = a; x < c; x += .16) b.box('metal', [x, x + .039], [y - .082, y], [j, k], { soft: true });
+    for (let z = j; z < k; z += .42) b.box('dark', [a, c], [y - .09, y - .012], [z, z + .04], { soft: true });
+    for (let x = a; x < c; x += 1.5) b.box('trim', [x, x + .097], [y - .26, y], [j, k], { soft: true });
+    for (const z of [j, k]) {
+      b.box('metal', [a, c], [y - .21, y + .009], [z - .07, z + .07], { soft: true });
+      for (let x = a; x < c - .18; x += .45) b.box('ochre', [x, x + .18], [y + .009, y + .013], [z - .053, z + .053], { soft: true });
+    }
+  }
+}
+
+export function enclose(b: Build, district: District) {
+  for (const [i, edge] of RUNS.entries()) {
+    const f = legs(edge.floor)[0];
+    if (f.district !== district) continue;
+    const { from, to, side } = edge, [dx, dz] = outward[side], n = length(from, to);
+    if (n < .03) continue;
+    // The gallery is open to the noodle room over the ground-floor doors.
+    const cap = f.id === 'S-hall' && side === 'south' || f.id === 'S2' && side === 'north' ? 4.53 :
+      f.id === 'S2' && side === 'east' ? 5.6 : Math.min(f.h - .08, 6);
+    if (!edge.open) {
+      const a = offset(from, dx * .083, 0, dz * .083), c = offset(to, dx * .083, 0, dz * .083);
+      const shade = district === 'ward' ? 'mint' : district === 'vein' ? 'dark' : district === 'station' ? 'metal' : 'wall';
+      if (from[1] === to[1]) {
+        b.box(shade, [a[0] - Math.abs(dx) * .105, c[0] + Math.abs(dx) * .105], [a[1] - .3, a[1] + cap],
+          [a[2] - Math.abs(dz) * .105, c[2] + Math.abs(dz) * .105]);
+        if (n > 1.5) {
+          b.beam('trim', offset(a, -dx * .14, .16, -dz * .14), offset(c, -dx * .14, .16, -dz * .14), .16, .3, { soft: true });
+          b.beam('slab', offset(a, 0, cap - .1, 0), offset(c, 0, cap - .1, 0), .38, .22, { soft: true });
+        }
+      } else {
+        // Do not rotate a tall wall down a steep pitch through the portal.
+        const m = Math.ceil(n / 2);
+        for (let j = 0; j < m; j++) {
+          const u = j / m, v = (j + 1) / m;
+          const span = (k: number, h: number): Span => [a[k] + (c[k] - a[k]) * u - h, a[k] + (c[k] - a[k]) * v + h];
+          const [low, high] = span(1, 0);
+          b.box(shade, span(0, Math.abs(dx) * .105), [Math.min(low, high) - .3, Math.max(low, high) + cap], span(2, Math.abs(dz) * .105));
+        }
+      }
+      continue;
+    }
+    const shade = district === 'square' ? 'red' : district === 'market' ? 'wood' : 'metal';
+    const a = offset(from, -dx * .07, 0, -dz * .07), c = offset(to, -dx * .07, 0, -dz * .07);
+    b.rail(a, c, { shade, high: .97, gap: 2.55 });
+    if (n < 3.5 || a[1] !== c[1] || !(edge.landing || f.roof)) continue;
+    const count = Math.max(1, Math.floor(n / 11));
+    for (let k = 0; k < count; k++) {
+      const t = (k + .5) / count;
+      const x = a[0] + (c[0] - a[0]) * t, z = a[2] + (c[2] - a[2]) * t;
+      const land: P3 = [x - dx * 1.7, a[1], z - dz * 1.7];
+      if (!legs(edge.floor).some((s) =>
+        land[0] > s.floor[0] + .5 && land[0] < s.floor[1] - .5 && land[2] > s.floor[2] + .5 &&
+        land[2] < s.floor[3] - .5 && Math.abs(height(s, land[0], land[2]) - a[1]) < .1)) continue;
+      b.hook('lip-' + i + '-' + k, [x + dx * .23, a[1] + 1.18, z + dz * .23], land);
+      b.box('gold', [x - .12, x + .12], [a[1] + .94, a[1] + 1.08], [z - .12, z + .12], { soft: true });
+    }
+  }
+}

@@ -28,7 +28,13 @@ export interface Point {
 export interface Gate {
   from: string; to: string; district: District; at: P3; axis: 'x' | 'z'; width: number;
 }
+export interface Edge {
+  floor: string; side: 'west' | 'east' | 'north' | 'south'; from: P3; to: P3; open: boolean;
+  landing?: string; at?: P3; up?: string;
+}
+export interface Grate { floor: string; at: P3; size: Span }
 export interface StackPlan {
+  edges: Edge[]; grates: Grate[]; mass: { min: P3; max: P3 }[];
   floors: Floor[]; anchors: Point[]; gates: Gate[];
   rail: { line: P3[]; stops: [District, number, number][]; dwell: number; accel: number; speed: number };
 }
@@ -37,6 +43,8 @@ export const FLOORS = SLICE.floors.map((s): Floor => ({
   ...s, y: [s.y[0] + SQUARE_Y, s.y[1] + SQUARE_Y],
   mark: s.mark && [s.mark[0], s.mark[1], s.mark[2] + SQUARE_Y, s.mark[3]],
 }));
+export const EDGES = SLICE.edges.map((e): Edge => ({ ...e, from: world(e.from), to: world(e.to), at: e.at && world(e.at) }));
+export const GRATES = SLICE.grates.map((e) => ({ ...e, at: world(e.at) }));
 export const GATES = SLICE.gates.map((g) => ({ ...g, at: world(g.at) }));
 export const POINTS = SLICE.anchors.map((a) => ({ ...a, at: world(a.at) }));
 export const RAIL = { ...SLICE.rail, line: SLICE.rail.line.map(world) };

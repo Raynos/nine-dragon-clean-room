@@ -13,7 +13,7 @@ type Name = keyof typeof FILES;
 
 export async function groundFile(name: Name): Promise<Buffer> {
   const h = createHash('sha256');
-  for (const f of [...files('src/places'), ...files('src/ground'), join(V2, 'src/look/street-plan.ts'), join(V2, '../docs/v2/stack-plan.data.mjs'), join(V2, '../docs/v2/stack-plan.slice.mjs'), join(V2, 'src/metrics.ts'), join(V2, 'src/core/physics.ts'), join(V2, '../docs/v2/city-plan.json')]) h.update(readFileSync(f));
+  for (const f of [...files('src/places'), ...files('src/ground'), join(V2, 'src/look/street-plan.ts'), join(V2, '../docs/v2/stack-plan.data.mjs'), join(V2, '../docs/v2/stack-plan.slice.mjs'), join(V2, '../docs/v2/stack-plan.model.mjs'), join(V2, '../docs/v2/stack/geometry.json'), join(V2, 'src/metrics.ts'), join(V2, 'src/core/physics.ts'), join(V2, '../docs/v2/city-plan.json')]) h.update(readFileSync(f));
   const kept = join(KEEP, `${h.digest('hex').slice(0, 16)}-${name}`);
   if (existsSync(kept)) return readFileSync(kept);
   const { module } = await runnerImport<Record<(typeof FILES)[Name], () => Promise<ArrayBuffer>>>(join(V2, 'src/ground/sunny-bake.ts'), { configFile: false, root: V2, logLevel: 'error' });
