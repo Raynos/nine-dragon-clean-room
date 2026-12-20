@@ -70,5 +70,8 @@ export function rackHook(hero: Mover, ride: Ride): Anchor {
 }
 
 export function goodsYard(b: Build) {
+  // Real guards keep a walking player out of both moving mechanisms.
+  b.box('metal', [-92, -90.96], [SQUARE_Y, SQUARE_Y + 3.6], [-42.95, -39.05], { ghost: true });
+  b.box('metal', [-76.08, -74.42], [SQUARE_Y, SQUARE_Y + 20.67], [-48.51, -46.79], { ghost: true });
   b.hook('rack-landing', [-79.3, SQUARE_Y + 14.22, -38.36], [-79.3, SQUARE_Y + 14, -36.8]);
 }
