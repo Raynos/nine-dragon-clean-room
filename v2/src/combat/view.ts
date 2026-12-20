@@ -2,9 +2,9 @@
 // the foes that have bodies as people (bodies.ts), and the rest still as stand-ins, capsules with a face. It reads the
 // fight and keeps nothing the fight does not know.
 import * as THREE from 'three/webgpu';
-import { float, fract, positionWorld, step } from 'three/tsl';
+import { advancingRing, dashField, extent, fillRing, onSpot, outlineOf, sector, warningInk } from './warning';
 import type { SpringCamera } from '../actors/camera';
-import { clamp, TAU } from '../core/rng';
+import { clamp } from '../core/rng';
 import { FOES, KIND_IDS, KINDS } from '../foes/data';
 import type { Foe } from '../foes/foe';
 import { tellProgress } from '../foes/foe';
@@ -25,7 +25,7 @@ import type { Fight } from './fight';
 /** A warning is hot; cold white-jade is only ever "take this". Colour is not all of it: danger on the floor is
  *  striped, with a light edge inside a dark one, on any ground; the edge doubles when the blow can no longer
  *  turn after you; and whoever is about to hit wears a "!" that grows at the same moment. */
-const WARN = 0xff5a1f, DANGER = 0xe8200c, EDGE = 0xffffff, DARK = 0x160202, JADE = 0x9cf5d6, BOLT = 0x7fc8ff;
+const WARN = 0xff5a1f, DANGER = 0xe8200c, JADE = 0x9cf5d6, BOLT = 0x7fc8ff;
 
 /** how a body lights up when it is hit: a short warm glint, the colour of the sparks it throws, and never the whole of them white */
 export const HIT_FLASH = { color: 0xffc47a, strength: 0.42, secs: 0.07 };
@@ -33,51 +33,17 @@ export const HIT_FLASH = { color: 0xffc47a, strength: 0.42, secs: 0.07 };
 const BANG = 0.62, BANG_PX = 34, BAR_PX = 84;
 const V = new THREE.Vector3(), FAR = new THREE.Vector3();
 
-/** a flat piece of ring facing +z (yaw 0), `arc` degrees of it */
-function sector(inner: number, outer: number, arc: number): THREE.BufferGeometry {
-  const n = Math.max(6, Math.ceil(arc / 8)), pos: number[] = [], idx: number[] = [];
-  for (let i = 0; i <= n; i++) {
-    const a = ((i / n - 0.5) * arc * TAU) / 360, s = Math.sin(a), c = Math.cos(a);
-    pos.push(s * inner, 0, c * inner, s * outer, 0, c * outer);
-    if (i < n) { const k = i * 2; idx.push(k, k + 1, k + 3, k, k + 3, k + 2); }
-  }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  g.setIndex(idx);
-  return g;
-}
-/** the edge of a flat shape, as a band `w` wide running inside it; `pts` go round it, in metres */
-function edge(pts: readonly (readonly [number, number])[], w: number): THREE.BufferGeometry {
-  const n = pts.length, pos: number[] = [], idx: number[] = [];
-  let area = 0;
-  pts.forEach(([x, z], i) => { const [u, v] = pts[(i + 1) % n]; area += x * v - u * z; });
-  const turn = Math.sign(area) || 1, normal = (a: readonly [number, number], b: readonly [number, number]) => { const x = b[0] - a[0], z = b[1] - a[1], l = Math.hypot(x, z) || 1; return [(-z / l) * turn, (x / l) * turn]; };
-  pts.forEach((p, i) => {
-    const a = normal(pts[(i + n - 1) % n], p), b = normal(p, pts[(i + 1) % n]), k = w / Math.max(0.35, 1 + a[0] * b[0] + a[1] * b[1]);
-    pos.push(p[0], 0, p[1], p[0] + (a[0] + b[0]) * k, 0, p[1] + (a[1] + b[1]) * k);
-    const q = i * 2, r = ((i + 1) % n) * 2;
-    idx.push(q, r, r + 1, q, r + 1, q + 1);
-  });
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  g.setIndex(idx);
-  return g;
-}
-/** round a piece of ring, as sector() has it; a whole circle has no sides */
-function round(inner: number, outer: number, arc: number): [number, number][][] {
-  const n = Math.max(8, Math.ceil(arc / 6)), at = (r: number, i: number): [number, number] => { const a = ((i / n - 0.5) * arc * TAU) / 360; return [Math.sin(a) * r, Math.cos(a) * r]; };
-  const run = (r: number, last: number) => Array.from({ length: last }, (_, i) => at(r, i));
-  if (arc >= 360) return [run(outer, n), ...(inner > 0.05 ? [run(inner, n)] : [])];
-  return [[...run(outer, n + 1), ...(inner > 0.05 ? run(inner, n + 1).reverse() : [[0, 0] as [number, number]])]];
-}
 /** a "!" in a triangle */
 function bang(): THREE.Texture {
   const c = document.createElement('canvas'), g = c.getContext('2d')!;
   c.width = c.height = 128;
   g.lineJoin = 'round';
   g.beginPath(); g.moveTo(64, 14); g.lineTo(118, 112); g.lineTo(10, 112); g.closePath();
-  g.lineWidth = 18; g.strokeStyle = '#160202'; g.stroke(); g.fillStyle = '#e8200c'; g.fill(); g.lineWidth = 6; g.strokeStyle = '#fff'; g.stroke();
-  g.fillStyle = '#fff'; g.fillRect(57, 44, 14, 36); g.fillRect(57, 88, 14, 13);
+  g.lineWidth = 18; g.strokeStyle = '#210c09'; g.stroke();
+  g.fillStyle = '#b52109'; g.fill(); g.lineWidth = 6; g.strokeStyle = '#ffda86'; g.stroke();
+  g.fillStyle = '#fff6d9';
+  g.beginPath(); g.moveTo(53,45); g.lineTo(75,45); g.lineTo(70,81); g.lineTo(58,81); g.fill();
+  g.fillRect(56,87,16,15);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
@@ -89,7 +55,7 @@ const glow = (hex: number, opacity: number) => new THREE.MeshBasicNodeMaterial({
 interface Body { group: THREE.Group; lean: THREE.Group; skin: THREE.MeshStandardNodeMaterial; arm: THREE.Mesh; bar: THREE.Group; fill: THREE.Mesh; /** the stagger bar */ strain: THREE.Mesh; paper: THREE.Mesh | null; jade: THREE.Mesh; bang: THREE.Mesh; /** a person, in place of the capsule: whoever has one now (bodies.ts) */ real: FoeBody | null }
 const STRAIN = 0xffc23a;
 const FLASH = new THREE.Color(HIT_FLASH.color);
-interface Mark { base: THREE.Mesh; fill: THREE.Mesh; /** dark, light; and both again, wider, for when it is locked */ edges: THREE.Mesh[] }
+interface Mark { base: THREE.Mesh; fill: THREE.Mesh; /** single, then a split edge when the aim locks */ edges: THREE.Mesh[] }
 
 export class FightView {
   /** Replaced by the modelled sight in the Works. The generic view keeps
@@ -104,10 +70,8 @@ export class FightView {
   private readonly spare = { bodies: new Map<string, Body[]>(), marks: new Map<string, Mark[]>(), sparks: new Map<number, THREE.Mesh[]>() };
   private faint = glow(WARN, 0.4);
   private full = glow(DANGER, 0.9);
-  private striped = glow(DANGER, 1);
-  private filled = glow(DANGER, 0.72);
-  private dark = glow(DARK, 0.9);
-  private light = glow(EDGE, 1);
+  private readonly ink = warningInk();
+  private readonly strip = dashField();
   private bang = new THREE.MeshBasicNodeMaterial({ map: bang(), transparent: true, depthTest: false, depthWrite: false, fog: false });
   private unit = new THREE.BoxGeometry(1, 1, 1);
   private shots: THREE.Mesh[] = [];
@@ -152,8 +116,6 @@ export class FightView {
   constructor(private scene: THREE.Scene, private camera: THREE.PerspectiveCamera, private fight: Fight, arena: Pick<Arena, 'wet'>, people?: { tier: 'phone' | 'desktop'; shared?: Shared }) {
     this.devices = new Devices(scene);
     this.people = people ? new FoeBodies(scene, camera, people.tier, people.shared) : null;
-    // stripes 30 cm wide, the same way everywhere
-    this.striped.opacityNode = step(float(0.5), fract(positionWorld.x.add(positionWorld.z).mul(1.2))).mul(0.42).add(0.2);
     const wet = new THREE.MeshStandardNodeMaterial({ color: 0x28333e, roughness: 0.12, metalness: 0.1, transparent: true, opacity: 0.72, depthWrite: false });
     for (const b of arena.wet) {
       const m = new THREE.Mesh(new THREE.PlaneGeometry(b.max.x - b.min.x, b.max.z - b.min.z), wet);
@@ -271,10 +233,8 @@ export class FightView {
   stock(): THREE.Group {
     const all = new THREE.Group(), put = (g: THREE.BufferGeometry, ...ms: THREE.Material[]): void => { for (const m of ms) all.add(new THREE.Mesh(g, m)); };
     for (const kind of KIND_IDS.map((id) => KINDS[id])) { const b = this.body({ kind, rare: false }); this.scene.remove(b.group); all.add(b.group); }
-    const rim = edge([[0, 0], [1, 0], [1, 1], [0, 1]], 0.1);
-    put(this.unit, this.faint, this.full, this.striped, this.filled, this.bolt, this.foeShot, glow(BOLT, 0.95));
-    put(this.shape(0, 1, 360), this.striped, this.filled);
-    put(rim, this.dark, this.light); put(rim.toNonIndexed(), this.dark, this.light);
+    put(this.unit, this.faint, this.full, this.bolt, this.foeShot, glow(BOLT, 0.95));
+    put(this.strip, this.ink.hatched, this.ink.fill, this.ink.edge, this.ink.fixed);
     return all;
   }
 
@@ -332,57 +292,61 @@ export class FightView {
   private rims = new Map<string, THREE.BufferGeometry[]>();
   /** the edges of a tell's shape, in metres (a dash's: a strip one unit long) */
   private edges(t: Tell): THREE.Mesh[] {
-    const a = t.attack, k = `${t.foe.kind.id} ${a.id}`;
+    const k = markKey(t);
     let gs = this.rims.get(k);
     if (!gs) {
-      const r = a.strike === 'call' ? 1.6 : a.reach + (a.lunge ?? 0), spot = !!a.ground || a.strike === 'leap' || a.strike === 'smoke';
-      const sides = (w: number): [number, number][][] => [1, -1].map((s) => [[s * a.reach, -0.5], [s * (a.reach - w), -0.5], [s * (a.reach - w), 0.5], [s * a.reach, 0.5]]);
-      const ring = a.strike === 'dash' ? null : round(a.strike === 'call' ? 0.9 * r : spot ? 0 : a.inside ?? 0, r, spot || a.strike === 'call' ? 360 : a.arc ?? 360);
-      const band = (w: number) => {
-        if (!ring) { const g = new THREE.BufferGeometry(), p: number[] = []; for (const q of sides(w)) for (const i of [0, 1, 2, 0, 2, 3]) p.push(q[i][0], 0, q[i][1]); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); return [g]; }
-        return ring.map((pts) => edge(pts, w));
-      };
-      const join = (list: THREE.BufferGeometry[]) => { if (list.length === 1) return list[0]; const p = list.flatMap((g) => [...(g.index ? g.toNonIndexed() : g).getAttribute('position').array]), g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); return g; };
-      gs = [0.12, 0.06, 0.24, 0.15].map((w) => join(band(w)));
+      gs = [outlineOf(t.attack, false), outlineOf(t.attack, true)];
       this.rims.set(k, gs);
     }
-    return gs.map((g, i) => new THREE.Mesh(g, i % 2 ? this.light : this.dark));
+    return gs.map((g, i) => new THREE.Mesh(g, i ? this.ink.fixed : this.ink.edge));
   }
   private drawTell(t: Tell): void {
     let m = this.marks.get(t);
+    if (!m && t.struck && t.attack.strike !== 'dash') return;
     if (!m && (m = this.spare.marks.get(markKey(t))?.pop())) {
       for (const o of [m.base, m.fill, ...m.edges]) o.position.y = -1e4; // (out of sight until this one has a place)
       this.scene.add(m.base, m.fill, ...m.edges);
       this.marks.set(t, m);
     }
-    const a = t.attack, line = a.strike === 'shot' || a.strike === 'pull' || a.strike === 'mark', strip = a.strike === 'dash', spot = !!a.ground || a.strike === 'leap' || a.strike === 'smoke';
+    const a = t.attack, line = a.strike === 'shot' || a.strike === 'pull' || a.strike === 'mark', strip = a.strike === 'dash', spot = onSpot(a);
     if (!m) {
-      const g = line || strip ? this.unit : spot ? this.shape(0, 1, 360) : a.strike === 'call' ? this.shape(0.9, 1, 360) : this.shape((a.inside ?? 0) / (a.reach + (a.lunge ?? 0)), 1, a.arc ?? 360);
-      m = { base: new THREE.Mesh(g, line ? this.faint : this.striped), fill: new THREE.Mesh(g, line ? this.full : this.filled), edges: line ? [] : this.edges(t) };
+      const g = line ? this.unit : strip ? this.strip : spot ? this.shape(0, 1, 360) : a.strike === 'call' ? this.shape(0.9, 1, 360) : this.shape((a.inside ?? 0) / extent(a), 1, a.arc ?? 360);
+      const ring = !spot && !line && !strip && (a.inside || a.strike === 'call');
+      m = {
+        base: new THREE.Mesh(g, line ? this.faint : this.ink.hatched),
+        fill: new THREE.Mesh(ring ? advancingRing(g) : g, line ? this.full : this.ink.fill),
+        edges: line ? [] : this.edges(t),
+      };
       m.base.renderOrder = 2; m.fill.renderOrder = 3;
-      m.edges.forEach((e, i) => { e.renderOrder = 4 + (i % 2); });
+      m.edges.forEach((e) => { e.renderOrder = 4; });
       this.scene.add(m.base, m.fill, ...m.edges);
       this.marks.set(t, m);
     }
-    const p = tellProgress(t, this.fight.time), show = (!t.struck || strip) && !(this.hawkHasSight && a.id === HAWK_RIFLE);
+    const p = tellProgress(t, this.fight.time);
+    const placed = line || strip ? !!t.to : !spot || !!t.spot;
+    const show = placed && (!t.struck || strip) && !(this.hawkHasSight && a.id === HAWK_RIFLE);
     m.base.visible = m.fill.visible = show;
-    m.edges.forEach((e, i) => { e.visible = show && i >= 2 === t.locked; });
+    m.edges.forEach((e, i) => { e.visible = show && i === Number(t.locked); });
     if (!show) return;
     if (line) {
       if (!t.to) return;
-      this.span(m.base, t.at, t.to, 0.02 + 0.03 * p); this.span(m.fill, t.at, new THREE.Vector3().lerpVectors(new THREE.Vector3().copy(t.at), new THREE.Vector3().copy(t.to), p), t.locked ? 0.1 : 0.05);
+      this.span(m.base, t.at, t.to, 0.017 + 0.022 * p); this.span(m.fill, t.at, new THREE.Vector3().lerpVectors(new THREE.Vector3().copy(t.at), new THREE.Vector3().copy(t.to), p), t.locked ? 0.061 : 0.038);
     } else if (strip) {
       if (!t.to) return;
-      const from = { x: t.at.x, y: t.at.y + 0.06, z: t.at.z }, to = { x: t.to.x, y: t.to.y + 0.06, z: t.to.z };
-      this.span(m.base, from, to, a.reach * 2, 0.02);
-      this.span(m.fill, from, new THREE.Vector3().lerpVectors(new THREE.Vector3().copy(from), new THREE.Vector3().copy(to), p), a.reach * 2, 0.04);
+      const from = { x: t.at.x, y: t.at.y + 0.045, z: t.at.z }, to = { x: t.to.x, y: t.to.y + 0.045, z: t.to.z };
+      this.span(m.base, from, to, a.reach * 2, 1);
+      this.span(m.fill, from, new THREE.Vector3().lerpVectors(new THREE.Vector3().copy(from), new THREE.Vector3().copy(to), p), a.reach * 2, 1);
+      m.fill.position.y += .012;
       for (const e of m.edges) { e.position.set((from.x + to.x) / 2, (from.y + to.y) / 2 + 0.05, (from.z + to.z) / 2); e.lookAt(to.x, to.y + 0.05, to.z); e.scale.set(1, 1, Math.hypot(to.x - from.x, to.y - from.y, to.z - from.z)); }
     } else {
-      const c = spot ? t.spot : t.at, r = a.strike === 'call' ? 1.6 : a.reach + (a.lunge ?? 0);
+      const c = spot ? t.spot : t.at, r = extent(a);
       if (!c) return;
       for (const [o, k, y] of [[m.base, 1, 0.05], [m.fill, p, 0.07]] as const) { o.position.set(c.x, c.y + y, c.z); o.rotation.y = t.yaw; o.scale.set(r * k, 1, r * k); }
       // a blow with a safe middle fills from that middle's rim out, never over it
-      if (a.inside && !spot) { const i = a.inside / r; m.fill.geometry = this.shape(i, i + (1 - i) * (Math.max(1, Math.round(p * 20)) / 20), a.arc ?? 360); m.fill.scale.set(r, 1, r); }
+      if (m.fill.geometry !== m.base.geometry) {
+        fillRing(m.base.geometry, m.fill.geometry, p);
+        m.fill.scale.set(r, 1, r);
+      }
       for (const e of m.edges) { e.position.set(c.x, c.y + 0.09, c.z); e.rotation.y = t.yaw; }
     }
   }
