@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T17:26:18.646351+00:00",
+  "updated": "2026-12-20T17:34:12.455571+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -24687,9 +24687,542 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainfilm-materials",
       "preview": null,
       "acceptance": "Editable metric source, actual visual proof, map/LOD tests, attribution/provenance."
+    },
+    {
+      "id": "ultra-rainfilm-relief-panels.soot-fired-brick",
+      "name": "soot fired brick",
+      "pack": "Rainfilm Relief Panels: metric modular geometry",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Furnace Ward",
+        "Hanging Wall",
+        "Rain Works"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainfilm-relief-panels",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-rainfilm-relief-panels.celadon-crazed-tile",
+      "name": "celadon crazed tile",
+      "pack": "Rainfilm Relief Panels: metric modular geometry",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Furnace Ward",
+        "Hanging Wall",
+        "Rain Works"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainfilm-relief-panels",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-rainfilm-relief-panels.salt-painted-corrugation",
+      "name": "salt painted corrugation",
+      "pack": "Rainfilm Relief Panels: metric modular geometry",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Furnace Ward",
+        "Hanging Wall",
+        "Rain Works"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainfilm-relief-panels",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-rainfilm-relief-panels.rainfilm-concrete",
+      "name": "rainfilm concrete",
+      "pack": "Rainfilm Relief Panels: metric modular geometry",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Furnace Ward",
+        "Hanging Wall",
+        "Rain Works"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainfilm-relief-panels",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-river-reed-seating.threshold-shoe-bench",
+      "name": "threshold shoe bench",
+      "pack": "River Reed: seating and side furniture",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Tea Terraces",
+        "West Market",
+        "Taiping Ward",
+        "Pear Garden",
+        "Sparrow Town"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-river-reed-seating",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-river-reed-seating.crossbrace-market-stool",
+      "name": "crossbrace market stool",
+      "pack": "River Reed: seating and side furniture",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Tea Terraces",
+        "West Market",
+        "Taiping Ward",
+        "Pear Garden",
+        "Sparrow Town"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-river-reed-seating",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-river-reed-seating.celadon-rosette-table",
+      "name": "celadon rosette table",
+      "pack": "River Reed: seating and side furniture",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Tea Terraces",
+        "West Market",
+        "Taiping Ward",
+        "Pear Garden",
+        "Sparrow Town"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-river-reed-seating",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-river-reed-seating.drum-wicker-stool",
+      "name": "drum wicker stool",
+      "pack": "River Reed: seating and side furniture",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Tea Terraces",
+        "West Market",
+        "Taiping Ward",
+        "Pear Garden",
+        "Sparrow Town"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-river-reed-seating",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-river-reed-seating.horseshoe-cane-chair",
+      "name": "horseshoe cane chair",
+      "pack": "River Reed: seating and side furniture",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Tea Terraces",
+        "West Market",
+        "Taiping Ward",
+        "Pear Garden",
+        "Sparrow Town"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-river-reed-seating",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-window-garden-nine.seedling-sill-stand",
+      "name": "seedling sill stand",
+      "pack": "Window Garden No. 9",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Sparrow Town",
+        "Rooftop Town",
+        "Tea Terraces",
+        "Eighteen Steps",
+        "Cloud Terrace"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-window-garden-nine",
+      "preview": "previews/ultra-window-garden-nine-seedling-sill-stand.webp",
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-window-garden-nine.hanging-marble-pothos",
+      "name": "hanging marble pothos",
+      "pack": "Window Garden No. 9",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Sparrow Town",
+        "Rooftop Town",
+        "Tea Terraces",
+        "Eighteen Steps",
+        "Cloud Terrace"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-window-garden-nine",
+      "preview": "previews/ultra-window-garden-nine-hanging-marble-pothos.webp",
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-window-garden-nine.nine-tile-jade-grove",
+      "name": "nine tile jade grove",
+      "pack": "Window Garden No. 9",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Sparrow Town",
+        "Rooftop Town",
+        "Tea Terraces",
+        "Eighteen Steps",
+        "Cloud Terrace"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-window-garden-nine",
+      "preview": "previews/ultra-window-garden-nine-nine-tile-jade-grove.webp",
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-window-garden-nine.alley-wall-pennyvine",
+      "name": "alley wall pennyvine",
+      "pack": "Window Garden No. 9",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Sparrow Town",
+        "Rooftop Town",
+        "Tea Terraces",
+        "Eighteen Steps",
+        "Cloud Terrace"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-window-garden-nine",
+      "preview": "previews/ultra-window-garden-nine-alley-wall-pennyvine.webp",
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-window-garden-nine.moon-mouth-moth-orchid",
+      "name": "moon mouth moth orchid",
+      "pack": "Window Garden No. 9",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Sparrow Town",
+        "Rooftop Town",
+        "Tea Terraces",
+        "Eighteen Steps",
+        "Cloud Terrace"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-window-garden-nine",
+      "preview": "previews/ultra-window-garden-nine-moon-mouth-moth-orchid.webp",
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-willow-hour.cloud-step-house-slippers",
+      "name": "cloud step house slippers",
+      "pack": "Willow Hour: everyday apartment objects",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Sparrow Town",
+        "Taiping Ward",
+        "Rooftop Town",
+        "Hanging Wall"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-hour",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-willow-hour.seven-forty-two-mantel-clock",
+      "name": "seven forty two mantel clock",
+      "pack": "Willow Hour: everyday apartment objects",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Sparrow Town",
+        "Taiping Ward",
+        "Rooftop Town",
+        "Hanging Wall"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-hour",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-willow-hour.foldover-rattan-hamper",
+      "name": "foldover rattan hamper",
+      "pack": "Willow Hour: everyday apartment objects",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Sparrow Town",
+        "Taiping Ward",
+        "Rooftop Town",
+        "Hanging Wall"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-hour",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-willow-hour.willow-brush-cup",
+      "name": "willow brush cup",
+      "pack": "Willow Hour: everyday apartment objects",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Sparrow Town",
+        "Taiping Ward",
+        "Rooftop Town",
+        "Hanging Wall"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-hour",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-willow-hour.pearwood-grooming-tray",
+      "name": "pearwood grooming tray",
+      "pack": "Willow Hour: everyday apartment objects",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Sparrow Town",
+        "Taiping Ward",
+        "Rooftop Town",
+        "Hanging Wall"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-hour",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-heron-steps-entry.willow-iron-bracket",
+      "name": "willow iron bracket",
+      "pack": "Heron Steps: residential entry fixtures",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Sparrow Town",
+        "West Market",
+        "Hanging Wall"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-steps-entry",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-heron-steps-entry.basalt-step-scraper",
+      "name": "basalt step scraper",
+      "pack": "Heron Steps: residential entry fixtures",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Sparrow Town",
+        "West Market",
+        "Hanging Wall"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-steps-entry",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-heron-steps-entry.lotusray-cedar-transom",
+      "name": "lotusray cedar transom",
+      "pack": "Heron Steps: residential entry fixtures",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Sparrow Town",
+        "West Market",
+        "Hanging Wall"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-steps-entry",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-heron-steps-entry.heron-steps-address",
+      "name": "heron steps address",
+      "pack": "Heron Steps: residential entry fixtures",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Sparrow Town",
+        "West Market",
+        "Hanging Wall"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-steps-entry",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-heron-steps-entry.heron-courtyard-callbox",
+      "name": "heron courtyard callbox",
+      "pack": "Heron Steps: residential entry fixtures",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Sparrow Town",
+        "West Market",
+        "Hanging Wall"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-steps-entry",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
     }
   ],
   "packs": [
+    {
+      "name": "Heron Steps: residential entry fixtures",
+      "desc": "Five original decorative entry pieces ×2 LOD. Brass call housing with fictional bilingual labels, porcelain address, real open cedar fretwork, carved boot scraper and wrought scroll bracket. 29,986→13,138 triangles; all ten independently Blender imported, zero degenerate faces and finite checked attributes. Actual imported photos. Nonfunctional access hardware.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-steps-entry",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-heron-steps-entry-1.webp",
+      "morePreviews": [
+        "previews/ultra-heron-steps-entry-2.webp"
+      ]
+    },
+    {
+      "name": "Willow Hour: everyday apartment objects",
+      "desc": "Five original domestic props ×2 LOD: wicker hamper with lining and riveted handles, grooming tray, celadon toothbrush cup, numeric mantel clock, matched fitted brocade slippers. 80,590→30,778 tris, all ten final imports and validator checks. Near front weave tested actual gaps and solids. Actual detail photos, static art.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-hour",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-willow-hour-1.webp",
+      "morePreviews": [
+        "previews/ultra-willow-hour-2.webp"
+      ]
+    },
+    {
+      "name": "Window Garden No. 9",
+      "desc": "Five original potted plants ×2 LOD: flowering moth orchid with reed-glazed ceramic, wall pennyvine, red-edged jade grove, actual woven hanging pothos, seedling stand. 119,896→42,768 triangles; all ten Blender imports and Khronos 0 errors/warnings; actual labeled native photos. Static plants, no wind simulation.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-window-garden-nine",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-window-garden-nine-1.webp",
+      "morePreviews": [
+        "previews/ultra-window-garden-nine-2.webp",
+        "previews/ultra-window-garden-nine-3.webp"
+      ]
+    },
+    {
+      "name": "River Reed: seating and side furniture",
+      "desc": "Five original chair/stool/table/bench forms ×2 LOD with bent frame and actual woven open reed lattice. Corrected floating spindles, joinery and pedestal contact in visual QA. 10/10 native imports, Khronos zero errors/warnings, zero degenerate triangles, exact ground; central seat aperture 8.44–9.56%. Actual 1440px imported render plates.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-river-reed-seating",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-river-reed-seating-1.webp",
+      "morePreviews": [
+        "previews/ultra-river-reed-seating-2.webp",
+        "previews/ultra-river-reed-seating-3.webp"
+      ]
+    },
+    {
+      "name": "Rainfilm Relief Panels: metric modular geometry",
+      "desc": "Four original physical repeat modules built from Rainfilm maps: brick strip, celadon panel, corrugated metal and wet-concrete slab. Twelve one-root GLBs near/mid/far; 53,768→12,728→48 triangles. Periodic edge displacement mismatch 0mm, low-pass mesh depth plus residual normal to avoid double relief. All decoded buffers and 12 native imports checked. Actual Three.js assembly from repeated GLB instances, not game footage.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainfilm-relief-panels",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-rainfilm-relief-panels-1.webp",
+      "morePreviews": [
+        "previews/ultra-rainfilm-relief-panels-2.webp",
+        "previews/ultra-rainfilm-relief-panels-3.webp",
+        "previews/ultra-rainfilm-relief-panels-4.webp"
+      ]
+    },
     {
       "name": "Rainfilm: metric city PBR surface set",
       "desc": "Four original tileable city material families, 1024 and 512 embedded-compatible map tiers: soot brick, crazed celadon tile, wet/dry concrete, and weathered corrugated sheet. Physically scaled height (offline generated 16-bit), OpenGL tangent normal, packed AO/roughness/metallic and sRGB basecolor. Actual near Three.js material response on metric surfaces and spheres. These are four material targets, not four 3D props; no realtime water or PS5 claim.",

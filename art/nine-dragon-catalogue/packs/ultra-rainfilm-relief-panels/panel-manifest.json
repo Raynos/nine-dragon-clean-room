@@ -1,0 +1,230 @@
+[
+  {
+    "id": "soot-fired-brick",
+    "tier": "near",
+    "file": "soot-fired-brick-near.glb",
+    "bytes": 2146980,
+    "sha256": "d5c6cf8d4ad21af2c8ca22c6f06ceee0bdbcefa4e26c4def10c1863c6f6bf40b",
+    "triangles": 19202,
+    "repeatMeters": [
+      1.6,
+      0.56
+    ],
+    "maxPeriodicEdgeMismatchMm": 0.0,
+    "geometryHeightRangeMm": [
+      0.9558114293894627,
+      8.638528724331463
+    ],
+    "residualNormalMap": true,
+    "rootAnchor": "bottom center wall front reference"
+  },
+  {
+    "id": "soot-fired-brick",
+    "tier": "mid",
+    "file": "soot-fired-brick-mid.glb",
+    "bytes": 636544,
+    "sha256": "5808571e06a5da73d1142d32250d1aedd7ae89ad30cb2e9dda6152aa6411e707",
+    "triangles": 4994,
+    "repeatMeters": [
+      1.6,
+      0.56
+    ],
+    "maxPeriodicEdgeMismatchMm": 0.0,
+    "geometryHeightRangeMm": [
+      3.1636232685729038,
+      8.489334784989927
+    ],
+    "residualNormalMap": true,
+    "rootAnchor": "bottom center wall front reference"
+  },
+  {
+    "id": "soot-fired-brick",
+    "tier": "far",
+    "file": "soot-fired-brick-far.glb",
+    "bytes": 421312,
+    "sha256": "f882e8e9f82261ec8b5c138eef0689a4f31e2fc70ef3e8ef3432fc4255dac1c5",
+    "triangles": 12,
+    "repeatMeters": [
+      1.6,
+      0.56
+    ],
+    "maxPeriodicEdgeMismatchMm": 0.0,
+    "geometryHeightRangeMm": [
+      6.405206629510545,
+      6.405206629510545
+    ],
+    "residualNormalMap": true,
+    "rootAnchor": "bottom center wall front reference"
+  },
+  {
+    "id": "celadon-crazed-tile",
+    "tier": "near",
+    "file": "celadon-crazed-tile-near.glb",
+    "bytes": 1747100,
+    "sha256": "7e569f97bbf3c255864f25ec8405477aa53c5867a2eecd1155ad6fd48c25833a",
+    "triangles": 19202,
+    "repeatMeters": [
+      1.2,
+      1.2
+    ],
+    "maxPeriodicEdgeMismatchMm": 0.0,
+    "geometryHeightRangeMm": [
+      0.363807989977677,
+      5.19820172279462
+    ],
+    "residualNormalMap": true,
+    "rootAnchor": "bottom center wall front reference"
+  },
+  {
+    "id": "celadon-crazed-tile",
+    "tier": "mid",
+    "file": "celadon-crazed-tile-mid.glb",
+    "bytes": 454392,
+    "sha256": "9126857416bbf6688a02680f40e41d1c570a22f3dd006604a673f05b70ecbe72",
+    "triangles": 4994,
+    "repeatMeters": [
+      1.2,
+      1.2
+    ],
+    "maxPeriodicEdgeMismatchMm": 0.0,
+    "geometryHeightRangeMm": [
+      1.5513803571654832,
+      5.15594467797439
+    ],
+    "residualNormalMap": true,
+    "rootAnchor": "bottom center wall front reference"
+  },
+  {
+    "id": "celadon-crazed-tile",
+    "tier": "far",
+    "file": "celadon-crazed-tile-far.glb",
+    "bytes": 240044,
+    "sha256": "3d64b0c39e4db1a380cc784756c3fc5674bc91313af8ce1f20ccd7166d27320f",
+    "triangles": 12,
+    "repeatMeters": [
+      1.2,
+      1.2
+    ],
+    "maxPeriodicEdgeMismatchMm": 0.0,
+    "geometryHeightRangeMm": [
+      4.216015827938576,
+      4.216015827938576
+    ],
+    "residualNormalMap": true,
+    "rootAnchor": "bottom center wall front reference"
+  },
+  {
+    "id": "rainfilm-concrete",
+    "tier": "near",
+    "file": "rainfilm-concrete-near.glb",
+    "bytes": 1092904,
+    "sha256": "8724b9cea7991552c56af1502dcbd15299222229c003cf06a7c8aea9166b6ba6",
+    "triangles": 8706,
+    "repeatMeters": [
+      1.1,
+      1.1
+    ],
+    "maxPeriodicEdgeMismatchMm": 0.0,
+    "geometryHeightRangeMm": [
+      -1.776172575724032,
+      1.7817842361946972
+    ],
+    "residualNormalMap": true,
+    "rootAnchor": "bottom center floor"
+  },
+  {
+    "id": "rainfilm-concrete",
+    "tier": "mid",
+    "file": "rainfilm-concrete-mid.glb",
+    "bytes": 278236,
+    "sha256": "5ee48b707bbc8e3f4ce19894d44a386df776c6b5c806b0b19b6cf872f6d43b11",
+    "triangles": 1346,
+    "repeatMeters": [
+      1.1,
+      1.1
+    ],
+    "maxPeriodicEdgeMismatchMm": 0.0,
+    "geometryHeightRangeMm": [
+      -0.7766843779553686,
+      1.0187094238773078
+    ],
+    "residualNormalMap": true,
+    "rootAnchor": "bottom center floor"
+  },
+  {
+    "id": "rainfilm-concrete",
+    "tier": "far",
+    "file": "rainfilm-concrete-far.glb",
+    "bytes": 218864,
+    "sha256": "30578c2d482d4f8b8d67c02de7629464b14091730be3801e638568dc2eaf076b",
+    "triangles": 12,
+    "repeatMeters": [
+      1.1,
+      1.1
+    ],
+    "maxPeriodicEdgeMismatchMm": 0.0,
+    "geometryHeightRangeMm": [
+      -0.0005354612512776925,
+      -0.0005354612512776925
+    ],
+    "residualNormalMap": true,
+    "rootAnchor": "bottom center floor"
+  },
+  {
+    "id": "salt-painted-corrugation",
+    "tier": "near",
+    "file": "salt-painted-corrugation-near.glb",
+    "bytes": 1052772,
+    "sha256": "cb660b496c092d00ab46c7f579e0cc3e9bb2a7466d65280696e6ea244c392601",
+    "triangles": 6658,
+    "repeatMeters": [
+      0.92,
+      1.04
+    ],
+    "maxPeriodicEdgeMismatchMm": 0.0,
+    "geometryHeightRangeMm": [
+      -0.06913298552679989,
+      7.4377625739293025
+    ],
+    "residualNormalMap": true,
+    "rootAnchor": "bottom center wall front reference"
+  },
+  {
+    "id": "salt-painted-corrugation",
+    "tier": "mid",
+    "file": "salt-painted-corrugation-mid.glb",
+    "bytes": 290480,
+    "sha256": "d3139070fb051696838b3b42a0da0d6974e2e03750ddc2468dbf44094c4f617d",
+    "triangles": 1394,
+    "repeatMeters": [
+      0.92,
+      1.04
+    ],
+    "maxPeriodicEdgeMismatchMm": 0.0,
+    "geometryHeightRangeMm": [
+      0.6000344946391588,
+      5.9831815236041
+    ],
+    "residualNormalMap": true,
+    "rootAnchor": "bottom center wall front reference"
+  },
+  {
+    "id": "salt-painted-corrugation",
+    "tier": "far",
+    "file": "salt-painted-corrugation-far.glb",
+    "bytes": 229432,
+    "sha256": "baee171a1f9c610f83b6f1ed1f6d21f1be3c09f3a147e4f6bbf4fce757b8dd37",
+    "triangles": 12,
+    "repeatMeters": [
+      0.92,
+      1.04
+    ],
+    "maxPeriodicEdgeMismatchMm": 0.0,
+    "geometryHeightRangeMm": [
+      3.1381619436646835,
+      3.1381619436646835
+    ],
+    "residualNormalMap": true,
+    "rootAnchor": "bottom center wall front reference"
+  }
+]
