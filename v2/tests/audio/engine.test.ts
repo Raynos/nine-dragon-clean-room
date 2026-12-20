@@ -188,6 +188,26 @@ describe('audio engine', () => {
     run(2, 0.1);
   });
 
+  it('places all eight workshop sounds on the limited ambient bus, leaving combat and speech free', async () => {
+    const {e, run}=await freshEngine('phone'), base=count.live;
+    const {WORK_SOUNDS}=await import('../../src/audio/work-sounds');
+    e.setAmbience('dragon-gate-square');
+    const play=()=>{for(const sound of Object.keys(WORK_SOUNDS) as (keyof typeof WORK_SOUNDS)[])
+      e.work(sound,{x:4,y:1,z:5},.7);};
+    play();
+    expect(e.stats().ambienceVoices).toBe(8);
+    play();
+    expect(e.stats().ambienceVoices).toBe(8);
+    expect(e.stats().speech).toBe(0);
+    e.setAmbience(null);
+    run(8);
+    expect(e.stats().ambienceVoices).toBe(0);
+    expect(count.live-base).toBeLessThan(5);
+    e.setAmbience('taiping-ward');
+    e.setVolumes({ambience:0});play();
+    expect(e.stats().ambienceVoices).toBe(0);
+  });
+
   it('switches through every ambience bed and back off', async () => {
     const { e, run } = await freshEngine();
     const base = count.live;

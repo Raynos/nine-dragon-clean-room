@@ -9,6 +9,7 @@ import * as THREE from 'three/webgpu';
 import type { SpringCamera } from '../actors/camera';
 import type { Mover } from '../actors/mover';
 import type { PageSound } from '../audio/page';
+import { Workshops } from '../chapter/workshops';
 import { linesAhead, linesIn } from '../audio/voices/ahead';
 import { LINES, type LineId } from '../audio/voices/lines';
 import { fetchPlan, heldPlan } from '../city/held';
@@ -217,11 +218,13 @@ export class Play {
   private seen: SceneLens | null = null;
   private faced = false;
   private readonly bot: Stranger | null;
+  private readonly workshops = new Workshops();
 
   constructor(private readonly s: Stage) {
     const { cam, hero, scene, camera, input } = s;
     this.ahead = 'plan' in s.begin.cols ? new Ahead(s.begin.cols) : null;
     this.game = new Game({ place: s.place, hero, rides: s.rides, cols: s.begin.cols, save: s.begin.save });
+    s.sound.audio.workshops = !!this.game.chapter;
     if (this.game.chapter) {
       const { kite } = this.game.chapter;
       kite.print = this.game.save.kite?.photos ? s.begin.keeper?.print ?? null : null;
@@ -543,6 +546,7 @@ export class Play {
   draw(dt: number): void {
     const { cam } = this.s;
     this.rumble();
+    if (!this.paused && this.game.chapter && !cover.choosing) this.workshops.update(this.game,this.s.sound.audio);
     setWet(this.s.sound.wet);
     if (this.game.chapter) {
       const { log, save } = this.game;

@@ -3,6 +3,7 @@
 
 import type { Bank, NoiseColor } from './bank';
 import { legato } from './instruments';
+import { WORK_SOUNDS, type WorkSound } from './work-sounds';
 import { RECIPES } from './sfx';
 import { S, bell, chime, nyquist } from './synth';
 import type { DistrictId } from '../city/types';
@@ -400,7 +401,7 @@ export class Ambience {
     this.cur = { rig, evs: def.events.map((e) => ({ ...e, next: now + expo(e.rate) * 0.5 + 0.5 })) };
   }
 
-  tick(now: number, until: number): void {
+  tick(now: number, until: number, workshops = false): void {
     this.pool.prune(now);
     for (let i = this.old.length - 1; i >= 0; i--) {
       if (now > this.old[i].killAt) {
@@ -413,13 +414,19 @@ export class Ambience {
       if (e.next < now - 1) e.next = now + expo(e.rate); // stalled: don't burst
       let guard = 0;
       while (e.next < until && guard++ < 4) {
-        this.fire(e, Math.max(now, e.next));
+        // In Dead Drop the drill is a real landmark. A second drill on
+        // a random side of the room would point a player the wrong way.
+        if (!(workshops && e.shot === shots.drill)) this.fire(e, Math.max(now, e.next));
         e.next += expo(e.rate);
       }
     }
   }
 
-  private fire(e: EvDef, t: number): void {
+  nearby(id: WorkSound, level: number, pan: number, lp: number, pitch: number): void {
+    this.fire({rate:0, shot:WORK_SOUNDS[id], gain:level, lp},this.ctx.currentTime,{pan,pitch});
+  }
+
+  private fire(e: EvDef, t: number, source?: {pan:number;pitch:number}): void {
     if (!this.cur) return;
     const ctx = this.ctx;
     const v = this.pool.alloc(ctx, ctx.currentTime, t, 'amb', e.gain * rand(0.5, 1));
@@ -433,7 +440,7 @@ export class Ambience {
     }
     if (typeof ctx.createStereoPanner === 'function') {
       const p = v.track(ctx.createStereoPanner());
-      p.pan.value = rand(-0.85, 0.85);
+      p.pan.value = source?.pan ?? rand(-0.85, 0.85);
       head.connect(p);
       head = p;
     }
@@ -447,7 +454,7 @@ export class Ambience {
       v.end = Math.max(v.end, t + notes.length * 0.55 + 1);
       return;
     }
-    e.shot(new S(ctx, this.bank, v, t, rand(0.94, 1.06)));
+    e.shot(new S(ctx, this.bank, v, t, source?.pitch ?? rand(0.94, 1.06)));
   }
 
   get voices(): number {

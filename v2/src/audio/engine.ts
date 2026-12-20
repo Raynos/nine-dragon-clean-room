@@ -11,6 +11,7 @@
 // `duck` is the dip under a big effect; `under` is the dip while someone speaks.
 
 import { Ambience, LOOP_BUS, Rig, bedReverb, buildLoop, type BedId } from './ambience';
+import type { WorkSound } from './work-sounds';
 import { Bank } from './bank';
 import { Music } from './music';
 import { RECIPES } from './sfx';
@@ -96,6 +97,7 @@ export class AudioEngine {
   private mood: MusicMood = 'silence';
   private intensity = 0;
   private bed: BedId | null = null;
+  workshops = false;
   private reverb = 0.35;
   private lpos: Vec3 = { x: 0, y: 0, z: 0 };
   private lright: Vec3 = { x: 1, y: 0, z: 0 };
@@ -456,6 +458,15 @@ export class AudioEngine {
     }
   }
 
+  /** A physical source in the district bed. Speech ducks these alongside
+   * rain and room tone. Combat voices have their own reserved pool. */
+  work(id: WorkSound, pos: Vec3, gain: number, pitch = 1): void {
+    if (!this.amb || this.muted || !this.vol.ambience || this.ctx?.state !== 'running') return;
+    const p=this.hear(pos,5,1.35);
+    if (p.gain*gain < .019) return;
+    this.amb.nearby(id,p.gain*gain,p.pan,p.lp,pitch);
+  }
+
   /** the bed of the District or stratum the hero is in, or none; it crosses over by itself. Also sets the reverb to that bed's. */
   setAmbience(id: BedId | null): void {
     try {
@@ -578,7 +589,7 @@ export class AudioEngine {
       const ahead = clamp(d * 1.5 + 0.05, LOOKAHEAD, 0.4);
       this.sfx.prune(now);
       this.music?.tick(now, now + ahead, d);
-      this.amb?.tick(now, now + ahead);
+      this.amb?.tick(now, now + ahead, this.workshops);
       this.updateLoops(ctx, now);
     } catch (e) {
       report(e);
