@@ -2,8 +2,42 @@ import * as THREE from 'three/webgpu';
 import { expect, it } from 'vitest';
 import { Geo, xform } from '../../src/look/geo';
 import { Kit, KitBatch } from '../../src/look/kit';
+import { registerModules } from '../../src/look/modules';
+import { defineStack, dressStack } from '../../src/look/stack';
 import { lookTier } from '../../src/look/tier';
 import { TIERS } from '../../src/render/tier';
+
+it('keeps the same windows and colours when the phone packs rooftop flats into street detail', () => {
+  function wall(name: 'desktop' | 'phone', yaw: number) {
+    const kit = new Kit(lookTier(TIERS[name]), { kit: new THREE.MeshBasicMaterial() });
+    registerModules(kit);
+    defineStack(kit);
+    const chunk = kit.chunk();
+    dressStack(kit, chunk, { x: -73, y: 264, z: -33, yaw, bays: 9, floors: 4, seed: 555,
+      detail: p => p.y < 271 ? 2 : 1, skip: (i, f) => i === 3 && f < 2 });
+    const panes = chunk.buckets.get(kit._parts('pane', false, 0)[0])!;
+    const near = [...kit.counts.keys()].filter(k => k.startsWith('wc.') && k !== 'wc.far')
+      .map(k => chunk.buckets.get(kit._parts(k, false, 0)[0])!);
+    return { chunk, near, panes, far: kit.counts.get('wc.far') };
+  }
+  for (const yaw of [0, Math.PI]) {
+    const desktop = wall('desktop', yaw), phone = wall('phone', yaw);
+    expect(phone.chunk.triangles).toBe(desktop.chunk.triangles);
+    expect(phone.far).toBe(18);
+    expect(desktop.near.length).toBeGreaterThan(4);
+    expect(phone.near).toHaveLength(0);
+    for (const key of ['m', 'seed', 'data'] as const) expect(phone.panes[key]).toEqual(desktop.panes[key]);
+    const [detail] = phone.chunk.buildStatics().children as THREE.Mesh[];
+    expect(detail.layers.mask).toBe(2);
+    expect(detail.castShadow).toBe(false);
+    const seeds = detail.geometry.getAttribute('aSeed'), tint = detail.geometry.getAttribute('aTint');
+    const bySeed = new Map<number, number[]>();
+    for (let i = 0; i < seeds.count; i++) bySeed.set(seeds.getX(i), [tint.getX(i), tint.getY(i), tint.getZ(i)]);
+    expect(bySeed.size).toBe(16);
+    for (const b of desktop.near) b.seed.forEach((s,i) =>
+      expect(bySeed.get(Math.fround(s))).toEqual(b.tint.slice(i*3,i*3+3).map(Math.fround)));
+  }
+});
 
 it('preserves the instance prefix and keeps changed ranges pending until uploaded', () => {
   const kit = new Kit(lookTier(TIERS.desktop), { kit: new THREE.MeshBasicMaterial() });

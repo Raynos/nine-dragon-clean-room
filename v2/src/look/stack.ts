@@ -431,7 +431,7 @@ export interface StackOpts {
 const _p = new THREE.Vector3();
 
 /** Cover a wall with flats of the stacked city, each in or out of line. Returns how many it placed. */
-export function dressStack(_look: Look, chunk: KitChunk, o: StackOpts): number {
+export function dressStack(look: Pick<Look, 'tier'>, chunk: KitChunk, o: StackOpts): number {
   const r = rng(o.seed * 613 + 7);
   const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), o.yaw), one = new THREE.Vector3(1, 1, 1);
   const base = new THREE.Matrix4().compose(new THREE.Vector3(o.x, o.y, o.z), q, one);
@@ -455,8 +455,12 @@ export function dressStack(_look: Look, chunk: KitChunk, o: StackOpts): number {
       const shade = 0.72 + d * 0.46, warm = (e - 0.4) * 0.14;
       const tint: [number, number, number] = [shade * (1 + warm), shade, shade * (1 - warm)];
       const v = Math.floor(seed * FAR.length) % FAR.length;
-      const wins = det >= 2 ? fulls()[k].wins : fars()[v].wins;
-      if (det >= 2) chunk.add(kind.name, at(lx, ly, push), seed, { tint });
+      const { geo, wins } = det >= 2 ? fulls()[k] : fars()[v];
+      // Only a few examples of each flat sit beside the phone's rooftop walk.
+      // Put those in the street's existing detail mesh. The hundreds of upper
+      // storeys and all panes still share their instances.
+      if (det >= 2 && look.tier.name === 'phone') chunk.addGeo(geo, at(lx, ly, push), seed, tint, 'kit', true);
+      else if (det >= 2) chunk.add(kind.name, at(lx, ly, push), seed, { tint });
       else chunk.add('wc.far', at(lx, ly, push), seed, { tint, variant: v });
       wins.forEach(([x0, y0, x1, y1, z, panes], j) => {
         chunk.add('pane', at(lx + (x0 + x1) / 2, ly + y0, push + z, x1 - x0, y1 - y0), (seed + j * 0.37) % 1, { data: [x1 - x0, y1 - y0, panes, bias] });
