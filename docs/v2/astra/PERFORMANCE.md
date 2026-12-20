@@ -352,3 +352,24 @@ The circuit now keeps 309,120 bytes of daylight for the affected street. Switchi
 | Restored | 104.5 ms | 5.4 ms | 0 |
 
 The table times a synchronous A/B on the production 109 × 74 × 96 field. The first switch changed 14,239 light values and restoring power returned all of them to their starting values. The separate continuous replay from the opening through the kitchen and rooftop ambush had a **51.0 ms** interval at the same turn (−87.19, 250.02, −43.91), with no long task reported after the profiler started. This remains above a single 30 fps interval. The profiler itself paused both runs at the roof before the turn. These are 402 × 874 Chrome WebGL2 runs on the Mac with the phone settings. The second run includes the reflection work above.
+
+## Above the Switch House
+
+At the busiest corner of Covered Road the phone could submit every handle, grille, shutter and cable in the basement, through the street. The Switch House now projects each moving piece onto the actual floor slabs between the eye and the machine. It stays in view unless **one whole slab** covers every corner. Gaps, grates and stairs remain open. The physics, moving parts and sound still run.
+
+On the roofs the opposite problem was the number of variations. There were one to six examples of many kinds of flat. On the phone those few flats now join the existing street detail. Hundreds of distant flats still share instances. A two-sided wall test checks the window transforms, colours, seed values, triangle count and the openings the generator leaves for stairs.
+
+| 294 m from Covered Road to the train, Chrome WebGL2, phone tier | Before | Flats together | Flats and deck check |
+|---|---:|---:|---:|
+| Frames | 1,504 | 1,504 | 1,506 |
+| Draw calls p95 | 263 | 255 | 247 |
+| Triangles p95 | 993,303 | 992,257 | 990,686 |
+| Frames at or over 250 calls | 214 | 152 | 39 |
+| Frames at or over 1M triangles | 70 | 69 | 68 |
+| Either threshold | 216 | 167 | 92 |
+| Draw CPU p95 | 7.6 ms | 7.6 ms | 7.2 ms |
+| Intervals over 50 ms | 1 | 1 | 2 |
+
+The first column is the lighting trial that became `e9535412`, the second includes `40b239ef`, the last adds the deck test. In all three runs the instrumented browser counted each object at 800 ms intervals. The p95 count fits both limits in the third run. Individual frames still reached 268 calls and 1.10M triangles. Chrome on a Mac cannot settle performance on an actual handset.
+
+The [image check](../../../v2/tools/bench-detail.mjs) submitted 2–9 covered parts again along with the complete street indices. At each of six positions, both portrait and landscape at DPR 2 matched the reference and repeat exactly. These 12 comparisons exercise the floor check and index selection. The rooftop packing uses the same path in both submissions.

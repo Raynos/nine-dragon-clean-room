@@ -1,5 +1,6 @@
 // Compare three real submissions of one frame. Draw the packed index, then every
-// triangle in its original order, then the packed index again at the same time.
+// triangle in its original order including the covered machinery, then the
+// packed index again at the same time.
 // PLAYWRIGHT_MODULE=/path/to/playwright node v2/tools/bench-detail.mjs <game URL> <output folder> [--landscape]
 import assert from 'node:assert/strict';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -81,7 +82,10 @@ try {
           r.mesh.onBeforeRender = r.mesh.onAfterRender = () => {};
           renderAll(r.mesh, mirror.has(r) ? r.mask : r.mask & ~r.mirror, r.detail.source, r.detail.source.length);
         }
+        const hidden = w.play.feeder.group.children.filter(m => !m.visible);
+        for (const piece of hidden) piece.visible = true;
         const original = capture();
+        for (const piece of hidden) piece.visible = false;
         for (const [k, r] of ranges.entries()) {
           r.mesh.onBeforeRender = saved[k].before;
           r.mesh.onAfterRender = saved[k].after;
@@ -94,7 +98,7 @@ try {
         const costs = ({ drawCalls, triangles }) => [drawCalls, triangles];
         frames.push({ feet: { ...w.hero.pos }, eye: { ...w.cam.eye }, width: canvas.width, height: canvas.height,
           lit, sets: ranges.length, reflected: ranges.filter(r => (r.mask & r.mirror) && mirror.has(r)).length,
-          packed: costs(before), full: costs(original), control: costs(repeat),
+          covered: hidden.map(m => m.name), packed: costs(before), full: costs(original), control: costs(repeat),
           fullDiff: difference(before.data, original.data), controlDiff: difference(before.data, repeat.data),
           picture: copy.toDataURL('image/jpeg', .9) });
         if (!thresholds.length) { post.render = draw; resolve(frames); }
@@ -112,6 +116,7 @@ try {
   });
   writeFileSync(join(dir, 'comparison.json'), JSON.stringify({ viewport, report, errors }, null, 2) + '\n');
   assert.deepEqual(errors, []);
+  assert.ok(report.some(f => f.covered.length > 0), 'walk must exercise the Switch House roof');
   for (const f of report) {
     assert.ok(f.lit > f.width * f.height * .02);
     assert.ok(f.full[1] - f.packed[1] > 10000, 'control must submit the hidden triangles');

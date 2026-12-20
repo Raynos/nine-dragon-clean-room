@@ -296,7 +296,7 @@ export class Play {
     this.bulletins = this.game.chapter && new Bulletins(scene, s.view, this.game.chapter, this.scenes.player);
     this.stores = this.game.chapter && new Stores(scene, phone, this.game.chapter);
     this.laundry = this.game.chapter && new Rack(scene, phone);
-    this.feeder = this.game.chapter && new SwitchHouse(scene, phone);
+    this.feeder = this.game.chapter && new SwitchHouse(scene, phone, s.lights?.page.builds);
     this.shutters = this.game.connections && new Shutters(scene, this.game.connections);
     this.moments = new MomentView(scene, this.game, phone, (x, z, y) => { const h = s.place.phys.cast(x, y + 1.2, z, 0, -1, 0, 4, G_WORLD); return h ? y + 1.2 - h.t : y; });
     this.lift = new LiftView(scene, this.game, (cue, pos) => { s.sound.audio.play(cue as 'lift', { pos, volume: cue === 'lift' ? 1 : 1.3, pitch: cue === 'gong' ? 0.55 : 0.8 }); if (cue === 'hit_metal') s.town?.notice(pos, 45); if (cue !== 'lift') cam.shake(cue === 'gong' ? 0.55 : 0.3); });
@@ -576,7 +576,8 @@ export class Play {
     this.lift.draw(this.game.time);
     this.folk.draw(cam.eye, this.s.hero, this.posing || cover.choosing);
     this.grow.draw(this.paused ? 0 : dt, this.s.hero.pos, cam.look.yaw); this.loot.draw(this.paused ? 0 : dt, this.s.hero.pos);
-    if (this.game.chapter) this.feeder?.update(this.game.time, this.game.chapter.switchPuzzle.state, this.game.rides.get(SWITCH.liftId), this.k);
+    if (this.game.chapter) this.feeder?.update(this.game.time, this.game.chapter.switchPuzzle.state,
+      this.game.rides.get(SWITCH.liftId), this.k, cam.eye);
     this.power?.draw(cam.eye, this.game.time);
     this.court?.update(cam.eye, this.game.time);
     if (this.game.chapter) this.market?.update(cam.eye, this.game.time, this.game.chapter.market.open, this.game.chapter.market.blinds, this.game.chapter.fishPump.state);

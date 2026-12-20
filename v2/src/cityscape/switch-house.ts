@@ -2,11 +2,15 @@
 // the puzzle, including the vent collision and the lift's real ride pose.
 import * as THREE from 'three/webgpu';
 import type { Ride } from '../core/rides';
+import type { Vec } from '../core/hook';
+import type { PlacePart, PlaceInput } from '../look/place';
+import { STREET_ID } from '../look/street-plan';
+import { decks, underDeck } from '../look/decks';
 import { legends } from './plates';
 import { Geo, S, V3, type SurfaceId } from '../look/geo';
 import { bakeNoise } from '../look/noise';
 import { abs, attribute, float, max, min, mix, normalWorldGeometry, positionGeometry, smoothstep, step, texture, uniform, vec2, vec3 } from '../look/tsl';
-import { SQUARE_Y } from '../ground/atlas';
+import { DISTRICTS, SQUARE_Y } from '../ground/atlas';
 import { SWITCH, type SwitchState } from '../places/stack/switch-house';
 
 const INK = 0x20272a, IRON = 0x465351, BRASS = 0xba8037, PAINT = 0x18766f;
@@ -287,7 +291,11 @@ export class SwitchHouse {
   private readonly levers: THREE.Mesh[];
   private last = 0;
   private speed = 2.85;
-  constructor(scene: THREE.Scene, phone: boolean) {
+  private readonly slabs: PlacePart[];
+  private readonly bounds = new THREE.Box3();
+  constructor(scene: THREE.Scene, phone: boolean, builds: readonly PlaceInput[] = []) {
+    this.slabs = phone ? builds.filter(b => b.id === STREET_ID || b.id === DISTRICTS.square.id)
+      .flatMap(b => decks(b.parts)) : [];
     const add = (g: Geo, label: string, x = 0, y = 0, z = 0, yaw = 0) => {
       const mesh = new THREE.Mesh(g.build(), this.ink.m);
       mesh.position.set(x, y, z);
@@ -330,7 +338,7 @@ export class SwitchHouse {
     scene.add(this.group);
   }
 
-  update(seconds: number, state: SwitchState, ride?: Ride, k = 1): void {
+  update(seconds: number, state: SwitchState, ride: Ride | undefined, k: number, eye: Vec): void {
     const dt = Math.min(0.1, Math.max(0, seconds - this.last));
     this.last = seconds;
     const brake = !!state.braked || state.vent;
@@ -352,5 +360,15 @@ export class SwitchHouse {
     this.ink.brake.value = +brake;
     this.ink.line.value = state.isolated ? 0 : state.charged ? 2.15 : state.warning ? 1.2 : 0.095;
     this.ink.pulse.value = state.isolated ? 0 : state.charged ? 1.75 : state.warning ? 0.6 + 0.57 * Math.sin(seconds * 11) : 0;
+    if (this.slabs.length) {
+      this.group.updateMatrixWorld();
+      for (const mesh of this.group.children) {
+        if (!(mesh instanceof THREE.Mesh)) continue;
+        const geo = mesh.geometry;
+        if (!geo.boundingBox) geo.computeBoundingBox();
+        this.bounds.copy(geo.boundingBox!).applyMatrix4(mesh.matrixWorld);
+        mesh.visible = !underDeck(eye, this.bounds, this.slabs);
+      }
+    }
   }
 }
