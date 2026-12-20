@@ -32,6 +32,7 @@ export const SIGNS: SignSpec[] = [
   { id: 'radio-repair', text: '電器維修', gloss: 'electrical repairs', style: 'box', fg: '#ddf9fc', bg: '#17435b' },
   { id: 'goods-yard', text: '貨場', en: 'Goods Yard', gloss: 'Goods Yard', style: 'paint', fg: '#ffdb7e', bg: '#641811', font: 'kai' },
   { id: 'transformer', text: '配電房', en: 'Switch House', gloss: 'electric switch room', style: 'paint', fg: '#232520', bg: '#d79c3e' },
+  { id: 'carter', text: '九龍貨運', en: 'Nine Dragon Freight', gloss: 'the freight office in the Goods Yard', style: 'paint', fg: '#e0d6ad', bg: '#175047', font: 'kai' },
   { id: 'freight', text: '貨運', gloss: 'goods transport', style: 'box', fg: '#333027', bg: '#e5a537' },
 
   { id: 'couplet-a', text: '風調雨順', gloss: 'fair winds and timely rain (temple couplet, first line)', style: 'paint', vertical: true, fg: '#f3cf62', bg: '#7a140e', font: 'kai' },

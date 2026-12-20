@@ -8,6 +8,7 @@ import { ClusteredLighting } from 'three/addons/lighting/ClusteredLighting.js';
 import type { Tier } from '../render/tier';
 import { lookTier, type LookTier } from './tier';
 import { bakeNoise } from './noise';
+import type { Footprints } from './footprints';
 import { LampField, type Lamp } from './lamps';
 import { makeKitMaterial, makeMeshMaterial, type LookCtx } from './surface';
 import { makeGlassMaterial } from './glass';
@@ -35,6 +36,7 @@ export interface LookOpts {
   fieldCell?: number;
   /** height of the wet ground's mirror plane */
   groundY?: number;
+  footprints?: Footprints;
   grade?: Grade;
   /** the sky opening over this place: footprint [x0, z0, x1, z1], lip height, and optionally colour and fall-off */
   sky?: { rect: [number, number, number, number]; top: number; falloff?: number; color?: [number, number, number]; cityGlow?: [number, number, number] };
@@ -102,7 +104,7 @@ export class Look {
     if (opts.byOpenness) this.day.field = this.lamps;
     this.ctx = { tier: this.tier, noise, lamps: this.lamps, day: this.day, time: this.time, wet: this.wet, isGL: this.isGL, salt: opts.salt };
     this.atlas = new SignAtlas();
-    this.ground = makeWetGround(this.ctx, opts.groundY ?? 0);
+    this.ground = makeWetGround(this.ctx, opts.groundY ?? 0, opts.footprints);
     scene.add(this.ground.target);
     this.materials = {
       kit: makeKitMaterial(this.ctx),

@@ -70,7 +70,7 @@ export function serviceWall(g: Geo, look: Look, chunk: KitChunk, p: PlacePart, s
       if (hero && i === Math.floor(bays / 2) && (yard || sub) && width > 8) {
         const pose = new Matrix4().makeRotationY(yaw);
         pose.setPosition(new Vector3(u, at + 0.17, 0.119).applyMatrix4(pose).add(new Vector3(x, y, z)));
-        const word = sub ? 'transformer' : width > 15 ? 'goods-yard' : 'freight';
+        const word = sub ? 'transformer' : width > 15 ? 'carter' : 'freight';
         const size = sub ? 1.05 : 1.24, w = size * look.atlas.rect(word).aspect;
         g.hex(0x282725).surf(S.bareMetal).box(w + 0.16, size + 0.16, 0.094, u, at + 0.17, 0.047, NZ);
         look.sign(chunk, word, pose, size, { depth: 0.043, gain: 0.15, lamp: false });

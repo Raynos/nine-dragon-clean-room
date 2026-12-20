@@ -43,6 +43,12 @@ export function streetCameras(tall: boolean, stack = false) {
     cam('street-high', [-101.2, 1.5, -28.4], [-98, 28, -27.9], 78, 92),
     ...(stack ? [
       cam('street-square', [-53, 1.72, -28.5], [-18, 4, -28.5]),
+      cam('street-yard', [-83, 1.72, -40.2], [-83, 2.8, -56]),
+      cam('street-switch', [-51.2, -6.25, -39], [-48.5, -5.65, -46]),
+      cam('street-notices', [-45, -6.45, -44.53], [-45.6, -6.54, -46.02], 56, 71),
+      cam('street-kerb', [-82.75, 0.78, -54.58], [-85, 0.45, -55.93], 54),
+      cam('street-yard-corner', [-85.41, 1.56, -50.31], [-91.78, 2.4, -55.91], 55),
+      cam('street-treads', [-15, 1.47, -34.52], [-10.9, 2.55, -42]),
       cam('street-station', [11, 6.72, 39], [48, 8, 39]),
       cam('street-market', [-93, 6.72, 14], [-58, 8, 14]),
       cam('street-steps', [-94, 1.72, 80], [-67, 3, 80]),

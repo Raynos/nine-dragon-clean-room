@@ -5,6 +5,8 @@ import * as THREE from 'three/webgpu';
 import type { Look, LookOpts } from './index';
 import { DAY } from './day';
 import type { PlaceInput } from './place';
+import { footprints } from './footprints';
+import { coveredRoadAt } from './street-plan';
 
 export function streetField(y: number, builds: readonly PlaceInput[]): LookOpts {
   // Bound the playable levels. A tower's crown should never force the player
@@ -22,6 +24,7 @@ export function streetField(y: number, builds: readonly PlaceInput[]): LookOpts 
   max.copy(span).divideScalar(cell).ceil().multiplyScalar(cell).add(min);
   return {
     fieldMin: min, fieldMax: max, fieldCell: cell, byOpenness: true, mirrorLayer: 3, groundY: y + 0.03,
+    footprints: footprints([...builds, { parts: coveredRoadAt(y).boxes }], y),
     // The lamp field carries distant lights. Keep two of the ten live lights
     // on the actor, including in the main pass after the mirror is drawn.
     tweak: { lights: 10, clustered: false },

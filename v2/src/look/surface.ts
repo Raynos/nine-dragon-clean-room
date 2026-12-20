@@ -10,6 +10,7 @@ import {
 } from './tsl';
 import { S } from './geo';
 import { weathering } from './weathering';
+import { notices } from './notices';
 import type { LampField } from './lamps';
 import type { LookTier } from './tier';
 import { DAY, type Day } from './day';
@@ -125,14 +126,17 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   const tcell = floor(tg);
   const th = hash(tcell.x.add(tcell.y.mul(57.0)).add(1000));
   const tileFade = float(1).sub(smoothstep(0.25, 0.7, fwidth(tg.x).add(fwidth(tg.y))));
-  const spacing = stacked ? 0.045 : 0.09;
-  const grout = max(step(fract(tg.x), spacing), step(fract(tg.y), spacing)).mul(tileFade);
-  const fallen = smoothstep(stacked ? 0.82 : 0.66, stacked ? 0.86 : 0.68, nB.g.mul(0.7).add(nA.r.mul(0.3)).add(th.mul(0.14).mul(tileFade)));
+  const tgEdge = max(abs(fract(tg.x).sub(0.5)), abs(fract(tg.y).sub(0.5)));
+  const grout = (stacked ? smoothstep(0.455, 0.494, tgEdge) :
+    max(step(fract(tg.x), 0.09), step(fract(tg.y), 0.09))).mul(tileFade);
+  const fallen = stacked ? smoothstep(0.854, 0.905, th.mul(0.48).add(nA.r.mul(0.30)).add(water.r.mul(0.21)).add(nC.g.mul(0.073))).mul(tileFade) :
+    smoothstep(0.66, 0.68, nB.g.mul(0.7).add(nA.r.mul(0.3)).add(th.mul(0.14).mul(tileFade)));
   const tgap = max(grout, fallen);
-  let c2: N = mix(base.mul(th.mul(stacked ? 0.22 : 0.5).mul(tileFade).add(stacked ? 0.89 : 0.75)), vec3(0.21, 0.2, 0.19).mul(nC.r.add(0.5)), max(grout.mul(0.8), fallen));
+  const mortar = stacked ? mix(base.mul(0.47).add(vec3(0.036, 0.028, 0.018)), vec3(0.117, 0.102, 0.083), fallen) : vec3(0.21, 0.2, 0.19);
+  let c2: N = mix(base.mul(th.sub(0.5).mul(stacked ? 0.34 : 0.5).mul(tileFade).add(1)), mortar.mul(nC.r.add(0.5)), max(grout.mul(0.8), fallen));
   c2 = c2.mul(float(1).sub(grime.mul(0.55)));
-  const r2 = mix(float(0.1), float(0.85), tgap);
-  const h2 = tgap.mul(-0.003);
+  const r2 = mix(stacked ? th.mul(0.18).add(0.17) : float(0.1), float(0.85), tgap);
+  const h2 = stacked ? tgap.mul(-0.0014).sub(smoothstep(0.32, 0.5, tgEdge).mul(tileFade).mul(0.0012)) : tgap.mul(-0.003);
 
   // 3 painted metal rusting from its edges and drips
   const rust3 = smoothstep(stacked ? 0.74 : 0.62, stacked ? 0.93 : 0.82, rustSum).mul(kept);
@@ -272,7 +276,18 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   const billV = fv.sub(1.34).sub(ph2.mul(0.16)).div(0.78);
   const bill = step(0.08, pa).mul(step(pa, 0.92)).mul(step(0, billV)).mul(step(billV, 1)).mul(step(0.4, ph)).mul(run).mul(float(1).sub(inMural)).mul(seenW);
   const paper = mix(mix(vec3(0.6, 0.55, 0.42), vec3(0.62, 0.48, 0.12), step(0.6, ph2)), mix(vec3(0.5, 0.1, 0.07), vec3(0.3, 0.42, 0.5), step(0.5, ph)), step(0.8, ph2));
-  dec = mix(dec, mix(paper, paper.mul(0.25), step(0.78, billV).add(step(abs(billV.sub(0.4)), 0.03)).add(step(abs(billV.sub(0.26)), 0.02)).min(1)), bill);
+  if (stacked && typeof document !== 'undefined') {
+    const index = floor(fract(ph.mul(17.91)).mul(8));
+    const bv = billV.add(pa.sub(0.5).mul(ph2.sub(0.5)).mul(0.16));
+    const uv = vec2(pa.sub(0.08).div(0.84).clamp(0.018, 0.982).add(index.sub(floor(index.div(4)).mul(4))).mul(0.25),
+      bv.clamp(0.01, 0.99).add(floor(index.div(4))).mul(0.5));
+    const ink = texture(notices(), uv);
+    const keep = step(0.08, pa).mul(step(pa, 0.92)).mul(step(0, bv)).mul(step(bv, 1)).mul(step(0.38, ph)).mul(run)
+      .mul(inMural.oneMinus()).mul(seenW).mul(ink.a).mul(micro.b.mul(0.4).oneMinus());
+    dec = mix(dec, ink.rgb.mul(water.r.mul(0.24).add(0.62)), keep);
+  } else {
+    dec = mix(dec, mix(paper, paper.mul(0.25), step(0.78, billV).add(step(abs(billV.sub(0.4)), 0.03)).add(step(abs(billV.sub(0.26)), 0.02)).min(1)), bill);
+  }
   // a rain pipe, round in the light, with its brackets
   const pipeX = fw.mul(k2.mul(0.7).add(0.15)), pd = abs(fu.sub(pipeX));
   const pipe = step(pd, 0.07).mul(step(0.5, k5)).mul(float(1).sub(inMural)).mul(seenW);
@@ -282,10 +297,13 @@ export function makeKitMaterial(ctx: LookCtx): THREE.MeshStandardNodeMaterial {
   dec = mix(dec, dec.mul(0.6), step(pd.sub(0.1), 0.06).mul(step(0.07, pd)).mul(step(0.5, k5)).mul(float(1).sub(inMural)).mul(seenW).mul(step(pipeX, fu)));
   // green hanging over the top, in falls of its own length
   const fallN = texture(ctx.noise, vec2(fu.mul(0.045).add(key.mul(5.1)), key.mul(3.3))).g;
-  const fall = smoothstep(0.42, 0.78, fallN).mul(min(fh.mul(0.55), 5.5)).add(nC.g.sub(0.5).mul(0.7)).add(nB.b.sub(0.5).mul(0.5));
+  const fall = stacked ? smoothstep(0.52, 0.91, fallN.add(nA.b.sub(0.5).mul(0.26))).mul(min(fh.mul(0.41), 3.7))
+    .add(nC.g.sub(0.58).mul(0.55)).add(nB.b.sub(0.57).mul(1.15)).add(water.g.mul(0.94)) :
+    smoothstep(0.42, 0.78, fallN).mul(min(fh.mul(0.55), 5.5)).add(nC.g.sub(0.5).mul(0.7)).add(nB.b.sub(0.5).mul(0.5));
   const vineOn = step(0.5, k3).mul(step(fromTop, fall)).mul(step(0.02, fall));
   const leafCol = mix(vec3(0.04, 0.12, 0.03), vec3(0.12, 0.27, 0.05), smoothstep(0.3, 0.7, nC.r)).mul(nB.g.mul(0.5).add(0.75));
-  dec = mix(dec, leafCol, vineOn);
+  const ivy = stacked ? leafCol.mul(vec3(0.69, 0.72, 0.81)).mul(nB.b.mul(0.95).add(0.55)).mul(micro.r.mul(0.9).add(0.48)) : leafCol;
+  dec = mix(dec, ivy, vineOn);
   alb = mix(alb, dec, big);
   // and the underside of a broad deck is grey concrete in coffers between beams 4 m apart, with a run of pipes
   const soffit = step(Ng.y, -0.5).mul(any(S.concrete, S.plaster, S.stone)).mul(float(1).sub(tintable)).mul(step(1.4, min(fw, fh))).mul(step(5, max(fw, fh))).mul(dayP);

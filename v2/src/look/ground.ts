@@ -9,6 +9,8 @@ import { fwidth, log2, mod, uniform, screenCoordinate,
   min, max, dot, normalize, hash, sin, clamp, length, reflector, pow, normalView, transformNormalToView,
 } from './tsl';
 import type { LookCtx } from './surface';
+import type { Footprints } from './footprints';
+import { weathering } from './weathering';
 
 type N = any;
 
@@ -37,7 +39,7 @@ export function rainRings(p: N, time: N, cell: number, rate: number, salt: numbe
   return d.div(r.add(1e-4)).mul(ring);
 }
 
-export function makeWetGround(ctx: LookCtx, y = 0): WetGround {
+export function makeWetGround(ctx: LookCtx, y = 0, contacts?: Footprints): WetGround {
   const mat = new THREE.MeshStandardNodeMaterial();
   const plate = uniform(new THREE.Vector4(1e6, 1e6, 1e6, 1e6));
   const P = positionWorld;
@@ -48,10 +50,12 @@ export function makeWetGround(ctx: LookCtx, y = 0): WetGround {
   const byOpen = !!ctx.day.field;
   // Raked aggregate in the day's close paving. Rotate the high-frequency
   // sample against the courses so separate materials don't share a pattern.
-  const grit = texture(ctx.noise, vec2(p.x.add(p.y.mul(0.56)), p.y.sub(p.x.mul(0.56))).mul(6.83));
+  const grit = byOpen ? texture(weathering(), vec2(p.x.add(p.y.mul(0.56)), p.y.sub(p.x.mul(0.56))).mul(0.97).add(nA.rg.mul(0.19))) :
+    texture(ctx.noise, vec2(p.x.add(p.y.mul(0.56)), p.y.sub(p.x.mul(0.56))).mul(6.83));
+  const contact = contacts ? texture(contacts.map, p.sub(vec2(contacts.origin.x, contacts.origin.y)).mul(vec2(contacts.scale.x, contacts.scale.y))).r : float(0);
 
   // slabs: 0.9 x 0.6 m in running bond
-  const sp = byOpen ? p.add(nC.rg.sub(0.5).mul(0.009)).add(grit.rg.sub(0.5).mul(0.005)) : p;
+  const sp = byOpen ? p.add(nC.rg.sub(0.5).mul(0.009)).add(grit.ra.sub(0.5).mul(0.005)) : p;
   const sg = sp.mul(vec2(1 / 0.9, 1 / 0.6));
   const row = floor(sg.y);
   const sx = sg.x.add(row.mul(0.5)).add(hash(row.add(77)).mul(0.3));
@@ -60,7 +64,7 @@ export function makeWetGround(ctx: LookCtx, y = 0): WetGround {
   const jx = min(fract(sx), fract(sx).oneMinus()).mul(0.9);
   const jy = min(fract(sg.y), fract(sg.y).oneMinus()).mul(0.6);
   const distance = min(jx, jy);
-  const jd = byOpen ? distance.sub(smoothstep(0.58, 0.92, nC.a).mul(grit.g).mul(0.021)) : distance;
+  const jd = byOpen ? distance.sub(smoothstep(0.58, 0.92, nC.a).mul(grit.r).mul(0.021)) : distance;
   const joint = float(1).sub(smoothstep(byOpen ? 0.003 : 0.004, byOpen ? 0.013 : 0.016, jd));
   const lip = float(1).sub(smoothstep(0.008, 0.032, jd));
   // a few slabs cracked or replaced
@@ -101,7 +105,7 @@ export function makeWetGround(ctx: LookCtx, y = 0): WetGround {
   let alb: N = mix(stone, mix(vec3(0.02, 0.02, 0.02), vec3(0.03, 0.028, 0.026), dayG), max(joint, crack));
   if (byOpen) {
     // Grain, chippings and light caught by the lip surrounding each bed.
-    const tone = nB.b.mul(0.21).add(nC.r.mul(0.38)).add(grit.a.mul(0.47)).add(0.57);
+    const tone = nB.b.mul(0.16).add(nC.r.mul(0.26)).add(grit.r.mul(0.46)).add(0.57).sub(grit.b.mul(0.42));
     const worn = lip.mul(float(1).sub(joint)).mul(nC.b).mul(0.58).add(1);
     alb = alb.mul(tone).mul(worn).mul(sh3.mul(0.36).add(0.88));
   }
@@ -127,7 +131,7 @@ export function makeWetGround(ctx: LookCtx, y = 0): WetGround {
   if (byOpen) {
     const toward = step(jx, jy), slope = vec2(fract(sx).sub(0.5).mul(toward), fract(sg.y).sub(0.5).mul(toward.oneMinus()));
     const chip = lip.mul(joint.oneMinus()).mul(0.29).mul(gFade);
-    const gritN = grit.rg.sub(0.5).mul(0.11).mul(gFade);
+    const gritN = grit.ra.sub(0.5).mul(0.087).mul(gFade);
     nxz = nxz.add(slope.mul(chip).add(gritN).mul(pud.mul(-0.87).add(1)));
   }
   const Nw = normalize(vec3(nxz.x, 1, nxz.y));
@@ -162,10 +166,14 @@ export function makeWetGround(ctx: LookCtx, y = 0): WetGround {
   });
   const F = float(0.04).add(float(0.96).mul(pow(float(1).sub(nDotV), 4)));
   const gloss = mix(float(0.8), float(1), pud).mul(mix(float(0.35), float(1), ctx.wet)).mul(mix(float(1), byOpen ? mix(damp.mul(0.55).add(0.17), float(1.32), pud) : damp.mul(0.75).add(0.25), dayG));
-  const mirror = refl.clamp(0, 24).mul(F).mul(gloss);
+  // In the last few centimetres of a puddle the reflection blur samples
+  // beyond the base of the wall. Stop that strip of bright sky at the kerb.
+  const poolEdge = contact.mul(0.96).oneMinus();
+  const mirror = refl.clamp(0, 24).mul(F).mul(gloss).mul(poolEdge.mul(poolEdge));
 
   // stone seen by day is paler than stone seen by lamp
-  const open = ctx.day.openAt(P, vec3(0, 1, 0));
+  const open = ctx.day.openAt(P, vec3(0, 1, 0)).mul(contact.mul(0.72).oneMinus());
+  alb = alb.mul(contact.mul(0.42).oneMinus());
   mat.colorNode = alb.mul(mix(vec3(1), byOpen ? vec3(1.0, 0.86, 0.7) : vec3(1.8, 1.5, 1.2), dayG)).mul(open.mul(0.3).add(0.7));
   (mat as N).aoNode = open;
   mat.roughnessNode = clamp(rough, 0.03, 1);
