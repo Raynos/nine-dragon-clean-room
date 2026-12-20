@@ -1,0 +1,32 @@
+[
+  {
+    "garments": [
+      "cotton-shirt",
+      "market-apron"
+    ],
+    "presentation": "same actual armature instance after rebinding, unmodified standalone GLBs",
+    "action": "idle",
+    "phase": 0.52,
+    "identicalRestJointCount": 53,
+    "maximumRestMatrixElementDifference": 0,
+    "includedWearableHashes": {
+      "cotton-shirt": "68832f897e3a55a2837458c2faca415814515ec4a65baf374d40a4f34d4b6e64",
+      "market-apron": "1e49cbd3b45bb544985515e4da7272c84fc49fb4e97462557726dc28bfe92cb2"
+    }
+  },
+  {
+    "garments": [
+      "folded-sleeve-blouse",
+      "market-apron"
+    ],
+    "presentation": "same actual armature instance after rebinding, unmodified standalone GLBs",
+    "action": "walk",
+    "phase": 0.21,
+    "identicalRestJointCount": 53,
+    "maximumRestMatrixElementDifference": 0,
+    "includedWearableHashes": {
+      "folded-sleeve-blouse": "ad0b3d7a0e42ecca2c768cae382fe02700e6612f54d0542768e0b4cb16c0bf4a",
+      "market-apron": "1e49cbd3b45bb544985515e4da7272c84fc49fb4e97462557726dc28bfe92cb2"
+    }
+  }
+]
