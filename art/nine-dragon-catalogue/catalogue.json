@@ -26858,7 +26858,11 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-morning-gate",
       "status": "canonical target remaster / source checkpoint",
       "preview": "previews/ultra-morning-gate-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-morning-gate-2.webp",
+        "previews/ultra-morning-gate-3.webp",
+        "previews/ultra-morning-gate-4.webp"
+      ]
     },
     {
       "name": "Pear Garden Orchard Court: canonical finish",
@@ -26866,7 +26870,10 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pear-orchard-court",
       "status": "canonical target remaster / source checkpoint",
       "preview": "previews/ultra-pear-orchard-court-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-pear-orchard-court-2.webp",
+        "previews/ultra-pear-orchard-court-3.webp"
+      ]
     },
     {
       "name": "Morning Willow Clinic: Taiping Ward canonical interiors",
