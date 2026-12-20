@@ -5,6 +5,8 @@ import { G_SHELL, G_VEIL, G_WORLD, type Physics } from '../src/core/physics';
 import { fromCar } from '../src/core/rides';
 import { CARS, seats } from '../src/course/car-plan';
 import { FLOORS, onFloor } from '../src/ground/atlas';
+import { STREET } from '../src/ground/stack';
+import { shopApron } from '../src/look/street-plan';
 import { stackRail } from '../src/ground/stack-rail';
 import { Skin } from '../src/cityscape/faces';
 import { M } from '../src/metrics';
@@ -36,6 +38,37 @@ it('places the eye over the Archive stairs and routes both dry walks above the w
     expect(nav.path(lower,landing)).toBeTruthy();
     expect(nav.path(landing,lower)).toBeTruthy();
   }
+});
+
+it('stays outside all six shop awnings with both shoulders across the road', () => {
+  const {phys}=world, lens={x:0,y:0,z:0};
+  for(const shop of STREET.shops) {
+    const {x,y,wall,out,id}=shop;
+    const edge=wall+shopApron(id)*out;
+    const feet={x,y:y+.03,z:edge+out*2.7};
+    const yaw=out>0 ? Math.PI : 0;
+    for (const ratio of aspect) for(const rise of [0,.42]) {
+      const camera=new SpringCamera(phys);
+      const tag=JSON.stringify({id,ratio,rise});
+      // The pitch carries the lens through the valance, even though the
+      // path at eye level under the hood remains open.
+      camera.probe(feet,ratio,yaw,-.41,lens,rise);
+      expect((lens.z-edge)*out,tag).toBeGreaterThan(.14);
+      expect(phys.cast(x,y+2.33,edge,0,1,0,1.2,G_VEIL),tag).toBeTruthy();
+      expect(phys.cast(x,y+1.65,edge+out*.43,0,0,-out,.83,G_VEIL),tag).toBeNull();
+    }
+  }
+});
+
+it('keeps the portrait melee lens in front of the noodle counter at the first stair', () => {
+  const feet={x:-101,y:250.02986,z:-28};
+  const camera=new SpringCamera(world.phys);
+  camera.yaw=3.150054;
+  camera.pitch=-.230436;
+  camera.shot.rise=.2;
+  for(let i=0;i<36;i++)camera.update(1/30,feet,402/874);
+  expect(camera.heroShown).toBe(true);
+  expect(camera.eye.z,JSON.stringify(camera.eye)).toBeGreaterThan(-30.76);
 });
 
 it('stays in front of the steamer baskets looking out along Warm Row', () => {

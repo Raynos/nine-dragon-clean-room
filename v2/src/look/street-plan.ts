@@ -31,6 +31,9 @@ export const STREET_DOORS = [
 /** Centre of a Covered Road bench from the operator's toes, in metres. */
 export const HATCH_REACH = .706;
 export type Trade = 'noodles' | 'radio' | 'mei' | 'tea' | 'produce' | 'laundry';
+/** Projection of the canvas and its hanging sign from the wall. The
+ * cloth mesh and the camera use the same opening on all six frontages. */
+export const shopApron = (id:Trade) => id === 'noodles' ? 2.24 : id === 'laundry' ? .52 : 1.16;
 export interface StreetShop extends Vec {
   id: Trade;
   /** yaw looks from behind the counter into the street */

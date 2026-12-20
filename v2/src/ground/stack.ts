@@ -1,7 +1,7 @@
 // The walked stack. Presentation, story, navigation and physics read the same
 // surfaces. Colliders are baked before shipping rather than sampling on a phone.
 import type { Vec } from '../core/hook';
-import { coveredRoadAt, STREET_ID } from '../look/street-plan';
+import { coveredRoadAt, shopApron, STREET_ID } from '../look/street-plan';
 import { Build, type P3, type Span } from '../places/build';
 import type { Court, PlaceDef, Road } from '../places/types';
 import { HandCity } from './city';
@@ -143,6 +143,14 @@ function definition(district: District): PlaceDef {
     if (district === 'square') {
       // The street kit is drawn separately. Only collisions and anchors belong here.
       for (const box of STREET.boxes) b.parts.push({ ...box, ghost: true });
+      // The fabric, steel valance and projecting sign are all in the
+      // street kit. The camera must stop before the sign on a high swing
+      // and still be able to look under it from inside the shop.
+      for (const {x,y,id,out,wall,width} of STREET.shops) {
+        const apron=shopApron(id);
+        b.screen([x-width/2+.04,x+width/2-.04], [y+2.625,y+3.34],
+          [wall+out*(apron-1.05),wall+out*(apron+.147)]);
+      }
       b.anchors.push(...STREET.anchors);
       square(b);
       switchHouse(b);

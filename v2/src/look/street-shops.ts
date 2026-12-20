@@ -1,7 +1,7 @@
 // Working rooms. Each one has the counter and the two aisles from street-plan.
 // Local x runs along the counter, +z points out into the street.
 import { Geo, S, V3, xform, type KitChunk, type Look } from './index';
-import { HATCH_REACH, type Trade } from './street-plan';
+import { HATCH_REACH, shopApron, type Trade } from './street-plan';
 import { shopFit, type Trade as Stock } from './wares';
 import { HATCH, worktop } from './worktop';
 import { rng } from './rng';
@@ -147,7 +147,7 @@ export function streetShop(look: Look, chunk: KitChunk, s: ShopSpace, Y: number,
     pendant(g, u, 3.27, -1.75, 0.73, cold);
     light(u, 2.26, -1.58, 10, 4.6);
   }
-  const apron = id === 'noodles' ? 2.24 : id === 'laundry' ? 0.52 : 1.16;
+  const apron = shopApron(id);
   cloth.at(x, y, wall, yaw);
   awning(cloth, 0, 3.16, apron - 1.05, width - 0.08, 1.07, fit.paint, id === 'noodles' || id === 'produce');
   cloth.pop();
