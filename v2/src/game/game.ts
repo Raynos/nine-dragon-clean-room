@@ -611,7 +611,13 @@ export class Game {
     b.age = 0; b.choices = null; b.pick = 0;
     if (!beat) { this.box = null; this.closedAt = this.time; this.hush?.(); return b.done(); }
     if (typeof beat === 'object' && 'if' in beat) { b.left.unshift(...(this.log.flag(beat.if) ? beat.say : beat.or ?? [])); return this.next(); }
-    if (typeof beat === 'object') { b.choices = beat.choose; return; }
+    if (typeof beat === 'object') {
+      b.choices = beat.choose;
+      // The choice was kept even if the spoken response was interrupted.
+      const made = beat.choose.findIndex(c => c.flag && this.log.flag(c.flag));
+      if (made >= 0) this.choose(made);
+      return;
+    }
     b.now = words(beat);
     const p = PEOPLE.find((x) => x.id === b.now!.who);
     if (p) b.who = p.id; // the camera turns to whoever speaks

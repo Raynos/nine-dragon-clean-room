@@ -226,6 +226,10 @@ export class Boss {
   }
   private get turns(): number { return TIMES[this.plan?.parts[this.part].turn ?? 'cape']; }
   private key(f: Foe): string { return `${f.den}|${f.kind.id}`; }
+  /** Restore a reached exchange before its combatant is spawned. */
+  rememberPart(kind: KindId, den: string, part: number): void {
+    if (bossPlan(kind, den)?.parts[part]) this.reached.set(`${den}|${kind}`, part);
+  }
   /** as if nobody had ever met him */
   forget(): void { this.reached.clear(); this.choices.clear(); this.clear(); }
 

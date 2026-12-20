@@ -11,6 +11,7 @@ import type { Offer } from './chapter';
 import { storyWave } from './encounters';
 
 export const HAN = 'west-market:han', AMBUSH = 'west-market:carp';
+const HAN_SECOND = 'han-second-exchange';
 export const STALL = vec(world([-49.6, -12, 24.32]));
 export const WEIGHTS = [vec(world([-52.5, -12, 18.82])), vec(world([-42.31, -12, 21.42]))];
 export const PUMPS = TANKS.map((t) => ({ ...t, flag: 'valve-' + t.id, pos: vec(world(t.at)) }));
@@ -20,7 +21,7 @@ const ROPES = ['weight-west', 'weight-east'];
 const distance = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 export const POLE_FLAGS = [
   ...PUMPS.map((p) => p.flag), ...ROPES, 'pump-hint', 'market-quiet', 'market-assault', 'market-clear',
-  'han-stall', 'han-delayed', 'han-weight',
+  'han-stall', 'han-delayed', 'han-weight', HAN_SECOND,
 ] as const;
 
 export class MarketRun {
@@ -28,6 +29,7 @@ export class MarketRun {
   private readonly stall;
   private resolved = false;
   constructor(private g: Game) {
+    if (g.log.flag(HAN_SECOND)) g.fight.boss.rememberPart('red_pole', HAN, 1);
     this.stall = g.log.flag('han-stall') ? null : g.fight.phys.addStatic([
       { x: STALL.x, y: STALL.y + .59, z: STALL.z, hx: 1.51, hy: .59, hz: .64 },
     ]).collider(0);
@@ -61,6 +63,7 @@ export class MarketRun {
 
   tick(): void {
     const { g } = this, { log, hero, fight } = g;
+    if (fight.boss.foe?.den === HAN && fight.boss.part === 1) log.raise(HAN_SECOND);
     if (log.flag('han-answered') && !this.resolved) {
       this.resolved = fight.boss.resolve(log.flag('han-spared') ? 'spare' : 'finish', HAN);
     }

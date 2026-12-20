@@ -73,7 +73,7 @@ export function read(raw: string | null): Loaded | 'newer' | null {
   try { file = bag(JSON.parse(raw)); } catch { return null; }
   if (typeof file.v !== 'number') return null;
   if (file.v > VERSION) return 'newer';
-  if (file.v !== VERSION || !file.state || typeof file.state !== 'object') return null;
+  if (file.v !== VERSION || !file.state || typeof file.state !== 'object' || Array.isArray(file.state)) return null;
   const s = bag(file.state), p = bag(s.progress), q = bag(s.quests), on = bag(q.on), steps = bag(file.steps), spot = bag(s.spot), at = bag(spot.at);
   const save = freshSave(), fresh = newProgress();
 

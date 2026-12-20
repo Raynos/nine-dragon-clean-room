@@ -37,7 +37,7 @@ describe('a kept game', () => {
     expect(loaded(write(s)).save.progress).toEqual(s.progress);
   });
   it('is nothing when there is nothing to read, and a newer build’s is left alone', () => {
-    for (const raw of [null, '', '{', 'null', '[]', '"x"', '{"v":1}', '{"v":"1","state":{}}', '{"v":0,"state":{}}', '{"v":1,"state":[]}'.replace('[]', 'null')]) expect(read(raw), String(raw)).toBe(null);
+    for (const raw of [null, '', '{', 'null', '[]', '"x"', '{"v":1}', '{"v":"1","state":{}}', '{"v":0,"state":{}}', '{"v":1,"state":[]}', '{"v":1,"state":null}']) expect(read(raw), String(raw)).toBe(null);
     const raw = edit((f) => { f.v = 99; }), s = shelf(raw), k = new Keeper(s);
     expect(k.load()).toBe(null);
     expect(k.keep(freshSave())).toBe(false);
