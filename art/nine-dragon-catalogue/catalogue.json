@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T22:37:12.270030+00:00",
+  "updated": "2026-12-20T22:39:13.383619+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -11596,10 +11596,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/family-lounge",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ferry-day-family-keepsake-v2",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/family-lounge"
+      ]
     },
     {
       "id": "rail-carriage.sliding-carriage-door-assembly",
@@ -27147,10 +27150,20 @@
   ],
   "packs": [
     {
-      "name": "Copperfin · shared kitchen hanging pan rack V2",
-      "desc": "Exact old three ladles and boards isolated without changing counter cookware. Rebuilt as independent wall rail with hammered copper wok, square rolled pan, two-fish enamel skillet and woven-wire skimmer. Actual 54/31/58mm vessel interior depth, native skimmer gap/hoop controls and all three wooden handle eyelet rays; both original mount shoes contact wall at +170mm. Near 62,844 /mid 20,176 tris, five separable nodes sharing PBR material, deterministic and Khronos clean. One rack target, not counted as individual cookware; no in-game claim.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-copperfin-pan-rack-v2",
+      "name": "Ferry Day · family keepsake shelf V2",
+      "desc": "Existing domestic shrine shelf revisited as an original illustrated family ferry print, carved darkwood, plum-embroidered silk and open ruby votives. Removed 2,614 old positive-X shelf triangles, preserving 3,748 original other room-module triangles and east wall placement. Native image opening 9/9, 15–17mm frame depth, two open votives and 8 real open corbel sightlines. Near 23,464/mid 11,716 tris, 5 batches/27 primitives, deterministic and Khronos clean. Standalone art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ferry-day-family-keepsake-v2",
       "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-ferry-day-family-keepsake-v2-1.webp",
+      "morePreviews": []
+    },
+    {
+      "name": "Copperfin · shared kitchen hanging pan rack V2",
+      "desc": "V2.1 corrects whole-component isolation: 3,332 old rail/board/ladle triangles replaced without changing counter cookware; same model bytes. Use the V2.1 placement source/runtime ZIP, not initial docs. Rebuilt as independent wall rail with hammered copper wok, square rolled pan, two-fish enamel skillet and woven-wire skimmer. Actual 54/31/58mm vessel interior depth, native skimmer gap/hoop controls and all three wooden handle eyelet rays; both original mount shoes contact wall at +170mm. Near 62,844 /mid 20,176 tris, five separable nodes sharing PBR material, deterministic and Khronos clean. One rack target, not counted as individual cookware; no in-game claim.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-copperfin-pan-rack-v2",
+      "status": "V2.1 placement correction / earlier source preserved",
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-copperfin-pan-rack-v2-1.webp",
