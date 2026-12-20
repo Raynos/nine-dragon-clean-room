@@ -92,6 +92,28 @@ describe('the through train as drawn', () => {
       }
     }
   });
+
+  it('wedges only the rear platform threshold until the jam releases', async () => {
+    const place = await rig(), r = new Ride(place.phys, spec);
+    const k = spec.platforms.findIndex(p => p.district === 'station'), p = spec.platforms[k];
+    const rear = new Carriage(new THREE.Scene(), new THREE.MeshBasicNodeMaterial(), 2, false);
+    const wedge = rear.group.getObjectByName('Seized tread')!;
+    const bot = new Bot(place, { x: 1, y: 50.05, z: 0 });
+    r.load({ at: spec.stops[k].id, reached: [], shut: [] });
+    expect(wedge.visible).toBe(false);
+    expect(r.jamDoor(2, p.door)).toBe(true);
+    for (let i = 0; i < 70; i++) { r.tick(bot.hero); place.phys.step(); }
+    rear.update(r, spec.stops[k].at, 1);
+    rear.group.updateMatrixWorld();
+    expect(r.doorAt[2][p.door]).toBeCloseTo(0.35);
+    expect(wedge.visible).toBe(true);
+    const a = wedge.getWorldPosition(new THREE.Vector3());
+    expect(p.sideX * (a.x - p.at[0]) + p.sideZ * (a.z - p.at[2])).toBeCloseTo(HALF.x + 0.026, 4);
+    expect(rear.group.getObjectByName('Rear inspection hatch')!.position.z).toBe(-2.6);
+    r.releaseDoor();
+    rear.update(r, spec.stops[k].at, 1);
+    expect(wedge.visible).toBe(false);
+  });
 });
 
 describe('Goods Yard laundry rack', () => {
