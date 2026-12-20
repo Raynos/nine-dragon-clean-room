@@ -265,7 +265,7 @@ export function shopFit(g: Geo, o: { wide: number; deep: number; c0: number; c1:
   } else if (trade === 'food') {
     row(0.8, 0.36, (x, v) => { for (let j = 0, n = r.int(2, 4); j < n; j++) g.color(0.56, 0.53, 0.46).surf(S.tile).cyl(0.09, 0.12, 0.05, 6, x, v + j * 0.045, sz, 'y', false); });
     jars(1.42); tins(2.04);
-    // the pot on its ring, steamers, bowls; roast meats on the rail
+    // The pot on its ring, steamers, bowls and the cook's tools.
     const px = c0 + 0.42;
     g.color(0.1, 0.1, 0.1).surf(S.bareMetal).cyl(0.24, 0.24, 0.1, 8, px, top, cz, 'y', false);
     col(g, ZINC).lathe([[0.2, 0.1], [0.27, 0.16], [0.27, 0.4], [0.29, 0.4], [0.29, 0.43], [0.1, 0.48], [0, 0.49]], light ? 8 : 12, px, top, cz);
@@ -273,7 +273,41 @@ export function shopFit(g: Geo, o: { wide: number; deep: number; c0: number; c1:
     steam = [px, top + 0.55, cz];
     on('pale', px + 0.75, 0.56, 0.3, 0.5);
     if (cl > 2.2) on(r.pick(['red', 'gold', 'ochre']), c1 - 0.5, 0.6, 0.24, 0.4);
-    hang(0.3, (x, i) => { col(g, ([[0.36, 0.11, 0.04], [0.44, 0.15, 0.05], [0.3, 0.09, 0.035]] as RGB[])[i % 3]).surf(S.lacquer).sphere(0.1, x, ry - 0.36, rz, light ? 5 : 7, light ? 3 : 5, i % 4 === 3 ? 1.5 : 2.3, 1, 0.66); g.color(0.1, 0.1, 0.1).surf(S.bareMetal).box(0.012, 0.14, 0.012, x, ry - 0.07, rz, PY | NY); });
+    hang(0.46, (x, i) => {
+      const wok = i % 4 === 1, ladle = i % 4 === 2, skimmer = i % 4 === 0;
+      const length = (wok ? 0.305 : 0.414) + Math.sin(i * 6.88) * 0.077;
+      g.at(x, ry, rz, 0.28 * Math.sin(i * 4.75), 0.09 * Math.cos(i * 9.7), 0.06 * Math.sin(i * 2.1));
+      const V = THREE.Vector3;
+      g.color(0.16, 0.14, 0.12).surf(S.bareMetal);
+      if (light) g.box(0.016, 0.112, 0.016, 0, -0.042, 0);
+      else g.tube([new V(0, -0.016, 0.02), new V(0, 0.02, 0.02), new V(0, 0.02, -0.02), new V(0, -0.032, -0.02), new V(0, -0.054, 0), new V(0, -0.081, 0)], 0.0075, 4);
+      const grip = wok ? 0.026 : 0.019;
+      col(g, i % 3 ? DARK : BAMBOO).surf(S.timber).cyl(grip, grip * 1.16, 0.17, 6, 0, -0.242, 0, 'y', true);
+      col(g, ZINC, 0.56).surf(S.bareMetal).cyl(grip * 1.09, grip * 1.09, 0.024, 6, 0, -0.25, 0, 'y', false);
+      g.box(wok ? 0.04 : 0.022, length - 0.211, 0.014, 0, -(length + 0.237) / 2, 0);
+      if (wok || ladle) {
+        const r = wok ? 0.157 : 0.076, d = wok ? 0.085 : 0.052;
+        // Burnished lip around a blackened wok. Turn one ladle bowl out.
+        g.at(0, -length - r * 0.93, 0, 0, ladle && i > 4 ? -1.54 : 1.5);
+        col(g, ZINC, wok ? 0.115 : 0.49).lathe([[0, -d], [r * 0.53, -d * 0.9], [r, 0], [r * 0.95, 0], [r * 0.5, -d * 0.8], [0, -d * 0.89]], light ? 8 : 14);
+        if (!light) col(g, ZINC, 0.61).lathe([[r * 1.01, -0.009], [r * 1.02, 0.001], [r * 0.95, 0.001]], 14);
+        g.pop();
+      } else if (skimmer) {
+        for (const r of light ? [0.118, 0.066] : [0.118, 0.096, 0.074, 0.052, 0.03]) {
+          const n = light ? 7 : 11, wire = Array.from({ length: n + 1 }, (_, j) => new V(r * Math.sin(j * Math.PI * 2 / n), -length - 0.116 + r * Math.cos(j * Math.PI * 2 / n), (r - 0.118) * 0.52));
+          g.tube(wire, r < 0.1 ? 0.003 : 0.0065, 3);
+        }
+        const p = new V(0, -length - 0.116, -0.062);
+        for (const a of [0, 1.57]) {
+          const u = new V(0.118 * Math.sin(a), 0.118 * Math.cos(a), 0);
+          g.tube([p.clone().add(u).setZ(0), p, p.clone().sub(u).setZ(0)], 0.004, 3);
+        }
+      } else {
+        g.at(0, -length - 0.057, 0, 0, 0.29).box(0.088, 0.126, 0.008, 0, 0, 0);
+        col(g, ZINC).box(0.094, 0.009, 0.006, 0, -0.063, 0).pop();
+      }
+      g.pop();
+    });
   } else if (trade === 'iron') {
     // pans on the wall, kettles and tins on the shelves, buckets over them, pots on the rail
     tins(0.8);
