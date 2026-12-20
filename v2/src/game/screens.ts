@@ -1,5 +1,8 @@
 // Four of the full screens, and what the pause is for: who the Courier is by now, what they have, what they can do, what
 // has been, and the settings. The frame round them is ui/screen.ts; the map is its own.
+import { callBack, calls, readCall, unread, unreadCount } from '../chapter/calls';
+import type { District } from '../ground/atlas';
+import { callSheet } from './call-sheet';
 import { SKILLS } from '../combat/skills';
 import { heroHp } from '../combat/balance';
 import { RULES, WEAPONS, WEAPON_ORDER, weaponAt, weaponLevel, type WeaponId } from '../combat/data';
@@ -265,24 +268,47 @@ export function gameScreens(g: Game, desk: Desk): void {
   });
   addScreen({
     id: 'log', name: 'Log', zh: '日誌', icon: ICONS.log, key: 'log',
-    open(body) {
-      let page = 'log', foe: string | null = null;
+    open(body, start) {
+      let page = start ?? 'log', caller: District | undefined, foe: string | null = null;
       const draw = (): void => {
         const listY = body.querySelector('.foe-index')?.scrollTop ?? 0;
+        if (page === 'calls' && g.chapter) {
+          caller ??= calls(g).find(d => unread(g,d)) ?? calls(g)[0];
+          if (caller) readCall(g,caller);
+        }
+        const count = g.chapter && unreadCount(g);
         const tab = (id: string, name: string) => `<button data-journal="${id}" aria-pressed="${page === id}">${name}</button>`;
         const tabs = g.bestiary || g.chapter
-          ? `<div class="journal-nav" role="group" aria-label="Journal pages">${tab('log','Log')}${g.chapter ? tab('book','Delivery book') : ''}${g.bestiary ? tab('bestiary','Bestiary') : ''}</div>` : '';
-        const content = page === 'bestiary' && g.bestiary ? bestiarySheet(g.bestiary.entries, foe)
+          ? `<div class="journal-nav" role="group" aria-label="Journal pages">${tab('log','Log')}${g.chapter ? tab('book','Delivery book') : ''}${g.chapter ? tab('calls','Radio' + (count ? ' · ' + count : '')) : ''}${g.bestiary ? tab('bestiary','Bestiary') : ''}</div>` : '';
+        const content = page === 'calls' && caller ? callSheet(g,caller)
+          : page === 'bestiary' && g.bestiary ? bestiarySheet(g.bestiary.entries, foe)
           : page === 'book' && g.chapter ? bookSheet(g.chapter) : logSheet(g);
         body.innerHTML = g.chapter ? `<div class="ledger">${tabs}${content}</div>` : tabs + content;
         const list = body.querySelector('.foe-index');
         if (list) list.scrollTop = listY;
+        const station = body.querySelector<HTMLElement>('.callers [aria-pressed=true]');
+        if (station) {
+          const band = station.parentElement!;
+          band.scrollLeft = station.offsetLeft + (station.offsetWidth - band.clientWidth) / 2;
+          band.scrollTop = station.offsetTop + (station.offsetHeight - band.clientHeight) / 2;
+        }
       };
       draw();
       body.addEventListener('click', (e) => {
         const button = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
         if (!button) return;
-        const { quest, tape, journal, enemy } = button.dataset;
+        const { quest, tape, journal, enemy, answer } = button.dataset;
+        if (button.dataset.caller) {
+          caller = button.dataset.caller as District;
+          draw();
+          body.scrollTop = 0;
+          if (!touch()) body.querySelector<HTMLButtonElement>('.callers [aria-pressed=true]')?.focus();
+        }
+        if (caller && (answer === 'radio' || answer === 'board' || answer === 'listen')) {
+          closeScreen();
+          callBack(g,caller,answer === 'listen' ? undefined : answer);
+          return;
+        }
         if (journal) {
           page = journal;
           draw();

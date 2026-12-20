@@ -1,5 +1,7 @@
 // The game round the fight: the first slice from a fresh start to its last scene. No renderer and no page: the
 // tests and the bot play exactly this. The page (play.ts) feeds it the buttons, draws what it says, and saves it.
+import { queueCall } from '../chapter/calls';
+import { CALL_LINES } from '../chapter/script';
 import { Directions } from '../chapter/directions';
 import { Connections } from '../chapter/connections';
 import { Chapter } from '../chapter/chapter';
@@ -751,7 +753,8 @@ export class Game {
    * give the whole tape priority over incidental chatter, retaining both. */
   recording(lines: readonly LineRef[]): void {
     if (!lines.length) return;
-    this.queue.unshift(...lines);
+    if (Object.hasOwn(CALL_LINES,lines[0])) this.queue = queueCall(this.queue,this.saying?.id,lines);
+    else this.queue.unshift(...lines);
     if (!this.saying && !this.box && !this.framed && !this.shop) this.speakLine(this.queue.shift());
   }
   bark(id: LineRef, now = false): void {

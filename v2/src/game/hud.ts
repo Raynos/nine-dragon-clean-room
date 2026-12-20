@@ -9,6 +9,8 @@ import type { Foe } from '../foes/foe';
 import { PLATFORMS } from '../ground/stack-rail';
 import { vec } from '../ground/city';
 import { ORDER } from '../ground/atlas';
+import { unreadCount } from '../chapter/calls';
+import { aerial } from './call-sheet';
 import { RECEIVERS } from '../chapter/receiver';
 import { districtShops } from '../chapter/vendors';
 import { LAUNDRY_LIMIT } from '../chapter/laundry';
@@ -50,6 +52,8 @@ export class GameHud {
   private readonly el: Record<'goal' | 'mark' | 'markText' | 'hint' | 'bark' | 'press' | 'note' | 'talk' | 'said' | 'picks' | 'test' | 'banner' | 'shop', HTMLElement>;
   private readonly coins: HTMLElement;
   private readonly counter: Counter;
+  private readonly radio: HTMLButtonElement;
+  private radioAt = 0;
   private readonly find: HTMLElement;
   private last: Record<string, string> = {};
   private readonly v = new THREE.Vector3();
@@ -73,6 +77,12 @@ export class GameHud {
     document.body.append(this.root);
     const $ = (s: string): HTMLElement => this.root.querySelector<HTMLElement>(s)!;
     this.el = { goal: $('.goal'), mark: $('.mark'), markText: $('.mark span'), hint: $('.hint'), bark: $('.bark'), press: $('.press'), note: $('.note'), talk: $('.talk'), said: $('.said'), picks: $('.picks'), test: $('.test'), banner: $('.banner'), shop: $('.shop') };
+    this.radio = document.createElement('button');
+    this.radio.hidden = true;
+    this.radio.className = 'radio-badge';
+    this.radio.innerHTML = aerial + '<b></b>';
+    this.radio.addEventListener('click', () => { this.radio.blur(); openScreen('log','calls'); });
+    if (g.chapter) this.root.append(this.radio);
     this.counter = new Counter(this.el.shop, g);
     this.coins = $('.coins');
     this.el.test.textContent = test;
@@ -348,6 +358,20 @@ export class GameHud {
     // (a note to read goes first: one thing at a time)
     const free = !box && !g.shop && !g.framed && !g.note;
     // (what was read and then had to make way has been said: it does not come back and say it again)
+    if (g.chapter) {
+      if (g.time >= this.radioAt) {
+        this.radioAt = g.time + .35;
+        const count = unreadCount(g);
+        if (this.radio.dataset.unread !== String(count)) {
+          this.radio.dataset.unread = String(count);
+          this.radio.lastElementChild!.textContent = String(count);
+          this.radio.title = count === 1 ? 'Radio · 1 new call' : `Radio · ${count} new calls`;
+          this.radio.setAttribute('aria-label',this.radio.title);
+        }
+      }
+      const visible = free && !big && !g.fight.fighting && !f.down && g.time > 7 && Number(this.radio.dataset.unread) > 0;
+      if (this.radio.hidden === visible) this.radio.hidden = !visible;
+    }
     if (big && free) big.seen += dt;
     if (big && ((free && (big.left -= dt) <= 0) || (!free && big.seen > READ))) this.banners.shift();
     this.offer(dt, free && !big, touch);

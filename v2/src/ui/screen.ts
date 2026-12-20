@@ -20,7 +20,7 @@ export interface Screen {
   /** the deed whose key opens it, and closes it again */
   readonly key?: Deed;
   /** each time it is shown, with an empty sheet that scrolls by itself */
-  open(body: HTMLElement): void;
+  open(body: HTMLElement, page?: string): void;
   /** it is left, for another tab or for the game */
   close?(): void;
   /** a key while it is shown: true when the screen has used it. Up and down go through its buttons otherwise */
@@ -50,7 +50,7 @@ const listed = (): Screen[] => ORDER.flatMap((id) => screens.get(id) ?? []);
 function tabs(): void {
   root!.querySelector('nav')!.innerHTML = listed().map((s) => `<button role="tab" data-tab="${s.id}" aria-selected="${s === now}"><svg viewBox="0 0 24 24" aria-hidden="true">${s.icon}</svg><span>${s.name}</span>${s.key && !document.body.classList.contains('touch') ? `<kbd>${keyName(settings.keys[s.key])}</kbd>` : ''}</button>`).join('');
 }
-function show(s: Screen): void {
+function show(s: Screen, page?: string): void {
   now?.close?.();
   now = s;
   // Activities at a physical socket cannot be reopened from the pause menu.
@@ -63,14 +63,14 @@ function show(s: Screen): void {
   root!.setAttribute('aria-label', s.name);
   root!.querySelector('h2')!.innerHTML = `${s.name} <b lang="zh-Hant">${s.zh}</b>`;
   tabs();
-  s.open(body);
+  s.open(body, page);
 }
 
 /** Opens the frame at this screen, or at the one it was last on; while it is open, goes to that tab. False when it may not */
-export function openScreen(id?: ScreenId): boolean {
+export function openScreen(id?: ScreenId, page?: string): boolean {
   const s = screens.get(id ?? last ?? ORDER[0]) ?? listed()[0];
   if (!s) return false;
-  if (root) { if (s !== now) show(s); return true; }
+  if (root) { if (s !== now || page) show(s, page); return true; }
   if (!behind.may()) return false;
   from = document.activeElement as HTMLElement | null;
   root = document.createElement('dialog');
@@ -89,7 +89,7 @@ export function openScreen(id?: ScreenId): boolean {
   since = performance.now();
   behind.hold(true);
   root.showModal();
-  show(s);
+  show(s, page);
   if (document.body.classList.contains('touch')) (document.activeElement as HTMLElement | null)?.blur(); else root.querySelector<HTMLElement>('[aria-selected=true]')?.focus({ preventScroll: true });
   return true;
 }

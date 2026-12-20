@@ -614,3 +614,43 @@ export const DAY_OFF_LINES = {
   'you.page-boat': ['courier', '[a small private smile in spite of things] We’d have sunk straight to the bottom.'],
   'you.page-no': ['courier', '[as if practising, suddenly difficult] No. Not tomorrow.'],
 } as const;
+
+// Neighbours on the courier band. These calls only point to places. The
+// original inspection tapes still have to be found and tuned on the street.
+export const CALL_LINES = {
+  'radio.square-call': ['mei', '[a little out of breath] Anybody passing the tailor? A man on the roof just read out my address.'],
+  'radio.square-find': ['courier', '[listening hard] Can you still hear him?'],
+  'radio.square-tip': ['mei', '[quietly] Every time he speaks the pigeons fly up. Try the radio on their roof.'],
+  'radio.square-work': ['courier', '[companionable] I’ve got a hand free. Anybody need a lift?'],
+  'radio.square-job': ['mei', '[fond, a smile in her voice] Check the work board. Mrs Lam likes a little company on the way home.'],
+
+  'radio.station-call': ['pang', '[muttering, then leaning in] Is this lost property? I’ve got a biscuit tin that rattles.'],
+  'radio.station-find': ['courier', '[amused] Have you tried opening it?'],
+  'radio.station-tip': ['pang', '[aghast] I did. I put the whole report on the set at the west end of the platform.'],
+  'radio.station-work': ['courier', '[lightly] Anything missing from dispatch?'],
+  'radio.station-job': ['pang', '[very formal, then drops his voice] We post losses on the board. If you see a key on there, that was me.'],
+
+  'radio.market-call': ['ho', '[loud over a busy kitchen] Courier! How old would you say a kid is if a boot fits in your palm?'],
+  'radio.market-find': ['courier', '[curious] How big are your hands?'],
+  'radio.market-tip': ['ho', '[barks a laugh] Fair point. Listen to the recording on the landing above the goldfish.'],
+  'radio.market-work': ['courier', '[cheeky] Got anything heavier for me?'],
+  'radio.market-job': ['ho', '[delighted with the joke] Ask at the work board. The scale weights are worth their weight in fish.'],
+
+  'radio.steps-call': ['fei', '[trying to stay calm] If you see a lift with the number scraped off, call me. Please.'],
+  'radio.steps-find': ['courier', '[gently] Where can I hear what happened?'],
+  'radio.steps-tip': ['fei', '[careful to keep his voice steady] The herb sellers let me use their radio. I left a message in the court.'],
+  'radio.steps-work': ['courier', '[thoughtfully] Who keeps track of the freight?'],
+  'radio.steps-job': ['fei', '[flat and precise] Everything gets a tag. Lose one and they put a price on it at the work board.'],
+
+  'radio.ward-call': ['diver', '[a little breathless, delighted] You know how long a phone can ring underwater? Longer than I can hold my breath.'],
+  'radio.ward-find': ['courier', '[intrigued] Did you answer it?'],
+  'radio.ward-tip': ['diver', '[softly] I got her on tape. Try the old set in the shared kitchen.'],
+  'radio.ward-work': ['courier', '[concerned] Is there a way to get the water out?'],
+  'radio.ward-job': ['diver', '[wry] With a pump, if we can keep a handle on it. Check the notices on the board.'],
+
+  'radio.vein-call': ['yee', '[pleased, confidential] I can make a whole street speak at once. Takes a good length of wire.'],
+  'radio.vein-find': ['courier', '[curious] How much wire are we talking about?'],
+  'radio.vein-tip': ['yee', '[grinning, conspiratorial] About a train length. I left instructions on the radio up on the family ledge.'],
+  'radio.vein-work': ['courier', '[helpfully] Need any tools down there?'],
+  'radio.vein-job': ['yee', '[fond exasperation] Look at the work board. Half our pay goes to getting the same wrench back.'],
+} as const;
