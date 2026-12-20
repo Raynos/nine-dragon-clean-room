@@ -544,6 +544,12 @@ export class PlaceLook {
       const actor = this.speaker ?? this.hero;
       this.look.lightActor(actor?.visible ? actor.getWorldPosition(this.speakerFeet) : null,
         { power: 18 - this.adaptation * 14, height: this.speaker ? this.speakerHeight : 1.7 });
+      if (this.look.post) {
+        const cam = this.page.view.camera;
+        this.speakerFeet.y += this.speakerHeight - 0.12;
+        const d = this.speaker?.visible ? -this.speakerFeet.applyMatrix4(cam.matrixWorldInverse).z : 0;
+        this.look.post.focus.value = d > 0 && d < 4.6 ? d : 0;
+      }
     }
     this.look.day.far(this.page.renderer, this.heroAt, this.blocks, this.veils);
     this.street?.update(t);

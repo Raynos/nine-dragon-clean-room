@@ -6,8 +6,9 @@
 import * as THREE from 'three/webgpu';
 import {
   pass, mrt, output, velocity, normalView, packNormalToRGB, unpackRGBToNormal, sample, renderOutput, vec3, vec4, float, uniform,
-  screenUV, mix, smoothstep, dot, max, length, hash, luminance,
+  screenUV, mix, smoothstep, dot, max, length, hash, luminance, Fn, vec2,
 } from './tsl';
+import { If, screenSize } from 'three/tsl';
 import { ao } from 'three/addons/tsl/display/GTAONode.js';
 import { traa } from 'three/addons/tsl/display/TRAANode.js';
 import { bloom } from 'three/addons/tsl/display/BloomNode.js';
@@ -23,6 +24,9 @@ export interface Post {
   exposure: N;
   /** how far the day's tones are pulled apart about the middle, 0 for the night's own curve */
   depth: N;
+  /** Distance in metres along the optical axis to the active speaker.
+   * Zero disables the focus filter in gameplay. */
+  focus: N;
   /** how far the corners of the picture fall off, 0 to 1 */
   vignette: N;
   bloomNode: N;
@@ -38,12 +42,37 @@ export function makePost(renderer: THREE.WebGPURenderer, scene: THREE.Scene, cam
   const pipeline = new THREE.RenderPipeline(renderer);
   pipeline.outputColorTransform = false;
   const exposure = uniform(1.0), vignette = uniform(0.32), depth = uniform(0);
+  const focus = uniform(0);
   // tight and high (bible 10.5): neon and lamps glow, lit walls do not
   const B = { strength: 0.3, radius: 0.62, threshold: 1.1 };
   let bloomNode: N;
   let mainPass: N = null;
   let hdr: N;
   let zero: N = null;
+
+  // A small disk of samples behind the speaking actor, in scene-linear light.
+  // Skip every tap outside a close shot. The near side of the focal plane
+  // stays sharp so hand gestures and the rim of a hat keep their silhouette.
+  const portrait = (beauty: N, p: N) => {
+    const viewZ = p.getViewZNode().negate();
+    const taps = tier.name === 'phone' ? 9 : 18;
+    return Fn(() => {
+      const rgb = beauty.rgb.toVar();
+      If(focus.greaterThan(0), () => {
+        const defocus = smoothstep(0.24, 1.48, viewZ.sub(focus)).mul(smoothstep(4.6, 1.65, focus));
+        const px = vec2(1, 1).div(screenSize).mul(screenSize.y).mul(tier.name === 'phone' ? 0.0045 : 0.009);
+        const radius = px.mul(defocus);
+        const sum = vec3(0).toVar();
+        for (let i = 0; i < taps; i++) {
+          const a = 2.399963 * i, r = Math.sqrt((i + 0.5) / taps);
+          const offset = vec2(r * Math.cos(a), r * Math.sin(a)).mul(radius);
+          sum.addAssign(beauty.sample(screenUV.add(offset)).rgb);
+        }
+        rgb.assign(mix(rgb, sum.div(taps), smoothstep(0, 0.38, defocus)));
+      });
+      return vec4(rgb, beauty.a);
+    })();
+  };
 
   if (tier.traa) {
     const scenePass = pass(scene, camera);
@@ -75,15 +104,15 @@ export function makePost(renderer: THREE.WebGPURenderer, scene: THREE.Scene, cam
       const keep = smoothstep(0.5, 1.8, lum);
       beauty = vec4(beauty.rgb.mul(mix(occ, float(1), keep)), beauty.a);
     }
-    const aa = traa(beauty, depth, scenePass.getTextureNode('velocity'), camera);
+    const aa: N = traa(beauty, depth, scenePass.getTextureNode('velocity'), camera);
     bloomNode = bloom(aa, B.strength, B.radius, B.threshold);
-    hdr = aa.add(bloomNode);
+    hdr = portrait(aa.getTextureNode(), scenePass).add(bloomNode);
   } else {
     const scenePass = pass(scene, camera, { samples: tier.msaa });
     mainPass = scenePass;
     const beauty = scenePass.getTextureNode('output');
     bloomNode = bloom(beauty, B.strength, B.radius, B.threshold);
-    hdr = beauty.add(bloomNode);
+    hdr = portrait(beauty, scenePass).add(bloomNode);
   }
 
   // grade: exposure in linear, the curve, then a lens falloff in display tones
@@ -121,7 +150,7 @@ export function makePost(renderer: THREE.WebGPURenderer, scene: THREE.Scene, cam
   void hash;
 
   return {
-    pipeline, exposure, depth, vignette, bloomNode,
+    pipeline, exposure, depth, focus, vignette, bloomNode,
     transparent(mat) { if (zero) (mat as N).mrtNode = zero; },
     render() { pipeline.render(); },
     async compile() { if (mainPass?.compileAsync) await mainPass.compileAsync(renderer); },
