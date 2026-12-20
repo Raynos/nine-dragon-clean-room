@@ -166,16 +166,19 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
     const c1: any = attribute('uv1', 'vec2'), isCard = isHair.mul(smoothstep(0.4, 0.6, c1.x));
     const v: any = c1.y, card = c1.x.floor();
     // strands wander a little across the card as they go, so no two cards comb alike
-    const s: any = c1.x.fract().mul(21).add(v.mul(7).add(card.mul(1.7)).sin().mul(0.5).mul(v)).add(card.mul(21)), si = s.floor(), f = s.fract().sub(0.5).abs().mul(2);
+    const s: any = c1.x.fract().mul(13).add(v.mul(7).add(card.mul(1.7)).sin().mul(0.48).mul(v)).add(card.mul(13)), si = s.floor(), f = s.fract().sub(0.5).abs().mul(2);
     const h = (k: number): any => si.add(k).mul(12.9898).sin().mul(43758.5453).fract();
     const edge = c1.x.fract().sub(0.5).abs().mul(2);
     const end = h(0).mul(0.5).add(0.5).mul(edge.mul(edge).mul(0.4).oneMinus()), start = h(5.1).mul(h(2.3)).mul(0.3);
     // one strand in six is missing
     const wide = h(9.7).mul(0.6).add(0.45).mul(smoothstep(0.14, 0.2, h(3.9))).mul(vc.a).mul(smoothstep(start, start.add(0.14), v).mul(0.55).add(0.45)).mul(smoothstep(end, end.sub(0.35), v));
-    const aa = fwidth(s).mul(1.2).add(0.02);
+    const aa = fwidth(s).mul(0.83).add(0.02);
     const fine = smoothstep(wide.add(aa), wide.sub(aa), f).mul(smoothstep(start.sub(0.01), start.add(0.01), v));
-    const lump = smoothstep(float(0.98).sub(edge.mul(edge).mul(0.3)), float(0.7).sub(edge.mul(edge).mul(0.3)), v).mul(vc.a.mul(0.5).add(0.5));
-    m.opacityNode = mix(float(1), mix(fine, lump, smoothstep(0.3, 1.1, fwidth(s))), isCard);
+    const lump = smoothstep(float(0.98).sub(edge.mul(edge).mul(0.28)), float(0.66).sub(edge.mul(edge).mul(0.28)), v)
+      .mul(vc.a.mul(0.62).add(0.38)).mul(smoothstep(1.06, 0.76, edge));
+    const tips = smoothstep(1, 0.79, v);
+    m.opacityNode = mix(float(1), mix(fine, lump, smoothstep(0.52, 1.42, fwidth(s))).mul(tips), isCard);
+    base = base.mul(mix(float(1), h(2.33).mul(0.62).add(0.71), isCard.mul(smoothstep(0.93, 0.43, fwidth(s)))));
     m.alphaTest = 0.4; m.alphaToCoverage = true; m.side = THREE.DoubleSide;
   }
   // Cloth is not a wall. Its nap stands off it, and seen along the surface there is more lit thread and less dark weave: cloth
@@ -212,8 +215,10 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
       const p: any = Nf.xy.sub(vec2(x, y)).div(vec2(w, h));
       return smoothstep(1, 0.12, dot(p, p));
     };
-    const sky = glint(-0.184, 0.188, 0.095, 0.071), warm = glint(0.224, 0.09, 0.042, 0.036);
-    m.emissiveNode = (m.emissiveNode as any).add(vec3(1.6, 1.7, 1.8).mul(sky).add(vec3(0.72, 0.45, 0.21).mul(warm)).mul(eye).mul(here));
+    const sky = glint(-0.184, 0.148, 0.105, 0.087), warm = glint(0.224, 0.09, 0.049, 0.04);
+    const window = glint(-0.1, 0.21, 0.43, 0.145);
+    m.emissiveNode = (m.emissiveNode as any).add(vec3(2.1, 2.32, 2.5).mul(sky).add(vec3(0.72, 0.45, 0.21).mul(warm))
+      .add(vec3(0.071, 0.084, 0.103).mul(window)).mul(eye).mul(here));
   }
   void vec2; void vec3;
   return { material: m, uniforms: { wet, glow, glowColor, age, skinWet, hairBody } as unknown as HeroUniforms };

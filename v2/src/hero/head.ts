@@ -10,6 +10,7 @@
 import { Vector3 } from 'three/webgpu';
 import { Geo, MAT, Skin } from './geo';
 import type { Body } from './body';
+import type { Outfit } from './garments';
 import type { BodyParams } from './params';
 import { clamp, fbm, lerp, rng, ss } from './rng';
 
@@ -146,7 +147,7 @@ function rowsFor(q: number, yM: number, ey: number) {
   return out;
 }
 
-export function buildHead(B: Body, opts: { normals?: boolean; hair?: { col: [number, number, number]; style: 'bun' | 'short' | 'bald' | 'long' } } = {}): HeadBuild {
+export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hair'] } = {}): HeadBuild {
   const p = B.p, F = p.face, rig = B.rig, id = rig.id, hk = rig.m.hk, q = B.q;
   const origin = rig.restPos[id.head].clone();
   const eyeW = rig.restPos[id.eyeL].clone().sub(origin).multiplyScalar(1 / hk);
@@ -483,15 +484,15 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: { col: [num
   const headVerts = g.verts;
 
   // ---- hair: a shell cast over the scalp, thin at the hairline
-  const style = opts.hair?.style ?? 'bald';
+  const style = opts.hair?.style ?? 'bald', cut = opts.hair?.cut;
   const hairline = (theta: number) => {
     const a = Math.abs(theta), rec = 0.012 * ss(40, 70, p.age) * (1 - p.sex);
     // long hair on a girl or woman falls in a fringe over the brow
     const fringe = style === 'long' ? 0.03 * p.sex * (1 - 0.35 * ss(0.35, 0.75, a)) : 0;
     const front = 0.134 + rec - fringe - 0.01 * Math.cos(Math.min(a, 0.9) * 1.7) + 0.01 * ss(0.45, 0.85, a) * (1 - p.sex * 0.6);
-    const side = lerp(front, 0.036, ss(0.95, 1.22, a));
-    const overEar = lerp(side, 0.074, ss(1.24, 1.4, a));
-    return lerp(overEar, style === 'long' ? -0.1 : -0.036, ss(1.75, 2.15, a));
+    const side = lerp(front, cut ? 0.044 : 0.036, ss(0.95, 1.22, a));
+    const overEar = lerp(side, cut ? 0.082 : 0.074, ss(1.24, 1.43, a));
+    return lerp(overEar, style === 'long' ? -0.1 : cut ? -0.018 : -0.036, ss(1.75, 2.15, a));
   };
   // How thin the hair has grown: an old man's lets the scalp show.
   const thin = ss(62, 80, p.age) * (1 - p.sex);
@@ -529,18 +530,20 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: { col: [num
     const d = new Vector3(), n = new Vector3(), side = new Vector3(), tk = new Vector3(), pk = new Vector3(), vn = new Vector3();
     cardNo += 10;
     sk.one(id.head);
-    interface Lock { len: number; width: number; nseg: number; grav: number; lift0: number; lift1: number; flow: (pt: Vector3, out: Vector3) => void; shade: number; /** how full its strands are, 0 to 1 */ body?: number }
+    interface Lock { len: number; width: number; nseg: number; grav: number; lift0: number; lift1: number; flow: (pt: Vector3, out: Vector3, t: number) => void; shade: number; /** how full its strands are, 0 to 1 */ body?: number; swell?: number; silver?: number }
     const lock = (theta: number, Y: number, o: Lock) => {
       cast(theta, Y, P); grad(P.x, P.y, P.z, n);
       const pts: Vector3[] = [], nrm: Vector3[] = [], pt = P.clone().addScaledVector(n, -0.0006);
       for (let k = 0; k <= o.nseg; k++) {
         pts.push(pt.clone()); nrm.push(n.clone());
         if (k === o.nseg) break;
-        o.flow(pt, d); d.addScaledVector(n, -d.dot(n)).normalize();
+        o.flow(pt, d, k / o.nseg); d.addScaledVector(n, -d.dot(n)).normalize();
         const gk = o.grav * ss(0.1, 0.55, (k + 0.5) / o.nseg);
         d.multiplyScalar(1 - gk); d.y -= gk; d.normalize();
         pt.addScaledVector(d, o.len / o.nseg);
-        const want = o.lift0 + o.lift1 * ((k + 1) / o.nseg), dd = Math.min(sdf(pt.x, pt.y, pt.z), ell(Math.abs(pt.x), pt.y, pt.z, 0.083, 0.039, -0.014, 0.011, 0.034, 0.02));
+        const t = (k + 1) / o.nseg;
+        const want = o.lift0 + o.lift1 * t + (o.swell ?? 0) * Math.sin(Math.PI * t);
+        const dd = Math.min(sdf(pt.x, pt.y, pt.z), style === 'long' ? ell(Math.abs(pt.x), pt.y, pt.z, 0.083, 0.039, -0.014, 0.011, 0.034, 0.02) : 1);
         grad(pt.x, pt.y, pt.z, n);
         // out of the head always; back down onto it while the lock is still lying on the scalp
         pt.addScaledVector(n, dd < want ? Math.min(0.009, want - dd) : (want - dd) * 0.75 * (1 - gk));
@@ -552,15 +555,15 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: { col: [num
         const t = k / o.nseg;
         tk.subVectors(pts[Math.min(o.nseg, k + 1)], pts[Math.max(0, k - 1)]).normalize();
         side.crossVectors(tk, nrm[k]).normalize();
-        const wk = o.width * (0.87 + 0.1 * t) * (1 - 0.55 * ss(0.62, 1, t));
+        const wk = o.width * (0.71 + 0.24 * ss(0, 0.4, t)) * (1 - 0.72 * ss(0.57, 1, t));
         for (let a = 0; a <= na; a++) {
           const x = a / na - 0.5;
           pk.copy(pts[k]).addScaledVector(side, x * wk).addScaledVector(nrm[k], (0.25 - x * x) * wk * 0.5);
           vn.copy(nrm[k]).addScaledVector(side, x * 1.1).normalize();
           pk.multiplyScalar(hk).add(origin);
           // darker at the root, where one lock shades the next
-          const c = tone * lerp(0.62, 1.05, ss(0, 0.5, t));
-          const v = g.vert(pk, sk, cardNo * 0.37 + x * wk * hk, t * o.len * hk, MAT.hair, [hc[0] * c, hc[1] * c, hc[2] * c, o.body ?? 1], cardNo + 0.03 + 0.94 * (x + 0.5), t);
+          const c = tone * lerp(0.47, 1.02, ss(0, 0.55, t)), grey = (o.silver ?? 0) * c;
+          const v = g.vert(pk, sk, cardNo * 0.37 + x * wk * hk, t * o.len * hk, MAT.hair, [hc[0] * c + grey, hc[1] * c + grey, hc[2] * c + grey * 1.07, o.body ?? 1], cardNo + 0.03 + 0.94 * (x + 0.5), t);
           g.setNormal(v, vn); lipSide.push(0); lidW.push(0);
         }
       }
@@ -590,6 +593,17 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: { col: [num
             flow: (pt, out) => { out.set(0.25 * Math.sign(pt.x) * ss(0.02, 0.06, Math.abs(pt.x)), -1, 0.55); } });
           else lock(theta, Y, { len: (py0 + 0.07 + 0.02 * r()) * 1.02 + 0.03 * ss(0.12, 0.17, py0), width, nseg: q >= 0.9 ? 7 : 5, grav: 0.8, lift0: 0.0025, lift1: 0.006 + 0.004 * r(), shade,
             flow: (pt, out) => { const top = ss(0.13, 0.17, pt.y); out.set(Math.sign(pt.x || sgn) * (0.9 * top + 0.08), -1, -0.12 * top); } });
+        } else if (cut) {
+          const top = ss(0.07, 0.135, py0), brow = ss(-0.02, 0.055, pz0), part = theta < -0.45 ? -1 : 1;
+          const length = (0.013 + 0.012 * r()) + top * (0.022 + 0.018 * brow + 0.013 * r());
+          const silver = cut === 'brushed' ? 0.086 * ss(0.055, 0.073, Math.abs(px0)) * Math.pow(r(), 2) : 0;
+          const w = width * (0.66 + top * 0.24);
+          lock(theta, Y, { len: length, width: w, nseg: q >= 0.6 ? 4 : 3, grav: 0.06, lift0: 0.0014, lift1: 0.002 + top * 0.004, shade, silver,
+            swell: (cut === 'parted' ? 0.010 : 0.006) * top * (0.56 + 0.44 * brow),
+            flow: (pt, out, t) => {
+              if (cut === 'brushed') out.set(0.06 * Math.sign(pt.x) - 0.15 * top, -0.36 + 0.94 * top * brow, -1);
+              else out.set(part * (brow * top * 0.89 + 0.075), -0.88 + 1.21 * top * (1 - t), -0.71 + top * (0.59 + 0.73 * brow));
+            } });
         } else if (old || (p.age > 43 && !p.sex)) {
           // combed straight back, what is left of it
           // thin on top, still a fringe of it round the sides and the back
@@ -603,6 +617,33 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: { col: [num
           lock(theta, Y, { len: 0.03 + 0.022 * r(), width, nseg: 3, grav: 0.15, lift0: 0.002, lift1: 0.004 + 0.005 * r(), shade,
             flow: (pt, out) => { out.subVectors(pt, WHORL); out.x += 0.6 * out.length() * ss(0.02, 0.07, pt.z); } });
         }
+      }
+    }
+    // The front grows from a narrow off-centre part. A few groups of locks
+    // break clear of the forehead. Short silver hairs frame the older cut.
+    if (cut && q >= 0.6) {
+      const count = Math.round((cut === 'parted' ? 34 : 24) * q);
+      for (let i = 0; i < count; i++) {
+        const parted = cut === 'parted';
+        const theta = parted ? -0.62 + 1.1 * i / count : (i % 2 ? 1 : -1) * (0.9 + 0.45 * r());
+        const Y = hairline(theta) + 0.004 + r() * 0.03;
+        const side = theta < -0.42 ? -1 : 1;
+        lock(theta, Y, {
+          len: parted ? 0.053 + r() * 0.033 : 0.031 + 0.012 * r(), width: 0.004 + 0.006 * r(), nseg: parted ? 7 : 4,
+          grav: parted ? 0.34 : 0, lift0: 0.001, lift1: parted ? 0.004 + 0.007 * r() : 0.002, swell: parted ? 0.012 + r() * 0.006 : 0.004,
+          shade: 0.7 + 0.62 * r(), body: 0.59 + 0.34 * r(), silver: parted ? 0 : 0.086 * Math.pow(r(), 2),
+          flow: (_p, v, t) => { if (parted) v.set(side * (0.88 - 0.4 * t), 0.38 - 1.41 * t, 0.65); else v.set(side * 0.12, 0.54, -1); },
+        });
+      }
+      for (let i = 0; i < Math.round(43 * q); i++) {
+        const theta = -1.21 + r() * 2.42, parted = cut === 'parted';
+        const a = theta < -0.42 ? -1 : 1, side = ss(0.7, 1.04, Math.abs(theta));
+        lock(theta, hairline(theta) - 0.004 + 0.01 * r(), {
+          len: 0.018 + 0.022 * r(), width: 0.0016 + 0.0032 * r(), nseg: 4,
+          grav: 0.1, lift0: 0.001, lift1: 0.002 + 0.005 * r(), swell: 0.004 + 0.003 * r(),
+          shade: 0.74 + 0.74 * r(), body: 0.74, silver: parted ? 0 : side * 0.17 * r(),
+          flow: (_p, v, t) => v.set(a * 0.61, (parted ? 0.32 - t * 1.26 : 0.72) - 1.1 * side, (parted ? 0.74 : -1) - side),
+        });
       }
     }
     // loose ends: a few thin locks that leave the mass, at the nape and the temples

@@ -549,6 +549,11 @@ export class PlaceLook {
         this.speakerFeet.y += this.speakerHeight - 0.12;
         const d = this.speaker?.visible ? -this.speakerFeet.applyMatrix4(cam.matrixWorldInverse).z : 0;
         this.look.post.focus.value = d > 0 && d < 4.6 ? d : 0;
+        if (d > 0 && d < 3.2) {
+          const close = 1 - THREE.MathUtils.smoothstep(d, 1.2, 3.2);
+          this.look.post.exposure.value *= 1 - 0.22 * close;
+          this.look.post.vignette.value += 0.13 * close;
+        }
       }
     }
     this.look.day.far(this.page.renderer, this.heroAt, this.blocks, this.veils);

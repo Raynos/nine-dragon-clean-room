@@ -322,7 +322,7 @@ export const NAMED: Readonly<Record<'shan' | 'qiao' | 'mei' | 'ling' | 'seven' |
     outfit: {
       coat: { col: hex(0x27696a), sleeves: hex(0x27474c), trim: hex(0xb78b54), hem: 0.66, flare: 0.066, sleeve: 1.5, sash: hex(0x54382e), belt: hex(0x492a1c) },
       trousers: hex(0x313743), boots: { col: hex(0x50392c), top: 1.35, sole: 0.021 }, bracers: null, scarf: null, hat: null, sword: false, hook: false,
-      hair: { col: [0.012, 0.009, 0.006], style: 'short' }, buttons: BRASS, satchel: hex(0x90522c),
+      hair: { col: [0.012, 0.009, 0.006], style: 'short', cut: 'parted' }, buttons: BRASS, satchel: hex(0x90522c),
     },
   },
   // Qiao has broad shoulders and a long, closely fastened coat. The silver at
@@ -334,7 +334,7 @@ export const NAMED: Readonly<Record<'shan' | 'qiao' | 'mei' | 'ling' | 'seven' |
     outfit: {
       coat: { col: hex(0x383b4b), trim: hex(0x887862), hem: 0.36, flare: 0.054, sleeve: 1.86, sash: null, belt: hex(0x392c26) },
       trousers: hex(0x272730), boots: { col: hex(0x372823), top: 1.17, sole: 0.025 }, bracers: null, scarf: null, hat: null, sword: false, hook: false,
-      hair: { col: [0.044, 0.038, 0.033], style: 'short' }, buttons: [0.49, 0.4, 0.26],
+      hair: { col: [0.035, 0.031, 0.028], style: 'short', cut: 'brushed' }, buttons: [0.49, 0.4, 0.26],
     },
   },
   mei: {

@@ -19,7 +19,7 @@ export interface Outfit {
   scarf: { col: RGB; tail: number } | null;
   hat: { col: RGB; radius: number; height: number } | null;
   sword: boolean; hook: boolean;
-  hair: { col: RGB; style: 'bun' | 'short' | 'bald' | 'long' };
+  hair: { col: RGB; style: 'bun' | 'short' | 'bald' | 'long'; cut?: 'parted' | 'brushed' };
   /** A hood worn up, in this colour. */
   hood?: RGB | null;
   // ---- a gang's own (gang.ts)
