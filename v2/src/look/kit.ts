@@ -305,6 +305,7 @@ export class KitBatch {
   readonly group = new THREE.Group();
   private readonly neighbourhoods = new WeakMap<Bucket, Cell[]>();
   private readonly parts = new Map<Built, { mesh: THREE.InstancedMesh; room: number; from: Bucket[]; cells?: Cell[] }>();
+  private readonly contents = new WeakMap<THREE.InstancedMesh, Bucket[]>();
   /** parts that are the same shape in the same material are one mesh: every pane of glass in the city is one draw */
   private readonly same = new Map<string, Built>();
   constructor(private readonly kit: Kit) {}
@@ -352,17 +353,33 @@ export class KitBatch {
 
   private write(mesh: THREE.InstancedMesh, list: Bucket[]): void {
     const g = mesh.geometry;
-    let at = 0;
+    const before = this.contents.get(mesh), shown: Bucket[] = [];
+    let at = 0, firstChanged: number | undefined;
     const seed = g.getAttribute('aSeed') as THREE.InstancedBufferAttribute, tint = g.getAttribute('aTint') as THREE.InstancedBufferAttribute, data = g.getAttribute('aData') as THREE.InstancedBufferAttribute;
     const box = (mesh.boundingBox ??= new THREE.Box3()).makeEmpty();
     for (const b of list) {
       if (b.visible === false) continue;
       if (!b.box) pack(b);
-      seed.array.set(b.seed, at); tint.array.set(b.tint, at * 3); data.array.set(b.data, at * 4); mesh.instanceMatrix.array.set(b.m, at * 16); at += b.seed.length;
+      if (b !== before?.[shown.length]) firstChanged ??= at;
+      if (firstChanged !== undefined) {
+        seed.array.set(b.seed, at);
+        tint.array.set(b.tint, at * 3);
+        data.array.set(b.data, at * 4);
+        mesh.instanceMatrix.array.set(b.m, at * 16);
+      }
+      shown.push(b);
+      at += b.seed.length;
       box.union(b.box!);
     }
+    this.contents.set(mesh, shown);
     if (!at) { mesh.count = 0; mesh.visible = false; return; }
-    for (const a of [seed, tint, data, mesh.instanceMatrix]) { a.clearUpdateRanges(); a.addUpdateRange(0, at * a.itemSize); a.needsUpdate = true; }
+    if (firstChanged !== undefined) for (const a of [seed, tint, data, mesh.instanceMatrix]) {
+      // Several visibility updates can precede a render. Retain any earlier range still pending on the buffer.
+      const start = Math.min(a.updateRanges[0]?.start ?? Infinity, firstChanged * a.itemSize);
+      a.clearUpdateRanges();
+      a.addUpdateRange(start, at * a.itemSize - start);
+      a.needsUpdate = true;
+    }
     mesh.count = at;
     mesh.visible = true;
     box.getBoundingSphere((mesh.boundingSphere ??= new THREE.Sphere()));
