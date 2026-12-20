@@ -56,12 +56,12 @@ export function faceTexture(m: HeadMarks, p: BodyParams, hair: { col: [number, n
     blob(sx * (m.ex - 0.013), m.ey + 0.004, 0.009, 0.011, rgba(186, 164, 172, 0.6));
     blob(sx * (m.ex + 0.004), m.ey + 0.0125, 0.018, 0.005, rgba(214, 196, 196, 0.45));
     // under the eye: the hollow that runs out from the inner corner
-    blob(sx * (m.ex - 0.005), m.ey - 0.0115, 0.015, 0.0065, rgba(184, 156, 168, 0.4 + 0.15 * old));
+    blob(sx * (m.ex - 0.005), m.ey - 0.0115, 0.015, 0.0065, rgba(184, 156, 168, 0.27 + 0.11 * old));
     blob(sx * (m.ex + 0.006), m.ey - 0.014, 0.014, 0.006, rgba(206, 182, 186, 0.3 + 0.1 * old));
     // nostrils: a dark comma each side of a lit middle, and the crease round the wing
     // (wide, low and soft-edged: from the front a nostril is a slot under the wing, not a hole)
-    blob(sx * 0.0082, 0.0032 - 0.004 * F.noseLen, 0.0056, 0.0029, rgba(84, 46, 40, 0.8));
-    blob(sx * 0.0078, 0.003 - 0.004 * F.noseLen, 0.0032, 0.0016, rgba(30, 12, 12, 0.85));
+    blob(sx * 0.0082, 0.0032 - 0.004 * F.noseLen, 0.0056, 0.0029, rgba(99, 54, 48, 0.68));
+    blob(sx * 0.0078, 0.003 - 0.004 * F.noseLen, 0.0043, 0.0018, rgba(54, 29, 28, 0.75));
     line(curve((t) => [sx * (0.0155 + 0.0028 * F.noseWidth + 0.0035 * Math.sin(t * Math.PI)), 0.0155 - 0.004 * F.noseLen - 0.013 * t], 8), rgba(150, 104, 96, 0.5), 2.2, 1.2);
     // the jaw: greyer and darker along its edge, from the ear to the chin
     for (let k = 0; k <= 6; k++) { const t = k / 6; blob(sx * (0.062 - 0.04 * t * t), -0.012 - 0.05 * t, 0.014, 0.012, rgba(206, 192, 186, 0.42)); }
@@ -106,8 +106,10 @@ export function faceTexture(m: HeadMarks, p: BodyParams, hair: { col: [number, n
   for (let i = 0; i < 46; i++) { const t = 0.08 + r() * 0.84, a = r() < 0.5 ? up(t) : lo(t), k = 0.25 + r() * 0.6; line([px(a[0], m.yM + (a[1] - m.yM) * 0.12), px(a[0] + (r() - 0.5) * 0.0012, m.yM + (a[1] - m.yM) * k)], rgba(150, 70, 70, 0.3), 1); }
 
   // brows: single hairs, thick and upright by the nose, thin and lying over toward the temple
-  const dark = (k: number, a: number) => rgba(hair.col[0] * 255 * 3 * k + 14, hair.col[1] * 255 * 3 * k + 11, hair.col[2] * 255 * 3 * k + 10, a);
-  const browY = (t: number) => m.yBrow + 0.0042 * Math.sin(Math.PI * Math.pow(t, 0.75)) + F.browTilt * 0.003 * (t - 0.4) - 0.003 * t * t;
+  // Brows keep more pigment than a head of silver hair.
+  const browTone = hair.col.map((h) => Math.min(119, 24 + 128 * Math.sqrt(h)));
+  const dark = (k: number, a: number) => rgba(browTone[0] * k, browTone[1] * k * 0.86, browTone[2] * k * 0.77, a);
+  const browY = (t: number) => m.yBrow + 0.0037 * Math.sin(Math.PI * Math.pow(t, 0.93)) + F.browTilt * 0.0028 * (t - 0.4) - 0.0022 * t * t;
   const heavy = 0.75 + 0.3 * F.brow + 0.3 * male - 0.2 * old;
   for (const sx of [1, -1]) {
     // a soft shade under the hairs and wider than they are: a brow has no edge
@@ -120,7 +122,7 @@ export function faceTexture(m: HeadMarks, p: BodyParams, hair: { col: [number, n
       const th = (0.0064 - 0.0042 * t) * (0.7 + 0.3 * heavy), x = 0.0085 + 0.047 * t, y = browY(t) + (r() + r() - 1) * 0.5 * th;
       // by the nose they stand up; further along they lie over toward the temple, the upper ones down and the lower ones up
       const lie = (browY(t) - y) / th, ang = 1.35 - 1.6 * Math.min(1, t * 1.6) + lie * 0.9 + (r() - 0.5) * 0.6, len = 0.0026 + r() * 0.0038;
-      line([px(sx * x, y), px(sx * (x + Math.cos(ang) * len), y + Math.sin(ang) * len * 0.8)], dark(0.7 + 0.7 * r(), 0.3 + 0.4 * r()), 0.8 + 0.6 * r());
+      line([px(sx * x, y), px(sx * (x + Math.cos(ang) * len), y + Math.sin(ang) * len * 0.8)], dark(0.7 + 0.7 * r(), (0.23 + 0.33 * r()) * (1 - 0.56 * old)), 0.65 + 0.58 * r());
     }
   }
   // lids: lash line above, a faint one below, the fold
@@ -152,9 +154,9 @@ export function faceTexture(m: HeadMarks, p: BodyParams, hair: { col: [number, n
   for (const sx of [1, -1]) {
     line(curve((t) => [sx * (0.0165 + 0.014 * t + 0.004 * Math.sin(t * 3)), 0.009 - 0.034 * t], 10), rgba(150, 105, 100, 0.12 + 0.36 * old), 2.2 + 2 * old, 2.1);
     if (old > 0.05) {
-      for (let k = 0; k < 4; k++) line(curve((t) => [sx * (m.ex + 0.017 + 0.011 * t), m.ey + 0.001 + (k - 1.5) * 0.0045 * t - 0.002 * t * t], 5), rgba(130, 90, 86, 0.5 * old), 1.3, 0.5);
+      for (let k = 0; k < 4; k++) line(curve((t) => [sx * (m.ex + 0.017 + 0.011 * t), m.ey + 0.001 + (k - 1.5) * 0.0045 * t - 0.002 * t * t], 5), rgba(130, 90, 86, 0.31 * old), 1.12, 0.83);
       line(curve((t) => [sx * (mw + 0.003 + 0.004 * t), m.yM - 0.004 - 0.018 * t], 6), rgba(140, 100, 96, 0.55 * old), 2, 1);
-      line(curve((t) => [sx * (m.ex - 0.012 + 0.024 * t), m.ey - 0.0125 - 0.004 * Math.sin(t * Math.PI)], 8), rgba(140, 100, 104, 0.6 * old), 1.8, 0.8);
+      line(curve((t) => [sx * (m.ex - 0.012 + 0.024 * t), m.ey - 0.0125 - 0.004 * Math.sin(t * Math.PI)], 8), rgba(156, 115, 111, 0.46 * old), 1.98, 1.2);
       line(curve((t) => [sx * (0.0045 + 0.0012 * Math.sin(t * 4 + sx)), m.yBrow - 0.002 + 0.013 * t], 5), rgba(150, 108, 100, 0.35 * old), 2.2, 1.4);
     }
   }

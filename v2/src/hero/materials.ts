@@ -127,7 +127,7 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
   const patch: any = mx_noise_float(P0.mul(46)), mottle: any = mx_noise_float(P0.mul(210)), fine: any = mx_noise_float(P0.mul(900));
   // (the big patches come with years: on a young face one of them on a cheek is a dab of rouge)
   const skinVar = patch.mul(0.6).mul(age.mul(0.75).add(0.25)).add(mottle.mul(0.4)).mul(age.mul(0.7).add(0.75));
-  const skinTint = vec3(1, 1, 1).add(vec3(0.1, -0.035, -0.075).mul(skinVar)).mul(fine.mul(0.035).add(1));
+  const skinTint = vec3(1.015, 0.997, 0.99).add(vec3(0.075, -0.024, -0.047).mul(skinVar)).mul(fine.mul(0.026).add(1));
 
   let base: any = vc.rgb;
   // Cloth has a floor: the blackest dyed cloth still sends back a twenty-fifth of the light, and its hue with it. Below that
@@ -139,9 +139,13 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
     const luma: any = dot(base, vec3(0.2126, 0.7152, 0.0722)).max(1e-4);
     base = mix(base, base.mul(max(float(1), float(CLOTH_FLOOR).div(luma)).min(2)), isCloth);
   }
+  let lip: any = float(0);
   if (o.face) {
     const uvEye: any = attribute('uv1', 'vec2');
     base = mix(base, base.mul(texture(o.face, uvEye).rgb).mul(vec3(0.89, 0.84, 0.79)), isFace);
+    const chin = uvEye.x.sub(0.5).abs();
+    lip = smoothstep(0.096, 0.045, chin).mul(smoothstep(0.022, 0.005, uvEye.y.sub(0.312).abs())).mul(isFace);
+    base = base.mul(mix(vec3(1), vec3(1.09, 0.98, 0.99), lip));
     // Radial fibres underneath the cornea turn with the eye. The limbal ring
     // stays dark and the pupil keeps its own reflection of the window.
     const eye = smoothstep(5.5, 5.9, matF).mul(smoothstep(6.5, 6.1, matF));
@@ -189,19 +193,25 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
     const c1: any = attribute('uv1', 'vec2'), isCard = isHair.mul(smoothstep(0.4, 0.6, c1.x));
     const v: any = c1.y, card = c1.x.floor();
     // strands wander a little across the card as they go, so no two cards comb alike
-    const s: any = c1.x.fract().mul(13).add(v.mul(7).add(card.mul(1.7)).sin().mul(0.48).mul(v)).add(card.mul(13)), si = s.floor(), f = s.fract().sub(0.5).abs().mul(2);
+    const s: any = c1.x.fract().mul(23).add(v.mul(5).add(card.mul(1.7)).sin().mul(0.67).mul(v)).add(card.mul(23)), si = s.floor(), f = s.fract().sub(0.5).abs().mul(2);
     const h = (k: number): any => si.add(k).mul(12.9898).sin().mul(43758.5453).fract();
-    const edge = c1.x.fract().sub(0.5).abs().mul(2);
+    const edge = c1.x.fract().sub(0.5).abs().mul(2).mul(smoothstep(63, 64, card));
     const end = h(0).mul(0.5).add(0.5).mul(edge.mul(edge).mul(0.4).oneMinus()), start = h(5.1).mul(h(2.3)).mul(0.3);
     // one strand in six is missing
     const wide = h(9.7).mul(0.6).add(0.45).mul(smoothstep(0.14, 0.2, h(3.9))).mul(vc.a).mul(smoothstep(start, start.add(0.14), v).mul(0.55).add(0.45)).mul(smoothstep(end, end.sub(0.35), v));
     const aa = fwidth(s).mul(0.83).add(0.02);
     const fine = smoothstep(wide.add(aa), wide.sub(aa), f).mul(smoothstep(start.sub(0.01), start.add(0.01), v));
     const lump = smoothstep(float(0.98).sub(edge.mul(edge).mul(0.28)), float(0.66).sub(edge.mul(edge).mul(0.28)), v)
-      .mul(vc.a.mul(0.62).add(0.38)).mul(smoothstep(1.06, 0.76, edge));
+      .mul(vc.a.mul(0.67).add(mix(float(0.143), float(0.37), smoothstep(42, 64, card)))).mul(smoothstep(1.04, 0.64, edge));
     const tips = smoothstep(1, 0.79, v);
-    m.opacityNode = mix(float(1), mix(fine, lump, smoothstep(0.52, 1.42, fwidth(s))).mul(tips), isCard);
-    base = base.mul(mix(float(1), h(2.33).mul(0.62).add(0.71), isCard.mul(smoothstep(0.93, 0.43, fwidth(s)))));
+    // At the edge of the undercoat, follow the texture's combed grain.
+    // Let the roots emerge at different heights instead of a straight band.
+    const shell = isHair.mul(smoothstep(-0.5, -0.92, c1.x));
+    const roots = v.add(d.a.sub(0.47).mul(0.008)).add(d.b.sub(0.5).mul(0.003));
+    const cover = smoothstep(-0.001, 0.006, roots);
+    m.opacityNode = mix(mix(float(1), cover, shell), mix(fine, lump, smoothstep(0.48, 1.25, fwidth(s))).mul(tips), isCard);
+    base = base.mul(mix(float(1), h(2.33).mul(0.48).add(0.77), isCard.mul(smoothstep(0.93, 0.43, fwidth(s)))));
+    base = base.mul(mix(float(1), d.a.sub(0.5).mul(0.38).add(1), isHair));
     m.alphaTest = 0.4; m.alphaToCoverage = true; m.side = THREE.DoubleSide;
   }
   // Cloth is not a wall. Its nap stands off it, and seen along the surface there is more lit thread and less dark weave: cloth
@@ -220,7 +230,7 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
   const grain: any = float(52.9829189).mul(dot(screenCoordinate.xy, vec2(0.06711056, 0.00583715)).fract()).fract();
   m.maskNode = grain.mul(0.98).add(0.01).greaterThan(GONE);
   // pores and patches break the shine up; a hollow is duller than a ridge; old skin is drier
-  const skinR = mottle.mul(0.09).add(fine.mul(0.07)).add(age.mul(0.1)).add(vc.a.oneMinus().mul(0.25));
+  const skinR = mottle.mul(0.077).add(fine.mul(0.051)).add(age.mul(0.082)).add(vc.a.oneMinus().mul(0.25)).sub(lip.mul(0.125));
   const r0 = tab('rough').add(d.a.sub(0.5).mul(tab('roughV'))).add(d.b.oneMinus().mul(0.12)).add(skinR.mul(isSkin));
   m.roughnessNode = mix(float(1), mix(mix(r0, float(0.31), nail), tab('wetRough'), rain).clamp(0.03, 1), inside);
   m.metalnessNode = tab('metal');
@@ -238,10 +248,16 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
       const p: any = Nf.xy.sub(vec2(x, y)).div(vec2(w, h));
       return smoothstep(1, 0.12, dot(p, p));
     };
-    const sky = glint(-0.184, 0.148, 0.105, 0.087), warm = glint(0.224, 0.09, 0.049, 0.04);
+    const sky = glint(-0.184, 0.148, 0.094, 0.074), warm = glint(0.224, 0.09, 0.058, 0.047);
     const window = glint(-0.1, 0.21, 0.43, 0.145);
-    m.emissiveNode = (m.emissiveNode as any).add(vec3(2.1, 2.32, 2.5).mul(sky).add(vec3(0.72, 0.45, 0.21).mul(warm))
-      .add(vec3(0.071, 0.084, 0.103).mul(window)).mul(eye).mul(here));
+    // A small warm return from the ground rounds the skin on the shadow
+    // side of a face. Keep the mouth, sockets and deep folds in shadow.
+    const low = Nf.y.mul(-0.33).add(0.55).add(turn.mul(0.46));
+    const tissue = base.mul(vec3(0.178, 0.113, 0.091)).mul(low).mul(vc.a).mul(inside).mul(isFace);
+    const lower = glint(0.125, -0.209, 0.247, 0.163);
+    m.emissiveNode = (m.emissiveNode as any).add(vec3(1.91, 2.16, 2.28).mul(sky).add(vec3(0.77, 0.57, 0.35).mul(warm))
+      .add(vec3(0.094, 0.111, 0.132).mul(window)).add(vec3(0.032, 0.014, 0.005).mul(lower))
+      .mul(eye).add(tissue).mul(here));
   }
   void vec2; void vec3;
   return { material: m, uniforms: { wet, glow, glowColor, age, skinWet, hairBody } as unknown as HeroUniforms };

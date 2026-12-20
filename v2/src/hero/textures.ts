@@ -64,8 +64,15 @@ export function detailTextures(size = 256): THREE.DataArrayTexture {
     return [0.25 + 0.75 * lines - 0.5 * pore, 0.5 + A(u + 0.2, v + 0.4)];
   };
   heights[LAYER.hair] = (u, v) => {
-    const strand = Bn(u * 2, v * 0.06) * 0.5 + 0.5, clump = A(u * 1.5, v * 0.1) + 0.5;
-    return [0.55 * strand + 0.45 * clump, 0.5 + A(u * 1.5, v * 0.1)];
+    // Follow a periodic path through the noise in the long direction.
+    // A fraction of a noise tile leaves a hard band across the hairline.
+    const phase = v * Math.PI * 2, flow = Math.sin(phase), cross = Math.cos(phase);
+    const x = u + 0.0038 * flow + 0.0017 * Math.sin(phase * 2 + u * Math.PI * 8);
+    const strand = Bn(x * 2, 0.03 + 0.012 * cross);
+    const section = A(x * 2, 0.71 + 0.045 * flow);
+    const fibre = Math.sin(Math.PI * 2 * (x * 93 + section * 0.32));
+    return [0.53 + 0.37 * strand + 0.19 * section + 0.12 * fibre,
+      0.5 + 0.45 * section + 0.33 * strand + 0.058 * fibre];
   };
   heights[LAYER.rough] = (u, v) => [0.5 + A(u * 2, v * 2) * 0.8 + Bn(u, v) * 0.1, 0.5 + A(u, v)];
 
