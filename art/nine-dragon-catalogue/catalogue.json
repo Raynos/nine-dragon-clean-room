@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T17:41:06.855549+00:00",
+  "updated": "2026-12-20T17:44:31.074505+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -25466,9 +25466,433 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-plum-thread-alley",
       "preview": null,
       "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-upstairs-landing.nested-winnowing-trays",
+      "name": "nested winnowing trays",
+      "pack": "Upstairs Landing: household bundles and storage",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Hanging Wall",
+        "Rooftop Town"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-upstairs-landing",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-upstairs-landing.indigo-dispatch-bundle",
+      "name": "indigo dispatch bundle",
+      "pack": "Upstairs Landing: household bundles and storage",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Hanging Wall",
+        "Rooftop Town"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-upstairs-landing",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-upstairs-landing.rolled-reed-sleeping-mat",
+      "name": "rolled reed sleeping mat",
+      "pack": "Upstairs Landing: household bundles and storage",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Hanging Wall",
+        "Rooftop Town"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-upstairs-landing",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-upstairs-landing.camellia-keepsake-box",
+      "name": "camellia keepsake box",
+      "pack": "Upstairs Landing: household bundles and storage",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Hanging Wall",
+        "Rooftop Town"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-upstairs-landing",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-upstairs-landing.patched-stairwell-sack",
+      "name": "patched stairwell sack",
+      "pack": "Upstairs Landing: household bundles and storage",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Hanging Wall",
+        "Rooftop Town"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-upstairs-landing",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-tide-court-mosaic.lotus-quay-medallion",
+      "name": "lotus quay medallion",
+      "pack": "Tide Court Mosaic Works: architectural stone and glaze",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Dragon Gate Square",
+        "Pear Garden",
+        "Temple Street",
+        "Cloud Terrace",
+        "Glass Market"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-court-mosaic",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-tide-court-mosaic.coin-run-threshold",
+      "name": "coin run threshold",
+      "pack": "Tide Court Mosaic Works: architectural stone and glaze",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Dragon Gate Square",
+        "Pear Garden",
+        "Temple Street",
+        "Cloud Terrace",
+        "Glass Market"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-court-mosaic",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-tide-court-mosaic.three-koi-frieze",
+      "name": "three koi frieze",
+      "pack": "Tide Court Mosaic Works: architectural stone and glaze",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Dragon Gate Square",
+        "Pear Garden",
+        "Temple Street",
+        "Cloud Terrace",
+        "Glass Market"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-court-mosaic",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-tide-court-mosaic.kingfisher-turn-nosing",
+      "name": "kingfisher turn nosing",
+      "pack": "Tide Court Mosaic Works: architectural stone and glaze",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Dragon Gate Square",
+        "Pear Garden",
+        "Temple Street",
+        "Cloud Terrace",
+        "Glass Market"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-court-mosaic",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-tide-court-mosaic.four-court-pier-base",
+      "name": "four court pier base",
+      "pack": "Tide Court Mosaic Works: architectural stone and glaze",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Dragon Gate Square",
+        "Pear Garden",
+        "Temple Street",
+        "Cloud Terrace",
+        "Glass Market"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-court-mosaic",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-rainworks-vfx.shallow-wet-patch",
+      "name": "shallow wet patch",
+      "pack": "Rain Works: animated WebGL effects study",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Rain Works",
+        "Pump Cathedral",
+        "Water Tower Village",
+        "West Market",
+        "Furnace Ward"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "shader effect",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainworks-vfx",
+      "preview": null,
+      "acceptance": "Editable original GLSL source, time-dependent render proof, documented cost and limitations."
+    },
+    {
+      "id": "ultra-rainworks-vfx.wall-water-runnel",
+      "name": "wall water runnel",
+      "pack": "Rain Works: animated WebGL effects study",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Rain Works",
+        "Pump Cathedral",
+        "Water Tower Village",
+        "West Market",
+        "Furnace Ward"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "shader effect",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainworks-vfx",
+      "preview": null,
+      "acceptance": "Editable original GLSL source, time-dependent render proof, documented cost and limitations."
+    },
+    {
+      "id": "ultra-rainworks-vfx.market-steam",
+      "name": "market steam",
+      "pack": "Rain Works: animated WebGL effects study",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Rain Works",
+        "Pump Cathedral",
+        "Water Tower Village",
+        "West Market",
+        "Furnace Ward"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "shader effect",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainworks-vfx",
+      "preview": null,
+      "acceptance": "Editable original GLSL source, time-dependent render proof, documented cost and limitations."
+    },
+    {
+      "id": "ultra-rainworks-vfx.illuminated-dust",
+      "name": "illuminated dust",
+      "pack": "Rain Works: animated WebGL effects study",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Rain Works",
+        "Pump Cathedral",
+        "Water Tower Village",
+        "West Market",
+        "Furnace Ward"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "shader effect",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainworks-vfx",
+      "preview": null,
+      "acceptance": "Editable original GLSL source, time-dependent render proof, documented cost and limitations."
+    },
+    {
+      "id": "ultra-cassia-house-joinery.rain-thread-teak-louver",
+      "name": "rain thread teak louver",
+      "pack": "Cassia House: window joinery and fittings",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Eighteen Steps",
+        "Sparrow Town",
+        "Pear Garden",
+        "Temple Street"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cassia-house-joinery",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-cassia-house-joinery.cashflower-sliding-lattice",
+      "name": "cashflower sliding lattice",
+      "pack": "Cassia House: window joinery and fittings",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Eighteen Steps",
+        "Sparrow Town",
+        "Pear Garden",
+        "Temple Street"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cassia-house-joinery",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-cassia-house-joinery.honey-wax-drip-sill",
+      "name": "honey wax drip sill",
+      "pack": "Cassia House: window joinery and fittings",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Eighteen Steps",
+        "Sparrow Town",
+        "Pear Garden",
+        "Temple Street"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cassia-house-joinery",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-cassia-house-joinery.swallowtail-screen-latch",
+      "name": "swallowtail screen latch",
+      "pack": "Cassia House: window joinery and fittings",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Eighteen Steps",
+        "Sparrow Town",
+        "Pear Garden",
+        "Temple Street"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cassia-house-joinery",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-cassia-house-joinery.cassia-scallop-rainhood",
+      "name": "cassia scallop rainhood",
+      "pack": "Cassia House: window joinery and fittings",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Eighteen Steps",
+        "Sparrow Town",
+        "Pear Garden",
+        "Temple Street"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cassia-house-joinery",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
     }
   ],
   "packs": [
+    {
+      "name": "Cassia House: window joinery and fittings",
+      "desc": "Five original window parts: teak louver, pierced cash-flower lattice, timber sill, swallowtail cast latch and scalloped rainhood. 18,016→8,902 triangles, ten native reimports and Khronos passes, 139 aperture/solid checks per tier. Static modules with exact mounting anchors.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cassia-house-joinery",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-cassia-house-joinery-1.webp",
+      "morePreviews": [
+        "previews/ultra-cassia-house-joinery-2.webp",
+        "previews/ultra-cassia-house-joinery-3.webp"
+      ]
+    },
+    {
+      "name": "Rain Works: animated WebGL effects study",
+      "desc": "Four reusable procedural time-based shaders: shallow wet patch (optional actual planar scene reflection or cheap sheen), wall water thread, steam, and dust. Actual browser proof, 7,597 changed pixels across repeatable reflection frames. Experimental portable source, not final artwork; test backdrop only; no device performance or physical simulation claim.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainworks-vfx",
+      "status": "experimental shader source",
+      "preview": "previews/ultra-rainworks-vfx-1.webp",
+      "morePreviews": [
+        "previews/ultra-rainworks-vfx-2.webp",
+        "previews/ultra-rainworks-vfx-3.webp"
+      ]
+    },
+    {
+      "name": "Tide Court Mosaic Works: architectural stone and glaze",
+      "desc": "Five original architectural ornament assets ×2 LOD; true 11 mm recessed tesserae, 22 mm sculpted koi eye relief, hollow pier sleeve and curved stair nosing. 28,510→13,116 triangles, byte-identical 10 GLBs, native Blender and Khronos validation pass. Static art.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-court-mosaic",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-tide-court-mosaic-1.webp",
+      "morePreviews": [
+        "previews/ultra-tide-court-mosaic-2.webp",
+        "previews/ultra-tide-court-mosaic-3.webp"
+      ]
+    },
+    {
+      "name": "Upstairs Landing: household bundles and storage",
+      "desc": "Five original independent props ×2 LOD with actual basket weave openings, mended textile patches, layered mat and carved keepsake box. 46,312→28,256 triangles; all ten native reimports and Khronos validation pass; deterministic recovery.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-upstairs-landing",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-upstairs-landing-1.webp",
+      "morePreviews": [
+        "previews/ultra-upstairs-landing-2.webp",
+        "previews/ultra-upstairs-landing-3.webp"
+      ]
+    },
     {
       "name": "Plum Thread Alley: textile and household goods",
       "desc": "Five original decor props, each near and mid LOD: tissue parcels, sewing basket, sewn bag, bound bamboo mat, washboard with true grip slot. 99,326→33,106 triangles; ten Blender imports, Khronos validation and deterministic rebuild checked; static, real labeled standalone proof.",
