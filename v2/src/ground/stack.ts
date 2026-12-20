@@ -6,6 +6,7 @@ import { Build, type P3, type Span } from '../places/build';
 import type { Court, PlaceDef, Road } from '../places/types';
 import { HandCity } from './city';
 import { SWITCH, switchHouse } from '../places/stack/switch-house';
+import { storeroom } from '../places/stack/storeroom';
 import { goodsYard } from '../places/stack/rack';
 import { square } from '../places/stack/square';
 import { enclose, paving } from './edges';
@@ -69,6 +70,7 @@ function definition(district: District): PlaceDef {
     // The fan gallery can only be reached on the moving lift. Seed its static landing for saves.
     const [x, y, z] = SWITCH.westLip;
     spots[id + ':fan-gallery'] = [x - 1, SQUARE_Y + y, z];
+    spots[id + ':tea-stores'] = [-65.3, SQUARE_Y, -39.3];
     spots[id + ':seven'] = [-75.5, SQUARE_Y, -31.4];
     spots[id + ':tables'] = [-26, SQUARE_Y, -60];
     spots[id + ':back-door'] = [-17, SQUARE_Y, -62];
@@ -86,6 +88,7 @@ function definition(district: District): PlaceDef {
       square(b);
       switchHouse(b);
       goodsYard(b);
+      storeroom(b);
     }
     return b;
   };

@@ -171,3 +171,6 @@ body.no-mini #game .mini { display: none; }
 /* (a boss has a bar of its own: game/boss*.ts) */
 body.boss #game .foe { display: none !important; }
 @media (prefers-reduced-motion: reduce) { #game * { animation: none !important; } #game .end li { opacity: 1; } }
+#game .goal .errand { display:block; margin-top:4px; padding-top:4px; border-top:1px solid #d6edf445; color: #cff9ff; font:600 14px/1.2 var(--cond); }
+#game .errand i { display:inline-block; width:17px; margin-right:4px; border-radius:100%; background:#82edfa; color:#071d23; font-size:15px; font-style:normal; line-height:17px; text-align:center; }
+#game .errand strong { color:#82edfa; font-variant-numeric: tabular-nums; margin-right:4px; }

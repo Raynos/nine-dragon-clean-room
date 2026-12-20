@@ -61,6 +61,7 @@ import { Keeper, settleIn } from './save';
 import { desks, openDesk } from '../chapter/desks';
 import { dressCourier } from '../hero/equipment';
 import { RACK } from '../places/stack/rack';
+import { Stores } from '../cityscape/stores';
 import { Rack } from '../cityscape/rack';
 import { SWITCH } from '../places/stack/switch-house';
 import { SwitchHouse } from '../cityscape/switch-house';
@@ -144,6 +145,7 @@ export class Play {
   private readonly grow: GrowView;
   private readonly loot: LootView;
   private readonly moments: MomentView;
+  private readonly stores: Stores | null;
   private readonly laundry: Rack | null;
   private readonly feeder: SwitchHouse | null;
   private readonly shutters: Shutters | null;
@@ -180,6 +182,7 @@ export class Play {
     // (one sound for a handful, not one for each coin)
     let rang = -1;
     this.loot = new LootView(scene, () => { if (this.game.time - rang > 0.12) { rang = this.game.time; s.sound.audio.play('cash', { volume: 0.35, pitch: 1.2 }); } });
+    this.stores = this.game.chapter && new Stores(scene, phone, this.game.chapter);
     this.laundry = this.game.chapter && new Rack(scene, phone);
     this.feeder = this.game.chapter && new SwitchHouse(scene, phone);
     this.shutters = this.game.connections && new Shutters(scene, this.game.connections);
@@ -207,6 +210,7 @@ export class Play {
     this.game.on((e) => {
       if (e.type === 'coins') this.hud.coin();
       if (e.type === 'startle') s.town?.notice(e.at, e.secs);
+      if (e.type === 'bell') s.sound.audio.play('bell', { pos: e.at, pitch: .5 });
       if (e.type === 'train') s.sound.audio.play('monorail_pass', { pos: e.at });
       if (e.type === 'out') console.info(`get me out: from ${[e.from.x, e.from.y, e.from.z].map((v) => v.toFixed(1)).join(', ')} to ${e.street}`);
       const { audio } = s.sound;
@@ -372,7 +376,7 @@ export class Play {
     setWet(this.s.sound.wet);
     if (this.game.chapter) {
       const { log, save } = this.game;
-      dressCourier(this.courier, save.gear, log.flag('shot'), log.flag('switch-clean'));
+      dressCourier(this.courier, save.gear, log.flag('shot'), log.flag('switch-clean'), log.flag('laundry-won'));
       this.fightView.dressBow(save.gear);
     }
     this.fightView.draw(this.game.fight.slowed(dt), cam);
@@ -380,7 +384,8 @@ export class Play {
     this.lift.draw(this.game.time);
     this.folk.draw(cam.eye, this.s.hero, this.posing);
     this.grow.draw(this.paused ? 0 : dt, this.s.hero.pos, cam.look.yaw); this.loot.draw(this.paused ? 0 : dt, this.s.hero.pos);
-    if (this.game.chapter) this.feeder?.update(this.game.time, this.game.chapter.switchPuzzle.state, this.game.rides.get(SWITCH.liftId));
+    if (this.game.chapter) this.feeder?.update(this.game.time, this.game.chapter.switchPuzzle.state, this.game.rides.get(SWITCH.liftId), this.k);
+    this.stores?.update(cam.eye, this.game.time, this.paused ? 0 : dt);
     this.laundry?.update(this.game.time, this.game.rides.get(RACK.id), this.game.log.flag('ladder'), this.k);
     this.shutters?.draw(this.paused ? 0 : dt, cam.eye);
     this.moments.draw(this.paused ? 0 : dt, this.s.hero);

@@ -6,6 +6,9 @@ import type { Input } from '../core/input';
 import { keyName } from '../core/keys';
 import { words } from '../quests/words';
 import type { Foe } from '../foes/foe';
+import { ORDER } from '../ground/atlas';
+import { RECEIVERS } from '../chapter/receiver';
+import { LAUNDRY_LIMIT } from '../chapter/laundry';
 import { FlatNav } from '../ground/flat-nav';
 import { against, effect } from './bag';
 import { Counter } from './counter';
@@ -120,6 +123,21 @@ export class GameHud {
   private dots(): Dot[] {
     const { g } = this, out: Dot[] = [], me = g.hero.pos, near = (p: { x: number; z: number }): boolean => Math.abs(p.x - me.x) < 72 && Math.abs(p.z - me.z) < 72;
     if (known(STALL)) { const at = pointOf(STALL); if (near(at)) out.push({ kind: 'shop', at }); }
+    if (g.chapter) {
+      const { contracts, signals, laundry } = g.chapter;
+      for (const d of ORDER) {
+        if (!g.connections!.isOpen(d)) continue;
+        const at = contracts.boardAt(d);
+        if (near(at)) out.push({ kind: 'board', at });
+      }
+      for (const r of RECEIVERS) if (!signals.has(r) && near(r.at) && g.connections!.isOpen(r.district)) out.push({ kind: 'radio', at: r.at });
+      const shop = g.at('dragon-gate-square:square-shop');
+      if (near(shop)) out.push({ kind: 'shop', at: shop });
+      const seven = g.folk.of('seven').pos;
+      if (near(seven) && !g.wants('seven')) out.push({ kind: 'shop', at: seven });
+      const at = laundry.race.checkpoint ?? contracts.current?.at;
+      if (at && near(at)) out.push({ kind: 'errand', at });
+    }
     const wanted = new Set(g.log.live().map(({ step: { goal } }) => (goal.do === 'talk' || goal.do === 'shop' ? goal.to : null)));
     for (const b of g.folk.bodies) if (near(b.pos)) { if (wanted.has(b.person.id)) out.push({ kind: 'ask', at: b.pos }); else if (SELLERS[b.person.id] && g.log.isDone('covered-road')) out.push({ kind: 'shop', at: b.pos }); }
     for (const f of g.fight.foes) if (f.open && !f.sparring && near(f.pos)) out.push({ kind: f.kind.elite || f.rare ? 'elite' : 'foe', at: f.pos, awake: f.awake });
@@ -135,6 +153,8 @@ export class GameHud {
       if (e.type === 'loot' && e.item) feed.add('found', `<span style="color:${GRADES[e.item.grade].colour}">${titleOf(e.item)}</span>${e.full ? ', for parts: the bag is full' : ''}`, g.time);
       if (e.type === 'worn') { feed.add('got', `You wear: ${titleOf(e.item)}`, g.time); if (this.better && slotOf(this.better) === slotOf(e.item)) this.better = null; }
       if (e.type === 'bought') feed.add('got', `Bought: ${e.name}`, g.time);
+      if (e.type === 'claimed') feed.add('got', 'Claimed ' + titleOf(e.item), g.time);
+      if (e.type === 'recycled') feed.add('got', 'Recycled ' + titleOf(e.item), g.time);
       if (e.type === 'sold') feed.add('got', `Sold: ${e.name}`, g.time);
       if (e.type === 'level') feed.add('grown', `You are level ${e.grown.level}`, g.time);
     });
@@ -212,7 +232,20 @@ export class GameHud {
     const train = g.trainIn === null ? '' : g.trainIn > 1 ? `Train in ${Math.ceil(g.trainIn)} s` : 'The train is in';
     const goal = t?.step.goal, foes = goal?.do === 'fight' && g.fight.fighting ? g.fight.dens.of(goal.den).filter((x) => x.alive).length : 0;
     const under = foes ? `${foes} left` : g.astray ? `This train goes the other way. Stay on: it turns round at ${g.stopName}` : g.missed ? `You rode past ${g.missed}. Stay on: the train comes back` : g.stopName ? `${g.atStop ? 'This is' : 'Next stop:'} ${g.stopName}` : train || way || t?.quest.name;
-    this.set('goal', t ? `<b>${g.words}</b><span>${under}</span>` : g.over ? '<b>The next street is being built</b><span>Walk where you like</span>' : '');
+    const job = g.chapter?.contracts.current, race = g.chapter?.laundry.race;
+    const work = race?.checkpoint ?? job?.at;
+    let extra = '';
+    if (work && !g.fight.fighting && !g.box && !g.framed) {
+      const me = g.hero.pos, dx = work.x - me.x, dz = work.z - me.z, dy = Math.round(work.y - me.y);
+      const m = Math.round(Math.hypot(dx, dz, dy));
+      // Convert the world vector to the camera's horizontal right and forward axes.
+      const v = this.camera.matrixWorld.elements, heading = m <= 2 ? 0 :
+        Math.round(Math.atan2(dx * v[0] + dz * v[2], -dx * v[8] - dz * v[10]) * 180 / Math.PI / 5) * 5;
+      const tag = race?.next ? race.status === 'practice' ? 'Practice' : Math.max(0, LAUNDRY_LIMIT - race.time).toFixed(1) + ' s' : m + ' m';
+      const level = Math.abs(dy) > 2 ? (dy < 0 ? ' ↓' : ' ↑') : '';
+      extra = `<small class="errand"><i style="transform:rotate(${heading}deg)">↑</i><strong>${tag}${level}</strong> ${race?.next ?? job!.text}</small>`;
+    }
+    this.set('goal', t ? `<b>${g.words}</b><span>${under}</span>${extra}` : extra || (g.over ? '<b>The next street is being built</b><span>Walk where you like</span>' : ''));
     this.mark(to);
     const lens = this.camera.matrixWorld.elements;
     this.mini.draw(Math.atan2(-lens[8], -lens[10]));

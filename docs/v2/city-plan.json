@@ -2388,12 +2388,12 @@
       "source": "./stack-plan.slice.mjs",
       "geometry": "./stack/geometry.json",
       "stages": [
-        { "district": "square", "pieces": 44, "gates": 48, "anchors": 22 },
-        { "district": "station", "pieces": 76, "gates": 84, "anchors": 33 },
-        { "district": "market", "pieces": 154, "gates": 178, "anchors": 46 },
-        { "district": "steps", "pieces": 204, "gates": 246, "anchors": 61 },
-        { "district": "ward", "pieces": 256, "gates": 317, "anchors": 74 },
-        { "district": "vein", "pieces": 335, "gates": 414, "anchors": 87 }
+        { "district": "square", "pieces": 45, "gates": 49, "anchors": 22 },
+        { "district": "station", "pieces": 77, "gates": 85, "anchors": 33 },
+        { "district": "market", "pieces": 155, "gates": 179, "anchors": 46 },
+        { "district": "steps", "pieces": 205, "gates": 247, "anchors": 61 },
+        { "district": "ward", "pieces": 257, "gates": 318, "anchors": 74 },
+        { "district": "vein", "pieces": 336, "gates": 415, "anchors": 87 }
       ],
       "canyon": {
         "reaches": [["West Reach", -62, 8, -10, 8], ["Middle Reach", -10, 8, -10, 62], ["East Reach", -10, 56, 44, 62]],
@@ -2410,8 +2410,8 @@
         "names": ["Through-Tower Station", "Dragon Gate Square", "West Market", "Eighteen Steps"]
       },
       "deepest": { "d": 25, "from": "T2", "x": 44.5, "z": 44.5, "y": 5 },
-      "floors": 346,
-      "edges": 1453,
+      "floors": 347,
+      "edges": 1458,
       "blocks": 4091,
       "samples": 8454,
       "cells": 5914

@@ -19,7 +19,7 @@ const brass = rgb(0xdb9f51), steel = rgb(0x515659), hide = rgb(0x3b2117), ink = 
 const up = new Vector3(0, 1, 0), rear = new Vector3(0, 0, -1);
 const flat = (color: RGB) => (_r: Ring, _i: number, _a: number, out: number[]) => { for (let j = 0; j < 3; j++) out[j] = color[j]; };
 
-export function fittings(hero: Hero, gear: Gear, stripe: boolean): Geo {
+export function fittings(hero: Hero, gear: Gear, stripe: boolean, ribbon = false): Geo {
   const g = new Geo(), B = hero.body, { id, m } = B.rig, s = B.s, sk = new Skin();
   const light = B.q < 0.9, around = light ? 10 : 16;
   const { module, coat, boots, bow } = gear.worn;
@@ -40,6 +40,12 @@ export function fittings(hero: Hero, gear: Gear, stripe: boolean): Geo {
     g.smooth(first);
   }
 
+  if (ribbon) {
+    // Woven in the same red, green and cream as the yard's drying flags.
+    band('arm', 'L', .407, .075, .033, rgb(0x2dc6a7), MAT.cloth, .021);
+    band('arm', 'L', .422, .024, .035, rgb(0xffecb9), MAT.cloth, .021);
+    band('arm', 'L', .456, .017, .033, rgb(0xd4432c), MAT.cloth, .021);
+  }
   if (stripe) {
     // The black-and-amber switch-house band is sewn above the right elbow.
     // Its diagonal stripes are cut on the bias and meet at the inner seam.

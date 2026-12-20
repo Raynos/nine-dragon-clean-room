@@ -42,6 +42,7 @@ import { buy, LINING, SELLERS, WARES, type WareId } from './shop';
 import { groundOf, handCity, known, nameOf, pointOf } from './where';
 
 export type GameEvent =
+  | { type: 'bell'; at: Vec }
   | QuestEvent
   | { type: 'line'; words: Words; aloud: boolean }
   | { type: 'bought'; ware: WareId | null; name: string }
@@ -515,6 +516,7 @@ export class Game {
       found.push({ far: d + (o.small ? 1 : 0) + (back ? 10 : 0), text, hold: o.hold, act });
     };
     this.chapter?.switchPuzzle.offer(offer);
+    this.chapter?.laundry.offer(offer);
     if (this.rides.carrying) this.chapter?.signals.aboard(offer);
     if (restricted) return this.pickPrompt(c, found);
     this.chapter?.offer(offer);
@@ -670,6 +672,7 @@ export class Game {
   /** people near look at it (the street sees to that) */
   startle(at: Vec, secs?: number): void { this.emit({ type: 'startle', at, secs }); }
   /** ... that they cannot help hearing */
+  ringBell(at: Vec): void { this.emit({ type: 'bell', at: { ...at } }); }
   train(at: Vec): void { this.emit({ type: 'train', at: { ...at } }); }
   private win(coins: number): void { if (coins > 0) { this.progress.save.coins += coins; this.emit({ type: 'coins', n: coins }); } }
   private gain(xp: number): void {

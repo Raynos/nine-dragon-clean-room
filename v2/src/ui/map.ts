@@ -24,7 +24,7 @@ export interface Ahead {
   /** the place they are in, and for which levels it is */
   zone?(): { name: string; levels: string } | null;
 }
-export interface Dot { kind: 'foe' | 'elite' | 'ask' | 'shop'; at: Vec; /** it has seen the hero */ awake?: boolean }
+export interface Dot { kind: 'foe' | 'elite' | 'ask' | 'shop' | 'errand' | 'board' | 'radio'; at: Vec; /** it has seen the hero */ awake?: boolean }
 
 export const p3 = (p: Vec): P3 => [p.x, p.y, p.z];
 let sheet: Sheet | null = null;

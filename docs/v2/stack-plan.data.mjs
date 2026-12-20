@@ -70,6 +70,7 @@ export const ROOMS = [
   room('yard', 'S-k', 'square', 'Kite Pocket', [44, 62, -66, -50], 12, 30, { roof: 1, paint: S + '09-kite-ledge', high: 'the frame, +4', fight: 'Dead Drop: the last ambush' }),
 
   room('yard', 'S-temple', 'square', 'Temple roof', [-2, 10, -39, -20], 6, 14, { high: 'the bell gable, +3' }),
+  room('yard', 'S-tea', 'square', 'The Second Latch', [-74, -62, -41, -37], 0, 3.9, { high: 'the tea chests, +1' }),
   room('yard', 'S-switch', 'square', 'Switch House', [-57, -40, -46, -24], -8, 7, { high: 'the breaker cage, +3.25' }),
   room('yard', 'S-relay', 'square', 'Feeder vault', [-78, -57, -37, -24], -8, 7, { high: 'the maintenance rack, +3.25' }),
 

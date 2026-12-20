@@ -21,6 +21,7 @@ interface Dressing {
   grades: (number | undefined)[];
   shot: boolean;
   stripe: boolean;
+  ribbon: boolean;
   pieces?: T.SkinnedMesh;
 }
 const dressed = new WeakMap<Hero, Dressing>();
@@ -36,7 +37,7 @@ function measure(hero: Hero): Dressing {
     if (mesh instanceof T.Mesh) save(mesh, range.part, range.first, range.end);
   }
   if (hero.sword) save(hero.sword, 'sword', 0, hero.sword.geometry.getAttribute('color').count);
-  const result = { cuts, items: [], grades: [], shot: false, stripe: false };
+  const result = { cuts, items: [], grades: [], shot: false, stripe: false, ribbon: false };
   dressed.set(hero, result);
   return result;
 }
@@ -73,10 +74,10 @@ function dye(cut: Cut, gear: Gear) {
 }
 
 /** Safe to call once a frame. Inventory updates may mutate an item in place. */
-export function dressCourier(hero: Hero, gear: Gear, shot: boolean, switchClean: boolean): void {
+export function dressCourier(hero: Hero, gear: Gear, shot: boolean, switchClean: boolean, ribbon = false): void {
   const c = dressed.get(hero) ?? measure(hero);
   if (shot !== c.shot) { deliveryCase(hero).carry(shot, 0); c.shot = shot; }
-  let changed = c.stripe !== switchClean;
+  let changed = c.stripe !== switchClean || c.ribbon !== ribbon;
   for (let i = 0; i < SLOTS.length; i++) {
     const current = gear.worn[SLOTS[i]];
     if (current?.base !== c.items[i] || current?.grade !== c.grades[i]) {
@@ -86,7 +87,7 @@ export function dressCourier(hero: Hero, gear: Gear, shot: boolean, switchClean:
   }
   if (!changed) return;
   for (const cut of c.cuts) dye(cut, gear);
-  const pieces = fittings(hero, gear, switchClean);
+  const pieces = fittings(hero, gear, switchClean, ribbon);
   if (c.pieces) {
     hero.triangles -= (c.pieces.geometry.index?.count ?? 0) / 3;
     c.pieces.geometry.dispose();
@@ -104,5 +105,5 @@ export function dressCourier(hero: Hero, gear: Gear, shot: boolean, switchClean:
     c.pieces.castShadow = hero.shadows && hero.gone.value <= 0.5;
     c.pieces.layers.mask = source.layers.mask;
   }
-  c.stripe = switchClean;
+  c.stripe = switchClean; c.ribbon = ribbon;
 }

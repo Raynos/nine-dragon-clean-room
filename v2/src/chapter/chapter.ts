@@ -4,6 +4,8 @@ import type { Game } from '../game/game';
 import type { Step } from '../quests/types';
 import { RACK, rackHook } from '../places/stack/rack';
 import { Airwaves, SIGNAL_FLAGS } from './receiver';
+import { Finds, FIND_FLAGS } from './finds';
+import { Laundry } from './laundry';
 import { Contracts } from './contracts';
 import { SwitchPuzzle } from './switch';
 import { Partner } from './shan';
@@ -11,7 +13,7 @@ import { COLLECTOR, THREAD, squareCamps, storyWave } from './encounters';
 
 export type Offer = (at: Vec, reach: number, label: string, action: () => void,
   options?: { small?: boolean; hold?: number }) => void;
-export const MEMORY = [...SIGNAL_FLAGS, 'mei-safe', 'shan-fm', 'shan-roof', 'shan-climb', 'shan-seven', 'shan-wrist',
+export const MEMORY = [...FIND_FLAGS, ...SIGNAL_FLAGS, 'mei-safe', 'shan-fm', 'shan-roof', 'shan-climb', 'shan-seven', 'shan-wrist',
   'thread-seen', 'thread-grip', 'switch-lit', 'ladder', 'heard-collector'] as const;
 
 /** One instance belongs to one save. Absolutely no wall-clock timers. */
@@ -19,8 +21,10 @@ export class Chapter {
   /** For this frame only. The street keeps the actor, the shot directs the performance. */
   staged = new Map<string, import('../scene/score').ActorPose & { talk: number }>();
   readonly shan: Partner;
+  readonly finds: Finds;
   readonly signals: Airwaves;
   readonly contracts: Contracts;
+  readonly laundry: Laundry;
   readonly switchPuzzle: SwitchPuzzle;
   constructor(readonly g: Game) {
     this.shan = new Partner(g);
@@ -28,6 +32,8 @@ export class Chapter {
     if (rack) rackHook(g.hero, rack);
     squareCamps(g);
     this.contracts = new Contracts(g);
+    this.finds = new Finds(g);
+    this.laundry = new Laundry(g);
     this.signals = new Airwaves(g);
     this.switchPuzzle = new SwitchPuzzle(g);
     if (g.log.flag('thread-grip')) g.prize('red-thread');
@@ -42,6 +48,7 @@ export class Chapter {
     if (g.framed) return;
     this.shan.tick(look);
     this.contracts.tick();
+    this.laundry.tick();
     this.signals.advance();
     this.switchPuzzle.tick();
     if (fight.dens.cleared(COLLECTOR) && !log.flag('mei-safe')) {
@@ -64,6 +71,7 @@ export class Chapter {
   }
   offer(add: Offer): void {
     const { g } = this;
+    this.finds.offer(add);
     this.contracts.offer(add);
     this.signals.offer(add);
     for (const lock of g.connections?.doors ?? []) {
