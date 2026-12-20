@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T22:44:38.987953+00:00",
+  "updated": "2026-12-20T22:47:58.527809+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -12245,10 +12245,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Distinct authored production target, first-pass prototype",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/parked-transport",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tamarind-post-scooter-v2",
       "preview": null,
-      "acceptance": "Editable source, metric bounds, actual rendered evidence, LOD and placement guidance."
+      "acceptance": "Editable source, metric bounds, actual rendered evidence, LOD and placement guidance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/parked-transport"
+      ]
     },
     {
       "id": "parked-transport.rounded-bicycle-docking-rack",
@@ -12456,10 +12459,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Distinct authored production target; first pass, not approved final art",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/flower-vendor",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ink-water-lotus-offering-v2",
       "preview": null,
-      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes."
+      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/flower-vendor"
+      ]
     },
     {
       "id": "flower-vendor.potted-orchid",
@@ -27174,6 +27180,26 @@
   ],
   "packs": [
     {
+      "name": "Tamarind Post · parked utility scooter V2",
+      "desc": "Existing parked utility scooter remastered into a curved pressed-body delivery scooter with real wire spoke wheels, stitched rain protection, rear carrier and original ground contacts retained within 0.05mm. Both tiers 21/21 spoke controls and 21/21 clear through-rays, twelve footwell samples clear and guard margins 47–49mm. 34,156/17,090 tris, 12 draws, nine embedded maps. Byte-identical source rebuild; zero Khronos errors/warnings, infos for NPOT maps. Static art only; no driving simulation.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tamarind-post-scooter-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-tamarind-post-scooter-v2-1.webp",
+      "morePreviews": []
+    },
+    {
+      "name": "Ink-Water · lotus offering basket V2",
+      "desc": "Existing FV03 florist offering reauthored with four sculpted open blooms, two buds, seven-pocket seed heads, six veined leaves, cut stems, real woven sidewall and cane bed, tissue and ribbon. Both tiers: 14 recesses 2.07–5.98mm, 8 clear/16 solid sidewall probes and 4 uncovered floor apertures. Near 95,486/mid 40,466 tris, 21 primitives and four embedded maps, repeat deterministic, Khronos zero errors/warnings. Native art fixture, no dynamics or game integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ink-water-lotus-offering-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-ink-water-lotus-offering-v2-1.webp",
+      "morePreviews": []
+    },
+    {
       "name": "Mudskipper · large drain culvert V2",
       "desc": "Existing Dragon Vein drainage mouth remastered as a real recessed lining with independent serial sleeves, original socket unchanged. Mouth near/mid 31,852/10,130 tris; sleeve 20,000/4,912 tris, four actual GLB variants for one canonical target. Both tiers passed 111/111 end-to-end bore rays, 21/21 low-water rays versus R1 0/21, 384 radial surface samples and no socket displacement. Actual glazed tile geometry and calibrated cheek. Native assembly demonstration, no hydraulic or gameplay simulation.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mudskipper-culvert-v2",
@@ -27181,7 +27207,10 @@
       "metricMode": "revision",
       "actualGLBCount": 4,
       "preview": "previews/ultra-mudskipper-culvert-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-mudskipper-culvert-v2-2.webp",
+        "previews/ultra-mudskipper-culvert-v2-3.webp"
+      ]
     },
     {
       "name": "Welting House · cobbler masonry shell V2",
@@ -27191,17 +27220,21 @@
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-welting-house-cobbler-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-welting-house-cobbler-v2-2.webp"
+      ]
     },
     {
       "name": "Sluice 06 · animated inspection hatch V2",
-      "desc": "Existing fixed 64.744° hatch renewed as an actual independently hinged leaf with three exported clips (OpenService, CloseService, LegacyOpen). Native importer verified both clip endpoints; 46 angular poses per tier with zero nonhinge mesh intersections, 9/9 passage probes clear at 88° and 0/9 closed. Actual 0.77m clear sampled width; allow 0.95m outward swing. New glazed green steel, front identity plate, reverse bracing and interior lever. Near 22,410/mid 5,534 triangles; 14 draws, reproducible source and zero Khronos notices. No game interaction or navmesh claim.",
+      "desc": "Existing fixed 64.744° hatch renewed as an actual independently hinged leaf with three exported clips (OpenService, CloseService, LegacyOpen). Native importer verified both clip endpoints; 46 angular poses per tier with zero nonhinge mesh intersections, 9/9 passage probes clear at 88° and 0/9 closed. Actual 0.77m clear sampled width; allow 0.95m outward swing. New glazed green steel, front identity plate, reverse bracing and interior lever. Near 23,586/mid 5,750 triangles; 14 draws, reproducible source and zero Khronos notices. No game interaction or navmesh claim. V2.1 adds physical side gaskets, correcting the initial visible interior slit; 36/36 axial and oblique seal controls per tier while all previous clip and angle tests still pass. Use the V2.1 source/runtime ZIPs.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sluice-inspection-hatch-v2",
-      "status": "V2 revision / existing target, earlier source preserved",
+      "status": "V2.1 closed seal correction / previous source preserved",
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-sluice-inspection-hatch-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-sluice-inspection-hatch-v2-2.webp"
+      ]
     },
     {
       "name": "Harbour Loom · rolled cloth stock V2",
@@ -27222,7 +27255,12 @@
       "actualGLBCount": 2,
       "preview": "previews/ultra-copper-steps-timetable-pole-v2-1.webp",
       "morePreviews": [
-        "previews/ultra-copper-steps-timetable-pole-v2-2.webp"
+        "previews/ultra-copper-steps-timetable-pole-v2-2.webp",
+        "previews/ultra-copper-steps-timetable-pole-v2-3.webp",
+        "previews/ultra-copper-steps-timetable-pole-v2-4.webp",
+        "previews/ultra-copper-steps-timetable-pole-v2-5.webp",
+        "previews/ultra-copper-steps-timetable-pole-v2-6.webp",
+        "previews/ultra-copper-steps-timetable-pole-v2-7.webp"
       ]
     },
     {
@@ -27273,7 +27311,9 @@
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-ferry-day-family-keepsake-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-ferry-day-family-keepsake-v2-2.webp"
+      ]
     },
     {
       "name": "Copperfin · shared kitchen hanging pan rack V2",
@@ -27285,7 +27325,8 @@
       "preview": "previews/ultra-copperfin-pan-rack-v2-1.webp",
       "morePreviews": [
         "previews/ultra-copperfin-pan-rack-v2-2.webp",
-        "previews/ultra-copperfin-pan-rack-v2-3.webp"
+        "previews/ultra-copperfin-pan-rack-v2-3.webp",
+        "previews/ultra-copperfin-pan-rack-v2-4.webp"
       ]
     },
     {
@@ -27355,7 +27396,8 @@
       "preview": "previews/ultra-three-ferry-lantern-rack-v2-1.webp",
       "morePreviews": [
         "previews/ultra-three-ferry-lantern-rack-v2-2.webp",
-        "previews/ultra-three-ferry-lantern-rack-v2-3.webp"
+        "previews/ultra-three-ferry-lantern-rack-v2-3.webp",
+        "previews/ultra-three-ferry-lantern-rack-v2-4.webp"
       ]
     },
     {
