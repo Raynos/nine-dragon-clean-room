@@ -175,7 +175,7 @@ try {
       await pending;
       Object.assign(run, await page.evaluate(() => {
         const city = window.__city, canvas = document.getElementById('gl');
-        const geometry = [], seen = new Set();
+        const geometry = [], seen = new Set(), staticSurfaces = new Set();
         const sizeOf = a => {
           const buf = (a?.array ?? a?.data?.array)?.buffer;
           if (!buf || seen.has(buf)) return 0;
@@ -185,6 +185,10 @@ try {
         city?.view.scene.traverse(o => {
           const g = o.geometry;
           if (!g) return;
+          if (o.name === 'static:kit') for (const key of ['normal', 'aCol', 'aFace']) {
+            const a = g.getAttribute(key);
+            if (a) staticSurfaces.add(a.array.constructor.name);
+          }
           const arrays = [g.index, o.instanceMatrix, ...Object.values(g.attributes),
             ...Object.values(g.morphAttributes).flat()];
           const bytes = arrays.reduce((total, a) => total + sizeOf(a), 0);
@@ -199,6 +203,7 @@ try {
           bodies: { town: city?.town?.view.bodies, fighters: city?.play?.fightView.people?.all.length },
           rendererMemory: city?.renderer.info.memory,
           geometry: { bytes: geometry.reduce((total, g) => total + g.bytes, 0), biggest: geometry.slice(0, 30) },
+          staticSurfaces: [...staticSurfaces],
           navigation: performance.getEntriesByType('navigation')[0]?.toJSON(),
           resources: performance.getEntriesByType('resource').map(e => ({
             path: new URL(e.name).pathname, start: e.startTime, end: e.responseEnd,
@@ -216,6 +221,10 @@ try {
           })),
         })).catch(() => ({}))),
       })));
+    }
+    if (run.renderer === 'WebGPU') {
+      assert.ok(run.staticSurfaces.every(type => type === 'Float16Array' || type === 'Float32Array'),
+        'WebGPU must retain float storage for the kit’s normals, colours and face coordinates');
     }
     const peak = (f) => Math.round(Math.max(0, ...memory.filter(s => s.heap).map(f)) / 1048576);
     console.log(kind, { renderer: run.renderer, phases: run.phases, jsMiB: peak(s => s.heap.usedSize),

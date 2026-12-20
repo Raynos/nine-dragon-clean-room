@@ -117,7 +117,7 @@ export class Look {
       mesh: makeMeshMaterial(this.ctx),
       ground: this.ground.material,
     };
-    this.kit = new Kit(this.tier, this.materials);
+    this.kit = new Kit(this.tier, this.materials, this.isGL ? 'webgl' : 'webgpu');
     this.kit.sinks = {
       lamp: l => this.lamps.add(l),
       steam: (x, y, z, s) => this.air.addSteam(x, y, z, s),

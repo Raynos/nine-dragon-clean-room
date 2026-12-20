@@ -42,12 +42,13 @@ function append(target: number[], source: readonly number[], offset = 0): void {
   }
 }
 
-function halfAttribute(values: readonly number[], size: number, stride = size): THREE.Float16BufferAttribute {
+function halfAttribute(values: readonly number[], size: number, stride: number, Native?: typeof Float16Array): THREE.BufferAttribute {
   const data = new Uint16Array(values.length / size * stride);
   for (let i = 0, j = 0; i < values.length; i += size, j += stride) {
     for (let k = 0; k < size; k++) data[j + k] = THREE.DataUtils.toHalfFloat(values[i + k]);
   }
-  return new THREE.Float16BufferAttribute(data, stride);
+  return Native ? new THREE.BufferAttribute(new Native(data.buffer) as unknown as THREE.TypedArray, stride)
+    : new THREE.Float16BufferAttribute(data.buffer, stride);
 }
 
 export class Geo {
@@ -464,14 +465,18 @@ export class Geo {
     return this;
   }
 
-  build(compact = false): THREE.BufferGeometry {
+  build(compact: false | 'webgl' | 'webgpu' = false): THREE.BufferGeometry {
     const g = new THREE.BufferGeometry();
+    // The WebGPU backend widens Uint16 vertex arrays before upload.
+    // Use native half floats if available, or preserve the original floats.
+    const Native = compact === 'webgpu' && typeof Float16Array === 'function' ? Float16Array : undefined;
+    const packed = compact === 'webgl' || Native !== undefined;
     // Keep full position precision for the close camera and the triangle
     // ranges. Normals and surface coordinates can use half floats.
     g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(this.pos), 3));
-    g.setAttribute('normal', compact ? halfAttribute(this.nor, 3, 4) : new THREE.BufferAttribute(new Float32Array(this.nor), 3));
-    g.setAttribute('aCol', compact ? halfAttribute(this.col, 4) : new THREE.BufferAttribute(new Float32Array(this.col), 4));
-    g.setAttribute('aFace', compact ? halfAttribute(this.face, 4) : new THREE.BufferAttribute(new Float32Array(this.face), 4));
+    g.setAttribute('normal', packed ? halfAttribute(this.nor, 3, 4, Native) : new THREE.BufferAttribute(new Float32Array(this.nor), 3));
+    g.setAttribute('aCol', packed ? halfAttribute(this.col, 4, 4, Native) : new THREE.BufferAttribute(new Float32Array(this.col), 4));
+    g.setAttribute('aFace', packed ? halfAttribute(this.face, 4, 4, Native) : new THREE.BufferAttribute(new Float32Array(this.face), 4));
     const n = this.pos.length / 3;
     g.setIndex(new THREE.BufferAttribute(n > 65535 ? new Uint32Array(this.idx) : new Uint16Array(this.idx), 1));
     g.computeBoundingSphere();

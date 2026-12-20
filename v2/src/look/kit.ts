@@ -83,7 +83,7 @@ export class Kit {
   readonly counts = new Map<string, number>();
   sinks: KitSinks = {};
 
-  constructor(tier: LookTier, materials: Record<string, THREE.Material>) {
+  constructor(tier: LookTier, materials: Record<string, THREE.Material>, readonly backend: 'webgl' | 'webgpu' = 'webgl') {
     this.tier = tier;
     this.materials = materials;
   }
@@ -240,7 +240,7 @@ export class KitChunk {
     const group = new THREE.Group();
     for (const [key, s] of this.statics) {
       const mat = key.split(':')[0];
-      const geo = s.geo.build(this.kit.tier.name === 'phone');
+      const geo = s.geo.build(this.kit.tier.name === 'phone' && this.kit.backend);
       geo.setAttribute('aSeed', new THREE.BufferAttribute(new Float32Array(s.seed), 1));
       geo.setAttribute('aTint', new THREE.BufferAttribute(new Float32Array(s.tint), 3));
       const material = this.kit.materials[mat];

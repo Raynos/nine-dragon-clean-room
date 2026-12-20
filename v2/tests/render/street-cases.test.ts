@@ -1,4 +1,4 @@
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { Geo } from '../../src/look/geo';
 import { Kit } from '../../src/look/kit';
 import { SIGNS } from '../../src/look/signs';
@@ -6,6 +6,28 @@ import { BAYS, streetCases } from '../../src/look/street-cases';
 import { STREET, STREET_DOORS, COVERED_ROAD } from '../../src/look/street-plan';
 import { lookTier } from '../../src/look/tier';
 import { TIERS } from '../../src/render/tier';
+
+it('keeps the phone’s material attributes in a vertex format the backend can upload', () => {
+  const g = new Geo().color(.31, .57, .83).at(0, 0, 0, .42).box(.69, 1.25, 2.7).pop();
+  const reference = g.build(), gl = g.build('webgl'), gpu = g.build('webgpu');
+  const native = typeof Float16Array === 'function';
+  try {
+    vi.stubGlobal('Float16Array', undefined);
+    const fallback = g.build('webgpu');
+    for (const key of ['normal', 'aCol', 'aFace']) {
+      const a = gl.getAttribute(key), b = gpu.getAttribute(key), full = reference.getAttribute(key);
+      expect(fallback.getAttribute(key).array).toEqual(full.array);
+      expect(a.array).toBeInstanceOf(Uint16Array);
+      expect(b.array.constructor.name).toBe(native ? 'Float16Array' : 'Float32Array');
+      const read = ['getX', 'getY', 'getZ', 'getW'] as const;
+      for (let i = 0; i < a.count; i++) for (const get of read.slice(0, full.itemSize)) {
+        expect(b[get](i)).toBe((native ? a : full)[get](i));
+      }
+    }
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
 
 it('only dresses solid walls, leaving all shop entrances and side streets open', () => {
   expect(BAYS.length).toBe(11);
