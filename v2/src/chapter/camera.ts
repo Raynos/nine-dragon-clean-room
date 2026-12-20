@@ -186,13 +186,14 @@ export class ChapterScenes {
         } else if (shot > 1.26) {
           const w = weight((shot - 1.96) * 1.74, last + 1.08 - t);
           hero.contact = {
+            stance: point(-1.512, 0, 2.399),
             weight: w, left: touch(point(-1.79, .245, 1.836), [-.46, -.25, -1], [-.23, 1, .18]),
             right: touch(point(-1.60, .247, 1.812), [-.2, -.28, -1], [.1, 1, .14]),
             lean: .41, bow: -.27 + .047 * Math.cos(2.2 * t), tilt: -.49 + .17 * weight(t - last + 1.1), turn: .41, curl: .11,
           };
           const grip = weight((pulse + .18) * 1.79, (last - 9 - t) * .76);
           shan.contact = {
-            weight: grip, right: touch(point(-1.564, .35, 1.935), [-.65, .12, -.78], [-.04, 1, .31], [1, -.94, 1]),
+            weight: grip, right: touch(point(-1.552, .376, 1.917), [-.65, .12, -.78], [-.04, 1, .59], [1, -.94, 1]),
             turn: .24, tilt: .16, curl: .24 + .53 * weight((pulse - .17) * 2.3),
           };
         }

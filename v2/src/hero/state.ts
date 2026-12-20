@@ -91,6 +91,9 @@ export interface ContactPoint extends Vec3Like {
 
 export interface Contact {
   weight: number;
+  /** Centre of a crouching stance, in world metres. Lets a performer
+   * finish a last step onto the mark before putting weight on the hands. */
+  stance?: Pick<Vec3Like, 'x' | 'z'>;
   left?: ContactPoint;
   right?: ContactPoint;
   /** Reach from the waist as well as the shoulder. */

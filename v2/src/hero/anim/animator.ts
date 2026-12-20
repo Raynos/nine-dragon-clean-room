@@ -261,8 +261,9 @@ export class Animator {
     this.runBlend = damp(this.runBlend, g.run, 8, dt);
     const run = this.runBlend, sprint = st.sprinting ? ss(7, 9.4, speed) : 0;
     const moving = speed > 0.3 && !seated;
-    // (seated, the feet are put where a sitter's are, further down; cowering, they stay where they stand)
-    if (seated || stiff) { /* held */ } else if (onGround) this.stepFeet(dt, st, g, moving, gnd); else { this.feet.L.planted = this.feet.R.planted = false; this.feet.L.slid = this.feet.R.slid = 0; }
+    // (seated, the feet are put where a sitter's are, further down; a startled cower holds both feet in place)
+    const marked = m === 'cower' && st.contact?.stance;
+    if ((seated && !marked) || stiff) { /* held */ } else if (onGround) this.stepFeet(dt, st, g, moving, gnd); else { this.feet.L.planted = this.feet.R.planted = false; this.feet.L.slid = this.feet.R.slid = 0; }
     // (the arms and the hips do not stop with the feet: a stride's swing dies away over a quarter of a second)
     { const want = ss(0.25, 1.4, speed); this.amp = dt > 0 ? damp(this.amp, want, want > this.amp ? 16 : 8, dt) : want; }
     const amp = this.amp, th = this.phase * TAU;
@@ -613,6 +614,10 @@ export class Animator {
   private stepFeet(dt: number, st: HeroState, g: ReturnType<typeof gait>, moving: boolean, gnd: (x: number, z: number) => number) {
     const sinF = Math.sin(st.facing), cosF = Math.cos(st.facing), s = this.s;
     const vx = st.vel.x, vz = st.vel.z, speed = this.speed;
+    // A normal duck holds the feet wherever the surprise caught the actor.
+    // On a directed crouch, finish stepping onto the mark as the body lowers.
+    const mark = st.mode === 'cower' ? st.contact?.stance : undefined;
+    const base = mark ?? st.pos;
     // setting off: the foot that is further behind goes first, and goes now
     if (moving && !this.wasMoving && this.feet.L.planted && this.feet.R.planted) {
       const back = (f: Foot) => (f.x - st.pos.x) * vx + (f.z - st.pos.z) * vz;
@@ -637,7 +642,7 @@ export class Animator {
       } else {
         // standing: feet a little wider than the hips, the right a touch ahead; wider still to fight
         const stance = st.action || st.armed ? 1 : 0, wide = ((st.travelling ? .072 : .045) + stance * (st.travelling ? .079 : .05)) * s * f.sx, stag = -((st.travelling ? .048 : .02) + stance * .1) * s * f.sx;
-        tx = st.pos.x + cosF * (rb.x + wide) + sinF * (rb.z + stag); tz = st.pos.z - sinF * (rb.x + wide) + cosF * (rb.z + stag);
+        tx = base.x + cosF * (rb.x + wide) + sinF * (rb.z + stag); tz = base.z - sinF * (rb.x + wide) + cosF * (rb.z + stag);
       }
       const step = this.plant?.(tx, tz, st.pos.y, st.facing);
       if (step) { tx = step.x; tz = step.z; }
@@ -645,7 +650,7 @@ export class Animator {
       if (f.planted) {
         // The hips settle after landing and ease over steps. Only the ball's
         // XZ remains fixed. A lift deck, spawn or change of floor can change Y.
-        if (st.travelling) f.y = gnd(f.x, f.z) + this.ballH;
+        if (st.travelling || mark) f.y = gnd(f.x, f.z) + this.ballH;
         f.stance += dt;
         let lift = false;
         if (moving) {
@@ -676,8 +681,9 @@ export class Animator {
           }
         } else if (other.planted || other.u > 0.7) {
           const err = Math.hypot(f.x - tx, f.z - tz), yawErr = Math.abs(wrap(f.yaw - st.facing));
-          const oErr = Math.hypot(other.x - (2 * st.pos.x - tx), other.z - (2 * st.pos.z - tz));
-          lift = (err > 0.09 * s || yawErr > 0.45) && (err >= oErr * 0.6 || !other.planted || yawErr > 0.45);
+          const oErr = Math.hypot(other.x - (2 * base.x - tx), other.z - (2 * base.z - tz));
+          lift = mark ? err > .004 * s || yawErr > .09
+            : (err > .09 * s || yawErr > .45) && (err >= oErr * .6 || !other.planted || yawErr > .45);
           if (lift && !other.planted) lift = other.u > 0.9;
           if (lift) { f.dur = clamp(0.2 + err * 0.25, 0.2, 0.34); f.lift = clamp(0.03 + err * 0.12, 0.03, 0.09) * s; }
         }
