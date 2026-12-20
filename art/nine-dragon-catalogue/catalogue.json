@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T18:31:38.536999+00:00",
+  "updated": "2026-12-20T18:34:04.772250+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -2020,10 +2020,10 @@
         "Sparrow Town"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "audit existing forms; remaster or extend",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-salt-finch-r3",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -2036,10 +2036,10 @@
         "Sparrow Town"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-salt-finch-r3",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -2068,10 +2068,10 @@
         "Sparrow Town"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-salt-finch-r3",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -2084,10 +2084,10 @@
         "Sparrow Town"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-salt-finch-r3",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -2100,10 +2100,10 @@
         "Sparrow Town"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-salt-finch-r3",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -26853,6 +26853,14 @@
   ],
   "packs": [
     {
+      "name": "Salt Finch Landing: remaining Sparrow Town canonical details",
+      "desc": "Five exact remaining Sparrow Town L8 targets: shared noodle bench, pierced wooden balcony screen, community notice wall, open bird-water tray and small dwelling entrance. R3 corrects overlapping lattice timber and cast bird face, 65,296→29,160 tris, ten deterministic native GLBs, thirty aperture/solid tests, Khronos validation. Use R3 only, static art.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-salt-finch-r3",
+      "status": "canonical target remaster / source checkpoint",
+      "preview": "previews/ultra-salt-finch-r3-1.webp",
+      "morePreviews": []
+    },
+    {
       "name": "Festival Textile Works: canopy, rolled silk and room partition",
       "desc": "Three exact last canonical Temple Street/Black Lotus gaps: original brocade four-sided festival canopy with tassels, timber silk display and three-framed textile partition. 6 deterministic native GLBs with 50 actual geometry checks (all shelf seating, solid/open paths), no degenerate faces, Khronos 0 errors/warnings. Original textures and actual WebGL proof. Near 85,336 triangles combined, mid 28,388. Static prototypes, no cloth sim.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-festival-textile-works",
@@ -26870,7 +26878,11 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lotus-lantern-theatre",
       "status": "canonical target remaster / source checkpoint",
       "preview": "previews/ultra-lotus-lantern-theatre-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-lotus-lantern-theatre-2.webp",
+        "previews/ultra-lotus-lantern-theatre-3.webp",
+        "previews/ultra-lotus-lantern-theatre-4.webp"
+      ]
     },
     {
       "name": "Night Lotus: Black Lotus canonical tea room",
