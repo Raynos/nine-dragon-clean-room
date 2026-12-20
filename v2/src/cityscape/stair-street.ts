@@ -7,6 +7,7 @@ import { COLUMNS, CONTROLS, PAPER_BENCH, PERCHES, TOWER, perchHold } from '../pl
 import { trolleyPose } from '../places/stack/trolley';
 import { BOTH, CIRCLE, JADE, LINEN, TIMBER } from './hoist';
 import { hookEye, ivy } from './yard';
+import { herbalists } from './herbalists';
 import { legends } from './plates';
 
 const DARK = 0x262523, OLD = 0x623728, RED = 0xa4331c, STEEL = 0x474d4c;
@@ -22,6 +23,8 @@ export function signs(group: THREE.Group) {
     ['放車', 'Release', -80, 1.091, 81.939, 0.691, PI, 'wine'],
     ['回程', 'Return', 56, -18.909, 73.031, 0.691, PI, 'jade'],
     ['水站', 'Fire buckets', -48, -3.026, 74.949, 1.571, 0, 'wine'],
+    ['藥材', 'Medicinal herbs', -19.275, -7.519, 92.791, 2.501, PI/2, 'wine'],
+    ['陳皮', 'Dried peel', -19.275, -7.519, 105.879, 2.501, PI/2, 'gold'],
     ['橋屋', 'Bridge House', -25.798, -6.362, 71, 4.203, PI/2, 'jade'],
     ['下梯', 'Lower flights', 5.92, -6.179, 68.96, 5.019, -PI / 2, 'wine'],
     ['上梯', 'Upper flights', 6.798, -6.179, 68.96, 5.019, PI / 2, 'jade'],
@@ -243,6 +246,7 @@ function paperBench(g: Geo, phone: boolean) {
 
 export function terraces(g: Geo, phone: boolean) {
   paperBench(g, phone);
+  herbalists(g, phone);
   for (const [n, z, direction, xs] of [
     [0, 74.081, 1, [-63.811, -59.252, -54.693, -50.134, -45.575, -41.016, -37.41, -28.62]],
     [1, 83.917, -1, [-54.401, -49.842, -45.283, -40.724, -36.165, -31.606]],
