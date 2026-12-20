@@ -8,6 +8,15 @@ interface Heard { id: SfxId; t: number; o: PlayOpts }
 const listen = (r: Ring): Heard[] => { const out: Heard[] = []; fightCues(r.fight, { play: (id, o = {}) => out.push({ id, t: r.fight.time + (o.delay ?? 0), o }) }); return out; };
 
 describe('the sound of a fight', () => {
+  it('the two whistles climb in pitch before the wheels start moving', async () => {
+    const r = await ring({ level: 2 }), heard = listen(r);
+    r.fight.spawn('cleaver_boy', 2, { x: 0, y: 50, z: -7 }, { variant: 'night_porter' }).wake();
+    r.run(5, () => heard.some((h) => h.id === 'cart'));
+    const whistles = heard.filter((h) => h.id === 'firework_whistle');
+    expect(whistles).toHaveLength(2);
+    expect(whistles[1].o.pitch).toBeGreaterThan(whistles[0].o.pitch!);
+    expect(heard.find((h) => h.id === 'cart')!.t - whistles[1].t).toBeGreaterThan(1.2);
+  });
   it('every way a blow lands has a warning of its own', () => { expect(new Set(Object.values(WARNING)).size).toBe(Object.keys(WARNING).length); });
 
   it('every telegraph of every foe is heard, at once, from the foe, and none is lost to another', async () => {

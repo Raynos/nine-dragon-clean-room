@@ -12,6 +12,15 @@ const BLOW: Record<Strike, SfxId | null> = { arc: 'enemy_swing', ring: 'boss_sla
 /** two of the same warning are this far apart (s); the engine drops a sound asked for twice within 0.03 s */
 const APART = 0.09;
 
+/** Audible signatures follow the ordinary warning, so an unfamiliar variant
+ * still carries the warning for the type of attack it is about to make. */
+const CALL: Partial<Record<string, readonly [SfxId, number]>> = {
+  thread: ['grapple_fire', 1.4], shield_train: ['monorail_chime', 0.74], trolley: ['firework_whistle', 1.18],
+  feint: ['jian_swing', 1.45], ripple: ['crossbow_chain', 0.72], shield_line: ['hit_armor', 0.7],
+  bell: ['bell', 1.35], fog: ['lantern_pop', 0.75], mirror_step: ['drone_hum', 1.25], scan: ['drone_zap', 0.75],
+  vent: ['flame_burst', 0.7], freeze: ['neon_buzz', 0.7], grenade: ['firework_launch', 0.7], scope: ['crossbow_charge', 1.3],
+};
+
 /** what is heard of a boss (combat/boss.ts): his cape, his landing, the glass, the steam */
 const BOSS: Record<BossCue, readonly [SfxId, PlayOpts]> = {
   enter: ['umbrella_open', { pitch: 0.6, volume: 1.4 }], land: ['boss_slam', { volume: 1.3 }], cape: ['umbrella_open', { pitch: 0.75, volume: 1.4 }], glass: ['lightning_strike', { pitch: 1.5, volume: 0.9 }],
@@ -33,8 +42,21 @@ export function fightCues(fight: Fight, out: Speaker): void {
   fight.on((e) => {
     switch (e.type) {
       // ---- the foes
-      case 'tell': warn(WARNING[e.tell.attack.strike], e.tell.foe.chest, e.tell.attack.heavy); break;
-      case 'strike': { const id = BLOW[e.tell.attack.strike]; if (id) at(id, e.tell.foe.chest, e.tell.attack.heavy ? { pitch: 0.8 } : {}); break; }
+      case 'tell': {
+        const { attack, foe } = e.tell;
+        warn(WARNING[attack.strike], foe.chest, attack.heavy);
+        const cue = CALL[attack.id];
+        if (cue) at(cue[0], foe.chest, { pitch: cue[1], volume: 0.9 });
+        if (attack.id === 'whistle' && foe.variant === 'night_porter') at('firework_whistle', foe.chest, { pitch: 0.85 });
+        break;
+      }
+      case 'strike': {
+        const { attack, foe, spot } = e.tell;
+        const id = attack.phantom ? 'cart' : attack.id === 'ripple' ? 'crossbow_chain' : attack.ground ? 'flame_burst' : BLOW[attack.strike];
+        if (id) at(id, spot ?? foe.chest, attack.heavy ? { pitch: 0.8 } : {});
+        break;
+      }
+      case 'sever': at(e.foe.variant === 'blue_rupture' ? 'lever' : 'thunder_crack', e.at, { volume: 0.8 }); break;
       case 'spar': at('hit_armor', e.at, { volume: 0.7, pitch: 1.15 }); break;
       case 'beat': {
         // once for all of them, from the nearest: it is one beat
