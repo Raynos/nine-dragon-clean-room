@@ -63,6 +63,7 @@ export async function bootArena(tier: Tier, q: URLSearchParams): Promise<void> {
   if (q.get('stand') !== '1') {
     const heads = tier.name === 'phone' ? 'heroPhone' : 'hero', body = create({}, 1, heads, { head: headFor({ params: {}, seed: 1, tier: heads, outfit: COURIER_OUTFIT }) }), courier = new CourierBody(body, hero, fight, rides, () => null);
     view.setBody(body.group);
+    show.sword = body.sword;
     view.onPose = (_m, feet, _shown, k) => courier.draw(gone, feet, null, k);
   }
   const bot = q.get('bot') === '1' ? new Bot(fight, undefined, q.get('seed') ?? 'arena') : null;

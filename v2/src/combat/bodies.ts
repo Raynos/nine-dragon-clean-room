@@ -81,6 +81,8 @@ const CUTS: Record<string, { side: number; high: number; down?: boolean }> = {
   cut: { side: 0.9, high: 0.6 }, 'back cut': { side: -0.9, high: 0 }, thrust: { side: 0, high: 1, down: true }, 'draw cut': { side: 0, high: 1, down: true },
   left: { side: 0.9, high: 0.6 }, right: { side: -0.9, high: 0 }, 'left again': { side: 0.9, high: 0.6 }, scissor: { side: 0, high: 1, down: true }, 'slip cut': { side: 0, high: -0.8 },
   counter: { side: -0.9, high: 0.7 },
+  launch: { side: -0.4, high: -0.9 }, 'sky cut': { side: 0.85, high: 0.25 }, 'sky fall': { side: 0, high: 1, down: true },
+  'hook throw': { side: -0.7, high: -0.4 },
 }, PLAIN = { side: 0, high: 0.2 };
 /** how long a finished foe keeps the last of that clip on him as he begins to fall (s): the fall takes him from it, not from standing */
 const KEEPS = 0.18;
