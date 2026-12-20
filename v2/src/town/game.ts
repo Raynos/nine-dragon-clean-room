@@ -12,7 +12,7 @@ import type { Figure } from './view';
 
 /** the part of game/game.ts that the street reads */
 export interface Story {
-  chapter?: { shoes?: { readonly people: readonly Passer[] }; station?: { readonly passenger: { at: Vec; caught: boolean } | null }; blackout?: { readonly people: readonly Passer[] }; escape?: { readonly people: readonly Passer[] }; contracts?: { readonly escort: Passer | null }; staged: ReadonlyMap<string, import('../scene/score').ActorPose & { talk: number }> } | null;
+  chapter?: { shoes?: { readonly cleared?: boolean; readonly people: readonly Passer[] }; station?: { readonly passenger: { at: Vec; caught: boolean } | null }; blackout?: { readonly people: readonly Passer[] }; escape?: { readonly people: readonly Passer[] }; contracts?: { readonly escort: Passer | null }; staged: ReadonlyMap<string, import('../scene/score').ActorPose & { talk: number }> } | null;
   riding?: unknown;
   fight: { foes: readonly { alive: boolean; awake: boolean; pos: Vec }[] };
   /** people of something that happens on the way (game/moments.ts) */
@@ -95,7 +95,8 @@ export function cast(g: Story, hero: Pick<Walker, 'pos'>, teller: Pick<Teller, '
   // The pursuit uses Ma's existing body. Replace her old standing mark
   // while she is in the escape, so one skeleton is never drawn twice.
   const escaping = g.chapter?.escape?.people ?? [];
-  const folk = escaping.some(p => p.person.id === 'ma') ? g.folk.bodies.filter(p => p.person.id !== 'ma') : g.folk.bodies;
+  const ma = escaping.some(p => p.person.id === 'ma'), yee = g.chapter?.shoes?.cleared;
+  const folk = ma || yee ? g.folk.bodies.filter(p => !(ma && p.person.id === 'ma' || yee && p.person.id === 'yee')) : g.folk.bodies;
   const all: Passer[] = [...folk, ...escaping, ...(g.moments?.people ?? []), ...(escort ? [escort] : []), ...(g.chapter?.blackout?.people ?? []), ...(g.chapter?.shoes?.people ?? [])];
   const passenger = g.chapter?.station?.passenger;
   if (passenger && !all.some((p) => p.person.id === 'tenant') && !g.chapter?.staged.has('tenant')) {

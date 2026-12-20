@@ -1,5 +1,6 @@
 // At the head and the foot of the stair. Every tabletop belongs to a
 // contact point in stair-hands.ts. The cobalt rim is the clue to the flat.
+import { Workshop } from './workshop';
 import * as T from 'three/webgpu';
 import type { ScenePlayer } from '../scene/player';
 import type { Chapter } from '../chapter/chapter';
@@ -109,8 +110,10 @@ function flat(){
 export class Tenants {
   private desk=gate();
   private flat=flat();
-  constructor(scene:T.Scene,private c:Chapter) {scene.add(this.desk.obj,this.flat);}
+  private workshop:Workshop;
+  constructor(scene:T.Scene,private c:Chapter) {this.workshop=new Workshop(scene);scene.add(this.desk.obj,this.flat);}
   draw(eye:Vec,film:ScenePlayer['main']) {
+    this.workshop.draw(eye,this.c);
     const {g} = this.c;
     this.desk.obj.visible = this.desk.obj.position.distanceTo(eye as T.Vector3)<31 && (!g.log.flag('stair-orders') || film?.data.id === 'the-key-bowl');
     this.flat.visible = this.flat.position.distanceTo(eye as T.Vector3)<34;
