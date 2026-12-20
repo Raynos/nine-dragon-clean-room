@@ -1,11 +1,11 @@
 // What two thumbs on glass mean: a stick on the left, a drag to look, and buttons on the right (or all of it the other
-// way round, for a left hand: ui/settings.ts). Three are always there; a fight brings its own, each in a place of its own, so no button ever moves under a thumb. Plain
+// way round, for a left hand: ui/settings.ts). The cut is the largest and under the thumb itself, the rest go round it, each in a place of its own, so no button ever moves under a thumb. Plain
 // numbers in CSS pixels, no DOM (touch.ts feeds and draws it), so the tests play the course through it.
 
 export type ThumbAction = 'jump' | 'dodge' | 'parry' | 'grapple' | 'attack' | 'fire' | 'aim' | 'holster' | 'nextMelee';
 export const ALWAYS: readonly ThumbAction[] = ['jump', 'dodge', 'grapple'];
 /** never more than this many on the screen */
-export const MOST = 7;
+export const MOST = 11;
 /** where the thumbs' wishes go (core/input.ts) */
 export interface ThumbSink {
   setTouchMove(x: number, y: number, active: boolean): void;
@@ -46,19 +46,17 @@ export function thumbLayout(w: number, h: number, safe: Insets, left = false): T
   }
   const tall = w < h, right = w - safe.right, bottom = h - safe.bottom;
   // a small phone gets small buttons (the least is still over Apple's 44 px)
-  const k = Math.min(1, Math.min(w, h) / 380), at = (dx: number, dy: number, r: number): Disc => ({ x: right - dx * k, y: bottom - dy * k, r: r * k });
+  const k = Math.min(1, Math.min(w, h) / 380), small = w < 380, at = (dx: number, dy: number, r: number): Disc => ({ x: right - dx * k, y: bottom - dy * k, r: r * k });
   return {
     stickZone: { x0: 0, x1: w * (tall ? 0.5 : 0.42), y0: h * (tall ? 0.42 : 0.25) }, left,
-    rest: { x: safe.left + (tall ? 88 : 96), y: bottom - (tall ? 104 : 92), r: STICK_R },
+    rest: { x: safe.left + (tall ? Math.min(88, w * 0.228) : 96), y: bottom - (tall ? 104 : 92), r: STICK_R },
     buttons: {
-      jump: at(64, 68, 42),
-      dodge: at(154, 48, 32),
-      parry: at(222, 162, 32),
-      grapple: at(58, 168, 36),
-      // a blade's button and a bow's are never out together, so they share a place
-      attack: at(148, 142, 40), fire: at(148, 142, 40),
-      holster: at(146, 224, 28),
-      nextMelee: at(60, 246, 28), aim: at(60, 246, 28),
+      // a blade's button and a bow's are never out together, so they share a place, and so do the parry and the sights
+      attack: at(64, 92, 46), fire: at(64, 92, 46),
+      // an arc round it, from the hand up: what is done without looking
+      dodge: at(155, 59, 30), parry: at(157, 119.5, 28), aim: at(157, 119.5, 28), jump: at(122.5, 170, 30), grapple: at(63, 189, 30),
+      // and past the arc what is wanted once in a fight. On its side a phone has no room up there, and more beside
+      holster: tall ? at(52, 247, 26.5) : at(214, 143, 26.5), nextMelee: tall && small ? at(52, 306, 26.5) : at(186, 196, 26.5),
     },
   };
 }

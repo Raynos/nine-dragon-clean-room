@@ -63,7 +63,11 @@ import { G_WORLD } from '../core/physics';
 import { MomentView } from './moment-view';
 import { SOUNDS } from '../town/life';
 import { LiftView } from './lift';
+import { LootView } from './loot-view';
+import { better } from './items';
 import { FolkView, GrowView } from './show';
+import { Portrait } from './portrait';
+import { gameScreens } from './screens';
 import { Stranger } from './stranger';
 import { built, START, testSave, type GameSave } from './state';
 import { honestKeys, WarmUp } from './warm';
@@ -130,6 +134,7 @@ export class Play {
   private readonly body: CourierBody;
   private readonly scenes: CityScenes;
   private readonly grow: GrowView;
+  private readonly loot: LootView;
   private readonly moments: MomentView;
   private seen: SceneLens | null = null;
   private faced = false;
@@ -157,9 +162,12 @@ export class Play {
       const p = id && w ? this.game.folk.bodies.find((x) => x.person.id === id && Math.hypot(x.pos.x - hero.pos.x, x.pos.z - hero.pos.z) < 12) : null;
       return p && w ? { eyes: { x: p.pos.x, y: p.pos.y + 0.93 * (tallOf(p.person.id) ?? 1.7), z: p.pos.z }, mine: w.who === 'courier' } : null;
     }, (face) => teller.now && LINES[teller.now.id]?.who === 'courier' ? teller.mouth(face, s.sound.audio.latency) : 0);
-    view.onPose = (m, feet, _shown, k) => { dress?.walked(feet, m.grounded); const lens = this.seen!, acted = this.scenes.draw(this.dt, this.k, feet, lens); this.body.draw(this.paused ? 0 : fight.slowed(this.dt), feet, acted, k); };
+    view.onPose = (m, feet, _shown, k) => { dress?.walked(feet, m.grounded); const lens = this.seen!, acted = this.scenes.draw(this.dt, this.k, feet, lens); this.stands(feet, acted, k); };
     this.scenes = new CityScenes({ game: this.game, scene, place: s.place, hero, cam, rides: s.rides, sound: s.sound, dress, phone });
     this.grow = new GrowView(scene);
+    // (one sound for a handful, not one for each coin)
+    let rang = -1;
+    this.loot = new LootView(scene, () => { if (this.game.time - rang > 0.12) { rang = this.game.time; s.sound.audio.play('cash', { volume: 0.35, pitch: 1.2 }); } });
     this.moments = new MomentView(scene, this.game, phone, (x, z, y) => { const h = s.place.phys.cast(x, y + 1.2, z, 0, -1, 0, 4, G_WORLD); return h ? y + 1.2 - h.t : y; });
     this.lift = new LiftView(scene, this.game, (cue, pos) => { s.sound.audio.play(cue as 'lift', { pos, volume: cue === 'lift' ? 1 : 1.3, pitch: cue === 'gong' ? 0.55 : 0.8 }); if (cue === 'hit_metal') s.town?.notice(pos, 45); if (cue !== 'lift') cam.shake(cue === 'gong' ? 0.55 : 0.3); });
     this.crown = (id) => this.scenes.crown(id) ?? s.town?.crown(id) ?? null;
@@ -168,7 +176,13 @@ export class Play {
     this.hints = new Hints(this.game);
     this.hud = new GameHud(this.game, this.hints, camera, input, s.begin.test);
     // (one thing at a time: the street's own talk is not written over ours)
+    this.fightHud.written = (f) => this.hud.shows(f);
     this.hud.overheard = () => (!s.town || this.game.box || this.game.prompt || this.game.framed ? null : subtitles(s.town.said(), STREET_ACROSS)[0] ?? null);
+    gameScreens(this.game, {
+      stand: (pane) => { if (pane) this.portrait.open(pane, hero.pos, hero.facing, hero.grounded, s.view.sunFrom, s.place.phys); else this.portrait.close(); },
+      turn: (by) => { this.portrait.turn += by; },
+      again: () => this.hud.again,
+    });
     this.keep();
     s.sound.fight(fight);
     this.voices();
@@ -186,6 +200,15 @@ export class Play {
       }
       if (e.type === 'quest_done') { audio.play('quest_done'); this.hud.banner(e.quest.name, 'Done'); if (e.quest.main) this.hud.finished = true; }
       if (e.type === 'step_done') audio.play('quest_step');
+      if (e.type === 'loot') {
+        const h = s.place.phys.cast(e.at.x, e.at.y + 1, e.at.z, 0, -1, 0, 5, G_WORLD);
+        this.loot.fall(e.at, h ? e.at.y + 1 - h.t : e.at.y, e.coins, e.parts, e.item);
+        // (only what is worth stopping for is said: something better than what is on)
+        const { item } = e;
+        if (item && !e.full && better(item, this.game.save.gear, this.game.progress.save.level) > 0) this.hud.found(item);
+      }
+      if (e.type === 'worn') { audio.play('weapon_swap'); this.dirty = true; }
+      if (e.type === 'sold') { audio.play('cash'); this.dirty = true; }
       if (e.type === 'bought') { audio.play('cash'); this.game.say(`${e.name}: yours`, 2); }
     });
   }
@@ -225,12 +248,22 @@ export class Play {
   private dt = 0;
   private k = 0;
   /** what the picture is taken through, after everything that moves the play camera */
-  eye(dt: number, aspect: number, k: number): SceneLens { this.dt = dt; this.k = this.game.moments.k = k; const own = this.scenes.lens(dt, aspect, k), lens = (this.seen = this.bossView.lens(dt, aspect) ?? own), { feet, eyes } = this.looked;
+  eye(dt: number, aspect: number, k: number): SceneLens {
+    this.dt = dt; this.k = this.game.moments.k = k;
+    const play = this.scenes.lens(dt, aspect, k), { pane } = this.portrait, lens = (this.seen = pane ? this.portrait.lens(innerWidth, innerHeight) : this.bossView.lens(dt, aspect) ?? play), { feet, eyes } = this.looked;
     // whoever stands before the hero, or before the one who speaks to them, gives way; a foe not altogether
-    clearWay(lens.eye, this.game.framed || this.game.fight.boss.holds ? lens.eye : eyes ?? { x: feet.x, y: feet.y + 1.15, z: feet.z }, this.game.fight.fighting ? 0.45 : 0);
+    clearWay(lens.eye, (this.game.framed || this.game.fight.boss.holds) && !pane ? lens.eye : (pane ? null : eyes) ?? { x: feet.x, y: feet.y + 1.15, z: feet.z }, this.game.fight.fighting ? 0.45 : 0);
     return lens;
   }
   private readonly looked: { feet: Vec; eyes: Vec | null } = { feet: { x: 0, y: 0, z: 0 }, eyes: null };
+  /** the Courier stands there to be looked at (the character screen) */
+  get posing(): boolean { return this.portrait.pane !== null; }
+  private readonly portrait = new Portrait();
+  private stands(feet: Vec, acted: Parameters<CourierBody['draw']>[2], k: number): void {
+    const { portrait: p, body } = this, on = p.pane !== null;
+    body.posed = on ? p.facing : null;
+    body.draw(this.paused && !on ? 0 : on ? this.dt : this.game.fight.slowed(this.dt), on ? p.feet : feet, acted, k);
+  }
   speaking(): Speaking[] { return this.scenes.player.speaking(); }
   /** something overhead that everybody looks up at now: the lift, as it sticks */
   get sight(): Vec | null { return this.lift.seen; }
@@ -323,8 +356,8 @@ export class Play {
     this.fightView.draw(this.game.fight.slowed(dt), cam);
     this.bossView.draw(this.paused ? 0 : this.game.fight.slowed(dt));
     this.lift.draw(this.game.time);
-    this.folk.draw(cam.eye, this.s.hero);
-    this.grow.draw(this.paused ? 0 : dt, this.s.hero.pos, cam.look.yaw);
+    this.folk.draw(cam.eye, this.s.hero, this.posing);
+    this.grow.draw(this.paused ? 0 : dt, this.s.hero.pos, cam.look.yaw); this.loot.draw(this.paused ? 0 : dt, this.s.hero.pos);
     this.moments.draw(this.paused ? 0 : dt, this.s.hero);
   }
   /** with the camera where the picture was taken */
@@ -338,5 +371,5 @@ export class Play {
   private readonly warmUp: WarmUp;
   /** the foes that are people have their bodies: the title waits for this as it does for the street's people */
   get peopled(): boolean { return this.fightView.people?.there ?? true; }
-  thumbs(): ThumbKit { const kit = this.kit.now(); document.body.classList.toggle('armed', kit.shown.length > 3); return kit; }
+  thumbs(): ThumbKit { return this.kit.now(); }
 }

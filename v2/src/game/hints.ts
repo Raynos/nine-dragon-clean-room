@@ -2,6 +2,7 @@
 // they have done it. Two wordings: thumbs and keys.
 import { keyName, type Deed } from '../core/keys';
 import { M } from '../metrics';
+import { icon } from '../ui/icons';
 import { settings } from '../ui/settings';
 import type { Game } from './game';
 
@@ -16,13 +17,13 @@ const goal = (g: Game): string | undefined => g.log.tracked()?.step.goal.do;
 /** (said a few steps before the edge: on it there is no time to read) */
 const brink = (g: Game): boolean => { const l = g.log.tracked()?.step.goal, t = g.target(); return l?.do === 'go' && !!l.leap && !!t && t.left < 16 && Math.abs(t.at.y - g.at(l.leap).y) < 1; };
 const HINTS: readonly Hint[] = [
-  { id: 'hook', touch: 'Tap Hook when the green mark is over you', keys: () => `${K('grapple')} throws your hook at the green mark`, when: (g) => goal(g) === 'hook', done: () => false },
-  { id: 'steam', touch: 'Into the steam: Jump, then hold Jump', keys: () => `Into the steam: ${K('jump')}, then hold it`, when: (g) => !!g.rising && g.rising !== 'over' && g.fight.hero.st !== 'glide' && (g.target()?.dist ?? 99) < 12, done: () => false },
+  { id: 'hook', touch: `Tap ${icon('grapple')} when the green mark is over you`, keys: () => `${K('grapple')} throws your hook at the green mark`, when: (g) => goal(g) === 'hook', done: () => false },
+  { id: 'steam', touch: `Into the steam: ${icon('jump')}, then hold it`, keys: () => `Into the steam: ${K('jump')}, then hold it`, when: (g) => !!g.rising && g.rising !== 'over' && g.fight.hero.st !== 'glide' && (g.target()?.dist ?? 99) < 12, done: () => false },
   { id: 'off-steam', touch: 'Now glide to the yellow mark', keys: 'Now glide to the yellow mark', when: (g) => g.rising === 'over', done: () => false, most: 5 },
-  { id: 'glide', touch: 'Jump off, then hold Jump to glide', keys: () => `Jump off, then hold ${K('jump')} to glide`, when: (g) => (!!g.leaping || brink(g)) && g.fight.hero.st !== 'glide', done: (_, s) => s.glided > 0.5 },
-  { id: 'fold', touch: 'Tap Jump to let go', keys: () => `Tap ${K('jump')} to let go`, when: (g) => !!g.leaping && g.fight.hero.st === 'glide', done: (g, s) => s.glided > 0.5 && g.fight.hero.grounded, most: 6 },
-  { id: 'cut', touch: 'Tap Cut to strike', keys: 'Click to strike', when: (g) => g.fight.fighting, done: (_, s) => s.hits >= 2, most: 12 },
-  { id: 'dodge', touch: 'Red shape on the floor? Tap Dodge', keys: () => `Red shape on the floor? ${K('dodge')} dodges`, when: (g, s) => g.fight.fighting && s.hits >= 2, done: (_, s) => s.dodged >= 2, most: 14 },
+  { id: 'glide', touch: `Jump off, then hold ${icon('jump')} to glide`, keys: () => `Jump off, then hold ${K('jump')} to glide`, when: (g) => (!!g.leaping || brink(g)) && g.fight.hero.st !== 'glide', done: (_, s) => s.glided > 0.5 },
+  { id: 'fold', touch: `Tap ${icon('jump')} to let go`, keys: () => `Tap ${K('jump')} to let go`, when: (g) => !!g.leaping && g.fight.hero.st === 'glide', done: (g, s) => s.glided > 0.5 && g.fight.hero.grounded, most: 6 },
+  { id: 'cut', touch: `Tap ${icon('cut')} to strike`, keys: 'Click to strike', when: (g) => g.fight.fighting, done: (_, s) => s.hits >= 2, most: 12 },
+  { id: 'dodge', touch: `Red shape on the floor? Tap ${icon('dodge')}`, keys: () => `Red shape on the floor? ${K('dodge')} dodges`, when: (g, s) => g.fight.fighting && s.hits >= 2, done: (_, s) => s.dodged >= 2, most: 14 },
   { id: 'aboard', touch: 'Stand still. The train goes by itself', keys: 'Stand still. The train goes by itself', when: (g) => goal(g) === 'ride' && g.riding && !g.atStop && !g.high, done: (_, s) => s.carried, most: 10 },
   { id: 'out', touch: (g) => `Your stop. The door is ${g.door}`, keys: (g) => `Your stop. The door is ${g.door}`, when: (g) => g.yourStop && goal(g) !== 'ride' && !!g.door, done: () => false },
   { id: 'doors', touch: 'Wait here. Step in when the doors open', keys: 'Wait here. Step in when the doors open', when: (g) => goal(g) === 'ride' && !g.riding && !g.high && (g.target()?.left ?? 99) < 12, done: (_, s) => s.carried },

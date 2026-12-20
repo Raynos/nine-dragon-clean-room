@@ -25,14 +25,10 @@
   .touch #touch { display: block; }
   #touch > div { position: absolute; left: 0; top: 0; box-sizing: border-box; border-radius: 50%; pointer-events: none;
     display: flex; align-items: center; justify-content: center; font: 600 15px system-ui; color: #f1ede2; }
-  #touch .ring { border: 2px solid rgba(241, 237, 226, 0.55); background: rgba(12, 14, 17, 0.22); }
+  #touch .ring { border: 2px solid rgba(160, 178, 184, 0.6); background: rgba(12, 14, 17, 0.26); }
   #touch .far { border: 1px dashed rgba(241, 237, 226, 0.3); background: none; }
   #touch .far.on { border: 2px solid #f1ede2; }
-  #touch .knob { background: rgba(241, 237, 226, 0.8); }
-  #touch .button { border: 2px solid rgba(241, 237, 226, 0.6); background: rgba(12, 14, 17, 0.5); }
-  #touch .grapple { opacity: 0.5; }
-  #touch .grapple.ready { opacity: 1; color: #0d2a22; background: #9cf5d6; border-color: #9cf5d6; }
-  #touch .button.on { background: #f1ede2; color: #16191d; }
+  #touch .knob { background: radial-gradient(circle at 50% 30%, #dfe7e8e6, #7d8b90e6); border: 2px solid #0a0f12; }
   /* the title (src/ui/cover.ts): there before any script, and up until the world is */
   #title { position: fixed; inset: 0; z-index: 50; display: none; overflow: hidden; color: #fff; font: 600 17px/1.35 system-ui, sans-serif; transition: opacity .45s, visibility .45s;
     background: #24445c url(data:image/webp;base64,UklGRnYBAABXRUJQVlA4IGoBAAAwCACdASooABkAPu1mpk+ppSMiKqwBMB2JZACdMscCnSIDgVwEq2b6i07O742imd9IQacPw7Ii/VOpG/6JYjqM96M3jqMZtIQigAD+Jr4AbZDV9CKUEH/VAG+YU08ojbBUX74uM4vVNfTXLi9fh6Uyq+Y+CmhGdWizwA608rZcFMdXhu71VDQ7/GZcbtRnOnCOmVMh+RMsqar7+/QZ/5pD1Q0hvVUPR6KLpDWH8fIOpc1qUho0ZRQDP+vxx3zP+yJ39j1au5jiA3y2togegRj2YTUfg1hacT3j7YsXMCvn0jLRWdMVJd8yJl3Yqxtuy66jXBgk+pgcv1nrHahzGi7Y91pORINLLWbcLfduFJhAUKut5A7XvGaA2KE6O0/AdjDDK3nCgf2+3CSBwl6qt4frPZzQ7Uee00W4YIBRXDy9QiGGWO3ttNJLP8OIs1j8R/vnkCes6eacJx+NN/t4az3KZtg2muZXgAAAAA==) 46% 50% / cover; }
@@ -54,10 +50,10 @@
   #title.ready:not(.failed) .say, #title.ready .bar { display: none; }
   #title.wait .name, #title.wait .choices { display: none; } #title.wait .say { display: block; } #title.wait .bar { display: block; }
   #title.wait .bar i { transform: scaleX(.3); transition: none; animation: along 1s linear infinite alternate; } @keyframes along { to { transform: translateX(70%) scaleX(.3); } }
-  #title button { min-height: 54px; padding: 8px 18px; font: inherit; font-size: 19px; color: #fff; background: #0b141bcc; border: 1px solid #ffffff66; border-radius: 10px; touch-action: manipulation; }
+  #title button { min-height: 54px; padding: 8px 18px; font: inherit; font-size: 19px; color: #f1ece0; background: linear-gradient(#212c31e6, #0d1316e6); border: 1.5px solid #8c9a9e; border-radius: 4px; touch-action: manipulation; }
   #title button small { display: block; font-size: 15px; font-weight: 500; opacity: .8; }
-  #title button.main { color: #14100a; background: #ffd257; border-color: #ffd257; }
-  #title button.sure { background: #8e2a1c; }
+  #title button.main { color: #14191b; background: linear-gradient(#ffe2a0, #ffc65c); border-color: #ffc65c; }
+  #title button.sure { background: #8f1d12; }
   #title button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
   /* nothing of the game's own is on the screen before play begins, nor while a place is fetched */
   .city body:not(.playing) :is(#touch, #game, #arena, #stops, #scene, #live) { display: none; }

@@ -9,7 +9,7 @@ import type { P3 } from '../places/build';
 import { pieces, type Piece } from './map-shape';
 
 /** a District: `first`, the level it opens at; `at`, the middle of it on its floor */
-export interface Ward { readonly id: string; readonly name: string; readonly zh: string; readonly open: boolean; readonly first: number; readonly at: P3; readonly box: { readonly min: P3; readonly max: P3 }; readonly line: string }
+export interface Ward { readonly id: string; readonly name: string; readonly zh: string; readonly open: boolean; /** the levels it is for */ readonly first: number; readonly last: number; readonly at: P3; readonly box: { readonly min: P3; readonly max: P3 }; readonly line: string }
 export interface Sight { readonly kind: string; readonly at: P3 }
 export interface Atlas {
   readonly pieces: readonly Piece[];
@@ -46,7 +46,7 @@ export function atlasOf(city: HandCity, floors: FlatData): Atlas {
   const open = new Set(city.places.map((p) => p.id)), plan = new Map(PLAN.districts.map((d) => [d.id, d]));
   const ward = (id: string): Ward => {
     const d = plan.get(id)!, p = city.places.find((q) => q.id === id), min = d.box.min as unknown as P3, size = d.box.size;
-    return { id, name: p?.name ?? d.name, zh: p?.zh ?? d.zh, open: !!p, first: d.levels[0], at: d.heart as unknown as P3, box: p?.box ?? { min, max: [min[0] + size[0], min[1] + size[1], min[2] + size[2]] }, line: d.idea };
+    return { id, name: p?.name ?? d.name, zh: p?.zh ?? d.zh, open: !!p, first: d.levels[0], last: d.levels[1], at: d.heart as unknown as P3, box: p?.box ?? { min, max: [min[0] + size[0], min[1] + size[1], min[2] + size[2]] }, line: d.idea };
   };
   const wards = [...city.places.map((p) => ward(p.id)), ...PLAN.districts.filter((d) => !open.has(d.id)).map((d) => ward(d.id))];
   const order = new Map(city.places.map((p, i) => [p as unknown, i])), zone = (x: number, y: number, z: number): number => order.get(city.at({ x, y, z })) ?? -1;

@@ -65,6 +65,8 @@ describe('a kept game', () => {
     expect(settleIn(moved, nav)).toEqual(groundOf(some().spot.on, nav));
     expect(loaded(edit((f) => { f.state.spot.on = 'west-market/a-street-that-was'; })).save.spot.on).toBe('west-market:heart');
     expect(loaded(edit((f) => { f.state.spot.on = 'nowhere/at-all'; })).save.spot.on).toBe(START);
+    // a number no city has: it is not looked for, for that would take for ever
+    for (const x of [1e308, -1e12]) expect(settleIn(loaded(edit((f) => { f.state.spot.at.x = x; })), nav)).toEqual(groundOf(some().spot.on, nav));
     // a point in the air over a street that still stands
     const air = loaded(edit((f) => { f.state.spot.at.y += 30; }));
     expect(settleIn(air, nav).y).toBeLessThan(some().spot.at.y + 10);
@@ -76,7 +78,7 @@ describe('a kept game', () => {
       const raw = edit((f) => {
         for (let k = 0; k < 3; k++) {
           let o = f;
-          for (let d = 0; d < 4; d++) { const keys = Object.keys(o), key = keys[Math.floor(rng.range(0, keys.length))]; if (key === undefined) break; if (o[key] && typeof o[key] === 'object' && rng.range(0, 1) < 0.75) o = o[key]; else { if (o !== f || key !== 'v') o[key] = junk[Math.floor(rng.range(0, junk.length))]; break; } }
+          for (let d = 0; d < 4; d++) { const keys = Object.keys(o), key = keys[Math.floor(rng.range(0, keys.length))]; if (key === undefined) break; if (o[key] && typeof o[key] === 'object' && rng.range(0, 1) < 0.75) o = o[key]; else { if (o !== f || key !== 'v') o[key] = structuredClone(junk[Math.floor(rng.range(0, junk.length))]); break; } }
         }
       }), l = read(raw);
       if (!l) continue;

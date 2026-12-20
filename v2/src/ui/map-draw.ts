@@ -24,11 +24,11 @@ const mix = (list: readonly (readonly [number, RGB])[], y: number): string => { 
 /** what is high is in the sun, what is low in the violet of the undercity */
 const TOP: readonly (readonly [number, RGB])[] = [[0, [150, 72, 52]], [60, [108, 96, 92]], [120, [150, 112, 84]], [186, [150, 120, 196]], [194, [196, 128, 186]], [212, [236, 140, 132]], [235, [247, 170, 104]], [256, [250, 208, 128]], [262, [253, 232, 182]], [276, [255, 247, 224]], [400, [246, 250, 250]]];
 const EDGE: readonly (readonly [number, RGB])[] = [[0, [70, 26, 22]], [186, [70, 46, 116]], [194, [104, 50, 108]], [212, [142, 58, 62]], [235, [158, 84, 40]], [262, [176, 122, 62]], [276, [196, 150, 92]], [400, [120, 150, 160]]];
-/** the air behind it: the sky at the top of the sheet, and down to the furnaces */
-const AIR: readonly (readonly [number, string])[] = [[460, '#a9cfd3'], [330, '#7fb2bd'], [270, '#4f8b9b'], [215, '#33617c'], [180, '#294867'], [110, '#222f52'], [50, '#241f3d'], [0, '#3a1a26']];
+/** the air behind it: night glass, a little lighter at the top of the sheet, and warm down at the furnaces */
+const AIR: readonly (readonly [number, string])[] = [[460, '#2a3b44'], [330, '#22313a'], [270, '#1b2830'], [215, '#152028'], [180, '#121a22'], [110, '#10151d'], [50, '#12111a'], [0, '#22131a']];
 export const topOf = (y: number): string => mix(TOP, y);
 export const edgeOf = (y: number): string => mix(EDGE, y);
-export const INK = '#241610', PAPER = '#fff3d8', GOLD = '#ffd257', RED = '#b02a1c', BRASS = '#e2b04a';
+export const INK = '#0a0f12', PAPER = '#f1ece0', GOLD = '#ffc65c', RED = '#e0432c', BRASS = '#c99a44';
 const FACE = 'system-ui, sans-serif', HAN = '"Noto Serif TC", "Songti TC", STSong, serif';
 
 /** `k`: pixels to a metre; `u`, `v`: the point of the sheet in the middle */
@@ -118,7 +118,7 @@ export function drawMap(g: CanvasRenderingContext2D, sheet: Sheet, s: View, what
 /** the map is looked at from the north: south is up the sheet */
 function compass(g: CanvasRenderingContext2D, x: number, y: number): void {
   g.save(); g.translate(x, y); g.lineJoin = 'round';
-  g.beginPath(); g.arc(0, 0, 23, 0, 7); g.fillStyle = '#2a1c14e6'; g.fill(); g.strokeStyle = BRASS; g.lineWidth = 1.5; g.stroke();
+  g.beginPath(); g.arc(0, 0, 23, 0, 7); g.fillStyle = '#0d1316e6'; g.fill(); g.strokeStyle = BRASS; g.lineWidth = 1.5; g.stroke();
   g.beginPath(); g.moveTo(0, -16); g.lineTo(5, -5); g.lineTo(-5, -5); g.closePath(); g.fillStyle = PAPER; g.fill();
   g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = BRASS; g.font = `700 16px ${HAN}`; g.fillText('南', 0, 4.5); g.font = `700 10px ${FACE}`; g.fillStyle = PAPER; g.fillText('S', 0, 16.5);
   g.restore();

@@ -17,7 +17,7 @@ import { buildYard } from './yard';
 import { livePanel } from '../dev/live';
 import { M } from '../metrics';
 import { FrameGovernor, TickClock } from '../render/frames';
-import type { Tier } from '../render/tier';
+import { fullRatio, type Tier } from '../render/tier';
 import { View } from '../render/view';
 import { scenePage } from '../scene/page';
 import { ScenePlayer } from '../scene/player';
@@ -70,7 +70,7 @@ export async function bootCourse(tier: Tier, q: URLSearchParams): Promise<void> 
   // (until the game has its own pause)
   if (show) addEventListener('keydown', (e) => { if (e.code === 'KeyP' && !e.repeat) scenes.paused = !scenes.paused; });
 
-  const resize = () => view.resize(innerWidth, innerHeight, Math.min(devicePixelRatio, tier.maxDpr));
+  const resize = () => view.resize(innerWidth, innerHeight, fullRatio(tier, innerWidth, innerHeight, devicePixelRatio));
   addEventListener('resize', resize);
   resize();
 

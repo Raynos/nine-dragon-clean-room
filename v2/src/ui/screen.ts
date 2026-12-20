@@ -1,14 +1,14 @@
-// One frame for every full screen of the game: the map, the character, the bag, the log, the settings. A screen says its
+// One frame for every full screen of the game: the map, the character, the bag, the skills, the log, the settings. A screen says its
 // name, its icon and its key, and fills an empty sheet each time it is shown; the frame has the tabs, the way out, the
 // keys, and stops the game behind it. Its looks, and the colours and fonts for anything in the same skin, are screen.css.
-import type { Deed } from '../core/keys';
+import { keyName, type Deed } from '../core/keys';
 import { arrows } from './menu';
 import { settings } from './settings';
 import './screen.css';
 
-export type ScreenId = 'map' | 'character' | 'bag' | 'log' | 'settings';
+export type ScreenId = 'map' | 'character' | 'bag' | 'skills' | 'log' | 'settings';
 /** in this order on the frame, whoever comes first */
-const ORDER: readonly ScreenId[] = ['map', 'character', 'bag', 'log', 'settings'];
+const ORDER: readonly ScreenId[] = ['map', 'character', 'bag', 'skills', 'log', 'settings'];
 
 export interface Screen {
   readonly id: ScreenId;
@@ -37,6 +37,8 @@ export interface Behind {
 
 const screens = new Map<ScreenId, Screen>();
 let behind: Behind = { may: () => true, hold: () => {} };
+/** when it was opened */
+let since = 0;
 let root: HTMLDialogElement | null = null, now: Screen | null = null, last: ScreenId | null = null, from: HTMLElement | null = null;
 
 export function addScreen(s: Screen): void { screens.set(s.id, s); if (root) tabs(); }
@@ -46,7 +48,7 @@ export const screenOn = (): ScreenId | null => now?.id ?? null;
 
 const listed = (): Screen[] => ORDER.flatMap((id) => screens.get(id) ?? []);
 function tabs(): void {
-  root!.querySelector('nav')!.innerHTML = listed().map((s) => `<button role="tab" data-tab="${s.id}" aria-selected="${s === now}"><svg viewBox="0 0 24 24" aria-hidden="true">${s.icon}</svg><span>${s.name}</span></button>`).join('');
+  root!.querySelector('nav')!.innerHTML = listed().map((s) => `<button role="tab" data-tab="${s.id}" aria-selected="${s === now}"><svg viewBox="0 0 24 24" aria-hidden="true">${s.icon}</svg><span>${s.name}</span>${s.key && !document.body.classList.contains('touch') ? `<kbd>${keyName(settings.keys[s.key])}</kbd>` : ''}</button>`).join('');
 }
 function show(s: Screen): void {
   now?.close?.();
@@ -77,8 +79,11 @@ export function openScreen(id?: ScreenId): boolean {
   });
   // (Escape is heard as a key, once, in `heard`; a browser that shuts the dialog by itself is followed)
   root.addEventListener('cancel', (e) => e.preventDefault());
-  root.addEventListener('close', () => closeScreen());
+  // (told a moment late: by then another may be open)
+  const it = root;
+  it.addEventListener('close', () => { if (root === it) closeScreen(); });
   document.body.append(root);
+  since = performance.now();
   behind.hold(true);
   root.showModal();
   show(s);
@@ -107,7 +112,8 @@ function heard(e: KeyboardEvent): void {
   const out = e.code === 'Escape' || e.code === settings.keys.pause || (!!s && s === now);
   if (!out && !s) { arrows(root, e); return; }
   e.preventDefault();
-  if (e.repeat) return;
+  // (Escape lets go of the mouse first, and that opens it: the same press is not to shut it again)
+  if (e.repeat || (e.code === 'Escape' && performance.now() - since < 300)) return;
   if (out) closeScreen(); else openScreen(s!.id);
 }
 if (typeof addEventListener === 'function') addEventListener('keydown', heard, true);

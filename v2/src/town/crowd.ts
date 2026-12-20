@@ -29,6 +29,8 @@ const ASIDE = 1.2;
 export const SHELTER = 0.35;
 /** something falling is looked at from this far (m) */
 const SEEN = 34;
+/** longer than this (s) it is no start but a wonder: seen from this far (m, on the ground), and come closer to by so much at most */
+const LONG = 6, WONDER = 110, CLOSER = 4;
 /** A circle kept free that is this wide (m) is a stage: whoever lives in it walks off, and nobody walks in; they watch from the edge for a while, then turn back */
 const STAGE = 4, WATCH = 9;
 /** Who leans on a rail waves to a hero who comes into sight this near (m), and one in so many on the floor at half of that; for so long, and not again for so long (s). One after the other, so far apart (s) */
@@ -57,6 +59,8 @@ export interface Live {
   doing: Doing;
   /** what they look at, if anything */
   look: Vec | null;
+  /** 1 while they stare at it */
+  stare?: number;
   /** metres from the hero */
   far: number;
   /** are they at a stop, with time for a word? */
@@ -100,6 +104,9 @@ class Person implements Live {
   /** down on their heels until then, before they dare to run */
   frozen = -Infinity;
   calm = 0;
+  /** how long they have looked at the hero beside them */
+  glance = 0;
+  /** 1 while something has stopped them, at which they stare (town/view.ts, Figure) */
   stare = 0;
   /** waving until then, and not again before then */
   waves = -Infinity; rested = -Infinity; hellos = 0;
@@ -184,12 +191,25 @@ export class Crowd {
   }
   private after: { p: Vec; until: number } | null = null;
 
-  /** something falls: everybody who can see it looks up, the nearest first */
+  /** what everybody has stopped for, as long as it lasts */
+  private marvel: { p: Vec; until: number } | null = null;
+  /** Something falls: everybody who can see it looks up, the nearest first. What lasts longer than LONG is seen from all over a
+   *  square: they stop, one after the other, turn to it and stare, and a few of the near ones come closer */
   notice(p: Vec, secs = 2.4): void {
+    if (secs > LONG) { this.marvel = { p, until: this.clock + secs }; for (const a of this.up) this.marvels(a, true); return; }
     for (const a of this.up) {
       const d = Math.hypot(p.x - a.pos.x, p.y - a.pos.y, p.z - a.pos.z);
       if (d < SEEN && !a.scared && !a.startled) a.startled = { p, at: this.clock + 0.15 + d / 60 + hash2(a.who.seed, this.n) * 0.35, for: secs * (0.8 + 0.5 * hash2(a.who.seed, this.n, 1)) };
     }
+  }
+
+  /** `now`: it has just happened; else they come upon it */
+  private marvels(a: Person, now = false): void {
+    const { marvel: m } = this;
+    if (!m || a.scared || a.startled && a.startled.for > LONG) return;
+    const d = Math.hypot(m.p.x - a.pos.x, m.p.z - a.pos.z), left = m.until - this.clock;
+    if (d > WONDER || Math.abs(m.p.y - a.pos.y) > WONDER / 2 || left < LONG) return;
+    a.startled = { p: m.p, at: this.clock + (now ? 0.15 + d / 60 : 0.4) + hash2(a.who.seed, 41) * 1.1, for: left * (0.75 + 0.25 * hash2(a.who.seed, 42)) };
   }
 
   tick(dt: number, w: World): void {
@@ -297,12 +317,16 @@ export class Crowd {
       a.t += dt;
       if (who.walks.length && (a.t >= who.stops[a.i].secs || (wet && !a.spot.dry) || inside(a.spot, w.keep) || (a.t < 1 && this.taken(a)))) { a.walk = who.walks[a.i]; a.s = a.t = 0; a.back = false; }
     }
+    this.marvels(a);
+    const wonder = a.startled && a.startled.for > LONG && this.clock > a.startled.at && !a.scared ? a.startled.p : null;
+    a.stare = 0;
     if (a.startled && this.clock > a.startled.at) { a.look = a.startled.p; if (this.clock > a.startled.at + a.startled.for) a.startled = null; }
 
     const { on, way } = this;
     this.place(a, on, way);
     if (a.back) { way.x = -way.x; way.z = -way.z; }
     this.aside(a, on, way, pace, w);
+    if (wonder && a.bold && !a.greets && !a.spot.job && a.doing !== 'sit') this.nearer(a, on, wonder);
     const quick = Math.hypot(w.vel.x, w.vel.z) > 5 || a.scared ? 4.2 : 2, gx = a.want.x - a.off.x, gz = a.want.z - a.off.z, g = Math.hypot(gx, gz), k = g > 1e-4 ? Math.min(1, (quick * dt) / g) : 0;
     a.off.x += gx * k; a.off.z += gz * k;
 
@@ -323,7 +347,9 @@ export class Crowd {
     if (watches) { a.saw = this.clock; a.look = { x: watches.x, y: watches.y + 1.2, z: watches.z }; }
     a.doing = a.scared && still && (off < SCARED || down) ? 'hide' : speed > 2.6 ? 'run' : !still ? 'walk' : !a.walk && a.spot.kind === 'sit' && !moved && !a.scared && (a.doing === 'sit' || Math.abs(angDiff(a.facing, a.spot.face)) < 0.45) ? 'sit' : 'stand';
     // (nobody turns a bicycle on the spot)
-    const face = rides && still ? a.facing : !still && speed > 0.25 ? (pace > 0 && !a.scared ? Math.atan2(way.x, way.z) : Math.atan2(a.vel.x, a.vel.z)) : near && !over && (a.scared || (watches && a.doing !== 'sit')) ? Math.atan2(near.x - x, near.z - z) : a.walk || moved ? a.facing : a.spot.face;
+    const gapes = wonder && still && a.doing === 'stand' && !rides && !a.spot.job ? wonder : null;
+    if (gapes) a.stare = 1;
+    const face = rides && still ? a.facing : gapes ? Math.atan2(gapes.x - x, gapes.z - z) : !still && speed > 0.25 ? (pace > 0 && !a.scared ? Math.atan2(way.x, way.z) : Math.atan2(a.vel.x, a.vel.z)) : near && !over && (a.scared || (watches && a.doing !== 'sit')) ? Math.atan2(near.x - x, near.z - z) : a.walk || moved ? a.facing : a.spot.face;
     a.facing += angDiff(a.facing, face) * (1 - Math.exp(-(rides ? 5 : a.scared ? 12 : 7) * dt));
     // (who carries something has it with them all day: it goes nowhere when they stop)
     a.job = a.doing === 'sit' ? 'sit' : (!a.walk && still && !moved && !a.scared && a.spot.job) || (rides && still ? 'astride' : who.carries ?? null);
@@ -343,9 +369,14 @@ export class Crowd {
     if (!a.look && !pace && who.role !== 'runner') for (const b of this.up) if (b.who.kind === 'thief' && Math.hypot(b.pos.x - x, b.pos.y - y, b.pos.z - z) < 8) { a.look = { x: b.pos.x, y: b.pos.y + 1.3, z: b.pos.z }; break; }
     // a glance at whoever comes by
     if (!a.look && !a.act && a.far < 5.5) {
-      a.stare += dt;
-      if (a.stare < 1.6 + hash2(who.seed, 9) * 2) a.look = { x: w.hero.x, y: w.hero.y + 1.5, z: w.hero.z };
-    } else if (a.far > 9) a.stare = 0;
+      a.glance += dt;
+      if (a.glance < 1.6 + hash2(who.seed, 9) * 2) a.look = { x: w.hero.x, y: w.hero.y + 1.5, z: w.hero.z };
+    } else if (a.far > 9) a.glance = 0;
+  }
+  /** some of those who are not far off come a few steps closer, as far as there is floor */
+  private nearer(a: Person, on: Vec, p: Vec): void {
+    const x = p.x - on.x, z = p.z - on.z, d = Math.hypot(x, z), go = Math.min(CLOSER, d - 12) * hash2(a.who.seed, 43);
+    if (d < WONDER / 2 && go > 0.5 && !a.want.x && !a.want.z) { a.want.x = (x / d) * go; a.want.z = (z / d) * go; }
   }
   private front(a: Person): number { return a.who.kind === 'child' ? FRONT * 0.75 : FRONT; }
   /** how far in front of a seat they are by now: there as they come to it and as they leave, over it while they sit */

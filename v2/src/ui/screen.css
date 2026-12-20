@@ -1,51 +1,58 @@
-/* The skin of the game's screens (screen.ts): red lacquer, brass and paper, as on the signs and the counters of the
-   city. The colours and fonts are here for anything that wants the same skin: the HUD, the shop, the settings. */
+/* The frame of the game's screens (screen.ts), and the one skin of all that is written over the city: dark glass, worn
+   steel, lines of cinnabar and brass, neon for what is ready (docs/v2/DEAD-DROP.md). The colours and fonts are here for
+   the HUD (skin.css), the screens, the settings. */
 :root {
-  --paper: #f3e7cb; --paper-2: #e6d5ae; --paper-3: #cdb682; --ink: #2a1c14; --ink-2: #6a5140;
-  --lacquer: #9c2116; --lacquer-2: #6f130c; --lacquer-3: #430a07; --brass: #e2b04a; --brass-2: #9a6a1d; --jade: #1f8a6c; --night: #142331;
-  --lacquered: linear-gradient(#b02a1c, var(--lacquer) 38%, var(--lacquer-2));
-  --face: system-ui, sans-serif; --han: "Noto Serif TC", "Songti TC", STSong, "Noto Serif CJK TC", serif;
+  --glass: #0d1316d9; --glass-2: #182126f0; --sheet: #11181c; --sheet-2: #1d272c; --steel: #66747a; --steel-2: #36434a; --cinnabar: #e0432c; --gilt: #ffc65c; --neon: #35f0e0; --text: #f1ece0; --dim: #b3bdbe;
+  --plate: linear-gradient(#212c31f0, #0d1316f0);
+  --face: system-ui, sans-serif; --cond: "Avenir Next Condensed", "DIN Alternate", Bahnschrift, "Roboto Condensed", "Arial Narrow", system-ui, sans-serif; --han: "Noto Serif TC", "Songti TC", STSong, "Noto Serif CJK TC", serif;
+  /* a square with its corners cut off */
+  --cut: polygon(9px 0, calc(100% - 9px) 0, 100% 9px, 100% calc(100% - 9px), calc(100% - 9px) 100%, 9px 100%, 0 calc(100% - 9px), 0 9px);
 }
-#screen { --tab: 58px; --bar: 52px; position: fixed; inset: 0; box-sizing: border-box; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: var(--lacquer-3); color: var(--ink); font: 500 17px/1.35 var(--face); }
+#screen { --tab: 58px; --bar: 52px; position: fixed; inset: 0; box-sizing: border-box; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: #0a0f12; color: var(--text); font: 500 17px/1.35 var(--face); }
 #screen::backdrop { background: none; }
 #screen[open] { display: grid; grid-template: "head" calc(var(--safe-top) + var(--bar)) "body" minmax(0, 1fr) "tabs" calc(var(--safe-bottom) + var(--tab)) / minmax(0, 1fr); animation: screen-in .16s ease-out; }
 @keyframes screen-in { from { opacity: 0; transform: translateY(10px); } }
-#screen header { grid-area: head; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: var(--safe-top) calc(var(--safe-right) + 4px) 0 calc(var(--safe-left) + 16px); background: var(--lacquered); border-bottom: 3px solid var(--brass); color: #fff3d8; }
-#screen h2 { margin: 0; font-size: 22px; line-height: 1; white-space: nowrap; } #screen h2 b { margin-left: 8px; font: 700 23px/1 var(--han); color: var(--brass); }
+#screen header { grid-area: head; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: var(--safe-top) calc(var(--safe-right) + 4px) 0 calc(var(--safe-left) + 16px); background: var(--plate); border-bottom: 2px solid var(--cinnabar); color: var(--text); }
+#screen h2 { margin: 0; font-size: 22px; line-height: 1; white-space: nowrap; } #screen h2 b { margin-left: 8px; font: 700 23px/1 var(--han); color: var(--gilt); }
 #screen button { font: inherit; color: inherit; touch-action: manipulation; }
 #screen svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 #screen .shut { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; background: none; border: 0; }
-#screen nav { grid-area: tabs; box-sizing: border-box; display: flex; padding: 0 var(--safe-right) var(--safe-bottom) var(--safe-left); background: var(--lacquered); border-top: 3px solid var(--brass); }
-#screen nav button { flex: 1 1 0; min-width: 0; min-height: 46px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 0; background: none; border: 0; color: #f7d9b0; font-size: 13px; font-weight: 600; line-height: 1.1; }
-#screen nav [aria-selected=true] { color: var(--ink); background: linear-gradient(#f3cd74, var(--brass)); }
-#screen .body { grid-area: body; position: relative; box-sizing: border-box; min-width: 0; min-height: 0; overflow: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 16px calc(var(--safe-right) + 16px) 16px calc(var(--safe-left) + 16px); background: var(--paper); }
-#screen :focus-visible { outline: 3px solid #fff; outline-offset: -3px; } #screen .body :focus-visible { outline-color: var(--lacquer); outline-offset: 2px; }
+#screen nav { grid-area: tabs; box-sizing: border-box; display: flex; padding: 0 var(--safe-right) var(--safe-bottom) var(--safe-left); background: var(--plate); border-top: 1px solid var(--steel-2); }
+#screen nav button { flex: 1 1 0; min-width: 0; min-height: 46px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 0; background: none; border: 0; color: var(--dim); font: 600 15px/1.1 var(--cond); }
+/* the key that opens it, at a desk */
+#screen nav button { position: relative; } #screen nav kbd { position: absolute; right: 5px; top: 4px; min-width: 22px; box-sizing: border-box; padding: 1px 4px; font: 700 15px/1.2 var(--face); text-align: center; color: #10171a; background: linear-gradient(#e6ebe9, #a9b5b6); border-radius: 3px; }
+#screen nav [aria-selected=true] { color: #14191b; background: linear-gradient(#ffe2a0, var(--gilt)); }
+#screen .body { grid-area: body; position: relative; box-sizing: border-box; min-width: 0; min-height: 0; overflow: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 16px calc(var(--safe-right) + 16px) 16px calc(var(--safe-left) + 16px); background: var(--sheet); }
+#screen :focus-visible { outline: 3px solid #fff; outline-offset: -3px; } #screen .body :focus-visible { outline-color: var(--gilt); outline-offset: 2px; }
 /* on its side, and at a desk: the tabs go down the left */
 @media (orientation: landscape) {
   #screen { --tab: 76px; --bar: 48px; }
   #screen[open] { grid-template: "tabs head" calc(var(--safe-top) + var(--bar)) "tabs body" minmax(0, 1fr) / calc(var(--safe-left) + var(--tab)) minmax(0, 1fr); }
   #screen header { padding-left: 16px; }
-  #screen nav { flex-direction: column; justify-content: center; gap: 4px; padding: var(--safe-top) 0 var(--safe-bottom) var(--safe-left); border-top: 0; border-right: 3px solid var(--brass); background: linear-gradient(90deg, #b02a1c, var(--lacquer) 38%, var(--lacquer-2)); }
+  #screen nav { flex-direction: column; justify-content: center; gap: 4px; padding: var(--safe-top) 0 var(--safe-bottom) var(--safe-left); border-top: 0; border-right: 1px solid var(--steel-2); background: linear-gradient(90deg, #1d272c, #0d1316); }
   #screen nav button { flex: 0 1 66px; } #screen .body { padding-left: 16px; padding-bottom: calc(var(--safe-bottom) + 16px); }
 }
+/* a desk: the tabs along the top, over the street */
 @media (min-width: 1100px) and (min-height: 700px) {
-  #screen { --tab: 104px; --bar: 60px; } #screen h2 { font-size: 27px; } #screen h2 b { font-size: 28px; }
-  #screen nav button { flex-basis: 84px; font-size: 15px; gap: 5px; } #screen nav svg { width: 30px; height: 30px; }
+  #screen[open] { grid-template: "tabs" 78px "body" minmax(0, 1fr) / minmax(0, 1fr); } #screen h2 { display: none; }
+  #screen > header { position: absolute; z-index: 2; right: 14px; top: 15px; padding: 0; background: none; border: 0; } #screen .shut { background: var(--plate); border: 1px solid #c99a44; }
+  #screen nav { flex-direction: row; align-items: stretch; justify-content: center; gap: 0; width: fit-content; height: 54px; margin: 14px auto 0; padding: 0; background: var(--plate); border: 1px solid #c99a44; } #screen nav button { flex: 0 0 150px; flex-direction: row; gap: 10px; font-size: 19px; border-left: 1px solid var(--steel-2); } #screen nav button:first-child { border: 0; }
+  #screen nav kbd { position: static; } #screen nav svg { width: 24px; height: 24px; } #screen nav [aria-selected=true] { color: #eafffb; background: linear-gradient(#17424299, #0c2a2ccc); box-shadow: inset 0 0 0 2px var(--neon), 0 0 16px #35f0e066; }
 }
 @media (prefers-reduced-motion: reduce) { #screen[open] { animation: none; } }
 
 /* ---- the map (map.ts): the drawing fills the sheet, and what is pressed lies over it */
-#screen .body.map { padding: 0; overflow: hidden; touch-action: none; background: #33617c; }
+#screen .body.map { padding: 0; overflow: hidden; touch-action: none; background: #0d1519; }
 #screen .map canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; } #screen .map canvas:active { cursor: grabbing; }
-#screen .map button { color: #fff3d8; background: var(--lacquered); border: 1.5px solid var(--brass); }
-#screen .levels { position: absolute; right: calc(var(--safe-right) + 8px); top: 8px; display: grid; border: 1.5px solid var(--brass); border-radius: 6px; overflow: hidden; touch-action: none; box-shadow: 0 2px 8px #0006; }
-#screen .levels button { position: relative; box-sizing: border-box; width: 84px; min-height: 46px; padding: 3px 4px 3px 16px; border: 0; border-top: 1px solid #e2b04a66; text-align: left; font-size: 13px; line-height: 1.15; } #screen .levels button:first-child { border-top: 0; }
+#screen .map button { color: var(--text); background: var(--plate); border: 1.5px solid var(--steel); }
+#screen .levels { position: absolute; right: calc(var(--safe-right) + 8px); top: 8px; display: grid; border: 1.5px solid var(--steel); border-radius: 6px; overflow: hidden; touch-action: none; box-shadow: 0 2px 8px #0006; }
+#screen .levels button { position: relative; box-sizing: border-box; width: 84px; min-height: 46px; padding: 3px 4px 3px 16px; border: 0; border-top: 1px solid #66747a66; text-align: left; font-size: 13px; line-height: 1.15; } #screen .levels button:first-child { border-top: 0; }
 #screen .levels b, #screen .levels small { display: block; pointer-events: none; } #screen .levels small { font-size: 12px; font-weight: 500; opacity: .85; }
-#screen .levels [aria-pressed=true] { color: var(--ink); background: linear-gradient(#f3cd74, var(--brass)); }
-#screen .levels i { position: absolute; left: 4px; top: 8px; width: 9px; height: 9px; box-sizing: border-box; pointer-events: none; } #screen .levels .me { border-radius: 50%; background: #fff3d8; border: 2px solid var(--ink); } #screen .levels .goal { top: auto; bottom: 9px; background: #ffd257; border: 1.5px solid var(--ink); transform: rotate(45deg); }
+#screen .levels [aria-pressed=true] { color: #14191b; background: linear-gradient(#ffe2a0, var(--gilt)); }
+#screen .levels i { position: absolute; left: 4px; top: 8px; width: 9px; height: 9px; box-sizing: border-box; pointer-events: none; } #screen .levels .me { border-radius: 50%; background: var(--text); border: 2px solid var(--text); } #screen .levels .goal { top: auto; bottom: 9px; background: var(--gilt); border: 1.5px solid var(--text); transform: rotate(45deg); }
 #screen .map .foot { position: absolute; left: calc(var(--safe-left) + 8px); right: calc(var(--safe-right) + 8px); bottom: 8px; display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; flex-wrap: wrap; pointer-events: none; }
-#screen .told { box-sizing: border-box; max-width: 440px; padding: 7px 12px; color: #fff3d8; background: #2a1c14e6; border-left: 4px solid #ffd257; border-radius: 4px; font-size: 15px; line-height: 1.3; } #screen .told:empty { display: none; }
-#screen .told b { display: block; font-size: 17px; } #screen .told i { font: 700 18px/1 var(--han); color: var(--brass); margin-left: 4px; } #screen .told span { color: #ffdf8f; }
+#screen .told { box-sizing: border-box; max-width: 440px; padding: 7px 12px; color: var(--text); background: var(--glass-2); border-left: 4px solid var(--gilt); border-radius: 4px; font-size: 15px; line-height: 1.3; } #screen .told:empty { display: none; }
+#screen .told b { display: block; font-size: 17px; } #screen .told i { font: 700 18px/1 var(--han); color: var(--gilt); margin-left: 4px; } #screen .told span { color: var(--gilt); }
 #screen .tools { display: flex; gap: 6px; margin-left: auto; pointer-events: auto; } #screen .tools button { min-width: 46px; height: 46px; padding: 0 12px; border-radius: 6px; font-weight: 700; }
 @media (orientation: landscape) { #screen .map .foot { left: 8px; bottom: calc(var(--safe-bottom) + 8px); } #screen .told { max-width: 46%; } #screen .tools { margin-right: 92px; } }
 @media (orientation: landscape) and (max-height: 520px) { #screen .levels { top: 5px; } #screen .levels button { min-height: 44px; } #screen .levels button { padding-top: 1px; padding-bottom: 1px; } }

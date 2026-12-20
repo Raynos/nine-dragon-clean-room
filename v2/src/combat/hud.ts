@@ -33,6 +33,8 @@ export class ArenaHud {
   word = '';
   private nums: { el: HTMLElement; at: THREE.Vector3; t: number }[] = [];
   private edges: HTMLElement[] = [];
+  /** this one's blow is written elsewhere (the game's own target frame) */
+  written: (f: Tell['foe']) => boolean = () => false;
   private sayT = 0;
   private hurtT = 0;
   private v = new THREE.Vector3();
@@ -50,7 +52,7 @@ export class ArenaHud {
     this.hp = $('.bar i'); this.st = $('.bar.st i'); this.arm = $('.arm'); this.say = $('.say'); this.cross = $('.cross'); this.red = $('.hurt'); this.down = $('.down'); this.wave = $('.wave');
     const word = (text: string, secs = 1.4) => { this.say.textContent = text; this.sayT = secs; };
     fight.on((e) => {
-      if (e.type === 'tell') word(`${e.tell.foe.name}: ${e.tell.attack.name}`, 1.2);
+      if (e.type === 'tell' && !this.written(e.tell.foe)) word(`${e.tell.foe.name}: ${e.tell.attack.name}`, 1.2);
       if (e.type === 'evade' && e.slip) word('Slipped');
       if (e.type === 'parry') this.number('Parried', e.at, 'crit');
       // (the body and its bar say so; the word only until it is known)

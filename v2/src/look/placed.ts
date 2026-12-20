@@ -332,7 +332,7 @@ export class PlaceLook {
     // ---- the city past them ----
     // (with the Rim Line round it: the viaduct in the far mesh, its trains one instanced mesh that frame() moves)
     const path = rimPath(), rim = p.far ? rimLine(path, (x, z) => !(x > 225 && Math.abs(z) < 40)) : null;
-    const shell = makeShellMaterial(look.ctx).material, far = p.far && rim ? farCity([...p.far.walls, ...rim.walls], [...p.far.marks, ...rim.marks], shell) : null;
+    const shell = makeShellMaterial(look.ctx, false).material, far = p.far && rim ? farCity([...p.far.walls, ...rim.walls], [...p.far.marks, ...rim.marks], shell) : null;
     if (far) { me.group.add(far); me.count.far = far.geometry.index!.count / 3; const t = rimTrains(look.kit, path); me.group.add(t.mesh); me.trains = t.move; }
     lap('far');
     scene.add(me.group);

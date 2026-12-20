@@ -15,7 +15,7 @@ import { fromCar, type Ride, type Rides } from '../core/rides';
 import { G_WORLD } from '../core/physics';
 import { cellOf } from '../core/space';
 import { CityNav } from '../foes/city-nav';
-import { angDiff } from '../core/rng';
+import { angDiff, Rng } from '../core/rng';
 import type { Nav } from '../foes/nav';
 import { M } from '../metrics';
 import { QuestLog, type Facts, type QuestEvent } from '../quests/log';
@@ -31,13 +31,19 @@ import { Moments } from './moments';
 import { EDGE, Progress, type Grown } from './progress';
 import { built, freshSave, type GameSave } from './state';
 import { Ways } from './way';
+import type { Foe } from '../foes/foe';
+import { asks, drop, PART, price, rework, roll, ROOM, SLOTS, stow, titleOf, wear, wornOf, type Item, type Rank, type Slot } from './items';
 import { buy, LINING, SELLERS, WARES, type WareId } from './shop';
 import { groundOf, handCity, known, nameOf, pointOf } from './where';
 
 export type GameEvent =
   | QuestEvent
   | { type: 'line'; words: Words; aloud: boolean }
-  | { type: 'bought'; ware: WareId; name: string }
+  | { type: 'bought'; ware: WareId | null; name: string }
+  /** a foe left something there. `full`: no room in the bag, so the thing went for parts */
+  | { type: 'loot'; at: Vec; coins: number; parts: number; item: Item | null; full: boolean }
+  | { type: 'worn'; item: Item }
+  | { type: 'sold'; name: string }
   /** lines that may be next */
   | { type: 'soon'; lines: LineRef[] }
   | { type: 'level'; grown: Grown }
@@ -108,7 +114,7 @@ export class Game {
   /** a cutscene has the hero */
   framed = false;
   /** whose counter is open */
-  shop: { who: PersonId | null; name: string; wares: readonly WareId[] } | null = null;
+  shop: { who: PersonId | null; name: string; wares: readonly WareId[]; /** made things on the counter, and the smith's own work */ stock: Item[] | null } | null = null;
   /** says a line and gives its length (s); without one, a reader's pace */
   voice: ((w: Words) => number) | null = null;
   hush: (() => void) | null = null;
@@ -148,7 +154,8 @@ export class Game {
     this.rescue = new Rescue(s.hero, () => this.camps[this.camps.length - 1].at);
     const { phys } = s.place, ready = (p: Vec): boolean => phys.hasCell(cellOf(p.x, p.y, p.z)) && phys.hasCell(cellOf(p.x, Math.max(0, p.y - 2), p.z));
     this.fight = new Fight({ place: s.place, hero: s.hero, nav: this.nav, level: this.progress.save.level, tier: this.tier(), seed: s.seed ?? 'city', ready, moved: () => this.moved() });
-    this.fight.fighter.grow(this.progress.save.level, this.tier(), this.progress.save.lining * LINING);
+    this.loot = new Rng(`loot ${s.seed ?? ''} ${Math.round(this.save.seconds)} ${this.save.gear.next}`);
+    this.strengthen();
     this.dens = new CityDens(this.fight, cols, this.nav, (q) => this.log.isDone(q));
     this.folk = new Folk(this.log, this.nav);
     this.moments = new Moments(this, this.rides); this.passing = new Passing(this, this.rides);
@@ -162,6 +169,56 @@ export class Game {
   kept(): GameSave { this.save.lifts = this.rides.rides.flatMap((r) => r.spec.stops.filter((st) => st.street && r.reached.has(st.id)).map((st) => st.id)); return this.save; }
   on(f: (e: GameEvent) => void): void { this.ears.push(f); }
   private emit(e: GameEvent): void { for (const f of this.ears) f(e); }
+  /** the hero as strong as the level, the edge and what they wear make them */
+  private strengthen(): void {
+    const p = this.progress.save, f = this.fight.fighter;
+    f.worn = wornOf(this.save.gear, p.level);
+    f.grow(p.level, this.tier(), p.lining * LINING + f.worn.health);
+  }
+  private readonly loot: Rng;
+  /** out of the bag and on */
+  wear(id: number): boolean {
+    const { gear } = this.save, i = gear.bag.find((x) => x.id === id);
+    if (!i || !wear(gear, id)) return false;
+    this.strengthen();
+    this.emit({ type: 'worn', item: i });
+    return true;
+  }
+  /** for coins: a thing out of the bag, or every part there is. Only over a counter */
+  sell(what: number | 'parts'): boolean {
+    const { gear } = this.save;
+    if (!this.shop) return false;
+    if (what === 'parts') { if (!gear.parts) return false; const n = gear.parts; gear.parts = 0; this.win(n * PART); this.emit({ type: 'sold', name: `${n} parts` }); return true; }
+    const n = gear.bag.findIndex((x) => x.id === what);
+    if (n < 0) return false;
+    const [i] = gear.bag.splice(n, 1);
+    this.win(price(i)); this.emit({ type: 'sold', name: titleOf(i) });
+    return true;
+  }
+  /** something off the counter, into the bag */
+  take(id: number): boolean {
+    const stock = this.shop?.stock, i = stock?.find((x) => x.id === id), { gear } = this.save, p = this.progress.save;
+    if (!stock || !i || p.coins < asks(i) || gear.bag.length >= ROOM) return false;
+    p.coins -= asks(i); stock.splice(stock.indexOf(i), 1); stow(gear, i);
+    this.emit({ type: 'bought', ware: null, name: titleOf(i) });
+    return true;
+  }
+  /** the smith brings what is worn there up to the hero's level */
+  rework(s: Slot): boolean {
+    const { gear } = this.save, p = this.progress.save, i = gear.worn[s], asked = i && this.shop?.stock ? rework(i, p.level) : null;
+    if (!i || !asked || gear.parts < asked.parts || p.coins < asked.coins) return false;
+    gear.parts -= asked.parts; p.coins -= asked.coins; i.level = p.level;
+    this.strengthen();
+    this.emit({ type: 'worn', item: i });
+    return true;
+  }
+  /** what lies on the smith's counter: one of each, new with every level and every ten minutes */
+  private shelf: { key: string; items: Item[] } | null = null;
+  private get stock(): Item[] {
+    const { level } = this.progress.save, key = `${level} ${Math.floor(this.save.seconds / 600)}`;
+    if (this.shelf?.key !== key) this.shelf = { key, items: SLOTS.filter((s) => s !== 'bow' || level >= 2).map((s) => roll(this.loot, this.save.gear, level, [35, 50, 15, 0], s)) };
+    return this.shelf.items;
+  }
   private tier(): number { const p = this.progress.save; return expectedTier(p.level) + p.edge * EDGE.tier; }
   /** the ground at a name */
   at(name: string): Vec {
@@ -180,7 +237,7 @@ export class Game {
     if (this.box && this.fight.fighting) this.shut();
 
     this.dens.tick();
-    this.folk.tick(this.hero.pos);
+    this.folk.tick(this.hero.pos, this.fight.foes.filter((f) => f.alive && f.awake).map((f) => f.pos));
     this.moments.tick();
     this.passing.tick();
     this.speak();
@@ -414,11 +471,11 @@ export class Game {
     if (!p) return;
     if (p.hold) { p.held = Math.min(1, c.heldFor('interact') / p.hold); if (p.held >= 1) { c.consume('interact', 99); p.act(); } } else if (c.consume('interact', 0.2)) p.act();
   }
-  private trade(who: PersonId | null, name: string, wares: readonly WareId[]): void { this.shop = { who, name, wares }; this.saying = null; this.queue = []; this.hush?.(); }
+  private trade(who: PersonId | null, name: string, wares: readonly WareId[]): void { this.shop = { who, name, wares, stock: who ? null : this.stock }; this.saying = null; this.queue = []; this.hush?.(); }
   /** what the hero hands over the money for; false when it cannot be */
   buy(id: WareId): boolean {
     if (!this.shop?.wares.includes(id) || !buy(this.progress.save, id)) return false;
-    this.fight.fighter.grow(this.progress.save.level, this.tier(), this.progress.save.lining * LINING);
+    this.strengthen();
     this.emit({ type: 'bought', ware: id, name: WARES[id].name });
     return true;
   }
@@ -532,12 +589,20 @@ export class Game {
     if (xp <= 0) return;
     this.emit({ type: 'xp', n: xp });
     for (const grown of this.progress.gain(xp)) {
-      this.fight.fighter.grow(grown.level, this.tier());
+      this.strengthen();
       this.emit({ type: 'level', grown });
     }
   }
+  /** what a foe has on them */
+  private fell(foe: Foe): void {
+    const coins = Progress.purse(foe.level, !!foe.kind.elite, this.fight.rng.next()), { gear } = this.save, rank: Rank = (foe as { rank?: Rank }).rank ?? (foe.kind.elite ? 'elite' : foe.rare ? 'rare' : 'common');
+    const left = drop(this.loot, gear, { level: foe.level, rank }, this.progress.save.level), full = !!left.item && !stow(gear, left.item);
+    gear.parts += left.parts;
+    this.emit({ type: 'loot', at: { ...foe.pos }, coins, parts: left.parts, item: left.item, full });
+    this.win(coins);
+  }
   private fought(e: FightEvent): void {
-    if (e.type === 'kill' && e.credited) { this.gain(e.xp); this.win(Progress.purse(e.foe.level, !!e.foe.kind.elite, this.fight.rng.next())); }
+    if (e.type === 'kill' && e.credited) { this.gain(e.xp); this.fell(e.foe); }
     if (e.type === 'wake') for (const { quest, step } of this.log.live()) {
       const g = step.goal;
       if (g.do === 'fight' && g.den === e.den && g.taunt && !this.told.has(quest.id + g.den)) { this.told.add(quest.id + g.den); this.queue.push(g.taunt); }

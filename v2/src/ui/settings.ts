@@ -2,6 +2,7 @@
 // where it is used (`onSettings`); this holds the numbers, checks what was kept, and draws the sheet.
 import { askBoard, DEEDS, keyName, readKeys, rebind, taken, USUAL, type Deed, type Keys } from '../core/keys';
 import { arrows } from './menu';
+import './screen.css';
 import './settings.css';
 
 const KEY = 'nine-dragon.v2.settings';
@@ -59,12 +60,10 @@ function changed(): void {
   for (const u of users) u(settings);
 }
 
-/** the sheet, over whatever is there (settings.css has its looks) */
-export function openSettings(): void {
-  if (document.getElementById('settings')) return;
-  const from = document.activeElement as HTMLElement | null, root = document.createElement('dialog');
-  root.id = 'settings';
-  root.setAttribute('aria-label', 'Settings');
+/** what can be set, laid out in `root` (settings.css has its looks): in the sheet before play, in the frame (screen.ts) in play */
+export interface SettingsSheet { /** a key while it is there: true when it was for a deed that waited */ press(e: KeyboardEvent): boolean }
+export function settingsIn(root: HTMLElement): SettingsSheet {
+  root.classList.add('settings');
   const touch = document.body.classList.contains('touch') || matchMedia('(pointer: coarse)').matches, keyed = !touch || matchMedia('(any-pointer: fine)').matches;
   /** the deed that waits for a key, and what is said about the last one */
   let waits: Deed | null = null, news = '';
@@ -72,35 +71,19 @@ export function openSettings(): void {
   const pick = (k: Choice, label: string): string => `<div class="pick" role="group" aria-label="${label}">${CHOICES[k].map(([v, t]) => `<button data-pick="${k}" data-v="${v}" aria-pressed="${String(settings[k]) === v}">${t}</button>`).join('')}</div>`;
   const keys = (): string => `<section class="keys"><h3>Keys</h3><div>${(Object.keys(DEEDS) as Deed[]).map((d) => `<label><span>${DEEDS[d][0]}</span><button data-deed="${d}" class="${waits === d ? 'waits' : ''}">${waits === d ? 'Press a key' : keyName(settings.keys[d])}</button></label>`).join('')}</div><p role="status">${news || 'The mouse looks, strikes and aims. Arrows walk too. Escape pauses.'}</p></section>`;
   const draw = (focus?: string): void => {
-    root.innerHTML = `<h2>Settings</h2><div class="all">
+    root.innerHTML = `<div class="all">
       <section><h3>Sound</h3>${slides(SOUND)}</section>
       <section><h3>Camera</h3>${slides(CAMERA)}<label><span>Up looks down</span><input type="checkbox" data-k="invert" ${settings.invert ? 'checked' : ''}></label></section>
       <section><h3>Map</h3><label><span>Small map while you play</span><input type="checkbox" data-k="mini" ${settings.mini ? 'checked' : ''}></label></section>
       <section><h3>Captions</h3>${pick('captions', 'Captions')}<p>Questions you answer are always written.</p></section>
       ${touch ? `<section><h3>Buttons</h3>${pick('left', 'Buttons')}<p>The stick is under the other thumb.</p></section>` : ''}
       <section><h3>Picture</h3>${pick('picture', 'Picture')}<p>It changes the next time you start.</p></section>
-      ${keyed ? keys() : ''}</div>
-      <footer><button data-do="usual">Reset all</button><button data-do="done" class="main">Done</button></footer>`;
+      ${keyed ? keys() : ''}
+      <button data-do="usual">Reset all settings</button></div>`;
     if (focus) root.querySelector<HTMLElement>(focus)?.focus({ preventScroll: true });
   };
   draw();
   void askBoard().then(() => { if (keyed && root.isConnected && !waits) for (const b of root.querySelectorAll<HTMLElement>('[data-deed]')) b.textContent = keyName(settings.keys[b.dataset.deed as Deed]); });
-  const shut = (): void => { root.close(); root.remove(); removeEventListener('keydown', heard, true); from?.focus({ preventScroll: true }); };
-  const heard = (e: KeyboardEvent): void => {
-    // (the game behind hears none of it)
-    e.stopPropagation();
-    if (waits) {
-      e.preventDefault();
-      if (e.repeat) return;
-      const d = waits;
-      waits = null;
-      if (e.code === 'Escape') news = '';
-      else if (taken(e.code)) news = `${DEEDS[d][0]} stays on ${keyName(settings.keys[d])}. That key is in use.`;
-      else { const was = rebind(settings.keys, d, e.code); news = was ? `${DEEDS[was][0]} is on ${keyName(settings.keys[was])} now.` : ''; changed(); }
-      draw(`[data-deed=${d}]`);
-    } else if (e.code === 'Escape') { e.preventDefault(); if (!e.repeat) shut(); } else arrows(root, e);
-  };
-  root.addEventListener('cancel', (e) => e.preventDefault());
   root.addEventListener('input', (e) => {
     const el = e.target as HTMLInputElement, k = el.dataset.k as Slide | 'invert' | 'mini';
     if (k === 'invert' || k === 'mini') settings[k] = el.checked; else settings[k] = Number(el.value);
@@ -111,10 +94,41 @@ export function openSettings(): void {
     if (which) { Object.assign(settings, { [which]: which === 'left' ? v === 'true' : v }); changed(); draw(`[data-pick=${which}][data-v=${v}]`); }
     if (deed || waits) { waits = waits === deed ? null : (deed as Deed) ?? null; news = ''; draw(deed && `[data-deed=${deed}]`); }
     if (what === 'usual') { Object.assign(settings, usual()); changed(); draw('[data-do=usual]'); }
-    if (what === 'done') shut();
   });
+  return {
+    press(e) {
+      if (!waits) return false;
+      if (e.repeat) return true;
+      const d = waits;
+      waits = null;
+      if (e.code === 'Escape') news = '';
+      else if (taken(e.code)) news = `${DEEDS[d][0]} stays on ${keyName(settings.keys[d])}. That key is in use.`;
+      else { const was = rebind(settings.keys, d, e.code); news = was ? `${DEEDS[was][0]} is on ${keyName(settings.keys[was])} now.` : ''; changed(); }
+      draw(`[data-deed=${d}]`);
+      return true;
+    },
+  };
+}
+
+/** by themselves, over the title */
+export function openSettings(): void {
+  if (document.getElementById('settings')) return;
+  const from = document.activeElement as HTMLElement | null, root = document.createElement('dialog');
+  root.id = 'settings';
+  root.setAttribute('aria-label', 'Settings');
+  root.innerHTML = '<h2>Settings <b lang="zh-Hant">設定</b></h2><div></div><footer><button data-do="done" class="main">Done</button></footer>';
+  const sheet = settingsIn(root.querySelector('div')!), done = root.querySelector<HTMLElement>('.main')!;
+  const shut = (): void => { root.close(); root.remove(); removeEventListener('keydown', heard, true); from?.focus({ preventScroll: true }); };
+  const heard = (e: KeyboardEvent): void => {
+    // (what is behind hears none of it)
+    e.stopPropagation();
+    if (sheet.press(e)) e.preventDefault();
+    else if (e.code === 'Escape') { e.preventDefault(); if (!e.repeat) shut(); } else arrows(root, e);
+  };
+  root.addEventListener('cancel', (e) => e.preventDefault());
+  done.addEventListener('click', shut);
   addEventListener('keydown', heard, true);
   document.body.append(root);
   root.showModal();
-  if (touch) (document.activeElement as HTMLElement | null)?.blur(); else root.querySelector<HTMLElement>('.main')!.focus({ preventScroll: true });
+  if (document.body.classList.contains('touch') || matchMedia('(pointer: coarse)').matches) (document.activeElement as HTMLElement | null)?.blur(); else done.focus({ preventScroll: true });
 }

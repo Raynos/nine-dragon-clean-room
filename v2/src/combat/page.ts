@@ -22,7 +22,7 @@ import { livePanel } from '../dev/live';
 import { GridNav } from '../foes/nav';
 import { M } from '../metrics';
 import { FrameGovernor, TickClock } from '../render/frames';
-import type { Tier } from '../render/tier';
+import { fullRatio, type Tier } from '../render/tier';
 import { View } from '../render/view';
 import { touchControls } from '../ui/touch';
 import { AimHelp } from './aim';
@@ -86,7 +86,7 @@ export async function bootArena(tier: Tier, q: URLSearchParams): Promise<void> {
     yards: (lv) => location.assign(go({ lv: `${lv}`, set: null, den: 'toll', foes: null })),
   });
 
-  const resize = () => view.resize(innerWidth, innerHeight, Math.min(devicePixelRatio, tier.maxDpr));
+  const resize = () => view.resize(innerWidth, innerHeight, fullRatio(tier, innerWidth, innerHeight, devicePixelRatio));
   addEventListener('resize', resize);
   resize();
   const size = () => `${canvas.width}x${canvas.height}`;

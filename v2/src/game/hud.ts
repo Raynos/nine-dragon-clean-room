@@ -1,23 +1,30 @@
-// The game's words on the screen, plain for now: how you are, what you are doing and which way it is, one thing to
-// press, what people say. The facts are at the top and the talk over the thumbs. The fight's own signs (numbers,
+// The game's words on the screen: what you are doing and which way it is, one thing to press, what people say, the
+// counter. The bar of deeds, the health, the target and the log are desk-hud.ts, how all of it looks ui/skin.css. The fight's own signs (numbers,
 // arrows, the sights) are combat/hud.ts.
 import * as THREE from 'three/webgpu';
 import type { Input } from '../core/input';
 import { keyName } from '../core/keys';
-import { M } from '../metrics';
-import { TOP_LEVEL } from './progress';
 import { words } from '../quests/words';
+import type { Foe } from '../foes/foe';
 import { FlatNav } from '../ground/flat-nav';
-import type { Game } from './game';
+import { against, effect } from './bag';
+import { Counter } from './counter';
+import { DeskHud } from './desk-hud';
+import { better, GRADES, slotOf, titleOf, type Item } from './items';
+import { STALL, type Game } from './game';
 import type { Hints } from './hints';
-import { WARES } from './shop';
+import { SELLERS } from './shop';
+import { handCity, known, pointOf } from './where';
 import { arrows } from '../ui/menu';
-import { mapScreen, type Ahead } from '../ui/map';
+import { icon, picture } from '../ui/icons';
+import { citySheet, mapScreen, type Ahead, type Dot } from '../ui/map';
 import { MiniMap } from '../ui/mini';
-import { addScreen, screensOver } from '../ui/screen';
-import { onSettings, openSettings, settings } from '../ui/settings';
+import { addScreen, closeScreen, openScreen, screensOver } from '../ui/screen';
+import { onSettings, settings } from '../ui/settings';
 import '../ui/skin.css';
 
+/** something better is offered so long (s) */
+const OFFER = 9;
 /** a banner that has been there so long has been read (s) */
 const READ = 1.2;
 const told = (x: string | ((g: Game) => string), g: Game): string => (typeof x === 'string' ? x : x(g));
@@ -31,29 +38,31 @@ export class GameHud {
   /** what the street near by says, for who would read it (town/talk.ts): nobody of the quest's is talking then */
   overheard: () => { name: string; text: string } | null = () => null;
   private readonly root = document.createElement('div');
-  private readonly el: Record<'hp' | 'hpFill' | 'st' | 'stFill' | 'lv' | 'goal' | 'mark' | 'markText' | 'hint' | 'bark' | 'press' | 'note' | 'talk' | 'said' | 'picks' | 'sheet' | 'test' | 'banner' | 'shop' | 'purse' | 'wares', HTMLElement>;
+  private readonly el: Record<'goal' | 'mark' | 'markText' | 'hint' | 'bark' | 'press' | 'note' | 'talk' | 'said' | 'picks' | 'test' | 'banner' | 'shop', HTMLElement>;
   private readonly coins: HTMLElement;
+  private readonly counter: Counter;
+  private readonly find: HTMLElement;
   private last: Record<string, string> = {};
   private readonly v = new THREE.Vector3();
   paused = false;
+  private readonly desk: DeskHud;
   /** throws the kept game away and begins again; none in a test */
   again: (() => void) | null = null;
 
   constructor(private readonly g: Game, private readonly hints: Hints, private readonly camera: THREE.PerspectiveCamera, private readonly input: Input, test = '') {
     this.root.id = 'game';
     this.root.innerHTML = `<div class="mark"><i></i><span></span></div>
-      <div class="top"><div class="you"><span class="lv"></span><div><div class="hp"><i></i></div><div class="st"><i></i></div></div><span class="coins"></span></div><div class="goal"></div></div>
+      <div class="top"><div class="goal"></div></div><span class="coins"></span>
       <div class="test"></div>
-      <div class="low"><div class="words"><div class="banner"></div><div class="note"></div><div class="hint"></div><div class="bark"></div></div><button class="press"></button></div>
+      <div class="low"><div class="words"><div class="banner"></div><div class="note"></div><div class="hint"></div><div class="bark"></div><button class="find"></button></div><button class="press"></button></div>
       <div class="talk"><div class="said"></div><div class="picks"></div></div>
-      <div class="shop"><header><b></b><span></span></header><div class="wares"></div><button class="go"></button></div>
+      <div class="shop"></div>
       <div class="end" role="dialog" aria-label="The end, for now"><div><h2>The lift hangs</h2><ul></ul><p class="next">Next: a hand winch, under the opera in Pear Garden.</p><p class="how-far"></p><button data-do="walk" class="main">Go on walking</button><button data-do="again">Start again</button></div></div>
-      <button class="menu" aria-label="Pause">II</button>
-      <div class="sheet"><div style="font-size:22px">Paused</div><div class="how"></div><div class="list"></div><button data-do="back">Go on</button><button data-do="settings">Settings</button><button data-do="out">Get me out of here</button><button data-do="again"></button><div class="why" style="font-weight:500"></div></div>`;
+      <button class="menu" aria-label="Menu">${icon('menu')}</button>`;
     document.body.append(this.root);
     const $ = (s: string): HTMLElement => this.root.querySelector<HTMLElement>(s)!;
-    this.el = { hp: $('.hp'), hpFill: $('.hp i'), st: $('.st'), stFill: $('.st i'), lv: $('.lv'), goal: $('.goal'), mark: $('.mark'), markText: $('.mark span'), hint: $('.hint'), bark: $('.bark'), press: $('.press'), note: $('.note'), talk: $('.talk'), said: $('.said'), picks: $('.picks'), sheet: $('.sheet'), test: $('.test'), banner: $('.banner'), shop: $('.shop'), purse: $('.shop header'), wares: $('.wares') };
-    $('.shop .go').addEventListener('click', () => g.leave());
+    this.el = { goal: $('.goal'), mark: $('.mark'), markText: $('.mark span'), hint: $('.hint'), bark: $('.bark'), press: $('.press'), note: $('.note'), talk: $('.talk'), said: $('.said'), picks: $('.picks'), test: $('.test'), banner: $('.banner'), shop: $('.shop') };
+    this.counter = new Counter(this.el.shop, g);
     this.coins = $('.coins');
     this.el.test.textContent = test;
     // the one thing to press: held down as long as the finger is on it
@@ -61,30 +70,23 @@ export class GameHud {
     this.el.press.addEventListener('pointerdown', press(true));
     for (const ev of ['pointerup', 'pointercancel', 'pointerleave'] as const) this.el.press.addEventListener(ev, press(false));
     this.el.said.addEventListener('click', () => g.press());
+    this.find = $('.find');
+    this.find.addEventListener('click', () => { if (this.better) g.wear(this.better.id); });
     $('.menu').addEventListener('click', (e) => { (e.currentTarget as HTMLElement).blur(); this.pause(!this.paused); });
-    this.el.sheet.addEventListener('click', (e) => {
-      const what = (e.target as HTMLElement).dataset.do, follow = (e.target as HTMLElement).closest<HTMLElement>('[data-quest]')?.dataset.quest;
-      if (follow) { g.log.track(follow); this.pause(false); return; }
-      if (what === 'back') { this.pause(false); if (this.input.device === 'desktop' && !document.body.classList.contains('touch')) this.input.lock(); }
-      if (what === 'settings') openSettings();
-      // (asked twice: it cannot be taken back)
-      if (what === 'again') { if (this.sure) this.again?.(); else this.ask(true); } else this.ask(false);
-      if (what === 'out') { if (g.getOut()) this.pause(false); else $('.why').textContent = 'Not in the middle of a fight. Wait a few seconds.'; }
-    });
+    this.desk = new DeskHud(this.root, this.el.goal, g, () => this.pause(true));
+    this.told();
     this.screens();
     onSettings((s) => { this.root.style.setProperty('--words', s.captions === 'large' ? '1.35' : '1'); this.root.classList.toggle('mute', s.captions === 'off'); document.body.classList.toggle('no-mini', !s.mini); });
     addEventListener('keydown', (e) => {
       if (!document.body.classList.contains('playing')) return;
-      const menu = this.paused ? this.root.querySelector<HTMLElement>('.sheet.on, .end.on') : null;
+      const menu = this.paused ? this.root.querySelector<HTMLElement>('.end.on') : null;
       if (menu) arrows(menu, e);
       if (e.repeat) return;
-      // (Escape lets go of the mouse first, and that pauses: the same press is not to go on again)
-      if (e.code === settings.keys.pause || (e.code === 'Escape' && performance.now() - this.freed > 300)) this.pause(!this.paused);
-      const ware = g.shop?.wares[Number(e.code.replace('Digit', '')) - 1];
-      if (ware && !this.paused) g.buy(ware);
+      if (!this.paused && (e.code === settings.keys.pause || e.code === 'Escape')) this.pause(true);
+      if (!this.paused && this.counter.press(e)) e.preventDefault();
     });
     // the mouse is let go, or the page is gone from the screen: the game waits
-    document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement && !this.paused && this.playing) { this.freed = performance.now(); this.pause(true); } });
+    document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement && !this.paused && this.playing && !g.shop) this.pause(true); });
     document.addEventListener('visibilitychange', () => { if (document.hidden && !this.paused && this.playing) this.pause(true); });
   }
   // ---- the full screens (ui/screen.ts): when they may come, and how the game waits behind them
@@ -96,21 +98,51 @@ export class GameHud {
       words: () => { const to = g.target(), what = g.words; return what ? { what, far: to ? this.far(to) : '' } : null; },
       up: () => g.target()?.up ?? 0,
       floors: () => (g.nav instanceof FlatNav ? g.nav.d : null),
+      dots: () => this.dots(),
+      zone: () => {
+        const on = handCity()?.at(g.hero.pos)?.id, w = on && citySheet(ahead)?.atlas.wards.find((x) => x.id === on);
+        return w ? { name: w.name, levels: `Levels ${w.first} to ${w.last}` } : null;
+      },
     };
     this.mini = new MiniMap(this.root, ahead);
     addScreen(mapScreen(ahead));
     screensOver({
-      may: () => this.playing && !this.g.box && !this.g.shop && !this.g.framed && !document.body.classList.contains('ended'),
+      may: () => this.playing && !document.body.classList.contains('ended') && (this.anywhere || (!this.g.box && !this.g.shop && !this.g.framed)),
       hold: (on) => {
-        if (this.el.sheet.classList.contains('on')) this.pause(false);
         this.paused = this.input.blocked = on;
+        document.body.classList.toggle('held', on);
         this.input.letGo();
         if (on) document.exitPointerLock?.(); else if (this.input.device === 'desktop' && !document.body.classList.contains('touch')) this.input.lock();
       },
     });
   }
+  /** who is about, for the small map: whoever wants a fight, whoever has something to say or to sell */
+  private dots(): Dot[] {
+    const { g } = this, out: Dot[] = [], me = g.hero.pos, near = (p: { x: number; z: number }): boolean => Math.abs(p.x - me.x) < 72 && Math.abs(p.z - me.z) < 72;
+    if (known(STALL)) { const at = pointOf(STALL); if (near(at)) out.push({ kind: 'shop', at }); }
+    const wanted = new Set(g.log.live().map(({ step: { goal } }) => (goal.do === 'talk' || goal.do === 'shop' ? goal.to : null)));
+    for (const b of g.folk.bodies) if (near(b.pos)) { if (wanted.has(b.person.id)) out.push({ kind: 'ask', at: b.pos }); else if (SELLERS[b.person.id] && g.log.isDone('covered-road')) out.push({ kind: 'shop', at: b.pos }); }
+    for (const f of g.fight.foes) if (f.open && !f.sparring && near(f.pos)) out.push({ kind: f.kind.elite || f.rare ? 'elite' : 'foe', at: f.pos, awake: f.awake });
+    return out;
+  }
+  /** what is won, for the log at the foot of a desk */
+  private told(): void {
+    const { g } = this, { feed } = this.desk;
+    g.on((e) => {
+      if (e.type === 'xp' && e.n) feed.add('won', 'XP', g.time, e.n);
+      if (e.type === 'coins' && e.n) feed.add('coin', 'coins', g.time, e.n);
+      if (e.type === 'loot' && e.parts) feed.add('got', 'parts', g.time, e.parts);
+      if (e.type === 'loot' && e.item) feed.add('found', `<span style="color:${GRADES[e.item.grade].colour}">${titleOf(e.item)}</span>${e.full ? ', for parts: the bag is full' : ''}`, g.time);
+      if (e.type === 'worn') { feed.add('got', `You wear: ${titleOf(e.item)}`, g.time); if (this.better && slotOf(this.better) === slotOf(e.item)) this.better = null; }
+      if (e.type === 'bought') feed.add('got', `Bought: ${e.name}`, g.time);
+      if (e.type === 'sold') feed.add('got', `Sold: ${e.name}`, g.time);
+      if (e.type === 'level') feed.add('grown', `You are level ${e.grown.level}`, g.time);
+    });
+    g.log.on((e) => { if (e.type === 'quest') feed.add('quest', `New: ${e.quest.name}`, g.time); if (e.type === 'quest_done') feed.add('quest', `Done: ${e.quest.name}`, g.time); });
+  }
+  /** their name, health and blow are on the screen already */
+  shows(f: Foe): boolean { return this.desk.shows(f); }
   private far(to: NonNullable<ReturnType<Game['target']>>): string { return `${Math.round(to.left)} m${Math.abs(to.up) > 3 ? `, ${Math.abs(Math.round(to.up))} m ${to.up > 0 ? 'up' : 'down'}` : ''}`; }
-  private freed = -Infinity;
   private get playing(): boolean { return document.body.classList.contains('playing'); }
   /** the last quest there is has ended: said once, when its own words are over */
   finished = false;
@@ -130,38 +162,38 @@ export class GameHud {
     let sure = false;
     again.onclick = () => { if (sure) this.again?.(); sure = true; again.textContent = 'Yes, forget this game'; };
   }
-  private sure = false;
-  private ask(sure: boolean): void {
-    const b = this.el.sheet.querySelector<HTMLElement>('[data-do=again]')!;
-    this.sure = sure;
-    b.textContent = sure ? 'Yes, forget this game' : 'Start again from the beginning';
-    b.style.display = this.again ? '' : 'none';
-    this.root.querySelector('.why')!.textContent = sure ? 'This forgets your level, coins and quests.' : '';
-  }
   /** the big words, one at a time: a level, a quest done */
   private readonly banners: { html: string; left: number; seen: number }[] = [];
   banner(title: string, under: string, secs = 3.2): void { this.banners.push({ html: `<b>${title}</b>${under}`, left: secs, seen: 0 }); }
+  /** something better than what is on: offered when the fight is over, for a thumb to put on at once (a mouse has the bag's key) */
+  found(i: Item): void { this.better = i; this.offered = 0; }
+  private better: Item | null = null;
+  private offered = 0;
+  private offer(dt: number, free: boolean, touch: boolean): void {
+    const { g, better: i } = this, { gear } = g.save, level = g.progress.save.level;
+    // (sold, worn or outdone meanwhile)
+    if (i && (this.offered > OFFER || !gear.bag.includes(i) || better(i, gear, level) <= 0)) this.better = null;
+    const on = !!this.better && free && !g.fight.fighting && !this.paused;
+    if (on) this.offered += dt;
+    const html = on ? `${picture(i!.base)}<span><b>${titleOf(i!)}</b>${effect(i!, level)} ${against(i!, gear, level)}</span><em>${touch ? 'Wear' : `<kbd>${keyName(settings.keys.bag)}</kbd>`}</em>` : '';
+    if (this.last.find === html) return;
+    this.last.find = html; this.find.innerHTML = html;
+    if (on) this.find.style.setProperty('--grade', GRADES[i!.grade].colour);
+  }
   /** won: seen for a moment beside the health */
   coin(): void { this.coinsTill = this.g.time + 3; }
   private coinsTill = 0;
-  /** what the pause shows: how far they are, and every quest that is on, to follow one */
-  private facts(): void {
-    const { log, progress } = this.g, p = progress.save, first = log.tracked()?.quest.id, on = log.live().filter((l) => l.begun);
-    this.root.querySelector('.how')!.innerHTML = `Level ${p.level}, ${p.coins} coin${p.coins === 1 ? '' : 's'}${p.level < TOP_LEVEL ? `<i><b style="width:${Math.round(100 * progress.share)}%"></b></i>` : ''}`;
-    this.root.querySelector('.list')!.innerHTML = on.length > 1 ? on.map((l) => `<button data-quest="${l.quest.id}" class="${l.quest.id === first ? 'on' : ''}">${l.quest.name}<small>${l.step.text}</small></button>`).join('') : '';
-  }
+  private was = false;
+  /** the full screens, at the one it was last on: from the button, the key, or because the mouse or the page is gone */
   pause(on: boolean): void {
     if (this.root.querySelector('.end.on')) return;
-    this.ask(false);
-    if (on) this.facts();
-    this.paused = on; this.input.blocked = on;
-    this.el.sheet.classList.toggle('on', on);
-    this.root.querySelector('.why')!.textContent = '';
-    this.input.letGo();
-    if (on) document.exitPointerLock?.(); else (document.activeElement as HTMLElement | null)?.blur();
-    // (for the keys: the first thing in it. A thumb needs no ring round a button)
-    if (on && !document.body.classList.contains('touch')) this.el.sheet.querySelector<HTMLElement>('[data-do=back]')!.focus({ preventScroll: true });
+    if (!on) { closeScreen(); return; }
+    // (the pause may come anywhere; a map or a bag not in the middle of a talk)
+    this.anywhere = true;
+    openScreen();
+    this.anywhere = false;
   }
+  private anywhere = false;
   /** only when it changed */
   private set(k: keyof GameHud['el'], html: string): boolean {
     if (this.last[k] === html) return false;
@@ -169,32 +201,11 @@ export class GameHud {
     return true;
   }
 
-  /** the counter: what each thing does now and would do, and what it costs. Keys 1 to 3 buy, E leaves */
-  private counter(touch: boolean): void {
-    const { g, el } = this, { shop } = g, p = g.progress.save;
-    document.body.classList.toggle('away', !!shop);
-    el.shop.classList.toggle('on', !!shop);
-    if (!shop) return;
-    this.set('purse', `<b>${shop.name}</b><span>${p.coins} coins</span>`);
-    if (this.set('wares', shop.wares.map((id, i) => {
-      const w = WARES[id], price = w.price(p);
-      return `<button data-i="${i}" ${price === null || price > p.coins ? 'disabled' : ''}><span>${touch ? '' : `${i + 1}. `}${w.name}</span><small>${w.what}</small><em>${price === null ? `${w.now(p)}. No more of it` : `${w.now(p)}, then ${w.then(p)}`}</em><span class="cost">${price === null ? '' : `${price} coins`}</span></button>`;
-    }).join(''))) el.wares.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => g.buy(shop.wares[i])));
-    const go = el.shop.querySelector('.go')!, word = touch ? 'Done' : `Done (${keyName(settings.keys.interact)})`;
-    if (go.textContent !== word) go.textContent = word;
-  }
-
   draw(dt = 0): void {
     const { g, el } = this, f = g.fight.fighter, touch = document.body.classList.contains('touch'), box = g.box;
-    this.set('lv', `Level ${f.level}`);
-    el.hpFill.style.width = `${(100 * f.hp) / f.maxHp}%`;
-    el.hp.classList.toggle('weak', f.hp < f.maxHp * 0.3);
-    const breath = g.fight.hero.stamina / M.staminaMax;
-    el.stFill.style.width = `${100 * breath}%`; el.st.style.opacity = breath < 0.99 ? '1' : '0';
-
-    this.coins.classList.toggle('on', g.time < this.coinsTill || !!g.shop);
-    const coins = `${g.progress.save.coins} coins`;
-    if (this.coins.textContent !== coins) this.coins.textContent = coins;
+    this.coins.classList.toggle('on', g.time < this.coinsTill && !g.shop);
+    const coins = `${g.progress.save.coins}`;
+    if (this.last.coins !== coins) { this.last.coins = coins; this.coins.innerHTML = `${picture('coins')}${coins}`; this.coins.setAttribute('aria-label', `${coins} coins`); }
 
     const t = g.log.tracked(), to = g.target(), way = to && to.left > 4 ? this.far(to) : '';
     if (t && this.last.step !== g.words) { this.last.step = g.words!; el.goal.classList.remove('new'); void el.goal.offsetWidth; el.goal.classList.add('new'); }
@@ -207,13 +218,17 @@ export class GameHud {
     this.mini.draw(Math.atan2(-lens[8], -lens[10]));
 
     document.body.classList.toggle('framed', g.framed);
-    this.counter(touch);
+    const { was } = this, open = this.counter.draw(touch);
+    // (a mouse is for the counter while it is open, and for looking round again after it)
+    if (open !== was) { this.was = open; if (this.input.device === 'desktop' && !touch) { if (open) document.exitPointerLock?.(); else if (!this.paused) this.input.lock(); } }
+    this.desk.draw();
     const big = this.banners[0];
     // (a note to read goes first: one thing at a time)
     const free = !box && !g.shop && !g.framed && !g.note;
     // (what was read and then had to make way has been said: it does not come back and say it again)
     if (big && free) big.seen += dt;
     if (big && ((free && (big.left -= dt) <= 0) || (!free && big.seen > READ))) this.banners.shift();
+    this.offer(dt, free && !big, touch);
     this.set('banner', this.banners[0] && free ? this.banners[0].html : '');
 
     if (this.finished && !this.banners.length && !box && !g.saying && !g.fight.fighting) { if (g.log.live().some((l) => l.quest.main)) this.finished = false; else this.end(); }
@@ -261,7 +276,7 @@ export class GameHud {
     this.measure(w, h);
     // (half the mark's number is 30 px wide, and the mark itself 20 high)
     const px = ((Math.max(-0.86, Math.min(0.86, x)) + 1) / 2) * w, under = Math.max(0, ...this.written.filter((o) => px > o.l - 34 && px < o.r + 34).map((o) => o.b + 26));
-    const top = Math.min(tall ? 0.56 : 0.44, 1 - (2 * under) / h), foot = tall ? -0.16 : -0.5, side = 0.86, off = back || Math.abs(x) > side || y > top || y < foot;
+    const top = Math.min(tall ? 0.56 : 0.44, 1 - (2 * under) / h), foot = tall ? -0.16 : document.body.classList.contains('touch') && (x > 0) !== settings.left && Math.abs(x) > 0.5 ? top - 0.02 : -0.5, side = 0.86, off = back || Math.abs(x) > side || y > top || y < foot;
     const aim = Math.atan2(-(y - (top + foot) / 2) * h, x * w);
     x = Math.max(-side, Math.min(side, x)); y = Math.max(foot, Math.min(top, y));
     m.style.display = '';

@@ -55,7 +55,10 @@ export class CourierBody {
   ) {
     fight.on((e) => { if (e.type === 'hurt') { this.hurt = 0; const p = e.tell.foe.pos, at = fight.hero.pos; this.from = Math.atan2(p.x - at.x, p.z - at.z); } });
   }
+  /** stands to be looked at, turned this way (game/portrait.ts) */
+  posed: number | null = null;
   state(feet: Vec, acted: (ActorPose & { talk?: number }) | null): HeroState {
+    if (this.posed !== null) return { pos: feet, facing: this.posed, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', sprinting: false, hookTarget: null, armed: false, action: null, ...PLAIN };
     const { hero: h, fight } = this, { fighter } = fight, a = fighter.act;
     const over = this.over(), talk = acted || a ? null : this.talking();
     let action: HeroState['action'] = null;

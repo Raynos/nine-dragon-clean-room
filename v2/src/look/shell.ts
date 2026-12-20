@@ -22,7 +22,11 @@ export interface Shell {
   windows: N;
 }
 
-export function makeShellMaterial(ctx: LookCtx): Shell {
+/**
+ * `cut`: the old city, parts of which are cut away (a set piece's box, the sky opened over a place). A city with nothing to
+ * cut must say so: a shader that may drop a pixel makes the card shade the walls behind walls as well.
+ */
+export function makeShellMaterial(ctx: LookCtx, cut = true): Shell {
   const m = new THREE.MeshStandardNodeMaterial();
   // (TSL's hash takes a whole number that is not below zero: half the city lies west or north of the world's middle,
   // and a coded wall counts its storeys down from its top)
@@ -234,6 +238,7 @@ export function makeShellMaterial(ctx: LookCtx): Shell {
   m.roughnessNode = mix(mix(float(0.9), mix(slab.mul(0.3).add(0.3), float(0.05), wet), flat), float(0.08), glassR);
   (m as N).receivedShadowNode = ctx.day.received;
   m.metalnessNode = float(0);
+  if (!cut) return { material: m, hide, hideY, windows, warm, cool };
   const inHide = step(hide.x, p.x).mul(step(p.x, hide.z)).mul(step(hide.y, p.z)).mul(step(p.z, hide.w));
   m.opacityNode = float(1).sub(inHide.mul(step(hideY.x, p.y)).mul(step(p.y, hideY.y))).mul(ctx.day.below(p));
   m.alphaTest = 0.5;
