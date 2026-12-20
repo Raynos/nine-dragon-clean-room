@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T16:10:00Z",
+  "updated": "2026-12-20T16:16:00Z",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -19029,9 +19029,393 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ghost-kiosk-hero",
       "preview": null,
       "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-textile-materials.garnet-zari-figured-brocade",
+      "name": "garnet zari figured brocade",
+      "pack": "Original metric textile merchant library",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Black Lotus",
+        "Kite Village",
+        "Taiping Ward",
+        "Pear Garden"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "material",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-textile-materials",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-textile-materials.washed-flax-linen",
+      "name": "washed flax linen",
+      "pack": "Original metric textile merchant library",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Black Lotus",
+        "Kite Village",
+        "Taiping Ward",
+        "Pear Garden"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "material",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-textile-materials",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-textile-materials.harbour-indigo-twill-canvas",
+      "name": "harbour indigo twill canvas",
+      "pack": "Original metric textile merchant library",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Black Lotus",
+        "Kite Village",
+        "Taiping Ward",
+        "Pear Garden"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "material",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-textile-materials",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-textile-materials.plum-branch-swallow-printed-silk",
+      "name": "plum-branch swallow printed silk",
+      "pack": "Original metric textile merchant library",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Black Lotus",
+        "Kite Village",
+        "Taiping Ward",
+        "Pear Garden"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "material",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-textile-materials",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "xiangqi-tabletop.foldable-hardwood-xiangqi-board",
+      "name": "foldable hardwood Xiangqi board",
+      "pack": "Original carved Xiangqi tabletop set",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Pear Garden",
+        "Black Lotus",
+        "Rooftop Town"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/xiangqi-tabletop",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "xiangqi-tabletop.engraved-wooden-red-and-black-men",
+      "name": "engraved wooden red and black men",
+      "pack": "Original carved Xiangqi tabletop set",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Pear Garden",
+        "Black Lotus",
+        "Rooftop Town"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/xiangqi-tabletop",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "xiangqi-tabletop.stitched-indigo-storage-case",
+      "name": "stitched indigo storage case",
+      "pack": "Original carved Xiangqi tabletop set",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Pear Garden",
+        "Black Lotus",
+        "Rooftop Town"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/xiangqi-tabletop",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-draped-fabrics.indigo-gathered-curtain-pair",
+      "name": "indigo gathered curtain pair",
+      "pack": "Original draped fabric assemblies",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Black Lotus",
+        "Rain Works",
+        "Pear Garden"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-draped-fabrics",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-draped-fabrics.brocade-split-entrance-panels",
+      "name": "brocade split entrance panels",
+      "pack": "Original draped fabric assemblies",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Black Lotus",
+        "Rain Works",
+        "Pear Garden"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-draped-fabrics",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-draped-fabrics.draped-flax-blanket-on-rail",
+      "name": "draped flax blanket on rail",
+      "pack": "Original draped fabric assemblies",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Black Lotus",
+        "Rain Works",
+        "Pear Garden"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-draped-fabrics",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-draped-fabrics.printed-silk-draped-bench-cloth",
+      "name": "printed silk draped bench cloth",
+      "pack": "Original draped fabric assemblies",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Black Lotus",
+        "Rain Works",
+        "Pear Garden"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-draped-fabrics",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-draped-fabrics.indigo-courtyard-tension-canopy",
+      "name": "indigo courtyard tension canopy",
+      "pack": "Original draped fabric assemblies",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Black Lotus",
+        "Rain Works",
+        "Pear Garden"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-draped-fabrics",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-terrace-botanica.eaves-ivy",
+      "name": "eaves ivy",
+      "pack": "Terrace Botanica original vegetation",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Cloud Terrace",
+        "Tea Terraces",
+        "Rooftop Town",
+        "Pear Garden"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-terrace-botanica",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-terrace-botanica.jade-aspidistra-ceramic-pot",
+      "name": "jade aspidistra ceramic pot",
+      "pack": "Terrace Botanica original vegetation",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Cloud Terrace",
+        "Tea Terraces",
+        "Rooftop Town",
+        "Pear Garden"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-terrace-botanica",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-terrace-botanica.courtyard-bamboo-clump",
+      "name": "courtyard bamboo clump",
+      "pack": "Terrace Botanica original vegetation",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Cloud Terrace",
+        "Tea Terraces",
+        "Rooftop Town",
+        "Pear Garden"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-terrace-botanica",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-terrace-botanica.azalea-trough",
+      "name": "azalea trough",
+      "pack": "Terrace Botanica original vegetation",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Cloud Terrace",
+        "Tea Terraces",
+        "Rooftop Town",
+        "Pear Garden"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-terrace-botanica",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-terrace-botanica.ornamental-terrace-maple",
+      "name": "ornamental terrace maple",
+      "pack": "Terrace Botanica original vegetation",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Cloud Terrace",
+        "Tea Terraces",
+        "Rooftop Town",
+        "Pear Garden"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-terrace-botanica",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-terrace-botanica.moss-and-grass-island",
+      "name": "moss and grass island",
+      "pack": "Terrace Botanica original vegetation",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Cloud Terrace",
+        "Tea Terraces",
+        "Rooftop Town",
+        "Pear Garden"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-terrace-botanica",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
     }
   ],
   "packs": [
+    {
+      "name": "Terrace Botanica original vegetation",
+      "desc": "Six original foliage families with tapered organic stems/branches, authored 512×256 cutout/normal/ORM leaf atlases, 18 embedded GLBs. Near total 83,732 tris →20,250 far, 75.8% reduction, 1–3 material draws. True native 1500×1000 close images after canopy and planter density refinement. Static placement, no wind/collision/device claim.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-terrace-botanica",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-foliage-02-terrace-canopy.jpg",
+      "morePreviews": [
+        "previews/ultra-foliage-01-wall-garden.jpg",
+        "previews/ultra-foliage-03-azalea-trough.jpg"
+      ]
+    },
+    {
+      "name": "Original draped fabric assemblies",
+      "desc": "5 original static drape fixtures using new metric PBR textile library: physically folded surfaces, near/mid solid thickness, authored rope ties and sagging canopy. 140,228/33,780/5,644 tris, all 15 actual GLBs checked for embedded textures, zero tiny degens and finite unit normals. Actual near captures; wall-mount anchors and analytic folds, not cloth simulation/gameplay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-draped-fabrics",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/draped-fabrics-detail.jpg",
+      "morePreviews": [
+        "previews/draped-fabrics-angle.jpg",
+        "previews/draped-fabrics-hero.jpg"
+      ]
+    },
+    {
+      "name": "Original carved Xiangqi tabletop set",
+      "desc": "Original Chinese decorative tabletop set: foldable hardwood board with inset linework, brass corners and true hinges, 32 individual wooden men with 14 engraved glyphs, stitched indigo linen case. Native imported preview on a credited CC0 table. Near/medium static optimized stage exports reduce draw calls to 10/9, no gameplay or gambling.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/xiangqi-tabletop",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/xiangqi-hero.jpg",
+      "morePreviews": [
+        "previews/xiangqi-glaze.jpg",
+        "previews/xiangqi-joinery.jpg",
+        "previews/xiangqi-medium.jpg"
+      ]
+    },
+    {
+      "name": "Original metric textile merchant library",
+      "desc": "Four original physically scaled authored materials: garnet zari brocade, washed flax linen, harbour indigo workwear canvas and plum-branch swallow printed silk. 768² base/normal/ORM, optional sheen/anisotropy fallback. Actual glTF reimported curved coupon studio photos, not clothing simulation.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-textile-materials",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-textiles-rack.jpg",
+      "morePreviews": [
+        "previews/ultra-textiles-brocade.jpg",
+        "previews/ultra-textiles-silk.jpg"
+      ]
+    },
     {
       "name": "Ghost Station hero kiosk pair",
       "desc": "Two original manufactured enclosure forms: teal vintage CRT, cream sloped-screen terminal. Localized UV wear, rounded controls, actual nested display frames/recess and receptacles. 27,356/8,268 tris, all 60 real recess rays passed, actual 4 views. Static visual only, no functioning devices.",
