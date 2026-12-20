@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T16:33:49.200375+00:00",
+  "updated": "2026-12-20T16:40:24.404842+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -20974,9 +20974,429 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-municipal-wireworks",
       "preview": null,
       "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-yunling-counterware.celadon-mortar-and-pestle",
+      "name": "celadon mortar and pestle",
+      "pack": "Yunling Archive: Old City counterware",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "West Market",
+        "Temple Street",
+        "Tea Terraces"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-yunling-counterware",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-yunling-counterware.cobalt-landscape-canister",
+      "name": "cobalt landscape canister",
+      "pack": "Yunling Archive: Old City counterware",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "West Market",
+        "Temple Street",
+        "Tea Terraces"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-yunling-counterware",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-yunling-counterware.four-season-tea-drawers",
+      "name": "four season tea drawers",
+      "pack": "Yunling Archive: Old City counterware",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "West Market",
+        "Temple Street",
+        "Tea Terraces"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-yunling-counterware",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-yunling-counterware.woven-botanical-tray",
+      "name": "woven botanical tray",
+      "pack": "Yunling Archive: Old City counterware",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "West Market",
+        "Temple Street",
+        "Tea Terraces"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-yunling-counterware",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-yunling-counterware.yunling-amber-pair",
+      "name": "yunling amber pair",
+      "pack": "Yunling Archive: Old City counterware",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "West Market",
+        "Temple Street",
+        "Tea Terraces"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-yunling-counterware",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-rain-gate-food-service.cane-arch-teapot",
+      "name": "cane arch teapot",
+      "pack": "Rain Gate Morning Service",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Tea Terraces",
+        "Pear Garden",
+        "Black Lotus",
+        "Eighteen Steps"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-gate-food-service",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-rain-gate-food-service.iron-red-chili-crock",
+      "name": "iron red chili crock",
+      "pack": "Rain Gate Morning Service",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Tea Terraces",
+        "Pear Garden",
+        "Black Lotus",
+        "Eighteen Steps"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-gate-food-service",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-rain-gate-food-service.swallowtail-soy-dish",
+      "name": "swallowtail soy dish",
+      "pack": "Rain Gate Morning Service",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Tea Terraces",
+        "Pear Garden",
+        "Black Lotus",
+        "Eighteen Steps"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-gate-food-service",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-rain-gate-food-service.siu-mai-bamboo-steamer",
+      "name": "siu mai bamboo steamer",
+      "pack": "Rain Gate Morning Service",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Tea Terraces",
+        "Pear Garden",
+        "Black Lotus",
+        "Eighteen Steps"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-gate-food-service",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-rain-gate-food-service.har-gow-lotus-plate",
+      "name": "har gow lotus plate",
+      "pack": "Rain Gate Morning Service",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Tea Terraces",
+        "Pear Garden",
+        "Black Lotus",
+        "Eighteen Steps"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-gate-food-service",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-rain-gate-food-service.watergate-noodle-bowl",
+      "name": "watergate noodle bowl",
+      "pack": "Rain Gate Morning Service",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Tea Terraces",
+        "Pear Garden",
+        "Black Lotus",
+        "Eighteen Steps"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-gate-food-service",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-rooftop-wash-house.courtyard-folding-rack",
+      "name": "courtyard folding rack",
+      "pack": "Rooftop Wash House: domestic laundry",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Rooftop Town",
+        "Water Tower Village",
+        "Hanging Wall",
+        "Sparrow Town",
+        "Rain Works"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-wash-house",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-rooftop-wash-house.plum-enamel-washbowl",
+      "name": "plum enamel washbowl",
+      "pack": "Rooftop Wash House: domestic laundry",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Rooftop Town",
+        "Water Tower Village",
+        "Hanging Wall",
+        "Sparrow Town",
+        "Rain Works"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-wash-house",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-rooftop-wash-house.rattan-peg-trug",
+      "name": "rattan peg trug",
+      "pack": "Rooftop Wash House: domestic laundry",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Rooftop Town",
+        "Water Tower Village",
+        "Hanging Wall",
+        "Sparrow Town",
+        "Rain Works"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-wash-house",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-rooftop-wash-house.selvage-linen-stack",
+      "name": "selvage linen stack",
+      "pack": "Rooftop Wash House: domestic laundry",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Rooftop Town",
+        "Water Tower Village",
+        "Hanging Wall",
+        "Sparrow Town",
+        "Rain Works"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-wash-house",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-rooftop-wash-house.fold-seam-water-pail",
+      "name": "fold seam water pail",
+      "pack": "Rooftop Wash House: domestic laundry",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Rooftop Town",
+        "Water Tower Village",
+        "Hanging Wall",
+        "Sparrow Town",
+        "Rain Works"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-wash-house",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-old-street-metal-closures.jade-corrugated-roller",
+      "name": "jade corrugated roller",
+      "pack": "Old Street metal closures",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Taiping Ward",
+        "Eighteen Steps",
+        "Black Lotus",
+        "Temple Street"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-old-street-metal-closures",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-old-street-metal-closures.ochre-open-lattice",
+      "name": "ochre open lattice",
+      "pack": "Old Street metal closures",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Taiping Ward",
+        "Eighteen Steps",
+        "Black Lotus",
+        "Temple Street"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-old-street-metal-closures",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-old-street-metal-closures.indigo-double-swing",
+      "name": "indigo double swing",
+      "pack": "Old Street metal closures",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Taiping Ward",
+        "Eighteen Steps",
+        "Black Lotus",
+        "Temple Street"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-old-street-metal-closures",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
     }
   ],
   "packs": [
+    {
+      "name": "Old Street metal closures",
+      "desc": "Three original distinct static closures: rolled enamel shutter, actual open-angle lattice and pressed double doors. Six one-root GLBs, 15,714→7,922 tris, actual native Three.js proof and all six Blender reimports. Lattice 144 clear-ray / 72 solid controls across two LODs. Decorative static only, prototype not final quality.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-old-street-metal-closures",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-old-street-metal-closures-1.jpg",
+      "morePreviews": [
+        "previews/ultra-old-street-metal-closures-2.jpg",
+        "previews/ultra-old-street-metal-closures-3.jpg",
+        "previews/ultra-old-street-metal-closures-4.jpg"
+      ]
+    },
+    {
+      "name": "Rooftop Wash House: domestic laundry",
+      "desc": "Five original static art props ×2 LOD, physically folded towels and linen, rattan peg trug, enamel washbowl and spun zinc pail. 68,808→28,474 triangles, material draws 36→12 total, 10/10 one-mesh native Blender imports and zero Khronos errors/warnings. Actual close-up photos; analytic drape not simulated.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-wash-house",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-rooftop-wash-house-1.jpg",
+      "morePreviews": [
+        "previews/ultra-rooftop-wash-house-2.jpg",
+        "previews/ultra-rooftop-wash-house-3.jpg"
+      ]
+    },
+    {
+      "name": "Rain Gate Morning Service",
+      "desc": "Six original ceramic and food service props ×2 LOD, 1–2 draws per mesh. 203,912→57,997 triangles, medium minimum 97.33% eight-view silhouette overlap (not performance/collision). Original underglaze illustration and ceramic gloss, real weave and curved silhouette. Actual Blender reimport photos.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-gate-food-service",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-rain-gate-food-service-1.jpg",
+      "morePreviews": [
+        "previews/ultra-rain-gate-food-service-2.jpg",
+        "previews/ultra-rain-gate-food-service-3.jpg"
+      ]
+    },
+    {
+      "name": "Yunling Archive: Old City counterware",
+      "desc": "Five original independent apothecary counter props ×2 LOD; 54,564→19,656 triangles. Amber bottle pair with actual returned inner walls, blue-and-white ceramic, bamboo tray with 592 tested crossings, drawer case and seated mortar/pestle. Verified no embedded sampled pestle points and actual imported photos. Decorative nonfunctional items.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-yunling-counterware",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-yunling-counterware-1.jpg",
+      "morePreviews": [
+        "previews/ultra-yunling-counterware-2.jpg",
+        "previews/ultra-yunling-counterware-3.jpg"
+      ]
+    },
     {
       "name": "Municipal Wireworks: streetside infrastructure",
       "desc": "Six original static ornamental street infrastructure modules ×2 LOD. 58,318→20,854 triangles, actual reimport, corrected paired conduit separation and eight named cable endpoint sockets. Glazed porcelain, cabinet louvers and realistic curves. Purely decorative, no electrical function.",
