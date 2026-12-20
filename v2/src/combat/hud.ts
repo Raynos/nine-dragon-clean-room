@@ -53,7 +53,7 @@ export class ArenaHud {
     fight.on((e) => {
       if (e.type === 'tell' && !this.written(e.tell.foe)) word(`${e.tell.foe.name}: ${e.tell.attack.name}`, 1.2);
       if (e.type === 'evade' && e.slip) word('Slipped');
-      if (e.type === 'parry') this.number('Parried', e.at, 'crit');
+      if (e.type === 'parry') this.number(e.precise ? 'Perfect parry' : 'Parried', e.at, 'crit');
       // (the body and its bar say so; the word only until it is known)
       if (e.type === 'broken' && this.told < 3) { this.told++; this.number('Broken', e.foe.chest, 'crit'); this.quiet = e.foe; this.quietTo = fight.time + 0.3; }
       if (e.type === 'line_cut') word('Your line is cut');

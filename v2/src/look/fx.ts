@@ -99,7 +99,8 @@ export class BladeTrail {
 }
 
 // ------------------------------------------------------------------------------------------- sparks and red paper
-const SPARK = 0, PAPER = 1, STREAK = 2, BIT = 12;
+const SPARK = 0, PAPER = 1, STREAK = 2, PARRY = 3, BIT = 12;
+const JADE: readonly [number, number, number] = [.28, 2.55, 2.17], ICE: readonly [number, number, number] = [1.67, 3.6, 3.4];
 const GOLD: readonly [number, number, number] = [3.2, 1.9, 0.55], PALE: readonly [number, number, number] = [3.2, 2.7, 1.7];
 const RED: readonly [number, number, number] = [0.62, 0.06, 0.035], LEAF: readonly [number, number, number] = [1.1, 0.78, 0.2];
 
@@ -110,7 +111,7 @@ const RED: readonly [number, number, number] = [0.62, 0.06, 0.035], LEAF: readon
  */
 export class Bits {
   readonly mesh: THREE.InstancedMesh;
-  /** x y z, vx vy vz, life, span, kind, size, spin, - */
+  /** x y z, vx vy vz, life, span, kind, size, spin/width, arc */
   private readonly p: Float32Array;
   private readonly tint: THREE.InstancedBufferAttribute;
   private n = 0;
@@ -165,18 +166,59 @@ export class Bits {
     }
   }
 
+  /** Two opposed sweeps of jade light grow out of a precise contact.
+   * Their plane follows the raised blade even when the lens orbits it.
+   * Use the same tiny pieces as the sparks and reclaim fading paper first. */
+  parry(at: V3, facing: number, near: boolean): void {
+    const per = Math.min(10, Math.floor(this.max / 2));
+    const dx = Math.sin(facing), dz = Math.cos(facing);
+    while (this.n + 2*per > this.max) {
+      let oldest = 0, least = Infinity;
+      for (let i=0; i<this.n; i++) {
+        const o=i*BIT, left=this.p[o+6]/this.p[o+7] + (this.p[o+8] === PAPER ? 0 : 1);
+        if (left < least) { least=left; oldest=i; }
+      }
+      this.release(oldest);
+    }
+    for (let side=0; side<2; side++) for (let j=0; j<per; j++) {
+      const t=(j+.5)/per;
+      const arc=(t-.5)*2.24 + side*Math.PI;
+      this.add(PARRY, at, dx, arc, dz, (near ? .18 : .14) * (.77+.23*t), near ? .85 : .61, j>per-3 ? ICE : JADE);
+      this.p[(this.n-1)*BIT+10] = Math.sin(t*Math.PI);
+      this.p[(this.n-1)*BIT+11] = 2.29/per;
+    }
+  }
+
+  private release(i: number) {
+    const last=--this.n;
+    if (last === i) return;
+    this.p.copyWithin(i*BIT, last*BIT, last*BIT+BIT);
+    this.tint.setXYZ(i, this.tint.getX(last), this.tint.getY(last), this.tint.getZ(last));
+  }
+
   update(dt: number): void {
     const { p, m, q, e, v, sc, at } = this;
     for (let i = this.n - 1; i >= 0; i--) {
       const o = i * BIT;
       if ((p[o + 6] -= dt) > 0) continue;
-      // (the last one takes its place)
-      const l = --this.n;
-      if (l !== i) { p.copyWithin(o, l * BIT, l * BIT + BIT); this.tint.setXYZ(i, this.tint.getX(l), this.tint.getY(l), this.tint.getZ(l)); }
+      this.release(i);
     }
     for (let i = 0; i < this.n; i++) {
       const o = i * BIT, kind = p[o + 8], k = p[o + 6] / p[o + 7], size = p[o + 9];
-      if (kind === STREAK) {
+      if (kind === PARRY) {
+        const dx=p[o+3], dz=p[o+5], t=1-k;
+        const theta=p[o+4]-.22+.63*t, x=Math.cos(theta), y=Math.sin(theta);
+        const r=size*(1-.83*k*k), shine=p[o+10];
+        // A slight rake gives the stroke width from the side. The tip
+        // turns away from the face as the two blades part.
+        const lift=.84, rake=.34;
+        const along = y*rake*r + t*.08;
+        at.set(p[o]+x*dz*r+along*dx, p[o+1]+y*lift*r, p[o+2]-x*dx*r+along*dz);
+        q.setFromUnitVectors(Bits.Z, v.set(-y*dz+x*rake*dx, x*lift, y*dx+x*rake*dz).normalize());
+        sc.x=.022*(.46+shine)*Math.min(1,k*4);
+        sc.y=.044*(.26+shine)*Math.min(1,k*3.5);
+        sc.z=p[o+11]*r;
+      } else if (kind === STREAK) {
         q.setFromUnitVectors(Bits.Z, v.set(p[o + 3], p[o + 4], p[o + 5]));
         sc.set(0.022 * k, 0.022 * k, size * (1.25 - k * 0.5));
       } else {
@@ -196,7 +238,8 @@ export class Bits {
           sc.set(size * (0.4 + 0.6 * k), size * (0.4 + 0.6 * k), Math.min(0.42, Math.max(0.05, sp * 0.035)));
         }
       }
-      this.mesh.setMatrixAt(i, m.compose(at.set(p[o], p[o + 1], p[o + 2]), q, sc));
+      if (kind !== PARRY) at.set(p[o], p[o + 1], p[o + 2]);
+      this.mesh.setMatrixAt(i, m.compose(at, q, sc));
     }
     if (!this.n) this.mesh.setMatrixAt(0, m.makeScale(0, 0, 0));
     this.mesh.count = Math.max(1, this.n);

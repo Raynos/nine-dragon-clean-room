@@ -154,8 +154,9 @@ export class FightView {
       if (e.type === 'clang') this.bits.sparks({ x: me.x + Math.sin(fight.hero.facing) * 0.9, y: me.y + 1.2, z: me.z + Math.cos(fight.hero.facing) * 0.9 }, Math.sin(fight.hero.facing), Math.cos(fight.hero.facing), 10, true);
       if (e.type === 'parry') {
         const angle = fight.hero.facing;
-        this.bits.strike(e.at, e.near ? 1 : 0.6, true);
-        for (const side of [-1, 1]) this.bits.sparks(e.at, Math.cos(angle) * side, -Math.sin(angle) * side, e.near ? 7 : 4, true, 0.85);
+        if (e.precise) this.bits.parry(e.at, angle, e.near);
+        this.bits.strike(e.at, e.near ? .81 : .53, true);
+        for (const side of [-1, 1]) this.bits.sparks(e.at, Math.cos(angle) * side, -Math.sin(angle) * side, e.near && !e.precise ? 7 : 4, true, 0.85);
       }
       if (e.type === 'thrown') this.puffs.dust(e.foe.pos, 4, 0.65, DUST, 0.38);
       if (e.type === 'strike' && e.tell.attack.ground && e.tell.spot) {
