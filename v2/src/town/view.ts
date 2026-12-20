@@ -119,7 +119,7 @@ export class TownView {
   private readonly tall = new Map<string, number>();
   private readonly shade: Shadows;
   private readonly bikes = new Bikes();
-  private readonly workshops = new Workshops();
+  private readonly workshops: Workshops;
   private readonly m = new THREE.Matrix4();
   private readonly q = new THREE.Quaternion();
   private readonly p = new THREE.Vector3();
@@ -130,6 +130,7 @@ export class TownView {
 
   constructor(scene: THREE.Scene, private readonly tier: 'phone' | 'desktop', private readonly camera: THREE.Camera | null = null, private readonly sun: Sunlight | null = null) {
     this.shade = shadows(SHADES, sun);
+    this.workshops = new Workshops(tier === 'phone');
     this.group.add(this.workshops.group); this.fit(this.workshops.group);
     this.bikes.add(0, -50, 0, 0, 0, 0, true, FRAMES[0]); this.bikes.end(); this.group.add(this.bikes.mesh); this.fit(this.bikes.mesh);
     this.group.add(this.shade); this.fit(this.shade);
@@ -259,7 +260,14 @@ export class TownView {
     this.frame++;
     this.workshops.begin(dt);
     if (this.camera) this.frustum.setFromProjectionMatrix(this.m.multiplyMatrices(this.camera.projectionMatrix, this.camera.matrixWorldInverse), this.camera.coordinateSystem);
-    const all: One[] = yours.map((f) => { const far = gap(f.pos, eye); return { f, ...this.is(f, true, null), ours: !!f.plain, near: f.plain ? far - KEEP : -1000 + far, far }; });
+    // A customer at the counter needs the operator's actual hands. On a
+    // phone the other person in the queue may share their only adult rig.
+    const serving = (f: Figure, far: number) => far < ANY && (f.job === 'sell' || f.job === 'cook') &&
+      this.workshops.station(f.key) && yoursAt && gap(f.pos, yoursAt) < 4 && this.inSight(f.pos, 2) ? 12 : 0;
+    const all: One[] = yours.map((f) => {
+      const far = gap(f.pos, eye);
+      return { f, ...this.is(f, true, null), ours: !!f.plain, near: f.plain ? far - KEEP - serving(f, far) : -1000 + far, far };
+    });
     const has = new Set(this.pool.map((b) => b.who));
     for (const a of street) {
       const other = partner(a, talk.speaker, talk.party);
@@ -269,7 +277,7 @@ export class TownView {
         look: target ?? a.look, gaze: target,
         ...(speaks && { face: talk.face, talk: talk.loud, speak: 1 }), ...(s && !speaks && talk.party.includes(a) && { listen: 1 }),
       };
-      all.push({ f, ...this.is(f, false, a), ours: true, far, near: far - (has.has(key) ? KEEP : 0) - (speaks ? 8 : target ? 5 : 0) + (this.inSight(a.pos, 2) ? 0 : 12) });
+      all.push({ f, ...this.is(f, false, a), ours: true, far, near: far - serving(f, far) - (has.has(key) ? KEEP : 0) - (speaks ? 8 : target ? 5 : 0) + (this.inSight(a.pos, 2) ? 0 : 12) });
     }
     all.sort((a, b) => a.near - b.near);
     const seen = new Set(all.map((x) => x.f.key));
@@ -385,7 +393,9 @@ export class TownView {
   }
   private move(b: Body, s: Shown, f: Figure, dt: number, far: number, sight: boolean, customer?: Vec | null): void {
     const { st } = b, { group } = b.hero, riding = rides(f.job), walks = f.pace > 0.2 && b.age > 1 && !riding, every = !sight ? 12 : far > THIRD ? 3 : far > HALF ? 2 : 1;
-    const bench = (f.job === 'sell' || f.job === 'cook') && !f.stare && !f.contact && f.pace < .05 && this.workshops.station(f.key);
+    const station = this.workshops.station(f.key);
+    if (station) this.workshops.wear(station, b.hero, sight && b.age > 0);
+    const bench = (f.job === 'sell' || f.job === 'cook') && !f.stare && !f.contact && f.pace < .05 && station;
     if (bench) bench.root.visible = sight && b.age > 0;
     b.due += dt;
     Object.assign(st.pos, s.pos);

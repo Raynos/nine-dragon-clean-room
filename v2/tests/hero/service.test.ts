@@ -9,7 +9,7 @@ import { likest, LOOKS, type LookId } from '../../src/town/looks';
 import { WORKERS, Workshops } from '../../src/town/service';
 
 it.each(['npc', 'npcPhone'] as const)('stays in contact with the bench across full work cycles on %s', tier => {
-  const set = new Workshops();
+  const set = new Workshops(tier === 'npcPhone');
   const rig = new Map<LookId, ReturnType<typeof create>>();
   const point = new Vector3(),
     target = new Vector3();
@@ -23,6 +23,9 @@ it.each(['npc', 'npcPhone'] as const)('stays in contact with the bench across fu
       rig.set(role, create({ sex, age }, seed, tier));
     }
     const actor = rig.get(role)!;
+    set.wear(shift, actor, true);
+    expect(shift.worn.parent).toBe(actor.bones[actor.rig.id.head]);
+    expect(shift.worn.visible).toBe(true);
     const state: HeroState = {
       pos: { x: -10, y: 250, z: 9 },
       facing: (stall ?? hatch)!.yaw,
@@ -54,11 +57,20 @@ it.each(['npc', 'npcPhone'] as const)('stays in contact with the bench across fu
       }
       previous.copy(point);
     }
+    // A body can return to the pool with no task on the very next frame.
+    expect(shift.worn.visible).toBe(false);
+    const other = [...rig.values()].find(h => h !== actor);
+    if (other) {
+      set.wear(shift, other, true);
+      expect(shift.worn.parent).toBe(other.bones[other.rig.id.head]);
+      expect(actor.bones[actor.rig.id.head].children).not.toContain(shift.worn);
+    }
     expect(detached, id).toBeLessThan(0.0001);
     expect(Math.max(left, right), id).toBeLessThan(0.008);
     expect(maxStride, id).toBeLessThan(0.07);
     expect(travel, id).toBeGreaterThan(0.35);
     expect(shift.tool.geometry.index!.count / 3, id).toBeLessThan(1800);
+    expect(shift.worn.geometry.index!.count / 3, id).toBeLessThan(1200);
   }
   expect(WORKERS).toHaveLength(11);
 });

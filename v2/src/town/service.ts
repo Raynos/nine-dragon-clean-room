@@ -1,6 +1,8 @@
 // Close workers pick up the tool on their own bench. Far figures retain
 // their baked work clip. Shared body leases and voices are unchanged.
 import * as T from 'three/webgpu';
+import type { Hero } from '../hero/hero';
+import { workHat } from './work-hats';
 import type { HeroState, ContactPoint } from '../hero/state';
 import type { Vec } from '../core/hook';
 import { STALLS } from '../places/stack/counters';
@@ -218,7 +220,7 @@ export function swing(task: Task, t: number): Motion {
 const crew = (['noodles', 'tea', 'radio', 'laundry', 'produce'] as const).map(id => ({ key: 'dragon-gate-square/' + id, id, base: HATCH }));
 export const WORKERS = [...crew, ...STALLS.map(s => ({ key: s.id + '-apprentice', id: s.id, base: CART }))];
 
-type Bench = { id: Task; base: { y: number; z: number }; root: T.Group; tool: T.Mesh; stream: T.Mesh | null; phase: number };
+type Bench = { id: Task; base: { y: number; z: number }; root: T.Group; tool: T.Mesh; worn: T.Mesh; stream: T.Mesh | null; phase: number };
 
 const grip = new T.Vector3(),
   spout = new T.Vector3();
@@ -226,27 +228,39 @@ export class Workshops {
   readonly group = new T.Group();
   private readonly benches = new Map<string, Bench>();
   private time = 0;
-  constructor() {
+  constructor(phone = false) {
     const mat = givesWay(new T.MeshStandardNodeMaterial({ vertexColors: true, roughness: 0.68 }), 'body');
     for (const [i, { id, key, base }] of WORKERS.entries()) {
       const root = new T.Group(),
         tool = metalwork(instrument(id), mat);
       root.name = 'workshop:' + id;
+      const worn = metalwork(workHat(id, phone), mat);
+      worn.name = 'workwear:' + id;
+      root.add(worn);
       tool.name = 'tool:' + id;
       root.add(tool);
       this.group.add(root);
       const stream = id === 'tea' ? metalwork(new Geo().hex(0xc48c48).cyl(0.004, 0.003, 1, 5, 0, -1, 0), mat) : null;
       if (stream) root.add(stream);
-      this.benches.set(key, { id, root, tool, stream, base, phase: i * 1.713 });
+      this.benches.set(key, { id, root, tool, worn, stream, base, phase: i * 1.713 });
     }
   }
 
   begin(dt: number) {
     this.time += dt;
-    for (const b of this.benches.values()) b.root.visible = false;
+    for (const b of this.benches.values()) b.root.visible = b.worn.visible = false;
   }
   station(key: string) {
     return this.benches.get(key);
+  }
+  wear(b: Bench, actor: Hero, visible: boolean) {
+    if (!visible) return;
+    const head = actor.bones[actor.rig.id.head];
+    if (b.worn.parent !== head) {
+      head.add(b.worn);
+      b.worn.scale.setScalar(actor.rig.m.hk);
+    }
+    b.worn.visible = true;
   }
   move(b: Bench, st: HeroState, customer: Vec | null | undefined) {
     const { tool, root, id, base, stream } = b;
