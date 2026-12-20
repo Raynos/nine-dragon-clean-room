@@ -22653,7 +22653,10 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pearl-court",
       "status": "quality remaster / source checkpoint",
       "preview": "previews/ultra-pearl-court-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-pearl-court-2.webp",
+        "previews/ultra-pearl-court-3.webp"
+      ]
     },
     {
       "name": "Rain Works Vessels: decorated cistern and catchment props",
@@ -22661,7 +22664,10 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainworks-vessels",
       "status": "quality remaster / source checkpoint",
       "preview": "previews/ultra-rainworks-vessels-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-rainworks-vessels-2.webp",
+        "previews/ultra-rainworks-vessels-3.webp"
+      ]
     },
     {
       "name": "Willow Lane Carpentry: artisan fixtures",
@@ -22669,7 +22675,10 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-lane-carpentry",
       "status": "quality remaster / source checkpoint",
       "preview": "previews/ultra-willow-lane-carpentry-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-willow-lane-carpentry-2.webp",
+        "previews/ultra-willow-lane-carpentry-3.webp"
+      ]
     },
     {
       "name": "Returning Home: apartment entry props",
@@ -22689,7 +22698,10 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-steam-lane-fixtures",
       "status": "quality remaster / source checkpoint",
       "preview": "previews/ultra-steam-lane-fixtures-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-steam-lane-fixtures-2.webp",
+        "previews/ultra-steam-lane-fixtures-3.webp"
+      ]
     },
     {
       "name": "Cloud Terrace Stonework: landscape ornaments",
@@ -22710,7 +22722,8 @@
       "preview": "previews/ultra-skycourt-horticulture-1.webp",
       "morePreviews": [
         "previews/ultra-skycourt-horticulture-2.webp",
-        "previews/ultra-skycourt-horticulture-3.webp"
+        "previews/ultra-skycourt-horticulture-3.webp",
+        "previews/ultra-skycourt-horticulture-4.webp"
       ]
     },
     {
