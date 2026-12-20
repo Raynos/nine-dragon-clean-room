@@ -1,0 +1,353 @@
+{
+  "version": 1,
+  "original": true,
+  "source": "generate.py",
+  "colorSpace": "sRGB RGBA straight alpha",
+  "atlasDimensions": [
+    1024,
+    1024
+  ],
+  "maps": [
+    "decal-atlas.png"
+  ],
+  "alphaUsage": "Use transparent alpha blend & depthWrite=false or physically offset quads; atlas UV row is top-left image convention; for glTF/Three use correct texture flip. Use roughness variant if desired; no fake normal map. Avoid blanket repetition.",
+  "sha256": "fb112ba39e664196c1d2feaa689b5bebe2253053adc88a1b47281e295e1560e1",
+  "decals": [
+    {
+      "id": "water-leak-streaks",
+      "atlasPixelRect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "uvRectTopLeft": [
+        0.0,
+        0.0,
+        0.25,
+        0.25
+      ],
+      "suggestedSizeMetres": [
+        0.64,
+        1.2
+      ],
+      "usage": "Under pipe couplings, old window sill or leaking ceiling; align Y down.",
+      "alpha": "straight, blend; no full opaque background"
+    },
+    {
+      "id": "damp-moss-cluster",
+      "atlasPixelRect": [
+        256,
+        0,
+        256,
+        256
+      ],
+      "uvRectTopLeft": [
+        0.25,
+        0.0,
+        0.25,
+        0.25
+      ],
+      "suggestedSizeMetres": [
+        0.72,
+        0.48
+      ],
+      "usage": "Damp sheltered lower walls, not every wall.",
+      "alpha": "straight, blend; no full opaque background"
+    },
+    {
+      "id": "rust-seam-spread",
+      "atlasPixelRect": [
+        512,
+        0,
+        256,
+        256
+      ],
+      "uvRectTopLeft": [
+        0.5,
+        0.0,
+        0.25,
+        0.25
+      ],
+      "suggestedSizeMetres": [
+        0.7,
+        0.55
+      ],
+      "usage": "Fit under metal seams, clamps, sill edges.",
+      "alpha": "straight, blend; no full opaque background"
+    },
+    {
+      "id": "rust-fastener-halo",
+      "atlasPixelRect": [
+        768,
+        0,
+        256,
+        256
+      ],
+      "uvRectTopLeft": [
+        0.75,
+        0.0,
+        0.25,
+        0.25
+      ],
+      "suggestedSizeMetres": [
+        0.25,
+        0.32
+      ],
+      "usage": "Around actual anchor bolts; center on hardware.",
+      "alpha": "straight, blend; no full opaque background"
+    },
+    {
+      "id": "peeling-paint-chip",
+      "atlasPixelRect": [
+        0,
+        256,
+        256,
+        256
+      ],
+      "uvRectTopLeft": [
+        0.0,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "suggestedSizeMetres": [
+        0.55,
+        0.32
+      ],
+      "usage": "Patch on painted wall, not an opaque full material.",
+      "alpha": "straight, blend; no full opaque background"
+    },
+    {
+      "id": "oily-floor-smear",
+      "atlasPixelRect": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "uvRectTopLeft": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "suggestedSizeMetres": [
+        0.9,
+        0.64
+      ],
+      "usage": "Floor beside workshop repair area; use subtle roughness variant.",
+      "alpha": "straight, blend; no full opaque background"
+    },
+    {
+      "id": "handrail-polish-scuff",
+      "atlasPixelRect": [
+        512,
+        256,
+        256,
+        256
+      ],
+      "uvRectTopLeft": [
+        0.5,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "suggestedSizeMetres": [
+        0.95,
+        0.22
+      ],
+      "usage": "Horizontal hand-height grime/rub marks.",
+      "alpha": "straight, blend; no full opaque background"
+    },
+    {
+      "id": "street-splash-spatter",
+      "atlasPixelRect": [
+        768,
+        256,
+        256,
+        256
+      ],
+      "uvRectTopLeft": [
+        0.75,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "suggestedSizeMetres": [
+        1.2,
+        0.52
+      ],
+      "usage": "Bottom edge of plaster behind pedestrian dirt and rain splash.",
+      "alpha": "straight, blend; no full opaque background"
+    },
+    {
+      "id": "hairline-plaster-crack",
+      "atlasPixelRect": [
+        0,
+        512,
+        256,
+        256
+      ],
+      "uvRectTopLeft": [
+        0.0,
+        0.5,
+        0.25,
+        0.25
+      ],
+      "suggestedSizeMetres": [
+        0.65,
+        0.85
+      ],
+      "usage": "Shallow visual crack overlay only; no structural interpretation.",
+      "alpha": "straight, blend; no full opaque background"
+    },
+    {
+      "id": "crate-drag-gouges",
+      "atlasPixelRect": [
+        256,
+        512,
+        256,
+        256
+      ],
+      "uvRectTopLeft": [
+        0.25,
+        0.5,
+        0.25,
+        0.25
+      ],
+      "suggestedSizeMetres": [
+        0.8,
+        0.38
+      ],
+      "usage": "Beneath known crate/cart traffic, not random wallpaper.",
+      "alpha": "straight, blend; no full opaque background"
+    },
+    {
+      "id": "torn-poster-remnant",
+      "atlasPixelRect": [
+        512,
+        512,
+        256,
+        256
+      ],
+      "uvRectTopLeft": [
+        0.5,
+        0.5,
+        0.25,
+        0.25
+      ],
+      "suggestedSizeMetres": [
+        0.28,
+        0.4
+      ],
+      "usage": "Old paper remnant underneath active shop notices.",
+      "alpha": "straight, blend; no full opaque background"
+    },
+    {
+      "id": "adhesive-tape-residue",
+      "atlasPixelRect": [
+        768,
+        512,
+        256,
+        256
+      ],
+      "uvRectTopLeft": [
+        0.75,
+        0.5,
+        0.25,
+        0.25
+      ],
+      "suggestedSizeMetres": [
+        0.25,
+        0.08
+      ],
+      "usage": "Tape residue on window, drawer, or note board.",
+      "alpha": "straight, blend; no full opaque background"
+    },
+    {
+      "id": "mineral-water-ring",
+      "atlasPixelRect": [
+        0,
+        768,
+        256,
+        256
+      ],
+      "uvRectTopLeft": [
+        0.0,
+        0.75,
+        0.25,
+        0.25
+      ],
+      "suggestedSizeMetres": [
+        0.38,
+        0.3
+      ],
+      "usage": "Under wetted pot, pipe/cup perimeter.",
+      "alpha": "straight, blend; no full opaque background"
+    },
+    {
+      "id": "chalk-inspection-ticks",
+      "atlasPixelRect": [
+        256,
+        768,
+        256,
+        256
+      ],
+      "uvRectTopLeft": [
+        0.25,
+        0.75,
+        0.25,
+        0.25
+      ],
+      "suggestedSizeMetres": [
+        0.32,
+        0.2
+      ],
+      "usage": "Decoration for repair/utility masonry, no gameplay marker.",
+      "alpha": "straight, blend; no full opaque background"
+    },
+    {
+      "id": "concrete-aggregate-chips",
+      "atlasPixelRect": [
+        512,
+        768,
+        256,
+        256
+      ],
+      "uvRectTopLeft": [
+        0.5,
+        0.75,
+        0.25,
+        0.25
+      ],
+      "suggestedSizeMetres": [
+        0.48,
+        0.35
+      ],
+      "usage": "Localized abrasion at corners/door frames.",
+      "alpha": "straight, blend; no full opaque background"
+    },
+    {
+      "id": "worn-wheel-track",
+      "atlasPixelRect": [
+        768,
+        768,
+        256,
+        256
+      ],
+      "uvRectTopLeft": [
+        0.75,
+        0.75,
+        0.25,
+        0.25
+      ],
+      "suggestedSizeMetres": [
+        0.22,
+        1.4
+      ],
+      "usage": "Wet street pavement or loading bay, segmented visually.",
+      "alpha": "straight, blend; no full opaque background"
+    }
+  ]
+}
