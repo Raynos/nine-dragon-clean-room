@@ -91,6 +91,15 @@ function seatRows(g: Geo, cab: Cab): void {
   }
 }
 
+// Keep the plates under the player's feet even when the nearest partition
+// is between the player and the camera.
+function bridge(g: Geo, end: 1 | -1): void {
+  g.at(0, 0, 0, end === 1 ? 0 : Math.PI);
+  g.hex(0x75716b).cyl(PLATE, PLATE, 0.128, 16, 0, end === 1 ? -0.118 : -0.138, COUPLING);
+  for (let i = -2; i <= 2; i++) g.hex(RUBBER).box(1.08, 0.015, 0.023, 0, end === 1 ? 0.014 : -0.006, COUPLING + i * 0.13);
+  g.pop();
+}
+
 function gangway(g: Geo, end: 1 | -1): void {
   const u = PORTAL.clear, w = X - u;
   g.at(0, 0, 0, end === 1 ? 0 : Math.PI);
@@ -104,8 +113,6 @@ function gangway(g: Geo, end: 1 | -1): void {
   }
   g.hex(IRON).box(u * 2, CEILING - PORTAL.high, WALL, 0, (CEILING + PORTAL.high) / 2, Z - WALL / 2);
   g.hex(GRIP).box(1.6, 0.1, COUPLING - Z, 0, CEILING - 0.05, (COUPLING + Z) / 2);
-  g.hex(0x75716b).cyl(PLATE, PLATE, 0.128, 16, 0, end === 1 ? -0.118 : -0.138, COUPLING);
-  for (let i = -2; i <= 2; i++) g.hex(RUBBER).box(1.08, 0.015, 0.023, 0, end === 1 ? 0.014 : -0.006, COUPLING + i * 0.13);
   g.at(0, (BOARD.y[0] + BOARD.y[1]) / 2, Z - 0.111, Math.PI);
   plaque(g, NEXT, BOARD.half * 2, BOARD.y[1] - BOARD.y[0], 2.2);
   g.pop().pop();
@@ -242,11 +249,15 @@ function lid(cab: Cab, phone: boolean) {
     g.hex(SILVER).at(side * 1.328, 2.92, 0, 0, 0, -side * 0.53).box(0.35, 0.092, 9.04).pop();
     g.hex(IRON).box(0.048, 0.025, 8.81, side * 1.118, 3.05, 0);
     g.hex(GOLD).box(0.052, 0.06, 9.03, side * 1.47, 2.648, 0);
-    g.hex(SILVER).cyl(0.029, 0.029, 7.91, 8, side * STRAPS.x, STRAPS.y, -3.96, 'z');
     for (let j = -1; j <= 1; j++) {
       g.hex(IRON).box(0.29, 0.09, 2.25, side * 0.76, 2.7, j * 2.56);
       g.color(2.88, 2.31, 1.46).surf(S.emissive).box(0.16, 0.055, 2.12, side * 0.76, 2.63, j * 2.56).surf(S.concrete);
     }
+  }
+  if (cab) g.hex(SILVER).box(2.57, 0.25, 0.41, 0, 2.81, cab * (Z + 0.18));
+  const ceiling = g.idx.length;
+  for (const side of both) {
+    g.hex(SILVER).cyl(0.029, 0.029, 7.91, 8, side * STRAPS.x, STRAPS.y, -3.96, 'z');
   }
   for (const { x, z } of straps(cab)) {
     const { ring, r, y } = STRAPS;
@@ -261,13 +272,27 @@ function lid(cab: Cab, phone: boolean) {
       g.hex(IVORY).tube(loop, 0.014, 4);
     }
   }
-  if (cab) g.hex(SILVER).box(2.57, 0.25, 0.41, 0, 2.81, cab * (Z + 0.18));
-  return g.build();
+  return {geometry:g.build(), ceiling};
+}
+
+/** The normal camera is allowed to stand across the coupling from its
+ * rider. Only open the partitions between them, in the drawn car's own
+ * frame, including on a bend. Never cut a car seen from the platform. */
+function across(end: number, cab: Cab, eye: number, target: number): boolean {
+  const driver = end === cab;
+  const near = (driver ? CAB.from : Z - WALL) - .18;
+  const far = (driver ? CAB.nose : COUPLING) + .18;
+  return Math.max(end * eye, end * target) >= near && Math.min(end * eye, end * target) <= far;
 }
 
 export class Carriage {
   readonly group = new THREE.Group();
   private readonly roof: THREE.Mesh;
+  private readonly shell: THREE.BufferGeometry;
+  private readonly ceiling: number;
+  private readonly rearEnd: number;
+  private readonly frontStart: number;
+  private readonly focus = new THREE.Vector3();
   private readonly warning?: THREE.Mesh;
   private readonly sides: { wall: THREE.Mesh; doors: THREE.Mesh[] }[];
   private readonly target = new THREE.Quaternion();
@@ -275,17 +300,26 @@ export class Carriage {
 
   constructor(scene: THREE.Scene, material: THREE.Material, private readonly index: number, phone: boolean) {
     const { cab } = CARS[index], body = new Geo();
+    // Ordering the batch like this lets either end roll out of the draw
+    // range without creating more materials, meshes or render passes.
+    if (cab === -1) cabEnd(body,-1); else gangway(body,-1);
+    this.rearEnd = body.idx.length;
     chassis(body);
     seatRows(body, cab);
-    for (const d of both) if (d === cab) cabEnd(body, d); else gangway(body, d);
+    for (const end of both) if (end !== cab) bridge(body,end);
+    this.frontStart = body.idx.length;
+    if (cab === 1) cabEnd(body,1); else gangway(body,1);
     const attach = (geometry: THREE.BufferGeometry, name: string) => {
       const mesh = new THREE.Mesh(geometry, material);
       mesh.name = name;
       this.group.add(mesh);
       return mesh;
     };
-    attach(body.build(), cab ? 'Cab and saloon' : 'Through saloon');
-    this.roof = attach(lid(cab, phone), 'Roof and straps');
+    this.shell = body.build();
+    attach(this.shell, cab ? 'Cab and saloon' : 'Through saloon');
+    const top = lid(cab, phone);
+    this.ceiling = top.ceiling;
+    this.roof = attach(top.geometry, 'Roof and straps');
     if (index === 2) {
       const hatch = attach(falseSeat(), 'Rear inspection hatch');
       hatch.position.set(1.298, BENCH.seat - 0.013, -2.6);
@@ -307,21 +341,31 @@ export class Carriage {
     scene.add(this.group);
   }
 
-  update(r: Ride, eye: Vec, k: number) {
+  update(r: Ride, eye: Vec, k: number, rider?: Vec) {
     const c = this.index, { prev: a, pose: b } = r.cars[c];
     const g = this.group;
     g.position.set(a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k, a.z + (b.z - a.z) * k);
     g.quaternion.set(a.rot.x, a.rot.y, a.rot.z, a.rot.w).slerp(this.target.set(b.rot.x, b.rot.y, b.rot.z, b.rot.w), k);
     const local = this.local.set(eye.x, eye.y, eye.z).sub(g.position).applyQuaternion(this.target.copy(g.quaternion).invert());
     const inside = r.aboard !== null && !r.onTop && Math.abs(local.z) < Z + 7;
-    this.roof.visible = !inside || local.y < CEILING - 0.08;
+    const cab = CARS[c].cab;
+    const z = inside && rider
+      ? this.focus.set(rider.x, rider.y, rider.z).sub(g.position).applyQuaternion(this.target).z
+      : local.z;
+    const rear = inside && across(-1, cab, local.z, z);
+    const front = inside && across(1, cab, local.z, z);
+    const start = rear ? this.rearEnd : 0;
+    this.shell.setDrawRange(start, (front ? this.frontStart : this.shell.index!.count) - start);
+    this.roof.visible = !inside || local.y < CEILING - .19;
+    const along = inside && Math.abs(z - local.z) > 2.25 && local.y > STRAPS.ring;
+    this.roof.geometry.setDrawRange(0, along ? this.ceiling : this.roof.geometry.index!.count);
     for (let d = 0; d < this.sides.length; d++) {
       const { wall, doors } = this.sides[d], open = r.doorAt[c][d];
       if (this.warning && d === 0) {
         this.warning.visible = r.isJammed(c, d) && open > 0.09;
         this.warning.scale.z = Math.min(1, open / 0.35);
       }
-      wall.visible = !inside || both[d] * local.x < X - WALL;
+      wall.visible = !inside || both[d] * local.x < X - WALL - .07;
       for (let j = 0; j < doors.length; j++) {
         doors[j].visible = wall.visible;
         doors[j].position.z = both[j] * DOOR.half * (0.5 + open);

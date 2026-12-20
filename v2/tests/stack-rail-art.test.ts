@@ -94,6 +94,55 @@ describe('the through train as drawn', () => {
     }
   });
 
+  it('keeps both gangways and cabs clear of a following lens while leaving the floor and the far partition', async () => {
+    const place = await rig(), r = new Ride(place.phys,spec);
+    const scene = new THREE.Scene(), paint = new THREE.MeshBasicNodeMaterial();
+    paint.side = THREE.DoubleSide;
+    const cars = CARS.map((_, i) => new Carriage(scene,paint,i,i===1));
+    function view(eye: THREE.Vector3, feet: THREE.Vector3) {
+      for(const car of cars) car.update(r,eye,1,feet);
+      scene.updateMatrixWorld();
+    }
+    function hits(eye: THREE.Vector3, target: THREE.Vector3) {
+      const delta=target.clone().sub(eye), len=delta.length();
+      const ray=new THREE.Raycaster(eye,delta.normalize(),0,len);
+      return ray.intersectObjects(scene.children,true).filter(h=>h.object.visible).map(h=>h.object.name);
+    }
+    // Recreate a camera pushed behind the cab and looking back at a
+    // coupling between two different cars. Draw in both track directions.
+    const shots = [
+      [2,-.32,1.7,.44,2.41,-3.86],[2,.31,.4,-.51,2.14,-4.94],
+      [1,.03,.8,1.28,2.18,-4.64],[0,.1,-1.8,.1,2.38,-6.71],
+      [1,0,-3.19,-.16,2.7,-8.5],[1,.06,2.67,.25,2.19,7.91],
+      [0,.12,-1.6,-.64,2.47,3.52],[0,.14,-1.26,-.46,2.29,4.87],
+    ];
+    let originallyBlocked=0;
+    for(const stop of spec.stops) {
+      r.load({at:stop.id,reached:[],shut:[]});
+      for(const [i,dx,dz,x,y,z] of shots) {
+        const car = r.cars[i].pose;
+        const point = (x:number,y:number,z:number) => new THREE.Vector3(x,y,z)
+          .applyQuaternion(new THREE.Quaternion().copy(car.rot)).add(car);
+        const eye = point(x,y,z), feet = point(dx,.03,dz), face = point(dx,1.49,dz);
+        r.aboard=i;
+        view(eye,feet);
+        expect(hits(eye,face),[stop.id,i,z].join(' ')).toEqual([]);
+        expect(hits(face,point(dx,-.15,dz)).length).toBeGreaterThan(0);
+        // The wall ahead, not the one between the camera and the
+        // Courier, must still be present.
+        expect(hits(point(.72,.82,0),point(.72,.82,-Math.sign(z)*5)).length).toBeGreaterThan(0);
+        r.aboard=null;
+        view(eye,feet);
+        if(hits(eye,face).length) originallyBlocked++;
+        const body=cars[i].group.children[0] as THREE.Mesh;
+        expect(body.geometry.drawRange).toEqual({start:0,count:body.geometry.index!.count});
+      }
+    }
+    // Three of the eight angles per stop used to hit solid trim even
+    // on the exact centre ray. The others cover the edges of the frame.
+    expect(originallyBlocked).toBe(3*spec.stops.length);
+  });
+
   it('wedges only the rear platform threshold until the jam releases', async () => {
     const place = await rig(), r = new Ride(place.phys, spec);
     const k = spec.platforms.findIndex(p => p.district === 'station'), p = spec.platforms[k];

@@ -22,9 +22,9 @@ export function stackLine(scene: THREE.Scene, ride: Ride, phone: boolean) {
   const cars = ride.cars.map((_, i) => new Carriage(scene, material, i, phone));
   return {
     piers, hangers, cars,
-    draw(eye: Vec, k: number) {
+    draw(eye: Vec, k: number, rider: Vec) {
       stop.value = ride.at ?? ride.to ?? 0;
-      for (const car of cars) car.update(ride, eye, k);
+      for (const car of cars) car.update(ride, eye, k, rider);
     },
   };
 }

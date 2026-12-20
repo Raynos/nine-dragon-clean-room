@@ -220,7 +220,7 @@ export class View {
     const then = new THREE.Quaternion(), lens = new THREE.Vector3();
     this.rides.rides.forEach((r, i) => {
       const line = this.lines[i];
-      if (line) line.draw(cam.eye, k);
+      if (line) line.draw(cam.eye, k, feet);
       else r.cars.forEach(({ prev, pose }, c) => {
         const { g, doors, roof, walls } = this.cars[i][c];
         g.position.set(prev.x + (pose.x - prev.x) * k, prev.y + (pose.y - prev.y) * k, prev.z + (pose.z - prev.z) * k);
