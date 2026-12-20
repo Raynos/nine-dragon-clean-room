@@ -84,6 +84,7 @@ export class Shadows extends THREE.InstancedMesh {
     const { group, rig, bones } = actor;
     if (!actor.grounded || !group.visible) return n;
     const root = group.position, y = root.y - 0.018, scale = group.scale.x;
+    const treads = courier && actor.ground ? actor.anim.feet : null;
     if (courier && n < this.alpha.count) {
       this.alpha.setX(n, 0.49);
       this.setMatrixAt(n++, this.pose.makeScale(1.05 * scale, 1, 1.05 * scale).setPosition(root.x, y, root.z));
@@ -91,14 +92,19 @@ export class Shadows extends THREE.InstancedMesh {
     for (let k = 0; k < 2 && n < this.alpha.count; k++) {
       const ankle = k ? rig.id.footR : rig.id.footL, toe = k ? rig.id.toeR : rig.id.toeL;
       const a = bones[ankle].matrixWorld.elements, b = bones[toe].matrixWorld.elements;
-      const lift = Math.max(0, Math.min(a[13] - rig.restPos[ankle].y * scale, b[13] - rig.restPos[toe].y * scale) - root.y);
+      const leg = treads && (k ? treads.R : treads.L);
+      // Put the patch on its own tread, even as the hips ease to the next one.
+      const floor = leg?.planted ? leg.y - rig.restPos[toe].y : root.y;
+      const lift = Math.max(0, Math.min(a[13] - rig.restPos[ankle].y * scale, b[13] - rig.restPos[toe].y * scale) - floor);
       if (lift > 0.23 * scale) continue;
       const dx = b[12] - a[12], dz = b[14] - a[14], span = Math.hypot(dx, dz);
       if (span < 0.001) continue;
       const sin = dx / span, cos = dz / span;
       const w = 0.218 * scale + lift * 0.74, d = 0.419 * scale + lift * 0.45;
+      const slope = leg?.planted ? Math.tan(leg.slope) : 0;
+      const under = leg?.planted ? floor + slope * span * .56 + .004 - OVER : y;
       this.pose.set(cos * w, 0, sin * d, a[12] + dx * 0.44,
-        0, 1, 0, y, -sin * w, 0, cos * d, a[14] + dz * 0.44, 0, 0, 0, 1);
+        0, 1, -slope * d, under, -sin * w, 0, cos * d, a[14] + dz * 0.44, 0, 0, 0, 1);
       this.alpha.setX(n, 0.89 * (1 - lift / (0.24 * scale)) ** 2);
       this.setMatrixAt(n++, this.pose);
     }

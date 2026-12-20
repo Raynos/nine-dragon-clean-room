@@ -1,6 +1,7 @@
 // What the Courier's body does, from what the hero and the fight are doing: the swing's own clock drives the sword arm,
 // so a hit-stop holds the body too, and in a cutscene the head, hands and face are the scene's.
 import type { Mover } from '../actors/mover';
+import { footfall, tread } from './treads';
 import type { Fight } from '../combat/fight';
 import type { Vec } from '../core/hook';
 import type { CarriageSeat } from '../chapter/carriage';
@@ -48,6 +49,9 @@ export interface Talking { eyes: Vec; mine: boolean }
 const PLAIN = { lookAt: null, gaze: null, face: null, talk: 0, speak: 0, listen: 0 } as const;
 
 export class CourierBody {
+  private readonly tread = Object.assign(
+    (x: number, z: number) => tread(this.hero.place.phys, x, z, this.hero.pos.y), { plant: footfall }
+  );
   private readonly rack: Rack;
   private since = Infinity;
   private hurt = Infinity;
@@ -145,6 +149,8 @@ export class CourierBody {
       st.wind = this.current;
     }
     this.rack.pose(dt, this.fight.fighter, st, !!acted);
+    // Cinematic marks and the interpolated carriage have their own floor.
+    this.body.ground = st.travelling && st.grounded && this.posed === null && !this.car ? this.tread : null;
     this.body.update(dt, st);
     this.rack.drawOn(this.fight.fighter, st, !!acted);
   }

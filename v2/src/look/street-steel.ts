@@ -1,6 +1,6 @@
 import type * as THREE from 'three/webgpu';
 import { Geo, S, V3, xform, type Look, type KitChunk } from './index';
-import { COVERED_ROAD, STREET_DOORS, type StreetBox, type StreetStair } from './street-plan';
+import { COVERED_ROAD, STREET_DOORS, stairFlight, type StreetBox, type StreetStair } from './street-plan';
 import { pendant } from './street-shops';
 
 const GUNMETAL = 0x4b4740, RED = 0x902617, BRASS = 0xc39c63;
@@ -25,7 +25,7 @@ function rail(g: Geo, a: THREE.Vector3, b: THREE.Vector3, phone: boolean): void 
 }
 
 function flight(g: Geo, s: StreetStair, phone: boolean): void {
-  const n = Math.ceil((s.y1 - s.y0) / 0.195), step = (s.x1 - s.x0) / n, rise = (s.y1 - s.y0) / n;
+  const { n, step, rise } = stairFlight(s);
   const z = (s.z0 + s.z1) / 2, width = s.z1 - s.z0;
   for (let i = 0; i < n; i++) {
     const x = s.x0 + (i + 0.5) * step, h = s.y0 + (i + 0.5) * rise;

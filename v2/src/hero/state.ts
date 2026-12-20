@@ -177,7 +177,10 @@ export interface HeroState {
 }
 
 /** Ground height under a world point; yHint is the height the asker stands at, so a bridge is not mistaken for the street under it. */
-export type GroundProbe = (x: number, z: number, yHint: number) => number;
+export type GroundProbe = ((x: number, z: number, yHint: number) => number) & {
+  /** Place a new footfall inside a usable tread, before the boot comes down. */
+  plant?: (x: number, z: number, yHint: number, yaw: number) => { x: number; z: number } | null;
+};
 
 export function idleState(): HeroState {
   return { pos: { x: 0, y: 0, z: 0 }, facing: 0, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move' };

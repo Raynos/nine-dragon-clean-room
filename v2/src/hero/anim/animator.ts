@@ -134,6 +134,7 @@ export class Animator {
   private blinkT = 2; private flip = 0;
   private holds: Record<string, { k: number; y: number; from: number; u: number }> = {};
   private restBall: Record<Side, Vector3>; private restVec: Record<Side, Vector3>;
+  private plant: GroundProbe['plant'];
   private ballH: number; private s: number; private legMax: number;
   private runBlend = 0;
   /** the weight of the body: which way it leans against a change of speed, as a turn (rad) along the world's x and z, and how
@@ -175,6 +176,7 @@ export class Animator {
   update(dt: number, st: HeroState, ground: GroundProbe | null = null) {
     const S = this.S, p = this.pose, s = this.s;
     const sinF = Math.sin(st.facing), cosF = Math.cos(st.facing);
+    this.plant = ground?.plant;
     const gnd = (x: number, z: number) => (ground ? ground(x, z, st.pos.y) : st.pos.y);
     const vx = st.vel.x, vz = st.vel.z, speed = Math.hypot(vx, vz);
     const vf = vx * sinF + vz * cosF, vs = vx * cosF - vz * sinF;
@@ -184,7 +186,9 @@ export class Animator {
     if (this.first) { this.pvx = vx; this.pvz = vz; this.pFacing = st.facing; this.plantBoth(st, gnd); this.first = false; this.lx = st.pos.x; this.ly = st.pos.y; this.lz = st.pos.z; }
     // moved somewhere else at once (a respawn, a door): the feet come along, mid-stride
     const jx = st.pos.x - this.lx, jy = st.pos.y - this.ly, jz = st.pos.z - this.lz;
-    if (jx * jx + jy * jy + jz * jz > 2.25) for (const sd of SIDES) { const f = this.feet[sd]; f.x += jx; f.y += jy; f.z += jz; f.fx += jx; f.fy += jy; f.fz += jz; }
+    const warped = jx * jx + jy * jy + jz * jz > 2.25;
+    if (warped && st.travelling && st.grounded) this.plantBoth(st, gnd);
+    else if (warped) for (const sd of SIDES) { const f = this.feet[sd]; f.x += jx; f.y += jy; f.z += jz; f.fx += jx; f.fy += jy; f.fz += jz; }
     this.lx = st.pos.x; this.ly = st.pos.y; this.lz = st.pos.z;
     this.t += dt;
     let pushX = 0, pushZ = 0;
@@ -573,6 +577,8 @@ export class Animator {
       const f = this.feet[sd], rb = this.restBall[sd];
       const bx = rb.x + (st.travelling ? .072 : .045) * this.s * f.sx, bz = rb.z - (st.travelling ? .048 : .02) * this.s * f.sx;
       f.x = st.pos.x + cosF * bx + sinF * bz; f.z = st.pos.z - sinF * bx + cosF * bz;
+      const step = this.plant?.(f.x, f.z, st.pos.y, st.facing);
+      if (step) { f.x = step.x; f.z = step.z; }
       f.y = gnd(f.x, f.z) + this.ballH; f.yaw = st.facing; f.planted = true; f.u = 1; f.stance = 0; f.slope = 0; f.pitch = 0;
     }
   }
@@ -617,8 +623,13 @@ export class Animator {
         const stance = st.action || st.armed ? 1 : 0, wide = ((st.travelling ? .072 : .045) + stance * (st.travelling ? .079 : .05)) * s * f.sx, stag = -((st.travelling ? .048 : .02) + stance * .1) * s * f.sx;
         tx = st.pos.x + cosF * (rb.x + wide) + sinF * (rb.z + stag); tz = st.pos.z - sinF * (rb.x + wide) + cosF * (rb.z + stag);
       }
+      const step = this.plant?.(tx, tz, st.pos.y, st.facing);
+      if (step) { tx = step.x; tz = step.z; }
       const other = this.feet[sd === 'L' ? 'R' : 'L'];
       if (f.planted) {
+        // The hips settle after landing and ease over steps. Only the ball's
+        // XZ remains fixed. A lift deck, spawn or change of floor can change Y.
+        if (st.travelling) f.y = gnd(f.x, f.z) + this.ballH;
         f.stance += dt;
         let lift = false;
         if (moving) {
@@ -681,10 +692,14 @@ export class Animator {
         f.slope = f.fslope * (1 - e);
         if (f.u >= 1) {
           f.planted = true; f.stance = 0; f.x = f.tx; f.z = f.tz; f.y = f.ty; f.yaw = st.facing;
-          // lie along the ground, unless heel and toe are on different steps
-          const fx = Math.sin(f.yaw), fz = Math.cos(f.yaw), d = 0.1 * s;
-          const dy = gnd(f.x - fx * d * 1.6, f.z - fz * d * 1.6) - gnd(f.x + fx * d * 0.6, f.z + fz * d * 0.6);
-          f.slope = Math.abs(dy) < 0.1 * s ? Math.atan2(dy, d * 2.2) : 0;
+          // A steel plate is level even when a probe beyond its lip hits
+          // the top landing, only half a riser above it.
+          if (step) f.slope = 0;
+          else {
+            const fx = Math.sin(f.yaw), fz = Math.cos(f.yaw), d = 0.1 * s;
+            const dy = gnd(f.x - fx * d * 1.6, f.z - fz * d * 1.6) - gnd(f.x + fx * d * 0.6, f.z + fz * d * 0.6);
+            f.slope = Math.abs(dy) < 0.1 * s ? Math.atan2(dy, d * 2.2) : 0;
+          }
         }
       } else {
         // heel peels off late in the stance
@@ -702,7 +717,9 @@ export class Animator {
     const dx = f.x - st.pos.x, dz = f.z - st.pos.z;
     const bx = dx * cosF - dz * sinF, bz = dx * sinF + dz * cosF;
     let by = f.y - st.pos.y;
-    if (pitch < 0) by += 0.17 * this.s * Math.sin(-pitch); // toes up: the heel is what touches
+    // The probe already found the height of the ball on a slope. Raise it
+    // only for the heel strike, or a planted boot floats on uphill ground.
+    if (f.pitch < 0) by += 0.17 * this.s * Math.sin(-f.pitch);
     const cp = Math.cos(pitch), sp = Math.sin(pitch), cy = Math.cos(yaw), sy = Math.sin(yaw);
     const y1 = rv.y * cp - rv.z * sp, z1 = rv.y * sp + rv.z * cp;
     ft.pos.set(bx - (rv.x * cy + z1 * sy), by - y1, bz - (-rv.x * sy + z1 * cy));

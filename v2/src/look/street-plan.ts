@@ -52,6 +52,11 @@ function shop(id: Trade, x: number, out: 1 | -1, width: number, y = 0, depth = 3
   };
 }
 export interface StreetStair { x0: number; x1: number; y0: number; y1: number; z0: number; z1: number }
+/** Visible treads are centred on the smooth ramp followed by the controller. */
+export function stairFlight(s: StreetStair) {
+  const n = Math.ceil((s.y1 - s.y0) / .195);
+  return { n, step: (s.x1 - s.x0) / n, rise: (s.y1 - s.y0) / n };
+}
 export interface StreetBox extends BoxCol {
   shade: Shade;
   kind: 'wall' | 'shop' | 'deck' | 'stair' | 'rail' | 'soffit' | 'counter' | 'stock';
