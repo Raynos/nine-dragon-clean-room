@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T15:42:00Z",
+  "updated": "2026-12-20T15:44:00Z",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -14921,9 +14921,457 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sky-docks-logistics",
       "preview": null,
       "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "social-tea-room.felt-social-tile-table",
+      "name": "felt social tile table",
+      "pack": "Community tea and mahjong room V1.1",
+      "category": "Workshop & service",
+      "districts": [
+        "Taiping Ward",
+        "Rooftop Town",
+        "Pear Garden"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/social-tea-room",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "social-tea-room.padded-stools",
+      "name": "padded stools",
+      "pack": "Community tea and mahjong room V1.1",
+      "category": "Workshop & service",
+      "districts": [
+        "Taiping Ward",
+        "Rooftop Town",
+        "Pear Garden"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/social-tea-room",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "social-tea-room.decorative-mahjong-tile-set",
+      "name": "decorative mahjong tile set",
+      "pack": "Community tea and mahjong room V1.1",
+      "category": "Workshop & service",
+      "districts": [
+        "Taiping Ward",
+        "Rooftop Town",
+        "Pear Garden"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/social-tea-room",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "social-tea-room.tea-service",
+      "name": "tea service",
+      "pack": "Community tea and mahjong room V1.1",
+      "category": "Workshop & service",
+      "districts": [
+        "Taiping Ward",
+        "Rooftop Town",
+        "Pear Garden"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/social-tea-room",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "social-tea-room.community-room-wall-and-window",
+      "name": "community room wall and window",
+      "pack": "Community tea and mahjong room V1.1",
+      "category": "Workshop & service",
+      "districts": [
+        "Taiping Ward",
+        "Rooftop Town",
+        "Pear Garden"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/social-tea-room",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "print-stationery.decorative-antique-letterpress",
+      "name": "decorative antique letterpress",
+      "pack": "Print & stationery shop V1.1",
+      "category": "Workshop & service",
+      "districts": [
+        "Eighteen Steps",
+        "Studio Nine",
+        "Coffin Row"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/print-stationery",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "print-stationery.guarded-static-paper-cutter-exterior",
+      "name": "guarded static paper cutter exterior",
+      "pack": "Print & stationery shop V1.1",
+      "category": "Workshop & service",
+      "districts": [
+        "Eighteen Steps",
+        "Studio Nine",
+        "Coffin Row"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/print-stationery",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "print-stationery.paper-roll-rack",
+      "name": "paper roll rack",
+      "pack": "Print & stationery shop V1.1",
+      "category": "Workshop & service",
+      "districts": [
+        "Eighteen Steps",
+        "Studio Nine",
+        "Coffin Row"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/print-stationery",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "print-stationery.notebook-display-shelves",
+      "name": "notebook display shelves",
+      "pack": "Print & stationery shop V1.1",
+      "category": "Workshop & service",
+      "districts": [
+        "Eighteen Steps",
+        "Studio Nine",
+        "Coffin Row"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/print-stationery",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "print-stationery.poster-stand",
+      "name": "poster stand",
+      "pack": "Print & stationery shop V1.1",
+      "category": "Workshop & service",
+      "districts": [
+        "Eighteen Steps",
+        "Studio Nine",
+        "Coffin Row"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/print-stationery",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "print-stationery.type-drawer-sorting-cabinet",
+      "name": "type drawer sorting cabinet",
+      "pack": "Print & stationery shop V1.1",
+      "category": "Workshop & service",
+      "districts": [
+        "Eighteen Steps",
+        "Studio Nine",
+        "Coffin Row"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/print-stationery",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "print-stationery.stationery-counter",
+      "name": "stationery counter",
+      "pack": "Print & stationery shop V1.1",
+      "category": "Workshop & service",
+      "districts": [
+        "Eighteen Steps",
+        "Studio Nine",
+        "Coffin Row"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/print-stationery",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "print-stationery.tied-paper-parcels",
+      "name": "tied paper parcels",
+      "pack": "Print & stationery shop V1.1",
+      "category": "Workshop & service",
+      "districts": [
+        "Eighteen Steps",
+        "Studio Nine",
+        "Coffin Row"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/print-stationery",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "print-stationery.card-and-envelope-stand",
+      "name": "card and envelope stand",
+      "pack": "Print & stationery shop V1.1",
+      "category": "Workshop & service",
+      "districts": [
+        "Eighteen Steps",
+        "Studio Nine",
+        "Coffin Row"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/print-stationery",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "print-stationery.A-board-and-scrap-bin",
+      "name": "A-board and scrap bin",
+      "pack": "Print & stationery shop V1.1",
+      "category": "Workshop & service",
+      "districts": [
+        "Eighteen Steps",
+        "Studio Nine",
+        "Coffin Row"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/print-stationery",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "laundromat.open-washer-with-perforated-drum",
+      "name": "open washer with perforated drum",
+      "pack": "Public laundromat R1B",
+      "category": "Workshop & service",
+      "districts": [
+        "Taiping Ward",
+        "Eighteen Steps",
+        "Rooftop Town"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/laundromat",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "laundromat.closed-washer-dryer-stack",
+      "name": "closed washer/dryer stack",
+      "pack": "Public laundromat R1B",
+      "category": "Workshop & service",
+      "districts": [
+        "Taiping Ward",
+        "Eighteen Steps",
+        "Rooftop Town"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/laundromat",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "laundromat.folding-table-and-towels",
+      "name": "folding table and towels",
+      "pack": "Public laundromat R1B",
+      "category": "Workshop & service",
+      "districts": [
+        "Taiping Ward",
+        "Eighteen Steps",
+        "Rooftop Town"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/laundromat",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "laundromat.open-lattice-laundry-basket",
+      "name": "open lattice laundry basket",
+      "pack": "Public laundromat R1B",
+      "category": "Workshop & service",
+      "districts": [
+        "Taiping Ward",
+        "Eighteen Steps",
+        "Rooftop Town"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/laundromat",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "laundromat.detergent-shelf-and-bottles",
+      "name": "detergent shelf and bottles",
+      "pack": "Public laundromat R1B",
+      "category": "Workshop & service",
+      "districts": [
+        "Taiping Ward",
+        "Eighteen Steps",
+        "Rooftop Town"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/laundromat",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "laundromat.rounded-static-hanging-shirts",
+      "name": "rounded static hanging shirts",
+      "pack": "Public laundromat R1B",
+      "category": "Workshop & service",
+      "districts": [
+        "Taiping Ward",
+        "Eighteen Steps",
+        "Rooftop Town"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/laundromat",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "laundromat.laundry-counter-and-sign",
+      "name": "laundry counter and sign",
+      "pack": "Public laundromat R1B",
+      "category": "Workshop & service",
+      "districts": [
+        "Taiping Ward",
+        "Eighteen Steps",
+        "Rooftop Town"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/laundromat",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "laundromat.tiled-shop-shell",
+      "name": "tiled shop shell",
+      "pack": "Public laundromat R1B",
+      "category": "Workshop & service",
+      "districts": [
+        "Taiping Ward",
+        "Eighteen Steps",
+        "Rooftop Town"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/laundromat",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
     }
   ],
   "packs": [
+    {
+      "name": "Public laundromat R1B",
+      "desc": "8 independent modules ×2 LOD, 50,980/23,964 triangles; genuine 0.332m deep drum aperture with 18/18 ray checks, rounded cloth shirts, open lattice basket and fixed cabinet geometry. Near reviewed, no appliance operation.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/laundromat",
+      "status": "prototype / source checkpoint",
+      "preview": "previews/laundry-r1b-room.jpg",
+      "morePreviews": [
+        "previews/laundry-r1b-drum.jpg",
+        "previews/laundry-r1b-counter.jpg",
+        "previews/laundry-r1b-wardrobe.jpg"
+      ]
+    },
+    {
+      "name": "Print & stationery shop V1.1",
+      "desc": "10 original static modules and 47,248/7,782 tris near/mid. Supported wheel/letterpress and notebook shelves, paper stock and retail signs. 45 disjoint pairwise showroom bounds, near preview; all 10 exported independent pivots. No operational cutting or printing machinery.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/print-stationery",
+      "status": "prototype / source checkpoint",
+      "preview": "previews/print-v11-overview.jpg",
+      "morePreviews": [
+        "previews/print-v11-press.jpg",
+        "previews/print-v11-shop.jpg"
+      ]
+    },
+    {
+      "name": "Community tea and mahjong room V1.1",
+      "desc": "5 original reusable modules, 73,076 tris /41 draws, 136 static decorative tiles with 34-face UV atlas. Human-scale seated tabletop, tea service, actual adjacent façade and furnished room near stage. No gambling or game mechanics.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/social-tea-room",
+      "status": "prototype / source checkpoint",
+      "preview": "previews/social-v11-room.jpg",
+      "morePreviews": [
+        "previews/social-v11-table.jpg",
+        "previews/social-v11-tea.jpg"
+      ]
+    },
     {
       "name": "Sky Docks logistics",
       "desc": "9 static logistics props in 3 tiers: braced cases, cargo chest, padded hand truck, rope coils, rail, decorative sling, utility cage, tally board and stocked rack. 86,418/28,570/22,754 triangles, 74% reduction; stable pivots/contact, corrected labels and hemp. Near reviewed, lower tiers structural.",
