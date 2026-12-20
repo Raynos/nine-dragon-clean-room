@@ -4,7 +4,7 @@ import { Geo, V3, S, xform, dressStack, type KitChunk, type Look } from './index
 import { cableSpan, lanternString, skyBridge } from './sets';
 import { streetArcade } from './street-arcade';
 import { rng } from './rng';
-import { STREET, SKY_BRIDGES, PIGEON_ARCADE, BLUE_TOWEL } from './street-plan';
+import { STREET, STAIR_BEND, STAIR_MAIN, TEA_BLADE, SKY_BRIDGES, PIGEON_ARCADE, BLUE_TOWEL } from './street-plan';
 
 const RUST = 0x903729, DARK = 0x433c32, SILVER = 0x999181;
 type Face = 1 | -1;
@@ -31,7 +31,9 @@ export function blade(look: Look, chunk: KitChunk, g: Geo, id: string, x: number
 /** A steel sash with a concrete return, security bars, glass and an aluminium drip. */
 function windowBay(look: Look, chunk: KitChunk, g: Geo, out: Face, x: number, y: number, width: number, h: number, Y: number, seed: number): void {
   const wall = atWall(out), yaw = face(out), s = rng(Math.round(seed * 1e5)), bars = s.chance(0.42);
-  g.at(x, y, wall, yaw);
+  const flush = out < 0 && x > -103 && x < -86 && y < 9;
+  const setback = flush ? .074 : 0;
+  g.at(x, y, wall - out * setback, yaw);
   g.hex(s.pick([0x806a58, 0x635f58, 0x616965, 0x867d69])).surf(S.concrete).box(width + 0.28, h + 0.22, 0.061, 0, h / 2, 0.028);
   g.hex(s.pick([0x715448, 0x445443, 0x62473d, 0x40403b])).surf(S.paintedMetal);
   for (const k of [-1, 1]) {
@@ -41,18 +43,18 @@ function windowBay(look: Look, chunk: KitChunk, g: Geo, out: Face, x: number, y:
   const n = width > 1.6 ? 3 : 2;
   for (let i = 1; i < n; i++) g.box(0.038, h, 0.064, width * (i / n - 0.5), h * 0.5, 0.136);
   g.box(width, 0.046, 0.053, 0, h * 0.66, 0.146);
-  g.hex(SILVER).surf(S.bareMetal).box(width + 0.36, 0.044, 0.28, 0, -0.083, 0.147);
+  g.hex(SILVER).surf(S.bareMetal).box(width + 0.36, 0.044, flush ? .195 : .28, 0, -0.083, flush ? .11 : .147);
   if (bars) {
     g.hex(0x594536).surf(S.bareMetal);
     for (let i = -width / 2 + 0.07; i < width / 2; i += look.tier.name === 'phone' ? 0.26 : 0.182) g.box(0.017, h + 0.074, 0.023, i, h / 2, 0.196);
     g.box(width + 0.18, 0.021, 0.029, 0, h * 0.3, 0.196);
   }
-  if (s.chance(0.5) && !(out === -1 && x > -101 && x < -86 && y < 7)) {
+  if (s.chance(0.5) && !flush) {
     g.hex(s.pick([0x415b52, 0x7c5041, 0x71634c])).surf(S.corrugated)
       .at(0, h + 0.19, 0.293, 0, 0.165).box(width + 0.46, 0.043, 0.65).pop();
   }
   g.pop();
-  chunk.add('pane', xform(x, y + Y, wall + out * 0.109, yaw, width, h, 1), seed, { data: [width, h, n, 0.025] });
+  chunk.add('pane', xform(x, y + Y, wall + out * (.109-setback), yaw, width, h, 1), seed, { data: [width, h, n, 0.025] });
   if (s.chance(0.46)) {
     look.lamp({ x, y: y + Y + h - 0.1, z: wall + out * 0.76, r: 1, g: 0.71, b: 0.43, power: s.range(7, 11), radius: 5.7 });
   }
@@ -80,10 +82,27 @@ export function waterMain(g: Geo, x: number, z: number, out: Face, base: number,
 function services(g: Geo, phone: boolean): void {
   for (const out of [1, -1] as const) {
     const z = atWall(out);
-    for (const x of out > 0 ? [-109.1, -99.54, -92.82, -86.32, -79.54, -70.6, -62, -56] : [-109.6, -102.53, -99.94, -88.38, -84.44, -78.88, -73.23, -64.28, -55.44]) {
+    for (const x of out > 0 ? [-109.1, -99.54, -92.82, -86.32, -79.54, -70.6, -62, -56] : [-109.6, STAIR_MAIN, -99.94, -88.38, -84.44, -78.88, -73.23, -64.28, -55.44]) {
       const clear = (x < -92.85 && x > -100.1) || (x < -87 && x > -102 && out < 0);
-      const bottom = clear ? 7.2 : 0;
-      waterMain(g, x, z, out, bottom, 13.53 - bottom, 0.119, RUST, !clear);
+      // The main goes through the chase at shoulder level so the
+      // stair corner stays clear, then steps out above the door.
+      const inlet = x === STAIR_MAIN;
+      const bottom = clear ? 7.2 : inlet ? STAIR_BEND + .35 : 0;
+      if (inlet) {
+        for (const [u,r,paint] of [[x,.119,RUST],[x+.258,.061,SILVER]]) {
+          const y=STAIR_BEND, d=z-r-.076;
+          g.hex(paint).surf(S.paintedMetal).tube([V3(u,y,z+.064),V3(u,y,d+.11),
+            V3(u,y+.04,d+.04),V3(u,y+.13,d),V3(u,bottom,d)],r,9);
+          g.hex(0x665949).surf(S.bareMetal).cyl(r+.022,r+.022,.042,9,u,y,z-.046,'z');
+        }
+        g.hex(0x56281e).surf(S.paintedMetal).box(.465,3.16,.062,x+.127,1.58,z-.03);
+        for (const u of [x-.087,x+.342]) g.hex(0x946343).box(.027,3.12,.014,u,1.56,z-.067);
+        g.hex(0x33302b).surf(S.bareMetal).box(.32,.585,.026,x+.127,1.295,z-.078);
+        g.hex(0x9a3220).surf(S.paintedMetal).box(.294,.552,.018,x+.127,1.295,z-.096);
+        for(let i=0;i<4;i++) g.hex(0x6b261b).box(.215,.023,.021,x+.127,1.466-i*.051,z-.109);
+        g.hex(0xd1aa77).surf(S.gold).cyl(.028,.028,.021,7,x+.127,1.119,z-.124,'z');
+      }
+      waterMain(g, x, z, out, bottom, 13.53 - bottom, 0.119, RUST, !clear && !inlet);
       waterMain(g, x + 0.258, z, out, bottom, 13.53 - bottom, 0.061, SILVER, false);
     }
     // The incoming pipe turns the corner under the service roof, then rises
@@ -186,7 +205,7 @@ export function streetFronts(look: Look, chunk: KitChunk, g: Geo, small: Geo, cl
   lanternString(look, chunk, V3(-61, Y + 6.3, -33), V3(-55.4, Y + 5.7, -24), 8, 0.56, 31, 'bulb');
   for (const [id, x, h, out, size, reach] of [
     ['wonton', -99.76, 4.07, 1, 1.49, 2.15],
-    ['teahouse-neon', -97.35, 5.64, -1, 2.38, 1.36],
+    TEA_BLADE,
     ['kowloon-red', -92.79, 9.83, 1, 3.74, 0.83],
     ['mahjong', -84.92, 7.68, -1, 3.68, 0.65],
     ['wanhinglung', -80.15, 5.71, 1, 2.86, 1],

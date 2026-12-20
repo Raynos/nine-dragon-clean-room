@@ -1,7 +1,7 @@
 // The walked stack. Presentation, story, navigation and physics read the same
 // surfaces. Colliders are baked before shipping rather than sampling on a phone.
 import type { Vec } from '../core/hook';
-import { coveredRoadAt, shopApron, STREET_ID } from '../look/street-plan';
+import { coveredRoadAt, shopApron, STAIR_BEND, STAIR_LIGHTS, STAIR_MAIN, STREET_ID, TEA_BLADE } from '../look/street-plan';
 import { Build, type P3, type Span } from '../places/build';
 import type { Court, PlaceDef, Road } from '../places/types';
 import { HandCity } from './city';
@@ -151,6 +151,17 @@ function definition(district: District): PlaceDef {
         b.screen([x-width/2+.04,x+width/2-.04], [y+2.625,y+3.34],
           [wall+out*(apron-1.05),wall+out*(apron+.147)]);
       }
+      // The player's shoulder passes within a hand's breadth of these
+      // fittings while ascending past the radio shop.
+      const base=SQUARE_Y;
+      b.screen([STAIR_MAIN-.155,STAIR_MAIN+.34],[base+STAIR_BEND-.14,base+13.53],[-24.34,-24]);
+      b.screen([-112,-103.7],[base+4.72,base+5.27],[-24.98,-24]);
+      for(const y of [4.05,7.25])
+        b.screen([-102.55,-86],[base+y-.07,base+y+1.69],[-24.135,-24]);
+      for(const [x,z,h,drop] of STAIR_LIGHTS)
+        b.screen([x-.22,x+.22],[base+h-drop-.16,base+h+.07],[z-.22,z+.22]);
+      const [,x,y,,size,reach]=TEA_BLADE;
+      b.screen([x-.1,x+.1],[base+y-size/2-.05,base+y+size/2+.05],[-24-reach-size*.6,-24-reach]);
       b.anchors.push(...STREET.anchors);
       square(b);
       switchHouse(b);

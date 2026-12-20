@@ -1,6 +1,6 @@
 import type * as THREE from 'three/webgpu';
 import { Geo, S, V3, xform, type Look, type KitChunk } from './index';
-import { COVERED_ROAD, STREET_DOORS, stairFlight, type StreetBox, type StreetStair } from './street-plan';
+import { COVERED_ROAD, STAIR_LIGHTS, STREET_DOORS, stairFlight, type StreetBox, type StreetStair } from './street-plan';
 import { pendant } from './street-shops';
 
 const GUNMETAL = 0x4b4740, RED = 0x902617, BRASS = 0xc39c63;
@@ -101,8 +101,7 @@ export function streetSteel(look: Look, chunk: KitChunk, g: Geo, small: Geo, Y: 
   hookPlates(g);
   // One pulley-hung task lamp over the near end and a lamp in each stair well.
   // The wire stays above the landings and outside the throw of the hooks.
-  for (const [x, z, h, drop, cool] of [[-106.1, -28.08, 5.5, 0.59, 0], [-101.75, -24.86, 3.65, 0.42, 1],
-    [-95.52, -24.86, 6.42, 0.5, 0], [-95.52, -34.3, 9.36, 0.54, 1], [-94.08, -32.18, 5.71, 1.58, 0]]) {
+  for (const [x, z, h, drop, cool] of [[-106.1, -28.08, 5.5, 0.59, 0], ...STAIR_LIGHTS]) {
     const wall = z > -28 ? -24 : z < -33 ? -35.16 : -33;
     small.hex(0x605245).surf(S.bareMetal).box(0.122, 0.142, Math.abs(wall - z) + 0.22, x, h, (wall + z) / 2);
     small.tube([V3(x, h - 0.51, wall), V3(x, h, (wall + z * 3) / 4)], 0.043, 5);

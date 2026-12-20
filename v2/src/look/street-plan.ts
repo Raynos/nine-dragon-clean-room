@@ -13,6 +13,14 @@ export const SKY_BRIDGES = [
   { x: -97.45, y: 20.85, z: -33.7, length: 10.4, seed: 933 },
   { x: -58.5, y: 15.5, z: -33.7, length: 10.4, seed: 731 },
 ] as const;
+// Fittings near the stair. The same dimensions keep the spring arm
+// outside each service without blocking circulation under it.
+export const STAIR_MAIN = -102.53, STAIR_BEND = 2.8;
+export const STAIR_LIGHTS = [
+  [-102.027, -24.415, 3.825, 0.4, 1], [-95.52, -24.86, 6.88, 0.5, 0],
+  [-95.52, -34.3, 9.36, 0.54, 1], [-94.08, -32.18, 5.71, 1.58, 0],
+] as const;
+export const TEA_BLADE = ['teahouse-neon', -97.35, 6.45, -1, 2.38, 2.34] as const;
 // Pigeon Walk (r3) goes under the tower on the left. West Roofs (r4)
 // continues under the block opposite. Keep the first two floors open.
 export const PIGEON_ARCADE = {

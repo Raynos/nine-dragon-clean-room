@@ -6,7 +6,7 @@ import { fromCar } from '../src/core/rides';
 import { CARS, seats } from '../src/course/car-plan';
 import { FLOORS, onFloor } from '../src/ground/atlas';
 import { STREET } from '../src/ground/stack';
-import { shopApron } from '../src/look/street-plan';
+import { shopApron, STAIR_BEND, STAIR_LIGHTS, STAIR_MAIN, TEA_BLADE } from '../src/look/street-plan';
 import { stackRail } from '../src/ground/stack-rail';
 import { Skin } from '../src/cityscape/faces';
 import { NOODLE_FRONT } from '../src/places/stack/vein';
@@ -70,6 +70,35 @@ it('keeps the portrait melee lens in front of the noodle counter at the first st
   for(let i=0;i<36;i++)camera.update(1/30,feet,402/874);
   expect(camera.heroShown).toBe(true);
   expect(camera.eye.z,JSON.stringify(camera.eye)).toBeGreaterThan(-30.76);
+});
+
+it('clears the riser, stair lamps, window drips and projecting sign on the radio climb', () => {
+  const {nav,phys}=world;
+  const [,sx,sy,,height,reach]=TEA_BLADE;
+  // One lens caught the supply pipe at the elbow, a higher shoulder
+  // passed through the lamp cage. The two narrowest returns are above.
+  for(const [x,z,yaw,pitch] of [
+    [-102,-25,90,1],[-101.5,-24.5,90,-9],[-99.5,-25,87,2],[-99.5,-25.5,89,4],
+    [-97,-25,96,1],[-95,-25.5,78,-9],[-94.5,-24.5,78,-9],[-91.5,-24.5,78,1],
+  ]) for(const ratio of aspect){
+    const y=250+Math.min(3.5,(x+102.2)*.625)+Math.max(0,(x+94.5)*.6);
+    const at=nav.nearest({x,y,z},1)!;
+    const feet={...at,y:at.y+.032}, camera=new SpringCamera(phys);
+    camera.yaw=-yaw*Math.PI/180;
+    camera.pitch=pitch*Math.PI/180;
+    for(let i=0;i<15;i++)camera.update(.06,feet,ratio);
+    const eye=camera.eye, h=eye.y-250, label=JSON.stringify({feet,yaw,pitch,ratio,eye});
+    expect(camera.heroShown,label).toBe(true);
+    if(h>STAIR_BEND-.14 && eye.x>STAIR_MAIN-.155 && eye.x<STAIR_MAIN+.34)
+      expect(eye.z,label).toBeLessThan(-24.34);
+    for(const [lamp,z,top,drop] of STAIR_LIGHTS)
+      if(h>top-drop-.16 && h<top+.07)
+        expect(Math.hypot(eye.x-lamp,eye.z-z),label).toBeGreaterThan(.22);
+    if(Math.abs(eye.x-sx)<.1 && Math.abs(h-sy)<height/2)
+      expect(Math.abs(eye.z+24+reach+height*.3),label).toBeGreaterThan(height*.3);
+    if(Math.abs(h-4.05)<.07 || Math.abs(h-7.25)<.07)
+      expect(eye.z,label).toBeLessThan(-24.135);
+  }
 });
 
 it('stays in front of the steamer baskets looking out along Warm Row', () => {
