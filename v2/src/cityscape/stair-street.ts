@@ -7,6 +7,7 @@ import { COLUMNS, CONTROLS, PAPER_BENCH, PERCHES, TERRACES, TOWER, perchHold } f
 import { trolleyPose } from '../places/stack/trolley';
 import { BOTH, CIRCLE, JADE, LINEN, TIMBER } from './hoist';
 import { hookEye, ivy } from './yard';
+import { BARBER, barber } from './barber';
 import { cobbler } from './cobbler';
 import { herbalists } from './herbalists';
 import { legends } from './plates';
@@ -36,9 +37,13 @@ export function signs(group: THREE.Group) {
 
 export function head(g: Geo, phone: boolean) {
   cobbler(g, phone);
+  controls(g, [0, 1]);
+}
+
+function controls(g: Geo, indices: readonly number[]) {
   // The two levers and the ring ticket box face the trolley, leaving
   // the edge of the grade open when a cart is sent down without a rider.
-  for (let j = 0; j < 3; j++) {
+  for (const j of indices) {
     const [x, y, z] = CONTROLS[j];
     g.at(x, y, z, j === 1 ? 0 : PI);
     g.hex(STEEL).post(0.639, 0.171, 0.541);
@@ -117,6 +122,9 @@ export function bridges(g: Geo, phone: boolean) {
 }
 
 export function waterworks(g: Geo, phone: boolean) {
+  // Keep the return lever in the same culling bounds as the foot of
+  // the stair. The other two controls are over 130 m up the street.
+  controls(g, [2]);
   const cx = 60.653, cz = 69.006, y = -20;
   for (const [x, z] of TOWER) {
     g.at(x, y, z);
@@ -201,6 +209,11 @@ export function terraces(g: Geo, phone: boolean) {
       const y = trolleyPose(x, 'low').y - F;
       const c = [RED, 0x385c57, 0x705342, 0x544944, 0x746045][(j + n) % 5];
       g.at(x, y, z, direction > 0 ? 0 : PI);
+      if (x === BARBER.x && z === BARBER.z) {
+        barber(g, phone);
+        g.pop();
+        continue;
+      }
       g.hex(DARK).box(3.959, 3.632, .11, 0, 1.119, .079);
       g.hex(c).box(3.591, 2.819, .083, 0, 1.235, .167);
       g.hex(OLD).box(4.181, .283, .407, 0, 2.981, .229);

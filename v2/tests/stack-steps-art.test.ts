@@ -1,9 +1,30 @@
 import { expect, it } from 'vitest';
+import { BARBER, POLE, barber, sleeve } from '../src/cityscape/barber';
 import { cobbler } from '../src/cityscape/cobbler';
 import { Geo } from '../src/look/geo';
 
 for (const phone of [true, false]) {
   const tier = phone ? 'phone' : 'desktop';
+  it('keeps the barber station and spinning sleeve inside the original stair screen on ' + tier, () => {
+    const g = new Geo(), pole = new Geo();
+    barber(g, phone);
+    sleeve(pole, phone);
+    // Width and depth of the screen in places/stack/steps.ts.
+    for (let i = 0; i < g.pos.length; i += 3) {
+      const x = g.pos[i], y = g.pos[i + 1], z = g.pos[i + 2];
+      if (!(Math.abs(x) <= 2.09 && z >= 0 && z <= .37 && y >= -.697 && y <= 3.13))
+        throw new Error('Barber station outside the screen at ' + [x, y, z]);
+    }
+    let radius = 0;
+    for (let i = 0; i < pole.pos.length; i += 3)
+      radius = Math.max(radius, Math.hypot(pole.pos[i], pole.pos[i + 2]));
+    expect(radius).toBeGreaterThan(.12);
+    expect(Math.abs(POLE.x - BARBER.x) + radius).toBeLessThan(2.09);
+    expect(POLE.z - BARBER.z + radius).toBeLessThan(.37);
+    expect(POLE.z - BARBER.z - radius).toBeGreaterThan(0);
+    expect(g.triangleCount + pole.triangleCount).toBeLessThan(phone ? 2300 : 4300);
+  });
+
   it('looks back through Fei’s workshop to the trolley on ' + tier, () => {
     const g = new Geo();
     cobbler(g, phone);
