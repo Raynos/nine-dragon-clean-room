@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T20:18:26.872350+00:00",
+  "updated": "2026-12-20T20:20:22.698591+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -10549,10 +10549,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "material/FX",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original transferable shader/material maps or eight-view impostor generator; deterministic build and native preview carriers, not original mesh designs or integration certification.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-signs-and-distance-fx",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -10565,10 +10565,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "material/FX",
-      "scope": "audit related native kit; remaster or extend",
-      "source": null,
+      "scope": "Original transferable shader/material maps or eight-view impostor generator; deterministic build and native preview carriers, not original mesh designs or integration certification.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-signs-and-distance-fx",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -10581,10 +10581,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "material/FX",
-      "scope": "audit related native kit; remaster or extend",
-      "source": null,
+      "scope": "Original transferable shader/material maps or eight-view impostor generator; deterministic build and native preview carriers, not original mesh designs or integration certification.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-signs-and-distance-fx",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -10597,10 +10597,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "material/FX",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original transferable shader/material maps or eight-view impostor generator; deterministic build and native preview carriers, not original mesh designs or integration certification.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-signs-and-distance-fx",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -10661,10 +10661,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "material/FX",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original transferable shader/material maps or eight-view impostor generator; deterministic build and native preview carriers, not original mesh designs or integration certification.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-signs-and-distance-fx",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -26852,6 +26852,23 @@
     }
   ],
   "packs": [
+    {
+      "name": "City signage, lamplight & distance impostors",
+      "desc": "Four original transferable material families, plus a functioning GLB-to-eight-view impostor generator. 15 actual maps, alpha-correct preview carriers, original bilingual sale signs and price tags; native rendering and deterministic regeneration. Distance lighting is baked. No new prop-model claim.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-signs-and-distance-fx",
+      "status": "original materials and distance impostor generator / native proof",
+      "preview": "previews/ultra-city-signs-and-distance-fx-1.webp",
+      "morePreviews": [
+        "previews/ultra-city-signs-and-distance-fx-2.webp",
+        "previews/ultra-city-signs-and-distance-fx-3.webp",
+        "previews/ultra-city-signs-and-distance-fx-4.webp",
+        "previews/ultra-city-signs-and-distance-fx-5.webp",
+        "previews/ultra-city-signs-and-distance-fx-6.webp"
+      ],
+      "metricMode": "material_fx",
+      "actualGLBCount": 0,
+      "materialCarrierGLBs": 5
+    },
     {
       "name": "Eighteen Steps courier & Temple Street caretaker",
       "desc": "Two original adult background NPC adaptations using a pinned public CC0 CharacterCreator skin. Hand-authored dispatch pack, service embroidery, brocade stole and fitted accessories; actual 53-joint idle/walk/run tests on both. One GLB per character; no copied private assets. Not hero-quality or game integration.",
