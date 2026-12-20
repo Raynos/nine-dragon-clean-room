@@ -146,10 +146,21 @@ function definition(district: District): PlaceDef {
       // The fabric, steel valance and projecting sign are all in the
       // street kit. The camera must stop before the sign on a high swing
       // and still be able to look under it from inside the shop.
-      for (const {x,y,id,out,wall,width} of STREET.shops) {
+      for (const {x,y,id,out,wall,width,depth,counter} of STREET.shops) {
         const apron=shopApron(id);
         b.screen([x-width/2+.04,x+width/2-.04], [y+2.625,y+3.34],
           [wall+out*(apron-1.05),wall+out*(apron+.147)]);
+        // The cupboard below is solid. Above it the stove, shelves and
+        // hung stock stop the lens while the service aisle stays clear.
+        const back=wall-out*depth;
+        const reach=id==='radio'?.858:id==='noodles'?.96:.6;
+        const high=id==='radio'?3.1:id==='noodles'?3.27:2.69;
+        b.screen([x-width/2+.19,x+width/2-.19], [y+.857,y+high],
+          [back+out*.175,back+out*reach]);
+        if(id==='noodles'){
+          // The enamel shade over the wok hangs well beyond the shelf.
+          b.screen([counter.x+.258,counter.x+.742],[y+2.317,y+2.528],[counter.z-.24,counter.z+.24]);
+        }
       }
       // The player's shoulder passes within a hand's breadth of these
       // fittings while ascending past the radio shop.

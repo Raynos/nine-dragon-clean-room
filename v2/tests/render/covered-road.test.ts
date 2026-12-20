@@ -7,6 +7,7 @@ import { SQUARE_Y } from '../../src/ground/atlas';
 import { Geo, V3 } from '../../src/look/geo';
 import { loftBeams } from '../../src/look/street-soffit';
 import { cage } from '../../src/look/loading-gate';
+import { kitchen, kitchenEnds } from '../../src/look/street-kitchen';
 import { repairShop } from '../../src/look/signal-shop';
 import { COVERED_ROAD, STREET } from '../../src/look/street-plan';
 
@@ -65,4 +66,18 @@ it.each(['phone','desktop'])('opens the full two-mouth freight channel under Pig
     expect(part.pos.every(Number.isFinite)).toBe(true);
     clear(part,[channel]);
   }
+});
+
+it.each(['phone','desktop'])('keeps the kitchen equipment on the bench and outside the service route on %s',tier=>{
+  const s=COVERED_ROAD.shops.find(s=>s.id==='noodles')!, g=new Geo();
+  kitchen(g,s.depth,tier==='phone');
+  const dishes:string[]=[];
+  kitchenEnds(g,s.width,s.depth,0,tier==='phone',id=>dishes.push(id));
+  expect(dishes).toEqual(['soup','wonton','tea']);
+  expect(g.pos.every(Number.isFinite)).toBe(true);
+  const room=s.width/2-.39;
+  // The counter stands out in the road. Both rear corners, the cook's
+  // station, and the whole cross-aisle are navigable behind it.
+  clear(g,[new Box3(V3(-room,.02,-s.depth+.991),V3(room,2.22,.34))]);
+  expect(g.triangleCount).toBeLessThan(tier==='phone'?7500:10800);
 });

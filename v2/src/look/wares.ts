@@ -212,7 +212,7 @@ function scale(g: Geo, x: number, y: number, z: number, light: boolean): void {
  * high. Nothing stands on the floor one walks on: shelves at the wall, things on the counter, things overhead.
  * Returns where steam comes off a pot, if there is one.
  */
-export function shopFit(g: Geo, o: { wide: number; deep: number; c0: number; c1: number; cz: number; top: number; trade: Trade; seed: number; light: boolean }): [number, number, number] | null {
+export function shopFit(g: Geo, o: { wide: number; deep: number; c0: number; c1: number; cz: number; top: number; trade: Trade; seed: number; light: boolean; kitchen?: boolean }): [number, number, number] | null {
   const { wide: W, deep: D, c0, c1, cz, top, trade, light } = o, r = rng(Math.floor(o.seed * 9973) + 53);
   const sw = W - 0.3, sz = -D + 0.2, sd = 0.34, step = light ? 1.35 : 1, cm = (c0 + c1) / 2, cl = c1 - c0;
   let steam: [number, number, number] | null = null;
@@ -221,7 +221,8 @@ export function shopFit(g: Geo, o: { wide: number; deep: number; c0: number; c1:
   const wood = r.chance(0.5) ? DARK : TEA;
   col(g, wood).surf(S.timber).box(sw, 0.78, sd + 0.08, 0, 0.39, sz + 0.04, NY | NZ);
   if (!light) for (let x = -sw / 2 + 0.5; x < sw / 2 - 0.2; x += 0.62) col(g, wood, 0.55).box(0.03, 0.62, 0.006, x, 0.4, sz + 0.04 + (sd + 0.08) / 2 + 0.002, FRONT);
-  const boards = trade === 'clocks' || trade === 'barber' ? [] : trade === 'drawers' ? [2.04] : [0.8, 1.42, 2.04];
+  const kitchen = o.kitchen && trade === 'food';
+  const boards = kitchen || trade === 'clocks' || trade === 'barber' ? [] : trade === 'drawers' ? [2.04] : [0.8, 1.42, 2.04];
   col(g, wood, 1.25);
   for (const y of boards) if (y > 0.8) g.box(sw, 0.04, sd, 0, y - 0.02, sz, NZ);
   if (boards.length > 1) for (const x of [-sw / 2 + 0.025, 0, sw / 2 - 0.025]) g.box(0.05, 1.9, sd, x, 0.78 + 0.95, sz, NZ | NY);
@@ -263,8 +264,10 @@ export function shopFit(g: Geo, o: { wide: number; deep: number; c0: number; c1:
     if (pale) { g.color(0.12, 0.12, 0.13).surf(S.bareMetal).box(0.2, 0.08, 0.11, c1 - 0.5, top + 0.04, cz, NY).box(0.14, 0.03, 0.03, c1 - 0.5, top + 0.15, cz); }
     else g.color(0.5, 0.42, 0.14).surf(S.timber).box(1, 0.012, 0.035, c1 - 0.7, top + 0.006, cz + 0.1, NY);
   } else if (trade === 'food') {
-    row(0.8, 0.36, (x, v) => { for (let j = 0, n = r.int(2, 4); j < n; j++) g.color(0.56, 0.53, 0.46).surf(S.tile).cyl(0.09, 0.12, 0.05, 6, x, v + j * 0.045, sz, 'y', false); });
-    jars(1.42); tins(2.04);
+    if (!kitchen) {
+      row(0.8, 0.36, (x, v) => { for (let j = 0, n = r.int(2, 4); j < n; j++) g.color(0.56, 0.53, 0.46).surf(S.tile).cyl(0.09, 0.12, 0.05, 6, x, v + j * 0.045, sz, 'y', false); });
+      jars(1.42); tins(2.04);
+    }
     // The pot on its ring, steamers, bowls and the cook's tools.
     const px = c0 + 0.42;
     g.color(0.1, 0.1, 0.1).surf(S.bareMetal).cyl(0.24, 0.24, 0.1, 8, px, top, cz, 'y', false);

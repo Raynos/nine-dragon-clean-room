@@ -4,6 +4,7 @@ import { Geo, S, V3, xform, type KitChunk, type Look } from './index';
 import { HATCH_REACH, shopApron, type Trade } from './street-plan';
 import { shopFit, type Trade as Stock } from './wares';
 import { HATCH, worktop } from './worktop';
+import { kitchen, kitchenEnds } from './street-kitchen';
 import { repairShop } from './signal-shop';
 
 const FIT: Record<Trade, { sign: string; stock: Stock | null; paint: number; cool?: boolean }> = {
@@ -74,7 +75,7 @@ function dumplings(g: Geo, x: number, z: number, top: number): void {
 
 export interface ShopSpace {
   id: Trade; x: number; y: number; wall: number; yaw: number; width: number; depth: number;
-  counterX: number; counterZ: number; recess?: number;
+  counterX: number; counterZ: number; recess?: number; kitchen?: boolean;
 }
 
 export function streetShop(look: Look, chunk: KitChunk, s: ShopSpace, Y: number, detail: Geo, cloth: Geo): void {
@@ -102,7 +103,7 @@ export function streetShop(look: Look, chunk: KitChunk, s: ShopSpace, Y: number,
   for (let i = 0; i < 5; i++) g.hex(0x858581).surf(S.bareMetal).box(width - 0.4, 0.075, 0.13, 0, 2.85 + i * 0.084, 0.05);
   if (fit.stock) {
     const steam = shopFit(g, { wide: width - 0.37, deep: depth - 0.19, c0: cm - len / 2, c1: cm + len / 2,
-      cz, top: 0.94, trade: fit.stock, seed: Math.abs(x * 0.31) % 1, light: phone });
+      cz, top: 0.94, trade: fit.stock, seed: Math.abs(x * 0.31) % 1, light: phone, kitchen: s.kitchen });
     if (steam) {
       look.air.addSteam(wx(steam[0], steam[2]), base + steam[1], wz(steam[0], steam[2]), 0.64);
       dumplings(g, cm + 0.65, cz + 0.095, 0.94);
@@ -136,10 +137,25 @@ export function streetShop(look: Look, chunk: KitChunk, s: ShopSpace, Y: number,
   }
   word(fit.sign, 0, 2.98, apron + 0.07, id === 'noodles' ? 0.72 : 0.53);
   if (id === 'noodles') {
+    if (s.kitchen) {
+      kitchen(g, depth, phone);
+      light(-2.21, 1.872, -depth+.993, 3.18, 2.24);
+      look.air.addSteam(wx(-1.686, .574-depth), base+1.543, wz(-1.686, .574-depth), .288);
+    }
+    if (s.kitchen || recess > 0) {
+      kitchenEnds(g, width, depth, recess, phone, (key, u, v, w, turn, h) =>
+        look.sign(chunk, key, xform(wx(u,w),base+v,wz(u,w),yaw+turn),h,{depth:.033,gain:.44,lamp:false}));
+      light(-width / 2 + 1.02, 2.244, -(depth-.74+recess)*.5, 3.12, 2.91);
+    }
     for (const [u, w, angle] of [[-1.86, 1.83, -0.06], [-0.98, 1.87, 0.16], [0.33, 1.78, -0.12]]) {
       chunk.add('stool', xform(wx(u, w), base + 0.03, wz(u, w), angle + yaw), 0.38);
     }
-    word('hot-soup', width / 2 - 1.22, 1.82, 0.15, 0.54);
+    const soup = width / 2 - 1.22;
+    for (const u of [soup-.289,soup+.289]){
+      g.hex(0x4b392a).surf(S.bareMetal).box(.021,.893,.037,u,2.534,.148);
+      g.hex(0xc08746).surf(S.gold).box(.072,.093,.087,u,2.082,.15);
+    }
+    word('hot-soup', soup, 1.82, 0.15, 0.54);
     for (let i = 0; i < 3; i++) chunk.add('crate', location(width / 2 - 0.62, i * 0.32 + 0.03, 0.42), i * 0.24, { tint: [0.8, 0.33, 0.06] });
   }
   if (id === 'mei') {

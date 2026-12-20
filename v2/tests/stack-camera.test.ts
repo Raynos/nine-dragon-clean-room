@@ -72,6 +72,23 @@ it('keeps the portrait melee lens in front of the noodle counter at the first st
   expect(camera.eye.z,JSON.stringify(camera.eye)).toBeGreaterThan(-30.76);
 });
 
+it('keeps the kitchen and stock shelves behind the camera while looking back at the road', () => {
+  for(const shop of STREET.shops){
+    const {x,y,id,out:face,wall,depth}=shop;
+    const at=world.nav.nearest({x:x-.61*face,y,z:wall-face*(depth-1.526)},.72)!;
+    const feet={...at,y:at.y+.032}, back=wall-face*depth;
+    for(const ratio of aspect)for(const rise of [0,.41]){
+      const lens=new SpringCamera(world.phys);
+      lens.shot.rise=rise;
+      lens.yaw=(face>0?-Math.PI:0)+.12;
+      lens.pitch=.016;
+      for(let i=0;i<15;i++)lens.update(.06,feet,ratio);
+      const label=JSON.stringify({feet,id,ratio,rise,eye:lens.eye});
+      expect(face*(lens.eye.z-back),label).toBeGreaterThan(id==='radio'?.858:id==='noodles'?.96:.6);
+    }
+  }
+});
+
 it('clears the riser, stair lamps, window drips and projecting sign on the radio climb', () => {
   const {nav,phys}=world;
   const [,sx,sy,,height,reach]=TEA_BLADE;
