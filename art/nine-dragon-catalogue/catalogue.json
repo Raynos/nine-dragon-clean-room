@@ -27064,7 +27064,11 @@
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-communal-oxbow-wok-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-communal-oxbow-wok-v2-2.webp",
+        "previews/ultra-communal-oxbow-wok-v2-3.webp",
+        "previews/ultra-communal-oxbow-wok-v2-4.webp"
+      ]
     },
     {
       "name": "Cloud Loom · overhead pedestrian bridge V2",
