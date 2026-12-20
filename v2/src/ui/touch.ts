@@ -87,10 +87,10 @@ export function touchControls(input: Input, show: boolean): (marked: boolean, ki
   // A finger belongs to the element it landed on until it lifts, so the layer hears all of it. No explicit
   // capture: touch has its own, and iOS throws when asked for a finger that has just gone.
   layer.addEventListener('pointerdown', (e) => {
-    if (e.pointerType === 'mouse') return;
+    if (e.pointerType === 'mouse' || input.blocked) return;
     e.preventDefault();
     const b = thumbs.layout.buttons.holster;
-    if (!input.blocked && !gesture && skills.length && Math.hypot(e.clientX - b.x, e.clientY - b.y) <= b.r + 4) {
+    if (!gesture && skills.length && Math.hypot(e.clientX - b.x, e.clientY - b.y) <= b.r + 4) {
       gesture = new TechniqueGesture(e.pointerId, thumbs.layout, e.clientX, e.clientY, performance.now());
       return;
     }
@@ -101,20 +101,18 @@ export function touchControls(input: Input, show: boolean): (marked: boolean, ki
     if (gesture?.id === e.pointerId) gesture.move(e.clientX, e.clientY);
     else thumbs.move(e.pointerId, e.clientX, e.clientY);
   });
-  for (const end of ['pointerup', 'pointercancel'] as const) addEventListener(end, (e) => {
-    if (gesture?.id !== e.pointerId) return thumbs.up(e.pointerId);
+  for (const end of ['pointerup', 'pointercancel', 'lostpointercapture'] as const) addEventListener(end, (e) => {
+    if (gesture?.id !== e.pointerId) return thumbs.up(e.pointerId, end !== 'pointerup');
     const hand = gesture;
     gesture = null;
-    if (end === 'pointercancel' || input.blocked) return;
+    if (end !== 'pointerup' || input.blocked) return;
     hand.move(e.clientX, e.clientY);
     if (!hand.open(performance.now())) return input.tap('holster');
     const pick = skills[hand.selected];
     if (pick && pick.wait <= 0) input.tap(pick.id);
   });
-  // a finger the page never sees lift (a call, the app switcher) must not stay down
-  const release = () => { gesture = null; thumbs.releaseAll(); };
-  addEventListener('blur', release);
-  document.addEventListener('visibilitychange', release);
+  // When a menu or the system takes control, an old finger must lift before it can claim a new action.
+  input.onLetGo = () => { gesture = null; thumbs.releaseAll(); };
   // Safari's own ideas for fingers: back from the edge, zoom, the long-press menu, text marks
   for (const ev of ['touchstart', 'touchmove', 'contextmenu'] as const) layer.addEventListener(ev, (e) => e.preventDefault(), { passive: false });
   for (const ev of ['gesturestart', 'dblclick']) document.addEventListener(ev, (e) => e.preventDefault(), { passive: false });

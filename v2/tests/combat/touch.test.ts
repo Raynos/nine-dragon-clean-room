@@ -78,6 +78,28 @@ describe('the buttons', () => {
     t.move(1, b.x - 30, b.y);
     expect(turned).toBe(-30);
   });
+  it('keeps jump held while another thumb steers, and discards both fingers on rotation', () => {
+    const held = new Set<string>(), cancelled: string[] = [];
+    let turned = 0;
+    const t = new Thumbs({
+      setTouchMove() {}, addTouchLook: (dx) => { turned += dx; },
+      set: (a, down) => void (down ? held.add(a) : held.delete(a)),
+      cancel: (a) => { held.delete(a); cancelled.push(a); },
+    }, thumbLayout(402, 874, UP));
+    const b = t.layout.buttons.jump;
+    t.down(1, b.x, b.y);
+    t.down(2, 250, 300);
+    t.move(1, b.x - 24, b.y);
+    t.move(1, b.x - 48, b.y);
+    t.move(2, 275, 300);
+    expect(turned).toBe(25);
+    expect(held.has('jump')).toBe(true);
+    t.resize(thumbLayout(874, 402, SIDE, true));
+    expect(held.size).toBe(0);
+    expect(cancelled).toEqual(['jump']);
+    t.move(2, 290, 300);
+    expect(turned).toBe(25);
+  });
   it('a tap is a cut at once; held on, the cut is followed by one heavy', async () => {
     const r = await ring({ level: 1 });
     r.hand.press('attack'); r.run(1.6); r.hand.release('attack');

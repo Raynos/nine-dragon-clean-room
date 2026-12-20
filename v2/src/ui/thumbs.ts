@@ -11,6 +11,7 @@ export interface ThumbSink {
   setTouchMove(x: number, y: number, active: boolean): void;
   addTouchLook(dx: number, dy: number): void;
   set(a: ThumbAction | 'sprint', down: boolean): void;
+  cancel?(a: ThumbAction | 'sprint'): void;
 }
 export interface Insets { top: number; right: number; bottom: number; left: number }
 export interface Disc { x: number; y: number; r: number }
@@ -106,6 +107,7 @@ export class Thumbs {
   /** the buttons that are there now */
   shown: readonly ThumbAction[] = ALWAYS;
   private fingers = new Map<number, { x: number; y: number; use: Use }>();
+  private lookId: number | null = null;
 
   constructor(private to: ThumbSink, layout: ThumbLayout) {
     this.layout = layout;
@@ -118,25 +120,30 @@ export class Thumbs {
     this.layout = layout;
     this.rest();
   }
-  /** which buttons are there. A thumb on one that goes away lets go of it, and turns the camera from then on. */
+  /** A disappearing button can become a look drag if no other finger is turning the camera. */
   show(list: readonly ThumbAction[]): void {
     this.shown = list;
-    for (const f of this.fingers.values()) {
+    for (const [id, f] of this.fingers) {
       const a = f.use.for;
       if (a === 'stick' || a === 'look' || list.includes(a)) continue;
-      this.to.set(a, false);
-      f.use = { for: 'look' };
+      this.up(id, true);
+      if (this.lookId === null) {
+        f.use = { for: 'look' };
+        this.fingers.set(id, f);
+        this.lookId = id;
+      }
     }
   }
   uses(a: Use['for']): boolean { return [...this.fingers.values()].some((f) => f.use.for === a); }
 
   down(id: number, x: number, y: number): void {
-    if (this.fingers.has(id)) this.up(id);
+    if (this.fingers.has(id)) this.up(id, true);
     const use = this.useAt(x, y);
     if (!use) return;
     this.fingers.set(id, { x, y, use });
     if (use.for === 'stick') { this.base.x = x; this.base.y = y; this.push(x, y); }
-    else if (use.for !== 'look') this.to.set(use.for, true);
+    else if (use.for === 'look') this.lookId = id;
+    else this.to.set(use.for, true);
   }
   private useAt(x: number, y: number): Use | null {
     for (const a of this.shown) {
@@ -156,7 +163,8 @@ export class Thumbs {
     if (u.for === 'stick') return this.push(x, y);
     // a thumb that stays on a button (jump, held for the umbrella) still turns the camera
     if (u.for !== 'look' && !u.turning) { u.turning = Math.hypot(x - u.x0, y - u.y0) > SLOP; return; }
-    this.to.addTouchLook(dx, dy);
+    if (this.lookId === null) this.lookId = id;
+    if (this.lookId === id) this.to.addTouchLook(dx, dy);
   }
   private push(x: number, y: number): void {
     let dx = x - this.base.x, dy = y - this.base.y, l = Math.hypot(dx, dy);
@@ -176,14 +184,22 @@ export class Thumbs {
     this.sprint = on;
   }
 
-  up(id: number): void {
+  up(id: number, cancelled = false): void {
     const f = this.fingers.get(id);
     if (!f) return;
     this.fingers.delete(id);
-    if (f.use.for === 'stick') { this.to.setTouchMove(0, 0, false); this.setSprint(false); this.rest(); }
-    else if (f.use.for !== 'look') this.to.set(f.use.for, false);
+    if (this.lookId === id) this.lookId = null;
+    if (f.use.for === 'stick') {
+      this.to.setTouchMove(0, 0, false);
+      this.sprint = false;
+      this.release('sprint', cancelled);
+      this.rest();
+    } else if (f.use.for !== 'look') this.release(f.use.for, cancelled);
   }
-  releaseAll(): void { for (const id of [...this.fingers.keys()]) this.up(id); }
+  releaseAll(): void { for (const id of this.fingers.keys()) this.up(id, true); }
+  private release(a: ThumbAction | 'sprint', cancelled: boolean): void {
+    if (cancelled && this.to.cancel) this.to.cancel(a); else this.to.set(a, false);
+  }
   private rest(): void {
     this.base.x = this.layout.rest.x; this.base.y = this.layout.rest.y;
     this.knob.x = this.knob.y = 0;
