@@ -45,6 +45,12 @@ The camera hid the moving Courier for 31 frames. The bow was still returning fro
 
 All nine pilot warnings were on the evacuation route. The Courier had covered 56–67 m before each report. The pilot compared the distance to a new destination with its best distance to the previous switch. In `e0467c0e` it starts a new comparison as the activity instruction changes. A regression follows the evacuation from the release to the families, then withholds movement for 13 seconds to check that a real stop still reports the Ward instruction. The measurements above predate that change.
 
+## Above the fight in West Market
+
+The camera contact at 1,466.917 seconds was with the silk bolt at x = −88, z = 68.72. The Courier was planted at (−87.613, 250.736, 65.929), halfway through a draw cut. A raised shoulder left a few millimetres of space below the canopy. The camera treated any stop closer than a centimetre as a piece of cloth the lens was already inside. That let the arm extend through the bolt.
+
+On the same physical street with the same yaw and pitch, the old probe wanted to rise to 258.895 m. The new test sweeps the shoulder through 31 heights in 1 mm steps. At each height it checks both the predicted view and the moving lens. Both stay below 253.947 m with their lens volumes clear. The escape rule now checks for an actual overlap. The [regression](../../../v2/tests/stack-camera.test.ts) reproduces the geometry of the fight. A new uninterrupted phone run can still expose other camera angles.
+
 ## Reproduce
 
 Build and serve one production snapshot. The browser tool uses the game’s Stranger pilot from the opening frame. The driver supplies ordinary movement axes, the same action inputs as the game, and its usual camera controls. The journey lets dialogue lines finish, steers explicitly at boarding and broadcast prompts, and continues by train and on foot after the ending if it reaches the credits before 30 minutes. It runs until both the browser and the game clock have advanced by 1,800 seconds and the main story is complete.

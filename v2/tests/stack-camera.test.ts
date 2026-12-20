@@ -44,6 +44,25 @@ it('places the eye over the Archive stairs and routes both dry walks above the w
   }
 });
 
+it('stays below the West Market silk as the fight lifts the shoulder past a hairline gap', () => {
+  const { phys } = world;
+  const feet = { x: -87.613, y: 250.736, z: 65.929 }, aspect = 402 / 874;
+  const camera = new SpringCamera(phys), check = { x: 0, y: 0, z: 0 };
+  camera.yaw = -9.072;
+  camera.pitch = -.891;
+  camera.shot.side = .7;
+  for (let i = -15; i <= 15; i++) {
+    // The shot rises through the last centimetre of space under the bolt.
+    camera.shot.rise = 1.483 + i * .001;
+    camera.probe(feet, aspect, camera.yaw, camera.pitch, check);
+    camera.update(1 / 30, feet, aspect, undefined, { x: 0, y: 1 });
+    for (const lens of [check, camera.eye]) {
+      expect(lens.y, JSON.stringify({rise:camera.shot.rise, lens})).toBeLessThan(253.947);
+      expect(phys.holds(M.lensRadius - .01, lens, G_VEIL)).toBe(false);
+    }
+  }
+});
+
 it('stays outside all six shop awnings with both shoulders across the road', () => {
   const {phys}=world, lens={x:0,y:0,z:0};
   for(const shop of STREET.shops) {

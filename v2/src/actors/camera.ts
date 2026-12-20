@@ -99,7 +99,11 @@ export class SpringCamera {
     // not behind a cloth or a shutter either (aboard, they go by); one that hangs on the hero's own head counts for nothing
     if (this.riding || open <= 0) return open;
     const veil = this.phys.sweepBall(M.lensRadius, p.x, p.y, p.z, dx, dy, dz, open, G_VEIL);
-    return veil < open && veil > GAP ? Math.max(0, veil - gap) : open;
+    if (veil >= open) return open;
+    // A raised shoulder can start millimetres below the silk. Only ignore
+    // a close stop when the lens already starts inside the hanging cloth.
+    if (veil <= GAP && this.phys.holds(M.lensRadius - GAP, p, G_VEIL)) return open;
+    return Math.max(0, veil - gap);
   }
 
   private pivot(tall: boolean, rise = this.shot.rise): number { return (tall ? M.pivotTall : M.pivotWide) + rise + this.lift; }
