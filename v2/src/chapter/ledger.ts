@@ -40,6 +40,13 @@ export function retell(c: Chapter, id: string): string {
 
 export function streetLog(c: Chapter): string {
   const { signals, contracts, g } = c, job = contracts.current, notes = [];
+  if (g.log.flag('day-off')) {
+    const fishing = g.log.flag('day-fishing');
+    notes.push('Delivery book · Tomorrow’s page is crossed out in Shan’s hand. ' +
+      (fishing ? 'In the margin, two stick figures in Seven’s pickle bucket.' : 'At the bottom, in block letters, the word NO. Twice.'));
+    if (g.log.flag('day-pencil')) notes.push('Shan’s pencil · A short stub behind the spine of the book. Teeth marks in the paint.');
+    if (g.log.flag('day-towel')) notes.push('Pigeon Roofs · A blue towel still hangs in his sister’s window.');
+  }
   if (g.log.flag('switch-seen')) notes.push(g.log.flag('switch-lit')
     ? (g.log.flag('switch-peace') ? 'Switch House · You isolated the rail from the vent. The homes are lit.' : 'Switch House · The line is back on. The test circuit is ready.')
     : 'Switch House · Follow the double flash under the goods yard. Divert the feeder to the lift.');

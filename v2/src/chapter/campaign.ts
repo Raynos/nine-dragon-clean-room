@@ -8,7 +8,7 @@ function actor(id: PersonId, at: Where, ...chat: Person['chat']): Person {
   return { id, at, name: VOICES[id].name, chat };
 }
 export const CAST: Person[] = [
-  actor('shan', 'dragon-gate-square:spawn', { say: ['shan.deal', 'you.off', 'shan.sleep'] }),
+  actor('shan', 'dragon-gate-square:spawn'),
   actor('qiao', 'dragon-gate-square:qiao'),
   actor('mei', 'dragon-gate-square:mei', { flag: 'shot', say: ['mei.after'] }, { say: ['mei.clue'] }),
   actor('seven', 'dragon-gate-square:seven', { say: ['seven.before'] }),

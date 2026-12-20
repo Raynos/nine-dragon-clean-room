@@ -25,7 +25,7 @@ import { Laundry } from './laundry';
 import { Carriage } from './carriage';
 import { Contracts } from './contracts';
 import { SwitchPuzzle } from './switch';
-import { Partner } from './shan';
+import { Partner, PROMISE_FLAGS } from './shan';
 import { districtShops } from './vendors';
 import { Challenges } from './challenges';
 import { SteamClimb } from './steam';
@@ -33,7 +33,7 @@ import { COLLECTOR, squareShutter, storyWave } from './encounters';
 
 export type Offer = (at: Vec, reach: number, label: string, action: () => void,
   options?: { small?: boolean; hold?: number }) => void;
-export const MEMORY = [...FISH_PUMP_FLAGS, ...ESCAPE_FLAGS, ...DEFENSE_FLAGS, ...HEAT_FLAGS, ...HAWK_FLAGS, ...BATTERY_FLAGS, ...SHOE_FLAGS, ...ARCHIVE_FLAGS, ...SURGERY_FLAGS, ...TROLLEY_FLAGS, 'brace', ...STEPS_FIRE_FLAGS, ...KITE_FLAGS, ...POLE_FLAGS, ...STATION_FLAGS, ...HUNT_FLAGS, ...FIND_FLAGS, ...SIGNAL_FLAGS, 'mei-safe', 'shan-fm', 'shan-roof', 'shan-climb', 'shan-seven', 'shan-wrist',
+export const MEMORY = [...PROMISE_FLAGS, ...FISH_PUMP_FLAGS, ...ESCAPE_FLAGS, ...DEFENSE_FLAGS, ...HEAT_FLAGS, ...HAWK_FLAGS, ...BATTERY_FLAGS, ...SHOE_FLAGS, ...ARCHIVE_FLAGS, ...SURGERY_FLAGS, ...TROLLEY_FLAGS, 'brace', ...STEPS_FIRE_FLAGS, ...KITE_FLAGS, ...POLE_FLAGS, ...STATION_FLAGS, ...HUNT_FLAGS, ...FIND_FLAGS, ...SIGNAL_FLAGS, 'mei-safe', 'shan-fm', 'shan-roof', 'shan-climb', 'shan-seven', 'shan-wrist',
   'thread-seen', 'thread-grip', 'switch-lit', 'ladder', 'heard-collector', 'price-wave-one', 'price-wave-two'] as const;
 
 /** One instance belongs to one save. Absolutely no wall-clock timers. */
@@ -180,6 +180,7 @@ export class Chapter {
   }
   offer(add: Offer): void {
     const { g } = this;
+    this.shan.offer(add);
     this.kite.offer(add);
     this.shoes.offer(add);
     this.trolley.offer(add);

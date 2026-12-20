@@ -4,7 +4,23 @@ import { angDiff } from '../core/rng';
 import type { Game } from '../game/game';
 import { M } from '../metrics';
 import type { PersonId } from '../quests/people';
+import type { Beat } from '../quests/types';
+import type { Offer } from './chapter';
 import type { ChapterLine } from './dialogue';
+
+export const PROMISE_FLAGS = ['day-fishing','day-no','day-off','day-reminder','day-shoe','day-towel','day-pencil'];
+const replies = {
+  choose: [
+    { say:'you.fishing', flag:'day-fishing', then:['shan.pier','you.bucket','shan.bucket'] },
+    { say:'you.nothing', flag:'day-no', then:['shan.again','you.again','shan.good'] },
+  ],
+} satisfies Beat;
+const promise: Beat[] = [
+  'shan.book','you.ear','shan.other-ear','you.book','shan.line','you.jobs','shan.blank',
+  'shan.deal','you.off','shan.sleep','you.sunrise','shan.door',replies,
+  'you.knocking','shan.knock','you.beside','shan.beside',
+];
+const shoe: ChapterLine[] = ['shan.breather','you.shoe','shan.seam','you.tooth','shan.fare','you.home','shan.blue'];
 
 const dist = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 const hidden = { x: -1000, y: -5000, z: -1000 };
@@ -24,6 +40,39 @@ export class Partner {
       g.folk.put('shan', { x: p.x + 2.2, y: p.y, z: p.z + 1.25 }, Math.PI / 2);
       const at = g.at('dragon-gate-square:qiao');
       g.folk.put('qiao', { x: at.x, y: at.y, z: at.z - 1.5 }, 0);
+    }
+  }
+  /** Talk on the walk or when they choose to take the table. The delivery
+   * remains untouched if they talk on the street. A saved answer can be
+   * replayed after an interruption without asking the question again. */
+  conversation(table: boolean): { lines: Beat[]; flag: string } | null {
+    const {log,hero}=this.g;
+    if (this.gone || log.flag('shot')) return null;
+    if (!log.flag('day-off')) {
+      const answered=log.flag('day-fishing') || log.flag('day-no');
+      return {lines: answered ? promise.slice(promise.indexOf(replies)) : promise, flag:'day-off'};
+    }
+    if (table) return null;
+    if (!log.flag('day-shoe') && this.onRoof(hero.pos)) return {lines:shoe,flag:'day-shoe'};
+    if (!log.flag('day-reminder')) return {lines:[log.flag('day-fishing')?'shan.remind-boat':'shan.remind-no'],flag:'day-reminder'};
+    return null;
+  }
+  private onRoof(p:Vec) { return p.y>261 && p.x<-50 && p.z<-19; }
+  /** Only the Courier speaks on a return visit. The two details stay
+   * discoverable after the ending, whether the player tracked a side job or not. */
+  offer(add:Offer):void {
+    const g=this.g, {log}=g;
+    if (!log.flag('shot') || !log.flag('day-off') || !log.flag('bounty')) return;
+    if (!log.flag('day-pencil')) add(g.at('dragon-gate-square:qiao'),2.65,'Pick up Shan’s pencil',()=>{
+      log.raise('day-pencil');
+      g.bark('you.pencil');
+      g.bark(log.flag('day-fishing')?'you.page-boat':'you.page-no');
+      g.say('Shan’s pencil · Delivery book',2.5);
+    },{hold:.42});
+    if (log.flag('day-shoe') && !log.flag('day-towel') && this.onRoof(g.hero.pos)) {
+      add(g.at('dragon-gate-square:radio'),3.8,'Look for the blue towel',()=>{
+        log.raise('day-towel'); g.bark('you.empty');
+      },{small:true});
     }
   }
   remove(): void {

@@ -553,12 +553,21 @@ export class Game {
       if (g.do === 'talk') { const b = this.folk.of(g.to); offer(b.pos, TALK, `Talk to ${b.person.name}`, () => this.open(g.to, g.say, () => this.log.talked(quest, step))); }
       if (g.do === 'shop') { const b = this.folk.of(g.to); offer(b.pos, TALK, `Buy from ${b.person.name}`, () => this.trade(g.to, b.person.name, SELLERS[g.to] ?? [])); }
       if (this.chapter && g.do === 'use' && g.at === 'dragon-gate-square:radio') continue;
-      if (g.do === 'use' || g.do === 'carry') offer(this.at(g.do === 'use' ? g.at : g.to), USE, g.verb, () => { if (g.do === 'use' && g.read) this.say(g.read, 6); this.log.used(quest, step); }, { hold: g.do === 'use' ? g.hold : 0 });
+      if (g.do === 'use' || g.do === 'carry') offer(this.at(g.do === 'use' ? g.at : g.to), USE, g.verb, () => { if (g.do === 'use' && g.read) this.say(g.read, 6);
+        const promise = g.do==='use' && g.at==='dragon-gate-square:qiao' && this.chapter?.shan.conversation(true);
+        if (promise) this.open('shan',promise.lines,()=>{ this.log.raise(promise.flag); this.log.used(quest,step); });
+        else this.log.used(quest, step); }, { hold: g.do === 'use' ? g.hold : 0 });
     }
     if (known(STALL)) offer(this.at(STALL), USE, 'See what the smith has', () => this.trade(null, 'The smith', ['edge']), { small: true });
     // (nothing to say while they learn the hook: the one thing on the screen is the hook)
     const asks = this.log.tracked()?.step.goal, waits = asks?.do === 'talk' ? this.folk.of(asks.to).pos : null;
     if (asks?.do !== 'hook') for (const { pos, person } of this.folk.bodies) {
+      if (this.chapter && person.id==='shan') {
+        const chat=this.chapter.shan.conversation(false);
+        if (chat) offer(pos,TALK-.5,chat.flag==='day-shoe'?'Rest with Shan':'Talk to Shan',
+          ()=>this.open('shan',chat.lines,()=>this.log.raise(chat.flag)),{small:true});
+        continue;
+      }
       const sells = this.log.isDone('covered-road') ? SELLERS[person.id] : undefined, say = person.chat.find((k) => !k.flag || this.log.flag(k.flag))?.say;
       // (whoever the story waits for stands beside a counter now and then: the counter can wait)
       if (sells && waits && Math.hypot(waits.x - h.x, waits.z - h.z) < 10) continue;

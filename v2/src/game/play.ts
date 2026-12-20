@@ -9,7 +9,7 @@ import * as THREE from 'three/webgpu';
 import type { SpringCamera } from '../actors/camera';
 import type { Mover } from '../actors/mover';
 import type { PageSound } from '../audio/page';
-import { linesAhead } from '../audio/voices/ahead';
+import { linesAhead, linesIn } from '../audio/voices/ahead';
 import { LINES, type LineId } from '../audio/voices/lines';
 import { fetchPlan, heldPlan } from '../city/held';
 import { AimHelp } from '../combat/aim';
@@ -381,13 +381,20 @@ export class Play {
       const escort = game.chapter?.contracts.escort;
       const person = [...game.folk.bodies, ...game.moments.people, ...(game.chapter?.blackout.people ?? []), ...(escort ? [escort] : [])].find((b) => b.person.id === w.who), foe = game.fight.foes.find((f) => f.alive && f.awake);
       const here = w.who === 'courier' || w.who === 'ma' && w.through ? null : person && near(person.pos, this.s.hero.pos) ? () => ({ x: person.pos.x, y: person.pos.y + 1.5, z: person.pos.z }) : !person && foe ? () => foe.chest : null;
+      // The same spacing answers from the carriage glass at the end.
+      if (w.id==='you.beside' && game.chapter) {
+        const palm = game.folk.of('shan').pos;
+        for (const delay of [0,.3]) this.s.sound.audio.play('pane_tap',{pos:{...palm,y:palm.y+1},delay});
+      }
       // (a line the voices do not know yet is read at a reader's pace)
       return w.id in LINES ? teller.say(w.id as LineId, here) : w.secs;
     };
     game.hush = () => teller.hush();
     const ahead = (): void => {
       const { save, quests } = game.log, first = game.log.tracked()?.quest.id;
-      teller.ahead(linesAhead(quests, Object.entries(save.on).map(([id, step]) => ({ id, step })).sort((a, b) => Number(b.id === first) - Number(a.id === first)), save.done));
+      const next = linesAhead(quests, Object.entries(save.on).map(([id, step]) => ({ id, step })).sort((a, b) => Number(b.id === first) - Number(a.id === first)), save.done);
+      const welcome = game.chapter?.shan.conversation(true);
+      teller.ahead(welcome ? [...linesIn(welcome.lines),...next] : next);
     };
     game.on((e) => { if (e.type === 'step') ahead(); if (e.type === 'soon') teller.next(e.lines.filter((l) => l in LINES) as LineId[]); });
     ahead();
