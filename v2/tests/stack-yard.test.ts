@@ -10,6 +10,30 @@ async function yard() {
 }
 
 describe('Tower Yard', () => {
+  it('boards the retired coach, walks through its cabin and climbs onto its roof', async () => {
+    const place = await yard();
+    const bot = new Bot(place, { x: 77.05, y: 255.08, z: 44.91 });
+    const h = bot.hero;
+    bot.stick(0, 1);
+    expect(bot.run(2, () => h.pos.z > 49.32), JSON.stringify(h.pos)).toBe(true);
+    expect(h.pos.y).toBeCloseTo(255.68, 1);
+    bot.stick(0, -1);
+    expect(bot.run(2, () => h.pos.z < 44.41), JSON.stringify(h.pos)).toBe(true);
+    bot.stick(0, 0);
+    bot.run(0.4);
+    const eye = h.eye;
+    bot.look.yaw = Math.atan2(eye.x - 79.73, eye.z - 47.69);
+    bot.look.pitch = Math.atan2(259.207 - eye.y, Math.hypot(eye.x - 79.73, eye.z - 47.69));
+    bot.stick(0.56, 0.82);
+    bot.run(0.19);
+    bot.stick(0, 0);
+    expect(h.hook?.id).toBe('coach-roof');
+    bot.pad.tap('grapple');
+    bot.run(2);
+    expect(h.pos.y).toBeCloseTo(259, 1);
+  });
+
+
   it('links both stairs to a single usable fighting roof', async () => {
     const place = await yard();
     const bot = new Bot(place, { x: 63.31, y: 255.08, z: 28 });
