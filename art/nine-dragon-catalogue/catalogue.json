@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T18:00:47.306551+00:00",
+  "updated": "2026-12-20T18:03:05.313699+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -1060,10 +1060,10 @@
         "Taiping Ward"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical asset prototype; independent native near/mid validation; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-morning-willow-clinic",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -1076,10 +1076,10 @@
         "Taiping Ward"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical asset prototype; independent native near/mid validation; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-morning-willow-clinic",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -1092,10 +1092,10 @@
         "Taiping Ward"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical asset prototype; independent native near/mid validation; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-morning-willow-clinic",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -1156,10 +1156,10 @@
         "Taiping Ward"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical asset prototype; independent native near/mid validation; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-morning-willow-clinic",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -26833,9 +26833,35 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-silverfin-market",
       "preview": null,
       "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-morning-willow-clinic.wall-clock-ticket-fixture",
+      "name": "wall clock and ticket fixture",
+      "pack": "Morning Willow Clinic: Taiping Ward canonical interiors",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Independent validated prototype; not final quality approved",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-morning-willow-clinic",
+      "preview": null,
+      "acceptance": "Editable metric source, actual visual proof, near/mid and Khronos validation."
     }
   ],
   "packs": [
+    {
+      "name": "Morning Willow Clinic: Taiping Ward canonical interiors",
+      "desc": "Four exact pending Taiping Ward level 4–5 assets plus one new clock/ticket fixture: registration counter, queue bench, layered hatch and sealed medicine display. Ten deterministic near/mid GLBs, 53,534→20,286 triangles; native and Khronos validation, actual hatch/seat aperture checks, corrected registration sign detail. Static fictional art.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-morning-willow-clinic",
+      "status": "canonical target remaster / source checkpoint",
+      "preview": "previews/ultra-morning-willow-clinic-1.webp",
+      "morePreviews": [
+        "previews/ultra-morning-willow-clinic-2.webp"
+      ]
+    },
     {
       "name": "Silverfin Morning Market: fishmonger display",
       "desc": "Five original wet market props ×2 LOD: true slatted stand, two sculpted edible fish in enamel trays, actual woven basket, glazed ice crock and illustrated price board. 68,946→19,078 triangles; all ten deterministic native/Khronos passes; fish contact within 0.31 mm; real slot and basket openings. Static decorative food props.",
@@ -26843,7 +26869,8 @@
       "status": "quality remaster / source checkpoint",
       "preview": "previews/ultra-silverfin-market-1.webp",
       "morePreviews": [
-        "previews/ultra-silverfin-market-2.webp"
+        "previews/ultra-silverfin-market-2.webp",
+        "previews/ultra-silverfin-market-3.webp"
       ]
     },
     {
@@ -26854,7 +26881,9 @@
       "preview": "previews/ultra-verdigris-dragon-vein-1.webp",
       "morePreviews": [
         "previews/ultra-verdigris-dragon-vein-2.webp",
-        "previews/ultra-verdigris-dragon-vein-3.webp"
+        "previews/ultra-verdigris-dragon-vein-3.webp",
+        "previews/ultra-verdigris-dragon-vein-4.webp",
+        "previews/ultra-verdigris-dragon-vein-5.webp"
       ]
     },
     {
