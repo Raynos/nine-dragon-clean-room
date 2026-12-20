@@ -14,6 +14,7 @@ import { ScenePlayer, type SceneLens } from '../scene/player';
 import { ARRIVAL, ARRIVAL_SPEECH, FILMS, LUNCH, SLEEVE, CHECK } from './direction';
 import { EVICTION, MARKS, KNIFE, SHEET } from './ward-scenes';
 import { Negative } from './negative';
+import { EndingProps, endingHands } from './ending-hands';
 import { orderHands } from './order-hands';
 import { THE_WHEEL, broadcast, BROADCASTS } from './ending-scenes';
 import { LAST_TUESDAY } from './order-scene';
@@ -30,6 +31,7 @@ export class ChapterScenes {
   readonly player: ScenePlayer;
   readonly page: ScenePage;
   readonly props: DeliveryProps;
+  readonly ending: EndingProps;
   private readonly print: Negative;
   warm: number | null = null;
   private id: SceneId | null = null;
@@ -48,6 +50,7 @@ export class ChapterScenes {
     });
     this.page = scenePage(this.player);
     this.print = new Negative(s.scene);
+    this.ending = new EndingProps(s.scene);
     this.props = new DeliveryProps(s.scene, courier);
     game.playScene = (id) => {
       if (!FILMS[id]) return false;
@@ -120,11 +123,13 @@ export class ChapterScenes {
   draw(dt: number, k: number, _feet: Vec, _lens: SceneLens): (ActorPose & { talk: number }) | null {
     const p = this.player, g = this.game, run = p.main;
     const poses = g.chapter!.staged;
+    this.ending.hide();
     if (run?.data.id !== 'the-negative') this.print.show();
     if (run) {
       const now = p.actors(k, this.s.sound.audio.latency);
       g.chapter!.staged = now;
       const t = run.t;
+      if (run.data.id === 'the-wheel' || run.data.id === 'the-last-car') endingHands(t, run.score, now, this.ending, g.rides, k);
       if (this.id) handoff(this.id, t, run.score, now);
       const speaker = run.score.lines.find((l) => t >= l.t - .1 && t <= l.end + .12)?.who;
       const actor = speaker && speaker !== 'courier' ? this.s.town?.view.actor(speaker) : this.courier;
