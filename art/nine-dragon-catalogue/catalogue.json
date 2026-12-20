@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T21:29:41.798797+00:00",
+  "updated": "2026-12-20T21:30:40.443710+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -888,10 +888,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "audit existing forms; remaster or extend; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/eighteen-steps",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-swallow-shuttle-handrail-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/eighteen-steps"
+      ]
     },
     {
       "id": "eighteen-steps.stair-shop-door",
@@ -26988,6 +26991,16 @@
   ],
   "packs": [
     {
+      "name": "Swallow Shuttle · Eighteen Steps handrail V2",
+      "desc": "Existing steep handrail geometry revised within original stairs bounds: 16 actual pierced leaf bays, shaped timber/bronze rails, original district plates and all 18 matched mount positions. Two native 33,308 / 10,476 triangle GLBs, 102/102 checks both, byte-identical rebuild and no validator diagnostics. Shown on original stair mesh; no gameplay integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-swallow-shuttle-handrail-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-swallow-shuttle-handrail-v2-1.webp",
+      "morePreviews": []
+    },
+    {
       "name": "Tide Listener · dragon gate stone relief V2",
       "desc": "Existing Dragon Gate Square relief re-sculpted into a coiling openwork moon-disk with continuous carved skull, whiskers, protruding jaw, pearl and raised scale rows. 504 near / 148 mid true scales, two 75,052 / 26,308 triangle GLBs, nine draws. 846 of 1,948 near interior test rays pass true pierced space, all 52 perimeter controls solid. Native validation and original editable source; no city integration.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-listener-dragon-relief-v2",
@@ -26995,7 +27008,9 @@
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-tide-listener-dragon-relief-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-tide-listener-dragon-relief-v2-2.webp"
+      ]
     },
     {
       "name": "Shoreline 0247 · exterior AC V2",
@@ -30796,5 +30811,22 @@
       "morePreviews": []
     }
   ],
-  "integrationHandoff": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/handoff-index.json"
+  "integrationHandoff": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/handoff-index.json",
+  "verificationScenes": [
+    {
+      "name": "Old Street shopfronts · 23-model assembly test",
+      "desc": "Actual game-ready asset candidate GLBs reassembled in a separate Cycles scene. 23 unique pinned model variants, 113 placements, real open shop glazing, awnings, grille overlays, residential bays and street props. Matched player-height daylight and blue-hour views. Repetition and sparse street dressing still need work; this is not a playable scene or final renderer test. No increase in pack counts.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/verification-scenes/street-assembly-v1-source.zip",
+      "previews": [
+        {
+          "path": "previews/nine-street-assembly-dusk.webp",
+          "label": "Blue hour · matched camera"
+        },
+        {
+          "path": "previews/nine-street-assembly-day.webp",
+          "label": "Daylight · matched camera"
+        }
+      ]
+    }
+  ]
 }
