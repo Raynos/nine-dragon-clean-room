@@ -38,7 +38,7 @@ const WHO: Readonly<Record<string, { sex: number; age: number; height?: number }
   ling: { sex: 1, age: 19, height: 1.58 },
   pole: { sex: 0, age: 45, height: 2.05 }, hawk: { sex: 0, age: 35 }, mask: { sex: 0, age: 39 },
   visor: { sex: 0, age: 29, height: 1.82 },
-  guard: { sex: 0, age: 31 }, diver: { sex: 1, age: 34 }, tenant: { sex: 1, age: 65 },
+  guard: { sex: 0, age: 31 }, diver: { sex: 1, age: 34 }, tenant: { sex: 1, age: 65 }, boy: { sex: 0, age: 9, height: 1.16 },
   seven: { sex: 1, age: 64 }, pang: { sex: 0, age: 55 }, yee: { sex: 0, age: 74 }, ho: { sex: 0, age: 54 }, chow: { sex: 0, age: 45 }, ma: { sex: 1, age: 55 },
   porter: { sex: 0, age: 63 }, onlooker: { sex: 1, age: 56 },
   lau: { sex: 0, age: 78 }, mrs: { sex: 1, age: 74 }, ping: { sex: 1, age: 33 }, guo: { sex: 0, age: 64 }, fei: { sex: 0, age: 65 }, bo: { sex: 0, age: 56 }, jun: { sex: 0, age: 48 },
