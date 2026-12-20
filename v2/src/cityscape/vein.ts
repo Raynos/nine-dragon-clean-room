@@ -15,6 +15,8 @@ import { legends } from './plates';
 import { compression, patchwork, pipeGate } from './works';
 import { heatNetwork, indicator, dialAngle } from './heat-network';
 import { boilerRooms, drumFittings } from './boiler-rooms';
+import { pumpFrame, ReturnPump } from './return-pump';
+import { mainBridge } from './main-bridge';
 import { hookEye, ivy } from './yard';
 
 const PI = Math.PI, RED = 0xae2e1b, BRASS = 0xb48849, INK = 0x272628, RUST = 0x6b3925;
@@ -189,16 +191,20 @@ export class Vein {
   private readonly vents: Plumes;
   private readonly controls: Pressure;
   private readonly needle: THREE.Mesh;
+  private readonly pump: ReturnPump;
   constructor(scene:THREE.Scene, private readonly phone:boolean, noise: THREE.Texture = bakeNoise()) {
     this.group.name = 'Dragon Vein';
     this.iron = enamel(noise);
     this.needle = indicator(this.iron.m);
     this.group.add(this.needle);
+    this.pump = new ReturnPump(this.group,this.iron.m,phone);
     const row = new Geo(), works = new Geo(), mains = new Geo();
     street(row,phone); pipeGate(row,phone);
     heatNetwork(row,phone);
     vessels(works,phone); compression(works,phone); boilerRooms(works,phone);
     gallery(mains,phone); patchwork(mains,phone);
+    pumpFrame(mains,phone);
+    mainBridge(mains,phone);
     for(const g of [row,works,mains]) this.group.add(streetSet(g.build(),this.iron.m));
     this.vents = new Plumes(this.iron.m,noise,phone);
     this.controls = new Pressure(this.iron.m,phone);
@@ -223,6 +229,7 @@ export class Vein {
     this.iron.pulse.value = seconds * 3.257;
     this.iron.pressure.value = surge.phase==='active' ? 1.422 : surge.phase==='warning' ? 1.137 : .719;
     this.needle.rotation.z = dialAngle(seconds,heat,surge);
+    this.pump.update(eye,seconds);
     this.vents.update(seconds,hawk,surge,pursuit,purge,vents);
     this.controls.update(seconds,heat,surge,vents);
   }

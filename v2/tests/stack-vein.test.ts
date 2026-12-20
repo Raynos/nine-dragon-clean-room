@@ -2,12 +2,54 @@ import { expect, it } from 'vitest';
 import { Box3, Triangle, Vector3 } from 'three/webgpu';
 import { dialAngle, heatNetwork } from '../src/cityscape/heat-network';
 import { boilerRooms } from '../src/cityscape/boiler-rooms';
+import { mainBridge } from '../src/cityscape/main-bridge';
+import { PUMP, pumpFrame, stroke } from '../src/cityscape/return-pump';
 import { G_WORLD } from '../src/core/physics';
 import { StackCity } from '../src/ground/stack';
 import { Geo, V3 } from '../src/look/geo';
 import { GAUGE, ROW, rise, SUPPLY } from '../src/places/stack/heat-network';
+import { PRESSURE, pressureDraft } from '../src/places/stack/heat';
 import { PRACTICE } from '../src/places/stack/vein';
 import { Bot, rig } from './bot';
+
+function checkClear(g: Geo, clear: Box3[]) {
+  const at=(k:number)=>new Vector3().fromArray(g.pos,g.idx[k]*3);
+  for(let i=0;i<g.idx.length;i+=3) {
+    const t=new Triangle(at(i),at(i+1),at(i+2));
+    if(clear.some(b=>b.intersectsTriangle(t)))
+      throw Error('blocked by steelwork '+JSON.stringify(t));
+  }
+}
+
+it('keeps the crosshead on the guide and inside the barrel throughout the stroke', () => {
+  const heights = [];
+  for (let i=0; i<=360; i++) {
+    const {pin,lift,top,swing} = stroke(i*Math.PI/180);
+    expect(pin-Math.sin(swing)*PUMP.rod).toBeCloseTo(0,8);
+    expect(lift+Math.cos(swing)*PUMP.rod).toBeCloseTo(top,8);
+    heights.push(top);
+  }
+  expect(Math.min(...heights)).toBeCloseTo(PUMP.rod-PUMP.throw,6);
+  expect(Math.max(...heights)).toBeCloseTo(PUMP.rod+PUMP.throw,6);
+  expect(Math.min(...heights)+PUMP.crown).toBeGreaterThan(PUMP.bore);
+  expect(Math.max(...heights)+PUMP.crown).toBeLessThan(PUMP.cap);
+});
+
+it('spans the repair lanes without obstructing either relief jet', () => {
+  const clear=PRESSURE.routes.map(({at}) => {
+    const {x,z,r,y0,y1} = pressureDraft(at);
+    return new Box3(V3(x-r,y0,z-r),V3(x+r,y1,z+r));
+  });
+  clear.push(new Box3(V3(-9,190,42.4),V3(55,193.25,63)));
+  clear.push(new Box3(V3(8,210,49.5),V3(24,212.8,56.5)));
+  for (const phone of [true,false]) {
+    const g = new Geo();
+    pumpFrame(g,phone);
+    mainBridge(g,phone);
+    expect(g.triangleCount).toBeLessThan(phone ? 14000 : 18000);
+    checkClear(g,clear);
+  }
+});
 
 it('keeps the return line clear of the practice draft, main stair and condenser passage', () => {
   const {x,z}=PRACTICE;
@@ -24,12 +66,7 @@ it('keeps the return line clear of the practice draft, main stair and condenser 
     const g = new Geo();
     heatNetwork(g,phone);
     boilerRooms(g,phone);
-    const at=(k:number)=>new Vector3().fromArray(g.pos,g.idx[k]*3);
-    for(let i=0;i<g.idx.length;i+=3) {
-      const t=new Triangle(at(i),at(i+1),at(i+2));
-      if(clear.some(b=>b.intersectsTriangle(t)))
-        throw Error('blocked by return line '+JSON.stringify(t));
-    }
+    checkClear(g,clear);
   }
 });
 
