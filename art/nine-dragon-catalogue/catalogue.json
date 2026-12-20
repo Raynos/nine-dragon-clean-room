@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T17:20:59.010455+00:00",
+  "updated": "2026-12-20T17:26:18.646351+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -24399,9 +24399,331 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-night-stair-books",
       "preview": null,
       "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-cooks-shelf.cedar-rice-tub",
+      "name": "cedar rice tub",
+      "pack": "Cook’s Shelf: domestic kitchen containers",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Taiping Ward",
+        "Rooftop Town",
+        "Water Tower Village",
+        "Sparrow Town"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cooks-shelf",
+      "preview": null,
+      "acceptance": "Editable metric source, actual visual proof, map/LOD tests, attribution/provenance."
+    },
+    {
+      "id": "ultra-cooks-shelf.cloth-tied-jar",
+      "name": "cloth tied jar",
+      "pack": "Cook’s Shelf: domestic kitchen containers",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Taiping Ward",
+        "Rooftop Town",
+        "Water Tower Village",
+        "Sparrow Town"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cooks-shelf",
+      "preview": null,
+      "acceptance": "Editable metric source, actual visual proof, map/LOD tests, attribution/provenance."
+    },
+    {
+      "id": "ultra-cooks-shelf.spice-drawer",
+      "name": "spice drawer",
+      "pack": "Cook’s Shelf: domestic kitchen containers",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Taiping Ward",
+        "Rooftop Town",
+        "Water Tower Village",
+        "Sparrow Town"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cooks-shelf",
+      "preview": null,
+      "acceptance": "Editable metric source, actual visual proof, map/LOD tests, attribution/provenance."
+    },
+    {
+      "id": "ultra-cooks-shelf.ladle-rail",
+      "name": "ladle rail",
+      "pack": "Cook’s Shelf: domestic kitchen containers",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Taiping Ward",
+        "Rooftop Town",
+        "Water Tower Village",
+        "Sparrow Town"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cooks-shelf",
+      "preview": null,
+      "acceptance": "Editable metric source, actual visual proof, map/LOD tests, attribution/provenance."
+    },
+    {
+      "id": "ultra-cooks-shelf.enamel-tower",
+      "name": "enamel tower",
+      "pack": "Cook’s Shelf: domestic kitchen containers",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Taiping Ward",
+        "Rooftop Town",
+        "Water Tower Village",
+        "Sparrow Town"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cooks-shelf",
+      "preview": null,
+      "acceptance": "Editable metric source, actual visual proof, map/LOD tests, attribution/provenance."
+    },
+    {
+      "id": "ultra-jadefold-supper-house.heron-supper-plaque",
+      "name": "heron supper plaque",
+      "pack": "Jadefold Supper House: decorative lighting",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Tea Terraces",
+        "Pear Garden",
+        "Black Lotus",
+        "Glass Market",
+        "Studio Nine"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jadefold-supper-house",
+      "preview": "previews/ultra-jadefold-supper-house-heron-supper-plaque.webp",
+      "acceptance": "Editable metric source, actual visual proof, map/LOD tests, attribution/provenance."
+    },
+    {
+      "id": "ultra-jadefold-supper-house.willow-paper-cage",
+      "name": "willow paper cage",
+      "pack": "Jadefold Supper House: decorative lighting",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Tea Terraces",
+        "Pear Garden",
+        "Black Lotus",
+        "Glass Market",
+        "Studio Nine"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jadefold-supper-house",
+      "preview": "previews/ultra-jadefold-supper-house-willow-paper-cage.webp",
+      "acceptance": "Editable metric source, actual visual proof, map/LOD tests, attribution/provenance."
+    },
+    {
+      "id": "ultra-jadefold-supper-house.jade-scroll-bracket",
+      "name": "jade scroll bracket",
+      "pack": "Jadefold Supper House: decorative lighting",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Tea Terraces",
+        "Pear Garden",
+        "Black Lotus",
+        "Glass Market",
+        "Studio Nine"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jadefold-supper-house",
+      "preview": "previews/ultra-jadefold-supper-house-jade-scroll-bracket.webp",
+      "acceptance": "Editable metric source, actual visual proof, map/LOD tests, attribution/provenance."
+    },
+    {
+      "id": "ultra-jadefold-supper-house.hammered-tea-shade",
+      "name": "hammered tea shade",
+      "pack": "Jadefold Supper House: decorative lighting",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Tea Terraces",
+        "Pear Garden",
+        "Black Lotus",
+        "Glass Market",
+        "Studio Nine"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jadefold-supper-house",
+      "preview": "previews/ultra-jadefold-supper-house-hammered-tea-shade.webp",
+      "acceptance": "Editable metric source, actual visual proof, map/LOD tests, attribution/provenance."
+    },
+    {
+      "id": "ultra-jadefold-supper-house.sea-fan-celadon",
+      "name": "sea fan celadon",
+      "pack": "Jadefold Supper House: decorative lighting",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Tea Terraces",
+        "Pear Garden",
+        "Black Lotus",
+        "Glass Market",
+        "Studio Nine"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jadefold-supper-house",
+      "preview": "previews/ultra-jadefold-supper-house-sea-fan-celadon.webp",
+      "acceptance": "Editable metric source, actual visual proof, map/LOD tests, attribution/provenance."
+    },
+    {
+      "id": "ultra-rainfilm-materials.soot-fired-brick",
+      "name": "soot fired brick",
+      "pack": "Rainfilm: metric city PBR surface set",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Eighteen Steps",
+        "Rain Works",
+        "Taiping Ward",
+        "Furnace Ward",
+        "Hanging Wall",
+        "All districts"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "material maps",
+      "scope": "Original material bundle, not modeled geometry",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainfilm-materials",
+      "preview": null,
+      "acceptance": "Editable metric source, actual visual proof, map/LOD tests, attribution/provenance."
+    },
+    {
+      "id": "ultra-rainfilm-materials.celadon-crazed-tile",
+      "name": "celadon crazed tile",
+      "pack": "Rainfilm: metric city PBR surface set",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Eighteen Steps",
+        "Rain Works",
+        "Taiping Ward",
+        "Furnace Ward",
+        "Hanging Wall",
+        "All districts"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "material maps",
+      "scope": "Original material bundle, not modeled geometry",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainfilm-materials",
+      "preview": null,
+      "acceptance": "Editable metric source, actual visual proof, map/LOD tests, attribution/provenance."
+    },
+    {
+      "id": "ultra-rainfilm-materials.rainfilm-concrete",
+      "name": "rainfilm concrete",
+      "pack": "Rainfilm: metric city PBR surface set",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Eighteen Steps",
+        "Rain Works",
+        "Taiping Ward",
+        "Furnace Ward",
+        "Hanging Wall",
+        "All districts"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "material maps",
+      "scope": "Original material bundle, not modeled geometry",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainfilm-materials",
+      "preview": null,
+      "acceptance": "Editable metric source, actual visual proof, map/LOD tests, attribution/provenance."
+    },
+    {
+      "id": "ultra-rainfilm-materials.salt-painted-corrugation",
+      "name": "salt painted corrugation",
+      "pack": "Rainfilm: metric city PBR surface set",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Eighteen Steps",
+        "Rain Works",
+        "Taiping Ward",
+        "Furnace Ward",
+        "Hanging Wall",
+        "All districts"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "material maps",
+      "scope": "Original material bundle, not modeled geometry",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainfilm-materials",
+      "preview": null,
+      "acceptance": "Editable metric source, actual visual proof, map/LOD tests, attribution/provenance."
     }
   ],
   "packs": [
+    {
+      "name": "Rainfilm: metric city PBR surface set",
+      "desc": "Four original tileable city material families, 1024 and 512 embedded-compatible map tiers: soot brick, crazed celadon tile, wet/dry concrete, and weathered corrugated sheet. Physically scaled height (offline generated 16-bit), OpenGL tangent normal, packed AO/roughness/metallic and sRGB basecolor. Actual near Three.js material response on metric surfaces and spheres. These are four material targets, not four 3D props; no realtime water or PS5 claim.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainfilm-materials",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-rainfilm-materials-1.webp",
+      "morePreviews": [
+        "previews/ultra-rainfilm-materials-2.webp",
+        "previews/ultra-rainfilm-materials-3.webp",
+        "previews/ultra-rainfilm-materials-4.webp"
+      ]
+    },
+    {
+      "name": "Jadefold Supper House: decorative lighting",
+      "desc": "Five original decorative unlit fixtures ×2 LOD: Sea Fan celadon, hammered shade, carved jade scroll, willow paper cage and original heron motif plaque. 22,712→8,356 tris, ten byte-identical rebuilds, native imports and Khronos zero errors/warnings/infos. Original crackle, fibre, vein, woodgrain and hammered wear tiles. Three labeled actual photos.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jadefold-supper-house",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-jadefold-supper-house-1.webp",
+      "morePreviews": [
+        "previews/ultra-jadefold-supper-house-2.webp",
+        "previews/ultra-jadefold-supper-house-3.webp"
+      ]
+    },
+    {
+      "name": "Cook’s Shelf: domestic kitchen containers",
+      "desc": "Five original static kitchen details ×2 LOD: enamel canisters, cloth-tied jar, woven spice insert, curved ladle rail, cedar rice tub. 45,766→20,718 triangles, ten native reimports and Khronos zero errors/warnings, no degenerate faces. Added original tiled wood/glaze/cotton and corrected clasp geometry. Actual three labeled 1440px renders.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cooks-shelf",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-cooks-shelf-1.webp",
+      "morePreviews": [
+        "previews/ultra-cooks-shelf-2.webp",
+        "previews/ultra-cooks-shelf-3.webp"
+      ]
+    },
     {
       "name": "Night Stair Books: literary and writing objects",
       "desc": "Five original bookstore props ×2 LOD including uniquely bound book trio, folded illustrated fictional newspaper, bamboo easel, open brass mountain bookends, stone writing well and brush. 29,636→10,178 triangles, ten native Blender imports and zero validator errors/warnings or tiny faces. Actual imported material detail.",

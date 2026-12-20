@@ -1,0 +1,82 @@
+[
+  {
+    "id": "soot-fired-brick",
+    "description": "Soot-fired staggered brick and recessed mottled mortar",
+    "repeatMetersUV": [
+      1.6,
+      0.56
+    ],
+    "physicalHeightRangeMm": [
+      -0.45,
+      9.1167
+    ],
+    "normalConvention": "tangent OpenGL +Y",
+    "ormChannels": "R AO, G roughness, B metallic",
+    "mapTiers": [
+      1024,
+      512
+    ],
+    "provenance": "Original procedural periodic noise / authored material graph; no external imagery",
+    "scope": "Static PBR maps, no realtime wetness simulation"
+  },
+  {
+    "id": "celadon-crazed-tile",
+    "description": "Glazed celadon square tiles with periodic craze network",
+    "repeatMetersUV": [
+      1.2,
+      1.2
+    ],
+    "physicalHeightRangeMm": [
+      -0.1299,
+      5.3541
+    ],
+    "normalConvention": "tangent OpenGL +Y",
+    "ormChannels": "R AO, G roughness, B metallic",
+    "mapTiers": [
+      1024,
+      512
+    ],
+    "provenance": "Original procedural periodic noise / authored material graph; no external imagery",
+    "scope": "Static PBR maps, no realtime wetness simulation"
+  },
+  {
+    "id": "rainfilm-concrete",
+    "description": "Wet and dry worn concrete with regional roughness",
+    "repeatMetersUV": [
+      1.1,
+      1.1
+    ],
+    "physicalHeightRangeMm": [
+      -2.4843,
+      2.5193
+    ],
+    "normalConvention": "tangent OpenGL +Y",
+    "ormChannels": "R AO, G roughness, B metallic",
+    "mapTiers": [
+      1024,
+      512
+    ],
+    "provenance": "Original procedural periodic noise / authored material graph; no external imagery",
+    "scope": "Static PBR maps, no realtime wetness simulation"
+  },
+  {
+    "id": "salt-painted-corrugation",
+    "description": "Weathered painted steel wave sheet, chipped oxide",
+    "repeatMetersUV": [
+      0.92,
+      1.04
+    ],
+    "physicalHeightRangeMm": [
+      -0.347,
+      8.3405
+    ],
+    "normalConvention": "tangent OpenGL +Y",
+    "ormChannels": "R AO, G roughness, B metallic",
+    "mapTiers": [
+      1024,
+      512
+    ],
+    "provenance": "Original procedural periodic noise / authored material graph; no external imagery",
+    "scope": "Static PBR maps, no realtime wetness simulation"
+  }
+]

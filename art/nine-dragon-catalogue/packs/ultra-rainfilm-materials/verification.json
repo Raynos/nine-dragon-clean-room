@@ -1,0 +1,346 @@
+[
+  {
+    "name": "soot-fired-brick-base-1024.jpg",
+    "bytes": 161182,
+    "sha256": "e6ea7c7725928f76b1048345cb6d2dcabf4e9c7f6931288ed8bf8835b37380e5",
+    "repeatSeamMeanDelta": [
+      0.00344,
+      0.00473
+    ],
+    "interiorAdjacentMean": [
+      0.00369,
+      0.00364
+    ]
+  },
+  {
+    "name": "soot-fired-brick-normal-1024.jpg",
+    "bytes": 722827,
+    "sha256": "cccfc564f77b68b9925a4093c654b250280aa8e7f53787710eb25b2335e2064a",
+    "repeatSeamMeanDelta": [
+      0.01852,
+      0.02505
+    ],
+    "interiorAdjacentMean": [
+      0.02112,
+      0.02752
+    ],
+    "normalLengthMedian": 1.0001999139785767
+  },
+  {
+    "name": "soot-fired-brick-orm-1024.jpg",
+    "bytes": 453572,
+    "sha256": "b3decc2c7b9e481afdb155b13212859d992b30ec9684c83c37501a210dd5e53f",
+    "repeatSeamMeanDelta": [
+      0.00821,
+      0.00813
+    ],
+    "interiorAdjacentMean": [
+      0.00976,
+      0.0098
+    ]
+  },
+  {
+    "name": "soot-fired-brick-base-512.jpg",
+    "bytes": 48451,
+    "sha256": "90672e562cdc4d332b683b939b88cafc24782c02c7566608e690ebd3d13d3574",
+    "repeatSeamMeanDelta": [
+      0.00761,
+      0.00907
+    ],
+    "interiorAdjacentMean": [
+      0.00704,
+      0.00696
+    ]
+  },
+  {
+    "name": "soot-fired-brick-normal-512.jpg",
+    "bytes": 177201,
+    "sha256": "c834b1a3144452c3fb72958fd0a97452e8250f3a075f24de61568c8c88fc6172",
+    "repeatSeamMeanDelta": [
+      0.0307,
+      0.04596
+    ],
+    "interiorAdjacentMean": [
+      0.0337,
+      0.04566
+    ],
+    "normalLengthMedian": 0.9990307092666626
+  },
+  {
+    "name": "soot-fired-brick-orm-512.jpg",
+    "bytes": 135514,
+    "sha256": "f08d67efabc5d492d035c6123e62d9be84b4f9969936c263fbd4d77239078492",
+    "repeatSeamMeanDelta": [
+      0.0183,
+      0.01946
+    ],
+    "interiorAdjacentMean": [
+      0.0205,
+      0.02055
+    ]
+  },
+  {
+    "name": "soot-fired-brick-height-1024.png",
+    "bytes": 1675376,
+    "sha256": "30e68405dacf0623fe8f06f354ba30afce0432def8d625fdbab90554b0e0f1e0",
+    "role": "optional generated source/displacement; not required for realtime."
+  },
+  {
+    "name": "celadon-crazed-tile-base-1024.jpg",
+    "bytes": 207198,
+    "sha256": "bc071a28b596e7e80886cbed7fb712a44192e45f340d6206a5820c3100a155dd",
+    "repeatSeamMeanDelta": [
+      0.00346,
+      0.00355
+    ],
+    "interiorAdjacentMean": [
+      0.00478,
+      0.0048
+    ]
+  },
+  {
+    "name": "celadon-crazed-tile-normal-1024.jpg",
+    "bytes": 354031,
+    "sha256": "e2a7c8ec3e54366672d6d3a1cccccf462c773e9429c5473ce814d0490dee2087",
+    "repeatSeamMeanDelta": [
+      0.00694,
+      0.00702
+    ],
+    "interiorAdjacentMean": [
+      0.00944,
+      0.00967
+    ],
+    "normalLengthMedian": 1.0000768899917603
+  },
+  {
+    "name": "celadon-crazed-tile-orm-1024.jpg",
+    "bytes": 383722,
+    "sha256": "c5368422d5c5e1241faae6b7b6e27ccf9d5dca51c49299e0af0822670fb41a1b",
+    "repeatSeamMeanDelta": [
+      0.00399,
+      0.00374
+    ],
+    "interiorAdjacentMean": [
+      0.00823,
+      0.00821
+    ]
+  },
+  {
+    "name": "celadon-crazed-tile-base-512.jpg",
+    "bytes": 55605,
+    "sha256": "83c279f91d6f2daf76f2f895b855a70ffaa4ae74f4aaacb1910aedb3e46cf7ee",
+    "repeatSeamMeanDelta": [
+      0.00799,
+      0.00806
+    ],
+    "interiorAdjacentMean": [
+      0.00762,
+      0.00767
+    ]
+  },
+  {
+    "name": "celadon-crazed-tile-normal-512.jpg",
+    "bytes": 74389,
+    "sha256": "1581b5be7329e7e74aee4b86545bad1f703259a9ac87e9e3c132308172020958",
+    "repeatSeamMeanDelta": [
+      0.01229,
+      0.012
+    ],
+    "interiorAdjacentMean": [
+      0.01196,
+      0.01287
+    ],
+    "normalLengthMedian": 1.0000768899917603
+  },
+  {
+    "name": "celadon-crazed-tile-orm-512.jpg",
+    "bytes": 84104,
+    "sha256": "eb86f1ae0bcdd13c1951fa7d0d14ff7b22dd148913d5d42126f5c027e1bae789",
+    "repeatSeamMeanDelta": [
+      0.00774,
+      0.00801
+    ],
+    "interiorAdjacentMean": [
+      0.01072,
+      0.01076
+    ]
+  },
+  {
+    "name": "celadon-crazed-tile-height-1024.png",
+    "bytes": 1624807,
+    "sha256": "275846d2ab7aefb2008af8ee8faa3f054022135a0365716df232337425e1e54d",
+    "role": "optional generated source/displacement; not required for realtime."
+  },
+  {
+    "name": "rainfilm-concrete-base-1024.jpg",
+    "bytes": 173729,
+    "sha256": "d049232e0651836720caa40df95c0586c1bc1f7cd20fb856920326a99f030dad",
+    "repeatSeamMeanDelta": [
+      0.00494,
+      0.00503
+    ],
+    "interiorAdjacentMean": [
+      0.00428,
+      0.00433
+    ]
+  },
+  {
+    "name": "rainfilm-concrete-normal-1024.jpg",
+    "bytes": 300863,
+    "sha256": "16b7bfee5099428fd910979f20c036d0289c91b8badcd6e74b8f579d083a198a",
+    "repeatSeamMeanDelta": [
+      0.00821,
+      0.0089
+    ],
+    "interiorAdjacentMean": [
+      0.00591,
+      0.00621
+    ],
+    "normalLengthMedian": 1.0002614259719849
+  },
+  {
+    "name": "rainfilm-concrete-orm-1024.jpg",
+    "bytes": 257619,
+    "sha256": "fb3c18fb9f9b9806d9bfb90eec6f4139eb5f8836ab2b2f1be52b46d67aa93bbb",
+    "repeatSeamMeanDelta": [
+      0.00334,
+      0.00352
+    ],
+    "interiorAdjacentMean": [
+      0.00379,
+      0.00368
+    ]
+  },
+  {
+    "name": "rainfilm-concrete-base-512.jpg",
+    "bytes": 41446,
+    "sha256": "d94bcfb2e1da0686943bbbe92041d7c9dec5ca3cbfe36ad8e6dcfe1e3489656a",
+    "repeatSeamMeanDelta": [
+      0.00699,
+      0.00697
+    ],
+    "interiorAdjacentMean": [
+      0.00594,
+      0.00595
+    ]
+  },
+  {
+    "name": "rainfilm-concrete-normal-512.jpg",
+    "bytes": 77696,
+    "sha256": "ad99f901100cd727053a1134ea00e975f86585deaca463006afcd36259a6854c",
+    "repeatSeamMeanDelta": [
+      0.01425,
+      0.01519
+    ],
+    "interiorAdjacentMean": [
+      0.01012,
+      0.01074
+    ],
+    "normalLengthMedian": 1.0001999139785767
+  },
+  {
+    "name": "rainfilm-concrete-orm-512.jpg",
+    "bytes": 70195,
+    "sha256": "603f2e5b35add833416fd80db8e8af9aaa3821bf1643845d4a0e9bc0ab8a6491",
+    "repeatSeamMeanDelta": [
+      0.00772,
+      0.00766
+    ],
+    "interiorAdjacentMean": [
+      0.00752,
+      0.00726
+    ]
+  },
+  {
+    "name": "rainfilm-concrete-height-1024.png",
+    "bytes": 1653225,
+    "sha256": "bddb75cd45948c578f9f58868cb9b73bb85b5885cff8e595bc95ab017bbe9e0c",
+    "role": "optional generated source/displacement; not required for realtime."
+  },
+  {
+    "name": "salt-painted-corrugation-base-1024.jpg",
+    "bytes": 190156,
+    "sha256": "a61d914607a4ab246f92d2274f9f1481089e916aa23efbef550cd9dbfdd1a134",
+    "repeatSeamMeanDelta": [
+      0.00387,
+      0.00365
+    ],
+    "interiorAdjacentMean": [
+      0.00431,
+      0.00418
+    ]
+  },
+  {
+    "name": "salt-painted-corrugation-normal-1024.jpg",
+    "bytes": 295132,
+    "sha256": "afdba27d842edf4629166d3fd96c7fa312c4f6b64cb60124bb2c30535433d936",
+    "repeatSeamMeanDelta": [
+      0.00817,
+      0.0118
+    ],
+    "interiorAdjacentMean": [
+      0.00497,
+      0.007
+    ],
+    "normalLengthMedian": 1.0002614259719849
+  },
+  {
+    "name": "salt-painted-corrugation-orm-1024.jpg",
+    "bytes": 296494,
+    "sha256": "be6ecd23d216cdb822b09c4b62daa30c122149cb8c5c9461181bc385956a35ab",
+    "repeatSeamMeanDelta": [
+      0.00581,
+      0.00493
+    ],
+    "interiorAdjacentMean": [
+      0.00502,
+      0.00512
+    ]
+  },
+  {
+    "name": "salt-painted-corrugation-base-512.jpg",
+    "bytes": 55149,
+    "sha256": "4f6e9c9ee1743dd89a15d6766e99efdc5173924885b49c37bc313f78cddb26b6",
+    "repeatSeamMeanDelta": [
+      0.00787,
+      0.00785
+    ],
+    "interiorAdjacentMean": [
+      0.0082,
+      0.00795
+    ]
+  },
+  {
+    "name": "salt-painted-corrugation-normal-512.jpg",
+    "bytes": 72215,
+    "sha256": "758bf53e6b93b39abd4bf92f9bd518c7354ca3f675685db60d38368084020781",
+    "repeatSeamMeanDelta": [
+      0.01267,
+      0.02271
+    ],
+    "interiorAdjacentMean": [
+      0.00696,
+      0.01173
+    ],
+    "normalLengthMedian": 1.0000768899917603
+  },
+  {
+    "name": "salt-painted-corrugation-orm-512.jpg",
+    "bytes": 78003,
+    "sha256": "9c3f1e341a45b24f6c39f698256b1a696c4441a4f1a6c34f1f3b26c2aa3b1421",
+    "repeatSeamMeanDelta": [
+      0.01024,
+      0.00884
+    ],
+    "interiorAdjacentMean": [
+      0.0091,
+      0.00898
+    ]
+  },
+  {
+    "name": "salt-painted-corrugation-height-1024.png",
+    "bytes": 1534625,
+    "sha256": "51918c46a5b24768bf946fa91b6c291ebff4e7ed64cc6f1517b4405749df786a",
+    "role": "optional generated source/displacement; not required for realtime."
+  }
+]
