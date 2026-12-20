@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T21:01:21.516671+00:00",
+  "updated": "2026-12-20T21:02:30.039077+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -319,10 +319,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/dragon-gate-square",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-three-waters-stone-bollards-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/dragon-gate-square"
+      ]
     },
     {
       "id": "dragon-gate-square.ceramic-planter",
@@ -1324,10 +1327,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "animated-capable",
-      "scope": "audit existing forms; remaster or extend; standalone prototype source, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/dragon-vein",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-dragon-vein-extractor-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/dragon-vein"
+      ]
     },
     {
       "id": "dragon-vein.walkway-cage-railing",
@@ -26921,6 +26927,31 @@
     }
   ],
   "packs": [
+    {
+      "name": "Dragon Vein · industrial extraction grille V2",
+      "desc": "One existing wall-mounted architectural ventilation prop remastered with seven curved separate visible blades, real wire openings and deeply recessed rotor, cast frame and service badge. Same exact prior 630×630×347mm envelope and bolts; 312 matched rays demonstrate actual openings. Two clean near/mid GLBs, no animation, airflow or gameplay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-dragon-vein-extractor-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-dragon-vein-extractor-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-dragon-vein-extractor-v2-2.webp"
+      ]
+    },
+    {
+      "name": "Three Waters · carved Dragon Gate bollards V2",
+      "desc": "One earlier three-post plaza asset remastered with independently selectable koi, pierced coin and lotus crowns, original granite carving and inset bronze court seals. Two native near/mid GLBs, matched old/new view, 12 native opening and 4 solid controls per tier, byte-identical rebuild. Existing placement and spacing preserved.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-three-waters-stone-bollards-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-three-waters-stone-bollards-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-three-waters-stone-bollards-v2-2.webp",
+        "previews/ultra-three-waters-stone-bollards-v2-3.webp"
+      ]
+    },
     {
       "name": "Twin Carp Court · Dragon Gate bench V2",
       "desc": "One earlier courtyard bench revised with curved cypress seat slats, genuine openwork enamel cast ends, sculpted carp scales, fins and whiskers. Two validated near/mid GLBs with exact rebuild, native opening and solid controls and four placement anchors. Original placement family remains. No gameplay.",
