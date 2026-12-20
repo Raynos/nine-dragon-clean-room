@@ -57,9 +57,10 @@ export async function streetStand(renderer: THREE.WebGPURenderer, scene: THREE.S
     { face: { along: 'z', at: -2, out: -1 }, u: [-42, -10], y0: Y, rows: Array(16).fill('CWPBwXGTLS') },
     { face: { along: 'z', at: -122, out: 1 }, u: [-38, -19], y0: Y, rows: Array(10).fill('tLPCSG') },
   ] };
+  const builds = q.get('stack') === '1' ? new (await import('../src/ground/stack')).StackCity().drawBuilds() : [road, proof];
   const hero = q.get('hero') !== '0';
   const place = await PlaceLook.create({
-    renderer, tier, builds: [road, proof], at, body: hero,
+    renderer, tier, builds, at, body: hero,
     view: { sun, fill, sunFrom, camera, scene, onRender: null, onPose: null,
       setBody(body) { if (body) scene.add(body); } },
   });

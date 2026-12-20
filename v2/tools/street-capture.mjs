@@ -22,7 +22,7 @@ for (const mode of tiers) {
     page.on('pageerror', e => { errors.push(String(e)); console.error(e); });
     page.on('console', m => { if (m.type() === 'error' || opts.verbose) console.error(m.text().slice(0, 800)); });
     const params = new URLSearchParams({ stand, tier, still: '1', dpr: String(deviceScaleFactor) });
-    for (const key of ['cold', 'gl', 'sun', 'dress', 'haze', 'people', 'hero', 'grade']) if (opts[key]) params.set(key, opts[key]);
+    for (const key of ['cold', 'gl', 'sun', 'dress', 'haze', 'people', 'hero', 'grade', 'stack']) if (opts[key]) params.set(key, opts[key]);
     const url = base + '?' + params;
     const t0 = Date.now();
     const response = await page.goto(url);
@@ -54,7 +54,7 @@ for (const mode of tiers) {
         const pct = n => +(400 * n / pix.length).toFixed(2);
         return { id, time, eye: camera.position.toArray(), q: camera.quaternion.toArray(), fov: camera.fov,
           data: target.toDataURL('image/jpeg', .95), stats: app.stats(), backend: look.isGL ? 'WebGL2' : 'WebGPU',
-          mean: pct(mean), dark: pct(dark), white: pct(white), timings: look.timings, pool: look.tier.lights, lamps: look.lamps.lamps.length };
+          mean: pct(mean), dark: pct(dark), white: pct(white), timings: look.timings, pool: look.tier.lights, lamps: look.lamps.lamps.length, cell: look.lamps.cell, sky: look.lamps.skyAtPoint(...camera.position.toArray()), grid: [look.lamps.nx, look.lamps.ny, look.lamps.nz] };
       }, { id, time: Number(opts.time ?? 1.2) });
       const file = join(out, tag + '-' + mode + '-' + id + '.jpg');
       writeFileSync(file, Buffer.from(data.split(',')[1], 'base64'));

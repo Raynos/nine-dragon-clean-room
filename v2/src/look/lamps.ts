@@ -6,6 +6,8 @@
 import * as THREE from 'three/webgpu';
 import { texture3D, vec2, vec3, float, smoothstep, uniform, exp, max, abs, length, mix, dot, clamp } from './tsl';
 import type { LookTier } from './tier';
+import { citySky } from './street-day';
+
 
 // 26 points on a shell one cell out and 6 two cells out: the neighbourhood openness is counted in
 const AO: [number, number, number][] = [];
@@ -202,7 +204,7 @@ export class LampField {
   // ---- the day in the same field (a deep street lit by shafts): how much of the sky each cell sees, and the sun come
   // back off whatever it falls on. Both are found by rays through the occupancy the lamps' shadows use.
   /** towards the sun, its colour times its power, and how much day there is (0 none); null: no day in the field */
-  daylight: { dir: THREE.Vector3; color: [number, number, number]; k: number; left: number } | null = null;
+  daylight: { dir: THREE.Vector3; color: [number, number, number]; k: number; left: number; city?: boolean } | null = null;
   /** the share of the sky each cell sees, 0 to 1 */
   sky: Float32Array | null = null;
   private sunSeen: Uint8Array | null = null;
@@ -223,8 +225,14 @@ export class LampField {
   }
   /** The sky's share of every cell, and the sun's first bounce added to the field. */
   private bakeDay(acc: Float32Array, dir: Float32Array): void {
-    const { nx, ny, nz, cell, min } = this, d = this.daylight!, h = cell / 2, n = nx * ny * nz;
+    const { nx, ny, nz } = this, d = this.daylight!, n = nx * ny * nz;
     const sky = (this.sky ??= new Float32Array(n));
+    if (d.city) citySky(this, this.occ, sky, d, acc, dir);
+    else this.traceDay(acc, dir, sky);
+    this.extendSky(sky);
+  }
+  private traceDay(acc: Float32Array, dir: Float32Array, sky: Float32Array): void {
+    const { nx, ny, nz, cell, min } = this, d = this.daylight!, h = cell / 2;
     this.sunSeen = new Uint8Array(this.ox * this.oy * this.oz);
     const far = Math.ceil(36 / h);
     for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
@@ -250,6 +258,9 @@ export class LampField {
         dir[q] += (lx / lit) * lum; dir[q + 1] += (ly / lit) * lum; dir[q + 2] += (lz / lit) * lum; dir[q + 3] += lum;
       }
     }
+  }
+  private extendSky(sky: Float32Array): void {
+    const { nx, ny, nz } = this, n = nx * ny * nz;
     // inside a wall: what the air beside it has, so that a read between the two is the air's
     for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
       const v = (k * ny + j) * nx + i;

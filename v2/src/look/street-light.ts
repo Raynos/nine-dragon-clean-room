@@ -4,16 +4,39 @@
 import * as THREE from 'three/webgpu';
 import type { Look, LookOpts } from './index';
 import { DAY } from './day';
+import type { PlaceInput } from './place';
 
-export function streetField(y: number): LookOpts {
+export function streetField(y: number, builds: readonly PlaceInput[]): LookOpts {
+  // Bound the playable levels. A tower's crown should never force the player
+  // into a coarser grid. Keep both half-float 3D textures below 13 MB combined.
+  const min = new THREE.Vector3(-120, y - 6, -44), max = new THREE.Vector3(-36, y + 32, -14);
+  for (const b of builds) for (const p of b.parts) {
+    if (p.ghost || p.soft || p.hy > 1.5 || p.hx < 1 || p.hz < 1 || (p.shade !== 'floor' && p.shade !== 'slab')) continue;
+    min.x = Math.min(min.x, p.x - p.hx - 9); max.x = Math.max(max.x, p.x + p.hx + 9);
+    min.y = Math.min(min.y, p.y - 8); max.y = Math.max(max.y, p.y + 17);
+    min.z = Math.min(min.z, p.z - p.hz - 9); max.z = Math.max(max.z, p.z + p.hz + 9);
+  }
+  const span = max.clone().sub(min);
+  let cell = 1.5;
+  while (Math.ceil(span.x / cell) * Math.ceil(span.y / cell) * Math.ceil(span.z / cell) > 800000) cell += 0.25;
+  max.copy(span).divideScalar(cell).ceil().multiplyScalar(cell).add(min);
   return {
-    fieldMin: new THREE.Vector3(-120, y - 4, -44),
-    fieldMax: new THREE.Vector3(-36, y + 32, -14),
-    fieldCell: 1.5, byOpenness: true, mirrorLayer: 3, groundY: y + 0.03,
+    fieldMin: min, fieldMax: max, fieldCell: cell, byOpenness: true, mirrorLayer: 3, groundY: y + 0.03,
     // The lamp field carries distant lights. Keep two of the ten live lights
     // on the actor, including in the main pass after the mirror is drawn.
     tweak: { lights: 10, clustered: false },
   };
+}
+
+/** Opaque envelopes for the bake. Never fill a doorway with its ghost collider
+ * or turn a balcony rail, a curtain or a flight of steps into a solid wall. */
+export function streetOcclusion(look: Look, builds: readonly PlaceInput[]): void {
+  for (const b of builds) for (const p of b.parts) {
+    if (p.ghost || p.rot || p.drum || p.shade === 'bars' || p.shade === 'rail' || p.shade === 'cloth' || p.shade === 'plant') continue;
+    if (p.soft && p.home === undefined && p.shade !== 'wall' && p.shade !== 'mass' && p.shade !== 'slab') continue;
+    if (+(p.hx > 0.82) + +(p.hy > 0.82) + +(p.hz > 0.82) < 2) continue;
+    look.lamps.occlude(p.x - p.hx, p.y - p.hy, p.z - p.hz, p.x + p.hx, p.y + p.hy, p.z + p.hz);
+  }
 }
 
 export function lightStreet(look: Look, sun: number): void {
@@ -23,7 +46,7 @@ export function lightStreet(look: Look, sun: number): void {
   day.haze.value = 0.006;
   lamps.opening.gain.value = 0;
   lamps.gain.value = look.tier.name === 'phone' ? 0.77 : 0.71;
-  lamps.daylight = { dir: day.sunDir.value.clone(), color: [...DAY.ground], k: sun, left: 0.36 };
+  lamps.daylight = { dir: day.sunDir.value.clone(), color: [...DAY.ground], k: sun, left: 0.36, city: true };
 }
 
 /** The visibility of the sky at the eye changes the adaptation, never the sun. */

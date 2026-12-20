@@ -3,7 +3,7 @@
 import { Geo, S, V3, xform, type KitChunk, type Look } from './index';
 import type { PlaceMark } from './place';
 import { blade, waterMain } from './street-fronts';
-import { awning, streetShop } from './street-shops';
+import { awning, pendant, streetShop } from './street-shops';
 import type { Trade } from './street-plan';
 
 const COLORS: Record<string, number> = { red: 0xa2251d, jade: 0x236552, ochre: 0xd59932, blue: 0x275575 };
@@ -16,6 +16,15 @@ export function streetExtras(look: Look, chunk: KitChunk, mark: PlaceMark): bool
   const g = new Geo(), origin = xform(x, y, z, yaw);
   let detail = false;
   switch (mark.kind) {
+    case 'street-lamp': {
+      // At the globe. Size [power, reach, drop from ceiling].
+      const cool = id === 'cool';
+      pendant(g, x, y + d, z, d, cool);
+      look.lamp({ x, y: y - 0.39, z, r: cool ? 0.5 : 1, g: cool ? 0.85 : id === 'amber' ? 0.43 : 0.68,
+        b: cool ? 1 : id === 'amber' ? 0.16 : 0.39, power: w, radius: h });
+      detail = true;
+      break;
+    }
     case 'street-shop': {
       // Size [width, 3.5, depth]. Threshold centre at floor. Local counter centre
       // [-.68, .47, -.32], or z=.81 under the noodle canopy. Width - 4, depth .74.

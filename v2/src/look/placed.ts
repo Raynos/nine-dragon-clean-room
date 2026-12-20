@@ -22,7 +22,7 @@ import { shopFit, TRADES } from './wares';
 import { STREET_ID } from './street-plan';
 import { streetExtras } from './street-extras';
 import { dressStreet, type StreetScene } from './street';
-import { adaptStreet, lightStreet, streetField } from './street-light';
+import { adaptStreet, lightStreet, streetField, streetOcclusion } from './street-light';
 
 /** what the mirror in the wet paving draws: the place and the far city, and nobody who walks in them */
 const MIRROR = 3;
@@ -272,7 +272,7 @@ export class PlaceLook {
     const groundY = roadFloor ? roadFloor.y + roadFloor.hy : tops.size ? [...tops].sort((a, b) => b[1] - a[1])[0][0] / 20 : p.at.y - 0.8;
     // The deep street has working lamps at noon. Keep the open places on their original daylight path.
     const cell = 2, size = new THREE.Vector3(64, 32, 64), fmin = new THREE.Vector3(Math.floor(p.at.x / cell) * cell - 32, Math.floor(p.at.y / cell) * cell - 8, Math.floor(p.at.z / cell) * cell - 32);
-    const look = await createLook(p.renderer, scene, camera, p.tier, road ? streetField(groundY) : { fieldMin: fmin, fieldMax: fmin.clone().add(size), fieldCell: cell, mirrorLayer: MIRROR, tweak: { lights: 0, clustered: false } });
+    const look = await createLook(p.renderer, scene, camera, p.tier, road ? streetField(groundY, p.builds) : { fieldMin: fmin, fieldMax: fmin.clone().add(size), fieldCell: cell, mirrorLayer: MIRROR, tweak: { lights: 0, clustered: false } });
     if (!road) look.kit.sinks.lamp = (l) => l;
     lap('look');
     const me = new PlaceLook(look, p);
@@ -280,7 +280,7 @@ export class PlaceLook {
     me.heroAt.set(p.at.x, p.at.y, p.at.z);
     const q = new URLSearchParams(location.search).get('day');
     if (q !== null && q !== '') me.dayHeld = Math.min(1, Math.max(0, Number(q)));
-    if (road) lightStreet(look, me.dayHeld ?? 1);
+    if (road) { lightStreet(look, me.dayHeld ?? 1); streetOcclusion(look, p.builds); }
     p.done?.(0.15);
 
     // ---- every District, whole: its fixed parts a few meshes each, its kit modules one batch for all of them ----
