@@ -8,10 +8,19 @@ import type { FacePose } from '../src/hero/anim/face';
 import type { HeroState } from '../src/hero/state';
 import type { PlaceLook } from '../src/look/placed';
 import { inLight } from '../src/town/light';
+import { Body } from '../src/town/body';
+import { Shared } from '../src/town/shared';
+import { tailor } from '../src/town/tailor';
 
 interface Take { id: string; group: 'cast'; pos: number[]; look: number[]; fov: number; fovTall: number; body: Hero; state: HeroState; frame: number; height: number; born: number }
 export function streetCast(place: PlaceLook, scene: THREE.Scene, q: URLSearchParams, y: number) {
   const cameras: Take[] = [];
+  const shared = new Shared(), town = new Map<Hero, Body>();
+  const animate = (h: Hero, state: HeroState, dt: number) => {
+    const actor = town.get(h);
+    if (!actor) h.update(dt, state);
+    else { Object.assign(actor.st, state); actor.update(dt, true); }
+  };
   const poses: Record<string, FacePose> = {
     face: { smileL: 0.15, browUpR: 0.19 }, turn: { browSad: 0.5, jaw: 0.17, frown: 0.1 },
     talk: { jaw: 0.5, wide: 0.32, upper: 0.32, smile: 0.7, browUp: 0.45 }, shut: { shut: 1 },
@@ -25,14 +34,24 @@ export function streetCast(place: PlaceLook, scene: THREE.Scene, q: URLSearchPar
     const hero = ['courier', 'grandpa', 'girl'].includes(who);
     const tier = hero ? (phone ? 'heroPhone' : 'hero') : who in NAMED ? storyTier(who, phone ? 'phone' : 'desktop') : phone ? 'npcPhone' : 'npc';
     const start = performance.now();
-    const body = create(role.params, role.seed, tier, { outfit: role.outfit, oneBody: !hero });
+    let body: Hero;
+    if (hero) body = create(role.params, role.seed, tier, { outfit: role.outfit });
+    else {
+      const order = { ...role, tier, key: who } as const;
+      const made = tailor(order);
+      const face = new THREE.Texture(made.face as unknown as HTMLImageElement);
+      face.colorSpace = THREE.SRGBColorSpace; face.anisotropy = 4; face.needsUpdate = !!made.face;
+      const actor = new Body(order, made, face, shared, null);
+      body = actor.hero;
+      town.set(body, actor);
+    }
     const born = performance.now() - start;
     inLight(body.group, place.look.day);
     scene.add(body.group);
     const pos = { x: -103.71, y, z: -30.96 }, height = role.params.height ?? 1.68;
     const gaze = { x: pos.x + 0.12, y: y + height - 0.12, z: -29.5 };
     const state: HeroState = { pos, facing: 0, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', lookAt: gaze, gaze, armed: false };
-    for (let i = 0; i < 32; i++) body.update(1 / 60, state);
+    for (let i = 0; i < 32; i++) animate(body, state, 1 / 60);
     body.group.visible = false;
     const eye = body.bones[body.rig.id.eyeL].getWorldPosition(new THREE.Vector3()).lerp(body.bones[body.rig.id.eyeR].getWorldPosition(new THREE.Vector3()), 0.5);
     for (const name in poses) {
@@ -50,7 +69,8 @@ export function streetCast(place: PlaceLook, scene: THREE.Scene, q: URLSearchPar
       take = cameras.find(c => c.id === id);
       if (take) {
         take.body.group.visible = true;
-        for (let i = 0; i < 28; i++) take.body.update(1 / 60, take.state);
+        for (let i = 0; i < 28; i++) animate(take.body, take.state, 1 / 60);
+        if (!take.state.face?.shut) for (let i = 0; i < 12 && take.body.anim.face.lid > 0.38; i++) animate(take.body, take.state, 1 / 60);
         take.frame = -1;
       }
       place.focus(take?.body.group ?? null, take?.height);
@@ -59,7 +79,7 @@ export function streetCast(place: PlaceLook, scene: THREE.Scene, q: URLSearchPar
       if (!take || take.frame === time) return;
       const dt = take.frame === -1 ? 0 : THREE.MathUtils.clamp(time - take.frame, 0, 0.1);
       take.frame = time;
-      if (dt > 0) take.body.update(dt, take.state);
+      if (dt > 0) animate(take.body, take.state, dt);
     },
     metrics() {
       if (!take) return null;

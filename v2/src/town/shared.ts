@@ -48,40 +48,54 @@ export class Shared {
   }
 }
 
-/** The shapes of a face, put into the head's points whenever the face has changed. Most move few points, so this is little work. */
-export class Shapes {
-  private readonly at: THREE.BufferAttribute;
+/** A smile turns the light on the cheek and the lip. Store the affected
+ * vertices sparsely for both positions and, on the leads, normals. */
+class Deltas {
   private readonly rest: Float32Array;
-  private readonly moves: { i: Uint16Array; d: Float32Array }[];
-  private readonly was: Float32Array;
-  constructor(private readonly head: THREE.SkinnedMesh) {
-    const g = head.geometry, all = (g.morphAttributes.position ?? []) as THREE.BufferAttribute[];
-    this.at = g.attributes.position as THREE.BufferAttribute;
-    this.at.setUsage(THREE.DynamicDrawUsage);
-    this.rest = (this.at.array as Float32Array).slice();
+  private readonly moves: { i: Uint32Array; d: Float32Array }[];
+  constructor(private readonly at: THREE.BufferAttribute, all: THREE.BufferAttribute[]) {
+    at.setUsage(THREE.DynamicDrawUsage);
+    this.rest = (at.array as Float32Array).slice();
     this.moves = all.map((m) => {
       const a = m.array as Float32Array, i: number[] = [], d: number[] = [];
       for (let k = 0; k < a.length; k += 3) if (Math.abs(a[k]) + Math.abs(a[k + 1]) + Math.abs(a[k + 2]) > 1e-6) { i.push(k); d.push(a[k], a[k + 1], a[k + 2]); }
-      return { i: new Uint16Array(i), d: new Float32Array(d) };
+      return { i: new Uint32Array(i), d: new Float32Array(d) };
     });
+  }
+  apply(weights: Float32Array): void {
+    const p = this.at.array as Float32Array;
+    p.set(this.rest);
+    this.moves.forEach(({ i, d }, k) => {
+      const v = weights[k];
+      if (Math.abs(v) > 1e-3) for (let n = 0; n < i.length; n++) { p[i[n]] += d[n * 3] * v; p[i[n] + 1] += d[n * 3 + 1] * v; p[i[n] + 2] += d[n * 3 + 2] * v; }
+    });
+    this.at.needsUpdate = true;
+  }
+}
+
+export class Shapes {
+  private readonly positions: Deltas;
+  private readonly normals?: Deltas;
+  private readonly was: Float32Array;
+  constructor(private readonly head: THREE.SkinnedMesh) {
+    const g = head.geometry, all = (g.morphAttributes.position ?? []) as THREE.BufferAttribute[];
+    this.positions = new Deltas(g.attributes.position as THREE.BufferAttribute, all);
+    if (g.morphAttributes.normal?.length) this.normals = new Deltas(g.attributes.normal as THREE.BufferAttribute, g.morphAttributes.normal as THREE.BufferAttribute[]);
     this.was = new Float32Array(all.length);
     // (who animates the face still writes here: hero.ts)
     const weights = head.morphTargetInfluences;
     g.morphAttributes = {};
-    head.morphTargetInfluences = weights ?? this.moves.map(() => 0);
+    head.morphTargetInfluences = weights ?? all.map(() => 0);
   }
   /** true if the face has moved */
   apply(): boolean {
-    const w = this.head.morphTargetInfluences!, { was } = this, p = this.at.array as Float32Array;
+    const w = this.head.morphTargetInfluences!, { was } = this;
     let most = 0;
     for (let k = 0; k < was.length; k++) most = Math.max(most, Math.abs(w[k] - was[k]));
     if (most < 0.006) return false;
-    p.set(this.rest);
-    this.moves.forEach(({ i, d }, k) => {
-      const v = (was[k] = w[k]);
-      if (Math.abs(v) > 1e-3) for (let n = 0; n < i.length; n++) { p[i[n]] += d[n * 3] * v; p[i[n] + 1] += d[n * 3 + 1] * v; p[i[n] + 2] += d[n * 3 + 2] * v; }
-    });
-    this.at.needsUpdate = true;
+    was.set(w);
+    this.positions.apply(was);
+    this.normals?.apply(was);
     return true;
   }
 }

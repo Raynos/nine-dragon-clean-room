@@ -23,18 +23,18 @@ import { PROPS, usedBy, type Prop } from './props';
 /** who it is: what create() is given */
 export interface Order { key: string; params: { sex?: number; age?: number; height?: number; headScale?: number; legRatio?: number; build?: number }; seed: number; tier: Tier; outfit: wear.Outfit; /** the file its head is in (heads/): fetched before it is made */ heads?: string; /** a figure too, with these in hand now and then */ figure?: readonly Prop[] }
 /** the head as numbers; `marks` without its functions, which do not cross from a worker */
-export interface Made { key: string; head: { geo: Cut; shade: Cut | null; morphs: Float32Array[]; marks: Partial<HeadMarks>; verts: number }; face: ImageBitmap | null; figure: Figure | null }
+export interface Made { key: string; head: { geo: Cut; shade: Cut | null; morphs: Float32Array[]; normals?: Float32Array[] | null; marks: Partial<HeadMarks>; verts: number }; face: ImageBitmap | null; figure: Figure | null }
 type Cut = Record<'pos' | 'nrm' | 'uv' | 'uv1' | 'col' | 'si' | 'sw' | 'mat' | 'idx', number[]>;
 
 export function tailor(o: Order): Made {
-  const p = resolveParams(o.params, o.seed), T = TIERS[o.tier], rig = buildRig(p, o.outfit.boots.sole, T.fingers), kept = headFor(o as Who), h = kept ?? buildHead(makeBody(rig, p, T.q), { normals: false, hair: o.outfit.hair });
+  const p = resolveParams(o.params, o.seed), T = TIERS[o.tier], rig = buildRig(p, o.outfit.boots.sole, T.fingers), kept = headFor(o as Who), h = kept ?? buildHead(makeBody(rig, p, T.q), { normals: T.fingers, hair: o.outfit.hair });
   const tex = faceTexture(kept ? h.marks : quick(h.marks), p, o.outfit.hair, T.faceTex, o.seed), cv = tex?.image as OffscreenCanvas | undefined;
   const marks = Object.fromEntries(Object.entries(h.marks).filter(([, v]) => typeof v !== 'function')) as Partial<HeadMarks>;
-  return { key: o.key, head: { geo: cutOf(h.geo), shade: h.shade && cutOf(h.shade), morphs: h.morphs, marks, verts: h.verts }, face: cv?.transferToImageBitmap?.() ?? null, figure: o.figure ? cutFigure(p, rig, o, h.marks.lidClose) : null };
+  return { key: o.key, head: { geo: cutOf(h.geo), shade: h.shade && cutOf(h.shade), morphs: h.morphs, normals: h.morphNormals, marks, verts: h.verts }, face: cv?.transferToImageBitmap?.() ?? null, figure: o.figure ? cutFigure(p, rig, o, h.marks.lidClose) : null };
 }
 const cutOf = (g: Geo): Cut => ({ pos: g.pos, nrm: g.nrm, uv: g.uv, uv1: g.uv1, col: g.col, si: g.si, sw: g.sw, mat: g.mat, idx: g.idx });
 /** what create() takes */
-export function headOf(m: Made): HeadBuild { const { geo, shade, morphs, marks, verts } = m.head, g = (c: Cut): Geo => Object.assign(new Geo(), c); return { geo: g(geo), shade: shade && g(shade), morphs, morphNormals: null, marks: marks as HeadMarks, verts }; }
+export function headOf(m: Made): HeadBuild { const { geo, shade, morphs, normals, marks, verts } = m.head, g = (c: Cut): Geo => Object.assign(new Geo(), c); return { geo: g(geo), shade: shade && g(shade), morphs, morphNormals: normals ?? null, marks: marks as HeadMarks, verts }; }
 
 function cutFigure(p: BodyParams, rig: Rig, o: Order, lidClose: number): Figure {
   const bones = reduced(rig.names);
