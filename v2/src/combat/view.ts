@@ -12,6 +12,8 @@ import { HAWK_RIFLE } from './boss';
 import { droneVariant } from '../foes/variants';
 import { Bits, BladeTrail, Puffs, DUST, SOOT } from '../look/fx';
 import { crossbow } from '../look/props';
+import { drawnBlade } from '../hero/weapons/rack';
+import { Ordnance } from './ordnance';
 import { lookOf, type Gear } from '../game/items';
 import type { Shared } from '../town/shared';
 import type { Arena } from './arena';
@@ -120,6 +122,7 @@ export class FightView {
   private bow = new THREE.Group();
   private readonly handBow = crossbow();
   private bowStyle = '/';
+  private readonly ordnance = new Ordnance(this.bow, this.handBow);
 
   /** The first-person hands and the weapon have a single shared draw. */
   dressBow(gear: Gear) {
@@ -130,6 +133,10 @@ export class FightView {
     const next = crossbow({
       type: !bow ? undefined : bow.base === 'arc-bolt-mod' ? 'arc' : bow.base === 'visor-bow' ? 'company' : 'tram',
       stock: b && new THREE.Color(b.colour).getHex(), accent: b && new THREE.Color(b.accent).getHex(),
+      coat: c && new THREE.Color(c.colour).getHex(), cuff: c && new THREE.Color(c.accent).getHex(),
+    });
+    this.ordnance.dress({
+      accent: b && new THREE.Color(b.accent).getHex(),
       coat: c && new THREE.Color(c.colour).getHex(), cuff: c && new THREE.Color(c.accent).getHex(),
     });
     this.handBow.geometry.dispose();
@@ -161,9 +168,15 @@ export class FightView {
     const bow = this.handBow;
     bow.castShadow = false; bow.frustumCulled = false;
     this.bow.add(bow);
-    scene.add(this.bow);
+    scene.add(this.bow, this.ordnance.light);
     fight.on((e) => {
       const me = fight.hero.pos;
+      if (e.type === 'fire' || e.type === 'blast') this.ordnance.record(e);
+      if (e.type === 'blast') {
+        this.bits.strike(e.at, e.charged ? 1.82 : 1.31, false);
+        this.bits.paper(e.at, 0, 1, e.charged ? 15 : 10);
+        this.puffs.dust(e.at, e.charged ? 11 : 7, e.radius * .42, [.55, .25, .12], .41, 3);
+      }
       if (e.type === 'hit') {
         this.flash.set(e.hit.foe, HIT_FLASH.secs);
         // gold sparks the way the blow went, and the red paper of a firecracker: more of both for a harder blow
@@ -388,6 +401,7 @@ export class FightView {
 
     fight.shots.live.forEach((s, i) => {
       const m = (this.shots[i] ??= new THREE.Mesh(this.unit, this.bolt));
+      if (s.weapon === 'firework' || s.weapon === 'rail-rifle') { m.visible = false; return; }
       if (!m.parent) this.scene.add(m);
       m.material = s.by === 'hero' ? this.bolt : this.foeShot;
       const l = s.by === 'hero' ? 1.2 : 0.6;
@@ -403,16 +417,18 @@ export class FightView {
     for (let i = this.sparks.length - 1; i >= 0; i--) { const s = this.sparks[i]; if ((s.left -= dt) <= 0) { this.scene.remove(s.mesh); this.sparks.splice(i, 1); leave(this.spare.sparks, s.hex, s.mesh); } }
 
     // the cut: the blade's edge drawn through the air where it goes
-    const a = fighter.act, live = !!a && !a.grab && a.t >= a.move.wind - 0.04 && a.t < a.move.wind + a.move.active + 0.07;
+    const a = fighter.act, live = !!a && !a.grab && a.t >= a.move.wind - (a.weapon === 'guandao' ? a.move.active : .04) && a.t < a.move.wind + a.move.active + .07;
     this.trail.age(dt);
     if (a && live) {
       const c = hero.pos, thrust = a.arc <= 70, near = V, far = FAR;
       if (this.sword) {
-        const s = this.sword, g = s.geometry;
+        const s = drawnBlade(this.sword), g = s.geometry, pole = s !== this.sword;
         if (!g.boundingBox) g.computeBoundingBox();
         const long = g.boundingBox!.max.y;
         s.updateWorldMatrix(true, false);
-        near.set(0, long * 0.45, 0).applyMatrix4(s.matrixWorld); far.set(0, long * 1.08, 0).applyMatrix4(s.matrixWorld);
+        near.set(0, long * (pole ? .64 : .45), pole ? .056 : 0).applyMatrix4(s.matrixWorld);
+        far.set(0, long * (pole ? 1 : 1.08), pole ? .074 : 0).applyMatrix4(s.matrixWorld);
+        if (pole) this.ordnance.point(far);
       } else {
         // (no body: the blade goes round at the height of the hand, from one end of the arc to the other)
         const k = clamp((a.t - a.move.wind + 0.04) / (a.move.active + 0.11), 0, 1), ang = a.yaw + (k - 0.5) * (a.arc * Math.PI) / 180 * (a.move.id.length % 2 ? 1 : -1);
@@ -425,16 +441,9 @@ export class FightView {
       }
       this.trail.feed(near, far);
       // the courier's own blade is always cold: a warm patch on the ground is somebody else's
-      this.trail.colour(a.move.heavy ? 0x58b4ff : 0xdff2ff);
+      this.trail.colour(a.weapon === 'guandao' ? 0xb5fff1 : a.move.heavy ? 0x58b4ff : 0xdff2ff);
     }
     this.trail.write();
-    // the crossbow comes up with the lens
-    this.bow.visible = fighter.fp > 0.5;
-    if (this.bow.visible) {
-      const up = (fighter.fp - 1) * 0.5, s = fighter.sights, q = new THREE.Quaternion().setFromEuler(new THREE.Euler(cam.look.pitch, cam.look.yaw, cam.roll, 'YXZ'));
-      const off = new THREE.Vector3(0.17 * (1 - s), -0.2 + 0.075 * s + up - (fighter.reloading > 0 ? 0.12 : 0), -0.42);
-      this.bow.position.set(cam.eye.x, cam.eye.y, cam.eye.z).add(off.applyQuaternion(q));
-      this.bow.quaternion.copy(q);
-    }
+    this.ordnance.draw(dt, fighter, cam, fight.shots.live);
   }
 }

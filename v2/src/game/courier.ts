@@ -9,6 +9,7 @@ import { angDiff } from '../core/rng';
 import { BLOW } from '../hero/anim/animator';
 import { ACTIONS, finisherOf, setPiece } from '../hero/anim/clips';
 import type { Hero } from '../hero/hero';
+import { Rack } from '../hero/weapons/rack';
 import type { FacePose } from '../hero/anim/face';
 import type { HeroActionName, HeroState } from '../hero/state';
 import { M } from '../metrics';
@@ -47,6 +48,7 @@ export interface Talking { eyes: Vec; mine: boolean }
 const PLAIN = { lookAt: null, gaze: null, face: null, talk: 0, speak: 0, listen: 0 } as const;
 
 export class CourierBody {
+  private readonly rack: Rack;
   private since = Infinity;
   private hurt = Infinity;
   /** where the blow that hurt him came from (rad, as `facing`); and how long he has held a parry */
@@ -60,6 +62,7 @@ export class CourierBody {
     /** the talk on the screen, if there is one */ private readonly talking: () => Talking | null = () => null,
     /** his mouth on his own line: fills the face's shapes, gives how loud (audio/voices/teller.ts, mouth) */ private readonly mouth: (face: FacePose) => number = () => 0,
   ) {
+    this.rack = new Rack(body);
     fight.on((e) => { if (e.type === 'hurt') { this.hurt = 0; const p = e.tell.foe.pos, at = fight.hero.pos; this.from = Math.atan2(p.x - at.x, p.z - at.z); } });
   }
   /** stands to be looked at, turned this way (game/portrait.ts) */
@@ -73,7 +76,7 @@ export class CourierBody {
     // (a finisher is one of two, the same one the foe's body plays its half of; it and the counter say themselves when they land)
     else if (a?.kill) { const name = finisherOf(a.kill.id).hero; action = { name, t: setPiece(name, a.t, a.move.wind, a.move.end) }; }
     else if (a?.move.id === 'counter') action = { name: 'counter', t: setPiece('counter', a.t, a.move.wind, a.move.end) };
-    else if (a) { const name = SWING[a.move.id] ?? 'slash1'; action = { name, t: onClip(name, Math.max(0, a.t), a.move.wind, a.move.active, a.move.end) }; }
+    else if (a && !a.move.id.startsWith('guandao-')) { const name = SWING[a.move.id] ?? 'slash1'; action = { name, t: onClip(name, Math.max(0, a.t), a.move.wind, a.move.active, a.move.end) }; }
     // (the blade up across his face, for as long as he holds it there)
     else if (fighter.parrying > 0) action = { name: 'parry', t: Math.min(0.28, this.wards) };
     else if (h.zip && h.zip.t < M.grappleWindup) action = { name: 'hookFire', t: h.zip.t };
@@ -121,6 +124,8 @@ export class CourierBody {
       st.mode = 'sit'; st.seat = seat.at.y; st.armed = false;
       st.vel = { x: 0, y: 0, z: 0 };
     }
+    this.rack.pose(dt, this.fight.fighter, st, !!acted);
     this.body.update(dt, st);
+    this.rack.drawOn(this.fight.fighter, st, !!acted);
   }
 }

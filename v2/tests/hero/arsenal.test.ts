@@ -1,0 +1,134 @@
+import { expect, it } from 'vitest';
+import { Group, Matrix4, Mesh, Vector3 } from 'three/webgpu';
+import { SpringCamera } from '../../src/actors/camera';
+import { WEAPONS } from '../../src/combat/data';
+import { Ordnance } from '../../src/combat/ordnance';
+import { create } from '../../src/hero/hero';
+import { COURIER } from '../../src/hero/params';
+import type { HeroState } from '../../src/hero/state';
+import { LongGun } from '../../src/hero/weapons/guns';
+import { GUANDAO_TIP } from '../../src/hero/weapons/polearm';
+import { Rack, drawnBlade } from '../../src/hero/weapons/rack';
+import { ring } from '../combat/ring';
+
+const dt = 1 / 60;
+const state = (armed = true): HeroState => ({
+  pos: { x: -31, y: 250, z: 41 },
+  facing: 1.2,
+  vel: { x: 0, y: 0, z: 0 },
+  grounded: true,
+  mode: 'move',
+  armed,
+});
+
+for (const tier of ['heroPhone', 'hero'] as const) {
+  it(tier + ' seats both palms on the Guandao through each strike and returns it to the back', async () => {
+    const { fighter: f } = await ring({ level: 6, stackKit: true });
+    f.melee = 'guandao';
+    f.ranged = 'firework';
+    const h = create(COURIER, 1, tier),
+      rack = new Rack(h),
+      sword = h.sword!;
+    const draw = (st = state(), staged = false) => {
+      rack.pose(dt, f, st, staged);
+      h.update(dt, st);
+      rack.drawOn(f, st, staged);
+      h.group.updateMatrixWorld(true);
+    };
+    draw(state(false));
+    const blade = drawnBlade(sword),
+      back = h.group.getObjectByName('firework')!;
+    expect(sword.visible).toBe(false);
+    expect(blade.visible).toBe(true);
+    expect(back.visible).toBe(true);
+    const cap = blade.localToWorld(new Vector3(0, -0.673, 0));
+    const point = blade.localToWorld(new Vector3(0, GUANDAO_TIP, 0.072));
+    expect(cap.y).toBeGreaterThan(250);
+    expect(point.y - cap.y).toBeGreaterThan(1.8);
+    const ready = state();
+    ready.hookTarget = { x: 8, y: 2, z: 9 };
+    for (let i = 0; i < 16; i++) draw(ready);
+    expect(ready.pole?.weight).toBe(1);
+    const w = WEAPONS.guandao;
+    for (const m of [...w.lights, w.heavy]) {
+      let worst = 0;
+      for (let t = 0; t < m.end; t += dt) {
+        f.act = { move: m, weapon: 'guandao', t, late: 0, yaw: 1.2, lunge: 0, hit: new Set(), arc: m.arc };
+        draw();
+        const a = blade.worldToLocal(h.sockets.gripR.getWorldPosition(new Vector3()));
+        const b = blade.worldToLocal(h.sockets.gripL.getWorldPosition(new Vector3()));
+        expect(a.length()).toBeLessThan(0.0001);
+        worst = Math.max(worst, Math.hypot(b.x, b.z));
+        expect(b.y).toBeLessThan(-0.2);
+      }
+      expect(worst, m.id).toBeLessThan(0.045);
+    }
+    f.act = null;
+    draw(state(false), true);
+    expect(blade.visible || back.visible).toBe(false);
+    expect(drawnBlade(sword)).toBe(sword);
+    f.melee = 'jian';
+    f.ranged = 'crossbow';
+    draw();
+    expect(sword.visible).toBe(true);
+    expect(back.visible || blade.visible).toBe(false);
+  });
+}
+
+it('keeps the two sights on the optical axis through a tilted camera and rolls the support hand on a reload', async () => {
+  const { fight, fighter: f } = await ring({ level: 6, stackKit: true });
+  const crossbow = new Mesh(),
+    arms = new Group(),
+    o = new Ordnance(arms, crossbow),
+    cam = new SpringCamera(fight.phys);
+  Object.assign(cam.eye, { x: -120, y: 177, z: 44 });
+  cam.yaw = 2;
+  cam.pitch = -0.26;
+  o.draw(dt, f, cam, []);
+  expect(o.light.visible).toBe(false);
+  for (const id of ['firework', 'rail-rifle'] as const) {
+    f.ranged = id;
+    f.fp = f.sights = f.charge = 1;
+    f.reloading = 0;
+    o.draw(dt, f, cam, []);
+    const gun = arms.getObjectByName(id) as LongGun;
+    const sight = gun.localToWorld(new Vector3(0, id === 'firework' ? 0.128 : 0.104, -0.051));
+    const axis = sight.sub(cam.eye).applyQuaternion(arms.quaternion.clone().invert());
+    expect(Math.hypot(axis.x, axis.y)).toBeLessThan(0.001);
+    expect(axis.z).toBeLessThan(-0.4);
+    expect(crossbow.visible).toBe(false);
+    expect(gun.lamp.visible).toBe(true);
+    const grip = gun.support!.position.clone();
+    f.reloading = WEAPONS[id].reload / 2;
+    f.charge = f.sights = 0;
+    o.draw(dt, f, cam, []);
+    expect(gun.support!.position.z - grip.z).toBeGreaterThan(0.18);
+    expect(gun.lamp.visible).toBe(false);
+    expect(gun.support!.getWorldPosition(new Vector3()).y).toBeLessThan(cam.eye.y);
+  }
+  o.dress({ coat: 0x555555 });
+  expect(arms.children.length).toBe(0);
+  f.ranged = 'crossbow';
+  o.draw(dt, f, cam, []);
+  expect(crossbow.visible).toBe(true);
+});
+
+it('a rail trace stops at the simulated contact and a chrysanthemum clears the shared light pool', async () => {
+  const { fight, fighter: f } = await ring({ level: 6, stackKit: true });
+  const o = new Ordnance(new Group(), new Mesh()),
+    cam = new SpringCamera(fight.phys);
+  const to = new Vector3(1, 3, -8);
+  o.record({ type: 'fire', weapon: 'rail-rifle', charged: true, from: cam.eye, to });
+  for (let i = 0; i < 7; i++) o.draw(dt, f, cam, []);
+  const beam = new Matrix4();
+  o.light.getMatrixAt(0, beam);
+  expect(new Vector3(0, 0, 0.5).applyMatrix4(beam).distanceTo(to)).toBeLessThan(0.0001);
+  o.record({ type: 'blast', weapon: 'firework', at: to, radius: 3.6, charged: true });
+  for (let i = 0; i < 3; i++) o.draw(dt, f, cam, []);
+  expect(o.light.visible).toBe(true);
+  expect(o.light.count).toBeGreaterThan(100);
+  expect(o.light.count).toBeLessThanOrEqual(o.light.instanceMatrix.count);
+  for (let i = 0; i < 45; i++) o.draw(dt, f, cam, []);
+  expect(o.light.count).toBe(0);
+  expect(o.light.visible).toBe(false);
+});

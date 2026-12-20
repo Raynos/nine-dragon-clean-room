@@ -101,6 +101,8 @@ export interface Contact {
 }
 
 export interface HeroState {
+  /** The two hands on a long shaft, timed by the live portion of the blow. */
+  pole?: { move: 'ready' | 'guard' | 'cut' | 'thrust' | 'sweep'; load: number; strike: number; weight: number; arc?: number };
   contact?: Contact;
   /** The feet, in the world. */
   pos: Vec3Like;

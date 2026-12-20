@@ -4,6 +4,7 @@
 // then hung on the feet. One-shot moves from clips.ts are laid over the top.
 import { Quaternion, Vector3 } from 'three/webgpu';
 import { Pose, Solver } from './pose';
+import { staff } from './staff';
 import { ACTIONS, applyAction, type ActionCtx } from './clips';
 import { Face } from './face';
 import type { FallWay, GroundProbe, HeroState } from '../state';
@@ -440,6 +441,7 @@ export class Animator {
     p.neck.x += this.lookPitch * 0.35 * lookW; p.head.x += this.lookPitch * 0.5 * lookW;
     this.stare(dt, st, p, m === 'move' && st.grounded && !moving);
     this.struck(st, p, sinF, cosF);
+    if (st.pole) staff(p, S, st.pole);
     if (st.contact) {
       // Aim the two-bone solve at the prop. Do this after the gesture so
       // speech and a moving head cannot drag the hand off a stationary object.
