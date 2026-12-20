@@ -108,6 +108,20 @@ Skip the matching near versions. The aisle loses the extra small detail and bene
 
 **Cost and checks** · Four local props total 127,469 bytes after baking, from 1,363,636 source bytes. Near detail reaches 8 m on phones, 13 m on desktop and 2 m farther for the shrine. [Clearance tests](../../../v2/tests/render/landings.test.ts) unpack the shipping meshes and check drawer clearance, flat ground, the tower post and the trajectory to the grate.
 
+## Taiping Ward · the green pharmacy blade
+
+| Before | After |
+| --- | --- |
+| [Repeated treatment bay](photos/foundry/pharmacy-before.jpg) · [Phone](photos/foundry/pharmacy-before-phone.jpg) | [Dispensary](photos/foundry/pharmacy-after.jpg) · [Phone](photos/foundry/pharmacy-after-phone.jpg) |
+| [Chair](photos/foundry/pharmacy-1-before.jpg) · [Phone](photos/foundry/pharmacy-1-before-phone.jpg) | [Waiting bench and trolley](photos/foundry/pharmacy-1-after.jpg) · [Phone](photos/foundry/pharmacy-1-after-phone.jpg) |
+| [Old shelf](photos/foundry/pharmacy-2-before.jpg) · [Phone](photos/foundry/pharmacy-2-before-phone.jpg) | [Prescription cartons](photos/foundry/pharmacy-2-after.jpg) · [Phone](photos/foundry/pharmacy-2-after-phone.jpg) |
+
+**Use** the patient queue bench, enamel trolley and paired medicine shelves in the fifth bay. A neon pharmacy sign used to lead to another empty dental chair. It now leads to a waiting area with laminated seats, sealed supplies, a tray and folded towels. The task lamp lights the right-hand side. Its power follows the blackout and the moving blind.
+
+**Keep** the occupied dental examination, the two fitted worktops and the active medicine cabinet in surgery. These three props stay behind the shop window. All four wheels stand on the raised shop floor. The window stays closed to traffic. [Blackout](photos/foundry/pharmacy-blind.jpg) and [missing art](photos/foundry/pharmacy-fallback.jpg) were both forced in phone layout. The blind closed and reopened. The registered lamp power went from 1.98 to zero and back to 1.98 in both tests.
+
+**Cost and checks** · Three downloads total 110,172 bytes. In the trolley trial, [allowing simplification across hard edges](../../../v2/tools/foundry/reduce.mjs) on ten materials brought 9,866 triangles down to 4,206. Printed material 6 stays strict. Compare the bottle label, drawer faces and wheel spokes if the artist changes the materials or their order. The [clearance test](../../../v2/tests/render/foundry.test.ts) checks the assembled models against each other and the curtain.
+
 ## Updating an accepted prop
 
 1. Fetch `origin/art` and record its full commit. Compare the new asset, its variants, its placement contract and our previous reason for keeping or declining it.

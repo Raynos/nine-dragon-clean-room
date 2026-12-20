@@ -11,6 +11,7 @@ import { BOTH, CIRCLE, JADE, LINEN, STEEL, workshopMetal } from './hoist';
 import { legends } from './plates';
 import { dentistry, kitchen, neighbourhood, rowSigns, waterGate } from './ward-street';
 import { clinician, examination, REPAIRS, WAIST } from './ward-dentist';
+import { Pharmacy } from './pharmacy';
 import { hookEye } from './yard';
 
 export type Battery = {
@@ -157,15 +158,17 @@ export class Ward {
   private readonly handles = new THREE.Group();
   private readonly car: THREE.Mesh;
   private readonly curtain: THREE.Mesh;
+  private readonly pharmacy: Pharmacy;
   private readonly dentist: THREE.Mesh;
   private last = 0;
-  constructor(scene: THREE.Scene, private phone: boolean) {
+  constructor(scene: THREE.Scene, private phone: boolean, private taskLight?: (blackout: boolean) => void) {
     this.group.name = 'Taiping Ward';
     this.group.position.y = SQUARE_Y;
     const paint = workshopMetal(), g = new Geo(), lamp = new Geo();
     const cloth = new Geo(), shops = new Geo();
     waterGate(shops, lamp, phone);
     dentistry(shops, lamp, cloth, phone);
+    this.pharmacy = new Pharmacy(this.group,paint,phone);
     const upper = new Geo(), [x, z, side] = REPAIRS;
     clinician(upper, phone);
     this.dentist = new THREE.Mesh(upper.build(), paint);
@@ -193,8 +196,12 @@ export class Ward {
     scene.add(this.group);
   }
 
+  detachDetails(): void { this.pharmacy.release(); }
+
   update(eye: Vec, seconds: number, blackout = false, battery?: Battery | null) {
     this.group.visible = Math.hypot(eye.x - 27, eye.y - 224, eye.z + 9) < (this.phone ? 88 : 117);
+    this.taskLight?.(blackout);
+    this.pharmacy.update(eye,seconds);
     if (!this.group.visible) return;
     const phase = battery?.phase ?? 'idle', out = phase === 'blackout' || phase === 'manual';
     const lift = battery?.liftReady ?? (!out || battery?.power === 'lift');

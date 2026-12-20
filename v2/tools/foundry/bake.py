@@ -1,4 +1,4 @@
-"""Bake selected static Foundry props. No Blender or game dependencies.
+"""Bake selected static Foundry props. Needs Node and locked dev dependencies when reducing triangles.
 
 uv run --with numpy==2.5.5 --with pillow==13.0.0 v2/tools/foundry/bake.py [name ...]
 The game serves only the resulting compact meshes from main. Read the exact
@@ -142,19 +142,19 @@ class Model:
             yield from visit(node, np.eye(4))
 
 
-def reduce_detail(parts, fraction):
+def reduce_detail(parts, fraction, faceted):
     # Preserve each original material's UVs. Run all pieces together through
     # the same pinned WASM implementation on every build host.
     raw = BytesIO()
-    for _, xyz, normals, uv, tint, _, _, faces in parts:
+    for material, xyz, normals, uv, tint, _, _, faces in parts:
         if faces.max() >= len(xyz) or faces.min() < 0:
             raise ValueError("Invalid prop index")
-        raw.write(struct.pack("<II", len(xyz), len(faces)))
+        raw.write(struct.pack("<III", len(xyz), len(faces), material))
         raw.write(xyz.astype("<f4").tobytes())
         raw.write(np.column_stack((normals, uv, tint)).astype("<f4").tobytes())
         raw.write(faces.astype("<u4").tobytes())
     result = BytesIO(subprocess.check_output(
-        ["node", "reduce.mjs", str(fraction)], cwd=HERE, input=raw.getvalue()))
+        ["node", "reduce.mjs", str(fraction), *map(str, faceted)], cwd=HERE, input=raw.getvalue()))
     for m, xyz, normals, uv, tint, finish, glow, faces in parts:
         count, = struct.unpack("<I", result.read(4))
         if count < 3 or count % 3 or count > faces.size:
@@ -231,7 +231,7 @@ def bake(spec):
     model = Model(raw)
     parts = list(model.pieces(spec))
     if "retain" in spec:
-        parts = list(reduce_detail(parts, spec["retain"]))
+        parts = list(reduce_detail(parts, spec["retain"], spec.get("faceted", [])))
     place, image, dimensions = atlas(model, parts, spec)
     points, normals, coords, paint, surfaces, indices = [], [], [], [], [], []
     count = 0

@@ -11,6 +11,7 @@ import { Vein } from '../cityscape/vein';
 import { FloodArchive } from '../cityscape/archive';
 import { Evacuation } from '../cityscape/evacuation';
 import { CounterStock } from '../cityscape/counter-stock';
+import { taskLight } from '../cityscape/pharmacy';
 import { Waiting } from '../cityscape/waiting';
 import { Ward } from '../cityscape/ward';
 import { Nearby, sphere } from '../cityscape/nearby';
@@ -53,7 +54,8 @@ export async function scenery(stage: Stage, report: Report) {
     Math.max(p.y - 244, p.x - 96, -81 - p.z, p.z - 124, Math.min(-76 - p.x, -21 - p.z, p.y - 242)), wet);
   const archive = new Nearby(() => new FloodArchive(scene, phone), sphere(9, ARCHIVE.wai.y, -71, 41), wet);
   const evacuation = new Nearby(() => new Evacuation(scene, phone), sphere(clutch.x, clutch.y, clutch.z, 37));
-  const ward = new Nearby(() => new Ward(scene, phone), sphere(27, 224, -9, 88));
+  const lamp = taskLight(lights?.look.lamps);
+  const ward = new Nearby(() => new Ward(scene, phone, lamp), sphere(27, 224, -9, 88), wet);
   const waiting = new Nearby(() => new Waiting(scene, phone), sphere(39.8, 256, 34.6, phone ? 31 : 51), wet);
   const counters = new Nearby(() => new CounterStock(scene, phone),
     p => Math.hypot(Math.max(0, -104-p.x,p.x+75), p.y-251,p.z+32) - 19, wet);

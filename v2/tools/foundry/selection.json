@@ -169,5 +169,44 @@
     "width": 448,
     "detail": 154,
     "retain": 0.39
+  },
+  "ward-shelf": {
+    "ref": "f6e524498c3597d5884dc56838356439a6eb2f50",
+    "target": "taiping-ward.medicine-shelf",
+    "member": "packs/ultra-morning-willow-clinic/morning-willow-clinic-game-kit.zip!models/medicine-shelf-mid.glb",
+    "sha256": "dbb72c0a24db41720936ee281ccaff0171363326f6927eddd0e848b16bfcd0b0",
+    "width": 512,
+    "detail": 192,
+    "retain": 0.34
+  },
+  "ward-cart": {
+    "ref": "f6e524498c3597d5884dc56838356439a6eb2f50",
+    "target": "taiping-ward.instrument-trolley",
+    "member": "packs/ultra-willow-ward-trolley-v2/willow-ward-trolley-v2-runtime.zip!models/taiping-ward.instrument-trolley-mid.glb",
+    "sha256": "6bf71668d3f8dd40576b10b48ffbe91b707fa21f1845634ee03f87c7917d8205",
+    "width": 384,
+    "detail": 144,
+    "retain": 0.289,
+    "faceted": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "ward-seats": {
+    "ref": "f6e524498c3597d5884dc56838356439a6eb2f50",
+    "target": "taiping-ward.patient-queue-bench",
+    "member": "packs/ultra-morning-willow-clinic/morning-willow-clinic-game-kit.zip!models/patient-queue-bench-mid.glb",
+    "sha256": "78d5bac7523fbfd118afc8314d39edb8842168b334d45b0f20412f3525506d34",
+    "width": 512,
+    "detail": 196,
+    "retain": 0.72
   }
 }

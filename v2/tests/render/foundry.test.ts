@@ -3,6 +3,8 @@ import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import * as T from 'three/webgpu';
 import { expect, it, vi } from 'vitest';
+import { DISPENSARY, PHARMACY } from '../../src/cityscape/pharmacy';
+import { REPAIRS } from '../../src/cityscape/ward-dentist';
 import { Prop, unpackProp } from '../../src/cityscape/foundry';
 
 const models = join(import.meta.dirname, '../../src/cityscape/foundry');
@@ -80,5 +82,30 @@ it('draws the close model only at nearby sites, then restores every silhouette o
   } finally {
     props.release();
     vi.unstubAllGlobals();
+  }
+});
+
+it('keeps the waiting area clear of the live dentist, worktops and the deepest curtain fold', () => {
+  expect(PHARMACY).not.toBe(REPAIRS);
+  const boxes: T.Box3[] = [];
+  for (const [id, sites] of Object.entries(DISPENSARY)) {
+    for (const [x,y,z,yaw,s=1] of sites) {
+      const { geometry } = unpackProp(payload('ward-'+(id==='shelves' ? 'shelf' : id)));
+      geometry.scale(s,s,s).rotateY(yaw).translate(x,y,z);
+      geometry.computeBoundingBox();
+      const b = geometry.boundingBox!;
+      expect(b.min.z).toBeGreaterThan(-.487);
+      expect(b.max.z).toBeLessThan(.448);
+      expect(b.max.y).toBeLessThan(2.591);
+      if (id === 'shelves') {
+        expect(b.min.y).toBeGreaterThan(.993);
+      } else {
+        expect(b.min.y).toBeCloseTo(.33,4);
+        expect(Math.max(-b.min.x,b.max.x)).toBeLessThan(1.307);
+      }
+      for (const other of boxes) expect(b.intersectsBox(other)).toBe(false);
+      boxes.push(b);
+      geometry.dispose();
+    }
   }
 });

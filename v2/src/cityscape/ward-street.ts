@@ -4,6 +4,7 @@ import * as THREE from 'three/webgpu';
 import { Geo, NY, NZ, PY, S, V3 } from '../look/geo';
 import { BUNKS, KITCHEN, TANKS, TREATMENT } from '../places/stack/ward';
 import { BOTH, CIRCLE, garment, JADE, LINEN, STEEL, TIMBER } from './hoist';
+import { dispensary, PHARMACY } from './pharmacy';
 import { hookEye, ivy } from './yard';
 import { legends } from './plates';
 import { examinationRoom, belongings, REPAIRS } from './ward-dentist';
@@ -21,7 +22,7 @@ export function rowSigns(group: THREE.Group) {
     ['出租', 'Rooms to let', 70.107, -16.681, 2, 3.618, -PI / 2, 'jade'],
     ['雲吞麵', 'Wonton noodles', KITCHEN.x, -26.882, -.618, 3.931, 0, 'wine'],
     ...TREATMENT.map(([x, z, d], i) => [
-      ['牙科', '鑲牙補牙', '無痛脫牙', '洗牙'][i % 4], ['Dentistry', 'Dental repairs', 'Extractions', 'Hygiene'][i % 4],
+      TREATMENT[i] === PHARMACY ? '藥房' : ['牙科', '鑲牙補牙', '無痛脫牙', '洗牙'][i % 4], TREATMENT[i] === PHARMACY ? 'Pharmacy' : ['Dentistry', 'Dental repairs', 'Extractions', 'Hygiene'][i % 4],
       x + d * .736, -26.898, z, 3.679, d * PI / 2, (['jade','ink','wine','gold'] as const)[i % 4],
     ] as const),
   ]);
@@ -76,26 +77,28 @@ export function dentistry(g: Geo, lamp: Geo, curtain: Geo, phone: boolean) {
     for (const side of BOTH) {
       g.hex(STEEL).post(.152, 3.469, 1.329, side * 2.962);
       g.hex(BRASS).post(.049, 2.299, .087, side * 1.466, .291, .622);
-      g.hex(WHITE).box(.901, 1.031, .319, side * 2.159, 1.739, -.277, NZ);
-      g.hex(STEEL).box(.822, .843, .081, side * 2.159, 1.746, -.081, NZ);
-      for (const n of [-1, 0, 1]) {
-        g.hex(MINT).box(.843, .038, .244, side * 2.159, 1.638 + n * .263, -.019);
-        // Paper sleeves and cotton packs share the shelf with the jars.
-        // Closed packets hide their back and underside on both tiers.
-        if (phone && n < 1) continue;
-        if ((i + n + side) % 3 !== 0) {
-          for (let k = -2; k <= 2; k++) {
-            const x = side * 2.159 + k * .153, y = 1.657 + n * .263;
-            const h = (i + k) % 2 ? .141 : .191;
-            g.hex(k === side ? ROSE : LINEN).post(.144, h, .113, x, y, .029, NY | NZ);
-            g.hex(k === side ? WHITE : JADE).rectZ(x - .054, y + .034, x + .054, y + .077, .087);
+      if (bay !== PHARMACY) {
+        g.hex(WHITE).box(.901, 1.031, .319, side * 2.159, 1.739, -.277, NZ);
+        g.hex(STEEL).box(.822, .843, .081, side * 2.159, 1.746, -.081, NZ);
+        for (const n of [-1, 0, 1]) {
+          g.hex(MINT).box(.843, .038, .244, side * 2.159, 1.638 + n * .263, -.019);
+          // Paper sleeves and cotton packs share the shelf with the jars.
+          // Closed packets hide their back and underside on both tiers.
+          if (phone && n < 1) continue;
+          if ((i + n + side) % 3 !== 0) {
+            for (let k = -2; k <= 2; k++) {
+              const x = side * 2.159 + k * .153, y = 1.657 + n * .263;
+              const h = (i + k) % 2 ? .141 : .191;
+              g.hex(k === side ? ROSE : LINEN).post(.144, h, .113, x, y, .029, NY | NZ);
+              g.hex(k === side ? WHITE : JADE).rectZ(x - .054, y + .034, x + .054, y + .077, .087);
+            }
+            continue;
           }
-          continue;
-        }
-        for (let k = -2; k <= 2; k++) {
-          const u = side * 2.159 + k * .143;
-          g.hex(k % 2 ? LINEN : 0xb17848).cyl(.047, .047, .123, 5, u, 1.661 + n * .263, .047);
-          g.hex(BRASS).cyl(.038, .034, .043, 5, u, 1.784 + n * .263, .047);
+          for (let k = -2; k <= 2; k++) {
+            const u = side * 2.159 + k * .143;
+            g.hex(k % 2 ? LINEN : 0xb17848).cyl(.047, .047, .123, 5, u, 1.661 + n * .263, .047);
+            g.hex(BRASS).cyl(.038, .034, .043, 5, u, 1.784 + n * .263, .047);
+          }
         }
       }
       const cabinet = side * 2.124;
@@ -112,6 +115,8 @@ export function dentistry(g: Geo, lamp: Geo, curtain: Geo, phone: boolean) {
     if (bay === REPAIRS) {
       examinationRoom(g, lamp, phone);
       belongings(g, phone);
+    } else if (bay === PHARMACY) {
+      dispensary(g,lamp);
     } else {
       // A reclining chair, heel stirrup, spittoon and articulated lamp.
       g.hex(STEEL).cyl(.387, .277, .093, 12, 0, .328);
