@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { LINES, spoken, type Line } from '../../src/audio/voices/lines';
 import type { Said } from '../../src/scene/player';
-import { SUBS_TOP } from '../../src/scene/shot';
+import { edges, frameShot, SUBS_TOP } from '../../src/scene/shot';
 import { pages, SIZES, STREET, subtitleBox, subtitles, written, type SubSize } from '../../src/scene/subtitles';
 import { SPRINT_R, thumbLayout, type Insets } from '../../src/ui/thumbs';
 
@@ -22,10 +22,20 @@ describe.each(SCREENS)('on a %s screen', (_, w, h, safe) => {
     expect(b.px).toBeGreaterThanOrEqual(14);
     expect(b.across).toBeGreaterThanOrEqual(20);
   });
-  // (a smaller phone says how high it reaches: ScenePlayer.subsTop)
-  it.skipIf(_.startsWith('small'))('reaches no higher than a shot leaves for it', () => {
-    const b = subtitleBox(w, h, safe, thumbLayout(w, h, safe), SPRINT_R, 'normal');
-    expect(1 - (2 * (b.bottom - b.h)) / h).toBeLessThanOrEqual((w < h ? SUBS_TOP.tall : SUBS_TOP.wide) + 1e-6);
+  it('keeps the face above the actual subtitle band on every type size', () => {
+    const face = { at: { x: 0, y: 1.53, z: 0 }, r: .19, face: true };
+    for (const size of Object.keys(SIZES) as SubSize[]) {
+      const b = subtitleBox(w, h, safe, thumbLayout(w, h, safe), SPRINT_R, size);
+      const over = 1 - (2 * (b.bottom - b.h)) / h;
+      // Larger screens also have to fit the authoring guide. The small
+      // phones report their tighter crop to ScenePlayer on each resize.
+      if (!_.startsWith('small') && size === 'normal')
+        expect(over).toBeLessThanOrEqual((w < h ? SUBS_TOP.tall : SUBS_TOP.wide) + 1e-6);
+      const { pose } = frameShot([face], {az:.4,el:.05,fov:25,fill:.34,push:1,lead:[0,-.25]}, w/h, over);
+      const e = edges(pose, face, w/h);
+      expect(e.low, size).toBeGreaterThanOrEqual(over - 1e-6);
+      expect(e.high, size).toBeLessThanOrEqual(1);
+    }
   });
 });
 
