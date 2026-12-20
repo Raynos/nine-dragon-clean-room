@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T15:57:00Z",
+  "updated": "2026-12-20T16:00:00Z",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -17653,9 +17653,948 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/black-lotus-lanterns",
       "preview": null,
       "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "opera-shop.sculpted-opera-masks-and-display-row",
+      "name": "sculpted opera masks and display row",
+      "pack": "Black Lotus opera wardrobe and masks R1B",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Black Lotus"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/opera-shop",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "opera-shop.decorative-opera-headdresses",
+      "name": "decorative opera headdresses",
+      "pack": "Black Lotus opera wardrobe and masks R1B",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Black Lotus"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/opera-shop",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "opera-shop.curved-embroidered-red-robe",
+      "name": "curved embroidered red robe",
+      "pack": "Black Lotus opera wardrobe and masks R1B",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Black Lotus"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/opera-shop",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "opera-shop.curved-embroidered-blue-robe",
+      "name": "curved embroidered blue robe",
+      "pack": "Black Lotus opera wardrobe and masks R1B",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Black Lotus"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/opera-shop",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "opera-shop.widened-costume-rack",
+      "name": "widened costume rack",
+      "pack": "Black Lotus opera wardrobe and masks R1B",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Black Lotus"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/opera-shop",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "opera-shop.folding-painted-screen",
+      "name": "folding painted screen",
+      "pack": "Black Lotus opera wardrobe and masks R1B",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Black Lotus"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/opera-shop",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "opera-shop.costume-storage-chest",
+      "name": "costume storage chest",
+      "pack": "Black Lotus opera wardrobe and masks R1B",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Black Lotus"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/opera-shop",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "opera-shop.mask-display-shelving",
+      "name": "mask display shelving",
+      "pack": "Black Lotus opera wardrobe and masks R1B",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Black Lotus"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/opera-shop",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "opera-shop.title-board-and-decorative-signs",
+      "name": "title board and decorative signs",
+      "pack": "Black Lotus opera wardrobe and masks R1B",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Black Lotus"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/opera-shop",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "opera-shop.costume-shop-shell",
+      "name": "costume shop shell",
+      "pack": "Black Lotus opera wardrobe and masks R1B",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Black Lotus"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/opera-shop",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "visitor-hospitality.cushioned-visitor-bench",
+      "name": "cushioned visitor bench",
+      "pack": "Cloud Terrace visitor hospitality",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Cloud Terrace",
+        "Tea Terraces"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/visitor-hospitality",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "visitor-hospitality.low-curved-tea-table",
+      "name": "low curved tea table",
+      "pack": "Cloud Terrace visitor hospitality",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Cloud Terrace",
+        "Tea Terraces"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/visitor-hospitality",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "visitor-hospitality.layered-storage-chest",
+      "name": "layered storage chest",
+      "pack": "Cloud Terrace visitor hospitality",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Cloud Terrace",
+        "Tea Terraces"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/visitor-hospitality",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "visitor-hospitality.weatherproof-woven-seat",
+      "name": "weatherproof woven seat",
+      "pack": "Cloud Terrace visitor hospitality",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Cloud Terrace",
+        "Tea Terraces"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/visitor-hospitality",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "visitor-hospitality.umbrella-stand",
+      "name": "umbrella stand",
+      "pack": "Cloud Terrace visitor hospitality",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Cloud Terrace",
+        "Tea Terraces"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/visitor-hospitality",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "visitor-hospitality.portable-service-tray",
+      "name": "portable service tray",
+      "pack": "Cloud Terrace visitor hospitality",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Cloud Terrace",
+        "Tea Terraces"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/visitor-hospitality",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "visitor-hospitality.shade-curtain",
+      "name": "shade curtain",
+      "pack": "Cloud Terrace visitor hospitality",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Cloud Terrace",
+        "Tea Terraces"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/visitor-hospitality",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "visitor-hospitality.visitor-ticket-desk",
+      "name": "visitor ticket desk",
+      "pack": "Cloud Terrace visitor hospitality",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Cloud Terrace",
+        "Tea Terraces"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/visitor-hospitality",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "tea-terraces-landscape.curved-tiered-planters",
+      "name": "curved tiered planters",
+      "pack": "Tea Terraces landscape architecture",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Tea Terraces",
+        "Spire Foot"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-terraces-landscape",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "tea-terraces-landscape.woven-bamboo-pergola",
+      "name": "woven bamboo pergola",
+      "pack": "Tea Terraces landscape architecture",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Tea Terraces",
+        "Spire Foot"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-terraces-landscape",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "tea-terraces-landscape.tiled-step-terrace",
+      "name": "tiled step terrace",
+      "pack": "Tea Terraces landscape architecture",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Tea Terraces",
+        "Spire Foot"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-terraces-landscape",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "tea-terraces-landscape.irregular-rock-planter",
+      "name": "irregular rock planter",
+      "pack": "Tea Terraces landscape architecture",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Tea Terraces",
+        "Spire Foot"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-terraces-landscape",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "tea-terraces-landscape.vine-trellis",
+      "name": "vine trellis",
+      "pack": "Tea Terraces landscape architecture",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Tea Terraces",
+        "Spire Foot"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-terraces-landscape",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "tea-terraces-landscape.curved-fan-scenic-screen",
+      "name": "curved fan scenic screen",
+      "pack": "Tea Terraces landscape architecture",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Tea Terraces",
+        "Spire Foot"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-terraces-landscape",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "tea-terraces-landscape.decorative-curved-railing",
+      "name": "decorative curved railing",
+      "pack": "Tea Terraces landscape architecture",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Tea Terraces",
+        "Spire Foot"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-terraces-landscape",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "tea-terraces-landscape.curved-stepped-seating",
+      "name": "curved stepped seating",
+      "pack": "Tea Terraces landscape architecture",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Tea Terraces",
+        "Spire Foot"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-terraces-landscape",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "dragon-vein-cable-cross.decorative-tray-support",
+      "name": "decorative tray support",
+      "pack": "Dragon Vein and Cable Cross wayfinding",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Dragon Vein",
+        "Cable Cross"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/dragon-vein-cable-cross",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "dragon-vein-cable-cross.vertical-conduit-sleeve",
+      "name": "vertical conduit sleeve",
+      "pack": "Dragon Vein and Cable Cross wayfinding",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Dragon Vein",
+        "Cable Cross"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/dragon-vein-cable-cross",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "dragon-vein-cable-cross.bilingual-route-plates",
+      "name": "bilingual route plates",
+      "pack": "Dragon Vein and Cable Cross wayfinding",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Dragon Vein",
+        "Cable Cross"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/dragon-vein-cable-cross",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "dragon-vein-cable-cross.wall-mesh-cabinet",
+      "name": "wall mesh cabinet",
+      "pack": "Dragon Vein and Cable Cross wayfinding",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Dragon Vein",
+        "Cable Cross"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/dragon-vein-cable-cross",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "dragon-vein-cable-cross.suspended-cable-bundle-sculpture",
+      "name": "suspended cable bundle sculpture",
+      "pack": "Dragon Vein and Cable Cross wayfinding",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Dragon Vein",
+        "Cable Cross"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/dragon-vein-cable-cross",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "dragon-vein-cable-cross.tiered-masonry-niches",
+      "name": "tiered masonry niches",
+      "pack": "Dragon Vein and Cable Cross wayfinding",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Dragon Vein",
+        "Cable Cross"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/dragon-vein-cable-cross",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "dragon-vein-cable-cross.ornamental-utility-medallion",
+      "name": "ornamental utility medallion",
+      "pack": "Dragon Vein and Cable Cross wayfinding",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Dragon Vein",
+        "Cable Cross"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/dragon-vein-cable-cross",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "dragon-vein-cable-cross.maintenance-bench",
+      "name": "maintenance bench",
+      "pack": "Dragon Vein and Cable Cross wayfinding",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Dragon Vein",
+        "Cable Cross"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/dragon-vein-cable-cross",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "throats-foot-transit.illustrated-twin-ad-panels",
+      "name": "illustrated twin ad panels",
+      "pack": "Throat’s Foot transit fixtures V1.1",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Throat's Foot"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/throats-foot-transit",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "throats-foot-transit.curved-tiled-station-entrance",
+      "name": "curved tiled station entrance",
+      "pack": "Throat’s Foot transit fixtures V1.1",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Throat's Foot"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/throats-foot-transit",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "throats-foot-transit.fictional-route-map-kiosk",
+      "name": "fictional route map kiosk",
+      "pack": "Throat’s Foot transit fixtures V1.1",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Throat's Foot"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/throats-foot-transit",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "throats-foot-transit.concrete-timber-bench",
+      "name": "concrete timber bench",
+      "pack": "Throat’s Foot transit fixtures V1.1",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Throat's Foot"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/throats-foot-transit",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "throats-foot-transit.open-ribbed-bin",
+      "name": "open ribbed bin",
+      "pack": "Throat’s Foot transit fixtures V1.1",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Throat's Foot"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/throats-foot-transit",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "throats-foot-transit.caged-corridor-lamp",
+      "name": "caged corridor lamp",
+      "pack": "Throat’s Foot transit fixtures V1.1",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Throat's Foot"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/throats-foot-transit",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "throats-foot-transit.decorative-protective-rail",
+      "name": "decorative protective rail",
+      "pack": "Throat’s Foot transit fixtures V1.1",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Throat's Foot"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/throats-foot-transit",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "throats-foot-transit.raised-tactile-paving",
+      "name": "raised tactile paving",
+      "pack": "Throat’s Foot transit fixtures V1.1",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Throat's Foot"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/throats-foot-transit",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "throats-foot-transit.static-wall-louvers",
+      "name": "static wall louvers",
+      "pack": "Throat’s Foot transit fixtures V1.1",
+      "category": "Architecture and furnishings",
+      "districts": [
+        "Throat's Foot"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/throats-foot-transit",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "kite-village.diamond-kite",
+      "name": "diamond kite",
+      "pack": "Kite Village maker and festival props",
+      "category": "Workshop & service",
+      "districts": [
+        "Kite Village"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/kite-village",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "kite-village.swallow-kite",
+      "name": "swallow kite",
+      "pack": "Kite Village maker and festival props",
+      "category": "Workshop & service",
+      "districts": [
+        "Kite Village"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/kite-village",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "kite-village.painted-koi-kite",
+      "name": "painted koi kite",
+      "pack": "Kite Village maker and festival props",
+      "category": "Workshop & service",
+      "districts": [
+        "Kite Village"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/kite-village",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "kite-village.butterfly-kite",
+      "name": "butterfly kite",
+      "pack": "Kite Village maker and festival props",
+      "category": "Workshop & service",
+      "districts": [
+        "Kite Village"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/kite-village",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "kite-village.dragon-tail-kite",
+      "name": "dragon tail kite",
+      "pack": "Kite Village maker and festival props",
+      "category": "Workshop & service",
+      "districts": [
+        "Kite Village"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/kite-village",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "kite-village.sample-rack",
+      "name": "sample rack",
+      "pack": "Kite Village maker and festival props",
+      "category": "Workshop & service",
+      "districts": [
+        "Kite Village"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/kite-village",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "kite-village.spool-display",
+      "name": "spool display",
+      "pack": "Kite Village maker and festival props",
+      "category": "Workshop & service",
+      "districts": [
+        "Kite Village"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/kite-village",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "kite-village.craft-bench",
+      "name": "craft bench",
+      "pack": "Kite Village maker and festival props",
+      "category": "Workshop & service",
+      "districts": [
+        "Kite Village"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/kite-village",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "kite-village.tail-ribbon-stand",
+      "name": "tail ribbon stand",
+      "pack": "Kite Village maker and festival props",
+      "category": "Workshop & service",
+      "districts": [
+        "Kite Village"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/kite-village",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "kite-village.decorative-bunting",
+      "name": "decorative bunting",
+      "pack": "Kite Village maker and festival props",
+      "category": "Workshop & service",
+      "districts": [
+        "Kite Village"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/kite-village",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
     }
   ],
   "packs": [
+    {
+      "name": "Kite Village maker and festival props",
+      "desc": "10 original static craft/display forms including bowed sail and bamboo skeleton for five distinct kite silhouettes. 51,879→9,277 tris (82% down), matched pivots and 45 separate stage bounds. Actual near native images; decorative textiles, not physically flying kites.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/kite-village",
+      "status": "prototype / source checkpoint",
+      "preview": "previews/kite-village-overview.jpg",
+      "morePreviews": [
+        "previews/kite-village-lanterns.jpg",
+        "previews/kite-village-lotus.jpg"
+      ]
+    },
+    {
+      "name": "Throat’s Foot transit fixtures V1.1",
+      "desc": "9 static transit fixtures, 42,374/14,818/9,794 tris, corrected unobstructed map, truly curved tiled opening, original ads. Stable grounded pivot and actual near proof. No operation/game.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/throats-foot-transit",
+      "status": "prototype / source checkpoint",
+      "preview": "previews/throat-transit-hero.jpg",
+      "morePreviews": [
+        "previews/throat-transit-detail.jpg",
+        "previews/throat-transit-left.jpg"
+      ]
+    },
+    {
+      "name": "Dragon Vein and Cable Cross wayfinding",
+      "desc": "8 distinctive decorative modular families ×3, 44,158/16,746/15,338 tris. Actual 102/102 lattice/open niche geometry probes and <0.4mm envelope drift except soft cable sculpture. Near and representative far tests. No electrical engineering or gameplay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/dragon-vein-cable-cross",
+      "status": "prototype / source checkpoint",
+      "preview": "previews/cable-cross-tray-sleeves-plates.jpg",
+      "morePreviews": [
+        "previews/cable-cross-cage-bundle-medallion.jpg",
+        "previews/cable-cross-niches-bench.jpg",
+        "previews/cable-cross-far-wayfinding.jpg"
+      ]
+    },
+    {
+      "name": "Tea Terraces landscape architecture",
+      "desc": "8 original modular families with real curved tiered planters, bamboo roof, tiled step terrace, sculpted rock and ornate stepped seating; 36,660/13,820/5,156 tris. Actual near stage; foliage natural drift and hard envelopes documented.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-terraces-landscape",
+      "status": "prototype / source checkpoint",
+      "preview": "previews/tea-terraces-court.jpg",
+      "morePreviews": [
+        "previews/tea-terraces-planting.jpg",
+        "previews/tea-terraces-terrace.jpg"
+      ]
+    },
+    {
+      "name": "Cloud Terrace visitor hospitality",
+      "desc": "8 independently authored metric rooted near/medium prop pairs, 50,344→19,480 tris (61% reduction), 2–6 draws per prop. Actual matched medium and near silhouettes for chair, shade, tray and visitor desk; original maps.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/visitor-hospitality",
+      "status": "prototype / source checkpoint",
+      "preview": "previews/hospitality-near.jpg",
+      "morePreviews": [
+        "previews/hospitality-detail.jpg",
+        "previews/hospitality-medium.jpg"
+      ]
+    },
+    {
+      "name": "Black Lotus opera wardrobe and masks R1B",
+      "desc": "10 static costume-shop modules and 11 original sculpted opera-style masks; 121,486/54,786 tris near/mid. 44 real eye-hole and 22 solid forehead probes, corrected grounded display stands, curved robe display. Not wearable or rigged.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/opera-shop",
+      "status": "prototype / source checkpoint",
+      "preview": "previews/opera-room.jpg",
+      "morePreviews": [
+        "previews/opera-masks.jpg",
+        "previews/opera-costume.jpg"
+      ]
+    },
     {
       "name": "Black Lotus lanterns and shrine signs V1.1",
       "desc": "10 distinct static lantern, silk and shrine-display modules; 61,050/19,292 triangles, 9 emissive materials retained. Actual conservative night capture after bloom/lighting correction; text and cloth clear. Preview point lights are not baked or integrated native city light spill.",
