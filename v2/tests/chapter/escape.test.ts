@@ -4,6 +4,7 @@ import type { Vec } from '../../src/core/hook';
 import { fromCar } from '../../src/core/rides';
 import { read, write } from '../../src/game/save';
 import { freshSave } from '../../src/game/state';
+import { Stranger } from '../../src/game/stranger';
 import { PLATFORMS } from '../../src/ground/stack-rail';
 import { M } from '../../src/metrics';
 import { ESCAPE } from '../../src/places/stack/escape';
@@ -108,6 +109,21 @@ it('takes Ma’s seal, walks every city crossing, and opens the market route wit
   guide(s, () => ESCAPE.stops[4].at, () => escape.state.leg === 5);
   expect(saved(s).escape?.leg).toBe(5);
   expect(escape.state.phase).toBe('platform');
+}, 30000);
+
+it('judges progress against the next destination, but still reports a stopped Courier', async () => {
+  const s = await start('open-gates', 0, ['heat-balanced']);
+  const { escape } = s.game.chapter!;
+  const journey = s.run(75, () => escape.state.evacuated);
+  expect(escape.state.evacuated, JSON.stringify(journey)).toBe(true);
+  expect(journey.lost).toEqual([]);
+
+  // Leave the controls untouched at Pipe Gate with the Ward objective active.
+  // Keep the driver watching, but do not apply its input.
+  s.tick(24);
+  const pilot = new Stranger(s.game, s.rides);
+  for (let i = 0; i < 13 * 60; i++) { pilot.think(); s.tick(); }
+  expect(pilot.lost.map(p => p.step)).toEqual(['Reach Taiping Ward']);
 }, 30000);
 
 it('operates both evacuation releases and keeps the Ward checkpoint on the branch actually taken', async () => {

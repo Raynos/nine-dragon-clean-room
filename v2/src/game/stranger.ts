@@ -100,7 +100,10 @@ export class Stranger {
     if (this.still > 0.8 && this.n % 50 === 0) hand.tap('jump');
     if (this.still > 2.5 && this.aside <= 0) { this.aside = 0.9; this.side = -this.side; this.still = 1.2; }
     // lost: no nearer to what the marker means for this long, however busily it walks about
-    const step = game.log.tracked()!.step.text + (game.rising ? ` (${game.rising})` : '');
+    // One activity can send the Courier through five districts. The next
+    // instruction starts a fresh distance comparison at the new destination.
+    const instruction = goal.do === 'activity' ? game.words : null;
+    const step = (instruction ?? game.log.tracked()!.step.text) + (game.rising ? ` (${game.rising})` : '');
     if (step !== this.aim.step || t.left < this.aim.left - 2) this.aim = { step, left: t.left, since: game.time };
     else if (game.time - this.aim.since > LOST) { this.lost.push({ at: { ...h }, step }); this.aim.since = game.time; }
     if ((this.aside -= M.tick) > 0) { hand.move.x = this.side; hand.move.y = 0.2; }
