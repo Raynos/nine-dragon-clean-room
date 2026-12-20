@@ -5,6 +5,7 @@ import { G_WORLD } from '../../src/core/physics';
 import { StackCity } from '../../src/ground/stack';
 import { SQUARE_Y } from '../../src/ground/atlas';
 import { Geo, V3 } from '../../src/look/geo';
+import { gateMetal } from '../../src/look/street-returns';
 import { loftBeams } from '../../src/look/street-soffit';
 import { cage } from '../../src/look/loading-gate';
 import { kitchen, kitchenEnds } from '../../src/look/street-kitchen';
@@ -80,4 +81,17 @@ it.each(['phone','desktop'])('keeps the kitchen equipment on the bench and outsi
   // station, and the whole cross-aisle are navigable behind it.
   clear(g,[new Box3(V3(-room,.02,-s.depth+.991),V3(room,2.22,.34))]);
   expect(g.triangleCount).toBeLessThan(tier==='phone'?7500:10800);
+});
+
+it.each(['phone','desktop'])('keeps the freight alley, chalk gate and station turn clear on %s',tier=>{
+  const trim=new Geo();
+  gateMetal(trim,tier==='phone');
+  clear(trim,[
+    new Box3(V3(-85.78,0,-38),V3(-80.22,3.92,-33)),
+    new Box3(V3(-70,0,-24.25),V3(-66,3.92,-23.4)),
+    new Box3(V3(-69.78,0,-24),V3(-66.22,3.92,-16)),
+    new Box3(V3(-66.22,0,-20),V3(-65.8,3.92,-16)),
+  ]);
+  expect(trim.pos.every(Number.isFinite)).toBe(true);
+  expect(trim.triangleCount).toBeLessThan(6400);
 });

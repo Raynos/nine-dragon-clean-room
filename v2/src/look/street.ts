@@ -7,6 +7,7 @@ import { streetCases } from './street-cases';
 import { COVERED_ROAD, STREET } from './street-plan';
 import { counter } from './wares';
 import { freight } from './street-freight';
+import { streetReturns } from './street-returns';
 import { stairServices } from './stair-services';
 import { streetSteel } from './street-steel';
 import { streetFronts } from './street-fronts';
@@ -24,7 +25,7 @@ export function dressStreet(look: Look, chunk: KitChunk, y: number): StreetScene
   const group = new THREE.Group(), g = new Geo(), floors = new THREE.Matrix4().makeTranslation(0, y, 0);
   group.name = STREET_NAME;
   group.position.y = y;
-  const bounds = new THREE.Box3(new THREE.Vector3(STREET.start, y - 0.25, -38), new THREE.Vector3(STREET.end, y + 84, -19));
+  const bounds = new THREE.Box3(new THREE.Vector3(STREET.start, y - 0.25, -38), new THREE.Vector3(STREET.end, y + 84, -16));
   for (const b of COVERED_ROAD.boxes) {
     const { x, z, hx, hy, hz, kind } = b;
     if (kind === 'stair' || kind === 'rail') continue;
@@ -45,6 +46,7 @@ export function dressStreet(look: Look, chunk: KitChunk, y: number): StreetScene
   const detail = new Geo(), cloth = new Geo();
   streetSteel(look, chunk, g, detail, y);
   stairServices(detail,look,chunk,y);
+  streetReturns(detail,look,chunk,y);
   streetFronts(look, chunk, g, detail, cloth, y);
   streetCases(look, chunk, detail, y);
   for (const shop of COVERED_ROAD.shops) streetShop(look, chunk, {
