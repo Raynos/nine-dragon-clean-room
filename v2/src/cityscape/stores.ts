@@ -8,10 +8,11 @@ import { RECEIVERS } from '../chapter/receiver';
 import type { Vec } from '../core/hook';
 import { Geo } from '../look/geo';
 import { radioStand } from '../places/stack/receivers';
-import { LATCH } from '../places/stack/storeroom';
+import { ENDGAMES, LATCH } from '../places/stack/storeroom';
 import { SQUARE_Y as BASE } from '../ground/atlas';
 import { Outfitters } from './outfitters';
 import { lettering, metalwork } from './fixtures';
+import { TeaSetting } from './tea-table';
 import { cacheModel } from './street-finds';
 import { IDLE_DIAL, KitchenBell, LINE_LAMP, setNeedle, switchboard } from './ward-phone';
 
@@ -183,6 +184,7 @@ export class Stores {
   private readonly door: T.Mesh;
   private readonly key: T.Mesh;
   private readonly room: T.Group;
+  private tea?: TeaSetting;
   private readonly sets: { group: T.Group; pilot: T.Mesh }[] = [];
   private readonly tins: T.Mesh[];
   private readonly parcel: T.Mesh;
@@ -193,7 +195,7 @@ export class Stores {
 
   private readonly bell = new KitchenBell();
   private readonly wardFace?: T.BufferGeometry;
-  constructor(scene: T.Scene, phone: boolean, private readonly c: Chapter, private readonly ring: (at:Vec) => void) {
+  constructor(scene: T.Scene, private readonly phone: boolean, private readonly c: Chapter, private readonly ring: (at:Vec) => void) {
     const metal = new T.MeshStandardMaterial({ vertexColors:true, roughness:.6, metalness:.25 });
     this.counters = new Outfitters(scene,metal,phone);
     const put = (g: Geo, p: Vec, angle = 0) => {
@@ -243,6 +245,15 @@ export class Stores {
     this.counters.update(g,eye);
     this.room.visible=near(eye,LATCH,29);
     if (log.flag('second-latch')) this.slide=Math.min(1,this.slide+dt*1.4);
+    const visit=this.room.visible && log.flag('second-latch') && Math.abs(eye.y-BASE-1.5)<3 && near(eye,ENDGAMES,14);
+    if (visit && !this.tea) {
+      this.tea=new TeaSetting(this.phone,this.c.finds.table.next);
+      this.room.add(this.tea);
+    }
+    if(this.tea) {
+      this.tea.visible=visit;
+      if(visit) this.tea.setOut(this.c.finds.table.next);
+    }
     this.door.position.z=LATCH.z+this.slide*2.35;
     this.door.visible=this.room.visible && this.slide<1;
     this.key.visible=!log.flag('green-key') && near(eye,KEY,22);

@@ -1,7 +1,7 @@
 import type { Physics } from '../../core/physics';
 import { SQUARE_Y as F } from '../../ground/atlas';
 import type { Build } from '../build';
-import { pendant, supper, X, pipes } from './streets';
+import { pendant, X, pipes } from './streets';
 
 export const LATCH = { x: -74.06, y: F, z: -39.47 };
 export const ENDGAMES = { x: -64.32, y: F, z: -38.18 };
@@ -22,6 +22,6 @@ export function storeroom(b: Build): void {
   }
   b.box('wood', [-62.84,-62.12], [F,F+.9], [-40.9,-37.1]);
   pipes(b, X(-40.77, 1), -65.8, -62.5, 0, 3.4);
-  supper(b, ENDGAMES.x, 0, ENDGAMES.z, .62);
+  b.table(ENDGAMES.x, F, ENDGAMES.z, .62);
   for (const x of [-72.4,-68.35,-64.34]) pendant(b, [x,3.69,-38.98], 'warm', 1.16, 26, 5);
 }
