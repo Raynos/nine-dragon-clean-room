@@ -5,6 +5,10 @@ import { Geo, S, V3 } from '../look/geo';
 import { BLUE_WINDOW, NOODLE_PENCIL } from '../places/stack/shan';
 import { Fittings, metalwork } from './fixtures';
 
+// The drying rail projects just past the sill. Use the same pivot for
+// the moving towel as for the fixed rod, pegs and bracket end caps.
+const SILL=.45;
+
 /** Third light up from the roof. The amber sash and the drying rail are
  * part of the same static street batch, independent of the conversation. */
 export function cobblerWindow(g: Geo): void {
@@ -31,8 +35,8 @@ export function cobblerWindow(g: Geo): void {
   g.hex(iron).box(2.07,.075,.075,0,2.456,.241);
   // A pair of child's shoes drying on the sill beside the leaves.
   for(const d of [0,1]){
-    const x=.57+d*.206;
-    g.at(x,.522,.359,.074+d*.241);
+    const x=.687+d*.195;
+    g.at(x,.5035,.391,.074+d*.184);
     g.hex(0x423932).box(.158,.031,.303,0,0,0);
     g.hex(0x94352b).box(.15,.077,.275,0,.043,0).box(.147,.075,.13,0,.082,-.072);
     g.hex(cream).box(.151,.063,.073,0,.047,.115);
@@ -41,15 +45,15 @@ export function cobblerWindow(g: Geo): void {
     g.pop();
   }
   for(const d of [-1,1]){
-    g.hex(iron).box(.092,.44,.084,d,1.289,.277).box(.057,.075,.85,d,1.45,.669);
-    g.hex(0x8d7054).at(d,1.281,.605,0,-.489).box(.026,.043,.737).pop();
-    g.hex(0x968c79).box(.075,.13,.103,d,1.51,1.022);
+    g.hex(iron).box(.092,.44,.084,d,1.289,.277).box(.057,.075,SILL-.18,d,1.45,(SILL+.31)/2);
+    g.hex(0x8d7054).tube([V3(d,1.131,.288),V3(d,1.453,SILL)],.022,4);
+    g.hex(0x968c79).box(.075,.13,.103,d,1.51,SILL);
   }
-  g.hex(0xc68f56).cyl(.033,.033,2.29,10,-1.145,1.559,1.02,'x');
+  g.hex(0xc68f56).cyl(.033,.033,2.29,10,-1.145,1.559,SILL,'x');
   for(const u of [-.228,.5]) {
-    for(const d of [-1,1])g.at(u,1.57,1.02+d*.043,0,d*.09,-.07)
+    for(const d of [-1,1])g.at(u,1.57,SILL+d*.043,0,d*.09,-.07)
       .hex(0xdec08d).box(.036,.195,.031).pop();
-    g.hex(iron).cyl(.027,.027,.043,7,u-.022,1.583,1.02,'x');
+    g.hex(iron).cyl(.027,.027,.043,7,u-.022,1.583,SILL,'x');
   }
   g.pop();
 }
@@ -76,7 +80,7 @@ function towel(){
   }
   const m=metalwork(g,new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.98}));
   m.name='Third window • towel';m.rotation.order='YXZ';m.rotation.y=-Math.PI/2;
-  m.position.set(BLUE_WINDOW.x-1.02,BLUE_WINDOW.y+1.559,BLUE_WINDOW.z);
+  m.position.set(BLUE_WINDOW.x-SILL,BLUE_WINDOW.y+1.559,BLUE_WINDOW.z);
   return m;
 }
 
@@ -109,6 +113,6 @@ export class DayOff {
     const p=NOODLE_PENCIL,b=BLUE_WINDOW;
     this.pencil.visible=this.partner.pencilVisible && Math.hypot(eye.x-p.x,eye.y-p.y,eye.z-p.z)<14;
     this.towel.visible=Math.hypot(eye.x-b.x,eye.y-b.y,eye.z-b.z)<55;
-    if(this.towel.visible) this.towel.rotation.x=-.045-.041*Math.sin(t*2.12)-.061*Math.max(0,Math.sin(t*1.16-1.22))**4;
+    if(this.towel.visible) this.towel.rotation.x=-.028-.025*Math.sin(t*2.12)-.035*Math.max(0,Math.sin(t*1.16-1.22))**4;
   }
 }

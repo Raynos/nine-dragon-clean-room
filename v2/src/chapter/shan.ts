@@ -86,7 +86,9 @@ export class Partner {
     if (!show) return null;
     if (show==='window') {
       const eye={x:-78.9,y:268.83,z:-33.48}, p=BLUE_WINDOW;
-      return {eye,look:aim(eye,{x:p.x-.84,y:p.y+1.28,z:p.z}),fov:aspect<.8?48:33,roll:0,heroShown:false};
+      // The cloth hangs just past the sill. Leave the lower hem above the
+      // dialogue frame even on a wide phone.
+      return {eye,look:aim(eye,{x:p.x-.51,y:p.y+1.13,z:p.z}),fov:aspect<.8?48:33,roll:0,heroShown:false};
     }
     const eye={x:-26.27,y:250.32,z:-57.31}, p=NOODLE_PENCIL;
     return {eye,look:aim(eye,{x:p.x,y:p.y-.035,z:p.z+.052}),fov:aspect<.8?43:24,roll:0,heroShown:false};

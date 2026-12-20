@@ -2,6 +2,9 @@ import { expect, it } from 'vitest';
 import * as THREE from 'three/webgpu';
 import { Skin, type Face } from '../src/cityscape/faces';
 import { framing } from '../src/cityscape/relief';
+import { DayOff } from '../src/cityscape/day-off';
+import { BLUE_WINDOW } from '../src/places/stack/shan';
+import type { Partner } from '../src/chapter/shan';
 import { highStreet, liftHeight } from '../src/cityscape/high-street';
 import { platform } from '../src/cityscape/viaduct';
 import { PLATFORMS } from '../src/ground/stack-rail';
@@ -136,4 +139,21 @@ it('keeps the moving passenger camera below the departure boards', () => {
       expect(cast.intersectObject(roof)).toHaveLength(0);
     }
   }
+});
+
+it('keeps the moving third-window towel between the sill and the Pigeon Roofs boundary even at full swing', () => {
+  const scene=new THREE.Scene(), art=new DayOff(scene,{pencilVisible:false} as Partner);
+  const towel = scene.children.find(o=>o.name==='Third window • towel')!;
+  const bounds=new THREE.Box3(), sample=new THREE.Box3();
+  let low=Infinity, high=-Infinity;
+  for(let i=0;i<=1200;i++) {
+    art.draw(BLUE_WINDOW,i/20);
+    low=Math.min(low,towel.rotation.x);
+    high=Math.max(high,towel.rotation.x);
+    bounds.union(sample.setFromObject(towel));
+  }
+  expect(towel.visible).toBe(true);
+  expect(high-low).toBeGreaterThan(.075);
+  expect(bounds.min.x).toBeGreaterThan(-72);
+  expect(bounds.max.x).toBeLessThan(BLUE_WINDOW.x-.335);
 });
