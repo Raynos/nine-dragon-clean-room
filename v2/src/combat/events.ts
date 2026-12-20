@@ -72,7 +72,7 @@ export type FightEvent =
   | { type: 'thrown'; foe: Foe }
   /** the blade is up to turn a blow aside; and it did. `near`: by hand, not a bullet */
   | { type: 'guard' }
-  | { type: 'parry'; tell: Tell; at: Vec; near: boolean }
+  | { type: 'parry'; tell: Tell; at: Vec; near: boolean; precise: boolean }
   /** its bar is full: it stands there, open; and the blow that ends that */
   | { type: 'broken'; foe: Foe }
   | { type: 'finish'; foe: Foe; killed: boolean }
@@ -87,4 +87,6 @@ export type FightEvent =
   /** somebody with a name (combat/boss.ts) */
   | { type: 'boss'; what: BossCue; at: Vec; foe: Foe }
   | { type: 'boss_yield'; foe: Foe }
+  | { type: 'mask_step'; at: Vec; lane: number; foe: Foe }
+  | { type: 'mask_crack'; at: Vec; foe: Foe }
   | { type: 'drop_strike'; at: Vec; height: number; hits: number };

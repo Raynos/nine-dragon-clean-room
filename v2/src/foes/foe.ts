@@ -76,6 +76,7 @@ export class Foe {
   mirror: Foe | null = null;
   reflected: Foe | null = null;
   yielded = false;
+  maskCracked = false;
   /** A chapter scene can stand in for a yielded fighter while it plays. */
   staged = false;
   private mirrored = false;
@@ -85,6 +86,8 @@ export class Foe {
   /** what it can do, and how fast it is: its kind's, until a boss changes */
   private attacks: readonly Attack[];
   private speed: number;
+  private routeOrder: { to: Vec; until: number; ambush: boolean } | null = null;
+  private routedUntil = -Infinity;
   /** no blow takes it under this, until a boss has had his turn */
   private least = 0;
   private heldT = 0;
@@ -161,11 +164,12 @@ export class Foe {
     const r = o.rare ? this.kind.rare : undefined;
     const boss = o.boss ? BOSSES[kind] : undefined;
     this.boss = boss && (!boss.den || boss.den === o.den) ? boss : null;
-    this.least = this.boss?.decision ? 1 : 0;
-    this.attacks = this.kind.attacks; this.speed = this.kind.speed;
+    this.attacks = this.boss?.parts[0].attacks ?? this.kind.attacks;
+    this.speed = this.boss?.parts[0].speed ?? this.kind.speed;
     this.rare = o.variant ? visitor(o.variant) : !!r;
     this.name = this.boss?.name ?? r?.name ?? this.kind.name;
     this.maxHp = this.hp = Math.round(foeHp(level) * (r?.hp ?? 1) * (this.boss?.hp ?? 1) * this.kind.hp);
+    this.least = this.boss?.parts[1] ? Math.floor(this.maxHp * this.boss.parts[1].at) : this.boss?.decision ? 1 : 0;
     this.dmg = r?.dmg ?? this.boss?.dmg ?? 1;
     this.pos = { ...at };
     this.home = { ...at };
@@ -294,6 +298,15 @@ export class Foe {
   // ---- what a boss's fight asks of him
   /** he stands, and does nothing */
   hold(secs: number): void { this.heldT = secs; if (this.act) this.cancel(this.grounded ? 'fight' : 'air'); }
+  get routing(): boolean { return this.routeOrder !== null; }
+  /** Follow a short planned flank or recoil route with the ordinary collision and navigation. */
+  routeTo(to: Vec, ambush: boolean): boolean {
+    if (!this.open || !this.awake || !this.grounded || this.act || this.routing) return false;
+    this.routeOrder = { to: { ...to }, until: this.fight.time + 4, ambush };
+    this.way = null;
+    return true;
+  }
+  cancelRoute(): void { this.routeOrder = null; this.routedUntil = -Infinity; this.way = null; }
   yieldFight(): void {
     this.yielded = true;
     this.awake = false;
@@ -307,6 +320,7 @@ export class Foe {
   }
   /** other blows, another pace, and a floor under his health */
   change(attacks: readonly Attack[], speed: number, least: number): void {
+    this.cancelRoute();
     this.attacks = attacks; this.speed = speed; this.least = least; this.cds.clear();
     if (this.st === 'broken' || this.st === 'stagger' || this.st === 'down') this.mend();
   }
@@ -401,6 +415,13 @@ export class Foe {
     if (f.fighter.down) { this.awake = false; return this.goHome(); }
     if (this.giveUp()) return;
     this.turn(hero.pos, this.kind.guard ? FOES.turnGuard : FOES.turn);
+    const route = this.routeOrder;
+    if (route) {
+      const near = flat(this.pos, route.to) < .65;
+      if (!near && f.time < route.until && this.follow(route.to, this.speed * 1.12)) return;
+      this.cancelRoute();
+      if (near && route.ambush) this.routedUntil = f.time + 1.45;
+    }
     if (this.kind.brain === 'fetch' && !this.fetched) return this.fetch();
 
     const d = flat(this.pos, g), level = Math.abs(this.pos.y - g.y) < 1.4;
@@ -467,7 +488,7 @@ export class Foe {
   }
   private goHome(): void {
     this.awake = false;
-    this.way = null;
+    this.cancelRoute();
     this.cancel();
     if (this.perched) { if (!this.fight.dens.keeps(this.den)) this.hp = this.maxHp; this.rest = 3; return this.enter('perch'); }
     this.enter('home');
@@ -521,7 +542,7 @@ export class Foe {
     const level = Math.abs(f.heroGround.y - this.pos.y) < 1.3 && Math.abs(h.y - this.pos.y) < 3.5;
     if (this.stT < 0.25) return false;
     for (const a of this.attacks) {
-      if (a.chained || a.strike === 'call' || !this.ready(a)) continue;
+      if (a.chained || a.strike === 'call' || (a.routed && f.time > this.routedUntil) || !this.ready(a)) continue;
       const far = a.ground || a.strike === 'shot' || a.strike === 'pull' || a.strike === 'mark' || a.strike === 'smoke';
       const dist = far ? d3 : d;
       if (dist < a.from[0] || dist > a.from[1]) continue;
@@ -565,6 +586,7 @@ export class Foe {
   /** the director's go: the telegraph starts now */
   begin(a: Attack, strikeAt: number): void {
     const f = this.fight;
+    if (a.routed) this.routedUntil = -Infinity;
     this.perched &&= a.strike !== 'leap';
     const tell: Tell = {
       id: f.nextId(), foe: this, attack: a, t0: f.time, strikeAt, at: { ...this.pos }, yaw: this.facing, spot: null, to: null,

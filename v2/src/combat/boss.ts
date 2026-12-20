@@ -18,6 +18,8 @@ export interface BossPart {
   jets?: boolean;
   /** how the part before it ends: he opens his cape, or his visor breaks */
   turn: 'cape' | 'glass' | null;
+  /** A chapter encounter opens this part with its mask-break interaction. */
+  mask?: boolean;
 }
 export interface BossPlan {
   kind: KindId; name: string; under: string;
@@ -51,6 +53,22 @@ const cleave: Attack = {
   id: 'han_cleave', name: 'Cleaver sweep', strike: 'arc', from: [0, 3.4], wind: 0.94, lock: 0.35,
   recover: 1.05, cd: 2.45, mul: 1.05, reach: 2.75, arc: 117, lunge: 0.45, knock: 4,
 };
+const maskAmbush: Attack = {
+  id: 'mask_ambush', name: 'Blind-side cut', strike: 'arc', from: [0, 4.7], wind: 1.22, lock: .36,
+  recover: 1.05, cd: 4.8, mul: 1.25, reach: 3.5, arc: 130, lunge: .65, knock: 5, routed: true,
+};
+const maskSweep: Attack = {
+  id: 'mask_sweep', name: 'Guandao sweep', strike: 'arc', from: [0, 4.6], wind: 1.03, lock: .36,
+  recover: .95, cd: 2.5, mul: 1.24, reach: 3.75, arc: 150, lunge: .55, knock: 5,
+};
+const maskThrust: Attack = {
+  id: 'mask_thrust', name: 'Guandao thrust', strike: 'arc', from: [1.9, 5.9], wind: 1.2, lock: .44,
+  recover: .82, cd: 2.9, mul: 1.38, reach: 3.3, arc: 55, lunge: .94, knock: 5,
+};
+const maskOverhead: Attack = {
+  id: 'mask_overhead', name: 'Revealed cleave', strike: 'arc', from: [0, 4.7], wind: 1.31, lock: .55,
+  recover: 1.35, cd: 4.8, mul: 1.64, reach: 3.6, arc: 78, lunge: .8, knock: 8, heavy: true,
+};
 
 /** by the kind of who is sent as one (DenFoe.boss) */
 export const BOSSES: Partial<Record<KindId, BossPlan>> = {
@@ -60,6 +78,14 @@ export const BOSSES: Partial<Record<KindId, BossPlan>> = {
     parts: [
       { at: 1, turn: null, speed: 4.25, attacks: [overhead(1.65), backswing(1.16), cleave] },
       { at: 0.52, turn: null, speed: 4.65, attacks: [overhead(1.36), backswing(1.32), cleave] },
+    ],
+  },
+  red_mask: {
+    kind: 'red_mask', den: 'taiping-ward:mask', name: 'Red Mask', under: 'The surgery in darkness',
+    enters: false, hp: .72, dmg: .92,
+    parts: [
+      { at: 1, turn: null, speed: 4.7, attacks: [maskAmbush, maskSweep, maskThrust] },
+      { at: .55, turn: null, mask: true, speed: 5.05, attacks: [maskOverhead, maskThrust, maskSweep] },
     ],
   },
   neon_hawk: {
@@ -140,6 +166,13 @@ export class Boss {
     return this.st === 'fight' && this.foe === tell.foe && tell.foe.act?.tell === tell &&
       tell.attack.id === 'han_overhead' && hanCleaverHits(tell, at, radius) && tell.foe.breakGuard();
   }
+  /** Restore puts a returning player at the first health threshold of the exposed exchange. */
+  exposeMask(f: Foe, restore = false): boolean {
+    if (this.foe !== f || this.plan !== BOSSES.red_mask || this.st !== 'fight' || !f.alive) return false;
+    if (restore) f.hp = Math.min(f.hp, Math.floor(f.maxHp * this.plan!.parts[1].at));
+    if (this.part === 0) this.turn();
+    return true;
+  }
   /** With a den supplied, a loaded chapter scene may apply its choice without a resident fight body. */
   resolve(choice: BossChoice, den?: string): boolean {
     const f = this.verdict, id = den ?? f?.den;
@@ -179,7 +212,7 @@ export class Boss {
       if (this.t > this.turns || (skip && this.t > 0.8)) { this.go('fight'); this.next = 0.6; }
     } else {
       const n = this.plan!.parts[this.part + 1];
-      if (n && this.share <= n.at + 1e-6) this.turn();
+      if (n && !n.mask && this.share <= n.at + 1e-6) this.turn();
       else if (this.plan!.decision && !n && f.hp <= 1) this.offerVerdict(f);
       else this.blow(f);
     }
@@ -209,6 +242,7 @@ export class Boss {
   /** what he does in this part, and no blow takes him past its end */
   private dress(f: Foe): void {
     const { parts } = this.plan!, p = parts[this.part], n = parts[this.part + 1];
+    if (p.mask) f.maskCracked = true;
     f.change(p.attacks, p.speed, n ? Math.floor(f.maxHp * n.at) : this.plan!.decision ? 1 : 0);
     this.jets = p.jets ? this.where(f) : [];
   }

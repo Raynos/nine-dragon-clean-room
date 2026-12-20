@@ -54,6 +54,8 @@ export interface Attack {
   lock?: number;
   /** only in its place in a chain, never picked on its own */
   chained?: boolean;
+  /** Only available after a chapter encounter's planned flank reaches its end. */
+  routed?: boolean;
   /** goes straight on into this one, which has a telegraph of its own */
   then?: string;
 }

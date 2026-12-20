@@ -103,6 +103,7 @@ export class Fighter {
   get safe(): boolean { return this.plunge !== null || this.landT > 0 || !!this.act?.kill || (this.hero.dodging >= 0 && this.hero.dodging < RULES.dodgeSafe); }
 
   private parryRest = 0;
+  private guardedAt = -Infinity;
   private free(): boolean { return this.flinch <= 0 && !this.plunge && this.landT <= 0 && this.alive; }
 
   // ---------------------------------------------------------------- before the Mover
@@ -331,7 +332,7 @@ export class Fighter {
     if (next) h.facing = Math.atan2(next.pos.x - h.pos.x, next.pos.z - h.pos.z);
     this.act = null; this.chain = 0; this.queued = null;
     this.airTarget = null;
-    this.parrying = RULES.parry; this.parryRest = RULES.parryMiss;
+    this.parrying = RULES.parry; this.parryRest = RULES.parryMiss; this.guardedAt = this.fight.time;
     this.fight.emit({ type: 'guard' });
   }
   /** a broken foe in reach, the nearest */
@@ -374,7 +375,7 @@ export class Fighter {
     this.parrying = near ? 0.1 : RULES.parryShots; this.parryRest = 0; this.counter = RULES.counter; this.quiet = 0;
     h.stamina = Math.min(M.staminaMax, h.stamina + RULES.parryStamina);
     this.fight.freeze(near ? RULES.parryStop : 2);
-    this.fight.emit({ type: 'parry', tell, at, near });
+    this.fight.emit({ type: 'parry', tell, at, near, precise: this.fight.time - this.guardedAt <= 0.1 });
     this.arts.credit('parry', this.level, 0.2);
     if (tell.attack.strike === 'shot') this.fight.shots.fire({ by: 'hero', p: at, d, speed: 60, far: 40, r: 0.12, charged: false, onFoe: (f, to) => this.land(f, { weapon: 'crossbow', move: 'sent back', base: WEAPONS.jian.base, mul: 1.2, poise: 2, knock: 3, heavy: false, stop: 3, dx: x / l, dz: z / l, at: to }) });
     foe.turnedAside(near);
