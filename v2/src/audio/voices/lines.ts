@@ -1,6 +1,7 @@
 // Every spoken line, as data: the first scene's, the quests' (quests/lines.ts) and the street's (town/lines.ts). v2/tools/voice/build.mjs reads this,
 // finds the recorded takes, and writes their lengths, their mouth tracks and the clips. Node reads the file as it is:
 // only files that import nothing themselves, by their whole name.
+import { CHAPTER_LINES } from '../../chapter/dialogue.ts';
 import { QUEST_LINES, VOICES } from '../../quests/lines.ts';
 import { STREET_LINES, STREET_VOICES } from '../../town/lines.ts';
 
@@ -41,7 +42,7 @@ const FIRST = {
   'ling.tease': { who: 'ling', lang: 'en', kind: 'story', text: '[laughing, over her shoulder, already walking away] He says that to everyone!', takes: two('en-acted/en_girl_tease') },
   'yeung.stairs': { who: 'yeung', lang: 'en', kind: 'story', text: '[quiet, to himself, worried] Mind the stairs, child. [slower] They moved again last night.', takes: two('en-acted/en_grandpa_stairs') },
 } as const satisfies Record<string, Line>;
-export const LINES = { ...FIRST, ...QUEST_LINES, ...STREET_LINES } as const;
+export const LINES = { ...FIRST, ...QUEST_LINES, ...STREET_LINES, ...CHAPTER_LINES } as const;
 export type LineId = keyof typeof LINES;
 
 const MORE: Partial<Record<LineId, Partial<Line>>> = {

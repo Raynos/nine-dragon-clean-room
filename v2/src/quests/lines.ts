@@ -5,6 +5,12 @@
 
 /** `voice`: for whoever invents or casts it */
 export const VOICES = {
+  shan: { name: 'Shan', voice: 'Late twenties. Warm tenor, quick, low when he is trying to make a friend laugh.' },
+  mei: { name: 'Mei', voice: 'Forties. Wry and practical, accustomed to talking over a sewing machine.' },
+  qiao: { name: 'Qiao', voice: 'Fifties. Immaculate diction, very little breath.' },
+  diver: { name: 'Wai', voice: 'Early thirties. Quiet, thoughtful, low alto.' },
+  tenant: { name: 'Mrs. Lam', voice: 'Late sixties, soft and deliberate.' },
+  guard: { name: 'Line foreman', voice: 'Thirties. Low, focused, under strain.' },
   courier: { name: 'Courier', voice: 'Early twenties, could be anyone; low, dry and unhurried. Speaks little, means it. Light city accent.' },
   yeung: { name: 'Old Yeung', voice: 'Late seventies, thin and gravelly, a cough in it. Slow, proud, precise about stairs. Hong Kong accented English.' },
   ling: { name: 'Siu Ling', voice: 'A girl of about fourteen, bright, quick and cheeky, always half out of breath. Very sure of herself.' },

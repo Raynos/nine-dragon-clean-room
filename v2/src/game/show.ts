@@ -10,6 +10,8 @@ import type { Game } from './game';
 import { known } from './where';
 
 const COAT: Record<PersonId, [coat: number, tall: number]> = {
+  shan: [0x286a70, 1.01], qiao: [0x525663, .98], mei: [0x85444c, .96],
+  diver: [0x276b70, .94], tenant: [0x763e5d, .9], guard: [0x667345, 1],
   yeung: [0x6b6f5c, 0.92], ling: [0xe0a526, 0.86], seven: [0x8a3f5f, 0.94], pang: [0x27496b, 1], yee: [0xb5532a, 0.96], ho: [0xd8d2c0, 1.02], chow: [0x4d7a4a, 1], ma: [0xd06a1c, 1],
   lau: [0x58636e, 0.95], mrs: [0x9a5a6e, 0.9], ping: [0xd98c9a, 0.97], guo: [0x4c5547, 0.99], fei: [0x7a5230, 0.95], bo: [0x3c4a6b, 1], jun: [0x5c7fa8, 1],
   fong: [0xdfe8ea, 0.98], tam: [0x8a7b3c, 1], lan: [0x7d6a9c, 0.96], dou: [0xe86f3a, 0.62],
