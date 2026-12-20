@@ -105,7 +105,11 @@ export class FlatNav implements Nav {
   private readonly heap = new FloorHeap();
   /** Most guidance searches depart from a new floor for the same destination. */
   private guideGoal = -1;
-  private guideDistances: Float64Array | null = null;
+  private guideBounds: Float64Array | null = null;
+  private guideCosts: Float64Array | null = null;
+  /** Optimal suffixes. Zero means unknown, and the sign of node + 1 marks a drop. */
+  private guideNext: Int32Array | null = null;
+  private readonly guideExpanded: number[] = [];
   private run = 0;
 
   constructor(readonly d: FlatData) {
@@ -175,18 +179,24 @@ export class FlatNav implements Nav {
   path(a: Vec, b: Vec, most = 60_000): Way[] | null {
     const s = this.nearestId(a, 2.5), e = this.nearestId(b, 2.5);
     if (s < 0 || e < 0 || !this.gets[this.piece[s]].has(this.piece[e])) return null;
-    const run = ++this.run, { g, seen, from, byDrop, d, side, edge, heap } = this, gx = this.x(e), gy = d.y[e], gz = this.z(e);
+    const run = ++this.run, { seen, from, byDrop, d, side, edge, heap } = this, gx = this.x(e), gy = d.y[e], gz = this.z(e);
     // A foe's local query must leave the guide's current goal in the cache.
     const guidance = most === Infinity;
-    const heuristic = guidance ? (this.guideDistances ??= new Float64Array(this.size)) : this.heuristic;
-    if (guidance && this.guideGoal !== e) {
+    const heuristic = guidance ? (this.guideBounds ??= new Float64Array(this.size)) : this.heuristic;
+    // Learn from full-precision costs. Bounded queries keep their prior rounding and tolerances.
+    const g = guidance ? (this.guideCosts ??= new Float64Array(this.size)) : this.g;
+    const next = guidance ? (this.guideNext ??= new Int32Array(this.size)) : null;
+    const improved = guidance ? 0 : 1e-4, stale = guidance ? 0 : 1e-3;
+    const expanded = this.guideExpanded;
+    if (next && this.guideGoal !== e) {
       this.guideGoal = e;
       heuristic.fill(-1);
+      next.fill(0);
     }
     const left = (n: number): number => Math.hypot(this.x(n) - gx, d.y[n] - gy, this.z(n) - gz);
     const reach = (t: number, n: number, c: number, drop: number): void => {
       if (seen[t] === run) {
-        if (c >= g[t] - 1e-4) return;
+        if (c >= g[t] - improved) return;
       } else {
         seen[t] = run;
         if (!guidance || heuristic[t] < 0) heuristic[t] = left(t);
@@ -195,15 +205,19 @@ export class FlatNav implements Nav {
       heap.push(c + heuristic[t], t);
     };
     g[s] = 0; seen[s] = run; from[s] = -1; byDrop[s] = 0;
-    heuristic[s] = left(s);
+    if (!guidance || heuristic[s] < 0) heuristic[s] = left(s);
     heap.size = 0;
     heap.push(heuristic[s], s);
-    let looked = 0;
+    let looked = 0, end = -1;
     while (heap.size) {
       const n = heap.pop();
-      if (n === e) break;
-      if (heap.poppedCost > g[n] + heuristic[n] + 1e-3) continue; // an old entry
+      if (n === e) { end = n; break; }
+      if (heap.poppedCost > g[n] + heuristic[n] + stale) continue; // an old entry
+      // A cached suffix has an exact remaining cost. When it reaches the head of the
+      // queue, nothing left to explore can improve the complete route through it.
+      if (next?.[n]) { end = n; break; }
       if (++looked > most) return null;
+      if (next) expanded[looked - 1] = n;
       const row = n * 8, y = d.y[n], cost = g[n], penalty = edge[n] ? 1.6 : 1;
       for (let k = 0; k < 8; k++) {
         const t = side[row + k];
@@ -213,10 +227,31 @@ export class FlatNav implements Nav {
       }
       for (let k = this.dropAt[n]; k < this.dropAt[n + 1]; k++) reach(this.dropTo[k], n, cost + 2 + y - d.y[this.dropTo[k]], 1);
     }
-    if (seen[e] !== run) return null;
+    if (end < 0) return null;
     const nodes: number[] = [];
-    for (let n = e; n >= 0; n = from[n]) nodes.push(n);
+    for (let n = end; n >= 0; n = from[n]) nodes.push(n);
     nodes.reverse();
+    if (next) {
+      const total = g[end] + heuristic[end];
+      // Adaptive A*: subtract the optimal cost to each expanded floor from the
+      // optimal cost to the goal to tighten its lower bound for the next search.
+      for (let i = 0; i < looked; i++) {
+        const n = expanded[i];
+        heuristic[n] = Math.max(heuristic[n], total - g[n]);
+      }
+      // The new prefix is itself optimal, so all of its suffixes are exact, too.
+      for (let i = 1; i < nodes.length; i++) {
+        const a = nodes[i - 1], b = nodes[i];
+        heuristic[a] = total - g[a];
+        next[a] = byDrop[b] ? -b - 1 : b + 1;
+      }
+      for (let n = end; n !== e;) {
+        const link = next[n];
+        n = Math.abs(link) - 1;
+        nodes.push(n);
+        byDrop[n] = link < 0 ? 1 : 0;
+      }
+    }
     // pull the string tight, but never across a drop
     const out: Way[] = [];
     for (let i = 0; i < nodes.length - 1;) {

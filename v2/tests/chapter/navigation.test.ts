@@ -86,6 +86,29 @@ it('can follow a plotted target to eight higher and lower stops', async () => {
   expect(failures).toEqual([]);
 }, 60_000);
 
+it('keeps the saved Gauge Yard objective walkable after leaving its route for the Station hall', async () => {
+  const { city } = await walk('load the Stack');
+  const save = testSave('the-engineer')!;
+  save.spot = { at: city.geo.spawn, on: 'dragon-gate-square:way-in' };
+  const s = await walk('continue the Engineer', save), { game, nav, hero } = s;
+  const objective = game.at('dragon-vein:ma');
+  s.tick(18);
+  const first = game.target()!;
+  expect(first.at).toEqual(objective);
+  expect(game.route()?.walk.at(-1)).toEqual(nav.nearest(objective));
+
+  at(s, game.at('through-tower-station:dispatch'));
+  s.tick(18);
+  const target = game.target()!, route = game.route()!.walk;
+  expect(target.at).toEqual(objective);
+  expect(target.go).not.toEqual(first.go);
+  expect(target.up).toBeLessThan(-60);
+  expect(target.left).toBeGreaterThan(gap(hero.pos, objective));
+  expect(nav.lineClear(hero.pos, target.go)).toBe(true);
+  expect(route[0]).toEqual(hero.pos);
+  expect(route.at(-1)).toEqual(nav.nearest(objective));
+}, 60_000);
+
 it('puts every district cache and vista within reach of navigable ground', async () => {
   const s = await walk('field discoveries');
   unlock(s);

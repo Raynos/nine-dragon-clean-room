@@ -75,13 +75,20 @@ describe('the walked stack', () => {
 
     const start = city.geo.spawn, second = city.spot('through-tower-station:dispatch');
     const long = city.spot('dragon-vein:ma'), local = city.spot('dragon-gate-square:qiao');
-    const expected = nav.path(start, long, 300_000), secondRoute = nav.path(second, long, 300_000);
-    expect(expected?.at(-1)).toEqual(nav.nearest(long));
-    expect(secondRoute).toBeTruthy();
-    expect(nav.path(start, long, Infinity)).toEqual(expected);
+    const pilot = nav.path(second, long, 300_000);
+    expect(pilot).not.toBeNull();
+    const first = nav.path(start, long, Infinity);
+    expect(first?.at(-1)).toEqual(nav.nearest(long));
     expect(nav.path(start, local, 1)).toBeNull();
-    expect(nav.path(second, long, Infinity)).toEqual(secondRoute);
-    expect(nav.path(start, local, Infinity)).toEqual(path);
-    expect(nav.path(start, long, Infinity)).toEqual(expected);
+    const replanned = nav.path(second, long, Infinity)!;
+    expect(replanned.at(-1)).toEqual(nav.nearest(long));
+    let previous = nav.nearest(second)!;
+    for (const point of replanned) {
+      if (!point.drop) expect(nav.lineClear(previous, point), JSON.stringify([previous, point])).toBe(true);
+      previous = point;
+    }
+    expect(nav.path(second, long, 300_000)).toEqual(pilot);
+    expect(nav.path(start, local, Infinity)?.at(-1)).toEqual(nav.nearest(local));
+    expect(nav.path(start, long, Infinity)).toEqual(first);
   });
 });
