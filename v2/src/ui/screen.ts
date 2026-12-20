@@ -6,7 +6,7 @@ import { arrows } from './menu';
 import { settings } from './settings';
 import './screen.css';
 
-export type ScreenId = 'map' | 'character' | 'bag' | 'skills' | 'log' | 'settings' | 'radio' | 'board';
+export type ScreenId = 'map' | 'character' | 'bag' | 'skills' | 'log' | 'settings' | 'radio' | 'board' | 'xiangqi';
 /** in this order on the frame, whoever comes first */
 const ORDER: readonly ScreenId[] = ['map', 'character', 'bag', 'skills', 'log', 'settings'];
 

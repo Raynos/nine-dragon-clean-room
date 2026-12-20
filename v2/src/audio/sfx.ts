@@ -612,6 +612,10 @@ export const RECIPES: Record<SfxId, Recipe> = {
     gong(s, 0.6, 82.4, 0.45, 3.5);
     growl(s, 0.4, 60, 48, 1.4, 0.15, 400);
   } },
+  ui_piece: { g: 0.55, sp: 0.17, ui: true, fn: (s) => {
+    woodblock(s, 0, 0.64, 820);
+    click(s, 0, 2750, 0.26, 0.015);
+  } },
   ui_tap: { g: 0.25, sp: 0.4, ui: true, fn: (s) => {
     s.tone({ f: 1250, f2: 1000, dur: 0.035, peak: 0.25 });
     s.noise({ dur: 0.012, peak: 0.08, type: 'highpass', f: 4000 });

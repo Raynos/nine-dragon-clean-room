@@ -66,7 +66,9 @@ export function streetLog(c: Chapter): string {
   if (g.log.flag('ladder')) notes.push('Pigeon Roofs · Ladder open from the goods yard.');
   if (g.log.flag('switch-clean')) notes.push('Clean crossing · Breaker stripe earned.');
   notes.push(...c.finds.survey,...c.finds.visits.souvenirs);
-  if (g.log.flag('tea-room')) notes.push('The Second Latch · A quiet pot of tea behind the yard.');
+  if (g.log.flag('tea-room')) notes.push(c.finds.table.stamped
+    ? 'The Second Latch · Three games won. Seven stamped a red horse in my delivery book.'
+    : 'The Second Latch · Seven left a board by the kettle. Endgames solved ' + c.finds.table.count + '/3.');
   else if (g.log.flag('green-key')) notes.push('A brass key · Try the second latch behind the goods yard.');
   else if (g.log.flag('tea-hint')) notes.push('Locked storeroom · Look for the green cord at Seven’s tea hatch.');
   const sightings = c.hunts.reports.map(r => '<li><h4>' + r.name + '</h4><p>' + r.counter + '</p><small>' +

@@ -87,3 +87,13 @@
 #screen .ledger .journal-walk small { font: 500 15px/1.2 var(--face); color: #c3cfc4; }
 #screen .body .ledger .journal-walk button, #screen .body .ledger .now button[data-work="stop"] { border: 1px solid #78caba; color: #9beedb; background: none; padding: 8px 12px; }
 #screen .body .ledger button[data-work]:is(:hover,:focus-visible) { background: #94f4dc; color: #15262c; }
+
+/* Seven keeps the horse stamp in the box with the spare pieces. */
+#screen .book-leaf .horse-chop {
+  position: absolute; inset: auto auto 4.3% 16%; width: 17.5%; aspect-ratio: 1;
+  display: grid; place-items: center; container-type: inline-size;
+  border-radius: 50%; box-sizing: border-box; color: #a42e18;
+  transform: rotate(-13deg); mix-blend-mode: multiply; opacity: .88;
+  background: radial-gradient(closest-side, transparent 77%, currentColor 78% 80%, transparent 82% 88%, currentColor 90% 98%, transparent);
+}
+#screen .horse-chop b { font: 700 60cqw/1 var(--han); }

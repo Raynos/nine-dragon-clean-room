@@ -2,4 +2,5 @@
 export interface Credit { what: string; text: string; /** the licence asks for it: it may not be left out or reworded */ must?: boolean }
 export const CREDITS: readonly Credit[] = [
   { what: 'Voices', text: 'Built with Fish Audio', must: true },
+  { what: 'Seven’s table', text: 'Board and pieces by Foundry · Noto Serif CJK HK' },
 ];

@@ -8,15 +8,18 @@ import type { Chapter } from './chapter';
 import { postings } from './relay';
 import { MHZ } from './receiver';
 import './desks.css';
+import { teaDesk } from './tea-desk';
 
 const format = (s: number) => Math.floor(s / 60) + 'm ' + (Math.ceil(s) % 60).toString().padStart(2, '0') + 's';
 export function openDesk(c: Chapter): void {
   if (screenOn() || c.g.fight.fighting || c.g.framed) return;
   if (c.signals.pending) openScreen('radio');
   else if (c.contracts.board) openScreen('board');
+  else if (c.finds.table.pending) openScreen('xiangqi');
 }
 
 export function desks(c: Chapter, audio: AudioEngine): void {
+  teaDesk(c.finds.table,audio);
   const { signals: air, contracts: jobs } = c;
   let adjust: ((n: number) => void) | undefined;
   function listen(): void {

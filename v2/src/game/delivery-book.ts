@@ -65,7 +65,9 @@ function todayPage(c: Chapter): string {
 }
 
 export function leaf(c: Chapter): string {
-  return `<div class="book-leaf">${c.g.log.flag('day-off') ? tomorrowPage(c) : todayPage(c)}</div>`;
+  const seal = c.finds.table.stamped
+    ? '<span class="horse-chop" role="img" aria-label="Seven’s red horse seal" title="Seven’s red horse seal"><b lang="zh-Hant">馬</b></span>' : '';
+  return `<div class="book-leaf">${c.g.log.flag('day-off') ? tomorrowPage(c) : todayPage(c)}${seal}</div>`;
 }
 
 export function bookSheet(c: Chapter): string {

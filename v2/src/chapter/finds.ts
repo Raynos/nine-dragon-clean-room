@@ -4,7 +4,9 @@ import type { Game } from '../game/game';
 import { POCKET } from '../game/shop';
 import { vec } from '../ground/city';
 import { world } from '../ground/atlas';
-import { teaLock, LATCH } from '../places/stack/storeroom';
+import { teaLock, LATCH, ENDGAMES } from '../places/stack/storeroom';
+import { TeaTable } from './tea-table';
+import { PROBLEMS } from './xiangqi';
 import type { Offer } from './chapter';
 
 function cache<ID extends string>(id:ID,place:string,at:[number,number,number],title:string,coins:number,parts:number){
@@ -28,13 +30,14 @@ export type CacheId = typeof CACHES[number]['id'];
 export const VISTA = OUTLOOKS[0].at;
 export const KEY = vec(world([-72.06,0,-34.63]));
 export const STORE = vec(world([-64.9,0,-39.35]));
-export const FIND_FLAGS = ['second-latch','green-key','tea-room','tea-hint','tea-seen',...ROOM_FLAGS,...OUTLOOKS.map(v=>v.id), ...CACHES.map((r) => r.id)];
+export const FIND_FLAGS = ['second-latch','green-key','tea-room','tea-hint','tea-seen',...PROBLEMS.map(p=>p.id),...ROOM_FLAGS,...OUTLOOKS.map(v=>v.id), ...CACHES.map((r) => r.id)];
 
 export class Finds {
   readonly visits:Visits;
+  readonly table:TeaTable;
   private visit?:Visit;
   private readonly unlock: () => void;
-  constructor(private readonly g: Game) { this.visits=new Visits(g); this.unlock = teaLock(g.fight.phys, g.log.flag('second-latch')); }
+  constructor(private readonly g: Game) { this.table=new TeaTable(g); this.visits=new Visits(g); this.unlock = teaLock(g.fight.phys, g.log.flag('second-latch')); }
   get collected(): number { return CACHES.filter((r) => this.g.log.flag(r.id)).length; }
 
   get views(){return OUTLOOKS.filter(v=>this.g.log.flag(v.id));}
@@ -95,5 +98,6 @@ export class Finds {
       if (room) p.buns++;
       g.say('The Second Latch · 8 coins' + (room ? ' and a hot bun' : ''), 5);
     });
+    else add(ENDGAMES, 2, (this.table.stamped ? 'Replay' : 'Play') + ' Seven’s endgames', () => this.table.sit());
   }
 }

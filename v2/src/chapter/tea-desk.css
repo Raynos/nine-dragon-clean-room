@@ -1,0 +1,127 @@
+/* The storeroom lamp on indigo cloth. The wood plates are fetched only
+   when this page or the actual table appears. */
+#screen.local .body.xiangqi {
+  --qi-ink: #f3e4c2; --qi-jade: #9fdfca; --qi-rule: #9cb4a65c;
+  background:
+    radial-gradient(ellipse at 28% 35%,#8970394f,transparent 58%),
+    repeating-linear-gradient(80deg,#f4e6bc05 0 1px,transparent 1px 4px),
+    repeating-linear-gradient(-8deg,#0a110e2e 0 1px,transparent 1px 5px),
+    linear-gradient(118deg,#1b3934,#132a29 58%,#0c1a1c);
+  padding: 10px max(var(--safe-right),16px) max(var(--safe-bottom),18px) max(var(--safe-left),16px);
+  container-type: size;
+}
+#screen .qi-room {
+  display: grid; grid-template-columns: minmax(0,1.45fr) minmax(248px,1fr); gap: clamp(20px,5vw,86px);
+  align-content: center; align-items: center; min-height: 100%; margin: auto;
+  max-width: min(1190px,calc(100cqh + 355px)); color: var(--qi-ink);
+}
+#screen .qi-board {
+  position: relative; justify-self: center; width: min(100%,max(226px,87cqh)); aspect-ratio: 460/515;
+  background: #b17543 url('../cityscape/tea-table/xiangqi-board.jpg') center/100% 100%;
+  box-shadow: 0 2px #91532b,0 5px #572c1b,0 7px #311810,0 10px 12px #1408008a,0 20px 50px #040e10a8;
+  border-radius: 3px; container-type: inline-size; isolation: isolate;
+}
+#screen.local .body .qi-board button {
+  position: absolute; display: grid; place-items: center; translate: -50% -50%; touch-action: manipulation;
+  width: 10.65%; aspect-ratio: 1; min-width: 0; min-height: 0; padding: 0; margin: 0;
+  background: none; border-radius: 50%; border: 0; cursor: default;
+}
+#screen.local .body .qi-board button:focus-visible { outline: 3px solid #fff; outline-offset: -2px; z-index: 1; }
+#screen.local .body .qi-board:not(.answered) :is(.target,.man:not([data-face=black])) { cursor: pointer; }
+#screen .qi-board .man span {
+  display: grid; position: relative; width: 83%; aspect-ratio: 1; place-items: center;
+  background: #dfa964; color: #992811; border-radius: 50%; font: bold 6.3cqw/1 var(--han);
+  box-shadow: 0 .3cqw #c18c4f,0 .7cqw #93542d,0 .89cqw #3c2419,.3cqw 1.2cqw 1.1cqw #331708aa;
+}
+#screen .qi-board [data-face=black] span { color: #111c1d; }
+#screen .qi-board .man span::after {
+  position: absolute; content: ''; inset: 0; border-radius: inherit;
+  background: url('../cityscape/tea-table/xiangqi-pieces.jpg') calc(var(--col)*100%/6) calc(var(--row)*100%)/700% 200%;
+  box-shadow: inset 0 .21cqw .24cqw #ffefafa6,inset 0 -.3cqw .25cqw #7d4126a6,inset 0 0 .53cqw #733b20;
+}
+#screen .qi-board .chosen span, #screen .qi-board .moved span {
+  transform: translateY(-.55cqw); outline: .63cqw solid #fff9bc;
+  box-shadow: 0 0 0 1.1cqw #126456,0 1.6cqw 1cqw #331708bd;
+}
+#screen .qi-board :is(.target,.origin)::before {
+  content: ''; width: 40%; aspect-ratio: 1; box-sizing: border-box; border: .75cqw solid #fff1bc;
+  border-radius: 50%; background: #17423c; box-shadow: 0 0 0 .4cqw #22433d,0 2px 3px #3a2419;
+}
+#screen .qi-board .origin::before { border-color: #55210f; background: transparent; box-shadow: none; }
+#screen .qi-board .escape::after {
+  content: '×'; position: absolute; right: -4%; top: -3%; width: 70%; aspect-ratio: 1;
+  font: bold 6cqw/1 var(--face); color: #fff3c9; background: #9c271a; display: grid; place-items: center;
+  border-radius: 50%; box-shadow: 0 0 0 .42cqw #ffe1a6,0 .4cqw .8cqw #2808008c;
+}
+#screen .qi-notes { min-width: 0; }
+#screen .qi-head {
+  display: flex; align-items: center; gap: 10px; text-transform: uppercase;
+  font: 700 clamp(13px,1.2vw,16px)/1.15 var(--cond); letter-spacing: .12em; color: var(--qi-jade);
+}
+#screen .qi-head span:first-child {
+  transform: rotate(-4deg); padding: 6px 4px 5px 6px; border: 3px double #ffc798;
+  color: #ffe4bd; background: #a63622; font: 700 18px/1 var(--han);
+}
+#screen .qi-head b { margin-left: auto; text-align: right; font-variant-numeric: tabular-nums; letter-spacing: .06em; }
+#screen .qi-leaves, #screen .qi-actions { display:flex; gap: 8px; margin-top: clamp(16px,3.4vh,42px); }
+#screen.local .body .qi-notes button {
+  font: 700 clamp(15px,1.38vw,18px)/1.2 var(--cond); color: var(--qi-ink);
+  background: #1c3936; border: 1px solid #7e998a; border-radius: 2px; padding: 5px 14px; white-space: nowrap;
+}
+#screen.local .body .qi-leaves button {
+  flex: 1; position: relative; color: #c8dbce; font: 500 20px Georgia,serif; background: none;
+  border: none; border-bottom: 1px solid var(--qi-rule);
+}
+#screen.local .body .qi-leaves button.solved::after { content: '✓'; margin-left: .4em; font: bold 15px var(--face); }
+#screen.local .body .qi-leaves button[aria-pressed=true] {
+  background: linear-gradient(180deg,#fbd28e00,#fbd28e17); color: #ffd18d; border-bottom: 3px solid;
+}
+#screen.local .body .qi-actions :is([aria-pressed=true],[data-do=next],[data-do=book]),
+#screen.local .body .qi-actions .retry {
+  background: #f8d59b; color: #172627; border-color: #fff4c9;
+}
+#screen .body .qi-notes h3 {
+  font: normal clamp(31px,4.2vw,62px)/1.06 Georgia,var(--han); color: #fff1d4; border: none;
+  margin: clamp(16px,3.8vh,46px) 0 clamp(12px,2.6vh,27px); padding: 0; letter-spacing: -.032em;
+}
+#screen .body .qi-notes h4 { color: var(--qi-jade); font: bold clamp(17px,1.84vw,23px)/1.2 var(--cond); }
+#screen .body .qi-notes p { margin-top: 8px; font: 450 clamp(16px,1.48vw,19px)/1.53 var(--face); color: #e6e8d8; min-height: 6.12em; }
+@media (hover:hover) {
+  #screen.local .body .qi-notes button:hover { color: #fff1c5; background: #375448; }
+  #screen .qi-board .target:hover::before { transform: scale(1.5); }
+  #screen .qi-board:not(.answered) .man:not([data-face=black]):hover span { filter: brightness(1.15); }
+}
+@media (max-width:640px), (max-aspect-ratio:4/5) {
+  #screen.local .body.xiangqi { padding: 9px max(var(--safe-right),12px) max(var(--safe-bottom),10px) max(var(--safe-left),12px); }
+  #screen .qi-room { grid-template-columns: 1fr; gap: 18px; max-width: 540px; }
+  #screen .qi-board { width: min(100%, max(255px, calc((100cqh - 260px)*.89))); }
+  #screen .qi-notes { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 8px; }
+  #screen .qi-head > span { display: none; }
+  #screen .qi-head b { margin: 0; }
+  #screen .qi-leaves { margin: 0; }
+  #screen .qi-notes :is(h3,[aria-live],.qi-actions) { grid-column: span 2; }
+  #screen .body .qi-notes h3 { margin: 9px 0; font-size: 29px; }
+  #screen .body .qi-notes p { margin-top: 4px; font-size: 15px; line-height: 1.35; min-height: 4.05em; }
+  #screen .qi-actions { margin-top: 10px; }
+  #screen.local .body .qi-notes button { flex: 1; padding-inline: 5px; }
+}
+@media (orientation:landscape) and (max-height:540px) {
+  #screen.local .body.xiangqi { padding: 4px max(var(--safe-right),12px) max(var(--safe-bottom),10px) max(var(--safe-left),12px); }
+  #screen .qi-room { grid-template-columns: minmax(210px,.94fr) minmax(242px,1fr); gap: 15px; max-width: 799px; }
+  #screen .qi-notes { display: grid; grid-template-columns: 1fr 1.6fr; gap: 0 8px; align-items: center; }
+  #screen .qi-board { width: min(100%, max(210px, 88cqh)); }
+  #screen .qi-head span { display: none; }
+  #screen .qi-head b { margin: 0; }
+  #screen .qi-leaves { margin: 0; }
+  #screen .qi-notes :is(h3,[aria-live],.qi-actions) { grid-column: span 2; }
+  #screen .body .qi-notes h3 { margin: 8px 0; font-size: 28px; }
+  #screen .body .qi-notes h4 { font-size: 16px; }
+  #screen .body .qi-notes p { font-size: 14px; line-height: 1.31; margin-top: 4px; min-height: 5.24em; }
+  #screen .qi-actions { margin-top: 6px; }
+  #screen.local .body .qi-notes button { flex: 1; padding: 3px; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  #screen .qi-board .man span { transition: transform .12s; }
+  #screen .qi-board .moved span { animation: qi-land .18s ease-out; }
+  @keyframes qi-land { from { transform: translateY(-1.7cqw) scale(1.1); } }
+}
