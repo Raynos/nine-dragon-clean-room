@@ -63,6 +63,32 @@ function aboard(s: Play): void {
   });
 }
 
+it('walks from Pang to the rear mark, waits for a real train and boards without steering assistance', async () => {
+  const s = await start(), { game } = s, rail = s.rides.get('monorail'), car = game.chapter!.carriage;
+  game.playScene = id => id === 'carriage-three';
+  // This approach used to stop within earshot of the Night Porter prompt.
+  s.hero.teleport({ x: wait.x + 1.02, z: wait.z + 2.2, y: wait.y + .11 });
+  s.tick(27);
+  const times: number[] = [];
+  const prompts = new Set<string>(), words = new Set<string>();
+  let arrival = 0;
+  const run = s.run(45, () => {
+    if (game.words) words.add(game.words);
+    if (car.boarding?.onMark && game.prompt) prompts.add(game.prompt.text);
+    if (rail.at === STATION) arrival ||= game.time;
+    else if (game.trainIn !== null) times.push(game.time + game.trainIn);
+    return car.readyForInspection;
+  });
+  expect(car.readyForInspection).toBe(true);
+  expect(run.lost).toEqual([]);
+  expect(prompts).toEqual(new Set());
+  expect(words.has('Wait here for the 9:40')).toBe(true);
+  expect(words.has('Walk into carriage three')).toBe(true);
+  expect(times.length * M.tick).toBeGreaterThan(12);
+  expect(Math.max(...times.map(t=>Math.abs(t-arrival)))).toBeLessThan(.3);
+  expect(game.trainIn).toBeNull();
+}, 30000);
+
 it('waits for the rear carriage again when loading during the inspection', async () => {
   const s = await start();
   s.game.playScene = (id) => id === 'carriage-three';
@@ -79,8 +105,10 @@ it('waits for the rear carriage again when loading during the inspection', async
   };
   again.tick(120);
   expect(inspected).toBe(0);
+  expect(again.game.trainIn).toBeGreaterThan(0);
   aboard(again);
   expect(inspected).toBe(1);
+  expect(again.game.trainIn).toBeNull();
 }, 60000);
 
 it('misses the 9:40, boards at the next arrival, and resumes the second moving wave after save and load', async () => {
@@ -88,7 +116,9 @@ it('misses the 9:40, boards at the next arrival, and resumes the second moving w
   const heard: string[] = [];
   s.game.on((e) => { if (e.type === 'line') heard.push(e.words.id); });
   until(s, 40, () => rail.at === STATION && rail.doorOpen[rear][platform.door]);
+  expect(s.game.trainIn).toBe(0);
   until(s, 20, () => heard.includes('pang.left'));
+  expect(s.game.trainIn).toBeGreaterThan(0);
   expect(heard).toContain('pang.board');
   expect(heard).toContain('pang.station');
   expect(s.game.log.step(PRICE)?.goal).toEqual({ do: 'carriage', at: 'board' });

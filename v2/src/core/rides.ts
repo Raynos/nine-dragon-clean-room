@@ -247,18 +247,36 @@ export class Ride {
     return { yaw: this.over(yaw), lift: LIFT };
   }
   private over(yaw: number): number { return yaw + (this.sight > 0 ? Math.PI : 0) + (this.spec.view ?? 0) * this.sight * OUTWARD; }
-  /** seconds until a train opens its doors at stop `i`, about; 0 when it stands at an open stop */
+  /** Seconds until a train pulls up at stop `i`. Door clearance is checked separately. */
   eta(i: number): number {
     if (!this.isOpen(i)) return Infinity;
     if (this.at === i) return 0;
     if (!this.track.loop) {
-      const run = (a: number, b: number): number => Math.abs(b - a) / this.vmax + this.vmax / this.accel;
-      let k = this.at ?? this.to ?? 0, dir = this.dir, t = this.at === null ? run(this.s, this.stopS[k]) : Math.max(0, M.railDwell - this.wait);
+      // Match drive(): accelerate, cruise if the segment is long enough, brake.
+      // Charging for another start from rest on every tick left eight seconds
+      // showing on the platform just as the train came to a stop.
+      const run = (from: number, to: number, initial = 0): number => {
+        const d = Math.abs(to-from), a = this.accel;
+        if (d < 1e-4) return 0;
+        const v = Math.min(initial, Math.sqrt(2*a*d));
+        const peak = Math.min(this.vmax, Math.sqrt(a*d+v*v/2));
+        const cruise = Math.max(0, d-(peak*peak-v*v/2)/a);
+        return (2*peak-v)/a + cruise/peak;
+      };
+      const slide = this.spec.car.slide ?? 0;
+      let k = this.at ?? this.to ?? 0, dir = this.dir;
+      let t = this.at === null ? run(this.s, this.stopS[k], this.v) + Math.max(0,this.held)
+        : Math.max(0, M.railDwell - this.wait) + slide;
+      if (this.at !== null && this.to !== null) {
+        let closing = 0;
+        for (const car of this.doorAt) for (const open of car) closing = Math.max(closing,open);
+        t = closing*slide;
+      }
       for (let n = 0; n <= 2 * this.stopS.length && k !== i; n++) {
         let to = k + dir;
         while (this.stopS[to] !== undefined && !this.isOpen(to)) to += dir;
         if (this.stopS[to] === undefined) { dir = -dir as 1 | -1; continue; }
-        t += run(this.stopS[k], this.stopS[to]) + (k === this.at ? 0 : M.railDwell);
+        t += run(this.stopS[k], this.stopS[to]) + (k === this.at ? 0 : M.railDwell + slide);
         k = to;
       }
       return k === i ? t : Infinity;

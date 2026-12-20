@@ -223,6 +223,7 @@ export class Hunts {
       // Pang can hear a request from farther away than he can inspect a
       // ticket. Do not turn a quest approach into an unrelated interview.
       // Unstarted side stories still leave a way to ask across the counter.
+      if (who === 'pang' && g.chapter?.carriage.boarding?.onMark) continue;
       if (g.log.live().some(({quest, step, begun}) => (quest.main || begun) &&
           (step.goal.do === 'talk' || step.goal.do === 'shop') && step.goal.to === who)) continue;
       add(pos, 4.1, afterMa ? `Ask Chow about ${name}` : `Ask about ${name}`,

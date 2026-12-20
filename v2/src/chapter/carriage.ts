@@ -77,10 +77,32 @@ export class Carriage {
     return { x: x + sideZ * pitch, y, z: z - sideX * pitch };
   }
   private doorAt(i: number): boolean { return this.rail.at === i && this.rail.doorOpen[REAR][PLATFORMS[i].door]; }
+  private inLine(i: number, wait: Vec): boolean {
+    const h = this.g.hero.pos, { sideX, sideZ } = PLATFORMS[i];
+    return Math.abs((h.x - wait.x) * sideZ - (h.z - wait.z) * sideX) < 0.58;
+  }
   rearBoardAt(i: number): Vec {
-    const wait = this.rearWaitAt(i), h = this.g.hero.pos, { sideX, sideZ } = PLATFORMS[i];
-    const aligned = Math.abs((h.x - wait.x) * sideZ - (h.z - wait.z) * sideX) < 0.58;
-    return this.doorAt(i) && aligned && distance(h, wait) < 3.6 ? this.nav.point(REAR, 0) : wait;
+    const wait = this.rearWaitAt(i);
+    return this.doorAt(i) && this.inLine(i, wait) && distance(this.g.hero.pos, wait) < 3.6 ? this.nav.point(REAR, 0) : wait;
+  }
+  /** The same rear door is required on a save made during the inspection.
+   * Use the actual timetable. The 9:40 keeps running if the player walks away. */
+  get boarding() {
+    const phase = this.phase;
+    if ((phase !== 'board' && phase !== 'inspection') || this.g.riding ||
+        this.rail.aboard !== null || this.g.log.tracked()?.quest.id !== PRICE) return null;
+    const wait = this.rearWaitAt(STATION), h = this.g.hero.pos, d = distance(h,wait);
+    if (d >= 14 || Math.abs(h.y-wait.y) > 1.8) return null;
+    const eta = this.rail.eta(STATION);
+    if (!Number.isFinite(eta)) return null;
+    const open = this.doorAt(STATION), aligned = this.inLine(STATION,wait);
+    const crossing = open && aligned && d < 3.6;
+    const onMark = d < 1.3;
+    const text = crossing ? 'Walk into carriage three'
+      : !onMark ? null
+      : !aligned ? 'Line up with the rear door'
+      : 'Wait here for the 9:40';
+    return { eta, text, onMark, waiting: onMark && aligned && !open };
   }
   private toward(car: number, at: Vec): Vec {
     const to = fromCar(this.rail.cars[car].pose, at);

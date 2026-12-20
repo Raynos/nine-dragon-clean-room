@@ -24,6 +24,14 @@ In `7d67aa60` the same local fixture marked 24.9 m at takeoff, reached the upper
 
 Run `pnpm v2:test tests/chapter/escape.test.ts tests/chapter/journey.test.ts` to check the route and both chapter endings.
 
+## Wait for the last door at Through-Tower Station
+
+The 9:40 had no arrival time on the objective. The hunt interview with Pang reached the boarding mark. An unassisted test from a metre to the side of the mark stopped to ask about Night Porter and let the train leave. The long chapter driver reached the train because it steered the last few metres itself. Its warning on that trip came immediately after a 28-second wait on the correct spot.
+
+The first trip now shows the arrival estimate inside 14 m on the platform. The mark tells you to line up, wait or walk through as the rear door opens. Walk back to the counter to ask Pang about the hunt. An inspection save uses the same directions. The train keeps its schedule.
+
+The old estimate charged the full acceleration time even during braking. It could still show eight seconds on arrival. On a repeat of this approach the train pulled in after about 21 seconds. Quarter-second samples of the revised clock differed from the observed stop by at most 0.1 s at the precision recorded. [The carriage test](../../../v2/tests/chapter/carriage.test.ts) checks every tick to a 0.3 s tolerance. It drives the regular guide without the journey driver's boarding help and requires the Courier to cross the sill, reach inspection and have no warnings.
+
 ## Reproduce
 
 Use the production build and exported open-gates save from the [save audit](STABILITY.md). The Chrome probe starts from controlled Continue locations, then walks and interacts with the real page. The controller tests use the current Stack collision and navigation, ordinary input and fixed starting locations. Unbriefed turn choices and hidden-room discovery time still need a human playtest.

@@ -451,7 +451,7 @@ export class Game {
     this.save.spot = { at: { ...safe }, on };
   }
   /** seconds until the train the hero waits for is in, when they wait for one */
-  get trainIn(): number | null { return this.chapter?.escape.trainIn ?? this.rideIn; }
+  get trainIn(): number | null { return this.chapter?.carriage.boarding?.eta ?? this.chapter?.escape.trainIn ?? this.rideIn; }
   private rideIn: number | null = null;
   /** who comes to a platform for a quest's train sees it come, and does not wait out a whole round */
   private ridden: Ride | null = null;
@@ -856,7 +856,9 @@ export class Game {
     const goal = t.step.goal;
     const escape = goal.do === 'activity' && goal.id === 'escape' && !this.riding
       ? this.chapter?.escape.objective : null;
-    const key = `${t.quest.id}/${escape?.text ?? t.step.text}/${this.rising}`;
+    // The waiting mark moves into the carriage as soon as its doors open.
+    const board = this.chapter?.carriage.boarding;
+    const key = `${t.quest.id}/${escape?.text ?? board?.text ?? t.step.text}/${this.rising}`;
     // (in the air there is no floor to start from: it holds still until they land, or have been up there for long)
     if (this.shown?.key === key && Math.abs(this.time - this.shown.t) < (this.hero.grounded || this.rising ? 0.25 : 2.5)) return this.shown.to;
     const at = escape?.at ?? this.aim(t.step), h = this.hero.pos;
@@ -890,6 +892,8 @@ export class Game {
   /** what the box says: the step, or what is left of it here. Kept until they are well away again */
   get words(): string | null {
     const t = this.log.tracked(), c = t?.step.close;
+    const board = this.chapter?.carriage.boarding;
+    if (board?.text) return board.text;
     if (t?.step.goal.do === 'fight' && t.step.goal.den === 'dragon-vein:hawk') return this.chapter?.hawk.objective?.text ?? t.step.text;
     if (t?.step.goal.do === 'activity') return this.chapter?.objective(t.step.goal.id)?.text ?? t.step.text;
     // (once they ride, what there was to do on the platform is done)

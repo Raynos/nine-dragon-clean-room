@@ -63,8 +63,18 @@ export class Stranger {
     if (game.box) { if (game.box.age > 0.9 && this.n % 15 === 0) hand.tap('interact'); return; }
     const t = game.target(), goal = game.log.tracked()?.step.goal;
     if (!t || !goal || game.fight.fighter.down) return;
-    if (game.prompt && t.dist < 5) { if (game.prompt.hold) hand.press('interact'); else if (this.n % 20 === 0) hand.tap('interact'); return; }
+    // Boarding takes a step across the sill, never a press at Pang's shop.
+    const boarding = (goal.do === 'carriage' && goal.at === 'board') || (goal.do === 'scene' && goal.id === 'carriage-three');
+    if (!boarding && game.prompt && t.dist < 5) { if (game.prompt.hold) hand.press('interact'); else if (this.n % 20 === 0) hand.tap('interact'); return; }
     hand.release('interact');
+    if (boarding && (t.dist < 1.3 || game.riding)) {
+      // Line up more precisely than at a shop. Waiting for closed doors
+      // should not consume the time allowed to walk through the open ones.
+      if (game.chapter?.carriage.boarding?.waiting) this.aim.since = game.time;
+      const d = gap(h,t.at);
+      if (d > .16) this.toward(t.at, Math.min(.65,d*.86));
+      return;
+    }
     if (game.riding) {
       this.best = Infinity; this.still = 0;
       const out = goal.do !== 'ride' && game.atStop && this.door(this.rides.carrying!, h);
