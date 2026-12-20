@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T18:58:02.319425+00:00",
+  "updated": "2026-12-20T19:00:02.622139+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -3844,10 +3844,10 @@
         "Cable Cross"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-transit",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -3860,10 +3860,10 @@
         "Rooftop Town"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-transit",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -3876,10 +3876,10 @@
         "Rooftop Town"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-transit",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -3892,10 +3892,10 @@
         "Rooftop Town"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-transit",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -3908,10 +3908,10 @@
         "Rooftop Town"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-transit",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -26853,13 +26853,22 @@
   ],
   "packs": [
     {
+      "name": "Rooftop Transit: station roof and rooftop life",
+      "desc": "Five exact canonical targets: Cable Cross roof truss, rooftop apartment shell with real furnished details, decorative solar heater, metal shed and shared picnic table. Ten deterministic near/mid native GLBs, 20 native controls, clean Khronos, corrected quilt and framing. Static original art, no functional engineering.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-transit",
+      "status": "canonical target remaster / source checkpoint",
+      "preview": "previews/ultra-rooftop-transit-1.webp",
+      "morePreviews": []
+    },
+    {
       "name": "Waiting Line: canonical Cable Cross platform fittings",
       "desc": "Five exact Cable Cross L13 models: fictional pulley housing, waiting shelter with enamel route art, trolley, actual open scroll railing and upholstered gondola bench. Ten deterministic native GLBs, 46,890→18,472 triangles, 36 real geometry controls, zero Khronos issues/degenerate faces. Static game art.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cable-waiting-line",
       "status": "canonical target remaster / source checkpoint",
       "preview": "previews/ultra-cable-waiting-line-1.webp",
       "morePreviews": [
-        "previews/ultra-cable-waiting-line-2.webp"
+        "previews/ultra-cable-waiting-line-2.webp",
+        "previews/ultra-cable-waiting-line-3.webp"
       ]
     },
     {
