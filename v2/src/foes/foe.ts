@@ -267,7 +267,7 @@ export class Foe {
     this.awake = true;
     this.lost = this.noWay = this.leashT = 0;
     if (this.st === 'idle') this.enter('fight');
-    if (this.variant === 'pale_sister' && !this.mirrored) {
+    if (this.variant === 'pale_sister' && !this.mirrored && !this.fight.dens.mirrorBroken(this.den)) {
       this.mirrored = true;
       for (const [dx, dz] of [[2, -1], [-2, -1], [0, 2], [0, -2]]) {
         const p = this.nav.nearest({ x: this.pos.x + dx, y: this.pos.y, z: this.pos.z + dz }, 0.65);

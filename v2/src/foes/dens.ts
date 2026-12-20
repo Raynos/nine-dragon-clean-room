@@ -26,6 +26,8 @@ export interface Den {
   respawn?: number;
   /** Wait for an entrance that can dispatch the whole party. */
   reinforce?: boolean;
+  /** Pale Sister’s shield drone was broken during this visit. */
+  mirrorBroken?: boolean;
   /** where steam can come up through the floor: a boss may use it */
   jets?: readonly Vec[];
   /** they come for the hero as soon as they are there, the first time */
@@ -192,6 +194,7 @@ export class Dens {
   reset(): void { for (const d of this.live.values()) { for (const x of d.foes) if (!x.alive && x.place >= 0) this.remember(d, x.place); this.empty(d); d.left.clear(); } }
   /** sent here for a fight that has to be fought */
   keeps(id: string): boolean { return !!this.live.get(id)?.den.once; }
+  mirrorBroken(id: string): boolean { return this.live.get(id)?.den.mirrorBroken === true; }
   jets(id: string): readonly Vec[] { return this.live.get(id)?.den.jets ?? []; }
   /** Distance from uncleared ground. A voluntary challenge that is still
    * asleep may have a smaller buffer for a peaceful walk past it. */

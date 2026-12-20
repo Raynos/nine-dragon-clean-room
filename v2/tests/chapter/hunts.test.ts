@@ -61,24 +61,29 @@ it('fills the three distinct camps and one elite of every unlocked district on r
   }
 }, 30000);
 
-it('dispatches each district’s cleared camp through a real lane and leaves it passive on arrival', async () => {
+it('dispatches all cleared camps and resident elites through real lanes and leaves them passive on arrival', async () => {
   const s = await start(), { dens } = s.game.fight, { hunts } = s.game.chapter!;
-  for (const district of ORDER) {
-    const id = `${district}-den-1`, post = hunts.campAt(id)!, door = hunts.entrance(id)!;
+  for (const district of ORDER) for (const [slot, wait] of [['den-1', 65], ['den-2', 75], ['den-3', 85], ['elite', 90]] as const) {
+    const id = `${district}-${slot}`, post = hunts.campAt(id)!, door = hunts.entrance(id)!;
     place(s, post);
     const number = dens.of(id).length;
-    expect(number, id).toBeGreaterThanOrEqual(3);
-    for (const f of dens.of(id)) f.hit(strike);
+    expect(number, id).toBeGreaterThanOrEqual(slot === 'elite' ? 1 : 3);
+    for (const f of dens.of(id)) {
+      f.hit(strike);
+      if (f.st === 'fallen') f.hit(strike);
+    }
     s.tick(5);
     expect(dens.cleared(id), id).toBe(true);
+    expect(dens.returnIn(id), id).toBeGreaterThan(wait - 1);
+    expect(dens.returnIn(id), id).toBeLessThanOrEqual(wait);
     s.game.fight.time += 91;
     s.game.save.seconds += 91;
     s.tick(2);
     expect(dens.of(id), id).toHaveLength(0);
-    const candidates = Array.from({ length: 32 }, (_, i) => {
-      const a = Math.PI * i / 16, r = 14;
+    const candidates = [10, 14, 20].flatMap((r) => Array.from({ length: 32 }, (_, i) => {
+      const a = Math.PI * i / 16;
       return s.nav.nearest({ x: post.x + Math.sin(a) * r, y: post.y, z: post.z + Math.cos(a) * r }, 3);
-    });
+    }));
     const off = candidates.find((q) => q && districtAt(q) === district && distance(q, post) > 9 && distance(q, door) > 6 && s.nav.path(q, post, 4000));
     expect(off, id).toBeTruthy();
     place(s, off!);
@@ -288,4 +293,36 @@ it('finds each named visitor at every advertised site and can use the local devi
       s.tick(8);
     }
   }
+}, 30000);
+
+it('keeps Pale Sister’s broken mirror through streaming and reload, then equips a new one next visit', async () => {
+  const s = await start(68), id = 'pale-sister', { dens } = s.game.fight;
+  const first = anchor(s, 'ward-rare-2'), second = anchor(s, 'ward-rare-1');
+  place(s, first);
+  dens.engage(id);
+  const sister = dens.of(id)[0], mirror = sister.mirror;
+  expect(mirror?.alive).toBe(true);
+  mirror!.hit(strike);
+  expect(sister.mirror).toBeNull();
+  const coins = s.game.progress.save.coins;
+
+  place(s, anchor(s, 'vein-rare-1'));
+  s.tick(17 * 60);
+  expect(dens.of(id)).toHaveLength(0);
+  place(s, first);
+  expect(dens.of(id)[0]).not.toBe(sister);
+  dens.engage(id);
+  expect(dens.of(id)[0].mirror).toBeNull();
+
+  const next = await restored(s), fresh = next.game.fight.dens;
+  place(next, first);
+  fresh.engage(id);
+  expect(fresh.of(id)[0].mirror).toBeNull();
+  expect(next.game.progress.save.coins).toBe(coins);
+  fresh.of(id)[0].hit(strike);
+  expect(next.game.save.gear.rewards).toContain(id);
+  next.game.save.seconds = 189;
+  place(next, second);
+  fresh.engage(id);
+  expect(fresh.of(id)[0].mirror?.alive).toBe(true);
 }, 30000);

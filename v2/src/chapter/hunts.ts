@@ -1,7 +1,7 @@
 import type { FightEvent } from '../combat/events';
 import type { Vec } from '../core/hook';
 import type { KindId } from '../foes/data';
-import type { DenFoe } from '../foes/dens';
+import type { Den, DenFoe } from '../foes/dens';
 import { VARIANTS, type VariantId } from '../foes/variants';
 import type { Game } from '../game/game';
 import type { RewardId } from '../game/items';
@@ -97,6 +97,8 @@ export interface HuntSave {
   partial: Record<string, { missing: number[]; replaceAt: number }>;
   /** Visitors that fell stay away for the rest of their round. */
   defeated: Record<string, number>;
+  /** A broken mirror stays down for Pale Sister’s visit. */
+  mirrorBroken?: number;
 }
 export function readHunts(value: unknown, seconds: number): HuntSave {
   const returnAt: Record<string, number> = {};
@@ -122,10 +124,13 @@ export function readHunts(value: unknown, seconds: number): HuntSave {
     const id = GROUNDS[district].rare.id, round = (visitors as Record<string, unknown>)[id];
     if (typeof round === 'number' && Number.isInteger(round) && round >= 0 && round <= windowAt(district, seconds).round) defeated[id] = round;
   }
-  return { returnAt, partial, defeated };
+  const save: HuntSave = { returnAt, partial, defeated };
+  const mirror = value && typeof value === 'object' && 'mirrorBroken' in value ? value.mirrorBroken : null;
+  if (typeof mirror === 'number' && Number.isInteger(mirror) && mirror >= 0 && mirror <= windowAt('ward', seconds).round) save.mirrorBroken = mirror;
+  return save;
 }
 
-interface Visit { round: number; site: number; at: Vec; bypass: Vec | null }
+interface Visit { den: Den; round: number; site: number; at: Vec; bypass: Vec | null }
 interface Post { id: string; name: string; level: number; at: Vec; entrance: Vec; elite: boolean }
 interface Report { id: RewardId; name: string; counter: string; district: District; sightings: string[]; rewarded: boolean }
 
@@ -279,9 +284,10 @@ export class Hunts {
     }
     if (now.present && this.save.defeated[id] !== now.round && !this.visits.has(district)) {
       const key = siteKey(district, now.site), at = g.at(role(point(key))), { name, kind } = VARIANTS[variant];
-      const level = rareLevel(district), den = placeWave(g, id, at, { name, level, guards: [kind], variant, width: 4, depth: 4 });
-      dens.add({ ...den, once: true, passive: true });
-      this.visits.set(district, { round: now.round, site: now.site, at, bypass: district === 'vein' ? this.findBypass(at) : null });
+      const wave = placeWave(g, id, at, { name, level: rareLevel(district), guards: [kind], variant, width: 4, depth: 4 });
+      const den: Den = { ...wave, once: true, passive: true, mirrorBroken: district === 'ward' && this.save.mirrorBroken === now.round };
+      dens.add(den);
+      this.visits.set(district, { den, round: now.round, site: now.site, at, bypass: district === 'vein' ? this.findBypass(at) : null });
     }
     const current = this.visits.get(district), foe = dens.of(id)[0];
     if (current && foe?.open && !g.framed && !g.fight.fighter.down && !g.log.flag(seen(id, current.site)) &&
@@ -308,6 +314,12 @@ export class Hunts {
     if (e.type !== 'kill') return;
     if (this.g.fight.dens.noteReinforcementDefeat(e.foe)) {
       this.keepCamp(e.foe.den);
+      return;
+    }
+    const sister = this.visits.get('ward');
+    if (sister && e.foe.den === sister.den.id && e.foe.variant === 'drone') {
+      sister.den.mirrorBroken = true;
+      this.save.mirrorBroken = sister.round;
       return;
     }
     for (const d of ORDER) {
