@@ -40,10 +40,22 @@ async function play(s: Play, opposite = false, keeper?: Keeper, snapshots?: Map<
   const audit = process.env.CHAPTER_ECONOMY;
   const economy = audit && !s.game.log.isDone('dead-drop') ? new JourneyEconomy() : null;
   economy?.attach(s.game);
+  const combat = process.env.CHAPTER_COMBAT ? {
+    attempts: new Map<string, number>(),
+    defeats: [] as { quest: string | undefined; attacker: string; move: string }[],
+  } : null;
+  const seen = new WeakSet();
   const freshDefense = !s.game.log.isDone('the-engineer') && !opposite;
-  const record = ({ game }: Play) => snapshots && game.on(e => {
-    if (e.type === 'step' && e.quest.main) snapshots.set(`${e.quest.id}/${e.step.text}`, write(game.kept()));
-  });
+  const record = ({ game }: Play) => {
+    if (snapshots) game.on(e => {
+      if (e.type === 'step' && e.quest.main) snapshots.set(`${e.quest.id}/${e.step.text}`, write(game.kept()));
+    });
+    if (combat) game.fight.on(e => {
+      if (e.type === 'hero_down') combat.defeats.push({
+        quest: game.log.tracked()?.quest.id, attacker: e.tell.foe.kind.id, move: e.tell.attack.id,
+      });
+    });
+  };
   record(s);
   let driver = pad(s), returned = false, returnedFromChoice = false, rang = false;
   const trail: { at: number; quest: string; step: string }[] = [];
@@ -90,6 +102,13 @@ async function play(s: Play, opposite = false, keeper?: Keeper, snapshots?: Map<
     }
     game.tick(driver.hand, driver.look);
     economy?.tick(game);
+    if (combat) {
+      const foe = game.fight.boss.foe, den = foe?.boss?.den;
+      if (foe && den && !seen.has(foe)) {
+        seen.add(foe);
+        combat.attempts.set(den, (combat.attempts.get(den) ?? 0) + 1);
+      }
+    }
     driver.look.yaw += game.turned;
     if (bosses && goal?.do === 'fight' && hero.grounded && !game.fight.fighter.down) {
       const { plan, foe, part, st } = game.fight.boss;
@@ -132,6 +151,8 @@ async function play(s: Play, opposite = false, keeper?: Keeper, snapshots?: Map<
   }
   const { game, hero, rides } = s;
   if (audit) economy?.write(audit, opposite ? 'open-gates' : 'pursue-ma');
+  if (combat) console.info('campaign combat', { branch: opposite ? 'open-gates' : 'pursue-ma',
+    attempts: Object.fromEntries(combat.attempts), defeats: combat.defeats });
   expect(QUESTS.filter((id) => game.log.isDone(id)), JSON.stringify({ trail: trail.slice(-12), hero: hero.pos,
     downs: game.downs, target: game.target(), prompt: game.prompt?.text, lost: driver.lost.slice(-4),
     defense: game.chapter!.defense.state, escape: game.chapter!.escape.state, rail: { at: rides.get('monorail').at, to: rides.get('monorail').to },

@@ -2,6 +2,7 @@ import { expect, it } from 'vitest';
 import { PUMP_CREW } from '../../src/chapter/fish-pump';
 import { PUMPS } from '../../src/chapter/market';
 import type { Vec } from '../../src/core/hook';
+import { tellLive } from '../../src/combat/events';
 import { read, write } from '../../src/game/save';
 import { freshSave } from '../../src/game/state';
 import { M } from '../../src/metrics';
@@ -105,6 +106,63 @@ it('lets the owners restore the pumps when the player clears their attackers', a
   expect(s.game.log.flag('fish-crew')).toBe(true);
   expect(s.game.log.flag('fish-valves')).toBe(false);
 });
+
+it.each([3, 6])('counts the pump crew, the Car Deck camp and their shots in one attack budget at level %d', async (level) => {
+  const s = await start(), { game } = s, { fight } = game;
+  fight.fighter.grow(level, fight.fighter.tier);
+  const camp = 'market-den-1';
+  const starts = new Set<number>();
+  const counts = { overlap: 0, cross: 0, most: 0, flight: 0, hits: 0, hidden: Infinity, costly: Infinity };
+  const sources = new Set<string>();
+  fight.on((e) => {
+    if (e.type === 'tell') starts.add(e.tell.id);
+    if (e.type !== 'hurt') return;
+    expect(starts.has(e.tell.id)).toBe(true);
+    const elapsed = fight.time - e.tell.t0;
+    if (!fight.inView(e.tell.foe)) counts.hidden = Math.min(counts.hidden, elapsed);
+    if (e.amount > fight.fighter.maxHp * .25) counts.costly = Math.min(counts.costly, elapsed);
+    counts.hits++;
+  });
+  go(s, FISH_PUMP.gang);
+  use(s, 'Confront the Carp leaning on the fishmongers');
+  expect(fight.foes.some((f) => f.awake && f.den === PUMP_CREW)).toBe(true);
+  // Use the route through the Food Deck and across the Car Deck entrance.
+  go(s, { x: -16, y: 248, z: 56 });
+  go(s, { x: -23.4, y: 246.96, z: 47 });
+  go(s, { x: -43.7, y: 238, z: 50 });
+  fight.dens.engage(camp);
+  expect(fight.foes.some((f) => f.awake && f.den === camp)).toBe(true);
+  // Keep the camera free so closing melee and the gun both get a turn.
+  for (let i = 0; i < 900 && !fight.fighter.down; i++) {
+    if (i % 100 === 0) {
+      const visible = fight.foes.find((f) => f.awake && f.alive && f.kind.id === 'toll_shooter');
+      if (visible) s.look.yaw = Math.atan2(s.hero.pos.x - visible.pos.x, s.hero.pos.z - visible.pos.z);
+    }
+    s.tick();
+    const claiming = new Set(fight.foes.filter((f) => f.act && !f.act.over && f.awake));
+    for (const shot of fight.shots.live) if (shot.by !== 'hero') {
+      claiming.add(shot.by);
+      counts.flight++;
+    }
+    for (const f of claiming) sources.add(f.den ?? '');
+    if (new Set([...claiming].map(f => f.den)).size > 1) counts.cross++;
+    counts.most = Math.max(counts.most, claiming.size);
+    expect(fight.director.tells.filter(tellLive).every((t) => t.foe.awake || t.flying > 0)).toBe(true);
+    if (fight.foes.some((f) => f.awake && f.den === PUMP_CREW) && fight.foes.some((f) => f.awake && f.den === camp)) counts.overlap++;
+  }
+  expect(counts.overlap).toBeGreaterThan(60);
+  expect(counts.flight).toBeGreaterThan(0);
+  expect(counts.most).toBe(level <= 3 ? 1 : 2);
+  if (level <= 3) expect(counts.cross).toBe(0);
+  else expect(counts.cross).toBeGreaterThan(0);
+  expect([...sources].sort()).toEqual([camp, PUMP_CREW].sort());
+  expect(counts.hits).toBeGreaterThan(0);
+  expect(counts.hidden).toBeLessThan(Infinity);
+  expect(counts.hidden).toBeGreaterThanOrEqual(.6 - 1e-6);
+  expect(counts.costly).toBeLessThan(Infinity);
+  expect(counts.costly).toBeGreaterThanOrEqual(1.2 - 1e-6);
+  console.info('pump overlap', { level, ...counts, sources: [...sources] });
+}, 30_000);
 
 it('cleans up a missed pump run and restarts with a different valve sequence', async () => {
   const s = await start(), p = s.game.chapter!.fishPump;
