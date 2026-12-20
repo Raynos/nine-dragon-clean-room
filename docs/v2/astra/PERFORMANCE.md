@@ -73,6 +73,21 @@ Preserving the heap's tie order while moving each queued entry directly, and usi
 
 On the matched 294 m portrait WebGL2 approach, normal quest navigation made 32 searches instead of 38 and used 1,430 ms of search time instead of 1,980 ms. The pilot's four searches totaled 5–6 ms on either build. Main-thread long tasks fell from 37 to 21, and drawn gaps above 50 ms fell from 37 to 31. Frame interval p99 fell from 85.4 to 77.9 ms. P95 stayed near 38 ms. Peak geometry and the remaining frame gaps still exceed the acceptance budgets.
 
+## Combined verification
+
+The optimized build from the matched navigation comparison completed the full 1,486 m route on both backends in about 313 seconds. Neither run waited for streaming, logged an application error, or built a shader pipeline after startup.
+
+| | Desktop WebGPU | Portrait WebGL2 |
+|---|---:|---:|
+| Frame interval p50 / p95 / p99 | 16.6 / 21.8 / 23.9 ms | 33.3 / 37.7 / 40.6 ms |
+| Frames over 50 ms / worst | 54 / 87.7 ms | 67 / 102.6 ms |
+| Gauge Yard worst gap | 27.4 ms | 45.2 ms |
+| Draw calls p95 / peak | 328 / 389 | 213 / 300 |
+| Triangles p95 / peak | 2.44M / 2.88M | 1.067M / 1.533M |
+| Three allocation estimate at finish | 999 MB | 661 MB |
+
+The later cleanup that releases the instance-source cache when an entire part leaves the batch passed the focused batch and streaming tests. The full timings above use the immutable production artifact from before that cleanup.
+
 ## Title from an ordinary save
 
 The startup probe pressed New game and Continue, held the opening skip on a fresh game and timed movement of at least 0.7 m. These Chrome WebGPU ranges came from the matched local baseline and geometry candidate builds, using ordinary desktop and emulated touch input.
