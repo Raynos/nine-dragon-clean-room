@@ -1,11 +1,11 @@
-import { CROSSINGS, WORK_LINES, PUMP_LINES, FINAL_LINES, ENGINEER_LINES, HEAT_LINES, HAWK_LINES, RESERVE_LINES, ARCHIVE_LINES, CLINIC_LINES, STAIR_LINES, KITE_LINES, RED_POLE_LINES, STATION_LINES, SIGNAL_LINES, PRICE_LINES, SQUARE_LINES, SQUARE_WORK } from './script.ts';
+import { TRIAL_LINES, CROSSINGS, WORK_LINES, PUMP_LINES, FINAL_LINES, ENGINEER_LINES, HEAT_LINES, HAWK_LINES, RESERVE_LINES, ARCHIVE_LINES, CLINIC_LINES, STAIR_LINES, KITE_LINES, RED_POLE_LINES, STATION_LINES, SIGNAL_LINES, PRICE_LINES, SQUARE_LINES, SQUARE_WORK } from './script.ts';
 import type { QuestLine } from '../quests/lines.ts';
 
-export const SCRIPT = { ...SQUARE_LINES, ...SQUARE_WORK, ...PRICE_LINES, ...SIGNAL_LINES, ...STATION_LINES, ...RED_POLE_LINES, ...KITE_LINES, ...STAIR_LINES, ...CLINIC_LINES, ...ARCHIVE_LINES, ...RESERVE_LINES, ...HAWK_LINES, ...HEAT_LINES, ...ENGINEER_LINES, ...FINAL_LINES, ...PUMP_LINES, ...WORK_LINES, ...CROSSINGS };
+export const SCRIPT = { ...SQUARE_LINES, ...SQUARE_WORK, ...PRICE_LINES, ...SIGNAL_LINES, ...STATION_LINES, ...RED_POLE_LINES, ...KITE_LINES, ...STAIR_LINES, ...CLINIC_LINES, ...ARCHIVE_LINES, ...RESERVE_LINES, ...HAWK_LINES, ...HEAT_LINES, ...ENGINEER_LINES, ...FINAL_LINES, ...PUMP_LINES, ...WORK_LINES, ...CROSSINGS, ...TRIAL_LINES };
 export type ChapterLine = keyof typeof SCRIPT;
 export const CHAPTER_LINES = Object.fromEntries(Object.entries(SCRIPT).map(([id, [who, text]]) => {
   const first = 'dead-drop/en_dd.' + id;
-  const through = id.startsWith('radio.') || id.includes('.work-') || ['guard.reward', 'guard.relay', 'guard.bypass', 'guard.door', 'guard.lift', 'guard.vent',
+  const through = id.startsWith('radio.') || id.includes('.work-') || id.endsWith('.lap-first') || id.startsWith('chow.vent-') || ['guard.reward', 'guard.relay', 'guard.bypass', 'guard.door', 'guard.lift', 'guard.vent',
     'guard.fan', 'guard.right', 'guard.power', 'guard.retry', 'guard.standby', 'pang.board', 'pang.whistle', 'pang.square',
     'ling.psst', 'ling.tied', 'ling.ways', 'ling.pump', 'ling.pump-two', 'ling.spray', 'pole.bell',
     'pang.hear', 'chow.split', 'ma.air', 'ma.order', 'ma.count', 'pang.ma', 'chow.holding', 'pang.last', 'pang.send', 'mei.escape', 'chow.gates', 'seven.bowls',

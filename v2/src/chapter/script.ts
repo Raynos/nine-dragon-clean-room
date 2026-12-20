@@ -565,3 +565,13 @@ export const CROSSINGS = {
   'chow.green': ['chow', '[friendly, giving directions] A little water from the pipe. Easy. Those roots like it warm.'],
   'chow.mint': ['chow', '[delighted at new leaves] Smell that? Fresh mint. All the way down here.'],
 } as const;
+
+export const TRIAL_LINES = {
+  'mei.lap-first': ['mei', '[from a balcony, fond and impressed] That ribbon’s yours now. Mind the dye. It runs when it rains.'],
+  'pang.lap-first': ['pang', '[dry amusement over the station loudspeaker] First van out on time in six years. Keep the red cord.'],
+  'ho.lap-first': ['ho', '[smiling, breathless with delight] There she is! Every window sharp. Here, a tail from my best kite.'],
+  'fei.lap-first': ['fei', '[grudging admiration] Even my father clipped that last ring. Take his tassel.'],
+  'diver.lap-first': ['diver', '[warmly, through the old telephone] You beat the flood. Keep the little float. We used to carve those on night shift.'],
+  'chow.vent-practice': ['chow', '[calling up the shaft] Open the umbrella in the steam. Ride it high before you lean for the rail.'],
+  'chow.vent-best': ['chow', '[calling up proudly] Clean over the rail. Tie this on so the next crew can see where the wind is going.'],
+} as const;
