@@ -15,10 +15,11 @@ const OPPOSITE = ['day-no', 'han-finished', 'hawk-finished', 'open-gates'];
 const SEED = process.env.CHAPTER_SEED || 'quiet';
 const SAVE_REPORT = process.env.CHAPTER_SAVE_REPORT;
 type Play = Awaited<ReturnType<typeof walk>>;
+type BossSave = { raw: string; den: string; part: number; hp: number };
 
-function exportSaves(branch: string, steps: Map<string, string>, extra: Record<string, string>) {
+function exportSaves(branch: string, steps: Map<string, string>, extra: Record<string, string>, bosses: BossSave[] = []) {
   if (SAVE_REPORT) writeFileSync(`${SAVE_REPORT}.${branch}.json`, JSON.stringify({
-    branch, steps: Object.fromEntries(steps), extra,
+    branch, steps: Object.fromEntries(steps), extra, bosses,
   }));
 }
 
@@ -35,7 +36,7 @@ function pad(s: Play): Stranger {
   return driver;
 }
 
-async function play(s: Play, opposite = false, keeper?: Keeper, snapshots?: Map<string, string>, extra?: Record<string, string>): Promise<Play> {
+async function play(s: Play, opposite = false, keeper?: Keeper, snapshots?: Map<string, string>, extra?: Record<string, string>, bosses?: Map<string, BossSave>): Promise<Play> {
   const audit = process.env.CHAPTER_ECONOMY;
   const economy = audit && !s.game.log.isDone('dead-drop') ? new JourneyEconomy() : null;
   economy?.attach(s.game);
@@ -90,6 +91,15 @@ async function play(s: Play, opposite = false, keeper?: Keeper, snapshots?: Map<
     game.tick(driver.hand, driver.look);
     economy?.tick(game);
     driver.look.yaw += game.turned;
+    if (bosses && goal?.do === 'fight' && hero.grounded && !game.fight.fighter.down) {
+      const { plan, foe, part, st } = game.fight.boss;
+      if (plan?.den && foe?.alive && foe.awake && st === 'fight' && plan.den === goal.den) {
+        const key = `${plan.den}/${part}`;
+        if (!bosses.has(key)) bosses.set(key, {
+          raw: write(game.kept()), den: plan.den, part, hp: Math.floor(plan.parts[part].at * foe.maxHp),
+        });
+      }
+    }
     if (extra && !extra['shan-answer'] && !game.log.flag('day-off') &&
         (game.box?.now?.id === 'you.fishing' || game.box?.now?.id === 'you.nothing')) {
       extra['shan-answer'] = write(game.kept());
@@ -141,10 +151,15 @@ async function play(s: Play, opposite = false, keeper?: Keeper, snapshots?: Map<
 
 it('walks the full main story from the Square to the last train with ordinary controls', async () => {
   const snapshots = new Map<string, string>(), extra: Record<string, string> = {};
-  const finished = await play(await walk(SEED), false, undefined, snapshots, SAVE_REPORT ? extra : undefined);
+  const bosses = SAVE_REPORT ? new Map<string, BossSave>() : undefined;
+  const finished = await play(await walk(SEED), false, undefined, snapshots, SAVE_REPORT ? extra : undefined, bosses);
   expect(finished.game.log.save.flags).toEqual(expect.arrayContaining(['han-spared', 'hawk-spared', 'pursue-ma']));
   expect([...snapshots.keys()]).toEqual(MAIN.flatMap(q => q.steps.map(step => `${q.id}/${step.text}`)));
-  if (SAVE_REPORT) exportSaves('pursue-ma', snapshots, { ...extra, ending: write(finished.game.kept()) });
+  if (bosses) {
+    expect([...bosses.keys()]).toEqual(['west-market:han/0', 'west-market:han/1', 'taiping-ward:mask/0',
+      'taiping-ward:mask/1', 'dragon-vein:hawk/0', 'dragon-vein:hawk/1', 'dragon-vein:hawk/2']);
+    exportSaves('pursue-ma', snapshots, { ...extra, ending: write(finished.game.kept()) }, [...bosses.values()]);
+  }
   for (const quest of MAIN) for (const step of quest.steps) {
     const key = `${quest.id}/${step.text}`, raw = snapshots.get(key)!;
     const loaded = read(raw);
