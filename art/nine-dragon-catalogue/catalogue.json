@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T16:49:21.005790+00:00",
+  "updated": "2026-12-20T16:51:49.256408+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -22084,17 +22084,309 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-skycourt-horticulture",
       "preview": null,
       "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-cloud-terrace-stonework.double-whorl-lotus-finial",
+      "name": "double whorl lotus finial",
+      "pack": "Cloud Terrace Stonework: landscape ornaments",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Cloud Terrace",
+        "Spire Foot",
+        "Tea Terraces",
+        "Rooftop Town",
+        "The Balance"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-stonework",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-cloud-terrace-stonework.eight-eave-evening-lantern",
+      "name": "eight eave evening lantern",
+      "pack": "Cloud Terrace Stonework: landscape ornaments",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Cloud Terrace",
+        "Spire Foot",
+        "Tea Terraces",
+        "Rooftop Town",
+        "The Balance"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-stonework",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-cloud-terrace-stonework.five-cloud-terrace-step",
+      "name": "five cloud terrace step",
+      "pack": "Cloud Terrace Stonework: landscape ornaments",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Cloud Terrace",
+        "Spire Foot",
+        "Tea Terraces",
+        "Rooftop Town",
+        "The Balance"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-stonework",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-cloud-terrace-stonework.moon-bridge-crescent-bench",
+      "name": "moon bridge crescent bench",
+      "pack": "Cloud Terrace Stonework: landscape ornaments",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Cloud Terrace",
+        "Spire Foot",
+        "Tea Terraces",
+        "Rooftop Town",
+        "The Balance"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-stonework",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-cloud-terrace-stonework.rain-lotus-scalloped-basin",
+      "name": "rain lotus scalloped basin",
+      "pack": "Cloud Terrace Stonework: landscape ornaments",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Cloud Terrace",
+        "Spire Foot",
+        "Tea Terraces",
+        "Rooftop Town",
+        "The Balance"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-stonework",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-steam-lane-fixtures.jade-sparrow-rice-jar",
+      "name": "jade sparrow rice jar",
+      "pack": "Steam Lane: street cooking furniture",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Pear Garden",
+        "Black Lotus",
+        "Eighteen Steps",
+        "Tea Terraces"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-steam-lane-fixtures",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-steam-lane-fixtures.lau-steel-prep-sink",
+      "name": "lau steel prep sink",
+      "pack": "Steam Lane: street cooking furniture",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Pear Garden",
+        "Black Lotus",
+        "Eighteen Steps",
+        "Tea Terraces"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-steam-lane-fixtures",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-steam-lane-fixtures.red-lantern-noodle-boiler",
+      "name": "red lantern noodle boiler",
+      "pack": "Steam Lane: street cooking furniture",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Pear Garden",
+        "Black Lotus",
+        "Eighteen Steps",
+        "Tea Terraces"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-steam-lane-fixtures",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-steam-lane-fixtures.split-cane-steamer-shelf",
+      "name": "split cane steamer shelf",
+      "pack": "Steam Lane: street cooking furniture",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Pear Garden",
+        "Black Lotus",
+        "Eighteen Steps",
+        "Tea Terraces"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-steam-lane-fixtures",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-steam-lane-fixtures.three-moons-wok-rail",
+      "name": "three moons wok rail",
+      "pack": "Steam Lane: street cooking furniture",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Pear Garden",
+        "Black Lotus",
+        "Eighteen Steps",
+        "Tea Terraces"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-steam-lane-fixtures",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-returning-home.cedar-entry-mail-bank",
+      "name": "cedar entry mail bank",
+      "pack": "Returning Home: apartment entry props",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Rooftop Town",
+        "Hanging Wall"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-returning-home",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-returning-home.celadon-umbrella-vessel",
+      "name": "celadon umbrella vessel",
+      "pack": "Returning Home: apartment entry props",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Rooftop Town",
+        "Hanging Wall"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-returning-home",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-returning-home.brass-hook-key-shelf",
+      "name": "brass hook key shelf",
+      "pack": "Returning Home: apartment entry props",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Rooftop Town",
+        "Hanging Wall"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-returning-home",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
     }
   ],
   "packs": [
+    {
+      "name": "Returning Home: apartment entry props",
+      "desc": "Three original static entry fixtures ×2 LOD, brushed metal mailbox bank, glazed fluted vessel with two actual radially folded umbrella meshes, figure-textured teak and brass wall shelf. 23,700→7,196 triangles, all six single-root Blender imports, native Three.js proof; medium 384px PBR maps. Nonfunctional locks/hooks/door, fictional labels.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-returning-home",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-returning-home-1.webp",
+      "morePreviews": [
+        "previews/ultra-returning-home-2.webp",
+        "previews/ultra-returning-home-3.webp",
+        "previews/ultra-returning-home-4.webp"
+      ]
+    },
+    {
+      "name": "Steam Lane: street cooking furniture",
+      "desc": "Five original cooking fixture silhouettes ×2 LOD, one primitive per GLB with embedded PBR. Deep drawn sink, nonfunctional noodle boiler, ceramic jar, wok rail, steamer shelf. 65,738→28,572 triangles, matching bounds within 4.5mm, actual imports verified. Static decorative furnishing.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-steam-lane-fixtures",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-steam-lane-fixtures-1.webp",
+      "morePreviews": []
+    },
+    {
+      "name": "Cloud Terrace Stonework: landscape ornaments",
+      "desc": "Five original stone garden fixtures ×2 LOD, actual shaped and swept stone profiles, carved ruyi motifs and flat rainwater surface. All ten independent native Blender imports, matching metric pivots and Khronos zero errors/warnings. Actual Cycles reimport photos; static art not installed gameplay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-stonework",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-cloud-terrace-stonework-1.webp",
+      "morePreviews": [
+        "previews/ultra-cloud-terrace-stonework-2.webp",
+        "previews/ultra-cloud-terrace-stonework-3.webp"
+      ]
+    },
     {
       "name": "Skycourt Horticulture R2",
       "desc": "Five original garden art assets ×2 LOD: trained pine, hanging fern, fluted hosta planter, moonvine bamboo screen and lotus water dish. R2 preserves poles/frond lines; minimum 32px silhouette overlap rises 62→95% screen and 63→90% fern. All ten actual Blender imports and validator zero issues. Static vegetation props, no wind simulation.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-skycourt-horticulture",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/ultra-skycourt-horticulture-1.jpg",
+      "preview": "previews/ultra-skycourt-horticulture-1.webp",
       "morePreviews": [
-        "previews/ultra-skycourt-horticulture-2.jpg"
+        "previews/ultra-skycourt-horticulture-2.webp",
+        "previews/ultra-skycourt-horticulture-3.webp"
       ]
     },
     {
@@ -22102,10 +22394,10 @@
       "desc": "Six original independent station props ×2 LOD. 60,218→20,628 tris preliminary totals; corrected outward-facing timber grain and folded paper parcels after review. 12 independent GLB imports, Khronos zero errors/warnings, original lettering and placement sockets. Actual 1440px imported proofs. Static not a ticketing system.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-through-tower-dispatch",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/ultra-through-tower-dispatch-1.jpg",
+      "preview": "previews/ultra-through-tower-dispatch-1.webp",
       "morePreviews": [
-        "previews/ultra-through-tower-dispatch-2.jpg",
-        "previews/ultra-through-tower-dispatch-3.jpg"
+        "previews/ultra-through-tower-dispatch-2.webp",
+        "previews/ultra-through-tower-dispatch-3.webp"
       ]
     },
     {
@@ -22113,10 +22405,10 @@
       "desc": "Five original animal-free bird-market fixtures ×2 LOD, each one root/material draw, 115,710→40,434 tris. Real clear holes/rods and repaired cage arch, 48/48 dock tests, official validator no errors/warnings and source rebuild byte-identical. Optional matched-medium addon improves cage/carrier silhouette overlap 95.1–96.6% in eight test views. Actual stills.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-aviary-trades",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/ultra-aviary-trades-1.jpg",
+      "preview": "previews/ultra-aviary-trades-1.webp",
       "morePreviews": [
-        "previews/ultra-aviary-trades-2.jpg",
-        "previews/ultra-aviary-trades-3.jpg"
+        "previews/ultra-aviary-trades-2.webp",
+        "previews/ultra-aviary-trades-3.webp"
       ]
     },
     {
@@ -22124,11 +22416,11 @@
       "desc": "Six original independent dimensional civic sign fixtures ×2 LOD and 31 alternate district-face graphics (NOT 31 models). Exact V2 catalogue level labels, real mounting plates, double-sided enamel printing. 6,620→1,244 triangles, 12/12 single-root actual Blender imports, native Three.js proof. Static not navigation route certification.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-civic-register",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/ultra-civic-register-1.jpg",
+      "preview": "previews/ultra-civic-register-1.webp",
       "morePreviews": [
-        "previews/ultra-civic-register-2.jpg",
-        "previews/ultra-civic-register-3.jpg",
-        "previews/ultra-civic-register-4.jpg"
+        "previews/ultra-civic-register-2.webp",
+        "previews/ultra-civic-register-3.webp",
+        "previews/ultra-civic-register-4.webp"
       ]
     },
     {
@@ -22136,10 +22428,10 @@
       "desc": "Five original window/awning/facade modules ×2 LOD, 82,456→20,776 triangles. Actual glass recess, open grille, ceramic drip sill, scalloped canopy and bowed Juliet rail. All ten Blender imports, Khronos 0 errors/warnings; actual close-up imported proof. No building safety or collision claims.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-windowkeepers-arcade",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/ultra-windowkeepers-arcade-hero.jpg",
+      "preview": "previews/ultra-windowkeepers-arcade-hero.webp",
       "morePreviews": [
-        "previews/ultra-windowkeepers-arcade-1.jpg",
-        "previews/ultra-windowkeepers-arcade-2.jpg"
+        "previews/ultra-windowkeepers-arcade-1.webp",
+        "previews/ultra-windowkeepers-arcade-2.webp"
       ]
     },
     {
@@ -22147,11 +22439,11 @@
       "desc": "Five original furniture pieces with two LODs, figured veneer, curved glass case, counters and drawers. 47,636→25,394 tris, 10/10 native imports and zero validator errors/warnings. Optional real KHR_materials_variants alternatives reuse geometry; actual imported proof. Static art candidates.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-golden-magnolia",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/ultra-golden-magnolia-1.jpg",
+      "preview": "previews/ultra-golden-magnolia-1.webp",
       "morePreviews": [
-        "previews/ultra-golden-magnolia-2.jpg",
-        "previews/ultra-golden-magnolia-3.jpg",
-        "previews/ultra-golden-magnolia-4.jpg"
+        "previews/ultra-golden-magnolia-2.webp",
+        "previews/ultra-golden-magnolia-3.webp",
+        "previews/ultra-golden-magnolia-4.webp"
       ]
     },
     {
@@ -22159,10 +22451,10 @@
       "desc": "Five original props ×2 LOD, 71,392→24,100 triangles, minimum 96.56% silhouette overlap over 25 paired projections, all ten independent Blender imports and Khronos no errors/warnings. Pierced bamboo screen, curved bench, illustrated lantern and fictional tea list. Actual imported mesh photographs.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-step-timber",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/ultra-cloud-step-timber-1.jpg",
+      "preview": "previews/ultra-cloud-step-timber-1.webp",
       "morePreviews": [
-        "previews/ultra-cloud-step-timber-2.jpg",
-        "previews/ultra-cloud-step-timber-3.jpg"
+        "previews/ultra-cloud-step-timber-2.webp",
+        "previews/ultra-cloud-step-timber-3.webp"
       ]
     },
     {
@@ -22170,11 +22462,11 @@
       "desc": "Three original distinct static closures: rolled enamel shutter, actual open-angle lattice and pressed double doors. Six one-root GLBs, 15,714→7,922 tris, actual native Three.js proof and all six Blender reimports. Lattice 144 clear-ray / 72 solid controls across two LODs. Decorative static only, prototype not final quality.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-old-street-metal-closures",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/ultra-old-street-metal-closures-1.jpg",
+      "preview": "previews/ultra-old-street-metal-closures-1.webp",
       "morePreviews": [
-        "previews/ultra-old-street-metal-closures-2.jpg",
-        "previews/ultra-old-street-metal-closures-3.jpg",
-        "previews/ultra-old-street-metal-closures-4.jpg"
+        "previews/ultra-old-street-metal-closures-2.webp",
+        "previews/ultra-old-street-metal-closures-3.webp",
+        "previews/ultra-old-street-metal-closures-4.webp"
       ]
     },
     {
@@ -22182,10 +22474,10 @@
       "desc": "Five original static art props ×2 LOD, physically folded towels and linen, rattan peg trug, enamel washbowl and spun zinc pail. 68,808→28,474 triangles, material draws 36→12 total, 10/10 one-mesh native Blender imports and zero Khronos errors/warnings. Actual close-up photos; analytic drape not simulated.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-wash-house",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/ultra-rooftop-wash-house-1.jpg",
+      "preview": "previews/ultra-rooftop-wash-house-1.webp",
       "morePreviews": [
-        "previews/ultra-rooftop-wash-house-2.jpg",
-        "previews/ultra-rooftop-wash-house-3.jpg"
+        "previews/ultra-rooftop-wash-house-2.webp",
+        "previews/ultra-rooftop-wash-house-3.webp"
       ]
     },
     {
@@ -22193,10 +22485,10 @@
       "desc": "Six original ceramic and food service props ×2 LOD, 1–2 draws per mesh. 203,912→57,997 triangles, medium minimum 97.33% eight-view silhouette overlap (not performance/collision). Original underglaze illustration and ceramic gloss, real weave and curved silhouette. Actual Blender reimport photos.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-gate-food-service",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/ultra-rain-gate-food-service-1.jpg",
+      "preview": "previews/ultra-rain-gate-food-service-1.webp",
       "morePreviews": [
-        "previews/ultra-rain-gate-food-service-2.jpg",
-        "previews/ultra-rain-gate-food-service-3.jpg"
+        "previews/ultra-rain-gate-food-service-2.webp",
+        "previews/ultra-rain-gate-food-service-3.webp"
       ]
     },
     {
@@ -22204,10 +22496,10 @@
       "desc": "Five original independent apothecary counter props ×2 LOD; 54,564→19,656 triangles. Amber bottle pair with actual returned inner walls, blue-and-white ceramic, bamboo tray with 592 tested crossings, drawer case and seated mortar/pestle. Verified no embedded sampled pestle points and actual imported photos. Decorative nonfunctional items.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-yunling-counterware",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/ultra-yunling-counterware-1.jpg",
+      "preview": "previews/ultra-yunling-counterware-1.webp",
       "morePreviews": [
-        "previews/ultra-yunling-counterware-2.jpg",
-        "previews/ultra-yunling-counterware-3.jpg"
+        "previews/ultra-yunling-counterware-2.webp",
+        "previews/ultra-yunling-counterware-3.webp"
       ]
     },
     {
@@ -22215,10 +22507,10 @@
       "desc": "Six original static ornamental street infrastructure modules ×2 LOD. 58,318→20,854 triangles, actual reimport, corrected paired conduit separation and eight named cable endpoint sockets. Glazed porcelain, cabinet louvers and realistic curves. Purely decorative, no electrical function.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-municipal-wireworks",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/ultra-municipal-wireworks-1.jpg",
+      "preview": "previews/ultra-municipal-wireworks-1.webp",
       "morePreviews": [
-        "previews/ultra-municipal-wireworks-2.jpg",
-        "previews/ultra-municipal-wireworks-3.jpg"
+        "previews/ultra-municipal-wireworks-2.webp",
+        "previews/ultra-municipal-wireworks-3.webp"
       ]
     },
     {
@@ -22226,10 +22518,10 @@
       "desc": "Four original static props, 12 independently reimported GLBs, three LODs. Two full bicycles with distinct silhouettes, fitted wicker basket and canvas parcel, wheel stand and enamel pump. Khronos validator 0 errors and 0 warnings; true imported 1440×900 photos. Not rideable/functional, no gameplay.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-dawn-shift",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/ultra-dawn-shift-1.jpg",
+      "preview": "previews/ultra-dawn-shift-1.webp",
       "morePreviews": [
-        "previews/ultra-dawn-shift-2.jpg",
-        "previews/ultra-dawn-shift-3.jpg"
+        "previews/ultra-dawn-shift-2.webp",
+        "previews/ultra-dawn-shift-3.webp"
       ]
     },
     {
@@ -22237,12 +22529,12 @@
       "desc": "Five original decorative light fixtures each with near/mid/far tiers, 15 GLBs with embedded original swatches, actual fresh Blender reimport. Individually modeled opal flutes, swept arms, ribbed lens and guards. Far silhouettes separately constructed. Opaque emissive opal, not transparent optics or functional lights.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-municipal-light-works",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/ultra-municipal-light-works-1.jpg",
+      "preview": "previews/ultra-municipal-light-works-1.webp",
       "morePreviews": [
-        "previews/ultra-municipal-light-works-2.jpg",
-        "previews/ultra-municipal-light-works-3.jpg",
-        "previews/ultra-municipal-light-works-4.jpg",
-        "previews/ultra-municipal-light-works-5.jpg"
+        "previews/ultra-municipal-light-works-2.webp",
+        "previews/ultra-municipal-light-works-3.webp",
+        "previews/ultra-municipal-light-works-4.webp",
+        "previews/ultra-municipal-light-works-5.webp"
       ]
     },
     {
@@ -22250,10 +22542,10 @@
       "desc": "Five original paper-craft modules ×2 LOD, 28,450→9,306 triangles, independently reopened and finite geometry checked. Original fictional relief maps and printed illustrations; editable texture generators and construction. Actual reimport photographs.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-old-street-print-bench",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/ultra-old-street-print-bench-1.jpg",
+      "preview": "previews/ultra-old-street-print-bench-1.webp",
       "morePreviews": [
-        "previews/ultra-old-street-print-bench-2.jpg",
-        "previews/ultra-old-street-print-bench-3.jpg"
+        "previews/ultra-old-street-print-bench-2.webp",
+        "previews/ultra-old-street-print-bench-3.webp"
       ]
     },
     {
@@ -22261,12 +22553,12 @@
       "desc": "Five CC0 adaptations of official Poly Haven models, two independent LODs each, 45,253→19,021 triangles total. Native Three.js capture with actual materials; sources and original input hashes pinned. Chest and lantern: James Ray Cock; basket and pot: Kuutti Siitonen; stool: Kirill Sannikov. Not original scans or artwork.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-provisioner-interiors",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/cc0-provisioner-interiors-1.jpg",
+      "preview": "previews/cc0-provisioner-interiors-1.webp",
       "morePreviews": [
-        "previews/cc0-provisioner-interiors-2.jpg",
-        "previews/cc0-provisioner-interiors-3.jpg",
-        "previews/cc0-provisioner-interiors-4.jpg",
-        "previews/cc0-provisioner-interiors-5.jpg"
+        "previews/cc0-provisioner-interiors-2.webp",
+        "previews/cc0-provisioner-interiors-3.webp",
+        "previews/cc0-provisioner-interiors-4.webp",
+        "previews/cc0-provisioner-interiors-5.webp"
       ]
     },
     {
@@ -22274,10 +22566,10 @@
       "desc": "Six original carved/modeled architectural ornaments, 18 near/mid/far GLBs. 130,604/39,708/15,112 triangles by LOD. 57 clear-opening checks and 24 solid-hit controls on pierced screen/fanlight; actual Cycles reimport proofs. Static, not game placement.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-ornament-workshop",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/ultra-ornament-workshop-1.jpg",
+      "preview": "previews/ultra-ornament-workshop-1.webp",
       "morePreviews": [
-        "previews/ultra-ornament-workshop-2.jpg",
-        "previews/ultra-ornament-workshop-3.jpg"
+        "previews/ultra-ornament-workshop-2.webp",
+        "previews/ultra-ornament-workshop-3.webp"
       ]
     },
     {
@@ -22285,10 +22577,10 @@
       "desc": "Six distinct original cast brass/iron ornamental fixtures, 12 near/mid GLBs, 169,830 to 42,322 triangles. Decorative relief and perforations, 3–5 draws, all independently reopened in Blender. Actual labeled macro renders; static wall mounting, not device-tested.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-threshold-hardware",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/ultra-threshold-hardware-1.jpg",
+      "preview": "previews/ultra-threshold-hardware-1.webp",
       "morePreviews": [
-        "previews/ultra-threshold-hardware-2.jpg",
-        "previews/ultra-threshold-hardware-3.jpg"
+        "previews/ultra-threshold-hardware-2.webp",
+        "previews/ultra-threshold-hardware-3.webp"
       ]
     },
     {
@@ -22296,10 +22588,10 @@
       "desc": "16 individual fictional Traditional Chinese bilingual illustrated city posters, original typography and graphics, curled paper edges, real near/mid mounting tacks and alpha MASK tears; 48 independently rooted GLBs with embedded textures, zero tiny degenerates. Near/mid/far 10,752/2,880/192 tris; actual native 1440×900 proof with improved headline separation.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wall-stories",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/ultra-ephemera-hero.jpg",
+      "preview": "previews/ultra-ephemera-hero.webp",
       "morePreviews": [
-        "previews/ultra-ephemera-detail.jpg",
-        "previews/ultra-ephemera-angle.jpg"
+        "previews/ultra-ephemera-detail.webp",
+        "previews/ultra-ephemera-angle.webp"
       ]
     },
     {
@@ -22307,12 +22599,12 @@
       "desc": "Five original fictional dimensional signs: swept visible tube lettering, layered aged enamel, double sided book lantern and decorative clock fascia. 15 independent GLBs, near 1,602–4,996 tris; actual night-stage captures from native Three.js. No operational electrical design, game light integration or device claims.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-after-closing-signs",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/ultra-neon-all.jpg",
+      "preview": "previews/ultra-neon-all.webp",
       "morePreviews": [
-        "previews/ultra-neon-moon.jpg",
-        "previews/ultra-neon-library.jpg",
-        "previews/ultra-neon-ice.jpg",
-        "previews/ultra-neon-pair.jpg"
+        "previews/ultra-neon-moon.webp",
+        "previews/ultra-neon-library.webp",
+        "previews/ultra-neon-ice.webp",
+        "previews/ultra-neon-pair.webp"
       ]
     },
     {
@@ -22320,12 +22612,12 @@
       "desc": "Six metric street surface modules, 18 portable GLBs, real curved setts and individually laid porcelain, open-bar gutter 86.4mm recess, staircase height/sample probes and decorative tactile surface. Actual imported 1440×900 gutter detail plus 12-instance 1360×920 assembly. 18 independent Khronos Validator passes zero warnings/errors; byte-identical clean rebuilds. No navigation or civil engineering certification.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-street-paving",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/ultra-paving-assembly.jpg",
+      "preview": "previews/ultra-paving-assembly.webp",
       "morePreviews": [
-        "previews/ultra-paving-gutter.jpg",
-        "previews/ultra-paving-01.jpg",
-        "previews/ultra-paving-02.jpg",
-        "previews/ultra-paving-03.jpg"
+        "previews/ultra-paving-gutter.webp",
+        "previews/ultra-paving-01.webp",
+        "previews/ultra-paving-02.webp",
+        "previews/ultra-paving-03.webp"
       ]
     },
     {
@@ -22333,10 +22625,10 @@
       "desc": "Five original nonfunctional exterior utility props with 3 LODs each, embossed edges, grille wires, visible fins, stamped metal, real panel seams, distinct original roughness/metal/normal maps. Near 1,393–16,353 tris, 15/15 independent Blender imports and clean byte-identical rebuilds. Actual final 1440×1060 imported studio views. No mechanical/electrical functionality.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-roof-trades",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/ultra-hvac-condenser.jpg",
+      "preview": "previews/ultra-hvac-condenser.webp",
       "morePreviews": [
-        "previews/ultra-hvac-sheetmetal.jpg",
-        "previews/ultra-hvac-fan-panel.jpg"
+        "previews/ultra-hvac-sheetmetal.webp",
+        "previews/ultra-hvac-fan-panel.webp"
       ]
     },
     {
@@ -22344,12 +22636,12 @@
       "desc": "Five original individual prop families ×2 LOD: physically woven basket with holes, joined stool, folded and stamped parcels, decorative fluted casting and painted ceramic flask. Ten self-contained GLBs, near opt-in dense basket, 5 actual native images. Not collision or native console tested.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pedestrian-props",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/ultra-pedestrian-quay.jpg",
+      "preview": "previews/ultra-pedestrian-quay.webp",
       "morePreviews": [
-        "previews/ultra-pedestrian-weave.jpg",
-        "previews/ultra-pedestrian-flask.jpg",
-        "previews/ultra-pedestrian-parcel.jpg",
-        "previews/ultra-pedestrian-casting.jpg"
+        "previews/ultra-pedestrian-weave.webp",
+        "previews/ultra-pedestrian-flask.webp",
+        "previews/ultra-pedestrian-parcel.webp",
+        "previews/ultra-pedestrian-casting.webp"
       ]
     },
     {
@@ -22357,11 +22649,11 @@
       "desc": "Six unique, hand-authored organic static food props ×2 LOD. Individually shaped napa and bok choy leaves and modeled petioles, apples in woven basket, pleated bao in steamer, dumplings and dried citrus/herb strings. 12/12 binary reimport validation and 4 actual native near images after silhouette repair. Stylized, not photographic.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-market-food",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/ultra-market-greens.jpg",
+      "preview": "previews/ultra-market-greens.webp",
       "morePreviews": [
-        "previews/ultra-market-steam.jpg",
-        "previews/ultra-market-chenpi.jpg",
-        "previews/ultra-market-all.jpg"
+        "previews/ultra-market-steam.webp",
+        "previews/ultra-market-chenpi.webp",
+        "previews/ultra-market-all.webp"
       ]
     },
     {
@@ -22369,10 +22661,10 @@
       "desc": "Six original foliage families with tapered organic stems/branches, authored 512×256 cutout/normal/ORM leaf atlases, 18 embedded GLBs. Near total 83,732 tris →20,250 far, 75.8% reduction, 1–3 material draws. True native 1500×1000 close images after canopy and planter density refinement. Static placement, no wind/collision/device claim.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-terrace-botanica",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/ultra-foliage-02-terrace-canopy.jpg",
+      "preview": "previews/ultra-foliage-02-terrace-canopy.webp",
       "morePreviews": [
-        "previews/ultra-foliage-01-wall-garden.jpg",
-        "previews/ultra-foliage-03-azalea-trough.jpg"
+        "previews/ultra-foliage-01-wall-garden.webp",
+        "previews/ultra-foliage-03-azalea-trough.webp"
       ]
     },
     {
@@ -22380,10 +22672,10 @@
       "desc": "5 original static drape fixtures using new metric PBR textile library: physically folded surfaces, near/mid solid thickness, authored rope ties and sagging canopy. 140,228/33,780/5,644 tris, all 15 actual GLBs checked for embedded textures, zero tiny degens and finite unit normals. Actual near captures; wall-mount anchors and analytic folds, not cloth simulation/gameplay.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-draped-fabrics",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/draped-fabrics-detail.jpg",
+      "preview": "previews/draped-fabrics-detail.webp",
       "morePreviews": [
-        "previews/draped-fabrics-angle.jpg",
-        "previews/draped-fabrics-hero.jpg"
+        "previews/draped-fabrics-angle.webp",
+        "previews/draped-fabrics-hero.webp"
       ]
     },
     {
@@ -22391,11 +22683,11 @@
       "desc": "Original Chinese decorative tabletop set: foldable hardwood board with inset linework, brass corners and true hinges, 32 individual wooden men with 14 engraved glyphs, stitched indigo linen case. Native imported preview on a credited CC0 table. Near/medium static optimized stage exports reduce draw calls to 10/9, no gameplay or gambling.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/xiangqi-tabletop",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/xiangqi-hero.jpg",
+      "preview": "previews/xiangqi-hero.webp",
       "morePreviews": [
-        "previews/xiangqi-glaze.jpg",
-        "previews/xiangqi-joinery.jpg",
-        "previews/xiangqi-medium.jpg"
+        "previews/xiangqi-glaze.webp",
+        "previews/xiangqi-joinery.webp",
+        "previews/xiangqi-medium.webp"
       ]
     },
     {
@@ -22403,10 +22695,10 @@
       "desc": "Four original physically scaled authored materials: garnet zari brocade, washed flax linen, harbour indigo workwear canvas and plum-branch swallow printed silk. 768² base/normal/ORM, optional sheen/anisotropy fallback. Actual glTF reimported curved coupon studio photos, not clothing simulation.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-textile-materials",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/ultra-textiles-rack.jpg",
+      "preview": "previews/ultra-textiles-rack.webp",
       "morePreviews": [
-        "previews/ultra-textiles-brocade.jpg",
-        "previews/ultra-textiles-silk.jpg"
+        "previews/ultra-textiles-brocade.webp",
+        "previews/ultra-textiles-silk.webp"
       ]
     },
     {
@@ -22414,11 +22706,11 @@
       "desc": "Two original manufactured enclosure forms: teal vintage CRT, cream sloped-screen terminal. Localized UV wear, rounded controls, actual nested display frames/recess and receptacles. 27,356/8,268 tris, all 60 real recess rays passed, actual 4 views. Static visual only, no functioning devices.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ghost-kiosk-hero",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/ghost-hero-pair.jpg",
+      "preview": "previews/ghost-hero-pair.webp",
       "morePreviews": [
-        "previews/ghost-hero-vintage.jpg",
-        "previews/ghost-hero-terminal.jpg",
-        "previews/ghost-hero-recess.jpg"
+        "previews/ghost-hero-vintage.webp",
+        "previews/ghost-hero-terminal.webp",
+        "previews/ghost-hero-recess.webp"
       ]
     },
     {
@@ -22426,12 +22718,12 @@
       "desc": "Four independently rooted clocks and visual workshop object, two LODs each. 17,706/5,480 regulator; 13,252/3,780 mantel; 14,984/4,908 pocket watch case; 7,214/2,862 inspection lens. Real modeled hands, rims, glass, PBR dial graphics. Original static props only; 5 actual native photos, embedded textures, zero tiny degenerate triangles.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-horology",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/ultra-horology-cabinet.jpg",
+      "preview": "previews/ultra-horology-cabinet.webp",
       "morePreviews": [
-        "previews/ultra-horology-regulator.jpg",
-        "previews/ultra-horology-transit.jpg",
-        "previews/ultra-horology-watch.jpg",
-        "previews/ultra-horology-loupe.jpg"
+        "previews/ultra-horology-regulator.webp",
+        "previews/ultra-horology-transit.webp",
+        "previews/ultra-horology-watch.webp",
+        "previews/ultra-horology-loupe.webp"
       ]
     },
     {
@@ -22439,10 +22731,10 @@
       "desc": "Original implicit sculpt, asymmetrical seated stone guardian, carved relief, integrated 2.13m plinth and authored material. 63,999/17,000/3,599 tris, one draw/material each; actual native captures three angles, finite unit normals, connected welded decorative mesh. Not watertight for collision and not photoreal.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-fort-guardian",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/ultra-guardian-court.jpg",
+      "preview": "previews/ultra-guardian-court.webp",
       "morePreviews": [
-        "previews/ultra-guardian-mask.jpg",
-        "previews/ultra-guardian-reverse.jpg"
+        "previews/ultra-guardian-mask.webp",
+        "previews/ultra-guardian-reverse.webp"
       ]
     },
     {
@@ -22450,10 +22742,10 @@
       "desc": "Five original metric repeat PBR surface materials plus three local wear transfers and contextual washstand GLB. 24,006 triangles / 16 draw primitives, full embedded maps; 330 basin rays and towel rail clearance checked. Actual final GLB reimported into Blender for 1440×900 studio proof; not running game/no LOD or collision certification.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/bathhouse-materials",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/bathhouse-glb-hero.jpg",
+      "preview": "previews/bathhouse-glb-hero.webp",
       "morePreviews": [
-        "previews/bathhouse-fixture.jpg",
-        "previews/bathhouse-cabinet.jpg"
+        "previews/bathhouse-fixture.webp",
+        "previews/bathhouse-cabinet.webp"
       ]
     },
     {
@@ -22461,11 +22753,11 @@
       "desc": "Four independently modeled original distinct city storefronts ×3 tiers; 12 actual portable GLBs, 3.50 MiB total. Actual open three-dimensional retail recesses, curved café and vendor hatch; far each one draw. Near 8,198 / 6,574 / 7,844 / 4,188 triangles. Near native views; stylized midground, not completed native gameplay.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-shopfronts",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/ultra-shopfront-all.jpg",
+      "preview": "previews/ultra-shopfront-all.webp",
       "morePreviews": [
-        "previews/ultra-shopfront-wing-kee.jpg",
-        "previews/ultra-shopfront-sunbeam.jpg",
-        "previews/ultra-shopfront-shing-kee.jpg"
+        "previews/ultra-shopfront-wing-kee.webp",
+        "previews/ultra-shopfront-sunbeam.webp",
+        "previews/ultra-shopfront-shing-kee.webp"
       ]
     },
     {
@@ -22473,11 +22765,11 @@
       "desc": "Three selected and adapted licensed third-party CC0 assets (not original models): Chinese tea table by Kirill Sannikov, blue-floral antique vase by James Ray Cock, carved wooden bowl by Kuutti Siitonen. Standalone metric near/medium pairs, embedded PBR maps, original textures/provenance pinned, actual native assembled preview. Near 16,582 tris and medium 6,960 combined.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-tea-landing",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/cc0-tea-hero.jpg",
+      "preview": "previews/cc0-tea-hero.webp",
       "morePreviews": [
-        "previews/cc0-tea-glaze.jpg",
-        "previews/cc0-tea-joinery.jpg",
-        "previews/cc0-tea-medium.jpg"
+        "previews/cc0-tea-glaze.webp",
+        "previews/cc0-tea-joinery.webp",
+        "previews/cc0-tea-medium.webp"
       ]
     },
     {
@@ -22485,9 +22777,9 @@
       "desc": "9 original observation terrace decorative assets; 40,314/20,814 tris near/mid. Fixed intended blue glass lens with 10/10 first-hit material probes, 16/16 unrelated module bytes unchanged. Two actual corrected near shots; skyline context sparse/stylized, no viewing mechanics.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/spire-observatory",
       "status": "prototype / source checkpoint",
-      "preview": "previews/spire-r1b-summit.jpg",
+      "preview": "previews/spire-r1b-summit.webp",
       "morePreviews": [
-        "previews/spire-r1b-scope.jpg"
+        "previews/spire-r1b-scope.webp"
       ]
     },
     {
@@ -22495,10 +22787,10 @@
       "desc": "10 original static craft/display forms including bowed sail and bamboo skeleton for five distinct kite silhouettes. 51,879→9,277 tris (82% down), matched pivots and 45 separate stage bounds. Actual near native images; decorative textiles, not physically flying kites.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/kite-village",
       "status": "prototype / source checkpoint",
-      "preview": "previews/kite-village-overview.jpg",
+      "preview": "previews/kite-village-overview.webp",
       "morePreviews": [
-        "previews/kite-village-lanterns.jpg",
-        "previews/kite-village-lotus.jpg"
+        "previews/kite-village-lanterns.webp",
+        "previews/kite-village-lotus.webp"
       ]
     },
     {
@@ -22506,10 +22798,10 @@
       "desc": "9 static transit fixtures, 42,374/14,818/9,794 tris, corrected unobstructed map, truly curved tiled opening, original ads. Stable grounded pivot and actual near proof. No operation/game.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/throats-foot-transit",
       "status": "prototype / source checkpoint",
-      "preview": "previews/throat-transit-hero.jpg",
+      "preview": "previews/throat-transit-hero.webp",
       "morePreviews": [
-        "previews/throat-transit-detail.jpg",
-        "previews/throat-transit-left.jpg"
+        "previews/throat-transit-detail.webp",
+        "previews/throat-transit-left.webp"
       ]
     },
     {
@@ -22517,11 +22809,11 @@
       "desc": "8 distinctive decorative modular families ×3, 44,158/16,746/15,338 tris. Actual 102/102 lattice/open niche geometry probes and <0.4mm envelope drift except soft cable sculpture. Near and representative far tests. No electrical engineering or gameplay.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/dragon-vein-cable-cross",
       "status": "prototype / source checkpoint",
-      "preview": "previews/cable-cross-tray-sleeves-plates.jpg",
+      "preview": "previews/cable-cross-tray-sleeves-plates.webp",
       "morePreviews": [
-        "previews/cable-cross-cage-bundle-medallion.jpg",
-        "previews/cable-cross-niches-bench.jpg",
-        "previews/cable-cross-far-wayfinding.jpg"
+        "previews/cable-cross-cage-bundle-medallion.webp",
+        "previews/cable-cross-niches-bench.webp",
+        "previews/cable-cross-far-wayfinding.webp"
       ]
     },
     {
@@ -22529,10 +22821,10 @@
       "desc": "8 original modular families with real curved tiered planters, bamboo roof, tiled step terrace, sculpted rock and ornate stepped seating; 36,660/13,820/5,156 tris. Actual near stage; foliage natural drift and hard envelopes documented.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-terraces-landscape",
       "status": "prototype / source checkpoint",
-      "preview": "previews/tea-terraces-court.jpg",
+      "preview": "previews/tea-terraces-court.webp",
       "morePreviews": [
-        "previews/tea-terraces-planting.jpg",
-        "previews/tea-terraces-terrace.jpg"
+        "previews/tea-terraces-planting.webp",
+        "previews/tea-terraces-terrace.webp"
       ]
     },
     {
@@ -22540,10 +22832,10 @@
       "desc": "8 independently authored metric rooted near/medium prop pairs, 50,344→19,480 tris (61% reduction), 2–6 draws per prop. Actual matched medium and near silhouettes for chair, shade, tray and visitor desk; original maps.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/visitor-hospitality",
       "status": "prototype / source checkpoint",
-      "preview": "previews/hospitality-near.jpg",
+      "preview": "previews/hospitality-near.webp",
       "morePreviews": [
-        "previews/hospitality-detail.jpg",
-        "previews/hospitality-medium.jpg"
+        "previews/hospitality-detail.webp",
+        "previews/hospitality-medium.webp"
       ]
     },
     {
@@ -22551,10 +22843,10 @@
       "desc": "10 static costume-shop modules and 11 original sculpted opera-style masks; 121,486/54,786 tris near/mid. 44 real eye-hole and 22 solid forehead probes, corrected grounded display stands, curved robe display. Not wearable or rigged.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/opera-shop",
       "status": "prototype / source checkpoint",
-      "preview": "previews/opera-room.jpg",
+      "preview": "previews/opera-room.webp",
       "morePreviews": [
-        "previews/opera-masks.jpg",
-        "previews/opera-costume.jpg"
+        "previews/opera-masks.webp",
+        "previews/opera-costume.webp"
       ]
     },
     {
@@ -22562,10 +22854,10 @@
       "desc": "10 distinct static lantern, silk and shrine-display modules; 61,050/19,292 triangles, 9 emissive materials retained. Actual conservative night capture after bloom/lighting correction; text and cloth clear. Preview point lights are not baked or integrated native city light spill.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/black-lotus-lanterns",
       "status": "prototype / source checkpoint",
-      "preview": "previews/black-lotus-overview.jpg",
+      "preview": "previews/black-lotus-overview.webp",
       "morePreviews": [
-        "previews/black-lotus-lanterns.jpg",
-        "previews/black-lotus-lotus.jpg"
+        "previews/black-lotus-lanterns.webp",
+        "previews/black-lotus-lotus.webp"
       ]
     },
     {
@@ -22573,7 +22865,7 @@
       "desc": "Four separately rooted standalone props, actual two-row visual near/mid comparison: chair, social table and stool, residential bunk. Feature-preserving medium upholstery corrected; separately documented collision and placement guidance. Not game/device certification.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/canonical-furniture-v2",
       "status": "prototype / source checkpoint",
-      "preview": "previews/canonical-furniture-lods.jpg",
+      "preview": "previews/canonical-furniture-lods.webp",
       "morePreviews": []
     },
     {
@@ -22581,9 +22873,9 @@
       "desc": "8 independent metric anchored furnishings with actual medium LODs, original PBR. Fixed most bedding intersections and mounted sink/hooks; some raised blanket fold remains. Decorative residential furniture only. No weapons/combat systems.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/barracks-residential",
       "status": "prototype / source checkpoint",
-      "preview": "previews/barracks-room.jpg",
+      "preview": "previews/barracks-room.webp",
       "morePreviews": [
-        "previews/barracks-bunk.jpg"
+        "previews/barracks-bunk.webp"
       ]
     },
     {
@@ -22591,10 +22883,10 @@
       "desc": "8 original decorative architecture/families ×3 LOD 63,396/28,632/10,400 tris, stable pivots, worst bounds drift .75cm. Distinct arches and swept roofs, stylized lion (not realistic historical carving). Native near photos; nonfunctional ceremonial art.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/fort-ornaments",
       "status": "prototype / source checkpoint",
-      "preview": "previews/fort-pagoda.jpg",
+      "preview": "previews/fort-pagoda.webp",
       "morePreviews": [
-        "previews/fort-court.jpg",
-        "previews/fort-guardian.jpg"
+        "previews/fort-court.webp",
+        "previews/fort-guardian.webp"
       ]
     },
     {
@@ -22602,11 +22894,11 @@
       "desc": "8 original furnishings ×3 LOD 64,632/28,308/26,088 tris. 66 spatial tests, 720 roof/wood and 324 bench/iron separation probes; fixed roof and backrest crossings. Actual near and representative far stage.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/balance-cloud-terrace",
       "status": "prototype / source checkpoint",
-      "preview": "previews/balance-pavilion-screen.jpg",
+      "preview": "previews/balance-pavilion-screen.webp",
       "morePreviews": [
-        "previews/balance-stone-bentwood-basin.jpg",
-        "previews/balance-planting-chimes.jpg",
-        "previews/balance-far-pavilion-screen.jpg"
+        "previews/balance-stone-bentwood-basin.webp",
+        "previews/balance-planting-chimes.webp",
+        "previews/balance-far-pavilion-screen.webp"
       ]
     },
     {
@@ -22614,10 +22906,10 @@
       "desc": "9 modules ×2 LOD 12,939/4,407 tris; 72 actual crack probes and localized wear. True boarded exit, sealed ticket and service booths, route signage, static obsolete vending and turnstiles. Near stage proof only, not a playable station.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ghost-station",
       "status": "prototype / source checkpoint",
-      "preview": "previews/ghost-station-hall.jpg",
+      "preview": "previews/ghost-station-hall.webp",
       "morePreviews": [
-        "previews/ghost-station-tickets.jpg",
-        "previews/ghost-station-closed.jpg"
+        "previews/ghost-station-tickets.webp",
+        "previews/ghost-station-closed.webp"
       ]
     },
     {
@@ -22625,11 +22917,11 @@
       "desc": "10 decorative modular original static architectural props, 48,600/15,912/11,240 tris; ground and pivots verified. Real tube apertures, steel lattice, corrugated bunker, corrected jamb and grounded hardware. Not structural engineering.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/pile-forest",
       "status": "prototype / source checkpoint",
-      "preview": "previews/pile-forest-hero.jpg",
+      "preview": "previews/pile-forest-hero.webp",
       "morePreviews": [
-        "previews/pile-forest-detail.jpg",
-        "previews/pile-forest-left.jpg",
-        "previews/pile-forest-macro.jpg"
+        "previews/pile-forest-detail.webp",
+        "previews/pile-forest-left.webp",
+        "previews/pile-forest-macro.webp"
       ]
     },
     {
@@ -22637,10 +22929,10 @@
       "desc": "10 original static craft modules, distinct curved pipa, guzheng with fine strings and bridge array, twin erhu, dizi case, ruan, brocade cases, carved stand/bench and score books. Actual 32,130/10,224 tris, 10 matched pivots and supported cradles, near shots checked. No functional sound or tuning.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/instrument-artisan",
       "status": "prototype / source checkpoint",
-      "preview": "previews/instrument-overview.jpg",
+      "preview": "previews/instrument-overview.webp",
       "morePreviews": [
-        "previews/instrument-strings.jpg",
-        "previews/instrument-craft.jpg"
+        "previews/instrument-strings.webp",
+        "previews/instrument-craft.webp"
       ]
     },
     {
@@ -22648,10 +22940,10 @@
       "desc": "8 distinct original stair/landing modules; curved wedge 8 rises and straight steel 10 rises, perforated screen and real openings. 16,596/8,264/4,352 tris, actual tread triangle areas across all tiers, stable socket pivots and ≤2.9cm envelope drift. Native stage backdrop masks some opening depths; independent aperture projection tests prove clear areas. Not navigation integration.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/hanging-stairs",
       "status": "prototype / source checkpoint",
-      "preview": "previews/hanging-stairs-court.jpg",
+      "preview": "previews/hanging-stairs-court.webp",
       "morePreviews": [
-        "previews/hanging-stairs-curve.jpg",
-        "previews/hanging-stairs-landing.jpg"
+        "previews/hanging-stairs-curve.webp",
+        "previews/hanging-stairs-landing.webp"
       ]
     },
     {
@@ -22659,10 +22951,10 @@
       "desc": "Original static payphone and shelter kit: actual numeric keys, shaped handset with 18-turn cord, slotted plates, hood and tethered directory, supported ledges, corrected labels. Canonical standalone near 7,960 tris / medium 3,241 tris (-59.3%), metric wall mount and collision guidance; actual mid preview. No functional telephony.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/payphone-alcove",
       "status": "prototype / source checkpoint",
-      "preview": "previews/payphone-v11-room.jpg",
+      "preview": "previews/payphone-v11-room.webp",
       "morePreviews": [
-        "previews/payphone-v11-directory.jpg",
-        "previews/payphone-v11-single-lod1.jpg"
+        "previews/payphone-v11-directory.webp",
+        "previews/payphone-v11-single-lod1.webp"
       ]
     },
     {
@@ -22670,10 +22962,10 @@
       "desc": "10 original standalone hollow vessels with full curved profiles, shape and material variants, actual lids and swept handles. 30 validated models, 108,062/16,146/7,982 tris; 72 real cavity probes; zero tiny degenerates. Near inspect only, mid/far advised for repeated props. V1B corrected seated handles and visible floral decoration; 3 native near photos.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ceramics-v1",
       "status": "prototype / source checkpoint",
-      "preview": "previews/ceramics-b-detail.jpg",
+      "preview": "previews/ceramics-b-detail.webp",
       "morePreviews": [
-        "previews/ceramics-b-hero.jpg",
-        "previews/ceramics-b-angle.jpg"
+        "previews/ceramics-b-hero.webp",
+        "previews/ceramics-b-angle.webp"
       ]
     },
     {
@@ -22681,11 +22973,11 @@
       "desc": "8 standalone static art assemblies ×3 LOD, 23,498/11,934/11,054 tris; exact tier bounds and ground placement. Original readable dials, real hanger, wrap, packaging. Near and representative far actual. No operational scales or gameplay.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/merchant-tools",
       "status": "prototype / source checkpoint",
-      "preview": "previews/merchant-counter-scales.jpg",
+      "preview": "previews/merchant-counter-scales.webp",
       "morePreviews": [
-        "previews/merchant-floor-hanging-paper-roll.jpg",
-        "previews/merchant-parcels-crates.jpg",
-        "previews/merchant-far-scales.jpg"
+        "previews/merchant-floor-hanging-paper-roll.webp",
+        "previews/merchant-parcels-crates.webp",
+        "previews/merchant-far-scales.webp"
       ]
     },
     {
@@ -22693,11 +22985,11 @@
       "desc": "9 independent fixtures ×3 LOD; curved deli case, bakery case, curio, jewelry case, grocer rack, freezer, apothecary case, checkout and dry goods. Actual BLEND glazing, 189/189 pane rays, ≤0.3mm bounds drift, 133,478/72,194/47,682 tris. Near and representative far actual.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-display-fittings",
       "status": "prototype / source checkpoint",
-      "preview": "previews/glass-fittings-deli-bakery-curio.jpg",
+      "preview": "previews/glass-fittings-deli-bakery-curio.webp",
       "morePreviews": [
-        "previews/glass-fittings-jewelry-grocery-freezer.jpg",
-        "previews/glass-fittings-apothecary-checkout-drygoods.jpg",
-        "previews/glass-fittings-far-representative.jpg"
+        "previews/glass-fittings-jewelry-grocery-freezer.webp",
+        "previews/glass-fittings-apothecary-checkout-drygoods.webp",
+        "previews/glass-fittings-far-representative.webp"
       ]
     },
     {
@@ -22705,10 +22997,10 @@
       "desc": "8 original independent module families, both LODs 43,152/13,808 triangles, 16 reimports. Original sleeve artwork, acoustic apertures 20/20 probes, shelves, crates, fixed turntable and speakers. Actual near render. No functioning playback.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/record-shop",
       "status": "prototype / source checkpoint",
-      "preview": "previews/record-shop-room.jpg",
+      "preview": "previews/record-shop-room.webp",
       "morePreviews": [
-        "previews/record-shop-deck.jpg",
-        "previews/record-shop-instruments.jpg"
+        "previews/record-shop-deck.webp",
+        "previews/record-shop-instruments.webp"
       ]
     },
     {
@@ -22716,10 +23008,10 @@
       "desc": "9 static reusable modules, 45,120/21,960/13,772 triangles, 69% LOD2 reduction; grounded pivots and nondegenerate triangles. Closed pump housings, capped junctions, real recess grates/covers, cabinet, dials, support and bollards. Decorative only, no operational specifications.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/civic-maintenance",
       "status": "prototype / source checkpoint",
-      "preview": "previews/civic-maintenance-hero.jpg",
+      "preview": "previews/civic-maintenance-hero.webp",
       "morePreviews": [
-        "previews/civic-maintenance-detail.jpg",
-        "previews/civic-maintenance-left.jpg"
+        "previews/civic-maintenance-detail.webp",
+        "previews/civic-maintenance-left.webp"
       ]
     },
     {
@@ -22727,10 +23019,10 @@
       "desc": "9 distinct assemblies with actual open apertures, clear and frosted glazing, opaque curtains, sliding/casement/transom frames and arch masonry. 14,432/5,946/4,588 tris across three tiers; actual aperture ray tests and equal envelopes; near preview only.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/window-panes",
       "status": "prototype / source checkpoint",
-      "preview": "previews/window-panes-facade.jpg",
+      "preview": "previews/window-panes-facade.webp",
       "morePreviews": [
-        "previews/window-panes-residential.jpg",
-        "previews/window-panes-shop.jpg"
+        "previews/window-panes-residential.webp",
+        "previews/window-panes-shop.webp"
       ]
     },
     {
@@ -22738,11 +23030,11 @@
       "desc": "8 independent modules ×2 LOD, 50,980/23,964 triangles; genuine 0.332m deep drum aperture with 18/18 ray checks, rounded cloth shirts, open lattice basket and fixed cabinet geometry. Near reviewed, no appliance operation.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/laundromat",
       "status": "prototype / source checkpoint",
-      "preview": "previews/laundry-r1b-room.jpg",
+      "preview": "previews/laundry-r1b-room.webp",
       "morePreviews": [
-        "previews/laundry-r1b-drum.jpg",
-        "previews/laundry-r1b-counter.jpg",
-        "previews/laundry-r1b-wardrobe.jpg"
+        "previews/laundry-r1b-drum.webp",
+        "previews/laundry-r1b-counter.webp",
+        "previews/laundry-r1b-wardrobe.webp"
       ]
     },
     {
@@ -22750,10 +23042,10 @@
       "desc": "10 original static modules and 47,248/7,782 tris near/mid. Supported wheel/letterpress and notebook shelves, paper stock and retail signs. 45 disjoint pairwise showroom bounds, near preview; all 10 exported independent pivots. No operational cutting or printing machinery.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/print-stationery",
       "status": "prototype / source checkpoint",
-      "preview": "previews/print-v11-overview.jpg",
+      "preview": "previews/print-v11-overview.webp",
       "morePreviews": [
-        "previews/print-v11-press.jpg",
-        "previews/print-v11-shop.jpg"
+        "previews/print-v11-press.webp",
+        "previews/print-v11-shop.webp"
       ]
     },
     {
@@ -22761,10 +23053,10 @@
       "desc": "5 original reusable modules, 73,076 tris /41 draws, 136 static decorative tiles with 34-face UV atlas. Human-scale seated tabletop, tea service, actual adjacent façade and furnished room near stage. No gambling or game mechanics.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/social-tea-room",
       "status": "prototype / source checkpoint",
-      "preview": "previews/social-v11-room.jpg",
+      "preview": "previews/social-v11-room.webp",
       "morePreviews": [
-        "previews/social-v11-table.jpg",
-        "previews/social-v11-tea.jpg"
+        "previews/social-v11-table.webp",
+        "previews/social-v11-tea.webp"
       ]
     },
     {
@@ -22772,10 +23064,10 @@
       "desc": "9 static logistics props in 3 tiers: braced cases, cargo chest, padded hand truck, rope coils, rail, decorative sling, utility cage, tally board and stocked rack. 86,418/28,570/22,754 triangles, 74% reduction; stable pivots/contact, corrected labels and hemp. Near reviewed, lower tiers structural.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sky-docks-logistics",
       "status": "prototype / source checkpoint",
-      "preview": "previews/sky-docks-hero.jpg",
+      "preview": "previews/sky-docks-hero.webp",
       "morePreviews": [
-        "previews/sky-docks-detail.jpg",
-        "previews/sky-docks-left.jpg"
+        "previews/sky-docks-detail.webp",
+        "previews/sky-docks-left.webp"
       ]
     },
     {
@@ -22783,11 +23075,11 @@
       "desc": "9 distinct awnings, canopies, shutters and screens, 27 GLBs, 132,682/58,834/28,094 triangles. 216 ray checks; corrected folding arms seated under canvas by 5.36mm minimum. Near and one far gallery rechecked; remaining far structural.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rain-works-weather",
       "status": "prototype / source checkpoint",
-      "preview": "previews/rain-works-roof-covers.jpg",
+      "preview": "previews/rain-works-roof-covers.webp",
       "morePreviews": [
-        "previews/rain-works-bamboo-shutters.jpg",
-        "previews/rain-works-hoods-louvers.jpg",
-        "previews/rain-works-far-screens.jpg"
+        "previews/rain-works-bamboo-shutters.webp",
+        "previews/rain-works-hoods-louvers.webp",
+        "previews/rain-works-far-screens.webp"
       ]
     },
     {
@@ -22795,10 +23087,10 @@
       "desc": "9 distinct rooftop water and ventilation housings/drains, 27 LOD assemblies, 23,654/10,068/5,196 triangles. 8/9 envelope drift under 1.7cm, round tank far 6.8cm. Refined brushed zinc; near stage visually reviewed.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/roof-services-v2",
       "status": "prototype / source checkpoint",
-      "preview": "previews/roof-services-v2-roof.jpg",
+      "preview": "previews/roof-services-v2-roof.webp",
       "morePreviews": [
-        "previews/roof-services-v2-tanks.jpg",
-        "previews/roof-services-v2-services.jpg"
+        "previews/roof-services-v2-tanks.webp",
+        "previews/roof-services-v2-services.webp"
       ]
     },
     {
@@ -22806,10 +23098,10 @@
       "desc": "10 original inert modular props: repaired brickwork, soot-aged closed furnace face, riveted hood, ducts, static slag cart, racks, rails and trestles. 47,865/7,937 tris; both LOD roots matched, near stage captured. Not operational equipment or gameplay.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/furnace-ward",
       "status": "prototype / source checkpoint",
-      "preview": "previews/furnace-v11-overview.jpg",
+      "preview": "previews/furnace-v11-overview.webp",
       "morePreviews": [
-        "previews/furnace-v11-furnace.jpg",
-        "previews/furnace-v11-workshop.jpg"
+        "previews/furnace-v11-furnace.webp",
+        "previews/furnace-v11-workshop.webp"
       ]
     },
     {
@@ -22817,11 +23109,11 @@
       "desc": "47,006 tris and 59 draws, shaped chair, visible grooming tools, forward-facing shelving, clipper, shop sign and front. Native preview uses true planar Three.js reflection; portable GLB uses metallic fallback, so integration should supply reflection technique.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/barber-shop",
       "status": "prototype / source checkpoint",
-      "preview": "previews/barber-v11-room.jpg",
+      "preview": "previews/barber-v11-room.webp",
       "morePreviews": [
-        "previews/barber-v11-chair.jpg",
-        "previews/barber-v11-counter.jpg",
-        "previews/barber-v11-front.jpg"
+        "previews/barber-v11-chair.webp",
+        "previews/barber-v11-counter.webp",
+        "previews/barber-v11-front.webp"
       ]
     },
     {
@@ -22829,10 +23121,10 @@
       "desc": "Original fictional Traditional Chinese storefront names; four panel material types and 24 individually named GLBs. Three tiers total 28,560/2,064/336 triangles. Native v2.1 front and oblique stage rechecked after graphic separation correction; portable source included. Actual game integration not done.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-signs-v2",
       "status": "prototype / source checkpoint",
-      "preview": "previews/shop-signs-v21-hero.jpg",
+      "preview": "previews/shop-signs-v21-hero.webp",
       "morePreviews": [
-        "previews/shop-signs-v21-angle.jpg",
-        "previews/shop-signs-v2-proof.jpg"
+        "previews/shop-signs-v21-angle.webp",
+        "previews/shop-signs-v2-proof.webp"
       ],
       "previewLabel": "Latest actual runtime preview",
       "morePreviewLabels": [
@@ -22845,11 +23137,11 @@
       "desc": "Six ground-seated independent vendor modules: food steamer, produce handcart, press kiosk, tea cart, hardware and dry goods. Corrected printed newspapers and supported sign and canopy geometry. Three tiers 110,574/58,206/52,938 tris, highest tier visually reviewed.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/vendor-carts",
       "status": "prototype / source checkpoint",
-      "preview": "previews/vendor-carts-hero.jpg",
+      "preview": "previews/vendor-carts-hero.webp",
       "morePreviews": [
-        "previews/vendor-carts-detail.jpg",
-        "previews/vendor-carts-left.jpg",
-        "previews/vendor-carts-macro.jpg"
+        "previews/vendor-carts-detail.webp",
+        "previews/vendor-carts-left.webp",
+        "previews/vendor-carts-macro.webp"
       ]
     },
     {
@@ -22857,11 +23149,11 @@
       "desc": "Separate fitted footwear and workshop components. Actual door/window apertures and anatomically shaped shoes, 168 aperture checks and 504 seated eyelet anchors. Three LODs 279,892/87,720/40,268 tris. High and far visually reviewed; mid reimport only.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cobbler-workshop",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/cobbler-v3-hero.jpg",
+      "preview": "previews/cobbler-v3-hero.webp",
       "morePreviews": [
-        "previews/cobbler-v3-interior.jpg",
-        "previews/cobbler-v3-bench.jpg",
-        "previews/cobbler-v3-far.jpg"
+        "previews/cobbler-v3-interior.webp",
+        "previews/cobbler-v3-bench.webp",
+        "previews/cobbler-v3-far.webp"
       ]
     },
     {
@@ -22869,10 +23161,10 @@
       "desc": "25.6m main street and 12.8m perpendicular branch, 295 placements with new corner geometry, stepped bridges, localized wear and grounded props. Native 3D proof, not a gameplay scene; substantial repeated frontage and expensive high-detail stage still require improvement.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/alley-intersection",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/alley-v4-1.jpg",
+      "preview": "previews/alley-v4-1.webp",
       "morePreviews": [
-        "previews/alley-v4-2.jpg",
-        "previews/alley-v4-3.jpg"
+        "previews/alley-v4-2.webp",
+        "previews/alley-v4-3.webp"
       ]
     },
     {
@@ -22880,12 +23172,12 @@
       "desc": "V3 / quality remaster · 10 original modules preserved; layered street dressing, 4-level façades/bridges, selective CC0 surfaces, warm/cool actual runtime lights. 111,580 unique triangles. Visibly richer than R2, still repetitive mid-distance; not AAA or phone-certified.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/street-facade",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/facade-r3-1.jpg",
+      "preview": "previews/facade-r3-1.webp",
       "morePreviews": [
-        "previews/facade-r3-2.jpg",
-        "previews/facade-r3-3.jpg",
-        "previews/facade-r3-4.jpg",
-        "previews/street-facade-1.jpg"
+        "previews/facade-r3-2.webp",
+        "previews/facade-r3-3.webp",
+        "previews/facade-r3-4.webp",
+        "previews/street-facade-1.webp"
       ],
       "previewLabel": "Latest actual Three.js preview",
       "morePreviewLabels": [
@@ -22900,12 +23192,12 @@
       "desc": "V2 / quality remaster · 10 original pivots and bounds preserved, 8 new optional context groups, actual PBR and GTAO. Scuffed details, selective CC0 surfaces, warmer lamp and cooler street fill. 150,930 tris full detail; not integrated.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/repair-workshop",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/radio-v2-1.jpg",
+      "preview": "previews/radio-v2-1.webp",
       "morePreviews": [
-        "previews/radio-v2-2.jpg",
-        "previews/radio-v2-3.jpg",
-        "previews/radio-v2-4.jpg",
-        "previews/repair-workshop-1.jpg"
+        "previews/radio-v2-2.webp",
+        "previews/radio-v2-3.webp",
+        "previews/radio-v2-4.webp",
+        "previews/repair-workshop-1.webp"
       ],
       "previewLabel": "Latest actual Three.js preview",
       "morePreviewLabels": [
@@ -22920,12 +23212,12 @@
       "desc": "V2B / quality remaster · original V1-derived asset geometry with smoother fitted seat cushions, seams, dark metal, actual tile/plaster maps, window and authentic sign. 93,612/23,912 tris, 14 separate modules reimported. Still stylized, not AAA.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/taiping-clinic",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/clinic-v2b-1.jpg",
+      "preview": "previews/clinic-v2b-1.webp",
       "morePreviews": [
-        "previews/clinic-v2b-2.jpg",
-        "previews/clinic-v2b-3.jpg",
-        "previews/clinic-v2b-4.jpg",
-        "previews/taiping-clinic-1.jpg"
+        "previews/clinic-v2b-2.webp",
+        "previews/clinic-v2b-3.webp",
+        "previews/clinic-v2b-4.webp",
+        "previews/taiping-clinic-1.webp"
       ],
       "previewLabel": "Latest actual Three.js preview",
       "morePreviewLabels": [
@@ -22940,10 +23232,10 @@
       "desc": "8 reusable architectural modules, 3 independent 5.8m bridge spans, steel X-truss/enclosed corrugated connector/stone arcade, 6 authored LODs. Actual corrected portal scene 52 draw calls in preview and 129,340 submitted triangles, no physical safety/game certification. Diagnostics note opaque illuminated glass and wire placement concerns.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/vertical-courts",
       "status": "prototype / source checkpoint",
-      "preview": "previews/vertical-courts-2.jpg",
+      "preview": "previews/vertical-courts-2.webp",
       "morePreviews": [
-        "previews/vertical-courts-1.jpg",
-        "previews/vertical-courts-3.jpg"
+        "previews/vertical-courts-1.webp",
+        "previews/vertical-courts-3.webp"
       ]
     },
     {
@@ -22951,11 +23243,11 @@
       "desc": "7 distinct modular corner silhouettes, 7 simplified LOD1 assemblies, real CC0 plaster/ceramic variants. 36–56 viewer calls and 43–49k sample tris; isolated asset stage, not full city/phone performance.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/corner-blocks",
       "status": "prototype / source checkpoint",
-      "preview": "previews/corner-blocks-1.jpg",
+      "preview": "previews/corner-blocks-1.webp",
       "morePreviews": [
-        "previews/corner-blocks-2.jpg",
-        "previews/corner-blocks-3.jpg",
-        "previews/corner-blocks-4.jpg"
+        "previews/corner-blocks-2.webp",
+        "previews/corner-blocks-3.webp",
+        "previews/corner-blocks-4.webp"
       ]
     },
     {
@@ -22963,13 +23255,13 @@
       "desc": "V5.1 / quality remaster · original furnishings plus better CC0 wood grain and curves, fitted cupboards and adjacent façade, muted paint. Native GLB preview 231,680 tris, 70,407 actual LOD1; mid-distance only for LOD1. Still not PS5-quality.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/worker-flat",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/worker-v51-1.jpg",
+      "preview": "previews/worker-v51-1.webp",
       "morePreviews": [
-        "previews/worker-v51-2.jpg",
-        "previews/worker-v51-3.jpg",
-        "previews/worker-v51-4.jpg",
-        "previews/worker-v51-5.jpg",
-        "previews/worker-flat-1.jpg"
+        "previews/worker-v51-2.webp",
+        "previews/worker-v51-3.webp",
+        "previews/worker-v51-4.webp",
+        "previews/worker-v51-5.webp",
+        "previews/worker-flat-1.webp"
       ],
       "previewLabel": "Latest actual Three.js preview",
       "morePreviewLabels": [
@@ -22985,10 +23277,10 @@
       "desc": "V1 · 8 portable roots, 72,608 tris, transparent aquarium panes; static hoses and stylized fish. Blender render.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/west-market",
       "status": "prototype / source checkpoint",
-      "preview": "previews/west-market-1.jpg",
+      "preview": "previews/west-market-1.webp",
       "morePreviews": [
-        "previews/west-market-2.jpg",
-        "previews/west-market-3.jpg"
+        "previews/west-market-2.webp",
+        "previews/west-market-3.webp"
       ]
     },
     {
@@ -22996,7 +23288,7 @@
       "desc": "16 authored fictional Traditional Chinese shop notices, plates and receipts. Actual 1024² straight RGBA, measured target envelope, font used only for rasterized glyphs. Swatch proof not in-engine.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-labels",
       "status": "material prototype / source checkpoint",
-      "preview": "previews/urban-labels-1.jpg",
+      "preview": "previews/urban-labels-1.webp",
       "morePreviews": []
     },
     {
@@ -23004,7 +23296,7 @@
       "desc": "Six procedural textures, 36 generated 1024 maps validated. Analytic swatches, not in-game.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-materials",
       "status": "prototype / source checkpoint",
-      "preview": "previews/urban-materials-1.jpg",
+      "preview": "previews/urban-materials-1.webp",
       "morePreviews": []
     },
     {
@@ -23012,13 +23304,13 @@
       "desc": "V2B / quality remaster · original LOD0/1 improved supports, actual cooked food and readable rear signage. Independently authored far LOD2 replaces rejected V1 decimation holes. 182,444/65,172/13,408 tris, ALL 198 sampled cabinet/canopy and 12 wheel contacts passed. Verified actual far screenshot; no operation claim.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/noodle-stall",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/noodle-v2b-1.jpg",
+      "preview": "previews/noodle-v2b-1.webp",
       "morePreviews": [
-        "previews/noodle-v2b-2.jpg",
-        "previews/noodle-v2b-3.jpg",
-        "previews/noodle-v2b-4.jpg",
-        "previews/noodle-v2b-5.jpg",
-        "previews/noodle-stall-1.jpg"
+        "previews/noodle-v2b-2.webp",
+        "previews/noodle-v2b-3.webp",
+        "previews/noodle-v2b-4.webp",
+        "previews/noodle-v2b-5.webp",
+        "previews/noodle-stall-1.webp"
       ],
       "previewLabel": "Latest actual runtime view",
       "morePreviewLabels": [
@@ -23034,10 +23326,10 @@
       "desc": "8 roots, 37,244 tris. Ticket window, seating, vending, turnstile and canopy; wall mounts assumed.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/through-tower-station",
       "status": "prototype / source checkpoint",
-      "preview": "previews/through-tower-station-1.jpg",
+      "preview": "previews/through-tower-station-1.webp",
       "morePreviews": [
-        "previews/through-tower-station-2.jpg",
-        "previews/through-tower-station-3.jpg"
+        "previews/through-tower-station-2.webp",
+        "previews/through-tower-station-3.webp"
       ]
     },
     {
@@ -23045,10 +23337,10 @@
       "desc": "7 modules, 23,152 / 11,298 tris. Actual native viewer, flat surfaces and pipe elbows need later polish.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/dragon-vein",
       "status": "prototype / source checkpoint",
-      "preview": "previews/dragon-vein-1.jpg",
+      "preview": "previews/dragon-vein-1.webp",
       "morePreviews": [
-        "previews/dragon-vein-2.jpg",
-        "previews/dragon-vein-3.jpg"
+        "previews/dragon-vein-2.webp",
+        "previews/dragon-vein-3.webp"
       ]
     },
     {
@@ -23056,11 +23348,11 @@
       "desc": "V2B / quality remaster · original six roots exact; flanking sculpted dragons, raised ridge ornament, continuous lantern ribs, corrected grain and grounded passage. 40,854/20,046 tris, 12 module exports verified. Simple kiosk/context remains, not AAA.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/dragon-gate-square",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/gate-v2b-1.jpg",
+      "preview": "previews/gate-v2b-1.webp",
       "morePreviews": [
-        "previews/gate-v2b-2.jpg",
-        "previews/gate-v2b-3.jpg",
-        "previews/dragon-gate-square-1.jpg"
+        "previews/gate-v2b-2.webp",
+        "previews/gate-v2b-3.webp",
+        "previews/dragon-gate-square-1.webp"
       ],
       "previewLabel": "Latest actual runtime view",
       "morePreviewLabels": [
@@ -23074,12 +23366,12 @@
       "desc": "V3.1 / quality remaster · real opened vestibule with security grille, textured garments and laundry, localized grime RGBA, corrected thresholds/cabinet overlaps. 186,700 tris /75 draws. Two corrected actual views and earlier three-view proof; stairs unchanged. No integration.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shared-landing",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/landing-v31-1.jpg",
+      "preview": "previews/landing-v31-1.webp",
       "morePreviews": [
-        "previews/landing-v31-2.jpg",
-        "previews/landing-v31-3.jpg",
-        "previews/landing-v31-4.jpg",
-        "previews/shared-landing-1.jpg"
+        "previews/landing-v31-2.webp",
+        "previews/landing-v31-3.webp",
+        "previews/landing-v31-4.webp",
+        "previews/shared-landing-1.webp"
       ],
       "previewLabel": "Latest actual runtime preview",
       "morePreviewLabels": [
@@ -23094,10 +23386,10 @@
       "desc": "11 models, 39,246 tris, all individual GLBs ≤391KB. Dolly, bins, packages, washing, conduit. Three.js proof.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/street-clutter",
       "status": "prototype / source checkpoint",
-      "preview": "previews/street-clutter-1.jpg",
+      "preview": "previews/street-clutter-1.webp",
       "morePreviews": [
-        "previews/street-clutter-2.jpg",
-        "previews/street-clutter-3.jpg"
+        "previews/street-clutter-2.webp",
+        "previews/street-clutter-3.webp"
       ]
     },
     {
@@ -23105,12 +23397,12 @@
       "desc": "V1 + close-view hero remaster V1.1 · 3 independent produce displays with actual lobed tomatoes, textured leaves/fruit, damaged wicker. 450,870 close-only / 79,922 medium / 14,180 far triangles; far retains coarse silhouette. Minor cloth/table overlap remains. V1 distinct produce and kite pack retained.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/market-produce",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/market-hero-1.jpg",
+      "preview": "previews/market-hero-1.webp",
       "morePreviews": [
-        "previews/market-hero-2.jpg",
-        "previews/market-hero-3.jpg",
-        "previews/market-hero-4.jpg",
-        "previews/market-produce-1.jpg"
+        "previews/market-hero-2.webp",
+        "previews/market-hero-3.webp",
+        "previews/market-hero-4.webp",
+        "previews/market-produce-1.webp"
       ],
       "previewLabel": "Latest actual hero preview",
       "morePreviewLabels": [
@@ -23125,12 +23417,12 @@
       "desc": "V2B / quality remaster · Framed dense stair alley with textured façades, real railing/roof geometry, original textures + CC0 surfaces, utility props. Original 18 risers and all 171 sampled route heights preserved. Three LODs 167,222/63,910/34,534 tris, no native navigation claim.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/eighteen-steps",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/steps-v2b-1.jpg",
+      "preview": "previews/steps-v2b-1.webp",
       "morePreviews": [
-        "previews/steps-v2b-2.jpg",
-        "previews/steps-v2b-3.jpg",
-        "previews/steps-v2b-4.jpg",
-        "previews/eighteen-steps-1.jpg"
+        "previews/steps-v2b-2.webp",
+        "previews/steps-v2b-3.webp",
+        "previews/steps-v2b-4.webp",
+        "previews/eighteen-steps-1.webp"
       ],
       "previewLabel": "Latest actual runtime preview",
       "morePreviewLabels": [
@@ -23145,11 +23437,11 @@
       "desc": "11 original reversible modular exterior types, native viewer, check landing attachment and collision in integration.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/balcony-access",
       "status": "prototype / source checkpoint",
-      "preview": "previews/balcony-access-1.jpg",
+      "preview": "previews/balcony-access-1.webp",
       "morePreviews": [
-        "previews/balcony-access-2.jpg",
-        "previews/balcony-access-3.jpg",
-        "previews/balcony-access-4.jpg"
+        "previews/balcony-access-2.webp",
+        "previews/balcony-access-3.webp",
+        "previews/balcony-access-4.webp"
       ]
     },
     {
@@ -23157,10 +23449,10 @@
       "desc": "6 modules, 18,570 / 8,966 tris. Corrected peg grips, valve shafts and ring; equipment static.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/water-tower",
       "status": "prototype / source checkpoint",
-      "preview": "previews/water-tower-1.jpg",
+      "preview": "previews/water-tower-1.webp",
       "morePreviews": [
-        "previews/water-tower-2.jpg",
-        "previews/water-tower-3.jpg"
+        "previews/water-tower-2.webp",
+        "previews/water-tower-3.webp"
       ]
     },
     {
@@ -23168,11 +23460,11 @@
       "desc": "V2B / quality remaster · smoother bronze casting, raised curved lotus relief, continuous silk lantern ribs and fitted hanging hooks. 50,170/19,110 tris, 7 reusable modules; actual mapped PBR, 14 GLBs checked. Simple staging, prototype.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/temple-shrine",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/shrine-v2b-1.jpg",
+      "preview": "previews/shrine-v2b-1.webp",
       "morePreviews": [
-        "previews/shrine-v2b-2.jpg",
-        "previews/shrine-v2b-3.jpg",
-        "previews/temple-shrine-1.jpg"
+        "previews/shrine-v2b-2.webp",
+        "previews/shrine-v2b-3.webp",
+        "previews/temple-shrine-1.webp"
       ],
       "previewLabel": "Latest actual runtime preview",
       "morePreviewLabels": [
@@ -23186,13 +23478,13 @@
       "desc": "V2.1 / quality remaster · 7 modules with genuinely mixed stock, open cartons, fabric, bowls, shelves and labelled bulk stock. Corrected shelf post/crate interference and fitted passage. 246,076 / 92,898 tris, medium LOD for distance only.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/shop-stockroom",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/store-v21-1.jpg",
+      "preview": "previews/store-v21-1.webp",
       "morePreviews": [
-        "previews/store-v21-2.jpg",
-        "previews/store-v21-3.jpg",
-        "previews/store-v21-4.jpg",
-        "previews/store-v21-5.jpg",
-        "previews/shop-stockroom-1.jpg"
+        "previews/store-v21-2.webp",
+        "previews/store-v21-3.webp",
+        "previews/store-v21-4.webp",
+        "previews/store-v21-5.webp",
+        "previews/shop-stockroom-1.webp"
       ],
       "previewLabel": "Latest actual runtime preview",
       "morePreviewLabels": [
@@ -23208,12 +23500,12 @@
       "desc": "V2 / quality remaster · all 12 original pivots and bounds preserved, 8 optional context groups, actual pottery microtexture, grain, terrace rail and corrected canopy braces. 82,960 tris. Not AAA or integrated.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-cafe",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/cafe-v2-1.jpg",
+      "preview": "previews/cafe-v2-1.webp",
       "morePreviews": [
-        "previews/cafe-v2-2.jpg",
-        "previews/cafe-v2-3.jpg",
-        "previews/cafe-v2-4.jpg",
-        "previews/tea-cafe-1.jpg"
+        "previews/cafe-v2-2.webp",
+        "previews/cafe-v2-3.webp",
+        "previews/cafe-v2-4.webp",
+        "previews/tea-cafe-1.webp"
       ],
       "previewLabel": "Latest actual runtime preview",
       "morePreviewLabels": [
@@ -23228,11 +23520,11 @@
       "desc": "10 static art models; four representative exports. Half-open cabin, guide tower, portal, dock, gantry, decorative machine. No lift logic or mechanical certification.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/lift-access",
       "status": "prototype / source checkpoint",
-      "preview": "previews/lift-access-1.jpg",
+      "preview": "previews/lift-access-1.webp",
       "morePreviews": [
-        "previews/lift-access-2.jpg",
-        "previews/lift-access-3.jpg",
-        "previews/lift-access-4.jpg"
+        "previews/lift-access-2.webp",
+        "previews/lift-access-3.webp",
+        "previews/lift-access-4.webp"
       ]
     },
     {
@@ -23240,11 +23532,11 @@
       "desc": "6 reusable modules, alternate squat/Western toilets, sink/shower cavities, 19,667 / 8,783 tris, 17 maps. Mirror approximated, prototype only.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/sanitary",
       "status": "prototype / source checkpoint",
-      "preview": "previews/sanitary-1.jpg",
+      "preview": "previews/sanitary-1.webp",
       "morePreviews": [
-        "previews/sanitary-2.jpg",
-        "previews/sanitary-3.jpg",
-        "previews/sanitary-4.jpg"
+        "previews/sanitary-2.webp",
+        "previews/sanitary-3.webp",
+        "previews/sanitary-4.webp"
       ]
     },
     {
@@ -23252,13 +23544,13 @@
       "desc": "V2.1 / quality remaster · 11 original pivots, organic clustered canopies and materials, 129,652 /45,154 /15,904 triangles. Corrected fuller far silhouette, visible leaf angularity distance-only. Actual near, mid and final far previews.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rooftop-garden",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/garden-v21-1.jpg",
+      "preview": "previews/garden-v21-1.webp",
       "morePreviews": [
-        "previews/garden-v21-2.jpg",
-        "previews/garden-v21-3.jpg",
-        "previews/garden-v21-4.jpg",
-        "previews/garden-v21-5.jpg",
-        "previews/rooftop-garden-1.jpg"
+        "previews/garden-v21-2.webp",
+        "previews/garden-v21-3.webp",
+        "previews/garden-v21-4.webp",
+        "previews/garden-v21-5.webp",
+        "previews/rooftop-garden-1.webp"
       ],
       "previewLabel": "Latest actual runtime preview",
       "morePreviewLabels": [
@@ -23274,10 +23566,10 @@
       "desc": "V2 · 18 independent fixtures, 36 GLBs; readable original Traditional Chinese typography, supported brackets, actual emissive glyph textures. 69% triangle LOD reduction. Gallery wall preview-only.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/lower-city-signage",
       "status": "prototype / source checkpoint",
-      "preview": "previews/lower-city-signage-1.jpg",
+      "preview": "previews/lower-city-signage-1.webp",
       "morePreviews": [
-        "previews/lower-city-signage-2.jpg",
-        "previews/lower-city-signage-3.jpg"
+        "previews/lower-city-signage-2.webp",
+        "previews/lower-city-signage-3.webp"
       ]
     },
     {
@@ -23285,10 +23577,10 @@
       "desc": "8 static modules, 34,542 triangles, all individual GLBs <530KB. Distinct curved glass shelter, rain walkway, timber pergola, perforated bench and timetable.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/transit-shelters",
       "status": "prototype / source checkpoint",
-      "preview": "previews/transit-shelters-1.jpg",
+      "preview": "previews/transit-shelters-1.webp",
       "morePreviews": [
-        "previews/transit-shelters-2.jpg",
-        "previews/transit-shelters-3.jpg"
+        "previews/transit-shelters-2.webp",
+        "previews/transit-shelters-3.webp"
       ]
     },
     {
@@ -23296,11 +23588,11 @@
       "desc": "16 groups, 159,606 / 62,327 / 37,723 tris. Corrected cloth clearance and visible decorative irrigation. Original woven field trays and bundles.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tea-terrace",
       "status": "prototype / source checkpoint",
-      "preview": "previews/tea-terrace-1.jpg",
+      "preview": "previews/tea-terrace-1.webp",
       "morePreviews": [
-        "previews/tea-terrace-2.jpg",
-        "previews/tea-terrace-3.jpg",
-        "previews/tea-terrace-4.jpg"
+        "previews/tea-terrace-2.webp",
+        "previews/tea-terrace-3.webp",
+        "previews/tea-terrace-4.webp"
       ]
     },
     {
@@ -23308,11 +23600,11 @@
       "desc": "7 modular authentic deep sink/wok/warmer/steam vessels etc. Combined 35,886 / 17,954 tris; 14 individually checked module GLBs <488KB. Static display, not connected machinery.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/communal-kitchen",
       "status": "prototype / source checkpoint",
-      "preview": "previews/communal-kitchen-1.jpg",
+      "preview": "previews/communal-kitchen-1.webp",
       "morePreviews": [
-        "previews/communal-kitchen-2.jpg",
-        "previews/communal-kitchen-3.jpg",
-        "previews/communal-kitchen-4.jpg"
+        "previews/communal-kitchen-2.webp",
+        "previews/communal-kitchen-3.webp",
+        "previews/communal-kitchen-4.webp"
       ]
     },
     {
@@ -23320,11 +23612,11 @@
       "desc": "9 original modular roof types, actual curved barrel tiles and carved timber details at true UV scale. Historic/structural interpretation not certified.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/traditional-roof",
       "status": "prototype / source checkpoint",
-      "preview": "previews/traditional-roof-1.jpg",
+      "preview": "previews/traditional-roof-1.webp",
       "morePreviews": [
-        "previews/traditional-roof-2.jpg",
-        "previews/traditional-roof-3.jpg",
-        "previews/traditional-roof-4.jpg"
+        "previews/traditional-roof-2.webp",
+        "previews/traditional-roof-3.webp",
+        "previews/traditional-roof-4.webp"
       ]
     },
     {
@@ -23332,11 +23624,11 @@
       "desc": "V2 · 7 independently reusable modules, repaired couch tangencies/materials, fitted CRT console and actual exterior balconies. 187,584 tris full scene, not integrated.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/family-lounge",
       "status": "prototype / source checkpoint",
-      "preview": "previews/family-lounge-1.jpg",
+      "preview": "previews/family-lounge-1.webp",
       "morePreviews": [
-        "previews/family-lounge-2.jpg",
-        "previews/family-lounge-3.jpg",
-        "previews/family-lounge-4.jpg"
+        "previews/family-lounge-2.webp",
+        "previews/family-lounge-3.webp",
+        "previews/family-lounge-4.webp"
       ]
     },
     {
@@ -23344,11 +23636,11 @@
       "desc": "7 static repeatable 4.2m modules, 18,172 / 7,400 tris. 14 GLBs reimported, each <297KB. Metric attachment sockets, no controls or simulation.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rail-carriage",
       "status": "prototype / source checkpoint",
-      "preview": "previews/rail-carriage-1.jpg",
+      "preview": "previews/rail-carriage-1.webp",
       "morePreviews": [
-        "previews/rail-carriage-2.jpg",
-        "previews/rail-carriage-3.jpg",
-        "previews/rail-carriage-4.jpg"
+        "previews/rail-carriage-2.webp",
+        "previews/rail-carriage-3.webp",
+        "previews/rail-carriage-4.webp"
       ]
     },
     {
@@ -23356,12 +23648,12 @@
       "desc": "V2 / quality remaster · 15 original pivots preserved, 10 extra context groups. Wood lacquer, worn brass, three opened drawers, actual GTAO, richer labels. 152,544 tris full. Slightly milky glass; static decorative materials.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/apothecary",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/bai-cao-v2-1.jpg",
+      "preview": "previews/bai-cao-v2-1.webp",
       "morePreviews": [
-        "previews/bai-cao-v2-2.jpg",
-        "previews/bai-cao-v2-3.jpg",
-        "previews/bai-cao-v2-4.jpg",
-        "previews/apothecary-1.jpg"
+        "previews/bai-cao-v2-2.webp",
+        "previews/bai-cao-v2-3.webp",
+        "previews/bai-cao-v2-4.webp",
+        "previews/apothecary-1.webp"
       ],
       "previewLabel": "Latest actual runtime preview",
       "morePreviewLabels": [
@@ -23376,12 +23668,12 @@
       "desc": "V2.1 / quality remaster · 10 original root pivots intact, curved machine casting, threaded spools, richer woven textures and draped fabric. Corrected table/drawer interference and distinct showroom staging (45 AABB pairs checked). Actual native views, no garment simulation.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tailor",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/tailor-v21-1.jpg",
+      "preview": "previews/tailor-v21-1.webp",
       "morePreviews": [
-        "previews/tailor-v21-2.jpg",
-        "previews/tailor-v21-3.jpg",
-        "previews/tailor-v21-4.jpg",
-        "previews/tailor-1.jpg"
+        "previews/tailor-v21-2.webp",
+        "previews/tailor-v21-3.webp",
+        "previews/tailor-v21-4.webp",
+        "previews/tailor-1.webp"
       ],
       "previewLabel": "Latest actual runtime preview",
       "morePreviewLabels": [
@@ -23396,11 +23688,11 @@
       "desc": "12 static original devices; optimized fan grilles and cable geometry, range 688–7,762 tris per source model. 6 representative GLBs. No actual operation or collision claims.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/hvac",
       "status": "prototype / source checkpoint",
-      "preview": "previews/hvac-1.jpg",
+      "preview": "previews/hvac-1.webp",
       "morePreviews": [
-        "previews/hvac-2.jpg",
-        "previews/hvac-3.jpg",
-        "previews/hvac-4.jpg"
+        "previews/hvac-2.webp",
+        "previews/hvac-3.webp",
+        "previews/hvac-4.webp"
       ]
     },
     {
@@ -23408,11 +23700,11 @@
       "desc": "6 independently authored static props, 12 GLBs, 127,726/43,890 tris. Wheel-ground reimport checks passed, rack and hose sweep corrections verified. No riding/mechanics.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/parked-transport",
       "status": "prototype / source checkpoint",
-      "preview": "previews/parked-transport-1.jpg",
+      "preview": "previews/parked-transport-1.webp",
       "morePreviews": [
-        "previews/parked-transport-2.jpg",
-        "previews/parked-transport-3.jpg",
-        "previews/parked-transport-4.jpg"
+        "previews/parked-transport-2.webp",
+        "previews/parked-transport-3.webp",
+        "previews/parked-transport-4.webp"
       ]
     },
     {
@@ -23420,7 +23712,7 @@
       "desc": "Four imported ambientCG CC0 PBR surface sets (one photogrammetric wood, three procedural plaster/tile). Checked ZIPs, extracted bitmap maps, packed ORM, original author/source recorded, no copied game assets. This swatch is texture evidence, not a new authored model.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-materials-cc0",
       "status": "licensed material / recipe",
-      "preview": "previews/urban-materials-cc0-1.jpg",
+      "preview": "previews/urban-materials-cc0-1.webp",
       "morePreviews": []
     },
     {
@@ -23428,11 +23720,11 @@
       "desc": "V2D sculpted static sparrow/pigeon and cages, actual UV-authored layered feather shapes, corrected roots and z-fighting, 110,122/40,072 tris, both LODs structurally checked, 10 named module anchors preserved. Still stylized, no rigging or animation.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/birdshop",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/birdshop-v2d-shop.jpg",
+      "preview": "previews/birdshop-v2d-shop.webp",
       "morePreviews": [
-        "previews/birdshop-v2d-birds.jpg",
-        "previews/birdshop-v2d-sparrow.jpg",
-        "previews/birdshop-1.jpg"
+        "previews/birdshop-v2d-birds.webp",
+        "previews/birdshop-v2d-sparrow.webp",
+        "previews/birdshop-1.webp"
       ],
       "previewLabel": "Latest actual runtime preview",
       "morePreviewLabels": [
@@ -23446,10 +23738,10 @@
       "desc": "9 modules, distinct actual petals/stamens and packaging; 170,820/48,402 tris, 71.7% reduction. Stylized botanical forms, not photoreal.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/flower-vendor",
       "status": "prototype / source checkpoint",
-      "preview": "previews/flower-vendor-1.jpg",
+      "preview": "previews/flower-vendor-1.webp",
       "morePreviews": [
-        "previews/flower-vendor-2.jpg",
-        "previews/flower-vendor-3.jpg"
+        "previews/flower-vendor-2.webp",
+        "previews/flower-vendor-3.webp"
       ]
     },
     {
@@ -23457,11 +23749,11 @@
       "desc": "8 static modules, 19,790/9,506 tris, original joinery props and empty decorative hollow shell. Simplified tool geometry, no operation.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/carpentry",
       "status": "prototype / source checkpoint",
-      "preview": "previews/carpentry-1.jpg",
+      "preview": "previews/carpentry-1.webp",
       "morePreviews": [
-        "previews/carpentry-2.jpg",
-        "previews/carpentry-3.jpg",
-        "previews/carpentry-4.jpg"
+        "previews/carpentry-2.webp",
+        "previews/carpentry-3.webp",
+        "previews/carpentry-4.webp"
       ]
     },
     {
@@ -23469,11 +23761,11 @@
       "desc": "470 individually modeled books, 48 spine/12 cover designs, actual 79% lower bookcase LOD. Fitted doorway and page corrections. Six reusable modules.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/bookshop",
       "status": "prototype / source checkpoint",
-      "preview": "previews/bookshop-1.jpg",
+      "preview": "previews/bookshop-1.webp",
       "morePreviews": [
-        "previews/bookshop-2.jpg",
-        "previews/bookshop-3.jpg",
-        "previews/bookshop-4.jpg"
+        "previews/bookshop-2.webp",
+        "previews/bookshop-3.webp",
+        "previews/bookshop-4.webp"
       ]
     },
     {
@@ -23481,12 +23773,12 @@
       "desc": "V2 / quality remaster · all 14 original group geometries/pivots retained, eight new contextual groups, authentic dial/case details, corrected lamp collar, 88,450 tris. Actual GTAO/PBR views. Mechanisms decorative only.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/clockmaker",
       "status": "quality remaster / source checkpoint",
-      "preview": "previews/clockmaker-v2-1.jpg",
+      "preview": "previews/clockmaker-v2-1.webp",
       "morePreviews": [
-        "previews/clockmaker-v2-2.jpg",
-        "previews/clockmaker-v2-3.jpg",
-        "previews/clockmaker-v2-4.jpg",
-        "previews/clockmaker-1.jpg"
+        "previews/clockmaker-v2-2.webp",
+        "previews/clockmaker-v2-3.webp",
+        "previews/clockmaker-v2-4.webp",
+        "previews/clockmaker-1.webp"
       ],
       "previewLabel": "Latest actual runtime preview",
       "morePreviewLabels": [
@@ -23501,11 +23793,11 @@
       "desc": "12 distinct static entrance assemblies/24 authored GLBs, 73,614/23,942 tris, bounds delta 0.2mm. Glass alpha and embedded resources verified; not functional doors.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/entrance-modules",
       "status": "prototype / source checkpoint",
-      "preview": "previews/entrance-modules-1.jpg",
+      "preview": "previews/entrance-modules-1.webp",
       "morePreviews": [
-        "previews/entrance-modules-2.jpg",
-        "previews/entrance-modules-3.jpg",
-        "previews/entrance-modules-4.jpg"
+        "previews/entrance-modules-2.webp",
+        "previews/entrance-modules-3.webp",
+        "previews/entrance-modules-4.webp"
       ]
     },
     {
@@ -23513,7 +23805,7 @@
       "desc": "16 distinct procedural RGBA decals with exact atlas UVs and metre hints: leaks, moss, rust, chips, cracks, grit, tape and grime. Actual transparent 1024² atlas, swatch proof only; no in-engine capture.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/urban-decals",
       "status": "material prototype / source checkpoint",
-      "preview": "previews/urban-decals-1.jpg",
+      "preview": "previews/urban-decals-1.webp",
       "morePreviews": []
     }
   ],
