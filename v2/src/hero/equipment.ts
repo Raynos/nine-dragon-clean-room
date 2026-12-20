@@ -3,6 +3,7 @@
 import * as T from 'three/webgpu';
 import { lookOf, SLOTS, type Gear, type Item } from '../game/items';
 import { deliveryCase } from './delivery-case';
+import { fittings } from './fittings';
 import type { Hero } from './hero';
 import { MAT } from './geo';
 
@@ -20,6 +21,7 @@ interface Dressing {
   grades: (number | undefined)[];
   shot: boolean;
   stripe: boolean;
+  pieces?: T.SkinnedMesh;
 }
 const dressed = new WeakMap<Hero, Dressing>();
 function measure(hero: Hero): Dressing {
@@ -84,5 +86,23 @@ export function dressCourier(hero: Hero, gear: Gear, shot: boolean, switchClean:
   }
   if (!changed) return;
   for (const cut of c.cuts) dye(cut, gear);
+  const pieces = fittings(hero, gear, switchClean);
+  if (c.pieces) {
+    hero.triangles -= (c.pieces.geometry.index?.count ?? 0) / 3;
+    c.pieces.geometry.dispose();
+    if (pieces.tris) {
+      c.pieces.geometry = pieces.toGeometry();
+      hero.triangles += pieces.tris;
+    } else {
+      c.pieces.removeFromParent();
+      hero.meshes.splice(hero.meshes.indexOf(c.pieces), 1);
+      c.pieces = undefined;
+    }
+  } else if (pieces.tris) {
+    const source = hero.meshes.find(m => m.name === 'gear' || m.name === 'skin') as T.Mesh;
+    c.pieces = hero.addSkinned(pieces, source.material as T.Material, 'fittings');
+    c.pieces.castShadow = hero.shadows && hero.gone.value <= 0.5;
+    c.pieces.layers.mask = source.layers.mask;
+  }
   c.stripe = switchClean;
 }

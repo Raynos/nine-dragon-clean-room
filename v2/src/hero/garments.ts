@@ -273,7 +273,7 @@ export function coatUpper(W: Wardrobe) {
   const m1 = g.mark(), nt = Math.round(18 * B.q), wd = 0.015 * s, p = new Vector3(), sk = new Skin();
   const base = g.verts;
   for (let i = 0; i <= nt; i++) {
-    const t = i / nt, y = lerp(neckTop - 0.005 * s, yb - 0.02 * s, t), a0 = lerp(0.62, -0.5, Math.pow(t, 0.75));
+    const t = i / nt, y = lerp(neckTop - 0.005 * s, yb + (W.out.sword && c.sash ? 0.027 : -0.02) * s, t), a0 = lerp(0.62, -0.5, Math.pow(t, 0.75));
     const ring = coatRing(B, y), r = Math.hypot(ring.rx, ring.rz), da = wd / r;
     let under = 0;
     for (let k = -1.5; k <= 1.5; k += 0.5) for (const dy of [-0.012, 0, 0.012]) under = Math.max(under, puff(y + dy * s, a0 + k * da));
@@ -572,7 +572,7 @@ export function hood(W: Wardrobe) {
 export function hat(W: Wardrobe) {
   const { B, gear: g } = W, M = B.rig.m, h = W.out.hat!, head = B.rig.id.head, hk = M.hk;
   const R = h.radius * hk, Ht = h.height * hk, apexY = M.H + M.sole + 0.07 * hk, cz = 0.004;
-  const nu = Math.round(56 * B.q), nr = Math.round(12 * B.q);
+  const nu = Math.round((B.q >= 0.6 && B.q < 0.9 ? 47 : 56) * B.q), nr = Math.round((B.q >= 0.6 && B.q < 0.9 ? 10 : 12) * B.q);
   const yAt = (r: number) => apexY - Ht * Math.pow(r / R, 0.92) - 0.006 * hk * ss(0.8, 1, r / R);
   const sk = new Skin().one(head), p = new Vector3();
   const tint = (r: number, a: number, k: number): number[] => {
