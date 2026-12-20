@@ -135,7 +135,11 @@ function sculpt(p: BodyParams, ex: number, ey: number, ez: number, R: number, yM
       m += 0.0018 * (0.4 + 0.6 * lean) * gauss((ax - 0.028) / 0.022, (y + 0.058) / 0.008, (z - 0.03) / 0.03);
       d += front * m;
     }
-    // (the ears are their own mesh, built in buildHead: a cast from the head's axis cannot see behind one)
+    // Recess the skull under the concha. Without this seat the cheek
+    // occupies the inner bowl and hides its folds, especially in profile.
+    if (ax > 0.047 && Math.abs(y - 0.038) < 0.022 && Math.abs(z + 0.009) < 0.018) {
+      d += 0.0066 * ss(0.047, 0.06, ax) * Math.exp(-(((y - 0.038) / 0.0119) ** 2 + ((z + 0.009) / 0.0098) ** 2));
+    }
     return d;
   };
 }
@@ -403,7 +407,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
     const rho = q >= 0.6 ? [0, 0.14, 0.27, 0.38, 0.47, 0.55, 0.63, 0.71, 0.79, 0.86, 0.92, 0.97, 1] : [0, 0.27, 0.47, 0.63, 0.79, 0.92, 1], nphi = Math.max(10, Math.round(22 * q));
     const earCol = [tone[0], tone[1] * 0.87, tone[2] * 0.84];
     for (const sgn of [1, -1]) {
-      const al = 0.44, C = new Vector3(sgn * 0.0765, 0.039, -0.009), U = new Vector3(0, Math.cos(0.22), -Math.sin(0.22));
+      const al = 0.44, C = new Vector3(sgn * 0.0777, 0.039, -0.009), U = new Vector3(0, Math.cos(0.22), -Math.sin(0.22));
       const Fw = new Vector3(sgn * Math.sin(al), 0, -Math.cos(al)); Fw.addScaledVector(U, -Fw.dot(U)).normalize();
       const Nr = new Vector3().crossVectors(Fw, U).multiplyScalar(sgn).normalize();
       const m0 = g.mark();
@@ -414,12 +418,12 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
         const helix = ss(-0.8, -0.4, sn) * (1 - ss(0.25, 0.7, -cs) * ss(0.65, 0.05, sn));
         const anti = ss(-0.55, 0.05, cs * 0.8 + sn * 0.35) * ss(-0.85, -0.35, sn);
         const trag = ss(0.5, 0.9, -cs) * G1((sn + 0.12) / 0.42);
-        let h = 0.0044 * helix * G1((r - 0.9) / 0.1) - 0.0022 * helix * G1((r - 0.7) / 0.09) + 0.0036 * anti * G1((r - 0.5) / 0.11)
-          - 0.0088 * ss(0.44, 0, r) + 0.0042 * trag * G1((r - 0.62) / 0.2);
+        let h = 0.0048 * helix * G1((r - 0.9) / 0.1) - 0.0027 * helix * G1((r - 0.7) / 0.09) + 0.0036 * anti * G1((r - 0.5) / 0.11)
+          - 0.0066 * ss(0.44, 0, r) + 0.0054 * trag * G1((r - 0.62) / 0.2);
         const canal = G1((x + 0.003) / 0.0036) * G1((y + 0.0023) / 0.0045);
-        h = lerp(h, 0.0036 * G1((r - 0.83) / 0.21), lobe * ss(0.3, 0.7, r)) - 0.003 * canal;
+        h = lerp(h, 0.0038 * G1((r - 0.83) / 0.21), lobe * ss(0.3, 0.7, r)) - 0.0028 * canal;
         out.copy(C).addScaledVector(Fw, x).addScaledVector(U, y).addScaledVector(Nr, h + dh);
-        return h - 0.005 * canal;
+        return h - 0.007 * canal;
       };
       sk.one(id.head);
       const rows: [number, number][] = [...rho.map((r): [number, number] => [r, 0]), ...((q >= 0.6 ? [[1.0, -0.0024], [0.93, -0.0042], [0.8, -0.0058], [0.64, -0.0075], [0.5, -1]] : [[1.0, -0.0024], [0.8, -0.0058], [0.5, -1]]) as [number, number][])];
@@ -429,7 +433,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
         // the last ring is the root behind the ear: sink it into the head
         if (dh < -0.5) for (let k = 0; k < 24 && sdf(P.x, P.y, P.z) > -0.0015; k++) P.addScaledVector(Nr, -0.001);
         const deep = ss(0.002, -0.009, h) * (i < rho.length ? 1 : 0), back = i >= rho.length ? 0.6 : 1;
-        const col = [earCol[0] * back * (1 - 0.25 * deep), earCol[1] * back * (1 - 0.4 * deep), earCol[2] * back * (1 - 0.4 * deep), lerp(1, 0.4, deep)];
+        const col = [earCol[0] * back * (1 - 0.58 * deep), earCol[1] * back * (1 - 0.79 * deep), earCol[2] * back * (1 - 0.74 * deep), lerp(1, 0.24, deep)];
         const u = Math.cos(phi) * r * 0.017 * hk, v = Math.sin(phi) * r * 0.031 * hk;
         P.multiplyScalar(hk).add(origin);
         lipSide.push(0); lidW.push(0);
@@ -563,7 +567,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
       P.addScaledVector(N, th);
       if (style === 'bun') {
         const d = Math.hypot(P.x, P.y - 0.109, P.z + 0.093);
-        P.addScaledVector(N, 0.033 * ss(0.052, 0.019, d));
+        P.addScaledVector(N, (p.sex > 0.5 && p.age > 29 ? 0.014 : 0.033) * ss(0.052, 0.019, d));
       }
       const k = (0.42 + clump * 0.62) * (cards ? 0.83 : 1) * lerp(0.44, 1, ss(0, 0.32, s));
       // The short fibres at the roots travel up from the hairline. The
@@ -581,6 +585,34 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
     }
     for (let i = 0; i < nvH; i++) for (let j = 0; j < nuH; j++) { const a = hb + i * (nuH + 1) + j; g.quad(a, a + 1, a + nuH + 2, a + nuH + 1); }
     g.smooth(m0);
+    // A gathered bun has a visible return beneath the knot. Model the
+    // coils around that fastening instead of inflating the whole scalp.
+    if (style === 'bun' && p.sex > 0.5 && p.age > 29) {
+      const turns = q < 0.6 ? 10 : Math.round(24 * q), loops = q < 0.6 ? 6 : Math.round(13 * q);
+      const knot = g.mark(), spin = 0.27 * Math.sin(2.35 * p.age);
+      g.grid(turns, loops, (i,j) => {
+        const a = j / turns * Math.PI * 2;
+        const b = -Math.PI / 2 + i / loops * Math.PI;
+        const coil = Math.sin(4 * a + 2.2 * b + spin);
+        const r = Math.cos(b) * (0.034 + 0.0026 * coil);
+        P.set(r * Math.sin(a), 0.122 + 0.034 * Math.sin(b) + 0.005 * Math.sin(a) * Math.cos(b), -0.114 + r * Math.cos(a) + 0.004 * Math.sin(b));
+        P.multiplyScalar(hk).add(origin);
+        const shade = (0.91 + 0.17 * coil) * (0.62 + 0.38 * ss(-1, 0.14, b));
+        return g.vert(P, sk, (b + 0.46 * Math.sin(a)) * 0.044, a * 0.033, MAT.hair, [hc[0] * shade, hc[1] * shade, hc[2] * shade, 0.85], -1, 0.025);
+      });
+      g.smooth(knot);
+      // Two bronze tips of the pin. The shaft crosses inside the coil.
+      const pin = g.mark();
+      const rings = q < 0.6 ? [[-0.043,0.0001],[-0.039,0.0021],[0.041,0.0024],[0.049,0.0002]]
+        : [[-0.044,0.0001],[-0.04,0.0022],[0.032,0.0023],[0.034,0.0038],[0.036,0.0024],[0.041,0.0025],[0.044,0.0047],[0.049,0.0037],[0.051,0.0002]];
+      const facets = q < 0.6 ? 4 : 7;
+      g.grid(facets, rings.length-1,(i,j)=>{
+        const [x,radius] = rings[i], a = j/facets*Math.PI*2;
+        P.set(x, 0.12 + 0.31*x + Math.cos(a)*radius, -0.111 + Math.sin(a)*radius).multiplyScalar(hk).add(origin);
+        return g.vert(P,sk,x,a*radius,MAT.metal,[0.53,0.28,0.081,0.94]);
+      });
+      g.smooth(pin);
+    }
   }
   // ---- hair as locks: cards laid like roof tiles from the nape up, each a strip that follows the way the hair is
   // combed, lifts off the scalp and hangs when it is long. The shader cuts every card into strands of uneven length

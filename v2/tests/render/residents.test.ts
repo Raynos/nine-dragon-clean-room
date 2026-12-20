@@ -6,6 +6,7 @@ import { armRoom, cut, mannerOf } from '../../src/town/clothes';
 import type { Live } from '../../src/town/crowd';
 import { eyesOf, partner } from '../../src/town/eye-line';
 import { swatches } from '../../src/town/stitching';
+import { support } from '../../src/town/support';
 
 function person(id: LookId, phone: boolean) {
   const spec = LOOKS[id],
@@ -35,6 +36,19 @@ describe('Residents near the camera', () => {
           expect(p.array.every(Number.isFinite), id).toBe(true);
         }
       }
+  });
+  it('retains the passenger’s dye, silhouette and face proportions across the two portrait tiers', () => {
+    const base = cut(6598, 65, { hat: false });
+    for (const screen of ['phone', 'desktop'] as const) {
+      const { tier, outfit } = support('tenant', 6598, 65, screen, screen === 'phone' ? 'npcPhone' : 'npc');
+      expect(tier).toBe(screen === 'phone' ? 'npc' : 'heroPhone');
+      expect(outfit.coat).toEqual(base.coat);
+      expect(outfit.hair.style).toBe(base.hair.style);
+      const actor = create({ age: 65, sex: 1 }, 6598, tier, { outfit, oneBody: true });
+      expect(actor.triangles).toBeLessThan(screen === 'phone' ? 14_000 : 25_000);
+      // The deepest wall of the concha must clear the skull.
+      for (const side of [-1, 1]) expect(actor.marks!.sdf(side * 0.068, 0.037, -0.01)).toBeGreaterThan(0);
+    }
   });
   it('aims both ways for a conversation and keeps an explicit stare', () => {
     const at = (z: number, facing: number) => ({ pos: { x: 0, y: 0, z }, facing, who: { kind: 'shop' } }) as unknown as Live;

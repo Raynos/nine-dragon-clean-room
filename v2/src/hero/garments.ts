@@ -234,6 +234,14 @@ export function dressRing(W: Wardrobe, y: number, extra = 0): Ring {
   return ring;
 }
 
+/** Place a seam by its distance across the chest. A constant angle
+ * makes the placket kink where the circular collar meets the shoulder. */
+export function overlap(r: Ring, t: number, scale: number, across = 0): number {
+  const x = (0.045 - 0.117 * t + 0.012 * Math.sin(Math.PI * t)) * scale + across;
+  const ratio = clamp(x / r.rx, -0.96, 0.96);
+  return Math.asin(Math.sign(ratio) * Math.pow(Math.abs(ratio), (r.n ?? 2) * 0.5));
+}
+
 export function coatUpper(W: Wardrobe) {
   const { B, gear: g } = W, M = B.rig.m, s = B.s, c = W.out.coat, yb = beltY(B);
   const m0 = g.mark();
@@ -304,12 +312,13 @@ export function coatUpper(W: Wardrobe) {
   if (B.q >= 0.25) samples.push((y0 - shTop) / (y0 - y1));
   samples.sort((a, b) => a - b);
   for (const t of samples) {
-    const y = lerp(y0, y1, t), a0 = lerp(0.62, -0.5, Math.pow(t, 0.75));
-    const ring = dressRing(W, y), r = Math.hypot(ring.rx, ring.rz), da = wd / r;
+    const y = lerp(y0, y1, t), ring = dressRing(W, y);
+    const angle = (k: number) => W.out.sword ? lerp(0.62, -0.5, Math.pow(t, 0.75)) + k * wd / Math.hypot(ring.rx, ring.rz) : overlap(ring, t, s, k * wd);
     let under = 0;
-    for (let k = -1.5; k <= 1.5; k += 0.5) for (const dy of [-0.012, 0, 0.012]) under = Math.max(under, puff(y + dy * s, a0 + k * da));
+    for (let k = -1.5; k <= 1.5; k += 0.5) for (const dy of [-0.012, 0, 0.012]) under = Math.max(under, puff(y + dy * s, angle(k)));
     for (const [k, lift] of [[-1.25, 0.0005], [-1, 0.0035], [1, 0.0035], [1.25, 0.0005]] as const) {
-      g.ringPoint(ring, a0 + k * da, (lift + 0.0025) * s + (Math.abs(k) > 1 ? Math.max(0, puff(y, a0 + k * da)) : under), p);
+      const a = angle(k);
+      g.ringPoint(ring, a, (lift + 0.0025) * s + (Math.abs(k) > 1 ? Math.max(0, puff(y, a)) : under), p);
       sk.clear(); B.torsoSkin(p, sk);
       const tone = Math.abs(k) > 1 ? 0.05 : 0.89;
       g.vert(p, sk, k * wd, y, MAT.cloth, [c.trim[0], c.trim[1], c.trim[2], tone], 3 + k * 0.74, y * 162);

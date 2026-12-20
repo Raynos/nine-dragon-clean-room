@@ -5,7 +5,7 @@
 // What they hold is part of their own mesh (skinned to the hand), so it costs no draw.
 import { Quaternion, Vector3 } from 'three/webgpu';
 import { Geo, MAT, Skin, type Ring } from './geo';
-import { beltY, coatRing, dressRing, neckLine, prism, type Outfit, type RGB, type Wardrobe } from './garments';
+import { beltY, coatRing, dressRing, neckLine, overlap, prism, type Outfit, type RGB, type Wardrobe } from './garments';
 import { hold, type GangRole } from './gang';
 import { lerp, ss } from './rng';
 import { basis } from './skeleton';
@@ -116,16 +116,33 @@ export function towel(W: Wardrobe) {
 export function buttons(W: Wardrobe) {
   const { B, gear: g } = W, c = W.out.buttons, s = B.s;
   if (!c) return;
-  const yb = beltY(B), neckTop = neckLine(W), p = new Vector3(), px = new Vector3(), n = new Vector3(), v = new Vector3(), sk = new Skin(), r = 0.0125 * s;
+  const yb = beltY(B), neckTop = neckLine(W), p = new Vector3(), px = new Vector3(), n = new Vector3(), v = new Vector3(), sk = new Skin(), r = 0.0092 * s;
   for (const t of [0.14, 0.32, 0.5, 0.68, 0.85]) {
     // (the edge's own line: garments.ts, coatUpper)
-    const y = lerp(neckTop - 0.012 * s, yb - 0.02 * s, t), a = lerp(0.62, -0.5, Math.pow(t, 0.75)), ring = dressRing(W, y), m0 = g.mark();
-    g.ringPoint(ring, a, 0.004 * s, p); g.ringPoint(ring, a + 0.05, 0.004 * s, px);
+    const y = lerp(neckTop - 0.003 * s, yb - 0.02 * s, t), ring = dressRing(W, y), a = overlap(ring, t, s), m0 = g.mark();
+    const lift = (0.007 + 0.0075 * ss(0.61, 0.85, t)) * s;
+    g.ringPoint(ring, a, lift, p); g.ringPoint(ring, a + 0.05, lift, px);
     px.sub(p).normalize(); n.crossVectors(px, UP).normalize(); if (n.z < 0) n.negate();
     sk.clear(); B.torsoSkin(p, sk);
-    const mid = g.vert(v.copy(p).addScaledVector(n, 0.007 * s), sk, 0, 0, MAT.metal, [c[0], c[1], c[2], 1]), rim: number[] = [];
-    for (let k = 0; k < 7; k++) { const ang = (k / 7) * Math.PI * 2; rim.push(g.vert(v.copy(p).addScaledVector(px, Math.cos(ang) * r).addScaledVector(UP, Math.sin(ang) * r).addScaledVector(n, 0.001 * s), sk, 0, 0, MAT.metal, [c[0] * 0.8, c[1] * 0.8, c[2] * 0.8, 1])); }
-    for (let k = 0; k < 7; k++) g.tri(mid, rim[k], rim[(k + 1) % 7]);
+    // Recessed centre surrounded by a bright rolled brass edge.
+    const steps = B.q < 0.6 ? 7 : 10;
+    const mid = g.vert(v.copy(p).addScaledVector(n, 0.003 * s), sk, 0, 0, MAT.metal, [c[0], c[1], c[2], 0.45]);
+    const edges = B.q < 0.6 ? [[0.8, 0.006, 1], [1, 0, 0.61]] : [[0.47, 0.004, 0.69], [0.65, 0.006, 1], [0.83, 0.0065, 1], [1, 0.004, 0.82], [0.87, 0, 0.46]];
+    let previous = mid;
+    for (const [radius, depth, tone] of edges) {
+      const start = g.verts;
+      for (let i = 0; i < steps; i++) {
+        const theta = i * Math.PI * 2 / steps;
+        v.copy(p).addScaledVector(px, Math.cos(theta) * r * radius).addScaledVector(UP, Math.sin(theta) * r * radius).addScaledVector(n, depth * s);
+        g.vert(v, sk, 0, 0, MAT.metal, [c[0] * tone, c[1] * tone, c[2] * tone, 1]);
+      }
+      for (let i = 0; i < steps; i++) {
+        const j = (i + 1) % steps;
+        if (previous === mid) g.tri(mid, start + i, start + j);
+        else g.quad(previous + i, start + i, start + j, previous + j);
+      }
+      previous = start;
+    }
     g.smooth(m0);
   }
 }
@@ -150,13 +167,19 @@ function shoulderStrap(W: Wardrobe, c: RGB) {
   // Over the shoulder the normal turns up, then away down the back.
   for (let i = 1; i < m; i++) {
     const t = i / m, k = Math.sin(t * Math.PI);
-    point(sh + k * 0.55 * (neckLine(W) - sh), lerp(-0.53, 0.53 - Math.PI, t), 0.008, k * 3.2);
+    point(sh + k * 0.55 * (neckLine(W) - sh), lerp(-0.53, 0.53 - Math.PI, t), 0.011, k * 3.2);
   }
   for (let i = n; i >= 0; i--) {
     const t = i / n;
     point(lerp(yb - 0.028 * s, sh, t), Math.PI - lerp(0.61, -0.53, t), 0.013 + 0.021 * ss(0.4, 0.08, t));
   }
   const half = 0.019 * s, sk = new Skin(), start = g.mark();
+  // Ease the run across the crest. A moving shoulder needs the strap
+  // to start turning while it still lies on the chest.
+  for (const i of [n - 1, n, n + 1, n + m - 1, n + m, n + m + 1]) {
+    path[i].lerp(path[i - 1].clone().lerp(path[i + 1], 0.5), 0.43);
+    hint[i].lerp(hint[i - 1].clone().lerp(hint[i + 1], 0.5), 0.29);
+  }
   const frames = path.map((o, i) => {
     const y = path[Math.min(path.length - 1, i + 1)].clone().sub(path[Math.max(0, i - 1)]).normalize();
     const x = new Vector3().crossVectors(y, hint[i]).normalize(), z = new Vector3().crossVectors(x, y);
