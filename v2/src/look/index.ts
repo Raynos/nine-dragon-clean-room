@@ -92,7 +92,10 @@ export class Look {
     if (this.tier.clustered) (renderer as any).lighting = new ClusteredLighting(256, 32, 24, 32);
     const noise = bakeNoise();
     this.timings.noise = performance.now() - t0;
-    this.lamps = new LampField(opts.fieldMin, opts.fieldMax, opts.fieldCell ?? 1);
+    // Fixed Stack lighting keeps its half-float field, sky and circuit
+    // patch. Its full-precision bake arrays need no between-frame residency.
+    this.lamps = new LampField(opts.fieldMin, opts.fieldMax, opts.fieldCell ?? 1,
+      !(base.name === 'phone' && opts.byOpenness));
     if (opts.sky) {
       const o = this.lamps.opening, [x0, z0, x1, z1] = opts.sky.rect;
       o.rect.value.set((x0 + x1) / 2, (z0 + z1) / 2, (x1 - x0) / 2, (z1 - z0) / 2);
@@ -101,7 +104,7 @@ export class Look {
       if (opts.sky.color) o.color.value.setRGB(...opts.sky.color);
       if (opts.sky.cityGlow) o.cityGlow.value.setRGB(...opts.sky.cityGlow);
     }
-    this.day = new Day(noise, this.time, this.tier.name === 'phone');
+    this.day = new Day(noise, this.time, this.tier.name === 'phone', opts.byOpenness);
     if (opts.byOpenness) this.day.field = this.lamps;
     this.ctx = { tier: this.tier, noise, lamps: this.lamps, day: this.day, time: this.time, wet: this.wet, isGL: this.isGL, salt: opts.salt, showers: opts.showers };
     this.atlas = new SignAtlas();

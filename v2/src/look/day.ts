@@ -181,7 +181,7 @@ export class Day {
   farMs = 0;
   farCount = 0;
 
-  constructor(private noise: THREE.Texture, private time: N, phone: boolean) {
+  constructor(private noise: THREE.Texture, private time: N, phone: boolean, bakedOpenness = false) {
     const size = phone ? 1024 : 2048;
     this.farRT = new THREE.RenderTarget(size, size, { type: THREE.HalfFloatType, format: THREE.RedFormat, depthBuffer: true, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
     this.farRT.texture.name = 'far-shadow';
@@ -195,7 +195,12 @@ export class Day {
     this.farMat.alphaTest = 0.5;
     // (red is the height; green is 1 where the highest thing is a cloth roof. Two numbers that each blend from one
     // texel to the next: a height with its sign turned for cloth did not, and drew a wavy line round every cloth)
-    this.topRT = new THREE.RenderTarget(2048, 2048, { type: THREE.HalfFloatType, format: THREE.RGFormat, depthBuffer: true, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
+    // With a baked openness field, the roof image is read only for the
+    // height of a cloth reflection. Its material flag is unused.
+    this.topRT = new THREE.RenderTarget(2048, 2048, {
+      type: THREE.HalfFloatType, format: phone && bakedOpenness ? THREE.RedFormat : THREE.RGFormat,
+      depthBuffer: true, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter,
+    });
     this.topRT.texture.name = 'top-height';
     this.airRT = new THREE.RenderTarget(1024, 1024, { depthBuffer: false, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
     this.airRT.texture.name = 'top-air';

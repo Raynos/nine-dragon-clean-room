@@ -42,7 +42,7 @@ import { touchControls } from '../ui/touch';
 import { NO_SCENES, scenePage } from '../scene/page';
 import { cast, street, witnesses } from '../town/game';
 import { commuters } from '../chapter/passengers';
-import { orders } from '../town/tailoring';
+import { orders, tailoring } from '../town/tailoring';
 import { plans, settlers } from '../town/plans';
 import groundFile from 'virtual:sunny.nav';
 import stackFile from 'virtual:stack.nav';
@@ -106,7 +106,8 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   const still = q.get('still') === '1';
 
   // (the heads put together before play, out of their file: src/heads. The gang's are fetched by the worker that makes them)
-  const heads = q.has('still') || q.has('walk') || q.has('at') ? null : fetchHeads(headsUrl(tier.name, 'first'));
+  const headPart = tier.name === 'phone' && q.get('old') !== '1' && q.get('stack') !== '0' ? 'stack' : 'first';
+  const heads = q.has('still') || q.has('walk') || q.has('at') ? null : fetchHeads(headsUrl(tier.name, headPart));
   const game = await import('../game/play');
   cover.step('plan', .4, 'Reading street routes and saved progress');
   const begin = game.played(q) ? await game.begin(q) : null, hand = begin?.hand ?? null;
@@ -115,6 +116,8 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   const peopled = !still && q.get('town') !== '0';
   const stack = hand instanceof StackCity ? hand : null;
   const who = () => (stack ? settlers(stackFile, true) : hand ? settlers(groundFile) : plans());
+  if (peopled && tier.name === 'phone' && stack && begin &&
+    (!begin.back || stack.at(begin.spawn)?.id === 'dragon-gate-square')) tailoring().heads(headsUrl('phone', 'square'));
   if (peopled) { void who(); orders(tier.name); } // the street's people are worked out, and made, while the city loads
   if (begin && !(stack && tier.name === 'phone')) game.gang(tier.name); // the phone Stack prepares foes near the player
   const was0 = hand ? null : await fetchPlan(), PLAN = was0?.PLAN;
@@ -203,7 +206,10 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   let castDt = 0;
   if (town) view.onCast = (eye, k) => town.draw(castDt, eye, folk(k));
   // (beside the cells and the first frames; the title waits for them too)
-  const localCast = folk().filter((f) => Math.hypot(f.pos.x - spawn.x, f.pos.y - spawn.y, f.pos.z - spawn.z) < 90);
+  const localCast = folk().filter(f => !f.plain && (
+    Math.hypot(f.pos.x - spawn.x, f.pos.y - spawn.y, f.pos.z - spawn.z) < (phone && stack ? 28 : 90)
+    || phone && !!stack && !begin?.back && f.key === 'shan'
+  ));
   if (play?.game.chapter) {
     const log = play.game.log;
     const extras = log.flag('charge-fired') ? ['tenant','boy'] : log.flag('vein-open') ? ['hawk'] : log.flag('ward-open') ? ['tenant','visor','mask'] :

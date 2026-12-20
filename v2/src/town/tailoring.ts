@@ -40,5 +40,9 @@ class Tailoring {
     if (!worker) return this.here(o);
     return new Promise((done) => { this.waiting.set(o.key, { o, done }); worker.postMessage(o); });
   }
+  heads(url: string): void {
+    if (this.worker) this.worker.postMessage({ heads: url });
+    else void fetchHeads(url);
+  }
   private async here(o: Order): Promise<Made> { if (o.heads) await fetchHeads(o.heads); return (await import('./tailor')).tailor(o); }
 }

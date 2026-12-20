@@ -6,16 +6,20 @@ import { GANG } from '../hero/gang';
 import type { Tier } from '../hero/params';
 import { NAMED, storyTier } from '../hero/trades';
 import type { Who } from './file';
+import { SQUARE_HEADS } from './parts';
 
-/** `first`: those the page itself puts together before play. `rest`: those the worker makes (town/tailor.ts) */
-export const PARTS = ['first', 'rest'] as const;
+/** The Stack phone can fetch its opening actors without the other proof and campaign heads. */
+export const PARTS = ['first', 'rest', 'stack', 'square'] as const;
 export type Part = (typeof PARTS)[number];
 export type Screen = 'phone' | 'desktop';
 
 export function whose(screen: Screen, part: Part): Who[] {
   const hero: Tier = screen === 'phone' ? 'heroPhone' : 'hero', npc: Tier = screen === 'phone' ? 'npcPhone' : 'npc';
+  if (part === 'stack') return [{ ...CAST.courier, tier: hero }, { ...MAGPIE, tier: npc }];
+  if (part === 'square') return SQUARE_HEADS.map(id => ({ ...NAMED[id], tier: storyTier(id, screen) }));
   return part === 'first'
     ? [...[CAST.courier, CAST.grandpa, CAST.girl].map((r) => ({ ...r, tier: hero })), { ...MAGPIE, tier: npc }]
     : [...Object.values(GANG).flat().map(r => ({ ...r, tier: npc })),
-      ...Object.entries(NAMED).map(([id, r]) => ({ ...r, tier: storyTier(id, screen) }))];
+      ...Object.entries(NAMED).filter(([id]) => screen !== 'phone' || !SQUARE_HEADS.some(key => key === id))
+        .map(([id, r]) => ({ ...r, tier: storyTier(id, screen) }))];
 }

@@ -31,6 +31,9 @@ export function citySky(grid: Volume, solid: Uint8Array, sky: Float32Array, sun:
   // 1 sees daylight directly, 2 sees a sunlit wall, 0 lies in shade.
   const previous = new Uint8Array(nx * nz), current = new Uint8Array(nx * nz);
   const sweep = (sx: number, sz: number, weight: number) => {
+    const w = weight * sun.k * 3.1;
+    const red = w * sun.color[0], green = w * sun.color[1], blue = w * sun.color[2];
+    const bx = w * sx * 0.56, by = w * 0.72, bz = w * sz * 0.56;
     let from = previous, into = current;
     from.fill(1);
     for (let y = ny - 1; y >= 0; y--) {
@@ -48,9 +51,9 @@ export function citySky(grid: Volume, solid: Uint8Array, sky: Float32Array, sun:
           into[p] = light;
           if (light === 1) sky[v] += weight;
           if (light === 2) {
-            const w = weight * sun.k * 3.1, c = v * 3, d = v * 4;
-            acc[c] += w * sun.color[0]; acc[c + 1] += w * sun.color[1]; acc[c + 2] += w * sun.color[2];
-            dir[d] += w * sx * 0.56; dir[d + 1] += w * 0.72; dir[d + 2] += w * sz * 0.56; dir[d + 3] += w;
+            const c = v * 3, d = v * 4;
+            acc[c] += red; acc[c + 1] += green; acc[c + 2] += blue;
+            dir[d] += bx; dir[d + 1] += by; dir[d + 2] += bz; dir[d + 3] += w;
           }
         }
       }

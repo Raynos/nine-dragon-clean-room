@@ -32,6 +32,16 @@ export const PX = 1, NX = 2, PY = 4, NY = 8, PZ = 16, NZ = 32;
 const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _c = new THREE.Vector3(), _n = new THREE.Vector3();
 const _nm = new THREE.Matrix3();
 
+function append(target: number[], source: readonly number[], offset = 0): void {
+  const start = target.length, length = source.length;
+  target.length = start + length;
+  if (offset) {
+    for (let i = 0; i < length; i++) target[start + i] = source[i] + offset;
+  } else {
+    for (let i = 0; i < length; i++) target[start + i] = source[i];
+  }
+}
+
 function halfAttribute(values: readonly number[], size: number, stride = size): THREE.Float16BufferAttribute {
   const data = new Uint16Array(values.length / size * stride);
   for (let i = 0, j = 0; i < values.length; i += size, j += stride) {
@@ -434,20 +444,23 @@ export class Geo {
     const base = this.pos.length / 3;
     const full = m ? this.m.clone().multiply(m) : this.m;
     const normal = m ? _nm.getNormalMatrix(full) : this.ident ? null : this.normalMatrix();
-    for (let i = 0; i < o.pos.length; i += 3) {
-      if (!normal) {
-        this.pos.push(o.pos[i], o.pos[i + 1], o.pos[i + 2]);
-        this.nor.push(o.nor[i], o.nor[i + 1], o.nor[i + 2]);
-      } else {
+    if (normal) {
+      const start = this.pos.length, length = o.pos.length;
+      this.pos.length = this.nor.length = start + length;
+      for (let i = 0; i < length; i += 3) {
         _a.set(o.pos[i], o.pos[i + 1], o.pos[i + 2]).applyMatrix4(full);
         _b.set(o.nor[i], o.nor[i + 1], o.nor[i + 2]).applyMatrix3(normal).normalize();
-        this.pos.push(_a.x, _a.y, _a.z);
-        this.nor.push(_b.x, _b.y, _b.z);
+        const at = start + i;
+        this.pos[at] = _a.x; this.pos[at + 1] = _a.y; this.pos[at + 2] = _a.z;
+        this.nor[at] = _b.x; this.nor[at + 1] = _b.y; this.nor[at + 2] = _b.z;
       }
+    } else {
+      append(this.pos, o.pos);
+      append(this.nor, o.nor);
     }
-    for (const v of o.col) this.col.push(v);
-    for (const v of o.face) this.face.push(v);
-    for (const v of o.idx) this.idx.push(v + base);
+    append(this.col, o.col);
+    append(this.face, o.face);
+    append(this.idx, o.idx, base);
     return this;
   }
 

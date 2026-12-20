@@ -13,6 +13,21 @@ import { citySky } from './street-day';
 const AO: [number, number, number][] = [];
 for (let x = -1; x <= 1; x++) for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) if (x || y || z) AO.push([x * 0.9, y * 0.9, z * 0.9]);
 for (const a of [[2, 0, 0], [-2, 0, 0], [0, 2, 0], [0, 0, 2], [0, 0, -2], [0, 3, 0]] as [number, number, number][]) AO.push(a);
+const ADJACENT = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]] as const;
+const SAMPLES = AO.length + 1;
+/** Actual half-cell offsets for every sample in one axis of the bake.
+ * Preserve the same floating-point coordinates as solid(), even at a cell boundary. */
+function sampleCells(origin: number, n: number, cell: number, axis: number, stride: number): Int32Array {
+  const offsets = new Int32Array(n * SAMPLES), half = cell / 2;
+  for (let i = 0; i < n; i++) {
+    const p = origin + (i + 0.5) * cell;
+    for (let j = 0; j < SAMPLES; j++) {
+      const x = Math.floor((p + (j ? AO[j - 1][axis] * cell : 0) - origin) / half);
+      offsets[i * SAMPLES + j] = x < 0 || x >= n * 2 ? -1 : x * stride;
+    }
+  }
+  return offsets;
+}
 // the ways a cell looks for the sky and for sunlit walls: evenly over the sphere
 const RAYS: [number, number, number][] = [];
 for (let i = 0; i < 40; i++) { const y = 1 - (2 * (i + 0.5)) / 40, r = Math.sqrt(1 - y * y), a = i * 2.39996323; RAYS.push([Math.cos(a) * r, y, Math.sin(a) * r]); }
@@ -101,7 +116,7 @@ export class LampField {
   private pool: THREE.PointLight[] = [];
   private scored: { l: Lamp; s: number }[] = [];
 
-  constructor(min: THREE.Vector3, max: THREE.Vector3, cell = 1) {
+  constructor(min: THREE.Vector3, max: THREE.Vector3, cell = 1, private readonly keepBakeScratch = true) {
     this.min = min.clone(); this.max = max.clone(); this.cell = cell;
     (this.origin.value as THREE.Vector3).copy(min);
     this.nx = Math.ceil((max.x - min.x) / cell);
@@ -212,6 +227,7 @@ export class LampField {
 
   private acc: Float32Array | null = null;
   private dir: Float32Array | null = null;
+  private baked = false;
 
   // ---- the day in the same field (a deep street lit by shafts): how much of the sky each cell sees, and the sun come
   // back off whatever it falls on. Both are found by rays through the occupancy the lamps' shadows use.
@@ -279,7 +295,7 @@ export class LampField {
       const v = (k * ny + j) * nx + i;
       if (sky[v] >= 0) continue;
       let sum = 0, w = 0;
-      for (const [a, b, c] of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) {
+      for (const [a, b, c] of ADJACENT) {
         const x = i + a, y = j + b, z = k + c;
         if (x < 0 || y < 0 || z < 0 || x >= nx || y >= ny || z >= nz) continue;
         const s = sky[(z * ny + y) * nx + x];
@@ -348,7 +364,7 @@ export class LampField {
   /** Bake every lamp into the field. About 0.1 s for 200 lamps in a 64 x 32 x 80 m box. */
   bake(region?: THREE.Box3): void {
     // (the first bake always runs: the textures must be filled once)
-    if (this.out && this.acc) { this.bakeMs = 0; return; }
+    if (this.out && this.baked) { this.bakeMs = 0; return; }
     const t0 = performance.now();
     const { nx, ny, nz, cell, min } = this;
     // a region bakes only its own block of the field: a streamed cell and the reach of its lamps
@@ -415,6 +431,8 @@ export class LampField {
     const data = this.texture.image.data as Uint16Array;
     const H = THREE.DataUtils.toHalfFloat;
     const dd = this.dirTexture.image.data as Uint16Array;
+    const { ox, oy, occ } = this;
+    const ax = sampleCells(min.x, nx, cell, 0, 1), ay = sampleCells(min.y, ny, cell, 1, ox), az = sampleCells(min.z, nz, cell, 2, ox * oy);
     for (let kk = c0; kk <= c1; kk++) for (let jj = b0; jj <= b1; jj++) for (let ii = a0; ii <= a1; ii++) {
       const v = (kk * ny + jj) * nx + ii, o = v * 3;
       data[v * 4] = H(Math.min(acc[o], 60));
@@ -422,17 +440,21 @@ export class LampField {
       data[v * 4 + 2] = H(Math.min(acc[o + 2], 60));
       // openness: how much of the space round the cell is air. Corners, feet of walls and the
       // undersides of things come out dark: contact shadow for every tier, for no draws.
-      const i = v % nx, j = Math.floor(v / nx) % ny, k = Math.floor(v / (nx * ny));
-      const px = min.x + (i + 0.5) * cell, py = min.y + (j + 0.5) * cell, pz = min.z + (k + 0.5) * cell;
+      const ix = ii * SAMPLES, iy = jj * SAMPLES, iz = kk * SAMPLES;
       let open = 0;
-      if (this.solid(px, py, pz)) open = 0.55 * AO.length;
-      else for (const a of AO) if (!this.solid(px + a[0] * cell, py + a[1] * cell, pz + a[2] * cell)) open++;
+      if (occ[ax[ix] + ay[iy] + az[iz]]) open = 0.55 * AO.length;
+      else for (let sample = 1; sample < SAMPLES; sample++) {
+        const a = ax[ix + sample], b = ay[iy + sample], c = az[iz + sample];
+        if (a < 0 || b < 0 || c < 0 || !occ[a + b + c]) open++;
+      }
       data[v * 4 + 3] = H(open / AO.length);
       const w = dir[v * 4 + 3];
       dd[v * 4] = H(w > 1e-5 ? dir[v * 4] / w : 0); dd[v * 4 + 1] = H(w > 1e-5 ? dir[v * 4 + 1] / w : 0); dd[v * 4 + 2] = H(w > 1e-5 ? dir[v * 4 + 2] / w : 0); dd[v * 4 + 3] = H(sky ? sky[v] : 1);
     }
     this.dirTexture.needsUpdate = true;
     this.texture.needsUpdate = true;
+    this.baked = true;
+    if (!this.keepBakeScratch) this.acc = this.dir = null;
     this.bakeMs = performance.now() - t0;
   }
 

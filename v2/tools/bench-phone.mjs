@@ -1,4 +1,4 @@
-// PLAYWRIGHT_MODULE=/path/to/playwright node v2/tools/bench-phone.mjs URL output.json [--gpu|--webkit] [--landscape] [--throttle] [--cold-only] [--graphics]
+// PLAYWRIGHT_MODULE=/path/to/playwright node v2/tools/bench-phone.mjs URL output.json [--gpu|--webkit] [--landscape] [--throttle] [--cold-only] [--graphics] [--profile]
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
@@ -9,7 +9,8 @@ if (!base || !output) throw new Error('Expected a production URL and output file
 const { chromium, webkit } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE ?? 'playwright');
 const safari = flags.includes('--webkit'), gpu = flags.includes('--gpu');
 const throttle = flags.includes('--throttle'), landscape = flags.includes('--landscape');
-if (safari && throttle) throw new Error('The CPU and network throttle requires CDP');
+const profile = flags.includes('--profile');
+if (safari && (throttle || profile)) throw new Error('CPU and network throttling and CPU profiles require CDP');
 const browser = safari ? await webkit.launch() : await chromium.launch({
   channel: 'chrome', headless: true, args: ['--enable-unsafe-webgpu', '--disable-background-timer-throttling', '--disable-renderer-backgrounding'],
 });
@@ -110,6 +111,14 @@ try {
     const memory = [];
     const run = { kind, baseline, memory };
     result.runs.push(run);
+    if (profile) {
+      await cdp.send('Profiler.enable');
+      await cdp.send('Profiler.setSamplingInterval', { interval: 500 });
+      await cdp.send('Profiler.start');
+      await cdp.send('HeapProfiler.startSampling', {
+        samplingInterval: 65536, includeObjectsCollectedByMajorGC: true, includeObjectsCollectedByMinorGC: true,
+      });
+    }
     let sampling = true;
     const sample = async () => {
       while (sampling) {
@@ -126,7 +135,14 @@ try {
         await page.evaluate(() => sessionStorage.setItem('phone-bench-reload', '1'));
         await page.reload({ waitUntil: 'domcontentloaded', timeout: 90000 });
       }
-      await page.getByRole('button', { name: kind === 'cold' ? /^New game/ : /^Continue/ }).tap({ timeout: 90000 });
+      const startButton = page.getByRole('button', { name: kind === 'cold' ? /^New game/ : /^Continue/ });
+      if (profile) {
+        await startButton.waitFor({ timeout: 90000 });
+        const [cpu, allocations] = await Promise.all([cdp.send('Profiler.stop'), cdp.send('HeapProfiler.stopSampling')]);
+        writeFileSync(`${output}.${kind}.cpuprofile`, JSON.stringify(cpu.profile));
+        writeFileSync(`${output}.${kind}.heapprofile`, JSON.stringify(allocations.profile));
+      }
+      await startButton.tap({ timeout: 90000 });
       await page.waitForFunction(() => window.phoneBench.phases.gameplay, null, { timeout: 90000, polling: 200 });
       assert.equal(await page.evaluate(() => window.__city.play.game.framed), false);
       if (kind === 'cold') {
@@ -185,6 +201,16 @@ try {
           })),
         };
       }).catch(() => ({})));
+      run.workers = await Promise.all(page.workers().map(async worker => ({
+        url: worker.url(),
+        ...(await worker.evaluate(() => ({
+          timeOrigin: performance.timeOrigin,
+          resources: performance.getEntriesByType('resource').map(e => ({
+            path: new URL(e.name).pathname, start: e.startTime, end: e.responseEnd,
+            size: e.transferSize, encoded: e.encodedBodySize, decoded: e.decodedBodySize,
+          })),
+        })).catch(() => ({}))),
+      })));
     }
     const peak = (f) => Math.round(Math.max(0, ...memory.filter(s => s.heap).map(f)) / 1048576);
     console.log(kind, { renderer: run.renderer, phases: run.phases, jsMiB: peak(s => s.heap.usedSize),

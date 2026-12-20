@@ -179,7 +179,13 @@ export class KitChunk {
     if (!s) { s = { geo: new Geo(), seed: [], tint: [], small: small === true, veil: small === 'veil' }; this.statics.set(key, s); }
     const n0 = s.geo.vertexCount;
     s.geo.add(geo, m);
-    for (let i = n0; i < s.geo.vertexCount; i++) { s.seed.push(seed); s.tint.push(tint[0], tint[1], tint[2]); }
+    const n = s.geo.vertexCount;
+    s.seed.length = n;
+    s.seed.fill(seed, n0);
+    s.tint.length = n * 3;
+    for (let i = n0 * 3; i < n * 3; i += 3) {
+      s.tint[i] = tint[0]; s.tint[i + 1] = tint[1]; s.tint[i + 2] = tint[2];
+    }
     this.triangles += geo.triangleCount;
   }
 
