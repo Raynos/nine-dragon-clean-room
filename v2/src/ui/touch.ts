@@ -62,15 +62,19 @@ export function touchControls(input: Input, show: boolean): (marked: boolean, ki
   for (const b of buttons) b.el.style.display = 'none';
   document.body.append(layer);
 
-  const layout = () => thumbLayout(innerWidth, innerHeight, safeArea(), settings.left);
-  const thumbs = new Thumbs(input, layout());
+  const thumbs = new Thumbs(input, thumbLayout(innerWidth, innerHeight, safeArea(), settings.left));
   const put = (el: HTMLElement, x: number, y: number, r: number) => {
     el.style.width = el.style.height = `${2 * r}px`;
     el.style.transform = `translate(${x - r}px, ${y - r}px)`;
   };
+  let placed = '';
   const place = () => {
+    const safe = safeArea(), w = innerWidth, h = innerHeight;
+    const next = [w, h, safe.top, safe.right, safe.bottom, safe.left, settings.left].join(',');
+    if (next === placed) return;
+    placed = next;
     gesture = null;
-    thumbs.resize(layout());
+    thumbs.resize(thumbLayout(w, h, safe, settings.left));
     for (const { a, el } of buttons) { const b = thumbs.layout.buttons[a]; put(el, b.x, b.y, b.r); }
   };
   let hand = settings.left;
