@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T22:17:53.567537+00:00",
+  "updated": "2026-12-20T22:20:07.160942+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -11510,10 +11510,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/family-lounge",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moon-ferry-lounge-rug-v2",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/family-lounge"
+      ]
     },
     {
       "id": "family-lounge.round-folding-dining-table",
@@ -12431,10 +12434,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Distinct authored production target; first pass, not approved final art",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/flower-vendor",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-screen-orchid-v2",
       "preview": null,
-      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes."
+      "acceptance": "Original editable source, measured bounds, actual proof render, LOD and integration notes.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/flower-vendor"
+      ]
     },
     {
       "id": "flower-vendor.paper-lantern-merchant-rack",
@@ -27101,6 +27107,28 @@
     }
   ],
   "packs": [
+    {
+      "name": "Moon Ferry · woven lounge runner V2",
+      "desc": "Existing family lounge woven rug remastered into original two koi medallions, dye pattern and binding, actual fringed warp ends and turned layered wool corner. Two native 103,270 /23,274 triangle GLBs, 4 draws each; genuine dual cloth layers, up to 39.05mm air under turned corner, 102 near fringe solid/air transitions. Exact source rebuild and clean Khronos diagnostics; actual original room native comparison, no cloth dynamics.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moon-ferry-lounge-rug-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-moon-ferry-lounge-rug-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-moon-ferry-lounge-rug-v2-2.webp"
+      ]
+    },
+    {
+      "name": "Jade Screen · potted moth orchid V2",
+      "desc": "Existing flower-vendor orchid revised into genuine modeled plant: two lavender-ivory sprays, nine shaped orchid blossoms, folded lips and sepals, six buds, veined leaves and airborne roots in a pierced ceramic planter. Two native 67,100 /25,138 triangle GLBs with five batches, min 24.9mm flower depth, 12 through-pot and 12 solid controls per tier; exact FV04 socket, all materials opaque and deterministic. Standalone art.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-screen-orchid-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-jade-screen-orchid-v2-1.webp",
+      "morePreviews": []
+    },
     {
       "name": "Egret Passage 03 · open bridge portal facade V2",
       "desc": "Existing court bridge portal reauthored into a genuinely open 2.14m jamb within same 3.2m bay and ±2.92m original join datums; previous cap removed, optional 2.80m deep gallery, real two side windows per side, original egret relief and frieze. Two native 15,482 /7,906 triangle GLBs; 60 through-rays per tier across 3 bridge widths, independent original donor checks, byte-identical rebuild and zero validator errors/warnings. Standalone art, no gameplay navigation yet; allow 2.822m clear rear depth.",
