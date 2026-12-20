@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T19:17:43.607715+00:00",
+  "updated": "2026-12-20T19:18:42.147812+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -5413,10 +5413,10 @@
         "Visor Barracks"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-north-watch-mess",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -5477,10 +5477,10 @@
         "Visor Barracks"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-north-watch-mess",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -5541,10 +5541,10 @@
         "Visor Barracks"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-north-watch-mess",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -26852,6 +26852,14 @@
     }
   ],
   "packs": [
+    {
+      "name": "North Watch: training, duty and mess kit",
+      "desc": "Three separately authored static models: stitched padded mat, framed original raster duty roster and genuinely hollow four-compartment stamped tray. Six zero-finding GLBs, editable procedural source and metric ray checks.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-north-watch-mess",
+      "status": "canonical target remaster / source checkpoint",
+      "preview": "previews/ultra-north-watch-mess-1.webp",
+      "morePreviews": []
+    },
     {
       "name": "Studio Nine reception and Glass Market arcade",
       "desc": "Five original assets including studio reception and director chair, glass market display, canopy and artisan tray. Real see-through glTF transmission and independently checked GLBs, editable source.",
