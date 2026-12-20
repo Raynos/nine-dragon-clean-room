@@ -76,4 +76,20 @@ The fort, restaurant and Spire are the three signature dungeons from the brief. 
 
 At each session start inspect status and the last accepted proof. One person owns shared files such as the game loop, save format and camera. Assign other work by specific files and outputs. Bring back the build ID, the worst broken example, what changed and the next playable test. A failed check stays visible until reproduced and closed. Capture progress on the existing progress board. Keep the private design site for readable design and decisions. Never point a review at a link that erases a save without warning.
 
-**Current priority at 5710690.** All four pending WIPs are integrated locally. Repair the 764 layout findings, then validate a regenerated section and map. Restore a credible first district. Preproduction on later systems is useful where it tests a risk in the Square. Building the remaining missions in parallel would repeat the previous attempt. Do not start release two from a green test run.
+### How to divide the remaining work
+
+Use short briefs with the relevant plan section, file ownership, one playable outcome and the test that proves it. Start a fresh context for unrelated work. Leave large traces and captures in the evidence folder. Return the commit, pass counts, worst example and its path. Keep a one-command check or push with its owner.
+
+| Work | Model | Effort |
+|---|---|---|
+| City shape, routes, landmarks, district art | gpt-6.3-astra | high |
+| Graphics Maxx 1–7, lighting, materials, cast, animation | gpt-6.3-astra | high |
+| Mission design, dialogue, camera, combat feel, visual UX | gpt-6.3-astra | high |
+| Graphics Maxx 8 and visual review of the 56 checks | gpt-6.3-astra | high |
+| Engine, streaming, movement, collision, saves, quest wiring | gpt-6.2-sol | high |
+| RPG rules, encounter state, event logic, automated tests | gpt-6.2-sol | high |
+| Capture scripts, voice coverage, CI and release checks | gpt-6.2-sol | medium |
+
+Split mixed work at a tested interface. For example, Sol delivers door, rider and save state with replay tests. Astra builds the carriage and judges boarding from the player's camera. Sol returns an unresolved design decision, unexplained failure or risk to existing saves to the integration owner with a reproduction. Keep content, direction and acceptance with Astra and the player. Leave sections already in progress with their owners through the current checkpoint.
+
+**Current priority at 09a2353.** The combined work, corrected section, first street, skyline and initial Square route are on main. The new geometry passed the offline layout checks. The real route, actors and optional activities still need playtesting. Keep the station work focused on shared risks until the Square is ready. Stop at level six for Jake’s playtest.
