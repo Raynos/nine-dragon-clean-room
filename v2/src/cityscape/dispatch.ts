@@ -93,7 +93,8 @@ export class DispatchView {
     this.board.visible = close(eye, this.board.position, 76);
     if (!this.board.visible) return;
     const game = s.dispatch;
-    const key = game ? [game.moved, Math.ceil(game.seconds), game.crate.color, game.crate.symbol, ...game.cars.map(c => +c.loading)].join('/') : 'off';
+    const clock = game && (game.mode === 'practice' ? 'PRACTICE' : Math.ceil(game.seconds) + ' s');
+    const key = game ? [game.moved, clock, game.crate.color, game.crate.symbol, ...game.cars.map(c => +c.loading)].join('/') : 'off';
     for (const [i, m] of this.shunts.entries()) {
       m.visible = !!game;
       if (game) m.position.set((i - 1) * 2.06 + (game.cars[i].progress - .5) * 1.35, 2.554, 1.993);
@@ -104,7 +105,7 @@ export class DispatchView {
     c.fillStyle = '#121d21'; c.fillRect(0, 0, 1152, 384);
     c.textAlign = 'center';
     c.font = 'bold 52px sans-serif'; c.fillStyle = game ? INK[game.crate.color] : '#efcd93';
-    c.fillText(game ? 'LOAD   ' + game.crate.glyph + '   ' + game.crate.color.toUpperCase() + '    /    ' + game.moved + ' OF 3    /    ' + Math.ceil(game.seconds) + ' s' : '三號月台     PARCEL DISPATCH', 576, 68);
+    c.fillText(game ? 'LOAD   ' + game.crate.glyph + '   ' + game.crate.color.toUpperCase() + '    /    ' + game.moved + ' OF 3    /    ' + clock : '三號月台     PARCEL DISPATCH', 576, 68);
     c.fillStyle = '#925f3c'; c.fillRect(27, 92, 1098, 5);
     this.markers.forEach(({ mat, ctx }, i) => {
       const car = game?.cars[i], col = car ? INK[car.code.color] : '#ebd8a9';

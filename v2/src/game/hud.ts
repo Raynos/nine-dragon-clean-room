@@ -314,7 +314,7 @@ export class GameHud {
         ? trolley.state.brake ? 'Braking' : (trolley.state.speed * 3.6).toFixed(0) + ' km/h'
         : alarm && fire ? Math.ceil(fire.state.seconds) + ' s' : reserve && battery ? Math.ceil(battery.state.seconds) + ' s'
         : relief && surge ? Math.ceil(surge.state.seconds) + ' s'
-        : fish && pump ? 'Air ' + Math.ceil(pump.state.oxygen*100) + '%' : local && (jam || dispatch) ? Math.ceil((jam ?? dispatch)!.seconds) + ' s' : m + ' m';
+        : fish && pump ? 'Air ' + Math.ceil(pump.state.oxygen*100) + '%' : local && (jam || dispatch) ? dispatch?.mode === 'practice' && !jam ? 'Practice' : Math.ceil((jam ?? dispatch)!.seconds) + ' s' : m + ' m';
       const level = Math.abs(dy) > 2 ? (dy < 0 ? ' ↓' : ' ↑') : '';
       extra = `<small class="errand"><i style="transform:rotate(${heading}deg)">↑</i><strong>${tag}${level}</strong> ${race?.next ?? power?.text ?? local?.text ?? job!.text}</small>`;
     }

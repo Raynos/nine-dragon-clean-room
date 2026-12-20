@@ -8,6 +8,7 @@ import { SQUARE_Y } from '../../src/ground/atlas';
 import { PLATFORMS } from '../../src/ground/stack-rail';
 import { M } from '../../src/metrics';
 import { SERVICE_DOORS } from '../../src/places/stack/footbridge';
+import { CHALLENGES } from '../../src/chapter/challenges';
 import { walk } from './walk';
 
 const stop = PLATFORMS.findIndex((p) => p.district === 'station');
@@ -96,8 +97,9 @@ it.each(['scanner', 'relay'] as const)('tracks the live rear car and frees the l
   expect(save && save !== 'newer' && save.save.quests.flags).toContain('station-footbridge');
 }, 30000);
 
-it('loads crates only into the moving car with both matching identifiers', async () => {
+it('loads crates only into the moving car with both matching identifiers and keeps a timed record', async () => {
   const s = await start(), station = s.game.chapter!.station;
+  const purse = s.game.progress.save.coins;
   place(s, station.dispatchDesk);
   use(s, 'Start parcel dispatch');
   const first = station.dispatch!;
@@ -116,7 +118,35 @@ it('loads crates only into the moving car with both matching identifiers', async
   }
   expect(station.dispatch).toBeNull();
   expect(s.game.save.station?.dispatchBest).toBe(3);
+  expect(s.game.progress.save.coins).toBe(purse + CHALLENGES.station.coins);
+  const record = s.game.chapter!.challenges.best('station');
+  expect(record).toBeGreaterThan(0);
+  expect(record).toBeLessThan(CHALLENGES.station.limit);
+  const got = read(write(s.game.kept()));
+  if (!got || got === 'newer') throw Error('Lost the dispatch record');
+  const restored = await walk('Dispatch record on return', got.save);
+  expect(restored.game.chapter!.challenges.best('station')).toBe(record);
+  expect(restored.game.chapter!.challenges.cosmetics[0]?.id).toBe('luggage-cord');
 }, 30000);
+
+it('lets the loading cars run without the clock, a best or a purse in practice', async () => {
+  const s = await start(), station = s.game.chapter!.station, coins = s.game.progress.save.coins;
+  place(s, station.dispatchPractice);
+  use(s, 'Practice parcel dispatch');
+  s.game.save.seconds += CHALLENGES.station.limit + 8;
+  s.tick(2);
+  expect(station.dispatch?.mode).toBe('practice');
+  for (let i = 0; i < 3; i++) {
+    const run = station.dispatch!, car = run.cars.find((c) => c.code === run.crate)!;
+    place(s, car.at);
+    until(s, 9, () => !!station.dispatch?.cars[car.index].loading);
+    use(s, `Car ${car.index + 1}`);
+  }
+  expect(station.dispatch).toBeNull();
+  expect(s.game.save.station?.dispatchBest).toBe(0);
+  expect(s.game.chapter!.challenges.best('station')).toBeNull();
+  expect(s.game.progress.save.coins).toBe(coins);
+});
 
 it.each([true, false])('pauses only the rear door for the live rescue, rescued=%s', async (rescue) => {
   const s = await start(100), station = s.game.chapter!.station, rail = s.rides.get('monorail');

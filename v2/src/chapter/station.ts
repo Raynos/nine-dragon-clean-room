@@ -11,11 +11,12 @@ import { footbridge } from '../places/stack/footbridge';
 import { YARD } from '../places/stack/yard-fight';
 import { LINE_ID } from '../world/open-rides';
 import type { Offer } from './chapter';
+import { CHALLENGES, type RunMode } from './challenges';
 
 const stop = PLATFORMS.findIndex((p) => p.district === 'station');
 const square = PLATFORMS.findIndex((p) => p.district === 'square');
 const platform = PLATFORMS[stop], rear = 2, door = platform.door;
-const JAM_GAP = 170, JAM_TIME = 23, DISPATCH_TIME = 42, RELAY_TIME = 36;
+const JAM_GAP = 170, JAM_TIME = 23, DISPATCH_TIME = CHALLENGES.station.limit, RELAY_TIME = 36;
 const at = (p: P3): Vec => vec(world(p));
 const distance = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 const windows = [2.45, 3.65, -2.55] as const;
@@ -28,7 +29,7 @@ type Code = (typeof codes)[number];
 type PassengerStage = 'windows' | 'seat' | 'choose' | 'relay' | 'meet' | 'done';
 type PassengerRun = { phase: PassengerStage; windows: number; relay?: { leg: 0 | 1; until: number } };
 type JamRun = { phase: 'isolate' | 'release'; until: number };
-type DispatchRun = { began: number; moved: number; serial: number };
+type DispatchRun = { mode: RunMode; began: number; moved: number; serial: number };
 export interface StationSave {
   passenger?: PassengerRun;
   nextJam: number;
@@ -64,6 +65,7 @@ export function readStation(value: unknown, seconds: number): StationSave {
 
 export class Station {
   readonly dispatchDesk = at(YARD.dispatch);
+  readonly dispatchPractice = { ...this.dispatchDesk, x: this.dispatchDesk.x + 2.55, z: this.dispatchDesk.z - .65 };
   readonly scanner = at([34, 11, 14.2]);
   readonly handoff = at([53, 5, 39]);
   readonly inspector = at([53, 11, 14.7]);
@@ -139,7 +141,8 @@ export class Station {
     const target = (r.serial + r.moved) % 3, crate = codes[(r.serial + 2 * r.moved) % codes.length];
     const decoys = [codes.find((c) => c !== crate && c.color === crate.color)!, codes.find((c) => c !== crate && c.symbol === crate.symbol)!];
     const elapsed = this.now - r.began;
-    return { crate, moved: r.moved, seconds: Math.max(0, DISPATCH_TIME - elapsed), best: this.save.dispatchBest,
+    return { crate, moved: r.moved, mode: r.mode, seconds: Math.max(0, DISPATCH_TIME - elapsed), best: this.save.dispatchBest,
+      bestTime: this.g.chapter?.challenges.best('station') ?? null,
       cars: [0, 1, 2].map((index) => {
         const progress = ((elapsed + 3 * index) % 9) / 9;
         const code = index === target ? crate : decoys[(index - target + 2) % 3];
@@ -170,7 +173,7 @@ export class Station {
   tick(): void {
     const { g, rail } = this;
     const p = this.save.passenger, d = this.dispatch, jam = this.save.jam;
-    if (d && (!d.seconds || distance(g.hero.pos, this.dispatchDesk) > 15 || g.fight.fighter.down)) this.endDispatch(false);
+    if (d && ((!d.seconds && d.mode === 'timed') || distance(g.hero.pos, this.dispatchDesk) > 15 || g.fight.fighter.down || this.trainQuest || g.fight.fighting)) this.endDispatch(false);
     if (p?.phase === 'relay' && (!p.relay || p.relay.until <= this.now)) {
       p.phase = 'choose'; p.relay = undefined;
       g.say('Relay missed · Try the parcel again or use the ticket scanner', 4);
@@ -206,10 +209,18 @@ export class Station {
   private endDispatch(done: boolean): void {
     const r = this.run;
     if (!r) return;
-    this.save.dispatchBest = Math.max(this.save.dispatchBest, r.moved);
     this.run = null;
-    if (done) { this.g.earn(9); this.g.bark('pang.dispatch-good'); }
-    this.g.say(done ? 'Dispatch complete · All three crates loaded' : `Dispatch ended · ${r.moved}/3 crates loaded`, 3);
+    if (r.mode === 'timed') this.save.dispatchBest = Math.max(this.save.dispatchBest, r.moved);
+    const result = done && r.mode === 'timed' ? this.g.chapter!.challenges.complete('station', this.now - r.began) : null;
+    if (result && !result.first) this.g.earn(9);
+    if (done) this.g.bark('pang.dispatch-good');
+    this.g.say(result?.text ?? (done && r.mode === 'practice' ? 'Dispatch practice complete · All three crates loaded' : `Dispatch ended · ${r.moved}/3 crates loaded`), 4);
+  }
+
+  private startDispatch(mode: RunMode): void {
+    this.run = { mode, began: this.now, moved: 0, serial: this.serial++ };
+    this.g.bark('pang.dispatch');
+    this.g.say(`Load the ${this.label(this.dispatch!.crate)} crate when its car reaches the loading stripe`, 5);
   }
 
   offer(add: Offer): void {
@@ -231,16 +242,15 @@ export class Station {
       add(this.dispatchDesk, 1.1, 'End the dispatch run', () => this.endDispatch(false), { small: true });
       for (const car of d.cars) add(car.at, 1.15,
         `Car ${car.index + 1} · ${this.label(car.code)}${car.loading ? ' · Load' : ' · Wait'}`, () => {
-          if (!this.run || !car.loading) return;
+          if (!this.run || !car.loading || d.mode === 'timed' && !d.seconds) return;
           if (car.code !== d.crate) { g.say('Wrong car · Match the colour and symbol', 2); g.bark('pang.dispatch-bad'); return; }
           this.run.moved++;
           if (this.run.moved === 3) this.endDispatch(true);
         });
-    } else if (!jam && p?.phase !== 'choose' && p?.phase !== 'relay') add(this.dispatchDesk, 1.9, 'Start parcel dispatch', () => {
-      this.run = { began: this.now, moved: 0, serial: this.serial++ };
-      g.bark('pang.dispatch');
-      g.say(`Load the ${this.label(this.dispatch!.crate)} crate when its car reaches the loading stripe`, 5);
-    });
+    } else if (!jam && p?.phase !== 'choose' && p?.phase !== 'relay') {
+      add(this.dispatchDesk, 1.9, 'Start parcel dispatch', () => this.startDispatch('timed'));
+      add(this.dispatchPractice, 1.65, 'Practice parcel dispatch', () => this.startDispatch('practice'));
+    }
     if (!p) return;
     if (p.phase === 'windows' && this.stoppedHere) add(this.window(windows[p.windows]), 1.15, `Inspect window ${p.windows + 1} of carriage three`, () => {
       p.windows++;
