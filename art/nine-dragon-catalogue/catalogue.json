@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T20:13:25.440864+00:00",
+  "updated": "2026-12-20T20:14:45.933768+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -9749,10 +9749,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P1",
-      "status": "planned",
+      "status": "prototype",
       "type": "rigged character",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Distinct public CC0 base adaptation with original outfit/accessories, 53-joint rig and native checked idle/walk/run. One actual rigged GLB per NPC; not game integrated.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-furnace-through-tower-uniforms",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -9765,10 +9765,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P1",
-      "status": "planned",
+      "status": "prototype",
       "type": "rigged character",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Distinct public CC0 base adaptation with original outfit/accessories, 53-joint rig and native checked idle/walk/run. One actual rigged GLB per NPC; not game integrated.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-furnace-through-tower-uniforms",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -26852,6 +26852,18 @@
     }
   ],
   "packs": [
+    {
+      "name": "Furnace Ward repair worker and Through-Tower station attendant",
+      "desc": "Two distinct CC0-based city background NPC adaptations with original fitted repair gear and station outfit. One real 53-joint rig each, idle/walk/run and independently sampled motion. No fake LOD, hero fidelity or cloth/crowd simulation claim.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-furnace-through-tower-uniforms",
+      "status": "canonical target remaster / CC0 rig adaptation source checkpoint",
+      "preview": "previews/ultra-furnace-through-tower-uniforms-1.webp",
+      "morePreviews": [
+        "previews/ultra-furnace-through-tower-uniforms-2.webp"
+      ],
+      "metricMode": "cc0_rig_adaptation",
+      "actualGLBCount": 2
+    },
     {
       "name": "City materials: glazing, wet tile, signs and lanterns",
       "desc": "Five original transferable named shader/material definitions with 20 embedded maps and five GLB material carriers (not new models). Native channel verification and wet ceramic/glass proof; glass refinement forthcoming.",
