@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T22:47:58.527809+00:00",
+  "updated": "2026-12-20T22:50:20.080815+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -1339,10 +1339,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical asset prototype; independent native near/mid validation; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-verdigris-dragon-vein",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-verdant-flow-condensate-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-verdigris-dragon-vein"
+      ]
     },
     {
       "id": "dragon-vein.large-drain-culvert",
@@ -7431,10 +7434,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-east-crossing-ward",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-mark-retaining-wall-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-east-crossing-ward"
+      ]
     },
     {
       "id": "street-architecture.utility-shaft-cover",
@@ -7463,10 +7469,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wui-yee-architecture",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-meridian-watchmakers-door-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wui-yee-architecture"
+      ]
     },
     {
       "id": "street-architecture.wall-corner-trim",
@@ -27180,6 +27189,40 @@
   ],
   "packs": [
     {
+      "name": "Verdant Flow · condensate pipe V2",
+      "desc": "Existing open-bore pipe remastered into two ceramic jacket sections with annular central coupling, real eight axial tie rods and opposing nuts, two split clamp cradles with fasteners, manufacturer/flow plaque. Exact original bounds, centreline and six foot contact samples; all 49 old/new bore rays and 16 old/new solid flange controls pass both tiers. Near 29,826/mid 13,782 tris, 8 draws, exact rebuild, zero Khronos errors/warnings/infos. Standalone game art, no hydraulic or engineering simulation.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-verdant-flow-condensate-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-verdant-flow-condensate-v2-1.webp",
+      "morePreviews": []
+    },
+    {
+      "name": "Tide Mark · wet concrete retaining wall V2",
+      "desc": "Existing repetitive 2m retaining wall remastered with cast-board wet-faced surface, dark mineral runs from two actual through-weep axes, granite coping and individually dressed plinth stones. Exact old pitch and weep centers; 52 through-weep controls and 24 solid controls per tier, 6 front plinth checks and four recessed coping joints. Near 9,042/mid 4,857 tris, 23 draws, 4 groups, 8 maps each, exact rebuild and zero Khronos notices. Standalone architecture; not engineering certification.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-mark-retaining-wall-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-tide-mark-retaining-wall-v2-1.webp",
+      "morePreviews": []
+    },
+    {
+      "name": "Meridian Watchmakers · articulated glazed shop door V2",
+      "desc": "Existing Wui Yee fixed glazing/leaf reauthored into separate fixed casing and moving display leaf with 78° actual exported clip, inside handles and original stained-glass chronometer + gold-leaf branding. Closed old housing, threshold and footprint preserved within 0.011mm. Seven native imported-frame tests tracked the pull, casing stayed fixed, 66 formerly blocked sightlines clear open, zero nonhinge triangle overlaps at 20 sampled poses. 12,404/6,646 triangles, exact rebuild, zero validation warnings/errors/infos. Native standalone art, no game interaction claim.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-meridian-watchmakers-door-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-meridian-watchmakers-door-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-meridian-watchmakers-door-v2-2.webp",
+        "previews/ultra-meridian-watchmakers-door-v2-3.webp",
+        "previews/ultra-meridian-watchmakers-door-v2-4.webp"
+      ]
+    },
+    {
       "name": "Tamarind Post · parked utility scooter V2",
       "desc": "Existing parked utility scooter remastered into a curved pressed-body delivery scooter with real wire spoke wheels, stitched rain protection, rear carrier and original ground contacts retained within 0.05mm. Both tiers 21/21 spoke controls and 21/21 clear through-rays, twelve footwell samples clear and guard margins 47–49mm. 34,156/17,090 tris, 12 draws, nine embedded maps. Byte-identical source rebuild; zero Khronos errors/warnings, infos for NPOT maps. Static art only; no driving simulation.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tamarind-post-scooter-v2",
@@ -27187,7 +27230,10 @@
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-tamarind-post-scooter-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-tamarind-post-scooter-v2-2.webp",
+        "previews/ultra-tamarind-post-scooter-v2-3.webp"
+      ]
     },
     {
       "name": "Ink-Water · lotus offering basket V2",
@@ -27197,7 +27243,9 @@
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-ink-water-lotus-offering-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-ink-water-lotus-offering-v2-2.webp"
+      ]
     },
     {
       "name": "Mudskipper · large drain culvert V2",
@@ -27221,7 +27269,9 @@
       "actualGLBCount": 2,
       "preview": "previews/ultra-welting-house-cobbler-v2-1.webp",
       "morePreviews": [
-        "previews/ultra-welting-house-cobbler-v2-2.webp"
+        "previews/ultra-welting-house-cobbler-v2-2.webp",
+        "previews/ultra-welting-house-cobbler-v2-3.webp",
+        "previews/ultra-welting-house-cobbler-v2-4.webp"
       ]
     },
     {
@@ -27244,7 +27294,9 @@
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-harbour-loom-fabric-bolts-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-harbour-loom-fabric-bolts-v2-2.webp"
+      ]
     },
     {
       "name": "Copper Steps · bilingual timetable pole V2",
