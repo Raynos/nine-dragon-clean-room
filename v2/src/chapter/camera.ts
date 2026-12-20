@@ -39,6 +39,7 @@ export class ChapterScenes {
   private id: SceneId | null = null;
   private focus = new Object3D();
   private intro: boolean;
+  private waitingForTable = false;
   constructor(private s: Stage, private game: Game, private courier: Hero) {
     const { hero, cam, sound, rides, place, begin } = s;
     this.intro = !begin.back && !begin.test && s.q.get('intro') !== '0';
@@ -59,7 +60,15 @@ export class ChapterScenes {
       if (!this.go(id)) game.sceneOver(id, false);
       return true;
     };
-    if (!game.log.flag('shot')) this.player.prime(this.intro ? [ARRIVAL, LUNCH] : [LUNCH]);
+    if (!game.log.flag('shot')) {
+      // On the phone we used to fetch and unpack the entire meal while
+      // still at the title. Even at a sprint it is several blocks away.
+      if (s.phone) {
+        this.waitingForTable = true;
+        if (this.intro) this.player.prime([ARRIVAL]);
+        else this.prepareTable();
+      } else this.player.prime(this.intro ? [ARRIVAL, LUNCH] : [LUNCH]);
+    }
     else if (!game.log.flag('seven-debt')) this.player.prime([SLEEVE]);
     else if (!game.log.flag('fare-paid')) this.player.prime([CHECK]);
     else if (!game.log.flag('steps-open')) this.player.prime([NEGATIVE_CUT, SHUTTERS_CUT, UNDER_SCALES]);
@@ -68,6 +77,13 @@ export class ChapterScenes {
     else if (!game.log.flag('hawk-answered')) this.player.prime([WINDOW_SEAT, ON_THE_WIRE]);
     else if (!game.log.flag('charge-fired')) this.player.prime([LAST_TUESDAY]);
     else if (!game.log.flag('order-broadcast')) this.player.prime([THE_WHEEL,...BROADCASTS]);
+  }
+
+  private prepareTable(): void {
+    const p = this.s.hero.pos, table = LUNCH.origin!;
+    if ((p.x-table.x)**2 + (p.z-table.z)**2 > 44**2) return;
+    this.player.prime([LUNCH]);
+    this.waitingForTable = false;
   }
 
   private go(id: SceneId): boolean {
@@ -86,6 +102,7 @@ export class ChapterScenes {
       if (walking || g.time > 1 || g.box) this.intro = false;
       else if (g.time > .07 && this.go('arrival')) this.intro = false;
     }
+    if (this.waitingForTable && !this.intro && !this.id) this.prepareTable();
     if (walking && this.id === 'arrival' && p.main) {
       // Walking cancels the reveal on the first input. When the conversation
       // hasn't started, let it happen naturally beside the moving player.
@@ -100,6 +117,9 @@ export class ChapterScenes {
       g.chapter!.staged.clear();
       this.s.lights?.focus(null);
       this.id = null;
+      // Release decoded dialogue from the opening and the table once
+      // played. Held barks and conversations have their own shelf owners.
+      if (this.s.phone && (id === 'arrival' || id === 'the-table')) p.prime([]);
       if (id !== 'arrival') g.sceneOver(id, seen);
       if (seen) {
         const next: Partial<Record<SceneId, string[]>> = {
