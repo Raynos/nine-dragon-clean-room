@@ -1,0 +1,85 @@
+{
+  "attribution": "Created using the listed materials from ambientCG.com, licensed CC0 1.0 Universal. The Wood092 original is surface photogrammetry. Other selected materials are procedural by ambientCG, not our original maps. Adaptation extracts direct PBR textures and packs ORM. No live API usage or bundled .blend files.",
+  "materials": [
+    {
+      "id": "PaintedPlaster012",
+      "name": "aged off-white plaster",
+      "assetUrl": "https://ambientcg.com/view?id=PaintedPlaster012",
+      "downloadUrl": "https://ambientcg.com/get?file=PaintedPlaster012_1K-JPG.zip",
+      "archiveSha256": "29d723a4411ca5a324052a6a6285d66a5d474c8c0f97d679d89a48495d79d3ef",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://docs.ambientcg.com/license/",
+      "physicalSourceWidthMetres": null,
+      "mapping": "Use per-asset authored metric UV repeat; only Wood092 declares 0.8m scanned width, others choose an appropriate mapped size.",
+      "files": {
+        "displacement.jpg": "34c4a34ef7ce5d5fd81b321de223623dcaea332da875acdad2c08089f779db2e",
+        "orm.png": "67aa1f9eb3c8d70e0ecd03bcb6dc07d9603cb189ce7f19564f0d47b8bd16fe85",
+        "roughness.jpg": "403fdaebddd2e80a9db7aec6af2eee5de7d8b03d593c501e1c905f81744a2736",
+        "normal.jpg": "3589390db941c8590644904463b8a48e516164bd86c9206797fd8eb089527b00",
+        "basecolor.jpg": "a506db4532dc8024cb0497f25a0ab86051dfa15de0ecd97a6a802e2bc875d491"
+      },
+      "normal": "OpenGL tangent +Y",
+      "orm": "R=ambient occlusion, G=roughness, B=0 (nonmetal)"
+    },
+    {
+      "id": "PaintedPlaster003",
+      "name": "scratched green plaster",
+      "assetUrl": "https://ambientcg.com/view?id=PaintedPlaster003",
+      "downloadUrl": "https://ambientcg.com/get?file=PaintedPlaster003_1K-JPG.zip",
+      "archiveSha256": "7d396fb54b4b9b35d7acab97bef0e478f6f60bec9759203344d1fe8d85fc95df",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://docs.ambientcg.com/license/",
+      "physicalSourceWidthMetres": null,
+      "mapping": "Use per-asset authored metric UV repeat; only Wood092 declares 0.8m scanned width, others choose an appropriate mapped size.",
+      "files": {
+        "displacement.jpg": "17347a159dd15aaa68a34f99255993e2cfc298889b39973e4f9bf5e4781f6009",
+        "orm.png": "f7f226487c9c112ca910af32718115673ec532e59371e4fc6a994951a95144a7",
+        "roughness.jpg": "c020bfddde6c821de0d309698c41661bfae9d711523525be1d37322e173bca25",
+        "normal.jpg": "a5bdb83daeaaa621be31ee4afecbd93d121525cb2323d7f758d99fb0d08c9e1b",
+        "basecolor.jpg": "6fbaa7e9a97914a691883e184fe5f9b75984fb771ba5d3577c3acff03d00ca66"
+      },
+      "normal": "OpenGL tangent +Y",
+      "orm": "R=ambient occlusion, G=roughness, B=0 (nonmetal)"
+    },
+    {
+      "id": "Tiles004",
+      "name": "jade wall tiles",
+      "assetUrl": "https://ambientcg.com/view?id=Tiles004",
+      "downloadUrl": "https://ambientcg.com/get?file=Tiles004_1K-JPG.zip",
+      "archiveSha256": "7e3fb9a7b6d14c10b3353ea28f08d3593f11f908d61d4152481f22269b1e3f56",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://docs.ambientcg.com/license/",
+      "physicalSourceWidthMetres": null,
+      "mapping": "Use per-asset authored metric UV repeat; only Wood092 declares 0.8m scanned width, others choose an appropriate mapped size.",
+      "files": {
+        "displacement.jpg": "bae48878aec358227fc9c903188f4ac3e775ec5e4e41b960cbc3af6ffeb869ba",
+        "orm.png": "ef6f6266c87fbca0110a2548a0c5498701d6466806497e0b3f3c62e9ab2365d5",
+        "roughness.jpg": "b5460fe57ea87331ef83c70b168c8669bba159f5bb6f7224e97f87881756a3cd",
+        "normal.jpg": "a4c6c3f289a9b222fa2b959b1c2899dcc22e564fb7c5263903623f49a65f1b0c",
+        "basecolor.jpg": "b9379f898eb88e287015dfae0f8c28ebfb62afdfa54f586dbd2d152c337353d1"
+      },
+      "normal": "OpenGL tangent +Y",
+      "orm": "R=ambient occlusion, G=roughness, B=0 (nonmetal)"
+    },
+    {
+      "id": "Wood092",
+      "name": "photogrammetric warm wood",
+      "assetUrl": "https://ambientcg.com/view?id=Wood092",
+      "downloadUrl": "https://ambientcg.com/get?file=Wood092_1K-JPG.zip",
+      "archiveSha256": "a6b843f19ad944b7faff0a939e86ed58c8e8702d9050dc667bea572d42a709f4",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://docs.ambientcg.com/license/",
+      "physicalSourceWidthMetres": 0.8,
+      "mapping": "Use per-asset authored metric UV repeat; only Wood092 declares 0.8m scanned width, others choose an appropriate mapped size.",
+      "files": {
+        "displacement.jpg": "f441e2e41ec6632fe9de6167fda24484634c4718004325fa90a8b874afa9af8e",
+        "orm.png": "7624abb5ee7995052782c2ebca5b9a4c1de6f51b9a71db2d5c91c2cd9fb4dfd7",
+        "roughness.jpg": "e8162cfbf0425ca2075a09fc9b7d3298818ba53d433262f47298800636727db6",
+        "normal.jpg": "cb51394b5cd732ac6fdb40e82069e9db61cf46b43c88690bd7f55c2055acfa45",
+        "basecolor.jpg": "ce1a9a76fb043038eef3d6cf21d93595db3751a0d037dfbc6811eb76add4722a"
+      },
+      "normal": "OpenGL tangent +Y",
+      "orm": "R=ambient occlusion, G=roughness, B=0 (nonmetal)"
+    }
+  ]
+}
