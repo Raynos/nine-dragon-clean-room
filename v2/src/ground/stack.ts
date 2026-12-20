@@ -5,7 +5,7 @@ import { coveredRoadAt, STREET_ID } from '../look/street-plan';
 import { Build, type P3, type Span } from '../places/build';
 import type { Court, PlaceDef, Road } from '../places/types';
 import { HandCity } from './city';
-import { switchHouse } from '../places/stack/switch-house';
+import { SWITCH, switchHouse } from '../places/stack/switch-house';
 import { square } from '../places/stack/square';
 import { enclose, paving } from './edges';
 import { buildPlatform, PLATFORMS } from './stack-rail';
@@ -65,6 +65,9 @@ function definition(district: District): PlaceDef {
     spots[id + ':station'] ??= stop.wait;
   }
   if (district === 'square') {
+    // The fan gallery can only be reached on the moving lift. Seed its static landing for saves.
+    const [x, y, z] = SWITCH.westLip;
+    spots[id + ':fan-gallery'] = [x - 1, SQUARE_Y + y, z];
     spots[id + ':seven'] = [-75.5, SQUARE_Y, -31.4];
     spots[id + ':tables'] = [-26, SQUARE_Y, -60];
     spots[id + ':back-door'] = [-17, SQUARE_Y, -62];
