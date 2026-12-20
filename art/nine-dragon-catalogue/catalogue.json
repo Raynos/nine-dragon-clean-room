@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T15:39:00Z",
+  "updated": "2026-12-20T15:40:00Z",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -2708,10 +2708,10 @@
         "Furnace Ward"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Standalone prototype source; not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/furnace-ward",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -2884,10 +2884,10 @@
         "Furnace Ward"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Standalone prototype source; not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/furnace-ward",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -14316,9 +14316,495 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/barber-shop",
       "preview": null,
       "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "furnace-ward.riveted-extraction-hood",
+      "name": "riveted extraction hood",
+      "pack": "Furnace Ward industrial props V1.1",
+      "category": "Workshop & service",
+      "districts": [
+        "Furnace Ward"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Static decorative prototype; not operational or gameplay",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/furnace-ward",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "furnace-ward.decorative-curved-extractor-duct",
+      "name": "decorative curved extractor duct",
+      "pack": "Furnace Ward industrial props V1.1",
+      "category": "Workshop & service",
+      "districts": [
+        "Furnace Ward"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Static decorative prototype; not operational or gameplay",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/furnace-ward",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "furnace-ward.inert-slag-cart",
+      "name": "inert slag cart",
+      "pack": "Furnace Ward industrial props V1.1",
+      "category": "Workshop & service",
+      "districts": [
+        "Furnace Ward"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Static decorative prototype; not operational or gameplay",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/furnace-ward",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "furnace-ward.slag-storage-rack",
+      "name": "slag storage rack",
+      "pack": "Furnace Ward industrial props V1.1",
+      "category": "Workshop & service",
+      "districts": [
+        "Furnace Ward"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Static decorative prototype; not operational or gameplay",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/furnace-ward",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "furnace-ward.iron-trestle",
+      "name": "iron trestle",
+      "pack": "Furnace Ward industrial props V1.1",
+      "category": "Workshop & service",
+      "districts": [
+        "Furnace Ward"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Static decorative prototype; not operational or gameplay",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/furnace-ward",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "furnace-ward.heavy-workbench",
+      "name": "heavy workbench",
+      "pack": "Furnace Ward industrial props V1.1",
+      "category": "Workshop & service",
+      "districts": [
+        "Furnace Ward"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Static decorative prototype; not operational or gameplay",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/furnace-ward",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "furnace-ward.decorative-heat-shield",
+      "name": "decorative heat shield",
+      "pack": "Furnace Ward industrial props V1.1",
+      "category": "Workshop & service",
+      "districts": [
+        "Furnace Ward"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Static decorative prototype; not operational or gameplay",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/furnace-ward",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "furnace-ward.ward-sign",
+      "name": "ward sign",
+      "pack": "Furnace Ward industrial props V1.1",
+      "category": "Workshop & service",
+      "districts": [
+        "Furnace Ward"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Static decorative prototype; not operational or gameplay",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/furnace-ward",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "roof-services-v2.ribbed-riveted-water-tank",
+      "name": "ribbed riveted water tank",
+      "pack": "Rooftop services V2",
+      "category": "Street architecture",
+      "districts": [
+        "Rooftop Town",
+        "Water Tower Village",
+        "Rain Works"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/roof-services-v2",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "roof-services-v2.panel-reservoir",
+      "name": "panel reservoir",
+      "pack": "Rooftop services V2",
+      "category": "Street architecture",
+      "districts": [
+        "Rooftop Town",
+        "Water Tower Village",
+        "Rain Works"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/roof-services-v2",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "roof-services-v2.horizontal-cradle-tank",
+      "name": "horizontal cradle tank",
+      "pack": "Rooftop services V2",
+      "category": "Street architecture",
+      "districts": [
+        "Rooftop Town",
+        "Water Tower Village",
+        "Rain Works"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/roof-services-v2",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "roof-services-v2.double-caged-condenser",
+      "name": "double caged condenser",
+      "pack": "Rooftop services V2",
+      "category": "Street architecture",
+      "districts": [
+        "Rooftop Town",
+        "Water Tower Village",
+        "Rain Works"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/roof-services-v2",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "roof-services-v2.raised-air-duct",
+      "name": "raised air duct",
+      "pack": "Rooftop services V2",
+      "category": "Street architecture",
+      "districts": [
+        "Rooftop Town",
+        "Water Tower Village",
+        "Rain Works"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/roof-services-v2",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "roof-services-v2.parapet-gutter-downpipe",
+      "name": "parapet gutter downpipe",
+      "pack": "Rooftop services V2",
+      "category": "Street architecture",
+      "districts": [
+        "Rooftop Town",
+        "Water Tower Village",
+        "Rain Works"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/roof-services-v2",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "roof-services-v2.open-slotted-drain",
+      "name": "open slotted drain",
+      "pack": "Rooftop services V2",
+      "category": "Street architecture",
+      "districts": [
+        "Rooftop Town",
+        "Water Tower Village",
+        "Rain Works"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/roof-services-v2",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "roof-services-v2.double-hood-exhaust",
+      "name": "double hood exhaust",
+      "pack": "Rooftop services V2",
+      "category": "Street architecture",
+      "districts": [
+        "Rooftop Town",
+        "Water Tower Village",
+        "Rain Works"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/roof-services-v2",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "roof-services-v2.decorative-pipe-rack",
+      "name": "decorative pipe rack",
+      "pack": "Rooftop services V2",
+      "category": "Street architecture",
+      "districts": [
+        "Rooftop Town",
+        "Water Tower Village",
+        "Rain Works"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/roof-services-v2",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "rain-works-weather.retractable-striped-canvas",
+      "name": "retractable striped canvas",
+      "pack": "Rain Works weather protection",
+      "category": "Street architecture",
+      "districts": [
+        "Rain Works",
+        "Hanging Wall",
+        "West Market"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rain-works-weather",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "rain-works-weather.corrugated-roof-with-open-gutter",
+      "name": "corrugated roof with open gutter",
+      "pack": "Rain Works weather protection",
+      "category": "Street architecture",
+      "districts": [
+        "Rain Works",
+        "Hanging Wall",
+        "West Market"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rain-works-weather",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "rain-works-weather.tensioned-sag-tarp-with-grommets",
+      "name": "tensioned sag tarp with grommets",
+      "pack": "Rain Works weather protection",
+      "category": "Street architecture",
+      "districts": [
+        "Rain Works",
+        "Hanging Wall",
+        "West Market"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rain-works-weather",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "rain-works-weather.bamboo-cane-reed-roof",
+      "name": "bamboo cane reed roof",
+      "pack": "Rain Works weather protection",
+      "category": "Street architecture",
+      "districts": [
+        "Rain Works",
+        "Hanging Wall",
+        "West Market"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rain-works-weather",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "rain-works-weather.accordion-shutters",
+      "name": "accordion shutters",
+      "pack": "Rain Works weather protection",
+      "category": "Street architecture",
+      "districts": [
+        "Rain Works",
+        "Hanging Wall",
+        "West Market"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rain-works-weather",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "rain-works-weather.woven-roll-up-screen",
+      "name": "woven roll-up screen",
+      "pack": "Rain Works weather protection",
+      "category": "Street architecture",
+      "districts": [
+        "Rain Works",
+        "Hanging Wall",
+        "West Market"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rain-works-weather",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "rain-works-weather.translucent-curved-hood",
+      "name": "translucent curved hood",
+      "pack": "Rain Works weather protection",
+      "category": "Street architecture",
+      "districts": [
+        "Rain Works",
+        "Hanging Wall",
+        "West Market"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rain-works-weather",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "rain-works-weather.forged-drip-hood",
+      "name": "forged drip hood",
+      "pack": "Rain Works weather protection",
+      "category": "Street architecture",
+      "districts": [
+        "Rain Works",
+        "Hanging Wall",
+        "West Market"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rain-works-weather",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "rain-works-weather.timber-louvers",
+      "name": "timber louvers",
+      "pack": "Rain Works weather protection",
+      "category": "Street architecture",
+      "districts": [
+        "Rain Works",
+        "Hanging Wall",
+        "West Market"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rain-works-weather",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
     }
   ],
   "packs": [
+    {
+      "name": "Rain Works weather protection",
+      "desc": "9 distinct awnings, canopies, shutters and screens, 27 GLBs, 132,682/58,834/28,094 triangles. 216 ray checks; corrected folding arms seated under canvas by 5.36mm minimum. Near and one far gallery rechecked; remaining far structural.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rain-works-weather",
+      "status": "prototype / source checkpoint",
+      "preview": "previews/rain-works-roof-covers.jpg",
+      "morePreviews": [
+        "previews/rain-works-bamboo-shutters.jpg",
+        "previews/rain-works-hoods-louvers.jpg",
+        "previews/rain-works-far-screens.jpg"
+      ]
+    },
+    {
+      "name": "Rooftop services V2",
+      "desc": "9 distinct rooftop water and ventilation housings/drains, 27 LOD assemblies, 23,654/10,068/5,196 triangles. 8/9 envelope drift under 1.7cm, round tank far 6.8cm. Refined brushed zinc; near stage visually reviewed.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/roof-services-v2",
+      "status": "prototype / source checkpoint",
+      "preview": "previews/roof-services-v2-roof.jpg",
+      "morePreviews": [
+        "previews/roof-services-v2-tanks.jpg",
+        "previews/roof-services-v2-services.jpg"
+      ]
+    },
+    {
+      "name": "Furnace Ward industrial props V1.1",
+      "desc": "10 original inert modular props: repaired brickwork, soot-aged closed furnace face, riveted hood, ducts, static slag cart, racks, rails and trestles. 47,865/7,937 tris; both LOD roots matched, near stage captured. Not operational equipment or gameplay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/furnace-ward",
+      "status": "prototype / source checkpoint",
+      "preview": "previews/furnace-v11-overview.jpg",
+      "morePreviews": [
+        "previews/furnace-v11-furnace.jpg",
+        "previews/furnace-v11-workshop.jpg"
+      ]
+    },
     {
       "name": "Wing Kee barber shop V1.1",
       "desc": "47,006 tris and 59 draws, shaped chair, visible grooming tools, forward-facing shelving, clipper, shop sign and front. Native preview uses true planar Three.js reflection; portable GLB uses metallic fallback, so integration should supply reflection technique.",
@@ -14925,14 +15411,20 @@
     },
     {
       "name": "Sparrow Town bird shop",
-      "desc": "10 static modules, actual bamboo/metal cage lattice, bowls, posed sparrows/pigeon; 44,204/22,024 triangles. Stylized birds, not rigged or anatomically verified.",
+      "desc": "V2D sculpted static sparrow/pigeon and cages, actual UV-authored layered feather shapes, corrected roots and z-fighting, 110,122/40,072 tris, both LODs structurally checked, 10 named module anchors preserved. Still stylized, no rigging or animation.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/birdshop",
-      "status": "prototype / source checkpoint",
-      "preview": "previews/birdshop-1.jpg",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/birdshop-v2d-shop.jpg",
       "morePreviews": [
-        "previews/birdshop-2.jpg",
-        "previews/birdshop-3.jpg",
-        "previews/birdshop-4.jpg"
+        "previews/birdshop-v2d-birds.jpg",
+        "previews/birdshop-v2d-sparrow.jpg",
+        "previews/birdshop-1.jpg"
+      ],
+      "previewLabel": "Latest actual runtime preview",
+      "morePreviewLabels": [
+        "Actual detail",
+        "Actual detail",
+        "Earlier prototype, different camera and rendering"
       ]
     },
     {
