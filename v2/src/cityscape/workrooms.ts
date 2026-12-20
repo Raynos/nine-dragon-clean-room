@@ -1,0 +1,291 @@
+// The perimeter builder has already cut these runs down to the wall
+// between two doorways. Each tenant gets a shallow bay above the tile
+// course. The depth below head height stays inside the concrete kerb.
+import { Geo, S, NX, NY, NZ, PX, PY, V3, xform } from '../look/geo';
+import type { Look } from '../look';
+import type { KitChunk } from '../look/kit';
+import { rng, type Rng } from '../look/rng';
+
+const STEEL = 0x5c6464, IRON = 0x383933, DARK = 0x181e20, WOOD = 0x734627, PAPER = 0xe8cca3;
+const CREAM = 0xd2c195, OXIDE = 0x903d28, RED = 0x99271d, JADE = 0x276654, BRASS = 0xb48639;
+const TOP = NY | NZ, END = NX | PX | NZ;
+const ink = [0x824235, 0x1d635b, 0x375368, 0x653723, 0x2c3b34];
+const glazes = [0x365864, 0x537570, 0x362927, 0x27383a, 0x535859];
+
+function glass(g: Geo, r: Rng, width: number, h: number, phone: boolean, warm: boolean) {
+  const count = Math.max(2, Math.round(width / .727)), w = width / count;
+  g.hex(DARK).surf(S.rubber).box(width+.087, h+.13, .06, 0, h/2, .032, NZ);
+  const paint = warm ? WOOD : STEEL, light = r.chance(.74);
+  for(let i=0;i<count;i++) {
+    const x = (i+.5)*w - width/2, k = r.range(.73, 1.12);
+    if(light && r.chance(.76)) {
+      g.surf(S.emissive);
+      if(warm) g.color(1.32*k, .697*k, .221*k);
+      else g.color(.473*k, .786*k, .837*k);
+    } else g.surf(S.paintedMetal).hex(r.pick(glazes));
+    g.rectZ(x-w/2+.015,.046,x+w/2-.015,h-.021,.067);
+    if(r.chance(.54)) {
+      const len=r.range(.18,.55)*h;
+      g.hex(r.pick([0x704e37,0x56727b,0x7f4332,0x715e4d])).surf(S.cloth).rectZ(x-w/2,h-len,x+w/2,h,.072);
+      g.hex(IRON).surf(S.timber).rectZ(x-w/2,h-len,x+w/2,h-len+.035,.076);
+    }
+    if(!phone && r.chance(.45)) {
+      // Silhouettes of the bowls and flasks behind the bottom pane.
+      const v=r.range(.19,.37);
+      g.hex(r.pick(ink)).surf(S.paintedMetal).box(.159,v,.027,x,v/2+.043,.092,NZ);
+      g.hex(BRASS).box(.116,.061,.027,x,v+.052,.092,NZ);
+    }
+    g.hex(paint).surf(warm?S.timber:S.paintedMetal).box(.048,h+.077,.068,x-w/2,h/2,.099,NZ);
+  }
+  g.hex(paint).box(.057,h+.077,.077,width/2,h/2,.099,NZ);
+  for (const y of [0, h*.714, h]) g.box(width+.135,.075,.08,0,y,.109,END);
+  g.hex(warm?BRASS:IRON).surf(S.bareMetal).box(width+.189,.067,.148,0,-.068,.086,NZ);
+  if(!phone) {
+    for(const a of [-.29,.29]) g.box(.067,.113,.095,a*width,-.152,.084,NZ);
+    for(let j=0;j<count;j++) g.hex(IRON).rectZ(-width/2+j*w+.08,.059,-width/2+j*w+.099,h-.057,.147);
+  }
+}
+
+function sleeve(g:Geo,r:Rng,w:number,high:number,paint:number) {
+  // Folding loading shutter with a lock bar, two lifting handles and a
+  // packing slip on the strap. Paint the ribs across alternate leaves.
+  g.hex(DARK).surf(S.rubber).box(w+.037,high,.083,0,high*.5,.051,NZ);
+  g.hex(paint).surf(S.corrugated).box(w-.13,high-.11,.045,0,high*.5,.106,NZ);
+  for(let y=.264;y<high;y+=.299)g.hex(r.chance(.25)?IRON:paint).surf(S.paintedMetal)
+    .box(w-.121,.027,.044,0,y,.127,END);
+  for(const side of [-1,1]) {
+    g.hex(STEEL).box(.128,high+.044,.142,side*(w*.5-.047),high*.5,.076,NZ);
+    g.hex(BRASS).surf(S.bareMetal).box(.178,.04,.058,side*.568,.841,.13,NZ);
+  }
+  g.hex(IRON).box(w+.28,.36,.36,0,high+.164,.169,NZ);
+  g.hex(BRASS).box(w+.333,.059,.385,0,high+.304,.179,NZ);
+  g.hex(IRON).box(.141,.556,.078,0,.356,.13,NZ);
+  g.hex(BRASS).box(.106,.126,.067,0,.457,.149,NZ);
+  g.hex(CREAM).surf(S.paper).at(.799,1.617,.162,0,0,-.062)
+    .rectZ(-.143,-.216,.143,.217,0);
+  for(let k=0;k<6;k++) g.hex(k===0?OXIDE:IRON).rectZ(-.112,.159-k*.047,k===0?.01:.094,.169-k*.047,.004);
+  g.pop();
+}
+
+function hood(g:Geo,w:number,y:number,paint:number) {
+  g.hex(IRON).surf(S.bareMetal).box(w+.23,.08,.815,0,y,.386,NZ);
+  g.hex(paint).surf(S.corrugated).at(0,y+.16,.44,0,.26)
+    .box(w+.314,.077,.937).pop();
+  g.hex(paint).surf(S.paintedMetal).box(w+.36,.177,.083,0,y-.039,.899,NZ);
+  g.hex(CREAM).box(w+.34,.039,.028,0,y-.084,.941,NZ);
+  for(const d of [-1,1]) g.hex(IRON).tube([V3(d*w*.412,y-.497,.02),V3(d*w*.412,y,.73)],.044,4);
+}
+
+function bus(g: Geo,r:Rng,w: number,h:number,phone:boolean) {
+  for(let j=0;j<2;j++) {
+    const y=h-.474-j*.194, z=.169+j*.023;
+    g.hex(j===0?STEEL:r.pick([OXIDE,BRASS,JADE])).surf(S.paintedMetal)
+      .cyl(.079,.079,w-.26,phone?5:8,.13-w/2,y,z,'x');
+    for(const s of [-1,1]) g.hex(IRON).surf(S.bareMetal)
+      .cyl(.122,.123,.127,6,s*(w*.5-.18)-.063,y,z,'x');
+  }
+  const n=Math.max(1,Math.round(w/2.4));
+  for(let j=0;j<n;j++) {
+    const x=(j+.5)*w/n-w*.5;
+    g.hex(IRON).box(.091,.49,.298,x,h-.511,.149,NZ);
+    g.hex(BRASS).box(.137,.071,.087,x,h-.353,.307,NZ);
+  }
+}
+
+function sign(look:Look,chunk:KitChunk,id:string,x:number,y:number,z:number,yaw:number,width:number,maxHeight:number) {
+  const h = Math.min(maxHeight, width / look.atlas.rect(id).aspect);
+  look.sign(chunk,id,xform(x,y,z,yaw),h,{depth:.052,lamp:false,gain:.22});
+}
+
+// The west and east ends have a bench beneath these windows. Between
+// them the gallery overlooks the kitchen, with one gap for the real stair.
+export function noodleGallery(g:Geo,look:Look,chunk:KitChunk) {
+  const phone=look.tier.name==='phone', r=rng(11704);
+  for (const [a,b,count] of [[-42,-18.75,5],[-15.25,-10,1]]) {
+    const w=(b-a)/count;
+    for (let i=0;i<count;i++) {
+      const x=a+(i+.5)*w;
+      g.at(x,255,-47.68);
+      g.hex(0x365950).surf(S.tile).box(w-.034,.995,.036,0,.614,.023,NZ);
+      g.hex(WOOD).surf(S.timber).box(w-.046,.623,.066,0,1.434,.043,NZ);
+      g.hex(BRASS).surf(S.bareMetal).box(w-.032,.04,.094,0,1.837,.063,END);
+      for (const y of [.192,1.147,1.764]) g.hex(WOOD).surf(S.timber).box(w-.013,.071,.123,0,y,.067,NZ);
+      for(let n=0;n<6;n++)g.box(.045,.57,.031,(n-2.5)*w/6,1.45,.088,NZ);
+      g.at(0,2.029,-.227); glass(g,r,w-.521,1.41,phone,true); g.pop();
+      for(const d of [-1,1])g.hex(OXIDE).surf(S.timber).box(.143,3.53,.189,d*(w/2-.087),1.789,.06,NZ);
+      g.hex(BRASS).box(w-.044,.087,.391,0,1.922,-.052,NZ);
+      if(i%2===0) {
+        const a=V3(-w*.362,3.42,-.196),b=V3(-w*.362,3.139,.29);
+        g.hex(IRON).surf(S.bareMetal).tube([a,b],.023,5);
+        g.hex(BRASS).cyl(.146,.06,.13,9,b.x,b.y-.081,b.z);
+        g.color(3.3,1.77,.39).surf(S.emissive).sphere(.085,b.x,b.y-.112,b.z,7,4);
+        look.lamp({x:x+b.x,y:257.88,z:-47.32,r:1,g:.65,b:.29,power:6,radius:3.42});
+      }
+      g.pop();
+    }
+  }
+  // Keep every latch and plate out of the 3.24 m kitchen entrance.
+  for (const [id,x] of [['wonton',-38.9],['congee',-31],['hot-soup',-25.4],['rice',-12.75]] as const)
+    sign(look,chunk,id,x,256.447,-47.55,0,1.79,.507);
+  for(const x of [-18.81,-15.2]) g.hex(OXIDE).surf(S.timber).post(.148,3.784,.286,x,255,-47.69);
+  g.hex(BRASS).box(3.964,.073,.404,-17,258.879,-47.824);
+}
+
+type Trade = 'tea' | 'station' | 'lockers' | 'freight' | 'rest' | 'freight-door';
+type Lease = readonly [x:number,y:number,z:number,trade:Trade,board?:string];
+// A centre lies on the surveyed wall and is independent of its paint.
+// Keep the mechanic's upstairs shutter, the open room behind the station
+// clock and the armoured news displays off this list.
+export const WORKROOMS: readonly Lease[] = [
+  [-46,5,-48,'tea','tea'], [-6,5,-48,'tea','cafe'], [-50,5,-45,'tea'],
+  [-40,-8,-17,'lockers'], [-14,-8,-22.5,'freight'], [-27,-8,-30,'freight-door','goods-yard'],
+  [-92,0,-43.5,'freight'], [-74,0,-47.5,'lockers'],
+  [18,0,16.5,'station'], [28,5,34,'station','tickets'],
+  [62,5,69,'freight-door','freight'], [80,5,74,'lockers'], [76,5,60,'station'], [71,5,78,'freight-door','carter'],
+  [64,16,15,'station'], [82,16,18,'rest','inn'], [74,16,10,'tea','teahouse'],
+  [22,-7,7,'lockers'], [40,-7,-1.5,'freight-door','hardware'], [32.5,-7,-8,'freight'],
+  [31,-7,10,'station','trains'],
+  [98,5,44,'lockers'], [114,5,39,'station','electric'], [106,5,30,'freight'], [106,5,48,'freight-door'],
+];
+const key=(x:number,y:number,z:number)=>Math.round(x*4)+'/'+Math.round(y*4)+'/'+Math.round(z*4);
+const sites=new Map(WORKROOMS.map(room=>[key(room[0],room[1],room[2]),room]));
+export const tenancy=(x:number,y:number,z:number)=>sites.get(key(x,y-250,z));
+
+function locker(g:Geo,r:Rng,w:number,phone:boolean) {
+  const k=Math.max(3,Math.round(w/.734)), dx=w/k;
+  g.hex(DARK).surf(S.rubber).box(w,1.986,.068,0,.99,.043,NZ);
+  const paint=r.pick(ink);
+  for(let j=0;j<k;j++) {
+    const x=(j+.5)*dx-w*.5;
+    g.hex(r.chance(.67)?paint:r.pick(ink)).surf(S.paintedMetal)
+      .box(dx-.027,1.929,.071,x,.99,.103,NZ);
+    g.hex(BRASS).surf(S.bareMetal).box(.086,.166,.049,x+dx*.29,.636,.153,NZ);
+    if(j%2===0)g.hex(CREAM).surf(S.paper).rectZ(x-.112,1.283,x+.111,1.387,.145);
+    for(let n=0;n<(phone?2:4);n++)
+      g.hex(DARK).surf(S.bareMetal).rectZ(x-.17,1.532+n*.098,x+.17,1.572+n*.098,.153);
+    if(!phone) for (const h of [.217,1.347])g.hex(STEEL).box(.052,.131,.054,x-dx*.47,h,.144,NZ);
+  }
+  g.hex(IRON).surf(S.bareMetal).box(w+.065,.091,.165,0,1.991,.082,NZ);
+}
+
+export interface Wall {
+  x:number; y:number; z:number; width:number; yaw:number; h:number;
+}
+export function workroom(g:Geo,look:Look,chunk:KitChunk,wall:Wall,lease:Lease,seed:number) {
+  const {x,y,z,width:w,yaw,h}=wall, phone=look.tier.name==='phone',r=rng(seed);
+  const [,,,trade,board]=lease;
+  const closed=trade==='freight-door', industrial=closed||trade==='freight'||trade==='lockers';
+  const n=Math.max(1,Math.round(w/(industrial?5.24:4.83))),span=w/n;
+  const tint=r.pick(ink), high=h>5.3;
+  const boardAt=Math.floor(n/2);
+  for(let i=0;i<n;i++) {
+    const u=(i+.5)*span-w*.5;
+    g.at(u,0,0);
+    if ((closed && i===boardAt) || (trade==='freight' && i===0)) {
+      g.at(0,.331,0); sleeve(g,r,span-.59,2.936,tint);g.pop();
+    } else if(trade==='lockers' || (industrial&&i%3===1)) {
+      g.at(0,1.077,0);locker(g,r,span-.57,phone);g.pop();
+    } else {
+      g.at(0,1.227,0);
+      glass(g,r,span-.731,Math.min(1.74,h-2.52),phone,trade==='tea'||trade==='rest');
+      g.pop();
+    }
+    if(high) {
+      if(i!==boardAt || !board) {
+        g.at(0,3.944,0);
+        glass(g,r,span-.883,1.05,true,!industrial&&i%2===0);g.pop();
+      }
+      if(!industrial || i===0) hood(g,span-.409,3.648,i%2===0?tint:JADE);
+      else {
+        g.hex(IRON).surf(S.bareMetal).box(span-.248,.128,.38,0,3.42,.177,NZ);
+        g.color(1.77,1.66,1.164).surf(S.emissive).box(1.575,.076,.102,0,3.323,.288,TOP);
+      }
+    }
+    if(i>0)g.hex(tint).surf(industrial?S.paintedMetal:S.timber)
+      .box(.186,h-1.33,.111,-span*.5,(h+.692)*.5,.077,NZ);
+    g.pop();
+  }
+  if(high || !board)bus(g,r,w,h,phone);
+  if(board) {
+    const u=(boardAt+.5)*span-w*.5, v=high?4.53:h-.688;
+    const h0=Math.min(high?1.054:.656,(span-.846)/look.atlas.rect(board).aspect);
+    const d=.178;
+    g.hex(IRON).surf(S.paintedMetal).box(h0*look.atlas.rect(board).aspect+.116,h0+.119,.122,u,v,d-.092,NZ);
+    sign(look,chunk,board,x+u*Math.cos(yaw)+Math.sin(yaw)*d,y+v,z-u*Math.sin(yaw)+Math.cos(yaw)*d,yaw,span-.846,h0);
+  }
+}
+
+// The return of the long block above Tower Yard. Its gallery faces the
+// arrivals hall. The maintenance bridge beside it has its own low portal.
+export function stationFront(g: Geo, look:Look, chunk:KitChunk) {
+  const phone=look.tier.name==='phone', r=rng(27699);
+  const x=59.958,y=261,z=39.12, yaw=-Math.PI/2;
+  g.at(x,y,z,yaw);
+  g.hex(IRON).surf(S.paintedMetal).box(22.23,.57,1.113,2.445,.264,.467,NZ);
+  g.hex(OXIDE).box(22.36,.172,1.187,2.445,.559,.502,TOP);
+  for (let k=0;k<3;k++) {
+    const h=1.633+k*4.183;
+    for (let i=-2;i<=3;i++) {
+      const a=i*3.943-1.637;
+      if(i>0 || k>0) {
+        g.at(a,h,.023);
+        glass(g,r,3.41,2.046,phone,(i+k)%4===1);
+        g.pop();
+      }
+      if(i>0 || k>0) {
+        g.hex(i%2?IRON:JADE).surf(S.paintedMetal).post(.228,4.118,.532,a+1.944,h-.766,.223,NZ);
+        g.hex(BRASS).box(.36,.179,.67,a+1.944,h-.538,.27,NZ);
+      }
+    }
+    g.hex(IRON).surf(S.paintedMetal).box(26.4,.17,.959,.41,h+2.576,.414,NZ);
+    g.hex(STEEL).surf(S.bareMetal).box(26.31,.462,.23,.375,h+2.809,.104,NZ);
+  }
+  // Paired cantilevered trusses above the open transfer. Leave the
+  // service corridor, the yard roof and both sides of the stair clear.
+  for(const a of [-3.688,4.513,8.463,12.494]) {
+    g.hex(OXIDE).post(.313,14.286,.516,a,.058,.623,NZ);
+    g.hex(BRASS).box(.51,.212,.726,a,.756,.623,NZ);
+  }
+  g.hex(STEEL).surf(S.paintedMetal).box(8.528,.422,2.116,.392,-.171,.374,NZ);
+  for(const d of [-1,1]) {
+    g.hex(IRON).box(.545,1.02,2.16,.392+d*3.75,-.434,.319,NZ);
+    g.hex(BRASS).box(.589,.108,2.218,.392+d*3.75,-.866,.319,NZ);
+    for(const h of [6.162,12.31]) g.hex(OXIDE).tube([V3(.392+d*4.101,h-.727,.381),V3(.392+d*4.101,h+.294,1.369)],.131,4);
+  }
+  g.hex(DARK).surf(S.rubber).box(7.432,2.047,.477,.393,1.716,.811,NZ);
+  g.hex(BRASS).surf(S.bareMetal).box(7.491,.135,.665,.393,2.798,.793,NZ);
+  for (let i=-3;i<=3;i++)g.color(1.735,.893,.286).surf(S.emissive)
+    .box(.721,.062,.089,i*.928+.394,.045,1.101,NZ);
+  sign(look,chunk,'tower-yard',x-1.135,y+1.72,z+.393,yaw,7.1,1.776);
+  look.lamp({x:x-1.064,y:y-.641,z:z+.461,r:.946,g:.728,b:.412,power:26,radius:7.71});
+  g.pop();
+
+  // Tie the oversailing apartment block to both sides of the portal.
+  // The opening beside the motor gate is the full width of the cage.
+  for (const a of [56.09,61.79]) {
+    for (const b of [35.08,42.927]) {
+      g.hex(STEEL).surf(S.paintedMetal).post(.264,5.66,.17,a,255,b);
+      for(const h of [.54,3.83,5.14])g.hex(BRASS).box(.293,.15,.213,a,255+h,b);
+      g.hex(IRON).tube([V3(a,258.631,b),V3(a,260.04,b+(b<40?1.09:-1.09))],.136,4);
+      g.hex(IRON).tube([V3(a,258.631,b),V3(59,260.553,b)],.173,4);
+    }
+    g.hex(OXIDE).box(.391,.472,8.192,a,260.226,39.003);
+    g.hex(BRASS).box(.431,.096,8.232,a,260.033,39.003);
+  }
+  for (const b of [35.08,36.1,38.26,40.41,42.927])
+    g.hex(IRON).box(5.909,.364,.319,58.961,260.579,b);
+
+  // Sectional iron cladding on the three-metre return of Train Street.
+  // Follow each real rise on T3 so the coping cannot cut across a door.
+  for(let i=0;i<6;i++) {
+    const h=260-i;
+    g.at(50.026,h,21+i*2,Math.PI/2);
+    g.hex(DARK).surf(S.rubber).box(1.972,2.259,.056,0,1.926,.031,NZ);
+    g.at(0,1.139,.019);
+    glass(g,r,1.758,1.743,phone,false);g.pop();
+    g.hex(i%2?JADE:STEEL).surf(S.paintedMetal).post(.166,4.31,.136,-.904,.04,.063,NZ);
+    g.hex(IRON).box(1.941,.216,.211,0,3.329,.092,NZ);
+    g.color(.723,1.121,1.25).surf(S.emissive).box(.977,.076,.123,0,3.187,.126,NZ);
+    g.pop();
+  }
+}

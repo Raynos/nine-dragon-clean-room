@@ -1,0 +1,60 @@
+import { expect, it } from 'vitest';
+import { WORKROOMS, noodleGallery, stationFront, tenancy, workroom } from '../src/cityscape/workrooms';
+import { RUNS } from '../src/ground/edges';
+import { legs } from '../src/ground/atlas';
+import { Geo } from '../src/look/geo';
+import { SIGNS } from '../src/look/signs';
+import type { Look } from '../src/look';
+import type { KitChunk } from '../src/look/kit';
+
+const kit = {} as KitChunk;
+function look(phone: boolean) {
+  return {
+    tier: { name: phone ? 'phone' : 'desktop' },
+    sign() {}, lamp() {}, atlas: { rect(id: string) {
+      if (!SIGNS.some(s => s.id === id)) throw new Error('unknown sign ' + id);
+      return { aspect: 1.5 };
+    } },
+  } as unknown as Look;
+}
+
+it('fits each set of windows and shutters to a single closed run above the kerb', () => {
+  const attached = new Set();
+  for (const {floor, from:a, to:b, open} of RUNS) {
+    if (open || a[1] !== b[1]) continue;
+    const x = (a[0]+b[0])*.5, y = a[1], z = (a[2]+b[2])*.5;
+    const width = Math.hypot(b[0]-a[0],b[2]-a[2])-.08;
+    if (width < 2.55) continue;
+    const lease=tenancy(x,y,z);
+    if(!lease) continue;
+    expect(attached.has(lease), floor+' shares a backdrop').toBe(false);
+    attached.add(lease);
+    const h=Math.min(legs(floor)[0].h-.08,6);
+    for (const phone of [true,false]) {
+      const g = new Geo();
+      workroom(g,look(phone),kit,{x,y,z,width,yaw:0,h},lease,99);
+      for(let i=0;i<g.pos.length;i+=3) {
+        const a=g.pos[i],b=g.pos[i+1],d=g.pos[i+2];
+        if (Math.abs(a) > width/2+.03 || b < 0 || b > h || (b < 2.41 && d > .19))
+          throw new Error(`${floor} wall ${lease} exceeded at ${a},${b},${d}`);
+      }
+    }
+  }
+  expect(WORKROOMS.filter(r => !attached.has(r))).toEqual([]);
+});
+
+it('keeps the upper noodle stair and the maintenance cage free of fittings', () => {
+  const kitchens=new Geo(), yard=new Geo(), view=look(false);
+  noodleGallery(kitchens,view,kit); stationFront(yard,view,kit);
+  for(let i=0;i<kitchens.pos.length;i+=3) {
+    const x=kitchens.pos[i], y=kitchens.pos[i+1];
+    if (x>-18.62 && x< -15.38 && y<258.8) throw new Error('gallery obstructed');
+  }
+  for(let i=0;i<yard.pos.length;i+=3) {
+    const x=yard.pos[i], y=yard.pos[i+1], z=yard.pos[i+2];
+    if (x>56.25 && x<59.75 && z>16.8 && z<35) {
+      const top=261-Math.min(6,Math.max(0,z-22)*6/11)+3.89;
+      if (y<top) throw new Error(`cage obstructed at ${x}, ${y}, ${z}`);
+    }
+  }
+});

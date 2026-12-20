@@ -42,7 +42,9 @@ function coach(b: Build, f: number) {
 function occupied(b: Build) {
   // The fighting floor is a shaft open to a second and third generation
   // of station tenements. Leave the actual upper balcony to the north clear.
-  flats(b, Z(61.81, 1), [26.3, 52.84], 11, ['BCwXwPB','LBwCCwB','BwwTPCw','wBLCCwB'], 448, 3.59);
+  // The west return clears the cage at x = 59.75 while the service
+  // stair descends below its first occupied floor.
+  flats(b, Z(61.81, 1), [26.3, 52.84], 11, ['BCwXwPB','LBwCCwB','BwwTPCw','wBLCCwB'], 448, 3.59, 1.83);
   flats(b, Z(92.18, -1), [26.28, 53.74], 11, ['XwBTCwP','wBLBBwB','BwwTPCw','wBCwBLB'], 451, 3.67);
   flats(b, X(54.25, -1), [62.1, 91.73], 11, ['BwPXwTwC','wCLwwBwB','TLBwCXwB','wBBwwBCw'], 457, 3.68);
   line(b, [62.28, 17.66, 43.45], [90.99, 17.66, 51.31], 2.14, false);

@@ -6,6 +6,7 @@ import type { Look } from './index';
 import type { KitChunk } from './kit';
 import type { PlacePart } from './place';
 import { rng } from './rng';
+import { tenancy, workroom } from '../cityscape/workrooms';
 
 const sides = NX | PX | NZ;
 const back = NZ | NY;
@@ -88,6 +89,13 @@ export function serviceWall(g: Geo, look: Look, chunk: KitChunk, p: PlacePart, s
     for (let u = -width / 2 + 0.75; u < width / 2 - 0.1; u += 1.2) {
       g.box(0.019, 0.246, 0.119, u, 0.19, 0.06, sides | PY | NY);
     }
+  }
+  const lease = tenancy(x,y,z);
+  if (lease) {
+    if (hero && width > 5.2 && !sub) gully(g, width / 2 - .71, phone);
+    workroom(g, look, chunk, { x, y, z, yaw, width, h }, lease, Math.floor(seed * 100003));
+    g.pop();
+    return;
   }
   // A pipe rack in the shadow of the slab. Its down leg lands beside
   // a drain and sits close enough to the wall to pass a shoulder.
