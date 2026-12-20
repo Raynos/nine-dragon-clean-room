@@ -58,6 +58,7 @@ export type FightEvent =
   | { type: 'called'; foe: Foe; friend: Foe }
   | { type: 'marked'; foe: Foe }
   | { type: 'line_cut' }
+  | { type: 'sever'; foe: Foe; at: Vec }
   | { type: 'smoke'; at: Vec; r: number }
   | { type: 'beat' }
   | { type: 'rise'; foe: Foe }

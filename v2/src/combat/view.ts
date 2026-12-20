@@ -80,7 +80,7 @@ function bang(): THREE.Texture {
   return t;
 }
 const leave = <K, V>(m: Map<K, V[]>, k: K, v: V): void => { const l = m.get(k); if (l) l.push(v); else m.set(k, [v]); };
-const bodyKey = (f: Pick<Foe, 'kind' | 'rare'>): string => `${f.kind.id} ${f.rare}`, markKey = (t: Tell): string => `${t.foe.kind.id} ${t.attack.id}`;
+const bodyKey = (f: Pick<Foe, 'kind' | 'rare' | 'variant'>): string => `${f.variant ?? f.kind.id} ${f.rare}`, markKey = (t: Tell): string => `${t.foe.variant ?? t.foe.kind.id} ${t.attack.id}`;
 /** four thin points and a hot middle, bright by itself */
 function star(): THREE.Texture {
   const n = 64, px = new Uint8Array(n * n * 4);
@@ -167,6 +167,7 @@ export class FightView {
       }
       if (e.type === 'clang') this.bits.sparks({ x: me.x + Math.sin(fight.hero.facing) * 0.9, y: me.y + 1.2, z: me.z + Math.cos(fight.hero.facing) * 0.9 }, Math.sin(fight.hero.facing), Math.cos(fight.hero.facing), 10, true);
       if (e.type === 'spar') { this.bits.strike(e.at, 0.4, true); this.bits.sparks(e.at, 0, 0, 4, true, 0.6); }
+      if (e.type === 'sever') { this.bits.strike(e.at, 0.58, true); this.bits.paper(e.at, 0, 0, 8); this.spark(e.at, e.foe.chest, JADE, 0.12); }
       // dust underfoot: where a foot is driven into the ground
       if (e.type === 'swing' && fight.hero.grounded) this.puffs.dust(me, e.heavy ? 5 : 3, e.heavy ? 0.7 : 0.45, DUST, 0.42);
       if (e.type === 'evade') this.puffs.dust(me, 4, 0.55, DUST, 0.42, 2);

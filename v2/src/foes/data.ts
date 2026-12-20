@@ -42,6 +42,8 @@ export interface Attack {
   /** seconds between two bullets, degrees the burst sweeps */
   every?: number;
   sweep?: number;
+  /** A blade through the taut line interrupts this pull before it leaves the hand. */
+  sever?: boolean;
   /** only in its place in a chain, never picked on its own */
   chained?: boolean;
   /** goes straight on into this one, which has a telegraph of its own */

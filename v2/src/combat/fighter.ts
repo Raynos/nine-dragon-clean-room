@@ -319,6 +319,19 @@ export class Fighter {
   private cut(a: NonNullable<Fighter['act']>): void {
     if (a.kill) { if (!a.hit.size) { a.hit.add(a.kill); if (a.kill.alive) this.finishes(a.kill); } return; }
     const p = this.hero.pos, { move } = a, w = WEAPONS[a.weapon];
+    for (const t of this.fight.director.tells) {
+      if (!t.attack.sever || !t.to || !t.locked || t.struck || t.done) continue;
+      // Intersect the frozen rope with the blade. A dodge away cannot still cut it.
+      const x = t.to.x - t.at.x, y = t.to.y - t.at.y, z = t.to.z - t.at.z;
+      const u = clamp(((p.x - t.at.x) * x + (p.z - t.at.z) * z) / (x * x + z * z || 1), 0, 1);
+      const at = { x: t.at.x + u * x, y: t.at.y + u * y, z: t.at.z + u * z };
+      const d = Math.hypot(p.x - at.x, p.z - at.z);
+      if (d > move.reach || Math.abs(at.y - p.y - 1.1) > 0.8 || !this.fight.clear(this.eye, at)) continue;
+      if (d > 0.7 && Math.abs(angDiff(a.yaw, Math.atan2(at.x - p.x, at.z - p.z))) > rad(a.arc) / 2) continue;
+      t.foe.crack(2.2);
+      this.fight.freeze(RULES.parryStop);
+      this.fight.emit({ type: 'sever', foe: t.foe, at });
+    }
     for (const f of this.fight.foes) {
       if (!f.open || a.hit.has(f)) continue;
       const dx = f.pos.x - p.x, dz = f.pos.z - p.z, d = Math.hypot(dx, dz);

@@ -13,6 +13,7 @@ import { KILL_Y } from '../core/safe-ground';
 import { BODY_C, M } from '../metrics';
 import { afar, FOES, KINDS, type Attack, type Kind, type KindId } from './data';
 import { pathLength, type Nav, type Way } from './nav';
+import { variantKind, visitor, type VariantId } from './variants';
 
 export type Rank = 'common' | 'rare' | 'elite' | 'boss';
 export type FoeState = 'perch' | 'idle' | 'fight' | 'attack' | 'stagger' | 'broken' | 'down' | 'air' | 'home' | 'fallen' | 'dead';
@@ -43,6 +44,7 @@ export class Foe {
   readonly kind: Kind & { id: KindId };
   readonly name: string;
   readonly rare: boolean;
+  readonly variant?: VariantId;
   readonly maxHp: number;
   hp: number;
   readonly pos: Vec;
@@ -139,13 +141,14 @@ export class Foe {
   private want = { x: 0, z: 0, speed: 0 };
   private readonly out: Vec = { x: 0, y: 0, z: 0 };
 
-  constructor(readonly fight: Fight, readonly id: number, kind: KindId, readonly level: number, at: Vec, o: { facing?: number; perch?: boolean; rare?: boolean; den?: string; nav?: Nav; /** he is somebody: combat/boss.ts */ boss?: boolean } = {}) {
-    this.kind = KINDS[kind];
+  constructor(readonly fight: Fight, readonly id: number, kind: KindId, readonly level: number, at: Vec, o: { variant?: VariantId; facing?: number; perch?: boolean; rare?: boolean; den?: string; nav?: Nav; /** he is somebody: combat/boss.ts */ boss?: boolean } = {}) {
+    this.variant = o.variant;
+    this.kind = o.variant ? variantKind(o.variant) : KINDS[kind];
     const r = o.rare ? this.kind.rare : undefined;
     this.boss = o.boss ? BOSSES[kind] ?? null : null;
     this.attacks = this.kind.attacks; this.speed = this.kind.speed;
-    this.rare = !!r;
-    this.name = r?.name ?? this.kind.name;
+    this.rare = o.variant ? visitor(o.variant) : !!r;
+    this.name = this.boss?.name ?? r?.name ?? this.kind.name;
     this.maxHp = this.hp = Math.round(foeHp(level) * (r?.hp ?? 1) * (this.boss?.hp ?? 1) * this.kind.hp);
     this.dmg = r?.dmg ?? this.boss?.dmg ?? 1;
     this.pos = { ...at };
@@ -534,7 +537,7 @@ export class Foe {
     const left = tell.strikeAt - f.time;
 
     if (!tell.struck) {
-      const lock = a.strike === 'leap' ? flight(this.pos.y - (tell.spot ?? this.pos).y) : a.strike === 'arc' || a.strike === 'ring' ? FOES.lock : a.strike === 'mark' || a.strike === 'call' ? 0 : FOES.lockShot;
+      const lock = a.sever ? 0.55 : a.strike === 'leap' ? flight(this.pos.y - (tell.spot ?? this.pos).y) : a.strike === 'arc' || a.strike === 'ring' ? FOES.lock : a.strike === 'mark' || a.strike === 'call' ? 0 : FOES.lockShot;
       if (afar(a) && f.fighter.level <= FOES.fairShot && left > lock) {
         act.unseen = f.inView(this) ? 0 : act.unseen + DT;
         if (act.unseen > FOES.lowers) return this.cancel('fight');

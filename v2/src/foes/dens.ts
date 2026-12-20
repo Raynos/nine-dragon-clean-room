@@ -4,9 +4,10 @@ import type { Vec } from '../core/hook';
 import type { Fight } from '../combat/fight';
 import { FOES, KINDS, type KindId } from './data';
 import type { Foe } from './foe';
+import type { VariantId } from './variants';
 import type { Box3, Nav } from './nav';
 
-export interface DenFoe { kind: KindId; at: Vec; facing?: number; /** stays up here: a sniper, or one who drops */ perch?: boolean; rare?: boolean; /** he is somebody, with an entrance, a bar and an end (combat/boss.ts) */ boss?: boolean; /** the first time it comes running to its place from here */ from?: Vec }
+export interface DenFoe { kind: KindId; variant?: VariantId; at: Vec; facing?: number; /** stays up here: a sniper, or one who drops */ perch?: boolean; rare?: boolean; /** he is somebody, with an entrance, a bar and an end (combat/boss.ts) */ boss?: boolean; /** the first time it comes running to its place from here */ from?: Vec }
 export interface Den {
   id: string; name: string; level: number;
   /** step into this and they come */
@@ -95,8 +96,8 @@ export class Dens {
     let lead = FOES.race.lead;
     for (const [n, x] of d.den.foes.entries()) {
       if (d.dead.has(n)) continue;
-      const r = KINDS[x.kind].rare, from = d.first ? x.from : !x.perch && entrance ? this.arrival(d, entrance, x.at) : undefined;
-      d.foes.push(this.fight.spawn(x.kind, d.den.level, from ?? x.at, { facing: x.facing, perch: x.perch, den: d.den.id, nav: d.den.nav, boss: x.boss, rare: x.rare ?? (!!r && this.fight.rng.chance(r.chance)) }));
+      const r = x.variant ? undefined : KINDS[x.kind].rare, from = d.first ? x.from : !x.perch && entrance ? this.arrival(d, entrance, x.at) : undefined;
+      d.foes.push(this.fight.spawn(x.kind, d.den.level, from ?? x.at, { variant: x.variant, facing: x.facing, perch: x.perch, den: d.den.id, nav: d.den.nav, boss: x.boss, rare: x.rare ?? (!!r && this.fight.rng.chance(r.chance)) }));
       { const f = d.foes[d.foes.length - 1]; f.place = n; f.hp = Math.max(1, Math.round(f.maxHp * (d.left.get(n) ?? 1))); }
       if (from) { const f = d.foes[d.foes.length - 1]; f.home = { ...x.at }; f.race = { to: x.at, lead }; lead += 3; }
     }
