@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T22:05:44.422936+00:00",
+  "updated": "2026-12-20T22:07:21.665248+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -11137,10 +11137,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/transit-shelters",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-foundry-walk-rainway-v2",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/transit-shelters"
+      ]
     },
     {
       "id": "transit-shelters.timber-shade-pergola",
@@ -27069,6 +27072,16 @@
   ],
   "packs": [
     {
+      "name": "Foundry Walk · industrial rain walkway V2",
+      "desc": "Existing SH03 industrial rain walkway remastered: actual standing roof seams, opal inserts, genuine open gutter trough and hollow rain shoe. Two native 18,000 / 10,204 triangle GLBs, 25/24 draws, original 2.160 ×1.507m placement plan, all four original mounts and 20 clear passage checks retained. Zero Khronos diagnostics and deterministic rebuild. Static standalone asset, not structural certification.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-foundry-walk-rainway-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-foundry-walk-rainway-v2-1.webp",
+      "morePreviews": []
+    },
+    {
       "name": "Drawbridge 05 · industrial cable tray V2",
       "desc": "Existing Dragon Vein crossing reauthored with true 50 open side slots, 19 stamped U-section rungs and seven independently selectable meshes. Two actual 34,812 /15,400 triangle GLBs, original 3.05m route and ten sealed cable-end centers preserved; native 34.0–34.2mm jacket-top difference at real crossovers, all ten jacket pairs intersection-free and bounds within 3.70mm. Zero Khronos errors/warnings. Decorative art, not live wiring.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-drawbridge05-cable-crossing-v2",
@@ -27076,7 +27089,10 @@
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-drawbridge05-cable-crossing-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-drawbridge05-cable-crossing-v2-2.webp",
+        "previews/ultra-drawbridge05-cable-crossing-v2-3.webp"
+      ]
     },
     {
       "name": "Persimmon Steps · house slippers V2",
@@ -27088,7 +27104,9 @@
       "preview": "previews/ultra-persimmon-house-slippers-v2-1.webp",
       "morePreviews": [
         "previews/ultra-persimmon-house-slippers-v2-2.webp",
-        "previews/ultra-persimmon-house-slippers-v2-3.webp"
+        "previews/ultra-persimmon-house-slippers-v2-3.webp",
+        "previews/ultra-persimmon-house-slippers-v2-4.webp",
+        "previews/ultra-persimmon-house-slippers-v2-5.webp"
       ]
     },
     {
