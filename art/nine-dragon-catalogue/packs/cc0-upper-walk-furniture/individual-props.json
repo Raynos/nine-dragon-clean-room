@@ -1,0 +1,256 @@
+[
+  {
+    "file": "props/chinese_cabinet.near.glb",
+    "artist": "Kirill Sannikov",
+    "id": "chinese_cabinet",
+    "level": "near",
+    "sourceTriangles": 15668,
+    "triangles": 15668,
+    "primitives": 5,
+    "materialCount": 1,
+    "mapCount": 3,
+    "textureSize": 1024,
+    "dimensionsMetres": [
+      0.84398,
+      1.92,
+      0.36447
+    ],
+    "bottomM": 0.0,
+    "sourceDimensionsMetres": [
+      1.2625,
+      2.8721,
+      0.54521
+    ],
+    "uniformScale": 0.6685006850105154,
+    "simplifyMaxRelativeError": 0,
+    "bytes": 1254132,
+    "sha256": "d839e61c9ef3bbaaf9d5ec944415c553ac07c43cffa753e89c26438112fe69a7",
+    "subparts": [
+      "chinese_cabinet_door_01",
+      "chinese_cabinet_door_02",
+      "chinese_cabinet_drawer_01",
+      "chinese_cabinet_drawer_02",
+      "chinese_cabinet"
+    ]
+  },
+  {
+    "file": "props/chinese_cabinet.medium.glb",
+    "artist": "Kirill Sannikov",
+    "id": "chinese_cabinet",
+    "level": "medium",
+    "sourceTriangles": 15668,
+    "triangles": 6576,
+    "primitives": 5,
+    "materialCount": 1,
+    "mapCount": 3,
+    "textureSize": 512,
+    "dimensionsMetres": [
+      0.84398,
+      1.92,
+      0.36352
+    ],
+    "bottomM": 0.0,
+    "sourceDimensionsMetres": [
+      1.2625,
+      2.8721,
+      0.54521
+    ],
+    "uniformScale": 0.6685006850105154,
+    "simplifyMaxRelativeError": 0.005306506063789129,
+    "bytes": 444140,
+    "sha256": "c5ee84c4cdcdb80e26d5789b00081ef1b34af6d6aecbbc9dae86a9045dac3b97",
+    "subparts": [
+      "chinese_cabinet_door_01",
+      "chinese_cabinet_door_02",
+      "chinese_cabinet_drawer_01",
+      "chinese_cabinet_drawer_02",
+      "chinese_cabinet"
+    ]
+  },
+  {
+    "file": "props/chinese_console_table.near.glb",
+    "artist": "Kirill Sannikov",
+    "id": "chinese_console_table",
+    "level": "near",
+    "sourceTriangles": 13648,
+    "triangles": 13648,
+    "primitives": 1,
+    "materialCount": 1,
+    "mapCount": 3,
+    "textureSize": 1024,
+    "dimensionsMetres": [
+      1.44,
+      0.5533,
+      0.2837
+    ],
+    "bottomM": 0.0,
+    "sourceDimensionsMetres": [
+      1.71962,
+      0.66074,
+      0.33879
+    ],
+    "uniformScale": 0.8373920202117708,
+    "simplifyMaxRelativeError": 0,
+    "bytes": 1519228,
+    "sha256": "a8587705986d00ceb1cdcc11a404533646b1b9ccdfce9caa7b137b97939639e2",
+    "subparts": [
+      "chinese_console_table"
+    ]
+  },
+  {
+    "file": "props/chinese_console_table.medium.glb",
+    "artist": "Kirill Sannikov",
+    "id": "chinese_console_table",
+    "level": "medium",
+    "sourceTriangles": 13648,
+    "triangles": 5732,
+    "primitives": 1,
+    "materialCount": 1,
+    "mapCount": 3,
+    "textureSize": 512,
+    "dimensionsMetres": [
+      1.44,
+      0.55294,
+      0.28363
+    ],
+    "bottomM": 0.0,
+    "sourceDimensionsMetres": [
+      1.71962,
+      0.66074,
+      0.33879
+    ],
+    "uniformScale": 0.8373920202117708,
+    "simplifyMaxRelativeError": 0.0012676441110670567,
+    "bytes": 492440,
+    "sha256": "aa88b42346fa68c266cc3b288cb66d3b4142046ddbbcee48d9d144ce03de02f8",
+    "subparts": [
+      "chinese_console_table"
+    ]
+  },
+  {
+    "file": "props/chinese_sofa.near.glb",
+    "artist": "Kirill Sannikov",
+    "id": "chinese_sofa",
+    "level": "near",
+    "sourceTriangles": 704,
+    "triangles": 704,
+    "primitives": 1,
+    "materialCount": 1,
+    "mapCount": 3,
+    "textureSize": 1024,
+    "dimensionsMetres": [
+      2.18,
+      0.82034,
+      0.92416
+    ],
+    "bottomM": 0.0,
+    "sourceDimensionsMetres": [
+      2.28543,
+      0.86002,
+      0.96885
+    ],
+    "uniformScale": 0.9538674125337786,
+    "simplifyMaxRelativeError": 0,
+    "bytes": 656320,
+    "sha256": "146cd0352aea9bcb7815f2884f2541c446152044e61531668f3cb2fbc1e908f9",
+    "subparts": [
+      "chinese_sofa"
+    ]
+  },
+  {
+    "file": "props/chinese_sofa.medium.glb",
+    "artist": "Kirill Sannikov",
+    "id": "chinese_sofa",
+    "level": "medium",
+    "sourceTriangles": 704,
+    "triangles": 704,
+    "primitives": 1,
+    "materialCount": 1,
+    "mapCount": 3,
+    "textureSize": 512,
+    "dimensionsMetres": [
+      2.18,
+      0.82034,
+      0.92416
+    ],
+    "bottomM": 0.0,
+    "sourceDimensionsMetres": [
+      2.28543,
+      0.86002,
+      0.96885
+    ],
+    "uniformScale": 0.9538674125337786,
+    "simplifyMaxRelativeError": 0,
+    "bytes": 183796,
+    "sha256": "fc0975f1a1319aaf7cefe8758a464a07da2bb4ccd3ec2b47f09b80eee3eb05d7",
+    "subparts": [
+      "chinese_sofa"
+    ]
+  },
+  {
+    "file": "props/chinese_commode.near.glb",
+    "artist": "Kirill Sannikov",
+    "id": "chinese_commode",
+    "level": "near",
+    "sourceTriangles": 6775,
+    "triangles": 6775,
+    "primitives": 4,
+    "materialCount": 1,
+    "mapCount": 3,
+    "textureSize": 1024,
+    "dimensionsMetres": [
+      1.45,
+      0.65223,
+      0.37777
+    ],
+    "bottomM": 0.0,
+    "sourceDimensionsMetres": [
+      4.49049,
+      2.01987,
+      1.1699
+    ],
+    "uniformScale": 0.3229048873965892,
+    "simplifyMaxRelativeError": 0,
+    "bytes": 924284,
+    "sha256": "5bef557169d41156388bfc6021080ef4c4531c3c5382ef37767b475c7e47d6e8",
+    "subparts": [
+      "chinese_commode_drawer_01",
+      "chinese_commode_drawer_02",
+      "chinese_commode_drawer_03",
+      "chinese_commode"
+    ]
+  },
+  {
+    "file": "props/chinese_commode.medium.glb",
+    "artist": "Kirill Sannikov",
+    "id": "chinese_commode",
+    "level": "medium",
+    "sourceTriangles": 6775,
+    "triangles": 2842,
+    "primitives": 4,
+    "materialCount": 1,
+    "mapCount": 3,
+    "textureSize": 512,
+    "dimensionsMetres": [
+      1.44947,
+      0.65223,
+      0.37777
+    ],
+    "bottomM": 0.0,
+    "sourceDimensionsMetres": [
+      4.49049,
+      2.01987,
+      1.1699
+    ],
+    "uniformScale": 0.3229048873965892,
+    "simplifyMaxRelativeError": 0.0039032830391079187,
+    "bytes": 297196,
+    "sha256": "9a6b3e948cbe99ba4523c9d69a45a1978e0fe2517b9f310173ed0c802345ad3a",
+    "subparts": [
+      "chinese_commode_drawer_01",
+      "chinese_commode_drawer_02",
+      "chinese_commode_drawer_03",
+      "chinese_commode"
+    ]
+  }
+]

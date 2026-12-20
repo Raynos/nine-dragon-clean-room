@@ -1,0 +1,196 @@
+{
+  "licence": "CC0-1.0",
+  "licence_url": "https://polyhaven.com/license",
+  "source": "Poly Haven",
+  "role": "Credited upstream models prepared as standalone game props; not Nine Dragon original sculptures or scans.",
+  "assets": [
+    {
+      "id": "chinese_cabinet",
+      "title": "Chinese Cabinet",
+      "artist": "Kirill Sannikov",
+      "role": "traditional furnished interior",
+      "page": "https://polyhaven.com/a/chinese_cabinet",
+      "manifest": "https://api.polyhaven.com/files/chinese_cabinet",
+      "target_axis": 1,
+      "target_m": 1.92,
+      "files": [
+        {
+          "local": "chinese_cabinet_1k.gltf",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/chinese_cabinet/chinese_cabinet_1k.gltf",
+          "bytes": 8975,
+          "upstream_md5": "d805bdf4ffa5df0e8b5bd40d2b463d4c",
+          "sha256": "f7875e583eb73798eed01e1b466bb4c3bc76a46c6bbade39091a01e5ba561293"
+        },
+        {
+          "local": "textures/chinese_cabinet_diff_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chinese_cabinet/chinese_cabinet_diff_1k.jpg",
+          "bytes": 613915,
+          "upstream_md5": "940dbb968436533fc5b5f54727c90fd0",
+          "sha256": "7552eb37f049d86d0ae210c43da5639265614466d3636682eb9d9b103e5fe07b"
+        },
+        {
+          "local": "textures/chinese_cabinet_nor_gl_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chinese_cabinet/chinese_cabinet_nor_gl_1k.jpg",
+          "bytes": 511060,
+          "upstream_md5": "307d1e6c77603c15d8d21de38b791464",
+          "sha256": "6c583a8eaf4d78561bbbb0107a85231173eb9290cc6c233dcf9877e3175017c2"
+        },
+        {
+          "local": "textures/chinese_cabinet_arm_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chinese_cabinet/chinese_cabinet_arm_1k.jpg",
+          "bytes": 714153,
+          "upstream_md5": "dd5157ff4dd4c36359c2d912760d39a3",
+          "sha256": "c017dcd80a4a25535ac96c2f8a115a87be3f6b89d5ad153bd72e3a705f96107d"
+        },
+        {
+          "local": "chinese_cabinet.bin",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/chinese_cabinet/chinese_cabinet.bin",
+          "bytes": 492960,
+          "upstream_md5": "392eda89aa40550e7c193efd4075235a",
+          "sha256": "e0fa721a1536b426e70d2427f5068cd6b7467aac77cea92617862d05d981918f"
+        }
+      ]
+    },
+    {
+      "id": "chinese_console_table",
+      "title": "Chinese Console Table",
+      "artist": "Kirill Sannikov",
+      "role": "traditional furnished interior",
+      "page": "https://polyhaven.com/a/chinese_console_table",
+      "manifest": "https://api.polyhaven.com/files/chinese_console_table",
+      "target_axis": 0,
+      "target_m": 1.44,
+      "files": [
+        {
+          "local": "chinese_console_table_1k.gltf",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/chinese_console_table/chinese_console_table_1k.gltf",
+          "bytes": 2861,
+          "upstream_md5": "7afbbc2473741124afb17b8b7a92f1dd",
+          "sha256": "d028085b14277ce3772445d5991572c95e8c80630bcb401f90129d3c972c5425"
+        },
+        {
+          "local": "textures/chinese_console_table_arm_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chinese_console_table/chinese_console_table_arm_1k.jpg",
+          "bytes": 851730,
+          "upstream_md5": "3aa4e460645083b231b20846b4d01df0",
+          "sha256": "c819a43214165b1241392a599f5f3076263569e1aaad54ef92a57ba52e34e47e"
+        },
+        {
+          "local": "textures/chinese_console_table_diff_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chinese_console_table/chinese_console_table_diff_1k.jpg",
+          "bytes": 731482,
+          "upstream_md5": "1b6e339d5610bff8fd018ad8cbd7022c",
+          "sha256": "82ecf04fa7793ffa6a5b11993944bf9a8f9a7179777ffaa63ef70295b044d4a4"
+        },
+        {
+          "local": "textures/chinese_console_table_nor_gl_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chinese_console_table/chinese_console_table_nor_gl_1k.jpg",
+          "bytes": 700938,
+          "upstream_md5": "ae12146cca5c94fd82b9de395e46b994",
+          "sha256": "d07e9efc41896c4a77bc91f003341c4e0a64be05320862bf2457817220c3f86b"
+        },
+        {
+          "local": "chinese_console_table.bin",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/chinese_console_table/chinese_console_table.bin",
+          "bytes": 505184,
+          "upstream_md5": "08e53d44d181263d5d4e731f7cd713c3",
+          "sha256": "70be61585b2b44f8496116cb3665a0f2d121dd2dddac6778aec1c01d2ca9d338"
+        }
+      ]
+    },
+    {
+      "id": "chinese_sofa",
+      "title": "Chinese Sofa",
+      "artist": "Kirill Sannikov",
+      "role": "traditional furnished interior",
+      "page": "https://polyhaven.com/a/chinese_sofa",
+      "manifest": "https://api.polyhaven.com/files/chinese_sofa",
+      "target_axis": 0,
+      "target_m": 2.18,
+      "files": [
+        {
+          "local": "chinese_sofa_1k.gltf",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/chinese_sofa/chinese_sofa_1k.gltf",
+          "bytes": 2759,
+          "upstream_md5": "6ccb6fbfbedbb2a5c3ded708448d0784",
+          "sha256": "33f9f1bf014bea843f24944ed5ed2b0de0ba0ba1728ddac85fc79eb5aa2e6dce"
+        },
+        {
+          "local": "textures/chinese_sofa_diff_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chinese_sofa/chinese_sofa_diff_1k.jpg",
+          "bytes": 511164,
+          "upstream_md5": "6c7f09885790b40d7b21df59ec2e9952",
+          "sha256": "fb512b25971ff1fa17d8049e9687fb232195b73fcf98ebf55e277df2d2d6bca3"
+        },
+        {
+          "local": "textures/chinese_sofa_arm_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chinese_sofa/chinese_sofa_arm_1k.jpg",
+          "bytes": 555922,
+          "upstream_md5": "dcd64dc00367f4dbfabd0d94eb18b5b0",
+          "sha256": "d0aabd7f28848c3f1189f768a50a29bc32ccdef2f557f91160080a47890be0f7"
+        },
+        {
+          "local": "chinese_sofa.bin",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/chinese_sofa/chinese_sofa.bin",
+          "bytes": 29824,
+          "upstream_md5": "6d5166585d031df7e90cb264780ec5b8",
+          "sha256": "5e91e3bc0d8bed2c7260501feca7d24eb355f2477a3ad2ca5e782351616cca4f"
+        },
+        {
+          "local": "textures/chinese_sofa_nor_gl_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chinese_sofa/chinese_sofa_nor_gl_1k.jpg",
+          "bytes": 472388,
+          "upstream_md5": "83753c91cce4ee813ef24a8863053d24",
+          "sha256": "6c7b73f4c1b38d8e26d35df1deb8f38af2f74fd08597a3a52645a41c6a417735"
+        }
+      ]
+    },
+    {
+      "id": "chinese_commode",
+      "title": "Chinese Commode",
+      "artist": "Kirill Sannikov",
+      "role": "traditional furnished interior",
+      "page": "https://polyhaven.com/a/chinese_commode",
+      "manifest": "https://api.polyhaven.com/files/chinese_commode",
+      "target_axis": 0,
+      "target_m": 1.45,
+      "files": [
+        {
+          "local": "chinese_commode_1k.gltf",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/chinese_commode/chinese_commode_1k.gltf",
+          "bytes": 7067,
+          "upstream_md5": "2b275c68179e0cf25f6b545d903650de",
+          "sha256": "40319d26c1bde03d4f3cd42908541aee9cfc3b918a2e74609d0ce9d523e23a16"
+        },
+        {
+          "local": "textures/chinese_commode_diff_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chinese_commode/chinese_commode_diff_1k.jpg",
+          "bytes": 556671,
+          "upstream_md5": "13526585e5c769a0c3cf9c00e0365e87",
+          "sha256": "82470211ad5479cd4a8950962752e41910bff8b37c3f1525d5b75cafe9970131"
+        },
+        {
+          "local": "textures/chinese_commode_nor_gl_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chinese_commode/chinese_commode_nor_gl_1k.jpg",
+          "bytes": 472627,
+          "upstream_md5": "380ae0bf8b540dfe910da2d74092bf36",
+          "sha256": "961b96433dac5be681358f987c8097612cbe9743d38b361b8cfcfff6283a338d"
+        },
+        {
+          "local": "chinese_commode.bin",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/chinese_commode/chinese_commode.bin",
+          "bytes": 215792,
+          "upstream_md5": "f304e851e0c3e35a0e6fc135633c16a2",
+          "sha256": "90d1bd352c559418fc070546d02dafeee9f14889bc7538abbfd517ab28b81b9a"
+        },
+        {
+          "local": "textures/chinese_commode_arm_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chinese_commode/chinese_commode_arm_1k.jpg",
+          "bytes": 658096,
+          "upstream_md5": "3463df32a9d739765775b0b1a75f99e0",
+          "sha256": "fb8989f9949b0dd3dc965f7bec92b37606b08f630807ba18ea10d7682733eef0"
+        }
+      ]
+    }
+  ]
+}

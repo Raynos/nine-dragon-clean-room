@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T17:04:54.273879+00:00",
+  "updated": "2026-12-20T17:09:59.559458+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -23157,7 +23157,7 @@
       "type": "static/modular",
       "scope": "Standalone validated candidate; not final approved quality",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-crane-court-lobby",
-      "preview": null,
+      "preview": "previews/ultra-crane-court-diamond-weave-screen.webp",
       "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
     },
     {
@@ -23177,7 +23177,7 @@
       "type": "static/modular",
       "scope": "Standalone validated candidate; not final approved quality",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-crane-court-lobby",
-      "preview": null,
+      "preview": "previews/ultra-crane-court-double-rib-court-handrail.webp",
       "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
     },
     {
@@ -23197,7 +23197,7 @@
       "type": "static/modular",
       "scope": "Standalone validated candidate; not final approved quality",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-crane-court-lobby",
-      "preview": null,
+      "preview": "previews/ultra-crane-court-five-petals-indicator.webp",
       "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
     },
     {
@@ -23217,7 +23217,7 @@
       "type": "static/modular",
       "scope": "Standalone validated candidate; not final approved quality",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-crane-court-lobby",
-      "preview": null,
+      "preview": "previews/ultra-crane-court-kingfisher-call-medallion.webp",
       "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
     },
     {
@@ -23237,11 +23237,214 @@
       "type": "static/modular",
       "scope": "Standalone validated candidate; not final approved quality",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-crane-court-lobby",
+      "preview": "previews/ultra-crane-court-crane-court-surround.webp",
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "cc0-upper-walk-furniture.chinese-cabinet",
+      "name": "chinese cabinet",
+      "pack": "Upper-walk antique furniture: credited CC0 adaptation",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Tea Terraces",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Cloud Terrace",
+        "Studio Nine"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-upper-walk-furniture",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "cc0-upper-walk-furniture.chinese-console-table",
+      "name": "chinese console table",
+      "pack": "Upper-walk antique furniture: credited CC0 adaptation",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Tea Terraces",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Cloud Terrace",
+        "Studio Nine"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-upper-walk-furniture",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "cc0-upper-walk-furniture.chinese-sofa",
+      "name": "chinese sofa",
+      "pack": "Upper-walk antique furniture: credited CC0 adaptation",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Tea Terraces",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Cloud Terrace",
+        "Studio Nine"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-upper-walk-furniture",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "cc0-upper-walk-furniture.chinese-commode",
+      "name": "chinese commode",
+      "pack": "Upper-walk antique furniture: credited CC0 adaptation",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Tea Terraces",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Cloud Terrace",
+        "Studio Nine"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-upper-walk-furniture",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-carp-pond-household.carp-pond-ginger-jar",
+      "name": "carp pond ginger jar",
+      "pack": "Carp Pond Household: ceramic fixtures",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Sparrow Town",
+        "Tea Terraces",
+        "Rooftop Town",
+        "Water Tower Village"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-carp-pond-household",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-carp-pond-household.pierced-ochre-drum-stool",
+      "name": "pierced ochre drum stool",
+      "pack": "Carp Pond Household: ceramic fixtures",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Sparrow Town",
+        "Tea Terraces",
+        "Rooftop Town",
+        "Water Tower Village"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-carp-pond-household",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-carp-pond-household.quince-celadon-platter",
+      "name": "quince celadon platter",
+      "pack": "Carp Pond Household: ceramic fixtures",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Sparrow Town",
+        "Tea Terraces",
+        "Rooftop Town",
+        "Water Tower Village"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-carp-pond-household",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-carp-pond-household.spring-crackle-soap-dish",
+      "name": "spring crackle soap dish",
+      "pack": "Carp Pond Household: ceramic fixtures",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Sparrow Town",
+        "Tea Terraces",
+        "Rooftop Town",
+        "Water Tower Village"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-carp-pond-household",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-carp-pond-household.spring-crackle-towel-ring",
+      "name": "spring crackle towel ring",
+      "pack": "Carp Pond Household: ceramic fixtures",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Sparrow Town",
+        "Tea Terraces",
+        "Rooftop Town",
+        "Water Tower Village"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-carp-pond-household",
       "preview": null,
       "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
     }
   ],
   "packs": [
+    {
+      "name": "Carp Pond Household: ceramic fixtures",
+      "desc": "Five original ceramic household props ×2 LOD. Carp/lotus illustration wrapping the ginger jar, pierced salt-glazed stool, fluted platter, actual soap drains and towel ring, 68,801→25,737 tris. Ten independent native imports and Khronos zero errors/warnings; clear holes with solid controls, actual rendered proofs. No functional sanitation performance claims.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-carp-pond-household",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-carp-pond-household-1.webp",
+      "morePreviews": [
+        "previews/ultra-carp-pond-household-2.webp"
+      ]
+    },
+    {
+      "name": "Upper-walk antique furniture: credited CC0 adaptation",
+      "desc": "Four professionally authored Poly Haven CC0 models by Kirill Sannikov, converted into independently reusable near/medium GLBs with exact source checksums, centered ground pivots, uniform small-room scale and embedded PBR. 36,795→15,854 triangles; sofa 704 kept in both tiers to preserve geometry and medium textures reduced. Eight independent Blender imports. Actual near and medium native Three.js stage. Not original Nine Dragon sculpture.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cc0-upper-walk-furniture",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/cc0-upper-walk-furniture-1.webp",
+      "morePreviews": [
+        "previews/cc0-upper-walk-furniture-2.webp",
+        "previews/cc0-upper-walk-furniture-3.webp",
+        "previews/cc0-upper-walk-furniture-4.webp",
+        "previews/cc0-upper-walk-furniture-5.webp"
+      ]
+    },
     {
       "name": "Crane Court: lift lobby art fixtures",
       "desc": "Five original nonfunctional decorative lobby assets ×2 LOD, 22,200→12,328 triangles, actual perforated gate, stepped door surround, molded call casting, porcelain indicator and ferruled handrail. Ten native imports and Khronos 0 errors/warnings; silhouette IoU 0.982–1.000 across tested front and oblique. Static no lift logic.",
@@ -23260,7 +23463,8 @@
       "status": "quality remaster / source checkpoint",
       "preview": "previews/ultra-stair-landing-goods-1.webp",
       "morePreviews": [
-        "previews/ultra-stair-landing-goods-2.webp"
+        "previews/ultra-stair-landing-goods-2.webp",
+        "previews/ultra-stair-landing-goods-3.webp"
       ]
     },
     {
@@ -23270,7 +23474,8 @@
       "status": "quality remaster / source checkpoint",
       "preview": "previews/ultra-morning-archive-1.webp",
       "morePreviews": [
-        "previews/ultra-morning-archive-2.webp"
+        "previews/ultra-morning-archive-2.webp",
+        "previews/ultra-morning-archive-3.webp"
       ]
     },
     {
