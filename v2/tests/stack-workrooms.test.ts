@@ -3,6 +3,7 @@ import { BANKS, WASH_BANKS, ROAD_SCREEN, WORKROOMS, broadcastCabinet, noodleGall
 import { laundryWalk } from '../src/cityscape/laundry-walk';
 import { rackRide } from '../src/places/stack/rack';
 import { BACKROOMS } from '../src/places/stack/backrooms';
+import { StackCity } from '../src/ground/stack';
 import { RUNS } from '../src/ground/edges';
 import { legs } from '../src/ground/atlas';
 import { Geo } from '../src/look/geo';
@@ -133,11 +134,14 @@ it('leaves a headway under the wash-house beams and a clear line for the rack an
 });
 
 it('follows the grade below the Car Shed landing and keeps the locker back flush', () => {
+  const { parts }=new StackCity().builds.get('through-tower-station')!;
+  const wall=parts.find(p=>p.shade==='metal' && !p.soft && Math.abs(p.x-22)<.2 && p.z===7 && p.hz===3)!;
+  const skin=wall.x-wall.hx;
   const g=new Geo();
   shedVents(g);
   for(let i=0;i<g.pos.length;i+=3) {
     const x=g.pos[i], y=g.pos[i+1], z=g.pos[i+2];
-    if(x<21.82 || x>22 || z<4 || z>9 || y<243+(z-1)*7/13+.69 || y>248.92)
+    if(x<skin-.08 || x>skin || z<4 || z>9 || y<243+(z-1)*7/13+.69 || y>wall.y+wall.hy)
       throw new Error(`Car Shed grille outside the wall at ${x}, ${y}, ${z}`);
   }
 });

@@ -552,7 +552,8 @@ export function stairBank(g:Geo, bank:Bank, phone:boolean) {
 // The lower half of the stair looks at the backs of the Car Shed lockers.
 // Follow the grade up to the existing bank, keeping the passage full width.
 export function shedVents(g:Geo) {
-  g.at(21.892,243,4,-Math.PI/2);
+  // West edge at x=22, backed out .083 m and another .105 m to the outer skin.
+  g.at(22-.083-.105-.006,243,4,-Math.PI/2);
   const slope=7/13, pitch=Math.atan(slope), span=4.889;
   const floor=(u:number)=>(u+3)*slope;
   for(const height of [.817,1.013]) {
