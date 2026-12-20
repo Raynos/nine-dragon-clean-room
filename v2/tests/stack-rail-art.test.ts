@@ -95,6 +95,14 @@ describe('the through train as drawn', () => {
 });
 
 describe('Goods Yard laundry rack', () => {
+  it('fits the full drop ladder, a standing body and the step across its opening', async () => {
+    const b = new StackCity().builds.get('dragon-gate-square')!;
+    const { phys } = await rig(b.parts.filter((p) => !p.soft));
+    const x = RACK.foot[0], z = -38.6;
+    expect(phys.sweepBall(M.bodyRadius, x, 250.34, z, 0, 1, 0, 15.1)).toBe(15.1);
+    expect(phys.sweepBall(M.bodyRadius, x, 264.35, z, 0, 0, 1, 1.6)).toBe(1.6);
+  });
+
   it('hooks from the crank, rides past the overhanging loft and steps off through the roof rail', async () => {
     const b = new StackCity().builds.get('dragon-gate-square')!;
     const place = await rig(b.parts.filter((p) => !p.soft), { anchors: b.anchors });

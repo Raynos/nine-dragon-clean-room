@@ -11,7 +11,7 @@ export const RACK = {
   hookId: 'rack-ring',
   ring: [-1.66, 2.97, 1.86],
   stops: ['Goods Yard', 'Pigeon Roofs'],
-  crank: [-89, 0, -41],
+  crank: [-90, 0, -41],
   low: [-86.5, 0.12, -48.5],
   high: [-79.3, 14, -40],
   landing: [-79.3, 14, -36.8],
