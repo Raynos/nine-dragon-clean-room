@@ -62,6 +62,7 @@ import { desks, openDesk } from '../chapter/desks';
 import { dressCourier } from '../hero/equipment';
 import { RACK } from '../places/stack/rack';
 import { StreetPower } from '../cityscape/power';
+import { YardFight } from '../cityscape/yard-fight';
 import { Court } from '../cityscape/court';
 import { Stores } from '../cityscape/stores';
 import { Rack } from '../cityscape/rack';
@@ -149,6 +150,7 @@ export class Play {
   private readonly moments: MomentView;
   private readonly power: StreetPower | null;
   private readonly court: Court | null;
+  private readonly yard: YardFight | null;
   private readonly stores: Stores | null;
   private readonly laundry: Rack | null;
   private readonly feeder: SwitchHouse | null;
@@ -170,6 +172,7 @@ export class Play {
     // the real Courier, dressed city or grey
     const { view, dress, phone } = s, tier = phone ? 'heroPhone' : 'hero', body = dress?.body ?? create({}, 1, tier, { head: headFor({ params: {}, seed: 1, tier, outfit: COURIER_OUTFIT }) });
     this.courier = body;
+    if (s.town) s.town.view.courier = body;
     if (!dress) view.setBody(body.group);
     this.fightView.sword = body.sword;
     const { teller } = s.sound;
@@ -188,6 +191,7 @@ export class Play {
     this.loot = new LootView(scene, () => { if (this.game.time - rang > 0.12) { rang = this.game.time; s.sound.audio.play('cash', { volume: 0.35, pitch: 1.2 }); } });
     this.power = this.game.chapter && new StreetPower(scene, this.game.chapter, s.sound.audio, s.lights?.look.lamps);
     this.court = this.game.chapter && new Court(scene, phone);
+    this.yard = this.game.chapter && new YardFight(scene, phone);
     this.stores = this.game.chapter && new Stores(scene, phone, this.game.chapter);
     this.laundry = this.game.chapter && new Rack(scene, phone);
     this.feeder = this.game.chapter && new SwitchHouse(scene, phone);
@@ -289,7 +293,7 @@ export class Play {
   private stands(feet: Vec, acted: Parameters<CourierBody['draw']>[2], k: number): void {
     const { portrait: p, body } = this, on = p.pane !== null;
     body.posed = on ? p.facing : null;
-    body.draw(this.paused && !on ? 0 : on ? this.dt : this.game.fight.slowed(this.dt), on ? p.feet : feet, acted, k);
+    body.draw(this.paused && !on ? 0 : on ? this.dt : this.game.fight.slowed(this.dt), on ? p.feet : feet, acted, k, on ? null : this.game.chapter?.carriage.seat);
   }
   speaking(): Speaking[] { return this.scenes.player.speaking(); }
   /** something overhead that everybody looks up at now: the lift, as it sticks */
@@ -395,6 +399,7 @@ export class Play {
     if (this.game.chapter) this.feeder?.update(this.game.time, this.game.chapter.switchPuzzle.state, this.game.rides.get(SWITCH.liftId), this.k);
     this.power?.draw(cam.eye, this.game.time);
     this.court?.update(cam.eye, this.game.time);
+    this.yard?.update(cam.eye, this.game.time, this.game.log.step('price-on-your-arm')?.goal.do === 'fight', this.game.log.flag('nine-forty'));
     this.stores?.update(cam.eye, this.game.time, this.paused ? 0 : dt);
     this.laundry?.update(this.game.time, this.game.rides.get(RACK.id), this.game.log.flag('ladder'), this.k);
     this.shutters?.draw(this.paused ? 0 : dt, cam.eye);

@@ -3,6 +3,8 @@
 import type { Mover } from '../actors/mover';
 import type { Fight } from '../combat/fight';
 import type { Vec } from '../core/hook';
+import type { CarriageSeat } from '../chapter/carriage';
+import { floor } from '../chapter/passengers';
 import { angDiff } from '../core/rng';
 import { BLOW } from '../hero/anim/animator';
 import { ACTIONS, finisherOf, setPiece } from '../hero/anim/clips';
@@ -94,7 +96,7 @@ export class CourierBody {
     return { lookAt: t.eyes, gaze: t.eyes, face, talk: loud, speak: 1 };
   }
   /** `k`: how far this picture is from the last tick to this one */
-  draw(dt: number, feet: Vec, acted: (ActorPose & { talk?: number }) | null, k: number): void {
+  draw(dt: number, feet: Vec, acted: (ActorPose & { talk?: number }) | null, k: number, seat?: CarriageSeat | null): void {
     const r = this.rides.carrying, was = this.car;
     this.car = null;
     if (r) {
@@ -109,6 +111,16 @@ export class CourierBody {
       if (this.lain > this.up + RISES) this.lain = -1;
     }
     this.since = this.fight.fighting || this.fight.fighter.act ? 0 : this.since + dt;
-    this.body.update(dt, this.state(feet, acted));
+    const st = this.state(feet, acted);
+    if (acted && this.car) {
+      st.pos = acted.pos; st.facing = acted.facing; st.vel = acted.vel;
+    }
+    if (!acted && seat && this.car?.i === seat.car) {
+      st.pos = floor(this.car, seat.at);
+      st.facing = this.car.yaw + seat.yaw;
+      st.mode = 'sit'; st.seat = seat.at.y; st.armed = false;
+      st.vel = { x: 0, y: 0, z: 0 };
+    }
+    this.body.update(dt, st);
   }
 }

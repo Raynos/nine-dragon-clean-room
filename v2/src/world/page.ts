@@ -40,6 +40,7 @@ import { drawStops } from '../ui/stops';
 import { touchControls } from '../ui/touch';
 import { NO_SCENES, scenePage } from '../scene/page';
 import { cast, street } from '../town/game';
+import { commuters } from '../chapter/passengers';
 import { orders } from '../town/tailoring';
 import { plans, settlers } from '../town/plans';
 import groundFile from 'virtual:sunny.nav';
@@ -152,7 +153,12 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   const town = peopled ? new Town({ scene: view.scene, camera: view.camera, sun: day && 'look' in day ? day.look.day : null, phys, tier, sound, rides, plans: who, ready: (p) => stream.ready(cellOf(p.x, p.y, p.z)) }) : null;
   await heads;
   const play = begin && new game.Play({ begin, town, scene: view.scene, camera: view.camera, place, hero, rides, cam, input, sound, q, view, dress: look2, lights: day && 'look' in day ? day : undefined, phone: tier.name === 'phone' });
-  const subs = town && !play ? scenePage(NO_SCENES, () => town.said()) : null, folk = () => (play ? cast(play.game, hero, sound.teller, sound.audio.latency, play.sight) : []);
+  const subs = town && !play ? scenePage(NO_SCENES, () => town.said()) : null, folk = (k = 1) => {
+    if (!play) return [];
+    const all = cast(play.game, hero, sound.teller, sound.audio.latency, play.sight);
+    if (play.game.chapter) commuters(rides, k, all);
+    return all;
+  };
   // (beside the cells and the first frames; the title waits for them too)
   void town?.load(() => view.drawn(), folk().filter((f) => Math.hypot(f.pos.x - spawn.x, f.pos.y - spawn.y, f.pos.z - spawn.z) < 90));
   left = () => { sound.audio.suspend(); return play ? play.save() : false; };
@@ -258,7 +264,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
     if (arm !== undefined) cam.arm = arm;
     drawTouch(hero.hook !== null, play?.thumbs());
     drawStops(rides);
-    town?.draw(play?.paused ? 0 : dt, lens.eye, folk());
+    town?.draw(play?.paused ? 0 : dt, lens.eye, folk(k));
     subs?.draw(dt);
     live?.(now);
     // the picture's size follows what the card can carry, from the last frames behind the title on

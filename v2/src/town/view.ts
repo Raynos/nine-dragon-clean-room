@@ -51,6 +51,9 @@ export function crownOf(h: Hero): Crown { const p = h.sockets.head.getWorldPosit
 
 /** Somebody to draw. `key` is who they are: the same body every time. */
 export interface Figure {
+  /** Story actors with a precise floor mark, including the moving train. */
+  acted?: boolean;
+  freeHands?: boolean;
   key: string; pos: Vec; facing: number;
   /** m/s along `facing` */
   pace: number;
@@ -174,7 +177,7 @@ export class TownView {
     const { seed, dye } = this.is(f, true, null), age = f.age ?? 35, params = Object.fromEntries(Object.entries({ sex: f.sex, age, height: f.height }).filter(([, v]) => v !== undefined));
     // (who the story has drawn as themselves comes as drawn, in their own colours: hero/trades.ts)
     const named = (NAMED as Readonly<Record<string, (typeof NAMED)[keyof typeof NAMED] | undefined>>)[f.key];
-    const o: Order = named ? { key: f.key, seed: named.seed, tier: storyTier(f.key, this.tier), params: named.params as Order['params'], outfit: named.outfit, heads: headsUrl(this.tier, 'rest') } : { key: f.key, seed, tier: kitOf(this.tier), params, outfit: cut(seed, age, { hat: false }) }, m = await tailoring().make(o);
+    const o: Order = named ? { key: f.key, seed: named.seed, tier: storyTier(f.key, this.tier), params: named.params as Order['params'], outfit: f.freeHands ? { ...named.outfit, held: null } : named.outfit, heads: headsUrl(this.tier, 'rest') } : { key: f.key, seed, tier: kitOf(this.tier), params, outfit: cut(seed, age, { hat: false }) }, m = await tailoring().make(o);
     await this.turn();
     const b = this.body(o, m, null, []);
     if (!named) b.dye(dye);
@@ -312,6 +315,12 @@ export class TownView {
     if (!s || gap(s.pos, f.pos) > 4) this.shown.set(f.key, (s = { pos: { ...f.pos }, facing: f.facing, vel: { x: 0, y: 0, z: 0 }, round: s?.round ?? 0 }));
     if (f.on && s.on) for (const a of ['x', 'y', 'z'] as const) s.pos[a] += f.on[a] - s.on[a];
     s.on = f.on ?? null;
+    if (f.acted || f.on && f.job === 'sit') {
+      Object.assign(s.pos, f.pos);
+      s.facing = f.facing;
+      s.vel.x = Math.sin(f.facing) * f.pace; s.vel.z = Math.cos(f.facing) * f.pace;
+      return s;
+    }
     const k = 1 - Math.exp(-11 * dt), x = s.pos.x, z = s.pos.z;
     s.pos.x += Math.sin(f.facing) * f.pace * dt * 0.92; s.pos.z += Math.cos(f.facing) * f.pace * dt * 0.92;
     for (const a of ['x', 'y', 'z'] as const) s.pos[a] += (f.pos[a] - s.pos[a]) * k;

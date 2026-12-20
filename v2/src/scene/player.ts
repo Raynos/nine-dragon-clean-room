@@ -16,7 +16,7 @@ import { LINES, type LineId } from '../audio/voices/lines';
 import type { Shelf, TakeKey } from '../audio/voices/shelf';
 import { G_PLATFORM, G_WORLD, type Physics } from '../core/physics';
 import { clamp, hashStr } from '../core/rng';
-import type { Rides } from '../core/rides';
+import { drawn, type Rides } from '../core/rides';
 import { findOpenGround } from '../core/safe-ground';
 import { M } from '../metrics';
 import type { P3, SceneData, SceneKind, Shot } from './data';
@@ -270,18 +270,19 @@ export class ScenePlayer {
 
   // ---------------------------------------------------------------- the hero
   /** the scene's floor in the world, now */
-  private place(data: SceneData): { base: Live['base']; floor(p: P3): number } {
+  private place(data: SceneData, k?: number): { base: Live['base']; floor(p: P3): number } {
     const { rides, phys } = this.w, { origin, aboard } = data, o = origin ?? { x: 0, y: 0, z: 0 };
     let base = { x: o.x, y: o.y, z: o.z, yaw: origin?.yaw ?? 0 };
     if (aboard) {
-      const c = rides.get(aboard.ride).cars[aboard.car].pose, s = Math.sin(c.yaw), k = Math.cos(c.yaw);
-      base = { x: c.x + o.x * k + o.z * s, y: c.y + o.y, z: c.z - o.x * s + o.z * k, yaw: base.yaw + c.yaw };
+      const car = rides.get(aboard.ride).cars[aboard.car];
+      const c = k === undefined ? car.pose : drawn(car, k), s = Math.sin(c.yaw), cos = Math.cos(c.yaw);
+      base = { x: c.x + o.x * cos + o.z * s, y: c.y + o.y, z: c.z - o.x * s + o.z * cos, yaw: base.yaw + c.yaw };
     }
     return { base, floor: (p) => floorUnder(phys, p, data.climbs) };
   }
-  private live(run: Run): Live {
+  private live(run: Run, k?: number): Live {
     const { hero } = this.w;
-    return { ...this.place(run.data), aspect: this.aspect, hero: { pos: hero.pos, facing: hero.facing, vel: hero.vel }, subs: this.subsTop, swing: run.swing?.by };
+    return { ...this.place(run.data, k), aspect: this.aspect, hero: { pos: hero.pos, facing: hero.facing, vel: hero.vel }, subs: this.subsTop, swing: run.swing?.by };
   }
   /** m from the hero to whoever of the scene is nearest */
   private near(run: Run): number {
@@ -333,7 +334,7 @@ export class ScenePlayer {
       return out(play, cam.heroShown);
     }
     if (run.swing?.tall !== isTall(aspect)) { run.swing = null; run.swing = { tall: isTall(aspect), by: swings(phys, run.score, this.live(run)) }; run.through.clear(); }
-    const t = this.drawn(run, k), live = this.live(run), shot = run.score.lens(t, live), i = run.score.shotAt(t);
+    const t = this.drawn(run, k), live = this.live(run, k), shot = run.score.lens(t, live), i = run.score.shotAt(t);
     let w = shot.play;
     // out of sight, the play camera waits behind the hero, ready to take over
     if (w <= 0) { cam.yaw = wrap(hero.facing + Math.PI); cam.pitch = -0.1; }
@@ -375,7 +376,7 @@ export class ScenePlayer {
   actors(k = 0, late = 0): Map<string, ActorPose & { talk: number }> {
     const out = new Map<string, ActorPose & { talk: number }>();
     for (const run of this.runs) {
-      const t = this.drawn(run, k), live = this.live(run);
+      const t = this.drawn(run, k), live = this.live(run, k);
       for (const who of Object.keys(run.data.cast)) {
         const a = { ...run.score.actor(who, t, live), talk: 0 };
         if (a.line) {
