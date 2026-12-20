@@ -519,6 +519,7 @@ export class Game {
     this.chapter?.switchPuzzle.offer(offer);
     this.chapter?.laundry.offer(offer);
     this.chapter?.carriage.offer(offer);
+    this.chapter?.hunts.offer(offer);
     if (this.rides.carrying) this.chapter?.signals.aboard(offer);
     if (restricted) return this.pickPrompt(c, found);
     this.chapter?.offer(offer);
@@ -716,7 +717,7 @@ export class Game {
     let to: Target | null = null;
     if (at) {
       // (aboard there is no way on foot, and to look for one is to look through the whole city)
-      const way = t.step.goal.do === 'hook' || this.riding || this.leaping || (this.rising && !this.hero.grounded) ? { at, left: Math.hypot(at.x - h.x, at.y - h.y, at.z - h.z), stairs: true } : this.ways.to(h, at, this.nav);
+      const way = t.step.goal.do === 'hook' || (t.step.goal.do === 'carriage' && Math.hypot(h.x - at.x, h.y - at.y, h.z - at.z) < 4.5) || this.riding || this.leaping || (this.rising && !this.hero.grounded) ? { at, left: Math.hypot(at.x - h.x, at.y - h.y, at.z - h.z), stairs: true } : this.ways.to(h, at, this.nav);
       to = { at, go: this.inSight(h, way.at), left: way.left, dist: Math.hypot(at.x - h.x, at.y - h.y, at.z - h.z), up: way.stairs ? at.y - h.y : 0 };
     }
     this.shown = { key, t: this.time, to };
