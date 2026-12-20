@@ -3,6 +3,7 @@
 import * as THREE from 'three/webgpu';
 import type { KitChunk, Look } from './index';
 import { Geo, S } from './geo';
+import { streetCases } from './street-cases';
 import { COVERED_ROAD, STREET } from './street-plan';
 import { counter } from './wares';
 import { freight } from './street-freight';
@@ -37,6 +38,7 @@ export function dressStreet(look: Look, chunk: KitChunk, y: number): StreetScene
   const detail = new Geo(), cloth = new Geo();
   streetSteel(look, chunk, g, detail, y);
   streetFronts(look, chunk, g, detail, cloth, y);
+  streetCases(look, chunk, detail, y);
   for (const shop of COVERED_ROAD.shops) streetShop(look, chunk, {
     ...shop, counterX: (shop.counter.x - shop.x) * shop.out, counterZ: (shop.counter.z - shop.wall) * shop.out,
   }, y, detail, cloth);

@@ -1,0 +1,57 @@
+import { expect, it } from 'vitest';
+import { Geo } from '../../src/look/geo';
+import { Kit } from '../../src/look/kit';
+import { SIGNS } from '../../src/look/signs';
+import { BAYS, streetCases } from '../../src/look/street-cases';
+import { STREET, STREET_DOORS, COVERED_ROAD } from '../../src/look/street-plan';
+import { lookTier } from '../../src/look/tier';
+import { TIERS } from '../../src/render/tier';
+
+it('only dresses solid walls, leaving all shop entrances and side streets open', () => {
+  expect(BAYS.length).toBe(11);
+  for (const b of BAYS) {
+    const wall = b.out === 1 ? STREET.left : STREET.right;
+    expect(COVERED_ROAD.boxes.some(a => a.shade === 'mass' && a.x - a.hx <= b.lo && a.x + a.hx >= b.hi
+      && Math.abs(a.z + b.out * a.hz - wall) < 1e-5), b.kind).toBe(true);
+    for (const a of COVERED_ROAD.shops) {
+      if (a.wall === wall) expect(a.x + a.width / 2 < b.lo || a.x - a.width / 2 > b.hi, a.id).toBe(true);
+    }
+    for (const d of STREET_DOORS) {
+      if (d.z === wall) expect(d.x1 < b.lo || d.x0 > b.hi, d.id).toBe(true);
+    }
+    for (const a of BAYS) {
+      if (a !== b && a.out === b.out) expect(a.hi < b.lo || b.hi < a.lo).toBe(true);
+    }
+  }
+});
+
+it.each(['desktop', 'phone'] as const)('keeps every %s fixture within the wall clearance, even below the stairs', name => {
+  const g = new Geo(), tier = lookTier(TIERS[name]), chunk = new Kit(tier, {}).chunk();
+  // Check every corner against the same three-dimensional envelope as the hardware.
+  const fits = (x: number, y: number, z: number) => BAYS.some(b => {
+    const projection = b.out * (z - (b.out === 1 ? STREET.left : STREET.right));
+    return projection >= -1e-6 && projection <= .17 && x >= b.lo - 1e-6 && x <= b.hi + 1e-6
+      && y >= 0 && y < (b.kind === 'cobbler' ? 3.18 : 3.5);
+  });
+  let signs = 0;
+  streetCases({tier, sign(_, id, m, h, opt) {
+    const s = SIGNS.find(a => a.id === id)!;
+    expect(s?.style, id).toBe('paint');
+    expect([...s.text]).toHaveLength(2);
+    // The painted two-character boards use 94px cells with a 22px margin on each edge.
+    const half = h * (s.vertical ? 138 / 232 : 232 / 138) / 2;
+    const [x, y, z] = m.elements.slice(12, 15);
+    for (const dx of [-half, half]) for (const dy of [-h/2,h/2]) for (const side of [-1, 1]) {
+      expect(fits(x+dx, y-250+dy, z+side*opt!.depth!/2), id).toBe(true);
+    }
+    signs++;
+  }}, chunk, g, 250);
+  expect(signs).toBe(13);
+  expect(g.triangleCount).toBeGreaterThan(0);
+  expect(g.triangleCount).toBeLessThan(name === 'phone' ? 4500 : 9800);
+  const bad: number[][] = [];
+  for (let i=0; i<g.pos.length; i+=3) {
+    if (!fits(g.pos[i], g.pos[i+1], g.pos[i+2])) bad.push(g.pos.slice(i,i+3));
+  }
+  expect(bad.slice(0,4)).toEqual([]);
+});
