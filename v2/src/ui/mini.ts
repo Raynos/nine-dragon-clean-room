@@ -4,15 +4,17 @@
 import type { P3 } from '../places/build';
 import { citySheet, wayOf, type Ahead } from './map';
 import type { Sheet } from './map-draw';
+import { sign } from './chart-draw';
+import { section } from '../chapter/directions';
 import { openScreen } from './screen';
 
 /** the glass at night: worn steel floors, the way in brass, the line in cinnabar */
-const NIGHT = '#0d1519', FLOOR = '#51616a', RIM = '#93a4aa', LOW = '#26333a', OVER = '#b9c6c9', GOLD = '#ffc65c', INK = '#0a0f12', RED = '#e0432c';
-const DOT = { foe: '#ff5a42', elite: '#ffc65c', ask: '#ffd98a', shop: '#5ef2d6', errand: '#80eaff', board: '#ead0a2', trial: '#ffb46a', radio: '#a8ff9f' } as const;
+const NIGHT = '#09171b', FLOOR = '#3e6764', RIM = '#c0dcce', LOW = '#1b3238', OVER = '#badcd9', GOLD = '#ffc65c', INK = '#0a0f12', RED = '#e0432c';
+const DOT = { foe: '#ff5a42', elite: '#ffc65c', ask: '#ffd98a', shop: '#5ef2d6', errand: '#80eaff', board: '#ead0a2', trial: '#ffb46a', radio: '#a8ff9f', rail: '#ff8564', locked: '#d7b58d' } as const;
 /** the dots are drawn again so often (ms) */
 const OFTEN = 100;
 /** this much is drawn past what is seen, and after so many metres it is drawn again */
-const SPARE = 14, MOVED = 7, LIFTED = 2;
+const SPARE = 10, MOVED = 4, LIFTED = 1.55;
 /** floors this far from the hero's own height are another level (m) */
 const LEVEL = 4.5;
 /** a stair belongs to the level it leaves from for this much of its height (m) */
@@ -34,6 +36,8 @@ export class MiniMap {
   private drawn: { x: number; y: number; z: number; to: P3 | null; size: number; way: boolean } | null = null;
   private walk: P3[] = [];
   private to: P3 | null = null;
+  private stair: P3 | null = null;
+  private climbing = false;
   private asked = 0;
   private said = '';
 
@@ -52,8 +56,15 @@ export class MiniMap {
   draw(view: number, now = performance.now()): void {
     const sheet = this.root.offsetParent === null ? null : citySheet(this.from);
     if (!sheet) return;
-    const me = this.from.me(), [x, y, z] = me.at, size = this.root.clientWidth, seen = size > 130 ? 58 : 42, k = size / 2 / seen, { drawn } = this;
-    if (now - this.asked > 300) { this.asked = now; const w = wayOf(sheet, this.from); this.to = w.walk.length ? w.walk[w.walk.length - 1] : w.goal; this.walk = w.walk; }
+    const me = this.from.me(), [x, y, z] = me.at, size = this.root.clientWidth, seen = size > 130 ? 32 : 24, k = size / 2 / seen, { drawn } = this;
+    if (now - this.asked > 300 || !drawn) {
+      this.asked = now;
+      const w = wayOf(sheet, this.from);
+      this.to = w.walk.length ? w.walk[w.walk.length - 1] : w.goal; this.walk = w.walk;
+      const first = w.walk.findIndex(p => Math.abs(p[1]-y) >= 2.1);
+      this.stair = first > 0 ? w.walk[first-1] : null;
+      this.climbing = first > 0 && w.walk[first][1] > y;
+    }
     const same = drawn && drawn.size === size && drawn.way === this.walk.length > 1 && (drawn.to === this.to || (!!drawn.to && !!this.to && Math.hypot(drawn.to[0] - this.to[0], drawn.to[1] - this.to[1], drawn.to[2] - this.to[2]) < 2));
     if (!same || Math.hypot(drawn!.x - x, drawn!.z - z) > MOVED || Math.abs(drawn!.y - y) > LIFTED) this.paint(sheet, x, y, z, size, seen, k);
     const at = this.drawn!, turn = view - Math.PI;
@@ -82,43 +93,49 @@ export class MiniMap {
   private marked = 0;
   private dots(k: number, y: number, view: number): void {
     const list = this.from.dots?.() ?? [];
-    if (!list.length && !this.marked) return;
-    this.marked = list.length;
+    if (!list.length && !this.marked && !this.stair) return;
+    this.marked = list.length + Number(!!this.stair);
     const { width } = this.canvas, d = Math.min(2, devicePixelRatio || 1), at = this.drawn!, g = this.over.getContext('2d')!;
     if (this.over.width !== width) { this.over.width = this.over.height = width; this.over.style.width = this.over.style.height = this.canvas.style.width; }
     g.setTransform(d, 0, 0, d, 0, 0);
     g.clearRect(0, 0, width, width);
     for (const p of list) {
-      const far = Math.abs(p.at.y - y) > LEVEL, r = p.kind === 'foe' ? 3.5 : 5;
+      const rise=p.at.y-y, far = Math.abs(rise)>LEVEL, enemy=p.kind==='foe'||p.kind==='elite';
+      if (Math.abs(rise) > (enemy ? 5.5 : 12) || (p.kind==='locked' && far)) continue;
+      const r = p.kind === 'foe' ? 3.5 : 5;
       g.setTransform(d, 0, 0, d, width / 2 + (p.at.x - at.x) * k * d, width / 2 + (p.at.z - at.z) * k * d);
       // (what has an upright stays upright on the glass, which turns under it)
       g.rotate(Math.PI - view);
-      g.globalAlpha = far ? 0.45 : 1; g.fillStyle = DOT[p.kind]; g.strokeStyle = INK; g.lineWidth = 1.5;
+      g.globalAlpha = far ? 0.48 : 1; g.fillStyle = DOT[p.kind]; g.strokeStyle = INK; g.lineWidth = 1.5;
       g.beginPath();
       if (p.kind === 'foe') g.arc(0, 0, p.awake ? r + 1 : r, 0, 7);
       else if (p.kind === 'elite') { g.moveTo(0, -r - 2); g.lineTo(r + 1, r); g.lineTo(-r - 1, r); g.closePath(); }
       else if (p.kind === 'errand') {
         g.rotate(Math.PI / 4); g.rect(-4.8, -4.8, 9.6, 9.6); g.rect(-2, -2, 4, 4);
       }
-      else if (p.kind === 'trial') {
-        g.rect(-2, -8, 4, 2.5);
-        g.moveTo(5.4, .5); g.arc(0, .5, 5.4, 0, 2 * Math.PI); g.fill(); g.stroke();
-        g.beginPath(); g.moveTo(0, -3.3); g.lineTo(0, .5); g.lineTo(2.7, 1.8); g.stroke();
+      else if (p.kind !== 'ask') {
+        const small = p.kind==='locked', radius = small?5.7:k>2.2?8.3:7;
+        g.arc(0,0,radius,0,Math.PI*2);g.fillStyle=INK;g.fill();
+        g.strokeStyle=DOT[p.kind];g.lineWidth=1;g.stroke();sign(g,p.kind,radius*1.51);
         continue;
       }
-      else if (p.kind === 'board') {
-        g.rect(-4.5, -5.5, 9, 11); g.moveTo(-2.5,-2); g.lineTo(2.5,-2); g.moveTo(-2.5,1); g.lineTo(1,1);
-      }
-      else if (p.kind === 'radio') {
-        g.arc(0, 0, 2.7, 0, Math.PI * 2);
-        for (const a of [0, Math.PI]) { g.moveTo(5 * Math.cos(a - .83), 5 * Math.sin(a - .83)); g.arc(0,0,5,a-.83,a+.83); }
-      }
-      else if (p.kind === 'shop') g.rect(1 - r, 1 - r, 2 * r - 2, 2 * r - 2);
       else { g.moveTo(-2, -r - 2); g.lineTo(2, -r - 2); g.lineTo(1.2, 1.5); g.lineTo(-1.2, 1.5); g.closePath(); g.moveTo(1.8, 5); g.arc(0, 5, 1.8, 0, 7); }
       g.stroke(); g.fill();
+      if (p.level !== undefined && (p.awake || p.kind==='elite') && k>2.2) {
+        g.font='bold 13px system-ui';g.textAlign='center';g.strokeStyle=INK;g.lineWidth=3;
+        g.strokeText(String(p.level),0,-8);g.fillStyle='#fff1d2';g.fillText(String(p.level),0,-8);
+      }
       if (p.awake) { g.strokeStyle = DOT[p.kind]; g.beginPath(); g.arc(0, 0, r + 3.5, 0, 7); g.stroke(); }
     }
     g.globalAlpha = 1;
+    const stair=this.stair;
+    if (stair && Math.hypot(stair[0]-at.x,stair[2]-at.z)>5) {
+      g.setTransform(d,0,0,d,width/2+(stair[0]-at.x)*k*d,width/2+(stair[2]-at.z)*k*d);
+      g.rotate((this.climbing?Math.PI:0)-view);
+      g.fillStyle=INK;g.strokeStyle=GOLD;g.lineWidth=1.3;g.beginPath();g.arc(0,0,8.3,0,7);g.fill();g.stroke();
+      g.beginPath();g.lineWidth=1.8;
+      for (const y of [-.5,4]) {g.moveTo(-4,y);g.lineTo(0,y-4);g.lineTo(4,y);}g.stroke();
+    }
   }
 
   private paint(sheet: Sheet, x: number, y: number, z: number, size: number, seen: number, k: number): void {
@@ -134,15 +151,28 @@ export class MiniMap {
     g.globalAlpha = 1; g.fillStyle = NIGHT; g.fillRect(0, 0, side * d, side * d);
     g.setTransform(k * d, 0, 0, k * d, (side / 2 - x * k) * d, (side / 2 - z * k) * d);
     g.lineJoin = g.lineCap = 'round';
+    g.lineWidth=.7/k;g.strokeStyle='#7ecac526';g.beginPath();
+    for(let i=Math.ceil((x-half)/8)*8;i<x+half;i+=8) {g.moveTo(i,z-half);g.lineTo(i,z+half);}
+    for(let i=Math.ceil((z-half)/8)*8;i<z+half;i+=8) {g.moveTo(x-half,i);g.lineTo(x+half,i);}g.stroke();
     // what is under the hero's level is dim, what is over it only an outline
-    for (const p of this.tops) if (p.box[2] > x - half && p.box[0] < x + half && p.box[3] > z - half && p.box[1] < z + half) {
+    for(const solid of [false,true]) for (const p of this.tops) if (p.box[2] > x - half && p.box[0] < x + half && p.box[3] > z - half && p.box[1] < z + half) {
       const off = p.y - y, on = Math.abs(off) < p.reach;
-      g.globalAlpha = on ? 1 : off < 0 ? 0.8 : 0.07; g.fillStyle = on ? FLOOR : off < 0 ? LOW : OVER; g.fill(p.path, 'evenodd');
-      g.globalAlpha = on ? 0.9 : 0.3; g.strokeStyle = on ? RIM : OVER; g.lineWidth = (on ? 1 : 0.8) / k; g.stroke(p.path);
+      if (on!==solid || Math.abs(off)>17) continue;
+      g.globalAlpha = on ? 1 : off < 0 ? 0.66 : 0.065; g.fillStyle = on ? FLOOR : off < 0 ? LOW : OVER; g.fill(p.path, 'evenodd');
+      g.globalAlpha = on ? 0.9 : 0.13; g.strokeStyle = on ? RIM : OVER; g.lineWidth = (on ? 1 : 0.8) / k; g.stroke(p.path);
     }
     g.globalAlpha = 1;
     const line = (path: readonly P3[], wide: number, colour: string): void => { g.beginPath(); path.forEach((p, i) => { if (i) g.lineTo(p[0], p[2]); else g.moveTo(p[0], p[2]); }); g.strokeStyle = colour; g.lineWidth = wide / k; g.stroke(); };
-    line(atlas.rail, 4, INK); line(atlas.rail, 2.2, RED);
-    if (this.walk.length > 1) { line(this.walk, 7, INK); line(this.walk, 4, GOLD); }
+    if (atlas.rail.some(p=>Math.abs(p[1]-y)<8)) {
+      line(atlas.rail,4,INK);line(atlas.rail,2.2,RED);
+    }
+    if (this.walk.length > 1) {
+      const next=this.walk.findIndex(p=>section(p[1])!==section(y) && Math.abs(p[1]-y)>3);
+      const here=next<0 ? this.walk : this.walk.slice(0,next+1);
+      if (next>=0) {
+        g.setLineDash([4/k,4/k]);line(this.walk.slice(next),2.7,GOLD);g.setLineDash([]);
+      }
+      line(here,6,INK);line(here,3.2,GOLD);
+    }
   }
 }

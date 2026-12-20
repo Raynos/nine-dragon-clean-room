@@ -6,6 +6,8 @@ import type { Input } from '../core/input';
 import { keyName } from '../core/keys';
 import { words } from '../quests/words';
 import type { Foe } from '../foes/foe';
+import { PLATFORMS } from '../ground/stack-rail';
+import { vec } from '../ground/city';
 import { ORDER } from '../ground/atlas';
 import { RECEIVERS } from '../chapter/receiver';
 import { districtShops } from '../chapter/vendors';
@@ -28,6 +30,7 @@ import { addScreen, closeScreen, openScreen, screensOver } from '../ui/screen';
 import { onSettings, settings } from '../ui/settings';
 import '../ui/skin.css';
 import '../ui/last-call.css';
+import '../ui/courier.css';
 
 /** something better is offered so long (s) */
 const OFFER = 9;
@@ -139,6 +142,12 @@ export class GameHud {
       }
       for (const r of RECEIVERS) if (!signals.has(r) && near(r.at) && g.connections!.isOpen(r.district)) out.push({ kind: 'radio', at: r.at });
       for (const { at } of districtShops(g)) if (near(at)) out.push({ kind: 'shop', at });
+      for (const p of PLATFORMS) {
+        if (!g.connections!.isOpen(p.district)) continue;
+        const at = vec(p.wait);
+        if (near(at)) out.push({ kind: 'rail', at });
+      }
+      for (const gate of g.connections!.closed) if (near(gate.at)) out.push({ kind: 'locked', at: gate.at });
       const station = g.chapter.station;
       const lap = g.chapter.kite.lap ?? g.chapter.archive.lap ?? g.chapter.vents.lap;
       const at = laundry.race.checkpoint ?? lap?.at ?? g.chapter.trolley.objective?.at ?? g.chapter.stepsFire.objective?.at ?? g.chapter.fishPump.objective?.at ?? g.chapter.surge.objective?.at ?? g.chapter.battery.objective?.at ?? g.chapter.surgery.objective?.at ?? station.objective?.at ?? g.chapter.blackout.state.target ?? contracts.current?.at;
@@ -146,7 +155,7 @@ export class GameHud {
     }
     const wanted = new Set(g.log.live().map(({ step: { goal } }) => (goal.do === 'talk' || goal.do === 'shop' ? goal.to : null)));
     for (const b of g.folk.bodies) if (near(b.pos)) { if (wanted.has(b.person.id)) out.push({ kind: 'ask', at: b.pos }); else if (!g.chapter && SELLERS[b.person.id] && g.log.isDone('covered-road')) out.push({ kind: 'shop', at: b.pos }); }
-    for (const f of g.fight.foes) if (f.open && !f.sparring && near(f.pos)) out.push({ kind: f.kind.elite || f.rare ? 'elite' : 'foe', at: f.pos, awake: f.awake });
+    for (const f of g.fight.foes) if (f.open && !f.sparring && near(f.pos)) out.push({ kind: f.kind.elite || f.rare ? 'elite' : 'foe', at: f.pos, awake: f.awake, level: f.level });
     return out;
   }
   /** what is won, for the log at the foot of a desk */

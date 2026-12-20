@@ -95,7 +95,9 @@ export class DeskHud {
   private drawn = '';
   private said: Record<string, string> = {};
   private readonly opponent: Opponent;
-  readonly feed = new Feed();
+  readonly feed = new Feed(3,4.5);
+  private until = 7;
+  private lastSlots = '';
 
   /** `under`: where the target stands in the page's own order (on a phone it is one of the column under the goal) */
   constructor(root: HTMLElement, under: HTMLElement, private readonly g: Game, pause: () => void) {
@@ -117,12 +119,25 @@ export class DeskHud {
     this.log.className = 'feed';
     under.after(this.foe);
     root.append(this.bar, this.life, this.more, this.log);
+    this.more.addEventListener('pointerenter',()=>{this.until=g.time+3.5;});
   }
   private set(el: Element | null, key: string, text: string): void { if (this.said[key] !== text) { this.said[key] = text; el!.textContent = text; } }
 
   draw(): void {
     const { g } = this, f = g.fight.fighter, touch = document.body.classList.contains('touch'), share = Math.max(0, f.hp / f.maxHp), breath = g.fight.hero.stamina / M.staminaMax, weak = share < 0.3;
     const at = touch ? this.life : this.bar;
+    // Keep health and cooldowns anchored during a fight. Outside combat give
+    // new actions time to read, then let the street fill the lower frame again.
+    const kit = f.weapon.id + '/' + f.level;
+    if (kit !== this.lastSlots || g.fight.fighting || f.act || f.aiming || f.parrying>0 ||
+        f.reloading>0 || share<1 || breath<.99 || !g.hero.grounded || g.hero.st!=='move') {
+      this.lastSlots=kit;
+      this.until=Math.max(this.until, g.time+3.5);
+    }
+    const quiet=g.time>this.until && !f.skills.some(s=>s.left>0);
+    at.classList.toggle('resting',quiet);
+    this.more.classList.toggle('resting',quiet);
+    this.log.classList.toggle('under-note',!!g.note);
     this.set(at.querySelector('.lv'), `lv${touch}`, `${f.level}`);
     at.classList.toggle('weak', weak);
     if (touch) {
@@ -131,7 +146,7 @@ export class DeskHud {
       this.life.querySelector<HTMLElement>('.st i')!.style.width = `${100 * breath}%`;
       this.life.querySelector<HTMLElement>('.st')!.style.opacity = breath < 0.99 ? '1' : '0';
     } else {
-      this.bar.style.setProperty('--hp', share.toFixed(3)); this.bar.style.setProperty('--st', breath.toFixed(3)); this.bar.style.setProperty('--xp', g.progress.share.toFixed(3));
+      this.meter('hp',share);this.meter('st',breath);this.meter('xp',g.progress.share);
       this.set(this.bar.querySelector('.orb p b'), 'orb', `${Math.ceil(Math.max(0, f.hp))}`); this.set(this.bar.querySelector('.orb p span'), 'most', `/ ${f.maxHp}`);
       this.slots();
       const now = this.feed.html(g.time);
@@ -140,6 +155,10 @@ export class DeskHud {
     this.target(g.box || g.shop || g.framed ? null : this.opponent.now());
   }
 
+  private meter(id:string,fraction:number):void {
+    const value=fraction.toFixed(3), key='meter-'+id;
+    if(this.said[key]!==value){this.said[key]=value;this.bar.style.setProperty('--'+id,value);}
+  }
   private slots(): void {
     const list = slots(this.g.fight), key = (s: Slot): string => (s.mouse ? MOUSE(s.mouse) : `<kbd>${keyName(keyOf(s.deed!))}</kbd>`);
     const now = `${list.map((s) => `${s.id}${s.icon}${s.name}${s.deed ? keyOf(s.deed) : ''}`).join()}|${SCREENS.map((s) => settings.keys[s[3]]).join()}`;
