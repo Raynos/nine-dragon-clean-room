@@ -2389,11 +2389,11 @@
       "geometry": "./stack/geometry.json",
       "stages": [
         { "district": "square", "pieces": 45, "gates": 49, "anchors": 22 },
-        { "district": "station", "pieces": 77, "gates": 85, "anchors": 33 },
-        { "district": "market", "pieces": 155, "gates": 179, "anchors": 46 },
-        { "district": "steps", "pieces": 205, "gates": 247, "anchors": 61 },
-        { "district": "ward", "pieces": 257, "gates": 318, "anchors": 74 },
-        { "district": "vein", "pieces": 336, "gates": 415, "anchors": 87 }
+        { "district": "station", "pieces": 78, "gates": 87, "anchors": 33 },
+        { "district": "market", "pieces": 157, "gates": 183, "anchors": 46 },
+        { "district": "steps", "pieces": 207, "gates": 251, "anchors": 61 },
+        { "district": "ward", "pieces": 259, "gates": 322, "anchors": 74 },
+        { "district": "vein", "pieces": 338, "gates": 419, "anchors": 87 }
       ],
       "canyon": {
         "reaches": [["West Reach", -62, 8, -10, 8], ["Middle Reach", -10, 8, -10, 62], ["East Reach", -10, 56, 44, 62]],
@@ -2410,9 +2410,9 @@
         "names": ["Through-Tower Station", "Dragon Gate Square", "West Market", "Eighteen Steps"]
       },
       "deepest": { "d": 25, "from": "T2", "x": 44.5, "z": 44.5, "y": 5 },
-      "floors": 347,
-      "edges": 1458,
-      "blocks": 4091,
+      "floors": 353,
+      "edges": 1473,
+      "blocks": 4090,
       "samples": 8454,
       "cells": 5914
     },
@@ -2916,8 +2916,8 @@
         { "for": "K3", "name": "Food Deck", "width": 5, "size": [5, 5], "patch": [-13, -2, 22], "mouth": [-17.3, 6, 23.6], "sky": [-38.5, 45, 31.3], "grating": null },
         { "for": "K3", "name": "Food Deck", "width": 5, "size": [5, 5], "patch": [-13, -2, 42], "mouth": [-17.3, 6, 43.6], "sky": [-38.5, 45, 51.3], "grating": null },
         { "for": "K4", "name": "Goldfish Steps", "width": 4, "size": [6, 4], "patch": [-36, 1.2, 56], "mouth": [-39.8, 8.2, 57.4], "sky": [-59.8, 45, 64.6], "grating": null },
-        { "for": "K5", "name": "Cloth Way", "width": 5, "size": [5, 5], "patch": [-88, 3.7, 34], "mouth": [-90.7, 8.7, 35], "sky": [-110.4, 45, 42.2], "grating": null },
-        { "for": "K5", "name": "Cloth Way", "width": 5, "size": [5, 5], "patch": [-88, 1.5, 56], "mouth": [-90.7, 6.5, 57], "sky": [-111.6, 45, 64.6], "grating": null },
+        { "for": "K5", "name": "Cloth Way", "width": 5, "size": [5, 5], "patch": [-88, 3.6, 34], "mouth": [-90.7, 8.6, 35], "sky": [-110.5, 45, 42.2], "grating": null },
+        { "for": "K5", "name": "Cloth Way", "width": 5, "size": [5, 5], "patch": [-88, 1.9, 56], "mouth": [-90.7, 6.9, 57], "sky": [-111.4, 45, 64.5], "grating": null },
         { "for": "E1", "name": "Head of the Stairs", "width": 6, "size": [8, 6], "patch": [-84, 0, 82.5], "mouth": [-89.4, 10, 84.5], "sky": [-108.4, 45, 91.4], "grating": null },
         { "for": "E2", "name": "Upper Flights", "width": 4, "size": [6, 4], "patch": [-46, -4.5, 79], "mouth": [-50.9, 4.5, 80.8], "sky": [-72.9, 45, 88.8], "grating": null },
         { "for": "E3", "name": "Long Landing", "width": 5, "size": [6, 5], "patch": [1, -10, 70], "mouth": [-2.8, -3, 71.4], "sky": [-28.8, 45, 80.9], "grating": null },
@@ -2975,7 +2975,7 @@
       { "place": "water-tower-village", "x": [-176, -150], "y": 340, "z": [121, 135] },
       { "place": "water-tower-village", "x": [-228, -216], "y": 340, "z": [95, 107] },
       { "place": "water-tower-village", "x": [-198, -192], "y": 340, "z": [115, 121] },
-      { "place": "water-tower-village", "x": [-212, -206], "y": 340, "z": [121, 125] },
+      { "place": "water-tower-village", "x": [-212, -204], "y": 340, "z": [121, 125] },
       { "place": "water-tower-village", "x": [-224, -218], "y": 340, "z": [125, 129] },
       { "place": "water-tower-village", "x": [-192, -184], "y": 340, "z": [55, 61] },
       { "place": "water-tower-village", "x": [-204, -196], "y": 340, "z": [59, 65] },

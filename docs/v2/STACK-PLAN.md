@@ -19,14 +19,14 @@ and Vein. The other twenty-five preserve space for later content.
 
 | Checked quantity                        | Result        |
 |-----------------------------------------|---------------|
-| Main legs, rooms and connecting ways    | 27 / 40 / 268 |
-| Named pieces and split floor rectangles | 335 / 346     |
-| Openings and exposed edge spans         | 414 / 1,453   |
+| Main legs, rooms and connecting ways    | 27 / 41 / 270 |
+| Named pieces and split floor rectangles | 338 / 353     |
+| Openings and exposed edge spans         | 419 / 1,473   |
 | Named anchors                           | 87            |
 | Drop samples and distinct landing cells | 8,454 / 5,914 |
 | Deepest open drop                       | 25 m off T2   |
-| Packed background solids                | 4,091         |
-| Volume occupied by those solids         | 77.6%         |
+| Packed background solids                | 4,090         |
+| Volume occupied by those solids         | 77.59%        |
 | Least building in a 5 × 5 m column      | 165 m         |
 
 <!-- /table -->
@@ -41,12 +41,12 @@ models, animation and character movement still require in-game checks.
 
 | Through               | Pieces | Openings | Anchors |
 |-----------------------|--------|----------|---------|
-| Dragon Gate Square    | 44     | 48       | 22      |
-| Through-Tower Station | 76     | 84       | 33      |
-| West Market           | 154    | 178      | 46      |
-| Eighteen Steps        | 204    | 246      | 61      |
-| Taiping Ward          | 256    | 317      | 74      |
-| Dragon Vein           | 335    | 414      | 87      |
+| Dragon Gate Square    | 45     | 49       | 22      |
+| Through-Tower Station | 78     | 87       | 33      |
+| West Market           | 157    | 183      | 46      |
+| Eighteen Steps        | 207    | 251      | 61      |
+| Taiping Ward          | 259    | 322      | 74      |
+| Dragon Vein           | 338    | 419      | 87      |
 
 <!-- /table -->
 
@@ -271,8 +271,8 @@ the rays for adjacent light patches use one physical opening.
 | K3     | 5 × 5   | Cloud Terrace       | -95.46  | 52.01  |
 | K3     | 5 × 5   | Cloud Terrace       | -95.46  | 72.01  |
 | K4     | 6 × 4   | Cloud Terrace       | -116.73 | 85.38  |
-| K5     | 5 × 5   | Water Tower Village | -134.85 | 51.05  |
-| K5     | 5 × 5   | Water Tower Village | -135.99 | 73.47  |
+| K5     | 5 × 5   | Water Tower Village | -134.87 | 51.06  |
+| K5     | 5 × 5   | Water Tower Village | -135.81 | 73.4   |
 | E1     | 8 × 6   | Open                | —       | —      |
 | E2     | 6 × 4   | Open                | —       | —      |
 | E3     | 6 × 5   | Sky Docks           | -58.68  | 91.72  |
@@ -318,7 +318,7 @@ the rays for adjacent light patches use one physical opening.
 
 <!-- table:slots -->
 
-The 48 cuts reserve 7,148 m² in aggregate across upper sites. The largest share
+The 48 cuts reserve 7,156 m² in aggregate across upper sites. The largest share
 within any single reservation is 27.07%.
 
 <!-- /table -->
@@ -400,18 +400,19 @@ vent route are built inside the reserved feeder vault and breaker hall.
 
 <!-- table:rooms-square -->
 
-| ID       | Room         | Kind  | Size m  | Floor | Ways |
-|----------|--------------|-------|---------|-------|------|
-| S-hall   | Noodle House | hall  | 32 × 24 | 0     | 3    |
-| S-a      | Underdeck    | camp  | 26 × 20 | -8    | 6    |
-| S-b      | Goods Yard   | camp  | 18 × 18 | 0     | 5    |
-| S-c      | Pigeon Roofs | camp  | 18 × 16 | 14    | 3    |
-| S-e      | Lift Hall    | elite | 18 × 18 | 0     | 3    |
-| S-y      | Clock Yard   | yard  | 20 × 18 | 0     | 0    |
-| S-k      | Kite Pocket  | yard  | 18 × 16 | 12    | 0    |
-| S-temple | Temple roof  | yard  | 12 × 19 | 6     | 0    |
-| S-switch | Switch House | yard  | 17 × 22 | -8    | 0    |
-| S-relay  | Feeder vault | yard  | 21 × 13 | -8    | 0    |
+| ID       | Room             | Kind  | Size m  | Floor | Ways |
+|----------|------------------|-------|---------|-------|------|
+| S-hall   | Noodle House     | hall  | 32 × 24 | 0     | 3    |
+| S-a      | Underdeck        | camp  | 26 × 20 | -8    | 6    |
+| S-b      | Goods Yard       | camp  | 18 × 18 | 0     | 6    |
+| S-c      | Pigeon Roofs     | camp  | 18 × 16 | 14    | 3    |
+| S-e      | Lift Hall        | elite | 18 × 18 | 0     | 3    |
+| S-y      | Clock Yard       | yard  | 20 × 18 | 0     | 0    |
+| S-k      | Kite Pocket      | yard  | 18 × 16 | 12    | 0    |
+| S-temple | Temple roof      | yard  | 12 × 19 | 6     | 0    |
+| S-tea    | The Second Latch | yard  | 12 × 4  | 0     | 0    |
+| S-switch | Switch House     | yard  | 17 × 22 | -8    | 0    |
+| S-relay  | Feeder vault     | yard  | 21 × 13 | -8    | 0    |
 
 <!-- /table -->
 
@@ -522,7 +523,7 @@ the route towards the main staircase.
 | K2  | The Ramp       | 38 × 10 × 7.5 | 5…-2  | 65°    | 6.84% |
 | K3  | Food Deck      | 54 × 10 × 8   | -2    | 155°   | 7.41% |
 | K4  | Goldfish Steps | 40 × 8 × 7    | -2…6  | 245°   | 7.5%  |
-| K5  | Cloth Way      | 52 × 8 × 5    | 5…0   | 155°   | 9.13% |
+| K5  | Cloth Way      | 52 × 8 × 5    | 5…0   | 155°   | 9.62% |
 
 <!-- /table -->
 
@@ -842,7 +843,7 @@ distance starts at the first camp.
 | District              | Camp loop m | Loop s | Camp to elite m |
 |-----------------------|-------------|--------|-----------------|
 | Dragon Gate Square    | 255         | 169.04 | 127.5           |
-| Through-Tower Station | 314.5       | 180.48 | 56.5            |
+| Through-Tower Station | 309         | 179.42 | 56.5            |
 | West Market           | 393.5       | 195.67 | 112             |
 | Eighteen Steps        | 243         | 166.73 | 111.5           |
 | Taiping Ward          | 262         | 170.38 | 111             |
@@ -860,7 +861,7 @@ story time.
 | District              | Story | Side  | Board | Repeat session |
 |-----------------------|-------|-------|-------|----------------|
 | Dragon Gate Square    | 5.06  | 9.67  | 11.33 | 61.19          |
-| Through-Tower Station | 6.16  | 8.93  | 10.6  | 61.27          |
+| Through-Tower Station | 6.16  | 8.91  | 10.56 | 61.11          |
 | West Market           | 5.53  | 9.84  | 11.89 | 64.9           |
 | Eighteen Steps        | 4.96  | 8.95  | 10.42 | 59.08          |
 | Taiping Ward          | 5.36  | 8.96  | 10.47 | 59.89          |
@@ -893,6 +894,7 @@ same piece ID. H is the reserved height above the floor.
 | S-y      | 14…34       | -38…-20                 | —     | 0     | 8   |
 | S-k      | 44…62       | -66…-50                 | —     | 12    | 30  |
 | S-temple | -2…10       | -39…-20                 | —     | 6     | 14  |
+| S-tea    | -74…-62     | -41…-37                 | —     | 0     | 3.9 |
 | S-switch | -57…-40     | -46…-24                 | —     | -8    | 7   |
 | S-relay  | -78…-57     | -37…-24                 | —     | -8    | 7   |
 | s1       | -20…-10     | -42…-38                 | x     | 0…5   | 4.8 |
@@ -931,43 +933,46 @@ same piece ID. H is the reserved height above the floor.
 
 <!-- table:boxes-station -->
 
-| ID     | x      | z         | Slope | y     | H   |
-|--------|--------|-----------|-------|-------|-----|
-| T1     | 8…18   | -10…19    | —     | 0     | 8   |
-| T1     | 8…18   | 19…30     | z     | 0…5   | 8   |
-| T1     | 8…18   | 30…34     | —     | 5     | 8   |
-| T2     | 8…56   | 34…44     | —     | 5     | 5   |
-| T3     | 50…56  | 32…34     | —     | 5     | 4.4 |
-| T3     | 50…56  | 20…32     | z     | 11…5  | 4.4 |
-| T4     | 18…60  | 7…16.8    | —     | 11    | 5   |
-| T-hall | 62…92  | 26…54     | —     | 5     | 30  |
-| T-a    | 62…80  | 60…78     | —     | 5     | 8   |
-| T-b    | 64…82  | 10…26     | —     | 16    | 20  |
-| T-c    | 22…40  | -8…10     | —     | -7    | 6   |
-| T-e    | 98…114 | 30…48     | —     | 5     | 8   |
-| t1     | 50…56  | 16.8…20   | —     | 11    | 4   |
-| t3     | 56…62  | 35…43     | —     | 5     | 4.6 |
-| t5     | 66…72  | 54…60     | —     | 5     | 4   |
-| t4     | 82…86  | 54…70     | —     | 5     | 4   |
-| t2     | 80…82  | 64…70     | —     | 5     | 4   |
-| t8     | 60…64  | 8…14      | —     | 11    | 4   |
-| t6     | 60…64  | 14…24     | z     | 11…16 | 4   |
-| t7     | 60…64  | 24…26     | —     | 16    | 4   |
-| t9     | 18…22  | 1…14      | z     | -7…0  | 4   |
-| t11    | 18…22  | -4…1      | —     | -7    | 4   |
-| t12    | 44…48  | -8…5      | z     | 0…-7  | 4   |
-| t14    | 40…48  | 5…9       | —     | -7    | 4   |
-| t15    | 92…98  | 34…40     | —     | 5     | 4   |
-| t17    | 30…37  | 16.8…22   | —     | 11    | 3.5 |
-| t16    | 64…76  | 26.5…29.5 | x     | 5…11  | 4   |
-| t18    | 40…60  | 16…20     | —     | 16    | 6   |
-| t19    | 56…60  | 20…26     | —     | 16    | 4   |
-| t22    | 18…22  | 26…34     | —     | 5     | 4   |
-| t20    | 22…34  | 26…29     | x     | 5…11  | 4   |
-| t21    | 34…38  | 22…29     | —     | 11    | 4   |
-| r6     | 18…34  | 29…33     | x     | 14…5  | 5   |
-| r7     | 34…38  | 29…34     | —     | 5     | 4   |
-| r8     | 62…66  | -50…10    | z     | 12…16 | 30  |
+| ID     | x           | z         | Slope | y     | H   |
+|--------|-------------|-----------|-------|-------|-----|
+| T1     | 8…18        | -10…19    | —     | 0     | 8   |
+| T1     | 8…18        | 19…30     | z     | 0…5   | 8   |
+| T1     | 8…18        | 30…34     | —     | 5     | 8   |
+| T2     | 8…56        | 34…44     | —     | 5     | 5   |
+| T3     | 50…56       | 32…34     | —     | 5     | 4.4 |
+| T3     | 50…56       | 20…32     | z     | 11…5  | 4.4 |
+| T4     | 18…60       | 7…16.8    | —     | 11    | 5   |
+| T-hall | 62…92       | 26…54     | —     | 5     | 30  |
+| T-a    | 62…80       | 60…78     | —     | 5     | 8   |
+| T-b    | 64…82       | 10…26     | —     | 16    | 20  |
+| T-c    | 22…40       | -8…10     | —     | -7    | 6   |
+| T-e    | 98…114      | 30…48     | —     | 5     | 8   |
+| t1     | 50…56       | 16.8…20   | —     | 11    | 4   |
+| t3     | 56…62       | 35…43     | —     | 5     | 4.6 |
+| t5     | 66…72       | 54…60     | —     | 5     | 4   |
+| t4     | 82…86       | 54…70     | —     | 5     | 4   |
+| t2     | 80…82       | 64…70     | —     | 5     | 4   |
+| t8     | 60…64       | 8…14      | —     | 11    | 4   |
+| t6     | 60…64       | 14…24     | z     | 11…16 | 4   |
+| t7     | 60…64       | 24…26     | —     | 16    | 4   |
+| t9     | 18…22       | 1…14      | z     | -7…0  | 4   |
+| t11    | 18…22       | -4…1      | —     | -7    | 4   |
+| t12    | 44…48       | -8…5      | z     | 0…-7  | 4   |
+| t14    | 40…48       | 5…9       | —     | -7    | 4   |
+| t15    | 92…98       | 34…40     | —     | 5     | 4   |
+| t17    | 30…37       | 16.8…22   | —     | 11    | 3.5 |
+| t16    | 64…76       | 26.5…29.5 | x     | 5…11  | 4   |
+| t18    | 40…60       | 16…20     | —     | 16    | 6   |
+| t19    | 56…60       | 20…26     | —     | 16    | 4   |
+| t23    | 56.25…59.75 | 16.8…22   | —     | 11    | 4   |
+| t23    | 56.25…59.75 | 22…33     | z     | 11…5  | 4   |
+| t23    | 56.25…59.75 | 33…35     | —     | 5     | 4   |
+| t22    | 18…22       | 26…34     | —     | 5     | 4   |
+| t20    | 22…34       | 26…29     | x     | 5…11  | 4   |
+| t21    | 34…38       | 22…29     | —     | 11    | 4   |
+| r6     | 18…34       | 29…33     | x     | 14…5  | 5   |
+| r7     | 34…38       | 29…34     | —     | 5     | 4   |
+| r8     | 62…66       | -50…10    | z     | 12…16 | 30  |
 
 <!-- /table -->
 

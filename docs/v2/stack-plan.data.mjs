@@ -39,7 +39,7 @@ export const LEGS = [
   leg('K2', 'market', 'The Ramp', K + '02-the-ramp, 09-delivery-chase', [-58, 5, 13], [-20, -2, 13], 10, 7.5, { open: 'left: the canyon', mark: ['the great lantern, hung at the canyon’s bend', -1, 4, 13], cuts: [[18, 1, 6, 4]] }),
   leg('K3', 'market', 'Food Deck', K + '03-food-deck, 04-open-middle', [-15, -2, 8], [-15, -2, 62], 10, 8, { pocket: 1, open: 'left: the canyon', mark: ['the back door and its green lamp', -15, 0.5, 63], cuts: [[14, -2, 5, 5], [34, -2, 5, 5]] }),
   leg('K4', 'market', 'Goldfish Steps', K + '07-goldfish-steps', [-20, -2, 56], [-60, 6, 56], 8, 7, { mark: ['the goldfish on its landing', -62, 9, 55], cuts: [[16, 0, 6, 4]] }),
-  leg('K5', 'market', 'Cloth Way', K + '08-cloth-way', [-88, 5, 20], [-88, 0, 72], 8, 5, { mark: ['the gate at the head of the stair', -88, 2.5, 74], cuts: [[14, 0, 5, 5], [36, 0, 5, 5]] }),
+  leg('K5', 'market', 'Cloth Way', K + '08-cloth-way', [-88, 5, 20], [-88, 0, 72], 8, 5, { up: [[0, 5], [30, 2], [35, 2], [52, 0]], mark: ['the gate at the head of the stair', -88, 2.5, 74], cuts: [[14, 0, 5, 5], [36, 0, 5, 5]] }),
 
   leg('E1', 'steps', 'Head of the Stairs', E + '01-head-of-stairs', [-96, 0, 82.5], [-66, 0, 82.5], 21, 10, { pocket: 1, sky: 10, mark: ['the slit of the great stair', -60, 0.5, 79], over: [[22, 7, 3, 'bridge with homes']], cuts: [[12, 0, 8, 6]] }),
   leg('E2', 'steps', 'Upper Flights', E + '02-barbers-landing', [-66, 0, 79], [-26, -10, 79], 10, 9, { sky: 7, up: [[0, 0], [16, -4.5], [24, -4.5], [40, -10]], mark: ['the lit front of the bridge house', -25, -3.5, 79], over: [[8, 8, 4, 'bridge with gunners'], [26, 8, 4, 'bridge with homes']], cuts: [[20, 0, 6, 4]] }),
@@ -160,6 +160,8 @@ export const WAYS = [
   way('t16', 'station', 'Yard stair', [64, 5, 28], [76, 11, 28], 3, 4, { inside: 'T-hall' }),
   flat('t18', 'station', 'Signal balcony', [40, 60, 16, 20], 16, 6, { roof: 1 }),
   flat('t19', 'station', 'Signal stairs landing', [56, 60, 20, 26], 16),
+  way('t23', 'station', 'Maintenance footbridge', [58, 11, 16.8], [58, 5, 35], 3.5, 4,
+    { up: [[0, 11], [5.2, 11], [16.2, 5], [18.2, 5]] }),
   flat('t22', 'station', 'Ticket desk', [18, 22, 26, 34], 5),
   way('t20', 'station', 'West stair', [22, 5, 27.5], [34, 11, 27.5], 3),
   flat('t21', 'station', 'West landing', [34, 38, 22, 29], 11),
@@ -174,6 +176,7 @@ export const WAYS = [
   flat('k6c', 'market', 'its foot', [-67, -62, 12, 17], -12),
   way('k7', 'market', 'Back lane', [-76, 0, -24], [-76, -4, -14], 5),
   flat('k9', 'market', 'Cold door', [-90, -86, -8, -4], -4),
+  way('k11', 'market', 'Fishmongers’ stair', [-84, 2, 52.5], [-76, 6, 52.5], 5, 5),
   way('k10', 'market', 'Drain tunnel', [-42, -12, 66], [-26, -10, 66], 4),
   // the Steps
   flat('e1', 'steps', 'Train stop', [-99.3, -96, 62, 94], 0, 5, { stop: 1 }),
