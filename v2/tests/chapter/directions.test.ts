@@ -58,4 +58,60 @@ describe('the courier’s map', () => {
       expect(path.path!.target.left).toBeGreaterThan(1);
     }
   });
+
+  it('keeps a walking pin while riding and refreshes it after stepping off the train', async () => {
+    const s = await walk('pin through train'), { game: g, hero, rides, tick } = s;
+    g.log.raise('bounty'); tick(15);
+    const d = g.directions, radio = d.sites().find(p => p.kind === 'radio' && p.district === 'square')!;
+    const pin = d.preview(radio).path!;
+    d.follow(pin);
+    const start = pin.target.left;
+    const train = rides.get('monorail'), car = train.cars[1].pose;
+    hero.teleport({ x: car.x, y: car.y + .08, z: car.z });
+    tick(20);
+    expect(g.riding).toBe(true);
+    expect(d.active).toBe(pin);
+    expect(d.guiding).toBeNull();
+    expect(d.pinReason).toContain('when you step off');
+    expect(d.words).toBe(g.words);
+    expect(d.target()).toEqual(g.target());
+    expect(d.route()).toEqual(g.route());
+    const platform = d.sites().find(p => p.kind === 'rail' && p.district === 'square')!;
+    hero.teleport({ ...platform.at, y: platform.at.y + .1 });
+    tick(20);
+    expect(g.riding).toBe(false);
+    expect(d.pinReason).toBeNull();
+    expect(d.guiding).toBe(pin);
+    expect(d.target()!.left).not.toBe(start);
+    expect(d.route()?.walk.length).toBeGreaterThan(2);
+  });
+
+  it('keeps a pin clearable in the atlas while the evacuation owns navigation', async () => {
+    const { game: g, tick } = await walk('pin and evacuation');
+    for (const flag of CONNECTION_FLAGS) g.log.raise(flag);
+    tick(16);
+    const d = g.directions, radio = d.sites().find(p => p.kind === 'radio' && p.district === 'square')!;
+    const pin = d.preview(radio).path!;
+    d.follow(pin);
+    for (const id of ['dead-drop', 'price-on-your-arm', 'red-pole', 'eighteen-down', 'the-surgeon', 'hawk', 'the-engineer']) {
+      g.log.save.done.push(id);
+      delete g.log.save.on[id];
+    }
+    const finale = 'forty-thousand';
+    g.log.start(finale);
+    expect(g.log.tracked()?.quest.alone).toBe(true);
+    expect(d.active).toBe(pin);
+    expect(d.guiding).toBeNull();
+    expect(d.words).toBe(g.words);
+    expect(d.target()).toEqual(g.target());
+    expect(d.preview(radio).reason).toContain('Finish the evacuation');
+    const ending = g.log.get(finale).steps.length - 1;
+    g.log.save.on[finale] = ending;
+    g.log.sceneOver('the-last-car');
+    tick(18);
+    expect(d.guiding).toBe(pin);
+    d.follow(null);
+    expect(d.active).toBeNull();
+    expect(d.target()).toEqual(g.target());
+  });
 });

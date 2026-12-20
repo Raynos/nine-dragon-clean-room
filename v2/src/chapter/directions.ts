@@ -71,10 +71,18 @@ export class Directions {
   private workPlan: WorkPlan | null = null;
   constructor(private g: Game) {}
   get active(): Detour | null { return this.pin; }
+  private get aboard(): boolean { return this.g.riding || !!this.g.chapter?.trolley.riding; }
+  private get exclusive(): boolean { return !!this.g.log.tracked()?.quest.alone; }
+  get pinReason(): string | null {
+    if (!this.pin) return null;
+    if (this.exclusive) return 'Pinned walk resumes after the evacuation.';
+    return this.aboard ? 'Pinned walk resumes when you step off.' : null;
+  }
+  get guiding(): Detour | null { return this.pinReason ? null : this.pin; }
   follow(path: Detour | null) { this.pin = path; }
   get work(): ContractTarget | null {
     const contracts = this.g.chapter?.contracts;
-    return contracts?.tracked && !this.g.log.tracked()?.quest.alone ? contracts.current : null;
+    return contracts?.tracked && !this.exclusive ? contracts.current : null;
   }
   get workReason(): string | null {
     const job = this.work;
@@ -119,7 +127,8 @@ export class Directions {
     const {hero, nav, connections} = this.g;
     if (site.kind === 'locked') return {reason:site.detail!};
     if (site.district !== 'square' && !connections?.isOpen(site.district)) return {reason:lockReason(site.district)};
-    if (this.g.riding || !hero.grounded) return {reason:'Step onto solid ground to plot a walk.'};
+    if (this.exclusive) return {reason:'Finish the evacuation to plot a detour.'};
+    if (this.aboard || !hero.grounded) return {reason:'Step onto solid ground to plot a walk.'};
     const at = nav.nearest(site.at, 2.5);
     if (!at || !connections?.allows(at)) return {reason:'Choose a spot on an open street.'};
     if (distance(at, hero.pos) < 2.3) return {reason:'You’re here.'};
@@ -139,7 +148,7 @@ export class Directions {
     const {hero, nav, connections, rides, time} = this.g;
     const h = hero.pos;
     if (rides.carrying?.spec.kind === 'rail') return {target: null, reason: 'Step off the train to continue the contract.'};
-    if (!connections || this.g.riding || !hero.grounded) return {target: null, reason: 'Step onto solid ground to continue the contract.'};
+    if (!connections || this.aboard || !hero.grounded) return {target: null, reason: 'Step onto solid ground to continue the contract.'};
     const district = districtAt(job.at) ?? job.contract.district;
     if (district !== 'square' && !connections.isOpen(district)) return {target: null, reason: lockReason(district)};
     const gates = connections.closed;
@@ -162,8 +171,8 @@ export class Directions {
     return route;
   }
   tick() {
-    const p = this.pin, {hero} = this.g;
-    if (!p || !hero.grounded || this.g.riding) return;
+    const p = this.guiding, {hero} = this.g;
+    if (!p || !hero.grounded) return;
     if (distance(hero.pos, p.at) < 2.3) {
       this.pin = null;
       this.g.say('Arrived · '+p.site.name, 2.3);
@@ -172,15 +181,21 @@ export class Directions {
       p.target = this.aim(p.at,p.ways);
     }
   }
-  get words() { return this.pin?.site.name ?? this.work?.text ?? this.g.words; }
+  get words() {
+    if (this.pinReason) return this.g.words;
+    return this.pin?.site.name ?? this.work?.text ?? this.g.words;
+  }
   target() {
-    if (this.pin) return this.pin.target;
+    const p = this.guiding;
+    if (p) return p.target;
+    if (this.pinReason) return this.g.target();
     const job = this.work;
     return job ? this.walkToWork(job).target : this.g.target();
   }
   route(): ReturnType<Game['route']> {
-    const p = this.pin;
-    if (p) return { at:p.at, walk:this.g.riding ? [] : p.ways.line(this.g.hero.pos,this.g.nav) ?? [], ride:null };
+    const p = this.guiding;
+    if (p) return { at:p.at, walk:p.ways.line(this.g.hero.pos,this.g.nav) ?? [], ride:null };
+    if (this.pinReason) return this.g.route();
     const job = this.work;
     if (!job) return this.g.route();
     const route = this.walkToWork(job);

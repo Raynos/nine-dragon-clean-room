@@ -108,7 +108,8 @@ export function chartScreen(ahead:Ahead,game:Game): Screen {
     const {district:d,layer:i,sites,choice,walk}=chart;
     const words=ahead.words(), route=choice?pending:dir.active;
     const what=choice?.name??words?.what??'Explore the district';
-    const detail=reason || (route?Math.round(route.target.left)+' m on foot':words?.far) || '';
+    const pin=dir.active, paused=dir.pinReason;
+    const detail=reason || (route?Math.round(route.target.left)+' m on foot':pin&&paused?pin.site.name+' · '+paused:words?.far) || '';
     const menu=el('.places');
     const top=menu.scrollTop;
     const isOpen=chart.open.has(d);
@@ -130,7 +131,7 @@ export function chartScreen(ahead:Ahead,game:Game): Screen {
     const levels=[...new Set([section(chart.me.at[1]),...turns.map(t=>t.to)])];
     el('.altitude').innerHTML=SECTIONS.map((floor,j)=>'<button data-floor="'+j+'" title="'+floor.name+' · '+HEIGHTS[j]+'" aria-label="'+floor.name+'" aria-pressed="'+(i===j)+'" data-route="'+levels.includes(j)+'"></button>').join('');
     const leg=turns.find(t=>t.from===i);
-    const label=choice?'Preview':dir.active?'Pinned walk':chart.ride.length?'By train':'Tracked';
+    const label=choice?'Preview':paused?'Pin paused':pin?'Pinned walk':chart.ride.length?'By train':'Tracked';
     const sub=leg && !reason ? ' · '+(leg.to<i?'Up':'Down')+' via '+leg.name:'';
     el('.itinerary').innerHTML='<div class="trip-label">'+label+'</div><b>'+mark(what)+'</b><span>'+mark(detail+sub)+'</span>'+
       (levels.length>1?'<div class="itinerary-levels">'+levels.map(j=>'<button data-floor="'+j+'" aria-pressed="'+(j===i)+'">'+SECTIONS[j].name+'</button>').join('')+'</div>':'')+
