@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T18:22:31.373151+00:00",
+  "updated": "2026-12-20T18:26:25.275429+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -1684,10 +1684,10 @@
         "Throat's Foot"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "animated-capable",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-canal-vows",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -1700,10 +1700,10 @@
         "Throat's Foot"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-canal-vows",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -1860,10 +1860,10 @@
         "Temple Street"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "audit existing forms; remaster or extend",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-canal-vows",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -1924,10 +1924,10 @@
         "Temple Street"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-canal-vows",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -3076,10 +3076,10 @@
         "Pump Cathedral"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-canal-vows",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -26852,6 +26852,14 @@
     }
   ],
   "packs": [
+    {
+      "name": "Canal Vows: last canal and temple canonical gaps",
+      "desc": "Five exact cross-district canonical targets: static service winch casing, low clearance duct, decorative drain valve cover, original printed hanging temple cloth and votive plaque rack. 56,466→21,430 tris, ten deterministic native and Khronos clean imports plus 62 actual aperture/solid controls. Corrected suspension and feet; static fictional art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-canal-vows",
+      "status": "canonical target remaster / source checkpoint",
+      "preview": "previews/ultra-canal-vows-1.webp",
+      "morePreviews": []
+    },
     {
       "name": "Cloud Pearl Temple: canonical entrance and sanctuary",
       "desc": "Five exact Temple Street L7–8 targets: jade-tiled open gate, carved altar table, 22 fortune sticks and vessel, hollow ceramic ridge and guardian lion. Ten deterministic near/mid GLBs independently reimported with zero Khronos issues and 44 actual BVH hit/clear controls; actual carved/inlaid and ceramic refinements. Static decorative art.",
