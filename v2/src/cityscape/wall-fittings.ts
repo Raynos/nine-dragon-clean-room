@@ -1,0 +1,150 @@
+// Reconditioned cold-room doors, drive sheaves and gauges. The dark
+// recess is a real backing plate, with the controls proud of its face.
+import { Geo, S, NX, NZ, PX, V3 } from '../look/geo';
+import type { Rng } from '../look/rng';
+
+export type Fitting = 'ice' | 'winch' | 'heat' | 'pump' | 'bunks';
+const IRON=0x333531, INK=0x171c1f, MOSS=0x296656, YELLOW=0xcd9033, COPPER=0x9e5431;
+const TIN=0xb8b5a4, TILE=0x548782, PAPER=0xe8d3a7, DARK=0x293f44, WINE=0x902d21, STEEL=0x77786d;
+const BOTH=[-1,1], END=NX|PX|NZ, TAU=2*Math.PI;
+
+function cold(g:Geo,w:number,phone:boolean) {
+  g.hex(INK).surf(S.rubber).box(w,2.84,.043,0,1.794,.033,NZ);
+  for (const d of BOTH) {
+    const x=d*w*.245, edge=d*(w*.5-.123);
+    g.hex(TIN).surf(S.bareMetal).box(w*.463,2.713,.071,x,1.793,.081,NZ);
+    g.hex(TILE).surf(S.paintedMetal).box(w*.46,.41,.038,x,.808,.11,NZ);
+    g.hex(INK).surf(S.rubber).box(.747,.458,.046,x,2.03,.132,NZ);
+    g.color(.319,.668,.755).surf(S.emissive).rectZ(x-.303,1.858,x+.303,2.206,.159);
+    g.hex(IRON).surf(S.bareMetal).box(.049,.328,.045,x,2.027,.158,NZ);
+    for(const y of [.722,1.496,2.91]) {
+      g.hex(IRON).box(.337,.117,.07,edge,y,.127,NZ);
+      g.hex(TIN).box(.067,.22,.08,edge+d*.038,y,.13,NZ);
+      if(!phone) g.hex(COPPER).box(.047,.049,.097,edge-d*.087,y,.136,NZ);
+    }
+    g.hex(MOSS).box(.109,.526,.038,d*.168,1.388,.14,NZ);
+    g.hex(IRON).box(.043,.377,.04,d*.168,1.388,.169,NZ);
+  }
+  g.hex(IRON).box(w+.25,.239,.318,0,3.267,.156,NZ);
+  g.hex(STEEL).box(w+.12,.077,.406,0,3.188,.203,NZ);
+  g.color(.53,1.419,1.773).surf(S.emissive).box(1.42,.066,.067,0,3.104,.314,NZ);
+}
+
+function sheave(g:Geo,w:number,r:Rng,phone:boolean) {
+  const colour=r.pick([WINE,MOSS,YELLOW]);
+  g.hex(DARK).surf(S.corrugated).box(w,2.349,.028,0,2.175,.021,NZ);
+  for(const d of BOTH){
+    g.hex(IRON).surf(S.paintedMetal).box(.186,2.331,.124,d*(w*.5-.079),2.174,.072,NZ);
+    g.hex(YELLOW).box(.22,.143,.177,d*(w*.5-.079),2.846,.093,NZ);
+  }
+  g.at(0,2.157,.087);
+  for(const y of [-.872,.868])g.hex(INK).surf(S.rubber).box(w,.108,.054,0,y,0,NZ);
+  g.at(0,0,0,0,Math.PI/2);
+  g.hex(IRON).surf(S.bareMetal).lathe([[.744,-.041],[.883,-.041],[.883,.042],[.744,.042],[.744,-.042]],phone?18:30);
+  g.hex(colour).lathe([[.743,.048],[.846,.049],[.831,.064],[.76,.065]],phone?18:30);
+  g.pop();
+  for(let i=0;i<8;i++) {
+    g.hex(colour).surf(S.paintedMetal).at(0,0,0,0,0,i*TAU/8)
+      .box(.116,.713,.078,0,.446,0,NZ);
+    if(!phone)g.hex(TIN).box(.048,.09,.06,0,.646,.039,NZ);
+    g.pop();
+  }
+  g.hex(IRON).cyl(.262,.265,.089,12,0,0,-.014,'z');
+  g.hex(YELLOW).cyl(.182,.145,.029,8,0,0,.068,'z');
+  g.pop();
+  for(const h of [1.155,3.156])g.hex(IRON).box(w,.082,.092,0,h,.121,END);
+  if(!phone)for(let k=-5;k<=5;k++)g.hex(STEEL).box(.024,1.987,.015,k*.213,2.156,.176,END);
+}
+
+function dial(g:Geo,x:number,y:number,r:Rng,phone:boolean) {
+  g.at(x,y,.076);
+  g.hex(IRON).surf(S.bareMetal).cyl(.341,.336,.064,14,0,0,0,'z');
+  g.hex(YELLOW).cyl(.306,.291,.017,14,0,0,.064,'z');
+  g.color(.914,.683,.346).surf(S.emissive).cyl(.254,.254,.01,14,0,0,.081,'z');
+  const n=phone?5:11;
+  for(let j=0;j<n;j++)g.hex(j===0?WINE:INK).surf(S.paintedMetal)
+    .at(0,0,0,0,0,-1.982+3.964*j/(n-1)).box(.024,.069,.007,0,.208,.096,NZ).pop();
+  g.hex(WINE).at(0,0,0,0,0,r.range(-1.164,1.663)).box(.03,.24,.016,0,.065,.1,NZ).pop();
+  g.pop();
+}
+
+// A separate bank of ducts above the working instruments. Straight runs
+// meet across the bay boundaries and the junctions sit on saddles.
+export function manifold(g:Geo, w:number, code:Fitting, joint:boolean, phone:boolean) {
+  const dye = code==='pump'?MOSS:code==='ice'?TILE:code==='winch'?YELLOW:WINE;
+  for (const j of [0,1]) {
+    const h = 4.168+j*.443, b = j===0?.143:.191;
+    g.hex(j===0?STEEL:dye).surf(S.paintedMetal)
+      .cyl(b,b,w,phone?6:9,-w*.5,h,.243,'x',false);
+    for(const s of BOTH)g.hex(IRON).surf(S.bareMetal)
+      .cyl(b+.039,b+.039,.102,8,(w*.5-.351)*s-.051,h,.243,'x',false);
+  }
+  for(const s of BOTH)g.hex(IRON).box(.121,1.089,.561,s*w*.369,4.418,.263,NZ);
+  if (joint) {
+    g.hex(DARK).box(1.677,1.168,.536,0,4.411,.277,NZ);
+    g.hex(dye).box(1.684,.107,.662,0,4.991,.292,NZ);
+    for (let i=0;i<6;i++)g.hex(i%2?TIN:STEEL)
+      .at(0,4.013+i*.147,.621,0,.391).box(1.406,.043,.273,0,0,0,END).pop();
+  }
+}
+
+function receiver(g:Geo,w:number,r:Rng,hot:boolean,phone:boolean) {
+  const base=hot?COPPER:TILE, alt=hot?WINE:MOSS;
+  g.hex(INK).surf(S.rubber).box(w,2.33,.047,0,2.142,.036,NZ);
+  g.hex(base).surf(S.paintedMetal).box(w-.184,2.177,.072,0,2.126,.066,NZ);
+  for(const d of BOTH) {
+    const x=d*(w/2-.286);
+    g.hex(IRON).surf(S.bareMetal).box(.227,2.309,.071,x,2.131,.106,NZ);
+    for(const h of [1.145,2.602,3.064])g.hex(YELLOW).box(.286,.092,.055,x,h,.148,NZ);
+    if(hot) {
+      g.hex(INK).surf(S.rubber).box(.69,1.563,.023,.993*d,2.153,.109,NZ);
+      for(let j=0;j<7;j++) {
+        const y=1.477+.221*j;
+        g.color(1.36,.251,.039).surf(S.emissive).rectZ(.993*d-.264,y,.993*d+.264,y+.075,.131);
+        g.hex(IRON).surf(S.bareMetal).box(.682,.043,.084,.993*d,y+.091,.143,NZ);
+      }
+    } else {
+      g.hex(alt).surf(S.paintedMetal).box(.291,1.844,.078,1.174*d,2.169,.127,NZ);
+      g.color(.114,1.031,.827).surf(S.emissive).rectZ(1.174*d-.046,1.382,1.174*d+.046,2.578,.173);
+      for(let j=0;j<5;j++)g.hex(TIN).surf(S.bareMetal).box(.119,.019,.014,1.174*d+.08,j*.318+1.547,.175,NZ);
+    }
+  }
+  for(const d of BOTH)dial(g,d*.391,2.54,r,phone);
+  g.hex(INK).surf(S.rubber).box(1.078,.498,.044,0,1.657,.133,NZ);
+  for(let k=-2;k<=2;k++)g.hex(k<0?YELLOW:alt).surf(S.paintedMetal)
+    .box(.123,.239,.043,k*.189,1.666,.156,NZ);
+  g.hex(IRON).surf(S.bareMetal).box(w+.173,.213,.326,0,3.338,.15,NZ);
+  for(const i of [-1,1])g.hex(base).tube([V3(i*.335,3.409,.072),V3(i*.335,3.607,.238),V3(i*.774,3.778,.241)],.067,5);
+}
+
+function bunks(g: Geo,w:number,r:Rng,phone:boolean) {
+  const a=(w-.361)*.5;
+  for (let i=0;i<2;i++) {
+    for (const d of BOTH) {
+      const x=d*(a/2+.031), y=1.101+i*1.226, open=r.chance(.34);
+      g.hex(INK).surf(S.timber).box(a+.052,1.247,.057,x,y+.581,.04,NZ);
+      if(open)g.color(1.17,.543,.167).surf(S.emissive).rectZ(x-a*.44,y+.203,x+a*.443,y+1.012,.072);
+      const dye=r.pick([0x335e62,0xa8664b,0x705d51,0x537448,0x7b4648]);
+      for(let j=0;j<6;j++) {
+        if(open && j>1 && j<5)continue;
+        const mid=x+(j-2.5)*a/6;
+        g.hex(dye).surf(S.cloth).box(a*.16,1.011,.077,mid,y+.617,.096,NZ);
+        g.hex(STEEL).box(a*.166,.044,.065,mid,y+.232,.114,NZ);
+      }
+      g.hex(YELLOW).surf(S.bareMetal).box(a+.047,.046,.118,x,y+1.152,.076,NZ);
+      g.hex(PAPER).surf(S.cloth).box(.579,.157,.069,x+.071,y+.124,.109,NZ);
+      if(!phone) for(let j=0;j<3;j++)g.hex(IRON).surf(S.bareMetal)
+        .box(.049,.393,.046,x-.48+j*.48,y+.211,.161,NZ);
+    }
+  }
+  for(const d of [-1,0,1])g.hex(IRON).box(.082,2.585,.142,d*(a+.036),2.332,.074,NZ);
+}
+
+export function fitting(g:Geo,w:number,r:Rng,trade:Fitting,phone:boolean) {
+  switch(trade) {
+    case 'ice': return cold(g,w,phone);
+    case 'winch': return sheave(g,w,r,phone);
+    case 'bunks': return bunks(g,w,r,phone);
+    default: return receiver(g,w,r,trade==='heat',phone);
+  }
+}

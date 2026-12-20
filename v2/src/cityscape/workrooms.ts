@@ -1,13 +1,14 @@
 // The perimeter builder has already cut these runs down to the wall
 // between two doorways. Each tenant gets a shallow bay above the tile
 // course. The depth below head height stays inside the concrete kerb.
-import { Geo, S, NX, NY, NZ, PX, PY, V3, xform } from '../look/geo';
+import { Geo, S, NX, NY, NZ, PX, V3, xform } from '../look/geo';
 import type { Look } from '../look';
 import type { KitChunk } from '../look/kit';
 import { rng, type Rng } from '../look/rng';
+import { fitting, manifold, type Fitting } from './wall-fittings';
 
 const STEEL = 0x5c6464, IRON = 0x383933, DARK = 0x181e20, WOOD = 0x734627, PAPER = 0xe8cca3;
-const CREAM = 0xd2c195, OXIDE = 0x903d28, RED = 0x99271d, JADE = 0x276654, BRASS = 0xb48639;
+const CREAM = 0xd2c195, OXIDE = 0x903d28, JADE = 0x276654, BRASS = 0xb48639;
 const TOP = NY | NZ, END = NX | PX | NZ;
 const ink = [0x824235, 0x1d635b, 0x375368, 0x653723, 0x2c3b34];
 const glazes = [0x365864, 0x537570, 0x362927, 0x27383a, 0x535859];
@@ -15,13 +16,13 @@ const glazes = [0x365864, 0x537570, 0x362927, 0x27383a, 0x535859];
 function glass(g: Geo, r: Rng, width: number, h: number, phone: boolean, warm: boolean) {
   const count = Math.max(2, Math.round(width / .727)), w = width / count;
   g.hex(DARK).surf(S.rubber).box(width+.087, h+.13, .06, 0, h/2, .032, NZ);
-  const paint = warm ? WOOD : STEEL, light = r.chance(.74);
+  const paint = warm ? WOOD : STEEL, light = r.chance(warm?.72:.62);
   for(let i=0;i<count;i++) {
     const x = (i+.5)*w - width/2, k = r.range(.73, 1.12);
     if(light && r.chance(.76)) {
       g.surf(S.emissive);
       if(warm) g.color(1.32*k, .697*k, .221*k);
-      else g.color(.473*k, .786*k, .837*k);
+      else g.color(.319*k, .571*k, .652*k);
     } else g.surf(S.paintedMetal).hex(r.pick(glazes));
     g.rectZ(x-w/2+.015,.046,x+w/2-.015,h-.021,.067);
     if(r.chance(.54)) {
@@ -131,7 +132,7 @@ export function noodleGallery(g:Geo,look:Look,chunk:KitChunk) {
   g.hex(BRASS).box(3.964,.073,.404,-17,258.879,-47.824);
 }
 
-type Trade = 'tea' | 'station' | 'lockers' | 'freight' | 'rest' | 'freight-door';
+type Trade = Fitting | 'tea' | 'station' | 'lockers' | 'freight' | 'rest' | 'freight-door';
 type Lease = readonly [x:number,y:number,z:number,trade:Trade,board?:string];
 // A centre lies on the surveyed wall and is independent of its paint.
 // Keep the mechanic's upstairs shutter, the open room behind the station
@@ -140,12 +141,34 @@ export const WORKROOMS: readonly Lease[] = [
   [-46,5,-48,'tea','tea'], [-6,5,-48,'tea','cafe'], [-50,5,-45,'tea'],
   [-40,-8,-17,'lockers'], [-14,-8,-22.5,'freight'], [-27,-8,-30,'freight-door','goods-yard'],
   [-92,0,-43.5,'freight'], [-74,0,-47.5,'lockers'],
-  [18,0,16.5,'station'], [28,5,34,'station','tickets'],
+  [18,0,5,'station','train-street'], [18,0,16.5,'station'], [28,5,34,'station','tickets'],
   [62,5,69,'freight-door','freight'], [80,5,74,'lockers'], [76,5,60,'station'], [71,5,78,'freight-door','carter'],
   [64,16,15,'station'], [82,16,18,'rest','inn'], [74,16,10,'tea','teahouse'],
   [22,-7,7,'lockers'], [40,-7,-1.5,'freight-door','hardware'], [32.5,-7,-8,'freight'],
   [31,-7,10,'station','trains'],
   [98,5,44,'lockers'], [114,5,39,'station','electric'], [106,5,30,'freight'], [106,5,48,'freight-door'],
+  // West Market. Keep the cloth racks and the food stalls on the street
+  // side of their walls. Refrigerated storage backs up to the fish stairs.
+  [-60,-12,61,'freight-door','freight'], [-42,-12,58,'ice'], [-51,-12,70,'winch','hardware'],
+  [-86,-4,-11,'lockers'], [-86,-4,0,'winch'], [-77,-4,4,'freight-door','hardware'],
+  [-108,-4,-5,'ice','seafood'], [-90,-4,0,'lockers'], [-90,-4,-11,'pump'],
+  [-99,-4,-14,'pump'], [-99,-4,4,'ice'],
+  // Eighteen Steps. The wheel shop looks across the funicular brake.
+  [-20,-10,78,'rest'], [-1,-10,78,'tea','cakes'], [-18,-10,62,'rest'],
+  [-24,-2,68,'tea'], [-6,-2,80.5,'lockers'], [-15,-2,86,'rest','inn'],
+  [14,-14.5,83,'station'], [32,-14.5,87,'winch','electric'], [23,-14.5,96,'freight-door'],
+  [-60,-5,101.75,'pump'], [-44,-5,94,'lockers'], [-52,-5,90,'pump'], [-52,-5,106,'freight'],
+  [86,-20,70,'pump','transformer'], [77,-20,62,'winch'], [77,-20,78,'freight-door'],
+  // Upper ward. Cloth screens and sidelight over the alley bunks.
+  [0,-30,-31,'rest'], [18,-30,-36,'bunks','tolet'], [6,-30,-44,'rest'],
+  [56,-20,-30,'rest','laundry'], [72,-20,-30,'pump'], [65.5,-20,-20,'lockers'],
+  [86,-20,2,'bunks','tolet'], [78,-20,-6,'rest'], [78,-20,10,'bunks'],
+  // Vein. Keep the three pressure valves and the stair into the family
+  // crawlway unobstructed. All of these fittings are behind the machines.
+  [-72,-44,43,'pump'], [-54,-44,47,'heat'], [-59.5,-44,34,'lockers'], [-63,-44,52,'pump','oil'],
+  [78,-60,52.5,'pump'], [70,-60,44,'winch'], [75,-60,61,'pump'],
+  [10,-60,79,'heat'], [28,-60,79,'heat'], [19,-60,88,'freight-door','gas'],
+  [32,-60,42,'heat','dragon-vein'], [3,-60,64,'winch'], [35,-60,64,'pump'],
 ];
 const key=(x:number,y:number,z:number)=>Math.round(x*4)+'/'+Math.round(y*4)+'/'+Math.round(z*4);
 const sites=new Map(WORKROOMS.map(room=>[key(room[0],room[1],room[2]),room]));
@@ -174,14 +197,18 @@ export interface Wall {
 export function workroom(g:Geo,look:Look,chunk:KitChunk,wall:Wall,lease:Lease,seed:number) {
   const {x,y,z,width:w,yaw,h}=wall, phone=look.tier.name==='phone',r=rng(seed);
   const [,,,trade,board]=lease;
-  const closed=trade==='freight-door', industrial=closed||trade==='freight'||trade==='lockers';
-  const n=Math.max(1,Math.round(w/(industrial?5.24:4.83))),span=w/n;
+  const special=trade==='ice'||trade==='heat'||trade==='pump'||trade==='winch'||trade==='bunks';
+  const closed=trade==='freight-door', industrial=special||closed||trade==='freight'||trade==='lockers';
+  const n=Math.max(1,Math.round(w/(special?5.96:industrial?5.24:4.83))),span=w/n;
   const tint=r.pick(ink), high=h>5.3;
   const boardAt=Math.floor(n/2);
   for(let i=0;i<n;i++) {
     const u=(i+.5)*span-w*.5;
     g.at(u,0,0);
-    if ((closed && i===boardAt) || (trade==='freight' && i===0)) {
+    if (special && (trade==='bunks' || i===boardAt || i%3===1)) {
+      fitting(g,span-.518,r,trade,phone);
+    } else if ((closed && i===boardAt) || (trade==='freight' && i===0)
+        || (special && i%2===0 && r.chance(.57))) {
       g.at(0,.331,0); sleeve(g,r,span-.59,2.936,tint);g.pop();
     } else if(trade==='lockers' || (industrial&&i%3===1)) {
       g.at(0,1.077,0);locker(g,r,span-.57,phone);g.pop();
@@ -191,11 +218,17 @@ export function workroom(g:Geo,look:Look,chunk:KitChunk,wall:Wall,lease:Lease,se
       g.pop();
     }
     if(high) {
-      if(i!==boardAt || !board) {
+      if(special && trade!=='bunks' && h>5.75) {
+        manifold(g,span,trade,i%3===1 && (!board || i!==boardAt),phone);
+      } else if(i!==boardAt || !board) {
         g.at(0,3.944,0);
         glass(g,r,span-.883,1.05,true,!industrial&&i%2===0);g.pop();
       }
-      if(!industrial || i===0) hood(g,span-.409,3.648,i%2===0?tint:JADE);
+      if(!industrial || (i===0 && !special)) hood(g,span-.409,3.648,i%2===0?tint:JADE);
+      else if(special) {
+        g.hex(IRON).surf(S.bareMetal).box(span-.061,.182,.63,0,3.739,.301,NZ);
+        g.color(1.33,1.37,1.14).surf(S.emissive).box(1.427,.081,.094,0,3.608,.521,TOP);
+      }
       else {
         g.hex(IRON).surf(S.bareMetal).box(span-.248,.128,.38,0,3.42,.177,NZ);
         g.color(1.77,1.66,1.164).surf(S.emissive).box(1.575,.076,.102,0,3.323,.288,TOP);
@@ -205,11 +238,11 @@ export function workroom(g:Geo,look:Look,chunk:KitChunk,wall:Wall,lease:Lease,se
       .box(.186,h-1.33,.111,-span*.5,(h+.692)*.5,.077,NZ);
     g.pop();
   }
-  if(high || !board)bus(g,r,w,h,phone);
+  if((high || !board) && !(special && h>5.75))bus(g,r,w,h,phone);
   if(board) {
     const u=(boardAt+.5)*span-w*.5, v=high?4.53:h-.688;
     const h0=Math.min(high?1.054:.656,(span-.846)/look.atlas.rect(board).aspect);
-    const d=.178;
+    const d=special && h>5.75 && trade!=='bunks' ? .616 : .178;
     g.hex(IRON).surf(S.paintedMetal).box(h0*look.atlas.rect(board).aspect+.116,h0+.119,.122,u,v,d-.092,NZ);
     sign(look,chunk,board,x+u*Math.cos(yaw)+Math.sin(yaw)*d,y+v,z-u*Math.sin(yaw)+Math.cos(yaw)*d,yaw,span-.846,h0);
   }
