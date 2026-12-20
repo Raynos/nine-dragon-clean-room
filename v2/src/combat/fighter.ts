@@ -12,9 +12,10 @@ import { angDiff, clamp, TAU } from '../core/rng';
 import type { Foe } from '../foes/foe';
 import { M } from '../metrics';
 import { foeHit, heroHit, heroHp } from './balance';
-import { COUNTER, FINISHER, RULES, WEAPONS, type Melee, type Move, type Ranged, type WeaponId } from './data';
+import { COUNTER, FINISHER, isRanged, MELEE_IDS, RANGED_IDS, RULES, WEAPONS, weaponLevel, type Melee, type MeleeId, type Move, type Ranged, type RangedId, type WeaponId } from './data';
 import type { Hit, Tell } from './events';
 import type { Fight } from './fight';
+import { fullMagazines, readWeapons, type WeaponSave } from './loadout';
 import { CHASE, FLIGHT, grabbable, launchable, LIFT, SPIKE, THROW } from './techniques';
 import { COOLDOWNS, SKILLS, TECHNIQUES, Techniques, type SkillId } from './skills';
 
@@ -43,14 +44,17 @@ export class Fighter {
   }
   hp: number;
   maxHp: number;
-  melee: 'jian' | 'butterfly' = 'jian';
+  melee: MeleeId = 'jian';
+  ranged: RangedId = 'crossbow';
   /** which hand is up: melee is played in third person, ranged in first */
   drawn: 'melee' | 'ranged' = 'melee';
   /** 0 third person .. 1 first person, and 0 .. 1 down the sights */
   fp = 0;
   sights = 0;
   aiming = false;
-  ammo: number = WEAPONS.crossbow.mag;
+  private magazines = fullMagazines();
+  get ammo(): number { return this.magazines[this.ranged]; }
+  set ammo(value: number) { this.magazines[this.ranged] = value; }
   reloading = 0;
   charge = 0;
   /** the swing it is in */
@@ -90,13 +94,20 @@ export class Fighter {
   private quiet = 0;
   private spread = 0;
 
-  constructor(private readonly fight: Fight, readonly hero: Mover, public level: number, public tier: number) {
+  constructor(private readonly fight: Fight, readonly hero: Mover, public level: number, public tier: number, readonly stackKit = false) {
     this.hp = this.maxHp = heroHp(level);
     hero.moreHooks = (eye) => this.foeHooks(eye);
   }
 
-  get weapon(): Melee | Ranged { return WEAPONS[this.drawn === 'melee' ? this.melee : 'crossbow']; }
-  has(w: WeaponId): boolean { return this.level >= WEAPONS[w].unlock; }
+  get weapon(): Melee | Ranged { return WEAPONS[this.drawn === 'melee' ? this.melee : this.ranged]; }
+  has(w: WeaponId): boolean { return this.level >= weaponLevel(w, this.stackKit); }
+  keepWeapons(): WeaponSave { return { melee: this.melee, ranged: this.ranged, drawn: this.drawn, ammo: { ...this.magazines } }; }
+  restoreWeapons(value: unknown): void {
+    const kit = readWeapons(value, this.level, this.stackKit);
+    this.melee = kit.melee; this.ranged = kit.ranged; this.drawn = kit.drawn;
+    this.magazines = kit.ammo;
+    this.reloading = 0; this.charge = 0; this.aiming = false;
+  }
   get eye(): Vec { const p = this.hero.pos; return { x: p.x, y: p.y + RULES.eyeHeight, z: p.z }; }
   get down(): boolean { return !this.alive; }
   /** nothing can land now */
@@ -183,18 +194,34 @@ export class Fighter {
 
   // ---------------------------------------------------------------- weapons in hand
   private draw(to: 'melee' | 'ranged'): void {
-    if (to === 'ranged' && !this.has('crossbow')) return;
+    if (to === 'ranged' && !this.has(this.ranged)) return;
     this.drawn = to; this.act = null; this.chain = 0; this.aiming = false; this.charge = 0;
-    this.airTarget = null; this.queued = null;
+    this.airTarget = null; this.queued = null; this.aimFoe = null;
     this.fight.emit({ type: 'draw', weapon: this.weapon.id });
   }
   private swap(c: FightControls): void {
+    const act = this.act;
+    if (act?.move === WEAPONS.guandao.heavy && act.t < act.move.next) return;
     if (c.consume('holster')) this.draw(this.drawn === 'melee' ? 'ranged' : 'melee');
-    if (c.consume('nextRanged') && this.drawn !== 'ranged') this.draw('ranged');
+    if (c.consume('nextRanged') && this.has('crossbow')) {
+      if (this.drawn === 'melee') this.draw('ranged');
+      else {
+        const next = this.nextWeapon(RANGED_IDS, this.ranged);
+        if (next !== this.ranged) { this.ranged = next; this.reloading = 0; this.draw('ranged'); }
+      }
+    }
     if (c.consume('nextMelee')) {
-      if (this.drawn === 'melee' && this.has('butterfly')) this.melee = this.melee === 'jian' ? 'butterfly' : 'jian';
+      if (this.drawn === 'melee') this.melee = this.nextWeapon(MELEE_IDS, this.melee);
       this.draw('melee');
     }
+  }
+  private nextWeapon<Id extends WeaponId>(list: readonly Id[], using: Id): Id {
+    const i = list.indexOf(using);
+    for (let n = 1; n < list.length; n++) {
+      const id = list[(i + n) % list.length];
+      if (this.has(id)) return id;
+    }
+    return using;
   }
 
   // ---------------------------------------------------------------- melee
@@ -318,7 +345,9 @@ export class Fighter {
     let lunge = stick === null ? 0.2 * move.lunge : 0.5 * move.lunge;
     if (f && move.lunge > 0) {
       const d = Math.hypot(f.pos.x - p.x, f.pos.z - p.z);
-      lunge = clamp(d - f.kind.radius - move.reach * 0.55, 0, Math.max(move.lunge, RULES.stepMost));
+      const planted = w.id === 'guandao' && (w.lights.includes(move) || move === w.heavy);
+      const step = planted ? move.lunge : Math.max(move.lunge, RULES.stepMost);
+      lunge = clamp(d - f.kind.radius - move.reach * 0.55, 0, step);
       if (move.through && this.room(yaw, d + move.through)) lunge = Math.min(d + move.through, move.lunge + move.through);
     }
     if (!this.room(yaw, lunge)) lunge = 0;
@@ -420,7 +449,9 @@ export class Fighter {
   /** a long blade wants room: a wall at either hand cuts the arc down */
   private elbow(a: NonNullable<Fighter['act']>): void {
     const p = this.hero.pos, x = Math.cos(a.yaw), z = -Math.sin(a.yaw);
-    if (!this.fight.phys.cast(p.x, p.y + 1.1, p.z, x, 0, z, RULES.elbow) && !this.fight.phys.cast(p.x, p.y + 1.1, p.z, -x, 0, -z, RULES.elbow)) return;
+    const w: Melee | Ranged = WEAPONS[a.weapon];
+    const room = (w.kind === 'melee' ? w.elbow : undefined) ?? RULES.elbow;
+    if (!this.fight.phys.cast(p.x, p.y + 1.1, p.z, x, 0, z, room) && !this.fight.phys.cast(p.x, p.y + 1.1, p.z, -x, 0, -z, room)) return;
     a.arc = RULES.elbowArc;
     this.fight.emit({ type: 'clang' });
   }
@@ -483,13 +514,14 @@ export class Fighter {
   land(f: Foe, b: { weapon: Hit['weapon']; move: string; base: number; mul: number; poise: number; knock: number; heavy: boolean; stop: number; dx: number; dz: number; at: Vec; drop?: boolean; /** never an ordinary cut */ sure?: boolean }): Hit {
     const fight = this.fight, front = Math.abs(angDiff(f.facing, Math.atan2(-b.dx, -b.dz)));
     const behind = front > rad(120) && f.st !== 'down' && f.st !== 'fallen' && !b.drop, { worn } = this, crit = fight.rng.chance(RULES.critChance + worn.luck) || !!b.sure;
-    const amount = heroHit({ heroLevel: this.level, foeLevel: f.level, tier: this.tier + (b.weapon === 'crossbow' ? worn.bow : worn.blade), base: b.base, mul: b.mul, behind, crit, roll: fight.rng.next() });
-    const r = f.hit({ amount, poise: b.poise, knock: b.knock, heavy: b.heavy, dx: b.dx, dz: b.dz, drop: b.drop, bolt: b.weapon === 'crossbow' });
+    const ranged = isRanged(b.weapon);
+    const amount = heroHit({ heroLevel: this.level, foeLevel: f.level, tier: this.tier + (ranged ? worn.bow : worn.blade), base: b.base, mul: b.mul, behind, crit, roll: fight.rng.next() });
+    const r = f.hit({ amount, poise: b.poise, knock: b.knock, heavy: b.heavy, dx: b.dx, dz: b.dz, drop: b.drop, bolt: ranged && b.weapon !== 'firework' });
     const stop = !b.stop ? 0 : r.blocked ? RULES.stopBlock : Math.min(RULES.stopMax, b.stop + (r.killed ? RULES.stopKill : 0));
     const hit: Hit = { foe: f, weapon: b.weapon, move: b.move, amount: r.amount, crit, behind, blocked: r.blocked, killed: r.killed, heavy: b.heavy, dx: b.dx, dz: b.dz, at: b.at, stop };
     if (worn.breath && !r.blocked) this.hero.stamina = Math.min(M.staminaMax, this.hero.stamina + worn.breath);
     if (b.stop && !r.blocked && b.move !== SKILLS.ultimate.move.id && b.move !== 'wall impact' && b.move !== 'sent back') {
-      const style = b.weapon === 'crossbow' ? 'shot' : b.heavy ? b.move : 'cut';
+      const style = ranged ? 'shot' : b.heavy ? b.move : 'cut';
       this.arts.credit(style, this.level);
     }
     if (hit.stop) fight.freeze(hit.stop);
@@ -577,42 +609,46 @@ export class Fighter {
 
   // ---------------------------------------------------------------- first person
   private tickRanged(c: FightControls, look: Look): void {
-    const w = WEAPONS.crossbow, h = this.hero;
+    const w = WEAPONS[this.ranged], h = this.hero;
     if (c.consume('aim')) this.aiming = !this.aiming; // a press, not a hold: the same for a mouse and a thumb
     if (h.st !== 'move') this.aiming = false;
-    this.aimFoe = this.nearCrosshair(look);
+    this.aimFoe = this.nearCrosshair(look, w.range);
     if (c.consume('reload') && this.ammo < w.mag && this.reloading <= 0) this.reload();
     if (this.reloading > 0) {
       this.reloading -= DT;
       if (this.reloading > 0) return;
       this.ammo = w.mag;
-      this.fight.emit({ type: 'reload', done: true });
+      this.fight.emit({ type: 'reload', weapon: w.id, done: true });
     }
     const was = this.charge;
     this.charge = this.aiming && this.ammo > 0 && this.cool <= 0 ? Math.min(1, this.charge + DT / w.charge) : 0;
-    if (was < 1 && this.charge >= 1) this.fight.emit({ type: 'charged' });
+    if (was < 1 && this.charge >= 1) this.fight.emit({ type: 'charged', weapon: w.id });
     this.spread = w.spread * (this.aiming ? 0.2 : 1) * (1 + Math.hypot(h.vel.x, h.vel.z) * 0.25);
     if (this.fp < RULES.drawn || this.cool > 0) return;
-    if (c.isHeld('fire') || c.consume('fire', RULES.buffer) || c.consume('attack', RULES.buffer)) this.fireBolt(look);
+    if (c.isHeld('fire') || c.consume('fire', RULES.buffer) || c.consume('attack', RULES.buffer)) this.fireRanged(look);
     else if (this.ammo <= 0) this.reload();
   }
-  private reload(): void { this.reloading = WEAPONS.crossbow.reload; this.charge = 0; this.fight.emit({ type: 'reload', done: false }); }
+  private reload(): void {
+    this.reloading = WEAPONS[this.ranged].reload;
+    this.charge = 0;
+    this.fight.emit({ type: 'reload', weapon: this.ranged, done: false });
+  }
 
   /** the foe nearest the crosshair, for the help it gives a thumb */
-  private nearCrosshair(look: Look): Foe | null {
+  private nearCrosshair(look: Look, range: number): Foe | null {
     const e = this.eye, d = lookDir(look);
     let best: Foe | null = null, bo: number = RULES.assistLook;
     for (const f of this.fight.foes) {
       if (!f.open) continue;
       const c = f.chest, x = c.x - e.x, y = c.y - e.y, z = c.z - e.z, l = Math.hypot(x, y, z);
-      if (l > WEAPONS.crossbow.range) continue;
+      if (l > range) continue;
       const off = Math.acos(clamp((x * d.x + y * d.y + z * d.z) / l, -1, 1)) - Math.atan2(f.kind.radius, l);
       if (off < bo && !this.fight.hidden(f) && this.fight.clear(e, c)) { bo = off; best = f; }
     }
     return best;
   }
-  private fireBolt(look: Look): void {
-    const w = WEAPONS.crossbow, fight = this.fight, e = this.eye, charged = this.charge >= 1;
+  private fireRanged(look: Look): void {
+    const w: Ranged = WEAPONS[this.ranged], fight = this.fight, e = this.eye, charged = this.charge >= 1;
     if (this.ammo <= 0) return this.reload();
     this.ammo--;
     this.charge = 0;
@@ -627,16 +663,52 @@ export class Fighter {
       const off = Math.acos(clamp(d.x * to.x + d.y * to.y + d.z * to.z, -1, 1)), k = fight.thumb ? 0.85 : 0.5;
       if (off < (fight.thumb ? RULES.assistTouch : RULES.assistMouse) + Math.atan2(t.kind.radius, l) && off > Math.atan2(t.kind.radius * 0.6, l)) d = unit({ x: d.x + (to.x - d.x) * k, y: d.y + (to.y - d.y) * k, z: d.z + (to.z - d.z) * k });
     }
-    const p = { x: e.x + d.x * 0.3, y: e.y - 0.08 + d.y * 0.3, z: e.z + d.z * 0.3 };
+    const muzzle = !this.fight.phys.cast(e.x, e.y - .08, e.z, d.x, d.y, d.z, .3) ? .3 : 0;
+    const p = { x: e.x + d.x * muzzle, y: e.y - .08 + d.y * muzzle, z: e.z + d.z * muzzle };
+    if (w.blast) d = unit({ ...d, y: d.y + w.blast.loft });
+    const to = { x: p.x + d.x * w.range, y: p.y + d.y * w.range, z: p.z + d.z * w.range };
+    if (w.ray) {
+      const { chargedHits, through } = w.ray, ray = fight.shots.ray(p, d, w.range, .045, charged ? chargedHits : 1);
+      fight.emit({ type: 'fire', weapon: w.id, charged, from: p, to: ray.to });
+      ray.hits.forEach(({ foe, at }, i) => this.directShot(w, foe, at, d, charged, i ? through : 1));
+      return;
+    }
     fight.shots.fire({
-      by: 'hero', p, d, speed: charged ? w.charged.speed : w.speed, far: w.range, r: charged ? 0.1 : 0.05, charged,
-      onFoe: (f, at) => {
-        const l = Math.hypot(d.x, d.z) || 1, head = at.y > f.pos.y + f.kind.height * 0.8;
-        this.land(f, { weapon: 'crossbow', move: charged ? 'charged bolt' : head ? 'head shot' : 'bolt', base: w.base, mul: (charged ? w.charged.mul : 1) * (head ? w.head : 1), poise: charged ? w.charged.poise : w.poise, knock: w.knock, heavy: charged, stop: charged ? w.charged.stop : w.stop, dx: d.x / l, dz: d.z / l, at });
-        if (charged) this.arcs(f);
-      },
+      by: 'hero', weapon: w.id, p, d, speed: charged ? w.charged.speed : w.speed, far: w.range,
+      r: charged ? .1 : .05, charged, gravity: w.blast?.gravity,
+      onFoe: w.blast ? undefined : (f, at) => this.directShot(w, f, at, d, charged),
+      onEnd: w.blast ? (at) => this.fireworkBlast(w, at, charged) : undefined,
     });
-    fight.emit({ type: 'fire', charged, from: p, to: { x: p.x + d.x * w.range, y: p.y + d.y * w.range, z: p.z + d.z * w.range } });
+    fight.emit({ type: 'fire', weapon: w.id, charged, from: p, to });
+  }
+
+  private directShot(w: Ranged, f: Foe, at: Vec, d: Vec, charged: boolean, through = 1): void {
+    const l = Math.hypot(d.x, d.z) || 1, head = at.y > f.pos.y + f.kind.height * .8;
+    const move = w.id === 'rail-rifle' ? charged ? 'rail discharge' : 'rail shot' : charged ? 'charged bolt' : head ? 'head shot' : 'bolt';
+    this.land(f, {
+      weapon: w.id, move, base: w.base, mul: through * (charged ? w.charged.mul : 1) * (head ? w.head : 1),
+      poise: through * (charged ? w.charged.poise : w.poise), knock: w.knock, heavy: charged,
+      stop: charged ? w.charged.stop : w.stop, dx: d.x / l, dz: d.z / l, at,
+    });
+    if (charged && w.id === 'crossbow') this.arcs(f);
+  }
+
+  private fireworkBlast(w: Ranged, at: Vec, charged: boolean): void {
+    const fight = this.fight, radius = charged ? w.blast!.chargedRadius : w.blast!.radius;
+    fight.emit({ type: 'blast', weapon: 'firework', at, radius, charged });
+    let struck = false;
+    for (const f of fight.foes) {
+      if (!f.open) continue;
+      const c = f.chest, x = c.x - at.x, z = c.z - at.z, d = Math.hypot(x, c.y - at.y, z), l = Math.hypot(x, z) || 1;
+      if (d > radius || !fight.clear(at, c)) continue;
+      const edge = 1 - .6 * d / radius;
+      this.land(f, {
+        weapon: 'firework', move: 'firework burst', base: w.base, mul: edge * (charged ? w.charged.mul : 1),
+        poise: edge * (charged ? w.charged.poise : w.poise), knock: edge * w.knock, heavy: charged,
+        stop: struck ? 0 : charged ? w.charged.stop : w.stop, dx: x / l, dz: z / l, at: c,
+      });
+      struck = true;
+    }
   }
   /** the current runs over wet ground, foe to foe */
   private arcs(first: Foe): void {
@@ -707,7 +779,7 @@ export class Fighter {
     this.hp = Math.ceil(this.maxHp * share); this.alive = true; this.act = null; this.plunge = null; this.shove = null;
     this.airTarget = null; this.airSwings = 0; this.queued = null; this.held = false;
     this.arts.clear();
-    this.flinch = 0; this.mercy = 1; this.ammo = WEAPONS.crossbow.mag; this.reloading = 0; this.aiming = false; this.edge = 0;
+    this.flinch = 0; this.mercy = 1; this.magazines = fullMagazines(); this.reloading = 0; this.aiming = false; this.edge = 0;
   }
 }
 

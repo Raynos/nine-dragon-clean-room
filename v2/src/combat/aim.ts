@@ -15,7 +15,7 @@ export class AimHelp {
   private drawing: { foe: Foe; left: number } | null = null;
 
   constructor(private cam: SpringCamera, private fight: Fight) {
-    fight.on((e) => { if (e.type === 'draw' && fight.thumb && e.weapon === 'crossbow') this.draw(); });
+    fight.on((e) => { if (e.type === 'draw' && fight.thumb && fight.fighter.drawn === 'ranged') this.draw(); });
   }
   /** how much of a drag gets through */
   get slow(): number {

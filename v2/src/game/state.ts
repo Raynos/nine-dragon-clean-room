@@ -14,6 +14,7 @@ import type { HuntSave } from '../chapter/hunts';
 import type { BlackoutSave } from '../chapter/blackout';
 import type { ContractSave } from '../chapter/contracts';
 import type { SwitchRun } from '../chapter/switch';
+import type { WeaponSave } from '../combat/loadout';
 import type { Vec } from '../core/hook';
 import { noQuests, type QuestSave } from '../quests/log';
 import { MAIN } from '../quests/main';
@@ -29,6 +30,7 @@ export const START = 'dragon-gate-square:way-in';
 export interface GameSave {
   progress: ProgressSave;
   gear: Gear;
+  weapons?: WeaponSave;
   quests: QuestSave;
   /** the last calm ground, and the street or place it belongs to: the plan may have moved under the numbers */
   spot: { at: Vec; on: string };

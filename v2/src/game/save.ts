@@ -21,6 +21,7 @@ import { readContracts } from '../chapter/contracts';
 import { LAUNDRY_FLAGS, readLaundryBest } from '../chapter/laundry';
 import { readSwitch, SWITCH_FLAGS } from '../chapter/switch';
 import { heldPlan } from '../city/held';
+import { readWeapons } from '../combat/loadout';
 import type { Vec } from '../core/hook';
 import type { Nav } from '../foes/nav';
 import { MAIN } from '../quests/main';
@@ -80,6 +81,7 @@ export function read(raw: string | null): Loaded | 'newer' | null {
   if (bankedXp > 0) save.progress.bankedXp = bankedXp;
 
   save.gear = readGear(s.gear);
+  if (handCity()?.stack) save.weapons = readWeapons(s.weapons, level, true);
 
   save.quests.done = strings(q.done).filter((id) => all().some((x) => x.id === id));
   const flags = new Set(strings(q.flags)), real = new Set<string>(), carry = new Set<string>();

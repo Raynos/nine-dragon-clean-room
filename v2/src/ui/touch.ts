@@ -9,7 +9,7 @@ import './skin.css';
 import './techniques.css';
 
 const NAMES: Record<ThumbAction, string> = {
-  jump: 'Jump', dodge: 'Dodge', parry: 'Parry', grapple: 'Hook', attack: 'Cut', fire: 'Fire', aim: 'Sights', holster: 'Bow', nextMelee: 'Swap',
+  jump: 'Jump', dodge: 'Dodge', parry: 'Parry', grapple: 'Hook', attack: 'Cut', fire: 'Fire', aim: 'Sights', holster: 'Bow', nextMelee: 'Swap', nextRanged: 'Swap ranged',
 };
 
 /** what the buttons are now (combat/kit.ts) */

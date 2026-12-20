@@ -3,7 +3,7 @@ import type { BossCue } from './boss';
 import type { Vec } from '../core/hook';
 import type { Foe } from '../foes/foe';
 import type { Attack } from '../foes/data';
-import type { Move, WeaponId } from './data';
+import type { Move, RangedId, WeaponId } from './data';
 
 /**
  * A telegraph: the promise of one blow. No foe can harm the hero without one (Fighter.hurt asks for it),
@@ -78,9 +78,10 @@ export type FightEvent =
   | { type: 'finish'; foe: Foe; killed: boolean }
   | { type: 'kill'; foe: Foe; cause: Cause; credited: boolean; xp: number }
   | { type: 'draw'; weapon: WeaponId }
-  | { type: 'fire'; charged: boolean; from: Vec; to: Vec }
-  | { type: 'charged' }
-  | { type: 'reload'; done: boolean }
+  | { type: 'fire'; weapon: RangedId; charged: boolean; from: Vec; to: Vec }
+  | { type: 'charged'; weapon: RangedId }
+  | { type: 'reload'; weapon: RangedId; done: boolean }
+  | { type: 'blast'; weapon: 'firework'; at: Vec; radius: number; charged: boolean }
   | { type: 'arc'; from: Vec; to: Vec }
   | { type: 'yank'; foe: Foe }
   | { type: 'reel'; foe: Foe }

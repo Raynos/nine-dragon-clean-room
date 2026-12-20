@@ -156,18 +156,20 @@ export class Game {
     this.save = s.save ?? freshSave();
     const cols = 'plan' in s.cols ? s.cols : null;
     this.nav = cols ? CityNav.all(cols) : (s.cols as Nav);
-    this.progress = new Progress(this.save.progress);
-    this.log = new QuestLog(built(), this.save.quests, handCity()?.stack ? CAST : PEOPLE);
+    const stack = !!handCity()?.stack;
+    this.progress = new Progress(this.save.progress, stack);
+    this.log = new QuestLog(built(), this.save.quests, stack ? CAST : PEOPLE);
     this.camps = [{ ...this.save.spot, at: { ...this.save.spot.at } }];
     this.street = this.save.spot.on;
     this.rescue = new Rescue(s.hero, () => this.camps[this.camps.length - 1].at);
     const { phys } = s.place, ready = (p: Vec): boolean => phys.hasCell(cellOf(p.x, p.y, p.z)) && phys.hasCell(cellOf(p.x, Math.max(0, p.y - 2), p.z));
-    this.fight = new Fight({ place: s.place, hero: s.hero, nav: this.nav, level: this.progress.save.level, tier: this.tier(), seed: s.seed ?? 'city', ready, moved: () => this.moved() });
+    this.fight = new Fight({ place: s.place, hero: s.hero, nav: this.nav, level: this.progress.save.level, tier: this.tier(), stackKit: stack, seed: s.seed ?? 'city', ready, moved: () => this.moved() });
+    if (stack) this.fight.fighter.restoreWeapons(this.save.weapons);
     this.loot = new Rng(`loot ${s.seed ?? ''} ${Math.round(this.save.seconds)} ${this.save.gear.next}`);
     this.strengthen();
     this.dens = new CityDens(this.fight, cols, this.nav, (q) => this.log.isDone(q));
     this.folk = new Folk(this.log, this.nav);
-    this.connections = handCity()?.stack ? new Connections(phys, this.rides, this.log.save.flags) : null;
+    this.connections = stack ? new Connections(phys, this.rides, this.log.save.flags) : null;
     if (this.connections) this.hero.canHook = (a) => !!a.take || this.connections!.allows(a.land);
     this.chapter = this.connections ? new Chapter(this) : null;
     this.moments = new Moments(this, this.rides); this.passing = new Passing(this, this.rides);
@@ -180,6 +182,7 @@ export class Game {
   /** as it is to be kept */
   kept(): GameSave {
     this.save.lifts = this.rides.rides.flatMap((r) => r.spec.stops.filter((st) => st.street && r.reached.has(st.id)).map((st) => st.id));
+    if (this.fight.fighter.stackKit) this.save.weapons = this.fight.fighter.keepWeapons();
     this.chapter?.switchPuzzle.keepSpot();
     const spot = this.chapter?.escape.checkpoint ?? this.chapter?.defense.checkpoint ?? this.chapter?.hawk.checkpoint;
     return spot ? { ...this.save, spot: { on: spot.on, at: { ...spot.at } } } : this.save;

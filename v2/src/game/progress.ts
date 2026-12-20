@@ -1,7 +1,7 @@
 // What the Courier has won: XP, level, coins, a keener blade. Levels 1 to 6 for the first slice. A level is felt in
-// four ways: the wounds close, there is more health, blows land harder (balance.ts), and at 2 and 4 a new weapon.
+// four ways: the wounds close, there is more health, blows land harder (balance.ts), and new weapons arrive.
 import { heroHp } from '../combat/balance';
-import { WEAPONS } from '../combat/data';
+import { WEAPONS, weaponAt } from '../combat/data';
 
 export const TOP_LEVEL = 6;
 /** XP from one level to the next. The main line and the fights on its way are enough; the sides come on top. */
@@ -25,7 +25,7 @@ export const newProgress = (): ProgressSave => ({ level: 1, xp: 0, coins: 0, edg
 export interface Grown { level: number; health: number; weapon: string | null }
 
 export class Progress {
-  constructor(readonly save: ProgressSave = newProgress()) {}
+  constructor(readonly save: ProgressSave = newProgress(), private readonly stackKit = false) {}
   /** 0 to 1, to the next level */
   get share(): number { const n = NEXT[this.save.level - 1]; return n ? this.save.xp / n : 1; }
   get totalXp(): number { return MIN_XP[this.save.level - 1] + this.save.xp; }
@@ -37,7 +37,8 @@ export class Progress {
     while (s.level < TOP_LEVEL && s.xp >= NEXT[s.level - 1]) {
       s.xp -= NEXT[s.level - 1];
       s.level++;
-      out.push({ level: s.level, health: heroHp(s.level) - heroHp(s.level - 1), weapon: Object.values(WEAPONS).find((w) => w.unlock === s.level)?.name ?? null });
+      const weapon = weaponAt(s.level, this.stackKit);
+      out.push({ level: s.level, health: heroHp(s.level) - heroHp(s.level - 1), weapon: weapon ? WEAPONS[weapon].name : null });
     }
     if (s.level === TOP_LEVEL && s.xp > 0) {
       s.bankedXp = Math.min(Number.MAX_SAFE_INTEGER, (s.bankedXp ?? 0) + s.xp);

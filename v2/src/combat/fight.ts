@@ -20,6 +20,8 @@ import { TrainFight } from './train';
 
 export interface FightSetup {
   place: Place; hero: Mover; nav: Nav; level: number;
+  /** the six-weapon campaign kit */
+  stackKit?: boolean;
   dens?: readonly Den[];
   /** weapon tier; what the main quest would have given by this level unless said */
   tier?: number;
@@ -77,7 +79,7 @@ export class Fight {
     this.ready = s.ready ?? (() => true);
     this.moved = s.moved;
     this.heroGround = { ...s.hero.pos };
-    this.fighter = new Fighter(this, s.hero, s.level, s.tier ?? expectedTier(s.level));
+    this.fighter = new Fighter(this, s.hero, s.level, s.tier ?? expectedTier(s.level), !!s.stackKit);
     this.shots = new Shots(this.phys, () => this.hero.pos, () => this.foes, (p) => this.inSmoke(p));
     this.dens = new Dens(this, s.dens ?? []);
     this.boss = new Boss(this);

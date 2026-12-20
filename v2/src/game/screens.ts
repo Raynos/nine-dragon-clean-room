@@ -2,7 +2,7 @@
 // has been, and the settings. The frame round them is ui/screen.ts; the map is its own.
 import { SKILLS } from '../combat/skills';
 import { expectedTier, heroHp, levelScale, tierMul } from '../combat/balance';
-import { RULES, WEAPONS, type WeaponId } from '../combat/data';
+import { isRanged, RULES, WEAPONS, WEAPON_ORDER, weaponAt, weaponLevel, type WeaponId } from '../combat/data';
 import { keyName } from '../core/keys';
 import type { Item, Quest } from '../quests/types';
 import { deed, ICONS, picture, type DeedId, type PictureId } from '../ui/icons';
@@ -33,28 +33,33 @@ const touch = (): boolean => document.body.classList.contains('touch');
 const coins = (n: number): string => `${n} coin${n === 1 ? '' : 's'}`;
 
 // ---------------------------------------------------------------- the character
-const ARMS: Record<WeaponId, { what: string; keys: () => string; thumb: string }> = {
-  jian: { what: 'Long and steady. The third cut is a thrust. A heavy strike breaks a guard.', keys: () => 'The left mouse button cuts, the right one strikes hard', thumb: 'Tap to cut, hold for a heavy strike' },
-  crossbow: { what: `${WEAPONS.crossbow.mag} bolts from far away. Aim until it hums, and the bolt jumps from foe to foe.`, keys: () => `${keyName(settings.keys.holster)} takes it out`, thumb: 'The bow button takes it out' },
-  butterfly: { what: 'Short and very fast. A heavy strike slips past a foe and cuts from behind.', keys: () => `${keyName(settings.keys.nextMelee)} changes blades`, thumb: 'The swap button changes blades' },
+const meleeKey = () => `${keyName(settings.keys.nextMelee)} changes melee weapons`;
+const rangedKey = () => `${keyName(settings.keys.nextRanged)} changes ranged weapons`;
+const ARMS: Record<WeaponId, { icon: PictureId; what: string; keys: () => string; thumb: string }> = {
+  jian: { icon: 'jian', what: 'Long and steady. The third cut is a thrust. A heavy strike breaks a guard.', keys: () => 'The left mouse button cuts, the right one strikes hard', thumb: 'Tap to cut, hold for a heavy strike' },
+  crossbow: { icon: 'crossbow', what: `${WEAPONS.crossbow.mag} bolts from far away. Aim until it hums, and the bolt jumps from foe to foe.`, keys: () => `${keyName(settings.keys.holster)} takes it out`, thumb: 'The bow button takes it out' },
+  butterfly: { icon: 'butterfly', what: 'Short and very fast. A heavy strike slips past a foe and cuts from behind.', keys: meleeKey, thumb: 'The swap button changes blades' },
+  guandao: { icon: 'rail-jian', what: 'Thrust from beyond sword reach. A heavy sweep scatters foes if there is room to swing.', keys: meleeKey, thumb: 'Tap Swap with a blade drawn' },
+  firework: { icon: 'crossbow', what: 'Lob a shell into a group. Aim until the shell charges for a wider blast.', keys: rangedKey, thumb: 'Tap Swap ranged with a ranged weapon drawn' },
+  'rail-rifle': { icon: 'visor-bow', what: 'Pick off distant targets. A charged shot can hit two foes in line.', keys: rangedKey, thumb: 'Tap Swap ranged with a ranged weapon drawn' },
 };
-const ORDER: readonly WeaponId[] = ['jian', 'crossbow', 'butterfly'];
 const tierOf = (p: ProgressSave, worn: number): number => expectedTier(p.level) + p.edge * EDGE.tier + worn;
 /** what one plain blow of it takes off a foe, about */
-const blow = (id: WeaponId, p: ProgressSave, gear: Gear): number => { const w = wornOf(gear, p.level); return Math.round(WEAPONS[id].base * tierMul(tierOf(p, id === 'crossbow' ? w.bow : w.blade)) * levelScale(p.level)); };
+const blow = (id: WeaponId, p: ProgressSave, gear: Gear): number => { const w = wornOf(gear, p.level); return Math.round(WEAPONS[id].base * tierMul(tierOf(p, isRanged(id) ? w.bow : w.blade)) * levelScale(p.level)); };
 /** what a level gives, in words */
-export const gives = (level: number): string => {
-  const arm = ORDER.find((id) => WEAPONS[id].unlock === level), health = level > 1 ? `+${heroHp(level) - heroHp(level - 1)} health, harder cuts` : '';
+export const gives = (level: number, stack = false): string => {
+  const arm = weaponAt(level, stack), health = level > 1 ? `+${heroHp(level) - heroHp(level - 1)} health, harder cuts` : '';
   const skill = Object.values(SKILLS).find((x) => x.level === level);
   return [skill?.name, arm ? `<b>${WEAPONS[arm].name}</b>` : '', health].filter(Boolean).join('<br>');
 };
 
-export function characterSheet(p: ProgressSave, drawn: WeaponId, thumbs: boolean, gear: Gear = newGear()): string {
+export function characterSheet(p: ProgressSave, drawn: WeaponId, thumbs: boolean, gear: Gear = newGear(), stack = false): string {
   const need = NEXT[p.level - 1], share = need ? Math.round((100 * p.xp) / need) : 100;
-  const levels = Array.from({ length: TOP_LEVEL }, (_, i) => i + 1).map((n) => `<li class="${n <= p.level ? 'got' : n === p.level + 1 ? 'next' : ''}"><i>${n}</i><span>${gives(n)}</span></li>`).join('');
-  const arms = ORDER.map((id) => {
-    const w = WEAPONS[id], got = w.unlock <= p.level;
-    return `<li class="${got ? '' : 'later'}">${picture(id)}<div><h4>${w.name} <b lang="zh-Hant">${w.zh}</b></h4><p>${ARMS[id].what}</p><small>${got ? `${id === 'crossbow' ? 'A bolt' : 'A cut'} takes ${blow(id, p, gear)}. ${thumbs ? ARMS[id].thumb : ARMS[id].keys()}.` : `Yours at level ${w.unlock}`}</small></div>${id === drawn ? '<em>In hand</em>' : ''}</li>`;
+  const levels = Array.from({ length: TOP_LEVEL }, (_, i) => i + 1).map((n) => `<li class="${n <= p.level ? 'got' : n === p.level + 1 ? 'next' : ''}"><i>${n}</i><span>${gives(n, stack)}</span></li>`).join('');
+  const arms = WEAPON_ORDER.filter((id) => Number.isFinite(weaponLevel(id, stack))).map((id) => {
+    const w = WEAPONS[id], unlock = weaponLevel(id, stack), got = unlock <= p.level, a = ARMS[id];
+    const hit = w.kind === 'ranged' ? id === 'crossbow' ? 'A bolt' : 'A shot' : 'A cut';
+    return `<li class="${got ? '' : 'later'}">${picture(a.icon)}<div><h4>${w.name} <b lang="zh-Hant">${w.zh}</b></h4><p>${a.what}</p><small>${got ? `${hit} takes ${blow(id, p, gear)}. ${thumbs ? a.thumb : a.keys()}.` : `Yours at level ${unlock}`}</small></div>${id === drawn ? '<em>In hand</em>' : ''}</li>`;
   }).join('');
   return `<section class="who"><div class="level"><b>Level ${p.level}</b><span>${need ? `${p.xp} of ${need} XP to level ${p.level + 1}` : 'The top, for now'}</span></div><div class="xp"><i style="width:${share}%"></i></div>
       <dl><div><dt>Health</dt><dd>${heroHp(p.level) + p.lining * LINING + wornOf(gear, p.level).health}</dd></div><div><dt>A cut</dt><dd>${blow('jian', p, gear)}</dd></div><div><dt>Coins</dt><dd>${p.coins}</dd></div></dl></section>
@@ -113,11 +118,15 @@ const CAN: readonly Can[] = [
   { pic: 'bow', name: WEAPONS.crossbow.name, level: WEAPONS.crossbow.unlock, what: 'Aim until it hums, and the bolt jumps from foe to foe.', keys: key('holster'), thumb: 'The bow' },
   { pic: 'swap', name: WEAPONS.butterfly.name, level: WEAPONS.butterfly.unlock, what: 'A heavy strike slips past a foe and cuts from behind.', keys: key('nextMelee'), thumb: 'The two arrows' },
 ];
-export function skillsSheet(level: number, skilled: Skilled, thumbs: boolean): string {
+export function skillsSheet(level: number, skilled: Skilled, thumbs: boolean, stack = false): string {
   const row = (pic: DeedId, name: string, what: string, how: string, later: number): string => `<li class="${later ? 'later' : ''}"><span class="tile">${deed(pic)}</span><div><h4>${name}</h4><p>${what}</p><small>${later ? `Yours at level ${later}` : how}</small></div></li>`;
   const won = [...(skilled.skills ?? []), ...(skilled.ultimate ? [skilled.ultimate] : [])], pics = new Map(skillsOf(skilled).map((s) => [s.id, s.icon]));
   const own = won.map((s) => row(pics.get(s.id)!, s.name, s.what ?? '', thumbs ? 'Hold the weapon button and slide to this technique' : keyName((settings.keys as Record<string, string>)[s.deed] ?? ''), (s.level ?? 1) > level ? s.level! : 0)).join('');
-  return `${own ? `<section><h3>Skills</h3><ul class="can">${own}</ul></section>` : ''}<section><h3>What you can do</h3><ul class="can">${CAN.map((c) => row(c.pic, c.name, c.what, thumbs ? c.thumb : c.keys(), c.level > level ? c.level : 0)).join('')}</ul></section>`;
+  const basics = CAN.map((c) => {
+    const unlock = c.name === WEAPONS.butterfly.name ? weaponLevel('butterfly', stack) : c.level;
+    return row(c.pic, c.name, c.what, thumbs ? c.thumb : c.keys(), unlock > level ? unlock : 0);
+  }).join('');
+  return `${own ? `<section><h3>Skills</h3><ul class="can">${own}</ul></section>` : ''}<section><h3>What you can do</h3><ul class="can">${basics}</ul></section>`;
 }
 
 // ---------------------------------------------------------------- the log
@@ -156,7 +165,8 @@ export function gameScreens(g: Game, desk: Desk): void {
     id: 'character', name: 'Courier', zh: '信差', icon: ICONS.character, key: 'character',
     open(body) {
       body.classList.add('world');
-      body.innerHTML = `<div class="stand" aria-label="The Courier. Drag to turn them"></div>${slotsSheet(g.save.gear, g.progress.save.level)}<div class="facts">${characterSheet(g.progress.save, g.fight.fighter.weapon.id, touch(), g.save.gear)}</div>`;
+      const fighter = g.fight.fighter;
+      body.innerHTML = `<div class="stand" aria-label="The Courier. Drag to turn them"></div>${slotsSheet(g.save.gear, g.progress.save.level)}<div class="facts">${characterSheet(g.progress.save, fighter.weapon.id, touch(), g.save.gear, fighter.stackKit)}</div>`;
       body.querySelector('.slots')!.addEventListener('click', (e) => { const b = (e.target as Element).closest<HTMLElement>('[data-thing]'); if (b) { look = Number(b.dataset.thing); openScreen('bag'); } });
       standing(body);
     },
@@ -210,7 +220,7 @@ export function gameScreens(g: Game, desk: Desk): void {
       });
     },
   });
-  addScreen({ id: 'skills', name: 'Skills', zh: '武功', icon: ICONS.skills, open(body) { body.innerHTML = skillsSheet(g.progress.save.level, g.fight.fighter, touch()); } });
+  addScreen({ id: 'skills', name: 'Skills', zh: '武功', icon: ICONS.skills, open(body) { const f = g.fight.fighter; body.innerHTML = skillsSheet(g.progress.save.level, f, touch(), f.stackKit); } });
   let sheet: SettingsSheet | null = null;
   addScreen({
     id: 'settings', name: 'Settings', zh: '設定', icon: ICONS.settings,

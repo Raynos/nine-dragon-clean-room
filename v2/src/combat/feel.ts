@@ -1,7 +1,7 @@
 // What a blow does to the picture: the world holds (Fight.freeze), the lens is knocked the way the blade went, the picture
 // closes in, and time drags for a moment when something has been won. One place for it, so the arena and the city feel alike.
 import type { SpringCamera } from '../actors/camera';
-import { RULES } from './data';
+import { isRanged, RULES } from './data';
 import type { Fight } from './fight';
 
 export function feel(fight: Fight, cam: SpringCamera): void {
@@ -10,7 +10,7 @@ export function feel(fight: Fight, cam: SpringCamera): void {
   fight.on((e) => {
     switch (e.type) {
       case 'hit': {
-        const { hit: h } = e, bow = h.weapon === 'crossbow', k = h.blocked ? 0.35 : h.heavy ? 1.7 : h.crit || h.killed ? 1.3 : 1;
+        const { hit: h } = e, bow = isRanged(h.weapon), k = h.blocked ? 0.35 : h.heavy ? 1.7 : h.crit || h.killed ? 1.3 : 1;
         if (h.stop && h.weapon !== 'drop' && h.move !== 'finisher') {
           cam.shake((bow ? 0.08 : 0.15) * k);
           if (!bow) knock(h.dx, h.dz, 0.011 * k);
@@ -25,7 +25,12 @@ export function feel(fight: Fight, cam: SpringCamera): void {
       case 'broken': cam.shake(0.3); cam.punch(-2); if (e.foe.rank !== 'common') fight.slow(...RULES.slow.broken); break;
       case 'finish': cam.shake(0.75); cam.punch(-6); fight.slow(...RULES.slow.finish); break;
       case 'drop_strike': cam.shake(0.6); cam.punch(-4); break;
-      case 'fire': cam.shake(e.charged ? 0.25 : 0.08); cam.turn(0, e.charged ? -0.03 : -0.006); break;
+      case 'fire': {
+        const recoil = e.weapon === 'rail-rifle' ? 1.65 : e.weapon === 'firework' ? 1.2 : 1;
+        cam.shake((e.charged ? .25 : .08) * recoil);
+        cam.turn(0, (e.charged ? -.03 : -.006) * recoil);
+        break;
+      }
     }
   });
 }

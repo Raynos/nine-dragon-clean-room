@@ -1,7 +1,13 @@
 // The hero's fighting numbers: weapons, moves and the rules of a fight. Movement numbers live in metrics.ts.
 // Times are seconds from the press, lengths metres, arcs whole degrees, `stop` ticks of hit-stop.
 
-export type WeaponId = 'jian' | 'butterfly' | 'crossbow';
+export type MeleeId = 'jian' | 'butterfly' | 'guandao';
+export type RangedId = 'crossbow' | 'firework' | 'rail-rifle';
+export type WeaponId = MeleeId | RangedId;
+export const MELEE_IDS: readonly MeleeId[] = ['jian', 'butterfly', 'guandao'];
+export const RANGED_IDS: readonly RangedId[] = ['crossbow', 'firework', 'rail-rifle'];
+export const WEAPON_ORDER: readonly WeaponId[] = ['jian', 'crossbow', 'butterfly', 'guandao', 'firework', 'rail-rifle'];
+export const isRanged = (id: string): id is RangedId => RANGED_IDS.some((gun) => id === gun);
 
 /** one swing */
 export interface Move {
@@ -36,14 +42,16 @@ export interface Move {
   /** needs elbow room: close walls cut its arc down */
   wide?: boolean;
 }
-export interface Melee { kind: 'melee'; id: WeaponId; name: string; zh: string; unlock: number; base: number; lights: readonly Move[]; heavy: Move }
+export interface Melee { kind: 'melee'; id: MeleeId; name: string; zh: string; unlock: number; base: number; lights: readonly Move[]; heavy: Move; elbow?: number }
 export interface Ranged {
-  kind: 'ranged'; id: WeaponId; name: string; zh: string; unlock: number; base: number;
+  kind: 'ranged'; id: RangedId; name: string; zh: string; unlock: number; base: number;
   mag: number; reload: number; interval: number; speed: number; range: number; spread: number; knock: number; poise: number; stop: number;
   /** held on aim this long, the next bolt is charged */
   charge: number;
   charged: { mul: number; speed: number; interval: number; poise: number; stop: number; jumps: number; jump: number; falloff: number };
   head: number;
+  blast?: { radius: number; chargedRadius: number; gravity: number; loft: number };
+  ray?: { chargedHits: number; through: number };
 }
 
 /** out of a parry: the next press, whatever blade is in the hand (`mul` is of the sword's) */
@@ -52,7 +60,7 @@ export const COUNTER: Move = { id: 'counter', wind: 0.12, active: 0.09, next: 0.
 export const FINISHER: Move = { id: 'finisher', wind: 0.46, active: 0.1, next: 1.4, end: 1.4, commit: [0, 1.4], reach: 3.4, arc: 360, mul: 0, poise: 0, lunge: 3, knock: 0, stop: 9, heavy: true };
 
 export const WEAPONS = {
-  /** from the start: even-handed, longest blade of the two, wants room */
+  /** from the start: even-handed, wants room */
   jian: {
     kind: 'melee', id: 'jian', name: 'Vibro-jian', zh: '顫刃劍', unlock: 1, base: 10,
     lights: [
@@ -64,7 +72,7 @@ export const WEAPONS = {
   },
   /** for the Maze's alleys: fast, short, at its best behind a foe, and its heavy puts you there */
   butterfly: {
-    kind: 'melee', id: 'butterfly', name: 'Butterfly swords', zh: '蝴蝶雙刀', unlock: 4, base: 5.6,
+    kind: 'melee', id: 'butterfly', name: 'Butterfly swords', zh: '蝴蝶雙刀', unlock: 3, base: 5.6,
     lights: [
       { id: 'left', wind: 0.06, active: 0.05, next: 0.18, end: 0.3, reach: 1.7, arc: 110, mul: 1, poise: 0.6, lunge: 1.6, knock: 1, stop: 3 },
       { id: 'right', wind: 0.06, active: 0.05, next: 0.18, end: 0.3, reach: 1.7, arc: 110, mul: 1, poise: 0.6, lunge: 1.2, knock: 1, stop: 3 },
@@ -73,6 +81,14 @@ export const WEAPONS = {
     ],
     heavy: { id: 'slip cut', wind: 0.16, active: 0.16, next: 0.4, end: 0.5, commit: [0.1, 0.32], reach: 1.6, arc: 140, mul: 1.9, poise: 2, lunge: 2.6, knock: 0, stop: 4, heavy: true, stamina: 20, through: 1.7 },
   },
+  guandao: {
+    kind: 'melee', id: 'guandao', name: 'Guandao', zh: '關刀', unlock: 4, base: 12, elbow: 1.65,
+    lights: [
+      { id: 'guandao-cut', wind: .22, active: .1, next: .46, end: .62, reach: 3.6, arc: 125, mul: 1, poise: 1.45, lunge: .65, knock: 3, stop: 5, wide: true },
+      { id: 'guandao-thrust', wind: .28, active: .09, next: .54, end: .7, reach: 4.45, arc: 46, mul: 1.45, poise: 2.6, lunge: .75, knock: 5, stop: 6 },
+    ],
+    heavy: { id: 'guandao-sweep', wind: .41, active: .15, next: .82, end: .98, commit: [.29, .58], reach: 4.05, arc: 200, mul: 1.9, poise: 4, lunge: .45, knock: 8, stop: 8, heavy: true, stamina: 30, wide: true },
+  },
   /** first person: quick bolts, or one held on aim that jumps between foes on wet ground */
   crossbow: {
     kind: 'ranged', id: 'crossbow', name: 'Arc crossbow', zh: '電弧弩', unlock: 2, base: 7,
@@ -80,7 +96,29 @@ export const WEAPONS = {
     charge: 0.6, charged: { mul: 3, speed: 150, interval: 0.4, poise: 3, stop: 5, jumps: 3, jump: 7, falloff: 0.7 },
     head: 1.5,
   },
+  firework: {
+    kind: 'ranged', id: 'firework', name: 'Firework launcher', zh: '煙花發射器', unlock: 5, base: 10,
+    mag: 3, reload: 1.7, interval: .56, speed: 21, range: 37, spread: .017, knock: 4, poise: 1.65, stop: 2,
+    charge: .7, charged: { mul: 1.5, speed: 25, interval: .76, poise: 2.8, stop: 4, jumps: 0, jump: 0, falloff: 0 }, head: 1,
+    blast: { radius: 2.7, chargedRadius: 3.65, gravity: 14, loft: .16 },
+  },
+  'rail-rifle': {
+    kind: 'ranged', id: 'rail-rifle', name: 'Rail rifle', zh: '磁軌步槍', unlock: 6, base: 14,
+    mag: 4, reload: 1.9, interval: .66, speed: 240, range: 105, spread: .021, knock: 2.4, poise: 1.4, stop: 3,
+    charge: .85, charged: { mul: 1.8, speed: 360, interval: .92, poise: 3.4, stop: 5, jumps: 0, jump: 0, falloff: 0 }, head: 1.85,
+    ray: { chargedHits: 2, through: .58 },
+  },
 } as const satisfies Record<WeaponId, Melee | Ranged>;
+
+export function weaponLevel(id: WeaponId, stack: boolean): number {
+  if (!stack) {
+    if (id === 'butterfly') return 4;
+    if (id === 'guandao' || id === 'firework' || id === 'rail-rifle') return Infinity;
+  }
+  return WEAPONS[id].unlock;
+}
+
+export const weaponAt = (level: number, stack: boolean): WeaponId | undefined => WEAPON_ORDER.find((id) => weaponLevel(id, stack) === level);
 
 /** how the camera frames a melee (combat/framing.ts): angles in radians, lengths in metres */
 export const FRAME = {

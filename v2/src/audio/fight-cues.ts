@@ -87,13 +87,19 @@ export function fightCues(fight: Fight, out: Speaker): void {
       case 'hero_down': at('death'); break;
       case 'evade': if (e.slip) at('wind_rush', undefined, { volume: 0.5 }); break;
       // ---- the hero
-      case 'swing': at('jian_swing', undefined, { pitch: e.weapon === 'butterfly' ? 1.35 : e.heavy ? 0.8 : 1 }); break;
-      case 'hit': at(e.hit.blocked ? 'block' : e.hit.crit ? 'crit' : e.hit.heavy ? 'jian_heavy' : 'jian_hit', e.hit.at); break;
+      case 'swing': at('jian_swing', undefined, { pitch: e.weapon === 'butterfly' ? 1.35 : e.weapon === 'guandao' ? (e.heavy ? .63 : .83) : e.heavy ? .8 : 1 }); break;
+      case 'hit': {
+        const h = e.hit;
+        if (h.weapon === 'firework' && !h.blocked) break;
+        at(h.blocked ? 'block' : h.crit ? 'crit' : h.weapon === 'rail-rifle' ? 'thunder_crack' : h.heavy ? 'jian_heavy' : 'jian_hit', h.at);
+        break;
+      }
       case 'clang': at('hit_metal'); break;
       case 'draw': at('weapon_swap'); break;
-      case 'fire': at('crossbow_shot', undefined, e.charged ? { pitch: 0.75, volume: 1.3 } : {}); break;
-      case 'charged': at('crossbow_charge'); break;
-      case 'reload': at('crossbow_reload', undefined, { pitch: e.done ? 1.2 : 1 }); break;
+      case 'fire': at(e.weapon === 'firework' ? 'firework_launch' : e.weapon === 'rail-rifle' ? 'thunder_shot' : 'crossbow_shot', undefined, e.charged ? { pitch: .75, volume: 1.3 } : {}); break;
+      case 'blast': at('firework_burst', e.at, e.charged ? { pitch: .82, volume: 1.2 } : {}); break;
+      case 'charged': at('crossbow_charge', undefined, { pitch: e.weapon === 'rail-rifle' ? .76 : e.weapon === 'firework' ? 1.25 : 1 }); break;
+      case 'reload': at('crossbow_reload', undefined, { pitch: (e.done ? 1.2 : 1) * (e.weapon === 'rail-rifle' ? .73 : e.weapon === 'firework' ? 1.28 : 1) }); break;
       case 'arc': at('crossbow_chain', e.to); break;
       case 'yank': at('grapple_hit', e.foe.chest); break;
       case 'drop_strike': at('land_heavy', e.at, { volume: 1.3 }); break;

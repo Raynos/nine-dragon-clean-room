@@ -3,7 +3,6 @@
 import * as THREE from 'three/webgpu';
 import type { SpringCamera } from '../actors/camera';
 import { M } from '../metrics';
-import { WEAPONS } from './data';
 import type { Tell } from './events';
 import type { Fight } from './fight';
 
@@ -88,7 +87,8 @@ export class ArenaHud {
     const { fighter: f, hero } = this.fight;
     this.hp.style.width = `${(100 * f.hp) / f.maxHp}%`;
     this.st.style.width = `${(100 * hero.stamina) / M.staminaMax}%`;
-    const arm = `${WEAPONS[f.weapon.id].name} <span lang="zh-Hant">${WEAPONS[f.weapon.id].zh}</span><small>${f.drawn === 'ranged' ? (f.reloading > 0 ? 'reloading' : `${f.ammo} / ${WEAPONS.crossbow.mag}${f.charge > 0 ? `, charge ${Math.round(f.charge * 100)}%` : ''}`) : f.edge > 0 ? 'sharpened' : ''}${this.fight.markedBy ? ' marked: your next line is cut' : ''}</small>`;
+    const w = f.weapon;
+    const arm = `${w.name} <span lang="zh-Hant">${w.zh}</span><small>${w.kind === 'ranged' ? (f.reloading > 0 ? 'reloading' : `${f.ammo} / ${w.mag}${f.charge > 0 ? `, charge ${Math.round(f.charge * 100)}%` : ''}`) : f.edge > 0 ? 'sharpened' : ''}${this.fight.markedBy ? ' marked: your next line is cut' : ''}</small>`;
     if (arm !== this.armed) this.arm.innerHTML = this.armed = arm;
     this.cross.style.display = f.fp > 0.6 ? '' : 'none';
     this.cross.style.borderColor = f.aimFoe ? '#ff5a1f' : '#f4efe4cc';
