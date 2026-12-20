@@ -6,6 +6,10 @@ The quiet route lets the Courier take Shan’s fishing conversation on the stree
 
 The Square tests cover the alternative answer to Shan, the Switch House before lunch, returning for the towel and pencil, and approaching Qiao directly. The browser probe follows a map pin and advances spoken choices by hand. Discovering unmarked entrances without the chart still needs a first-time playtest.
 
+The combined Square regression starts on a fresh save and takes Shan’s conversation, the rooftop radio and ladder, Mei’s notices, the peaceful Switch House route, the feeder’s spare cable and Mei’s broadcast choice before lunch. It uses walking, climbing, hooking and interaction controls against the live controller. Continue is exercised on the roof, inside the Switch House, while carrying the cable and immediately after the shooting. The route checks each payout, the current story objective, the locked Station before lunch and its opening after the escape. Separate tests cover the other choice and combat variants.
+
+Recording from the edge of the radio prompt now clears the pin for that set. The prompt reaches farther than the arrival marker, so completing the recording could previously leave the map directing the Courier to a set they had already found. A pin to another destination stays selected.
+
 Shan now gives way to actual moving residents on the same level. The pause lasts up to 0.62 seconds and leaves the Courier free to move. Chrome observed him pause for 0.617 seconds as a resident crossed the direct lunch route. The Courier still reached Qiao at 15.15 seconds of game time. The controller tests drive the Courier through street and roof crossings while Shan waits and catches up. Continuing from the original recorded rooftop save put Shan 0.81 m away and made Talk to Shan immediately available.
 
 ## Saving beside the loft
@@ -24,5 +28,6 @@ Serve a local production build, then run the Chrome probe with the full reveal. 
 PLAYWRIGHT_MODULE=/path/to/playwright node v2/tools/square-exploration.mjs \
   http://127.0.0.1:47882/ /tmp/square-exploration.json
 pnpm v2:test tests/chapter/receiver.test.ts tests/chapter/tomorrow.test.ts \
-  tests/chapter/opening.test.ts tests/chapter/switch.test.ts --maxWorkers=2
+  tests/chapter/opening.test.ts tests/chapter/switch.test.ts \
+  tests/chapter/blackout.test.ts --maxWorkers=2
 ```

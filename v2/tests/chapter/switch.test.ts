@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { Bot, ORDINARY } from '../../src/combat/bot';
 import { tellLive } from '../../src/combat/events';
-import { BREAKER } from '../../src/chapter/encounters';
+import type { Site } from '../../src/chapter/directions';
+import { BREAKER, COLLECTOR } from '../../src/chapter/encounters';
+import type { Vec } from '../../src/core/hook';
 import { VARIANTS } from '../../src/foes/variants';
 import { read, settleIn, write } from '../../src/game/save';
 import { freshSave } from '../../src/game/state';
@@ -10,6 +12,7 @@ import { world } from '../../src/ground/atlas';
 import { vec } from '../../src/ground/city';
 import { StackCity } from '../../src/ground/stack';
 import type { P3 } from '../../src/places/build';
+import { RACK } from '../../src/places/stack/rack';
 import { SWITCH } from '../../src/places/stack/switch-house';
 import { walk } from './walk';
 
@@ -27,9 +30,16 @@ const start = () => {
 
 function use(w: Walk, text: string): void {
   w.tick(3);
-  expect(w.game.prompt?.text, `${JSON.stringify(w.hero.pos)} · ${w.hero.st}`).toContain(text);
-  w.hand.tap('interact');
-  w.tick();
+  expect(w.game.prompt?.text ?? '', `${JSON.stringify(w.hero.pos)} · ${w.hero.st}`).toContain(text);
+  const hold = w.game.prompt!.hold;
+  if (hold) {
+    w.hand.press('interact');
+    w.tick(Math.ceil(hold * 60) + 2);
+    w.hand.release('interact');
+  } else {
+    w.hand.tap('interact');
+    w.tick();
+  }
 }
 
 function move(w: Walk, [x, , z]: P3, r = .24): void {
@@ -90,16 +100,89 @@ function cross(w: Walk): void {
   move(w, SWITCH.breaker);
 }
 
+function follow(w: Walk, point: Vec, prompt?: string, site?: Site): void {
+  const { game, hand, hero, look, tick } = w, d = game.directions;
+  const plot = d.preview(site ?? { kind: 'street', name: prompt ?? 'Walking stop', district: 'square', at: point });
+  if (plot.reason !== 'You’re here.') expect(plot.reason).toBeUndefined();
+  d.follow(plot.path ?? null);
+  const done = () => prompt ? game.prompt?.text === prompt : Math.hypot(point.x - hero.pos.x, point.y - hero.pos.y, point.z - hero.pos.z) < .65;
+  for (let i = 0; i < 2100 && !done(); i++) {
+    const p = d.active ? d.target()?.go ?? point : point;
+    const dx = p.x - hero.pos.x, dz = p.z - hero.pos.z;
+    look.yaw = Math.atan2(-dx, -dz);
+    hand.move.y = Math.hypot(dx, dz) < .75 ? .3 : .85;
+    tick();
+  }
+  hand.move.y = 0;
+  tick(8);
+  const here = { prompt: game.prompt?.text, hero: hero.pos, route: d.active?.target, fighting: game.fight.fighting };
+  expect(done(), JSON.stringify(here)).toBe(true);
+  if (!site) d.follow(null);
+}
+
+function finishTalk(w: Walk): string[] {
+  const lines: string[] = [];
+  for (let i = 0; i < 55 && w.game.box; i++) {
+    if (w.game.box.now) lines.push(w.game.box.now.id);
+    w.tick(20);
+    w.hand.tap('interact');
+    w.tick();
+  }
+  expect(w.game.box).toBeNull();
+  return lines;
+}
+
+const balance = ({ game }: Walk) => ({ coins: game.progress.save.coins, xp: game.progress.totalXp,
+  parts: game.save.gear.parts, rewards: [...game.save.gear.rewards] });
+
 describe('Switch House', () => {
-  it('finds the feeder before the bounty, rides the lift, opens the vent and restores the flats in peace', async () => {
-    const save = start();
-    save.spot = { at: at([-74.8, 0, -43]), on: 'dragon-gate-square:fuse' };
-    const w = await walk('switch peaceful', save);
+  it('explores from a fresh Square through the radio and Switch House, then comes back for lunch', async () => {
+    let w = await walk('quiet');
     w.tick(25);
+    follow(w, w.game.folk.of('shan').pos, 'Talk to Shan');
+    use(w, 'Talk to Shan');
+    expect(finishTalk(w)).toContain('shan.bucket');
+    const radio = w.game.directions.sites().find(s => s.name === 'Pigeon Roofs radio')!;
+    const purse = balance(w);
+    follow(w, radio.at, 'Tune the rooftop set', radio);
+    use(w, 'Tune the rooftop set');
+    expect(w.game.directions.active?.site.name).toBe(radio.name);
+    w.game.chapter!.signals.tune(956);
+    expect(w.game.chapter!.signals.lock()).toBe(true);
+    expect(w.game.directions.active?.site.name).toBeUndefined();
+    expect(balance(w)).toEqual({ ...purse, coins: purse.coins + 8 });
+    expect(w.game.directions.words).toBe('Meet Qiao at the noodle house');
+    follow(w, at(RACK.ladder), 'Kick down the laundry ladder');
+    use(w, 'Kick down the laundry ladder');
+    const onRoof = balance(w);
+    w = await reload(w);
+    expect(w.hero.pos.y).toBeCloseTo(at(RACK.ladder).y, 1);
+    expect(balance(w)).toEqual(onRoof);
+    expect(w.game.log.flag('day-fishing')).toBe(true);
+    expect(w.game.log.flag('radio-square')).toBe(true);
+    expect(w.game.log.flag('ladder')).toBe(true);
+    follow(w, radio.at, 'Replay · Flat thirty-one');
+    use(w, 'Replay · Flat thirty-one');
+    expect(balance(w)).toEqual(onRoof);
+    follow(w, at(RACK.ladder), 'Climb down the laundry ladder');
+    use(w, 'Climb down the laundry ladder');
+    w.tick(250);
+    expect(w.hero.pos.y).toBeCloseTo(at(RACK.foot).y, 1);
+    expect(w.game.log.save.on['dead-drop']).toBe(0);
+
+    const mei = () => w.game.folk.of('mei').pos;
+    follow(w, mei(), 'Talk to Mei');
+    use(w, 'Talk to Mei');
+    expect(finishTalk(w)).toContain('mei.heard');
+    expect(w.game.log.step('under-paint')?.text).toBe('Search behind the fuse cupboard sketch');
+    const fuse = w.game.at('dragon-gate-square:fuse');
+    follow(w, fuse, 'Take the notices');
+    use(w, 'Take the notices');
+    follow(w, fuse, 'Read the feeder sketch');
     use(w, 'Read the feeder sketch');
     expect(w.game.log.flag('switch-seen')).toBe(true);
     expect(w.game.log.flag('bounty')).toBe(false);
-    move(w, SWITCH.entrance);
+    follow(w, at(SWITCH.entrance));
     expect(w.hero.pos.y).toBeCloseTo(at(SWITCH.entrance).y, 1);
     expect(w.game.fight.dens.of(BREAKER)[0]?.awake).toBe(false);
     move(w, [-55, -8, -33]);
@@ -117,11 +200,69 @@ describe('Switch House', () => {
     expect(w.game.log.flag('fuse-door')).toBe(true);
     expect(w.game.save.gear.rewards.filter((r) => r === 'switch-house')).toHaveLength(1);
 
-    const back = await reload(w);
-    expect(state(back)).toMatchObject({ lift: true, vent: true, isolated: true, shortcut: true });
-    expect(back.game.save.gear.rewards.filter((r) => r === 'switch-house')).toHaveLength(1);
-    expect(back.game.fight.dens.has(BREAKER)).toBe(false);
-  });
+    const beforeLeaving = balance(w);
+    w = await reload(w);
+    expect(state(w)).toMatchObject({ lift: true, vent: true, isolated: true, shortcut: true });
+    expect(balance(w)).toEqual(beforeLeaving);
+    expect(w.game.fight.dens.has(BREAKER)).toBe(false);
+    follow(w, at(SWITCH.ladder), 'Climb to Covered Road');
+    use(w, 'Climb to Covered Road');
+    w.tick(30);
+    expect(w.hero.pos.y).toBeCloseTo(at(SWITCH.exit).y, 1);
+
+    const blackout = () => w.game.chapter!.blackout;
+    const beforeCable = balance(w);
+    follow(w, blackout().feeder, 'Volunteer for the feeder repair');
+    use(w, 'Volunteer for the feeder repair');
+    use(w, 'Run a spare cable to the stalls');
+    follow(w, blackout().spool, 'Pick up the spare cable');
+    use(w, 'Pick up the spare cable');
+    w = await reload(w);
+    expect(blackout().state.phase).toBe('carry');
+    follow(w, blackout().socket, 'Feed the cable into the stall socket');
+    use(w, 'Feed the cable into the stall socket');
+    expect(blackout().state).toMatchObject({ phase: 'idle', last: 'cable', paid: 8 });
+    expect(balance(w)).toEqual({ ...beforeCable, coins: beforeCable.coins + 8 });
+
+    const beforeMei = balance(w), paint = w.game.log.get('under-paint');
+    follow(w, mei(), 'Talk to Mei');
+    use(w, 'Talk to Mei');
+    expect(finishTalk(w)).toContain('mei.air');
+    expect(w.game.log.isDone('under-paint')).toBe(true);
+    expect(balance(w)).toEqual({ ...beforeMei, coins: beforeMei.coins + paint.coins, xp: beforeMei.xp + paint.xp });
+    expect(w.game.log.flag('broadcast')).toBe(true);
+    expect(w.game.log.flag('chalk')).toBe(false);
+    expect(w.game.log.flag('shot')).toBe(false);
+    expect(w.game.log.save.on['dead-drop']).toBe(0);
+    expect(w.game.downs).toBe(0);
+    expect(w.game.progress.save.level).toBeLessThanOrEqual(2);
+    expect(w.game.fight.dens.of(COLLECTOR).every(f => !f.awake)).toBe(true);
+    expect(w.game.connections!.isOpen('station')).toBe(false);
+    expect(w.game.directions.words).toBe('Meet Qiao at the noodle house');
+
+    follow(w, w.game.at('dragon-gate-square:qiao'), 'Sit down with Shan');
+    use(w, 'Sit down with Shan');
+    for (let i = 0; i < 30 && !w.game.box; i++) w.tick();
+    expect(w.game.box?.scene).toBe('the-table');
+    finishTalk(w);
+    expect(w.game.log.flag('shot')).toBe(true);
+    expect(w.game.log.flag('bounty')).toBe(false);
+    const afterShot = balance(w);
+    w = await reload(w);
+    expect(balance(w)).toEqual(afterShot);
+    expect(w.game.log.flag('broadcast')).toBe(true);
+    expect(w.game.log.isDone('under-paint')).toBe(true);
+    expect(blackout().state.last).toBe('cable');
+    expect(w.game.folk.of('shan').pos.y).toBeLessThan(0);
+    expect(w.game.log.step('dead-drop')?.text).toBe('Hold the noodle house');
+    const run = w.run(165, () => w.game.log.isDone('dead-drop'));
+    expect(w.game.log.isDone('dead-drop'), JSON.stringify(run)).toBe(true);
+    expect(w.game.log.flag('bounty'), JSON.stringify(run.trail)).toBe(true);
+    for (let i = 0; i < 45 && !w.game.connections!.isOpen('station'); i++) w.tick();
+    expect(w.game.connections!.isOpen('station')).toBe(true);
+    expect(w.game.directions.words).toContain('Seven');
+    expect(w.game.save.gear.rewards.filter(r => r === 'switch-house')).toHaveLength(1);
+  }, 30_000);
 
   it('wakes Dimming Sun by choice and offers the ground breaker after combat', async () => {
     const save = start();

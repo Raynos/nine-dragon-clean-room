@@ -16,8 +16,13 @@ describe('Inspection tapes', () => {
     air.tune(888);
     expect(air.lock()).toBe(false);
     expect(game.log.flag('radio-square')).toBe(false);
+    const directions = game.directions, board = directions.sites().find(s => s.kind === 'board' && s.district === 'square')!;
+    const plot = directions.preview(board);
+    expect(plot.reason).toBeUndefined();
+    directions.follow(plot.path!);
     air.tune(956);
     expect(air.lock()).toBe(true);
+    expect(directions.active?.site.name).toBe(board.name);
     expect(air.lock()).toBe(false);
     const saved = read(write(game.kept()));
     if (!saved || saved === 'newer') throw Error('lost radio save');

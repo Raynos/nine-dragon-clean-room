@@ -65,6 +65,8 @@ export class Airwaves {
     const id = 'radio-' + r.district;
     const first = !this.has(r);
     if (first) { this.g.log.raise(id); this.g.earn(8); }
+    const directions = this.g.directions, pin = directions.active?.site;
+    if (pin?.kind === 'radio' && pin.district === r.district) directions.follow(null);
     this.hear(r);
     if (first && r.district === 'square' && !this.g.log.flag('shot')) this.g.bark('shan.radio2');
     this.g.say(`Inspection tape ${this.saved.length}/6 · ${r.title} · Saved to log`, 4);
