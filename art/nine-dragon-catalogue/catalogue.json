@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T17:09:59.559458+00:00",
+  "updated": "2026-12-20T17:13:47.602649+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -23419,9 +23419,547 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-carp-pond-household",
       "preview": null,
       "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-south-span-shop-stairs.south-span-enamel-marker",
+      "name": "south span enamel marker",
+      "pack": "South Span Shop Stairs: modular streets",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Eighteen Steps",
+        "West Market",
+        "Hanging Wall",
+        "Taiping Ward",
+        "Dragon Vein"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-span-shop-stairs",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-south-span-shop-stairs.return-corner-bronze-nosing",
+      "name": "return corner bronze nosing",
+      "pack": "South Span Shop Stairs: modular streets",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Eighteen Steps",
+        "West Market",
+        "Hanging Wall",
+        "Taiping Ward",
+        "Dragon Vein"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-span-shop-stairs",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-south-span-shop-stairs.four-tide-wrought-railing",
+      "name": "four tide wrought railing",
+      "pack": "South Span Shop Stairs: modular streets",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Eighteen Steps",
+        "West Market",
+        "Hanging Wall",
+        "Taiping Ward",
+        "Dragon Vein"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-span-shop-stairs",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-south-span-shop-stairs.lower-ward-grate-landing",
+      "name": "lower ward grate landing",
+      "pack": "South Span Shop Stairs: modular streets",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Eighteen Steps",
+        "West Market",
+        "Hanging Wall",
+        "Taiping Ward",
+        "Dragon Vein"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-span-shop-stairs",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-south-span-shop-stairs.kingfisher-bullnose-riser",
+      "name": "kingfisher bullnose riser",
+      "pack": "South Span Shop Stairs: modular streets",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Eighteen Steps",
+        "West Market",
+        "Hanging Wall",
+        "Taiping Ward",
+        "Dragon Vein"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-span-shop-stairs",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-through-tower-carriage.swan-latch",
+      "name": "swan latch",
+      "pack": "Through-Tower Local: carriage fittings",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Through-Tower Station",
+        "Ghost Station",
+        "Sky Docks"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-through-tower-carriage",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-through-tower-carriage.route-tablet",
+      "name": "route tablet",
+      "pack": "Through-Tower Local: carriage fittings",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Through-Tower Station",
+        "Ghost Station",
+        "Sky Docks"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-through-tower-carriage",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-through-tower-carriage.ticket-pocket",
+      "name": "ticket pocket",
+      "pack": "Through-Tower Local: carriage fittings",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Through-Tower Station",
+        "Ghost Station",
+        "Sky Docks"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-through-tower-carriage",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-through-tower-carriage.openwork-rack",
+      "name": "openwork rack",
+      "pack": "Through-Tower Local: carriage fittings",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Through-Tower Station",
+        "Ghost Station",
+        "Sky Docks"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-through-tower-carriage",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-through-tower-carriage.fluted-terminal",
+      "name": "fluted terminal",
+      "pack": "Through-Tower Local: carriage fittings",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Through-Tower Station",
+        "Ghost Station",
+        "Sky Docks"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-through-tower-carriage",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-tailors-eaves.swallowtail-brocade-fringe",
+      "name": "swallowtail brocade fringe",
+      "pack": "Tailor’s Eaves: rooftop hardware and cloth",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Rooftop Town",
+        "Tea Terraces",
+        "Sparrow Town",
+        "Hanging Wall",
+        "West Market"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tailors-eaves",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-tailors-eaves.rainfold-enamel-cap",
+      "name": "rainfold enamel cap",
+      "pack": "Tailor’s Eaves: rooftop hardware and cloth",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Rooftop Town",
+        "Tea Terraces",
+        "Sparrow Town",
+        "Hanging Wall",
+        "West Market"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tailors-eaves",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-tailors-eaves.lotus-porcelain-finial",
+      "name": "lotus porcelain finial",
+      "pack": "Tailor’s Eaves: rooftop hardware and cloth",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Rooftop Town",
+        "Tea Terraces",
+        "Sparrow Town",
+        "Hanging Wall",
+        "West Market"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tailors-eaves",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-tailors-eaves.fragrant-cedar-tie-rail",
+      "name": "fragrant cedar tie rail",
+      "pack": "Tailor’s Eaves: rooftop hardware and cloth",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Rooftop Town",
+        "Tea Terraces",
+        "Sparrow Town",
+        "Hanging Wall",
+        "West Market"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tailors-eaves",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-tailors-eaves.cloud-scroll-bracket",
+      "name": "cloud scroll bracket",
+      "pack": "Tailor’s Eaves: rooftop hardware and cloth",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Rooftop Town",
+        "Tea Terraces",
+        "Sparrow Town",
+        "Hanging Wall",
+        "West Market"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tailors-eaves",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-mist-ridge-tea.rain-well-pierced-waste-bowl",
+      "name": "rain well pierced waste bowl",
+      "pack": "Mist Ridge Tea: shop shelf craft",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Tea Terraces",
+        "West Market",
+        "Pear Garden",
+        "Taiping Ward"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mist-ridge-tea",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-mist-ridge-tea.split-culm-tea-scoop",
+      "name": "split culm tea scoop",
+      "pack": "Mist Ridge Tea: shop shelf craft",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Tea Terraces",
+        "West Market",
+        "Pear Garden",
+        "Taiping Ward"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mist-ridge-tea",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-mist-ridge-tea.willow-leaf-tasting-pair",
+      "name": "willow leaf tasting pair",
+      "pack": "Mist Ridge Tea: shop shelf craft",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Tea Terraces",
+        "West Market",
+        "Pear Garden",
+        "Taiping Ward"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mist-ridge-tea",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-mist-ridge-tea.three-harvest-sample-tray",
+      "name": "three harvest sample tray",
+      "pack": "Mist Ridge Tea: shop shelf craft",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Tea Terraces",
+        "West Market",
+        "Pear Garden",
+        "Taiping Ward"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mist-ridge-tea",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-mist-ridge-tea.mist-ridge-octagon-caddy",
+      "name": "mist ridge octagon caddy",
+      "pack": "Mist Ridge Tea: shop shelf craft",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Tea Terraces",
+        "West Market",
+        "Pear Garden",
+        "Taiping Ward"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mist-ridge-tea",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-lantern-quay-miniatures.two-egrets-tea-seal",
+      "name": "two egrets tea seal",
+      "pack": "Lantern Quay: handmade ornaments",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Pear Garden",
+        "Temple Street",
+        "Kite Village",
+        "Studio Nine"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-quay-miniatures",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-lantern-quay-miniatures.cloud-ribbon-porcelain-dragon",
+      "name": "cloud ribbon porcelain dragon",
+      "pack": "Lantern Quay: handmade ornaments",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Pear Garden",
+        "Temple Street",
+        "Kite Village",
+        "Studio Nine"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-quay-miniatures",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-lantern-quay-miniatures.double-coin-silk-knot",
+      "name": "double coin silk knot",
+      "pack": "Lantern Quay: handmade ornaments",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Pear Garden",
+        "Temple Street",
+        "Kite Village",
+        "Studio Nine"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-quay-miniatures",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-lantern-quay-miniatures.painted-eelgrass-toy-boat",
+      "name": "painted eelgrass toy boat",
+      "pack": "Lantern Quay: handmade ornaments",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Pear Garden",
+        "Temple Street",
+        "Kite Village",
+        "Studio Nine"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-quay-miniatures",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-lantern-quay-miniatures.tiered-rain-pagoda",
+      "name": "tiered rain pagoda",
+      "pack": "Lantern Quay: handmade ornaments",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Pear Garden",
+        "Temple Street",
+        "Kite Village",
+        "Studio Nine"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-quay-miniatures",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
     }
   ],
   "packs": [
+    {
+      "name": "Lantern Quay: handmade ornaments",
+      "desc": "Five original miniature objects ×2 LOD: tiered ceramic pagoda, painted wooden boat, braided knot with alternating actual geometry, porcelain dragon figurine and carved tea stamp. 86,160→30,654 triangles, all ten revised GLBs validated and native reimported. Roof 15/15 corridor rays and 4/4 solid controls at each tier. Actual 1440px group photo.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-quay-miniatures",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-lantern-quay-miniatures-1.webp",
+      "morePreviews": []
+    },
+    {
+      "name": "Mist Ridge Tea: shop shelf craft",
+      "desc": "Five original tea goods ×2 LOD, original illustrated caddy and sample packet graphics, shaped tasting cups, scoop, and genuinely pierced porcelain insert. 25,860→14,884 triangles, ten independent Blender reimports plus Khronos zero errors/warnings, 80 near/48 mid actual perforations with 32mm separation controls. Three visual proofs.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mist-ridge-tea",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-mist-ridge-tea-1.webp",
+      "morePreviews": [
+        "previews/ultra-mist-ridge-tea-2.webp",
+        "previews/ultra-mist-ridge-tea-3.webp"
+      ]
+    },
+    {
+      "name": "Tailor’s Eaves: rooftop hardware and cloth",
+      "desc": "Five original near/medium decorative props, actual curved cast brackets, turned finial and tie rail, embossed folded cap and silk fringe featuring 46 tapered strands per drop. 64,904→29,796 tris, ten valid native imports, zero degenerate triangles, 3–7 material draws. Actual labeled Cycles renders.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tailors-eaves",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-tailors-eaves-1.webp",
+      "morePreviews": [
+        "previews/ultra-tailors-eaves-2.webp",
+        "previews/ultra-tailors-eaves-3.webp"
+      ]
+    },
+    {
+      "name": "Through-Tower Local: carriage fittings",
+      "desc": "Five original decorative fittings ×2 LOD, 30,266→12,656 tris, ten byte-identical rebuilds, actual Blender imports, and Khronos zero errors/warnings. All 52 perforations and 52 solid controls verified at both tiers. Real rail terminal, luggage rack, paper ticket pocket, fictional enamel route tablet and ornate latch casting. Actual Three.js photos, no gameplay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-through-tower-carriage",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-through-tower-carriage-1.webp",
+      "morePreviews": [
+        "previews/ultra-through-tower-carriage-2.webp",
+        "previews/ultra-through-tower-carriage-3.webp",
+        "previews/ultra-through-tower-carriage-4.webp"
+      ]
+    },
+    {
+      "name": "South Span Shop Stairs: modular streets",
+      "desc": "Five original stair modules ×2 LOD: ceramic bullnose riser, drain landing, open wrought railing, returning bronze nosing, enamel marker. 25,978→11,754 tris; all ten native imports and Khronos zero errors/warnings, all 33 sampled openings reach bed 51.5mm below bars in each tier. Actual 1600px installed-display stage, not actual game.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-span-shop-stairs",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-south-span-shop-stairs-1.webp",
+      "morePreviews": [
+        "previews/ultra-south-span-shop-stairs-2.webp",
+        "previews/ultra-south-span-shop-stairs-3.webp"
+      ]
+    },
     {
       "name": "Carp Pond Household: ceramic fixtures",
       "desc": "Five original ceramic household props ×2 LOD. Carp/lotus illustration wrapping the ginger jar, pierced salt-glazed stool, fluted platter, actual soap drains and towel ring, 68,801→25,737 tris. Ten independent native imports and Khronos zero errors/warnings; clear holes with solid controls, actual rendered proofs. No functional sanitation performance claims.",
@@ -23429,7 +23967,8 @@
       "status": "quality remaster / source checkpoint",
       "preview": "previews/ultra-carp-pond-household-1.webp",
       "morePreviews": [
-        "previews/ultra-carp-pond-household-2.webp"
+        "previews/ultra-carp-pond-household-2.webp",
+        "previews/ultra-carp-pond-household-3.webp"
       ]
     },
     {
