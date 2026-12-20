@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T16:40:24.404842+00:00",
+  "updated": "2026-12-20T16:44:55.476524+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -21349,9 +21349,479 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-old-street-metal-closures",
       "preview": null,
       "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-cloud-step-timber.cloud-step-tea-list",
+      "name": "cloud step tea list",
+      "pack": "Cloud Step Tea House: carved timber furniture",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Tea Terraces",
+        "Pear Garden",
+        "Temple Street",
+        "West Market",
+        "Cloud Terrace"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-step-timber",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-cloud-step-timber.swallow-tail-wall-shelf",
+      "name": "swallow tail wall shelf",
+      "pack": "Cloud Step Tea House: carved timber furniture",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Tea Terraces",
+        "Pear Garden",
+        "Temple Street",
+        "West Market",
+        "Cloud Terrace"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-step-timber",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-cloud-step-timber.cloud-apron-bench",
+      "name": "cloud apron bench",
+      "pack": "Cloud Step Tea House: carved timber furniture",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Tea Terraces",
+        "Pear Garden",
+        "Temple Street",
+        "West Market",
+        "Cloud Terrace"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-step-timber",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-cloud-step-timber.plum-moon-folding-screen",
+      "name": "plum moon folding screen",
+      "pack": "Cloud Step Tea House: carved timber furniture",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Tea Terraces",
+        "Pear Garden",
+        "Temple Street",
+        "West Market",
+        "Cloud Terrace"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-step-timber",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-cloud-step-timber.mist-river-floor-lamp",
+      "name": "mist river floor lamp",
+      "pack": "Cloud Step Tea House: carved timber furniture",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Tea Terraces",
+        "Pear Garden",
+        "Temple Street",
+        "West Market",
+        "Cloud Terrace"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-step-timber",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-golden-magnolia.stepped-dispenser-counter",
+      "name": "stepped dispenser counter",
+      "pack": "Golden Magnolia Shopfitting",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Taiping Ward",
+        "Tea Terraces",
+        "Pear Garden",
+        "Black Lotus"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-golden-magnolia",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-golden-magnolia.eight-drawer-spice-cabinet",
+      "name": "eight drawer spice cabinet",
+      "pack": "Golden Magnolia Shopfitting",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Taiping Ward",
+        "Tea Terraces",
+        "Pear Garden",
+        "Black Lotus"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-golden-magnolia",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-golden-magnolia.curved-glass-pastry-case",
+      "name": "curved glass pastry case",
+      "pack": "Golden Magnolia Shopfitting",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Taiping Ward",
+        "Tea Terraces",
+        "Pear Garden",
+        "Black Lotus"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-golden-magnolia",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-golden-magnolia.magnolia-scale-display",
+      "name": "magnolia scale display",
+      "pack": "Golden Magnolia Shopfitting",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Taiping Ward",
+        "Tea Terraces",
+        "Pear Garden",
+        "Black Lotus"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-golden-magnolia",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-golden-magnolia.folding-ledger-rack",
+      "name": "folding ledger rack",
+      "pack": "Golden Magnolia Shopfitting",
+      "category": "Asset quality remaster",
+      "districts": [
+        "West Market",
+        "Taiping Ward",
+        "Tea Terraces",
+        "Pear Garden",
+        "Black Lotus"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-golden-magnolia",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-windowkeepers-arcade.bowed-juliet-rail",
+      "name": "bowed juliet rail",
+      "pack": "Windowkeepers’ Arcade: architectural fittings",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Temple Street",
+        "Hanging Wall",
+        "Sparrow Town"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-windowkeepers-arcade",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-windowkeepers-arcade.jade-scallop-canopy",
+      "name": "jade scallop canopy",
+      "pack": "Windowkeepers’ Arcade: architectural fittings",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Temple Street",
+        "Hanging Wall",
+        "Sparrow Town"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-windowkeepers-arcade",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-windowkeepers-arcade.blue-wave-drip-sill",
+      "name": "blue wave drip sill",
+      "pack": "Windowkeepers’ Arcade: architectural fittings",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Temple Street",
+        "Hanging Wall",
+        "Sparrow Town"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-windowkeepers-arcade",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-windowkeepers-arcade.lotus-arch-grille",
+      "name": "lotus arch grille",
+      "pack": "Windowkeepers’ Arcade: architectural fittings",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Temple Street",
+        "Hanging Wall",
+        "Sparrow Town"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-windowkeepers-arcade",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-windowkeepers-arcade.rainward-casement",
+      "name": "rainward casement",
+      "pack": "Windowkeepers’ Arcade: architectural fittings",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Temple Street",
+        "Hanging Wall",
+        "Sparrow Town"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-windowkeepers-arcade",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-civic-register.station-overhead",
+      "name": "station overhead",
+      "pack": "Civic Register: lower wards and district graphics",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Dragon Gate Square",
+        "Through-Tower Station",
+        "West Market",
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Dragon Vein"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-civic-register",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-civic-register.lower-city-directory",
+      "name": "lower city directory",
+      "pack": "Civic Register: lower wards and district graphics",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Dragon Gate Square",
+        "Through-Tower Station",
+        "West Market",
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Dragon Vein"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-civic-register",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-civic-register.landing-four",
+      "name": "landing four",
+      "pack": "Civic Register: lower wards and district graphics",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Dragon Gate Square",
+        "Through-Tower Station",
+        "West Market",
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Dragon Vein"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-civic-register",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-civic-register.taiping-plaque",
+      "name": "taiping plaque",
+      "pack": "Civic Register: lower wards and district graphics",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Dragon Gate Square",
+        "Through-Tower Station",
+        "West Market",
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Dragon Vein"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-civic-register",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-civic-register.lift-register",
+      "name": "lift register",
+      "pack": "Civic Register: lower wards and district graphics",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Dragon Gate Square",
+        "Through-Tower Station",
+        "West Market",
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Dragon Vein"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-civic-register",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-civic-register.market-blade",
+      "name": "market blade",
+      "pack": "Civic Register: lower wards and district graphics",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Dragon Gate Square",
+        "Through-Tower Station",
+        "West Market",
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Dragon Vein"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-civic-register",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
     }
   ],
   "packs": [
+    {
+      "name": "Civic Register: lower wards and district graphics",
+      "desc": "Six original independent dimensional civic sign fixtures ×2 LOD and 31 alternate district-face graphics (NOT 31 models). Exact V2 catalogue level labels, real mounting plates, double-sided enamel printing. 6,620→1,244 triangles, 12/12 single-root actual Blender imports, native Three.js proof. Static not navigation route certification.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-civic-register",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-civic-register-1.jpg",
+      "morePreviews": [
+        "previews/ultra-civic-register-2.jpg",
+        "previews/ultra-civic-register-3.jpg",
+        "previews/ultra-civic-register-4.jpg"
+      ]
+    },
+    {
+      "name": "Windowkeepers’ Arcade: architectural fittings",
+      "desc": "Five original window/awning/facade modules ×2 LOD, 82,456→20,776 triangles. Actual glass recess, open grille, ceramic drip sill, scalloped canopy and bowed Juliet rail. All ten Blender imports, Khronos 0 errors/warnings; actual close-up imported proof. No building safety or collision claims.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-windowkeepers-arcade",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-windowkeepers-arcade-1.jpg",
+      "morePreviews": [
+        "previews/ultra-windowkeepers-arcade-2.jpg"
+      ]
+    },
+    {
+      "name": "Golden Magnolia Shopfitting",
+      "desc": "Five original furniture pieces with two LODs, figured veneer, curved glass case, counters and drawers. 47,636→25,394 tris, 10/10 native imports and zero validator errors/warnings. Optional real KHR_materials_variants alternatives reuse geometry; actual imported proof. Static art candidates.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-golden-magnolia",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-golden-magnolia-1.jpg",
+      "morePreviews": [
+        "previews/ultra-golden-magnolia-2.jpg",
+        "previews/ultra-golden-magnolia-3.jpg"
+      ]
+    },
+    {
+      "name": "Cloud Step Tea House: carved timber furniture",
+      "desc": "Five original props ×2 LOD, 71,392→24,100 triangles, minimum 96.56% silhouette overlap over 25 paired projections, all ten independent Blender imports and Khronos no errors/warnings. Pierced bamboo screen, curved bench, illustrated lantern and fictional tea list. Actual imported mesh photographs.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-step-timber",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-cloud-step-timber-1.jpg",
+      "morePreviews": [
+        "previews/ultra-cloud-step-timber-2.jpg",
+        "previews/ultra-cloud-step-timber-3.jpg"
+      ]
+    },
     {
       "name": "Old Street metal closures",
       "desc": "Three original distinct static closures: rolled enamel shutter, actual open-angle lattice and pressed double doors. Six one-root GLBs, 15,714→7,922 tris, actual native Three.js proof and all six Blender reimports. Lattice 144 clear-ray / 72 solid controls across two LODs. Decorative static only, prototype not final quality.",
