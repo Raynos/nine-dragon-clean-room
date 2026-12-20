@@ -1,27 +1,73 @@
 // The same little case turns up in the Courier's hand, on the dining table
 // and on the outside of the left sleeve. Keep it attached to the skeleton.
 import * as T from 'three/webgpu';
+import { Geo } from '../look/geo';
+import { lettering, metalwork } from '../cityscape/fixtures';
 import { deliveryCase } from '../hero/delivery-case';
 import type { Hero } from '../hero/hero';
 import { SQUARE_Y as F } from '../ground/atlas';
+
+function railPass() {
+  const print = lettering(512, 254, (c) => {
+    c.fillStyle = '#efce8a'; c.fillRect(0, 0, 512, 254);
+    c.lineWidth = 6; c.strokeStyle = '#ae432d'; c.strokeRect(13, 13, 486, 228);
+    c.fillStyle = '#ae432d'; c.fillRect(22, 21, 468, 60);
+    c.fillStyle = '#ffefb2'; c.font = 'bold 41px sans-serif'; c.fillText('西市  WEST MARKET', 34, 66);
+    c.fillStyle = '#34262b'; c.font = 'bold 105px monospace'; c.fillText('09:40', 29, 185);
+    c.font = 'bold 27px monospace'; c.fillText('CAR 03  /  No 77218', 37, 224);
+    c.setLineDash([9, 8]); c.beginPath(); c.moveTo(377, 80); c.lineTo(377, 240); c.stroke();
+    c.beginPath(); c.arc(435, 157, 21, 0, Math.PI * 2); c.fill();
+  });
+  print.side = T.DoubleSide;
+  const card = new T.Mesh(new T.PlaneGeometry(.175, .086), print);
+  card.visible = false;
+  return card;
+}
+
+function cloth() {
+  const g = new Geo();
+  // The broad side wraps the case's seal. The warm edges are two sewn
+  // hems, with short stitches running across the outside of the wrap.
+  g.hex(0x243e46).box(.354, .19, .22, 0, .019, 0);
+  for (const s of [-1, 1]) {
+    g.hex(0x192c30).box(.036, .2, .229, s * .147, .018, 0);
+    g.hex(0xa47442).box(.007, .202, .231, s * .135, .019, 0);
+    for (let j = 0; j < 7; j++) g.hex(0xb49d76).box(.009, .004, .013, .151 * s, .12, -.09 + .03 * j);
+  }
+  const m = metalwork(g, new T.MeshStandardMaterial({ vertexColors: true, roughness: .89 }));
+  m.visible = false;
+  return m;
+}
 
 const clamp = (n: number) => Math.min(1, Math.max(n, 0));
 export class DeliveryProps {
   private readonly delivery: ReturnType<typeof deliveryCase>;
   get parcel() { return this.delivery.parcel; }
+  private readonly pass = railPass();
+  private readonly cloth = cloth();
   private bullet = new T.Mesh(new T.BoxGeometry(1, .009, .008), new T.MeshBasicMaterial({ color: 0xffede0 }));
   private debris = new T.InstancedMesh(new T.TetrahedronGeometry(.073), new T.MeshBasicMaterial({ color: 0xf6fcff }), 33);
   private scratch = new T.Object3D();
   private ready = false;
   constructor(private scene: T.Scene, courier: Hero) {
     this.delivery = deliveryCase(courier);
-    scene.add(this.bullet, this.debris);
+    scene.add(this.bullet, this.debris, this.pass);
+    this.parcel.add(this.cloth);
     this.debris.frustumCulled = false;
     this.bullet.visible = this.debris.visible = false;
     this.carry(false, 0);
   }
 
-  carry(bound: boolean, time: number) {
+  handoff(t: number) {
+    this.pass.visible = t > -.57 && t < 3.08;
+    const a = clamp((t + .57) * 2), b = clamp((t - 1.52) * .74);
+    this.pass.position.set(-75.5 - .244, F + .89 + .186 * a - .28 * b, -31.4 + .28 + .3 * a + .25 * b);
+    this.pass.rotation.set(-.17, -1.4 + .5 * b, .11 - .29 * a, 'YXZ');
+    this.pass.rotateX(-.48);
+  }
+  carry(bound: boolean, time: number, covered = false) {
+    this.pass.visible = false;
+    this.cloth.visible = covered && bound;
     this.debris.visible = this.bullet.visible = false;
     this.delivery.carry(bound, time);
     this.ready = bound;

@@ -170,7 +170,16 @@ export class GameHud {
     const { g } = this, card = this.root.querySelector<HTMLElement>('.end')!, [walk, again] = card.querySelectorAll('button'), p = g.progress.save;
     this.finished = false;
     // what they saw on the way: each thing by itself, as they saw it. What it comes to, nobody says
-    card.querySelector('ul')!.innerHTML = SEEN.filter(([quest]) => g.log.isDone(quest)).map(([, what], i) => `<li style="animation-delay:${(0.6 + i * 0.45).toFixed(2)}s">${what}</li>`).join('');
+    const seen: readonly (readonly [string, string])[] = g.chapter ? [
+      ['dead-drop', 'Two bowls left on the table at the noodle house'],
+      ['under-paint', g.log.flag('broadcast') ? 'The names of the missing, on every radio' : 'A small chalk mark by each door'],
+      ['price-on-your-arm', 'Two strangers on the 9:40, pretending it’s Sunday'],
+    ] : SEEN;
+    if (g.chapter) {
+      card.querySelector('h2')!.textContent = 'West Market';
+      card.querySelector('.next')!.textContent = 'The story pauses here. The trains keep running, and there’s work on the district boards.';
+    }
+    card.querySelector('ul')!.innerHTML = seen.filter(([quest]) => g.log.isDone(quest)).map(([, what], i) => `<li style="animation-delay:${(0.6 + i * 0.45).toFixed(2)}s">${what}</li>`).join('');
     card.querySelector('.how-far')!.textContent = `Level ${p.level}, ${p.coins} coins, ${g.log.save.done.length} quests done. Thank you for playing. You can stay as long as you like.`;
     card.classList.add('on');
     document.body.classList.add('ended');

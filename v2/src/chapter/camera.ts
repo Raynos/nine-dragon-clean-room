@@ -10,7 +10,7 @@ import type { Vec } from '../core/hook';
 import type { ActorPose } from '../scene/score';
 import { scenePage, type ScenePage } from '../scene/page';
 import { ScenePlayer, type SceneLens } from '../scene/player';
-import { ARRIVAL, ARRIVAL_SPEECH, FILMS, LUNCH } from './direction';
+import { ARRIVAL, ARRIVAL_SPEECH, FILMS, LUNCH, SLEEVE, CHECK } from './direction';
 import { DeliveryProps } from './delivery';
 
 export class ChapterScenes {
@@ -40,6 +40,8 @@ export class ChapterScenes {
       return true;
     };
     if (!game.log.flag('shot')) this.player.prime(this.intro ? [ARRIVAL, LUNCH] : [LUNCH]);
+    else if (!game.log.flag('seven-debt')) this.player.prime([SLEEVE]);
+    else if (!game.log.flag('fare-paid')) this.player.prime([CHECK]);
   }
 
   private go(id: SceneId): boolean {
@@ -72,6 +74,8 @@ export class ChapterScenes {
       this.s.lights?.focus(null);
       this.id = null;
       if (id !== 'arrival') g.sceneOver(id, seen);
+      if (seen && id === 'the-table') p.prime([SLEEVE]);
+      if (seen && id === 'seven-sleeve') p.prime([CHECK]);
     }
   }
   crown(_id: PersonId): null { return null; }
@@ -131,12 +135,34 @@ export class ChapterScenes {
           };
         }
         this.props.stand(shot, hand, g.time);
+      } else if (run.data.id === 'seven-sleeve') {
+        const when = (name: string) => t - run.score.lines.find((l) => l.id === name)!.t;
+        const sleeve = when('seven.coat'), ticket = when('seven.chit');
+        const reach = Math.max(0, Math.min(1, when('seven.debt') + .34, (1.27 - sleeve) * 1.7));
+        const exchange = Math.max(0, Math.min(1, (ticket + 1.16) * 1.5, (3.02 - ticket) * .8));
+        const hero = now.get('courier')!, seven = now.get('seven')!;
+        this.props.carry(true, g.time, sleeve > -.1);
+        this.props.handoff(ticket);
+        const point = (x: number, y: number, z: number) => ({ x: -75.5 + x, y: 250 + y, z: -31.4 + z });
+        if (reach) {
+          hero.contact = { left: point(.26, 1.17, .49), bow: .11, weight: reach, curl: .53 };
+          seven.contact = { right: point(.34, 1.19, .53 + .11 * Math.max(0, Math.min(1, sleeve + .58))),
+            left: point(.14, 1.11, .55), weight: reach, bow: .17, curl: .28 };
+        } else if (exchange) {
+          seven.contact = { left: point(-.23, 1.09, .52), weight: exchange, bow: .11, curl: .22 };
+          hero.contact = { right: point(-.26, 1.09, .57), weight: exchange, curl: .42 };
+        }
+      } else {
+        this.props.carry(g.log.flag('shot'), g.time, g.log.flag('seven-debt'));
+        if (run.data.id === 'carriage-three' && t > run.score.lines.at(-1)!.t + .24) {
+          now.get('tenant')!.low = true; now.get('courier')!.low = true;
+        }
       }
       this.page.draw(dt);
       return now.get(run.score.hero) ?? null;
     }
     if (poses.size) poses.clear();
-    this.props.carry(g.log.flag('shot'), g.time);
+    this.props.carry(g.log.flag('shot'), g.time, g.log.flag('seven-debt'));
     this.page.draw(dt);
     return null;
   }

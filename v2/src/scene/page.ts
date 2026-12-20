@@ -42,7 +42,9 @@ export function scenePage(scenes: Scenes, also: () => readonly Said[] = () => []
   const dip = get<HTMLElement>('.dip'), sub = get<HTMLElement>('.sub'), who = get<HTMLElement>('.sub b'), text = get<HTMLElement>('.sub span'), skip = get<HTMLButtonElement>('.skip'), done = get<SVGCircleElement>('.done'), say = get<HTMLElement>('.skip span');
 
   let size: SubSize = 'normal', mute = false, box!: SubBox, finger: number | null = null, key = false, was = '', black = -1, ring = -1;
+  let framed = false;
   const place = () => {
+    framed = scenes.framed;
     const probe = document.createElement('div');
     probe.style.cssText = 'position:fixed;visibility:hidden;padding:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left)';
     document.body.append(probe);
@@ -50,6 +52,9 @@ export function scenePage(scenes: Scenes, also: () => readonly Said[] = () => []
     const safe: Insets = { top: px(p.paddingTop), right: px(p.paddingRight), bottom: px(p.paddingBottom), left: px(p.paddingLeft) };
     probe.remove();
     box = subtitleBox(innerWidth, innerHeight, safe, thumbLayout(innerWidth, innerHeight, safe, settings.left), SPRINT_R, size);
+    // The thumb controls leave the screen during a framed shot. Use the
+    // space below the actors instead of printing dialogue over their faces.
+    if (framed && innerHeight > innerWidth) box.bottom = innerHeight - Math.max(innerHeight * .077, safe.bottom + 18);
     scenes.subsTop = 1 - (2 * (box.bottom - box.h)) / innerHeight;
     Object.assign(sub.style, { fontSize: `${box.px}px`, maxWidth: `${box.w}px`, left: `${box.x + box.w / 2}px`, top: `${box.bottom}px`, transform: 'translate(-50%, -100%)', width: 'max-content' });
     who.style.fontSize = `${box.namePx}px`;
@@ -71,6 +76,7 @@ export function scenePage(scenes: Scenes, also: () => readonly Said[] = () => []
   return {
     get box() { return box; },
     draw(dt) {
+      if (framed !== scenes.framed) place();
       const held = scenes.hold(finger !== null || key, dt), main = scenes.main;
       document.body.classList.toggle('scene-framed', scenes.framed);
       skip.style.display = main ? 'flex' : 'none';

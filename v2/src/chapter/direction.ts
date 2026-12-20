@@ -3,7 +3,7 @@
 import type { At, LineCue, SceneData, Shot, Target } from '../scene/data';
 import type { SceneId } from '../quests/types';
 import { SQUARE_Y } from '../ground/atlas';
-import { TABLE } from './campaign';
+import { DEBT, INSPECTION, TABLE } from './campaign';
 import { SCRIPT, type ChapterLine } from './dialogue';
 
 export function dialogue(ids: readonly ChapterLine[], start: At, pauses: Partial<Record<ChapterLine, number>> = {}): LineCue[] {
@@ -131,4 +131,107 @@ export const LUNCH: SceneData = {
     track('you.day$+.1', 'The men at the door', [-1.44, .99, 1.87], [-3.72, 1.87, 3.25], [-4.46, 2.01, 3.61], 51, 64),
   ],
 };
-export const FILMS: Partial<Record<SceneId, SceneData>> = { arrival: ARRIVAL, 'the-table': LUNCH };
+// At the shutter. Stay on the east side of their hands. Seven keeps
+// looking past the courier to see who else in the street has noticed.
+const wrist: Point = [.27, 1.13, .55], slip: Point = [-.25, 1.09, .56];
+export const SLEEVE: SceneData = {
+  id: 'seven-sleeve', kind: 'framed', origin: { x: -75.5, y: SQUARE_Y, z: -31.4 }, climbs: .1,
+  length: 'seven.deal$+1.9', brave: true,
+  cast: {
+    seven: { at: [0, 0], facing: .09, height: 1.53 },
+    courier: { role: 'courier', at: [.17, 1.62], facing: -3.05 },
+  },
+  moves: {
+    courier: [{ t: 1.34, to: [.07, 1.1], speed: .54 }, { t: 'seven.deal$+.61', to: [1.15, 1.31], speed: 1.27 }],
+  },
+  turns: { courier: [{ t: 2.32, to: 'seven:feet' }, { t: 'seven.deal$+.2', to: [24, 0, 3] }] },
+  lines: dialogue(DEBT, 1.14, { 'you.seven': .9, 'seven.know': 1.2, 'you.seven-pay': 1.64, 'seven.girl': .76, 'seven.chit': .46, 'seven.deal': .68 }),
+  looks: {
+    seven: [{ t: 0, at: wrist }, { t: 'you.seven', at: 'courier:eyes' }, { t: 'seven.know#5', at: [6, 1.61, 2] },
+      { t: 'you.seven-pay', at: wrist }, { t: 'seven.debt#4', at: 'courier:eyes' },
+      { t: 'seven.girl#8', at: [-10, 1.5, 4] }, { t: 'seven.coat-.8', at: wrist },
+      { t: 'seven.coat#8', at: 'courier:eyes' }, { t: 'seven.chit-.2', at: slip }, { t: 'you.why', at: 'courier:eyes' }],
+    courier: [{ t: .38, at: wrist }, { t: 'you.seven', at: [10, 1.09, -4] }, { t: 'seven.know#5', at: 'seven:eyes' },
+      { t: 'seven.debt', at: wrist }, { t: 'seven.debt#8', at: 'seven:eyes' }, { t: 'seven.chit', at: slip },
+      { t: 'you.why', at: 'seven:eyes' }, { t: 'seven.deal$', at: null }],
+  },
+  gestures: { seven: [{ t: .43, name: 'beckon' }, { t: 'seven.know', name: 'nod' }, { t: 'seven.debt', name: 'tilt' }, { t: 'seven.deal', name: 'shrug' }],
+    courier: [{ t: 'you.seven', name: 'sigh' }, { t: 'you.why', name: 'tilt' }] },
+  faces: {
+    courier: [{ t: 0, pose: { browSad: .73, frown: .52 } }, { t: 'seven.know#9', pose: { shut: .95, browSad: .67 } },
+      { t: 'you.seven-pay-.2', pose: { press: .31, browDown: .46 } }, { t: 'you.why', pose: { browUpL: .62 } }],
+    seven: [{ t: 0, pose: { squint: .32 } }, { t: 'you.seven', pose: { browSad: .63, press: .57 } },
+      { t: 'seven.debt', pose: { browDown: .53 } }, { t: 'seven.coat#7', pose: { smileL: .55 } }, { t: 'seven.deal', pose: { smile: .47 } }],
+  },
+  music: [{ t: 0, mood: 'silence' }, { t: 'seven.debt', mood: 'tension', intensity: .15 }],
+  shots: [
+    track(0, 'The light through the coat', [.04, 1.35, .56], [3.23, .97, 1.32], [1.81, 1.41, .85], 42, 56),
+    close('you.seven-.39', 'Still on the floor', 'courier', 138, -2, .87),
+    close('seven.know-.75', 'A clean shirt', 'seven', 38, -6),
+    close('seven.know$+.4', 'The cost', 'courier', 146),
+    track('seven.debt-.2', 'The print on his wrist', [.33, 1.26, .65], [1.14, 1.39, .31], [.92, 1.18, .74], 33, 48),
+    close('seven.debt#5', 'A name in the book', 'seven', 42, 2),
+    track('seven.girl#6', 'Somebody passing', [.02, 1.45, .58], [1.91, 1.54, 1.68], [1.62, 1.57, 1.18], 37, 54),
+    track('seven.coat-.38', 'Hide the signal', [.31, 1.26, .64], [1.16, 1.67, .86], [.97, 1.55, .58], 38, 55),
+    close('seven.coat#6', 'About your face', 'courier', 149, -9),
+    track('seven.chit-.33', 'The punched corner', slip, [-.99, 1.47, .48], [-.81, 1.42, .61], 26, 39),
+    close('seven.chit#6', 'A debt goes back years', 'seven', -38),
+    close('you.why-.23', 'What does Pang owe', 'courier', -139),
+    close('seven.deal-.17', 'Page three', 'seven', -45, -2),
+    track('seven.deal$-.12', 'Make the train', [.21, 1.42, .65], [-1.49, 1.76, 2.04], [-1.34, 1.68, 2.6], 45, 61),
+  ],
+};
+
+// The inspection belongs to the third car. All the marks, camera rails and
+// eye lines below travel around the bend with it. The rear cab is at -Z.
+const windowAt: Point = [2, 1.68, -.37];
+export const CHECK: SceneData = {
+  id: 'carriage-three', kind: 'framed', aboard: { ride: 'monorail', car: 2 }, length: 'tenant.duck$+1.09', brave: true, climbs: .05,
+  cast: {
+    courier: { role: 'courier', at: [.22, -.67], facing: -.65 },
+    tenant: { at: [-.23, .42], facing: -.13, height: 1.56 },
+    guard: { at: [.21, 3.97], facing: -3.08, height: 1.84 },
+  },
+  lines: dialogue(INSPECTION, .87, { 'tenant.cover': .58, 'you.price': .82, 'tenant.fare': .59, 'tenant.girl': 1.05, 'tenant.window': .86, 'guard.second': 2.89, 'tenant.duck': .08 }),
+  moves: {
+    courier: [{ t: 'tenant.cover', to: [.42, -.38], speed: .43 }, { t: 'tenant.duck', to: [.34, -.88], speed: 1.3 }],
+    tenant: [{ t: 'guard.car#5', to: [-.14, .25], speed: .45 }, { t: 'guard.second', to: [-.57, -.05], speed: .86 }],
+    guard: [{ t: .64, to: [.13, 2.17], speed: .85 }, { t: 'tenant.girl#3', to: [-.18, 1.64], speed: .57 },
+      { t: 'guard.second-.64', to: [.19, 1.19], speed: 1.2 }],
+  },
+  turns: {
+    courier: [{ t: 'tenant.cover', to: 'tenant:feet' }, { t: 'tenant.window#3', to: windowAt }, { t: 'guard.second', to: 'guard:feet' }],
+    tenant: [{ t: 0, to: 'guard:feet' }, { t: 'guard.car$', to: 'courier:feet' }, { t: 'tenant.window', to: windowAt }, { t: 'guard.second-.37', to: 'guard:feet' }],
+    guard: [{ t: 2.8, to: [-1.17, 1.3, 1.75] }, { t: 'tenant.window#5', to: 'courier:feet' }],
+  },
+  looks: {
+    guard: [{ t: 0, at: [-1.17, 1.2, 1.75] }, { t: 'tenant.girl', at: [1.17, 1.23, -1.75] }, { t: 'tenant.window$', at: 'courier:eyes' }],
+    tenant: [{ t: 0, at: 'guard:eyes' }, { t: 'guard.car$', at: 'courier:eyes' }, { t: 'tenant.girl#3', at: [.46, .91, -.31] },
+      { t: 'tenant.window', at: windowAt }, { t: 'guard.second-.38', at: 'guard:eyes' }],
+    courier: [{ t: 0, at: 'guard:eyes' }, { t: 'tenant.cover#3', at: 'tenant:eyes' }, { t: 'tenant.window#4', at: windowAt }, { t: 'guard.second', at: 'guard:eyes' }],
+  },
+  gestures: { guard: [{ t: 'guard.car', name: 'halt' }, { t: 'guard.second', name: 'shove' }],
+    tenant: [{ t: 'tenant.fare', name: 'tilt' }, { t: 'tenant.window', name: 'beckon' }, { t: 'tenant.duck', name: 'halt' }],
+    courier: [{ t: 'you.price', name: 'tilt' }] },
+  faces: {
+    guard: [{ t: 0, pose: { browDown: .71, squint: .42 } }, { t: 'guard.second', pose: { browUp: .53 } }],
+    tenant: [{ t: 0, pose: { press: .45 } }, { t: 'tenant.fare', pose: { smileR: .61 } }, { t: 'tenant.girl', pose: { browSad: .65, frown: .31 } }, { t: 'tenant.duck', pose: { browUp: .91 } }],
+    courier: [{ t: 0, pose: { browSad: .62 } }, { t: 'tenant.fare', pose: { browUpL: .68 } }, { t: 'guard.second', pose: { squint: .42 } }],
+  },
+  music: [{ t: 0, mood: 'tension', intensity: .31 }, { t: 'tenant.girl', mood: 'silence' }, { t: 'guard.second', mood: 'combat', intensity: .55 }],
+  shots: [
+    track(0, 'Come down the aisle', [.15, 1.51, 2.6], [-.37, 1.18, .98], [.41, 1.62, 1.06], 49, 61),
+    track('guard.car#7', 'Hide behind me', [.06, 1.34, -.03], [-1.18, 1.5, -.93], [-.99, 1.32, -.91], 46, 61),
+    track('tenant.cover#6', 'Pretend it is Sunday', [-.12, 1.44, .25], [-.56, 1.53, -.69], [-.46, 1.49, -.57], 32, 44),
+    track('you.price-.29', 'How much could I be worth', [.39, 1.6, -.38], [-.57, 1.18, -.18], [-.54, 1.24, .03], 33, 48),
+    track('tenant.fare-.29', 'Five years', [-.13, 1.47, .25], [.68, 1.43, .56], [.76, 1.42, .23], 33, 48),
+    track('tenant.girl-.29', 'What it cost her brother', [-.15, 1.378, .22], [.04, 1.27, -.93], [.09, 1.28, -.74], 35, 49),
+    track('tenant.window-.31', 'They look together', [.08, 1.5, -.1], [1.22, 1.58, -.05], [1.23, 1.49, .54], 47, 62),
+    track('tenant.window#7', 'The old flats', [14, 3.8, -2.94], [1.05, 1.51, -.26], [1.32, 1.53, -.39], 58, 71),
+    track('guard.second-.55', 'Over her shoulder', [.11, 1.58, 1.32], [.67, 1.47, .27], [.44, 1.54, .46], 42, 59),
+    track('tenant.duck-.21', 'Get low', [-.23, .92, .12], [-.83, .88, -1.29], [-.88, .68, -1.8], 53, 68),
+  ],
+};
+export const FILMS: Partial<Record<SceneId, SceneData>> = {
+  arrival: ARRIVAL, 'the-table': LUNCH, 'seven-sleeve': SLEEVE, 'carriage-three': CHECK,
+};
