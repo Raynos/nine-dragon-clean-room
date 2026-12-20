@@ -145,6 +145,8 @@ it('moves Red Thread between real sites and keeps the existing grip reward acros
   const s = await start(0), { hunts } = s.game.chapter!, { dens } = s.game.fight;
   const first = anchor(s, 'square-rare-1'), second = anchor(s, 'square-rare-2');
   expect(hunts.report('square')).toContain(point('square-rare-1').name);
+  expect(hunts.report('square')).toContain('Lv 2 Rare');
+  expect(hunts.reports.some((r) => r.id === 'red-thread')).toBe(false);
   place(s, first);
   expect(s.game.log.flag('thread-seen')).toBe(true);
   const f = dens.of('red-thread')[0];
@@ -163,6 +165,38 @@ it('moves Red Thread between real sites and keeps the existing grip reward acros
   const r = next.game.chapter!.hunts.reports.find((p) => p.id === 'red-thread');
   expect(r?.sightings).toEqual([point('square-rare-1').name, point('square-rare-2').name]);
   expect(r?.rewarded).toBe(true);
+}, 30000);
+
+it('reports a visitor away between visits and records the new site when the Courier finds it', async () => {
+  const s = await start(64), { game } = s, { hunts } = game.chapter!, { dens } = game.fight;
+  const first = anchor(s, 'square-rare-1'), second = anchor(s, 'square-rare-2');
+  place(s, first);
+  expect(hunts.report('square')).toContain(point('square-rare-1').name);
+  game.save.seconds = 66;
+  s.tick();
+  expect(hunts.report('square')).toContain(point('square-rare-1').name);
+  place(s, anchor(s, 'square-den-2'));
+  expect(hunts.report('square')).toBe('Red Thread · Away · Next visit in 54 s');
+  expect(dens.of('red-thread')).toHaveLength(0);
+  game.save.seconds = 120;
+  place(s, second);
+  expect(hunts.report('square')).toContain(point('square-rare-2').name);
+  expect(hunts.reports.find((r) => r.id === 'red-thread')?.sightings).toEqual([
+    point('square-rare-1').name, point('square-rare-2').name,
+  ]);
+}, 30000);
+
+it('reports a visitor lost to the city through reload and withholds the player reward', async () => {
+  const s = await start(), { game } = s, { hunts } = game.chapter!, { dens } = game.fight;
+  const first = anchor(s, 'square-rare-1');
+  place(s, first);
+  dens.of('red-thread')[0].overboard();
+  expect(hunts.report('square')).toContain('Away');
+  expect(game.save.gear.rewards).not.toContain('red-thread');
+  const next = await restored(s);
+  place(next, first);
+  expect(next.game.chapter!.hunts.report('square')).toContain('Away');
+  expect(next.game.fight.dens.of('red-thread')).toHaveLength(0);
 }, 30000);
 
 it('records and pays the other four named sightings in their own districts', async () => {

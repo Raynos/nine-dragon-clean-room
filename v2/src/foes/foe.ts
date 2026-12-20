@@ -344,9 +344,12 @@ export class Foe {
   }
   /** caught by something worse than a blade: he reels, and takes more for as long */
   crack(secs: number): void { this.soft = this.kind.cracks?.takes ?? 1.3; this.softT = secs; this.reel(secs, true); }
+  get canVent(): boolean {
+    return this.open && this.variant === 'blue_rupture' && this.act?.a.id === 'freeze' && !this.act.tell.struck;
+  }
   /** The return valve starves Blue Rupture's discharge of pressure. */
   vent(): boolean {
-    if (!this.open || this.variant !== 'blue_rupture' || this.act?.a.id !== 'freeze' || this.act.t > 1.5) return false;
+    if (!this.canVent) return false;
     this.crack(3.2);
     this.fight.emit({ type: 'sever', foe: this, at: this.chest });
     return true;

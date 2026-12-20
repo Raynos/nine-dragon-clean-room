@@ -84,12 +84,13 @@ const range = (sites: number) => Array.from({ length: sites }, (_, i) => i);
 const seen = (id: string, i: number) => `${id}-seen-${i + 1}`;
 const siteKey = (district: District, i: number) => `${district}-rare-${i + 1}`;
 const distance = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
+const rareLevel = (district: District) => Math.max(2, ORDER.indexOf(district) + 1);
 export const HUNT_FLAGS: readonly string[] = ORDER.flatMap((d) => range(GROUNDS[d].rare.sites).map((i) => seen(GROUNDS[d].rare.id, i)));
 
 export interface HuntSave {
   /** Earliest game time at which a cleared camp can return. */
   returnAt: Record<string, number>;
-  /** Defeated visitors stay away for the rest of this round. */
+  /** Visitors that fell stay away for the rest of their round. */
   defeated: Record<string, number>;
 }
 export function readHunts(value: unknown, seconds: number): HuntSave {
@@ -160,40 +161,44 @@ export class Hunts {
   /** Current information for the resident, with the last visit recorded separately in the log. */
   report(d: District): string {
     const { id, variant } = GROUNDS[d].rare, { name } = VARIANTS[variant], v = this.visits.get(d);
-    const level = Math.min(6, ORDER.indexOf(d) + 1);
-    if (v && !this.g.fight.dens.cleared(id)) return `${name} · Lv ${level} Rare · ${point(siteKey(d, v.site)).name}`;
+    if (v && this.save.defeated[id] !== v.round && !this.g.fight.dens.cleared(id)) {
+      return `${name} · Lv ${rareLevel(d)} Rare · ${point(siteKey(d, v.site)).name}`;
+    }
     const untilReturn = Math.ceil(ROUND - clock(d, this.g.save.seconds) % ROUND);
     return `${name} · Away · Next visit in ${untilReturn} s`;
   }
 
   offer(add: Offer): void {
-    const { g } = this, { dens, fighter } = g.fight, bypass = this.bypass;
+    const { g } = this, { fight } = g, { dens, fighter } = fight, bypass = this.bypass, h = g.hero.pos;
     if (fighter.down) return;
+    const walkUp = (p: Vec, reach: number) => Math.hypot(p.x - h.x, p.z - h.z) <= reach &&
+      Math.abs(p.y - h.y) < 1.8 && g.nav.lineClear(h, p);
     const rupture = dens.of('blue-rupture')[0];
-    if (bypass && rupture?.act?.a.id === 'freeze' && rupture.act.t <= 1.5) {
+    if (bypass && rupture?.canVent && walkUp(bypass, 1.9)) {
       add(bypass, 1.9, 'Open the pressure bypass', () => { rupture.vent(); });
     }
-    if (g.fight.fighting || g.riding) return;
+    if (fight.fighting || g.riding) return;
     for (const post of this.posts) {
       if (dens.cleared(post.id) || !dens.of(post.id).some((f) => f.alive && !f.awake)) continue;
       const label = `Challenge ${post.name} · Lv ${post.level}${post.elite ? ' Elite' : ''}`;
       const challenge = () => dens.engage(post.id);
-      add(post.at, 3.1, label, challenge, { small: true });
-      add(post.entrance, 2, label, challenge, { small: true });
+      if (walkUp(post.at, 3.1)) add(post.at, 3.1, label, challenge, { small: true });
+      if (walkUp(post.entrance, 2)) add(post.entrance, 2, label, challenge, { small: true });
     }
-    const needed = g.log.live().flatMap(({ step }) => step.goal.do === 'talk' ? [step.goal.to] : []);
     for (const d of ORDER) {
       if (!this.districts.has(d)) continue;
-      const { rare, resident } = GROUNDS[d], { name, asks } = VARIANTS[rare.variant], foe = dens.of(rare.id)[0];
-      if (foe?.alive && !foe.awake) add(foe.pos, 4, `Challenge ${name} · Lv ${foe.level} Rare`, () => {
+      const { rare, resident } = GROUNDS[d], { name, asks } = VARIANTS[rare.variant], foe = dens.of(rare.id)[0], v = this.visits.get(d);
+      if (v && foe?.open && !foe.awake && walkUp(foe.pos, 4) && fight.clear(fighter.eye, foe.chest)) add(foe.pos, 4, `Challenge ${name} · Lv ${foe.level} Rare`, () => {
+        this.record(rare.id, v.site);
         g.say(asks, 5);
         dens.engage(rare.id);
       });
       const afterMa = d === 'vein' && g.log.flag('charge-fired');
       const who = afterMa ? 'chow' : resident, { pos } = g.folk.of(who);
-      if (districtAt(pos) !== d || (!afterMa && needed.includes(who))) continue;
-      // Chow can be asked from just beyond the closer conversation and counter.
-      add(pos, afterMa ? 4.1 : 2.6, afterMa ? `Ask Chow about ${name}` : `Ask about ${name}`,
+      if (Math.hypot(pos.x - h.x, pos.z - h.z) > 4.1 || Math.abs(pos.y - h.y) > 1.8 || districtAt(pos) !== d ||
+          !fight.clear(fighter.eye, { ...pos, y: pos.y + 1.5 })) continue;
+      // Leave room to ask just past the story conversation and shop counter.
+      add(pos, 4.1, afterMa ? `Ask Chow about ${name}` : `Ask about ${name}`,
         () => g.say(this.report(d), 5), { small: true });
     }
   }
@@ -244,24 +249,28 @@ export class Hunts {
     const now = windowAt(district, g.save.seconds);
     if (prior && (!now.present || prior.round !== now.round)) {
       const fighting = dens.of(id).some((f) => f.alive && f.awake);
-      if (!fighting && (dens.cleared(id) || distance(g.hero.pos, prior.at) > 13)) {
+      if (!fighting && (this.save.defeated[id] === prior.round || dens.cleared(id) || distance(g.hero.pos, prior.at) > 13)) {
         dens.remove(id);
         this.visits.delete(district);
       }
     }
     if (now.present && this.save.defeated[id] !== now.round && !this.visits.has(district)) {
       const key = siteKey(district, now.site), at = g.at(role(point(key))), { name, kind } = VARIANTS[variant];
-      const level = Math.max(2, ORDER.indexOf(district) + 1), den = placeWave(g, id, at, { name, level, guards: [kind], variant, width: 4, depth: 4 });
+      const level = rareLevel(district), den = placeWave(g, id, at, { name, level, guards: [kind], variant, width: 4, depth: 4 });
       dens.add({ ...den, once: true, passive: true });
       this.visits.set(district, { round: now.round, site: now.site, at, bypass: district === 'vein' ? this.findBypass(at) : null });
     }
     const current = this.visits.get(district), foe = dens.of(id)[0];
-    if (current && foe?.alive && distance(g.hero.pos, foe.pos) < 10 && Math.abs(g.hero.pos.y - foe.pos.y) < 3 &&
-        g.nav.lineClear(g.hero.pos, foe.pos) && !g.log.flag(seen(id, current.site))) {
-      g.log.raise(seen(id, current.site));
-      if (id === THREAD) g.log.raise('thread-seen');
+    if (current && foe?.open && !g.framed && !g.fight.fighter.down && !g.log.flag(seen(id, current.site)) &&
+        distance(g.hero.pos, foe.pos) < 10 && g.fight.inView(foe) && !g.fight.hidden(foe) && g.fight.clear(g.fight.fighter.eye, foe.chest)) {
+      this.record(id, current.site);
       g.say(`Sighted · ${foe.name} · Lv ${foe.level} Rare`, 4);
     }
+  }
+
+  private record(id: RewardId, site: number): void {
+    this.g.log.raise(seen(id, site));
+    if (id === THREAD) this.g.log.raise('thread-seen');
   }
 
   private findBypass(at: Vec): Vec | null {
@@ -273,19 +282,17 @@ export class Hunts {
   }
 
   private fought(e: FightEvent): void {
-    if (e.type !== 'kill' || !e.credited) return;
+    if (e.type !== 'kill') return;
     for (const d of ORDER) {
       const { id, variant } = GROUNDS[d].rare, v = this.visits.get(d);
       if (!v || e.foe.den !== id || e.foe.variant !== variant) continue;
       this.save.defeated[id] = v.round;
-      this.g.log.raise(seen(id, v.site));
-      if (id === THREAD) {
-        this.g.log.raise('thread-seen');
-        if (!this.g.log.flag('thread-grip')) {
-          this.g.log.raise('thread-grip');
-          this.g.earn(35);
-          this.g.bark('guard.red-done');
-        }
+      if (!e.credited) return;
+      this.record(id, v.site);
+      if (id === THREAD && !this.g.log.flag('thread-grip')) {
+        this.g.log.raise('thread-grip');
+        this.g.earn(35);
+        this.g.bark('guard.red-done');
       }
       this.g.prize(id);
       return;

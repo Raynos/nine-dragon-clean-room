@@ -99,6 +99,21 @@ it('venting a frosted line cuts off the discharge and opens the gunner once', as
   expect(r.of('hurt')).toHaveLength(0);
 });
 
+it('closes the bypass on the discharge frame, while Blue Rupture is still recovering', async () => {
+  const r = await ring({ level: 6 });
+  const f = r.fight.spawn('visor_gunner', 6, { x: 0, y: 50, z: -7 }, { variant: 'blue_rupture' });
+  f.wake();
+  expect(r.run(4, () => f.act?.a.id === 'freeze' && f.act.tell.locked)).toBe(true);
+  const t = f.act!.tell;
+  expect(f.canVent).toBe(true);
+  expect(r.run(2, () => t.struck)).toBe(true);
+  expect(f.act?.tell).toBe(t);
+  expect(f.canVent).toBe(false);
+  expect(f.vent()).toBe(false);
+  expect(r.of('sever')).toHaveLength(0);
+  expect(r.of('hurt')).toHaveLength(1);
+});
+
 it('breaking the mirror exposes Pale Sister and removing her cannot leave a stray drone', async () => {
   for (const breakIt of [false, true]) {
     const r = await ring({ level: 5 });
