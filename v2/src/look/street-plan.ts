@@ -7,6 +7,19 @@ import type { Shade } from '../places/build';
 
 export const STREET_ID = 'covered-road';
 export const STREET = { start: -112, end: -52, left: -33, right: -24, centre: -28.5, top: 13.5 } as const;
+// Street bridge centrelines. The two hanging service pipes sit below
+// each deck. Keep the third-person lens out of the covered span.
+export const SKY_BRIDGES = [
+  { x: -97.45, y: 20.85, z: -33.7, length: 10.4, seed: 933 },
+  { x: -58.5, y: 15.5, z: -33.7, length: 10.4, seed: 731 },
+] as const;
+// Pigeon Walk (r3) goes under the tower on the left. West Roofs (r4)
+// continues under the block opposite. Keep the first two floors open.
+export const PIGEON_ARCADE = {
+  start: -71.2, left: 4, right: 2, floors: 2, width: 3.2, height: 3.5,
+  // Steel shafts at the ends of the beams beneath the return windows.
+  piers: [-35.73, -21.26], depth: .64, span: 2.74,
+} as const;
 /** Centre of the blue towel in the third window above the road. */
 export const BLUE_TOWEL = { x: -91.74, y: 9.57, z: -31.55 } as const;
 export const STREET_DOORS = [

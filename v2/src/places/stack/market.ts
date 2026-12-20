@@ -47,8 +47,22 @@ function gate(b: Build) {
     pendant(b, [x + 1.92, 8.11, 11.97], i % 2 ? 'amber' : 'warm', 0.42, 14, 5);
   }
   for (const [i, x] of [-80.61, -74.82, -61.76].entries()) stall(b, X(19.78, -1), x, 5, i, 5.57);
-  flats(b, X(8.06, 1), [-94.84, -63.04], 8.81, ['BCLwBTXC','CwBwwBPL'], 212);
-  flats(b, X(19.94, -1), [-83.87, -58.1], 9.07, ['wBXLwPw','CBDCLwT'], 262);
+  // West Roofs crosses both rows of tenements. Carry each first floor
+  // under the footbridge, then resume the upper homes beyond its rails.
+  const north=X(8.06, 1), south=X(19.94, -1);
+  flats(b, north, [-94.84, -70.62], 8.81, ['BCLwBT','CwBwwB'], 212);
+  flats(b, north, [-65.38, -63.04], 8.81, ['C','L'], 214);
+  flats(b, south, [-83.87, -70.62], 9.07, ['wBXL','CBDC'], 262);
+  flats(b, south, [-65.38, -58.1], 9.07, ['Pw','wT'], 264);
+  // Beneath the walk the usual roof garden is replaced by a bridge
+  // abutment with two shop windows and a painted steel cap.
+  const span=[-70.62,-65.38] as const;
+  for(const [face,y,seed] of [[north,8.81,213],[south,9.07,263]] as const) {
+    flats(b, face, span, y, ['wC'], seed, 3.55, .3);
+    b.on(face, 'wall', span, [F+y,F+13.586], [-2.8,-.29]);
+    b.on(face, 'metal', span, [F+y+3.55,F+13.64], [-2.86,.046]);
+    b.on(face, 'red', span, [F+13.412,F+13.579], [-2.89,.078], { soft:true });
+  }
   for (const [x, id] of [[-92.27, 'west-market'], [-77.19, 'wonton'], [-64.83, 'teahouse-neon']] as const)
     sign(b, X(11.21, 1), x, 7.19, id, id === 'west-market' ? 0.79 : 2.79, 0.28);
   line(b, [-94.67, 9.02, 12.11], [-62.16, 9.02, 12.11], 11);

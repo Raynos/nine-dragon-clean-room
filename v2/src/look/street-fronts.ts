@@ -2,8 +2,9 @@
 // portals and the two light wells continuous through all storeys.
 import { Geo, V3, S, xform, dressStack, type KitChunk, type Look } from './index';
 import { cableSpan, lanternString, skyBridge } from './sets';
+import { streetArcade } from './street-arcade';
 import { rng } from './rng';
-import { STREET, BLUE_TOWEL } from './street-plan';
+import { STREET, SKY_BRIDGES, PIGEON_ARCADE, BLUE_TOWEL } from './street-plan';
 
 const RUST = 0x903729, DARK = 0x433c32, SILVER = 0x999181;
 type Face = 1 | -1;
@@ -154,27 +155,30 @@ export function streetFronts(look: Look, chunk: KitChunk, g: Geo, small: Geo, cl
       }
     }
     // The Pigeon Roofs sit in the interval between the towers, at +14.
-    for (const [a, b, floors] of [[-112, -92.8, 18], [-71.2, -52, 23]]) {
+    for (const [a, b, floors] of [[-112, -92.8, 18], [PIGEON_ARCADE.start, -52, 23]]) {
       const top = Y + 13.5 + floors * 3.5;
       const right = out < 0;
-      const bays = Math.round((b - a) / 3.2);
+      const bays = Math.round((b - a) / PIGEON_ARCADE.width);
+      const aboveWalk = (i:number) => a===PIGEON_ARCADE.start &&
+        (right ? bays-i<=PIGEON_ARCADE.right : i<PIGEON_ARCADE.left);
       dressStack(look, chunk, {
         x: right ? b : a, y: Y + 13.5, z: z - out * 0.32, yaw, bays, floors, seed: 500 + a * out,
         detail: p => p.y < Y + (phone ? 21 : 28) ? 2 : 1, lit: 0.78,
         // Open shafts on the solar side, visible from the climb and roof.
-        skip: (i, f) => right && (i === 3 || i === 4) && f > 0 && f < 7,
+        skip: (i, f) => (right && (i === 3 || i === 4) && f > 0 && f < 7) || (aboveWalk(i) && f<PIGEON_ARCADE.floors),
       });
       for (let i = 0; i < bays; i++) {
         const hole = right && (i === 3 || i === 4), x = right ? b - 1.6 - i * 3.2 : a + 1.6 + i * 3.2;
-        const h = hole ? 38 : 13.5;
+        const h = hole ? 38 : STREET.top + (aboveWalk(i) ? PIGEON_ARCADE.height * PIGEON_ARCADE.floors : 0);
         g.hex(0x4f5352).surf(S.concrete, true).box(3.2, top - Y - h, 2.6, x, (top - Y + h) / 2, z - 2.75 * out);
         look.lamps.occlude(x - 1.6, Y + h, z - 0.4 * out, x + 1.6, top, z - out * 4.16);
       }
     }
   }
+  streetArcade(g,look,Y,phone);
   // A hanging crossing in the upper light well, with two lower cable routes.
-  skyBridge(look, chunk, -97.45, Y + 20.85, -33.7, -Math.PI / 2, 10.4, 933);
-  skyBridge(look, chunk, -58.5, Y + 15.5, -33.7, -Math.PI / 2, 10.4, 731);
+  for (const { x, y, z, length, seed } of SKY_BRIDGES)
+    skyBridge(look, chunk, x, Y + y, z, -Math.PI / 2, length, seed);
   for (const [x, h, d, dy] of [[-105, 7.65, 2, 0.3], [-102.6, 11.5, 5, 1.35], [-98.5, 8.5, 3.3, 0.8], [-93.4, 10.9, -1.7, -1], [-87, 12, 0.1, 0.3], [-78, 6.65, 4.5, 1.7], [-74.8, 8.8, 0.8, 1.5], [-66.7, 10.6, 1.5, 0.5], [-56.4, 7.8, 3, -1]]) {
     cableSpan(chunk, V3(x, Y + h, x === -98.5 ? -35.54 : -33.42), V3(x + d, Y + h + dy, -23.58), Math.ceil(-x * 13));
   }

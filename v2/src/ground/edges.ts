@@ -2,7 +2,8 @@
 // rail boarding faces open. A continuous handrail can have several different
 // landing zones underneath it, so build it once and keep the individual hooks.
 import { Build, type P3, type Shade, type Span } from '../places/build';
-import { EDGES, GRATES, height, legs, type Edge, type Floor, type District } from './atlas';
+import { SKY_BRIDGES } from '../look/street-plan';
+import { EDGES, GRATES, SQUARE_Y, height, legs, type Edge, type Floor, type District } from './atlas';
 import { BACKROOMS } from '../places/stack/backrooms';
 import { PLATFORMS } from './stack-rail';
 
@@ -48,6 +49,12 @@ export function paving(b: Build, f: Floor, x: Span, z: Span, y: number, shade: S
 }
 
 export function enclose(b: Build, district: District) {
+  // The east arm of Pigeon Roofs looks back across the railing. Without
+  // a lens stop the camera is under the bridge, behind a heating pipe.
+  if (district === 'square') for (const { x, y, z, length } of SKY_BRIDGES) {
+    b.box('slab', [x-1.57,x+1.57], [SQUARE_Y+y-.34,SQUARE_Y+y+3.3], [z,z+length],
+      { soft:true, ghost:true, veil:true });
+  }
   for (const [i, edge] of RUNS.entries()) {
     const f = legs(edge.floor)[0];
     if (f.district !== district) continue;

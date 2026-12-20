@@ -3,6 +3,7 @@
 import type { Mover } from '../../actors/mover';
 import type { Anchor } from '../../core/hook';
 import type { Ride, RideSpec } from '../../core/rides';
+import { PIGEON_ARCADE, STREET } from '../../look/street-plan';
 import { SQUARE_Y, world } from '../../ground/atlas';
 import { awning, line, pendant, supper, tree, X, Z } from './streets';
 import type { Build, P3 } from '../build';
@@ -87,6 +88,12 @@ export const FREIGHT = [
 ] as const;
 
 export function goodsYard(b: Build) {
+  // The far side of each pier stays off the centreline of the roof
+  // passage. Its face includes the projecting sill below Shan's towel.
+  const { start, piers, depth, span, floors, height } = PIGEON_ARCADE;
+  const base=SQUARE_Y+STREET.top;
+  for (const z of piers) b.box('metal', [start-.4,start+depth], [base,base+floors*height],
+    [z-span/2,z+span/2], { ghost:true });
   // Real guards keep a walking player out of both moving mechanisms.
   b.box('metal', [-92, -90.96], [SQUARE_Y, SQUARE_Y + 3.6], [-42.95, -39.05], { ghost: true });
   b.box('metal', [-76.08, -74.42], [SQUARE_Y, SQUARE_Y + 20.67], [-48.51, -46.79], { ghost: true });
