@@ -3,6 +3,9 @@ import type { Vec } from '../core/hook';
 import { angDiff } from '../core/rng';
 import type { Game } from '../game/game';
 import { M } from '../metrics';
+import { BLUE_WINDOW, NOODLE_PENCIL, SHOE_REST } from '../places/stack/shan';
+import type { SceneLens } from '../scene/player';
+import { aim } from '../scene/shot';
 import type { PersonId } from '../quests/people';
 import type { Beat } from '../quests/types';
 import type { Offer } from './chapter';
@@ -27,6 +30,7 @@ const hidden = { x: -1000, y: -5000, z: -1000 };
 /** Shan can lag behind, take a parallel stair or catch up off camera. Never
  * teleport in front of the player, into a conversation or onto their landing. */
 export class Partner {
+  private glance: { item:'window'|'pencil'; from:Vec; waiting:boolean } | null=null;
   private path: Vec[] = [];
   private next = 0;
   private last = 0;
@@ -57,22 +61,52 @@ export class Partner {
     if (!log.flag('day-reminder')) return {lines:[log.flag('day-fishing')?'shan.remind-boat':'shan.remind-no'],flag:'day-reminder'};
     return null;
   }
-  private onRoof(p:Vec) { return p.y>261 && p.x<-50 && p.z<-19; }
+  private onRoof(p:Vec) {
+    return p.y>263.5 && p.y<268.4 && p.x>=-90.3 && p.x<=-71.7 && p.z>=-38.3 && p.z<=-21.7;
+  }
+  private remember(item:'window'|'pencil') {
+    this.glance={item,from:{...this.g.hero.pos},waiting:true};
+  }
+  get pencilVisible():boolean {
+    const l=this.g.log;
+    return l.flag('shot') && l.flag('day-off') && (!l.flag('day-pencil') || this.glance?.item==='pencil');
+  }
+  // A held look, never a lock. Walking away cuts back to the player.
+  detail(aspect:number):SceneLens|null {
+    const g=this.g, glance=this.glance, h=g.hero.pos;
+    if (glance && (dist(h,glance.from)>.28 || g.box || g.fight.fighting
+        || g.framed || g.fight.fighter.down || g.riding || g.shop)) this.glance=null;
+    if (this.glance) {
+      // Finish the previous speaker before cutting to the thing they see.
+      if(g.saying?.id===(this.glance.item==='window'?'you.empty':'you.pencil')) this.glance.waiting=false;
+      else if (this.glance.waiting && g.saying) return null;
+      else this.glance=null;
+    }
+    const show=g.box?.now?.id==='shan.blue' && this.onRoof(h) ? 'window' : this.glance?.item;
+    if (!show) return null;
+    if (show==='window') {
+      const eye={x:-78.9,y:268.83,z:-33.48}, p=BLUE_WINDOW;
+      return {eye,look:aim(eye,{x:p.x-.84,y:p.y+1.28,z:p.z}),fov:aspect<.8?48:33,roll:0,heroShown:false};
+    }
+    const eye={x:-26.27,y:250.32,z:-57.31}, p=NOODLE_PENCIL;
+    return {eye,look:aim(eye,{x:p.x,y:p.y-.035,z:p.z+.052}),fov:aspect<.8?43:24,roll:0,heroShown:false};
+  }
   /** Only the Courier speaks on a return visit. The two details stay
    * discoverable after the ending, whether the player tracked a side job or not. */
   offer(add:Offer):void {
     const g=this.g, {log}=g;
     if (!log.flag('shot') || !log.flag('day-off') || !log.flag('bounty')) return;
-    if (!log.flag('day-pencil')) add(g.at('dragon-gate-square:qiao'),2.65,'Pick up Shan’s pencil',()=>{
+    if (!log.flag('day-pencil')) add(NOODLE_PENCIL,2.65,'Pick up Shan’s pencil',()=>{
+      this.remember('pencil');
       log.raise('day-pencil');
-      g.bark('you.pencil');
-      g.bark(log.flag('day-fishing')?'you.page-boat':'you.page-no');
+      g.recording(['you.pencil',log.flag('day-fishing')?'you.page-boat':'you.page-no']);
       g.say('Shan’s pencil · Delivery book',2.5);
     },{hold:.42});
     if (log.flag('day-shoe') && !log.flag('day-towel') && this.onRoof(g.hero.pos)) {
-      add(g.at('dragon-gate-square:radio'),3.8,'Look for the blue towel',()=>{
-        log.raise('day-towel'); g.bark('you.empty');
-      },{small:true});
+      add(SHOE_REST,3.4,'Look for the blue towel',()=>{
+        this.remember('window');
+        log.raise('day-towel'); g.recording(['you.empty']);
+      },{hold:.34});
     }
   }
   remove(): void {

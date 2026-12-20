@@ -4,6 +4,7 @@ import * as THREE from 'three/webgpu';
 import { Geo, S, V3, NZ, PX, NX } from '../look/geo';
 import { streetSet } from '../look/ranges';
 import { rng, type Rng } from '../look/rng';
+import { cobblerWindow } from './day-off';
 
 const IRON = 0x3c3934, BRASS = 0xe5b674, GREEN = 0x33766e, RUST = 0x943b24, SHADE = 0x141f22;
 const CUT = PX | NX | NZ, WEST = -Math.PI / 2;
@@ -201,6 +202,7 @@ export function highStreet(material: THREE.Material, phone: boolean) {
   const g = new Geo();
   gate(g, phone);
   returns(g, phone);
+  cobblerWindow(g);
   court(g, phone);
   bunting(g);
   const fixed = streetSet(g.build(), material);

@@ -1,4 +1,5 @@
 import { bookSheet, leaf } from '../../src/game/delivery-book';
+import { NOODLE_PENCIL, SHOE_REST } from '../../src/places/stack/shan';
 import { describe, expect, it } from 'vitest';
 import * as scripts from '../../src/chapter/script';
 import { CHAPTER_LINES } from '../../src/chapter/dialogue';
@@ -94,5 +95,46 @@ describe('Shan’s day off',()=>{
     expect(leaf(g.chapter!)).toContain('red pencil');
     expect(bookSheet(g.chapter!)).toContain('towel');
     expect(g.folk.of('shan').pos.y).toBeLessThan(0);
+  });
+  it('keeps the pencil in shot, then stows it in the spine when you move away',async()=>{
+    const {game:g,hero,tick,phys}=await walk('red-pencil'), shan=g.chapter!.shan;
+    for(const flag of ['day-off','day-no','shot','bounty'])g.log.raise(flag);
+    hero.teleport({x:NOODLE_PENCIL.x,y:250.12,z:-56.18},Math.PI);
+    tick(15);
+    expect(shan.pencilVisible).toBe(true);
+    expect(g.prompt?.text).toBe('Pick up Shan’s pencil');
+    g.prompt!.act();
+    for(let i=0;i<420 && g.saying?.id!=='you.pencil';i++) {
+      expect(shan.detail(402/874)).toBeNull();
+      tick(1);
+    }
+    expect(g.saying?.id).toBe('you.pencil');
+    const lens=shan.detail(402/874)!;
+    expect(phys.holds(.05,lens.eye)).toBe(false);
+    expect(shan.pencilVisible).toBe(true);
+    hero.teleport({x:-27,y:250.12,z:-56.18});
+    expect(shan.detail(402/874)).toBeNull();
+    expect(shan.pencilVisible).toBe(false);
+    expect(leaf(g.chapter!)).toContain('red pencil');
+  });
+  it('lets you find the third light after the delivery without taking the radio prompt',async()=>{
+    const {game:g,hero,tick,phys}=await walk('blue-towel'), shan=g.chapter!.shan;
+    for(const flag of ['day-off','day-no','day-shoe','shot','bounty']) g.log.raise(flag);
+    hero.teleport({...SHOE_REST,y:264.12},Math.PI/2);
+    tick(15);
+    expect(g.prompt?.text).toBe('Look for the blue towel');
+    g.prompt!.act();
+    for(let i=0;i<420 && g.saying?.id!=='you.empty';i++) {
+      expect(shan.detail(16/9)).toBeNull();
+      tick(1);
+    }
+    expect(g.saying?.id).toBe('you.empty');
+    const lens=shan.detail(16/9)!;
+    expect(phys.holds(.05,lens.eye)).toBe(false);
+    expect(lens.look.pitch).toBeGreaterThan(0);
+    hero.teleport({...g.at('dragon-gate-square:radio'),y:264.12});
+    tick(12);
+    expect(shan.detail(16/9)).toBeNull();
+    expect(g.prompt?.text).toBe('Tune the rooftop set');
   });
 });

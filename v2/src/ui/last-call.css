@@ -86,6 +86,7 @@ body.overlook #game .low {
 body.overlook #game .note {position:fixed;top:calc(22px + var(--safe-top));font-size:15px;color:#ffe4b4;background:#071317da;border-block:1px solid #ddad6752;padding:8px 16px;text-align:center;}
 body.overlook #game .press {width:auto;max-width:min(90vw,260px);min-height:42px;align-self:center;font-size:15px;padding:7px 14px;}
 body.overlook #game .bark {max-width:min(95%,520px);text-align:center;}
+body.remembering #game :is(.press,.note) {display:none}
 @media (max-height:460px) {
   body.overlook #game .low {bottom:calc(7px + var(--safe-bottom));}
   body.overlook #game .note {top:calc(7px + var(--safe-top));padding:6px 12px;}

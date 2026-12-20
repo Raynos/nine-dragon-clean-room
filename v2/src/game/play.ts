@@ -428,7 +428,10 @@ export class Play {
       if (Math.hypot(h.x - home.x, h.y - home.y, h.z - home.z) < .55) return this.seen = this.titleLens(dt, aspect);
     }
     const panorama=this.game.chapter?.finds.lens(aspect);
-    document.body.classList.toggle('overlook',!!panorama&&!pane);
+    const memory=!pane&&!panorama&&!this.exposure?this.game.chapter?.shan.detail(aspect):null;
+    document.body.classList.toggle('overlook',!!(panorama||memory)&&!pane);
+    document.body.classList.toggle('remembering',!!memory);
+    if(memory) return this.seen=memory;
     const frame=!pane&&!panorama&&!this.exposure?this.game.chapter?.kite.finder(aspect)??null:null;
     this.finder?.frame(frame);
     if(frame) return this.seen=frame.lens;

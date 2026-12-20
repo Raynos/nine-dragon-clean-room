@@ -4,6 +4,7 @@ import type { Chapter } from '../chapter/chapter';
 import type { LampField } from '../look/lamps';
 import { BACKROOMS, local, type Room } from '../places/stack/backrooms';
 import { Fittings as Geo, lettering, metalwork } from './fixtures';
+import { DayOff } from './day-off';
 
 type Chime=(id:'lever'|'bell'|'seal_relight'|'door',pos:Vec,pitch:number,volume:number)=>void;
 const ivory=0xe3c99f,coal=0x121b20,steel=0x92918a,oak=0x6f3820,brass=0xcb9144,red=0xb52b12,green=0x1f534c;
@@ -291,7 +292,7 @@ function room(r:Room,chapter:Chapter,chime:Chime,field?:LampField){
     for(let k=0;k<3;k++)g.hex(steel).box(.139,.182,.047,s*(r.width-.36),3.31,-.9-k*1.78);
   }
   const [zh,en]=letterheads[r.id];
-  const sign=put(stencil(1.488,.552,zh,en,r.id==='print'||r.id==='wish'?'#7e2314':'#163637'),0,2.986,.242);
+  const sign=put(stencil(1.488,.552,zh,en,r.id==='print'||r.id==='wish'?'#7e2314':'#163637'),0,2.986,.252);
   g.hex(coal).box(1.566,.643,.134,0,2.986,.176);
   g.hex(brass).box(2*w,.027,.206,0,.014,-.091);
   const handle=r.id==='stars'?-.75:.76;
@@ -319,11 +320,14 @@ function room(r:Room,chapter:Chapter,chime:Chime,field?:LampField){
 
 export class Keepsakes {
   private rooms;
+  private day: DayOff;
   constructor(scene:T.Scene,c:Chapter,chime:Chime,field?:LampField){
+    this.day=new DayOff(scene,c.shan);
     this.rooms=BACKROOMS.map(r=>room(r,c,chime,field));
     for(const {root} of this.rooms)scene.add(root);
   }
   draw(eye:Vec,t:number){
+    this.day.draw(eye,t);
     for(const room of this.rooms)room.draw(eye,t);
   }
 }
