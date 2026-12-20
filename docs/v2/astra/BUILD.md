@@ -28,7 +28,11 @@ The story budget is about an hour with room to listen and look around. The [desk
 
 ## Behind the second latch
 
-Before meeting Qiao, look behind the signs at Seven’s tea hatch. Untie the green cord. The key opens a blue door behind the goods yard. The first time you pour a cup, listen for who finds the good tea. Shan whispers if he’s with you. The Courier gets a different recording if you find the room later on your own.
+Before meeting Qiao, [follow the two voices](https://nine-dragon-field-notes.raynos.chatgpt.site/#green-cord) or go looking on your own. Untie the green cord under the oolong sign. Behind the goods yard, find the matching knot under the serving ledge and turn the key. Watch the counter lift past the row of tins.
+
+![Seven’s hatch at the back of the yard. Look for the 七 tag hanging from the bolt.](photos/tea-hatch.webp)
+
+The first time you pour a cup, listen for who finds the good tea. Shan whispers if he’s with you. The Courier gets a different recording if you find the room later on your own.
 
 ![Bamboo steamers, a kettle and three blank score slips behind the lacquer table.](photos/tea-room.webp)
 

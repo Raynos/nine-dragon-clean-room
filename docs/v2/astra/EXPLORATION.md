@@ -16,6 +16,18 @@ Shan now gives way to actual moving residents on the same level. The pause lasts
 
 The tea stores are open to a level-one courier before lunch. [Seven’s table](BUILD.md#behind-the-second-latch) is one way to test what happens when a player runs away from the delivery while Shan is still talking. The journal has a [playable copy](https://nine-dragon-field-notes.raynos.chatgpt.site/#sevens-table), including the two first-visit readings. The browser page keeps practice marks locally. The game uses three separate quest flags.
 
+### The spoken clues
+
+Try the locked hatch first to hear a neighbour describe the cord. Look below the three cards on the back shelf. Seven says where to take the key. Both the key and the lock have a green knot and a paper slip bearing her number. [Try the two photographs](https://nine-dragon-field-notes.raynos.chatgpt.site/#green-cord) with the same two recordings. Keyboard focus shows the place to look. On a touch screen, use **Show me where** if you want the mark.
+
+![The spare key under the oolong card.](photos/cord.webp)
+
+The grille and serving ledge rise on separate guides. The sound of the roller lasts 0.426 seconds. The barrier holds through the first 92% of the lift. Saving partway through restores the counter fully raised. The sprint check presses the key without releasing movement, waits against the physical stop, then passes under the ledge and repeats the crossing after loading the save.
+
+In the Pages run of `6e10da13`, the input script went on to tea as soon as the key turned. The first frame at the threshold had 2.47 m of clearance from the Courier’s feet. There was one sound at pickup and one rattle at the hatch. The player sat immediately, solved the chariot and reached Qiao at 33.52 seconds on the game clock.
+
+The original approach could lose the whole picture to the freight awning for a few frames. The regression covers nine spots, thirteen compass angles, nine camera pitches and three window shapes with a raised shoulder. The earlier build crossed the lower lip on 1,651 of those 3,159 sight lines. The new camera stops cleared all of them. The test deliberately targets bad angles, so the count measures coverage of that fault.
+
 ### Gate to lunch
 
 On 20 December the production browser checks below began at **New game**. They use movement and interaction keys, timed prompt checks and ordinary buttons. They never set the Courier’s position, camera, quest flags or wallet. They know the turns, so the seconds below measure the dialogue handoff, not exploration time for a new player.
