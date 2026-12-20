@@ -140,6 +140,8 @@ export class Kite {
   }
   tick(): void {
     this.rig.tick(this.raised, this.returning);
+    const h = this.g.hero, s = this.save;
+    if (this.run && Math.hypot(h.pos.x - KITE.canopy.x, h.pos.z - KITE.canopy.z) > 23) this.run = null;
     const run = this.run;
     if (run?.mode === 'timed' && (this.g.save.seconds - run.began > CHALLENGES.market.limit || this.g.fight.fighter.down || this.g.fight.fighting)) {
       run.mode = 'practice';
@@ -155,7 +157,6 @@ export class Kite {
         }
       }
     }
-    const h = this.g.hero, s = this.save;
     if (s.phase === 'climb' && h.grounded && this.atRoof) {
       s.phase = 'photo';
       this.g.bark('ho.wind');
