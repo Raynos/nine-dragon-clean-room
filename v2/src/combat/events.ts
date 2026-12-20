@@ -86,4 +86,5 @@ export type FightEvent =
   | { type: 'reel'; foe: Foe }
   /** somebody with a name (combat/boss.ts) */
   | { type: 'boss'; what: BossCue; at: Vec; foe: Foe }
+  | { type: 'boss_yield'; foe: Foe }
   | { type: 'drop_strike'; at: Vec; height: number; hits: number };

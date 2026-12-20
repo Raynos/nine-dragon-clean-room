@@ -271,9 +271,9 @@ export class FightView {
     // a kind that has bodies is a person or is not drawn: a stand-in only for somebody in the fight whom no body could be
     // found for, so that nothing unseen ever strikes
     const person = !!this.people?.has(k.id), real = (b.real = this.people?.of(f) ?? null), top = real ? real.tall * (f.rare ? 1.08 : 1) : k.height;
-    b.group.visible = !person || !!real || f.awake || f.variant === 'drone';
+    b.group.visible = !f.staged && (!person || !!real || f.awake || f.yielded || f.variant === 'drone');
     b.lean.visible = !real && f.variant !== 'drone';
-    if (!b.group.visible) return;
+    if (!b.group.visible) { if (real) real.hero.group.visible = false; return; }
     b.bar.position.y = top + (real ? 0.3 : 0.35); b.bang.position.y = top + (real ? 0.77 : 0.82);
     if (real && this.people) {
       // a person: the body shows what the capsule's lean and glow stood for

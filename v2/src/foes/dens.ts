@@ -50,6 +50,14 @@ export class Dens {
     const d = this.live.get(id);
     if (d) { this.empty(d); this.live.delete(id); }
   }
+  /** A chapter verdict settles this den even when a loaded scene has no live fight body. */
+  retire(id: string, keep: Foe | null): void {
+    const d = this.live.get(id);
+    if (!d) return;
+    for (const foe of d.foes) if (foe !== keep) this.fight.remove(foe);
+    d.foes = []; d.in = false; d.clearedAt = this.fight.time; d.dead.clear(); d.left.clear();
+    d.den = { ...d.den, once: true };
+  }
   /** A cleared camp saved on disk retains its cooldown and entrance. */
   restore(id: string, remaining: number): void {
     const d = this.live.get(id);
@@ -81,7 +89,8 @@ export class Dens {
       const far = outside(h, d.den.box);
       if (!d.in && far < FOES.spawnFrom && this.ready(d, far)) this.fill(d);
       // the hero is well away, or the ground under one of them has gone with its cell: all of them, till next time
-      else if (d.in && ((far > FOES.spawnTo && !d.foes.some((x) => x.awake)) || !d.foes.every((x) => f.ready(x.pos)))) this.empty(d);
+      else if (d.in && !d.foes.some((x) => x.yielded) &&
+          ((far > FOES.spawnTo && !d.foes.some((x) => x.awake)) || !d.foes.every((x) => f.ready(x.pos)))) this.empty(d);
       if (!d.in) continue;
       d.foes = d.foes.filter((x) => { if (!x.alive && x.place >= 0) { d.dead.add(x.place); d.deadAt = f.time; } return x.alive; });
       if (!d.foes.length) { d.in = false; d.clearedAt = f.time; d.dead.clear(); d.left.clear(); continue; }
@@ -147,6 +156,9 @@ export class Dens {
   inside(p: Vec, r = 0): boolean { for (const d of this.live.values()) if (!this.cleared(d.den.id) && outside(p, d.den.box) <= r) return true; return false; }
   /** its ground */
   box(id: string): Box3 | null { return this.live.get(id)?.den.box ?? null; }
-  cleared(id: string): boolean { const d = this.live.get(id); return !!d && !d.in && d.clearedAt > -Infinity; }
+  cleared(id: string): boolean {
+    const d = this.live.get(id);
+    return !!d && (d.in ? d.foes.some((f) => f.yielded) && d.foes.every((f) => f.yielded || !f.alive) : d.clearedAt > -Infinity);
+  }
   of(id: string): readonly Foe[] { return this.live.get(id)?.foes ?? []; }
 }

@@ -75,6 +75,9 @@ export class Foe {
   /** A linked mirror is spawned only once for this visit, including a retreat. */
   mirror: Foe | null = null;
   reflected: Foe | null = null;
+  yielded = false;
+  /** A chapter scene can stand in for a yielded fighter while it plays. */
+  staged = false;
   private mirrored = false;
   readonly cap: Capsule;
 
@@ -111,6 +114,11 @@ export class Foe {
     if (this.sound > 0 || this.st === 'broken' || this.st === 'fallen' || !this.alive) return false;
     this.calm = 0;
     if ((this.strain += by) < this.most) return false;
+    return this.breakGuard();
+  }
+  /** An arena hazard can visibly open the same guard as accumulated poise damage. */
+  breakGuard(): boolean {
+    if (!this.open || this.st === 'broken' || this.st === 'fallen') return false;
     this.strain = 0; this.poise = 0; this.perched = false;
     this.stunFor = FOES.broken[this.rank];
     this.cancel('broken');
@@ -151,7 +159,9 @@ export class Foe {
     this.variant = o.variant;
     this.kind = o.variant ? variantKind(o.variant) : KINDS[kind];
     const r = o.rare ? this.kind.rare : undefined;
-    this.boss = o.boss ? BOSSES[kind] ?? null : null;
+    const boss = o.boss ? BOSSES[kind] : undefined;
+    this.boss = boss && (!boss.den || boss.den === o.den) ? boss : null;
+    this.least = this.boss?.decision ? 1 : 0;
     this.attacks = this.kind.attacks; this.speed = this.kind.speed;
     this.rare = o.variant ? visitor(o.variant) : !!r;
     this.name = this.boss?.name ?? r?.name ?? this.kind.name;
@@ -179,7 +189,7 @@ export class Foe {
 
   get alive(): boolean { return this.st !== 'dead'; }
   /** the hero can hurt it, hook it, aim at it */
-  get open(): boolean { return this.st !== 'dead' && this.st !== 'home'; }
+  get open(): boolean { return !this.yielded && this.st !== 'dead' && this.st !== 'home'; }
   get chest(): Vec { return { x: this.pos.x, y: this.pos.y + this.kind.height * 0.65, z: this.pos.z }; }
   get guarding(): boolean { return !!this.kind.guard && !this.gaping && (this.st === 'fight' || this.st === 'idle' || this.st === 'perch'); }
 
@@ -284,6 +294,17 @@ export class Foe {
   // ---- what a boss's fight asks of him
   /** he stands, and does nothing */
   hold(secs: number): void { this.heldT = secs; if (this.act) this.cancel(this.grounded ? 'fight' : 'air'); }
+  yieldFight(): void {
+    this.yielded = true;
+    this.awake = false;
+    this.cancel('down');
+    this.vel.x = this.vel.y = this.vel.z = 0;
+  }
+  finishYield(): void {
+    if (!this.yielded || !this.alive) return;
+    this.staged = false;
+    this.die('hero', false);
+  }
   /** other blows, another pace, and a floor under his health */
   change(attacks: readonly Attack[], speed: number, least: number): void {
     this.attacks = attacks; this.speed = speed; this.least = least; this.cds.clear();
@@ -318,6 +339,7 @@ export class Foe {
   tick(): void {
     if (this.gone) return; // taken away by another foe's tick
     this.stT += DT;
+    if (this.yielded && this.alive) return;
     if (this.fight.fighter.paired === this) {
       // Both performers hold the same mark through contact and the release of the clip.
       const h = this.fight.hero.pos;
@@ -619,6 +641,7 @@ export class Foe {
       if (left > 1e-6) return;
       tell.struck = true;
       f.emit({ type: 'strike', tell });
+      if (this.act !== act) return;
       act.t = -DT;
     }
     act.t += DT;
@@ -740,6 +763,7 @@ export class Foe {
   }
   /** the hero's blow; says what got through */
   hit(b: Blow): { amount: number; blocked: boolean; killed: boolean } {
+    if (this.yielded) return { amount: 0, blocked: true, killed: false };
     const f = this.fight;
     this.hurtAt = f.time;
     this.rest = 0;
@@ -835,7 +859,7 @@ export class Foe {
     this.enter('fight');
     this.fight.emit({ type: 'rise', foe: this });
   }
-  private die(cause: Cause): void {
+  private die(cause: Cause, credited = cause === 'hero' || cause === 'talisman' || this.fight.time - this.hurtAt < 8): void {
     this.cancel('dead');
     this.hp = 0;
     if (this.mirror) this.fight.remove(this.mirror);
@@ -845,7 +869,7 @@ export class Foe {
       this.fight.emit({ type: 'sever', foe: this.reflected, at: this.chest });
       this.reflected = null;
     }
-    this.fight.died(this, cause, cause === 'hero' || cause === 'talisman' || this.fight.time - this.hurtAt < 8);
+    this.fight.died(this, cause, credited);
   }
 
   // ---------------------------------------------------------------- getting about

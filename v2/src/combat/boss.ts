@@ -3,11 +3,12 @@
 // or wherever there is room round the middle of his ground. Numbers and moments only: the page draws them (boss-view.ts).
 import type { Vec } from '../core/hook';
 import { G_PLATFORM, G_WORLD } from '../core/physics';
-import { TAU } from '../core/rng';
+import { angDiff, TAU } from '../core/rng';
 import { KINDS, type Attack, type KindId } from '../foes/data';
 import type { Foe } from '../foes/foe';
 import { M } from '../metrics';
 import type { Fight } from './fight';
+import type { Tell } from './events';
 
 export interface BossPart {
   /** begins when so much of his health is left */
@@ -20,10 +21,14 @@ export interface BossPart {
 }
 export interface BossPlan {
   kind: KindId; name: string; under: string;
+  /** A kind shared with ordinary encounters can have a named plan at one specific den. */
+  den?: string;
   /** he drops in, and the fight waits until he has been seen */
   enters: boolean;
   /** against his kind: how much he takes, and how hard he hits */
   hp: number; dmg: number;
+  decision?: boolean;
+  weapon?: 'chopper';
   parts: readonly BossPart[];
 }
 
@@ -34,9 +39,29 @@ const dive = (id: string, name: string, wind: number, recover: number, then?: st
   ({ id, name, strike: 'leap', from: [0, 16], wind, recover, cd: 6, mul: 1.7, reach: 2.2, knock: 8, heavy: true, chained: id !== 'dive', then });
 const slash = (wind: number, then?: string): Attack => ({ id: 'slash', name: 'Vibro slash', strike: 'arc', from: [0, 3], wind, recover: then ? 0.25 : 0.7, cd: 2.2, mul: 1.2, reach: 2.4, arc: 130, lunge: 0.8, knock: 4, then });
 const back: Attack = { id: 'back', name: 'Back slash', strike: 'arc', from: [0, 3.6], wind: 0.5, recover: 0.9, cd: 2.2, mul: 1.2, reach: 2.5, arc: 150, lunge: 1, knock: 6, chained: true };
+const overhead = (wind: number): Attack => ({
+  id: 'han_overhead', name: 'Cleaver overhead', strike: 'arc', from: [0, 5.4], wind, lock: 0.65, recover: 0.37,
+  cd: 4.9, mul: 1.78, reach: 3.35, arc: 54, lunge: 0.9, knock: 7, heavy: true, then: 'han_back',
+});
+const backswing = (wind: number): Attack => ({
+  id: 'han_back', name: 'Delayed backswing', strike: 'arc', from: [0, 4.8], wind, lock: 0.34,
+  recover: 1.24, cd: 4, mul: 1.22, reach: 3.2, arc: 154, lunge: 0.55, knock: 5, chained: true,
+});
+const cleave: Attack = {
+  id: 'han_cleave', name: 'Cleaver sweep', strike: 'arc', from: [0, 3.4], wind: 0.94, lock: 0.35,
+  recover: 1.05, cd: 2.45, mul: 1.05, reach: 2.75, arc: 117, lunge: 0.45, knock: 4,
+};
 
 /** by the kind of who is sent as one (DenFoe.boss) */
 export const BOSSES: Partial<Record<KindId, BossPlan>> = {
+  red_pole: {
+    kind: 'red_pole', den: 'west-market:han', name: 'Iron Han', under: 'The market’s toll', enters: false,
+    hp: 0.83, dmg: 0.89, decision: true, weapon: 'chopper',
+    parts: [
+      { at: 1, turn: null, speed: 4.25, attacks: [overhead(1.65), backswing(1.16), cleave] },
+      { at: 0.52, turn: null, speed: 4.65, attacks: [overhead(1.36), backswing(1.32), cleave] },
+    ],
+  },
   neon_hawk: {
     kind: 'neon_hawk', name: 'Neon Hawk', under: 'Paid by the head', enters: true, hp: 4.6, dmg: 0.55,
     parts: [
@@ -49,6 +74,21 @@ export const BOSSES: Partial<Record<KindId, BossPlan>> = {
     ],
   },
 };
+
+/** The same locked direction and contact reach as a cleaver strike, extended by the prop's radius.
+ * A weight's contact point is its hanging lower edge. The overhead can meet it above the player's hit box. */
+export function hanCleaverHits(tell: Tell, at: Vec, radius = 0): boolean {
+  const { foe, attack, yaw } = tell;
+  if (!tell.struck || !tell.locked || tell.cancelled || foe.boss !== BOSSES.red_pole || !attack.id.startsWith('han_')) return false;
+  const dy = at.y - foe.pos.y;
+  if (dy < -0.3 - radius || dy > (attack.id === 'han_overhead' ? 3.15 : 2.05) + radius) return false;
+  const inside = (from: Vec, reach: number) => {
+    const x = at.x - from.x, z = at.z - from.z, d = Math.hypot(x, z);
+    return d <= reach + radius && (d < 0.5 ||
+      Math.abs(angDiff(yaw, Math.atan2(x, z))) <= (attack.arc ?? 0) * Math.PI / 360 + Math.atan2(radius, d));
+  };
+  return inside(tell.at, attack.reach + (attack.lunge ?? 0)) && inside(foe.pos, attack.reach);
+}
 
 /** s: the entrance and when his name stands there; a turn; the end; and before this nobody can press it away */
 export const TIMES = { enter: 3.6, name: 1.3, cape: 1.5, glass: 2.3, end: 4.6, skip: 0.5 } as const;
@@ -65,12 +105,13 @@ export type BossCue = 'enter' | 'land' | 'cape' | 'glass' | 'hiss' | 'blow' | 'c
 const FIRST = { attack: 1, heavy: 1, dodge: 1, jump: 1 } as const;
 export type Press = keyof typeof FIRST;
 export const PRESSES = Object.keys(FIRST) as Press[];
+export type BossChoice = 'spare' | 'finish';
 
 export class Boss {
   plan: BossPlan | null = null;
   foe: Foe | null = null;
-  /** enter: he comes; fight; turn: from one part into the next; end: he lies there */
-  st: 'none' | 'enter' | 'fight' | 'turn' | 'end' = 'none';
+  /** In a verdict the arena is secure and the chapter may stage an ending. */
+  st: 'none' | 'enter' | 'fight' | 'turn' | 'verdict' | 'end' = 'none';
   /** which part, from 0 */
   part = 0;
   /** s in this state */
@@ -80,6 +121,7 @@ export class Boss {
   readonly last: Vec = { x: 0, y: 0, z: 0 };
   /** how far somebody had come with him, by his ground: who falls does not begin from nothing */
   private readonly reached = new Map<string, number>();
+  private readonly choices = new Map<string, BossChoice>();
   private down = false;
   private next = 0;
   constructor(private readonly fight: Fight) { fight.on((e) => { if (e.type === 'kill' && e.foe === this.foe) this.over(); }); }
@@ -91,17 +133,40 @@ export class Boss {
   /** the picture is his: everybody stands and looks */
   get holds(): boolean { return this.st === 'enter' || this.st === 'turn' || this.st === 'end'; }
   get share(): number { return this.foe ? Math.max(0, this.foe.hp / this.foe.maxHp) : 0; }
+  get verdict(): Foe | null { return this.st === 'verdict' && this.foe && !this.foe.gone ? this.foe : null; }
+  hideVerdict(hidden: boolean): void { if (this.verdict) this.verdict.staged = hidden; }
+  /** A real overhead breaks Han's guard only when it reaches the suspended weight. */
+  hitWeight(tell: Tell, at: Vec, radius = 0): boolean {
+    return this.st === 'fight' && this.foe === tell.foe && tell.foe.act?.tell === tell &&
+      tell.attack.id === 'han_overhead' && hanCleaverHits(tell, at, radius) && tell.foe.breakGuard();
+  }
+  /** With a den supplied, a loaded chapter scene may apply its choice without a resident fight body. */
+  resolve(choice: BossChoice, den?: string): boolean {
+    const f = this.verdict, id = den ?? f?.den;
+    if (id === undefined || this.choices.has(id) || (f && f.den !== id) || (!f && this.foe && !this.foe.gone)) return false;
+    this.choices.set(id, choice);
+    if (f) {
+      this.reached.delete(this.key(f));
+      this.clear();
+      if (choice === 'finish') f.finishYield();
+      else this.fight.remove(f);
+    }
+    this.fight.dens.retire(id, choice === 'finish' ? f : null);
+    return true;
+  }
   private get turns(): number { return TIMES[this.plan?.parts[this.part].turn ?? 'cape']; }
   private key(f: Foe): string { return `${f.den}|${f.kind.id}`; }
   /** as if nobody had ever met him */
-  forget(): void { this.reached.clear(); this.clear(); }
+  forget(): void { this.reached.clear(); this.choices.clear(); this.clear(); }
 
   /** once a tick, after everybody; `pressed`: the player would go on */
   tick(pressed: () => boolean): void {
     const { fight } = this;
     if (this.st === 'none') { for (const f of fight.foes) if (f.alive && f.awake && f.boss) { this.begin(f, f.boss); break; } return; }
     this.t += M.tick;
-    const f = this.foe!, skip = this.t > TIMES.skip && pressed();
+    const f = this.foe!;
+    if (this.st === 'verdict') { if (f.gone) this.clear(); return; }
+    const skip = this.holds && this.t > TIMES.skip && pressed();
     if (this.st === 'end') { if (this.t > TIMES.end || (this.t > 1.5 && skip)) this.clear(); return; }
     // (the hero fell, or he is gone with his ground: the next time begins where this one was)
     if (f.gone || !f.alive || fight.fighter.down || !f.awake) return this.clear();
@@ -115,6 +180,7 @@ export class Boss {
     } else {
       const n = this.plan!.parts[this.part + 1];
       if (n && this.share <= n.at + 1e-6) this.turn();
+      else if (this.plan!.decision && !n && f.hp <= 1) this.offerVerdict(f);
       else this.blow(f);
     }
   }
@@ -143,15 +209,23 @@ export class Boss {
   /** what he does in this part, and no blow takes him past its end */
   private dress(f: Foe): void {
     const { parts } = this.plan!, p = parts[this.part], n = parts[this.part + 1];
-    f.change(p.attacks, p.speed, n ? Math.floor(f.maxHp * n.at) : 0);
+    f.change(p.attacks, p.speed, n ? Math.floor(f.maxHp * n.at) : this.plan!.decision ? 1 : 0);
     this.jets = p.jets ? this.where(f) : [];
   }
   private turn(): void {
     const f = this.foe!, { fighter, shots } = this.fight;
     this.part++; this.reached.set(this.key(f), this.part);
     this.dress(f); shots.clear();
+    const turn = this.plan!.parts[this.part].turn;
+    if (!turn) return;
     fighter.hp = Math.min(fighter.maxHp, fighter.hp + fighter.maxHp * BREATH);
-    this.cue(this.plan!.parts[this.part].turn ?? 'cape', f.chest); this.go('turn');
+    this.cue(turn, f.chest); this.go('turn');
+  }
+  private offerVerdict(f: Foe): void {
+    f.yieldFight();
+    this.fight.shots.clear();
+    this.go('verdict');
+    this.fight.emit({ type: 'boss_yield', foe: f });
   }
   private go(to: Boss['st']): void { this.st = to; this.t = 0; }
   private cue(what: BossCue, at: Vec): void { this.fight.emit({ type: 'boss', what, at: { ...at }, foe: this.foe! }); }

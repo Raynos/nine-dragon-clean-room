@@ -11,7 +11,7 @@ import { FOES } from '../foes/data';
 import type { Foe } from '../foes/foe';
 import { tellProgress } from '../foes/foe';
 import type { FacePose } from '../hero/anim/face';
-import { GANG, type GangKind, type GangRole } from '../hero/gang';
+import { chopperGeo, GANG, type GangKind, type GangRole } from '../hero/gang';
 import { create, type Hero } from '../hero/hero';
 import { headsUrl } from '../heads/urls';
 import { BLOW } from '../hero/anim/animator';
@@ -59,6 +59,7 @@ const FACES = {
 } satisfies Record<string, FacePose>;
 /** which clip a blow is (hero/anim/clips.ts); what is not here is a chop, or from a gun's owner a swing of the gun */
 const CLIP: Record<string, HeroActionName> = {
+  han_overhead: 'chop', han_back: 'backhand', han_cleave: 'cleave',
   shield_train: 'shove', trolley: 'whistle', feint: 'cleave', ripple: 'cast', shield_line: 'shove',
   bell: 'plunge', ward_drop: 'plunge', fog: 'halt', staff: 'sweep', mirror_step: 'thrust',
   vent: 'slam', freeze: 'aim', grenade: 'cast', scope: 'aim',
@@ -110,12 +111,21 @@ export class FoeBody {
   private readonly look: Vec = { x: 0, y: 0, z: 0 };
   private readonly aim: Vec = { x: 0, y: 0, z: 0 };
   private readonly fights: boolean;
+  private readonly chopper: THREE.Mesh | null;
 
   constructor(readonly kind: GangKind, readonly hero: Hero, readonly tall: number) {
     this.shapes = hero.head?.geometry.morphAttributes.position ? new Shapes(hero.head) : null;
     // (what he was made holding says how he carries himself; a Runner has nothing, and no guard)
     this.fights = !!hero.anim.carry;
     this.st.carry = hero.anim.carry ?? undefined;
+    this.chopper = kind === 'red_pole'
+      ? new THREE.Mesh(chopperGeo(1.75).toGeometry(), new THREE.MeshStandardNodeMaterial({ vertexColors: true, metalness: 0.55, roughness: 0.44 }))
+      : null;
+    if (this.chopper) {
+      this.chopper.name = 'Iron Han’s cleaver';
+      this.chopper.castShadow = true;
+      hero.sockets.gripR.add(this.chopper);
+    }
   }
   give(f: Foe): void { this.foe = f; this.lain = -1; this.age = 0; this.due = 0; this.last = f.struck; this.blow.t = 9; this.way = 'back'; this.held = false; this.rose = 0; this.fell = 1.2; this.hero.group.scale.setScalar(f.rare ? 1.08 : 1); this.hero.lit.setRGB(0, 0, 0); this.hero.neon.value = 0; this.hero.fade(0); this.hero.group.visible = false; }
   free(): void { this.foe = null; this.lain = -1; this.hero.group.visible = false; }
@@ -165,10 +175,13 @@ export class FoeBody {
     st.mode = lying || thrown ? 'down' : 'move';
     // (somebody who gets up again does not go by the knee: that is for the dead)
     const way: FallWay = this.way === 'knee' && !dead ? 'back' : this.way, downT = dead ? f.stT - this.rose : f.stT;
-    st.down = thrown ? { t: 0, way } : lying ? { t: downT, up: f.st === 'down' ? FOES.down - 0.55 : f.st === 'fallen' ? FOES.risesAfter - 0.55 : undefined, way } : null;
+    st.down = thrown ? { t: 0, way } : lying ? { t: downT, up: f.st === 'down' && !f.yielded ? FOES.down - 0.55 : f.st === 'fallen' ? FOES.risesAfter - 0.55 : undefined, way } : null;
     if (dead) this.fell = downT;
     st.blow = hit ? this.blow : null;
     st.armed = f.awake && !lying && !f.broken && this.fights;
+    const cleaver = f.boss?.weapon === 'chopper';
+    if (this.chopper) this.chopper.visible = cleaver;
+    st.carry = cleaver ? 'chopper' : hero.anim.carry ?? undefined;
     st.lookAt = f.gaping ? Object.assign(this.look, f.gaping.at) : f.awake && !lying ? Object.assign(this.look, { x: s.hero.x, y: s.hero.y + 1.5, z: s.hero.z }) : null;
     st.action = null; st.hookTarget = null;
     let face: FacePose | null = f.awake ? FACES.fight : null;
