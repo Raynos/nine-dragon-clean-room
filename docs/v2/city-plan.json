@@ -2412,7 +2412,7 @@
       "deepest": { "d": 25, "from": "T2", "x": 44.5, "z": 44.5, "y": 5 },
       "floors": 346,
       "edges": 1453,
-      "blocks": 4237,
+      "blocks": 4091,
       "samples": 8454,
       "cells": 5914
     },

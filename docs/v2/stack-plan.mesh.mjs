@@ -120,12 +120,18 @@ export function makeMass({ ALL, CUTS, SUN }) {
   }
   // Room for shop interiors, working stairs and the overhead train on S1.
   fill(-115, -50, -2, 17, -40, -18);
+  // The two tower pairs over the Covered Road flank short slits of sky.
+  // Keep the housing between them above the freight tunnel and Pigeon Roofs.
+  for (const [a, b, h] of [[-112, -92.8, 76.5], [-71.2, -52, 94]]) {
+    fill(a, b, 0, h, -37, -19.5);
+    fill(a, b, h, 250, -32.5, -24.5);
+  }
   for (const v of LEGS) {
     const { x0, x1, z0, z1 } = v.rect;
     if (v.sky) {
       const a = v.along === 'x' ? (z1 - z0 - v.sky) / 2 : 0;
       const b = v.along === 'z' ? (x1 - x0 - v.sky) / 2 : 0;
-      fill(x0 + b, x1 - b, v.mid[1], FRAME.city[1], z0 + a, z1 - a);
+      fill(x0 + b, x1 - b, v.mid[1], 250, z0 + a, z1 - a);
     }
   }
   function clearLine(p, q, w, under, above) {
@@ -135,6 +141,10 @@ export function makeMass({ ALL, CUTS, SUN }) {
       fill(x - w, x + w, y - under, y + above, z - w, z + w);
     }
   }
+  // Above the kite ledge an oblique gap frames the copper spire. Recess
+  // the north side of its tower beneath the last five metres of the crown.
+  clearLine([34, 14, -58], [57.5, 243, 9], 7, 2, 2);
+  fill(55, 65, 215, 245, 10, 20, 1);
   for (let i = 1; i < RAIL.line.length; i++) clearLine(RAIL.line[i - 1], RAIL.line[i], 5, 3, 9);
   for (const [, , [x, y, z], q] of VIEWS) clearLine([x, y + 1.6, z], q, 2, 1, 2);
   for (const [, , [x, y, z], q] of SHOTS) {
