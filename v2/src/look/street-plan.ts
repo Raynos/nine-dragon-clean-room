@@ -27,10 +27,11 @@ export interface StreetShop extends Vec {
 }
 function shop(id: Trade, x: number, out: 1 | -1, width: number, y = 0, depth = 3.7): StreetShop {
   const wall = out === 1 ? STREET.left : STREET.right;
+  const overhang = id === 'noodles' ? 1.13 : 0;
   return {
-    id, x, y, z: wall + out * 0.85, out, yaw: out === 1 ? 0 : Math.PI, width, wall, depth,
-    counter: { x: x - 0.68 * out, y: y + 0.94, z: wall - 0.32 * out },
-    operator: { x: x - 0.68 * out, y, z: wall - 1.18 * out },
+    id, x, y, z: wall + out * (0.85 + overhang), out, yaw: out === 1 ? 0 : Math.PI, width, wall, depth,
+    counter: { x: x - 0.68 * out, y: y + 0.94, z: wall + (overhang - 0.32) * out },
+    operator: { x: x - 0.68 * out, y, z: wall + (overhang - 1.18) * out },
   };
 }
 export interface StreetStair { x0: number; x1: number; y0: number; y1: number; z0: number; z1: number }

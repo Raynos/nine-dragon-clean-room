@@ -20,6 +20,7 @@ import { bench, booth, clockTower, daySign, dragonPost, giantTooth, greatLantern
 import { makeShellMaterial } from './shell';
 import { shopFit, TRADES } from './wares';
 import { STREET_ID } from './street-plan';
+import { streetExtras } from './street-extras';
 import { dressStreet, type StreetScene } from './street';
 import { adaptStreet, lightStreet, streetField } from './street-light';
 
@@ -59,6 +60,7 @@ const GATE_SIGN: Record<string, string> = { 'train-gate': 'train-street', 'south
 const TURNING: { x: number; y: number; z: number; r: number; high: number; top: number }[] = [];
 
 export function setPiece(look: Look, chunk: KitChunk, m: PlaceMark, parts: readonly PlacePart[], hide: (p: PlacePart) => void = () => {}): boolean {
+  if (streetExtras(look, chunk, m)) return true;
   const [x, y, z] = m.at, s = m.size ?? [1, 1, 1], seed = Math.abs(Math.sin(x * 12.9898 + z * 78.233) * 43758.5453) % 1;
   // along its own width, from where it stands
   const cos = Math.cos(m.yaw), sin = Math.sin(m.yaw), across = (p: PlacePart) => (p.x - x) * cos - (p.z - z) * sin;
