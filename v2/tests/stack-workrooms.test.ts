@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
 import { BANKS, WASH_BANKS, ROAD_SCREEN, WORKROOMS, broadcastCabinet, noodleGallery, shedVents, stairBank, stationFront, tenancy, workroom } from '../src/cityscape/workrooms';
+import { nightDesk } from '../src/cityscape/night-desk';
 import { laundryWalk } from '../src/cityscape/laundry-walk';
 import { rackRide } from '../src/places/stack/rack';
 import { BACKROOMS } from '../src/places/stack/backrooms';
@@ -179,4 +180,24 @@ it('keeps the corners of the drawn corrugated awnings inside the camera stops',(
   }
   expect(byArea).toEqual({square:9,station:30,steps:16,market:4,ward:14,vein:6});
   expect(uncovered.length,JSON.stringify(uncovered.slice(0,3))).toBe(0);
+});
+
+it('keeps the Ward inn keys, mail and counter inside the kerb on both tiers', () => {
+  expect(tenancy(6,220,-44)?.[3]).toBe('night-desk');
+  const width = 5.229;
+  for (const phone of [false,true]) {
+    const g = new Geo();
+    nightDesk(g, width, phone);
+    let labels = 0, fobs = 0;
+    for (let i = 0; i < g.vertexCount; i++) {
+      const x = g.pos[i*3], y = g.pos[i*3+1], z = g.pos[i*3+2], surface = g.col[i*4+3];
+      if (!(z >= 0 && z < .19 && Math.abs(x) < width/2+.07 && y >= 0 && y < 3.16))
+        throw new Error('Night desk outside the wall pocket at ' + [x,y,z]);
+      if (x < -1.5 && surface === S.paper && Math.abs(z-.13) < .0001) labels++;
+      if (x > 1.5 && surface === S.lacquer && y > 1.25) fobs++;
+    }
+    expect(labels).toBe(12*4);
+    expect(fobs).toBe(9*4);
+    expect(g.triangleCount).toBeLessThanOrEqual(phone ? 600 : 3000);
+  }
 });

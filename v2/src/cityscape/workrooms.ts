@@ -6,6 +6,7 @@ import type { Look } from '../look';
 import type { KitChunk } from '../look/kit';
 import { rng, type Rng } from '../look/rng';
 import { RAIL } from '../ground/atlas';
+import { nightDesk } from './night-desk';
 import { concourse } from './concourse';
 import { depots } from './depots';
 import { fitting, laundrette, manifold, pantry, paperGoods } from './wall-fittings';
@@ -364,7 +365,9 @@ export function workroom(g:Geo,look:Look,chunk:KitChunk,wall:Wall,lease:Lease,se
   for(let i=0;i<n;i++) {
     const u=(i+.5)*span-w*.5;
     g.at(u,0,0);
-    if(trade==='station' && board==='tickets') {
+    if (trade==='night-desk' && i===0) {
+      nightDesk(g,span-.731,phone);
+    } else if(trade==='station' && board==='tickets') {
       teller(g,span-.553,phone,i);
     } else if (trade==='radio' && i===boardAt) {
       g.at(0,1.077,0); television(g,r,span-.57,phone); g.pop();
@@ -381,7 +384,7 @@ export function workroom(g:Geo,look:Look,chunk:KitChunk,wall:Wall,lease:Lease,se
       g.at(0,1.077,0);locker(g,r,span-.57,phone);g.pop();
     } else {
       g.at(0,1.227,0);
-      glass(g,r,span-.731,Math.min(1.74,h-2.52),phone,trade==='tea'||trade==='rest');
+      glass(g,r,span-.731,Math.min(1.74,h-2.52),phone,trade==='tea'||trade==='rest'||trade==='night-desk');
       g.pop();
     }
     if(high) {
@@ -404,6 +407,13 @@ export function workroom(g:Geo,look:Look,chunk:KitChunk,wall:Wall,lease:Lease,se
     if(i>0)g.hex(tint).surf(industrial?S.paintedMetal:S.timber)
       .box(.186,h-1.33,.111,-span*.5,(h+.692)*.5,.077,NZ);
     g.pop();
+  }
+  if (trade==='night-desk') {
+    const centre = span-w*.5, d = .161;
+    const height = Math.min(1.547, .547 / look.atlas.rect('inn').aspect);
+    g.hex(IRON).surf(S.paintedMetal).box(.597,height+.073,.082,centre,1.927,.094,NZ);
+    sign(look,chunk,'inn',x+centre*Math.cos(yaw)+Math.sin(yaw)*d,y+1.927,
+      z-centre*Math.sin(yaw)+Math.cos(yaw)*d,yaw,.547,1.547);
   }
   if(trade==='radio') {
     g.at(-1.967,0,0);bus(g,r,w-3.932,h,phone);g.pop();

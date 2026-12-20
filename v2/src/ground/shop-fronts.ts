@@ -6,7 +6,7 @@ import type { Build, Part } from '../places/build';
 
 export type Fitting = 'ice' | 'winch' | 'heat' | 'pump' | 'bunks';
 
-type Trade = Fitting | 'wash' | 'tea' | 'station' | 'lockers' | 'freight' | 'rest' | 'freight-door' | 'radio' | 'pantry' | 'family' | 'paper' | 'route';
+type Trade = Fitting | 'wash' | 'tea' | 'station' | 'lockers' | 'freight' | 'rest' | 'night-desk' | 'freight-door' | 'radio' | 'pantry' | 'family' | 'paper' | 'route';
 export type Lease = readonly [x:number,y:number,z:number,trade:Trade,board?:string];
 // A centre lies on the surveyed wall and is independent of its paint.
 // Keep the mechanic's upstairs shutter, the open room behind the station
@@ -42,7 +42,7 @@ export const WORKROOMS: readonly Lease[] = [
   [-60,-5,101.75,'pump'], [-44,-5,94,'lockers'], [-52,-5,90,'pump'], [-52,-5,106,'freight'],
   [86,-20,70,'pump','transformer'], [77,-20,62,'winch'], [77,-20,78,'freight-door'],
   // Upper ward. Cloth screens and sidelight over the alley bunks.
-  [0,-30,-31,'rest'], [18,-30,-36,'bunks','tolet'], [6,-30,-44,'rest'],
+  [0,-30,-31,'rest'], [18,-30,-36,'bunks','tolet'], [6,-30,-44,'night-desk'],
   [-14,-30,-41,'pantry'], [-14,-30,-31,'pantry'], [-26.5,-30,-28,'rest'],
   [-7,-30,-38,'rest','hot-soup'], [-7,-30,-34,'pantry'],
   [56,-20,-30,'rest','laundry'], [72,-20,-30,'pump'], [65.5,-20,-20,'lockers'],
