@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T18:08:39.744745+00:00",
+  "updated": "2026-12-20T18:11:06.368286+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -804,10 +804,10 @@
         "Eighteen Steps"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "audit existing forms; remaster or extend",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainward-eighteen-steps",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -868,10 +868,10 @@
         "Eighteen Steps"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainward-eighteen-steps",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -932,10 +932,10 @@
         "Eighteen Steps"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainward-eighteen-steps",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -948,10 +948,10 @@
         "Eighteen Steps"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainward-eighteen-steps",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -964,10 +964,10 @@
         "Eighteen Steps"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainward-eighteen-steps",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -1572,10 +1572,10 @@
         "Throat's Foot"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "audit existing forms; remaster or extend",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bellmouth-works",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -1604,10 +1604,10 @@
         "Throat's Foot"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bellmouth-works",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -1652,10 +1652,10 @@
         "Throat's Foot"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bellmouth-works",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -1668,10 +1668,10 @@
         "Throat's Foot"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bellmouth-works",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -1732,10 +1732,10 @@
         "Throat's Foot"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bellmouth-works",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -26852,6 +26852,26 @@
     }
   ],
   "packs": [
+    {
+      "name": "Bellmouth Maintenance Works: Throat’s Foot canonical modules",
+      "desc": "Five canonical L7 decorative maintenance models: split pipe brace, static platform, weathered warning plate, open rain gutter and cable cover. Ten deterministic near/mid GLBs, 30,214→16,902 tris, all native and Khronos passes; 13 slot probes, pipe bore, three cable cavities and gutter depth 151mm. Static fictional art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-bellmouth-works",
+      "status": "canonical target remaster / source checkpoint",
+      "preview": "previews/ultra-bellmouth-works-1.webp",
+      "morePreviews": []
+    },
+    {
+      "name": "Rainward Eighteen Steps: canonical streetscape kit",
+      "desc": "Five exact levels 3–4 canonical targets: fan-paved curved landing, glazed roadside altar, bronze carp spout, woven dianthus flower basket, pierced-drain masonry buttress. Near/mid 63,842→30,412 triangles, 10 deterministic reimports and zero Khronos issues; actual 31 mm recessed joints and aperture controls. Static art.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainward-eighteen-steps",
+      "status": "canonical target remaster / source checkpoint",
+      "preview": "previews/ultra-rainward-eighteen-steps-1.webp",
+      "morePreviews": [
+        "previews/ultra-rainward-eighteen-steps-2.webp",
+        "previews/ultra-rainward-eighteen-steps-3.webp",
+        "previews/ultra-rainward-eighteen-steps-4.webp"
+      ]
+    },
     {
       "name": "Heron Line: Through-Tower Station canonical kit",
       "desc": "Five exact remaining Through-Tower Station L1–2 targets: detailed rail carriage with window band and modeled bogies, bench, ballast, decorative signal and staircase. Ten deterministic native-verified near/mid GLBs, 78 geometry controls and 30 matching track seam points per tier; Khronos zero errors/warnings, two NPOT image infos. Static art, not operational rail or city integration.",
