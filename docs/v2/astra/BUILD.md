@@ -80,6 +80,16 @@ Fei’s recording at Herbalists’ Court sends you to the old switchboard. At th
 
 [Try the tuning dial and hear Wai](https://nine-dragon-field-notes.raynos.chatgpt.site/#switchboard) or [check the full in-game route](AUDIO.md#still-ringing). The journal uses the two first takes and the same five signal levels. In the game, recording earns eight coins. Leave and come back. The light stays green, the needle stays on the station and Wai will repeat the address.
 
+## The night desk
+
+Walk behind the shared kitchen in Taiping Ward. The inn sign hangs between the two windows. Two envelopes stick out of the mail slots. Count the keys to the right of the bell. The desk is scenery and the fighting lane stays open.
+
+![The inn’s check-in window, with twelve letter boxes and nine tags on the brass hooks.](photos/night-desk.webp)
+
+The key shelves and letter boxes adapt the original dimensions in Foundry’s [Returning Home pack](https://github.com/Raynos/nine-dragon-clean-room/tree/42fc87889f5a51af0fadd69b2443d25d9bd032b7/art/nine-dragon-catalogue/packs/ultra-returning-home). The [desk](../../../v2/src/cityscape/night-desk.ts) uses the existing street mesh and materials. The two mail banks each have six doors, with the cases recessed into the wall. Each teak shelf has five hooks and three fobs. The bell and book spines fit within 18.4 cm of the wall. The desktop model uses 2,976 triangles. The phone version keeps the mail, slips and key tags in 584 triangles. The sign uses the existing atlas.
+
+On Dentist Row, look through the glass and find the drawer pulls beside each chair. A drawing error had placed twenty cabinets 36 metres from the surgeries and their worktops 32 metres away. The [photograph pairs](https://nine-dragon-field-notes.raynos.chatgpt.site/#changes) show the pieces in the fight lane and back beside the dental chairs. The [geometry check](../../../v2/tests/stack-ward-dentist.test.ts) measures both worktops in each of ten surgeries on both detail settings.
+
 ## Sixty metres below the Square
 
 At Gauge Yard, look up the Dry Channel. If you came through the stair, turn back to see how far the channel fell. The brass skirting drops six metres under Valve Bridge. The last flood left a level stain across the grilles. Follow it uphill until it meets the ground.
@@ -119,7 +129,7 @@ The speech package has 823 scripted lines with two recorded takes each and timin
 
 ## Reproduce
 
-All 2,970 tests in 205 files passed on a clean archive of `d127cc40`. The harness found recordings for all 823 lines. The suite includes both chapter routes, the kitchen switchboard, the vent pursuit and the [shelf and shutter camera checks](PHYSICS.md#beneath-the-shelves-on-eighteen-steps).
+All 2,996 tests in 209 files passed on a clean archive of `a1093324`. The harness found recordings for all 823 lines. The suite includes both chapter routes, the kitchen switchboard, the vent pursuit and the [camera checks under the stairs](PHYSICS.md#under-the-stairs).
 
 From the repository root, use the existing pnpm install and the following checks. Browser captures require Chrome and Playwright. The individual reports give the route, revision, viewport and limitations of each measurement.
 

@@ -84,6 +84,42 @@ I replayed four short turns with the recorded feet, yaw and pitch. Each turn ran
 
 The camera also hid the Courier less often, from 681 to 228 of the 2,934 samples. Gate Hall still has a tight turn with 17 consecutive hidden samples in the worst offset. Three new checks in [the camera suite](../../../v2/tests/stack-camera.test.ts) fail on the old camera. All 18 checks pass with the fix.
 
+## Under the stairs
+
+At Gate Hall the stair rises over the Courier’s shoulder. A downward view used to send the lens straight into the underside of the steps. On open ground beside the boiler yard the green cabinet caught the camera as the player turned. In `68d4005e` the shoulder drops when the player looks down under a low ceiling. In `a1093324` the camera checks for obstacles one body width beyond the right shoulder in landscape. The camera eases sideways at up to 3.15 m/s. An immediate collision still takes priority. The player keeps control of the direction of travel.
+
+![The Courier stays visible as the lens draws away from the green cabinet.](photos/boiler-yard.webp)
+
+### What changed on the recorded turns
+
+I replayed the four turns above against the same street geometry, swapping only the camera code from `98319a50` to `a1093324`. The table counts samples where the lens came close enough for the game to hide the Courier. The counts include the initial extension of the spring.
+
+| Turn | Samples | Earlier | Revised | Longest hidden stretch after |
+|---|---:|---:|---:|---:|
+| Empty flat | 612 | 59 | 21 | 2 |
+| Rolling shutter | 927 | 49 | 27 | 3 |
+| Clinic | 729 | 18 | 18 | 2 |
+| Gate Hall | 666 | 102 | 15 | 2 |
+| Total | 2,934 | 228 | 81 | 3 |
+
+At Gate Hall the longest stretch fell from 17 consecutive samples to two. Neither version put the centre of the lens within 4.5 cm of a camera-only obstacle on these turns. The [walking tests](../../../v2/tests/stack-camera.test.ts) repeat both approaches at 30 and 60 Hz, on three screen shapes and at three body offsets. The [post test](../../../v2/tests/camera.test.ts) checks how quickly the shoulder moves and returns.
+
+### Check against the rest of the chapter
+
+For a separate check I fed both cameras the same recorded feet, yaw, pitch and frame times. I opened the five district gates in the replay fixture so later footsteps could pass through. I skipped films, dialogue, rides, pauses, hit stop and frame gaps over 200 ms. I held movement input, omitted shake and let the spring settle after each gap. For landscape I projected a second phone trace at 844 × 390. These are controlled motion samples using the station fixtures at rest. Live fights, train positions and the timing of a player's turns can differ.
+
+| View | Samples | Earlier hidden | Revised hidden | Longest stretch before → after |
+|---|---:|---:|---:|---:|
+| Desktop, 16∶10 | 55,650 | 267 | 65 | 31 → 13 |
+| Phone, portrait | 27,684 | 31 | 31 | 9 → 9 |
+| Phone, landscape | 27,848 | 298 | 79 | 25 → 10 |
+
+The lens itself stayed clear in all three replays. A separate straight ray from 1.45 m above the feet to the lens still crossed scenery in 31 desktop and five landscape samples on both versions. Two turns to try by hand are the Station rail and the narrow Vein passage. Listen for footsteps and check whether the nearest enemy or exit gets lost when the camera pulls in.
+
+### Shop and window roofs
+
+The 79 projecting shop hoods now share their width and mount with the camera. The same high turn crossed the lower lip 2,978 times in 27,735 samples before `9d49db92` and zero times after. The rest house had a second residential balcony drawn across its ground-floor windows. The flats now start one floor above the counter. One window roof yielded to the stair clearance rule. The other 94 have room for the shoulder under their frames. The window test sampled 39 standing positions, both turns, three screen shapes and 43 frames per turn. None of the 10,062 views crossed the sloping sheet or hid the Courier after the spring settled. Some roofs are well above a walkable floor. The sample covers the accessible approaches.
+
 ## Pursue Ma in portrait
 
 On a clean `d127cc40` build in Chrome 157 at 402 × 874 with sound, the pilot spared Han and Hawk, pursued Ma, made the broadcast and finished the story at 1,601.27 game seconds. Three defeats. After the last train the Courier walked another 866.35 m around West Market. The run covered 1,801.20 game seconds and 1,814.38 elapsed seconds. There were no browser errors or rescues.
