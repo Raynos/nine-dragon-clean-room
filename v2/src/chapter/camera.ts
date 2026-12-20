@@ -14,6 +14,7 @@ import { ARRIVAL, ARRIVAL_SPEECH, FILMS, LUNCH, SLEEVE, CHECK } from './directio
 import { EVICTION, MARKS, KNIFE, SHEET } from './ward-scenes';
 import { Negative } from './negative';
 import { NEGATIVE_CUT, SHUTTERS_CUT, UNDER_SCALES } from './pole-scenes';
+import { handoff } from './stair-hands';
 import { DeliveryProps } from './delivery';
 
 type Axis = readonly [number, number, number];
@@ -104,6 +105,7 @@ export class ChapterScenes {
       const now = p.actors(k, this.s.sound.audio.latency);
       g.chapter!.staged = now;
       const t = run.t;
+      if (this.id) handoff(this.id, t, run.score, now);
       const speaker = run.score.lines.find((l) => t >= l.t - .1 && t <= l.end + .12)?.who;
       const actor = speaker && speaker !== 'courier' ? this.s.town?.view.actor(speaker) : this.courier;
       const aim = run.score.shots[run.score.shotAt(t)]?.frame[0];
