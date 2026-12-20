@@ -6,6 +6,9 @@ import { streetArcade } from './street-arcade';
 import { rng } from './rng';
 import { STREET, STAIR_BEND, STAIR_MAIN, TEA_BLADE, SKY_BRIDGES, PIGEON_ARCADE, BLUE_TOWEL } from './street-plan';
 
+// Short bracket keeps the third window in view from the rail and street.
+export const WASH_SIGN = ['kowloon-red', -93.496, 10.963, 1, 3.14, .223] as const;
+
 const RUST = 0x903729, DARK = 0x433c32, SILVER = 0x999181;
 type Face = 1 | -1;
 const atWall = (out: Face) => out === 1 ? STREET.left : STREET.right;
@@ -54,7 +57,10 @@ function windowBay(look: Look, chunk: KitChunk, g: Geo, out: Face, x: number, y:
       .at(0, h + 0.19, 0.293, 0, 0.165).box(width + 0.46, 0.043, 0.65).pop();
   }
   g.pop();
-  chunk.add('pane', xform(x, y + Y, wall + out * (.109-setback), yaw, width, h, 1), seed, { data: [width, h, n, 0.025] });
+  // A drawn shade cuts the white glare immediately behind Shan's marker.
+  // Keep both bulbs on. The existing pane material reads .5 as a dim room.
+  const wash = out === 1 && Math.abs(x-BLUE_TOWEL.x) < .1 && y > BLUE_TOWEL.y;
+  chunk.add('pane', xform(x, y + Y, wall + out * (.109-setback), yaw, width, h, 1), seed, { data: [width, h, n, wash ? .5 : .025] });
   if (s.chance(0.46)) {
     look.lamp({ x, y: y + Y + h - 0.1, z: wall + out * 0.76, r: 1, g: 0.71, b: 0.43, power: s.range(7, 11), radius: 5.7 });
   }
@@ -132,23 +138,57 @@ function services(g: Geo, phone: boolean): void {
 /** The towel in the opening conversation hangs over the goods crossing.
  * Two bamboo poles hold the wash out from the windows. The stripes follow
  * the folds of the cloth rather than a flat card over the surface. */
-function washRack(g: Geo, cloth: Geo): void {
+function washRack(g: Geo, cloth: Geo, look: Look, Y: number): void {
   const { x, y, z } = BLUE_TOWEL;
+  // Warm strip under the sill. Tuck it behind a folded shade so the lamp
+  // grazes the blue thread and bamboo without competing with the gesture.
+  g.hex(0x425d54).surf(S.paintedMetal)
+    .box(1.381,.074,.411,x,10.391,-32.675)
+    .box(1.381,.108,.044,x,10.362,-32.459);
+  g.hex(SILVER).surf(S.bareMetal);
+  for (const dx of [-.526,.526]) g.box(.049,.106,.391,x+dx,10.45,-32.717);
+  g.color(2.901,1.753,.703).surf(S.emissive).box(1.21,.047,.11,x,10.325,-32.559);
+  look.lamp({x:x-.492,y:Y+10.23,z:-32.237,r:1,g:.724,b:.454,power:5.83,radius:2.291});
   for (const k of [0, 1]) {
     const a = x + k * 1.48, b = y + 0.67;
     g.hex(0x765237).surf(S.timber).tube([V3(a, b, -33.24), V3(a, b, -30.77)], 0.029, 8);
     g.hex(0x4a4741).surf(S.bareMetal).box(0.13, 0.64, 0.13, a, b - 0.24, -32.91)
       .tube([V3(a, b - 0.55, -32.86), V3(a, b, -31.98)], 0.016, 6);
-    for (const u of [-0.34, 0.34]) g.hex(0x974a25).surf(S.timber).box(0.041, 0.122, 0.045, a - 0.05, b, z + u);
+    for (const u of [-.34, .34]) {
+      const peg = z+u;
+      for (const side of [-1,1]) g.hex(0xc38643).surf(S.timber)
+        .at(a+side*.038,b+.036,peg,0,0,-side*.12).box(.023,.163,.037).pop();
+      g.hex(0x6f5141).surf(S.bareMetal).cyl(.022,.022,.052,6,a,b+.057,peg,'z');
+    }
+    // A folded towel goes over the rail. Its two layers meet at the
+    // crown. The lighter side catches the tube under the window sill.
+    const dye = k ? 0xc9b5a4 : 0x1588f2;
+    cloth.hex(dye).surf(S.cloth).grid(4,1,(u,v,o) => {
+      o.set(a+.038*Math.cos(Math.PI*u), b+.026+.036*Math.sin(Math.PI*u), z+.98*(v-.5));
+    },.13,.98,true);
     for (const flip of [1, -1]) {
       const bands = [0, 0.83, 0.864, 0.89, 0.914, 1];
       for (let i = 1; i < bands.length; i++) {
         const v0 = bands[i - 1], d = bands[i] - v0;
-        cloth.hex(i % 2 === 0 ? 0xf4e9c6 : k ? 0xc9b5a4 : 0x0871e8).surf(S.cloth).grid(19, i === 1 ? 7 : 1, (u, w, o) => {
+        const start = cloth.vertexCount, cols = 24, rows = i === 1 ? 7 : 1;
+        cloth.hex(i % 2 === 0 ? 0xf4e9c6 : dye).surf(S.cloth).grid(cols, rows, (u, w, o) => {
           const v = v0 + w * d, h = k ? 0.74 : 1.35;
           const billow = (0.067 * Math.sin(u * 19 + k - v) + 0.032 * Math.sin(u * 33 + 1.2) + 0.14 * Math.sin(v * 2.2)) * Math.sqrt(v);
           o.set(a + flip * 0.038 + billow, b + 0.026 - v * (h + 0.068 * Math.sin(u * 5) + 0.034 * flip), z + 0.98 * (u - 0.5) + v * v * 0.112);
         }, 0.98, d * 1.35, true);
+        // Follow the same folds on either side of the woven stripe. Keep
+        // the shadow in the trough when the street itself is in shade.
+        for (let j=start; j<cloth.vertexCount; j++) {
+          const u = (j-start)%(cols+1)/cols;
+          const v = v0 + (Math.floor((j-start)/(cols+1))%(rows+1))/rows*d;
+          const fold = Math.sin(u*19+k-v)*.247 + Math.sin(u*33+1.2)*.134;
+          const rim = Math.exp(-7.4*u)*(.46+.54*Math.sin(v*Math.PI));
+          const edge = 1-.23*Math.exp(-71*Math.min(u,1-u));
+          const l = (.911 - fold*Math.sqrt(v)*flip) * edge * (1-v*.18);
+          cloth.col[j*4] *= l + rim*2.3;
+          cloth.col[j*4+1] *= l + rim*.814;
+          cloth.col[j*4+2] *= l + rim*.54;
+        }
       }
     }
   }
@@ -157,7 +197,7 @@ function washRack(g: Geo, cloth: Geo): void {
 export function streetFronts(look: Look, chunk: KitChunk, g: Geo, small: Geo, cloth: Geo, Y: number): void {
   const phone = look.tier.name === 'phone', r = rng(0x7541);
   services(small, phone);
-  washRack(small, cloth);
+  washRack(small, cloth, look, Y);
   // By the decks and stairs the sashes are flush with the wall. Higher up,
   // separate bays cantilever over one another and the wiring in the street.
   for (const out of [1, -1] as const) {
@@ -206,7 +246,7 @@ export function streetFronts(look: Look, chunk: KitChunk, g: Geo, small: Geo, cl
   for (const [id, x, h, out, size, reach] of [
     ['wonton', -99.76, 4.07, 1, 1.49, 2.15],
     TEA_BLADE,
-    ['kowloon-red', -92.79, 9.83, 1, 3.74, 0.83],
+    WASH_SIGN,
     ['mahjong', -84.92, 7.68, -1, 3.68, 0.65],
     ['wanhinglung', -80.15, 5.71, 1, 2.86, 1],
     ['pharmacy', -73.36, 6.86, -1, 3.66, 1.13],

@@ -1,6 +1,6 @@
 # The first 40 metres · A realism pass for Covered Road
 
-20 December 2026 · [Graphics Maxx](GRAPHICS-MAXX.md#the-first-40-metres) · [Levels 1–6](LEVELS-1-6.md) · **Design only**
+20 December 2026 · [Graphics Maxx](GRAPHICS-MAXX.md#the-first-40-metres) · [Levels 1–6](LEVELS-1-6.md) · **First comparison built · remaining studies proposed**
 
 **Make the player look up, choose a window and find the way there.** Start with the reflection of a red sign on a wet slab. A gust pulls the steam aside. Laundry lifts and a bridge comes into view. Shan points out the blue towel. Even if the player takes the stairs before he speaks, they can see the towel from the opposite landing and the same shop through the rail below. That connection is the point of the extra realism.
 
@@ -11,6 +11,20 @@
 [Semichenko’s 20-second comparison](https://x.com/semichenkko/status/2134451442706497834) follows the same beats twice. Around 4–6 seconds, the overhead sign and wires give the high buildings a scale. At 8–10 seconds, headlights travel over the road and shop colours move across the cab. At 12 seconds the cat gives the eye a small, close subject. A train crosses at about 14 seconds. The last turn returns to the original sightline. The [author’s workflow](https://x.com/semichenkko/status/2134451644112728130) specifies a Blender Cycles render and a planned loop. It supplies no test of free movement or frame rate.
 
 In [our opening](https://nine-dragon-field-notes.raynos.chatgpt.site/blue-towel.mp4), the cat, reflected lettering, overhead crossing and Shan’s gesture already do much of that work. At 9–11 seconds the brightest thing beside the towel is the red sign. In the [boiler yard](photos/boiler-yard.webp) the steam reads clearly, but its edge barely describes the nearby metal. These are two places to improve how a light or a surface affects its neighbours. Keep Nine Dragon’s daylight, Traditional Chinese signs and busy streets.
+
+## The towel from the stairs
+
+Shan points out which window to look for. From the rail, the big red sign hid the answer completely. The replacement bracket is shorter and sits higher on the pier. A shaded strip under the sill lights the fabric. The poles, clothespins, folded edge and stripes meet at the same point in the physical street as in the shot. This keeps the original story, camera, voice timing and marker.
+
+| Before | After |
+| --- | --- |
+| ![The red sign beside the towel from Shan’s opening](photos/foundry/towel-before.jpg) | ![The blue towel sits clear of the red sign from the same lens](photos/foundry/towel-after.jpg) |
+| ![From the rail the sign blocks the window](photos/foundry/towel-1-before.jpg) | ![The towel and the two white stripes from the rail](photos/foundry/towel-1-after.jpg) |
+| [Phone shot](photos/foundry/towel-before-phone.jpg) · [Rail](photos/foundry/towel-1-before-phone.jpg) | [Phone shot](photos/foundry/towel-after-phone.jpg) · [Rail](photos/foundry/towel-1-after-phone.jpg) |
+
+These are fixed in-game comparisons with a dry street setting, a desktop WebGPU view and a landscape WebGL2 phone layout. The [visibility check](../../../v2/tests/render/covered-road.test.ts) casts rays across the cloth from the two camera endpoints, the street and the rail. The [opening checks](../../../v2/tests/chapter/arrival.test.ts) cover both performances and three frame shapes.
+
+The art branch also supplies a fringed green heron towel. Keep that one for a different home. The blue-striped laundry is a spoken clue. Changing its identity to use a more intricate model would weaken the scene.
 
 ## One route for every comparison
 

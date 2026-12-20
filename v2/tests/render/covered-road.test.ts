@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { Box3, Triangle, Vector3 } from 'three/webgpu';
+import { Box3, Ray, Triangle, Vector3 } from 'three/webgpu';
 import { Bot, rig } from '../bot';
 import { G_WORLD } from '../../src/core/physics';
 import { StackCity } from '../../src/ground/stack';
@@ -10,7 +10,8 @@ import { loftBeams } from '../../src/look/street-soffit';
 import { cage } from '../../src/look/loading-gate';
 import { kitchen, kitchenEnds } from '../../src/look/street-kitchen';
 import { repairShop } from '../../src/look/signal-shop';
-import { COVERED_ROAD, STREET } from '../../src/look/street-plan';
+import { WASH_SIGN } from '../../src/look/street-fronts';
+import { BLUE_TOWEL, COVERED_ROAD, STREET } from '../../src/look/street-plan';
 
 it('closes the west landing across its whole width, from both side drains to the crown', async () => {
   const square = new StackCity().builds.get('dragon-gate-square')!;
@@ -94,4 +95,19 @@ it.each(['phone','desktop'])('keeps the freight alley, chalk gate and station tu
   ]);
   expect(trim.pos.every(Number.isFinite)).toBe(true);
   expect(trim.triangleCount).toBeLessThan(6400);
+});
+
+
+it('clears the blue towel from both ends of the shot, the street and the stair rail', () => {
+  const [,x,y,,height,reach] = WASH_SIGN;
+  // Include both braces and the light box. Round the current ratio of
+  // the vertical three-character neon up to half the height.
+  const panel = new Box3(V3(x-.1,y-height/2-.07,STREET.left),
+    V3(x+.1,y+height/2+.07,STREET.left+reach+height*.5+.07));
+  for (const eye of [V3(-95.8,5.26,-25.4),V3(-95.1,5.03,-25.4),V3(-102,1.63,-28.5),V3(-96.3,7.21,-30.8)]) {
+    for (const dy of [-.57,0,.61]) for (const dz of [-.39,0,.39]) {
+      const aim = V3(BLUE_TOWEL.x, BLUE_TOWEL.y+dy, BLUE_TOWEL.z+dz);
+      expect(new Ray(eye,aim.sub(eye).normalize()).intersectsBox(panel)).toBe(false);
+    }
+  }
 });
