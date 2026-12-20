@@ -1,4 +1,5 @@
 import { expect, it } from 'vitest';
+import { teaCounter } from '../../src/cityscape/tea-wall';
 import { FACES, east, south } from '../../src/chapter/tea-layout';
 import { PROBLEMS } from '../../src/chapter/xiangqi';
 import { letteredTops, teaSetting } from '../../src/cityscape/tea-table';
@@ -32,4 +33,21 @@ it('sets the correct colour and piece face on every intersection used by the puz
     }
     geo.dispose();
   }
+});
+
+it('keeps the hob on the counter and the kettle on its brass ring',()=>{
+  const g=teaCounter();
+  expect(g.pos.every(Number.isFinite) && g.nor.every(Number.isFinite)).toBe(true);
+  expect(Math.max(...g.idx)).toBeLessThan(g.vertexCount);
+  expect(g.triangleCount).toBeLessThan(9000);
+  const centre:number[]=[], feet=new Set<string>();
+  for(let i=0;i<g.pos.length;i+=3) {
+    const dx=g.pos[i]+.25, dz=g.pos[i+2]-.46, y=g.pos[i+1];
+    if (Math.abs(y-.9)<.0001 && Math.abs(Math.abs(dx)-.345)<.0001 && Math.abs(Math.abs(dz)-.325)<.0001)
+      feet.add(Math.sign(dx)+'/'+Math.sign(dz));
+    if (Math.hypot(dx,dz)<.28) centre.push(y);
+  }
+  expect(feet.size).toBe(4);
+  expect(Math.min(...centre)).toBeCloseTo(.994,4);
+  expect(centre.filter(y=>Math.abs(y-1.035)<.0001).length).toBeGreaterThanOrEqual(96);
 });

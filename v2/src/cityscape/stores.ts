@@ -12,6 +12,7 @@ import { ENDGAMES, LATCH } from '../places/stack/storeroom';
 import { SQUARE_Y as BASE } from '../ground/atlas';
 import { Outfitters } from './outfitters';
 import { lettering, metalwork } from './fixtures';
+import { TeaWall } from './tea-wall';
 import { TeaSetting } from './tea-table';
 import { cacheModel } from './street-finds';
 import { IDLE_DIAL, KitchenBell, LINE_LAMP, setNeedle, switchboard } from './ward-phone';
@@ -58,18 +59,13 @@ function teaRacks(phone: boolean) {
     }
     g.pop();
   }
-  // Steam pipes, a bundle of drying flowers and a copper kettle.
+  // Steam pipes, teas drying above the kitchen.
   for (let i=0;i<8;i++) {
     const x = -66.85+i*.38, top=3.01+.12*Math.cos(i*.81);
-    g.hex(brass).cyl(.011,.011,3.76-top,5,x,(3.76+top)/2,-40.2);
-    g.hex(i%2 ? 0x977146 : 0x6c753a).cyl(.13,.03,.34,6,x,top-.12,-40.2);
-    g.hex(red).cyl(.084,.084,.045,6,x,top,-40.2);
+    g.hex(brass).cyl(.011,.011,3.76-top,5,x,top,-40.2);
+    g.hex(i%2 ? 0x977146 : 0x6c753a).cyl(.13,.03,.34,6,x,top-.32,-40.2);
+    g.hex(red).cyl(.084,.084,.045,6,x,top-.062,-40.2);
   }
-  g.hex(charcoal).box(1.4,.07,.66,-62.53,.94,-39.26);
-  g.hex(0xac6135).cyl(.17,.256,.21,18,-62.56,1.08,-39.23).cyl(.256,.147,.14,18,-62.56,1.25,-39.23);
-  g.hex(brass).cyl(.165,.165,.03,16,-62.56,1.34,-39.23);
-  g.hex(0xa36c3d).tube([V(-62.56,1.04,-39.4),V(-62.58,1.13,-39.52),V(-62.63,1.31,-39.6),V(-62.64,1.33,-39.68)],.04);
-  g.hex(charcoal).tube([V(-62.56,1.21,-39.4),V(-62.56,1.51,-39.39),V(-62.56,1.56,-39.23),V(-62.56,1.51,-39.06),V(-62.56,1.21,-39.07)],.022);
   return g;
 }
 
@@ -185,6 +181,7 @@ export class Stores {
   private readonly key: T.Mesh;
   private readonly room: T.Group;
   private tea?: TeaSetting;
+  private counter?: TeaWall;
   private readonly sets: { group: T.Group; pilot: T.Mesh }[] = [];
   private readonly tins: T.Mesh[];
   private readonly parcel: T.Mesh;
@@ -248,11 +245,15 @@ export class Stores {
     const visit=this.room.visible && log.flag('second-latch') && Math.abs(eye.y-BASE-1.5)<3 && near(eye,ENDGAMES,14);
     if (visit && !this.tea) {
       this.tea=new TeaSetting(this.phone,this.c.finds.table.next);
-      this.room.add(this.tea);
+      this.counter=new TeaWall(this.phone);
+      this.room.add(this.tea,this.counter);
     }
-    if(this.tea) {
-      this.tea.visible=visit;
-      if(visit) this.tea.setOut(this.c.finds.table.next);
+    if(this.tea && this.counter) {
+      this.tea.visible=this.counter.visible=visit;
+      if(visit) {
+        this.tea.setOut(this.c.finds.table.next);
+        this.counter.mark(this.c.finds.table,seconds);
+      }
     }
     this.door.position.z=LATCH.z+this.slide*2.35;
     this.door.visible=this.room.visible && this.slide<1;
