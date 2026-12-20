@@ -151,7 +151,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   // (after the rain: the stones are still wet, the sky is not)
   if (hand && !q.has('rain')) sound.wet = 0;
   // the street's people. In the game they know its foes, its folk and its quests (town/game.ts)
-  const town = peopled ? new Town({ scene: view.scene, camera: view.camera, sun: day && 'look' in day ? day.look.day : null, phys, tier, sound, rides, plans: who, ready: (p) => stream.ready(cellOf(p.x, p.y, p.z)) }) : null;
+  const town = peopled ? new Town({ shopCats: !!stack, scene: view.scene, camera: view.camera, sun: day && 'look' in day ? day.look.day : null, phys, tier, sound, rides, plans: who, ready: (p) => stream.ready(cellOf(p.x, p.y, p.z)) }) : null;
   await heads;
   const play = begin && new game.Play({ begin, town, scene: view.scene, camera: view.camera, place, hero, rides, cam, input, sound, q, view, dress: look2, lights: day && 'look' in day ? day : undefined, phone: tier.name === 'phone' });
   const subs = town && !play ? scenePage(NO_SCENES, () => town.said()) : null, folk = (k = 1) => {

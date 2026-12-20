@@ -19,7 +19,7 @@ import type { TownPlan } from './plan';
 import { StreetTalk, type Street } from './talk';
 import { TownView, type Crown, type Figure } from './view';
 
-export interface TownParts { scene: THREE.Scene; /** who is out of its sight is not drawn */ camera?: THREE.Camera; /** the look's day, where there is one */ sun?: Sunlight | null; phys: Physics; tier: { name: 'phone' | 'desktop' }; sound: PageSound; rides?: Rides; /** who lives where */ plans(): Promise<TownPlan[]>; /** is the city there, at this point? */ ready(p: Vec): boolean }
+export interface TownParts { shopCats?: boolean; scene: THREE.Scene; /** who is out of its sight is not drawn */ camera?: THREE.Camera; /** the look's day, where there is one */ sun?: Sunlight | null; phys: Physics; tier: { name: 'phone' | 'desktop' }; sound: PageSound; rides?: Rides; /** who lives where */ plans(): Promise<TownPlan[]>; /** is the city there, at this point? */ ready(p: Vec): boolean }
 export interface TownNow {
   hero: Vec; vel: Vec;
   /** on their feet, or on a ride */
@@ -63,6 +63,7 @@ export class Town {
   constructor(private readonly w: TownParts) {
     this.feel = footing(w.phys);
     this.view = new TownView(w.scene, w.tier.name, w.camera, w.sun);
+    if (w.shopCats) this.view.shopCats(w.phys, w.ready);
     this.talk = new StreetTalk(w.sound.street);
   }
   private start(): Promise<void> { return (this.planning ??= this.w.plans().then((all) => all.forEach((p) => this.add(p)))); }

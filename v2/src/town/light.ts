@@ -68,6 +68,16 @@ export class Shadows extends THREE.InstancedMesh {
     this.alpha.needsUpdate = true;
   }
 
+  /** A small oriented contact, shared with the street animals. */
+  patch(n: number, x: number, y: number, z: number, facing: number, width: number, depth: number, opacity: number): number {
+    if (n >= this.alpha.count || opacity < .005) return n;
+    const c = Math.cos(facing), s = Math.sin(facing);
+    this.pose.set(c * width, 0, s * depth, x, 0, 1, 0, y, -s * width, 0, c * depth, z, 0, 0, 0, 1);
+    this.alpha.setX(n, opacity);
+    this.setMatrixAt(n++, this.pose);
+    return n;
+  }
+
   /** A nearby actor's moving soles. The courier casts a real sun shadow,
    * so add just the soft occlusion at the root and skip a second silhouette. */
   feet(n: number, actor: Hero, courier = false): number {

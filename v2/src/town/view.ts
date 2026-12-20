@@ -3,6 +3,8 @@
 // quests' own people come first and keep a body of their own. What a body is made of comes from a worker (tailoring.ts).
 import * as THREE from 'three/webgpu';
 import { givesWay } from './clearing';
+import { AlleyCats } from './animals/cats';
+import type { Street } from './animals/footing';
 import type { Vec } from '../core/hook';
 import { angDiff, hash2, hashStr } from '../core/rng';
 import type { FacePose } from '../hero/anim/face';
@@ -223,6 +225,12 @@ export class TownView {
     if (lanes.length) { const f = new Freight(new Drones(lanes)); this.freight.push(f); this.group.add(f.mesh); this.fit(f.mesh); }
   }
   private readonly sails: ReturnType<typeof kites>[] = [];
+  cats: AlleyCats | null = null;
+  shopCats(city: Street, ready: (p: Vec) => boolean): void {
+    this.cats = new AlleyCats(city, ready, this.tier === 'phone');
+    this.group.add(this.cats.mesh);
+    this.fit(this.cats.mesh);
+  }
   readonly wings: Wings[] = [];
   readonly freight: Freight[] = [];
 
@@ -326,6 +334,7 @@ export class TownView {
     for (const l of this.lions) if ((l.mesh.visible = gap(l.where, eye) < FAR && this.inSight(l.where, 2.5))) l.draw(dt, yoursAt ?? eye, 0.6);
     for (const k of this.sails) k.userData.time.value += dt;
     for (const f of this.freight) { f.drones.tick(Math.min(dt, 0.05), yoursAt ?? eye); if ((f.mesh.visible = f.drones.far(eye) < FLIES)) f.draw(dt); }
+    if (this.cats?.frame(dt, eye, yoursAt ?? eye, go, danger, all)) n = this.cats.shadows(this.shade, n);
     for (const w of this.wings) {
       w.birds.tick(Math.min(dt, 0.05), yoursAt ?? eye, go, danger); w.draw();
       for (const b of w.birds.all) if (!b.up && n < SHADES && gap(b.pos, eye) < 45) this.shade.setMatrixAt(n++, this.m.compose(this.p.set(b.pos.x, b.pos.y, b.pos.z), this.q.identity(), this.s.set(0.2, 1, 0.2)));
