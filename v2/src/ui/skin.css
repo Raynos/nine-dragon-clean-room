@@ -35,7 +35,7 @@
 #game .low { position: absolute; left: 14px; right: 14px; bottom: calc(var(--safe-bottom) + 24px); display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
 #game .low > :empty, #game .words > :empty { display: none; }
 #game .words { display: contents; }
-#game .hint { padding: 8px 14px; color: #14191b; background: linear-gradient(#ffe2a0, var(--gilt)); border-radius: 3px; max-width: 330px; }
+#game .hint { padding: 5px 12px; color: #fff1cf; background: #14191bd9; border: 1px solid #ffe2a05c; border-radius: 5px; max-width: 320px; font-size: 15px; }
 /* (a round button's own picture, in the middle of a sentence) */
 #game .hint .icon { width: 20px; height: 20px; margin: -4px 1px; padding: 4px; vertical-align: middle; color: var(--text); background: #14191b; border-radius: 50%; }
 #game .bark { padding: 7px 13px; background: var(--glass); border-left: 3px solid var(--neon); max-width: 400px; font-weight: 500; font-size: calc(16px * var(--words)); text-align: left; } #game .bark.street { font-style: italic; background: #0d131699; border-color: var(--steel); } #game :is(.bark, .talk) b { display: block; font-size: 15px; color: var(--gilt); }

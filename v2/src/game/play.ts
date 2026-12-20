@@ -58,6 +58,7 @@ import { Game } from './game';
 import { Hints } from './hints';
 import { GameHud } from './hud';
 import { Keeper, settleIn } from './save';
+import { dressCourier } from '../hero/equipment';
 import { SWITCH } from '../places/stack/switch-house';
 import { SwitchHouse } from '../cityscape/switch-house';
 import { Shutters } from '../cityscape/shutters';
@@ -363,6 +364,11 @@ export class Play {
     const { cam } = this.s;
     this.rumble();
     setWet(this.s.sound.wet);
+    if (this.game.chapter) {
+      const { log, save } = this.game;
+      dressCourier(this.courier, save.gear, log.flag('shot'), log.flag('switch-clean'));
+      this.fightView.dressBow(save.gear);
+    }
     this.fightView.draw(this.game.fight.slowed(dt), cam);
     this.bossView.draw(this.paused ? 0 : this.game.fight.slowed(dt));
     this.lift.draw(this.game.time);

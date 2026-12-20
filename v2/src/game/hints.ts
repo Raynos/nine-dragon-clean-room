@@ -27,7 +27,7 @@ const HINTS: readonly Hint[] = [
   { id: 'aboard', touch: 'Stand still. The train goes by itself', keys: 'Stand still. The train goes by itself', when: (g) => goal(g) === 'ride' && g.riding && !g.atStop && !g.high, done: (_, s) => s.carried, most: 10 },
   { id: 'out', touch: (g) => `Your stop. The door is ${g.door}`, keys: (g) => `Your stop. The door is ${g.door}`, when: (g) => g.yourStop && goal(g) !== 'ride' && !!g.door, done: () => false },
   { id: 'doors', touch: 'Wait here. Step in when the doors open', keys: 'Wait here. Step in when the doors open', when: (g) => goal(g) === 'ride' && !g.riding && !g.high && (g.target()?.left ?? 99) < 12, done: (_, s) => s.carried },
-  { id: 'walk', touch: () => `${walks()}. Follow the yellow mark`, keys: () => `Click, then ${K('forward', 'left', 'back', 'right')} to walk and the mouse to look. Follow the yellow mark`, when: (g) => g.target() !== null, done: (_, s) => s.walked > 12 },
+  { id: 'walk', touch: walks, keys: () => `${K('forward', 'left', 'back', 'right')} move · Mouse look`, when: (g) => g.target() !== null, done: (_, s) => s.walked > 4, most: 5 },
   { id: 'walk-about', touch: walks, keys: () => `Click, then ${K('forward', 'left', 'back', 'right')} to walk and the mouse to look`, when: (g) => g.over, done: (_, s) => s.walked > 12 },
   { id: 'run', touch: 'Push the walking thumb right out to run', keys: () => `Tap and hold ${K('dodge')} to run`, when: (g, s) => s.walked > 25 && !g.fight.fighting && g.fight.hero.grounded, done: (_, s) => s.sprinted > 1, most: 9 },
 ];

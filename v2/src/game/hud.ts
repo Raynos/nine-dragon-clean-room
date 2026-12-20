@@ -246,7 +246,7 @@ export class GameHud {
       el.picks.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === box.pick && !touch));
     } else this.set('picks', '');
     // (one thing at a time: what is won or must be known goes before how to play)
-    const say = g.saying ?? this.overheard(), hint = this.paused || big || g.note || f.down ? null : this.hints.now;
+    const say = g.saying ?? this.overheard(), hint = this.paused || big || g.note || f.down || say || g.prompt ? null : this.hints.now;
     el.bark.classList.toggle('street', !g.saying);
     this.set('bark', say ? `<b>${say.name}</b>${say.text}` : '');
     this.set('hint', hint ? told(touch ? hint.touch : hint.keys, g) : '');

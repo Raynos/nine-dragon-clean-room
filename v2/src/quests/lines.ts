@@ -13,7 +13,7 @@ export const VOICES = {
   guard: { name: 'Line foreman', voice: 'Thirties. Low, focused, under strain.' },
   courier: { name: 'Courier', voice: 'Early twenties, could be anyone; low, dry and unhurried. Speaks little, means it. Light city accent.' },
   yeung: { name: 'Old Yeung', voice: 'Late seventies, thin and gravelly, a cough in it. Slow, proud, precise about stairs. Hong Kong accented English.' },
-  ling: { name: 'Siu Ling', voice: 'A girl of about fourteen, bright, quick and cheeky, always half out of breath. Very sure of herself.' },
+  ling: { name: 'Siu Ling', voice: 'Nineteen, bright, quick and cheeky, always half out of breath. Very sure of herself.' },
   ma: { name: 'Chief Engineer Ma', voice: 'Mid fifties, warm alto, calm as a good doctor. Tired underneath. Never raises her voice; pauses before hard things.' },
   seven: { name: 'Auntie Seven', voice: 'Sixties, smoky, flat and quick. Gruff on top, soft below. Says kind things as if they were complaints.' },
   pang: { name: 'Conductor Pang', voice: 'Fifties, round tenor, station-announcement diction that cracks when he is nervous. Dignified and easily alarmed.' },
