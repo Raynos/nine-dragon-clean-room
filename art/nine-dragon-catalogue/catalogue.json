@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T16:51:49.256408+00:00",
+  "updated": "2026-12-20T16:54:10.392819+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -22344,9 +22344,333 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-returning-home",
       "preview": null,
       "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-willow-lane-carpentry.pinned-trestle-bench",
+      "name": "pinned trestle bench",
+      "pack": "Willow Lane Carpentry: artisan fixtures",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Furnace Ward",
+        "West Market",
+        "Sparrow Town",
+        "Pile Forest"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-lane-carpentry",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-willow-lane-carpentry.scallop-pull-drawer",
+      "name": "scallop pull drawer",
+      "pack": "Willow Lane Carpentry: artisan fixtures",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Furnace Ward",
+        "West Market",
+        "Sparrow Town",
+        "Pile Forest"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-lane-carpentry",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-willow-lane-carpentry.profiled-timber-offcuts",
+      "name": "profiled timber offcuts",
+      "pack": "Willow Lane Carpentry: artisan fixtures",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Furnace Ward",
+        "West Market",
+        "Sparrow Town",
+        "Pile Forest"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-lane-carpentry",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-willow-lane-carpentry.wall-holdfast-rack",
+      "name": "wall holdfast rack",
+      "pack": "Willow Lane Carpentry: artisan fixtures",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Furnace Ward",
+        "West Market",
+        "Sparrow Town",
+        "Pile Forest"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-lane-carpentry",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-willow-lane-carpentry.bobbin-and-dowel-shelf",
+      "name": "bobbin and dowel shelf",
+      "pack": "Willow Lane Carpentry: artisan fixtures",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Furnace Ward",
+        "West Market",
+        "Sparrow Town",
+        "Pile Forest"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-lane-carpentry",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-rainworks-vessels.cloudbank-shoulder-jar",
+      "name": "cloudbank shoulder jar",
+      "pack": "Rain Works Vessels: decorated cistern and catchment props",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Rain Works",
+        "Water Tower Village",
+        "Rooftop Town",
+        "Pump Cathedral",
+        "Sky Docks"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainworks-vessels",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-rainworks-vessels.cross-sling-cedar-bucket",
+      "name": "cross sling cedar bucket",
+      "pack": "Rain Works Vessels: decorated cistern and catchment props",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Rain Works",
+        "Water Tower Village",
+        "Rooftop Town",
+        "Pump Cathedral",
+        "Sky Docks"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainworks-vessels",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-rainworks-vessels.egret-pour-basin",
+      "name": "egret pour basin",
+      "pack": "Rain Works Vessels: decorated cistern and catchment props",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Rain Works",
+        "Water Tower Village",
+        "Rooftop Town",
+        "Pump Cathedral",
+        "Sky Docks"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainworks-vessels",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-rainworks-vessels.lotus-eye-cistern-cover",
+      "name": "lotus eye cistern cover",
+      "pack": "Rain Works Vessels: decorated cistern and catchment props",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Rain Works",
+        "Water Tower Village",
+        "Rooftop Town",
+        "Pump Cathedral",
+        "Sky Docks"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainworks-vessels",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-rainworks-vessels.oxide-seam-barrel",
+      "name": "oxide seam barrel",
+      "pack": "Rain Works Vessels: decorated cistern and catchment props",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Rain Works",
+        "Water Tower Village",
+        "Rooftop Town",
+        "Pump Cathedral",
+        "Sky Docks"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainworks-vessels",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-pearl-court.fold-club-lantern-cradle",
+      "name": "fold club lantern cradle",
+      "pack": "Pearl Court: community gathering fixtures",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Dragon Gate Square",
+        "Taiping Ward",
+        "Temple Street",
+        "Sparrow Town",
+        "Cloud Terrace"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pearl-court",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-pearl-court.lotus-ash-vessel",
+      "name": "lotus ash vessel",
+      "pack": "Pearl Court: community gathering fixtures",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Dragon Gate Square",
+        "Taiping Ward",
+        "Temple Street",
+        "Sparrow Town",
+        "Cloud Terrace"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pearl-court",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-pearl-court.pearl-court-bulletin",
+      "name": "pearl court bulletin",
+      "pack": "Pearl Court: community gathering fixtures",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Dragon Gate Square",
+        "Taiping Ward",
+        "Temple Street",
+        "Sparrow Town",
+        "Cloud Terrace"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pearl-court",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-pearl-court.petal-post-pillar",
+      "name": "petal post pillar",
+      "pack": "Pearl Court: community gathering fixtures",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Dragon Gate Square",
+        "Taiping Ward",
+        "Temple Street",
+        "Sparrow Town",
+        "Cloud Terrace"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pearl-court",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-pearl-court.thirteen-line-game-stand",
+      "name": "thirteen line game stand",
+      "pack": "Pearl Court: community gathering fixtures",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Dragon Gate Square",
+        "Taiping Ward",
+        "Temple Street",
+        "Sparrow Town",
+        "Cloud Terrace"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pearl-court",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
     }
   ],
   "packs": [
+    {
+      "name": "Pearl Court: community gathering fixtures",
+      "desc": "Five original community props ×2 LOD: original notice pavilion prints, lotus ash vessel, folded paper lantern cradle, thirteen-line game stand and stools, ornate post pillar. 43,676→15,640 triangles, 10/10 independent Blender reimports and Khronos zero errors/warnings; wall shadow adjusted. Static, actual imported proof.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pearl-court",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-pearl-court-1.webp",
+      "morePreviews": []
+    },
+    {
+      "name": "Rain Works Vessels: decorated cistern and catchment props",
+      "desc": "Five distinct original static water vessels ×2 LOD, ceramic shoulders, corrugated metal barrel, real formed basin lip, rope cradle, pierced cover. All ten structural, embedded-image and reimport checks pass. Original painted/slip glaze and patina, actual native 1536px proof. Decorative vessels, no functioning plumbing.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rainworks-vessels",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-rainworks-vessels-1.webp",
+      "morePreviews": []
+    },
+    {
+      "name": "Willow Lane Carpentry: artisan fixtures",
+      "desc": "Five original independent workshop props ×2 LOD, authored timber grain and shaped joinery, pinned bench, scallop-pull drawer, cut profiles, decorative holdfast rack and bobbin/dowel shelf. Ten validated GLBs with finite normals/UVs and no zero-area triangles; independently grounded and wall-mounted as appropriate. Actual imported proof; static environment only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-willow-lane-carpentry",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-willow-lane-carpentry-1.webp",
+      "morePreviews": []
+    },
     {
       "name": "Returning Home: apartment entry props",
       "desc": "Three original static entry fixtures ×2 LOD, brushed metal mailbox bank, glazed fluted vessel with two actual radially folded umbrella meshes, figure-textured teak and brass wall shelf. 23,700→7,196 triangles, all six single-root Blender imports, native Three.js proof; medium 384px PBR maps. Nonfunctional locks/hooks/door, fictional labels.",
