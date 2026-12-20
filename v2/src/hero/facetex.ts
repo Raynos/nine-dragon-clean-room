@@ -54,7 +54,12 @@ export function faceTexture(m: HeadMarks, p: BodyParams, hair: { col: [number, n
     blob(sx * 0.07, 0.03, 0.014, 0.022, rgba(255, 190, 178, 0.5));
     // the socket's own shade: in the corner by the nose, and a little under the brow. Not over the lid: a dark lid is a tired eye.
     blob(sx * (m.ex - 0.013), m.ey + 0.004, 0.009, 0.011, rgba(186, 164, 172, 0.6));
-    blob(sx * (m.ex + 0.004), m.ey + 0.0125, 0.018, 0.005, rgba(214, 196, 196, 0.45));
+    blob(sx * (m.ex + 0.004), m.ey + 0.0125, 0.022, 0.009, rgba(185, 145, 137, 0.61));
+    blob(sx * (m.ex - 0.002), m.ey + 0.004, 0.027, 0.015, rgba(156, 122, 111, 0.275));
+    blob(sx * (m.ex + 0.014), m.ey + 0.0007, 0.009, 0.007, rgba(119, 83, 76, 0.45));
+    // The clear strip at the lid edge picks up sky. A wider, softer return
+    // on each side of the ridge lets the shape survive a small face map.
+    blob(sx * 0.01, m.ey - 0.011, 0.011, 0.024, rgba(175, 134, 122, 0.28));
     // under the eye: the hollow that runs out from the inner corner
     blob(sx * (m.ex - 0.005), m.ey - 0.0115, 0.015, 0.0065, rgba(184, 156, 168, 0.27 + 0.11 * old));
     blob(sx * (m.ex + 0.006), m.ey - 0.014, 0.014, 0.006, rgba(206, 182, 186, 0.3 + 0.1 * old));
@@ -128,9 +133,13 @@ export function faceTexture(m: HeadMarks, p: BodyParams, hair: { col: [number, n
   // lids: lash line above, a faint one below, the fold
   for (const sx of [1, -1]) {
     const upL = m.lidUp.map((q) => p3(q, sx)), loL = m.lidLow.map((q) => p3(q, sx));
-    line(upL, rgba(46, 26, 22, 0.77), 2.1 + 1.2 * p.sex, 0.76); line(loL, rgba(90, 50, 46, 0.37), 1.2, 0.7);
+    line(upL, rgba(39, 19, 15, 0.9), 3.7 + 1.4 * p.sex, 0.45);
+    line(upL, rgba(93, 61, 51, 0.48), 6.1 + 1.6 * p.sex, 1.82);
+    line(loL, rgba(104, 56, 40, 0.49), 2.95, 0.8);
+    line(loL.slice(1, -1).map(([u, v]) => [u, v + mm * 5.5]), rgba(151, 96, 87, 0.28 + 0.17 * old), 2.53, 1.16);
     for (let i = 1; i < m.lidUp.length - 1; i++) for (let k = 0; k < 3; k++) { const q = m.lidUp[i], t = i / (m.lidUp.length - 1); line([px(sx * (q[0] + (k - 1) * 0.0008), q[1]), px(sx * (q[0] + (k - 1) * 0.0008 + (t - 0.4) * 0.002), q[1] + 0.0016 + r() * 0.0012)], rgba(24, 14, 12, 0.7), 1); }
-    if (F.lidFold > 0.15) line(m.lidUp.slice(1, -1).map((q) => px(sx * q[0], q[1] + 0.0022 + 0.0026 * F.lidFold)), rgba(110, 70, 66, 0.3 + 0.4 * F.lidFold), 1.6, 0.8);
+    line(m.lidUp.slice(1, -1).map((q) => px(sx * q[0], q[1] + 0.0031 + 0.0015 * F.lidFold)),
+      rgba(87, 53, 42, 0.33 + 0.23 * F.lidFold), 2.64, 0.78);
   }
   // beard shadow
   const stub = male * (p.age < 17 ? 0 : 0.75 + 0.25 * r());

@@ -218,17 +218,38 @@ export function coatRing(B: Body, y: number, extra = 0): Ring {
   return { c: new Vector3(0, y, cz), q: ID_Q, rx: w, rz: f, rzb: b, n, v: y, s: y };
 }
 
+/** The seam sits at the nape, below the jaw even as the head turns.
+ * A scarf still wraps around the full standing collar underneath it. */
+export function neckLine(W: Wardrobe): number {
+  return W.B.rig.m.neckY + (W.courier ? -0.035 : W.out.scarf ? 0.03 : -0.015) * W.B.s;
+}
+
+export function dressRing(W: Wardrobe, y: number, extra = 0): Ring {
+  const { B } = W, s = B.s, sh = B.rig.m.shY + 0.03 * s;
+  if (y <= sh || W.out.scarf || W.courier) return coatRing(B, y, extra);
+  const top = B.rig.m.neckY + 0.03 * s;
+  const ring = coatRing(B, lerp(sh, top, Math.min(1, (y - sh) / (neckLine(W) - sh))), extra);
+  ring.c.y = y;
+  ring.s = ring.v = y;
+  return ring;
+}
+
 export function coatUpper(W: Wardrobe) {
   const { B, gear: g } = W, M = B.rig.m, s = B.s, c = W.out.coat, yb = beltY(B);
   const m0 = g.mark();
-  const shTop = M.shY + 0.03 * s, neckTop = M.neckY + (W.courier ? -.035 : .03) * s;
+  const shTop = M.shY + 0.03 * s, neckTop = neckLine(W);
   const ys: number[] = [];
   const n1 = Math.round(16 * B.q), n2 = W.courier ? 3 : Math.round(7 * B.q);
   for (let i = 0; i <= n1; i++) ys.push(lerp(yb - 0.05 * s, shTop, i / n1));
   for (let i = 1; i <= n2; i++) ys.push(lerp(shTop, neckTop, i / n2));
-  const rings = ys.map((y) => coatRing(B, y, W.courier ? -.022 * s * ss(shTop, neckTop, y) : 0));
+  const rings = ys.map((y) => dressRing(W, y, W.courier ? -.022 * s * ss(shTop, neckTop, y) : 0));
   // a stand collar with a turned edge
-  if (!W.courier) rings.push(coatRing(B, neckTop + 0.012 * s, 0.004 * s), coatRing(B, neckTop + 0.014 * s, -0.002 * s), coatRing(B, neckTop - 0.01 * s, -0.004 * s));
+  const band = (dy: number, dr: number) => {
+    const r = dressRing(W, neckTop, dr * s);
+    r.c.y = r.s = r.v = neckTop + dy * s;
+    return r;
+  };
+  if (!W.courier) rings.push(band(0.012, 0.004), band(0.014, -0.002), band(-0.01, -0.043));
   W.coat = { base: g.verts, nu: Math.round(34 * B.q), rows: rings.length };
   // how far the cloth stands off its cut: over the belt it blouses out in pleats; down the back it hangs in two or three long folds
   const puff = (y: number, a: number): number => {
@@ -241,8 +262,11 @@ export function coatUpper(W: Wardrobe) {
     mat: MAT.cloth, skin: (_r, _i, _a, p, o) => B.torsoSkin(p, o),
     col: (r, i, a, o) => {
       const under = ss(shTop - 0.10, shTop + 0.02, r.s!) * ss(0.85, 1, Math.abs(Math.sin(a)));
-      const k = (1 - 0.28 * under) * (i > rings.length - 3 ? 0.42 : 0.95 + 0.06 * Math.cos(a * 4));
-      o[0] = c.col[0] * k; o[1] = c.col[1] * k; o[2] = c.col[2] * k;
+      const col = !W.out.scarf && i === rings.length - 2 ? c.trim : c.col;
+      const k = (1 - 0.39 * under) * (i === rings.length - 1 ? 0.19 : 0.915 + 0.085 * Math.cos(a * 4));
+      const throat = ss(shTop, neckTop, r.s!) * ss(0.15, 0.9, Math.cos(a));
+      const shadow = !W.out.scarf && !W.courier ? 1 - 0.49 * throat : 1;
+      o[0] = col[0] * k * shadow; o[1] = col[1] * k * shadow; o[2] = col[2] * k * shadow;
     },
     disp: (r, _i, a) => puff(r.s!, a),
   });
@@ -253,7 +277,7 @@ export function coatUpper(W: Wardrobe) {
     const start = g.mark(), n = Math.round(B.q * 36);
     const rows = [[-0.006, 0.008, 0.4], [0.003, 0.007, 0.84], [0.016, 0.007, 0.94], [0.019, 0.006, 1],
       [0.0205, 0.005, 1], [0.0215, 0.003, 1], [0.021, -0.001, 0.54], [0.016, -0.01, 0.38], [-0.017, -0.032, 0.17]];
-    const collar = rows.map(([dy, dr]) => coatRing(B, neckTop + dy * s, dr * s));
+    const collar = rows.map(([dy, dr]) => band(dy, dr));
     g.tube(collar, n, { mat: MAT.cloth, skin: (_r, _i, _a, p, o) => B.torsoSkin(p, o),
       col: (_r, i, _a, o) => {
         const col = i === 4 || i === 5 ? c.trim : c.col;
@@ -274,8 +298,8 @@ export function coatUpper(W: Wardrobe) {
   const m1 = g.mark(), nt = Math.round(18 * B.q), wd = 0.015 * s, p = new Vector3(), sk = new Skin();
   const base = g.verts;
   for (let i = 0; i <= nt; i++) {
-    const t = i / nt, y = lerp(neckTop - 0.005 * s, yb + (W.out.sword && c.sash ? 0.027 : -0.02) * s, t), a0 = lerp(0.62, -0.5, Math.pow(t, 0.75));
-    const ring = coatRing(B, y), r = Math.hypot(ring.rx, ring.rz), da = wd / r;
+    const t = i / nt, y = lerp(neckTop - 0.003 * s, yb + (W.out.sword && c.sash ? 0.027 : -0.02) * s, t), a0 = lerp(0.62, -0.5, Math.pow(t, 0.75));
+    const ring = dressRing(W, y), r = Math.hypot(ring.rx, ring.rz), da = wd / r;
     let under = 0;
     for (let k = -1.5; k <= 1.5; k += 0.5) for (const dy of [-0.012, 0, 0.012]) under = Math.max(under, puff(y + dy * s, a0 + k * da));
     for (const [k, lift] of [[-1.25, 0.0005], [-1, 0.0035], [1, 0.0035], [1.25, 0.0005]] as const) {

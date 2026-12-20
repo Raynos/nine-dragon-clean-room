@@ -5,7 +5,7 @@
 // What they hold is part of their own mesh (skinned to the hand), so it costs no draw.
 import { Quaternion, Vector3 } from 'three/webgpu';
 import { Geo, MAT, Skin, type Ring } from './geo';
-import { beltY, coatRing, prism, type Outfit, type RGB, type Wardrobe } from './garments';
+import { beltY, coatRing, dressRing, neckLine, prism, type Outfit, type RGB, type Wardrobe } from './garments';
 import { hold, type GangRole } from './gang';
 import { lerp, ss } from './rng';
 import { basis } from './skeleton';
@@ -113,12 +113,12 @@ export function towel(W: Wardrobe) {
 
 /** Round metal buttons down the coat's lapped front edge. */
 export function buttons(W: Wardrobe) {
-  const { B, gear: g } = W, c = W.out.buttons, s = B.s, M = B.rig.m;
+  const { B, gear: g } = W, c = W.out.buttons, s = B.s;
   if (!c) return;
-  const yb = beltY(B), neckTop = M.neckY + 0.03 * s, p = new Vector3(), px = new Vector3(), n = new Vector3(), v = new Vector3(), sk = new Skin(), r = 0.0125 * s;
+  const yb = beltY(B), neckTop = neckLine(W), p = new Vector3(), px = new Vector3(), n = new Vector3(), v = new Vector3(), sk = new Skin(), r = 0.0125 * s;
   for (const t of [0.14, 0.32, 0.5, 0.68, 0.85]) {
     // (the edge's own line: garments.ts, coatUpper)
-    const y = lerp(neckTop - 0.012 * s, yb - 0.02 * s, t), a = lerp(0.62, -0.5, Math.pow(t, 0.75)), ring = coatRing(B, y), m0 = g.mark();
+    const y = lerp(neckTop - 0.012 * s, yb - 0.02 * s, t), a = lerp(0.62, -0.5, Math.pow(t, 0.75)), ring = dressRing(W, y), m0 = g.mark();
     g.ringPoint(ring, a, 0.004 * s, p); g.ringPoint(ring, a + 0.05, 0.004 * s, px);
     px.sub(p).normalize(); n.crossVectors(px, UP).normalize(); if (n.z < 0) n.negate();
     sk.clear(); B.torsoSkin(p, sk);
@@ -134,10 +134,10 @@ export function buttons(W: Wardrobe) {
  * closer across the chest. */
 function shoulderStrap(W: Wardrobe, c: RGB) {
   const { B, gear: g } = W, M = B.rig.m, s = B.s, yb = beltY(B), sh = M.shY + 0.03 * s;
-  const n = Math.round(26 * B.q), m = Math.round(8 * B.q);
+  const n = Math.round(26 * B.q), m = Math.max(6, Math.round(12 * B.q));
   const path: Vector3[] = [], hint: Vector3[] = [];
   const point = (y: number, a: number, lift: number, rise = 0) => {
-    const r = coatRing(B, y);
+    const r = dressRing(W, y);
     path.push(g.ringPoint(r, a, lift * s, new Vector3()));
     hint.push(new Vector3(Math.sin(a), rise, Math.cos(a)));
   };
@@ -149,7 +149,7 @@ function shoulderStrap(W: Wardrobe, c: RGB) {
   // Over the shoulder the normal turns up, then away down the back.
   for (let i = 1; i < m; i++) {
     const t = i / m, k = Math.sin(t * Math.PI);
-    point(sh + k * 0.65 * (M.neckY - M.shY), lerp(-0.53, 0.53 - Math.PI, t), 0.012, k * 4);
+    point(sh + k * 0.55 * (neckLine(W) - sh), lerp(-0.53, 0.53 - Math.PI, t), 0.008, k * 3.2);
   }
   for (let i = n; i >= 0; i--) {
     const t = i / n;

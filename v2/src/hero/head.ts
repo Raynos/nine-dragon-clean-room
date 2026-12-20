@@ -84,6 +84,13 @@ function sculpt(p: BodyParams, ex: number, ey: number, ez: number, R: number, yM
     d = smin(d, ell(ax, y, z, 0.043 * jw, -0.01, 0.008, 0.012, 0.028, 0.026), 0.016);
     const nk = 0.049 - 0.006 * p.sex + 0.004 * p.build + 0.003 * p.muscle;
     d = smin(d, cone(x, y, z, 0, -0.24, -0.036, 0, -0.022, -0.018, nk + 0.004, nk - 0.002), 0.022);             // neck
+    // The pair of sternomastoid ridges angle in from behind the jaw
+    // towards the collar bones. Keep the throat soft between them.
+    if (y < -0.02 && y > -0.16) {
+      const t = ss(-0.047, -0.136, y), angle = Math.atan2(ax, z + 0.024);
+      const ridge = (angle - lerp(1.36, 0.41, t)) / 0.18;
+      d -= (0.0025 + 0.0016 * p.muscle) * Math.exp(-ridge * ridge) * ss(-0.023, -0.062, y);
+    }
     d = smin(d, sph(x, y, z, 0, -0.092, 0.026, 0.006 + 0.007 * sexM), 0.016);                         // larynx
     // the cheekbone: its front under the eye's outer half, and the arch that runs back from it to the ear, where a face is widest
     d = smin(d, ell(ax, y, z, 0.038 + 0.002 * F.cheek, 0.026, 0.055, 0.02, 0.023, 0.021 + 0.002 * F.cheek), 0.018);
@@ -151,7 +158,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
   const p = B.p, F = p.face, rig = B.rig, id = rig.id, hk = rig.m.hk, q = B.q;
   const origin = rig.restPos[id.head].clone();
   const eyeW = rig.restPos[id.eyeL].clone().sub(origin).multiplyScalar(1 / hk);
-  const ex = eyeW.x, ey = eyeW.y, ez = eyeW.z, R = 0.0122;
+  const ex = eyeW.x, ey = eyeW.y, ez = eyeW.z, R = 0.01248;
   const old = ss(45, 78, p.age);
   const yM = -0.0185 - 0.002 * F.noseLen, zL = 0.0995, mw = 0.0235 * (1 + 0.1 * F.mouthWidth);
   const yBrow = ey + 0.0185 - 0.0015 * F.brow - 0.002 * old;
@@ -180,25 +187,31 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
   };
 
   // ---- columns: dense on the face, sparse behind
-  const nu = Math.max(24, Math.round((q >= 0.6 ? 98 : 72) * q / 2) * 2);
+  const nu = Math.max(28, Math.round((q >= 0.6 ? 98 : 72) * q / 2) * 2);
   // Keep the same number of columns, but spend more of a small mesh on
   // the eyes and lips. The cranium behind the ear needs far fewer.
-  const density = q < 0.6 ? 0.248 : q < 0.85 ? 0.307 : 0.352;
+  // Put the corners on the same anatomical landmarks at every resolution.
+  // Rounding a corner to a coarse longitude could move it by a centimetre,
+  // smear the lid into the temple and uncover the orb during a blink.
+  const thE = Math.atan2(ex, ez + R - ZC), half = 0.0143 * (1 + 0.067 * F.eyeSize);
+  const thIn = Math.atan2(ex - half, ez + 0.005 - ZC), thOut = Math.atan2(ex + half, ez + 0.0047 - ZC);
+  const aE = 0.5 * (thOut - thIn);
+  const innerCols = q < 0.6 ? 2 : Math.round(5.7 * q);
+  const lidCols = q < 0.6 ? (q < 0.4 ? 4 : 5) : Math.round(10 * q);
+  const jIn = nu / 2 + innerCols, jOut = jIn + lidCols;
   const thetaOf = (j: number) => {
-    const t = (2 * j) / nu - 1;
-    return Math.PI * (density * t + (1 - density) * t * t * t);
+    const k = Math.abs(j - nu / 2), side = Math.sign(j - nu / 2);
+    if (k <= innerCols) return side * thIn * (k / innerCols);
+    if (k <= innerCols + lidCols) return side * lerp(thIn, thOut, (k - innerCols) / lidCols);
+    const u = (k - innerCols - lidCols) / (nu - jOut);
+    return side * lerp(thOut, Math.PI, u * (0.49 + 0.51 * u));
   };
   const nearest = (theta: number) => { let b = 0, bd = 9; for (let j = 0; j <= nu; j++) { const d = Math.abs(thetaOf(j) - theta); if (d < bd) { bd = d; b = j; } } return b; };
-  // eye and mouth corners fall on columns
-  const rEye = Math.hypot(ex, ez + R - ZC), thE = Math.atan2(ex, ez + R - ZC), aE = (0.0138 * (1 + 0.1 * F.eyeSize)) / rEye;
-  let jIn = nearest(thE - aE), jOut = nearest(thE + aE);
-  if (jOut - jIn < 3) { jIn--; jOut++; }
-  const thIn = thetaOf(jIn), thOut = thetaOf(jOut);
   let jM = nearest(Math.atan2(mw, zL - 0.012 - ZC));
   if (jM - nu / 2 < 2) jM = nu / 2 + 2;
   const mwCol = Math.sin(thetaOf(jM)) * (zL - 0.012 - ZC) / Math.cos(thetaOf(jM)); // the half width the grid really has
   const young = ss(22, 12, p.age);
-  const hU = 0.00606 * (1 + 0.15 * F.eyeSize + 0.06 * young) * (1 - 0.13 * old), hL = 0.00484 * (1 + 0.09 * F.eyeSize), bandU = 0.017, bandL = 0.012;
+  const hU = 0.00642 * (1 + 0.138 * F.eyeSize + 0.06 * young) * (1 - 0.13 * old), hL = 0.00506 * (1 + 0.08 * F.eyeSize), bandU = 0.017, bandL = 0.012;
   /** Eye opening at a column: 0..1 across the eye, or -1 outside it. */
   const eyeT = (j: number) => { const jj = j > nu / 2 ? j : nu - j; return jj > jIn && jj < jOut ? (thetaOf(jj) - thIn) / (thOut - thIn) : -1; };
   const lidU = (t: number) => hU * Math.pow(Math.sin(Math.PI * Math.pow(t, 0.91)), 0.79);
@@ -275,7 +288,8 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
       // cavity: how open the sculpt is in front of the skin
       grad(x, y, z, N);
       const ao = clamp(0.5 * (sdf(x + N.x * 0.006, y + N.y * 0.006, z + N.z * 0.006) / 0.006 + sdf(x + N.x * 0.018, y + N.y * 0.018, z + N.z * 0.018) / 0.018), 0, 1);
-      col[3] = lerp(0.6, 1, Math.pow(ao, 0.8));
+      const throat = ss(-0.037, -0.075, y) * ss(0.051, 0.026, z) * ss(-0.064, -0.022, z);
+      col[3] = lerp(0.6, 1, Math.pow(ao, 0.8)) * (1 - 0.48 * throat);
       const Yv = P.y > YC - 1e-6 && Y > YC ? Y : P.y;
       P.multiplyScalar(hk).add(origin);
       g.vert(P, sk, theta * 0.09 * hk, Y * hk, MAT.face, col, uvU(theta), uvV(Yv));
@@ -312,7 +326,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
       prev = cur;
     }
   };
-  const lash = [tone[0] * 0.45, tone[1] * 0.29, tone[2] * 0.27, 0.62], wet = [tone[0] * 0.66, tone[1] * 0.42, tone[2] * 0.4, 0.5], inner = [tone[0] * 0.5, tone[1] * 0.2, tone[2] * 0.2, 0.35];
+  const lash = [tone[0] * 0.21, tone[1] * 0.145, tone[2] * 0.127, 0.53], wet = [tone[0] * 0.66, tone[1] * 0.42, tone[2] * 0.4, 0.5], inner = [tone[0] * 0.5, tone[1] * 0.2, tone[2] * 0.2, 0.35];
   for (const sgn of [1, -1]) {
     const j0 = sgn > 0 ? jIn : nu - jOut, j1 = sgn > 0 ? jOut : nu - jIn;
     const toEye = (hp: Vector3, out: Vector3) => out.set(sgn * ex - hp.x, ey - hp.y, ez - hp.z).normalize().multiplyScalar(0.003);
@@ -367,7 +381,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
       // a brown eye at night is nearly black, with a little colour toward its rim
       if (a <= 0.43) { const t = (a - 0.18) / 0.25, s = 0.68 + 0.7 * ((k * 7919) % 5) / 5; return [iris[0] * (0.4 + 0.42 * t) * s, iris[1] * (0.32 + 0.38 * t) * s, iris[2] * (0.32 + 0.58 * t), 1]; }
       if (a <= 0.51) return [0.023, 0.014, 0.012, 1];
-      const t = ss(0.55, 1.34, a); return [0.395 - 0.16 * t, 0.35 - 0.195 * t, 0.314 - 0.17 * t, 1];
+      const t = ss(0.55, 1.34, a); return [0.56 - 0.30 * t, 0.534 - 0.32 * t, 0.49 - 0.302 * t, 1];
     };
     sk.one(bone);
     const b0 = g.verts;
@@ -512,8 +526,9 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
     const part = 0.0031 * Math.sin(5.6 * theta - 0.83) + 0.0019 * Math.sin(10.4 * theta + 1.4);
     const front = 0.134 + rec - fringe - 0.01 * Math.cos(Math.min(a, 0.9) * 1.7) + 0.01 * ss(0.45, 0.85, a) * (1 - p.sex * 0.6)
       + (part - 0.0045 * G(theta + 0.08, 0.17)) * ss(1.04, 0.72, a);
-    const temple = cut ? front - 0.033 * ss(0.74, 1.055, a) + 0.0022 * Math.sin(theta * 7) : front;
-    const side = lerp(temple, cut ? 0.052 : style === 'long' ? 0.048 : 0.058, ss(cut ? 1.02 : 0.84, 1.22, a));
+    const root = front - (cropped ? 0.008 : 0.004) * G(theta - 0.19, 0.35);
+    const temple = root - (cut ? 0.032 : 0.024) * ss(0.68, 1.03, a) + 0.0022 * Math.sin(theta * 7);
+    const side = lerp(temple, cut ? 0.052 : style === 'long' ? 0.048 : 0.061, ss(cut ? 1 : 0.94, 1.22, a));
     const overEar = lerp(side, cut ? 0.086 : 0.071, ss(1.24, 1.46, a));
     return lerp(overEar, style === 'long' ? -0.1 : cut ? -0.018 : style === 'bun' ? -0.009 : -0.021, ss(1.75, 2.15, a));
   };
@@ -534,11 +549,15 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
       const low = hairline(theta) + 0.0015 * fbm(theta * 3.8, 1, 3, 2, 17) + (cards ? 0.0008 * ss(2.4, 1.6, Math.abs(theta)) : 0);
       const Y = lerp(low, Ytop, Math.pow(s, 0.9));
       cast(theta, Y, P); grad(P.x, P.y, P.z, N);
-      const clump = 0.8 + 0.3 * Math.abs(fbm(theta * 5, Y * 14, 5, 2, 23)) * 2 * ss(0.1, 0.5, s);
+      const ridge = Math.sin(19 * theta + 2.9 * Math.sin(Y * 22.3 + theta * 1.16));
+      const clump = 0.77 + 0.21 * ridge + 0.54 * Math.abs(fbm(theta * 5, Y * 14, 5, 2, 23)) * ss(0.1, 0.5, s);
       let th = T * ss(0, 0.31, s) * clump + 0.0015;
       if (gathered) {
         th += 0.0049 * G(Math.abs(theta) - 1.34, 0.31) * ss(0.6, 0.16, s);
-        if (cropped) th += 0.0055 * clump * ss(0, 0.36, s);
+        if (cropped) th += (0.006 + 0.009 * G(theta - 0.32, 0.74)) * clump * ss(0, 0.36, s);
+      } else if (cut) {
+        const front = G(theta - 0.14, 0.97) * ss(0, 0.28, s) * ss(1, 0.65, s);
+        th += (cut === 'parted' ? 0.0085 : 0.005) * clump * front;
       }
       if (style === 'long' && Y < 0 && !cards) th += 0.01 * ss(0, -0.06, Y);
       P.addScaledVector(N, th);
@@ -546,7 +565,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
         const d = Math.hypot(P.x, P.y - 0.109, P.z + 0.093);
         P.addScaledVector(N, 0.033 * ss(0.052, 0.019, d));
       }
-      const k = (0.65 + clump * 0.34) * (cards ? 0.74 : 1) * lerp(0.57, 1, ss(0, 0.26, s));
+      const k = (0.42 + clump * 0.62) * (cards ? 0.83 : 1) * lerp(0.44, 1, ss(0, 0.32, s));
       // The short fibres at the roots travel up from the hairline. The
       // second UV pair carries the distance from the edge in metres.
       const comb = (style === 'bun' ? Math.sin(theta) * 0.32 : cut === 'parted' ? (theta < -0.42 ? 0.22 : -0.32) : -0.17);
@@ -566,7 +585,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
   // ---- hair as locks: cards laid like roof tiles from the nape up, each a strip that follows the way the hair is
   // combed, lifts off the scalp and hangs when it is long. The shader cuts every card into strands of uneven length
   // (uv1: the card's number plus the place across it, and the place along it), so the hairline is ragged, not drawn.
-  if (cards && opts.hair) {
+  if (opts.hair && style !== 'bald') {
     const hc = opts.hair.col, r = rng(Math.round(p.height * 1000) + Math.round(p.age) * 131 + Math.round(p.skin * 97) + 7);
     const Ytop = YC + CAP * Math.PI / 2, na = q >= 0.6 ? 2 : 1;
     const BUN = new Vector3(0, 0.109, -0.093), WHORL = new Vector3(0.012, 0.178, -0.05);
@@ -621,7 +640,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
     };
     const old = thin > 0.5;
     const rowsH = Math.max(5, Math.round((gathered ? 10 : 13) * q)), per = (old ? 30 : 34) * q;
-    for (let i = 0; i < rowsH; i++) {
+    for (let i = 0; cards && i < rowsH; i++) {
       const s0 = i / rowsH, count = Math.max(old ? 8 : 4, Math.round(per * (1 - 0.82 * s0)));
       for (let j = 0; j < count; j++) {
         const theta = -Math.PI + ((j + (i % 2) * 0.5 + (r() - 0.5) * 0.7) / count) * Math.PI * 2, a = Math.abs(theta);
@@ -679,6 +698,22 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
         }
       }
     }
+    // Keep a few separate temple wisps even on the small heads. On
+    // foreground cuts the longer tufts follow the sweep across the part.
+    const wisps = q < 0.4 ? 11 : q < 0.6 ? 8 : Math.round((cut ? 16 : 27) * q);
+    for (let i = 0; i < wisps; i++) {
+      const a = (i + r() * 0.56) / wisps, theta = -1.195 + 2.39 * a;
+      const side = theta < -0.42 ? -1 : 1;
+      const temple = ss(0.65, 1.06, Math.abs(theta));
+      const stray = (cropped || cut === 'parted') && temple < 0.7;
+      const pull = style === 'bun' || cut === 'brushed';
+      lock(theta, hairline(theta) + (pull ? -0.006 : 0.009) + r() * 0.004, {
+        len: (stray ? 0.033 : 0.018) + r() * 0.014, width: (q < 0.6 ? 0.006 : 0.002) + 0.005 * r(),
+        nseg: q < 0.6 ? 2 : 4, grav: pull ? 0 : 0.23, lift0: 0.002, lift1: 0.0025 + r() * 0.003,
+        swell: stray ? 0.011 : 0.003, shade: 0.78 + 0.53 * r(), body: 0.86,
+        flow: (pt, out, t) => pull ? out.subVectors(BUN, pt) : out.set(side * ((1 - temple) * 0.84 + 0.09), -0.17 - t - 0.28 * temple, 0.43 - 0.72 * temple),
+      });
+    }
     // The front grows from a narrow off-centre part. A few groups of locks
     // break clear of the forehead. Short silver hairs frame the older cut.
     if (cut && q >= 0.6) {
@@ -719,7 +754,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
         });
       }
     }
-    const loose = Math.round((style === 'bun' ? 10 : style === 'long' ? 10 : cut ? 0 : 6) * q);
+    const loose = !cards ? 0 : Math.round((style === 'bun' ? 10 : style === 'long' ? 10 : cut ? 0 : 6) * q);
     for (let i = 0; i < loose; i++) {
       const back = r() < 0.6, theta = back ? (r() < 0.5 ? -1 : 1) * (2.2 + r() * 0.9) : (r() < 0.5 ? -1 : 1) * (0.9 + r() * 0.5);
       lock(theta, hairline(theta) + 0.004 + 0.01 * r(), { len: 0.02 + 0.03 * r(), width: 0.0013 + 0.0018 * r(), nseg: 3, grav: 0.7, lift0: 0.0015, lift1: 0.004 + 0.006 * r(), shade: 0.8 + 0.4 * r(),

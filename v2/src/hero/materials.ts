@@ -221,15 +221,17 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
     const wide = h(9.7).mul(0.6).add(0.45).mul(smoothstep(0.14, 0.2, h(3.9))).mul(vc.a).mul(smoothstep(start, start.add(0.14), v).mul(0.55).add(0.45)).mul(smoothstep(end, end.sub(0.35), v));
     const aa = fwidth(s).mul(0.83).add(0.02);
     const fine = smoothstep(wide.add(aa), wide.sub(aa), f).mul(smoothstep(start.sub(0.01), start.add(0.01), v));
-    const lump = smoothstep(float(0.98).sub(edge.mul(edge).mul(0.28)), float(0.66).sub(edge.mul(edge).mul(0.28)), v)
+    // Keep tuft tips feathery when individual fibres go below one pixel.
+    const teeth = d.a.sub(0.52).mul(0.28).add(d.b.sub(0.43).mul(0.064));
+    const lump = smoothstep(float(0.92).sub(edge.mul(edge).mul(0.32)), float(0.57).sub(edge.mul(edge).mul(0.32)), v.add(teeth))
       .mul(vc.a.mul(0.67).add(mix(float(0.143), float(0.37), smoothstep(42, 64, card)))).mul(smoothstep(1.04, 0.64, edge));
     const tips = smoothstep(1, 0.79, v);
     // At the edge of the undercoat, follow the texture's combed grain.
     // Let the roots emerge at different heights instead of a straight band.
     const shell = isHair.mul(smoothstep(-0.5, -0.92, c1.x));
-    const roots = v.add(d.a.sub(0.47).mul(0.008)).add(d.b.sub(0.5).mul(0.003));
-    const cover = smoothstep(-0.001, 0.006, roots);
-    m.opacityNode = mix(mix(float(1), cover, shell), mix(fine, lump, smoothstep(0.48, 1.25, fwidth(s))).mul(tips), isCard);
+    const roots = v.add(d.a.sub(0.49).mul(0.015)).add(d.b.sub(0.5).mul(0.005));
+    const cover = smoothstep(0.0005, 0.0084, roots);
+    m.opacityNode = mix(mix(float(1), cover, shell), mix(fine, lump, smoothstep(0.72, 2.31, fwidth(s))).mul(tips), isCard);
     base = base.mul(mix(float(1), h(2.33).mul(0.48).add(0.77), isCard.mul(smoothstep(0.93, 0.43, fwidth(s)))));
     base = base.mul(mix(float(1), d.a.sub(0.5).mul(0.38).add(1), isHair));
     m.alphaTest = 0.4; m.alphaToCoverage = true; m.side = THREE.DoubleSide;
@@ -245,6 +247,23 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
   }
   const Nf: any = perturb(N, st, d.xy.mul(2).sub(1), tab('bump'));
   const turn: any = dot(Nf, positionViewDirection).abs().oneMinus().clamp(0, 1);
+  if (o.face) {
+    // Side bounce from the shop window. Keep the half of the head that
+    // looks down and away from it cool, even when the sky fills the lane.
+    const bounce = smoothstep(-0.72, 0.89, dot(Nf, vec3(-0.647, 0.706, 0.284)));
+    const falloff = turn.mul(turn).mul(0.295).oneMinus();
+    const wrap = mix(vec3(0.63, 0.604, 0.63), vec3(1.139, 1.123, 1.104), bounce).mul(falloff);
+    base = base.mul(mix(vec3(1), wrap, isFace));
+    // The shop window crosses the sweep of the locks. The strand map
+    // breaks up each reflected band without more texture fetches.
+    const comb = d.a.sub(0.5);
+    const tilt = Nf.y.add(Nf.x.mul(0.236)).add(comb.mul(0.34));
+    const crest = smoothstep(0.246, 0.011, tilt.sub(0.48).abs());
+    const streak = smoothstep(0.195, 0.016, tilt.sub(0.69).abs());
+    const streaks = crest.mul(0.59).add(streak.mul(0.27)).add(turn.pow(2).mul(0.39));
+    const fibres = comb.mul(1.34).add(0.65).max(0).mul(isHair);
+    base = base.add(vec3(0.041, 0.047, 0.058).mul(streaks).mul(fibres));
+  }
   // (as much as a dark cloth's own colour again, and no more than that on a bright one: a red hem that doubled in the sun
   // burned like a lamp)
   const napK: any = float(CLOTH_FLOOR).div(dot(base, vec3(0.2126, 0.7152, 0.0722)).max(CLOTH_FLOOR));
@@ -292,14 +311,14 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
       const p: any = Nf.xy.sub(vec2(x, y)).div(vec2(w, h));
       return smoothstep(1, 0.12, dot(p, p));
     };
-    const sky = glint(-0.184, 0.148, 0.094, 0.074), warm = glint(0.224, 0.09, 0.058, 0.047);
+    const sky = glint(-0.185, 0.162, 0.112, 0.086), warm = glint(0.229, 0.074, 0.061, 0.051);
     const window = glint(-0.1, 0.21, 0.43, 0.145);
     // A small warm return from the ground rounds the skin on the shadow
     // side of a face. Keep the mouth, sockets and deep folds in shadow.
     const low = Nf.y.mul(-0.33).add(0.55).add(turn.mul(0.46));
     const tissue = base.mul(vec3(0.178, 0.113, 0.091)).mul(low).mul(vc.a).mul(inside).mul(isFace);
     const lower = glint(0.125, -0.209, 0.247, 0.163);
-    m.emissiveNode = (m.emissiveNode as any).add(vec3(1.91, 2.16, 2.28).mul(sky).add(vec3(0.77, 0.57, 0.35).mul(warm))
+    m.emissiveNode = (m.emissiveNode as any).add(vec3(1.63, 1.81, 2.12).mul(sky).add(vec3(0.77, 0.57, 0.35).mul(warm))
       .add(vec3(0.094, 0.111, 0.132).mul(window)).add(vec3(0.032, 0.014, 0.005).mul(lower))
       .mul(eye).add(tissue).mul(here));
   }
