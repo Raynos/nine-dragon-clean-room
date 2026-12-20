@@ -373,3 +373,17 @@ On the roofs the opposite problem was the number of variations. There were one t
 The first column is the lighting trial that became `e9535412`, the second includes `40b239ef`, the last adds the deck test. In all three runs the instrumented browser counted each object at 800 ms intervals. The p95 count fits both limits in the third run. Individual frames still reached 268 calls and 1.10M triangles. Chrome on a Mac cannot settle performance on an actual handset.
 
 The [image check](../../../v2/tools/bench-detail.mjs) submitted 2–9 covered parts again along with the complete street indices. At each of six positions, both portrait and landscape at DPR 2 matched the reference and repeat exactly. These 12 comparisons exercise the floor check and index selection. The rooftop packing uses the same path in both submissions.
+
+## Desktop with sound
+
+The [continuous desktop route](PHYSICS.md#1440--900-desktop-with-sound) at `d6fba8e6` used 1440 × 900 WebGPU in Chrome 157 on a Mac. The entry was `index-CofGmCAl.js`. All 1,002 audio samples were running, with 484 samples of speech. After launch it took 8.07 s to hand control to the driver. Some local tests and builds ran concurrently.
+
+| Frames sampled | Count | p95 interval | p99 interval | p95 draws | p95 triangles |
+|---|---:|---:|---:|---:|---:|
+| Whole run | 108,859 | 21.8 ms | 23.8 ms | 321 | 2,859,525 |
+| Street | 38,067 | 21.8 ms | 23.8 ms | 325 | 2,927,731 |
+| Fight | 21,226 | 22.4 ms | 24.2 ms | 314 | 2,076,884 |
+| Film | 35,415 | 21.8 ms | 23.7 ms | 306 | 2,299,227 |
+| Ride | 4,384 | 20.2 ms | 22.1 ms | 315 | 2,374,503 |
+
+The median interval was 16.6 ms. The longest was 44.8 ms at 256.98 s in Dragon Gate Square. No sampled interval exceeded 50 ms. Peak workload was 391 draws and 3,347,463 triangles. Geometry count rose from 1,174 to 1,451 during the visit to six districts. Browser heap rose from 1,065 MB to 1,112 MB and peaked at 1,133 MB. These are browser callback intervals and renderer counts. Display presentation, isolated GPU time and console performance remain unmeasured.

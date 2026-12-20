@@ -14,6 +14,16 @@ A map or radio pin keeps its selected place during a ride or the evacuation. Sto
 
 The opening cut used to spend the first walk/look hint while the HUD was hidden. A hint now spends its display time while it is presented, including after an opening, speech, banner or another interaction. The opening test holds back gameplay for eight simulated seconds and checks that the prompt still has its display time when controls return.
 
+## The chase out of Gauge Yard
+
+Choose to pursue Ma. The plume at the lower vent rises 25 metres to the red main. Open the valve and hold Jump in the steam. The umbrella brings you above the lip. Steer towards the landing, fold and cross to the pressure stair. If you prefer to walk, leave the plume and follow the repair stair through the works. Both routes reach Ma and his seal.
+
+The old guide sent the Courier on a 207.8 m walk to the upper landing as soon as the valve opened. It also showed the previous district’s remaining distance for the first moments of a new instruction. A run starting beside the copier logged three warnings during the pursuit, one on the way to West Market and one on the return to Dragon Gate Square.
+
+In `7d67aa60` the same local fixture marked 24.9 m at takeoff, reached the upper floor in seven seconds, and turned towards the seal. The test driver reached the station without a navigation warning. This is a controlled route, separate from the [uninterrupted desktop run](PHYSICS.md). A second test loads a save after the valve opens, checks the plume, visits the stair landings in order and takes the seal. A stationary control at Pipe Gate still produces a warning after twelve seconds.
+
+Run `pnpm v2:test tests/chapter/escape.test.ts tests/chapter/journey.test.ts` to check the route and both chapter endings.
+
 ## Reproduce
 
 Use the production build and exported open-gates save from the [save audit](STABILITY.md). The Chrome probe starts from controlled Continue locations, then walks and interacts with the real page. The controller tests use the current Stack collision and navigation, ordinary input and fixed starting locations. Unbriefed turn choices and hidden-room discovery time still need a human playtest.

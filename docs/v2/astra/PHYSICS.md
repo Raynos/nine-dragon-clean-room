@@ -51,6 +51,24 @@ The camera contact at 1,466.917 seconds was with the silk bolt at x = −88, z =
 
 On the same physical street with the same yaw and pitch, the old probe wanted to rise to 258.895 m. The new test sweeps the shoulder through 31 heights in 1 mm steps. At each height it checks both the predicted view and the moving lens. Both stay below 253.947 m with their lens volumes clear. The escape rule now checks for an actual overlap. The [regression](../../../v2/tests/stack-camera.test.ts) reproduces the geometry of the fight. A new uninterrupted phone run can still expose other camera angles.
 
+## 1440 × 900 desktop with sound
+
+Chrome 157 ran WebGPU from a clean save on `d6fba8e6`. The pilot spared Han and Hawk, pursued Ma and broadcast the order at the end of Forty Thousand. The ending appeared after 1,574.37 game seconds. The pilot got off at West Market, then repeatedly walked between the fork and platform for 983.05 m of accumulated travel. The run took 1,801.30 s in game and 1,814.27 s on the wall clock. Two defeats, no page errors and no rescue.
+
+| Probe | Frames | Episodes ≥ 0.2 game seconds |
+|---|---:|---:|
+| Capsule in fixed world or moving platform | 0 | 0 |
+| Capsule against foe | 246 | 6 |
+| Lens in fixed world, retained platform or shell | 0 | 0 |
+| Lens in a cut-away train part | 202 | 6 |
+| Lens in a seat movement envelope | 119 | 4 |
+| Lens in a camera-only obstacle | 50 | 2 |
+| Moving with the Courier hidden, without bow | 232 | 2 |
+
+The two camera-only contacts occurred on Eighteen Steps. Both lasted 0.25 game seconds. The first began at 776.017 s near the empty flat (50.332, 230.030, 77.042). The second began at 1,431.417 s during the escape (−28.919, 241.061, 74.615). The longest walking intervals with the Courier hidden and no bow lasted 0.43 s approaching the clinic and 0.28 s in Gate Hall. The separate [rendering record](PERFORMANCE.md#desktop-with-sound) includes all the slow frames.
+
+All five pilot warnings came on the last mission. In the sample before each warning the player had covered 58–67 m. The guide treated the floor above a newly opened vent as a long walk and carried old distances across changes of destination. See the [follow-up with a fresh guide at each turn](NAVIGATION.md#the-chase-out-of-gauge-yard). This log preserves the earlier behaviour.
+
 ## Reproduce
 
 Build and serve one production snapshot. The browser tool uses the game’s Stranger pilot from the opening frame. The driver supplies ordinary movement axes, the same action inputs as the game, and its usual camera controls. The journey lets dialogue lines finish, steers explicitly at boarding and broadcast prompts, and continues by train and on foot after the ending if it reaches the credits before 30 minutes. It runs until both the browser and the game clock have advanced by 1,800 seconds and the main story is complete.
