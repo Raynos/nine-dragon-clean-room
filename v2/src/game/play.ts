@@ -66,6 +66,7 @@ import { RACK } from '../places/stack/rack';
 import { StreetPower } from '../cityscape/power';
 import type { KitePhoto } from '../chapter/kite';
 import { WindLine } from '../cityscape/kite';
+import { GaugeYard } from '../cityscape/gauge-yard';
 import { Theatre } from '../cityscape/theatre';
 import { Tenants } from '../cityscape/tenants';
 import { Vein } from '../cityscape/vein';
@@ -163,6 +164,7 @@ export class Play {
   private readonly power: StreetPower | null;
   private readonly court: Court | null;
   private readonly scales: Scales | null;
+  private readonly gauges: GaugeYard | null;
   private readonly theatre: Theatre | null;
   private readonly tenants: Tenants | null;
   private readonly vein: Vein | null;
@@ -224,6 +226,7 @@ export class Play {
     this.scales = this.game.chapter && new Scales(scene, this.game.chapter.market);
     this.market = this.game.chapter && new Market(scene, phone);
     this.steps = this.game.chapter && new Steps(scene, phone);
+    this.gauges = this.game.chapter && new GaugeYard(scene, this.game.chapter, s.lights?.look.lamps);
     this.theatre = this.game.chapter && new Theatre(scene, this.game.chapter, s.lights?.look.lamps);
     this.tenants = this.game.chapter && new Tenants(scene, this.game.chapter);
     this.vein = this.game.chapter && new Vein(scene, phone, s.lights?.look.ctx.noise);
@@ -449,6 +452,7 @@ export class Play {
     this.scales?.draw(cam.eye, this.game.time);
     this.kites?.draw(cam.eye, this.game.time);
     this.tenants?.draw(cam.eye, this.scenes.player.main);
+    this.gauges?.draw(cam.eye, this.scenes.player.main);
     this.theatre?.draw(cam.eye, this.scenes.player.main);
     this.s.view.silk = this.game.chapter?.kite.completed ?? false;
     if (this.game.chapter) {
