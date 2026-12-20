@@ -1,6 +1,7 @@
 // Four different trades share the price of a market roof. Ramp and cloth
 // street descend from the station. The fishmongers' stair cuts back east
 // across the tanks to Ling. All numbers here are local, in metres.
+import { SILK_SPAN } from '../../core/canvas-roof';
 import { SQUARE_Y as F, world } from '../../ground/atlas';
 import type { Build } from '../build';
 import { FISH_PUMP } from './fish-pump';
@@ -175,7 +176,10 @@ function bolts(b: Build) {
   for (const [i, z] of BOLTS.entries()) {
     const y = clothY(z);
     // The dipped centre of each canvas sits below its two eaves.
-    b.screen([-92, -84], [F + y + 3.78, F + y + 5.02], [z - 3.9, z + .29]);
+    const { left, width, start, run, billow } = SILK_SPAN;
+    b.box('metal', [left, left + width], [F + y + 3.78, F + y + 5.02], [z + start, z + start + run + billow], {
+      soft: true, ghost: true, veil: true, canopy: { kind: 'silk', base: F + y, bolt: z },
+    });
     for (const x of [-91.31, -84.69]) {
       if (x > -90 && (z > 47 && z < 55)) continue;
       b.box('wood', [x - 0.602, x + 0.602], [F + y - 0.39, F + y + 2.52], [z - 2.292, z + 2.292], { ghost: true });

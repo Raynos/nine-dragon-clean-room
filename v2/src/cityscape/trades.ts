@@ -1,5 +1,6 @@
 // Each piece of stock is drawn on a level shelf, including the stands on
 // the way down. Local +Z is the customer side of a stall.
+import { SILK_SPAN } from '../core/canvas-roof';
 import * as THREE from 'three/webgpu';
 import { Geo, S, V3 } from '../look/geo';
 import { BARROWS, BOLTS, DRUMS, POSTS, clothY, rampY } from '../places/stack/market';
@@ -13,9 +14,7 @@ const rand = (i: number) => { const n = Math.sin(i * 31.784 + 0.427) * 839.207; 
 
 function shade(g: Geo, y: number, z: number, dye: number, phone: boolean) {
   const thread = (u: number, v: number, out: THREE.Vector3) => {
-    const sag = Math.sin(PI * u), crease = Math.sin(v * 13.7 + u * 1.84 + z);
-    out.set(-92 + u * 8, y + 4.997 - sag * (0.722 + 0.192 * crease + 0.109 * Math.sin(u * 4.761))
-      + 0.047 * Math.sin(v * 23.35) - v * 0.229, z - 1.77 + 3.87 * v + sag * 0.317);
+    out.set(SILK_SPAN.left + u * SILK_SPAN.width, y + SILK_SPAN.rise(z, u, v), SILK_SPAN.z(z, u, v));
   };
   g.hex(SILK[dye]).surf(S.cloth).grid(phone ? 8 : 14, phone ? 10 : 20, thread, 8, 3.7, true);
   for (const v of [0, 1]) {
@@ -30,7 +29,7 @@ function shade(g: Geo, y: number, z: number, dye: number, phone: boolean) {
 export function textiles(g: Geo, phone: boolean) {
   for (const [i, z] of BOLTS.entries()) {
     const y = clothY(z);
-    shade(g, y, z - 2.13, [3, 4, 5, 1, 3, 6, 4, 7, 2][i], phone);
+    shade(g, y, z, [3, 4, 5, 1, 3, 6, 4, 7, 2][i], phone);
     for (const d of BOTH) {
       if (d < 0 && z > 47 && z < 55) continue;
       g.at(-88 - d * 3.31, y, z, d * PI / 2);

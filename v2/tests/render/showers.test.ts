@@ -7,6 +7,9 @@ import { CARRIAGE } from '../../src/course/cars';
 import { StackCity, STREET } from '../../src/ground/stack';
 import { PLATFORMS } from '../../src/ground/stack-rail';
 import { shopApron } from '../../src/look/street-plan';
+import { BOLTS, clothY } from '../../src/places/stack/market';
+import { SQUARE_Y } from '../../src/ground/atlas';
+import { SILK_SPAN } from '../../src/core/canvas-roof';
 import { rainfall } from '../../src/world/weather';
 
 function reader(bytes: Uint8Array) {
@@ -15,6 +18,34 @@ function reader(bytes: Uint8Array) {
     return (bytes[k]*256 + bytes[k+1])/100;
   };
 }
+
+it('catches the shower on all nine silk spans, keeping open seams where the hems bow', () => {
+  const top = reader(catchment(new StackCity().drawBuilds()));
+  const centre = -87.875;
+  for (const z of BOLTS) {
+    const y = SQUARE_Y + clothY(z);
+    const middle = top(centre, z - 1.83);
+    expect(middle).toBeGreaterThan(y + 3.65);
+    expect(middle).toBeLessThan(y + 4.58);
+    expect(top(-91.875, z - 1.83)).toBeGreaterThan(middle + .32);
+    expect(top(centre, z + .53)).toBeLessThan(y + .6);
+  }
+  // Same row of the map, between the stitched edge and its straight tie.
+  const edge = BOLTS[0] + SILK_SPAN.start + .1;
+  expect(top(centre, edge)).toBeLessThan(256);
+  expect(top(-91.875, edge)).toBeGreaterThan(258);
+});
+
+it('shelters the exposed lip of each fabric shop awning in all four street orientations', () => {
+  const builds = new StackCity().drawBuilds();
+  const top = reader(catchment(builds));
+  const shades = builds.flatMap(b => b.marks.filter(m => m.kind === 'street-awning'));
+  expect(shades.length).toBeGreaterThanOrEqual(72);
+  for (const {at:[x,y,z], yaw, size} of shades) {
+    const d = size![2] * .75;
+    expect(top(x + d * Math.sin(yaw), z + d * Math.cos(yaw))).toBeGreaterThan(y - .4);
+  }
+});
 
 it('shelters the noodle stall, the Covered Road, the stair and each platform, leaving the gutter open', () => {
   const top = reader(catchment([...new StackCity().drawBuilds(), {parts: STREET.boxes}]));

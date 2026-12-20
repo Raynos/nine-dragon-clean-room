@@ -1,5 +1,6 @@
 // Working rooms. Each one has the counter and the two aisles from street-plan.
 // Local x runs along the counter, +z points out into the street.
+import { awningDrop } from '../core/canvas-roof';
 import { Geo, S, V3, xform, type KitChunk, type Look } from './index';
 import { HATCH_REACH, shopApron, type Trade } from './street-plan';
 import { shopFit, type Trade as Stock } from './wares';
@@ -20,7 +21,7 @@ const FIT: Record<Trade, { sign: string; stock: Stock | null; paint: number; coo
 export function awning(g: Geo, x: number, y: number, z: number, width: number, length: number, dye: number, stripe: boolean): void {
   g.at(x, y, z);
   const n = Math.ceil(width / 0.31), dx = width / n;
-  const point = (u: number, t: number) => V3(u, -0.22 * t - 0.105 * Math.sin(Math.PI * t) - 0.035 * Math.cos(6 * u), t * length);
+  const point = (u: number, t: number) => V3(u, awningDrop(u, t), t * length);
   g.surf(S.cloth);
   for (let i = 0; i < n; i++) {
     const a = -width / 2 + i * dx, b = a + dx, m = (a + b) / 2;

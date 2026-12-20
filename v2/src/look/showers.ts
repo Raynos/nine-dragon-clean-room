@@ -2,6 +2,7 @@
 // land on the market, catwalk and cellar stacked beneath it. The daylight
 // shadow map deliberately cuts through high roofs and can't answer this.
 import * as T from 'three/webgpu';
+import { canvasTop } from '../core/canvas-roof';
 import { CARRIAGE } from '../course/cars';
 import { CARS } from '../course/car-plan';
 import type { PlaceInput, PlacePart } from './place';
@@ -40,7 +41,7 @@ export function catchment(builds: readonly PlaceInput[]) {
   for (const b of builds) for (const p of b.parts as readonly (PlacePart & { veil?: true | 'fixed' })[]) {
     // Wide thin visibility stops stand for the fabric shop shades and train
     // canopies. Ignore invisible room bounds, handrails, wires and foliage.
-    if (p.ghost && !(p.veil && p.hy < .45 && Math.min(p.hx, p.hz) > .5)) continue;
+    if (p.ghost && !p.canopy && !(p.veil && p.hy < .45 && Math.min(p.hx, p.hz) > .5)) continue;
     if (p.hx < .14 || p.hz < .14 || p.shade === 'plant' || p.shade === 'folk') continue;
     const r = p.rot, m = r ? rotation.makeRotationFromQuaternion(q.set(r.x,r.y,r.z,r.w)).elements : null;
     const reach = (i: number) => Math.abs(m![i]) * p.hx + Math.abs(m![i+4]) * p.hy + Math.abs(m![i+8]) * p.hz;
@@ -53,7 +54,8 @@ export function catchment(builds: readonly PlaceInput[]) {
       for (let i = x0; i <= x1; i++) {
         const dx = metre(i) - p.x;
         if (Math.abs(dx) > hx || (p.drum && !m && (dx/hx)**2 + (dz/hz)**2 > 1)) continue;
-        const cm = Math.round((m ? exit(p, m, dx, dz) : p.y + p.hy) * 100), k = 2 * (j * SIZE + i);
+        const y = p.canopy ? canvasTop(p.canopy, p, dx, dz) : m ? exit(p, m, dx, dz) : p.y + p.hy;
+        const cm = Math.round(y * 100), k = 2 * (j * SIZE + i);
         if (cm <= data[k] * 256 + data[k+1]) continue;
         data[k] = cm >> 8;
         data[k+1] = cm & 255;

@@ -1,6 +1,7 @@
 // The grey kit: what a hand-written place (places/<district>/layout.ts) is built from. Every part is a box or a
 // drum with a shade that says what it is; `soft` parts are only seen, `ghost` parts only felt. Axes as in the
 // plan: x east, y up, z south. Nothing here chooses where anything goes.
+import type { CanvasRoof } from '../core/canvas-roof';
 import type { Anchor, Vec } from '../core/hook';
 import { turn, type BoxCol, type Quat } from '../core/physics';
 import { Rng } from '../core/rng';
@@ -17,13 +18,13 @@ export type Shade =
 export const LIT: ReadonlySet<Shade> = new Set<Shade>(['warm', 'dim', 'cold', 'jade', 'rose', 'glow', 'gold', 'lamp', 'tube', 'ember', 'sign']);
 const SEEN_PAST: ReadonlySet<Shade> = new Set<Shade>(['bars', 'rail', 'folk']);
 /** `home`: which call of homes() made it (Build.walls); `mark`: which set piece it stands in for (Build.marks) */
-export interface Part extends BoxCol { shade: Shade; drum?: boolean; veil?: boolean | 'fixed'; soft?: boolean; ghost?: boolean; home?: number; mark?: number }
+export interface Part extends BoxCol { canopy?: CanvasRoof; shade: Shade; drum?: boolean; veil?: boolean | 'fixed'; soft?: boolean; ghost?: boolean; home?: number; mark?: number }
 /** one call of homes(), so that a painter can draw it with better windows */
 export interface HomeWall { face: Face; u: Span; y0: number; rows: readonly string[]; h: number; back: number; seed?: number; mark?: number }
 /** a thing a painter has a model for: its middle on the floor, and which way its front looks (0 along +z, a quarter turn along +x) */
 export interface Mark { kind: string; at: P3; yaw: number; size?: P3; id?: string; recess?: number }
 /** `veil`: small, but the lens stops at it all the same, as at a large cloth: a lamp on a post that stops it already */
-export interface How { veil?: boolean | 'fixed'; soft?: boolean; ghost?: boolean; drum?: boolean; rot?: Quat }
+export interface How { canopy?: CanvasRoof; veil?: boolean | 'fixed'; soft?: boolean; ghost?: boolean; drum?: boolean; rot?: Quat }
 
 /** what colour the windows of a wall are, mostly: how far up to each */
 export type Tint = 'amber' | 'white' | 'red' | 'green' | 'mixed';

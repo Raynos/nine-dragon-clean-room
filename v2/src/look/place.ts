@@ -4,6 +4,7 @@
 // asks for; all of it lands in one chunk, so a whole District is a few dozen draws and is dressed before it is seen.
 //
 // The shapes below are the Build's own, written out here so the look does not import the places lane.
+import type { CanvasRoof } from '../core/canvas-roof';
 import * as THREE from 'three/webgpu';
 import { counter, crate, goods, longBench, packed, woodKind } from './wares';
 import { Geo, NX, NY, NZ, PX, PY, PZ, S, type SurfaceId } from './geo';
@@ -21,6 +22,7 @@ import type { Look } from './index';
 import { MESH } from './surface';
 
 export interface PlacePart {
+  canopy?: CanvasRoof;
   shade: string;
   x: number; y: number; z: number; hx: number; hy: number; hz: number;
   rot?: { x: number; y: number; z: number; w: number };

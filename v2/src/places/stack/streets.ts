@@ -35,7 +35,9 @@ export function pipes(b: Build, f: Face, lo: number, hi: number, y: number, heig
 export function awning(b: Build, f: Face, u: number, y: number, width: number, style = 0, reach = 1.75) {
   piece(b, 'street-awning', foot(f, u, y), yaw(f), [width, .45, reach], colours[style % colours.length]);
   // A player peering around the corner should see the camera move out from under the fabric.
-  b.on(f, 'cloth', [u - width / 2, u + width / 2], [F + y - .45, F + y], [0, reach], { ghost: true });
+  b.on(f, 'cloth', [u - width / 2, u + width / 2], [F + y - .45, F + y], [0, reach], {
+    ghost: true, canopy: { kind: 'awning', along: f.along, out: f.out },
+  });
 }
 /** Recessed shop with a real slab and space behind the counter. */
 export function shop(b: Build, f: Face, u: number, y: number, w: number, id: Trade, d = 3.45, recess = 0) {
