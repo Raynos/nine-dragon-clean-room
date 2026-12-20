@@ -56,5 +56,34 @@
     "sha256": "08e03caddc1ee617e8afdb6aafcc6f422c43fb0c91c13ef97f8486e1fbd4f332",
     "detail": 128,
     "width": 320
+  },
+  "station-soda": {
+    "ref": "1c7fd26ab93c79f03983858b1f515899b5c8cc96",
+    "target": "through-tower-station.platform-vending-cabinet",
+    "member": "packs/ultra-heron-soda-works-v2/heron-soda-works-v2-runtime.zip!models/through-tower-station.platform-vending-cabinet-mid.glb",
+    "sha256": "36e6996835409d07733e52239903cdf795a56256c19edceb62f0a05fdc62302b",
+    "omit": [
+      11
+    ],
+    "glow": {
+      "8": 0.46,
+      "9": 0.22,
+      "16": 0.24
+    },
+    "sizes": {
+      "7": 192,
+      "8": 256,
+      "9": 256,
+      "13": 156,
+      "16": 312
+    }
+  },
+  "station-seats": {
+    "ref": "1c7fd26ab93c79f03983858b1f515899b5c8cc96",
+    "target": "through-tower-station.carriage-bench",
+    "member": "packs/ultra-tide-shell-bench-v2/through-tower-tide-shell-bench-v2-runtime.zip!models/st04-tide-shell-bench-v2-mid.glb",
+    "sha256": "0f76bc21232fd4ab6231192084004e17802570e3a04cfaf2ada17d7250fd16a2",
+    "width": 384,
+    "detail": 128
   }
 }

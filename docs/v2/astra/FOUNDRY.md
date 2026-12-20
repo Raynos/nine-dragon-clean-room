@@ -44,6 +44,22 @@ The upgrade is easier to see from halfway up the hill. A shopkeeper has left the
 
 Skip the matching near versions. The aisle loses the extra small detail and benefits more from different stock. All five models together transfer **187,344 bytes** in place of 2,399,888 source bytes. The near batch draws only sites within 9 m on phone or 14 m on desktop with a 1 m buffer on exit. A failed transfer keeps simple stock in every slot. Leaving the area restores the full distant batch and closes the textures. The browser checks include a deliberately blocked transfer. The [test](../../../v2/tests/render/foundry.test.ts) also moves between groups and checks release.
 
+## Through-Tower Station · a place to wait
+
+| Before | After |
+| --- | --- |
+| ![Closed shutter and the edge of the repair shop](photos/foundry/platform-before.jpg) | ![Three molded seats and a lit drinks cabinet](photos/foundry/platform-after.jpg) |
+| ![Walking towards the ticket windows](photos/foundry/platform-1-before.jpg) | ![The waiting bay stays off the painted route](photos/foundry/platform-1-after.jpg) |
+| [Phone approach](photos/foundry/platform-1-before-phone.jpg) · [Front](photos/foundry/platform-before-phone.jpg) | [Phone approach](photos/foundry/platform-1-after-phone.jpg) · [Front](photos/foundry/platform-after-phone.jpg) · [Labels](photos/foundry/platform-2-after-phone.jpg) |
+
+**Use** the mid Heron Soda Works cabinet and Tide Shell three-seat bench against the closed shutter between the shortcut and the clock shop. The original cabinet's twelve different bottles, coin controls, Chinese labels and side graphic survive at street distance. The amber seat ties the cool cabinet to the brass frames. The legs and cabinet cast soft contact shadows on this deck only. A cool pool extends from the light box onto the concourse.
+
+**Change the placement.** The bench is catalogued for a carriage. The carriage has its own row, seated riders and moving doors. Keep those intact. The same seat mold in the transfer hall suggests a common transit operator. The machine and seats are scenery. The bench is a real landing. The drinks are not a new shop.
+
+**Pass over** the near variants. A single transparent pane replaces the source glass so the [printed labels](photos/foundry/platform-2-after.jpg) remain visible. The first light gave the upper shelf a white hotspot. The final pool uses a lower intensity and slightly rougher glass. Keep the existing ticket windows, fare signs and pendulum display.
+
+**Cost and checks** · The cabinet fell from 901,184 to 59,786 bytes and the bench from 514,508 to 68,078. The cabinet has 7,160 triangles, the seats 8,824. Both replace small silhouettes within 11 m on phones and 17 m on desktop. The [navigation check](../../../v2/tests/ground/stack.test.ts) tests the entire passenger lane and all three turns off it in the shipping format. The cabinet blocks movement independently of the art request.
+
 ## Updating an accepted prop
 
 1. Fetch `origin/art` and record its full commit. Compare the new asset, its variants, its placement contract and our previous reason for keeping or declining it.

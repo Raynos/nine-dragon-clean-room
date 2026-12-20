@@ -4,6 +4,7 @@
 import type { Look } from '../look';
 import { Geo, NY, PY, PZ, S, V3 } from '../look/geo';
 import { ARCH, SHED } from '../places/stack/trestle';
+import { WAITING } from '../places/stack/station-signs';
 import { signalCases } from './post-train';
 
 const BLACK = 0x191f21, IRON = 0x33413f, ENAMEL = 0x15695f, COPPER = 0xb48b5f;
@@ -166,6 +167,10 @@ function parcels(g: Geo, phone: boolean) {
 export function concourse(g: Geo, look: Look) {
   const phone = look.tier.name === 'phone';
   g.at(0, deck, 0);
+  // The cold cabinet also lights the floor, nearest seat and passers-by.
+  // Register once with the architecture so walking away can't add lamps.
+  look.lamp({x:WAITING.machine, y:WAITING.y+1.432, z:WAITING.frontZ+.536,
+    r:.673, g:.928, b:1, power:1.634, radius:1.73});
   canopy(g, look, phone);
   apron(g, phone);
   transfer(g);

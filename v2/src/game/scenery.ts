@@ -10,6 +10,7 @@ import { Steps } from '../cityscape/steps';
 import { Vein } from '../cityscape/vein';
 import { FloodArchive } from '../cityscape/archive';
 import { Evacuation } from '../cityscape/evacuation';
+import { Waiting } from '../cityscape/waiting';
 import { Ward } from '../cityscape/ward';
 import { Nearby, sphere } from '../cityscape/nearby';
 import type { Stage } from './play';
@@ -52,8 +53,11 @@ export async function scenery(stage: Stage, report: Report) {
   const archive = new Nearby(() => new FloodArchive(scene, phone), sphere(9, ARCHIVE.wai.y, -71, 41), wet);
   const evacuation = new Nearby(() => new Evacuation(scene, phone), sphere(clutch.x, clutch.y, clutch.z, 37));
   const ward = new Nearby(() => new Ward(scene, phone), sphere(27, 224, -9, 88));
+  const waiting = new Nearby(() => new Waiting(scene, phone), sphere(39.8, 256, 34.6, phone ? 31 : 51), wet);
   const sets = [court, yard, market, steps, vein, archive, ward];
   const update = (eye: Vec, time: number, escaping: boolean) => {
+    waiting.update(eye, time);
+    waiting.view?.update(eye, time);
     if (!phone) return;
     gate!.update(eye);
     for (const set of sets) set.update(eye, time);

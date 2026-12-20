@@ -45,6 +45,13 @@ describe('the walked stack', () => {
   });
   it('can load all named destinations from the actual shipped navigation format', async () => {
     const floors = unpack(pack(await bakeGround(city))), nav = new FlatNav(floors);
+    // The seating bay on the north wall keeps the passenger lane, both
+    // side entrances and the turn up to the platforms open. The cabinet
+    // must block a body even before the high-detail model arrives.
+    const deck = (x: number, z: number) => ({x, y: SQUARE_Y+5, z});
+    expect(nav.lineClear(deck(33,36.5), deck(53,36.5))).toBe(true);
+    for (const x of [36,45,53]) expect(nav.lineClear(deck(x,36.5),deck(x,33.74)), String(x)).toBe(true);
+    expect(nav.lineClear(deck(40.6,36.5), deck(40.6,34.67))).toBe(false);
     const atlas = atlasOf(city, floors);
     expect(atlas.wards).toHaveLength(31);
     expect(new Set(atlas.wards.map(w => w.id)).size).toBe(31);

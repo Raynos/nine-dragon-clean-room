@@ -26,9 +26,19 @@ export const HANGERS: readonly Hanger[] = [
     front:['car-shed',-P*.763,true], back:['train-street',P/2,false] },
 ];
 
+// In front of the closed shutter, between the shortcut at 36 and the
+// first display case of the clock shop. Local +z faces the concourse.
+export const WAITING = { y:255, seats:39.196, machine:40.601, seatZ:34.623, frontZ:34.67 };
+
 /** Keep the lens clear of the raised letters, lit arrows and lower tube.
  * These panels don't change the headroom available to a moving body. */
 export function stationSigns(b: Build) {
+  const { y, seats, machine, seatZ, frontZ } = WAITING;
+  b.box('metal', [machine-.448,machine+.448], [y,y+1.98], [frontZ-.398,frontZ+.398], { ghost:true });
+  // The full-width seat is a landing. The higher back only occupies the
+  // rear 11 cm. Both stay below the ticket window sightline.
+  b.box('metal', [seats-.812,seats+.812], [y,y+.451], [seatZ-.291,seatZ+.291], { ghost:true });
+  b.box('metal', [seats-.775,seats+.775], [y+.451,y+.94], [seatZ-.295,seatZ-.185], { ghost:true });
   for (const {x,y,z,w,h,yaw} of HANGERS) {
     const dx = Math.round(Math.sin(yaw)), dz = Math.round(Math.cos(yaw));
     const cx = x - dx * REVERSE/2, cz = z - dz * REVERSE/2;
