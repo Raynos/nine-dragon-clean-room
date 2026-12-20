@@ -6,8 +6,9 @@ import type { VariantId } from '../foes/variants';
 import { legs, point, role, world } from '../ground/atlas';
 import { vec } from '../ground/city';
 
+type Guard = KindId | Pick<DenFoe, 'kind' | 'variant' | 'perch' | 'rare'>;
 interface Wave {
-  name: string; level: number; guards: KindId[]; boss?: boolean; variant?: VariantId;
+  name: string; level: number; guards: readonly Guard[]; boss?: boolean; variant?: VariantId;
   /** Half-size of the trigger on the walkable plane. */
   width?: number; depth?: number; radius?: number;
 }
@@ -37,9 +38,10 @@ export function placeWave(g: Game, id: string, at: Vec, plan: Wave): Den {
     }
     return at;
   };
-  guards.forEach((kind, i) => {
+  guards.forEach((guard, i) => {
     const p = free(i, guards.length === 1 ? 0 : radius);
-    foes.push({ kind, at: p, facing: Math.atan2(at.x - p.x, at.z - p.z), variant: !i ? variant : undefined, boss: !i && boss });
+    foes.push({ at: p, facing: Math.atan2(at.x - p.x, at.z - p.z), variant: !i ? variant : undefined,
+      boss: !i && boss, ...(typeof guard === 'string' ? { kind: guard } : guard) });
   });
   return { id, name, level, box: post(at, width, depth), foes, callAt: free(0, Math.min(width, depth) - .7) };
 }

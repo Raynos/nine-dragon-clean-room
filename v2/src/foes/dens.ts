@@ -46,6 +46,21 @@ export class Dens {
   constructor(private fight: Fight, dens: readonly Den[]) { for (const den of dens) this.add(den); }
   add(den: Den): void { if (!this.live.has(den.id)) this.live.set(den.id, { den, foes: [], clearedAt: -Infinity, in: false, dead: new Set(), deadAt: 0, left: new Map(), first: true, engage: !!den.coming }); }
   has(id: string): boolean { return this.live.has(id); }
+  remove(id: string): void {
+    const d = this.live.get(id);
+    if (d) { this.empty(d); this.live.delete(id); }
+  }
+  /** A cleared camp saved on disk retains its cooldown and entrance. */
+  restore(id: string, remaining: number): void {
+    const d = this.live.get(id);
+    if (!d || d.in || d.den.once) return;
+    d.clearedAt = this.fight.time + remaining - (d.den.respawn ?? FOES.respawn);
+    d.first = false;
+  }
+  returnIn(id: string): number | null {
+    const d = this.live.get(id);
+    return d && !d.in && d.clearedAt > -Infinity ? Math.max(0, d.clearedAt + (d.den.respawn ?? FOES.respawn) - this.fight.time) : null;
+  }
   /** A distant work board can dispatch the next wave. Streaming and the
    * ordinary checks around an entrance still decide when it can appear. */
   prepare(id: string): void {
