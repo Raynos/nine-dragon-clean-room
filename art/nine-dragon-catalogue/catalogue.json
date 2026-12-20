@@ -26926,7 +26926,11 @@
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-taiping-ginkgo-bay-divider-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-taiping-ginkgo-bay-divider-v2-2.webp",
+        "previews/ultra-taiping-ginkgo-bay-divider-v2-3.webp",
+        "previews/ultra-taiping-ginkgo-bay-divider-v2-4.webp"
+      ]
     },
     {
       "name": "Needle & Elm · Eighteen Steps cobbler seat V2",
@@ -26951,7 +26955,8 @@
       "preview": "previews/ultra-swallow-crossing-gateway-v2-1.webp",
       "morePreviews": [
         "previews/ultra-swallow-crossing-gateway-v2-2.webp",
-        "previews/ultra-swallow-crossing-gateway-v2-3.webp"
+        "previews/ultra-swallow-crossing-gateway-v2-3.webp",
+        "previews/ultra-swallow-crossing-gateway-v2-4.webp"
       ]
     },
     {
