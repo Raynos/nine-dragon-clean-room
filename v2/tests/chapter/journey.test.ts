@@ -1,7 +1,9 @@
 import { expect, it } from 'vitest';
+import { MAIN } from '../../src/chapter/campaign';
 import { ESCAPE_CAR } from '../../src/chapter/escape';
 import type { Vec } from '../../src/core/hook';
-import { Keeper } from '../../src/game/save';
+import { G_WORLD } from '../../src/core/physics';
+import { Keeper, read, settleIn, write } from '../../src/game/save';
 import { Stranger } from '../../src/game/stranger';
 import { M } from '../../src/metrics';
 import { walk } from './walk';
@@ -23,9 +25,12 @@ function pad(s: Play): Stranger {
   return driver;
 }
 
-async function play(s: Play, opposite = false, keeper?: Keeper): Promise<Play> {
+async function play(s: Play, opposite = false, keeper?: Keeper, snapshots?: Map<string, string>): Promise<Play> {
   const freshDefense = !s.game.log.isDone('the-engineer') && !opposite;
-  let driver = pad(s), returned = false, rang = false;
+  if (snapshots) s.game.on(e => {
+    if (e.type === 'step' && e.quest.main) snapshots.set(`${e.quest.id}/${e.step.text}`, write(s.game.kept()));
+  });
+  let driver = pad(s), returned = false, returnedFromChoice = false, rang = false;
   const trail: { at: number; quest: string; step: string }[] = [];
   let last = '';
   for (let i = 0; i < 2400 / M.tick && !s.game.log.isDone('forty-thousand'); i++) {
@@ -70,6 +75,15 @@ async function play(s: Play, opposite = false, keeper?: Keeper): Promise<Play> {
     }
     game.tick(driver.hand, driver.look);
     driver.look.yaw += game.turned;
+    if (keeper && !returnedFromChoice && game.box?.now?.id === 'you.gates' && !game.log.flag('last-call')) {
+      expect(keeper.keep(game.kept())).toBe(true);
+      const pending = keeper.load()!;
+      pending.save.spot.at = settleIn(pending, s.nav);
+      expect(pending.save.quests.flags).toContain('open-gates');
+      s = await walk('quiet', pending.save);
+      driver = pad(s);
+      returnedFromChoice = true;
+    }
     if (keeper && !returned && escapePhase === 'steps' && hero.grounded && !game.fight.fighting) {
       const spot = escape.checkpoint;
       expect(spot).toBeTruthy();
@@ -97,13 +111,38 @@ async function play(s: Play, opposite = false, keeper?: Keeper): Promise<Play> {
   expect(game.log.flag('order-broadcast')).toBe(true);
   expect(rides.get('monorail').aboard).toBe(ESCAPE_CAR);
   expect(rides.get('monorail').at).toBeNull();
-  if (keeper) expect(returned).toBe(true);
+  if (keeper) expect([returned, returnedFromChoice]).toEqual([true, true]);
   return s;
 }
 
 it('walks the full main story from the Square to the last train with ordinary controls', async () => {
-  const finished = await play(await walk('quiet'));
+  const snapshots = new Map<string, string>();
+  const finished = await play(await walk('quiet'), false, undefined, snapshots);
   expect(finished.game.log.save.flags).toEqual(expect.arrayContaining(['han-spared', 'hawk-spared', 'pursue-ma']));
+  expect([...snapshots.keys()]).toEqual(MAIN.flatMap(q => q.steps.map(step => `${q.id}/${step.text}`)));
+  for (const quest of MAIN) for (const step of quest.steps) {
+    const key = `${quest.id}/${step.text}`, raw = snapshots.get(key)!;
+    const loaded = read(raw);
+    if (!loaded || loaded === 'newer') throw Error(`Could not read ${key}`);
+    const original = JSON.parse(raw).state;
+    const { on, done, carry, tracked } = original.quests;
+    expect(loaded.save.quests, key).toMatchObject({ on, done, carry, tracked });
+    expect(new Set(loaded.save.quests.flags), key).toEqual(new Set(original.quests.flags));
+    for (const field of ['progress', 'gear', 'weapons', 'lifts'] as const) {
+      expect(loaded.save[field], `${key}/${field}`).toEqual(original[field]);
+    }
+    loaded.save.spot.at = settleIn(loaded, finished.nav);
+    const resumed = await walk('checkpoint review', loaded.save);
+    try {
+      expect(resumed.game.log.step(quest.id), key).toBe(step);
+      resumed.tick(18);
+      const { x, y, z } = resumed.hero.pos;
+      expect(resumed.hero.grounded, JSON.stringify({ key, x, y, z, spot: loaded.save.spot })).toBe(true);
+      expect(resumed.phys.cast(x, y + .15, z, 0, -1, 0, .5, G_WORLD), key).toBeTruthy();
+    } finally {
+      resumed.phys.world.free();
+    }
+  }
 }, 180000);
 
 it('plays the opposite choices, returns from a live escape save and keeps an independent finale replay', async () => {
@@ -115,12 +154,26 @@ it('plays the opposite choices, returns from a live escape save and keeps an ind
   }, 'journey');
   const finished = await play(await walk('quiet'), true, keeper);
   expect(finished.game.log.save.flags).toEqual(expect.arrayContaining(OPPOSITE));
+  expect(finished.game.log.flag('pursue-ma')).toBe(false);
   expect(keeper.keep(finished.game.kept())).toBe(true);
   const original = disk.get('journey'), fork = disk.get('journey.before-finale');
-  const revisited = await walk('quiet', keeper.load()!.save);
+  const savedEnding = keeper.load()!;
+  savedEnding.save.spot.at = settleIn(savedEnding, finished.nav);
+  const revisited = await walk('quiet', savedEnding.save);
   revisited.tick(12);
   expect(revisited.game.over).toBe(true);
   expect(revisited.game.log.flag('escape-evacuated')).toBe(true);
+  const from = { ...revisited.hero.pos }, driver = pad(revisited);
+  const to = [[3, 0], [-3, 0], [0, 3], [0, -3]]
+    .map(([dx, dz]) => ({ ...from, x: from.x + dx, z: from.z + dz }))
+    .find(p => revisited.nav.lineClear(from, p));
+  expect(to).toBeTruthy();
+  for (let i = 0; i < 50; i++) {
+    steer(driver, revisited.hero.pos, to!);
+    revisited.game.tick(driver.hand, driver.look);
+  }
+  expect(Math.hypot(revisited.hero.pos.x - from.x, revisited.hero.pos.z - from.z)).toBeGreaterThan(1);
+  expect(revisited.game.over).toBe(true);
 
   const trial = await walk('quiet', keeper.beforeFinale()!.save);
   expect(trial.game.log.step('forty-thousand')?.goal).toMatchObject({ do: 'scene', id: 'the-wheel' });
