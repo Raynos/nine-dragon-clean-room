@@ -17,7 +17,7 @@ interface Stall {
 
 export const STALLS = [
   { id:'pang', district:'station', mark:[51.8,11,11.7], yaw:Math.PI, reach:1.69, shift:0, apron:.71, age:21, sex:1 },
-  { id:'ho', district:'market', mark:[-70,6,51.4], yaw:-Math.PI/2, reach:1.64, shift:.19, apron:.7, age:52, sex:0 },
+  { id:'ho', district:'market', mark:[-70,6,51.4], yaw:-Math.PI/2, reach:1.64, shift:-1.13, apron:.7, age:52, sex:0 },
   { id:'fei', district:'steps', mark:[-80.6,0,84.3], yaw:Math.PI, reach:1.61, shift:.91, apron:.69, age:27, sex:1 },
   { id:'fong', district:'ward', mark:[37.5,-30,-57.8], yaw:Math.PI, reach:1.74, shift:.06, apron:.76, age:39, sex:0 },
   { id:'chow', district:'vein', mark:[-42.3,-44,10.2], yaw:0, reach:1.04, shift:0, apron:.64, age:49, sex:1 },
