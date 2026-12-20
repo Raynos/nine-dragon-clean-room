@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T21:45:51.667408+00:00",
+  "updated": "2026-12-20T21:49:09.879149+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -398,10 +398,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical asset prototype; independent native near/mid validation; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-morning-gate",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-four-winds-pavilion-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-morning-gate"
+      ]
     },
     {
       "id": "dragon-gate-square.public-clock",
@@ -27030,10 +27033,20 @@
   ],
   "packs": [
     {
-      "name": "Cinnabar Court · two-flight fire escape V2",
-      "desc": "Existing balcony-access fire escape reauthored while preserving 16 step elevations, three landing heights, six wall sockets and all 57 matched walking-height probes. Two actual 48,854 / 25,270 triangle GLBs, 18 primitives per tier; 128 actual tread perforations and 1,152 off-center controls each, 134 additional assembled controls, 10 earlier headspace obstructions absent. Native source deterministic, Khronos clean. Static art, not real-world fire escape certification or game navigation.",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cinnabar-switchback-v2",
+      "name": "Four Winds · pedestrian pavilion V2",
+      "desc": "Existing Dragon Gate Square shade pavilion remastered from simple tent into a four-post hip-and-gable shelter, real overlapping clay pan tiles, curved eaves, copper hip tips, pierced sun wheels, bracketed columns and two separate slatted seats. 3.223 × 3.510 × 3.694m; two native 78,270 / 20,616 triangle GLBs, 99/99 open travel probes, 12 post and 25 roof controls. Actual gable aperture, zero validator issues. Standalone art, not real-world structural certification.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-four-winds-pavilion-v2",
       "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-four-winds-pavilion-v2-1.webp",
+      "morePreviews": []
+    },
+    {
+      "name": "Cinnabar Court · two-flight fire escape V2.1",
+      "desc": "Existing balcony-access fire escape, matched 16 step elevations, 3 landings, 6 wall sockets and all 57 walking-height probes. V2.1 adds 32 folded seats spanning tread and pitched stringer: 64/64 contact probes on both LODs, 128 additional tray/flange interface hits, prior route/headspace/128 tread openings pass. Two actual 54,230 / 27,702 triangle GLBs, no validator findings. Earlier V2 hero pending replacement; old source retained, V2.1 recommended. Static art, not real-world structural certification or game navigation.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cinnabar-switchback-v2",
+      "status": "V2.1 corrected revision / new renders underway",
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-cinnabar-switchback-v2-1.webp",
@@ -27063,7 +27076,9 @@
       "morePreviews": [
         "previews/ultra-listening-rain-temple-doors-v2-2.webp",
         "previews/ultra-listening-rain-temple-doors-v2-3.webp",
-        "previews/ultra-listening-rain-temple-doors-v2-4.webp"
+        "previews/ultra-listening-rain-temple-doors-v2-4.webp",
+        "previews/ultra-listening-rain-temple-doors-v2-5.webp",
+        "previews/ultra-listening-rain-temple-doors-v2-6.webp"
       ]
     },
     {
