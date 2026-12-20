@@ -8,6 +8,7 @@ import { Geo, MAT, Skin, type Ring } from './geo';
 import { beltY, coatRing, prism, type Outfit, type RGB, type Wardrobe } from './garments';
 import { hold, type GangRole } from './gang';
 import { lerp, ss } from './rng';
+import { basis } from './skeleton';
 import type { Tier } from './params';
 
 const hex = (h: number): RGB => [h >> 16, (h >> 8) & 255, h & 255].map((v) => (v / 255) ** 2.2) as RGB;
@@ -128,6 +129,65 @@ export function buttons(W: Wardrobe) {
   }
 }
 
+/** A continuous cut of hide over the right shoulder. Its narrow edges turn
+ * in to the lining. The strap clears the deep folds over the belt and lies
+ * closer across the chest. */
+function shoulderStrap(W: Wardrobe, c: RGB) {
+  const { B, gear: g } = W, M = B.rig.m, s = B.s, yb = beltY(B), sh = M.shY + 0.03 * s;
+  const n = Math.round(26 * B.q), m = Math.round(8 * B.q);
+  const path: Vector3[] = [], hint: Vector3[] = [];
+  const point = (y: number, a: number, lift: number, rise = 0) => {
+    const r = coatRing(B, y);
+    path.push(g.ringPoint(r, a, lift * s, new Vector3()));
+    hint.push(new Vector3(Math.sin(a), rise, Math.cos(a)));
+  };
+  for (let i = 0; i <= n; i++) {
+    const t = i / n;
+    const a = lerp(0.965, -0.53, t) + 0.49 * ss(0.17, 0, t);
+    point(lerp(yb - 0.028 * s, sh, t), a, 0.012 + 0.022 * ss(0.4, 0.08, t));
+  }
+  // Over the shoulder the normal turns up, then away down the back.
+  for (let i = 1; i < m; i++) {
+    const t = i / m, k = Math.sin(t * Math.PI);
+    point(sh + k * 0.65 * (M.neckY - M.shY), lerp(-0.53, 0.53 - Math.PI, t), 0.012, k * 4);
+  }
+  for (let i = n; i >= 0; i--) {
+    const t = i / n;
+    point(lerp(yb - 0.028 * s, sh, t), Math.PI - lerp(0.61, -0.53, t), 0.013 + 0.021 * ss(0.4, 0.08, t));
+  }
+  const half = 0.019 * s, sk = new Skin(), start = g.mark();
+  const frames = path.map((o, i) => {
+    const y = path[Math.min(path.length - 1, i + 1)].clone().sub(path[Math.max(0, i - 1)]).normalize();
+    const x = new Vector3().crossVectors(y, hint[i]).normalize(), z = new Vector3().crossVectors(x, y);
+    return { o, x, y, z };
+  });
+  const profile = [[-1.03, -0.006, 0.19], [-1, 0, 0.57], [-0.92, 0.0014, 0.86], [0, 0.0019, 0.68],
+    [0.92, 0.0014, 0.86], [1, 0, 0.57], [1.03, -0.006, 0.19], [-1.03, -0.006, 0.19]];
+  let len = 0;
+  g.grid(profile.length - 1, frames.length - 1, (i, j) => {
+    const { o, x, z } = frames[i], [u, d, k] = profile[j];
+    if (j === 0 && i) len += o.distanceTo(path[i - 1]);
+    const p = o.clone().addScaledVector(x, u * half).addScaledVector(z, d * s);
+    sk.clear(); B.torsoSkin(p, sk);
+    return g.vert(p, sk, u * half, len, MAT.leather, [c[0] * k, c[1] * k, c[2] * k, 1], 2.8 + u, len * 160);
+  });
+  g.smooth(start);
+
+  const { o, x, y, z } = frames[Math.round(n * 0.69)];
+  const brass = W.out.buttons ?? [0.78, 0.56, 0.24];
+  // Brass slider and pin. All five parts take the same torso weights.
+  function bar(dx: number, dy: number, run: number, dir: Vector3) {
+    const mark = g.mark(), q = basis(dir, z);
+    const p = o.clone().addScaledVector(x, dx * s).addScaledVector(y, dy * s).addScaledVector(z, 0.0045 * s);
+    const rings = [-run, run].map(t => ({ c: p.clone().addScaledVector(dir, t * s), q, rx: 0.0032 * s, rz: 0.0025 * s, n: 3, v: t * s }));
+    g.tube(rings, 6, { mat: MAT.metal, cap0: true, cap1: true, skin: (_r, _i, _a, _p, out) => B.torsoSkin(o, out),
+      col: (_r, _i, _a, out) => { for (let k = 0; k < 3; k++) out[k] = brass[k] * 0.79; } });
+    g.smooth(mark);
+  }
+  for (const side of [-1, 1]) { bar(0, 0.016 * side, 0.024, x); bar(0.022 * side, 0, 0.017, y); }
+  bar(0.003, 0, 0.016, y);
+}
+
 /** A bag on the left hip, on a strap that goes over the right shoulder. */
 export function satchel(W: Wardrobe) {
   const { B, gear: g } = W, c = W.out.satchel, s = B.s, M = B.rig.m;
@@ -135,7 +195,8 @@ export function satchel(W: Wardrobe) {
   const yb = beltY(B), sh = M.shY + 0.03 * s;
   // the strap: one line from the right shoulder's top to the left hip, on the front and on the back
   const ax = -0.085 * s, ay = sh, bx = 0.15 * s, by = yb - 0.02 * s, l = Math.hypot(bx - ax, by - ay);
-  decal(W, {
+  if (B.q >= 0.6) shoulderStrap(W, c);
+  else decal(W, {
     faces: () => true, lift: 0.0035 * s,
     dist: (x, y) => Math.max(Math.abs((x - ax) * (by - ay) - (y - ay) * (bx - ax)) / l - 0.017 * s, by - y - 0.03 * s),
     col: (_x, _y, o) => { o[0] = c[0] * 0.7; o[1] = c[1] * 0.7; o[2] = c[2] * 0.7; },
