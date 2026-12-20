@@ -3,7 +3,7 @@
 import * as THREE from 'three/webgpu';
 import type { Hawk } from '../chapter/hawk';
 import { Geo, S, V3 } from '../look/geo';
-import { abs, attribute, float, mix, positionGeometry, sin, smoothstep, step, texture, uniform, vec2, vec3 } from '../look/tsl';
+import { abs, attribute, cameraPosition, cameraViewMatrix, dot, float, fract, length, mix, positionGeometry, sin, smoothstep, step, texture, uniform, vec2, vec3, vec4 } from '../look/tsl';
 import { HAWK_ARENA as A } from '../places/stack/hawk';
 import { PRESSURE } from '../places/stack/heat';
 import { PRACTICE } from '../places/stack/vein';
@@ -18,21 +18,30 @@ export type HawkState = Hawk['state'];
 
 function jets(noise: THREE.Texture, phone: boolean) {
   const time = uniform(0), amount = PULSE.map(() => uniform(0));
-  const mist = new THREE.MeshBasicNodeMaterial({ transparent:true, depthWrite:false }), ribbon = new THREE.MeshBasicNodeMaterial();
+  const mist = new THREE.MeshBasicNodeMaterial({ transparent:true, depthWrite:false, fog:false }), ribbon = new THREE.MeshBasicNodeMaterial();
   const f = attribute('aFace','vec4'), p = positionGeometry, c = attribute('aCol','vec4');
   const active = amount.reduce((s,v,i) => s.add(v.mul(float(1).sub(step(.4,abs(c.w.sub(i)))))),float(0));
   const t = time.add(c.r.mul(3.73)), v = f.y, h = c.g;
-  const a = t.mul(2.961).sub(v.mul(12.48)), b = t.mul(1.627).sub(v.mul(7.512));
-  const rise = v.mul(h).mul(active);
-  mist.positionNode = p.add(vec3(sin(a).mul(.221).add(sin(b).mul(.347)).mul(v),rise,
-    sin(b.add(1.21)).mul(v).mul(.346)));
-  const uv = vec2(f.x.mul(.703).add(c.r),v.mul(h.mul(.146)).sub(t.mul(.482)));
+  // Each puff expands and spins about its own centre. Use the view
+  // basis for the corner offset so the vent can be seen straight down
+  // or up from an umbrella without revealing intersecting flat cards.
+  const q = fract(time.mul(c.b.mul(.123).add(.294)).add(c.r)), wakeAngle = q.mul(4.727).add(c.r.mul(6.427));
+  const altitude = q.mul(h).mul(active), drift = q.mul(.524).add(.148);
+  const centre = p.sub(vec3(f.x.sub(.5),f.y.sub(.5),0)).add(vec3(sin(wakeAngle).mul(drift),altitude,sin(wakeAngle.add(2.146)).mul(drift)));
+  const horizontal = cameraViewMatrix.mul(vec4(1,0,0,0)).xy;
+  const vertical = cameraViewMatrix.mul(vec4(0,1,0,0)).xy;
+  const depth = cameraViewMatrix.mul(vec4(0,0,1,0)).xy;
+  const size = q.mul(1.31).add(.891).mul(c.b).mul(smoothstep(0,.137,active));
+  const offset = f.xy.sub(.5).mul(size).mul(vec2(.932,1.457));
+  mist.positionNode = centre.add(vec3(dot(horizontal,offset),dot(vertical,offset),dot(depth,offset)));
+  const uv = f.xy.mul(.61).add(vec2(c.r,t.mul(-.172)));
   const fleck = texture(noise, uv), cloud = texture(noise,uv.mul(.413).add(time.mul(.091)));
-  const foam = smoothstep(.182,.869,fleck.r.mul(.664).add(cloud.g.mul(.517)).sub(.078));
-  const fade = float(1).sub(smoothstep(.106,.509,abs(f.x.sub(.5))));
-  const alpha = float(1).sub(smoothstep(.47,1,v)).mul(fade).mul(foam).mul(smoothstep(.008,.16,active));
-  mist.colorNode = mix(vec3(.564,.563,.521),vec3(1.016,1.317,1.352),cloud.r);
-  mist.opacityNode = alpha.mul(phone ? .469 : .321);
+  const foam = smoothstep(.174,.867,fleck.r.mul(.664).add(cloud.g.mul(.517)).sub(.067));
+  const fade = float(1).sub(smoothstep(.054,.497,length(f.xy.sub(.5))));
+  const alpha = float(1).sub(smoothstep(.517,.986,q)).mul(smoothstep(0,.094,q)).mul(fade)
+    .mul(foam).mul(smoothstep(.008,.16,active)).mul(smoothstep(.087,.843,length(centre.sub(cameraPosition))));
+  mist.colorNode = mix(vec3(.613,.641,.636),vec3(1.137,1.471,1.477),cloud.r);
+  mist.opacityNode = alpha.mul(phone ? .391:.274);
   mist.name = 'Steam • pressure and bleed';
   // A narrow strip pinned at its foot. Its free tip rises in the jet
   // and falls back towards the rim at the start of each quiet cycle.
@@ -78,12 +87,12 @@ export class Plumes {
       flags.surf(PULSE[i]).color(i*.76,1,0).grid(4,16,(u,v,o) =>
         o.set(-.814*r+.354*(u-.5),.609,-r*.691+.124*v+.037*Math.cos(u*9+v*2)),1,1,true);
       iron.pop(); flags.pop();
-      for (let j=0;j<(phone?4:6);j++) {
-        const angle = 2.427*j, gap = j ? r*.476 : .053;
-        haze.at(p.x+Math.sin(angle)*gap,p.y+.052,p.z+Math.cos(angle)*gap,angle);
-        haze.surf(PULSE[i]).color(i*.5+j*.39,h,0).grid(3,14,(u,v,o) =>
-          o.set((u-.5)*(r*1.048+v*1.823),0,Math.sin(v*2.521)*.152),1,1,true);
-        haze.pop();
+      const count = Math.ceil((h*2.57 + 8) * (phone ? .67 : 1));
+      for (let j=0;j<count;j++) {
+        const angle = 2.427*j, gap = j%3 ? r*.394 : .053;
+        const seed = i*.217 + j*.61803399;
+        haze.surf(PULSE[i]).color(seed,h,1.439 + .827*Math.sin(seed*11.47)**2)
+          .grid(1,1,(u,v,o) => o.set(p.x+Math.sin(angle)*gap+u-.5,p.y+.052+v-.5,p.z+Math.cos(angle)*gap),1,1);
       }
     }
     const steam = new THREE.Mesh(haze.build(),this.jets.mist);

@@ -69,6 +69,7 @@ import { WindLine } from '../cityscape/kite';
 import { GaugeYard } from '../cityscape/gauge-yard';
 import { Theatre } from '../cityscape/theatre';
 import { Tenants } from '../cityscape/tenants';
+import { LAYER_SMALL } from '../look/kit';
 import { Vein } from '../cityscape/vein';
 import { FloodArchive } from '../cityscape/archive';
 import { Ward } from '../cityscape/ward';
@@ -232,6 +233,16 @@ export class Play {
     this.vein = this.game.chapter && new Vein(scene, phone, s.lights?.look.ctx.noise);
     this.archive = this.game.chapter && new FloodArchive(scene, phone);
     this.ward = this.game.chapter && new Ward(scene, phone);
+    // Don't let rising steam, spray or smoke overwrite opaque normals
+    // and motion vectors in the same picture. Match the city's rain.
+    const post = s.lights?.look.post;
+    if (post) for (const view of [this.vein, this.archive, this.market, this.steps]) {
+      view?.group.traverse(o => {
+        if (!(o instanceof THREE.Mesh) || !o.material.transparent) return;
+        post.transparent(o.material);
+        o.layers.set(LAYER_SMALL);
+      });
+    }
     this.kites = this.game.chapter && new WindLine(scene, this.game.chapter.kite);
     this.dispatch = this.game.chapter && new DispatchView(scene, this.game.chapter.station);
     this.stores = this.game.chapter && new Stores(scene, phone, this.game.chapter);
