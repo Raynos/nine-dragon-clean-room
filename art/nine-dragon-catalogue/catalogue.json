@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T21:27:20.598988+00:00",
+  "updated": "2026-12-20T21:29:41.798797+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -233,10 +233,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical asset prototype; independent native near/mid validation; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-morning-gate",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-listener-dragon-relief-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-morning-gate"
+      ]
     },
     {
       "id": "dragon-gate-square.parcel-kiosk",
@@ -26985,6 +26988,16 @@
   ],
   "packs": [
     {
+      "name": "Tide Listener · dragon gate stone relief V2",
+      "desc": "Existing Dragon Gate Square relief re-sculpted into a coiling openwork moon-disk with continuous carved skull, whiskers, protruding jaw, pearl and raised scale rows. 504 near / 148 mid true scales, two 75,052 / 26,308 triangle GLBs, nine draws. 846 of 1,948 near interior test rays pass true pierced space, all 52 perimeter controls solid. Native validation and original editable source; no city integration.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tide-listener-dragon-relief-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-tide-listener-dragon-relief-v2-1.webp",
+      "morePreviews": []
+    },
+    {
       "name": "Shoreline 0247 · exterior AC V2",
       "desc": "One older facade AC unit replaced by a genuinely hollow shroud with actual open concentric wire grille, five curved rotating blades, internal fins, folded mount brackets, insulated copper service lines and original enamel badge. Two actual 19,050 / 6,410 triangle GLBs; native rotor 43.8 mm behind wire plane and observed four distinct axes, approximately 4 s loop. Zero validator errors/warnings and byte-identical rebuild. Decorative asset only.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-shoreline-external-ac-v2",
@@ -26992,7 +27005,10 @@
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-shoreline-external-ac-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-shoreline-external-ac-v2-2.webp",
+        "previews/ultra-shoreline-external-ac-v2-3.webp"
+      ]
     },
     {
       "name": "Blue Kingfisher No. 6 · enamel tea kettle V2",
@@ -27004,7 +27020,8 @@
       "preview": "previews/ultra-blue-kingfisher-tea-kettle-v2-1.webp",
       "morePreviews": [
         "previews/ultra-blue-kingfisher-tea-kettle-v2-2.webp",
-        "previews/ultra-blue-kingfisher-tea-kettle-v2-3.webp"
+        "previews/ultra-blue-kingfisher-tea-kettle-v2-3.webp",
+        "previews/ultra-blue-kingfisher-tea-kettle-v2-4.webp"
       ]
     },
     {
@@ -27015,7 +27032,10 @@
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-reed-kitchen-rack-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-reed-kitchen-rack-v2-2.webp",
+        "previews/ultra-reed-kitchen-rack-v2-3.webp"
+      ]
     },
     {
       "name": "Bai Cao · Moon Moth balance V2",
@@ -27040,7 +27060,8 @@
       "actualGLBCount": 2,
       "preview": "previews/ultra-ward09-cleansing-cart-v2-1.webp",
       "morePreviews": [
-        "previews/ultra-ward09-cleansing-cart-v2-2.webp"
+        "previews/ultra-ward09-cleansing-cart-v2-2.webp",
+        "previews/ultra-ward09-cleansing-cart-v2-3.webp"
       ]
     },
     {
@@ -27052,7 +27073,10 @@
       "actualGLBCount": 2,
       "preview": "previews/ultra-willow-ward-trolley-v2-1.webp",
       "morePreviews": [
-        "previews/ultra-willow-ward-trolley-v2-2.webp"
+        "previews/ultra-willow-ward-trolley-v2-2.webp",
+        "previews/ultra-willow-ward-trolley-v2-3.webp",
+        "previews/ultra-willow-ward-trolley-v2-4.webp",
+        "previews/ultra-willow-ward-trolley-v2-5.webp"
       ]
     },
     {
@@ -27080,7 +27104,8 @@
       "morePreviews": [
         "previews/ultra-twin-swallow-noodle-stove-v2-2.webp",
         "previews/ultra-twin-swallow-noodle-stove-v2-3.webp",
-        "previews/ultra-twin-swallow-noodle-stove-v2-4.webp"
+        "previews/ultra-twin-swallow-noodle-stove-v2-4.webp",
+        "previews/ultra-twin-swallow-noodle-stove-v2-5.webp"
       ]
     },
     {
