@@ -13,7 +13,7 @@ import { clamp, lerp, spl, ss } from './rng';
 import { sockets } from './skeleton';
 import { DEAD, deadCap, pigtail, talisman } from './dead';
 import { aerial, beamGeo, faceplate, fins, helmet, neon, NEON, smgGeo, vest, vibroGeo, visor } from './visors';
-import { butterflyGeo, coil, dartGeo, flags, guandaoGeo, lanternGeo, mask, OPERA, plumes, pompoms, wings, yoke } from './opera';
+import { butterflyGeo, coil, dartGeo, flags, guandaoGeo, lanternGeo, OPERA, plumes, pompoms, wings, yoke } from './opera';
 
 const hex = (h: number): RGB => [h >> 16, (h >> 8) & 255, h & 255].map((v) => (v / 255) ** 2.2) as RGB;
 /** the gang's colours, as the eye sees them in the sun */
@@ -274,7 +274,6 @@ export function gangPieces(W: Wardrobe) {
   if (o.coil) coil(W);
   if (o.wings) wings(W);
   if (o.plumes) plumes(W);
-  if (o.mask) mask(W);
   if (o.pompoms) pompoms(W);
   if (o.held === 'butterfly') hold(W, butterflyGeo(o.mask?.paint ?? OPERA.crimson, s));
   if (o.held === 'dart') hold(W, dartGeo(o.mask?.paint ?? OPERA.rose, o.coil ?? OPERA.hemp, s));

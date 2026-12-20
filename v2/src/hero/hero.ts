@@ -14,6 +14,7 @@ import { umbrellaGeo } from './props';
 import { buildHead, MORPHS, type HeadBuild, type HeadMarks } from './head';
 import { faceTexture } from './facetex';
 import { gangPieces } from './gang';
+import { mask } from './opera';
 import { tradePieces } from './trades';
 import { COURIER_OUTFIT, SWORD, bracers, boots, coatUpper, hat, hood, sashBelt, scabbard, scarf, skirt, sleeves, swordGeo, trousers, type Outfit, type Wardrobe } from './garments';
 
@@ -30,6 +31,11 @@ export class Hero {
   /** Attachment points that ride the bones: parent weapons, the hook line or effects to them. */
   readonly sockets = {} as Record<SocketName, THREE.Object3D>;
   readonly meshes: THREE.Object3D[] = [];
+  /** The shell and its eye lamps occupy a suffix of the same indexed draw. */
+  mask: { geometry: THREE.BufferGeometry; start: number } | null = null;
+  wearMask(on: boolean): void {
+    if (this.mask) this.mask.geometry.setDrawRange(0, on ? Infinity : this.mask.start);
+  }
   /** Half-open vertex ranges for the pieces that can be dyed while worn. */
   readonly costume: { part: 'boots' | 'coat' | 'bracers' | 'hat' | 'scabbard'; mesh: 'gear' | 'skin' | 'cloth'; first: number; end: number }[] = [];
   triangles = 0;
@@ -269,10 +275,15 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
       piece('scabbard', () => scabbard(W, sp.pos.clone().applyQuaternion(rig.restQ[hb]).add(rig.restPos[hb]), rig.restQ[hb].clone().multiply(sp.q)));
     }
   }
+  // Keep the mask last, after the flags, weapons and clothing. A broken
+  // mask then exposes the real animated face without swapping any meshes.
+  const beforeMask = gear.idx.length;
+  if (!opts.bare && out.mask) mask(W);
+  const maskIndices = gear.idx.length - beforeMask;
   const mats = heroMaterial({});
   hero.uniforms.push(mats.uniforms);
   if (opts.oneBody && gear.tris) { join(skin, gear); gear.idx.length = 0; }
-  hero.addSkinned(skin, mats.material, 'skin');
+  const bodyMesh = hero.addSkinned(skin, mats.material, 'skin');
   // the head is its own mesh: it alone carries the face's morph targets and painted map
   const face = opts.face ?? faceTexture(head.marks, p, out.hair, T.faceTex, seed);
   const hm = face ? heroMaterial({ face, hair: true }) : mats;
@@ -280,7 +291,8 @@ export function create(params: Partial<Omit<BodyParams, 'face'>> & { face?: Part
   if (face) hero.uniforms.push(hm.uniforms);
   hero.head = hero.addSkinned(head.geo, hm.material, 'head', head.morphs, head.morphNormals);
   if (head.shade && face) { const sh = hero.addSkinned(head.shade, shadeMaterial(), 'eyeShade'); sh.castShadow = sh.receiveShadow = false; sh.renderOrder = 2; }
-  if (gear.tris) hero.addSkinned(gear, mats.material, 'gear');
+  const worn = gear.tris ? hero.addSkinned(gear, mats.material, 'gear') : bodyMesh;
+  if (maskIndices) hero.mask = { geometry: worn.geometry, start: worn.geometry.index!.count - maskIndices };
   if (cloth.tris) {
     // the cloth is worked hardest on the one the camera sits behind; a face in the crowd gets one look a step
     if (tier !== 'hero') { hero.sim.passes = 3; if (tier !== 'heroPhone') hero.sim.parts = 1; }

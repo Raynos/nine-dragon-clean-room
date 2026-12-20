@@ -5,6 +5,7 @@
 // before. A body reads the fight and keeps nothing the fight does not know, but one thing: somebody killed lies where he
 // fell a little longer than the fight remembers him.
 import * as THREE from 'three/webgpu';
+import { MaskBreak } from './mask-pieces';
 import { Shadows } from '../town/light';
 import type { Vec } from '../core/hook';
 import { FOES } from '../foes/data';
@@ -113,8 +114,10 @@ export class FoeBody {
   private readonly aim: Vec = { x: 0, y: 0, z: 0 };
   private readonly fights: boolean;
   private readonly chopper: THREE.Mesh | null;
+  readonly mask: MaskBreak | null;
 
   constructor(readonly kind: GangKind, readonly hero: Hero, readonly tall: number) {
+    this.mask = kind === 'red_mask' && hero.mask ? new MaskBreak(hero) : null;
     this.shapes = hero.head?.geometry.morphAttributes.position ? new Shapes(hero.head) : null;
     // (what he was made holding says how he carries himself; a Runner has nothing, and no guard)
     this.fights = !!hero.anim.carry;
@@ -128,8 +131,14 @@ export class FoeBody {
       hero.sockets.gripR.add(this.chopper);
     }
   }
-  give(f: Foe): void { this.foe = f; this.lain = -1; this.age = 0; this.due = 0; this.last = f.struck; this.blow.t = 9; this.way = 'back'; this.held = false; this.rose = 0; this.fell = 1.2; this.hero.group.scale.setScalar(f.rare ? 1.08 : 1); this.hero.lit.setRGB(0, 0, 0); this.hero.neon.value = 0; this.hero.fade(0); this.hero.group.visible = false; }
-  free(): void { this.foe = null; this.lain = -1; this.hero.group.visible = false; }
+  give(f: Foe): void {
+    this.mask?.reset(f.maskCracked);
+    this.foe = f; this.lain = -1; this.age = 0; this.due = 0; this.last = f.struck; this.blow.t = 9; this.way = 'back'; this.held = false; this.rose = 0; this.fell = 1.2; this.hero.group.scale.setScalar(f.rare ? 1.08 : 1); this.hero.lit.setRGB(0, 0, 0); this.hero.neon.value = 0; this.hero.fade(0); this.hero.group.visible = false;
+  }
+  free(): void {
+    this.mask?.reset(false);
+    this.foe = null; this.lain = -1; this.hero.group.visible = false;
+  }
 
   /** a blow of the hero's has landed on him (the foe's `struck`): which of his moves it was says the side it came round from and how high */
   private hitBy(f: Foe, move: string): void {
@@ -209,6 +218,7 @@ export class FoeBody {
     if (hit && !act && !lying) face = FACES.hurt;
     st.face = face;
     hero.update(Math.min(0.1, this.due), st);
+    if (f.maskCracked) this.mask?.expose(f.pos.y, hero.group.visible);
     if (far < 16) this.shapes?.apply();
     this.due = 0;
   }
@@ -278,6 +288,10 @@ export class FoeBodies {
     const hero = create(role.params, role.seed, o.tier, { outfit: role.outfit, face, head: headOf(m), oneBody: true });
     this.shared.dress(hero, face);
     const b = new FoeBody(kind, hero, hero.rig.m.H + hero.rig.m.sole);
+    if (b.mask) {
+      if (this.tier === 'phone') b.mask.group.traverse(x => x.layers.set(LAYER_SMALL));
+      this.scene.add(b.mask.group);
+    }
     hero.group.traverse((x) => { if (this.tier === 'phone') { x.castShadow = false; x.layers.set(LAYER_SMALL); } });
     if (this.tier === 'phone') hero.shadows = false;
     hero.group.position.y = -400; hero.group.visible = true;
@@ -310,6 +324,7 @@ export class FoeBodies {
     let n = 0;
     this.shade.begin();
     for (const b of this.all) {
+      b.mask?.tick(dt);
       const g = b.hero.group;
       if (!g.visible || !b.st.grounded) continue;
       this.shade.setMatrixAt(n++, this.m.makeScale(g.scale.x, 1, g.scale.x).setPosition(b.st.pos.x, b.st.pos.y, b.st.pos.z));
