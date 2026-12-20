@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 
 const [, , url, savePath, report] = process.argv;
 const phone = process.argv.includes('--phone'), aimOnly = process.argv.includes('--aim-only'), trainOnly = process.argv.includes('--train-only');
-const roofOnly = process.argv.includes('--roof-only'), skipTrain = process.argv.includes('--skip-train');
+const roofOnly = process.argv.includes('--roof-only'), rackOnly = process.argv.includes('--rack-only'), skipTrain = process.argv.includes('--skip-train');
 const images = process.env.CONTROLS_IMAGES;
 if (images) mkdirSync(images, { recursive: true });
 const saves = JSON.parse(readFileSync(savePath, 'utf8'));
@@ -22,9 +22,12 @@ let browser, page, session, fingers = new Map(), keys = new Set();
 const state = () => page.evaluate(() => {
   const { hero, cam, rides, play, input, renderer, view } = window.__city;
   const { fight, time } = play.game, { fighter: f } = fight, r = rides.rides[0];
+  const rack = rides.rides.find(r => r.spec.id === 'laundry-rack');
   return { time, backend: renderer.backend.isWebGPUBackend ? 'WebGPU' : 'WebGL2', pos: { ...hero.pos }, yaw: cam.yaw, pitch: cam.pitch, st: hero.st, grounded: hero.grounded,
     heading: Math.atan2(view.camera.matrixWorld.elements[8], view.camera.matrixWorld.elements[10]),
-    hook: hero.hook?.id, jumps: hero.jumps, drawn: f.drawn, weapon: f.ranged, fp: f.fp, aiming: f.aiming, sights: f.sights,
+    hook: hero.hook?.id, hookCooldown: hero.hookCd, zip: hero.zip?.a.id,
+    rack: rack && { v: rack.v, car: rack.aboard, stop: rack.at },
+    jumps: hero.jumps, drawn: f.drawn, weapon: f.ranged, fp: f.fp, aiming: f.aiming, sights: f.sights,
     locked: input.pointerLocked, paused: play.paused, fighting: fight.fighting, held: ['attack', 'aim', 'fire', 'jump', 'grapple', 'sprint'].filter(a => input.isHeld(a)),
     move: { ...input.move }, rail: { car: r.aboard, roof: r.onTop, v: r.v, stop: r.at, next: r.to, s: r.s } };
 });
@@ -219,27 +222,30 @@ async function jumpAndGlide() {
   await wait('glide lands', s => s.grounded && s.st === 'move');
 }
 
+async function lookAtHookOnGlass(id) {
+  for (let i = 0; i < 8; i++) {
+    const s = await state();
+    if (s.hook === id) return;
+    const aim = await page.evaluate(id => {
+      const h = window.__city.hero, eye = h.eye;
+      const a = [...h.place.anchors.near(eye, 15), ...h.moreHooks(eye)].find(a => a.id === id);
+      if (!a) throw new Error(`The ring ${id} is outside reach`);
+      return { yaw: Math.atan2(eye.x - a.x, eye.z - a.z), pitch: Math.atan2(a.y - eye.y, Math.hypot(a.x - eye.x, a.z - eye.z)) };
+    }, id);
+    const dx = Math.max(-72, Math.min(72, angle(s.yaw - aim.yaw) / .009));
+    const dy = Math.max(-72, Math.min(72, (s.pitch - aim.pitch) / .009));
+    await touch('touchStart', 3, { x: 275, y: 300 });
+    await touch('touchMove', 3, { x: 275 + dx, y: 300 + dy });
+    await touch('touchEnd', 3);
+    await sleep(70);
+  }
+}
+
 async function hook() {
   await open(saves.steps['dead-drop/Reach the roof over the noodle house'], 'Continue at the kitchen hook');
   // Bring the ledge ring into view on glass. Only pointer movement changes the look.
-  if (phone) {
-    const aim = await page.evaluate(() => {
-      const h = window.__city.hero, eye = h.eye;
-      const a = h.place.anchors.near(eye, 15).find(a => a.id === 'lip-9-0');
-      if (!a) throw new Error('the kitchen ledge ring is outside reach');
-      return { yaw: Math.atan2(eye.x - a.x, eye.z - a.z), pitch: Math.atan2(a.y - eye.y, Math.hypot(a.x - eye.x, a.z - eye.z)) };
-    });
-    for (let i = 0; i < 8; i++) {
-      const s = await state();
-      if (s.hook === 'lip-9-0') break;
-      const dx = Math.max(-72, Math.min(72, angle(s.yaw - aim.yaw) / .009));
-      const dy = Math.max(-72, Math.min(72, (s.pitch - aim.pitch) / .009));
-      await touch('touchStart', 3, { x: 275, y: 300 });
-      await touch('touchMove', 3, { x: 275 + dx, y: 300 + dy });
-      await touch('touchEnd', 3);
-      await sleep(85);
-    }
-  } else {
+  if (phone) await lookAtHookOnGlass('lip-9-0');
+  else {
     for (let i = 0; i < 3 && !(await state()).hook; i++) {
       await page.mouse.move(viewport.width / 2 + 85 * (i + 1), viewport.height / 2 + 95 * (i + 1));
       await sleep(160);
@@ -314,8 +320,44 @@ async function roofExit() {
   console.log('roof landing', landed.time.toFixed(2), 'max step', maxStep.toFixed(2));
 }
 
+async function rackRetry() {
+  assert(phone, 'Use --phone for the moving rack touch proof');
+  const checkpoint = JSON.parse(saves.extra.ending);
+  checkpoint.state.spot = { at: { x: -90, y: 250, z: -41 }, on: 'dragon-gate-square/S-b' };
+  await open(JSON.stringify(checkpoint), 'Continue near the laundry crank');
+  const path = await page.evaluate(() => {
+    const { hero, play } = window.__city;
+    return play.game.nav.path(hero.pos, { x: -90, y: 250, z: -41 });
+  });
+  assert(path, 'The approach to the laundry crank should be walkable');
+  for (const point of path) await walk(point, .39);
+  await lookAtHookOnGlass('rack-ring');
+  await wait('show an aimable rack ring', s => s.hook === 'rack-ring');
+  const label = await element('#game .press').textContent();
+  assert(label.includes('Raise the laundry rack'), label);
+  await element('#game .press').tap();
+  const up = await wait('the rack rises from the yard', s => s.rack.v > 4.1);
+  assert.equal(up.hook, 'rack-ring');
+  await button('grapple', true); await button('grapple', false);
+  await page.waitForFunction(() => window.__city.hero.zip?.a.id === 'rack-ring' && window.__city.hero.zip.t > .2);
+  await button('jump', true); await button('jump', false);
+  const letGo = await wait('jump cuts the laundry line', s => s.st === 'move' && s.hookCooldown > .16);
+  const retry = await wait('rack is aimed again while the wrist recovers', s => s.hook === 'rack-ring' && s.hookCooldown <= .14 && s.hookCooldown > .04);
+  await page.evaluate(() => document.addEventListener('pointerdown', e => {
+    const hero = window.__city.hero;
+    window.__rackTap = { earlyBy: hero.hookCd, ring: hero.hook?.id, trusted: e.isTrusted };
+  }, { capture: true, once: true }));
+  await button('grapple', true); await button('grapple', false);
+  const tapped = await page.evaluate(() => window.__rackTap);
+  assert(tapped.trusted && tapped.earlyBy > 0 && tapped.ring === 'rack-ring', JSON.stringify(tapped));
+  await wait('one buffered tap catches the rack again', s => s.zip === 'rack-ring');
+  const landed = await wait('land on the rack as it moves', s => s.rack.car === 0 && s.grounded && s.rack.v > 0);
+  data.steps.push({ name: 'caught a moving rack again with one early touch', delay: retry.time - letGo.time, ...tapped, ...landed });
+  await photo('on moving laundry rack');
+}
+
 try {
-  if (!trainOnly && !roofOnly) {
+  if (!trainOnly && !roofOnly && !rackOnly) {
     await open(saves.extra.ending, 'Continue after the ending');
     await lens('quiet platform');
     await interrupt();
@@ -325,8 +367,9 @@ try {
       await combatLens();
     }
   }
-  if (roofOnly) await roofExit();
-  if (!aimOnly && !roofOnly && !skipTrain) await trainTrip();
+  if (rackOnly) await rackRetry();
+  else if (roofOnly) await roofExit();
+  else if (!aimOnly && !skipTrain) await trainTrip();
   assert.deepEqual(data.errors, []);
 } catch (e) { data.failure = e.message; throw e; }
 finally {

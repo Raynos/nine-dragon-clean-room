@@ -23,6 +23,12 @@ Rail times are simulation seconds from boarding to standing on the arrival platf
 
 The full-geometry simulation also double-jumps from the Station platform onto a passing roof, starting on ordinary ground. The focused suite passed 35 tests, including carriage combat and the ending.
 
+## Goods Yard rack
+
+The first laundry route tells the player to use the green ring when the rack starts rising. A throw tapped at a marked ring during wrist recovery can now wait briefly for the wrist, while retaining the selected ring. The game still checks the ring’s distance, line of sight and availability before casting.
+
+An emulated phone walked from the Goods Yard save point to the crank, raised the rack by touch, hooked it, cut the line and tapped the same marked ring again. The trusted second tap arrived 0.133 s before the end of recovery. The Courier caught the line without another tap and landed on the rack while it was moving at 7.05 m/s. The focused 26-test run covers four points on the rising rack, its ordinary route and ladder, the Switch House, and train-roof recovery.
+
 ## Reproduce
 
 Use the save exporter and frozen production build from the [save audit](STABILITY.md). Run the control probe against the completed open-gates save export with Playwright and local Chrome. Each fixture opens a fresh browser and uses the real Continue button.
@@ -32,6 +38,7 @@ export PLAYWRIGHT_MODULE=/path/to/playwright
 node v2/tools/controls-browser.mjs http://127.0.0.1:47858/ /tmp/nd-qa-save.open-gates.json /tmp/controls-desktop.json
 node v2/tools/controls-browser.mjs http://127.0.0.1:47858/ /tmp/nd-qa-save.open-gates.json /tmp/controls-phone.json --phone
 node v2/tools/controls-browser.mjs http://127.0.0.1:47858/ /tmp/nd-qa-save.open-gates.json /tmp/controls-roof.json --roof-only
+node v2/tools/controls-browser.mjs http://127.0.0.1:47858/ /tmp/nd-qa-save.open-gates.json /tmp/controls-rack.json --phone --rack-only
 pnpm v2:test tests/input.test.ts tests/combat/touch.test.ts tests/combat/lens.test.ts tests/chapter/ride-exit.test.ts tests/chapter/carriage.test.ts tests/chapter/ending.test.ts tests/chapter/escape.test.ts tests/stack-rail-art.test.ts --maxWorkers=2
 ```
 
