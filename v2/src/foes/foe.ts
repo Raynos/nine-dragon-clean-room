@@ -4,7 +4,7 @@
 import type { Fight } from '../combat/fight';
 import { RULES } from '../combat/data';
 import { foeHit, foeHp, overLevelTakes, restScale } from '../combat/balance';
-import { BOSSES, type BossPlan } from '../combat/boss';
+import { bossPlan, type BossPlan } from '../combat/boss';
 import type { Cause, Tell } from '../combat/events';
 import type { Vec } from '../core/hook';
 import { G_ENEMY, G_PLATFORM, G_WORLD, groups, type Capsule } from '../core/physics';
@@ -87,6 +87,7 @@ export class Foe {
   private attacks: readonly Attack[];
   private speed: number;
   private routeOrder: { to: Vec; until: number; ambush: boolean } | null = null;
+  private post = false;
   private routedUntil = -Infinity;
   /** no blow takes it under this, until a boss has had his turn */
   private least = 0;
@@ -162,8 +163,7 @@ export class Foe {
     this.variant = o.variant;
     this.kind = o.variant ? variantKind(o.variant) : KINDS[kind];
     const r = o.rare ? this.kind.rare : undefined;
-    const boss = o.boss ? BOSSES[kind] : undefined;
-    this.boss = boss && (!boss.den || boss.den === o.den) ? boss : null;
+    this.boss = o.boss ? bossPlan(kind, o.den) : null;
     this.attacks = this.boss?.parts[0].attacks ?? this.kind.attacks;
     this.speed = this.boss?.parts[0].speed ?? this.kind.speed;
     this.rare = o.variant ? visitor(o.variant) : !!r;
@@ -300,13 +300,14 @@ export class Foe {
   hold(secs: number): void { this.heldT = secs; if (this.act) this.cancel(this.grounded ? 'fight' : 'air'); }
   get routing(): boolean { return this.routeOrder !== null; }
   /** Follow a short planned flank or recoil route with the ordinary collision and navigation. */
-  routeTo(to: Vec, ambush: boolean): boolean {
+  routeTo(to: Vec, ambush: boolean, seconds = 4): boolean {
     if (!this.open || !this.awake || !this.grounded || this.act || this.routing) return false;
-    this.routeOrder = { to: { ...to }, until: this.fight.time + 4, ambush };
+    this.routeOrder = { to: { ...to }, until: this.fight.time + seconds, ambush };
     this.way = null;
     return true;
   }
   cancelRoute(): void { this.routeOrder = null; this.routedUntil = -Infinity; this.way = null; }
+  stayAtPost(stay: boolean): void { this.post = stay; }
   yieldFight(): void {
     this.yielded = true;
     this.awake = false;
@@ -319,9 +320,9 @@ export class Foe {
     this.die('hero', false);
   }
   /** other blows, another pace, and a floor under his health */
-  change(attacks: readonly Attack[], speed: number, least: number): void {
+  change(attacks: readonly Attack[], speed: number, least: number, post = false): void {
     this.cancelRoute();
-    this.attacks = attacks; this.speed = speed; this.least = least; this.cds.clear();
+    this.attacks = attacks; this.speed = speed; this.least = least; this.post = post; this.cds.clear();
     if (this.st === 'broken' || this.st === 'stagger' || this.st === 'down') this.mend();
   }
   /** down out of the air on to `at` */
@@ -417,7 +418,7 @@ export class Foe {
     this.turn(hero.pos, this.kind.guard ? FOES.turnGuard : FOES.turn);
     const route = this.routeOrder;
     if (route) {
-      const near = flat(this.pos, route.to) < .65;
+      const near = flat(this.pos, route.to) < .65 && Math.abs(this.pos.y - route.to.y) < 1.1;
       if (!near && f.time < route.until && this.follow(route.to, this.speed * 1.12)) return;
       this.cancelRoute();
       if (near && route.ambush) this.routedUntil = f.time + 1.45;
@@ -427,6 +428,7 @@ export class Foe {
     const d = flat(this.pos, g), level = Math.abs(this.pos.y - g.y) < 1.4;
     const sees = this.sees();
     const asked = this.pickAttack(false);
+    if (this.post) return;
 
     // where it wants to stand: at its own distance; while two others attack, a step further back
     const ranged = this.kind.brain !== 'brawl';
@@ -882,6 +884,12 @@ export class Foe {
     this.fight.emit({ type: 'rise', foe: this });
   }
   private die(cause: Cause, credited = cause === 'hero' || cause === 'talisman' || this.fight.time - this.hurtAt < 8): void {
+    if (this.boss?.routed && !this.yielded && (cause === 'fall' || cause === 'lost')) {
+      this.hp = Math.max(this.hp, this.least + 1);
+      this.cancelRoute();
+      this.dropIn(this.home, .2);
+      return;
+    }
     this.cancel('dead');
     this.hp = 0;
     if (this.mirror) this.fight.remove(this.mirror);

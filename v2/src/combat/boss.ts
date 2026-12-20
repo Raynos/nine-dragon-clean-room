@@ -20,6 +20,7 @@ export interface BossPart {
   turn: 'cape' | 'glass' | null;
   /** A chapter encounter opens this part with its mask-break interaction. */
   mask?: boolean;
+  post?: boolean;
 }
 export interface BossPlan {
   kind: KindId; name: string; under: string;
@@ -31,6 +32,7 @@ export interface BossPlan {
   hp: number; dmg: number;
   decision?: boolean;
   weapon?: 'chopper';
+  routed?: boolean;
   parts: readonly BossPart[];
 }
 
@@ -70,6 +72,23 @@ const maskOverhead: Attack = {
   recover: 1.35, cd: 4.8, mul: 1.64, reach: 3.6, arc: 78, lunge: .8, knock: 8, heavy: true,
 };
 
+export const HAWK_RIFLE = 'hawk_rifle';
+const rifle: Attack = {
+  id: HAWK_RIFLE, name: 'Sighted shot', strike: 'shot', from: [2.8, 35], wind: 1.35, lock: .48,
+  recover: .75, cd: 2.7, mul: 1.36, reach: .16, speed: 85, far: 36, knock: 4,
+};
+export const STACK_HAWK: BossPlan = {
+  kind: 'neon_hawk', den: 'dragon-vein:hawk', name: 'Neon Hawk', under: 'The gun above the works',
+  enters: false, hp: .74, dmg: .75, decision: true, routed: true,
+  parts: [
+    { at: 1, turn: null, speed: 5.4, post: true, attacks: [slash(.9), rifle] },
+    { at: .72, turn: null, speed: 5.3, attacks: [slash(.85, 'back'), back,
+      line('dash', 'Hawk cut', .95, 1.05), { ...rifle, from: [8, 22], cd: 3.8 }] },
+    { at: .35, turn: null, speed: 5.75, attacks: [slash(.72, 'back'), back,
+      { ...line('dash', 'Pipe cut', .85, 1.2), from: [3, 8], far: 6.5, knock: 6.5 }] },
+  ],
+};
+
 /** by the kind of who is sent as one (DenFoe.boss) */
 export const BOSSES: Partial<Record<KindId, BossPlan>> = {
   red_pole: {
@@ -100,6 +119,12 @@ export const BOSSES: Partial<Record<KindId, BossPlan>> = {
     ],
   },
 };
+
+export function bossPlan(kind: KindId, den?: string): BossPlan | null {
+  if (kind === STACK_HAWK.kind && den === STACK_HAWK.den) return STACK_HAWK;
+  const plan = BOSSES[kind];
+  return plan && (!plan.den || plan.den === den) ? plan : null;
+}
 
 /** The same locked direction and contact reach as a cleaver strike, extended by the prop's radius.
  * A weight's contact point is its hanging lower edge. The overhead can meet it above the player's hit box. */
@@ -173,6 +198,18 @@ export class Boss {
     if (this.part === 0) this.turn();
     return true;
   }
+  /** The Hawk changes his exchange only after reaching its authored landing. */
+  stageHawk(f: Foe, part: 1 | 2): boolean {
+    if (this.foe !== f || this.plan !== STACK_HAWK || this.st !== 'fight' || !f.alive) return false;
+    if (part === this.part) return true;
+    this.part = part;
+    this.reached.set(this.key(f), part);
+    f.hp = Math.floor(f.maxHp * STACK_HAWK.parts[part].at);
+    f.home = { ...f.pos };
+    this.dress(f);
+    this.fight.shots.clear();
+    return true;
+  }
   /** With a den supplied, a loaded chapter scene may apply its choice without a resident fight body. */
   resolve(choice: BossChoice, den?: string): boolean {
     const f = this.verdict, id = den ?? f?.den;
@@ -212,7 +249,7 @@ export class Boss {
       if (this.t > this.turns || (skip && this.t > 0.8)) { this.go('fight'); this.next = 0.6; }
     } else {
       const n = this.plan!.parts[this.part + 1];
-      if (n && !n.mask && this.share <= n.at + 1e-6) this.turn();
+      if (n && !n.mask && !this.plan!.routed && this.share <= n.at + 1e-6) this.turn();
       else if (this.plan!.decision && !n && f.hp <= 1) this.offerVerdict(f);
       else this.blow(f);
     }
@@ -243,7 +280,7 @@ export class Boss {
   private dress(f: Foe): void {
     const { parts } = this.plan!, p = parts[this.part], n = parts[this.part + 1];
     if (p.mask) f.maskCracked = true;
-    f.change(p.attacks, p.speed, n ? Math.floor(f.maxHp * n.at) : this.plan!.decision ? 1 : 0);
+    f.change(p.attacks, p.speed, n ? Math.floor(f.maxHp * n.at) : this.plan!.decision ? 1 : 0, !!p.post);
     this.jets = p.jets ? this.where(f) : [];
   }
   private turn(): void {
