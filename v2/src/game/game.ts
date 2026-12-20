@@ -663,6 +663,10 @@ export class Game {
   // ---------------------------------------------------------------- on the way (game/moments.ts)
   /** said by the way, when whoever is speaking is done */
   /** `now`: before whatever else is waiting, and over a loudspeaker if one is on */
+  hushStreet(): void {
+    this.queue.length = 0;
+    if (this.saying) { this.saying = null; this.hush?.(); this.sayT = 0; }
+  }
   hushPartner(): void {
     this.queue = this.queue.filter((l) => !l.startsWith('shan.') && !l.startsWith('qiao.') && !l.startsWith('you.'));
     if (this.saying && ['shan', 'qiao'].includes(this.saying.who)) { this.saying = null; this.hush?.(); this.sayT = 0; }
@@ -743,7 +747,7 @@ export class Game {
   /** what the box says: the step, or what is left of it here. Kept until they are well away again */
   get words(): string | null {
     const t = this.log.tracked(), c = t?.step.close;
-    if (t?.step.goal.do === 'activity') return this.chapter?.station.objective?.text ?? t.step.text;
+    if (t?.step.goal.do === 'activity') return this.chapter?.objective(t.step.goal.id)?.text ?? t.step.text;
     // (once they ride, what there was to do on the platform is done)
     if (!t || !c || (t.step.goal.do === 'ride' && this.riding)) return t?.step.text ?? null;
     const h = this.hero.pos, p = this.at(c.at), far = Math.hypot(h.x - p.x, (h.y - p.y) * 2, h.z - p.z), key = `${t.quest.id}/${t.step.text}`;
@@ -796,7 +800,7 @@ export class Game {
       case 'carry': return this.at(g.to);
       case 'talk': case 'shop': return this.folk.of(g.to).pos;
       case 'fight': { const b = this.fight.dens.box(g.den); return b && { x: (b.min.x + b.max.x) / 2, y: b.min.y + 1.5, z: (b.min.z + b.max.z) / 2 }; }
-      case 'activity': return this.chapter?.station.objective?.at ?? this.at('through-tower-station:platform');
+      case 'activity': return this.chapter?.objective(g.id)?.at ?? null;
       case 'carriage': return this.chapter?.carriage.aim ?? this.at('through-tower-station:platform');
       case 'scene': if (g.id === 'carriage-three') return this.chapter?.carriage.aim ?? null;
         return g.at ? this.at(g.at) : null;

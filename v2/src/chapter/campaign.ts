@@ -14,6 +14,7 @@ export const CAST: Person[] = [
   actor('seven', 'dragon-gate-square:seven', { say: ['seven.before'] }),
   actor('pang', 'through-tower-station:pang'),
   actor('ling', 'west-market:ling'),
+  actor('ho', 'west-market:ho', { flag: 'kite-spool', say: ['ho.rest'] }, { say: ['ho.hand'] }),
   actor('fei', 'eighteen-steps:fei'),
   actor('fong', 'taiping-ward:clinic'),
   actor('ma', 'dragon-vein:ma'),
@@ -37,6 +38,13 @@ export const INSPECTION: ChapterLine[] = [
   'guard.car','tenant.cover','you.price','tenant.fare','tenant.girl','tenant.window','guard.second','tenant.duck',
 ];
 const station = (id: string): Where => 'through-tower-station:' + id as Where;
+const market = (id: string): Where => 'west-market:' + id as Where;
+export const NEGATIVE: ChapterLine[] = [
+  'ling.left', 'you.knife', 'ling.second', 'you.no', 'ling.sight', 'ling.photo', 'you.glass', 'ling.plate', 'pole.bell', 'ling.bait',
+];
+export const SHUTTERS: ChapterLine[] = ['pole.apron', 'you.film', 'pole.bargain', 'you.key', 'pole.door', 'pole.swing'];
+export const YIELD: ChapterLine[] = ['pole.yield', 'ling.fate'];
+
 export const MAIN: Quest[] = [{
   id: 'dead-drop', name: 'Dead Drop', district: 'dragon-gate-square', level: 1, main: true, xp: 30, coins: 36,
   steps: [
@@ -68,11 +76,23 @@ export const MAIN: Quest[] = [{
     { text: 'Ride on to West Market', goal: { do: 'ride', line: 'monorail', to: 'west-market:platform' } },
   ],
 }, {
-  id: 'last-passenger', name: 'Last Passenger', district: 'through-tower-station', level: 2, xp: 42, coins: 24,
-  after: ['price-on-your-arm'],
+  id: 'red-pole', name: 'Red Pole', district: 'west-market', level: 2, main: true, after: ['price-on-your-arm'], xp: 52, coins: 75,
   steps: [
-    { text: 'Ask Pang about the blue shopping bag', goal: { do: 'talk', to: 'pang', say: ['pang.missing', 'you.passenger', 'pang.camera'] } },
-    { text: 'Help Mrs Lam past the ticket inspector', goal: { do: 'activity', id: 'last-passenger', until: 'station-footbridge' } },
+    { text: 'Follow the voice in Gate Hall', goal: { do: 'go', at: market('fork'), near: 6 }, start: ['ling.psst', 'you.where'] },
+    { text: 'Reach Ling by the ramp or the goldfish tanks', goal: { do: 'activity', id: 'food-deck', until: 'market-clear' },
+      start: ['ling.tied','ling.ways'], xp: 32 },
+    { text: 'Cut Ling free behind the fridge', goal: { do: 'use', at: market('freezer'), verb: 'Cut the red wire' }, flag: 'ling-free', xp: 12 },
+    { text: 'Study the reflection', goal: { do: 'scene', at: market('freezer'), id: 'the-negative', say: NEGATIVE } },
+    { text: 'Follow the freight stair down to Han', goal: { do: 'go', at: market('hall-edge'), near: 5 }, xp: 12 },
+    { text: 'Confront Iron Han', goal: { do: 'scene', at: market('hall-edge'), id: 'shutters-down', say: SHUTTERS }, cast: { ling: market('sellers') } },
+    { ...fight('Break Iron Han’s guard', market('han'), 62), start: ['ling.hang'] },
+    { text: 'Hear Han out', goal: { do: 'scene', at: market('han'), id: 'under-the-scales', say: YIELD },
+      cast: { ling: market('scales-floor') }, flag: 'han-yielded' },
+    { text: 'Decide Iron Han’s fate with Ling', goal: { do: 'talk', to: 'ling', say: [{
+      choose: [{ say: 'you.spare', then: ['pole.promise'], flag: 'han-spared' }, { say: 'you.finish', then: ['ling.watch'], flag: 'han-finished' }],
+    }] }, flag: 'han-answered' },
+    { text: 'Retrieve the plate beneath the scales', goal: { do: 'use', at: market('scales-floor'), verb: 'Lift the scale pan' }, xp: 21, end: ['ling.last'] },
+    { text: 'Read the clinic stamp with Ling', goal: { do: 'talk', to: 'ling', say: ['ling.clinic', 'you.short', 'ling.down'] }, flag: 'steps-open' },
   ],
 }];
 export const SIDES: Quest[] = [{
@@ -86,6 +106,20 @@ export const SIDES: Quest[] = [{
     { text: 'Decide how to warn the tenants', goal: { do: 'talk', to: 'mei', say: ['mei.slips', {
       choose: [{ say: 'you.call', then: ['mei.air'], flag: 'broadcast' }, { say: 'you.private', then: ['mei.chalk'], flag: 'chalk' }],
     }] }, flag: 'fuse-door' },
+  ],
+}, {
+  id: 'last-passenger', name: 'Last Passenger', district: 'through-tower-station', level: 2, xp: 42, coins: 24,
+  after: ['price-on-your-arm'],
+  steps: [
+    { text: 'Ask Pang about the blue shopping bag', goal: { do: 'talk', to: 'pang', say: ['pang.missing', 'you.passenger', 'pang.camera'] } },
+    { text: 'Help Mrs Lam past the ticket inspector', goal: { do: 'activity', id: 'last-passenger', until: 'station-footbridge' } },
+  ],
+}, {
+  id: 'above-the-scales', name: 'The Kite Above the Scales', district: 'west-market', level: 2, xp: 56, coins: 34,
+  after: ['price-on-your-arm'],
+  steps: [
+    { text: 'Meet the kite-maker on Goldfish Landing', goal: { do: 'talk', to: 'ho', say: ['ho.weather', 'you.flight', 'ho.sellers', 'ho.kite'] } },
+    { text: 'Photograph the monorail for Mr Ho', goal: { do: 'activity', id: 'kite', until: 'kite-spool' } },
   ],
 }];
 export const CHAPTER = [...MAIN, ...SIDES];

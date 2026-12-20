@@ -34,6 +34,8 @@ import type { Rides } from '../core/rides';
 import { setWet } from '../hero/materials';
 import { angDiff, clamp, damp } from '../core/rng';
 import { CityNav } from '../foes/city-nav';
+import { COURIER } from '../hero/params';
+import { Scales } from '../cityscape/scales';
 import { COURIER_OUTFIT } from '../hero/garments';
 import { create, type Hero } from '../hero/hero';
 import { headFor } from '../heads/heads';
@@ -62,6 +64,7 @@ import { desks, openDesk } from '../chapter/desks';
 import { dressCourier } from '../hero/equipment';
 import { RACK } from '../places/stack/rack';
 import { StreetPower } from '../cityscape/power';
+import { Market } from '../cityscape/market';
 import { DispatchView } from '../cityscape/dispatch';
 import { YardFight } from '../cityscape/yard-fight';
 import { Court } from '../cityscape/court';
@@ -151,6 +154,8 @@ export class Play {
   private readonly moments: MomentView;
   private readonly power: StreetPower | null;
   private readonly court: Court | null;
+  private readonly scales: Scales | null;
+  private readonly market: Market | null;
   private readonly dispatch: DispatchView | null;
   private readonly yard: YardFight | null;
   private readonly stores: Stores | null;
@@ -165,6 +170,7 @@ export class Play {
     const { cam, hero, scene, camera, input } = s;
     this.ahead = 'plan' in s.begin.cols ? new Ahead(s.begin.cols) : null;
     this.game = new Game({ place: s.place, hero, rides: s.rides, cols: s.begin.cols, save: s.begin.save });
+    if (this.game.chapter) this.game.chapter.kite.onAim = aim => { cam.yaw = aim.yaw; cam.pitch = aim.pitch; };
     const { fight } = this.game;
     this.framing = new Framing(cam, fight); this.talk = new TalkCam(cam, s.place.phys); this.close = new TalkLens(s.place.phys); this.aim = new AimHelp(cam, fight); this.kit = new Kit(fight);
     this.fightView = new FightView(scene, camera, fight, { wet: [] }, { tier: s.phone ? 'phone' : 'desktop', shared: s.town?.view.shared });
@@ -172,7 +178,7 @@ export class Play {
     this.warmUp = new WarmUp(scene, () => this.fightView.stock());
     this.fightHud = new ArenaHud(fight, camera, true);
     // the real Courier, dressed city or grey
-    const { view, dress, phone } = s, tier = phone ? 'heroPhone' : 'hero', body = dress?.body ?? create({}, 1, tier, { head: headFor({ params: {}, seed: 1, tier, outfit: COURIER_OUTFIT }) });
+    const { view, dress, phone } = s, tier = phone ? 'heroPhone' : 'hero', body = dress?.body ?? create(COURIER, 1, tier, { head: headFor({ params: COURIER, seed: 1, tier, outfit: COURIER_OUTFIT }) });
     this.courier = body;
     if (s.town) s.town.view.courier = body;
     if (!dress) view.setBody(body.group);
@@ -194,6 +200,8 @@ export class Play {
     this.power = this.game.chapter && new StreetPower(scene, this.game.chapter, s.sound.audio, s.lights?.look.lamps);
     this.court = this.game.chapter && new Court(scene, phone);
     this.yard = this.game.chapter && new YardFight(scene, phone);
+    this.scales = this.game.chapter && new Scales(scene, this.game.chapter.market);
+    this.market = this.game.chapter && new Market(scene, phone);
     this.dispatch = this.game.chapter && new DispatchView(scene, this.game.chapter.station);
     this.stores = this.game.chapter && new Stores(scene, phone, this.game.chapter);
     this.laundry = this.game.chapter && new Rack(scene, phone);
@@ -402,6 +410,8 @@ export class Play {
     if (this.game.chapter) this.feeder?.update(this.game.time, this.game.chapter.switchPuzzle.state, this.game.rides.get(SWITCH.liftId), this.k);
     this.power?.draw(cam.eye, this.game.time);
     this.court?.update(cam.eye, this.game.time);
+    if (this.game.chapter) this.market?.update(cam.eye, this.game.time, this.game.chapter.market.open, this.game.chapter.market.blinds);
+    this.scales?.draw(cam.eye, this.game.time);
     this.dispatch?.draw(cam.eye);
     this.yard?.update(cam.eye, this.game.time, this.game.log.step('price-on-your-arm')?.goal.do === 'fight', this.game.log.flag('nine-forty'), this.game.log.flag('station-footbridge'), this.game.chapter?.station.phase === 'choose');
     this.stores?.update(cam.eye, this.game.time, this.paused ? 0 : dt);

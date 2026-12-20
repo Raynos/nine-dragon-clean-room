@@ -176,9 +176,11 @@ export class GameHud {
       ['dead-drop', 'Two bowls left on the table at the noodle house'],
       ['under-paint', g.log.flag('broadcast') ? 'The names of the missing, on every radio' : 'A small chalk mark by each door'],
       ['price-on-your-arm', 'Two strangers on the 9:40, pretending it’s Sunday'],
+      ['last-passenger', 'A shopping bag full of rent receipts'],
+      ['red-pole', g.log.flag('han-spared') ? 'Two knocks to open the west gate' : 'A plate of glass where Han’s weight sat'],
     ] : SEEN;
     if (g.chapter) {
-      card.querySelector('h2')!.textContent = 'West Market';
+      card.querySelector('h2')!.textContent = 'The road to Eighteen Steps';
       card.querySelector('.next')!.textContent = 'The story pauses here. The trains keep running, and there’s work on the district boards.';
     }
     card.querySelector('ul')!.innerHTML = seen.filter(([quest]) => g.log.isDone(quest)).map(([, what], i) => `<li style="animation-delay:${(0.6 + i * 0.45).toFixed(2)}s">${what}</li>`).join('');

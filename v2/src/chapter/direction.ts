@@ -1,24 +1,13 @@
 // Camera coordinates in metres. Cut on recorded words so a different take
 // or a longer breath never advances an actor into the next exchange.
-import type { At, LineCue, SceneData, Shot, Target } from '../scene/data';
+import type { SceneData } from '../scene/data';
 import type { SceneId } from '../quests/types';
 import { SQUARE_Y } from '../ground/atlas';
 import { DEBT, INSPECTION, TABLE } from './campaign';
-import { SCRIPT, type ChapterLine } from './dialogue';
+import { close, dialogue, track, type Point } from './shots';
+import { NEGATIVE_CUT, SHUTTERS_CUT, UNDER_SCALES } from './pole-scenes';
+export { close, dialogue, track } from './shots';
 
-export function dialogue(ids: readonly ChapterLine[], start: At, pauses: Partial<Record<ChapterLine, number>> = {}): LineCue[] {
-  return ids.map((id, i) => ({
-    id, who: SCRIPT[id][0], at: i === 0 ? start : ids[i - 1] + '$+' + (pauses[id] ?? .35),
-  }));
-}
-type Point = readonly [number, number, number];
-export function track(t: At, name: string, at: Point, from: Point, to: Point, fov: number, tallFov = fov * 1.35): Shot {
-  return { t, name, frame: [at], from, to, az: 0, el: 0, fov, tall: { fov: tallFov } };
-}
-export function close(t: At, name: string, who: string, az: number, el = -3, push = .93): Shot {
-  return { t, name, frame: [who + ':top', who + ':chest'] as Target[], az, el, push, fov: 27, fill: .71, orbit: 4,
-    tall: { fov: 33, fill: .53, lead: [0, .1] } };
-}
 const launch = { x: -104, y: SQUARE_Y, z: -28.5 };
 export const ARRIVAL_SPEECH = ['shan.window', 'you.window', 'shan.strike', 'shan.late'] as const;
 export const ARRIVAL: SceneData = {
@@ -108,7 +97,7 @@ export const LUNCH: SceneData = {
   shots: [
     track(0, 'Lunch', [.03, .82, .04], [1.51, 1.12, -.45], [1.05, 1.29, -.26], 31, 47),
     track(2.3, 'The good bowl', [-1.09, 1.18, 0], [.82, 1.18, .64], [.74, 1.22, .63], 27),
-    track('you.dumpling-.35', 'Dumpling', [0, 1.19, 1.09], [.85, 1.18, -.39], [.77, 1.21, -.39], 28),
+    track('you.dumpling-.35', 'Dumpling', [0, 1.19, 1.09], [.85, .94, -.39], [.77, .91, -.39], 28),
     track('shan.test-.3', 'No witnesses', [-1.09, 1.17, 0], [.46, 1.18, .88], [.34, 1.16, .87], 25),
     track('qiao.count-.42', 'A man with a ledger', [0, 1.17, -1.09], [1.1, 1.18, .66], [.88, 1.2, .74], 26),
     track('shan.six-.36', 'Five', [-.56, 1.11, -.58], [1.65, 1.31, 1.34], [1.63, 1.48, 1.19], 33, 52),
@@ -123,10 +112,10 @@ export const LUNCH: SceneData = {
     track('shan.down+.18', 'He moves first', [-.39, 1.23, 1.12], [-1.42, 1.7, 3.03], [-1.79, 1.02, 3.21], 47, 59),
     track('shan.down+1.36', 'Under the table', [-1.51, .53, 1.96], [-.34, .19, .72], [-.54, .18, .84], 54, 64),
     track('you.shan-1.15', 'The name', [-1.64, .85, 2.08], [-2.33, .32, .78], [-2.27, .37, .94], 40),
-    track('shan.hold-.42', 'Found you', [-1.81, .34, 1.96], [-2.86, 1.32, 1.36], [-2.63, 1.19, 1.33], 42, 55),
+    track('shan.hold-.42', 'Found you', [-1.81, .55, 1.96], [-2.97, 1.14, 1.31], [-2.92, 1.07, 1.51], 49, 57),
     track('you.press-.4', 'Hold on', [-1.59, .84, 2.1], [-2.28, .38, .76], [-2.14, .41, .94], 35),
     track('shan.no-.24', 'No', [-2.01, .21, 1.89], [-2.57, 1.14, 1.73], [-2.47, 1.05, 1.78], 37, 48),
-    track('shan.never-.45', 'Promise', [-2.02, .2, 1.88], [-2.42, 1.21, 1.64], [-2.32, 1.06, 1.73], 31, 43),
+    track('shan.never-.45', 'Promise', [-2.02, .2, 1.88], [-2.68, .91, 2.16], [-2.55, .83, 2.12], 34, 47),
     track('shan.never$+.9', 'Day off', [-1.56, .86, 2.11], [-1.33, .27, .87], [-1.4, .29, 1.05], 33, 45),
     track('you.day$+.1', 'The men at the door', [-1.44, .99, 1.87], [-3.72, 1.87, 3.25], [-4.46, 2.01, 3.61], 51, 64),
   ],
@@ -233,5 +222,6 @@ export const CHECK: SceneData = {
   ],
 };
 export const FILMS: Partial<Record<SceneId, SceneData>> = {
+  'the-negative': NEGATIVE_CUT, 'shutters-down': SHUTTERS_CUT, 'under-the-scales': UNDER_SCALES,
   arrival: ARRIVAL, 'the-table': LUNCH, 'seven-sleeve': SLEEVE, 'carriage-three': CHECK,
 };

@@ -13,6 +13,8 @@ interface Wave {
   width?: number; depth?: number; radius?: number;
 }
 const WAVES: Record<string, Wave> = {
+  'west-market:carp': { name: 'The food deck', level: 2, guards: ['cleaver_boy', 'toll_shooter', 'rope_dart', 'runner'], radius: 3.65, width: 6, depth: 18 },
+  'west-market:han': { name: 'Iron Han', level: 3, guards: ['red_pole'], boss: true, width: 11.8, depth: 11.8 },
   'through-tower-station:yard-scales': { name: 'The weighing floor', level: 2, guards: ['cleaver_boy','cleaver_boy','toll_shooter'], width: 8, depth: 7, radius: 4.1 },
   'through-tower-station:yard-stair': { name: 'Haulage gang', level: 2, guards: ['rope_dart','cleaver_boy','cleaver_boy'], width: 6, depth: 5.7, radius: 3.2 },
   'through-tower-station:yard-roof': { name: 'Over the scales', level: 2, guards: ['toll_shooter','rope_dart','cleaver_boy'], width: 6, depth: 4.4, radius: 3.2 },

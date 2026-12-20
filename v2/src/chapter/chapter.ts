@@ -4,6 +4,8 @@ import type { Game } from '../game/game';
 import type { Step } from '../quests/types';
 import { RACK, rackHook } from '../places/stack/rack';
 import { Airwaves, SIGNAL_FLAGS } from './receiver';
+import { Kite, KITE_FLAGS } from './kite';
+import { MarketRun, POLE_FLAGS } from './market';
 import { Station, STATION_FLAGS } from './station';
 import { Hunts, HUNT_FLAGS } from './hunts';
 import { Blackout } from './blackout';
@@ -17,7 +19,7 @@ import { COLLECTOR, THREAD, squareCamps, storyWave } from './encounters';
 
 export type Offer = (at: Vec, reach: number, label: string, action: () => void,
   options?: { small?: boolean; hold?: number }) => void;
-export const MEMORY = [...STATION_FLAGS, ...HUNT_FLAGS, ...FIND_FLAGS, ...SIGNAL_FLAGS, 'mei-safe', 'shan-fm', 'shan-roof', 'shan-climb', 'shan-seven', 'shan-wrist',
+export const MEMORY = [...KITE_FLAGS, ...POLE_FLAGS, ...STATION_FLAGS, ...HUNT_FLAGS, ...FIND_FLAGS, ...SIGNAL_FLAGS, 'mei-safe', 'shan-fm', 'shan-roof', 'shan-climb', 'shan-seven', 'shan-wrist',
   'thread-seen', 'thread-grip', 'switch-lit', 'ladder', 'heard-collector', 'price-wave-one', 'price-wave-two'] as const;
 
 /** One instance belongs to one save. Absolutely no wall-clock timers. */
@@ -25,7 +27,9 @@ export class Chapter {
   /** For this frame only. The street keeps the actor, the shot directs the performance. */
   staged = new Map<string, import('../scene/score').ActorPose & { talk: number }>();
   readonly shan: Partner;
+  readonly kite: Kite;
   readonly station: Station;
+  readonly market: MarketRun;
   readonly hunts: Hunts;
   readonly blackout: Blackout;
   readonly finds: Finds;
@@ -39,7 +43,9 @@ export class Chapter {
     const rack = g.rides.get(RACK.id);
     if (rack) rackHook(g.hero, rack);
     squareCamps(g);
+    this.kite = new Kite(g);
     this.station = new Station(g);
+    this.market = new MarketRun(g);
     this.hunts = new Hunts(g);
     this.carriage = new Carriage(g);
     this.contracts = new Contracts(g);
@@ -51,6 +57,13 @@ export class Chapter {
     if (g.log.flag('thread-grip')) g.prize('red-thread');
     if (g.log.flag('switch-lit')) g.prize('switch-house');
   }
+  objective(id: Extract<Step['goal'], { do: 'activity' }>['id']) {
+    switch (id) {
+      case 'kite': return this.kite.objective;
+      case 'food-deck': return this.market.objective;
+      case 'last-passenger': return this.station.objective;
+    }
+  }
   prepare(step: Step): void {
     if (step.goal.do === 'fight') storyWave(this.g, step.goal.den);
     if (this.g.log.flag('shot')) this.shan.remove();
@@ -60,6 +73,9 @@ export class Chapter {
     this.carriage.tick();
     if (log.step('last-passenger')?.goal.do === 'activity' && !this.station.phase && !this.station.completed) this.station.start();
     this.station.tick();
+    if (log.step('above-the-scales')?.goal.do === 'activity' && this.kite.phase === 'idle' && !this.kite.completed) this.kite.start();
+    this.kite.tick();
+    this.market.tick();
     this.blackout.tick();
     this.hunts.tick();
     if (g.framed) return;
@@ -88,6 +104,8 @@ export class Chapter {
   }
   offer(add: Offer): void {
     const { g } = this;
+    this.kite.offer(add);
+    this.market.offer(add);
     this.blackout.offer(add);
     this.finds.offer(add);
     this.contracts.offer(add);

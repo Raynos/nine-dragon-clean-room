@@ -11,12 +11,15 @@ import type { ActorPose } from '../scene/score';
 import { scenePage, type ScenePage } from '../scene/page';
 import { ScenePlayer, type SceneLens } from '../scene/player';
 import { ARRIVAL, ARRIVAL_SPEECH, FILMS, LUNCH, SLEEVE, CHECK } from './direction';
+import { Negative } from './negative';
+import { NEGATIVE_CUT, SHUTTERS_CUT, UNDER_SCALES } from './pole-scenes';
 import { DeliveryProps } from './delivery';
 
 export class ChapterScenes {
   readonly player: ScenePlayer;
   readonly page: ScenePage;
   readonly props: DeliveryProps;
+  private readonly print: Negative;
   warm: number | null = null;
   private id: SceneId | null = null;
   private focus = new Object3D();
@@ -33,6 +36,7 @@ export class ChapterScenes {
       },
     });
     this.page = scenePage(this.player);
+    this.print = new Negative(s.scene);
     this.props = new DeliveryProps(s.scene, courier);
     game.playScene = (id) => {
       if (!FILMS[id]) return false;
@@ -42,14 +46,16 @@ export class ChapterScenes {
     if (!game.log.flag('shot')) this.player.prime(this.intro ? [ARRIVAL, LUNCH] : [LUNCH]);
     else if (!game.log.flag('seven-debt')) this.player.prime([SLEEVE]);
     else if (!game.log.flag('fare-paid')) this.player.prime([CHECK]);
+    else if (!game.log.flag('steps-open')) this.player.prime([NEGATIVE_CUT, SHUTTERS_CUT, UNDER_SCALES]);
   }
 
   private go(id: SceneId): boolean {
     const scene = FILMS[id];
     if (!scene || this.player.play(scene, true)) return false;
+    if (id === 'under-the-scales') this.game.fight.boss.hideVerdict(true);
     this.id = id;
     this.game.framed = true;
-    this.game.hushPartner();
+    this.game.hushStreet();
     return true;
   }
 
@@ -76,6 +82,8 @@ export class ChapterScenes {
       if (id !== 'arrival') g.sceneOver(id, seen);
       if (seen && id === 'the-table') p.prime([SLEEVE]);
       if (seen && id === 'seven-sleeve') p.prime([CHECK]);
+      if (seen && id === 'carriage-three') p.prime([NEGATIVE_CUT, SHUTTERS_CUT, UNDER_SCALES]);
+      if (id === 'under-the-scales') g.fight.boss.hideVerdict(false);
     }
   }
   crown(_id: PersonId): null { return null; }
@@ -84,6 +92,7 @@ export class ChapterScenes {
   draw(dt: number, k: number, _feet: Vec, _lens: SceneLens): (ActorPose & { talk: number }) | null {
     const p = this.player, g = this.game, run = p.main;
     const poses = g.chapter!.staged;
+    if (run?.data.id !== 'the-negative') this.print.show();
     if (run) {
       const now = p.actors(k, this.s.sound.audio.latency);
       g.chapter!.staged = now;
@@ -154,6 +163,23 @@ export class ChapterScenes {
         }
       } else {
         this.props.carry(g.log.flag('shot'), g.time, g.log.flag('seven-debt'));
+        if (run.data.id === 'the-negative') {
+          const when = (id: string) => t - run.score.lines.find(l => l.id === id)!.t;
+          const left = when('ling.left'), proof = when('ling.photo');
+          this.print.show(proof, left);
+          const weight = Math.max(0, Math.min(1, (proof+.71)*2, (9.43-proof)*2));
+          const bind = Math.max(0, Math.min(1, (2.4-left)*2));
+          const ling = now.get('ling')!, hero = now.get('courier')!;
+          const point = (x: number, y: number, z: number) => ({ x: -15+x, y: 248+y, z: 51+z });
+          if (bind) {
+            ling.contact = { weight:bind, left:point(-.034,1.05,.43), right:point(.084,1.05,.42), bow:.09 };
+            hero.contact = { weight:bind, right:point(.023,1.085,.451), bow:.21, curl:.52 };
+          } else if (weight) {
+            ling.contact = { weight, right: point(.107,1.14,.47), turn: .09, bow: .2 };
+            hero.contact = { weight, left: point(.172,1.16,.652), bow:.18 };
+          }
+        }
+        if (run.data.id === 'under-the-scales') now.get('pole')!.low = true;
         if (run.data.id === 'carriage-three' && t > run.score.lines.at(-1)!.t + .24) {
           now.get('tenant')!.low = true; now.get('courier')!.low = true;
         }

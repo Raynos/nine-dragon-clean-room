@@ -3,10 +3,17 @@ import { MHZ, RECEIVERS } from './receiver';
 
 const AFTER: Record<string, string> = {
   'dead-drop': 'Qiao’s signature, a boy in a vacant flat, and a shot through the window. Shan put you under the table. Five years’ rent for the arm that carries the case.',
+  'last-passenger': 'Mrs Lam got past the inspector with a bag full of receipts. Her key opens the maintenance footbridge over Tower Yard.',
+  'above-the-scales': 'A silk line, a passing train and a bird’s-eye view of home. Ho will lend you his camera again.',
   'price-on-your-arm': 'Seven took a favour in advance. A stranger on the train hid the case under her arm. The Carp took Ling to West Market.',
 };
 
 export function retell(c: Chapter, id: string): string {
+  if (id === 'red-pole') {
+    const way = c.g.log.flag('market-quiet') ? 'With both cameras blinded we slipped past the Carp.' : 'The Carp tried to hold the food deck.';
+    const debt = c.g.log.flag('han-spared') ? 'Han promised to open the west gate if I knock twice.' : 'Ling stayed to watch Han die.';
+    return way + ' ' + debt + ' A stamp on the glass leads to Doctor Fong.';
+  }
   if (id === 'under-paint') return c.g.log.flag('broadcast')
     ? 'Mei read the names of the tenants on the radio. A crowd gathered at the board. The back door to the Switch House is open.'
     : 'The chalk fish show the way out without giving names away. The back door to the Switch House is open.';
@@ -27,13 +34,19 @@ export function streetLog(c: Chapter): string {
   if (g.log.flag('tea-room')) notes.push('The Second Latch · A quiet pot of tea behind the yard.');
   else if (g.log.flag('green-key')) notes.push('A brass key · Try the second latch behind the goods yard.');
   else if (g.log.flag('tea-hint')) notes.push('Locked storeroom · Look for the green cord at Seven’s tea hatch.');
+  const sightings = c.hunts.reports.map(r => '<li><h4>' + r.name + '</h4><p>' + r.counter + '</p><small>' +
+    r.sightings.join(' · ') + (r.rewarded ? ' · Reward claimed' : '') + '</small></li>');
+  if (g.log.flag('station-footbridge')) notes.push('Tower Yard · The service bridge beside the platform is open.');
+  if (g.save.station?.dispatchBest) notes.push('Parcel dispatch · ' + g.save.station.dispatchBest + '/3 crates loaded on your best run.');
+  if (g.log.flag('kite-spool')) notes.push('Goldfish Landing · Ho’s silk is on your hook.');
   const saved = signals.saved;
   const title = `Inspection tapes · ${saved.length}/${RECEIVERS.length}`;
   const tapes = saved.map((r) => `<li><h4>${r.title}</h4><p>${r.clue}</p><small>${r.place} · ${MHZ(r.frequency)} MHz</small><button data-tape="${r.district}">Listen</button></li>`);
   if (g.log.flag('radio-families')) tapes.push('<li><h4>Occupied</h4><p>Six streets speaking through the train aerial.</p><button data-tape="train">Listen</button></li>');
   else if (saved.length === RECEIVERS.length) tapes.push('<li><h4>One last connection</h4><p>Find the aerial by the last seat in carriage three while the train is moving.</p></li>');
   return `${job ? `<section class="now"><h3>Work board</h3><ul><li><h4>${job.contract.title}</h4><p>${job.text}</p><small>${job.contract.coins} coins · ${job.contract.route}</small></li></ul></section>` : ''}
-    ${notes.length ? `<section class="been"><h3>Around the Square</h3><ul>${notes.map((n) => '<li><p>' + n + '</p></li>').join('')}</ul></section>` : ''}
+    ${sightings.length ? `<section class="been"><h3>Rare sightings</h3><ul>${sightings.join('')}</ul></section>` : ''}
+    ${notes.length ? `<section class="been"><h3>Around the city</h3><ul>${notes.map((n) => '<li><p>' + n + '</p></li>').join('')}</ul></section>` : ''}
     ${tapes.length ? `<section class="been tapes"><h3>${title}</h3><ul>${tapes.join('')}</ul></section>` : ''}`;
 }
 export function replay(c: Chapter, which: string): void {

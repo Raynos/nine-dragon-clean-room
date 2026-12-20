@@ -7,6 +7,7 @@ import type { Court, PlaceDef, Road } from '../places/types';
 import { HandCity } from './city';
 import { SWITCH, switchHouse } from '../places/stack/switch-house';
 import { court } from '../places/stack/court';
+import { market } from '../places/stack/market';
 import { yardFight } from '../places/stack/yard-fight';
 import { storeroom } from '../places/stack/storeroom';
 import { goodsYard } from '../places/stack/rack';
@@ -84,12 +85,22 @@ function definition(district: District): PlaceDef {
     spots[id + ':yard-stair'] = [86, SQUARE_Y + 5, 42];
     spots[id + ':yard-roof'] = [85, SQUARE_Y + 10, 30];
   }
+  if (district === 'market') {
+    spots[id + ':ho'] = [-72.6, SQUARE_Y + 6, 54];
+    spots[id + ':fork'] = [-86, SQUARE_Y + 5, 15];
+    spots[id + ':carp'] = [-15, SQUARE_Y - 2, 32];
+    spots[id + ':freezer'] = [-15, SQUARE_Y - 2, 51];
+    spots[id + ':hall-edge'] = [-44, SQUARE_Y - 12, 26];
+    spots[id + ':sellers'] = [-42, SQUARE_Y - 12, 23];
+    spots[id + ':scales-floor'] = [-46.2, SQUARE_Y - 12, 21.4];
+  }
   const build = (): Build => {
     const b = new Build();
     for (const f of fs) lay(b, f);
     buildPlatform(b, district);
     enclose(b, district);
     if (district === 'station') yardFight(b);
+    if (district === 'market') market(b);
     if (district === 'square') {
       // The street kit is drawn separately. Only collisions and anchors belong here.
       for (const box of STREET.boxes) b.parts.push({ ...box, ghost: true });

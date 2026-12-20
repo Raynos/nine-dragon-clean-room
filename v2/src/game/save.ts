@@ -3,6 +3,7 @@
 // So a step is kept with its words (steps may be put in before it), what is carried is worked out again from the
 // quests, and where they stood is a point only while that District is as it was, and a name after that.
 import { MEMORY } from '../chapter/chapter';
+import { readKite } from '../chapter/kite';
 import { readStation } from '../chapter/station';
 import { readHunts } from '../chapter/hunts';
 import { readBlackout } from '../chapter/blackout';
@@ -106,6 +107,7 @@ export function read(raw: string | null): Loaded | 'newer' | null {
   save.lifts = strings(s.lifts);
   save.seconds = num(s.seconds, 0, 1e9, 0);
   if (handCity()?.stack && s.contracts) save.contracts = readContracts(s.contracts, save.seconds);
+  if (handCity()?.stack && s.kite) save.kite = readKite(s.kite);
   if (handCity()?.stack && s.station) save.station = readStation(s.station, save.seconds);
   if (handCity()?.stack && s.hunts) save.hunts = readHunts(s.hunts, save.seconds);
   if (handCity()?.stack && s.blackout) save.blackout = readBlackout(s.blackout, save.seconds);
