@@ -557,11 +557,13 @@ export function hood(W: Wardrobe) {
   const { B, gear: g } = W, M = B.rig.m, hk = M.hk, col = W.out.hood!, head = B.rig.id.head;
   const q = new Quaternion().setFromAxisAngle(new Vector3(1, 0, 0), -Math.PI / 2), m0 = g.mark();
   // [z, up, down, half width] in head units, from the turned-in rim to the back of the skull
-  const R = [[0.07, 0.113, 0.119, 0.087], [0.086, 0.1125, 0.1185, 0.0865], [0.0925, 0.1165, 0.122, 0.09], [0.091, 0.123, 0.127, 0.096], [0.078, 0.133, 0.135, 0.106], [0.04, 0.146, 0.15, 0.12], [-0.02, 0.143, 0.16, 0.12], [-0.075, 0.13, 0.168, 0.11], [-0.118, 0.1, 0.16, 0.088], [-0.145, 0.06, 0.13, 0.055], [-0.155, 0.02, 0.05, 0.02]];
-  const rings: Ring[] = R.map(([z, up, dn, w], i) => ({ c: new Vector3(0, M.headY + (0.05 + (i > 5 ? 0.012 * (i - 5) : 0)) * hk, z * hk), q, rx: w * hk, rz: up * hk, rzb: dn * hk, n: 2.2, v: (0.1 - z) * hk, s: i }));
+  // Bring the lining back under the brow and jaw. The hood is open
+  // at the face, with a dark return behind its rolled hem.
+  const R = [[.012, .091, .094, .062], [.041, .098, .108, .073], [.056, .11, .116, .081], [0.07, 0.113, 0.119, 0.087], [0.086, 0.1125, 0.1185, 0.0865], [0.0925, 0.1165, 0.122, 0.09], [0.091, 0.123, 0.127, 0.096], [0.078, 0.133, 0.135, 0.106], [0.04, 0.146, 0.15, 0.12], [-0.02, 0.143, 0.16, 0.12], [-0.075, 0.13, 0.168, 0.11], [-0.118, 0.1, 0.16, 0.088], [-0.145, 0.06, 0.13, 0.055], [-0.155, 0.02, 0.05, 0.02]];
+  const rings: Ring[] = R.map(([z, up, dn, w], i) => ({ c: new Vector3(0, M.headY + (0.05 + (i > 8 ? 0.012 * (i - 8) : 0)) * hk, z * hk), q, rx: w * hk, rz: up * hk, rzb: dn * hk, n: 2.2, v: (0.1 - z) * hk, s: i - 3 }));
   g.tube(rings, Math.round(34 * B.q), {
     mat: MAT.cloth, cap1: true, skin: (_r, _i, _a, _p, o) => o.one(head), // (dark inside; a line of stitching behind the hem)
-    col: (r, _i, _a, o) => { const k = r.s! < 1.5 ? 0.55 : r.s === 3 ? 0.8 : 1; o[0] = col[0] * k; o[1] = col[1] * k; o[2] = col[2] * k; },
+    col: (r, _i, _a, o) => { const k = r.s! < 0 ? .14 : r.s! < 1.5 ? .39 : r.s === 2 ? 1.16 : r.s === 3 ? .68 : 1; o[0] = col[0] * k; o[1] = col[1] * k; o[2] = col[2] * k; },
     // the hem itself wanders by a few millimetres, as cloth with a cord in it does; behind it the folds deepen toward the back
     // (taller than wide at the hem, as a hood pulled by its own weight is)
     disp: (r, _i, a) => (r.s! < 1 ? 0 : hk * ((0.006 * fold(a * 1.3, 0.4, 47) + 0.0035 * Math.cos(2 * a)) * Math.min(1, r.s! / 2) * (r.s! < 6 ? 1 : 0.3) + (r.s! > 3 ? 0.008 * fold(a * 2.6, r.s! * 1.7, 31) : 0))),

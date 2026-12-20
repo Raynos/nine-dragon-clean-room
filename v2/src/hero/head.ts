@@ -641,7 +641,13 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
         } else if (style === 'long') {
           // a fringe to the brow in front; the rest falls from a parting to the jaw
           const fringe = a < 1.0 && py0 > 0.085 && pz0 > 0.02 && s < 0.5;
-          if (fringe) lock(theta, Y, { len: clamp((py0 - (yBrow + 0.001 + 0.016 * r() * r())) * (1.05 + 0.3 * r()), 0.02, 0.08), width: width * 0.8, nseg: 5, grav: 0.75, lift0: 0.002, lift1: 0.004 + 0.003 * r(), shade,
+          if (fringe && cut === 'parted') {
+            const side = px0 < -.021 ? -1 : 1;
+            lock(theta, Y, {
+              len: .051 + .016 * r(), width: width * .97, nseg: 6, grav: .38, lift0: .0015, lift1: .004, swell: .004, shade,
+              flow: (_pt, out, t) => out.set(side * (.92 - .53 * t), -.43 - .65 * t, .15 - .52 * t),
+            });
+          } else if (fringe) lock(theta, Y, { len: clamp((py0 - (yBrow + 0.001 + 0.016 * r() * r())) * (1.05 + 0.3 * r()), 0.02, 0.08), width: width * 0.8, nseg: 5, grav: 0.75, lift0: 0.002, lift1: 0.004 + 0.003 * r(), shade,
             flow: (pt, out) => { out.set(0.25 * Math.sign(pt.x) * ss(0.02, 0.06, Math.abs(pt.x)), -1, 0.55); } });
           else lock(theta, Y, { len: (py0 + 0.07 + 0.02 * r()) * 1.02 + 0.03 * ss(0.12, 0.17, py0), width, nseg: q >= 0.9 ? 7 : 5, grav: 0.8, lift0: 0.0025, lift1: 0.006 + 0.004 * r(), shade,
             flow: (pt, out) => { const top = ss(0.13, 0.17, pt.y); out.set(Math.sign(pt.x || sgn) * (0.9 * top + 0.08), -1, -0.12 * top); } });

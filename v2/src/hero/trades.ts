@@ -415,7 +415,7 @@ export const NAMED: Readonly<Record<'shan' | 'qiao' | 'mei' | 'ling' | 'seven' |
     outfit: {
       coat: { col: hex(0xca8c28), trim: hex(0x78472d), hem: 0.69, flare: 0.074, sleeve: 1.72, sash: null, belt: hex(0x514437) },
       trousers: hex(0x353541), boots: { col: hex(0x532719), top: 1.05, sole: 0.025 }, bracers: null, scarf: { col: hex(0x1c655e), tail: 0.3 }, hat: null, sword: false, hook: false,
-      hair: { col: [0.014, 0.012, 0.012], style: 'long' }, hood: hex(0xca8c28),
+      hair: { col: [0.016, 0.013, 0.012], style: 'long', cut: 'parted' }, hood: hex(0xca8c28),
     },
   },
   ma: {

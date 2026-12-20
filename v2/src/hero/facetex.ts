@@ -175,13 +175,13 @@ export function faceTexture(m: HeadMarks, p: BodyParams, hair: { col: [number, n
   // Thin with age, the scalp is skin with a grey cast and not a painted cap.
   const bald = hair.style === 'bald', thin = m.thin, hc = bald ? [150, 140, 140] : [hair.col[0] * 600 + 24, hair.col[1] * 600 + 20, hair.col[2] * 600 + 20];
   // (thin hair still colours the scalp it lies on: at 0.25 the gaps between an old man's locks were bare patches)
-  const full = bald ? 0.5 : 1 - 0.42 * thin;
+  const full = bald ? 0.13 : 1 - 0.42 * thin;
   // Column by column, each with its own edge: the hairline is a fringe of roots, some low, some high, never a ruled line.
   for (let X = 0; X < S; X += 2) {
     const th = thetaOfU((X + 1) / S), rag = r() * r();
     const hl = m.hairline(th) + 0.0012 * Math.sin(X * 0.031 / mm) + 0.0008 * Math.sin(X * 0.11 / mm + 1) - 0.007 * rag + 0.002;
     let v = 0; for (let k = 0; k < 24; k++) { const mid = v + 1 / (2 << k); if (heightOfV(mid) < hl) v = mid; }
-    const Y = (1 - v) * S, soft = (10 + 30 * r()) * mm, g = c.createLinearGradient(0, Y + 4 * mm, 0, Y - soft);
+    const Y = (1 - v) * S, soft = (bald ? 74 + 12 * r() : 10 + 30 * r()) * mm, g = c.createLinearGradient(0, Y + 4 * mm, 0, Y - soft);
     g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, rgba(hc[0] * 0.5 + 128, hc[1] * 0.5 + 118, hc[2] * 0.5 + 114, 0.7 * full)); g.addColorStop(1, rgba(hc[0], hc[1], hc[2], full));
     c.fillStyle = g; c.fillRect(X, 0, 2, Y + 4 * mm);
   }
