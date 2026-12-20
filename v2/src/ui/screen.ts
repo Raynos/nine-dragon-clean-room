@@ -6,7 +6,7 @@ import { arrows } from './menu';
 import { settings } from './settings';
 import './screen.css';
 
-export type ScreenId = 'map' | 'character' | 'bag' | 'skills' | 'log' | 'settings';
+export type ScreenId = 'map' | 'character' | 'bag' | 'skills' | 'log' | 'settings' | 'radio' | 'board';
 /** in this order on the frame, whoever comes first */
 const ORDER: readonly ScreenId[] = ['map', 'character', 'bag', 'skills', 'log', 'settings'];
 
@@ -52,7 +52,10 @@ function tabs(): void {
 }
 function show(s: Screen): void {
   now?.close?.();
-  now = s; last = s.id;
+  now = s;
+  // Activities at a physical socket cannot be reopened from the pause menu.
+  if (ORDER.includes(s.id)) last = s.id;
+  root!.classList.toggle('local', !ORDER.includes(s.id));
   const body = document.createElement('div');
   body.className = `body ${s.id}`;
   body.setAttribute('role', 'tabpanel');

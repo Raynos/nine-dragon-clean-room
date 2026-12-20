@@ -16,6 +16,7 @@ import { newGear, wornOf, type Gear } from './items';
 import { EDGE, NEXT, TOP_LEVEL, type ProgressSave } from './progress';
 import { LINING, POCKET } from './shop';
 import { STORY, wages } from './story';
+import { replay, retell, streetLog } from '../chapter/ledger';
 import './screens.css';
 
 /** what the screens ask of the game beside its facts */
@@ -123,14 +124,17 @@ export function skillsSheet(level: number, skilled: Skilled, thumbs: boolean): s
 export function logSheet(g: Game): string {
   const { log } = g, first = log.tracked(), on = log.live().filter((l) => l.begun), done = log.save.done.flatMap((id) => log.quests.find((q) => q.id === id) ?? []);
   const won = (q: Quest): string => { const w = wages(q); return `<small>${w.xp} XP, ${coins(w.coins)}</small>`; };
-  const was = (q: Quest): string => `<li><h4>${q.name}</h4><p>${STORY[q.id] ?? ''}</p>${won(q)}</li>`;
+  const was = (q: Quest): string => `<li><h4>${q.name}</h4><p>${g.chapter ? retell(g.chapter, q.id) : STORY[q.id] ?? ''}</p>${won(q)}</li>`;
   const now = on.map(({ quest, step }) => {
     const here = quest.id === first?.quest.id, n = quest.steps.indexOf(step);
     return `<li class="${here ? 'on' : ''}"><h4>${quest.name}</h4><p>${here && g.words ? g.words : step.text}</p><div class="steps" role="img" aria-label="${n} of ${quest.steps.length} steps done">${quest.steps.map((_, i) => `<i class="${i < n ? 'done' : i === n ? 'now' : ''}"></i>`).join('')}</div>${won(quest)}${on.length < 2 ? '' : here ? '<em>Following</em>' : `<button data-quest="${quest.id}">Follow this</button>`}</li>`;
   }).join('');
   const main = done.filter((q) => q.main), sides = done.filter((q) => !q.main);
   return `<section class="now"><h3>Now</h3>${now ? `<ul>${now}</ul>` : '<p>The next street is being built. Walk where you like.</p>'}</section>
-    <section class="been"><h3>The story so far</h3>${main.length ? `<ol>${main.map(was).join('')}</ol>` : '<p>You have come to Nine Dragon City with a parcel for Chief Engineer Ma. Someone here will know where her office is.</p>'}</section>
+    ${g.chapter ? streetLog(g.chapter) : ''}
+    <section class="been"><h3>The story so far</h3>${main.length ? `<ol>${main.map(was).join('')}</ol>` : g.chapter
+      ? g.log.flag('shot') ? '<p>The case is locked to your wrist. Get out of the noodle house.</p>' : '<p>You and Shan have a case for Qiao. He’s waiting at a table in the noodle house.</p>'
+      : '<p>You have come to Nine Dragon City with a parcel for Chief Engineer Ma. Someone here will know where her office is.</p>'}</section>
     ${sides.length ? `<section class="been sides"><h3>And on the way</h3><ul>${sides.map(was).join('')}</ul></section>` : ''}`;
 }
 
@@ -199,7 +203,11 @@ export function gameScreens(g: Game, desk: Desk): void {
     open(body) {
       const draw = (): void => { body.innerHTML = logSheet(g); };
       draw();
-      body.addEventListener('click', (e) => { const id = (e.target as HTMLElement).dataset.quest; if (id) { g.log.track(id); draw(); } });
+      body.addEventListener('click', (e) => {
+        const { quest, tape } = (e.target as HTMLElement).dataset;
+        if (quest) { g.log.track(quest); draw(); }
+        if (tape && g.chapter) { closeScreen(); replay(g.chapter, tape); }
+      });
     },
   });
   addScreen({ id: 'skills', name: 'Skills', zh: '武功', icon: ICONS.skills, open(body) { body.innerHTML = skillsSheet(g.progress.save.level, g.fight.fighter, touch()); } });

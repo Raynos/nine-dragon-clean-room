@@ -58,7 +58,10 @@ import { Game } from './game';
 import { Hints } from './hints';
 import { GameHud } from './hud';
 import { Keeper, settleIn } from './save';
+import { desks, openDesk } from '../chapter/desks';
 import { dressCourier } from '../hero/equipment';
+import { RACK } from '../places/stack/rack';
+import { Rack } from '../cityscape/rack';
 import { SWITCH } from '../places/stack/switch-house';
 import { SwitchHouse } from '../cityscape/switch-house';
 import { Shutters } from '../cityscape/shutters';
@@ -141,6 +144,7 @@ export class Play {
   private readonly grow: GrowView;
   private readonly loot: LootView;
   private readonly moments: MomentView;
+  private readonly laundry: Rack | null;
   private readonly feeder: SwitchHouse | null;
   private readonly shutters: Shutters | null;
   private seen: SceneLens | null = null;
@@ -176,6 +180,7 @@ export class Play {
     // (one sound for a handful, not one for each coin)
     let rang = -1;
     this.loot = new LootView(scene, () => { if (this.game.time - rang > 0.12) { rang = this.game.time; s.sound.audio.play('cash', { volume: 0.35, pitch: 1.2 }); } });
+    this.laundry = this.game.chapter && new Rack(scene, phone);
     this.feeder = this.game.chapter && new SwitchHouse(scene, phone);
     this.shutters = this.game.connections && new Shutters(scene, this.game.connections);
     this.moments = new MomentView(scene, this.game, phone, (x, z, y) => { const h = s.place.phys.cast(x, y + 1.2, z, 0, -1, 0, 4, G_WORLD); return h ? y + 1.2 - h.t : y; });
@@ -188,6 +193,7 @@ export class Play {
     // (one thing at a time: the street's own talk is not written over ours)
     this.fightHud.written = (f) => this.hud.shows(f);
     this.hud.overheard = () => (!s.town || this.game.box || this.game.prompt || this.game.framed ? null : subtitles(s.town.said(), STREET_ACROSS)[0] ?? null);
+    if (this.game.chapter) desks(this.game.chapter, s.sound.audio);
     gameScreens(this.game, {
       stand: (pane) => { if (pane) this.portrait.open(pane, hero.pos, hero.facing, hero.grounded, s.view.sunFrom, s.place.phys); else this.portrait.close(); },
       turn: (by) => { this.portrait.turn += by; },
@@ -375,6 +381,7 @@ export class Play {
     this.folk.draw(cam.eye, this.s.hero, this.posing);
     this.grow.draw(this.paused ? 0 : dt, this.s.hero.pos, cam.look.yaw); this.loot.draw(this.paused ? 0 : dt, this.s.hero.pos);
     if (this.game.chapter) this.feeder?.update(this.game.time, this.game.chapter.switchPuzzle.state, this.game.rides.get(SWITCH.liftId));
+    this.laundry?.update(this.game.time, this.game.rides.get(RACK.id), this.game.log.flag('ladder'), this.k);
     this.shutters?.draw(this.paused ? 0 : dt, cam.eye);
     this.moments.draw(this.paused ? 0 : dt, this.s.hero);
   }
@@ -382,6 +389,7 @@ export class Play {
   after(dt: number): void {
     const { cam } = this.s;
     this.fightHud.draw(dt, cam);
+    if (this.game.chapter) openDesk(this.game.chapter);
     this.hud.draw(dt);
   }
   /** behind the title: draw what play will soon need, the way the lens looks; null when that is done */

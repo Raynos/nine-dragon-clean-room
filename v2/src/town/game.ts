@@ -12,7 +12,7 @@ import type { Figure } from './view';
 
 /** the part of game/game.ts that the street reads */
 export interface Story {
-  chapter?: { staged: ReadonlyMap<string, import('../scene/score').ActorPose & { talk: number }> } | null;
+  chapter?: { contracts?: { readonly escort: Passer | null }; staged: ReadonlyMap<string, import('../scene/score').ActorPose & { talk: number }> } | null;
   riding?: unknown;
   fight: { foes: readonly { alive: boolean; awake: boolean; pos: Vec }[] };
   /** people of something that happens on the way (game/moments.ts) */
@@ -79,7 +79,8 @@ export function street(g: Story, hero: Walker, scene: Ball | null = null): TownN
  */
 export function cast(g: Story, hero: Pick<Walker, 'pos'>, teller: Pick<Teller, 'now' | 'mouth'>, late = 0, sight: Vec | null = null): Figure[] {
   const { now } = teller, says = now && line(now.id).who, h = hero.pos, out: Figure[] = [], box = g.box, said = box?.now?.who ?? null;
-  const all: readonly Passer[] = [...g.folk.bodies, ...(g.moments?.people ?? [])];
+  const escort = g.chapter?.contracts?.escort;
+  const all: readonly Passer[] = [...g.folk.bodies, ...(g.moments?.people ?? []), ...(escort ? [escort] : [])];
   for (const { person: { id }, pos, facing, walking, pace, holds, on, look, job, plain, sex, age } of all) {
     if (SCENES.has(id) && (!g.chapter || id === 'yeung')) continue;
     const a = g.chapter?.staged.get(id);

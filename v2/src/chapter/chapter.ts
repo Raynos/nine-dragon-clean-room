@@ -2,13 +2,16 @@ import type { Look } from '../actors/mover';
 import type { Vec } from '../core/hook';
 import type { Game } from '../game/game';
 import type { Step } from '../quests/types';
+import { RACK, rackHook } from '../places/stack/rack';
+import { Airwaves, SIGNAL_FLAGS } from './receiver';
+import { Contracts } from './contracts';
 import { SwitchPuzzle } from './switch';
 import { Partner } from './shan';
 import { COLLECTOR, THREAD, squareCamps, storyWave } from './encounters';
 
 export type Offer = (at: Vec, reach: number, label: string, action: () => void,
   options?: { small?: boolean; hold?: number }) => void;
-export const MEMORY = ['mei-safe', 'shan-fm', 'shan-roof', 'shan-climb', 'shan-seven', 'shan-wrist',
+export const MEMORY = [...SIGNAL_FLAGS, 'mei-safe', 'shan-fm', 'shan-roof', 'shan-climb', 'shan-seven', 'shan-wrist',
   'thread-seen', 'thread-grip', 'switch-lit', 'ladder', 'heard-collector'] as const;
 
 /** One instance belongs to one save. Absolutely no wall-clock timers. */
@@ -16,10 +19,16 @@ export class Chapter {
   /** For this frame only. The street keeps the actor, the shot directs the performance. */
   staged = new Map<string, import('../scene/score').ActorPose & { talk: number }>();
   readonly shan: Partner;
+  readonly signals: Airwaves;
+  readonly contracts: Contracts;
   readonly switchPuzzle: SwitchPuzzle;
   constructor(readonly g: Game) {
     this.shan = new Partner(g);
+    const rack = g.rides.get(RACK.id);
+    if (rack) rackHook(g.hero, rack);
     squareCamps(g);
+    this.contracts = new Contracts(g);
+    this.signals = new Airwaves(g);
     this.switchPuzzle = new SwitchPuzzle(g);
     if (g.log.flag('thread-grip')) g.prize('red-thread');
     if (g.log.flag('switch-lit')) g.prize('switch-house');
@@ -32,6 +41,8 @@ export class Chapter {
     const { g } = this, { log, fight, hero } = g;
     if (g.framed) return;
     this.shan.tick(look);
+    this.contracts.tick();
+    this.signals.advance();
     this.switchPuzzle.tick();
     if (fight.dens.cleared(COLLECTOR) && !log.flag('mei-safe')) {
       log.raise('mei-safe'); g.earn(7);
@@ -53,6 +64,8 @@ export class Chapter {
   }
   offer(add: Offer): void {
     const { g } = this;
+    this.contracts.offer(add);
+    this.signals.offer(add);
     for (const lock of g.connections?.doors ?? []) {
       const b = lock.bounds, h = g.hero.pos;
       if (g.connections!.isOpen(lock.to) || Math.abs(h.y - lock.at.y) > 1.9 ||

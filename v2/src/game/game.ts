@@ -515,6 +515,7 @@ export class Game {
       found.push({ far: d + (o.small ? 1 : 0) + (back ? 10 : 0), text, hold: o.hold, act });
     };
     this.chapter?.switchPuzzle.offer(offer);
+    if (this.rides.carrying) this.chapter?.signals.aboard(offer);
     if (restricted) return this.pickPrompt(c, found);
     this.chapter?.offer(offer);
     const tracked = this.log.tracked()?.quest, live = this.log.live().sort((a, b) => Number(b.quest === tracked) - Number(a.quest === tracked) || Number(b.begun) - Number(a.begun));
@@ -522,6 +523,7 @@ export class Game {
       const g = step.goal;
       if (g.do === 'talk') { const b = this.folk.of(g.to); offer(b.pos, TALK, `Talk to ${b.person.name}`, () => this.open(g.to, g.say, () => this.log.talked(quest, step))); }
       if (g.do === 'shop') { const b = this.folk.of(g.to); offer(b.pos, TALK, `Buy from ${b.person.name}`, () => this.trade(g.to, b.person.name, SELLERS[g.to] ?? [])); }
+      if (this.chapter && g.do === 'use' && g.at === 'dragon-gate-square:radio') continue;
       if (g.do === 'use' || g.do === 'carry') offer(this.at(g.do === 'use' ? g.at : g.to), USE, g.verb, () => { if (g.do === 'use' && g.read) this.say(g.read, 6); this.log.used(quest, step); }, { hold: g.do === 'use' ? g.hold : 0 });
     }
     if (known(STALL)) offer(this.at(STALL), USE, 'See what the smith has', () => this.trade(null, 'The smith', ['edge']), { small: true });

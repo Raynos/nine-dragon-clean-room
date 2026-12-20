@@ -49,7 +49,7 @@ export const SIDES: Quest[] = [{
     { text: 'Ask Mei about the yellow marks', goal: { do: 'talk', to: 'mei', say: [
       { if: 'shot', say: ['mei.after'] }, { if: 'radio-square', say: ['mei.heard'], or: ['mei.paint', 'mei.paint2'] }, 'mei.sketch',
     ] } },
-    { text: 'Tune the radio above Mei’s shop', goal: { do: 'use', at: square('radio'), verb: 'Tune the rooftop set' }, flag: 'radio-square', end: ['radio.square'] },
+    { text: 'Tune the radio above Mei’s shop', goal: { do: 'use', at: square('radio'), verb: 'Tune the rooftop set' }, flag: 'radio-square' },
     { text: 'Search behind the fuse cupboard sketch', goal: { do: 'use', at: square('fuse'), verb: 'Take the notices' }, flag: 'slips' },
     { text: 'Decide how to warn the tenants', goal: { do: 'talk', to: 'mei', say: ['mei.slips', {
       choose: [{ say: 'you.call', then: ['mei.air'], flag: 'broadcast' }, { say: 'you.private', then: ['mei.chalk'], flag: 'chalk' }],

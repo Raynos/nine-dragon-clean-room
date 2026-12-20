@@ -6,6 +6,7 @@ import { Build, type P3, type Span } from '../places/build';
 import type { Court, PlaceDef, Road } from '../places/types';
 import { HandCity } from './city';
 import { SWITCH, switchHouse } from '../places/stack/switch-house';
+import { goodsYard } from '../places/stack/rack';
 import { square } from '../places/stack/square';
 import { enclose, paving } from './edges';
 import { buildPlatform, PLATFORMS } from './stack-rail';
@@ -84,6 +85,7 @@ function definition(district: District): PlaceDef {
       b.anchors.push(...STREET.anchors);
       square(b);
       switchHouse(b);
+      goodsYard(b);
     }
     return b;
   };
