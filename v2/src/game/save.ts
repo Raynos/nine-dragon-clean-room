@@ -3,6 +3,7 @@
 // So a step is kept with its words (steps may be put in before it), what is carried is worked out again from the
 // quests, and where they stood is a point only while that District is as it was, and a name after that.
 import { MEMORY } from '../chapter/chapter';
+import { readBlackout } from '../chapter/blackout';
 import { CHAPTER } from '../chapter/campaign';
 import { CONNECTION_FLAGS, districtAt, districtOpen } from '../chapter/connections';
 import { readContracts } from '../chapter/contracts';
@@ -103,6 +104,7 @@ export function read(raw: string | null): Loaded | 'newer' | null {
   save.lifts = strings(s.lifts);
   save.seconds = num(s.seconds, 0, 1e9, 0);
   if (handCity()?.stack && s.contracts) save.contracts = readContracts(s.contracts, save.seconds);
+  if (handCity()?.stack && s.blackout) save.blackout = readBlackout(s.blackout, save.seconds);
   const name = typeof spot.on === 'string' ? spot.on : START, point = [at.x, at.y, at.z], whole = point.every((v) => typeof v === 'number' && Math.abs(v) < FAR);
   // a street that is gone: the heart of its District, if that still has one
   const heart = `${districtId(name)}:heart`;
