@@ -29,10 +29,30 @@ export function load(): Plugin {
     transformIndexHtml: {
       order: 'post',
       handler(_, { bundle }) {
-        const shared = Object.values(bundle ?? {}).filter((c) => c.type === 'chunk' && !c.isEntry && c.name === 'engine');
+        const files = Object.values(bundle ?? {});
+        const shared = files.filter((c) => c.type === 'chunk' && !c.isEntry && c.name === 'engine');
+        // Start the two later waves of city modules alongside physics.
+        // Keep the actual imports in their normal order, including error
+        // handling. Proofs, test arenas and the undressed city don't need
+        // the production street meshes.
+        const city = files.filter(c => c.type === 'chunk' &&
+          ['play','view','workrooms','placed','place','skyline'].includes(c.name));
+        const fonts = files.filter(c => /\/(song|kai)-[^/]+\.woff2$/.test(c.fileName));
+        const paths = [...city, ...fonts].map(c => './' + c.fileName);
+        const earlier = `if (document.documentElement.classList.contains('city') &&
+          !/[?&](?:walk|at|old|stack=0|dress=0)\\b/.test(location.search))
+          for(const href of ${JSON.stringify(paths)}) {
+            const link = document.createElement('link');
+            link.href = href;
+            link.crossOrigin = 'anonymous';
+            if (href.endsWith('.woff2')) { link.rel = 'preload'; link.as = 'font'; }
+            else link.rel = 'modulepreload';
+            document.head.append(link);
+          }`;
         const get = `fetch('./${wasm}')`;
         return [
           ...shared.map((c) => ({ tag: 'link', attrs: { rel: 'modulepreload', crossorigin: true, href: `./${c.fileName}` }, injectTo: 'head' as const })),
+          ...(paths.length ? [{ tag: 'script', children: earlier, injectTo: 'head' as const }] : []),
           // (not a preload link: Safari does not hand that to a fetch, and gets the file twice)
           ...(wasm ? [{ tag: 'script', children: `__physics = ${get}.catch(() => ${get})`, injectTo: 'head' as const }] : []),
         ];
