@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { StackCity } from '../src/ground/stack';
-import { TANKS } from '../src/places/stack/market';
+import { RING_EYES, TANKS } from '../src/places/stack/market';
 import { Bot, rig } from './bot';
 
 async function market(x: number, y: number, z: number) {
@@ -54,4 +54,18 @@ describe('West Market streets', () => {
     walk(-48, -12, 12.01);
     walk(-48, -12, 21);
   });
+  for (const [x, z, dx, dz] of RING_EYES) {
+    it('hooks from the floor through the gallery gap at ' + [x, z].join(', '), async () => {
+      const { bot } = await market(x + dx * 6.41, -12, z + dz * 6.41);
+      const { hero } = bot, eye = hero.eye;
+      bot.look.yaw = Math.atan2(eye.x - x, eye.z - z);
+      bot.look.pitch = Math.atan2(242.732 - eye.y, Math.hypot(eye.x - x, eye.z - z));
+      bot.stick(-dx, -dz); bot.run(0.19); bot.stick(0, 0);
+      expect(hero.hook?.id).toBe('ring-' + dx + '-' + dz);
+      bot.pad.tap('grapple');
+      bot.run(2);
+      expect(hero.pos.y, JSON.stringify(hero.pos)).toBeCloseTo(242.5, 1);
+      expect(hero.grounded).toBe(true);
+    });
+  }
 });

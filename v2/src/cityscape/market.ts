@@ -9,6 +9,7 @@ import { GLASS, TANKS } from '../places/stack/market';
 import { BOTH, JADE, LINEN, STEEL, workshopMetal } from './hoist';
 import { legends } from './plates';
 import { ivy } from './yard';
+import { ring } from './ring';
 import { barrows, textiles } from './trades';
 
 const PI = Math.PI, NIGHT = 0x202a2b, BRASS = 0xb49148, INK = 0x1e3035;
@@ -147,7 +148,7 @@ export class Market {
     this.group.name = 'West Market';
     this.group.position.y = SQUARE_Y;
     const lit = new Geo(), paint = workshopMetal();
-    for (const build of [textiles, barrows, (g: Geo) => aquarium(g, lit, phone)]) {
+    for (const build of [ring, textiles, barrows, (g: Geo) => aquarium(g, lit, phone)]) {
       const geo = new Geo();
       build(geo, phone);
       this.group.add(new THREE.Mesh(geo.build(), paint));
@@ -155,8 +156,10 @@ export class Market {
     this.school = schools(phone, this.lamp);
     this.group.add(new THREE.Mesh(lit.build(), this.lamp.m), this.school);
     legends(this.group, [
-      ['金魚街', 'Goldfish Steps', -61.943, 8.836, 55.99, 3.689, -PI / 2, 'wine'],
-      ['金魚街', 'Goldfish Steps', -61.886, 8.836, 55.99, 3.689, PI / 2, 'wine'],
+      ['秤房', 'Weigh House', -53.626, -7.943, 11.129, 3.46, 0, 'wine'],
+      ['西市', 'West Market', -42.503, -7.938, 32.249, 3.347, PI, 'jade'],
+      ['金魚階', 'Goldfish Steps', -61.943, 8.836, 55.99, 3.689, -PI / 2, 'wine'],
+      ['金魚階', 'Goldfish Steps', -61.886, 8.836, 55.99, 3.689, PI / 2, 'wine'],
     ]);
     scene.add(this.group);
   }
