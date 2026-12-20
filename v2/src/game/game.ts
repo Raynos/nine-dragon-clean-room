@@ -520,6 +520,7 @@ export class Game {
       this.chapter.trolley.offer(offer);
       return this.pickPrompt(c, found);
     }
+    this.chapter?.surgery.offer(offer);
     this.chapter?.switchPuzzle.offer(offer);
     this.chapter?.laundry.offer(offer);
     this.chapter?.carriage.offer(offer);

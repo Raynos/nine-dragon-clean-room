@@ -4,6 +4,7 @@ import type { Game } from '../game/game';
 import type { Step } from '../quests/types';
 import { RACK, rackHook } from '../places/stack/rack';
 import { Airwaves, SIGNAL_FLAGS } from './receiver';
+import { Surgery, SURGERY_FLAGS } from './surgery';
 import { Trolley, TROLLEY_FLAGS } from './trolley';
 import { StepsFire, STEPS_FIRE_FLAGS } from './steps-fire';
 import { Kite, KITE_FLAGS } from './kite';
@@ -21,7 +22,7 @@ import { COLLECTOR, THREAD, squareCamps, storyWave } from './encounters';
 
 export type Offer = (at: Vec, reach: number, label: string, action: () => void,
   options?: { small?: boolean; hold?: number }) => void;
-export const MEMORY = [...TROLLEY_FLAGS, 'brace', ...STEPS_FIRE_FLAGS, ...KITE_FLAGS, ...POLE_FLAGS, ...STATION_FLAGS, ...HUNT_FLAGS, ...FIND_FLAGS, ...SIGNAL_FLAGS, 'mei-safe', 'shan-fm', 'shan-roof', 'shan-climb', 'shan-seven', 'shan-wrist',
+export const MEMORY = [...SURGERY_FLAGS, ...TROLLEY_FLAGS, 'brace', ...STEPS_FIRE_FLAGS, ...KITE_FLAGS, ...POLE_FLAGS, ...STATION_FLAGS, ...HUNT_FLAGS, ...FIND_FLAGS, ...SIGNAL_FLAGS, 'mei-safe', 'shan-fm', 'shan-roof', 'shan-climb', 'shan-seven', 'shan-wrist',
   'thread-seen', 'thread-grip', 'switch-lit', 'ladder', 'heard-collector', 'price-wave-one', 'price-wave-two'] as const;
 
 /** One instance belongs to one save. Absolutely no wall-clock timers. */
@@ -29,6 +30,7 @@ export class Chapter {
   /** For this frame only. The street keeps the actor, the shot directs the performance. */
   staged = new Map<string, import('../scene/score').ActorPose & { talk: number }>();
   readonly shan: Partner;
+  readonly surgery: Surgery;
   readonly trolley: Trolley;
   readonly stepsFire: StepsFire;
   readonly kite: Kite;
@@ -48,6 +50,7 @@ export class Chapter {
     if (rack) rackHook(g.hero, rack);
     squareCamps(g);
     this.kite = new Kite(g);
+    this.surgery = new Surgery(g);
     this.trolley = new Trolley(g);
     this.stepsFire = new StepsFire(g);
     this.station = new Station(g);
@@ -88,6 +91,7 @@ export class Chapter {
     if (log.step('above-the-scales')?.goal.do === 'activity' && this.kite.phase === 'idle' && !this.kite.completed) this.kite.start();
     this.kite.tick();
     this.trolley.tick();
+    this.surgery.tick();
     if (log.flag('brake-strap') && !this.trolley.repaired) this.trolley.repair();
     if (!log.flag('brace') && log.step('eighteen-down')?.goal.do === 'fight' && hero.pos.x > 27 &&
         Math.hypot(hero.pos.x - 49.5, hero.pos.y - 230, hero.pos.z - 69) < 21) {

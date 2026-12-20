@@ -86,6 +86,10 @@ function definition(district: District): PlaceDef {
     spots[id + ':yard-stair'] = [86, SQUARE_Y + 5, 42];
     spots[id + ':yard-roof'] = [85, SQUARE_Y + 10, 30];
   }
+  if (district === 'ward') {
+    spots[id + ':mask'] = [42, SQUARE_Y - 30, -70];
+    spots[id + ':desk'] = [44.8, SQUARE_Y - 30, -56.9];
+  }
   if (district === 'steps') {
     spots[id + ':fei'] = [-86, SQUARE_Y, 85.8];
     spots[id + ':key-bowl'] = [-87, SQUARE_Y, 83];

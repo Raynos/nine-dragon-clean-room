@@ -16,7 +16,7 @@ export const CAST: Person[] = [
   actor('ling', 'west-market:ling'),
   actor('ho', 'west-market:ho', { flag: 'kite-spool', say: ['ho.rest'] }, { say: ['ho.hand'] }),
   actor('fei', 'eighteen-steps:fei'),
-  actor('fong', 'taiping-ward:clinic'),
+  actor('fong', 'taiping-ward:clinic', { flag: 'vein-open', say: ['fong.back'] }, { say: ['fong.still'] }),
   actor('ma', 'dragon-vein:ma'),
   // The old cutscene actor is held off stage. He is not a second resident.
   actor('yeung', 'dragon-gate-square:off-stage'),
@@ -38,6 +38,7 @@ export const INSPECTION: ChapterLine[] = [
   'guard.car','tenant.cover','you.price','tenant.fare','tenant.girl','tenant.window','guard.second','tenant.duck',
 ];
 const station = (id: string): Where => 'through-tower-station:' + id as Where;
+const ward = (id: string): Where => 'taiping-ward:' + id as Where;
 const stairs = (id: string): Where => 'eighteen-steps:' + id as Where;
 const market = (id: string): Where => 'west-market:' + id as Where;
 export const NEGATIVE: ChapterLine[] = [
@@ -103,6 +104,15 @@ export const MAIN: Quest[] = [{
     { text: 'Examine the numbers on the empty flat', goal: { do: 'use', at: stairs('marked'), verb: 'Touch the wet paint' }, xp: 22 },
     { text: 'Read the door with Ling', goal: { do: 'talk', to: 'ling', say: ['ling.marks','you.rent','ling.alike','you.heat','ling.blue'] },
       cast: { ling: stairs('marked') }, flag: 'ward-open' },
+  ],
+}, {
+  id: 'the-surgeon', name: 'The Surgeon', district: 'taiping-ward', level: 4, main: true, after: ['eighteen-down'], xp: 75, coins: 92,
+  steps: [
+    { text: 'Follow the drill to the clinic', goal: { do: 'go', at: ward('clinic'), near: 6.5 }, start: ['ling.dentist'], xp: 21 },
+    { text: 'Show Doctor Fong your arm', goal: { do: 'talk', to: 'fong', say: ['fong.queue', 'you.number', 'fong.sorry', 'you.floors'] }, flag: 'under-knife' },
+    { ...fight('Track Red Mask in the reflected light', ward('mask'), 110) },
+    { text: 'Hold the carbon sheet up to the lamp', goal: { do: 'use', at: ward('desk'), verb: 'Turn the sheet over' }, xp: 25 },
+    { text: 'Tell Fong about the markings', goal: { do: 'talk', to: 'fong', say: ['ling.found','you.fong','fong.free'] }, flag: 'vein-open' },
   ],
 }];
 export const SIDES: Quest[] = [{

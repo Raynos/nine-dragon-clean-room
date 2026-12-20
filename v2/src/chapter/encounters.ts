@@ -18,6 +18,7 @@ const WAVES: Record<string, Wave> = {
   'through-tower-station:yard-scales': { name: 'The weighing floor', level: 2, guards: ['cleaver_boy','cleaver_boy','toll_shooter'], width: 8, depth: 7, radius: 4.1 },
   'through-tower-station:yard-stair': { name: 'Haulage gang', level: 2, guards: ['rope_dart','cleaver_boy','cleaver_boy'], width: 6, depth: 5.7, radius: 3.2 },
   'through-tower-station:yard-roof': { name: 'Over the scales', level: 2, guards: ['toll_shooter','rope_dart','cleaver_boy'], width: 6, depth: 4.4, radius: 3.2 },
+  'taiping-ward:mask': { name: 'Red Mask', level: 5, guards: ['red_mask'], boss: true, width: 13.5, depth: 13.5 },
   'eighteen-steps:shield-wall': { name: 'The shield wall', level: 4, guards: ['visor_blade','visor_gunner','visor_blade','visor_blade'], width: 8, depth: 6.8, radius: 3.9 },
   'eighteen-steps:upper-gunner': { name: 'Overwatch', level: 3, guards: ['visor_gunner'], width: 12, depth: 3 },
   'eighteen-steps:lower-gunner': { name: 'The weigher', level: 3, guards: ['visor_gunner'], width: 4, depth: 6 },
