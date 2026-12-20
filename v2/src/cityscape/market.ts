@@ -1,12 +1,14 @@
 // A fishmonger on a hill builds each aquarium level, packing the legs to
 // the grade. All six tanks share a draw for the moving schools and air.
 import * as THREE from 'three/webgpu';
+import type { FishPump } from '../chapter/fish-pump';
 import type { Vec } from '../core/hook';
 import { SQUARE_Y } from '../ground/atlas';
 import { Geo, S, V3, xform } from '../look/geo';
 import { abs, attribute, float, fract, length, min, mix, normalWorldGeometry, positionGeometry, sin, smoothstep, sqrt, step, uniform, vec3 } from '../look/tsl';
 import { BOATS, GLASS, TANKS } from '../places/stack/market';
 import { BOTH, JADE, LINEN, STEEL, workshopMetal } from './hoist';
+import { Aerator } from './fish-pump';
 import { legends } from './plates';
 import { ivy } from './yard';
 import { ring } from './ring';
@@ -18,14 +20,15 @@ const rand = (i: number) => { const n = Math.sin(i * 41.37 + 0.681) * 28351.207;
 
 function lights() {
   const m = new THREE.MeshBasicNodeMaterial(), t = uniform(0), a = uniform(1), b = uniform(1), open = uniform(0);
+  const swim = uniform(0), oxygen = uniform(1);
   const c = attribute('aCol', 'vec4'), p = positionGeometry;
   const is = (k: number) => float(1).sub(step(0.35, abs(c.w.sub(k))));
   const on = is(S.emissive).add(is(S.rubber).mul(a)).add(is(S.gold).mul(b))
-    .add(is(S.tile).mul(open)).add(is(S.paper).mul(float(1).sub(open)));
+    .mul(oxygen.mul(0.82).add(0.18)).add(is(S.tile).mul(open)).add(is(S.paper).mul(float(1).sub(open)));
   const caustic = sin(p.x.mul(5).add(sin(p.y.mul(5).add(t))).add(t)).add(sin(p.z.mul(8).add(p.y.mul(7)).sub(t.mul(0.69))));
   m.name = 'Spray • illuminated tank backs and pilot lights';
   m.colorNode = c.rgb.mul(on.mul(caustic.mul(0.075).add(1)).add(0.032));
-  return { m, t, a, b, open };
+  return { m, t, a, b, open, swim, oxygen };
 }
 
 // Shape in unit half-heights. The forked tail opens aft and the paired
@@ -58,35 +61,47 @@ function fish(g: Geo, id: number, big: boolean) {
 }
 
 function schools(phone: boolean, clock: ReturnType<typeof lights>) {
-  const shoal = new Geo(), attr: number[] = [];
+  const shoal = new Geo(), attr: number[] = [], rise: number[] = [];
   for (const [i, [x, y, z, w]] of GLASS.entries()) {
     for (let j = 0; j < (phone ? 7 : 14); j++) {
       const id = j + i * 31, s = 0.071 + 0.089 * rand(id);
       const cx = x + (rand(id + 32) - 0.5) * (w - 3.56), cz = z + (rand(id + 93) - 0.5) * 0.24;
       const shape = new Geo();
       fish(shape, id, false);
-      shoal.add(shape, xform(cx, y + 1.281 + rand(id + 11) * 1.274, cz, 0, s));
-      for (let k = 0; k < shape.vertexCount; k++) attr.push(cx, cz, id * 1.361, 0.36 + rand(id + 83) * 0.38);
+      const h = 1.281 + rand(id + 11) * 1.274;
+      shoal.add(shape, xform(cx, y + h, cz, 0, s));
+      for (let k = 0; k < shape.vertexCount; k++) {
+        attr.push(cx, cz, id * 1.361, 0.36 + rand(id + 83) * 0.38);
+        rise.push(2.625 - h);
+      }
     }
     for (let j = 0; j < (phone ? 15 : 42); j++) {
       const k = shoal.vertexCount, id = j + i * 32, d = j % 2 ? 1 : -1;
       shoal.hex(0x8ee4da).sphere(0.009 + 0.025 * rand(id), x + d * (w * 0.33 + rand(id) * 0.19), y + 0.934, z + 0.371, 4, 3);
-      for (let n = k; n < shoal.vertexCount; n++) attr.push(0, 0, rand(id + 19), -0.318 - rand(id + 43) * 0.31);
+      for (let n = k; n < shoal.vertexCount; n++) {
+        attr.push(0, 0, rand(id + 19), -0.318 - rand(id + 43) * 0.31);
+        rise.push(rand(id + 51));
+      }
     }
   }
   const geo = shoal.build();
   geo.setAttribute('swim', new THREE.Float32BufferAttribute(attr, 4));
+  geo.setAttribute('rise', new THREE.Float32BufferAttribute(rise, 1));
   geo.boundingSphere!.radius += 2.3;
   const m = new THREE.MeshBasicNodeMaterial();
   const a = attribute('swim', 'vec4'), p = positionGeometry, c = attribute('aCol', 'vec4');
-  const t = clock.t, angle = t.mul(a.w).add(a.z), turn = sin(angle.add(PI / 2));
+  // As the aerators lose pressure, bubbles die away and the carp
+  // gather at the surface. Each fish rises as a whole, fins included.
+  const lift = attribute('rise', 'float'), air = clock.oxygen;
+  const t = clock.swim, angle = t.mul(a.w).add(a.z), turn = sin(angle.add(PI / 2));
   const ease = sqrt(turn.mul(turn).add(0.089)), dx = turn.div(ease), dz = sin(angle).mul(0.297).div(ease);
   const u = p.x.sub(a.x), v = p.z.sub(a.y).add(sin(t.mul(8.1).add(a.z).add(u.mul(11))).mul(min(0, u)).mul(0.25));
   const move = vec3(a.x.add(sin(angle).mul(1.12)).add(dx.mul(u)).sub(dz.mul(v)),
-    p.y.add(sin(angle.mul(2.4)).mul(0.107)), a.y.add(dx.mul(0.168)).add(dx.mul(v)).add(dz.mul(u)));
-  const bubbles = p.add(vec3(sin(angle.mul(6)).mul(0.057), fract(angle.negate()).mul(1.91), 0));
+    p.y.add(sin(angle.mul(2.4)).mul(0.107)).add(lift.mul(float(1).sub(air))), a.y.add(dx.mul(0.168)).add(dx.mul(v)).add(dz.mul(u)));
+  const height = mix(-0.23, fract(angle.negate()).mul(1.91), step(lift, air));
+  const bubbles = p.add(vec3(sin(angle.mul(6)).mul(0.057), height, 0));
   m.positionNode = mix(bubbles, move, step(0, a.w));
-  m.colorNode = c.rgb.mul(normalWorldGeometry.y.mul(0.43).add(1.08));
+  m.colorNode = c.rgb.mul(normalWorldGeometry.y.mul(0.43).add(1.08)).mul(air.mul(0.51).add(0.49));
   m.name = 'Goldfish Steps • breathing and turning schools';
   return new THREE.Mesh(geo, m);
 }
@@ -231,6 +246,7 @@ function catchOfTheDay(g: Geo, phone: boolean) {
 export class Market {
   readonly group = new THREE.Group();
   private readonly lamp = lights();
+  private readonly pump: Aerator;
   private readonly school: THREE.Mesh;
   private readonly jets: THREE.Mesh;
   private readonly sections: THREE.Mesh[] = [];
@@ -246,6 +262,8 @@ export class Market {
       this.sections.push(mesh);
       this.group.add(mesh);
     }
+    this.pump = new Aerator(paint, phone);
+    this.group.add(this.pump.group);
     this.school = schools(phone, this.lamp);
     this.jets = spray(phone, this.lamp);
     this.group.add(new THREE.Mesh(lit.build(), this.lamp.m), this.school, this.jets);
@@ -263,7 +281,7 @@ export class Market {
     scene.add(this.group);
   }
 
-  update(eye: Vec, seconds: number, rescued = false, blinds = 0) {
+  update(eye: Vec, seconds: number, rescued = false, blinds = 0, pump?: FishPump['state'] | null) {
     this.local.set(eye.x, eye.y - SQUARE_Y, eye.z);
     const reach = this.phone ? 43 : 62;
     this.group.visible = this.sections.reduce((any, section) => {
@@ -272,7 +290,13 @@ export class Market {
     }, false);
     if (!this.group.visible) return;
     this.school.visible = Math.hypot(eye.x + 46, eye.y - SQUARE_Y - 4, eye.z - 56) < (this.phone ? 34 : 48);
+    this.pump.group.visible = this.school.visible;
+    if (this.pump.group.visible) this.pump.update(seconds, pump);
     this.jets.visible = blinds !== 0 && this.school.visible;
+    // Integrate speed so a saved tank never jumps across a full swim cycle.
+    const dt = Math.max(0, Math.min(0.12, seconds - this.lamp.t.value));
+    this.lamp.oxygen.value = pump?.oxygen ?? 1;
+    this.lamp.swim.value += dt * (0.22 + 0.78 * this.lamp.oxygen.value);
     this.lamp.t.value = seconds;
     this.lamp.open.value = rescued ? 1 : 0;
     this.lamp.a.value = blinds & 1 ? 0 : 1;
