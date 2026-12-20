@@ -51,12 +51,18 @@ A browser probe on `b751344e` placed the Courier at the desk, used ordinary move
 
 The overlap check counts intersections greater than one pixel on both axes between the bark, action, note, banner, hint and direction prompt. These times use the loading windows directly. A first-time player will need time to read the signs and find a bay. The [three-parcel exercise](https://nine-dragon-field-notes.raynos.chatgpt.site/#freight) uses the actual frames at the register.
 
+The repeat run on `7d270a06` covered those same layouts in 14.22, 14.25 and 14.25 seconds. Portrait practice also delivered all three parcels. The coach acknowledged completion, no record appeared and the purse stayed empty. Across the four trips, 2,083 sampled frames displayed two or more prompts. None overlapped or ran off screen.
+
 ## Reproduce
 
 Use the save exporter and frozen production build from the [save audit](STABILITY.md). Run the control probe against the completed open-gates save export with Playwright and local Chrome. Each fixture opens a fresh browser and uses the real Continue button.
 
 ```bash
 export PLAYWRIGHT_MODULE=/path/to/playwright
+node v2/tools/bench-dispatch.mjs http://127.0.0.1:47858/ /tmp/dispatch-keys
+node v2/tools/bench-dispatch.mjs http://127.0.0.1:47858/ /tmp/dispatch-tall --portrait
+node v2/tools/bench-dispatch.mjs http://127.0.0.1:47858/ /tmp/dispatch-wide --landscape
+node v2/tools/bench-dispatch.mjs http://127.0.0.1:47858/ /tmp/dispatch-practice --portrait --practice
 node v2/tools/controls-browser.mjs http://127.0.0.1:47858/ /tmp/nd-qa-save.open-gates.json /tmp/controls-desktop.json
 node v2/tools/controls-browser.mjs http://127.0.0.1:47858/ /tmp/nd-qa-save.open-gates.json /tmp/controls-phone.json --phone
 node v2/tools/controls-browser.mjs http://127.0.0.1:47858/ /tmp/nd-qa-save.open-gates.json /tmp/controls-roof.json --roof-only
@@ -64,6 +70,8 @@ node v2/tools/controls-browser.mjs http://127.0.0.1:47858/ /tmp/nd-qa-save.open-
 pnpm v2:test tests/input.test.ts tests/combat/touch.test.ts tests/combat/lens.test.ts tests/chapter/ride-exit.test.ts tests/chapter/carriage.test.ts tests/chapter/ending.test.ts tests/chapter/escape.test.ts tests/stack-rail-art.test.ts --maxWorkers=2
 ```
 
-The probe records the renderer, input state, heading, pose, carriage ownership, world position and simulation time. `CONTROLS_IMAGES=/tmp/controls-frames` saves the melee, aimed and returned views. `--train-only` isolates the platform circuit. `--skip-train` isolates running, camera, interruption, jump, umbrella and hook. `--aim-only --baseline` reproduces the historical mouse and pointer-lock failures against the pre-fix build.
+The dispatch commands each start a fresh chapter at the counter. They save an image for each order and each delivery, plus the requested tracks, rewards, errors and HUD measurements in `result.json`. The other commands use the exported save.
+
+The control probe records the renderer, input state, heading, pose, carriage ownership, world position and simulation time. `CONTROLS_IMAGES=/tmp/controls-frames` saves the melee, aimed and returned views. `--train-only` isolates the platform circuit. `--skip-train` isolates running, camera, interruption, jump, umbrella and hook. `--aim-only --baseline` reproduces the historical mouse and pointer-lock failures against the pre-fix build.
 
 The fight fixture places a real active opponent at a fixed starting distance. The platform circuit starts from an adjusted saved point and lets the regular timetable run. The roof fixture starts just above an already-moving car to isolate roof contact followed by a trusted jump and glide. These setups leave movement, cast, landing, firing and camera code running normally. Desktop evidence uses WebGPU. Phone evidence uses Chrome’s emulated touch and phone-tier WebGL2. These traces cannot establish how physical Safari handles OS interruptions or how comfortably a person reaches the controls. No animal mount was present to audit.
