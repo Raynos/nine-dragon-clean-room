@@ -35,7 +35,7 @@ export const LEGS = [
   leg('T3', 'station', 'Stair to the trains', T + '10-roof-stair', [53, 5, 34], [53, 11, 20], 6, 4.4, { up: [[0, 5], [2, 5], [14, 11]], mark: ['daylight at its head', 53, 12.5, 18], cuts: [] }),
   leg('T4', 'station', 'The Platform', T + '01-platform, 02-train-arrives', [60, 11, 11.9], [18, 11, 11.9], 9.8, 5, { open: 'right: the train', mark: ['the mouth of the hole, full of day', 14, 13, 11], cuts: [[10, 0, 6, 5], [28, 0, 6, 5]] }),
 
-  leg('K1', 'market', 'Gate Hall', K + '01-gate-hall, 10-from-the-train-stop', [-98, 5, 14], [-58, 5, 14], 12, 6, { mark: ['the great lantern, hung at the canyon’s bend', -1, 4, 13], cuts: [[18, 0, 6, 4]] }),
+  leg('K1', 'market', 'Gate Hall', K + '01-gate-hall, 10-from-the-train-stop', [-95, 5, 14], [-58, 5, 14], 12, 6, { mark: ['the great lantern, hung at the canyon’s bend', -1, 4, 13], cuts: [[18, 0, 6, 4]] }),
   leg('K2', 'market', 'The Ramp', K + '02-the-ramp, 09-delivery-chase', [-58, 5, 13], [-20, -2, 13], 10, 7.5, { open: 'left: the canyon', mark: ['the great lantern, hung at the canyon’s bend', -1, 4, 13], cuts: [[18, 1, 6, 4]] }),
   leg('K3', 'market', 'Food Deck', K + '03-food-deck, 04-open-middle', [-15, -2, 8], [-15, -2, 62], 10, 8, { pocket: 1, open: 'left: the canyon', mark: ['the back door and its green lamp', -15, 0.5, 63], cuts: [[14, -2, 5, 5], [34, -2, 5, 5]] }),
   leg('K4', 'market', 'Goldfish Steps', K + '07-goldfish-steps', [-20, -2, 56], [-60, 6, 56], 8, 7, { mark: ['the goldfish on its landing', -62, 9, 55], cuts: [[16, 0, 6, 4]] }),
@@ -63,11 +63,15 @@ const room = (kind, id, place, name, at, y, h, o = {}) => ({ kind, id, place, na
 export const ROOMS = [
   room('hall', 'S-hall', 'square', 'Noodle House', [-42, -10, -72, -48], 0, 10, { paint: S + '04-teahouse-gallery', high: 'the gallery, +5', fight: 'Dead Drop: two waves, out by the kitchen' }),
   room('camp', 'S-a', 'square', 'Underdeck', [-40, -14, -30, -10], -8, 6.5, { cuts: [[-28, -21, 8, 5, 'S2']], paint: S + '07-underdeck', high: 'crates and the duct, +3' }),
-  room('camp', 'S-b', 'square', 'Goods Yard', [-92, -74, -56, -38], 0, 26, { sky: 1, cuts: [[-83, -47, 8, 6]], high: 'the loading deck, +4' }),
+  room('camp', 'S-b', 'square', 'Goods Yard', [-92, -74, -56, -38], 0, 26, { sky: 1, cuts: [[-80, -51, 7, 6]], high: 'the loading deck, +4' }),
   room('camp', 'S-c', 'square', 'Pigeon Roofs', [-90, -72, -38, -22], 14, 20, { roof: 1, cuts: [[-81, -30, 14, 12]], high: 'the lofts, +3' }),
   room('elite', 'S-e', 'square', 'Lift Hall', [42, 60, -26, -8], 0, 8, { paint: S + '06-lift-hall', high: 'the lift truss, +5' }),
   room('yard', 'S-y', 'square', 'Clock Yard', [14, 34, -38, -20], 0, 8, { paint: S + '10-quiet-hour', high: 'the slab, +5' }),
   room('yard', 'S-k', 'square', 'Kite Pocket', [44, 62, -66, -50], 12, 30, { roof: 1, paint: S + '09-kite-ledge', high: 'the frame, +4', fight: 'Dead Drop: the last ambush' }),
+
+  room('yard', 'S-temple', 'square', 'Temple roof', [-2, 10, -39, -20], 6, 14, { high: 'the bell gable, +3' }),
+  room('yard', 'S-switch', 'square', 'Switch House', [-57, -40, -46, -24], -8, 7, { high: 'the breaker cage, +3' }),
+  room('yard', 'S-relay', 'square', 'Feeder vault', [-78, -57, -37, -24], -8, 7, { high: 'the maintenance rack, +3' }),
 
   room('hall', 'T-hall', 'station', 'Tower Yard', [62, 92, 26, 54], 5, 30, { sky: 1, cuts: [[76, 40, 16, 12]], paint: T + '05-tower-yard', high: 'old car, +4; roof walk, +6', fight: 'Price on Your Arm: ground, stair, roof' }),
   room('camp', 'T-a', 'station', 'Freight Hall', [62, 80, 60, 78], 5, 8, { high: 'the crane rail, +4' }),
@@ -82,7 +86,7 @@ export const ROOMS = [
   room('elite', 'K-e', 'market', 'Cold Store', [-108, -90, -14, 4], -4, 6.5, { high: 'the meat rails, +3' }),
   room('yard', 'K-y', 'market', 'Goldfish Landing', [-76, -60, 48, 62], 6, 6, { paint: K + '07-goldfish-steps', high: '' }),
 
-  room('hall', 'E-hall', 'steps', 'Herbalists’ Court', [-22, 6, 88, 116], -10, 16, { cuts: [[-8, 102, 10, 6]], paint: E + '07-herbalists-court', high: 'three galleries, +4, +8', fight: 'Eighteen Floors Down: people to free' }),
+  room('hall', 'E-hall', 'steps', 'Herbalists’ Court', [-22, 6, 88, 116], -10, 16, { sky: 1, cuts: [[-8, 102, 10, 6]], paint: E + '07-herbalists-court', high: 'three galleries, +4, +8', fight: 'Eighteen Floors Down: people to free' }),
   room('camp', 'E-a', 'steps', 'Bridge House', [-24, -6, 62, 86], -2, 5, { paint: E + '03-bridge-house', high: 'the house itself' }),
   room('camp', 'E-b', 'steps', 'Funicular Yard', [14, 32, 78, 96], -14.5, 8, { paint: E + '06-goods-funicular', high: 'the trolley way, +4' }),
   room('camp', 'E-c', 'steps', 'Rain Drains', [-60, -44, 90, 106], -5, 5.5, { high: 'the pipe bridge, +3' }),
@@ -94,6 +98,9 @@ export const ROOMS = [
   room('camp', 'W-b', 'ward', 'Shared Kitchen', [-32, -14, -44, -28], -30, 7, { high: 'the store deck, +3.5' }),
   room('camp', 'W-c', 'ward', 'Over the Row', [56, 72, -40, -20], -20, 7, { paint: W + '08-light-shaft-up', high: 'water tanks, +3' }),
   room('elite', 'W-e', 'ward', 'Coffin Homes', [70, 86, -6, 10], -20, 7, { high: 'the upper bunks, +3' }),
+
+  room('yard', 'W-archive', 'ward', 'Flood Archive', [4, 22, -80, -64], -30, 7, { high: 'the return crank, +3' }),
+  room('yard', 'W-records', 'ward', 'Submerged records', [4, 22, -80, -64], -38, 7, { high: 'the floating files, +3' }),
 
   room('hall', 'V-hall', 'vein', 'Pipe Works', [-44, -16, 22, 50], -44, 13, { paint: V + '10-neon-hawk', high: 'two rings, +4 and +9', fight: 'Hawk: up through his crew' }),
   room('camp', 'V-a', 'vein', 'Condensers', [-72, -54, 34, 52], -44, 7, { paint: V + '07-repair-shop', high: 'the hot pipes, +3' }),
@@ -125,6 +132,14 @@ export const WAYS = [
   flat('s13', 'square', 'Train stop', [-46, -18, -20.6, -15.7], 11, 5, { stop: 1 }),
   way('s14', 'square', 'Stop stair', [-46, 11, -18], [-66, 0, -18], 4, 4, { inside: 'S2' }),
   flat('s15', 'square', 'its foot', [-70, -66, -24, -16], 0),
+  flat('s16', 'square', 'Underdeck landing', [-33, -29, -10, -6], -8),
+  way('s21', 'square', 'Counterweight stair', [-92, 0, -51], [-105, 7, -51], 4),
+  flat('s22', 'square', 'Laundry landing', [-109, -105, -53, -42], 7),
+  way('s23', 'square', 'Laundry stair', [-105, 7, -44], [-92, 14, -44], 4),
+  flat('s24', 'square', 'Pigeon run', [-92, -86, -46, -38], 14),
+  way('s25', 'square', 'Fuse cupboard stair', [-74, 0, -43], [-57, -8, -43], 4),
+  flat('s26', 'square', 'Bell porch', [-2, 5, -48, -42], 5),
+  way('s27', 'square', 'Bell stair', [3, 5, -42], [3, 6, -39], 4),
   // the Station
   flat('t1', 'station', 'Stair head', [50, 56, 16.8, 20], 11),
   flat('t3', 'station', 'Yard gate', [56, 62, 35, 43], 5, 4.6),
@@ -141,10 +156,12 @@ export const WAYS = [
   flat('t15', 'station', 'to the Signals', [92, 98, 34, 40], 5),
   flat('t17', 'station', 'Conductor’s office', [30, 37, 16.8, 22], 11, 3.5, { paint: T + '09-conductors-office' }),
   way('t16', 'station', 'Yard stair', [64, 5, 28], [76, 11, 28], 3, 4, { inside: 'T-hall' }),
+  flat('t18', 'station', 'Signal balcony', [40, 60, 16, 20], 16, 6, { roof: 1 }),
+  flat('t19', 'station', 'Signal stairs landing', [56, 60, 20, 26], 16),
   // the Market
   flat('k1', 'market', 'Train stop', [-99.3, -95, -4, 24], 5, 5, { stop: 1 }),
   way('k2', 'market', 'Back door stair', [-12, -2, 8], [-12, -8, -3], 4),
-  way('k3', 'market', 'The loud way', [-20, -2, 47], [-40, -12, 47], 5, 5),
+  way('k3', 'market', 'The loud way', [-20, -2, 47], [-40, -12, 47], 5, 5, { up: [[0, -2], [7, -4], [20, -12]] }),
   flat('k4', 'market', 'its foot', [-46, -40, 36, 52], -12, 5),
   way('k5', 'market', 'The quiet way, over the cages', [-27, -8, -2], [-46, -12, -2], 3, 4),
   way('k6', 'market', 'Hoist stair', [-65, -4, -4], [-65, -12, 12], 3),
@@ -163,9 +180,11 @@ export const WAYS = [
   way('e9', 'steps', 'Drain steps', [-72, 0, 95.5], [-60, -5, 95.5], 4),
   way('e8', 'steps', 'Drain mouth', [-44, -5, 100], [-22, -10, 100], 4),
   flat('e10', 'steps', 'Tank door', [64, 68, 66, 73], -20, 5),
+  way('e11', 'steps', 'Herbalists’ stair', [-16, -10, 113], [0, -2, 113], 4, 5, { inside: 'E-hall' }),
+  flat('e12', 'steps', 'Medicine gallery', [0, 6, 96, 116], -2, 7, { inside: 'E-hall' }),
   // the Ward
   way('w2', 'ward', 'Court stair', [52.5, -20, 12], [52.5, -30, -8], 5, 5),
-  flat('w3', 'ward', 'its foot', [46, 55, -12, -8], -30),
+  flat('w3', 'ward', 'its foot', [48, 55, -12, -8], -30),
   flat('w9', 'ward', 'Tank lane', [55, 59, -20, 26], -20),
   flat('w12', 'ward', 'Coffin door', [59, 70, 0, 4], -20),
   way('w10', 'ward', 'Fire stair', [64, -20, -40], [64, -30, -60], 4),
@@ -175,6 +194,12 @@ export const WAYS = [
   flat('w8', 'ward', 'Through the flats', [-14, 0, -38, -34], -30),
   flat('w5', 'ward', 'Surgery back door', [12, 18, -58, -44], -30),
   flat('w5b', 'ward', 'Surgery back door', [18, 28, -58, -54], -30),
+  flat('w13', 'ward', 'Archive entrance', [22, 28, -74, -68], -30),
+  way('w14', 'ward', 'Records stair', [4, -30, -73], [-10, -38, -73], 4),
+  flat('w15', 'ward', 'Floodgate landing', [-14, -10, -75, -64], -38),
+  flat('w16', 'ward', 'Floodgate', [-10, 4, -68, -64], -38),
+  flat('w17', 'ward', 'Pump room', [-22, -14, -70, -58], -38),
+  way('w18', 'ward', 'Dry stair', [-20, -38, -58], [-20, -30, -44], 4),
   // the Vein
   flat('v1', 'vein', 'Works door', [-30, -23, 20, 22], -44, 5),
   flat('v18', 'vein', 'Works back door', [-54, -44, 38, 42], -44),
@@ -189,6 +214,7 @@ export const WAYS = [
   flat('v11', 'vein', 'Sump lane', [48, 72, 64, 68], -60),
   flat('v9', 'vein', 'Sump door', [68, 72, 61, 64], -60),
   flat('v13', 'vein', 'Boiler door', [16, 22, 64, 70], -60),
+  flat('v19', 'vein', 'Repair landing', [-14, -10, 20, 22], -44),
   // the roofs, the second way round
   way('r1', 'roofs', 'Over the noodle house', [-8, 12, -58], [-72, 12, -58], 8, 30, { roof: 1 }),
   way('r2', 'roofs', 'up to the pigeons', [-70, 12, -54], [-70, 14, -38], 4, 30, { roof: 1 }),
@@ -210,31 +236,66 @@ export const WAYS = [
   way('a4', 'bridges', 'Cage stair', [-46, -12, 6], [-32, -20, 6], 4),
   ...deck('a5', 'Gate bridge', [-62, -50, -10, 8], -36),
   ...deck('a6', 'Trunk bridge', [-50, -28, -10, 8], -40, [-42, -36, -4, 3]),
-  way('a7', 'bridges', 'Gate steps', [-43, -40, -7.5], [-50, -36, -7.5], 3),
+  way('a7', 'bridges', 'Gate steps', [-43, -40, -8], [-50, -36, -8], 4),
+  flat('a9', 'bridges', 'Warm Row gate', [-75, -71, -17, -13], -44),
+  way('a10', 'bridges', 'Warm Row stair', [-73, -44, -13], [-73, -36, 1], 4),
+  flat('a11', 'bridges', 'Gate landing', [-75, -62, 1, 5], -36),
   ...deck('a8', 'Laundry bridge', [-28, -10, -10, 8], -30, [-23, -17, -4, 3]),
   ...deck('b1', 'Bend bridge', [-10, 8, -10, 10], -14, [-3, 4, -4, 4]),
-  way('b2', 'bridges', 'Bend steps', [-8.5, -8, 8], [-8.5, -14, -3], 3),
+  way('b2', 'bridges', 'Bend steps', [-8.5, -8, -5], [-8.5, -14, 6], 3),
+  flat('b2a', 'bridges', 'Duct return landing', [-10, -7, -9, -5], -8),
   ...deck('b3', 'Lantern bridge', [-10, 8, 10, 28], -20, [-3, 4, 15, 23]),
   way('b4', 'bridges', 'Lantern steps', [6.5, -14, 10], [6.5, -20, 21], 3),
   ...deck('c0', 'Drying deck', [-10, 8, 28, 62], -10, [-3, 4, 38, 48]),
-  way('b5', 'bridges', 'Drying steps', [-8.5, -20, 10.5], [-8.5, -10, 28], 3),
+  way('b5', 'bridges', 'Drying steps', [-8.5, -20, 10], [-8.5, -10, 28], 3),
   ...deck('c1', 'Tank bridge', [8, 26, 44, 62], -16, [13, 20, 50, 57]),
-  way('c2', 'bridges', 'Tank steps', [8, -10, 46], [19, -16, 46], 3),
+  way('c2', 'bridges', 'Tank steps', [8, -10, 46], [19, -16, 46], 4),
   ...deck('c3', 'Tea bridge', [26, 44, 44, 62], -12),
-  way('c4', 'bridges', 'Tea steps', [19, -16, 60], [26, -12, 60], 3),
-  ...deck('c5', 'Water Gate bridge', [44, 56, 44, 62], -20),
+  way('c4', 'bridges', 'Tea steps', [19, -16, 60], [26, -12, 60], 4),
+  ...deck('c5', 'Water Gate bridge', [55, 60, 44, 62], -20),
+  ...deck('c5a', 'Water Gate stalls', [44, 45, 44, 62], -20),
   ...deck('d1', 'Trunk landing', [-10, 8, -10, 10], -30, [-3, 4, -4, 4]),
   ...deck('d2', 'Valve bridge', [-10, 8, 10, 30], -44),
   ...deck('d3', 'Main’s head', [-10, 8, 34, 62], -35, [-3, 4, 38, 47]),
   ...deck('d4', 'Sump bridge', [8, 24, 44, 62], -40, [13, 20, 45, 50]),
-  way('d5', 'bridges', 'Sump steps', [8, -35, 60], [17, -40, 60], 3),
+  way('d5', 'bridges', 'Sump steps', [8, -35, 60], [17, -40, 60], 4),
   way('v7', 'vein', 'Repair stair', [-12, -44, 22], [-12, -60, 50], 4, 5, { paint: V + '07-repair-shop' }),
   flat('v6', 'vein', 'its foot', [-14, -10, 50, 56], -60),
   // the canyon's floor
   flat('f1', 'vein', 'The dry channel', [-62, 8, -10, 8], -54, 5),
   way('f2', 'vein', 'The dry channel', [-1, -54, 8], [-1, -60, 42], 18, 5),
   way('f3', 'vein', 'Channel stair', [-44, -54, 6], [-62, -44, 6], 4),
+  flat('f4', 'vein', 'Settling trough', [-62, -44, 4, 8], -60),
+  way('f5', 'vein', 'Settling stair', [-62, -60, 6], [-73, -54, 6], 4),
+  flat('f6', 'vein', 'Settling landing', [-77, -73, -4, 8], -54),
+  flat('f7', 'vein', 'Return sluice', [-73, -62, -4, 0], -54),
 ];
+
+// Leave open stairwells in the decks. The end of each run meets a landing
+// edge, with no duplicate slab inside the run. The Red Main occupies the
+// centre of the bridge at the same level, so trim its footprint too.
+function notch(span, run) {
+  const r = [...WAYS, ...LEGS].find((v) => v.id === run);
+  const half = r.w / 2, x = r.a[0] === r.b[0] ? half : 0, z = x ? 0 : half;
+  const [a, b] = [Math.min(r.a[0], r.b[0]) - x, Math.max(r.a[0], r.b[0]) + x];
+  const [c, d] = [Math.min(r.a[2], r.b[2]) - z, Math.max(r.a[2], r.b[2]) + z];
+  for (const v of WAYS.filter((piece) => piece.span === span || piece.id === span)) {
+    const [x0, x1, z0, z1] = v.at;
+    const p = Math.max(a, x0), q = Math.min(b, x1), s = Math.max(c, z0), t = Math.min(d, z1);
+    if (p >= q || s >= t) continue;
+    const pieces = [[x0, p, z0, z1], [q, x1, z0, z1], [p, q, z0, s], [p, q, t, z1]];
+    const area = ([x0, x1, z0, z1]) => (x1 - x0) * (z1 - z0);
+    const left = pieces.filter((at) => area(at) > 0).sort((a, b) => area(b) - area(a));
+    if (!left.length) throw new Error(`${run} replaced all of ${v.id}`);
+    v.at = left[0];
+    left.slice(1).forEach((at, i) => WAYS.push({ ...v, id: `${v.id}-${run}-${i + 1}`, at }));
+  }
+}
+for (const [span, run] of [
+  ['a2', 'a4'], ['a3', 'k2'], ['a6', 'a7'], ['b1', 'b2'],
+  ['b3', 'b4'], ['b3', 'b5'], ['c1', 'c2'], ['c1', 'c4'],
+  ['d3', 'V4'], ['d4', 'd5'], ['f1', 'f3'],
+]) notch(span, run);
 
 /** ways that are not walked: a jump down, a hook up, the steam */
 export const LEAPS = [
@@ -245,7 +306,7 @@ export const LEAPS = [
 ];
 
 /** open air that nobody walks in [what, x0, x1, y0, y1, z0, z1] */
-export const AIR = [['the mouth of the hole', 8, 18, 8, 17, -2, 17], ['over the stair', -66, -26, -1, 3, 82, 85], ['over the rail of the balconies', 64, 82, 16, 20, 25, 27], ['the front of the bridge house', -28, -23, -4, 3, 74, 84]];
+export const AIR = [['open edge of the Square stop', -46, -18, 11, 16, -17, -13], ['the mouth of the hole', 8, 18, 8, 17, -2, 17], ['over the stair', -66, -26, -1, 3, 82, 85], ['over the rail of the balconies', 64, 82, 16, 20, 25, 27], ['the front of the bridge house', -28, -23, -4, 3, 74, 84]];
 /** houses left standing in the canyon over the streets: its broken roof [what, x0, x1, y0, y1, z0, z1] */
 export const HOMES = [['homes on a bridge', -46, -38, 20, 30, -10, 8], ['homes on a bridge', -24, -18, 28, 36, -10, 8], ['homes on a bridge', -10, 8, 19, 27, 17, 24], ['homes on a bridge', 20, 27, 17, 25, 44, 62], ['homes on a bridge', 41, 47, 24, 32, 44, 62]];
 
@@ -254,6 +315,7 @@ export const RAIL = { line: [[90, 11, 5], [6, 11, 5], [-16, 11, -13.6], [-48, 11
 
 /** The first of the three early looks at the upper city: Siu's Roof, level 3, a corner of Kite Village that the rest of it is
  *  shut off from. Up by a scaffold on the tower's face from the Kite Pocket (and a hoist beside it), down the same way or by umbrella. */
+WAYS.push(flat('q0', 'roofs', 'Kite scaffold landing', [62, 68, -59, -56], 12, 5, { roof: 1 }));
 const FLIGHTS = 8, RISE = 68 / FLIGHTS;
 for (let i = 0; i < FLIGHTS; i++) { const x = i % 2 ? 66.5 : 63.5, z = [-73, -59], [a, b] = i % 2 ? [z[0], z[1]] : [z[1], z[0]]; WAYS.push(way(`p${i + 1}`, 'roofs', i ? 'Kite scaffold' : 'Kite scaffold, foot', [x, 12 + i * RISE, a], [x, 12 + (i + 1) * RISE, b], 3, 5, { roof: 1 }), flat(`q${i + 1}`, 'roofs', 'its landing', i % 2 ? [62, 68, -59, -56] : [62, 68, -76, -73], 12 + (i + 1) * RISE, 5, { roof: 1 })); }
 ROOMS.push(room('yard', 'P1', 'roofs', 'Siu’s Roof', [68, 88, -78, -54], 80, 15, { roof: 1, high: 'the kite frames, +4' }));
@@ -261,8 +323,44 @@ LEAPS.push(['hoist', 'S-k', 'P1', 'the kite hoist, 68 m, 12 s']);
 
 /** what is bought, taken on and met: [place, what, name, x, y, z] */
 export const SPOTS = [
+  ['square', 'start', 'Covered Road', -104, 0, -28.5, 'spawn'],
+  ['square', 'resident', 'Mei at her shutter', -89.5, 0, -32, 'mei'],
+  ['square', 'activity', 'Counterweight rack', -89, 0, -41, 'rack'],
+  ['square', 'signal', 'The radio over Mei’s shop', -88, 14, -32, 'radio'],
+  ['square', 'shortcut', 'Drop ladder above the yard', -83, 14, -37, 'ladder'],
+  ['square', 'puzzle', 'Fuse cupboard', -74.8, 0, -43, 'fuse'],
+  ['square', 'dungeon', 'Switch House', -55, -8, -43, 'switch-house'],
+  ['square', 'puzzle', 'Feeder rack', -73, -8, -33, 'feeder'],
+  ['square', 'boss', 'Dimming Sun', -49, -8, -32, 'dimming-sun'],
+  ['square', 'story', 'Qiao’s table', -26, 0, -58, 'qiao'],
+  ['square', 'story', 'Kitchen door', -5, 0, -63, 'kitchen'],
+  ['square', 'story', 'Clock Yard', 24, 0, -28, 'clock'],
+  ['square', 'story', 'Kite ambush', 49, 12, -57, 'kite'],
+  ['station', 'story', 'Through-Tower Station', 13, 0, 6, 'station'],
+  ['station', 'resident', 'Pang on the platform', 46, 11, 11, 'pang'],
+  ['station', 'activity', 'Dispatch switch', 72, 5, 44, 'dispatch'],
+  ['market', 'story', 'Ling by the tanks', -15, -2, 51, 'ling'],
+  ['market', 'boss', 'Iron Han', -48, -12, 21, 'han'],
+  ['market', 'activity', 'Kite scales', -68, 6, 54, 'scales'],
+  ['market', 'vista', 'Siu’s Roof', 78, 80, -65, 'siu'],
+  ['steps', 'resident', 'Fei at the turn', -44, -4.5, 77, 'fei'],
+  ['steps', 'chase', 'Freight chase start', -80, 0, 79, 'chase-1'],
+  ['steps', 'chase', 'Over the barricade', -46, -4.5, 79, 'chase-2'],
+  ['steps', 'chase', 'Bridge house door', -28, -9.3125, 76, 'chase-3'],
+  ['steps', 'chase', 'Long landing', -20, -10, 70, 'chase-4'],
+  ['steps', 'chase', 'Goods brake', 24, -14.5, 69, 'chase-5'],
+  ['steps', 'chase', 'Bottom bridge', 49, -20, 69, 'chase-6'],
+  ['ward', 'dungeon', 'Flood Archive', 18, -30, -71, 'flood-archive'],
+  ['ward', 'puzzle', 'Return crank', 9, -38, -68, 'crank'],
+  ['ward', 'story', 'Dr Fong’s clinic', 42, -30, -57, 'clinic'],
+  ['ward', 'boss', 'Red Mask', 42, -30, -70, 'red-mask'],
+  ['ward', 'activity', 'Battery relay', 44, -30, 5, 'battery'],
+  ['vein', 'boss', 'Neon Hawk', -30, -44, 34, 'hawk'],
+  ['vein', 'story', 'Burst joint', 42, -35, 53, 'joint'],
+  ['vein', 'story', 'Ma at the gauges', 46, -60, 53, 'ma'],
+  ['vein', 'activity', 'Return line', -43, -44, 14, 'return-line'],
   ['square', 'board', 'by the gate', -49, 0, -36], ['square', 'shop', 'Auntie Seven’s counter', -20, 5, -46], ['square', 'rare', 'the temple roof', 2, 6, -30], ['square', 'rare', 'the Underdeck’s duct', -37, -8, -27], ['square', 'rare', 'the kite frame', 58, 12, -62],
-  ['station', 'board', 'by the ticket window', 16, 5, 36], ['station', 'shop', 'the repair stall', 16, 0, 2], ['station', 'rare', 'on the roof of the train', 40, 14, 5], ['station', 'rare', 'the end of the back passage', 84, 5, 68],
+  ['station', 'board', 'by the ticket window', 16, 5, 36], ['station', 'shop', 'the repair stall', 16, 0, 2], ['station', 'rare', 'on the balcony above the train', 52, 16, 18], ['station', 'rare', 'the end of the back passage', 84, 5, 68],
   ['market', 'board', 'in the gate hall', -70, 5, 18], ['market', 'shop', 'the smith on the food deck', -18, -2, 30], ['market', 'rare', 'under the goldfish', -72, 6, 58], ['market', 'rare', 'the drain tunnel', -34, -11, 66], ['market', 'rare', 'the loft racks', -54, 14, 24],
   ['steps', 'board', 'at the head', -70, 0, 74], ['steps', 'shop', 'the barber’s landing', -46, -4.5, 82], ['steps', 'rare', 'the drains', -50, -5, 102], ['steps', 'rare', 'the top gallery of the court', 2, -2, 112],
   ['ward', 'board', 'at the Water Gate', 54, -20, 40], ['ward', 'shop', 'the noodle pot', 37, -30, 0], ['ward', 'rare', 'the tank lane', 57, -20, -10], ['ward', 'rare', 'the edge to the Vein', -20, -30, -17],
@@ -298,7 +396,7 @@ export const SHOTS = [
     ['03-concourse', 'T2', [14, 5, 39], [54, 6.5, 37], 'the stair up to the trains goes off to the left at the end, not straight on'],
     ['04-inner-balconies', 'T-b', [73, 16, 21], [74, 12, 40], 'below the rail lies the Tower Yard with its old car, not a running line'],
     ['05-tower-yard', 'T-hall', [68, 5, 40], [89, 7, 40]],
-    ['06-track-edge', 's13', [-40, 11, -17.5], [-17, 12.5, -13.6]],
+    ['06-track-edge', 's13', [-40, 11, -17.5], [-21, 12.5, -14.5], 'look towards the waiting carriage through the open platform edge'],
     ['07-hole-from-below', 'T1', [13, 0, -6], [13, 8, 36]],
     ['08-on-the-train-roof', 'rail', [10, 14.2, 3], [-9, 14, -6]],
     ['09-conductors-office', 't17', [32.8, 11, 18.5], [30.8, 12.5, 17]],
@@ -313,7 +411,7 @@ export const SHOTS = [
     ['06-chop-shop', 'K-b', [-76, -4, -5], [-85, -2, -5]],
     ['07-goldfish-steps', 'K4', [-22, -1.6, 56], [-62, 9, 55], 'shops on both sides: there is no open side here'],
     ['08-cloth-way', 'K5', [-88, 4.4, 26], [-88, 2.5, 74], 'a closed street between two rows of cloth, falling 5 m; no canal and no pipes at the right'],
-    ['09-delivery-chase', 'k3', [-25, -4.5, 47], [-44, -9, 47], 'the ramp is straight and goes down, 5 m wide'],
+    ['09-delivery-chase', 'k3', [-26, -3.7143, 47], [-44, -9, 47], 'the ramp is straight and goes down, 5 m wide'],
     ['10-from-the-train-stop', 'k1', [-96, 5, 12], [-60, 6.5, 14], 'one looks along the Gate Hall to the lantern, not into a round yard'],
   ]),
   ...shots(E, [
@@ -420,7 +518,7 @@ export const JOINS = [
   ['pear-garden', 'sparrow-town', 'bridge'], ['pear-garden', 'temple-street', 'bridge'], ['pear-garden', 'black-lotus', 'bridge'], ['sparrow-town', 'coffin-row', 'stair'], ['black-lotus', 'coffin-row', 'bridge'], ['ghost-station', 'temple-street', 'stair'],
   ['furnace-ward', 'temple-street', 'hoist'], ['ghost-station', 'furnace-ward', 'tunnel'], ['furnace-ward', 'fort-ward', 'slag stair'], ['pump-cathedral', 'sparrow-town', 'stair'], ['pump-cathedral', 'pile-forest', 'stair'], ['fort-ward', 'pile-forest', 'gate'], ['black-lotus', 'fort-ward', 'stair'], ['coffin-row', 'pump-cathedral', 'stair'], ['ward', 'sparrow-town', 'stair'],
   ['steps', 'hanging-wall', 'canyon stair'], ['market', 'rooftop-town', 'roof stair'], ['square', 'cable-cross', 'cable car'], ['square', 'kite-village', 'scaffold'], ['hanging-wall', 'rain-works', 'cable car'], ['rooftop-town', 'water-tower-village', 'stair'], ['cable-cross', 'tea-terraces', 'stair'], ['cable-cross', 'kite-village', 'cable car'],
-  ['water-tower-village', 'cloud-terrace', 'lift'], ['rooftop-town', 'the-balance', 'lift'], ['kite-village', 'rain-works', 'bridge'], ['sky-docks', 'tea-terraces', 'bridge'], ['sky-docks', 'studio-nine', 'bridge'], ['studio-nine', 'kite-village', 'gangway'], ['sky-docks', 'cloud-terrace', 'stair'], ['studio-nine', 'rain-works', 'bridge'], ['studio-nine', 'hanging-wall', 'cable car'], ['studio-nine', 'glass-market', 'stair'],
+  ['water-tower-village', 'cloud-terrace', 'lift'], ['rooftop-town', 'the-balance', 'lift'], ['kite-village', 'rain-works', 'bridge'], ['sky-docks', 'water-tower-village', 'gangway'], ['sky-docks', 'tea-terraces', 'bridge'], ['sky-docks', 'studio-nine', 'bridge'], ['studio-nine', 'kite-village', 'gangway'], ['sky-docks', 'cloud-terrace', 'stair'], ['studio-nine', 'rain-works', 'bridge'], ['studio-nine', 'hanging-wall', 'cable car'], ['studio-nine', 'glass-market', 'stair'],
   ['rain-works', 'visor-barracks', 'stair'], ['glass-market', 'visor-barracks', 'bridge'], ['glass-market', 'the-balance', 'bridge'], ['the-balance', 'cloud-terrace', 'bridge'], ['glass-market', 'spire-foot', 'stair'], ['visor-barracks', 'spire-foot', 'guarded bridge'], ['the-balance', 'spire-foot', 'sky bridge'], ['tea-terraces', 'glass-market', 'stair'], ['cloud-terrace', 'spire-foot', 'sky bridge'],
 ];
 /** from where in the slice one looks up at the upper city: [leg, x, floor, z] */
