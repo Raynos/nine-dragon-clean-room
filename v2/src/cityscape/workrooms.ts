@@ -5,7 +5,7 @@ import { Geo, S, NX, NY, NZ, PX, V3, xform } from '../look/geo';
 import type { Look } from '../look';
 import type { KitChunk } from '../look/kit';
 import { rng, type Rng } from '../look/rng';
-import { fitting, manifold, pantry, type Fitting } from './wall-fittings';
+import { fitting, manifold, pantry, paperGoods, type Fitting } from './wall-fittings';
 
 const STEEL = 0x5c6464, IRON = 0x383933, DARK = 0x181e20, WOOD = 0x734627, PAPER = 0xe8cca3;
 const CREAM = 0xd2c195, OXIDE = 0x903d28, JADE = 0x276654, BRASS = 0xb48639;
@@ -198,7 +198,7 @@ function television(g:Geo,r:Rng,w:number,phone:boolean) {
   }
 }
 
-type Trade = Fitting | 'tea' | 'station' | 'lockers' | 'freight' | 'rest' | 'freight-door' | 'radio' | 'pantry' | 'family';
+type Trade = Fitting | 'tea' | 'station' | 'lockers' | 'freight' | 'rest' | 'freight-door' | 'radio' | 'pantry' | 'family' | 'paper';
 type Lease = readonly [x:number,y:number,z:number,trade:Trade,board?:string];
 // A centre lies on the surveyed wall and is independent of its paint.
 // Keep the mechanic's upstairs shutter, the open room behind the station
@@ -225,6 +225,7 @@ export const WORKROOMS: readonly Lease[] = [
   // Eighteen Steps. The wheel shop looks across the funicular brake.
   [-20,-10,78,'rest'], [-1,-10,78,'tea','cakes'], [-18,-10,62,'rest'],
   [-24,-2,68,'tea'], [-6,-2,80.5,'lockers'], [-15,-2,86,'rest','inn'],
+  [-6,-10,83,'paper'], [6,-10,104,'paper'], [-18,-10,88,'pantry'],
   [14,-14.5,83,'station'], [32,-14.5,87,'winch','electric'], [23,-14.5,96,'freight-door'],
   [-60,-5,101.75,'pump'], [-44,-5,94,'lockers'], [-52,-5,90,'pump'], [-52,-5,106,'freight'],
   [86,-20,70,'pump','transformer'], [77,-20,62,'winch'], [77,-20,78,'freight-door'],
@@ -270,6 +271,21 @@ export interface Wall {
 export function workroom(g:Geo,look:Look,chunk:KitChunk,wall:Wall,lease:Lease,seed:number) {
   const {x,y,z,width:w,yaw,h}=wall, phone=look.tier.name==='phone',r=rng(seed);
   const [,,,trade,board]=lease;
+  if (trade==='paper') {
+    const n=Math.round(w/4.89),dx=w/n;
+    for (let i=0;i<n;i++) {
+      g.at((i+.5)*dx-w*.5,0,0);
+      if(i%3===0) paperGoods(g,dx-.416,r,phone);
+      else if(i%3===1) {
+        g.at(0,1.112,0);glass(g,r,dx-.628,1.812,phone,true);g.pop();
+        hood(g,dx-.592,3.16,OXIDE);
+      } else {
+        g.at(0,.339,0);sleeve(g,r,dx-.621,2.641,r.pick(ink));g.pop();
+      }
+      g.pop();
+    }
+    return;
+  }
   if (trade==='pantry'||trade==='family') {
     // The borrowed-heat tap and its awning occupy the central bay.
     const n=trade==='family'?3:Math.round(w/6), dx=w/n;

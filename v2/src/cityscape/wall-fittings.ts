@@ -8,6 +8,72 @@ const IRON=0x333531, INK=0x171c1f, MOSS=0x296656, YELLOW=0xcd9033, COPPER=0x9e54
 const TIN=0xb8b5a4, TILE=0x548782, PAPER=0xe8d3a7, DARK=0x293f44, WINE=0x902d21, STEEL=0x77786d;
 const BOTH=[-1,1], END=NX|PX|NZ, TAU=2*Math.PI;
 
+// Paper goods on the walk to the lantern maker. The alternating depth
+// is the actual fold in the paper. The bamboo ribs meet at a single pin.
+function fan(g:Geo, x:number, radius:number, dye:number, phone:boolean) {
+  const folds=phone?12:20;
+  const point=(u:number,v:number,out:ReturnType<typeof V3>)=>{
+    const theta=(u-.5)*2.493, d=radius*v;
+    const crease=Math.cos(u*folds*Math.PI);
+    out.set(Math.sin(theta)*d, Math.cos(theta)*d, .126+.036*crease*v);
+  };
+  g.at(x,1.264,0);
+  g.hex(dye).surf(S.paper).grid(folds,1,(u,v,p)=>point(u,.283+.717*v,p));
+  g.hex(PAPER).grid(folds,1,(u,v,p)=>{ point(u,.826+.079*v,p);p.z+=.002; });
+  g.hex(0xc79254).surf(S.timber);
+  for (let i=0;i<=folds;i+=2) {
+    const p=V3(0,0,0);
+    point(i/folds,i===0||i===folds?1:.389,p);
+    g.tube([V3(0,0,.134),p],.011,4);
+  }
+  g.hex(YELLOW).surf(S.bareMetal).cyl(.029,.029,.039,7,0,0,.134,'z');
+  g.pop();
+}
+
+export function paperGoods(g:Geo,w:number,r:Rng,phone:boolean) {
+  const timber=r.pick([0x673b2b,0x4f3824,0x5f3025]);
+  g.hex(0x2c1c18).surf(S.timber).box(w,2.378,.082,0,1.852,.042,NZ);
+  for(const d of BOTH){
+    g.hex(timber).box(.166,3.274,.14,d*(w*.5-.051),1.9,.082,NZ);
+    g.hex(WINE).box(w*.479,.544,.049,d*w*.244,.695,.107,NZ);
+    g.hex(YELLOW).surf(S.bareMetal).box(.036,.17,.054,.139*d,.687,.149,NZ);
+  }
+  for(const y of [1.026,2.189,2.691,3.471]) {
+    g.hex(timber).surf(S.timber).box(w,.103,.172,0,y,.096,NZ);
+    g.hex(COPPER).surf(S.bareMetal).box(w+.02,.019,.032,0,y-.031,.171,END);
+  }
+  for(const d of [-1,0,1]) {
+    const radius=w*(d?.138:.163), x=d*w*.302;
+    fan(g,x,radius,d===0?0xbc3720:d>0?0x65978e:0xe7b764,phone);
+    // Bundled sheets in three coloured lots. The bands are paper, too.
+    const n=r.int(3,5), dye=r.pick([WINE,0xb24d26,TILE,0x886b36]);
+    for(let i=0;i<n;i++)g.hex(i%2?dye:0xe2b669).surf(S.paper)
+      .box(w*.216+.024*(i%2),.066,.086,x,2.273+i*.068,.119,NZ);
+    g.hex(PAPER).box(.096,n*.068+.004,.11,x,2.239+n*.034,.117,NZ);
+  }
+  // Three little lanterns hung under the lintel. On the unfinished one
+  // the opening between the ribs reveals the back of the cabinet.
+  for (const d of [-1,0,1]) {
+    g.at(d*w*.291,3.076,.329);
+    g.hex(IRON).surf(S.bareMetal).box(.048,.051,.381,0,.381,-.139,NZ);
+    g.hex(INK).cyl(.019,.019,.189,5,0,.209);
+    for (const s of BOTH)g.hex(YELLOW).cyl(.117,.117,.069,9,0,.228*s-.035);
+    const seg=phone?6:9;
+    if(d!==1)g.surf(S.emissive).color(d ? 1.735 : 1.891, d ? .116 : .761, d ? .053 : .219)
+      .sphere(.258,0,0,0,seg,6,.974,1.023,.974);
+    g.hex(0xac713d).surf(S.timber);
+    for(let i=0;i<seg;i++) {
+      const a=i*TAU/seg;
+      g.tube(Array.from({length:5},(_,j)=>{
+        const r=.113+.151*Math.sin(Math.PI*j/4);
+        return V3(Math.cos(a)*r,(j-2)*.109,Math.sin(a)*r);
+      }),.009,4);
+    }
+    g.hex(WINE).surf(S.cloth).cyl(.028,.014,.134,6,0,-.396);
+    g.pop();
+  }
+}
+
 // A cook's hatch. The wall recess hides the back of the bowls, so only
 // the front half and the worn ring around each rim need a surface.
 export function pantry(g:Geo,r:Rng,w:number,phone:boolean) {
