@@ -91,7 +91,8 @@ export class Station {
   }
   private get trainQuest(): boolean {
     return this.g.log.live().some(({ quest, step }) => quest.main &&
-      (step.goal.do === 'ride' || step.goal.do === 'carriage' || step.goal.do === 'scene' && step.goal.id === 'carriage-three'));
+      (quest.id === 'forty-thousand' || step.goal.do === 'ride' || step.goal.do === 'carriage' ||
+       step.goal.do === 'scene' && step.goal.id === 'carriage-three'));
   }
   private get stoppedHere(): boolean { return this.rail.at === stop && this.rail.to === null; }
   private get insideRear(): boolean { return this.rail.aboard === rear && !this.rail.onTop; }

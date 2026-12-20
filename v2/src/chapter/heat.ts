@@ -1,7 +1,7 @@
 import type { Vec } from '../core/hook';
 import type { Game } from '../game/game';
 import { M } from '../metrics';
-import { HEAT, PRESSURE, heatGates } from '../places/stack/heat';
+import { HEAT, PRESSURE, heatGates, pressureDraft } from '../places/stack/heat';
 import type { Offer } from './chapter';
 
 export const HEAT_FLAGS = ['heat-balanced', 'heat-cut', 'heat-crawlway', 'surge-saved', 'surge-rerouted'] as const;
@@ -173,8 +173,7 @@ export class Surge {
   private draft(on: boolean): void {
     if (on === this.drafted) return;
     this.drafted = on;
-    const at = this.route.at;
-    this.g.hero.place.setDraft(DRAFT, on ? { ...at, r: 1.75, y0: at.y - .2, y1: at.y + 29.5, lift: 9.5, keeps: 3.4 } : null);
+    this.g.hero.place.setDraft(DRAFT, on ? pressureDraft(this.route.at) : null);
   }
   private end(saved: boolean): void {
     if (!this.save.run) return;

@@ -1,4 +1,6 @@
 import type { Physics } from '../../core/physics';
+import type { Vec } from '../../core/hook';
+import type { Updraft } from '../../core/place';
 import { world } from '../../ground/atlas';
 import { vec } from '../../ground/city';
 import type { P3 } from '../build';
@@ -16,6 +18,8 @@ export const HEAT = {
   ],
   gates: [at([-49.5, -44, 18.975]), at([-33.1, -44, 18.975])],
 } as const;
+
+export const pressureDraft = (at: Vec): Updraft => ({ ...at, r: 1.75, y0: at.y - .2, y1: at.y + 29.5, lift: 9.5, keeps: 3.4 });
 
 export const PRESSURE = {
   yard: at([37.5, -60, 53.4]),

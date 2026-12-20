@@ -67,14 +67,14 @@ export class Carriage {
     return Math.abs(p.x) < 0.7 && Math.abs(p.z) < 0.8 && Math.abs(p.y) < 0.25;
   }
 
-  private waitAt(i: number): Vec {
+  rearWaitAt(i: number): Vec {
     const platform = PLATFORMS[i], { sideX, sideZ, door, wait: [x, y, z] } = platform;
     const pitch = (door === 0 ? 1 : -1) * this.rail.spec.pitch!;
     return { x: x + sideZ * pitch, y, z: z - sideX * pitch };
   }
   private doorAt(i: number): boolean { return this.rail.at === i && this.rail.doorOpen[REAR][PLATFORMS[i].door]; }
-  private boardAt(i: number): Vec {
-    const wait = this.waitAt(i), h = this.g.hero.pos, { sideX, sideZ } = PLATFORMS[i];
+  rearBoardAt(i: number): Vec {
+    const wait = this.rearWaitAt(i), h = this.g.hero.pos, { sideX, sideZ } = PLATFORMS[i];
     const aligned = Math.abs((h.x - wait.x) * sideZ - (h.z - wait.z) * sideX) < 0.58;
     return this.doorAt(i) && aligned && distance(h, wait) < 3.6 ? this.nav.point(REAR, 0) : wait;
   }
@@ -88,8 +88,8 @@ export class Carriage {
     if (!phase) return null;
     if (car === null) {
       const stop = phase === 'board' || phase === 'inspection' ? STATION : [SQUARE, STATION].reduce((nearest, i) =>
-        distance(hero.pos, this.waitAt(i)) < distance(hero.pos, this.waitAt(nearest)) ? i : nearest);
-      return this.boardAt(stop);
+        distance(hero.pos, this.rearWaitAt(i)) < distance(hero.pos, this.rearWaitAt(nearest)) ? i : nearest);
+      return this.rearBoardAt(stop);
     }
     if (phase === 'cab') return this.toward(FRONT, CAB_DESK);
     if (phase === 'fight') {
@@ -135,14 +135,14 @@ export class Carriage {
   private announce(inspecting: boolean): void {
     const { rail, g } = this, at = rail.at;
     if (at === null) {
-      if (this.called940 && this.inside === null && inspecting && distance(g.hero.pos, this.waitAt(STATION)) < 14) g.bark('pang.left');
+      if (this.called940 && this.inside === null && inspecting && distance(g.hero.pos, this.rearWaitAt(STATION)) < 14) g.bark('pang.left');
       this.called940 = false;
       this.announced = -1;
       return;
     }
     if (!this.doorAt(at)) return;
     const platform = PLATFORMS[at];
-    if (!this.called940 && at === STATION && inspecting && this.inside === null && distance(g.hero.pos, this.waitAt(STATION)) < 9) {
+    if (!this.called940 && at === STATION && inspecting && this.inside === null && distance(g.hero.pos, this.rearWaitAt(STATION)) < 9) {
       this.called940 = true;
       g.bark('pang.board');
     }
