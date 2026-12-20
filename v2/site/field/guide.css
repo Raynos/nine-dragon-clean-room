@@ -56,7 +56,7 @@ h1 img { width:100%; height:auto; filter:drop-shadow(0 4px 19px #0307064a) }
 .play { background:var(--red); color:white; font-size:18px; font-weight:750; line-height:1.2; padding:0 22px 0 25px; min-height:62px; gap:35px; clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%); transition:background .24s }
 .play svg { width:27px; height:27px; stroke-width:2.1 }
 .inside { gap:9px }
-.actions .inside svg { transform:rotate(90deg) }
+.actions .inside svg { width:24px; height:24px; stroke-width:1.55 }
 .baseline { border-top:1px solid #ffeac941; min-height:69px; color:#edeadccb; font-size:11px }
 .baseline i { background:#ef482a; box-shadow:none; width:5px; height:5px; margin-bottom:1px }
 .baseline [lang] { font-size:14px; letter-spacing:.15em }
@@ -252,4 +252,25 @@ footer .inside svg { transform:rotate(-90deg) }
   .play { font-size:15px; min-height:46px; gap:20px }
   .actions { gap:22px }
 }
+html:has(#preview[open]) { overflow:hidden }
+#preview {
+  padding:0; background:var(--night); color:var(--ivory); border:1px solid #64706a;
+  width:min(94vw,1100px,calc(177.78vh - 231px)); min-width:min(94vw,324px);
+  max-width:94vw; max-height:94vh; max-height:94dvh; overscroll-behavior:contain;
+  box-shadow:0 24px 85px #0009
+}
+#preview::backdrop { background:#000e0cef }
+.marquee { position:sticky; top:0; z-index:1; background:var(--night); display:flex; justify-content:space-between; align-items:center; padding:0 5px 0 clamp(13px,2vw,24px); gap:8px }
+.marquee h2 { line-height:1.2; font-size:clamp(18px,2vw,26px); letter-spacing:-.04em }
+.marquee span { margin-right:auto; color:var(--gold); font:600 10px var(--mono); letter-spacing:.06em; text-transform:uppercase; white-space:nowrap }
+.marquee button { display:grid; place-items:center; width:48px; height:48px }
+.marquee button:focus-visible { outline-offset:-6px; outline-color:var(--gold) }
+.reel video { display:block; width:100%; height:auto; aspect-ratio:16/9; background:black }
+.reel video::cue { font-size:clamp(14px,2.15vw,31px); background-color:rgb(2 10 10/.8) }
+.reel details { margin:0; padding:0 clamp(12px,2vw,24px); border:0 }
+.reel summary { padding:15px 0; font-size:14px; color:var(--gold) }
+.reel p { max-width:68ch; font-size:16px; line-height:1.5; margin:0 0 14px }
+.reel b { margin-right:6px; color:var(--gold) }
+.reel .film-error { margin:16px }
+.reel .film-error a { text-decoration:underline }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto } * { transition:none!important } }

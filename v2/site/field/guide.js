@@ -94,5 +94,36 @@ for (const button of document.querySelectorAll('.hear')) {
     speak(active, 0);
   });
 }
-window.addEventListener('pagehide', stop);
-document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+// A normal film link still works without script. Fetch the film on demand,
+// and give the dialogue and the film exclusive use of the speakers.
+const watch = document.querySelector('#watch');
+const preview = document.querySelector('#preview');
+const film = preview.querySelector('video');
+if (typeof preview.showModal === 'function') {
+  watch.setAttribute('aria-haspopup', 'dialog');
+  watch.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    stop();
+    preview.showModal();
+    preview.scrollTop = 0;
+    preview.querySelector('.film-error').hidden = true;
+    if (!film.src || film.error) {
+      film.poster = 'field/station.webp';
+      film.src = watch.href;
+    }
+    if (film.ended) film.currentTime = 0;
+    film.play().catch(() => { /* Native controls remain available if playback needs another tap. */ });
+  });
+  film.addEventListener('error', () => { preview.querySelector('.film-error').hidden = false; });
+  preview.querySelector('button').addEventListener('click', () => preview.close());
+  preview.addEventListener('click', event => { if (event.target === preview) preview.close(); });
+  preview.addEventListener('close', () => {
+    film.pause();
+    preview.querySelector('details').open = false;
+    watch.focus({ preventScroll:true });
+  });
+}
+function quiet() { stop(); film.pause(); }
+window.addEventListener('pagehide', quiet);
+document.addEventListener('visibilitychange', () => { if (document.hidden) quiet(); });

@@ -36,7 +36,7 @@
         <h1><img src="field/lettering.svg" width="456" height="275" alt="Nine Dragon City 九龍城"></h1>
         <p>You and Shan have a delivery to make. Take the rooftops, catch a train or wander the back streets. The noodle house can wait.</p>
         <div class="actions"><a class="play" href="play/">Play Dead Drop <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a class="inside" href="#guide">Explore the city <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+          <a class="inside" id="watch" href="field/a-day-off.mp4"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path fill="currentColor" stroke="none" d="M10 7.5 17 12l-7 4.5Z"/></svg>Watch preview</a></div>
       </div>
       <div class="baseline"><span><i></i> Browser game &nbsp; / &nbsp; One player</span><span>Dragon Gate Square &nbsp; · &nbsp; <span lang="zh-Hant">龍門廣場</span></span></div>
     </div>
@@ -112,5 +112,30 @@
     </section>
   </main>
   <footer><div class="binding"><a class="brand" href="#top"><img src="field/seal.svg" alt="" width="34" height="34">Nine Dragon City</a><p>Includes synthesized voices made with Fish Audio and VoxCPM2.</p><a class="inside" href="#top">Back to top <svg aria-hidden="true"><use href="#arrow"/></svg></a></div></footer>
+  <dialog id="preview" aria-labelledby="film-title">
+    <div class="reel">
+      <div class="marquee">
+        <h2 id="film-title">A Day Off</h2>
+        <span>In game &nbsp; / &nbsp; 36 sec</span>
+        <button aria-label="Close preview" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+      </div>
+      <video playsinline controls preload="none" width="1280" height="720" aria-label="Nine Dragon City preview">
+        <track kind="captions" src="field/a-day-off.vtt" srclang="en" label="English" default>
+      </video>
+      <p class="film-error" role="status" hidden>Preview unavailable. <a href="field/a-day-off.mp4">Open the film directly</a> or read the transcript below.</p>
+      <details>
+        <summary>Transcript and scene descriptions</summary>
+        <p>Boots cross wet paving. A plucked melody rises as the view tilts up through signs and lines of washing. Shan and the Courier stop beneath an awning.</p>
+        <p><b>Shan</b> Listen. We do this one. Then a day off. The whole day.</p>
+        <p><b>Courier</b> What would we do?</p>
+        <p><b>Shan</b> We could find out.</p>
+        <p>At night a train sweeps round a bend above the street.</p>
+        <p><b>Station announcement</b> A train is arriving. Please stand behind the yellow line.</p>
+        <p>Goldfish swim beside the market steps. The Courier passes red lanterns and a steaming pipe.</p>
+        <p><b>Porter</b> Coming through! It's heavy, mind yourself!</p>
+        <p>Steel rings in a fight on a bridge. The towers fill the sky. A gong sounds and the title appears.</p>
+      </details>
+    </div>
+  </dialog>
 </body>
 </html>
