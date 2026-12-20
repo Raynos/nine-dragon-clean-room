@@ -179,3 +179,27 @@ export const SIGNAL_LINES = {
   'tenant.bell': ['tenant', '[amused and startled] That’s the dinner bell! Come on down before it gets cold.'],
   'seven.spare': ['seven', '[sotto voce] Keep this between us. There’s a second latch under the counter.'],
 } as const;
+
+export const STATION_LINES = {
+  'pang.missing': ['pang', '[voice down, fussing with a roll of tickets] Can you find a passenger for me? Comes through every morning with a blue shopping bag.'],
+  'you.passenger': ['courier', '[recognising her] Mrs Lam? She lives three streets over.'],
+  'pang.camera': ['pang', '[grave] I know. This morning they put a padlock on her door. Look. That’s her bag on the station camera.'],
+  'pang.passenger': ['pang', '[over the radio] Check the back carriage. Three windows, from this side. She’ll have seen you before you see her.'],
+  'pang.window': ['pang', '[low, conspiratorial] See the bag? That whole seat comes up. Give it a pull.'],
+  'tenant.stowaway': ['tenant', '[a little cramped, quietly outraged] Shut that thing. They’ve got a scanner out there. Apparently I moved away six months ago.'],
+  'pang.scanner': ['pang', '[quick instructions] Cut the scanner or take two rush parcels. He’ll have to follow you for a signature.'],
+  'pang.relay': ['pang', '[calling out behind his hand] One more parcel. Keep his eyes on you!'],
+  'pang.bridge': ['pang', '[breathing out] She made it. Here. My key to the footbridge. Give it back when all this is over.'],
+  'tenant.bridge': ['tenant', '[reproving, warm] Would it kill you to knock next time? Here, there’s a bun left in the bag.'],
+  'pang.jam': ['pang', '[straining to hold the doors apart] Somebody’s caught! Pull the release by the door!'],
+  'pang.jam-clear': ['pang', '[catching his breath] Got her. Tell the driver he can go.'],
+  'pang.jam-miss': ['pang', '[on the platform radio, urgent] She’s on the train. I’ve called ahead. Check on her at the next stop.'],
+  'tenant.platform': ['tenant', '[composed again] I’m all right. That new coat needs a new sleeve.'],
+  'pang.dispatch': ['pang', '[friendly challenge] Match the stamp on the crate with the one on the car. Watch them move.'],
+  'pang.dispatch-good': ['pang', '[calling to the crew] All three aboard! Lock up the van.'],
+  'pang.dispatch-bad': ['pang', '[good humoured] That one goes the other way. Give it another turn.'],
+  'pang.stowaway': ['pang', '[over the radio] I can see her bag from here. I’ll wait till the inspector’s gone.'],
+  'you.scanner': ['courier', '[half whisper] One less name in their books.'],
+  'you.relay': ['courier', '[projecting] Two rush orders! I’ll need a witness.'],
+  'tenant.steps': ['tenant', '[on the footbridge to someone below] I kept every receipt. One for every week of my life.'],
+} as const;
