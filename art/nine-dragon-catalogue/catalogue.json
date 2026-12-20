@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T18:39:05.863987+00:00",
+  "updated": "2026-12-20T18:40:58.764571+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -2772,10 +2772,10 @@
         "Furnace Ward"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kiln-court",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -2788,10 +2788,10 @@
         "Furnace Ward"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "audit existing forms; remaster or extend",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kiln-court",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -2804,10 +2804,10 @@
         "Furnace Ward"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kiln-court",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -2820,10 +2820,10 @@
         "Furnace Ward"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "audit existing forms; remaster or extend",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kiln-court",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -2836,10 +2836,10 @@
         "Furnace Ward"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kiln-court",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -2852,10 +2852,10 @@
         "Furnace Ward"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kiln-cabinet-glass",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -2868,10 +2868,10 @@
         "Furnace Ward"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kiln-cabinet-glass",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -26852,6 +26852,29 @@
     }
   ],
   "packs": [
+    {
+      "name": "Kiln Court: Furnace Ward canonical industrial architecture",
+      "desc": "Five exact Furnace Ward targets: brick arch chamber, hollow louvered ventilation stack, refractory bench, open-bore ribbed bellows, wheeled ladle carrier. Near/mid 56,831→22,727 triangles, ten deterministic native imports and Khronos passes, 68 independent BVH checks; grounding/carrier rim/soot corrected. Fictional static decorative art.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kiln-court",
+      "status": "canonical target remaster / source checkpoint",
+      "preview": "previews/ultra-kiln-court-1.webp",
+      "morePreviews": [
+        "previews/ultra-kiln-court-2.webp",
+        "previews/ultra-kiln-court-3.webp"
+      ]
+    },
+    {
+      "name": "Kiln Cabinet & Glass: Furnace Ward closing canonical fixtures",
+      "desc": "Two exact final Furnace Ward canonical targets: static enamel desk with fictional labels and raised dials, and twelve smoke-stained alpha panes over real frame openings. Four byte-identical native GLBs, 13,236→7,976 triangles total, 48 native geometry checks, no degenerate faces or Khronos issues; real WebGL proof. Static art only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kiln-cabinet-glass",
+      "status": "canonical target remaster / source checkpoint",
+      "preview": "previews/ultra-kiln-cabinet-glass-1.webp",
+      "morePreviews": [
+        "previews/ultra-kiln-cabinet-glass-2.webp",
+        "previews/ultra-kiln-cabinet-glass-3.webp",
+        "previews/ultra-kiln-cabinet-glass-4.webp"
+      ]
+    },
     {
       "name": "Cinder Post No. 9: Ghost Station and Furnace Ward canonical details",
       "desc": "Five exact district targets: lost luggage, wired service access door, corrugated heat shielding, open slag bin and half-loaded spoked cart. Ten deterministic native reimports and Khronos 0/0/0, 51,646→22,250 triangles, 28 actual independent controls, improved high-res camera framing. Static fictional art.",
