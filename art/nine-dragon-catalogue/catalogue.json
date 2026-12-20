@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T22:32:51.263980+00:00",
+  "updated": "2026-12-20T22:34:50.098434+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -11173,10 +11173,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/transit-shelters",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-swallow-pergola-v2",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/transit-shelters"
+      ]
     },
     {
       "id": "transit-shelters.perforated-steel-bench",
@@ -11606,10 +11609,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rail-carriage",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-reed-line-paired-sliders-v2",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/rail-carriage"
+      ]
     },
     {
       "id": "rail-carriage.contoured-commuter-seat-bank",
@@ -13686,10 +13692,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Distinct original authored modular prototype",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/corner-blocks",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-loquat-terraces-v2",
       "preview": null,
-      "acceptance": "Metric reusable source, evidence, LOD, no integration/collision claim."
+      "acceptance": "Metric reusable source, evidence, LOD, no integration/collision claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/corner-blocks"
+      ]
     },
     {
       "id": "corner-blocks.roof-stair-exit-headhouse",
@@ -13721,10 +13730,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Distinct original authored modular prototype",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/corner-blocks",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-porcelain-arcade-v2",
       "preview": null,
-      "acceptance": "Metric reusable source, evidence, LOD, no integration/collision claim."
+      "acceptance": "Metric reusable source, evidence, LOD, no integration/collision claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/corner-blocks"
+      ]
     },
     {
       "id": "old-street-cobbler.cobbler-shop-masonry-shell",
@@ -27131,6 +27143,48 @@
     }
   ],
   "packs": [
+    {
+      "name": "Heron Porcelain Arcade · angled corner V2",
+      "desc": "Existing opaque canted arcade centre rebuilt as an open turn to the rear, preserving exact overall bounds and 18 jamb-foot contacts. 49 formerly blocked center-bay rays and 15 bent through-routes now clear. Two occupied display bays, seven genuinely hollow modeled pottery vessels with native neck and lip controls, original heron tile murals. Near 25,036/mid 13,892 tris, 35 draws, exact rebuild and zero validator issues. One architecture target; ceramic components not counted separately. No game navigation claim.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-porcelain-arcade-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-heron-porcelain-arcade-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-heron-porcelain-arcade-v2-2.webp"
+      ]
+    },
+    {
+      "name": "Rain Swallow · timber shade pergola V2",
+      "desc": "Existing SH04 remastered with three closed draped indigo swallow panels, actual shade ribs, lattice and bilingual enamel plaque. Four original mounts and 1.84×1.10m plan preserved; nine roof-to-rafter probes show minimum 33.78mm clearance, 16 real lattice holes with solid controls. 31,438/16,224 tris, 24 draws each, exact archive rebuild, zero validator errors/warnings/infos. Standalone art.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-swallow-pergola-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-rain-swallow-pergola-v2-1.webp",
+      "morePreviews": []
+    },
+    {
+      "name": "Loquat Terraces · stepped corner block V2",
+      "desc": "Existing stepped terrace reauthored with real tiled rooftop garden, bench, espalier and continuous two-level terrace turn. Maintains both old elevation sockets and exact bounding envelope; 321 deck tests, 60 through-glazing rays, 9 masonry controls, 1,012 rail probes per tier. 54,690/21,344 tris, 12 draws, six original textures per model; independent exact source rebuild. Native art only, no collision/navigation claim.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-loquat-terraces-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-loquat-terraces-v2-1.webp",
+      "morePreviews": []
+    },
+    {
+      "name": "Reed Line 12 · paired sliding carriage doors V2",
+      "desc": "Existing two paired carriage door bays rebuilt as layered moving leaves, preserving original door_bay_pair socket and outboard travel plane. Each near/mid bay opens to 1.295m; 61 sampled poses, 4,514 actual mesh-pair checks per tier against own and original neighbouring fixtures, zero triangle overlaps. Real glazing, brass and copper hardware. Actual standalone door animation candidate; integration not tested.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-reed-line-paired-sliders-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-reed-line-paired-sliders-v2-1.webp",
+      "morePreviews": []
+    },
     {
       "name": "Three Ferry · flower merchant lantern rack V2",
       "desc": "Existing FV06 merchant rack remastered: three distinct, hand-illustrated carp/heron/ferry paper shades, 28 physical longitudinal bamboo ribs plus hoops, independently shaped silhouettes and real suspension. Near 95,302 /mid 31,638 triangles, six mesh nodes and 23 primitives; four embedded original maps, three transmission factors, no baked emissive shader or light. Byte-identical source rebuild and Khronos zero errors/warnings. Real native proof, game lighting not integrated.",
