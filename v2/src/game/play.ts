@@ -66,6 +66,7 @@ import { RACK } from '../places/stack/rack';
 import { StreetPower } from '../cityscape/power';
 import type { KitePhoto } from '../chapter/kite';
 import { WindLine } from '../cityscape/kite';
+import { HawkSight } from '../cityscape/hawk-sight';
 import { GaugeYard } from '../cityscape/gauge-yard';
 import { Theatre } from '../cityscape/theatre';
 import { Tenants } from '../cityscape/tenants';
@@ -184,6 +185,7 @@ export class Play {
   private readonly power: StreetPower | null;
   private readonly court: Court | null;
   private readonly scales: Scales | null;
+  private readonly hawkSight: HawkSight | null;
   private readonly gauges: GaugeYard | null;
   private readonly theatre: Theatre | null;
   private readonly tenants: Tenants | null;
@@ -246,6 +248,8 @@ export class Play {
     this.scales = this.game.chapter && new Scales(scene, this.game.chapter.market);
     this.market = this.game.chapter && new Market(scene, phone);
     this.steps = this.game.chapter && new Steps(scene, phone);
+    this.hawkSight = this.game.chapter && new HawkSight(scene, this.game.chapter, body.bones[body.rig.id.chest], s.lights?.look.lamps);
+    this.fightView.hawkHasSight = !!this.hawkSight;
     this.gauges = this.game.chapter && new GaugeYard(scene, this.game.chapter, s.lights?.look.lamps);
     this.theatre = this.game.chapter && new Theatre(scene, this.game.chapter, s.lights?.look.lamps);
     this.tenants = this.game.chapter && new Tenants(scene, this.game.chapter);
@@ -255,7 +259,7 @@ export class Play {
     // Don't let rising steam, spray or smoke overwrite opaque normals
     // and motion vectors in the same picture. Match the city's rain.
     const post = s.lights?.look.post;
-    if (post) for (const view of [this.vein, this.archive, this.market, this.steps]) {
+    if (post) for (const view of [this.hawkSight, this.vein, this.archive, this.market, this.steps]) {
       view?.group.traverse(o => {
         if (!(o instanceof THREE.Mesh) || !o.material.transparent) return;
         post.transparent(o.material);
@@ -500,6 +504,7 @@ export class Play {
     this.scales?.draw(cam.eye, this.game.time);
     this.kites?.draw(cam.eye, this.game.time);
     this.tenants?.draw(cam.eye, this.scenes.player.main);
+    this.hawkSight?.draw(cam.eye, this.scenes.player.main);
     this.gauges?.draw(cam.eye, this.scenes.player.main);
     this.theatre?.draw(cam.eye, this.scenes.player.main);
     this.s.view.silk = this.game.chapter?.kite.completed ?? false;

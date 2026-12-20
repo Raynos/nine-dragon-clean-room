@@ -101,7 +101,7 @@ export class GaugeYard {
     const slip=train>0 ? rise(train*4.82)-.77*rise((train-1.23)*1.4)+.051*Math.sin(train*49)*Math.exp(-train*.81) : 0;
     this.pier.strain(open?1.37:slip);
     if(this.flash)this.flash.power=blast>=0?64*Math.exp(-blast*2.89)*(1+.21*Math.sin(blast*13)):0;
-    this.desk.update(g.time,s.phase==='copied'?1:s.copy,live,s.interrupted||s.phase==='retry');
+    this.desk.update(g.time,s.phase==='copied'||g.log.flag('order-copied')?1:s.copy,live,s.interrupted||s.phase==='retry');
     this.east.close(s.shutter);
     for(const [i,c] of s.defenses.entries())this.controls[i].update(c.available,c.cooldown);
   }

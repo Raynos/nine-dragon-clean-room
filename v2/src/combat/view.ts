@@ -8,6 +8,7 @@ import { clamp, TAU } from '../core/rng';
 import { FOES, KIND_IDS, KINDS } from '../foes/data';
 import type { Foe } from '../foes/foe';
 import { tellProgress } from '../foes/foe';
+import { HAWK_RIFLE } from './boss';
 import { droneVariant } from '../foes/variants';
 import { Bits, BladeTrail, Puffs, DUST, SOOT } from '../look/fx';
 import { crossbow } from '../look/props';
@@ -89,6 +90,9 @@ const FLASH = new THREE.Color(HIT_FLASH.color);
 interface Mark { base: THREE.Mesh; fill: THREE.Mesh; /** dark, light; and both again, wider, for when it is locked */ edges: THREE.Mesh[] }
 
 export class FightView {
+  /** Replaced by the modelled sight in the Works. The generic view keeps
+   * its standard telegraph whenever the city view is absent. */
+  hawkHasSight = false;
   private readonly devices: Devices;
   private bodies = new Map<Foe, Body>();
   private marks = new Map<Tell, Mark>();
@@ -347,7 +351,7 @@ export class FightView {
       this.scene.add(m.base, m.fill, ...m.edges);
       this.marks.set(t, m);
     }
-    const p = tellProgress(t, this.fight.time), show = !t.struck || strip;
+    const p = tellProgress(t, this.fight.time), show = (!t.struck || strip) && !(this.hawkHasSight && a.id === HAWK_RIFLE);
     m.base.visible = m.fill.visible = show;
     m.edges.forEach((e, i) => { e.visible = show && i >= 2 === t.locked; });
     if (!show) return;
