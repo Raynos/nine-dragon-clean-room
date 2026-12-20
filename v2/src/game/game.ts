@@ -1,5 +1,6 @@
 // The game round the fight: the first slice from a fresh start to its last scene. No renderer and no page: the
 // tests and the bot play exactly this. The page (play.ts) feeds it the buttons, draws what it says, and saves it.
+import { Chapter } from '../chapter/chapter';
 import { CAST } from '../chapter/campaign';
 import type { Look, Mover } from '../actors/mover';
 import { oldPlan } from '../city/held';
@@ -89,6 +90,7 @@ const FELL = 8;
 export interface GameSetup { place: Place; hero: Mover; rides: Rides; /** the old plan's floor map, or the way-finder of the hand-built city */ cols: Columns | Nav; save?: GameSave; seed?: number | string }
 
 export class Game {
+  readonly chapter: Chapter | null;
   readonly fight: Fight;
   readonly dens: CityDens;
   readonly nav: Nav;
@@ -159,6 +161,7 @@ export class Game {
     this.strengthen();
     this.dens = new CityDens(this.fight, cols, this.nav, (q) => this.log.isDone(q));
     this.folk = new Folk(this.log, this.nav);
+    this.chapter = handCity()?.stack ? new Chapter(this) : null;
     this.moments = new Moments(this, this.rides); this.passing = new Passing(this, this.rides);
     this.fight.on((e) => this.fought(e));
     this.log.on((e) => this.quested(e));
@@ -237,8 +240,9 @@ export class Game {
     if (this.framed) { this.prompt = null; this.fight.tick(QUIET, look); } else if (this.shop) { this.prompt = null; if (c.consume('interact', 0.2)) this.leave(); this.fight.tick(QUIET, look); if (this.fight.fighting) this.shop = null; } else if (this.box) { this.talk(c); this.fight.tick(QUIET, look); } else { this.offer(c, look); this.fight.tick(c, look); }
     if (this.box && this.fight.fighting) this.shut();
 
-    this.dens.tick();
+    if (!this.chapter) this.dens.tick();
     this.folk.tick(this.hero.pos, this.fight.foes.filter((f) => f.alive && f.awake).map((f) => f.pos));
+    this.chapter?.tick(look);
     this.moments.tick();
     this.passing.tick();
     this.speak();
@@ -447,6 +451,7 @@ export class Game {
       if (back && o.small) return;
       found.push({ far: d + (o.small ? 1 : 0) + (back ? 10 : 0), text, hold: o.hold, act });
     };
+    this.chapter?.offer(offer);
     const tracked = this.log.tracked()?.quest, live = this.log.live().sort((a, b) => Number(b.quest === tracked) - Number(a.quest === tracked) || Number(b.begun) - Number(a.begun));
     for (const { quest, step } of live) {
       const g = step.goal;
@@ -547,6 +552,7 @@ export class Game {
 
   // ---------------------------------------------------------------- what happened
   private prepare(step: Step): void {
+    if (this.chapter) return this.chapter.prepare(step);
     if (step.goal.do === 'go' && step.goal.race) this.dens.race(step.goal.at, step.goal.race);
     if (step.goal.do === 'fight') this.dens.need(step.goal.den);
   }
@@ -575,6 +581,10 @@ export class Game {
   // ---------------------------------------------------------------- on the way (game/moments.ts)
   /** said by the way, when whoever is speaking is done */
   /** `now`: before whatever else is waiting, and over a loudspeaker if one is on */
+  hushPartner(): void {
+    this.queue = this.queue.filter((l) => !l.startsWith('shan.') && !l.startsWith('qiao.') && !l.startsWith('you.'));
+    if (this.saying && ['shan', 'qiao'].includes(this.saying.who)) { this.saying = null; this.hush?.(); this.sayT = 0; }
+  }
   bark(id: LineRef, now = false): void {
     if (!now) { this.queue.push(id); return; }
     this.queue.unshift(id);

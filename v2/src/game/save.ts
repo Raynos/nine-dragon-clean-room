@@ -2,6 +2,7 @@
 // it is checked, because three things change under a save: people's browsers, the quests, and the shape of the city.
 // So a step is kept with its words (steps may be put in before it), what is carried is worked out again from the
 // quests, and where they stood is a point only while that District is as it was, and a name after that.
+import { MEMORY } from '../chapter/chapter';
 import { CHAPTER } from '../chapter/campaign';
 import { heldPlan } from '../city/held';
 import type { Vec } from '../core/hook';
@@ -83,6 +84,7 @@ export function read(raw: string | null): Loaded | 'newer' | null {
     });
   }
   // (and what happened on the way, which is nobody's quest)
+  if (handCity()?.stack) for (const f of MEMORY) real.add(f);
   for (const f of MOMENT_FLAGS) real.add(f);
   save.quests.flags = [...flags].filter((f) => real.has(f));
   save.quests.carry = [...carry] as GameSave['quests']['carry'];

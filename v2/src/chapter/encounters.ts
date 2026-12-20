@@ -1,0 +1,81 @@
+import type { Vec } from '../core/hook';
+import type { Game } from '../game/game';
+import type { Den, DenFoe } from '../foes/dens';
+import type { KindId } from '../foes/data';
+import type { VariantId } from '../foes/variants';
+import { legs, point, role, world } from '../ground/atlas';
+import { vec } from '../ground/city';
+
+interface Wave {
+  name: string; level: number; guards: KindId[]; boss?: boolean; variant?: VariantId;
+  /** Half-size of the trigger on the walkable plane. */
+  width?: number; depth?: number; radius?: number;
+}
+const WAVES: Record<string, Wave> = {
+  'dragon-gate-square:tables': { name: 'The front tables', level: 1, guards: ['cleaver_boy', 'cleaver_boy'], radius: 5 },
+  'dragon-gate-square:back-door': { name: 'Kitchen door', level: 1, guards: ['cleaver_boy', 'toll_shooter', 'cleaver_boy'], radius: 4.7, width: 14 },
+  'dragon-gate-square:escape': { name: 'The old pigeon run', level: 1, guards: ['cleaver_boy', 'toll_shooter', 'cleaver_boy'], radius: 3.2 },
+};
+function post(at: Vec, w: number, d = w) {
+  return { min: { x: at.x - w, y: at.y - 1.9, z: at.z - d }, max: { x: at.x + w, y: at.y + 2.5, z: at.z + d } };
+}
+/** Use the same packed ground grid as the player. A moved stall cannot strand
+ * the last enemy on top of a bin or put two reinforcements on the same step. */
+export function placeWave(g: Game, id: string, at: Vec, plan: Wave): Den {
+  const { name, level, boss, variant, guards, radius = 3.4, width = 8, depth = 7 } = plan;
+  const foes: DenFoe[] = [];
+  const free = (i: number, size: number): Vec => {
+    for (let t = 0; t < 45; t++) {
+      const a = (i / guards.length + .085 + t * .083) * Math.PI * 2;
+      const r = size * (t < 12 ? 1 : t < 24 ? .73 : .45);
+      const p = g.nav.nearest({ x: at.x + r * Math.sin(a), y: at.y, z: at.z + r * Math.cos(a) }, 1.4);
+      if (!p || Math.abs(p.y - at.y) > .8 || !g.nav.lineClear(at, p)) continue;
+      if (foes.every((f) => Math.hypot(f.at.x - p.x, f.at.z - p.z) > 1.35)) return p;
+    }
+    return at;
+  };
+  guards.forEach((kind, i) => {
+    const p = free(i, guards.length === 1 ? 0 : radius);
+    foes.push({ kind, at: p, facing: Math.atan2(at.x - p.x, at.z - p.z), variant: !i ? variant : undefined, boss: !i && boss });
+  });
+  return { id, name, level, box: post(at, width, depth), foes, callAt: free(0, Math.min(width, depth) - .7) };
+}
+export function storyWave(g: Game, id: string): void {
+  const plan = WAVES[id];
+  if (!plan || g.fight.dens.has(id)) return;
+  const at = g.at(id), h = g.hero.pos;
+  const coming = Math.hypot(h.x - at.x, h.y - at.y, h.z - at.z) < 16 && Math.abs(h.y - at.y) < 3;
+  g.fight.dens.add({ ...placeWave(g, id, at, plan), once: true, coming });
+}
+
+export const COLLECTOR = 'mei-shutter';
+export const BREAKER = 'breaker-guard';
+export const THREAD = 'red-thread';
+export function squareCamps(g: Game): void {
+  if (!g.log.flag('mei-safe')) {
+    const at = vec(world([-87.8, 0, -30.9]));
+    g.fight.dens.add({ id: COLLECTOR, name: 'At Mei’s shutter', level: 1, passive: true, once: true,
+      box: post(at, 2), foes: [{ kind: 'cleaver_boy', variant: 'collector', at, facing: -1.82 }] });
+  }
+  const dens: [string, string, KindId[]][] = [
+    ['square-den-1', 'Below the shrine', ['cleaver_boy', 'cleaver_boy', 'toll_shooter']],
+    ['square-den-2', 'Impounded goods', ['cleaver_boy', 'toll_shooter', 'cleaver_boy']],
+    ['square-den-3', 'Pigeon loft', ['rope_dart', 'cleaver_boy', 'cleaver_boy']],
+  ];
+  for (const [i, [key, name, guards]] of dens.entries()) {
+    const p = point(key), at = g.at(role(p)), [x0, x1, z0, z1] = legs(p.floor)[0].floor;
+    const den = placeWave(g, key, at, { name, guards, level: 1 + Number(i === 2), width: Math.min(5.6, (x1 - x0) / 3), depth: Math.min(4, (z1 - z0) / 3) });
+    // The radio, fuse cupboard and counterweight share ground with the camps.
+    // A quiet visit along the outside stays possible even if the player lingers.
+    if (i === 2) den.box = post(at, 3.35, 3.25);
+    g.fight.dens.add({ ...den, respawn: 65 + i * 10 });
+  }
+  const special = (id: string, key: string, name: string, kind: KindId, variant: VariantId, passive: boolean) => {
+    const at = g.at(role(point(key)));
+    const den = placeWave(g, id, at, { name, level: 2, guards: [kind], variant, width: 5 });
+    g.fight.dens.add({ ...den, passive, once: id === BREAKER, respawn: 90 });
+  };
+  special('square-elite', 'square-elite', 'Toll Collector', 'red_pole', 'toll_collector', false);
+  special(THREAD, 'square-rare-1', 'Red Thread', 'rope_dart', 'red_thread', true);
+  if (!g.log.flag('switch-lit')) special(BREAKER, 'dimming-sun', 'Dimming Sun', 'visor_blade', 'dimming_sun', true);
+}

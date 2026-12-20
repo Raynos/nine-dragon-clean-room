@@ -281,6 +281,7 @@ export class Play {
     input.rangedMode = game.fight.fighter.drawn === 'ranged';
     game.fight.thumb = input.device !== 'desktop';
     // at the very start, and after a fall, look the way to go
+    if (!this.faced && game.chapter && !this.s.begin.back && !this.s.begin.test) { this.faced = true; cam.yaw = -Math.PI / 2; hero.facing = Math.PI / 2; }
     if (!this.faced) { const t = game.target(), go = t?.go ?? (game.over ? openWay(hero.pos, game.fight.phys) : null); if (go) { this.faced = true; cam.yaw = Math.atan2(-(go.x - hero.pos.x), -(go.z - hero.pos.z)); hero.facing = cam.yaw + Math.PI; } }
     if (this.bot) { this.bot.look.yaw = cam.yaw; this.bot.look.pitch = cam.pitch; this.bot.think(); game.tick(this.bot.hand, this.bot.look); cam.yaw = this.bot.look.yaw; cam.pitch = this.bot.look.pitch; } else game.tick(input, cam);
     // a page may not sound before the first touch: the first words wait for it, but not for ever
