@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T19:06:09.796240+00:00",
+  "updated": "2026-12-20T19:09:12.743230+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -4629,10 +4629,10 @@
         "Sky Docks"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sky-docks-quay-four",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -4645,10 +4645,10 @@
         "Sky Docks"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "animated-capable",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sky-docks-quay-four",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -4661,10 +4661,10 @@
         "Sky Docks"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sky-docks-quay-four",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -4677,10 +4677,10 @@
         "Sky Docks"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sky-docks-quay-four",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -4693,10 +4693,10 @@
         "Sky Docks"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sky-docks-quay-four",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -26853,6 +26853,17 @@
   ],
   "packs": [
     {
+      "name": "Quay Four: Sky Docks terminal and cargo",
+      "desc": "Five original terminal and cargo fixtures, independent near/mid GLBs, editable source and native proof. Use medium basket for repeated props. Not integrated.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sky-docks-quay-four",
+      "status": "canonical target remaster / source checkpoint",
+      "preview": "previews/ultra-sky-docks-quay-four-1.webp",
+      "morePreviews": [
+        "previews/ultra-sky-docks-quay-four-2.webp",
+        "previews/ultra-sky-docks-quay-four-3.webp"
+      ]
+    },
+    {
       "name": "Dragon Paper and Rain: workshop craft",
       "desc": "Five original Rain Works/Kite Village models; near/mid GLBs, editable source, verified native images and clearance spot checks. Flight and integration untested.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-kite-craft",
@@ -26880,7 +26891,10 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tideline-water",
       "status": "canonical target remaster / source checkpoint",
       "preview": "previews/ultra-tideline-water-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-tideline-water-2.webp",
+        "previews/ultra-tideline-water-3.webp"
+      ]
     },
     {
       "name": "Pluvial Office: Rain Works water control",
@@ -26889,7 +26903,8 @@
       "status": "canonical target remaster / source checkpoint",
       "preview": "previews/ultra-pluvial-office-1.webp",
       "morePreviews": [
-        "previews/ultra-pluvial-office-2.webp"
+        "previews/ultra-pluvial-office-2.webp",
+        "previews/ultra-pluvial-office-3.webp"
       ]
     },
     {
@@ -26898,7 +26913,10 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rooftop-tide-stripe",
       "status": "canonical target remaster / source checkpoint",
       "preview": "previews/ultra-rooftop-tide-stripe-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-rooftop-tide-stripe-2.webp",
+        "previews/ultra-rooftop-tide-stripe-3.webp"
+      ]
     },
     {
       "name": "Rooftop Transit: station roof and rooftop life",
@@ -26907,7 +26925,10 @@
       "status": "canonical target remaster / source checkpoint",
       "preview": "previews/ultra-rooftop-transit-1.webp",
       "morePreviews": [
-        "previews/ultra-rooftop-transit-2.webp"
+        "previews/ultra-rooftop-transit-2.webp",
+        "previews/ultra-rooftop-transit-3.webp",
+        "previews/ultra-rooftop-transit-4.webp",
+        "previews/ultra-rooftop-transit-5.webp"
       ]
     },
     {
