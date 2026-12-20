@@ -16,6 +16,7 @@ import { Boss, PRESSES } from './boss';
 import { tellLive, type Cause, type FightEvent } from './events';
 import { Fighter, type FightControls } from './fighter';
 import { Shots } from './shots';
+import { TrainFight } from './train';
 
 export interface FightSetup {
   place: Place; hero: Mover; nav: Nav; level: number;
@@ -43,6 +44,7 @@ export class Fight {
   readonly rng: Rng;
   readonly fighter: Fighter;
   readonly director = new Director();
+  readonly train = new TrainFight(this);
   readonly shots: Shots;
   readonly dens: Dens;
   /** whoever in it has a name */
@@ -98,9 +100,14 @@ export class Fight {
 
     // (while the picture is his, the hero stands and looks)
     const held = this.boss.holds;
+    const forced = this.hero.st === 'dodge' || this.hero.st === 'stun';
     this.hero.tick(this.fighter.before(held ? STILL : c, look), look);
+    if (this.train.aboard) this.train.guardRoof(forced);
     this.fighter.after(look);
-    this.moved?.();
+    // Aboard, run every capsule and sweep against the same car pose. Shift
+    // the whole encounter together just before the physics step.
+    const aboard = this.train.aboard;
+    if (!aboard) { this.moved?.(); this.train.moved(); }
     if (this.hero.grounded) Object.assign(this.heroGround, this.hero.pos);
     this.cutLine();
 
@@ -112,6 +119,10 @@ export class Fight {
     for (let i = this.clouds.length - 1; i >= 0; i--) if (this.clouds[i].until < this.time) this.clouds.splice(i, 1);
     if (this.inSmoke(this.hero.pos)) this.hero.stamina = Math.max(0, this.hero.stamina - M.staminaRegen * M.tick);
     for (const f of this.foes) if (!f.alive && f.stT > (f.boss ? LAID : 1.2)) this.remove(f);
+    if (aboard) {
+      this.moved?.(); this.train.moved();
+      if (this.hero.grounded) Object.assign(this.heroGround, this.hero.pos);
+    }
     this.phys.step();
   }
 
@@ -208,6 +219,7 @@ export class Fight {
   }
   /** the hero fell: back on their feet at `at`, and every den whole again */
   revive(at: Vec): void {
+    this.train.suspend();
     this.dens.reset();
     for (const f of [...this.foes]) this.remove(f);
     this.boss.clear(); this.shots.clear(); this.director.clear(); this.clouds.length = 0; this.markedBy = null; this.stop = 0;

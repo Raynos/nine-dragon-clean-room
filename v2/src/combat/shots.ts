@@ -38,6 +38,15 @@ export class Shots {
     this.live.push(shot);
     return shot;
   }
+  /** An encounter which leaves the train cannot leave a hostile shot or an attack slot behind. */
+  discard(by: Foe): void {
+    for (let i = this.live.length - 1; i >= 0; i--) {
+      const shot = this.live[i];
+      if (shot.by !== by) continue;
+      if (shot.tell) shot.tell.flying--;
+      this.live.splice(i, 1);
+    }
+  }
 
   tick(): void {
     for (let i = this.live.length - 1; i >= 0; i--) {

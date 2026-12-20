@@ -54,6 +54,7 @@ export type FightEvent =
   | { type: 'hurt'; tell: Tell; amount: number; hp: number }
   | { type: 'hero_down'; tell: Tell }
   | { type: 'wake'; den: string }
+  | { type: 'train_wave'; id: string; wave: 1 | 2; done: boolean; roof: boolean }
   | { type: 'give_up'; foe: Foe }
   | { type: 'called'; foe: Foe; friend: Foe }
   | { type: 'marked'; foe: Foe }

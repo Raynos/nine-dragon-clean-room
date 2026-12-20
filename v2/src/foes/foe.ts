@@ -259,6 +259,28 @@ export class Foe {
     } else this.mirror?.wake();
   }
   gone = false;
+  /** Move a whole committed attack with the car. Keep headings relative to
+   * the aisle and rebuild the route to account for bends between cars. */
+  carry(move: (p: Vec) => Vec, yaw: number): void {
+    const c = Math.cos(yaw), s = Math.sin(yaw);
+    const turn = (v: Vec) => { const { x, z } = v; v.x = c * x + s * z; v.z = c * z - s * x; };
+    const next = move(this.pos);
+    this.peak += next.y - this.pos.y;
+    Object.assign(this.pos, next);
+    Object.assign(this.mark, move(this.mark));
+    this.home = { ...this.pos };
+    this.facing += yaw; turn(this.vel);
+    if (this.act) {
+      const { tell, dir } = this.act;
+      turn(dir); tell.yaw += yaw;
+      tell.at = move(tell.at);
+      if (tell.to) tell.to = move(tell.to);
+      if (tell.spot) tell.spot = move(tell.spot);
+    }
+    this.wayT = 0;
+    this.fight.phys.teleport(this.cap, next.x, next.y + BODY_C, next.z);
+  }
+  overboard(): void { if (this.alive && !this.gone) this.die('fall'); }
   // ---- what a boss's fight asks of him
   /** he stands, and does nothing */
   hold(secs: number): void { this.heldT = secs; if (this.act) this.cancel(this.grounded ? 'fight' : 'air'); }
