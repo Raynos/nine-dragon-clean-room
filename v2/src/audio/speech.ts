@@ -24,10 +24,13 @@ export interface Speaking {
 /** what distance and side do to a sound */
 export interface Placed { gain: number; pan: number; lp: number }
 
-interface Live { key: string; src: AudioBufferSourceNode; out: GainNode; lp: BiquadFilterNode; pan: StereoPannerNode | null; from: number; offset: number; main: boolean; p: Placed; pipe: Pipe | null; s: Speaking }
+interface Live { key: string; src: AudioBufferSourceNode; out: GainNode; lp: BiquadFilterNode; pan: StereoPannerNode | null; from: number; offset: number; last: number; main: boolean; p: Placed; pipe: Pipe | null; s: Speaking }
 
-/** sound and scene may part this far (s) before the sound is started again in the right place */
+/** A seek back or a jump past the audio playhead of this many seconds restarts a take. */
 export const DRIFT = 0.1;
+// Web Audio plays through a slow draw. Give the scene time to recover the
+// missing ticks before rewinding a syllable the listener has already heard.
+const LEAD = 0.35;
 const OPEN = 20000;
 
 export class SpeechDesk {
@@ -52,7 +55,9 @@ export class SpeechDesk {
     for (const [key, l] of this.live) if (!keep.has(key)) this.end(l, now, l.s.breaks ? 0.0015 : 0.05, running ? tailOf(l.s.through) : 0);
     for (const { s, p } of want) {
       const l = this.live.get(s.key);
-      if (l && Math.abs(l.offset + (now - l.from) - s.t) <= DRIFT) {
+      const ahead = l ? l.offset + (now - l.from) - s.t : 0;
+      if (l && l.src.buffer === s.buf && ahead >= -DRIFT && ahead <= LEAD && s.t >= l.last - DRIFT) {
+        l.last = s.t;
         // (only what moved: each call leaves an event on the parameter)
         if (Math.abs(p.gain - l.p.gain) < 0.02 && Math.abs(p.pan - l.p.pan) < 0.04 && Math.abs((p.lp || OPEN) / (l.p.lp || OPEN) - 1) < 0.1) continue;
         l.p = p;
@@ -82,7 +87,7 @@ export class SpeechDesk {
     out.gain.value = cut ? 0 : p.gain;
     if (cut) out.gain.setTargetAtTime(p.gain, now, 0.01);
     src.start(now, Math.max(0, s.t));
-    this.live.set(s.key, { key: s.key, src, out, lp, pan, from: now, offset: s.t, main: s.main, p, pipe: way, s });
+    this.live.set(s.key, { key: s.key, src, out, lp, pan, from: now, offset: s.t, last: s.t, main: s.main, p, pipe: way, s });
   }
   /** `tail`: how long its hall may ring on; not while the game stands still */
   private end(l: Live, now: number, tc: number, tail = 0): void {

@@ -58,6 +58,28 @@ it('the tick clock runs the same ticks at 30 and 60 fps, and drops a long stall'
   expect(new TickClock().advance(30)).toBe(6);
 });
 
+it('recovers a missed close-up at one extra tick per frame without accelerating the player', () => {
+  for (const hz of [30, 60, 120]) {
+    const c = new TickClock();
+    let n = c.advance(.227, true);
+    expect(n).toBe(6);
+    for (let i=0; i<hz; i++) {
+      const steps = c.advance(1/hz, true);
+      expect(steps).toBeLessThanOrEqual(Math.ceil(60/hz) + 1);
+      n += steps;
+    }
+    expect((n + c.between) * M.tick).toBeCloseTo(1.227);
+  }
+  for (const clear of ['pause', 'leave', 'background']) {
+    const c = new TickClock();
+    c.advance(.32, true);
+    if (clear === 'pause') expect(c.advance(0, true)).toBe(0);
+    if (clear === 'leave') expect(c.advance(M.tick)).toBe(1);
+    if (clear === 'background') expect(c.advance(30, true)).toBe(6);
+    expect(c.advance(M.tick, true)).toBe(1);
+  }
+});
+
 it('the readings: fps now, over 10 s, the worst frame, and nothing from before a trip to the background', () => {
   const s = new FrameStats(30);
   let t = 1;

@@ -304,6 +304,28 @@ describe('speech', () => {
     expect(starts().length).toBeGreaterThan(0);
   });
 
+  it('keeps the first word through a 227 ms draw, while explicit seeks still restart the take', async () => {
+    const { e, ctx } = await freshEngine();
+    const buf = clip(4), n = ctx.started.length;
+    const say = (t: number) => e.speech([{ key: 'arrival/shan.window', buf, t, at: here, main: true }]);
+    say(.01);
+    ctx.currentTime += .227;
+    say(.027);
+    ctx.currentTime += .016;
+    say(.127);
+    for (let i=1; i<=9; i++) {
+      ctx.currentTime += 1/60;
+      say(.127 + i/30);
+    }
+    expect(ctx.started.length - n).toBe(1);
+    say(.21);
+    expect(ctx.started.length - n).toBe(2);
+    expect(ctx.started.at(-1)!.from).toBeCloseTo(.21);
+    say(.81);
+    expect(ctx.started.length - n).toBe(3);
+    expect(ctx.started.at(-1)!.from).toBeCloseTo(.81);
+  });
+
   it('a slow frame rate does not restart it, a stall does, once', async () => {
     const { e, ctx, run } = await freshEngine();
     const buf = clip(20);

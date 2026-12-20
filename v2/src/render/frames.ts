@@ -83,9 +83,18 @@ export class PixelGovernor {
 /** Real time cut into ticks of M.tick, so the hero moves alike at any frame rate. */
 export class TickClock {
   private left = 0;
+  private recovery = 0;
   /** ticks to run for a frame `dt` seconds after the last; a long stall is dropped, not caught up */
-  advance(dt: number): number {
-    this.left += Math.min(Math.max(dt, 0), 0.1);
+  advance(dt: number, framed = false): number {
+    // The soundtrack keeps time through a shader stall. During a directed
+    // shot, recover one tick per frame until the mouth catches up. Retain
+    // the six-tick budget and never carry debt into movement or a pause.
+    const step = Math.min(Math.max(dt, 0), 0.1);
+    if (!framed || dt <= 0 || dt > .35) this.recovery = 0;
+    else this.recovery = Math.min(.25, this.recovery + (dt - step));
+    const extra = Math.min(this.recovery, M.tick, .1 - step);
+    this.recovery -= extra;
+    this.left += step + extra;
     const n = Math.floor(this.left / M.tick + 1e-6);
     this.left = Math.max(0, this.left - n * M.tick);
     return n;
