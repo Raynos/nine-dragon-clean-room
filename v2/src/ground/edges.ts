@@ -108,6 +108,17 @@ export function enclose(b: Build, district: District) {
       b.rail([23.6, a[1], a[2]], c, { shade, high: .97 });
       continue;
     }
+    // The alternate pressure surge turns east for the service deck.
+    if (f.id === 'V4' && side === 'south' && a[0] <= 31.75 && c[0] >= 35.05) {
+      b.rail(a, [31.75, a[1], a[2]], { shade, high: .97 });
+      b.rail([35.05, a[1], a[2]], c, { shade, high: .97 });
+      continue;
+    }
+    if (f.id === 'd8' && side === 'west') {
+      b.rail(a, [a[0], a[1], 57.4], { shade, high: .97 });
+      b.rail([a[0], a[1], 60.6], c, { shade, high: .97 });
+      continue;
+    }
     // The emergency lift's upper gallery joins the upper court landing.
     if (f.id === 'w21' && side === 'north') {
       b.rail(a, [46.265, a[1], a[2]], { shade, high: .97 });
