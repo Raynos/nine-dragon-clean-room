@@ -59,6 +59,7 @@ export class Mover {
   private airJumps: number = M.airJumps;
   private jumpCut = false;
   private hookCd = 0;
+  private pendingHook: { anchor: Anchor; left: number } | null = null;
   private dodgeX = 0; private dodgeZ = 0;
   private vault: { land: Vec; left: number } | null = null;
   private readonly out: Vec = { x: 0, y: 0, z: 0 };
@@ -74,6 +75,7 @@ export class Mover {
     this.setVel(0, 0, 0);
     this.facing = facing;
     this.zip = this.vault = null;
+    this.pendingHook = null;
     this.enter('move');
     this.sprinting = false;
     this.place.phys.teleport(this.cap, p.x, p.y + BODY_C, p.z);
@@ -96,6 +98,7 @@ export class Mover {
   /** throws the line at `a`, as a tap on a marked anchor does */
   hookTo(a: Anchor): void {
     if (this.canHook && !this.canHook(a)) return;
+    this.pendingHook = null;
     this.zip = { a, t: 0, speed: M.zipSpeed, stuck: 0 };
     this.facing = Math.atan2(a.x - this.pos.x, a.z - this.pos.z);
     this.hook = null;
@@ -124,6 +127,7 @@ export class Mover {
   tick(c: Controls, look: Look): void {
     this.stT += DT;
     this.hookCd -= DT;
+    if (this.pendingHook && (this.pendingHook.left -= DT) <= 0) this.pendingHook = null;
     if (this.st !== 'dodge' && this.st !== 'glide') this.stamina = Math.min(M.staminaMax, this.stamina + DT * M.staminaRegen);
 
     // the stick, turned by the camera
@@ -276,11 +280,23 @@ export class Mover {
   private lineClear(eye: Vec, a: Vec): boolean {
     const dx = a.x - eye.x, dy = a.y - eye.y, dz = a.z - eye.z, d = Math.hypot(dx, dy, dz);
     // (short of the anchor: it hangs on something solid)
-    return !this.place.phys.cast(eye.x, eye.y, eye.z, dx / d, dy / d, dz / d, d - 0.5);
+    return d <= .5 || !this.place.phys.cast(eye.x, eye.y, eye.z, dx / d, dy / d, dz / d, d - 0.5);
   }
   private tapHook(c: Controls): boolean {
-    if (!c.consume('grapple') || !this.hook || this.hookCd > 0) return false;
-    const a = this.hook;
+    const pressed = c.consume('grapple');
+    if (this.hookCd > 0) {
+      if (pressed) this.pendingHook = this.hook ? { anchor: this.hook, left: .16 } : null;
+      return false;
+    }
+    // The throw belongs to the marked ring the player tapped, even if another ring now scores higher.
+    const buffered = pressed ? null : this.pendingHook?.anchor;
+    this.pendingHook = null;
+    const a = pressed ? this.hook : buffered;
+    if (!a) return false;
+    if (buffered) {
+      const eye = this.eye;
+      if ((this.canHook && !this.canHook(a)) || Math.hypot(a.x - eye.x, a.y - eye.y, a.z - eye.z) > M.grappleRange || !this.lineClear(eye, a)) return false;
+    }
     if (!a.take) { this.hookTo(a); return true; }
     this.hook = null;
     this.hookCd = M.grappleCooldown;

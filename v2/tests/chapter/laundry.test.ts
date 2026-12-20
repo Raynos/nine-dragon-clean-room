@@ -73,6 +73,36 @@ function ontoRack(w: Walk): void {
 }
 
 describe('Goods Yard laundry run', () => {
+  it.each([75, 85, 95, 115])('accepts an early second throw onto the rising rack after %i lift ticks', async (pre) => {
+    const w = await begin(RACK.crank), { hero, hand } = w, rack = w.rides.get(RACK.id);
+    const ring = hero.moreHooks(hero.eye).find(a => a.id === RACK.hookId)!;
+    const aim = () => {
+      const { eye } = hero;
+      w.look.yaw = Math.atan2(eye.x - ring.x, eye.z - ring.z);
+      w.look.pitch = Math.atan2(ring.y - eye.y, Math.hypot(eye.x - ring.x, eye.z - ring.z));
+    };
+    aim(); hero.facing = w.look.yaw + Math.PI;
+    use(w, 'Raise the laundry rack');
+    w.tick(pre);
+    expect(rack.v).toBeGreaterThan(0);
+    expect(hero.hook?.id).toBe(RACK.hookId);
+    hand.tap('grapple');
+    for (let i = 0; i < 20 && (!hero.zip || hero.zip.t <= .2); i++) w.tick();
+    expect(hero.st).toBe('zip');
+    hand.tap('jump'); w.tick();
+    expect(hero.st).toBe('move');
+    for (let i = 0; i < 8; i++) { aim(); w.tick(); }
+    expect(hero.hook?.id).toBe(RACK.hookId);
+    hand.tap('grapple');
+    let caught = false;
+    for (let i = 0; i < 130 && rack.aboard === null; i++) {
+      aim(); w.tick();
+      caught ||= hero.zip?.a.id === RACK.hookId;
+    }
+    expect(caught).toBe(true);
+    expect(rack.aboard, JSON.stringify(hero.pos)).toBe(0);
+  });
+
   it('hooks, rides and kicks the ladder down through ordinary movement and interactions', async () => {
     const w = await begin();
     const woken: string[] = [], rings: Vec[] = [];

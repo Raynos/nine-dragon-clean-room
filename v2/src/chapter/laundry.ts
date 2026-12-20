@@ -100,7 +100,9 @@ export class Laundry {
       if (rack.at === 1) add(hero.pos, 1, 'Ride to the Goods Yard', () => rack.send(RACK.stops[0]));
       return;
     }
-    if (rack.at === 0) add(crank, 1.75, 'Raise the laundry rack', () => rack.send(RACK.stops[1]));
+    if (rack.at === 0) add(crank, 1.75, 'Raise the laundry rack', () => {
+      if (rack.send(RACK.stops[1])) g.say('Rack rising · Aim at the green ring and hook aboard.', 4);
+    });
     if (rack.at === 1) add(crank, 1.75, 'Call the laundry rack', () => rack.send(RACK.stops[0]));
     if (rack.at === 0) add(landing, 1.65, 'Call the laundry rack', () => rack.send(RACK.stops[1]));
     if (g.log.flag('ladder')) {
@@ -129,7 +131,8 @@ export class Laundry {
     this.rodeUp = false;
     this.rack?.send(RACK.stops[0]);
     this.g.bark(status === 'practice' ? 'mei.practice' : 'mei.lap');
-    this.g.say(status === 'practice' ? 'Practice · Pigeon Roofs, the radio, then the bell' : 'Laundry time trial · 90 seconds', 4);
+    this.g.say(status === 'practice' ? 'Practice · Hook onto the rack, then find Mei’s radio and the temple bell.' :
+      'Laundry time trial · 90 seconds · Catch the rack, then pass the radio.', 4);
   }
 
   private expire(message: string): void {
