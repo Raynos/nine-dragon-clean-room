@@ -9,7 +9,7 @@ import { STALLS } from '../places/stack/counters';
 import { metalwork } from '../cityscape/fixtures';
 import { Geo } from '../look/geo';
 import { CART, HATCH, type Task } from '../look/worktop';
-import { givesWay } from './clearing';
+import { carriedBy, givesWay } from './clearing';
 import { GRIP, instrument } from './instruments';
 
 type P = readonly [number, number, number];
@@ -258,6 +258,9 @@ export class Workshops {
     const head = actor.bones[actor.rig.id.head];
     if (b.worn.parent !== head) {
       head.add(b.worn);
+      carriedBy(b.worn, actor.group);
+      carriedBy(b.tool, actor.group);
+      if (b.stream) carriedBy(b.stream, actor.group);
       b.worn.scale.setScalar(actor.rig.m.hk);
     }
     b.worn.visible = true;

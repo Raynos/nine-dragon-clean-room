@@ -28,6 +28,7 @@ export interface Story {
   target(): { at: Vec } | null;
   /** somebody in the story speaks, or a choice is open */
   speaking?: boolean;
+  shop?: { who: string | null } | null;
   /** the talk on the screen: with whom, and whose line it is now */
   box?: { who: string | null; now: { who: string; id?: Words['id'] } | null; age?: number; choices?: readonly unknown[] | null } | null;
 }
@@ -164,6 +165,16 @@ export function cast(g: Story, hero: Pick<Walker, 'pos'>, teller: Pick<Teller, '
     }
     // (a line of the talk with no voice has no mouth to move, and is spoken with the hands all the same)
     if (says === id || said === id) f.speak = 1; else if (said && box?.who === id && !walking) f.listen = 1;
+    // The owner may be across the room speaking the greeting. The worker
+    // who actually takes the order looks up without borrowing that voice.
+    if (g.chapter && g.shop && !walking && id === (g.shop.who === 'seven' ? 'seven' : (g.shop.who ?? 'smith') + '-apprentice')) {
+      const d = Math.sin(facing), c = Math.cos(facing);
+      f.look = f.gaze = { x: pos.x + .11*c + 2*d, y: pos.y + 1.63, z: pos.z + 2*c - .11*d };
+      if (!f.speak) {
+        f.listen = 1;
+        f.face = { ...f.face, smile: id === 'seven' ? .43 : .22, browUp: .14 };
+      }
+    }
     if (id === 'shan' && box?.now?.id && (f.speak || f.listen)) {
       const expression = bookFace(box.now.id, box.age ?? 0, !!box.choices);
       if (expression) f.face = { ...f.face, ...expression };

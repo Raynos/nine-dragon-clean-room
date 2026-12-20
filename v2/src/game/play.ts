@@ -20,6 +20,7 @@ import { Framing } from '../combat/framing';
 import { TalkCam } from './talk-cam';
 import { TalkLens, type Talk } from './talk-lens';
 import { clearWay } from '../town/clearing';
+import { TradeLens } from './trade-lens';
 import { tallOf } from '../town/game';
 import { crownOf, type Crown } from '../town/view';
 import type { PersonId } from '../quests/people';
@@ -216,6 +217,7 @@ export class Play {
   private readonly feeder: SwitchHouse | null;
   private readonly shutters: Shutters | null;
   private seen: SceneLens | null = null;
+  private readonly tradeLens = new TradeLens();
   private faced = false;
   private readonly bot: Stranger | null;
   private readonly workshops = new Workshops();
@@ -447,6 +449,11 @@ export class Play {
         roll: 0, fov: printFov(aspect), heroShown: false };
       return this.seen;
     }
+    const counter = !pane && this.tradeLens.frame(this.game);
+    if (counter) {
+      clearWay(counter.eye, counter.eye);
+      return this.seen = counter;
+    }
     // whoever stands before the hero, or before the one who speaks to them, gives way; a foe not altogether
     clearWay(lens.eye, (this.game.framed || this.game.fight.boss.holds) && !pane ? lens.eye : (pane ? null : eyes) ?? { x: feet.x, y: feet.y + 1.15, z: feet.z }, this.game.framed ? 1 : this.game.fight.fighting ? 0.45 : 0);
     return lens;
@@ -493,8 +500,8 @@ export class Play {
     this.scenes.player.paused = this.paused;
     this.ahead?.run(feet.x, feet.z, 1.5);
     if (!this.paused) this.aim.update(dt);
-    const id = game.box?.who ?? game.shop?.who;
-    this.framing.busy = !!id || game.framed; this.framing.update(dt, feet, aspect);
+    const id = game.box?.who ?? (game.chapter ? null : game.shop?.who);
+    this.framing.busy = !!id || !!game.shop || game.framed; this.framing.update(dt, feet, aspect);
     const who = id && game.folk.of(id).pos, up = this.lift.seen;
     if (up) {
       // (everyone looks up: past whoever speaks, at what they speak of; a little to the side, or the hero stands before it)

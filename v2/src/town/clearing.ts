@@ -10,9 +10,12 @@ const WIDE = 0.42, SOFT = 0.3, SHORT = 0.75, FLAT = 0.2;
 const eye: any = uniform(new THREE.Vector3()), to: any = uniform(new THREE.Vector3(0, -1, 0)), least: any = uniform(0);
 type Cover = 'surface' | 'body' | 'figure';
 const masks: Partial<Record<Cover, any>> = {};
-// The skinned meshes and hand-held props all sit directly in their person's group.
+// Most props sit directly in the person's group. A hat on a head bone,
+// or a tool on a worktop, must follow the same fade as the body.
+const carriers = new WeakMap<THREE.Object3D, THREE.Vector3>();
+export function carriedBy(prop: THREE.Object3D, carrier: THREE.Object3D): void { carriers.set(prop, carrier.position); }
 const origin = new THREE.Vector3();
-const feet = uniform(origin).onObjectUpdate(({ object }) => object?.parent?.position ?? origin);
+const feet = uniform(origin).onObjectUpdate(({ object }) => (object && carriers.get(object)) ?? object?.parent?.position ?? origin);
 
 /** what stays of a point, 0 to 1: the same sum as the shader's */
 export function stays(p: Vec, a: Vec, b: Vec, rest = 0): number {
