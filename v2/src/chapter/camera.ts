@@ -15,6 +15,10 @@ import { Negative } from './negative';
 import { NEGATIVE_CUT, SHUTTERS_CUT, UNDER_SCALES } from './pole-scenes';
 import { DeliveryProps } from './delivery';
 
+type Axis = readonly [number, number, number];
+const touch = ({ x, y, z }: Vec, fingers: Axis, back: Axis, elbow?: Axis) =>
+  ({ x, y, z, palm: { fingers, back }, elbow });
+
 export class ChapterScenes {
   readonly player: ScenePlayer;
   readonly page: ScenePage;
@@ -127,33 +131,31 @@ export class ChapterScenes {
         const shan = now.get('shan')!, hero = now.get('courier')!;
         const point = (x: number, y: number, z: number) => ({ x: -27.15 + x, y: 250 + y, z: -58.2 + z });
         const weight = (...a: number[]) => Math.max(0, Math.min(1, ...a));
-        type Axis = readonly [number, number, number];
-        const palm = (x: number, y: number, z: number, fingers: Axis, back: Axis, elbow?: Axis) =>
-          ({ ...point(x, y, z), palm: { fingers, back }, elbow });
+
         if (shot < -.3) {
           if (hand > -1 && hand < 3) {
             const pass = weight(hand * .61);
             hero.contact = {
-              right: palm(.184, .92, .202 - .113 * pass, [-.11, -.073, -1], [0, 1, -.09]),
+              right: touch(point(.184, .92, .202 - .113 * pass), [-.11, -.073, -1], [0, 1, -.09]),
               weight: weight((hand + 1) * 1.8, (2.02 - hand) * 1.88), lean: .81 + .22 * pass, tilt: -.27, bow: .08, curl: .13,
             };
           }
           // Bowl centre (-.451, .038), rim radius .12. Wrap one hand around each side.
           if (t < 8.5) shan.contact = {
-            left: palm(-.483, .832, -.075, [1, -.04, -.28], [-.28, .1, -1]),
-            right: palm(-.492, .837, .151, [1, -.08, .32], [-.32, .09, 1]),
+            left: touch(point(-.483, .832, -.075), [1, -.04, -.28], [-.28, .1, -1]),
+            right: touch(point(-.492, .837, .151), [1, -.08, .32], [-.32, .09, 1]),
             weight: weight((t - 2) * 1.3, (8.5 - t) * 1.4), lean: .31, bow: .08, curl: .48,
           };
         } else if (shot > 1.26) {
           const w = weight((shot - 1.96) * 1.74, last + 1.08 - t);
           hero.contact = {
-            weight: w, left: palm(-1.79, .245, 1.836, [-.46, -.25, -1], [-.23, 1, .18]),
-            right: palm(-1.60, .247, 1.812, [-.2, -.28, -1], [.1, 1, .14]),
+            weight: w, left: touch(point(-1.79, .245, 1.836), [-.46, -.25, -1], [-.23, 1, .18]),
+            right: touch(point(-1.60, .247, 1.812), [-.2, -.28, -1], [.1, 1, .14]),
             lean: .41, bow: -.27 + .047 * Math.cos(2.2 * t), tilt: -.49 + .17 * weight(t - last + 1.1), turn: .41, curl: .11,
           };
           const grip = weight((pulse + .18) * 1.79, (last - 9 - t) * .76);
           shan.contact = {
-            weight: grip, right: palm(-1.564, .35, 1.935, [-.65, .12, -.78], [-.04, 1, .31], [1, -.94, 1]),
+            weight: grip, right: touch(point(-1.564, .35, 1.935), [-.65, .12, -.78], [-.04, 1, .31], [1, -.94, 1]),
             turn: .24, tilt: .16, curl: .24 + .53 * weight((pulse - .17) * 2.3),
           };
         }
@@ -161,19 +163,29 @@ export class ChapterScenes {
       } else if (run.data.id === 'seven-sleeve') {
         const when = (name: string) => t - run.score.lines.find((l) => l.id === name)!.t;
         const sleeve = when('seven.coat'), ticket = when('seven.chit');
-        const reach = Math.max(0, Math.min(1, when('seven.debt') + .34, (1.27 - sleeve) * 1.7));
-        const exchange = Math.max(0, Math.min(1, (ticket + 1.16) * 1.5, (3.02 - ticket) * .8));
+        const weight = (...a: number[]) => Math.max(0, Math.min(1, ...a));
+        const reach = weight((when('seven.debt') + .49) * 1.6, (1.27 - sleeve) * 1.7);
         const hero = now.get('courier')!, seven = now.get('seven')!;
         this.props.carry(true, g.time, sleeve > -.1);
-        this.props.handoff(ticket);
+        const ends = this.props.handoff(ticket);
         const point = (x: number, y: number, z: number) => ({ x: -75.5 + x, y: 250 + y, z: -31.4 + z });
         if (reach) {
-          hero.contact = { left: point(.26, 1.17, .49), bow: .11, weight: reach, curl: .53 };
-          seven.contact = { right: point(.34, 1.19, .53 + .11 * Math.max(0, Math.min(1, sleeve + .58))),
-            left: point(.14, 1.11, .55), weight: reach, bow: .17, curl: .28 };
-        } else if (exchange) {
-          seven.contact = { left: point(-.23, 1.09, .52), weight: exchange, bow: .11, curl: .22 };
-          hero.contact = { right: point(-.26, 1.09, .57), weight: exchange, curl: .42 };
+          const cover = weight((sleeve + .58) * 1.24);
+          hero.contact = { left: touch(point(.111, 1.146, .522), [.47, -.26, -1], [.65, .72, .13]),
+            weight: reach, lean: .31, curl: .38 };
+          // Seven supports the palm from underneath, then draws the sleeve over the mark.
+          seven.contact = {
+            right: touch(point(.096, 1.104, .509), [.47, .16, 1], [.1, -1, .11]),
+            left: touch(point(.151 + .06 * cover, 1.21 + .036 * cover, .555 + .095 * cover), [-.08, .06, 1], [.94, .29, .11]),
+            weight: reach, lean: .38 + .18 * cover, bow: .09, curl: .41,
+          };
+        } else if (ticket > -1.18 && ticket < 3.08) {
+          const give = weight((ticket + 1.18) * 1.84, (1.97 - ticket) * 2.17);
+          const take = weight((ticket + .39) * 1.77, (3.08 - ticket) * 1.93);
+          if (give) seven.contact = { right: { ...touch(ends.seven, [-.12, .21, 1], [-.86, .39, .1]), pinch: true },
+            weight: give, lean: .16, curl: .88 };
+          if (take) hero.contact = { right: { ...touch(ends.courier, [-.35, -.2, -1], [.78, -.57, -.1]), pinch: true },
+            weight: take, lean: .39, curl: .88 };
         }
       } else {
         this.props.carry(g.log.flag('shot'), g.time, g.log.flag('seven-debt'));
