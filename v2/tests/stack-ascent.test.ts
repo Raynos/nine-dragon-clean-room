@@ -4,6 +4,7 @@ import { DISTRICTS, legs } from '../src/ground/atlas';
 import { StackCity } from '../src/ground/stack';
 import { Geo } from '../src/look/geo';
 import { Bot, rig } from './bot';
+import { walk } from './chapter/walk';
 
 it('fits both sets of lights to the real stair noses at each rise', () => {
   const city = new StackCity();
@@ -53,6 +54,34 @@ it('lands on the gallery beyond the lintel for straight and oblique approaches',
       expect(h.grounded,target).toBe(true);
       expect(h.pos.y,target).toBeCloseTo(255,1);
       expect(h.pos.z,target).toBeLessThan(-42.46);
+    }
+  }
+});
+
+it('walks from Train Street into the Car Shed and back through the opening in both guards', async () => {
+  const { city, nav } = await walk('shed');
+  const b = city.builds.get('through-tower-station')!;
+  const street = { x: 13, y: 250, z: 9.1 }, shed = { x: 24, y: 243, z: -1 };
+  for (const [from,to] of [[street,shed],[shed,street]]) {
+    const path = nav.path(from,to);
+    expect(path?.some(p=>Math.abs(p.x-18)<.61 && Math.abs(p.z-13)<.5)).toBe(true);
+  }
+  for (const lip of [12.85,13,13.15,13.25,13.45]) {
+    const place = await rig(b.parts.filter(p=>!p.soft),{anchors:b.anchors});
+    const bot = new Bot(place,{x:street.x,y:street.y+.11,z:lip});
+    for (const [x,z] of [[20,lip],[20,-1],[shed.x,-1],[20,-1],[20,lip],[street.x,lip]]) {
+      const ok = bot.run(6,()=>{
+        const dx=x-bot.hero.pos.x, dz=z-bot.hero.pos.z, distance=Math.hypot(dx,dz);
+        bot.stick(dx/Math.max(1,distance),dz/Math.max(1,distance));
+        return distance<.09;
+      });
+      bot.stick(0,0);
+      bot.run(.3);
+      expect(ok,JSON.stringify({lip,x,z,at:bot.hero.pos})).toBe(true);
+      if (x===street.x || x===shed.x) {
+        expect(bot.hero.grounded).toBe(true);
+        expect(bot.hero.pos.y).toBeCloseTo(x===street.x?street.y:shed.y,1);
+      }
     }
   }
 });

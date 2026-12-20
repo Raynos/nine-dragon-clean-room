@@ -9,7 +9,7 @@ import { fitting, manifold, pantry, paperGoods, type Fitting } from './wall-fitt
 
 const STEEL = 0x5c6464, IRON = 0x383933, DARK = 0x181e20, WOOD = 0x734627, PAPER = 0xe8cca3;
 const CREAM = 0xd2c195, OXIDE = 0x903d28, JADE = 0x276654, BRASS = 0xb48639;
-const TOP = NY | NZ, END = NX | PX | NZ;
+const TOP = NY | NZ, END = NX | PX | NZ, BOTH = [-1, 1];
 const ink = [0x824235, 0x1d635b, 0x375368, 0x653723, 0x2c3b34];
 const glazes = [0x365864, 0x537570, 0x362927, 0x27383a, 0x535859];
 
@@ -265,6 +265,57 @@ function locker(g:Geo,r:Rng,w:number,phone:boolean) {
   g.hex(IRON).surf(S.bareMetal).box(w+.065,.091,.165,0,1.991,.082,NZ);
 }
 
+// A brass grille over the lower exchange slot. Draw each desk within the
+// depth of the wall finish, leaving space for people queuing on the stairs.
+function teller(g: Geo, w: number, phone: boolean, n: number) {
+  const panel = (w-1.414)*.5;
+  g.hex(IRON).surf(S.paintedMetal).box(w,2.486,.063,0,1.644,.034,NZ);
+  for(const d of BOTH) {
+    g.hex(WOOD).surf(S.timber).box(w*.487,.543,.062,d*w*.244,.729,.074,NZ);
+    g.hex(BRASS).surf(S.bareMetal).box(w*.481,.037,.049,d*w*.244,.922,.119,NZ);
+    g.hex(STEEL).box(.093,1.814,.088,d*(w*.5-.077),1.996,.108,NZ);
+    g.hex(OXIDE).box(.093,1.769,.096,d*.678,1.996,.119,NZ);
+    const x = d*(.682+panel*.5);
+    g.hex(d===1 ? JADE : DARK).surf(S.paintedMetal).box(panel-.129,1.658,.042,x,1.984,.083,NZ);
+    // Two routes across the paper map and a rack of time cards.
+    if(d===1){
+      g.hex(PAPER).surf(S.paper).box(panel*.714,1.149,.029,x,2.027,.114,NZ);
+      for(const k of BOTH) {
+        const a = k*.198;
+        g.at(x+a,2.013,.132,0,0,a);
+        g.hex(k===1?OXIDE:JADE).box(.036,.887,.012,0,0,0,NZ);
+        g.box(panel*.307,.031,.01,-k*panel*.151,k*.412,.002,NZ);
+        for(let j=-2;j<=2;j++)g.hex(IRON).box(.083,.047,.019,k*.019,.131*j,.012,NZ);
+        g.pop();
+      }
+    } else {
+      for(let i=0;i<6;i++) {
+        const y = 1.333+i*.215;
+        g.hex(i===2 ? OXIDE : STEEL).surf(S.bareMetal).box(panel*.743,.12,.059,x,y,.109,NZ);
+        g.hex(BRASS).box(panel*.745,.019,.079,x,y+.049,.113,NZ);
+        if(!phone) for(let j=-1;j<=1;j++)g.hex((j+i)%2?CREAM:PAPER)
+          .rectZ(x+(j-.369)*panel*.197,y+.063,x+(j+.387)*panel*.197,y+.139,.113);
+      }
+    }
+  }
+  // Roll stock on a feed spindle under the glass.
+  g.color(1.106,.653,.273).surf(S.emissive).box(1.261,1.413,.027,0,2.128,.077,NZ);
+  g.hex(DARK).surf(S.rubber).box(1.246,.347,.046,0,1.287,.081,NZ);
+  for(let k=-3;k<=3;k++){
+    const y=1.461+(k+3)*.022;
+    g.hex(k%2?WOOD:DARK).surf(S.timber).box(.146,y-1.371,.027,k*.149,(y+1.371)*.5,.101,NZ);
+  }
+  for(let i=-4;i<=4;i++) g.hex(BRASS).surf(S.bareMetal).box(.038,1.347,.038,i*.138,2.119,.139,NZ);
+  for (const y of [1.467,2.321,2.717]) g.hex(IRON).box(1.337,.064,.064,0,y,.146,NZ);
+  g.hex(BRASS).cyl(.157,.157,.054,phone?8:12,.104,1.932,.126,'z');
+  for(let j=-2;j<=2;j++)g.hex(DARK).box(.136,.019,.019,.104,1.932+j*.04,.175,NZ);
+  for (const y of [1.03,1.106,2.862])g.hex(WOOD).surf(S.timber).box(w+.127,.064,.174,0,y,.093,NZ);
+  g.hex(BRASS).box(1.034,.063,.089,0,1.136,.143,NZ);
+  g.hex(DARK).box(w+.142,.117,.447,0,3.001,.191,NZ);
+  g.color(n%2 ? 1.973 : 2.311,1.363,.573).surf(S.emissive)
+    .box(w*.676,.071,.133,0,2.917,.298,NZ);
+}
+
 export interface Wall {
   x:number; y:number; z:number; width:number; yaw:number; h:number;
 }
@@ -308,7 +359,9 @@ export function workroom(g:Geo,look:Look,chunk:KitChunk,wall:Wall,lease:Lease,se
   for(let i=0;i<n;i++) {
     const u=(i+.5)*span-w*.5;
     g.at(u,0,0);
-    if (trade==='radio' && i===boardAt) {
+    if(trade==='station' && board==='tickets') {
+      teller(g,span-.553,phone,i);
+    } else if (trade==='radio' && i===boardAt) {
       g.at(0,1.077,0); television(g,r,span-.57,phone); g.pop();
     } else if (trade==='radio' && i===n-1) {
       g.at(0,.331,0); sleeve(g,r,span-.59,2.857,JADE);g.pop();
@@ -434,11 +487,51 @@ export function stairBank(g:Geo, bank:Bank, phone:boolean) {
   g.pop().pop();
 }
 
+// Cases of replacement pendulums outside the clock repair shop. Keep
+// the shutters, fascia and display cases clear of the actual shop threshold.
+function clockShop(g:Geo, look:Look, phone:boolean) {
+  const r=rng(569);
+  g.at(39.714,255.081,34.024);
+  sleeve(g,r,2.894,2.684,JADE);
+  g.pop();
+  for(const x of [42.511,47.555]) {
+    g.at(x,255,34.024);
+    g.hex(JADE).surf(S.paintedMetal).box(2.268,2.758,.055,0,1.404,.029,NZ);
+    g.hex(BRASS).surf(S.bareMetal).box(2.3,.059,.098,0,.299,.055,NZ);
+    g.hex(DARK).surf(S.rubber).box(2.198,1.77,.041,0,1.754,.068,NZ);
+    g.hex(WOOD).surf(S.timber).box(2.268,.454,.06,0,.578,.084,NZ);
+    for(let i=-1;i<=1;i++){
+      const u=i*.721, o=i===-1?-.177:.177;
+      const low=r.range(1.13,1.422);
+      g.hex(IRON).surf(S.bareMetal).box(.435,.157,.036,u,2.331,.103,NZ);
+      g.hex(0x926335).box(.055,2.297-low,.027,u,1.1485+low*.5,.103,NZ);
+      g.hex(i===0?BRASS:STEEL).cyl(.177,.166,.043,phone?8:14,u,low,.115,'z');
+      g.hex(BRASS).box(.017,.26,.017,u+o,2.147,.107,NZ);
+      g.box(.069,.376,.027,u+o,1.856,.109,NZ);
+      g.hex(CREAM).surf(S.paper).rectZ(u-.139,.508,u+.138,.621,.113);
+      g.hex(IRON).surf(S.bareMetal).box(.163,.055,.036,u,.481,.125,NZ);
+    }
+    for (const i of [-1.5,-.5,.5,1.5])g.hex(WOOD).surf(S.timber).box(.062,2.338,.046,i*.721,1.504,.131,NZ);
+    for(const y of [.321,.846,2.648])g.hex(BRASS).box(2.281,.056,.123,0,y,.091,NZ);
+    g.color(1.863,1.013,.473).surf(S.emissive).box(1.847,.062,.056,0,2.553,.127,NZ);
+    g.hex(IRON).surf(S.paintedMetal).box(2.343,.313,.523,0,2.833,.227,NZ);
+    glass(g.at(0,3.393,0),r,2.189,1.054,phone,false);
+    g.pop().pop();
+  }
+  g.at(43.529,255,34.029);
+  g.hex(IRON).surf(S.paintedMetal).box(10.658,.144,.675,0,4.675,.296,NZ);
+  g.hex(BRASS).surf(S.bareMetal).box(10.68,.052,.715,0,4.628,.322,NZ);
+  g.pop();
+  g.at(45,255,34.022);hood(g,2.459,3.792,OXIDE);g.pop();
+  look.lamp({x:45,y:257.646,z:34.886,r:1,g:.816,b:.531,power:5,radius:4.15});
+}
+
 // The return of the long block above Tower Yard. Its gallery faces the
 // arrivals hall. The maintenance bridge beside it has its own low portal.
 export function stationFront(g: Geo, look:Look, chunk:KitChunk) {
   const phone=look.tier.name==='phone', r=rng(27699);
   for (const bank of BANKS) stairBank(g,bank,phone);
+  clockShop(g,look,phone);
   // The rear of the west landing looks down on the ticket office.
   g.at(36,261,29.196);
   g.hex(JADE).surf(S.tile).box(4.017,.824,.063,0,.321,.027,NZ);

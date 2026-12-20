@@ -124,6 +124,13 @@ export function enclose(b: Build, district: District) {
     }
     const shade = district === 'square' ? 'red' : district === 'market' ? 'wood' : 'metal';
     const a = offset(from, -dx * .07, 0, -dz * .07), c = offset(to, -dx * .07, 0, -dz * .07);
+    // The top of the shed stair and Train Street share an open landing.
+    // End both rails at the same place, keeping the full guard downhill.
+    if (((f.id === 'T1' && side === 'east') || (f.id === 't9' && side === 'west')) && c[2] === 14) {
+      const z = 12.284, y = a[1] + (c[1] - a[1]) * (z - a[2]) / (c[2] - a[2]);
+      b.rail(a, [a[0], y, z], { shade, high: .97 });
+      continue;
+    }
     // The Works plume clears the east gallery. On the red main a
     // second opening lets the player drop onto the return stair shelf.
     if (f.id === 'v3' && side === 'west' && a[2] < 41.2 && c[2] >= 45.2) {

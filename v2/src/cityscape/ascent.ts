@@ -7,7 +7,7 @@ import type { KitChunk } from '../look/kit';
 import type { PlaceInput, PlacePart } from '../look/place';
 
 const PI = Math.PI, BOTH = [-1, 1], BOTTOM = NY | NZ;
-const GREEN = 0x20554e, BLUE = 0x274359, EMPTY = 0x1c2426, OXIDE = 0xa23020;
+const GREEN = 0x20554e, EMPTY = 0x1c2426, OXIDE = 0xa23020;
 const BRASS = 0xbc8d4f, CREAM = 0xefe5c2, IRON = 0x333937, STEEL = 0x768080;
 
 type Flight = readonly [id:string, axis:'x'|'z', low:number, high:number, centre:number, width:number];
@@ -173,6 +173,35 @@ function station(g: Geo, look: Look, chunk: KitChunk) {
   g.pop();
   board(g,look,chunk,'station',14.279,254.174,18.398,PI,4.911,1.263,PI/2,false);
   look.lamp({x:14.572,y:254.476,z:17.857,r:1,g:.673,b:.379,power:12,radius:6});
+  // The west stair faces west. The entrance over the broad flight is
+  // paired with a projecting blade seen while looking along the hall.
+  const boards = [
+    ['trains',22.242,258.376,27.491,-PI/2,2.644,.909,PI/2,false],
+    ['trains',52.475,258.711,33.782,0,4.312,.927,PI/2,true],
+    ['trains',49.205,258.385,35.694,-PI/2,3.313,.954,PI*.806,true],
+    ['car-shed',17.816,253.187,12.737,-PI/2,2.637,.867,-PI*.763,true],
+  ] as const;
+  for(const [id,x,y,z,yaw,w,h,angle,left] of boards) {
+    board(g,look,chunk,id,x,y,z,yaw,w,h,angle,left);
+    g.at(x,y,z,yaw);
+    g.hex(IRON).surf(S.bareMetal).box(w+.395,.146,.251,0,h*.5+.189,-.134);
+    for(const d of BOTH)g.hex(BRASS).box(.09,.19,.168,d*w*.393,h*.5+.074,-.116);
+    g.color(2.536,1.511,.634).surf(S.emissive).box(w*.748,.037,.082,0,-h*.5-.127,-.056);
+    g.pop();
+    look.lamp({x,y:y-.707,z,r:1,g:.781,b:.425,power:9,radius:5.162});
+  }
+  // Cantilever brackets over the real openings. No posts in the
+  // landings, even where the wall immediately turns down the stair.
+  for(const [x,y,z,tip] of [[22.367,258.998,26.062,28.614],[49.341,259.05,34.072,37.106],
+    [17.947,253.814,14.046,11.542]]) {
+    g.hex(IRON).surf(S.paintedMetal).box(.361,1.477,.163,x,y-.563,z);
+    g.hex(BRASS).surf(S.bareMetal).tube([V3(x,y-1.189,z),V3(x,y-.011,z+(tip-z)*.69)],.061,4);
+    for(const d of BOTH) g.hex(STEEL).box(.478,.073,.178,x,y-.511+d*.472,z);
+  }
+  g.hex(GREEN).box(.273,1.937,.417,50.023,258.421,33.691);
+  g.hex(BRASS).tube([V3(50.031,257.582,33.676),V3(51.32,259.324,33.676)],.081,4);
+  g.hex(OXIDE).surf(S.paintedMetal).post(.14,3.889,.142,17.953,249.937,12.192);
+  g.hex(BRASS).box(.197,.175,.219,17.953,250.991,12.192);
 }
 
 export function ascent(g: Geo, look: Look, chunk: KitChunk, district: 'square'|'station', input: PlaceInput) {

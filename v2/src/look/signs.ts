@@ -98,6 +98,7 @@ export const SIGNS: SignSpec[] = [
   { id: 'station', text: '穿樓站', en: 'Through-Tower Station', gloss: 'Through-Tower Station (over its hole, and under its platform)', style: 'paint', fg: '#f0c95a', bg: '#12332a', font: 'kai' },
   { id: 'steps-stop', text: '十八梯站', en: 'Eighteen Steps', gloss: 'Eighteen Steps stop (the boards at its station)', style: 'paint', fg: '#f0c95a', bg: '#12332a' },
   { id: 'herbalist', text: '藥材舖', gloss: 'herbalist: a shop of medicinal materials', style: 'paint', fg: '#f3ecd2', bg: '#5a3418', font: 'kai' },
+  { id: 'car-shed', text: '車廠', en: 'Car Shed', gloss: 'the maintenance depot below Train Street', style: 'paint', fg: '#fae5c2', bg: '#234e4b' },
   { id: 'train-street', text: '火車街', en: 'Train Street', gloss: 'Train Street (the board on its gate)', style: 'paint', fg: '#f3ecd2', bg: '#7a160c', font: 'kai' },
   { id: 'customs', text: '海關', gloss: 'customs', style: 'paint', fg: '#e9e4d2', bg: '#1b2b3a' },
   { id: 'tickets', text: '售票', gloss: 'tickets (a booth)', style: 'paint', fg: '#f0c95a', bg: '#12332a' },

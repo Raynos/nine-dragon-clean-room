@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
 import { BANKS, ROAD_SCREEN, WORKROOMS, broadcastCabinet, noodleGallery, stairBank, stationFront, tenancy, workroom } from '../src/cityscape/workrooms';
+import { BACKROOMS } from '../src/places/stack/backrooms';
 import { RUNS } from '../src/ground/edges';
 import { legs } from '../src/ground/atlas';
 import { Geo } from '../src/look/geo';
@@ -43,15 +44,18 @@ it('fits each set of windows and shutters to a single closed run above the kerb'
   expect(WORKROOMS.filter(r => !attached.has(r))).toEqual([]);
 });
 
-it('keeps the upper noodle stair and the maintenance cage free of fittings', () => {
+it('keeps the noodle stair, clock shop entrance and maintenance cage free of fittings', () => {
   const kitchens=new Geo(), yard=new Geo(), view=look(false);
   noodleGallery(kitchens,view,kit); stationFront(yard,view,kit);
   for(let i=0;i<kitchens.pos.length;i+=3) {
     const x=kitchens.pos[i], y=kitchens.pos[i+1];
     if (x>-18.62 && x< -15.38 && y<258.8) throw new Error('gallery obstructed');
   }
+  const shop=BACKROOMS.find(r=>r.id==='minute')!;
   for(let i=0;i<yard.pos.length;i+=3) {
     const x=yard.pos[i], y=yard.pos[i+1], z=yard.pos[i+2];
+    if (Math.abs(x-shop.x) < shop.door+.22 && z>shop.z && z<shop.z+1 && y<250+shop.h+3.16)
+      throw new Error(`clock repairs entrance obstructed at ${x}, ${y}, ${z}`);
     if (x>56.25 && x<59.75 && z>16.8 && z<35) {
       const top=261-Math.min(6,Math.max(0,z-22)*6/11)+3.89;
       if (y<top) throw new Error(`cage obstructed at ${x}, ${y}, ${z}`);
