@@ -270,7 +270,7 @@ export class Game {
     this.save.seconds += M.tick;
     this.turned = 0;
     const { fighter } = this.fight;
-    if (this.framed) { this.prompt = null; this.fight.tick(QUIET, look); } else if (this.shop) { this.prompt = null; if (c.consume('interact', 0.2)) this.leave(); this.fight.tick(QUIET, look); if (this.fight.fighting) this.shop = null; } else if (this.box) { this.talk(c); this.fight.tick(QUIET, look); } else { this.offer(c, look); this.fight.tick(c, look); }
+    if (this.framed) { this.prompt = null; this.fight.tick(QUIET, look); } else if (this.shop) { this.prompt = null; if (c.consume('interact', 0.2)) this.leave(); this.fight.tick(QUIET, look); if (this.fight.fighting) this.shop = null; } else if (this.box) { this.talk(c); this.fight.tick(QUIET, look); } else { this.offer(c, look); this.fight.tick(this.chapter?.trolley.controls(c) ?? c, look); }
     if (this.box && this.fight.fighting) this.shut();
 
     if (!this.chapter) this.dens.tick();
@@ -294,7 +294,7 @@ export class Game {
   }
   /** between the hero's own move and the foes': the order core/rides.ts asks for */
   private moved(): void {
-    this.turned = this.rides.tick(this.hero);
+    this.turned = this.rides.tick(this.hero) + (this.chapter?.trolley.moved() ?? 0);
     const { x, y, z } = this.hero.pos;
     // (a nudge out of a crease is nobody's news)
     if (this.rescue.tick(this.framed) && Math.hypot(this.hero.pos.x - x, this.hero.pos.y - y, this.hero.pos.z - z) > 2) this.say('Back on solid ground');
@@ -374,7 +374,7 @@ export class Game {
   /** every half second on foot: the street's name, and a place to get up at */
   private walked(): void {
     const h = this.hero.pos;
-    if (!this.hero.grounded || this.rides.carrying) return;
+    if (!this.hero.grounded || this.rides.carrying || this.chapter?.trolley.riding) return;
     const hand = handCity(), on = hand ? hand.streetAt(h) : this.where!.at(h.x, h.y + 0.6, h.z).on;
     if (!on || !known(on)) return;
     this.street = on;
@@ -516,6 +516,10 @@ export class Game {
       if (back && o.small) return;
       found.push({ far: d + (o.small ? 1 : 0) + (back ? 10 : 0), text, hold: o.hold, act });
     };
+    if (this.chapter?.trolley.riding) {
+      this.chapter.trolley.offer(offer);
+      return this.pickPrompt(c, found);
+    }
     this.chapter?.switchPuzzle.offer(offer);
     this.chapter?.laundry.offer(offer);
     this.chapter?.carriage.offer(offer);

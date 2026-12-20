@@ -1,5 +1,7 @@
 // What a game is, for its save: the progress, the quests, where they stood, how long they have played.
 import { CHAPTER, MAIN as CHAPTER_MAIN } from '../chapter/campaign';
+import type { TrolleySave } from '../chapter/trolley';
+import type { StepsFireSave } from '../chapter/steps-fire';
 import type { KiteSave } from '../chapter/kite';
 import type { StationSave } from '../chapter/station';
 import type { HuntSave } from '../chapter/hunts';
@@ -32,6 +34,8 @@ export interface GameSave {
   hunts?: HuntSave;
   station?: StationSave;
   kite?: KiteSave;
+  trolley?: TrolleySave;
+  stepsFire?: StepsFireSave;
   laundryBest?: number;
   seconds: number;
 }

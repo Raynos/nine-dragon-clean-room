@@ -38,6 +38,7 @@ export const INSPECTION: ChapterLine[] = [
   'guard.car','tenant.cover','you.price','tenant.fare','tenant.girl','tenant.window','guard.second','tenant.duck',
 ];
 const station = (id: string): Where => 'through-tower-station:' + id as Where;
+const stairs = (id: string): Where => 'eighteen-steps:' + id as Where;
 const market = (id: string): Where => 'west-market:' + id as Where;
 export const NEGATIVE: ChapterLine[] = [
   'ling.left', 'you.knife', 'ling.second', 'you.no', 'ling.sight', 'ling.photo', 'you.glass', 'ling.plate', 'pole.bell', 'ling.bait',
@@ -93,6 +94,15 @@ export const MAIN: Quest[] = [{
     }] }, flag: 'han-answered' },
     { text: 'Retrieve the plate beneath the scales', goal: { do: 'use', at: market('scales-floor'), verb: 'Lift the scale pan' }, xp: 21, end: ['ling.last'] },
     { text: 'Read the clinic stamp with Ling', goal: { do: 'talk', to: 'ling', say: ['ling.clinic', 'you.short', 'ling.down'] }, flag: 'steps-open' },
+  ],
+}, {
+  id: 'eighteen-down', name: 'Eighteen Floors Down', district: 'eighteen-steps', level: 3, main: true, after: ['red-pole'], xp: 64, coins: 84,
+  steps: [
+    { text: 'Find the families at the head of the stairs', goal: { do: 'go', at: stairs('key-bowl'), near: 7 }, xp: 12 },
+    { ...fight('Break the shield wall by trolley or on foot', stairs('shield-wall'), 78), start: ['fei.cover'] },
+    { text: 'Examine the numbers on the empty flat', goal: { do: 'use', at: stairs('marked'), verb: 'Touch the wet paint' }, xp: 22 },
+    { text: 'Read the door with Ling', goal: { do: 'talk', to: 'ling', say: ['ling.marks','you.rent','ling.alike','you.heat','ling.blue'] },
+      cast: { ling: stairs('marked') }, flag: 'ward-open' },
   ],
 }];
 export const SIDES: Quest[] = [{
