@@ -153,8 +153,8 @@ export class Rack {
     legends(this.group, [
       ['天台飛鴿', 'Pigeon Roofs', -82.5, 18.78, -22.556, 3.63, Math.PI, 'jade'],
       ['天台競賽', 'Roof race', -91.619, 2.63, -45.5, 2.41, Math.PI / 2, 'gold'],
-      ['練習', 'Practice', -91.622, 1.81, -44.57, 1.57, Math.PI / 2, 'jade'],
-      ['計時', 'Timed', -91.622, 1.81, -46.43, 1.57, Math.PI / 2, 'wine'],
+      ['練習', 'Practice', -91.622, 1.81, RACK.practice[2], 1.57, Math.PI / 2, 'jade'],
+      ['計時', 'Timed', -91.622, 1.81, RACK.timed[2], 1.57, Math.PI / 2, 'wine'],
       ['洗衣架', 'Laundry rack', -91.453, 2.989, -41, 1.73, Math.PI / 2, 'ink'],
     ]);
     this.weight = add(ballast(), 'Counterweight', REEL.x, 0, REEL.z);
