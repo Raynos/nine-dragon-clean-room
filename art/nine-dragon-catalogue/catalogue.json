@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T20:29:37.040901+00:00",
+  "updated": "2026-12-20T20:31:19.727307+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -9829,10 +9829,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P1",
-      "status": "planned",
+      "status": "prototype",
       "type": "wearable or groom",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original independent hair-card geometry, two detail tiers on exact pinned public CC0 head joint; neutral torso clearance and ±23° yaw sampled. Not a new body or universal physics/fit.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-house-long-grooms",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -9845,10 +9845,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P1",
-      "status": "planned",
+      "status": "prototype",
       "type": "wearable or groom",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original independent hair-card geometry, two detail tiers on exact pinned public CC0 head joint; neutral torso clearance and ±23° yaw sampled. Not a new body or universal physics/fit.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-house-long-grooms",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -9877,10 +9877,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P1",
-      "status": "planned",
+      "status": "prototype",
       "type": "wearable or groom",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original independent hair-card geometry, two detail tiers on exact pinned public CC0 head joint; neutral torso clearance and ±23° yaw sampled. Not a new body or universal physics/fit.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-house-long-grooms",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -26852,6 +26852,19 @@
     }
   ],
   "packs": [
+    {
+      "name": "Lantern House · braided updo, shoulder cut and long ponytail",
+      "desc": "Three distinct original head-weighted designs at near/mid detail. R1.1 independently rebuilt and validated six GLBs; nine native front/profile/rear renders and sampled torso clearance for every qualifying lower-lock vertex at rest and ±23° head turn. No copied private assets or body; no hair physics, arbitrary outfit or full animation certification.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-lantern-house-long-grooms",
+      "status": "original groom geometry / R1.1 corrected head-turn fit / near-mid",
+      "preview": "previews/ultra-lantern-house-long-grooms-1.webp",
+      "morePreviews": [
+        "previews/ultra-lantern-house-long-grooms-2.webp",
+        "previews/ultra-lantern-house-long-grooms-3.webp"
+      ],
+      "metricMode": "original_groom",
+      "actualGLBCount": 6
+    },
     {
       "name": "Weather Wardrobe · mask, scarf and raincoat",
       "desc": "Three original independent skin-compatible wearable designs: bound pleated mask, fringed woven scarf and continuous tapered raincoat. Three GLBs, exact 53-joint CC0-derived bind, no donor body. Mask has zero body intersection pairs at all sampled idle/walk/run times; scarf and coat retain fit/contact warnings; editable geometry and QA included.",
