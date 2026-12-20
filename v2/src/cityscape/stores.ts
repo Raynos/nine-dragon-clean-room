@@ -1,5 +1,5 @@
-// Inspection radios are the same model in every district. The model on the
-// roof has the same four knobs, orange needle and green lamps as the dial.
+// Each inspection radio has four knobs, an orange needle and a green light.
+// In the Ward the set is wired into the old switchboard.
 import * as T from 'three/webgpu';
 import type { Chapter } from '../chapter/chapter';
 import { OUTLOOKS } from '../chapter/outlooks';
@@ -12,6 +12,7 @@ import { LATCH } from '../places/stack/storeroom';
 import { SQUARE_Y as BASE } from '../ground/atlas';
 import { Outfitters } from './outfitters';
 import { lettering, metalwork } from './fixtures';
+import { IDLE_DIAL, KitchenBell, LINE_LAMP, setNeedle, switchboard } from './ward-phone';
 
 const red = 0xa33925, sea = 0x255555, brass = 0xd89947, ash = 0x49352a;
 const ivory = 0xf5d9a4, charcoal = 0x232225, jade = 0x2e956f, rust = 0x7b4630;
@@ -84,7 +85,7 @@ function storeDoor() {
   return g;
 }
 
-function receiver() {
+function stand() {
   const g = new Geo();
   for (const x of [-.52,.52]) for (const z of [-.22,.22]) {
     g.hex(rust).box(.082,.97,.09,x,.485,z);
@@ -94,6 +95,11 @@ function receiver() {
   g.hex(0x684932).box(.55,.45,.42,.145,.435,-.03);
   g.hex(0xdcbd84).box(.38,.21,.06,.145,.455,.166);
   for (let i=0;i<5;i++) g.hex(0x46352d).box(.32-i*.015,.013,.022,.14,.51-.03*i,.194);
+  return g;
+}
+
+function receiver() {
+  const g = stand();
   for(const x of [-.352,.352])for(const z of [-.14,.14])
     g.hex(charcoal).box(.149,.043,.112,x,.978,z);
   g.hex(0x27443f).box(.96,.57,.416,0,1.277,0);
@@ -111,21 +117,30 @@ function receiver() {
     g.hex(ivory).box(.008,.03,.013,x,1.186,.318);
   }
   g.hex(ash).tube([V(-.29,1.46,0),V(-.29,1.65,0),V(-.25,1.69,0),V(.25,1.69,0),V(.29,1.65,0),V(.29,1.46,0)],.032);
+  aerial(g,false);
+  g.hex(charcoal).tube([V(-.4,1.21,-.26),V(-.59,.94,-.26),V(-.63,.28,-.04),V(-.5,.21,.08),V(-.23,.47,.05)],.017);
+  return g;
+}
+
+function aerial(g:Geo, ward:boolean) {
   // A telescoping aerial in a ferrule on the receiver, with each dipole
   // centred on the mast. The longest one overhangs the end of the table.
   const y=2.67, x=.376, z=-.126;
-  g.hex(ash).cyl(.072,.056,.094,8,x,1.541,z);
-  g.hex(brass).cyl(.038,.034,.596,8,x,1.583,z);
-  g.hex(ivory).cyl(.047,.041,.066,8,x,2.146,z);
-  g.hex(brass).cyl(.024,.016,1.079,8,x,2.192,z);
+  if (ward) {
+    g.hex(ash).cyl(.072,.056,.094,8,x,2.402,z);
+    g.hex(brass).cyl(.024,.016,.757,8,x,2.46,z);
+  } else {
+    g.hex(ash).cyl(.072,.056,.094,8,x,1.541,z);
+    g.hex(brass).cyl(.038,.034,.596,8,x,1.583,z);
+    g.hex(ivory).cyl(.047,.041,.066,8,x,2.146,z);
+    g.hex(brass).cyl(.024,.016,1.079,8,x,2.192,z);
+  }
   for(let i=0; i<4; i++) {
     const width=1.17-.196*i;
     g.hex(0xc8b99a).cyl(.012,.012,width,6,x-width*.5,y+.13*i,z,'x');
     g.hex(charcoal).box(.071,.052,.057,x,y+.13*i,z);
   }
   g.hex(red).cyl(.031,.031,.1,8,x,3.219,z);
-  g.hex(charcoal).tube([V(-.4,1.21,-.26),V(-.59,.94,-.26),V(-.63,.28,-.04),V(-.5,.21,.08),V(-.23,.47,.05)],.017);
-  return g;
 }
 
 function tin() {
@@ -175,7 +190,9 @@ export class Stores {
   private readonly lit: T.MeshBasicMaterial;
   private slide = 0;
 
-  constructor(scene: T.Scene, phone: boolean, private readonly c: Chapter) {
+  private readonly bell = new KitchenBell();
+  private readonly wardFace?: T.BufferGeometry;
+  constructor(scene: T.Scene, phone: boolean, private readonly c: Chapter, private readonly ring: (at:Vec) => void) {
     const metal = new T.MeshStandardMaterial({ vertexColors:true, roughness:.6, metalness:.25 });
     this.counters = new Outfitters(scene,metal,phone);
     const put = (g: Geo, p: Vec, angle = 0) => {
@@ -209,7 +226,13 @@ export class Stores {
       group.position.set(x,y,z);
       group.rotation.y=yaw; group.name='FM · '+r.place;
       const pilot=plane(.17,.041,this.lit,-.233,1.52,.254);
-      group.add(set.clone(),pilot);
+      if (r.district === 'ward') {
+        const g = stand(), labels = switchboard(g);
+        this.wardFace = labels.geometry;
+        aerial(g,true);
+        pilot.position.copy(LINE_LAMP);
+        group.add(metalwork(g,metal),labels,pilot);
+      } else group.add(set.clone(),pilot);
       this.sets.push({ group,pilot }); scene.add(group);
     }
   }
@@ -233,10 +256,18 @@ export class Stores {
     } else this.parcel.visible = false;
     for (let i=0;i<this.sets.length;i++) {
       const {group,pilot}=this.sets[i], r=RECEIVERS[i];
+      const ward = r.district === 'ward', done = signals.has(r);
+      if (ward) {
+        if (this.wardFace) setNeedle(this.wardFace,
+          done ? r.frequency : signals.pending === r ? signals.dial : IDLE_DIAL);
+        const quiet = dt <= 0 || g.framed || g.fight.fighting || g.riding || !!g.box || !!g.saying ||
+          !!signals.pending || !g.connections?.isOpen('ward');
+        if (this.bell.update(g.hero.pos, seconds, quiet, done))
+          this.ring({x:group.position.x,y:group.position.y+1.57,z:group.position.z});
+      }
       group.visible=near(eye,group.position,46);
       if (!group.visible) continue;
-      const done=signals.has(r);
-      pilot.visible=done||Math.sin(seconds*5)>-.1;
+      pilot.visible=done || (ward ? this.bell.flash : Math.sin(seconds*5)>-.1);
       pilot.material=done?this.dial:this.lit;
     }
   }

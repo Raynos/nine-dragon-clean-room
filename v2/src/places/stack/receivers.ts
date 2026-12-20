@@ -30,8 +30,11 @@ export function inspectionRadio(b:Build,district:District) {
   };
   // Base, set, and a separate camera stop covering the handle and knobs.
   box(.59,.32,0,.963);
-  box(.48,.234,.963,1.563);
-  box(.618,.345,0,1.724,true);
+  const ward = district === 'ward';
+  if (ward) box(.574,.256,.963,2.409);
+  else box(.48,.234,.963,1.563);
+  const top = ward ? 2.495 : 1.724;
+  box(.618,.345,0,top,true);
   // Keep the lens above the set clear of the telescoping mast as well.
-  box(.455,.222,1.724,3.318,true);
+  box(.455,.222,top,3.318,true);
 }

@@ -111,6 +111,33 @@ describe('Inspection tapes', () => {
     expect((await listen(save, ({ game, hero }) => hero.teleport(game.at('dragon-gate-square:spawn')))).heard).toEqual(tape);
     expect((await listen(save, ({ game }) => game.log.raise('shot'))).heard).toEqual(tape);
   }, 30000);
+  it('lets the switchboard pay once, then keeps both lines on the set after a reload', async () => {
+    const r = RECEIVERS.find(r => r.district === 'ward')!;
+    const w = await walk('switchboard');
+    for (const flag of ['bounty','market-open','steps-open','ward-open']) w.game.log.raise(flag);
+    for (const next of [false, true]) {
+      const kept = read(write(w.game.kept()));
+      if (!kept || kept === 'newer') throw Error('lost kitchen checkpoint');
+      const { game:g, hero, hand, tick } = next ? await walk('kitchen return',kept.save) : w;
+      hero.teleport({ ...r.at, x:-28.7, y:r.at.y+.08 });
+      tick(24);
+      g.hushStreet();
+      expect(g.prompt?.text).toBe(next ? 'Replay · Still ringing' : 'Tune the switchboard');
+      const coins = g.progress.save.coins, air = g.chapter!.signals, heard: string[] = [];
+      g.on(e => { if (e.type === 'line' && e.words.id.startsWith('radio.ward')) heard.push(e.words.id); });
+      hand.tap('interact'); tick();
+      if (!next) {
+        expect(air.pending).toBe(r);
+        expect(air.lock()).toBe(false);
+        air.tune(1058);
+        expect(air.lock()).toBe(true);
+      }
+      expect(air.pending).toBeNull();
+      tick(720);
+      expect(heard).toEqual(r.lines);
+      expect(g.progress.save.coins).toBe(coins + (next ? 0 : 8));
+    }
+  });
   it('can reach each working radio on foot and reads a different inspection', async () => {
     const { nav, game } = await walk('all radios');
     const air = game.chapter!.signals;

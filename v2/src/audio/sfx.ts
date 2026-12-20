@@ -544,6 +544,14 @@ export const RECIPES: Record<SfxId, Recipe> = {
     g.gain.setValueAtTime(0, at);
     s.v.run(o, t, at + 0.02);
   } },
+  // A striker alternating between the two small bells in the kitchen set.
+  ward_phone: { g:.57, sp:0, ref:6, fn: (s) => {
+    for (let i=0; i<6; i++) {
+      const t=i*.049;
+      click(s,t,2420,.058,.014);
+      s.ring({t,f:i%2 ? 1007 : 808, r:[1,1.56,2.83], dur:.125, peak:.119});
+    }
+  } },
   blackout_down: { g: 0.85, sp: 0, ref: 40, duck: 0.5, fn: (s) => {
     thump(s, 0, 120, 45, 0.2, 0.7);
     click(s, 0, 1600, 0.6, 0.04); // relay

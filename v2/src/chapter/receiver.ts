@@ -86,7 +86,11 @@ export class Airwaves {
   offer(add: Offer): void {
     for (const r of RECEIVERS) {
       if (!this.g.connections?.isOpen(r.district)) continue;
-      add(r.at, 2.9, this.has(r) ? `Replay · ${r.title}` : r.district === 'square' ? 'Tune the rooftop set' : 'Tune the inspection radio', () => {
+      const prompt = this.has(r) ? `Replay · ${r.title}`
+        : r.district === 'square' ? 'Tune the rooftop set'
+        : r.district === 'ward' ? 'Tune the switchboard'
+        : 'Tune the inspection radio';
+      add(r.at, 2.9, prompt, () => {
         if (this.has(r)) { this.hear(r); return; }
         this.dial = r.frequency > 980 ? 928 : 1030;
         this.pending = r;

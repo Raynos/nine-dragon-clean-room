@@ -294,7 +294,8 @@ export class Play {
       (id,pos,pitch,volume)=>s.sound.audio.play(id,{pos,pitch,volume}),s.lights?.look.lamps);
     this.finder = this.game.chapter && new WindPrint();
     this.bulletins = this.game.chapter && new Bulletins(scene, s.view, this.game.chapter, this.scenes.player);
-    this.stores = this.game.chapter && new Stores(scene, phone, this.game.chapter);
+    this.stores = this.game.chapter && new Stores(scene, phone, this.game.chapter,
+      pos => s.sound.audio.play('ward_phone', { pos }));
     this.laundry = this.game.chapter && new Rack(scene, phone);
     this.feeder = this.game.chapter && new SwitchHouse(scene, phone, s.lights?.page.builds);
     this.shutters = this.game.connections && new Shutters(scene, this.game.connections);
