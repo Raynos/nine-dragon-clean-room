@@ -19,6 +19,7 @@ import type { Place } from '../core/place';
 import { Rescue } from '../core/rescue';
 import { fromCar, type Ride, type Rides } from '../core/rides';
 import { G_WORLD } from '../core/physics';
+import { isOpenGround } from '../core/safe-ground';
 import { cellOf } from '../core/space';
 import { CityNav } from '../foes/city-nav';
 import { angDiff, Rng } from '../core/rng';
@@ -100,6 +101,8 @@ const BRINK = 3;
 const CLEARS = 5;
 /** so far under the rail a hero who was on the train's roof has fallen off it (m) */
 const FELL = 8;
+/** Maximum downward probe for a street reachable from the rail above Dragon Gate. */
+const RAIL_DROP = 50;
 
 export interface GameSetup { place: Place; hero: Mover; rides: Rides; /** the old plan's floor map, or the way-finder of the hand-built city */ cols: Columns | Nav; save?: GameSave; seed?: number | string }
 
@@ -351,7 +354,7 @@ export class Game {
   private top: { r: Ride; at: Vec } | null = null;
   private stood = 0;
   private upT = 0;
-  /** Off the roof between two stations there is only the Bay, or a street a long way down: they are on the platform again before they get there. */
+  /** An open landing takes a roof rider back into the city. An empty drop returns them to the last platform. */
   private offTop(): void {
     const on = this.rides.carrying, h = this.hero, last = this.top;
     if (on?.onTop) {
@@ -366,11 +369,25 @@ export class Game {
     if (!last) return;
     const rail = last.r.cars.map((c) => c.pose).reduce((a, b) => (Math.hypot(b.x - h.pos.x, b.z - h.pos.z) < Math.hypot(a.x - h.pos.x, a.z - h.pos.z) ? b : a));
     if (h.pos.y < rail.y - FELL) {
+      if (this.chapter && (h.st === 'zip' || h.st === 'vault')) return;
       this.top = null;
+      this.stood = 0;
+      if (this.chapter && this.roofLanding()) return;
       h.teleport({ x: last.at.x, y: last.at.y + M.bodySkin, z: last.at.z }); this.rescue.placed();
       this.say('Back on the platform');
       // (in the tick they step off they still stand: it is ground only when it has held them a while)
     } else if (on || (this.stood = h.grounded ? this.stood + M.tick : 0) > 0.5) { this.top = null; this.stood = 0; }
+  }
+  private roofLanding(): boolean {
+    const { pos, vel, st } = this.hero, { phys } = this.fight;
+    for (const seconds of st === 'glide' ? [0, 0.5, 1.25] : [0]) {
+      const x = pos.x + vel.x * seconds, z = pos.z + vel.z * seconds;
+      const hit = phys.cast(x, pos.y + .15, z, 0, -1, 0, RAIL_DROP, G_WORLD);
+      if (!hit || hit.ny < .6) continue;
+      const y = pos.y + .15 - hit.t;
+      if (this.connections?.allows({ x, y, z }) && isOpenGround(phys, x, y, z)) return true;
+    }
+    return false;
   }
   private canUseStop(r: Ride, i: number): boolean { return !this.connections || r.spec.id !== LINE_ID || r.isOpen(i); }
   private canLandAt(r: Ride, i: number): boolean { return this.canUseStop(r, i) || r.spec.stops[i].id === DISTRICTS.square.name; }
