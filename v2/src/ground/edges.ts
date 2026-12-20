@@ -58,6 +58,8 @@ export function enclose(b: Build, district: District) {
     // The temple fills this reveal. Keep the backstop behind the altar instead
     // of drawing a perimeter wall between the player and the red columns.
     if (f.id === 'S2' && side === 'east') continue;
+    // T16 continues down two metres of steps to the fighting roof.
+    if (f.id === 't16' && side === 'east') continue;
     if (!edge.open) {
       const a = offset(from, dx * .083, 0, dz * .083), c = offset(to, dx * .083, 0, dz * .083);
       const shade = district === 'ward' ? 'mint' : district === 'vein' ? 'dark' : district === 'station' ? 'metal' : 'wall';
