@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T22:42:12.314330+00:00",
+  "updated": "2026-12-20T22:44:38.987953+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -1355,10 +1355,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical asset prototype; independent native near/mid validation; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-verdigris-dragon-vein",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mudskipper-culvert-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-verdigris-dragon-vein"
+      ]
     },
     {
       "id": "dragon-vein.inspection-hatch",
@@ -1371,10 +1374,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Original canonical asset prototype; independent native near/mid validation; integration not tested",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-verdigris-dragon-vein",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sluice-inspection-hatch-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-verdigris-dragon-vein"
+      ]
     },
     {
       "id": "dragon-vein.industrial-fan-grille",
@@ -11227,10 +11233,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/transit-shelters",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-copper-steps-timetable-pole-v2",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/transit-shelters"
+      ]
     },
     {
       "id": "tea-terrace.lashed-bamboo-pitched-shade-frame",
@@ -12021,10 +12030,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered authored production target, first-pass prototype",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tailor",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-harbour-loom-fabric-bolts-v2",
       "preview": null,
-      "acceptance": "Editable source, metric bounds, actual rendered evidence, LOD and placement guidance."
+      "acceptance": "Editable source, metric bounds, actual rendered evidence, LOD and placement guidance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/tailor"
+      ]
     },
     {
       "id": "tailor.cloth-cutting-and-pattern-table",
@@ -13764,10 +13776,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Standalone source prototype; not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cobbler-workshop",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-welting-house-cobbler-v2",
       "preview": null,
-      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/cobbler-workshop"
+      ]
     },
     {
       "id": "old-street-cobbler.open-shoe-service-window",
@@ -27159,6 +27174,58 @@
   ],
   "packs": [
     {
+      "name": "Mudskipper · large drain culvert V2",
+      "desc": "Existing Dragon Vein drainage mouth remastered as a real recessed lining with independent serial sleeves, original socket unchanged. Mouth near/mid 31,852/10,130 tris; sleeve 20,000/4,912 tris, four actual GLB variants for one canonical target. Both tiers passed 111/111 end-to-end bore rays, 21/21 low-water rays versus R1 0/21, 384 radial surface samples and no socket displacement. Actual glazed tile geometry and calibrated cheek. Native assembly demonstration, no hydraulic or gameplay simulation.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mudskipper-culvert-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 4,
+      "preview": "previews/ultra-mudskipper-culvert-v2-1.webp",
+      "morePreviews": []
+    },
+    {
+      "name": "Welting House · cobbler masonry shell V2",
+      "desc": "Existing masonry shell reauthored with original awning, sign, service counter and bench verified in place (17 original objects not duplicated in the new kit). Nine draws, eight maps, 11 sockets, 36,578/9,032 tris. 44/44 clear native opening probes with old fixtures; seven measured sill laps 20.5mm, 32 separate glazing rays, cut-boot mosaic has 126 physical tiles. Native game-art candidate, no integrated gameplay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-welting-house-cobbler-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-welting-house-cobbler-v2-1.webp",
+      "morePreviews": []
+    },
+    {
+      "name": "Sluice 06 · animated inspection hatch V2",
+      "desc": "Existing fixed 64.744° hatch renewed as an actual independently hinged leaf with three exported clips (OpenService, CloseService, LegacyOpen). Native importer verified both clip endpoints; 46 angular poses per tier with zero nonhinge mesh intersections, 9/9 passage probes clear at 88° and 0/9 closed. Actual 0.77m clear sampled width; allow 0.95m outward swing. New glazed green steel, front identity plate, reverse bracing and interior lever. Near 22,410/mid 5,534 triangles; 14 draws, reproducible source and zero Khronos notices. No game interaction or navmesh claim.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-sluice-inspection-hatch-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-sluice-inspection-hatch-v2-1.webp",
+      "morePreviews": []
+    },
+    {
+      "name": "Harbour Loom · rolled cloth stock V2",
+      "desc": "Existing TL02 remastered as eight wound cloth stocks, ten addressable meshes, five independent original weave patterns and embedded maps. Native level checks: 40 through-bore rays, 16 solid rim controls, 12–16 actual fabric surface crossings per radial sample. 78,842/31,472 tris, 49 draws, seven embedded maps; byte-identical rebuild, Khronos 0/0. One catalog target, not eight counted as separate. Native original stall context only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-harbour-loom-fabric-bolts-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-harbour-loom-fabric-bolts-v2-1.webp",
+      "morePreviews": []
+    },
+    {
+      "name": "Copper Steps · bilingual timetable pole V2",
+      "desc": "Existing transit shelter SH06 742-triangle blade reauthored with independent bilingual route timetable, reverse district schematic, physical directional blade, weather hood and 3.5mm protective glazing on both faces. Same 340mm pedestal, bounds and placed root; 18 clear print rays per tier, five sections, 13,412/8,468 tris, deterministic and no validator notices. Native proof; sign text is fictional game wayfinding.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-copper-steps-timetable-pole-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-copper-steps-timetable-pole-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-copper-steps-timetable-pole-v2-2.webp"
+      ]
+    },
+    {
       "name": "Reed Court · recessed lane entrance V2",
       "desc": "Existing South Stair splayed entrance kept genuinely open, retaining actual 1.60×0.60×2.40 m socket, 49/49 approach rays, 42 original tread elevations, 9 head heights and thirty splay offsets within 6.53mm. New ceramic-fronted cheeks, real pierced fanlight (36 apertures), recessed call grille with 14.5mm depth and finished return. Near 16,968/mid 10,272 tris, source reproducible and clean Khronos/native checks. Open portal, not door or gameplay.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-reed-court-recessed-entrance-v2",
@@ -27166,7 +27233,12 @@
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-reed-court-recessed-entrance-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-reed-court-recessed-entrance-v2-2.webp",
+        "previews/ultra-reed-court-recessed-entrance-v2-3.webp",
+        "previews/ultra-reed-court-recessed-entrance-v2-4.webp",
+        "previews/ultra-reed-court-recessed-entrance-v2-5.webp"
+      ]
     },
     {
       "name": "Shuttle Stair 10 · perforated steel flight V2",
@@ -27176,7 +27248,10 @@
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-shuttle-street-mesh-flight-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-shuttle-street-mesh-flight-v2-2.webp",
+        "previews/ultra-shuttle-street-mesh-flight-v2-3.webp"
+      ]
     },
     {
       "name": "Jade Gate · service tunnel arch V2",
@@ -27186,7 +27261,9 @@
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-jade-gate-service-arch-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-jade-gate-service-arch-v2-2.webp"
+      ]
     },
     {
       "name": "Ferry Day · family keepsake shelf V2",
@@ -27207,7 +27284,8 @@
       "actualGLBCount": 2,
       "preview": "previews/ultra-copperfin-pan-rack-v2-1.webp",
       "morePreviews": [
-        "previews/ultra-copperfin-pan-rack-v2-2.webp"
+        "previews/ultra-copperfin-pan-rack-v2-2.webp",
+        "previews/ultra-copperfin-pan-rack-v2-3.webp"
       ]
     },
     {
@@ -27234,7 +27312,10 @@
       "preview": "previews/ultra-rain-swallow-pergola-v2-1.webp",
       "morePreviews": [
         "previews/ultra-rain-swallow-pergola-v2-2.webp",
-        "previews/ultra-rain-swallow-pergola-v2-3.webp"
+        "previews/ultra-rain-swallow-pergola-v2-3.webp",
+        "previews/ultra-rain-swallow-pergola-v2-4.webp",
+        "previews/ultra-rain-swallow-pergola-v2-5.webp",
+        "previews/ultra-rain-swallow-pergola-v2-6.webp"
       ]
     },
     {
@@ -27272,7 +27353,10 @@
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-three-ferry-lantern-rack-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-three-ferry-lantern-rack-v2-2.webp",
+        "previews/ultra-three-ferry-lantern-rack-v2-3.webp"
+      ]
     },
     {
       "name": "Starling House · worker bunk pillow V2",
