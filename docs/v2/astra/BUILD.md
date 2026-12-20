@@ -129,7 +129,13 @@ The speech package has 823 scripted lines with two recorded takes each and timin
 
 ## Reproduce
 
-All 2,996 tests in 209 files passed on a clean archive of `a1093324`. The harness found recordings for all 823 lines. The suite includes both chapter routes, the kitchen switchboard, the vent pursuit and the [camera checks under the stairs](PHYSICS.md#under-the-stairs).
+TypeScript and all 2,997 tests in 209 files passed on a clean archive of `dac0b8a7`. The harness found recordings for all 823 lines. The suite includes both chapter routes, the kitchen switchboard, the vent pursuit and the [camera checks under the stairs](PHYSICS.md#under-the-stairs).
+
+The layout checker found zero faults across 27 legs, 41 rooms and 270 connections. It tested 8,454 drops onto 5,914 distinct landing cells.
+
+Two automated Chrome runs started from a fresh save on the [public build](https://raynos.github.io/nine-dragon-clean-room/play/). One took control during the opening, found the brass key, opened the tea store, won the chariot puzzle and returned to Shan for lunch. The other watched the opening, chose fishing with Shan and tuned to 95.6. Both halves of the tape played before his reply. After a reload, **Continue** put them back together on the roof with the choice and tape retained. Qiao was still waiting.
+
+The [playtest sheet](https://nine-dragon-field-notes.raynos.chatgpt.site/#notes) keeps notes on the device. Chrome restored both the checklist and text after a reload at 1,366 × 768, 402 × 874 and 844 × 390. At 320 × 568 with storage blocked, **Download notes** still saved the checked items, Chinese characters and line breaks.
 
 From the repository root, use the existing pnpm install and the following checks. Browser captures require Chrome and Playwright. The individual reports give the route, revision, viewport and limitations of each measurement.
 
