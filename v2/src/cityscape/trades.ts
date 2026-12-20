@@ -241,6 +241,49 @@ export function gate(g: Geo, phone: boolean) {
   }
 }
 
+// Two wall eyes in the noodle-house lintels and two masts bolted through
+// Train Street's edge carry the great lantern. All four lines meet the cap
+// on the paper drum drawn by the street kit.
+function lanternRig(g: Geo, phone: boolean) {
+  const cap = V3(-5.59, 4.927, 23.9);
+  for (const [y, z] of [[6.57, 19.68], [7.183, 36.43]]) {
+    g.hex(NIGHT).box(0.464, 1.143, 0.509, -20.096, y - .395, z);
+    g.hex(STEEL).box(1.55, .211, .244, -19.483, y, z);
+    g.hex(NIGHT).tube([V3(-20.001, y - .817, z), V3(-18.97, y, z)], .092, 5);
+    g.hex(BRASS).cyl(.193, .193, .34, 8, -18.907, y, z - .17, 'z');
+    g.hex(NIGHT).tube([V3(-18.907, y, z), cap], .061, 5);
+  }
+  for (const [floor, y, z] of [[0, 7.63, 14.81], [5, 9.19, 31.68]]) {
+    const x = 7.719;
+    g.hex(NIGHT).box(.836, .384, .706, 7.995, floor - .246, z);
+    g.hex(STEEL).cyl(.193, .115, y - floor + .746, 8, x, floor - .447, z);
+    for (const v of [floor + .02, floor + .846, y - .57, y + .112])
+      g.hex(OXIDE).cyl(.212, .212, .136, 8, x, v, z);
+    for (const d of BOTH) {
+      g.hex(STEEL).tube([V3(x, floor + .8, z), V3(7.969, floor - .253, z + 1.088 * d)], .062, 5);
+      g.hex(NIGHT).box(.278, .286, .224, 8.005, floor - .253, z + 1.088 * d);
+    }
+    const eye = V3(x - .33, y, z);
+    g.hex(NIGHT).box(.726, .323, .126, x - .212, y, z);
+    g.hex(BRASS).cyl(.191, .191, .258, 8, eye.x, y, z - .129, 'z');
+    g.hex(NIGHT).tube([eye, cap], .061, 5);
+    // Porcelain sockets are spliced directly onto the cable.
+    for (let j = 1; j <= 6; j++) {
+      const p = eye.clone().lerp(cap, j / 8);
+      if (!phone) g.hex(OXIDE).cyl(.089, .072, .186, 6, p.x, p.y - .179, p.z);
+      g.surf(S.emissive).color(2.61, 1.13, .256)
+        .sphere(.099, p.x, p.y - (phone ? .107 : .221), p.z, 5, 3, 1, 1.16)
+        .surf(S.concrete);
+    }
+  }
+  g.hex(BRASS).cyl(.337, .296, .279, 12, cap.x, 4.704, cap.z);
+  for (let j = 0; j < 12; j++) {
+    g.at(cap.x, 0, cap.z, j * PI / 6);
+    g.hex(BRASS).tube([V3(0, 4.917, .21), V3(0, 4.823, 1.416), V3(0, 4.491, 1.517)], .041);
+    g.pop();
+  }
+}
+
 export function foodDeck(g: Geo, lit: Geo, phone: boolean) {
   g.at(-19.539, -2, 28.435, PI / 2);
   g.hex(0x276065).box(5.532, 0.98, 0.842, 0, 0.471);
@@ -272,16 +315,7 @@ export function foodDeck(g: Geo, lit: Geo, phone: boolean) {
     ivy(g, x, 3.263, 0.663, 1.123, 1.709, phone);
   }
   g.pop();
-  // Four tension lines and gold ribs pick up the enormous red drum in
-  // the canyon. Its skin and tassel belong to the street kit.
-  for (const [x, y, z] of [[-18.73, 6.57, 18.75], [-19.09, 7.183, 36.43], [10.67, 8.19, 31.68], [12.48, 10.63, 12.97]])
-    g.hex(NIGHT).tube([V3(x, y, z), V3(-5.59, 4.927, 23.9)], 0.043, 6);
-  g.hex(BRASS).cyl(0.337, 0.296, 0.279, 12, -5.59, 4.704, 23.9);
-  for (let j = 0; j < 12; j++) {
-    g.at(-5.59, 0, 23.9, j * PI / 6);
-    g.hex(BRASS).tube([V3(0, 4.917, 0.21), V3(0, 4.823, 1.416), V3(0, 4.491, 1.517)], 0.041);
-    g.pop();
-  }
+  lanternRig(g, phone);
   // A double pilot above the stair down from the ice room. Ling turns
   // it green once the freezer opens, visible from either approach.
   g.at(-19.694, 1.436, 47, PI / 2);
