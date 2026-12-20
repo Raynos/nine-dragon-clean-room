@@ -31,6 +31,11 @@ describe('a kept game', () => {
     const p = settleIn(l, nav);
     expect(Math.hypot(p.x - s.spot.at.x, p.y - s.spot.at.y, p.z - s.spot.at.z)).toBeLessThan(1.5);
   });
+  it('keeps earned XP beyond the level cap', () => {
+    const s = some();
+    Object.assign(s.progress, { level: 6, xp: 0, bankedXp: 327 });
+    expect(loaded(write(s)).save.progress).toEqual(s.progress);
+  });
   it('is nothing when there is nothing to read, and a newer build’s is left alone', () => {
     for (const raw of [null, '', '{', 'null', '[]', '"x"', '{"v":1}', '{"v":"1","state":{}}', '{"v":0,"state":{}}', '{"v":1,"state":[]}'.replace('[]', 'null')]) expect(read(raw), String(raw)).toBe(null);
     const raw = edit((f) => { f.v = 99; }), s = shelf(raw), k = new Keeper(s);

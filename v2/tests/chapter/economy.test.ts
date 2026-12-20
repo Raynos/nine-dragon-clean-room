@@ -1,0 +1,114 @@
+import { describe, expect, it } from 'vitest';
+import { MAIN } from '../../src/chapter/campaign';
+import { buyChapterItem, chapterCompletionXp, chapterStock, grantReward } from '../../src/chapter/economy';
+import { asks, canDiscard, claim, lookOf, newGear, readGear, ROOM, salvage, slotOf, stow, UNIQUE_REWARDS, wear, wornOf, type Gear, type RewardId } from '../../src/game/items';
+import { MIN_XP, newProgress, Progress } from '../../src/game/progress';
+import { buy, WARES } from '../../src/game/shop';
+import type { Quest } from '../../src/quests/types';
+
+const reload = (gear: Gear): Gear => readGear(JSON.parse(JSON.stringify(gear)));
+
+describe('chapter counters', () => {
+  it('offers meaningful gear on the first mission purse and leaves stock for later', () => {
+    let gear = newGear();
+    const progress = newProgress();
+    progress.coins = MAIN[0].coins;
+    const stock = chapterStock(gear, progress.level, [], 'seven');
+    const coat = stock.find((i) => slotOf(i) === 'coat')!;
+    expect(asks(coat)).toBeLessThanOrEqual(progress.coins);
+    expect(stock.reduce((total, i) => total + asks(i), 0)).toBeGreaterThan(progress.coins + 15);
+
+    expect(buyChapterItem(gear, progress, coat)).toBe(true);
+    expect(progress.coins).toBe(MAIN[0].coins - asks(coat));
+    expect(wear(gear, gear.bag[0].id)).toBe(true);
+    expect(wornOf(gear, progress.level).health).toBeGreaterThan(0);
+
+    gear = reload(gear);
+    expect(buyChapterItem(gear, progress, coat)).toBe(false);
+    expect(chapterStock(gear, 1, [], 'seven')).not.toContainEqual(coat);
+    expect(chapterStock(gear, 1, ['switch-lit'], 'seven').map((i) => i.base)).toContain('wrist-spring');
+    expect(chapterStock(gear, 1, [], 'seven').map((i) => i.base)).not.toContain('wrist-spring');
+    expect(chapterStock(gear, 2, ['market-open'], 'smith').map((i) => i.base)).toContain('tram-bow');
+    expect(chapterStock(gear, 4, ['market-open'], 'smith').map((i) => i.base)).toContain('visor-bow');
+  });
+
+  it('buys food with the same purse and leaves money and stock alone when the bag is full', () => {
+    const gear = newGear(), progress = { ...newProgress(), coins: 100 };
+    expect(buy(progress, 'bun')).toBe(true);
+    expect(progress.buns).toBe(1);
+    expect(progress.coins).toBe(100 - WARES.bun.price(newProgress())!);
+    for (let n = 0; n < ROOM; n++) stow(gear, { id: gear.next++, base: 'rail-jian', grade: 0, level: 1 });
+    const coins = progress.coins, listing = chapterStock(gear, 1, [], 'seven')[0];
+    expect(buyChapterItem(gear, progress, listing)).toBe(false);
+    expect(progress.coins).toBe(coins);
+    expect(chapterStock(gear, 1, [], 'seven')).toContainEqual(listing);
+  });
+});
+
+describe('unique rewards', () => {
+  it('records each reward once, through overflow, reload, claim and equip', () => {
+    let gear = newGear();
+    for (let n = 0; n < ROOM; n++) stow(gear, { id: gear.next++, base: 'rail-jian', grade: 1, level: 1 });
+    const rewards = Object.keys(UNIQUE_REWARDS) as RewardId[];
+    for (const id of rewards) expect(grantReward(gear, id)?.queued).toBe(true);
+    const queued = gear.claimBox.map((i) => i.id);
+    expect(queued).toHaveLength(8);
+    expect(new Set(gear.claimBox.map((i) => lookOf(i).accent)).size).toBe(rewards.length);
+    expect(gear.parts).toBe(0);
+
+    gear = reload(gear);
+    expect(gear.claimBox.map((i) => i.id)).toEqual(queued);
+    expect(claim(gear, queued[0])).toBe(false);
+    for (const id of rewards) expect(grantReward(gear, id)).toBeNull();
+
+    const ordinary = gear.bag[0];
+    expect(salvage(gear, ordinary.id)).toEqual(ordinary);
+    expect(gear.parts).toBe(2);
+    expect(claim(gear, queued[0])).toBe(true);
+    expect(claim(gear, queued[0])).toBe(false);
+    expect(salvage(gear, queued[0])).toBeNull();
+    expect(canDiscard(gear.bag[0])).toBe(false);
+    expect(wear(gear, queued[0])).toBe(true);
+    gear = reload(gear);
+    expect(gear.worn.blade?.id).toBe(queued[0]);
+    expect(gear.claimBox.map((i) => i.id)).toEqual(queued.slice(1));
+    expect(grantReward(gear, 'red-thread')).toBeNull();
+  });
+
+  it('keeps the bonus and item from an older save’s hat slot', () => {
+    const hat = { id: 15, base: 'opera-hat', grade: 2, level: 3 };
+    const gear = readGear({ worn: { hat }, next: 16 });
+    expect(gear.worn.module).toEqual(hat);
+    expect(wornOf(gear, 3).luck).toBeCloseTo(0.053);
+    expect(gear.next).toBe(16);
+  });
+});
+
+describe('minimum mission XP', () => {
+  it('reaches each gate on fixed payouts, caps at six and saves overflow as earned XP', () => {
+    const mandatory = [
+      MAIN[0],
+      ...Array.from({ length: 7 }, (_, i): Quest => ({ ...MAIN[0], id: `mission-${i + 2}`, xp: 0, steps: [] })),
+    ];
+    const optional = { ...MAIN[0], id: 'optional', main: false, xp: 689 };
+    const quests = [optional, ...mandatory];
+    const direct = new Progress(), detour = new Progress();
+    detour.gain(chapterCompletionXp(quests, 'optional'));
+    for (const [n, quest] of mandatory.entries()) {
+      for (const step of quest.steps) {
+        direct.gain(step.xp ?? 0);
+        detour.gain(step.xp ?? 0);
+      }
+      const xp = chapterCompletionXp(quests, quest.id);
+      direct.gain(xp);
+      detour.gain(xp);
+      expect(direct.save.level).toBe(Math.min(n + 1, 6));
+      expect(direct.totalXp).toBeGreaterThanOrEqual(MIN_XP[direct.save.level - 1]);
+    }
+    expect(MIN_XP).toEqual([0, 100, 310, 630, 1070, 1630]);
+    expect(direct.save).toMatchObject({ level: 6, xp: 0 });
+    expect(detour.save).toMatchObject({ level: 6, xp: 0, bankedXp: 689 });
+    expect(detour.gain(25)).toEqual([]);
+    expect(detour.save.bankedXp).toBe(714);
+  });
+});
