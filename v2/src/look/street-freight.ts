@@ -1,5 +1,6 @@
 // The ropeway through S1. Two service cars on a continuous cable, entirely
 // above the footbridge. The passenger railway runs outside this street.
+import { streetSoffit } from './street-soffit';
 import type * as THREE from 'three/webgpu';
 import { Geo, S, V3, xform, type Look, type KitChunk } from './index';
 
@@ -103,9 +104,11 @@ function car(look: Look, cab: boolean): THREE.Group {
 /** A loop of service cars running at 3.2 m/s behind both tunnel mouths. */
 export function freight(look: Look, chunk: KitChunk, g: Geo, small: Geo, Y: number, root: THREE.Group) {
   portals(look, chunk, g, small, Y);
+  const fan = streetSoffit(look, g, small, Y, root);
   const cars = [car(look, true), car(look, false)];
   root.add(...cars);
   return (time: number) => {
+    fan(time);
     for (let i = 0; i < cars.length; i++) {
       const c = cars[i], u = ((time * 3.2 - i * 3.6 + 20.7) % 47) - 23.5;
       c.visible = Math.abs(u) < 6.23;

@@ -5,6 +5,7 @@ import { G_WORLD } from '../../src/core/physics';
 import { StackCity } from '../../src/ground/stack';
 import { SQUARE_Y } from '../../src/ground/atlas';
 import { Geo, V3 } from '../../src/look/geo';
+import { loftBeams } from '../../src/look/street-soffit';
 import { cage } from '../../src/look/loading-gate';
 import { repairShop } from '../../src/look/signal-shop';
 import { COVERED_ROAD, STREET } from '../../src/look/street-plan';
@@ -34,7 +35,7 @@ function clear(g:Geo,boxes:Box3[]) {
   const at=(i:number)=>new Vector3().fromArray(g.pos,g.idx[i]*3);
   for(let i=0;i<g.idx.length;i+=3){
     const tri=new Triangle(at(i),at(i+1),at(i+2));
-    if(boxes.some(b=>b.intersectsTriangle(tri)))throw Error('counter clearance '+JSON.stringify(tri));
+    if(boxes.some(b=>b.intersectsTriangle(tri)))throw Error('occupied clearance '+JSON.stringify(tri));
   }
 }
 
@@ -51,4 +52,17 @@ it.each(['phone','desktop'])('leaves the two aisles, service hatch and street fl
   const grille=new Geo();
   cage(grille,COVERED_ROAD.boxes.find(b=>b.kind==='gate')!,phone);
   clear(grille,[new Box3(V3(STREET.start+.267,.01,-32.701),V3(STREET.start+3,2.449,-24.282))]);
+});
+
+it.each(['phone','desktop'])('opens the full two-mouth freight channel under Pigeon Roofs on %s',tier=>{
+  const g=new Geo(), detail=new Geo();
+  loftBeams(g,detail,tier==='phone');
+  // Width and height of the cut in both walls, including the 12.91 m
+  // haul line, the hanger and the moving body through its full swing.
+  const channel=new Box3(V3(-84.2,10,-37),V3(-79.8,13.2,-20));
+  for(const part of [g,detail]){
+    expect(part.triangleCount).toBeGreaterThan(0);
+    expect(part.pos.every(Number.isFinite)).toBe(true);
+    clear(part,[channel]);
+  }
 });
