@@ -276,12 +276,12 @@ interface Cell extends Bucket { visible: boolean; seen: number }
 
 // A district-wide batch may contain several hundred copies of the same intricate
 // bracket. Group nearby copies once and stream just those cells the eye or sun sees.
-function neighbours(b: Bucket, neighbourhoods: WeakMap<Bucket, Cell[]>): Cell[] {
+function neighbours(b: Bucket, neighbourhoods: WeakMap<Bucket, Cell[]>, metres: number): Cell[] {
   const existing = neighbourhoods.get(b);
   if (existing) return existing;
   const bins = new Map<number, Cell>();
   for (let i = 0; i < b.seed.length; i++) {
-    const x = Math.floor(b.m[i * 16 + 12] / 10), y = Math.floor(b.m[i * 16 + 13] / 10), z = Math.floor(b.m[i * 16 + 14] / 10);
+    const x = Math.floor(b.m[i * 16 + 12] / metres), y = Math.floor(b.m[i * 16 + 13] / metres), z = Math.floor(b.m[i * 16 + 14] / metres);
     const key = x * 65536 + y * 256 + z;
     let c = bins.get(key);
     if (!c) bins.set(key, (c = { part: b.part, m: [], seed: [], tint: [], data: [], visible: false, seen: -Infinity }));
@@ -341,10 +341,13 @@ export class KitBatch {
 
   /** The street's normal kit parts have no mirror layer. Glass and signs stay whole. */
   cull(eye: THREE.Frustum, sun: THREE.Frustum | null, now: number): void {
+    // On a narrow phone even a handful of small fixtures in opposite streets
+    // can span the frustum while none of the individual fixtures are in view.
+    const phone = this.kit.tier.name === 'phone';
     for (const [part, p] of this.parts) {
-      if (!p.from.length || part.mat !== 'kit' || p.room * part.tris < 8500) continue;
+      if (!p.from.length || part.mat !== 'kit' || (!phone && p.room * part.tris < 8500)) continue;
       let changed = !p.cells;
-      const cells = p.cells ??= p.from.flatMap(b => neighbours(b, this.neighbourhoods));
+      const cells = p.cells ??= p.from.flatMap(b => neighbours(b, this.neighbourhoods, phone ? 5 : 10));
       for (const c of cells) {
         if (eye.intersectsBox(c.box!) || (sun && p.mesh.castShadow && sun.intersectsBox(c.box!))) c.seen = now;
         const visible = now - c.seen < 220;

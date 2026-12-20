@@ -250,6 +250,7 @@ export class PlaceLook {
   /** how far off a square of homes becomes its flat stand-ins (m) */
   private flatFrom = 90;
   private batch: KitBatch | null = null;
+  private reflected?: KitBatch;
   private shown = '';
   /** the hero's body once it is known: the one walker in the sun's near shadow */
   private hero: THREE.Object3D | null = null;
@@ -350,6 +351,7 @@ export class PlaceLook {
     if (mirrored.length) {
       const fb = new KitBatch(look.kit);
       fb.set(mirrored);
+      if (road && phone) me.reflected = fb;
       fb.group.name = 'flat';
       fb.group.traverse((o) => { o.layers.set(MIRROR); (o as THREE.Mesh).castShadow = false; });
       me.group.add(fb.group);
@@ -400,7 +402,7 @@ export class PlaceLook {
       const tails: { mesh: THREE.Mesh; parent: THREE.Object3D }[] = [];
       l.statics?.traverse(o => {
         if (!(o instanceof THREE.Mesh)) return;
-        const range = new StreetRanges(o, 1 << SHADOW, 1 << MIRROR, phone && o.layers.mask === (1 << LAYER_SMALL));
+        const range = new StreetRanges(o, 1 << SHADOW, 1 << MIRROR, phone && o.layers.mask === (1 << LAYER_SMALL) ? 'stream' : false);
         (l.ranges ??= []).push(range);
         if (range.detailTail && o.parent) tails.push({ mesh: range.detailTail, parent: o.parent });
       });
@@ -538,6 +540,7 @@ export class PlaceLook {
     // The lens may cut across the district before the renderer next visits the camera.
     cam.updateMatrixWorld(true);
     const f = PlaceLook.frustum.setFromProjectionMatrix(PlaceLook.m4.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse), cam.coordinateSystem, cam.reversedDepth);
+    const origin = cam.isPerspectiveCamera ? PlaceLook.eye.setFromMatrixPosition(cam.matrixWorld) : undefined;
     const under = PlaceLook.box, y0 = this.groundY;
     const sun = this.page.view.sun;
     const shadows = this.street && !this.phone;
@@ -563,7 +566,7 @@ export class PlaceLook {
         const reach = this.phone ? 32 : 120, mirror = l.mid ? Math.hypot(this.heroAt.x - l.mid.x, this.heroAt.z - l.mid.z) < l.mid.r + reach + (l.mirror ? 13 : 0) : d < 85;
         if (l.ranges) {
           l.mirror = mirror;
-          if (l.statics.visible) for (const range of l.ranges) range.update(f, shadow, mirror ? wet : null, mirrorFloor);
+          if (l.statics.visible) for (const range of l.ranges) range.update(f, shadow, mirror ? wet : null, mirrorFloor, origin);
         } else if (mirror !== l.mirror) { l.mirror = mirror; l.statics.traverse((o) => { if (o.layers.mask & 1 && !o.userData.low) { if (mirror) o.layers.enable(MIRROR); else o.layers.disable(MIRROR); } }); }
       }
       if (now - l.seen < 1000) key += i + (l.near ? ',' : 'f,');
@@ -573,12 +576,14 @@ export class PlaceLook {
       this.batch.set(this.lots.filter((l) => now - l.seen < 1000).map((l) => (l.near || !l.flat ? l.chunk : l.flat)));
     }
     if (this.street) this.batch.cull(f, shadow, now);
+    this.reflected?.cull(wet, null, now);
   }
   private static mirror = new THREE.Frustum();
   private static flip = new THREE.Matrix4();
   private static frustum = new THREE.Frustum();
   private static m4 = new THREE.Matrix4();
   private static box = new THREE.Box3();
+  private static eye = new THREE.Vector3();
 
   /** One frame, in place of the page's own. */
   frame(fixedTime?: number): void {

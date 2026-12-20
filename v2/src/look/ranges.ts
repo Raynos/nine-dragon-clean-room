@@ -1,6 +1,7 @@
-// Reorder a district's triangle indices once. The camera, sun and wet paving each
-// take a contiguous slice of the same index buffer without a per-frame upload.
+// Group a district's triangles into cells once. Shared passes take slices of
+// the original index. Opaque phone trim visible only to the eye can compact it.
 import * as THREE from 'three/webgpu';
+import { StreetDetail } from './detail';
 
 const MIN_INDICES = 3900 * 3;
 const MIN_DETAIL_GAP = 9000 * 3;
@@ -65,13 +66,14 @@ function take(cells: Span[], f: THREE.Frustum, into: Slice, minimumY = -Infinity
 export class StreetRanges {
   readonly detailTail: THREE.Mesh | null = null;
   private readonly cells: Span[];
+  private readonly detail?: StreetDetail;
   private readonly mask: number;
   private readonly eye = { start: 0, end: Infinity };
   private readonly sun = { start: 0, end: Infinity };
   private readonly wet = { start: 0, end: Infinity };
   private readonly tail = { start: 0, end: Infinity };
 
-  constructor(private readonly mesh: THREE.Mesh, private readonly shadow: number, private readonly mirror: number, splitDetail = false) {
+  constructor(private readonly mesh: THREE.Mesh, private readonly shadow: number, private readonly mirror: number, splitDetail: boolean | 'stream' = false) {
     const geo = mesh.geometry;
     this.mask = mesh.layers.mask;
     if (!geo.index || geo.index.count < MIN_INDICES || Array.isArray(mesh.material) || mesh.material.transparent) {
@@ -80,6 +82,11 @@ export class StreetRanges {
       return;
     }
     this.cells = spans(mesh);
+    if (splitDetail === 'stream' && !(this.mask & (shadow | mirror)) && mesh.material.side === THREE.FrontSide
+        && !mesh.userData.veil && geo.index.count >= MIN_DETAIL_GAP) {
+      this.detail = new StreetDetail(mesh, this.cells);
+      return;
+    }
     mesh.onBeforeRender = (_renderer, _scene, camera) => {
       const r = camera.layers.mask === shadow ? this.sun : camera.layers.mask === mirror ? this.wet : this.eye;
       geo.setDrawRange(r.start, r.end - r.start);
@@ -118,7 +125,14 @@ export class StreetRanges {
     return true;
   }
 
-  update(eye: THREE.Frustum, sun: THREE.Frustum | null, wet: THREE.Frustum | null, mirrorFloor?: number): void {
+  update(eye: THREE.Frustum, sun: THREE.Frustum | null, wet: THREE.Frustum | null, mirrorFloor?: number, origin?: THREE.Vector3): void {
+    if (this.detail) {
+      const count = this.detail.update(eye, origin);
+      this.mesh.geometry.setDrawRange(0, count);
+      this.mesh.visible = count > 0;
+      this.mesh.layers.mask = count ? this.mask : 0;
+      return;
+    }
     let shown = 0;
     const main = take(this.cells, eye, this.eye);
     if (main) shown |= this.mask & ~(this.shadow | this.mirror);

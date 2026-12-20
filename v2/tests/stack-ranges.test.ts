@@ -114,6 +114,34 @@ it('streams complete prop records on a cut, keeps shadow casters and skips uncha
   check(0);
 });
 
+it('skips a phone draw when all small fittings lie on opposite sides of a narrow street view', () => {
+  const kit = new Kit(lookTier(TIERS.phone), { kit: new THREE.MeshBasicMaterial() });
+  kit.define('fitting', { about: 'fixture', size: [1, 1, 1], full: () => [{ geo: new THREE.BoxGeometry() }] });
+  const batch = new KitBatch(kit), chunk = kit.chunk();
+  for (const x of [-32, 32]) chunk.add('fitting', xform(x, 0, 0), x + 32);
+  batch.set([chunk]);
+  const mesh = batch.group.children[0] as THREE.InstancedMesh;
+  const camera = new THREE.OrthographicCamera(-3, 3, 3, -3, .5, 10);
+  camera.position.z = 5;
+  const far = frustum(camera);
+  expect(far.intersectsSphere(mesh.boundingSphere!)).toBe(true);
+  batch.cull(far, null, 0);
+  expect(mesh.visible).toBe(false);
+  camera.position.x = 32;
+  batch.cull(frustum(camera), null, 1);
+  expect(mesh.visible).toBe(true);
+  expect(mesh.count).toBe(1);
+  const v = mesh.instanceMatrix.version;
+  batch.cull(frustum(camera), null, 34);
+  expect(mesh.instanceMatrix.version).toBe(v);
+  camera.position.x = -32;
+  batch.cull(frustum(camera), null, 350);
+  expect(mesh.count).toBe(1);
+  const pose = new THREE.Matrix4();
+  mesh.getMatrixAt(0, pose);
+  expect(pose.elements[12]).toBe(-32);
+});
+
 it('tracks separately placed street sets in their local frame and leaves transparent paint in authored order', () => {
   const g = new Geo(), material = new THREE.MeshBasicMaterial(), parent = new THREE.Group();
   for (let i = 0; i < 420; i++) g.box(.2, 1, .2, i / 3, 0, 0);
