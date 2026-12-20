@@ -6,7 +6,9 @@ import type { Vec } from '../core/hook';
 import { world } from '../ground/atlas';
 import { vec } from '../ground/city';
 import { Geo } from '../look/geo';
+import { FREEZER } from '../places/stack/market';
 import { lettering, metalwork } from './fixtures';
+import { workshopMetal } from './hoist';
 
 const bronze = 0xb28240, black = 0x212b2b, wine = 0x9e2e23, worn = 0x985531;
 const jade = 0x225750, rice = 0xe4d1a4, rust = 0x86472a, nickel = 0xb1a081;
@@ -122,9 +124,68 @@ function freezerDoors(g: Geo) {
   }
 }
 
+// Anyone approaching by the ramp sees this face first. The door is on
+// the far side. Keep all the coils and the motor inside the rear grille.
+function condenser(g: Geo) {
+  g.at(0, 0, -.37, Math.PI);
+  g.hex(0x151d1e).box(1.427, 1.881, .044, 0, 1.078, .019);
+  for (const d of [-1, 1]) {
+    g.hex(nickel).box(.044, 1.91, .053, d * .694, 1.078, .038);
+    g.hex(0x797359).box(1.429, .043, .069, 0, 1.079 + d * .938, .043);
+    for (const y of [.162, .791, 1.415, 1.98])
+      g.hex(black).cyl(.015, .015, .016, 6, d * .691, y, .064, 'z');
+    g.hex(0x465655).box(.064, 1.022, .042, .397 * d, 1.27, .059);
+  }
+  // One continuous copper loop. On each return the tube rolls around a
+  // formed bend. Upright fins run behind it and on into the lower tray.
+  const bends: T.Vector3[] = [V(-.404, .452, .083), V(-.481, .545, .083), V(-.481, .671, .096)];
+  for (let j=-10;j<=10;j++) g.hex(j%3?0x596160:0x787a6c).box(.023,1.149,.036,j*.055,1.207,.055);
+  for (let i = 0; i < 10; i++) {
+    const y=.671+i*.117, d=i%2?-1:1;
+    bends.push(V(d*.534,y,.096));
+    if (i===9) break;
+    for (let k=1;k<=5;k++) {
+      const a=Math.PI*k/5;
+      bends.push(V(d*(.534+Math.sin(a)*.058), y+.0585*(1-Math.cos(a)),.096));
+    }
+  }
+  bends.push(V(-.61,1.772,.096),V(-.634,1.816,.096),V(-.634,1.898,.067));
+  g.hex(0xb67245).tube(bends,.018,6);
+  for (const x of [-.389,.389]) for (const y of [.67,1.256,1.723])
+    g.hex(nickel).box(.056,.047,.042,x,y,.096);
+  // Belt guard, fan and a sprung compressor under the drip rail.
+  g.hex(0x67746c).box(1.301,.042,.094,0,.607,.069);
+  g.at(.404,.379,.057);
+  g.hex(black).cyl(.206,.212,.031,20,0,0,0,'z');
+  for(let i=0;i<7;i++) {
+    g.at(0,0,.035,0,0,i*Math.PI*2/7);
+    g.hex(0x9f8d68).at(0,.106,0,0,0,.341).box(.064,.141,.012).pop();
+    g.hex(0x585f55).box(.013,.214,.015,0,.107,.019);
+    g.pop();
+  }
+  g.hex(nickel).cyl(.041,.032,.028,9,0,0,.032,'z');
+  for(const r of [.137,.209])g.hex(0x908a70).tube(Array.from({length:21},(_,i)=>
+    V(r*Math.cos(i*Math.PI/10),r*Math.sin(i*Math.PI/10),.051)),.009,4);
+  g.pop();
+  g.hex(0x464a45).sphere(.188,-.388,.361,.061,11,6,1.127,.977,.247);
+  g.hex(nickel).box(.431,.038,.079,-.388,.344,.084);
+  g.hex(wine).box(.171,.261,.057,.011,.333,.079);
+  for (const y of [.245,.423]) g.hex(rice).cyl(.039,.033,.027,8,.012,y,.101,'z');
+  g.hex(0x856f51).box(1.23,.149,.069,0,1.902,.069);
+  g.hex(rice).box(.468,.109,.012,-.291,1.901,.107);
+  for (let i=0;i<12;i++) g.hex(black).box(i%3?.009:.023,.071,.006,-.477+i*.034,1.902,.117);
+  for (const d of [-1,1]) {
+    // The same rolled corners turn onto the enamelled sides.
+    for (const y of [.148,1.928]) g.hex(0x638d83).box(.019,.073,.718,d*.781,y,-.35);
+    g.hex(nickel).box(.026,1.787,.034,d*.768,1.035,-.021);
+    for(let j=0;j<6;j++)g.hex(black).box(.024,.026,.421,d*.783,.263+j*.051,-.358);
+  }
+  g.pop();
+}
+
 function freezer() {
   const g = new Geo(), group = new T.Group();
-  g.hex(jade).box(1.56, 2.04, .74, 0, 1.08);
+  g.hex(jade).box(FREEZER.width, FREEZER.height-.06, .74, 0, 1.08);
   g.hex(black).box(1.521, 1.7, .12, 0, 1.208, .387);
   for (const d of [-1, 1]) {
     g.hex(d === 1 ? 0xd2c8a4 : rice).box(.707, 1.64, .104, d * .37, 1.207, .413);
@@ -137,10 +198,19 @@ function freezer() {
   // Repurposed tannoy and a trailing extension lead run to the floor.
   freezerDoors(g);
   tannoy(g);
+  condenser(g);
   for (const y of [.78, 1.45]) g.hex(nickel).box(.086, .032, .074, .808, y, .247);
   g.hex(wine).tube([V(.52, 2.426, .13), V(.818, 2.12, .214), V(.819, .7, .262), V(.98, .04, .29), V(1.27, .015, .32)], .018);
-  group.add(metalwork(g, lit()), signs('永發冰室', .65, .17, -.364, 1.824, .47));
-  return group;
+  // The cabinet sits below two overpasses. Give it the same reflected
+  // street light as the other machines under the food deck.
+  const cabinet = new T.Mesh(g.build(), workshopMetal());
+  cabinet.receiveShadow = true;
+  const wire = new Geo();
+  wire.tube([V(-.012,.245,-.49),V(-.097,.245,-.49),V(-.137,.289,-.49),
+    V(-.142,.388,-.49),V(-.097,.427,-.49),V(-.012,.423,-.49)],.016,7);
+  const jumper=new T.Mesh(wire.build(),new T.MeshBasicMaterial({color:0xff3b1b}));
+  group.add(cabinet, jumper, signs('永發冰室', .65, .17, -.364, 1.824, .47));
+  return {group, jumper};
 }
 function counterweight() {
   const g = new Geo();
@@ -167,7 +237,7 @@ export class Scales {
 
   constructor(scene: T.Scene, private run: MarketRun) {
     scene.add(this.pit);
-    attach(scene, this.barrel, V(-15,248,50.108));
+    attach(scene, this.barrel.group, vec(world([FREEZER.x,FREEZER.y,FREEZER.z])));
     for (const [i, p] of PUMPS.entries()) {
       const o = this.taps[i].obj;
       o.rotation.y = p.yaw; attach(scene, o, vec(world(p.panel)));
@@ -231,7 +301,8 @@ export class Scales {
   }
 
   draw(eye: Vec, time: number) {
-    this.barrel.visible = near(eye,this.barrel.position,56);
+    this.barrel.group.visible = near(eye,this.barrel.group.position,56);
+    this.barrel.jumper.visible = !this.run.open;
     const valves = this.run.blinds;
     this.taps.forEach(({obj, lamp, turn}, i) => {
       obj.visible = near(eye, obj.position, 30);

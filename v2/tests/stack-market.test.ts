@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { StackCity } from '../src/ground/stack';
 import { FISH_PUMP } from '../src/places/stack/fish-pump';
-import { RING_EYES, TANKS } from '../src/places/stack/market';
+import { FREEZER, RING_EYES, TANKS } from '../src/places/stack/market';
 import { Bot, rig } from './bot';
 
 async function market(x: number, y: number, z: number) {
@@ -43,7 +43,20 @@ describe('West Market streets', () => {
     walk(-39, 1.5, 13);
     walk(-15, -2, 13);
     walk(-15, -2, 32);
+    walk(-13.46, -2, 48.1);
+    walk(-13.46, -2, 51.56);
     walk(-14.8, -2, 51);
+  });
+  it('stops at the back of Ling’s freezer and walks round its other end', async () => {
+    const { x,y,z,back } = FREEZER;
+    const { bot,walk } = await market(x,y,z-3);
+    bot.run(1.8, () => { bot.stick(0,1); return false; });
+    bot.stick(0,0); bot.run(.4);
+    expect(bot.hero.pos.z).toBeLessThan(z-back);
+    expect(bot.hero.pos.z).toBeGreaterThan(z-back-.52);
+    walk(-16.63,y,48.31);
+    walk(-16.63,y,51.68);
+    walk(-14.8,y,51);
   });
   it('climbs around both ends of the gallery and returns to the arena', async () => {
     const { walk } = await market(-43, -12, 38);

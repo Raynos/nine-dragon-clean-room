@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { AMBUSH, HAN, PUMPS } from '../../src/chapter/market';
+import { FREEZER } from '../../src/places/stack/market';
 import { read, write } from '../../src/game/save';
 import { testSave } from '../../src/game/state';
 import { walk } from './walk';
@@ -23,6 +24,24 @@ function use(s: Awaited<ReturnType<typeof walk>>, what: string) {
   s.hand.tap('interact'); s.tick(6);
 }
 describe('The market changes with the way you came in', () => {
+  it('routes people around the back of the freezer on both approaches', async () => {
+    const s = await start();
+    const target = s.game.at('west-market:freezer');
+    for (const from of [s.game.at('west-market:carp'), PUMPS[1].pos]) {
+      const path = s.nav.path(from,target);
+      expect(path).toBeTruthy();
+      let a = from;
+      for (const b of [...path!,target]) {
+        const steps = Math.ceil(Math.hypot(b.x-a.x,b.z-a.z)/.075);
+        for (let i=0;i<steps;i++) {
+          const x = a.x+(b.x-a.x)*i/steps, z = a.z+(b.z-a.z)*i/steps;
+          if (Math.abs(x-FREEZER.x)<FREEZER.width/2 && z>FREEZER.z-FREEZER.back && z<FREEZER.z+FREEZER.front)
+            throw new Error(`navigation crosses the cabinet at ${x}, ${z}`);
+        }
+        a=b;
+      }
+    }
+  }, 20_000);
   it('lets the player flood both cameras at real taps across a save without waking any guards', async () => {
     let s = await start();
     s.put('west-market:fork');

@@ -6,6 +6,10 @@ import type { Build } from '../build';
 import { FISH_PUMP } from './fish-pump';
 import { awning, flats, line, pendant, pipes, shop, sign, stall, supper, X, Z } from './streets';
 
+// Local placement shared by the collision body and the fridge carrying
+// Han's horn. Keep the spot at z = 51 clear for Ling and the rescue.
+export const FREEZER = { x: -15, y: -2, z: 50.108, width: 1.56, height: 2.1, back: .5, front: .463 };
+
 export const TANKS = [
   { id: 'north', bit: 1, at: [-50, 4, 54.69], panel: [-50, 5.44, 53.74], yaw: 0 },
   { id: 'south', bit: 2, at: [-33, 0.6, 57.3], panel: [-33, 2.05, 58.26], yaw: Math.PI },
@@ -71,6 +75,10 @@ function fruit(b: Build) {
 }
 
 function food(b: Build) {
+  const fridge = FREEZER;
+  b.box('metal', [fridge.x - fridge.width / 2, fridge.x + fridge.width / 2],
+    [F + fridge.y, F + fridge.y + fridge.height],
+    [fridge.z - fridge.back, fridge.z + fridge.front], { ghost: true });
   const west = Z(-16.95, 1);
   for (const [i, z] of [21.73, 34.936, 41.286].entries()) {
     shop(b, west, z, -2, i === 0 ? 6.47 : 6.188, i === 1 ? 'tea' : 'noodles', 3.031);
