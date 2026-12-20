@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T16:54:10.392819+00:00",
+  "updated": "2026-12-20T16:57:35.984150+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -22644,9 +22644,121 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pearl-court",
       "preview": null,
       "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-cloudstep-roof-exchange.folding-counter",
+      "name": "folding counter",
+      "pack": "Cloudstep Roof Exchange",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Sky Docks",
+        "Spire Foot",
+        "Cloud Terrace",
+        "Glass Market",
+        "Kite Village"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloudstep-roof-exchange",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-cloudstep-roof-exchange.desk-bell-and-tray",
+      "name": "desk bell and tray",
+      "pack": "Cloudstep Roof Exchange",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Sky Docks",
+        "Spire Foot",
+        "Cloud Terrace",
+        "Glass Market",
+        "Kite Village"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloudstep-roof-exchange",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-cloudstep-roof-exchange.draped-freight",
+      "name": "draped freight",
+      "pack": "Cloudstep Roof Exchange",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Sky Docks",
+        "Spire Foot",
+        "Cloud Terrace",
+        "Glass Market",
+        "Kite Village"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloudstep-roof-exchange",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-cloudstep-roof-exchange.table-fan",
+      "name": "table fan",
+      "pack": "Cloudstep Roof Exchange",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Sky Docks",
+        "Spire Foot",
+        "Cloud Terrace",
+        "Glass Market",
+        "Kite Village"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloudstep-roof-exchange",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-cloudstep-roof-exchange.shaded-trade-flag",
+      "name": "shaded trade flag",
+      "pack": "Cloudstep Roof Exchange",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Sky Docks",
+        "Spire Foot",
+        "Cloud Terrace",
+        "Glass Market",
+        "Kite Village"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloudstep-roof-exchange",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
     }
   ],
   "packs": [
+    {
+      "name": "Cloudstep Roof Exchange",
+      "desc": "Five original static kiosk details ×2 LOD: slatted counter, decorative bell and receipt tray, tailored freight cloth, caged desk fan and hanging trade flag. 31,944→15,400 tris; all ten independent GLBs Blender reimported, no tiny/degenerate tris, Khronos zero errors or warnings. Actual Three.js captures, no functional machinery.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloudstep-roof-exchange",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-cloudstep-roof-exchange-1.webp",
+      "morePreviews": [
+        "previews/ultra-cloudstep-roof-exchange-2.webp",
+        "previews/ultra-cloudstep-roof-exchange-3.webp",
+        "previews/ultra-cloudstep-roof-exchange-4.webp"
+      ]
+    },
     {
       "name": "Pearl Court: community gathering fixtures",
       "desc": "Five original community props ×2 LOD: original notice pavilion prints, lotus ash vessel, folded paper lantern cradle, thirteen-line game stand and stools, ornate post pillar. 43,676→15,640 triangles, 10/10 independent Blender reimports and Khronos zero errors/warnings; wall shadow adjusted. Static, actual imported proof.",
