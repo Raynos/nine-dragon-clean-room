@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T16:18:00Z",
+  "updated": "2026-12-20T16:24:00Z",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -19566,9 +19566,713 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pedestrian-props",
       "preview": null,
       "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-roof-trades.split-condenser-visual-remaster",
+      "name": "split condenser visual remaster",
+      "pack": "Roof Trades R2 utility visual remaster",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Rooftop Town",
+        "Water Tower Village",
+        "Rain Works",
+        "Dragon Vein"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-roof-trades",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-roof-trades.riveted-rooftop-cowl",
+      "name": "riveted rooftop cowl",
+      "pack": "Roof Trades R2 utility visual remaster",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Rooftop Town",
+        "Water Tower Village",
+        "Rain Works",
+        "Dragon Vein"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-roof-trades",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-roof-trades.corrugated-cistern-exterior",
+      "name": "corrugated cistern exterior",
+      "pack": "Roof Trades R2 utility visual remaster",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Rooftop Town",
+        "Water Tower Village",
+        "Rain Works",
+        "Dragon Vein"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-roof-trades",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-roof-trades.industrial-fan-housing",
+      "name": "industrial fan housing",
+      "pack": "Roof Trades R2 utility visual remaster",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Rooftop Town",
+        "Water Tower Village",
+        "Rain Works",
+        "Dragon Vein"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-roof-trades",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-roof-trades.enamel-panel-cabinet",
+      "name": "enamel panel cabinet",
+      "pack": "Roof Trades R2 utility visual remaster",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Rooftop Town",
+        "Water Tower Village",
+        "Rain Works",
+        "Dragon Vein"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-roof-trades",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-street-paving.staggered-granite-setts",
+      "name": "staggered granite setts",
+      "pack": "Street Paving Works 01",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Eighteen Steps",
+        "Ghost Station",
+        "West Market",
+        "Throat’s Foot"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-street-paving",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-street-paving.bullnose-granite-stair",
+      "name": "bullnose granite stair",
+      "pack": "Street Paving Works 01",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Eighteen Steps",
+        "Ghost Station",
+        "West Market",
+        "Throat’s Foot"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-street-paving",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-street-paving.porcelain-shop-threshold",
+      "name": "porcelain shop threshold",
+      "pack": "Street Paving Works 01",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Eighteen Steps",
+        "Ghost Station",
+        "West Market",
+        "Throat’s Foot"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-street-paving",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-street-paving.gully-water-and-grate",
+      "name": "gully water and grate",
+      "pack": "Street Paving Works 01",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Eighteen Steps",
+        "Ghost Station",
+        "West Market",
+        "Throat’s Foot"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-street-paving",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-street-paving.herringbone-road-repair",
+      "name": "herringbone road repair",
+      "pack": "Street Paving Works 01",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Eighteen Steps",
+        "Ghost Station",
+        "West Market",
+        "Throat’s Foot"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-street-paving",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-street-paving.ochre-tactile-ramp",
+      "name": "ochre tactile ramp",
+      "pack": "Street Paving Works 01",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Eighteen Steps",
+        "Ghost Station",
+        "West Market",
+        "Throat’s Foot"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-street-paving",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-after-closing-signs.mountain-moon-swept-tube-sign",
+      "name": "Mountain Moon swept tube sign",
+      "pack": "After Closing dimensional storefront signs",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Black Lotus",
+        "Eighteen Steps",
+        "West Market",
+        "Studio Nine"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-after-closing-signs",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-after-closing-signs.ice-shop-dimensional-neon",
+      "name": "ice shop dimensional neon",
+      "pack": "After Closing dimensional storefront signs",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Black Lotus",
+        "Eighteen Steps",
+        "West Market",
+        "Studio Nine"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-after-closing-signs",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-after-closing-signs.book-lantern-hanging-sign",
+      "name": "book lantern hanging sign",
+      "pack": "After Closing dimensional storefront signs",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Black Lotus",
+        "Eighteen Steps",
+        "West Market",
+        "Studio Nine"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-after-closing-signs",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-after-closing-signs.enamel-tailor-scalloped-plate",
+      "name": "enamel tailor scalloped plate",
+      "pack": "After Closing dimensional storefront signs",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Black Lotus",
+        "Eighteen Steps",
+        "West Market",
+        "Studio Nine"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-after-closing-signs",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-after-closing-signs.nine-sun-clock-neon-facade",
+      "name": "Nine Sun clock neon facade",
+      "pack": "After Closing dimensional storefront signs",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Black Lotus",
+        "Eighteen Steps",
+        "West Market",
+        "Studio Nine"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-after-closing-signs",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-wall-stories.spring-tea-fair-poster",
+      "name": "spring tea fair poster",
+      "pack": "Wall Stories original illustrated ephemera",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Black Lotus",
+        "West Market",
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Kite Village",
+        "Spire Foot"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wall-stories",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-wall-stories.black-lotus-theatre-poster",
+      "name": "Black Lotus theatre poster",
+      "pack": "Wall Stories original illustrated ephemera",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Black Lotus",
+        "West Market",
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Kite Village",
+        "Spire Foot"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wall-stories",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-wall-stories.dawn-market-poster",
+      "name": "dawn market poster",
+      "pack": "Wall Stories original illustrated ephemera",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Black Lotus",
+        "West Market",
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Kite Village",
+        "Spire Foot"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wall-stories",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-wall-stories.terrace-music-poster",
+      "name": "terrace music poster",
+      "pack": "Wall Stories original illustrated ephemera",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Black Lotus",
+        "West Market",
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Kite Village",
+        "Spire Foot"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wall-stories",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-wall-stories.lost-property-notice",
+      "name": "lost property notice",
+      "pack": "Wall Stories original illustrated ephemera",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Black Lotus",
+        "West Market",
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Kite Village",
+        "Spire Foot"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wall-stories",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-wall-stories.community-board-notice",
+      "name": "community board notice",
+      "pack": "Wall Stories original illustrated ephemera",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Black Lotus",
+        "West Market",
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Kite Village",
+        "Spire Foot"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wall-stories",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-wall-stories.kite-festival-poster",
+      "name": "kite festival poster",
+      "pack": "Wall Stories original illustrated ephemera",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Black Lotus",
+        "West Market",
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Kite Village",
+        "Spire Foot"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wall-stories",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-wall-stories.night-lantern-market-poster",
+      "name": "night lantern market poster",
+      "pack": "Wall Stories original illustrated ephemera",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Black Lotus",
+        "West Market",
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Kite Village",
+        "Spire Foot"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wall-stories",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-wall-stories.tea-and-snacks-menu",
+      "name": "tea and snacks menu",
+      "pack": "Wall Stories original illustrated ephemera",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Black Lotus",
+        "West Market",
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Kite Village",
+        "Spire Foot"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wall-stories",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-wall-stories.nine-dragon-morning-newspaper-poster",
+      "name": "Nine Dragon morning newspaper poster",
+      "pack": "Wall Stories original illustrated ephemera",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Black Lotus",
+        "West Market",
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Kite Village",
+        "Spire Foot"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wall-stories",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-wall-stories.secondhand-books-poster",
+      "name": "secondhand books poster",
+      "pack": "Wall Stories original illustrated ephemera",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Black Lotus",
+        "West Market",
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Kite Village",
+        "Spire Foot"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wall-stories",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-wall-stories.flowers-in-bloom-poster",
+      "name": "flowers in bloom poster",
+      "pack": "Wall Stories original illustrated ephemera",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Black Lotus",
+        "West Market",
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Kite Village",
+        "Spire Foot"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wall-stories",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-wall-stories.bicycle-repairs-poster",
+      "name": "bicycle repairs poster",
+      "pack": "Wall Stories original illustrated ephemera",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Black Lotus",
+        "West Market",
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Kite Village",
+        "Spire Foot"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wall-stories",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-wall-stories.spire-lookout-guide",
+      "name": "Spire lookout guide",
+      "pack": "Wall Stories original illustrated ephemera",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Black Lotus",
+        "West Market",
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Kite Village",
+        "Spire Foot"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wall-stories",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-wall-stories.tailor-and-mending-poster",
+      "name": "tailor and mending poster",
+      "pack": "Wall Stories original illustrated ephemera",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Black Lotus",
+        "West Market",
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Kite Village",
+        "Spire Foot"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wall-stories",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-wall-stories.barber-shop-poster",
+      "name": "barber shop poster",
+      "pack": "Wall Stories original illustrated ephemera",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Black Lotus",
+        "West Market",
+        "Eighteen Steps",
+        "Taiping Ward",
+        "Sparrow Town",
+        "Kite Village",
+        "Spire Foot"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wall-stories",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
     }
   ],
   "packs": [
+    {
+      "name": "Wall Stories original illustrated ephemera",
+      "desc": "16 individual fictional Traditional Chinese bilingual illustrated city posters, original typography and graphics, curled paper edges, real near/mid mounting tacks and alpha MASK tears; 48 independently rooted GLBs with embedded textures, zero tiny degenerates. Near/mid/far 10,752/2,880/192 tris; actual native 1440×900 proof with improved headline separation.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-wall-stories",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-ephemera-hero.jpg",
+      "morePreviews": [
+        "previews/ultra-ephemera-detail.jpg",
+        "previews/ultra-ephemera-angle.jpg"
+      ]
+    },
+    {
+      "name": "After Closing dimensional storefront signs",
+      "desc": "Five original fictional dimensional signs: swept visible tube lettering, layered aged enamel, double sided book lantern and decorative clock fascia. 15 independent GLBs, near 1,602–4,996 tris; actual night-stage captures from native Three.js. No operational electrical design, game light integration or device claims.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-after-closing-signs",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-neon-all.jpg",
+      "morePreviews": [
+        "previews/ultra-neon-moon.jpg",
+        "previews/ultra-neon-library.jpg",
+        "previews/ultra-neon-ice.jpg",
+        "previews/ultra-neon-pair.jpg"
+      ]
+    },
+    {
+      "name": "Street Paving Works 01",
+      "desc": "Six metric street surface modules, 18 portable GLBs, real curved setts and individually laid porcelain, open-bar gutter 86.4mm recess, staircase height/sample probes and decorative tactile surface. Actual imported 1440×900 gutter detail plus 12-instance 1360×920 assembly. 18 independent Khronos Validator passes zero warnings/errors; byte-identical clean rebuilds. No navigation or civil engineering certification.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-street-paving",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-paving-assembly.jpg",
+      "morePreviews": [
+        "previews/ultra-paving-gutter.jpg",
+        "previews/ultra-paving-01.jpg",
+        "previews/ultra-paving-02.jpg",
+        "previews/ultra-paving-03.jpg"
+      ]
+    },
+    {
+      "name": "Roof Trades R2 utility visual remaster",
+      "desc": "Five original nonfunctional exterior utility props with 3 LODs each, embossed edges, grille wires, visible fins, stamped metal, real panel seams, distinct original roughness/metal/normal maps. Near 1,393–16,353 tris, 15/15 independent Blender imports and clean byte-identical rebuilds. Actual final 1440×1060 imported studio views. No mechanical/electrical functionality.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-roof-trades",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-hvac-condenser.jpg",
+      "morePreviews": [
+        "previews/ultra-hvac-sheetmetal.jpg",
+        "previews/ultra-hvac-fan-panel.jpg"
+      ]
+    },
     {
       "name": "East Quay pedestrian details",
       "desc": "Five original individual prop families ×2 LOD: physically woven basket with holes, joined stool, folded and stamped parcels, decorative fluted casting and painted ceramic flask. Ten self-contained GLBs, near opt-in dense basket, 5 actual native images. Not collision or native console tested.",
