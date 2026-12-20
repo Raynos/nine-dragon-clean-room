@@ -11,7 +11,7 @@ import { MESH } from './surface';
 import { rng } from './rng';
 import type { Kit, Part } from './kit';
 import { M } from '../metrics';
-import { WINDOW_AWNING } from '../core/window-awning';
+import { WINDOW_AWNING } from '../ground/window-awning';
 
 export const BAY_W = 3.2;
 export const ST = M.storeyHeight;

@@ -2,7 +2,7 @@ import { beforeAll, expect, it } from 'vitest';
 import { FOV_TALL, FOV_WIDE, SpringCamera } from '../src/actors/camera';
 import type { Vec } from '../src/core/hook';
 import { G_PLATFORM, G_SHELL, G_VEIL, G_WORLD, type Physics } from '../src/core/physics';
-import { clearOfTreads, WINDOW_AWNING } from '../src/core/window-awning';
+import { clearOfTreads, WINDOW_AWNING } from '../src/ground/window-awning';
 import { fromCar } from '../src/core/rides';
 import { CARS, seats } from '../src/course/car-plan';
 import { FLOORS, onFloor } from '../src/ground/atlas';

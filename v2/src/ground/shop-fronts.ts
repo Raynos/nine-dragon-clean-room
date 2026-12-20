@@ -1,6 +1,6 @@
 // The wall position, bays and corrugated hoods belong to both the street
 // drawing and the camera. No renderer is needed to walk the route.
-import { clearOfTreads, WINDOW_AWNING } from '../core/window-awning';
+import { clearOfTreads, WINDOW_AWNING } from './window-awning';
 import { M } from '../metrics';
 import type { Build, Part } from '../places/build';
 

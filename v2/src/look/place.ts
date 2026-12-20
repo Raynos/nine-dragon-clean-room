@@ -4,7 +4,7 @@
 // asks for; all of it lands in one chunk, so a whole District is a few dozen draws and is dressed before it is seen.
 //
 // The shapes below are the Build's own, written out here so the look does not import the places lane.
-import { clearOfTreads, WINDOW_AWNING } from '../core/window-awning';
+import { clearOfTreads, WINDOW_AWNING } from '../ground/window-awning';
 import { M } from '../metrics';
 import type { CanvasRoof } from '../core/canvas-roof';
 import * as THREE from 'three/webgpu';
