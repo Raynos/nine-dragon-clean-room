@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T17:44:31.074505+00:00",
+  "updated": "2026-12-20T17:49:23.561751+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -25846,9 +25846,338 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cassia-house-joinery",
       "preview": null,
       "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-quiet-swallow-lantern.folding-shade-display",
+      "name": "folding shade display",
+      "pack": "Quiet Swallow Lantern Works: craft and display fixtures",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Temple Street",
+        "West Market",
+        "Pear Garden",
+        "Kite Village",
+        "Black Lotus"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-quiet-swallow-lantern",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-quiet-swallow-lantern.bare-lantern-form",
+      "name": "bare lantern form",
+      "pack": "Quiet Swallow Lantern Works: craft and display fixtures",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Temple Street",
+        "West Market",
+        "Pear Garden",
+        "Kite Village",
+        "Black Lotus"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-quiet-swallow-lantern",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-quiet-swallow-lantern.cord-deck",
+      "name": "cord deck",
+      "pack": "Quiet Swallow Lantern Works: craft and display fixtures",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Temple Street",
+        "West Market",
+        "Pear Garden",
+        "Kite Village",
+        "Black Lotus"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-quiet-swallow-lantern",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-quiet-swallow-lantern.swallow-crook",
+      "name": "swallow crook",
+      "pack": "Quiet Swallow Lantern Works: craft and display fixtures",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Temple Street",
+        "West Market",
+        "Pear Garden",
+        "Kite Village",
+        "Black Lotus"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-quiet-swallow-lantern",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-quiet-swallow-lantern.evening-flight",
+      "name": "evening flight",
+      "pack": "Quiet Swallow Lantern Works: craft and display fixtures",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Temple Street",
+        "West Market",
+        "Pear Garden",
+        "Kite Village",
+        "Black Lotus"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-quiet-swallow-lantern",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-hallway-memory.camphor-archive-coffer",
+      "name": "camphor archive coffer",
+      "pack": "Hallway Memory: handmade domestic decor",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Sparrow Town",
+        "Eighteen Steps",
+        "Pear Garden",
+        "Cloud Terrace"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-hallway-memory",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-hallway-memory.cloud-window-keepsake",
+      "name": "cloud window keepsake",
+      "pack": "Hallway Memory: handmade domestic decor",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Sparrow Town",
+        "Eighteen Steps",
+        "Pear Garden",
+        "Cloud Terrace"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-hallway-memory",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-hallway-memory.curved-reed-lamp",
+      "name": "curved reed lamp",
+      "pack": "Hallway Memory: handmade domestic decor",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Sparrow Town",
+        "Eighteen Steps",
+        "Pear Garden",
+        "Cloud Terrace"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-hallway-memory",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-hallway-memory.lotus-tide-catchall",
+      "name": "lotus tide catchall",
+      "pack": "Hallway Memory: handmade domestic decor",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Sparrow Town",
+        "Eighteen Steps",
+        "Pear Garden",
+        "Cloud Terrace"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-hallway-memory",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-hallway-memory.mountain-and-plum-vases",
+      "name": "mountain and plum vases",
+      "pack": "Hallway Memory: handmade domestic decor",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Sparrow Town",
+        "Eighteen Steps",
+        "Pear Garden",
+        "Cloud Terrace"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-hallway-memory",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-blue-heron-laundry.pin-and-cane-drying-rack",
+      "name": "pin and cane drying rack",
+      "pack": "Blue Heron Laundry Court: rooftop wash-day props",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Rooftop Town",
+        "Water Tower Village",
+        "Taiping Ward",
+        "Hanging Wall"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-heron-laundry",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-blue-heron-laundry.double-swallow-enamel-basin",
+      "name": "double swallow enamel basin",
+      "pack": "Blue Heron Laundry Court: rooftop wash-day props",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Rooftop Town",
+        "Water Tower Village",
+        "Taiping Ward",
+        "Hanging Wall"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-heron-laundry",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-blue-heron-laundry.river-stripe-wash-day-linens",
+      "name": "river stripe wash day linens",
+      "pack": "Blue Heron Laundry Court: rooftop wash-day props",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Rooftop Town",
+        "Water Tower Village",
+        "Taiping Ward",
+        "Hanging Wall"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-heron-laundry",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-blue-heron-laundry.open-weave-carry-hamper",
+      "name": "open weave carry hamper",
+      "pack": "Blue Heron Laundry Court: rooftop wash-day props",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Rooftop Town",
+        "Water Tower Village",
+        "Taiping Ward",
+        "Hanging Wall"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-heron-laundry",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-blue-heron-laundry.five-spoke-clothesline-reel",
+      "name": "five spoke clothesline reel",
+      "pack": "Blue Heron Laundry Court: rooftop wash-day props",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Rooftop Town",
+        "Water Tower Village",
+        "Taiping Ward",
+        "Hanging Wall"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-heron-laundry",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
     }
   ],
   "packs": [
+    {
+      "name": "Blue Heron Laundry Court: rooftop wash-day props",
+      "desc": "Five original static props ×2 LOD: bamboo rack with split pins, swallow-stamped basin, formed patterned linens, actual woven hamper and open spoke reel. 92,972→36,524 triangles; ten native Blender/Khronos passes with aperture and rig-axis controls. One primitive each; estimated uncompressed texture residency 28.6 MiB near, 6.2 MiB mid; native device performance not tested.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-blue-heron-laundry",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-blue-heron-laundry-1.webp",
+      "morePreviews": [
+        "previews/ultra-blue-heron-laundry-2.webp",
+        "previews/ultra-blue-heron-laundry-3.webp",
+        "previews/ultra-blue-heron-laundry-4.webp"
+      ]
+    },
+    {
+      "name": "Hallway Memory: handmade domestic decor",
+      "desc": "Five originals ×2 LOD: arched shrine landscape frame, lotus catchall, curved silk lamp, carved camphor coffer and ceramic vase pair. 52,208→20,774 triangles; all ten native reimports/Khronos validation; byte-identical deterministic rebuild. Static interior art.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-hallway-memory",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-hallway-memory-1.webp",
+      "morePreviews": [
+        "previews/ultra-hallway-memory-2.webp",
+        "previews/ultra-hallway-memory-3.webp"
+      ]
+    },
+    {
+      "name": "Quiet Swallow Lantern Works: craft and display fixtures",
+      "desc": "Five original lantern-shop props ×2 LOD: folding display, open bamboo form, cord deck, lacquered stand and illustrated paper lantern. 35,898→15,390 triangles; ten native Blender/Khronos validation passes and 48 aperture/rib controls per tier. Static unlit decorative art.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-quiet-swallow-lantern",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-quiet-swallow-lantern-1.webp",
+      "morePreviews": [
+        "previews/ultra-quiet-swallow-lantern-2.webp",
+        "previews/ultra-quiet-swallow-lantern-3.webp"
+      ]
+    },
     {
       "name": "Cassia House: window joinery and fittings",
       "desc": "Five original window parts: teak louver, pierced cash-flower lattice, timber sill, swallowtail cast latch and scalloped rainhood. 18,016→8,902 triangles, ten native reimports and Khronos passes, 139 aperture/solid checks per tier. Static modules with exact mounting anchors.",
