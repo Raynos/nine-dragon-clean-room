@@ -61,5 +61,16 @@ describe('the walked stack', () => {
       if (!nav.path(at, home, 300000)) fails.push('from ' + a.id);
     }
     expect(fails).toEqual([]);
+
+    const start = city.geo.spawn, second = city.spot('through-tower-station:dispatch');
+    const long = city.spot('dragon-vein:ma'), local = city.spot('dragon-gate-square:qiao');
+    const expected = nav.path(start, long, 300_000), secondRoute = nav.path(second, long, 300_000);
+    expect(expected?.at(-1)).toEqual(nav.nearest(long));
+    expect(secondRoute).toBeTruthy();
+    expect(nav.path(start, long, Infinity)).toEqual(expected);
+    expect(nav.path(start, local, 1)).toBeNull();
+    expect(nav.path(second, long, Infinity)).toEqual(secondRoute);
+    expect(nav.path(start, local, Infinity)).toEqual(path);
+    expect(nav.path(start, long, Infinity)).toEqual(expected);
   });
 });

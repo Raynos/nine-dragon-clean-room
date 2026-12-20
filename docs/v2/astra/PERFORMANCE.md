@@ -114,6 +114,32 @@ The floor search now computes each visited node's distance to the goal once per 
 
 On the matched 294.3 m portrait run, both builds made 42 navigation searches. Search time fell from 1,629 ms to 1,443 ms, and the longest search dropped from 54.1 ms to 48.7 ms. Chrome reported 18 main-thread long tasks in the baseline and three with the cache. Submitted frame p99 dropped from 75.7 to 71.1 ms, and the worst gap fell from 85.1 to 77.1 ms. Both runs had 37 submitted gaps over 50 ms, zero streaming waits and no late shader links.
 
+## Repeated floor searches
+
+The 294.2 m headless pilot made 32 long guidance searches from different starting nodes to the same goal. It used the shipped floor format and player controller. Replaying all 36 captured path requests across five alternating samples preserved every waypoint and drop. Median guidance time dropped from 1,808 ms to 1,195 ms. Searches crossing 50 ms numbered 2–32 per baseline sample and 0–1 per optimized sample. The full 1,485 m desktop pilot also completed all 15 legs with zero downs. Its 118 captured paths matched, with median guidance time falling from 4,115 ms to 2,763 ms.
+
+The search reuses a typed priority queue with the same ordering on equal priorities. It records wall and edge penalties with the floor grid and keeps exact goal distances while guidance targets the same floor node. Bounded local and AI searches retain their own scratch storage and visit limits. The additional floor and goal arrays together take 1.44 MiB on the Stack, plus the queue's retained buffers.
+
+| Matched 294 m portrait WebGL2 walk | Baseline | Optimized |
+|---|---:|---:|
+| Navigation searches | 36 | 42 |
+| Total navigation search time | 1,196 ms | 1,022 ms |
+| Mean time per search | 33.2 ms | 24.3 ms |
+| Chrome main-thread long tasks after startup | 4 | 0 |
+| Submitted frame interval p95 / p99 | 37.8 / 70.8 ms | 36.3 / 60.1 ms |
+| Worst submitted gap | 76.7 ms | 65.8 ms |
+| Submitted gaps over 50 ms | 33 | 37 |
+
+Both browser runs completed with zero streaming waits, application errors or late shader links. The schedule differed slightly, producing six additional navigation queries in the optimized run. The CPU savings and lower p99 leave the frequency of missed phone frames unresolved.
+
+To replay the exact paths without a renderer, run the following from the repository root. A leg count of zero drives the full six-district traversal.
+
+```sh
+git show 9c5cf789:v2/src/ground/flat-nav.ts > /tmp/stack-nav-before.ts
+node v2/tools/bench-nav.mjs /tmp/stack-nav-phone.json /tmp/stack-nav-before.ts 4
+node v2/tools/bench-nav.mjs /tmp/stack-nav-desktop.json /tmp/stack-nav-before.ts 0 desktop
+```
+
 ## Title from an ordinary save
 
 The startup probe pressed New game and Continue, held the opening skip on a fresh game and timed movement of at least 0.7 m. These Chrome WebGPU ranges came from the matched local baseline and geometry candidate builds, using ordinary desktop and emulated touch input.
