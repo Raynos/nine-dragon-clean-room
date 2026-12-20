@@ -16,6 +16,8 @@ interface Stall {
 }
 
 export const STALLS = [
+  // S3. Keep the gallery traffic lane at z=-45 clear in front of the display.
+  { id:'smith', district:'square', mark:[-20,5,-44], yaw:0, reach:2.22, shift:0, apron:.705, age:44, sex:0 },
   { id:'pang', district:'station', mark:[51.8,11,11.7], yaw:Math.PI, reach:1.69, shift:0, apron:.71, age:21, sex:1 },
   { id:'ho', district:'market', mark:[-70,6,51.4], yaw:-Math.PI/2, reach:1.64, shift:-1.13, apron:.7, age:52, sex:0 },
   { id:'fei', district:'steps', mark:[-80.6,0,84.3], yaw:Math.PI, reach:1.61, shift:.91, apron:.69, age:27, sex:1 },

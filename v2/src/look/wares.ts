@@ -241,13 +241,13 @@ export function shopFit(g: Geo, o: { wide: number; deep: number; c0: number; c1:
   if (trade === 'jars') {
     tins(0.8); jars(1.42); row(2.04, 0.4, (x, v, i) => (i % 2 ? tin(g, x, v, sz, 0.26, 0.3, r.pick(TINS)) : jar(g, x, v, sz, 0.13, 0.4, r.pick(GLAZE), light)));
     scale(g, c0 + 0.45, top, cz, light); for (let i = 0; i < 3; i++) jar(g, c1 - 0.3 - i * 0.3, top, cz - 0.05, 0.1, 0.3, r.pick(GLAZE), light);
-    if (cl > 2) tin(g, cm, top, cz, 0.3, 0.24, TINS[4]);
+    if (cl > 2) tin(g, cl >= 3.5 ? cm - .69 : cm, top, cz + .135, 0.3, 0.24, TINS[4]);
   } else if (trade === 'rice') {
     sacks(0.8); sacks(1.42); tins(2.04);
     // tubs of rice, beans and millet, a heap in each and its price on a stick
     const grains: RGB[] = [[0.62, 0.59, 0.5], [0.36, 0.09, 0.06], [0.6, 0.57, 0.48], [0.56, 0.42, 0.12], [0.2, 0.3, 0.1]], n = Math.max(2, Math.min(4, Math.floor((cl - 0.7) / 0.5)));
     for (let i = 0; i < n; i++) {
-      const x = c0 + 0.3 + i * 0.5;
+      const x = c0 + 0.3 + i * 0.5 + (cl >= 3.5 && i === n-1 ? .55 : 0);
       col(g, OLD).surf(S.timber).cyl(0.2, 0.22, 0.2, light ? 7 : 10, x, top, cz, 'y', false);
       col(g, grains[i % 5]).surf(S.paper).sphere(1, x, top + 0.2, cz, light ? 7 : 10, 3, 0.1, 0.21, 0.21);
       g.color(0.6, 0.55, 0.42).box(0.1, 0.07, 0.006, x, top + 0.42, cz - 0.05).color(0.2, 0.14, 0.08).surf(S.timber).box(0.012, 0.2, 0.012, x, top + 0.3, cz - 0.05, PY | NY);

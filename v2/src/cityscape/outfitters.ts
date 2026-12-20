@@ -1,6 +1,7 @@
 import * as T from 'three/webgpu';
 import type { Game } from '../game/game';
 import { districtShop } from '../chapter/vendors';
+import { CART, worktop } from '../look/worktop';
 import type { Vec } from '../core/hook';
 import { onStall, STALLS, type Counter } from '../places/stack/counters';
 import { Fittings as Geo, lettering, metalwork } from './fixtures';
@@ -8,6 +9,7 @@ import { Fittings as Geo, lettering, metalwork } from './fixtures';
 const ink=0x22232b, tin=0x96a09b, brass=0xde9d4b, ivory=0xf2dfb3, red=0xaf3424;
 const plank=0x814530, bronze=0x754124, copper=0xcd6845, forest=0x274e47;
 const paint={
+  smith:[0x31506d, '刀具打磨','SQUARE WORKSHOP','SMITH', '16'],
   pang: [0xb74622, '鐵路物資','RAILWAY SURPLUS','PANG', '09'],
   ho:   [0x225d65, '繩纜帆布','CORD & CANVAS','HO', '27'],
   fei:  [0x8e3028, '飛記鞋檔','BOOTS & REPAIRS','FEI', '18'],
@@ -82,9 +84,9 @@ function trolley(s:Counter,g:Geo) {
     g.hex(i%2?tone:ivory).at(i*.175,2.462,-.411,0,-.115).box(.174,.172,.03).pop();
   }
   // Cord for the hand-painted tin and an inspection light above the work.
-  g.hex(ink).drum(.009,.009,.4,5,-.874,1.819,.18);
-  g.hex(tone).drum(.126,.042,.088,10,-.874,1.616,.18);
-  g.hex(brass).drum(.13,.13,.019,10,-.874,1.572,.18);
+  g.hex(ink).drum(.009,.009,.179,5,-.922,1.93,.18);
+  g.hex(tone).drum(.126,.042,.088,10,-.922,1.837,.18);
+  g.hex(brass).drum(.13,.13,.019,10,-.922,1.793,.18);
 }
 
 function spool(g:Geo,x:number,y:number,z:number,r:number,color:number){
@@ -94,8 +96,40 @@ function spool(g:Geo,x:number,y:number,z:number,r:number,color:number){
   g.hex(ink).drum(.028,.028,.012,8,x,y+r*1.69+.013,z);
 }
 
+// Square's blade shop. A foot-powered grindstone with its water tray,
+// drive belt and unfinished blanks. The narrow hone is in front of the smith.
+function smith(g:Geo) {
+  g.hex(forest).box(.73,.101,.324,.592,1.035,-.102);
+  g.hex(copper).box(.67,.024,.307,.592,1.095,-.102);
+  for(const z of [-.245,.04]){
+    for (const side of [-1,1])g.at(.629+side*.078,1.216,z,0,0,side*.443).hex(ink).box(.059,.336,.046).pop();
+    g.hex(brass).drum(.054,.054,.059,10,.629,1.365,z,'z');
+  }
+  g.hex(0x756a5a).drum(.261,.261,.142,24,.629,1.365,-.106,'z');
+  g.hex(0xa39980).drum(.233,.233,.153,24,.629,1.365,-.106,'z');
+  g.hex(bronze).drum(.092,.092,.183,16,.629,1.365,-.106,'z');
+  g.hex(tin).drum(.025,.025,.45,9,.629,1.365,-.105,'z');
+  g.hex(ink).drum(.047,.047,.042,10,.629,1.365,.09,'z');
+  g.hex(bronze).drum(.085,.085,.056,12,.341,1.139,.09,'z');
+  for(const side of [-1,1])g.hex(ink).at(.485+side*.044,1.251-side*.046,.09,0,0,-.67+side*.10).box(.012,.371,.027).pop();
+  g.hex(brass).drum(.022,.022,.072,8,.341,1.139,.09,'z');
+  g.hex(bronze).box(.535,.058,.048,.481,1.959,-.266);
+  for(let i=0;i<4;i++){
+    const x=.25+i*.148;
+    g.hex(plank).drum(.021,.023,.137,7,x,1.879,-.217);
+    g.hex(brass).box(.083,.015,.059,x,1.811,-.217);
+    g.hex(tin).box(.061,.248,.021,x,1.681,-.217);
+    g.hex(0xe2e0d6).box(.013,.247,.013,x+.034,1.681,-.217);
+    g.hex(bronze).drum(.012,.012,.074,7,x,1.915,-.215,'z');
+  }
+  for(let i=0;i<3;i++){
+    g.hex([0x633924,0x99523c,0x43556d][i]).at(.193,1.007+.066*i,.217,.19-.04*i)
+      .box(.529,.06,.136).hex(brass).box(.054,.063,.139,.184).pop();
+  }
+}
+
 function pang(g:Geo){
-  for(const [x,r,c] of [[.51,.226,copper],[.849,.14,red],[-.869,.146,brass]])spool(g,x,.971,-.071,r,c);
+  for(const [x,r,c] of [[.51,.226,copper],[.849,.14,red],[-.869,.146,brass]])spool(g,x,.971,x < 0 ? .135 : -.071,r,c);
   // The striped rack is cut down from the railway's platform fence.
   g.hex(ink).box(.833,.566,.045,.603,1.618,-.306);
   for(let i=0;i<7;i++){
@@ -116,7 +150,7 @@ function ho(g:Geo){
       .hex(plank).drum(.056,.056,.042,9,0,h+.023)
       .hex(brass).drum(.098,.098,.033,12,0,.31).pop();
   }
-  for(let i=0;i<4;i++)g.hex([0xc25235,0x2b7e91,0xeece8b,0xcd7953][i]).at(-.818,1.017+.066*i,.008,.053*i).box(.422,.067,.451).hex(brass).box(.035,.068,.46,.114).pop();
+  for(let i=0;i<4;i++)g.hex([0xc25235,0x2b7e91,0xeece8b,0xcd7953][i]).at(-.818,1.017+.066*i,.124,.053*i).box(.422,.067,.451).hex(brass).box(.035,.068,.46,.114).pop();
   spool(g,.628,.972,.132,.158,ivory);spool(g,.251,.975,.117,.102,0xcd8158);
 }
 
@@ -133,7 +167,7 @@ function fei(g:Geo){
   g.hex(ink).drum(.102,.102,.057,14,.863,1.421,-.08,'x');
   for(const [i,x] of [-.879,-.693,-.142,.089].entries()){
     const leather=i<2?0x6a3427:0xab532e;
-    g.at(x,.982,.117,.129*i-.33)
+    g.at(x,.982,.167,.129*i-.33)
       .hex(ink).box(.146,.046,.322,0,.023,0)
       .hex(leather).box(.141,.074,.303,0,.082,0).box(.145,.194,.161,0,.149,-.079)
       .hex(brass).box(.148,.014,.165,0,.211,-.079);
@@ -182,11 +216,14 @@ function chow(g:Geo){
 
 function dress(scene:T.Scene,s:Counter,metal:T.Material,lit:T.Material,phone:boolean) {
   const root=new T.Group(),g=new Geo();
-  trolley(s,g); ({pang,ho,fei,fong,chow})[s.id](g);
+  trolley(s,g); ({smith,pang,ho,fei,fong,chow})[s.id](g);
+  g.at(-.54,CART.y,CART.z-s.apron);
+  worktop(g,s.id);
+  g.pop();
   const frame=metalwork(g,metal);
   frame.castShadow=!phone;
   const lamp=new Geo();
-  lamp.drum(.053,.07,.079,10,-.874,1.531,.18)
+  lamp.drum(.053,.07,.079,10,-.922,1.752,.18)
     .drum(.016,.016,1.489,6,.104,2.01,.315,'x');
   const pilot=metalwork(lamp,lit);
   root.add(frame,nameplate(s),pilot);

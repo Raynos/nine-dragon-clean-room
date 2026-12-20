@@ -95,7 +95,7 @@ function lives(d: District): PlaceLife {
       stop('rail-' + i, [x + p.sideZ * i * 8, y, z + p.sideX * i * 8], 'buy', Math.atan2(-p.sideX, -p.sideZ));
     }
   }
-  for (const k of ['board', 'shop']) stop(k + '-visit', point(d + '-' + k).at, 'buy', 0);
+  for (const k of ['board', 'shop']) stop(k + '-visit', point(d + '-' + k).at, 'buy', d === 'square' && k === 'shop' ? Math.PI : 0);
   for(const [i,[who,home,work,shelter]] of ROUNDS[d].entries()){
     stop('neighbour-'+i,world(home),'talk',i===0?1.48:-1.48,{
       who,group:'neighbours',routine:{

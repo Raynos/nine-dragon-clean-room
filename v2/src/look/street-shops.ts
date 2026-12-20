@@ -3,6 +3,7 @@
 import { Geo, S, V3, xform, type KitChunk, type Look } from './index';
 import type { Trade } from './street-plan';
 import { shopFit, type Trade as Stock } from './wares';
+import { HATCH, worktop } from './worktop';
 import { rng } from './rng';
 
 const FIT: Record<Trade, { sign: string; stock: Stock | null; paint: number; cool?: boolean }> = {
@@ -77,7 +78,7 @@ function repairShop(g: Geo, w: number, d: number, light: boolean): void {
   }
   radio(-1.56, 0.94, -0.32, 0x784134, 0.78);
   radio(0.14, 0.94, -0.42, 0xb28957, 0.62);
-  g.hex(0x494237).surf(S.bareMetal).tube([V3(-0.15, 1.25, -0.5), V3(-0.64, 1.81, -0.5)], 0.012, 4);
+  g.hex(0x494237).surf(S.bareMetal).tube([V3(0.33, 1.29, -0.5), V3(0.52, 1.84, -0.5)], 0.012, 4);
   for (let i = 0; i < 3; i++) {
     const x = -2.4 + i * 0.83;
     g.hex(i === 1 ? 0xae3825 : 0x242525).surf(S.rubber);
@@ -131,10 +132,17 @@ export function streetShop(look: Look, chunk: KitChunk, s: ShopSpace, Y: number,
       cz, top: 0.94, trade: fit.stock, seed: Math.abs(x * 0.31) % 1, light: phone });
     if (steam) {
       look.air.addSteam(wx(steam[0], steam[2]), base + steam[1], wz(steam[0], steam[2]), 0.64);
-      dumplings(g, cm + 0.39, cz, 0.94);
-      look.air.addSteam(wx(cm + 0.39, cz), base + 1.5, wz(cm + 0.39, cz), 0.48);
+      dumplings(g, cm + 0.65, cz + 0.095, 0.94);
+      look.air.addSteam(wx(cm - 0.104, cz - 0.17), base + 1.14, wz(cm - 0.104, cz - 0.17), 0.38);
     }
   } else repairShop(g, width, depth, phone);
+  if (id !== 'mei') {
+    g.at(cm, HATCH.y, cz - .86 + HATCH.z);
+    worktop(g, id);
+    g.pop();
+  }
+  // The underside of the actual counter lamp, in front of the operator.
+  light(cm + (id === 'noodles' ? .5 : 0), 2.29, cz + .02, 4.5, 2.35);
   for (const u of [-width * 0.26, 0, width * 0.26]) {
     pendant(g, u, 3.27, -1.75, 0.73, cold);
     light(u, 2.26, -1.58, 10, 4.6);

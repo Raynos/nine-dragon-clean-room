@@ -2,6 +2,7 @@
 // +x bears 65° and +z bears 155° on the site plan. The city's 225° sun is at
 // a local bearing of 250°, or [-.470, .866, .171] in these coordinates.
 import * as THREE from 'three/webgpu';
+import { onStall, STALLS } from '../places/stack/counters';
 import type { Look, LookOpts } from './index';
 import { DAY } from './day';
 import type { PlaceInput } from './place';
@@ -49,6 +50,12 @@ export function lightStreet(look: Look, sun: number): void {
   day.haze.value = 0.006;
   lamps.opening.gain.value = 0;
   lamps.gain.value = look.tier.name === 'phone' ? 0.77 : 0.71;
+  // The hood lights under the six hand-painted workshop signs. These share
+  // the resident light field and its existing budget of nearby lamps.
+  for (const s of STALLS) {
+    const cool = s.id === 'fong' || s.id === 'pang';
+    look.lamp({ ...onStall(s,-.26,.295,1.96), r: cool ? .65 : 1, g: cool ? .89 : .74, b: cool ? 1 : .45, power: 4.8, radius: 2.65 });
+  }
   lamps.daylight = { dir: day.sunDir.value.clone(), color: [...DAY.ground], k: sun, left: 0.36, city: true };
 }
 
