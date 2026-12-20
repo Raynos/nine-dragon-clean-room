@@ -10,7 +10,8 @@ export const SWITCH = {
   selector: [-73, -8, -33],
   liftId: 'switch-lift',
   liftStops: ['Feeder Room', 'Fan Gallery'],
-  liftBase: [-75.35, -8, -28.8],
+  // Above the static slab so a boarded rider stands on the lift collider.
+  liftBase: [-75.35, -7.92, -28.8],
   liftTop: [-75.35, -4.75, -28.8],
   westLip: [-71.5, -4.75, -28.8],
   fan: [-67.4, -8, -28.8],
