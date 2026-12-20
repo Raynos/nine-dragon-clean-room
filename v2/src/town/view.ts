@@ -362,7 +362,7 @@ export class TownView {
     const { st } = b, { group } = b.hero, riding = rides(f.job), walks = f.pace > 0.2 && b.age > 1 && !riding, every = !sight ? 12 : far > THIRD ? 3 : far > HALF ? 2 : 1;
     b.due += dt;
     Object.assign(st.pos, s.pos);
-    if (f.on && b.on) b.hero.anim.carried(b.on, f.on);
+    if (f.on && b.on) b.hero.carried(b.on, f.on);
     b.on = f.on ?? null;
     st.facing = s.facing;
     // (a body two frames old has to have been drawn up once: the cloth and the pose come from there)

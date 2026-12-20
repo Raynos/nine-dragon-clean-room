@@ -179,7 +179,9 @@ export class Score {
     const w = this.ways.get(who);
     if (!w) return { pos: live.hero.pos, v: 0 };
     const { at, v } = onWay(w, t), pos = this.world(at, live);
-    if (live.floor) pos.y = live.floor(pos);
+    // Aboard, world() already places the feet on the drawn car's slope. A
+    // physics ray would hit the next simulation tick or a platform beside it.
+    if (live.floor && !this.data.aboard) pos.y = live.floor(pos);
     return { pos, v };
   }
   /** does the scene itself say where this one is? (the hero, in a scene that leaves them to the player, it does not) */

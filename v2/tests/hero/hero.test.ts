@@ -48,8 +48,9 @@ describe('the animator', () => {
     const was = { L: at('L'), R: at('R') };
     for (let i = 1; i <= 240; i++) {
       const yaw = car.yaw + 0.008, to = { x: car.x + 0.33 * Math.sin(yaw), y: i * 0.01, z: car.z + 0.33 * Math.cos(yaw), yaw };
-      h.anim.carried(car, to); car = to; floor = to.y;
+      h.carried(car, to); car = to; floor = to.y;
       h.update(1 / 60, { ...st, pos: { x: car.x, y: car.y, z: car.z }, facing: 0.4 + yaw });
+      expect(h.group.position.y).toBeCloseTo(car.y, 6);
       expect([h.anim.feet.L.planted, h.anim.feet.R.planted]).toEqual([true, true]);
     }
     for (const s of ['L', 'R'] as const) at(s).forEach((v, i) => { expect(v).toBeCloseTo(was[s][i], 3); });

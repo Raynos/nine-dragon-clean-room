@@ -20,6 +20,7 @@ import { tradePieces } from './trades';
 import { COURIER_OUTFIT, SWORD, bracers, boots, coatUpper, hat, hood, sashBelt, scabbard, scarf, skirt, sleeves, swordGeo, trousers, type Outfit, type Wardrobe } from './garments';
 
 const _s = new THREE.Vector3(), _q = new THREE.Quaternion();
+type Deck = { x: number; y: number; z: number; yaw: number };
 
 /** The names create() gives its sockets. */
 export type SocketName = 'gripR' | 'gripL' | 'hook' | 'sheath' | 'back' | 'head';
@@ -119,6 +120,11 @@ export class Hero {
     if ((k > 0.02) !== (was > 0.02) || (k > 0.5) !== (was > 0.5)) for (const m of this.meshes) {
       if (m.name === 'eyeShade') m.visible = k <= 0.02; else if (this.shadows) m.castShadow = k <= 0.5;
     }
+  }
+  /** Carry the stair filter with both feet. Deck motion must not look like a step. */
+  carried(from: Deck, to: Deck) {
+    this.visY += to.y - from.y;
+    this.anim.carried(from, to);
   }
   /** it throws shadows at all (set false by whoever takes them away for good) */
   shadows = true;

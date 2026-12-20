@@ -21,6 +21,8 @@ it.each([[0, .13], [-Math.PI / 2, -.16], [.71, .11], [-1.31, 0]])(
     }, { take: () => 1, length: lengthOf, words: wordsOf });
     const live = {
       base: frame, grade: slope, aspect: 16 / 9,
+      // A moving platform's collider can be a tick ahead of its visible deck.
+      floor: ({ y }: { y: number }) => y + .08,
       hero: { pos: frame, facing: 0, vel: { x: 0, y: 0, z: 0 } },
     };
     const actor = score.actor('ling', 1, live);

@@ -56,7 +56,7 @@ export class CourierBody {
   /** beaten: for how long, and when he was let up again (s; -1: he is not, and was not) */
   private lain = -1; private up = Infinity;
   /** the car they were drawn in last, and where it was */
-  private car: { r: Ride; i: number; x: number; y: number; z: number; yaw: number } | null = null;
+  private car: { r: Ride; i: number; x: number; y: number; z: number; yaw: number; on?: ActorPose['on'] } | null = null;
   constructor(
     readonly body: Hero, private readonly hero: Mover, private readonly fight: Fight, private readonly rides: Rides, /** something overhead */ private readonly over: () => Vec | null,
     /** the talk on the screen, if there is one */ private readonly talking: () => Talking | null = () => null,
@@ -106,8 +106,12 @@ export class CourierBody {
     const r = this.rides.carrying, was = this.car;
     this.car = null;
     if (r) {
-      this.car = { r, i: r.aboard!, ...drawn(r.cars[r.aboard!], k) };
-      if (was?.r === r && was.i === r.aboard) this.body.anim.carried(was, this.car);
+      this.car = { r, i: r.aboard!, ...drawn(r.cars[r.aboard!], k), on: acted?.on };
+      if (was?.r === r && was.i === r.aboard) {
+        // Entering a gradient, the deck at either end rises before its centre.
+        if (was.on && this.car.on) this.body.carried(was.on, this.car.on);
+        else this.body.carried(was, this.car);
+      }
     }
     this.hurt += dt; this.wards = this.fight.fighter.parrying > 0 ? this.wards + dt : 0;
     const down = this.fight.fighter.down;

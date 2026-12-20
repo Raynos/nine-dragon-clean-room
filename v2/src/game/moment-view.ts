@@ -104,7 +104,7 @@ export class MomentView {
     if (him) {
       const { facing, pace } = him, p = g.moments.seenAt(him), on = him.on ? drawn(him.on, g.moments.k) : null, s = Math.sin(facing), c = Math.cos(facing), rise = dt > 0 ? clamp((p.y - this.was) / dt, -12, 12) : 0;
       this.was = p.y;
-      if (on && this.on) body.anim.carried(this.on, on);
+      if (on && this.on) body.carried(this.on, on);
       this.on = on;
       body.update(dt, { pos: p, facing, vel: { x: s * pace, y: him.grounded ? 0 : rise, z: c * pace }, grounded: him.grounded, mode: 'move', armed: false, lookAt: him.look, gaze: him.look, talk: 0 });
       for (const x of this.tails) x.draw(dt, new THREE.Vector3(p.x, p.y + 1.02, p.z), facing, pace, rise, this.t);
