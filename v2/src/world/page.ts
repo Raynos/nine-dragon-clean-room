@@ -39,7 +39,7 @@ import { onSettings, openSettings } from '../ui/settings';
 import { drawStops } from '../ui/stops';
 import { touchControls } from '../ui/touch';
 import { NO_SCENES, scenePage } from '../scene/page';
-import { cast, street } from '../town/game';
+import { cast, street, witnesses } from '../town/game';
 import { commuters } from '../chapter/passengers';
 import { orders } from '../town/tailoring';
 import { plans, settlers } from '../town/plans';
@@ -161,7 +161,14 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
     return all;
   };
   // (beside the cells and the first frames; the title waits for them too)
-  void town?.load(() => view.drawn(), folk().filter((f) => Math.hypot(f.pos.x - spawn.x, f.pos.y - spawn.y, f.pos.z - spawn.z) < 90));
+  const localCast = folk().filter((f) => Math.hypot(f.pos.x - spawn.x, f.pos.y - spawn.y, f.pos.z - spawn.z) < 90);
+  if (play?.game.chapter) {
+    const log = play.game.log;
+    const extras = log.flag('vein-open') ? ['hawk'] : log.flag('ward-open') ? ['tenant','visor','mask'] :
+      log.flag('steps-open') ? ['tenant','visor'] : log.flag('market-open') ? ['pole'] : log.flag('bounty') ? ['tenant','guard'] : [];
+    localCast.push(...witnesses(extras.filter(k=>!localCast.some(f=>f.key===k)),spawn));
+  }
+  void town?.load(() => view.drawn(), localCast);
   left = () => { sound.audio.suspend(); return play ? play.save() : false; };
   const own = { touch: input.touchSens, mouse: input.mouseSens };
   onSettings((s) => { input.touchSens = own.touch * s.turn; input.mouseSens = own.mouse * s.turn; input.invertY = s.invert; input.setKeys(s.keys); cam.shakes = s.shake; sound.audio.setVolumes(s); });

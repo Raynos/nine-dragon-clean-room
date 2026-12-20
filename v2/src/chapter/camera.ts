@@ -1,5 +1,6 @@
 // For the new city a person on camera has exactly the same clothes, hair and
 // position as a person on the street. The pose override lasts one drawn frame.
+import { witnesses } from '../town/game';
 import { Object3D } from 'three/webgpu';
 import type { Hero } from '../hero/hero';
 import type { Stage } from '../game/play';
@@ -88,9 +89,18 @@ export class ChapterScenes {
       this.s.lights?.focus(null);
       this.id = null;
       if (id !== 'arrival') g.sceneOver(id, seen);
+      if (seen) {
+        const next: Partial<Record<SceneId, string[]>> = {
+          'the-table': ['tenant','guard'], 'carriage-three': ['pole'], 'shutters-down': ['visor','tenant'],
+          'the-key-bowl': ['mask'], 'operating-light': ['hawk'],
+        };
+        if (next[id]) this.s.town?.view.prepare(witnesses(next[id]!, g.hero.pos));
+      }
       if (seen && id === 'the-table') p.prime([SLEEVE]);
       if (seen && id === 'seven-sleeve') p.prime([CHECK]);
       if (seen && id === 'carriage-three') p.prime([NEGATIVE_CUT, SHUTTERS_CUT, UNDER_SCALES]);
+      if (seen && id === 'under-the-scales') p.prime([EVICTION, MARKS]);
+      if (seen && id === 'wet-paint') p.prime([KNIFE, SHEET]);
       if (id === 'under-the-scales') g.fight.boss.hideVerdict(false);
     }
   }

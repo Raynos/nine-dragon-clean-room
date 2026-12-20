@@ -27,3 +27,10 @@ export function lettering(w: number, h: number, paint: (ctx: CanvasRenderingCont
   map.anisotropy = 4;
   return new T.MeshBasicMaterial({ map });
 }
+/** Fixture drawings dimension fittings about their centres, just like box().
+ * Geo.cyl itself starts at the base and grows along its positive axis. */
+export class Fittings extends Geo {
+  drum(r0:number,r1:number,h:number,n:number,x=0,y=0,z=0,axis:'x'|'y'|'z'='y',caps=true):this {
+    return this.cyl(r0,r1,h,n,x-(axis==='x'?h/2:0),y-(axis==='y'?h/2:0),z-(axis==='z'?h/2:0),axis,caps);
+  }
+}

@@ -5,8 +5,7 @@ import type { ScenePlayer } from '../scene/player';
 import type { Chapter } from '../chapter/chapter';
 import type { Vec } from '../core/hook';
 import { SQUARE_Y as Y } from '../ground/atlas';
-import { Geo } from '../look/geo';
-import { lettering, metalwork } from './fixtures';
+import { Fittings as Geo, lettering, metalwork } from './fixtures';
 
 const iron=0x1b282b, bronze=0xbc8e45, steel=0x999688, blue=0x184178, silk=0xe3d9b9;
 const red=0xb51c14, teal=0x195353, oak=0x713720;
@@ -17,22 +16,22 @@ function finish(g:Geo, metalness=.25) {
 }
 function bowl(g: Geo, x: number, y: number, z: number, soup:boolean) {
   g.at(x,y,z);
-  g.hex(blue).cyl(.079,.081,.014,24,0,.009);
-  g.hex(silk).cyl(.071,.168,.128,24,0,.077,0,'y',false);
-  g.hex(blue).cyl(.165,.172,.016,24,0,.143,0,'y',false);
-  g.hex(silk).cyl(.17,.172,.007,24,0,.154,0,'y',false);
+  g.hex(blue).drum(.079,.081,.014,24,0,.009);
+  g.hex(silk).drum(.071,.168,.128,24,0,.077,0,'y',false);
+  g.hex(blue).drum(.165,.172,.016,24,0,.143,0,'y',false);
+  g.hex(silk).drum(.17,.172,.007,24,0,.154,0,'y',false);
   for (let j=0;j<12;j++) {
     g.at(0,0,0,j*Math.PI/6).hex(blue).sphere(.014,0,.107,.141,8,5,.72,1,.27);
     for (const d of [-1,1]) g.hex(blue).sphere(.011,.019*d,.098,.135,6,5,.64,1,.26);
     g.pop();
   }
-  g.hex(soup?0x9f5c20:silk).cyl(.15,.15,.006,24,0,.117);
+  g.hex(soup?0x9f5c20:silk).drum(.15,.15,.006,24,0,.117);
   if (soup) {
     for(let i=0;i<21;i++) {
       const a=i*2.39,r=.027+.102*(i%6)/6;
       g.at(Math.sin(a)*r,.119,Math.cos(a)*r,a).hex(i%3 ? 0x428140 : 0xd2ac6f).box(.028,.007,.013).pop();
     }
-    for(const d of [-1,1])g.at(.124*d,0,-.046,d*.23,0,-d*.13).hex(oak).cyl(.005,.006,.446,8,0,.009,0,'z').pop();
+    for(const d of [-1,1])g.at(.124*d,0,-.046,d*.23,0,-d*.13).hex(oak).drum(.005,.006,.446,8,0,.009,0,'z').pop();
   }
   g.pop();
 }
@@ -41,7 +40,7 @@ function keyring(g:Geo,x:number,y:number,z:number,az:number,stock:number){
   g.hex(steel).tube(Array.from({length:21},(_,k)=>V(.029*Math.cos(k*Math.PI/10),0,.029*Math.sin(k*Math.PI/10))),.0027,5);
   for(const side of [-1,1]){
     g.at(side*.019,.003,.012,.43*side);
-    g.hex(side===1?bronze:stock).cyl(.018,.018,.006,9,0,0,.021);
+    g.hex(side===1?bronze:stock).drum(.018,.018,.006,9,0,0,.021);
     g.hex(bronze).box(.013,.007,.065,0,0,.063);
     for(let j=0;j<3;j++)g.hex(bronze).box(.014,.006,.005,-.008,.001,.088-.01*j);
     g.pop();
@@ -63,7 +62,7 @@ function gate() {
     g.at(.068,.929,.322*i,-.061*i);
     g.hex(silk).box(.427,.016,.217);g.hex(0xb8b090).box(.441,.012,.225,.01,-.009);
     for(let j=0;j<7;j++)g.hex(0x665946).box(.26,.003,.003,-.04,.009,.076-.026*j);
-    g.hex(red).cyl(.032,.032,.003,15,.154,.011,.045);g.pop();
+    g.hex(red).drum(.032,.032,.003,15,.154,.011,.045);g.pop();
   }
   bowl(g,.06,.922,0,false);
   keyring(g,.037,1.047,-.044,-1.14,steel);

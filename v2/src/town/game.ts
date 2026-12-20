@@ -44,6 +44,12 @@ const WHO: Readonly<Record<string, { sex: number; age: number; height?: number }
   lau: { sex: 0, age: 78 }, mrs: { sex: 1, age: 74 }, ping: { sex: 1, age: 33 }, guo: { sex: 0, age: 64 }, fei: { sex: 0, age: 65 }, bo: { sex: 0, age: 56 }, jun: { sex: 0, age: 48 },
   fong: { sex: 1, age: 43 }, tam: { sex: 0, age: 44 }, lan: { sex: 1, age: 34 }, dou: { sex: 0, age: 16, height: 1.12 },
 };
+/** The people who first appear in a shot have no everyday standing mark.
+ * Reserve their bodies while the player travels there, without placing a
+ * second person on the street. */
+export function witnesses(keys: readonly string[], pos: Vec): Figure[] {
+  return keys.map(key => ({ key, pos, facing:0, pace:0, ...WHO[key] }));
+}
 /** how tall they are, where it is said (m) */
 export const tallOf = (id: string, chapter = false): number | undefined =>
   !chapter && id === 'ling' ? undefined : WHO[id]?.height;

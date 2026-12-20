@@ -2,10 +2,9 @@
 // mass, branch and wind inputs the player actually used.
 import * as T from 'three/webgpu';
 import type { Vec } from '../core/hook';
-import { Geo } from '../look/geo';
 import type { Kite } from '../chapter/kite';
 import { KITE } from '../places/stack/kite';
-import { lettering, metalwork } from './fixtures';
+import { Fittings as Geo, lettering, metalwork } from './fixtures';
 
 const ink = 0x172629, satin = 0xbb261b, brass = 0xcb923c, stone = 0xb8ab86;
 const paper = 0xf4da9c, leaf = 0x11655a, wood = 0x75351c;
@@ -28,10 +27,10 @@ function plaque(s: string, w: number, h: number, dye = '#0e4543', font = 94) {
 }
 function weight(i: number, n: number) {
   const g = new Geo(), r = .135 + n * .012, h = .19 + n * .028;
-  g.hex(ink).cyl(r,r*1.04,.054,16,0,.027);
-  g.hex(brass).cyl(r * .84,r,h,16,0,h/2+.04);
-  g.hex(wood).cyl(r*.865,r*.89,.074,16,0,h+.032);
-  g.hex(paper).cyl(r*.74,r*.75,.029,16,0,h+.084);
+  g.hex(ink).drum(r,r*1.04,.054,16,0,.027);
+  g.hex(brass).drum(r * .84,r,h,16,0,h/2+.04);
+  g.hex(wood).drum(r*.865,r*.89,.074,16,0,h+.032);
+  g.hex(paper).drum(r*.74,r*.75,.029,16,0,h+.084);
   g.hex(i & 1 ? leaf : satin).tube(Array.from({length:13},(_,j)=> V(.087*Math.cos(j*Math.PI/12),h+.068+.11*Math.sin(j*Math.PI/12),0)),.018);
   for(let j=0;j<n;j++) g.at(0,0,0,(j-(n-1)/2)*.27).hex(ink).box(.023,.09,.018,0,h/2+.04,r*.93).pop();
   const obj = new T.Group();
@@ -47,7 +46,7 @@ function pan(short: boolean) {
   for (const s of [-1,1]) {
     g.hex(brass).box(.046,.099,2,.837*s,-.015);
     g.hex(brass).box(1.72,.1,.053,0,-.015,s*.978);
-    for (const side of [-1,1]) g.hex(stone).cyl(.035,.037,.079,8,side*.778,.01,s*.905);
+    for (const side of [-1,1]) g.hex(stone).drum(.035,.037,.079,8,side*.778,.01,s*.905);
   }
   const name=P(plaque(short ? '短  ·  ×2' : '長  ·  ×4',1.25,.4,short?'#9b2317':'#105a50'),0,.019,0,-Math.PI/2);
   name.rotation.order = 'YXZ'; name.rotation.x = -Math.PI/2;
@@ -91,16 +90,16 @@ function bench() {
   for (const s of [-1,1]) {
     g.hex(ink).box(1.72,.08,.81,.42,.041,s*.9);
     for (const xx of [0,.84]) {
-      g.hex(brass).cyl(.325,.325,.037,16,xx,.087,s*.9);
-      g.hex(wood).cyl(.292,.292,.041,16,xx,.092,s*.9);
+      g.hex(brass).drum(.325,.325,.037,16,xx,.087,s*.9);
+      g.hex(wood).drum(.292,.292,.041,16,xx,.092,s*.9);
     }
     const j=2.8;
     g.hex(wood).post(.16,3.18,.166,j,0,3.11*s);
-    for (const l of [.3,1.83,2.49,2.81]) g.hex(brass).cyl(.13,.13,.078,12,j,l,s*3.11);
+    for (const l of [.3,1.83,2.49,2.81]) g.hex(brass).drum(.13,.13,.078,12,j,l,s*3.11);
     g.hex(ink).box(.33,.1,.33,j,.045,s*3.11);
     g.hex(leaf).box(.26,.16,.23,j,3.16,s*3.11);
     for (let k=0;k<6;k++) {
-      g.hex(k%2 ? satin : brass).cyl(.06,.06,.43,10,j-.035,3.1, (k%2===0 ? 1 : -1)*(.55+Math.floor(k/2)*.62),'z');
+      g.hex(k%2 ? satin : brass).drum(.06,.06,.43,10,j-.035,3.1, (k%2===0 ? 1 : -1)*(.55+Math.floor(k/2)*.62),'z');
     }
   }
   g.hex(wood).box(.115,.112,6.96,2.8,3.12);
@@ -135,7 +134,7 @@ function deck() {
   for(let i=0;i<13;i++) g.hex(i===0||i===12 ? leaf : i%2 ? 0xc8391f : 0xa42216).box(.22,.066,4.28,(i-6)*.222,-.033);
   for(const i of [-1,1]){
     for (const d of [1.38,1.50]) g.hex(paper).box(2.85,.016,.061,0,.002,i*d);
-    for (const j of [-1,1]) g.hex(brass).cyl(.072,.08,.214,8,1.36*j,-.044,i*2.04);
+    for (const j of [-1,1]) g.hex(brass).drum(.072,.08,.214,8,1.36*j,-.044,i*2.04);
     for(let k=0;k<12;k++)g.hex(k%2 ? satin:brass).box(.223,.3,.062,(k-5.5)*.237,-.176,i*2.12);
   }
   for(let i=0;i<4;i++) g.at(0,0,0,i*Math.PI/2).hex(paper).box(.087,.018,1.44,.7,.005).pop();
@@ -149,16 +148,16 @@ function reel() {
   for(const s of [-1,1]) {
     g.hex(ink).box(.19,.98,.24,.258*s,.49);
     g.hex(stone).box(.26,.09,.72,.258*s,.054);
-    g.hex(brass).cyl(.303,.303,.06,20,.27*s,1.09,0,'x');
-    g.hex(ink).cyl(.085,.085,.126,10,.3*s,1.09,0,'x');
+    g.hex(brass).drum(.303,.303,.06,20,.27*s,1.09,0,'x');
+    g.hex(ink).drum(.085,.085,.126,10,.3*s,1.09,0,'x');
   }
-  g.hex(satin).cyl(.21,.21,.53,20,0,1.09,0,'x');
-  for(let j=-5;j<=5;j++)g.hex(j%2 ? brass : 0xcc5026).cyl(.219,.219,.014,20,j*.042,1.09,0,'x');
+  g.hex(satin).drum(.21,.21,.53,20,0,1.09,0,'x');
+  for(let j=-5;j<=5;j++)g.hex(j%2 ? brass : 0xcc5026).drum(.219,.219,.014,20,j*.042,1.09,0,'x');
   g.hex(wood).box(.08,.51,.08,.358,.88,0);
-  g.hex(brass).cyl(.066,.066,.28,10,.495,.65,0,'x');
+  g.hex(brass).drum(.066,.066,.28,10,.495,.65,0,'x');
   const pad = KITE.roof;
-  g.hex(brass).cyl(.55,.56,.05,28,pad.x-x,.034,pad.z-z);
-  g.hex(leaf).cyl(.512,.512,.055,28,pad.x-x,.042,pad.z-z);
+  g.hex(brass).drum(.55,.56,.05,28,pad.x-x,.034,pad.z-z);
+  g.hex(leaf).drum(.512,.512,.055,28,pad.x-x,.042,pad.z-z);
   const mark=plaque('取 景',.73,.365);
   mark.rotation.x = -Math.PI/2; mark.rotation.z = Math.PI;
   obj.add(build(g),P(mark,pad.x-x,.075,pad.z-z));

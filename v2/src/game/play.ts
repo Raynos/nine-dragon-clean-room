@@ -220,7 +220,7 @@ export class Play {
     this.scales = this.game.chapter && new Scales(scene, this.game.chapter.market);
     this.market = this.game.chapter && new Market(scene, phone);
     this.steps = this.game.chapter && new Steps(scene, phone);
-    this.theatre = this.game.chapter && new Theatre(scene, this.game.chapter);
+    this.theatre = this.game.chapter && new Theatre(scene, this.game.chapter, s.lights?.look.lamps);
     this.tenants = this.game.chapter && new Tenants(scene, this.game.chapter);
     this.ward = this.game.chapter && new Ward(scene, phone);
     this.kites = this.game.chapter && new WindLine(scene, this.game.chapter.kite);

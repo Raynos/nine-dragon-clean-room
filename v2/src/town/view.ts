@@ -171,6 +171,9 @@ export class TownView {
   private queue: Promise<void> = Promise.resolve();
   private turn(): Promise<void> { return (this.queue = this.queue.then(() => new Promise((go) => { if (this.playing) requestAnimationFrame(() => requestAnimationFrame(() => go())); else setTimeout(go); }))); }
   private readonly asked = new Set<string>();
+  prepare(cast: readonly Figure[]): void {
+    for (const f of cast) if (!this.asked.has(f.key)) void this.theirs(f);
+  }
   /** somebody of the quests' gets a body of their own */
   private async theirs(f: Figure): Promise<void> {
     if (this.asked.has(f.key)) return;
