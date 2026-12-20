@@ -49,23 +49,37 @@ export function handoff(id: SceneId, t: number, score: Score, now: Map<string, A
     hero.seat = .499;
     const fist = patient ? ease(clamp(when('fong.pulse') - 1.2, -when('fong.burn'))) : 0;
     hero.contact = {
-      left: palm(-.062, 1.014, -.025, [.48, .03, -.88], [.4, .92, .14]),
-      right: point(.093, 1.042, .282), weight: 1, lean: .28, curl: .14 + .71 * fist,
+      left: palm(-.033, 1.062, -.011, [.48, .03, -.88], [-.81, -.58, -.41]),
+      right: point(.193, 1.035, .256), weight: 1, lean: .28, curl: .14 + .71 * fist,
     };
     const lift = patient ? when('fong.light', true) : when('ling.ink');
     const hold = ease(clamp(1 - lift * 1.54));
     if (hold) fong.contact = {
-      left: palm(-.046, 1.091, .021, [.11, -.41, .91], [.77, .56, .06]),
+      left: palm(-.047, 1.103, .047, [.12, -.47, .89], [.84, .56, .08]),
       right: palm(-.166, 1.06, -.032, [.74, -.15, .69], [-.41, .82, .32]),
-      lean: .61, bow: .15, weight: hold, curl: .44,
+      lean: .61, bow: .15, tilt: -.22, weight: hold, curl: .44,
     };
-    if (!patient) {
+    if (patient) {
+      // Ling checks the switch before she turns toward the foot of the ward.
+      const press = ease(clamp((lift + .19) * 2.06, (.34 - when('ling.switch', true)) * 2.1));
+      if (press) ling.contact = {
+        right: palm(1.433, 1.321, -.415, [.44, .03, -.89], [.85, .22, .4]),
+        left: point(1.226, .991, -.244), weight: press, lean: .43, curl: .25,
+      };
+    } else {
       const touch = ease(clamp((lift + .63) * 1.93));
       if (touch) {
-        const y = .99 + .35 * ease(clamp(lift * 1.27));
+        // The carbon starts flat on the bench and pivots up to face the lamp.
+        const up = ease(clamp(lift * 1.27)), angle = Math.PI / 2 * up;
+        const y = .99 + .35 * up;
+        const edge = (x: number, d: number, fingers: Axis, back: Axis) => {
+          const z = d * Math.cos(angle);
+          return palm(.31 + x - .06 * z, y - d * Math.sin(angle) + .008 * (1 - up),
+            -.089 + z + .06 * x, fingers, back, true);
+        };
         ling.contact = {
-          right: palm(.448, y - .048, -.089, [-1, .08, .2], [.23, .24, .93], true),
-          left: palm(.422, y - .184, -.089, [-.89, .15, -.42], [.28, .21, -.92], true),
+          right: edge(.139, .043, [-1, .08, .2], [.23, 1 - .76 * up, .93 * up]),
+          left: edge(.119, .18, [-.89, .15, -.42], [.28, 1 - .79 * up, -.92 * up]),
           lean: .39, weight: touch, curl: .76,
         };
       }
