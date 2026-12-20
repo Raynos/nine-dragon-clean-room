@@ -1,13 +1,17 @@
 // The baked mouth tracks, read through the Courier's own face rig: what matters is where the lips end up.
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { line, LINES, spoken, type LineId } from '../../src/audio/voices/lines';
-import { lengthOf, mouthTrack, recorded, takesOf } from '../../src/audio/voices/files';
+import { lengthOf, recorded, takesOf } from '../../src/audio/voices/files';
 import { Face } from '../../src/hero/anim/face';
 import { MORPHS } from '../../src/hero/head';
 import { rng } from '../../src/hero/rng';
 import { MOUTH, mouthAt, mouthPose, type MouthTrack } from '../../src/scene/mouth';
 
-const all = await Promise.all((Object.keys(LINES) as LineId[]).filter(recorded).flatMap((id) => Array.from({ length: takesOf(id) }, (_, i) => mouthTrack(id, i + 1).then((track) => ({ id, take: i + 1, track })))));
+const all = (Object.keys(LINES) as LineId[]).filter(recorded).flatMap((id) => Array.from({ length: takesOf(id) }, (_, i) => {
+  const take = i + 1, file = new URL(`../../src/audio/voices/tracks/${id}.${take}.json`, import.meta.url);
+  return { id, take, track: JSON.parse(readFileSync(file, 'utf8')) as MouthTrack };
+}));
 const PRESS = MOUTH.indexOf('press') + 1, weight = (f: Face, m: (typeof MORPHS)[number]) => f.weights[MORPHS.indexOf(m)];
 
 /** the rig's lips and jaw all through a clip, at a frame rate */

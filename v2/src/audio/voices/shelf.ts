@@ -10,7 +10,7 @@ export type TakeKey = `${LineId}.${number}`;
 /** where clips come from: files beside the game, or a fake in a test */
 export interface VoiceSource {
   clip(key: string, stop: AbortSignal): Promise<ArrayBuffer>;
-  track(key: string): Promise<MouthTrack>;
+  track(key: string, stop?: AbortSignal): Promise<MouthTrack>;
 }
 export interface Voiced {
   buf: AudioBuffer | null;
@@ -88,12 +88,17 @@ export class Shelf {
     this.slots.set(key, s);
     const failed = (what: string) => (e: unknown) => { if (!s.stop.signal.aborted) this.failures.push(`${key} ${what}: ${(e as Error)?.message ?? e}`); return null; };
     // apart: a mouth without its sound still moves, and a sound without its mouth is still heard
-    const ahead = this.ahead.includes(key);
+    const ahead = this.ahead.includes(key), file = this.file(key);
     // (unpacking takes the bytes away, so a file to be kept is copied)
-    const clip = this.file(key).got.then((b) => { if (!ahead) this.files.delete(key); return s.stop.signal.aborted ? null : this.unpack(ahead ? b.slice(0) : b); }).catch(failed('clip'));
-    void Promise.all([clip, this.from.track(key).catch(failed('track'))]).then(([buf, track]) => {
+    const clip = file.got.then((b) => {
+      if (!ahead && this.files.get(key) === file) this.files.delete(key);
+      return s.stop.signal.aborted ? null : this.unpack(ahead ? b.slice(0) : b);
+    }).catch(failed('clip')).then((buf) => { s.buf = buf; });
+    const mouth = this.from.track(key, s.stop.signal).catch(failed('track')).then((track) => { s.track = track; });
+    void Promise.all([clip, mouth]).then(() => {
       if (this.slots.get(key) !== s) return; // let go meanwhile
-      s.buf = buf; s.track = track; s.heard = buf && !track ? analyseSpeech(buf.getChannelData(0), buf.sampleRate) : null; s.done = true;
+      s.heard = s.buf && !s.track ? analyseSpeech(s.buf.getChannelData(0), s.buf.sampleRate) : null;
+      s.done = true;
       this.trim();
     });
   }

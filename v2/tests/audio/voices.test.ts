@@ -1,13 +1,52 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { AudioEngine } from '../../src/audio/engine';
 import { linesAhead, linesIn } from '../../src/audio/voices/ahead';
-import { lengthOf, recorded, wordsOf } from '../../src/audio/voices/files';
+import { files, lengthOf, recorded, wordsOf } from '../../src/audio/voices/files';
 import { guessLength, line, LINES, spoken, SPEAKERS, subtitleOf, type LineId } from '../../src/audio/voices/lines';
 import { Shelf } from '../../src/audio/voices/shelf';
 import stamps from '../../src/audio/voices/stamps.json';
 import { Teller } from '../../src/audio/voices/teller';
 
 const ids = Object.keys(LINES) as LineId[];
+
+describe('fetching the takes', () => {
+  afterEach(() => { vi.unstubAllGlobals(); vi.useRealTimers(); });
+
+  it('recovers a lost mouth request without changing its words or keyframes', async () => {
+    const track = { length: 1, keys: [[0, 22, 0, 0, 0, 0, 0, 0, 0]], words: [.2] };
+    const fetch = vi.fn<typeof globalThis.fetch>().mockRejectedValueOnce(new TypeError('network error')).mockResolvedValueOnce(Response.json(track));
+    vi.stubGlobal('fetch', fetch);
+    expect(await files.track('you.whole-day.1')).toEqual(track);
+    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(fetch.mock.calls[0][0]).toMatch(/mouths\/[^/]+\/you\.whole-day\.1\.json$/);
+    expect(fetch.mock.calls.map(([, init]) => init?.cache)).toEqual(['default', 'reload']);
+  });
+
+  it('cancels a mouth request without retrying after the line is dropped', async () => {
+    const fetch = vi.fn<typeof globalThis.fetch>((_, init) => new Promise((_, reject) => {
+      const signal = init?.signal;
+      signal?.addEventListener('abort', () => reject(signal.reason), { once: true });
+    }));
+    vi.stubGlobal('fetch', fetch);
+    const stop = new AbortController(), result = files.track('you.whole-day.1', stop.signal);
+    stop.abort(new Error('line dropped'));
+    await expect(result).rejects.toThrow('line dropped');
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+
+  it('retires a stalled transfer and retries the voice file', async () => {
+    vi.useFakeTimers();
+    const fetch = vi.fn<typeof globalThis.fetch>().mockImplementationOnce((_, init) => new Promise((_, reject) => {
+      const signal = init?.signal;
+      signal?.addEventListener('abort', () => reject(signal.reason), { once: true });
+    })).mockResolvedValueOnce(new Response(new Uint8Array([1, 2, 3])));
+    vi.stubGlobal('fetch', fetch);
+    const result = files.clip('you.whole-day.1', new AbortController().signal);
+    await vi.advanceTimersByTimeAsync(4000);
+    expect(new Uint8Array(await result)).toEqual(new Uint8Array([1, 2, 3]));
+    expect(fetch).toHaveBeenCalledTimes(2);
+  });
+});
 
 describe('the lines', () => {
   it('every one has a speaker, two takes, and both are recorded, timed and stamped', () => {

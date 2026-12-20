@@ -150,3 +150,20 @@ The startup probe pressed New game and Continue, held the opening skip on a fres
 | Phone-sized Chrome | 5.0–6.9 s / 7.3–9.4 s | 5.1–5.5 s / 5.8–6.3 s |
 
 The startup trace found the main-thread shader and render work dominated readiness. Overlapping the opening fetch with renderer initialization and staging colliders during dressing failed to produce a repeatable improvement in reversed runs. That experiment was removed. The retained normal-matrix cache reduced the median time for 330,000 generated mesh vertices from 21.8 ms to 20.8 ms, with identical positions, normals, colors, face coordinates and indices.
+
+## Voice delivery and title startup
+
+The game fetches baked mouth tracks as JSON from a versioned directory. The packaged build carries the directory name and the existing dialogue timing data. A failed or stalled transfer gets one fresh HTTP request while the line is still wanted. A decoded voice becomes available as soon as it arrives, and its baked expression takes effect when the track arrives. Missing tracks keep the existing voice-derived mouth animation.
+
+A production phone-tier run deliberately interrupted the first request for `you.whole-day.1`. The second request recovered all 28 keyframes and six word cues for the 3.622 s take and the matching audio was available. The shelf recorded zero failures for the restored line. All 1,586 shipped tracks match the source byte for byte. The focused audio and scene suite passed 1,658 tests.
+
+Two local production builds from the same source snapshot at `a0c8558a` differed only in the voice delivery code. The eager voice module fell from 505,387 to 320,079 bytes, or from 130,005 to 107,503 bytes with matched gzip settings. The build replaced all 1,586 dynamic JavaScript track modules with 1,586 on-demand JSON files.
+
+Both cold browser runs reached the title with 126 requests. Decoded JavaScript through title fell by 197,214 bytes, and transferred bytes fell by 25,851 bytes on both profiles. The cold results below include readiness, a click on Continue and at least 0.7 m of ordinary movement.
+
+| Profile | Before cold title / movement | After cold title / movement | Before warm title / movement | After warm title / movement |
+|---|---:|---:|---:|---:|
+| Chrome desktop WebGPU, 1440×900 | 7.65 s / 9.01 s | 6.55 s / 7.78 s | 6.77 s / 7.86 s | 6.58 s / 7.65 s |
+| Chrome phone-tier WebGL2, 402×874 | 10.17 s / 11.03 s | 6.24 s / 7.08 s | 5.17 s / 5.78 s | 5.47 s / 6.03 s |
+
+Each profile has one cold and one warm sample per build on the same Mac in headless Chrome 157. The movement times include renderer and shader work. The byte and request counts are the direct delivery measurements. Repeat the timing comparison with the first Dead Drop checkpoint from the journey exporter, a fresh browser context for cold, and a fresh navigation in the same context for warm. Read `performance.now()` and resource timing at `nine-dragon:ready`, click Continue and sample when the Courier has moved 0.7 m. [Campaign save exporter](STABILITY.md)

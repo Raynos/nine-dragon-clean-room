@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { FacePose } from '../../src/hero/anim/face';
 import { sampleMouth } from '../../src/hero/anim/lipsync';
 import { Shelf, type VoiceSource } from '../../src/audio/voices/shelf';
+import type { MouthTrack } from '../../src/scene/mouth';
 
 /** clips of ten seconds that arrive when told to */
 function source() {
@@ -71,6 +72,21 @@ describe('the voice shelf', () => {
     await s.come('a'); await s.come('b');
     for (let i = 0; i < 9; i++) { shelf.want([`t${i}`], 'teller'); await s.come(`t${i}`); }
     expect(shelf.get('a')!.buf).not.toBeNull();
+  });
+  it('makes a decoded clip audible while its mouth track is still arriving', async () => {
+    const s = source();
+    let finish!: (track: MouthTrack) => void;
+    const waiting = new Promise<MouthTrack>(resolve => { finish = resolve; });
+    const shelf = new Shelf({ ...s.from, track: () => waiting }, unpack);
+    shelf.want(['a']);
+    await s.come('a');
+    expect(shelf.get('a')).toMatchObject({ buf: { duration: 10 }, track: null, heard: null });
+    expect(shelf.ready('a')).toBe(false);
+    const track = { length: 10, keys: [], words: [.1] };
+    finish(track);
+    await new Promise(resolve => setTimeout(resolve));
+    expect(shelf.get('a')!.track).toEqual(track);
+    expect(shelf.ready('a')).toBe(true);
   });
   it('a clip with no baked track gets its mouth from its sound: open in the voice, shut in the quiet', async () => {
     const s = source(), rate = 22050, pcm = new Float32Array(rate * 2);
