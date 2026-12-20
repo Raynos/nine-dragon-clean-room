@@ -1,9 +1,9 @@
-// Both freight lifts use the existing kinematic body and the viewer's own
+// The freight lifts use the existing kinematic body and the viewer's own
 // interpolation. The gate meshes have the same indices as the door boxes.
 import * as THREE from 'three/webgpu';
 import { Geo, S, V3 } from '../look/geo';
 import { abs, attribute, float, min, mix, normalWorldGeometry, smoothstep, step, vec3 } from '../look/tsl';
-import type { RideSpec } from '../core/rides';
+import type { RideSpec, RideStop } from '../core/rides';
 
 export const STEEL = 0x414d4f, LINEN = 0xeadcbb, OXIDE = 0x993820;
 export const AMBER = 0xe4a338, JADE = 0x20716d, TIMBER = 0x876242;
@@ -97,9 +97,29 @@ function rigging(g: Geo, phone: boolean, ring: readonly [number, number, number]
 }
 
 const BRASS = 0xbd8646;
+export function landingGrilles(scene: THREE.Scene, spec: RideSpec, stop: RideStop) {
+  if (spec.id !== 'archive-pipe-lift') return null;
+  const m = workshopMetal();
+  return stop.gates?.map((box) => {
+    const frame = new Geo(), w = box.hz * 2, h = box.hy * 2;
+    gate(frame, 0, 0, w, h, false, JADE);
+    for (const y of [.492, 1.151, 2.611]) frame.hex(AMBER).box(.121,.091,w,0,y,0);
+    for (const d of BOTH) {
+      frame.hex(STEEL).box(.139,.346,w/2,0,.229,d * w/4);
+      frame.hex(BRASS).box(.139,.457,.319,0,1.346,d*.192);
+      frame.hex(STEEL).box(.153,.349,.069,0,1.346,d*.171);
+    }
+    const mesh = new THREE.Mesh(frame.build(), m);
+    mesh.position.set(box.x, box.y - box.hy, box.z);
+    scene.add(mesh);
+    return mesh;
+  });
+}
+
 export function hoist(spec: RideSpec, phone: boolean) {
-  if (!('hoist' in spec)) return null;
-  const ring = spec.hoist as readonly [number, number, number] | null;
+  const archive = spec.id === 'archive-pipe-lift';
+  if (!('hoist' in spec) && !archive) return null;
+  const ring = 'hoist' in spec ? spec.hoist as readonly [number, number, number] | null : null;
   const laundry = !!ring, paint = laundry ? JADE : AMBER;
   const frame = new Geo(), { hx, hz } = spec.car;
   frame.hex(STEEL).box(2 * hx, 0.16, 2 * hz, 0, -0.13, 0);
@@ -113,7 +133,13 @@ export function hoist(spec: RideSpec, phone: boolean) {
   }
   for (const b of spec.car.boxes.slice(1)) gate(frame, b.x, b.z, Math.max(b.hx, b.hz) * 2, b.hy * 2, b.hx > b.hz, paint);
   if (ring) rigging(frame, phone, ring);
-  else for (const d of BOTH) {
+  else if (archive) for (const d of BOTH) {
+    frame.hex(STEEL).post(.141, 2.358, .131, hx - .076, 0, d * (hz - .071));
+    frame.hex(AMBER).box(.219, .524, .274, hx - .128, 1.563, d * (hz - .143));
+    frame.hex(BRASS).box(.143, .113, 2.471, hx - .087, 2.31);
+    frame.surf(S.emissive).color(.221, 2.168, 1.571)
+      .box(.039, .343, .114, hx - .247, 1.564, d * (hz - .143)).surf(S.concrete);
+  } else for (const d of BOTH) {
     frame.hex(STEEL).post(0.14, 2.19, 0.15, -1.68, 0, d * 1.48);
     frame.hex(AMBER).box(0.21, 0.28, 0.25, -1.69, 1.85, d * 1.48);
     frame.surf(S.emissive).color(0.33, 2.23, 1.46).box(0.06, 0.86, 0.071, -1.59, 1.26, d * 1.48).surf(S.concrete);

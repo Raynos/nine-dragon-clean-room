@@ -2,6 +2,7 @@
 // works a level below the Water Gate. Coordinates are in Square-local metres.
 import { SQUARE_Y as F, world } from '../../ground/atlas';
 import type { Build } from '../build';
+import { archiveFittings } from './archive-fittings';
 import { awning, flats, line, pendant, pipes, shop, sign, stall, supper, X, Z } from './streets';
 
 export const WARD_POWER = [
@@ -106,4 +107,5 @@ export function ward(b: Build) {
   waterGate(b);
   dentist(b);
   noodleCourt(b);
+  archiveFittings(b);
 }

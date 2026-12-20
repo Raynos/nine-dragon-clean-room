@@ -10,7 +10,7 @@ import type { PlaceGeo, Tone } from '../core/place';
 import type { Rides } from '../core/rides';
 import { trainCar } from './train';
 import { stackLine } from '../cityscape/rail';
-import { hoist } from '../cityscape/hoist';
+import { hoist, landingGrilles } from '../cityscape/hoist';
 import { M } from '../metrics';
 import type { Tier } from './tier';
 
@@ -173,7 +173,7 @@ export class View {
       boxes(g, r.spec.car.boxes, deck);
       return { g, doors: boxes(g, r.spec.car.doors, shut) };
     }));
-    this.gates = rides.rides.map((r) => r.spec.stops.map((st) => boxes(s, st.gates ?? [], shut)));
+    this.gates = rides.rides.map((r) => r.spec.stops.map((st) => landingGrilles(s, r.spec, st) ?? boxes(s, st.gates ?? [], shut)));
 
     const cloth = new THREE.MeshStandardNodeMaterial({ color: 0x2c4272, roughness: 0.7 }), red = new THREE.MeshStandardNodeMaterial({ color: 0xc2402c, roughness: 0.6 });
     const body = new THREE.Mesh(new THREE.CapsuleGeometry(M.bodyRadius, 2 * M.bodyHalfHeight, 8, 24), cloth);
