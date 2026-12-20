@@ -13,6 +13,7 @@ export const ESCAPE = {
   worksTop: at([-19, -35, 47]),
   upperStair: at([43, -35, 46]),
   han: at([-88.2, 1.75, 57.2]),
+  clothWay: at([-88, 5, 17.5]),
   chalk: at([-84.4, 0, -29.2]),
   chalkWay: at([-45.5, 11, -18]),
   chalkRoof: at([-19.5, 11, -18]),

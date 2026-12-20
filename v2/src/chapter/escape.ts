@@ -123,6 +123,9 @@ export class Escape {
     if (phase === 'market' && this.han === 'threat' && dist(g.hero.pos, ESCAPE.han) < 16) {
       return { at: fights.han.at, text: 'Clear Han’s shutter or take the market stair' };
     }
+    if (phase === 'market' && Math.abs(g.hero.pos.x - ESCAPE.han.x) < 4.5 && g.hero.pos.z > 22) {
+      return { at: ESCAPE.clothWay, text: 'Follow Cloth Way to Gate Hall' };
+    }
     if (phase === 'square' && g.log.flag('escape-chalk')) {
       if (g.hero.pos.y > 257 && g.hero.pos.x < -21) return { at: ESCAPE.chalkRoof, text: 'Cross the roof and glide down towards the station' };
       if (g.hero.pos.x < ESCAPE.chalkWay.x - 2.5) return { at: ESCAPE.chalkWay, text: 'Follow Mei’s chalk up the rooftops' };
