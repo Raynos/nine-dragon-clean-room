@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T22:50:20.080815+00:00",
+  "updated": "2026-12-20T22:52:12.604216+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -7138,10 +7138,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "audit related native kit; remaster or extend; first-pass authored prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/street-facade",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kingfisher-court-balcony-grille-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/street-facade"
+      ]
     },
     {
       "id": "street-architecture.security-grille",
@@ -11606,10 +11609,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "Newly discovered distinct authored production target; first-pass prototype, not quality approved",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/family-lounge",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moon-jar-family-cupboard-v2",
       "preview": null,
-      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim."
+      "acceptance": "Editable original source; metric bounds and placement; actual multi-angle render; LOD/visual review; no integration claim.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/family-lounge"
+      ]
     },
     {
       "id": "family-lounge.framed-family-shrine-shelf",
@@ -27189,6 +27195,26 @@
   ],
   "packs": [
     {
+      "name": "Moon Jar · animated domestic family cupboard V2",
+      "desc": "Existing open family cupboard isolated at 2,504 old triangles without cutting the adjoining media console. New glazed hutch with original kingfisher/plum plates and reed jar, true pierced diamond side fretwork, two independently hinged lower doors and genuine 1.2s glTF opening clip. Native imported pose measured 62°/66°, zero pivot drift in both tiers, an open ray reaches stocked shelves. Near 73,576/mid 32,626 tris, six named nodes and two materials, repeat exact and Khronos zero diagnostics. One item; no game interaction claim.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-moon-jar-family-cupboard-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-moon-jar-family-cupboard-v2-1.webp",
+      "morePreviews": []
+    },
+    {
+      "name": "Kingfisher Court 17 · residential balcony grille V2",
+      "desc": "Existing R1 2.99m straight street-edge railing upgraded with real both-side returns tied to wall shoes, cast brass fan details and planter clearance. Exact old mounting datum/span; 14/14 side-return controls hit new metal versus 0/14 original, all 21 fan spokes meet their arches, native both tiers clear existing conduit and planter. Near 24,232/mid 10,312 tris, zero Khronos errors/warnings. Actual old facade stage, no final game collision claim.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kingfisher-court-balcony-grille-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-kingfisher-court-balcony-grille-v2-1.webp",
+      "morePreviews": []
+    },
+    {
       "name": "Verdant Flow · condensate pipe V2",
       "desc": "Existing open-bore pipe remastered into two ceramic jacket sections with annular central coupling, real eight axial tie rods and opposing nuts, two split clamp cradles with fasteners, manufacturer/flow plaque. Exact original bounds, centreline and six foot contact samples; all 49 old/new bore rays and 16 old/new solid flange controls pass both tiers. Near 29,826/mid 13,782 tris, 8 draws, exact rebuild, zero Khronos errors/warnings/infos. Standalone game art, no hydraulic or engineering simulation.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-verdant-flow-condensate-v2",
@@ -27196,7 +27222,10 @@
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-verdant-flow-condensate-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-verdant-flow-condensate-v2-2.webp",
+        "previews/ultra-verdant-flow-condensate-v2-3.webp"
+      ]
     },
     {
       "name": "Tide Mark · wet concrete retaining wall V2",
@@ -27206,7 +27235,10 @@
       "metricMode": "revision",
       "actualGLBCount": 2,
       "preview": "previews/ultra-tide-mark-retaining-wall-v2-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-tide-mark-retaining-wall-v2-2.webp",
+        "previews/ultra-tide-mark-retaining-wall-v2-3.webp"
+      ]
     },
     {
       "name": "Meridian Watchmakers · articulated glazed shop door V2",
@@ -27219,7 +27251,8 @@
       "morePreviews": [
         "previews/ultra-meridian-watchmakers-door-v2-2.webp",
         "previews/ultra-meridian-watchmakers-door-v2-3.webp",
-        "previews/ultra-meridian-watchmakers-door-v2-4.webp"
+        "previews/ultra-meridian-watchmakers-door-v2-4.webp",
+        "previews/ultra-meridian-watchmakers-door-v2-5.webp"
       ]
     },
     {
@@ -27232,7 +27265,8 @@
       "preview": "previews/ultra-tamarind-post-scooter-v2-1.webp",
       "morePreviews": [
         "previews/ultra-tamarind-post-scooter-v2-2.webp",
-        "previews/ultra-tamarind-post-scooter-v2-3.webp"
+        "previews/ultra-tamarind-post-scooter-v2-3.webp",
+        "previews/ultra-tamarind-post-scooter-v2-4.webp"
       ]
     },
     {
@@ -27244,7 +27278,8 @@
       "actualGLBCount": 2,
       "preview": "previews/ultra-ink-water-lotus-offering-v2-1.webp",
       "morePreviews": [
-        "previews/ultra-ink-water-lotus-offering-v2-2.webp"
+        "previews/ultra-ink-water-lotus-offering-v2-2.webp",
+        "previews/ultra-ink-water-lotus-offering-v2-3.webp"
       ]
     },
     {
@@ -27271,7 +27306,8 @@
       "morePreviews": [
         "previews/ultra-welting-house-cobbler-v2-2.webp",
         "previews/ultra-welting-house-cobbler-v2-3.webp",
-        "previews/ultra-welting-house-cobbler-v2-4.webp"
+        "previews/ultra-welting-house-cobbler-v2-4.webp",
+        "previews/ultra-welting-house-cobbler-v2-5.webp"
       ]
     },
     {
@@ -27364,7 +27400,8 @@
       "actualGLBCount": 2,
       "preview": "previews/ultra-ferry-day-family-keepsake-v2-1.webp",
       "morePreviews": [
-        "previews/ultra-ferry-day-family-keepsake-v2-2.webp"
+        "previews/ultra-ferry-day-family-keepsake-v2-2.webp",
+        "previews/ultra-ferry-day-family-keepsake-v2-3.webp"
       ]
     },
     {
