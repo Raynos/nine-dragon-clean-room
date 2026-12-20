@@ -19,7 +19,30 @@ export const SHED = {
   west: 20.91, east: 54.03, z: 46.3, radius: 1.225, rail: 4.773,
 } as const;
 
+export const LAMP_STANDS = [-7.07,.249,7.764,17.597];
+
 export function crossingPiers(b:Build) {
+  for (const z of LAMP_STANDS) {
+    b.screen([7.612,8.142],[Y-.48,Y+4.48],[z-.2,z+.2]);
+    b.screen([7.73,10.431],[Y+4.11,Y+4.49],[z-.221,z+.221]);
+    b.screen([9.413,10.32],[Y+3.328,Y+4.2],[z-.433,z+.433]);
+  }
+  // The crane is parked above the loading bay, outside the fight.
+  b.screen([64.48,66.12],[Y+8.51,Y+9.72],[68.21,69.79]);
+  // Outboard testing racks, axle ends and inn lights. The lowest point
+  // of these fittings is over three metres above the fighting floors.
+  for (const side of [-1,1]) {
+    const x = 106+side*6.38, z = 1+side*5.661;
+    for (const n of [-1,0,1]) {
+      const t = 39+n*2.612;
+      b.screen([x-.511,x+.511],[Y+8.021,Y+10.21],[t-.458,t+.458]);
+    }
+    for (const d of [-1,1]) {
+      const u = 31+d*1.083, l = 73+side*(d===1?6.714:3.357);
+      b.screen([u-.25,u+.25],[Y-3.86,Y-2.13],[z-.872,z+.872]);
+      b.screen([l-.486,l+.486],[Y+19.08,Y+20.4],[12.857,13.814]);
+    }
+  }
   const { deck, north, south, bents, rail } = SHED;
   for (const x of bents) {
     b.screen([x-.23,x+.23], [deck-.36,deck+5.68], [south-.23,south+.23]);

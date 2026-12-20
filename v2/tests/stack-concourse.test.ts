@@ -5,7 +5,9 @@ import type { Look } from '../src/look';
 import { Geo, V3 } from '../src/look/geo';
 import { SHED } from '../src/places/stack/trestle';
 import { concourse } from '../src/cityscape/concourse';
+import { depots } from '../src/cityscape/depots';
 import { parcelMatrix, PostTrain } from '../src/cityscape/post-train';
+import { legs } from '../src/ground/atlas';
 import { stackRail } from '../src/ground/stack-rail';
 
 function staticShed(phone: boolean) {
@@ -20,6 +22,7 @@ it('holds the open staircase view to the face of the station clock', () => {
     [8.49,252.616,19.493], [13.673,255.149,28.25]];
   for (const phone of [true,false]) {
     const g = staticShed(phone);
+    depots(g, { lamp() {} } as unknown as Look, phone);
     const mesh = new T.Mesh(g.build(),new T.MeshBasicMaterial({side:T.DoubleSide}));
     const ray = new T.Raycaster();
     for (const [x,y,z] of eyes) for (const [dx,dy] of [[0,0],[-2,0],[2,0],[0,-2],[0,2]]) {
@@ -30,6 +33,26 @@ it('holds the open staircase view to the face of the station clock', () => {
     }
     mesh.geometry.dispose();
     mesh.material.dispose();
+  }
+});
+
+it('leaves the fighting height clear in all four railway courts with a pool of working light at each', () => {
+  for(const phone of [true,false]) {
+    const g = new Geo();
+    const lamps: { x:number; y:number; z:number; radius:number }[] = [];
+    depots(g,{ lamp: (l:typeof lamps[number])=>lamps.push(l) } as unknown as Look,phone);
+    expect(g.triangleCount).toBeLessThan(phone ? 8900 : 12000);
+    for(const id of ['T-a','T-b','T-c','T-e']) {
+      const [{floor:[a,b,c,d],y:[y]}]=legs(id);
+      const clear = new T.Box3(V3(a+.1,y+.06,c+.1),V3(b-.1,y+3,d-.1));
+      const v = (k:number) => new T.Vector3().fromArray(g.pos,g.idx[k]*3);
+      let blocked = false;
+      for (let i=0;i<g.idx.length && !blocked;i+=3)
+        blocked = clear.intersectsTriangle(new T.Triangle(v(i),v(i+1),v(i+2)));
+      expect(blocked,id).toBe(false);
+      const centre = clear.getCenter(new T.Vector3());
+      expect(lamps.some(l=>l.x>a&&l.x<b&&l.z>c&&l.z<d&&centre.distanceTo(V3(l.x,l.y,l.z))<l.radius),id).toBe(true);
+    }
   }
 });
 

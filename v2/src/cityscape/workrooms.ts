@@ -7,6 +7,7 @@ import type { KitChunk } from '../look/kit';
 import { rng, type Rng } from '../look/rng';
 import { RAIL } from '../ground/atlas';
 import { concourse } from './concourse';
+import { depots } from './depots';
 import { fitting, laundrette, manifold, pantry, paperGoods, type Fitting } from './wall-fittings';
 
 const STEEL = 0x5c6464, IRON = 0x383933, DARK = 0x181e20, WOOD = 0x734627, PAPER = 0xe8cca3;
@@ -617,6 +618,7 @@ function clockShop(g:Geo, look:Look, phone:boolean) {
 export function stationFront(g: Geo, look:Look, chunk:KitChunk) {
   const phone=look.tier.name==='phone', r=rng(27699);
   concourse(g,look);
+  depots(g,look,phone);
   for (const bank of BANKS) stairBank(g,bank,phone);
   shedVents(g);
   clockShop(g,look,phone);
