@@ -42,7 +42,9 @@ export function shop(b: Build, f: Face, u: number, y: number, w: number, id: Tra
   for (const x of [a, c]) b.on(f, 'trim', [x - .1, x + .1], [h, h + 3.58], [-d, 0]);
   b.on(f, 'wall', [a, c], [h, h + 3.5], [-d - .12, -d]);
   b.on(f, 'slab', [a, c], [h + 3.5, h + 3.75], [-d, 0]);
-  b.on(f, 'wood', [counter - w0, counter + w0], [h, h + .94], [z - .37, z + .37], { ghost: true });
+  // The shop painter hangs the stock. The physical timber part is also
+  // the renderer’s source for the front, stiles, drawers and worktop.
+  b.on(f, 'wood', [counter - w0, counter + w0], [h, h + .94], [z - .37, z + .37]);
   piece(b, 'street-shop', at, yaw(f), [w, 3.5, d], id);
 }
 /** An outward-only kiosk against an existing surface. */

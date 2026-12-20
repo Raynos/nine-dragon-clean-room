@@ -62,3 +62,44 @@ describe('Water Gate and Noodle Court', () => {
     expect(h.grounded).toBe(true);
   });
 });
+
+describe('Ward side streets', () => {
+  it('walks the two flats and their upper kitchen, then descends beneath the gallery', async () => {
+    const { walk } = await ward(-18.5, -30, -14.5);
+    walk(-18.5, -30, -36);
+    walk(-23, -30, -36);
+    walk(9, -30, -36);
+    walk(9, -30, -29.1);
+    walk(16.6, -30, -29.1);
+    walk(16.6, -26.262, -40.35);
+    walk(12.63, -26.262, -40.35);
+    walk(16.6, -26.262, -40.35);
+    walk(16.6, -30, -29.1);
+    walk(13.51, -30, -29.1);
+    walk(13.51, -30, -46.81);
+  });
+  it('leaves the fire stair and Coffin Homes open from the tank yard', async () => {
+    const { walk } = await ward(57.49, -20, -7);
+    walk(57.49, -20, 2);
+    walk(78, -20, 2);
+    walk(57.49, -20, 2);
+    walk(57.49, -20, -30);
+    walk(64, -20, -30);
+    walk(64, -30, -62);
+  });
+});
+
+it('fits the trade interiors into every physical shop recess', () => {
+  const city = new StackCity();
+  for (const district of city.builds.values()) for (const m of district.marks) if (m.kind === 'street-shop') {
+    const [w, , d] = m.size!;
+    // A smaller shuttered unit is rejected by the street-shop renderer.
+    expect(w, JSON.stringify(m)).toBeGreaterThanOrEqual(6);
+    expect(d, JSON.stringify(m)).toBeGreaterThanOrEqual(3);
+    const [x, y, z] = m.at, n = m.id === 'noodles' ? .81 : -.32;
+    const cx = x - .68 * Math.cos(m.yaw) + n * Math.sin(m.yaw);
+    const cz = z + .68 * Math.sin(m.yaw) + n * Math.cos(m.yaw);
+    expect(district.parts.some(p => p.shade === 'wood' && !p.soft && !p.ghost &&
+      Math.hypot(p.x - cx, p.z - cz, p.y + p.hy - y - .94) < .01), JSON.stringify(m)).toBe(true);
+  }
+});

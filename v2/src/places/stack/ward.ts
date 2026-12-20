@@ -107,5 +107,84 @@ export function ward(b: Build) {
   waterGate(b);
   dentist(b);
   noodleCourt(b);
+  laundry(b);
+  tenements(b);
   archiveFittings(b);
+}
+
+// The open homes of Laundry Deck. Keep both ends of the alley and the
+// two cross passages open to the Ward's quieter side streets.
+function laundry(b: Build) {
+  const left = X(-15.874, 1), right = X(-13.131, -1);
+  const north = [-12.526,-5.598,1.33,14.436,21.071,27.706,34.341];
+  for (const [i,x] of north.entries()) {
+    const w = i < 3 ? 6.87 : 6.611;
+    shop(b,left,x,-30,w, (['laundry','tea','mei','radio','laundry','tea','laundry'] as const)[i],3.048);
+    awning(b,left,x,-26.424,w,i % 3 === 0 ? 2 : i % 4,1.246);
+    sign(b,left,x - w*.397,-27.348,['laundry','cakes','tailor','hardware'][i%4],.624,.306);
+    if (i % 2 === 0) pendant(b,[x,-27.16,-15.148],i === 6 ? 'cool' : 'warm',.498,14,4.6);
+  }
+  for (const x of [11.127,22.883]) {
+    shop(b,right,x,-30,6.011,'laundry',3.054);
+    awning(b,right,x,-26.431,5.996,1,1.082);
+  }
+  pipes(b,X(-10.12,-1),14.357,19.622,-29.952);
+  flats(b,X(-18.884,1),[-21.926,6.477],-25.964,['wCBTXLP','PCBTBwC','LCwCwTB'],1141);
+  flats(b,X(-18.887,1),[9.176,37.834],-25.956,['BBwLTXPC','LTPBwCCX','TwCXBBCP'],1142);
+  flats(b,X(-10.081,-1),[8.128,25.892],-25.984,['LwXCB','TCBPw','PwLTC'],1143,3.438,.79);
+  for (const x of [-14.842,3.442,12.466,24.062,36.326]) line(b,[x,-23.73,-18.829],[x,-23.73,-10.074],3);
+  line(b,[-21.331,-24.681,-15.393],[37.796,-24.681,-15.393],1.326,false);
+  line(b,[-21.105,-25.179,-12.787],[37.49,-25.179,-12.787],1.033,false);
+}
+
+export const TANKS = [[58.358,-37.392],[69.438,-37.127],[69.11,-23.028]] as const;
+export const BUNKS = [
+  [71.021,-5.013,6.98,1], [78.368,-5.013,6.97,1],
+  [71.021,9.013,6.98,-1], [78.368,9.013,6.97,-1],
+] as const;
+
+function tenements(b: Build) {
+  const lo = F - 30, hi = F - 20, gallery = lo + 3.738;
+  // Stairs to a shared landing above the Surgery back passage.
+  b.stair('z',-30.227,-39.117,lo,gallery,[15.366,17.815],{rails:'low',railShade:'metal'});
+  b.plate('slab',[11.321,17.842],gallery,[-43.902,-39.117],.263);
+  b.rail([11.388,gallery,-43.861],[11.388,gallery,-40.104],{shade:'metal'});
+  b.rail([13.565,gallery,-39.174],[15.322,gallery,-39.174],{shade:'metal'});
+  b.hook('ward-kitchen',[12.494,gallery+.313,-38.97],[12.494,gallery,-40.376]);
+  supper(b,15.772,-26.262,-42.248);
+  awning(b,Z(17.917,-1),-41.416,-23.094,4.491,1,3.928);
+  flats(b,Z(17.941,-1),[-43.782,-28.165],-22.324,['BCwT','XTwB'],1150);
+  flats(b,Z(.091,1),[-43.891,-28.151],-25.861,['TwXC','CXBP','PCBX'],1151);
+  flats(b,X(-43.901,1),[.212,11.778],-29.966,['XTw','BCL','TBP'],1152,3.53,1.957);
+  stall(b,Z(.128,1),-31.144,-30,2,5.39);
+  for (const z of [-31.149,-39.571]) line(b,[.69,-24.312,z],[17.74,-24.312,z],7);
+  pendant(b,[15.687,-23.643,-41.714],'amber',.44,18,6);
+  // Table steam and two stoves in a kitchen shared between the flats.
+  for (const z of [-39.742,-32.302]) {
+    shop(b,Z(-28.782,1),z,-30,7.335,'noodles',3.117);
+    sign(b,Z(-28.733,1),z - 2.84,-27.636,'cakes',.758,.319);
+    pendant(b,[-27.491,-27.213,z],'warm',.562,19,5);
+  }
+  for (const [x,z] of [[-26.327,-42.638],[-15.362,-41.656],[-16.017,-30.752],[-25.364,-29.623]]) supper(b,x,-30,z,.684);
+  flats(b,Z(-31.835,1),[-43.835,-28.171],-25.992,['BTXw','TwLP','BCwX'],1153);
+  flats(b,Z(-14.092,-1),[-43.819,-28.122],-25.931,['PwCB','wBCX','LwTP'],1154,3.521,1.274);
+  for (const z of [-32.836,-38.06]) line(b,[-31.407,-25.478,z],[-14.272,-25.478,z],6);
+  pipes(b,X(-43.842,1),-31.422,-21.829,-30);
+  // The tank yard feeds the wards two floors below its roof.
+  for (const [x,z] of TANKS) {
+    b.drum('metal',x,[hi,hi+4.215],z,1.765,{ghost:true});
+    pendant(b,[x,-15.071,z+1.884],'cool',.756,18,6);
+  }
+  flats(b,Z(71.901,-1),[-39.862,-20.144],-15.233,['TwCBB','BPwLX'],1155);
+  pipes(b,Z(56.113,1),-39.201,-21.17,-20,5.457);
+  for (const x of [60.349,66.513]) line(b,[x,-14.586,-39.621],[x,-14.586,-20.398],7);
+  // Coffin homes. Preserve the centre for the elite and the western door.
+  for (const [x,z,w] of BUNKS) b.box('wood',[x,x+w],[hi,hi+3.271],[z-.94,z+.94],{ghost:true});
+  flats(b,X(-5.872,1),[70.289,85.781],-16.383,['TwCL','BPTB','XwBB'],1156);
+  flats(b,X(9.874,-1),[70.246,85.682],-16.352,['TCwL','BBTP','PwXB'],1157);
+  pipes(b,Z(85.878,-1),-5.887,9.86,-20,5.361);
+  for (const x of [73.441,81.718]) {
+    line(b,[x,-15.779,-5.533],[x,-15.779,9.864],.872,false);
+    for (const z of [-3.062,7.114]) pendant(b,[x,-16.466,z],'amber',.718,18,6);
+  }
 }

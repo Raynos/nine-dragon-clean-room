@@ -2,9 +2,9 @@
 // and green shop fittings repeat on Water Gate and the lower arcades.
 import * as THREE from 'three/webgpu';
 import { Geo, S, V3 } from '../look/geo';
-import { KITCHEN, TREATMENT } from '../places/stack/ward';
+import { BUNKS, KITCHEN, TANKS, TREATMENT } from '../places/stack/ward';
 import { BOTH, CIRCLE, garment, JADE, LINEN, STEEL, TIMBER } from './hoist';
-import { ivy } from './yard';
+import { hookEye, ivy } from './yard';
 import { legends } from './plates';
 
 const PI = Math.PI, RED = 0xa73119, BRASS = 0xb58c57, DARK = 0x242827, ROSE = 0x934138;
@@ -15,6 +15,9 @@ export function rowSigns(group: THREE.Group) {
     ['太平坊', 'Taiping Ward', 50, -15.914, 57.697, 6.391, 0, 'wine'],
     ['十八梯', 'Eighteen Steps', 50, -15.914, 56.826, 6.391, PI, 'jade'],
     ['診所', 'Clinic', 42, -25.739, -51.376, 5.456, 0, 'jade'],
+    ['共用灶', 'Shared kitchen', -14.156, -26.975, -36, 3.425, PI / 2, 'gold'],
+    ['水塔', 'Tank lane', 57.556, -16.766, -19.876, 2.91, 0, 'ink'],
+    ['出租', 'Rooms to let', 70.107, -16.681, 2, 3.618, -PI / 2, 'jade'],
     ['雲吞麵', 'Wonton noodles', KITCHEN.x, -26.882, -.618, 3.931, 0, 'wine'],
     ...TREATMENT.map(([x, z, d], i) => [
       ['牙科', '鑲牙補牙', '無痛脫牙', '洗牙'][i % 4], ['Dentistry', 'Dental repairs', 'Extractions', 'Hygiene'][i % 4],
@@ -177,4 +180,52 @@ export function kitchen(g: Geo, lamp: Geo, phone: boolean) {
     ivy(g, 3.229, 3.314, -1.781, 1.047, 1.791, phone);
   }
   g.pop(); lamp.pop();
+}
+
+export function neighbourhood(g: Geo, lamp: Geo, phone: boolean) {
+  hookEye(g,12.494,-25.949,-38.97);
+  for (const [a,y] of [[-11.311,-24.168],[.503,-25.114],[17.337,-24.674],[31.456,-24.963]]) {
+    g.at(a,y,-14.298,PI / 2);
+    g.hex(STEEL).tube([V3(-4.261,0,0),V3(-1.811,-.163,0),V3(1.671,-.169,0),V3(4.29,0,0)],.024,5);
+    for (let j = 0; j < 6; j++) garment(g, -3.266 + 1.263 * j,
+      j < 1 || j === 5 ? -.073 : -.167,0,.913,j % 3 ? 1.137 : 1.482,[MINT,LINEN,ROSE,WHITE][j%4],j % 3 !== 0);
+    g.pop();
+  }
+  for (const [i,[x,z]] of TANKS.entries()) {
+    g.at(x,-20,z); lamp.at(x,-20,z);
+    const paint = [JADE,0x67524a,0x37555b][i];
+    g.hex(paint).lathe([[0,0],[1.622,0],[1.74,.146],[1.74,3.676],[1.698,3.827],[.511,4.19],[0,4.19]],18);
+    for (let j = 0; j < 6; j++) g.hex(j === 2 ? BRASS : STEEL).cyl(1.778,1.783,.116,18,0,.128 + j * .695);
+    g.hex(STEEL).cyl(.537,.512,.129,12,0,4.177);
+    for (const d of BOTH) {
+      g.hex(BRASS).cyl(.041,.041,3.713,7,d*.346,.053,1.797);
+      g.hex(STEEL).tube([V3(.871*d,3.846,0),V3(.871*d,4.949,0),V3(.687*d,5.131,0),V3(0,5.131,0)],.127,8);
+    }
+    for (let j = 0; j < 11; j++) g.hex(STEEL).cyl(.034,.034,.733,6,-.367,.221 + j*.327,1.795,'x');
+    g.hex(BRASS).box(.226,2.736,.167,-.64,1.867,1.633);
+    lamp.surf(S.gold).color(.13,1.142,1.497).box(.103,1.978,.064,-.648,1.545,1.723);
+    ivy(g,-.722,4.084,.896,1.818,1.667,phone,-.433);
+    g.pop(); lamp.pop();
+  }
+  g.hex(STEEL).tube([V3(56.122,-14.87,-37.39),V3(58.358,-14.87,-37.39),V3(69.438,-14.87,-37.127),
+    V3(69.11,-14.87,-23.028),V3(69.11,-14.87,-20.036)],.187,9);
+  for (const [start,z,w,d] of BUNKS) {
+    g.at(start+w/2,-20,z,d === 1 ? 0 : PI); lamp.at(start+w/2,-20,z,d === 1 ? 0 : PI);
+    g.hex(OAK).post(w,3.27,.141,0,0,-.872);
+    g.hex(TIMBER).box(w,.151,1.889,0,3.194);
+    for (let n = 0; n <= 3; n++) g.hex(OAK).post(.119,3.234,1.862,(n/3-.5)*w);
+    for (let j = 0; j < 2; j++) for (let n = 0; n < 3; n++) {
+      const x = (n-1)*w/3, y = .151+1.514*j, turn = n+j+d*3;
+      g.hex(TIMBER).box(2.251,.127,1.828,x,y);
+      g.hex(LINEN).box(2.104,.167,1.49,x,y+.141);
+      g.hex(j ? 0x596b84 : MINT).box(1.437,.183,1.447,x+.316,y+.206);
+      g.hex(WHITE).sphere(.251,x-.81,y+.219,.061,9,5,.426,.741,2.199);
+      g.hex(BRASS).cyl(.031,.031,2.187,6,x-1.099,y+1.284,.789,'x');
+      if (n === 1 || j === 0) garment(g,x+(n === 1 ? 0 : -.583),y+1.261,.809,n === 1 ? 1.993 : .917,1.103,
+        turn%2 ? ROSE : 0x6f907e);
+      g.hex(DARK).post(.149,.522,.177,x-.97,y+.817,-.495);
+      lamp.surf(S.gold).color(1.847,.811,.311).box(.119,.171,.133,x-.962,y+1.11,-.367);
+    }
+    g.pop();lamp.pop();
+  }
 }

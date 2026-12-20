@@ -8,7 +8,7 @@ import { abs, attribute, float, step, uniform } from '../look/tsl';
 import { EVAC, WARD_POWER } from '../places/stack/ward';
 import { BOTH, CIRCLE, JADE, LINEN, STEEL, workshopMetal } from './hoist';
 import { legends } from './plates';
-import { dentistry, kitchen, rowSigns, waterGate } from './ward-street';
+import { dentistry, kitchen, neighbourhood, rowSigns, waterGate } from './ward-street';
 import { hookEye } from './yard';
 
 export type Battery = {
@@ -164,6 +164,7 @@ export class Ward {
     waterGate(shops, lamp, phone);
     dentistry(shops, lamp, cloth, phone);
     kitchen(shops, lamp, phone);
+    neighbourhood(shops, lamp, phone);
     this.curtain = new THREE.Mesh(cloth.build(), paint);
     this.curtain.scale.y = .036;
     this.group.add(this.curtain, new THREE.Mesh(shops.build(), paint));
