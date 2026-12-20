@@ -6,6 +6,7 @@
 // two places in one space; a place nobody can walk to; a camp with one way in; a landmark or a view that is hidden; a
 // sun's cut that goes through somebody's floor and is not named a grating; a slope over 32 degrees; a train's leg over 15 s.
 import { readFileSync, writeFileSync } from 'node:fs';
+import { DISTRICTS, SLICE, floorY } from './stack-plan.slice.mjs';
 import { AIR, CANYON, CITY, COURTS, FRAME, HOMES, JOINS, LEAPS, LEGS, LOOK_UP, MARGIN, MISSIONS, PLACES, POCKETS, RAIL, ROOMS, SHOTS, SPOTS, START, VIEWS, WAYS } from './stack-plan.data.mjs';
 
 const rad = Math.PI / 180, { box } = FRAME;
@@ -104,7 +105,7 @@ function reach(from, omit) {
   }
   return { has: (c) => Number.isFinite(far[c.index]), get: (c) => far[c.index] / 2 };
 }
-const home = reach(byId.get('S2')), near = (far, v) => { let m = Infinity; for (const c of byFloor.get(v)) m = Math.min(m, far.get(c)); return m; };
+const home = reach(byId.get('S2')), near = (far, v) => { let m = Infinity; for (const c of byFloor.get(v) ?? []) m = Math.min(m, far.get(c)); return m; };
 for (const v of ALL) if (near(home, v) === Infinity) fault(`${v.id} ${v.name} cannot be walked to`);
 const CAMPS = ROOMS.filter((r) => r.kind === 'camp' || r.kind === 'hall' || r.kind === 'elite');
 for (const r of CAMPS) {
@@ -115,6 +116,35 @@ for (const r of CAMPS) {
   if (r.kind === 'camp' && (Math.min(r.rect.x1 - r.rect.x0, r.rect.z1 - r.rect.z0) < 15.9)) fault(`${r.id} ${r.name} is under 16 m`);
   if (r.kind === 'hall' && Math.max(r.rect.x1 - r.rect.x0, r.rect.z1 - r.rect.z0) < 25) fault(`${r.id} ${r.name} is under 25 m`);
 }
+
+// Check the precise rectangles and gate list the game imports as well as the
+// coarse walk graph. In particular, a diagonal corner does not make a door.
+const floorIds = Map.groupBy(SLICE.floors, (f) => f.id);
+if (byId.size !== ALL.length) fault('duplicate floor id');
+if (new Set(SLICE.anchors.map((v) => v.id)).size !== SLICE.anchors.length) fault('duplicate anchor id');
+for (const a of SLICE.anchors) {
+  const [x, y, z] = a.at;
+  const stands = floorIds.get(a.floor)?.some((f) => {
+    const [x0, x1, z0, z1] = f.floor;
+    return f.district === a.district && x0 < x && x < x1 && z0 < z && z < z1 && Math.abs(floorY(f, x, z) - y) < 0.01;
+  });
+  if (!stands) fault(`${a.id} is off its floor at ${a.at}`);
+}
+export const STAGES = DISTRICTS.map((district, i) => {
+  const open = new Set(DISTRICTS.slice(0, i + 1));
+  const gates = SLICE.gates.filter((g) => open.has(g.district));
+  const seen = new Set(['S1']);
+  for (const id of seen) for (const g of gates) {
+    if (g.from === id) seen.add(g.to);
+    if (g.to === id) seen.add(g.from);
+  }
+  for (const v of SLICE.floors) if (seen.has(v.id) !== open.has(v.district)) {
+    fault(`in ${district}, ${v.id} is ${seen.has(v.id) ? 'open too soon' : 'missing a walking gate'}`);
+  }
+  const anchors = SLICE.anchors.filter((a) => open.has(a.district));
+  for (const a of anchors) if (!seen.has(a.floor)) fault(`in ${district}, ${a.id} is unreachable`);
+  return { district, pieces: seen.size, gates: gates.length, anchors: anchors.length };
+});
 
 // ---------------------------------------------------------------- the canyon: its width, its bends, and how far one can fall
 for (const [name, x0, x1, z0, z1] of CANYON.reaches) { const w = Math.min(x1 - x0, z1 - z0); if (w < 14 || w > 22) fault(`the ${name} is ${w} m wide`); }
@@ -174,11 +204,24 @@ for (const [id, what, p, q] of VIEWS) { const hid = sees([p[0], p[1] + 1.6, p[2]
 // ---- one never sees both ends of the canyon, and wherever one lands a way up is in sight
 { const l = CANYON.line, end = [l[0], l[l.length - 1]]; for (let y = CANYON.floor + 3; y < 20; y += 4) for (let i = 1; i < l.length; i++) for (let k = 0; k <= 1; k += 0.05) { const p = [l[i - 1][0] + (l[i][0] - l[i - 1][0]) * k, y, l[i - 1][1] + (l[i][1] - l[i - 1][1]) * k]; if (end.every(([x, z]) => !sees(p, [x, y, z]))) fault(`from ${p.map((n) => n.toFixed(0))} one sees both ends of the canyon`); } }
 const climbs = ALL.filter((v) => v.steep > 5).map((v) => { const up = v.b[1] > v.a[1], [lo, hi] = up ? [v.a, v.b] : [v.b, v.a]; return { v, lo, hi }; });
+// Check each distinct landing cell. A return visible at the deepest sample
+// can easily be hidden from a shallower fall on the other end of the bridge.
+function ascent(v, p) {
+  const eye = [p.x, p.y + 1.7, p.z];
+  const candidates = climbs.filter((c) => c.hi[1] > p.y + 2 && c.lo[1] < p.y + 6)
+    .map((c) => ({ c, d: Math.hypot(c.lo[0] - p.x, c.lo[2] - p.z) }))
+    .filter((g) => g.d < 60).sort((a, b) => a.d - b.d);
+  for (const { c, d } of candidates) {
+    if (c.v === v || [0, 0.3, 0.6, 0.9].some((k) =>
+      !sees(eye, c.lo.map((n, i) => n + (c.hi[i] - n) * k + (i === 1 ? 1.5 : 0))))) return { up: c.v, d };
+  }
+  fault(`one can fall on ${v.id} ${v.name} at ${p.x}, ${p.z} and sees no way up`);
+  return {};
+}
 export const LANDINGS = [...FALLS].map(([v, l]) => {
-  const p = l.sort((a, b) => b[1] - a[1])[0][2], eye = [p.x, p.y + 1.7, p.z];
-  const got = climbs.filter((c) => c.hi[1] > p.y + 2 && c.lo[1] < p.y + 6).map((c) => ({ c, d: Math.hypot(c.lo[0] - p.x, c.lo[2] - p.z) })).filter((g) => g.d < 60 && (g.c.v === v || [0, 0.3, 0.6, 0.9].some((k) => !sees(eye, g.c.lo.map((n, i) => n + (g.c.hi[i] - n) * k + (i === 1 ? 1.5 : 0)))))).sort((a, b) => a.d - b.d)[0];
-  if (!got) fault(`one can fall on ${v.id} ${v.name} at ${p.x}, ${p.z} and sees no way up`);
-  return { v, deep: l[0][1], from: [...new Set(l.map((q) => q[0]))], up: got?.c.v, d: got?.d };
+  l.sort((a, b) => b[1] - a[1]);
+  const returns = Array.from(new Set(l.map((q) => q[2])), (p) => ascent(v, p));
+  return { v, deep: l[0][1], from: [...new Set(l.map((q) => q[0]))], samples: l.length, cells: returns.length, ...returns[0] };
 });
 
 // ---- the paintings: the hero stands on that floor, sees what it shows, and there is room for the camera behind him
@@ -267,6 +310,8 @@ if (process.argv[1]?.endsWith('stack-plan.check.mjs')) {
   const f0 = (n) => n.toFixed(0), pad = (s, n) => String(s).padEnd(n).slice(0, n);
   console.log(`${LEGS.length} legs, ${ROOMS.length} rooms, ${WAYS.length} ways; ${faults.length} faults`);
   for (const s of faults) console.log('  ' + s);
+  console.log(`Checked ${LANDINGS.reduce((n, v) => n + v.samples, 0)} drops on ${LANDINGS.reduce((n, v) => n + v.cells, 0)} distinct landing cells`);
+  for (const s of STAGES) console.log(`Through ${s.district}: ${s.pieces} pieces, ${s.gates} gates, ${s.anchors} anchors`);
   console.log('\nlegs: long x wide x high, floor, bearing, sight, steepest, sunlit share');
   for (const v of LEGS) console.log(pad(v.id, 4) + pad(v.name, 22) + pad(`${f0(v.long)} x ${v.w} x ${v.h}`, 16) + pad(`${v.a[1]} to ${v.b[1]}`, 14) + pad(f0(v.bearing), 5) + pad(f0(v.sight) + ' m', 7) + pad(f0(v.steep) + '°', 5) + f0(v.lit * 100) + '%');
   console.log('\nrooms: ways in, walk from the Square, sunlit');

@@ -30,7 +30,7 @@ export const LEGS = [
   leg('S4', 'square', 'Temple Court', S + '03-temple-court', [-2, 0, -15], [42, 0, -15], 10, 8, { open: 'right: the canyon, to its first bend', mark: ['the broken clock', 41, 5, -15], over: [[14, 5.5, 3, 'slab with homes']], cuts: [[26, 0, 6, 4]] }),
   leg('S5', 'square', 'The Kite Ledge', S + '09-kite-ledge', [-8, 12, -58], [44, 12, -58], 8, 30, { roof: 1, sky: 8, mark: ['the kite frame against the sky', 58, 16, -58], cuts: [[28, 0, 30, 7]] }),
 
-  leg('T1', 'station', 'Train Street', T + '07-hole-from-below', [13, 0, -10], [13, 5, 34], 10, 8, { up: [[0, 0], [32, 0], [44, 5]], sky: 8, open: 'right: the canyon', mark: ['the lit hall under the sign, the hole with the train over it', 13, 8, 36], cuts: [] }),
+  leg('T1', 'station', 'Train Street', T + '07-hole-from-below', [13, 0, -10], [13, 5, 34], 10, 8, { up: [[0, 0], [29, 0], [40, 5], [44, 5]], sky: 8, open: 'right: the canyon', mark: ['the lit hall under the sign, the hole with the train over it', 13, 8, 36], cuts: [] }),
   leg('T2', 'station', 'Concourse', T + '03-concourse', [8, 5, 39], [56, 5, 39], 10, 5, { open: 'right: the canyon, after its second bend', mark: ['the stair up to the trains', 54, 6.5, 37], cuts: [[26, 0, 6, 4]] }),
   leg('T3', 'station', 'Stair to the trains', T + '10-roof-stair', [53, 5, 34], [53, 11, 20], 6, 4.4, { up: [[0, 5], [2, 5], [14, 11]], mark: ['daylight at its head', 53, 12.5, 18], cuts: [] }),
   leg('T4', 'station', 'The Platform', T + '01-platform, 02-train-arrives', [60, 11, 11.9], [18, 11, 11.9], 9.8, 5, { open: 'right: the train', mark: ['the mouth of the hole, full of day', 14, 13, 11], cuts: [[10, 0, 6, 5], [28, 0, 6, 5]] }),
@@ -54,7 +54,7 @@ export const LEGS = [
   leg('V1', 'vein', 'Pipe Gate', V + '01-pipe-gate, 03-trunk-shaft-down', [-22, -30, -14.5], [-62, -44, -14.5], 9, 7, { open: 'left: the canyon', mark: ['the red gate between two trunks', -64, -41, -14.5], cuts: [[18, 0, 6, 4]] }),
   leg('V2', 'vein', 'Warm Row', V + '04-warm-row, 02-trunk-shaft-up', [-66.5, -44, -19], [-66.5, -44, 20], 9, 7, { open: 'left: the canyon’s closed end', mark: ['the first red wheel', -66.5, -42, 19], cuts: [[18, 0, 5, 4]] }),
   leg('V3', 'vein', 'Valve Floor', V + '05-valve-floor', [-62, -44, 14], [-10, -44, 14], 12, 8.5, { open: 'left: the canyon', pocket: 1, mark: ['the bend, and the light in it', -2, -42, 16], cuts: [[30, 0, 6, 4]] }),
-  leg('V4', 'vein', 'The Red Main', V + '06-on-the-pipe', [-10, -35, 53], [46, -35, 53], 5, 12, { open: 'both: it runs down the middle of the canyon', mark: ['the burst joint, steaming', 45, -34, 53], cuts: [[36, 0, 14, 4]] }),
+  leg('V4', 'vein', 'The Red Main', V + '06-on-the-pipe', [-10, -35, 53], [46, -35, 53], 6, 12, { open: 'both: it runs down the middle of the canyon', mark: ['the burst joint, steaming', 45, -34, 53], cuts: [[36, 0, 14, 4]] }),
   leg('V5', 'vein', 'Gauge Yard', V + '08-gauge-yard', [-10, -60, 53], [56, -60, 53], 22, 18, { pocket: 1, mark: ['the great gauge on the cracked wall', 55, -54, 52], cuts: [[50, 0, 12, 6]] }),
 ];
 
@@ -140,6 +140,7 @@ export const WAYS = [
   way('s25', 'square', 'Fuse cupboard stair', [-74, 0, -43], [-57, -8, -43], 4),
   flat('s26', 'square', 'Bell porch', [-2, 5, -48, -42], 5),
   way('s27', 'square', 'Bell stair', [3, 5, -42], [3, 6, -39], 4),
+  way('s28', 'square', 'Serving stair', [-17, 0, -58], [-17, 5, -48], 3, 4, { inside: 'S-hall' }),
   // the Station
   flat('t1', 'station', 'Stair head', [50, 56, 16.8, 20], 11),
   flat('t3', 'station', 'Yard gate', [56, 62, 35, 43], 5, 4.6),
@@ -158,12 +159,15 @@ export const WAYS = [
   way('t16', 'station', 'Yard stair', [64, 5, 28], [76, 11, 28], 3, 4, { inside: 'T-hall' }),
   flat('t18', 'station', 'Signal balcony', [40, 60, 16, 20], 16, 6, { roof: 1 }),
   flat('t19', 'station', 'Signal stairs landing', [56, 60, 20, 26], 16),
+  flat('t22', 'station', 'Ticket desk', [18, 22, 26, 34], 5),
+  way('t20', 'station', 'West stair', [22, 5, 27.5], [34, 11, 27.5], 3),
+  flat('t21', 'station', 'West landing', [34, 38, 22, 29], 11),
   // the Market
   flat('k1', 'market', 'Train stop', [-99.3, -95, -4, 24], 5, 5, { stop: 1 }),
   way('k2', 'market', 'Back door stair', [-12, -2, 8], [-12, -8, -3], 4),
   way('k3', 'market', 'The loud way', [-20, -2, 47], [-40, -12, 47], 5, 5, { up: [[0, -2], [7, -4], [20, -12]] }),
   flat('k4', 'market', 'its foot', [-46, -40, 36, 52], -12, 5),
-  way('k5', 'market', 'The quiet way, over the cages', [-27, -8, -2], [-46, -12, -2], 3, 4),
+  way('k5', 'market', 'The quiet way, over the cages', [-27, -8, -3.5], [-46, -12, -3.5], 3, 4),
   way('k6', 'market', 'Hoist stair', [-65, -4, -4], [-65, -12, 12], 3),
   flat('k6b', 'market', 'its head', [-68, -63, -8, -4], -4),
   flat('k6c', 'market', 'its foot', [-67, -62, 12, 17], -12),
@@ -183,7 +187,7 @@ export const WAYS = [
   way('e11', 'steps', 'Herbalists’ stair', [-16, -10, 113], [0, -2, 113], 4, 5, { inside: 'E-hall' }),
   flat('e12', 'steps', 'Medicine gallery', [0, 6, 96, 116], -2, 7, { inside: 'E-hall' }),
   // the Ward
-  way('w2', 'ward', 'Court stair', [52.5, -20, 12], [52.5, -30, -8], 5, 5),
+  way('w2', 'ward', 'Court stair', [53, -20, 12], [53, -30, -8], 4, 5, { up: [[0, -20], [16.5, -30], [20, -30]] }),
   flat('w3', 'ward', 'its foot', [48, 55, -12, -8], -30),
   flat('w9', 'ward', 'Tank lane', [55, 59, -20, 26], -20),
   flat('w12', 'ward', 'Coffin door', [59, 70, 0, 4], -20),
@@ -194,6 +198,9 @@ export const WAYS = [
   flat('w8', 'ward', 'Through the flats', [-14, 0, -38, -34], -30),
   flat('w5', 'ward', 'Surgery back door', [12, 18, -58, -44], -30),
   flat('w5b', 'ward', 'Surgery back door', [18, 28, -58, -54], -30),
+  flat('w19', 'ward', 'Court arcade', [48, 51, -8, 12], -30, 16),
+  way('w20', 'ward', 'Noodle court stair', [29, -30, 10], [46, -20, 10], 4, 5, { inside: 'W-y' }),
+  flat('w21', 'ward', 'Noodle house gallery', [46, 51, 8, 12], -20),
   flat('w13', 'ward', 'Archive entrance', [22, 28, -74, -68], -30),
   way('w14', 'ward', 'Records stair', [4, -30, -73], [-10, -38, -73], 4),
   flat('w15', 'ward', 'Floodgate landing', [-14, -10, -75, -64], -38),
@@ -230,35 +237,67 @@ export const WAYS = [
   way('r8', 'roofs', 'East roofs', [64, 12, -50], [64, 16, 10], 4, 30, { roof: 1 }),
 
   // the bridges over the canyon: no open drop of more than 25 m, and from each a way up in sight
-  ...deck('a1', 'Car-park bridge', [-62, -46, -10, 8], -12, [-57, -51, -4, 3]),
-  ...deck('a2', 'Cage bridge', [-46, -27, -10, 8], -20, [-40, -33, -6, 1]),
-  ...deck('a3', 'Duct bridge', [-27, -10, -10, 8], -8, [-23, -16, -5, 2]),
+  ...deck('a1', 'Car-park bridge', [-62, -46, -10, 8], -12, [-58, -53, -5, -1]),
+  ...deck('a2', 'Cage bridge', [-46, -27, -10, 8], -20, [-38, -31, -4, 2]),
+  ...deck('a3', 'Duct bridge', [-27, -10, -10, 8], -8, [-23, -18, -6, -2]),
   way('a4', 'bridges', 'Cage stair', [-46, -12, 6], [-32, -20, 6], 4),
   ...deck('a5', 'Gate bridge', [-62, -50, -10, 8], -36),
-  ...deck('a6', 'Trunk bridge', [-50, -28, -10, 8], -40, [-42, -36, -4, 3]),
+  ...deck('a6', 'Trunk bridge', [-50, -28, -10, 8], -40, [-41, -36, -4, 3]),
   way('a7', 'bridges', 'Gate steps', [-43, -40, -8], [-50, -36, -8], 4),
   flat('a9', 'bridges', 'Warm Row gate', [-75, -71, -17, -13], -44),
   way('a10', 'bridges', 'Warm Row stair', [-73, -44, -13], [-73, -36, 1], 4),
   flat('a11', 'bridges', 'Gate landing', [-75, -62, 1, 5], -36),
-  ...deck('a8', 'Laundry bridge', [-28, -10, -10, 8], -30, [-23, -17, -4, 3]),
-  ...deck('b1', 'Bend bridge', [-10, 8, -10, 10], -14, [-3, 4, -4, 4]),
+  ...deck('a8', 'Laundry bridge', [-28, -10, -10, 8], -30, [-23, -17, -2, 2]),
+  flat('a12', 'bridges', 'Cage service balcony', [-38, -28, -6, 3], -30, 5, { district: 'ward' }),
+  way('a13', 'bridges', 'Laundry return stair', [-27, -20, 7], [-10, -30, 7], 2, 4, { district: 'ward' }),
+  way('a14', 'bridges', 'Car-park stair', [-46, -20, 1], [-60, -12, 1], 4, 4, { district: 'market' }),
+  way('a15', 'bridges', 'Cage return stair', [-38, -30, -3], [-55, -20, -3], 4, 4, { district: 'ward' }),
+  flat('a16', 'bridges', 'Cage escape', [-62, -55, -5, -1], -20, 4, { district: 'ward' }),
+  way('a17', 'bridges', 'Garage fire stair', [-62, -20, -3], [-76, -12, -3], 4, 4, { district: 'ward' }),
+  flat('a18', 'bridges', 'Garage stair landing', [-80, -76, -5, 16], -12, 4, { district: 'ward' }),
+  flat('a19', 'bridges', 'Garage lane', [-76, -67, 12, 16], -12, 4, { district: 'ward' }),
+  ...deck('b1', 'Bend bridge', [-10, 8, -10, 10], -14, [-3, 4, -6, -1]),
   way('b2', 'bridges', 'Bend steps', [-8.5, -8, -5], [-8.5, -14, 6], 3),
   flat('b2a', 'bridges', 'Duct return landing', [-10, -7, -9, -5], -8),
-  ...deck('b3', 'Lantern bridge', [-10, 8, 10, 28], -20, [-3, 4, 15, 23]),
+  ...deck('b3', 'Lantern bridge', [-10, 8, 10, 28], -20, [-4, 1, 15, 23]),
   way('b4', 'bridges', 'Lantern steps', [6.5, -14, 10], [6.5, -20, 21], 3),
-  ...deck('c0', 'Drying deck', [-10, 8, 28, 62], -10, [-3, 4, 38, 48]),
+  ...deck('c0', 'Drying deck', [-10, 8, 28, 62], -10, [-2, 4, 38, 48]),
   way('b5', 'bridges', 'Drying steps', [-8.5, -20, 10], [-8.5, -10, 28], 3),
+  flat('c0e', 'bridges', 'Drying racks', [-7, 8, 25, 28], -10),
+  way('c0f', 'bridges', 'Drying stair', [-10, -2, 32], [5, -10, 32], 2, 4, { up: [[0, -2], [13, -10], [15, -10]] }),
+  way('c0g', 'bridges', 'South drying stair', [-10, -2, 58], [4, -10, 58], 2),
   ...deck('c1', 'Tank bridge', [8, 26, 44, 62], -16, [13, 20, 50, 57]),
   way('c2', 'bridges', 'Tank steps', [8, -10, 46], [19, -16, 46], 4),
   ...deck('c3', 'Tea bridge', [26, 44, 44, 62], -12),
   way('c4', 'bridges', 'Tea steps', [19, -16, 60], [26, -12, 60], 4),
   ...deck('c5', 'Water Gate bridge', [55, 60, 44, 62], -20),
   ...deck('c5a', 'Water Gate stalls', [44, 45, 44, 62], -20),
-  ...deck('d1', 'Trunk landing', [-10, 8, -10, 10], -30, [-3, 4, -4, 4]),
-  ...deck('d2', 'Valve bridge', [-10, 8, 10, 30], -44),
-  ...deck('d3', 'Main’s head', [-10, 8, 34, 62], -35, [-3, 4, 38, 47]),
-  ...deck('d4', 'Sump bridge', [8, 24, 44, 62], -40, [13, 20, 45, 50]),
+  way('c6', 'bridges', 'Tea house stair', [28, -12, 50], [42, -3.5, 50], 2, 5, { district: 'steps' }),
+  flat('c7', 'bridges', 'Tea house landing', [42, 45, 48, 58], -3.5, 4, { district: 'steps' }),
+  way('c8', 'bridges', 'Tea house stair, up', [42, -3.5, 56], [28, 5, 56], 4, 5, { district: 'steps' }),
+  flat('c9', 'bridges', 'Concourse tea door', [24, 28, 44, 58], 5, 4, { district: 'steps' }),
+  ...deck('d1', 'Trunk landing', [-10, 8, -10, 10], -30, [-3, 4, 0, 6]),
+  ...deck('d2', 'Valve bridge', [-10, 8, 10, 34], -44),
+  ...deck('d3', 'Main’s head', [-10, 8, 34, 62], -35, [-8, -2, 38, 47]),
+  ...deck('d4', 'Sump bridge', [8, 24, 44, 62], -40, [13, 20, 50, 56]),
   way('d5', 'bridges', 'Sump steps', [8, -35, 60], [17, -40, 60], 4),
+  flat('d6', 'bridges', 'Gauge service deck', [24, 45, 44, 50], -35),
+  flat('d7', 'bridges', 'Gauge service deck', [24, 31, 56, 62], -35),
+  flat('d8', 'bridges', 'Gauge service deck', [40, 45, 56, 62], -35),
+  way('d9', 'bridges', 'Signal stair', [10, -35, 49], [21, -29, 49], 3),
+  flat('d10', 'bridges', 'Pipe signal box', [21, 24, 46, 50], -29),
+  flat('d11', 'bridges', 'Signal stair foot', [8, 10, 46, 50], -35),
+  flat('d12', 'bridges', 'Valve gallery', [-10, 0, 10, 34], -30, 5, { district: 'ward' }),
+  flat('d13', 'bridges', 'Lantern service bay', [0, 8, 15, 24], -30, 5, { district: 'ward' }),
+  way('d14', 'bridges', 'Pressure stair', [6, -30, 24], [6, -35, 34], 4),
+  flat('d15', 'bridges', 'Pipe signal balcony', [21, 24, 40, 46], -29),
+  way('d16', 'bridges', 'Signal return stair', [24, -29, 42], [35, -35, 42], 4),
+  flat('d17', 'bridges', 'Gauge service door', [35, 39, 40, 44], -35),
+  flat('d18', 'bridges', 'Sump bypass', [8, 11, 62, 66], -40),
+  way('d19', 'bridges', 'Sump return stair', [11, -40, 64], [24, -35, 64], 4),
+  flat('d20', 'bridges', 'Sump bypass door', [24, 29, 62, 66], -35),
+  way('d21', 'bridges', 'Water pressure stair', [43, -35, 44], [43, -20, 19], 4),
+  flat('d22', 'bridges', 'Pressure stair landing', [41, 45, 15, 19], -20),
   way('v7', 'vein', 'Repair stair', [-12, -44, 22], [-12, -60, 50], 4, 5, { paint: V + '07-repair-shop' }),
   flat('v6', 'vein', 'its foot', [-14, -10, 50, 56], -60),
   // the canyon's floor
@@ -268,17 +307,19 @@ export const WAYS = [
   flat('f4', 'vein', 'Settling trough', [-62, -44, 4, 8], -60),
   way('f5', 'vein', 'Settling stair', [-62, -60, 6], [-73, -54, 6], 4),
   flat('f6', 'vein', 'Settling landing', [-77, -73, -4, 8], -54),
-  flat('f7', 'vein', 'Return sluice', [-73, -62, -4, 0], -54),
+  flat('f7', 'vein', 'Return sluice', [-73, -62, -4, 4], -54),
+  way('f8', 'vein', 'Flue stair', [-77, -54, 0], [-95, -44, 0], 4),
+  flat('f9', 'vein', 'Flue landing', [-99, -95, -2, 12], -44),
+  flat('f10', 'vein', 'Heating lane', [-95, -71, 8, 12], -44),
+  way('f11', 'vein', 'East channel stair', [8, -54, 6], [25, -44, 6], 4),
+  flat('f12', 'vein', 'Pipe landing', [25, 29, 4, 16], -44),
+  flat('f13', 'vein', 'Pipe gallery', [8, 25, 12, 16], -44),
 ];
 
 // Leave open stairwells in the decks. The end of each run meets a landing
 // edge, with no duplicate slab inside the run. The Red Main occupies the
 // centre of the bridge at the same level, so trim its footprint too.
-function notch(span, run) {
-  const r = [...WAYS, ...LEGS].find((v) => v.id === run);
-  const half = r.w / 2, x = r.a[0] === r.b[0] ? half : 0, z = x ? 0 : half;
-  const [a, b] = [Math.min(r.a[0], r.b[0]) - x, Math.max(r.a[0], r.b[0]) + x];
-  const [c, d] = [Math.min(r.a[2], r.b[2]) - z, Math.max(r.a[2], r.b[2]) + z];
+function trim(span, run, a, b, c, d) {
   for (const v of WAYS.filter((piece) => piece.span === span || piece.id === span)) {
     const [x0, x1, z0, z1] = v.at;
     const p = Math.max(a, x0), q = Math.min(b, x1), s = Math.max(c, z0), t = Math.min(d, z1);
@@ -292,10 +333,16 @@ function notch(span, run) {
   }
 }
 for (const [span, run] of [
-  ['a2', 'a4'], ['a3', 'k2'], ['a6', 'a7'], ['b1', 'b2'],
+  ['a1', 'a14'], ['a2', 'a4'], ['a3', 'k2'], ['a6', 'a7'], ['b1', 'b2'],
   ['b3', 'b4'], ['b3', 'b5'], ['c1', 'c2'], ['c1', 'c4'],
-  ['d3', 'V4'], ['d4', 'd5'], ['f1', 'f3'],
-]) notch(span, run);
+  ['c0', 'c0f'], ['c0', 'c0g'], ['c3', 'c6'], ['a8', 'a13'], ['d3', 'V4'], ['d4', 'd5'], ['f1', 'f3'],
+]) {
+  const r = [...WAYS, ...LEGS].find((v) => v.id === run);
+  const half = r.w / 2, x = r.a[0] === r.b[0] ? half : 0, z = x ? 0 : half;
+  trim(span, run, Math.min(r.a[0], r.b[0]) - x, Math.max(r.a[0], r.b[0]) + x,
+    Math.min(r.a[2], r.b[2]) - z, Math.max(r.a[2], r.b[2]) + z);
+}
+trim('a8', 'lookout', -17, -14, -10, -4);
 
 /** ways that are not walked: a jump down, a hook up, the steam */
 export const LEAPS = [
@@ -369,11 +416,11 @@ export const SPOTS = [
 
 /** what one sees along the canyon of where one was and where one goes: from [x, floor, z] to [x, y, z] */
 export const VIEWS = [
-  ['S2', 'the Market’s ramp across the canyon, and the great lantern at the bend', [-30, 0, -11.5], [-30, 0.5, 9.5]], ['S2', 'the great lantern at the bend', [-12, 0, -11.5], [-1, 4, 13]], ['S2', 'the hole in the tower, with the train in it', [-14, 0, -20], [17, 13, 6]], ['S2', 'the Cage bridge and the red trunks under it', [-36, 0, -11], [-37, -19, 5]],
-  ['S4', 'Train Street, going up into the tower', [12, 0, -16], [13, 6, 33]], ['T1', 'the food deck, across and below', [9, 0, 10], [-12, -1, 24]], ['T2', 'the Water Gate on its bridge, 25 m down', [36, 5, 43], [46, -17, 52]], ['T2', 'the stairs, across the canyon', [12, 5, 43], [2, -8, 64]], ['T4', 'the roofs and foot bridges of the Square, through the hole', [24, 11, 10], [-4, 14, -10]],
+  ['S2', 'the Market’s ramp across the canyon, and the great lantern at the bend', [-30, 0, -11.5], [-30, 0.5, 9.5]], ['S2', 'the great lantern at the bend', [-12, 0, -11.5], [-1, 4, 13]], ['S2', 'the hole in the tower, with the train in it', [-14, 0, -20], [17, 13, 6]], ['S2', 'the Cage bridge and the red trunks under it', [-38, 0, -10.3], [-37, -19, 7]],
+  ['S4', 'Train Street, going up into the tower', [12, 0, -16], [13, 6, 33]], ['T1', 'the food deck, across and below', [9, 0, 10], [-12, -1, 24]], ['T2', 'the Water Gate on its bridge, 25 m down', [50, 5, 43.7], [50, -17, 55]], ['T2', 'the stairs, across the canyon', [12, 5, 43], [2, -8, 64]], ['T4', 'the roofs and foot bridges of the Square, through the hole', [24, 11, 10], [-4, 14, -10]],
   ['K2', 'the Square’s rail, across the canyon', [-36, 1, 9], [-30, 1, -11]], ['K3', 'Train Street, where one was', [-11, -2, 26], [9, 2, 14]], ['K3', 'the Drying deck and the Long Landing, where one goes', [-11, -2, 40], [-3, -9, 63]],
-  ['E3', 'the concourse, where one was', [-4, -10, 63], [14, 7, 43]], ['E3', 'the Food Deck’s lights over one’s head', [0, -10, 64], [-10.5, -1, 44]], ['E5', 'the Water Gate on its bridge', [50, -20, 68], [50, -17, 46]], ['W1', 'the stairs one came down', [47, -20, 46], [40, -14, 61]], ['W1', 'the red pot of the court', [46.5, -20, 13], [38, -28, 0]],
-  ['W3', 'the dry channel and the Trunk bridge', [-12, -30, -11], [-20, -52, 0]], ['W3', 'the gate of the Vein', [-18, -30, -14.5], [-50, -38, -14.5]], ['V1', 'the Laundry bridge, where one was', [-40, -37, -11], [-26, -28.5, -4]], ['V3', 'the Valve floor’s way out: the bend', [-30, -44, 10], [-4, -42, 8]], ['V4', 'the Main’s head and the works it came from', [30, -35, 53], [-9, -33.5, 53]], ['V5', 'the burst joint, and the steam up to it', [20, -60, 48], [42, -36, 52]],
+  ['E3', 'the concourse, where one was', [-4, -10, 63], [14, 7, 43]], ['E3', 'the Food Deck’s lights over one’s head', [-5, -10, 64], [-10.5, -1, 44]], ['E5', 'the Water Gate on its bridge', [50, -20, 68], [50, -17, 46]], ['W1', 'the stairs one came down', [47, -20, 46], [40, -14, 61]], ['W1', 'the red pot of the court', [46.5, -20, 13], [38, -28, 0]],
+  ['W3', 'the dry channel and the Trunk bridge', [-15.5, -30, -10.25], [-20, -52, 3]], ['W3', 'the gate of the Vein', [-18, -30, -14.5], [-50, -38, -14.5]], ['V1', 'the Laundry bridge, where one was', [-36, -34.9, -11], [-26, -28.5, -8]], ['V3', 'the Valve floor’s way out: the bend', [-30, -44, 10], [-4, -42, 8]], ['V4', 'the Main’s head and the works it came from', [30, -35, 53], [-9, -33.5, 53]], ['V5', 'the burst joint, and the steam up to it', [20, -60, 48], [42, -36, 52]],
 ];
 
 const shots = (dir, list) => list.map(([file, ...r]) => [dir + file, ...r]);
@@ -433,7 +480,7 @@ export const SHOTS = [
     ['04-court-from-above', 'W1', [46.5, -20, 13], [38, -28, 0]],
     ['05-cut-flats', 'W-a', [12, -30, -36], [1, -27, -36]],
     ['06-laundry-deck', 'W3', [32, -30, -14.5], [-24, -27, -14.5]],
-    ['07-light-shaft-down', 'a8b', [-20, -30, -4.4], [-20, -52, 2.5], 'one looks through the gap in the Laundry bridge on to the dry channel, 24 m down'],
+    ['07-light-shaft-down', 'a8b', [-20, -30, -2.2], [-20, -52, 2.5], 'one looks through the gap in the Laundry bridge on to the dry channel, 24 m down'],
     ['08-light-shaft-up', 'W-y', [34, -30, -2], [40, -16, 10]],
     ['09-blackout', 'W-hall', [42, -30, -59], [42, -27, -79]],
     ['10-edge-to-the-vein', 'W3', [-12, -30, -14], [-24, -27, -14.5], 'walking out of the Ward the canyon and its trunks are at the left hand, the tea stall at the right'],
@@ -447,7 +494,7 @@ export const SHOTS = [
     ['06-on-the-pipe', 'V4', [-4, -35, 53], [45, -34, 53]],
     ['07-repair-shop', 'V-a', [-60, -44, 43], [-71, -41, 43]],
     ['08-gauge-yard', 'V5', [-4, -60, 53], [55, -54, 52]],
-    ['09-rats-climbing', 'V4', [34, -35, 55], [34, -57, 63], 'out, with its quest; instead: the jump off the red main, the umbrella opening, the gauge yard 25 m below'],
+    ['09-rats-climbing', 'V4', [34, -35, 55.8], [34, -54, 62], 'out, with its quest; instead: the jump off the red main, the umbrella opening, the gauge yard 25 m below'],
     ['10-neon-hawk', 'V-hall', [-36, -44, 28], [-20, -39, 44]],
   ]),
 ];

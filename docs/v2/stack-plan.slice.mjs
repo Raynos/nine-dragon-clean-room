@@ -14,7 +14,7 @@ export function districtOf(v) {
   if (v.place === 'bridges') {
     if (/^(a[1-4]|b[1-4])(?![0-9])/.test(v.id)) return 'market';
     if (/^(b5|c[0-4])/.test(v.id)) return 'steps';
-    if (/^(c5|a8|d1)/.test(v.id)) return 'ward';
+    if (/^(c5|a8|d1)(?![0-9])/.test(v.id)) return 'ward';
     return 'vein';
   }
   return v.place;
