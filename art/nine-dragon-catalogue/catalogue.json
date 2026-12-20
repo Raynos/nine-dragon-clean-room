@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T17:34:12.455571+00:00",
+  "updated": "2026-12-20T17:41:06.855549+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -25166,9 +25166,343 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-heron-steps-entry",
       "preview": null,
       "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-old-street-barber.jade-weft-towel-shelf",
+      "name": "jade weft towel shelf",
+      "pack": "Old Street Barber Shop: fitted shop details",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Temple Street",
+        "Eighteen Steps",
+        "West Market",
+        "Sparrow Town"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-old-street-barber",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-old-street-barber.longevity-silver-mirror",
+      "name": "longevity silver mirror",
+      "pack": "Old Street Barber Shop: fitted shop details",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Temple Street",
+        "Eighteen Steps",
+        "West Market",
+        "Sparrow Town"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-old-street-barber",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-old-street-barber.three-tonic-rack",
+      "name": "three tonic rack",
+      "pack": "Old Street Barber Shop: fitted shop details",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Temple Street",
+        "Eighteen Steps",
+        "West Market",
+        "Sparrow Town"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-old-street-barber",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-old-street-barber.plum-lather-bowl",
+      "name": "plum lather bowl",
+      "pack": "Old Street Barber Shop: fitted shop details",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Temple Street",
+        "Eighteen Steps",
+        "West Market",
+        "Sparrow Town"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-old-street-barber",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-old-street-barber.jade-spiral-pole",
+      "name": "jade spiral pole",
+      "pack": "Old Street Barber Shop: fitted shop details",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Temple Street",
+        "Eighteen Steps",
+        "West Market",
+        "Sparrow Town"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-old-street-barber",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-night-heron-mechanic.glazed-fitting-rack",
+      "name": "glazed fitting rack",
+      "pack": "Night Heron: mechanic-shop storage",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Furnace Ward",
+        "Pile Forest",
+        "Through-Tower Station",
+        "Black Lotus",
+        "Ghost Station"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-night-heron-mechanic",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-night-heron-mechanic.ribbed-roll-mat",
+      "name": "ribbed roll mat",
+      "pack": "Night Heron: mechanic-shop storage",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Furnace Ward",
+        "Pile Forest",
+        "Through-Tower Station",
+        "Black Lotus",
+        "Ghost Station"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-night-heron-mechanic",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-night-heron-mechanic.folded-printed-stock-box",
+      "name": "folded printed stock box",
+      "pack": "Night Heron: mechanic-shop storage",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Furnace Ward",
+        "Pile Forest",
+        "Through-Tower Station",
+        "Black Lotus",
+        "Ghost Station"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-night-heron-mechanic",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-night-heron-mechanic.nested-tin-parts-trays",
+      "name": "nested tin parts trays",
+      "pack": "Night Heron: mechanic-shop storage",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Furnace Ward",
+        "Pile Forest",
+        "Through-Tower Station",
+        "Black Lotus",
+        "Ghost Station"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-night-heron-mechanic",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-night-heron-mechanic.stock-drawers",
+      "name": "stock drawers",
+      "pack": "Night Heron: mechanic-shop storage",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Furnace Ward",
+        "Pile Forest",
+        "Through-Tower Station",
+        "Black Lotus",
+        "Ghost Station"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-night-heron-mechanic",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-plum-thread-alley.camellia-tissue-parcels",
+      "name": "camellia tissue parcels",
+      "pack": "Plum Thread Alley: textile and household goods",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Eighteen Steps",
+        "Sparrow Town",
+        "Rooftop Town",
+        "Rain Works"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-plum-thread-alley",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-plum-thread-alley.coiled-sewing-casket",
+      "name": "coiled sewing casket",
+      "pack": "Plum Thread Alley: textile and household goods",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Eighteen Steps",
+        "Sparrow Town",
+        "Rooftop Town",
+        "Rain Works"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-plum-thread-alley",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-plum-thread-alley.persimmon-stitch-bag",
+      "name": "persimmon stitch bag",
+      "pack": "Plum Thread Alley: textile and household goods",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Eighteen Steps",
+        "Sparrow Town",
+        "Rooftop Town",
+        "Rain Works"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-plum-thread-alley",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-plum-thread-alley.folded-reed-sunning-mat",
+      "name": "folded reed sunning mat",
+      "pack": "Plum Thread Alley: textile and household goods",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Eighteen Steps",
+        "Sparrow Town",
+        "Rooftop Town",
+        "Rain Works"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-plum-thread-alley",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
+    },
+    {
+      "id": "ultra-plum-thread-alley.grip-slot-washboard",
+      "name": "grip slot washboard",
+      "pack": "Plum Thread Alley: textile and household goods",
+      "category": "Asset quality remaster",
+      "districts": [
+        "Taiping Ward",
+        "Eighteen Steps",
+        "Sparrow Town",
+        "Rooftop Town",
+        "Rain Works"
+      ],
+      "priority": "P0",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone validated candidate; not final approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-plum-thread-alley",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, actual visual proof, tested LOD or justified exception, attribution/provenance."
     }
   ],
   "packs": [
+    {
+      "name": "Plum Thread Alley: textile and household goods",
+      "desc": "Five original decor props, each near and mid LOD: tissue parcels, sewing basket, sewn bag, bound bamboo mat, washboard with true grip slot. 99,326→33,106 triangles; ten Blender imports, Khronos validation and deterministic rebuild checked; static, real labeled standalone proof.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-plum-thread-alley",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-plum-thread-alley-1.webp",
+      "morePreviews": [
+        "previews/ultra-plum-thread-alley-2.webp",
+        "previews/ultra-plum-thread-alley-3.webp"
+      ]
+    },
+    {
+      "name": "Night Heron: mechanic-shop storage",
+      "desc": "Five original static workshop pieces, each near and mid LOD: glazed fittings, hollow rolled mat, folded printed carton, tin parts trays and drawer cabinet. 44,266→16,310 triangles, all ten Blender and Khronos verification passes; actual washer and coil aperture checks.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-night-heron-mechanic",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-night-heron-mechanic-1.webp",
+      "morePreviews": [
+        "previews/ultra-night-heron-mechanic-2.webp",
+        "previews/ultra-night-heron-mechanic-3.webp"
+      ]
+    },
+    {
+      "name": "Old Street Barber Shop: fitted shop details",
+      "desc": "Five original static shop props with two LODs: woven towel shelf, ornate silver-backed mirror, tonic rack, ceramic lather bowl, spiral pole. 42,116→16,006 triangles total; native Blender and Khronos checks for all ten GLBs. Real labeled standalone proof.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-old-street-barber",
+      "status": "quality remaster / source checkpoint",
+      "preview": "previews/ultra-old-street-barber-1.webp",
+      "morePreviews": [
+        "previews/ultra-old-street-barber-2.webp",
+        "previews/ultra-old-street-barber-3.webp",
+        "previews/ultra-old-street-barber-4.webp"
+      ]
+    },
     {
       "name": "Heron Steps: residential entry fixtures",
       "desc": "Five original decorative entry pieces ×2 LOD. Brass call housing with fictional bilingual labels, porcelain address, real open cedar fretwork, carved boot scraper and wrought scroll bracket. 29,986→13,138 triangles; all ten independently Blender imported, zero degenerate faces and finite checked attributes. Actual imported photos. Nonfunctional access hardware.",
@@ -25176,7 +25510,8 @@
       "status": "quality remaster / source checkpoint",
       "preview": "previews/ultra-heron-steps-entry-1.webp",
       "morePreviews": [
-        "previews/ultra-heron-steps-entry-2.webp"
+        "previews/ultra-heron-steps-entry-2.webp",
+        "previews/ultra-heron-steps-entry-3.webp"
       ]
     },
     {
@@ -25186,7 +25521,8 @@
       "status": "quality remaster / source checkpoint",
       "preview": "previews/ultra-willow-hour-1.webp",
       "morePreviews": [
-        "previews/ultra-willow-hour-2.webp"
+        "previews/ultra-willow-hour-2.webp",
+        "previews/ultra-willow-hour-3.webp"
       ]
     },
     {
