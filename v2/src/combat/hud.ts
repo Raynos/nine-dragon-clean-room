@@ -5,6 +5,7 @@ import type { SpringCamera } from '../actors/camera';
 import { M } from '../metrics';
 import type { Tell } from './events';
 import type { Fight } from './fight';
+import type { FightView } from './view';
 
 const CSS = `
 #arena { position: fixed; inset: 0; pointer-events: none; font: 600 14px/1.2 system-ui, sans-serif; color: #f4efe4; text-shadow: 0 1px 2px #000a; overflow: hidden; }
@@ -17,6 +18,8 @@ const CSS = `
 #arena .cross { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px; border: 2px solid #f4efe4cc; border-radius: 50%; box-sizing: border-box; }
 #arena .cross i { position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px; background: #f4efe4; border-radius: 50%; }
 #arena .num { position: absolute; left: 0; top: 0; font-size: 18px; white-space: nowrap; } #arena .num.crit { font-size: 25px; color: #ffd27a; } #arena .num.weak { font-size: 14px; color: #b9c0c8; }
+#arena .num.answer { font-size: clamp(16px, 2.4vw, 21px); font-weight: 800; line-height: 1.3; color: #fff1cd; padding: 3px 15px 4px; background: linear-gradient(90deg,transparent,#13221fc9 13% 87%,transparent); text-shadow: 0 1px 2px #061414, 0 0 5px #061414; }
+#arena .num.perfect { color: #bbffef; }
 #arena .edge { position: absolute; left: 0; top: 0; width: 0; height: 0; border: 13px solid transparent; border-bottom: 24px solid #ff5a1f; border-top: 0; margin: -12px -13px; }
 #arena .hurt { position: absolute; inset: 0; box-shadow: inset 0 0 110px 20px #c8281a; opacity: 0; }
 #arena .down { position: absolute; left: 8%; right: 8%; top: 30%; text-align: center; font-size: 26px; }
@@ -30,7 +33,7 @@ export class ArenaHud {
   /** what this fight is, and the big word in the middle */
   title = '';
   word = '';
-  private nums: { el: HTMLElement; at: THREE.Vector3; t: number }[] = [];
+  private nums: { el: HTMLElement; at: THREE.Vector3; t: number; foe?: Tell['foe'] }[] = [];
   private edges: HTMLElement[] = [];
   /** this one's blow is written elsewhere (the game's own target frame) */
   written: (f: Tell['foe']) => boolean = () => false;
@@ -39,7 +42,7 @@ export class ArenaHud {
   private v = new THREE.Vector3();
 
   /** `bare`: only the fight's own signs, with the game's HUD for the rest */
-  constructor(private fight: Fight, private camera: THREE.PerspectiveCamera, bare = false) {
+  constructor(private fight: Fight, private camera: THREE.PerspectiveCamera, bare = false, private view?: Pick<FightView, 'healthMarker'>) {
     const style = document.createElement('style');
     style.textContent = CSS;
     document.head.append(style);
@@ -53,9 +56,9 @@ export class ArenaHud {
     fight.on((e) => {
       if (e.type === 'tell' && !this.written(e.tell.foe)) word(`${e.tell.foe.name}: ${e.tell.attack.name}`, 1.2);
       if (e.type === 'evade' && e.slip) word('Slipped');
-      if (e.type === 'parry') this.number(e.precise ? 'Perfect parry' : 'Parried', e.at, 'crit');
+      if (e.type === 'parry') this.number(e.precise ? 'Perfect parry' : 'Parried', e.at, e.precise ? 'answer perfect' : 'answer', e.near ? e.tell.foe : undefined);
       // (the body and its bar say so; the word only until it is known)
-      if (e.type === 'broken' && this.told < 3) { this.told++; this.number('Broken', e.foe.chest, 'crit'); this.quiet = e.foe; this.quietTo = fight.time + 0.3; }
+      if (e.type === 'broken' && this.told < 3) { this.told++; this.number('Broken', e.foe.chest, 'answer', e.foe); this.quiet = e.foe; this.quietTo = fight.time + 0.3; }
       if (e.type === 'line_cut') word('Your line is cut');
       if (e.type === 'called') word('A friend comes');
       if (e.type === 'rise') word(`${e.foe.name} gets up`);
@@ -70,12 +73,13 @@ export class ArenaHud {
   private quietTo = 0;
   /** what is written for the weapon in hand: only when it changes */
   private armed = '';
-  private number(text: string, at: THREE.Vector3Like, kind: string): void {
+  private number(text: string, at: THREE.Vector3Like, kind: string, foe?: Tell['foe']): void {
     const el = document.createElement('div');
     el.className = `num ${kind}`;
     el.textContent = text;
     this.root.append(el);
-    this.nums.push({ el, at: new THREE.Vector3(at.x + (Math.random() - 0.5) * 0.5, at.y + 0.5, at.z), t: 0 });
+    const spread = kind.startsWith('answer') ? 0 : (Math.random() - .5) * .5;
+    this.nums.push({ el, foe, at: new THREE.Vector3(at.x + spread, at.y + .5, at.z), t: 0 });
   }
   /** where a point is on the screen, and whether it is on it */
   private screen(p: THREE.Vector3Like): { x: number; y: number; on: boolean } {
@@ -104,6 +108,18 @@ export class ArenaHud {
       n.t += dt; n.at.y += dt * 1.1;
       if (n.t > 0.8) { n.el.remove(); this.nums.splice(i, 1); continue; }
       const s = this.screen(n.at);
+      if (n.el.classList.contains('answer') && s.on) {
+        // Tuck the word above the projected bar, even when the camera tilts
+        // down. Keep a ranged deflection at the Courier, beside the bolt.
+        const point = n.foe && this.view?.healthMarker(n.foe);
+        const bar = point && this.screen(point);
+        const edge = Math.min(innerWidth * .5, 98);
+        s.x = Math.max(edge, Math.min(innerWidth - edge, s.x));
+        if (bar?.on && Math.abs(bar.x - s.x) < edge + 42 && bar.y < s.y + 36) {
+          s.y = Math.min(s.y, bar.y - 28 - n.t * 24);
+        }
+        s.y = Math.max(26, Math.min(innerHeight - 26, s.y));
+      }
       n.el.style.opacity = s.on ? `${Math.min(1, (0.8 - n.t) * 4)}` : '0';
       n.el.style.transform = `translate(${s.x.toFixed(0)}px, ${s.y.toFixed(0)}px) translate(-50%, -50%)`;
     }

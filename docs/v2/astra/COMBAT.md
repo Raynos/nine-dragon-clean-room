@@ -17,6 +17,12 @@ A player holding still could leave the fighter walking in a circle for at least 
 
 The [distance tests](../../../v2/tests/combat/reach.test.ts) cover both sides, three gaps and the longer chop. The [street tests](../../../v2/tests/chapter/street-duels.test.ts) reproduce four starting places using real Square ground. All four reached a stationary target inside six seconds, without a rescue. The human test is whether the incoming attack is as legible on a small screen when you are moving.
 
+### The first parry by touch
+
+![Wind-up, perfect parry and counter using the actual touch controls](photos/first-parry.jpg)
+
+In a fresh game, stage one Cleaver Boy at (−99, 250, −28.5) and face him from (−101, 250, −28). A held tick in Chrome let us tap the live touch buttons just before contact and step through the resulting exchange. Portrait 402 × 874, about 67 ms before the chop, gave a perfect parry and a counter for 32. Landscape 844 × 390, about 183 ms early, gave an ordinary parry and a counter for 35. Damage also depends on the hit, so these two values do not compare counter power. Both showed the matching hint and kept the status clear of the health bar. The minimap retained the objective while the large marker stayed out of the fight. This is a timing and presentation check in WebGL2 phone emulation. An uninterrupted attempt on a device remains open.
+
 The Hawk stress test uses his authored first-phase moves, a visor gunner and a reinforcement actually called by a runner. The peak was two attackers, including 29 ticks with Hawk and an add attacking together. The 300-second mixed crowd and 600-second arena soak also passed. Across the soak, 52 hits and eight defeats occurred. The shortest warning was 0.600 s. Sampled contacts stayed inside the warning geometry within the test’s 0.15 m tolerance.
 
 ### Defeat and retry

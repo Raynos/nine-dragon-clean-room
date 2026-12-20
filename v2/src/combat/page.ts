@@ -57,7 +57,7 @@ export async function bootArena(tier: Tier, q: URLSearchParams): Promise<void> {
   const hero = new Mover(place, start);
   const fight = new Fight({ place, hero, nav, level, dens: den ? arena.dens : [], wet: arena.wetAt, seed: q.get('seed') ?? 'arena' });
   const rides = new Rides(phys, []), cam = new SpringCamera(phys), framing = new Framing(cam, fight), view = new View(renderer, tier, arena.geo, rides), input = new Input(canvas);
-  const show = new FightView(view.scene, view.camera, fight, arena, q.get('stand') === '1' ? undefined : { tier: tier.name === 'phone' ? 'phone' : 'desktop' }), hud = new ArenaHud(fight, view.camera);
+  const show = new FightView(view.scene, view.camera, fight, arena, q.get('stand') === '1' ? undefined : { tier: tier.name === 'phone' ? 'phone' : 'desktop' }), hud = new ArenaHud(fight, view.camera, false, show);
   // (the real Courier: a capsule says nothing of how a blow feels)
   let gone = 0;
   if (q.get('stand') !== '1') {

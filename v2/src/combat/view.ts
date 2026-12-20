@@ -239,6 +239,14 @@ export class FightView {
     return all;
   }
 
+  /** The actual marker height includes the equipped body and rare scale. */
+  healthMarker(f: Foe): THREE.Vector3Like | null {
+    const body = this.bodies.get(f);
+    if (!body?.group.visible || !body.bar.visible) return null;
+    const p = body.group.position;
+    return { x: p.x, y: p.y + body.bar.position.y, z: p.z };
+  }
+
   private drawFoe(f: Foe, b: Body, dt: number): void {
     const now = this.fight.time, act = f.act, k = f.kind, meant = f.awake; // (two who spar warn nobody)
     b.group.position.set(f.pos.x, f.pos.y, f.pos.z);

@@ -239,7 +239,7 @@ export class Play {
     this.fightView = new FightView(scene, camera, fight, { wet: [] }, { tier: s.phone ? 'phone' : 'desktop', shared: s.town?.view.shared });
     honestKeys(s.view.renderer);
     this.warmUp = new WarmUp(scene, () => this.fightView.stock());
-    this.fightHud = new ArenaHud(fight, camera, true);
+    this.fightHud = new ArenaHud(fight, camera, true, this.fightView);
     // the real Courier, dressed city or grey
     const { view, dress, phone } = s, tier = phone ? 'heroPhone' : 'hero', body = dress?.body ?? create(COURIER, 1, tier, { head: headFor({ params: COURIER, seed: 1, tier, outfit: COURIER_OUTFIT }) });
     this.courier = body;

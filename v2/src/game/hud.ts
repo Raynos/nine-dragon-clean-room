@@ -423,7 +423,12 @@ export class GameHud {
   /** on the thing, or on the edge of the screen it is past; clear of the facts and of the thumbs */
   private mark(to: ReturnType<Game['target']>): void {
     const m = this.el.mark, w = innerWidth, h = innerHeight, tall = w < h;
-    if (!to || this.paused || this.g.riding || to.dist < 2.5 || (this.g.fight.fighting && to.dist < 25)) { m.style.display = 'none'; return; }
+    // Far directions remain on the minimap. Leave the combat lane free of
+    // diamonds while a nearby opponent, swing or counter has priority.
+    const fight = this.g.fight;
+    const engaged = fight.fighting && (fight.director.tells.length > 0 || fight.fighter.counter > 0 ||
+      fight.foes.some(f => f.awake && f.open && Math.hypot(f.pos.x - fight.hero.pos.x, f.pos.y - fight.hero.pos.y, f.pos.z - fight.hero.pos.z) < 12));
+    if (!to || this.paused || this.g.riding || engaged || to.dist < 2.5 || (fight.fighting && to.dist < 25)) { m.style.display = 'none'; return; }
     const lift = !this.g.directions.guiding && !this.g.directions.work && this.g.log.tracked()?.step.goal.do === 'hook' ? 0 : to.go === to.at ? 2.4 : 1.4, v = this.v.set(to.go.x, to.go.y + lift, to.go.z).applyMatrix4(this.camera.matrixWorldInverse), back = v.z > -0.1;
     v.applyMatrix4(this.camera.projectionMatrix);
     let x = back ? (v.x > 0 ? -2 : 2) : v.x, y = back ? 0 : v.y;
