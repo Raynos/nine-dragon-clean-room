@@ -2,6 +2,7 @@
 // baked once, with no shadow or reflection cameras drawing the volume again.
 import * as THREE from 'three/webgpu';
 import type { Vec } from '../core/hook';
+import type { Look } from '../look';
 import { hash3 } from '../look/rng';
 import { attribute, cameraPosition, exp, float, length, max, mix, positionWorld, smoothstep, texture, uv, vec3 } from '../look/tsl';
 import { Skin, along, type Face } from './faces';
@@ -77,7 +78,7 @@ export class Skyline {
   readonly stats = { draw: 0, triangles: 0, buildMs: 0 };
   private readonly outside: THREE.Mesh;
 
-  constructor(scene: THREE.Scene, phone: boolean) {
+  constructor(scene: THREE.Scene, phone: boolean, look?: Pick<Look, 'atlas' | 'ctx'>) {
     const begin = performance.now(), skin = new Skin();
     const flats = new Plates(), decks = new Plates(), facade = new Plates();
     skin.each((f) => {
