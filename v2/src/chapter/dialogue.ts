@@ -1,7 +1,7 @@
-import { PRICE_LINES, SQUARE_LINES, SQUARE_WORK } from './script.ts';
+import { SIGNAL_LINES, PRICE_LINES, SQUARE_LINES, SQUARE_WORK } from './script.ts';
 import type { QuestLine } from '../quests/lines.ts';
 
-export const SCRIPT = { ...SQUARE_LINES, ...SQUARE_WORK, ...PRICE_LINES };
+export const SCRIPT = { ...SQUARE_LINES, ...SQUARE_WORK, ...PRICE_LINES, ...SIGNAL_LINES };
 export type ChapterLine = keyof typeof SCRIPT;
 export const CHAPTER_LINES = Object.fromEntries(Object.entries(SCRIPT).map(([id, [who, text]]) => {
   const first = 'dead-drop/en_dd.' + id;

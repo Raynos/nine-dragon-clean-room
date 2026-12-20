@@ -151,3 +151,31 @@ export const PRICE_LINES = {
   'pang.station': ['pang', '[public address] Through Tower Station. Exit by the big clock.'],
   'pang.steps': ['pang', '[public address] Eighteen Steps. End of the line. Please mind the gap.'],
 } as const;
+
+/** The six inspection tapes. Their other side is a passenger's message. */
+export const SIGNAL_LINES = {
+  'radio.square-b': ['mei', '[a voice cutting in over a bad line] Excuse me? Vacant? I’ve got a shop full of people. Hello?'],
+  'radio.station': ['pang', '[reading a report into a portable recorder] Carriage three. Found a tin of keys under the seat. All of them say vacant.'],
+  'radio.station-b': ['tenant', '[whispered from the next seat] Pass them on to the fish man, by the goldfish steps. He sees everybody.'],
+  'radio.market': ['ho', '[speaking over a pump] The key to number four came back with a little red boot tied on.'],
+  'radio.market-b': ['ho', '[worried, in a quieter voice] Try the herb sellers off the long landing. One of them wears the other boot.'],
+  'radio.steps': ['fei', '[struggling to keep his voice level] They came while we were out. They put my wife on a lift with no number.'],
+  'radio.steps-b': ['fei', '[very clear, sending a message] If you get through to the shared kitchen in the ward, ask for the old switchboard.'],
+  'radio.ward': ['diver', '[grinning over a crackly telephone] Listen to that. I pulled the phone out of the water and it was ringing.'],
+  'radio.ward-b': ['diver', '[quick and excited] That sound behind her. I know that pump. It’s the family ledge, right above the return main.'],
+  'radio.vein': ['yee', '[a little frightened, a little proud] I can get everybody on the line at once. Only we need a moving aerial.'],
+  'radio.vein-b': ['yee', '[in a hurry] I left the plug under the last seat in carriage three. Wait until the train starts.'],
+  'radio.train': ['pang', '[gentle, over the train address system] Ladies and gentlemen. We’ve been asked to make room for a few more passengers.'],
+  'radio.join': ['yee', '[calling into a microphone] Covered Road, thirty one. Anybody home?'],
+  'radio.meet': ['mei', '[laughing with relief] Yes! We’re here! I’ve got half the street in the shop. Put us down as occupied!'],
+  'radio.home': ['tenant', '[to somebody beside her, amazed] Hear that, lad? That’s my sister.'],
+  'mei.second': ['mei', '[pleased, speaking over the clatter of a machine] We heard your train all the way over here. I’d forgotten the sound of her voice.'],
+  'mei.ladder': ['mei', '[calling from the yard] If you see the ladder up there, kick it down. The catch sticks.'],
+  'mei.marks': ['mei', '[explaining to somebody beside her] That line under the fish is the way to the stairs. Leave it there.'],
+  'guard.aerial': ['guard', '[maintenance announcement] If the reception drifts, turn the wheel until all five lights come on.'],
+  'guard.tools': ['guard', '[pleased] There’s a little tin up there, just under the lip. Help yourself.'],
+  'tenant.vista': ['tenant', '[speaking over a gust of wind] See that little strip of red? That’s our street. Look how far we’ve come.'],
+  'tenant.gone': ['tenant', '[calling down through the stairwell] They’ve got a spare fuse round the back of the tea shop.'],
+  'tenant.bell': ['tenant', '[amused and startled] That’s the dinner bell! Come on down before it gets cold.'],
+  'seven.spare': ['seven', '[sotto voce] Keep this between us. There’s a second latch under the counter.'],
+} as const;
