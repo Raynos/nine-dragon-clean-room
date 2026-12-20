@@ -183,11 +183,20 @@ export class Day {
 
   constructor(private noise: THREE.Texture, private time: N, phone: boolean, bakedOpenness = false) {
     const size = phone ? 1024 : 2048;
-    this.farRT = new THREE.RenderTarget(size, size, { type: THREE.HalfFloatType, format: THREE.RedFormat, depthBuffer: true, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
+    const depthless = phone && bakedOpenness;
+    // These Stack maps only sample one ordered quantity. A reduction in
+    // the colour attachment keeps the nearest shadow caster or highest roof
+    // with no separate depth storage.
+    const reduce = (equation: typeof THREE.MinEquation | typeof THREE.MaxEquation) => depthless ? {
+      transparent: true, forceSinglePass: true, depthTest: false, depthWrite: false,
+      blending: THREE.CustomBlending, blendEquation: equation,
+      blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor,
+    } : {};
+    this.farRT = new THREE.RenderTarget(size, size, { type: THREE.HalfFloatType, format: THREE.RedFormat, depthBuffer: !depthless, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
     this.farRT.texture.name = 'far-shadow';
     this.farCam = new THREE.OrthographicCamera(-DAY.far, DAY.far, DAY.far, -DAY.far, 1, 1600);
     this.farCam.layers.set(FAR_LAYER);
-    this.farMat = new THREE.MeshBasicNodeMaterial({ side: THREE.DoubleSide, fog: false });
+    this.farMat = new THREE.MeshBasicNodeMaterial({ side: THREE.DoubleSide, fog: false, ...reduce(THREE.MinEquation) });
     // what is stored is how far along the sun's ray the surface is, 0 at the sun's end to 1
     const d = this.farM.mul(vec4(positionWorld, 1)).z;
     this.farMat.colorNode = vec4(d, d, d, 1);
@@ -198,26 +207,26 @@ export class Day {
     // With a baked openness field, the roof image is read only for the
     // height of a cloth reflection. Its material flag is unused.
     this.topRT = new THREE.RenderTarget(2048, 2048, {
-      type: THREE.HalfFloatType, format: phone && bakedOpenness ? THREE.RedFormat : THREE.RGFormat,
-      depthBuffer: true, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter,
+      type: THREE.HalfFloatType, format: depthless ? THREE.RedFormat : THREE.RGFormat,
+      depthBuffer: !depthless, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter,
     });
     this.topRT.texture.name = 'top-height';
     this.airRT = new THREE.RenderTarget(1024, 1024, { depthBuffer: false, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
     this.airRT.texture.name = 'top-air';
     this.topCam.layers.set(FAR_LAYER);
-    this.topMat = new THREE.MeshBasicNodeMaterial({ side: THREE.DoubleSide, fog: false });
+    this.topMat = new THREE.MeshBasicNodeMaterial({ side: THREE.DoubleSide, fog: false, ...reduce(THREE.MaxEquation) });
     const hgt = clamp(positionWorld.y.sub(this.topBase).div(TOP_RANGE), 0, 1);
     this.topMat.colorNode = vec4(hgt, 0, 0, 1);
     this.topMat.opacityNode = this.below(positionWorld);
     this.topMat.alphaTest = 0.5;
-    this.topVeil = new THREE.MeshBasicNodeMaterial({ side: THREE.DoubleSide, fog: false });
+    this.topVeil = new THREE.MeshBasicNodeMaterial({ side: THREE.DoubleSide, fog: false, ...reduce(THREE.MaxEquation) });
     this.topVeil.colorNode = vec4(hgt, 1, 0, 1);
     // the cloth roofs' own colours from above: what a pool under them has in it
     this.clothRT = new THREE.RenderTarget(1024, 1024, { depthBuffer: true, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
     this.clothRT.texture.name = 'top-cloth';
     this.clothMat = new THREE.MeshBasicNodeMaterial({ side: THREE.DoubleSide, fog: false });
     this.clothMat.colorNode = vec4(attribute('aCol', 'vec4').rgb, 1);
-    this.veilRT = new THREE.RenderTarget(size, size, { type: THREE.HalfFloatType, format: THREE.RedFormat, depthBuffer: true, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
+    this.veilRT = new THREE.RenderTarget(size, size, { type: THREE.HalfFloatType, format: THREE.RedFormat, depthBuffer: !depthless, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
     this.veilRT.texture.name = 'far-veil';
   }
 

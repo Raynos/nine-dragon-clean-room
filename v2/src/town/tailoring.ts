@@ -8,7 +8,7 @@ export type TownTier = keyof typeof BODIES;
 /** hero/params.ts, TIERS */
 export const kitOf = (t: TownTier): 'npcPhone' | 'npc' => (t === 'phone' ? 'npcPhone' : 'npc');
 /** The street's bodies, in the order they are made. The first of each look is a figure too. */
-export function orders(tier: TownTier): { look: LookId; o: Order; done: Promise<Made> }[] {
+function orders(tier: TownTier): { look: LookId; o: Order; done: Promise<Made> }[] {
   const t = tailoring();
   return (street[tier] ??= BODIES[tier].map((look, i) => {
     const person = portrait(tier, i);
@@ -17,8 +17,16 @@ export function orders(tier: TownTier): { look: LookId; o: Order; done: Promise<
   }));
 }
 const street: Partial<Record<TownTier, { look: LookId; o: Order; done: Promise<Made> }[]>> = {};
+export function warmStreet(tier: TownTier): void { orders(tier); }
+export function dressStreet(tier: TownTier): ReturnType<typeof orders> {
+  const jobs = orders(tier);
+  // After handing these over, release the transferred figures and source
+  // heads when their last consumer has built the drawing geometry.
+  delete street[tier];
+  return jobs;
+}
 let one: Tailoring | null = null;
-/** there is one for the page. Call orders() early: it works while other things load */
+/** there is one for the page. It works while other things load. */
 export const tailoring = (): Tailoring => (one ??= new Tailoring());
 
 class Tailoring {

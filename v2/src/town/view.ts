@@ -35,7 +35,7 @@ import { furniture, type Piece } from './props';
 import type { Flock, Kite, Lane } from './spots';
 import { Shared } from './shared';
 import type { Made, Order } from './tailor';
-import { kitOf, orders, tailoring } from './tailoring';
+import { dressStreet, kitOf, tailoring } from './tailoring';
 
 /** a body goes no farther off than this (m) */
 const REACH = { phone: 22, desktop: 34 } as const;
@@ -150,7 +150,7 @@ export class TownView {
    * are near. The street's own bodies come as the worker has them, and until then their people are figures.
    */
   async make(yours: readonly Figure[]): Promise<void> {
-    const pool: Promise<void>[] = [], figures: Promise<void>[] = [], street = orders(this.tier), own = yours.map((f) => this.theirs(f));
+    const pool: Promise<void>[] = [], figures: Promise<void>[] = [], street = dressStreet(this.tier), own = yours.map((f) => this.theirs(f));
     for (const { look, o, done } of street) {
       if (o.figure) figures.push(done.then((m) => { const f = new Figures(m.figure!); this.figures.set(look, f); this.group.add(f.mesh); this.fit(f.mesh); f.begin(); f.add(0, -50, 0, 0, 1, 'idle', 0, dyeOf(1, 'shop')); f.end(); }));
       pool.push(done.then(async (m) => { await this.turn(); const b = this.body(o, m, look, LOOKS[look].props); this.pool.push(b); }));

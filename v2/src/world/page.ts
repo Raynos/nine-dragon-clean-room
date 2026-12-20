@@ -42,7 +42,7 @@ import { touchControls } from '../ui/touch';
 import { NO_SCENES, scenePage } from '../scene/page';
 import { cast, street, witnesses } from '../town/game';
 import { commuters } from '../chapter/passengers';
-import { orders, tailoring } from '../town/tailoring';
+import { tailoring, warmStreet } from '../town/tailoring';
 import { plans, settlers } from '../town/plans';
 import groundFile from 'virtual:sunny.nav';
 import stackFile from 'virtual:stack.nav';
@@ -118,7 +118,7 @@ export async function bootCity(tier: Tier, q: URLSearchParams): Promise<void> {
   const who = () => (stack ? settlers(stackFile, true) : hand ? settlers(groundFile) : plans());
   if (peopled && tier.name === 'phone' && stack && begin &&
     (!begin.back || stack.at(begin.spawn)?.id === 'dragon-gate-square')) tailoring().heads(headsUrl('phone', 'square'));
-  if (peopled) { void who(); orders(tier.name); } // the street's people are worked out, and made, while the city loads
+  if (peopled) { void who(); warmStreet(tier.name); } // the street's people are worked out, and made, while the city loads
   if (begin && !(stack && tier.name === 'phone')) game.gang(tier.name); // the phone Stack prepares foes near the player
   const was0 = hand ? null : await fetchPlan(), PLAN = was0?.PLAN;
   const spawn = begin?.spawn ?? startAt(q.get('at') ?? 'dragon-gate-square', PLAN!), name = q.get('story') ?? 'netsUp';
