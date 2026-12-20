@@ -43,7 +43,8 @@ const WHO: Readonly<Record<string, { sex: number; age: number; height?: number }
   fong: { sex: 1, age: 43 }, tam: { sex: 0, age: 44 }, lan: { sex: 1, age: 34 }, dou: { sex: 0, age: 16, height: 1.12 },
 };
 /** how tall they are, where it is said (m) */
-export const tallOf = (id: string): number | undefined => WHO[id]?.height;
+export const tallOf = (id: string, chapter = false): number | undefined =>
+  !chapter && id === 'ling' ? undefined : WHO[id]?.height;
 /** the scenes draw these two themselves (game/scenes.ts) */
 const SCENES: ReadonlySet<string> = new Set(['yeung', 'ling']);
 /** m/s they walk at (game/folk.ts), and how near the hero is looked at (m) */

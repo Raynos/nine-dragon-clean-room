@@ -52,7 +52,7 @@ const MORE: Partial<Record<LineId, Partial<Line>>> = {
 export const line = (id: LineId): Line => ({ ...LINES[id], ...MORE[id] });
 
 /** the words without the notes */
-export const spoken = (text: string): string => text.replace(/\[[^\]]*\]/g, ' ').replace(/\s+/g, ' ').trim();
+export const spoken = (text: string): string => text.replace(/\[[^\]]*\]/g, ' ').replace(/[‘’]/g, "'").replace(/\s+/g, ' ').trim();
 /** how long it takes to say, where no recording tells (s): English by the word, Chinese by the character */
 export const guessLength = (l: Line): number => 0.6 + (l.lang === 'cmn' ? (l.text.match(/\p{Script=Han}/gu)?.length ?? 0) / 4.5 : spoken(l.text).split(' ').length / 2.6);
 export const subtitleOf = (l: Line): string => l.sub ?? spoken(l.text);
