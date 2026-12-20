@@ -641,7 +641,11 @@ export class Game {
     if (!active) return;
     active.seen = this.time;
     active.at = at;
-    p.held = Math.min(1, (this.time - active.start) / hold);
+    // Controls run on fixed ticks. Subtracting two accumulated clocks
+    // made 36 complete steps at the feeder read as 0.599999999999998 s.
+    const elapsed = Math.round((this.time - active.start) / M.tick);
+    const required = Math.ceil(hold / M.tick - 1e-9);
+    p.held = Math.min(1, elapsed / required);
     if (p.held >= 1 && !active.done) { active.done = true; act(); }
   }
   visit(seller: ChapterSeller): void {

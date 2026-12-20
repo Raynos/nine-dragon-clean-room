@@ -28,7 +28,11 @@ function use(w: Walk, text: string): void {
   expect(w.game.prompt?.text, JSON.stringify(w.hero.pos)).toContain(text);
   if (w.game.prompt!.hold) {
     w.hand.press('interact');
-    w.tick(Math.ceil(w.game.prompt!.hold * 60) + 1);
+    const ticks = Math.ceil(w.game.prompt!.hold * 60);
+    w.tick(ticks); // press and all but the last interval
+    expect(w.game.prompt?.text).toContain(text);
+    expect(w.game.prompt?.held).toBeCloseTo((ticks - 1) / ticks);
+    w.tick();
     w.hand.release('interact');
   } else {
     w.hand.tap('interact');
