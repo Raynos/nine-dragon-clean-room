@@ -1,0 +1,144 @@
+// Eighteen Steps. The grade belongs to the street. The freight deck follows
+// the middle of the same stair, splitting underneath the bridge house.
+import { SQUARE_Y as F } from '../../ground/atlas';
+import type { Build, P3 } from '../build';
+import { awning, flats, line, pendant, pipes, shop, sign, stall, supper, tree, X, Z } from './streets';
+import { trolleyPose } from './trolley';
+
+export const TREAD_HALF = 1.78;
+export const COLUMNS = [[-67.84, 74.69], [-67.84, 83.43], [-27.2, 78.867], [-27.2, 83.041],
+  [6.359, 64.71], [6.359, 73.21], [42.116, 64.71], [42.116, 73.21]] as const;
+export const TOWER = [[58.615, 66.638], [62.69, 66.638], [58.615, 71.374], [62.69, 71.374]] as const;
+export const CONTROLS = [
+  [-80, 0, 82.252], [-80, 0, 75.764], [56, -20, 73.344], [-48, -4.5, 74.734], [-16.758, -10, 72.485],
+] as const;
+export const PERCHES = [
+  // x, z, length, depth, height above Square, faces south (+1) or north
+  [-58.462, 75.352, 5.411, 2.421, 1.842, 1], [-41.723, 82.56, 5.5, 2.388, -0.66, -1],
+  [14.14, 65.212, 6.341, 2.319, -8.84, 1], [34.65, 72.65, 6.057, 2.278, -12.651, -1],
+] as const;
+export function perchHold([x, z, w, depth, y, d]: (typeof PERCHES)[number]): P3 {
+  return [x + w * 0.04, F + y + 0.182, z + (depth * 0.5 + 0.234) * d];
+}
+
+function track(b: Build) {
+  // Cut only the visible stone into two wings. The uninterrupted ramp
+  // colliders underneath still carry both the hero and the trolley.
+  const n = b.parts.length;
+  for (let i = 0; i < n; i++) {
+    const p = b.parts[i];
+    if (!p.soft || p.shade !== 'floor' || p.hz !== 5 || p.hx > 0.5 ||
+        !(p.z === 79 && p.x > -66 && p.x < -26 || p.z === 69 && p.x > 4 && p.x < 44)) continue;
+    const a = trolleyPose(p.x - p.hx, 'low'), c = trolleyPose(p.x + p.hx, 'low');
+    const l = p.z - p.hz, r = p.z + p.hz;
+    const left = Math.min(a.z, c.z) - TREAD_HALF, right = Math.max(a.z, c.z) + TREAD_HALF;
+    b.parts[i] = { ...p, z: (l + left) / 2, hz: (left - l) / 2 };
+    b.parts.push({ ...p, z: (right + r) / 2, hz: (r - right) / 2 });
+  }
+  for (const [i, [x, y, z]] of CONTROLS.entries()) {
+    const h = i > 2 ? 1.013 : 1.338;
+    b.box('metal', [x - 0.32, x + 0.32], [F + y, F + y + h], [z - 0.272, z + 0.272], { ghost: true });
+  }
+  for (const [x, z] of COLUMNS) {
+    const y = trolleyPose(x, 'low').y;
+    b.box('red', [x - 0.274, x + 0.274], [y - 0.17, y + 5.728], [z - 0.267, z + 0.267], { ghost: true });
+  }
+  for (const [i, p] of PERCHES.entries()) {
+    const [x, z, w, depth, y, d] = p, z0 = z - depth * .5, z1 = z + depth * .5;
+    const left = x - w * .5, right = x + w * .5;
+    b.box('wood', [left, right], [F + y - 0.28, F + y], [z0, z1]);
+    const side = d > 0 ? z1 : z0, back = d > 0 ? z0 : z1;
+    b.hook('trolley-landing-' + i, perchHold(p), [x, F + y, z]);
+    b.rail([left, F + y, side], [x - 1.184, F + y, side], { shade: 'red' });
+    b.rail([x + 1.184, F + y, side], [right, F + y, side], { shade: 'red' });
+    for (const a of [left, right]) b.rail([a, F + y, back], [a, F + y, side], { shade: 'wood' });
+  }
+}
+
+function head(b: Build) {
+  const north = X(75.11, 1), south = X(89.928, -1);
+  shop(b, north, -80.648, 0, 6.37, 'tea', 3.055);
+  awning(b, north, -80.648, 3.63, 6.44, 0);
+  shop(b, south, -92.121, 0, 6.604, 'laundry', 3.013);
+  shop(b, south, -79.53, 0, 6.38, 'noodles', 3.021);
+  for (const [x, n] of [[-92.121, 2], [-85.71, 0], [-79.53, 2]]) awning(b, south, x, 3.735, 6.216, n, 3.11);
+  b.box('wood', [-88.29, -83.59], [F, F + 0.961], [87.13, 88.174], { ghost: true });
+  flats(b, X(92.714, -1), [-95.93, -76.006], 3.818, ['wTBwB','XBwLC','wPCTB'], 816);
+  flats(b, X(72.08, 1), [-83.9, -66.025], 4.188, ['BXwBw','BTwLC','PCwLB'], 817);
+  pipes(b, X(72.099, 1), -77.291, -66.841, 0, 4.5);
+  sign(b, south, -88.91, 2.583, 'tailor', 0.831, 0.443);
+  sign(b, south, -78.48, 2.153, 'wonton', 2.531, 0.287);
+  for (const x of [-93.97, -87.11, -84.67, -78.13]) pendant(b, [x, 2.817, 87.66], 'amber', 0.669, 22, 6);
+  line(b, [-95.936, 4.67, 86.181], [-67.464, 4.67, 83.142], 9);
+  line(b, [-91.296, 6.103, 72.478], [-76.943, 6.103, 91.86], 8);
+  line(b, [-72.86, 6.38, 72.178], [-70.63, 6.38, 92.1], 1.438, false);
+  tree(b, -70.719, 0, 89.773, 6.78);
+  supper(b, -78.31, 0, 86.321, 0.55);
+  // Bridge shops over the arch. Stay above the head of the bypass
+  // leading to Bridge House, where the first rifleman waits.
+  flats(b, Z(-68.51, -1), [72.312, 90.189], 5.776, ['BCwXB','CBTwP'], 818);
+  line(b, [-69.154, 5.987, 72.6], [-69.154, 5.987, 89.269], 7);
+}
+
+function flights(b: Build) {
+  for (const [i, [l, r, z]] of [[-66, -50, 74], [-50, -42, 74], [-42, -26, 74], [4, 20, 64], [20, 28, 64], [28, 44, 64]].entries()) {
+    const y = trolleyPose(l, 'low').y - F;
+    const row = r - l === 8 ? ['XB', 'wP', 'CB'] : ['PCLw', 'wCBw', 'BXTw'];
+    flats(b, X(z + 0.1, 1), [l + 0.083, r - 0.073], y + 3.977, row, 853 + i);
+    if (i > 2) flats(b, X(z + 9.878, -1), [l + 0.071, r - 0.081], y + 4.319, row, 883 + i);
+    for (const x of [l + 1.894, r - 1.793]) {
+      const h = trolleyPose(x, 'low').y - F;
+      line(b, [x, h + 5.274, z + 0.231], [x, h + 5.274, z + 9.897], 4);
+      if (i !== 2) pendant(b, [x, h + 3.647, z + 1.519], 'amber', 0.424, 14, 5);
+    }
+  }
+  flats(b, X(87.96, -1), [-65.82, -24.21], 1.62, ['PXBwCTwBwXB','wBLPwwCwBPT'], 834);
+  line(b, [-64.93, 2.267, 87.115], [-25.449, 2.267, 86.997], 14);
+  for (const [x, z, n, id] of [[-61.71, 74.21, 0, 'barber'], [-46.119, 83.912, 3, 'herbalist'],
+    [8.391, 73.93, 2, 'rice'], [23.83, 64.034, 1, 'herbalist'], [31.673, 73.945, 2, 'barber']] as const) {
+    const y = trolleyPose(x, 'low').y - F, f = X(z, z < 65 || z === 74.21 ? 1 : -1);
+    awning(b, f, x, y + 3.833, 5.367, n, 2.096);
+    sign(b, f, x - 2.369, y + 2.684, id, 0.777, 0.331);
+  }
+  pipes(b, X(74.09, 1), -55.63, -50.219, -4.37, 4.81);
+  pipes(b, X(64.09, 1), 28.24, 43.11, -18.838, 6.534);
+}
+
+function landing(b: Build) {
+  const f = X(65.19, 1);
+  shop(b, f, -22.48, -10, 6.631, 'tea', 3.091);
+  awning(b, f, -22.48, -6.39, 6.482, 2, 1.923);
+  sign(b, f, -20.04, -8.014, 'herbal', 2.82, 0.23);
+  pipes(b, X(62.091, 1), -18.992, -10.291, -10, 4.666);
+  flats(b, X(62.18, 1), [-25.774, -10.362], -5.869, ['CTBw'], 824);
+  flats(b, X(77.94, -1), [-25.855, -14.266], -6.147, ['XCB'], 825);
+  line(b, [-22.44, -4.162, 62.917], [-22.294, -4.162, 77.566], 5);
+  line(b, [-19.74, -4.281, 77.316], [2.636, -4.281, 75.167], 7);
+  // E-a is the walkable upper storey, reached from both Food Deck
+  // and the bypass. Leave its east lip free for the umbrella jump.
+  shop(b, X(82.896, -1), -11.368, -2, 7.43, 'tea', 3.041);
+  awning(b, X(82.896, -1), -11.368, 1.547, 7.416, 1, 2.071);
+  supper(b, -10.911, -2, 79.438, 0.548);
+  tree(b, -19.698, -2, 77.99, 4.714);
+  line(b, [-23.683, 2.341, 75.623], [-6.412, 2.341, 77.814], 6);
+}
+
+function foot(b: Build) {
+  for (const [x, z] of TOWER) b.box('metal', [x - 0.157, x + 0.157], [F - 20, F - 14.113], [z - 0.152, z + 0.152], { ghost: true });
+  b.drum('metal', 60.653, [F - 14.993, F - 10.846], 69.006, 3.281, { ghost: true });
+  const south = X(74.882, -1);
+  shop(b, south, 48.629, -20, 7.443, 'radio', 3.017);
+  awning(b, south, 48.629, -16.494, 7.447, 0, 1.804);
+  flats(b, X(77.962, -1), [44.072, 63.927], -16.093, ['PBLCX','wBTwC'], 889);
+  line(b, [44.721, -15.726, 74.192], [62.884, -15.726, 74.717], 6);
+  pipes(b, X(77.973, -1), 52.814, 57.118, -20, 4.08);
+  for (const x of [54.425, 59.215]) pendant(b, [x, -16.424, 76.713], 'amber', 0.544, 21, 5);
+}
+
+export function steps(b: Build) {
+  track(b);
+  head(b);
+  flights(b);
+  landing(b);
+  foot(b);
+}
