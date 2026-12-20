@@ -44,6 +44,84 @@ function wheel() {
   obj.add(turn, lamp, signs('霧  SPRAY', .64, .14, 0, .42, .048));
   return { obj, turn, lamp };
 }
+
+/** A public-address horn angled down into the fish market. The rolled rim,
+ * recessed driver and stamped grille stay in the freezer's one metal mesh. */
+function tannoy(g: Geo) {
+  g.hex(black).box(.286, .047, .217, .517, 2.117, .234);
+  for (const side of [-1, 1]) {
+    const x = .52 + side * .138;
+    g.hex(0x464943).box(.024, .304, .089, x, 2.265, .237);
+    g.hex(nickel).cyl(.036, .036, .042, 10, x - .019, 2.392, .235, 'x');
+    g.hex(black).cyl(.021, .021, .051, 6, x - .024, 2.392, .235, 'x');
+  }
+  g.at(.52, 2.417, .232, -.08, Math.PI / 2 + .465);
+  g.hex(black).cyl(.084, .088, .153, 16, 0, -.149);
+  g.hex(0x847565).lathe([[.087,-.108],[.102,-.091],[.101,.019],[.113,.04]], 24);
+  g.hex(0xc7b28a).lathe([[.104,.017],[.11,.075],[.137,.134],[.19,.202],[.217,.222]], 36);
+  g.hex(0x35362e).lathe([[.221,.215],[.226,.228],[.225,.247],[.211,.253],[.199,.246]], 36);
+  g.hex(0xe2c589).lathe([[.226,.234],[.226,.242],[.221,.25],[.215,.251]], 36);
+  g.hex(0x927957).lathe([[.204,.245],[.167,.209],[.133,.147],[.092,.067]], 36);
+  g.hex(0x171b1a).lathe([[.166,.195],[.159,.189],[.154,.17],[.145,.17],[.111,.127],[.061,.094]], 32);
+  g.hex(0x594734).lathe([[.158,.183],[.155,.19],[.15,.191],[.146,.189]], 32);
+  g.hex(black).cyl(.061, .048, .062, 20, 0, .085);
+  g.hex(0xb4975f).lathe([[.047,.147],[.044,.159],[.036,.163],[.03,.165],[0,.166]], 20);
+  g.hex(0x33251a).cyl(.021, .021, .006, 16, 0, .164);
+  g.hex(rice).cyl(.014, .014, .004, 12, 0, .17);
+  for (const z of [-.118, .118]) g.hex(black).box(.316, .009, .008, 0, .224, z);
+  // Shadow under each strip and a thin polished top edge on the stamping.
+  for (let i = -6; i <= 6; i++) {
+    const x = .03 * i, h = Math.sqrt(.201 ** 2 - x * x) * 2;
+    g.hex(0x302b25).box(.011, .018, h, x, .238);
+    g.hex(0xc9ad7e).box(.007, .003, h, x, .248);
+    g.hex(0xe2c690).box(.0018, .002, h, x - .0036, .25);
+  }
+  for (let i = 0; i < 8; i++) {
+    const a = Math.PI * (.125 + i * .25);
+    g.at(.211 * Math.sin(a), .25, .211 * Math.cos(a), a);
+    g.hex(0x766443).cyl(.008, .008, .0026, 8);
+    g.hex(0xe1c493).cyl(.0068, .005, .004, 6, 0, .002);
+    g.hex(black).box(.002, .0016, .009, 0, .006);
+    g.pop();
+  }
+  g.hex(0x35211e).box(.106, .01, .037, 0, .253, -.108);
+  g.hex(wine).box(.099, .005, .031, 0, .261, -.108);
+  for (const x of [-.029, 0, .029]) g.hex(rice).box(.016, .002, .015, x, .264, -.108);
+  g.pop();
+}
+
+/** Rolled enamel edges, perished door seals, catch plates and worn corners. */
+function freezerDoors(g: Geo) {
+  for (const side of [-1, 1]) {
+    const x = .37 * side;
+    for (const end of [-1, 1]) {
+      g.hex(0x938369).box(.695, .008, .007, x, 1.207 + end * .8, .466);
+      g.hex(0xf3dfac).box(.677, .005, .007, x, 1.207 + end * .787, .466);
+      g.hex(0x938369).box(.007, 1.603, .007, x + end * .344, 1.207, .466);
+      g.hex(0xffe2ab).box(.004, 1.574, .007, x + end * .333, 1.207, .466);
+      const y = 1.124 + end * .143, h = side * .083;
+      g.hex(0x694523).box(.072, .063, .01, h, y, .469);
+      g.hex(0xb6935d).box(.062, .055, .017, h, y, .475);
+      g.hex(0xdabd75).box(.039, .041, .064, h, y, .51);
+      g.hex(black).cyl(.01, .01, .009, 8, h, y, .541, 'z');
+      g.hex(nickel).box(.014, .002, .002, h, y, .55);
+    }
+    for (const y of [.61, 1.75]) {
+      g.hex(black).box(.089, .124, .015, .69 * side, y, .506);
+      g.hex(0xa38457).box(.082, .117, .018, .69 * side, y, .512);
+      g.hex(0xcac2a5).cyl(.024, .024, .143, 9, .723 * side, y - .0715, .523);
+      for (const dy of [-.035, .035]) g.hex(black).cyl(.008, .008, .009, 6, .668 * side, y + dy, .52, 'z');
+    }
+    // Small chips cluster around the exposed edge, not across the whole panel.
+    for (let i = 0; i < 23; i++) {
+      const dx = .012 * Math.sin(i * 3.15 + side * .31);
+      const h = .003 + .002 * Math.cos(i * 2.91);
+      g.at((.683 + dx) * side, .426 + (i * .193 % .707), .469, 0, 0, i * .82);
+      g.hex(i % 3 ? 0x9f794c : 0x705442).box(.005 + h, h, .003).pop();
+    }
+  }
+}
+
 function freezer() {
   const g = new Geo(), group = new T.Group();
   g.hex(jade).box(1.56, 2.04, .74, 0, 1.08);
@@ -57,12 +135,10 @@ function freezer() {
   }
   for (let i = 0; i < 12; i++) g.hex(black).box(.047, .123, .044, (i - 5.5) * .104, .212, .382);
   // Repurposed tannoy and a trailing extension lead run to the floor.
-  g.hex(black).cyl(.047, .061, .4, 8, .554, 2.24, .24);
-  g.hex(nickel).cyl(.096, .223, .341, 16, .52, 2.35, .28, 'z');
-  g.hex(black).cyl(.196, .196, .014, 16, .52, 2.35, .478, 'z');
-  g.hex(rice).cyl(.055, .052, .073, 10, .52, 2.35, .495, 'z');
-  for (let i=-3;i<=3;i++) g.hex(0x454040).box(.021, .38-.019*i*i, .032, .52+.055*i, 2.35, .491);
-  g.hex(wine).tube([V(.52, 2.35, .13), V(.87, 2.12, .2), V(.9, .7, .27), V(.98, .04, .29), V(1.27, .015, .32)], .018);
+  freezerDoors(g);
+  tannoy(g);
+  for (const y of [.78, 1.45]) g.hex(nickel).box(.086, .032, .074, .808, y, .247);
+  g.hex(wine).tube([V(.52, 2.426, .13), V(.818, 2.12, .214), V(.819, .7, .262), V(.98, .04, .29), V(1.27, .015, .32)], .018);
   group.add(metalwork(g, lit()), signs('永發冰室', .65, .17, -.364, 1.824, .47));
   return group;
 }
