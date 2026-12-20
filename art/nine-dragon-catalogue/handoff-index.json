@@ -1,34 +1,78 @@
 {
-  "sourceCommit": "9d5f114be780782aac649ac0af59c69b34884dea",
+  "sourceCommit": "e3bb2985920922b3acec10c1c9d5e99f2f9e2c86",
+  "sourceTree": "601413234ec1efb06254fa72b9901212d6fab7ad",
   "baselineMain": "71ccb6183a002c61945d86aca029c8ea4407b871",
-  "note": "Pinned manifest of standalone asset delivery files. Archive flags refer to source archives and not always a compiled GLB. Use per-pack README/manifest to generate. Existing gameplay/native kit unaffected. Later art commits may add newer sources. Do not deploy noodle LOD2 V1. No device performance certification.",
-  "packCount": 43,
+  "note": "Exact immutable asset handoff snapshot, not an approval list. Source recipes produce editable standalone models. Select pinnedArtifacts, not arbitrary archives from mutable folders. Some portable GLB files are pooled showrooms: inspect named roots and placement contracts. Native game/device testing and final PS5-quality approval are separate, not claimed. Historical archives listed under files solely for audit.",
+  "packCount": 64,
+  "catalogueTargetCount": 993,
+  "linkedPrototypeTargets": 516,
   "packs": [
+    {
+      "packId": "alley-intersection",
+      "name": "Layered alley intersection V4",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/alley-intersection/alley-intersection-v4-source.zip"
+      ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/alley-intersection/alley-intersection-v4-source.zip",
+          "blobSha": "8f6beabb96e607bed436e94ca2d26705d1b1a5a3",
+          "bytes": 196941,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/alley-intersection/alley-intersection-v4-source.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 0,
+      "districtTargetRecords": [],
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/alley-intersection/alley-intersection-v4-source.zip",
+          "blobSha": "8f6beabb96e607bed436e94ca2d26705d1b1a5a3",
+          "bytes": 196941,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/alley-intersection/alley-intersection-v4-source.zip"
+        }
+      ]
+    },
     {
       "packId": "apothecary",
       "name": "Bai Cao apothecary",
       "recommendedFiles": [
         "art/nine-dragon-catalogue/packs/apothecary/bai-cao-v2-editable-source.zip"
       ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/apothecary/bai-cao-v2-editable-source.zip",
+          "blobSha": "f6974b070da7937f1ce3f2874f4f61542302d595",
+          "bytes": 949506,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/apothecary/bai-cao-v2-editable-source.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 7,
       "districtTargetRecords": [
         "Taiping Ward",
         "Temple Street",
         "West Market"
       ],
-      "mappedCatalogueTargets": 7,
-      "status": "prototype, no gameplay integration or final AAA certification",
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
       "files": [
         {
           "path": "art/nine-dragon-catalogue/packs/apothecary/bai-cao-editable-source.zip",
           "blobSha": "928a5e3518b20c46298b6c5a7f4ffa1fdddbb199",
           "bytes": 38071,
-          "kind": "archive"
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/apothecary/bai-cao-editable-source.zip"
         },
         {
           "path": "art/nine-dragon-catalogue/packs/apothecary/bai-cao-v2-editable-source.zip",
           "blobSha": "f6974b070da7937f1ce3f2874f4f61542302d595",
           "bytes": 949506,
-          "kind": "archive"
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/apothecary/bai-cao-v2-editable-source.zip"
         }
       ]
     },
@@ -38,19 +82,62 @@
       "recommendedFiles": [
         "art/nine-dragon-catalogue/packs/balcony-access/nine-dragon-balconies-source.zip"
       ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/balcony-access/nine-dragon-balconies-source.zip",
+          "blobSha": "7cd688a90d7879326f90afa90cc6ad86d98f8574",
+          "bytes": 23096,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/balcony-access/nine-dragon-balconies-source.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 9,
       "districtTargetRecords": [
         "All districts (as appropriate)",
         "Hanging Wall",
         "Sparrow Town"
       ],
-      "mappedCatalogueTargets": 9,
-      "status": "prototype, no gameplay integration or final AAA certification",
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
       "files": [
         {
           "path": "art/nine-dragon-catalogue/packs/balcony-access/nine-dragon-balconies-source.zip",
           "blobSha": "7cd688a90d7879326f90afa90cc6ad86d98f8574",
           "bytes": 23096,
-          "kind": "archive"
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/balcony-access/nine-dragon-balconies-source.zip"
+        }
+      ]
+    },
+    {
+      "packId": "barber-shop",
+      "name": "Wing Kee barber shop V1.1",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/barber-shop/barber-shop-v11-source.zip"
+      ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/barber-shop/barber-shop-v11-source.zip",
+          "blobSha": "a1c8c8039f6ea1b46e228228e25be1e64838d65f",
+          "bytes": 31550,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/barber-shop/barber-shop-v11-source.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 6,
+      "districtTargetRecords": [
+        "Eighteen Steps",
+        "Taiping Ward"
+      ],
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/barber-shop/barber-shop-v11-source.zip",
+          "blobSha": "a1c8c8039f6ea1b46e228228e25be1e64838d65f",
+          "bytes": 31550,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/barber-shop/barber-shop-v11-source.zip"
         }
       ]
     },
@@ -58,19 +145,37 @@
       "packId": "birdshop",
       "name": "Sparrow Town bird shop",
       "recommendedFiles": [
-        "art/nine-dragon-catalogue/packs/birdshop/birdshop-source-r1.zip"
+        "art/nine-dragon-catalogue/packs/birdshop/birdshop-v2d-source-only.zip"
       ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/birdshop/birdshop-v2d-source-only.zip",
+          "blobSha": "f580318851ba978f1d816eb1e670e8960d9054f0",
+          "bytes": 629068,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/birdshop/birdshop-v2d-source-only.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 7,
       "districtTargetRecords": [
         "Sparrow Town"
       ],
-      "mappedCatalogueTargets": 7,
-      "status": "prototype, no gameplay integration or final AAA certification",
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
       "files": [
         {
           "path": "art/nine-dragon-catalogue/packs/birdshop/birdshop-source-r1.zip",
           "blobSha": "b63a83cfeac2267c8b6d12450edbc6407589c224",
           "bytes": 1970579,
-          "kind": "archive"
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/birdshop/birdshop-source-r1.zip"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/birdshop/birdshop-v2d-source-only.zip",
+          "blobSha": "f580318851ba978f1d816eb1e670e8960d9054f0",
+          "bytes": 629068,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/birdshop/birdshop-v2d-source-only.zip"
         }
       ]
     },
@@ -80,19 +185,30 @@
       "recommendedFiles": [
         "art/nine-dragon-catalogue/packs/bookshop/bookshop-v2-source.zip"
       ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/bookshop/bookshop-v2-source.zip",
+          "blobSha": "9ccb5ed19085574007b3a91e2a8f52289f9d3234",
+          "bytes": 28392,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/bookshop/bookshop-v2-source.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 5,
       "districtTargetRecords": [
         "Sparrow Town",
         "Taiping Ward",
         "West Market"
       ],
-      "mappedCatalogueTargets": 5,
-      "status": "prototype, no gameplay integration or final AAA certification",
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
       "files": [
         {
           "path": "art/nine-dragon-catalogue/packs/bookshop/bookshop-v2-source.zip",
           "blobSha": "9ccb5ed19085574007b3a91e2a8f52289f9d3234",
           "bytes": 28392,
-          "kind": "archive"
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/bookshop/bookshop-v2-source.zip"
         }
       ]
     },
@@ -102,17 +218,114 @@
       "recommendedFiles": [
         "art/nine-dragon-catalogue/packs/carpentry/carpentry-source-r1.zip"
       ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/carpentry/carpentry-source-r1.zip",
+          "blobSha": "9bafae033b47d3b35f3a998ce6a18a70e3b41f68",
+          "bytes": 1099521,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/carpentry/carpentry-source-r1.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 5,
       "districtTargetRecords": [
         "Coffin Row"
       ],
-      "mappedCatalogueTargets": 5,
-      "status": "prototype, no gameplay integration or final AAA certification",
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
       "files": [
         {
           "path": "art/nine-dragon-catalogue/packs/carpentry/carpentry-source-r1.zip",
           "blobSha": "9bafae033b47d3b35f3a998ce6a18a70e3b41f68",
           "bytes": 1099521,
-          "kind": "archive"
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/carpentry/carpentry-source-r1.zip"
+        }
+      ]
+    },
+    {
+      "packId": "ceramics-v1",
+      "name": "Original glazed ceramics and porcelain B",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/ceramics-v1/ceramic-collection-b-source.zip",
+        "art/nine-dragon-catalogue/packs/ceramics-v1/ceramic-collection-lod2.glb"
+      ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/ceramics-v1/ceramic-collection-b-source.zip",
+          "blobSha": "6144344e569a0447e0cff1137ec69feafc5b3702",
+          "bytes": 821263,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/ceramics-v1/ceramic-collection-b-source.zip"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/ceramics-v1/ceramic-collection-lod2.glb",
+          "blobSha": "0b5ee37f622df6f6a097608f3264063b3e949bb0",
+          "bytes": 1384480,
+          "kind": "portable_glb",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/ceramics-v1/ceramic-collection-lod2.glb"
+        }
+      ],
+      "deliveryMode": "source_plus_portable",
+      "mappedCatalogueTargets": 10,
+      "districtTargetRecords": [
+        "Pear Garden",
+        "Taiping Ward",
+        "Tea Terraces",
+        "West Market"
+      ],
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/ceramics-v1/ceramic-collection-b-source.zip",
+          "blobSha": "6144344e569a0447e0cff1137ec69feafc5b3702",
+          "bytes": 821263,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/ceramics-v1/ceramic-collection-b-source.zip"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/ceramics-v1/ceramic-collection-lod2.glb",
+          "blobSha": "0b5ee37f622df6f6a097608f3264063b3e949bb0",
+          "bytes": 1384480,
+          "kind": "portable_glb",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/ceramics-v1/ceramic-collection-lod2.glb"
+        }
+      ],
+      "contract": {
+        "recommendedSourceMember": "proof.json",
+        "unitAndAxis": "metres, glTF +Y; individual root at ground origin, pooled preview is intentionally arranged, not assembled game scene",
+        "evidence": "30 independent finite GLBs zero tiny degenerate triangles, 72 exported cavity tests. LOD0 for inspect only, mid/far for scatter."
+      }
+    },
+    {
+      "packId": "civic-maintenance",
+      "name": "Pump Cathedral civic maintenance",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/civic-maintenance/civic-maintenance-editable-source.zip"
+      ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/civic-maintenance/civic-maintenance-editable-source.zip",
+          "blobSha": "877e3658a230df86b669b1f6c77455712f6191e4",
+          "bytes": 949674,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/civic-maintenance/civic-maintenance-editable-source.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 9,
+      "districtTargetRecords": [
+        "Pump Cathedral",
+        "Rain Works"
+      ],
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/civic-maintenance/civic-maintenance-editable-source.zip",
+          "blobSha": "877e3658a230df86b669b1f6c77455712f6191e4",
+          "bytes": 949674,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/civic-maintenance/civic-maintenance-editable-source.zip"
         }
       ]
     },
@@ -120,20 +333,69 @@
       "packId": "clockmaker",
       "name": "Clockmaker workshop",
       "recommendedFiles": [
-        "art/nine-dragon-catalogue/packs/clockmaker/clockmaker-editable-source.zip"
+        "art/nine-dragon-catalogue/packs/clockmaker/clockmaker-v2-editable-source.zip"
       ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/clockmaker/clockmaker-v2-editable-source.zip",
+          "blobSha": "e3082e4d762e9551c2432a0fc2ca11b43568a70b",
+          "bytes": 947062,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/clockmaker/clockmaker-v2-editable-source.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 7,
       "districtTargetRecords": [
         "Taiping Ward",
         "West Market"
       ],
-      "mappedCatalogueTargets": 7,
-      "status": "prototype, no gameplay integration or final AAA certification",
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
       "files": [
         {
           "path": "art/nine-dragon-catalogue/packs/clockmaker/clockmaker-editable-source.zip",
           "blobSha": "2a7563f55601fc8371bdb7017c4c1fbc2f90b9aa",
           "bytes": 36736,
-          "kind": "archive"
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/clockmaker/clockmaker-editable-source.zip"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/clockmaker/clockmaker-v2-editable-source.zip",
+          "blobSha": "e3082e4d762e9551c2432a0fc2ca11b43568a70b",
+          "bytes": 947062,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/clockmaker/clockmaker-v2-editable-source.zip"
+        }
+      ]
+    },
+    {
+      "packId": "cobbler-workshop",
+      "name": "Old Street cobbler workshop V3B",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/cobbler-workshop/cobbler-v3-compact-source.zip"
+      ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/cobbler-workshop/cobbler-v3-compact-source.zip",
+          "blobSha": "a1b89c880060075c65faea0292e0013fa54c9e82",
+          "bytes": 1046154,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/cobbler-workshop/cobbler-v3-compact-source.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 10,
+      "districtTargetRecords": [
+        "Eighteen Steps"
+      ],
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/cobbler-workshop/cobbler-v3-compact-source.zip",
+          "blobSha": "a1b89c880060075c65faea0292e0013fa54c9e82",
+          "bytes": 1046154,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/cobbler-workshop/cobbler-v3-compact-source.zip"
         }
       ]
     },
@@ -143,18 +405,60 @@
       "recommendedFiles": [
         "art/nine-dragon-catalogue/packs/communal-kitchen/communal-kitchen-source-r1.zip"
       ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/communal-kitchen/communal-kitchen-source-r1.zip",
+          "blobSha": "6af02cec68153729a83ef900a073115619104b3c",
+          "bytes": 1490573,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/communal-kitchen/communal-kitchen-source-r1.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 5,
       "districtTargetRecords": [
         "Taiping Ward",
         "West Market"
       ],
-      "mappedCatalogueTargets": 5,
-      "status": "prototype, no gameplay integration or final AAA certification",
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
       "files": [
         {
           "path": "art/nine-dragon-catalogue/packs/communal-kitchen/communal-kitchen-source-r1.zip",
           "blobSha": "6af02cec68153729a83ef900a073115619104b3c",
           "bytes": 1490573,
-          "kind": "archive"
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/communal-kitchen/communal-kitchen-source-r1.zip"
+        }
+      ]
+    },
+    {
+      "packId": "corner-blocks",
+      "name": "Corner blocks and stepped junctions",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/corner-blocks/nine-dragon-corner-final-source.zip"
+      ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/corner-blocks/nine-dragon-corner-final-source.zip",
+          "blobSha": "1e638bd870fc2c330e65573fa77b28b3a880458d",
+          "bytes": 28742,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/corner-blocks/nine-dragon-corner-final-source.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 7,
+      "districtTargetRecords": [
+        "All districts (as appropriate)"
+      ],
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/corner-blocks/nine-dragon-corner-final-source.zip",
+          "blobSha": "1e638bd870fc2c330e65573fa77b28b3a880458d",
+          "bytes": 28742,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/corner-blocks/nine-dragon-corner-final-source.zip"
         }
       ]
     },
@@ -162,19 +466,37 @@
       "packId": "dragon-gate-square",
       "name": "Dragon Gate civic square",
       "recommendedFiles": [
-        "art/nine-dragon-catalogue/packs/dragon-gate-square/gate-source-r1.zip"
+        "art/nine-dragon-catalogue/packs/dragon-gate-square/gate-v2b-source-only.zip"
       ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/dragon-gate-square/gate-v2b-source-only.zip",
+          "blobSha": "2902cb2b99ede0c3f3bd8b48f33fc9a4b42366d9",
+          "bytes": 787525,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/dragon-gate-square/gate-v2b-source-only.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 7,
       "districtTargetRecords": [
         "Dragon Gate Square"
       ],
-      "mappedCatalogueTargets": 7,
-      "status": "prototype, no gameplay integration or final AAA certification",
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
       "files": [
         {
           "path": "art/nine-dragon-catalogue/packs/dragon-gate-square/gate-source-r1.zip",
           "blobSha": "6eed680f259a5a2fa3c9d39173208831dbec9063",
           "bytes": 1213533,
-          "kind": "archive"
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/dragon-gate-square/gate-source-r1.zip"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/dragon-gate-square/gate-v2b-source-only.zip",
+          "blobSha": "2902cb2b99ede0c3f3bd8b48f33fc9a4b42366d9",
+          "bytes": 787525,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/dragon-gate-square/gate-v2b-source-only.zip"
         }
       ]
     },
@@ -184,18 +506,29 @@
       "recommendedFiles": [
         "art/nine-dragon-catalogue/packs/dragon-vein/utilities-source-r1.zip"
       ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/dragon-vein/utilities-source-r1.zip",
+          "blobSha": "943e978e33d7dc94955fcb16528fa6694104b57e",
+          "bytes": 675747,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/dragon-vein/utilities-source-r1.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 9,
       "districtTargetRecords": [
         "All districts (as appropriate)",
         "Dragon Vein"
       ],
-      "mappedCatalogueTargets": 9,
-      "status": "prototype, no gameplay integration or final AAA certification",
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
       "files": [
         {
           "path": "art/nine-dragon-catalogue/packs/dragon-vein/utilities-source-r1.zip",
           "blobSha": "943e978e33d7dc94955fcb16528fa6694104b57e",
           "bytes": 675747,
-          "kind": "archive"
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/dragon-vein/utilities-source-r1.zip"
         }
       ]
     },
@@ -205,24 +538,36 @@
       "recommendedFiles": [
         "art/nine-dragon-catalogue/packs/eighteen-steps/eighteen-steps-v2-compact-source.zip"
       ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/eighteen-steps/eighteen-steps-v2-compact-source.zip",
+          "blobSha": "7d695f430e551b124fa685636b17f07d32188484",
+          "bytes": 1062203,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/eighteen-steps/eighteen-steps-v2-compact-source.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 11,
       "districtTargetRecords": [
         "All districts (as appropriate)",
         "Eighteen Steps"
       ],
-      "mappedCatalogueTargets": 11,
-      "status": "prototype, no gameplay integration or final AAA certification",
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
       "files": [
         {
           "path": "art/nine-dragon-catalogue/packs/eighteen-steps/eighteen-steps-source.zip",
           "blobSha": "9c625371cd8d6c4faa5b9cf00a1d2ccaf0b273c3",
           "bytes": 696672,
-          "kind": "archive"
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/eighteen-steps/eighteen-steps-source.zip"
         },
         {
           "path": "art/nine-dragon-catalogue/packs/eighteen-steps/eighteen-steps-v2-compact-source.zip",
           "blobSha": "7d695f430e551b124fa685636b17f07d32188484",
           "bytes": 1062203,
-          "kind": "archive"
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/eighteen-steps/eighteen-steps-v2-compact-source.zip"
         }
       ]
     },
@@ -232,17 +577,28 @@
       "recommendedFiles": [
         "art/nine-dragon-catalogue/packs/entrance-modules/entrance-modules-source.zip"
       ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/entrance-modules/entrance-modules-source.zip",
+          "blobSha": "db178d3d5cb22d3f4c0ccfcf76d98b4d79e2a587",
+          "bytes": 608226,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/entrance-modules/entrance-modules-source.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 11,
       "districtTargetRecords": [
         "All districts (as appropriate)"
       ],
-      "mappedCatalogueTargets": 11,
-      "status": "prototype, no gameplay integration or final AAA certification",
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
       "files": [
         {
           "path": "art/nine-dragon-catalogue/packs/entrance-modules/entrance-modules-source.zip",
           "blobSha": "db178d3d5cb22d3f4c0ccfcf76d98b4d79e2a587",
           "bytes": 608226,
-          "kind": "archive"
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/entrance-modules/entrance-modules-source.zip"
         }
       ]
     },
@@ -252,18 +608,29 @@
       "recommendedFiles": [
         "art/nine-dragon-catalogue/packs/family-lounge/family-flat-v2-source.zip"
       ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/family-lounge/family-flat-v2-source.zip",
+          "blobSha": "dcf29011328d1f753058d1fd2b7b671a8eb214f5",
+          "bytes": 28685,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/family-lounge/family-flat-v2-source.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 6,
       "districtTargetRecords": [
         "Sparrow Town",
         "Taiping Ward"
       ],
-      "mappedCatalogueTargets": 6,
-      "status": "prototype, no gameplay integration or final AAA certification",
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
       "files": [
         {
           "path": "art/nine-dragon-catalogue/packs/family-lounge/family-flat-v2-source.zip",
           "blobSha": "dcf29011328d1f753058d1fd2b7b671a8eb214f5",
           "bytes": 28685,
-          "kind": "archive"
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/family-lounge/family-flat-v2-source.zip"
         }
       ]
     },
@@ -273,18 +640,107 @@
       "recommendedFiles": [
         "art/nine-dragon-catalogue/packs/flower-vendor/TempleFlowerVendor-source-recipe.zip"
       ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/flower-vendor/TempleFlowerVendor-source-recipe.zip",
+          "blobSha": "bc44d7f8aab759d23720b482f606430a4300de19",
+          "bytes": 555247,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/flower-vendor/TempleFlowerVendor-source-recipe.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 7,
       "districtTargetRecords": [
         "Temple Street",
         "West Market"
       ],
-      "mappedCatalogueTargets": 7,
-      "status": "prototype, no gameplay integration or final AAA certification",
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
       "files": [
         {
           "path": "art/nine-dragon-catalogue/packs/flower-vendor/TempleFlowerVendor-source-recipe.zip",
           "blobSha": "bc44d7f8aab759d23720b482f606430a4300de19",
           "bytes": 555247,
-          "kind": "archive"
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/flower-vendor/TempleFlowerVendor-source-recipe.zip"
+        }
+      ]
+    },
+    {
+      "packId": "furnace-ward",
+      "name": "Furnace Ward industrial props V1.1",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/furnace-ward/FurnaceWard-V1.1-final-source-recipe.zip",
+        "art/nine-dragon-catalogue/packs/furnace-ward/furnace-ward-kit-LOD1.glb"
+      ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/furnace-ward/FurnaceWard-V1.1-final-source-recipe.zip",
+          "blobSha": "4bca7a5eccbc4f4dc46dff68c23150153f96b4d4",
+          "bytes": 1192725,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/furnace-ward/FurnaceWard-V1.1-final-source-recipe.zip"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/furnace-ward/furnace-ward-kit-LOD1.glb",
+          "blobSha": "e6f1d9643d5edb76e3b1295ad1cafb60855de27f",
+          "bytes": 906820,
+          "kind": "portable_glb",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/furnace-ward/furnace-ward-kit-LOD1.glb"
+        }
+      ],
+      "deliveryMode": "source_plus_portable",
+      "mappedCatalogueTargets": 10,
+      "districtTargetRecords": [
+        "Furnace Ward"
+      ],
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/furnace-ward/FurnaceWard-V1.1-final-source-recipe.zip",
+          "blobSha": "4bca7a5eccbc4f4dc46dff68c23150153f96b4d4",
+          "bytes": 1192725,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/furnace-ward/FurnaceWard-V1.1-final-source-recipe.zip"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/furnace-ward/furnace-ward-kit-LOD1.glb",
+          "blobSha": "e6f1d9643d5edb76e3b1295ad1cafb60855de27f",
+          "bytes": 906820,
+          "kind": "portable_glb",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/furnace-ward/furnace-ward-kit-LOD1.glb"
+        }
+      ]
+    },
+    {
+      "packId": "hanging-stairs",
+      "name": "Hanging Wall stair and landing modules",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/hanging-stairs/nine-dragon-hanging-stairs-final-source.zip"
+      ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/hanging-stairs/nine-dragon-hanging-stairs-final-source.zip",
+          "blobSha": "b6e1abc9259581e4053f7da03bcd85036467c9b0",
+          "bytes": 26376,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/hanging-stairs/nine-dragon-hanging-stairs-final-source.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 8,
+      "districtTargetRecords": [
+        "Fort Ward",
+        "Hanging Wall"
+      ],
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/hanging-stairs/nine-dragon-hanging-stairs-final-source.zip",
+          "blobSha": "b6e1abc9259581e4053f7da03bcd85036467c9b0",
+          "bytes": 26376,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/hanging-stairs/nine-dragon-hanging-stairs-final-source.zip"
         }
       ]
     },
@@ -294,17 +750,61 @@
       "recommendedFiles": [
         "art/nine-dragon-catalogue/packs/hvac/nine-dragon-hvac-source.zip"
       ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/hvac/nine-dragon-hvac-source.zip",
+          "blobSha": "e9ec542a01a8a0e9900c003ea8e2e9aac49ab26f",
+          "bytes": 24892,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/hvac/nine-dragon-hvac-source.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 8,
       "districtTargetRecords": [
         "All districts (as appropriate)"
       ],
-      "mappedCatalogueTargets": 8,
-      "status": "prototype, no gameplay integration or final AAA certification",
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
       "files": [
         {
           "path": "art/nine-dragon-catalogue/packs/hvac/nine-dragon-hvac-source.zip",
           "blobSha": "e9ec542a01a8a0e9900c003ea8e2e9aac49ab26f",
           "bytes": 24892,
-          "kind": "archive"
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/hvac/nine-dragon-hvac-source.zip"
+        }
+      ]
+    },
+    {
+      "packId": "laundromat",
+      "name": "Public laundromat R1B",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/laundromat/laundromat-r1b-source-proof.zip"
+      ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/laundromat/laundromat-r1b-source-proof.zip",
+          "blobSha": "807c17678555270f773fd599abd0a1ff6e98d18f",
+          "bytes": 534677,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/laundromat/laundromat-r1b-source-proof.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 8,
+      "districtTargetRecords": [
+        "Eighteen Steps",
+        "Rooftop Town",
+        "Taiping Ward"
+      ],
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/laundromat/laundromat-r1b-source-proof.zip",
+          "blobSha": "807c17678555270f773fd599abd0a1ff6e98d18f",
+          "bytes": 534677,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/laundromat/laundromat-r1b-source-proof.zip"
         }
       ]
     },
@@ -314,20 +814,31 @@
       "recommendedFiles": [
         "art/nine-dragon-catalogue/packs/lift-access/nine-dragon-lifts-source.zip"
       ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/lift-access/nine-dragon-lifts-source.zip",
+          "blobSha": "cff4d7ead22fa022e9e95688f1ac5a2960ce84c0",
+          "bytes": 22854,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/lift-access/nine-dragon-lifts-source.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 7,
       "districtTargetRecords": [
         "Hanging Wall",
         "Spire Foot",
         "Taiping Ward",
         "Throat's Foot"
       ],
-      "mappedCatalogueTargets": 7,
-      "status": "prototype, no gameplay integration or final AAA certification",
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
       "files": [
         {
           "path": "art/nine-dragon-catalogue/packs/lift-access/nine-dragon-lifts-source.zip",
           "blobSha": "cff4d7ead22fa022e9e95688f1ac5a2960ce84c0",
           "bytes": 22854,
-          "kind": "archive"
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/lift-access/nine-dragon-lifts-source.zip"
         }
       ]
     },
@@ -337,17 +848,61 @@
       "recommendedFiles": [
         "art/nine-dragon-catalogue/packs/lower-city-signage/lower-city-signage-source.zip"
       ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/lower-city-signage/lower-city-signage-source.zip",
+          "blobSha": "167a8d0a025ef12028819d02a43a903562414d75",
+          "bytes": 861582,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/lower-city-signage/lower-city-signage-source.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 15,
       "districtTargetRecords": [
         "All districts (as appropriate)"
       ],
-      "mappedCatalogueTargets": 15,
-      "status": "prototype, no gameplay integration or final AAA certification",
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
       "files": [
         {
           "path": "art/nine-dragon-catalogue/packs/lower-city-signage/lower-city-signage-source.zip",
           "blobSha": "167a8d0a025ef12028819d02a43a903562414d75",
           "bytes": 861582,
-          "kind": "archive"
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/lower-city-signage/lower-city-signage-source.zip"
+        }
+      ]
+    },
+    {
+      "packId": "market-display-fittings",
+      "name": "Glass Market display fittings B",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/market-display-fittings/market-display-fittings-source.zip"
+      ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/market-display-fittings/market-display-fittings-source.zip",
+          "blobSha": "530a4b77db1f61f7136e4ad0043db707f2b14b9c",
+          "bytes": 784300,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/market-display-fittings/market-display-fittings-source.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 9,
+      "districtTargetRecords": [
+        "Glass Market",
+        "Studio Nine",
+        "West Market"
+      ],
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/market-display-fittings/market-display-fittings-source.zip",
+          "blobSha": "530a4b77db1f61f7136e4ad0043db707f2b14b9c",
+          "bytes": 784300,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/market-display-fittings/market-display-fittings-source.zip"
         }
       ]
     },
@@ -360,37 +915,105 @@
         "art/nine-dragon-catalogue/packs/market-produce/MarketHero-LOD2-addendum.zip",
         "art/nine-dragon-catalogue/packs/market-produce/market-hero-kit-LOD2.glb"
       ],
-      "districtTargetRecords": [
-        "All districts (as appropriate)",
-        "Kite Village",
-        "West Market"
-      ],
-      "mappedCatalogueTargets": 12,
-      "status": "prototype, no gameplay integration or final AAA certification",
-      "files": [
+      "pinnedArtifacts": [
         {
           "path": "art/nine-dragon-catalogue/packs/market-produce/MarketHero-LOD2-addendum.zip",
           "blobSha": "5e6cbd64ce8287b1268eec7ba9a0e4f72820fafe",
           "bytes": 20112,
-          "kind": "archive"
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/market-produce/MarketHero-LOD2-addendum.zip"
         },
         {
           "path": "art/nine-dragon-catalogue/packs/market-produce/MarketHero-source-recipe.zip",
           "blobSha": "f7a8cfd1dd691aa0c14d80732a347bf158bae3b8",
           "bytes": 810861,
-          "kind": "archive"
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/market-produce/MarketHero-source-recipe.zip"
         },
         {
           "path": "art/nine-dragon-catalogue/packs/market-produce/market-hero-kit-LOD2.glb",
           "blobSha": "2b40825051184136ab0c44efed2c1734c7ec435b",
           "bytes": 727548,
-          "kind": "portable GLB"
+          "kind": "portable_glb",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/market-produce/market-hero-kit-LOD2.glb"
         },
         {
           "path": "art/nine-dragon-catalogue/packs/market-produce/produce-craft-editable-source.zip",
           "blobSha": "e72b3b1b361f5c7a80e5352e326bdccfb5a5e9c5",
           "bytes": 33508,
-          "kind": "archive"
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/market-produce/produce-craft-editable-source.zip"
+        }
+      ],
+      "deliveryMode": "source_plus_portable",
+      "mappedCatalogueTargets": 12,
+      "districtTargetRecords": [
+        "All districts (as appropriate)",
+        "Kite Village",
+        "West Market"
+      ],
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/market-produce/MarketHero-LOD2-addendum.zip",
+          "blobSha": "5e6cbd64ce8287b1268eec7ba9a0e4f72820fafe",
+          "bytes": 20112,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/market-produce/MarketHero-LOD2-addendum.zip"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/market-produce/MarketHero-source-recipe.zip",
+          "blobSha": "f7a8cfd1dd691aa0c14d80732a347bf158bae3b8",
+          "bytes": 810861,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/market-produce/MarketHero-source-recipe.zip"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/market-produce/market-hero-kit-LOD2.glb",
+          "blobSha": "2b40825051184136ab0c44efed2c1734c7ec435b",
+          "bytes": 727548,
+          "kind": "portable_glb",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/market-produce/market-hero-kit-LOD2.glb"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/market-produce/produce-craft-editable-source.zip",
+          "blobSha": "e72b3b1b361f5c7a80e5352e326bdccfb5a5e9c5",
+          "bytes": 33508,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/market-produce/produce-craft-editable-source.zip"
+        }
+      ]
+    },
+    {
+      "packId": "merchant-tools",
+      "name": "Merchant weighing and packing tools B",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/merchant-tools/merchant-tools-source.zip"
+      ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/merchant-tools/merchant-tools-source.zip",
+          "blobSha": "9ca49278b3ad488102851a1901422d5d7f599fd8",
+          "bytes": 443721,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/merchant-tools/merchant-tools-source.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 8,
+      "districtTargetRecords": [
+        "Glass Market",
+        "Rooftop Town",
+        "West Market"
+      ],
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/merchant-tools/merchant-tools-source.zip",
+          "blobSha": "9ca49278b3ad488102851a1901422d5d7f599fd8",
+          "bytes": 443721,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/merchant-tools/merchant-tools-source.zip"
         }
       ]
     },
@@ -398,29 +1021,85 @@
       "packId": "noodle-stall",
       "name": "Street noodle stall",
       "recommendedFiles": [
-        "art/nine-dragon-catalogue/packs/noodle-stall/noodle-stall-source.zip",
+        "art/nine-dragon-catalogue/packs/noodle-stall/noodle-stall-v2-source.zip",
+        "art/nine-dragon-catalogue/packs/noodle-stall/noodle-stall-v2-lod2.glb",
         "art/nine-dragon-catalogue/packs/noodle-stall/KNOWN_LIMITATIONS.md"
       ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/noodle-stall/KNOWN_LIMITATIONS.md",
+          "blobSha": "9c79d514a0177c43a62353d6f254ec5bd85daa73",
+          "bytes": 965,
+          "kind": "metadata_or_source",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/noodle-stall/KNOWN_LIMITATIONS.md"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/noodle-stall/noodle-stall-v2-lod2.glb",
+          "blobSha": "b649c48bbf5605f4492e1b131064c63a9bf6b368",
+          "bytes": 959660,
+          "kind": "portable_glb",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/noodle-stall/noodle-stall-v2-lod2.glb"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/noodle-stall/noodle-stall-v2-source.zip",
+          "blobSha": "6df497aaab2efde370bf629470907dd9cb97327f",
+          "bytes": 560922,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/noodle-stall/noodle-stall-v2-source.zip"
+        }
+      ],
+      "deliveryMode": "source_plus_portable",
+      "mappedCatalogueTargets": 8,
       "districtTargetRecords": [
         "All districts (as appropriate)",
         "West Market"
       ],
-      "mappedCatalogueTargets": 8,
-      "status": "prototype, no gameplay integration or final AAA certification",
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
       "files": [
         {
           "path": "art/nine-dragon-catalogue/packs/noodle-stall/KNOWN_LIMITATIONS.md",
-          "blobSha": "b7a0bdef429eb7fdd9331a83220eee5fb47eb632",
-          "bytes": 571,
-          "kind": "source or metadata"
+          "blobSha": "9c79d514a0177c43a62353d6f254ec5bd85daa73",
+          "bytes": 965,
+          "kind": "metadata_or_source",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/noodle-stall/KNOWN_LIMITATIONS.md"
         },
         {
           "path": "art/nine-dragon-catalogue/packs/noodle-stall/noodle-stall-source.zip",
           "blobSha": "c1f3e6f82535a8b39ec6bfa9eaefd67c8eed1855",
           "bytes": 370383,
-          "kind": "archive"
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/noodle-stall/noodle-stall-source.zip"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/noodle-stall/noodle-stall-v2-lod2.glb",
+          "blobSha": "b649c48bbf5605f4492e1b131064c63a9bf6b368",
+          "bytes": 959660,
+          "kind": "portable_glb",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/noodle-stall/noodle-stall-v2-lod2.glb"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/noodle-stall/noodle-stall-v2-source.zip",
+          "blobSha": "6df497aaab2efde370bf629470907dd9cb97327f",
+          "bytes": 560922,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/noodle-stall/noodle-stall-v2-source.zip"
         }
-      ]
+      ],
+      "contract": {
+        "recommendedSourceMember": "scene-contract.json",
+        "validationMembers": [
+          "glb-verification.json",
+          "ground-check.json",
+          "lod0-manifest.json",
+          "lod1-manifest.json",
+          "lod2-manifest.json"
+        ],
+        "unitAndAxis": "metres, glTF Y-up; source scene-contract exact placements, nonfunctional static props",
+        "retired": [
+          "noodle-stall-source.zip contains rejected V1 far: do not use its LOD2; use standalone noodle-stall-v2-lod2.glb replacement"
+        ],
+        "evidence": "V2B three authored tiers; actual 198/198 BVH floor/surface tests plus native selected near/far. Not a native device or gameplay certification."
+      }
     },
     {
       "packId": "parked-transport",
@@ -428,17 +1107,128 @@
       "recommendedFiles": [
         "art/nine-dragon-catalogue/packs/parked-transport/parked-transport-source.zip"
       ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/parked-transport/parked-transport-source.zip",
+          "blobSha": "26bdb7a3e678e23613b84e6bfbc2338c8680cfa1",
+          "bytes": 132495,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/parked-transport/parked-transport-source.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 6,
       "districtTargetRecords": [
         "All districts (as appropriate)"
       ],
-      "mappedCatalogueTargets": 6,
-      "status": "prototype, no gameplay integration or final AAA certification",
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
       "files": [
         {
           "path": "art/nine-dragon-catalogue/packs/parked-transport/parked-transport-source.zip",
           "blobSha": "26bdb7a3e678e23613b84e6bfbc2338c8680cfa1",
           "bytes": 132495,
-          "kind": "archive"
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/parked-transport/parked-transport-source.zip"
+        }
+      ]
+    },
+    {
+      "packId": "payphone-alcove",
+      "name": "Kowloon payphone alcove V1.1",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/payphone-alcove/payphone-alcove-v11-source.zip",
+        "art/nine-dragon-catalogue/packs/payphone-alcove/payphone-single-v11.glb",
+        "art/nine-dragon-catalogue/packs/payphone-alcove/payphone-single-v11-lod1.glb"
+      ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/payphone-alcove/payphone-alcove-v11-source.zip",
+          "blobSha": "554c19646bb3a42c869e90066e3aa52309fa24b6",
+          "bytes": 36419,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/payphone-alcove/payphone-alcove-v11-source.zip"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/payphone-alcove/payphone-single-v11-lod1.glb",
+          "blobSha": "897e5e84754ff065bd40cbd9797a9e489c9d95ab",
+          "bytes": 563092,
+          "kind": "portable_glb",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/payphone-alcove/payphone-single-v11-lod1.glb"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/payphone-alcove/payphone-single-v11.glb",
+          "blobSha": "0ef34175796d105488c774cd251004166e740e82",
+          "bytes": 705820,
+          "kind": "portable_glb",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/payphone-alcove/payphone-single-v11.glb"
+        }
+      ],
+      "deliveryMode": "source_plus_portable",
+      "mappedCatalogueTargets": 6,
+      "districtTargetRecords": [
+        "Eighteen Steps",
+        "Ghost Station",
+        "Taiping Ward"
+      ],
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/payphone-alcove/payphone-alcove-v11-source.zip",
+          "blobSha": "554c19646bb3a42c869e90066e3aa52309fa24b6",
+          "bytes": 36419,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/payphone-alcove/payphone-alcove-v11-source.zip"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/payphone-alcove/payphone-single-v11-lod1.glb",
+          "blobSha": "897e5e84754ff065bd40cbd9797a9e489c9d95ab",
+          "bytes": 563092,
+          "kind": "portable_glb",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/payphone-alcove/payphone-single-v11-lod1.glb"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/payphone-alcove/payphone-single-v11.glb",
+          "blobSha": "0ef34175796d105488c774cd251004166e740e82",
+          "bytes": 705820,
+          "kind": "portable_glb",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/payphone-alcove/payphone-single-v11.glb"
+        }
+      ],
+      "contract": {
+        "unitAndAxis": "metres, canonical wall-mount anchor; asset-specific contract in source archive, decorative phone only",
+        "evidence": "Standalone actual near and mid geometry; LOD1 native WebGL screenshot, not gameplay/device certification."
+      }
+    },
+    {
+      "packId": "print-stationery",
+      "name": "Print & stationery shop V1.1",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/print-stationery/PrintStationery-V1.1-source-recipe.zip"
+      ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/print-stationery/PrintStationery-V1.1-source-recipe.zip",
+          "blobSha": "023f77c9b0d17207dceaaef518ffa8c67e411376",
+          "bytes": 761954,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/print-stationery/PrintStationery-V1.1-source-recipe.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 10,
+      "districtTargetRecords": [
+        "Coffin Row",
+        "Eighteen Steps",
+        "Studio Nine"
+      ],
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/print-stationery/PrintStationery-V1.1-source-recipe.zip",
+          "blobSha": "023f77c9b0d17207dceaaef518ffa8c67e411376",
+          "bytes": 761954,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/print-stationery/PrintStationery-V1.1-source-recipe.zip"
         }
       ]
     },
@@ -448,17 +1238,93 @@
       "recommendedFiles": [
         "art/nine-dragon-catalogue/packs/rail-carriage/rail-carriage-source-r1.zip"
       ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/rail-carriage/rail-carriage-source-r1.zip",
+          "blobSha": "3565ce49995e4d222ba7acf56970461928c51529",
+          "bytes": 1058904,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/rail-carriage/rail-carriage-source-r1.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 7,
       "districtTargetRecords": [
         "Through-Tower Station"
       ],
-      "mappedCatalogueTargets": 7,
-      "status": "prototype, no gameplay integration or final AAA certification",
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
       "files": [
         {
           "path": "art/nine-dragon-catalogue/packs/rail-carriage/rail-carriage-source-r1.zip",
           "blobSha": "3565ce49995e4d222ba7acf56970461928c51529",
           "bytes": 1058904,
-          "kind": "archive"
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/rail-carriage/rail-carriage-source-r1.zip"
+        }
+      ]
+    },
+    {
+      "packId": "rain-works-weather",
+      "name": "Rain Works weather protection",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/rain-works-weather/rain-works-weather-source.zip"
+      ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/rain-works-weather/rain-works-weather-source.zip",
+          "blobSha": "6dfdb14b50f595b19ccfd5d0760978b3b35f7fab",
+          "bytes": 831721,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/rain-works-weather/rain-works-weather-source.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 9,
+      "districtTargetRecords": [
+        "Hanging Wall",
+        "Rain Works",
+        "West Market"
+      ],
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/rain-works-weather/rain-works-weather-source.zip",
+          "blobSha": "6dfdb14b50f595b19ccfd5d0760978b3b35f7fab",
+          "bytes": 831721,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/rain-works-weather/rain-works-weather-source.zip"
+        }
+      ]
+    },
+    {
+      "packId": "record-shop",
+      "name": "Sparrow Town record shop",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/record-shop/record-shop-source-proof.zip"
+      ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/record-shop/record-shop-source-proof.zip",
+          "blobSha": "efa7a3d763f31a5609076271a8a5a3b82592be9b",
+          "bytes": 597891,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/record-shop/record-shop-source-proof.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 8,
+      "districtTargetRecords": [
+        "Sparrow Town",
+        "Studio Nine"
+      ],
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/record-shop/record-shop-source-proof.zip",
+          "blobSha": "efa7a3d763f31a5609076271a8a5a3b82592be9b",
+          "bytes": 597891,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/record-shop/record-shop-source-proof.zip"
         }
       ]
     },
@@ -468,23 +1334,68 @@
       "recommendedFiles": [
         "art/nine-dragon-catalogue/packs/repair-workshop/radio-v2-editable-source.zip"
       ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/repair-workshop/radio-v2-editable-source.zip",
+          "blobSha": "7668d4d6c075899076b643b39a89b0db5d688d84",
+          "bytes": 1370148,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/repair-workshop/radio-v2-editable-source.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 10,
       "districtTargetRecords": [
         "All districts (as appropriate)"
       ],
-      "mappedCatalogueTargets": 10,
-      "status": "prototype, no gameplay integration or final AAA certification",
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
       "files": [
         {
           "path": "art/nine-dragon-catalogue/packs/repair-workshop/radio-v2-editable-source.zip",
           "blobSha": "7668d4d6c075899076b643b39a89b0db5d688d84",
           "bytes": 1370148,
-          "kind": "archive"
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/repair-workshop/radio-v2-editable-source.zip"
         },
         {
           "path": "art/nine-dragon-catalogue/packs/repair-workshop/radio-workshop-source.zip",
           "blobSha": "511851113a1ecd08234ce588a0feef3f0e99b67a",
           "bytes": 37024,
-          "kind": "archive"
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/repair-workshop/radio-workshop-source.zip"
+        }
+      ]
+    },
+    {
+      "packId": "roof-services-v2",
+      "name": "Rooftop services V2",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/roof-services-v2/nine-dragon-roof-services-final-source.zip"
+      ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/roof-services-v2/nine-dragon-roof-services-final-source.zip",
+          "blobSha": "e5c6ccb1bc8d6c20a21f314f0f898b3117191e25",
+          "bytes": 26061,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/roof-services-v2/nine-dragon-roof-services-final-source.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 9,
+      "districtTargetRecords": [
+        "Rain Works",
+        "Rooftop Town",
+        "Water Tower Village"
+      ],
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/roof-services-v2/nine-dragon-roof-services-final-source.zip",
+          "blobSha": "e5c6ccb1bc8d6c20a21f314f0f898b3117191e25",
+          "bytes": 26061,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/roof-services-v2/nine-dragon-roof-services-final-source.zip"
         }
       ]
     },
@@ -492,22 +1403,55 @@
       "packId": "rooftop-garden",
       "name": "Rooftop garden and planters",
       "recommendedFiles": [
-        "art/nine-dragon-catalogue/packs/rooftop-garden/RooftopGarden-source-recipe.zip"
+        "art/nine-dragon-catalogue/packs/rooftop-garden/RooftopGarden-V2.1-source-recipe.zip",
+        "art/nine-dragon-catalogue/packs/rooftop-garden/rooftop-garden-v21-LOD2.glb"
       ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/rooftop-garden/RooftopGarden-V2.1-source-recipe.zip",
+          "blobSha": "dd76aba8f09cba1977b0ea6a2efa4eae69044dda",
+          "bytes": 928879,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/rooftop-garden/RooftopGarden-V2.1-source-recipe.zip"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/rooftop-garden/rooftop-garden-v21-LOD2.glb",
+          "blobSha": "894bd9c3c1db6bd6e15d0a527a52594fa71534f7",
+          "bytes": 948364,
+          "kind": "portable_glb",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/rooftop-garden/rooftop-garden-v21-LOD2.glb"
+        }
+      ],
+      "deliveryMode": "source_plus_portable",
+      "mappedCatalogueTargets": 6,
       "districtTargetRecords": [
         "All districts (as appropriate)",
         "Cloud Terrace",
         "Pear Garden",
         "Rooftop Town"
       ],
-      "mappedCatalogueTargets": 6,
-      "status": "prototype, no gameplay integration or final AAA certification",
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
       "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/rooftop-garden/RooftopGarden-V2.1-source-recipe.zip",
+          "blobSha": "dd76aba8f09cba1977b0ea6a2efa4eae69044dda",
+          "bytes": 928879,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/rooftop-garden/RooftopGarden-V2.1-source-recipe.zip"
+        },
         {
           "path": "art/nine-dragon-catalogue/packs/rooftop-garden/RooftopGarden-source-recipe.zip",
           "blobSha": "ed5490726dae4998e711eca556b7788aa9029f14",
           "bytes": 433684,
-          "kind": "archive"
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/rooftop-garden/RooftopGarden-source-recipe.zip"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/rooftop-garden/rooftop-garden-v21-LOD2.glb",
+          "blobSha": "894bd9c3c1db6bd6e15d0a527a52594fa71534f7",
+          "bytes": 948364,
+          "kind": "portable_glb",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/rooftop-garden/rooftop-garden-v21-LOD2.glb"
         }
       ]
     },
@@ -517,18 +1461,29 @@
       "recommendedFiles": [
         "art/nine-dragon-catalogue/packs/sanitary/sanitary-source-r1.zip"
       ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/sanitary/sanitary-source-r1.zip",
+          "blobSha": "bfced052cdf333f1b3fd82c100ae92d06e7d5850",
+          "bytes": 1113905,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/sanitary/sanitary-source-r1.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 6,
       "districtTargetRecords": [
         "All districts (as appropriate)",
         "Taiping Ward"
       ],
-      "mappedCatalogueTargets": 6,
-      "status": "prototype, no gameplay integration or final AAA certification",
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
       "files": [
         {
           "path": "art/nine-dragon-catalogue/packs/sanitary/sanitary-source-r1.zip",
           "blobSha": "bfced052cdf333f1b3fd82c100ae92d06e7d5850",
           "bytes": 1113905,
-          "kind": "archive"
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/sanitary/sanitary-source-r1.zip"
         }
       ]
     },
@@ -536,20 +1491,96 @@
       "packId": "shared-landing",
       "name": "Shared apartment landing",
       "recommendedFiles": [
-        "art/nine-dragon-catalogue/packs/shared-landing/shared-landing-v2-source.zip"
+        "art/nine-dragon-catalogue/packs/shared-landing/shared-landing-v31-source.zip"
       ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/shared-landing/shared-landing-v31-source.zip",
+          "blobSha": "701c97d17ecbe140a86cb31a638b0b683cf5ffeb",
+          "bytes": 37418,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/shared-landing/shared-landing-v31-source.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 6,
       "districtTargetRecords": [
         "All districts (as appropriate)",
         "Taiping Ward"
       ],
-      "mappedCatalogueTargets": 6,
-      "status": "prototype, no gameplay integration or final AAA certification",
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
       "files": [
         {
           "path": "art/nine-dragon-catalogue/packs/shared-landing/shared-landing-v2-source.zip",
           "blobSha": "5a0bbb68ab56305c5159d15fb3263adc75cf4912",
           "bytes": 25243,
-          "kind": "archive"
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/shared-landing/shared-landing-v2-source.zip"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/shared-landing/shared-landing-v31-source.zip",
+          "blobSha": "701c97d17ecbe140a86cb31a638b0b683cf5ffeb",
+          "bytes": 37418,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/shared-landing/shared-landing-v31-source.zip"
+        }
+      ]
+    },
+    {
+      "packId": "shop-signs-v2",
+      "name": "24 independent local shop signs",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/shop-signs-v2/shop-signs-v21-source.zip",
+        "art/nine-dragon-catalogue/packs/shop-signs-v2/signs-showroom-lod2.glb"
+      ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/shop-signs-v2/shop-signs-v21-source.zip",
+          "blobSha": "7e279fca899e9eade5430e7817a1834d02b79380",
+          "bytes": 554728,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/shop-signs-v2/shop-signs-v21-source.zip"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/shop-signs-v2/signs-showroom-lod2.glb",
+          "blobSha": "0dc0dfffaf738b46c29a2cfe54e32a558044fe3d",
+          "bytes": 645292,
+          "kind": "portable_glb",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/shop-signs-v2/signs-showroom-lod2.glb"
+        }
+      ],
+      "deliveryMode": "source_plus_portable",
+      "mappedCatalogueTargets": 24,
+      "districtTargetRecords": [
+        "Eighteen Steps",
+        "Furnace Ward",
+        "Rain Works",
+        "Sparrow Town",
+        "Taiping Ward",
+        "West Market"
+      ],
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/shop-signs-v2/shop-signs-v2-source.zip",
+          "blobSha": "d26c02f4575eb42b56278bed96bf1d283a46b678",
+          "bytes": 551912,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/shop-signs-v2/shop-signs-v2-source.zip"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/shop-signs-v2/shop-signs-v21-source.zip",
+          "blobSha": "7e279fca899e9eade5430e7817a1834d02b79380",
+          "bytes": 554728,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/shop-signs-v2/shop-signs-v21-source.zip"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/shop-signs-v2/signs-showroom-lod2.glb",
+          "blobSha": "0dc0dfffaf738b46c29a2cfe54e32a558044fe3d",
+          "bytes": 645292,
+          "kind": "portable_glb",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/shop-signs-v2/signs-showroom-lod2.glb"
         }
       ]
     },
@@ -557,20 +1588,103 @@
       "packId": "shop-stockroom",
       "name": "Shop stockroom",
       "recommendedFiles": [
-        "art/nine-dragon-catalogue/packs/shop-stockroom/shop-store-source.zip"
+        "art/nine-dragon-catalogue/packs/shop-stockroom/shop-store-v21-source.zip"
       ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/shop-stockroom/shop-store-v21-source.zip",
+          "blobSha": "53378e83a4d4c83e9215b86a7b94460c2f85f5af",
+          "bytes": 38027,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/shop-stockroom/shop-store-v21-source.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 5,
       "districtTargetRecords": [
         "All districts (as appropriate)",
         "Sky Docks"
       ],
-      "mappedCatalogueTargets": 5,
-      "status": "prototype, no gameplay integration or final AAA certification",
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
       "files": [
         {
           "path": "art/nine-dragon-catalogue/packs/shop-stockroom/shop-store-source.zip",
           "blobSha": "a533ec195303a8c3f02bb5d9ce28f27daf2059f8",
           "bytes": 24811,
-          "kind": "archive"
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/shop-stockroom/shop-store-source.zip"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/shop-stockroom/shop-store-v21-source.zip",
+          "blobSha": "53378e83a4d4c83e9215b86a7b94460c2f85f5af",
+          "bytes": 38027,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/shop-stockroom/shop-store-v21-source.zip"
+        }
+      ]
+    },
+    {
+      "packId": "sky-docks-logistics",
+      "name": "Sky Docks logistics",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/sky-docks-logistics/sky-logistics-editable-source.zip"
+      ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/sky-docks-logistics/sky-logistics-editable-source.zip",
+          "blobSha": "10d23a74275a05f63a2258e9a01cad7bc6dc306b",
+          "bytes": 950125,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/sky-docks-logistics/sky-logistics-editable-source.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 9,
+      "districtTargetRecords": [
+        "Cable Cross",
+        "Sky Docks"
+      ],
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/sky-docks-logistics/sky-logistics-editable-source.zip",
+          "blobSha": "10d23a74275a05f63a2258e9a01cad7bc6dc306b",
+          "bytes": 950125,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/sky-docks-logistics/sky-logistics-editable-source.zip"
+        }
+      ]
+    },
+    {
+      "packId": "social-tea-room",
+      "name": "Community tea and mahjong room V1.1",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/social-tea-room/social-room-v11-source.zip"
+      ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/social-tea-room/social-room-v11-source.zip",
+          "blobSha": "15a98eb96525e2286e542f09ee6d48a41f21999e",
+          "bytes": 31069,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/social-tea-room/social-room-v11-source.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 5,
+      "districtTargetRecords": [
+        "Pear Garden",
+        "Rooftop Town",
+        "Taiping Ward"
+      ],
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/social-tea-room/social-room-v11-source.zip",
+          "blobSha": "15a98eb96525e2286e542f09ee6d48a41f21999e",
+          "bytes": 31069,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/social-tea-room/social-room-v11-source.zip"
         }
       ]
     },
@@ -580,17 +1694,28 @@
       "recommendedFiles": [
         "art/nine-dragon-catalogue/packs/street-clutter/StreetClutter-source-recipe.zip"
       ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/street-clutter/StreetClutter-source-recipe.zip",
+          "blobSha": "731b542d5535259d63e06e646ab5aae8950a72c7",
+          "bytes": 524414,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/street-clutter/StreetClutter-source-recipe.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 15,
       "districtTargetRecords": [
         "All districts (as appropriate)"
       ],
-      "mappedCatalogueTargets": 15,
-      "status": "prototype, no gameplay integration or final AAA certification",
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
       "files": [
         {
           "path": "art/nine-dragon-catalogue/packs/street-clutter/StreetClutter-source-recipe.zip",
           "blobSha": "731b542d5535259d63e06e646ab5aae8950a72c7",
           "bytes": 524414,
-          "kind": "archive"
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/street-clutter/StreetClutter-source-recipe.zip"
         }
       ]
     },
@@ -600,23 +1725,35 @@
       "recommendedFiles": [
         "art/nine-dragon-catalogue/packs/street-facade/nine-dragon-facade-v3-final-source.zip"
       ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/street-facade/nine-dragon-facade-v3-final-source.zip",
+          "blobSha": "4a73edf2ababbd7e5cad4b44ae308371cc0f7f8a",
+          "bytes": 111271,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/street-facade/nine-dragon-facade-v3-final-source.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 9,
       "districtTargetRecords": [
         "All districts (as appropriate)"
       ],
-      "mappedCatalogueTargets": 9,
-      "status": "prototype, no gameplay integration or final AAA certification",
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
       "files": [
         {
           "path": "art/nine-dragon-catalogue/packs/street-facade/nine-dragon-facade-source-only.zip",
           "blobSha": "af140fd8ef2e2f0ca4e39f48276a39f11edcf8d0",
           "bytes": 17259,
-          "kind": "archive"
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/street-facade/nine-dragon-facade-source-only.zip"
         },
         {
           "path": "art/nine-dragon-catalogue/packs/street-facade/nine-dragon-facade-v3-final-source.zip",
           "blobSha": "4a73edf2ababbd7e5cad4b44ae308371cc0f7f8a",
           "bytes": 111271,
-          "kind": "archive"
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/street-facade/nine-dragon-facade-v3-final-source.zip"
         }
       ]
     },
@@ -624,21 +1761,39 @@
       "packId": "tailor",
       "name": "Lower City textile tailor",
       "recommendedFiles": [
-        "art/nine-dragon-catalogue/packs/tailor/TailorTextiles-source-recipe.zip"
+        "art/nine-dragon-catalogue/packs/tailor/TailorTextiles-V2.1-final-source-recipe.zip"
       ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/tailor/TailorTextiles-V2.1-final-source-recipe.zip",
+          "blobSha": "a6e81c9c8a0dd246956605ec8d7850d9b63f64fe",
+          "bytes": 1493759,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/tailor/TailorTextiles-V2.1-final-source-recipe.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 6,
       "districtTargetRecords": [
         "Taiping Ward",
         "Temple Street",
         "West Market"
       ],
-      "mappedCatalogueTargets": 6,
-      "status": "prototype, no gameplay integration or final AAA certification",
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
       "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/tailor/TailorTextiles-V2.1-final-source-recipe.zip",
+          "blobSha": "a6e81c9c8a0dd246956605ec8d7850d9b63f64fe",
+          "bytes": 1493759,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/tailor/TailorTextiles-V2.1-final-source-recipe.zip"
+        },
         {
           "path": "art/nine-dragon-catalogue/packs/tailor/TailorTextiles-source-recipe.zip",
           "blobSha": "f1f25f6c75f9b09d394ee3d89db094aca0b79d17",
           "bytes": 593226,
-          "kind": "archive"
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/tailor/TailorTextiles-source-recipe.zip"
         }
       ]
     },
@@ -648,23 +1803,35 @@
       "recommendedFiles": [
         "art/nine-dragon-catalogue/packs/taiping-clinic/clinic-v2b-source-only.zip"
       ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/taiping-clinic/clinic-v2b-source-only.zip",
+          "blobSha": "40ed98ae89862decf16959ca6f0d3e5e0a9f7e75",
+          "bytes": 1147371,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/taiping-clinic/clinic-v2b-source-only.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 5,
       "districtTargetRecords": [
         "Taiping Ward"
       ],
-      "mappedCatalogueTargets": 5,
-      "status": "prototype, no gameplay integration or final AAA certification",
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
       "files": [
         {
           "path": "art/nine-dragon-catalogue/packs/taiping-clinic/clinic-source-r1.zip",
           "blobSha": "528a4c50219fbb07ba65e97783008281156333a8",
           "bytes": 1350021,
-          "kind": "archive"
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/taiping-clinic/clinic-source-r1.zip"
         },
         {
           "path": "art/nine-dragon-catalogue/packs/taiping-clinic/clinic-v2b-source-only.zip",
           "blobSha": "40ed98ae89862decf16959ca6f0d3e5e0a9f7e75",
           "bytes": 1147371,
-          "kind": "archive"
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/taiping-clinic/clinic-v2b-source-only.zip"
         }
       ]
     },
@@ -672,20 +1839,38 @@
       "packId": "tea-cafe",
       "name": "Rooftop tea café",
       "recommendedFiles": [
-        "art/nine-dragon-catalogue/packs/tea-cafe/tea-cafe-editable-source.zip"
+        "art/nine-dragon-catalogue/packs/tea-cafe/cloud-top-v2-editable-source.zip"
       ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/tea-cafe/cloud-top-v2-editable-source.zip",
+          "blobSha": "5529639ad7758868dc32c2eca6643eb3ad83a84d",
+          "bytes": 945745,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/tea-cafe/cloud-top-v2-editable-source.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 6,
       "districtTargetRecords": [
         "All districts (as appropriate)",
         "West Market"
       ],
-      "mappedCatalogueTargets": 6,
-      "status": "prototype, no gameplay integration or final AAA certification",
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
       "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/tea-cafe/cloud-top-v2-editable-source.zip",
+          "blobSha": "5529639ad7758868dc32c2eca6643eb3ad83a84d",
+          "bytes": 945745,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/tea-cafe/cloud-top-v2-editable-source.zip"
+        },
         {
           "path": "art/nine-dragon-catalogue/packs/tea-cafe/tea-cafe-editable-source.zip",
           "blobSha": "4e0afb0611580ba0341582ad67b584be93ce95fc",
           "bytes": 34444,
-          "kind": "archive"
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/tea-cafe/tea-cafe-editable-source.zip"
         }
       ]
     },
@@ -695,18 +1880,29 @@
       "recommendedFiles": [
         "art/nine-dragon-catalogue/packs/tea-terrace/pear-garden-editable-source.zip"
       ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/tea-terrace/pear-garden-editable-source.zip",
+          "blobSha": "26d8ebab9ae29b76ea05ed037989be35f4955d72",
+          "bytes": 36832,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/tea-terrace/pear-garden-editable-source.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 4,
       "districtTargetRecords": [
         "Pear Garden",
         "Tea Terraces"
       ],
-      "mappedCatalogueTargets": 4,
-      "status": "prototype, no gameplay integration or final AAA certification",
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
       "files": [
         {
           "path": "art/nine-dragon-catalogue/packs/tea-terrace/pear-garden-editable-source.zip",
           "blobSha": "26d8ebab9ae29b76ea05ed037989be35f4955d72",
           "bytes": 36832,
-          "kind": "archive"
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/tea-terrace/pear-garden-editable-source.zip"
         }
       ]
     },
@@ -717,29 +1913,49 @@
         "art/nine-dragon-catalogue/packs/temple-shrine/shrine-v2b-source-only.zip",
         "art/nine-dragon-catalogue/packs/temple-shrine/shrine-v2b-lod1.glb"
       ],
-      "districtTargetRecords": [
-        "Temple Street"
-      ],
-      "mappedCatalogueTargets": 4,
-      "status": "prototype, no gameplay integration or final AAA certification",
-      "files": [
-        {
-          "path": "art/nine-dragon-catalogue/packs/temple-shrine/shrine-source-r1.zip",
-          "blobSha": "74335090594ecf3a2363f661d47ca4343066bfd9",
-          "bytes": 1426778,
-          "kind": "archive"
-        },
+      "pinnedArtifacts": [
         {
           "path": "art/nine-dragon-catalogue/packs/temple-shrine/shrine-v2b-lod1.glb",
           "blobSha": "e854d237b853ffb4b2a95a796d1e800f196023be",
           "bytes": 839052,
-          "kind": "portable GLB"
+          "kind": "portable_glb",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/temple-shrine/shrine-v2b-lod1.glb"
         },
         {
           "path": "art/nine-dragon-catalogue/packs/temple-shrine/shrine-v2b-source-only.zip",
           "blobSha": "199f9e8c666f82de053f11bfa12ec0ec37c64ada",
           "bytes": 439110,
-          "kind": "archive"
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/temple-shrine/shrine-v2b-source-only.zip"
+        }
+      ],
+      "deliveryMode": "source_plus_portable",
+      "mappedCatalogueTargets": 4,
+      "districtTargetRecords": [
+        "Temple Street"
+      ],
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/temple-shrine/shrine-source-r1.zip",
+          "blobSha": "74335090594ecf3a2363f661d47ca4343066bfd9",
+          "bytes": 1426778,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/temple-shrine/shrine-source-r1.zip"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/temple-shrine/shrine-v2b-lod1.glb",
+          "blobSha": "e854d237b853ffb4b2a95a796d1e800f196023be",
+          "bytes": 839052,
+          "kind": "portable_glb",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/temple-shrine/shrine-v2b-lod1.glb"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/temple-shrine/shrine-v2b-source-only.zip",
+          "blobSha": "199f9e8c666f82de053f11bfa12ec0ec37c64ada",
+          "bytes": 439110,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/temple-shrine/shrine-v2b-source-only.zip"
         }
       ]
     },
@@ -749,17 +1965,28 @@
       "recommendedFiles": [
         "art/nine-dragon-catalogue/packs/through-tower-station/Station-source-recipe.zip"
       ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/through-tower-station/Station-source-recipe.zip",
+          "blobSha": "ba8dd8668b8856a2c587b3d02aed93e1cb21647a",
+          "bytes": 579684,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/through-tower-station/Station-source-recipe.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 7,
       "districtTargetRecords": [
         "Through-Tower Station"
       ],
-      "mappedCatalogueTargets": 7,
-      "status": "prototype, no gameplay integration or final AAA certification",
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
       "files": [
         {
           "path": "art/nine-dragon-catalogue/packs/through-tower-station/Station-source-recipe.zip",
           "blobSha": "ba8dd8668b8856a2c587b3d02aed93e1cb21647a",
           "bytes": 579684,
-          "kind": "archive"
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/through-tower-station/Station-source-recipe.zip"
         }
       ]
     },
@@ -769,19 +1996,30 @@
       "recommendedFiles": [
         "art/nine-dragon-catalogue/packs/traditional-roof/nine-dragon-roof-source.zip"
       ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/traditional-roof/nine-dragon-roof-source.zip",
+          "blobSha": "1fe9da147282750786d40996827d33db665da9cc",
+          "bytes": 23157,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/traditional-roof/nine-dragon-roof-source.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 6,
       "districtTargetRecords": [
         "Pear Garden",
         "Rooftop Town",
         "Temple Street"
       ],
-      "mappedCatalogueTargets": 6,
-      "status": "prototype, no gameplay integration or final AAA certification",
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
       "files": [
         {
           "path": "art/nine-dragon-catalogue/packs/traditional-roof/nine-dragon-roof-source.zip",
           "blobSha": "1fe9da147282750786d40996827d33db665da9cc",
           "bytes": 23157,
-          "kind": "archive"
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/traditional-roof/nine-dragon-roof-source.zip"
         }
       ]
     },
@@ -791,167 +2029,365 @@
       "recommendedFiles": [
         "art/nine-dragon-catalogue/packs/transit-shelters/TransitShelters-source-recipe.zip"
       ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/transit-shelters/TransitShelters-source-recipe.zip",
+          "blobSha": "be780b242fe1d5d057bcd3742f247aaabfe8bec2",
+          "bytes": 778725,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/transit-shelters/TransitShelters-source-recipe.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 6,
       "districtTargetRecords": [
         "Cable Cross",
         "Dragon Gate Square",
         "Through-Tower Station"
       ],
-      "mappedCatalogueTargets": 6,
-      "status": "prototype, no gameplay integration or final AAA certification",
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
       "files": [
         {
           "path": "art/nine-dragon-catalogue/packs/transit-shelters/TransitShelters-source-recipe.zip",
           "blobSha": "be780b242fe1d5d057bcd3742f247aaabfe8bec2",
           "bytes": 778725,
-          "kind": "archive"
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/transit-shelters/TransitShelters-source-recipe.zip"
         }
       ]
     },
     {
       "packId": "urban-decals",
       "name": "Original local weathering decals",
-      "recommendedFiles": [],
-      "districtTargetRecords": [
-        "All districts (as appropriate)"
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/urban-decals/README.md",
+        "art/nine-dragon-catalogue/packs/urban-decals/decal-atlas.png",
+        "art/nine-dragon-catalogue/packs/urban-decals/generate.py",
+        "art/nine-dragon-catalogue/packs/urban-decals/manifest.json"
       ],
-      "mappedCatalogueTargets": 16,
-      "status": "prototype, no gameplay integration or final AAA certification",
-      "files": [
+      "pinnedArtifacts": [
         {
           "path": "art/nine-dragon-catalogue/packs/urban-decals/README.md",
           "blobSha": "8a3d55c33e4843e19dc9c7690086f28adc546548",
           "bytes": 1341,
-          "kind": "source or metadata"
+          "kind": "metadata_or_source",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/urban-decals/README.md"
         },
         {
           "path": "art/nine-dragon-catalogue/packs/urban-decals/decal-atlas.png",
           "blobSha": "15a40d5cb52fa49ee4122b1011bbcdfeb7088013",
           "bytes": 1253565,
-          "kind": "source or metadata"
+          "kind": "metadata_or_source",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/urban-decals/decal-atlas.png"
         },
         {
           "path": "art/nine-dragon-catalogue/packs/urban-decals/generate.py",
           "blobSha": "7b329f23a3cba402a2b97c58c1c2ebd1bd8d592a",
           "bytes": 9069,
-          "kind": "source or metadata"
+          "kind": "metadata_or_source",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/urban-decals/generate.py"
         },
         {
           "path": "art/nine-dragon-catalogue/packs/urban-decals/manifest.json",
           "blobSha": "96e146f29c6facd163f77ba7c395cfc098eea4a7",
           "bytes": 7239,
-          "kind": "source or metadata"
+          "kind": "metadata_or_source",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/urban-decals/manifest.json"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 16,
+      "districtTargetRecords": [
+        "All districts (as appropriate)"
+      ],
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/urban-decals/README.md",
+          "blobSha": "8a3d55c33e4843e19dc9c7690086f28adc546548",
+          "bytes": 1341,
+          "kind": "metadata_or_source",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/urban-decals/README.md"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/urban-decals/decal-atlas.png",
+          "blobSha": "15a40d5cb52fa49ee4122b1011bbcdfeb7088013",
+          "bytes": 1253565,
+          "kind": "metadata_or_source",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/urban-decals/decal-atlas.png"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/urban-decals/generate.py",
+          "blobSha": "7b329f23a3cba402a2b97c58c1c2ebd1bd8d592a",
+          "bytes": 9069,
+          "kind": "metadata_or_source",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/urban-decals/generate.py"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/urban-decals/manifest.json",
+          "blobSha": "96e146f29c6facd163f77ba7c395cfc098eea4a7",
+          "bytes": 7239,
+          "kind": "metadata_or_source",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/urban-decals/manifest.json"
         }
       ]
     },
     {
       "packId": "urban-labels",
       "name": "Original paper notices and label atlas",
-      "recommendedFiles": [],
-      "districtTargetRecords": [
-        "All districts (as appropriate)"
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/urban-labels/README.md",
+        "art/nine-dragon-catalogue/packs/urban-labels/generate.py",
+        "art/nine-dragon-catalogue/packs/urban-labels/label-atlas.png",
+        "art/nine-dragon-catalogue/packs/urban-labels/manifest.json"
       ],
-      "mappedCatalogueTargets": 16,
-      "status": "prototype, no gameplay integration or final AAA certification",
-      "files": [
+      "pinnedArtifacts": [
         {
           "path": "art/nine-dragon-catalogue/packs/urban-labels/README.md",
           "blobSha": "fa78dd2059318b39cade9143a4c09edfc82cdd5e",
           "bytes": 855,
-          "kind": "source or metadata"
+          "kind": "metadata_or_source",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/urban-labels/README.md"
         },
         {
           "path": "art/nine-dragon-catalogue/packs/urban-labels/generate.py",
           "blobSha": "d91d13a219cf8e4f7dafee244c07cc1241803d9f",
           "bytes": 6950,
-          "kind": "source or metadata"
+          "kind": "metadata_or_source",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/urban-labels/generate.py"
         },
         {
           "path": "art/nine-dragon-catalogue/packs/urban-labels/label-atlas.png",
           "blobSha": "e13a4bd471bb5661516f7888b38e947ae98172d3",
           "bytes": 1216554,
-          "kind": "source or metadata"
+          "kind": "metadata_or_source",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/urban-labels/label-atlas.png"
         },
         {
           "path": "art/nine-dragon-catalogue/packs/urban-labels/manifest.json",
           "blobSha": "2111a5d16f3a3e205bb306c5d44f38ad08edd600",
           "bytes": 7487,
-          "kind": "source or metadata"
+          "kind": "metadata_or_source",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/urban-labels/manifest.json"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 16,
+      "districtTargetRecords": [
+        "All districts (as appropriate)"
+      ],
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/urban-labels/README.md",
+          "blobSha": "fa78dd2059318b39cade9143a4c09edfc82cdd5e",
+          "bytes": 855,
+          "kind": "metadata_or_source",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/urban-labels/README.md"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/urban-labels/generate.py",
+          "blobSha": "d91d13a219cf8e4f7dafee244c07cc1241803d9f",
+          "bytes": 6950,
+          "kind": "metadata_or_source",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/urban-labels/generate.py"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/urban-labels/label-atlas.png",
+          "blobSha": "e13a4bd471bb5661516f7888b38e947ae98172d3",
+          "bytes": 1216554,
+          "kind": "metadata_or_source",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/urban-labels/label-atlas.png"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/urban-labels/manifest.json",
+          "blobSha": "2111a5d16f3a3e205bb306c5d44f38ad08edd600",
+          "bytes": 7487,
+          "kind": "metadata_or_source",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/urban-labels/manifest.json"
         }
       ]
     },
     {
       "packId": "urban-materials",
       "name": "Urban PBR material generator",
-      "recommendedFiles": [],
-      "districtTargetRecords": [
-        "All districts (as appropriate)"
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/urban-materials/README.md",
+        "art/nine-dragon-catalogue/packs/urban-materials/generate.py",
+        "art/nine-dragon-catalogue/packs/urban-materials/manifest.json"
       ],
-      "mappedCatalogueTargets": 6,
-      "status": "prototype, no gameplay integration or final AAA certification",
-      "files": [
+      "pinnedArtifacts": [
         {
           "path": "art/nine-dragon-catalogue/packs/urban-materials/README.md",
           "blobSha": "930ec8dee8c160c9b1cb9844812a5653b758e874",
           "bytes": 669,
-          "kind": "source or metadata"
+          "kind": "metadata_or_source",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/urban-materials/README.md"
         },
         {
           "path": "art/nine-dragon-catalogue/packs/urban-materials/generate.py",
           "blobSha": "11529148431acebe4aa664c5242f7834fc23f683",
           "bytes": 6928,
-          "kind": "source or metadata"
+          "kind": "metadata_or_source",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/urban-materials/generate.py"
         },
         {
           "path": "art/nine-dragon-catalogue/packs/urban-materials/manifest.json",
           "blobSha": "67e09e3c406714ce21e011fb1a68df807eeba8bd",
           "bytes": 4344,
-          "kind": "source or metadata"
+          "kind": "metadata_or_source",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/urban-materials/manifest.json"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 6,
+      "districtTargetRecords": [
+        "All districts (as appropriate)"
+      ],
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/urban-materials/README.md",
+          "blobSha": "930ec8dee8c160c9b1cb9844812a5653b758e874",
+          "bytes": 669,
+          "kind": "metadata_or_source",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/urban-materials/README.md"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/urban-materials/generate.py",
+          "blobSha": "11529148431acebe4aa664c5242f7834fc23f683",
+          "bytes": 6928,
+          "kind": "metadata_or_source",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/urban-materials/generate.py"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/urban-materials/manifest.json",
+          "blobSha": "67e09e3c406714ce21e011fb1a68df807eeba8bd",
+          "bytes": 4344,
+          "kind": "metadata_or_source",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/urban-materials/manifest.json"
         }
       ]
     },
     {
       "packId": "urban-materials-cc0",
       "name": "Optional CC0 scanned/procedural surface maps",
-      "recommendedFiles": [],
-      "districtTargetRecords": [],
-      "mappedCatalogueTargets": 0,
-      "status": "prototype, no gameplay integration or final AAA certification",
-      "files": [
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/urban-materials-cc0/README.md",
+        "art/nine-dragon-catalogue/packs/urban-materials-cc0/extract.py",
+        "art/nine-dragon-catalogue/packs/urban-materials-cc0/manifest.json"
+      ],
+      "pinnedArtifacts": [
         {
           "path": "art/nine-dragon-catalogue/packs/urban-materials-cc0/README.md",
           "blobSha": "d9e363ea1dc7fd715441e9bb757a05ff5468ae4b",
           "bytes": 807,
-          "kind": "source or metadata"
+          "kind": "metadata_or_source",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/urban-materials-cc0/README.md"
         },
         {
           "path": "art/nine-dragon-catalogue/packs/urban-materials-cc0/extract.py",
           "blobSha": "defba534b209525ac02a868845c7b595914d9102",
           "bytes": 3655,
-          "kind": "source or metadata"
+          "kind": "metadata_or_source",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/urban-materials-cc0/extract.py"
         },
         {
           "path": "art/nine-dragon-catalogue/packs/urban-materials-cc0/manifest.json",
           "blobSha": "7ae49b1832365f40524796debe082256e364e7bf",
           "bytes": 5040,
-          "kind": "source or metadata"
+          "kind": "metadata_or_source",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/urban-materials-cc0/manifest.json"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 0,
+      "districtTargetRecords": [],
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/urban-materials-cc0/README.md",
+          "blobSha": "d9e363ea1dc7fd715441e9bb757a05ff5468ae4b",
+          "bytes": 807,
+          "kind": "metadata_or_source",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/urban-materials-cc0/README.md"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/urban-materials-cc0/extract.py",
+          "blobSha": "defba534b209525ac02a868845c7b595914d9102",
+          "bytes": 3655,
+          "kind": "metadata_or_source",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/urban-materials-cc0/extract.py"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/urban-materials-cc0/manifest.json",
+          "blobSha": "7ae49b1832365f40524796debe082256e364e7bf",
+          "bytes": 5040,
+          "kind": "metadata_or_source",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/urban-materials-cc0/manifest.json"
+        }
+      ]
+    },
+    {
+      "packId": "vendor-carts",
+      "name": "Vendor carts and market stalls",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/vendor-carts/vendor-carts-editable-source.zip"
+      ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/vendor-carts/vendor-carts-editable-source.zip",
+          "blobSha": "e8cfcc4ab054d9291da5e524ed487d8ae81cab8b",
+          "bytes": 948663,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/vendor-carts/vendor-carts-editable-source.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 6,
+      "districtTargetRecords": [
+        "Rooftop Town",
+        "West Market"
+      ],
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/vendor-carts/vendor-carts-editable-source.zip",
+          "blobSha": "e8cfcc4ab054d9291da5e524ed487d8ae81cab8b",
+          "bytes": 948663,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/vendor-carts/vendor-carts-editable-source.zip"
         }
       ]
     },
     {
       "packId": "vertical-courts",
-      "name": "vertical-courts",
+      "name": "Stacked vertical connector courts",
       "recommendedFiles": [
         "art/nine-dragon-catalogue/packs/vertical-courts/nine-dragon-vertical-court-final-source.zip"
       ],
-      "districtTargetRecords": [],
-      "mappedCatalogueTargets": 0,
-      "status": "prototype, no gameplay integration or final AAA certification",
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/vertical-courts/nine-dragon-vertical-court-final-source.zip",
+          "blobSha": "b576e9292f64b0c33b4415601f31cb1cf465bbe6",
+          "bytes": 25955,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/vertical-courts/nine-dragon-vertical-court-final-source.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 6,
+      "districtTargetRecords": [
+        "All districts (as appropriate)"
+      ],
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
       "files": [
         {
           "path": "art/nine-dragon-catalogue/packs/vertical-courts/nine-dragon-vertical-court-final-source.zip",
           "blobSha": "b576e9292f64b0c33b4415601f31cb1cf465bbe6",
           "bytes": 25955,
-          "kind": "archive"
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/vertical-courts/nine-dragon-vertical-court-final-source.zip"
         }
       ]
     },
@@ -961,19 +2397,30 @@
       "recommendedFiles": [
         "art/nine-dragon-catalogue/packs/water-tower/water-source-r1-corrected.zip"
       ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/water-tower/water-source-r1-corrected.zip",
+          "blobSha": "9b55ae6d3b907a57a79f82ce714cf8b929bcc240",
+          "bytes": 1050833,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/water-tower/water-source-r1-corrected.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 8,
       "districtTargetRecords": [
         "All districts (as appropriate)",
         "Rooftop Town",
         "Water Tower Village"
       ],
-      "mappedCatalogueTargets": 8,
-      "status": "prototype, no gameplay integration or final AAA certification",
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
       "files": [
         {
           "path": "art/nine-dragon-catalogue/packs/water-tower/water-source-r1-corrected.zip",
           "blobSha": "9b55ae6d3b907a57a79f82ce714cf8b929bcc240",
           "bytes": 1050833,
-          "kind": "archive"
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/water-tower/water-source-r1-corrected.zip"
         }
       ]
     },
@@ -983,72 +2430,141 @@
       "recommendedFiles": [
         "art/nine-dragon-catalogue/packs/west-market/WestMarket-source-recipe.zip"
       ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/west-market/WestMarket-source-recipe.zip",
+          "blobSha": "8835225eecbd1ada33f1a760f037220f69ac71f1",
+          "bytes": 490007,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/west-market/WestMarket-source-recipe.zip"
+        }
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 7,
       "districtTargetRecords": [
         "All districts (as appropriate)",
         "West Market"
       ],
-      "mappedCatalogueTargets": 7,
-      "status": "prototype, no gameplay integration or final AAA certification",
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
       "files": [
         {
           "path": "art/nine-dragon-catalogue/packs/west-market/WestMarket-source-recipe.zip",
           "blobSha": "8835225eecbd1ada33f1a760f037220f69ac71f1",
           "bytes": 490007,
-          "kind": "archive"
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/west-market/WestMarket-source-recipe.zip"
         },
         {
           "path": "art/nine-dragon-catalogue/packs/west-market/modules/WM01_tiered_aquarium_rack__part01.glb",
           "blobSha": "38b52caecfd0d5412b542d3b3c38c206d478d8ac",
           "bytes": 695924,
-          "kind": "portable GLB"
+          "kind": "portable_glb",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/west-market/modules/WM01_tiered_aquarium_rack__part01.glb"
         },
         {
           "path": "art/nine-dragon-catalogue/packs/west-market/modules/WM01_tiered_aquarium_rack__part02.glb",
           "blobSha": "a25838aad974481aa8baf6263ce6b6fe099d182f",
           "bytes": 630576,
-          "kind": "portable GLB"
+          "kind": "portable_glb",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/west-market/modules/WM01_tiered_aquarium_rack__part02.glb"
         },
         {
           "path": "art/nine-dragon-catalogue/packs/west-market/modules/WM02_low_fish_display.glb",
           "blobSha": "6a36d7d0b8f3c1de5234a5162aecf2e14fc24aef",
           "bytes": 676112,
-          "kind": "portable GLB"
+          "kind": "portable_glb",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/west-market/modules/WM02_low_fish_display.glb"
         },
         {
           "path": "art/nine-dragon-catalogue/packs/west-market/modules/WM03_recirculation_pump_manifold.glb",
           "blobSha": "ba09a0c69a8a684c7abb08c5df25460256a4adef",
           "bytes": 490200,
-          "kind": "portable GLB"
+          "kind": "portable_glb",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/west-market/modules/WM03_recirculation_pump_manifold.glb"
         },
         {
           "path": "art/nine-dragon-catalogue/packs/west-market/modules/WM04_fishmonger_counter_scale.glb",
           "blobSha": "5c5c1babc114ab9cfc8ff67eac0d5bea407a9854",
           "bytes": 694492,
-          "kind": "portable GLB"
+          "kind": "portable_glb",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/west-market/modules/WM04_fishmonger_counter_scale.glb"
         },
         {
           "path": "art/nine-dragon-catalogue/packs/west-market/modules/WM05_crate_00.glb",
           "blobSha": "c6bbb03cf9e12c5a225bcd68975ff218d73795da",
           "bytes": 296424,
-          "kind": "portable GLB"
+          "kind": "portable_glb",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/west-market/modules/WM05_crate_00.glb"
         },
         {
           "path": "art/nine-dragon-catalogue/packs/west-market/modules/WM05_crate_01.glb",
           "blobSha": "9b1613878794f2ac906326b2c2096466db14d9aa",
           "bytes": 281092,
-          "kind": "portable GLB"
+          "kind": "portable_glb",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/west-market/modules/WM05_crate_01.glb"
         },
         {
           "path": "art/nine-dragon-catalogue/packs/west-market/modules/WM05_crate_02.glb",
           "blobSha": "d7ddb08d7f0eb0695404ded641c6f6a26f6effc2",
           "bytes": 296420,
-          "kind": "portable GLB"
+          "kind": "portable_glb",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/west-market/modules/WM05_crate_02.glb"
         },
         {
           "path": "art/nine-dragon-catalogue/packs/west-market/modules/WM06_overhead_canvas_and_sign.glb",
           "blobSha": "8c0d2b1e240ddfaf0698ed316d8f3af085c8ea23",
           "bytes": 444248,
-          "kind": "portable GLB"
+          "kind": "portable_glb",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/west-market/modules/WM06_overhead_canvas_and_sign.glb"
+        }
+      ]
+    },
+    {
+      "packId": "window-panes",
+      "name": "Window and glazing variants V2",
+      "recommendedFiles": [
+        "art/nine-dragon-catalogue/packs/window-panes/nine-dragon-window-panes-final-source.zip",
+        "art/nine-dragon-catalogue/packs/window-panes/Nine-Dragon-WindowPanes-LOD2.glb"
+      ],
+      "pinnedArtifacts": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/window-panes/Nine-Dragon-WindowPanes-LOD2.glb",
+          "blobSha": "b8411d3146b9882f82c1fbe5bbb9155527c5dc18",
+          "bytes": 2191532,
+          "kind": "portable_glb",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/window-panes/Nine-Dragon-WindowPanes-LOD2.glb"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/window-panes/nine-dragon-window-panes-final-source.zip",
+          "blobSha": "d6b50fb8d753fbeef7d0557d58266266076abd27",
+          "bytes": 27883,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/window-panes/nine-dragon-window-panes-final-source.zip"
+        }
+      ],
+      "deliveryMode": "source_plus_portable",
+      "mappedCatalogueTargets": 9,
+      "districtTargetRecords": [
+        "Glass Market",
+        "Hanging Wall",
+        "Studio Nine",
+        "Taiping Ward"
+      ],
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/window-panes/Nine-Dragon-WindowPanes-LOD2.glb",
+          "blobSha": "b8411d3146b9882f82c1fbe5bbb9155527c5dc18",
+          "bytes": 2191532,
+          "kind": "portable_glb",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/window-panes/Nine-Dragon-WindowPanes-LOD2.glb"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/window-panes/nine-dragon-window-panes-final-source.zip",
+          "blobSha": "d6b50fb8d753fbeef7d0557d58266266076abd27",
+          "bytes": 27883,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/window-panes/nine-dragon-window-panes-final-source.zip"
         }
       ]
     },
@@ -1059,103 +2575,148 @@
         "art/nine-dragon-catalogue/packs/worker-flat/worker-flat-v51-source.zip",
         "art/nine-dragon-catalogue/packs/worker-flat/worker-flat-v51-lod1-recipe.zip"
       ],
-      "districtTargetRecords": [
-        "All districts (as appropriate)"
-      ],
-      "mappedCatalogueTargets": 17,
-      "status": "prototype, no gameplay integration or final AAA certification",
-      "files": [
-        {
-          "path": "art/nine-dragon-catalogue/packs/worker-flat/CATALOGUE.md",
-          "blobSha": "1728066251b29218a4fc0388965e09cbb00bec04",
-          "bytes": 5352,
-          "kind": "source or metadata"
-        },
-        {
-          "path": "art/nine-dragon-catalogue/packs/worker-flat/build.py",
-          "blobSha": "2517600a4697da5df537c5dca06d46058aebe6b6",
-          "bytes": 20614,
-          "kind": "source or metadata"
-        },
-        {
-          "path": "art/nine-dragon-catalogue/packs/worker-flat/modules/bunk.glb",
-          "blobSha": "96238a1f5551f2352a1857f39e443058770b4850",
-          "bytes": 775832,
-          "kind": "portable GLB"
-        },
-        {
-          "path": "art/nine-dragon-catalogue/packs/worker-flat/modules/dressing.glb",
-          "blobSha": "e4922c58d0e5420e4c75cfd302ec6480bc32e3d1",
-          "bytes": 460260,
-          "kind": "portable GLB"
-        },
-        {
-          "path": "art/nine-dragon-catalogue/packs/worker-flat/modules/kitchenette.glb",
-          "blobSha": "2734b90f0405945cf1c27464f4fe89138f60dd14",
-          "bytes": 602296,
-          "kind": "portable GLB"
-        },
-        {
-          "path": "art/nine-dragon-catalogue/packs/worker-flat/modules/service.glb",
-          "blobSha": "af68b839ec7da49c6c6ceb04232a056659d93345",
-          "bytes": 240988,
-          "kind": "portable GLB"
-        },
-        {
-          "path": "art/nine-dragon-catalogue/packs/worker-flat/modules/shell.glb",
-          "blobSha": "0e299cc3718d5efd3b62d00139e87356d2405a99",
-          "bytes": 886364,
-          "kind": "portable GLB"
-        },
-        {
-          "path": "art/nine-dragon-catalogue/packs/worker-flat/modules/study.glb",
-          "blobSha": "1901700c8d6c0a216544c4dec9af058635df7a65",
-          "bytes": 911296,
-          "kind": "portable GLB"
-        },
-        {
-          "path": "art/nine-dragon-catalogue/packs/worker-flat/modules/window-near.glb",
-          "blobSha": "379d09fd203a402c856a7bd6fc5aeb800ee7d3f2",
-          "bytes": 356712,
-          "kind": "portable GLB"
-        },
-        {
-          "path": "art/nine-dragon-catalogue/packs/worker-flat/scene-contract.json",
-          "blobSha": "a5cc43f44c2ffeb8c035682014d2930e6c81bcfb",
-          "bytes": 4965,
-          "kind": "source or metadata"
-        },
-        {
-          "path": "art/nine-dragon-catalogue/packs/worker-flat/study-v4.glb",
-          "blobSha": "d0de12e9e32505a6699d098a32c8b97c31e41e35",
-          "bytes": 1688304,
-          "kind": "portable GLB"
-        },
-        {
-          "path": "art/nine-dragon-catalogue/packs/worker-flat/worker-flat-v3-source.zip",
-          "blobSha": "674e676b8bfaa5c7bf4c67f22eaba4e969b043c6",
-          "bytes": 19796,
-          "kind": "archive"
-        },
-        {
-          "path": "art/nine-dragon-catalogue/packs/worker-flat/worker-flat-v4-source.zip",
-          "blobSha": "35e396cdd314dc0933d9c1c9bac0df9e2194d65e",
-          "bytes": 26795,
-          "kind": "archive"
-        },
+      "pinnedArtifacts": [
         {
           "path": "art/nine-dragon-catalogue/packs/worker-flat/worker-flat-v51-lod1-recipe.zip",
           "blobSha": "d106b04160cfa921f20f300afccf697b7e5cdaa8",
           "bytes": 3520,
-          "kind": "archive"
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/worker-flat/worker-flat-v51-lod1-recipe.zip"
         },
         {
           "path": "art/nine-dragon-catalogue/packs/worker-flat/worker-flat-v51-source.zip",
           "blobSha": "064a560432de41e0a30e9059b460cd6d289da79f",
           "bytes": 37224,
-          "kind": "archive"
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/worker-flat/worker-flat-v51-source.zip"
         }
-      ]
+      ],
+      "deliveryMode": "source_recipe_or_materials",
+      "mappedCatalogueTargets": 17,
+      "districtTargetRecords": [
+        "All districts (as appropriate)"
+      ],
+      "readiness": "Standalone validated prototype candidate; native gameplay/device integration not complete; inspect pack-specific tests and licensing.",
+      "files": [
+        {
+          "path": "art/nine-dragon-catalogue/packs/worker-flat/CATALOGUE.md",
+          "blobSha": "1728066251b29218a4fc0388965e09cbb00bec04",
+          "bytes": 5352,
+          "kind": "metadata_or_source",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/worker-flat/CATALOGUE.md"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/worker-flat/build.py",
+          "blobSha": "2517600a4697da5df537c5dca06d46058aebe6b6",
+          "bytes": 20614,
+          "kind": "metadata_or_source",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/worker-flat/build.py"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/worker-flat/modules/bunk.glb",
+          "blobSha": "96238a1f5551f2352a1857f39e443058770b4850",
+          "bytes": 775832,
+          "kind": "portable_glb",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/worker-flat/modules/bunk.glb"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/worker-flat/modules/dressing.glb",
+          "blobSha": "e4922c58d0e5420e4c75cfd302ec6480bc32e3d1",
+          "bytes": 460260,
+          "kind": "portable_glb",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/worker-flat/modules/dressing.glb"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/worker-flat/modules/kitchenette.glb",
+          "blobSha": "2734b90f0405945cf1c27464f4fe89138f60dd14",
+          "bytes": 602296,
+          "kind": "portable_glb",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/worker-flat/modules/kitchenette.glb"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/worker-flat/modules/service.glb",
+          "blobSha": "af68b839ec7da49c6c6ceb04232a056659d93345",
+          "bytes": 240988,
+          "kind": "portable_glb",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/worker-flat/modules/service.glb"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/worker-flat/modules/shell.glb",
+          "blobSha": "0e299cc3718d5efd3b62d00139e87356d2405a99",
+          "bytes": 886364,
+          "kind": "portable_glb",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/worker-flat/modules/shell.glb"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/worker-flat/modules/study.glb",
+          "blobSha": "1901700c8d6c0a216544c4dec9af058635df7a65",
+          "bytes": 911296,
+          "kind": "portable_glb",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/worker-flat/modules/study.glb"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/worker-flat/modules/window-near.glb",
+          "blobSha": "379d09fd203a402c856a7bd6fc5aeb800ee7d3f2",
+          "bytes": 356712,
+          "kind": "portable_glb",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/worker-flat/modules/window-near.glb"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/worker-flat/scene-contract.json",
+          "blobSha": "a5cc43f44c2ffeb8c035682014d2930e6c81bcfb",
+          "bytes": 4965,
+          "kind": "metadata_or_source",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/worker-flat/scene-contract.json"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/worker-flat/study-v4.glb",
+          "blobSha": "d0de12e9e32505a6699d098a32c8b97c31e41e35",
+          "bytes": 1688304,
+          "kind": "portable_glb",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/worker-flat/study-v4.glb"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/worker-flat/worker-flat-v3-source.zip",
+          "blobSha": "674e676b8bfaa5c7bf4c67f22eaba4e969b043c6",
+          "bytes": 19796,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/worker-flat/worker-flat-v3-source.zip"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/worker-flat/worker-flat-v4-source.zip",
+          "blobSha": "35e396cdd314dc0933d9c1c9bac0df9e2194d65e",
+          "bytes": 26795,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/worker-flat/worker-flat-v4-source.zip"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/worker-flat/worker-flat-v51-lod1-recipe.zip",
+          "blobSha": "d106b04160cfa921f20f300afccf697b7e5cdaa8",
+          "bytes": 3520,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/worker-flat/worker-flat-v51-lod1-recipe.zip"
+        },
+        {
+          "path": "art/nine-dragon-catalogue/packs/worker-flat/worker-flat-v51-source.zip",
+          "blobSha": "064a560432de41e0a30e9059b460cd6d289da79f",
+          "bytes": 37224,
+          "kind": "source_archive",
+          "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e3bb2985920922b3acec10c1c9d5e99f2f9e2c86/art/nine-dragon-catalogue/packs/worker-flat/worker-flat-v51-source.zip"
+        }
+      ],
+      "contract": {
+        "recommendedSourceMembers": [
+          "README.md",
+          "manifest.json",
+          "cc0-provenance.json"
+        ],
+        "secondSourceArchiveMember": "LOD1.json",
+        "unitAndAxis": "Blender metres Z-up; glTF metres Y-up; shared origin room centre floor, separate modules retain authored room coordinates",
+        "retired": [
+          "V3/V4 are superseded by V5.1 source and its dedicated LOD1 recipe; earlier loose binaries are not approved as V5.1"
+        ],
+        "evidence": "V5.1 source exact CC0 provenance and module bounds; standalone imported lighting/SSAO. Supply exact upstream CC0 archive hashes before regenerate. No collision/navmesh or native device approval."
+      }
     }
   ]
 }

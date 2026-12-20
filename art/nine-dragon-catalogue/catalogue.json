@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T15:50:00Z",
+  "updated": "2026-12-20T15:53:00Z",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -16535,9 +16535,200 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/hanging-stairs",
       "preview": null,
       "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "instrument-artisan.pear-shaped-pipa",
+      "name": "pear-shaped pipa",
+      "pack": "Traditional instrument artisan V1.1",
+      "category": "Workshop & service",
+      "districts": [
+        "Sparrow Town",
+        "Black Lotus",
+        "Studio Nine"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/instrument-artisan",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "instrument-artisan.arched-guzheng",
+      "name": "arched guzheng",
+      "pack": "Traditional instrument artisan V1.1",
+      "category": "Workshop & service",
+      "districts": [
+        "Sparrow Town",
+        "Black Lotus",
+        "Studio Nine"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/instrument-artisan",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "instrument-artisan.twin-hexagonal-erhu-and-bows",
+      "name": "twin hexagonal erhu and bows",
+      "pack": "Traditional instrument artisan V1.1",
+      "category": "Workshop & service",
+      "districts": [
+        "Sparrow Town",
+        "Black Lotus",
+        "Studio Nine"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/instrument-artisan",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "instrument-artisan.bamboo-dizi-case",
+      "name": "bamboo dizi case",
+      "pack": "Traditional instrument artisan V1.1",
+      "category": "Workshop & service",
+      "districts": [
+        "Sparrow Town",
+        "Black Lotus",
+        "Studio Nine"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/instrument-artisan",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "instrument-artisan.rounded-ruan",
+      "name": "rounded ruan",
+      "pack": "Traditional instrument artisan V1.1",
+      "category": "Workshop & service",
+      "districts": [
+        "Sparrow Town",
+        "Black Lotus",
+        "Studio Nine"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/instrument-artisan",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "instrument-artisan.carving-bench",
+      "name": "carving bench",
+      "pack": "Traditional instrument artisan V1.1",
+      "category": "Workshop & service",
+      "districts": [
+        "Sparrow Town",
+        "Black Lotus",
+        "Studio Nine"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/instrument-artisan",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "instrument-artisan.carved-instrument-rack",
+      "name": "carved instrument rack",
+      "pack": "Traditional instrument artisan V1.1",
+      "category": "Workshop & service",
+      "districts": [
+        "Sparrow Town",
+        "Black Lotus",
+        "Studio Nine"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/instrument-artisan",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "instrument-artisan.padded-brocade-carrying-cases",
+      "name": "padded brocade carrying cases",
+      "pack": "Traditional instrument artisan V1.1",
+      "category": "Workshop & service",
+      "districts": [
+        "Sparrow Town",
+        "Black Lotus",
+        "Studio Nine"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/instrument-artisan",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "instrument-artisan.score-stand-and-books",
+      "name": "score stand and books",
+      "pack": "Traditional instrument artisan V1.1",
+      "category": "Workshop & service",
+      "districts": [
+        "Sparrow Town",
+        "Black Lotus",
+        "Studio Nine"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/instrument-artisan",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
+    },
+    {
+      "id": "instrument-artisan.carved-bench-and-artisan-sign",
+      "name": "carved bench and artisan sign",
+      "pack": "Traditional instrument artisan V1.1",
+      "category": "Workshop & service",
+      "districts": [
+        "Sparrow Town",
+        "Black Lotus",
+        "Studio Nine"
+      ],
+      "priority": "P1",
+      "status": "prototype",
+      "type": "static/modular",
+      "scope": "Standalone source prototype, not approved quality",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/instrument-artisan",
+      "preview": null,
+      "acceptance": "Editable metric source, named pivots and material IDs, visual proof, LOD or justified exception, provenance."
     }
   ],
   "packs": [
+    {
+      "name": "Traditional instrument artisan V1.1",
+      "desc": "10 original static craft modules, distinct curved pipa, guzheng with fine strings and bridge array, twin erhu, dizi case, ruan, brocade cases, carved stand/bench and score books. Actual 32,130/10,224 tris, 10 matched pivots and supported cradles, near shots checked. No functional sound or tuning.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/instrument-artisan",
+      "status": "prototype / source checkpoint",
+      "preview": "previews/instrument-overview.jpg",
+      "morePreviews": [
+        "previews/instrument-strings.jpg",
+        "previews/instrument-craft.jpg"
+      ]
+    },
     {
       "name": "Hanging Wall stair and landing modules",
       "desc": "8 distinct original stair/landing modules; curved wedge 8 rises and straight steel 10 rises, perforated screen and real openings. 16,596/8,264/4,352 tris, actual tread triangle areas across all tiers, stable socket pivots and ≤2.9cm envelope drift. Native stage backdrop masks some opening depths; independent aperture projection tests prove clear areas. Not navigation integration.",
@@ -17411,5 +17602,6 @@
       "preview": "previews/urban-decals-1.jpg",
       "morePreviews": []
     }
-  ]
+  ],
+  "integrationHandoff": "https://github.com/Raynos/nine-dragon-clean-room/blob/art/art/nine-dragon-catalogue/handoff-index.json"
 }
