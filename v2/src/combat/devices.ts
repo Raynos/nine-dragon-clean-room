@@ -1,6 +1,7 @@
 import * as THREE from 'three/webgpu';
 import { clamp } from '../core/rng';
 import type { Foe } from '../foes/foe';
+import { droneVariant } from '../foes/variants';
 import { Geo, S, V3 } from '../look/geo';
 import { propMaterial } from '../look/props';
 import type { Tell } from './events';
@@ -66,7 +67,7 @@ export class Devices {
   draw(foes: readonly Foe[], tells: Iterable<Tell>, now: number): void {
     this.used.drone = this.used.trolley = this.used.fuse = 0;
     for (const f of foes) {
-      if (f.variant !== 'drone') continue;
+      if (!droneVariant(f.variant)) continue;
       const body = this.get('drone'), down = f.st === 'dead' || f.st === 'down';
       const bob = Math.sin(now * 5 + f.id) * 0.07, float = down ? 0.32 : f.kind.height * 0.65 + bob;
       body.position.set(f.pos.x, f.pos.y + float, f.pos.z);

@@ -8,6 +8,7 @@ import { clamp, TAU } from '../core/rng';
 import { FOES, KIND_IDS, KINDS } from '../foes/data';
 import type { Foe } from '../foes/foe';
 import { tellProgress } from '../foes/foe';
+import { droneVariant } from '../foes/variants';
 import { Bits, BladeTrail, Puffs, DUST, SOOT } from '../look/fx';
 import { crossbow } from '../look/props';
 import { lookOf, type Gear } from '../game/items';
@@ -271,8 +272,8 @@ export class FightView {
     // a kind that has bodies is a person or is not drawn: a stand-in only for somebody in the fight whom no body could be
     // found for, so that nothing unseen ever strikes
     const person = !!this.people?.has(k.id), real = (b.real = this.people?.of(f) ?? null), top = real ? real.tall * (f.rare ? 1.08 : 1) : k.height;
-    b.group.visible = !f.staged && (!person || !!real || f.awake || f.yielded || f.variant === 'drone');
-    b.lean.visible = !real && f.variant !== 'drone';
+    b.group.visible = !f.staged && (!person || !!real || f.awake || f.yielded || droneVariant(f.variant));
+    b.lean.visible = !real && !droneVariant(f.variant);
     if (!b.group.visible) { if (real) real.hero.group.visible = false; return; }
     b.bar.position.y = top + (real ? 0.3 : 0.35); b.bang.position.y = top + (real ? 0.77 : 0.82);
     if (real && this.people) {
@@ -372,7 +373,7 @@ export class FightView {
   /** what to add to the scene this frame; the caller has set the camera */
   draw(dt: number, cam: SpringCamera): void {
     const { fight } = this, { fighter, hero } = fight;
-    this.people?.begin(fight.time, fight.foes.filter((f) => f.variant !== 'drone'), fight.hero.pos, this.camera.position);
+    this.people?.begin(fight.time, fight.foes.filter((f) => !droneVariant(f.variant)), fight.hero.pos, this.camera.position);
     for (const f of fight.foes) { let b = this.bodies.get(f); if (!b) this.bodies.set(f, (b = this.lend(f))); this.drawFoe(f, b, dt); }
     for (const [f, b] of this.bodies) if (!fight.foes.includes(f)) { this.scene.remove(b.group); this.bodies.delete(f); this.flash.delete(f); leave(this.spare.bodies, bodyKey(f), b); }
     this.people?.end(dt);

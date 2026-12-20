@@ -126,6 +126,16 @@ export const VARIANTS = {
       { id: 'pulse', name: 'Mirror pulse', strike: 'shot', from: [0, 15], wind: 0.88, recover: 0.75, cd: 3.2, mul: 0.6, reach: 0.12, speed: 26, far: 19, knock: 2 },
     ],
   },
+  archive_drone: {
+    kind: 'lookout', name: 'Archive survey drone', zh: '水庫探照機', elite: true,
+    asks: 'Leave the searchlight cone before it turns down into a dive.',
+    hp: 3.6, poise: 4.4, speed: 4.8, keep: 4.4, tint: 0xa9dbea,
+    attacks: [
+      { id: 'scan', name: 'Searchlight sweep', strike: 'mark', from: [0, 13], wind: 1.27, recover: .3, cd: 4.7, mul: 0, reach: .2, then: 'dive' },
+      { id: 'dive', name: 'Survey dive', strike: 'leap', from: [0, 12], wind: 1.28, recover: 1.35, cd: 4.5, mul: 1.45, reach: 2.35, heavy: true, knock: 6, chained: true },
+      { id: 'pulse', name: 'Lens pulse', strike: 'shot', from: [2, 13], wind: .95, recover: .9, cd: 2.8, mul: .85, reach: .12, speed: 27, far: 16, knock: 2 },
+    ],
+  },
   pressure_chief: {
     kind: 'red_pole', name: 'Pressure Chief', zh: '壓力總管',
     asks: 'Sidestep the vent marker. Jump the next pulse as his hammer strikes the deck.',
@@ -177,6 +187,7 @@ export const VARIANTS = {
 } as const satisfies Record<string, Variant>;
 
 export type VariantId = keyof typeof VARIANTS;
+export const droneVariant = (id: VariantId | undefined): boolean => id === 'drone' || id === 'archive_drone';
 
 /** A named guard cannot inherit the name or loot roll of a random street variant. */
 export function variantKind(id: VariantId): Kind & { id: KindId } {
