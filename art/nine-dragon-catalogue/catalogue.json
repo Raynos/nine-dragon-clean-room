@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T19:59:24.046422+00:00",
+  "updated": "2026-12-20T20:02:45.547766+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -7173,10 +7173,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-east-crossing-ward",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -7205,10 +7205,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-east-crossing-ward",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -7221,10 +7221,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-east-crossing-ward",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -7237,10 +7237,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-east-crossing-ward",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -7253,10 +7253,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-east-crossing-ward",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -26853,6 +26853,16 @@
   ],
   "packs": [
     {
+      "name": "East Crossing: bridges, drainage and retaining structures",
+      "desc": "Five original modular street architecture assemblies, true drain/keyway holes and verified repeat spans for bridge, wall and barrier. Ten standalone near/mid GLBs, editable source and native geometry proofs.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-east-crossing-ward",
+      "status": "canonical target remaster / source checkpoint",
+      "preview": "previews/ultra-east-crossing-ward-1.webp",
+      "morePreviews": [
+        "previews/ultra-east-crossing-ward-2.webp"
+      ]
+    },
+    {
       "name": "City Ground: scuffed tile, asphalt and cut stone",
       "desc": "Three original metric tiling modules. Individually modeled near tile/paver courses, actual joint recess and lightweight mid atlas; asphalt with subtle height and native PBR maps. All six GLBs deterministic, correct pitch and ray checks, editable texture generation.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-ground-surfaces",
@@ -26877,7 +26887,10 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-swallow-works",
       "status": "canonical target remaster / source checkpoint",
       "preview": "previews/ultra-swallow-works-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-swallow-works-2.webp",
+        "previews/ultra-swallow-works-3.webp"
+      ]
     },
     {
       "name": "Swallow Exchange: elevated city conduits and utility fittings",
@@ -26885,7 +26898,9 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-swallow-exchange-utilities",
       "status": "canonical target remaster / source checkpoint",
       "preview": "previews/ultra-swallow-exchange-utilities-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-swallow-exchange-utilities-2.webp"
+      ]
     },
     {
       "name": "Ward Luminaires and elevated utility access",
@@ -26894,7 +26909,10 @@
       "status": "canonical target remaster / source checkpoint",
       "preview": "previews/ultra-utility-luminaires-1.webp",
       "morePreviews": [
-        "previews/ultra-utility-luminaires-2.webp"
+        "previews/ultra-utility-luminaires-2.webp",
+        "previews/ultra-utility-luminaires-3.webp",
+        "previews/ultra-utility-luminaires-4.webp",
+        "previews/ultra-utility-luminaires-5.webp"
       ]
     },
     {
@@ -26903,7 +26921,10 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-conduit-lane",
       "status": "canonical target remaster / source checkpoint",
       "preview": "previews/ultra-south-conduit-lane-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-south-conduit-lane-2.webp",
+        "previews/ultra-south-conduit-lane-3.webp"
+      ]
     },
     {
       "name": "Nine Dragon shift workers: Cable Cross commuter and North Market vendor",
@@ -26913,7 +26934,9 @@
       "preview": "previews/ultra-city-shift-workers-rigs-1.webp",
       "morePreviews": [
         "previews/ultra-city-shift-workers-rigs-2.webp",
-        "previews/ultra-city-shift-workers-rigs-3.webp"
+        "previews/ultra-city-shift-workers-rigs-3.webp",
+        "previews/ultra-city-shift-workers-rigs-4.webp",
+        "previews/ultra-city-shift-workers-rigs-5.webp"
       ],
       "metricMode": "cc0_rig_adaptation"
     },
@@ -26936,7 +26959,10 @@
       "status": "canonical target remaster / source checkpoint",
       "preview": "previews/ultra-utility-service-elevation-1.webp",
       "morePreviews": [
-        "previews/ultra-utility-service-elevation-2.webp"
+        "previews/ultra-utility-service-elevation-2.webp",
+        "previews/ultra-utility-service-elevation-3.webp",
+        "previews/ultra-utility-service-elevation-4.webp",
+        "previews/ultra-utility-service-elevation-5.webp"
       ]
     },
     {
@@ -26945,7 +26971,10 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-nine-reeds-atelier",
       "status": "canonical target remaster / source checkpoint",
       "preview": "previews/ultra-nine-reeds-atelier-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-nine-reeds-atelier-2.webp",
+        "previews/ultra-nine-reeds-atelier-3.webp"
+      ]
     },
     {
       "name": "South Ward Repair: tool display and shop paperwork",
@@ -26953,7 +26982,10 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-south-ward-repair",
       "status": "canonical target remaster / source checkpoint",
       "preview": "previews/ultra-south-ward-repair-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-south-ward-repair-2.webp",
+        "previews/ultra-south-ward-repair-3.webp"
+      ]
     },
     {
       "name": "Kingfisher Kitchen: market prep and kitchenware",
@@ -26961,7 +26993,10 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-kingfisher-kitchen",
       "status": "canonical target remaster / source checkpoint",
       "preview": "previews/ultra-kingfisher-kitchen-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-kingfisher-kitchen-2.webp",
+        "previews/ultra-kingfisher-kitchen-3.webp"
+      ]
     },
     {
       "name": "Market Workshop: covered food and repair bench",
@@ -26969,7 +27004,11 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-market-workshop-canonical",
       "status": "canonical target remaster / source checkpoint",
       "preview": "previews/ultra-market-workshop-canonical-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-market-workshop-canonical-2.webp",
+        "previews/ultra-market-workshop-canonical-3.webp",
+        "previews/ultra-market-workshop-canonical-4.webp"
+      ]
     },
     {
       "name": "North Market: dried catch and preparation equipment",
@@ -26988,7 +27027,10 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-steam-alley-food",
       "status": "canonical target remaster / source checkpoint",
       "preview": "previews/ultra-steam-alley-food-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-steam-alley-food-2.webp",
+        "previews/ultra-steam-alley-food-3.webp"
+      ]
     },
     {
       "name": "Low Walk: street maintenance and market sign",
@@ -27018,7 +27060,11 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-street-market-service",
       "status": "canonical target remaster / source checkpoint",
       "preview": "previews/ultra-street-market-service-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-street-market-service-2.webp",
+        "previews/ultra-street-market-service-3.webp",
+        "previews/ultra-street-market-service-4.webp"
+      ]
     },
     {
       "name": "Ward Notes and Lunch Counter: notices and street food service",
@@ -27037,7 +27083,10 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-courtyard-sundries",
       "status": "canonical target remaster / source checkpoint",
       "preview": "previews/ultra-courtyard-sundries-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-courtyard-sundries-2.webp",
+        "previews/ultra-courtyard-sundries-3.webp"
+      ]
     },
     {
       "name": "Street seating and rain shelter clutter",
@@ -27056,7 +27105,10 @@
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-spire-foot-fittings",
       "status": "canonical target remaster / source checkpoint",
       "preview": "previews/ultra-spire-foot-fittings-1.webp",
-      "morePreviews": []
+      "morePreviews": [
+        "previews/ultra-spire-foot-fittings-2.webp",
+        "previews/ultra-spire-foot-fittings-3.webp"
+      ]
     },
     {
       "name": "Apartment Memories: morning clock, photo and calendar",
@@ -27076,7 +27128,8 @@
       "status": "canonical target remaster / source checkpoint",
       "preview": "previews/ultra-court-seven-apartment-1.webp",
       "morePreviews": [
-        "previews/ultra-court-seven-apartment-2.webp"
+        "previews/ultra-court-seven-apartment-2.webp",
+        "previews/ultra-court-seven-apartment-3.webp"
       ]
     },
     {
