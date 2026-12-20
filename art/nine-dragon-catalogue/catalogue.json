@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T21:13:17.301377+00:00",
+  "updated": "2026-12-20T21:15:32.523352+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -1045,10 +1045,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset; first-pass authored prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/taiping-clinic",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-camellia-dentist-chair-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/taiping-clinic"
+      ]
     },
     {
       "id": "taiping-ward.articulated-examination-lamp",
@@ -6402,10 +6405,13 @@
       "priority": "P0",
       "status": "prototype",
       "type": "animated-capable",
-      "scope": "audit related native kit; remaster or extend; first-pass authored prototype, not approved quality",
-      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/worker-flat",
+      "scope": "Remastered original geometry, prior source preserved; native near/mid proof and placement contract; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-swallow-oscillating-fan-v2",
       "preview": null,
-      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
+      "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance.",
+      "previousSources": [
+        "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/worker-flat"
+      ]
     },
     {
       "id": "micro-apartments.radio",
@@ -26952,6 +26958,31 @@
   ],
   "packs": [
     {
+      "name": "Camellia · Taiping dental chair V2",
+      "desc": "One earlier clinic chair remastered with sculpted oxblood upholstery, quilted cushions, independently formed headrest and ribbed footboard, swept open nickel arms and curved jade reverse casing. Two validated near/mid meshes, only two batches, native clearance/fluting controls and exact rebuild. Decorative static furnishing only.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-camellia-dentist-chair-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-camellia-dentist-chair-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-camellia-dentist-chair-v2-2.webp",
+        "previews/ultra-camellia-dentist-chair-v2-3.webp"
+      ]
+    },
+    {
+      "name": "Jade Swallow · oscillating desktop fan V2",
+      "desc": "One apartment fan target remastered: actual open wire cage, three swept jade blades, weighted pedestal and curved maker plate; separate rotor and head pivots plus genuine 9.6-second native clip. Two validated near/mid GLBs, cage/control rays and 11 native sampled rotor-cage checks. Not continuous collision certification or gameplay.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-jade-swallow-oscillating-fan-v2",
+      "status": "V2 revision / existing target, earlier source preserved",
+      "metricMode": "revision",
+      "actualGLBCount": 2,
+      "preview": "previews/ultra-jade-swallow-oscillating-fan-v2-1.webp",
+      "morePreviews": [
+        "previews/ultra-jade-swallow-oscillating-fan-v2-2.webp"
+      ]
+    },
+    {
       "name": "Three forged decorative window grilles V2",
       "desc": "One earlier window-grille target receives three separately designed open overlays: swept cloud scroll, pierced coin squares and red lozenge lattice. Six actual near/mid GLBs; native 169 grid rays and six solid jamb mounts each. Original raised pins and material maps; fit to existing window, no security engineering or gameplay certification.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-three-forged-window-grilles-v2",
@@ -26974,7 +27005,8 @@
       "preview": "previews/ultra-ferry09-fish-crate-v2-1.webp",
       "morePreviews": [
         "previews/ultra-ferry09-fish-crate-v2-2.webp",
-        "previews/ultra-ferry09-fish-crate-v2-3.webp"
+        "previews/ultra-ferry09-fish-crate-v2-3.webp",
+        "previews/ultra-ferry09-fish-crate-v2-4.webp"
       ]
     },
     {
