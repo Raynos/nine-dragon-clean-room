@@ -1,6 +1,6 @@
 # Dead Drop · Playable build
 
-20 December 2026 · [Play](https://raynos.github.io/nine-dragon-clean-room/play/) · [Field guide and city section](https://raynos.github.io/nine-dragon-clean-room/) · [Film](https://raynos.github.io/nine-dragon-clean-room/field/a-day-off.mp4)
+20 December 2026 · [Play](https://raynos.github.io/nine-dragon-clean-room/play/) · [Field guide and city section](https://raynos.github.io/nine-dragon-clean-room/) · [Playtest journal](https://nine-dragon-field-notes.raynos.chatgpt.site/) · [Film](https://raynos.github.io/nine-dragon-clean-room/field/a-day-off.mp4)
 
 **Start in Dragon Gate Square.** Take the red stairs before lunch. Find the rooftop set, turn the dial to 95.6 and listen. Stay for Shan’s answer. When you’re ready to start the delivery, return to Qiao. The route is yours from the first movement input. If you want to see how the city introduces itself, wait through the opening.
 
@@ -25,6 +25,16 @@ The story budget is about an hour with room to listen and look around. The [cont
 **A busy crossing.** Try the district board, buy an upgrade, take an optional fight and return for the feeder outage. Run the cable or protect the line workers. Catch the laundry rack on the way back up. A longer trip can include the Switch House and Flood Archive, six local stories, 24 contracts, caches, hidden rooms, hunts and returning events. The district will still be there after the last choice. Keep the separate pre-finale save if you want to compare routes.
 
 ![A shower reaches Dragon Gate Square at the edge of the covered street.](photos/shower.jpg)
+
+## A walk through the market
+
+From the fish stalls, follow the stair under the gold fish. Two tailors work on opposite sides of Cloth Way. Watch the handwheel on the left and the chalk and shears across the aisle. A porter takes the same stair you did. Let someone pass and follow them back to the market. The detail to look for is whether you can tell where people are going and what they do when they get there.
+
+![The brocade ceiling above Cloth Way and the turn to the fish stair.](photos/cloth-way.jpg)
+
+The [journal](https://nine-dragon-field-notes.raynos.chatgpt.site/#cloth-way) has the same view before and after. The [round trip](PERFORMANCE.md#cloth-way) measures what the crowd and stitching cost in play.
+
+![The tailor guides a new length of teal fabric through the machine.](photos/needle.jpg)
 
 ## What to listen and look for
 

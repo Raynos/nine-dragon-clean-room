@@ -193,3 +193,29 @@ ffprobe -v error -select_streams v:0 -skip_frame nokey -show_entries frame=pts_t
 ```
 
 Set `PLAYWRIGHT_MODULE` when Playwright is installed outside the repository. The opening probe captures submitted frames, main-thread long tasks, any late shader builds, drawing-buffer dimensions and resource timing. `--boot --phone` uses the on-screen skip and the touch stick. To time Continue, pass an exported raw save as `OPENING_SAVE=/path/to/save.json` with `--boot`. Canvas recordings diagnose capture overhead. A physical device and independent display-frame capture are still needed for presentation and thermal limits.
+
+## Cloth Way
+
+A player walking the lane between the fish stair and the cuttings used to pass the middle of a working textile market almost alone. On the outbound walk the revised crowd puts nine and ten people within 18 metres at the two sampling points, up from one and zero. On the return it puts eight and nine within reach of the same points. The machines, counter work, shoppers and porter all run in this measurement.
+
+| View and direction | Mean draw calls, earlier → revised | Mean triangles, earlier → revised | 95th percentile frame interval, ms |
+|---|---:|---:|---:|
+| Desktop out | 204 → 216 | 900,482 → 944,112 | 22.5 → 22.9 |
+| Desktop back | 298 → 318 | 1,758,369 → 1,829,101 | 20.8 → 23.4 |
+| Portrait out | 130 → 142 | 369,757 → 401,505 | 36.5 → 38.8 |
+| Portrait back | 204 → 219 | 730,951 → 775,452 | 35.2 → 37.7 |
+
+Reproduce with `node v2/tools/bench-cloth.mjs <game-url> /tmp/cloth.json` and repeat with `--phone` and a different output file. As elsewhere, set PLAYWRIGHT_MODULE if Playwright lives outside the project. Both tiers used Chrome on the same Mac. Desktop ran WebGPU at 1440 × 900. Portrait used the touch interface, WebGL2 and 402 × 874. The game starts at Red Pole, moves the Courier to the foot of the lane and uses the walk key and camera turn. The HUD, camera spring and residents remain live. The measured section runs from z = 21 to 64 in both directions, with resident counts at 33 and 39. The turn and start fall outside the sample.
+
+The earlier build used 6d923e7e with the same awning and soup board fixes as the revised build at 5f4fa7e3. Runs went in the order earlier desktop, revised desktop, revised portrait and earlier portrait. No measured interval exceeded 50 ms in these four runs. The return leg costs more because of what comes into view looking back towards the fish stalls. Retest this direction on a phone.
+
+## The Square from eight angles
+
+The second-floor kitchen, drain and loading gate have a separate comparison. Eight camera paths, two art versions and two viewports gave 2,048 intervals before the final soup board adjustment. Both production bundles shared the same gameplay, camera and light. The earlier version used the street art from 4e305ac8 with the new gate suppressed. The new version used the work around 60d8ec47. Each path warmed up for 18 frames, then ran for 64 intervals with the hero and HUD hidden and simulation held.
+
+| Chrome WebGPU on Mac | Mean calls | Mean triangles | Mean of the eight path p95 intervals, ms |
+|---|---:|---:|---:|
+| 1320 × 780 | 271.64 → 272.71 | 1,910,691 → 1,963,892 | 19.23 → 18.39 |
+| 402 × 874 | 168.82 → 169.86 | 681,858 → 702,266 | 37.99 → 37.34 |
+
+The revised views submit about 3% more triangles at both sizes. At refresh-limited pacing a single pass cannot establish a speed gain. See the [counter comparison and the opening film](https://nine-dragon-field-notes.raynos.chatgpt.site/#counter) to judge the extra work.
