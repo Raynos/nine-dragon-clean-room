@@ -36,7 +36,8 @@ import { EDGE, Progress, type Grown } from './progress';
 import { built, freshSave, type GameSave } from './state';
 import { Ways } from './way';
 import type { Foe } from '../foes/foe';
-import { buyChapterItem, chapterCompletionXp, chapterStock, grantReward } from '../chapter/economy';
+import { buyChapterItem, chapterCompletionXp, chapterStock, grantReward, type ChapterSeller } from '../chapter/economy';
+import { districtShop, VENDORS } from '../chapter/vendors';
 import { asks, canDiscard, claim, salvage, type RewardId, drop, PART, price, rework, roll, ROOM, SLOTS, stow, titleOf, wear, wornOf, type Item, type Rank, type Slot } from './items';
 import { buy, LINING, SELLERS, WARES, type WareId } from './shop';
 import { groundOf, handCity, known, nameOf, pointOf } from './where';
@@ -123,7 +124,7 @@ export class Game {
   /** a cutscene has the hero */
   framed = false;
   /** whose counter is open */
-  shop: { who: PersonId | null; name: string; wares: readonly WareId[]; /** made things on the counter, and the smith's own work */ stock: Item[] | null } | null = null;
+  shop: { who: PersonId | null; name: string; wares: readonly WareId[]; stock: Item[] | null; work: readonly Slot[] } | null = null;
   /** says a line and gives its length (s); without one, a reader's pace */
   voice: ((w: Words) => number) | null = null;
   hush: (() => void) | null = null;
@@ -232,7 +233,7 @@ export class Game {
     const stock = this.shop?.stock, i = stock?.find((x) => x.id === id), { gear } = this.save, p = this.progress.save;
     if (!stock || !i || p.coins < asks(i) || gear.bag.length >= ROOM) return false;
     if (this.chapter && i.id < 0) {
-      if (!buyChapterItem(gear, p, i)) return false;
+      if (!buyChapterItem(gear, p, i, this.save.seconds)) return false;
     } else { p.coins -= asks(i); stow(gear, i); }
     stock.splice(stock.indexOf(i), 1);
     this.emit({ type: 'bought', ware: null, name: titleOf(i) });
@@ -246,7 +247,7 @@ export class Game {
   }
   /** the smith brings what is worn there up to the hero's level */
   rework(s: Slot): boolean {
-    const { gear } = this.save, p = this.progress.save, i = gear.worn[s], asked = i && this.shop?.stock ? rework(i, p.level) : null;
+    const { gear } = this.save, p = this.progress.save, i = gear.worn[s], asked = i && this.shop?.work.includes(s) ? rework(i, p.level) : null;
     if (!i || !asked || gear.parts < asked.parts || p.coins < asked.coins) return false;
     gear.parts -= asked.parts; p.coins -= asked.coins; i.level = p.level;
     this.strengthen();
@@ -568,13 +569,17 @@ export class Game {
     if (!p) return;
     if (p.hold) { p.held = Math.min(1, c.heldFor('interact') / p.hold); if (p.held >= 1) { c.consume('interact', 99); p.act(); } } else if (c.consume('interact', 0.2)) p.act();
   }
-  visit(seller: 'seven' | 'smith'): void {
+  visit(seller: ChapterSeller): void {
     if (!this.chapter || this.fight.fighting || this.framed || this.box || this.shop) return;
-    const tea = seller === 'seven';
-    const stock = chapterStock(this.save.gear, this.progress.save.level, this.log.save.flags, seller);
-    this.trade(tea ? 'seven' : null, tea ? 'Auntie Seven’s tea hatch' : 'Square workshop', tea ? ['bun'] : ['edge'], stock);
+    if (!districtShop(this, seller)) return;
+    const vendor = VENDORS[seller], stock = chapterStock(this.save.gear, this.progress.save.level, this.log.save.flags, seller, this.save.seconds);
+    this.trade(vendor.who, vendor.name, vendor.wares, stock, vendor.work);
+    if (vendor.greeting) this.bark(vendor.greeting, true);
   }
-  private trade(who: PersonId | null, name: string, wares: readonly WareId[], stock = who ? null : this.stock): void { this.shop = { who, name, wares, stock }; this.saying = null; this.queue = []; this.hush?.(); }
+  private trade(who: PersonId | null, name: string, wares: readonly WareId[], stock = who ? null : this.stock, work: readonly Slot[] = stock ? SLOTS : []): void {
+    this.shop = { who, name, wares, stock, work };
+    this.saying = null; this.queue = []; this.hush?.();
+  }
   /** what the hero hands over the money for; false when it cannot be */
   buy(id: WareId): boolean {
     if (!this.shop?.wares.includes(id) || !buy(this.progress.save, id)) return false;

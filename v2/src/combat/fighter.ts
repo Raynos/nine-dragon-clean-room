@@ -4,7 +4,7 @@
 //
 // Responsive first: a press made too early waits (RULES.buffer), a dodge cancels nearly anything, a jump
 // anything after the blow, and a swing turns to a foe near the stick by itself.
-import { BARE, type Worn } from '../game/items';
+import { BARE, PERKS, type RewardId, type Worn } from '../game/items';
 import type { Controls, Look, Mover, MoveAction } from '../actors/mover';
 import type { Anchor, Vec } from '../core/hook';
 import type { Action } from '../core/input';
@@ -493,7 +493,8 @@ export class Fighter {
       const sharp = this.edge > 0 ? RULES.slipMul : 1;
       const l = d || 1, lift = move.lift && launchable(f) ? move.lift : 0;
       const standard = move === COUNTER || TECHNIQUES.some((id) => SKILLS[id].move === move);
-      const hit = this.land(f, { weapon: a.weapon, move: move.id, base: standard ? WEAPONS.jian.base : w.base, mul: move.mul * sharp, sure: move === COUNTER, poise: move.poise, knock: move.knock, heavy: !!move.heavy, stop: a.hit.size === 1 ? move.stop : 0, dx: dx / l, dz: dz / l, at: f.chest });
+      const bonus = move === COUNTER && this.hasPerk('red-thread') ? PERKS['red-thread'].counter : 1;
+      const hit = this.land(f, { weapon: a.weapon, move: move.id, base: standard ? WEAPONS.jian.base : w.base, mul: move.mul * sharp * bonus, sure: move === COUNTER, poise: move.poise, knock: move.knock, heavy: !!move.heavy, stop: a.hit.size === 1 ? move.stop : 0, dx: dx / l, dz: dz / l, at: f.chest });
       if (move === SPIKE) {
         f.hurl(0, 0, FLIGHT.fall);
         this.hero.drive(0, 0, FLIGHT.dive);
@@ -587,19 +588,18 @@ export class Fighter {
   }
   private hookIt(foe: Foe): void {
     const h = this.hero, p = h.pos, f = this.fight, dx = foe.pos.x - p.x, dz = foe.pos.z - p.z, d = Math.hypot(dx, dz) || 1;
+    this.hookCool = RULES.hookRest * (this.hasPerk('flood-archive') ? PERKS['flood-archive'].recovery : 1);
     this.hookFoe = null;
     this.act = null;
     h.facing = Math.atan2(dx, dz);
     if (foe.kind.heavy) {
       // too heavy to pull: the rope takes the hero there instead, onto the near side of it
-      this.hookCool = RULES.hookRest;
       foe.hookRest = RULES.yankRest / 2;
       const by = { x: foe.pos.x - (dx / d) * 1.4, y: foe.pos.y, z: foe.pos.z - (dz / d) * 1.4 };
       h.hookTo({ ...foe.chest, id: `foe-${foe.id}`, land: f.nav.nearest(by, 1.5) ?? { ...foe.pos } });
       f.emit({ type: 'reel', foe });
       return;
     }
-    this.hookCool = RULES.hookRest;
     const to = Math.min(RULES.yankTo, d);
     foe.yank({ x: p.x + (dx / d) * to, y: p.y + 0.1, z: p.z + (dz / d) * to });
     f.freeze(3);
@@ -714,7 +714,8 @@ export class Fighter {
   private arcs(first: Foe): void {
     const w = WEAPONS.crossbow, fight = this.fight, done = new Set([first]);
     let from = first, mul: number = w.charged.mul;
-    for (let i = 0; i < w.charged.jumps && fight.wet(from.pos); i++) {
+    const jumps = w.charged.jumps + (this.hasPerk('glass-eel') ? PERKS['glass-eel'].jumps : 0);
+    for (let i = 0; i < jumps && fight.wet(from.pos); i++) {
       let next: Foe | null = null, nd: number = w.charged.jump;
       for (const f of fight.foes) {
         const d = Math.hypot(f.pos.x - from.pos.x, f.pos.y - from.pos.y, f.pos.z - from.pos.z);
@@ -742,7 +743,10 @@ export class Fighter {
     }
     if (this.parrying > 0 && !tell.attack.heavy) { this.turned(tell); return false; }
     if (this.mercy > 0) return false;
-    const amount = foeHit(tell.foe.level, this.level, mul);
+    const element = tell.attack.element;
+    const resist = element === 'heat' && this.hasPerk('blue-rupture') ? PERKS['blue-rupture'].damage : element === 'shock' && this.hasPerk('switch-house') ? PERKS['switch-house'].damage : 1;
+    const amount = foeHit(tell.foe.level, this.level, mul * resist);
+    if (this.hasPerk('night-porter')) knock *= PERKS['night-porter'].shove;
     this.hp -= amount;
     this.mercy = RULES.mercy;
     this.quiet = 0;
@@ -768,7 +772,13 @@ export class Fighter {
   /** health over what the level gives: what is sewn into the coat */
   extra = 0;
   /** what they wear is worth (game/items.ts) */
-  worn: Readonly<Worn> = BARE;
+  private bonuses: Readonly<Worn> = BARE;
+  get worn(): Readonly<Worn> { return this.bonuses; }
+  set worn(w: Readonly<Worn>) {
+    this.bonuses = w;
+    this.hero.dodgeCost = M.dodgeCost - (this.hasPerk('bell-runner') ? PERKS['bell-runner'].dodge : 0);
+  }
+  hasPerk(id: RewardId): boolean { return this.bonuses.perks?.includes(id) ?? false; }
   grow(level: number, tier: number, extra = this.extra): void {
     const up = level > this.level || extra > this.extra;
     this.level = level; this.tier = tier; this.extra = extra; this.maxHp = heroHp(level) + extra;

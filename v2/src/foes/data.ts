@@ -46,6 +46,7 @@ export interface Attack {
   sever?: boolean;
   /** A thrown or vented burst centred on the marked floor, away from the attacker. */
   ground?: boolean;
+  element?: 'shock' | 'heat';
   /** A trolley runs the marked lane while its caller stays in place. */
   phantom?: boolean;
   /** A false swing cues the next blow without inflicting damage. */
@@ -250,7 +251,7 @@ const LIST = [
     rare: { name: 'Ascended Jiangshi', zh: '飛殭', chance: 0.05, hp: 2.4, dmg: 1.25, tint: 0x80b98c,
       asks: 'Jump the ground pulse as its seal flares, then tear the tag after the claws.',
       move: { id: 'jiangshi_pulse', name: 'Seal pulse', strike: 'ring', from: [0, 4.6], wind: 1.42,
-        recover: 1.34, cd: 4.3, mul: 1.38, reach: 4.5, knock: 7, heavy: true, low: true },
+        recover: 1.34, cd: 4.3, mul: 1.38, reach: 4.5, knock: 7, heavy: true, low: true, element: 'shock' },
     },
     attacks: [
       { id: 'claw', name: 'Hopping claw', strike: 'arc', from: [0, 4], wind: 0.75, recover: 0.8, cd: 1.1, mul: 1.25, reach: 1.9, arc: 80, lunge: 2.4, knock: 5 },

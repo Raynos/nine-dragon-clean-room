@@ -3,7 +3,7 @@
 // (game/counter.ts) lays things out the same way.
 import { expectedTier, tierMul } from '../combat/balance';
 import { picture, type PictureId } from '../ui/icons';
-import { asks, BASES, better, canDiscard, GRADES, pictureOf, price, ROOM, salvageYield, SLOTS, slotOf, titleOf, worth, type Gear, type Item, type Slot } from './items';
+import { asks, BASES, better, canDiscard, GRADES, perkOf, pictureOf, price, ROOM, salvageYield, SLOTS, slotOf, titleOf, worth, type Gear, type Item, type Slot } from './items';
 
 const NAMES: Record<Slot, string> = { blade: 'Melee', bow: 'Ranged', coat: 'Coat', boots: 'Boots', module: 'Module' };
 const FADED: Record<Slot, PictureId> = { blade: 'rail-jian', bow: 'tram-bow', coat: 'post-coat', boots: 'step-boots', module: 'parts' };
@@ -29,7 +29,8 @@ export const thing = (i: Item, gear: Gear, hero: number, more = ''): string => `
 
 /** the card: a name in its grade's colour, the one number, the difference, a line about it */
 export function card(i: Item, gear: Gear, hero: number, act = ''): string {
-  return `<div class="card" style="--grade:${GRADES[i.grade].colour}"><h4>${titleOf(i)}</h4><p class="does">${effect(i, hero)} ${against(i, gear, hero)}</p><p class="what">${NAMES[slotOf(i)]}, level ${i.level}. ${BASES[i.base].what}</p>${act}</div>`;
+  const perk = perkOf(i);
+  return `<div class="card" style="--grade:${GRADES[i.grade].colour}"><h4>${titleOf(i)}</h4><p class="does">${effect(i, hero)} ${against(i, gear, hero)}</p>${perk ? `<p class="does">${perk}</p>` : ''}<p class="what">${NAMES[slotOf(i)]}, level ${i.level}. ${BASES[i.base].what}</p>${act}</div>`;
 }
 export const slotsSheet = (gear: Gear, hero: number): string => `<ul class="slots" aria-label="What you wear">${SLOTS.map((s) => { const i = gear.worn[s]; return `<li>${i ? thing(i, gear, hero) : `<span class="thing none" title="${NAMES[s]}">${picture(FADED[s])}</span>`}<em>${NAMES[s]}</em></li>`; }).join('')}</ul>`;
 

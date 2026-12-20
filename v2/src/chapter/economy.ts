@@ -2,12 +2,14 @@ import { asks, ROOM, stow, UNIQUE_REWARDS, type Gear, type Item, type RewardId }
 import { MIN_XP, TOP_LEVEL, type ProgressSave } from '../game/progress';
 import type { Quest } from '../quests/types';
 
-export type ChapterSeller = 'seven' | 'smith';
+export type ChapterSeller = 'seven' | 'smith' | 'pang' | 'ho' | 'fei' | 'fong' | 'chow';
 interface Offer extends Item {
   seller: ChapterSeller;
   atLevel?: number;
   flag?: string;
   asking: number;
+  /** seconds of city play before another can be had */
+  restock?: number;
 }
 
 /** Listing numbers persist in the save. Owned items get their own positive numbers. */
@@ -22,21 +24,42 @@ const OFFERS: readonly Offer[] = [
   { id: -8, seller: 'smith', base: 'carp-jian', grade: 2, level: 3, asking: 96, atLevel: 3 },
   { id: -9, seller: 'smith', base: 'visor-bow', grade: 2, level: 4, asking: 135, atLevel: 4 },
   { id: -10, seller: 'smith', base: 'plate-coat', grade: 3, level: 5, asking: 220, atLevel: 5 },
+  { id: -11, seller: 'pang', base: 'tram-bow', grade: 1, level: 2, asking: 39, restock: 160 },
+  { id: -12, seller: 'pang', base: 'post-coat', grade: 2, level: 2, asking: 82, restock: 250 },
+  { id: -13, seller: 'pang', base: 'visor-bow', grade: 2, level: 3, asking: 97, atLevel: 3, flag: 'station-footbridge', restock: 250 },
+  { id: -14, seller: 'ho', base: 'carp-jian', grade: 1, level: 3, asking: 56, restock: 180 },
+  { id: -15, seller: 'ho', base: 'reed-hat', grade: 2, level: 3, asking: 85, restock: 240 },
+  { id: -16, seller: 'ho', base: 'roof-boots', grade: 2, level: 4, asking: 104, flag: 'kite-spool', restock: 250 },
+  { id: -17, seller: 'fei', base: 'step-boots', grade: 2, level: 4, asking: 84, restock: 165 },
+  { id: -18, seller: 'fei', base: 'roof-boots', grade: 2, level: 5, asking: 111, atLevel: 4, restock: 250 },
+  { id: -19, seller: 'fei', base: 'roof-boots', grade: 3, level: 5, asking: 196, flag: 'brake-strap', restock: 280 },
+  { id: -20, seller: 'fong', base: 'post-coat', grade: 2, level: 5, asking: 96, restock: 175 },
+  { id: -21, seller: 'fong', base: 'opera-hat', grade: 2, level: 5, asking: 113, restock: 245 },
+  { id: -22, seller: 'fong', base: 'plate-coat', grade: 3, level: 5, asking: 209, flag: 'archive-files-returned', restock: 265 },
+  { id: -23, seller: 'chow', base: 'rail-jian', grade: 2, level: 6, asking: 102, restock: 180 },
+  { id: -24, seller: 'chow', base: 'visor-bow', grade: 3, level: 6, asking: 215, restock: 250 },
+  { id: -25, seller: 'chow', base: 'wrist-spring', grade: 3, level: 6, asking: 161, flag: 'heat-crawlway', restock: 265 },
+  { id: -26, seller: 'smith', base: 'rail-jian', grade: 1, level: 2, asking: 47, atLevel: 2, restock: 165 },
 ];
 
-export function chapterStock(gear: Gear, level: number, flags: readonly string[], seller: ChapterSeller): Item[] {
+function available(i: Offer, gear: Gear, now: number): boolean {
+  return i.restock ? now >= (gear.restock[i.id] ?? 0) : !gear.purchases.includes(i.id);
+}
+
+export function chapterStock(gear: Gear, level: number, flags: readonly string[], seller: ChapterSeller, now = 0): Item[] {
   return OFFERS
-    .filter((i) => i.seller === seller && level >= (i.atLevel ?? 1) && (!i.flag || flags.includes(i.flag)) && !gear.purchases.includes(i.id))
+    .filter((i) => i.seller === seller && level >= (i.atLevel ?? 1) && (!i.flag || flags.includes(i.flag)) && available(i, gear, now))
     .map(({ id, base, grade, level, asking }) => ({ id, base, grade, level, asking }));
 }
 
 /** Buys a listing from the active counter. The bag, coins and shelf update together. */
-export function buyChapterItem(gear: Gear, progress: ProgressSave, listed: Item): boolean {
+export function buyChapterItem(gear: Gear, progress: ProgressSave, listed: Item, now = 0): boolean {
   const offer = OFFERS.find((i) => i.id === listed.id);
-  if (!offer || gear.purchases.includes(offer.id) || gear.bag.length >= ROOM || progress.coins < asks(offer)) return false;
+  if (!offer || !available(offer, gear, now) || gear.bag.length >= ROOM || progress.coins < asks(offer)) return false;
   const { base, grade, level } = offer;
   progress.coins -= asks(offer);
-  gear.purchases.push(offer.id);
+  if (offer.restock) gear.restock[offer.id] = now + offer.restock;
+  else gear.purchases.push(offer.id);
   stow(gear, { id: gear.next++, base, grade, level });
   return true;
 }

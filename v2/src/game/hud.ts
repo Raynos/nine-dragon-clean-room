@@ -8,6 +8,7 @@ import { words } from '../quests/words';
 import type { Foe } from '../foes/foe';
 import { ORDER } from '../ground/atlas';
 import { RECEIVERS } from '../chapter/receiver';
+import { districtShops } from '../chapter/vendors';
 import { LAUNDRY_LIMIT } from '../chapter/laundry';
 import { FlatNav } from '../ground/flat-nav';
 import { against, effect } from './bag';
@@ -125,7 +126,7 @@ export class GameHud {
   /** who is about, for the small map: whoever wants a fight, whoever has something to say or to sell */
   private dots(): Dot[] {
     const { g } = this, out: Dot[] = [], me = g.hero.pos, near = (p: { x: number; z: number }): boolean => Math.abs(p.x - me.x) < 72 && Math.abs(p.z - me.z) < 72;
-    if (known(STALL)) { const at = pointOf(STALL); if (near(at)) out.push({ kind: 'shop', at }); }
+    if (!g.chapter && known(STALL)) { const at = pointOf(STALL); if (near(at)) out.push({ kind: 'shop', at }); }
     if (g.chapter) {
       const { contracts, signals, laundry } = g.chapter;
       for (const d of ORDER) {
@@ -134,17 +135,14 @@ export class GameHud {
         if (near(at)) out.push({ kind: 'board', at });
       }
       for (const r of RECEIVERS) if (!signals.has(r) && near(r.at) && g.connections!.isOpen(r.district)) out.push({ kind: 'radio', at: r.at });
-      const shop = g.at('dragon-gate-square:square-shop');
-      if (near(shop)) out.push({ kind: 'shop', at: shop });
-      const seven = g.folk.of('seven').pos;
-      if (near(seven) && !g.wants('seven')) out.push({ kind: 'shop', at: seven });
+      for (const { at } of districtShops(g)) if (near(at)) out.push({ kind: 'shop', at });
       const station = g.chapter.station;
       if (g.connections?.isOpen('station') && near(station.dispatchDesk)) out.push({ kind: 'board', at: station.dispatchDesk });
       const at = laundry.race.checkpoint ?? g.chapter.trolley.objective?.at ?? g.chapter.stepsFire.objective?.at ?? g.chapter.fishPump.objective?.at ?? g.chapter.surge.objective?.at ?? g.chapter.battery.objective?.at ?? g.chapter.surgery.objective?.at ?? station.objective?.at ?? g.chapter.blackout.state.target ?? contracts.current?.at;
       if (at && near(at)) out.push({ kind: 'errand', at });
     }
     const wanted = new Set(g.log.live().map(({ step: { goal } }) => (goal.do === 'talk' || goal.do === 'shop' ? goal.to : null)));
-    for (const b of g.folk.bodies) if (near(b.pos)) { if (wanted.has(b.person.id)) out.push({ kind: 'ask', at: b.pos }); else if (SELLERS[b.person.id] && g.log.isDone('covered-road')) out.push({ kind: 'shop', at: b.pos }); }
+    for (const b of g.folk.bodies) if (near(b.pos)) { if (wanted.has(b.person.id)) out.push({ kind: 'ask', at: b.pos }); else if (!g.chapter && SELLERS[b.person.id] && g.log.isDone('covered-road')) out.push({ kind: 'shop', at: b.pos }); }
     for (const f of g.fight.foes) if (f.open && !f.sparring && near(f.pos)) out.push({ kind: f.kind.elite || f.rare ? 'elite' : 'foe', at: f.pos, awake: f.awake });
     return out;
   }

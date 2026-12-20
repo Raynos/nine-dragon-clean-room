@@ -29,7 +29,7 @@ export function skillsOf(f: Skilled): Slot[] {
 
 /** what the bar shows now. Nothing that cannot be had yet: the bow comes with its level, the second blade with its own */
 export function slots(fight: Fight): Slot[] {
-  const f = fight.fighter, h = fight.hero, up = h.stamina >= M.dodgeCost, w = f.weapon, bow = w.kind === 'ranged', out: Slot[] = [];
+  const f = fight.fighter, h = fight.hero, up = h.stamina >= h.dodgeCost, w = f.weapon, bow = w.kind === 'ranged', out: Slot[] = [];
   const cut = f.finish ? 'Finish' : f.counter > 0 ? 'Counter' : f.follow, grab = f.grab;
   if (bow) out.push(
     { id: 'fire', icon: 'fire', name: 'Shoot', side: 'left', mouse: 'left', ready: f.reloading <= 0 && f.ammo > 0, count: `${f.ammo}` },

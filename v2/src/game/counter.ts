@@ -7,7 +7,7 @@ import { picture, type PictureId } from '../ui/icons';
 import { settings } from '../ui/settings';
 import { against, effect, sorted } from './bag';
 import type { Game } from './game';
-import { asks, canDiscard, GRADES, PART, pictureOf, price, rework, ROOM, SLOTS, titleOf, type Item } from './items';
+import { asks, canDiscard, GRADES, PART, perkOf, pictureOf, price, rework, ROOM, titleOf, type Item } from './items';
 import { WARES } from './shop';
 
 interface Row { pic: PictureId; name: string; what: string; does: string; cost: string; may: boolean; grade?: string; act(): void }
@@ -33,7 +33,7 @@ export class Counter {
 
   private goods(): Row[] {
     const { g } = this, p = g.progress.save, { gear } = g.save, shop = g.shop!;
-    const made = (i: Item, cost: string, may: boolean, act: () => void): Row => ({ pic: pictureOf(i), name: titleOf(i), what: `Level ${i.level}`, does: `${effect(i, p.level)} ${against(i, gear, p.level)}`, cost, may, grade: GRADES[i.grade].colour, act });
+    const made = (i: Item, cost: string, may: boolean, act: () => void): Row => ({ pic: pictureOf(i), name: titleOf(i), what: `Level ${i.level} ${perkOf(i)}`, does: `${effect(i, p.level)} ${against(i, gear, p.level)}`, cost, may, grade: GRADES[i.grade].colour, act });
     if (this.side === 'sell') return [
       ...(gear.parts ? [{ pic: 'parts' as const, name: `${gear.parts} parts`, what: 'Scrap off the gangs. The smith works with it.', does: '', cost: `${gear.parts * PART} coins`, may: true, act: () => void g.sell('parts') }] : []),
       // (what is worth least to them first: nobody sells the better coat by a slip of the thumb)
@@ -45,10 +45,10 @@ export class Counter {
         const w = WARES[id], c = w.price(p);
         return { pic: id, name: w.name, what: w.what, does: c === null ? `${w.now(p)}. No more of it` : `${w.now(p)}, then ${w.then(p)}`, cost: c === null ? '' : `${c} coins`, may: c !== null && c <= p.coins, act: () => void g.buy(id) };
       }),
-      ...(shop.stock ? SLOTS.flatMap((s) => {
+      ...shop.work.flatMap((s) => {
         const i = gear.worn[s], a = i && rework(i, p.level);
         return i && a ? [{ ...made({ ...i, level: p.level, id: 0 }, `${a.coins} coins, ${a.parts} parts`, a.coins <= p.coins && a.parts <= gear.parts, () => void g.rework(s)), name: `Work on your ${titleOf(i).toLowerCase()}`, what: `From level ${i.level} to ${p.level}` }] : [];
-      }) : []),
+      }),
       ...(shop.stock ?? []).map((i) => made(i, `${asks(i)} coins`, room && asks(i) <= p.coins, () => void g.take(i.id))),
     ];
   }
@@ -69,7 +69,7 @@ export class Counter {
     this.head.innerHTML = `<b>${shop.name}</b><span>${picture('coins')}${p.coins} coins${parts ? `${picture('parts')}${parts}` : ''}</span>`;
     for (const b of this.tabs.children) b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.side === this.side));
     this.list.classList.toggle('few', this.rows.length < 4);
-    this.list.innerHTML = this.rows.map((r, i) => `<button data-i="${i}"${r.may ? '' : ' disabled'}${r.grade ? ` style="--grade:${r.grade}"` : ''}>${picture(r.pic)}<span>${!touch && i < 9 ? `<kbd>${i + 1}</kbd>` : ''}${r.name}</span><small>${r.what}</small><em>${r.does}</em><span class="cost">${r.cost}</span></button>`).join('') || '<p>You have nothing to sell yet. What foes drop goes into your bag.</p>';
+    this.list.innerHTML = this.rows.map((r, i) => `<button data-i="${i}"${r.may ? '' : ' disabled'}${r.grade ? ` style="--grade:${r.grade}"` : ''}>${picture(r.pic)}<span>${!touch && i < 9 ? `<kbd>${i + 1}</kbd>` : ''}${r.name}</span><small>${r.what}</small><em>${r.does}</em><span class="cost">${r.cost}</span></button>`).join('') || (this.side === 'buy' ? '<p>Sold out. Check back after a few minutes.</p>' : '<p>You have nothing to sell yet.</p>');
     if (at >= 0) (this.list.children[Math.min(at, this.list.children.length - 1)] as HTMLElement | undefined)?.focus();
     this.go.textContent = touch ? 'Done' : `Done (${keyName(settings.keys.interact)})`;
     return true;

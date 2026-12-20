@@ -74,7 +74,7 @@ export const VARIANTS = {
     asks: 'Watch the ripples gather at your feet. Jump when the circle fills.',
     hp: 3.1, poise: 4, keep: 6.5, speed: 5.7, tint: 0x5dc6de,
     attacks: [
-      { id: 'ripple', name: 'Tank surge', strike: 'ring', from: [0, 15], wind: 1.45, recover: 1.2, cd: 4, mul: 1.55, reach: 3.6, knock: 5, low: true, heavy: true, ground: true },
+      { id: 'ripple', name: 'Tank surge', strike: 'ring', from: [0, 15], wind: 1.45, recover: 1.2, cd: 4, mul: 1.55, reach: 3.6, knock: 5, low: true, heavy: true, ground: true, element: 'shock' },
       { id: 'dart', name: 'Glass line', strike: 'pull', from: [3, 13], wind: 0.9, recover: 0.68, cd: 3, mul: 0.6, reach: 0.18, speed: 30, far: 14 },
       { id: 'reap', name: 'Tail flick', strike: 'arc', from: [0, 3], wind: 0.67, recover: 0.9, cd: 1.9, mul: 1.05, reach: 2.45, arc: 105, lunge: 0.6, knock: 4 },
     ],
@@ -123,7 +123,7 @@ export const VARIANTS = {
     hp: 0.54, poise: 1.5, speed: 4.2, keep: 5, tint: 0x9ddfff,
     attacks: [
       { id: 'scan', name: 'Lens lock', strike: 'mark', from: [0, 18], wind: 1.55, recover: 0.72, cd: 6, mul: 0, reach: 0.2 },
-      { id: 'pulse', name: 'Mirror pulse', strike: 'shot', from: [0, 15], wind: 0.88, recover: 0.75, cd: 3.2, mul: 0.6, reach: 0.12, speed: 26, far: 19, knock: 2 },
+      { id: 'pulse', name: 'Mirror pulse', strike: 'shot', from: [0, 15], wind: 0.88, recover: 0.75, cd: 3.2, mul: 0.6, reach: 0.12, speed: 26, far: 19, knock: 2, element: 'shock' },
     ],
   },
   archive_drone: {
@@ -133,7 +133,7 @@ export const VARIANTS = {
     attacks: [
       { id: 'scan', name: 'Searchlight sweep', strike: 'mark', from: [0, 13], wind: 1.27, recover: .3, cd: 4.7, mul: 0, reach: .2, then: 'dive' },
       { id: 'dive', name: 'Survey dive', strike: 'leap', from: [0, 12], wind: 1.28, recover: 1.35, cd: 4.5, mul: 1.45, reach: 2.35, heavy: true, knock: 6, chained: true },
-      { id: 'pulse', name: 'Lens pulse', strike: 'shot', from: [2, 13], wind: .95, recover: .9, cd: 2.8, mul: .85, reach: .12, speed: 27, far: 16, knock: 2 },
+      { id: 'pulse', name: 'Lens pulse', strike: 'shot', from: [2, 13], wind: .95, recover: .9, cd: 2.8, mul: .85, reach: .12, speed: 27, far: 16, knock: 2, element: 'shock' },
     ],
   },
   pressure_chief: {
@@ -141,7 +141,7 @@ export const VARIANTS = {
     asks: 'Sidestep the vent marker. Jump the next pulse as his hammer strikes the deck.',
     hp: 5.8, poise: 8, speed: 4.5, keep: 3, tint: 0xd45b2c,
     attacks: [
-      { id: 'vent', name: 'Vent hammer', strike: 'ring', from: [1.5, 11], wind: 1.52, recover: 0.4, cd: 5, mul: 1.7, reach: 2.75, knock: 8, heavy: true, ground: true, then: 'slam' },
+      { id: 'vent', name: 'Vent hammer', strike: 'ring', from: [1.5, 11], wind: 1.52, recover: 0.4, cd: 5, mul: 1.7, reach: 2.75, knock: 8, heavy: true, ground: true, then: 'slam', element: 'heat' },
       { id: 'slam', name: 'Return pressure', strike: 'ring', from: [0, 5.6], wind: 1.26, recover: 1.28, cd: 4, mul: 1.55, reach: 5.6, knock: 8, heavy: true, low: true, chained: true },
       { id: 'hook', name: 'Wrench', strike: 'arc', from: [0, 3.3], wind: 0.9, recover: 0.8, cd: 2, mul: 1.1, reach: 2.7, arc: 115, lunge: 0.7, knock: 4 },
     ],
@@ -161,7 +161,7 @@ export const VARIANTS = {
     asks: 'Leave the circle after the fuse lights. Cover blocks the blast.',
     hp: 1.1, poise: 2.7, speed: 4.5, keep: 8.8, tint: 0xffa031,
     attacks: [
-      { id: 'grenade', name: 'Fuse lit', strike: 'ring', from: [3, 18], wind: 1.42, recover: 0.9, cd: 3.1, mul: 1.55, reach: 2.8, knock: 6, heavy: true, ground: true },
+      { id: 'grenade', name: 'Fuse lit', strike: 'ring', from: [3, 18], wind: 1.42, recover: 0.9, cd: 3.1, mul: 1.55, reach: 2.8, knock: 6, heavy: true, ground: true, element: 'heat' },
       ...KINDS.visor_gunner.attacks.filter((a) => a.id === 'butt'),
     ],
   },
@@ -179,8 +179,8 @@ export const VARIANTS = {
     asks: 'Step off the live rail, close in from the side, then jump his floor discharge.',
     hp: 4.8, poise: 6, keep: 2.6, speed: 4.4, tint: 0x246b82,
     attacks: [
-      { id: 'live_rail', name: 'Live rail', strike: 'dash', from: [3, 11], wind: 1.32, recover: 1.35, cd: 4.5, mul: 1.7, reach: 1.05, speed: 19, far: 11, knock: 7, heavy: true },
-      { id: 'discharge', name: 'Jump the current', strike: 'ring', from: [0, 4.5], wind: 1.3, recover: 1.25, cd: 5, mul: 1.5, reach: 4.5, low: true, knock: 6, heavy: true },
+      { id: 'live_rail', name: 'Live rail', strike: 'dash', from: [3, 11], wind: 1.32, recover: 1.35, cd: 4.5, mul: 1.7, reach: 1.05, speed: 19, far: 11, knock: 7, heavy: true, element: 'shock' },
+      { id: 'discharge', name: 'Jump the current', strike: 'ring', from: [0, 4.5], wind: 1.3, recover: 1.25, cd: 5, mul: 1.5, reach: 4.5, low: true, knock: 6, heavy: true, element: 'shock' },
       { id: 'slash', name: 'Breaker cut', strike: 'arc', from: [0, 3.1], wind: 0.78, recover: 0.85, cd: 1.9, mul: 1, reach: 2.3, arc: 125, lunge: 1, knock: 4 },
     ],
   },

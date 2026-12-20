@@ -80,7 +80,8 @@ export function read(raw: string | null): Loaded | 'newer' | null {
   const bankedXp = int(p.bankedXp, 0, Number.MAX_SAFE_INTEGER, 0);
   if (bankedXp > 0) save.progress.bankedXp = bankedXp;
 
-  save.gear = readGear(s.gear);
+  save.seconds = num(s.seconds, 0, 1e9, 0);
+  save.gear = readGear(s.gear, save.seconds);
   if (handCity()?.stack) save.weapons = readWeapons(s.weapons, level, true);
 
   save.quests.done = strings(q.done).filter((id) => all().some((x) => x.id === id));
@@ -115,7 +116,6 @@ export function read(raw: string | null): Loaded | 'newer' | null {
   save.quests.tracked = typeof q.tracked === 'string' && q.tracked in save.quests.on ? q.tracked : null;
 
   save.lifts = strings(s.lifts);
-  save.seconds = num(s.seconds, 0, 1e9, 0);
   if (handCity()?.stack && s.contracts) save.contracts = readContracts(s.contracts, save.seconds);
   if (handCity()?.stack && s.fishPump) save.fishPump = readFishPump(s.fishPump, save.seconds);
   if (handCity()?.stack && s.escape) save.escape = readEscape(s.escape);

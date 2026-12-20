@@ -26,6 +26,7 @@ import { Carriage } from './carriage';
 import { Contracts } from './contracts';
 import { SwitchPuzzle } from './switch';
 import { Partner } from './shan';
+import { districtShops } from './vendors';
 import { COLLECTOR, squareShutter, storyWave } from './encounters';
 
 export type Offer = (at: Vec, reach: number, label: string, action: () => void,
@@ -196,10 +197,10 @@ export class Chapter {
         if (lock.to === 'station') g.bark('guard.standby');
       }, { small: true });
     }
-    const seven = g.folk.of('seven');
-    const ask = g.log.step('price-on-your-arm')?.goal;
-    if (!(ask?.do === 'use' && ask.at === 'dragon-gate-square:seven') && !g.wants('seven')) add(seven.pos, 2.9, 'Trade with Auntie Seven', () => g.visit('seven'));
-    add(g.at('dragon-gate-square:square-shop'), 2.8, 'Browse the workshop', () => g.visit('smith'));
+    for (const { id, name, at } of districtShops(g)) {
+      const text = id === 'smith' ? 'Browse the workshop' : id === 'seven' ? 'Trade with Auntie Seven' : `Browse ${name}`;
+      add(at, 2.75, text, () => g.visit(id), { small: id !== 'seven' && id !== 'smith' });
+    }
     const c = g.fight.dens.of(COLLECTOR)[0];
     if (c && c.alive && !c.awake) add(c.pos, 3.1, 'Intervene at the shutter', () => g.fight.dens.engage(COLLECTOR));
   }

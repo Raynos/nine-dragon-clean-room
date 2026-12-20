@@ -6,6 +6,7 @@ import type { Physics } from '../core/physics';
 import type { Place } from '../core/place';
 import { angDiff, Rng, TAU } from '../core/rng';
 import { FOES, type KindId } from '../foes/data';
+import { PERKS } from '../game/items';
 import { Dens, type Den } from '../foes/dens';
 import { Director } from '../foes/director';
 import { Foe } from '../foes/foe';
@@ -175,7 +176,8 @@ export class Fight {
   hidden(f: Foe): boolean {
     if (!this.clouds.length) return false;
     const h = this.hero.pos;
-    return Math.hypot(f.pos.x - h.x, f.pos.z - h.z) > FOES.smokeSight && (this.inSmoke(f.pos) || this.inSmoke(h));
+    const sight = this.fighter.hasPerk('pale-sister') ? PERKS['pale-sister'].sight : FOES.smokeSight;
+    return Math.hypot(f.pos.x - h.x, f.pos.z - h.z) > sight && (this.inSmoke(f.pos) || this.inSmoke(h));
   }
 
   // ---------------------------------------------------------------- what foes do besides hitting

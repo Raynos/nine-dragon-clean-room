@@ -38,6 +38,7 @@ export class Mover {
   st: MoveState = 'move';
   sprinting = false;
   stamina: number = M.staminaMax;
+  dodgeCost: number = M.dodgeCost;
   /** the stick in the world, 0 to 1 long (the rescue watches what the player wants) */
   readonly push = { x: 0, z: 0 };
   /** jumps made so far (the no-progress watch sees a dead jump by it) */
@@ -235,8 +236,8 @@ export class Mover {
     if (!this.grounded && c.heldFor('jump') > M.glideHold && v.y < 1.5 && this.airT > M.glideAir && this.stamina > 5) return this.startGlide(c);
     if (c.consume('dodge')) {
       if (!this.grounded && this.airUnder() > M.diveHeight) return this.startDive();
-      if (this.stamina >= M.dodgeCost) {
-        this.stamina -= M.dodgeCost;
+      if (this.stamina >= this.dodgeCost) {
+        this.stamina -= this.dodgeCost;
         const back = wl <= 0.1;
         this.dodgeX = back ? -Math.sin(this.facing) : wx;
         this.dodgeZ = back ? -Math.cos(this.facing) : wz;

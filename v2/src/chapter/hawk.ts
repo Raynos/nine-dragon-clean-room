@@ -1,5 +1,6 @@
 import { HAWK_RIFLE, STACK_HAWK } from '../combat/boss';
 import type { FightEvent } from '../combat/events';
+import { PERKS } from '../game/items';
 import type { Vec } from '../core/hook';
 import type { Foe } from '../foes/foe';
 import type { Game } from '../game/game';
@@ -132,7 +133,8 @@ export class Hawk {
         this.touched.add(i);
         if (!v.rise) {
           const dir = hero.pos.z < 53 ? -1 : 1;
-          hero.drive(1.2, dir * 4.8);
+          const shove = fight.fighter.hasPerk('blue-rupture') ? PERKS['blue-rupture'].shove : 1;
+          hero.drive(1.2 * shove, dir * 4.8 * shove);
         }
         fight.emit({ type: 'boss', what: 'thrown', at: hero.pos, foe });
       }

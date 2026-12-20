@@ -227,7 +227,7 @@ export class Bot {
         return true;
       }
       const at = plan.wrong === 'early' ? t.t0 + plan.react : Math.max(t.t0 + plan.react, t.strikeAt + fly * 0.8 - skill.early + plan.off);
-      if (!plan.heed || f.time < at || !this.lands(t) || f.hero.stamina < M.dodgeCost || f.hero.st !== 'move') continue;
+      if (!plan.heed || f.time < at || !this.lands(t) || f.hero.stamina < f.hero.dodgeCost || f.hero.st !== 'move') continue;
       // across a line, or round the side of a swing
       const dx = p.x - t.foe.pos.x, dz = p.z - t.foe.pos.z, d = Math.hypot(dx, dz) || 1, s = this.rng.sign();
       const ways = [[(-dz / d) * s, (dx / d) * s], [(dz / d) * s, (-dx / d) * s], [dx / d, dz / d]];

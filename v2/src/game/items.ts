@@ -14,11 +14,13 @@ export interface Gear {
   claimBox: Item[];
   rewards: RewardId[];
   purchases: number[];
+  /** game time at which the next item on a recurring listing is ready */
+  restock: Record<number, number>;
   /** scrap off foes: the smith works with it, anybody buys it */ parts: number;
   /** the next thing's number */ next: number;
   /** fights since something last fell */ dry: number;
 }
-export const newGear = (): Gear => ({ worn: {}, bag: [], claimBox: [], rewards: [], purchases: [], parts: 0, next: 1, dry: 0 });
+export const newGear = (): Gear => ({ worn: {}, bag: [], claimBox: [], rewards: [], purchases: [], restock: {}, parts: 0, next: 1, dry: 0 });
 /** A full bag turns ordinary drops into parts and routes unique gear to the claim box. */
 export const ROOM = 20;
 
@@ -72,6 +74,22 @@ const REWARD_IDS = Object.keys(UNIQUE_REWARDS) as RewardId[];
 const rewardOf = (i: Item): RewardId | undefined => REWARD_IDS.find((id) => UNIQUE_REWARDS[id].base === i.base);
 export const canDiscard = (i: Item): boolean => !rewardOf(i);
 
+export const PERKS = {
+  'red-thread': { counter: 1.25, text: 'Parry counters do 25% more damage.' },
+  'night-porter': { shove: .65, text: 'Attacks shove you 35% less.' },
+  'glass-eel': { jumps: 1, text: 'A charged crossbow bolt arcs to one extra foe on wet ground.' },
+  'bell-runner': { dodge: 5, text: 'Dodges cost 5 less stamina.' },
+  'pale-sister': { sight: 8, text: 'Keep foes in sight through smoke within 8 metres.' },
+  'blue-rupture': { damage: .7, shove: .45, text: 'Take 30% less heat damage and 55% less sideways shove from Hawk’s vents.' },
+  'switch-house': { damage: .7, text: 'Take 30% less electrical damage.' },
+  'flood-archive': { recovery: .65, text: 'Your hook is ready for another foe 35% sooner.' },
+} as const satisfies Record<RewardId, { text: string } & Record<string, string | number>>;
+
+export function perkOf(i: Item): string {
+  const id = rewardOf(i);
+  return id ? PERKS[id].text : '';
+}
+
 export const slotOf = (i: Item): Slot => BASES[i.base].slot;
 export function pictureOf(i: Item): Picture {
   const base = BASES[i.base];
@@ -84,7 +102,7 @@ export function lookOf(i: Item): Look {
 export const titleOf = (i: Item): string => `${GRADES[i.grade].name} ${BASES[i.base].name.charAt(0).toLowerCase()}${BASES[i.base].name.slice(1)}`;
 
 /** What the fight hears of it. `blade` and `bow`: weapon tiers over what the level gives (balance.ts, tierMul) */
-export interface Worn { blade: number; bow: number; /** more hard hits, 0 to 1 */ luck: number; health: number; /** breath back for each blow that lands */ breath: number }
+export interface Worn { blade: number; bow: number; /** more hard hits, 0 to 1 */ luck: number; health: number; /** breath back for each blow that lands */ breath: number; perks?: readonly RewardId[] }
 export const BARE: Readonly<Worn> = { blade: 0, bow: 0, luck: 0, health: 0, breath: 0 };
 /** a blade is worth this many tiers by its grade, and loses some for each level the hero has over it */
 const TIER = [0.12, 0.32, 0.55, 0.85] as const, BEHIND = 0.12;
@@ -101,7 +119,8 @@ export function worth(i: Item, hero: number): number {
 }
 export function wornOf(gear: Gear, hero: number): Worn {
   const of = (s: Slot): number => { const i = gear.worn[s]; return i ? worth(i, hero) : 0; };
-  return { blade: of('blade'), bow: of('bow'), luck: of('module'), health: of('coat'), breath: of('boots') };
+  const perks = SLOTS.flatMap((s) => { const i = gear.worn[s]; return i ? rewardOf(i) ?? [] : []; });
+  return { blade: of('blade'), bow: of('bow'), luck: of('module'), health: of('coat'), breath: of('boots'), ...(perks.length ? { perks } : {}) };
 }
 /** above 0: better than what is worn there */
 export function better(i: Item, gear: Gear, hero: number): number { const now = gear.worn[slotOf(i)], d = worth(i, hero) - (now ? worth(now, hero) : 0); return Math.abs(d) < 1e-6 ? 0 : d; }
@@ -177,7 +196,7 @@ export function drop(rng: Rng, gear: Gear, foe: { level: number; rank: Rank }, h
 }
 
 /** what is kept is only believed where it can be */
-export function readGear(raw: unknown): Gear {
+export function readGear(raw: unknown, now = 0): Gear {
   const record = (x: unknown): Record<string, unknown> => x && typeof x === 'object' ? x as Record<string, unknown> : {};
   const whole = (x: unknown, lo: number, hi: number): number | null => typeof x === 'number' && Number.isSafeInteger(x) && x >= lo && x <= hi ? x : null;
   const out = newGear(), o = record(raw), seen = new Set<number>(), uniques = new Set<RewardId>();
@@ -216,6 +235,12 @@ export function readGear(raw: unknown): Gear {
   const rewards = Array.isArray(o.rewards) ? o.rewards : [];
   out.rewards = REWARD_IDS.filter((id) => rewards.includes(id) || uniques.has(id));
   if (Array.isArray(o.purchases)) out.purchases = [...new Set(o.purchases.flatMap((x) => whole(x, -1e9, -1) ?? []))];
+  for (const [key, time] of Object.entries(record(o.restock))) {
+    const id = Number(key);
+    if (Number.isInteger(id) && id < 0 && id >= -512 && typeof time === 'number' && Number.isFinite(time) && time > now) {
+      out.restock[id] = Math.min(time, now + 300);
+    }
+  }
   out.parts = whole(o.parts, 0, 9999) ?? 0; out.dry = whole(o.dry, 0, 99) ?? 0;
   return out;
 }
