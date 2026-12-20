@@ -91,11 +91,30 @@ function follow(w: Walk, path: readonly Vec[], withEscort = false): void {
 
 describe('work boards', () => {
   it('offers all four types in each open district and leaves the selected story objective alone', async () => {
-    const w = await start(), work = jobs(w), story = w.game.log.save.tracked;
+    const w = await start(), work = jobs(w), story = 'dead-drop';
+    w.game.log.track(story);
     expect(work.list('station')).toEqual([]);
     take(w, 'square-recover');
     expect(w.game.log.save.tracked).toBe(story);
     expect(work.current?.contract.kind).toBe('recover');
+    expect(work.tracked).toBe(false);
+    const chart = w.game.directions, storyAt = chart.target()?.at;
+    expect(chart.work).toBeNull();
+    expect(work.track(true)).toBe(true);
+    expect(chart.work).toEqual(work.current);
+    expect(dist(chart.target()!.at, work.current!.at)).toBeLessThan(1);
+    expect(chart.route()?.walk.length).toBeGreaterThan(1);
+    const radio = chart.sites().find(s => s.kind === 'radio')!;
+    const pin = chart.preview(radio);
+    expect(pin.reason).toBeUndefined();
+    chart.follow(pin.path!);
+    expect(chart.target()?.at).toEqual(pin.path!.at);
+    expect(work.tracked).toBe(true);
+    chart.follow(null);
+    expect(dist(chart.target()!.at, work.current!.at)).toBeLessThan(1);
+    expect(work.track(false)).toBe(true);
+    expect(chart.target()?.at).toEqual(storyAt);
+    expect(w.game.log.save.tracked).toBe(story);
     expect(work.abandon()).toBe(true);
     for (const flag of ['bounty', 'market-open', 'steps-open', 'ward-open', 'vein-open']) w.game.log.raise(flag);
     for (const district of ORDER) {
@@ -110,32 +129,105 @@ describe('work boards', () => {
 
   it('takes a tool bag from the laundry turn, persists the claim and caps duplicate payments', async () => {
     const w = await start();
+    w.game.log.track('dead-drop');
     take(w, 'square-recover');
+    expect(jobs(w).track(true)).toBe(true);
     const next = await reload(w);
+    expect(jobs(next).tracked).toBe(true);
+    expect(next.game.log.save.tracked).toBe('dead-drop');
+    const train = next.rides.get('monorail');
+    train.aboard = 2;
+    expect(next.game.directions.workReason).toContain('Step off the train');
+    expect(next.game.directions.target()).toBeNull();
+    expect(next.game.directions.route()).toBeNull();
+    train.aboard = null;
+    expect(next.game.directions.workReason).toBeNull();
     const pickup = jobs(next).current?.at;
     expect(pickup?.y).toBeCloseTo(257);
     place(next, { x: -107, y: 257, z: -49 });
     follow(next, [pickup!]);
     use(next, 'Pick up the tool bag');
     expect(jobs(next).current?.phase).toBe('return');
+    expect(next.game.directions.work?.phase).toBe('return');
+    expect(dist(next.game.directions.target()!.at, jobs(next).boardAt('square'))).toBeLessThan(1);
     const back = await reload(next);
     expect(jobs(back).current?.phase).toBe('return');
+    expect(jobs(back).tracked).toBe(true);
     back.put(board);
     use(back, 'Read the work board');
     const before = back.game.progress.save.coins;
     const coins = jobs(back).current!.contract.coins;
     expect(jobs(back).claim()).toBe(true);
+    expect(jobs(back).tracked).toBe(false);
+    expect(back.game.directions.work).toBeNull();
+    expect(back.game.directions.target()).toEqual(back.game.target());
     expect(jobs(back).claim()).toBe(false);
     expect(jobs(back).accept('square-recover')).toBe(false);
     expect(back.game.progress.save.coins).toBe(before + coins);
 
     const paid = await reload(back);
     expect(jobs(paid).current).toBeNull();
+    expect(jobs(paid).tracked).toBe(false);
     expect(jobs(paid).cooldown('square-recover')).toBeGreaterThan(100);
     paid.game.save.seconds += 121;
     paid.put(board);
     take(paid, 'square-recover');
     expect(jobs(paid).current?.phase).toBe('active');
+  });
+
+  it('keeps the work choice through defeat and lets a player untrack it afterward', async () => {
+    const w = await start();
+    take(w, 'square-recover');
+    expect(jobs(w).track(true)).toBe(true);
+    const { game, hero } = w, { fight } = game, next = game.log.save.tracked;
+    const attacker = fight.spawn('cleaver_boy', game.progress.save.level, { ...hero.pos, x: hero.pos.x + 2 });
+    attacker.begin(attacker.kind.attacks[0], fight.time + 1);
+    expect(fight.fighter.hurt(attacker.act!.tell, 100, { x: 0, y: 0, z: 1 }, 0, true)).toBe(true);
+    fight.remove(attacker);
+    w.tick(175);
+    expect(game.downs).toBe(1);
+    expect(hero.grounded).toBe(true);
+    expect(jobs(w).tracked).toBe(true);
+    expect(game.directions.work?.contract.id).toBe('square-recover');
+    expect(jobs(w).track(false)).toBe(true);
+    expect(game.directions.target()).toEqual(game.target());
+    expect(jobs(w).track(true)).toBe(true);
+    expect(jobs(w).abandon()).toBe(true);
+    expect(game.directions.work).toBeNull();
+    expect(game.log.save.tracked).toBe(next);
+  });
+
+  it('defers selected work until the exclusive finale has ended', async () => {
+    const w = await unlocked('square'), { game } = w;
+    take(w, 'square-recover');
+    expect(jobs(w).track(true)).toBe(true);
+    const finale = 'forty-thousand';
+    game.log.save.done = game.log.save.done.filter(id => id !== finale);
+    game.log.start(finale);
+    expect(game.log.tracked()?.quest.alone).toBe(true);
+    expect(game.directions.work).toBeNull();
+    expect(game.directions.words).toBe(game.words);
+    expect(jobs(w).tracked).toBe(true);
+
+    game.log.save.on[finale] = game.log.get(finale).steps.length - 1;
+    const restored = await reload(w);
+    expect(jobs(restored).tracked).toBe(true);
+    expect(restored.game.directions.work).toBeNull();
+    restored.game.log.sceneOver('the-last-car');
+    expect(restored.game.directions.work?.contract.id).toBe('square-recover');
+  });
+
+  it('withholds the walking route if the work district closes while its job remains selected', async () => {
+    const w = await unlocked('station'), { game } = w;
+    use(w, 'Read the work board');
+    expect(jobs(w).accept('station-recover')).toBe(true);
+    expect(jobs(w).track(true)).toBe(true);
+    expect(game.directions.target()).not.toBeNull();
+    game.connections!.sync([]);
+    expect(jobs(w).tracked).toBe(true);
+    expect(game.directions.workReason).toContain('station');
+    expect(game.directions.target()).toBeNull();
+    expect(game.directions.route()).toBeNull();
   });
 
   it('reports a fully cleared Underdeck camp, and can hunt a fresh Toll Collector after an earlier kill', async () => {
@@ -154,20 +246,24 @@ describe('work boards', () => {
     fight(w, 'square-elite');
     w.put(board);
     take(w, 'square-hunt');
+    expect(jobs(w).track(true)).toBe(true);
     expect(jobs(w).current?.phase).toBe('active');
     w.tick(15);
     expect(jobs(w).current?.phase).toBe('active');
     const post = jobs(w).current!.at;
+    expect(w.game.directions.work?.at).toEqual(post);
     place(w, { ...post, x: post.x - 6.5 });
     expect(w.game.fight.dens.cleared('square-elite')).toBe(false);
     follow(w, [post]);
     fight(w, 'square-elite');
     expect(jobs(w).current?.phase).toBe('return');
+    expect(w.game.directions.work?.at).toEqual(jobs(w).boardAt('square'));
   });
 
   it('waits if separated, resumes from the saved position and walks Mrs. Lam back to the Square', async () => {
     const w = await start();
     take(w, 'square-escort');
+    expect(jobs(w).track(true)).toBe(true);
     place(w, jobs(w).current!.at);
     use(w, 'Walk with Mrs. Lam');
     const origin = { ...jobs(w).escort!.pos };
@@ -177,8 +273,11 @@ describe('work boards', () => {
     expect(dist(detour, origin)).toBeGreaterThan(1.5);
     w.put(board);
     expect(jobs(w).current?.text).toContain('Return to Mrs. Lam');
+    expect(w.game.directions.work?.at).toEqual(detour);
+    expect(dist(w.game.directions.target()!.at, detour)).toBeLessThan(1);
     expect(jobs(w).escort!.pos).toEqual(detour);
     const back = await reload(w);
+    expect(jobs(back).tracked).toBe(true);
     expect(dist(jobs(back).escort!.pos, detour)).toBeLessThan(.75);
     place(back, detour);
     const end = jobs(back).boardAt('square');

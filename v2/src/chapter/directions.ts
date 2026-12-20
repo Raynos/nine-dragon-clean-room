@@ -10,11 +10,14 @@ import { CHALLENGES } from './challenges';
 import { districtAt, lockReason, type ConnectionDoor } from './connections';
 import { RECEIVERS } from './receiver';
 import { VENDORS, districtShops } from './vendors';
+import type { ContractTarget } from './contracts';
 
 export type SiteKind = 'street' | 'shop' | 'board' | 'radio' | 'trial' | 'rail' | 'crossing' | 'locked' | 'work';
 export type Site = { kind: SiteKind; name: string; at: Vec; district: District; detail?: string };
 export interface Detour { site: Site; at: Vec; ways: Ways; target: Target; time: number }
 export type Preview = { path: Detour; reason?: never } | { reason: string; path?: never };
+type WorkRoute = { target: Target; walk: readonly Vec[]; reason?: never } | { target: null; reason: string };
+type WorkPlan = { key: string; at: Vec; from: Vec; time: number; ways: Ways; route: WorkRoute };
 const distance = (a: Vec, b: Vec) => Math.hypot(a.x-b.x, a.y-b.y, a.z-b.z);
 
 // Numbers on street signs are heights relative to the Square, never the physics origin.
@@ -65,9 +68,18 @@ export function blocked(path: readonly Vec[], doors: readonly ConnectionDoor[]) 
 
 export class Directions {
   private pin: Detour | null = null;
+  private workPlan: WorkPlan | null = null;
   constructor(private g: Game) {}
   get active(): Detour | null { return this.pin; }
   follow(path: Detour | null) { this.pin = path; }
+  get work(): ContractTarget | null {
+    const contracts = this.g.chapter?.contracts;
+    return contracts?.tracked && !this.g.log.tracked()?.quest.alone ? contracts.current : null;
+  }
+  get workReason(): string | null {
+    const job = this.work;
+    return job ? this.walkToWork(job).reason ?? null : null;
+  }
   // State is sampled only when the chart opens. A seller who has left the
   // counter and a race that hasn't opened yet must be absent on the chart.
   sites(): Site[] {
@@ -123,6 +135,32 @@ export class Directions {
     const {hero,nav} = this.g, h = hero.pos, step = ways.to(h,at,nav);
     return {at, go:this.g.inSight(h,step.at), left:step.left, dist:distance(h,at), up:step.stairs ? at.y-h.y : 0};
   }
+  private walkToWork(job: ContractTarget): WorkRoute {
+    const {hero, nav, connections, rides, time} = this.g;
+    const h = hero.pos;
+    if (rides.carrying?.spec.kind === 'rail') return {target: null, reason: 'Step off the train to continue the contract.'};
+    if (!connections || this.g.riding || !hero.grounded) return {target: null, reason: 'Step onto solid ground to continue the contract.'};
+    const district = districtAt(job.at) ?? job.contract.district;
+    if (district !== 'square' && !connections.isOpen(district)) return {target: null, reason: lockReason(district)};
+    const gates = connections.closed;
+    const key = [job.contract.id, job.phase, job.text, ...gates.map(gate => gate.id)].join('/');
+    const old = this.workPlan?.key === key ? this.workPlan : null;
+    if (old && time - old.time < .25 && distance(h, old.from) < 2 && distance(job.at, old.at) < 1) return old.route;
+
+    const ways = old?.ways ?? new Ways(), at = nav.nearest(job.at, 2.5);
+    let route: WorkRoute = {target: null, reason: 'No walking route to this contract objective.'};
+    if (at && connections.allows(at)) {
+      const target = this.aim(at, ways), walk = ways.line(h, nav);
+      if (walk?.length) {
+        const gate = blocked(walk, gates), shut = walk.find(p => !connections.allows(p));
+        const beyond = shut && districtAt(shut);
+        const reason = gate?.reason ?? (beyond && beyond !== 'square' ? lockReason(beyond) : null);
+        route = reason ? {target: null, reason} : {target, walk};
+      }
+    }
+    this.workPlan = {key, at: {...job.at}, from: {...h}, time, ways, route};
+    return route;
+  }
   tick() {
     const p = this.pin, {hero} = this.g;
     if (!p || !hero.grounded || this.g.riding) return;
@@ -134,10 +172,18 @@ export class Directions {
       p.target = this.aim(p.at,p.ways);
     }
   }
-  get words() { return this.pin?.site.name ?? this.g.words; }
-  target() { return this.pin?.target ?? this.g.target(); }
+  get words() { return this.pin?.site.name ?? this.work?.text ?? this.g.words; }
+  target() {
+    if (this.pin) return this.pin.target;
+    const job = this.work;
+    return job ? this.walkToWork(job).target : this.g.target();
+  }
   route(): ReturnType<Game['route']> {
     const p = this.pin;
-    return p ? { at:p.at, walk:this.g.riding ? [] : p.ways.line(this.g.hero.pos,this.g.nav) ?? [], ride:null } : this.g.route();
+    if (p) return { at:p.at, walk:this.g.riding ? [] : p.ways.line(this.g.hero.pos,this.g.nav) ?? [], ride:null };
+    const job = this.work;
+    if (!job) return this.g.route();
+    const route = this.walkToWork(job);
+    return route.target ? {at: route.target.at, walk: route.walk, ride: null} : null;
   }
 }

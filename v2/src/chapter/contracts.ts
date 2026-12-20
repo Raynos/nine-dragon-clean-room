@@ -91,6 +91,7 @@ interface Active {
   id: string;
   phase: 'active' | 'return';
   escort?: Vec;
+  tracked?: true;
 }
 export interface ContractSave { active?: Active; claimed: Record<string, number> }
 export interface ContractTarget { contract: Contract; phase: Active['phase']; at: Vec; text: string }
@@ -107,6 +108,7 @@ export function readContracts(value: unknown, seconds: number): ContractSave {
   const a = record(raw.active), c = typeof a.id === 'string' ? BY_ID.get(a.id) : undefined;
   if (!c || (a.phase !== 'active' && a.phase !== 'return')) return s;
   s.active = { id: c.id, phase: a.phase };
+  if (a.tracked === true) s.active.tracked = true;
   const { x, y, z } = record(a.escort);
   if (c.kind === 'escort' && valid(x) && valid(y) && valid(z) && Math.max(Math.abs(x), Math.abs(y), Math.abs(z)) < 1000) {
     s.active.escort = { x, y, z };
@@ -140,6 +142,14 @@ export class Contracts {
   }
 
   private get job(): Contract | undefined { return this.save.active && BY_ID.get(this.save.active.id); }
+  get tracked(): boolean { return this.save.active?.tracked === true; }
+  track(on: boolean): boolean {
+    const active = this.save.active;
+    if (!active) return false;
+    if (on) active.tracked = true;
+    else delete active.tracked;
+    return true;
+  }
   get current(): ContractTarget | null {
     const c = this.job, a = this.save.active;
     if (!c || !a) return null;
