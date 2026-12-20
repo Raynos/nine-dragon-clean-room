@@ -1,0 +1,420 @@
+{
+  "originalContent": true,
+  "font": "Noto Sans CJK HK (OFL, rasterized only; do not bundle font files); DejaVu Sans used only in preview labels",
+  "atlasSize": [
+    1024,
+    1024
+  ],
+  "sha256": "7905b1498af8401e394bc43096d573d1a15c5ca1496c612cce1687533f07f58a",
+  "maps": [
+    "label-atlas.png"
+  ],
+  "alpha": "straight sRGB RGBA",
+  "notes": "Fictional decorative typography, not real companies, authentic government notices or medical/pricing advice. Suggested metre dimensions only; atlas aspect square, crop or fit within source plane. UV rect top-left image convention.",
+  "labels": [
+    {
+      "id": "community-notice",
+      "heading": "龍城街坊公告",
+      "fictionalTextLines": [
+        "星期一清理樓梯",
+        "請勿阻塞通道",
+        "多謝合作"
+      ],
+      "atlasPixelRect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "uvRectTopLeft": [
+        0.0,
+        0.0,
+        0.25,
+        0.25
+      ],
+      "suggestedSizeMetres": [
+        0.32,
+        0.42
+      ],
+      "type": "notice"
+    },
+    {
+      "id": "flat-number",
+      "heading": "龍城 17號",
+      "fictionalTextLines": [
+        "三樓 3/F",
+        "住宅入口"
+      ],
+      "atlasPixelRect": [
+        256,
+        0,
+        256,
+        256
+      ],
+      "uvRectTopLeft": [
+        0.25,
+        0.0,
+        0.25,
+        0.25
+      ],
+      "suggestedSizeMetres": [
+        0.2,
+        0.16
+      ],
+      "type": "plate"
+    },
+    {
+      "id": "wet-floor",
+      "heading": "小心濕滑",
+      "fictionalTextLines": [
+        "CAUTION",
+        "地面濕滑"
+      ],
+      "atlasPixelRect": [
+        512,
+        0,
+        256,
+        256
+      ],
+      "uvRectTopLeft": [
+        0.5,
+        0.0,
+        0.25,
+        0.25
+      ],
+      "suggestedSizeMetres": [
+        0.24,
+        0.33
+      ],
+      "type": "warning"
+    },
+    {
+      "id": "delivery-ticket",
+      "heading": "送貨單",
+      "fictionalTextLines": [
+        "茶葉　六箱",
+        "電器　兩件",
+        "收貨：龍門電器",
+        "單號 0391"
+      ],
+      "atlasPixelRect": [
+        768,
+        0,
+        256,
+        256
+      ],
+      "uvRectTopLeft": [
+        0.75,
+        0.0,
+        0.25,
+        0.25
+      ],
+      "suggestedSizeMetres": [
+        0.18,
+        0.24
+      ],
+      "type": "receipt"
+    },
+    {
+      "id": "rent-notice",
+      "heading": "二樓出租",
+      "fictionalTextLines": [
+        "聯絡街坊管理室",
+        "勿撕下告示"
+      ],
+      "atlasPixelRect": [
+        0,
+        256,
+        256,
+        256
+      ],
+      "uvRectTopLeft": [
+        0.0,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "suggestedSizeMetres": [
+        0.24,
+        0.35
+      ],
+      "type": "notice"
+    },
+    {
+      "id": "repair-tag",
+      "heading": "維修暫停",
+      "fictionalTextLines": [
+        "機件待換",
+        "請勿移動"
+      ],
+      "atlasPixelRect": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "uvRectTopLeft": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "suggestedSizeMetres": [
+        0.13,
+        0.2
+      ],
+      "type": "plate"
+    },
+    {
+      "id": "laundry",
+      "heading": "公共洗衣區",
+      "fictionalTextLines": [
+        "請清理水槽",
+        "洗衣後關水"
+      ],
+      "atlasPixelRect": [
+        512,
+        256,
+        256,
+        256
+      ],
+      "uvRectTopLeft": [
+        0.5,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "suggestedSizeMetres": [
+        0.24,
+        0.3
+      ],
+      "type": "plate"
+    },
+    {
+      "id": "market-price",
+      "heading": "本日特價",
+      "fictionalTextLines": [
+        "菜心",
+        "每斤 $8"
+      ],
+      "atlasPixelRect": [
+        768,
+        256,
+        256,
+        256
+      ],
+      "uvRectTopLeft": [
+        0.75,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "suggestedSizeMetres": [
+        0.13,
+        0.16
+      ],
+      "type": "price"
+    },
+    {
+      "id": "market-pickup",
+      "heading": "取貨處",
+      "fictionalTextLines": [
+        "已放好貨物",
+        "請按單據領取"
+      ],
+      "atlasPixelRect": [
+        0,
+        512,
+        256,
+        256
+      ],
+      "uvRectTopLeft": [
+        0.0,
+        0.5,
+        0.25,
+        0.25
+      ],
+      "suggestedSizeMetres": [
+        0.22,
+        0.32
+      ],
+      "type": "notice"
+    },
+    {
+      "id": "tea-tin-label",
+      "heading": "龍城茶葉",
+      "fictionalTextLines": [
+        "茉莉花茶",
+        "淨重 100克"
+      ],
+      "atlasPixelRect": [
+        256,
+        512,
+        256,
+        256
+      ],
+      "uvRectTopLeft": [
+        0.25,
+        0.5,
+        0.25,
+        0.25
+      ],
+      "suggestedSizeMetres": [
+        0.1,
+        0.13
+      ],
+      "type": "label"
+    },
+    {
+      "id": "repair-receipt",
+      "heading": "電器維修",
+      "fictionalTextLines": [
+        "收據",
+        "檢查：待修",
+        "號碼 0207"
+      ],
+      "atlasPixelRect": [
+        512,
+        512,
+        256,
+        256
+      ],
+      "uvRectTopLeft": [
+        0.5,
+        0.5,
+        0.25,
+        0.25
+      ],
+      "suggestedSizeMetres": [
+        0.14,
+        0.18
+      ],
+      "type": "receipt"
+    },
+    {
+      "id": "water-meter",
+      "heading": "水錶箱",
+      "fictionalTextLines": [
+        "WATER",
+        "請保持通道暢通"
+      ],
+      "atlasPixelRect": [
+        768,
+        512,
+        256,
+        256
+      ],
+      "uvRectTopLeft": [
+        0.75,
+        0.5,
+        0.25,
+        0.25
+      ],
+      "suggestedSizeMetres": [
+        0.18,
+        0.22
+      ],
+      "type": "plate"
+    },
+    {
+      "id": "door-reminder",
+      "heading": "請關門",
+      "fictionalTextLines": [
+        "小心夾手",
+        "THANK YOU"
+      ],
+      "atlasPixelRect": [
+        0,
+        768,
+        256,
+        256
+      ],
+      "uvRectTopLeft": [
+        0.0,
+        0.75,
+        0.25,
+        0.25
+      ],
+      "suggestedSizeMetres": [
+        0.17,
+        0.22
+      ],
+      "type": "notice"
+    },
+    {
+      "id": "book-shop",
+      "heading": "舊書交換",
+      "fictionalTextLines": [
+        "歡迎街坊",
+        "星期六下午"
+      ],
+      "atlasPixelRect": [
+        256,
+        768,
+        256,
+        256
+      ],
+      "uvRectTopLeft": [
+        0.25,
+        0.75,
+        0.25,
+        0.25
+      ],
+      "suggestedSizeMetres": [
+        0.2,
+        0.3
+      ],
+      "type": "notice"
+    },
+    {
+      "id": "storage-sticker",
+      "heading": "易碎物品",
+      "fictionalTextLines": [
+        "FRAGILE",
+        "向上 ↑"
+      ],
+      "atlasPixelRect": [
+        512,
+        768,
+        256,
+        256
+      ],
+      "uvRectTopLeft": [
+        0.5,
+        0.75,
+        0.25,
+        0.25
+      ],
+      "suggestedSizeMetres": [
+        0.13,
+        0.18
+      ],
+      "type": "warning"
+    },
+    {
+      "id": "station-boarding",
+      "heading": "往穿樓站",
+      "fictionalTextLines": [
+        "行人通道",
+        "←"
+      ],
+      "atlasPixelRect": [
+        768,
+        768,
+        256,
+        256
+      ],
+      "uvRectTopLeft": [
+        0.75,
+        0.75,
+        0.25,
+        0.25
+      ],
+      "suggestedSizeMetres": [
+        0.24,
+        0.18
+      ],
+      "type": "direction"
+    }
+  ]
+}

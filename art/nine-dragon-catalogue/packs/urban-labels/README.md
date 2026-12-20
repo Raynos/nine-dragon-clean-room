@@ -1,0 +1,4 @@
+# Fictional Nine Dragon label and notice atlas
+16 original sign/notice/receipt textures rasterized with Noto Sans CJK (SIL Open Font License; font files not included). The texture content is fictional decorative typographic artwork, not copied brands, real official notices or price guidance. Source regenerates a 1024×1024 RGBA atlas and metadata with UV rects and suggested real scale. 
+
+Run `python generate.py --out out` with Python, Pillow, NumPy, Noto CJK and DejaVu fonts. Preserve each square image's aspect ratio when fitting to a surface; the suggested size is a target envelope, crop only transparent margin. Use correct sRGB color and straight alpha. Swatches show actual texture content, not an in-game image. Keep small signage legible at near LOD, atlas/cluster at distance. No actual gameplay instructions implied by the decorative text.
