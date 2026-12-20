@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T19:31:46.266165+00:00",
+  "updated": "2026-12-20T19:32:50.891541+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -6197,10 +6197,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-room-four-apartment",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -6213,10 +6213,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-room-four-apartment",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -6245,10 +6245,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-room-four-apartment",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -6277,10 +6277,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-room-four-apartment",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -6309,10 +6309,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "audit related native kit; remaster or extend",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-room-four-apartment",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -26853,6 +26853,14 @@
   ],
   "packs": [
     {
+      "name": "Room 04: compact Japanese-inspired apartment furnishings",
+      "desc": "Five original compact interior assets: brocaded tatami, tufted mattress, folding cot, bedside cane drawer, enamel desk lamp. Validated near/mid GLBs, real fabric/mesh checks and editable source.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-room-four-apartment",
+      "status": "canonical target remaster / source checkpoint",
+      "preview": "previews/ultra-room-four-apartment-1.webp",
+      "morePreviews": []
+    },
+    {
       "name": "Cloud Spine: sky terrace and spire entrances",
       "desc": "Five original Cloud Terrace and Spire Foot props, V2 visually corrected gate roof seams, windscreen deck assembly and physical mounting. Independent native checked near/mid GLBs, editable source.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-spine-public-works",
@@ -26862,7 +26870,7 @@
     },
     {
       "name": "Cloud Terrace: open-air dining and scholar garden",
-      "desc": "Five original terrace assets: sculpted parasol, dining table, true perforated scholar stone, stair entry and kiosk. Editable source, near/mid native validated GLBs and actual shots.",
+      "desc": "Five original terrace assets: sculpted parasol, dining table, true perforated scholar stone, stair entry and kiosk. Editable source, near/mid native validated GLBs and actual shots. Scholar Stone UV V2 supplemental replaces only the two stone GLBs; fixes visible texture repeat seams. Other four designs use original runtime.",
       "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-cloud-terrace-garden",
       "status": "canonical target remaster / source checkpoint",
       "preview": "previews/ultra-cloud-terrace-garden-1.webp",
