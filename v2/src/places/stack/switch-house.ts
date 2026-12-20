@@ -40,10 +40,10 @@ export interface SwitchState {
 }
 
 const point = ([x, y, z]: P3) => ({ x, y: y + SQUARE_Y, z });
-export function switchLift(): RideSpec {
+export function switchLift(): RideSpec & { hoist: null } {
   const corners = [point(SWITCH.liftBase), point(SWITCH.liftTop)];
   return {
-    id: SWITCH.liftId, kind: 'lift', corners,
+    id: SWITCH.liftId, hoist: null, kind: 'lift', corners,
     stops: corners.map((at, i) => ({ id: SWITCH.liftStops[i], at, doors: [i] })),
     car: {
       hx: 1.8, hz: 1.7,

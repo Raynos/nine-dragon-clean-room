@@ -1,0 +1,108 @@
+// Both freight lifts use the existing kinematic body and the viewer's own
+// interpolation. The gate meshes have the same indices as the door boxes.
+import * as THREE from 'three/webgpu';
+import { Geo, S, V3 } from '../look/geo';
+import { abs, attribute, float, min, mix, normalWorldGeometry, smoothstep, step, vec3 } from '../look/tsl';
+import type { RideSpec } from '../core/rides';
+
+export const STEEL = 0x414d4f, LINEN = 0xeadcbb, OXIDE = 0x993820;
+export const AMBER = 0xe4a338, JADE = 0x20716d, TIMBER = 0x876242;
+export const BOTH = [-1, 1] as const;
+export const CIRCLE = Math.PI * 2;
+
+export function workshopMetal(): THREE.MeshStandardNodeMaterial {
+  const m = new THREE.MeshStandardNodeMaterial();
+  const c = attribute('aCol', 'vec4'), face = attribute('aFace', 'vec4');
+  const rim = min(face.xy, face.zw.sub(face.xy)), lip = float(1).sub(smoothstep(0, 0.018, min(rim.x, rim.y)));
+  const lamp = float(1).sub(step(0.4, abs(c.w.sub(S.emissive))));
+  const col = mix(c.rgb, vec3(0.45, 0.34, 0.21), lip.mul(0.24));
+  const cloth = float(1).sub(step(0.4, abs(c.w.sub(S.cloth))));
+  m.name = 'Derrick enamel, polished edges and canvas';
+  m.colorNode = col;
+  m.roughnessNode = cloth.mul(0.54).add(0.36);
+  m.metalnessNode = float(1).sub(cloth).mul(0.34);
+  m.emissiveNode = col.mul(normalWorldGeometry.y.mul(0.09).add(0.31)).add(c.rgb.mul(lamp));
+  return m;
+}
+
+// Clothes hang about the clips, retaining a rolled hem. Alternating lengths
+// keep the laundry lines readable both from the yard and from the roof.
+export function garment(g: Geo, x: number, y: number, z: number, width: number, h: number, paint: number, shirt = false) {
+  g.at(x, y, z, 0, 0.055);
+  g.surf(S.cloth).hex(paint).box(width, h, 0.029, 0, -h / 2);
+  if (shirt) for (const d of BOTH) {
+    g.at(d * width * 0.56, -h * 0.2, 0, 0, 0.08, d * 0.56).box(0.22, h * 0.42, 0.041).pop();
+  }
+  g.hex(LINEN).box(width, 0.052, 0.032, 0, -h + 0.099);
+  g.surf(S.concrete).hex(TIMBER);
+  for (const d of BOTH) g.box(0.037, 0.13, 0.054, d * width * 0.37, -0.025, 0);
+  g.pop();
+}
+
+function gate(g: Geo, x: number, z: number, w: number, h: number, alongX: boolean, paint: number) {
+  const n = Math.max(2, Math.ceil(w / 0.38));
+  g.at(x, 0, z, alongX ? 0 : Math.PI / 2);
+  g.hex(paint).box(w, 0.135, 0.08, 0, 0.083).box(w, 0.089, 0.086, 0, h - 0.054);
+  g.hex(STEEL).box(w, 0.044, 0.064, 0, 0.35);
+  for (let i = 0; i <= n; i++) g.hex(i === 0 || i === n ? paint : STEEL)
+    .post(0.053, h - 0.07, 0.053, (w - 0.05) * (i / n - 0.5));
+  g.pop();
+}
+
+function rigging(g: Geo, phone: boolean, ring: readonly [number, number, number]) {
+  for (const x of BOTH) for (const z of BOTH) {
+    g.hex(JADE).post(0.084, 3.22, 0.084, x * 1.52, 0, z * 1.7);
+    g.hex(AMBER).box(0.13, 0.31, 0.13, x * 1.52, 1.1, z * 1.7);
+    g.hex(STEEL).tube([V3(x * 1.52, 3.14, z * 1.7), V3(0, 3.75, 0)], 0.052, 5);
+  }
+  for (const d of BOTH) {
+    g.hex(JADE).box(3.2, 0.11, 0.11, 0, 3.16, d * 1.7).box(0.11, 0.11, 3.51, d * 1.52, 3.16, 0);
+    g.hex(BRASS).cyl(0.028, 0.028, 3.04, 6, -1.52, 2.82, d * 1.7, 'x');
+  }
+  const shirts = [0x86acae, 0xb04627, 0xe1b763, LINEN];
+  for (let j = 0; j < 4; j++) garment(g, -1.14 + j * 0.76, 2.82, -1.68, 0.59, j % 2 ? 1.43 : 1.19, shirts[j], j === 0 || j === 3);
+  g.at(1.54, 0, 0, Math.PI / 2);
+  for (let j = 0; j < 3; j++) garment(g, -0.99 + j, 3.13, 0, 0.85, [1.47, 1.8, 1.56][j], shirts[3 - j]);
+  g.pop();
+  g.hex(STEEL).cyl(0.19, 0.19, 0.27, 8, 0, 3.61, 0);
+  const segments = phone ? 10 : 18, [a, b, c] = ring;
+  g.hex(BRASS).box(0.21, 0.098, 0.47, a + 0.103, b + 0.27, c - 0.13);
+  g.color(0.38, 2.62, 1.83).surf(S.emissive)
+    .tube(Array.from({ length: segments + 1 }, (_, i) => V3(a + Math.cos(i * CIRCLE / segments) * 0.22,
+      b + Math.sin(i * CIRCLE / segments) * 0.22, c)), 0.055, 6).surf(S.concrete);
+}
+
+const BRASS = 0xbd8646;
+export function hoist(spec: RideSpec, phone: boolean) {
+  if (!('hoist' in spec)) return null;
+  const ring = spec.hoist as readonly [number, number, number] | null;
+  const laundry = !!ring, paint = laundry ? JADE : AMBER;
+  const frame = new Geo(), { hx, hz } = spec.car;
+  frame.hex(STEEL).box(2 * hx, 0.16, 2 * hz, 0, -0.13, 0);
+  for (let n = 0; n < 13; n++) frame.hex(laundry ? (n % 2 ? TIMBER : 0x9b7347) : (n % 2 ? 0x5f6967 : 0x434e4b))
+    .box(2 * hx / 13 - 0.012, 0.07, 2 * hz - 0.12, ((n + 0.5) / 13 - 0.5) * hx * 2, -0.03, 0);
+  for (const d of BOTH) {
+    frame.hex(paint).box(2 * hx, 0.23, 0.09, 0, -0.105, d * (hz - 0.04))
+      .box(0.09, 0.23, 2 * hz, d * (hx - 0.04), -0.105, 0);
+    for (let i = -1; i < 1.01; i += 0.5) frame.hex(STEEL).at(i, -0.105, d * (hz - 0.04), 0, 0, 0.45)
+      .box(0.15, 0.171, 0.107).pop();
+  }
+  for (const b of spec.car.boxes.slice(1)) gate(frame, b.x, b.z, Math.max(b.hx, b.hz) * 2, b.hy * 2, b.hx > b.hz, paint);
+  if (ring) rigging(frame, phone, ring);
+  else for (const d of BOTH) {
+    frame.hex(STEEL).post(0.14, 2.19, 0.15, -1.68, 0, d * 1.48);
+    frame.hex(AMBER).box(0.21, 0.28, 0.25, -1.69, 1.85, d * 1.48);
+    frame.surf(S.emissive).color(0.33, 2.23, 1.46).box(0.06, 0.86, 0.071, -1.59, 1.26, d * 1.48).surf(S.concrete);
+  }
+  const m = workshopMetal(), g = new THREE.Group();
+  g.name = spec.id;
+  g.add(new THREE.Mesh(frame.build(), m));
+  const doors = spec.car.doors.map((b) => {
+    const leaf = new Geo();
+    gate(leaf, b.x, b.z, Math.max(b.hx, b.hz) * 2, b.hy * 2, b.hx > b.hz, paint);
+    const mesh = new THREE.Mesh(leaf.build(), m);
+    g.add(mesh);
+    return mesh;
+  });
+  return { g, doors };
+}

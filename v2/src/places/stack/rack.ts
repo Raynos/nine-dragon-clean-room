@@ -21,12 +21,12 @@ export const RACK = {
 } as const;
 const pos = ([x, y, z]: P3) => ({ x, y: SQUARE_Y + y, z });
 
-export function rackRide(): RideSpec {
+export function rackRide(): RideSpec & { hoist: P3 } {
   const [a, b] = [pos(RACK.low), pos(RACK.high)];
   // Run out from under the end of the stair gallery before rising past
   // its parapet, then arrive level with the radio terrace.
   return {
-    id: RACK.id, kind: 'lift', corners: [
+    id: RACK.id, hoist: RACK.ring, kind: 'lift', corners: [
       a, pos([-84, 6, -48.5]), pos([-80.7, 11.4, -45.15]), b,
     ], radius: 1.5,
     stops: [{ id: RACK.stops[0], at: a, doors: [0] }, { id: RACK.stops[1], at: b, doors: [1] }],

@@ -10,6 +10,7 @@ import type { PlaceGeo, Tone } from '../core/place';
 import type { Rides } from '../core/rides';
 import { trainCar } from './train';
 import { stackLine } from '../cityscape/rail';
+import { hoist } from '../cityscape/hoist';
 import { M } from '../metrics';
 import type { Tier } from './tier';
 
@@ -162,6 +163,8 @@ export class View {
     });
     this.lines = rides.rides.map((r) => stackLine(s, r, tier.name === 'phone'));
     this.cars = rides.rides.map((r, i) => this.lines[i] ? [] : r.cars.map(() => {
+      const freight = hoist(r.spec, tier.name === 'phone');
+      if (freight) { s.add(freight.g); return freight; }
       if (r.spec.skin) { const c = trainCar(); s.add(c.group); return { g: c.group, doors: c.doors, roof: c.roof, walls: c.walls }; }
       const g = new THREE.Group();
       s.add(g);

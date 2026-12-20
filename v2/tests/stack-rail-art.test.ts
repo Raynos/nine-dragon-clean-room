@@ -9,7 +9,10 @@ import { Carriage } from '../src/cityscape/train';
 import { platform, viaduct } from '../src/cityscape/viaduct';
 import { FLOORS, height } from '../src/ground/atlas';
 import { stackRail } from '../src/ground/stack-rail';
-import { rig } from './bot';
+import { Bot, rig } from './bot';
+import { RACK, rackHook, rackRide } from '../src/places/stack/rack';
+import { StackCity } from '../src/ground/stack';
+import { M } from '../src/metrics';
 
 const spec = stackRail(), track = new Track(spec.corners, false, spec.radius);
 
@@ -88,5 +91,37 @@ describe('the through train as drawn', () => {
         }
       }
     }
+  });
+});
+
+describe('Goods Yard laundry rack', () => {
+  it('hooks from the crank, rides past the overhanging loft and steps off through the roof rail', async () => {
+    const b = new StackCity().builds.get('dragon-gate-square')!;
+    const place = await rig(b.parts.filter((p) => !p.soft), { anchors: b.anchors });
+    const r = new Ride(place.phys, rackRide());
+    const bot = new Bot(place, { x: RACK.crank[0], y: 250.08, z: RACK.crank[2] });
+    const h = bot.hero, ring = rackHook(h, r);
+    const tick = () => {
+      h.tick(bot.pad, bot.look);
+      r.tick(h);
+      place.phys.step();
+      bot.pad.now += M.tick;
+    };
+    const eye = h.eye;
+    bot.look.yaw = Math.atan2(eye.x - ring.x, eye.z - ring.z);
+    bot.look.pitch = Math.atan2(ring.y - eye.y, Math.hypot(eye.x - ring.x, eye.z - ring.z));
+    tick();
+    expect(h.hook?.id).toBe(RACK.hookId);
+    bot.pad.tap('grapple');
+    for (let i = 0; i < 160 && r.aboard === null; i++) tick();
+    expect(r.aboard, JSON.stringify(h.pos)).toBe(0);
+    for (let i = 0; i < 450 && r.at !== 1; i++) tick();
+    expect(r.at, JSON.stringify(h.pos)).toBe(1);
+    expect(ring.land.y).toBeCloseTo(264);
+    expect(h.pos.y).toBeCloseTo(264, 1);
+    bot.stick(0, 1);
+    for (let i = 0; i < 70 && h.pos.z < -37; i++) tick();
+    expect(h.pos.z).toBeGreaterThan(-37.1);
+    expect(h.pos.y).toBeCloseTo(264, 1);
   });
 });
