@@ -4,8 +4,10 @@ import { PRACTICE } from '../src/places/stack/vein';
 import { Bot, rig } from './bot';
 
 async function vein(x: number, y: number, z: number) {
-  const b = new StackCity().builds.get('dragon-vein')!;
-  const place = await rig(b.parts.filter(p => !p.soft), { anchors:b.anchors, updrafts:b.updrafts });
+  const city = new StackCity();
+  const b = city.builds.get('dragon-vein')!;
+  const parts = [...b.parts,...city.builds.get('taiping-ward')!.parts];
+  const place = await rig(parts.filter(p => !p.soft), { anchors:b.anchors, updrafts:b.updrafts });
   const bot = new Bot(place, { x, y: y + .08, z });
   const walk = (x: number,y:number,z:number) => {
     const h = bot.hero;
@@ -53,4 +55,12 @@ it('walks the Works stair and both red main levels without steam or a hook',asyn
   walk(6.5,215,60);
   walk(6.5,215,53);
   walk(43,215,53);
+});
+
+it('reaches the upper Water Gate seal directly from the red main', async () => {
+  const { walk } = await vein(33,215,53);
+  walk(43,215,53);
+  walk(43,215,46);
+  walk(43,230,17);
+  walk(46.5,230,17);
 });

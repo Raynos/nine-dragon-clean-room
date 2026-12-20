@@ -11,6 +11,7 @@ import { AMBER, BOTH, CIRCLE, JADE, LINEN, STEEL } from './hoist';
 import { type HawkState, Plumes } from './plumes';
 import { type HeatState, Pressure, type SurgeState, wheel } from './pressure';
 import { legends } from './plates';
+import { compression, patchwork, pipeGate } from './works';
 import { hookEye, ivy } from './yard';
 
 const PI = Math.PI, RED = 0xae2e1b, BRASS = 0xb48849, INK = 0x272628, RUST = 0x6b3925;
@@ -82,10 +83,12 @@ function street(g:Geo,phone:boolean) {
     g.pop();
   }
   for (const z of [-8.627,-2.869,6.783,13.246]) {
-    g.at(-62.681,LO+3.011,z);
-    trunk(g,4.41,.452,RED,phone,2.38);
+    const hanging = z > 8;
+    g.at(-62.681,LO+(hanging ? 4.316:0),z);
+    trunk(g,hanging ? 3.105:7.421,.452,RED,phone,2.38);
     g.pop();
   }
+  g.hex(RED).tube([V3(-62.681,LO+4.61,13.246),V3(-62.523,LO+4.429,11.724),V3(-62.07,LO+5.381,9.4)],.452,11);
   // The upper bridge landing is open to the chimney on the west side.
   for (const z of [-7.935,-3.904]) {
     g.hex(JADE).cyl(.173,.173,5.916,9,-62.136,F-36,z);
@@ -156,7 +159,7 @@ function gallery(g:Geo,phone:boolean) {
   }
   for (let j=0;j<36;j++) {
     const x = -10+(j+.5)*56/36;
-    g.hex(j%4 ? RED : 0x982d1f).box(1.542,.054,5.953,x,RING-.014,53);
+    g.hex(j%4 ? 0x772e21 : 0x8f3929).box(1.542,.054,5.953,x,RING-.014,53);
     for(const d of BOTH) {
       g.hex(STEEL).box(1.553,.232,.251,x,RING-.116,53+2.889*d);
       g.hex(j%2 ? AMBER : INK).box(1.545,.043,.163,x,RING,53+2.767*d);
@@ -182,7 +185,9 @@ export class Vein {
     this.group.name = 'Dragon Vein';
     this.iron = enamel(noise);
     const row = new Geo(), works = new Geo(), mains = new Geo();
-    street(row,phone);vessels(works,phone);gallery(mains,phone);
+    street(row,phone); pipeGate(row,phone);
+    vessels(works,phone); compression(works,phone);
+    gallery(mains,phone); patchwork(mains,phone);
     for(const g of [row,works,mains]) this.group.add(new THREE.Mesh(g.build(),this.iron.m));
     this.vents = new Plumes(this.iron.m,noise,phone);
     this.controls = new Pressure(this.iron.m,phone);
@@ -200,7 +205,8 @@ export class Vein {
     scene.add(this.group);
   }
   update(eye:Vec,seconds:number,hawk:HawkState,heat:HeatState,surge:SurgeState) {
-    this.group.visible = eye.y < (this.phone ? 244:262) && eye.x < 96 && eye.z > -81 && eye.z < 124;
+    this.group.visible = eye.y < (this.phone ? 244:258) && eye.x < 96 && eye.z > -81 && eye.z < 124 &&
+      !(eye.x < -76 && eye.z < -21 && eye.y > 242);
     if (!this.group.visible) return;
     this.iron.beat.value = heat.branch==='cut' ? .012 : .731+.52*Math.sin(seconds*6.149);
     this.vents.update(seconds,hawk,surge);

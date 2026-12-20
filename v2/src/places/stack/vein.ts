@@ -47,6 +47,11 @@ export function vein(b: Build) {
 // between the shops belong to the canopy circuit and the two descending
 // bridges. The repair booth looks out onto the Valve Floor approach.
 function warmRow(b: Build) {
+  for (const z of [-8.627,-2.869,6.783]) b.drum('metal',-62.681,[F-44,F-36.579],z,.452,{ghost:true});
+  b.drum('metal',-43,[F-44,F-40.188],13.218,.198,{ghost:true});
+  for (const x of [-38.788,-34.076,-29.364,-24.652]) for (const z of [45.759,49.242]) {
+    b.box('metal',[x-.138,x+.138],[F-44,F-44+(x+42)*.45-.536],[z-.116,z+.116],{ghost:true});
+  }
   for (const [i,z] of [-5.584,3.292].entries()) {
     shop(b,Z(-67.851,1),z,-44,8.758,i ? 'noodles' : 'tea',3.046);
     awning(b,Z(-67.851,1),z,-40.422,8.744,i ? 0 : 3,1.484);
