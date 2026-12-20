@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T19:58:13.790618+00:00",
+  "updated": "2026-12-20T19:59:24.046422+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -6853,10 +6853,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-ground-surfaces",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -6869,10 +6869,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-ground-surfaces",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -6901,10 +6901,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-ground-surfaces",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -9605,10 +9605,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "audit related native kit; remaster or extend",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-number-utility",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -9621,10 +9621,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-number-utility",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -9637,10 +9637,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-number-utility",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -9653,10 +9653,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-number-utility",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -9669,10 +9669,10 @@
         "All districts (as appropriate)"
       ],
       "priority": "P0",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed reusable asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-number-utility",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -26852,6 +26852,25 @@
     }
   ],
   "packs": [
+    {
+      "name": "City Ground: scuffed tile, asphalt and cut stone",
+      "desc": "Three original metric tiling modules. Individually modeled near tile/paver courses, actual joint recess and lightweight mid atlas; asphalt with subtle height and native PBR maps. All six GLBs deterministic, correct pitch and ray checks, editable texture generation.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-city-ground-surfaces",
+      "status": "canonical target remaster / source checkpoint",
+      "preview": "previews/ultra-city-ground-surfaces-1.webp",
+      "morePreviews": [
+        "previews/ultra-city-ground-surfaces-2.webp",
+        "previews/ultra-city-ground-surfaces-3.webp"
+      ]
+    },
+    {
+      "name": "Rain and Number: small city utility fixtures",
+      "desc": "Five original static utility models: buzzer, address, meter box, retired cabinet and real alpha puddle decal. Independent near/mid GLBs, embedded textures and editable source; no electrical function.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-number-utility",
+      "status": "canonical target remaster / source checkpoint",
+      "preview": "previews/ultra-rain-number-utility-1.webp",
+      "morePreviews": []
+    },
     {
       "name": "Swallow Works: shop finishing fixtures and vent grille",
       "desc": "Five original static models, repair sign, folded apron, polish tin, inactive fan and vent grille. Native validation includes pocket openings, actual louvres and caged fan clearance, meaningful near/mid GLBs and editable source.",
