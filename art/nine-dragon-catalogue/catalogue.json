@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T19:00:51.298391+00:00",
+  "updated": "2026-12-20T19:06:09.796240+00:00",
   "project": "Nine Dragon City",
   "baseline": "71ccb6183a002c61945d86aca029c8ea4407b871",
   "sources": [
@@ -4084,10 +4084,10 @@
         "Water Tower Village"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tideline-water",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -4164,10 +4164,10 @@
         "Water Tower Village"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tideline-water",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -4196,10 +4196,10 @@
         "Water Tower Village"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tideline-water",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -4228,10 +4228,10 @@
         "Water Tower Village"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tideline-water",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -4244,10 +4244,10 @@
         "Rain Works"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tideline-water",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -4260,10 +4260,10 @@
         "Rain Works"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pluvial-office",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -4276,10 +4276,10 @@
         "Rain Works"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pluvial-office",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -4292,10 +4292,10 @@
         "Rain Works"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pluvial-office",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -4308,10 +4308,10 @@
         "Rain Works"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pluvial-office",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -4324,10 +4324,10 @@
         "Rain Works"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pluvial-office",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -4340,10 +4340,10 @@
         "Rain Works"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mist-reed-arcade",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -4356,10 +4356,10 @@
         "Rain Works"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mist-reed-arcade",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -4372,10 +4372,10 @@
         "Rain Works"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "audit existing forms; remaster or extend",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mist-reed-arcade",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -4388,10 +4388,10 @@
         "Rain Works"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mist-reed-arcade",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -4404,10 +4404,10 @@
         "Rain Works"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mist-reed-arcade",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -4420,10 +4420,10 @@
         "Rain Works"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "animated-capable",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-kite-craft",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -4436,10 +4436,10 @@
         "Kite Village"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-kite-craft",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -4469,10 +4469,10 @@
         "Kite Village"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-kite-craft",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -4501,10 +4501,10 @@
         "Kite Village"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-kite-craft",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -4517,10 +4517,10 @@
         "Kite Village"
       ],
       "priority": "P2",
-      "status": "planned",
+      "status": "prototype",
       "type": "static/modular",
-      "scope": "proposed distinct asset",
-      "source": null,
+      "scope": "Original canonical static asset prototype, independently verified near/mid; integration not tested",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-kite-craft",
       "preview": null,
       "acceptance": "Original editable source; metric dimensions, pivot and material IDs; close/front/rear proof; LOD or justified exception; placement and collision guidance; provenance."
     },
@@ -26852,6 +26852,46 @@
     }
   ],
   "packs": [
+    {
+      "name": "Dragon Paper and Rain: workshop craft",
+      "desc": "Five original Rain Works/Kite Village models; near/mid GLBs, editable source, verified native images and clearance spot checks. Flight and integration untested.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-rain-kite-craft",
+      "status": "canonical target remaster / source checkpoint",
+      "preview": "previews/ultra-rain-kite-craft-1.webp",
+      "morePreviews": [
+        "previews/ultra-rain-kite-craft-2.webp",
+        "previews/ultra-rain-kite-craft-3.webp"
+      ]
+    },
+    {
+      "name": "Mist Reed Arcade: five Rain Works canonical models",
+      "desc": "Five original rain-management structures and fittings; near/mid GLBs, editable source, verified native renders, not integrated.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-mist-reed-arcade",
+      "status": "canonical target remaster / source checkpoint",
+      "preview": "previews/ultra-mist-reed-arcade-1.webp",
+      "morePreviews": [
+        "previews/ultra-mist-reed-arcade-2.webp",
+        "previews/ultra-mist-reed-arcade-3.webp"
+      ]
+    },
+    {
+      "name": "Tideline: Water Tower Village utilities",
+      "desc": "Five original water utility fixtures with editable sources, near/mid GLBs and native Blender proof. Validated but not integrated.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-tideline-water",
+      "status": "canonical target remaster / source checkpoint",
+      "preview": "previews/ultra-tideline-water-1.webp",
+      "morePreviews": []
+    },
+    {
+      "name": "Pluvial Office: Rain Works water control",
+      "desc": "Five original reusable water-control fixtures with editable sources, near/mid GLBs and native reimport proof. Validated but not integrated.",
+      "source": "https://github.com/Raynos/nine-dragon-clean-room/tree/art/art/nine-dragon-catalogue/packs/ultra-pluvial-office",
+      "status": "canonical target remaster / source checkpoint",
+      "preview": "previews/ultra-pluvial-office-1.webp",
+      "morePreviews": [
+        "previews/ultra-pluvial-office-2.webp"
+      ]
+    },
     {
       "name": "Tide Stripe: final Rooftop Town canonical props",
       "desc": "Five exact Rooftop Town L13–14 models: antenna, original woven umbrella patio, parapet cap, hollow drainage scupper and fixed-open hatch with verified 86° clearance. Ten deterministic native GLBs, 26,794→8,394 triangles; 64/64 aperture/solid probes, all Khronos issues zero. Static standalone art.",
