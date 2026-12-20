@@ -18,6 +18,8 @@ export class Chapter {
   constructor(readonly g: Game) {
     this.shan = new Partner(g);
     squareCamps(g);
+    if (g.log.flag('thread-grip')) g.prize('red-thread');
+    if (g.log.flag('switch-lit')) g.prize('switch-house');
   }
   prepare(step: Step): void {
     if (step.goal.do === 'fight') storyWave(this.g, step.goal.den);
@@ -42,11 +44,25 @@ export class Chapter {
       log.raise('thread-seen'); g.say('Red Thread · Cut the line when it glints');
     }
     if (fight.dens.cleared(THREAD) && !log.flag('thread-grip')) {
-      log.raise('thread-grip'); g.earn(35); g.say('Red Thread · Braided grip recovered');
+      log.raise('thread-grip'); g.earn(35); g.prize('red-thread'); g.bark('guard.red-done');
     }
   }
   offer(add: Offer): void {
     const { g } = this;
+    for (const lock of g.connections?.doors ?? []) {
+      const b = lock.bounds, h = g.hero.pos;
+      if (g.connections!.isOpen(lock.to) || Math.abs(h.y - lock.at.y) > 1.9 ||
+          Math.abs(h.x - b.x) > b.hx + 3 || Math.abs(h.z - b.z) > b.hz + 3) continue;
+      const near = { x: Math.max(b.x - b.hx, Math.min(h.x, b.x + b.hx)), y: lock.at.y,
+        z: Math.max(b.z - b.hz, Math.min(h.z, b.z + b.hz)) };
+      add(near, 2.8, lock.destination + ' · Closed', () => {
+        g.say(lock.reason, 5);
+        if (lock.to === 'station') g.bark('guard.standby');
+      }, { small: true });
+    }
+    const seven = g.folk.of('seven');
+    if (!g.wants('seven')) add(seven.pos, 2.9, 'Trade with Auntie Seven', () => g.visit('seven'));
+    add(g.at('dragon-gate-square:square-shop'), 2.8, 'Browse the workshop', () => g.visit('smith'));
     const c = g.fight.dens.of(COLLECTOR)[0];
     if (c && c.alive && !c.awake) add(c.pos, 3.1, 'Intervene at the shutter', () => g.fight.dens.engage(COLLECTOR));
     const thread = g.fight.dens.of(THREAD)[0];

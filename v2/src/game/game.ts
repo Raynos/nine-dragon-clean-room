@@ -36,7 +36,8 @@ import { EDGE, Progress, type Grown } from './progress';
 import { built, freshSave, type GameSave } from './state';
 import { Ways } from './way';
 import type { Foe } from '../foes/foe';
-import { asks, drop, PART, price, rework, roll, ROOM, SLOTS, stow, titleOf, wear, wornOf, type Item, type Rank, type Slot } from './items';
+import { buyChapterItem, chapterCompletionXp, chapterStock, grantReward } from '../chapter/economy';
+import { asks, canDiscard, type RewardId, drop, PART, price, rework, roll, ROOM, SLOTS, stow, titleOf, wear, wornOf, type Item, type Rank, type Slot } from './items';
 import { buy, LINING, SELLERS, WARES, type WareId } from './shop';
 import { groundOf, handCity, known, nameOf, pointOf } from './where';
 
@@ -199,7 +200,7 @@ export class Game {
     if (!this.shop) return false;
     if (what === 'parts') { if (!gear.parts) return false; const n = gear.parts; gear.parts = 0; this.win(n * PART); this.emit({ type: 'sold', name: `${n} parts` }); return true; }
     const n = gear.bag.findIndex((x) => x.id === what);
-    if (n < 0) return false;
+    if (n < 0 || !canDiscard(gear.bag[n])) return false;
     const [i] = gear.bag.splice(n, 1);
     this.win(price(i)); this.emit({ type: 'sold', name: titleOf(i) });
     return true;
@@ -208,9 +209,18 @@ export class Game {
   take(id: number): boolean {
     const stock = this.shop?.stock, i = stock?.find((x) => x.id === id), { gear } = this.save, p = this.progress.save;
     if (!stock || !i || p.coins < asks(i) || gear.bag.length >= ROOM) return false;
-    p.coins -= asks(i); stock.splice(stock.indexOf(i), 1); stow(gear, i);
+    if (this.chapter && i.id < 0) {
+      if (!buyChapterItem(gear, p, i)) return false;
+    } else { p.coins -= asks(i); stow(gear, i); }
+    stock.splice(stock.indexOf(i), 1);
     this.emit({ type: 'bought', ware: null, name: titleOf(i) });
     return true;
+  }
+  prize(id: RewardId): void {
+    const gift = grantReward(this.save.gear, id);
+    if (!gift) return;
+    this.say(titleOf(gift.item) + (gift.queued ? ' · Waiting in your claim box' : ' · In your bag'), 4);
+    if (!gift.queued) this.emit({ type: 'loot', at: { ...this.hero.pos }, coins: 0, parts: 0, item: gift.item, full: false });
   }
   /** the smith brings what is worn there up to the hero's level */
   rework(s: Slot): boolean {
@@ -511,7 +521,13 @@ export class Game {
     if (!p) return;
     if (p.hold) { p.held = Math.min(1, c.heldFor('interact') / p.hold); if (p.held >= 1) { c.consume('interact', 99); p.act(); } } else if (c.consume('interact', 0.2)) p.act();
   }
-  private trade(who: PersonId | null, name: string, wares: readonly WareId[]): void { this.shop = { who, name, wares, stock: who ? null : this.stock }; this.saying = null; this.queue = []; this.hush?.(); }
+  visit(seller: 'seven' | 'smith'): void {
+    if (!this.chapter || this.fight.fighting || this.framed || this.box || this.shop) return;
+    const tea = seller === 'seven';
+    const stock = chapterStock(this.save.gear, this.progress.save.level, this.log.save.flags, seller);
+    this.trade(tea ? 'seven' : null, tea ? 'Auntie Seven’s tea hatch' : 'Square workshop', tea ? ['bun'] : ['edge'], stock);
+  }
+  private trade(who: PersonId | null, name: string, wares: readonly WareId[], stock = who ? null : this.stock): void { this.shop = { who, name, wares, stock }; this.saying = null; this.queue = []; this.hush?.(); }
   /** what the hero hands over the money for; false when it cannot be */
   buy(id: WareId): boolean {
     if (!this.shop?.wares.includes(id) || !buy(this.progress.save, id)) return false;
@@ -599,7 +615,7 @@ export class Game {
       const g = e.step.goal, won = g.do === 'go' && !!g.race && !this.fight.dens.of(g.at).some((f) => f.first);
       if (e.brisk || won) { this.win(15); this.say('First down the stairs'); }
     }
-    if (e.type === 'quest_done') { this.win(e.quest.coins); this.gain(e.quest.xp); }
+    if (e.type === 'quest_done') { this.win(e.quest.coins); this.gain(this.chapter ? chapterCompletionXp(this.log.quests, e.quest.id) : e.quest.xp); }
     if (e.type === 'scene') this.scene(e.id, e.quest, e.step);
   }
   private scene(id: SceneId, _quest: Quest, step: Step): void {
@@ -641,7 +657,7 @@ export class Game {
   /** what a foe has on them */
   private fell(foe: Foe): void {
     const coins = Progress.purse(foe.level, !!foe.kind.elite, this.fight.rng.next()), { gear } = this.save, rank: Rank = (foe as { rank?: Rank }).rank ?? (foe.kind.elite ? 'elite' : foe.rare ? 'rare' : 'common');
-    const left = drop(this.loot, gear, { level: foe.level, rank }, this.progress.save.level), full = !!left.item && !stow(gear, left.item);
+    const left = drop(this.loot, gear, { level: foe.level, rank }, this.progress.save.level, !!this.chapter), full = !!left.item && !stow(gear, left.item);
     gear.parts += left.parts;
     this.emit({ type: 'loot', at: { ...foe.pos }, coins, parts: left.parts, item: left.item, full });
     this.win(coins);
