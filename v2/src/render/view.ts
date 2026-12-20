@@ -9,6 +9,7 @@ import type { BoxCol } from '../core/physics';
 import type { PlaceGeo, Tone } from '../core/place';
 import type { Rides } from '../core/rides';
 import { trainCar } from './train';
+import { stackLine } from '../cityscape/rail';
 import { M } from '../metrics';
 import type { Tier } from './tier';
 
@@ -100,6 +101,7 @@ export class View {
   private rope: THREE.Mesh;
   private marks: { a: Anchor; mesh: THREE.Mesh }[];
   private cars: { g: THREE.Group; doors: THREE.Mesh[]; roof?: THREE.Mesh; walls?: THREE.Mesh[] }[][];
+  readonly lines: ReturnType<typeof stackLine>[];
   private gates: THREE.Mesh[][][];
   // (a hold out of reach has a little light of its own: seen from below against a sunny street it is grey, never a black fleck)
   private far = new THREE.MeshStandardNodeMaterial({ color: 0x777b80, roughness: 0.6, emissive: 0x777b80, emissiveIntensity: 0.55 });
@@ -158,7 +160,8 @@ export class View {
       into.add(mesh);
       return mesh;
     });
-    this.cars = rides.rides.map((r) => r.cars.map(() => {
+    this.lines = rides.rides.map((r) => stackLine(s, r, tier.name === 'phone'));
+    this.cars = rides.rides.map((r, i) => this.lines[i] ? [] : r.cars.map(() => {
       if (r.spec.skin) { const c = trainCar(); s.add(c.group); return { g: c.group, doors: c.doors, roof: c.roof, walls: c.walls }; }
       const g = new THREE.Group();
       s.add(g);
@@ -209,7 +212,9 @@ export class View {
   draw(hero: Mover, feet: Vec, cam: Lens, k: number): void {
     const then = new THREE.Quaternion(), lens = new THREE.Vector3();
     this.rides.rides.forEach((r, i) => {
-      r.cars.forEach(({ prev, pose }, c) => {
+      const line = this.lines[i];
+      if (line) line.draw(cam.eye, k);
+      else r.cars.forEach(({ prev, pose }, c) => {
         const { g, doors, roof, walls } = this.cars[i][c];
         g.position.set(prev.x + (pose.x - prev.x) * k, prev.y + (pose.y - prev.y) * k, prev.z + (pose.z - prev.z) * k);
         g.quaternion.set(prev.rot.x, prev.rot.y, prev.rot.z, prev.rot.w).slerp(then.set(pose.rot.x, pose.rot.y, pose.rot.z, pose.rot.w), k);

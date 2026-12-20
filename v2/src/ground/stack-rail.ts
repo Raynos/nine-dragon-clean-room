@@ -1,8 +1,10 @@
 import { CARS, HALF, PITCH } from '../course/car-plan';
 import { CARRIAGE } from '../course/cars';
 import type { RideSpec } from '../core/rides';
+import type { Track } from '../core/track';
 import type { Build, P3 } from '../places/build';
-import { DISTRICTS, RAIL, legs, type District } from './atlas';
+import { SLICE } from '../../../docs/v2/stack-plan.slice.mjs';
+import { DISTRICTS, FLOORS, RAIL, SQUARE_Y, height, legs, type District } from './atlas';
 import { vec } from './city';
 
 // The near edge of the platform determines which side of the car opens.
@@ -24,7 +26,8 @@ export const PLATFORMS = RAIL.stops.map(([district, x, z]) => {
   if (leg < 0 || !!dx === !!dz || edge < HALF.x || edge > HALF.x + 1) throw new Error('Misplaced platform at ' + district);
   const [a, , c] = RAIL.line[leg], [j, , l] = RAIL.line[leg + 1];
   const door = (l - c) * sideX - (j - a) * sideZ > 0 ? 0 : 1;
-  return { district, at, wait: towards(edge + 1.6), edge, towards, sideX, sideZ, door, floor };
+  return { district, at, wait: towards(edge + 1.6), edge, towards, sideX, sideZ, door, floor,
+    name: DISTRICTS[district].name, zh: DISTRICTS[district].zh };
 });
 
 export function buildPlatform(b: Build, district: District): void {
@@ -48,11 +51,78 @@ export function buildPlatform(b: Build, district: District): void {
     b.hook('platform-' + district + '-' + centre, [x + u * edge + v * centre, y + 0.1, z + v * edge - u * centre], [a + v * centre, y, c - u * centre]);
   }
 }
-export function stackRail(): RideSpec {
+
+// Piers stand on a solid tenement, never on a route or a landing.
+export function pierSites(track: Track) {
+  const sites: { s: number; base: number }[] = [];
+  for (let s = 3; s < track.length - 2; s += 2) {
+    const { x, y, z } = track.at(s);
+    let base = -Infinity;
+    for (const b of SLICE.mass) {
+      const top = b.max[1] + SQUARE_Y;
+      if (top > y - 3 || top <= base || top < y - 36) continue;
+      if (x - 0.86 < b.min[0] || x + 0.86 > b.max[0] || z - 0.86 < b.min[2] || z + 0.86 > b.max[2]) continue;
+      base = top;
+    }
+    if (!Number.isFinite(base)) continue;
+    const occupied = FLOORS.some((f) => {
+      const [x0, x1, z0, z1] = f.floor;
+      return x + 1.55 > x0 && x - 1.55 < x1 && z + 1.55 > z0 && z - 1.55 < z1 &&
+        Math.min(...f.y) - 0.45 < y - 1 && Math.max(...f.y) + f.h > base;
+    });
+    if (!occupied) { sites.push({ s, base }); s += 12; }
+  }
+  return sites;
+}
+
+// Support a long span over occupied floors from above. The riser is offset
+// past the swinging end of a car. Keep the arm below the train and at least
+// 3.4 m above anyone under it. Search both sides for the nearest ceiling.
+export function bearings(track: Track) {
+  const piers = pierSites(track);
+  const hangers: { s: number; side: number; x: number; z: number; top: number }[] = [];
+  for (let i = 1; i < piers.length; i++) {
+    const from = piers[i - 1].s, gap = piers[i].s - from, count = Math.ceil(gap / 21);
+    for (let j = 1; j < count; j++) {
+      let best: (typeof hangers)[number] | null = null, cost = Infinity;
+      for (let ds = -5; ds <= 5; ds += 1) for (const side of [1, -1]) {
+        const s = from + j * gap / count + ds, p = track.at(s);
+        const scale = side * 4.35 / Math.hypot(p.dx, p.dz), x = p.x + scale * p.dz, z = p.z - scale * p.dx;
+        let top = Infinity;
+        for (const { min, max } of SLICE.mass) {
+          if (x < min[0] || x > max[0] || z < min[2] || z > max[2] || max[1] + SQUARE_Y < p.y) continue;
+          top = Math.min(top, min[1] + SQUARE_Y);
+        }
+        for (const f of FLOORS) {
+          const [x0, x1, z0, z1] = f.floor;
+          if (Math.max(x, p.x) + 0.44 < x0 || Math.min(x, p.x) - 0.44 > x1 ||
+              Math.max(z, p.z) + 0.44 < z0 || Math.min(z, p.z) - 0.44 > z1) continue;
+          const y = height(f, x, z);
+          if (y > p.y - 6 && y < p.y - 1) { top = -Infinity; break; }
+          if (x < x0 - 0.47 || x > x1 + 0.47 || z < z0 - 0.47 || z > z1 + 0.47 || y <= p.y - 6) continue;
+          top = Math.min(top, y - 0.18);
+        }
+        const length = top - p.y, score = length + Math.abs(ds) * 5;
+        if (length > 4.5 && length < 65 && score < cost) {
+          best = { s, side, x, z, top };
+          cost = score;
+        }
+      }
+      if (best) hangers.push(best);
+    }
+  }
+  return { piers, hangers };
+}
+
+export interface StackRailSpec extends RideSpec {
+  platforms: typeof PLATFORMS;
+  bearings: typeof bearings;
+}
+export function stackRail(): StackRailSpec {
   return {
     id: 'monorail', kind: 'rail', loop: false, radius: 10, car: CARRIAGE,
     cars: CARS.length, pitch: PITCH, skin: 'train', view: 1,
-    corners: RAIL.line.map(vec),
+    corners: RAIL.line.map(vec), platforms: PLATFORMS, bearings,
     stops: PLATFORMS.map(({ district, at, door }) => ({ id: DISTRICTS[district].name, at: vec(at), doors: [door] })),
   };
 }
