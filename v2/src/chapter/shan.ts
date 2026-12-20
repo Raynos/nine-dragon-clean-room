@@ -40,11 +40,25 @@ export class Partner {
   constructor(private readonly g: Game) {
     if (g.log.flag('shot')) this.remove();
     else {
-      const p = g.at('dragon-gate-square:spawn');
-      g.folk.put('shan', { x: p.x + 2.2, y: p.y, z: p.z + 1.25 }, Math.PI / 2);
+      const entry = g.at('dragon-gate-square:spawn'), h = g.hero.pos;
       const at = g.at('dragon-gate-square:qiao');
-      g.folk.put('qiao', { x: at.x, y: at.y, z: at.z - 1.5 }, 0);
+      const table = { x: at.x, y: at.y, z: at.z - 1.5 };
+      // Restore the companion before the resumed street is shown, on the player's side of any wall or drop.
+      const beside = dist(entry, h) > 5 ? this.resumeBeside(table) : null;
+      const p = beside ?? { x: entry.x + 2.2, y: entry.y, z: entry.z + 1.25 };
+      g.folk.put('shan', p, beside ? Math.atan2(h.x - p.x, h.z - p.z) : Math.PI / 2);
+      g.folk.put('qiao', table, 0);
     }
+  }
+  private resumeBeside(table: Vec): Vec | null {
+    const { hero, nav } = this.g, h = nav.nearest(hero.pos, .8);
+    if (!h) return null;
+    for (const side of [Math.PI / 2, -Math.PI / 2, Math.PI, 3 * Math.PI / 4, -3 * Math.PI / 4, 0]) {
+      const yaw = hero.facing + side;
+      const p = nav.nearest({ x: h.x + 1.8 * Math.sin(yaw), y: h.y, z: h.z + 1.8 * Math.cos(yaw) }, .55);
+      if (p && Math.abs(p.y - h.y) < .45 && dist(p, h) > 1.2 && dist(p, table) > 1 && nav.lineClear(h, p)) return p;
+    }
+    return null;
   }
   /** Talk on the walk or when they choose to take the table. The delivery
    * remains untouched if they talk on the street. A saved answer can be
@@ -63,6 +77,11 @@ export class Partner {
   }
   private onRoof(p:Vec) {
     return p.y>263.5 && p.y<268.4 && p.x>=-90.3 && p.x<=-71.7 && p.z>=-38.3 && p.z<=-21.7;
+  }
+  canAnswerRadio(): boolean {
+    const g = this.g, h = g.hero.pos, p = g.folk.of('shan').pos;
+    return !this.gone && !g.log.flag('shot') && !g.fight.fighting && Math.abs(h.y - p.y) < 1.5
+      && dist(h, p) < 5 && dist(h, g.at('dragon-gate-square:radio')) < 4.5;
   }
   private remember(item:'window'|'pencil') {
     this.glance={item,from:{...this.g.hero.pos},waiting:true};

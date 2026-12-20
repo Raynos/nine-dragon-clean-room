@@ -96,6 +96,29 @@ describe('Shan’s day off',()=>{
     expect(bookSheet(g.chapter!)).toContain('towel');
     expect(g.folk.of('shan').pos.y).toBeLessThan(0);
   });
+  it('continues with Shan on the roof before the lunch delivery', async () => {
+    const start = await walk('quiet rooftop'), { game, nav } = start;
+    start.tick(18);
+    const stand = nav.nearest({ x: -89, y: 264, z: -28 }, .65)!;
+    expect(stand.y).toBeCloseTo(264);
+    const on = start.city.streetAt(stand)!;
+    game.save.spot = { on, at: stand };
+    const again = await walk('quiet rooftop', saved(start));
+    again.look.yaw = -Math.PI / 2;
+    again.tick(48);
+    const p = again.game.folk.of('shan').pos, h = again.hero.pos;
+    expect(p.y, JSON.stringify(p)).toBeCloseTo(h.y, 0);
+    expect(Math.hypot(p.x - h.x, p.z - h.z)).toBeLessThan(2.4);
+    expect(Math.hypot(p.x - h.x, p.z - h.z)).toBeGreaterThan(.9);
+    expect(again.game.log.step('dead-drop')?.text).toBe('Meet Qiao at the noodle house');
+    expect(again.game.log.flag('shot')).toBe(false);
+    expect(again.game.fight.fighting).toBe(false);
+    again.look.yaw = Math.atan2(h.x - p.x, h.z - p.z);
+    again.tick(2);
+    expect(again.game.prompt?.text).toBe('Talk to Shan');
+    again.hand.tap('interact'); again.tick(2);
+    expect(again.game.box?.now?.id).toBe('shan.book');
+  });
   it('keeps the pencil in shot, then stows it in the spine when you move away',async()=>{
     const {game:g,hero,tick,phys}=await walk('red-pencil'), shan=g.chapter!.shan;
     for(const flag of ['day-off','day-no','shot','bounty'])g.log.raise(flag);

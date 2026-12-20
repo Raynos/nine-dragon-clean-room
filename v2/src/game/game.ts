@@ -734,6 +734,10 @@ export class Game {
     this.speakLine(this.queue.shift());
   }
   private speakLine(l?:LineRef):void {
+    // The Courier can leave while the tape is playing. Check where Shan is when his reply would begin.
+    if (l === 'shan.radio2' && (this.saying?.id !== 'radio.square-b' || !this.chapter?.shan.canAnswerRadio())) {
+      l = this.queue.shift();
+    }
     this.saying = l ? words(l) : null;
     if (!this.saying) return;
     this.sayT = this.voice ? Math.max(1.5, this.voice(this.saying) + 0.35) : this.saying.secs;

@@ -63,8 +63,10 @@ export class Airwaves {
     if (!r || this.strength !== 5) return false;
     this.pending = null;
     const id = 'radio-' + r.district;
-    if (!this.has(r)) { this.g.log.raise(id); this.g.earn(8); }
+    const first = !this.has(r);
+    if (first) { this.g.log.raise(id); this.g.earn(8); }
     this.hear(r);
+    if (first && r.district === 'square' && !this.g.log.flag('shot')) this.g.bark('shan.radio2');
     this.g.say(`Inspection tape ${this.saved.length}/6 · ${r.title} · Saved to log`, 4);
     this.advance();
     return true;

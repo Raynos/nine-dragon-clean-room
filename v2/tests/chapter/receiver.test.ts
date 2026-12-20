@@ -50,6 +50,45 @@ describe('Inspection tapes', () => {
     expect(game.progress.save.coins).toBe(purse);
     expect(air.pending).toBeNull();
   });
+  it('plays Shan’s answer once just after Mei, when they are both at the radio', async () => {
+    const entry = await walk('first tape');
+    const at = { x: -88.9, y: 264, z: -34.5 };
+    const on = entry.city.streetAt(at)!;
+    const save = entry.game.kept();
+    save.spot = { on, at };
+
+    const listen = async (prior = save, afterMei?: (run: Awaited<ReturnType<typeof walk>>) => void) => {
+      const run = await walk('first tape', prior), { game, hand, tick, look } = run;
+      look.yaw = Math.PI;
+      tick(16);
+      game.hushStreet();
+      const heard: string[] = [];
+      game.on(e => {
+        if (e.type === 'line' && (e.words.id.startsWith('radio.square') || e.words.id === 'shan.radio2')) {
+          heard.push(e.words.id);
+          if (e.words.id === 'radio.square-b') afterMei?.(run);
+        }
+      });
+      const air = game.chapter!.signals, recorded = air.has(RECEIVERS[0]);
+      expect(game.prompt?.text).toBe(recorded ? 'Replay · Flat thirty-one' : 'Tune the rooftop set');
+      hand.tap('interact'); tick();
+      if (!recorded) {
+        air.tune(956);
+        expect(air.lock()).toBe(true);
+      }
+      tick(900);
+      return { game, heard };
+    };
+
+    const tape = ['radio.square', 'radio.square-b'];
+    const first = await listen();
+    expect(first.heard).toEqual([...tape, 'shan.radio2']);
+    const kept = read(write(first.game.kept()));
+    if (!kept || kept === 'newer') throw Error('lost rooftop checkpoint');
+    expect((await listen({ ...kept.save, spot: { on, at } })).heard).toEqual(tape);
+    expect((await listen(save, ({ game, hero }) => hero.teleport(game.at('dragon-gate-square:spawn')))).heard).toEqual(tape);
+    expect((await listen(save, ({ game }) => game.log.raise('shot'))).heard).toEqual(tape);
+  }, 30000);
   it('can reach each working radio on foot and reads a different inspection', async () => {
     const { nav, game } = await walk('all radios');
     const air = game.chapter!.signals;
