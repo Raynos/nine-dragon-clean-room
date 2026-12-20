@@ -24,6 +24,8 @@ The [research appendix](VISUAL-RESEARCH.md) maps the graphics bible and all twel
 
 ## The first 40 metres
 
+The [Foundry decision log](FOUNDRY.md) tracks what changed in the streets, what stayed, and which asset versions to compare next.
+
 The [Covered Road realism plan](REALISM.md) applies the Tokyo comparison to this route. Start with Shan’s blue towel, runoff at the counter and the light from an arriving train. The plan records proposed experiments and the views that would justify keeping them.
 
 Use one continuous playable route through the real Square. Test desktop maximum first and capture the corresponding phone tier **in the same iteration**. Each step produces a small before/after comparison, a cost delta and a decision to retain, alter or drop the technique.

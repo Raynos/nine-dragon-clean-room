@@ -1,0 +1,18 @@
+{
+  "market-scale": {
+    "ref": "1c7fd26ab93c79f03983858b1f515899b5c8cc96",
+    "target": "west-market.wet-market-weighing-scale",
+    "member": "packs/ultra-west-market-weighing-scale-v2/weighing-scale-v2-runtime.zip!models/weighing-scale-mid.glb",
+    "sha256": "8aa783d19fb4b3893f5a1f9a7633cc39ee9af9be254e495d8df76f0e6e94e9f0",
+    "omit": [
+      6
+    ],
+    "rotateZ": {
+      "0": 66
+    },
+    "sizes": {
+      "4": 384
+    },
+    "detail": 96
+  }
+}

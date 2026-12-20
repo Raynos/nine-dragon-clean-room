@@ -5,7 +5,7 @@ import { streetSet } from '../look/ranges';
 import type { FishPump } from '../chapter/fish-pump';
 import type { Vec } from '../core/hook';
 import { SQUARE_Y } from '../ground/atlas';
-import { Geo, S, V3, xform } from '../look/geo';
+import { Geo, PY, S, V3, xform } from '../look/geo';
 import { abs, attribute, float, fract, length, min, mix, normalWorldGeometry, positionGeometry, sin, smoothstep, sqrt, step, uniform, vec3 } from '../look/tsl';
 import { BOATS, GLASS, TANKS } from '../places/stack/market';
 import { BOTH, JADE, LINEN, STEEL, workshopMetal } from './hoist';
@@ -14,6 +14,8 @@ import { legends } from './plates';
 import { ivy } from './yard';
 import { silkMaterial, silkPanels } from './silk';
 import { ring } from './ring';
+import { Prop, type Site } from './foundry';
+import scaleModel from './foundry/market-scale.ndp?url&no-inline';
 import { barrows, foodDeck, gate, textiles } from './trades';
 
 const PI = Math.PI, NIGHT = 0x202a2b, BRASS = 0xb49148, INK = 0x1e3035;
@@ -195,6 +197,28 @@ function aquarium(g: Geo, lit: Geo, phone: boolean) {
 }
 
 
+/** The scale sits on the existing worktop. The left bank faces the
+ * opposite way across the cut. Keep all six coarse dials in one draw. */
+function weighing(group: THREE.Group, paint: THREE.Material, phone: boolean) {
+  const g = new Geo(), sites: Site[] = [];
+  for (const [i,x] of BOATS.entries()) {
+    const y = -2 - (x + 20) * .2, d = x < -40 ? -1 : 1, z = 56 - 3.527 * d;
+    const u = 1.094 * (i % 2 ? -1 : 1), angle = d < 0 ? PI : 0;
+    sites.push([x + u*d, y + .9345, z + .039*d, angle, 1.84]);
+    g.at(x,y,z,angle);
+    g.hex(JADE).box(0.63, 0.099, 0.41, u, 0.98).cyl(0.199, 0.107, 0.611, 8, u, 1.018);
+    g.hex(BRASS).cyl(0.171, 0.388, 0.182, 10, u, 1.623);
+    g.hex(NIGHT).cyl(0.263, 0.263, 0.079, 14, u, 1.296, 0.172, 'z');
+    g.hex(LINEN).cyl(0.218, 0.218, 0.037, 14, u, 1.296, 0.24, 'z');
+    g.at(u, 1.296, 0.269, 0, 0, 0.369).hex(RED).box(0.026, 0.179, 0.044, 0, 0.062).pop();
+    g.pop();
+  }
+  const low = new THREE.Mesh(g.build(), paint);
+  low.name = 'West Market • scales at a distance';
+  group.add(low);
+  return new Prop(group, 'Wet market scales', scaleModel, sites, phone ? 9 : 14, low);
+}
+
 function catchOfTheDay(g: Geo, phone: boolean) {
   const scale = [0xb0c6b5, 0x74a2a1, 0xb6aaa1, 0xe6a576];
   for (const [i, x] of BOATS.entries()) {
@@ -203,7 +227,21 @@ function catchOfTheDay(g: Geo, phone: boolean) {
     // Tin tubs packed on ice. Over the counter a corrugated service
     // shutter, two curved rails and the monger's old green pan scale.
     g.hex(i % 2 ? JADE : STEEL).box(5.739, 1.41, 0.827, 0, 0.067);
-    g.hex(LINEN).box(5.747, 0.173, 0.85, 0, 0.848);
+    // Bake soft contact into the top only. The shutter shades the back
+    // edge and shorter shadows follow each tray and the feet of the scale.
+    g.hex(LINEN).box(5.747, .173, .85, 0, .848, 0, PY);
+    const start = g.vertexCount, cols = phone ? 52 : 86, rows = phone ? 8 : 12;
+    g.grid(cols, rows, (u, v, p) => p.set((u - .5) * 5.747, .9345, (.5 - v) * .85), 5.747, .85);
+    for (let j=0; j<=rows; j++) for (let c=0; c<=cols; c++) {
+      const px = (c / cols - .5) * 5.747, pz = (.5 - j / rows) * .85;
+      const slot = Math.max(-2, Math.min(2, Math.round(px / 1.094)));
+      const dial = slot === (i % 2 ? -1 : 1);
+      const dx = Math.max(0, Math.abs(px - slot * 1.094) - (dial ? .218 : .407));
+      const dz = Math.max(0, Math.abs(pz - (dial ? .02 : 0)) - (dial ? .166 : .282));
+      const shade = 1 - .6 * Math.exp(-(dx*dx + dz*dz) * 68) - .28 * Math.exp(-Math.max(0, pz + .35) * 9);
+      const at = 4 * (start + j*(cols+1) + c);
+      for (let channel=0; channel<3; channel++) g.col[at+channel] *= shade;
+    }
     g.hex(NIGHT).box(5.641, 3.147, 0.069, 0, 2.427, -0.393);
     for (let k = 0; k < 15; k++)
       g.hex(k % 4 ? 0x49716e : 0x3a615d).box(5.577, 0.177, 0.076, 0, 1.053 + 0.201 * k, -0.341);
@@ -222,11 +260,6 @@ function catchOfTheDay(g: Geo, phone: boolean) {
     for (let k = -2; k < 3; k++) {
       const u = 1.094 * k;
       if (k === (i % 2 ? -1 : 1)) {
-        g.hex(JADE).box(0.63, 0.099, 0.41, u, 0.98).cyl(0.199, 0.107, 0.611, 8, u, 1.018);
-        g.hex(BRASS).cyl(0.171, 0.388, 0.182, 10, u, 1.623);
-        g.hex(NIGHT).cyl(0.263, 0.263, 0.079, 14, u, 1.296, 0.172, 'z');
-        g.hex(LINEN).cyl(0.218, 0.218, 0.037, 14, u, 1.296, 0.24, 'z');
-        g.at(u, 1.296, 0.269, 0, 0, 0.369).hex(RED).box(0.026, 0.179, 0.044, 0, 0.062).pop();
         continue;
       }
       g.hex(STEEL).box(0.991, 0.128, 0.783, u, 0.971);
@@ -268,6 +301,7 @@ export class Market {
   readonly group = new THREE.Group();
   private readonly lamp = lights();
   private readonly pump: Aerator;
+  private readonly scales: Prop;
   private readonly school: THREE.Mesh;
   private readonly jets: THREE.Mesh;
   private readonly sections: THREE.Mesh[] = [];
@@ -288,6 +322,7 @@ export class Market {
     const covers = streetSet(cloth.build(), silkMaterial(this.lamp.t, phone));
     this.sections.push(covers);
     this.group.add(covers);
+    this.scales = weighing(this.group, paint, phone);
     this.pump = new Aerator(paint, phone);
     this.group.add(this.pump.group);
     this.school = schools(phone, this.lamp);
@@ -309,8 +344,11 @@ export class Market {
     scene.add(this.group);
   }
 
+  detachDetails(): void { this.scales.release(); }
+
   update(eye: Vec, seconds: number, rescued = false, blinds = 0, pump?: FishPump['state'] | null) {
     this.local.set(eye.x, eye.y - SQUARE_Y, eye.z);
+    this.scales.update(this.local, seconds);
     const reach = this.phone ? 43 : 62;
     this.group.visible = this.sections.reduce((any, section) => {
       section.visible = section.geometry.boundingBox!.distanceToPoint(this.local) < reach;
