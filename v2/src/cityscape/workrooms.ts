@@ -5,7 +5,7 @@ import { Geo, S, NX, NY, NZ, PX, V3, xform } from '../look/geo';
 import type { Look } from '../look';
 import type { KitChunk } from '../look/kit';
 import { rng, type Rng } from '../look/rng';
-import { fitting, manifold, type Fitting } from './wall-fittings';
+import { fitting, manifold, pantry, type Fitting } from './wall-fittings';
 
 const STEEL = 0x5c6464, IRON = 0x383933, DARK = 0x181e20, WOOD = 0x734627, PAPER = 0xe8cca3;
 const CREAM = 0xd2c195, OXIDE = 0x903d28, JADE = 0x276654, BRASS = 0xb48639;
@@ -198,7 +198,7 @@ function television(g:Geo,r:Rng,w:number,phone:boolean) {
   }
 }
 
-type Trade = Fitting | 'tea' | 'station' | 'lockers' | 'freight' | 'rest' | 'freight-door' | 'radio';
+type Trade = Fitting | 'tea' | 'station' | 'lockers' | 'freight' | 'rest' | 'freight-door' | 'radio' | 'pantry' | 'family';
 type Lease = readonly [x:number,y:number,z:number,trade:Trade,board?:string];
 // A centre lies on the surveyed wall and is independent of its paint.
 // Keep the mechanic's upstairs shutter, the open room behind the station
@@ -230,11 +230,15 @@ export const WORKROOMS: readonly Lease[] = [
   [86,-20,70,'pump','transformer'], [77,-20,62,'winch'], [77,-20,78,'freight-door'],
   // Upper ward. Cloth screens and sidelight over the alley bunks.
   [0,-30,-31,'rest'], [18,-30,-36,'bunks','tolet'], [6,-30,-44,'rest'],
+  [-14,-30,-41,'pantry'], [-14,-30,-31,'pantry'], [-26.5,-30,-28,'rest'],
+  [-7,-30,-38,'rest','hot-soup'], [-7,-30,-34,'pantry'],
   [56,-20,-30,'rest','laundry'], [72,-20,-30,'pump'], [65.5,-20,-20,'lockers'],
   [86,-20,2,'bunks','tolet'], [78,-20,-6,'rest'], [78,-20,10,'bunks'],
   // Vein. Keep the three pressure valves and the stair into the family
   // crawlway unobstructed. All of these fittings are behind the machines.
   [-72,-44,43,'pump'], [-54,-44,47,'heat'], [-59.5,-44,34,'lockers'], [-63,-44,52,'pump','oil'],
+  [-50,-37,-36,'bunks'], [-50,-37,-26,'rest'], [-47,-37,-23,'lockers'],
+  [-37,-37,-23,'tea'], [-42,-37,-39,'family'],
   [78,-60,52.5,'pump'], [70,-60,44,'winch'], [75,-60,61,'pump'],
   [10,-60,79,'heat'], [28,-60,79,'heat'], [19,-60,88,'freight-door','gas'],
   [32,-60,42,'heat','dragon-vein'], [3,-60,64,'winch'], [35,-60,64,'pump'],
@@ -266,6 +270,20 @@ export interface Wall {
 export function workroom(g:Geo,look:Look,chunk:KitChunk,wall:Wall,lease:Lease,seed:number) {
   const {x,y,z,width:w,yaw,h}=wall, phone=look.tier.name==='phone',r=rng(seed);
   const [,,,trade,board]=lease;
+  if (trade==='pantry'||trade==='family') {
+    // The borrowed-heat tap and its awning occupy the central bay.
+    const n=trade==='family'?3:Math.round(w/6), dx=w/n;
+    for (let i=0;i<n;i++) {
+      if (trade==='family' && i===1) continue;
+      g.at((i+.5)*dx-w*.5,0,0);
+      if (i===0 && n>1) {
+        g.at(0,1.179,0);glass(g,r,dx-.791,1.526,phone,true);g.pop();
+        hood(g,dx-.567,3.182,JADE);
+      } else pantry(g,r,dx-.638,phone);
+      g.pop();
+    }
+    return;
+  }
   const special=trade==='ice'||trade==='heat'||trade==='pump'||trade==='winch'||trade==='bunks';
   const closed=trade==='freight-door', industrial=special||closed||trade==='freight'||trade==='lockers';
   const n=Math.max(1,Math.round(w/(special?5.96:industrial?5.24:4.83))),span=w/n;
@@ -382,7 +400,7 @@ export function stairBank(g:Geo, bank:Bank, phone:boolean) {
     g.pop();
     if(backing) {
       g.hex(DARK).surf(S.rubber).box(w-.315,.764,.047,0,2.79,.029,NZ);
-      for (let i=0;i<5;i++) g.hex(STEEL).surf(S.paintedMetal)
+      for (let i=0;i<5;i++) g.hex(0x4f4d42).surf(S.timber)
         .box(w-.326,.069,.062,0,2.505+i*.148,.073,END);
     } else {
       if (h>4.5) {

@@ -8,6 +8,76 @@ const IRON=0x333531, INK=0x171c1f, MOSS=0x296656, YELLOW=0xcd9033, COPPER=0x9e54
 const TIN=0xb8b5a4, TILE=0x548782, PAPER=0xe8d3a7, DARK=0x293f44, WINE=0x902d21, STEEL=0x77786d;
 const BOTH=[-1,1], END=NX|PX|NZ, TAU=2*Math.PI;
 
+// A cook's hatch. The wall recess hides the back of the bowls, so only
+// the front half and the worn ring around each rim need a surface.
+export function pantry(g:Geo,r:Rng,w:number,phone:boolean) {
+  const timber = r.pick([0x693831,0x775236,0x4f5747]);
+  const jars = r.pick([0xb2814a,0x885541,0x316160]);
+  g.hex(INK).surf(S.rubber).box(w,1.994,.064,0,1.97,.029,NZ);
+  for(const s of BOTH) {
+    g.hex(timber).surf(S.timber).box(.136,2.169,.153,s*(w*.5-.059),1.964,.084,NZ);
+    g.hex(TILE).surf(S.tile).box(w*.486,.545,.086,s*w*.246,.663,.048,NZ);
+    g.hex(IRON).surf(S.paintedMetal).box(.169,.046,.047,s*.224,.814,.114,NZ);
+  }
+  for (const y of [.974,1.548,2.203,2.956]) {
+    g.hex(timber).surf(S.timber).box(w+.077,.095,.18,0,y,.091,NZ);
+    g.hex(COPPER).surf(S.bareMetal).box(w+.079,.027,.018,0,y-.022,.179,END);
+  }
+  const cols=Math.max(3,Math.floor((w-.434)/.456)),step=(w-.434)/cols;
+  const sign=r.chance(.5)?1:-1, panel=w*r.range(.176,.314);
+  for(let i=0;i<cols;i++) {
+    const x=(i+.5-cols/2)*step;
+    if (x*sign+.191>w*.5-panel-.137) continue;
+    const count=r.int(2,5);
+    if(i%4!==2) {
+      const glaze=r.pick([PAPER,0xd6d4c0,0x729995,0xe3cca4]);
+      for(let j=0;j<count;j++) {
+        const y=1.015+j*.076;
+        g.hex(glaze).surf(S.tile).grid(phone?4:7,1,(u,v,p)=>{
+          const angle=(u-.5)*Math.PI;
+          p.set(x+.183*(.48+.52*v)*Math.sin(angle),y+v*.132,.071+(.067+v*.037)*Math.cos(angle));
+        },.473,.134);
+        g.hex(glaze===PAPER?TILE:PAPER).rectZ(x-.146,y+.104,x+.146,y+.121,.178);
+      }
+    }
+    if(i%4===2||r.chance(.71)) {
+      const base=i%4===2?1.024:1.595,h=r.range(.217,.344);
+      g.hex(jars).surf(S.tile).grid(phone?4:7,2,(u,v,p)=>{
+        const a=(u-.5)*Math.PI;
+        p.set(x+(.127+.045*Math.sin(Math.PI*v))*Math.sin(a),base+h*v,.074+.089*Math.cos(a));
+      },.461,h);
+      g.hex(timber).surf(S.timber).box(.287,.048,.099,x,base+h,.116,NZ);
+      g.hex(PAPER).surf(S.paper).rectZ(x-.062,base+.056,x+.062,base+.175,.169);
+      g.hex(WINE).rectZ(x-.019,base+.073,x+.019,base+.151,.173);
+    }
+    if(i%3===1) {
+      g.hex(COPPER).surf(S.timber).box(.362,.267,.107,x,2.377,.12,NZ);
+      for(const h of [2.287,2.394,2.492])g.hex(timber).box(.374,.032,.116,x,h,.121,END);
+    } else if (i%3===0) {
+      // Enamel chopstick pot and bamboo ends above the stock.
+      g.hex(i%2?WINE:0x465d9e).surf(S.tile).box(.184,.218,.114,x,2.355,.121,NZ);
+      g.hex(PAPER).box(.198,.022,.127,x,2.449,.123,END);
+      for (let k=-2;k<=2;k++) g.hex(k===1?COPPER:0xc5945b).surf(S.timber)
+        .tube([V3(x+.023*k,2.43,.111),V3(x+.073*k,2.704+.041*(k%2),.127)],.012,4);
+    } else if (!phone) {
+      g.hex(0xa84d2f).surf(S.paintedMetal).box(.192,.461,.116,x,2.477,.118,NZ);
+      g.hex(TIN).box(.176,.117,.109,x,2.739,.117,NZ);
+      for(const a of [2.289,2.683])g.hex(PAPER).box(.202,.036,.118,x,a,.122,END);
+      g.hex(STEEL).tube([V3(x+.072,2.646,.11),V3(x+.169,2.631,.11),
+        V3(x+.154,2.461,.11),V3(x+.058,2.439,.11)],.017,4);
+    }
+  }
+  // Sliding screens hide part of the stock. A small strip light hangs
+  // below the hood, high enough to leave the service corridor open.
+  const x=(w*.5-panel*.5-.137)*sign;
+  g.hex(MOSS).surf(S.paintedMetal).box(panel,1.803,.027,x,1.956,.161,NZ);
+  g.hex(TIN).surf(S.bareMetal).box(.054,.275,.019,x-sign*panel*.413,1.73,.18,NZ);
+  for(let j=0;j<4;j++)g.hex(INK).rectZ(x-panel*.366,2.38+j*.072,x+panel*.366,2.41+j*.072,.179);
+  g.hex(IRON).box(w+.192,.189,.496,0,3.119,.217,NZ);
+  g.surf(S.emissive).color(1.698,1.016,.489).box(1.262,.042,.088,0,3.012,.381,NZ);
+  g.surf(S.concrete);
+}
+
 function cold(g:Geo,w:number,phone:boolean) {
   g.hex(INK).surf(S.rubber).box(w,2.84,.043,0,1.794,.033,NZ);
   for (const d of BOTH) {
