@@ -1,8 +1,8 @@
 // Four of the full screens, and what the pause is for: who the Courier is by now, what they have, what they can do, what
 // has been, and the settings. The frame round them is ui/screen.ts; the map is its own.
 import { SKILLS } from '../combat/skills';
-import { expectedTier, heroHp, levelScale, tierMul } from '../combat/balance';
-import { isRanged, RULES, WEAPONS, WEAPON_ORDER, weaponAt, weaponLevel, type WeaponId } from '../combat/data';
+import { heroHp } from '../combat/balance';
+import { RULES, WEAPONS, WEAPON_ORDER, weaponAt, weaponLevel, type WeaponId } from '../combat/data';
 import { keyName } from '../core/keys';
 import type { Item, Quest } from '../quests/types';
 import { deed, ICONS, picture, type DeedId, type PictureId } from '../ui/icons';
@@ -10,15 +10,17 @@ import { addScreen, closeScreen, openScreen } from '../ui/screen';
 import { settings, settingsIn, type SettingsSheet } from '../ui/settings';
 import { skillsOf, type Skilled } from './desk-hud';
 import type { Game } from './game';
-import { actions, byId, card, claimSheet, gridSheet, slotsSheet, sorted } from './bag';
+import { actions, bagFilters, byId, card, claimSheet, gridSheet, slotsSheet, sorted, type Filter } from './bag';
 import { bestiarySheet } from './bestiary-sheet';
 import type { Pane } from './portrait';
-import { newGear, wornOf, type Gear } from './items';
+import { newGear, perkOf, ROOM, slotOf, titleOf, type Gear } from './items';
 import { EDGE, NEXT, TOP_LEVEL, type ProgressSave } from './progress';
 import { LINING, POCKET } from './shop';
 import { STORY, wages } from './story';
 import { replay, retell, streetLog } from '../chapter/ledger';
+import { blow, totals } from './loadout';
 import './screens.css';
+import './outfit.css';
 import { bookSheet, leaf, masthead } from './delivery-book';
 
 /** what the screens ask of the game beside its facts */
@@ -45,9 +47,6 @@ const ARMS: Record<WeaponId, { icon: PictureId; what: string; keys: () => string
   firework: { icon: 'crossbow', what: 'Lob a shell into a group. Aim until the shell charges for a wider blast.', keys: rangedKey, thumb: 'Tap Swap ranged with a ranged weapon drawn' },
   'rail-rifle': { icon: 'visor-bow', what: 'Pick off distant targets. A charged shot can hit two foes in line.', keys: rangedKey, thumb: 'Tap Swap ranged with a ranged weapon drawn' },
 };
-const tierOf = (p: ProgressSave, worn: number): number => expectedTier(p.level) + p.edge * EDGE.tier + worn;
-/** what one plain blow of it takes off a foe, about */
-const blow = (id: WeaponId, p: ProgressSave, gear: Gear): number => { const w = wornOf(gear, p.level); return Math.round(WEAPONS[id].base * tierMul(tierOf(p, isRanged(id) ? w.bow : w.blade)) * levelScale(p.level)); };
 /** what a level gives, in words */
 export const gives = (level: number, stack = false): string => {
   const arm = weaponAt(level, stack), health = level > 1 ? `+${heroHp(level) - heroHp(level - 1)} health, harder cuts` : '';
@@ -63,8 +62,18 @@ export function characterSheet(p: ProgressSave, drawn: WeaponId, thumbs: boolean
     const hit = w.kind === 'ranged' ? id === 'crossbow' ? 'A bolt' : 'A shot' : 'A cut';
     return `<li class="${got ? '' : 'later'}">${picture(a.icon)}<div><h4>${w.name} <b lang="zh-Hant">${w.zh}</b></h4><p>${a.what}</p><small>${got ? `${hit} takes ${blow(id, p, gear)}. ${thumbs ? a.thumb : a.keys()}.` : `Yours at level ${unlock}`}</small></div>${id === drawn ? '<em>In hand</em>' : ''}</li>`;
   }).join('');
-  return `<section class="who"><div class="level"><b>Level ${p.level}</b><span>${need ? `${p.xp} of ${need} XP to level ${p.level + 1}` : 'The top, for now'}</span></div><div class="xp"><i style="width:${share}%"></i></div>
-      <dl><div><dt>Health</dt><dd>${heroHp(p.level) + p.lining * LINING + wornOf(gear, p.level).health}</dd></div><div><dt>A cut</dt><dd>${blow('jian', p, gear)}</dd></div><div><dt>Coins</dt><dd>${p.coins}</dd></div></dl></section>
+  const t = totals(p,gear);
+  const perks = Object.values(gear.worn).filter(item=>item&&perkOf(item)).map(item=>
+    `<li><b>${titleOf(item)}</b> · ${perkOf(item)}</li>`).join('');
+  const standing = need ? `${p.xp} of ${need} XP to level ${p.level+1}` :
+    p.bankedXp ? `Level cap &nbsp;·&nbsp; ${p.bankedXp} XP banked` : 'Level cap';
+  return `<section class="who">
+      <div class="record">Nine Dragon Couriers <span lang="zh-Hant">信差</span></div>
+      <div class="level"><b>Level ${p.level}</b><span>${standing}</span></div><div class="xp"><i style="width:${share}%"></i></div>
+      <dl><div><dt>Max health</dt><dd>${t.health}</dd></div><div><dt>Vibro-jian</dt><dd>${t.blade}</dd></div><div><dt>Crossbow</dt><dd>${t.bow}</dd></div>
+        <div><dt>Critical chance</dt><dd>${t.critical}%</dd></div><div><dt>Stamina / hit</dt><dd>${t.breath}</dd></div><div><dt>Coins</dt><dd>${p.coins}</dd></div></dl>
+      ${perks?`<ul class="wear-perks">${perks}</ul>`:''}
+    </section>
     <section><h3>Weapons</h3><ul class="arms">${arms}</ul></section>
     <section><h3>What each level gives</h3><ol class="ranks">${levels}</ol></section>`;
 }
@@ -83,11 +92,20 @@ const parcel = (g: Game): PictureId | null => {
   if (!done.includes('the-plumb-line') && (on['the-plumb-line'] ?? 0) < 2) return 'parcel';
   return done.includes('the-plumb-line') && !done.includes('everyone-looks-up') && (on['everyone-looks-up'] ?? 0) < 4 ? 'line' : null;
 };
-export function bagSheet(g: Game, picked: number | null = null, confirming = false): string {
+const stand = () => `<div class="stand" aria-label="The Courier. Drag to turn them"><span class="turn-hint" aria-hidden="true">↔ &nbsp; Drag to turn</span></div>`;
+function delivery(g: Game): [string,string] {
+  const { log } = g;
+  if (log.flag('order-broadcast') || log.isDone('forty-thousand')) return ['Ma’s order', 'Broadcast from the last train. The city heard every word.'];
+  if (log.flag('order-copied')) return ['Copy of Ma’s order', 'Ling made a copy. Get it to the train transmitter.'];
+  if (log.flag('ma-confessed')) return ['The open case', 'Ma opened the cuff. Keep the order safe while Ling copies it.'];
+  if (log.flag('shot')) return ['The case', 'Locked to your pulse. It burns the contents if your heart stops.'];
+  return ['The case', 'Hand delivery to Qiao. Get a signature.'];
+}
+export function bagSheet(g: Game, picked: number | null = null, confirming = false, filter: Filter = 'all'): string {
   const p = g.progress.save, { gear } = g.save, post = parcel(g), on = byId(gear, picked);
   const slot = (pic: PictureId, name: string, what: string, count = ''): string => `<li>${picture(pic)}<div><h4>${name}${count ? ` <b>${count}</b>` : ''}</h4><p>${what}</p></div></li>`;
   const carried = [
-    ...(g.chapter ? [slot('parcel', 'The case', g.log.flag('shot') ? 'Locked to your pulse. It burns the contents if your heart stops.' : 'Hand delivery to Qiao. Get a signature.')]
+    ...(g.chapter ? [slot('parcel', ...delivery(g))]
       : post === 'parcel' ? [slot('parcel', 'A parcel', 'For Chief Engineer Ma. By hand.')] : post ? [slot('line', 'Ma’s plumb line', 'Hang it over the rim of the square.')] : []),
     ...g.log.save.carry.map((i) => slot(...CARRIED[i])),
   ], own = [
@@ -95,12 +113,18 @@ export function bagSheet(g: Game, picked: number | null = null, confirming = fal
     p.lining ? slot('lining', 'Quilted lining', `Sewn into your coat: +${p.lining * LINING} health.`) : '',
     p.buns ? slot('bun', 'Hot bun', 'If you fall in a fight, it gets you up where you are.', `${p.buns} of ${POCKET}`) : '',
   ].filter(Boolean);
-  return `<div class="stand" aria-label="The Courier. Drag to turn them"></div>${slotsSheet(gear, p.level)}
-    <div class="pack"><header class="purse"><span>${picture('coins')}<b>${coins(p.coins)}</b></span>${gear.parts ? `<span>${picture('parts')}<b>${gear.parts} parts</b></span>` : ''}</header>
-      ${claimSheet(gear, p.level, picked)}
-      ${gear.bag.length ? gridSheet(gear, p.level, picked) : '<p class="empty">Nothing found yet. What a foe leaves behind goes in here, and what is better than yours has an arrow up.</p>'}
-      ${carried.length ? `<section><h3>To deliver</h3><ul class="things">${carried.join('')}</ul></section>` : ''}${own.length ? `<section><h3>Your own</h3><ul class="things">${own.join('')}</ul></section>` : ''}</div>
-    <div class="side">${on ? card(on, gear, p.level, actions(on, gear, confirming)) : ''}</div>`;
+  const weapon = g.fight.fighter.weapon.id;
+  const items = gear.bag.length ? bagFilters(filter) + gridSheet(gear,p.level,picked,filter,p,weapon)
+    : '<p class="empty">Your bag is empty. Check a workshop or pick up gear after a fight.</p>';
+  const details = on ? card(on, gear, p.level, actions(on,gear,confirming), p, weapon) :
+    '<div class="no-pick"><b>Equipment</b><p>Select a piece of gear to see how it changes your stats.</p></div>';
+  return `${stand()}${slotsSheet(gear,p.level,picked)}
+    <div class="pack">
+      <div class="purse"><span>${picture('coins')}<b>${coins(p.coins)}</b></span><span>${picture('parts')}<b>${gear.parts} parts</b></span></div>
+      <div class="capacity"><b>Bag</b><span>${gear.bag.length} / ${ROOM}</span></div>
+      ${claimSheet(gear,p.level,picked,p,weapon)}${items}
+      ${carried.length ? `<section><h3>${g.chapter ? 'Delivery record' : 'To deliver'}</h3><ul class="things">${carried.join('')}</ul></section>` : ''}${own.length ? `<section><h3>Your own</h3><ul class="things">${own.join('')}</ul></section>` : ''}</div>
+    <div class="side">${details}</div>`;
 }
 
 // ---------------------------------------------------------------- what they can do
@@ -178,7 +202,7 @@ export function gameScreens(g: Game, desk: Desk): void {
     open(body) {
       body.classList.add('world');
       const fighter = g.fight.fighter;
-      body.innerHTML = `<div class="stand" aria-label="The Courier. Drag to turn them"></div>${slotsSheet(g.save.gear, g.progress.save.level)}<div class="facts">${characterSheet(g.progress.save, fighter.weapon.id, touch(), g.save.gear, fighter.stackKit)}</div>`;
+      body.innerHTML = `${stand()}${slotsSheet(g.save.gear, g.progress.save.level)}<div class="facts">${characterSheet(g.progress.save, fighter.weapon.id, touch(), g.save.gear, fighter.stackKit)}</div>`;
       body.querySelector('.slots')!.addEventListener('click', (e) => { const b = (e.target as Element).closest<HTMLElement>('[data-thing]'); if (b) { look = Number(b.dataset.thing); openScreen('bag'); } });
       standing(body);
     },
@@ -191,15 +215,33 @@ export function gameScreens(g: Game, desk: Desk): void {
       body.classList.add('world');
       const { gear } = g.save;
       let confirming = false;
-      const first = (): number | null => gear.claimBox[0]?.id ?? sorted(gear, g.progress.save.level)[0]?.id ?? null;
-      look ??= first();
-      const draw = (): void => { const top = body.querySelector('.pack')?.scrollTop ?? 0; body.innerHTML = bagSheet(g, look, confirming); body.querySelector('.pack')!.scrollTop = top; standing(body); };
+      let filter: Filter = 'all', tapped: number|null = null;
+      const first = (): number | null => gear.claimBox.find(i=>filter==='all'||filter===slotOf(i))?.id
+        ?? sorted(gear,g.progress.save.level).find(i=>filter==='all'||filter===slotOf(i))?.id
+        ?? (filter==='all' ? Object.values(gear.worn)[0]?.id : gear.worn[filter]?.id) ?? null;
+      if (!byId(gear,look)) look=first();
+      const draw = (): void => {
+        const top = body.querySelector('.pack')?.scrollTop ?? 0;
+        body.innerHTML = bagSheet(g,look,confirming,filter);
+        body.querySelector('.pack')!.scrollTop=top;
+        standing(body);
+      };
       const wear = (id: number): void => { if (g.wear(id)) draw(); };
       draw();
       // (a second tap on the same thing puts it on, as in every other bag there is)
       body.addEventListener('click', (e) => {
         const t = (e.target as Element).closest<HTMLElement>('button');
+        if (t?.dataset.filter) {
+          filter = t.dataset.filter as Filter;
+          tapped = null;
+          confirming = false;
+          look = first();
+          draw();
+          if (!touch()) body.querySelector<HTMLElement>('[data-filter][aria-pressed="true"]')?.focus({preventScroll:true});
+          return;
+        }
         if (look !== null && t?.dataset.do) {
+          tapped = null;
           if (t.dataset.do === 'ask-recycle') { confirming = true; draw(); return; }
           const selected = look;
           if (t.dataset.do === 'recycle' && confirming && g.recycle(selected)) look = first();
@@ -212,8 +254,9 @@ export function gameScreens(g: Game, desk: Desk): void {
         if (!t?.dataset.thing) return;
         confirming = false;
         const id = Number(t.dataset.thing);
-        if (id === look && gear.bag.some((i) => i.id === id)) { wear(id); return; }
-        look = id; draw();
+        if (tapped === id && id === look && gear.bag.some(i => i.id === id)) { tapped=null; wear(id); return; }
+        if (t.closest('.slots, .claims') && filter!=='all' && slotOf(byId(gear,id)!)!==filter) filter='all';
+        tapped = id; look = id; draw();
         if (!touch()) body.querySelector<HTMLElement>(`[data-thing="${id}"]`)?.focus();
       });
     },
