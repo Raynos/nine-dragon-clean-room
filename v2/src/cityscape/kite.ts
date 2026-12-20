@@ -5,6 +5,7 @@ import type { Vec } from '../core/hook';
 import type { Kite } from '../chapter/kite';
 import { KITE } from '../places/stack/kite';
 import { Fittings as Geo, lettering, metalwork } from './fixtures';
+import { workshopMetal } from './hoist';
 
 const ink = 0x172629, satin = 0xbb261b, brass = 0xcb923c, stone = 0xb8ab86;
 const paper = 0xf4da9c, leaf = 0x11655a, wood = 0x75351c;
@@ -144,24 +145,52 @@ function deck() {
 }
 
 function reel() {
-  const g = new Geo(), {x,y,z}=KITE.line, obj=new T.Group();
-  for(const s of [-1,1]) {
-    g.hex(ink).box(.19,.98,.24,.258*s,.49);
-    g.hex(stone).box(.26,.09,.72,.258*s,.054);
-    g.hex(brass).drum(.303,.303,.06,20,.27*s,1.09,0,'x');
-    g.hex(ink).drum(.085,.085,.126,10,.3*s,1.09,0,'x');
+  const g = new Geo(), drum = new Geo(), {x,y,z}=KITE.line, obj=new T.Group();
+  const worn = 0xc88653, steel = 0x404449;
+  for (const s of [-1, 1]) {
+    const a = s * .308;
+    g.hex(steel).box(.16,.088,.74,a,.059);
+    g.hex(worn).box(.147,.021,.719,a,.103);
+    for (const d of [-1, 1]) {
+      g.hex(ink).drum(.034,.03,.032,6,a,.129,d*.309);
+      g.hex(leaf).at(a,.597,d*.129,0,-d*.234).box(.09,1.042,.102).pop();
+    }
+    for (const h of [.24,.35,.75]) g.hex(steel).box(.077,.04,.59-h*.48,a,h);
+    g.hex(ink).drum(.098,.098,.1,20,a,1.09,0,'x');
+    // Brass tyre, narrow enamel spokes and hammered pins instead of
+    // opaque cheeks so the player can see the line pulling off the hub.
+    drum.at(.241*s,0,0,0,0,-Math.PI/2);
+    drum.hex(brass).lathe([[.247,-.02],[.27,-.02],[.278,-.012],[.278,.012],[.27,.02],[.247,.02],[.247,-.02]],32);
+    drum.hex(ink).drum(.122,.122,.047,20);
+    for (let i=0; i<8; i++) {
+      drum.at(0,0,0,i*Math.PI/4);
+      drum.hex(i===0 ? satin : leaf).box(.144,.029,.036,.183);
+      drum.hex(paper).box(.038,.031,.019,.21);
+      drum.hex(steel).drum(.009,.009,.048,6,.263);
+      drum.pop();
+    }
+    drum.pop();
+    drum.hex(brass).drum(.069,.069,.151,20,s*.316,0,0,'x');
+    drum.hex(steel).drum(.048,.048,.023,6,s*.393,0,0,'x');
   }
-  g.hex(satin).drum(.21,.21,.53,20,0,1.09,0,'x');
-  for(let j=-5;j<=5;j++)g.hex(j%2 ? brass : 0xcc5026).drum(.219,.219,.014,20,j*.042,1.09,0,'x');
-  g.hex(wood).box(.08,.51,.08,.358,.88,0);
-  g.hex(brass).drum(.066,.066,.28,10,.495,.65,0,'x');
+  g.hex(wood).box(.58,.101,.181,0,.31);
+  g.hex(steel).box(.62,.04,.144,0,.71);
+  drum.hex(satin).drum(.144,.144,.455,28,0,0,0,'x');
+  for (let i=-12;i<=12;i++) drum.hex(i%5 ? (i%2 ? 0xb63d28 : 0xcb4a1f) : 0xedbc6e)
+    .drum(.148,.151,.015,24,i*.0178,0,0,'x',false);
+  drum.hex(brass).box(.036,.34,.058,.374,-.155);
+  drum.hex(steel).drum(.029,.029,.211,12,.466,-.307,0,'x');
+  drum.hex(wood).drum(.044,.039,.161,12,.48,-.307,0,'x');
+  for (const u of [.409,.554]) drum.hex(brass).drum(.046,.046,.012,12,u,-.307,0,'x');
   const pad = KITE.roof;
   g.hex(brass).drum(.55,.56,.05,28,pad.x-x,.034,pad.z-z);
   g.hex(leaf).drum(.512,.512,.055,28,pad.x-x,.042,pad.z-z);
   const mark=plaque('取 景',.73,.365);
   mark.rotation.x = -Math.PI/2; mark.rotation.z = Math.PI;
-  obj.add(build(g),P(mark,pad.x-x,.075,pad.z-z));
-  obj.position.set(x,y,z);return obj;
+  const finish=workshopMetal(), axis=new T.Mesh(drum.build(),finish);
+  axis.position.y=1.09;
+  obj.add(new T.Mesh(g.build(),finish),axis,P(mark,pad.x-x,.075,pad.z-z));
+  obj.position.set(x,y,z); return {obj,axis};
 }
 
 export class WindLine {
@@ -169,20 +198,26 @@ export class WindLine {
   private canopy = deck();
   private winch = reel();
   private wing = swallow('#ce2916');
-  private cord = new T.Mesh(new T.CylinderGeometry(.018,.013,1,6),new T.MeshBasicMaterial({color:0xffbc78}));
+  private cord = new T.InstancedMesh(new T.CylinderGeometry(.014,.014,1,5,1,true),new T.MeshBasicMaterial({color:0xffbc78}),12);
+  private first=V(0,0,0);
+  private last=V(0,0,0);
+  private delta=V(0,0,0);
+  private trim=-1;
+  private angle=0;
+  private lastTime=0;
   private stream = new T.InstancedMesh(new T.BoxGeometry(.07,.8,.021),new T.MeshBasicMaterial(),84);
   private stub = new T.Object3D();
   private unit=V(0,1,0);
   constructor(scene:T.Scene,private readonly activity:Kite) {
     this.wing.scale.setScalar(2.6);
-    this.stream.frustumCulled=false;
+    this.stream.frustumCulled=this.cord.frustumCulled=false;
     for(let i=0;i<84;i++) this.stream.setColorAt(i,new T.Color([paper,0xfa6131,0xda3620][i%3]));
-    scene.add(this.stall.obj,this.canopy,this.wing,this.winch,this.cord,this.stream);
+    scene.add(this.stall.obj,this.canopy,this.wing,this.winch.obj,this.cord,this.stream);
   }
   draw(eye:Vec, seconds:number) {
     const {stall:{obj,scale,left,right,blocks},canopy,wing,winch,cord,stream,stub}=this;
     obj.visible=close(KITE.rack,eye,42); canopy.visible=close(KITE.canopy,eye,51);
-    wing.visible=winch.visible=cord.visible=close(KITE.line,eye,56);
+    wing.visible=winch.obj.visible=cord.visible=close(KITE.line,eye,56);
     stream.visible=Math.hypot(eye.x-KITE.canopy.x,eye.z-KITE.canopy.z)<64 && eye.y>KITE.canopy.y-20;
     if(!obj.visible&&!canopy.visible&&!wing.visible&&!stream.visible) return;
     const s = this.activity.state;
@@ -208,11 +243,32 @@ export class WindLine {
       stream.instanceMatrix.needsUpdate=true;
     }
     if (wing.visible) {
-      const t=seconds*.74;
+      const t=seconds*.74, {first,last,delta}=this;
+      const dt = Math.max(0,seconds-this.lastTime);
+      this.lastTime=seconds;
+      if(this.trim!==s.trim) {
+        // One third of a turn moves the handle to the next wind stop.
+        this.angle=(s.trim-1)*Math.PI*2/3;
+        this.trim=s.trim;
+      }
+      winch.axis.rotation.x+=(this.angle-winch.axis.rotation.x)*(1-Math.exp(-7*dt));
       wing.position.set(68+Math.sin(t)*2,KITE.line.y+8+s.trim*2+Math.sin(t*3)*.47,-43.3+2*Math.cos(.53*t));
       wing.rotation.set(.21+.13*Math.sin(t),Math.PI-.38,.34*Math.cos(t*1.9));
-      const origin=V(KITE.line.x,KITE.line.y+1.23,KITE.line.z), delta=wing.position.clone().sub(origin);
-      cord.position.lerpVectors(wing.position,origin,.5); cord.scale.y=delta.length(); cord.quaternion.setFromUnitVectors(this.unit,delta.normalize());
+      first.set(KITE.line.x,KITE.line.y+1.237,KITE.line.z);
+      last.copy(first);
+      for(let j=0;j<cord.count;j++) {
+        const u=(j+1)/cord.count, sag=u*(1-u)*(2.1-s.trim);
+        const p=stub.position.lerpVectors(first,wing.position,u);
+        p.y-=sag*2.93;
+        p.x+=sag*.44*Math.sin(t*3-u*1.8);
+        delta.subVectors(p,last);
+        stub.scale.set(1,delta.length()+.002,1);
+        stub.quaternion.setFromUnitVectors(this.unit,delta.normalize());
+        last.copy(p);
+        p.addScaledVector(delta,-.5*(stub.scale.y-.002));
+        stub.updateMatrix(); cord.setMatrixAt(j,stub.matrix);
+      }
+      cord.instanceMatrix.needsUpdate=true;
     }
   }
 }
