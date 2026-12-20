@@ -234,6 +234,9 @@ export function readGear(raw: unknown, now = 0): Gear {
   }
   const rewards = Array.isArray(o.rewards) ? o.rewards : [];
   out.rewards = REWARD_IDS.filter((id) => rewards.includes(id) || uniques.has(id));
+  // A recorded prize cannot be sold or used up. Restore its authored piece
+  // when an older inventory has the award record without the item.
+  for (const id of out.rewards) if (!uniques.has(id)) stow(out, { id: out.next++, ...UNIQUE_REWARDS[id] });
   if (Array.isArray(o.purchases)) out.purchases = [...new Set(o.purchases.flatMap((x) => whole(x, -1e9, -1) ?? []))];
   for (const [key, time] of Object.entries(record(o.restock))) {
     const id = Number(key);
@@ -241,6 +244,6 @@ export function readGear(raw: unknown, now = 0): Gear {
       out.restock[id] = Math.min(time, now + 300);
     }
   }
-  out.parts = whole(o.parts, 0, 9999) ?? 0; out.dry = whole(o.dry, 0, 99) ?? 0;
+  out.parts = whole(o.parts, 0, Number.MAX_SAFE_INTEGER) ?? 0; out.dry = whole(o.dry, 0, 99) ?? 0;
   return out;
 }

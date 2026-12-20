@@ -3,11 +3,13 @@ import { describe, expect, it } from 'vitest';
 import { MAIN } from '../../src/chapter/campaign';
 import { buyChapterItem, chapterCompletionXp, chapterStock, grantReward } from '../../src/chapter/economy';
 import { placeWave, storyWave } from '../../src/chapter/encounters';
-import { asks, canDiscard, claim, lookOf, newGear, readGear, ROOM, salvage, slotOf, stow, UNIQUE_REWARDS, wear, wornOf, type Gear, type RewardId } from '../../src/game/items';
+import { asks, canDiscard, claim, lookOf, newGear, price, readGear, ROOM, salvage, slotOf, stow, UNIQUE_REWARDS, wear, wornOf, type Gear, type RewardId } from '../../src/game/items';
+import { fitting } from '../../src/game/loadout';
 import { MIN_XP, newProgress, Progress } from '../../src/game/progress';
 import { read, write } from '../../src/game/save';
 import { testSave } from '../../src/game/state';
 import { buy, WARES } from '../../src/game/shop';
+import { offers } from '../../src/game/trading';
 import type { Quest } from '../../src/quests/types';
 import { walk } from './walk';
 
@@ -47,6 +49,83 @@ describe('chapter counters', () => {
     expect(buyChapterItem(gear, progress, listing)).toBe(false);
     expect(progress.coins).toBe(coins);
     expect(chapterStock(gear, 1, [], 'seven')).toContainEqual(listing);
+  });
+
+  it('sells a combat drop and uses the bought blade to land a stronger cut on the same foe', async () => {
+    const bench = await walk('Early gear audit');
+    const on = 'dragon-gate-square:square-board';
+    const save = testSave('price-on-your-arm')!;
+    save.spot = { on, at: bench.game.at(on) };
+    save.progress.level = 2;
+    save.progress.coins = MAIN[0].coins;
+    bench.phys.world.free();
+    const baseline = write(save);
+    async function cut(trade: boolean): Promise<number> {
+      const loaded = read(baseline);
+      if (!loaded || loaded === 'newer') throw Error('could not start the gear comparison');
+      const s = await walk('Compare the same cut', loaded.save), { game, hero, look } = s, { fight } = game;
+      try {
+        const dropSpot = s.nav.nearest({ x: hero.pos.x + 8, y: hero.pos.y, z: hero.pos.z }, 2)!;
+        const source = fight.spawn('cleaver_boy', 2, dropSpot, { variant: 'night_porter' });
+        const foeCoins = game.progress.save.coins;
+        source.hit({ amount: 9_999, poise: 4, knock: 0, heavy: true, dx: 1, dz: 0 });
+        expect(game.progress.save.coins).toBeGreaterThan(foeCoins);
+        if (trade) {
+          const { gear } = game.save, loot = gear.bag[0];
+          expect(loot).toBeDefined();
+          game.visit('smith');
+          const row = offers(game, 'sell').find(o => o.item?.id === loot.id)!;
+          const balance = game.progress.save.coins;
+          expect(row.apply(1)).toBe(true);
+          expect(game.progress.save.coins).toBe(balance + price(loot));
+          const upgrade = offers(game, 'buy').find(o => o.item && slotOf(o.item) === 'blade')!;
+          expect(fitting(upgrade.item!, gear, game.progress.save).delta).toBeGreaterThan(0);
+          expect(upgrade.apply(1)).toBe(true);
+          expect(game.progress.save.coins).toBe(balance + price(loot) - upgrade.coins);
+          expect(game.wear(gear.bag[0].id)).toBe(true);
+          expect(fight.fighter.worn.blade).toBeGreaterThan(0);
+          expect(offers(game, 'buy').filter(o => o.item).length).toBeGreaterThan(1);
+          game.leave();
+        }
+        const q = s.nav.nearest({ x: hero.pos.x - 2, y: hero.pos.y, z: hero.pos.z }, .85)!;
+        expect(q).toBeTruthy();
+        const target = fight.spawn('cleaver_boy', 2, q);
+        look.yaw = Math.atan2(hero.pos.x - q.x, hero.pos.z - q.z);
+        let amount = 0;
+        fight.on(e => { if (e.type === 'hit' && e.hit.foe === target && !e.hit.crit) amount = e.hit.amount; });
+        for (let frame = 0; frame < 40 && !amount; frame++) {
+          if (frame === 4) s.hand.tap('attack');
+          s.tick();
+        }
+        expect(amount).toBeGreaterThan(0);
+        return amount;
+      } finally { s.phys.world.free(); }
+    }
+    const bare = await cut(false), bought = await cut(true);
+    expect(bought).toBeGreaterThan(bare);
+    console.info('Square blade comparison', { bare, bought });
+  }, 30000);
+
+  it('changes coat capacity without healing wounds by repeatedly equipping the upgrade', async () => {
+    const { game } = await walk('Coat fitting');
+    const { gear } = game.save, { fighter } = game.fight;
+    const first = { id: gear.next++, base: 'post-coat', level: 1, grade: 0 } as const;
+    const second = { id: gear.next++, base: 'plate-coat', level: 2, grade: 2 } as const;
+    stow(gear, first);
+    stow(gear, second);
+    expect(game.wear(first.id)).toBe(true);
+    const old = fighter.maxHp;
+    fighter.hp = old * .4389;
+    for (let i = 0; i < 25; i++) {
+      expect(game.wear(second.id)).toBe(true);
+      expect(fighter.maxHp).toBeGreaterThan(old);
+      expect(fighter.hp / fighter.maxHp).toBeCloseTo(.4389, 12);
+      expect(game.wear(first.id)).toBe(true);
+      expect(fighter.maxHp).toBe(old);
+      expect(fighter.hp / fighter.maxHp).toBeCloseTo(.4389, 12);
+    }
+    fighter.grow(2, fighter.tier);
+    expect(fighter.hp).toBe(fighter.maxHp);
   });
 
   it('trades through the Square prompt and carries a waiting prize into a new game instance', async () => {
@@ -93,6 +172,22 @@ describe('chapter counters', () => {
 });
 
 describe('unique rewards', () => {
+  it('restores an earned piece from its record and preserves both wallets', async () => {
+    const { game } = await walk('An old reward receipt');
+    const { gear, progress } = game.save;
+    for (let n = 0; n < ROOM; n++) stow(gear, { id: gear.next++, base: 'post-coat', level: 1, grade: 0 });
+    gear.rewards.push('glass-eel');
+    gear.parts = 10_009;
+    progress.coins = 100_041;
+    const got = read(write(game.kept()));
+    if (!got || got === 'newer') throw Error('could not reopen the old reward receipt');
+    expect(got.save.progress.coins).toBe(100_041);
+    expect(got.save.gear.parts).toBe(10_009);
+    expect(got.save.gear.claimBox).toEqual([{ ...UNIQUE_REWARDS['glass-eel'], id: gear.next }]);
+    expect(reload(got.save.gear)).toEqual(got.save.gear);
+    expect(grantReward(got.save.gear, 'glass-eel')).toBeNull();
+  });
+
   it('records each reward once, through overflow, reload, claim and equip', () => {
     let gear = newGear();
     for (let n = 0; n < ROOM; n++) stow(gear, { id: gear.next++, base: 'rail-jian', grade: 1, level: 1 });

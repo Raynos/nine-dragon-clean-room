@@ -768,7 +768,7 @@ export class Fighter {
     this.shove = { x: (dx / d) * (way / t), z: (dz / d) * (way / t), t };
     this.flinch = Math.max(this.flinch, t);
   }
-  /** a level gained, or a blade honed: more of everything, and a level closes every wound */
+  /** A level closes every wound. Equipment changes keep the current share of health. */
   /** health over what the level gives: what is sewn into the coat */
   extra = 0;
   /** what they wear is worth (game/items.ts) */
@@ -780,10 +780,9 @@ export class Fighter {
   }
   hasPerk(id: RewardId): boolean { return this.bonuses.perks?.includes(id) ?? false; }
   grow(level: number, tier: number, extra = this.extra): void {
-    const up = level > this.level || extra > this.extra;
+    const up = level > this.level, share = this.hp / this.maxHp;
     this.level = level; this.tier = tier; this.extra = extra; this.maxHp = heroHp(level) + extra;
-    if (up && this.alive) this.hp = this.maxHp;
-    this.hp = Math.min(this.hp, this.maxHp);
+    this.hp = this.alive ? this.maxHp * (up ? 1 : share) : 0;
   }
   revive(share = 1): void {
     this.hp = Math.ceil(this.maxHp * share); this.alive = true; this.act = null; this.plunge = null; this.shove = null;
