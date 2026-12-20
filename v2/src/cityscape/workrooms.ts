@@ -5,6 +5,7 @@ import { Geo, S, NX, NY, NZ, PX, V3, xform } from '../look/geo';
 import type { Look } from '../look';
 import type { KitChunk } from '../look/kit';
 import { rng, type Rng } from '../look/rng';
+import { RAIL } from '../ground/atlas';
 import { fitting, laundrette, manifold, pantry, paperGoods, type Fitting } from './wall-fittings';
 
 const STEEL = 0x5c6464, IRON = 0x383933, DARK = 0x181e20, WOOD = 0x734627, PAPER = 0xe8cca3;
@@ -208,7 +209,7 @@ function television(g:Geo,r:Rng,w:number,phone:boolean) {
   }
 }
 
-type Trade = Fitting | 'wash' | 'tea' | 'station' | 'lockers' | 'freight' | 'rest' | 'freight-door' | 'radio' | 'pantry' | 'family' | 'paper';
+type Trade = Fitting | 'wash' | 'tea' | 'station' | 'lockers' | 'freight' | 'rest' | 'freight-door' | 'radio' | 'pantry' | 'family' | 'paper' | 'route';
 type Lease = readonly [x:number,y:number,z:number,trade:Trade,board?:string];
 // A centre lies on the surveyed wall and is independent of its paint.
 // Keep the mechanic's upstairs shutter, the open room behind the station
@@ -224,6 +225,7 @@ export const WORKROOMS: readonly Lease[] = [
   [18,0,5,'station','train-street'], [18,0,16.5,'station'], [28,5,34,'station','tickets'],
   [22,5,31.5,'station','tickets'], [20,5,26,'lockers'], [38,11,25.5,'station'],
   [36,11,29,'station','trains'], [34,11,24,'lockers'],
+  [24,11,16.8,'route'], [32,11,22,'lockers'], [20,0,14,'station','train-street'],
   [62,5,69,'freight-door','freight'], [80,5,74,'lockers'], [76,5,60,'station'], [71,5,78,'freight-door','carter'],
   [64,16,15,'station'], [82,16,18,'rest','inn'], [74,16,10,'tea','teahouse'],
   [22,-7,7,'lockers'], [40,-7,-1.5,'freight-door','hardware'], [32.5,-7,-8,'freight'],
@@ -332,9 +334,39 @@ function teller(g: Geo, w: number, phone: boolean, n: number) {
 export interface Wall {
   x:number; y:number; z:number; width:number; yaw:number; h:number;
 }
+
+// Western platform. The route is read in running order from the terminal.
+// The lit double ring says which platform the reader is standing on.
+function routeBoard(g:Geo,look:Look,chunk:KitChunk,wall:Wall,r:Rng) {
+  const {x,y,z,yaw,width}=wall, w=width-.523, n=RAIL.stops.length, pitch=w/n;
+  const labels:Record<string,string>={station:'station',square:'square',market:'west-market',steps:'steps-stop'};
+  const phone=look.tier.name==='phone';
+  g.hex(IRON).surf(S.paintedMetal).box(w+.22,2.11,.069,0,2.188,.047,NZ);
+  g.hex(0x163c39).box(w,1.914,.036,0,2.192,.089,NZ);
+  for(const v of [1.183,3.196])g.hex(BRASS).box(w+.213,.046,.127,0,v,.081,END);
+  g.hex(CREAM).rectZ(-(n-1)*pitch/2,2.568,(n-1)*pitch/2,2.679,.118);
+  for(const [i,[district]] of RAIL.stops.entries()) {
+    const u=(i-(n-1)*.5)*pitch, here=district==='station';
+    g.at(u,0,0);
+    g.hex(here?0xcca14b:CREAM).surf(S.paintedMetal).cyl(here?.283:.195,here?.283:.195,.019,16,0,2.627,.123,'z');
+    g.hex(DARK).cyl(here?.216:.121,here?.216:.121,.016,16,0,2.627,.146,'z');
+    if(here)g.color(2.1,1.072,.247).surf(S.emissive).cyl(.128,.128,.021,12,0,2.627,.161,'z');
+    const tag=labels[district], h=Math.min(.797,(pitch-.421)/look.atlas.rect(tag).aspect);
+    g.hex(here?BRASS:STEEL).surf(S.paintedMetal).box(h*look.atlas.rect(tag).aspect+.079,h+.087,.035,0,1.785,.122,NZ);
+    sign(look,chunk,tag,x+u*Math.cos(yaw)+.152*Math.sin(yaw),y+1.785,z-u*Math.sin(yaw)+.152*Math.cos(yaw),yaw,pitch-.421,h);
+    g.hex(IRON).box(pitch-.026,.211,.438,0,3.402,.186,NZ);
+    g.color(1.928,1.651,.991).surf(S.emissive).box(pitch-.279,.057,.093,0,3.282,.317,NZ);
+    glass(g.at(0,3.743,0),r,pitch-.335,.879,phone,i%3===0);g.pop();
+    g.pop();
+  }
+  for(const d of BOTH)g.hex(JADE).surf(S.paintedMetal).post(.132,3.681,.149,d*(w/2+.174),1.02,.089,NZ);
+  look.lamp({x:x+.806*Math.sin(yaw),y:y+3.081,z:z+.806*Math.cos(yaw),r:1,g:.821,b:.583,power:13,radius:5.181});
+}
+
 export function workroom(g:Geo,look:Look,chunk:KitChunk,wall:Wall,lease:Lease,seed:number) {
   const {x,y,z,width:w,yaw,h}=wall, phone=look.tier.name==='phone',r=rng(seed);
   const [,,,trade,board]=lease;
+  if(trade==='route')return routeBoard(g,look,chunk,wall,r);
   if (trade==='wash') {
     laundrette(g,w-.392,r,phone);
     if(board) {
@@ -447,6 +479,8 @@ export const WASH_BANKS: readonly Bank[] = [
 ];
 export const BANKS: readonly Bank[] = [
   ['T1','east',18,0,19,4,2,40/11,6],
+  ['t9','west',18,-21/13,11,5,2,-70/13,3.92],
+  ['t9','east',22,-35/13,9,3,5/3,35/13,3.92],
   ['t20','north',22,5,26,6,2,6,3.92],
   ['t20','north',34,11,26,6,2,-6,3.92,true],
   ['t20','south',27,7.5,29,3,5/3,-2.5,3.92],
@@ -463,7 +497,7 @@ export function stairBank(g:Geo, bank:Bank, phone:boolean) {
   const r=rng(Math.round((x*13+z*7+y)*93));
   const colour=floor==='T1'||floor==='s21'?JADE:floor==='r6'||floor==='s23'?0x325664:OXIDE;
   // Metal panels are a little over 20 cm thick and sit outside the line.
-  const yaw=side==='east'?-Math.PI/2:(side==='north')!==!!outer?0:Math.PI;
+  const yaw=side==='east'?-Math.PI/2:side==='west'?Math.PI/2:(side==='north')!==!!outer?0:Math.PI;
   g.at(x,y+250,z,yaw);
   g.at(0,0,outer?.208:.025);
   // Low continuous hand rail. Behind it the green tile bed follows the
@@ -515,6 +549,28 @@ export function stairBank(g:Geo, bank:Bank, phone:boolean) {
   g.pop().pop();
 }
 
+// The lower half of the stair looks at the backs of the Car Shed lockers.
+// Follow the grade up to the existing bank, keeping the passage full width.
+export function shedVents(g:Geo) {
+  g.at(21.892,243,4,-Math.PI/2);
+  const slope=7/13, pitch=Math.atan(slope), span=4.889;
+  const floor=(u:number)=>(u+3)*slope;
+  for(const height of [.817,1.013]) {
+    g.hex(height>1?BRASS:OXIDE).surf(S.paintedMetal)
+      .at(2.5,floor(2.5)+height,.037,0,0,pitch)
+      .box(span/Math.cos(pitch),.107,.069,0,0,0,NZ).pop();
+  }
+  for(let i=0;i<5;i++) {
+    const x=.535+i*.982, y=floor(x+.472)+1.135, h=5.837-y;
+    g.hex(i%2?JADE:STEEL).surf(S.paintedMetal).box(.96,h,.042,x,y+h/2,.017,NZ);
+    g.hex(DARK).rectZ(x-.389,y+.077,x+.389,5.764,.041);
+    for(let v=5.69;v>y+.083;v-=.132)
+      g.hex(IRON).box(.74,.067,.024,x,v,.052,END);
+    g.hex(BRASS).box(.154,.079,.044,x-.312,y+.061,.047,NZ);
+  }
+  g.pop();
+}
+
 // Cases of replacement pendulums outside the clock repair shop. Keep
 // the shutters, fascia and display cases clear of the actual shop threshold.
 function clockShop(g:Geo, look:Look, phone:boolean) {
@@ -559,6 +615,7 @@ function clockShop(g:Geo, look:Look, phone:boolean) {
 export function stationFront(g: Geo, look:Look, chunk:KitChunk) {
   const phone=look.tier.name==='phone', r=rng(27699);
   for (const bank of BANKS) stairBank(g,bank,phone);
+  shedVents(g);
   clockShop(g,look,phone);
   // The rear of the west landing looks down on the ticket office.
   g.at(36,261,29.196);

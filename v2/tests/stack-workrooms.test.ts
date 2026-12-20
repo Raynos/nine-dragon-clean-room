@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { BANKS, WASH_BANKS, ROAD_SCREEN, WORKROOMS, broadcastCabinet, noodleGallery, stairBank, stationFront, tenancy, workroom } from '../src/cityscape/workrooms';
+import { BANKS, WASH_BANKS, ROAD_SCREEN, WORKROOMS, broadcastCabinet, noodleGallery, shedVents, stairBank, stationFront, tenancy, workroom } from '../src/cityscape/workrooms';
 import { laundryWalk } from '../src/cityscape/laundry-walk';
 import { rackRide } from '../src/places/stack/rack';
 import { BACKROOMS } from '../src/places/stack/backrooms';
@@ -96,8 +96,8 @@ it('cuts the grilles to the grade and openings of both crossing stairs', () => {
       const g = new Geo();
       stairBank(g,bank,phone);
       for(let i=0;i<g.pos.length;i+=3) {
-        const u = side==='east'?g.pos[i+2]-b:g.pos[i]-a;
-        const depth = (side==='east'?a-g.pos[i]:side==='south'?b-g.pos[i+2]:g.pos[i+2]-b);
+        const u = side==='east'||side==='west'?g.pos[i+2]-b:g.pos[i]-a;
+        const depth = (side==='east'?a-g.pos[i]:side==='west'?g.pos[i]-a:side==='south'?b-g.pos[i+2]:g.pos[i+2]-b);
         const h=g.pos[i+1]-lo-rate*u;
         if (u<-.02 || u>length+.02 || h<0 || (h<2.4 && depth>.19) || (outer && depth>-.184))
           throw new Error(`stair grille ${floor} ${side} at ${u}, ${h}, ${depth}`);
@@ -130,4 +130,22 @@ it('leaves a headway under the wash-house beams and a clear line for the rack an
       }
     }
   }
+});
+
+it('follows the grade below the Car Shed landing and keeps the locker back flush', () => {
+  const g=new Geo();
+  shedVents(g);
+  for(let i=0;i<g.pos.length;i+=3) {
+    const x=g.pos[i], y=g.pos[i+1], z=g.pos[i+2];
+    if(x<21.82 || x>22 || z<4 || z>9 || y<243+(z-1)*7/13+.69 || y>248.92)
+      throw new Error(`Car Shed grille outside the wall at ${x}, ${y}, ${z}`);
+  }
+});
+
+it('shows all four station names in order along the western platform wall', () => {
+  const labels:string[]=[];
+  const view={...look(false),sign(_chunk:KitChunk,id:string){labels.push(id)}} as unknown as Look;
+  const lease=tenancy(24,261,16.695)!;
+  workroom(new Geo(),view,kit,{x:24,y:261,z:16.695,yaw:Math.PI,width:11.92,h:4.92},lease,882);
+  expect(labels).toEqual(['station','square','west-market','steps-stop']);
 });
